@@ -1,0 +1,1308 @@
+{
+  "status": "EARLY_ALL_SELECTED_ARM32_NUMERIC_FIELD_SPANS",
+  "count": 23,
+  "record_parents": 10,
+  "fields": [
+    {
+      "owner": "WorldMap_AreNodeRemovalTransitionsIdle",
+      "record": "E",
+      "scope": "field:E.v",
+      "old": "v",
+      "new": "removalState",
+      "span": {
+        "name": "v",
+        "offset": 2,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 53,
+        "declared_type": "s16",
+        "array_count": null,
+        "path": "v"
+      },
+      "parent_size": 48,
+      "evidence": "Whole signed16+2 in exact0x30-stride node view. Complete current producer sets1 for removal transition and clears0 before release request. This query does not test EFX handles or all pending effects."
+    },
+    {
+      "owner": "WorldMap_AreNodeRemovalTransitionsIdle",
+      "record": "G",
+      "scope": "field:G.e",
+      "old": "e",
+      "new": "nodeEntries",
+      "span": {
+        "name": "e",
+        "offset": 33632,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 127,
+        "declared_type": "E*",
+        "array_count": null,
+        "path": "e"
+      },
+      "parent_size": 33640,
+      "evidence": "Whole existing pointer at+0x8360 supplies node access records; no new allocation/array extent."
+    },
+    {
+      "owner": "WorldMap_AreNodeRemovalTransitionsIdle",
+      "record": "G",
+      "scope": "field:G.n",
+      "old": "n",
+      "new": "nodeCount",
+      "span": {
+        "name": "n",
+        "offset": 33636,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 134,
+        "declared_type": "s32",
+        "array_count": null,
+        "path": "n"
+      },
+      "parent_size": 33640,
+      "evidence": "Whole signed32+0x8364 is the loop bound; original nonpositive-count path returns1 and no validation is added."
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "record": "P",
+      "scope": "field:P.f0",
+      "old": "f0",
+      "new": "auctionPhaseBit",
+      "span": {
+        "name": "f0",
+        "offset": 156,
+        "bit_offset": 0,
+        "width_bits": 1,
+        "declaration_offset": 56,
+        "declared_type": "u8",
+        "array_count": null,
+        "path": "f0"
+      },
+      "parent_size": 157,
+      "evidence": "Existing unsigned1-bit at save+0x9c. Complete UpdateAuctionState sets1 after phase reset and0 before assignment; it reverses raw period-equality UI gating. No date/deadline or other bit identity."
+    },
+    {
+      "owner": "WorldMap_ProcessNodeEventActions",
+      "record": "G",
+      "scope": "field:G.p8360",
+      "old": "p8360",
+      "new": "nodeEntries",
+      "span": {
+        "name": "p8360",
+        "offset": 33632,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 129,
+        "declared_type": "E*",
+        "array_count": null,
+        "path": "p8360"
+      },
+      "parent_size": 33636,
+      "evidence": "Whole existing+0x8360 node-pointer view. kind and all raw node-kind values remain unchanged; no complete metadata owner claim."
+    },
+    {
+      "owner": "WorldMap_SeedAuctionBidderList",
+      "record": "G",
+      "scope": "field:G.w88ac",
+      "old": "w88ac",
+      "new": "bidderCountTarget",
+      "span": {
+        "name": "w88ac",
+        "offset": 34988,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 59,
+        "declared_type": "s32",
+        "array_count": null,
+        "path": "w88ac"
+      },
+      "parent_size": 34996,
+      "evidence": "Whole signed32+88ac supplies candidate-loop >= stop target. Complete TryAddBidder uses the other word as hard limit; initial seed additions precede this target check, so no minimum/final count guarantee."
+    },
+    {
+      "owner": "WorldMap_SeedAuctionBidderList",
+      "record": "G",
+      "scope": "field:G.w88b0",
+      "old": "w88b0",
+      "new": "bidderCountLimit",
+      "span": {
+        "name": "w88b0",
+        "offset": 34992,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 70,
+        "declared_type": "s32",
+        "array_count": null,
+        "path": "w88b0"
+      },
+      "parent_size": 34996,
+      "evidence": "Whole signed32+88b0 is the exact hard append limit in complete TryAddBidder. This is not storage capacity or validated6; current equality stop in candidate loop remains."
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "record": "G",
+      "scope": "field:G.w88ac",
+      "old": "w88ac",
+      "new": "bidderCountTarget",
+      "span": {
+        "name": "w88ac",
+        "offset": 34988,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 85,
+        "declared_type": "s32",
+        "array_count": null,
+        "path": "w88ac"
+      },
+      "parent_size": 34996,
+      "evidence": "Whole signed32 candidate-loop >= stop target; it is separate from hard limit+88b0 and does not guarantee this count is reached."
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "record": "G",
+      "scope": "field:G.w88b0",
+      "old": "w88b0",
+      "new": "bidderCountLimit",
+      "span": {
+        "name": "w88b0",
+        "offset": 34992,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 96,
+        "declared_type": "s32",
+        "array_count": null,
+        "path": "w88b0"
+      },
+      "parent_size": 34996,
+      "evidence": "Whole signed32 hard append limit proved by complete TryAddBidder; equality test here and6stop remain exact, with no capacity validation."
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "record": "A",
+      "scope": "field:A.h2",
+      "old": "h2",
+      "new": "prerequisiteFlagIndex",
+      "span": {
+        "name": "h2",
+        "offset": 2,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 134,
+        "declared_type": "u16",
+        "array_count": null,
+        "path": "h2"
+      },
+      "parent_size": 48,
+      "evidence": "Whole u16 optional index used only by exact SaveData_GetFlag(index+0x2e0) prerequisite. Zero bypass, wrapping and unnamed flag policy remain; no story/category enum."
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "record": "A",
+      "scope": "field:A.b5",
+      "old": "b5",
+      "new": "group2Weight",
+      "span": {
+        "name": "b5",
+        "offset": 5,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 144,
+        "declared_type": "u8",
+        "array_count": null,
+        "path": "b5"
+      },
+      "parent_size": 48,
+      "evidence": "Whole byte supplies the initial candidate weight only for raw group selector0x2. Preserve relation/count bonus, unsigned inclusive RNG threshold and sixth-pass behavior; not a percent/probability or named group taxonomy."
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "record": "A",
+      "scope": "field:A.b6",
+      "old": "b6",
+      "new": "group5Weight",
+      "span": {
+        "name": "b6",
+        "offset": 6,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 147,
+        "declared_type": "u8",
+        "array_count": null,
+        "path": "b6"
+      },
+      "parent_size": 48,
+      "evidence": "Whole byte supplies the initial candidate weight only for raw group selector0x5. Preserve relation/count bonus, unsigned inclusive RNG threshold and sixth-pass behavior; not a percent/probability or named group taxonomy."
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "record": "A",
+      "scope": "field:A.b7",
+      "old": "b7",
+      "new": "group9Weight",
+      "span": {
+        "name": "b7",
+        "offset": 7,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 150,
+        "declared_type": "u8",
+        "array_count": null,
+        "path": "b7"
+      },
+      "parent_size": 48,
+      "evidence": "Whole byte supplies the initial candidate weight only for raw group selector0x9. Preserve relation/count bonus, unsigned inclusive RNG threshold and sixth-pass behavior; not a percent/probability or named group taxonomy."
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "record": "A",
+      "scope": "field:A.b8",
+      "old": "b8",
+      "new": "group10Weight",
+      "span": {
+        "name": "b8",
+        "offset": 8,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 153,
+        "declared_type": "u8",
+        "array_count": null,
+        "path": "b8"
+      },
+      "parent_size": 48,
+      "evidence": "Whole byte supplies the initial candidate weight only for raw group selector0xa. Preserve relation/count bonus, unsigned inclusive RNG threshold and sixth-pass behavior; not a percent/probability or named group taxonomy."
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "record": "A",
+      "scope": "field:A.b9",
+      "old": "b9",
+      "new": "group17Weight",
+      "span": {
+        "name": "b9",
+        "offset": 9,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 156,
+        "declared_type": "u8",
+        "array_count": null,
+        "path": "b9"
+      },
+      "parent_size": 48,
+      "evidence": "Whole byte supplies the initial candidate weight only for raw group selector0x11. Preserve relation/count bonus, unsigned inclusive RNG threshold and sixth-pass behavior; not a percent/probability or named group taxonomy."
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "record": "B",
+      "scope": "field:B.b0",
+      "old": "b0",
+      "new": "groupSelector",
+      "span": {
+        "name": "b0",
+        "offset": 0,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 200,
+        "declared_type": "u8",
+        "array_count": null,
+        "path": "b0"
+      },
+      "parent_size": 16,
+      "evidence": "Whole metadata byte compared with exact related-group fields and raw selector lookup. This is an opaque group selector, not a clan/faction/domain label."
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "record": "B",
+      "scope": "field:B.b8",
+      "old": "b8",
+      "new": "assignmentSlot0",
+      "span": {
+        "name": "b8",
+        "offset": 8,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 219,
+        "declared_type": "u8",
+        "array_count": null,
+        "path": "b8"
+      },
+      "parent_size": 16,
+      "evidence": "Whole byte is configured slot operand0 of5 at offsets8..c, skipped when0 and otherwise read through saved-variable base0xa9. No valid slot range or extra ownership policy."
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "record": "B",
+      "scope": "field:B.b9",
+      "old": "b9",
+      "new": "assignmentSlot1",
+      "span": {
+        "name": "b9",
+        "offset": 9,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 222,
+        "declared_type": "u8",
+        "array_count": null,
+        "path": "b9"
+      },
+      "parent_size": 16,
+      "evidence": "Whole byte is configured slot operand1 of5 at offsets8..c, skipped when0 and otherwise read through saved-variable base0xa9. No valid slot range or extra ownership policy."
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "record": "B",
+      "scope": "field:B.ba",
+      "old": "ba",
+      "new": "assignmentSlot2",
+      "span": {
+        "name": "ba",
+        "offset": 10,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 225,
+        "declared_type": "u8",
+        "array_count": null,
+        "path": "ba"
+      },
+      "parent_size": 16,
+      "evidence": "Whole byte is configured slot operand2 of5 at offsets8..c, skipped when0 and otherwise read through saved-variable base0xa9. No valid slot range or extra ownership policy."
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "record": "B",
+      "scope": "field:B.bb",
+      "old": "bb",
+      "new": "assignmentSlot3",
+      "span": {
+        "name": "bb",
+        "offset": 11,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 228,
+        "declared_type": "u8",
+        "array_count": null,
+        "path": "bb"
+      },
+      "parent_size": 16,
+      "evidence": "Whole byte is configured slot operand3 of5 at offsets8..c, skipped when0 and otherwise read through saved-variable base0xa9. No valid slot range or extra ownership policy."
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "record": "B",
+      "scope": "field:B.bc",
+      "old": "bc",
+      "new": "assignmentSlot4",
+      "span": {
+        "name": "bc",
+        "offset": 12,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 231,
+        "declared_type": "u8",
+        "array_count": null,
+        "path": "bc"
+      },
+      "parent_size": 16,
+      "evidence": "Whole byte is configured slot operand4 of5 at offsets8..c, skipped when0 and otherwise read through saved-variable base0xa9. No valid slot range or extra ownership policy."
+    },
+    {
+      "owner": "WorldMap_AssignAuctionBidders",
+      "record": "P",
+      "scope": "field:P.b",
+      "old": "b",
+      "new": "slotWeights",
+      "span": {
+        "name": "b",
+        "offset": 13,
+        "bit_offset": 0,
+        "width_bits": 160,
+        "declaration_offset": 252,
+        "declared_type": "u8",
+        "array_count": 20,
+        "path": "b"
+      },
+      "parent_size": 33,
+      "evidence": "Complete existing20-byte field at+0xd supplies every original case1..20 weight contribution. No item/class/ownership policy, valid selector guarantee or full48-byte metadata type is introduced."
+    },
+    {
+      "owner": "WorldMap_HideMenuButtonOnAuctionPhaseMismatch",
+      "record": "Q",
+      "scope": "field:Q.f",
+      "old": "f",
+      "new": "auctionPhaseBit",
+      "span": {
+        "name": "f",
+        "offset": 156,
+        "bit_offset": 0,
+        "width_bits": 1,
+        "declaration_offset": 53,
+        "declared_type": "u8",
+        "array_count": null,
+        "path": "f"
+      },
+      "parent_size": 157,
+      "evidence": "Existing unsigned1-bit save+9c toggled by complete auction updater; chooses equality versus inequality of raw stored/current period values. No deadline, completed-processing or untouched-flag guarantee."
+    }
+  ],
+  "all_layouts": {
+    "WorldMap_AreNodeRemovalTransitionsIdle": {
+      "E": {
+        "name": "E",
+        "kind": "struct",
+        "body": " u8 pad0[2]; s16 v; u8 pad[0x2c]; ",
+        "offset": 36,
+        "fields": [
+          {
+            "name": "pad0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 40,
+            "declared_type": "u8",
+            "array_count": 2,
+            "child": null
+          },
+          {
+            "name": "v",
+            "offset": 2,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 53,
+            "declared_type": "s16",
+            "array_count": null,
+            "child": null
+          },
+          {
+            "name": "pad",
+            "offset": 4,
+            "bit_offset": 0,
+            "width_bits": 352,
+            "declaration_offset": 59,
+            "declared_type": "u8",
+            "array_count": 44,
+            "child": null
+          }
+        ],
+        "size": 48,
+        "align": 2
+      },
+      "G": {
+        "name": "G",
+        "kind": "struct",
+        "body": " u8 pad[0x8000]; u8 pad2[0x360]; E *e; s32 n; ",
+        "offset": 91,
+        "fields": [
+          {
+            "name": "pad",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 262144,
+            "declaration_offset": 95,
+            "declared_type": "u8",
+            "array_count": 32768,
+            "child": null
+          },
+          {
+            "name": "pad2",
+            "offset": 32768,
+            "bit_offset": 0,
+            "width_bits": 6912,
+            "declaration_offset": 111,
+            "declared_type": "u8",
+            "array_count": 864,
+            "child": null
+          },
+          {
+            "name": "e",
+            "offset": 33632,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 127,
+            "declared_type": "E*",
+            "array_count": null,
+            "child": null
+          },
+          {
+            "name": "n",
+            "offset": 33636,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 134,
+            "declared_type": "s32",
+            "array_count": null,
+            "child": null
+          }
+        ],
+        "size": 33640,
+        "align": 4
+      }
+    },
+    "WorldMap_ProcessPendingActions": {
+      "P": {
+        "name": "P",
+        "kind": "struct",
+        "body": " u8 pad[0x9c]; u8 f0 : 1; ",
+        "offset": 38,
+        "fields": [
+          {
+            "name": "pad",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 1248,
+            "declaration_offset": 42,
+            "declared_type": "u8",
+            "array_count": 156,
+            "child": null
+          },
+          {
+            "name": "f0",
+            "offset": 156,
+            "bit_offset": 0,
+            "width_bits": 1,
+            "declaration_offset": 56,
+            "declared_type": "u8",
+            "array_count": null,
+            "child": null
+          }
+        ],
+        "size": 157,
+        "align": 1
+      },
+      "G": {
+        "name": "G",
+        "kind": "struct",
+        "body": " u8 pad0[0x8391]; s8 b8391; s8 b8392; s8 b8393; ",
+        "offset": 87,
+        "fields": [
+          {
+            "name": "pad0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 269448,
+            "declaration_offset": 91,
+            "declared_type": "u8",
+            "array_count": 33681,
+            "child": null
+          },
+          {
+            "name": "b8391",
+            "offset": 33681,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 108,
+            "declared_type": "s8",
+            "array_count": null,
+            "child": null
+          },
+          {
+            "name": "b8392",
+            "offset": 33682,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 118,
+            "declared_type": "s8",
+            "array_count": null,
+            "child": null
+          },
+          {
+            "name": "b8393",
+            "offset": 33683,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 128,
+            "declared_type": "s8",
+            "array_count": null,
+            "child": null
+          }
+        ],
+        "size": 33684,
+        "align": 1
+      }
+    },
+    "WorldMap_ProcessNodeEventActions": {
+      "E": {
+        "name": "E",
+        "kind": "struct",
+        "body": " u8 pad[0x14]; s32 kind; u8 pad2[0x30 - 0x18]; ",
+        "offset": 38,
+        "fields": [
+          {
+            "name": "pad",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 160,
+            "declaration_offset": 42,
+            "declared_type": "u8",
+            "array_count": 20,
+            "child": null
+          },
+          {
+            "name": "kind",
+            "offset": 20,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 57,
+            "declared_type": "s32",
+            "array_count": null,
+            "child": null
+          },
+          {
+            "name": "pad2",
+            "offset": 24,
+            "bit_offset": 0,
+            "width_bits": 192,
+            "declaration_offset": 66,
+            "declared_type": "u8",
+            "array_count": 24,
+            "child": null
+          }
+        ],
+        "size": 48,
+        "align": 4
+      },
+      "G": {
+        "name": "G",
+        "kind": "struct",
+        "body": " u8 pad0[0x8360]; E *p8360; ",
+        "offset": 108,
+        "fields": [
+          {
+            "name": "pad0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 269056,
+            "declaration_offset": 112,
+            "declared_type": "u8",
+            "array_count": 33632,
+            "child": null
+          },
+          {
+            "name": "p8360",
+            "offset": 33632,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 129,
+            "declared_type": "E*",
+            "array_count": null,
+            "child": null
+          }
+        ],
+        "size": 33636,
+        "align": 4
+      }
+    },
+    "WorldMap_TryAddAssignedBidder": {},
+    "WorldMap_SeedAuctionBidderList": {
+      "G": {
+        "name": "G",
+        "kind": "struct",
+        "body": " u8 pad[0x88ac]; s32 w88ac; s32 w88b0; ",
+        "offset": 38,
+        "fields": [
+          {
+            "name": "pad",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 279904,
+            "declaration_offset": 42,
+            "declared_type": "u8",
+            "array_count": 34988,
+            "child": null
+          },
+          {
+            "name": "w88ac",
+            "offset": 34988,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 59,
+            "declared_type": "s32",
+            "array_count": null,
+            "child": null
+          },
+          {
+            "name": "w88b0",
+            "offset": 34992,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 70,
+            "declared_type": "s32",
+            "array_count": null,
+            "child": null
+          }
+        ],
+        "size": 34996,
+        "align": 4
+      },
+      "R": {
+        "name": "R",
+        "kind": "struct",
+        "body": " u8 pad[6]; u8 b[6]; ",
+        "offset": 100,
+        "fields": [
+          {
+            "name": "pad",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 48,
+            "declaration_offset": 104,
+            "declared_type": "u8",
+            "array_count": 6,
+            "child": null
+          },
+          {
+            "name": "b",
+            "offset": 6,
+            "bit_offset": 0,
+            "width_bits": 48,
+            "declaration_offset": 115,
+            "declared_type": "u8",
+            "array_count": 6,
+            "child": null
+          }
+        ],
+        "size": 12,
+        "align": 1
+      }
+    },
+    "WorldMap_CountAssignmentsByBidder": {},
+    "WorldMap_AddAuctionBidderCandidates": {
+      "G": {
+        "name": "G",
+        "kind": "struct",
+        "body": " u8 pad[0x88ac]; s32 w88ac; s32 w88b0; ",
+        "offset": 64,
+        "fields": [
+          {
+            "name": "pad",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 279904,
+            "declaration_offset": 68,
+            "declared_type": "u8",
+            "array_count": 34988,
+            "child": null
+          },
+          {
+            "name": "w88ac",
+            "offset": 34988,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 85,
+            "declared_type": "s32",
+            "array_count": null,
+            "child": null
+          },
+          {
+            "name": "w88b0",
+            "offset": 34992,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 96,
+            "declared_type": "s32",
+            "array_count": null,
+            "child": null
+          }
+        ],
+        "size": 34996,
+        "align": 4
+      },
+      "A": {
+        "name": "A",
+        "kind": "struct",
+        "body": " u16 h0,h2; u8 b4,b5,b6,b7,b8,b9; u8 rest[38]; ",
+        "offset": 126,
+        "fields": [
+          {
+            "name": "h0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 131,
+            "declared_type": "u16",
+            "array_count": null,
+            "child": null
+          },
+          {
+            "name": "h2",
+            "offset": 2,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 134,
+            "declared_type": "u16",
+            "array_count": null,
+            "child": null
+          },
+          {
+            "name": "b4",
+            "offset": 4,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 141,
+            "declared_type": "u8",
+            "array_count": null,
+            "child": null
+          },
+          {
+            "name": "b5",
+            "offset": 5,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 144,
+            "declared_type": "u8",
+            "array_count": null,
+            "child": null
+          },
+          {
+            "name": "b6",
+            "offset": 6,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 147,
+            "declared_type": "u8",
+            "array_count": null,
+            "child": null
+          },
+          {
+            "name": "b7",
+            "offset": 7,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 150,
+            "declared_type": "u8",
+            "array_count": null,
+            "child": null
+          },
+          {
+            "name": "b8",
+            "offset": 8,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 153,
+            "declared_type": "u8",
+            "array_count": null,
+            "child": null
+          },
+          {
+            "name": "b9",
+            "offset": 9,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 156,
+            "declared_type": "u8",
+            "array_count": null,
+            "child": null
+          },
+          {
+            "name": "rest",
+            "offset": 10,
+            "bit_offset": 0,
+            "width_bits": 304,
+            "declaration_offset": 163,
+            "declared_type": "u8",
+            "array_count": 38,
+            "child": null
+          }
+        ],
+        "size": 48,
+        "align": 2
+      },
+      "B": {
+        "name": "B",
+        "kind": "struct",
+        "body": " u8 b0; u8 pad1[7]; u8 b8,b9,ba,bb,bc,bd,be,padf; ",
+        "offset": 196,
+        "fields": [
+          {
+            "name": "b0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 200,
+            "declared_type": "u8",
+            "array_count": null,
+            "child": null
+          },
+          {
+            "name": "pad1",
+            "offset": 1,
+            "bit_offset": 0,
+            "width_bits": 56,
+            "declaration_offset": 207,
+            "declared_type": "u8",
+            "array_count": 7,
+            "child": null
+          },
+          {
+            "name": "b8",
+            "offset": 8,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 219,
+            "declared_type": "u8",
+            "array_count": null,
+            "child": null
+          },
+          {
+            "name": "b9",
+            "offset": 9,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 222,
+            "declared_type": "u8",
+            "array_count": null,
+            "child": null
+          },
+          {
+            "name": "ba",
+            "offset": 10,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 225,
+            "declared_type": "u8",
+            "array_count": null,
+            "child": null
+          },
+          {
+            "name": "bb",
+            "offset": 11,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 228,
+            "declared_type": "u8",
+            "array_count": null,
+            "child": null
+          },
+          {
+            "name": "bc",
+            "offset": 12,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 231,
+            "declared_type": "u8",
+            "array_count": null,
+            "child": null
+          },
+          {
+            "name": "bd",
+            "offset": 13,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 234,
+            "declared_type": "u8",
+            "array_count": null,
+            "child": null
+          },
+          {
+            "name": "be",
+            "offset": 14,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 237,
+            "declared_type": "u8",
+            "array_count": null,
+            "child": null
+          },
+          {
+            "name": "padf",
+            "offset": 15,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 240,
+            "declared_type": "u8",
+            "array_count": null,
+            "child": null
+          }
+        ],
+        "size": 16,
+        "align": 1
+      }
+    },
+    "WorldMap_BuildAuctionBidderList": {},
+    "WorldMap_ResetAuctionPhaseFlags": {
+      "F": {
+        "name": "F",
+        "kind": "struct",
+        "body": " u8 f0 : 1; u8 f1 : 1; u8 rest : 6; ",
+        "offset": 38,
+        "fields": [
+          {
+            "name": "f0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 1,
+            "declaration_offset": 42,
+            "declared_type": "u8",
+            "array_count": null,
+            "child": null
+          },
+          {
+            "name": "f1",
+            "offset": 0,
+            "bit_offset": 1,
+            "width_bits": 1,
+            "declaration_offset": 53,
+            "declared_type": "u8",
+            "array_count": null,
+            "child": null
+          },
+          {
+            "name": "rest",
+            "offset": 0,
+            "bit_offset": 2,
+            "width_bits": 6,
+            "declaration_offset": 64,
+            "declared_type": "u8",
+            "array_count": null,
+            "child": null
+          }
+        ],
+        "size": 1,
+        "align": 1
+      }
+    },
+    "WorldMap_AssignAuctionBidders": {
+      "W": {
+        "name": "W",
+        "kind": "struct",
+        "body": " u8 pad[0x9c]; u8 f0 : 1; u8 f1 : 1; u8 f2 : 1; u8 f3 : 1; u8 f4 : 1; u8 f5 : 1; ",
+        "offset": 131,
+        "fields": [
+          {
+            "name": "pad",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 1248,
+            "declaration_offset": 135,
+            "declared_type": "u8",
+            "array_count": 156,
+            "child": null
+          },
+          {
+            "name": "f0",
+            "offset": 156,
+            "bit_offset": 0,
+            "width_bits": 1,
+            "declaration_offset": 149,
+            "declared_type": "u8",
+            "array_count": null,
+            "child": null
+          },
+          {
+            "name": "f1",
+            "offset": 156,
+            "bit_offset": 1,
+            "width_bits": 1,
+            "declaration_offset": 160,
+            "declared_type": "u8",
+            "array_count": null,
+            "child": null
+          },
+          {
+            "name": "f2",
+            "offset": 156,
+            "bit_offset": 2,
+            "width_bits": 1,
+            "declaration_offset": 171,
+            "declared_type": "u8",
+            "array_count": null,
+            "child": null
+          },
+          {
+            "name": "f3",
+            "offset": 156,
+            "bit_offset": 3,
+            "width_bits": 1,
+            "declaration_offset": 182,
+            "declared_type": "u8",
+            "array_count": null,
+            "child": null
+          },
+          {
+            "name": "f4",
+            "offset": 156,
+            "bit_offset": 4,
+            "width_bits": 1,
+            "declaration_offset": 193,
+            "declared_type": "u8",
+            "array_count": null,
+            "child": null
+          },
+          {
+            "name": "f5",
+            "offset": 156,
+            "bit_offset": 5,
+            "width_bits": 1,
+            "declaration_offset": 204,
+            "declared_type": "u8",
+            "array_count": null,
+            "child": null
+          }
+        ],
+        "size": 157,
+        "align": 1
+      },
+      "P": {
+        "name": "P",
+        "kind": "struct",
+        "body": " u8 pad[0xd]; u8 b[20]; ",
+        "offset": 235,
+        "fields": [
+          {
+            "name": "pad",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 104,
+            "declaration_offset": 239,
+            "declared_type": "u8",
+            "array_count": 13,
+            "child": null
+          },
+          {
+            "name": "b",
+            "offset": 13,
+            "bit_offset": 0,
+            "width_bits": 160,
+            "declaration_offset": 252,
+            "declared_type": "u8",
+            "array_count": 20,
+            "child": null
+          }
+        ],
+        "size": 33,
+        "align": 1
+      }
+    },
+    "WorldMap_HideMenuButtonOnAuctionPhaseMismatch": {
+      "Q": {
+        "name": "Q",
+        "kind": "struct",
+        "body": " u8 pad[0x9c]; u8 f : 1; ",
+        "offset": 35,
+        "fields": [
+          {
+            "name": "pad",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 1248,
+            "declaration_offset": 39,
+            "declared_type": "u8",
+            "array_count": 156,
+            "child": null
+          },
+          {
+            "name": "f",
+            "offset": 156,
+            "bit_offset": 0,
+            "width_bits": 1,
+            "declaration_offset": 53,
+            "declared_type": "u8",
+            "array_count": null,
+            "child": null
+          }
+        ],
+        "size": 157,
+        "align": 1
+      }
+    }
+  },
+  "physical_tags": [
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "old": "P",
+      "new": "WorldMapAuctionPhaseAccess",
+      "offset": 35,
+      "kind": "complete definition",
+      "connection": "Same source-context tagged definition and its own typedef; no broad same-spelling target mapping."
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "old": "G",
+      "new": "WorldMapPendingActionAccess",
+      "offset": 84,
+      "kind": "complete definition",
+      "connection": "Same source-context tagged definition and its own typedef; no broad same-spelling target mapping."
+    },
+    {
+      "owner": "WorldMap_ProcessNodeEventActions",
+      "old": "E",
+      "new": "WorldMapNodeActionAccess",
+      "offset": 35,
+      "kind": "complete definition",
+      "connection": "Same source-context tagged definition and its own typedef; no broad same-spelling target mapping."
+    },
+    {
+      "owner": "WorldMap_ProcessNodeEventActions",
+      "old": "G",
+      "new": "WorldMapNodeActionContextAccess",
+      "offset": 105,
+      "kind": "complete definition",
+      "connection": "Same source-context tagged definition and its own typedef; no broad same-spelling target mapping."
+    },
+    {
+      "owner": "WorldMap_SeedAuctionBidderList",
+      "old": "G",
+      "new": "WorldMapBidderListLimitsAccess",
+      "offset": 35,
+      "kind": "complete definition",
+      "connection": "Same source-context tagged definition and its own typedef; no broad same-spelling target mapping."
+    },
+    {
+      "owner": "WorldMap_SeedAuctionBidderList",
+      "old": "R",
+      "new": "WorldMapGroupSeedAccess",
+      "offset": 97,
+      "kind": "complete definition",
+      "connection": "Same source-context tagged definition and its own typedef; no broad same-spelling target mapping."
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "old": "G",
+      "new": "WorldMapBidderListLimitsAccess",
+      "offset": 61,
+      "kind": "complete definition",
+      "connection": "Same source-context tagged definition and its own typedef; no broad same-spelling target mapping."
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "old": "A",
+      "new": "WorldMapBidderCandidateMetadataAccess",
+      "offset": 123,
+      "kind": "complete definition",
+      "connection": "Same source-context tagged definition and its own typedef; no broad same-spelling target mapping."
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "old": "B",
+      "new": "WorldMapAuctionGroupMetadataAccess",
+      "offset": 193,
+      "kind": "complete definition",
+      "connection": "Same source-context tagged definition and its own typedef; no broad same-spelling target mapping."
+    },
+    {
+      "owner": "WorldMap_AssignAuctionBidders",
+      "old": "W",
+      "new": "WorldMapAuctionAssignmentSaveAccess",
+      "offset": 128,
+      "kind": "complete definition",
+      "connection": "Same source-context tagged definition and its own typedef; no broad same-spelling target mapping."
+    },
+    {
+      "owner": "WorldMap_AssignAuctionBidders",
+      "old": "P",
+      "new": "WorldMapBidderSlotWeightsAccess",
+      "offset": 232,
+      "kind": "complete definition",
+      "connection": "Same source-context tagged definition and its own typedef; no broad same-spelling target mapping."
+    }
+  ],
+  "source_macro_definitions": 0,
+  "header": {
+    "path": "include/types.h",
+    "sha256": "d2f12d612444ff790ef7677edff10d1c8a9548396de1503843501872729a447b",
+    "bytes": 479
+  },
+  "header_definitions": [
+    "#define FFTA2_TYPES_H",
+    "\n#define TRUE 1",
+    "#define FALSE 0",
+    "#define NULL ((void *)0)"
+  ],
+  "private_macro_captures": []
+}

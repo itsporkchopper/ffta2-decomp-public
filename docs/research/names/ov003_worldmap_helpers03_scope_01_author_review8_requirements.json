@@ -1,0 +1,122 @@
+{
+  "status": "AUTHOR_ESSENTIAL_COMPANIONS_PENDING_FINAL_PEER",
+  "copy_exact": [
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/map.tsv",
+      "sha256": "8e89b503d11b235e3d9e0361392100d83b5096be1629f51826f14b1209226ec1",
+      "bytes": 18101
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/field_spans.json",
+      "sha256": "77b3066aef629312f27d6a42d501dd07ec09e447f61cd8145e054cddbf3d213f",
+      "bytes": 38034
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/coverage.json",
+      "sha256": "2797c2c46838963766b70531a0d7999dda9f83fe67c630f769ca418c51504257",
+      "bytes": 235752
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/early_precision.json",
+      "sha256": "ef21c2514516240920de1d8eef042e711ee08e6efc3ed54b6323e11f5a0c24b4",
+      "bytes": 7562
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/enclosure_helper_precision.json",
+      "sha256": "893277e20740c0877af033f6964ec37887ae30158b3b49a7237ff1776d2a3752",
+      "bytes": 1067
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/complete_models_ROM_ABI.json",
+      "sha256": "7b8b0ff5814b491c13f93c8b80dcee459ca2853bcf6a028cb98513aa87eade6e",
+      "bytes": 205011
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/ABI_and_role_limits.json",
+      "sha256": "bc35f31406cbf8810fd945b3d15b7a4c83cf476b1a2690e8bf264a0f66dbf3e1",
+      "bytes": 10930
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/Root_scratch_projection.json",
+      "sha256": "aa8865e908dfb2b6ddf3e09709597c19b8c54798c639aa9fa85b6dbe2b432590",
+      "bytes": 68735
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/post_gate_source_bridge.json",
+      "sha256": "84aba5f76cdc0f474bba0fe5382f2f0091c3f4ddbe182cee79a7888ced77e4c3",
+      "bytes": 6577
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/prior_binding_screen.json",
+      "sha256": "7f821441247e820ef0f83976c8efea31142ef9829c6c38f95faa0eec306a6c62",
+      "bytes": 17785
+    }
+  ],
+  "embed_full": [
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/evidence.md",
+      "sha256": "00ffe9171a521effdad0ca3b20294559bea67e69d216f16aa39353dbf02c048b",
+      "bytes": 4263
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/report.md",
+      "sha256": "5a12f76064651fd0a591fb1063377a5ef1fe87a546b2d24fdf77e58f877f0d42",
+      "bytes": 351
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/final_evidence.md",
+      "sha256": "a87bc0548e70a28f335c0b7c674b112a3aa919d10cd5c1a2173c66e5461cad40",
+      "bytes": 2040
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/final_report.md",
+      "sha256": "8a1d485e4c696f55cac5d1cde4ae0b68f361ca758ceab102a67bd9e217a9413b",
+      "bytes": 296
+    }
+  ],
+  "pin_existing": [
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/prepared_core.json",
+      "sha256": "910b6278b9d17084fedbff2aa5088832bc19e6315bb44aaeaf87baf5617a4c57",
+      "bytes": 5237
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/prepared_inventory.tsv",
+      "sha256": "b5be201af38863cccafc22752a3383c2bc49dfaf294179aaf3179da01af7aa2b",
+      "bytes": 40305
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/source_receiver_basis.json",
+      "sha256": "6d7d2f2d1a6437f83f812840b73eb3be2eaa6b4de4e52f88bfa26b27bcbfe3b5",
+      "bytes": 42049
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/measured_receiver_reuse.json",
+      "sha256": "92d1464852e78bc0235d3848becae6bbe701c3ef69c476f490eb424d67b29e46",
+      "bytes": 21397
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/semantic_plan.json",
+      "sha256": "077ca6a3d92fc9abaf922ee62a60ff4231ceec8d18b0d20b6c5aad19c49114d5",
+      "bytes": 37570
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/root_check/receipt.json",
+      "sha256": "0770ba3f44cad87829a92d72a5d2e407ee6b44aa74340925d61b05e86a192983",
+      "bytes": 4537
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/independent_sdk/early_verdict.json",
+      "sha256": "0f2bce0ae54d192c4a71a66ff8857c7ab9fe2af4aadb471858a3f9e12e84f897",
+      "bytes": 2229
+    }
+  ],
+  "preserve": [
+    "76primary+11complete tags,205observations118retained,11productive,23wholefields10parents,Root408edits.",
+    "88acsofttarget/88b0hardlimit,raw8391savedbyte,unknownflags/mixedseed/h0/b4/relations/tails preserved.",
+    "All partial views,hiddenr0/zeroformals,callbackword3,unusedBuildarg,signednarrowing/score quirks remain.",
+    "Prepared189core immutable;actual Rootscratch0770/earlypeer0f2b external;no author selfapproval or compiledvariant.",
+    "Gate3sidecar outside26;read-only141dbridge;scope appends no globalcanonical decisions."
+  ],
+  "application": "Only exact Root rebind apply after independent FINAL verdict,with current original/scratch hashes/map rechecked. No manual production changes or type/extent/ABI/config modifications."
+}

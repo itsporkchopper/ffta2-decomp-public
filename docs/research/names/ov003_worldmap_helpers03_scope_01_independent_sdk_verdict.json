@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "decision": "APPROVED_EXACT_SCOPE76_MAP_AND11_ROOT_SCRATCH_FILES",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/final_metadata.json",
+    "sha256": "e4e4a3e1a1a48a1d240c321c2a62783685a321d381e4a46c78b100fa21ca781f",
+    "bytes": 7288
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/inventory.tsv",
+    "sha256": "3837a765e6380ca4a3088b638d03530e1c56a7d8c0847301ee87ad42275327e1",
+    "bytes": 45704
+  },
+  "map": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/independent_sdk/reviewed_map.tsv",
+    "sha256": "8e89b503d11b235e3d9e0361392100d83b5096be1629f51826f14b1209226ec1",
+    "bytes": 18101
+  },
+  "root_scratch_receipt": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/root_check/receipt.json",
+    "sha256": "0770ba3f44cad87829a92d72a5d2e407ee6b44aa74340925d61b05e86a192983",
+    "bytes": 4537
+  },
+  "root_native_exit_code": 0,
+  "root_scratch_files": 11,
+  "identifier_edits": 408,
+  "primary": 76,
+  "associated_complete_tags": 11,
+  "fields": 23,
+  "retained_observations": 118,
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/independent_sdk/proofs.json",
+    "sha256": "89460d33d86e367e2dec2ed4b8cebe44d99b44c22478aca0ed65a603338f7a68",
+    "bytes": 6133
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/independent_sdk/report.md",
+    "sha256": "e5dcb225b12783d0a98eb4f87ca0ec445052c3fd3b23dda51ab5bde992031c05",
+    "bytes": 1507
+  },
+  "names_reason_fixes": 0,
+  "application": "Root may apply only exact11Rootscratch outputs against pinned current preimages; no type/layout/prototype/control/expression/ABI repair. Root originalROM gate remains required.",
+  "global_alias_or_boundary_authority": false
+}

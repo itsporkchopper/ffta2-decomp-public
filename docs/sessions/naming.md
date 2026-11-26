@@ -25,10 +25,10 @@ Landed coverage is 3811/9961 named symbols, 3786 registry entries,
 bindings across 55 maps.
 
 Auction08 applied thirteen approved aliases in 21 native source
-matches (4ff752a1). Its full ROM gate is pending.
-The next World Map scope map passed all eleven scratch checks with
-76 names and 408 edits (0770ba3f). Final review is underway.
-Auction09 has fourteen early proposals and one earlier hold.
+matches (4ff752a1). World Map helpers have 76 applied bindings in
+eleven native matches (900ce97b). Their combined ROM gate is pending.
+Auction09 has fourteen early proposals and one earlier hold. A main
+data pass is checking two packs of 32 exact linked exports each.
 
 All 7626 functions and 1508502 code bytes match latest main.
 Original ROM SHA-1 7ec7646c527be6af87e3c7ab0ed454f952842001.

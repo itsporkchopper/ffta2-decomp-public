@@ -1,0 +1,181 @@
+{
+  "status": "ALL26_AUTHOR_SOURCE_MODELS_EXACT_AT_LANDED_GATE3_CODE",
+  "main_commit": "141d5291e3195d4f04ffc210fbb996fddf006db2",
+  "models26": [
+    {
+      "path": "src/ov003/WorldMap_AreNodeRemovalTransitionsIdle.c",
+      "sha256": "4843e4b718db2bde61597871b99a5b3c7ff8e7e5caddc32eeec8977bcb2a5f2f",
+      "bytes": 456
+    },
+    {
+      "path": "src/ov003/WorldMap_ProcessPendingActions.c",
+      "sha256": "234b26819107138701f2116597da5c93d60124e3351e93cffd9b8f22712aae8f",
+      "bytes": 3829
+    },
+    {
+      "path": "src/ov003/WorldMap_ProcessNodeEventActions.c",
+      "sha256": "e5e831e8a57cc545967808103c5dda7c530876ed7ff7effa7bdef01f5116855a",
+      "bytes": 1630
+    },
+    {
+      "path": "src/ov003/WorldMap_TryAddAssignedBidder.c",
+      "sha256": "f49f2f2337beae49751199c8d9985b64ada260762a24737c7856ec0f49b653e4",
+      "bytes": 332
+    },
+    {
+      "path": "src/ov003/WorldMap_SeedAuctionBidderList.c",
+      "sha256": "dbbc430704c5218761a7e18dc10ac438815ec9f6c922f794058f3f9bca626128",
+      "bytes": 543
+    },
+    {
+      "path": "src/ov003/WorldMap_CountAssignmentsByBidder.c",
+      "sha256": "71810925de16da724a1c42371e002e328df8e7d94f7539f62f1dcbee07566aff",
+      "bytes": 629
+    },
+    {
+      "path": "src/ov003/WorldMap_AddAuctionBidderCandidates.c",
+      "sha256": "c65b2b15d30c64c9634c780684323efac8b8b8466b987728dad724bd2f53aab6",
+      "bytes": 3760
+    },
+    {
+      "path": "src/ov003/WorldMap_BuildAuctionBidderList.c",
+      "sha256": "3af0a65c0e5e48f10a2e4755a053608e14e1432dadc9b520dd888c6a6d3b91c9",
+      "bytes": 416
+    },
+    {
+      "path": "src/ov003/WorldMap_ResetAuctionPhaseFlags.c",
+      "sha256": "4410fb41bf361cec1ffd1595c08a1a538cdb344fd1d5a643d18f3fa00095131f",
+      "bytes": 1735
+    },
+    {
+      "path": "src/ov003/WorldMap_AssignAuctionBidders.c",
+      "sha256": "f00374e46e00d08da93c9516bfa7b4f02252f956261af5ce82a3db5faa2bea4e",
+      "bytes": 4120
+    },
+    {
+      "path": "src/ov003/WorldMap_HideMenuButtonOnAuctionPhaseMismatch.c",
+      "sha256": "124e534585fa6f88f2747ea051f2ea248f2e4fc31718bcd820e8ad08ec22c77c",
+      "bytes": 678
+    },
+    {
+      "path": "src/ov003/WorldMap_UpdateNodeInfoPanel.c",
+      "sha256": "7bcac5f221148e99a47fb5c408cebe786b7127ddb290c210989950ae937068a7",
+      "bytes": 4276
+    },
+    {
+      "path": "src/ov003/WorldMap_UpdateAuctionState.c",
+      "sha256": "4cee3d5619d8ca80c3671a52203a2cb14850693fe070106b6bf270689b3b8e38",
+      "bytes": 3247
+    },
+    {
+      "path": "src/ov003/WorldMap_TryAddBidder.c",
+      "sha256": "7ff04913e3702e3047543e2b569e37d557a12a4e8b62f95ac94a6c5be7588c9d",
+      "bytes": 749
+    },
+    {
+      "path": "src/ov003/WorldMap_UpdateNodeStateEffect.c",
+      "sha256": "88a9acbe492f6c21b5d4a793afaccd9581a21dd57ffd649c9d1d7c1962f46524",
+      "bytes": 5022
+    },
+    {
+      "path": "src/main/func_020e8a70.c",
+      "sha256": "0e27b2222f86cdcd651de1f52d70ba6ed5835dbe2c200fa97bd65f19c72d23cd",
+      "bytes": 164
+    },
+    {
+      "path": "src/main/func_020e89b4.c",
+      "sha256": "7ebbc6fd5059ec19246d6531188e7c6e7c976a45903e200114340ca2759affa0",
+      "bytes": 570
+    },
+    {
+      "path": "src/main/func_02100d28.c",
+      "sha256": "127932f8060374940f39b8ff08beb58c4a29a9e283f38cdeaed025c203510641",
+      "bytes": 633
+    },
+    {
+      "path": "src/main/func_020e88e8.c",
+      "sha256": "5542c1f2210a67b386019c2fa5283d3ad92a04d330b5add31485f849d657c6c6",
+      "bytes": 146
+    },
+    {
+      "path": "src/main/func_02091f4c.c",
+      "sha256": "e67fbff02af85881cb0b57fd61084229c52074fddf5b3ff6f1160af5960605e9",
+      "bytes": 682
+    },
+    {
+      "path": "src/main/func_020e8948.c",
+      "sha256": "262ea57b530389b011b424637f31bdc005a1dae2ac0a4c3363ea54a93cf6616b",
+      "bytes": 167
+    },
+    {
+      "path": "src/main/func_020cb7a8.c",
+      "sha256": "8052a8ef2faf51e6ebc35e7ec89fbb032bdad6fdc4906ee9d77fb8d513400a95",
+      "bytes": 283
+    },
+    {
+      "path": "src/main/func_02100c70.c",
+      "sha256": "02066b05c903e159a0462cda00efd4f9b4856f1e4a251e5d3a8b37d3ab5fbfe4",
+      "bytes": 1125
+    },
+    {
+      "path": "src/main/func_020d3b40.c",
+      "sha256": "5410b31664e133f1439221f1ccdc71b1a4523ff3dfdcb792c14981179721c9c0",
+      "bytes": 127
+    },
+    {
+      "path": "src/main/func_020cb6c4.c",
+      "sha256": "7493fb5e0ab01846526c08535252a6e6365abcdd564e6a5887d32bb707bfc615",
+      "bytes": 285
+    },
+    {
+      "path": "src/main/func_020ef450.c",
+      "sha256": "b176c80eed17b0c6577a7023c3cb8fda29d45cc8bed35ecd0a9649cb0f39529a",
+      "bytes": 156
+    }
+  ],
+  "all26_current_and_commit_bytes_exact": true,
+  "prepared_stage": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/source_stage.json",
+    "sha256": "d626b83a42a2ffa8bc78430a6add2bdcbd3bc9da1eda2e2ebbcac61c227ef16e",
+    "bytes": 7926
+  },
+  "external_sidecar_before": {
+    "path": "src/ov003/WorldMap_BuildRouteTree.c.b",
+    "sha256": "10fa9a44842a3090a9cd8910f105e985ead0cfef570a5dc6814a15c151a41e43",
+    "bytes": 2365
+  },
+  "external_sidecar_current": {
+    "path": "src/ov003/WorldMap_BuildRouteTree.c.b",
+    "sha256": "e0dba6a5eaeb616b0907f31c0c4936193b0e25828bb734b4c58291d8ce2fd181",
+    "bytes": 2437
+  },
+  "external_sidecar_changed_since_preparation": true,
+  "sidecar_not_in_models": true,
+  "notice": "Root reports Gate3 PASS. This bridge independently verifies26source hashes and sidecar commit hash only;it does not claim an author-run full build or gate replay.",
+  "current_registry": {
+    "original": {
+      "path": "tools/renames.txt",
+      "sha256": "d9044b1e6f72cb01305690ab401f4a76edd5bcc1671f53d71fed0075901c635f",
+      "bytes": 151041
+    },
+    "copy": {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/final_inputs/tools/renames.txt",
+      "sha256": "d9044b1e6f72cb01305690ab401f4a76edd5bcc1671f53d71fed0075901c635f",
+      "bytes": 151041
+    }
+  },
+  "current_canonical": {
+    "original": {
+      "path": "docs/research/names/verified-2026-11-23.tsv",
+      "sha256": "c85ed2c4a0f504c50b487ac0e4ac5216d9b00af43bfb4980fe62dde2106d17a4",
+      "bytes": 697301
+    },
+    "copy": {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/final_inputs/docs/research/names/verified-2026-11-23.tsv",
+      "sha256": "c85ed2c4a0f504c50b487ac0e4ac5216d9b00af43bfb4980fe62dde2106d17a4",
+      "bytes": 697301
+    }
+  },
+  "root_scratch_is_unapplied": true,
+  "read_only_git": "Only rev-parse/show for exact named landed commit;no Git mutation."
+}

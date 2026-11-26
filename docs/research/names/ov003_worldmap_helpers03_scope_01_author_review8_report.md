@@ -1,0 +1,1 @@
+Prepared Scope76 author core:14types23fields28locals11params,11complete tags,205observations118retained,11productive.26currentcomplete models/21images/native originals and all23numeric spans pinned. Frozen map unchanged;Root scratch and independent semantic gates are pending external inputs. No hypothetical-source/compiler/native/application claim.

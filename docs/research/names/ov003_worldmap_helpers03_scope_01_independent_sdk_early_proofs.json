@@ -1,0 +1,3362 @@
+{
+  "status": "PASS_EARLY_SEMANTIC_AND_NUMERIC_BINDING_SCREEN",
+  "map": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/map.tsv",
+    "sha256": "8e89b503d11b235e3d9e0361392100d83b5096be1629f51826f14b1209226ec1",
+    "bytes": 18101
+  },
+  "plan": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/semantic_plan.json",
+    "sha256": "077ca6a3d92fc9abaf922ee62a60ff4231ceec8d18b0d20b6c5aad19c49114d5",
+    "bytes": 37570
+  },
+  "early_component": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/early_component.json",
+    "sha256": "805bfe729ff9b47d6ccad0a1bc54e951d246e25c766810a8e86b43836a7ca32e",
+    "bytes": 1761
+  },
+  "mandatory_author_precision": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/early_precision.json",
+    "sha256": "ef21c2514516240920de1d8eef042e711ee08e6efc3ed54b6323e11f5a0c24b4",
+    "bytes": 7562
+  },
+  "observations205": 205,
+  "primary76": 76,
+  "categories": {
+    "type": 14,
+    "field": 23,
+    "local": 28,
+    "param": 11
+  },
+  "selected_observations87": 87,
+  "retained118": [
+    {
+      "index": 0,
+      "owner": "WorldMap_AreNodeRemovalTransitionsIdle",
+      "scope": "field:E.pad0",
+      "old": "pad0",
+      "declared_type": "u8[2]",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AreNodeRemovalTransitionsIdle.decls.tsv",
+        "sha256": "536112c94ade16eae00a3d0914848afd859944b83fdbdc6ef60dac488b2b12e6",
+        "bytes": 812
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 2,
+      "owner": "WorldMap_AreNodeRemovalTransitionsIdle",
+      "scope": "field:E.pad",
+      "old": "pad",
+      "declared_type": "u8[44]",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AreNodeRemovalTransitionsIdle.decls.tsv",
+        "sha256": "536112c94ade16eae00a3d0914848afd859944b83fdbdc6ef60dac488b2b12e6",
+        "bytes": 812
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 4,
+      "owner": "WorldMap_AreNodeRemovalTransitionsIdle",
+      "scope": "field:G.pad",
+      "old": "pad",
+      "declared_type": "u8[32768]",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AreNodeRemovalTransitionsIdle.decls.tsv",
+        "sha256": "536112c94ade16eae00a3d0914848afd859944b83fdbdc6ef60dac488b2b12e6",
+        "bytes": 812
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 5,
+      "owner": "WorldMap_AreNodeRemovalTransitionsIdle",
+      "scope": "field:G.pad2",
+      "old": "pad2",
+      "declared_type": "u8[864]",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AreNodeRemovalTransitionsIdle.decls.tsv",
+        "sha256": "536112c94ade16eae00a3d0914848afd859944b83fdbdc6ef60dac488b2b12e6",
+        "bytes": 812
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 10,
+      "owner": "WorldMap_AreNodeRemovalTransitionsIdle",
+      "scope": "local:WorldMap_AreNodeRemovalTransitionsIdle:line11",
+      "old": "i",
+      "declared_type": "s32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AreNodeRemovalTransitionsIdle.decls.tsv",
+        "sha256": "536112c94ade16eae00a3d0914848afd859944b83fdbdc6ef60dac488b2b12e6",
+        "bytes": 812
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 12,
+      "owner": "WorldMap_ProcessPendingActions",
+      "scope": "field:P.pad",
+      "old": "pad",
+      "declared_type": "u8[156]",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ProcessPendingActions.decls.tsv",
+        "sha256": "43252133f6af22f5d85c72f4a1c16c89b49b57412495d782e964ef1b2c2bbe37",
+        "bytes": 2495
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 16,
+      "owner": "WorldMap_ProcessPendingActions",
+      "scope": "field:G.pad0",
+      "old": "pad0",
+      "declared_type": "u8[33681]",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ProcessPendingActions.decls.tsv",
+        "sha256": "43252133f6af22f5d85c72f4a1c16c89b49b57412495d782e964ef1b2c2bbe37",
+        "bytes": 2495
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 17,
+      "owner": "WorldMap_ProcessPendingActions",
+      "scope": "field:G.b8391",
+      "old": "b8391",
+      "declared_type": "s8",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ProcessPendingActions.decls.tsv",
+        "sha256": "43252133f6af22f5d85c72f4a1c16c89b49b57412495d782e964ef1b2c2bbe37",
+        "bytes": 2495
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 18,
+      "owner": "WorldMap_ProcessPendingActions",
+      "scope": "field:G.b8392",
+      "old": "b8392",
+      "declared_type": "s8",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ProcessPendingActions.decls.tsv",
+        "sha256": "43252133f6af22f5d85c72f4a1c16c89b49b57412495d782e964ef1b2c2bbe37",
+        "bytes": 2495
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 19,
+      "owner": "WorldMap_ProcessPendingActions",
+      "scope": "field:G.b8393",
+      "old": "b8393",
+      "declared_type": "s8",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ProcessPendingActions.decls.tsv",
+        "sha256": "43252133f6af22f5d85c72f4a1c16c89b49b57412495d782e964ef1b2c2bbe37",
+        "bytes": 2495
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 21,
+      "owner": "WorldMap_ProcessPendingActions",
+      "scope": "param:WorldMap_FadeOutAndUnloadMusic",
+      "old": "a",
+      "declared_type": "u32 *",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ProcessPendingActions.decls.tsv",
+        "sha256": "43252133f6af22f5d85c72f4a1c16c89b49b57412495d782e964ef1b2c2bbe37",
+        "bytes": 2495
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 22,
+      "owner": "WorldMap_ProcessPendingActions",
+      "scope": "param:WorldMap_FadeOutAndUnloadMusic",
+      "old": "b",
+      "declared_type": "u32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ProcessPendingActions.decls.tsv",
+        "sha256": "43252133f6af22f5d85c72f4a1c16c89b49b57412495d782e964ef1b2c2bbe37",
+        "bytes": 2495
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 23,
+      "owner": "WorldMap_ProcessPendingActions",
+      "scope": "param:WorldMap_LoadAndStartMusic",
+      "old": "a",
+      "declared_type": "u32 *",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ProcessPendingActions.decls.tsv",
+        "sha256": "43252133f6af22f5d85c72f4a1c16c89b49b57412495d782e964ef1b2c2bbe37",
+        "bytes": 2495
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 24,
+      "owner": "WorldMap_ProcessPendingActions",
+      "scope": "param:WorldMap_LoadAndStartMusic",
+      "old": "b",
+      "declared_type": "u32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ProcessPendingActions.decls.tsv",
+        "sha256": "43252133f6af22f5d85c72f4a1c16c89b49b57412495d782e964ef1b2c2bbe37",
+        "bytes": 2495
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 25,
+      "owner": "WorldMap_ProcessPendingActions",
+      "scope": "param:WorldMap_SetMenuButtonVisible",
+      "old": "a",
+      "declared_type": "u32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ProcessPendingActions.decls.tsv",
+        "sha256": "43252133f6af22f5d85c72f4a1c16c89b49b57412495d782e964ef1b2c2bbe37",
+        "bytes": 2495
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 26,
+      "owner": "WorldMap_ProcessPendingActions",
+      "scope": "param:WorldMap_DestroyNodeLabel",
+      "old": "a",
+      "declared_type": "u32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ProcessPendingActions.decls.tsv",
+        "sha256": "43252133f6af22f5d85c72f4a1c16c89b49b57412495d782e964ef1b2c2bbe37",
+        "bytes": 2495
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 27,
+      "owner": "WorldMap_ProcessPendingActions",
+      "scope": "param:WorldMap_SetNodeInfoPanelVisible",
+      "old": "a",
+      "declared_type": "u32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ProcessPendingActions.decls.tsv",
+        "sha256": "43252133f6af22f5d85c72f4a1c16c89b49b57412495d782e964ef1b2c2bbe37",
+        "bytes": 2495
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 28,
+      "owner": "WorldMap_ProcessPendingActions",
+      "scope": "param:WorldMap_SetAreaInfoPanelVisible",
+      "old": "a",
+      "declared_type": "u32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ProcessPendingActions.decls.tsv",
+        "sha256": "43252133f6af22f5d85c72f4a1c16c89b49b57412495d782e964ef1b2c2bbe37",
+        "bytes": 2495
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 29,
+      "owner": "WorldMap_ProcessPendingActions",
+      "scope": "param:func_02100d28",
+      "old": "a",
+      "declared_type": "u32 *",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ProcessPendingActions.decls.tsv",
+        "sha256": "43252133f6af22f5d85c72f4a1c16c89b49b57412495d782e964ef1b2c2bbe37",
+        "bytes": 2495
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 30,
+      "owner": "WorldMap_ProcessPendingActions",
+      "scope": "param:SaveData_GetByteVariable",
+      "old": "a",
+      "declared_type": "u32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ProcessPendingActions.decls.tsv",
+        "sha256": "43252133f6af22f5d85c72f4a1c16c89b49b57412495d782e964ef1b2c2bbe37",
+        "bytes": 2495
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 31,
+      "owner": "WorldMap_ProcessPendingActions",
+      "scope": "param:SaveData_SetFlag",
+      "old": "a",
+      "declared_type": "u32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ProcessPendingActions.decls.tsv",
+        "sha256": "43252133f6af22f5d85c72f4a1c16c89b49b57412495d782e964ef1b2c2bbe37",
+        "bytes": 2495
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 32,
+      "owner": "WorldMap_ProcessPendingActions",
+      "scope": "param:SaveData_SetFlag",
+      "old": "b",
+      "declared_type": "u32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ProcessPendingActions.decls.tsv",
+        "sha256": "43252133f6af22f5d85c72f4a1c16c89b49b57412495d782e964ef1b2c2bbe37",
+        "bytes": 2495
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 33,
+      "owner": "WorldMap_ProcessPendingActions",
+      "scope": "param:func_02091f4c",
+      "old": "a",
+      "declared_type": "s32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ProcessPendingActions.decls.tsv",
+        "sha256": "43252133f6af22f5d85c72f4a1c16c89b49b57412495d782e964ef1b2c2bbe37",
+        "bytes": 2495
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 34,
+      "owner": "WorldMap_ProcessPendingActions",
+      "scope": "param:func_020cab04",
+      "old": "a",
+      "declared_type": "u32 *",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ProcessPendingActions.decls.tsv",
+        "sha256": "43252133f6af22f5d85c72f4a1c16c89b49b57412495d782e964ef1b2c2bbe37",
+        "bytes": 2495
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 35,
+      "owner": "WorldMap_ProcessPendingActions",
+      "scope": "param:func_020cab04",
+      "old": "b",
+      "declared_type": "u32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ProcessPendingActions.decls.tsv",
+        "sha256": "43252133f6af22f5d85c72f4a1c16c89b49b57412495d782e964ef1b2c2bbe37",
+        "bytes": 2495
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 36,
+      "owner": "WorldMap_ProcessPendingActions",
+      "scope": "param:func_020caa84",
+      "old": "a",
+      "declared_type": "u32 *",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ProcessPendingActions.decls.tsv",
+        "sha256": "43252133f6af22f5d85c72f4a1c16c89b49b57412495d782e964ef1b2c2bbe37",
+        "bytes": 2495
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 37,
+      "owner": "WorldMap_ProcessPendingActions",
+      "scope": "param:func_020caa84",
+      "old": "b",
+      "declared_type": "u32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ProcessPendingActions.decls.tsv",
+        "sha256": "43252133f6af22f5d85c72f4a1c16c89b49b57412495d782e964ef1b2c2bbe37",
+        "bytes": 2495
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 38,
+      "owner": "WorldMap_ProcessPendingActions",
+      "scope": "param:WorldMap_PlayFlaggedMusicAndEffect",
+      "old": "a",
+      "declared_type": "u32 *",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ProcessPendingActions.decls.tsv",
+        "sha256": "43252133f6af22f5d85c72f4a1c16c89b49b57412495d782e964ef1b2c2bbe37",
+        "bytes": 2495
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 42,
+      "owner": "WorldMap_ProcessPendingActions",
+      "scope": "local:WorldMap_ProcessPendingActions:line31",
+      "old": "ret",
+      "declared_type": "u32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ProcessPendingActions.decls.tsv",
+        "sha256": "43252133f6af22f5d85c72f4a1c16c89b49b57412495d782e964ef1b2c2bbe37",
+        "bytes": 2495
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 49,
+      "owner": "WorldMap_ProcessNodeEventActions",
+      "scope": "field:E.pad",
+      "old": "pad",
+      "declared_type": "u8[20]",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ProcessNodeEventActions.decls.tsv",
+        "sha256": "b6783c1a3375601b033fe08619ea9845387090eed0adb0a1244f46d54a65c4f0",
+        "bytes": 1460
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 50,
+      "owner": "WorldMap_ProcessNodeEventActions",
+      "scope": "field:E.kind",
+      "old": "kind",
+      "declared_type": "s32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ProcessNodeEventActions.decls.tsv",
+        "sha256": "b6783c1a3375601b033fe08619ea9845387090eed0adb0a1244f46d54a65c4f0",
+        "bytes": 1460
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 51,
+      "owner": "WorldMap_ProcessNodeEventActions",
+      "scope": "field:E.pad2",
+      "old": "pad2",
+      "declared_type": "u8[24]",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ProcessNodeEventActions.decls.tsv",
+        "sha256": "b6783c1a3375601b033fe08619ea9845387090eed0adb0a1244f46d54a65c4f0",
+        "bytes": 1460
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 54,
+      "owner": "WorldMap_ProcessNodeEventActions",
+      "scope": "field:G.pad0",
+      "old": "pad0",
+      "declared_type": "u8[33632]",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ProcessNodeEventActions.decls.tsv",
+        "sha256": "b6783c1a3375601b033fe08619ea9845387090eed0adb0a1244f46d54a65c4f0",
+        "bytes": 1460
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 57,
+      "owner": "WorldMap_ProcessNodeEventActions",
+      "scope": "param:func_02091f4c",
+      "old": "a",
+      "declared_type": "u32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ProcessNodeEventActions.decls.tsv",
+        "sha256": "b6783c1a3375601b033fe08619ea9845387090eed0adb0a1244f46d54a65c4f0",
+        "bytes": 1460
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 58,
+      "owner": "WorldMap_ProcessNodeEventActions",
+      "scope": "param:WorldMap_PlaySound",
+      "old": "a",
+      "declared_type": "u32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ProcessNodeEventActions.decls.tsv",
+        "sha256": "b6783c1a3375601b033fe08619ea9845387090eed0adb0a1244f46d54a65c4f0",
+        "bytes": 1460
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 59,
+      "owner": "WorldMap_ProcessNodeEventActions",
+      "scope": "param:WorldMap_ProcessPendingActions",
+      "old": "a",
+      "declared_type": "u32 *",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ProcessNodeEventActions.decls.tsv",
+        "sha256": "b6783c1a3375601b033fe08619ea9845387090eed0adb0a1244f46d54a65c4f0",
+        "bytes": 1460
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 60,
+      "owner": "WorldMap_ProcessNodeEventActions",
+      "scope": "param:WorldMap_ProcessPendingActions",
+      "old": "b",
+      "declared_type": "u32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ProcessNodeEventActions.decls.tsv",
+        "sha256": "b6783c1a3375601b033fe08619ea9845387090eed0adb0a1244f46d54a65c4f0",
+        "bytes": 1460
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 61,
+      "owner": "WorldMap_ProcessNodeEventActions",
+      "scope": "param:WorldMap_ProcessPendingActions",
+      "old": "c",
+      "declared_type": "s32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ProcessNodeEventActions.decls.tsv",
+        "sha256": "b6783c1a3375601b033fe08619ea9845387090eed0adb0a1244f46d54a65c4f0",
+        "bytes": 1460
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 62,
+      "owner": "WorldMap_ProcessNodeEventActions",
+      "scope": "param:WorldMap_SetMenuButtonVisible",
+      "old": "a",
+      "declared_type": "u32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ProcessNodeEventActions.decls.tsv",
+        "sha256": "b6783c1a3375601b033fe08619ea9845387090eed0adb0a1244f46d54a65c4f0",
+        "bytes": 1460
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 63,
+      "owner": "WorldMap_ProcessNodeEventActions",
+      "scope": "param:WorldMap_UpdateNodeStateEffects",
+      "old": "a",
+      "declared_type": "u32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ProcessNodeEventActions.decls.tsv",
+        "sha256": "b6783c1a3375601b033fe08619ea9845387090eed0adb0a1244f46d54a65c4f0",
+        "bytes": 1460
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 69,
+      "owner": "WorldMap_TryAddAssignedBidder",
+      "scope": "param:func_020cad30",
+      "old": "a",
+      "declared_type": "u32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_TryAddAssignedBidder.decls.tsv",
+        "sha256": "bf46de74d96496183a828962ad640c23f4aa6a6400958c75bb55033a800ddf21",
+        "bytes": 405
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 70,
+      "owner": "WorldMap_TryAddAssignedBidder",
+      "scope": "param:func_020e88e8",
+      "old": "a",
+      "declared_type": "u32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_TryAddAssignedBidder.decls.tsv",
+        "sha256": "bf46de74d96496183a828962ad640c23f4aa6a6400958c75bb55033a800ddf21",
+        "bytes": 405
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 71,
+      "owner": "WorldMap_TryAddAssignedBidder",
+      "scope": "param:WorldMap_TryAddBidder",
+      "old": "a",
+      "declared_type": "s32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_TryAddAssignedBidder.decls.tsv",
+        "sha256": "bf46de74d96496183a828962ad640c23f4aa6a6400958c75bb55033a800ddf21",
+        "bytes": 405
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 75,
+      "owner": "WorldMap_SeedAuctionBidderList",
+      "scope": "field:G.pad",
+      "old": "pad",
+      "declared_type": "u8[34988]",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_SeedAuctionBidderList.decls.tsv",
+        "sha256": "f180942e4af4b720507a2b3f7b9a294695a6c9062eeebdf83956dfee9a5b053f",
+        "bytes": 675
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 80,
+      "owner": "WorldMap_SeedAuctionBidderList",
+      "scope": "field:R.pad",
+      "old": "pad",
+      "declared_type": "u8[6]",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_SeedAuctionBidderList.decls.tsv",
+        "sha256": "f180942e4af4b720507a2b3f7b9a294695a6c9062eeebdf83956dfee9a5b053f",
+        "bytes": 675
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 81,
+      "owner": "WorldMap_SeedAuctionBidderList",
+      "scope": "field:R.b",
+      "old": "b",
+      "declared_type": "u8[6]",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_SeedAuctionBidderList.decls.tsv",
+        "sha256": "f180942e4af4b720507a2b3f7b9a294695a6c9062eeebdf83956dfee9a5b053f",
+        "bytes": 675
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 83,
+      "owner": "WorldMap_SeedAuctionBidderList",
+      "scope": "param:WorldMap_TryAddAssignedBidder",
+      "old": "a",
+      "declared_type": "u32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_SeedAuctionBidderList.decls.tsv",
+        "sha256": "f180942e4af4b720507a2b3f7b9a294695a6c9062eeebdf83956dfee9a5b053f",
+        "bytes": 675
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 85,
+      "owner": "WorldMap_CountAssignmentsByBidder",
+      "scope": "param:SaveData_GetByteVariable",
+      "old": "a",
+      "declared_type": "u32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_CountAssignmentsByBidder.decls.tsv",
+        "sha256": "2ee319af0ed81fb656b918b2de6b3d0dc729adae23106d3d6259fcbe3afa8a16",
+        "bytes": 590
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 88,
+      "owner": "WorldMap_CountAssignmentsByBidder",
+      "scope": "local:WorldMap_CountAssignmentsByBidder:line12",
+      "old": "i",
+      "declared_type": "s32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_CountAssignmentsByBidder.decls.tsv",
+        "sha256": "2ee319af0ed81fb656b918b2de6b3d0dc729adae23106d3d6259fcbe3afa8a16",
+        "bytes": 590
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 89,
+      "owner": "WorldMap_CountAssignmentsByBidder",
+      "scope": "local:WorldMap_CountAssignmentsByBidder:line12",
+      "old": "k",
+      "declared_type": "s32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_CountAssignmentsByBidder.decls.tsv",
+        "sha256": "2ee319af0ed81fb656b918b2de6b3d0dc729adae23106d3d6259fcbe3afa8a16",
+        "bytes": 590
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 92,
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "scope": "field:G.pad",
+      "old": "pad",
+      "declared_type": "u8[34988]",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AddAuctionBidderCandidates.decls.tsv",
+        "sha256": "9b104412b21645483d692fde44045d494c33676d8caadd5df7020513cbc50b19",
+        "bytes": 3080
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 97,
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "scope": "field:A.h0",
+      "old": "h0",
+      "declared_type": "u16",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AddAuctionBidderCandidates.decls.tsv",
+        "sha256": "9b104412b21645483d692fde44045d494c33676d8caadd5df7020513cbc50b19",
+        "bytes": 3080
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 99,
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "scope": "field:A.b4",
+      "old": "b4",
+      "declared_type": "u8",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AddAuctionBidderCandidates.decls.tsv",
+        "sha256": "9b104412b21645483d692fde44045d494c33676d8caadd5df7020513cbc50b19",
+        "bytes": 3080
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 105,
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "scope": "field:A.rest",
+      "old": "rest",
+      "declared_type": "u8[38]",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AddAuctionBidderCandidates.decls.tsv",
+        "sha256": "9b104412b21645483d692fde44045d494c33676d8caadd5df7020513cbc50b19",
+        "bytes": 3080
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 109,
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "scope": "field:B.pad1",
+      "old": "pad1",
+      "declared_type": "u8[7]",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AddAuctionBidderCandidates.decls.tsv",
+        "sha256": "9b104412b21645483d692fde44045d494c33676d8caadd5df7020513cbc50b19",
+        "bytes": 3080
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 115,
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "scope": "field:B.bd",
+      "old": "bd",
+      "declared_type": "u8",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AddAuctionBidderCandidates.decls.tsv",
+        "sha256": "9b104412b21645483d692fde44045d494c33676d8caadd5df7020513cbc50b19",
+        "bytes": 3080
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 116,
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "scope": "field:B.be",
+      "old": "be",
+      "declared_type": "u8",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AddAuctionBidderCandidates.decls.tsv",
+        "sha256": "9b104412b21645483d692fde44045d494c33676d8caadd5df7020513cbc50b19",
+        "bytes": 3080
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 117,
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "scope": "field:B.padf",
+      "old": "padf",
+      "declared_type": "u8",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AddAuctionBidderCandidates.decls.tsv",
+        "sha256": "9b104412b21645483d692fde44045d494c33676d8caadd5df7020513cbc50b19",
+        "bytes": 3080
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 119,
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "scope": "param:func_020cb7a8",
+      "old": "a",
+      "declared_type": "u32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AddAuctionBidderCandidates.decls.tsv",
+        "sha256": "9b104412b21645483d692fde44045d494c33676d8caadd5df7020513cbc50b19",
+        "bytes": 3080
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 120,
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "scope": "param:func_020e89b4",
+      "old": "a",
+      "declared_type": "u32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AddAuctionBidderCandidates.decls.tsv",
+        "sha256": "9b104412b21645483d692fde44045d494c33676d8caadd5df7020513cbc50b19",
+        "bytes": 3080
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 121,
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "scope": "param:func_020cb6c4",
+      "old": "a",
+      "declared_type": "u32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AddAuctionBidderCandidates.decls.tsv",
+        "sha256": "9b104412b21645483d692fde44045d494c33676d8caadd5df7020513cbc50b19",
+        "bytes": 3080
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 122,
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "scope": "param:SaveData_GetFlag",
+      "old": "a",
+      "declared_type": "u16",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AddAuctionBidderCandidates.decls.tsv",
+        "sha256": "9b104412b21645483d692fde44045d494c33676d8caadd5df7020513cbc50b19",
+        "bytes": 3080
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 123,
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "scope": "param:func_020cad30",
+      "old": "a",
+      "declared_type": "u32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AddAuctionBidderCandidates.decls.tsv",
+        "sha256": "9b104412b21645483d692fde44045d494c33676d8caadd5df7020513cbc50b19",
+        "bytes": 3080
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 124,
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "scope": "param:SaveData_GetByteVariable",
+      "old": "a",
+      "declared_type": "u16",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AddAuctionBidderCandidates.decls.tsv",
+        "sha256": "9b104412b21645483d692fde44045d494c33676d8caadd5df7020513cbc50b19",
+        "bytes": 3080
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 125,
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "scope": "param:func_020cb738",
+      "old": "a",
+      "declared_type": "u32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AddAuctionBidderCandidates.decls.tsv",
+        "sha256": "9b104412b21645483d692fde44045d494c33676d8caadd5df7020513cbc50b19",
+        "bytes": 3080
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 126,
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "scope": "param:Rand_NextU32",
+      "old": "a",
+      "declared_type": "u32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AddAuctionBidderCandidates.decls.tsv",
+        "sha256": "9b104412b21645483d692fde44045d494c33676d8caadd5df7020513cbc50b19",
+        "bytes": 3080
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 127,
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "scope": "param:WorldMap_TryAddBidder",
+      "old": "a",
+      "declared_type": "u32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AddAuctionBidderCandidates.decls.tsv",
+        "sha256": "9b104412b21645483d692fde44045d494c33676d8caadd5df7020513cbc50b19",
+        "bytes": 3080
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 129,
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "scope": "local:WorldMap_AddAuctionBidderCandidates:line22",
+      "old": "t",
+      "declared_type": "s32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AddAuctionBidderCandidates.decls.tsv",
+        "sha256": "9b104412b21645483d692fde44045d494c33676d8caadd5df7020513cbc50b19",
+        "bytes": 3080
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 133,
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "scope": "local:WorldMap_AddAuctionBidderCandidates:line26",
+      "old": "found",
+      "declared_type": "s32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AddAuctionBidderCandidates.decls.tsv",
+        "sha256": "9b104412b21645483d692fde44045d494c33676d8caadd5df7020513cbc50b19",
+        "bytes": 3080
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 134,
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "scope": "local:WorldMap_AddAuctionBidderCandidates:line27",
+      "old": "idx",
+      "declared_type": "s32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AddAuctionBidderCandidates.decls.tsv",
+        "sha256": "9b104412b21645483d692fde44045d494c33676d8caadd5df7020513cbc50b19",
+        "bytes": 3080
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 135,
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "scope": "local:WorldMap_AddAuctionBidderCandidates:line28",
+      "old": "one",
+      "declared_type": "s32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AddAuctionBidderCandidates.decls.tsv",
+        "sha256": "9b104412b21645483d692fde44045d494c33676d8caadd5df7020513cbc50b19",
+        "bytes": 3080
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 136,
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "scope": "local:WorldMap_AddAuctionBidderCandidates:line29",
+      "old": "pass",
+      "declared_type": "s32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AddAuctionBidderCandidates.decls.tsv",
+        "sha256": "9b104412b21645483d692fde44045d494c33676d8caadd5df7020513cbc50b19",
+        "bytes": 3080
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 137,
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "scope": "local:WorldMap_AddAuctionBidderCandidates:line30",
+      "old": "lim",
+      "declared_type": "u32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AddAuctionBidderCandidates.decls.tsv",
+        "sha256": "9b104412b21645483d692fde44045d494c33676d8caadd5df7020513cbc50b19",
+        "bytes": 3080
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 138,
+      "owner": "WorldMap_BuildAuctionBidderList",
+      "scope": "param:WorldMap_SeedAuctionBidderList",
+      "old": "a",
+      "declared_type": "u32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_BuildAuctionBidderList.decls.tsv",
+        "sha256": "ec82c3c016783f9895b35f5ea6e5550e553cdcdecb028e89e97556f46f510688",
+        "bytes": 464
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 139,
+      "owner": "WorldMap_BuildAuctionBidderList",
+      "scope": "param:WorldMap_AddAuctionBidderCandidates",
+      "old": "a",
+      "declared_type": "u32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_BuildAuctionBidderList.decls.tsv",
+        "sha256": "ec82c3c016783f9895b35f5ea6e5550e553cdcdecb028e89e97556f46f510688",
+        "bytes": 464
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 143,
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "scope": "type",
+      "old": "F",
+      "declared_type": "",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ResetAuctionPhaseFlags.decls.tsv",
+        "sha256": "9d1f3bfc77c372a853684cd0322631472a610ed6429f332b08f035c9f62c879f",
+        "bytes": 1030
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 144,
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "scope": "field:F.f0",
+      "old": "f0",
+      "declared_type": "u8",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ResetAuctionPhaseFlags.decls.tsv",
+        "sha256": "9d1f3bfc77c372a853684cd0322631472a610ed6429f332b08f035c9f62c879f",
+        "bytes": 1030
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 145,
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "scope": "field:F.f1",
+      "old": "f1",
+      "declared_type": "u8",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ResetAuctionPhaseFlags.decls.tsv",
+        "sha256": "9d1f3bfc77c372a853684cd0322631472a610ed6429f332b08f035c9f62c879f",
+        "bytes": 1030
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 146,
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "scope": "field:F.rest",
+      "old": "rest",
+      "declared_type": "u8",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ResetAuctionPhaseFlags.decls.tsv",
+        "sha256": "9d1f3bfc77c372a853684cd0322631472a610ed6429f332b08f035c9f62c879f",
+        "bytes": 1030
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 147,
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "scope": "type",
+      "old": "F",
+      "declared_type": "struct F",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ResetAuctionPhaseFlags.decls.tsv",
+        "sha256": "9d1f3bfc77c372a853684cd0322631472a610ed6429f332b08f035c9f62c879f",
+        "bytes": 1030
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 148,
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "scope": "param:func_020e89b4",
+      "old": "a",
+      "declared_type": "u32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ResetAuctionPhaseFlags.decls.tsv",
+        "sha256": "9d1f3bfc77c372a853684cd0322631472a610ed6429f332b08f035c9f62c879f",
+        "bytes": 1030
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 149,
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "scope": "param:func_020e8a70",
+      "old": "a",
+      "declared_type": "u32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ResetAuctionPhaseFlags.decls.tsv",
+        "sha256": "9d1f3bfc77c372a853684cd0322631472a610ed6429f332b08f035c9f62c879f",
+        "bytes": 1030
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 150,
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "scope": "param:SaveData_SetByteVariable",
+      "old": "a",
+      "declared_type": "u32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ResetAuctionPhaseFlags.decls.tsv",
+        "sha256": "9d1f3bfc77c372a853684cd0322631472a610ed6429f332b08f035c9f62c879f",
+        "bytes": 1030
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 151,
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "scope": "param:SaveData_SetByteVariable",
+      "old": "b",
+      "declared_type": "u32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ResetAuctionPhaseFlags.decls.tsv",
+        "sha256": "9d1f3bfc77c372a853684cd0322631472a610ed6429f332b08f035c9f62c879f",
+        "bytes": 1030
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 152,
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "scope": "param:SaveData_SetFlag",
+      "old": "a",
+      "declared_type": "u32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ResetAuctionPhaseFlags.decls.tsv",
+        "sha256": "9d1f3bfc77c372a853684cd0322631472a610ed6429f332b08f035c9f62c879f",
+        "bytes": 1030
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 153,
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "scope": "param:SaveData_SetFlag",
+      "old": "b",
+      "declared_type": "u32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ResetAuctionPhaseFlags.decls.tsv",
+        "sha256": "9d1f3bfc77c372a853684cd0322631472a610ed6429f332b08f035c9f62c879f",
+        "bytes": 1030
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 155,
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "scope": "local:WorldMap_ResetAuctionPhaseFlags:line13",
+      "old": "n",
+      "declared_type": "s32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ResetAuctionPhaseFlags.decls.tsv",
+        "sha256": "9d1f3bfc77c372a853684cd0322631472a610ed6429f332b08f035c9f62c879f",
+        "bytes": 1030
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 156,
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "scope": "local:WorldMap_ResetAuctionPhaseFlags:line14",
+      "old": "i",
+      "declared_type": "s32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ResetAuctionPhaseFlags.decls.tsv",
+        "sha256": "9d1f3bfc77c372a853684cd0322631472a610ed6429f332b08f035c9f62c879f",
+        "bytes": 1030
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 159,
+      "owner": "WorldMap_AssignAuctionBidders",
+      "scope": "field:W.pad",
+      "old": "pad",
+      "declared_type": "u8[156]",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AssignAuctionBidders.decls.tsv",
+        "sha256": "408ef9929072abfbf1e347224993b97f725746d6ba3c42a6f302b6dad5dc84ae",
+        "bytes": 2650
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 160,
+      "owner": "WorldMap_AssignAuctionBidders",
+      "scope": "field:W.f0",
+      "old": "f0",
+      "declared_type": "u8",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AssignAuctionBidders.decls.tsv",
+        "sha256": "408ef9929072abfbf1e347224993b97f725746d6ba3c42a6f302b6dad5dc84ae",
+        "bytes": 2650
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 161,
+      "owner": "WorldMap_AssignAuctionBidders",
+      "scope": "field:W.f1",
+      "old": "f1",
+      "declared_type": "u8",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AssignAuctionBidders.decls.tsv",
+        "sha256": "408ef9929072abfbf1e347224993b97f725746d6ba3c42a6f302b6dad5dc84ae",
+        "bytes": 2650
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 162,
+      "owner": "WorldMap_AssignAuctionBidders",
+      "scope": "field:W.f2",
+      "old": "f2",
+      "declared_type": "u8",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AssignAuctionBidders.decls.tsv",
+        "sha256": "408ef9929072abfbf1e347224993b97f725746d6ba3c42a6f302b6dad5dc84ae",
+        "bytes": 2650
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 163,
+      "owner": "WorldMap_AssignAuctionBidders",
+      "scope": "field:W.f3",
+      "old": "f3",
+      "declared_type": "u8",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AssignAuctionBidders.decls.tsv",
+        "sha256": "408ef9929072abfbf1e347224993b97f725746d6ba3c42a6f302b6dad5dc84ae",
+        "bytes": 2650
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 164,
+      "owner": "WorldMap_AssignAuctionBidders",
+      "scope": "field:W.f4",
+      "old": "f4",
+      "declared_type": "u8",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AssignAuctionBidders.decls.tsv",
+        "sha256": "408ef9929072abfbf1e347224993b97f725746d6ba3c42a6f302b6dad5dc84ae",
+        "bytes": 2650
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 165,
+      "owner": "WorldMap_AssignAuctionBidders",
+      "scope": "field:W.f5",
+      "old": "f5",
+      "declared_type": "u8",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AssignAuctionBidders.decls.tsv",
+        "sha256": "408ef9929072abfbf1e347224993b97f725746d6ba3c42a6f302b6dad5dc84ae",
+        "bytes": 2650
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 168,
+      "owner": "WorldMap_AssignAuctionBidders",
+      "scope": "field:P.pad",
+      "old": "pad",
+      "declared_type": "u8[13]",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AssignAuctionBidders.decls.tsv",
+        "sha256": "408ef9929072abfbf1e347224993b97f725746d6ba3c42a6f302b6dad5dc84ae",
+        "bytes": 2650
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 171,
+      "owner": "WorldMap_AssignAuctionBidders",
+      "scope": "param:func_020cb7a8",
+      "old": "a",
+      "declared_type": "u32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AssignAuctionBidders.decls.tsv",
+        "sha256": "408ef9929072abfbf1e347224993b97f725746d6ba3c42a6f302b6dad5dc84ae",
+        "bytes": 2650
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 172,
+      "owner": "WorldMap_AssignAuctionBidders",
+      "scope": "param:func_020cb738",
+      "old": "a",
+      "declared_type": "u32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AssignAuctionBidders.decls.tsv",
+        "sha256": "408ef9929072abfbf1e347224993b97f725746d6ba3c42a6f302b6dad5dc84ae",
+        "bytes": 2650
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 173,
+      "owner": "WorldMap_AssignAuctionBidders",
+      "scope": "param:func_020cb6c4",
+      "old": "a",
+      "declared_type": "u32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AssignAuctionBidders.decls.tsv",
+        "sha256": "408ef9929072abfbf1e347224993b97f725746d6ba3c42a6f302b6dad5dc84ae",
+        "bytes": 2650
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 174,
+      "owner": "WorldMap_AssignAuctionBidders",
+      "scope": "param:WorldMap_BuildAuctionBidderList",
+      "old": "a",
+      "declared_type": "s32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AssignAuctionBidders.decls.tsv",
+        "sha256": "408ef9929072abfbf1e347224993b97f725746d6ba3c42a6f302b6dad5dc84ae",
+        "bytes": 2650
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 175,
+      "owner": "WorldMap_AssignAuctionBidders",
+      "scope": "param:WorldMap_BuildAuctionBidderList",
+      "old": "b",
+      "declared_type": "s32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AssignAuctionBidders.decls.tsv",
+        "sha256": "408ef9929072abfbf1e347224993b97f725746d6ba3c42a6f302b6dad5dc84ae",
+        "bytes": 2650
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 176,
+      "owner": "WorldMap_AssignAuctionBidders",
+      "scope": "param:WorldMap_BuildAuctionBidderList",
+      "old": "c",
+      "declared_type": "u32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AssignAuctionBidders.decls.tsv",
+        "sha256": "408ef9929072abfbf1e347224993b97f725746d6ba3c42a6f302b6dad5dc84ae",
+        "bytes": 2650
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 177,
+      "owner": "WorldMap_AssignAuctionBidders",
+      "scope": "param:Rand_NextU32",
+      "old": "a",
+      "declared_type": "u32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AssignAuctionBidders.decls.tsv",
+        "sha256": "408ef9929072abfbf1e347224993b97f725746d6ba3c42a6f302b6dad5dc84ae",
+        "bytes": 2650
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 178,
+      "owner": "WorldMap_AssignAuctionBidders",
+      "scope": "param:func_020e8948",
+      "old": "a",
+      "declared_type": "s32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AssignAuctionBidders.decls.tsv",
+        "sha256": "408ef9929072abfbf1e347224993b97f725746d6ba3c42a6f302b6dad5dc84ae",
+        "bytes": 2650
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 179,
+      "owner": "WorldMap_AssignAuctionBidders",
+      "scope": "param:func_020e8948",
+      "old": "b",
+      "declared_type": "u32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AssignAuctionBidders.decls.tsv",
+        "sha256": "408ef9929072abfbf1e347224993b97f725746d6ba3c42a6f302b6dad5dc84ae",
+        "bytes": 2650
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 180,
+      "owner": "WorldMap_AssignAuctionBidders",
+      "scope": "param:func_020e89b4",
+      "old": "a",
+      "declared_type": "u32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AssignAuctionBidders.decls.tsv",
+        "sha256": "408ef9929072abfbf1e347224993b97f725746d6ba3c42a6f302b6dad5dc84ae",
+        "bytes": 2650
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 181,
+      "owner": "WorldMap_AssignAuctionBidders",
+      "scope": "param:func_020e8a70",
+      "old": "a",
+      "declared_type": "u32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AssignAuctionBidders.decls.tsv",
+        "sha256": "408ef9929072abfbf1e347224993b97f725746d6ba3c42a6f302b6dad5dc84ae",
+        "bytes": 2650
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 182,
+      "owner": "WorldMap_AssignAuctionBidders",
+      "scope": "param:func_020e88e8",
+      "old": "a",
+      "declared_type": "u32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AssignAuctionBidders.decls.tsv",
+        "sha256": "408ef9929072abfbf1e347224993b97f725746d6ba3c42a6f302b6dad5dc84ae",
+        "bytes": 2650
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 183,
+      "owner": "WorldMap_AssignAuctionBidders",
+      "scope": "param:SaveData_SetFlag",
+      "old": "a",
+      "declared_type": "u32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AssignAuctionBidders.decls.tsv",
+        "sha256": "408ef9929072abfbf1e347224993b97f725746d6ba3c42a6f302b6dad5dc84ae",
+        "bytes": 2650
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 184,
+      "owner": "WorldMap_AssignAuctionBidders",
+      "scope": "param:SaveData_SetFlag",
+      "old": "b",
+      "declared_type": "u32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AssignAuctionBidders.decls.tsv",
+        "sha256": "408ef9929072abfbf1e347224993b97f725746d6ba3c42a6f302b6dad5dc84ae",
+        "bytes": 2650
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 190,
+      "owner": "WorldMap_AssignAuctionBidders",
+      "scope": "local:WorldMap_AssignAuctionBidders:line30",
+      "old": "t",
+      "declared_type": "s32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AssignAuctionBidders.decls.tsv",
+        "sha256": "408ef9929072abfbf1e347224993b97f725746d6ba3c42a6f302b6dad5dc84ae",
+        "bytes": 2650
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 193,
+      "owner": "WorldMap_AssignAuctionBidders",
+      "scope": "local:WorldMap_AssignAuctionBidders:line33",
+      "old": "neg",
+      "declared_type": "s32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AssignAuctionBidders.decls.tsv",
+        "sha256": "408ef9929072abfbf1e347224993b97f725746d6ba3c42a6f302b6dad5dc84ae",
+        "bytes": 2650
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 194,
+      "owner": "WorldMap_AssignAuctionBidders",
+      "scope": "local:WorldMap_AssignAuctionBidders:line34",
+      "old": "row",
+      "declared_type": "u8 *",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AssignAuctionBidders.decls.tsv",
+        "sha256": "408ef9929072abfbf1e347224993b97f725746d6ba3c42a6f302b6dad5dc84ae",
+        "bytes": 2650
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 195,
+      "owner": "WorldMap_AssignAuctionBidders",
+      "scope": "local:WorldMap_AssignAuctionBidders:line35",
+      "old": "j",
+      "declared_type": "s32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AssignAuctionBidders.decls.tsv",
+        "sha256": "408ef9929072abfbf1e347224993b97f725746d6ba3c42a6f302b6dad5dc84ae",
+        "bytes": 2650
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 198,
+      "owner": "WorldMap_AssignAuctionBidders",
+      "scope": "local:WorldMap_AssignAuctionBidders:line38",
+      "old": "i",
+      "declared_type": "s32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AssignAuctionBidders.decls.tsv",
+        "sha256": "408ef9929072abfbf1e347224993b97f725746d6ba3c42a6f302b6dad5dc84ae",
+        "bytes": 2650
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 199,
+      "owner": "WorldMap_HideMenuButtonOnAuctionPhaseMismatch",
+      "scope": "field:Q.pad",
+      "old": "pad",
+      "declared_type": "u8[156]",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_HideMenuButtonOnAuctionPhaseMismatch.decls.tsv",
+        "sha256": "32db7497c1acb5a4936da5e5c46856b3455d518e2fe061df52493e29e9097cd0",
+        "bytes": 570
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 202,
+      "owner": "WorldMap_HideMenuButtonOnAuctionPhaseMismatch",
+      "scope": "param:SaveData_GetByteVariable",
+      "old": "a",
+      "declared_type": "u32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_HideMenuButtonOnAuctionPhaseMismatch.decls.tsv",
+        "sha256": "32db7497c1acb5a4936da5e5c46856b3455d518e2fe061df52493e29e9097cd0",
+        "bytes": 570
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    },
+    {
+      "index": 203,
+      "owner": "WorldMap_HideMenuButtonOnAuctionPhaseMismatch",
+      "scope": "param:WorldMap_SetMenuButtonVisible",
+      "old": "a",
+      "declared_type": "u32",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_HideMenuButtonOnAuctionPhaseMismatch.decls.tsv",
+        "sha256": "32db7497c1acb5a4936da5e5c46856b3455d518e2fe061df52493e29e9097cd0",
+        "bytes": 570
+      },
+      "decision": "retain",
+      "reason": "Retain existing useful loop/index/count/result name, foreign-prototype parameter, unused declaration, opaque policy/flag/threshold, mixed seed bytes, padding-named span or unproved tail. No quota replacement or ABI/type repair."
+    }
+  ],
+  "all87_exact_decl_selectors_and_types_checked": true,
+  "selected_models11": [
+    {
+      "owner": "WorldMap_AreNodeRemovalTransitionsIdle",
+      "source": {
+        "path": "src/ov003/WorldMap_AreNodeRemovalTransitionsIdle.c",
+        "sha256": "4843e4b718db2bde61597871b99a5b3c7ff8e7e5caddc32eeec8977bcb2a5f2f",
+        "bytes": 456
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/initial/src/ov003/WorldMap_AreNodeRemovalTransitionsIdle.c",
+        "sha256": "4843e4b718db2bde61597871b99a5b3c7ff8e7e5caddc32eeec8977bcb2a5f2f",
+        "bytes": 456
+      },
+      "decls": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AreNodeRemovalTransitionsIdle.decls.tsv",
+        "sha256": "536112c94ade16eae00a3d0914848afd859944b83fdbdc6ef60dac488b2b12e6",
+        "bytes": 812
+      }
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "source": {
+        "path": "src/ov003/WorldMap_ProcessPendingActions.c",
+        "sha256": "234b26819107138701f2116597da5c93d60124e3351e93cffd9b8f22712aae8f",
+        "bytes": 3829
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/initial/src/ov003/WorldMap_ProcessPendingActions.c",
+        "sha256": "234b26819107138701f2116597da5c93d60124e3351e93cffd9b8f22712aae8f",
+        "bytes": 3829
+      },
+      "decls": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ProcessPendingActions.decls.tsv",
+        "sha256": "43252133f6af22f5d85c72f4a1c16c89b49b57412495d782e964ef1b2c2bbe37",
+        "bytes": 2495
+      }
+    },
+    {
+      "owner": "WorldMap_ProcessNodeEventActions",
+      "source": {
+        "path": "src/ov003/WorldMap_ProcessNodeEventActions.c",
+        "sha256": "e5e831e8a57cc545967808103c5dda7c530876ed7ff7effa7bdef01f5116855a",
+        "bytes": 1630
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/initial/src/ov003/WorldMap_ProcessNodeEventActions.c",
+        "sha256": "e5e831e8a57cc545967808103c5dda7c530876ed7ff7effa7bdef01f5116855a",
+        "bytes": 1630
+      },
+      "decls": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ProcessNodeEventActions.decls.tsv",
+        "sha256": "b6783c1a3375601b033fe08619ea9845387090eed0adb0a1244f46d54a65c4f0",
+        "bytes": 1460
+      }
+    },
+    {
+      "owner": "WorldMap_TryAddAssignedBidder",
+      "source": {
+        "path": "src/ov003/WorldMap_TryAddAssignedBidder.c",
+        "sha256": "f49f2f2337beae49751199c8d9985b64ada260762a24737c7856ec0f49b653e4",
+        "bytes": 332
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/initial/src/ov003/WorldMap_TryAddAssignedBidder.c",
+        "sha256": "f49f2f2337beae49751199c8d9985b64ada260762a24737c7856ec0f49b653e4",
+        "bytes": 332
+      },
+      "decls": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_TryAddAssignedBidder.decls.tsv",
+        "sha256": "bf46de74d96496183a828962ad640c23f4aa6a6400958c75bb55033a800ddf21",
+        "bytes": 405
+      }
+    },
+    {
+      "owner": "WorldMap_SeedAuctionBidderList",
+      "source": {
+        "path": "src/ov003/WorldMap_SeedAuctionBidderList.c",
+        "sha256": "dbbc430704c5218761a7e18dc10ac438815ec9f6c922f794058f3f9bca626128",
+        "bytes": 543
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/initial/src/ov003/WorldMap_SeedAuctionBidderList.c",
+        "sha256": "dbbc430704c5218761a7e18dc10ac438815ec9f6c922f794058f3f9bca626128",
+        "bytes": 543
+      },
+      "decls": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_SeedAuctionBidderList.decls.tsv",
+        "sha256": "f180942e4af4b720507a2b3f7b9a294695a6c9062eeebdf83956dfee9a5b053f",
+        "bytes": 675
+      }
+    },
+    {
+      "owner": "WorldMap_CountAssignmentsByBidder",
+      "source": {
+        "path": "src/ov003/WorldMap_CountAssignmentsByBidder.c",
+        "sha256": "71810925de16da724a1c42371e002e328df8e7d94f7539f62f1dcbee07566aff",
+        "bytes": 629
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/initial/src/ov003/WorldMap_CountAssignmentsByBidder.c",
+        "sha256": "71810925de16da724a1c42371e002e328df8e7d94f7539f62f1dcbee07566aff",
+        "bytes": 629
+      },
+      "decls": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_CountAssignmentsByBidder.decls.tsv",
+        "sha256": "2ee319af0ed81fb656b918b2de6b3d0dc729adae23106d3d6259fcbe3afa8a16",
+        "bytes": 590
+      }
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "source": {
+        "path": "src/ov003/WorldMap_AddAuctionBidderCandidates.c",
+        "sha256": "c65b2b15d30c64c9634c780684323efac8b8b8466b987728dad724bd2f53aab6",
+        "bytes": 3760
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/initial/src/ov003/WorldMap_AddAuctionBidderCandidates.c",
+        "sha256": "c65b2b15d30c64c9634c780684323efac8b8b8466b987728dad724bd2f53aab6",
+        "bytes": 3760
+      },
+      "decls": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AddAuctionBidderCandidates.decls.tsv",
+        "sha256": "9b104412b21645483d692fde44045d494c33676d8caadd5df7020513cbc50b19",
+        "bytes": 3080
+      }
+    },
+    {
+      "owner": "WorldMap_BuildAuctionBidderList",
+      "source": {
+        "path": "src/ov003/WorldMap_BuildAuctionBidderList.c",
+        "sha256": "3af0a65c0e5e48f10a2e4755a053608e14e1432dadc9b520dd888c6a6d3b91c9",
+        "bytes": 416
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/initial/src/ov003/WorldMap_BuildAuctionBidderList.c",
+        "sha256": "3af0a65c0e5e48f10a2e4755a053608e14e1432dadc9b520dd888c6a6d3b91c9",
+        "bytes": 416
+      },
+      "decls": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_BuildAuctionBidderList.decls.tsv",
+        "sha256": "ec82c3c016783f9895b35f5ea6e5550e553cdcdecb028e89e97556f46f510688",
+        "bytes": 464
+      }
+    },
+    {
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "source": {
+        "path": "src/ov003/WorldMap_ResetAuctionPhaseFlags.c",
+        "sha256": "4410fb41bf361cec1ffd1595c08a1a538cdb344fd1d5a643d18f3fa00095131f",
+        "bytes": 1735
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/initial/src/ov003/WorldMap_ResetAuctionPhaseFlags.c",
+        "sha256": "4410fb41bf361cec1ffd1595c08a1a538cdb344fd1d5a643d18f3fa00095131f",
+        "bytes": 1735
+      },
+      "decls": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ResetAuctionPhaseFlags.decls.tsv",
+        "sha256": "9d1f3bfc77c372a853684cd0322631472a610ed6429f332b08f035c9f62c879f",
+        "bytes": 1030
+      }
+    },
+    {
+      "owner": "WorldMap_AssignAuctionBidders",
+      "source": {
+        "path": "src/ov003/WorldMap_AssignAuctionBidders.c",
+        "sha256": "f00374e46e00d08da93c9516bfa7b4f02252f956261af5ce82a3db5faa2bea4e",
+        "bytes": 4120
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/initial/src/ov003/WorldMap_AssignAuctionBidders.c",
+        "sha256": "f00374e46e00d08da93c9516bfa7b4f02252f956261af5ce82a3db5faa2bea4e",
+        "bytes": 4120
+      },
+      "decls": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AssignAuctionBidders.decls.tsv",
+        "sha256": "408ef9929072abfbf1e347224993b97f725746d6ba3c42a6f302b6dad5dc84ae",
+        "bytes": 2650
+      }
+    },
+    {
+      "owner": "WorldMap_HideMenuButtonOnAuctionPhaseMismatch",
+      "source": {
+        "path": "src/ov003/WorldMap_HideMenuButtonOnAuctionPhaseMismatch.c",
+        "sha256": "124e534585fa6f88f2747ea051f2ea248f2e4fc31718bcd820e8ad08ec22c77c",
+        "bytes": 678
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/initial/src/ov003/WorldMap_HideMenuButtonOnAuctionPhaseMismatch.c",
+        "sha256": "124e534585fa6f88f2747ea051f2ea248f2e4fc31718bcd820e8ad08ec22c77c",
+        "bytes": 678
+      },
+      "decls": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_HideMenuButtonOnAuctionPhaseMismatch.decls.tsv",
+        "sha256": "32db7497c1acb5a4936da5e5c46856b3455d518e2fe061df52493e29e9097cd0",
+        "bytes": 570
+      }
+    }
+  ],
+  "support_models15": [
+    {
+      "owner": "WorldMap_UpdateNodeInfoPanel",
+      "source": {
+        "path": "src/ov003/WorldMap_UpdateNodeInfoPanel.c",
+        "sha256": "7bcac5f221148e99a47fb5c408cebe786b7127ddb290c210989950ae937068a7",
+        "bytes": 4276
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/fresh_receivers/src/ov003/WorldMap_UpdateNodeInfoPanel.c",
+        "sha256": "7bcac5f221148e99a47fb5c408cebe786b7127ddb290c210989950ae937068a7",
+        "bytes": 4276
+      },
+      "native": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/receivers/receipt.json",
+        "sha256": "799762eb5e7e165084271fd000acd79cfebe93ccef6feeecd653ee6ca65729bc",
+        "bytes": 1876
+      },
+      "native_log": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/receivers/WorldMap_UpdateNodeInfoPanel.txt",
+        "sha256": "0e61b8ca1fee47465752aba0b3b35084c7296199223c9b212b0536c9952cc02f",
+        "bytes": 552
+      }
+    },
+    {
+      "owner": "WorldMap_UpdateAuctionState",
+      "source": {
+        "path": "src/ov003/WorldMap_UpdateAuctionState.c",
+        "sha256": "4cee3d5619d8ca80c3671a52203a2cb14850693fe070106b6bf270689b3b8e38",
+        "bytes": 3247
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/fresh_receivers/src/ov003/WorldMap_UpdateAuctionState.c",
+        "sha256": "4cee3d5619d8ca80c3671a52203a2cb14850693fe070106b6bf270689b3b8e38",
+        "bytes": 3247
+      },
+      "native": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/receivers/receipt.json",
+        "sha256": "799762eb5e7e165084271fd000acd79cfebe93ccef6feeecd653ee6ca65729bc",
+        "bytes": 1876
+      },
+      "native_log": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/receivers/WorldMap_UpdateAuctionState.txt",
+        "sha256": "dfbb716c34a08665c112ca98836eabaae28a08cc48bf7477dfebb54c5a8d3a6b",
+        "bytes": 538
+      }
+    },
+    {
+      "owner": "WorldMap_TryAddBidder",
+      "source": {
+        "path": "src/ov003/WorldMap_TryAddBidder.c",
+        "sha256": "7ff04913e3702e3047543e2b569e37d557a12a4e8b62f95ac94a6c5be7588c9d",
+        "bytes": 749
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/fresh_receivers/src/ov003/WorldMap_TryAddBidder.c",
+        "sha256": "7ff04913e3702e3047543e2b569e37d557a12a4e8b62f95ac94a6c5be7588c9d",
+        "bytes": 749
+      },
+      "native": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/receivers/receipt.json",
+        "sha256": "799762eb5e7e165084271fd000acd79cfebe93ccef6feeecd653ee6ca65729bc",
+        "bytes": 1876
+      },
+      "native_log": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/receivers/WorldMap_TryAddBidder.txt",
+        "sha256": "243ba14beec261973b7ff681d8be3c57daf52247661fc18cff7225540f2bca5a",
+        "bytes": 724
+      }
+    },
+    {
+      "owner": "WorldMap_UpdateNodeStateEffect",
+      "source": {
+        "path": "src/ov003/WorldMap_UpdateNodeStateEffect.c",
+        "sha256": "88a9acbe492f6c21b5d4a793afaccd9581a21dd57ffd649c9d1d7c1962f46524",
+        "bytes": 5022
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/fresh_receivers/src/ov003/WorldMap_UpdateNodeStateEffect.c",
+        "sha256": "88a9acbe492f6c21b5d4a793afaccd9581a21dd57ffd649c9d1d7c1962f46524",
+        "bytes": 5022
+      },
+      "native": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/receivers/receipt.json",
+        "sha256": "799762eb5e7e165084271fd000acd79cfebe93ccef6feeecd653ee6ca65729bc",
+        "bytes": 1876
+      },
+      "native_log": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/receivers/WorldMap_UpdateNodeStateEffect.txt",
+        "sha256": "557ab7c7c93873683901860b3cf2a32ab5eb11925edf25d10125f744978ccb53",
+        "bytes": 568
+      }
+    },
+    {
+      "owner": "func_020e8a70",
+      "source": {
+        "path": "src/main/func_020e8a70.c",
+        "sha256": "0e27b2222f86cdcd651de1f52d70ba6ed5835dbe2c200fa97bd65f19c72d23cd",
+        "bytes": 164
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/reused/src/main/func_020e8a70.c",
+        "sha256": "0e27b2222f86cdcd651de1f52d70ba6ed5835dbe2c200fa97bd65f19c72d23cd",
+        "bytes": 164
+      },
+      "prior_proof": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/complete_models_ROM.json",
+        "sha256": "ec4476243229a95edc2960d493f948c71495c1286711a963f87fe07c6d82ae95",
+        "bytes": 506021
+      }
+    },
+    {
+      "owner": "func_020e89b4",
+      "source": {
+        "path": "src/main/func_020e89b4.c",
+        "sha256": "7ebbc6fd5059ec19246d6531188e7c6e7c976a45903e200114340ca2759affa0",
+        "bytes": 570
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/reused/src/main/func_020e89b4.c",
+        "sha256": "7ebbc6fd5059ec19246d6531188e7c6e7c976a45903e200114340ca2759affa0",
+        "bytes": 570
+      },
+      "prior_proof": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/complete_models_ROM.json",
+        "sha256": "ec4476243229a95edc2960d493f948c71495c1286711a963f87fe07c6d82ae95",
+        "bytes": 506021
+      }
+    },
+    {
+      "owner": "func_02100d28",
+      "source": {
+        "path": "src/main/func_02100d28.c",
+        "sha256": "127932f8060374940f39b8ff08beb58c4a29a9e283f38cdeaed025c203510641",
+        "bytes": 633
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/reused/src/main/func_02100d28.c",
+        "sha256": "127932f8060374940f39b8ff08beb58c4a29a9e283f38cdeaed025c203510641",
+        "bytes": 633
+      },
+      "prior_proof": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/complete_models_ROM.json",
+        "sha256": "ec4476243229a95edc2960d493f948c71495c1286711a963f87fe07c6d82ae95",
+        "bytes": 506021
+      }
+    },
+    {
+      "owner": "func_020e88e8",
+      "source": {
+        "path": "src/main/func_020e88e8.c",
+        "sha256": "5542c1f2210a67b386019c2fa5283d3ad92a04d330b5add31485f849d657c6c6",
+        "bytes": 146
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/reused/src/main/func_020e88e8.c",
+        "sha256": "5542c1f2210a67b386019c2fa5283d3ad92a04d330b5add31485f849d657c6c6",
+        "bytes": 146
+      },
+      "prior_proof": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/complete_models_ROM.json",
+        "sha256": "ec4476243229a95edc2960d493f948c71495c1286711a963f87fe07c6d82ae95",
+        "bytes": 506021
+      }
+    },
+    {
+      "owner": "func_02091f4c",
+      "source": {
+        "path": "src/main/func_02091f4c.c",
+        "sha256": "e67fbff02af85881cb0b57fd61084229c52074fddf5b3ff6f1160af5960605e9",
+        "bytes": 682
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/reused/src/main/func_02091f4c.c",
+        "sha256": "e67fbff02af85881cb0b57fd61084229c52074fddf5b3ff6f1160af5960605e9",
+        "bytes": 682
+      },
+      "prior_proof": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/complete_models_ROM.json",
+        "sha256": "ec4476243229a95edc2960d493f948c71495c1286711a963f87fe07c6d82ae95",
+        "bytes": 506021
+      }
+    },
+    {
+      "owner": "func_020e8948",
+      "source": {
+        "path": "src/main/func_020e8948.c",
+        "sha256": "262ea57b530389b011b424637f31bdc005a1dae2ac0a4c3363ea54a93cf6616b",
+        "bytes": 167
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/reused/src/main/func_020e8948.c",
+        "sha256": "262ea57b530389b011b424637f31bdc005a1dae2ac0a4c3363ea54a93cf6616b",
+        "bytes": 167
+      },
+      "prior_proof": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/complete_models_ROM.json",
+        "sha256": "ec4476243229a95edc2960d493f948c71495c1286711a963f87fe07c6d82ae95",
+        "bytes": 506021
+      }
+    },
+    {
+      "owner": "func_020cb7a8",
+      "source": {
+        "path": "src/main/func_020cb7a8.c",
+        "sha256": "8052a8ef2faf51e6ebc35e7ec89fbb032bdad6fdc4906ee9d77fb8d513400a95",
+        "bytes": 283
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/reused/src/main/func_020cb7a8.c",
+        "sha256": "8052a8ef2faf51e6ebc35e7ec89fbb032bdad6fdc4906ee9d77fb8d513400a95",
+        "bytes": 283
+      },
+      "prior_proof": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/complete_models_ROM.json",
+        "sha256": "ec4476243229a95edc2960d493f948c71495c1286711a963f87fe07c6d82ae95",
+        "bytes": 506021
+      }
+    },
+    {
+      "owner": "func_02100c70",
+      "source": {
+        "path": "src/main/func_02100c70.c",
+        "sha256": "02066b05c903e159a0462cda00efd4f9b4856f1e4a251e5d3a8b37d3ab5fbfe4",
+        "bytes": 1125
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/reused/src/main/func_02100c70.c",
+        "sha256": "02066b05c903e159a0462cda00efd4f9b4856f1e4a251e5d3a8b37d3ab5fbfe4",
+        "bytes": 1125
+      },
+      "prior_proof": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/complete_models_ROM.json",
+        "sha256": "ec4476243229a95edc2960d493f948c71495c1286711a963f87fe07c6d82ae95",
+        "bytes": 506021
+      }
+    },
+    {
+      "owner": "func_020d3b40",
+      "source": {
+        "path": "src/main/func_020d3b40.c",
+        "sha256": "5410b31664e133f1439221f1ccdc71b1a4523ff3dfdcb792c14981179721c9c0",
+        "bytes": 127
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/reused/src/main/func_020d3b40.c",
+        "sha256": "5410b31664e133f1439221f1ccdc71b1a4523ff3dfdcb792c14981179721c9c0",
+        "bytes": 127
+      },
+      "prior_proof": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/complete_models_ROM.json",
+        "sha256": "ec4476243229a95edc2960d493f948c71495c1286711a963f87fe07c6d82ae95",
+        "bytes": 506021
+      }
+    },
+    {
+      "owner": "func_020cb6c4",
+      "source": {
+        "path": "src/main/func_020cb6c4.c",
+        "sha256": "7493fb5e0ab01846526c08535252a6e6365abcdd564e6a5887d32bb707bfc615",
+        "bytes": 285
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/reused/src/main/func_020cb6c4.c",
+        "sha256": "7493fb5e0ab01846526c08535252a6e6365abcdd564e6a5887d32bb707bfc615",
+        "bytes": 285
+      },
+      "prior_proof": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/complete_models_ROM.json",
+        "sha256": "ec4476243229a95edc2960d493f948c71495c1286711a963f87fe07c6d82ae95",
+        "bytes": 506021
+      }
+    },
+    {
+      "owner": "func_020ef450",
+      "source": {
+        "path": "src/main/func_020ef450.c",
+        "sha256": "b176c80eed17b0c6577a7023c3cb8fda29d45cc8bed35ecd0a9649cb0f39529a",
+        "bytes": 156
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/reused/src/main/func_020ef450.c",
+        "sha256": "b176c80eed17b0c6577a7023c3cb8fda29d45cc8bed35ecd0a9649cb0f39529a",
+        "bytes": 156
+      },
+      "prior_proof": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/complete_models_ROM.json",
+        "sha256": "ec4476243229a95edc2960d493f948c71495c1286711a963f87fe07c6d82ae95",
+        "bytes": 506021
+      }
+    }
+  ],
+  "unique_models26": 26,
+  "field_math_method": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_01/field_independent_sdk/layout_math.py",
+    "sha256": "79ce34ba549cb8d333ff6bceba9a1b5f618e42a8e6525970bf040d5ebbf22d74",
+    "bytes": 9593
+  },
+  "numeric_fields23": [
+    {
+      "owner": "WorldMap_AreNodeRemovalTransitionsIdle",
+      "old": "v",
+      "new": "removalState",
+      "record": "E",
+      "derived": {
+        "name": "v",
+        "offset": 2,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 53,
+        "declared_type": "s16",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "E"
+      },
+      "parent_size": 48,
+      "evidence": "Whole signed16+2 in exact0x30-stride node view. Complete current producer sets1 for removal transition and clears0 before release request. This query does not test EFX handles or all pending effects."
+    },
+    {
+      "owner": "WorldMap_AreNodeRemovalTransitionsIdle",
+      "old": "e",
+      "new": "nodeEntries",
+      "record": "G",
+      "derived": {
+        "name": "e",
+        "offset": 33632,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 127,
+        "declared_type": "E*",
+        "array_count": null,
+        "signed": null,
+        "nested": null,
+        "actual_record": "G"
+      },
+      "parent_size": 33640,
+      "evidence": "Whole existing pointer at+0x8360 supplies node access records; no new allocation/array extent."
+    },
+    {
+      "owner": "WorldMap_AreNodeRemovalTransitionsIdle",
+      "old": "n",
+      "new": "nodeCount",
+      "record": "G",
+      "derived": {
+        "name": "n",
+        "offset": 33636,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 134,
+        "declared_type": "s32",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "G"
+      },
+      "parent_size": 33640,
+      "evidence": "Whole signed32+0x8364 is the loop bound; original nonpositive-count path returns1 and no validation is added."
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "old": "f0",
+      "new": "auctionPhaseBit",
+      "record": "P",
+      "derived": {
+        "name": "f0",
+        "offset": 156,
+        "bit_offset": 0,
+        "width_bits": 1,
+        "declaration_offset": 56,
+        "declared_type": "u8",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "P"
+      },
+      "parent_size": 157,
+      "evidence": "Existing unsigned1-bit at save+0x9c. Complete UpdateAuctionState sets1 after phase reset and0 before assignment; it reverses raw period-equality UI gating. No date/deadline or other bit identity."
+    },
+    {
+      "owner": "WorldMap_ProcessNodeEventActions",
+      "old": "p8360",
+      "new": "nodeEntries",
+      "record": "G",
+      "derived": {
+        "name": "p8360",
+        "offset": 33632,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 129,
+        "declared_type": "E*",
+        "array_count": null,
+        "signed": null,
+        "nested": null,
+        "actual_record": "G"
+      },
+      "parent_size": 33636,
+      "evidence": "Whole existing+0x8360 node-pointer view. kind and all raw node-kind values remain unchanged; no complete metadata owner claim."
+    },
+    {
+      "owner": "WorldMap_SeedAuctionBidderList",
+      "old": "w88ac",
+      "new": "bidderCountTarget",
+      "record": "G",
+      "derived": {
+        "name": "w88ac",
+        "offset": 34988,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 59,
+        "declared_type": "s32",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "G"
+      },
+      "parent_size": 34996,
+      "evidence": "Whole signed32+88ac supplies candidate-loop >= stop target. Complete TryAddBidder uses the other word as hard limit; initial seed additions precede this target check, so no minimum/final count guarantee."
+    },
+    {
+      "owner": "WorldMap_SeedAuctionBidderList",
+      "old": "w88b0",
+      "new": "bidderCountLimit",
+      "record": "G",
+      "derived": {
+        "name": "w88b0",
+        "offset": 34992,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 70,
+        "declared_type": "s32",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "G"
+      },
+      "parent_size": 34996,
+      "evidence": "Whole signed32+88b0 is the exact hard append limit in complete TryAddBidder. This is not storage capacity or validated6; current equality stop in candidate loop remains."
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "old": "w88ac",
+      "new": "bidderCountTarget",
+      "record": "G",
+      "derived": {
+        "name": "w88ac",
+        "offset": 34988,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 85,
+        "declared_type": "s32",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "G"
+      },
+      "parent_size": 34996,
+      "evidence": "Whole signed32 candidate-loop >= stop target; it is separate from hard limit+88b0 and does not guarantee this count is reached."
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "old": "w88b0",
+      "new": "bidderCountLimit",
+      "record": "G",
+      "derived": {
+        "name": "w88b0",
+        "offset": 34992,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 96,
+        "declared_type": "s32",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "G"
+      },
+      "parent_size": 34996,
+      "evidence": "Whole signed32 hard append limit proved by complete TryAddBidder; equality test here and6stop remain exact, with no capacity validation."
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "old": "h2",
+      "new": "prerequisiteFlagIndex",
+      "record": "A",
+      "derived": {
+        "name": "h2",
+        "offset": 2,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 134,
+        "declared_type": "u16",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "A"
+      },
+      "parent_size": 48,
+      "evidence": "Whole u16 optional index used only by exact SaveData_GetFlag(index+0x2e0) prerequisite. Zero bypass, wrapping and unnamed flag policy remain; no story/category enum."
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "old": "b5",
+      "new": "group2Weight",
+      "record": "A",
+      "derived": {
+        "name": "b5",
+        "offset": 5,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 144,
+        "declared_type": "u8",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "A"
+      },
+      "parent_size": 48,
+      "evidence": "Whole byte supplies the initial candidate weight only for raw group selector0x2. Preserve relation/count bonus, unsigned inclusive RNG threshold and sixth-pass behavior; not a percent/probability or named group taxonomy."
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "old": "b6",
+      "new": "group5Weight",
+      "record": "A",
+      "derived": {
+        "name": "b6",
+        "offset": 6,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 147,
+        "declared_type": "u8",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "A"
+      },
+      "parent_size": 48,
+      "evidence": "Whole byte supplies the initial candidate weight only for raw group selector0x5. Preserve relation/count bonus, unsigned inclusive RNG threshold and sixth-pass behavior; not a percent/probability or named group taxonomy."
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "old": "b7",
+      "new": "group9Weight",
+      "record": "A",
+      "derived": {
+        "name": "b7",
+        "offset": 7,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 150,
+        "declared_type": "u8",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "A"
+      },
+      "parent_size": 48,
+      "evidence": "Whole byte supplies the initial candidate weight only for raw group selector0x9. Preserve relation/count bonus, unsigned inclusive RNG threshold and sixth-pass behavior; not a percent/probability or named group taxonomy."
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "old": "b8",
+      "new": "group10Weight",
+      "record": "A",
+      "derived": {
+        "name": "b8",
+        "offset": 8,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 153,
+        "declared_type": "u8",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "A"
+      },
+      "parent_size": 48,
+      "evidence": "Whole byte supplies the initial candidate weight only for raw group selector0xa. Preserve relation/count bonus, unsigned inclusive RNG threshold and sixth-pass behavior; not a percent/probability or named group taxonomy."
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "old": "b9",
+      "new": "group17Weight",
+      "record": "A",
+      "derived": {
+        "name": "b9",
+        "offset": 9,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 156,
+        "declared_type": "u8",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "A"
+      },
+      "parent_size": 48,
+      "evidence": "Whole byte supplies the initial candidate weight only for raw group selector0x11. Preserve relation/count bonus, unsigned inclusive RNG threshold and sixth-pass behavior; not a percent/probability or named group taxonomy."
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "old": "b0",
+      "new": "groupSelector",
+      "record": "B",
+      "derived": {
+        "name": "b0",
+        "offset": 0,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 200,
+        "declared_type": "u8",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "B"
+      },
+      "parent_size": 16,
+      "evidence": "Whole metadata byte compared with exact related-group fields and raw selector lookup. This is an opaque group selector, not a clan/faction/domain label."
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "old": "b8",
+      "new": "assignmentSlot0",
+      "record": "B",
+      "derived": {
+        "name": "b8",
+        "offset": 8,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 219,
+        "declared_type": "u8",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "B"
+      },
+      "parent_size": 16,
+      "evidence": "Whole byte is configured slot operand0 of5 at offsets8..c, skipped when0 and otherwise read through saved-variable base0xa9. No valid slot range or extra ownership policy."
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "old": "b9",
+      "new": "assignmentSlot1",
+      "record": "B",
+      "derived": {
+        "name": "b9",
+        "offset": 9,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 222,
+        "declared_type": "u8",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "B"
+      },
+      "parent_size": 16,
+      "evidence": "Whole byte is configured slot operand1 of5 at offsets8..c, skipped when0 and otherwise read through saved-variable base0xa9. No valid slot range or extra ownership policy."
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "old": "ba",
+      "new": "assignmentSlot2",
+      "record": "B",
+      "derived": {
+        "name": "ba",
+        "offset": 10,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 225,
+        "declared_type": "u8",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "B"
+      },
+      "parent_size": 16,
+      "evidence": "Whole byte is configured slot operand2 of5 at offsets8..c, skipped when0 and otherwise read through saved-variable base0xa9. No valid slot range or extra ownership policy."
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "old": "bb",
+      "new": "assignmentSlot3",
+      "record": "B",
+      "derived": {
+        "name": "bb",
+        "offset": 11,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 228,
+        "declared_type": "u8",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "B"
+      },
+      "parent_size": 16,
+      "evidence": "Whole byte is configured slot operand3 of5 at offsets8..c, skipped when0 and otherwise read through saved-variable base0xa9. No valid slot range or extra ownership policy."
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "old": "bc",
+      "new": "assignmentSlot4",
+      "record": "B",
+      "derived": {
+        "name": "bc",
+        "offset": 12,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 231,
+        "declared_type": "u8",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "B"
+      },
+      "parent_size": 16,
+      "evidence": "Whole byte is configured slot operand4 of5 at offsets8..c, skipped when0 and otherwise read through saved-variable base0xa9. No valid slot range or extra ownership policy."
+    },
+    {
+      "owner": "WorldMap_AssignAuctionBidders",
+      "old": "b",
+      "new": "slotWeights",
+      "record": "P",
+      "derived": {
+        "name": "b",
+        "offset": 13,
+        "bit_offset": 0,
+        "width_bits": 160,
+        "declaration_offset": 252,
+        "declared_type": "u8",
+        "array_count": 20,
+        "signed": false,
+        "nested": null,
+        "actual_record": "P"
+      },
+      "parent_size": 33,
+      "evidence": "Complete existing20-byte field at+0xd supplies every original case1..20 weight contribution. No item/class/ownership policy, valid selector guarantee or full48-byte metadata type is introduced."
+    },
+    {
+      "owner": "WorldMap_HideMenuButtonOnAuctionPhaseMismatch",
+      "old": "f",
+      "new": "auctionPhaseBit",
+      "record": "Q",
+      "derived": {
+        "name": "f",
+        "offset": 156,
+        "bit_offset": 0,
+        "width_bits": 1,
+        "declaration_offset": 53,
+        "declared_type": "u8",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "Q"
+      },
+      "parent_size": 157,
+      "evidence": "Existing unsigned1-bit save+9c toggled by complete auction updater; chooses equality versus inequality of raw stored/current period values. No deadline, completed-processing or untouched-flag guarantee."
+    }
+  ],
+  "parent_records10": 10,
+  "associated_complete_tags11": [
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "old": "P",
+      "new": "WorldMapAuctionPhaseAccess",
+      "offset": 35,
+      "kind": "complete definition",
+      "connection": "Same source-context tagged definition and its own typedef; no broad same-spelling target mapping."
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "old": "G",
+      "new": "WorldMapPendingActionAccess",
+      "offset": 84,
+      "kind": "complete definition",
+      "connection": "Same source-context tagged definition and its own typedef; no broad same-spelling target mapping."
+    },
+    {
+      "owner": "WorldMap_ProcessNodeEventActions",
+      "old": "E",
+      "new": "WorldMapNodeActionAccess",
+      "offset": 35,
+      "kind": "complete definition",
+      "connection": "Same source-context tagged definition and its own typedef; no broad same-spelling target mapping."
+    },
+    {
+      "owner": "WorldMap_ProcessNodeEventActions",
+      "old": "G",
+      "new": "WorldMapNodeActionContextAccess",
+      "offset": 105,
+      "kind": "complete definition",
+      "connection": "Same source-context tagged definition and its own typedef; no broad same-spelling target mapping."
+    },
+    {
+      "owner": "WorldMap_SeedAuctionBidderList",
+      "old": "G",
+      "new": "WorldMapBidderListLimitsAccess",
+      "offset": 35,
+      "kind": "complete definition",
+      "connection": "Same source-context tagged definition and its own typedef; no broad same-spelling target mapping."
+    },
+    {
+      "owner": "WorldMap_SeedAuctionBidderList",
+      "old": "R",
+      "new": "WorldMapGroupSeedAccess",
+      "offset": 97,
+      "kind": "complete definition",
+      "connection": "Same source-context tagged definition and its own typedef; no broad same-spelling target mapping."
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "old": "G",
+      "new": "WorldMapBidderListLimitsAccess",
+      "offset": 61,
+      "kind": "complete definition",
+      "connection": "Same source-context tagged definition and its own typedef; no broad same-spelling target mapping."
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "old": "A",
+      "new": "WorldMapBidderCandidateMetadataAccess",
+      "offset": 123,
+      "kind": "complete definition",
+      "connection": "Same source-context tagged definition and its own typedef; no broad same-spelling target mapping."
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "old": "B",
+      "new": "WorldMapAuctionGroupMetadataAccess",
+      "offset": 193,
+      "kind": "complete definition",
+      "connection": "Same source-context tagged definition and its own typedef; no broad same-spelling target mapping."
+    },
+    {
+      "owner": "WorldMap_AssignAuctionBidders",
+      "old": "W",
+      "new": "WorldMapAuctionAssignmentSaveAccess",
+      "offset": 128,
+      "kind": "complete definition",
+      "connection": "Same source-context tagged definition and its own typedef; no broad same-spelling target mapping."
+    },
+    {
+      "owner": "WorldMap_AssignAuctionBidders",
+      "old": "P",
+      "new": "WorldMapBidderSlotWeightsAccess",
+      "offset": 232,
+      "kind": "complete definition",
+      "connection": "Same source-context tagged definition and its own typedef; no broad same-spelling target mapping."
+    }
+  ],
+  "source_macro_definitions": 0,
+  "header_macro_definitions": 4,
+  "private_captures": 0,
+  "history_tables66": [
+    {
+      "table": {
+        "path": "docs/research/names/actor_locals_01_map.tsv",
+        "sha256": "04650a16db88edea3ef8839071c7148d6bb56445adc0c977a267e03bc2198555",
+        "bytes": 119153
+      },
+      "rows": 214,
+      "primary": true
+    },
+    {
+      "table": {
+        "path": "docs/research/names/actor_locals_02_map.tsv",
+        "sha256": "f6bfe1111300bc44b0d59d8949bcba5c8ca7951d240286b5453a192089bfd90f",
+        "bytes": 61969
+      },
+      "rows": 120,
+      "primary": true
+    },
+    {
+      "table": {
+        "path": "docs/research/names/auction_locals_01_map.tsv",
+        "sha256": "6b477a0c203720b0b877af2ae6813cd990ad63bf2200df0a3d73cf3a903b97d5",
+        "bytes": 71745
+      },
+      "rows": 119,
+      "primary": true
+    },
+    {
+      "table": {
+        "path": "docs/research/names/auction_locals_02_map.tsv",
+        "sha256": "a5209ffdc535f7ef8f08e531de429dd254a69778fea3bbf0997014704e2692fd",
+        "bytes": 96118
+      },
+      "rows": 145,
+      "primary": true
+    },
+    {
+      "table": {
+        "path": "docs/research/names/charamake_locals_01_map.tsv",
+        "sha256": "01c8e184ee52b0e7e7684133a5d898e8a1df144bf0cf005be8eff139ec641c95",
+        "bytes": 12441
+      },
+      "rows": 56,
+      "primary": true
+    },
+    {
+      "table": {
+        "path": "docs/research/names/clan_pub_locals_01_map.tsv",
+        "sha256": "2034035aa08facd9a177e90eff36b586abda46602224fe040b36678f2920536f",
+        "bytes": 14283
+      },
+      "rows": 68,
+      "primary": true
+    },
+    {
+      "table": {
+        "path": "docs/research/names/efx_curve_locals_02_map.tsv",
+        "sha256": "03b5b93c5321c8b6130fa57bc5b695c9f586df26d13abe5c39d90b3b9e2a7647",
+        "bytes": 37711
+      },
+      "rows": 92,
+      "primary": true
+    },
+    {
+      "table": {
+        "path": "docs/research/names/efx_element_locals_01_map.tsv",
+        "sha256": "91b8ae0cf4a6aa915a1a6e64d51f6579b4c7ee63b0584f6521483d37f72a23c2",
+        "bytes": 8660
+      },
+      "rows": 34,
+      "primary": true
+    },
+    {
+      "table": {
+        "path": "docs/research/names/efx_locals_01_map.tsv",
+        "sha256": "0899ba05e3247ebbfba6e217110652391dc7d7cf0f4559979ee4ecf56e582b25",
+        "bytes": 72190
+      },
+      "rows": 133,
+      "primary": true
+    },
+    {
+      "table": {
+        "path": "docs/research/names/efx_locals_02_map.tsv",
+        "sha256": "5825c7ec2be5d88c4c8ba14a4ab07a9f73c4af4f380f3dd4b3282c3e121fd658",
+        "bytes": 91295
+      },
+      "rows": 191,
+      "primary": true
+    },
+    {
+      "table": {
+        "path": "docs/research/names/efx_locals_03_map.tsv",
+        "sha256": "a8345cc24b5be4315f2bc7c3465cee2b5a00373a8f0a7e44d9b9bccb68797784",
+        "bytes": 43859
+      },
+      "rows": 125,
+      "primary": true
+    },
+    {
+      "table": {
+        "path": "docs/research/names/efx_node_locals_03_map.tsv",
+        "sha256": "31dd05ced10b4043c5cb9dd61b80b77ff83ec64a6ecfcc3dd83a3cf7d138718b",
+        "bytes": 78805
+      },
+      "rows": 96,
+      "primary": true
+    },
+    {
+      "table": {
+        "path": "docs/research/names/heap_locals_02_map.tsv",
+        "sha256": "544a173b08214e2415f20f01643be865bdcde86e59be55b02679e06367363ffd",
+        "bytes": 68426
+      },
+      "rows": 149,
+      "primary": true
+    },
+    {
+      "table": {
+        "path": "docs/research/names/inventory_locals_01_map.tsv",
+        "sha256": "cbaf4097532aad3441010b6e3099d8b1c81eeffb331947b131e7fcb6f79de41e",
+        "bytes": 21879
+      },
+      "rows": 61,
+      "primary": true
+    },
+    {
+      "table": {
+        "path": "docs/research/names/item_locals_01_map.tsv",
+        "sha256": "7ccae2b24ea422c011d875bcac5688dd5e23e36cfec5f06552113d33ecfa94ce",
+        "bytes": 61309
+      },
+      "rows": 84,
+      "primary": true
+    },
+    {
+      "table": {
+        "path": "docs/research/names/item_selector_locals_01_map.tsv",
+        "sha256": "99a18ebf6a80bc144e65610d74c518a19baefff868ee9306dc296aa59fc2c961",
+        "bytes": 214806
+      },
+      "rows": 261,
+      "primary": true
+    },
+    {
+      "table": {
+        "path": "docs/research/names/locals_heap_map.tsv",
+        "sha256": "0b31a55423c130e912c98b0a6cc82ddbd8ba1a39a728e67c5acf5ececf09ce2a",
+        "bytes": 8290
+      },
+      "rows": 43,
+      "primary": true
+    },
+    {
+      "table": {
+        "path": "docs/research/names/map_locals_01_map.tsv",
+        "sha256": "0056de91cb7154f273937cc68a2aadce0e3e8f3decd97604c7013ace0a674357",
+        "bytes": 118475
+      },
+      "rows": 223,
+      "primary": true
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "rows": 264,
+      "primary": true
+    },
+    {
+      "table": {
+        "path": "docs/research/names/menu_locals_01_map.tsv",
+        "sha256": "9dd0fc9cc3b40996b295e0f3f99002603d7fad9ffdbc15f9055ce9450e74a8cd",
+        "bytes": 150480
+      },
+      "rows": 217,
+      "primary": true
+    },
+    {
+      "table": {
+        "path": "docs/research/names/name_entry_locals_01_map.tsv",
+        "sha256": "4837ef8129275a1acf018cc1474917297c8c2efa0ee762a32443f6b24d35abc3",
+        "bytes": 18766
+      },
+      "rows": 104,
+      "primary": true
+    },
+    {
+      "table": {
+        "path": "docs/research/names/name_entry_locals_01_reviewed.tsv",
+        "sha256": "4837ef8129275a1acf018cc1474917297c8c2efa0ee762a32443f6b24d35abc3",
+        "bytes": 18766
+      },
+      "rows": 104,
+      "primary": false
+    },
+    {
+      "table": {
+        "path": "docs/research/names/ov011_menu_sprite_scope_01_author_review8_map.tsv",
+        "sha256": "9b935d08784f1710b40360999759b034df256102458a8e58ced2713b51eeceb7",
+        "bytes": 12875
+      },
+      "rows": 58,
+      "primary": true
+    },
+    {
+      "table": {
+        "path": "docs/research/names/ov011_menu_sprite_scope_01_reviewed.tsv",
+        "sha256": "9b935d08784f1710b40360999759b034df256102458a8e58ced2713b51eeceb7",
+        "bytes": 12875
+      },
+      "rows": 58,
+      "primary": false
+    },
+    {
+      "table": {
+        "path": "docs/research/names/ov011_party_scope_01_author_semantic_plan.tsv",
+        "sha256": "ec59d1bec3b4aafb4d4b95b89f0510673abc3a1804999560a87172ac86b19aaa",
+        "bytes": 36801
+      },
+      "rows": 229,
+      "primary": false
+    },
+    {
+      "table": {
+        "path": "docs/research/names/ov011_party_scope_01_map.tsv",
+        "sha256": "ec59d1bec3b4aafb4d4b95b89f0510673abc3a1804999560a87172ac86b19aaa",
+        "bytes": 36801
+      },
+      "rows": 229,
+      "primary": true
+    },
+    {
+      "table": {
+        "path": "docs/research/names/ov011_party_scope_01_reviewed.tsv",
+        "sha256": "ec59d1bec3b4aafb4d4b95b89f0510673abc3a1804999560a87172ac86b19aaa",
+        "bytes": 36801
+      },
+      "rows": 229,
+      "primary": false
+    },
+    {
+      "table": {
+        "path": "docs/research/names/ov011_party_scope_02_author_sdk_map.tsv",
+        "sha256": "0b55b28dc27005aeadb306bb653cb2d2c4fe4f2d62e09a5ba1702a86313035fa",
+        "bytes": 17950
+      },
+      "rows": 97,
+      "primary": true
+    },
+    {
+      "table": {
+        "path": "docs/research/names/ov011_party_scope_02_reviewed.tsv",
+        "sha256": "0b55b28dc27005aeadb306bb653cb2d2c4fe4f2d62e09a5ba1702a86313035fa",
+        "bytes": 17950
+      },
+      "rows": 97,
+      "primary": false
+    },
+    {
+      "table": {
+        "path": "docs/research/names/ov011_party_scope_03_author_review8_map.tsv",
+        "sha256": "7d9831cf15896e4faef6473c625fb9869581a1f4515d27602a97e3d33acf265d",
+        "bytes": 20614
+      },
+      "rows": 99,
+      "primary": true
+    },
+    {
+      "table": {
+        "path": "docs/research/names/ov011_party_scope_03_reviewed.tsv",
+        "sha256": "7d9831cf15896e4faef6473c625fb9869581a1f4515d27602a97e3d33acf265d",
+        "bytes": 20614
+      },
+      "rows": 99,
+      "primary": false
+    },
+    {
+      "table": {
+        "path": "docs/research/names/overlay_locals_01_map.tsv",
+        "sha256": "b4538d4374924eec6ec636892f4aa724ff984e718a436fd094d5bc5fc28eeb38",
+        "bytes": 59452
+      },
+      "rows": 115,
+      "primary": true
+    },
+    {
+      "table": {
+        "path": "docs/research/names/render_locals_01_map.tsv",
+        "sha256": "ae726d4d012a828bcf1700cf41464cd8a068e3869bf8c77552524291a9cbcb50",
+        "bytes": 75434
+      },
+      "rows": 230,
+      "primary": true
+    },
+    {
+      "table": {
+        "path": "docs/research/names/render_locals_02_map.tsv",
+        "sha256": "b15865113f59655aa34c6a5568649bd92bbd2dc6c29f177086bd42dbd5214d38",
+        "bytes": 140541
+      },
+      "rows": 228,
+      "primary": true
+    },
+    {
+      "table": {
+        "path": "docs/research/names/runtime_locals_01_map.tsv",
+        "sha256": "e055cf39010c9bc75a8379c4d01b7addfc3f803a4943b14d7b203d576e5cc3a5",
+        "bytes": 375
+      },
+      "rows": 1,
+      "primary": true
+    },
+    {
+      "table": {
+        "path": "docs/research/names/save_menu_locals_01_map.tsv",
+        "sha256": "9673f1a865456d3da3dbfb90019c456af7dac95872b2dc96b2650db9c1291b04",
+        "bytes": 10542
+      },
+      "rows": 66,
+      "primary": true
+    },
+    {
+      "table": {
+        "path": "docs/research/names/save_menu_locals_01_map_proposed.tsv",
+        "sha256": "ce42ced57ba401b2f042f247c833635c1af7ef812a30a6251cf40e21cedc58a2",
+        "bytes": 10499
+      },
+      "rows": 66,
+      "primary": false
+    },
+    {
+      "table": {
+        "path": "docs/research/names/script_locals_02_map.tsv",
+        "sha256": "e59b3aeb4b68c4819d2da873f5a9c280814d3b4a145fdd93a985a25a16ad0f27",
+        "bytes": 88491
+      },
+      "rows": 149,
+      "primary": true
+    },
+    {
+      "table": {
+        "path": "docs/research/names/sdk_locals_01_map.tsv",
+        "sha256": "fb5dc68bf1e912542b5ee231a8dd69d0365d85a32bda1cb8152397ad84927dd8",
+        "bytes": 21404
+      },
+      "rows": 166,
+      "primary": true
+    },
+    {
+      "table": {
+        "path": "docs/research/names/sdk_locals_02_map.tsv",
+        "sha256": "b3bf2167c3dd688770ca4cf697cc77ff84db4aa630e0d47f4814fcd5c4f8af10",
+        "bytes": 26132
+      },
+      "rows": 181,
+      "primary": true
+    },
+    {
+      "table": {
+        "path": "docs/research/names/sdk_locals_03_map.tsv",
+        "sha256": "bde714847bb559061c6f6371d951c86fab9e74efe3edb1ab3cab501d37319578",
+        "bytes": 104295
+      },
+      "rows": 196,
+      "primary": true
+    },
+    {
+      "table": {
+        "path": "docs/research/names/sound_locals_01_map.tsv",
+        "sha256": "c71399f5b307e1345b98b9fd234a66c8bf6a8ac4e3afe36db49570b1feb13598",
+        "bytes": 134846
+      },
+      "rows": 263,
+      "primary": true
+    },
+    {
+      "table": {
+        "path": "docs/research/names/sound_locals_02_map.tsv",
+        "sha256": "ea35cf47e94eeaa8f37e76dc590dffcca84b4ca8a1cbbb5f86a224c2449cda2f",
+        "bytes": 71930
+      },
+      "rows": 153,
+      "primary": true
+    },
+    {
+      "table": {
+        "path": "docs/research/names/title_staff_scope_01_map.tsv",
+        "sha256": "97c1efc28475e62a21aa59b42c81dc0ddd201d3436759f90eee0f29dfb03fcc4",
+        "bytes": 35912
+      },
+      "rows": 176,
+      "primary": true
+    },
+    {
+      "table": {
+        "path": "docs/research/names/title_staff_scope_01_reviewed.tsv",
+        "sha256": "97c1efc28475e62a21aa59b42c81dc0ddd201d3436759f90eee0f29dfb03fcc4",
+        "bytes": 35912
+      },
+      "rows": 176,
+      "primary": false
+    },
+    {
+      "table": {
+        "path": "docs/research/names/transform_locals_01_map.tsv",
+        "sha256": "4ebb67d8ac4092b4f1971a4368eadb4886440d1257834a23109445dff8645977",
+        "bytes": 78752
+      },
+      "rows": 168,
+      "primary": true
+    },
+    {
+      "table": {
+        "path": "docs/research/names/ui_extra_03_prior_ui_locals_02_unresolved.tsv",
+        "sha256": "6babd5757ac69536c6d224b150207f1cd96c21052a1449c35890d9335c6ba014",
+        "bytes": 1790
+      },
+      "rows": 13,
+      "primary": false
+    },
+    {
+      "table": {
+        "path": "docs/research/names/ui_locals_01_map.tsv",
+        "sha256": "88105d049fe95112a3aed5f6095a8efc57a701bac745b3a381493258e307081d",
+        "bytes": 166140
+      },
+      "rows": 310,
+      "primary": true
+    },
+    {
+      "table": {
+        "path": "docs/research/names/ui_locals_02_map.tsv",
+        "sha256": "11cfd3c681942cc2908c097e3711203c10f44cc6488d1309ab8dd3498dcf265d",
+        "bytes": 24008
+      },
+      "rows": 146,
+      "primary": true
+    },
+    {
+      "table": {
+        "path": "docs/research/names/ui_locals_03_map.tsv",
+        "sha256": "ee1db51ccb296d6096a28f9b6457f38c8a4af150ae566b6292f4104458e330fe",
+        "bytes": 84095
+      },
+      "rows": 444,
+      "primary": true
+    },
+    {
+      "table": {
+        "path": "docs/research/names/ui_locals_04_map.tsv",
+        "sha256": "110b8eb19c951cc545ce19fcc06f2691091adbe95409c40994d08231e0204ec7",
+        "bytes": 59157
+      },
+      "rows": 275,
+      "primary": true
+    },
+    {
+      "table": {
+        "path": "docs/research/names/ui_locals_05_map.tsv",
+        "sha256": "dbe901650e697a7c7a13d11ee6ebea6be8aa094db8fd03310724069fc3b45eb5",
+        "bytes": 29734
+      },
+      "rows": 135,
+      "primary": true
+    },
+    {
+      "table": {
+        "path": "docs/research/names/unit_locals_02_map.tsv",
+        "sha256": "41abb5e2a1655c70626b50c1f8f61399f62adb54d0739e590ea0e207462dccaa",
+        "bytes": 41438
+      },
+      "rows": 154,
+      "primary": true
+    },
+    {
+      "table": {
+        "path": "docs/research/names/unit_locals_03_map.tsv",
+        "sha256": "5111227a790ced1a7fa064b0404af7fd6b87224dc9575ebf9203c5b257d02e6c",
+        "bytes": 16978
+      },
+      "rows": 67,
+      "primary": true
+    },
+    {
+      "table": {
+        "path": "docs/research/names/unit_locals_04_map.tsv",
+        "sha256": "db0ced0bdd81cf4aabddc982f1868e3139171e16955aef65e64d7cd5c38a1f57",
+        "bytes": 56400
+      },
+      "rows": 161,
+      "primary": true
+    },
+    {
+      "table": {
+        "path": "docs/research/names/unit_locals_05_map.tsv",
+        "sha256": "e4a4194290d0c59ab1dbc691e554b389667455fcde8ae64e6df3ea4f4ccadce8",
+        "bytes": 72902
+      },
+      "rows": 200,
+      "primary": true
+    },
+    {
+      "table": {
+        "path": "docs/research/names/unit_locals_06_map.tsv",
+        "sha256": "5dc2e3c424bbb6d088631044acfd9faa8529c5e5794c2634d66cf67ecd4568b9",
+        "bytes": 33773
+      },
+      "rows": 151,
+      "primary": true
+    },
+    {
+      "table": {
+        "path": "docs/research/names/unit_locals_07_map.tsv",
+        "sha256": "3c9f7548c28874d3f78bb33078f9f78cc50405474aff2393d06813bc36de0df2",
+        "bytes": 61558
+      },
+      "rows": 242,
+      "primary": true
+    },
+    {
+      "table": {
+        "path": "docs/research/names/unit_locals_08_map.tsv",
+        "sha256": "bf3207dee780d72e547a4d745b56c1a75bf85916e80277d9cb7c9314898ab71c",
+        "bytes": 87766
+      },
+      "rows": 378,
+      "primary": true
+    },
+    {
+      "table": {
+        "path": "docs/research/names/unit_locals_09_map.tsv",
+        "sha256": "fea6597493c99cfd75da659b5f87e1b255736d2eaaefc4eac7aab37b8c1b2819",
+        "bytes": 139000
+      },
+      "rows": 359,
+      "primary": true
+    },
+    {
+      "table": {
+        "path": "docs/research/names/vm_locals_01_map.tsv",
+        "sha256": "067ab5e7f7de3dc29414cc449b28ae7dd247ca75bf2fae7d269dd1cf4ed62502",
+        "bytes": 42554
+      },
+      "rows": 180,
+      "primary": true
+    },
+    {
+      "table": {
+        "path": "docs/research/names/worldmap_locals_01_map.tsv",
+        "sha256": "72e50e86b9318ce870622f8130938a0da5d9dc1642235c1843ed6ed4979950b8",
+        "bytes": 24753
+      },
+      "rows": 153,
+      "primary": true
+    },
+    {
+      "table": {
+        "path": "docs/research/names/worldmap_locals_01_semantic_plan.tsv",
+        "sha256": "3c18d241ec9ad23c144cb94860c32e6764099c2b20d8abfbac9c80d1a5197725",
+        "bytes": 24697
+      },
+      "rows": 153,
+      "primary": false
+    },
+    {
+      "table": {
+        "path": "docs/research/names/ov003_worldmap_cursor_scope_02_author_sdk_retained.tsv",
+        "sha256": "9910e8c05a207bf31ad46c6948ce31ea00c310a381904f3aca51d2749bca66d9",
+        "bytes": 23199
+      },
+      "rows": 125,
+      "primary": false
+    },
+    {
+      "table": {
+        "path": "docs/research/names/ov003_worldmap_cursor_scope_02_reviewed_map.tsv",
+        "sha256": "78654a8d3298b769a70fe825766c70669710f256860079ef6c7b2e12106077f2",
+        "bytes": 26727
+      },
+      "rows": 127,
+      "primary": true
+    },
+    {
+      "table": {
+        "path": "docs/research/names/ov011_party_helpers05_scope_01_author_review8_map.tsv",
+        "sha256": "6d083aaabec70046cf1541a816f41b5359678d4df5a46c1e15dbf2e2b21d05c2",
+        "bytes": 29798
+      },
+      "rows": 140,
+      "primary": true
+    }
+  ],
+  "prior_primary_maps55": 55,
+  "prior_primary_rows8996": 8996,
+  "all_history_rows10345": 10345,
+  "normalized_prior_binding_hits": [],
+  "semantic_contracts": {
+    "removal": "Whole s16+2 state in0x30 node records set1 and clear0 by complete producer. Pointer+8360 and signed count+8364. Not EFX-allcomplete.",
+    "pending": "Raw selectors/queries, callback task context, lowbit music gate, exact saved8391 update/effect gate. Field8391 stays raw; savedUpdateState local has no visibility-only invariant.",
+    "auction_phase": "Only existing save+9c bit0 toggled by actual auction reset/assignment updater; no date/deadline or other policy bits.",
+    "bidder_limits": "88ac is candidate-loop soft target,88b0 hard append limit. Neither is arraycapacity/minimum/achievedcount. Seed mixed6byte field retained.",
+    "weights": "u16h2 only optional flag index+2e0. Candidate weights are bytes for raw group selectors2/5/9/a/11; no percentage or clan/faction meaning. Assignment slot operands5bytes at8..c; relation bytes raw.",
+    "assignment": "Full20byte slotWeights at+d read by cases1..20. Signed slot values, five-index/sixth-pass fallback, inclusive unsigned RNG comparison and upper-only clamp retained. Mixed group flags/unknown spans unchanged.",
+    "ABI": "Zero-formal SeedAuctionBidderList/getter still physically receivesr0 forwarded by caller; unused Build formal only getsunused name. No type/prototype/control/layout repairs."
+  },
+  "findings": [],
+  "mandatory_peer_script_precision": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/independent_sdk/peer_preoutput_guard_precision.json",
+    "sha256": "e2c9850e7a11f3c20ffbf16abccdfa3f6b33761801359acd513e3f21f9afed00",
+    "bytes": 573
+  },
+  "proposed_sources_or_compiler_native_cache_Git_production_actions": 0,
+  "python": {
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "resolved": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+  }
+}

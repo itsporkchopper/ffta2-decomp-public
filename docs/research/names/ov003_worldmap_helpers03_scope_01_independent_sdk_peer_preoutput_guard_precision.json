@@ -1,0 +1,11 @@
+{
+  "status": "ADDITIVE_PEER_SCRIPT_PRECISION",
+  "initial_script": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/independent_sdk/early_review_initial_duplicate_keyword_guard.py",
+    "sha256": "02bb65b16dbfac928b4a3f58f9e1d1d3ad275a9cde283ba9af4ae3ba23e6bcbe",
+    "bytes": 10441
+  },
+  "actual_chunk": "e19b60",
+  "actual_exit_code": 1,
+  "observation": "Duplicate fields keyword caused Python parse-time SyntaxError before any source review/output. Changed only metric keyword tofield_count; no candidate/source/compiler variant."
+}

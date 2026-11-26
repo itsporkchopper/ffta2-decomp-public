@@ -1,0 +1,39 @@
+{
+  "status": "GO",
+  "decision": "APPROVED_EXACT76_EARLY_SCOPE_NAMES_FOR_ROOT_SCRATCH_ONLY",
+  "map": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/map.tsv",
+    "sha256": "8e89b503d11b235e3d9e0361392100d83b5096be1629f51826f14b1209226ec1",
+    "bytes": 18101
+  },
+  "plan": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/semantic_plan.json",
+    "sha256": "077ca6a3d92fc9abaf922ee62a60ff4231ceec8d18b0d20b6c5aad19c49114d5",
+    "bytes": 37570
+  },
+  "fields": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/field_spans.json",
+    "sha256": "77b3066aef629312f27d6a42d501dd07ec09e447f61cd8145e054cddbf3d213f",
+    "bytes": 38034
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/independent_sdk/early_proofs.json",
+    "sha256": "fab79b8bc888f5370912318c03a9f8089d50ceb6b29241f26f04ebc830db1548",
+    "bytes": 146388
+  },
+  "primary": 76,
+  "associated_tags": 11,
+  "names_reason_fixes": 0,
+  "field_count": 23,
+  "retained_observations": 118,
+  "limits": [
+    "Whole source/type/layout/callback ABI preserved; no source proposals or Clang/native.",
+    "+8391 state gates effects and is used for panel restore; raw field stays, local only savedUpdateState, distinct from panelVisibilityRequest+8390.",
+    "+88ac is soft candidateCountTarget; +88b0 hard append bidderCountLimit. No storage capacity,minimum or achieved-count promise.",
+    "Mixed seed byte array6, unused F bits, raw h0/b4 prerequisite policy and group relation flags remain.",
+    "Only actual field-weight roles/group selector numerals named; no clan/faction/ownership or percentage/probability semantics.",
+    "Zero-formal Seed/getter preserves physically forwarded r0; no new param/prototype; unused Build firstformal retained as unused.",
+    "Partial records, complete20-byte slotWeights, signed bytes/bitfields/wrap and all unchecked indices remain exact."
+  ],
+  "next": "Root may generate/check exact scoped scratch. Final approval requires exact scratch reconstruction/enclosing/native receipt; no production apply authorized by this earlyGO."
+}

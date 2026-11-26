@@ -1,0 +1,47 @@
+{
+  "exit_code": 0,
+  "reviewed_map_sha256": "8e89b503d11b235e3d9e0361392100d83b5096be1629f51826f14b1209226ec1",
+  "verdict_sha256": "0f2bce0ae54d192c4a71a66ff8857c7ab9fe2af4aadb471858a3f9e12e84f897",
+  "preceding_receipt_sha256": "0285bafdd2d21e5e70617adfa3f2d5407eca0d9a73b6d0df36b14fdd70c88a32",
+  "originals": {
+    "src/ov003/WorldMap_AreNodeRemovalTransitionsIdle.c": "4843e4b718db2bde61597871b99a5b3c7ff8e7e5caddc32eeec8977bcb2a5f2f",
+    "src/ov003/WorldMap_ProcessPendingActions.c": "234b26819107138701f2116597da5c93d60124e3351e93cffd9b8f22712aae8f",
+    "src/ov003/WorldMap_ProcessNodeEventActions.c": "e5e831e8a57cc545967808103c5dda7c530876ed7ff7effa7bdef01f5116855a",
+    "src/ov003/WorldMap_TryAddAssignedBidder.c": "f49f2f2337beae49751199c8d9985b64ada260762a24737c7856ec0f49b653e4",
+    "src/ov003/WorldMap_SeedAuctionBidderList.c": "dbbc430704c5218761a7e18dc10ac438815ec9f6c922f794058f3f9bca626128",
+    "src/ov003/WorldMap_CountAssignmentsByBidder.c": "71810925de16da724a1c42371e002e328df8e7d94f7539f62f1dcbee07566aff",
+    "src/ov003/WorldMap_AddAuctionBidderCandidates.c": "c65b2b15d30c64c9634c780684323efac8b8b8466b987728dad724bd2f53aab6",
+    "src/ov003/WorldMap_BuildAuctionBidderList.c": "3af0a65c0e5e48f10a2e4755a053608e14e1432dadc9b520dd888c6a6d3b91c9",
+    "src/ov003/WorldMap_ResetAuctionPhaseFlags.c": "4410fb41bf361cec1ffd1595c08a1a538cdb344fd1d5a643d18f3fa00095131f",
+    "src/ov003/WorldMap_AssignAuctionBidders.c": "f00374e46e00d08da93c9516bfa7b4f02252f956261af5ce82a3db5faa2bea4e",
+    "src/ov003/WorldMap_HideMenuButtonOnAuctionPhaseMismatch.c": "124e534585fa6f88f2747ea051f2ea248f2e4fc31718bcd820e8ad08ec22c77c"
+  },
+  "scratch": {
+    "ov003/WorldMap_AddAuctionBidderCandidates.c": "86f163a5b756241a9f9dabaa34d21a8ca63116c0d68cea6aafbdb8affb0b0084",
+    "ov003/WorldMap_AreNodeRemovalTransitionsIdle.c": "4cfabf3474e8dac23ee967b760ed0d6c9c0b8c75d334c80f43ef8f2476e3110c",
+    "ov003/WorldMap_AssignAuctionBidders.c": "b0cb6e7e223e9542f5d6cf6ffa6aa020af4cd7d15acd31759929b39120af3792",
+    "ov003/WorldMap_BuildAuctionBidderList.c": "791177e5a43536f7b27fa0b21ad869474fb27f84b01ea1eb81952830fdcbcfbc",
+    "ov003/WorldMap_CountAssignmentsByBidder.c": "2de0e622cb50ba4dc153e4f75a6591572a356cdc8fd210486a3e8116fd2dfb8d",
+    "ov003/WorldMap_HideMenuButtonOnAuctionPhaseMismatch.c": "bc2d2746450fa468452c6b70fc14e67b30be368f991f4877166bc45b19ac27ca",
+    "ov003/WorldMap_ProcessNodeEventActions.c": "b9eb918832bd4ee86928146bfae293f0e1939eddd8ab280bf1edaf3758d73f26",
+    "ov003/WorldMap_ProcessPendingActions.c": "0dbc1cbea9f5c1b560c4f0c7def492d2a56460271c0bbece31fe5732e251b411",
+    "ov003/WorldMap_ResetAuctionPhaseFlags.c": "2449f1834210dc388186ca841ea09416ff80fb7edef4aea2f37922cdd006cf50",
+    "ov003/WorldMap_SeedAuctionBidderList.c": "7be3f246e91ee85cf941a98a06e7643894ef981e85bdf7adf48a6d756a1b174d",
+    "ov003/WorldMap_TryAddAssignedBidder.c": "9c129e6ebed02689a590f4d2c1223e1b5f2feb2079d71bd3221a07ff69df8f1d"
+  },
+  "scratch_dir": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/root_check/scratch",
+  "sources": {
+    "src/ov003/WorldMap_AddAuctionBidderCandidates.c": "86f163a5b756241a9f9dabaa34d21a8ca63116c0d68cea6aafbdb8affb0b0084",
+    "src/ov003/WorldMap_AreNodeRemovalTransitionsIdle.c": "4cfabf3474e8dac23ee967b760ed0d6c9c0b8c75d334c80f43ef8f2476e3110c",
+    "src/ov003/WorldMap_AssignAuctionBidders.c": "b0cb6e7e223e9542f5d6cf6ffa6aa020af4cd7d15acd31759929b39120af3792",
+    "src/ov003/WorldMap_BuildAuctionBidderList.c": "791177e5a43536f7b27fa0b21ad869474fb27f84b01ea1eb81952830fdcbcfbc",
+    "src/ov003/WorldMap_CountAssignmentsByBidder.c": "2de0e622cb50ba4dc153e4f75a6591572a356cdc8fd210486a3e8116fd2dfb8d",
+    "src/ov003/WorldMap_HideMenuButtonOnAuctionPhaseMismatch.c": "bc2d2746450fa468452c6b70fc14e67b30be368f991f4877166bc45b19ac27ca",
+    "src/ov003/WorldMap_ProcessNodeEventActions.c": "b9eb918832bd4ee86928146bfae293f0e1939eddd8ab280bf1edaf3758d73f26",
+    "src/ov003/WorldMap_ProcessPendingActions.c": "0dbc1cbea9f5c1b560c4f0c7def492d2a56460271c0bbece31fe5732e251b411",
+    "src/ov003/WorldMap_ResetAuctionPhaseFlags.c": "2449f1834210dc388186ca841ea09416ff80fb7edef4aea2f37922cdd006cf50",
+    "src/ov003/WorldMap_SeedAuctionBidderList.c": "7be3f246e91ee85cf941a98a06e7643894ef981e85bdf7adf48a6d756a1b174d",
+    "src/ov003/WorldMap_TryAddAssignedBidder.c": "9c129e6ebed02689a590f4d2c1223e1b5f2feb2079d71bd3221a07ff69df8f1d"
+  },
+  "log_sha256": "8470c56c5fa0e5513deb6816d67f82c1df137920942efaa0000bd2d7a9ac9eb9"
+}

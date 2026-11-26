@@ -1,0 +1,17 @@
+{
+  "status": "AUTHOR_METADATA_LOG_FORMAT_GUARD_ONLY",
+  "initial_script": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/drafts/02_native_log_spacing_guard/prepare_enclosure.py",
+    "sha256": "b22f4e9c9d1de6984efd23d40fd629fbae41246a00ede989b9ae83dc735c6711",
+    "bytes": 17275
+  },
+  "initial_log": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/drafts/02_native_log_spacing_guard/prepare_run.log",
+    "sha256": "99b941b91138bfb07c59ea608a2be9b4cdb4bba691f08acc7e2e202aefd301b2",
+    "bytes": 468
+  },
+  "actual_initial_chunk": "d4b4c9",
+  "actual_initial_exit_code": 1,
+  "correction": "Actual Root native logs are MATCH OWNER (0xSIZE bytes), including a space before parentheses. Initial author metadata guard omitted the space and stopped on first log before ROM/model/inventory emission. Corrected anchored parser verifies the real existing log; Root native exit0/MATCH never failed and was not replayed.",
+  "no_compiler_native_or_source_variant": true
+}

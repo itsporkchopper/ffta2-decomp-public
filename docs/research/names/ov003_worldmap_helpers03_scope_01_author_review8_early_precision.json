@@ -1,0 +1,243 @@
+{
+  "status": "EARLY_LAYOUT_AND_HELPER_PRECISION_NO_MAP_CHANGE",
+  "map": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/map.tsv",
+    "sha256": "8e89b503d11b235e3d9e0361392100d83b5096be1629f51826f14b1209226ec1",
+    "bytes": 18101
+  },
+  "plan": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/semantic_plan.json",
+    "sha256": "077ca6a3d92fc9abaf922ee62a60ff4231ceec8d18b0d20b6c5aad19c49114d5",
+    "bytes": 37570
+  },
+  "numeric_fields": [
+    {
+      "owner": "WorldMap_AreNodeRemovalTransitionsIdle",
+      "record": "E",
+      "name": "v",
+      "declaration_offset": 53,
+      "offset": 2,
+      "width_bits": 16
+    },
+    {
+      "owner": "WorldMap_AreNodeRemovalTransitionsIdle",
+      "record": "G",
+      "name": "e",
+      "declaration_offset": 127,
+      "offset": 33632,
+      "width_bits": 32
+    },
+    {
+      "owner": "WorldMap_AreNodeRemovalTransitionsIdle",
+      "record": "G",
+      "name": "n",
+      "declaration_offset": 134,
+      "offset": 33636,
+      "width_bits": 32
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "record": "P",
+      "name": "f0",
+      "declaration_offset": 56,
+      "offset": 156,
+      "width_bits": 1
+    },
+    {
+      "owner": "WorldMap_ProcessNodeEventActions",
+      "record": "G",
+      "name": "p8360",
+      "declaration_offset": 129,
+      "offset": 33632,
+      "width_bits": 32
+    },
+    {
+      "owner": "WorldMap_SeedAuctionBidderList",
+      "record": "G",
+      "name": "w88ac",
+      "declaration_offset": 59,
+      "offset": 34988,
+      "width_bits": 32
+    },
+    {
+      "owner": "WorldMap_SeedAuctionBidderList",
+      "record": "G",
+      "name": "w88b0",
+      "declaration_offset": 70,
+      "offset": 34992,
+      "width_bits": 32
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "record": "G",
+      "name": "w88ac",
+      "declaration_offset": 85,
+      "offset": 34988,
+      "width_bits": 32
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "record": "G",
+      "name": "w88b0",
+      "declaration_offset": 96,
+      "offset": 34992,
+      "width_bits": 32
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "record": "A",
+      "name": "h2",
+      "declaration_offset": 134,
+      "offset": 2,
+      "width_bits": 16
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "record": "A",
+      "name": "b5",
+      "declaration_offset": 144,
+      "offset": 5,
+      "width_bits": 8
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "record": "A",
+      "name": "b6",
+      "declaration_offset": 147,
+      "offset": 6,
+      "width_bits": 8
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "record": "A",
+      "name": "b7",
+      "declaration_offset": 150,
+      "offset": 7,
+      "width_bits": 8
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "record": "A",
+      "name": "b8",
+      "declaration_offset": 153,
+      "offset": 8,
+      "width_bits": 8
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "record": "A",
+      "name": "b9",
+      "declaration_offset": 156,
+      "offset": 9,
+      "width_bits": 8
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "record": "B",
+      "name": "b0",
+      "declaration_offset": 200,
+      "offset": 0,
+      "width_bits": 8
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "record": "B",
+      "name": "b8",
+      "declaration_offset": 219,
+      "offset": 8,
+      "width_bits": 8
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "record": "B",
+      "name": "b9",
+      "declaration_offset": 222,
+      "offset": 9,
+      "width_bits": 8
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "record": "B",
+      "name": "ba",
+      "declaration_offset": 225,
+      "offset": 10,
+      "width_bits": 8
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "record": "B",
+      "name": "bb",
+      "declaration_offset": 228,
+      "offset": 11,
+      "width_bits": 8
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "record": "B",
+      "name": "bc",
+      "declaration_offset": 231,
+      "offset": 12,
+      "width_bits": 8
+    },
+    {
+      "owner": "WorldMap_AssignAuctionBidders",
+      "record": "P",
+      "name": "b",
+      "declaration_offset": 252,
+      "offset": 13,
+      "width_bits": 160
+    },
+    {
+      "owner": "WorldMap_HideMenuButtonOnAuctionPhaseMismatch",
+      "record": "Q",
+      "name": "f",
+      "declaration_offset": 53,
+      "offset": 156,
+      "width_bits": 1
+    }
+  ],
+  "physical_tags_complete11": true,
+  "actual_failed_chunk": "bf31d1",
+  "actual_failed_exit": 1,
+  "failed_script": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/drafts/01_before_comma_declaration_reader/plan.py",
+    "sha256": "47fe2bb8fe1be1d00f48c44723aeeac51512bdb3898c57d0e0b4fe40b45db280",
+    "bytes": 20300
+  },
+  "failed_reader": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/drafts/01_before_comma_declaration_reader/layout_reader.py",
+    "sha256": "9557912438124ca33e1a9e6be99a8f7cae3c07847cc5df34e19a6c22330977b5",
+    "bytes": 4883
+  },
+  "failed_log": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/drafts/01_before_comma_declaration_reader/plan_run.log",
+    "sha256": "79beff15bad6a200172748d37919d824a052b065fce442ecd48ee5ee81306ef9",
+    "bytes": 576
+  },
+  "actual_success_chunk": "5a64e3",
+  "actual_success_exit": 0,
+  "current_reader": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/layout_reader.py",
+    "sha256": "25898a9eee03b0b3f1475cf7156cbfeb2ba196c44320f18b4f0f58058bce5b0c",
+    "bytes": 5412
+  },
+  "current_script": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/plan.py",
+    "sha256": "47fe2bb8fe1be1d00f48c44723aeeac51512bdb3898c57d0e0b4fe40b45db280",
+    "bytes": 20300
+  },
+  "current_log": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/plan_run.log",
+    "sha256": "538b6eb7297020841db0790d603afb7b280523e5fe742c5c3412129b8385fd98",
+    "bytes": 1077
+  },
+  "correction": "Source-layout reader now expands comma-separated ordinary fields (u16 h0,h2 and u8 b4..b9) only in its metadata parser, retaining each real original member token offset. Failed run stopped before map/field outputs. No source/proposal/Clang variant.",
+  "semantic_precision": [
+    "Complete fresh TryAddBidder establishes88b0hard append limit;88ac is soft >= candidate target and does not guarantee a final count.",
+    "8391raw field is held: it gates effects and participates in panel restore; distinct8390visibility request is not renamed here. Local savedUpdateState only.",
+    "Mixed6-byte seed array, unused F bitfields, raw h0/b4 gate identities, relation fields bd/be, all padding/tails and foreign prototype parameters retained.",
+    "P.b20 is a complete uniform slot-weight span, not full48-byte metadata ownership; numeric group weight labels preserve raw group IDs and unsigned-score behavior.",
+    "205observations=76primary+11associatedtags+118retained; no canonical/global decisions."
+  ],
+  "no_compiler_native_or_proposed_sources": true
+}

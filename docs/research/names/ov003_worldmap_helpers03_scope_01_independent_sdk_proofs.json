@@ -1,0 +1,134 @@
+{
+  "status": "PASS",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/final_metadata.json",
+    "sha256": "e4e4a3e1a1a48a1d240c321c2a62783685a321d381e4a46c78b100fa21ca781f",
+    "bytes": 7288
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/inventory.tsv",
+    "sha256": "3837a765e6380ca4a3088b638d03530e1c56a7d8c0847301ee87ad42275327e1",
+    "bytes": 45704
+  },
+  "author_artifacts216": 216,
+  "author_core_pins": 23,
+  "map": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/independent_sdk/reviewed_map.tsv",
+    "sha256": "8e89b503d11b235e3d9e0361392100d83b5096be1629f51826f14b1209226ec1",
+    "bytes": 18101
+  },
+  "root_scratch": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/root_check/receipt.json",
+    "sha256": "0770ba3f44cad87829a92d72a5d2e407ee6b44aa74340925d61b05e86a192983",
+    "bytes": 4537
+  },
+  "independent_early_semantic_proofs": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/independent_sdk/early_proofs.json",
+    "sha256": "fab79b8bc888f5370912318c03a9f8089d50ceb6b29241f26f04ebc830db1548",
+    "bytes": 146388
+  },
+  "independent_selected_reconstruction": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/independent_sdk/selected_proofs.json",
+    "sha256": "1c6cc72f8b5665ff001e8d0da57e3fdfd4120becc1bb848634c4510da2b52056",
+    "bytes": 119478
+  },
+  "independent_original_ROM_and_actual_stage": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/independent_sdk/ROM_stage_proofs.json",
+    "sha256": "319656122859303e57493f0ed619f080bba3c00751391ee53baddf7fb180491d",
+    "bytes": 171560
+  },
+  "primary76": 76,
+  "associated_complete_tags11": 11,
+  "observations205": 205,
+  "retained118": 118,
+  "fields23": 23,
+  "record_parents10": 10,
+  "selected_files11": 11,
+  "identifier_edits408": 408,
+  "all_field_type_order_signedness_offset_width_layouts_preserved": true,
+  "names_reason_corrections": 0,
+  "complete_models26": 26,
+  "original_images21": 21,
+  "qualified_outgoing294": 294,
+  "selected_incoming24": 24,
+  "prior_primary_maps55": 55,
+  "prior_primary_rows8996": 8996,
+  "all_history_tables66": 66,
+  "all_history_rows10345": 10345,
+  "normalized_prior_owner_hits": [],
+  "mandatory_author_precisions": [
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/early_precision.json",
+      "sha256": "ef21c2514516240920de1d8eef042e711ee08e6efc3ed54b6323e11f5a0c24b4",
+      "bytes": 7562
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/enclosure_helper_precision.json",
+      "sha256": "893277e20740c0877af033f6964ec37887ae30158b3b49a7237ff1776d2a3752",
+      "bytes": 1067
+    }
+  ],
+  "mandatory_peer_preoutput_guard": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/independent_sdk/peer_preoutput_guard_precision.json",
+    "sha256": "e2c9850e7a11f3c20ffbf16abccdfa3f6b33761801359acd513e3f21f9afed00",
+    "bytes": 573
+  },
+  "mandatory_peer_enclosing_precision": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/independent_sdk/peer_enclosing_precision.json",
+    "sha256": "6e7fa3225ed7ac2a9b2ada84b3d03fe9a74f1e16f44b501ecf5daa782aa0c334",
+    "bytes": 904
+  },
+  "prepared_and_final_chronology": {
+    "prepared_core": {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/prepared_core.json",
+      "sha256": "910b6278b9d17084fedbff2aa5088832bc19e6315bb44aaeaf87baf5617a4c57",
+      "bytes": 5237
+    },
+    "prepared_inventory": {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/prepared_inventory.tsv",
+      "sha256": "b5be201af38863cccafc22752a3383c2bc49dfaf294179aaf3179da01af7aa2b",
+      "bytes": 40305
+    },
+    "final_author_metadata": {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/final_metadata.json",
+      "sha256": "e4e4a3e1a1a48a1d240c321c2a62783685a321d381e4a46c78b100fa21ca781f",
+      "bytes": 7288
+    },
+    "final_inventory": {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/inventory.tsv",
+      "sha256": "3837a765e6380ca4a3088b638d03530e1c56a7d8c0847301ee87ad42275327e1",
+      "bytes": 45704
+    },
+    "no_native_compiler_replay": true
+  },
+  "post_gate_source_bridge": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/post_gate_source_bridge.json",
+    "sha256": "84aba5f76cdc0f474bba0fe5382f2f0091c3f4ddbe182cee79a7888ced77e4c3",
+    "bytes": 6577
+  },
+  "disjoint_Auction13_stage": {
+    "path": "build/research/names/naming-pass1/ov004_auction_helpers_08/root_apply/receipt.json",
+    "sha256": "4ff752a1ace192ae197b37e5025be56f50aa1a9a788325d3e7b0487c77c27ff4",
+    "bytes": 15348
+  },
+  "external_sidecar_stage": {
+    "actual_gate": {
+      "path": "build/research/names/naming-pass1/ov003_frontier04_ov004_auction07_root_apply/sidecar_gate.json",
+      "sha256": "a91e354bc37194aec41d264ce585944cb743cefb301ae7c5ce6c46f7f2ecfbe2",
+      "bytes": 461
+    },
+    "current_backup": {
+      "path": "src/ov003/WorldMap_BuildRouteTree.c.b",
+      "sha256": "e0dba6a5eaeb616b0907f31c0c4936193b0e25828bb734b4c58291d8ce2fd181",
+      "bytes": 2437
+    },
+    "role": "Exact prior Frontier6token integration-only rewrite, outside all26models and Scope76edit set. Author preimage remains immutable."
+  },
+  "scope_applied_by_peer": false,
+  "compiler_native_rebind_Git_cache_production_actions": 0,
+  "python": {
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "resolved": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+  }
+}

@@ -1,0 +1,2710 @@
+{
+  "status": "PASS_AUTHOR_LEXICAL_PAIRS_AND_INVERSE_OF_ACTUAL_EXTERNAL_ROOT_SCRATCH",
+  "map": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/map.tsv",
+    "sha256": "8e89b503d11b235e3d9e0361392100d83b5096be1629f51826f14b1209226ec1",
+    "bytes": 18101
+  },
+  "Root_receipt": {
+    "original": {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/root_check/receipt.json",
+      "sha256": "0770ba3f44cad87829a92d72a5d2e407ee6b44aa74340925d61b05e86a192983",
+      "bytes": 4537
+    },
+    "copy": {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/final_inputs/build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/root_check/receipt.json",
+      "sha256": "0770ba3f44cad87829a92d72a5d2e407ee6b44aa74340925d61b05e86a192983",
+      "bytes": 4537
+    }
+  },
+  "Root_log": {
+    "original": {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/root_check/rebind.log",
+      "sha256": "8470c56c5fa0e5513deb6816d67f82c1df137920942efaa0000bd2d7a9ac9eb9",
+      "bytes": 78
+    },
+    "copy": {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/final_inputs/build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/root_check/rebind.log",
+      "sha256": "8470c56c5fa0e5513deb6816d67f82c1df137920942efaa0000bd2d7a9ac9eb9",
+      "bytes": 78
+    }
+  },
+  "actual_Root_exit_code": 0,
+  "actual_Root_summary": "76 rows,11 files,408 identifier edits;tokens/AST/native MATCH",
+  "early_independent_GO": {
+    "original": {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/independent_sdk/early_verdict.json",
+      "sha256": "0f2bce0ae54d192c4a71a66ff8857c7ab9fe2af4aadb471858a3f9e12e84f897",
+      "bytes": 2229
+    },
+    "copy": {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/final_inputs/build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/independent_sdk/early_verdict.json",
+      "sha256": "0f2bce0ae54d192c4a71a66ff8857c7ab9fe2af4aadb471858a3f9e12e84f897",
+      "bytes": 2229
+    }
+  },
+  "files": [
+    {
+      "owner": "WorldMap_AreNodeRemovalTransitionsIdle",
+      "original": {
+        "path": "src/ov003/WorldMap_AreNodeRemovalTransitionsIdle.c",
+        "sha256": "4843e4b718db2bde61597871b99a5b3c7ff8e7e5caddc32eeec8977bcb2a5f2f",
+        "bytes": 456
+      },
+      "scratch_actual_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/root_check/scratch/ov003/WorldMap_AreNodeRemovalTransitionsIdle.c",
+      "scratch_copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/Root_scratch/ov003/WorldMap_AreNodeRemovalTransitionsIdle.c",
+        "sha256": "4cfabf3474e8dac23ee967b760ed0d6c9c0b8c75d334c80f43ef8f2476e3110c",
+        "bytes": 664
+      },
+      "identifier_edits": 14,
+      "changes": [
+        {
+          "old_offset": 53,
+          "new_offset": 53,
+          "old": "v",
+          "new": "removalState"
+        },
+        {
+          "old_offset": 72,
+          "new_offset": 83,
+          "old": "E",
+          "new": "WorldMapNodeRemovalAccess"
+        },
+        {
+          "old_offset": 124,
+          "new_offset": 159,
+          "old": "E",
+          "new": "WorldMapNodeRemovalAccess"
+        },
+        {
+          "old_offset": 127,
+          "new_offset": 186,
+          "old": "e",
+          "new": "nodeEntries"
+        },
+        {
+          "old_offset": 134,
+          "new_offset": 203,
+          "old": "n",
+          "new": "nodeCount"
+        },
+        {
+          "old_offset": 139,
+          "new_offset": 216,
+          "old": "G",
+          "new": "WorldMapRemovalContextAccess"
+        },
+        {
+          "old_offset": 149,
+          "new_offset": 253,
+          "old": "G",
+          "new": "WorldMapRemovalContextAccess"
+        },
+        {
+          "old_offset": 255,
+          "new_offset": 386,
+          "old": "G",
+          "new": "WorldMapRemovalContextAccess"
+        },
+        {
+          "old_offset": 258,
+          "new_offset": 416,
+          "old": "g",
+          "new": "worldMap"
+        },
+        {
+          "old_offset": 317,
+          "new_offset": 482,
+          "old": "g",
+          "new": "worldMap"
+        },
+        {
+          "old_offset": 320,
+          "new_offset": 492,
+          "old": "e",
+          "new": "nodeEntries"
+        },
+        {
+          "old_offset": 325,
+          "new_offset": 507,
+          "old": "v",
+          "new": "removalState"
+        },
+        {
+          "old_offset": 386,
+          "new_offset": 579,
+          "old": "g",
+          "new": "worldMap"
+        },
+        {
+          "old_offset": 389,
+          "new_offset": 589,
+          "old": "n",
+          "new": "nodeCount"
+        }
+      ],
+      "all_nonidentifier_bytes_exact": true,
+      "exact_inverse": true
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "original": {
+        "path": "src/ov003/WorldMap_ProcessPendingActions.c",
+        "sha256": "234b26819107138701f2116597da5c93d60124e3351e93cffd9b8f22712aae8f",
+        "bytes": 3829
+      },
+      "scratch_actual_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/root_check/scratch/ov003/WorldMap_ProcessPendingActions.c",
+      "scratch_copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/Root_scratch/ov003/WorldMap_ProcessPendingActions.c",
+        "sha256": "0dbc1cbea9f5c1b560c4f0c7def492d2a56460271c0bbece31fe5732e251b411",
+        "bytes": 4440
+      },
+      "identifier_edits": 53,
+      "changes": [
+        {
+          "old_offset": 35,
+          "new_offset": 35,
+          "old": "P",
+          "new": "WorldMapAuctionPhaseAccess"
+        },
+        {
+          "old_offset": 56,
+          "new_offset": 81,
+          "old": "f0",
+          "new": "auctionPhaseBit"
+        },
+        {
+          "old_offset": 66,
+          "new_offset": 104,
+          "old": "P",
+          "new": "WorldMapAuctionPhaseAccess"
+        },
+        {
+          "old_offset": 84,
+          "new_offset": 147,
+          "old": "G",
+          "new": "WorldMapPendingActionAccess"
+        },
+        {
+          "old_offset": 137,
+          "new_offset": 226,
+          "old": "G",
+          "new": "WorldMapPendingActionAccess"
+        },
+        {
+          "old_offset": 147,
+          "new_offset": 262,
+          "old": "G",
+          "new": "WorldMapPendingActionAccess"
+        },
+        {
+          "old_offset": 168,
+          "new_offset": 309,
+          "old": "P",
+          "new": "WorldMapAuctionPhaseAccess"
+        },
+        {
+          "old_offset": 1159,
+          "new_offset": 1325,
+          "old": "a",
+          "new": "context"
+        },
+        {
+          "old_offset": 1166,
+          "new_offset": 1338,
+          "old": "b",
+          "new": "querySelector"
+        },
+        {
+          "old_offset": 1173,
+          "new_offset": 1357,
+          "old": "c",
+          "new": "queryResult"
+        },
+        {
+          "old_offset": 1202,
+          "new_offset": 1396,
+          "old": "saved",
+          "new": "savedUpdateState"
+        },
+        {
+          "old_offset": 1232,
+          "new_offset": 1437,
+          "old": "P",
+          "new": "WorldMapAuctionPhaseAccess"
+        },
+        {
+          "old_offset": 1235,
+          "new_offset": 1465,
+          "old": "p",
+          "new": "auctionSave"
+        },
+        {
+          "old_offset": 1246,
+          "new_offset": 1486,
+          "old": "r",
+          "new": "pendingUiFlags"
+        },
+        {
+          "old_offset": 1257,
+          "new_offset": 1510,
+          "old": "t",
+          "new": "sceneSelector"
+        },
+        {
+          "old_offset": 1268,
+          "new_offset": 1533,
+          "old": "bit",
+          "new": "musicFlag"
+        },
+        {
+          "old_offset": 1277,
+          "new_offset": 1548,
+          "old": "p",
+          "new": "auctionSave"
+        },
+        {
+          "old_offset": 1302,
+          "new_offset": 1583,
+          "old": "r",
+          "new": "pendingUiFlags"
+        },
+        {
+          "old_offset": 1331,
+          "new_offset": 1625,
+          "old": "r",
+          "new": "pendingUiFlags"
+        },
+        {
+          "old_offset": 1349,
+          "new_offset": 1656,
+          "old": "bit",
+          "new": "musicFlag"
+        },
+        {
+          "old_offset": 1355,
+          "new_offset": 1668,
+          "old": "r",
+          "new": "pendingUiFlags"
+        },
+        {
+          "old_offset": 1374,
+          "new_offset": 1700,
+          "old": "bit",
+          "new": "musicFlag"
+        },
+        {
+          "old_offset": 1415,
+          "new_offset": 1747,
+          "old": "a",
+          "new": "context"
+        },
+        {
+          "old_offset": 1815,
+          "new_offset": 2153,
+          "old": "a",
+          "new": "context"
+        },
+        {
+          "old_offset": 1842,
+          "new_offset": 2186,
+          "old": "bit",
+          "new": "musicFlag"
+        },
+        {
+          "old_offset": 1879,
+          "new_offset": 2229,
+          "old": "a",
+          "new": "context"
+        },
+        {
+          "old_offset": 1966,
+          "new_offset": 2322,
+          "old": "saved",
+          "new": "savedUpdateState"
+        },
+        {
+          "old_offset": 1989,
+          "new_offset": 2356,
+          "old": "saved",
+          "new": "savedUpdateState"
+        },
+        {
+          "old_offset": 2100,
+          "new_offset": 2478,
+          "old": "p",
+          "new": "auctionSave"
+        },
+        {
+          "old_offset": 2103,
+          "new_offset": 2491,
+          "old": "f0",
+          "new": "auctionPhaseBit"
+        },
+        {
+          "old_offset": 2455,
+          "new_offset": 2856,
+          "old": "b",
+          "new": "querySelector"
+        },
+        {
+          "old_offset": 2510,
+          "new_offset": 2923,
+          "old": "c",
+          "new": "queryResult"
+        },
+        {
+          "old_offset": 2528,
+          "new_offset": 2951,
+          "old": "b",
+          "new": "querySelector"
+        },
+        {
+          "old_offset": 2546,
+          "new_offset": 2981,
+          "old": "c",
+          "new": "queryResult"
+        },
+        {
+          "old_offset": 2748,
+          "new_offset": 3193,
+          "old": "t",
+          "new": "sceneSelector"
+        },
+        {
+          "old_offset": 2781,
+          "new_offset": 3238,
+          "old": "t",
+          "new": "sceneSelector"
+        },
+        {
+          "old_offset": 2812,
+          "new_offset": 3281,
+          "old": "t",
+          "new": "sceneSelector"
+        },
+        {
+          "old_offset": 2902,
+          "new_offset": 3383,
+          "old": "a",
+          "new": "context"
+        },
+        {
+          "old_offset": 2978,
+          "new_offset": 3465,
+          "old": "a",
+          "new": "context"
+        },
+        {
+          "old_offset": 3007,
+          "new_offset": 3500,
+          "old": "a",
+          "new": "context"
+        },
+        {
+          "old_offset": 3110,
+          "new_offset": 3609,
+          "old": "a",
+          "new": "context"
+        },
+        {
+          "old_offset": 3172,
+          "new_offset": 3677,
+          "old": "t",
+          "new": "sceneSelector"
+        },
+        {
+          "old_offset": 3205,
+          "new_offset": 3722,
+          "old": "t",
+          "new": "sceneSelector"
+        },
+        {
+          "old_offset": 3320,
+          "new_offset": 3849,
+          "old": "a",
+          "new": "context"
+        },
+        {
+          "old_offset": 3346,
+          "new_offset": 3881,
+          "old": "a",
+          "new": "context"
+        },
+        {
+          "old_offset": 3365,
+          "new_offset": 3906,
+          "old": "t",
+          "new": "sceneSelector"
+        },
+        {
+          "old_offset": 3423,
+          "new_offset": 3976,
+          "old": "a",
+          "new": "context"
+        },
+        {
+          "old_offset": 3426,
+          "new_offset": 3985,
+          "old": "t",
+          "new": "sceneSelector"
+        },
+        {
+          "old_offset": 3554,
+          "new_offset": 4125,
+          "old": "a",
+          "new": "context"
+        },
+        {
+          "old_offset": 3598,
+          "new_offset": 4175,
+          "old": "a",
+          "new": "context"
+        },
+        {
+          "old_offset": 3634,
+          "new_offset": 4217,
+          "old": "a",
+          "new": "context"
+        },
+        {
+          "old_offset": 3695,
+          "new_offset": 4284,
+          "old": "saved",
+          "new": "savedUpdateState"
+        },
+        {
+          "old_offset": 3714,
+          "new_offset": 4314,
+          "old": "saved",
+          "new": "savedUpdateState"
+        }
+      ],
+      "all_nonidentifier_bytes_exact": true,
+      "exact_inverse": true
+    },
+    {
+      "owner": "WorldMap_ProcessNodeEventActions",
+      "original": {
+        "path": "src/ov003/WorldMap_ProcessNodeEventActions.c",
+        "sha256": "e5e831e8a57cc545967808103c5dda7c530876ed7ff7effa7bdef01f5116855a",
+        "bytes": 1630
+      },
+      "scratch_actual_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/root_check/scratch/ov003/WorldMap_ProcessNodeEventActions.c",
+      "scratch_copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/Root_scratch/ov003/WorldMap_ProcessNodeEventActions.c",
+        "sha256": "b9eb918832bd4ee86928146bfae293f0e1939eddd8ab280bf1edaf3758d73f26",
+        "bytes": 1963
+      },
+      "identifier_edits": 25,
+      "changes": [
+        {
+          "old_offset": 35,
+          "new_offset": 35,
+          "old": "E",
+          "new": "WorldMapNodeActionAccess"
+        },
+        {
+          "old_offset": 87,
+          "new_offset": 110,
+          "old": "E",
+          "new": "WorldMapNodeActionAccess"
+        },
+        {
+          "old_offset": 105,
+          "new_offset": 151,
+          "old": "G",
+          "new": "WorldMapNodeActionContextAccess"
+        },
+        {
+          "old_offset": 126,
+          "new_offset": 202,
+          "old": "E",
+          "new": "WorldMapNodeActionAccess"
+        },
+        {
+          "old_offset": 129,
+          "new_offset": 228,
+          "old": "p8360",
+          "new": "nodeEntries"
+        },
+        {
+          "old_offset": 138,
+          "new_offset": 243,
+          "old": "G",
+          "new": "WorldMapNodeActionContextAccess"
+        },
+        {
+          "old_offset": 148,
+          "new_offset": 283,
+          "old": "G",
+          "new": "WorldMapNodeActionContextAccess"
+        },
+        {
+          "old_offset": 501,
+          "new_offset": 666,
+          "old": "a",
+          "new": "context"
+        },
+        {
+          "old_offset": 508,
+          "new_offset": 679,
+          "old": "b",
+          "new": "nodeIndex"
+        },
+        {
+          "old_offset": 515,
+          "new_offset": 694,
+          "old": "c",
+          "new": "allowActionSound"
+        },
+        {
+          "old_offset": 528,
+          "new_offset": 722,
+          "old": "t",
+          "new": "queryResult"
+        },
+        {
+          "old_offset": 539,
+          "new_offset": 743,
+          "old": "r",
+          "new": "actionResult"
+        },
+        {
+          "old_offset": 546,
+          "new_offset": 761,
+          "old": "t",
+          "new": "queryResult"
+        },
+        {
+          "old_offset": 576,
+          "new_offset": 801,
+          "old": "t",
+          "new": "queryResult"
+        },
+        {
+          "old_offset": 586,
+          "new_offset": 821,
+          "old": "c",
+          "new": "allowActionSound"
+        },
+        {
+          "old_offset": 621,
+          "new_offset": 871,
+          "old": "r",
+          "new": "actionResult"
+        },
+        {
+          "old_offset": 656,
+          "new_offset": 917,
+          "old": "a",
+          "new": "context"
+        },
+        {
+          "old_offset": 664,
+          "new_offset": 931,
+          "old": "t",
+          "new": "queryResult"
+        },
+        {
+          "old_offset": 677,
+          "new_offset": 954,
+          "old": "r",
+          "new": "actionResult"
+        },
+        {
+          "old_offset": 719,
+          "new_offset": 1007,
+          "old": "p8360",
+          "new": "nodeEntries"
+        },
+        {
+          "old_offset": 725,
+          "new_offset": 1019,
+          "old": "b",
+          "new": "nodeIndex"
+        },
+        {
+          "old_offset": 1169,
+          "new_offset": 1471,
+          "old": "p8360",
+          "new": "nodeEntries"
+        },
+        {
+          "old_offset": 1175,
+          "new_offset": 1483,
+          "old": "b",
+          "new": "nodeIndex"
+        },
+        {
+          "old_offset": 1574,
+          "new_offset": 1890,
+          "old": "a",
+          "new": "context"
+        },
+        {
+          "old_offset": 1625,
+          "new_offset": 1947,
+          "old": "r",
+          "new": "actionResult"
+        }
+      ],
+      "all_nonidentifier_bytes_exact": true,
+      "exact_inverse": true
+    },
+    {
+      "owner": "WorldMap_TryAddAssignedBidder",
+      "original": {
+        "path": "src/ov003/WorldMap_TryAddAssignedBidder.c",
+        "sha256": "f49f2f2337beae49751199c8d9985b64ada260762a24737c7856ec0f49b653e4",
+        "bytes": 332
+      },
+      "scratch_actual_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/root_check/scratch/ov003/WorldMap_TryAddAssignedBidder.c",
+      "scratch_copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/Root_scratch/ov003/WorldMap_TryAddAssignedBidder.c",
+        "sha256": "9c129e6ebed02689a590f4d2c1223e1b5f2feb2079d71bd3221a07ff69df8f1d",
+        "bytes": 412
+      },
+      "identifier_edits": 8,
+      "changes": [
+        {
+          "old_offset": 168,
+          "new_offset": 168,
+          "old": "a",
+          "new": "assignmentSlot"
+        },
+        {
+          "old_offset": 181,
+          "new_offset": 194,
+          "old": "r",
+          "new": "bidderId"
+        },
+        {
+          "old_offset": 192,
+          "new_offset": 212,
+          "old": "a",
+          "new": "assignmentSlot"
+        },
+        {
+          "old_offset": 230,
+          "new_offset": 263,
+          "old": "a",
+          "new": "assignmentSlot"
+        },
+        {
+          "old_offset": 251,
+          "new_offset": 297,
+          "old": "r",
+          "new": "bidderId"
+        },
+        {
+          "old_offset": 269,
+          "new_offset": 322,
+          "old": "a",
+          "new": "assignmentSlot"
+        },
+        {
+          "old_offset": 281,
+          "new_offset": 347,
+          "old": "r",
+          "new": "bidderId"
+        },
+        {
+          "old_offset": 326,
+          "new_offset": 399,
+          "old": "r",
+          "new": "bidderId"
+        }
+      ],
+      "all_nonidentifier_bytes_exact": true,
+      "exact_inverse": true
+    },
+    {
+      "owner": "WorldMap_SeedAuctionBidderList",
+      "original": {
+        "path": "src/ov003/WorldMap_SeedAuctionBidderList.c",
+        "sha256": "dbbc430704c5218761a7e18dc10ac438815ec9f6c922f794058f3f9bca626128",
+        "bytes": 543
+      },
+      "scratch_actual_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/root_check/scratch/ov003/WorldMap_SeedAuctionBidderList.c",
+      "scratch_copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/Root_scratch/ov003/WorldMap_SeedAuctionBidderList.c",
+        "sha256": "7be3f246e91ee85cf941a98a06e7643894ef981e85bdf7adf48a6d756a1b174d",
+        "bytes": 820
+      },
+      "identifier_edits": 18,
+      "changes": [
+        {
+          "old_offset": 35,
+          "new_offset": 35,
+          "old": "G",
+          "new": "WorldMapBidderListLimitsAccess"
+        },
+        {
+          "old_offset": 59,
+          "new_offset": 88,
+          "old": "w88ac",
+          "new": "bidderCountTarget"
+        },
+        {
+          "old_offset": 70,
+          "new_offset": 111,
+          "old": "w88b0",
+          "new": "bidderCountLimit"
+        },
+        {
+          "old_offset": 79,
+          "new_offset": 131,
+          "old": "G",
+          "new": "WorldMapBidderListLimitsAccess"
+        },
+        {
+          "old_offset": 97,
+          "new_offset": 178,
+          "old": "R",
+          "new": "WorldMapGroupSeedAccess"
+        },
+        {
+          "old_offset": 123,
+          "new_offset": 226,
+          "old": "R",
+          "new": "WorldMapGroupSeedAccess"
+        },
+        {
+          "old_offset": 133,
+          "new_offset": 258,
+          "old": "G",
+          "new": "WorldMapBidderListLimitsAccess"
+        },
+        {
+          "old_offset": 154,
+          "new_offset": 308,
+          "old": "R",
+          "new": "WorldMapGroupSeedAccess"
+        },
+        {
+          "old_offset": 277,
+          "new_offset": 453,
+          "old": "R",
+          "new": "WorldMapGroupSeedAccess"
+        },
+        {
+          "old_offset": 280,
+          "new_offset": 478,
+          "old": "r",
+          "new": "groupSeed"
+        },
+        {
+          "old_offset": 316,
+          "new_offset": 522,
+          "old": "w88ac",
+          "new": "bidderCountTarget"
+        },
+        {
+          "old_offset": 324,
+          "new_offset": 542,
+          "old": "r",
+          "new": "groupSeed"
+        },
+        {
+          "old_offset": 348,
+          "new_offset": 574,
+          "old": "w88b0",
+          "new": "bidderCountLimit"
+        },
+        {
+          "old_offset": 356,
+          "new_offset": 593,
+          "old": "r",
+          "new": "groupSeed"
+        },
+        {
+          "old_offset": 399,
+          "new_offset": 644,
+          "old": "r",
+          "new": "groupSeed"
+        },
+        {
+          "old_offset": 443,
+          "new_offset": 696,
+          "old": "r",
+          "new": "groupSeed"
+        },
+        {
+          "old_offset": 487,
+          "new_offset": 748,
+          "old": "r",
+          "new": "groupSeed"
+        },
+        {
+          "old_offset": 531,
+          "new_offset": 800,
+          "old": "r",
+          "new": "groupSeed"
+        }
+      ],
+      "all_nonidentifier_bytes_exact": true,
+      "exact_inverse": true
+    },
+    {
+      "owner": "WorldMap_CountAssignmentsByBidder",
+      "original": {
+        "path": "src/ov003/WorldMap_CountAssignmentsByBidder.c",
+        "sha256": "71810925de16da724a1c42371e002e328df8e7d94f7539f62f1dcbee07566aff",
+        "bytes": 629
+      },
+      "scratch_actual_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/root_check/scratch/ov003/WorldMap_CountAssignmentsByBidder.c",
+      "scratch_copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/Root_scratch/ov003/WorldMap_CountAssignmentsByBidder.c",
+        "sha256": "2de0e622cb50ba4dc153e4f75a6591572a356cdc8fd210486a3e8116fd2dfb8d",
+        "bytes": 789
+      },
+      "identifier_edits": 10,
+      "changes": [
+        {
+          "old_offset": 232,
+          "new_offset": 232,
+          "old": "t",
+          "new": "assignedBidderId"
+        },
+        {
+          "old_offset": 235,
+          "new_offset": 250,
+          "old": "j",
+          "new": "assignmentVariable"
+        },
+        {
+          "old_offset": 380,
+          "new_offset": 412,
+          "old": "j",
+          "new": "assignmentVariable"
+        },
+        {
+          "old_offset": 411,
+          "new_offset": 460,
+          "old": "t",
+          "new": "assignedBidderId"
+        },
+        {
+          "old_offset": 445,
+          "new_offset": 509,
+          "old": "j",
+          "new": "assignmentVariable"
+        },
+        {
+          "old_offset": 457,
+          "new_offset": 538,
+          "old": "t",
+          "new": "assignedBidderId"
+        },
+        {
+          "old_offset": 479,
+          "new_offset": 575,
+          "old": "c",
+          "new": "assignmentCounts"
+        },
+        {
+          "old_offset": 525,
+          "new_offset": 636,
+          "old": "c",
+          "new": "assignmentCounts"
+        },
+        {
+          "old_offset": 549,
+          "new_offset": 675,
+          "old": "j",
+          "new": "assignmentVariable"
+        },
+        {
+          "old_offset": 566,
+          "new_offset": 709,
+          "old": "j",
+          "new": "assignmentVariable"
+        }
+      ],
+      "all_nonidentifier_bytes_exact": true,
+      "exact_inverse": true
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "original": {
+        "path": "src/ov003/WorldMap_AddAuctionBidderCandidates.c",
+        "sha256": "c65b2b15d30c64c9634c780684323efac8b8b8466b987728dad724bd2f53aab6",
+        "bytes": 3760
+      },
+      "scratch_actual_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/root_check/scratch/ov003/WorldMap_AddAuctionBidderCandidates.c",
+      "scratch_copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/Root_scratch/ov003/WorldMap_AddAuctionBidderCandidates.c",
+        "sha256": "86f163a5b756241a9f9dabaa34d21a8ca63116c0d68cea6aafbdb8affb0b0084",
+        "bytes": 5950
+      },
+      "identifier_edits": 136,
+      "changes": [
+        {
+          "old_offset": 61,
+          "new_offset": 61,
+          "old": "G",
+          "new": "WorldMapBidderListLimitsAccess"
+        },
+        {
+          "old_offset": 85,
+          "new_offset": 114,
+          "old": "w88ac",
+          "new": "bidderCountTarget"
+        },
+        {
+          "old_offset": 96,
+          "new_offset": 137,
+          "old": "w88b0",
+          "new": "bidderCountLimit"
+        },
+        {
+          "old_offset": 105,
+          "new_offset": 157,
+          "old": "G",
+          "new": "WorldMapBidderListLimitsAccess"
+        },
+        {
+          "old_offset": 123,
+          "new_offset": 204,
+          "old": "A",
+          "new": "WorldMapBidderCandidateMetadataAccess"
+        },
+        {
+          "old_offset": 134,
+          "new_offset": 251,
+          "old": "h2",
+          "new": "prerequisiteFlagIndex"
+        },
+        {
+          "old_offset": 144,
+          "new_offset": 280,
+          "old": "b5",
+          "new": "group2Weight"
+        },
+        {
+          "old_offset": 147,
+          "new_offset": 293,
+          "old": "b6",
+          "new": "group5Weight"
+        },
+        {
+          "old_offset": 150,
+          "new_offset": 306,
+          "old": "b7",
+          "new": "group9Weight"
+        },
+        {
+          "old_offset": 153,
+          "new_offset": 319,
+          "old": "b8",
+          "new": "group10Weight"
+        },
+        {
+          "old_offset": 156,
+          "new_offset": 333,
+          "old": "b9",
+          "new": "group17Weight"
+        },
+        {
+          "old_offset": 175,
+          "new_offset": 363,
+          "old": "A",
+          "new": "WorldMapBidderCandidateMetadataAccess"
+        },
+        {
+          "old_offset": 193,
+          "new_offset": 417,
+          "old": "B",
+          "new": "WorldMapAuctionGroupMetadataAccess"
+        },
+        {
+          "old_offset": 200,
+          "new_offset": 457,
+          "old": "b0",
+          "new": "groupSelector"
+        },
+        {
+          "old_offset": 219,
+          "new_offset": 487,
+          "old": "b8",
+          "new": "assignmentSlot0"
+        },
+        {
+          "old_offset": 222,
+          "new_offset": 503,
+          "old": "b9",
+          "new": "assignmentSlot1"
+        },
+        {
+          "old_offset": 225,
+          "new_offset": 519,
+          "old": "ba",
+          "new": "assignmentSlot2"
+        },
+        {
+          "old_offset": 228,
+          "new_offset": 535,
+          "old": "bb",
+          "new": "assignmentSlot3"
+        },
+        {
+          "old_offset": 231,
+          "new_offset": 551,
+          "old": "bc",
+          "new": "assignmentSlot4"
+        },
+        {
+          "old_offset": 248,
+          "new_offset": 581,
+          "old": "B",
+          "new": "WorldMapAuctionGroupMetadataAccess"
+        },
+        {
+          "old_offset": 312,
+          "new_offset": 678,
+          "old": "B",
+          "new": "WorldMapAuctionGroupMetadataAccess"
+        },
+        {
+          "old_offset": 409,
+          "new_offset": 808,
+          "old": "A",
+          "new": "WorldMapBidderCandidateMetadataAccess"
+        },
+        {
+          "old_offset": 700,
+          "new_offset": 1135,
+          "old": "a",
+          "new": "groupSelector"
+        },
+        {
+          "old_offset": 724,
+          "new_offset": 1171,
+          "old": "sc",
+          "new": "candidateWeight"
+        },
+        {
+          "old_offset": 732,
+          "new_offset": 1192,
+          "old": "B",
+          "new": "WorldMapAuctionGroupMetadataAccess"
+        },
+        {
+          "old_offset": 735,
+          "new_offset": 1228,
+          "old": "r6",
+          "new": "currentGroup"
+        },
+        {
+          "old_offset": 743,
+          "new_offset": 1246,
+          "old": "B",
+          "new": "WorldMapAuctionGroupMetadataAccess"
+        },
+        {
+          "old_offset": 746,
+          "new_offset": 1282,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "old_offset": 859,
+          "new_offset": 1405,
+          "old": "r6",
+          "new": "currentGroup"
+        },
+        {
+          "old_offset": 892,
+          "new_offset": 1448,
+          "old": "a",
+          "new": "groupSelector"
+        },
+        {
+          "old_offset": 1050,
+          "new_offset": 1618,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "old_offset": 1055,
+          "new_offset": 1633,
+          "old": "B",
+          "new": "WorldMapAuctionGroupMetadataAccess"
+        },
+        {
+          "old_offset": 1116,
+          "new_offset": 1727,
+          "old": "A",
+          "new": "WorldMapBidderCandidateMetadataAccess"
+        },
+        {
+          "old_offset": 1120,
+          "new_offset": 1767,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "old_offset": 1137,
+          "new_offset": 1794,
+          "old": "A",
+          "new": "WorldMapBidderCandidateMetadataAccess"
+        },
+        {
+          "old_offset": 1141,
+          "new_offset": 1834,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "old_offset": 1180,
+          "new_offset": 1883,
+          "old": "A",
+          "new": "WorldMapBidderCandidateMetadataAccess"
+        },
+        {
+          "old_offset": 1184,
+          "new_offset": 1923,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "old_offset": 1188,
+          "new_offset": 1937,
+          "old": "h2",
+          "new": "prerequisiteFlagIndex"
+        },
+        {
+          "old_offset": 1218,
+          "new_offset": 1986,
+          "old": "A",
+          "new": "WorldMapBidderCandidateMetadataAccess"
+        },
+        {
+          "old_offset": 1222,
+          "new_offset": 2026,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "old_offset": 1226,
+          "new_offset": 2040,
+          "old": "h2",
+          "new": "prerequisiteFlagIndex"
+        },
+        {
+          "old_offset": 1269,
+          "new_offset": 2102,
+          "old": "A",
+          "new": "WorldMapBidderCandidateMetadataAccess"
+        },
+        {
+          "old_offset": 1273,
+          "new_offset": 2142,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "old_offset": 1304,
+          "new_offset": 2183,
+          "old": "A",
+          "new": "WorldMapBidderCandidateMetadataAccess"
+        },
+        {
+          "old_offset": 1308,
+          "new_offset": 2223,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "old_offset": 1347,
+          "new_offset": 2272,
+          "old": "A",
+          "new": "WorldMapBidderCandidateMetadataAccess"
+        },
+        {
+          "old_offset": 1351,
+          "new_offset": 2312,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "old_offset": 1368,
+          "new_offset": 2339,
+          "old": "A",
+          "new": "WorldMapBidderCandidateMetadataAccess"
+        },
+        {
+          "old_offset": 1372,
+          "new_offset": 2379,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "old_offset": 1376,
+          "new_offset": 2393,
+          "old": "h2",
+          "new": "prerequisiteFlagIndex"
+        },
+        {
+          "old_offset": 1389,
+          "new_offset": 2425,
+          "old": "A",
+          "new": "WorldMapBidderCandidateMetadataAccess"
+        },
+        {
+          "old_offset": 1393,
+          "new_offset": 2465,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "old_offset": 1461,
+          "new_offset": 2543,
+          "old": "sc",
+          "new": "candidateWeight"
+        },
+        {
+          "old_offset": 1485,
+          "new_offset": 2580,
+          "old": "a",
+          "new": "groupSelector"
+        },
+        {
+          "old_offset": 1493,
+          "new_offset": 2600,
+          "old": "sc",
+          "new": "candidateWeight"
+        },
+        {
+          "old_offset": 1500,
+          "new_offset": 2620,
+          "old": "A",
+          "new": "WorldMapBidderCandidateMetadataAccess"
+        },
+        {
+          "old_offset": 1504,
+          "new_offset": 2660,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "old_offset": 1508,
+          "new_offset": 2674,
+          "old": "b5",
+          "new": "group2Weight"
+        },
+        {
+          "old_offset": 1528,
+          "new_offset": 2704,
+          "old": "a",
+          "new": "groupSelector"
+        },
+        {
+          "old_offset": 1536,
+          "new_offset": 2724,
+          "old": "sc",
+          "new": "candidateWeight"
+        },
+        {
+          "old_offset": 1543,
+          "new_offset": 2744,
+          "old": "A",
+          "new": "WorldMapBidderCandidateMetadataAccess"
+        },
+        {
+          "old_offset": 1547,
+          "new_offset": 2784,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "old_offset": 1551,
+          "new_offset": 2798,
+          "old": "b6",
+          "new": "group5Weight"
+        },
+        {
+          "old_offset": 1571,
+          "new_offset": 2828,
+          "old": "a",
+          "new": "groupSelector"
+        },
+        {
+          "old_offset": 1579,
+          "new_offset": 2848,
+          "old": "sc",
+          "new": "candidateWeight"
+        },
+        {
+          "old_offset": 1586,
+          "new_offset": 2868,
+          "old": "A",
+          "new": "WorldMapBidderCandidateMetadataAccess"
+        },
+        {
+          "old_offset": 1590,
+          "new_offset": 2908,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "old_offset": 1594,
+          "new_offset": 2922,
+          "old": "b7",
+          "new": "group9Weight"
+        },
+        {
+          "old_offset": 1614,
+          "new_offset": 2952,
+          "old": "a",
+          "new": "groupSelector"
+        },
+        {
+          "old_offset": 1623,
+          "new_offset": 2973,
+          "old": "sc",
+          "new": "candidateWeight"
+        },
+        {
+          "old_offset": 1630,
+          "new_offset": 2993,
+          "old": "A",
+          "new": "WorldMapBidderCandidateMetadataAccess"
+        },
+        {
+          "old_offset": 1634,
+          "new_offset": 3033,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "old_offset": 1638,
+          "new_offset": 3047,
+          "old": "b8",
+          "new": "group10Weight"
+        },
+        {
+          "old_offset": 1658,
+          "new_offset": 3078,
+          "old": "a",
+          "new": "groupSelector"
+        },
+        {
+          "old_offset": 1669,
+          "new_offset": 3101,
+          "old": "sc",
+          "new": "candidateWeight"
+        },
+        {
+          "old_offset": 1676,
+          "new_offset": 3121,
+          "old": "A",
+          "new": "WorldMapBidderCandidateMetadataAccess"
+        },
+        {
+          "old_offset": 1680,
+          "new_offset": 3161,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "old_offset": 1684,
+          "new_offset": 3175,
+          "old": "b9",
+          "new": "group17Weight"
+        },
+        {
+          "old_offset": 1782,
+          "new_offset": 3284,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "old_offset": 1824,
+          "new_offset": 3336,
+          "old": "r6",
+          "new": "currentGroup"
+        },
+        {
+          "old_offset": 1828,
+          "new_offset": 3350,
+          "old": "b0",
+          "new": "groupSelector"
+        },
+        {
+          "old_offset": 1834,
+          "new_offset": 3367,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "old_offset": 1867,
+          "new_offset": 3410,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "old_offset": 1870,
+          "new_offset": 3423,
+          "old": "b8",
+          "new": "assignmentSlot0"
+        },
+        {
+          "old_offset": 1913,
+          "new_offset": 3479,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "old_offset": 1916,
+          "new_offset": 3492,
+          "old": "b8",
+          "new": "assignmentSlot0"
+        },
+        {
+          "old_offset": 1965,
+          "new_offset": 3554,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "old_offset": 1968,
+          "new_offset": 3567,
+          "old": "b9",
+          "new": "assignmentSlot1"
+        },
+        {
+          "old_offset": 2011,
+          "new_offset": 3623,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "old_offset": 2014,
+          "new_offset": 3636,
+          "old": "b9",
+          "new": "assignmentSlot1"
+        },
+        {
+          "old_offset": 2061,
+          "new_offset": 3696,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "old_offset": 2064,
+          "new_offset": 3709,
+          "old": "ba",
+          "new": "assignmentSlot2"
+        },
+        {
+          "old_offset": 2107,
+          "new_offset": 3765,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "old_offset": 2110,
+          "new_offset": 3778,
+          "old": "ba",
+          "new": "assignmentSlot2"
+        },
+        {
+          "old_offset": 2157,
+          "new_offset": 3838,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "old_offset": 2160,
+          "new_offset": 3851,
+          "old": "bb",
+          "new": "assignmentSlot3"
+        },
+        {
+          "old_offset": 2203,
+          "new_offset": 3907,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "old_offset": 2206,
+          "new_offset": 3920,
+          "old": "bb",
+          "new": "assignmentSlot3"
+        },
+        {
+          "old_offset": 2253,
+          "new_offset": 3980,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "old_offset": 2256,
+          "new_offset": 3993,
+          "old": "bc",
+          "new": "assignmentSlot4"
+        },
+        {
+          "old_offset": 2299,
+          "new_offset": 4049,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "old_offset": 2302,
+          "new_offset": 4062,
+          "old": "bc",
+          "new": "assignmentSlot4"
+        },
+        {
+          "old_offset": 2508,
+          "new_offset": 4281,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "old_offset": 2550,
+          "new_offset": 4333,
+          "old": "r6",
+          "new": "currentGroup"
+        },
+        {
+          "old_offset": 2554,
+          "new_offset": 4347,
+          "old": "b0",
+          "new": "groupSelector"
+        },
+        {
+          "old_offset": 2560,
+          "new_offset": 4364,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "old_offset": 2593,
+          "new_offset": 4407,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "old_offset": 2596,
+          "new_offset": 4420,
+          "old": "b8",
+          "new": "assignmentSlot0"
+        },
+        {
+          "old_offset": 2639,
+          "new_offset": 4476,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "old_offset": 2642,
+          "new_offset": 4489,
+          "old": "b8",
+          "new": "assignmentSlot0"
+        },
+        {
+          "old_offset": 2689,
+          "new_offset": 4549,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "old_offset": 2692,
+          "new_offset": 4562,
+          "old": "b9",
+          "new": "assignmentSlot1"
+        },
+        {
+          "old_offset": 2735,
+          "new_offset": 4618,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "old_offset": 2738,
+          "new_offset": 4631,
+          "old": "b9",
+          "new": "assignmentSlot1"
+        },
+        {
+          "old_offset": 2785,
+          "new_offset": 4691,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "old_offset": 2788,
+          "new_offset": 4704,
+          "old": "ba",
+          "new": "assignmentSlot2"
+        },
+        {
+          "old_offset": 2831,
+          "new_offset": 4760,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "old_offset": 2834,
+          "new_offset": 4773,
+          "old": "ba",
+          "new": "assignmentSlot2"
+        },
+        {
+          "old_offset": 2881,
+          "new_offset": 4833,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "old_offset": 2884,
+          "new_offset": 4846,
+          "old": "bb",
+          "new": "assignmentSlot3"
+        },
+        {
+          "old_offset": 2927,
+          "new_offset": 4902,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "old_offset": 2930,
+          "new_offset": 4915,
+          "old": "bb",
+          "new": "assignmentSlot3"
+        },
+        {
+          "old_offset": 2977,
+          "new_offset": 4975,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "old_offset": 2980,
+          "new_offset": 4988,
+          "old": "bc",
+          "new": "assignmentSlot4"
+        },
+        {
+          "old_offset": 3023,
+          "new_offset": 5044,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "old_offset": 3026,
+          "new_offset": 5057,
+          "old": "bc",
+          "new": "assignmentSlot4"
+        },
+        {
+          "old_offset": 3192,
+          "new_offset": 5236,
+          "old": "sc",
+          "new": "candidateWeight"
+        },
+        {
+          "old_offset": 3286,
+          "new_offset": 5343,
+          "old": "sc",
+          "new": "candidateWeight"
+        },
+        {
+          "old_offset": 3294,
+          "new_offset": 5364,
+          "old": "sc",
+          "new": "candidateWeight"
+        },
+        {
+          "old_offset": 3320,
+          "new_offset": 5403,
+          "old": "sc",
+          "new": "candidateWeight"
+        },
+        {
+          "old_offset": 3386,
+          "new_offset": 5482,
+          "old": "sc",
+          "new": "candidateWeight"
+        },
+        {
+          "old_offset": 3506,
+          "new_offset": 5615,
+          "old": "G",
+          "new": "WorldMapBidderListLimitsAccess"
+        },
+        {
+          "old_offset": 3522,
+          "new_offset": 5660,
+          "old": "w88b0",
+          "new": "bidderCountLimit"
+        },
+        {
+          "old_offset": 3593,
+          "new_offset": 5742,
+          "old": "G",
+          "new": "WorldMapBidderListLimitsAccess"
+        },
+        {
+          "old_offset": 3609,
+          "new_offset": 5787,
+          "old": "w88ac",
+          "new": "bidderCountTarget"
+        }
+      ],
+      "all_nonidentifier_bytes_exact": true,
+      "exact_inverse": true
+    },
+    {
+      "owner": "WorldMap_BuildAuctionBidderList",
+      "original": {
+        "path": "src/ov003/WorldMap_BuildAuctionBidderList.c",
+        "sha256": "3af0a65c0e5e48f10a2e4755a053608e14e1432dadc9b520dd888c6a6d3b91c9",
+        "bytes": 416
+      },
+      "scratch_actual_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/root_check/scratch/ov003/WorldMap_BuildAuctionBidderList.c",
+      "scratch_copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/Root_scratch/ov003/WorldMap_BuildAuctionBidderList.c",
+        "sha256": "791177e5a43536f7b27fa0b21ad869474fb27f84b01ea1eb81952830fdcbcfbc",
+        "bytes": 463
+      },
+      "identifier_edits": 5,
+      "changes": [
+        {
+          "old_offset": 248,
+          "new_offset": 248,
+          "old": "a",
+          "new": "unused"
+        },
+        {
+          "old_offset": 255,
+          "new_offset": 260,
+          "old": "b",
+          "new": "groupIndex"
+        },
+        {
+          "old_offset": 262,
+          "new_offset": 276,
+          "old": "c",
+          "new": "groupSelector"
+        },
+        {
+          "old_offset": 366,
+          "new_offset": 392,
+          "old": "b",
+          "new": "groupIndex"
+        },
+        {
+          "old_offset": 410,
+          "new_offset": 445,
+          "old": "c",
+          "new": "groupSelector"
+        }
+      ],
+      "all_nonidentifier_bytes_exact": true,
+      "exact_inverse": true
+    },
+    {
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "original": {
+        "path": "src/ov003/WorldMap_ResetAuctionPhaseFlags.c",
+        "sha256": "4410fb41bf361cec1ffd1595c08a1a538cdb344fd1d5a643d18f3fa00095131f",
+        "bytes": 1735
+      },
+      "scratch_actual_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/root_check/scratch/ov003/WorldMap_ResetAuctionPhaseFlags.c",
+      "scratch_copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/Root_scratch/ov003/WorldMap_ResetAuctionPhaseFlags.c",
+        "sha256": "2449f1834210dc388186ca841ea09416ff80fb7edef4aea2f37922cdd006cf50",
+        "bytes": 1800
+      },
+      "identifier_edits": 7,
+      "changes": [
+        {
+          "old_offset": 327,
+          "new_offset": 327,
+          "old": "f",
+          "new": "groupFlags"
+        },
+        {
+          "old_offset": 360,
+          "new_offset": 369,
+          "old": "g",
+          "new": "auctionSave"
+        },
+        {
+          "old_offset": 417,
+          "new_offset": 436,
+          "old": "f",
+          "new": "groupFlags"
+        },
+        {
+          "old_offset": 421,
+          "new_offset": 449,
+          "old": "g",
+          "new": "auctionSave"
+        },
+        {
+          "old_offset": 439,
+          "new_offset": 477,
+          "old": "f",
+          "new": "groupFlags"
+        },
+        {
+          "old_offset": 459,
+          "new_offset": 506,
+          "old": "f",
+          "new": "groupFlags"
+        },
+        {
+          "old_offset": 479,
+          "new_offset": 535,
+          "old": "f",
+          "new": "groupFlags"
+        }
+      ],
+      "all_nonidentifier_bytes_exact": true,
+      "exact_inverse": true
+    },
+    {
+      "owner": "WorldMap_AssignAuctionBidders",
+      "original": {
+        "path": "src/ov003/WorldMap_AssignAuctionBidders.c",
+        "sha256": "f00374e46e00d08da93c9516bfa7b4f02252f956261af5ce82a3db5faa2bea4e",
+        "bytes": 4120
+      },
+      "scratch_actual_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/root_check/scratch/ov003/WorldMap_AssignAuctionBidders.c",
+      "scratch_copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/Root_scratch/ov003/WorldMap_AssignAuctionBidders.c",
+        "sha256": "b0cb6e7e223e9542f5d6cf6ffa6aa020af4cd7d15acd31759929b39120af3792",
+        "bytes": 5615
+      },
+      "identifier_edits": 123,
+      "changes": [
+        {
+          "old_offset": 128,
+          "new_offset": 128,
+          "old": "W",
+          "new": "WorldMapAuctionAssignmentSaveAccess"
+        },
+        {
+          "old_offset": 214,
+          "new_offset": 248,
+          "old": "W",
+          "new": "WorldMapAuctionAssignmentSaveAccess"
+        },
+        {
+          "old_offset": 232,
+          "new_offset": 300,
+          "old": "P",
+          "new": "WorldMapBidderSlotWeightsAccess"
+        },
+        {
+          "old_offset": 252,
+          "new_offset": 350,
+          "old": "b",
+          "new": "slotWeights"
+        },
+        {
+          "old_offset": 261,
+          "new_offset": 369,
+          "old": "P",
+          "new": "WorldMapBidderSlotWeightsAccess"
+        },
+        {
+          "old_offset": 320,
+          "new_offset": 458,
+          "old": "W",
+          "new": "WorldMapAuctionAssignmentSaveAccess"
+        },
+        {
+          "old_offset": 417,
+          "new_offset": 589,
+          "old": "P",
+          "new": "WorldMapBidderSlotWeightsAccess"
+        },
+        {
+          "old_offset": 808,
+          "new_offset": 1010,
+          "old": "r5",
+          "new": "passIndex"
+        },
+        {
+          "old_offset": 820,
+          "new_offset": 1029,
+          "old": "r6",
+          "new": "assignmentSlot"
+        },
+        {
+          "old_offset": 832,
+          "new_offset": 1053,
+          "old": "r7",
+          "new": "selectionWeight"
+        },
+        {
+          "old_offset": 844,
+          "new_offset": 1078,
+          "old": "r8",
+          "new": "candidateIndex"
+        },
+        {
+          "old_offset": 856,
+          "new_offset": 1102,
+          "old": "r9",
+          "new": "bidderId"
+        },
+        {
+          "old_offset": 875,
+          "new_offset": 1127,
+          "old": "P",
+          "new": "WorldMapBidderSlotWeightsAccess"
+        },
+        {
+          "old_offset": 878,
+          "new_offset": 1160,
+          "old": "p",
+          "new": "bidderWeights"
+        },
+        {
+          "old_offset": 889,
+          "new_offset": 1183,
+          "old": "f",
+          "new": "groupFlags"
+        },
+        {
+          "old_offset": 937,
+          "new_offset": 1240,
+          "old": "sel",
+          "new": "selectedBidderId"
+        },
+        {
+          "old_offset": 946,
+          "new_offset": 1262,
+          "old": "W",
+          "new": "WorldMapAuctionAssignmentSaveAccess"
+        },
+        {
+          "old_offset": 949,
+          "new_offset": 1299,
+          "old": "base",
+          "new": "auctionSave"
+        },
+        {
+          "old_offset": 970,
+          "new_offset": 1327,
+          "old": "base",
+          "new": "auctionSave"
+        },
+        {
+          "old_offset": 1092,
+          "new_offset": 1456,
+          "old": "base",
+          "new": "auctionSave"
+        },
+        {
+          "old_offset": 1110,
+          "new_offset": 1481,
+          "old": "r6",
+          "new": "assignmentSlot"
+        },
+        {
+          "old_offset": 1144,
+          "new_offset": 1527,
+          "old": "r6",
+          "new": "assignmentSlot"
+        },
+        {
+          "old_offset": 1224,
+          "new_offset": 1619,
+          "old": "base",
+          "new": "auctionSave"
+        },
+        {
+          "old_offset": 1290,
+          "new_offset": 1692,
+          "old": "base",
+          "new": "auctionSave"
+        },
+        {
+          "old_offset": 1356,
+          "new_offset": 1765,
+          "old": "base",
+          "new": "auctionSave"
+        },
+        {
+          "old_offset": 1423,
+          "new_offset": 1839,
+          "old": "base",
+          "new": "auctionSave"
+        },
+        {
+          "old_offset": 1492,
+          "new_offset": 1915,
+          "old": "base",
+          "new": "auctionSave"
+        },
+        {
+          "old_offset": 1544,
+          "new_offset": 1974,
+          "old": "sel",
+          "new": "selectedBidderId"
+        },
+        {
+          "old_offset": 1591,
+          "new_offset": 2034,
+          "old": "r6",
+          "new": "assignmentSlot"
+        },
+        {
+          "old_offset": 1624,
+          "new_offset": 2079,
+          "old": "r5",
+          "new": "passIndex"
+        },
+        {
+          "old_offset": 1659,
+          "new_offset": 2121,
+          "old": "r8",
+          "new": "candidateIndex"
+        },
+        {
+          "old_offset": 1694,
+          "new_offset": 2168,
+          "old": "r9",
+          "new": "bidderId"
+        },
+        {
+          "old_offset": 1713,
+          "new_offset": 2193,
+          "old": "r8",
+          "new": "candidateIndex"
+        },
+        {
+          "old_offset": 1726,
+          "new_offset": 2218,
+          "old": "r5",
+          "new": "passIndex"
+        },
+        {
+          "old_offset": 1745,
+          "new_offset": 2244,
+          "old": "sel",
+          "new": "selectedBidderId"
+        },
+        {
+          "old_offset": 1751,
+          "new_offset": 2263,
+          "old": "r9",
+          "new": "bidderId"
+        },
+        {
+          "old_offset": 1785,
+          "new_offset": 2303,
+          "old": "r7",
+          "new": "selectionWeight"
+        },
+        {
+          "old_offset": 1818,
+          "new_offset": 2349,
+          "old": "r9",
+          "new": "bidderId"
+        },
+        {
+          "old_offset": 1840,
+          "new_offset": 2377,
+          "old": "p",
+          "new": "bidderWeights"
+        },
+        {
+          "old_offset": 1858,
+          "new_offset": 2407,
+          "old": "r9",
+          "new": "bidderId"
+        },
+        {
+          "old_offset": 1875,
+          "new_offset": 2430,
+          "old": "r6",
+          "new": "assignmentSlot"
+        },
+        {
+          "old_offset": 1893,
+          "new_offset": 2460,
+          "old": "r7",
+          "new": "selectionWeight"
+        },
+        {
+          "old_offset": 1899,
+          "new_offset": 2479,
+          "old": "p",
+          "new": "bidderWeights"
+        },
+        {
+          "old_offset": 1902,
+          "new_offset": 2494,
+          "old": "b",
+          "new": "slotWeights"
+        },
+        {
+          "old_offset": 1927,
+          "new_offset": 2529,
+          "old": "r7",
+          "new": "selectionWeight"
+        },
+        {
+          "old_offset": 1933,
+          "new_offset": 2548,
+          "old": "p",
+          "new": "bidderWeights"
+        },
+        {
+          "old_offset": 1936,
+          "new_offset": 2563,
+          "old": "b",
+          "new": "slotWeights"
+        },
+        {
+          "old_offset": 1961,
+          "new_offset": 2598,
+          "old": "r7",
+          "new": "selectionWeight"
+        },
+        {
+          "old_offset": 1967,
+          "new_offset": 2617,
+          "old": "p",
+          "new": "bidderWeights"
+        },
+        {
+          "old_offset": 1970,
+          "new_offset": 2632,
+          "old": "b",
+          "new": "slotWeights"
+        },
+        {
+          "old_offset": 1995,
+          "new_offset": 2667,
+          "old": "r7",
+          "new": "selectionWeight"
+        },
+        {
+          "old_offset": 2001,
+          "new_offset": 2686,
+          "old": "p",
+          "new": "bidderWeights"
+        },
+        {
+          "old_offset": 2004,
+          "new_offset": 2701,
+          "old": "b",
+          "new": "slotWeights"
+        },
+        {
+          "old_offset": 2029,
+          "new_offset": 2736,
+          "old": "r7",
+          "new": "selectionWeight"
+        },
+        {
+          "old_offset": 2035,
+          "new_offset": 2755,
+          "old": "p",
+          "new": "bidderWeights"
+        },
+        {
+          "old_offset": 2038,
+          "new_offset": 2770,
+          "old": "b",
+          "new": "slotWeights"
+        },
+        {
+          "old_offset": 2063,
+          "new_offset": 2805,
+          "old": "r7",
+          "new": "selectionWeight"
+        },
+        {
+          "old_offset": 2069,
+          "new_offset": 2824,
+          "old": "p",
+          "new": "bidderWeights"
+        },
+        {
+          "old_offset": 2072,
+          "new_offset": 2839,
+          "old": "b",
+          "new": "slotWeights"
+        },
+        {
+          "old_offset": 2097,
+          "new_offset": 2874,
+          "old": "r7",
+          "new": "selectionWeight"
+        },
+        {
+          "old_offset": 2103,
+          "new_offset": 2893,
+          "old": "p",
+          "new": "bidderWeights"
+        },
+        {
+          "old_offset": 2106,
+          "new_offset": 2908,
+          "old": "b",
+          "new": "slotWeights"
+        },
+        {
+          "old_offset": 2131,
+          "new_offset": 2943,
+          "old": "r7",
+          "new": "selectionWeight"
+        },
+        {
+          "old_offset": 2137,
+          "new_offset": 2962,
+          "old": "p",
+          "new": "bidderWeights"
+        },
+        {
+          "old_offset": 2140,
+          "new_offset": 2977,
+          "old": "b",
+          "new": "slotWeights"
+        },
+        {
+          "old_offset": 2165,
+          "new_offset": 3012,
+          "old": "r7",
+          "new": "selectionWeight"
+        },
+        {
+          "old_offset": 2171,
+          "new_offset": 3031,
+          "old": "p",
+          "new": "bidderWeights"
+        },
+        {
+          "old_offset": 2174,
+          "new_offset": 3046,
+          "old": "b",
+          "new": "slotWeights"
+        },
+        {
+          "old_offset": 2200,
+          "new_offset": 3082,
+          "old": "r7",
+          "new": "selectionWeight"
+        },
+        {
+          "old_offset": 2206,
+          "new_offset": 3101,
+          "old": "p",
+          "new": "bidderWeights"
+        },
+        {
+          "old_offset": 2209,
+          "new_offset": 3116,
+          "old": "b",
+          "new": "slotWeights"
+        },
+        {
+          "old_offset": 2235,
+          "new_offset": 3152,
+          "old": "r7",
+          "new": "selectionWeight"
+        },
+        {
+          "old_offset": 2241,
+          "new_offset": 3171,
+          "old": "p",
+          "new": "bidderWeights"
+        },
+        {
+          "old_offset": 2244,
+          "new_offset": 3186,
+          "old": "b",
+          "new": "slotWeights"
+        },
+        {
+          "old_offset": 2271,
+          "new_offset": 3223,
+          "old": "r7",
+          "new": "selectionWeight"
+        },
+        {
+          "old_offset": 2277,
+          "new_offset": 3242,
+          "old": "p",
+          "new": "bidderWeights"
+        },
+        {
+          "old_offset": 2280,
+          "new_offset": 3257,
+          "old": "b",
+          "new": "slotWeights"
+        },
+        {
+          "old_offset": 2307,
+          "new_offset": 3294,
+          "old": "r7",
+          "new": "selectionWeight"
+        },
+        {
+          "old_offset": 2313,
+          "new_offset": 3313,
+          "old": "p",
+          "new": "bidderWeights"
+        },
+        {
+          "old_offset": 2316,
+          "new_offset": 3328,
+          "old": "b",
+          "new": "slotWeights"
+        },
+        {
+          "old_offset": 2343,
+          "new_offset": 3365,
+          "old": "r7",
+          "new": "selectionWeight"
+        },
+        {
+          "old_offset": 2349,
+          "new_offset": 3384,
+          "old": "p",
+          "new": "bidderWeights"
+        },
+        {
+          "old_offset": 2352,
+          "new_offset": 3399,
+          "old": "b",
+          "new": "slotWeights"
+        },
+        {
+          "old_offset": 2379,
+          "new_offset": 3436,
+          "old": "r7",
+          "new": "selectionWeight"
+        },
+        {
+          "old_offset": 2385,
+          "new_offset": 3455,
+          "old": "p",
+          "new": "bidderWeights"
+        },
+        {
+          "old_offset": 2388,
+          "new_offset": 3470,
+          "old": "b",
+          "new": "slotWeights"
+        },
+        {
+          "old_offset": 2415,
+          "new_offset": 3507,
+          "old": "r7",
+          "new": "selectionWeight"
+        },
+        {
+          "old_offset": 2421,
+          "new_offset": 3526,
+          "old": "p",
+          "new": "bidderWeights"
+        },
+        {
+          "old_offset": 2424,
+          "new_offset": 3541,
+          "old": "b",
+          "new": "slotWeights"
+        },
+        {
+          "old_offset": 2451,
+          "new_offset": 3578,
+          "old": "r7",
+          "new": "selectionWeight"
+        },
+        {
+          "old_offset": 2457,
+          "new_offset": 3597,
+          "old": "p",
+          "new": "bidderWeights"
+        },
+        {
+          "old_offset": 2460,
+          "new_offset": 3612,
+          "old": "b",
+          "new": "slotWeights"
+        },
+        {
+          "old_offset": 2487,
+          "new_offset": 3649,
+          "old": "r7",
+          "new": "selectionWeight"
+        },
+        {
+          "old_offset": 2493,
+          "new_offset": 3668,
+          "old": "p",
+          "new": "bidderWeights"
+        },
+        {
+          "old_offset": 2496,
+          "new_offset": 3683,
+          "old": "b",
+          "new": "slotWeights"
+        },
+        {
+          "old_offset": 2523,
+          "new_offset": 3720,
+          "old": "r7",
+          "new": "selectionWeight"
+        },
+        {
+          "old_offset": 2529,
+          "new_offset": 3739,
+          "old": "p",
+          "new": "bidderWeights"
+        },
+        {
+          "old_offset": 2532,
+          "new_offset": 3754,
+          "old": "b",
+          "new": "slotWeights"
+        },
+        {
+          "old_offset": 2559,
+          "new_offset": 3791,
+          "old": "r7",
+          "new": "selectionWeight"
+        },
+        {
+          "old_offset": 2565,
+          "new_offset": 3810,
+          "old": "p",
+          "new": "bidderWeights"
+        },
+        {
+          "old_offset": 2568,
+          "new_offset": 3825,
+          "old": "b",
+          "new": "slotWeights"
+        },
+        {
+          "old_offset": 2596,
+          "new_offset": 3863,
+          "old": "r7",
+          "new": "selectionWeight"
+        },
+        {
+          "old_offset": 2605,
+          "new_offset": 3885,
+          "old": "r7",
+          "new": "selectionWeight"
+        },
+        {
+          "old_offset": 2622,
+          "new_offset": 3915,
+          "old": "r7",
+          "new": "selectionWeight"
+        },
+        {
+          "old_offset": 2675,
+          "new_offset": 3981,
+          "old": "r7",
+          "new": "selectionWeight"
+        },
+        {
+          "old_offset": 2693,
+          "new_offset": 4012,
+          "old": "sel",
+          "new": "selectedBidderId"
+        },
+        {
+          "old_offset": 2699,
+          "new_offset": 4031,
+          "old": "r9",
+          "new": "bidderId"
+        },
+        {
+          "old_offset": 2747,
+          "new_offset": 4085,
+          "old": "r8",
+          "new": "candidateIndex"
+        },
+        {
+          "old_offset": 2768,
+          "new_offset": 4118,
+          "old": "r8",
+          "new": "candidateIndex"
+        },
+        {
+          "old_offset": 2817,
+          "new_offset": 4179,
+          "old": "sel",
+          "new": "selectedBidderId"
+        },
+        {
+          "old_offset": 2843,
+          "new_offset": 4218,
+          "old": "r5",
+          "new": "passIndex"
+        },
+        {
+          "old_offset": 2864,
+          "new_offset": 4246,
+          "old": "r5",
+          "new": "passIndex"
+        },
+        {
+          "old_offset": 2899,
+          "new_offset": 4288,
+          "old": "sel",
+          "new": "selectedBidderId"
+        },
+        {
+          "old_offset": 2923,
+          "new_offset": 4325,
+          "old": "r6",
+          "new": "assignmentSlot"
+        },
+        {
+          "old_offset": 2927,
+          "new_offset": 4341,
+          "old": "sel",
+          "new": "selectedBidderId"
+        },
+        {
+          "old_offset": 3072,
+          "new_offset": 4499,
+          "old": "f",
+          "new": "groupFlags"
+        },
+        {
+          "old_offset": 3082,
+          "new_offset": 4518,
+          "old": "base",
+          "new": "auctionSave"
+        },
+        {
+          "old_offset": 3103,
+          "new_offset": 4546,
+          "old": "f",
+          "new": "groupFlags"
+        },
+        {
+          "old_offset": 3124,
+          "new_offset": 4576,
+          "old": "f",
+          "new": "groupFlags"
+        },
+        {
+          "old_offset": 4014,
+          "new_offset": 5475,
+          "old": "f",
+          "new": "groupFlags"
+        },
+        {
+          "old_offset": 4024,
+          "new_offset": 5494,
+          "old": "base",
+          "new": "auctionSave"
+        },
+        {
+          "old_offset": 4045,
+          "new_offset": 5522,
+          "old": "f",
+          "new": "groupFlags"
+        },
+        {
+          "old_offset": 4066,
+          "new_offset": 5552,
+          "old": "f",
+          "new": "groupFlags"
+        }
+      ],
+      "all_nonidentifier_bytes_exact": true,
+      "exact_inverse": true
+    },
+    {
+      "owner": "WorldMap_HideMenuButtonOnAuctionPhaseMismatch",
+      "original": {
+        "path": "src/ov003/WorldMap_HideMenuButtonOnAuctionPhaseMismatch.c",
+        "sha256": "124e534585fa6f88f2747ea051f2ea248f2e4fc31718bcd820e8ad08ec22c77c",
+        "bytes": 678
+      },
+      "scratch_actual_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/root_check/scratch/ov003/WorldMap_HideMenuButtonOnAuctionPhaseMismatch.c",
+      "scratch_copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/Root_scratch/ov003/WorldMap_HideMenuButtonOnAuctionPhaseMismatch.c",
+        "sha256": "bc2d2746450fa468452c6b70fc14e67b30be368f991f4877166bc45b19ac27ca",
+        "bytes": 806
+      },
+      "identifier_edits": 9,
+      "changes": [
+        {
+          "old_offset": 53,
+          "new_offset": 53,
+          "old": "f",
+          "new": "auctionPhaseBit"
+        },
+        {
+          "old_offset": 62,
+          "new_offset": 76,
+          "old": "Q",
+          "new": "WorldMapAuctionPhaseAccess"
+        },
+        {
+          "old_offset": 72,
+          "new_offset": 111,
+          "old": "Q",
+          "new": "WorldMapAuctionPhaseAccess"
+        },
+        {
+          "old_offset": 288,
+          "new_offset": 352,
+          "old": "r4",
+          "new": "storedPeriod"
+        },
+        {
+          "old_offset": 318,
+          "new_offset": 392,
+          "old": "f",
+          "new": "auctionPhaseBit"
+        },
+        {
+          "old_offset": 331,
+          "new_offset": 419,
+          "old": "r4",
+          "new": "storedPeriod"
+        },
+        {
+          "old_offset": 380,
+          "new_offset": 478,
+          "old": "r4",
+          "new": "storedPeriod"
+        },
+        {
+          "old_offset": 504,
+          "new_offset": 612,
+          "old": "r4",
+          "new": "storedPeriod"
+        },
+        {
+          "old_offset": 553,
+          "new_offset": 671,
+          "old": "r4",
+          "new": "storedPeriod"
+        }
+      ],
+      "all_nonidentifier_bytes_exact": true,
+      "exact_inverse": true
+    }
+  ],
+  "productive_files": 11,
+  "identifier_edits": 408,
+  "author_binding_reconstruction_scope": "Allowed per-file identifier pairs and exact inverse only. Independent final reviewer reconstructs declaration targets;author does not selfapprove own names.",
+  "source_macro_changes": 0,
+  "author_compiler_native_or_source_actions": 0
+}

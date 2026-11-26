@@ -302,3 +302,8 @@ verifies the six additional identifier substitutions during landing.
 records thirteen reviewed names and two retained holds. The
 [application receipt](ov004_auction_helpers_08_root_apply_receipt.json)
 verifies native matches across 21 affected C files.
+
+[World Map helper bindings](ov003_worldmap_helpers03_scope_01_author_review8_final_evidence.md)
+records 76 scoped names for node effects, bidder lists and auction
+state. The [application receipt](ov003_worldmap_helpers03_scope_01_root_apply_receipt.json)
+verifies 408 identifier edits across eleven C files.

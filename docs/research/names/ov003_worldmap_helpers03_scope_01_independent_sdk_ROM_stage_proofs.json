@@ -1,0 +1,5372 @@
+{
+  "status": "PASS_SCOPE76_ORIGINAL_ROM_CURRENT_STAGE_AND_ROOT_NATIVE_TRUTH",
+  "author_source_ROM": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/complete_models_ROM_ABI.json",
+    "sha256": "7b8b0ff5814b491c13f93c8b80dcee459ca2853bcf6a028cb98513aa87eade6e",
+    "bytes": 205011
+  },
+  "models26": [
+    {
+      "owner": "WorldMap_AreNodeRemovalTransitionsIdle",
+      "source": {
+        "path": "src/ov003/WorldMap_AreNodeRemovalTransitionsIdle.c",
+        "sha256": "4843e4b718db2bde61597871b99a5b3c7ff8e7e5caddc32eeec8977bcb2a5f2f",
+        "bytes": 456
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/initial/src/ov003/WorldMap_AreNodeRemovalTransitionsIdle.c",
+        "sha256": "4843e4b718db2bde61597871b99a5b3c7ff8e7e5caddc32eeec8977bcb2a5f2f",
+        "bytes": 456
+      },
+      "role": "selected",
+      "Root_native": {
+        "owner": "WorldMap_AreNodeRemovalTransitionsIdle",
+        "path": "src/ov003/WorldMap_AreNodeRemovalTransitionsIdle.c",
+        "sha256": "4843e4b718db2bde61597871b99a5b3c7ff8e7e5caddc32eeec8977bcb2a5f2f",
+        "log_sha256": "32397860efdf44dac548fabe1c74b087dc17e7350792f6814334b3a001893d8b",
+        "exit_code": 0
+      },
+      "Root_native_log": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/root_apply/WorldMap_AreNodeRemovalTransitionsIdle.match.txt",
+          "sha256": "32397860efdf44dac548fabe1c74b087dc17e7350792f6814334b3a001893d8b",
+          "bytes": 58
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/enclosure_inputs/build/research/names/naming-pass1/ov003_worldmap_helpers_03/root_apply/WorldMap_AreNodeRemovalTransitionsIdle.match.txt",
+          "sha256": "32397860efdf44dac548fabe1c74b087dc17e7350792f6814334b3a001893d8b",
+          "bytes": 58
+        }
+      },
+      "declarations": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AreNodeRemovalTransitionsIdle.decls.tsv",
+          "sha256": "536112c94ade16eae00a3d0914848afd859944b83fdbdc6ef60dac488b2b12e6",
+          "bytes": 812
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/enclosure_inputs/build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AreNodeRemovalTransitionsIdle.decls.tsv",
+          "sha256": "536112c94ade16eae00a3d0914848afd859944b83fdbdc6ef60dac488b2b12e6",
+          "bytes": 812
+        }
+      },
+      "module": "ov003",
+      "address": 34834720,
+      "code_bytes": 76,
+      "original_code": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/original_code/ov003/WorldMap_AreNodeRemovalTransitionsIdle.bin",
+        "sha256": "40e503181568023ad37d42da9e5b4884bad4f60c9800ba4974f506c1998b3ed3",
+        "bytes": 76
+      }
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "source": {
+        "path": "src/ov003/WorldMap_ProcessPendingActions.c",
+        "sha256": "234b26819107138701f2116597da5c93d60124e3351e93cffd9b8f22712aae8f",
+        "bytes": 3829
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/initial/src/ov003/WorldMap_ProcessPendingActions.c",
+        "sha256": "234b26819107138701f2116597da5c93d60124e3351e93cffd9b8f22712aae8f",
+        "bytes": 3829
+      },
+      "role": "selected",
+      "Root_native": {
+        "owner": "WorldMap_ProcessPendingActions",
+        "path": "src/ov003/WorldMap_ProcessPendingActions.c",
+        "sha256": "234b26819107138701f2116597da5c93d60124e3351e93cffd9b8f22712aae8f",
+        "log_sha256": "636f0647d33438dcebeb2b8fdc5339aabe41871244b947bc889ca5a9642cf398",
+        "exit_code": 0
+      },
+      "Root_native_log": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/root_apply/WorldMap_ProcessPendingActions.match.txt",
+          "sha256": "636f0647d33438dcebeb2b8fdc5339aabe41871244b947bc889ca5a9642cf398",
+          "bytes": 51
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/enclosure_inputs/build/research/names/naming-pass1/ov003_worldmap_helpers_03/root_apply/WorldMap_ProcessPendingActions.match.txt",
+          "sha256": "636f0647d33438dcebeb2b8fdc5339aabe41871244b947bc889ca5a9642cf398",
+          "bytes": 51
+        }
+      },
+      "declarations": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ProcessPendingActions.decls.tsv",
+          "sha256": "43252133f6af22f5d85c72f4a1c16c89b49b57412495d782e964ef1b2c2bbe37",
+          "bytes": 2495
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/enclosure_inputs/build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ProcessPendingActions.decls.tsv",
+          "sha256": "43252133f6af22f5d85c72f4a1c16c89b49b57412495d782e964ef1b2c2bbe37",
+          "bytes": 2495
+        }
+      },
+      "module": "ov003",
+      "address": 34840184,
+      "code_bytes": 760,
+      "original_code": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/original_code/ov003/WorldMap_ProcessPendingActions.bin",
+        "sha256": "33f9c43049385071029df3ffa6f469cbc3fe2112d9a5961acf1179b5741a482b",
+        "bytes": 760
+      }
+    },
+    {
+      "owner": "WorldMap_ProcessNodeEventActions",
+      "source": {
+        "path": "src/ov003/WorldMap_ProcessNodeEventActions.c",
+        "sha256": "e5e831e8a57cc545967808103c5dda7c530876ed7ff7effa7bdef01f5116855a",
+        "bytes": 1630
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/initial/src/ov003/WorldMap_ProcessNodeEventActions.c",
+        "sha256": "e5e831e8a57cc545967808103c5dda7c530876ed7ff7effa7bdef01f5116855a",
+        "bytes": 1630
+      },
+      "role": "selected",
+      "Root_native": {
+        "owner": "WorldMap_ProcessNodeEventActions",
+        "path": "src/ov003/WorldMap_ProcessNodeEventActions.c",
+        "sha256": "e5e831e8a57cc545967808103c5dda7c530876ed7ff7effa7bdef01f5116855a",
+        "log_sha256": "43497502fee0fa38b6d42433308bc886b203da3518efefb6af7f287aa4894838",
+        "exit_code": 0
+      },
+      "Root_native_log": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/root_apply/WorldMap_ProcessNodeEventActions.match.txt",
+          "sha256": "43497502fee0fa38b6d42433308bc886b203da3518efefb6af7f287aa4894838",
+          "bytes": 53
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/enclosure_inputs/build/research/names/naming-pass1/ov003_worldmap_helpers_03/root_apply/WorldMap_ProcessNodeEventActions.match.txt",
+          "sha256": "43497502fee0fa38b6d42433308bc886b203da3518efefb6af7f287aa4894838",
+          "bytes": 53
+        }
+      },
+      "declarations": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ProcessNodeEventActions.decls.tsv",
+          "sha256": "b6783c1a3375601b033fe08619ea9845387090eed0adb0a1244f46d54a65c4f0",
+          "bytes": 1460
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/enclosure_inputs/build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ProcessNodeEventActions.decls.tsv",
+          "sha256": "b6783c1a3375601b033fe08619ea9845387090eed0adb0a1244f46d54a65c4f0",
+          "bytes": 1460
+        }
+      },
+      "module": "ov003",
+      "address": 34840944,
+      "code_bytes": 400,
+      "original_code": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/original_code/ov003/WorldMap_ProcessNodeEventActions.bin",
+        "sha256": "dcc2b8ca8230c5bb97ad7dd8dc3970d8ddfa3ae31a937a37f3e76069ff234187",
+        "bytes": 400
+      }
+    },
+    {
+      "owner": "WorldMap_TryAddAssignedBidder",
+      "source": {
+        "path": "src/ov003/WorldMap_TryAddAssignedBidder.c",
+        "sha256": "f49f2f2337beae49751199c8d9985b64ada260762a24737c7856ec0f49b653e4",
+        "bytes": 332
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/initial/src/ov003/WorldMap_TryAddAssignedBidder.c",
+        "sha256": "f49f2f2337beae49751199c8d9985b64ada260762a24737c7856ec0f49b653e4",
+        "bytes": 332
+      },
+      "role": "selected",
+      "Root_native": {
+        "owner": "WorldMap_TryAddAssignedBidder",
+        "path": "src/ov003/WorldMap_TryAddAssignedBidder.c",
+        "sha256": "f49f2f2337beae49751199c8d9985b64ada260762a24737c7856ec0f49b653e4",
+        "log_sha256": "9c86c88038ee8b31605f2ff752d1b87530a3fad3a76a0b7135f95d51341dece9",
+        "exit_code": 0
+      },
+      "Root_native_log": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/root_apply/WorldMap_TryAddAssignedBidder.match.txt",
+          "sha256": "9c86c88038ee8b31605f2ff752d1b87530a3fad3a76a0b7135f95d51341dece9",
+          "bytes": 49
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/enclosure_inputs/build/research/names/naming-pass1/ov003_worldmap_helpers_03/root_apply/WorldMap_TryAddAssignedBidder.match.txt",
+          "sha256": "9c86c88038ee8b31605f2ff752d1b87530a3fad3a76a0b7135f95d51341dece9",
+          "bytes": 49
+        }
+      },
+      "declarations": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_TryAddAssignedBidder.decls.tsv",
+          "sha256": "bf46de74d96496183a828962ad640c23f4aa6a6400958c75bb55033a800ddf21",
+          "bytes": 405
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/enclosure_inputs/build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_TryAddAssignedBidder.decls.tsv",
+          "sha256": "bf46de74d96496183a828962ad640c23f4aa6a6400958c75bb55033a800ddf21",
+          "bytes": 405
+        }
+      },
+      "module": "ov003",
+      "address": 34842864,
+      "code_bytes": 48,
+      "original_code": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/original_code/ov003/WorldMap_TryAddAssignedBidder.bin",
+        "sha256": "b1d683a3bbadd040615aa74762c3497faa1a4a190793f2b6e4c6cb6a5865fc99",
+        "bytes": 48
+      }
+    },
+    {
+      "owner": "WorldMap_SeedAuctionBidderList",
+      "source": {
+        "path": "src/ov003/WorldMap_SeedAuctionBidderList.c",
+        "sha256": "dbbc430704c5218761a7e18dc10ac438815ec9f6c922f794058f3f9bca626128",
+        "bytes": 543
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/initial/src/ov003/WorldMap_SeedAuctionBidderList.c",
+        "sha256": "dbbc430704c5218761a7e18dc10ac438815ec9f6c922f794058f3f9bca626128",
+        "bytes": 543
+      },
+      "role": "selected",
+      "Root_native": {
+        "owner": "WorldMap_SeedAuctionBidderList",
+        "path": "src/ov003/WorldMap_SeedAuctionBidderList.c",
+        "sha256": "dbbc430704c5218761a7e18dc10ac438815ec9f6c922f794058f3f9bca626128",
+        "log_sha256": "e6589b7d4d722e206bf306f684a48c523c016db249ce9f27ca06c94f59347972",
+        "exit_code": 0
+      },
+      "Root_native_log": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/root_apply/WorldMap_SeedAuctionBidderList.match.txt",
+          "sha256": "e6589b7d4d722e206bf306f684a48c523c016db249ce9f27ca06c94f59347972",
+          "bytes": 50
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/enclosure_inputs/build/research/names/naming-pass1/ov003_worldmap_helpers_03/root_apply/WorldMap_SeedAuctionBidderList.match.txt",
+          "sha256": "e6589b7d4d722e206bf306f684a48c523c016db249ce9f27ca06c94f59347972",
+          "bytes": 50
+        }
+      },
+      "declarations": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_SeedAuctionBidderList.decls.tsv",
+          "sha256": "f180942e4af4b720507a2b3f7b9a294695a6c9062eeebdf83956dfee9a5b053f",
+          "bytes": 675
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/enclosure_inputs/build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_SeedAuctionBidderList.decls.tsv",
+          "sha256": "f180942e4af4b720507a2b3f7b9a294695a6c9062eeebdf83956dfee9a5b053f",
+          "bytes": 675
+        }
+      },
+      "module": "ov003",
+      "address": 34842912,
+      "code_bytes": 88,
+      "original_code": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/original_code/ov003/WorldMap_SeedAuctionBidderList.bin",
+        "sha256": "4d01c89ea349c7ae8ff78ee22bb86eb22619c1380bc237cdc6e0dd03eb8a0ef5",
+        "bytes": 88
+      }
+    },
+    {
+      "owner": "WorldMap_CountAssignmentsByBidder",
+      "source": {
+        "path": "src/ov003/WorldMap_CountAssignmentsByBidder.c",
+        "sha256": "71810925de16da724a1c42371e002e328df8e7d94f7539f62f1dcbee07566aff",
+        "bytes": 629
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/initial/src/ov003/WorldMap_CountAssignmentsByBidder.c",
+        "sha256": "71810925de16da724a1c42371e002e328df8e7d94f7539f62f1dcbee07566aff",
+        "bytes": 629
+      },
+      "role": "selected",
+      "Root_native": {
+        "owner": "WorldMap_CountAssignmentsByBidder",
+        "path": "src/ov003/WorldMap_CountAssignmentsByBidder.c",
+        "sha256": "71810925de16da724a1c42371e002e328df8e7d94f7539f62f1dcbee07566aff",
+        "log_sha256": "b2edb8b65881cda7457cd4a707f7972e14d375647ba06028e20342bf37871bef",
+        "exit_code": 0
+      },
+      "Root_native_log": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/root_apply/WorldMap_CountAssignmentsByBidder.match.txt",
+          "sha256": "b2edb8b65881cda7457cd4a707f7972e14d375647ba06028e20342bf37871bef",
+          "bytes": 53
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/enclosure_inputs/build/research/names/naming-pass1/ov003_worldmap_helpers_03/root_apply/WorldMap_CountAssignmentsByBidder.match.txt",
+          "sha256": "b2edb8b65881cda7457cd4a707f7972e14d375647ba06028e20342bf37871bef",
+          "bytes": 53
+        }
+      },
+      "declarations": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_CountAssignmentsByBidder.decls.tsv",
+          "sha256": "2ee319af0ed81fb656b918b2de6b3d0dc729adae23106d3d6259fcbe3afa8a16",
+          "bytes": 590
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/enclosure_inputs/build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_CountAssignmentsByBidder.decls.tsv",
+          "sha256": "2ee319af0ed81fb656b918b2de6b3d0dc729adae23106d3d6259fcbe3afa8a16",
+          "bytes": 590
+        }
+      },
+      "module": "ov003",
+      "address": 34843000,
+      "code_bytes": 148,
+      "original_code": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/original_code/ov003/WorldMap_CountAssignmentsByBidder.bin",
+        "sha256": "c35e7cbec995b3723f7eefaf92868b2ea16666b29b7cff19b5e71c80ca56c0ec",
+        "bytes": 148
+      }
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "source": {
+        "path": "src/ov003/WorldMap_AddAuctionBidderCandidates.c",
+        "sha256": "c65b2b15d30c64c9634c780684323efac8b8b8466b987728dad724bd2f53aab6",
+        "bytes": 3760
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/initial/src/ov003/WorldMap_AddAuctionBidderCandidates.c",
+        "sha256": "c65b2b15d30c64c9634c780684323efac8b8b8466b987728dad724bd2f53aab6",
+        "bytes": 3760
+      },
+      "role": "selected",
+      "Root_native": {
+        "owner": "WorldMap_AddAuctionBidderCandidates",
+        "path": "src/ov003/WorldMap_AddAuctionBidderCandidates.c",
+        "sha256": "c65b2b15d30c64c9634c780684323efac8b8b8466b987728dad724bd2f53aab6",
+        "log_sha256": "d2243203bc7307bc1982231eda3ab22b98a5e221a5c00a0840b4f222c2da1c23",
+        "exit_code": 0
+      },
+      "Root_native_log": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/root_apply/WorldMap_AddAuctionBidderCandidates.match.txt",
+          "sha256": "d2243203bc7307bc1982231eda3ab22b98a5e221a5c00a0840b4f222c2da1c23",
+          "bytes": 56
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/enclosure_inputs/build/research/names/naming-pass1/ov003_worldmap_helpers_03/root_apply/WorldMap_AddAuctionBidderCandidates.match.txt",
+          "sha256": "d2243203bc7307bc1982231eda3ab22b98a5e221a5c00a0840b4f222c2da1c23",
+          "bytes": 56
+        }
+      },
+      "declarations": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AddAuctionBidderCandidates.decls.tsv",
+          "sha256": "9b104412b21645483d692fde44045d494c33676d8caadd5df7020513cbc50b19",
+          "bytes": 3080
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/enclosure_inputs/build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AddAuctionBidderCandidates.decls.tsv",
+          "sha256": "9b104412b21645483d692fde44045d494c33676d8caadd5df7020513cbc50b19",
+          "bytes": 3080
+        }
+      },
+      "module": "ov003",
+      "address": 34843148,
+      "code_bytes": 964,
+      "original_code": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/original_code/ov003/WorldMap_AddAuctionBidderCandidates.bin",
+        "sha256": "402a081163de42b50409d42202551867ee9ef1fd18d983818bfbcccb227e2ba8",
+        "bytes": 964
+      }
+    },
+    {
+      "owner": "WorldMap_BuildAuctionBidderList",
+      "source": {
+        "path": "src/ov003/WorldMap_BuildAuctionBidderList.c",
+        "sha256": "3af0a65c0e5e48f10a2e4755a053608e14e1432dadc9b520dd888c6a6d3b91c9",
+        "bytes": 416
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/initial/src/ov003/WorldMap_BuildAuctionBidderList.c",
+        "sha256": "3af0a65c0e5e48f10a2e4755a053608e14e1432dadc9b520dd888c6a6d3b91c9",
+        "bytes": 416
+      },
+      "role": "selected",
+      "Root_native": {
+        "owner": "WorldMap_BuildAuctionBidderList",
+        "path": "src/ov003/WorldMap_BuildAuctionBidderList.c",
+        "sha256": "3af0a65c0e5e48f10a2e4755a053608e14e1432dadc9b520dd888c6a6d3b91c9",
+        "log_sha256": "bc1ce75e51c251cf93995777ef9245e1a51a0a1dde1f293c421a46762c9e27fe",
+        "exit_code": 0
+      },
+      "Root_native_log": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/root_apply/WorldMap_BuildAuctionBidderList.match.txt",
+          "sha256": "bc1ce75e51c251cf93995777ef9245e1a51a0a1dde1f293c421a46762c9e27fe",
+          "bytes": 51
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/enclosure_inputs/build/research/names/naming-pass1/ov003_worldmap_helpers_03/root_apply/WorldMap_BuildAuctionBidderList.match.txt",
+          "sha256": "bc1ce75e51c251cf93995777ef9245e1a51a0a1dde1f293c421a46762c9e27fe",
+          "bytes": 51
+        }
+      },
+      "declarations": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_BuildAuctionBidderList.decls.tsv",
+          "sha256": "ec82c3c016783f9895b35f5ea6e5550e553cdcdecb028e89e97556f46f510688",
+          "bytes": 464
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/enclosure_inputs/build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_BuildAuctionBidderList.decls.tsv",
+          "sha256": "ec82c3c016783f9895b35f5ea6e5550e553cdcdecb028e89e97556f46f510688",
+          "bytes": 464
+        }
+      },
+      "module": "ov003",
+      "address": 34844112,
+      "code_bytes": 52,
+      "original_code": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/original_code/ov003/WorldMap_BuildAuctionBidderList.bin",
+        "sha256": "200743d0275a09ea789863a4ae68aecdd9a1e9cd0b0d18c0e725ef500c4ff827",
+        "bytes": 52
+      }
+    },
+    {
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "source": {
+        "path": "src/ov003/WorldMap_ResetAuctionPhaseFlags.c",
+        "sha256": "4410fb41bf361cec1ffd1595c08a1a538cdb344fd1d5a643d18f3fa00095131f",
+        "bytes": 1735
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/initial/src/ov003/WorldMap_ResetAuctionPhaseFlags.c",
+        "sha256": "4410fb41bf361cec1ffd1595c08a1a538cdb344fd1d5a643d18f3fa00095131f",
+        "bytes": 1735
+      },
+      "role": "selected",
+      "Root_native": {
+        "owner": "WorldMap_ResetAuctionPhaseFlags",
+        "path": "src/ov003/WorldMap_ResetAuctionPhaseFlags.c",
+        "sha256": "4410fb41bf361cec1ffd1595c08a1a538cdb344fd1d5a643d18f3fa00095131f",
+        "log_sha256": "94e0a14b942781239aa0820e645d233eac93225e6c70234b28d50680a76936ee",
+        "exit_code": 0
+      },
+      "Root_native_log": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/root_apply/WorldMap_ResetAuctionPhaseFlags.match.txt",
+          "sha256": "94e0a14b942781239aa0820e645d233eac93225e6c70234b28d50680a76936ee",
+          "bytes": 52
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/enclosure_inputs/build/research/names/naming-pass1/ov003_worldmap_helpers_03/root_apply/WorldMap_ResetAuctionPhaseFlags.match.txt",
+          "sha256": "94e0a14b942781239aa0820e645d233eac93225e6c70234b28d50680a76936ee",
+          "bytes": 52
+        }
+      },
+      "declarations": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ResetAuctionPhaseFlags.decls.tsv",
+          "sha256": "9d1f3bfc77c372a853684cd0322631472a610ed6429f332b08f035c9f62c879f",
+          "bytes": 1030
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/enclosure_inputs/build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_ResetAuctionPhaseFlags.decls.tsv",
+          "sha256": "9d1f3bfc77c372a853684cd0322631472a610ed6429f332b08f035c9f62c879f",
+          "bytes": 1030
+        }
+      },
+      "module": "ov003",
+      "address": 34844164,
+      "code_bytes": 592,
+      "original_code": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/original_code/ov003/WorldMap_ResetAuctionPhaseFlags.bin",
+        "sha256": "515bc3c6f676f45049e46d16ce3c650b51a0c21692b0170a9674052040cd744e",
+        "bytes": 592
+      }
+    },
+    {
+      "owner": "WorldMap_AssignAuctionBidders",
+      "source": {
+        "path": "src/ov003/WorldMap_AssignAuctionBidders.c",
+        "sha256": "f00374e46e00d08da93c9516bfa7b4f02252f956261af5ce82a3db5faa2bea4e",
+        "bytes": 4120
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/initial/src/ov003/WorldMap_AssignAuctionBidders.c",
+        "sha256": "f00374e46e00d08da93c9516bfa7b4f02252f956261af5ce82a3db5faa2bea4e",
+        "bytes": 4120
+      },
+      "role": "selected",
+      "Root_native": {
+        "owner": "WorldMap_AssignAuctionBidders",
+        "path": "src/ov003/WorldMap_AssignAuctionBidders.c",
+        "sha256": "f00374e46e00d08da93c9516bfa7b4f02252f956261af5ce82a3db5faa2bea4e",
+        "log_sha256": "b5917aee81e7cfcf84f97a9e782d24ffa19e40ddb527ba5e7ef04ebe8b59f3cd",
+        "exit_code": 0
+      },
+      "Root_native_log": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/root_apply/WorldMap_AssignAuctionBidders.match.txt",
+          "sha256": "b5917aee81e7cfcf84f97a9e782d24ffa19e40ddb527ba5e7ef04ebe8b59f3cd",
+          "bytes": 50
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/enclosure_inputs/build/research/names/naming-pass1/ov003_worldmap_helpers_03/root_apply/WorldMap_AssignAuctionBidders.match.txt",
+          "sha256": "b5917aee81e7cfcf84f97a9e782d24ffa19e40ddb527ba5e7ef04ebe8b59f3cd",
+          "bytes": 50
+        }
+      },
+      "declarations": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AssignAuctionBidders.decls.tsv",
+          "sha256": "408ef9929072abfbf1e347224993b97f725746d6ba3c42a6f302b6dad5dc84ae",
+          "bytes": 2650
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/enclosure_inputs/build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_AssignAuctionBidders.decls.tsv",
+          "sha256": "408ef9929072abfbf1e347224993b97f725746d6ba3c42a6f302b6dad5dc84ae",
+          "bytes": 2650
+        }
+      },
+      "module": "ov003",
+      "address": 34844756,
+      "code_bytes": 1336,
+      "original_code": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/original_code/ov003/WorldMap_AssignAuctionBidders.bin",
+        "sha256": "a1358af03c3fef44636db7076524eb5f8aa45ecc3bbee1b45de23c2a416f7fd0",
+        "bytes": 1336
+      }
+    },
+    {
+      "owner": "WorldMap_HideMenuButtonOnAuctionPhaseMismatch",
+      "source": {
+        "path": "src/ov003/WorldMap_HideMenuButtonOnAuctionPhaseMismatch.c",
+        "sha256": "124e534585fa6f88f2747ea051f2ea248f2e4fc31718bcd820e8ad08ec22c77c",
+        "bytes": 678
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/initial/src/ov003/WorldMap_HideMenuButtonOnAuctionPhaseMismatch.c",
+        "sha256": "124e534585fa6f88f2747ea051f2ea248f2e4fc31718bcd820e8ad08ec22c77c",
+        "bytes": 678
+      },
+      "role": "selected",
+      "Root_native": {
+        "owner": "WorldMap_HideMenuButtonOnAuctionPhaseMismatch",
+        "path": "src/ov003/WorldMap_HideMenuButtonOnAuctionPhaseMismatch.c",
+        "sha256": "124e534585fa6f88f2747ea051f2ea248f2e4fc31718bcd820e8ad08ec22c77c",
+        "log_sha256": "f6c31cc3fd5555396fb1bad381022fd946f5dd36bac2a88eba2d434ba447a31d",
+        "exit_code": 0
+      },
+      "Root_native_log": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/root_apply/WorldMap_HideMenuButtonOnAuctionPhaseMismatch.match.txt",
+          "sha256": "f6c31cc3fd5555396fb1bad381022fd946f5dd36bac2a88eba2d434ba447a31d",
+          "bytes": 65
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/enclosure_inputs/build/research/names/naming-pass1/ov003_worldmap_helpers_03/root_apply/WorldMap_HideMenuButtonOnAuctionPhaseMismatch.match.txt",
+          "sha256": "f6c31cc3fd5555396fb1bad381022fd946f5dd36bac2a88eba2d434ba447a31d",
+          "bytes": 65
+        }
+      },
+      "declarations": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_HideMenuButtonOnAuctionPhaseMismatch.decls.tsv",
+          "sha256": "32db7497c1acb5a4936da5e5c46856b3455d518e2fe061df52493e29e9097cd0",
+          "bytes": 570
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/enclosure_inputs/build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/current/WorldMap_HideMenuButtonOnAuctionPhaseMismatch.decls.tsv",
+          "sha256": "32db7497c1acb5a4936da5e5c46856b3455d518e2fe061df52493e29e9097cd0",
+          "bytes": 570
+        }
+      },
+      "module": "ov003",
+      "address": 34853596,
+      "code_bytes": 108,
+      "original_code": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/original_code/ov003/WorldMap_HideMenuButtonOnAuctionPhaseMismatch.bin",
+        "sha256": "7cd633588d7d0804c88a143475dd1bcf356cbf7992d6036aa1dc13ccf9845730",
+        "bytes": 108
+      }
+    },
+    {
+      "owner": "WorldMap_UpdateNodeInfoPanel",
+      "source": {
+        "path": "src/ov003/WorldMap_UpdateNodeInfoPanel.c",
+        "sha256": "7bcac5f221148e99a47fb5c408cebe786b7127ddb290c210989950ae937068a7",
+        "bytes": 4276
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/fresh_receivers/src/ov003/WorldMap_UpdateNodeInfoPanel.c",
+        "sha256": "7bcac5f221148e99a47fb5c408cebe786b7127ddb290c210989950ae937068a7",
+        "bytes": 4276
+      },
+      "role": "fresh_receiver",
+      "Root_authority": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/receivers/receipt.json",
+          "sha256": "799762eb5e7e165084271fd000acd79cfebe93ccef6feeecd653ee6ca65729bc",
+          "bytes": 1876
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/enclosure_inputs/build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/receivers/receipt.json",
+          "sha256": "799762eb5e7e165084271fd000acd79cfebe93ccef6feeecd653ee6ca65729bc",
+          "bytes": 1876
+        }
+      },
+      "Root_native_log": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/receivers/WorldMap_UpdateNodeInfoPanel.txt",
+          "sha256": "0e61b8ca1fee47465752aba0b3b35084c7296199223c9b212b0536c9952cc02f",
+          "bytes": 552
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/enclosure_inputs/build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/receivers/WorldMap_UpdateNodeInfoPanel.txt",
+          "sha256": "0e61b8ca1fee47465752aba0b3b35084c7296199223c9b212b0536c9952cc02f",
+          "bytes": 552
+        }
+      },
+      "module": "ov003",
+      "address": 34852756,
+      "code_bytes": 796,
+      "original_code": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/original_code/ov003/WorldMap_UpdateNodeInfoPanel.bin",
+        "sha256": "e2a2278987a72534b0fc43f707190273fc2f05354f1384fd3f6725740bfad51b",
+        "bytes": 796
+      }
+    },
+    {
+      "owner": "WorldMap_UpdateAuctionState",
+      "source": {
+        "path": "src/ov003/WorldMap_UpdateAuctionState.c",
+        "sha256": "4cee3d5619d8ca80c3671a52203a2cb14850693fe070106b6bf270689b3b8e38",
+        "bytes": 3247
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/fresh_receivers/src/ov003/WorldMap_UpdateAuctionState.c",
+        "sha256": "4cee3d5619d8ca80c3671a52203a2cb14850693fe070106b6bf270689b3b8e38",
+        "bytes": 3247
+      },
+      "role": "fresh_receiver",
+      "Root_authority": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/receivers/receipt.json",
+          "sha256": "799762eb5e7e165084271fd000acd79cfebe93ccef6feeecd653ee6ca65729bc",
+          "bytes": 1876
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/enclosure_inputs/build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/receivers/receipt.json",
+          "sha256": "799762eb5e7e165084271fd000acd79cfebe93ccef6feeecd653ee6ca65729bc",
+          "bytes": 1876
+        }
+      },
+      "Root_native_log": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/receivers/WorldMap_UpdateAuctionState.txt",
+          "sha256": "dfbb716c34a08665c112ca98836eabaae28a08cc48bf7477dfebb54c5a8d3a6b",
+          "bytes": 538
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/enclosure_inputs/build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/receivers/WorldMap_UpdateAuctionState.txt",
+          "sha256": "dfbb716c34a08665c112ca98836eabaae28a08cc48bf7477dfebb54c5a8d3a6b",
+          "bytes": 538
+        }
+      },
+      "module": "ov003",
+      "address": 34846092,
+      "code_bytes": 716,
+      "original_code": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/original_code/ov003/WorldMap_UpdateAuctionState.bin",
+        "sha256": "e6a8758f98040d6d8b252c8d6bae79ff2d0ba7fd5b3d6d950df35dbe27fa8ec6",
+        "bytes": 716
+      }
+    },
+    {
+      "owner": "WorldMap_TryAddBidder",
+      "source": {
+        "path": "src/ov003/WorldMap_TryAddBidder.c",
+        "sha256": "7ff04913e3702e3047543e2b569e37d557a12a4e8b62f95ac94a6c5be7588c9d",
+        "bytes": 749
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/fresh_receivers/src/ov003/WorldMap_TryAddBidder.c",
+        "sha256": "7ff04913e3702e3047543e2b569e37d557a12a4e8b62f95ac94a6c5be7588c9d",
+        "bytes": 749
+      },
+      "role": "fresh_receiver",
+      "Root_authority": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/receivers/receipt.json",
+          "sha256": "799762eb5e7e165084271fd000acd79cfebe93ccef6feeecd653ee6ca65729bc",
+          "bytes": 1876
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/enclosure_inputs/build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/receivers/receipt.json",
+          "sha256": "799762eb5e7e165084271fd000acd79cfebe93ccef6feeecd653ee6ca65729bc",
+          "bytes": 1876
+        }
+      },
+      "Root_native_log": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/receivers/WorldMap_TryAddBidder.txt",
+          "sha256": "243ba14beec261973b7ff681d8be3c57daf52247661fc18cff7225540f2bca5a",
+          "bytes": 724
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/enclosure_inputs/build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/receivers/WorldMap_TryAddBidder.txt",
+          "sha256": "243ba14beec261973b7ff681d8be3c57daf52247661fc18cff7225540f2bca5a",
+          "bytes": 724
+        }
+      },
+      "module": "ov003",
+      "address": 34842712,
+      "code_bytes": 152,
+      "original_code": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/original_code/ov003/WorldMap_TryAddBidder.bin",
+        "sha256": "078d70cb2d0ecb3f78f53f64422682d9c926aa2480da43f8754fcf09a99e7290",
+        "bytes": 152
+      }
+    },
+    {
+      "owner": "WorldMap_UpdateNodeStateEffect",
+      "source": {
+        "path": "src/ov003/WorldMap_UpdateNodeStateEffect.c",
+        "sha256": "88a9acbe492f6c21b5d4a793afaccd9581a21dd57ffd649c9d1d7c1962f46524",
+        "bytes": 5022
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/fresh_receivers/src/ov003/WorldMap_UpdateNodeStateEffect.c",
+        "sha256": "88a9acbe492f6c21b5d4a793afaccd9581a21dd57ffd649c9d1d7c1962f46524",
+        "bytes": 5022
+      },
+      "role": "fresh_receiver",
+      "Root_authority": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/receivers/receipt.json",
+          "sha256": "799762eb5e7e165084271fd000acd79cfebe93ccef6feeecd653ee6ca65729bc",
+          "bytes": 1876
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/enclosure_inputs/build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/receivers/receipt.json",
+          "sha256": "799762eb5e7e165084271fd000acd79cfebe93ccef6feeecd653ee6ca65729bc",
+          "bytes": 1876
+        }
+      },
+      "Root_native_log": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/receivers/WorldMap_UpdateNodeStateEffect.txt",
+          "sha256": "557ab7c7c93873683901860b3cf2a32ab5eb11925edf25d10125f744978ccb53",
+          "bytes": 568
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/enclosure_inputs/build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/receivers/WorldMap_UpdateNodeStateEffect.txt",
+          "sha256": "557ab7c7c93873683901860b3cf2a32ab5eb11925edf25d10125f744978ccb53",
+          "bytes": 568
+        }
+      },
+      "module": "ov003",
+      "address": 34834796,
+      "code_bytes": 1188,
+      "original_code": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/original_code/ov003/WorldMap_UpdateNodeStateEffect.bin",
+        "sha256": "d12ddfa0590c2e6bc07ee34e308897fbe92f6a31db0ae67d1e2bc5bbb02146e4",
+        "bytes": 1188
+      }
+    },
+    {
+      "owner": "func_020e8a70",
+      "source": {
+        "path": "src/main/func_020e8a70.c",
+        "sha256": "0e27b2222f86cdcd651de1f52d70ba6ed5835dbe2c200fa97bd65f19c72d23cd",
+        "bytes": 164
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/reused/src/main/func_020e8a70.c",
+        "sha256": "0e27b2222f86cdcd651de1f52d70ba6ed5835dbe2c200fa97bd65f19c72d23cd",
+        "bytes": 164
+      },
+      "role": "measured_existing_complete_receiver",
+      "prior_proof": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/complete_models_ROM.json",
+        "sha256": "ec4476243229a95edc2960d493f948c71495c1286711a963f87fe07c6d82ae95",
+        "bytes": 506021
+      },
+      "prior_model": {
+        "owner": "func_020e8a70",
+        "module": "main",
+        "source": {
+          "path": "src/main/func_020e8a70.c",
+          "sha256": "0e27b2222f86cdcd651de1f52d70ba6ed5835dbe2c200fa97bd65f19c72d23cd",
+          "bytes": 164
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/fresh_support/src/main/func_020e8a70.c",
+          "sha256": "0e27b2222f86cdcd651de1f52d70ba6ed5835dbe2c200fa97bd65f19c72d23cd",
+          "bytes": 164
+        },
+        "basis": "Root17freshsupport8f12",
+        "address": 34507376,
+        "bytes": 36,
+        "symbol": {
+          "name": "func_020e8a70",
+          "kind": "function(arm,size=0x24)",
+          "address": 34507376,
+          "row": "func_020e8a70 kind:function(arm,size=0x24) addr:0x020e8a70"
+        },
+        "original_envelope": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/original_ROM/main/func_020e8a70.bin",
+          "sha256": "facc886afb8b6e2eda8f9697e0dbdc21dfd0d51969d55a6c15cd308dbac8520f",
+          "bytes": 36
+        }
+      },
+      "module": "main",
+      "address": 34507376,
+      "code_bytes": 36,
+      "original_code": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/original_code/main/func_020e8a70.bin",
+        "sha256": "facc886afb8b6e2eda8f9697e0dbdc21dfd0d51969d55a6c15cd308dbac8520f",
+        "bytes": 36
+      }
+    },
+    {
+      "owner": "func_020e89b4",
+      "source": {
+        "path": "src/main/func_020e89b4.c",
+        "sha256": "7ebbc6fd5059ec19246d6531188e7c6e7c976a45903e200114340ca2759affa0",
+        "bytes": 570
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/reused/src/main/func_020e89b4.c",
+        "sha256": "7ebbc6fd5059ec19246d6531188e7c6e7c976a45903e200114340ca2759affa0",
+        "bytes": 570
+      },
+      "role": "measured_existing_complete_receiver",
+      "prior_proof": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/complete_models_ROM.json",
+        "sha256": "ec4476243229a95edc2960d493f948c71495c1286711a963f87fe07c6d82ae95",
+        "bytes": 506021
+      },
+      "prior_model": {
+        "owner": "func_020e89b4",
+        "module": "main",
+        "source": {
+          "path": "src/main/func_020e89b4.c",
+          "sha256": "7ebbc6fd5059ec19246d6531188e7c6e7c976a45903e200114340ca2759affa0",
+          "bytes": 570
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/fresh_support/src/main/func_020e89b4.c",
+          "sha256": "7ebbc6fd5059ec19246d6531188e7c6e7c976a45903e200114340ca2759affa0",
+          "bytes": 570
+        },
+        "basis": "Root17freshsupport8f12",
+        "address": 34507188,
+        "bytes": 188,
+        "symbol": {
+          "name": "func_020e89b4",
+          "kind": "function(arm,size=0xbc)",
+          "address": 34507188,
+          "row": "func_020e89b4 kind:function(arm,size=0xbc) addr:0x020e89b4"
+        },
+        "original_envelope": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/original_ROM/main/func_020e89b4.bin",
+          "sha256": "573c35b0d5604c28feeb42ace2b7506f8c03d3a135e9c42d559296836a388ed4",
+          "bytes": 188
+        }
+      },
+      "module": "main",
+      "address": 34507188,
+      "code_bytes": 188,
+      "original_code": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/original_code/main/func_020e89b4.bin",
+        "sha256": "573c35b0d5604c28feeb42ace2b7506f8c03d3a135e9c42d559296836a388ed4",
+        "bytes": 188
+      }
+    },
+    {
+      "owner": "func_02100d28",
+      "source": {
+        "path": "src/main/func_02100d28.c",
+        "sha256": "127932f8060374940f39b8ff08beb58c4a29a9e283f38cdeaed025c203510641",
+        "bytes": 633
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/reused/src/main/func_02100d28.c",
+        "sha256": "127932f8060374940f39b8ff08beb58c4a29a9e283f38cdeaed025c203510641",
+        "bytes": 633
+      },
+      "role": "measured_existing_complete_receiver",
+      "prior_proof": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/complete_models_ROM.json",
+        "sha256": "ec4476243229a95edc2960d493f948c71495c1286711a963f87fe07c6d82ae95",
+        "bytes": 506021
+      },
+      "prior_model": {
+        "owner": "func_02100d28",
+        "module": "main",
+        "source": {
+          "path": "src/main/func_02100d28.c",
+          "sha256": "127932f8060374940f39b8ff08beb58c4a29a9e283f38cdeaed025c203510641",
+          "bytes": 633
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/fresh_support/src/main/func_02100d28.c",
+          "sha256": "127932f8060374940f39b8ff08beb58c4a29a9e283f38cdeaed025c203510641",
+          "bytes": 633
+        },
+        "basis": "Root17freshsupport8f12",
+        "address": 34606376,
+        "bytes": 104,
+        "symbol": {
+          "name": "func_02100d28",
+          "kind": "function(arm,size=0x68)",
+          "address": 34606376,
+          "row": "func_02100d28 kind:function(arm,size=0x68) addr:0x02100d28"
+        },
+        "original_envelope": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/original_ROM/main/func_02100d28.bin",
+          "sha256": "e6a71d5ffcea0b8a9a1bdaa79eac16b1990def87ecc95df5cf250156ca3ceda3",
+          "bytes": 104
+        }
+      },
+      "module": "main",
+      "address": 34606376,
+      "code_bytes": 104,
+      "original_code": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/original_code/main/func_02100d28.bin",
+        "sha256": "e6a71d5ffcea0b8a9a1bdaa79eac16b1990def87ecc95df5cf250156ca3ceda3",
+        "bytes": 104
+      }
+    },
+    {
+      "owner": "func_020e88e8",
+      "source": {
+        "path": "src/main/func_020e88e8.c",
+        "sha256": "5542c1f2210a67b386019c2fa5283d3ad92a04d330b5add31485f849d657c6c6",
+        "bytes": 146
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/reused/src/main/func_020e88e8.c",
+        "sha256": "5542c1f2210a67b386019c2fa5283d3ad92a04d330b5add31485f849d657c6c6",
+        "bytes": 146
+      },
+      "role": "measured_existing_complete_receiver",
+      "prior_proof": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/complete_models_ROM.json",
+        "sha256": "ec4476243229a95edc2960d493f948c71495c1286711a963f87fe07c6d82ae95",
+        "bytes": 506021
+      },
+      "prior_model": {
+        "owner": "func_020e88e8",
+        "module": "main",
+        "source": {
+          "path": "src/main/func_020e88e8.c",
+          "sha256": "5542c1f2210a67b386019c2fa5283d3ad92a04d330b5add31485f849d657c6c6",
+          "bytes": 146
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/fresh_support/src/main/func_020e88e8.c",
+          "sha256": "5542c1f2210a67b386019c2fa5283d3ad92a04d330b5add31485f849d657c6c6",
+          "bytes": 146
+        },
+        "basis": "Root17freshsupport8f12",
+        "address": 34506984,
+        "bytes": 24,
+        "symbol": {
+          "name": "func_020e88e8",
+          "kind": "function(arm,size=0x18)",
+          "address": 34506984,
+          "row": "func_020e88e8 kind:function(arm,size=0x18) addr:0x020e88e8"
+        },
+        "original_envelope": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/original_ROM/main/func_020e88e8.bin",
+          "sha256": "23e26cff458fc38b2258b3d27c5d7992cea79dc02b0109e3d62b91e7d7f0c52f",
+          "bytes": 24
+        }
+      },
+      "module": "main",
+      "address": 34506984,
+      "code_bytes": 24,
+      "original_code": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/original_code/main/func_020e88e8.bin",
+        "sha256": "23e26cff458fc38b2258b3d27c5d7992cea79dc02b0109e3d62b91e7d7f0c52f",
+        "bytes": 24
+      }
+    },
+    {
+      "owner": "func_02091f4c",
+      "source": {
+        "path": "src/main/func_02091f4c.c",
+        "sha256": "e67fbff02af85881cb0b57fd61084229c52074fddf5b3ff6f1160af5960605e9",
+        "bytes": 682
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/reused/src/main/func_02091f4c.c",
+        "sha256": "e67fbff02af85881cb0b57fd61084229c52074fddf5b3ff6f1160af5960605e9",
+        "bytes": 682
+      },
+      "role": "measured_existing_complete_receiver",
+      "prior_proof": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/complete_models_ROM.json",
+        "sha256": "ec4476243229a95edc2960d493f948c71495c1286711a963f87fe07c6d82ae95",
+        "bytes": 506021
+      },
+      "prior_model": {
+        "owner": "func_02091f4c",
+        "module": "main",
+        "source": {
+          "path": "src/main/func_02091f4c.c",
+          "sha256": "e67fbff02af85881cb0b57fd61084229c52074fddf5b3ff6f1160af5960605e9",
+          "bytes": 682
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/fresh_support/src/main/func_02091f4c.c",
+          "sha256": "e67fbff02af85881cb0b57fd61084229c52074fddf5b3ff6f1160af5960605e9",
+          "bytes": 682
+        },
+        "basis": "Root17freshsupport8f12",
+        "address": 34152268,
+        "bytes": 152,
+        "symbol": {
+          "name": "func_02091f4c",
+          "kind": "function(arm,size=0x98)",
+          "address": 34152268,
+          "row": "func_02091f4c kind:function(arm,size=0x98) addr:0x02091f4c"
+        },
+        "original_envelope": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/original_ROM/main/func_02091f4c.bin",
+          "sha256": "79d4e8c536c84cb3c57dee9ca55f7ad847a467e5df37300e3d829d96cde8b58c",
+          "bytes": 152
+        }
+      },
+      "module": "main",
+      "address": 34152268,
+      "code_bytes": 152,
+      "original_code": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/original_code/main/func_02091f4c.bin",
+        "sha256": "79d4e8c536c84cb3c57dee9ca55f7ad847a467e5df37300e3d829d96cde8b58c",
+        "bytes": 152
+      }
+    },
+    {
+      "owner": "func_020e8948",
+      "source": {
+        "path": "src/main/func_020e8948.c",
+        "sha256": "262ea57b530389b011b424637f31bdc005a1dae2ac0a4c3363ea54a93cf6616b",
+        "bytes": 167
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/reused/src/main/func_020e8948.c",
+        "sha256": "262ea57b530389b011b424637f31bdc005a1dae2ac0a4c3363ea54a93cf6616b",
+        "bytes": 167
+      },
+      "role": "measured_existing_complete_receiver",
+      "prior_proof": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/complete_models_ROM.json",
+        "sha256": "ec4476243229a95edc2960d493f948c71495c1286711a963f87fe07c6d82ae95",
+        "bytes": 506021
+      },
+      "prior_model": {
+        "owner": "func_020e8948",
+        "module": "main",
+        "source": {
+          "path": "src/main/func_020e8948.c",
+          "sha256": "262ea57b530389b011b424637f31bdc005a1dae2ac0a4c3363ea54a93cf6616b",
+          "bytes": 167
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/fresh_support/src/main/func_020e8948.c",
+          "sha256": "262ea57b530389b011b424637f31bdc005a1dae2ac0a4c3363ea54a93cf6616b",
+          "bytes": 167
+        },
+        "basis": "Root17freshsupport8f12",
+        "address": 34507080,
+        "bytes": 28,
+        "symbol": {
+          "name": "func_020e8948",
+          "kind": "function(arm,size=0x1c)",
+          "address": 34507080,
+          "row": "func_020e8948 kind:function(arm,size=0x1c) addr:0x020e8948"
+        },
+        "original_envelope": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/original_ROM/main/func_020e8948.bin",
+          "sha256": "751e17f5ef5427c587387c552b23aabd4f4afd08aeecf58259fb6ac7c614680d",
+          "bytes": 28
+        }
+      },
+      "module": "main",
+      "address": 34507080,
+      "code_bytes": 28,
+      "original_code": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/original_code/main/func_020e8948.bin",
+        "sha256": "751e17f5ef5427c587387c552b23aabd4f4afd08aeecf58259fb6ac7c614680d",
+        "bytes": 28
+      }
+    },
+    {
+      "owner": "func_020cb7a8",
+      "source": {
+        "path": "src/main/func_020cb7a8.c",
+        "sha256": "8052a8ef2faf51e6ebc35e7ec89fbb032bdad6fdc4906ee9d77fb8d513400a95",
+        "bytes": 283
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/reused/src/main/func_020cb7a8.c",
+        "sha256": "8052a8ef2faf51e6ebc35e7ec89fbb032bdad6fdc4906ee9d77fb8d513400a95",
+        "bytes": 283
+      },
+      "role": "measured_existing_complete_receiver",
+      "prior_proof": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/complete_models_ROM.json",
+        "sha256": "ec4476243229a95edc2960d493f948c71495c1286711a963f87fe07c6d82ae95",
+        "bytes": 506021
+      },
+      "prior_model": {
+        "owner": "func_020cb7a8",
+        "module": "main",
+        "source": {
+          "path": "src/main/func_020cb7a8.c",
+          "sha256": "8052a8ef2faf51e6ebc35e7ec89fbb032bdad6fdc4906ee9d77fb8d513400a95",
+          "bytes": 283
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/fresh_support/src/main/func_020cb7a8.c",
+          "sha256": "8052a8ef2faf51e6ebc35e7ec89fbb032bdad6fdc4906ee9d77fb8d513400a95",
+          "bytes": 283
+        },
+        "basis": "Root17freshsupport8f12",
+        "address": 34387880,
+        "bytes": 56,
+        "symbol": {
+          "name": "func_020cb7a8",
+          "kind": "function(arm,size=0x38)",
+          "address": 34387880,
+          "row": "func_020cb7a8 kind:function(arm,size=0x38) addr:0x020cb7a8"
+        },
+        "original_envelope": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/original_ROM/main/func_020cb7a8.bin",
+          "sha256": "334a51ebef1e1103cef3b07fd2e6c31d783f5d1a0a0fe6d74b197fd5a5054b38",
+          "bytes": 56
+        }
+      },
+      "module": "main",
+      "address": 34387880,
+      "code_bytes": 56,
+      "original_code": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/original_code/main/func_020cb7a8.bin",
+        "sha256": "334a51ebef1e1103cef3b07fd2e6c31d783f5d1a0a0fe6d74b197fd5a5054b38",
+        "bytes": 56
+      }
+    },
+    {
+      "owner": "func_02100c70",
+      "source": {
+        "path": "src/main/func_02100c70.c",
+        "sha256": "02066b05c903e159a0462cda00efd4f9b4856f1e4a251e5d3a8b37d3ab5fbfe4",
+        "bytes": 1125
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/reused/src/main/func_02100c70.c",
+        "sha256": "02066b05c903e159a0462cda00efd4f9b4856f1e4a251e5d3a8b37d3ab5fbfe4",
+        "bytes": 1125
+      },
+      "role": "measured_existing_complete_receiver",
+      "prior_proof": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/complete_models_ROM.json",
+        "sha256": "ec4476243229a95edc2960d493f948c71495c1286711a963f87fe07c6d82ae95",
+        "bytes": 506021
+      },
+      "prior_model": {
+        "owner": "func_02100c70",
+        "module": "main",
+        "source": {
+          "path": "src/main/func_02100c70.c",
+          "sha256": "02066b05c903e159a0462cda00efd4f9b4856f1e4a251e5d3a8b37d3ab5fbfe4",
+          "bytes": 1125
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/fresh_support/src/main/func_02100c70.c",
+          "sha256": "02066b05c903e159a0462cda00efd4f9b4856f1e4a251e5d3a8b37d3ab5fbfe4",
+          "bytes": 1125
+        },
+        "basis": "Root17freshsupport8f12",
+        "address": 34606192,
+        "bytes": 184,
+        "symbol": {
+          "name": "func_02100c70",
+          "kind": "function(arm,size=0xb8)",
+          "address": 34606192,
+          "row": "func_02100c70 kind:function(arm,size=0xb8) addr:0x02100c70"
+        },
+        "original_envelope": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/original_ROM/main/func_02100c70.bin",
+          "sha256": "6b79738eb76d67fb020c8d12fa1475432e58ddabde2f79cda58c755bb68ad649",
+          "bytes": 184
+        }
+      },
+      "module": "main",
+      "address": 34606192,
+      "code_bytes": 184,
+      "original_code": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/original_code/main/func_02100c70.bin",
+        "sha256": "6b79738eb76d67fb020c8d12fa1475432e58ddabde2f79cda58c755bb68ad649",
+        "bytes": 184
+      }
+    },
+    {
+      "owner": "func_020d3b40",
+      "source": {
+        "path": "src/main/func_020d3b40.c",
+        "sha256": "5410b31664e133f1439221f1ccdc71b1a4523ff3dfdcb792c14981179721c9c0",
+        "bytes": 127
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/reused/src/main/func_020d3b40.c",
+        "sha256": "5410b31664e133f1439221f1ccdc71b1a4523ff3dfdcb792c14981179721c9c0",
+        "bytes": 127
+      },
+      "role": "measured_existing_complete_receiver",
+      "prior_proof": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/complete_models_ROM.json",
+        "sha256": "ec4476243229a95edc2960d493f948c71495c1286711a963f87fe07c6d82ae95",
+        "bytes": 506021
+      },
+      "prior_model": {
+        "owner": "func_020d3b40",
+        "module": "main",
+        "source": {
+          "path": "src/main/func_020d3b40.c",
+          "sha256": "5410b31664e133f1439221f1ccdc71b1a4523ff3dfdcb792c14981179721c9c0",
+          "bytes": 127
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/fresh_support/src/main/func_020d3b40.c",
+          "sha256": "5410b31664e133f1439221f1ccdc71b1a4523ff3dfdcb792c14981179721c9c0",
+          "bytes": 127
+        },
+        "basis": "Root17freshsupport8f12",
+        "address": 34421568,
+        "bytes": 16,
+        "symbol": {
+          "name": "func_020d3b40",
+          "kind": "function(arm,size=0x10)",
+          "address": 34421568,
+          "row": "func_020d3b40 kind:function(arm,size=0x10) addr:0x020d3b40"
+        },
+        "original_envelope": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/original_ROM/main/func_020d3b40.bin",
+          "sha256": "9974a4de84b3f9c519adf2308e4e36fbb2d9aa126382a91b30df37c53360e1ac",
+          "bytes": 16
+        }
+      },
+      "module": "main",
+      "address": 34421568,
+      "code_bytes": 16,
+      "original_code": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/original_code/main/func_020d3b40.bin",
+        "sha256": "9974a4de84b3f9c519adf2308e4e36fbb2d9aa126382a91b30df37c53360e1ac",
+        "bytes": 16
+      }
+    },
+    {
+      "owner": "func_020cb6c4",
+      "source": {
+        "path": "src/main/func_020cb6c4.c",
+        "sha256": "7493fb5e0ab01846526c08535252a6e6365abcdd564e6a5887d32bb707bfc615",
+        "bytes": 285
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/reused/src/main/func_020cb6c4.c",
+        "sha256": "7493fb5e0ab01846526c08535252a6e6365abcdd564e6a5887d32bb707bfc615",
+        "bytes": 285
+      },
+      "role": "measured_existing_complete_receiver",
+      "prior_proof": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/complete_models_ROM.json",
+        "sha256": "ec4476243229a95edc2960d493f948c71495c1286711a963f87fe07c6d82ae95",
+        "bytes": 506021
+      },
+      "prior_model": {
+        "owner": "func_020cb6c4",
+        "module": "main",
+        "source": {
+          "path": "src/main/func_020cb6c4.c",
+          "sha256": "7493fb5e0ab01846526c08535252a6e6365abcdd564e6a5887d32bb707bfc615",
+          "bytes": 285
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/fresh_support/src/main/func_020cb6c4.c",
+          "sha256": "7493fb5e0ab01846526c08535252a6e6365abcdd564e6a5887d32bb707bfc615",
+          "bytes": 285
+        },
+        "basis": "Root17freshsupport8f12",
+        "address": 34387652,
+        "bytes": 60,
+        "symbol": {
+          "name": "func_020cb6c4",
+          "kind": "function(arm,size=0x3c)",
+          "address": 34387652,
+          "row": "func_020cb6c4 kind:function(arm,size=0x3c) addr:0x020cb6c4"
+        },
+        "original_envelope": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/original_ROM/main/func_020cb6c4.bin",
+          "sha256": "51174c2490780f8ace5b4b66ed90096291abc18ae2945098fc0237e90adb77e2",
+          "bytes": 60
+        }
+      },
+      "module": "main",
+      "address": 34387652,
+      "code_bytes": 60,
+      "original_code": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/original_code/main/func_020cb6c4.bin",
+        "sha256": "51174c2490780f8ace5b4b66ed90096291abc18ae2945098fc0237e90adb77e2",
+        "bytes": 60
+      }
+    },
+    {
+      "owner": "func_020ef450",
+      "source": {
+        "path": "src/main/func_020ef450.c",
+        "sha256": "b176c80eed17b0c6577a7023c3cb8fda29d45cc8bed35ecd0a9649cb0f39529a",
+        "bytes": 156
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/reused/src/main/func_020ef450.c",
+        "sha256": "b176c80eed17b0c6577a7023c3cb8fda29d45cc8bed35ecd0a9649cb0f39529a",
+        "bytes": 156
+      },
+      "role": "measured_existing_complete_receiver",
+      "prior_proof": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/complete_models_ROM.json",
+        "sha256": "ec4476243229a95edc2960d493f948c71495c1286711a963f87fe07c6d82ae95",
+        "bytes": 506021
+      },
+      "prior_model": {
+        "owner": "func_020ef450",
+        "module": "main",
+        "source": {
+          "path": "src/main/func_020ef450.c",
+          "sha256": "b176c80eed17b0c6577a7023c3cb8fda29d45cc8bed35ecd0a9649cb0f39529a",
+          "bytes": 156
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/reused/src/main/func_020ef450.c",
+          "sha256": "b176c80eed17b0c6577a7023c3cb8fda29d45cc8bed35ecd0a9649cb0f39529a",
+          "bytes": 156
+        },
+        "basis": "Exact retained matched source/current identifier bridge or accepted Root153 scoped output; allauthorities pinnedinreuseJSON",
+        "address": 34534480,
+        "bytes": 48,
+        "symbol": {
+          "name": "func_020ef450",
+          "kind": "function(arm,size=0x30)",
+          "address": 34534480,
+          "row": "func_020ef450 kind:function(arm,size=0x30) addr:0x020ef450"
+        },
+        "original_envelope": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/original_ROM/main/func_020ef450.bin",
+          "sha256": "f38bb19cf0941498268cb67d6465a51fd148cc95fcca16f5a564e905d6e4178b",
+          "bytes": 48
+        }
+      },
+      "module": "main",
+      "address": 34534480,
+      "code_bytes": 48,
+      "original_code": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/original_code/main/func_020ef450.bin",
+        "sha256": "f38bb19cf0941498268cb67d6465a51fd148cc95fcca16f5a564e905d6e4178b",
+        "bytes": 48
+      }
+    }
+  ],
+  "original_images21": {
+    "main": {
+      "base": 33554432,
+      "bytes": 1173728,
+      "sha256": "35c0a8507eb0ec8fc8b0b91796fe5ace0f49fc6a743d8d355060ad0138434330"
+    },
+    "itcm": {
+      "base": 33521664,
+      "bytes": 11552,
+      "sha256": "0d2276891f77601158c940ffa5be9b19013a12eac3c98acc6b3d4267c62f0cfe"
+    },
+    "dtcm": {
+      "base": 41811968,
+      "bytes": 96,
+      "sha256": "205e955373a14ef11c4fa3d2410e93e13af7aa84a7aeecb9517042286bcfd3ce"
+    },
+    "ov000": {
+      "base": 33533216,
+      "bytes": 20608,
+      "sha256": "dfb9fcfe26ee0226f593c92e23edf9296cfdaf1de97fb6404fd6651d08568c3a"
+    },
+    "ov001": {
+      "base": 34811840,
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    },
+    "ov002": {
+      "base": 34811840,
+      "bytes": 416,
+      "sha256": "80370505c90378ee40bfd45fd26be246669efea698b91085d3b1fce71a600e9c"
+    },
+    "ov003": {
+      "base": 34811840,
+      "bytes": 49376,
+      "sha256": "c570d93c04c992570ce9f6aa268cd6587deacb27efadfef9a86af4107294d23f"
+    },
+    "ov004": {
+      "base": 34811840,
+      "bytes": 45312,
+      "sha256": "0ad1793fd56c4e3c10ff43d8cbc917ae03546e67e8c2a2b672d76c27238820d8"
+    },
+    "ov005": {
+      "base": 34811840,
+      "bytes": 24064,
+      "sha256": "86c7b7be8a18f7116959f67bdd6c3c1a03baea3bf23721d3c1924f05014279a5"
+    },
+    "ov006": {
+      "base": 34811840,
+      "bytes": 12864,
+      "sha256": "122cfe47c3195aaa7c137ebba0ebafb78c547c56dbb4c2cac5cf8dab50b508cc"
+    },
+    "ov007": {
+      "base": 34811840,
+      "bytes": 63904,
+      "sha256": "02d44a06317e25631cad5ae9f20a7053da0d309b31664aa9dc6aeee472677e94"
+    },
+    "ov008": {
+      "base": 34811840,
+      "bytes": 27520,
+      "sha256": "a1a7452b7ffc4b26a6cf34033b25921f3c13a846ad5314e017f30ec426013b61"
+    },
+    "ov009": {
+      "base": 34811840,
+      "bytes": 7840,
+      "sha256": "723021b45faed554a2b8d872d70edaf5a78491c6413a0abc69e49caceb10a6b3"
+    },
+    "ov010": {
+      "base": 34811840,
+      "bytes": 10208,
+      "sha256": "c3d3f5d4f2172dce97888deb1e46126f787da2b02430ba8d573adc821ca112b0"
+    },
+    "ov011": {
+      "base": 34811840,
+      "bytes": 68832,
+      "sha256": "1c3f3eba20b5f54d793afc85b929617636a1e3f34a7300418765f16675e5c764"
+    },
+    "ov012": {
+      "base": 34811840,
+      "bytes": 17920,
+      "sha256": "5a1ef054744b4f0640e4df1bb479495f7ccd9e780747aaa47ee0916ad8237478"
+    },
+    "ov013": {
+      "base": 34811840,
+      "bytes": 21024,
+      "sha256": "f3c20ccb1534e3e7db94506ae3d436b0a1b18b92ad01b1137f8addc97721d7e9"
+    },
+    "ov014": {
+      "base": 34811840,
+      "bytes": 1120,
+      "sha256": "3e8969da60831618f475eac4eb7cb33d0eb3dbc617e0a3c27fd5b06b24e1ae34"
+    },
+    "ov015": {
+      "base": 34811840,
+      "bytes": 1728,
+      "sha256": "d8470ec2429b4291dba4a8cefeac71921a990a2dffac1f8470e24b6cf6b5e45c"
+    },
+    "ov016": {
+      "base": 34811840,
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    },
+    "ov017": {
+      "base": 34861248,
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    }
+  },
+  "qualified_outgoing294": [
+    {
+      "owner": "WorldMap_AreNodeRemovalTransitionsIdle",
+      "module": "ov003",
+      "site": 34834792,
+      "word": "0x213f0a0",
+      "kind": "load",
+      "target": "gWorldMap",
+      "target_module": "ov003",
+      "target_address": 34861216,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "module": "ov003",
+      "site": 34840220,
+      "word": "0xebfebabf",
+      "kind": "arm_call",
+      "target": "func_020e89a0",
+      "target_module": "main",
+      "target_address": 34507168,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "module": "ov003",
+      "site": 34840228,
+      "word": "0xebff1b71",
+      "kind": "arm_call",
+      "target": "func_02100c70",
+      "target_module": "main",
+      "target_address": 34606192,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "module": "ov003",
+      "site": 34840256,
+      "word": "0xebfff39e",
+      "kind": "arm_call",
+      "target": "WorldMap_FadeOutAndUnloadMusic",
+      "target_module": "ov003",
+      "target_address": 34827584,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "module": "ov003",
+      "site": 34840264,
+      "word": "0xebffe5d8",
+      "kind": "arm_call",
+      "target": "WorldMap_SetMenuButtonVisible",
+      "target_module": "ov003",
+      "target_address": 34813488,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "module": "ov003",
+      "site": 34840272,
+      "word": "0xebffe622",
+      "kind": "arm_call",
+      "target": "WorldMap_DestroyNodeLabel",
+      "target_module": "ov003",
+      "target_address": 34813792,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "module": "ov003",
+      "site": 34840308,
+      "word": "0xebffe611",
+      "kind": "arm_call",
+      "target": "WorldMap_SetNodeInfoPanelVisible",
+      "target_module": "ov003",
+      "target_address": 34813760,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "module": "ov003",
+      "site": 34840340,
+      "word": "0xebffe5d4",
+      "kind": "arm_call",
+      "target": "WorldMap_SetAreaInfoPanelVisible",
+      "target_module": "ov003",
+      "target_address": 34813548,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "module": "ov003",
+      "site": 34840344,
+      "word": "0xebffe625",
+      "kind": "arm_call",
+      "target": "WorldMap_DestroyAreaLabel",
+      "target_module": "ov003",
+      "target_address": 34813876,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "module": "ov003",
+      "site": 34840352,
+      "word": "0xebffe5c2",
+      "kind": "arm_call",
+      "target": "WorldMap_SetMenuButtonVisible",
+      "target_module": "ov003",
+      "target_address": 34813488,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "module": "ov003",
+      "site": 34840360,
+      "word": "0xebff1b7e",
+      "kind": "arm_call",
+      "target": "func_02100d28",
+      "target_module": "main",
+      "target_address": 34606376,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "module": "ov003",
+      "site": 34840388,
+      "word": "0xebfff397",
+      "kind": "arm_call",
+      "target": "WorldMap_LoadAndStartMusic",
+      "target_module": "ov003",
+      "target_address": 34827688,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "module": "ov003",
+      "site": 34840396,
+      "word": "0xebffe5b7",
+      "kind": "arm_call",
+      "target": "WorldMap_SetMenuButtonVisible",
+      "target_module": "ov003",
+      "target_address": 34813488,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "module": "ov003",
+      "site": 34840428,
+      "word": "0xebffe5f3",
+      "kind": "arm_call",
+      "target": "WorldMap_SetNodeInfoPanelVisible",
+      "target_module": "ov003",
+      "target_address": 34813760,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "module": "ov003",
+      "site": 34840436,
+      "word": "0xebffe5ad",
+      "kind": "arm_call",
+      "target": "WorldMap_SetMenuButtonVisible",
+      "target_module": "ov003",
+      "target_address": 34813488,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "module": "ov003",
+      "site": 34840460,
+      "word": "0xebfe5b2f",
+      "kind": "arm_call",
+      "target": "SaveData_GetByteVariable",
+      "target_module": "main",
+      "target_address": 34409552,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "module": "ov003",
+      "site": 34840468,
+      "word": "0xebfed52d",
+      "kind": "arm_call",
+      "target": "func_020ef450",
+      "target_module": "main",
+      "target_address": 34534480,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "module": "ov003",
+      "site": 34840484,
+      "word": "0xebffe5a1",
+      "kind": "arm_call",
+      "target": "WorldMap_SetMenuButtonVisible",
+      "target_module": "ov003",
+      "target_address": 34813488,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "module": "ov003",
+      "site": 34840492,
+      "word": "0xebfe5b27",
+      "kind": "arm_call",
+      "target": "SaveData_GetByteVariable",
+      "target_module": "main",
+      "target_address": 34409552,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "module": "ov003",
+      "site": 34840500,
+      "word": "0xebfed525",
+      "kind": "arm_call",
+      "target": "func_020ef450",
+      "target_module": "main",
+      "target_address": 34534480,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "module": "ov003",
+      "site": 34840516,
+      "word": "0xebffe599",
+      "kind": "arm_call",
+      "target": "WorldMap_SetMenuButtonVisible",
+      "target_module": "ov003",
+      "target_address": 34813488,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "module": "ov003",
+      "site": 34840544,
+      "word": "0xebfff98d",
+      "kind": "arm_call",
+      "target": "WorldMap_UpdateCursorAreaInfo",
+      "target_module": "ov003",
+      "target_address": 34833948,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "module": "ov003",
+      "site": 34840564,
+      "word": "0xebfe5b09",
+      "kind": "arm_call",
+      "target": "SaveData_SetFlag",
+      "target_module": "main",
+      "target_address": 34409504,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "module": "ov003",
+      "site": 34840572,
+      "word": "0xebfd5fd2",
+      "kind": "arm_call",
+      "target": "func_02091f4c",
+      "target_module": "main",
+      "target_address": 34152268,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "module": "ov003",
+      "site": 34840592,
+      "word": "0xebffe5d2",
+      "kind": "arm_call",
+      "target": "WorldMap_DestroyNodeLabel",
+      "target_module": "ov003",
+      "target_address": 34813792,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "module": "ov003",
+      "site": 34840628,
+      "word": "0xebffe5c1",
+      "kind": "arm_call",
+      "target": "WorldMap_SetNodeInfoPanelVisible",
+      "target_module": "ov003",
+      "target_address": 34813760,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "module": "ov003",
+      "site": 34840636,
+      "word": "0xebffe57b",
+      "kind": "arm_call",
+      "target": "WorldMap_SetMenuButtonVisible",
+      "target_module": "ov003",
+      "target_address": 34813488,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "module": "ov003",
+      "site": 34840640,
+      "word": "0xebfe66be",
+      "kind": "arm_call",
+      "target": "func_020d3b40",
+      "target_module": "main",
+      "target_address": 34421568,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "module": "ov003",
+      "site": 34840664,
+      "word": "0xebfd5ed2",
+      "kind": "arm_call",
+      "target": "EventScript_RequestQueueStart",
+      "target_module": "main",
+      "target_address": 34151336,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "module": "ov003",
+      "site": 34840684,
+      "word": "0xebfd5ee2",
+      "kind": "arm_call",
+      "target": "EventScript_IsQueueActive",
+      "target_module": "main",
+      "target_address": 34151420,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "module": "ov003",
+      "site": 34840704,
+      "word": "0xebfe429f",
+      "kind": "arm_call",
+      "target": "func_020cab04",
+      "target_module": "main",
+      "target_address": 34384644,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "module": "ov003",
+      "site": 34840716,
+      "word": "0xebfe427c",
+      "kind": "arm_call",
+      "target": "func_020caa84",
+      "target_module": "main",
+      "target_address": 34384516,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "module": "ov003",
+      "site": 34840724,
+      "word": "0xebfd5ec3",
+      "kind": "arm_call",
+      "target": "EventScript_RequestQueueStart",
+      "target_module": "main",
+      "target_address": 34151336,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "module": "ov003",
+      "site": 34840744,
+      "word": "0xebfd5ed3",
+      "kind": "arm_call",
+      "target": "EventScript_IsQueueActive",
+      "target_module": "main",
+      "target_address": 34151420,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "module": "ov003",
+      "site": 34840756,
+      "word": "0xebfe66a1",
+      "kind": "arm_call",
+      "target": "func_020d3b40",
+      "target_module": "main",
+      "target_address": 34421568,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "module": "ov003",
+      "site": 34840780,
+      "word": "0xebffff1b",
+      "kind": "arm_call",
+      "target": "WorldMap_PlayFlaggedMusicAndEffect",
+      "target_module": "ov003",
+      "target_address": 34839872,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "module": "ov003",
+      "site": 34840792,
+      "word": "0xebfe4289",
+      "kind": "arm_call",
+      "target": "func_020cab04",
+      "target_module": "main",
+      "target_address": 34384644,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "module": "ov003",
+      "site": 34840812,
+      "word": "0xebfe5acb",
+      "kind": "arm_call",
+      "target": "SaveData_SetFlag",
+      "target_module": "main",
+      "target_address": 34409504,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "module": "ov003",
+      "site": 34840824,
+      "word": "0xebfe4261",
+      "kind": "arm_call",
+      "target": "func_020caa84",
+      "target_module": "main",
+      "target_address": 34384516,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "module": "ov003",
+      "site": 34840836,
+      "word": "0xebff1ad2",
+      "kind": "arm_call",
+      "target": "func_02100c54",
+      "target_module": "main",
+      "target_address": 34606164,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "module": "ov003",
+      "site": 34840856,
+      "word": "0xebfff308",
+      "kind": "arm_call",
+      "target": "WorldMap_FadeOutAndUnloadMusic",
+      "target_module": "ov003",
+      "target_address": 34827584,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "module": "ov003",
+      "site": 34840864,
+      "word": "0xebff1b00",
+      "kind": "arm_call",
+      "target": "func_02100d28",
+      "target_module": "main",
+      "target_address": 34606376,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "module": "ov003",
+      "site": 34840884,
+      "word": "0xebfff31b",
+      "kind": "arm_call",
+      "target": "WorldMap_LoadAndStartMusic",
+      "target_module": "ov003",
+      "target_address": 34827688,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "module": "ov003",
+      "site": 34840916,
+      "word": "0xebffe579",
+      "kind": "arm_call",
+      "target": "WorldMap_SetNodeInfoPanelVisible",
+      "target_module": "ov003",
+      "target_address": 34813760,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "module": "ov003",
+      "site": 34840924,
+      "word": "0xebffe533",
+      "kind": "arm_call",
+      "target": "WorldMap_SetMenuButtonVisible",
+      "target_module": "ov003",
+      "target_address": 34813488,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "module": "ov003",
+      "site": 34840936,
+      "word": "0x213f0a0",
+      "kind": "load",
+      "target": "gWorldMap",
+      "target_module": "ov003",
+      "target_address": 34861216,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessNodeEventActions",
+      "module": "ov003",
+      "site": 34840964,
+      "word": "0xebfd5f70",
+      "kind": "arm_call",
+      "target": "func_02091f4c",
+      "target_module": "main",
+      "target_address": 34152268,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessNodeEventActions",
+      "module": "ov003",
+      "site": 34840984,
+      "word": "0xebffe388",
+      "kind": "arm_call",
+      "target": "WorldMap_PlaySound",
+      "target_module": "ov003",
+      "target_address": 34811840,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessNodeEventActions",
+      "module": "ov003",
+      "site": 34841000,
+      "word": "0xebffff32",
+      "kind": "arm_call",
+      "target": "WorldMap_ProcessPendingActions",
+      "target_module": "ov003",
+      "target_address": 34840184,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessNodeEventActions",
+      "module": "ov003",
+      "site": 34841136,
+      "word": "0xebffe4fe",
+      "kind": "arm_call",
+      "target": "WorldMap_SetMenuButtonVisible",
+      "target_module": "ov003",
+      "target_address": 34813488,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessNodeEventActions",
+      "module": "ov003",
+      "site": 34841144,
+      "word": "0xebfffaf4",
+      "kind": "arm_call",
+      "target": "WorldMap_UpdateNodeStateEffects",
+      "target_module": "ov003",
+      "target_address": 34835984,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessNodeEventActions",
+      "module": "ov003",
+      "site": 34841148,
+      "word": "0xebfff9b7",
+      "kind": "arm_call",
+      "target": "WorldMap_AreNodeRemovalTransitionsIdle",
+      "target_module": "ov003",
+      "target_address": 34834720,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessNodeEventActions",
+      "module": "ov003",
+      "site": 34841164,
+      "word": "0xebffe4f7",
+      "kind": "arm_call",
+      "target": "WorldMap_SetMenuButtonVisible",
+      "target_module": "ov003",
+      "target_address": 34813488,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessNodeEventActions",
+      "module": "ov003",
+      "site": 34841176,
+      "word": "0xebfff9b0",
+      "kind": "arm_call",
+      "target": "WorldMap_AreNodeRemovalTransitionsIdle",
+      "target_module": "ov003",
+      "target_address": 34834720,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessNodeEventActions",
+      "module": "ov003",
+      "site": 34841300,
+      "word": "0xebffe4d5",
+      "kind": "arm_call",
+      "target": "WorldMap_SetMenuButtonVisible",
+      "target_module": "ov003",
+      "target_address": 34813488,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessNodeEventActions",
+      "module": "ov003",
+      "site": 34841312,
+      "word": "0xebfffaca",
+      "kind": "arm_call",
+      "target": "WorldMap_UpdateNodeStateEffects",
+      "target_module": "ov003",
+      "target_address": 34835984,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ProcessNodeEventActions",
+      "module": "ov003",
+      "site": 34841340,
+      "word": "0x213f0a0",
+      "kind": "load",
+      "target": "gWorldMap",
+      "target_module": "ov003",
+      "target_address": 34861216,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_TryAddAssignedBidder",
+      "module": "ov003",
+      "site": 34842876,
+      "word": "0xebfe410b",
+      "kind": "arm_call",
+      "target": "func_020cad30",
+      "target_module": "main",
+      "target_address": 34385200,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_TryAddAssignedBidder",
+      "module": "ov003",
+      "site": 34842892,
+      "word": "0xebfeb7f5",
+      "kind": "arm_call",
+      "target": "func_020e88e8",
+      "target_module": "main",
+      "target_address": 34506984,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_TryAddAssignedBidder",
+      "module": "ov003",
+      "site": 34842904,
+      "word": "0xebffffce",
+      "kind": "arm_call",
+      "target": "WorldMap_TryAddBidder",
+      "target_module": "ov003",
+      "target_address": 34842712,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_SeedAuctionBidderList",
+      "module": "ov003",
+      "site": 34842916,
+      "word": "0xebfe439f",
+      "kind": "arm_call",
+      "target": "func_020cb7a8",
+      "target_module": "main",
+      "target_address": 34387880,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_SeedAuctionBidderList",
+      "module": "ov003",
+      "site": 34842964,
+      "word": "0xebffffe5",
+      "kind": "arm_call",
+      "target": "WorldMap_TryAddAssignedBidder",
+      "target_module": "ov003",
+      "target_address": 34842864,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_SeedAuctionBidderList",
+      "module": "ov003",
+      "site": 34842972,
+      "word": "0xebffffe3",
+      "kind": "arm_call",
+      "target": "WorldMap_TryAddAssignedBidder",
+      "target_module": "ov003",
+      "target_address": 34842864,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_SeedAuctionBidderList",
+      "module": "ov003",
+      "site": 34842980,
+      "word": "0xebffffe1",
+      "kind": "arm_call",
+      "target": "WorldMap_TryAddAssignedBidder",
+      "target_module": "ov003",
+      "target_address": 34842864,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_SeedAuctionBidderList",
+      "module": "ov003",
+      "site": 34842988,
+      "word": "0xebffffdf",
+      "kind": "arm_call",
+      "target": "WorldMap_TryAddAssignedBidder",
+      "target_module": "ov003",
+      "target_address": 34842864,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_SeedAuctionBidderList",
+      "module": "ov003",
+      "site": 34842996,
+      "word": "0x213f0a0",
+      "kind": "load",
+      "target": "gWorldMap",
+      "target_module": "ov003",
+      "target_address": 34861216,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_CountAssignmentsByBidder",
+      "module": "ov003",
+      "site": 34843080,
+      "word": "0xebfe58a0",
+      "kind": "arm_call",
+      "target": "SaveData_GetByteVariable",
+      "target_module": "main",
+      "target_address": 34409552,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_CountAssignmentsByBidder",
+      "module": "ov003",
+      "site": 34843144,
+      "word": "0x213f0a0",
+      "kind": "load",
+      "target": "gWorldMap",
+      "target_module": "ov003",
+      "target_address": 34861216,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "module": "ov003",
+      "site": 34843160,
+      "word": "0xebfeb853",
+      "kind": "arm_call",
+      "target": "func_020e8b6c",
+      "target_module": "main",
+      "target_address": 34507628,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "module": "ov003",
+      "site": 34843180,
+      "word": "0xebfeb7e0",
+      "kind": "arm_call",
+      "target": "func_020e89b4",
+      "target_module": "main",
+      "target_address": 34507188,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "module": "ov003",
+      "site": 34843184,
+      "word": "0xebfe435c",
+      "kind": "arm_call",
+      "target": "func_020cb7a8",
+      "target_module": "main",
+      "target_address": 34387880,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "module": "ov003",
+      "site": 34843192,
+      "word": "0xebfe6407",
+      "kind": "arm_call",
+      "target": "func_020d3a5c",
+      "target_module": "main",
+      "target_address": 34421340,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "module": "ov003",
+      "site": 34843228,
+      "word": "0xebfe4318",
+      "kind": "arm_call",
+      "target": "func_020cb6c4",
+      "target_module": "main",
+      "target_address": 34387652,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "module": "ov003",
+      "site": 34843288,
+      "word": "0xebfe5856",
+      "kind": "arm_call",
+      "target": "SaveData_GetFlag",
+      "target_module": "main",
+      "target_address": 34409464,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "module": "ov003",
+      "site": 34843312,
+      "word": "0xebfe409e",
+      "kind": "arm_call",
+      "target": "func_020cad30",
+      "target_module": "main",
+      "target_address": 34385200,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "module": "ov003",
+      "site": 34843420,
+      "word": "0xebfe4321",
+      "kind": "arm_call",
+      "target": "func_020cb7a8",
+      "target_module": "main",
+      "target_address": 34387880,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "module": "ov003",
+      "site": 34843468,
+      "word": "0xebfe583f",
+      "kind": "arm_call",
+      "target": "SaveData_GetByteVariable",
+      "target_module": "main",
+      "target_address": 34409552,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "module": "ov003",
+      "site": 34843504,
+      "word": "0xebfe5836",
+      "kind": "arm_call",
+      "target": "SaveData_GetByteVariable",
+      "target_module": "main",
+      "target_address": 34409552,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "module": "ov003",
+      "site": 34843540,
+      "word": "0xebfe582d",
+      "kind": "arm_call",
+      "target": "SaveData_GetByteVariable",
+      "target_module": "main",
+      "target_address": 34409552,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "module": "ov003",
+      "site": 34843576,
+      "word": "0xebfe5824",
+      "kind": "arm_call",
+      "target": "SaveData_GetByteVariable",
+      "target_module": "main",
+      "target_address": 34409552,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "module": "ov003",
+      "site": 34843612,
+      "word": "0xebfe581b",
+      "kind": "arm_call",
+      "target": "SaveData_GetByteVariable",
+      "target_module": "main",
+      "target_address": 34409552,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "module": "ov003",
+      "site": 34843648,
+      "word": "0xebfe42e8",
+      "kind": "arm_call",
+      "target": "func_020cb7a8",
+      "target_module": "main",
+      "target_address": 34387880,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "module": "ov003",
+      "site": 34843696,
+      "word": "0xebfe5806",
+      "kind": "arm_call",
+      "target": "SaveData_GetByteVariable",
+      "target_module": "main",
+      "target_address": 34409552,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "module": "ov003",
+      "site": 34843732,
+      "word": "0xebfe57fd",
+      "kind": "arm_call",
+      "target": "SaveData_GetByteVariable",
+      "target_module": "main",
+      "target_address": 34409552,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "module": "ov003",
+      "site": 34843768,
+      "word": "0xebfe57f4",
+      "kind": "arm_call",
+      "target": "SaveData_GetByteVariable",
+      "target_module": "main",
+      "target_address": 34409552,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "module": "ov003",
+      "site": 34843804,
+      "word": "0xebfe57eb",
+      "kind": "arm_call",
+      "target": "SaveData_GetByteVariable",
+      "target_module": "main",
+      "target_address": 34409552,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "module": "ov003",
+      "site": 34843840,
+      "word": "0xebfe57e2",
+      "kind": "arm_call",
+      "target": "SaveData_GetByteVariable",
+      "target_module": "main",
+      "target_address": 34409552,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "module": "ov003",
+      "site": 34843892,
+      "word": "0xebfe428f",
+      "kind": "arm_call",
+      "target": "func_020cb738",
+      "target_module": "main",
+      "target_address": 34387768,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "module": "ov003",
+      "site": 34843936,
+      "word": "0xebfb8f98",
+      "kind": "arm_call",
+      "target": "Rand_NextU32",
+      "target_module": "main",
+      "target_address": 33680264,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "module": "ov003",
+      "site": 34843976,
+      "word": "0xebfffec2",
+      "kind": "arm_call",
+      "target": "WorldMap_TryAddBidder",
+      "target_module": "ov003",
+      "target_address": 34842712,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "module": "ov003",
+      "site": 34843980,
+      "word": "0xebfeb786",
+      "kind": "arm_call",
+      "target": "func_020e8b6c",
+      "target_module": "main",
+      "target_address": 34507628,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "module": "ov003",
+      "site": 34843996,
+      "word": "0xebfeb782",
+      "kind": "arm_call",
+      "target": "func_020e8b6c",
+      "target_module": "main",
+      "target_address": 34507628,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "module": "ov003",
+      "site": 34844028,
+      "word": "0xebfeb77a",
+      "kind": "arm_call",
+      "target": "func_020e8b6c",
+      "target_module": "main",
+      "target_address": 34507628,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "module": "ov003",
+      "site": 34844104,
+      "word": "0x213f0a0",
+      "kind": "load",
+      "target": "gWorldMap",
+      "target_module": "ov003",
+      "target_address": 34861216,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_BuildAuctionBidderList",
+      "module": "ov003",
+      "site": 34844124,
+      "word": "0xebfffee5",
+      "kind": "arm_call",
+      "target": "WorldMap_CountAssignmentsByBidder",
+      "target_module": "ov003",
+      "target_address": 34843000,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_BuildAuctionBidderList",
+      "module": "ov003",
+      "site": 34844144,
+      "word": "0xebfffeca",
+      "kind": "arm_call",
+      "target": "WorldMap_SeedAuctionBidderList",
+      "target_module": "ov003",
+      "target_address": 34842912,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_BuildAuctionBidderList",
+      "module": "ov003",
+      "site": 34844152,
+      "word": "0xebffff03",
+      "kind": "arm_call",
+      "target": "WorldMap_AddAuctionBidderCandidates",
+      "target_module": "ov003",
+      "target_address": 34843148,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_BuildAuctionBidderList",
+      "module": "ov003",
+      "site": 34844160,
+      "word": "0x21318a8",
+      "kind": "load",
+      "target": "data_021318a8",
+      "target_module": "main",
+      "target_address": 34805928,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "module": "ov003",
+      "site": 34844168,
+      "word": "0xebfeb6e4",
+      "kind": "arm_call",
+      "target": "func_020e89a0",
+      "target_module": "main",
+      "target_address": 34507168,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "module": "ov003",
+      "site": 34844232,
+      "word": "0xebfe578a",
+      "kind": "arm_call",
+      "target": "SaveData_SetByteVariable",
+      "target_module": "main",
+      "target_address": 34409592,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "module": "ov003",
+      "site": 34844240,
+      "word": "0xebfeb6d7",
+      "kind": "arm_call",
+      "target": "func_020e89b4",
+      "target_module": "main",
+      "target_address": 34507188,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "module": "ov003",
+      "site": 34844244,
+      "word": "0xebfeb705",
+      "kind": "arm_call",
+      "target": "func_020e8a70",
+      "target_module": "main",
+      "target_address": 34507376,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "module": "ov003",
+      "site": 34844264,
+      "word": "0xebfe576c",
+      "kind": "arm_call",
+      "target": "SaveData_SetFlag",
+      "target_module": "main",
+      "target_address": 34409504,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "module": "ov003",
+      "site": 34844272,
+      "word": "0xebfeb6cf",
+      "kind": "arm_call",
+      "target": "func_020e89b4",
+      "target_module": "main",
+      "target_address": 34507188,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "module": "ov003",
+      "site": 34844276,
+      "word": "0xebfeb6fd",
+      "kind": "arm_call",
+      "target": "func_020e8a70",
+      "target_module": "main",
+      "target_address": 34507376,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "module": "ov003",
+      "site": 34844296,
+      "word": "0xebfe5764",
+      "kind": "arm_call",
+      "target": "SaveData_SetFlag",
+      "target_module": "main",
+      "target_address": 34409504,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "module": "ov003",
+      "site": 34844304,
+      "word": "0xebfeb6c7",
+      "kind": "arm_call",
+      "target": "func_020e89b4",
+      "target_module": "main",
+      "target_address": 34507188,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "module": "ov003",
+      "site": 34844308,
+      "word": "0xebfeb6f5",
+      "kind": "arm_call",
+      "target": "func_020e8a70",
+      "target_module": "main",
+      "target_address": 34507376,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "module": "ov003",
+      "site": 34844328,
+      "word": "0xebfe575c",
+      "kind": "arm_call",
+      "target": "SaveData_SetFlag",
+      "target_module": "main",
+      "target_address": 34409504,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "module": "ov003",
+      "site": 34844336,
+      "word": "0xebfeb6bf",
+      "kind": "arm_call",
+      "target": "func_020e89b4",
+      "target_module": "main",
+      "target_address": 34507188,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "module": "ov003",
+      "site": 34844340,
+      "word": "0xebfeb6ed",
+      "kind": "arm_call",
+      "target": "func_020e8a70",
+      "target_module": "main",
+      "target_address": 34507376,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "module": "ov003",
+      "site": 34844360,
+      "word": "0xebfe5754",
+      "kind": "arm_call",
+      "target": "SaveData_SetFlag",
+      "target_module": "main",
+      "target_address": 34409504,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "module": "ov003",
+      "site": 34844368,
+      "word": "0xebfeb6b7",
+      "kind": "arm_call",
+      "target": "func_020e89b4",
+      "target_module": "main",
+      "target_address": 34507188,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "module": "ov003",
+      "site": 34844372,
+      "word": "0xebfeb6e5",
+      "kind": "arm_call",
+      "target": "func_020e8a70",
+      "target_module": "main",
+      "target_address": 34507376,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "module": "ov003",
+      "site": 34844392,
+      "word": "0xebfe574c",
+      "kind": "arm_call",
+      "target": "SaveData_SetFlag",
+      "target_module": "main",
+      "target_address": 34409504,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "module": "ov003",
+      "site": 34844404,
+      "word": "0xebfe5749",
+      "kind": "arm_call",
+      "target": "SaveData_SetFlag",
+      "target_module": "main",
+      "target_address": 34409504,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "module": "ov003",
+      "site": 34844416,
+      "word": "0xebfe5746",
+      "kind": "arm_call",
+      "target": "SaveData_SetFlag",
+      "target_module": "main",
+      "target_address": 34409504,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "module": "ov003",
+      "site": 34844428,
+      "word": "0xebfe5743",
+      "kind": "arm_call",
+      "target": "SaveData_SetFlag",
+      "target_module": "main",
+      "target_address": 34409504,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "module": "ov003",
+      "site": 34844440,
+      "word": "0xebfe5740",
+      "kind": "arm_call",
+      "target": "SaveData_SetFlag",
+      "target_module": "main",
+      "target_address": 34409504,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "module": "ov003",
+      "site": 34844452,
+      "word": "0xebfe573d",
+      "kind": "arm_call",
+      "target": "SaveData_SetFlag",
+      "target_module": "main",
+      "target_address": 34409504,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "module": "ov003",
+      "site": 34844464,
+      "word": "0xebfe573a",
+      "kind": "arm_call",
+      "target": "SaveData_SetFlag",
+      "target_module": "main",
+      "target_address": 34409504,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "module": "ov003",
+      "site": 34844472,
+      "word": "0xebfeb69d",
+      "kind": "arm_call",
+      "target": "func_020e89b4",
+      "target_module": "main",
+      "target_address": 34507188,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "module": "ov003",
+      "site": 34844476,
+      "word": "0xebfeb6cb",
+      "kind": "arm_call",
+      "target": "func_020e8a70",
+      "target_module": "main",
+      "target_address": 34507376,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "module": "ov003",
+      "site": 34844496,
+      "word": "0xebfe5732",
+      "kind": "arm_call",
+      "target": "SaveData_SetFlag",
+      "target_module": "main",
+      "target_address": 34409504,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "module": "ov003",
+      "site": 34844508,
+      "word": "0xebfe572f",
+      "kind": "arm_call",
+      "target": "SaveData_SetFlag",
+      "target_module": "main",
+      "target_address": 34409504,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "module": "ov003",
+      "site": 34844516,
+      "word": "0xebfeb692",
+      "kind": "arm_call",
+      "target": "func_020e89b4",
+      "target_module": "main",
+      "target_address": 34507188,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "module": "ov003",
+      "site": 34844520,
+      "word": "0xebfeb6c0",
+      "kind": "arm_call",
+      "target": "func_020e8a70",
+      "target_module": "main",
+      "target_address": 34507376,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "module": "ov003",
+      "site": 34844540,
+      "word": "0xebfe5727",
+      "kind": "arm_call",
+      "target": "SaveData_SetFlag",
+      "target_module": "main",
+      "target_address": 34409504,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "module": "ov003",
+      "site": 34844548,
+      "word": "0xebfeb68a",
+      "kind": "arm_call",
+      "target": "func_020e89b4",
+      "target_module": "main",
+      "target_address": 34507188,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "module": "ov003",
+      "site": 34844552,
+      "word": "0xebfeb6b8",
+      "kind": "arm_call",
+      "target": "func_020e8a70",
+      "target_module": "main",
+      "target_address": 34507376,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "module": "ov003",
+      "site": 34844572,
+      "word": "0xebfe571f",
+      "kind": "arm_call",
+      "target": "SaveData_SetFlag",
+      "target_module": "main",
+      "target_address": 34409504,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "module": "ov003",
+      "site": 34844584,
+      "word": "0xebfeb681",
+      "kind": "arm_call",
+      "target": "func_020e89b4",
+      "target_module": "main",
+      "target_address": 34507188,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "module": "ov003",
+      "site": 34844588,
+      "word": "0xebfeb6af",
+      "kind": "arm_call",
+      "target": "func_020e8a70",
+      "target_module": "main",
+      "target_address": 34507376,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "module": "ov003",
+      "site": 34844604,
+      "word": "0xebfeb67c",
+      "kind": "arm_call",
+      "target": "func_020e89b4",
+      "target_module": "main",
+      "target_address": 34507188,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "module": "ov003",
+      "site": 34844608,
+      "word": "0xebfeb6aa",
+      "kind": "arm_call",
+      "target": "func_020e8a70",
+      "target_module": "main",
+      "target_address": 34507376,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "module": "ov003",
+      "site": 34844632,
+      "word": "0xebfe5710",
+      "kind": "arm_call",
+      "target": "SaveData_SetFlag",
+      "target_module": "main",
+      "target_address": 34409504,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "module": "ov003",
+      "site": 34844652,
+      "word": "0xebfe570b",
+      "kind": "arm_call",
+      "target": "SaveData_SetFlag",
+      "target_module": "main",
+      "target_address": 34409504,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "module": "ov003",
+      "site": 34844664,
+      "word": "0xebfe5708",
+      "kind": "arm_call",
+      "target": "SaveData_SetFlag",
+      "target_module": "main",
+      "target_address": 34409504,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "module": "ov003",
+      "site": 34844676,
+      "word": "0xebfe5705",
+      "kind": "arm_call",
+      "target": "SaveData_SetFlag",
+      "target_module": "main",
+      "target_address": 34409504,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_AssignAuctionBidders",
+      "module": "ov003",
+      "site": 34844764,
+      "word": "0xebfeb64f",
+      "kind": "arm_call",
+      "target": "func_020e89a0",
+      "target_module": "main",
+      "target_address": 34507168,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_AssignAuctionBidders",
+      "module": "ov003",
+      "site": 34844864,
+      "word": "0xebfe41b8",
+      "kind": "arm_call",
+      "target": "func_020cb7a8",
+      "target_module": "main",
+      "target_address": 34387880,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_AssignAuctionBidders",
+      "module": "ov003",
+      "site": 34845076,
+      "word": "0xebfe4183",
+      "kind": "arm_call",
+      "target": "func_020cb7a8",
+      "target_module": "main",
+      "target_address": 34387880,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_AssignAuctionBidders",
+      "module": "ov003",
+      "site": 34845092,
+      "word": "0xebffff09",
+      "kind": "arm_call",
+      "target": "WorldMap_BuildAuctionBidderList",
+      "target_module": "ov003",
+      "target_address": 34844112,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_AssignAuctionBidders",
+      "module": "ov003",
+      "site": 34845144,
+      "word": "0xebfe4156",
+      "kind": "arm_call",
+      "target": "func_020cb738",
+      "target_module": "main",
+      "target_address": 34387768,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_AssignAuctionBidders",
+      "module": "ov003",
+      "site": 34845156,
+      "word": "0xebfe4136",
+      "kind": "arm_call",
+      "target": "func_020cb6c4",
+      "target_module": "main",
+      "target_address": 34387652,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_AssignAuctionBidders",
+      "module": "ov003",
+      "site": 34845512,
+      "word": "0xebfb8e0e",
+      "kind": "arm_call",
+      "target": "Rand_NextU32",
+      "target_module": "main",
+      "target_address": 33680264,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_AssignAuctionBidders",
+      "module": "ov003",
+      "site": 34845552,
+      "word": "0xebfeb5fd",
+      "kind": "arm_call",
+      "target": "func_020e8b6c",
+      "target_module": "main",
+      "target_address": 34507628,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_AssignAuctionBidders",
+      "module": "ov003",
+      "site": 34845612,
+      "word": "0xebfeb565",
+      "kind": "arm_call",
+      "target": "func_020e8948",
+      "target_module": "main",
+      "target_address": 34507080,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_AssignAuctionBidders",
+      "module": "ov003",
+      "site": 34845740,
+      "word": "0xebfeb560",
+      "kind": "arm_call",
+      "target": "func_020e89b4",
+      "target_module": "main",
+      "target_address": 34507188,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_AssignAuctionBidders",
+      "module": "ov003",
+      "site": 34845744,
+      "word": "0xebfeb58e",
+      "kind": "arm_call",
+      "target": "func_020e8a70",
+      "target_module": "main",
+      "target_address": 34507376,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_AssignAuctionBidders",
+      "module": "ov003",
+      "site": 34845760,
+      "word": "0xebfeb528",
+      "kind": "arm_call",
+      "target": "func_020e88e8",
+      "target_module": "main",
+      "target_address": 34506984,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_AssignAuctionBidders",
+      "module": "ov003",
+      "site": 34845776,
+      "word": "0xebfeb524",
+      "kind": "arm_call",
+      "target": "func_020e88e8",
+      "target_module": "main",
+      "target_address": 34506984,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_AssignAuctionBidders",
+      "module": "ov003",
+      "site": 34845792,
+      "word": "0xebfeb520",
+      "kind": "arm_call",
+      "target": "func_020e88e8",
+      "target_module": "main",
+      "target_address": 34506984,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_AssignAuctionBidders",
+      "module": "ov003",
+      "site": 34845808,
+      "word": "0xebfeb51c",
+      "kind": "arm_call",
+      "target": "func_020e88e8",
+      "target_module": "main",
+      "target_address": 34506984,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_AssignAuctionBidders",
+      "module": "ov003",
+      "site": 34845836,
+      "word": "0xebfe55e3",
+      "kind": "arm_call",
+      "target": "SaveData_SetFlag",
+      "target_module": "main",
+      "target_address": 34409504,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_AssignAuctionBidders",
+      "module": "ov003",
+      "site": 34845848,
+      "word": "0xebfe55e0",
+      "kind": "arm_call",
+      "target": "SaveData_SetFlag",
+      "target_module": "main",
+      "target_address": 34409504,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_AssignAuctionBidders",
+      "module": "ov003",
+      "site": 34845860,
+      "word": "0xebfe55dd",
+      "kind": "arm_call",
+      "target": "SaveData_SetFlag",
+      "target_module": "main",
+      "target_address": 34409504,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_AssignAuctionBidders",
+      "module": "ov003",
+      "site": 34845868,
+      "word": "0xebfeb540",
+      "kind": "arm_call",
+      "target": "func_020e89b4",
+      "target_module": "main",
+      "target_address": 34507188,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_AssignAuctionBidders",
+      "module": "ov003",
+      "site": 34845872,
+      "word": "0xebfeb56e",
+      "kind": "arm_call",
+      "target": "func_020e8a70",
+      "target_module": "main",
+      "target_address": 34507376,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_AssignAuctionBidders",
+      "module": "ov003",
+      "site": 34845888,
+      "word": "0xebfeb508",
+      "kind": "arm_call",
+      "target": "func_020e88e8",
+      "target_module": "main",
+      "target_address": 34506984,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_AssignAuctionBidders",
+      "module": "ov003",
+      "site": 34845904,
+      "word": "0xebfeb504",
+      "kind": "arm_call",
+      "target": "func_020e88e8",
+      "target_module": "main",
+      "target_address": 34506984,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_AssignAuctionBidders",
+      "module": "ov003",
+      "site": 34845920,
+      "word": "0xebfeb500",
+      "kind": "arm_call",
+      "target": "func_020e88e8",
+      "target_module": "main",
+      "target_address": 34506984,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_AssignAuctionBidders",
+      "module": "ov003",
+      "site": 34845936,
+      "word": "0xebfeb4fc",
+      "kind": "arm_call",
+      "target": "func_020e88e8",
+      "target_module": "main",
+      "target_address": 34506984,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_AssignAuctionBidders",
+      "module": "ov003",
+      "site": 34845964,
+      "word": "0xebfe55c3",
+      "kind": "arm_call",
+      "target": "SaveData_SetFlag",
+      "target_module": "main",
+      "target_address": 34409504,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_AssignAuctionBidders",
+      "module": "ov003",
+      "site": 34845976,
+      "word": "0xebfe55c0",
+      "kind": "arm_call",
+      "target": "SaveData_SetFlag",
+      "target_module": "main",
+      "target_address": 34409504,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_AssignAuctionBidders",
+      "module": "ov003",
+      "site": 34845988,
+      "word": "0xebfe55bd",
+      "kind": "arm_call",
+      "target": "SaveData_SetFlag",
+      "target_module": "main",
+      "target_address": 34409504,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_AssignAuctionBidders",
+      "module": "ov003",
+      "site": 34846068,
+      "word": "0x21318e4",
+      "kind": "load",
+      "target": "data_021318e4",
+      "target_module": "main",
+      "target_address": 34805988,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_AssignAuctionBidders",
+      "module": "ov003",
+      "site": 34846072,
+      "word": "0x213f0a0",
+      "kind": "load",
+      "target": "gWorldMap",
+      "target_module": "ov003",
+      "target_address": 34861216,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_HideMenuButtonOnAuctionPhaseMismatch",
+      "module": "ov003",
+      "site": 34853600,
+      "word": "0xebfeadae",
+      "kind": "arm_call",
+      "target": "func_020e89a0",
+      "target_module": "main",
+      "target_address": 34507168,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_HideMenuButtonOnAuctionPhaseMismatch",
+      "module": "ov003",
+      "site": 34853624,
+      "word": "0xebfe4e54",
+      "kind": "arm_call",
+      "target": "SaveData_GetByteVariable",
+      "target_module": "main",
+      "target_address": 34409552,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_HideMenuButtonOnAuctionPhaseMismatch",
+      "module": "ov003",
+      "site": 34853632,
+      "word": "0xebfec852",
+      "kind": "arm_call",
+      "target": "func_020ef450",
+      "target_module": "main",
+      "target_address": 34534480,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_HideMenuButtonOnAuctionPhaseMismatch",
+      "module": "ov003",
+      "site": 34853648,
+      "word": "0xebffd8c6",
+      "kind": "arm_call",
+      "target": "WorldMap_SetMenuButtonVisible",
+      "target_module": "ov003",
+      "target_address": 34813488,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_HideMenuButtonOnAuctionPhaseMismatch",
+      "module": "ov003",
+      "site": 34853660,
+      "word": "0xebfe4e4b",
+      "kind": "arm_call",
+      "target": "SaveData_GetByteVariable",
+      "target_module": "main",
+      "target_address": 34409552,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_HideMenuButtonOnAuctionPhaseMismatch",
+      "module": "ov003",
+      "site": 34853668,
+      "word": "0xebfec849",
+      "kind": "arm_call",
+      "target": "func_020ef450",
+      "target_module": "main",
+      "target_address": 34534480,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_HideMenuButtonOnAuctionPhaseMismatch",
+      "module": "ov003",
+      "site": 34853684,
+      "word": "0xebffd8bd",
+      "kind": "arm_call",
+      "target": "WorldMap_SetMenuButtonVisible",
+      "target_module": "ov003",
+      "target_address": 34813488,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateNodeInfoPanel",
+      "module": "ov003",
+      "site": 34852816,
+      "word": "0xebffd9e2",
+      "kind": "arm_call",
+      "target": "WorldMap_DestroyNodeLabel",
+      "target_module": "ov003",
+      "target_address": 34813792,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateNodeInfoPanel",
+      "module": "ov003",
+      "site": 34852856,
+      "word": "0xebfe5a97",
+      "kind": "arm_call",
+      "target": "func_020d3a5c",
+      "target_module": "main",
+      "target_address": 34421340,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateNodeInfoPanel",
+      "module": "ov003",
+      "site": 34852892,
+      "word": "0xebfc4198",
+      "kind": "arm_call",
+      "target": "func_0204d684",
+      "target_module": "main",
+      "target_address": 33871492,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateNodeInfoPanel",
+      "module": "ov003",
+      "site": 34852940,
+      "word": "0xebfc3de7",
+      "kind": "arm_call",
+      "target": "func_0204c7f0",
+      "target_module": "main",
+      "target_address": 33867760,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateNodeInfoPanel",
+      "module": "ov003",
+      "site": 34852964,
+      "word": "0xebfee26d",
+      "kind": "arm_call",
+      "target": "func_020f5a20",
+      "target_module": "main",
+      "target_address": 34560544,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateNodeInfoPanel",
+      "module": "ov003",
+      "site": 34853012,
+      "word": "0xebfdd1fb",
+      "kind": "arm_call",
+      "target": "UiElement_FindById",
+      "target_module": "main",
+      "target_address": 34281608,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateNodeInfoPanel",
+      "module": "ov003",
+      "site": 34853040,
+      "word": "0xebfdd1f4",
+      "kind": "arm_call",
+      "target": "UiElement_FindById",
+      "target_module": "main",
+      "target_address": 34281608,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateNodeInfoPanel",
+      "module": "ov003",
+      "site": 34853068,
+      "word": "0xebfdd1ed",
+      "kind": "arm_call",
+      "target": "UiElement_FindById",
+      "target_module": "main",
+      "target_address": 34281608,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateNodeInfoPanel",
+      "module": "ov003",
+      "site": 34853096,
+      "word": "0xebfdd1e6",
+      "kind": "arm_call",
+      "target": "UiElement_FindById",
+      "target_module": "main",
+      "target_address": 34281608,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateNodeInfoPanel",
+      "module": "ov003",
+      "site": 34853120,
+      "word": "0xebfd1ffc",
+      "kind": "arm_call",
+      "target": "Msg_GetString",
+      "target_module": "main",
+      "target_address": 34099448,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateNodeInfoPanel",
+      "module": "ov003",
+      "site": 34853140,
+      "word": "0xebfdcc70",
+      "kind": "arm_call",
+      "target": "UiText_SetString",
+      "target_module": "main",
+      "target_address": 34276060,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateNodeInfoPanel",
+      "module": "ov003",
+      "site": 34853168,
+      "word": "0xebfc387c",
+      "kind": "arm_call",
+      "target": "Text_GetNextSegment",
+      "target_module": "main",
+      "target_address": 33862440,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateNodeInfoPanel",
+      "module": "ov003",
+      "site": 34853220,
+      "word": "0xebfdcc5c",
+      "kind": "arm_call",
+      "target": "UiText_SetString",
+      "target_module": "main",
+      "target_address": 34276060,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateNodeInfoPanel",
+      "module": "ov003",
+      "site": 34853236,
+      "word": "0xebfc386b",
+      "kind": "arm_call",
+      "target": "Text_GetNextSegment",
+      "target_module": "main",
+      "target_address": 33862440,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateNodeInfoPanel",
+      "module": "ov003",
+      "site": 34853288,
+      "word": "0xebfdcc4b",
+      "kind": "arm_call",
+      "target": "UiText_SetString",
+      "target_module": "main",
+      "target_address": 34276060,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateNodeInfoPanel",
+      "module": "ov003",
+      "site": 34853304,
+      "word": "0xebfc385a",
+      "kind": "arm_call",
+      "target": "Text_GetNextSegment",
+      "target_module": "main",
+      "target_address": 33862440,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateNodeInfoPanel",
+      "module": "ov003",
+      "site": 34853356,
+      "word": "0xebfdcc3a",
+      "kind": "arm_call",
+      "target": "UiText_SetString",
+      "target_module": "main",
+      "target_address": 34276060,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateNodeInfoPanel",
+      "module": "ov003",
+      "site": 34853392,
+      "word": "0xebffd94a",
+      "kind": "arm_call",
+      "target": "WorldMap_SetNodeInfoPanelVisible",
+      "target_module": "ov003",
+      "target_address": 34813760,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateNodeInfoPanel",
+      "module": "ov003",
+      "site": 34853416,
+      "word": "0xebffe8c2",
+      "kind": "arm_call",
+      "target": "WorldMap_LoadNodeGraTexture",
+      "target_module": "ov003",
+      "target_address": 34829624,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateNodeInfoPanel",
+      "module": "ov003",
+      "site": 34853452,
+      "word": "0xebffd943",
+      "kind": "arm_call",
+      "target": "WorldMap_DestroyNodeLabel",
+      "target_module": "ov003",
+      "target_address": 34813792,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateNodeInfoPanel",
+      "module": "ov003",
+      "site": 34853504,
+      "word": "0xebffd92e",
+      "kind": "arm_call",
+      "target": "WorldMap_SetNodeInfoPanelVisible",
+      "target_module": "ov003",
+      "target_address": 34813760,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateNodeInfoPanel",
+      "module": "ov003",
+      "site": 34853536,
+      "word": "0x213f0a0",
+      "kind": "load",
+      "target": "gWorldMap",
+      "target_module": "ov003",
+      "target_address": 34861216,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateAuctionState",
+      "module": "ov003",
+      "site": 34846100,
+      "word": "0xebfeb501",
+      "kind": "arm_call",
+      "target": "func_020e89a0",
+      "target_module": "main",
+      "target_address": 34507168,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateAuctionState",
+      "module": "ov003",
+      "site": 34846112,
+      "word": "0xebfe55aa",
+      "kind": "arm_call",
+      "target": "SaveData_GetByteVariable",
+      "target_module": "main",
+      "target_address": 34409552,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateAuctionState",
+      "module": "ov003",
+      "site": 34846144,
+      "word": "0xebfe55a2",
+      "kind": "arm_call",
+      "target": "SaveData_GetByteVariable",
+      "target_module": "main",
+      "target_address": 34409552,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateAuctionState",
+      "module": "ov003",
+      "site": 34846152,
+      "word": "0xebfecfa0",
+      "kind": "arm_call",
+      "target": "func_020ef450",
+      "target_module": "main",
+      "target_address": 34534480,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateAuctionState",
+      "module": "ov003",
+      "site": 34846168,
+      "word": "0xebffde78",
+      "kind": "arm_call",
+      "target": "WorldMap_PlaySound",
+      "target_module": "ov003",
+      "target_address": 34811840,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateAuctionState",
+      "module": "ov003",
+      "site": 34846192,
+      "word": "0xebffe00e",
+      "kind": "arm_call",
+      "target": "WorldMap_SetMenuButtonVisible",
+      "target_module": "ov003",
+      "target_address": 34813488,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateAuctionState",
+      "module": "ov003",
+      "site": 34846200,
+      "word": "0xebffe058",
+      "kind": "arm_call",
+      "target": "WorldMap_DestroyNodeLabel",
+      "target_module": "ov003",
+      "target_address": 34813792,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateAuctionState",
+      "module": "ov003",
+      "site": 34846232,
+      "word": "0xebffe013",
+      "kind": "arm_call",
+      "target": "WorldMap_SetAreaInfoPanelVisible",
+      "target_module": "ov003",
+      "target_address": 34813548,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateAuctionState",
+      "module": "ov003",
+      "site": 34846272,
+      "word": "0xebffe03e",
+      "kind": "arm_call",
+      "target": "WorldMap_SetNodeInfoPanelVisible",
+      "target_module": "ov003",
+      "target_address": 34813760,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateAuctionState",
+      "module": "ov003",
+      "site": 34846276,
+      "word": "0xebffe05a",
+      "kind": "arm_call",
+      "target": "WorldMap_DestroyAreaLabel",
+      "target_module": "ov003",
+      "target_address": 34813876,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateAuctionState",
+      "module": "ov003",
+      "site": 34846280,
+      "word": "0xebfffded",
+      "kind": "arm_call",
+      "target": "WorldMap_ResetAuctionPhaseFlags",
+      "target_module": "ov003",
+      "target_address": 34844164,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateAuctionState",
+      "module": "ov003",
+      "site": 34846284,
+      "word": "0xebffe21e",
+      "kind": "arm_call",
+      "target": "WorldMap_ResetAuctions",
+      "target_module": "ov003",
+      "target_address": 34815692,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateAuctionState",
+      "module": "ov003",
+      "site": 34846328,
+      "word": "0xebffe34f",
+      "kind": "arm_call",
+      "target": "WorldMap_ShowMessageWaitInput",
+      "target_module": "ov003",
+      "target_address": 34816956,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateAuctionState",
+      "module": "ov003",
+      "site": 34846332,
+      "word": "0xebfd588c",
+      "kind": "arm_call",
+      "target": "func_020918b4",
+      "target_module": "main",
+      "target_address": 34150580,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateAuctionState",
+      "module": "ov003",
+      "site": 34846348,
+      "word": "0xebffdfe7",
+      "kind": "arm_call",
+      "target": "WorldMap_SetMenuButtonVisible",
+      "target_module": "ov003",
+      "target_address": 34813488,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateAuctionState",
+      "module": "ov003",
+      "site": 34846396,
+      "word": "0xebfff398",
+      "kind": "arm_call",
+      "target": "WorldMap_CreateCursorAreaLabel",
+      "target_module": "ov003",
+      "target_address": 34833700,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateAuctionState",
+      "module": "ov003",
+      "site": 34846404,
+      "word": "0xebffdfe8",
+      "kind": "arm_call",
+      "target": "WorldMap_SetAreaInfoPanelVisible",
+      "target_module": "ov003",
+      "target_address": 34813548,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateAuctionState",
+      "module": "ov003",
+      "site": 34846436,
+      "word": "0xebffe015",
+      "kind": "arm_call",
+      "target": "WorldMap_SetNodeInfoPanelVisible",
+      "target_module": "ov003",
+      "target_address": 34813760,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateAuctionState",
+      "module": "ov003",
+      "site": 34846464,
+      "word": "0xebfe5552",
+      "kind": "arm_call",
+      "target": "SaveData_GetByteVariable",
+      "target_module": "main",
+      "target_address": 34409552,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateAuctionState",
+      "module": "ov003",
+      "site": 34846472,
+      "word": "0xebfecf50",
+      "kind": "arm_call",
+      "target": "func_020ef450",
+      "target_module": "main",
+      "target_address": 34534480,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateAuctionState",
+      "module": "ov003",
+      "site": 34846488,
+      "word": "0xebffde28",
+      "kind": "arm_call",
+      "target": "WorldMap_PlaySound",
+      "target_module": "ov003",
+      "target_address": 34811840,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateAuctionState",
+      "module": "ov003",
+      "site": 34846512,
+      "word": "0xebffdfbe",
+      "kind": "arm_call",
+      "target": "WorldMap_SetMenuButtonVisible",
+      "target_module": "ov003",
+      "target_address": 34813488,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateAuctionState",
+      "module": "ov003",
+      "site": 34846520,
+      "word": "0xebffe008",
+      "kind": "arm_call",
+      "target": "WorldMap_DestroyNodeLabel",
+      "target_module": "ov003",
+      "target_address": 34813792,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateAuctionState",
+      "module": "ov003",
+      "site": 34846552,
+      "word": "0xebffdfc3",
+      "kind": "arm_call",
+      "target": "WorldMap_SetAreaInfoPanelVisible",
+      "target_module": "ov003",
+      "target_address": 34813548,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateAuctionState",
+      "module": "ov003",
+      "site": 34846592,
+      "word": "0xebffdfee",
+      "kind": "arm_call",
+      "target": "WorldMap_SetNodeInfoPanelVisible",
+      "target_module": "ov003",
+      "target_address": 34813760,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateAuctionState",
+      "module": "ov003",
+      "site": 34846596,
+      "word": "0xebffe00a",
+      "kind": "arm_call",
+      "target": "WorldMap_DestroyAreaLabel",
+      "target_module": "ov003",
+      "target_address": 34813876,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateAuctionState",
+      "module": "ov003",
+      "site": 34846632,
+      "word": "0xebfe5532",
+      "kind": "arm_call",
+      "target": "SaveData_SetByteVariable",
+      "target_module": "main",
+      "target_address": 34409592,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateAuctionState",
+      "module": "ov003",
+      "site": 34846636,
+      "word": "0xebfffe28",
+      "kind": "arm_call",
+      "target": "WorldMap_AssignAuctionBidders",
+      "target_module": "ov003",
+      "target_address": 34844756,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateAuctionState",
+      "module": "ov003",
+      "site": 34846652,
+      "word": "0xebffe2fe",
+      "kind": "arm_call",
+      "target": "WorldMap_ShowMessageWaitInput",
+      "target_module": "ov003",
+      "target_address": 34816956,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateAuctionState",
+      "module": "ov003",
+      "site": 34846656,
+      "word": "0xebfd583b",
+      "kind": "arm_call",
+      "target": "func_020918b4",
+      "target_module": "main",
+      "target_address": 34150580,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateAuctionState",
+      "module": "ov003",
+      "site": 34846688,
+      "word": "0xebffdf92",
+      "kind": "arm_call",
+      "target": "WorldMap_SetMenuButtonVisible",
+      "target_module": "ov003",
+      "target_address": 34813488,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateAuctionState",
+      "module": "ov003",
+      "site": 34846716,
+      "word": "0xebfff348",
+      "kind": "arm_call",
+      "target": "WorldMap_CreateCursorAreaLabel",
+      "target_module": "ov003",
+      "target_address": 34833700,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateAuctionState",
+      "module": "ov003",
+      "site": 34846724,
+      "word": "0xebffdf98",
+      "kind": "arm_call",
+      "target": "WorldMap_SetAreaInfoPanelVisible",
+      "target_module": "ov003",
+      "target_address": 34813548,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateAuctionState",
+      "module": "ov003",
+      "site": 34846756,
+      "word": "0xebffdfc5",
+      "kind": "arm_call",
+      "target": "WorldMap_SetNodeInfoPanelVisible",
+      "target_module": "ov003",
+      "target_address": 34813760,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateAuctionState",
+      "module": "ov003",
+      "site": 34846780,
+      "word": "0xebfee6c6",
+      "kind": "arm_call",
+      "target": "func_020f535c",
+      "target_module": "main",
+      "target_address": 34558812,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateAuctionState",
+      "module": "ov003",
+      "site": 34846792,
+      "word": "0x213f0a0",
+      "kind": "load",
+      "target": "gWorldMap",
+      "target_module": "ov003",
+      "target_address": 34861216,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_TryAddBidder",
+      "module": "ov003",
+      "site": 34842720,
+      "word": "0xebfe4397",
+      "kind": "arm_call",
+      "target": "func_020cb6c4",
+      "target_module": "main",
+      "target_address": 34387652,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_TryAddBidder",
+      "module": "ov003",
+      "site": 34842736,
+      "word": "0xebfe58e0",
+      "kind": "arm_call",
+      "target": "SaveData_GetFlag",
+      "target_module": "main",
+      "target_address": 34409464,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_TryAddBidder",
+      "module": "ov003",
+      "site": 34842776,
+      "word": "0xebfeb8b3",
+      "kind": "arm_call",
+      "target": "func_020e8b6c",
+      "target_module": "main",
+      "target_address": 34507628,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_TryAddBidder",
+      "module": "ov003",
+      "site": 34842788,
+      "word": "0xebfeb8b0",
+      "kind": "arm_call",
+      "target": "func_020e8b6c",
+      "target_module": "main",
+      "target_address": 34507628,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_TryAddBidder",
+      "module": "ov003",
+      "site": 34842852,
+      "word": "0x21318e4",
+      "kind": "load",
+      "target": "data_021318e4",
+      "target_module": "main",
+      "target_address": 34805988,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_TryAddBidder",
+      "module": "ov003",
+      "site": 34842856,
+      "word": "0x213f0a0",
+      "kind": "load",
+      "target": "gWorldMap",
+      "target_module": "ov003",
+      "target_address": 34861216,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_TryAddBidder",
+      "module": "ov003",
+      "site": 34842860,
+      "word": "0x21318a8",
+      "kind": "load",
+      "target": "data_021318a8",
+      "target_module": "main",
+      "target_address": 34805928,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateNodeStateEffect",
+      "module": "ov003",
+      "site": 34834856,
+      "word": "0xebfe60a8",
+      "kind": "arm_call",
+      "target": "SaveData_GetByteVariable",
+      "target_module": "main",
+      "target_address": 34409552,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateNodeStateEffect",
+      "module": "ov003",
+      "site": 34834936,
+      "word": "0xebfe607e",
+      "kind": "arm_call",
+      "target": "SaveData_GetFlag",
+      "target_module": "main",
+      "target_address": 34409464,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateNodeStateEffect",
+      "module": "ov003",
+      "site": 34835048,
+      "word": "0xebfe6127",
+      "kind": "arm_call",
+      "target": "func_020d0f0c",
+      "target_module": "main",
+      "target_address": 34410252,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateNodeStateEffect",
+      "module": "ov003",
+      "site": 34835084,
+      "word": "0xebffe94b",
+      "kind": "arm_call",
+      "target": "WorldMap_PlaySound",
+      "target_module": "ov003",
+      "target_address": 34811840,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateNodeStateEffect",
+      "module": "ov003",
+      "site": 34835100,
+      "word": "0xebfbbce8",
+      "kind": "arm_call",
+      "target": "Efx_RequestHandleRelease",
+      "target_module": "main",
+      "target_address": 33717828,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateNodeStateEffect",
+      "module": "ov003",
+      "site": 34835124,
+      "word": "0xebfe6111",
+      "kind": "arm_call",
+      "target": "func_020d0f00",
+      "target_module": "main",
+      "target_address": 34410240,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateNodeStateEffect",
+      "module": "ov003",
+      "site": 34835140,
+      "word": "0xebfe6110",
+      "kind": "arm_call",
+      "target": "func_020d0f0c",
+      "target_module": "main",
+      "target_address": 34410252,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateNodeStateEffect",
+      "module": "ov003",
+      "site": 34835176,
+      "word": "0xebffe934",
+      "kind": "arm_call",
+      "target": "WorldMap_PlaySound",
+      "target_module": "ov003",
+      "target_address": 34811840,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateNodeStateEffect",
+      "module": "ov003",
+      "site": 34835212,
+      "word": "0xebfe6043",
+      "kind": "arm_call",
+      "target": "SaveData_SetFlag",
+      "target_module": "main",
+      "target_address": 34409504,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateNodeStateEffect",
+      "module": "ov003",
+      "site": 34835240,
+      "word": "0xebfe6052",
+      "kind": "arm_call",
+      "target": "SaveData_SetByteVariable",
+      "target_module": "main",
+      "target_address": 34409592,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateNodeStateEffect",
+      "module": "ov003",
+      "site": 34835292,
+      "word": "0xebfe602f",
+      "kind": "arm_call",
+      "target": "SaveData_SetFlag",
+      "target_module": "main",
+      "target_address": 34409504,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateNodeStateEffect",
+      "module": "ov003",
+      "site": 34835388,
+      "word": "0xebfe60d2",
+      "kind": "arm_call",
+      "target": "func_020d0f0c",
+      "target_module": "main",
+      "target_address": 34410252,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateNodeStateEffect",
+      "module": "ov003",
+      "site": 34835408,
+      "word": "0xebffe8fa",
+      "kind": "arm_call",
+      "target": "WorldMap_PlaySound",
+      "target_module": "ov003",
+      "target_address": 34811840,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateNodeStateEffect",
+      "module": "ov003",
+      "site": 34835472,
+      "word": "0xebffff13",
+      "kind": "arm_call",
+      "target": "WorldMap_ReleaseNodeStateEffect",
+      "target_module": "ov003",
+      "target_address": 34834532,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateNodeStateEffect",
+      "module": "ov003",
+      "site": 34835492,
+      "word": "0xebffff0e",
+      "kind": "arm_call",
+      "target": "WorldMap_ReleaseNodeStateEffect",
+      "target_module": "ov003",
+      "target_address": 34834532,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateNodeStateEffect",
+      "module": "ov003",
+      "site": 34835496,
+      "word": "0xebfff94a",
+      "kind": "arm_call",
+      "target": "WorldMap_AllocateEffectSlot",
+      "target_module": "ov003",
+      "target_address": 34828632,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateNodeStateEffect",
+      "module": "ov003",
+      "site": 34835660,
+      "word": "0xebfe608b",
+      "kind": "arm_call",
+      "target": "func_020d0f00",
+      "target_module": "main",
+      "target_address": 34410240,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateNodeStateEffect",
+      "module": "ov003",
+      "site": 34835684,
+      "word": "0xebfe5fc3",
+      "kind": "arm_call",
+      "target": "SaveData_GetFlag",
+      "target_module": "main",
+      "target_address": 34409464,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateNodeStateEffect",
+      "module": "ov003",
+      "site": 34835708,
+      "word": "0xebfe6082",
+      "kind": "arm_call",
+      "target": "func_020d0f0c",
+      "target_module": "main",
+      "target_address": 34410252,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateNodeStateEffect",
+      "module": "ov003",
+      "site": 34835776,
+      "word": "0xebfe5fac",
+      "kind": "arm_call",
+      "target": "SaveData_GetFlag",
+      "target_module": "main",
+      "target_address": 34409464,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateNodeStateEffect",
+      "module": "ov003",
+      "site": 34835884,
+      "word": "0xebfe6056",
+      "kind": "arm_call",
+      "target": "func_020d0f0c",
+      "target_module": "main",
+      "target_address": 34410252,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateNodeStateEffect",
+      "module": "ov003",
+      "site": 34835920,
+      "word": "0xebffe87a",
+      "kind": "arm_call",
+      "target": "WorldMap_PlaySound",
+      "target_module": "ov003",
+      "target_address": 34811840,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateNodeStateEffect",
+      "module": "ov003",
+      "site": 34835956,
+      "word": "0xebfe5f89",
+      "kind": "arm_call",
+      "target": "SaveData_SetFlag",
+      "target_module": "main",
+      "target_address": 34409504,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "WorldMap_UpdateNodeStateEffect",
+      "module": "ov003",
+      "site": 34835972,
+      "word": "0x213f0a0",
+      "kind": "load",
+      "target": "gWorldMap",
+      "target_module": "ov003",
+      "target_address": 34861216,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_020e8a70",
+      "module": "main",
+      "site": 34507384,
+      "word": "0xebffffc8",
+      "kind": "arm_call",
+      "target": "func_020e89a0",
+      "target_module": "main",
+      "target_address": 34507168,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_020e89b4",
+      "module": "main",
+      "site": 34507208,
+      "word": "0xebff8b76",
+      "kind": "arm_call",
+      "target": "func_020cb7a8",
+      "target_module": "main",
+      "target_address": 34387880,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_02100d28",
+      "module": "main",
+      "site": 34606384,
+      "word": "0xebffffc7",
+      "kind": "arm_call",
+      "target": "func_02100c54",
+      "target_module": "main",
+      "target_address": 34606164,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_02100d28",
+      "module": "main",
+      "site": 34606412,
+      "word": "0xebfec3ea",
+      "kind": "arm_call",
+      "target": "UiObj_Create",
+      "target_module": "main",
+      "target_address": 34282748,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_02100d28",
+      "module": "main",
+      "site": 34606452,
+      "word": "0xebffd4e9",
+      "kind": "arm_call",
+      "target": "func_020f6120",
+      "target_module": "main",
+      "target_address": 34562336,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_02100d28",
+      "module": "main",
+      "site": 34606456,
+      "word": "0xebffd4cc",
+      "kind": "arm_call",
+      "target": "func_020f60b0",
+      "target_module": "main",
+      "target_address": 34562224,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_02100d28",
+      "module": "main",
+      "site": 34606460,
+      "word": "0xebffd1d3",
+      "kind": "arm_call",
+      "target": "func_020f54d0",
+      "target_module": "main",
+      "target_address": 34559184,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_02100d28",
+      "module": "main",
+      "site": 34606472,
+      "word": "0x2100734",
+      "kind": "load",
+      "target": "func_02100734",
+      "target_module": "main",
+      "target_address": 34604852,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_02100d28",
+      "module": "main",
+      "site": 34606476,
+      "word": "0x2131ce0",
+      "kind": "load",
+      "target": "data_02131ce0",
+      "target_module": "main",
+      "target_address": 34807008,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_020e88e8",
+      "module": "main",
+      "site": 34507004,
+      "word": "0x20d0c50",
+      "kind": "load",
+      "target": "SaveData_GetByteVariable",
+      "target_module": "main",
+      "target_address": 34409552,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_02091f4c",
+      "module": "main",
+      "site": 34152288,
+      "word": "0xebffff9f",
+      "kind": "arm_call",
+      "target": "func_02091de4",
+      "target_module": "main",
+      "target_address": 34151908,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_02091f4c",
+      "module": "main",
+      "site": 34152340,
+      "word": "0xebffff34",
+      "kind": "arm_call",
+      "target": "func_02091c6c",
+      "target_module": "main",
+      "target_address": 34151532,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_02091f4c",
+      "module": "main",
+      "site": 34152356,
+      "word": "0xeb00aaf7",
+      "kind": "arm_call",
+      "target": "func_020bcb88",
+      "target_module": "main",
+      "target_address": 34327432,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_02091f4c",
+      "module": "main",
+      "site": 34152364,
+      "word": "0xebfffdf2",
+      "kind": "arm_call",
+      "target": "func_0209177c",
+      "target_module": "main",
+      "target_address": 34150268,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_02091f4c",
+      "module": "main",
+      "site": 34152388,
+      "word": "0xebffffd9",
+      "kind": "arm_call",
+      "target": "func_02091f30",
+      "target_module": "main",
+      "target_address": 34152240,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_02091f4c",
+      "module": "main",
+      "site": 34152404,
+      "word": "0xebffff82",
+      "kind": "arm_call",
+      "target": "func_02091de4",
+      "target_module": "main",
+      "target_address": 34151908,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_020e8948",
+      "module": "main",
+      "site": 34507104,
+      "word": "0x20d0c78",
+      "kind": "load",
+      "target": "SaveData_SetByteVariable",
+      "target_module": "main",
+      "target_address": 34409592,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_020cb7a8",
+      "module": "main",
+      "site": 34387892,
+      "word": "0xebfffdc5",
+      "kind": "arm_call",
+      "target": "SystemData_GetTable",
+      "target_module": "main",
+      "target_address": 34385616,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_02100c70",
+      "module": "main",
+      "site": 34606204,
+      "word": "0xebffd512",
+      "kind": "arm_call",
+      "target": "func_020f60cc",
+      "target_module": "main",
+      "target_address": 34562252,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_02100c70",
+      "module": "main",
+      "site": 34606240,
+      "word": "0xebffd18d",
+      "kind": "arm_call",
+      "target": "func_020f52dc",
+      "target_module": "main",
+      "target_address": 34558684,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_02100c70",
+      "module": "main",
+      "site": 34606268,
+      "word": "0xebffecaf",
+      "kind": "arm_call",
+      "target": "func_020fbf80",
+      "target_module": "main",
+      "target_address": 34586496,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_02100c70",
+      "module": "main",
+      "site": 34606280,
+      "word": "0xebffd328",
+      "kind": "arm_call",
+      "target": "func_020f5970",
+      "target_module": "main",
+      "target_address": 34560368,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_02100c70",
+      "module": "main",
+      "site": 34606300,
+      "word": "0xebffd516",
+      "kind": "arm_call",
+      "target": "func_020f613c",
+      "target_module": "main",
+      "target_address": 34562364,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_02100c70",
+      "module": "main",
+      "site": 34606304,
+      "word": "0xebffd500",
+      "kind": "arm_call",
+      "target": "func_020f60e8",
+      "target_module": "main",
+      "target_address": 34562280,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_02100c70",
+      "module": "main",
+      "site": 34606316,
+      "word": "0xebffd4e8",
+      "kind": "arm_call",
+      "target": "func_020f6094",
+      "target_module": "main",
+      "target_address": 34562196,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_02100c70",
+      "module": "main",
+      "site": 34606328,
+      "word": "0xebffd501",
+      "kind": "arm_call",
+      "target": "func_020f6104",
+      "target_module": "main",
+      "target_address": 34562308,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_02100c70",
+      "module": "main",
+      "site": 34606356,
+      "word": "0xebffd1ed",
+      "kind": "arm_call",
+      "target": "func_020f54d0",
+      "target_module": "main",
+      "target_address": 34559184,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_020d3b40",
+      "module": "main",
+      "site": 34421572,
+      "word": "0xebffffbf",
+      "kind": "arm_call",
+      "target": "SaveData_GetEventState",
+      "target_module": "main",
+      "target_address": 34421320,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_020cb6c4",
+      "module": "main",
+      "site": 34387664,
+      "word": "0xebfffdfe",
+      "kind": "arm_call",
+      "target": "SystemData_GetTable",
+      "target_module": "main",
+      "target_address": 34385616,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_020ef450",
+      "module": "main",
+      "site": 34534484,
+      "word": "0xebfe4fbb",
+      "kind": "arm_call",
+      "target": "SaveData_GetMetadata",
+      "target_module": "main",
+      "target_address": 34091848,
+      "addend": 0,
+      "ambiguous": false
+    }
+  ],
+  "selected_incoming24": [
+    {
+      "owner": "WorldMap_AreNodeRemovalTransitionsIdle",
+      "source": "WorldMap_ProcessNodeEventActions",
+      "module": "ov003",
+      "site": 34841148,
+      "word": "0xebfff9b7",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false,
+      "proof_status": "recorded qualified edge; ambiguous edges do not supply unique call authority"
+    },
+    {
+      "owner": "WorldMap_AreNodeRemovalTransitionsIdle",
+      "source": "WorldMap_ProcessNodeEventActions",
+      "module": "ov003",
+      "site": 34841176,
+      "word": "0xebfff9b0",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false,
+      "proof_status": "recorded qualified edge; ambiguous edges do not supply unique call authority"
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "source": "WorldMap_RunNodeMenu",
+      "module": "ov003",
+      "site": 34818560,
+      "word": "0xeb00151c",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false,
+      "proof_status": "recorded qualified edge; ambiguous edges do not supply unique call authority"
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "source": "WorldMap_ProcessNodeEventActions",
+      "module": "ov003",
+      "site": 34841000,
+      "word": "0xebffff32",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false,
+      "proof_status": "recorded qualified edge; ambiguous edges do not supply unique call authority"
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "source": "WorldMap_TravelAreaRoute",
+      "module": "ov003",
+      "site": 34841416,
+      "word": "0xebfffeca",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false,
+      "proof_status": "recorded qualified edge; ambiguous edges do not supply unique call authority"
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "source": "WorldMap_TravelWorldRoute",
+      "module": "ov003",
+      "site": 34846904,
+      "word": "0xebfff96e",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false,
+      "proof_status": "recorded qualified edge; ambiguous edges do not supply unique call authority"
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "source": "WorldMap_TravelWorldRoute",
+      "module": "ov003",
+      "site": 34847936,
+      "word": "0xebfff86c",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false,
+      "proof_status": "recorded qualified edge; ambiguous edges do not supply unique call authority"
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "source": "WorldMap_RunAreaMap",
+      "module": "ov003",
+      "site": 34854780,
+      "word": "0xebfff1bd",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false,
+      "proof_status": "recorded qualified edge; ambiguous edges do not supply unique call authority"
+    },
+    {
+      "owner": "WorldMap_ProcessNodeEventActions",
+      "source": "WorldMap_TravelAreaRoute",
+      "module": "ov003",
+      "site": 34842548,
+      "word": "0xebfffe6d",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false,
+      "proof_status": "recorded qualified edge; ambiguous edges do not supply unique call authority"
+    },
+    {
+      "owner": "WorldMap_ProcessNodeEventActions",
+      "source": "WorldMap_RunAreaMap",
+      "module": "ov003",
+      "site": 34855292,
+      "word": "0xebfff1fb",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false,
+      "proof_status": "recorded qualified edge; ambiguous edges do not supply unique call authority"
+    },
+    {
+      "owner": "WorldMap_TryAddAssignedBidder",
+      "source": "WorldMap_SeedAuctionBidderList",
+      "module": "ov003",
+      "site": 34842964,
+      "word": "0xebffffe5",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false,
+      "proof_status": "recorded qualified edge; ambiguous edges do not supply unique call authority"
+    },
+    {
+      "owner": "WorldMap_TryAddAssignedBidder",
+      "source": "WorldMap_SeedAuctionBidderList",
+      "module": "ov003",
+      "site": 34842972,
+      "word": "0xebffffe3",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false,
+      "proof_status": "recorded qualified edge; ambiguous edges do not supply unique call authority"
+    },
+    {
+      "owner": "WorldMap_TryAddAssignedBidder",
+      "source": "WorldMap_SeedAuctionBidderList",
+      "module": "ov003",
+      "site": 34842980,
+      "word": "0xebffffe1",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false,
+      "proof_status": "recorded qualified edge; ambiguous edges do not supply unique call authority"
+    },
+    {
+      "owner": "WorldMap_TryAddAssignedBidder",
+      "source": "WorldMap_SeedAuctionBidderList",
+      "module": "ov003",
+      "site": 34842988,
+      "word": "0xebffffdf",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false,
+      "proof_status": "recorded qualified edge; ambiguous edges do not supply unique call authority"
+    },
+    {
+      "owner": "WorldMap_SeedAuctionBidderList",
+      "source": "WorldMap_BuildAuctionBidderList",
+      "module": "ov003",
+      "site": 34844144,
+      "word": "0xebfffeca",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false,
+      "proof_status": "recorded qualified edge; ambiguous edges do not supply unique call authority"
+    },
+    {
+      "owner": "WorldMap_CountAssignmentsByBidder",
+      "source": "WorldMap_BuildAuctionBidderList",
+      "module": "ov003",
+      "site": 34844124,
+      "word": "0xebfffee5",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false,
+      "proof_status": "recorded qualified edge; ambiguous edges do not supply unique call authority"
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "source": "WorldMap_BuildAuctionBidderList",
+      "module": "ov003",
+      "site": 34844152,
+      "word": "0xebffff03",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false,
+      "proof_status": "recorded qualified edge; ambiguous edges do not supply unique call authority"
+    },
+    {
+      "owner": "WorldMap_BuildAuctionBidderList",
+      "source": "WorldMap_AssignAuctionBidders",
+      "module": "ov003",
+      "site": 34845092,
+      "word": "0xebffff09",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false,
+      "proof_status": "recorded qualified edge; ambiguous edges do not supply unique call authority"
+    },
+    {
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "source": "WorldMap_UpdateAuctionState",
+      "module": "ov003",
+      "site": 34846280,
+      "word": "0xebfffded",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false,
+      "proof_status": "recorded qualified edge; ambiguous edges do not supply unique call authority"
+    },
+    {
+      "owner": "WorldMap_AssignAuctionBidders",
+      "source": "WorldMap_UpdateAuctionState",
+      "module": "ov003",
+      "site": 34846636,
+      "word": "0xebfffe28",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false,
+      "proof_status": "recorded qualified edge; ambiguous edges do not supply unique call authority"
+    },
+    {
+      "owner": "WorldMap_HideMenuButtonOnAuctionPhaseMismatch",
+      "source": "WorldMap_TravelAreaRoute",
+      "module": "ov003",
+      "site": 34842560,
+      "word": "0xeb000ac5",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false,
+      "proof_status": "recorded qualified edge; ambiguous edges do not supply unique call authority"
+    },
+    {
+      "owner": "WorldMap_HideMenuButtonOnAuctionPhaseMismatch",
+      "source": "WorldMap_RunAreaMap",
+      "module": "ov003",
+      "site": 34854644,
+      "word": "0xebfffef8",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false,
+      "proof_status": "recorded qualified edge; ambiguous edges do not supply unique call authority"
+    },
+    {
+      "owner": "WorldMap_HideMenuButtonOnAuctionPhaseMismatch",
+      "source": "WorldMap_RunAreaMap",
+      "module": "ov003",
+      "site": 34854784,
+      "word": "0xebfffed5",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false,
+      "proof_status": "recorded qualified edge; ambiguous edges do not supply unique call authority"
+    },
+    {
+      "owner": "WorldMap_HideMenuButtonOnAuctionPhaseMismatch",
+      "source": "WorldMap_RunAreaMap",
+      "module": "ov003",
+      "site": 34855304,
+      "word": "0xebfffe53",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false,
+      "proof_status": "recorded qualified edge; ambiguous edges do not supply unique call authority"
+    }
+  ],
+  "ambiguous_outgoing": 0,
+  "ambiguous_incoming": 0,
+  "original_ABI_critical_envelopes": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/ABI_and_role_limits.json",
+    "sha256": "bc35f31406cbf8810fd945b3d15b7a4c83cf476b1a2690e8bf264a0f66dbf3e1",
+    "bytes": 10930
+  },
+  "root_scratch": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/root_check/receipt.json",
+    "sha256": "0770ba3f44cad87829a92d72a5d2e407ee6b44aa74340925d61b05e86a192983",
+    "bytes": 4537
+  },
+  "root_actual_log": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/root_check/rebind.log",
+    "sha256": "8470c56c5fa0e5513deb6816d67f82c1df137920942efaa0000bd2d7a9ac9eb9",
+    "bytes": 78
+  },
+  "all11_token_AST_native_pass": true,
+  "all11_scratch_and26_bases_remain_exact": true,
+  "disjoint_Auction13_apply": {
+    "path": "build/research/names/naming-pass1/ov004_auction_helpers_08/root_apply/receipt.json",
+    "sha256": "4ff752a1ace192ae197b37e5025be56f50aa1a9a788325d3e7b0487c77c27ff4",
+    "bytes": 15348
+  },
+  "disjoint_config_identifier_changes2": [
+    {
+      "path": "config/usa/arm9/overlays/ov004/symbols.txt",
+      "before": "f4a03c75025dc0c0feddbc3e369164a74df3d797c5f52061047adae1837c4770",
+      "after": "388549ff9764984f808654b0da156e2abff18c81b05360680bef10ace14cfbeb",
+      "identifier_edits": 13
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov004/delinks.txt",
+      "before": "b28abecee8155ada04a06c4a976390fe8346f520a0bb2ab842edcfac366a399b",
+      "after": "c60fd6b4a3e4233c86f09d2bb5f1d37a49b9c72230c7cc0604db174433b04a2a",
+      "identifier_edits": 13
+    }
+  ],
+  "current_namespace": [
+    {
+      "kind": "global_registry",
+      "author_copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/enclosure_inputs/tools/renames.txt",
+        "sha256": "6678bb179784d2494a23635e0df158693a03f443da124be4bebaf7b4a76f6011",
+        "bytes": 150348
+      },
+      "current": {
+        "path": "tools/renames.txt",
+        "sha256": "d9044b1e6f72cb01305690ab401f4a76edd5bcc1671f53d71fed0075901c635f",
+        "bytes": 151041
+      },
+      "appended13": true
+    },
+    {
+      "kind": "canonical",
+      "author_copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/enclosure_inputs/docs/research/names/verified-2026-11-23.tsv",
+        "sha256": "e4eaa7c798e7f046beb0f6b6636623c4c5cda33a871954311f53b8d95577f6b5",
+        "bytes": 690902
+      },
+      "current": {
+        "path": "docs/research/names/verified-2026-11-23.tsv",
+        "sha256": "c85ed2c4a0f504c50b487ac0e4ac5216d9b00af43bfb4980fe62dde2106d17a4",
+        "bytes": 697301
+      },
+      "appended13": true
+    }
+  ],
+  "external_sidecar": {
+    "actual_gate": {
+      "path": "build/research/names/naming-pass1/ov003_frontier04_ov004_auction07_root_apply/sidecar_gate.json",
+      "sha256": "a91e354bc37194aec41d264ce585944cb743cefb301ae7c5ce6c46f7f2ecfbe2",
+      "bytes": 461
+    },
+    "current_backup": {
+      "path": "src/ov003/WorldMap_BuildRouteTree.c.b",
+      "sha256": "e0dba6a5eaeb616b0907f31c0c4936193b0e25828bb734b4c58291d8ce2fd181",
+      "bytes": 2437
+    },
+    "role": "Exact prior Frontier6token integration-only rewrite, outside all26models and Scope76edit set. Author preimage remains immutable."
+  },
+  "no_compiler_native_Git_cache_production_actions": 0,
+  "python": {
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "resolved": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+  }
+}

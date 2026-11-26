@@ -1,0 +1,4739 @@
+{
+  "status": "PASS_INDEPENDENT_SCOPE76_SCRATCH_RECONSTRUCTION",
+  "map": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-naming/build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/map.tsv",
+    "sha256": "8e89b503d11b235e3d9e0361392100d83b5096be1629f51826f14b1209226ec1",
+    "bytes": 18101
+  },
+  "root_receipt": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-naming/build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/root_check/receipt.json",
+    "sha256": "0770ba3f44cad87829a92d72a5d2e407ee6b44aa74340925d61b05e86a192983",
+    "bytes": 4537
+  },
+  "early_proofs": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-naming/build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/independent_sdk/early_proofs.json",
+    "sha256": "fab79b8bc888f5370912318c03a9f8089d50ceb6b29241f26f04ebc830db1548",
+    "bytes": 146388
+  },
+  "primary": 76,
+  "categories": {
+    "type": 14,
+    "field": 23,
+    "local": 28,
+    "param": 11
+  },
+  "observations": 205,
+  "selected_observations": 87,
+  "retained": 118,
+  "associated_tags": [
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "old": "P",
+      "new": "WorldMapAuctionPhaseAccess",
+      "offset": 35,
+      "kind": "complete definition",
+      "connection": "Same source-context tagged definition and its own typedef; no broad same-spelling target mapping."
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "old": "G",
+      "new": "WorldMapPendingActionAccess",
+      "offset": 84,
+      "kind": "complete definition",
+      "connection": "Same source-context tagged definition and its own typedef; no broad same-spelling target mapping."
+    },
+    {
+      "owner": "WorldMap_ProcessNodeEventActions",
+      "old": "E",
+      "new": "WorldMapNodeActionAccess",
+      "offset": 35,
+      "kind": "complete definition",
+      "connection": "Same source-context tagged definition and its own typedef; no broad same-spelling target mapping."
+    },
+    {
+      "owner": "WorldMap_ProcessNodeEventActions",
+      "old": "G",
+      "new": "WorldMapNodeActionContextAccess",
+      "offset": 105,
+      "kind": "complete definition",
+      "connection": "Same source-context tagged definition and its own typedef; no broad same-spelling target mapping."
+    },
+    {
+      "owner": "WorldMap_SeedAuctionBidderList",
+      "old": "G",
+      "new": "WorldMapBidderListLimitsAccess",
+      "offset": 35,
+      "kind": "complete definition",
+      "connection": "Same source-context tagged definition and its own typedef; no broad same-spelling target mapping."
+    },
+    {
+      "owner": "WorldMap_SeedAuctionBidderList",
+      "old": "R",
+      "new": "WorldMapGroupSeedAccess",
+      "offset": 97,
+      "kind": "complete definition",
+      "connection": "Same source-context tagged definition and its own typedef; no broad same-spelling target mapping."
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "old": "G",
+      "new": "WorldMapBidderListLimitsAccess",
+      "offset": 61,
+      "kind": "complete definition",
+      "connection": "Same source-context tagged definition and its own typedef; no broad same-spelling target mapping."
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "old": "A",
+      "new": "WorldMapBidderCandidateMetadataAccess",
+      "offset": 123,
+      "kind": "complete definition",
+      "connection": "Same source-context tagged definition and its own typedef; no broad same-spelling target mapping."
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "old": "B",
+      "new": "WorldMapAuctionGroupMetadataAccess",
+      "offset": 193,
+      "kind": "complete definition",
+      "connection": "Same source-context tagged definition and its own typedef; no broad same-spelling target mapping."
+    },
+    {
+      "owner": "WorldMap_AssignAuctionBidders",
+      "old": "W",
+      "new": "WorldMapAuctionAssignmentSaveAccess",
+      "offset": 128,
+      "kind": "complete definition",
+      "connection": "Same source-context tagged definition and its own typedef; no broad same-spelling target mapping."
+    },
+    {
+      "owner": "WorldMap_AssignAuctionBidders",
+      "old": "P",
+      "new": "WorldMapBidderSlotWeightsAccess",
+      "offset": 232,
+      "kind": "complete definition",
+      "connection": "Same source-context tagged definition and its own typedef; no broad same-spelling target mapping."
+    }
+  ],
+  "fields23": [
+    {
+      "owner": "WorldMap_AreNodeRemovalTransitionsIdle",
+      "scope": "field:E.v",
+      "new": "removalState",
+      "derived": {
+        "name": "v",
+        "offset": 2,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 53,
+        "declared_type": "s16",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "E"
+      },
+      "parent_size": 48
+    },
+    {
+      "owner": "WorldMap_AreNodeRemovalTransitionsIdle",
+      "scope": "field:G.e",
+      "new": "nodeEntries",
+      "derived": {
+        "name": "e",
+        "offset": 33632,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 127,
+        "declared_type": "E*",
+        "array_count": null,
+        "signed": null,
+        "nested": null,
+        "actual_record": "G"
+      },
+      "parent_size": 33640
+    },
+    {
+      "owner": "WorldMap_AreNodeRemovalTransitionsIdle",
+      "scope": "field:G.n",
+      "new": "nodeCount",
+      "derived": {
+        "name": "n",
+        "offset": 33636,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 134,
+        "declared_type": "s32",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "G"
+      },
+      "parent_size": 33640
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "scope": "field:P.f0",
+      "new": "auctionPhaseBit",
+      "derived": {
+        "name": "f0",
+        "offset": 156,
+        "bit_offset": 0,
+        "width_bits": 1,
+        "declaration_offset": 56,
+        "declared_type": "u8",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "P"
+      },
+      "parent_size": 157
+    },
+    {
+      "owner": "WorldMap_ProcessNodeEventActions",
+      "scope": "field:G.p8360",
+      "new": "nodeEntries",
+      "derived": {
+        "name": "p8360",
+        "offset": 33632,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 129,
+        "declared_type": "E*",
+        "array_count": null,
+        "signed": null,
+        "nested": null,
+        "actual_record": "G"
+      },
+      "parent_size": 33636
+    },
+    {
+      "owner": "WorldMap_SeedAuctionBidderList",
+      "scope": "field:G.w88ac",
+      "new": "bidderCountTarget",
+      "derived": {
+        "name": "w88ac",
+        "offset": 34988,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 59,
+        "declared_type": "s32",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "G"
+      },
+      "parent_size": 34996
+    },
+    {
+      "owner": "WorldMap_SeedAuctionBidderList",
+      "scope": "field:G.w88b0",
+      "new": "bidderCountLimit",
+      "derived": {
+        "name": "w88b0",
+        "offset": 34992,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 70,
+        "declared_type": "s32",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "G"
+      },
+      "parent_size": 34996
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "scope": "field:G.w88ac",
+      "new": "bidderCountTarget",
+      "derived": {
+        "name": "w88ac",
+        "offset": 34988,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 85,
+        "declared_type": "s32",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "G"
+      },
+      "parent_size": 34996
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "scope": "field:G.w88b0",
+      "new": "bidderCountLimit",
+      "derived": {
+        "name": "w88b0",
+        "offset": 34992,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 96,
+        "declared_type": "s32",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "G"
+      },
+      "parent_size": 34996
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "scope": "field:A.h2",
+      "new": "prerequisiteFlagIndex",
+      "derived": {
+        "name": "h2",
+        "offset": 2,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 134,
+        "declared_type": "u16",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "A"
+      },
+      "parent_size": 48
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "scope": "field:A.b5",
+      "new": "group2Weight",
+      "derived": {
+        "name": "b5",
+        "offset": 5,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 144,
+        "declared_type": "u8",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "A"
+      },
+      "parent_size": 48
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "scope": "field:A.b6",
+      "new": "group5Weight",
+      "derived": {
+        "name": "b6",
+        "offset": 6,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 147,
+        "declared_type": "u8",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "A"
+      },
+      "parent_size": 48
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "scope": "field:A.b7",
+      "new": "group9Weight",
+      "derived": {
+        "name": "b7",
+        "offset": 7,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 150,
+        "declared_type": "u8",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "A"
+      },
+      "parent_size": 48
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "scope": "field:A.b8",
+      "new": "group10Weight",
+      "derived": {
+        "name": "b8",
+        "offset": 8,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 153,
+        "declared_type": "u8",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "A"
+      },
+      "parent_size": 48
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "scope": "field:A.b9",
+      "new": "group17Weight",
+      "derived": {
+        "name": "b9",
+        "offset": 9,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 156,
+        "declared_type": "u8",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "A"
+      },
+      "parent_size": 48
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "scope": "field:B.b0",
+      "new": "groupSelector",
+      "derived": {
+        "name": "b0",
+        "offset": 0,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 200,
+        "declared_type": "u8",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "B"
+      },
+      "parent_size": 16
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "scope": "field:B.b8",
+      "new": "assignmentSlot0",
+      "derived": {
+        "name": "b8",
+        "offset": 8,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 219,
+        "declared_type": "u8",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "B"
+      },
+      "parent_size": 16
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "scope": "field:B.b9",
+      "new": "assignmentSlot1",
+      "derived": {
+        "name": "b9",
+        "offset": 9,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 222,
+        "declared_type": "u8",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "B"
+      },
+      "parent_size": 16
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "scope": "field:B.ba",
+      "new": "assignmentSlot2",
+      "derived": {
+        "name": "ba",
+        "offset": 10,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 225,
+        "declared_type": "u8",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "B"
+      },
+      "parent_size": 16
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "scope": "field:B.bb",
+      "new": "assignmentSlot3",
+      "derived": {
+        "name": "bb",
+        "offset": 11,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 228,
+        "declared_type": "u8",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "B"
+      },
+      "parent_size": 16
+    },
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "scope": "field:B.bc",
+      "new": "assignmentSlot4",
+      "derived": {
+        "name": "bc",
+        "offset": 12,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 231,
+        "declared_type": "u8",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "B"
+      },
+      "parent_size": 16
+    },
+    {
+      "owner": "WorldMap_AssignAuctionBidders",
+      "scope": "field:P.b",
+      "new": "slotWeights",
+      "derived": {
+        "name": "b",
+        "offset": 13,
+        "bit_offset": 0,
+        "width_bits": 160,
+        "declaration_offset": 252,
+        "declared_type": "u8",
+        "array_count": 20,
+        "signed": false,
+        "nested": null,
+        "actual_record": "P"
+      },
+      "parent_size": 33
+    },
+    {
+      "owner": "WorldMap_HideMenuButtonOnAuctionPhaseMismatch",
+      "scope": "field:Q.f",
+      "new": "auctionPhaseBit",
+      "derived": {
+        "name": "f",
+        "offset": 156,
+        "bit_offset": 0,
+        "width_bits": 1,
+        "declaration_offset": 53,
+        "declared_type": "u8",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "Q"
+      },
+      "parent_size": 157
+    }
+  ],
+  "record_parents": 10,
+  "files": [
+    {
+      "owner": "WorldMap_AddAuctionBidderCandidates",
+      "original": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-naming/src/ov003/WorldMap_AddAuctionBidderCandidates.c",
+        "sha256": "c65b2b15d30c64c9634c780684323efac8b8b8466b987728dad724bd2f53aab6",
+        "bytes": 3760
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/root_check/scratch/ov003/WorldMap_AddAuctionBidderCandidates.c",
+        "sha256": "86f163a5b756241a9f9dabaa34d21a8ca63116c0d68cea6aafbdb8affb0b0084",
+        "bytes": 5950
+      },
+      "identifier_edits": 136,
+      "edits": [
+        {
+          "offset": 61,
+          "end": 62,
+          "old": "G",
+          "new": "WorldMapBidderListLimitsAccess"
+        },
+        {
+          "offset": 85,
+          "end": 90,
+          "old": "w88ac",
+          "new": "bidderCountTarget"
+        },
+        {
+          "offset": 96,
+          "end": 101,
+          "old": "w88b0",
+          "new": "bidderCountLimit"
+        },
+        {
+          "offset": 105,
+          "end": 106,
+          "old": "G",
+          "new": "WorldMapBidderListLimitsAccess"
+        },
+        {
+          "offset": 123,
+          "end": 124,
+          "old": "A",
+          "new": "WorldMapBidderCandidateMetadataAccess"
+        },
+        {
+          "offset": 134,
+          "end": 136,
+          "old": "h2",
+          "new": "prerequisiteFlagIndex"
+        },
+        {
+          "offset": 144,
+          "end": 146,
+          "old": "b5",
+          "new": "group2Weight"
+        },
+        {
+          "offset": 147,
+          "end": 149,
+          "old": "b6",
+          "new": "group5Weight"
+        },
+        {
+          "offset": 150,
+          "end": 152,
+          "old": "b7",
+          "new": "group9Weight"
+        },
+        {
+          "offset": 153,
+          "end": 155,
+          "old": "b8",
+          "new": "group10Weight"
+        },
+        {
+          "offset": 156,
+          "end": 158,
+          "old": "b9",
+          "new": "group17Weight"
+        },
+        {
+          "offset": 175,
+          "end": 176,
+          "old": "A",
+          "new": "WorldMapBidderCandidateMetadataAccess"
+        },
+        {
+          "offset": 193,
+          "end": 194,
+          "old": "B",
+          "new": "WorldMapAuctionGroupMetadataAccess"
+        },
+        {
+          "offset": 200,
+          "end": 202,
+          "old": "b0",
+          "new": "groupSelector"
+        },
+        {
+          "offset": 219,
+          "end": 221,
+          "old": "b8",
+          "new": "assignmentSlot0"
+        },
+        {
+          "offset": 222,
+          "end": 224,
+          "old": "b9",
+          "new": "assignmentSlot1"
+        },
+        {
+          "offset": 225,
+          "end": 227,
+          "old": "ba",
+          "new": "assignmentSlot2"
+        },
+        {
+          "offset": 228,
+          "end": 230,
+          "old": "bb",
+          "new": "assignmentSlot3"
+        },
+        {
+          "offset": 231,
+          "end": 233,
+          "old": "bc",
+          "new": "assignmentSlot4"
+        },
+        {
+          "offset": 248,
+          "end": 249,
+          "old": "B",
+          "new": "WorldMapAuctionGroupMetadataAccess"
+        },
+        {
+          "offset": 312,
+          "end": 313,
+          "old": "B",
+          "new": "WorldMapAuctionGroupMetadataAccess"
+        },
+        {
+          "offset": 409,
+          "end": 410,
+          "old": "A",
+          "new": "WorldMapBidderCandidateMetadataAccess"
+        },
+        {
+          "offset": 700,
+          "end": 701,
+          "old": "a",
+          "new": "groupSelector"
+        },
+        {
+          "offset": 724,
+          "end": 726,
+          "old": "sc",
+          "new": "candidateWeight"
+        },
+        {
+          "offset": 732,
+          "end": 733,
+          "old": "B",
+          "new": "WorldMapAuctionGroupMetadataAccess"
+        },
+        {
+          "offset": 735,
+          "end": 737,
+          "old": "r6",
+          "new": "currentGroup"
+        },
+        {
+          "offset": 743,
+          "end": 744,
+          "old": "B",
+          "new": "WorldMapAuctionGroupMetadataAccess"
+        },
+        {
+          "offset": 746,
+          "end": 747,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "offset": 859,
+          "end": 861,
+          "old": "r6",
+          "new": "currentGroup"
+        },
+        {
+          "offset": 892,
+          "end": 893,
+          "old": "a",
+          "new": "groupSelector"
+        },
+        {
+          "offset": 1050,
+          "end": 1051,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "offset": 1055,
+          "end": 1056,
+          "old": "B",
+          "new": "WorldMapAuctionGroupMetadataAccess"
+        },
+        {
+          "offset": 1116,
+          "end": 1117,
+          "old": "A",
+          "new": "WorldMapBidderCandidateMetadataAccess"
+        },
+        {
+          "offset": 1120,
+          "end": 1121,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "offset": 1137,
+          "end": 1138,
+          "old": "A",
+          "new": "WorldMapBidderCandidateMetadataAccess"
+        },
+        {
+          "offset": 1141,
+          "end": 1142,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "offset": 1180,
+          "end": 1181,
+          "old": "A",
+          "new": "WorldMapBidderCandidateMetadataAccess"
+        },
+        {
+          "offset": 1184,
+          "end": 1185,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "offset": 1188,
+          "end": 1190,
+          "old": "h2",
+          "new": "prerequisiteFlagIndex"
+        },
+        {
+          "offset": 1218,
+          "end": 1219,
+          "old": "A",
+          "new": "WorldMapBidderCandidateMetadataAccess"
+        },
+        {
+          "offset": 1222,
+          "end": 1223,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "offset": 1226,
+          "end": 1228,
+          "old": "h2",
+          "new": "prerequisiteFlagIndex"
+        },
+        {
+          "offset": 1269,
+          "end": 1270,
+          "old": "A",
+          "new": "WorldMapBidderCandidateMetadataAccess"
+        },
+        {
+          "offset": 1273,
+          "end": 1274,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "offset": 1304,
+          "end": 1305,
+          "old": "A",
+          "new": "WorldMapBidderCandidateMetadataAccess"
+        },
+        {
+          "offset": 1308,
+          "end": 1309,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "offset": 1347,
+          "end": 1348,
+          "old": "A",
+          "new": "WorldMapBidderCandidateMetadataAccess"
+        },
+        {
+          "offset": 1351,
+          "end": 1352,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "offset": 1368,
+          "end": 1369,
+          "old": "A",
+          "new": "WorldMapBidderCandidateMetadataAccess"
+        },
+        {
+          "offset": 1372,
+          "end": 1373,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "offset": 1376,
+          "end": 1378,
+          "old": "h2",
+          "new": "prerequisiteFlagIndex"
+        },
+        {
+          "offset": 1389,
+          "end": 1390,
+          "old": "A",
+          "new": "WorldMapBidderCandidateMetadataAccess"
+        },
+        {
+          "offset": 1393,
+          "end": 1394,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "offset": 1461,
+          "end": 1463,
+          "old": "sc",
+          "new": "candidateWeight"
+        },
+        {
+          "offset": 1485,
+          "end": 1486,
+          "old": "a",
+          "new": "groupSelector"
+        },
+        {
+          "offset": 1493,
+          "end": 1495,
+          "old": "sc",
+          "new": "candidateWeight"
+        },
+        {
+          "offset": 1500,
+          "end": 1501,
+          "old": "A",
+          "new": "WorldMapBidderCandidateMetadataAccess"
+        },
+        {
+          "offset": 1504,
+          "end": 1505,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "offset": 1508,
+          "end": 1510,
+          "old": "b5",
+          "new": "group2Weight"
+        },
+        {
+          "offset": 1528,
+          "end": 1529,
+          "old": "a",
+          "new": "groupSelector"
+        },
+        {
+          "offset": 1536,
+          "end": 1538,
+          "old": "sc",
+          "new": "candidateWeight"
+        },
+        {
+          "offset": 1543,
+          "end": 1544,
+          "old": "A",
+          "new": "WorldMapBidderCandidateMetadataAccess"
+        },
+        {
+          "offset": 1547,
+          "end": 1548,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "offset": 1551,
+          "end": 1553,
+          "old": "b6",
+          "new": "group5Weight"
+        },
+        {
+          "offset": 1571,
+          "end": 1572,
+          "old": "a",
+          "new": "groupSelector"
+        },
+        {
+          "offset": 1579,
+          "end": 1581,
+          "old": "sc",
+          "new": "candidateWeight"
+        },
+        {
+          "offset": 1586,
+          "end": 1587,
+          "old": "A",
+          "new": "WorldMapBidderCandidateMetadataAccess"
+        },
+        {
+          "offset": 1590,
+          "end": 1591,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "offset": 1594,
+          "end": 1596,
+          "old": "b7",
+          "new": "group9Weight"
+        },
+        {
+          "offset": 1614,
+          "end": 1615,
+          "old": "a",
+          "new": "groupSelector"
+        },
+        {
+          "offset": 1623,
+          "end": 1625,
+          "old": "sc",
+          "new": "candidateWeight"
+        },
+        {
+          "offset": 1630,
+          "end": 1631,
+          "old": "A",
+          "new": "WorldMapBidderCandidateMetadataAccess"
+        },
+        {
+          "offset": 1634,
+          "end": 1635,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "offset": 1638,
+          "end": 1640,
+          "old": "b8",
+          "new": "group10Weight"
+        },
+        {
+          "offset": 1658,
+          "end": 1659,
+          "old": "a",
+          "new": "groupSelector"
+        },
+        {
+          "offset": 1669,
+          "end": 1671,
+          "old": "sc",
+          "new": "candidateWeight"
+        },
+        {
+          "offset": 1676,
+          "end": 1677,
+          "old": "A",
+          "new": "WorldMapBidderCandidateMetadataAccess"
+        },
+        {
+          "offset": 1680,
+          "end": 1681,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "offset": 1684,
+          "end": 1686,
+          "old": "b9",
+          "new": "group17Weight"
+        },
+        {
+          "offset": 1782,
+          "end": 1783,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "offset": 1824,
+          "end": 1826,
+          "old": "r6",
+          "new": "currentGroup"
+        },
+        {
+          "offset": 1828,
+          "end": 1830,
+          "old": "b0",
+          "new": "groupSelector"
+        },
+        {
+          "offset": 1834,
+          "end": 1835,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "offset": 1867,
+          "end": 1868,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "offset": 1870,
+          "end": 1872,
+          "old": "b8",
+          "new": "assignmentSlot0"
+        },
+        {
+          "offset": 1913,
+          "end": 1914,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "offset": 1916,
+          "end": 1918,
+          "old": "b8",
+          "new": "assignmentSlot0"
+        },
+        {
+          "offset": 1965,
+          "end": 1966,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "offset": 1968,
+          "end": 1970,
+          "old": "b9",
+          "new": "assignmentSlot1"
+        },
+        {
+          "offset": 2011,
+          "end": 2012,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "offset": 2014,
+          "end": 2016,
+          "old": "b9",
+          "new": "assignmentSlot1"
+        },
+        {
+          "offset": 2061,
+          "end": 2062,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "offset": 2064,
+          "end": 2066,
+          "old": "ba",
+          "new": "assignmentSlot2"
+        },
+        {
+          "offset": 2107,
+          "end": 2108,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "offset": 2110,
+          "end": 2112,
+          "old": "ba",
+          "new": "assignmentSlot2"
+        },
+        {
+          "offset": 2157,
+          "end": 2158,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "offset": 2160,
+          "end": 2162,
+          "old": "bb",
+          "new": "assignmentSlot3"
+        },
+        {
+          "offset": 2203,
+          "end": 2204,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "offset": 2206,
+          "end": 2208,
+          "old": "bb",
+          "new": "assignmentSlot3"
+        },
+        {
+          "offset": 2253,
+          "end": 2254,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "offset": 2256,
+          "end": 2258,
+          "old": "bc",
+          "new": "assignmentSlot4"
+        },
+        {
+          "offset": 2299,
+          "end": 2300,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "offset": 2302,
+          "end": 2304,
+          "old": "bc",
+          "new": "assignmentSlot4"
+        },
+        {
+          "offset": 2508,
+          "end": 2509,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "offset": 2550,
+          "end": 2552,
+          "old": "r6",
+          "new": "currentGroup"
+        },
+        {
+          "offset": 2554,
+          "end": 2556,
+          "old": "b0",
+          "new": "groupSelector"
+        },
+        {
+          "offset": 2560,
+          "end": 2561,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "offset": 2593,
+          "end": 2594,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "offset": 2596,
+          "end": 2598,
+          "old": "b8",
+          "new": "assignmentSlot0"
+        },
+        {
+          "offset": 2639,
+          "end": 2640,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "offset": 2642,
+          "end": 2644,
+          "old": "b8",
+          "new": "assignmentSlot0"
+        },
+        {
+          "offset": 2689,
+          "end": 2690,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "offset": 2692,
+          "end": 2694,
+          "old": "b9",
+          "new": "assignmentSlot1"
+        },
+        {
+          "offset": 2735,
+          "end": 2736,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "offset": 2738,
+          "end": 2740,
+          "old": "b9",
+          "new": "assignmentSlot1"
+        },
+        {
+          "offset": 2785,
+          "end": 2786,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "offset": 2788,
+          "end": 2790,
+          "old": "ba",
+          "new": "assignmentSlot2"
+        },
+        {
+          "offset": 2831,
+          "end": 2832,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "offset": 2834,
+          "end": 2836,
+          "old": "ba",
+          "new": "assignmentSlot2"
+        },
+        {
+          "offset": 2881,
+          "end": 2882,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "offset": 2884,
+          "end": 2886,
+          "old": "bb",
+          "new": "assignmentSlot3"
+        },
+        {
+          "offset": 2927,
+          "end": 2928,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "offset": 2930,
+          "end": 2932,
+          "old": "bb",
+          "new": "assignmentSlot3"
+        },
+        {
+          "offset": 2977,
+          "end": 2978,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "offset": 2980,
+          "end": 2982,
+          "old": "bc",
+          "new": "assignmentSlot4"
+        },
+        {
+          "offset": 3023,
+          "end": 3024,
+          "old": "p",
+          "new": "metadataRow"
+        },
+        {
+          "offset": 3026,
+          "end": 3028,
+          "old": "bc",
+          "new": "assignmentSlot4"
+        },
+        {
+          "offset": 3192,
+          "end": 3194,
+          "old": "sc",
+          "new": "candidateWeight"
+        },
+        {
+          "offset": 3286,
+          "end": 3288,
+          "old": "sc",
+          "new": "candidateWeight"
+        },
+        {
+          "offset": 3294,
+          "end": 3296,
+          "old": "sc",
+          "new": "candidateWeight"
+        },
+        {
+          "offset": 3320,
+          "end": 3322,
+          "old": "sc",
+          "new": "candidateWeight"
+        },
+        {
+          "offset": 3386,
+          "end": 3388,
+          "old": "sc",
+          "new": "candidateWeight"
+        },
+        {
+          "offset": 3506,
+          "end": 3507,
+          "old": "G",
+          "new": "WorldMapBidderListLimitsAccess"
+        },
+        {
+          "offset": 3522,
+          "end": 3527,
+          "old": "w88b0",
+          "new": "bidderCountLimit"
+        },
+        {
+          "offset": 3593,
+          "end": 3594,
+          "old": "G",
+          "new": "WorldMapBidderListLimitsAccess"
+        },
+        {
+          "offset": 3609,
+          "end": 3614,
+          "old": "w88ac",
+          "new": "bidderCountTarget"
+        }
+      ],
+      "strict_projection_and_inverse": true,
+      "all_private_layouts_before": {
+        "G": {
+          "kind": "struct",
+          "size": 34996,
+          "alignment": 4,
+          "fields": [
+            {
+              "name": "pad",
+              "offset": 0,
+              "bit_offset": 0,
+              "width_bits": 279904,
+              "declaration_offset": 68,
+              "declared_type": "u8",
+              "array_count": 34988,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "w88ac",
+              "offset": 34988,
+              "bit_offset": 0,
+              "width_bits": 32,
+              "declaration_offset": 85,
+              "declared_type": "s32",
+              "array_count": null,
+              "signed": true,
+              "nested": null
+            },
+            {
+              "name": "w88b0",
+              "offset": 34992,
+              "bit_offset": 0,
+              "width_bits": 32,
+              "declaration_offset": 96,
+              "declared_type": "s32",
+              "array_count": null,
+              "signed": true,
+              "nested": null
+            }
+          ]
+        },
+        "A": {
+          "kind": "struct",
+          "size": 48,
+          "alignment": 2,
+          "fields": [
+            {
+              "name": "h0",
+              "offset": 0,
+              "bit_offset": 0,
+              "width_bits": 16,
+              "declaration_offset": 131,
+              "declared_type": "u16",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "h2",
+              "offset": 2,
+              "bit_offset": 0,
+              "width_bits": 16,
+              "declaration_offset": 134,
+              "declared_type": "u16",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "b4",
+              "offset": 4,
+              "bit_offset": 0,
+              "width_bits": 8,
+              "declaration_offset": 141,
+              "declared_type": "u8",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "b5",
+              "offset": 5,
+              "bit_offset": 0,
+              "width_bits": 8,
+              "declaration_offset": 144,
+              "declared_type": "u8",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "b6",
+              "offset": 6,
+              "bit_offset": 0,
+              "width_bits": 8,
+              "declaration_offset": 147,
+              "declared_type": "u8",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "b7",
+              "offset": 7,
+              "bit_offset": 0,
+              "width_bits": 8,
+              "declaration_offset": 150,
+              "declared_type": "u8",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "b8",
+              "offset": 8,
+              "bit_offset": 0,
+              "width_bits": 8,
+              "declaration_offset": 153,
+              "declared_type": "u8",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "b9",
+              "offset": 9,
+              "bit_offset": 0,
+              "width_bits": 8,
+              "declaration_offset": 156,
+              "declared_type": "u8",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "rest",
+              "offset": 10,
+              "bit_offset": 0,
+              "width_bits": 304,
+              "declaration_offset": 163,
+              "declared_type": "u8",
+              "array_count": 38,
+              "signed": false,
+              "nested": null
+            }
+          ]
+        },
+        "B": {
+          "kind": "struct",
+          "size": 16,
+          "alignment": 1,
+          "fields": [
+            {
+              "name": "b0",
+              "offset": 0,
+              "bit_offset": 0,
+              "width_bits": 8,
+              "declaration_offset": 200,
+              "declared_type": "u8",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "pad1",
+              "offset": 1,
+              "bit_offset": 0,
+              "width_bits": 56,
+              "declaration_offset": 207,
+              "declared_type": "u8",
+              "array_count": 7,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "b8",
+              "offset": 8,
+              "bit_offset": 0,
+              "width_bits": 8,
+              "declaration_offset": 219,
+              "declared_type": "u8",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "b9",
+              "offset": 9,
+              "bit_offset": 0,
+              "width_bits": 8,
+              "declaration_offset": 222,
+              "declared_type": "u8",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "ba",
+              "offset": 10,
+              "bit_offset": 0,
+              "width_bits": 8,
+              "declaration_offset": 225,
+              "declared_type": "u8",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "bb",
+              "offset": 11,
+              "bit_offset": 0,
+              "width_bits": 8,
+              "declaration_offset": 228,
+              "declared_type": "u8",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "bc",
+              "offset": 12,
+              "bit_offset": 0,
+              "width_bits": 8,
+              "declaration_offset": 231,
+              "declared_type": "u8",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "bd",
+              "offset": 13,
+              "bit_offset": 0,
+              "width_bits": 8,
+              "declaration_offset": 234,
+              "declared_type": "u8",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "be",
+              "offset": 14,
+              "bit_offset": 0,
+              "width_bits": 8,
+              "declaration_offset": 237,
+              "declared_type": "u8",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "padf",
+              "offset": 15,
+              "bit_offset": 0,
+              "width_bits": 8,
+              "declaration_offset": 240,
+              "declared_type": "u8",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            }
+          ]
+        }
+      },
+      "all_private_layouts_after": {
+        "WorldMapBidderListLimitsAccess": {
+          "kind": "struct",
+          "size": 34996,
+          "alignment": 4,
+          "fields": [
+            {
+              "name": "pad",
+              "offset": 0,
+              "bit_offset": 0,
+              "width_bits": 279904,
+              "declaration_offset": 97,
+              "declared_type": "u8",
+              "array_count": 34988,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "bidderCountTarget",
+              "offset": 34988,
+              "bit_offset": 0,
+              "width_bits": 32,
+              "declaration_offset": 114,
+              "declared_type": "s32",
+              "array_count": null,
+              "signed": true,
+              "nested": null
+            },
+            {
+              "name": "bidderCountLimit",
+              "offset": 34992,
+              "bit_offset": 0,
+              "width_bits": 32,
+              "declaration_offset": 137,
+              "declared_type": "s32",
+              "array_count": null,
+              "signed": true,
+              "nested": null
+            }
+          ]
+        },
+        "WorldMapBidderCandidateMetadataAccess": {
+          "kind": "struct",
+          "size": 48,
+          "alignment": 2,
+          "fields": [
+            {
+              "name": "h0",
+              "offset": 0,
+              "bit_offset": 0,
+              "width_bits": 16,
+              "declaration_offset": 248,
+              "declared_type": "u16",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "prerequisiteFlagIndex",
+              "offset": 2,
+              "bit_offset": 0,
+              "width_bits": 16,
+              "declaration_offset": 251,
+              "declared_type": "u16",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "b4",
+              "offset": 4,
+              "bit_offset": 0,
+              "width_bits": 8,
+              "declaration_offset": 277,
+              "declared_type": "u8",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "group2Weight",
+              "offset": 5,
+              "bit_offset": 0,
+              "width_bits": 8,
+              "declaration_offset": 280,
+              "declared_type": "u8",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "group5Weight",
+              "offset": 6,
+              "bit_offset": 0,
+              "width_bits": 8,
+              "declaration_offset": 293,
+              "declared_type": "u8",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "group9Weight",
+              "offset": 7,
+              "bit_offset": 0,
+              "width_bits": 8,
+              "declaration_offset": 306,
+              "declared_type": "u8",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "group10Weight",
+              "offset": 8,
+              "bit_offset": 0,
+              "width_bits": 8,
+              "declaration_offset": 319,
+              "declared_type": "u8",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "group17Weight",
+              "offset": 9,
+              "bit_offset": 0,
+              "width_bits": 8,
+              "declaration_offset": 333,
+              "declared_type": "u8",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "rest",
+              "offset": 10,
+              "bit_offset": 0,
+              "width_bits": 304,
+              "declaration_offset": 351,
+              "declared_type": "u8",
+              "array_count": 38,
+              "signed": false,
+              "nested": null
+            }
+          ]
+        },
+        "WorldMapAuctionGroupMetadataAccess": {
+          "kind": "struct",
+          "size": 16,
+          "alignment": 1,
+          "fields": [
+            {
+              "name": "groupSelector",
+              "offset": 0,
+              "bit_offset": 0,
+              "width_bits": 8,
+              "declaration_offset": 457,
+              "declared_type": "u8",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "pad1",
+              "offset": 1,
+              "bit_offset": 0,
+              "width_bits": 56,
+              "declaration_offset": 475,
+              "declared_type": "u8",
+              "array_count": 7,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "assignmentSlot0",
+              "offset": 8,
+              "bit_offset": 0,
+              "width_bits": 8,
+              "declaration_offset": 487,
+              "declared_type": "u8",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "assignmentSlot1",
+              "offset": 9,
+              "bit_offset": 0,
+              "width_bits": 8,
+              "declaration_offset": 503,
+              "declared_type": "u8",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "assignmentSlot2",
+              "offset": 10,
+              "bit_offset": 0,
+              "width_bits": 8,
+              "declaration_offset": 519,
+              "declared_type": "u8",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "assignmentSlot3",
+              "offset": 11,
+              "bit_offset": 0,
+              "width_bits": 8,
+              "declaration_offset": 535,
+              "declared_type": "u8",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "assignmentSlot4",
+              "offset": 12,
+              "bit_offset": 0,
+              "width_bits": 8,
+              "declaration_offset": 551,
+              "declared_type": "u8",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "bd",
+              "offset": 13,
+              "bit_offset": 0,
+              "width_bits": 8,
+              "declaration_offset": 567,
+              "declared_type": "u8",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "be",
+              "offset": 14,
+              "bit_offset": 0,
+              "width_bits": 8,
+              "declaration_offset": 570,
+              "declared_type": "u8",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "padf",
+              "offset": 15,
+              "bit_offset": 0,
+              "width_bits": 8,
+              "declaration_offset": 573,
+              "declared_type": "u8",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            }
+          ]
+        }
+      },
+      "macro_blocks_unchanged": 0
+    },
+    {
+      "owner": "WorldMap_AreNodeRemovalTransitionsIdle",
+      "original": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-naming/src/ov003/WorldMap_AreNodeRemovalTransitionsIdle.c",
+        "sha256": "4843e4b718db2bde61597871b99a5b3c7ff8e7e5caddc32eeec8977bcb2a5f2f",
+        "bytes": 456
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/root_check/scratch/ov003/WorldMap_AreNodeRemovalTransitionsIdle.c",
+        "sha256": "4cfabf3474e8dac23ee967b760ed0d6c9c0b8c75d334c80f43ef8f2476e3110c",
+        "bytes": 664
+      },
+      "identifier_edits": 14,
+      "edits": [
+        {
+          "offset": 53,
+          "end": 54,
+          "old": "v",
+          "new": "removalState"
+        },
+        {
+          "offset": 72,
+          "end": 73,
+          "old": "E",
+          "new": "WorldMapNodeRemovalAccess"
+        },
+        {
+          "offset": 124,
+          "end": 125,
+          "old": "E",
+          "new": "WorldMapNodeRemovalAccess"
+        },
+        {
+          "offset": 127,
+          "end": 128,
+          "old": "e",
+          "new": "nodeEntries"
+        },
+        {
+          "offset": 134,
+          "end": 135,
+          "old": "n",
+          "new": "nodeCount"
+        },
+        {
+          "offset": 139,
+          "end": 140,
+          "old": "G",
+          "new": "WorldMapRemovalContextAccess"
+        },
+        {
+          "offset": 149,
+          "end": 150,
+          "old": "G",
+          "new": "WorldMapRemovalContextAccess"
+        },
+        {
+          "offset": 255,
+          "end": 256,
+          "old": "G",
+          "new": "WorldMapRemovalContextAccess"
+        },
+        {
+          "offset": 258,
+          "end": 259,
+          "old": "g",
+          "new": "worldMap"
+        },
+        {
+          "offset": 317,
+          "end": 318,
+          "old": "g",
+          "new": "worldMap"
+        },
+        {
+          "offset": 320,
+          "end": 321,
+          "old": "e",
+          "new": "nodeEntries"
+        },
+        {
+          "offset": 325,
+          "end": 326,
+          "old": "v",
+          "new": "removalState"
+        },
+        {
+          "offset": 386,
+          "end": 387,
+          "old": "g",
+          "new": "worldMap"
+        },
+        {
+          "offset": 389,
+          "end": 390,
+          "old": "n",
+          "new": "nodeCount"
+        }
+      ],
+      "strict_projection_and_inverse": true,
+      "all_private_layouts_before": {
+        "E": {
+          "kind": "struct",
+          "size": 48,
+          "alignment": 2,
+          "fields": [
+            {
+              "name": "pad0",
+              "offset": 0,
+              "bit_offset": 0,
+              "width_bits": 16,
+              "declaration_offset": 40,
+              "declared_type": "u8",
+              "array_count": 2,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "v",
+              "offset": 2,
+              "bit_offset": 0,
+              "width_bits": 16,
+              "declaration_offset": 53,
+              "declared_type": "s16",
+              "array_count": null,
+              "signed": true,
+              "nested": null
+            },
+            {
+              "name": "pad",
+              "offset": 4,
+              "bit_offset": 0,
+              "width_bits": 352,
+              "declaration_offset": 59,
+              "declared_type": "u8",
+              "array_count": 44,
+              "signed": false,
+              "nested": null
+            }
+          ]
+        },
+        "G": {
+          "kind": "struct",
+          "size": 33640,
+          "alignment": 4,
+          "fields": [
+            {
+              "name": "pad",
+              "offset": 0,
+              "bit_offset": 0,
+              "width_bits": 262144,
+              "declaration_offset": 95,
+              "declared_type": "u8",
+              "array_count": 32768,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "pad2",
+              "offset": 32768,
+              "bit_offset": 0,
+              "width_bits": 6912,
+              "declaration_offset": 111,
+              "declared_type": "u8",
+              "array_count": 864,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "e",
+              "offset": 33632,
+              "bit_offset": 0,
+              "width_bits": 32,
+              "declaration_offset": 127,
+              "declared_type": "E*",
+              "array_count": null,
+              "signed": null,
+              "nested": null
+            },
+            {
+              "name": "n",
+              "offset": 33636,
+              "bit_offset": 0,
+              "width_bits": 32,
+              "declaration_offset": 134,
+              "declared_type": "s32",
+              "array_count": null,
+              "signed": true,
+              "nested": null
+            }
+          ]
+        }
+      },
+      "all_private_layouts_after": {
+        "WorldMapNodeRemovalAccess": {
+          "kind": "struct",
+          "size": 48,
+          "alignment": 2,
+          "fields": [
+            {
+              "name": "pad0",
+              "offset": 0,
+              "bit_offset": 0,
+              "width_bits": 16,
+              "declaration_offset": 40,
+              "declared_type": "u8",
+              "array_count": 2,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "removalState",
+              "offset": 2,
+              "bit_offset": 0,
+              "width_bits": 16,
+              "declaration_offset": 53,
+              "declared_type": "s16",
+              "array_count": null,
+              "signed": true,
+              "nested": null
+            },
+            {
+              "name": "pad",
+              "offset": 4,
+              "bit_offset": 0,
+              "width_bits": 352,
+              "declaration_offset": 70,
+              "declared_type": "u8",
+              "array_count": 44,
+              "signed": false,
+              "nested": null
+            }
+          ]
+        },
+        "WorldMapRemovalContextAccess": {
+          "kind": "struct",
+          "size": 33640,
+          "alignment": 4,
+          "fields": [
+            {
+              "name": "pad",
+              "offset": 0,
+              "bit_offset": 0,
+              "width_bits": 262144,
+              "declaration_offset": 130,
+              "declared_type": "u8",
+              "array_count": 32768,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "pad2",
+              "offset": 32768,
+              "bit_offset": 0,
+              "width_bits": 6912,
+              "declaration_offset": 146,
+              "declared_type": "u8",
+              "array_count": 864,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "nodeEntries",
+              "offset": 33632,
+              "bit_offset": 0,
+              "width_bits": 32,
+              "declaration_offset": 186,
+              "declared_type": "WorldMapNodeRemovalAccess*",
+              "array_count": null,
+              "signed": null,
+              "nested": null
+            },
+            {
+              "name": "nodeCount",
+              "offset": 33636,
+              "bit_offset": 0,
+              "width_bits": 32,
+              "declaration_offset": 203,
+              "declared_type": "s32",
+              "array_count": null,
+              "signed": true,
+              "nested": null
+            }
+          ]
+        }
+      },
+      "macro_blocks_unchanged": 0
+    },
+    {
+      "owner": "WorldMap_AssignAuctionBidders",
+      "original": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-naming/src/ov003/WorldMap_AssignAuctionBidders.c",
+        "sha256": "f00374e46e00d08da93c9516bfa7b4f02252f956261af5ce82a3db5faa2bea4e",
+        "bytes": 4120
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/root_check/scratch/ov003/WorldMap_AssignAuctionBidders.c",
+        "sha256": "b0cb6e7e223e9542f5d6cf6ffa6aa020af4cd7d15acd31759929b39120af3792",
+        "bytes": 5615
+      },
+      "identifier_edits": 123,
+      "edits": [
+        {
+          "offset": 128,
+          "end": 129,
+          "old": "W",
+          "new": "WorldMapAuctionAssignmentSaveAccess"
+        },
+        {
+          "offset": 214,
+          "end": 215,
+          "old": "W",
+          "new": "WorldMapAuctionAssignmentSaveAccess"
+        },
+        {
+          "offset": 232,
+          "end": 233,
+          "old": "P",
+          "new": "WorldMapBidderSlotWeightsAccess"
+        },
+        {
+          "offset": 252,
+          "end": 253,
+          "old": "b",
+          "new": "slotWeights"
+        },
+        {
+          "offset": 261,
+          "end": 262,
+          "old": "P",
+          "new": "WorldMapBidderSlotWeightsAccess"
+        },
+        {
+          "offset": 320,
+          "end": 321,
+          "old": "W",
+          "new": "WorldMapAuctionAssignmentSaveAccess"
+        },
+        {
+          "offset": 417,
+          "end": 418,
+          "old": "P",
+          "new": "WorldMapBidderSlotWeightsAccess"
+        },
+        {
+          "offset": 808,
+          "end": 810,
+          "old": "r5",
+          "new": "passIndex"
+        },
+        {
+          "offset": 820,
+          "end": 822,
+          "old": "r6",
+          "new": "assignmentSlot"
+        },
+        {
+          "offset": 832,
+          "end": 834,
+          "old": "r7",
+          "new": "selectionWeight"
+        },
+        {
+          "offset": 844,
+          "end": 846,
+          "old": "r8",
+          "new": "candidateIndex"
+        },
+        {
+          "offset": 856,
+          "end": 858,
+          "old": "r9",
+          "new": "bidderId"
+        },
+        {
+          "offset": 875,
+          "end": 876,
+          "old": "P",
+          "new": "WorldMapBidderSlotWeightsAccess"
+        },
+        {
+          "offset": 878,
+          "end": 879,
+          "old": "p",
+          "new": "bidderWeights"
+        },
+        {
+          "offset": 889,
+          "end": 890,
+          "old": "f",
+          "new": "groupFlags"
+        },
+        {
+          "offset": 937,
+          "end": 940,
+          "old": "sel",
+          "new": "selectedBidderId"
+        },
+        {
+          "offset": 946,
+          "end": 947,
+          "old": "W",
+          "new": "WorldMapAuctionAssignmentSaveAccess"
+        },
+        {
+          "offset": 949,
+          "end": 953,
+          "old": "base",
+          "new": "auctionSave"
+        },
+        {
+          "offset": 970,
+          "end": 974,
+          "old": "base",
+          "new": "auctionSave"
+        },
+        {
+          "offset": 1092,
+          "end": 1096,
+          "old": "base",
+          "new": "auctionSave"
+        },
+        {
+          "offset": 1110,
+          "end": 1112,
+          "old": "r6",
+          "new": "assignmentSlot"
+        },
+        {
+          "offset": 1144,
+          "end": 1146,
+          "old": "r6",
+          "new": "assignmentSlot"
+        },
+        {
+          "offset": 1224,
+          "end": 1228,
+          "old": "base",
+          "new": "auctionSave"
+        },
+        {
+          "offset": 1290,
+          "end": 1294,
+          "old": "base",
+          "new": "auctionSave"
+        },
+        {
+          "offset": 1356,
+          "end": 1360,
+          "old": "base",
+          "new": "auctionSave"
+        },
+        {
+          "offset": 1423,
+          "end": 1427,
+          "old": "base",
+          "new": "auctionSave"
+        },
+        {
+          "offset": 1492,
+          "end": 1496,
+          "old": "base",
+          "new": "auctionSave"
+        },
+        {
+          "offset": 1544,
+          "end": 1547,
+          "old": "sel",
+          "new": "selectedBidderId"
+        },
+        {
+          "offset": 1591,
+          "end": 1593,
+          "old": "r6",
+          "new": "assignmentSlot"
+        },
+        {
+          "offset": 1624,
+          "end": 1626,
+          "old": "r5",
+          "new": "passIndex"
+        },
+        {
+          "offset": 1659,
+          "end": 1661,
+          "old": "r8",
+          "new": "candidateIndex"
+        },
+        {
+          "offset": 1694,
+          "end": 1696,
+          "old": "r9",
+          "new": "bidderId"
+        },
+        {
+          "offset": 1713,
+          "end": 1715,
+          "old": "r8",
+          "new": "candidateIndex"
+        },
+        {
+          "offset": 1726,
+          "end": 1728,
+          "old": "r5",
+          "new": "passIndex"
+        },
+        {
+          "offset": 1745,
+          "end": 1748,
+          "old": "sel",
+          "new": "selectedBidderId"
+        },
+        {
+          "offset": 1751,
+          "end": 1753,
+          "old": "r9",
+          "new": "bidderId"
+        },
+        {
+          "offset": 1785,
+          "end": 1787,
+          "old": "r7",
+          "new": "selectionWeight"
+        },
+        {
+          "offset": 1818,
+          "end": 1820,
+          "old": "r9",
+          "new": "bidderId"
+        },
+        {
+          "offset": 1840,
+          "end": 1841,
+          "old": "p",
+          "new": "bidderWeights"
+        },
+        {
+          "offset": 1858,
+          "end": 1860,
+          "old": "r9",
+          "new": "bidderId"
+        },
+        {
+          "offset": 1875,
+          "end": 1877,
+          "old": "r6",
+          "new": "assignmentSlot"
+        },
+        {
+          "offset": 1893,
+          "end": 1895,
+          "old": "r7",
+          "new": "selectionWeight"
+        },
+        {
+          "offset": 1899,
+          "end": 1900,
+          "old": "p",
+          "new": "bidderWeights"
+        },
+        {
+          "offset": 1902,
+          "end": 1903,
+          "old": "b",
+          "new": "slotWeights"
+        },
+        {
+          "offset": 1927,
+          "end": 1929,
+          "old": "r7",
+          "new": "selectionWeight"
+        },
+        {
+          "offset": 1933,
+          "end": 1934,
+          "old": "p",
+          "new": "bidderWeights"
+        },
+        {
+          "offset": 1936,
+          "end": 1937,
+          "old": "b",
+          "new": "slotWeights"
+        },
+        {
+          "offset": 1961,
+          "end": 1963,
+          "old": "r7",
+          "new": "selectionWeight"
+        },
+        {
+          "offset": 1967,
+          "end": 1968,
+          "old": "p",
+          "new": "bidderWeights"
+        },
+        {
+          "offset": 1970,
+          "end": 1971,
+          "old": "b",
+          "new": "slotWeights"
+        },
+        {
+          "offset": 1995,
+          "end": 1997,
+          "old": "r7",
+          "new": "selectionWeight"
+        },
+        {
+          "offset": 2001,
+          "end": 2002,
+          "old": "p",
+          "new": "bidderWeights"
+        },
+        {
+          "offset": 2004,
+          "end": 2005,
+          "old": "b",
+          "new": "slotWeights"
+        },
+        {
+          "offset": 2029,
+          "end": 2031,
+          "old": "r7",
+          "new": "selectionWeight"
+        },
+        {
+          "offset": 2035,
+          "end": 2036,
+          "old": "p",
+          "new": "bidderWeights"
+        },
+        {
+          "offset": 2038,
+          "end": 2039,
+          "old": "b",
+          "new": "slotWeights"
+        },
+        {
+          "offset": 2063,
+          "end": 2065,
+          "old": "r7",
+          "new": "selectionWeight"
+        },
+        {
+          "offset": 2069,
+          "end": 2070,
+          "old": "p",
+          "new": "bidderWeights"
+        },
+        {
+          "offset": 2072,
+          "end": 2073,
+          "old": "b",
+          "new": "slotWeights"
+        },
+        {
+          "offset": 2097,
+          "end": 2099,
+          "old": "r7",
+          "new": "selectionWeight"
+        },
+        {
+          "offset": 2103,
+          "end": 2104,
+          "old": "p",
+          "new": "bidderWeights"
+        },
+        {
+          "offset": 2106,
+          "end": 2107,
+          "old": "b",
+          "new": "slotWeights"
+        },
+        {
+          "offset": 2131,
+          "end": 2133,
+          "old": "r7",
+          "new": "selectionWeight"
+        },
+        {
+          "offset": 2137,
+          "end": 2138,
+          "old": "p",
+          "new": "bidderWeights"
+        },
+        {
+          "offset": 2140,
+          "end": 2141,
+          "old": "b",
+          "new": "slotWeights"
+        },
+        {
+          "offset": 2165,
+          "end": 2167,
+          "old": "r7",
+          "new": "selectionWeight"
+        },
+        {
+          "offset": 2171,
+          "end": 2172,
+          "old": "p",
+          "new": "bidderWeights"
+        },
+        {
+          "offset": 2174,
+          "end": 2175,
+          "old": "b",
+          "new": "slotWeights"
+        },
+        {
+          "offset": 2200,
+          "end": 2202,
+          "old": "r7",
+          "new": "selectionWeight"
+        },
+        {
+          "offset": 2206,
+          "end": 2207,
+          "old": "p",
+          "new": "bidderWeights"
+        },
+        {
+          "offset": 2209,
+          "end": 2210,
+          "old": "b",
+          "new": "slotWeights"
+        },
+        {
+          "offset": 2235,
+          "end": 2237,
+          "old": "r7",
+          "new": "selectionWeight"
+        },
+        {
+          "offset": 2241,
+          "end": 2242,
+          "old": "p",
+          "new": "bidderWeights"
+        },
+        {
+          "offset": 2244,
+          "end": 2245,
+          "old": "b",
+          "new": "slotWeights"
+        },
+        {
+          "offset": 2271,
+          "end": 2273,
+          "old": "r7",
+          "new": "selectionWeight"
+        },
+        {
+          "offset": 2277,
+          "end": 2278,
+          "old": "p",
+          "new": "bidderWeights"
+        },
+        {
+          "offset": 2280,
+          "end": 2281,
+          "old": "b",
+          "new": "slotWeights"
+        },
+        {
+          "offset": 2307,
+          "end": 2309,
+          "old": "r7",
+          "new": "selectionWeight"
+        },
+        {
+          "offset": 2313,
+          "end": 2314,
+          "old": "p",
+          "new": "bidderWeights"
+        },
+        {
+          "offset": 2316,
+          "end": 2317,
+          "old": "b",
+          "new": "slotWeights"
+        },
+        {
+          "offset": 2343,
+          "end": 2345,
+          "old": "r7",
+          "new": "selectionWeight"
+        },
+        {
+          "offset": 2349,
+          "end": 2350,
+          "old": "p",
+          "new": "bidderWeights"
+        },
+        {
+          "offset": 2352,
+          "end": 2353,
+          "old": "b",
+          "new": "slotWeights"
+        },
+        {
+          "offset": 2379,
+          "end": 2381,
+          "old": "r7",
+          "new": "selectionWeight"
+        },
+        {
+          "offset": 2385,
+          "end": 2386,
+          "old": "p",
+          "new": "bidderWeights"
+        },
+        {
+          "offset": 2388,
+          "end": 2389,
+          "old": "b",
+          "new": "slotWeights"
+        },
+        {
+          "offset": 2415,
+          "end": 2417,
+          "old": "r7",
+          "new": "selectionWeight"
+        },
+        {
+          "offset": 2421,
+          "end": 2422,
+          "old": "p",
+          "new": "bidderWeights"
+        },
+        {
+          "offset": 2424,
+          "end": 2425,
+          "old": "b",
+          "new": "slotWeights"
+        },
+        {
+          "offset": 2451,
+          "end": 2453,
+          "old": "r7",
+          "new": "selectionWeight"
+        },
+        {
+          "offset": 2457,
+          "end": 2458,
+          "old": "p",
+          "new": "bidderWeights"
+        },
+        {
+          "offset": 2460,
+          "end": 2461,
+          "old": "b",
+          "new": "slotWeights"
+        },
+        {
+          "offset": 2487,
+          "end": 2489,
+          "old": "r7",
+          "new": "selectionWeight"
+        },
+        {
+          "offset": 2493,
+          "end": 2494,
+          "old": "p",
+          "new": "bidderWeights"
+        },
+        {
+          "offset": 2496,
+          "end": 2497,
+          "old": "b",
+          "new": "slotWeights"
+        },
+        {
+          "offset": 2523,
+          "end": 2525,
+          "old": "r7",
+          "new": "selectionWeight"
+        },
+        {
+          "offset": 2529,
+          "end": 2530,
+          "old": "p",
+          "new": "bidderWeights"
+        },
+        {
+          "offset": 2532,
+          "end": 2533,
+          "old": "b",
+          "new": "slotWeights"
+        },
+        {
+          "offset": 2559,
+          "end": 2561,
+          "old": "r7",
+          "new": "selectionWeight"
+        },
+        {
+          "offset": 2565,
+          "end": 2566,
+          "old": "p",
+          "new": "bidderWeights"
+        },
+        {
+          "offset": 2568,
+          "end": 2569,
+          "old": "b",
+          "new": "slotWeights"
+        },
+        {
+          "offset": 2596,
+          "end": 2598,
+          "old": "r7",
+          "new": "selectionWeight"
+        },
+        {
+          "offset": 2605,
+          "end": 2607,
+          "old": "r7",
+          "new": "selectionWeight"
+        },
+        {
+          "offset": 2622,
+          "end": 2624,
+          "old": "r7",
+          "new": "selectionWeight"
+        },
+        {
+          "offset": 2675,
+          "end": 2677,
+          "old": "r7",
+          "new": "selectionWeight"
+        },
+        {
+          "offset": 2693,
+          "end": 2696,
+          "old": "sel",
+          "new": "selectedBidderId"
+        },
+        {
+          "offset": 2699,
+          "end": 2701,
+          "old": "r9",
+          "new": "bidderId"
+        },
+        {
+          "offset": 2747,
+          "end": 2749,
+          "old": "r8",
+          "new": "candidateIndex"
+        },
+        {
+          "offset": 2768,
+          "end": 2770,
+          "old": "r8",
+          "new": "candidateIndex"
+        },
+        {
+          "offset": 2817,
+          "end": 2820,
+          "old": "sel",
+          "new": "selectedBidderId"
+        },
+        {
+          "offset": 2843,
+          "end": 2845,
+          "old": "r5",
+          "new": "passIndex"
+        },
+        {
+          "offset": 2864,
+          "end": 2866,
+          "old": "r5",
+          "new": "passIndex"
+        },
+        {
+          "offset": 2899,
+          "end": 2902,
+          "old": "sel",
+          "new": "selectedBidderId"
+        },
+        {
+          "offset": 2923,
+          "end": 2925,
+          "old": "r6",
+          "new": "assignmentSlot"
+        },
+        {
+          "offset": 2927,
+          "end": 2930,
+          "old": "sel",
+          "new": "selectedBidderId"
+        },
+        {
+          "offset": 3072,
+          "end": 3073,
+          "old": "f",
+          "new": "groupFlags"
+        },
+        {
+          "offset": 3082,
+          "end": 3086,
+          "old": "base",
+          "new": "auctionSave"
+        },
+        {
+          "offset": 3103,
+          "end": 3104,
+          "old": "f",
+          "new": "groupFlags"
+        },
+        {
+          "offset": 3124,
+          "end": 3125,
+          "old": "f",
+          "new": "groupFlags"
+        },
+        {
+          "offset": 4014,
+          "end": 4015,
+          "old": "f",
+          "new": "groupFlags"
+        },
+        {
+          "offset": 4024,
+          "end": 4028,
+          "old": "base",
+          "new": "auctionSave"
+        },
+        {
+          "offset": 4045,
+          "end": 4046,
+          "old": "f",
+          "new": "groupFlags"
+        },
+        {
+          "offset": 4066,
+          "end": 4067,
+          "old": "f",
+          "new": "groupFlags"
+        }
+      ],
+      "strict_projection_and_inverse": true,
+      "all_private_layouts_before": {
+        "W": {
+          "kind": "struct",
+          "size": 157,
+          "alignment": 1,
+          "fields": [
+            {
+              "name": "pad",
+              "offset": 0,
+              "bit_offset": 0,
+              "width_bits": 1248,
+              "declaration_offset": 135,
+              "declared_type": "u8",
+              "array_count": 156,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "f0",
+              "offset": 156,
+              "bit_offset": 0,
+              "width_bits": 1,
+              "declaration_offset": 149,
+              "declared_type": "u8",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "f1",
+              "offset": 156,
+              "bit_offset": 1,
+              "width_bits": 1,
+              "declaration_offset": 160,
+              "declared_type": "u8",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "f2",
+              "offset": 156,
+              "bit_offset": 2,
+              "width_bits": 1,
+              "declaration_offset": 171,
+              "declared_type": "u8",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "f3",
+              "offset": 156,
+              "bit_offset": 3,
+              "width_bits": 1,
+              "declaration_offset": 182,
+              "declared_type": "u8",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "f4",
+              "offset": 156,
+              "bit_offset": 4,
+              "width_bits": 1,
+              "declaration_offset": 193,
+              "declared_type": "u8",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "f5",
+              "offset": 156,
+              "bit_offset": 5,
+              "width_bits": 1,
+              "declaration_offset": 204,
+              "declared_type": "u8",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            }
+          ]
+        },
+        "P": {
+          "kind": "struct",
+          "size": 33,
+          "alignment": 1,
+          "fields": [
+            {
+              "name": "pad",
+              "offset": 0,
+              "bit_offset": 0,
+              "width_bits": 104,
+              "declaration_offset": 239,
+              "declared_type": "u8",
+              "array_count": 13,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "b",
+              "offset": 13,
+              "bit_offset": 0,
+              "width_bits": 160,
+              "declaration_offset": 252,
+              "declared_type": "u8",
+              "array_count": 20,
+              "signed": false,
+              "nested": null
+            }
+          ]
+        }
+      },
+      "all_private_layouts_after": {
+        "WorldMapAuctionAssignmentSaveAccess": {
+          "kind": "struct",
+          "size": 157,
+          "alignment": 1,
+          "fields": [
+            {
+              "name": "pad",
+              "offset": 0,
+              "bit_offset": 0,
+              "width_bits": 1248,
+              "declaration_offset": 169,
+              "declared_type": "u8",
+              "array_count": 156,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "f0",
+              "offset": 156,
+              "bit_offset": 0,
+              "width_bits": 1,
+              "declaration_offset": 183,
+              "declared_type": "u8",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "f1",
+              "offset": 156,
+              "bit_offset": 1,
+              "width_bits": 1,
+              "declaration_offset": 194,
+              "declared_type": "u8",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "f2",
+              "offset": 156,
+              "bit_offset": 2,
+              "width_bits": 1,
+              "declaration_offset": 205,
+              "declared_type": "u8",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "f3",
+              "offset": 156,
+              "bit_offset": 3,
+              "width_bits": 1,
+              "declaration_offset": 216,
+              "declared_type": "u8",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "f4",
+              "offset": 156,
+              "bit_offset": 4,
+              "width_bits": 1,
+              "declaration_offset": 227,
+              "declared_type": "u8",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "f5",
+              "offset": 156,
+              "bit_offset": 5,
+              "width_bits": 1,
+              "declaration_offset": 238,
+              "declared_type": "u8",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            }
+          ]
+        },
+        "WorldMapBidderSlotWeightsAccess": {
+          "kind": "struct",
+          "size": 33,
+          "alignment": 1,
+          "fields": [
+            {
+              "name": "pad",
+              "offset": 0,
+              "bit_offset": 0,
+              "width_bits": 104,
+              "declaration_offset": 337,
+              "declared_type": "u8",
+              "array_count": 13,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "slotWeights",
+              "offset": 13,
+              "bit_offset": 0,
+              "width_bits": 160,
+              "declaration_offset": 350,
+              "declared_type": "u8",
+              "array_count": 20,
+              "signed": false,
+              "nested": null
+            }
+          ]
+        }
+      },
+      "macro_blocks_unchanged": 0
+    },
+    {
+      "owner": "WorldMap_BuildAuctionBidderList",
+      "original": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-naming/src/ov003/WorldMap_BuildAuctionBidderList.c",
+        "sha256": "3af0a65c0e5e48f10a2e4755a053608e14e1432dadc9b520dd888c6a6d3b91c9",
+        "bytes": 416
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/root_check/scratch/ov003/WorldMap_BuildAuctionBidderList.c",
+        "sha256": "791177e5a43536f7b27fa0b21ad869474fb27f84b01ea1eb81952830fdcbcfbc",
+        "bytes": 463
+      },
+      "identifier_edits": 5,
+      "edits": [
+        {
+          "offset": 248,
+          "end": 249,
+          "old": "a",
+          "new": "unused"
+        },
+        {
+          "offset": 255,
+          "end": 256,
+          "old": "b",
+          "new": "groupIndex"
+        },
+        {
+          "offset": 262,
+          "end": 263,
+          "old": "c",
+          "new": "groupSelector"
+        },
+        {
+          "offset": 366,
+          "end": 367,
+          "old": "b",
+          "new": "groupIndex"
+        },
+        {
+          "offset": 410,
+          "end": 411,
+          "old": "c",
+          "new": "groupSelector"
+        }
+      ],
+      "strict_projection_and_inverse": true,
+      "all_private_layouts_before": {},
+      "all_private_layouts_after": {},
+      "macro_blocks_unchanged": 0
+    },
+    {
+      "owner": "WorldMap_CountAssignmentsByBidder",
+      "original": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-naming/src/ov003/WorldMap_CountAssignmentsByBidder.c",
+        "sha256": "71810925de16da724a1c42371e002e328df8e7d94f7539f62f1dcbee07566aff",
+        "bytes": 629
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/root_check/scratch/ov003/WorldMap_CountAssignmentsByBidder.c",
+        "sha256": "2de0e622cb50ba4dc153e4f75a6591572a356cdc8fd210486a3e8116fd2dfb8d",
+        "bytes": 789
+      },
+      "identifier_edits": 10,
+      "edits": [
+        {
+          "offset": 232,
+          "end": 233,
+          "old": "t",
+          "new": "assignedBidderId"
+        },
+        {
+          "offset": 235,
+          "end": 236,
+          "old": "j",
+          "new": "assignmentVariable"
+        },
+        {
+          "offset": 380,
+          "end": 381,
+          "old": "j",
+          "new": "assignmentVariable"
+        },
+        {
+          "offset": 411,
+          "end": 412,
+          "old": "t",
+          "new": "assignedBidderId"
+        },
+        {
+          "offset": 445,
+          "end": 446,
+          "old": "j",
+          "new": "assignmentVariable"
+        },
+        {
+          "offset": 457,
+          "end": 458,
+          "old": "t",
+          "new": "assignedBidderId"
+        },
+        {
+          "offset": 479,
+          "end": 480,
+          "old": "c",
+          "new": "assignmentCounts"
+        },
+        {
+          "offset": 525,
+          "end": 526,
+          "old": "c",
+          "new": "assignmentCounts"
+        },
+        {
+          "offset": 549,
+          "end": 550,
+          "old": "j",
+          "new": "assignmentVariable"
+        },
+        {
+          "offset": 566,
+          "end": 567,
+          "old": "j",
+          "new": "assignmentVariable"
+        }
+      ],
+      "strict_projection_and_inverse": true,
+      "all_private_layouts_before": {},
+      "all_private_layouts_after": {},
+      "macro_blocks_unchanged": 0
+    },
+    {
+      "owner": "WorldMap_HideMenuButtonOnAuctionPhaseMismatch",
+      "original": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-naming/src/ov003/WorldMap_HideMenuButtonOnAuctionPhaseMismatch.c",
+        "sha256": "124e534585fa6f88f2747ea051f2ea248f2e4fc31718bcd820e8ad08ec22c77c",
+        "bytes": 678
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/root_check/scratch/ov003/WorldMap_HideMenuButtonOnAuctionPhaseMismatch.c",
+        "sha256": "bc2d2746450fa468452c6b70fc14e67b30be368f991f4877166bc45b19ac27ca",
+        "bytes": 806
+      },
+      "identifier_edits": 9,
+      "edits": [
+        {
+          "offset": 53,
+          "end": 54,
+          "old": "f",
+          "new": "auctionPhaseBit"
+        },
+        {
+          "offset": 62,
+          "end": 63,
+          "old": "Q",
+          "new": "WorldMapAuctionPhaseAccess"
+        },
+        {
+          "offset": 72,
+          "end": 73,
+          "old": "Q",
+          "new": "WorldMapAuctionPhaseAccess"
+        },
+        {
+          "offset": 288,
+          "end": 290,
+          "old": "r4",
+          "new": "storedPeriod"
+        },
+        {
+          "offset": 318,
+          "end": 319,
+          "old": "f",
+          "new": "auctionPhaseBit"
+        },
+        {
+          "offset": 331,
+          "end": 333,
+          "old": "r4",
+          "new": "storedPeriod"
+        },
+        {
+          "offset": 380,
+          "end": 382,
+          "old": "r4",
+          "new": "storedPeriod"
+        },
+        {
+          "offset": 504,
+          "end": 506,
+          "old": "r4",
+          "new": "storedPeriod"
+        },
+        {
+          "offset": 553,
+          "end": 555,
+          "old": "r4",
+          "new": "storedPeriod"
+        }
+      ],
+      "strict_projection_and_inverse": true,
+      "all_private_layouts_before": {
+        "Q": {
+          "kind": "struct",
+          "size": 157,
+          "alignment": 1,
+          "fields": [
+            {
+              "name": "pad",
+              "offset": 0,
+              "bit_offset": 0,
+              "width_bits": 1248,
+              "declaration_offset": 39,
+              "declared_type": "u8",
+              "array_count": 156,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "f",
+              "offset": 156,
+              "bit_offset": 0,
+              "width_bits": 1,
+              "declaration_offset": 53,
+              "declared_type": "u8",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            }
+          ]
+        }
+      },
+      "all_private_layouts_after": {
+        "WorldMapAuctionPhaseAccess": {
+          "kind": "struct",
+          "size": 157,
+          "alignment": 1,
+          "fields": [
+            {
+              "name": "pad",
+              "offset": 0,
+              "bit_offset": 0,
+              "width_bits": 1248,
+              "declaration_offset": 39,
+              "declared_type": "u8",
+              "array_count": 156,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "auctionPhaseBit",
+              "offset": 156,
+              "bit_offset": 0,
+              "width_bits": 1,
+              "declaration_offset": 53,
+              "declared_type": "u8",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            }
+          ]
+        }
+      },
+      "macro_blocks_unchanged": 0
+    },
+    {
+      "owner": "WorldMap_ProcessNodeEventActions",
+      "original": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-naming/src/ov003/WorldMap_ProcessNodeEventActions.c",
+        "sha256": "e5e831e8a57cc545967808103c5dda7c530876ed7ff7effa7bdef01f5116855a",
+        "bytes": 1630
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/root_check/scratch/ov003/WorldMap_ProcessNodeEventActions.c",
+        "sha256": "b9eb918832bd4ee86928146bfae293f0e1939eddd8ab280bf1edaf3758d73f26",
+        "bytes": 1963
+      },
+      "identifier_edits": 25,
+      "edits": [
+        {
+          "offset": 35,
+          "end": 36,
+          "old": "E",
+          "new": "WorldMapNodeActionAccess"
+        },
+        {
+          "offset": 87,
+          "end": 88,
+          "old": "E",
+          "new": "WorldMapNodeActionAccess"
+        },
+        {
+          "offset": 105,
+          "end": 106,
+          "old": "G",
+          "new": "WorldMapNodeActionContextAccess"
+        },
+        {
+          "offset": 126,
+          "end": 127,
+          "old": "E",
+          "new": "WorldMapNodeActionAccess"
+        },
+        {
+          "offset": 129,
+          "end": 134,
+          "old": "p8360",
+          "new": "nodeEntries"
+        },
+        {
+          "offset": 138,
+          "end": 139,
+          "old": "G",
+          "new": "WorldMapNodeActionContextAccess"
+        },
+        {
+          "offset": 148,
+          "end": 149,
+          "old": "G",
+          "new": "WorldMapNodeActionContextAccess"
+        },
+        {
+          "offset": 501,
+          "end": 502,
+          "old": "a",
+          "new": "context"
+        },
+        {
+          "offset": 508,
+          "end": 509,
+          "old": "b",
+          "new": "nodeIndex"
+        },
+        {
+          "offset": 515,
+          "end": 516,
+          "old": "c",
+          "new": "allowActionSound"
+        },
+        {
+          "offset": 528,
+          "end": 529,
+          "old": "t",
+          "new": "queryResult"
+        },
+        {
+          "offset": 539,
+          "end": 540,
+          "old": "r",
+          "new": "actionResult"
+        },
+        {
+          "offset": 546,
+          "end": 547,
+          "old": "t",
+          "new": "queryResult"
+        },
+        {
+          "offset": 576,
+          "end": 577,
+          "old": "t",
+          "new": "queryResult"
+        },
+        {
+          "offset": 586,
+          "end": 587,
+          "old": "c",
+          "new": "allowActionSound"
+        },
+        {
+          "offset": 621,
+          "end": 622,
+          "old": "r",
+          "new": "actionResult"
+        },
+        {
+          "offset": 656,
+          "end": 657,
+          "old": "a",
+          "new": "context"
+        },
+        {
+          "offset": 664,
+          "end": 665,
+          "old": "t",
+          "new": "queryResult"
+        },
+        {
+          "offset": 677,
+          "end": 678,
+          "old": "r",
+          "new": "actionResult"
+        },
+        {
+          "offset": 719,
+          "end": 724,
+          "old": "p8360",
+          "new": "nodeEntries"
+        },
+        {
+          "offset": 725,
+          "end": 726,
+          "old": "b",
+          "new": "nodeIndex"
+        },
+        {
+          "offset": 1169,
+          "end": 1174,
+          "old": "p8360",
+          "new": "nodeEntries"
+        },
+        {
+          "offset": 1175,
+          "end": 1176,
+          "old": "b",
+          "new": "nodeIndex"
+        },
+        {
+          "offset": 1574,
+          "end": 1575,
+          "old": "a",
+          "new": "context"
+        },
+        {
+          "offset": 1625,
+          "end": 1626,
+          "old": "r",
+          "new": "actionResult"
+        }
+      ],
+      "strict_projection_and_inverse": true,
+      "all_private_layouts_before": {
+        "E": {
+          "kind": "struct",
+          "size": 48,
+          "alignment": 4,
+          "fields": [
+            {
+              "name": "pad",
+              "offset": 0,
+              "bit_offset": 0,
+              "width_bits": 160,
+              "declaration_offset": 42,
+              "declared_type": "u8",
+              "array_count": 20,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "kind",
+              "offset": 20,
+              "bit_offset": 0,
+              "width_bits": 32,
+              "declaration_offset": 57,
+              "declared_type": "s32",
+              "array_count": null,
+              "signed": true,
+              "nested": null
+            },
+            {
+              "name": "pad2",
+              "offset": 24,
+              "bit_offset": 0,
+              "width_bits": 192,
+              "declaration_offset": 66,
+              "declared_type": "u8",
+              "array_count": 24,
+              "signed": false,
+              "nested": null
+            }
+          ]
+        },
+        "G": {
+          "kind": "struct",
+          "size": 33636,
+          "alignment": 4,
+          "fields": [
+            {
+              "name": "pad0",
+              "offset": 0,
+              "bit_offset": 0,
+              "width_bits": 269056,
+              "declaration_offset": 112,
+              "declared_type": "u8",
+              "array_count": 33632,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "p8360",
+              "offset": 33632,
+              "bit_offset": 0,
+              "width_bits": 32,
+              "declaration_offset": 129,
+              "declared_type": "E*",
+              "array_count": null,
+              "signed": null,
+              "nested": null
+            }
+          ]
+        }
+      },
+      "all_private_layouts_after": {
+        "WorldMapNodeActionAccess": {
+          "kind": "struct",
+          "size": 48,
+          "alignment": 4,
+          "fields": [
+            {
+              "name": "pad",
+              "offset": 0,
+              "bit_offset": 0,
+              "width_bits": 160,
+              "declaration_offset": 65,
+              "declared_type": "u8",
+              "array_count": 20,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "kind",
+              "offset": 20,
+              "bit_offset": 0,
+              "width_bits": 32,
+              "declaration_offset": 80,
+              "declared_type": "s32",
+              "array_count": null,
+              "signed": true,
+              "nested": null
+            },
+            {
+              "name": "pad2",
+              "offset": 24,
+              "bit_offset": 0,
+              "width_bits": 192,
+              "declaration_offset": 89,
+              "declared_type": "u8",
+              "array_count": 24,
+              "signed": false,
+              "nested": null
+            }
+          ]
+        },
+        "WorldMapNodeActionContextAccess": {
+          "kind": "struct",
+          "size": 33636,
+          "alignment": 4,
+          "fields": [
+            {
+              "name": "pad0",
+              "offset": 0,
+              "bit_offset": 0,
+              "width_bits": 269056,
+              "declaration_offset": 188,
+              "declared_type": "u8",
+              "array_count": 33632,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "nodeEntries",
+              "offset": 33632,
+              "bit_offset": 0,
+              "width_bits": 32,
+              "declaration_offset": 228,
+              "declared_type": "WorldMapNodeActionAccess*",
+              "array_count": null,
+              "signed": null,
+              "nested": null
+            }
+          ]
+        }
+      },
+      "macro_blocks_unchanged": 0
+    },
+    {
+      "owner": "WorldMap_ProcessPendingActions",
+      "original": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-naming/src/ov003/WorldMap_ProcessPendingActions.c",
+        "sha256": "234b26819107138701f2116597da5c93d60124e3351e93cffd9b8f22712aae8f",
+        "bytes": 3829
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/root_check/scratch/ov003/WorldMap_ProcessPendingActions.c",
+        "sha256": "0dbc1cbea9f5c1b560c4f0c7def492d2a56460271c0bbece31fe5732e251b411",
+        "bytes": 4440
+      },
+      "identifier_edits": 53,
+      "edits": [
+        {
+          "offset": 35,
+          "end": 36,
+          "old": "P",
+          "new": "WorldMapAuctionPhaseAccess"
+        },
+        {
+          "offset": 56,
+          "end": 58,
+          "old": "f0",
+          "new": "auctionPhaseBit"
+        },
+        {
+          "offset": 66,
+          "end": 67,
+          "old": "P",
+          "new": "WorldMapAuctionPhaseAccess"
+        },
+        {
+          "offset": 84,
+          "end": 85,
+          "old": "G",
+          "new": "WorldMapPendingActionAccess"
+        },
+        {
+          "offset": 137,
+          "end": 138,
+          "old": "G",
+          "new": "WorldMapPendingActionAccess"
+        },
+        {
+          "offset": 147,
+          "end": 148,
+          "old": "G",
+          "new": "WorldMapPendingActionAccess"
+        },
+        {
+          "offset": 168,
+          "end": 169,
+          "old": "P",
+          "new": "WorldMapAuctionPhaseAccess"
+        },
+        {
+          "offset": 1159,
+          "end": 1160,
+          "old": "a",
+          "new": "context"
+        },
+        {
+          "offset": 1166,
+          "end": 1167,
+          "old": "b",
+          "new": "querySelector"
+        },
+        {
+          "offset": 1173,
+          "end": 1174,
+          "old": "c",
+          "new": "queryResult"
+        },
+        {
+          "offset": 1202,
+          "end": 1207,
+          "old": "saved",
+          "new": "savedUpdateState"
+        },
+        {
+          "offset": 1232,
+          "end": 1233,
+          "old": "P",
+          "new": "WorldMapAuctionPhaseAccess"
+        },
+        {
+          "offset": 1235,
+          "end": 1236,
+          "old": "p",
+          "new": "auctionSave"
+        },
+        {
+          "offset": 1246,
+          "end": 1247,
+          "old": "r",
+          "new": "pendingUiFlags"
+        },
+        {
+          "offset": 1257,
+          "end": 1258,
+          "old": "t",
+          "new": "sceneSelector"
+        },
+        {
+          "offset": 1268,
+          "end": 1271,
+          "old": "bit",
+          "new": "musicFlag"
+        },
+        {
+          "offset": 1277,
+          "end": 1278,
+          "old": "p",
+          "new": "auctionSave"
+        },
+        {
+          "offset": 1302,
+          "end": 1303,
+          "old": "r",
+          "new": "pendingUiFlags"
+        },
+        {
+          "offset": 1331,
+          "end": 1332,
+          "old": "r",
+          "new": "pendingUiFlags"
+        },
+        {
+          "offset": 1349,
+          "end": 1352,
+          "old": "bit",
+          "new": "musicFlag"
+        },
+        {
+          "offset": 1355,
+          "end": 1356,
+          "old": "r",
+          "new": "pendingUiFlags"
+        },
+        {
+          "offset": 1374,
+          "end": 1377,
+          "old": "bit",
+          "new": "musicFlag"
+        },
+        {
+          "offset": 1415,
+          "end": 1416,
+          "old": "a",
+          "new": "context"
+        },
+        {
+          "offset": 1815,
+          "end": 1816,
+          "old": "a",
+          "new": "context"
+        },
+        {
+          "offset": 1842,
+          "end": 1845,
+          "old": "bit",
+          "new": "musicFlag"
+        },
+        {
+          "offset": 1879,
+          "end": 1880,
+          "old": "a",
+          "new": "context"
+        },
+        {
+          "offset": 1966,
+          "end": 1971,
+          "old": "saved",
+          "new": "savedUpdateState"
+        },
+        {
+          "offset": 1989,
+          "end": 1994,
+          "old": "saved",
+          "new": "savedUpdateState"
+        },
+        {
+          "offset": 2100,
+          "end": 2101,
+          "old": "p",
+          "new": "auctionSave"
+        },
+        {
+          "offset": 2103,
+          "end": 2105,
+          "old": "f0",
+          "new": "auctionPhaseBit"
+        },
+        {
+          "offset": 2455,
+          "end": 2456,
+          "old": "b",
+          "new": "querySelector"
+        },
+        {
+          "offset": 2510,
+          "end": 2511,
+          "old": "c",
+          "new": "queryResult"
+        },
+        {
+          "offset": 2528,
+          "end": 2529,
+          "old": "b",
+          "new": "querySelector"
+        },
+        {
+          "offset": 2546,
+          "end": 2547,
+          "old": "c",
+          "new": "queryResult"
+        },
+        {
+          "offset": 2748,
+          "end": 2749,
+          "old": "t",
+          "new": "sceneSelector"
+        },
+        {
+          "offset": 2781,
+          "end": 2782,
+          "old": "t",
+          "new": "sceneSelector"
+        },
+        {
+          "offset": 2812,
+          "end": 2813,
+          "old": "t",
+          "new": "sceneSelector"
+        },
+        {
+          "offset": 2902,
+          "end": 2903,
+          "old": "a",
+          "new": "context"
+        },
+        {
+          "offset": 2978,
+          "end": 2979,
+          "old": "a",
+          "new": "context"
+        },
+        {
+          "offset": 3007,
+          "end": 3008,
+          "old": "a",
+          "new": "context"
+        },
+        {
+          "offset": 3110,
+          "end": 3111,
+          "old": "a",
+          "new": "context"
+        },
+        {
+          "offset": 3172,
+          "end": 3173,
+          "old": "t",
+          "new": "sceneSelector"
+        },
+        {
+          "offset": 3205,
+          "end": 3206,
+          "old": "t",
+          "new": "sceneSelector"
+        },
+        {
+          "offset": 3320,
+          "end": 3321,
+          "old": "a",
+          "new": "context"
+        },
+        {
+          "offset": 3346,
+          "end": 3347,
+          "old": "a",
+          "new": "context"
+        },
+        {
+          "offset": 3365,
+          "end": 3366,
+          "old": "t",
+          "new": "sceneSelector"
+        },
+        {
+          "offset": 3423,
+          "end": 3424,
+          "old": "a",
+          "new": "context"
+        },
+        {
+          "offset": 3426,
+          "end": 3427,
+          "old": "t",
+          "new": "sceneSelector"
+        },
+        {
+          "offset": 3554,
+          "end": 3555,
+          "old": "a",
+          "new": "context"
+        },
+        {
+          "offset": 3598,
+          "end": 3599,
+          "old": "a",
+          "new": "context"
+        },
+        {
+          "offset": 3634,
+          "end": 3635,
+          "old": "a",
+          "new": "context"
+        },
+        {
+          "offset": 3695,
+          "end": 3700,
+          "old": "saved",
+          "new": "savedUpdateState"
+        },
+        {
+          "offset": 3714,
+          "end": 3719,
+          "old": "saved",
+          "new": "savedUpdateState"
+        }
+      ],
+      "strict_projection_and_inverse": true,
+      "all_private_layouts_before": {
+        "P": {
+          "kind": "struct",
+          "size": 157,
+          "alignment": 1,
+          "fields": [
+            {
+              "name": "pad",
+              "offset": 0,
+              "bit_offset": 0,
+              "width_bits": 1248,
+              "declaration_offset": 42,
+              "declared_type": "u8",
+              "array_count": 156,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "f0",
+              "offset": 156,
+              "bit_offset": 0,
+              "width_bits": 1,
+              "declaration_offset": 56,
+              "declared_type": "u8",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            }
+          ]
+        },
+        "G": {
+          "kind": "struct",
+          "size": 33684,
+          "alignment": 1,
+          "fields": [
+            {
+              "name": "pad0",
+              "offset": 0,
+              "bit_offset": 0,
+              "width_bits": 269448,
+              "declaration_offset": 91,
+              "declared_type": "u8",
+              "array_count": 33681,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "b8391",
+              "offset": 33681,
+              "bit_offset": 0,
+              "width_bits": 8,
+              "declaration_offset": 108,
+              "declared_type": "s8",
+              "array_count": null,
+              "signed": true,
+              "nested": null
+            },
+            {
+              "name": "b8392",
+              "offset": 33682,
+              "bit_offset": 0,
+              "width_bits": 8,
+              "declaration_offset": 118,
+              "declared_type": "s8",
+              "array_count": null,
+              "signed": true,
+              "nested": null
+            },
+            {
+              "name": "b8393",
+              "offset": 33683,
+              "bit_offset": 0,
+              "width_bits": 8,
+              "declaration_offset": 128,
+              "declared_type": "s8",
+              "array_count": null,
+              "signed": true,
+              "nested": null
+            }
+          ]
+        }
+      },
+      "all_private_layouts_after": {
+        "WorldMapAuctionPhaseAccess": {
+          "kind": "struct",
+          "size": 157,
+          "alignment": 1,
+          "fields": [
+            {
+              "name": "pad",
+              "offset": 0,
+              "bit_offset": 0,
+              "width_bits": 1248,
+              "declaration_offset": 67,
+              "declared_type": "u8",
+              "array_count": 156,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "auctionPhaseBit",
+              "offset": 156,
+              "bit_offset": 0,
+              "width_bits": 1,
+              "declaration_offset": 81,
+              "declared_type": "u8",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            }
+          ]
+        },
+        "WorldMapPendingActionAccess": {
+          "kind": "struct",
+          "size": 33684,
+          "alignment": 1,
+          "fields": [
+            {
+              "name": "pad0",
+              "offset": 0,
+              "bit_offset": 0,
+              "width_bits": 269448,
+              "declaration_offset": 180,
+              "declared_type": "u8",
+              "array_count": 33681,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "b8391",
+              "offset": 33681,
+              "bit_offset": 0,
+              "width_bits": 8,
+              "declaration_offset": 197,
+              "declared_type": "s8",
+              "array_count": null,
+              "signed": true,
+              "nested": null
+            },
+            {
+              "name": "b8392",
+              "offset": 33682,
+              "bit_offset": 0,
+              "width_bits": 8,
+              "declaration_offset": 207,
+              "declared_type": "s8",
+              "array_count": null,
+              "signed": true,
+              "nested": null
+            },
+            {
+              "name": "b8393",
+              "offset": 33683,
+              "bit_offset": 0,
+              "width_bits": 8,
+              "declaration_offset": 217,
+              "declared_type": "s8",
+              "array_count": null,
+              "signed": true,
+              "nested": null
+            }
+          ]
+        }
+      },
+      "macro_blocks_unchanged": 0
+    },
+    {
+      "owner": "WorldMap_ResetAuctionPhaseFlags",
+      "original": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-naming/src/ov003/WorldMap_ResetAuctionPhaseFlags.c",
+        "sha256": "4410fb41bf361cec1ffd1595c08a1a538cdb344fd1d5a643d18f3fa00095131f",
+        "bytes": 1735
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/root_check/scratch/ov003/WorldMap_ResetAuctionPhaseFlags.c",
+        "sha256": "2449f1834210dc388186ca841ea09416ff80fb7edef4aea2f37922cdd006cf50",
+        "bytes": 1800
+      },
+      "identifier_edits": 7,
+      "edits": [
+        {
+          "offset": 327,
+          "end": 328,
+          "old": "f",
+          "new": "groupFlags"
+        },
+        {
+          "offset": 360,
+          "end": 361,
+          "old": "g",
+          "new": "auctionSave"
+        },
+        {
+          "offset": 417,
+          "end": 418,
+          "old": "f",
+          "new": "groupFlags"
+        },
+        {
+          "offset": 421,
+          "end": 422,
+          "old": "g",
+          "new": "auctionSave"
+        },
+        {
+          "offset": 439,
+          "end": 440,
+          "old": "f",
+          "new": "groupFlags"
+        },
+        {
+          "offset": 459,
+          "end": 460,
+          "old": "f",
+          "new": "groupFlags"
+        },
+        {
+          "offset": 479,
+          "end": 480,
+          "old": "f",
+          "new": "groupFlags"
+        }
+      ],
+      "strict_projection_and_inverse": true,
+      "all_private_layouts_before": {
+        "F": {
+          "kind": "struct",
+          "size": 1,
+          "alignment": 1,
+          "fields": [
+            {
+              "name": "f0",
+              "offset": 0,
+              "bit_offset": 0,
+              "width_bits": 1,
+              "declaration_offset": 42,
+              "declared_type": "u8",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "f1",
+              "offset": 0,
+              "bit_offset": 1,
+              "width_bits": 1,
+              "declaration_offset": 53,
+              "declared_type": "u8",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "rest",
+              "offset": 0,
+              "bit_offset": 2,
+              "width_bits": 6,
+              "declaration_offset": 64,
+              "declared_type": "u8",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            }
+          ]
+        }
+      },
+      "all_private_layouts_after": {
+        "F": {
+          "kind": "struct",
+          "size": 1,
+          "alignment": 1,
+          "fields": [
+            {
+              "name": "f0",
+              "offset": 0,
+              "bit_offset": 0,
+              "width_bits": 1,
+              "declaration_offset": 42,
+              "declared_type": "u8",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "f1",
+              "offset": 0,
+              "bit_offset": 1,
+              "width_bits": 1,
+              "declaration_offset": 53,
+              "declared_type": "u8",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "rest",
+              "offset": 0,
+              "bit_offset": 2,
+              "width_bits": 6,
+              "declaration_offset": 64,
+              "declared_type": "u8",
+              "array_count": null,
+              "signed": false,
+              "nested": null
+            }
+          ]
+        }
+      },
+      "macro_blocks_unchanged": 0
+    },
+    {
+      "owner": "WorldMap_SeedAuctionBidderList",
+      "original": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-naming/src/ov003/WorldMap_SeedAuctionBidderList.c",
+        "sha256": "dbbc430704c5218761a7e18dc10ac438815ec9f6c922f794058f3f9bca626128",
+        "bytes": 543
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/root_check/scratch/ov003/WorldMap_SeedAuctionBidderList.c",
+        "sha256": "7be3f246e91ee85cf941a98a06e7643894ef981e85bdf7adf48a6d756a1b174d",
+        "bytes": 820
+      },
+      "identifier_edits": 18,
+      "edits": [
+        {
+          "offset": 35,
+          "end": 36,
+          "old": "G",
+          "new": "WorldMapBidderListLimitsAccess"
+        },
+        {
+          "offset": 59,
+          "end": 64,
+          "old": "w88ac",
+          "new": "bidderCountTarget"
+        },
+        {
+          "offset": 70,
+          "end": 75,
+          "old": "w88b0",
+          "new": "bidderCountLimit"
+        },
+        {
+          "offset": 79,
+          "end": 80,
+          "old": "G",
+          "new": "WorldMapBidderListLimitsAccess"
+        },
+        {
+          "offset": 97,
+          "end": 98,
+          "old": "R",
+          "new": "WorldMapGroupSeedAccess"
+        },
+        {
+          "offset": 123,
+          "end": 124,
+          "old": "R",
+          "new": "WorldMapGroupSeedAccess"
+        },
+        {
+          "offset": 133,
+          "end": 134,
+          "old": "G",
+          "new": "WorldMapBidderListLimitsAccess"
+        },
+        {
+          "offset": 154,
+          "end": 155,
+          "old": "R",
+          "new": "WorldMapGroupSeedAccess"
+        },
+        {
+          "offset": 277,
+          "end": 278,
+          "old": "R",
+          "new": "WorldMapGroupSeedAccess"
+        },
+        {
+          "offset": 280,
+          "end": 281,
+          "old": "r",
+          "new": "groupSeed"
+        },
+        {
+          "offset": 316,
+          "end": 321,
+          "old": "w88ac",
+          "new": "bidderCountTarget"
+        },
+        {
+          "offset": 324,
+          "end": 325,
+          "old": "r",
+          "new": "groupSeed"
+        },
+        {
+          "offset": 348,
+          "end": 353,
+          "old": "w88b0",
+          "new": "bidderCountLimit"
+        },
+        {
+          "offset": 356,
+          "end": 357,
+          "old": "r",
+          "new": "groupSeed"
+        },
+        {
+          "offset": 399,
+          "end": 400,
+          "old": "r",
+          "new": "groupSeed"
+        },
+        {
+          "offset": 443,
+          "end": 444,
+          "old": "r",
+          "new": "groupSeed"
+        },
+        {
+          "offset": 487,
+          "end": 488,
+          "old": "r",
+          "new": "groupSeed"
+        },
+        {
+          "offset": 531,
+          "end": 532,
+          "old": "r",
+          "new": "groupSeed"
+        }
+      ],
+      "strict_projection_and_inverse": true,
+      "all_private_layouts_before": {
+        "G": {
+          "kind": "struct",
+          "size": 34996,
+          "alignment": 4,
+          "fields": [
+            {
+              "name": "pad",
+              "offset": 0,
+              "bit_offset": 0,
+              "width_bits": 279904,
+              "declaration_offset": 42,
+              "declared_type": "u8",
+              "array_count": 34988,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "w88ac",
+              "offset": 34988,
+              "bit_offset": 0,
+              "width_bits": 32,
+              "declaration_offset": 59,
+              "declared_type": "s32",
+              "array_count": null,
+              "signed": true,
+              "nested": null
+            },
+            {
+              "name": "w88b0",
+              "offset": 34992,
+              "bit_offset": 0,
+              "width_bits": 32,
+              "declaration_offset": 70,
+              "declared_type": "s32",
+              "array_count": null,
+              "signed": true,
+              "nested": null
+            }
+          ]
+        },
+        "R": {
+          "kind": "struct",
+          "size": 12,
+          "alignment": 1,
+          "fields": [
+            {
+              "name": "pad",
+              "offset": 0,
+              "bit_offset": 0,
+              "width_bits": 48,
+              "declaration_offset": 104,
+              "declared_type": "u8",
+              "array_count": 6,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "b",
+              "offset": 6,
+              "bit_offset": 0,
+              "width_bits": 48,
+              "declaration_offset": 115,
+              "declared_type": "u8",
+              "array_count": 6,
+              "signed": false,
+              "nested": null
+            }
+          ]
+        }
+      },
+      "all_private_layouts_after": {
+        "WorldMapBidderListLimitsAccess": {
+          "kind": "struct",
+          "size": 34996,
+          "alignment": 4,
+          "fields": [
+            {
+              "name": "pad",
+              "offset": 0,
+              "bit_offset": 0,
+              "width_bits": 279904,
+              "declaration_offset": 71,
+              "declared_type": "u8",
+              "array_count": 34988,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "bidderCountTarget",
+              "offset": 34988,
+              "bit_offset": 0,
+              "width_bits": 32,
+              "declaration_offset": 88,
+              "declared_type": "s32",
+              "array_count": null,
+              "signed": true,
+              "nested": null
+            },
+            {
+              "name": "bidderCountLimit",
+              "offset": 34992,
+              "bit_offset": 0,
+              "width_bits": 32,
+              "declaration_offset": 111,
+              "declared_type": "s32",
+              "array_count": null,
+              "signed": true,
+              "nested": null
+            }
+          ]
+        },
+        "WorldMapGroupSeedAccess": {
+          "kind": "struct",
+          "size": 12,
+          "alignment": 1,
+          "fields": [
+            {
+              "name": "pad",
+              "offset": 0,
+              "bit_offset": 0,
+              "width_bits": 48,
+              "declaration_offset": 207,
+              "declared_type": "u8",
+              "array_count": 6,
+              "signed": false,
+              "nested": null
+            },
+            {
+              "name": "b",
+              "offset": 6,
+              "bit_offset": 0,
+              "width_bits": 48,
+              "declaration_offset": 218,
+              "declared_type": "u8",
+              "array_count": 6,
+              "signed": false,
+              "nested": null
+            }
+          ]
+        }
+      },
+      "macro_blocks_unchanged": 0
+    },
+    {
+      "owner": "WorldMap_TryAddAssignedBidder",
+      "original": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-naming/src/ov003/WorldMap_TryAddAssignedBidder.c",
+        "sha256": "f49f2f2337beae49751199c8d9985b64ada260762a24737c7856ec0f49b653e4",
+        "bytes": 332
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/root_check/scratch/ov003/WorldMap_TryAddAssignedBidder.c",
+        "sha256": "9c129e6ebed02689a590f4d2c1223e1b5f2feb2079d71bd3221a07ff69df8f1d",
+        "bytes": 412
+      },
+      "identifier_edits": 8,
+      "edits": [
+        {
+          "offset": 168,
+          "end": 169,
+          "old": "a",
+          "new": "assignmentSlot"
+        },
+        {
+          "offset": 181,
+          "end": 182,
+          "old": "r",
+          "new": "bidderId"
+        },
+        {
+          "offset": 192,
+          "end": 193,
+          "old": "a",
+          "new": "assignmentSlot"
+        },
+        {
+          "offset": 230,
+          "end": 231,
+          "old": "a",
+          "new": "assignmentSlot"
+        },
+        {
+          "offset": 251,
+          "end": 252,
+          "old": "r",
+          "new": "bidderId"
+        },
+        {
+          "offset": 269,
+          "end": 270,
+          "old": "a",
+          "new": "assignmentSlot"
+        },
+        {
+          "offset": 281,
+          "end": 282,
+          "old": "r",
+          "new": "bidderId"
+        },
+        {
+          "offset": 326,
+          "end": 327,
+          "old": "r",
+          "new": "bidderId"
+        }
+      ],
+      "strict_projection_and_inverse": true,
+      "all_private_layouts_before": {},
+      "all_private_layouts_after": {},
+      "macro_blocks_unchanged": 0
+    }
+  ],
+  "total_identifier_edits": 408,
+  "productive": 11,
+  "noops": [],
+  "method": "Own prior ARM32 source-token layout and independent lexical-scope/member/type/cast projection. Scratch bytes read only after deriving exact edits; strict inverse and every retained private numeric layout checked. Root token/AST/native result pinned,not rerun.",
+  "compiler_rebind_native_Git_cache_production_actions": 0,
+  "python": {
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "resolved": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+  }
+}
