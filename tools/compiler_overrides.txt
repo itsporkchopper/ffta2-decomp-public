@@ -13,7 +13,7 @@
 UnitActor_QueueTurnByUnit 2.0/sp1p6
 StdFormat_FormatVaList 2.0/sp1p2
 # 2026-11-16: sp1p6 matches current source; sp1p5 differs by 5.
-func_ov007_0213a70c 2.0/sp1p6
+MenuWidget_DrawUnitPreviewListRow 2.0/sp1p6
 # 2026-11-16: this candidate matches sp1p6; sp1p5 scores 137.
 func_020fb4c4 2.0/sp1p6
 # 2026-11-17: declaration-order candidate matches sp1p6; sp1p5 differs by 7.
