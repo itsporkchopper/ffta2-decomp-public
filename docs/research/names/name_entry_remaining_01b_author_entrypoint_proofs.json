@@ -1,0 +1,64 @@
+{
+  "status": "HOLD_WITH_STRONGER_QUALIFIED_CALLER_AND_SAVED_STATE_PROOF",
+  "table": {
+    "path": "build/research/names/naming-pass1/ov012_remaining_01b_author/entrypoint_out.tsv",
+    "sha256": "05bd6402af31b590769af4eec0a95b0345592a2ebff7f3065c8aa5f6217b6d55",
+    "bytes": 535
+  },
+  "source": {
+    "owner": "func_ov012_02132fc0",
+    "source": {
+      "path": "src/ov012/func_ov012_02132fc0.c",
+      "sha256": "e03211c0c620d82d51d4a1b0a27cc5bee5d7781edc03cb1cb0034bab3cfbe5fb",
+      "bytes": 3285
+    },
+    "copy": {
+      "path": "build/research/names/naming-pass1/ov012_remaining_01b_author/sources/src/ov012/func_ov012_02132fc0.c",
+      "sha256": "e03211c0c620d82d51d4a1b0a27cc5bee5d7781edc03cb1cb0034bab3cfbe5fb",
+      "bytes": 3285
+    },
+    "brief": {
+      "path": "build/research/names/naming-pass1/ov012_entrypoint_01_current_brief/func_ov012_02132fc0.txt",
+      "sha256": "8e2e0b6a148c1606b717e45a83ebc3721df09fccd2ca227376da16eb449a7679",
+      "bytes": 494
+    }
+  },
+  "caller_findings": [
+    {
+      "owner": "func_021132ac",
+      "finding": "Explicitly loads absolute slot12, routes default states to OV012 entry, unloads and requests scene2 when entry returns state1. Callee C prototype is void(void); actual state-pointer register contract must remain."
+    },
+    {
+      "owner": "func_020da84c",
+      "finding": "Explicitly loads slot2 and routes default states to Setup_SequenceStep. Numeric target2132fc0 is shared across overlays; not evidence of an exclusive OV012 incoming caller."
+    }
+  ],
+  "state_write": {
+    "thunk": "func_02093e0c",
+    "receiver": "func_020d3bd0",
+    "actual_receiver_body": "SaveData_GetEventState()[1] = v;",
+    "width": "u16",
+    "constants": [
+      "0x2a",
+      "0x67"
+    ],
+    "limit": "No-arg thunk declaration preserved; specific meaning and eventual consumption of these saved values is unproved"
+  },
+  "known_whole_operation": "Resource/script-queue scene state machine: heap/message/system-table setup, queue start/poll/destroy, raw saved-state changes, second table-derived handoff, resource teardown.",
+  "precise_gap": "Establish complete event-state code/program/scene consumer contract identifying what the scene actually performs; overlay12 colocation with CharaMake UI is insufficient.",
+  "next_minimal_lead": "Qualified consumers of SaveData_GetEventState()[1] for values0x2a/0x67 and their actual event resources; request Root briefs before reading new bodies.",
+  "prior_entry_deferral": [
+    {
+      "symbol": "func_ov012_02132fc0",
+      "prior_deferral_row": {
+        "symbol": "func_ov012_02132fc0",
+        "module": "ov012",
+        "address": "0x2132fc0",
+        "size": "0x220",
+        "classification": "ambiguous_scene_or_external_role_without_current_ov012_function_anchor",
+        "disposition": "metadata_deferred_not_a_naming_drop",
+        "reason": "Existing ambiguous external-root case retained."
+      }
+    }
+  ]
+}

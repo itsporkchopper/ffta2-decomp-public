@@ -1,0 +1,67 @@
+{
+  "name_entry_transition_data_01_author_copy_loop_precision.json": {
+    "original": "build/research/names/naming-pass1/ov012_data_recon_01/author/copy_loop_precision.json",
+    "bytes": 718,
+    "sha256": "2efc9d7f590dc59a57b01636e87139099de2e588ad13f02deb4991ee7c68a22b"
+  },
+  "name_entry_transition_data_01_author_evidence.md": {
+    "original": "build/research/names/naming-pass1/ov012_data_recon_01/author/evidence.md",
+    "bytes": 7372,
+    "sha256": "97fde99eb1c4b58ab2e943a3e24425b4917a577995a8b9d174350347ce452efc"
+  },
+  "name_entry_transition_data_01_author_namespace_history.json": {
+    "original": "build/research/names/naming-pass1/ov012_data_recon_01/author/namespace_history.json",
+    "bytes": 12299,
+    "sha256": "3de63809ec3fa95d6c7abe76028d0ce2294aae6686422541a742b7c0aa91af3e"
+  },
+  "name_entry_transition_data_01_author_proofs.json": {
+    "original": "build/research/names/naming-pass1/ov012_data_recon_01/author/proofs.json",
+    "bytes": 81094,
+    "sha256": "71228a664657f25038509ff1d78fd8539d8e10dd0f9ad27442098b3ba8d040b9"
+  },
+  "name_entry_transition_data_01_author_report.md": {
+    "original": "build/research/names/naming-pass1/ov012_data_recon_01/author/report.md",
+    "bytes": 422,
+    "sha256": "29fe3de0fe67c3a7833f8002432875aa234333cd5f113a8a262b486ac0422cfa"
+  },
+  "name_entry_transition_data_01_author_requirements.json": {
+    "original": "build/research/names/naming-pass1/ov012_data_recon_01/author/requirements.json",
+    "bytes": 2413,
+    "sha256": "0a0905e3335763bb7e72c477846f0a89b4f715f248b590dc7c41e2ac5976fd8d"
+  },
+  "name_entry_transition_data_01_author_unresolved.tsv": {
+    "original": "build/research/names/naming-pass1/ov012_data_recon_01/author/unresolved.tsv",
+    "bytes": 570,
+    "sha256": "281cc0620719ad3afd32a1f13f042bff51fffa657da1ca4795a952dcae1313f0"
+  },
+  "name_entry_transition_data_01_ov012_data_recon_01_deferred.tsv": {
+    "original": "build/research/names/naming-pass1/ov012_data_recon_01/deferred.tsv",
+    "bytes": 3810,
+    "sha256": "ca622a83fcc4fbffa8a60261e74f746391bf5b83ee4e7c8ffe49c9369320a88e"
+  },
+  "name_entry_transition_data_01_proofs.json": {
+    "original": "build/research/names/naming-pass1/ov012_data_recon_01/independent_b1/proofs.json",
+    "bytes": 105382,
+    "sha256": "08113f0edbe3df52717fbdf0bfe91495686d79cf3ca1a4f5691806664726c3de"
+  },
+  "name_entry_transition_data_01_report.md": {
+    "original": "build/research/names/naming-pass1/ov012_data_recon_01/independent_b1/report.md",
+    "bytes": 1929,
+    "sha256": "f7da0525304acf4369527ce3bc9ca67da0c50e43d1b30e8d016e36d8c5d250b4"
+  },
+  "name_entry_transition_data_01_requirements.json": {
+    "original": "build/research/names/naming-pass1/ov012_data_recon_01/independent_b1/requirements.json",
+    "bytes": 2402,
+    "sha256": "d89df71540c21b3aead91120f48f053dea2c41f629e5e69df37440d8838a8bda"
+  },
+  "name_entry_transition_data_01_reviewed.tsv": {
+    "original": "build/research/names/naming-pass1/ov012_data_recon_01/independent_b1/reviewed.tsv",
+    "bytes": 1908,
+    "sha256": "7e241f38b21df3ff1c165a9809ff88d3c1d4cd78f5754a2e461abeb29506027c"
+  },
+  "name_entry_transition_data_01_verdict.json": {
+    "original": "build/research/names/naming-pass1/ov012_data_recon_01/independent_b1/verdict.json",
+    "bytes": 1069,
+    "sha256": "ea9b5115cf83a4ed91b56d7c6bc0e78029468939a06ef1f8c42138a879e26dd0"
+  }
+}

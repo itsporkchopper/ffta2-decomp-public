@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "decision": "approve_exact_four_aliases_retain_two_holds",
+  "reviewed_table": {
+    "path": "build/research/names/naming-pass1/ov012_data_recon_01/independent_b1/reviewed.tsv",
+    "sha256": "7e241f38b21df3ff1c165a9809ff88d3c1d4cd78f5754a2e461abeb29506027c",
+    "bytes": 1908
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ov012_data_recon_01/independent_b1/proofs.json",
+    "sha256": "08113f0edbe3df52717fbdf0bfe91495686d79cf3ca1a4f5691806664726c3de",
+    "bytes": 105382
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/ov012_data_recon_01/independent_b1/report.md",
+    "sha256": "f7da0525304acf4369527ce3bc9ca67da0c50e43d1b30e8d016e36d8c5d250b4",
+    "bytes": 1929
+  },
+  "requirements": {
+    "path": "build/research/names/naming-pass1/ov012_data_recon_01/independent_b1/requirements.json",
+    "sha256": "d89df71540c21b3aead91120f48f053dea2c41f629e5e69df37440d8838a8bda",
+    "bytes": 2402
+  },
+  "accepted": 4,
+  "fixes": 0,
+  "holds": 2,
+  "compiler_native_runs": 0,
+  "production_writes": false
+}

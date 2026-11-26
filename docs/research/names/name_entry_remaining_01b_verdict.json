@@ -1,0 +1,115 @@
+{
+  "status": "PASS",
+  "decision": "APPROVE12_NAME_PAIRS_WITH_REASON_ONLY_PRECISIONS_AND_ENDORSE_SEPARATE_ENTRY_HOLD",
+  "blockers": [],
+  "supported_functions": 12,
+  "name_fixes": 0,
+  "supported_reason_precisions": 3,
+  "globals": 0,
+  "separate_entry_holds": 1,
+  "reviewed": {
+    "path": "build/research/names/naming-pass1/ov012_remaining_01b_independent_review8/reviewed.tsv",
+    "sha256": "4b2eef1176be1ba850119b7ead7b63b4c5c21e3959ce15a3da758dc8b112df95",
+    "bytes": 3558
+  },
+  "separate_hold_verdict": {
+    "path": "build/research/names/naming-pass1/ov012_remaining_01b_independent_review8/entry_hold_verdict.json",
+    "sha256": "9d0a6c27e861a252b6abb39714262f0a89eb68b6bfeb25096f6122fdfccd0d2e",
+    "bytes": 1250
+  },
+  "erratum": {
+    "path": "build/research/names/naming-pass1/ov012_remaining_01b_independent_review8/erratum.json",
+    "sha256": "28a14f0dedb4c5756ca8a6c62048d4350b398173fbf8206d7dbdbf70992f36d9",
+    "bytes": 5307
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ov012_remaining_01b_independent_review8/proofs.json",
+    "sha256": "a197b5ba5e3bba9eff82f8160233aec4c4aec06ae386d9730904deb898659f23",
+    "bytes": 86958
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/ov012_remaining_01b_independent_review8/report.md",
+    "sha256": "e697b109349fc333209c2c37a98b0f323536649d192b63fa1794f93adec99761",
+    "bytes": 3077
+  },
+  "requirements": {
+    "path": "build/research/names/naming-pass1/ov012_remaining_01b_independent_review8/requirements.json",
+    "sha256": "7e6b865578c4ff1e34ccda69ce188b861f5a5842a6cf9bf18133432799ef55de",
+    "bytes": 3910
+  },
+  "individual_decisions": [
+    {
+      "old": "func_ov012_02134f34",
+      "new": "NameEntry_UpdateLayoutSelectorVisuals",
+      "decision": "approve",
+      "reason": "Refreshes the three layout choices by hiding each base element and enabling the table-selected element for current selected layout and signed focus. Preserves exact raw IDs/bit22 writes, no child-wide visibility guarantee."
+    },
+    {
+      "old": "func_ov012_02134fd0",
+      "new": "NameEntry_SetLayoutSelectorSelection",
+      "decision": "approve",
+      "reason": "Changes the selected layout byte only for a different index below3, refreshes visuals, and when focus is not-1 moves focus and sends parent message0x13. No user-only, sound, or unchanged-selection notification claim."
+    },
+    {
+      "old": "func_ov012_02135050",
+      "new": "NameEntry_ProcessLayoutSelectorPadInput",
+      "decision": "approve",
+      "reason": "Processes pad input for the three-choice layout selector, honoring raw input gate/focus and forwarding navigation/command messages to parent; preserves partial stack message fields and key-edge versus repeat distinctions."
+    },
+    {
+      "old": "func_ov012_02135184",
+      "new": "NameEntry_AddLayoutSelectorHitRects",
+      "decision": "approve",
+      "reason": "Attempts to append three table-derived element rectangles to the parent hit-rectangle collection with mask4. Does not reset/register it;retains the signed-count16-entry upper refusal and original coordinate clipping,with unchecked negative count/missing-element behavior."
+    },
+    {
+      "old": "func_ov012_02135218",
+      "new": "NameEntry_HandleLayoutSelectorMessage",
+      "decision": "approve",
+      "reason": "Handles layout-selector UI messages: builds layout0xd, initializes selected layout/focus and parent link, appends3 hit rects, applies transition data, shows and handles existing hide/destroy paths. Raw flags/NULL assumptions and fallthrough remain."
+    },
+    {
+      "old": "func_ov012_021353d8",
+      "new": "NameEntry_CreateLayoutSelectorWindow",
+      "decision": "approve",
+      "reason": "Packages layout-selector arguments and requests UiObj_Create size0x94 with its message handler. Declared void prototype,physical unchangedr0 result to parent,and existing pool/allocation path are retained;no new allocation-extent or return-type claim."
+    },
+    {
+      "old": "func_ov012_02135420",
+      "new": "NameEntry_UpdateActionVisuals",
+      "decision": "approve",
+      "reason": "Refreshes the two action choices using the keyboard-variant byte, focus, independent alternate-visual bits and raw input gate. Preserves original fallback row selection, table bounds/bit shifts and direct visibility writes."
+    },
+    {
+      "old": "func_ov012_021354f0",
+      "new": "NameEntry_SetActionVisualVariant",
+      "decision": "approve",
+      "reason": "Changes the action visual-variant byte for a different index below2 and refreshes the two action visuals. Parent forwards its keyboard variant; this is not an action selection or input-policy setter."
+    },
+    {
+      "old": "func_ov012_02135588",
+      "new": "NameEntry_ProcessActionPadInput",
+      "decision": "approve",
+      "reason": "Processes action-window pad input using signed focus and raw input gate, sends parent command/navigation messages, and on accepted local focus change refreshes focus/notifies parent/plays effect8. Preserves unmatched-focus/key branches and partial messages."
+    },
+    {
+      "old": "func_ov012_02135790",
+      "new": "NameEntry_AddActionHitRects",
+      "decision": "approve",
+      "reason": "Appends two table-derived action rectangles to the parent hit-rectangle collection with mask4. Does not clear/register it or guarantee insertion when the existing16-entry capacity is exhausted."
+    },
+    {
+      "old": "func_ov012_02135828",
+      "new": "NameEntry_HandleActionWindowMessage",
+      "decision": "approve",
+      "reason": "Handles action-window UI messages: builds layout0xe, initializes variant/parent/focus, appends2 hit rects, starts with input blocked, applies transition data and existing show/hide/deferred-destroy behavior. No flag/lifetime/NULL repair."
+    },
+    {
+      "old": "func_ov012_021359c8",
+      "new": "NameEntry_CreateActionWindow",
+      "decision": "approve",
+      "reason": "Packages action-window arguments and requests UiObj_Create size0x98 with its message handler. Retains declared void/no-arg callback prototypes,physicalr0 forwarding and existing pool/allocation path;no allocation-extent or ABI repair."
+    }
+  ],
+  "root_application_or_gate_claimed": false
+}

@@ -1,0 +1,79 @@
+{
+  "status": "FROZEN_LAST12_SUPPORTED_SEPARATE_ENTRY_HELD_PENDING_INDEPENDENT_REVIEW",
+  "core": {
+    "out.tsv": {
+      "path": "build/research/names/naming-pass1/ov012_remaining_01b_author/out.tsv",
+      "sha256": "fee3d5224cf0e51759bcf2e101f8771b6b500629020840f33fa59f3e34ed8735",
+      "bytes": 3429
+    },
+    "entrypoint_out.tsv": {
+      "path": "build/research/names/naming-pass1/ov012_remaining_01b_author/entrypoint_out.tsv",
+      "sha256": "05bd6402af31b590769af4eec0a95b0345592a2ebff7f3065c8aa5f6217b6d55",
+      "bytes": 535
+    },
+    "capture.json": {
+      "path": "build/research/names/naming-pass1/ov012_remaining_01b_author/capture.json",
+      "sha256": "2070a667312d1bff95d7d2d35f6e29c66837a0a55ab6f058dfff67df181924a3",
+      "bytes": 123088
+    },
+    "primary_proofs.json": {
+      "path": "build/research/names/naming-pass1/ov012_remaining_01b_author/primary_proofs.json",
+      "sha256": "4a561bb207f27f7eb80aaa9995f417e3acba1e3c54b5f849c8cf252bd757f410",
+      "bytes": 147451
+    },
+    "entrypoint_proofs.json": {
+      "path": "build/research/names/naming-pass1/ov012_remaining_01b_author/entrypoint_proofs.json",
+      "sha256": "f39218f51c042d9a8f464730cbf63be8ec76768c3aa5fbf0f27449217dc1e119",
+      "bytes": 2938
+    },
+    "evidence.md": {
+      "path": "build/research/names/naming-pass1/ov012_remaining_01b_author/evidence.md",
+      "sha256": "1cb17ed115692a36c18cba5094fc5c1f4bf61f5fca51d45d195c7c834b5db9dc",
+      "bytes": 7441
+    },
+    "validation.json": {
+      "path": "build/research/names/naming-pass1/ov012_remaining_01b_author/validation.json",
+      "sha256": "6ee87939ca7a60e0898f03cfb433ff5f48a84e224e25f74beb803d304cb77363",
+      "bytes": 966
+    },
+    "unresolved.tsv": {
+      "path": "build/research/names/naming-pass1/ov012_remaining_01b_author/unresolved.tsv",
+      "sha256": "e51f1f3336dac42ae58b7b15146cc4b6a8a44fc2f10e6b74bfa50aa39a1b8927",
+      "bytes": 259
+    },
+    "title4_disjoint_stage.json": {
+      "path": "build/research/names/naming-pass1/ov012_remaining_01b_author/title4_disjoint_stage.json",
+      "sha256": "ab8fbace5e6ab462ca43e6606563e483405eec1b476edf79eb552d9060d3faf2",
+      "bytes": 4028
+    },
+    "initial_capture_guard_precision.json": {
+      "path": "build/research/names/naming-pass1/ov012_remaining_01b_author/initial_capture_guard_precision.json",
+      "sha256": "65258a3a541d2137d7724b0dc0cc2ee6555c020f4b25f4dcc1e98ea03c61c2a7",
+      "bytes": 1344
+    },
+    "durable_requirements.json": {
+      "path": "build/research/names/naming-pass1/ov012_remaining_01b_author/durable_requirements.json",
+      "sha256": "111596f41f9d950d5961d2bf58696c297947632c097385ff7e408c681c91b4ce",
+      "bytes": 720
+    }
+  },
+  "inventory": {
+    "path": "build/research/names/naming-pass1/ov012_remaining_01b_author/inventory.tsv",
+    "sha256": "883ee9e84405ee1b407fe7683752812466535f8190311d5b10876f65d2e4f9d2",
+    "bytes": 34015
+  },
+  "inventory_entries": 187,
+  "counts": {
+    "selected12": 12,
+    "separate_entry_held": 1,
+    "complete_models": 32,
+    "images": 21,
+    "affected_C": 20,
+    "source_identifier_edits": 48,
+    "source_moves": 12,
+    "compiler_native_runs": 0
+  },
+  "proposed_names_applied": false,
+  "production_writes": false,
+  "source_stage": "Original b8 target/reuse capture plus independently measured disjoint Title4 namespace observation; no inference from later HEAD"
+}

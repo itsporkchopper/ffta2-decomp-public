@@ -1,0 +1,111 @@
+{
+  "status": "EARLY_TABLE_PRESERVED_REASON_ONLY_FINAL_PRECISIONS",
+  "early_sha256": "447c06795a704161a0c5f8991f23e9768aed65127d3562e027b080ca17dbcc96",
+  "final_sha256": "b7e7a2d78b08707d798c4848de214a9388c91448e0d217b9af21b4f6ed8fe333",
+  "changes": [
+    {
+      "old_row": [
+        "func",
+        "func_ov012_021341d8",
+        "NameEntry_HandleLayout0WindowMessage",
+        "high",
+        "Initializes literal layout0,rectangle and16-byte transition configuration,shows the window and stores the raw mode byte; messages5/8/6 preserve open/close/deferred-destroy flags. No background/title/content purpose or null-safety guarantee is assigned."
+      ],
+      "new_row": [
+        "func",
+        "func_ov012_021341d8",
+        "NameEntry_HandleLayout0WindowMessage",
+        "high",
+        "Initializes literal layout0,rectangle and16-byte transition configuration,shows the window and stores the raw mode byte. Message5 sets bit0;message8 hides on bit1 then clears it;message6 sets bit3 and destroys when bit4 is set. No content purpose or null-safety guarantee."
+      ],
+      "reason": "Author pre-enclosure precision:exact lifecycle bits and requested API size,not new extent/allocation-success meaning."
+    },
+    {
+      "old_row": [
+        "func",
+        "func_ov012_02134338",
+        "NameEntry_CreateLayout0Window",
+        "high",
+        "Creates an0x88-byte UiObj with the layout0 handler and two supplied init words;the unused first init word stays uninitialized. Return value and raw mode/resource arguments remain unchanged."
+      ],
+      "new_row": [
+        "func",
+        "func_ov012_02134338",
+        "NameEntry_CreateLayout0Window",
+        "high",
+        "Calls UiObj_Create with requested size0x88,the layout0 handler and two supplied init words;the unused first init word stays uninitialized. Returned value,raw mode/resource arguments and existing pool/allocation behavior remain unchanged."
+      ],
+      "reason": "Author pre-enclosure precision:exact lifecycle bits and requested API size,not new extent/allocation-success meaning."
+    },
+    {
+      "old_row": [
+        "func",
+        "func_ov012_0213453c",
+        "NameEntry_CreateModeTextWindow",
+        "high",
+        "Creates an0x88-byte UiObj using the mode-dependent text-window handler and two supplied init words. Existing callback declaration and uninitialized first init word are preserved;no mode category or allocation guarantee."
+      ],
+      "new_row": [
+        "func",
+        "func_ov012_0213453c",
+        "NameEntry_CreateModeTextWindow",
+        "high",
+        "Calls UiObj_Create with requested size0x88,the mode-dependent text-window handler and two supplied init words. Existing callback declaration,pool/allocation behavior and uninitialized first init word are preserved;no mode category or success guarantee."
+      ],
+      "reason": "Author pre-enclosure precision:exact lifecycle bits and requested API size,not new extent/allocation-success meaning."
+    },
+    {
+      "old_row": [
+        "func",
+        "func_ov012_02134cc0",
+        "NameEntry_CreateKeyboardWindow",
+        "high",
+        "Packs three byte inputs and four word inputs into the existing keyboard init block,self-pointer envelope,and creates an0xb4-byte UiObj. The void C definition forwards physical UiObj_Create r0 to pointer-using callers;uninitialized envelope words,stack packing and all prototypes stay unchanged."
+      ],
+      "new_row": [
+        "func",
+        "func_ov012_02134cc0",
+        "NameEntry_CreateKeyboardWindow",
+        "high",
+        "Packs three byte inputs and four word inputs into the existing keyboard init block/self-pointer envelope and calls UiObj_Create with requested size0xb4. The void C definition forwards physicalr0 to pointer-using callers;uninitialized envelope words,pool/allocation path,stack packing and prototypes stay unchanged."
+      ],
+      "reason": "Author pre-enclosure precision:exact lifecycle bits and requested API size,not new extent/allocation-success meaning."
+    },
+    {
+      "old_row": [
+        "func",
+        "func_ov012_02134da4",
+        "NameEntry_HandleLayout10WindowMessage",
+        "high",
+        "Initializes literal layout10,raw mode byte,rectangle and16-byte transition configuration,shows the window,and handles existing open/close/completion/deferred-destroy flags. No passive-window purpose,content noun or stronger ownership/lifetime claim."
+      ],
+      "new_row": [
+        "func",
+        "func_ov012_02134da4",
+        "NameEntry_HandleLayout10WindowMessage",
+        "high",
+        "Initializes literal layout10,raw mode byte,rectangle and16-byte transition configuration and shows the window. Message5 sets bit0;message8 hides on bit1 then clears it;message6 sets bit3 and conditionally destroys on bit4. No content purpose or wider ownership/lifetime claim."
+      ],
+      "reason": "Author pre-enclosure precision:exact lifecycle bits and requested API size,not new extent/allocation-success meaning."
+    },
+    {
+      "old_row": [
+        "func",
+        "func_ov012_02134f04",
+        "NameEntry_CreateLayout10Window",
+        "high",
+        "Creates an0x88-byte UiObj with the layout10 handler and supplied init words. Its void C definition leaves the created pointer in physicalr0 for existing callers;unused first init word and all source-specific prototypes remain unchanged."
+      ],
+      "new_row": [
+        "func",
+        "func_ov012_02134f04",
+        "NameEntry_CreateLayout10Window",
+        "high",
+        "Calls UiObj_Create with requested size0x88,the layout10 handler and supplied init words. Its void C definition leaves the returned pointer in physicalr0;unused first init word,pool/allocation path and source-specific prototypes remain unchanged."
+      ],
+      "reason": "Author pre-enclosure precision:exact lifecycle bits and requested API size,not new extent/allocation-success meaning."
+    }
+  ],
+  "names_actions_order_unchanged": true,
+  "compiler_source_variants": 0
+}

@@ -1,0 +1,43 @@
+{
+  "status": "Corrected source-certificate availability guard; no source/compiler/native failure",
+  "first_helper": {
+    "path": "build/research/names/naming-pass1/ov012_remaining_01b_author/capture_initial_missing_receiver_guard.py",
+    "sha256": "0acfd3c1406c4d14bc445a0472d09baa4336601403a5a2d74af966cb925d9658",
+    "bytes": 3937
+  },
+  "initial_missing_named_contracts": [
+    "HitRects_Add",
+    "Pad_GetPressed",
+    "Pad_GetRepeat",
+    "Sound_PlayMenuEffect",
+    "Stub_ReturnZero",
+    "UiElement_FindById",
+    "UiElement_SetVisibleWithChildren",
+    "UiElements_BuildFromLayout",
+    "UiObj_CallHandler",
+    "UiObj_ConfigureTransitions",
+    "UiObj_Destroy",
+    "UiObj_HideTree",
+    "UiObj_SetRect",
+    "UiObj_ShowTree"
+  ],
+  "decisive_six_receivers_now_certified": [
+    "UiObj_CallHandler",
+    "UiElements_BuildFromLayout",
+    "UiElement_FindById",
+    "UiElement_SetVisibleWithChildren",
+    "HitRects_Add",
+    "UiObj_ConfigureTransitions"
+  ],
+  "remaining_opaque_named_utilities_not_reopened": [
+    "Pad_GetPressed",
+    "Pad_GetRepeat",
+    "Sound_PlayMenuEffect",
+    "Stub_ReturnZero",
+    "UiObj_Destroy",
+    "UiObj_HideTree",
+    "UiObj_SetRect",
+    "UiObj_ShowTree"
+  ],
+  "limits": "These8 names use existing accepted utility roles only, with no new private semantic claim or unexamined body assertion"
+}

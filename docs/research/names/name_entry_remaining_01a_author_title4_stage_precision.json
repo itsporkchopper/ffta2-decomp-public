@@ -1,0 +1,70 @@
+{
+  "status": "PASS_ADDITIVE_TITLE4_STAGE_ALL43_SOURCE_BYTES_UNCHANGED",
+  "sealed105_author_boundary_unchanged": true,
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov012_remaining_01a_author/final_metadata.json",
+    "sha256": "1abb5f4c5df59747fc36c8134516bd6bcb3212d98983238ad02f9a0f9cc0f26a",
+    "bytes": 3689
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov012_remaining_01a_author/inventory.tsv",
+    "sha256": "140ef89662d6190070c91152b140f087f69ca7ffa8102fe4ecc32c75a422161d",
+    "bytes": 16731
+  },
+  "root_stage": {
+    "path": "build/research/names/naming-pass1/disjoint_ov012_title_data_stage.json",
+    "sha256": "d5feb885e79cca61a6052ec6373da6c3e4d12ea704509849e042e29df9b9446a",
+    "bytes": 2396
+  },
+  "actual_application_receipt": {
+    "path": "build/research/names/naming-pass1/title_data_recon_01/root_apply/receipt.json",
+    "sha256": "23ead9102c4c2f28191a87bd46179019a37f6d9d5c60405ad60f61128e229217",
+    "bytes": 1485
+  },
+  "accepted4": {
+    "path": "build/research/names/naming-pass1/title_data_recon_01/root_apply/accepted.tsv",
+    "sha256": "f17b62853edab0a0851edfc1eeff2ef41b9a874e7c41842799364c78a45c451a",
+    "bytes": 1275
+  },
+  "whole43source_hashes_reverified": 43,
+  "current_vs_sealed_namespace_changes": [],
+  "all63_sealed_namespace_inputs_byteexact": true,
+  "snapshot_interpretation": "Earlier43function capture and Root-reported baselineb8d are preserved;final namespace/registry snapshot alreadyobserved exactpostTitle4 bytes. Not a pristineb8d whole-namespace assertion.",
+  "Title_symbol_and_source_exact4identifier_projection": true,
+  "registry_exact4raw_append": true,
+  "existing_OV012_receipts_unchanged": {
+    "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/receipt.json": "06404b43c66bd68adab3a9f87a722b7b032417737caf7666a85c740e369b65f1",
+    "build/research/names/naming-pass1/ov012_entrypoint_01_current_brief/receipt.json": "f671a63c025b5f569a4bb8a5f88f437dffd278fa39308585ea5a9460f5aa6562",
+    "build/research/names/naming-pass1/ov012_entrypoint_01_main_support/receipt.json": "702364dc33f0fdb5261fb8a3c0a18ef068520fa9ea321c338853efd15f6dcce5",
+    "build/research/names/naming-pass1/ov012_entrypoint_01_dispatch_support/receipt.json": "b9bbbb0530e0924ca2565d3f7a1f9dd59c36740cc43d728ebd0103fc15904d37",
+    "build/research/names/naming-pass1/ov012_remaining_01_grid_support/receipt.json": "7b4c2cd97c9bdb95c143e60f96b019a338b2acfb61d0a8c6487150ec15aa7297",
+    "build/research/names/naming-pass1/ov012_remaining_01_window_support/receipt.json": "81cb9ad7d2a4a4c96a73289e926d4cc5579137ee6358b9199217e73bcdccbc7e",
+    "build/research/names/naming-pass1/ov012_data_recon_01_transition_support/receipt.json": "007b1bc0f6bb05890779a1eb4db6aa966e8f8a5bf48fb42ca082fcbd51f2bcb1",
+    "build/research/names/naming-pass1/ov012_data_recon_01_transition_slot_support/receipt.json": "626643f26bb3cb08be0a228a31dfa5a629a626621ef6d874f837c798b2b51018"
+  },
+  "source_and_symbol_pre_stage_reconstruction_inputs": [
+    {
+      "path": "build/research/names/naming-pass1/name_entry_recon_02_author/namespace/config/usa/arm9/overlays/ov010/symbols.txt",
+      "sha256": "e1589b9d991e93370cd8c01302a1369538b80c051e8d5400882fa62252a1f1f2",
+      "bytes": 1259
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_recon_01/author/sources/src/ov010/func_ov010_0213400c.c",
+      "sha256": "c0589da4b8ca685e40f59d01ffb25fff7c3645c0c2fbb7479705d8990354d1e5",
+      "bytes": 6097
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_recon_01/author/out.tsv",
+      "sha256": "7368698699b85afcb3e8590648deac863877dd12c7082275b341482fd3649bfe",
+      "bytes": 4283
+    }
+  ],
+  "no_Git_read_or_write_needed": true,
+  "no_new_compiler_native_source_cache_production_writes": true,
+  "companion_outside_original105_inventory": true,
+  "metadata_guard_precision": {
+    "path": "build/research/names/naming-pass1/ov012_remaining_01a_author/title4_stage_guard_precision.json",
+    "sha256": "8ea8c8e94419b2029d7ff5270df93afb787803565d770b763cff5c70648f13e4",
+    "bytes": 637
+  }
+}

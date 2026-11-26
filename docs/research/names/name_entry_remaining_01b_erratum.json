@@ -1,0 +1,96 @@
+{
+  "status": "ADDITIVE_REASON_ONLY_PRECISIONS_ORIGINAL187_UNCHANGED",
+  "author_table": {
+    "path": "build/research/names/naming-pass1/ov012_remaining_01b_author/out.tsv",
+    "sha256": "fee3d5224cf0e51759bcf2e101f8771b6b500629020840f33fa59f3e34ed8735",
+    "bytes": 3429
+  },
+  "reviewed_table": {
+    "path": "build/research/names/naming-pass1/ov012_remaining_01b_independent_review8/reviewed.tsv",
+    "sha256": "4b2eef1176be1ba850119b7ead7b63b4c5c21e3959ce15a3da758dc8b112df95",
+    "bytes": 3558
+  },
+  "supported_reason_changes": [
+    {
+      "original": [
+        "func",
+        "func_ov012_02135184",
+        "NameEntry_AddLayoutSelectorHitRects",
+        "keep",
+        "Appends three table-derived element rectangles to the parent hit-rectangle collection with mask4. Does not reset/register the collection; preserves capacity clamp and unchecked missing-element behavior."
+      ],
+      "reviewed": [
+        "func",
+        "func_ov012_02135184",
+        "NameEntry_AddLayoutSelectorHitRects",
+        "keep",
+        "Attempts to append three table-derived element rectangles to the parent hit-rectangle collection with mask4. Does not reset/register it;retains the signed-count16-entry upper refusal and original coordinate clipping,with unchecked negative count/missing-element behavior."
+      ],
+      "reason": "Capacity refusal/coordinate clipping and requested object size are source-exact;no whole backing allocation extent is established."
+    },
+    {
+      "original": [
+        "func",
+        "func_ov012_021353d8",
+        "NameEntry_CreateLayoutSelectorWindow",
+        "keep",
+        "Packages layout-selector arguments and creates a0x94-byte UI object using its message handler. Declared void prototype and physical unchanged r0 result to the receiving parent are retained; no allocator or return-type repair."
+      ],
+      "reviewed": [
+        "func",
+        "func_ov012_021353d8",
+        "NameEntry_CreateLayoutSelectorWindow",
+        "keep",
+        "Packages layout-selector arguments and requests UiObj_Create size0x94 with its message handler. Declared void prototype,physical unchangedr0 result to parent,and existing pool/allocation path are retained;no new allocation-extent or return-type claim."
+      ],
+      "reason": "Capacity refusal/coordinate clipping and requested object size are source-exact;no whole backing allocation extent is established."
+    },
+    {
+      "original": [
+        "func",
+        "func_ov012_021359c8",
+        "NameEntry_CreateActionWindow",
+        "keep",
+        "Packages action-window arguments and creates a0x98-byte UI object with its message handler. Retains declared void/no-arg callback prototypes and actual r0 forwarding consumed by parent; no ABI repair."
+      ],
+      "reviewed": [
+        "func",
+        "func_ov012_021359c8",
+        "NameEntry_CreateActionWindow",
+        "keep",
+        "Packages action-window arguments and requests UiObj_Create size0x98 with its message handler. Retains declared void/no-arg callback prototypes,physicalr0 forwarding and existing pool/allocation path;no allocation-extent or ABI repair."
+      ],
+      "reason": "Capacity refusal/coordinate clipping and requested object size are source-exact;no whole backing allocation extent is established."
+    }
+  ],
+  "supported_names_actions_order_exact": true,
+  "entry_hold_original": {
+    "path": "build/research/names/naming-pass1/ov012_remaining_01b_author/entrypoint_out.tsv",
+    "sha256": "05bd6402af31b590769af4eec0a95b0345592a2ebff7f3065c8aa5f6217b6d55",
+    "bytes": 535
+  },
+  "entry_hold_reviewed": {
+    "path": "build/research/names/naming-pass1/ov012_remaining_01b_independent_review8/entrypoint_reviewed.tsv",
+    "sha256": "c8165e88408f8f0b9a9b7670336dd4ae31a8e64cd2c466dc86d8bb86bfd71126",
+    "bytes": 571
+  },
+  "entry_reason_change": {
+    "original": [
+      "func",
+      "func_ov012_02132fc0",
+      "",
+      "drop",
+      "Hold: slot12 wrapper proves this OV012 entry is a scene state processor, while the other shared-address caller loads slot2 and calls Setup_SequenceStep. It initializes resources, runs/stops an event-script queue, writes raw saved event-state word1 to0x2a then0x67 and tears down. Specific scene/program contract remains unproved; do not transplant CharaMake or slot2 ownership. Preserve no-arg physicalr0 forwarding; resolve event-state code/resource consumers before a distinctive whole-operation name."
+    ],
+    "reviewed": [
+      "func",
+      "func_ov012_02132fc0",
+      "",
+      "drop",
+      "Hold: explicit slot12 caller establishes this OV012 scene state processor;the other shared-address caller loads slot2 and calls Setup_SequenceStep. It initializes resources,creates/starts/polls/destroys an event-script queue task,writes raw u16 saved event-state element1(+2bytes) to0x2a then0x67,and tears down. Specific scene/program contract remains unproved;do not transplant CharaMake or slot2 ownership. Preserve no-arg physicalr0 forwarding;resolve the actual state-code/resource consumers before a distinctive whole-operation name."
+    ],
+    "reason": "Explicit queue create/start/poll/destroy calls prove no active-stop request;receiver stores u16element1,not an unspecified-width word."
+  },
+  "name_changes": 0,
+  "source_type_layout_ABI_changes": 0
+}

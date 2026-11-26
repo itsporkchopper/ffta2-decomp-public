@@ -1,0 +1,1 @@
+12supported functions,0globals,0selectedfunctionholds. Literal Layout0/Layout10 labels avoid unproved content roles. All43complete sources/21images/264qualified words and16C40token12move inverse proof are frozen. Void-C factories preserve physicalr0;cell lookup/stale-output and callback/prototype quirks remain. Independent review and Root operational/fullgate checks pending.

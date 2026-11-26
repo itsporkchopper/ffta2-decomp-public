@@ -1,0 +1,478 @@
+{
+  "base_head": "ed4bf1a21bbf6bfe5c80fae9a7333da4a20d0c69",
+  "input_pins": {
+    "build/research/names/naming-pass1/ov012_remaining_01a_independent_b1/reviewed.tsv": {
+      "table": "f80b38e397cd489deb3001739affd7e3b414bdf3b920545a4dd693feaa3bd997",
+      "verdict": "ab1f32c0c09fbca5d54537e0908ee01cc251f17dca645dcb09344ccdc037978b"
+    },
+    "build/research/names/naming-pass1/ov012_remaining_01b_independent_review8/reviewed.tsv": {
+      "table": "4b2eef1176be1ba850119b7ead7b63b4c5c21e3959ce15a3da758dc8b112df95",
+      "verdict": "e80cc61da8aef32e263071f2c0d35cd50c32dfb03d71f2313bbd123402919c50"
+    },
+    "build/research/names/naming-pass1/ov012_data_recon_01/independent_b1/reviewed.tsv": {
+      "table": "7e241f38b21df3ff1c165a9809ff88d3c1d4cd78f5754a2e461abeb29506027c",
+      "verdict": "ea9b5115cf83a4ed91b56d7c6bc0e78029468939a06ef1f8c42138a879e26dd0"
+    }
+  },
+  "accepted_sha256": "95a5d2885ff95f7c9805b0f72275d5ec9eb1b0d8e74e4acff99c3bfe24f5d16e",
+  "aliases": 28,
+  "moved": {
+    "src/ov012/func_ov012_021341d8.c": "src/ov012/NameEntry_HandleLayout0WindowMessage.c",
+    "src/ov012/func_ov012_02134338.c": "src/ov012/NameEntry_CreateLayout0Window.c",
+    "src/ov012/func_ov012_02134368.c": "src/ov012/NameEntry_HandleModeTextWindowMessage.c",
+    "src/ov012/func_ov012_0213453c.c": "src/ov012/NameEntry_CreateModeTextWindow.c",
+    "src/ov012/func_ov012_0213456c.c": "src/ov012/NameEntry_PrepareKeyboardCell.c",
+    "src/ov012/func_ov012_0213467c.c": "src/ov012/NameEntry_SetKeyboardGridLayout.c",
+    "src/ov012/func_ov012_021346a4.c": "src/ov012/NameEntry_SetKeyboardGridVariant.c",
+    "src/ov012/func_ov012_02134760.c": "src/ov012/NameEntry_ProcessKeyboardInput.c",
+    "src/ov012/func_ov012_02134924.c": "src/ov012/NameEntry_HandleKeyboardWindowMessage.c",
+    "src/ov012/func_ov012_02134cc0.c": "src/ov012/NameEntry_CreateKeyboardWindow.c",
+    "src/ov012/func_ov012_02134da4.c": "src/ov012/NameEntry_HandleLayout10WindowMessage.c",
+    "src/ov012/func_ov012_02134f04.c": "src/ov012/NameEntry_CreateLayout10Window.c",
+    "src/ov012/func_ov012_02134f34.c": "src/ov012/NameEntry_UpdateLayoutSelectorVisuals.c",
+    "src/ov012/func_ov012_02134fd0.c": "src/ov012/NameEntry_SetLayoutSelectorSelection.c",
+    "src/ov012/func_ov012_02135050.c": "src/ov012/NameEntry_ProcessLayoutSelectorPadInput.c",
+    "src/ov012/func_ov012_02135184.c": "src/ov012/NameEntry_AddLayoutSelectorHitRects.c",
+    "src/ov012/func_ov012_02135218.c": "src/ov012/NameEntry_HandleLayoutSelectorMessage.c",
+    "src/ov012/func_ov012_021353d8.c": "src/ov012/NameEntry_CreateLayoutSelectorWindow.c",
+    "src/ov012/func_ov012_02135420.c": "src/ov012/NameEntry_UpdateActionVisuals.c",
+    "src/ov012/func_ov012_021354f0.c": "src/ov012/NameEntry_SetActionVisualVariant.c",
+    "src/ov012/func_ov012_02135588.c": "src/ov012/NameEntry_ProcessActionPadInput.c",
+    "src/ov012/func_ov012_02135790.c": "src/ov012/NameEntry_AddActionHitRects.c",
+    "src/ov012/func_ov012_02135828.c": "src/ov012/NameEntry_HandleActionWindowMessage.c",
+    "src/ov012/func_ov012_021359c8.c": "src/ov012/NameEntry_CreateActionWindow.c"
+  },
+  "rewritten": {
+    "config/usa/arm9/overlays/ov012/delinks.txt": {
+      "projected_path": "config/usa/arm9/overlays/ov012/delinks.txt",
+      "before": "d5db69c70dca8b192244ca8d761867ac7428708cfac87b93259767d9953f3b3e",
+      "after": "e1ed39ef84d397913e669b307e6bbc4c28055f4de72f89deab682f40aeb7c2e1",
+      "tokens": 24
+    },
+    "config/usa/arm9/overlays/ov012/symbols.txt": {
+      "projected_path": "config/usa/arm9/overlays/ov012/symbols.txt",
+      "before": "ac6f626ca8f328522cf3bbe70e261f17cae0184127d25e39eab470806daca97d",
+      "after": "9a661214e39a063613dbd7735d86ce459eef493b17393fd84a4801751aaebfd6",
+      "tokens": 28
+    },
+    "src/ov012/NameEntry_HandleWindowMessage.c": {
+      "projected_path": "src/ov012/NameEntry_HandleWindowMessage.c",
+      "before": "9e03cd3925a2b21500e8c37557b13a5ef02018b411f112f6e7ab7b6ac8d86a12",
+      "after": "4029683988dfc44d255c642df11a3e289ab707854aa1a2d05b42d0617b0047f0",
+      "tokens": 12
+    },
+    "src/ov012/NameEntry_ProcessInput.c": {
+      "projected_path": "src/ov012/NameEntry_ProcessInput.c",
+      "before": "1131283cd3323a3bc1c761486655c1ad53c4bc813115be3f88898ed906789299",
+      "after": "b11590f6ee1c5279e87d8f29730a4ee6578ecd0b1a34e57b62bf0c4f6566adf9",
+      "tokens": 6
+    },
+    "src/ov012/NameEntry_SetActionAlternateVisual.c": {
+      "projected_path": "src/ov012/NameEntry_SetActionAlternateVisual.c",
+      "before": "1559b90f9bda7fe33ae37ee793111f338698310e2cb5a16f74319be3640d384f",
+      "after": "7c0303ac0e45429ee64681f67c28b655c8a2a6deed977d045b804e1976264732",
+      "tokens": 2
+    },
+    "src/ov012/NameEntry_SetActionFocus.c": {
+      "projected_path": "src/ov012/NameEntry_SetActionFocus.c",
+      "before": "9078e7b4496cad7a694e955c8769bce7a697f7d6057ec6386792d47df2649cdc",
+      "after": "e127db50a5090299f402cc7469839417084bec0495d1db9304da74a6b543c2e3",
+      "tokens": 2
+    },
+    "src/ov012/NameEntry_SetActionInputBlocked.c": {
+      "projected_path": "src/ov012/NameEntry_SetActionInputBlocked.c",
+      "before": "44ab641c341fc3a07654e8e3372f7272c0dad3bc98fa5a52e32149ff9b66d46d",
+      "after": "6361fabb59826fb6c4d8f4cb145b54b7cbc330864db8eef85bd86a4f9bb6fc58",
+      "tokens": 2
+    },
+    "src/ov012/NameEntry_SetKeyboardLayout.c": {
+      "projected_path": "src/ov012/NameEntry_SetKeyboardLayout.c",
+      "before": "45b2f37973922b56dd80ee137f35bb608a0953cd05f4a18dc84e970faff72606",
+      "after": "31538ca1baef4f7371eb7e6bb809fdd1ef307b3d56da59bdd5423e1e010cac10",
+      "tokens": 4
+    },
+    "src/ov012/NameEntry_SetKeyboardVariant.c": {
+      "projected_path": "src/ov012/NameEntry_SetKeyboardVariant.c",
+      "before": "366af914623fe18a4a0329fefc9738dfe4e401c8b81b8dec6f198b63d68076f5",
+      "after": "96de96da1871fd736a481c469bfa99bd8b97e19aaef9334512b7f6c07284209a",
+      "tokens": 4
+    },
+    "src/ov012/NameEntry_SetLayoutSelectorFocus.c": {
+      "projected_path": "src/ov012/NameEntry_SetLayoutSelectorFocus.c",
+      "before": "ec948dc765d76555b237ce1bec68b503324af1d829f39d6de8e4a2cab5874508",
+      "after": "1d37265ac3219a499cab7dcaf5711e0e7520d7dc0c9b24386005f482b1a57397",
+      "tokens": 2
+    },
+    "src/ov012/func_ov012_021341d8.c": {
+      "projected_path": "src/ov012/NameEntry_HandleLayout0WindowMessage.c",
+      "before": "fe739e3d354e9f0f32ceece925621b2376191ff2b74056cd2036c649b07c1beb",
+      "after": "8e5b118f7005ef79a2e9883ba201b3f2cf27d8096ed8af61bd52459231948462",
+      "tokens": 1
+    },
+    "src/ov012/func_ov012_02134338.c": {
+      "projected_path": "src/ov012/NameEntry_CreateLayout0Window.c",
+      "before": "7c196d889366a242d7bbbccd513af1311f885d94fb83ccf89a6acb495c1074f8",
+      "after": "06c3e7f0a80c3db5b64dfefe6d6bb2c19c03994e1b70cce87d8839c6849225b8",
+      "tokens": 3
+    },
+    "src/ov012/func_ov012_02134368.c": {
+      "projected_path": "src/ov012/NameEntry_HandleModeTextWindowMessage.c",
+      "before": "b7a4297d996e4c381eeb976bd6da6a2dda558d632d212fec58fc1c56ea8b5218",
+      "after": "9c30a9c70e13b05f4365ae2e3ba73151c7bbbb55264bedc6156ae51bdb66198b",
+      "tokens": 3
+    },
+    "src/ov012/func_ov012_0213453c.c": {
+      "projected_path": "src/ov012/NameEntry_CreateModeTextWindow.c",
+      "before": "35d5522e3c3fd2f59f237586fb4935760483e1014ad6bf018f23ebe61fd567fe",
+      "after": "4e5f9cc1ab59f5a34b188ce00890582dabb2adb42f16bc1e1126bd4e080319ba",
+      "tokens": 3
+    },
+    "src/ov012/func_ov012_0213456c.c": {
+      "projected_path": "src/ov012/NameEntry_PrepareKeyboardCell.c",
+      "before": "4bcba28489e33cf9aa665331a34d85a58f47bcc7241a17280beb492e15c446f3",
+      "after": "e1d0d75028b06ddf0257e0c8261c4a98c33b40e359233a191d9eccca0644e5da",
+      "tokens": 1
+    },
+    "src/ov012/func_ov012_0213467c.c": {
+      "projected_path": "src/ov012/NameEntry_SetKeyboardGridLayout.c",
+      "before": "910d6dee8db3e2a65218422e0c4b9ec381e22410a6d6d3d0a0cb2c7ebadd46ea",
+      "after": "2ec7c61c2b1da59229c0f43da496e2cff4e1b160957149651619af4e4f87f6a8",
+      "tokens": 1
+    },
+    "src/ov012/func_ov012_021346a4.c": {
+      "projected_path": "src/ov012/NameEntry_SetKeyboardGridVariant.c",
+      "before": "d3007d65f178f62fd2c6f8efdd8032ab53ef70e3f847dfb2744e6e6ea513118b",
+      "after": "99fd395c7b13674a7f5d32d936b183e92d1d517009e594834903f92e8197f072",
+      "tokens": 1
+    },
+    "src/ov012/func_ov012_02134760.c": {
+      "projected_path": "src/ov012/NameEntry_ProcessKeyboardInput.c",
+      "before": "63c35373548008483db38e5a3660d928c543987992f42480d8714136654f7f5c",
+      "after": "59ca191fec844d9d9ca9740bc848a627c59e6a3c177c9a917a970d7a036c1d6d",
+      "tokens": 1
+    },
+    "src/ov012/func_ov012_02134924.c": {
+      "projected_path": "src/ov012/NameEntry_HandleKeyboardWindowMessage.c",
+      "before": "aee27306bdeb2ac3c1f2fdc2443499ad630f12664ff9d341e7fc601ae8b3bcee",
+      "after": "04e66746ef55ad53dbae37871a090dbd7af723b0ae5c4729233cac0da3efd558",
+      "tokens": 9
+    },
+    "src/ov012/func_ov012_02134cc0.c": {
+      "projected_path": "src/ov012/NameEntry_CreateKeyboardWindow.c",
+      "before": "8ae8818a515476ad58610e1289125e7d92a82625c69572380547376fa9644845",
+      "after": "3f2c68b95af44fb1cfd35d244041a02d48d5d41b7797c39613e044b7926dccbf",
+      "tokens": 3
+    },
+    "src/ov012/func_ov012_02134da4.c": {
+      "projected_path": "src/ov012/NameEntry_HandleLayout10WindowMessage.c",
+      "before": "d2ec1335c1722995ed4b34c4c724bb452d629377b94ea094e0af5a17f306510f",
+      "after": "60353f784137192556677a2304579d0901438c7970fd56e84d5d5ca92d050842",
+      "tokens": 1
+    },
+    "src/ov012/func_ov012_02134f04.c": {
+      "projected_path": "src/ov012/NameEntry_CreateLayout10Window.c",
+      "before": "a4ca1bad9c017e43be807dc1c0fe952f5c220964dcccfe06ca2cb153b2516c43",
+      "after": "bf71692321ecca587a4a1728099bf5840f8364f05137b72db88fb143226d09d9",
+      "tokens": 3
+    },
+    "src/ov012/func_ov012_02134f34.c": {
+      "projected_path": "src/ov012/NameEntry_UpdateLayoutSelectorVisuals.c",
+      "before": "0b69be98e0079536883afb37dcd2105821c39854db697ab1a8e0dbd033ec8750",
+      "after": "f2f1021be758356cd69a15a8c5354a06ae3aef2c1548343281a8c13e388a0762",
+      "tokens": 1
+    },
+    "src/ov012/func_ov012_02134fd0.c": {
+      "projected_path": "src/ov012/NameEntry_SetLayoutSelectorSelection.c",
+      "before": "fa99952b37b07b62f9992707e18f64fb05b1f8fd2b8ced74f8819070f2349888",
+      "after": "0718d5af86c385f3fb7c1b4072e05116790a2f1132010e5d33cb4446463119b7",
+      "tokens": 3
+    },
+    "src/ov012/func_ov012_02135050.c": {
+      "projected_path": "src/ov012/NameEntry_ProcessLayoutSelectorPadInput.c",
+      "before": "220df8167dbd45a3c12ecb504b34d7e12fda762905fc3ab7e4785710c5f2b438",
+      "after": "66b4ef208eb72856e3d924464672f6d861cdca8907caa831d354fbed6c3ceb9c",
+      "tokens": 1
+    },
+    "src/ov012/func_ov012_02135184.c": {
+      "projected_path": "src/ov012/NameEntry_AddLayoutSelectorHitRects.c",
+      "before": "995af77c691f75c0bad33826920bb6b928a8ea7b2a4cad815717dc29b96f6784",
+      "after": "b0d578f76e2c115b6235342412d56efaa340b219ba7819d94da5002d41883923",
+      "tokens": 1
+    },
+    "src/ov012/func_ov012_02135218.c": {
+      "projected_path": "src/ov012/NameEntry_HandleLayoutSelectorMessage.c",
+      "before": "12b3ff701b9b5a13ceef1f45c99cf946cafee46e811a901b975edc44fd1954ec",
+      "after": "4613e7a3115c33f10957b173cfb6df7ec85bd2bed05db67664b5c93a7a9c1c39",
+      "tokens": 7
+    },
+    "src/ov012/func_ov012_021353d8.c": {
+      "projected_path": "src/ov012/NameEntry_CreateLayoutSelectorWindow.c",
+      "before": "c730ac1a6929b6502470aaea70d83ff34d8f1518999436d3355e65b18c4ced3b",
+      "after": "58b0c9c21e8a877a6fd73aba5bb819463540c514fedf57a4afcf8db8daed9391",
+      "tokens": 3
+    },
+    "src/ov012/func_ov012_02135420.c": {
+      "projected_path": "src/ov012/NameEntry_UpdateActionVisuals.c",
+      "before": "ee35cd83adef0291a6a3b216b598063df4fa51c59b7710c6c711f45ba131eb8d",
+      "after": "d989b08f037fe0a721a0ac93b14a9b723dffc737f77c1b8ade0f37bd23690c4b",
+      "tokens": 1
+    },
+    "src/ov012/func_ov012_021354f0.c": {
+      "projected_path": "src/ov012/NameEntry_SetActionVisualVariant.c",
+      "before": "8f4d6200c60cc015a9a7decc02b2267fabecc7bf74d1eb59f133cc329b6854e2",
+      "after": "6caa015000c9273c52f6af4005caff5ce6aa25bfcfb3099c8298b4f7d49105c0",
+      "tokens": 3
+    },
+    "src/ov012/func_ov012_02135588.c": {
+      "projected_path": "src/ov012/NameEntry_ProcessActionPadInput.c",
+      "before": "78aac3ef98498a7395708fff0a7bc3683ed75781b94d090e4ffd1da4e7f32550",
+      "after": "f2dae1d6cc50891615b92a3ead97c705a4fb45ab8f1eb00b228a1f4b03105bf8",
+      "tokens": 1
+    },
+    "src/ov012/func_ov012_02135790.c": {
+      "projected_path": "src/ov012/NameEntry_AddActionHitRects.c",
+      "before": "8f7cdb09459c90c176af33e71ebbe540001b4e5fc8150e237c9938d3836e0089",
+      "after": "5f0b475cb66cb7f97ea53459c0721f4f9619b4600d91819a39cfcb0dcf601f1a",
+      "tokens": 1
+    },
+    "src/ov012/func_ov012_02135828.c": {
+      "projected_path": "src/ov012/NameEntry_HandleActionWindowMessage.c",
+      "before": "b9aa6abd2ce1556671aae6cf9ec07a93e7c1264be34308ba0d3a5524087450a1",
+      "after": "79e6689a4ae7311f64ae25324da3325d175b4be4087cbe40a2441922375e2bc4",
+      "tokens": 7
+    },
+    "src/ov012/func_ov012_021359c8.c": {
+      "projected_path": "src/ov012/NameEntry_CreateActionWindow.c",
+      "before": "73d072100bf9e46295d1535fde950ca4230a4b2e3fc02abc7ff8e4fc39a49cad",
+      "after": "9b8043922f9dacdf254700842fd7ef46e23577c061e5073d672f98d98cd5487f",
+      "tokens": 3
+    }
+  },
+  "native": [
+    {
+      "owner": "NameEntry_HandleWindowMessage",
+      "path": "src/ov012/NameEntry_HandleWindowMessage.c",
+      "sha256": "4029683988dfc44d255c642df11a3e289ab707854aa1a2d05b42d0617b0047f0",
+      "log_sha256": "ae03149c7b3451514055c03785e8253e61689280cf94fd1a83962a86857007d6",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_ProcessInput",
+      "path": "src/ov012/NameEntry_ProcessInput.c",
+      "sha256": "b11590f6ee1c5279e87d8f29730a4ee6578ecd0b1a34e57b62bf0c4f6566adf9",
+      "log_sha256": "66d0bbee12de3db6f5504c722c5451209f9c366a40740b3642bb261a737e7a27",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_SetActionAlternateVisual",
+      "path": "src/ov012/NameEntry_SetActionAlternateVisual.c",
+      "sha256": "7c0303ac0e45429ee64681f67c28b655c8a2a6deed977d045b804e1976264732",
+      "log_sha256": "eff86079fb08f01ca53f550333d5ebab0dc6d21f6347c685ca42e9b78d2a425e",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_SetActionFocus",
+      "path": "src/ov012/NameEntry_SetActionFocus.c",
+      "sha256": "e127db50a5090299f402cc7469839417084bec0495d1db9304da74a6b543c2e3",
+      "log_sha256": "62aa34144539841f06e0bd899e4f8c61c9357ac31b9a4c61839869ebc912441f",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_SetActionInputBlocked",
+      "path": "src/ov012/NameEntry_SetActionInputBlocked.c",
+      "sha256": "6361fabb59826fb6c4d8f4cb145b54b7cbc330864db8eef85bd86a4f9bb6fc58",
+      "log_sha256": "e50688e4d9c193cfc16ac8e5476c829f896872334aad98d065e4414b56b2acd3",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_SetKeyboardLayout",
+      "path": "src/ov012/NameEntry_SetKeyboardLayout.c",
+      "sha256": "31538ca1baef4f7371eb7e6bb809fdd1ef307b3d56da59bdd5423e1e010cac10",
+      "log_sha256": "c4a548cb53b89b6aee72e3ee2232b0c8d8e27ef281aa0fa92c3c0742fc7ad86f",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_SetKeyboardVariant",
+      "path": "src/ov012/NameEntry_SetKeyboardVariant.c",
+      "sha256": "96de96da1871fd736a481c469bfa99bd8b97e19aaef9334512b7f6c07284209a",
+      "log_sha256": "3f2b8ff8cdc8db9afdca45625a94c9df3ab5e3772424aabd90d51958f914ab10",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_SetLayoutSelectorFocus",
+      "path": "src/ov012/NameEntry_SetLayoutSelectorFocus.c",
+      "sha256": "1d37265ac3219a499cab7dcaf5711e0e7520d7dc0c9b24386005f482b1a57397",
+      "log_sha256": "61aadae50afc24e0fb80967a7af03e4ff641bea47612e74a9116e4f5dd5e800c",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_HandleLayout0WindowMessage",
+      "path": "src/ov012/NameEntry_HandleLayout0WindowMessage.c",
+      "sha256": "8e5b118f7005ef79a2e9883ba201b3f2cf27d8096ed8af61bd52459231948462",
+      "log_sha256": "444a7835fbe039ef70948a3474fda2a1f262ee8b6412bb89684e0ac8f9a6b460",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_CreateLayout0Window",
+      "path": "src/ov012/NameEntry_CreateLayout0Window.c",
+      "sha256": "06c3e7f0a80c3db5b64dfefe6d6bb2c19c03994e1b70cce87d8839c6849225b8",
+      "log_sha256": "987289efac58faf1244572f11726fa10c04d4fe01640944352f95b956ca2cb03",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_HandleModeTextWindowMessage",
+      "path": "src/ov012/NameEntry_HandleModeTextWindowMessage.c",
+      "sha256": "9c30a9c70e13b05f4365ae2e3ba73151c7bbbb55264bedc6156ae51bdb66198b",
+      "log_sha256": "eb2cedc2e0859c5950850fe78294137c0573dcff8a0402c69b938d2c39d5d8e4",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_CreateModeTextWindow",
+      "path": "src/ov012/NameEntry_CreateModeTextWindow.c",
+      "sha256": "4e5f9cc1ab59f5a34b188ce00890582dabb2adb42f16bc1e1126bd4e080319ba",
+      "log_sha256": "5a98210ee2d196d9c7e7cb76c1b71751f9e8e2f8aff4249626a1521a6491ed2f",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_PrepareKeyboardCell",
+      "path": "src/ov012/NameEntry_PrepareKeyboardCell.c",
+      "sha256": "e1d0d75028b06ddf0257e0c8261c4a98c33b40e359233a191d9eccca0644e5da",
+      "log_sha256": "6f368d2aa487c70e06d5bfde987f20655effd08960fc9f2bce8ef545141c42ab",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_SetKeyboardGridLayout",
+      "path": "src/ov012/NameEntry_SetKeyboardGridLayout.c",
+      "sha256": "2ec7c61c2b1da59229c0f43da496e2cff4e1b160957149651619af4e4f87f6a8",
+      "log_sha256": "4bb7018f1d8cba60fb35276f8ab545ce3182a6511b365135cea5838ec6c3c840",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_SetKeyboardGridVariant",
+      "path": "src/ov012/NameEntry_SetKeyboardGridVariant.c",
+      "sha256": "99fd395c7b13674a7f5d32d936b183e92d1d517009e594834903f92e8197f072",
+      "log_sha256": "a12d64a6cc3a7ad09cd13c093d789a74be40473ebb457c572b1cb20bcf4c9625",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_ProcessKeyboardInput",
+      "path": "src/ov012/NameEntry_ProcessKeyboardInput.c",
+      "sha256": "59ca191fec844d9d9ca9740bc848a627c59e6a3c177c9a917a970d7a036c1d6d",
+      "log_sha256": "5ece032e4036fed026c0aaae3a91523e488aa7dba028de319820979371b781c9",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_HandleKeyboardWindowMessage",
+      "path": "src/ov012/NameEntry_HandleKeyboardWindowMessage.c",
+      "sha256": "04e66746ef55ad53dbae37871a090dbd7af723b0ae5c4729233cac0da3efd558",
+      "log_sha256": "1d0b30896add30ab7495accdd4747d190fdcd163c7528237e86fefac70145279",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_CreateKeyboardWindow",
+      "path": "src/ov012/NameEntry_CreateKeyboardWindow.c",
+      "sha256": "3f2c68b95af44fb1cfd35d244041a02d48d5d41b7797c39613e044b7926dccbf",
+      "log_sha256": "7e555d64d447a7d269aab40e873a60d0b7c293ae14840c0be1aee7a258df0666",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_HandleLayout10WindowMessage",
+      "path": "src/ov012/NameEntry_HandleLayout10WindowMessage.c",
+      "sha256": "60353f784137192556677a2304579d0901438c7970fd56e84d5d5ca92d050842",
+      "log_sha256": "15d9179838ef0e8f9965ebdfe21adcfd488a059b035951fb02965e5a39fd44eb",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_CreateLayout10Window",
+      "path": "src/ov012/NameEntry_CreateLayout10Window.c",
+      "sha256": "bf71692321ecca587a4a1728099bf5840f8364f05137b72db88fb143226d09d9",
+      "log_sha256": "f70a2791cd729b4f5437bf9b7296d0d63d4ae7440b212b0365cccad77df1dd81",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_UpdateLayoutSelectorVisuals",
+      "path": "src/ov012/NameEntry_UpdateLayoutSelectorVisuals.c",
+      "sha256": "f2f1021be758356cd69a15a8c5354a06ae3aef2c1548343281a8c13e388a0762",
+      "log_sha256": "33d18f19d92d67caea573aaa27f539107f4e05d1c3093c3a708ca330712ea3f0",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_SetLayoutSelectorSelection",
+      "path": "src/ov012/NameEntry_SetLayoutSelectorSelection.c",
+      "sha256": "0718d5af86c385f3fb7c1b4072e05116790a2f1132010e5d33cb4446463119b7",
+      "log_sha256": "54b7f91ffbb4270108b33c7cca2524a344c1704e8e1bf20509533ab35e2dc01a",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_ProcessLayoutSelectorPadInput",
+      "path": "src/ov012/NameEntry_ProcessLayoutSelectorPadInput.c",
+      "sha256": "66b4ef208eb72856e3d924464672f6d861cdca8907caa831d354fbed6c3ceb9c",
+      "log_sha256": "070f8a545b48780c10be8c7682f5f13d518b1aa611aa22036a7e6cc38283f6b8",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_AddLayoutSelectorHitRects",
+      "path": "src/ov012/NameEntry_AddLayoutSelectorHitRects.c",
+      "sha256": "b0d578f76e2c115b6235342412d56efaa340b219ba7819d94da5002d41883923",
+      "log_sha256": "18db10ed48ecbdab8aca7069f896d4f79de19f57df8791d25620432e16cf0825",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_HandleLayoutSelectorMessage",
+      "path": "src/ov012/NameEntry_HandleLayoutSelectorMessage.c",
+      "sha256": "4613e7a3115c33f10957b173cfb6df7ec85bd2bed05db67664b5c93a7a9c1c39",
+      "log_sha256": "ba7f43fc89e859c1f8ed0a18fa669b2ab4c7ee052ae0e9b894dd0425d0f799c5",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_CreateLayoutSelectorWindow",
+      "path": "src/ov012/NameEntry_CreateLayoutSelectorWindow.c",
+      "sha256": "58b0c9c21e8a877a6fd73aba5bb819463540c514fedf57a4afcf8db8daed9391",
+      "log_sha256": "ddb98e773bafc5b4e7c0632c5668b2ae622968a56bd8d21b59ae7a7633c1f849",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_UpdateActionVisuals",
+      "path": "src/ov012/NameEntry_UpdateActionVisuals.c",
+      "sha256": "d989b08f037fe0a721a0ac93b14a9b723dffc737f77c1b8ade0f37bd23690c4b",
+      "log_sha256": "2f104158b8ea0ba06b3ad618e6e54d4d3cc7a9f766f0d2c4dfe2dc12edd85164",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_SetActionVisualVariant",
+      "path": "src/ov012/NameEntry_SetActionVisualVariant.c",
+      "sha256": "6caa015000c9273c52f6af4005caff5ce6aa25bfcfb3099c8298b4f7d49105c0",
+      "log_sha256": "e52659755d5908e0f1279931a69705cdc40a298f8ddc05392d35ce5ad0c4f99d",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_ProcessActionPadInput",
+      "path": "src/ov012/NameEntry_ProcessActionPadInput.c",
+      "sha256": "f2dae1d6cc50891615b92a3ead97c705a4fb45ab8f1eb00b228a1f4b03105bf8",
+      "log_sha256": "9a744b5e235fd4791912ed9af402523dab12de32ed1d5f108f2874a2e9615361",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_AddActionHitRects",
+      "path": "src/ov012/NameEntry_AddActionHitRects.c",
+      "sha256": "5f0b475cb66cb7f97ea53459c0721f4f9619b4600d91819a39cfcb0dcf601f1a",
+      "log_sha256": "50859692b5602fc028d0f859862f887ad62f17b295bf171f7040d46fadd3ff04",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_HandleActionWindowMessage",
+      "path": "src/ov012/NameEntry_HandleActionWindowMessage.c",
+      "sha256": "79e6689a4ae7311f64ae25324da3325d175b4be4087cbe40a2441922375e2bc4",
+      "log_sha256": "73d64d7ecc591b6cba59f5485fab89f64d7b9252723ee7486288d55dced16289",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_CreateActionWindow",
+      "path": "src/ov012/NameEntry_CreateActionWindow.c",
+      "sha256": "9b8043922f9dacdf254700842fd7ef46e23577c061e5073d672f98d98cd5487f",
+      "log_sha256": "4cbb91b271a677b6b9a8c17cdd4baa5bc90ee209c2a4b93548fea80277916013",
+      "exit_code": 0
+    }
+  ],
+  "registry_sha256": "2267a47d269f86cde9197888084fb8fe1c40eceff3254142fbd54b0b05a4abaa"
+}

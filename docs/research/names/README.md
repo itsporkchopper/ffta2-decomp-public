@@ -128,3 +128,5 @@ The [combined Name Entry and CharaMake ROM gate](name_entry_charamake_scope_gate
 [Title resource names](title_data_recon_01_evidence.md) records four reviewed basenames, the native match for their consumer, and the remaining data owner with an unknown four-byte tail.
 
 The [Title resource ROM gate](title_data_recon_01_gate.json) passed at `a3368f9e`. All four renamed exports and the remaining anonymous export kept their linked addresses, sizes, and types.
+
+[Name Entry window operations and transition records](name_entry_remaining_01_evidence.md) records 24 reviewed function names, four transition records, and three precise holds. All 32 affected source files matched natively.

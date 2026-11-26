@@ -1,0 +1,95 @@
+{
+  "status": "FROZEN_INDEPENDENT_DURABLE_REQUIREMENTS",
+  "exact_supported_table": {
+    "path": "build/research/names/naming-pass1/ov012_remaining_01b_independent_review8/reviewed.tsv",
+    "sha256": "4b2eef1176be1ba850119b7ead7b63b4c5c21e3959ce15a3da758dc8b112df95",
+    "bytes": 3558
+  },
+  "separate_hold_table": {
+    "path": "build/research/names/naming-pass1/ov012_remaining_01b_independent_review8/entrypoint_reviewed.tsv",
+    "sha256": "c8165e88408f8f0b9a9b7670336dd4ae31a8e64cd2c466dc86d8bb86bfd71126",
+    "bytes": 571
+  },
+  "full_sections": [
+    {
+      "path": "build/research/names/naming-pass1/ov012_remaining_01b_author/evidence.md",
+      "sha256": "1cb17ed115692a36c18cba5094fc5c1f4bf61f5fca51d45d195c7c834b5db9dc",
+      "bytes": 7441
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_remaining_01b_independent_review8/report.md",
+      "sha256": "e697b109349fc333209c2c37a98b0f323536649d192b63fa1794f93adec99761",
+      "bytes": 3077
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_remaining_01b_independent_review8/erratum.md",
+      "sha256": "425ad941984d3137aa68ea0b7765ef78ef0f7cefad27a665ef820076af2c83b9",
+      "bytes": 577
+    }
+  ],
+  "exact_companions": [
+    {
+      "path": "build/research/names/naming-pass1/ov012_remaining_01b_independent_review8/proofs.json",
+      "sha256": "a197b5ba5e3bba9eff82f8160233aec4c4aec06ae386d9730904deb898659f23",
+      "bytes": 86958
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_remaining_01b_independent_review8/erratum.json",
+      "sha256": "28a14f0dedb4c5756ca8a6c62048d4350b398173fbf8206d7dbdbf70992f36d9",
+      "bytes": 5307
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_remaining_01b_independent_review8/entry_hold_verdict.json",
+      "sha256": "9d0a6c27e861a252b6abb39714262f0a89eb68b6bfeb25096f6122fdfccd0d2e",
+      "bytes": 1250
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_remaining_01b_author/out.tsv",
+      "sha256": "fee3d5224cf0e51759bcf2e101f8771b6b500629020840f33fa59f3e34ed8735",
+      "bytes": 3429
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_remaining_01b_author/entrypoint_out.tsv",
+      "sha256": "05bd6402af31b590769af4eec0a95b0345592a2ebff7f3065c8aa5f6217b6d55",
+      "bytes": 535
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_remaining_01b_author/entrypoint_proofs.json",
+      "sha256": "f39218f51c042d9a8f464730cbf63be8ec76768c3aa5fbf0f27449217dc1e119",
+      "bytes": 2938
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_remaining_01b_author/unresolved.tsv",
+      "sha256": "e51f1f3336dac42ae58b7b15146cc4b6a8a44fc2f10e6b74bfa50aa39a1b8927",
+      "bytes": 259
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_remaining_01b_author/title4_disjoint_stage.json",
+      "sha256": "ab8fbace5e6ab462ca43e6606563e483405eec1b476edf79eb552d9060d3faf2",
+      "bytes": 4028
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_remaining_01b_author/initial_capture_guard_precision.json",
+      "sha256": "65258a3a541d2137d7724b0dc0cc2ee6555c020f4b25f4dcc1e98ea03c61c2a7",
+      "bytes": 1344
+    }
+  ],
+  "metadata_context": [
+    {
+      "path": "build/research/names/naming-pass1/ov012_remaining_01b_author/final_metadata.json",
+      "sha256": "62ef81ccc782b2a13a88d3caf940d82d7f2f451b519ea219425960d9f54690c6",
+      "bytes": 3398
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_remaining_01b_author/inventory.tsv",
+      "sha256": "883ee9e84405ee1b407fe7683752812466535f8190311d5b10876f65d2e4f9d2",
+      "bytes": 34015
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_remaining_01b_author/durable_requirements.json",
+      "sha256": "111596f41f9d950d5961d2bf58696c297947632c097385ff7e408c681c91b4ce",
+      "bytes": 720
+    }
+  ],
+  "preserve_old25_and46": true
+}

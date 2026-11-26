@@ -1,0 +1,28 @@
+{
+  "status": "PASS_HOLD_ENDORSED",
+  "owner": "func_ov012_02132fc0",
+  "name_proposed": null,
+  "reviewed_hold": {
+    "path": "build/research/names/naming-pass1/ov012_remaining_01b_independent_review8/entrypoint_reviewed.tsv",
+    "sha256": "c8165e88408f8f0b9a9b7670336dd4ae31a8e64cd2c466dc86d8bb86bfd71126",
+    "bytes": 571
+  },
+  "original_hold": {
+    "path": "build/research/names/naming-pass1/ov012_remaining_01b_author/entrypoint_out.tsv",
+    "sha256": "05bd6402af31b590769af4eec0a95b0345592a2ebff7f3065c8aa5f6217b6d55",
+    "bytes": 535
+  },
+  "author_primary_hold_proof": {
+    "path": "build/research/names/naming-pass1/ov012_remaining_01b_author/entrypoint_proofs.json",
+    "sha256": "f39218f51c042d9a8f464730cbf63be8ec76768c3aa5fbf0f27449217dc1e119",
+    "bytes": 2938
+  },
+  "independent_basis": [
+    "Exactslot12loader/defaultentryroute versus slot2Setup_SequenceStep route.",
+    "Originalphysicalstatepointerandnoargthunkr0unchanged.",
+    "Rawu16savedstateelement1writes2a/67haveunprovedspecificscene/programmeaning."
+  ],
+  "next_bounded_gap": "Qualifiedactualconsumers/resourcesofthe2rawsavedcodes;requestRootbriefsbeforeanynewbody.",
+  "not_part_of_12_supported_aliases": true,
+  "no_canonical_mutation_or_ROM_claim": true
+}

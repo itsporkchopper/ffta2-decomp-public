@@ -1,0 +1,59 @@
+{
+  "status": "REQUIRED_DURABLE_RECORD_INPUTS",
+  "exact_reviewed": {
+    "path": "build/research/names/naming-pass1/ov012_data_recon_01/independent_b1/reviewed.tsv",
+    "sha256": "7e241f38b21df3ff1c165a9809ff88d3c1d4cd78f5754a2e461abeb29506027c",
+    "bytes": 1908
+  },
+  "copy_exact": [
+    {
+      "path": "build/research/names/naming-pass1/ov012_data_recon_01/author/copy_loop_precision.json",
+      "sha256": "2efc9d7f590dc59a57b01636e87139099de2e588ad13f02deb4991ee7c68a22b",
+      "bytes": 718
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_data_recon_01/author/namespace_history.json",
+      "sha256": "3de63809ec3fa95d6c7abe76028d0ce2294aae6686422541a742b7c0aa91af3e",
+      "bytes": 12299
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_data_recon_01/author/proofs.json",
+      "sha256": "71228a664657f25038509ff1d78fd8539d8e10dd0f9ad27442098b3ba8d040b9",
+      "bytes": 81094
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_data_recon_01/author/unresolved.tsv",
+      "sha256": "281cc0620719ad3afd32a1f13f042bff51fffa657da1ca4795a952dcae1313f0",
+      "bytes": 570
+    }
+  ],
+  "embed_full": [
+    {
+      "path": "build/research/names/naming-pass1/ov012_data_recon_01/author/evidence.md",
+      "sha256": "97fde99eb1c4b58ab2e943a3e24425b4917a577995a8b9d174350347ce452efc",
+      "bytes": 7372
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_data_recon_01/author/report.md",
+      "sha256": "29fe3de0fe67c3a7833f8002432875aa234333cd5f113a8a262b486ac0422cfa",
+      "bytes": 422
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_data_recon_01/independent_b1/report.md",
+      "sha256": "f7da0525304acf4369527ce3bc9ca67da0c50e43d1b30e8d016e36d8c5d250b4",
+      "bytes": 1929
+    }
+  ],
+  "preserve": [
+    "All6 existing16-byte extents and distinct byte-identical owners",
+    "Both exact held rows and prior metadata deferrals",
+    "Uninterpreted stride bytes7/15 and unknown duration units",
+    "Original partial-column/Title-gate-pending chronology with later actual gate separately",
+    "No data-name proof inferred solely from pending function aliases"
+  ],
+  "author_requirements": {
+    "path": "build/research/names/naming-pass1/ov012_data_recon_01/author/requirements.json",
+    "sha256": "0a0905e3335763bb7e72c477846f0a89b4f715f248b590dc7c41e2ac5976fd8d",
+    "bytes": 2413
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "status": "REQUIRED_FOR_APPLICATION_RECORDS",
+  "exact_reviewed_table": {
+    "path": "build/research/names/naming-pass1/ov012_remaining_01a_independent_b1/reviewed.tsv",
+    "sha256": "f80b38e397cd489deb3001739affd7e3b414bdf3b920545a4dd693feaa3bd997",
+    "bytes": 4128
+  },
+  "embed_full": [
+    {
+      "path": "build/research/names/naming-pass1/ov012_remaining_01a_author/evidence.md",
+      "sha256": "92e713e0b1a0b6a83e9a1f7d895b989c39c071fe92f2a61fc4125bb099f11acf",
+      "bytes": 10256
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_remaining_01a_author/report.md",
+      "sha256": "1dc99d772f94aeb435e5ac1ab659fae4defbc39bdb3b2e24551fe196aa119895",
+      "bytes": 378
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_remaining_01a_independent_b1/report.md",
+      "sha256": "238bdacff4dd9f7def4f21cb09da658e62d335252d62497ea96b3d25b68594bc",
+      "bytes": 2298
+    }
+  ],
+  "copy_exact": [
+    {
+      "path": "build/research/names/naming-pass1/ov012_remaining_01a_author/early_out.tsv",
+      "sha256": "447c06795a704161a0c5f8991f23e9768aed65127d3562e027b080ca17dbcc96",
+      "bytes": 3971
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_remaining_01a_author/reason_chronology.json",
+      "sha256": "f0444aa25ea31958d1b6f02ff098978ef29eb420de64f05c2ba42cce4a8c31b8",
+      "bytes": 6015
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_remaining_01a_author/ABI_proofs.json",
+      "sha256": "d24c0b07cc12e24e6de43abf7be7dc9aa1a8f1adef11c2e5ecd348fbaaf28f37",
+      "bytes": 2603
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_remaining_01a_author/complete43.json",
+      "sha256": "a8a9e748f647726556d8881a4688b8585596f63e383364ba60f6ae03b60e1513",
+      "bytes": 180194
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_remaining_01a_author/namespace_history.json",
+      "sha256": "55183fcd887134a79f8c2902e2e137cb35b29b2348c00122d963fb752151ec0c",
+      "bytes": 66157
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_remaining_01a_author/title4_stage_precision.json",
+      "sha256": "44b983e30d1b9670531bf963be504e28f1e707d69a3d8d93cb1abccb4aecb37d",
+      "bytes": 4124
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_remaining_01a_author/title4_stage_guard_precision.json",
+      "sha256": "8ea8c8e94419b2029d7ff5270df93afb787803565d770b763cff5c70648f13e4",
+      "bytes": 637
+    }
+  ],
+  "retain_history": [
+    {
+      "path": "build/research/names/naming-pass1/name_entry_recon_02_holds.tsv",
+      "sha256": "fb78198d81b30233d959ab5687eca1514557073ef01647dc463ee635e3349148",
+      "bytes": 5644
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_recon_01_review8/deferred_or_ambiguous.tsv",
+      "sha256": "5d44cdcb691f11de618625dc5e25979ca2e8b9c7e20b3b6aca270ec8264d1407",
+      "bytes": 3629
+    }
+  ],
+  "essential_limits": [
+    "Layout0/Layout10 names expose literal resource identities only, not solved content purpose",
+    "All prototype/voidr0/callback/missing operand/stack/tail/flag/NULL/index/zero-divisor quirks remain exact",
+    "The other12 and isolated entry are separate evidence/proposals",
+    "No author validators imported/run, no compiler/native/cache/Git/source/config writes"
+  ],
+  "Root_only": "Application/native/full-ROM and canonical append by Root after exact reviewed approval"
+}

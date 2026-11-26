@@ -1,0 +1,22 @@
+{
+  "review_status": "PENDING",
+  "exact_copy_recommendations": [
+    "out.tsv",
+    "entrypoint_out.tsv",
+    "entrypoint_proofs.json",
+    "primary_proofs.json",
+    "title4_disjoint_stage.json",
+    "initial_capture_guard_precision.json",
+    "unresolved.tsv"
+  ],
+  "embed_full": [
+    "evidence.md"
+  ],
+  "limits": [
+    "All12 identifiers only; no prototype/body/type/storage fix",
+    "Preserve original25/46 deferrals and source/registry stage pins",
+    "Retain void constructors physicalr0 and callback-argument mismatch proof",
+    "Keep slot12 versus slot2 findings and raw saved-state store precision",
+    "Retain separate entry hold; no program-ID/CharaMake label from numeric values or adjacency"
+  ]
+}

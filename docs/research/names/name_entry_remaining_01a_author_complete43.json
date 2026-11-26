@@ -1,0 +1,4051 @@
+{
+  "status": "PASS_ADDITIVE43_COMPLETE_SOURCES_AND_WINDOW_RECEIVERS",
+  "initial40": {
+    "path": "build/research/names/naming-pass1/ov012_remaining_01a_author/contract_proofs.json",
+    "sha256": "b9d11eebb7021687919011ab171a22151f518a5e881eefdfe5ef250da2ef043b",
+    "bytes": 201810
+  },
+  "fresh_receipt": {
+    "path": "build/research/names/naming-pass1/ov012_remaining_01_window_support/receipt.json",
+    "sha256": "81cb9ad7d2a4a4c96a73289e926d4cc5579137ee6358b9199217e73bcdccbc7e",
+    "bytes": 2202
+  },
+  "complete_models": 43,
+  "sources": {
+    "func_ov012_021341d8": {
+      "current_source": {
+        "path": "src/ov012/func_ov012_021341d8.c",
+        "sha256": "fe739e3d354e9f0f32ceece925621b2376191ff2b74056cd2036c649b07c1beb",
+        "bytes": 1422
+      },
+      "source_text": "#include \"types.h\"\n\ntypedef struct { u8 pad[0x80]; s32 b0 : 1; s32 b1 : 1; s32 b2 : 1; s32 b3 : 1; s32 b4 : 1; } O;\ntypedef struct { u16 a[8]; } T;\n\nextern T data_ov012_021374c4;\nextern u8 *UiElements_BuildFromLayout(u8 *, u32, u32, u8 *);\nextern void UiObj_SetRect(O *, s32, s32, s32, s32);\nextern void UiObj_ConfigureTransitions(O *, T *);\nextern void UiObj_ShowTree(O *);\nextern void UiObj_HideTree(O *);\nextern void UiObj_Destroy(O *);\nextern s32 Stub_ReturnZero(O *, s32);\n\ns32 func_ov012_021341d8(O *self, u32 *msg) {\n    switch (msg[0]) {\n    case 1: {\n        u8 *x;\n        T t;\n        u32 id;\n        *((u8 *)self + 0x84) = msg[1];\n        id = msg[2];\n        x = self ? UiElements_BuildFromLayout((u8 *)self + 0x24, id, 0, (u8 *)self) : 0;\n        *(u32 *)((u8 *)self + 0x80) = 0;\n        UiObj_SetRect(self, *(s16 *)(x + 4), *(s16 *)(x + 6), *(u16 *)(x + 8), *(u16 *)(x + 0xa));\n        t = data_ov012_021374c4;\n        UiObj_ConfigureTransitions(self, &t);\n        UiObj_ShowTree(self);\n        if (self != 0) *(u32 *)((u8 *)self + 0x70) = 0x55f0;\n        break;\n    }\n    case 5:\n        self->b0 = 1;\n        break;\n    case 8:\n        if (self->b1) {\n            UiObj_HideTree(self);\n            self->b1 = 0;\n        }\n        break;\n    case 6:\n        self->b3 = 1;\n        if (self->b4) UiObj_Destroy(self);\n        break;\n    default:\n        return Stub_ReturnZero(self, 0);\n    }\n    return 0;\n}\n",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/receipt.json",
+        "sha256": "06404b43c66bd68adab3a9f87a722b7b032417737caf7666a85c740e369b65f1",
+        "bytes": 10366
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/func_ov012_021341d8.txt",
+        "sha256": "25690a2a84edcc1819dbef2218c2d21d61d830f08ee8d5b58d85e878e9096b73",
+        "bytes": 542
+      },
+      "provenance": "RootfreshcurrentMATCH,target24orrequested3receivers"
+    },
+    "func_ov012_02134338": {
+      "current_source": {
+        "path": "src/ov012/func_ov012_02134338.c",
+        "sha256": "7c196d889366a242d7bbbccd513af1311f885d94fb83ccf89a6acb495c1074f8",
+        "bytes": 291
+      },
+      "source_text": "#include \"types.h\"\n\ntypedef struct { s32 z; u32 a; u32 b; } B;\n\nextern void func_ov012_021341d8(void);\nextern u32 UiObj_Create(s32, s32, void *, void *);\n\nu32 func_ov012_02134338(u32 a, u32 b) {\n    B s;\n    s.a = a;\n    s.b = b;\n    return UiObj_Create(0, 0x88, func_ov012_021341d8, &s);\n}\n",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/receipt.json",
+        "sha256": "06404b43c66bd68adab3a9f87a722b7b032417737caf7666a85c740e369b65f1",
+        "bytes": 10366
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/func_ov012_02134338.txt",
+        "sha256": "c11f26170dc47584b5dab95f6d4eb8804934bf39b374a878fa6d2b28c720837c",
+        "bytes": 505
+      },
+      "provenance": "RootfreshcurrentMATCH,target24orrequested3receivers"
+    },
+    "func_ov012_02134368": {
+      "current_source": {
+        "path": "src/ov012/func_ov012_02134368.c",
+        "sha256": "b7a4297d996e4c381eeb976bd6da6a2dda558d632d212fec58fc1c56ea8b5218",
+        "bytes": 1994
+      },
+      "source_text": "#include \"types.h\"\n\ntypedef struct { u8 pad[0x80]; s32 b0 : 1; s32 b1 : 1; s32 b2 : 1; s32 b3 : 1; s32 b4 : 1; } O;\ntypedef struct { u16 a[8]; } T;\n\nextern T data_ov012_021374dc;\nextern u16 data_ov012_021374d4[];\nextern u16 data_ov012_021374d8[];\nextern u8 *UiElements_BuildFromLayout(u8 *, u32, u32, u8 *);\nextern u8 *UiElement_FindById(u8 *, u32);\nextern void UiText_SetMessage(u8 *, u32, s32);\nextern void UiElement_SetVisibleWithChildren(u8 *, u8);\nextern void UiObj_SetRect(O *, s32, s32, s32, s32);\nextern void UiObj_ConfigureTransitions(O *, T *);\nextern void UiObj_ShowTree(O *);\nextern void UiObj_HideTree(O *);\nextern void UiObj_Destroy(O *);\nextern s32 Stub_ReturnZero(O *, s32);\n\ns32 func_ov012_02134368(O *self, u32 *msg) {\n    switch (msg[0]) {\n    case 1: {\n        u8 *x;\n        T t;\n        u32 id;\n        s32 i;\n        *((u8 *)self + 0x84) = msg[1];\n        id = msg[2];\n        x = self ? UiElements_BuildFromLayout((u8 *)self + 0x24, id, 9, (u8 *)self) : 0;\n        UiText_SetMessage(UiElement_FindById((u8 *)self + 0x24, 0), data_ov012_021374d4[*((u8 *)self + 0x84)], 0);\n        i = 0;\n        goto cond;\n    body:\n        UiElement_SetVisibleWithChildren(UiElement_FindById((u8 *)self + 0x24, data_ov012_021374d8[i]), *((u8 *)self + 0x84) == i);\n        i++;\n    cond:\n        if (i < 2) goto body;\n        *(u32 *)((u8 *)self + 0x80) = 0;\n        UiObj_SetRect(self, *(s16 *)(x + 4), *(s16 *)(x + 6), *(u16 *)(x + 8), *(u16 *)(x + 0xa));\n        t = data_ov012_021374dc;\n        UiObj_ConfigureTransitions(self, &t);\n        UiObj_ShowTree(self);\n        if (self != 0) *(u32 *)((u8 *)self + 0x70) = 0x4a38;\n        break;\n    }\n    case 5:\n        self->b0 = 1;\n        break;\n    case 8:\n        if (self->b1) {\n            UiObj_HideTree(self);\n            self->b1 = 0;\n        }\n        break;\n    case 6:\n        self->b3 = 1;\n        if (self->b4) UiObj_Destroy(self);\n        break;\n    default:\n        return Stub_ReturnZero(self, 0);\n    }\n    return 0;\n}\n",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/receipt.json",
+        "sha256": "06404b43c66bd68adab3a9f87a722b7b032417737caf7666a85c740e369b65f1",
+        "bytes": 10366
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/func_ov012_02134368.txt",
+        "sha256": "f816a80124a79dbb3b606705bb708f6cc4cd0c0df747ea99687981af90562da2",
+        "bytes": 520
+      },
+      "provenance": "RootfreshcurrentMATCH,target24orrequested3receivers"
+    },
+    "func_ov012_0213453c": {
+      "current_source": {
+        "path": "src/ov012/func_ov012_0213453c.c",
+        "sha256": "35d5522e3c3fd2f59f237586fb4935760483e1014ad6bf018f23ebe61fd567fe",
+        "bytes": 291
+      },
+      "source_text": "#include \"types.h\"\n\ntypedef struct { s32 z; u32 a; u32 b; } B;\n\nextern void func_ov012_02134368(void);\nextern u32 UiObj_Create(s32, s32, void *, void *);\n\nu32 func_ov012_0213453c(u32 a, u32 b) {\n    B s;\n    s.a = a;\n    s.b = b;\n    return UiObj_Create(0, 0x88, func_ov012_02134368, &s);\n}\n",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/receipt.json",
+        "sha256": "06404b43c66bd68adab3a9f87a722b7b032417737caf7666a85c740e369b65f1",
+        "bytes": 10366
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/func_ov012_0213453c.txt",
+        "sha256": "729e137b361c0db3535cbc452c1b363733f9078821ac5bc691f3de44aa4c49c5",
+        "bytes": 505
+      },
+      "provenance": "RootfreshcurrentMATCH,target24orrequested3receivers"
+    },
+    "func_ov012_0213456c": {
+      "current_source": {
+        "path": "src/ov012/func_ov012_0213456c.c",
+        "sha256": "4bcba28489e33cf9aa665331a34d85a58f47bcc7241a17280beb492e15c446f3",
+        "bytes": 1046
+      },
+      "source_text": "#include \"types.h\"\n\ntypedef struct { u8 pad[8]; u32 lo : 8; u32 mid : 14; u32 b : 1; } Q;\ntypedef struct { u8 pad[0x85]; u8 f85; u8 f86; u8 pad2[0x3]; u16 f8a; u8 pad3[0x8]; s32 f94; s32 b0 : 1; s32 b1 : 1; } O;\ntypedef struct { u16 a[8]; } Row;\n\nextern Row (data_ov012_02137496)[];\nextern Q *UiElement_FindById(u8 *, s32);\nextern void UiText_SetMessage(Q *, u32, s32);\nextern void Msg_GetString(u32, u8 *, u8 *);\n\ns32 func_ov012_0213456c(O *self, u8 *obj, s32 unused, s32 val) {\n    s32 f;\n    Q *q;\n    u32 sum;\n    f = 0;\n    if (self->b0 != 0 || val != self->f94) f = 1;\n    q = UiElement_FindById(obj, 1);\n    q->b = f;\n    f = 0;\n    if (self->b0 == 0) f = val == self->f94;\n    q = UiElement_FindById(obj, 2);\n    q->b = f;\n    q = UiElement_FindById(obj, 3);\n    sum = (u16)((u32)val + data_ov012_02137496[self->f85].a[self->f86]);\n    if (self->b1 != 0) {\n        UiText_SetMessage(q, sum, 0);\n        if (val == self->f8a - 1) self->b1 = 0;\n    } else {\n        Msg_GetString(sum, (u8 *)q + 0x20, (u8 *)q + 0x1c);\n    }\n    return 1;\n}\n",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/receipt.json",
+        "sha256": "06404b43c66bd68adab3a9f87a722b7b032417737caf7666a85c740e369b65f1",
+        "bytes": 10366
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/func_ov012_0213456c.txt",
+        "sha256": "83405260213d31775df0569a954269bd79eafa3c290ce7408e722e8518d7740c",
+        "bytes": 1122
+      },
+      "provenance": "RootfreshcurrentMATCH,target24orrequested3receivers"
+    },
+    "func_ov012_0213467c": {
+      "current_source": {
+        "path": "src/ov012/func_ov012_0213467c.c",
+        "sha256": "910d6dee8db3e2a65218422e0c4b9ec381e22410a6d6d3d0a0cb2c7ebadd46ea",
+        "bytes": 230
+      },
+      "source_text": "#include \"types.h\"\n\ntypedef struct { u8 pad[0x85]; u8 f85; u8 pad2[0x12]; s32 b0 : 1; s32 b1 : 1; } O;\n\nvoid func_ov012_0213467c(O *o, u32 v) {\n    if (v >= 3) return;\n    if (v == o->f85) return;\n    o->f85 = v;\n    o->b1 = 1;\n}\n",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/receipt.json",
+        "sha256": "06404b43c66bd68adab3a9f87a722b7b032417737caf7666a85c740e369b65f1",
+        "bytes": 10366
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/func_ov012_0213467c.txt",
+        "sha256": "0b60d1a6eacbac378ca8711177df3fab9418893a6d96559d166064ffcdd28ad5",
+        "bytes": 492
+      },
+      "provenance": "RootfreshcurrentMATCH,target24orrequested3receivers"
+    },
+    "func_ov012_021346a4": {
+      "current_source": {
+        "path": "src/ov012/func_ov012_021346a4.c",
+        "sha256": "d3007d65f178f62fd2c6f8efdd8032ab53ef70e3f847dfb2744e6e6ea513118b",
+        "bytes": 380
+      },
+      "source_text": "#include \"types.h\"\n\ntypedef struct { u8 pad[0x85]; u8 f85; u8 f86; u8 pad2[0x11]; s32 b0 : 1; s32 b1 : 1; } O;\n\nextern u8 data_ov012_02137494[];\n\nvoid func_ov012_021346a4(O *o, u32 v) {\n    u32 lim;\n    u32 t = o->f85;\n    if (t >= 3) lim = 0;\n    else lim = data_ov012_02137494[t * 16];\n    if (v >= (u8)lim) return;\n    if (v == o->f86) return;\n    o->f86 = v;\n    o->b1 = 1;\n}\n",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/receipt.json",
+        "sha256": "06404b43c66bd68adab3a9f87a722b7b032417737caf7666a85c740e369b65f1",
+        "bytes": 10366
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/func_ov012_021346a4.txt",
+        "sha256": "406c4f56d1a976e79d25b0dca17421e347052dac9aa843ddddf133784b36ae26",
+        "bytes": 519
+      },
+      "provenance": "RootfreshcurrentMATCH,target24orrequested3receivers"
+    },
+    "func_ov012_02134760": {
+      "current_source": {
+        "path": "src/ov012/func_ov012_02134760.c",
+        "sha256": "63c35373548008483db38e5a3660d928c543987992f42480d8714136654f7f5c",
+        "bytes": 1635
+      },
+      "source_text": "#include \"types.h\"\n\ntypedef struct { u8 pad[0x87]; u8 f87; u8 f88; u8 pad2[3]; s32 f8c; s32 f90; s32 f94; s32 b0 : 1; u32 f9c; u32 fa0; } O;\ntypedef struct { s32 k; s32 v; u32 p; } M;\n\nextern u32 Pad_GetPressed(void);\nextern u32 Pad_GetRepeat(void);\nextern u32 Pad_GetHeld(void);\nextern u32 Touch_GetFlags(void);\nextern s32 UiObj_CallHandler(u32, M *);\nextern void UiList_HandleInput(u32, u32, u32, u32, u32);\n\nvoid func_ov012_02134760(O *o) {\n    u32 a = Pad_GetPressed();\n    u32 b = Pad_GetRepeat();\n    M m;\n    u32 p;\n    u32 r1, r2, r3;\n    if (o->b0 != 0) return;\n    if (o->f94 == -1) return;\n    if (o->f90 == 0) {\n        if (a & 0x20) {\n            m.k = 0x14;\n            m.v = 0x20000;\n            m.p = o->f8c | (o->f90 << 16);\n            if (UiObj_CallHandler(o->fa0, &m) != 0) return;\n        }\n    } else if (o->f90 == o->f88 - 1) {\n        if (b & 0x10) {\n            m.k = 0x14;\n            m.v = 0x30000;\n            m.p = o->f8c | (o->f90 << 16);\n            if (UiObj_CallHandler(o->fa0, &m) != 0) return;\n        }\n    }\n    if (o->f8c == 0) {\n        if (b & 0x40) {\n            m.k = 0x14;\n            m.v = 0;\n            m.p = o->f8c | (o->f90 << 16);\n            if (UiObj_CallHandler(o->fa0, &m) != 0) return;\n        }\n    } else if (o->f8c == o->f87 - 1) {\n        if (b & 0x80) {\n            m.k = 0x14;\n            m.v = 0x10000;\n            m.p = o->f8c | (o->f90 << 16);\n            if (UiObj_CallHandler(o->fa0, &m) != 0) return;\n        }\n    }\n    p = o->f9c;\n    r1 = Pad_GetPressed();\n    r2 = Pad_GetRepeat();\n    r3 = Pad_GetHeld();\n    UiList_HandleInput(p, r1, r2, r3, Touch_GetFlags());\n}\n",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/receipt.json",
+        "sha256": "06404b43c66bd68adab3a9f87a722b7b032417737caf7666a85c740e369b65f1",
+        "bytes": 10366
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/func_ov012_02134760.txt",
+        "sha256": "4372bbf8ac2294c167364a6812ebd4994fe642b54a0219a2cde29a70ad1a9e19",
+        "bytes": 563
+      },
+      "provenance": "RootfreshcurrentMATCH,target24orrequested3receivers"
+    },
+    "func_ov012_02134924": {
+      "current_source": {
+        "path": "src/ov012/func_ov012_02134924.c",
+        "sha256": "aee27306bdeb2ac3c1f2fdc2443499ad630f12664ff9d341e7fc601ae8b3bcee",
+        "bytes": 4449
+      },
+      "source_text": "#include \"types.h\"\n#pragma opt_propagation off\n\ntypedef struct C {\n    u8 pad0[0x1c];\n    s16 x;\n    s16 y;\n    u16 w;\n    u16 h;\n    u8 pad1[0x7c - 0x24];\n    u8 *p7c;\n    u8 pad2[0xa0 - 0x80];\n    s16 ha0;\n    u8 pad3[0xc4 - 0xa2];\n    u32 c4;\n} C;\n\ntypedef struct O {\n    u8 pad0[0x1c];\n    s16 x;\n    s16 y;\n    u8 pad1[0x24 - 0x20];\n    u8 sub[0x80 - 0x24];\n    s32 f0 : 1;\n    s32 f1 : 1;\n    s32 f2 : 1;\n    s32 f3 : 1;\n    s32 f4 : 1;\n    s32 fpad : 27;\n    u8 b84;\n    u8 b85;\n    u8 b86;\n    u8 b87;\n    u8 b88;\n    u8 pad2;\n    s16 h8a;\n    s32 w8c;\n    s32 w90;\n    u8 pad3[4];\n    s32 g0 : 1;\n    s32 g1 : 1;\n    s32 g2 : 1;\n    s32 gpad : 29;\n    C *child;\n    u32 wa0;\n    s32 wa4;\n    s32 wa8;\n    s32 wac;\n    s32 wb0;\n} O;\n\ntypedef struct A {\n    u8 b0;\n    u8 b1;\n    u8 b2;\n    u8 pad;\n    s32 w4;\n    s32 w8;\n    u32 wc;\n    u32 w10;\n} A;\n\ntypedef struct M {\n    s32 id;\n    A *arg;\n    s32 w8;\n} M;\n\ntypedef struct P {\n    u8 pad[4];\n    s16 h4;\n    s16 h6;\n    u16 h8;\n    u16 ha;\n} P;\n\ntypedef struct T {\n    u16 h[8];\n} T;\n\nextern T data_ov012_021374ec;\n\nextern void func_020b18dc(void *, u32);\nextern P *UiElements_BuildFromLayout(void *, u32, u32, void *);\nextern void UiObj_SetRect(O *, s32, s32, u32, u32);\nextern u8 *UiElement_FindById(void *, u32);\nextern void UiList_SetItemDrawCallback(C *, void *);\nextern void func_020b3be0(C *, u32, u32, u32);\nextern u8 UiList_GetVisibleRowCount(C *);\nextern u8 UiList_GetVisibleColumnCount(C *);\nextern void func_ov012_0213467c(O *, u32);\nextern void func_ov012_021346a4(O *, u32);\nextern void NameEntry_SetKeyboardFocus(O *, s32, s32);\nextern void UiObj_ConfigureTransitions(O *, T *);\nextern void UiObj_ShowTree(O *);\nextern void UiObj_HideTree(O *);\nextern void UiObj_Destroy(O *);\nextern void Sound_PlayMenuEffect(u32);\nextern void UiObj_CallHandler(u32, s32 *);\nextern s32 Stub_ReturnZero(O *, u32);\nextern void func_ov012_0213456c(void);\n\nstatic inline P *func_sel(O *o, u32 x) {\n    if (o == 0) return 0;\n    return UiElements_BuildFromLayout(o->sub, x, 0xb, o);\n}\n\ns32 func_ov012_02134924(O *o, M *m)\n{\n    A *a;\n    P *p;\n    T t;\n    s32 buf[3];\n    s32 q, r;\n    u32 d;\n\n    switch (m->id) {\n    case 1:\n        a = m->arg;\n        *(u32 *)((u8 *)o + 0x98) = 0;\n        o->b84 = a->b0;\n        o->b85 = 4;\n        o->b86 = 0;\n        o->w8c = -1;\n        o->w90 = -1;\n        o->wa0 = a->w10;\n        if (o != 0) func_020b18dc(o->sub, 2);\n        p = func_sel(o, a->wc);\n        UiObj_SetRect(o, p->h4, p->h6, p->h8, p->ha);\n        o->child = (C *)((u32 *)UiElement_FindById(o->sub, 0))[5];\n        UiList_SetItemDrawCallback(o->child, func_ov012_0213456c);\n        func_020b3be0(o->child, 0, 0, 0);\n        if (o->child != 0) o->child->c4 |= 0x40;\n        o->wa4 = o->x + o->child->x;\n        o->wa8 = o->y + o->child->y;\n        o->wac = o->wa4 + o->child->w;\n        o->wb0 = o->wa8 + o->child->h;\n        o->b87 = UiList_GetVisibleRowCount(o->child);\n        o->b88 = UiList_GetVisibleColumnCount(o->child);\n        o->h8a = o->child ? o->child->ha0 : 0;\n        func_ov012_0213467c(o, a->b1);\n        func_ov012_021346a4(o, a->b2);\n        NameEntry_SetKeyboardFocus(o, a->w4, a->w8);\n        if (o != 0) o->g0 = 1;\n        t = data_ov012_021374ec;\n        UiObj_ConfigureTransitions(o, &t);\n        UiObj_ShowTree(o);\n        if (o->child->p7c != 0) *(u32 *)(o->child->p7c + 0x70) = 0x4a38;\n        break;\n    case 5:\n        o->f0 = 1;\n        break;\n    case 8:\n        if (o->f1) {\n            UiObj_HideTree(o);\n            o->f1 = 0;\n        }\n        break;\n    case 13:\n        switch ((s32)m->arg) {\n        case 0x8000: {\n            s32 dv = o->b88;\n            s32 v = m->w8;\n            q = v / dv;\n            r = v % dv;\n            NameEntry_SetKeyboardFocus(o, q, r);\n            if (!o->g2) Sound_PlayMenuEffect(8);\n            o->g2 = 0;\n            buf[0] = 0x13;\n            buf[1] = 0;\n            buf[2] = q | (r << 16);\n            UiObj_CallHandler(o->wa0, buf);\n            break;\n        }\n        case 0x8001: {\n            s32 dv = o->b88;\n            s32 v = m->w8;\n            q = v / dv;\n            r = v % dv;\n            buf[0] = 0x12;\n            buf[1] = q | (r << 16);\n            UiObj_CallHandler(o->wa0, buf);\n            break;\n        }\n        }\n        break;\n    case 6:\n        o->f3 = 1;\n        if (o->f4) UiObj_Destroy(o);\n        break;\n    default:\n        return Stub_ReturnZero(o, 0);\n    }\n    return 0;\n}\n",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/receipt.json",
+        "sha256": "06404b43c66bd68adab3a9f87a722b7b032417737caf7666a85c740e369b65f1",
+        "bytes": 10366
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/func_ov012_02134924.txt",
+        "sha256": "3165412e7dcdf69dde870d0fdf2966b4b6ed46084c6d8e6d852b514373dd7a6c",
+        "bytes": 546
+      },
+      "provenance": "RootfreshcurrentMATCH,target24orrequested3receivers"
+    },
+    "func_ov012_02134cc0": {
+      "current_source": {
+        "path": "src/ov012/func_ov012_02134cc0.c",
+        "sha256": "8ae8818a515476ad58610e1289125e7d92a82625c69572380547376fa9644845",
+        "bytes": 524
+      },
+      "source_text": "#include \"types.h\"\n\nextern void func_ov012_02134924(void);\nextern void UiObj_Create(u32, u32, void *, void *);\n\nvoid func_ov012_02134cc0(u8 a, u8 b, u8 c, u32 d, u32 e, u32 f, u32 g)\n{\n    struct {\n        u8 a;\n        u8 b;\n        u8 c;\n        u32 d;\n        u32 e;\n        u32 f;\n        u32 g;\n        u32 pad;\n        void *p;\n        u32 pad2;\n    } s;\n    s.a = a;\n    s.b = b;\n    s.c = c;\n    s.d = d;\n    s.e = e;\n    s.f = f;\n    s.g = g;\n    s.p = &s;\n    UiObj_Create(0, 0xb4, func_ov012_02134924, &s.pad);\n}\n",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/receipt.json",
+        "sha256": "06404b43c66bd68adab3a9f87a722b7b032417737caf7666a85c740e369b65f1",
+        "bytes": 10366
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/func_ov012_02134cc0.txt",
+        "sha256": "1460c14d542e108c727f2886ac8dcb5a5ce56266ebfd7e59936d5515ac36e24c",
+        "bytes": 505
+      },
+      "provenance": "RootfreshcurrentMATCH,target24orrequested3receivers"
+    },
+    "func_ov012_02134da4": {
+      "current_source": {
+        "path": "src/ov012/func_ov012_02134da4.c",
+        "sha256": "d2ec1335c1722995ed4b34c4c724bb452d629377b94ea094e0af5a17f306510f",
+        "bytes": 1576
+      },
+      "source_text": "#include \"types.h\"\n\ntypedef struct O {\n    u8 pad0[0x24];\n    u8 sub[0x80 - 0x24];\n    s32 f0 : 1;\n    s32 f1 : 1;\n    s32 f2 : 1;\n    s32 f3 : 1;\n    s32 f4 : 1;\n    s32 fpad : 27;\n    u8 b84;\n} O;\n\ntypedef struct M {\n    s32 id;\n    s32 w4;\n    s32 w8;\n} M;\n\ntypedef struct P {\n    u8 pad[4];\n    s16 h4;\n    s16 h6;\n    u16 h8;\n    u16 ha;\n} P;\n\ntypedef struct T {\n    u16 h[8];\n} T;\n\nextern T data_ov012_021374fc;\n\nextern P *UiElements_BuildFromLayout(void *, u32, u32, void *);\nextern void UiObj_SetRect(O *, s32, s32, u32, u32);\nextern void UiObj_ConfigureTransitions(O *, T *);\nextern void UiObj_ShowTree(O *);\nextern void UiObj_HideTree(O *);\nextern void UiObj_Destroy(O *);\nextern s32 Stub_ReturnZero(O *, u32);\n\nstatic inline P *func_sel(O *o, u32 x) {\n    if (o == 0) return 0;\n    return UiElements_BuildFromLayout(o->sub, x, 0xa, o);\n}\n\ns32 func_ov012_02134da4(O *o, M *m)\n{\n    P *p;\n    T t;\n\n    switch (m->id) {\n    case 1:\n        o->b84 = m->w4;\n        p = func_sel(o, m->w8);\n        *(u32 *)((u8 *)o + 0x80) = 0;\n        UiObj_SetRect(o, p->h4, p->h6, p->h8, p->ha);\n        t = data_ov012_021374fc;\n        UiObj_ConfigureTransitions(o, &t);\n        UiObj_ShowTree(o);\n        if (o != 0) *(u32 *)((u8 *)o + 0x70) = 0x5208;\n        break;\n    case 5:\n        o->f0 = 1;\n        break;\n    case 8:\n        if (o->f1) {\n            UiObj_HideTree(o);\n            o->f1 = 0;\n        }\n        break;\n    case 6:\n        o->f3 = 1;\n        if (o->f4) UiObj_Destroy(o);\n        break;\n    default:\n        return Stub_ReturnZero(o, 0);\n    }\n    return 0;\n}\n",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/receipt.json",
+        "sha256": "06404b43c66bd68adab3a9f87a722b7b032417737caf7666a85c740e369b65f1",
+        "bytes": 10366
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/func_ov012_02134da4.txt",
+        "sha256": "274ee3ff62ddeb1bfec97b9d2fe70e4e461e73d6c1555e2e089ad283a3383ed8",
+        "bytes": 542
+      },
+      "provenance": "RootfreshcurrentMATCH,target24orrequested3receivers"
+    },
+    "func_ov012_02134f04": {
+      "current_source": {
+        "path": "src/ov012/func_ov012_02134f04.c",
+        "sha256": "a4ca1bad9c017e43be807dc1c0fe952f5c220964dcccfe06ca2cb153b2516c43",
+        "bytes": 248
+      },
+      "source_text": "#include \"types.h\"\n\nextern void func_ov012_02134da4(void);\nextern void UiObj_Create(u32, u32, void *, void *);\n\nvoid func_ov012_02134f04(u32 a, u32 b)\n{\n    u32 s[3];\n    s[1] = a;\n    s[2] = b;\n    UiObj_Create(0, 0x88, func_ov012_02134da4, s);\n}\n",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/receipt.json",
+        "sha256": "06404b43c66bd68adab3a9f87a722b7b032417737caf7666a85c740e369b65f1",
+        "bytes": 10366
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/func_ov012_02134f04.txt",
+        "sha256": "16a24b7f947c4f261e5db8580f80ed885bb103795cd88d3f79f629a9262f3be5",
+        "bytes": 505
+      },
+      "provenance": "RootfreshcurrentMATCH,target24orrequested3receivers"
+    },
+    "func_ov012_02134f34": {
+      "current_source": {
+        "path": "src/ov012/func_ov012_02134f34.c",
+        "sha256": "0b69be98e0079536883afb37dcd2105821c39854db697ab1a8e0dbd033ec8750",
+        "bytes": 822
+      },
+      "source_text": "#include \"types.h\"\n\ntypedef struct { u16 h[8]; } E;\nextern E data_ov012_0213749a[];\nextern E data_ov012_02137494[];\n\nextern u8 *UiElement_FindById(void *, u32);\nextern void UiElement_SetVisibleWithChildren(u8 *, u32);\n\n#pragma opt_strength_reduction off\nvoid func_ov012_02134f34(u8 *o)\n{\n    s32 i = 0;\n    goto cond;\nbody:\n    {\n        u8 *c;\n        u16 *q;\n        UiElement_SetVisibleWithChildren(UiElement_FindById(o + 0x24, data_ov012_0213749a[i].h[0]), 0);\n        if (i == o[0x85]) {\n            q = &data_ov012_02137494[i].h[4];\n        } else {\n            q = &data_ov012_02137494[i].h[6];\n        }\n        c = UiElement_FindById(o + 0x24, (i == *(s32 *)(o + 0x88)) ? q[1] : q[0]);\n        *(u32 *)(c + 8) |= 0x400000;\n        i++;\n    }\ncond:\n    if (i < 3) goto body;\n}\n#pragma opt_strength_reduction reset\n",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/receipt.json",
+        "sha256": "06404b43c66bd68adab3a9f87a722b7b032417737caf7666a85c740e369b65f1",
+        "bytes": 10366
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/func_ov012_02134f34.txt",
+        "sha256": "e8835304d62833699cfd37610ced75d517cfffd2d80777c6105e634f2f11424d",
+        "bytes": 518
+      },
+      "provenance": "RootfreshcurrentMATCH,target24orrequested3receivers"
+    },
+    "func_ov012_02134fd0": {
+      "current_source": {
+        "path": "src/ov012/func_ov012_02134fd0.c",
+        "sha256": "fa99952b37b07b62f9992707e18f64fb05b1f8fd2b8ced74f8819070f2349888",
+        "bytes": 510
+      },
+      "source_text": "#include \"types.h\"\n\nextern void func_ov012_02134f34(u8 *);\nextern void NameEntry_SetLayoutSelectorFocus(u8 *, s32);\nextern void UiObj_CallHandler(u32, s32 *);\n\nvoid func_ov012_02134fd0(u8 *o, u32 i)\n{\n    s32 m[3];\n    if (i >= 3) return;\n    if (i == o[0x85]) return;\n    o[0x85] = i;\n    func_ov012_02134f34(o);\n    if (*(s32 *)(o + 0x88) == -1) return;\n    NameEntry_SetLayoutSelectorFocus(o, i);\n    m[0] = 0x13;\n    m[1] = 1;\n    m[2] = *(s32 *)(o + 0x88);\n    UiObj_CallHandler(*(u32 *)(o + 0x90), m);\n}\n",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/receipt.json",
+        "sha256": "06404b43c66bd68adab3a9f87a722b7b032417737caf7666a85c740e369b65f1",
+        "bytes": 10366
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/func_ov012_02134fd0.txt",
+        "sha256": "88537f03634dbce630952585a9800d2c9921a5f0e1e5a76cbca8e413056642ab",
+        "bytes": 495
+      },
+      "provenance": "RootfreshcurrentMATCH,target24orrequested3receivers"
+    },
+    "func_ov012_02135050": {
+      "current_source": {
+        "path": "src/ov012/func_ov012_02135050.c",
+        "sha256": "220df8167dbd45a3c12ecb504b34d7e12fda762905fc3ab7e4785710c5f2b438",
+        "bytes": 1143
+      },
+      "source_text": "#include \"types.h\"\n\ntypedef struct O {\n    u8 pad0[0x85];\n    u8 b85;\n    u8 pad1[2];\n    s32 w88;\n    s32 f0 : 1;\n    s32 fpad : 31;\n    u32 w90;\n} O;\n\nextern u32 Pad_GetPressed(void);\nextern u32 Pad_GetRepeat(void);\nextern s32 UiObj_CallHandler(u32, s32 *);\n\nvoid func_ov012_02135050(O *o)\n{\n    s32 m[3];\n    u32 a = Pad_GetPressed();\n    u32 b = Pad_GetRepeat();\n    s32 sel = -1;\n    if (o->f0) return;\n    if (o->w88 == -1) return;\n    if (a & 0x40) {\n        m[0] = 0x14;\n        m[1] = 1;\n        m[2] = o->w88;\n        if (UiObj_CallHandler(o->w90, m) != 0) return;\n    } else if (b & 0x80) {\n        m[0] = 0x14;\n        m[1] = 0x10000 - sel;\n        m[2] = o->w88;\n        if (UiObj_CallHandler(o->w90, m) != 0) return;\n    } else if (b & 0x20) {\n        if (o->b85 == 0) {\n            if (a & 0x20) sel = 0x10000001;\n        } else {\n            sel = 0x10000001;\n        }\n    } else if (b & 0x10) {\n        if (o->b85 == 2) {\n            if (a & 0x10) sel = 0x10000002;\n        } else {\n            sel = 0x10000002;\n        }\n    }\n    if (sel == -1) return;\n    m[1] = sel;\n    m[0] = 0x12;\n    UiObj_CallHandler(o->w90, m);\n}\n",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/receipt.json",
+        "sha256": "06404b43c66bd68adab3a9f87a722b7b032417737caf7666a85c740e369b65f1",
+        "bytes": 10366
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/func_ov012_02135050.txt",
+        "sha256": "923d4813553eaa1d4a3bb52e1d04c54d0fd7343eafbc1ee9f79a91e01e7c1a29",
+        "bytes": 547
+      },
+      "provenance": "RootfreshcurrentMATCH,target24orrequested3receivers"
+    },
+    "func_ov012_02135184": {
+      "current_source": {
+        "path": "src/ov012/func_ov012_02135184.c",
+        "sha256": "995af77c691f75c0bad33826920bb6b928a8ea7b2a4cad815717dc29b96f6784",
+        "bytes": 887
+      },
+      "source_text": "#include \"types.h\"\n\ntypedef struct { u16 h[8]; } E;\ntypedef struct { s32 x0, y0, x1, y1; } Rc;\ntypedef struct B {\n    u8 pad[0xc];\n    s16 xc;\n    s16 ye;\n    u16 w10;\n    u16 h12;\n} B;\ntypedef struct O {\n    u8 pad0[0x1c];\n    s16 x;\n    s16 y;\n    u8 pad1[0x90 - 0x20];\n    u8 *p90;\n} O;\n\nextern E data_ov012_0213749c[];\nextern B *UiElement_FindById(void *, u32);\nextern void HitRects_Add(void *, Rc *, u32);\n\n#pragma opt_strength_reduction off\nvoid func_ov012_02135184(O *o)\n{\n    Rc rc;\n    u8 *q = o->p90;\n    s32 i = 0;\n    goto cond;\nbody:\n    {\n        B *b = UiElement_FindById((u8 *)o + 0x24, data_ov012_0213749c[i].h[0]);\n        rc.x0 = o->x + b->xc;\n        rc.y0 = o->y + b->ye;\n        rc.x1 = rc.x0 + b->w10;\n        rc.y1 = rc.y0 + b->h12;\n        HitRects_Add(q + 0x98, &rc, 4);\n        i++;\n    }\ncond:\n    if (i < 3) goto body;\n}\n#pragma opt_strength_reduction reset\n",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/receipt.json",
+        "sha256": "06404b43c66bd68adab3a9f87a722b7b032417737caf7666a85c740e369b65f1",
+        "bytes": 10366
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/func_ov012_02135184.txt",
+        "sha256": "2de2e9e1f797336386ec7f9bd4d96b395184813b229b3a84e642ac43d6c8db1b",
+        "bytes": 505
+      },
+      "provenance": "RootfreshcurrentMATCH,target24orrequested3receivers"
+    },
+    "func_ov012_02135218": {
+      "current_source": {
+        "path": "src/ov012/func_ov012_02135218.c",
+        "sha256": "12b3ff701b9b5a13ceef1f45c99cf946cafee46e811a901b975edc44fd1954ec",
+        "bytes": 2177
+      },
+      "source_text": "#include \"types.h\"\n\ntypedef struct O {\n    u8 pad0[0x24];\n    u8 sub[0x80 - 0x24];\n    s32 f0 : 1;\n    s32 f1 : 1;\n    s32 f2 : 1;\n    s32 f3 : 1;\n    s32 f4 : 1;\n    s32 fpad : 27;\n    u8 b84;\n    u8 b85;\n    u8 pad1[2];\n    s32 w88;\n    s32 g0 : 1;\n    s32 gpad : 31;\n    u32 w90;\n} O;\n\ntypedef struct A {\n    u8 b0;\n    u8 b1;\n    u8 pad[2];\n    s32 w4;\n    u32 w8;\n    u32 wc;\n} A;\n\ntypedef struct M {\n    s32 id;\n    A *arg;\n} M;\n\ntypedef struct P {\n    u8 pad[4];\n    s16 h4;\n    s16 h6;\n    u16 h8;\n    u16 ha;\n} P;\n\ntypedef struct T {\n    u16 h[8];\n} T;\n\nextern T data_ov012_0213750c;\n\nextern P *UiElements_BuildFromLayout(void *, u32, u32, void *);\nextern void UiObj_SetRect(O *, s32, s32, u32, u32);\nextern void UiObj_ConfigureTransitions(O *, T *);\nextern void UiObj_ShowTree(O *);\nextern void UiObj_HideTree(O *);\nextern void UiObj_Destroy(O *);\nextern s32 Stub_ReturnZero(O *, u32);\nextern void func_ov012_02135184(O *);\nextern void func_ov012_02134fd0(O *, u32);\nextern void NameEntry_SetLayoutSelectorFocus(O *, s32);\n\nstatic inline P *func_sel(O *o, u32 x) {\n    if (o == 0) return 0;\n    return UiElements_BuildFromLayout(o->sub, x, 0xd, o);\n}\n\ns32 func_ov012_02135218(O *o, M *m)\n{\n    A *a;\n    P *p;\n    T t;\n\n    switch (m->id) {\n    case 1:\n        a = m->arg;\n        *(u32 *)((u8 *)o + 0x8c) = 0;\n        o->b84 = a->b0;\n        o->b85 = 4;\n        o->w88 = -1;\n        o->w90 = a->wc;\n        p = func_sel(o, a->w8);\n        UiObj_SetRect(o, p->h4, p->h6, p->h8, p->ha);\n        func_ov012_02135184(o);\n        func_ov012_02134fd0(o, a->b1);\n        NameEntry_SetLayoutSelectorFocus(o, a->w4);\n        if (o != 0) o->g0 = 1;\n        t = data_ov012_0213750c;\n        UiObj_ConfigureTransitions(o, &t);\n        UiObj_ShowTree(o);\n        if (o != 0) *(u32 *)((u8 *)o + 0x70) = 0x4e20;\n        break;\n    case 5:\n        o->f0 = 1;\n        break;\n    case 8:\n        if (o->f1) {\n            UiObj_HideTree(o);\n            o->f1 = 0;\n        }\n    case 12:\n        if (o == 0) break;\n        break;\n    case 6:\n        o->f3 = 1;\n        if (o->f4) UiObj_Destroy(o);\n        break;\n    default:\n        return Stub_ReturnZero(o, 0);\n    }\n    return 0;\n}\n",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/receipt.json",
+        "sha256": "06404b43c66bd68adab3a9f87a722b7b032417737caf7666a85c740e369b65f1",
+        "bytes": 10366
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/func_ov012_02135218.txt",
+        "sha256": "8877f9b7787c9e9bf68adc6a040587c1e13240e21fe67fcdb10767e7d25026b4",
+        "bytes": 750
+      },
+      "provenance": "RootfreshcurrentMATCH,target24orrequested3receivers"
+    },
+    "func_ov012_021353d8": {
+      "current_source": {
+        "path": "src/ov012/func_ov012_021353d8.c",
+        "sha256": "c730ac1a6929b6502470aaea70d83ff34d8f1518999436d3355e65b18c4ced3b",
+        "bytes": 456
+      },
+      "source_text": "#include \"types.h\"\n\nextern void func_ov012_02135218(void);\nextern void UiObj_Create(u32, u32, void *, void *);\n\nvoid func_ov012_021353d8(u8 a, u8 b, u32 c, u32 d, u32 e)\n{\n    struct {\n        u8 a;\n        u8 b;\n        u32 c;\n        u32 d;\n        u32 e;\n        u32 pad;\n        void *p;\n        u32 pad2;\n    } s;\n    s.a = a;\n    s.b = b;\n    s.c = c;\n    s.d = d;\n    s.e = e;\n    s.p = &s;\n    UiObj_Create(0, 0x94, func_ov012_02135218, &s.pad);\n}\n",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/receipt.json",
+        "sha256": "06404b43c66bd68adab3a9f87a722b7b032417737caf7666a85c740e369b65f1",
+        "bytes": 10366
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/func_ov012_021353d8.txt",
+        "sha256": "634e4411b1b4622a696ee2c6af2972bc3aa03ef5012f9f9ea419448112e77986",
+        "bytes": 538
+      },
+      "provenance": "RootfreshcurrentMATCH,target24orrequested3receivers"
+    },
+    "func_ov012_02135420": {
+      "current_source": {
+        "path": "src/ov012/func_ov012_02135420.c",
+        "sha256": "ee35cd83adef0291a6a3b216b598063df4fa51c59b7710c6c711f45ba131eb8d",
+        "bytes": 1299
+      },
+      "source_text": "#include \"types.h\"\n\ntypedef struct { u16 h[4]; } Ent;\ntypedef struct {\n    u8 n;\n    u8 pad[3];\n    Ent e[2];\n    u8 pad2[0x14 - 4 - 16];\n} Row;\ntypedef struct { u16 h[10]; } H;\ntypedef struct O {\n    u8 pad0[0x24];\n    u8 sub[0x85 - 0x24];\n    u8 b85;\n    u8 pad1[2];\n    s32 w88;\n    u32 w8c;\n    s32 f0 : 1;\n    s32 fpad : 31;\n} O;\n\nextern H data_ov012_0213746e[];\nextern Row data_ov012_0213746c[];\nextern u8 *UiElement_FindById(void *, u32);\nextern void UiElement_SetVisibleWithChildren(u8 *, u32);\n\n#pragma opt_strength_reduction off\nvoid func_ov012_02135420(O *o)\n{\n    s32 i;\n    UiElement_SetVisibleWithChildren(UiElement_FindById(o->sub, 0), 0);\n    i = 0;\n    goto cond;\nbody:\n    {\n        u16 *p;\n        u8 *c;\n        UiElement_SetVisibleWithChildren(UiElement_FindById(o->sub, data_ov012_0213746e[i].h[0]), 0);\n        if (o->b85 < data_ov012_0213746c[i].n) {\n            p = data_ov012_0213746c[i].e[o->b85].h;\n        } else {\n            p = ((Row *)((u8 *)data_ov012_0213746c + i * 0x14))->e[data_ov012_0213746c[i].n - 1].h;\n        }\n        if (o->w8c & (1 << i)) p += 2;\n        c = UiElement_FindById(o->sub, (!o->f0 && i == o->w88) ? p[1] : p[0]);\n        *(u32 *)(c + 8) |= 0x400000;\n        i++;\n    }\ncond:\n    if (i < 2) goto body;\n}\n#pragma opt_strength_reduction reset\n",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/receipt.json",
+        "sha256": "06404b43c66bd68adab3a9f87a722b7b032417737caf7666a85c740e369b65f1",
+        "bytes": 10366
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/func_ov012_02135420.txt",
+        "sha256": "2a4047c37f3534b38e5671e958bcf7d539cf918b20a1d3c389b8807292b245c7",
+        "bytes": 518
+      },
+      "provenance": "RootfreshcurrentMATCH,target24orrequested3receivers"
+    },
+    "func_ov012_021354f0": {
+      "current_source": {
+        "path": "src/ov012/func_ov012_021354f0.c",
+        "sha256": "8f4d6200c60cc015a9a7decc02b2267fabecc7bf74d1eb59f133cc329b6854e2",
+        "bytes": 202
+      },
+      "source_text": "#include \"types.h\"\n\nextern void func_ov012_02135420(u8 *);\n\nvoid func_ov012_021354f0(u8 *o, u32 i)\n{\n    if (i >= 2) return;\n    if (i == o[0x85]) return;\n    o[0x85] = i;\n    func_ov012_02135420(o);\n}\n",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/receipt.json",
+        "sha256": "06404b43c66bd68adab3a9f87a722b7b032417737caf7666a85c740e369b65f1",
+        "bytes": 10366
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/func_ov012_021354f0.txt",
+        "sha256": "fc07a957781499d5b77d44908c440b5aa35fc20c8564fa14fcf79998b839efdc",
+        "bytes": 596
+      },
+      "provenance": "RootfreshcurrentMATCH,target24orrequested3receivers"
+    },
+    "func_ov012_02135588": {
+      "current_source": {
+        "path": "src/ov012/func_ov012_02135588.c",
+        "sha256": "78aac3ef98498a7395708fff0a7bc3683ed75781b94d090e4ffd1da4e7f32550",
+        "bytes": 1873
+      },
+      "source_text": "#include \"types.h\"\n\ntypedef struct O {\n    u8 pad0[0x88];\n    s32 w88;\n    u8 pad1[4];\n    s32 f0 : 1;\n    s32 fpad : 31;\n    u32 w94;\n} O;\n\nextern u32 Pad_GetPressed(void);\nextern u32 Pad_GetRepeat(void);\nextern s32 UiObj_CallHandler(u32, s32 *);\nextern void NameEntry_SetActionFocus(O *, s32);\nextern void Sound_PlayMenuEffect(u32);\n\nvoid func_ov012_02135588(O *o)\n{\n    s32 m[3];\n    u32 a = Pad_GetPressed();\n    u32 b = Pad_GetRepeat();\n    s32 sel = -1;\n    if (o->f0) return;\n    if (o->w88 == -1) return;\n    if (a & 1) {\n        switch (o->w88) {\n        case 0:\n            m[0] = 0x12;\n            m[1] = sel - 0xf0000000;\n            UiObj_CallHandler(o->w94, m);\n            break;\n        case 1:\n            m[0] = 0x12;\n            m[1] = 0x10000000;\n            UiObj_CallHandler(o->w94, m);\n            break;\n        }\n    } else if (b & 0x20) {\n        m[0] = 0x14;\n        m[1] = 0x20002;\n        m[2] = o->w88;\n        if (UiObj_CallHandler(o->w94, m) != 0) return;\n    } else if (a & 0x10) {\n        m[0] = 0x14;\n        m[1] = 0x30002;\n        m[2] = o->w88;\n        if (UiObj_CallHandler(o->w94, m) != 0) return;\n    } else if (b & 0x40) {\n        if (o->w88 == 0) {\n            m[0] = 0x14;\n            m[1] = 2;\n            m[2] = o->w88;\n            if (UiObj_CallHandler(o->w94, m) != 0) return;\n        } else {\n            sel = o->w88 - 1;\n        }\n    } else if (b & 0x80) {\n        if (o->w88 == 1) {\n            if (a & 0x80) {\n                m[0] = 0x14;\n                m[1] = 0x10002;\n                m[2] = o->w88;\n                if (UiObj_CallHandler(o->w94, m) != 0) return;\n            }\n        } else {\n            sel = o->w88 + 1;\n        }\n    }\n    if (sel == -1) return;\n    NameEntry_SetActionFocus(o, sel);\n    m[0] = 0x13;\n    m[2] = sel;\n    m[1] = 2;\n    UiObj_CallHandler(o->w94, m);\n    Sound_PlayMenuEffect(8);\n}\n",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/receipt.json",
+        "sha256": "06404b43c66bd68adab3a9f87a722b7b032417737caf7666a85c740e369b65f1",
+        "bytes": 10366
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/func_ov012_02135588.txt",
+        "sha256": "0c013a2456ad545ec63445f7485a9f83d6ae36dab8b3b03cb61945c472485d59",
+        "bytes": 548
+      },
+      "provenance": "RootfreshcurrentMATCH,target24orrequested3receivers"
+    },
+    "func_ov012_02135790": {
+      "current_source": {
+        "path": "src/ov012/func_ov012_02135790.c",
+        "sha256": "8f7cdb09459c90c176af33e71ebbe540001b4e5fc8150e237c9938d3836e0089",
+        "bytes": 888
+      },
+      "source_text": "#include \"types.h\"\n\ntypedef struct { u16 h[10]; } E;\ntypedef struct { s32 x0, y0, x1, y1; } Rc;\ntypedef struct B {\n    u8 pad[0xc];\n    s16 xc;\n    s16 ye;\n    u16 w10;\n    u16 h12;\n} B;\ntypedef struct O {\n    u8 pad0[0x1c];\n    s16 x;\n    s16 y;\n    u8 pad1[0x94 - 0x20];\n    u8 *p90;\n} O;\n\nextern E data_ov012_02137470[];\nextern B *UiElement_FindById(void *, u32);\nextern void HitRects_Add(void *, Rc *, u32);\n\n#pragma opt_strength_reduction off\nvoid func_ov012_02135790(O *o)\n{\n    Rc rc;\n    u8 *q = o->p90;\n    s32 i = 0;\n    goto cond;\nbody:\n    {\n        B *b = UiElement_FindById((u8 *)o + 0x24, data_ov012_02137470[i].h[0]);\n        rc.x0 = o->x + b->xc;\n        rc.y0 = o->y + b->ye;\n        rc.x1 = rc.x0 + b->w10;\n        rc.y1 = rc.y0 + b->h12;\n        HitRects_Add(q + 0x98, &rc, 4);\n        i++;\n    }\ncond:\n    if (i < 2) goto body;\n}\n#pragma opt_strength_reduction reset\n",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/receipt.json",
+        "sha256": "06404b43c66bd68adab3a9f87a722b7b032417737caf7666a85c740e369b65f1",
+        "bytes": 10366
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/func_ov012_02135790.txt",
+        "sha256": "2253d5e8f32e610c9974f71273a0d9223844e8404a033954759ec1a0ac9163b3",
+        "bytes": 505
+      },
+      "provenance": "RootfreshcurrentMATCH,target24orrequested3receivers"
+    },
+    "func_ov012_02135828": {
+      "current_source": {
+        "path": "src/ov012/func_ov012_02135828.c",
+        "sha256": "b9aa6abd2ce1556671aae6cf9ec07a93e7c1264be34308ba0d3a5524087450a1",
+        "bytes": 2166
+      },
+      "source_text": "#include \"types.h\"\n\ntypedef struct O {\n    u8 pad0[0x24];\n    u8 sub[0x80 - 0x24];\n    s32 f0 : 1;\n    s32 f1 : 1;\n    s32 f2 : 1;\n    s32 f3 : 1;\n    s32 f4 : 1;\n    s32 fpad : 27;\n    u8 b84;\n    u8 b85;\n    u8 pad2[0x90 - 0x88];\n    u32 w90;\n    u32 w94;\n} O;\n\ntypedef struct A {\n    u8 b0;\n    u8 b1;\n    u8 pad[2];\n    s32 w4;\n    u32 w8;\n    u32 wc;\n} A;\n\ntypedef struct M {\n    s32 id;\n    A *arg;\n} M;\n\ntypedef struct P {\n    u8 pad[4];\n    s16 h4;\n    s16 h6;\n    u16 h8;\n    u16 ha;\n} P;\n\ntypedef struct T {\n    u16 h[8];\n} T;\n\nextern T data_ov012_0213751c;\n\nextern P *UiElements_BuildFromLayout(void *, u32, u32, void *);\nextern void UiObj_SetRect(O *, s32, s32, u32, u32);\nextern void UiObj_ConfigureTransitions(O *, T *);\nextern void UiObj_ShowTree(O *);\nextern void UiObj_HideTree(O *);\nextern void UiObj_Destroy(O *);\nextern s32 Stub_ReturnZero(O *, u32);\nextern void func_ov012_02135790(O *);\nextern void func_ov012_021354f0(O *, u32);\nextern void NameEntry_SetActionFocus(O *, s32);\nextern void NameEntry_SetActionInputBlocked(O *, u32);\n\nstatic inline P *func_sel(O *o, u32 x) {\n    if (o == 0) return 0;\n    return UiElements_BuildFromLayout(o->sub, x, 0xe, o);\n}\n\ns32 func_ov012_02135828(O *o, M *m)\n{\n    A *a;\n    P *p;\n    T t;\n\n    switch (m->id) {\n    case 1:\n        a = m->arg;\n        o->w90 = 0;\n        o->b84 = a->b0;\n        o->b85 = 3;\n        o->w94 = a->wc;\n        *(u32 *)((u8 *)o + 0x8c) = 0;\n        p = func_sel(o, a->w8);\n        UiObj_SetRect(o, p->h4, p->h6, p->h8, p->ha);\n        func_ov012_02135790(o);\n        func_ov012_021354f0(o, a->b1);\n        NameEntry_SetActionFocus(o, a->w4);\n        NameEntry_SetActionInputBlocked(o, 1);\n        t = data_ov012_0213751c;\n        UiObj_ConfigureTransitions(o, &t);\n        UiObj_ShowTree(o);\n        if (o != 0) *(u32 *)((u8 *)o + 0x70) = 0x4e20;\n        break;\n    case 5:\n        o->f0 = 1;\n        break;\n    case 8:\n        if (o->f1) {\n            UiObj_HideTree(o);\n            o->f1 = 0;\n        }\n        break;\n    case 6:\n        o->f3 = 1;\n        if (o->f4) UiObj_Destroy(o);\n        break;\n    default:\n        return Stub_ReturnZero(o, 0);\n    }\n    return 0;\n}\n",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/receipt.json",
+        "sha256": "06404b43c66bd68adab3a9f87a722b7b032417737caf7666a85c740e369b65f1",
+        "bytes": 10366
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/func_ov012_02135828.txt",
+        "sha256": "d8bc4d9a7389f46261b419818bb1c068ecc9730ac3bf13f15c8e303b1afac854",
+        "bytes": 543
+      },
+      "provenance": "RootfreshcurrentMATCH,target24orrequested3receivers"
+    },
+    "func_ov012_021359c8": {
+      "current_source": {
+        "path": "src/ov012/func_ov012_021359c8.c",
+        "sha256": "73d072100bf9e46295d1535fde950ca4230a4b2e3fc02abc7ff8e4fc39a49cad",
+        "bytes": 456
+      },
+      "source_text": "#include \"types.h\"\n\nextern void func_ov012_02135828(void);\nextern void UiObj_Create(u32, u32, void *, void *);\n\nvoid func_ov012_021359c8(u8 a, u8 b, u32 c, u32 d, u32 e)\n{\n    struct {\n        u8 a;\n        u8 b;\n        u32 c;\n        u32 d;\n        u32 e;\n        u32 pad;\n        void *p;\n        u32 pad2;\n    } s;\n    s.a = a;\n    s.b = b;\n    s.c = c;\n    s.d = d;\n    s.e = e;\n    s.p = &s;\n    UiObj_Create(0, 0x98, func_ov012_02135828, &s.pad);\n}\n",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/receipt.json",
+        "sha256": "06404b43c66bd68adab3a9f87a722b7b032417737caf7666a85c740e369b65f1",
+        "bytes": 10366
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/func_ov012_021359c8.txt",
+        "sha256": "2bd29490ce7b0303f2aa79836e69fa236da1f1994355e2f50250bb76c5efc990",
+        "bytes": 538
+      },
+      "provenance": "RootfreshcurrentMATCH,target24orrequested3receivers"
+    },
+    "UiText_SetMessage": {
+      "current_source": {
+        "path": "src/main/UiText_SetMessage.c",
+        "sha256": "43bdcbd36d92cdedecbd98892357f269d822c91f8e6fc0c5180cc3f143b071a4",
+        "bytes": 1249
+      },
+      "source_text": "#include \"types.h\"\n\ntypedef struct {\n    u8 pad0[0x1c];\n    u32 f1c_0 : 1;\n    u32 f1c_1 : 1;\n} E;\n\ntypedef struct {\n    u32 f0;\n    E *e;\n    u8 pad8[0xc];\n    u16 h14;\n    u16 h16;\n    s32 f18;\n    s32 f1c;\n    s32 f20;\n    u16 h24;\n    u8 b26;\n    u8 b27;\n} O;\n\nextern void Msg_GetString(u32 a, s32 *b, s32 *c);\nextern void Heap_FreeById(s32 a, s32 *b);\nextern u32 Text_CountExpandedUnits(s32 a);\nextern s32 Heap_AllocById(s32 a, u32 b);\nextern s32 UiText_TestUploadMark(O *o);\nextern void *UiText_GetBufferAddress(O *o);\nextern void Text_BuildGlyphUpload(void *a, s32 b, s32 c, s32 d);\nextern void UiText_MarkUpload(O *o);\n\nvoid UiText_SetMessage(O *o, u32 a)\n{\n    if (a == 0xffff) {\n        o->f20 = 0;\n        o->f1c = 0;\n        return;\n    }\n    Msg_GetString(a, &o->f20, &o->f1c);\n    if (o->e->f1c_1 == 0) {\n        if ((o->b27 & 1) == 0) {\n            if (o->f18 != -1) {\n                Heap_FreeById(1, &o->f18);\n                o->f18 = -1;\n            }\n            o->f18 = Heap_AllocById(1, Text_CountExpandedUnits(o->f20) << 6);\n        }\n        o->h14 = 0;\n    }\n    if (UiText_TestUploadMark(o) != 0) {\n        return;\n    }\n    Text_BuildGlyphUpload(UiText_GetBufferAddress(o), o->f20, o->f1c, 0);\n    UiText_MarkUpload(o);\n}\n",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_grid_support/receipt.json",
+        "sha256": "7b4c2cd97c9bdb95c143e60f96b019a338b2acfb61d0a8c6487150ec15aa7297",
+        "bytes": 1345
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_grid_support/UiText_SetMessage.txt",
+        "sha256": "1efe0acf6f0f8fbe52223d8184e2f6aaca1bd8457f69b98f3aa65bf20f21c000",
+        "bytes": 493
+      },
+      "provenance": "RootfreshcurrentMATCH,target24orrequested3receivers"
+    },
+    "UiList_GetVisibleRowCount": {
+      "current_source": {
+        "path": "src/main/UiList_GetVisibleRowCount.c",
+        "sha256": "c3a78539645f75f9c35cd576fb263950901fe48e4065777f1110feb8fa1b93a0",
+        "bytes": 150
+      },
+      "source_text": "#include \"types.h\"\n\nu32 UiList_GetVisibleRowCount(u8 *o)\n{\n    if (o != 0) {\n        return *(u8 *)(*(u8 **)(o + 0x7c) + 0x34);\n    }\n    return 0;\n}\n",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_grid_support/receipt.json",
+        "sha256": "7b4c2cd97c9bdb95c143e60f96b019a338b2acfb61d0a8c6487150ec15aa7297",
+        "bytes": 1345
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_grid_support/UiList_GetVisibleRowCount.txt",
+        "sha256": "8d4d53fa54427b944d663e1359fbc89fd436a56704fc5f2e90699fb477fefa06",
+        "bytes": 519
+      },
+      "provenance": "RootfreshcurrentMATCH,target24orrequested3receivers"
+    },
+    "UiList_GetVisibleColumnCount": {
+      "current_source": {
+        "path": "src/main/UiList_GetVisibleColumnCount.c",
+        "sha256": "be8508877bd648993c5e5371e6124e1fb5834c7a98167dad7631d2bd80cc211c",
+        "bytes": 162
+      },
+      "source_text": "#include \"types.h\"\n\nu32 UiList_GetVisibleColumnCount(u8 *list)\n{\n    if (list != 0) {\n        return *(u8 *)(*(u8 **)(list + 0x7c) + 0x35);\n    }\n    return 0;\n}\n",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_grid_support/receipt.json",
+        "sha256": "7b4c2cd97c9bdb95c143e60f96b019a338b2acfb61d0a8c6487150ec15aa7297",
+        "bytes": 1345
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_grid_support/UiList_GetVisibleColumnCount.txt",
+        "sha256": "1b7a26d531de989a342fe25ceba0de498128ea976773c75ea95b75ef7eddd618",
+        "bytes": 519
+      },
+      "provenance": "RootfreshcurrentMATCH,target24orrequested3receivers"
+    },
+    "NameEntry_HandleWindowMessage": {
+      "current_source": {
+        "path": "src/ov012/NameEntry_HandleWindowMessage.c",
+        "sha256": "9e03cd3925a2b21500e8c37557b13a5ef02018b411f112f6e7ab7b6ac8d86a12",
+        "bytes": 6966
+      },
+      "source_text": "#include \"types.h\"\n\ntypedef struct {\n    u8 pad[0x80];\n    s32 b0 : 1;\n    s32 b1 : 1;\n    s32 b2 : 1;\n    s32 b3 : 1;\n    s32 b4 : 1;\n} E;\n\ntypedef struct {\n    u8 pad[0x78];\n    u32 f78_0 : 7;\n    u32 f78_7 : 1;\n    u32 pad78 : 24;\n    s32 f7c;\n    s32 b0 : 1;\n    s32 b1 : 1;\n    s32 b2 : 1;\n    s32 b3 : 1;\n    s32 b4 : 1;\n    u32 padbits : 27;\n    u8 f84;\n    u8 f85;\n    u8 f86;\n    u8 f87;\n    u8 f88;\n    u8 pad89;\n    s16 f8a;\n    u32 f8c;\n    u8 f90;\n    u8 pad91[0x98 - 0x91];\n    u8 f98[0x1dc - 0x98];\n    E *arr[7];\n    u32 f1f8;\n    u32 f1fc;\n    void *f200;\n} O;\n\nextern O *gNameEntryWindow;\nextern u8 data_ov012_02137558[];\nextern u8 data_ov012_021375b4[];\n\nextern void *ResourceLoad_Start(void *, u32, void *);\nextern void func_020847bc(void);\nextern void UiObj_SetRect(void *, s32, s32, u32, u32);\nextern void UiObj_ShowTree(void);\nextern void *func_020e51f0(void *, void *);\nextern void HitRects_Init(void *);\nextern void *func_ov012_02134338(u32, void *);\nextern void *func_ov012_0213453c(u32, void *);\nextern void *func_ov012_02134cc0(u32, u32, u32, s32, s32, void *, void *);\nextern void *func_ov012_02134f04(u32, void *);\nextern void *func_ov012_021353d8(u32, u32, s32, void *, void *);\nextern void *func_ov012_021359c8(u32, u32, s32, void *, void *);\nextern void *NameEntry_CreateTextSlotsWindow(u32, void *, void *);\nextern void Sound_PlayMenuEffect(u32);\nextern void HitRects_Register(void *);\nextern void NameEntry_SetInputBlocked(O *, u32);\nextern void NameEntry_RefreshActionAvailability(O *);\nextern void NameEntry_SetInputFocus(O *, u32, u32);\nextern void HitRects_Unregister(void *);\nextern E *NameEntry_PollChildDestruction(E *);\nextern void UiObj_HideTree(O *);\nextern void NameEntry_PollPendingWindow(O *);\nextern void NameEntry_ProcessInput(O *);\nextern void NameEntry_DispatchInputCommand(O *, u32);\nextern s32 NameEntry_NavigateInputFocus(O *, u32, u32, u32, u32);\nextern void UiObj_Destroy(void *);\nextern void ResourceLoad_RequestDestroy(void *);\nextern void func_020847dc(void);\nextern void func_020847fc(void);\nextern s32 Stub_ReturnZero(O *, u32);\n\n#pragma opt_strength_reduction off\n#pragma opt_lifetimes off\ns32 NameEntry_HandleWindowMessage(O *o, u32 *m)\n{\n    s32 i;\n    void *z;\n    void *r4;\n    u32 r4u;\n    switch (m[0]) {\n    case 1:\n        gNameEntryWindow = o;\n        o->f85 = m[1];\n        z = i = 0;\n        goto c1;\n    b1:\n        o->arr[i] = z;\n        i++;\n    c1:\n        if (i < 7) goto b1;\n        o->f1f8 = 0;\n        o->f1fc = 0;\n        o->f84 = 0;\n        o->f86 = 0;\n        o->f87 = 0;\n        o->f88 = 5;\n        o->f8c = 0;\n        o->f90 = 5;\n        o->f200 = ResourceLoad_Start(data_ov012_02137558, 8, o);\n        func_020847bc();\n        UiObj_SetRect(o, 0, 0, 0x100, 0xc0);\n        break;\n    case 7:\n        UiObj_ShowTree();\n        break;\n    case 3:\n        o->f84 = 1;\n        r4 = func_020e51f0(o->f200, data_ov012_021375b4);\n        HitRects_Init(o->f98);\n        o->arr[0] = func_ov012_02134338(o->f85, r4);\n        o->arr[1] = func_ov012_0213453c(o->f85, r4);\n        o->arr[2] = func_ov012_02134cc0(o->f85, o->f86, o->f87, -1, -1, r4, o);\n        o->arr[3] = func_ov012_02134f04(o->f85, r4);\n        o->arr[4] = func_ov012_021353d8(o->f85, o->f86, -1, r4, o);\n        o->arr[5] = func_ov012_021359c8(o->f85, o->f87, -1, r4, o);\n        o->arr[6] = NameEntry_CreateTextSlotsWindow(o->f85, r4, o);\n        if (o != 0) o->f78_7 = 0;\n        Sound_PlayMenuEffect(12);\n        break;\n    case 8:\n        if (o->b0 == 0 && o->f84 == 1) {\n            s32 all = 1;\n            i = 0;\n            goto c2;\n        b2:\n            {\n                E *e = o->arr[i];\n                s32 v = e != 0 ? e->b0 : 1;\n                if (v == 0) all = 0;\n            }\n            i++;\n        c2:\n            if (i < 7) goto b2;\n            o->b0 = all;\n            if (o->b0 == 0) break;\n            HitRects_Register(o->f98);\n            NameEntry_SetInputBlocked(o, 0);\n            NameEntry_RefreshActionAvailability(o);\n            NameEntry_SetInputFocus(o, 0, 0);\n            o->f84 = 2;\n        }\n        if (o->b1 != 0) {\n            HitRects_Unregister(o->f98);\n            i = 0;\n            goto c3;\n        b3:\n            {\n                E *e = o->arr[i];\n                if (e != 0 && e->b2 == 0 && e->b3 == 0) {\n                    e->b0 = 0;\n                    e->b1 = 1;\n                    e->b2 = 1;\n                }\n            }\n            i++;\n        c3:\n            if (i < 7) goto b3;\n            o->b1 = 0;\n            o->f1fc = 1;\n        } else if (o->f1fc != 0) {\n            i = 0;\n            goto c4;\n        b4:\n            {\n                E *p = NameEntry_PollChildDestruction(o->arr[i]);\n                o->arr[i] = p;\n                if (p != 0) return 0;\n            }\n            i++;\n        c4:\n            if (i < 7) goto b4;\n            o->f1fc = 0;\n            UiObj_HideTree(o);\n        } else {\n            NameEntry_PollPendingWindow(o);\n        }\n        break;\n    case 12:\n        if (o->b0 != 0) NameEntry_ProcessInput(o);\n        break;\n    case 16:\n        o->f8a = m[1];\n        break;\n    case 17:\n        o->f8a = 1;\n        break;\n    case 18:\n        NameEntry_DispatchInputCommand(o, m[1]);\n        break;\n    case 19:\n        o->f90 = 5;\n        break;\n    case 20: {\n        u32 a = (u8)(u16)m[1];\n        u32 b = (u8)(u16)((s32)m[1] >> 16);\n        switch (a) {\n        case 0:\n            switch (b) {\n            case 0: r4u = 1; break;\n            case 1: r4u = 3; break;\n            case 2:\n            case 3: r4u = 2; break;\n            }\n            break;\n        case 1:\n            switch (b) {\n            case 0: r4u = 3; break;\n            case 1: r4u = (o->f90 == 2) ? 2 : 0; break;\n            }\n            break;\n        case 2:\n            switch (b) {\n            case 0: r4u = 1; break;\n            case 1: r4u = 3; break;\n            case 2:\n            case 3: r4u = 0; break;\n            }\n            break;\n        case 3:\n            switch (b) {\n            case 0: r4u = (o->f90 == 2) ? 2 : 0; break;\n            case 1: r4u = 1; break;\n            }\n            break;\n        }\n        return NameEntry_NavigateInputFocus(o, r4u, a, b, m[2]);\n    }\n    case 4:\n        if (o != 0) o->f78_7 = 1;\n        break;\n    case 6:\n        o->b3 = 1;\n        z = i = 0;\n        goto c5;\n    b5:\n        if (o->arr[i] != 0) {\n            UiObj_Destroy(o->arr[i]);\n            o->arr[i] = z;\n        }\n        i++;\n    c5:\n        if (i < 7) goto b5;\n        if (o->f200 != 0) {\n            ResourceLoad_RequestDestroy(o->f200);\n            o->f200 = 0;\n        }\n        if (o->b4 != 0) {\n            UiObj_Destroy(o);\n            o->b4 = 0;\n        }\n        break;\n    case 2:\n        if (o->f85 == 0) func_020847dc();\n        else func_020847fc();\n        gNameEntryWindow = 0;\n        break;\n    default:\n        return Stub_ReturnZero(o, 0);\n    }\n    return 0;\n}\n#pragma opt_strength_reduction reset\n",
+      "prior_source": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/sources/src/ov012/NameEntry_HandleWindowMessage.c",
+        "sha256": "4197d11815d090ee276c49249948e0452759a2b7bfb10dd4d30e79311d4826f3",
+        "bytes": 6874
+      },
+      "prior_complete_proof": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/complete58.json",
+        "sha256": "6d504d1b0b2202c0ae3175a015c2d595099fa7937f1c6ad796759515684db515",
+        "bytes": 229687
+      },
+      "provenance": "Exactcurrentacceptedalias-onlyprojectionofpreviouscertifiedcompleteNameEntry58contract"
+    },
+    "NameEntry_ProcessInput": {
+      "current_source": {
+        "path": "src/ov012/NameEntry_ProcessInput.c",
+        "sha256": "1131283cd3323a3bc1c761486655c1ad53c4bc813115be3f88898ed906789299",
+        "bytes": 3891
+      },
+      "source_text": "#include \"types.h\"\n\ntypedef struct { u8 pad[0x94]; s16 h94; s16 h96; } D;\ntypedef struct {\n    u8 pad[0x87];\n    u8 f87;\n    u8 f88;\n    u8 pad2[0x98 - 0x89];\n    u32 f98;\n    D *f9c;\n    u8 pad3[0xa4 - 0xa0];\n    s32 fa4;\n    s32 fa8;\n    s32 fac;\n    s32 fb0;\n} A;\ntypedef struct {\n    u8 pad[0x84];\n    u8 f84;\n    u8 pad2[3];\n    u8 f88;\n    u8 pad3[0x98 - 0x89];\n    u8 f98[0x1e4 - 0x98];\n    A *a;\n    u32 pad4;\n    void *p1ec;\n    void *p1f0;\n    void *p1f4;\n} O;\n\nextern u32 Pad_GetPressed(void);\nextern u32 Touch_GetFlags(void);\nextern s32 Touch_GetPos(u8 *, u8 *);\nextern s32 HitRects_FindAt(void *, u32, u32, u32);\nextern s32 HitRects_HasOtherHitAt(void *, u32, u32);\nextern void Touch_SuppressRelease(void);\nextern void UiObj_SendControlEvent(A *, u32, s32);\nextern void NameEntry_HandleLayoutSelectionRequest(O *, u32, u32);\nextern void NameEntry_DispatchInputCommand(O *, u32);\nextern void NameEntry_UpdateTextSlotSelection(void *, s32);\nextern void NameEntry_SetInputFocus(O *, u32, s32);\nextern void func_ov012_02134760(void *);\nextern void func_ov012_02135050(void *);\nextern void func_ov012_02135588(void *);\n\nvoid NameEntry_ProcessInput(O *o)\n{\n    A *a = o->a;\n    u32 keys;\n    s32 r8;\n    u8 x, y;\n    s32 r4, r0;\n\n    if (o->f84 != 2) return;\n    keys = Pad_GetPressed();\n    if (Touch_GetFlags() & 4) {\n        if (Touch_GetPos(&x, &y) != 0) {\n            r4 = HitRects_FindAt(o->f98, x, y, 4);\n            r0 = HitRects_HasOtherHitAt(o->f98, x, y);\n            if (r4 != -1 && r0 == 0) {\n                switch (r4) {\n                case 0:\n                case 1:\n                case 2:\n                    NameEntry_HandleLayoutSelectionRequest(o, 0x10000005, r4);\n                    return;\n                case 4:\n                    NameEntry_DispatchInputCommand(o, 0x10000000);\n                    Touch_SuppressRelease();\n                    return;\n                case 3:\n                    NameEntry_DispatchInputCommand(o, 0x0fffffff);\n                    return;\n                default:\n                    NameEntry_UpdateTextSlotSelection(o->p1f4, r4 - 5);\n                    return;\n                }\n            }\n            if (a != 0) {\n                s32 in;\n                s32 qy = y;\n                s32 x0;\n                s32 qx = x;\n                s32 nx;\n                u32 fl;\n                x0 = a->fa4;\n                if (qx < x0 || qx > a->fac) in = 0;\n                else if (qy < a->fa8 || qy > a->fb0) in = 0;\n                else in = 1;\n                if (in != 0) {\n                    D *d = a->f9c;\n                    r8 = (qy - a->fa8) / d->h96;\n                    r4 = (qx - x0) / d->h94;\n                    if (r8 > a->f87 - 1) r8 = a->f87 - 1;\n                    fl = a->f98 | 4;\n                    nx = a->f88 - 1;\n                    if (r4 > nx) r4 = nx;\n                    a->f98 = fl;\n                    UiObj_SendControlEvent(a, 0x8000, r8 * a->f88 + r4);\n                    UiObj_SendControlEvent(a, 0x8001, r8 * a->f88 + r4);\n                    NameEntry_SetInputFocus(o, 0, (u32)r8 | ((u32)r4 << 16));\n                    return;\n                }\n            }\n        }\n    }\n    if (keys & 0x400) {\n        NameEntry_DispatchInputCommand(o, 0x10000000);\n    } else if (keys & 2) {\n        NameEntry_DispatchInputCommand(o, 0x0fffffff);\n    } else if (keys & 0x200) {\n        NameEntry_DispatchInputCommand(o, 0x10000001);\n    } else if (keys & 0x100) {\n        NameEntry_DispatchInputCommand(o, 0x10000002);\n    } else {\n        switch (o->f88) {\n        case 0:\n            func_ov012_02134760(o->a);\n            break;\n        case 1:\n            func_ov012_02135050(o->p1ec);\n            break;\n        case 2:\n            func_ov012_02135588(o->p1f0);\n            break;\n        case 3:\n            NameEntry_UpdateTextSlotSelection(o->p1f4, -1);\n            break;\n        }\n    }\n}\n",
+      "prior_source": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/sources/src/ov012/NameEntry_ProcessInput.c",
+        "sha256": "3792393eedd36172981e8225d83e1aafdf1934be4fa607b8bd0aa38bde730581",
+        "bytes": 3845
+      },
+      "prior_complete_proof": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/complete58.json",
+        "sha256": "6d504d1b0b2202c0ae3175a015c2d595099fa7937f1c6ad796759515684db515",
+        "bytes": 229687
+      },
+      "provenance": "Exactcurrentacceptedalias-onlyprojectionofpreviouscertifiedcompleteNameEntry58contract"
+    },
+    "NameEntry_SetKeyboardFocus": {
+      "current_source": {
+        "path": "src/ov012/NameEntry_SetKeyboardFocus.c",
+        "sha256": "b8ae2764a32c344ed4836433995dc34e6bbd9a0edad62ec62025adefcd427362",
+        "bytes": 557
+      },
+      "source_text": "#include \"types.h\"\n\ntypedef struct { u8 pad[0x87]; u8 f87; u8 f88; u8 pad2[3]; s32 f8c; s32 f90; s32 f94; s32 f98; u32 f9c; } O;\n\nextern void func_020b3be0(u32, s32, s32, s32);\n\nvoid NameEntry_SetKeyboardFocus(O *o, s32 a, s32 b) {\n    if (a == -1 || b == -1) {\n        o->f8c = -1;\n        o->f90 = -1;\n        o->f94 = -1;\n        return;\n    }\n    if (a < -1) return;\n    if (a >= o->f87) return;\n    if (b < -1) return;\n    if (b >= o->f88) return;\n    o->f8c = a;\n    o->f90 = b;\n    o->f94 = a * o->f88 + b;\n    func_020b3be0(o->f9c, 0, o->f94, 0);\n}\n",
+      "prior_source": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/sources/src/ov012/func_ov012_021346e8.c",
+        "sha256": "f5f56203e0940ecab3d238648474dc01effff9f991052df9acace48af05aa719",
+        "bytes": 550
+      },
+      "prior_complete_proof": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/complete58.json",
+        "sha256": "6d504d1b0b2202c0ae3175a015c2d595099fa7937f1c6ad796759515684db515",
+        "bytes": 229687
+      },
+      "provenance": "Exactcurrentacceptedalias-onlyprojectionofpreviouscertifiedcompleteNameEntry58contract"
+    },
+    "NameEntry_SetKeyboardLayout": {
+      "current_source": {
+        "path": "src/ov012/NameEntry_SetKeyboardLayout.c",
+        "sha256": "45b2f37973922b56dd80ee137f35bb608a0953cd05f4a18dc84e970faff72606",
+        "bytes": 1109
+      },
+      "source_text": "#include \"types.h\"\n#pragma opt_propagation off\n\ntypedef struct { u8 pad[0x7c]; u8 *f7c; } W;\ntypedef struct { u8 pad[0x9c]; W *f9c; } A;\ntypedef struct { u8 pad[0x1e4]; A *a; u32 pad2; void *b; void *c; void *d; } O;\ntypedef struct { u8 b; u8 pad[15]; } E;\n\nextern const E data_ov012_02137494[];\nextern void func_ov012_0213467c(A *, u32);\nextern void func_020b1834(void *);\nextern void func_ov012_02134fd0(void *, u32);\nextern void NameEntry_SetKeyboardVariant(O *, u8);\nextern void Sound_PlayMenuEffect(u32);\n\nvoid NameEntry_SetKeyboardLayout(O *o, u8 v)\n{\n    O *oo = o;\n    u8 *p;\n    u8 m;\n    if (*((u8 *)oo + 0x86) == v) return;\n    Sound_PlayMenuEffect(9);\n    if (oo->a != 0) {\n        func_ov012_0213467c(oo->a, v);\n        if (oo->a->f9c != 0 && (p = oo->a->f9c->f7c) != 0) {\n            func_020b1834(p + 0x24);\n        }\n    }\n    if (oo->b != 0) {\n        func_ov012_02134fd0(oo->b, v);\n    }\n    *((u8 *)oo + 0x86) = v;\n    m = (*((u8 *)oo + 0x86) >= 3) ? 0 : data_ov012_02137494[*((u8 *)oo + 0x86)].b;\n    if (*((u8 *)oo + 0x87) >= (u8)m) {\n        NameEntry_SetKeyboardVariant(oo, 0);\n    }\n}\n",
+      "prior_source": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/sources/src/ov012/func_ov012_0213633c.c",
+        "sha256": "44b2ea10af8d8e2aafaa9a8b4d4773974e3d5b83491c3b2f40c8106fb4255a57",
+        "bytes": 1083
+      },
+      "prior_complete_proof": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/complete58.json",
+        "sha256": "6d504d1b0b2202c0ae3175a015c2d595099fa7937f1c6ad796759515684db515",
+        "bytes": 229687
+      },
+      "provenance": "Exactcurrentacceptedalias-onlyprojectionofpreviouscertifiedcompleteNameEntry58contract"
+    },
+    "NameEntry_SetKeyboardVariant": {
+      "current_source": {
+        "path": "src/ov012/NameEntry_SetKeyboardVariant.c",
+        "sha256": "366af914623fe18a4a0329fefc9738dfe4e401c8b81b8dec6f198b63d68076f5",
+        "bytes": 743
+      },
+      "source_text": "#include \"types.h\"\n\ntypedef struct { u8 pad[0x7c]; u8 *f7c; } W;\ntypedef struct { u8 pad[0x9c]; W *f9c; } A;\ntypedef struct { u8 pad[0x1e4]; A *a; u32 pad2; void *b; void *c; void *d; } O;\n\nextern void func_ov012_021346a4(A *);\nextern void func_020b1834(void *);\nextern void func_ov012_021354f0(void *, u32);\nextern void Sound_PlayMenuEffect(u32);\n\nvoid NameEntry_SetKeyboardVariant(O *o, u8 v)\n{\n    u8 *p;\n    if (*((u8 *)o + 0x87) == (u8)v) return;\n    if (o->a != 0) {\n        func_ov012_021346a4(o->a);\n        if (o->a->f9c != 0 && (p = o->a->f9c->f7c) != 0) {\n            func_020b1834(p + 0x24);\n        }\n    }\n    if (o->c != 0) {\n        func_ov012_021354f0(o->c, v);\n    }\n    Sound_PlayMenuEffect(1);\n    *((u8 *)o + 0x87) = v;\n}\n",
+      "prior_source": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/sources/src/ov012/func_ov012_021362d0.c",
+        "sha256": "6f0083b503ee9e3c2887a84955b846a69d0eb59c6bd8ba45fdfb0ab042284cd3",
+        "bytes": 734
+      },
+      "prior_complete_proof": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/complete58.json",
+        "sha256": "6d504d1b0b2202c0ae3175a015c2d595099fa7937f1c6ad796759515684db515",
+        "bytes": 229687
+      },
+      "provenance": "Exactcurrentacceptedalias-onlyprojectionofpreviouscertifiedcompleteNameEntry58contract"
+    },
+    "NameEntry_GetKeyboardMessageId": {
+      "current_source": {
+        "path": "src/ov012/NameEntry_GetKeyboardMessageId.c",
+        "sha256": "5cd2d7482687118a34dad34e876590a312ba0258a4db51243a00e0f62b4e325d",
+        "bytes": 335
+      },
+      "source_text": "#include \"types.h\"\n\ntypedef struct { u16 h[8]; } E;\nextern E data_ov012_02137496[];\n\nu16 NameEntry_GetKeyboardMessageId(u8 *o, s32 x, s32 y)\n{\n    s32 idx;\n    if (x < 0 || x >= o[0x87]) return 0xffff;\n    if (y < 0 || y >= o[0x88]) return 0xffff;\n    idx = o[0x88] * x + y;\n    return idx + data_ov012_02137496[o[0x85]].h[o[0x86]];\n}\n",
+      "prior_source": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/sources/src/ov012/func_ov012_02134d34.c",
+        "sha256": "9959b69892ab73afc9cb8213e9eecdd3a53d600c38f72607b1524c140d5f784d",
+        "bytes": 324
+      },
+      "prior_complete_proof": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/complete58.json",
+        "sha256": "6d504d1b0b2202c0ae3175a015c2d595099fa7937f1c6ad796759515684db515",
+        "bytes": 229687
+      },
+      "provenance": "Exactcurrentacceptedalias-onlyprojectionofpreviouscertifiedcompleteNameEntry58contract"
+    },
+    "UiObj_Create": {
+      "current_source": {
+        "path": "src/main/UiObj_Create.c",
+        "sha256": "ea3c3ff3e0c04ca29c2d5fb6b412dfa4bd6799889786c0387273ff7bbf48e0d6",
+        "bytes": 815
+      },
+      "source_text": "#include \"types.h\"\n\nextern void *UiObj_ReservePoolSlot(void);\nextern void *Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);\nextern void UiObj_InitRecord(void *o, u32 size, u32 vt, void *src, u32 a, u32 b);\n\nvoid *UiObj_Create(void *self, u32 size, u32 vt, void *src)\n{\n    void *p;\n    s32 flag = 0;\n    u32 isnew;\n\n    if (self != 0) {\n        p = self;\n    } else {\n        if (size <= 0xc0) {\n            p = UiObj_ReservePoolSlot();\n            if (p != 0) {\n                flag = 1;\n            }\n        }\n        if (flag == 0) {\n            p = Mem_AllocFromHeap(3, (s32)size >= 0 ? (s32)size : -(s32)size, 2, 0);\n        }\n    }\n    switch ((u32)self) {\n    default:\n        isnew = 0;\n        break;\n    case 0:\n        isnew = 1;\n    }\n    UiObj_InitRecord(p, size, vt, src, isnew, flag);\n    return p;\n}\n",
+      "prior_source": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/sources/src/main/UiObj_Create.c",
+        "sha256": "ea3c3ff3e0c04ca29c2d5fb6b412dfa4bd6799889786c0387273ff7bbf48e0d6",
+        "bytes": 815
+      },
+      "prior_complete_proof": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/complete58.json",
+        "sha256": "6d504d1b0b2202c0ae3175a015c2d595099fa7937f1c6ad796759515684db515",
+        "bytes": 229687
+      },
+      "provenance": "Exactcurrentacceptedalias-onlyprojectionofpreviouscertifiedcompleteNameEntry58contract"
+    },
+    "UiList_SetItemDrawCallback": {
+      "current_source": {
+        "path": "src/main/UiList_SetItemDrawCallback.c",
+        "sha256": "71941e8ef0f45eb285670c4ace86728ffbfd27fb60ae30f907af55ed280e0d84",
+        "bytes": 126
+      },
+      "source_text": "#include \"types.h\"\n\nvoid UiList_SetItemDrawCallback(u8 *o, u32 v)\n{\n    if (o != 0) {\n        *(u32 *)(o + 0xc8) = v;\n    }\n}\n",
+      "prior_source": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/sources/src/main/UiList_SetItemDrawCallback.c",
+        "sha256": "71941e8ef0f45eb285670c4ace86728ffbfd27fb60ae30f907af55ed280e0d84",
+        "bytes": 126
+      },
+      "prior_complete_proof": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/complete58.json",
+        "sha256": "6d504d1b0b2202c0ae3175a015c2d595099fa7937f1c6ad796759515684db515",
+        "bytes": 229687
+      },
+      "provenance": "Exactcurrentacceptedalias-onlyprojectionofpreviouscertifiedcompleteNameEntry58contract"
+    },
+    "Msg_GetString": {
+      "current_source": {
+        "path": "src/main/Msg_GetString.c",
+        "sha256": "d34826a0b0e384b8932e88492688e5a217b03d88da906820b4659e2bc9f2bf5f",
+        "bytes": 1245
+      },
+      "source_text": "#include \"types.h\"\n\ntypedef struct { u8 pad[0x10]; u8 *f10; u8 pad2[0x0c]; } E;\nextern E gMsgGroups[];\n\nextern s32 Text_ResolveSubstitution(s32, s32);\nextern void func_02084888(s32);\nextern s32 MsgGroup_GetLoadState(void);\nextern s32 MsgGroup_FindIndex(s32);\nextern u32 FX_ModS32(s32, s32);\nextern void MI_CpuCopy8(u8 *, void *, u32);\n\ns32 Msg_GetString(s32 id, s32 *out1, s32 *out2)\n{\n    E *e;\n    u16 idx;\n    u8 *t;\n    u32 v;\n    s32 r;\n    if (id == 1) {\n        if (out1 != 0) {\n            *out1 = Text_ResolveSubstitution(0, 0);\n        }\n        if (out2 != 0) {\n            *out2 = 0;\n        }\n        return Text_ResolveSubstitution(0, 0);\n    }\n    if (id == 0x32e8) {\n        if (out1 != 0) {\n            *out1 = Text_ResolveSubstitution(1, 0);\n        }\n        if (out2 != 0) {\n            *out2 = 0;\n        }\n        return Text_ResolveSubstitution(1, 0);\n    }\n    func_02084888(id);\n    if (MsgGroup_GetLoadState() != 2) {\n        return 0;\n    }\n    e = &gMsgGroups[MsgGroup_FindIndex(id)];\n    idx = FX_ModS32(id, 1000);\n    t = e->f10;\n    if (*(u16 *)t <= idx) {\n        return 0;\n    }\n    MI_CpuCopy8(t + (idx * 10 + 6), &v, 4);\n    r = (s32)(e->f10 + v);\n    if (out1 != 0) {\n        *out1 = r;\n    }\n    return r;\n}\n",
+      "prior_source": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/sources/src/main/Msg_GetString.c",
+        "sha256": "d34826a0b0e384b8932e88492688e5a217b03d88da906820b4659e2bc9f2bf5f",
+        "bytes": 1245
+      },
+      "prior_complete_proof": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/complete58.json",
+        "sha256": "6d504d1b0b2202c0ae3175a015c2d595099fa7937f1c6ad796759515684db515",
+        "bytes": 229687
+      },
+      "provenance": "Exactcurrentacceptedalias-onlyprojectionofpreviouscertifiedcompleteNameEntry58contract"
+    },
+    "func_020b3be0": {
+      "current_source": {
+        "path": "src/main/func_020b3be0.c",
+        "sha256": "396dce19226bdd3ebb45cfd15f02f406feff54f1fe7211392681767c5d8018b8",
+        "bytes": 612
+      },
+      "source_text": "#include \"types.h\"\n\ntypedef struct O {\n    u8 pad0[0x7c];\n    u8 *f7c;\n} O;\n\nextern void func_020b1834(void *p);\nextern s32 func_020b3a44(O *o, s32 a, s32 b);\nextern s32 UiList_UpdateScrollOffset(O *o, s32 a, s32 b);\nextern void UiList_SendIndexedControlEvent(O *o, s32 a);\n\nvoid func_020b3be0(O *o, s32 a, s32 b, s32 flag)\n{\n    if (o == 0) {\n        return;\n    }\n    if (o != 0 && o->f7c != 0) {\n        func_020b1834(o->f7c + 0x24);\n    }\n    if (func_020b3a44(o, a, b) != 0) {\n        UiList_UpdateScrollOffset(o, 0, 0);\n    }\n    if (flag != 0) {\n        UiList_SendIndexedControlEvent(o, 0x8000);\n    }\n}\n",
+      "prior_source": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/sources/src/main/func_020b3be0.c",
+        "sha256": "396dce19226bdd3ebb45cfd15f02f406feff54f1fe7211392681767c5d8018b8",
+        "bytes": 612
+      },
+      "prior_complete_proof": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/complete58.json",
+        "sha256": "6d504d1b0b2202c0ae3175a015c2d595099fa7937f1c6ad796759515684db515",
+        "bytes": 229687
+      },
+      "provenance": "Exactcurrentacceptedalias-onlyprojectionofpreviouscertifiedcompleteNameEntry58contract"
+    },
+    "UiObj_InitRecord": {
+      "current_source": {
+        "path": "src/main/UiObj_InitRecord.c",
+        "sha256": "026bb5b83026d889ba90d9bdd9fe253678703401dbc5c1993a3de9568a6b033b",
+        "bytes": 2081
+      },
+      "source_text": "#include \"types.h\"\n\ntypedef struct {\n    u32 handlerAddress;\n    u8 pad4[0x24 - 4];\n    u8 elementStorage[0x24];\n    u8 showTransitionEnabled;\n    u8 pad49[7];\n    u8 hideTransitionEnabled;\n    u8 pad51[0x62 - 0x51];\n    u8 transitionState;\n    u8 pad63;\n    u32 xyScale;\n    u16 drawPriority;\n    u8 f6a;\n    u8 f6b;\n    u32 f6c;\n    u32 f70;\n    u32 f74;\n    u32 b0 : 1;\n    u32 releaseStorage : 1;\n    u32 visible : 1;\n    u32 b3 : 4;\n    u32 b7 : 1;\n    u32 b8 : 2;\n    u32 busy : 1;\n    u32 id : 8;\n    u32 rest : 13;\n} UiObjectInitAccess;\n\ntypedef struct {\n    u32 messageId, b, c;\n} UiObjectMessageAccess;\n\nextern const UiObjectMessageAccess gUiObjectInitMessageTemplate;\nextern void MI_CpuFill8(void *p, s32 v, u32 n);\nextern void func_020b18dc(void *p, u8 v);\nextern void UiObj_SetRect(UiObjectInitAccess *o, s32 a, s32 b, s32 c, s32 d);\nextern void Stub_ReturnZero();\nextern void UiObj_CallHandler(UiObjectInitAccess *o, void *p);\n\nvoid UiObj_InitRecord(UiObjectInitAccess *object, u32 size, u32 handlerAddress, UiObjectMessageAccess *initMessage, u32 releaseStorage, u32 pooledRecord)\n{\n    UiObjectMessageAccess message = gUiObjectInitMessageTemplate;\n\n    MI_CpuFill8(object, 0, size);\n    if (handlerAddress == 0) {\n        handlerAddress = (u32)Stub_ReturnZero;\n    }\n    object->handlerAddress = handlerAddress;\n    object->f6b = 0;\n    object->visible = 1;\n    object->releaseStorage = releaseStorage;\n    object->b7 = 0;\n    object->f6a = 0x80;\n    object->f74 = 0;\n    object->drawPriority = 100;\n    object->xyScale = 0x1000;\n    if (pooledRecord != 0) {\n        object->busy = 1;\n        object->id = 0xff;\n    }\n    object->transitionState = 0;\n    object->showTransitionEnabled = 0;\n    object->hideTransitionEnabled = 0;\n    if (object != 0) {\n        func_020b18dc(object->elementStorage, 0x18);\n    }\n    if (object != 0) {\n        object->f70 = 0x4650;\n    }\n    UiObj_SetRect(object, 0, 0, 0x100, 0xc0);\n    if (initMessage != 0) {\n        message.b = initMessage->b;\n        message.c = initMessage->c;\n    }\n    UiObj_CallHandler(object, &message);\n}\n",
+      "prior_complete_proof": {
+        "path": "build/research/names/naming-pass1/data_recon_01_review8/source_models.json",
+        "sha256": "09d74c69476adf09eacadc948dccbfab1ba7d3448b5d949ccdab3a7c41268343",
+        "bytes": 18100
+      },
+      "prior_sha256": "86906819a462075f2fe375a9ce02aa4e8b762b0a743cd61e95a947810017b134",
+      "provenance": "ExactacceptedglobalidentifierprojectionofpreviousindependentlyverifiedUI7primarysource"
+    },
+    "UiObj_CallHandler": {
+      "current_source": {
+        "path": "src/main/UiObj_CallHandler.c",
+        "sha256": "3d34c52b7b0979e796d5b54ea9b0ecaed8d9d9ed8ca5d15a3c855bad15df2a3e",
+        "bytes": 193
+      },
+      "source_text": "#include \"types.h\"\n\ntypedef struct O {\n    s32 (*fn)(struct O *o, void *v);\n} O;\n\ns32 UiObj_CallHandler(O *o, void *v)\n{\n    if (o->fn == 0) {\n        return 0;\n    }\n    return o->fn(o, v);\n}\n",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_window_support/receipt.json",
+        "sha256": "81cb9ad7d2a4a4c96a73289e926d4cc5579137ee6358b9199217e73bcdccbc7e",
+        "bytes": 2202
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_window_support/UiObj_CallHandler.txt",
+        "sha256": "11fd2d261f4abe582d253ad23a7768f63e1f045a9f4f41859f39f3e87cd1fcc8",
+        "bytes": 525
+      },
+      "provenance": "RootfreshcurrentwindowreceiverMATCH;CallHandlerreplacesidenticalearlierreuseauthority"
+    },
+    "UiList_DrawItems": {
+      "current_source": {
+        "path": "src/main/UiList_DrawItems.c",
+        "sha256": "b85e9b4bf08604c7f88b3872ef11c5f50103c91d95825ac39c7aefee6002aa0e",
+        "bytes": 3668
+      },
+      "source_text": "#pragma optimization_level 3\n#include \"types.h\"\n#pragma opt_propagation off\n\n\ntypedef struct R { s16 x, y; u16 w, h; } R;\ntypedef struct UiRenderContextView {\n    u8 pad0[0x32];\n    s16 f32;\n    s32 f34;\n    s32 f38;\n    u8 pad3c[4];\n} UiRenderContextView;\n\ntypedef s32 (*UiListDrawCallback)(void *a, void *b, void *c, s32 d);\n\ntypedef struct O {\n    u16 f1c;\n    u16 f1e;\n    u16 f20;\n    u16 f22;\n} O_;\n\ntypedef struct UiListRenderObjectView {\n    u8 pad0[0x1c];\n    s16 f1c;\n    s16 f1e;\n    u8 pad20[4];\n    u8 pad24[0x12];\n    u8 processedCellCount;\n    u8 pad37[5];\n    u32 f3c;\n    s32 f40_ : 4;\n    s32 f44 : 8;\n} UiListRenderObjectView;\n\ntypedef struct UiListDrawView {\n    u8 pad0[0x1c];\n    u16 x;\n    u16 y;\n    u16 width;\n    u16 height;\n    u8 pad24[0x60];\n    void *drawContext;\n    u8 pad88[0x0c];\n    s16 cellWidth;\n    s16 cellHeight;\n    u8 pad98[4];\n    s16 rowCount;\n    s16 columnCount;\n    s16 itemCount;\n    u8 pada2[0x0e];\n    s32 fb0;\n    u8 padb4[0x14];\n    UiListDrawCallback drawCallback;\n} UiListDrawView;\n\nextern s32 UiRect_TestOverlap(R *a, R *b);\nextern void UiElements_RestoreEnabledFlags(void *p);\nextern void UiElements_Draw(void *a, void *b, s32 x, s32 y, s32 z);\n\n#define HW_PUSH ((vu32 *)0x4000444)\n\nvoid UiList_DrawItems(UiListRenderObjectView *self, UiListDrawView *list, UiRenderContextView *renderContext)\n{\n    UiRenderContextView cellContext;\n    s32 t14;\n    u8 *processedCellCount;\n    s32 px;\n    s32 row;\n    s32 col;\n    u8 *elements;\n    s32 maxA;\n    s32 maxB;\n    UiListDrawCallback cb;\n    R cellRect;\n    s32 idx;\n    R viewportRect;\n    cb = list->drawCallback;\n    if (cb == 0 || list->itemCount == 0) {\n        return;\n    }\n    { u16 x = list->x; u16 y = list->y;\n      viewportRect.x = x; viewportRect.y = y;\n      { u16 w = list->width; u16 h = list->height;\n        viewportRect.w = w; viewportRect.h = h; }\n    }\n    cellRect.x = self->f1c + viewportRect.x;\n    cellRect.y = self->f1e + viewportRect.y;\n    cellRect.w = list->cellWidth;\n    cellRect.h = list->cellHeight;\n    cellContext = *renderContext;\n    idx = 0;\n    self->processedCellCount = 0;\n    self->f3c = 0xffff;\n    maxA = renderContext->f34;\n    maxB = renderContext->f38;\n    row = 0;\n    goto rowcond;\nrowbody:\n    elements = (u8 *)self + 0x24;\n    cellRect.x = self->f1c + viewportRect.x;\n    col = 0;\n    goto colcond;\ncolbody:\n    if (idx >= list->itemCount) goto next;\n    t14 = list->cellHeight * row;\n    px = list->cellWidth * col;\n    if (UiRect_TestOverlap(&viewportRect, &cellRect) == 0) goto step;\n    UiElements_RestoreEnabledFlags(elements);\n    if (cb(list->drawContext, elements, &cellContext, idx) == 0) {\n        (*processedCellCount)++;\n        goto next;\n    }\n    cellContext.f32 = self->f44;\n    cellContext.f34 = renderContext->f34;\n    cellContext.f38 = renderContext->f38;\n    HW_PUSH[0] = 0;\n    HW_PUSH[0xb] = px;\n    HW_PUSH[0xb] = t14;\n    HW_PUSH[0xb] = 0;\n    UiElements_Draw(elements, &cellContext, (s16)px, (s16)t14, 0x1000);\n    HW_PUSH[1] = 1;\n    if (maxB < cellContext.f38) {\n        maxB = cellContext.f38;\n    }\n    if (maxA > cellContext.f34) {\n        maxA = cellContext.f34;\n    }\n    (*processedCellCount)++;\n    if (self->f3c != 0xffff) {\n        list->fb0 = self->f3c;\n    }\nstep:\n    cellRect.x = cellRect.x + list->cellWidth;\nnext:\n    col++;\n    idx++;\ncolcond:\n    processedCellCount = elements + 0x12;\n    if (col < list->columnCount) goto colbody;\n    row++;\n    cellRect.y = cellRect.y + list->cellHeight;\nrowcond:\n    if (row < list->rowCount) goto rowbody;\n    renderContext->f34 = maxA;\n    renderContext->f38 = maxB;\n    if (self->f3c == 0xffff) {\n        list->fb0 = maxA;\n    }\n}\n",
+      "prior_complete_proof": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_contract_proofs.json",
+        "sha256": "d09de20de399176176088bc21e256ebecc8becccd862678fcb45513251bc280b",
+        "bytes": 120542
+      },
+      "provenance": "Exactcurrentpriorcertified4operandlistcallbackcontract"
+    },
+    "UiElements_BuildFromLayout": {
+      "current_source": {
+        "path": "src/main/UiElements_BuildFromLayout.c",
+        "sha256": "13cd3c547a7badfe30b8444ae1f9f3ebf08e188edf911677aa690c6570f45162",
+        "bytes": 5133
+      },
+      "source_text": "#include \"types.h\"\n\ntypedef struct {\n    u8 elementCount;\n    u8 b1;\n    u8 pad2[2];\n    s16 originX;\n    s16 originY;\n} UiLayoutHeaderAccess;\n\ntypedef struct {\n    u8 pad0[5];\n    u8 kind;\n    u8 b6;\n    u8 pad7;\n    s16 x;\n    s16 y;\n    s16 width;\n    s16 height;\n} UiElementDescriptorAccess;\n\ntypedef struct {\n    UiElementDescriptorAccess *src;\n    void *owner;\n    u32 opacityWeight : 8;\n    u32 intensityWeight : 8;\n    u32 f8_2 : 3;\n    u32 kind : 3;\n    u32 enabled : 1;\n    u32 f23 : 1;\n    u32 f24 : 2;\n    u32 f26 : 1;\n    u32 f27 : 1;\n    u32 f28 : 1;\n    u32 f29 : 1;\n    u32 f30 : 2;\n    s16 x;\n    s16 y;\n    s16 width;\n    s16 height;\n    u8 pad14[0xa];\n    u16 h1e;\n} UiElementAccess;\n\ntypedef struct {\n    UiLayoutHeaderAccess *layout;\n    UiElementAccess **elements;\n    s32 elementCount;\n    u32 resource;\n    u8 pad10[4];\n    u32 f14;\n    u8 pad18[4];\n    u32 drawElements : 1;\n    u32 f1c_1 : 1;\n    u32 f1c_2 : 1;\n} UiElementStorageAccess;\n\nextern UiLayoutHeaderAccess *UiResource_FindLayoutById(u32 a, u32 b);\nextern UiElementDescriptorAccess *UiLayout_GetElementData();\nextern s32 UiElement_GetRuntimeSize(u32 t);\nextern s32 UiElement_GetDescriptorSize(u32 t);\nextern UiElementAccess **Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);\nextern void MI_CpuFill8(void *p, s32 v, s32 n);\nextern void UiElement_InitCallbackData(UiElementAccess *e, u32 a);\nextern void UiText_InitElementData(UiElementAccess *e, u32 a);\nextern void UiImage_InitFromDescriptor(UiElementAccess *e, u32 a, s32 k);\nextern void UiElement_InitChildList(UiElementAccess *e, u32 a, u32 x);\nextern u16 UiElement_GetAssociatedRecordSpan(UiElementAccess *e);\n\n#pragma opt_strength_reduction off\n#pragma opt_lifetimes off\n\nUiLayoutHeaderAccess *UiElements_BuildFromLayout(UiElementStorageAccess *storageArg, u32 resourceArg, u32 id, u32 parentObject)\n{\n    UiElementAccess *currentElement;\n    UiElementDescriptorAccess *descriptor;\n    u32 resource = resourceArg;\n    s32 imageIndex;\n    UiLayoutHeaderAccess *layout;\n    UiElementStorageAccess *storage = storageArg;\n    UiElementAccess *element;\n    s32 i;\n    s32 storageSize;\n    s32 signedStorageSize;\n    s32 elementCount;\n\n    layout = UiResource_FindLayoutById(resource, id);\n    imageIndex = 0;\n    if (layout == 0) {\n        return 0;\n    }\n    elementCount = layout->elementCount;\n    storageSize = elementCount * 4;\n    descriptor = UiLayout_GetElementData(layout);\n    i = 0;\n    goto c1;\nb1:\n    storageSize += UiElement_GetRuntimeSize(descriptor->kind);\n    descriptor = (UiElementDescriptorAccess *)((u8 *)descriptor + UiElement_GetDescriptorSize(descriptor->kind));\n    i++;\nc1:\n    if (i < elementCount) goto b1;\n    storage->layout = layout;\n    storage->elementCount = elementCount;\n    {\n        s32 fromFront;\n        signedStorageSize = storageSize;\n        fromFront = storageSize < 0 ? 0 : (signedStorageSize = storageSize, 1);\n        storage->elements = Mem_AllocFromHeap(3, signedStorageSize >= 0 ? signedStorageSize : -signedStorageSize, 2, fromFront);\n    }\n    MI_CpuFill8(storage->elements, 0, signedStorageSize);\n    storage->drawElements = 1;\n    storage->f14 = layout->b1 << 15;\n    storage->resource = resource;\n    storage->f1c_2 = 0;\n    descriptor = UiLayout_GetElementData(layout);\n    element = (UiElementAccess *)((u8 *)storage->elements + elementCount * 4);\n    i = 0;\n    goto c2;\nb2:\n    {\n        storage->elements[i] = element;\n        element->src = descriptor;\n        *(u32 *)((u8 *)element + 8) = 0;\n        element->kind = descriptor->kind;\n        element->enabled = descriptor->b6;\n        element->x = descriptor->x - layout->originX;\n        element->y = descriptor->y - layout->originY;\n        element->width = descriptor->width;\n        element->height = descriptor->height;\n        element->owner = storage;\n        element->opacityWeight = 0x1f;\n        element->intensityWeight = 0x1f;\n        element->f27 = 0;\n        element->f28 = 0;\n        element->f23 = descriptor->b6 >> 1;\n        element->f24 = descriptor->b6 >> 2;\n        element->f26 = descriptor->b6 >> 4;\n        ((volatile UiElementAccess *)element)->f29 = 0;\n        switch (descriptor->kind) {\n        case 1:\n            UiElement_InitCallbackData(element, resource);\n            break;\n        case 3:\n            UiText_InitElementData(element, resource);\n            break;\n        case 2:\n            UiImage_InitFromDescriptor(element, resource, imageIndex);\n            imageIndex++;\n            break;\n        case 4:\n            UiElement_InitChildList(element, resource, parentObject);\n            break;\n        }\n        element = (UiElementAccess *)((u8 *)element + UiElement_GetRuntimeSize(descriptor->kind));\n        descriptor = (UiElementDescriptorAccess *)((u8 *)descriptor + UiElement_GetDescriptorSize(descriptor->kind));\n        i++;\n    }\nc2:\n    if (i < elementCount) goto b2;\n    i = 0;\n    goto c3;\nb3:\n    currentElement = storage->elements[i];\n    if (currentElement->kind == 1) {\n        currentElement->h1e = UiElement_GetAssociatedRecordSpan(currentElement);\n    }\n    i++;\nc3:\n    if (i < elementCount) goto b3;\n    return layout;\n}\n",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_window_support/receipt.json",
+        "sha256": "81cb9ad7d2a4a4c96a73289e926d4cc5579137ee6358b9199217e73bcdccbc7e",
+        "bytes": 2202
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_window_support/UiElements_BuildFromLayout.txt",
+        "sha256": "78b62a4dcf66bfba4cb1d08e521747750eefac20b03fd7d29f62344c8e310834",
+        "bytes": 533
+      },
+      "provenance": "RootfreshcurrentwindowreceiverMATCH;CallHandlerreplacesidenticalearlierreuseauthority"
+    },
+    "UiElement_FindById": {
+      "current_source": {
+        "path": "src/main/UiElement_FindById.c",
+        "sha256": "95a14ce6d240e46879ee117a37be5c3312b3db4d37d6745ec77d911ae0972754",
+        "bytes": 395
+      },
+      "source_text": "#include \"types.h\"\n\ntypedef struct Ent {\n    u16 *f0;\n} Ent;\n\ntypedef struct Tab {\n    u32 f0;\n    Ent **list;\n    u32 count;\n} Tab;\n\nEnt *UiElement_FindById(Tab *t, u32 id)\n{\n    u32 i = 0;\n    goto cond;\nbody:\n    {\n        Ent *e = t->list[i];\n        if (*e->f0 == id) {\n            return e;\n        }\n    }\n    i++;\ncond:\n    if (i < ((volatile Tab *)t)->count) goto body;\n    return 0;\n}\n",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_window_support/receipt.json",
+        "sha256": "81cb9ad7d2a4a4c96a73289e926d4cc5579137ee6358b9199217e73bcdccbc7e",
+        "bytes": 2202
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_window_support/UiElement_FindById.txt",
+        "sha256": "50f71e49338c892df8921972d1a9d6219349f4b802f4c054c7265dea954ef63d",
+        "bytes": 483
+      },
+      "provenance": "RootfreshcurrentwindowreceiverMATCH;CallHandlerreplacesidenticalearlierreuseauthority"
+    },
+    "UiElement_SetVisibleWithChildren": {
+      "current_source": {
+        "path": "src/main/UiElement_SetVisibleWithChildren.c",
+        "sha256": "af38493e82741d1b5c5bf0a80ccdece05d30490b6f2f278046f59f6a02d97fd0",
+        "bytes": 557
+      },
+      "source_text": "#include \"types.h\"\ntypedef struct { u32 id : 8; u32 p1 : 11; u32 kind : 3; u32 b22 : 1; u32 p2 : 4; u32 b27 : 1; } Fl;\ntypedef struct { u32 pad[2]; Fl fl; } Ch;\ntypedef struct { u8 pad[4]; u8 f4; } D;\ntypedef struct { u32 pad; Ch **arr; } X;\ntypedef struct { D *d; X *x; Fl fl; u8 pad[0x12]; u16 f1e; } O;\nvoid UiElement_SetVisibleWithChildren(O *o, u32 v)\n{\n    X *x;\n    s32 i;\n    s32 base;\n    o->fl.b22 = v;\n    x = o->x;\n    base = o->d->f4 + 1;\n    i = base;\n    goto c;\nb:\n    x->arr[i]->fl.b22 = v;\n    i++;\nc:\n    if (i < base + o->f1e) goto b;\n}\n",
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_window_support/receipt.json",
+        "sha256": "81cb9ad7d2a4a4c96a73289e926d4cc5579137ee6358b9199217e73bcdccbc7e",
+        "bytes": 2202
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_window_support/UiElement_SetVisibleWithChildren.txt",
+        "sha256": "47be012b6836ed6389427a66ef78ae646de734d9caa8416f5a172d143a721718",
+        "bytes": 503
+      },
+      "provenance": "RootfreshcurrentwindowreceiverMATCH;CallHandlerreplacesidenticalearlierreuseauthority"
+    }
+  },
+  "added_envelopes": [
+    {
+      "owner": "UiElements_BuildFromLayout",
+      "module": "main",
+      "start": "0x20b1084",
+      "size": 696,
+      "binary": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01a_author/ROM/UiElements_BuildFromLayout.bin",
+        "sha256": "ec3cf5e620f0905c6ce51325aac6e9c237cae43bb1af8803db48de796d9d7ca7",
+        "bytes": 696
+      },
+      "disassembly": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01a_author/ROM/UiElements_BuildFromLayout.asm.txt",
+        "sha256": "62dfc1acbe3d0b264553d4417ba9f35980c1056429dd80726810dd0b61894e56",
+        "bytes": 6581
+      }
+    },
+    {
+      "owner": "UiElement_FindById",
+      "module": "main",
+      "start": "0x20b1888",
+      "size": 60,
+      "binary": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01a_author/ROM/UiElement_FindById.bin",
+        "sha256": "2229cb407a2427f23f7f3eca323895c0c51bcb20b3977b7d0d779e8ad5238eb7",
+        "bytes": 60
+      },
+      "disassembly": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01a_author/ROM/UiElement_FindById.asm.txt",
+        "sha256": "d58a332475dfa2a55cbdf4b2e8caec5cd0bf2c6162477231182745e5c94ae830",
+        "bytes": 707
+      }
+    },
+    {
+      "owner": "UiElement_SetVisibleWithChildren",
+      "module": "main",
+      "start": "0x20afb64",
+      "size": 92,
+      "binary": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01a_author/ROM/UiElement_SetVisibleWithChildren.bin",
+        "sha256": "4c4fcd62abc143e7fe9163bd637c8db4de37f45a6616b71049fd88936348cabd",
+        "bytes": 92
+      },
+      "disassembly": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01a_author/ROM/UiElement_SetVisibleWithChildren.asm.txt",
+        "sha256": "df279629b3544025ef2151b5d957f3510cb0c82c73bc3cccbca40fc860b27201",
+        "bytes": 1093
+      }
+    }
+  ],
+  "complete_physical_words": [
+    {
+      "source": "func_ov012_021341d8",
+      "from_module": "ov012",
+      "site": "0x213423c",
+      "word": "0xebfdf390",
+      "kind": "arm_call",
+      "target": "UiElements_BuildFromLayout",
+      "to_module": "main",
+      "target_address": "0x20b1084",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_021341d8",
+      "from_module": "ov012",
+      "site": "0x2134264",
+      "word": "0xebfdf948",
+      "kind": "arm_call",
+      "target": "UiObj_SetRect",
+      "to_module": "main",
+      "target_address": "0x20b278c",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_021341d8",
+      "from_module": "ov012",
+      "site": "0x213429c",
+      "word": "0xebfdf8b4",
+      "kind": "arm_call",
+      "target": "UiObj_ConfigureTransitions",
+      "to_module": "main",
+      "target_address": "0x20b2574",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_021341d8",
+      "from_module": "ov012",
+      "site": "0x21342a4",
+      "word": "0xebfdf8c7",
+      "kind": "arm_call",
+      "target": "UiObj_ShowTree",
+      "to_module": "main",
+      "target_address": "0x20b25c8",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_021341d8",
+      "from_module": "ov012",
+      "site": "0x21342dc",
+      "word": "0xebfdf8dd",
+      "kind": "arm_call",
+      "target": "UiObj_HideTree",
+      "to_module": "main",
+      "target_address": "0x20b2658",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_021341d8",
+      "from_module": "ov012",
+      "site": "0x2134308",
+      "word": "0xebfdf733",
+      "kind": "arm_call",
+      "target": "UiObj_Destroy",
+      "to_module": "main",
+      "target_address": "0x20b1fdc",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_021341d8",
+      "from_module": "ov012",
+      "site": "0x2134318",
+      "word": "0xebfdf936",
+      "kind": "arm_call",
+      "target": "Stub_ReturnZero",
+      "to_module": "main",
+      "target_address": "0x20b27f8",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_021341d8",
+      "from_module": "ov012",
+      "site": "0x2134330",
+      "word": "0x21374c4",
+      "kind": "load",
+      "target": "data_ov012_021374c4",
+      "to_module": "ov012",
+      "target_address": "0x21374c4",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134338",
+      "from_module": "ov012",
+      "site": "0x2134364",
+      "word": "0x21341d8",
+      "kind": "load",
+      "target": "func_ov012_021341d8",
+      "to_module": "ov012",
+      "target_address": "0x21341d8",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134338",
+      "from_module": "ov012",
+      "site": "0x2134358",
+      "word": "0xebfdf667",
+      "kind": "arm_call",
+      "target": "UiObj_Create",
+      "to_module": "main",
+      "target_address": "0x20b1cfc",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_HandleWindowMessage",
+      "from_module": "ov012",
+      "site": "0x2136f78",
+      "word": "0xebfff4ee",
+      "kind": "arm_call",
+      "target": "func_ov012_02134338",
+      "to_module": "ov012",
+      "target_address": "0x2134338",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134368",
+      "from_module": "ov012",
+      "site": "0x21343cc",
+      "word": "0xebfdf32c",
+      "kind": "arm_call",
+      "target": "UiElements_BuildFromLayout",
+      "to_module": "main",
+      "target_address": "0x20b1084",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134368",
+      "from_module": "ov012",
+      "site": "0x21343dc",
+      "word": "0xebfdf529",
+      "kind": "arm_call",
+      "target": "UiElement_FindById",
+      "to_module": "main",
+      "target_address": "0x20b1888",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134368",
+      "from_module": "ov012",
+      "site": "0x21343f4",
+      "word": "0xebfdef84",
+      "kind": "arm_call",
+      "target": "UiText_SetMessage",
+      "to_module": "main",
+      "target_address": "0x20b020c",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134368",
+      "from_module": "ov012",
+      "site": "0x2134418",
+      "word": "0xebfdf51a",
+      "kind": "arm_call",
+      "target": "UiElement_FindById",
+      "to_module": "main",
+      "target_address": "0x20b1888",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134368",
+      "from_module": "ov012",
+      "site": "0x2134430",
+      "word": "0xebfdedcb",
+      "kind": "arm_call",
+      "target": "UiElement_SetVisibleWithChildren",
+      "to_module": "main",
+      "target_address": "0x20afb64",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134368",
+      "from_module": "ov012",
+      "site": "0x2134460",
+      "word": "0xebfdf8c9",
+      "kind": "arm_call",
+      "target": "UiObj_SetRect",
+      "to_module": "main",
+      "target_address": "0x20b278c",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134368",
+      "from_module": "ov012",
+      "site": "0x2134498",
+      "word": "0xebfdf835",
+      "kind": "arm_call",
+      "target": "UiObj_ConfigureTransitions",
+      "to_module": "main",
+      "target_address": "0x20b2574",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134368",
+      "from_module": "ov012",
+      "site": "0x21344a0",
+      "word": "0xebfdf848",
+      "kind": "arm_call",
+      "target": "UiObj_ShowTree",
+      "to_module": "main",
+      "target_address": "0x20b25c8",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134368",
+      "from_module": "ov012",
+      "site": "0x21344d8",
+      "word": "0xebfdf85e",
+      "kind": "arm_call",
+      "target": "UiObj_HideTree",
+      "to_module": "main",
+      "target_address": "0x20b2658",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134368",
+      "from_module": "ov012",
+      "site": "0x2134504",
+      "word": "0xebfdf6b4",
+      "kind": "arm_call",
+      "target": "UiObj_Destroy",
+      "to_module": "main",
+      "target_address": "0x20b1fdc",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134368",
+      "from_module": "ov012",
+      "site": "0x2134514",
+      "word": "0xebfdf8b7",
+      "kind": "arm_call",
+      "target": "Stub_ReturnZero",
+      "to_module": "main",
+      "target_address": "0x20b27f8",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134368",
+      "from_module": "ov012",
+      "site": "0x213452c",
+      "word": "0x21374d4",
+      "kind": "load",
+      "target": "data_ov012_021374d4",
+      "to_module": "ov012",
+      "target_address": "0x21374d4",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134368",
+      "from_module": "ov012",
+      "site": "0x2134530",
+      "word": "0x21374d8",
+      "kind": "load",
+      "target": "data_ov012_021374d8",
+      "to_module": "ov012",
+      "target_address": "0x21374d8",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134368",
+      "from_module": "ov012",
+      "site": "0x2134534",
+      "word": "0x21374dc",
+      "kind": "load",
+      "target": "data_ov012_021374dc",
+      "to_module": "ov012",
+      "target_address": "0x21374dc",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_0213453c",
+      "from_module": "ov012",
+      "site": "0x2134568",
+      "word": "0x2134368",
+      "kind": "load",
+      "target": "func_ov012_02134368",
+      "to_module": "ov012",
+      "target_address": "0x2134368",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_0213453c",
+      "from_module": "ov012",
+      "site": "0x213455c",
+      "word": "0xebfdf5e6",
+      "kind": "arm_call",
+      "target": "UiObj_Create",
+      "to_module": "main",
+      "target_address": "0x20b1cfc",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_HandleWindowMessage",
+      "from_module": "ov012",
+      "site": "0x2136f88",
+      "word": "0xebfff56b",
+      "kind": "arm_call",
+      "target": "func_ov012_0213453c",
+      "to_module": "ov012",
+      "target_address": "0x213453c",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_0213456c",
+      "from_module": "ov012",
+      "site": "0x21345a0",
+      "word": "0xebfdf4b8",
+      "kind": "arm_call",
+      "target": "UiElement_FindById",
+      "to_module": "main",
+      "target_address": "0x20b1888",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_0213456c",
+      "from_module": "ov012",
+      "site": "0x21345dc",
+      "word": "0xebfdf4a9",
+      "kind": "arm_call",
+      "target": "UiElement_FindById",
+      "to_module": "main",
+      "target_address": "0x20b1888",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_0213456c",
+      "from_module": "ov012",
+      "site": "0x21345fc",
+      "word": "0xebfdf4a1",
+      "kind": "arm_call",
+      "target": "UiElement_FindById",
+      "to_module": "main",
+      "target_address": "0x20b1888",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_0213456c",
+      "from_module": "ov012",
+      "site": "0x213463c",
+      "word": "0xebfdeef2",
+      "kind": "arm_call",
+      "target": "UiText_SetMessage",
+      "to_module": "main",
+      "target_address": "0x20b020c",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_0213456c",
+      "from_module": "ov012",
+      "site": "0x213466c",
+      "word": "0xebfd42a1",
+      "kind": "arm_call",
+      "target": "Msg_GetString",
+      "to_module": "main",
+      "target_address": "0x20850f8",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_0213456c",
+      "from_module": "ov012",
+      "site": "0x2134678",
+      "word": "0x2137496",
+      "kind": "load",
+      "target": "data_ov012_02137496",
+      "to_module": "ov012",
+      "target_address": "0x2137496",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134924",
+      "from_module": "ov012",
+      "site": "0x2134cb0",
+      "word": "0x213456c",
+      "kind": "load",
+      "target": "func_ov012_0213456c",
+      "to_module": "ov012",
+      "target_address": "0x213456c",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134924",
+      "from_module": "ov012",
+      "site": "0x2134ac8",
+      "word": "0xebfffeeb",
+      "kind": "arm_call",
+      "target": "func_ov012_0213467c",
+      "to_module": "ov012",
+      "target_address": "0x213467c",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_SetKeyboardLayout",
+      "from_module": "ov012",
+      "site": "0x213636c",
+      "word": "0xebfff8c2",
+      "kind": "arm_call",
+      "target": "func_ov012_0213467c",
+      "to_module": "ov012",
+      "target_address": "0x213467c",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_021346a4",
+      "from_module": "ov012",
+      "site": "0x21346e4",
+      "word": "0x2137494",
+      "kind": "load",
+      "target": "data_ov012_02137494",
+      "to_module": "ov012",
+      "target_address": "0x2137494",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134924",
+      "from_module": "ov012",
+      "site": "0x2134ad4",
+      "word": "0xebfffef2",
+      "kind": "arm_call",
+      "target": "func_ov012_021346a4",
+      "to_module": "ov012",
+      "target_address": "0x21346a4",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_SetKeyboardVariant",
+      "from_module": "ov012",
+      "site": "0x21362f4",
+      "word": "0xebfff8ea",
+      "kind": "arm_call",
+      "target": "func_ov012_021346a4",
+      "to_module": "ov012",
+      "target_address": "0x21346a4",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134760",
+      "from_module": "ov012",
+      "site": "0x213476c",
+      "word": "0xebfba8d9",
+      "kind": "arm_call",
+      "target": "Pad_GetPressed",
+      "to_module": "main",
+      "target_address": "0x201ead8",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134760",
+      "from_module": "ov012",
+      "site": "0x2134774",
+      "word": "0xebfba8db",
+      "kind": "arm_call",
+      "target": "Pad_GetRepeat",
+      "to_module": "main",
+      "target_address": "0x201eae8",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134760",
+      "from_module": "ov012",
+      "site": "0x21347e0",
+      "word": "0xebfdf806",
+      "kind": "arm_call",
+      "target": "UiObj_CallHandler",
+      "to_module": "main",
+      "target_address": "0x20b2800",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134760",
+      "from_module": "ov012",
+      "site": "0x2134834",
+      "word": "0xebfdf7f1",
+      "kind": "arm_call",
+      "target": "UiObj_CallHandler",
+      "to_module": "main",
+      "target_address": "0x20b2800",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134760",
+      "from_module": "ov012",
+      "site": "0x2134880",
+      "word": "0xebfdf7de",
+      "kind": "arm_call",
+      "target": "UiObj_CallHandler",
+      "to_module": "main",
+      "target_address": "0x20b2800",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134760",
+      "from_module": "ov012",
+      "site": "0x21348d4",
+      "word": "0xebfdf7c9",
+      "kind": "arm_call",
+      "target": "UiObj_CallHandler",
+      "to_module": "main",
+      "target_address": "0x20b2800",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134760",
+      "from_module": "ov012",
+      "site": "0x21348e8",
+      "word": "0xebfba87a",
+      "kind": "arm_call",
+      "target": "Pad_GetPressed",
+      "to_module": "main",
+      "target_address": "0x201ead8",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134760",
+      "from_module": "ov012",
+      "site": "0x21348f0",
+      "word": "0xebfba87c",
+      "kind": "arm_call",
+      "target": "Pad_GetRepeat",
+      "to_module": "main",
+      "target_address": "0x201eae8",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134760",
+      "from_module": "ov012",
+      "site": "0x21348f8",
+      "word": "0xebfba872",
+      "kind": "arm_call",
+      "target": "Pad_GetHeld",
+      "to_module": "main",
+      "target_address": "0x201eac8",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134760",
+      "from_module": "ov012",
+      "site": "0x2134900",
+      "word": "0xebfe56d2",
+      "kind": "arm_call",
+      "target": "Touch_GetFlags",
+      "to_module": "main",
+      "target_address": "0x20ca450",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134760",
+      "from_module": "ov012",
+      "site": "0x2134918",
+      "word": "0xebfdff83",
+      "kind": "arm_call",
+      "target": "UiList_HandleInput",
+      "to_module": "main",
+      "target_address": "0x20b472c",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_ProcessInput",
+      "from_module": "ov012",
+      "site": "0x2136da8",
+      "word": "0xebfff66c",
+      "kind": "arm_call",
+      "target": "func_ov012_02134760",
+      "to_module": "ov012",
+      "target_address": "0x2134760",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134924",
+      "from_module": "ov012",
+      "site": "0x21349bc",
+      "word": "0xebfdf3c6",
+      "kind": "arm_call",
+      "target": "func_020b18dc",
+      "to_module": "main",
+      "target_address": "0x20b18dc",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134924",
+      "from_module": "ov012",
+      "site": "0x21349dc",
+      "word": "0xebfdf1a8",
+      "kind": "arm_call",
+      "target": "UiElements_BuildFromLayout",
+      "to_module": "main",
+      "target_address": "0x20b1084",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134924",
+      "from_module": "ov012",
+      "site": "0x21349fc",
+      "word": "0xebfdf762",
+      "kind": "arm_call",
+      "target": "UiObj_SetRect",
+      "to_module": "main",
+      "target_address": "0x20b278c",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134924",
+      "from_module": "ov012",
+      "site": "0x2134a08",
+      "word": "0xebfdf39e",
+      "kind": "arm_call",
+      "target": "UiElement_FindById",
+      "to_module": "main",
+      "target_address": "0x20b1888",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134924",
+      "from_module": "ov012",
+      "site": "0x2134a18",
+      "word": "0xebfdfb5c",
+      "kind": "arm_call",
+      "target": "UiList_SetItemDrawCallback",
+      "to_module": "main",
+      "target_address": "0x20b3790",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134924",
+      "from_module": "ov012",
+      "site": "0x2134a2c",
+      "word": "0xebfdfc6b",
+      "kind": "arm_call",
+      "target": "func_020b3be0",
+      "to_module": "main",
+      "target_address": "0x20b3be0",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134924",
+      "from_module": "ov012",
+      "site": "0x2134a98",
+      "word": "0xebfdfbb2",
+      "kind": "arm_call",
+      "target": "UiList_GetVisibleRowCount",
+      "to_module": "main",
+      "target_address": "0x20b3968",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134924",
+      "from_module": "ov012",
+      "site": "0x2134aa4",
+      "word": "0xebfdfbb4",
+      "kind": "arm_call",
+      "target": "UiList_GetVisibleColumnCount",
+      "to_module": "main",
+      "target_address": "0x20b397c",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134924",
+      "from_module": "ov012",
+      "site": "0x2134ae0",
+      "word": "0xebffff00",
+      "kind": "arm_call",
+      "target": "NameEntry_SetKeyboardFocus",
+      "to_module": "ov012",
+      "target_address": "0x21346e8",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134924",
+      "from_module": "ov012",
+      "site": "0x2134b30",
+      "word": "0xebfdf68f",
+      "kind": "arm_call",
+      "target": "UiObj_ConfigureTransitions",
+      "to_module": "main",
+      "target_address": "0x20b2574",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134924",
+      "from_module": "ov012",
+      "site": "0x2134b38",
+      "word": "0xebfdf6a2",
+      "kind": "arm_call",
+      "target": "UiObj_ShowTree",
+      "to_module": "main",
+      "target_address": "0x20b25c8",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134924",
+      "from_module": "ov012",
+      "site": "0x2134b78",
+      "word": "0xebfdf6b6",
+      "kind": "arm_call",
+      "target": "UiObj_HideTree",
+      "to_module": "main",
+      "target_address": "0x20b2658",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134924",
+      "from_module": "ov012",
+      "site": "0x2134bb8",
+      "word": "0xebfb945f",
+      "kind": "arm_call",
+      "target": "_s32_div_f",
+      "to_module": "main",
+      "target_address": "0x2019d3c",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134924",
+      "from_module": "ov012",
+      "site": "0x2134bc8",
+      "word": "0xebfb945b",
+      "kind": "arm_call",
+      "target": "_s32_div_f",
+      "to_module": "main",
+      "target_address": "0x2019d3c",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134924",
+      "from_module": "ov012",
+      "site": "0x2134bdc",
+      "word": "0xebfffec1",
+      "kind": "arm_call",
+      "target": "NameEntry_SetKeyboardFocus",
+      "to_module": "ov012",
+      "target_address": "0x21346e8",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134924",
+      "from_module": "ov012",
+      "site": "0x2134bf4",
+      "word": "0xebfdb7bb",
+      "kind": "arm_call",
+      "target": "Sound_PlayMenuEffect",
+      "to_module": "main",
+      "target_address": "0x20a2ae8",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134924",
+      "from_module": "ov012",
+      "site": "0x2134c24",
+      "word": "0xebfdf6f5",
+      "kind": "arm_call",
+      "target": "UiObj_CallHandler",
+      "to_module": "main",
+      "target_address": "0x20b2800",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134924",
+      "from_module": "ov012",
+      "site": "0x2134c3c",
+      "word": "0xebfb943e",
+      "kind": "arm_call",
+      "target": "_s32_div_f",
+      "to_module": "main",
+      "target_address": "0x2019d3c",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134924",
+      "from_module": "ov012",
+      "site": "0x2134c4c",
+      "word": "0xebfb943a",
+      "kind": "arm_call",
+      "target": "_s32_div_f",
+      "to_module": "main",
+      "target_address": "0x2019d3c",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134924",
+      "from_module": "ov012",
+      "site": "0x2134c68",
+      "word": "0xebfdf6e4",
+      "kind": "arm_call",
+      "target": "UiObj_CallHandler",
+      "to_module": "main",
+      "target_address": "0x20b2800",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134924",
+      "from_module": "ov012",
+      "site": "0x2134c88",
+      "word": "0xebfdf4d3",
+      "kind": "arm_call",
+      "target": "UiObj_Destroy",
+      "to_module": "main",
+      "target_address": "0x20b1fdc",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134924",
+      "from_module": "ov012",
+      "site": "0x2134c98",
+      "word": "0xebfdf6d6",
+      "kind": "arm_call",
+      "target": "Stub_ReturnZero",
+      "to_module": "main",
+      "target_address": "0x20b27f8",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134924",
+      "from_module": "ov012",
+      "site": "0x2134cb4",
+      "word": "0x21374ec",
+      "kind": "load",
+      "target": "data_ov012_021374ec",
+      "to_module": "ov012",
+      "target_address": "0x21374ec",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134cc0",
+      "from_module": "ov012",
+      "site": "0x2134d14",
+      "word": "0x2134924",
+      "kind": "load",
+      "target": "func_ov012_02134924",
+      "to_module": "ov012",
+      "target_address": "0x2134924",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134cc0",
+      "from_module": "ov012",
+      "site": "0x2134d08",
+      "word": "0xebfdf3fb",
+      "kind": "arm_call",
+      "target": "UiObj_Create",
+      "to_module": "main",
+      "target_address": "0x20b1cfc",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_HandleWindowMessage",
+      "from_module": "ov012",
+      "site": "0x2136fa4",
+      "word": "0xebfff745",
+      "kind": "arm_call",
+      "target": "func_ov012_02134cc0",
+      "to_module": "ov012",
+      "target_address": "0x2134cc0",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134da4",
+      "from_module": "ov012",
+      "site": "0x2134e08",
+      "word": "0xebfdf09d",
+      "kind": "arm_call",
+      "target": "UiElements_BuildFromLayout",
+      "to_module": "main",
+      "target_address": "0x20b1084",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134da4",
+      "from_module": "ov012",
+      "site": "0x2134e30",
+      "word": "0xebfdf655",
+      "kind": "arm_call",
+      "target": "UiObj_SetRect",
+      "to_module": "main",
+      "target_address": "0x20b278c",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134da4",
+      "from_module": "ov012",
+      "site": "0x2134e68",
+      "word": "0xebfdf5c1",
+      "kind": "arm_call",
+      "target": "UiObj_ConfigureTransitions",
+      "to_module": "main",
+      "target_address": "0x20b2574",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134da4",
+      "from_module": "ov012",
+      "site": "0x2134e70",
+      "word": "0xebfdf5d4",
+      "kind": "arm_call",
+      "target": "UiObj_ShowTree",
+      "to_module": "main",
+      "target_address": "0x20b25c8",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134da4",
+      "from_module": "ov012",
+      "site": "0x2134ea8",
+      "word": "0xebfdf5ea",
+      "kind": "arm_call",
+      "target": "UiObj_HideTree",
+      "to_module": "main",
+      "target_address": "0x20b2658",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134da4",
+      "from_module": "ov012",
+      "site": "0x2134ed4",
+      "word": "0xebfdf440",
+      "kind": "arm_call",
+      "target": "UiObj_Destroy",
+      "to_module": "main",
+      "target_address": "0x20b1fdc",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134da4",
+      "from_module": "ov012",
+      "site": "0x2134ee4",
+      "word": "0xebfdf643",
+      "kind": "arm_call",
+      "target": "Stub_ReturnZero",
+      "to_module": "main",
+      "target_address": "0x20b27f8",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134da4",
+      "from_module": "ov012",
+      "site": "0x2134efc",
+      "word": "0x21374fc",
+      "kind": "load",
+      "target": "data_ov012_021374fc",
+      "to_module": "ov012",
+      "target_address": "0x21374fc",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134f04",
+      "from_module": "ov012",
+      "site": "0x2134f30",
+      "word": "0x2134da4",
+      "kind": "load",
+      "target": "func_ov012_02134da4",
+      "to_module": "ov012",
+      "target_address": "0x2134da4",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134f04",
+      "from_module": "ov012",
+      "site": "0x2134f24",
+      "word": "0xebfdf374",
+      "kind": "arm_call",
+      "target": "UiObj_Create",
+      "to_module": "main",
+      "target_address": "0x20b1cfc",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_HandleWindowMessage",
+      "from_module": "ov012",
+      "site": "0x2136fb4",
+      "word": "0xebfff7d2",
+      "kind": "arm_call",
+      "target": "func_ov012_02134f04",
+      "to_module": "ov012",
+      "target_address": "0x2134f04",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134f34",
+      "from_module": "ov012",
+      "site": "0x2134f5c",
+      "word": "0xebfdf249",
+      "kind": "arm_call",
+      "target": "UiElement_FindById",
+      "to_module": "main",
+      "target_address": "0x20b1888",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134f34",
+      "from_module": "ov012",
+      "site": "0x2134f64",
+      "word": "0xebfdeafe",
+      "kind": "arm_call",
+      "target": "UiElement_SetVisibleWithChildren",
+      "to_module": "main",
+      "target_address": "0x20afb64",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134f34",
+      "from_module": "ov012",
+      "site": "0x2134f90",
+      "word": "0xebfdf23c",
+      "kind": "arm_call",
+      "target": "UiElement_FindById",
+      "to_module": "main",
+      "target_address": "0x20b1888",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134f34",
+      "from_module": "ov012",
+      "site": "0x2134fb0",
+      "word": "0x213749a",
+      "kind": "load",
+      "target": "data_ov012_0213749a",
+      "to_module": "ov012",
+      "target_address": "0x213749a",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134f34",
+      "from_module": "ov012",
+      "site": "0x2134fb4",
+      "word": "0x2137494",
+      "kind": "load",
+      "target": "data_ov012_02137494",
+      "to_module": "ov012",
+      "target_address": "0x2137494",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134fd0",
+      "from_module": "ov012",
+      "site": "0x2135000",
+      "word": "0xebffffcb",
+      "kind": "arm_call",
+      "target": "func_ov012_02134f34",
+      "to_module": "ov012",
+      "target_address": "0x2134f34",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134fd0",
+      "from_module": "ov012",
+      "site": "0x2135020",
+      "word": "0xebffffe4",
+      "kind": "arm_call",
+      "target": "NameEntry_SetLayoutSelectorFocus",
+      "to_module": "ov012",
+      "target_address": "0x2134fb8",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02134fd0",
+      "from_module": "ov012",
+      "site": "0x2135044",
+      "word": "0xebfdf5ed",
+      "kind": "arm_call",
+      "target": "UiObj_CallHandler",
+      "to_module": "main",
+      "target_address": "0x20b2800",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02135050",
+      "from_module": "ov012",
+      "site": "0x213505c",
+      "word": "0xebfba69d",
+      "kind": "arm_call",
+      "target": "Pad_GetPressed",
+      "to_module": "main",
+      "target_address": "0x201ead8",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02135050",
+      "from_module": "ov012",
+      "site": "0x2135064",
+      "word": "0xebfba69f",
+      "kind": "arm_call",
+      "target": "Pad_GetRepeat",
+      "to_module": "main",
+      "target_address": "0x201eae8",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02135050",
+      "from_module": "ov012",
+      "site": "0x21350b8",
+      "word": "0xebfdf5d0",
+      "kind": "arm_call",
+      "target": "UiObj_CallHandler",
+      "to_module": "main",
+      "target_address": "0x20b2800",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02135050",
+      "from_module": "ov012",
+      "site": "0x21350f4",
+      "word": "0xebfdf5c1",
+      "kind": "arm_call",
+      "target": "UiObj_CallHandler",
+      "to_module": "main",
+      "target_address": "0x20b2800",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02135050",
+      "from_module": "ov012",
+      "site": "0x2135178",
+      "word": "0xebfdf5a0",
+      "kind": "arm_call",
+      "target": "UiObj_CallHandler",
+      "to_module": "main",
+      "target_address": "0x20b2800",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02135184",
+      "from_module": "ov012",
+      "site": "0x21351b4",
+      "word": "0xebfdf1b3",
+      "kind": "arm_call",
+      "target": "UiElement_FindById",
+      "to_module": "main",
+      "target_address": "0x20b1888",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02135184",
+      "from_module": "ov012",
+      "site": "0x21351fc",
+      "word": "0xebfe554b",
+      "kind": "arm_call",
+      "target": "HitRects_Add",
+      "to_module": "main",
+      "target_address": "0x20ca730",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02135184",
+      "from_module": "ov012",
+      "site": "0x2135214",
+      "word": "0x213749c",
+      "kind": "load",
+      "target": "data_ov012_0213749c",
+      "to_module": "ov012",
+      "target_address": "0x213749c",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02135218",
+      "from_module": "ov012",
+      "site": "0x21352ac",
+      "word": "0xebfdef74",
+      "kind": "arm_call",
+      "target": "UiElements_BuildFromLayout",
+      "to_module": "main",
+      "target_address": "0x20b1084",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02135218",
+      "from_module": "ov012",
+      "site": "0x21352cc",
+      "word": "0xebfdf52e",
+      "kind": "arm_call",
+      "target": "UiObj_SetRect",
+      "to_module": "main",
+      "target_address": "0x20b278c",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02135218",
+      "from_module": "ov012",
+      "site": "0x21352d4",
+      "word": "0xebffffaa",
+      "kind": "arm_call",
+      "target": "func_ov012_02135184",
+      "to_module": "ov012",
+      "target_address": "0x2135184",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02135218",
+      "from_module": "ov012",
+      "site": "0x21352e0",
+      "word": "0xebffff3a",
+      "kind": "arm_call",
+      "target": "func_ov012_02134fd0",
+      "to_module": "ov012",
+      "target_address": "0x2134fd0",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02135218",
+      "from_module": "ov012",
+      "site": "0x21352ec",
+      "word": "0xebffff31",
+      "kind": "arm_call",
+      "target": "NameEntry_SetLayoutSelectorFocus",
+      "to_module": "ov012",
+      "target_address": "0x2134fb8",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02135218",
+      "from_module": "ov012",
+      "site": "0x213533c",
+      "word": "0xebfdf48c",
+      "kind": "arm_call",
+      "target": "UiObj_ConfigureTransitions",
+      "to_module": "main",
+      "target_address": "0x20b2574",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02135218",
+      "from_module": "ov012",
+      "site": "0x2135344",
+      "word": "0xebfdf49f",
+      "kind": "arm_call",
+      "target": "UiObj_ShowTree",
+      "to_module": "main",
+      "target_address": "0x20b25c8",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02135218",
+      "from_module": "ov012",
+      "site": "0x213537c",
+      "word": "0xebfdf4b5",
+      "kind": "arm_call",
+      "target": "UiObj_HideTree",
+      "to_module": "main",
+      "target_address": "0x20b2658",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02135218",
+      "from_module": "ov012",
+      "site": "0x21353a8",
+      "word": "0xebfdf30b",
+      "kind": "arm_call",
+      "target": "UiObj_Destroy",
+      "to_module": "main",
+      "target_address": "0x20b1fdc",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02135218",
+      "from_module": "ov012",
+      "site": "0x21353b8",
+      "word": "0xebfdf50e",
+      "kind": "arm_call",
+      "target": "Stub_ReturnZero",
+      "to_module": "main",
+      "target_address": "0x20b27f8",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02135218",
+      "from_module": "ov012",
+      "site": "0x21353d0",
+      "word": "0x213750c",
+      "kind": "load",
+      "target": "data_ov012_0213750c",
+      "to_module": "ov012",
+      "target_address": "0x213750c",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_021353d8",
+      "from_module": "ov012",
+      "site": "0x2135410",
+      "word": "0xebfdf239",
+      "kind": "arm_call",
+      "target": "UiObj_Create",
+      "to_module": "main",
+      "target_address": "0x20b1cfc",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_021353d8",
+      "from_module": "ov012",
+      "site": "0x213541c",
+      "word": "0x2135218",
+      "kind": "load",
+      "target": "func_ov012_02135218",
+      "to_module": "ov012",
+      "target_address": "0x2135218",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02135420",
+      "from_module": "ov012",
+      "site": "0x2135430",
+      "word": "0xebfdf114",
+      "kind": "arm_call",
+      "target": "UiElement_FindById",
+      "to_module": "main",
+      "target_address": "0x20b1888",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02135420",
+      "from_module": "ov012",
+      "site": "0x2135438",
+      "word": "0xebfde9c9",
+      "kind": "arm_call",
+      "target": "UiElement_SetVisibleWithChildren",
+      "to_module": "main",
+      "target_address": "0x20afb64",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02135420",
+      "from_module": "ov012",
+      "site": "0x2135464",
+      "word": "0xebfdf107",
+      "kind": "arm_call",
+      "target": "UiElement_FindById",
+      "to_module": "main",
+      "target_address": "0x20b1888",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02135420",
+      "from_module": "ov012",
+      "site": "0x213546c",
+      "word": "0xebfde9bc",
+      "kind": "arm_call",
+      "target": "UiElement_SetVisibleWithChildren",
+      "to_module": "main",
+      "target_address": "0x20afb64",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02135420",
+      "from_module": "ov012",
+      "site": "0x21354c8",
+      "word": "0xebfdf0ee",
+      "kind": "arm_call",
+      "target": "UiElement_FindById",
+      "to_module": "main",
+      "target_address": "0x20b1888",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02135420",
+      "from_module": "ov012",
+      "site": "0x21354e8",
+      "word": "0x213746e",
+      "kind": "load",
+      "target": "data_ov012_0213746e",
+      "to_module": "ov012",
+      "target_address": "0x213746e",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02135420",
+      "from_module": "ov012",
+      "site": "0x21354ec",
+      "word": "0x213746c",
+      "kind": "load",
+      "target": "data_ov012_0213746c",
+      "to_module": "ov012",
+      "target_address": "0x213746c",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_021354f0",
+      "from_module": "ov012",
+      "site": "0x213550c",
+      "word": "0xebffffc3",
+      "kind": "arm_call",
+      "target": "func_ov012_02135420",
+      "to_module": "ov012",
+      "target_address": "0x2135420",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02135588",
+      "from_module": "ov012",
+      "site": "0x2135594",
+      "word": "0xebfba54f",
+      "kind": "arm_call",
+      "target": "Pad_GetPressed",
+      "to_module": "main",
+      "target_address": "0x201ead8",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02135588",
+      "from_module": "ov012",
+      "site": "0x213559c",
+      "word": "0xebfba551",
+      "kind": "arm_call",
+      "target": "Pad_GetRepeat",
+      "to_module": "main",
+      "target_address": "0x201eae8",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02135588",
+      "from_module": "ov012",
+      "site": "0x21355fc",
+      "word": "0xebfdf47f",
+      "kind": "arm_call",
+      "target": "UiObj_CallHandler",
+      "to_module": "main",
+      "target_address": "0x20b2800",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02135588",
+      "from_module": "ov012",
+      "site": "0x213561c",
+      "word": "0xebfdf477",
+      "kind": "arm_call",
+      "target": "UiObj_CallHandler",
+      "to_module": "main",
+      "target_address": "0x20b2800",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02135588",
+      "from_module": "ov012",
+      "site": "0x213564c",
+      "word": "0xebfdf46b",
+      "kind": "arm_call",
+      "target": "UiObj_CallHandler",
+      "to_module": "main",
+      "target_address": "0x20b2800",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02135588",
+      "from_module": "ov012",
+      "site": "0x2135688",
+      "word": "0xebfdf45c",
+      "kind": "arm_call",
+      "target": "UiObj_CallHandler",
+      "to_module": "main",
+      "target_address": "0x20b2800",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02135588",
+      "from_module": "ov012",
+      "site": "0x21356cc",
+      "word": "0xebfdf44b",
+      "kind": "arm_call",
+      "target": "UiObj_CallHandler",
+      "to_module": "main",
+      "target_address": "0x20b2800",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02135588",
+      "from_module": "ov012",
+      "site": "0x2135720",
+      "word": "0xebfdf436",
+      "kind": "arm_call",
+      "target": "UiObj_CallHandler",
+      "to_module": "main",
+      "target_address": "0x20b2800",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02135588",
+      "from_module": "ov012",
+      "site": "0x2135750",
+      "word": "0xebffff6f",
+      "kind": "arm_call",
+      "target": "NameEntry_SetActionFocus",
+      "to_module": "ov012",
+      "target_address": "0x2135514",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02135588",
+      "from_module": "ov012",
+      "site": "0x2135770",
+      "word": "0xebfdf422",
+      "kind": "arm_call",
+      "target": "UiObj_CallHandler",
+      "to_module": "main",
+      "target_address": "0x20b2800",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02135588",
+      "from_module": "ov012",
+      "site": "0x2135778",
+      "word": "0xebfdb4da",
+      "kind": "arm_call",
+      "target": "Sound_PlayMenuEffect",
+      "to_module": "main",
+      "target_address": "0x20a2ae8",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02135790",
+      "from_module": "ov012",
+      "site": "0x21357c4",
+      "word": "0xebfdf02f",
+      "kind": "arm_call",
+      "target": "UiElement_FindById",
+      "to_module": "main",
+      "target_address": "0x20b1888",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02135790",
+      "from_module": "ov012",
+      "site": "0x213580c",
+      "word": "0xebfe53c7",
+      "kind": "arm_call",
+      "target": "HitRects_Add",
+      "to_module": "main",
+      "target_address": "0x20ca730",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02135790",
+      "from_module": "ov012",
+      "site": "0x2135824",
+      "word": "0x2137470",
+      "kind": "load",
+      "target": "data_ov012_02137470",
+      "to_module": "ov012",
+      "target_address": "0x2137470",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02135828",
+      "from_module": "ov012",
+      "site": "0x21358a8",
+      "word": "0xebfdedf5",
+      "kind": "arm_call",
+      "target": "UiElements_BuildFromLayout",
+      "to_module": "main",
+      "target_address": "0x20b1084",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02135828",
+      "from_module": "ov012",
+      "site": "0x21358c8",
+      "word": "0xebfdf3af",
+      "kind": "arm_call",
+      "target": "UiObj_SetRect",
+      "to_module": "main",
+      "target_address": "0x20b278c",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02135828",
+      "from_module": "ov012",
+      "site": "0x21358d0",
+      "word": "0xebffffae",
+      "kind": "arm_call",
+      "target": "func_ov012_02135790",
+      "to_module": "ov012",
+      "target_address": "0x2135790",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02135828",
+      "from_module": "ov012",
+      "site": "0x21358dc",
+      "word": "0xebffff03",
+      "kind": "arm_call",
+      "target": "func_ov012_021354f0",
+      "to_module": "ov012",
+      "target_address": "0x21354f0",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02135828",
+      "from_module": "ov012",
+      "site": "0x21358e8",
+      "word": "0xebffff09",
+      "kind": "arm_call",
+      "target": "NameEntry_SetActionFocus",
+      "to_module": "ov012",
+      "target_address": "0x2135514",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02135828",
+      "from_module": "ov012",
+      "site": "0x21358f4",
+      "word": "0xebffff0c",
+      "kind": "arm_call",
+      "target": "NameEntry_SetActionInputBlocked",
+      "to_module": "ov012",
+      "target_address": "0x213552c",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02135828",
+      "from_module": "ov012",
+      "site": "0x213592c",
+      "word": "0xebfdf310",
+      "kind": "arm_call",
+      "target": "UiObj_ConfigureTransitions",
+      "to_module": "main",
+      "target_address": "0x20b2574",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02135828",
+      "from_module": "ov012",
+      "site": "0x2135934",
+      "word": "0xebfdf323",
+      "kind": "arm_call",
+      "target": "UiObj_ShowTree",
+      "to_module": "main",
+      "target_address": "0x20b25c8",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02135828",
+      "from_module": "ov012",
+      "site": "0x213596c",
+      "word": "0xebfdf339",
+      "kind": "arm_call",
+      "target": "UiObj_HideTree",
+      "to_module": "main",
+      "target_address": "0x20b2658",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02135828",
+      "from_module": "ov012",
+      "site": "0x2135998",
+      "word": "0xebfdf18f",
+      "kind": "arm_call",
+      "target": "UiObj_Destroy",
+      "to_module": "main",
+      "target_address": "0x20b1fdc",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02135828",
+      "from_module": "ov012",
+      "site": "0x21359a8",
+      "word": "0xebfdf392",
+      "kind": "arm_call",
+      "target": "Stub_ReturnZero",
+      "to_module": "main",
+      "target_address": "0x20b27f8",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_02135828",
+      "from_module": "ov012",
+      "site": "0x21359c0",
+      "word": "0x213751c",
+      "kind": "load",
+      "target": "data_ov012_0213751c",
+      "to_module": "ov012",
+      "target_address": "0x213751c",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_021359c8",
+      "from_module": "ov012",
+      "site": "0x2135a00",
+      "word": "0xebfdf0bd",
+      "kind": "arm_call",
+      "target": "UiObj_Create",
+      "to_module": "main",
+      "target_address": "0x20b1cfc",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov012_021359c8",
+      "from_module": "ov012",
+      "site": "0x2135a0c",
+      "word": "0x2135828",
+      "kind": "load",
+      "target": "func_ov012_02135828",
+      "to_module": "ov012",
+      "target_address": "0x2135828",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "UiText_SetMessage",
+      "from_module": "main",
+      "site": "0x20b023c",
+      "word": "0xebff53ad",
+      "kind": "arm_call",
+      "target": "Msg_GetString",
+      "to_module": "main",
+      "target_address": "0x20850f8",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "UiText_SetMessage",
+      "from_module": "main",
+      "site": "0x20b0278",
+      "word": "0xebffc589",
+      "kind": "arm_call",
+      "target": "Heap_FreeById",
+      "to_module": "main",
+      "target_address": "0x20a18a4",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "UiText_SetMessage",
+      "from_module": "main",
+      "site": "0x20b0288",
+      "word": "0xebfe69f4",
+      "kind": "arm_call",
+      "target": "Text_CountExpandedUnits",
+      "to_module": "main",
+      "target_address": "0x204aa60",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "UiText_SetMessage",
+      "from_module": "main",
+      "site": "0x20b0294",
+      "word": "0xebffc533",
+      "kind": "arm_call",
+      "target": "Heap_AllocById",
+      "to_module": "main",
+      "target_address": "0x20a1768",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "UiText_SetMessage",
+      "from_module": "main",
+      "site": "0x20b02a8",
+      "word": "0xebffffc0",
+      "kind": "arm_call",
+      "target": "UiText_TestUploadMark",
+      "to_module": "main",
+      "target_address": "0x20b01b0",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "UiText_SetMessage",
+      "from_module": "main",
+      "site": "0x20b02b8",
+      "word": "0xebffff2f",
+      "kind": "arm_call",
+      "target": "UiText_GetBufferAddress",
+      "to_module": "main",
+      "target_address": "0x20aff7c",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "UiText_SetMessage",
+      "from_module": "main",
+      "site": "0x20b02c8",
+      "word": "0xebfe748a",
+      "kind": "arm_call",
+      "target": "Text_BuildGlyphUpload",
+      "to_module": "main",
+      "target_address": "0x204d4f8",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "UiText_SetMessage",
+      "from_module": "main",
+      "site": "0x20b02d0",
+      "word": "0xebffffc1",
+      "kind": "arm_call",
+      "target": "UiText_MarkUpload",
+      "to_module": "main",
+      "target_address": "0x20b01dc",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_HandleWindowMessage",
+      "from_module": "ov012",
+      "site": "0x2136f1c",
+      "word": "0xebfeb83e",
+      "kind": "arm_call",
+      "target": "ResourceLoad_Start",
+      "to_module": "main",
+      "target_address": "0x20e501c",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_HandleWindowMessage",
+      "from_module": "ov012",
+      "site": "0x2136f24",
+      "word": "0xebfd3624",
+      "kind": "arm_call",
+      "target": "func_020847bc",
+      "to_module": "main",
+      "target_address": "0x20847bc",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_HandleWindowMessage",
+      "from_module": "ov012",
+      "site": "0x2136f40",
+      "word": "0xebfdee11",
+      "kind": "arm_call",
+      "target": "UiObj_SetRect",
+      "to_module": "main",
+      "target_address": "0x20b278c",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_HandleWindowMessage",
+      "from_module": "ov012",
+      "site": "0x2136f48",
+      "word": "0xebfded9e",
+      "kind": "arm_call",
+      "target": "UiObj_ShowTree",
+      "to_module": "main",
+      "target_address": "0x20b25c8",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_HandleWindowMessage",
+      "from_module": "ov012",
+      "site": "0x2136f60",
+      "word": "0xebfeb8a2",
+      "kind": "arm_call",
+      "target": "func_020e51f0",
+      "to_module": "main",
+      "target_address": "0x20e51f0",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_HandleWindowMessage",
+      "from_module": "ov012",
+      "site": "0x2136f6c",
+      "word": "0xebfe4de4",
+      "kind": "arm_call",
+      "target": "HitRects_Init",
+      "to_module": "main",
+      "target_address": "0x20ca704",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_HandleWindowMessage",
+      "from_module": "ov012",
+      "site": "0x2136fd0",
+      "word": "0xebfff900",
+      "kind": "arm_call",
+      "target": "func_ov012_021353d8",
+      "to_module": "ov012",
+      "target_address": "0x21353d8",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_HandleWindowMessage",
+      "from_module": "ov012",
+      "site": "0x2136fec",
+      "word": "0xebfffa75",
+      "kind": "arm_call",
+      "target": "func_ov012_021359c8",
+      "to_module": "ov012",
+      "target_address": "0x21359c8",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_HandleWindowMessage",
+      "from_module": "ov012",
+      "site": "0x2137000",
+      "word": "0xebfffc82",
+      "kind": "arm_call",
+      "target": "NameEntry_CreateTextSlotsWindow",
+      "to_module": "ov012",
+      "target_address": "0x2136210",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_HandleWindowMessage",
+      "from_module": "ov012",
+      "site": "0x213701c",
+      "word": "0xebfdaeb1",
+      "kind": "arm_call",
+      "target": "Sound_PlayMenuEffect",
+      "to_module": "main",
+      "target_address": "0x20a2ae8",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_HandleWindowMessage",
+      "from_module": "ov012",
+      "site": "0x21370a8",
+      "word": "0xebfe4e43",
+      "kind": "arm_call",
+      "target": "HitRects_Register",
+      "to_module": "main",
+      "target_address": "0x20ca9bc",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_HandleWindowMessage",
+      "from_module": "ov012",
+      "site": "0x21370b4",
+      "word": "0xebfffc64",
+      "kind": "arm_call",
+      "target": "NameEntry_SetInputBlocked",
+      "to_module": "ov012",
+      "target_address": "0x213624c",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_HandleWindowMessage",
+      "from_module": "ov012",
+      "site": "0x21370bc",
+      "word": "0xebfffcff",
+      "kind": "arm_call",
+      "target": "NameEntry_RefreshActionAvailability",
+      "to_module": "ov012",
+      "target_address": "0x21364c0",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_HandleWindowMessage",
+      "from_module": "ov012",
+      "site": "0x21370cc",
+      "word": "0xebfffd7b",
+      "kind": "arm_call",
+      "target": "NameEntry_SetInputFocus",
+      "to_module": "ov012",
+      "target_address": "0x21366c0",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_HandleWindowMessage",
+      "from_module": "ov012",
+      "site": "0x21370ec",
+      "word": "0xebfe4e49",
+      "kind": "arm_call",
+      "target": "HitRects_Unregister",
+      "to_module": "main",
+      "target_address": "0x20caa18",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_HandleWindowMessage",
+      "from_module": "ov012",
+      "site": "0x213716c",
+      "word": "0xebfff3ec",
+      "kind": "arm_call",
+      "target": "NameEntry_PollChildDestruction",
+      "to_module": "ov012",
+      "target_address": "0x2134124",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_HandleWindowMessage",
+      "from_module": "ov012",
+      "site": "0x21371a0",
+      "word": "0xebfded2c",
+      "kind": "arm_call",
+      "target": "UiObj_HideTree",
+      "to_module": "main",
+      "target_address": "0x20b2658",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_HandleWindowMessage",
+      "from_module": "ov012",
+      "site": "0x21371ac",
+      "word": "0xebffff0a",
+      "kind": "arm_call",
+      "target": "NameEntry_PollPendingWindow",
+      "to_module": "ov012",
+      "target_address": "0x2136ddc",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_HandleWindowMessage",
+      "from_module": "ov012",
+      "site": "0x21371c4",
+      "word": "0xebfffe62",
+      "kind": "arm_call",
+      "target": "NameEntry_ProcessInput",
+      "to_module": "ov012",
+      "target_address": "0x2136b54",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_HandleWindowMessage",
+      "from_module": "ov012",
+      "site": "0x21371e8",
+      "word": "0xebfffcf9",
+      "kind": "arm_call",
+      "target": "NameEntry_DispatchInputCommand",
+      "to_module": "ov012",
+      "target_address": "0x21365d4",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_HandleWindowMessage",
+      "from_module": "ov012",
+      "site": "0x2137304",
+      "word": "0xebfffd15",
+      "kind": "arm_call",
+      "target": "NameEntry_NavigateInputFocus",
+      "to_module": "ov012",
+      "target_address": "0x2136760",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_HandleWindowMessage",
+      "from_module": "ov012",
+      "site": "0x2137350",
+      "word": "0xebfdeb21",
+      "kind": "arm_call",
+      "target": "UiObj_Destroy",
+      "to_module": "main",
+      "target_address": "0x20b1fdc",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_HandleWindowMessage",
+      "from_module": "ov012",
+      "site": "0x2137374",
+      "word": "0xebfeb74f",
+      "kind": "arm_call",
+      "target": "ResourceLoad_RequestDestroy",
+      "to_module": "main",
+      "target_address": "0x20e50b8",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_HandleWindowMessage",
+      "from_module": "ov012",
+      "site": "0x2137394",
+      "word": "0xebfdeb10",
+      "kind": "arm_call",
+      "target": "UiObj_Destroy",
+      "to_module": "main",
+      "target_address": "0x20b1fdc",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_HandleWindowMessage",
+      "from_module": "ov012",
+      "site": "0x21373b4",
+      "word": "0xebfd3508",
+      "kind": "arm_call",
+      "target": "func_020847dc",
+      "to_module": "main",
+      "target_address": "0x20847dc",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_HandleWindowMessage",
+      "from_module": "ov012",
+      "site": "0x21373bc",
+      "word": "0xebfd350e",
+      "kind": "arm_call",
+      "target": "func_020847fc",
+      "to_module": "main",
+      "target_address": "0x20847fc",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_HandleWindowMessage",
+      "from_module": "ov012",
+      "site": "0x21373d8",
+      "word": "0xebfded06",
+      "kind": "arm_call",
+      "target": "Stub_ReturnZero",
+      "to_module": "main",
+      "target_address": "0x20b27f8",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_HandleWindowMessage",
+      "from_module": "ov012",
+      "site": "0x21373f0",
+      "word": "0x21375c8",
+      "kind": "load",
+      "target": "gNameEntryWindow",
+      "to_module": "ov012",
+      "target_address": "0x21375c8",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_HandleWindowMessage",
+      "from_module": "ov012",
+      "site": "0x21373f4",
+      "word": "0x2137558",
+      "kind": "load",
+      "target": "data_ov012_02137558",
+      "to_module": "ov012",
+      "target_address": "0x2137558",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_HandleWindowMessage",
+      "from_module": "ov012",
+      "site": "0x21373f8",
+      "word": "0x21375b4",
+      "kind": "load",
+      "target": "data_ov012_021375b4",
+      "to_module": "ov012",
+      "target_address": "0x21375b4",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_ProcessInput",
+      "from_module": "ov012",
+      "site": "0x2136b6c",
+      "word": "0xebfb9fd9",
+      "kind": "arm_call",
+      "target": "Pad_GetPressed",
+      "to_module": "main",
+      "target_address": "0x201ead8",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_ProcessInput",
+      "from_module": "ov012",
+      "site": "0x2136b74",
+      "word": "0xebfe4e35",
+      "kind": "arm_call",
+      "target": "Touch_GetFlags",
+      "to_module": "main",
+      "target_address": "0x20ca450",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_ProcessInput",
+      "from_module": "ov012",
+      "site": "0x2136b88",
+      "word": "0xebfe4e1a",
+      "kind": "arm_call",
+      "target": "Touch_GetPos",
+      "to_module": "main",
+      "target_address": "0x20ca3f8",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_ProcessInput",
+      "from_module": "ov012",
+      "site": "0x2136ba4",
+      "word": "0xebfe4f02",
+      "kind": "arm_call",
+      "target": "HitRects_FindAt",
+      "to_module": "main",
+      "target_address": "0x20ca7b4",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_ProcessInput",
+      "from_module": "ov012",
+      "site": "0x2136bb8",
+      "word": "0xebfe4f53",
+      "kind": "arm_call",
+      "target": "HitRects_HasOtherHitAt",
+      "to_module": "main",
+      "target_address": "0x20ca90c",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_ProcessInput",
+      "from_module": "ov012",
+      "site": "0x2136bfc",
+      "word": "0xebfffea6",
+      "kind": "arm_call",
+      "target": "NameEntry_HandleLayoutSelectionRequest",
+      "to_module": "ov012",
+      "target_address": "0x213669c",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_ProcessInput",
+      "from_module": "ov012",
+      "site": "0x2136c0c",
+      "word": "0xebfffe70",
+      "kind": "arm_call",
+      "target": "NameEntry_DispatchInputCommand",
+      "to_module": "ov012",
+      "target_address": "0x21365d4",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_ProcessInput",
+      "from_module": "ov012",
+      "site": "0x2136c10",
+      "word": "0xebfe4e29",
+      "kind": "arm_call",
+      "target": "Touch_SuppressRelease",
+      "to_module": "main",
+      "target_address": "0x20ca4bc",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_ProcessInput",
+      "from_module": "ov012",
+      "site": "0x2136c20",
+      "word": "0xebfffe6b",
+      "kind": "arm_call",
+      "target": "NameEntry_DispatchInputCommand",
+      "to_module": "ov012",
+      "target_address": "0x21365d4",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_ProcessInput",
+      "from_module": "ov012",
+      "site": "0x2136c30",
+      "word": "0xebfffc60",
+      "kind": "arm_call",
+      "target": "NameEntry_UpdateTextSlotSelection",
+      "to_module": "ov012",
+      "target_address": "0x2135db8",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_ProcessInput",
+      "from_module": "ov012",
+      "site": "0x2136ca4",
+      "word": "0xebfb8c24",
+      "kind": "arm_call",
+      "target": "_s32_div_f",
+      "to_module": "main",
+      "target_address": "0x2019d3c",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_ProcessInput",
+      "from_module": "ov012",
+      "site": "0x2136cb4",
+      "word": "0xebfb8c20",
+      "kind": "arm_call",
+      "target": "_s32_div_f",
+      "to_module": "main",
+      "target_address": "0x2019d3c",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_ProcessInput",
+      "from_module": "ov012",
+      "site": "0x2136cf8",
+      "word": "0xebfdeed1",
+      "kind": "arm_call",
+      "target": "UiObj_SendControlEvent",
+      "to_module": "main",
+      "target_address": "0x20b2844",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_ProcessInput",
+      "from_module": "ov012",
+      "site": "0x2136d0c",
+      "word": "0xebfdeecc",
+      "kind": "arm_call",
+      "target": "UiObj_SendControlEvent",
+      "to_module": "main",
+      "target_address": "0x20b2844",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_ProcessInput",
+      "from_module": "ov012",
+      "site": "0x2136d1c",
+      "word": "0xebfffe67",
+      "kind": "arm_call",
+      "target": "NameEntry_SetInputFocus",
+      "to_module": "ov012",
+      "target_address": "0x21366c0",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_ProcessInput",
+      "from_module": "ov012",
+      "site": "0x2136d34",
+      "word": "0xebfffe26",
+      "kind": "arm_call",
+      "target": "NameEntry_DispatchInputCommand",
+      "to_module": "ov012",
+      "target_address": "0x21365d4",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_ProcessInput",
+      "from_module": "ov012",
+      "site": "0x2136d4c",
+      "word": "0xebfffe20",
+      "kind": "arm_call",
+      "target": "NameEntry_DispatchInputCommand",
+      "to_module": "ov012",
+      "target_address": "0x21365d4",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_ProcessInput",
+      "from_module": "ov012",
+      "site": "0x2136d64",
+      "word": "0xebfffe1a",
+      "kind": "arm_call",
+      "target": "NameEntry_DispatchInputCommand",
+      "to_module": "ov012",
+      "target_address": "0x21365d4",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_ProcessInput",
+      "from_module": "ov012",
+      "site": "0x2136d7c",
+      "word": "0xebfffe14",
+      "kind": "arm_call",
+      "target": "NameEntry_DispatchInputCommand",
+      "to_module": "ov012",
+      "target_address": "0x21365d4",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_ProcessInput",
+      "from_module": "ov012",
+      "site": "0x2136db4",
+      "word": "0xebfff8a5",
+      "kind": "arm_call",
+      "target": "func_ov012_02135050",
+      "to_module": "ov012",
+      "target_address": "0x2135050",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_ProcessInput",
+      "from_module": "ov012",
+      "site": "0x2136dc0",
+      "word": "0xebfff9f0",
+      "kind": "arm_call",
+      "target": "func_ov012_02135588",
+      "to_module": "ov012",
+      "target_address": "0x2135588",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_ProcessInput",
+      "from_module": "ov012",
+      "site": "0x2136dd0",
+      "word": "0xebfffbf8",
+      "kind": "arm_call",
+      "target": "NameEntry_UpdateTextSlotSelection",
+      "to_module": "ov012",
+      "target_address": "0x2135db8",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_SetKeyboardFocus",
+      "from_module": "ov012",
+      "site": "0x2134758",
+      "word": "0xebfdfd20",
+      "kind": "arm_call",
+      "target": "func_020b3be0",
+      "to_module": "main",
+      "target_address": "0x20b3be0",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_SetKeyboardLayout",
+      "from_module": "ov012",
+      "site": "0x2136358",
+      "word": "0xebfdb1e2",
+      "kind": "arm_call",
+      "target": "Sound_PlayMenuEffect",
+      "to_module": "main",
+      "target_address": "0x20a2ae8",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_SetKeyboardLayout",
+      "from_module": "ov012",
+      "site": "0x213638c",
+      "word": "0xebfded28",
+      "kind": "arm_call",
+      "target": "func_020b1834",
+      "to_module": "main",
+      "target_address": "0x20b1834",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_SetKeyboardLayout",
+      "from_module": "ov012",
+      "site": "0x21363a0",
+      "word": "0xebfffb0a",
+      "kind": "arm_call",
+      "target": "func_ov012_02134fd0",
+      "to_module": "ov012",
+      "target_address": "0x2134fd0",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_SetKeyboardLayout",
+      "from_module": "ov012",
+      "site": "0x21363d4",
+      "word": "0xebffffbd",
+      "kind": "arm_call",
+      "target": "NameEntry_SetKeyboardVariant",
+      "to_module": "ov012",
+      "target_address": "0x21362d0",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_SetKeyboardLayout",
+      "from_module": "ov012",
+      "site": "0x21363dc",
+      "word": "0x2137494",
+      "kind": "load",
+      "target": "data_ov012_02137494",
+      "to_module": "ov012",
+      "target_address": "0x2137494",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_SetKeyboardVariant",
+      "from_module": "ov012",
+      "site": "0x2136314",
+      "word": "0xebfded46",
+      "kind": "arm_call",
+      "target": "func_020b1834",
+      "to_module": "main",
+      "target_address": "0x20b1834",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_SetKeyboardVariant",
+      "from_module": "ov012",
+      "site": "0x2136328",
+      "word": "0xebfffc70",
+      "kind": "arm_call",
+      "target": "func_ov012_021354f0",
+      "to_module": "ov012",
+      "target_address": "0x21354f0",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_SetKeyboardVariant",
+      "from_module": "ov012",
+      "site": "0x2136330",
+      "word": "0xebfdb1ec",
+      "kind": "arm_call",
+      "target": "Sound_PlayMenuEffect",
+      "to_module": "main",
+      "target_address": "0x20a2ae8",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_GetKeyboardMessageId",
+      "from_module": "ov012",
+      "site": "0x2134da0",
+      "word": "0x2137496",
+      "kind": "load",
+      "target": "data_ov012_02137496",
+      "to_module": "ov012",
+      "target_address": "0x2137496",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "UiObj_Create",
+      "from_module": "main",
+      "site": "0x20b1d28",
+      "word": "0xebffff35",
+      "kind": "arm_call",
+      "target": "UiObj_ReservePoolSlot",
+      "to_module": "main",
+      "target_address": "0x20b1a04",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "UiObj_Create",
+      "from_module": "main",
+      "site": "0x20b1d54",
+      "word": "0xebfdb4f6",
+      "kind": "arm_call",
+      "target": "Mem_AllocFromHeap",
+      "to_module": "main",
+      "target_address": "0x201f134",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "UiObj_Create",
+      "from_module": "main",
+      "site": "0x20b1d80",
+      "word": "0xebffff8f",
+      "kind": "arm_call",
+      "target": "UiObj_InitRecord",
+      "to_module": "main",
+      "target_address": "0x20b1bc4",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "Msg_GetString",
+      "from_module": "main",
+      "site": "0x2085124",
+      "word": "0xeb01d460",
+      "kind": "arm_call",
+      "target": "Text_ResolveSubstitution",
+      "to_module": "main",
+      "target_address": "0x20fa2ac",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "Msg_GetString",
+      "from_module": "main",
+      "site": "0x2085140",
+      "word": "0xeb01d459",
+      "kind": "arm_call",
+      "target": "Text_ResolveSubstitution",
+      "to_module": "main",
+      "target_address": "0x20fa2ac",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "Msg_GetString",
+      "from_module": "main",
+      "site": "0x2085168",
+      "word": "0xeb01d44f",
+      "kind": "arm_call",
+      "target": "Text_ResolveSubstitution",
+      "to_module": "main",
+      "target_address": "0x20fa2ac",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "Msg_GetString",
+      "from_module": "main",
+      "site": "0x2085184",
+      "word": "0xeb01d448",
+      "kind": "arm_call",
+      "target": "Text_ResolveSubstitution",
+      "to_module": "main",
+      "target_address": "0x20fa2ac",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "Msg_GetString",
+      "from_module": "main",
+      "site": "0x2085190",
+      "word": "0xebfffdbc",
+      "kind": "arm_call",
+      "target": "func_02084888",
+      "to_module": "main",
+      "target_address": "0x2084888",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "Msg_GetString",
+      "from_module": "main",
+      "site": "0x2085194",
+      "word": "0xebfffe3f",
+      "kind": "arm_call",
+      "target": "MsgGroup_GetLoadState",
+      "to_module": "main",
+      "target_address": "0x2084a98",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "Msg_GetString",
+      "from_module": "main",
+      "site": "0x20851ac",
+      "word": "0xebfffda4",
+      "kind": "arm_call",
+      "target": "MsgGroup_FindIndex",
+      "to_module": "main",
+      "target_address": "0x2084844",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "Msg_GetString",
+      "from_module": "main",
+      "site": "0x20851c0",
+      "word": "0xebfdf6be",
+      "kind": "arm_call",
+      "target": "FX_ModS32",
+      "to_module": "main",
+      "target_address": "0x2002cc0",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "Msg_GetString",
+      "from_module": "main",
+      "site": "0x20851fc",
+      "word": "0xebfe1113",
+      "kind": "arm_call",
+      "target": "MI_CpuCopy8",
+      "to_module": "main",
+      "target_address": "0x2009650",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "Msg_GetString",
+      "from_module": "main",
+      "site": "0x2085220",
+      "word": "0x212e4e8",
+      "kind": "load",
+      "target": "gMsgGroups",
+      "to_module": "main",
+      "target_address": "0x212e4e8",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_020b3be0",
+      "from_module": "main",
+      "site": "0x20b3c0c",
+      "word": "0xebfff708",
+      "kind": "arm_call",
+      "target": "func_020b1834",
+      "to_module": "main",
+      "target_address": "0x20b1834",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_020b3be0",
+      "from_module": "main",
+      "site": "0x20b3c1c",
+      "word": "0xebffff88",
+      "kind": "arm_call",
+      "target": "func_020b3a44",
+      "to_module": "main",
+      "target_address": "0x20b3a44",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_020b3be0",
+      "from_module": "main",
+      "site": "0x20b3c34",
+      "word": "0xebffff68",
+      "kind": "arm_call",
+      "target": "UiList_UpdateScrollOffset",
+      "to_module": "main",
+      "target_address": "0x20b39dc",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_020b3be0",
+      "from_module": "main",
+      "site": "0x20b3c48",
+      "word": "0xebfffe78",
+      "kind": "arm_call",
+      "target": "UiList_SendIndexedControlEvent",
+      "to_module": "main",
+      "target_address": "0x20b3630",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "UiObj_InitRecord",
+      "from_module": "main",
+      "site": "0x20b1bf8",
+      "word": "0xebfd5e65",
+      "kind": "arm_call",
+      "target": "MI_CpuFill8",
+      "to_module": "main",
+      "target_address": "0x2009594",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "UiObj_InitRecord",
+      "from_module": "main",
+      "site": "0x20b1c94",
+      "word": "0xebffff10",
+      "kind": "arm_call",
+      "target": "func_020b18dc",
+      "to_module": "main",
+      "target_address": "0x20b18dc",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "UiObj_InitRecord",
+      "from_module": "main",
+      "site": "0x20b1cbc",
+      "word": "0xeb0002b2",
+      "kind": "arm_call",
+      "target": "UiObj_SetRect",
+      "to_module": "main",
+      "target_address": "0x20b278c",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "UiObj_InitRecord",
+      "from_module": "main",
+      "site": "0x20b1ce0",
+      "word": "0xeb0002c6",
+      "kind": "arm_call",
+      "target": "UiObj_CallHandler",
+      "to_module": "main",
+      "target_address": "0x20b2800",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "UiObj_InitRecord",
+      "from_module": "main",
+      "site": "0x20b1cec",
+      "word": "0x211a998",
+      "kind": "load",
+      "target": "gUiObjectInitMessageTemplate",
+      "to_module": "main",
+      "target_address": "0x211a998",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "UiObj_InitRecord",
+      "from_module": "main",
+      "site": "0x20b1cf0",
+      "word": "0x20b27f8",
+      "kind": "load",
+      "target": "Stub_ReturnZero",
+      "to_module": "main",
+      "target_address": "0x20b27f8",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "UiList_DrawItems",
+      "from_module": "main",
+      "site": "0x20b3324",
+      "word": "0xebffc675",
+      "kind": "arm_call",
+      "target": "UiRect_TestOverlap",
+      "to_module": "main",
+      "target_address": "0x20a4d00",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "UiList_DrawItems",
+      "from_module": "main",
+      "site": "0x20b3334",
+      "word": "0xebfff8f3",
+      "kind": "arm_call",
+      "target": "UiElements_RestoreEnabledFlags",
+      "to_module": "main",
+      "target_address": "0x20b1708",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "UiList_DrawItems",
+      "from_module": "main",
+      "site": "0x20b33c4",
+      "word": "0xebfff7fa",
+      "kind": "arm_call",
+      "target": "UiElements_Draw",
+      "to_module": "main",
+      "target_address": "0x20b13b4",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "UiElements_BuildFromLayout",
+      "from_module": "main",
+      "site": "0x20b10a0",
+      "word": "0xebffca8c",
+      "kind": "arm_call",
+      "target": "UiResource_FindLayoutById",
+      "to_module": "main",
+      "target_address": "0x20a3ad8",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "UiElements_BuildFromLayout",
+      "from_module": "main",
+      "site": "0x20b10c4",
+      "word": "0xebfffa73",
+      "kind": "arm_call",
+      "target": "UiLayout_GetElementData",
+      "to_module": "main",
+      "target_address": "0x20afa98",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "UiElements_BuildFromLayout",
+      "from_module": "main",
+      "site": "0x20b10d8",
+      "word": "0xebffffd7",
+      "kind": "arm_call",
+      "target": "UiElement_GetRuntimeSize",
+      "to_module": "main",
+      "target_address": "0x20b103c",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "UiElements_BuildFromLayout",
+      "from_module": "main",
+      "site": "0x20b10e4",
+      "word": "0xebffffc2",
+      "kind": "arm_call",
+      "target": "UiElement_GetDescriptorSize",
+      "to_module": "main",
+      "target_address": "0x20b0ff4",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "UiElements_BuildFromLayout",
+      "from_module": "main",
+      "site": "0x20b1120",
+      "word": "0xebfdb803",
+      "kind": "arm_call",
+      "target": "Mem_AllocFromHeap",
+      "to_module": "main",
+      "target_address": "0x201f134",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "UiElements_BuildFromLayout",
+      "from_module": "main",
+      "site": "0x20b1130",
+      "word": "0xebfd6117",
+      "kind": "arm_call",
+      "target": "MI_CpuFill8",
+      "to_module": "main",
+      "target_address": "0x2009594",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "UiElements_BuildFromLayout",
+      "from_module": "main",
+      "site": "0x20b1164",
+      "word": "0xebfffa4b",
+      "kind": "arm_call",
+      "target": "UiLayout_GetElementData",
+      "to_module": "main",
+      "target_address": "0x20afa98",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "UiElements_BuildFromLayout",
+      "from_module": "main",
+      "site": "0x20b1290",
+      "word": "0xebfffa0b",
+      "kind": "arm_call",
+      "target": "UiElement_InitCallbackData",
+      "to_module": "main",
+      "target_address": "0x20afac4",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "UiElements_BuildFromLayout",
+      "from_module": "main",
+      "site": "0x20b12a0",
+      "word": "0xebfffb00",
+      "kind": "arm_call",
+      "target": "UiText_InitElementData",
+      "to_module": "main",
+      "target_address": "0x20afea8",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "UiElements_BuildFromLayout",
+      "from_module": "main",
+      "site": "0x20b12b4",
+      "word": "0xebfffc7a",
+      "kind": "arm_call",
+      "target": "UiImage_InitFromDescriptor",
+      "to_module": "main",
+      "target_address": "0x20b04a4",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "UiElements_BuildFromLayout",
+      "from_module": "main",
+      "site": "0x20b12cc",
+      "word": "0xebfffede",
+      "kind": "arm_call",
+      "target": "UiElement_InitChildList",
+      "to_module": "main",
+      "target_address": "0x20b0e4c",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "UiElements_BuildFromLayout",
+      "from_module": "main",
+      "site": "0x20b12d4",
+      "word": "0xebffff58",
+      "kind": "arm_call",
+      "target": "UiElement_GetRuntimeSize",
+      "to_module": "main",
+      "target_address": "0x20b103c",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "UiElements_BuildFromLayout",
+      "from_module": "main",
+      "site": "0x20b12e0",
+      "word": "0xebffff43",
+      "kind": "arm_call",
+      "target": "UiElement_GetDescriptorSize",
+      "to_module": "main",
+      "target_address": "0x20b0ff4",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "UiElements_BuildFromLayout",
+      "from_module": "main",
+      "site": "0x20b131c",
+      "word": "0xebfffabd",
+      "kind": "arm_call",
+      "target": "UiElement_GetAssociatedRecordSpan",
+      "to_module": "main",
+      "target_address": "0x20afe18",
+      "offset": 0,
+      "ambiguous": false
+    }
+  ],
+  "physical_word_count": 264,
+  "initial40_envelopes_preserved": true,
+  "not_used_fresh_receiver": "HitRects_Add is outside this selected12decisiveroles;no body read claimed.",
+  "literal_layout_basis": "BuildFromLayout calls UiResource_FindLayoutById(resource,id),returningthelayoutheader;selectedcallbacks use literal0/9/11/10. No asset/contentpurposeisassigned.",
+  "row_element_basis": "FindById comparesactualdescriptoru16IDandcanreturnNULL;SetVisibleWithChildrenwriteslowbitfield22onrootandconfiguredspan,nototherimagepolicy.",
+  "requested_size_basis": "UiObj_Create mayreserveexistingpoolstorageforsizes<=0xc0,otherwiseallocate;request0x88/0xb4isnotindependentlyclaimedwholeallocationextent.",
+  "compiler_native_Git_cache_source_writes": 0
+}

@@ -1,0 +1,56 @@
+{
+  "status": "AUTHOR_DURABLE_REQUIREMENTS_PENDING_PEER",
+  "exact_table": {
+    "path": "build/research/names/naming-pass1/ov012_data_recon_01/author/out.tsv",
+    "sha256": "7e241f38b21df3ff1c165a9809ff88d3c1d4cd78f5754a2e461abeb29506027c",
+    "bytes": 1908
+  },
+  "full_evidence": {
+    "path": "build/research/names/naming-pass1/ov012_data_recon_01/author/evidence.md",
+    "sha256": "97fde99eb1c4b58ab2e943a3e24425b4917a577995a8b9d174350347ce452efc",
+    "bytes": 7372
+  },
+  "full_report": {
+    "path": "build/research/names/naming-pass1/ov012_data_recon_01/author/report.md",
+    "sha256": "29fe3de0fe67c3a7833f8002432875aa234333cd5f113a8a262b486ac0422cfa",
+    "bytes": 422
+  },
+  "exact_companions": [
+    {
+      "path": "build/research/names/naming-pass1/ov012_data_recon_01/author/proofs.json",
+      "sha256": "71228a664657f25038509ff1d78fd8539d8e10dd0f9ad27442098b3ba8d040b9",
+      "bytes": 81094
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_data_recon_01/author/unresolved.tsv",
+      "sha256": "281cc0620719ad3afd32a1f13f042bff51fffa657da1ca4795a952dcae1313f0",
+      "bytes": 570
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_data_recon_01/author/checkpoint.json",
+      "sha256": "c61c79068b8bdd83323e10d61eae25298085b3637049ebdf3d391cb646b2a48b",
+      "bytes": 15918
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_data_recon_01/author/copy_loop_precision.json",
+      "sha256": "2efc9d7f590dc59a57b01636e87139099de2e588ad13f02deb4991ee7c68a22b",
+      "bytes": 718
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_data_recon_01/baseline_linked_data.json",
+      "sha256": "226cae6f17aa92d953633af598812499102b84556a36b74741a348834cd921e1",
+      "bytes": 2145
+    }
+  ],
+  "retained_other18_deferrals": {
+    "path": "build/research/names/naming-pass1/ov012_data_recon_01/deferred.tsv",
+    "sha256": "ca622a83fcc4fbffa8a60261e74f746391bf5b83ee4e7c8ffe49c9369320a88e",
+    "bytes": 3810
+  },
+  "limits": [
+    "Six byte-identical owners remain at separate addresses;no merging/splitting/size/kind changes.",
+    "Two passive layout purpose holds retained until primary component/resource closure.",
+    "Bytes7/15 only copied,not assigned fields/padding;duration/offset units unknown.",
+    "All source/callback/physicalr0 quirks unchanged;future function-name stages require measured composition."
+  ]
+}

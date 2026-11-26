@@ -1,0 +1,71 @@
+{
+  "status": "PASS_ORIGINAL_FACTORY_AND_CALLBACK_ABI_QUIRKS_RETAINED",
+  "critical_words": {
+    "grid_create_call": {
+      "module": "ov012",
+      "at": "0x2134d08",
+      "word": "0xebfdf3fb"
+    },
+    "grid_return_keeps_r0": {
+      "module": "ov012",
+      "at": "0x2134d10",
+      "word": "0xe8bd8038"
+    },
+    "layout10_create_call": {
+      "module": "ov012",
+      "at": "0x2134f24",
+      "word": "0xebfdf374"
+    },
+    "layout10_return_keeps_r0": {
+      "module": "ov012",
+      "at": "0x2134f2c",
+      "word": "0xe8bd8000"
+    },
+    "grid_envelope_pointer": {
+      "module": "ov012",
+      "at": "0x2134d04",
+      "word": "0xe58dc018"
+    },
+    "grid_arg_envelope_at20": {
+      "module": "ov012",
+      "at": "0x2134cec",
+      "word": "0xe28d3014"
+    },
+    "cell_u16_wrap_lsl": {
+      "module": "ov012",
+      "at": "0x213462c",
+      "word": "0xe1a01801"
+    },
+    "cell_u16_wrap_lsr": {
+      "module": "ov012",
+      "at": "0x2134630",
+      "word": "0xe1a01821"
+    },
+    "cell_third_operand0": {
+      "module": "ov012",
+      "at": "0x2134638",
+      "word": "0xe3a02000"
+    },
+    "direct_lookup_out1_at20": {
+      "module": "ov012",
+      "at": "0x2134664",
+      "word": "0xe2831020"
+    },
+    "direct_lookup_out2_at1c": {
+      "module": "ov012",
+      "at": "0x2134668",
+      "word": "0xe283201c"
+    }
+  },
+  "facts": [
+    "BothvoidCfactories34cc0/34f04executeBLUiObj_Create,thenrestorestack/registerswithouttouchingr0;theirpointer-usingparentcallersretainphysicalreturn.",
+    "Keyboardinituses3byteinputsat0/1/2,fourwordsat4/8/12/16,andaselfpointerat24;theinitenvelopestartsat20. Untouched/uninitializedfirstandlastenvelopewordsremain.",
+    "UiObj_InitRecordcopiesonlycallerinitwords+4/+8andusesitsownmessagekindseed;firstcallerwordisnotreadhere. No factory initializesmorewords.",
+    "Cellcallbackthirdargumentisunuseds32althoughgenericDrawItemspassesacontextpointer. UiText_SetMessagehas2actualparameterswhilethiscallerdeclares3andpassesr2=0;noABIrepair.",
+    "UiText_SetMessagecanallocate/uploadorclearonffff;directMsg_GetStringbranchonlyusesexistingoutputs. OrdinaryMsg_GetStringdoesnotuniversallywriteout2andfailurescanpreserveoutputs.",
+    "Childvisible-row/columngettersreadu8through+0x7c/+0x34or+0x35andreturnu32;thehandlerdeclaresthemu8,retained.",
+    "RequestedUiObjsizes0x88/0xb4donotassertpoolstorageextentorsuccess. Allpointer/void/u32callbackandfactorydeclarationsremainascurrentlycompiled."
+  ],
+  "core_proof_sha256": "b9d11eebb7021687919011ab171a22151f518a5e881eefdfe5ef250da2ef043b",
+  "source_compiler_native_Git_mutations": 0
+}

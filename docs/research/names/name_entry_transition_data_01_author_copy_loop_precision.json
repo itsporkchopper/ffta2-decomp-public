@@ -1,0 +1,15 @@
+{
+  "checkpoint": {
+    "path": "build/research/names/naming-pass1/ov012_data_recon_01/author/checkpoint.json",
+    "sha256": "c61c79068b8bdd83323e10d61eae25298085b3637049ebdf3d391cb646b2a48b",
+    "bytes": 15918
+  },
+  "pending_checkpoint_wording": "Verify original four-word16-byte copy envelopes",
+  "actual": "Four loop iterations,each loading/storing two halfwords and advancing source/destination4bytes. Exactly16bytes includingbytes7/15. No LDM assertion.",
+  "no_compiler_or_variant_failure": true,
+  "evidence": {
+    "path": "build/research/names/naming-pass1/ov012_data_recon_01/author/proofs.json",
+    "sha256": "71228a664657f25038509ff1d78fd8539d8e10dd0f9ad27442098b3ba8d040b9",
+    "bytes": 81094
+  }
+}
