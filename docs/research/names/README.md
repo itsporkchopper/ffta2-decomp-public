@@ -377,3 +377,7 @@ See the [review](main_item_info_storage_scope_01_report.md),
 [scope map](main_item_info_storage_scope_01_map.tsv),
 [history correction](main_item_info_storage_scope_01_final_precision.json)
 and [application proof](main_item_info_storage_scope_01_root_apply_receipt.json).
+
+The [ItemInfo and heap ROM gate](main_item_info_storage_scope_01_full_gate.json)
+passed at `d96a1119`, verifying all 11 source hashes and 321 linked data
+exports against the byte-identical rebuilt ROM.
