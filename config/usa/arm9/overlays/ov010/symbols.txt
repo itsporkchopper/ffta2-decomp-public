@@ -14,8 +14,8 @@ Title_StartEffectSequenceAndWait kind:function(arm,size=0xc4) addr:0x02134954
 Title_AdvanceTimeoutCounter kind:function(arm,size=0x34) addr:0x02134a18
 Title_Main kind:function(arm,size=0xcdc) addr:0x02134a4c
 data_ov010_02135728 kind:data(any) addr:0x02135728
-data_ov010_02135760 kind:data(any) addr:0x02135760
-data_ov010_02135768 kind:data(any) addr:0x02135768
-data_ov010_02135774 kind:data(any) addr:0x02135774
-data_ov010_02135780 kind:data(any) addr:0x02135780
+gTitleDslResourceName kind:data(any) addr:0x02135760
+gTitleWinSys1TextureName kind:data(any) addr:0x02135768
+gTitleWinTitleTextureName kind:data(any) addr:0x02135774
+gTitleWinMiskTextureName kind:data(any) addr:0x02135780
 gTitle kind:bss addr:0x021357a0

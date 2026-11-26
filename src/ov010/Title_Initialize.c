@@ -6,10 +6,10 @@ typedef struct {
 } Self;
 
 extern u8 *gTitle;
-extern u8 data_ov010_02135760[];
-extern u8 data_ov010_02135768[];
-extern u8 data_ov010_02135774[];
-extern u8 data_ov010_02135780[];
+extern u8 gTitleDslResourceName[];
+extern u8 gTitleWinSys1TextureName[];
+extern u8 gTitleWinTitleTextureName[];
+extern u8 gTitleWinMiskTextureName[];
 
 extern s32 FileEntry_AreAllDone(void);
 extern void func_02020070(u32 a);
@@ -104,15 +104,15 @@ void Title_Initialize(u8 *self)
     W32(0x10) = Task_Create(6, func_020a0820, 0, 0xa8);
     W32(0x14) = Task_Create(6, func_0208f96c, 0, 0xac);
     UiDsl_InitLoadDescriptor(&sp);
-    sp.p = data_ov010_02135760;
+    sp.p = gTitleDslResourceName;
     sp.c = 1;
     sp.d = 1;
     sp.e = 2;
     sp.f = 3;
     W32(0x18) = UiDsl_SubmitLoadDescriptor(&sp);
-    UiTexture_GetOrLoad(0, data_ov010_02135768, 2, 0);
-    UiTexture_GetOrLoad(0, data_ov010_02135774, 2, 0);
-    UiTexture_GetOrLoad(0, data_ov010_02135780, 2, 0);
+    UiTexture_GetOrLoad(0, gTitleWinSys1TextureName, 2, 0);
+    UiTexture_GetOrLoad(0, gTitleWinTitleTextureName, 2, 0);
+    UiTexture_GetOrLoad(0, gTitleWinMiskTextureName, 2, 0);
     WAIT(UiResource_AreLoadsComplete());
     MenuGraphics_ResetSubDisplay();
     p = Q;
