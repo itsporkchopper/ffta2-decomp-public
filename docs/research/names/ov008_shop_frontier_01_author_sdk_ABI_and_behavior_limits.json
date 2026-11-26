@@ -1,0 +1,39 @@
+{
+  "registered_precedence": {
+    "selected_C": 23,
+    "selected_ASM": 1,
+    "registered_429c": "src/ov008/func_ov008_0213429c.s",
+    "dormant_C": "src/ov008/func_ov008_0213429c.c",
+    "physical_moves": 25,
+    "registered_source_moves": 24,
+    "dormant_move": 1,
+    "draft_limit": "Draft C has one ordinary identifier substitution and same-base move only. It is excluded from the58 semantic/native models and must not be compiled as the registered definition."
+  },
+  "domain": "Sixteen Shop functions have exact shop recipe-group/selling/sub-display parents. Eight ability-preview functions serve the shared ItemMenu caller and are not Shop-exclusive. Different gShop C views do not establish any new whole-data ownership.",
+  "recipe_groups": [
+    "ASM enumerates106 source records from44-byte table25 and ten recipe IDs per record; recipe API indexes8-byte table26 records.",
+    "Admission checks at least one positive signed ingredient inventory count under raw scalar/flag gates. Slot statuses1/2/3 retain exact producer tests; do not rename them learned/available/craftable/completed.",
+    "Sort comparator subtracts unsigned byte+0x2b of the source records; ascending key, zero tie; no stable-sort guarantee or key-domain name.",
+    "Previous-group exception, byte counts, raw class-minus-one array index and conditional UI transitions stay exact.",
+    "Ingredient selectability rereads the recipe pointer with no NULL guard; no new checks or material quantity guarantees."
+  ],
+  "sell_flow": [
+    "Eight range categories use exact nine-word boundaries and raw selectors; no item-class enum invented.",
+    "Owned count and quantity narrow to byte; signed-byte cast of negative quantity may wrap. Inventory removal is not unconditional across all raw values.",
+    "Price-times-quantity flows through bounded animated-counter target computation. No persisted-currency commit or atomic transaction inferred.",
+    "Touch flags and repeat/pressed gates are literal conditions, not named gestures. Category and item counts/indexes retain empty/invalid cases."
+  ],
+  "generic_preview": [
+    "Allocation overwrites the existing row-buffer pointer without new cleanup; old message/lifecycle ordering remains.",
+    "The0x6f4 allocation is used through a broader private array view; no allocation/type/array repair or tail reinterpretation.",
+    "Learning-row output limit and IDs retain exact builder widths. Signed one-bit UI carriers remain signed.",
+    "Readiness APIs may return done without successful resource load; Task_Kill marks, not immediate destruction.",
+    "Context teardown releases the known layout/two textures/context, not an automatic window/task destructor."
+  ],
+  "ABI": [
+    "Existing old-style/underdeclared calls remain exact. Message13/control8002 physicalr0 self forwarding is independently pinned; no C formal added.",
+    "Void Stub/bare C return keeps physicalr0 through the original suffix.",
+    "Void-C recipe flag wrapper produces the physicalr0 value compared by registered ASM; return type remains unchanged.",
+    "No field, struct, callback, prototype, order, expression, mask, extent or byte-count changes."
+  ]
+}

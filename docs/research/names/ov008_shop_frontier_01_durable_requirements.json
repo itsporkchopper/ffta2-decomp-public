@@ -1,0 +1,83 @@
+{
+  "status": "MANDATORY_DURABLE_REQUIREMENTS",
+  "inherit_author_requirements": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/durable_requirements.json",
+    "sha256": "89ca0a214959749861732424cec70e726f0b8b8c93aad836ae2613ba12094dea",
+    "bytes": 5253
+  },
+  "inherit_postseal_requirements": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_postseal_gate_precision/requirements_addendum.json",
+    "sha256": "f30747c7c6eb7f3290fc1e211bf32dcf850e8dbcdb5bd4f40f7d7334948a49bd",
+    "bytes": 594
+  },
+  "exact_copies": [
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/independent_b1/reviewed.tsv",
+      "sha256": "b2ed89352f374c02552974cd8c386271eaf54f373c8d8ae91db894a90af905bf",
+      "bytes": 7928
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/independent_b1/held.tsv",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  ],
+  "full_reports": [
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/independent_b1/final_proofs.json",
+      "sha256": "efb30621168ecc6f84879951c27bce9fe3420193bde84e23bd799ba0f3cdf1f8",
+      "bytes": 5707
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/independent_b1/report.md",
+      "sha256": "5320cbd5fe81cf30304aa288de5f9a9e6175ed7e358f7ba76903af7ed3268e9d",
+      "bytes": 1291
+    }
+  ],
+  "retain": [
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/independent_b1/blind_contracts.json",
+      "sha256": "5e243c065e315bb263015dd3312c6c5e67398abdac14b69d27867e6c0ef20768",
+      "bytes": 5797
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/independent_b1/early_proofs.json",
+      "sha256": "7d341f6fec93c32cf441220964fe9a5fa69bdf651747bd171872f11c2afa92f0",
+      "bytes": 3737
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/independent_b1/source_projection.json",
+      "sha256": "d6a69f19898262199e01fdf736178aeedae8c92821a2e44682c4e00e1b90436f",
+      "bytes": 1644566
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/qualified_reference_precision.json",
+      "sha256": "00b615d7306cb5634ecd811c30d10c8e6306888676ab4f8f7654cdcd15b188bd",
+      "bytes": 1419
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/effective_reason_overrides.json",
+      "sha256": "c4c7807c95e23ee630074de8c5cd616538bf03fcf421633e20cf65ded81fc270",
+      "bytes": 2665
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/independent_b1/incoming_module_precision.json",
+      "sha256": "e3112a793a9e817407985663420acbb65c4bb405c657994827370d76b289c571",
+      "bytes": 513
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_postseal_gate_precision/precision.json",
+      "sha256": "3f177dffd9e0210c84ab2e46f81935ff0b16d520a0715a5ac8ad00ed2af58fa8",
+      "bytes": 1388
+    }
+  ],
+  "limits": [
+    "Registered429c assembly is sole semantic/native implementation; dormant C moves and rewrites identifiers only, remains unregistered and excluded from nativecounts.",
+    "Keep original66fd first table/component, effectiveb2ed table and both authorprepublication reason corrections; repeated initial-plan wording is governed by exact effective overrides.",
+    "945 qualified outgoing observations are944 physical words; preserve both ambiguous ov008/ov011 edges atmain02109b60 and unrenamedov011 target. Incoming29 records are29sites.",
+    "Shared ItemMenu abilitypreview family supported by accepted currentgeneric ItemMenu body; no exclusive runtime-overlay dispatch claim.",
+    "Unchecked recipepointer,sign8 inventorydelta wrapping,animatedcounter versus persistedcurrency distinction,emptyselection underflow,explicitindex/rawflags,onebit signedness and voidr0/oldstyleABIs remain unchanged.",
+    "No resourceasset or messagepayload reproduced; no sizing/layout/type/behavior fixes.",
+    "Original pending author chronology remains frozen; additive Root363c9a1a landed-gate note records lateractualsuccess without claiming OV008 aliases already applied."
+  ]
+}

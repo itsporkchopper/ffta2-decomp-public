@@ -1,0 +1,10 @@
+{
+  "Root_applied_receipt": "build/research/names/naming-pass1/main_item_menu_list_scope_01/root_apply/receipt.json",
+  "sha256": "43ac6609f2590858f2a8abc4b6071dfde13f971c7f818197c01c96da642f9e3e",
+  "exit_code": 0,
+  "source_path": "src/main/ItemMenu_RunItemList.c",
+  "current_sha256": "a08f6fe8fdb44869c431cedb2b1f506b539742b68b955e50a8827a65d6bec084",
+  "copy": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/reused/src/main/ItemMenu_RunItemList.c",
+  "exact_prior_author_scratch": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/root_scratch/src/main/ItemMenu_RunItemList.c",
+  "basis": "Actual five-owner scope application outputs, not original pre-scope hash. Complete prior body semantics and exact234-binding/1243-edit proof reused."
+}

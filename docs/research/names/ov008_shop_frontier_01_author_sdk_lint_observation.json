@@ -1,0 +1,14 @@
+{
+  "command": "/usr/bin/python3 -B tools/names.py lint build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/early_out02.tsv",
+  "actual_chunk": "0fd090",
+  "exit_code": 0,
+  "rows": 24,
+  "errors": 0,
+  "warnings": 0,
+  "effective_bytes": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/early_out02.tsv",
+    "sha256": "b2ed89352f374c02552974cd8c386271eaf54f373c8d8ae91db894a90af905bf",
+    "bytes": 7928
+  },
+  "read_only_no_cache": true
+}

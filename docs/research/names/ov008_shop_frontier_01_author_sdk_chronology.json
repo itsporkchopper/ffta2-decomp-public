@@ -1,0 +1,99 @@
+{
+  "status": "PRESERVE_EXACT_AUTHOR_STAGES",
+  "initial24_authorities": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/initial_capture.json",
+    "sha256": "a8a22e8aee0437fea86940c83c925c04dc274ded09185328c6944cadee247ddf",
+    "bytes": 10945
+  },
+  "source_precedence": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/frozen/source_precedence.json",
+    "sha256": "1e75f91f42eade260db27f0864f19667b7320a2e9c7409aef3a7a8afabf85978",
+    "bytes": 156
+  },
+  "support_groups": [
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/first_receiver_capture.json",
+      "sha256": "ef1ae93f49f97c0c2a5ab6fddbb370a7b08c63bbddded3e512a742ff7a72f731",
+      "bytes": 6972
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/second_receiver_capture.json",
+      "sha256": "fadc4f52758090d5fd693bd65e4451c8f6d577ded2af6b480232fc4ac9eaa004",
+      "bytes": 2002
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/last_receiver_capture.json",
+      "sha256": "a6b7f04b6ce011d5f4d137fe473031bcbfb9723fc593ecb5c87d8f335a5cafcd",
+      "bytes": 1088
+    }
+  ],
+  "exact_current12_prior_receivers": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/exact_prior_receiver_reuse.json",
+    "sha256": "3420026cbf4fb8ee8a50963746e43f041f84f99c7a212649d78e06b3223e12a3",
+    "bytes": 12554
+  },
+  "actual_ItemMenu_scoped_reuse": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/ItemMenu_applied_scope_bridge.json",
+    "sha256": "677cd58627e8fd8fcd02847a8a33d9828edb732d07aa53b3fd21370a0effe077",
+    "bytes": 794
+  },
+  "original_early_component": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/early_component.json",
+    "sha256": "395ecdcff459235932db838c471adbf38e8f2fbadf11a7ae78a5ff72f5a51f34",
+    "bytes": 2521
+  },
+  "original_early_table": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/early_out.tsv",
+    "sha256": "66fd5b3770da1bcb4d57785bd1503fccc16b5dcb4bd8bd71403de9d6368b889b",
+    "bytes": 7846
+  },
+  "prepublication_two_reason_precision": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/prepublication_reason_precision.json",
+    "sha256": "01da5e1b4eaf9117cf04744a2479324f476303b773c45b3e2219afa14a0fe28b",
+    "bytes": 2056
+  },
+  "effective_early_component": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/early_component02.json",
+    "sha256": "23e79e835e774835b0f555a514c448462697d6d5dabf8547f52cd6855f75059c",
+    "bytes": 792
+  },
+  "effective_table": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/out.tsv",
+    "sha256": "b2ed89352f374c02552974cd8c386271eaf54f373c8d8ae91db894a90af905bf",
+    "bytes": 7928
+  },
+  "independent_early_GO": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/independent_b1/early_verdict.json",
+    "sha256": "c2bea5c3eafb3b498a893a743354b23e9b479412fc6c85b9d5726e240b8d9f23",
+    "bytes": 1090
+  },
+  "actual_pure_python_runs": [
+    {
+      "chunk": "19f87f",
+      "exit_code": 0,
+      "work": "58models original words and first early table"
+    },
+    {
+      "chunk": "0fd090",
+      "exit_code": 0,
+      "work": "two reason-only precision metadata and read-only lint"
+    },
+    {
+      "chunk": "01cd80",
+      "exit_code": 0,
+      "work": "ordinary identifier forward/inverse source projection"
+    },
+    {
+      "chunk": "512122",
+      "exit_code": 0,
+      "work": "original physical ABI paths"
+    },
+    {
+      "chunk": "8632c2",
+      "exit_code": 0,
+      "work": "actual combined71/source basis guard"
+    }
+  ],
+  "no_author_helper_failures_in_this_cohort": true,
+  "no_source_compiler_native_cache_rebind_Git_actions": true
+}

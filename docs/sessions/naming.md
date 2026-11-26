@@ -30,7 +30,8 @@ bindings across 60 maps.
 Pack001 retains 31 physical boundary questions and 73 raw trailing bytes.
 Three OV006 data extents remain held. All ITCM functions are named.
 The nine remaining OV003 holds were rechecked (3f81dcf4).
-OV008 has 24 early-reviewed aliases and one dormant C path projection.
+OV008 applied 24 names with 32 native checks and one dormant C
+projection (2981fc78). The full ROM gate is pending.
 DTCM has 31 anonymous data symbols with exact linked extents.
 
 All 7626 functions and 1508502 code bytes match latest main.

@@ -1,0 +1,39 @@
+{
+  "status": "EXACT_QUALIFIED_RECORDS_VERSUS_PHYSICAL_WORDS",
+  "frozen_original_proof": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/complete_models_ROM.json",
+    "sha256": "dfce23932ce9e85cfaa918cf29c9490f1de1af3a6f84e245b61a940e8ebeaaa4",
+    "bytes": 295389
+  },
+  "qualified_outgoing_observations": 945,
+  "unique_module_site_words": 944,
+  "incoming_observations": 29,
+  "unique_incoming_sites": 29,
+  "same_physical_site_multi_module_observations": [
+    [
+      {
+        "owner": "ItemMenu_RunItemList",
+        "module": "main",
+        "site": 34642784,
+        "word": "0xeb00bcc9",
+        "kind": "arm_call",
+        "target": "func_ov008_02138e8c",
+        "target_module": "ov008",
+        "offset": 0,
+        "ambiguous": true
+      },
+      {
+        "owner": "ItemMenu_RunItemList",
+        "module": "main",
+        "site": 34642784,
+        "word": "0xeb00bcc9",
+        "kind": "arm_call",
+        "target": "func_ov011_02138e8c",
+        "target_module": "ov011",
+        "offset": 0,
+        "ambiguous": true
+      }
+    ]
+  ],
+  "limits": "Main ItemMenu_RunItemList rawBL at0x02109b60 targets address0x02138e8c configured for overlays8 and11. Preserve both qualified ambiguous observations and the unrenamed OV011 target. Current C declaration/OV008 definition evidence supports its local operation; no exclusive runtime OV008 dispatch is asserted."
+}

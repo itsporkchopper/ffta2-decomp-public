@@ -1,0 +1,210 @@
+{
+  "status": "PASS_ORIGINAL_PHYSICAL_ABI_PATHS",
+  "zero_C_operand_destroy": {
+    "owner": "func_ov008_02139680",
+    "message": 13,
+    "indexed_control": 32770,
+    "path": [
+      {
+        "module": "ov008",
+        "site": 34838144,
+        "word": "0xe92d41f8",
+        "instruction": "stmfd sp!, {r3-r8, lr}"
+      },
+      {
+        "module": "ov008",
+        "site": 34838148,
+        "word": "0xe24dd004",
+        "instruction": "sub sp, sp, #0x4"
+      },
+      {
+        "module": "ov008",
+        "site": 34838152,
+        "word": "0xe1a05001",
+        "instruction": "mov r5, r1"
+      },
+      {
+        "module": "ov008",
+        "site": 34838156,
+        "word": "0xe5952000",
+        "instruction": "ldr r2, [r5]"
+      },
+      {
+        "module": "ov008",
+        "site": 34838160,
+        "word": "0xe1a04000",
+        "instruction": "mov r4, r0"
+      },
+      {
+        "module": "ov008",
+        "site": 34838164,
+        "word": "0xe352000d",
+        "instruction": "cmp r2, #0xd"
+      },
+      {
+        "module": "ov008",
+        "site": 34838168,
+        "word": "0x908ff102",
+        "instruction": "addls pc, pc, r2, lsl #2"
+      },
+      {
+        "module": "ov008",
+        "site": 34838228,
+        "word": "0xea00007d",
+        "instruction": "b 0x21398d0"
+      },
+      {
+        "module": "ov008",
+        "site": 34838736,
+        "word": "0xe5952004",
+        "instruction": "ldr r2, [r5, #0x4]"
+      },
+      {
+        "module": "ov008",
+        "site": 34838740,
+        "word": "0xe2422902",
+        "instruction": "sub r2, r2, #0x8000"
+      },
+      {
+        "module": "ov008",
+        "site": 34838744,
+        "word": "0xe3520003",
+        "instruction": "cmp r2, #0x3"
+      },
+      {
+        "module": "ov008",
+        "site": 34838748,
+        "word": "0x908ff102",
+        "instruction": "addls pc, pc, r2, lsl #2"
+      },
+      {
+        "module": "ov008",
+        "site": 34838764,
+        "word": "0xea000006",
+        "instruction": "b 0x213990c"
+      },
+      {
+        "module": "ov008",
+        "site": 34838796,
+        "word": "0xebfde371",
+        "instruction": "bl 0x20b26d8"
+      }
+    ],
+    "proof": "On this direct dispatcher path, r0 remains the incoming window self through the zero-C-operand BL. No C parameter/prototype repair."
+  },
+  "void_stub_bare_return": {
+    "owner": "func_ov008_021348f0",
+    "words": [
+      {
+        "module": "ov008",
+        "site": 34818444,
+        "word": "0xebfdf799",
+        "instruction": "bl 0x20b27f8"
+      },
+      {
+        "module": "ov008",
+        "site": 34818448,
+        "word": "0xe28dd010",
+        "instruction": "add sp, sp, #0x10"
+      },
+      {
+        "module": "ov008",
+        "site": 34818452,
+        "word": "0xe8bd8010",
+        "instruction": "ldmfd sp!, {r4, pc}"
+      }
+    ],
+    "proof": "BL to existing Stub_ReturnZero followed by stack restore and POP excludingr0; original bare C return and physical return carrier retained."
+  },
+  "void_C_recipe_flag_test": {
+    "owner": "func_020f2058",
+    "words": [
+      {
+        "module": "main",
+        "site": 34545752,
+        "word": "0xe92d4010",
+        "instruction": "stmfd sp!, {r4, lr}"
+      },
+      {
+        "module": "main",
+        "site": 34545756,
+        "word": "0xe1a04000",
+        "instruction": "mov r4, r0"
+      },
+      {
+        "module": "main",
+        "site": 34545760,
+        "word": "0xebff2c82",
+        "instruction": "bl 0x20bd270"
+      },
+      {
+        "module": "main",
+        "site": 34545764,
+        "word": "0xe59f1018",
+        "instruction": "ldr r1, 0x20f2084"
+      },
+      {
+        "module": "main",
+        "site": 34545768,
+        "word": "0xe2800f6a",
+        "instruction": "add r0, r0, #0x1a8"
+      },
+      {
+        "module": "main",
+        "site": 34545772,
+        "word": "0xe1540001",
+        "instruction": "cmp r4, r1"
+      },
+      {
+        "module": "main",
+        "site": 34545776,
+        "word": "0x81a04001",
+        "instruction": "movhi r4, r1"
+      },
+      {
+        "module": "main",
+        "site": 34545780,
+        "word": "0xe1a01004",
+        "instruction": "mov r1, r4"
+      },
+      {
+        "module": "main",
+        "site": 34545784,
+        "word": "0xe2800b09",
+        "instruction": "add r0, r0, #0x2400"
+      },
+      {
+        "module": "main",
+        "site": 34545788,
+        "word": "0xebfe617c",
+        "instruction": "bl 0x208a674"
+      },
+      {
+        "module": "main",
+        "site": 34545792,
+        "word": "0xe8bd8010",
+        "instruction": "ldmfd sp!, {r4, pc}"
+      },
+      {
+        "module": "main",
+        "site": 34545796,
+        "word": "0x19b",
+        "instruction": "muleq r0, r11, r1"
+      }
+    ],
+    "qualified_edges": [
+      {
+        "site": 34545760,
+        "kind": "arm_call",
+        "target": "func_020bd270"
+      },
+      {
+        "site": 34545788,
+        "kind": "arm_call",
+        "target": "BitArray_Test"
+      }
+    ],
+    "proof": "Original ASM recipe-list producer compares physicalr0 after this void-C wrapper. No semantic name for the stored bit policy, C return repair or reinterpretation is introduced."
+  },
+  "source_precedence": "Registered429c assembly is authoritative. Dormant C is only a byte/token/move artifact, not body evidence."
+}

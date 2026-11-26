@@ -1,0 +1,114 @@
+{
+  "status": "AUTHOR_EXACT_COMPANIONS_PENDING_FINAL_INDEPENDENT_APPROVAL",
+  "copies": [
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/out.tsv",
+      "sha256": "b2ed89352f374c02552974cd8c386271eaf54f373c8d8ae91db894a90af905bf",
+      "bytes": 7928
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/held.tsv",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/early_out.tsv",
+      "sha256": "66fd5b3770da1bcb4d57785bd1503fccc16b5dcb4bd8bd71403de9d6368b889b",
+      "bytes": 7846
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/early_component.json",
+      "sha256": "395ecdcff459235932db838c471adbf38e8f2fbadf11a7ae78a5ff72f5a51f34",
+      "bytes": 2521
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/early_component02.json",
+      "sha256": "23e79e835e774835b0f555a514c448462697d6d5dabf8547f52cd6855f75059c",
+      "bytes": 792
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/prepublication_reason_precision.json",
+      "sha256": "01da5e1b4eaf9117cf04744a2479324f476303b773c45b3e2219afa14a0fe28b",
+      "bytes": 2056
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/effective_reason_overrides.json",
+      "sha256": "c4c7807c95e23ee630074de8c5cd616538bf03fcf421633e20cf65ded81fc270",
+      "bytes": 2665
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/semantic_plan.json",
+      "sha256": "a024c227cbd7f35197e21f82abdf9426b8b2a06e953fbaad27a21daf9db6f67d",
+      "bytes": 11602
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/history.json",
+      "sha256": "968703dcbb6bc34a67993f4ecc1c268040ba9f24632ffcb3dcebf808eb59f44f",
+      "bytes": 351
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/complete_models_ROM.json",
+      "sha256": "dfce23932ce9e85cfaa918cf29c9490f1de1af3a6f84e245b61a940e8ebeaaa4",
+      "bytes": 295389
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/qualified_reference_precision.json",
+      "sha256": "00b615d7306cb5634ecd811c30d10c8e6306888676ab4f8f7654cdcd15b188bd",
+      "bytes": 1419
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/source_projection.json",
+      "sha256": "c5044d6ddde9452b40f4234e3bf7ba06a59dc54e775b4beeca0a672b76ea2da9",
+      "bytes": 1304543
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/ABI_physical_paths.json",
+      "sha256": "e3f9125807221327a397b36b30ec1e9d1c6a9011cb525a9b84654cb7345b76a8",
+      "bytes": 5308
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/ABI_and_behavior_limits.json",
+      "sha256": "7ba492fba057fb2827a1c1ec54fb78d5fc723bb40f5d1a5a3c43d6f7bf74eaf2",
+      "bytes": 3175
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/current_stage_precision.json",
+      "sha256": "823eb576fa1fa40a51ee21d0a3b856061157c072ea88af75105362903da33564",
+      "bytes": 1589
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/ItemMenu_applied_scope_bridge.json",
+      "sha256": "677cd58627e8fd8fcd02847a8a33d9828edb732d07aa53b3fd21370a0effe077",
+      "bytes": 794
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/chronology.json",
+      "sha256": "59eec8f7ef20fea8eb1a11f0cb3a2377b5c8bd886910cfca9c6bb5db869e00bd",
+      "bytes": 3950
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/lint_observation.json",
+      "sha256": "2255c0025e00974d92850dce01ff3ab71fe7abfe7d1d6269a1b2fd1eca301928",
+      "bytes": 492
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/evidence.md",
+      "sha256": "a7b3a4ddd9041326173d9d3cbaec39c53e1f90f9f0cbd056fe33cd2d8d64abbf",
+      "bytes": 2288
+    }
+  ],
+  "registered_precedence": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/frozen/source_precedence.json",
+    "sha256": "1e75f91f42eade260db27f0864f19667b7320a2e9c7409aef3a7a8afabf85978",
+    "bytes": 156
+  },
+  "limits": [
+    "The two exact reason overrides govern every repeated original-plan claim, not just the effective table.",
+    "945 qualified records are944 physical words; both overlays8/11 edge observations must remain.",
+    "429c ASM alone is semantic/native authority; one dormant C rename is recorded separately.",
+    "Eight ItemMenu ability-preview helpers do not assert exclusive Shop ownership.",
+    "No whole global view/type/allocation/padding authority or raw enum meaning.",
+    "Source equality/native baseline observations are not proposed-alias compiler or ROM gate claims."
+  ],
+  "no_apply_without_independent_approval": true
+}

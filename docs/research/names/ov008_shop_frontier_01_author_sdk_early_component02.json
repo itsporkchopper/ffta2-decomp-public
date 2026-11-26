@@ -1,0 +1,16 @@
+{
+  "status": "EFFECTIVE_EARLY24_PENDING_INDEPENDENT_REVIEW",
+  "table": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/early_out02.tsv",
+    "sha256": "b2ed89352f374c02552974cd8c386271eaf54f373c8d8ae91db894a90af905bf"
+  },
+  "original_component": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/early_component.json",
+    "sha256": "395ecdcff459235932db838c471adbf38e8f2fbadf11a7ae78a5ff72f5a51f34"
+  },
+  "precision": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/prepublication_reason_precision.json",
+    "sha256": "01da5e1b4eaf9117cf04744a2479324f476303b773c45b3e2219afa14a0fe28b"
+  },
+  "model_proof_sha256": "dfce23932ce9e85cfaa918cf29c9490f1de1af3a6f84e245b61a940e8ebeaaa4"
+}

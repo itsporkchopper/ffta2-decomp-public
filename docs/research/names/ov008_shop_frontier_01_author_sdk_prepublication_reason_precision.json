@@ -1,0 +1,19 @@
+{
+  "status": "TWO_REASON_ONLY_AUTHOR_SELF_AUDIT_PRECISIONS",
+  "original_table_sha256": "66fd5b3770da1bcb4d57785bd1503fccc16b5dcb4bd8bd71403de9d6368b889b",
+  "effective_table_sha256": "b2ed89352f374c02552974cd8c386271eaf54f373c8d8ae91db894a90af905bf",
+  "changes": [
+    {
+      "owner": "func_ov008_02134cfc",
+      "before": "First disables the current selection list, then enables the three ingredient IDs from each nonNULL recipe slot whose group status is1 or2. Preserve all ten-slot switches, duplicate/zero ingredient behavior, missing recipe NULL guard and raw status meaning.",
+      "after": "First disables the current selection list, then for each group slot with status1 or2 obtains its recipe record and enables the three ingredient IDs. Preserve all ten-slot switches, duplicate/zero ingredient behavior, unchecked recipe pointer and raw status meaning; no fresh NULL test is performed."
+    },
+    {
+      "owner": "func_ov008_02136ec0",
+      "before": "Runs category/list/help windows, sellability checks, quantity selection and confirmation. Passes sell-price times quantity through the existing bounded animated-counter delta path before negative inventory adjustment, then waits for panel/registry teardown. No persisted-currency, transaction-atomicity or new bounds guarantee.",
+      "after": "Runs category/list/help windows, sellability checks, quantity selection and confirmation. Passes sell-price times byte quantity through the existing bounded animated-counter delta path before Inventory_AdjustQuantity(item,(s8)-quantity), preserving signed-byte wrap. No guaranteed item removal, persisted-currency commit, transaction atomicity or new bounds asserted."
+    }
+  ],
+  "all_first_four_columns_and_order_exact": true,
+  "limits": "Original24-name table/component remain immutable. These evidence corrections precede first publication to the independent reviewer; no names, C/ASM, compiler or candidate variants changed. Neither unchecked recipe pointer nor signed-byte inventory delta may be strengthened into a guarantee."
+}

@@ -431,3 +431,11 @@ source files and verified all five affected assembly envelopes. See the
 The [OV006 and ITCM ROM gate](ov006_itcm_full_gate.json) passed at
 `363c9a1a`, verifying 66 source hashes, 58 function extents, and 338
 linked data exports against the byte-identical rebuilt ROM.
+
+The OV008 review approved 16 shop and eight shared item-preview
+function names. The application matched 32 registered sources. It also
+verified the identifier projection and exact inverse for the dormant C
+draft that shares the registered assembly file's symbol. See the
+[OV008 review](ov008_shop_frontier_01_report.md),
+[application receipt](ov008_shop_frontier_01_root_apply_receipt.json),
+and [registered assembly check](ov008_shop_frontier_01_root_assembly_check_receipt.json).

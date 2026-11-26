@@ -1,0 +1,21 @@
+{
+  "application_sha256": "2981fc78fae3101fa3929c6124ebbeba5510425bce6a02aca2cd6d239b45833d",
+  "source": {
+    "owner": "Shop_BuildRecipeGroupList",
+    "path": "src/ov008/Shop_BuildRecipeGroupList.s",
+    "sha256": "eb08327a182c45cb2808ce3a61fd16b2dd0a1d8f1f426a47b05de9e04aed29bc",
+    "log_sha256": "bc4a96655340f155cc0b269505653ebc2ad43b6877082127d9818236828172bc",
+    "exit_code": 0
+  },
+  "dormant_projection": {
+    "original_path": "src/ov008/func_ov008_0213429c.c",
+    "path": "src/ov008/Shop_BuildRecipeGroupList.c",
+    "before": "83309d210430fd27a6805346b89942a08b830e9205373b58df7a426c1a68cbe3",
+    "after": "30c127a406d3fdd53179d3aef5fa8720faa3a2abf3ccd5c119ccd54bb90a266c",
+    "native_checked": false,
+    "registered_source": "src/ov008/Shop_BuildRecipeGroupList.s",
+    "registered_source_sha256": "eb08327a182c45cb2808ce3a61fd16b2dd0a1d8f1f426a47b05de9e04aed29bc"
+  },
+  "log_sha256": "559d44cdd8338384937438c1f995a20e32f964a6d15bcf6681215d0865af9a0b",
+  "exit_code": 0
+}

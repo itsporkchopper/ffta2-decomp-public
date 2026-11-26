@@ -1,0 +1,70 @@
+{
+  "status": "PASS",
+  "decision": "APPROVE_EXACT24_ORDINARY_FUNCTION_ALIASES",
+  "exact_table_sha256": "b2ed89352f374c02552974cd8c386271eaf54f373c8d8ae91db894a90af905bf",
+  "reviewed": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/independent_b1/reviewed.tsv",
+    "sha256": "b2ed89352f374c02552974cd8c386271eaf54f373c8d8ae91db894a90af905bf",
+    "bytes": 7928
+  },
+  "accepted": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/independent_b1/accepted.tsv",
+    "sha256": "b2ed89352f374c02552974cd8c386271eaf54f373c8d8ae91db894a90af905bf",
+    "bytes": 7928
+  },
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/final_metadata.json",
+    "sha256": "65ed0f8f3bc14a73d14c0f18bb545a2535872b6f6e3784ad12a7906d051f7590",
+    "bytes": 6569
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/inventory.tsv",
+    "sha256": "8b70ca771b856a79dc1a81f6c956063b199336349551c7e143ec39c39dea2462",
+    "bytes": 36982
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/independent_b1/final_proofs.json",
+    "sha256": "efb30621168ecc6f84879951c27bce9fe3420193bde84e23bd799ba0f3cdf1f8",
+    "bytes": 5707
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/independent_b1/report.md",
+    "sha256": "5320cbd5fe81cf30304aa288de5f9a9e6175ed7e358f7ba76903af7ed3268e9d",
+    "bytes": 1291
+  },
+  "durable_requirements": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/independent_b1/durable_requirements.json",
+    "sha256": "396934f311f4826feb71b28096fcdcca6064c0c4a11fecd696b4b847f583d965",
+    "bytes": 4321
+  },
+  "root_projection_sha256": "4d1daa580999019766402c149703862f316ce3e42288825b5bf334161457760a",
+  "counts": {
+    "author_artifacts": 187,
+    "keeps": 24,
+    "holds": 0,
+    "Shop": 16,
+    "ItemMenu": 8,
+    "models": 58,
+    "images": 21,
+    "qualified_outgoing": 945,
+    "physical_outgoing_words": 944,
+    "incoming_sites": 29,
+    "registered_affected_C": 31,
+    "registered_affected_ASM": 1,
+    "dormant_C": 1,
+    "all_C_tokens": 75,
+    "registered_C_tokens": 74,
+    "ASM_text_tokens": 6,
+    "config_tokens": 48,
+    "tool_tokens": 1,
+    "total_identifier_words": 130,
+    "registered_moves": 24,
+    "dormant_moves": 1,
+    "total_moves": 25,
+    "full_tree_paths": 7711
+  },
+  "name_fixes": 0,
+  "reason_fixes": 0,
+  "application_native_ROM_gate_authority": "Root only; OV008 application/nativegate not claimed by review",
+  "compiler_native_actions": 0
+}

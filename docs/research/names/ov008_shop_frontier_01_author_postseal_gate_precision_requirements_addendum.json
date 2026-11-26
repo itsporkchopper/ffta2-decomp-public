@@ -1,0 +1,14 @@
+{
+  "status": "MANDATORY_ADDITIVE_STAGE_COMPANION",
+  "original_requirements": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/durable_requirements.json",
+    "sha256": "89ca0a214959749861732424cec70e726f0b8b8c93aad836ae2613ba12094dea",
+    "bytes": 5253
+  },
+  "additional_exact_copy": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_postseal_gate_precision/precision.json",
+    "sha256": "3f177dffd9e0210c84ab2e46f81935ff0b16d520a0715a5ac8ad00ed2af58fa8",
+    "bytes": 1388
+  },
+  "author_inventory_boundary_unchanged": 187
+}

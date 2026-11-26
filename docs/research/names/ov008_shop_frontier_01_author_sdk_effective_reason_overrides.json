@@ -1,0 +1,39 @@
+{
+  "status": "EXACT_TWO_REASONS_GOVERN_ALL_REPEATED_AUTHOR_EVIDENCE",
+  "original_table": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/early_out.tsv",
+    "sha256": "66fd5b3770da1bcb4d57785bd1503fccc16b5dcb4bd8bd71403de9d6368b889b",
+    "bytes": 7846
+  },
+  "effective_table": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/out.tsv",
+    "sha256": "b2ed89352f374c02552974cd8c386271eaf54f373c8d8ae91db894a90af905bf",
+    "bytes": 7928
+  },
+  "original_plan": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/semantic_plan.json",
+    "sha256": "a024c227cbd7f35197e21f82abdf9426b8b2a06e953fbaad27a21daf9db6f67d",
+    "bytes": 11602
+  },
+  "prepublication_precision": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/prepublication_reason_precision.json",
+    "sha256": "01da5e1b4eaf9117cf04744a2479324f476303b773c45b3e2219afa14a0fe28b",
+    "bytes": 2056
+  },
+  "overrides": [
+    {
+      "owner": "func_ov008_02134cfc",
+      "original_plan_location": "rows[9].reason",
+      "original": "First disables the current selection list, then enables the three ingredient IDs from each nonNULL recipe slot whose group status is1 or2. Preserve all ten-slot switches, duplicate/zero ingredient behavior, missing recipe NULL guard and raw status meaning.",
+      "effective": "First disables the current selection list, then for each group slot with status1 or2 obtains its recipe record and enables the three ingredient IDs. Preserve all ten-slot switches, duplicate/zero ingredient behavior, unchecked recipe pointer and raw status meaning; no fresh NULL test is performed."
+    },
+    {
+      "owner": "func_ov008_02136ec0",
+      "original_plan_location": "rows[15].reason",
+      "original": "Runs category/list/help windows, sellability checks, quantity selection and confirmation. Passes sell-price times quantity through the existing bounded animated-counter delta path before negative inventory adjustment, then waits for panel/registry teardown. No persisted-currency, transaction-atomicity or new bounds guarantee.",
+      "effective": "Runs category/list/help windows, sellability checks, quantity selection and confirmation. Passes sell-price times byte quantity through the existing bounded animated-counter delta path before Inventory_AdjustQuantity(item,(s8)-quantity), preserving signed-byte wrap. No guaranteed item removal, persisted-currency commit, transaction atomicity or new bounds asserted."
+    }
+  ],
+  "first_four_columns_names_order_unchanged": true,
+  "no_recipe_NULL_or_signed_delta_guarantee": true
+}

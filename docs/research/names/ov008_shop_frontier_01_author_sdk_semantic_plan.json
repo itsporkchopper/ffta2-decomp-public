@@ -1,0 +1,167 @@
+{
+  "status": "FROZEN_EARLY_AUTHOR24_PENDING_INDEPENDENT_REVIEW",
+  "table": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/early_out.tsv",
+    "sha256": "66fd5b3770da1bcb4d57785bd1503fccc16b5dcb4bd8bd71403de9d6368b889b",
+    "bytes": 7846
+  },
+  "selected": 24,
+  "supported": 24,
+  "held": 0,
+  "domain_partition": {
+    "Shop": 16,
+    "shared_ItemMenu_ability_preview": 8
+  },
+  "rows": [
+    {
+      "owner": "func_ov008_02138e80",
+      "proposed": "ItemMenu_PollAbilityPreviewLoads",
+      "reason": "Shared ItemMenu caller uses this preview readiness hook, which returns the global UiResource_AreLoadsComplete result unchanged; no preview-exclusive load set or successful allocation guarantee."
+    },
+    {
+      "owner": "func_ov008_02135ca8",
+      "proposed": "Shop_HandleSellCategoryPanelMessage",
+      "reason": "Sell-list factory installs this eight-category panel callback. Builds layout12, selection/alternate elements and hit rectangles; raw availability==1 hides whereas==0 contributes hits, preserving other values and registration gates."
+    },
+    {
+      "owner": "func_ov008_02139680",
+      "proposed": "ItemMenu_HandleAbilityPreviewMessage",
+      "reason": "Generic item-preview task installs this window handler. Initializes/rebuilds ability rows, routes list/help controls, gates child bit0x20 on raw readiness state, frees row storage and requests destruction. Preserve old-style prototypes and zero-C-operand request forwarding physical self in r0."
+    },
+    {
+      "owner": "func_ov008_02139208",
+      "proposed": "ItemMenu_RebuildAbilityPreview",
+      "reason": "Allocates0x6f4 row/icon/job-label storage, builds up to three item ability rows through the complete learning-row API, configures the child grid/textures and window rectangle/hit controls. Existing broad private array view, allocation overwrite, raw flags and missing guards remain unchanged."
+    },
+    {
+      "owner": "func_ov008_021336d4",
+      "proposed": "Shop_UpdateRecipeGroupHelpText",
+      "reason": "On its refresh bit, clears that bit and assigns up to three successive message segments for the selected recipe-group ID plus raw message offset0xcf08. Preserve NULL segment handling and unchecked selected-group indexing; no asset text copied."
+    },
+    {
+      "owner": "func_ov008_02136244",
+      "proposed": "Shop_UpdateSellItemHelpText",
+      "reason": "Refresh-bit-gated three-segment help text for selected sell-list item, or the existing base message when the item count is zero. Retain exact raw offset0x9858, byte selection and NULL segment behavior."
+    },
+    {
+      "owner": "func_ov008_02138db0",
+      "proposed": "ItemMenu_FreeAbilityPreviewContext",
+      "reason": "Shared ItemMenu teardown releases the two stored texture handles and loaded layout resource, then frees and nulls the preview context. No task/window destruction, allocation-tail meaning or release-success guarantee is added."
+    },
+    {
+      "owner": "func_ov008_02136434",
+      "proposed": "Shop_DrawSellItemRow",
+      "reason": "Draw callback renders a sell-list item name, sellability appearance, owned-count byte, sell price, raw three-step indicator and copied icon/palette, with selected-row geometry. Preserve unused operands, raw item byte policy and visible-row buffer assumptions."
+    },
+    {
+      "owner": "func_ov008_02133c58",
+      "proposed": "Shop_HandleRecipeGroupListMessage",
+      "reason": "Recipe-selection parent installs this list handler and its group-row callback. Maintains selected group/scroll state, refreshes linked help/preview, routes raw confirm/back codes and flag-gated hint visibility. No crafting/transaction success or raw state enum asserted."
+    },
+    {
+      "owner": "func_ov008_02134cfc",
+      "proposed": "Shop_UpdateRecipeIngredientSelectability",
+      "reason": "First disables the current selection list, then enables the three ingredient IDs from each nonNULL recipe slot whose group status is1 or2. Preserve all ten-slot switches, duplicate/zero ingredient behavior, missing recipe NULL guard and raw status meaning."
+    },
+    {
+      "owner": "func_ov008_021360d8",
+      "proposed": "Shop_SelectSellCategory",
+      "reason": "Builds the ordered list of availability==0 categories and selects an explicit filtered ordinal or previous/next category, with wrap gated by newly pressed direction bits. Sound is tied to accepted requests; unchecked explicit ordinals and invalid-current fallback remain."
+    },
+    {
+      "owner": "func_ov008_02138d6c",
+      "proposed": "ItemMenu_EnsureAbilityPreviewContext",
+      "reason": "Shared ItemMenu setup allocates and zeroes the existing24-byte preview context only while its global pointer is NULL. No allocation-success or full backing-field interpretation is claimed."
+    },
+    {
+      "owner": "func_ov008_0213671c",
+      "proposed": "Shop_HandleSellItemListMessage",
+      "reason": "Sell-list parent installs this list handler and sell-row callback. Builds row textures and hit storage, handles selection/confirm/back events and per-category remembered indices, and frees owned row buffers/resource on message2. Raw flags, early states and missing guards stay exact."
+    },
+    {
+      "owner": "func_ov008_0213306c",
+      "proposed": "Shop_CreateMainChoiceWindow",
+      "reason": "Main shop caller builds and requests opening of a three- or five-choice window under exact save-flag tests, optionally disabling choices0/1/2/4. Preserve raw flag policy, byte initial selection, stack descriptors and output-handle ABI; no option text/domain invented."
+    },
+    {
+      "owner": "func_ov008_02139948",
+      "proposed": "ItemMenu_RunAbilityPreviewTask",
+      "reason": "Generic item-preview starter creates this task. It creates the ability window, loads message group31, waits on four existing readiness predicates, shows the window, waits for registry absence and unloads messages/marks its stored task killed. No unconditional success or immediate Task_Kill destruction claim."
+    },
+    {
+      "owner": "func_ov008_02136ec0",
+      "proposed": "Shop_RunSellItemList",
+      "reason": "Runs category/list/help windows, sellability checks, quantity selection and confirmation. Passes sell-price times quantity through the existing bounded animated-counter delta path before negative inventory adjustment, then waits for panel/registry teardown. No persisted-currency, transaction-atomicity or new bounds guarantee."
+    },
+    {
+      "owner": "func_ov008_02133898",
+      "proposed": "Shop_DrawRecipeGroupRow",
+      "reason": "Draws a recipe-group name/selection and five existing indicator families derived from ten raw recipe statuses and recipe-group bytes. Preserve status precedence, unchecked class-minus-one indexing and marked previous-group appearance; no gameplay class names or craftability guarantee."
+    },
+    {
+      "owner": "func_ov008_021349ac",
+      "proposed": "Shop_RequestWindowDestroyAndWait",
+      "reason": "For a nonNULL pointed window, requests destruction and yields at least once until registry absence, then clears the caller handle. Does not assert direct deallocation or repair the existing pointer/callback ABI."
+    },
+    {
+      "owner": "func_ov008_02138fb4",
+      "proposed": "ItemMenu_DrawAbilityPreviewRow",
+      "reason": "Generic preview row callback binds ability text, conditionally displays progress/number controls, uploads dirty job-label texture storage and applies palette/row flags. Preserve signed one-bit values, raw progress operands and unused callback operands."
+    },
+    {
+      "owner": "func_ov008_021348f0",
+      "proposed": "Shop_HandleRecipeSelectionTextMessage",
+      "reason": "Recipe-selection parent installs this transition/text-panel callback: initializes transitions/show, opens panel0x4b and refreshes its raw predicate-controlled brightness, then hides it on message4. Preserve void Stub/bare-return physical-r0 behavior and unknown command policy."
+    },
+    {
+      "owner": "func_ov008_021389e8",
+      "proposed": "Shop_RunSubDisplayPreviewTask",
+      "reason": "Named Shop_OpenSelectedPreview creates this task. It loads five sub-display resources, uploads BG/OBJ data, copies the existing128-byte scratch portion, loads position section2 and runs raw update callbacks until the stop word changes. No full-resource cleanup, task ownership or asset-content meaning claimed."
+    },
+    {
+      "owner": "func_ov008_02133794",
+      "proposed": "Shop_HandleRecipeGroupHelpMessage",
+      "reason": "Recipe-group parent installs this three-element help callback, initializing layout11/transitions and refreshing requested message segments on message11. Preserve exact layout, null-dereference assumptions and raw refresh protocol."
+    },
+    {
+      "owner": "func_ov008_0213429c",
+      "proposed": "Shop_BuildRecipeGroupList",
+      "reason": "Registered ASM builds inventory pointers and filtered106-group records, examining ten recipes/three ingredient IDs, raw progress/flag gates and signed owned counts; assigns statuses1/2/3, keeps previous-group exception, sorts by the existing byte comparator and restores list selection. Preserve every instruction, raw policy, scratch argument and unchecked domain; dormant C is not implementation authority."
+    },
+    {
+      "owner": "func_ov008_021394c4",
+      "proposed": "ItemMenu_UpdateAbilityPreviewHelp",
+      "reason": "Generic ability-preview caller supplies the row ability ID. Opens/updates/closes HelpWindow using raw message offset0x7918 and raw request gates, returning existing state codes0/3/6. Preserve invalid-message sentinel, failed/unfinished paths and descriptor/old-style ABI."
+    }
+  ],
+  "complete_models_ROM": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/complete_models_ROM.json",
+    "sha256": "dfce23932ce9e85cfaa918cf29c9490f1de1af3a6f84e245b61a940e8ebeaaa4",
+    "bytes": 295389
+  },
+  "history": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/history.json",
+    "sha256": "968703dcbb6bc34a67993f4ecc1c268040ba9f24632ffcb3dcebf808eb59f44f",
+    "bytes": 351
+  },
+  "ItemMenu_current_scoped_body_bridge": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/ItemMenu_applied_scope_bridge.json",
+    "sha256": "677cd58627e8fd8fcd02847a8a33d9828edb732d07aa53b3fd21370a0effe077",
+    "bytes": 794
+  },
+  "source_precedence": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/frozen/source_precedence.json",
+    "sha256": "1e75f91f42eade260db27f0864f19667b7320a2e9c7409aef3a7a8afabf85978",
+    "bytes": 156
+  },
+  "raw_limits": [
+    "No raw category, status, save flag or recipe-class enum names.",
+    "Recipe status2 checks positive owned counts for nonzero ingredient IDs, not recipe execution success or arbitrary required quantities.",
+    "Raw byte counters, unchecked indexes, previous-entry exceptions and NULL assumptions preserved.",
+    "Sell counter path computes a bounded animated counter target; persistent currency commit is not asserted.",
+    "Preview context belongs to generic ItemMenu callers, not exclusively Shop. Mixed gShop C views do not license any new global-data ownership.",
+    "429c registered ASM remains authoritative; dormant C moves/substitutions are only mechanical, never a C replacement.",
+    "Ability-preview old-style declarations, zero-C-operand self forwarding and bare-return physical-r0 behavior remain unchanged."
+  ],
+  "author_compiler_native_cache_Git_source_config_actions": 0
+}

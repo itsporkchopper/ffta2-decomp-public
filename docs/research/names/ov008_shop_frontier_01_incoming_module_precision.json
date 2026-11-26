@@ -1,0 +1,6 @@
+{
+  "status": "CHECKER_ONLY_EXPLICIT_DESTINATION_QUALIFIER_ADAPTATION",
+  "failed_helper_sha256": "3ac9acb3e478fc5639313dc6d0f64fa7b7d348beacb5aab24109ac94e9791751",
+  "first_failure": "Selected incoming record omits target_module; source module main cannot be used as destination for OV008 preview.",
+  "correction": "Use exact selected model destination module for selected-incoming rows; outgoing explicit target_module preserved. No address-only/overlay-spelling inference or input/source/compiler change."
+}

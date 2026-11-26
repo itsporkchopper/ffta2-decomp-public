@@ -1,0 +1,64 @@
+{
+  "status": "EARLY_FROZEN_REVIEW_INPUT_NOT_APPROVAL",
+  "table": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/early_out.tsv",
+    "sha256": "66fd5b3770da1bcb4d57785bd1503fccc16b5dcb4bd8bd71403de9d6368b889b",
+    "bytes": 7846
+  },
+  "plan": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/semantic_plan.json",
+    "sha256": "a024c227cbd7f35197e21f82abdf9426b8b2a06e953fbaad27a21daf9db6f67d",
+    "bytes": 11602
+  },
+  "models": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/complete_models_ROM.json",
+    "sha256": "dfce23932ce9e85cfaa918cf29c9490f1de1af3a6f84e245b61a940e8ebeaaa4",
+    "bytes": 295389
+  },
+  "history": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/history.json",
+    "sha256": "968703dcbb6bc34a67993f4ecc1c268040ba9f24632ffcb3dcebf808eb59f44f",
+    "bytes": 351
+  },
+  "initial_capture": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/initial_capture.json",
+    "sha256": "a8a22e8aee0437fea86940c83c925c04dc274ded09185328c6944cadee247ddf",
+    "bytes": 10945
+  },
+  "receiver_groups": [
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/first_receiver_capture.json",
+      "sha256": "ef1ae93f49f97c0c2a5ab6fddbb370a7b08c63bbddded3e512a742ff7a72f731",
+      "bytes": 6972
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/second_receiver_capture.json",
+      "sha256": "fadc4f52758090d5fd693bd65e4451c8f6d577ded2af6b480232fc4ac9eaa004",
+      "bytes": 2002
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/last_receiver_capture.json",
+      "sha256": "a6b7f04b6ce011d5f4d137fe473031bcbfb9723fc593ecb5c87d8f335a5cafcd",
+      "bytes": 1088
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/exact_prior_receiver_reuse.json",
+      "sha256": "3420026cbf4fb8ee8a50963746e43f041f84f99c7a212649d78e06b3223e12a3",
+      "bytes": 12554
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/ItemMenu_applied_scope_bridge.json",
+      "sha256": "677cd58627e8fd8fcd02847a8a33d9828edb732d07aa53b3fd21370a0effe077",
+      "bytes": 794
+    }
+  ],
+  "counts": {
+    "supported": 24,
+    "held": 0,
+    "models": 58,
+    "outgoing_words": 945,
+    "incoming": 29,
+    "selected_C": 23,
+    "selected_ASM": 1
+  }
+}

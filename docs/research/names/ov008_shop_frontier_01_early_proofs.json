@@ -1,0 +1,85 @@
+{
+  "status": "INDEPENDENT_EARLY24_SEMANTIC_PHYSICAL_GO",
+  "blind_contracts": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/independent_b1/blind_contracts.json",
+    "sha256": "5e243c065e315bb263015dd3312c6c5e67398abdac14b69d27867e6c0ef20768",
+    "bytes": 5797
+  },
+  "exact_effective_table": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/early_out02.tsv",
+    "sha256": "b2ed89352f374c02552974cd8c386271eaf54f373c8d8ae91db894a90af905bf",
+    "bytes": 7928
+  },
+  "early_component02": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/early_component02.json",
+    "sha256": "23e79e835e774835b0f555a514c448462697d6d5dabf8547f52cd6855f75059c",
+    "bytes": 792
+  },
+  "prepublication_two_reasons": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/prepublication_reason_precision.json",
+    "sha256": "01da5e1b4eaf9117cf04744a2479324f476303b773c45b3e2219afa14a0fe28b",
+    "bytes": 2056
+  },
+  "models": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/complete_models_ROM.json",
+    "sha256": "dfce23932ce9e85cfaa918cf29c9490f1de1af3a6f84e245b61a940e8ebeaaa4",
+    "bytes": 295389
+  },
+  "prior_exact_receiver_reuse": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/exact_prior_receiver_reuse.json",
+    "sha256": "3420026cbf4fb8ee8a50963746e43f041f84f99c7a212649d78e06b3223e12a3",
+    "bytes": 12554
+  },
+  "current_generic_caller": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/independent_b1/generic_item_menu_current_reuse.json",
+    "sha256": "42b4100b2a76eab149e10905a216b3f4483b28b23d41f59095fb01ae4fd43d0b",
+    "bytes": 906
+  },
+  "history": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/history.json",
+    "sha256": "968703dcbb6bc34a67993f4ecc1c268040ba9f24632ffcb3dcebf808eb59f44f",
+    "bytes": 351
+  },
+  "ABI_windows": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/initial_ABI_windows.json",
+    "sha256": "58ee0ee701be0970ed785f0239b3d19966b7f4dcf909629b1f465e6e32f68b60",
+    "bytes": 2364
+  },
+  "own_zeroformal_path_words": {
+    "0x2139688": "0xe1a05001",
+    "0x213968c": "0xe5952000",
+    "0x2139690": "0xe1a04000",
+    "0x2139694": "0xe352000d",
+    "0x21398d0": "0xe5952004",
+    "0x21398d4": "0xe2422902",
+    "0x21398d8": "0xe3520003",
+    "0x21398dc": "0x908ff102",
+    "0x21398ec": "0xea000006",
+    "0x213990c": "0xebfde371"
+  },
+  "counts": {
+    "owners": 24,
+    "registered_C": 23,
+    "registered_ASM": 1,
+    "Shop": 16,
+    "ItemMenu": 8,
+    "fresh_support": 21,
+    "exact_prior_receivers": 12,
+    "actual_applied_ItemMenu_caller": 1,
+    "complete_models": 58,
+    "images": 21,
+    "outgoing": 945,
+    "incoming": 29
+  },
+  "limits": [
+    "Registered assembly429c is sole implementation authority; dormant C only ordinary identifierprojection,never native/modelcount.",
+    "Shop recipe/sell/group raw flags/status/range/slot policy and all original ABI/capacity/NULL bugs stay unchanged.",
+    "Shared ItemMenu preview generic family is proven by actual current ItemMenu_RunItemList caller distinct from Shop_OpenSelectedPreview subdisplay task.",
+    "Selected recipepointer unchecked; signed8 negativequantity maywrap; animatedcounter request is not persistedcurrencycommit or guaranteedinventoryremoval.",
+    "Unit0learningrows API still reports up to3 byexact3slotloop with originalmissing-output/partialview quirks.",
+    "Void/oldstyle callee prototypes and physicalr0 forwarding remain unchanged."
+  ],
+  "name_fixes": 0,
+  "reason_fixes": 0,
+  "compiler_native_Git_source_actions": 0
+}

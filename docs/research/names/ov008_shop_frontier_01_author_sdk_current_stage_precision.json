@@ -1,0 +1,31 @@
+{
+  "status": "PASS_EXACT_CURRENT7711_BASIS_AFTER_COMBINED71",
+  "actual_combined_application": {
+    "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/combined_ov006_itcm_root_apply/receipt.json",
+    "sha256": "b4aa20d4c6ff3a18d80f6dbe402c457d15f2442cb8b746b4ec4e8a43bd251ce7",
+    "bytes": 48406
+  },
+  "root_reported_code_commit": "25202574",
+  "root_reported_current_tip": "363c9a1a",
+  "full_ROM_gate_still_pending": true,
+  "source_projection": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/source_projection.json",
+    "sha256": "c5044d6ddde9452b40f4234e3bf7ba06a59dc54e775b4beeca0a672b76ea2da9",
+    "bytes": 1304543
+  },
+  "actual_current_paths_rehashed": 7711,
+  "all_manifest_paths_and_bytes_equal": true,
+  "all58_current_model_hashes_equal": true,
+  "combined71_model_source_overlap": [],
+  "ItemMenu_applied_source_bridge": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/ItemMenu_applied_scope_bridge.json",
+    "sha256": "677cd58627e8fd8fcd02847a8a33d9828edb732d07aa53b3fd21370a0effe077",
+    "bytes": 794
+  },
+  "ItemMenu_actual_landed_gate": {
+    "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/full_gate.json",
+    "sha256": "670935770029bd33990135748f51884f96b76655dac40f96bd6f05f811d825ee",
+    "bytes": 31961
+  },
+  "limits": "Original933219d8 owner authority and7a265c38 support/gate observations remain frozen. Full-tree projection actually observes the later combined71 state, independently rehashed here; no pending ROM gate is called passed."
+}

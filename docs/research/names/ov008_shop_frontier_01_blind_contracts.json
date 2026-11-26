@@ -1,0 +1,57 @@
+{
+  "status": "INDEPENDENT_PRE_NAME_COMPLETE_BODY_CONTRACT_FREEZE",
+  "inputs": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/independent_b1/input_receipt.json",
+    "sha256": "65ca4c704b12959a8ca08d4e42ead9b62f433e7511d173823072651f3e5aa0a8",
+    "bytes": 30619
+  },
+  "extra2": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/last_receivers/receipt.json",
+    "sha256": "38e1c949bd7c1760c7bdad442a4489182b300d5f30d60b67ef62317e0d085dad",
+    "bytes": 1049
+  },
+  "owner_contracts": {
+    "0213306c": "Creates a3choice or5choice menu from raw saveflag4c, masks initial choices under4c==1/30==0; writes callerout and requestsopen. Raw menu labels/controlvalues not gameplaytaxonomy.",
+    "021336d4": "Consumes dirtybit84 then populates3textsegments from selected30-byte record ID+cf08; zero/string-segment conditions retained.",
+    "02133794": "Layoutb messagehandler creates/caches3textelements,transitions/show;messageb invokes dirtytext refresh.",
+    "02133898": "Draw30-byte recipegroup row: selected/current indicator, raw10recipe statuses folded into5stylegroups using tablebyte selector; unchecked k-1 indexing/bit27policies retained.",
+    "02133c58": "Layout9 recipegroup list messagehandler caches nested rowelements/callback/hitrects; updates selected record, dirtydescription and preview; same-current rawID confirm blocked; raw exitgate flags retained.",
+    "0213429c": "Registered ARM: caches204inventory entries1af..27a,scans106table25 records gated by rawthreshold/saveflag,builds48-byte group records when any ingredient has positive signedcount;10statusvalues1/2/3,sort byrawbyte2b;restore/normalize selected/scroll bytes. Adjacent dormantC not semantic/nativeauthority.",
+    "021348f0": "Configures transitions/show,opens4btextpanel+conditionalbrightness onmessage3,hides4bmessage4;defaultunderdeclared return retained.",
+    "021349ac": "For nonnull objecthandle requestsdestroy,always yields at leastonce thenpollsabsence;clearcallerhandle onlyafterabsence.",
+    "02134cfc": "Disablescurrent selecteditemlist first then enables each3ingredient IDs for group status1/2 over10recipes;null/recipebounds leftunchanged.",
+    "02135ca8": "Layoutc eightcategory tabwindow: reads rawavailability==1 tohide,==0 tocount/buildhits once,compactsX backwards,selectedtext andcount>1 arrows;otherbytevalues deliberately asymmetric.",
+    "021360d8": "Builds8index list onlyavailability==0;>1 permits explicitordinal orprevious/next withpressedwrap;uncheckedexplicitindex,curfallback0 andconditional sound retained.",
+    "02136244": "Consumesdirtydescriptionbit then3textsegments for selectedsell-list item ID+9858 orbase9858 ifcount0.",
+    "02136434": "Sellrowdraw selectedindicator,itemname/cansellbit27,ownedcountu8,sellprice,rawitemproperty5 categorymarks,texturepalette upload;rowoffset/negativeindex nofix.",
+    "0213671c": "Layoutd sell-list messagehandler allocatesvisible-rowiconbuffers,installsdraw/hitrects;stores percategory selection/scroll;confirm/cancel flags;releasesbuffers onmessage2.",
+    "02136ec0": "Ownsellselectionruntime: allocates1d4context,3linkedwindows,8categoryavailability,selection/help/quantity transitions;confirm requestsanimatedvalueincrease thenwait andInventory_AdjustQuantity withsigned8negativequantity;rawbits andbytecount edge cases retained.",
+    "021389e8": "Shop subdisplay preview task clearsreadiness/stopwords,5graphicrequests/loadpolls,allocates80resourcecopy,uploads,initializespreview/positions,marksready andrunsuntilstopword. No whole-scene ownership claim.",
+    "02138d6c": "If absent allocate/zero18-byte itempreview sharedstate;nullallocation unchecked.",
+    "02138db0": "If state present releasetwoUItextures+layout/freecurrentstate andclear;doesnot independently stop associatedtask/window.",
+    "02138e80": "Direct pass-through UiResource_AreLoadsComplete;global readiness not proof all previewmessages/transfers complete.",
+    "02138fb4": "Generic itempreview ability-row draw:entryindexn+1,text/progressdisplay flags,dirty200textureupload,palette,signonebit gating;unclassifiedbitpolicy retained.",
+    "02139208": "Onwindowshow allocates6f4 scratch;storesitemname/icon,buildslearningrows,joblabeltextures,grid/textbuffers/topitemdisplay,positionswindow,hitrects+flags;largepartialCdeclared arrays do notestablish largerallocation.",
+    "021394c4": "Generic abilityhelp request state helper:closed+request creates;readytoggle closes;ready changedvalidID updates;storesu16ID afterm+7918;returns0/3/6,invalidffff guard/truncation retained.",
+    "02139680": "Generic itempreview window messagehandler initialize/show/register/close/free,input/listforward+helpbusybitpolicy,raweventreturn1 andzeroformalUiObj_RequestDestroy preserved.",
+    "02139948": "Genericpreviewtask states0createwindowifneeded+loadgroup,1waitgroup/UI/other/sharedgraphics thenShowTree,2pollwindowabsence clear/unload/markTaskKill thenstate3;no teardowninstantguarantee."
+  },
+  "counts": {
+    "targets": 24,
+    "registered_C": 23,
+    "registered_ASM": 1,
+    "initial_supports": 19,
+    "final_supports": 2,
+    "complete_models": 45
+  },
+  "high_risk_holds": [
+    "Raw recipegroup/style policies and exact five-target / tenrecipe indexing remain opaque.",
+    "Generic itempreview singleton/task/window is distinct from Shop subdisplay preview task and gShop.",
+    "No ABI repair of zeroformal voidr0 producers/requests or signedonebit values.",
+    "Registeredassembly authoritative; dormantC only future identifierprojection.",
+    "Sellselection emptycount underflowsbyte,explicitcategoryindex unchecked,capacity/NULL/missingtypeextent quirks preserved.",
+    "No copied labels/assets/gamebytes."
+  ],
+  "author_proposed_names_read": false,
+  "compiler_native_Git_source_actions": 0
+}

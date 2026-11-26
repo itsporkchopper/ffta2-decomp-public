@@ -1,0 +1,8 @@
+{
+  "func_ov008_0213429c": {
+    "registered": "src/ov008/func_ov008_0213429c.s",
+    "also_present": [
+      "src/ov008/func_ov008_0213429c.c"
+    ]
+  }
+}

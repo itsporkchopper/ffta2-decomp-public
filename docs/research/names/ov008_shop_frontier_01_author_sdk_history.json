@@ -1,0 +1,10 @@
+{
+  "direct_durable_tables_scanned": 378,
+  "target_rows": [],
+  "root_direct_screen": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/frozen/direct_historical_rows.json",
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "bytes": 3
+  },
+  "prior_holds_not_reinterpreted": true
+}

@@ -1,0 +1,26 @@
+{
+  "status": "ADDITIVE_ACTUAL_LANDED_GATE_AFTER_AUTHOR_FREEZE",
+  "immutable_author_final": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/final_metadata.json",
+    "sha256": "65ed0f8f3bc14a73d14c0f18bb545a2535872b6f6e3784ad12a7906d051f7590",
+    "bytes": 6569
+  },
+  "immutable_author_inventory": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/inventory.tsv",
+    "sha256": "8b70ca771b856a79dc1a81f6c956063b199336349551c7e143ec39c39dea2462",
+    "bytes": 36982
+  },
+  "original_stage_observation": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/current_stage_precision.json",
+    "sha256": "823eb576fa1fa40a51ee21d0a3b856061157c072ea88af75105362903da33564",
+    "bytes": 1589
+  },
+  "actual_landed_combined_gate": {
+    "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/combined_ov006_itcm_full_gate.json",
+    "sha256": "97b132e87821cf6bea7c3360491122b5ddd998c2e3e8935e3653ea97ef6e6e5d",
+    "bytes": 45148
+  },
+  "landed_head": "363c9a1a",
+  "Root_reported_original_ROM_byte_identical": true,
+  "precision": "Author187-artifact boundary preserves last reported pending-gate observation. Root now supplies actual landed byte-identical result on the same exact source/config stage. No author originals, names, code, ROM proof or source projection changed."
+}
