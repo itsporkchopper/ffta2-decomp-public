@@ -186,3 +186,7 @@ bounds, and all 20 OV011 data exports.
 [OV011 Party Menu scoped naming](ov011_party_scope_02_evidence.md)
 records 97 bindings in ten files. Independent reconstruction reproduced
 all 405 identifier edits and verified 38 field spans.
+
+The [OV011 comparators and scoped naming ROM gate](ov011_sort_and_scope_full_gate.json)
+passed at `9f8c8273` with 24 exact source hashes, two function bounds,
+and all 20 OV011 data exports.
