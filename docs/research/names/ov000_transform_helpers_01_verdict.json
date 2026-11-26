@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "map_sha256": "9e6e8d5b53018d2c9a6957f340960f839f92328a8a2ceb9a7ee6db0400223237",
+  "accepted_sha256": "9e6e8d5b53018d2c9a6957f340960f839f92328a8a2ceb9a7ee6db0400223237",
+  "accepted_table": {
+    "path": "build/research/names/naming-pass1/data_transform_scope_round_01/ov000_independent_review8/accepted.tsv",
+    "sha256": "9e6e8d5b53018d2c9a6957f340960f839f92328a8a2ceb9a7ee6db0400223237",
+    "bytes": 3090
+  },
+  "accepted_count": 14,
+  "held_count": 0,
+  "fixes": [],
+  "names_changed": 0,
+  "reasons_changed": 0,
+  "complete_native_backed_sources": 28,
+  "original_words": 351,
+  "qualified_incoming": 56,
+  "qualified_outgoing": 34,
+  "projection": {
+    "paths": 36,
+    "words": 117,
+    "moves": 14,
+    "inverse_exact": true
+  },
+  "proof": {
+    "path": "build/research/names/naming-pass1/data_transform_scope_round_01/ov000_independent_review8/proof.json",
+    "sha256": "464fd30f5827d39009fa109d945bba1d3bf9e211922cf58bfbe62b3b9a3bb97b",
+    "bytes": 14378
+  },
+  "evidence": {
+    "path": "build/research/names/naming-pass1/data_transform_scope_round_01/ov000_independent_review8/evidence.md",
+    "sha256": "43c1d29b42d80ea9caac59b21ee3510c8ef4b279e8ba0f0bb438ebc44fa19e2c",
+    "bytes": 2551
+  },
+  "production_native_compiler_Git_cache_actions": 0,
+  "production_gate_claimed": false
+}

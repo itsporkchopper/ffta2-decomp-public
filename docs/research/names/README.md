@@ -843,3 +843,19 @@ The ROM build at `f52416dc` matches the original byte for byte. The gate
 verified 50 source hashes, 24 function extents and 425 data exports. The
 scope inventory counted 10,749 primary bindings across 69 maps.
 [Combined ROM verification](effects_menu_name_entry_01_full_gate.json)
+
+Fourteen OV000 names cover vector arithmetic, fixed-point spline and
+curve evaluation, matrix access and graphics command submission. The
+review verified the matrix operand order, optional post-transform and
+physical return value of the distance wrapper.
+[Transform aliases](ov000_transform_helpers_01_accepted.tsv)
+
+Six Shop and Item Menu data names describe category boundaries, icon
+slots, a fallback buffer and the existing message and preview keys. The
+final two bytes of the 12-byte main-choice storage remain unclassified.
+The audio stream name identifies the saved four-byte loop-start offset
+used by the decoded-sample copy. Five effects and RTC owners still have
+unclassified bytes or uncertain storage roles.
+[Data aliases](shop_and_audio_data_01_accepted.tsv)
+[Open data labels](shop_and_audio_data_01_held.tsv)
+[Combined application receipt](ov000_transform_and_data_01_root_apply.json)

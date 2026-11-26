@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "accepted_count": 7,
+  "accepted_map_sha256": "24c63afd239bd75392dad268afa1a27f689e13dd2734dd78be8394c02239b65e",
+  "author_table_sha256": "24c63afd239bd75392dad268afa1a27f689e13dd2734dd78be8394c02239b65e",
+  "proofs_sha256": "f0aed477624e1ae5a79fa4f66fba9dce026d2d6986a9165dcb95eadf4988eee0",
+  "evidence_sha256": "a29af1982786bfe019d7f0b7fcbb01eb4b587918a78a99e8d917efb1f847ce4e",
+  "linked_baseline_sha256": "ca3ec6dae7d44d463b3d6cd7339bd07420a61ff6c2e0d521d2a8831178fdbc72",
+  "matched_consumer_receipt_sha256": "fb08b3040cb4bf1c28d00e2c19f6f3db2ac7fee3c5ede48705b7c2dc8a75bddd",
+  "matched_dsl_receipt_sha256": "2c0fdd0a7428582532fb18ef7889849f726aabb26d14872c95820f961790cd2e",
+  "reason_or_name_fixes": 0,
+  "historical_hold_policy": "Preserve exact B04 logical-array and02127798 deferred-resume invariant holds; authorize additive bounded-role aliases only.",
+  "boundary_changes": false,
+  "actual_application_native_and_ROM_gate_pending_root": true,
+  "compiler_native_source_actions": false
+}
