@@ -3,30 +3,29 @@
 Goal active. Production changes use agent/naming.
 Evidence is under build/research/names/naming-pass1/.
 
-Latest main 4a7dcec4. OV013 landed 13 wireless functions, including the
-command-buffer getter after the overlay-6 correction. The original ROM
-check verified 25 source hashes, 13 function extents and 411 data exports
-(164d0a42). OV013 has 123 named and 14 anonymous functions.
+Latest main 2b0e3c77. OV013 landed five wireless storage names. The ROM
+check verified five source hashes and 411 data exports (c35e44f4).
+OV013 has 50 named and 17 anonymous data symbols. Nine candidates remain
+held in Pack003, including six coindexed labels and three subdivisions.
 
-At 1c7b72fa, Shop UI landed 134 scoped names and 828 identifier edits
-across four files. The original ROM gate verified 411 data exports.
-At 7da5c421, four OV013 wireless storage names and the two-token OV006
-label correction passed the original ROM gate (dad04651). OV013 has 45
-named data symbols and 22 anonymous. Roles of 28 tail bytes are open.
+At 4a7dcec4, OV013 landed 13 functions after the overlay-6 dispatcher
+qualification. The gate verified 25 source hashes, 13 function extents and
+411 data exports (164d0a42). OV013 has 123 named and 14 anonymous functions.
 
-At b0d80840, Auction landed 13 function names with 19 exact C sources,
-13 function extents and 389 data exports (0b51db51). OV004 has 148 named
-functions and nine anonymous. At dc84129b, Auction UI landed 115 bindings.
-All 70 OV008 functions and all ITCM functions are named.
+At 1c7b72fa, Shop UI landed 134 scoped names across four files (b166e2c6).
+At 7da5c421, four wireless storage names and the two-token OV006 label
+correction passed the ROM gate (dad04651). Roles of 28 tail bytes are open.
+At b0d80840, Auction landed 13 more functions (0b51db51). OV004 has 148
+named functions and nine anonymous. All OV008 and ITCM functions are named.
 
-Landed coverage is 4287/9961 named symbols, 4262 registry entries,
-3877 canonical rows (3782 accepts and 95 drops), and 10534 scoped
+Landed coverage is 4292/9961 named symbols, 4267 registry entries,
+3882 canonical rows (3787 accepts and 95 drops), and 10534 scoped
 bindings across 65 maps.
 
-OV013 Pack003 has five data proposals and nine holds in peer review.
-Its preimages compose with Pack002. The five C files have identical
-preimages and the one config projection is rebased. Pack004 research is
-active with 14 exact native owners, seven receivers and a scan witness.
+OV013 Pack004 has 20 proposed aliases and two holds. The early peer kept
+all spellings and refined one reason. Post-Pack003 projection is verified.
+Separate overlay-7 dispatcher qualification research has nine exact
+caller/context receipts. The Pack004 hold stays in place.
 
 Eleven DTCM and three OV006 extents are held. The nine earlier OV003
 holds were rechecked (3f81dcf4). All 7626 functions and 1508502 code bytes

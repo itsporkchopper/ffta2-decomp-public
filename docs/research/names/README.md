@@ -643,3 +643,7 @@ views and three adjacent work-area subdivisions. All five affected C
 files matched. See the [reviewed table](ov013_wireless_data_03_peer_reviewed.tsv),
 [independent review](ov013_wireless_data_03_peer_verdict.json), and
 [application receipt](ov013_wireless_data_03_root_apply_receipt.json).
+
+The [third wireless data ROM gate](ov013_wireless_data_03_full_gate.json)
+passed at `2b0e3c77`. The rebuilt ROM was byte-identical, with five source
+hashes and 411 linked data exports verified.
