@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "reviewed_table_sha256": "6dff5f22c0e70fb0b62e0415244e27b29a441f1467fe868eacc6e4ff46e7cdf7",
+  "author_table_sha256": "6dff5f22c0e70fb0b62e0415244e27b29a441f1467fe868eacc6e4ff46e7cdf7",
+  "author_meta_sha256": "c401bed75d3aa528b92e2f9238f91e47104cbd40dcd3fd431bbe406d46148197",
+  "author_inventory_sha256": "ef22fa6aea1f382378d16da97fd67a08ade92b1b10d491b2f3f54f14257a43c8",
+  "accepted": 18,
+  "holds": 0,
+  "name_fixes": 0,
+  "reason_fixes": 0,
+  "canonical_append_only_approvals": 9,
+  "canonical_tail_ownership_resolved": false,
+  "reviewed": {
+    "path": "build/research/names/naming-pass1/ov004_auction_remaining_01/packs/001_independent_review8/reviewed.tsv",
+    "sha256": "6dff5f22c0e70fb0b62e0415244e27b29a441f1467fe868eacc6e4ff46e7cdf7",
+    "bytes": 9466
+  },
+  "physical": {
+    "path": "build/research/names/naming-pass1/ov004_auction_remaining_01/packs/001_independent_review8/physical_semantic_proof.json",
+    "sha256": "e6c11419c9ba9c4cd0e9ebd57fa4049e744bcf80cfd9aef56e126228d220070b",
+    "bytes": 93213
+  },
+  "enclosing": {
+    "path": "build/research/names/naming-pass1/ov004_auction_remaining_01/packs/001_independent_review8/enclosing_proof.json",
+    "sha256": "26ccf2d35335549b5a1b899f712b8f1d9a6a65bf926ad17ca8605619110bf93b",
+    "bytes": 1932
+  },
+  "individual_resolutions": {
+    "path": "build/research/names/naming-pass1/ov004_auction_remaining_01/packs/001_independent_review8/nine_append_only_authorizations.json",
+    "sha256": "2d0d585ee3844c4ecff110de8e9fe89d78df647c8d5414e006457d6f17b3940b",
+    "bytes": 24334
+  },
+  "current_stage": {
+    "path": "build/research/names/naming-pass1/ov004_auction_remaining_01/packs/001_independent_review8/current_projection_and_stage.json",
+    "sha256": "47df863d8b8ac24c61f508e3bad760cb337b3f3820dc8d1eafbe5c0ae298165a",
+    "bytes": 1284853
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/ov004_auction_remaining_01/packs/001_independent_review8/report.md",
+    "sha256": "f9fec1c5e8bbcc254351ed5b9715c925044b645f4afe67ab20feed6b815613f8",
+    "bytes": 1664
+  },
+  "requirements": {
+    "path": "build/research/names/naming-pass1/ov004_auction_remaining_01/packs/001_independent_review8/durable_requirements.json",
+    "sha256": "a952df7115c613269ff13aa7a01c4ad59ce343b1142c6dde4a237f04f121632e",
+    "bytes": 3357
+  },
+  "new_compiler_native_Git_cache_source_production_actions": 0,
+  "production_applied": false
+}

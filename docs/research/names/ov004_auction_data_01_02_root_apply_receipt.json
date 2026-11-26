@@ -1,0 +1,54 @@
+{
+  "base_head": "a92cdbd9f28ba2d73883cdb074dd73d6355b87f4",
+  "input_pins": {
+    "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov004_auction_remaining_01/packs/001_independent_review8/reviewed.tsv": {
+      "table": "6dff5f22c0e70fb0b62e0415244e27b29a441f1467fe868eacc6e4ff46e7cdf7",
+      "verdict": "c5fdca12fbbcef2a305fd8202571d6b10e746f366a4353c151a5eaf1124617ff"
+    },
+    "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov004_auction_remaining_01/packs/002_independent_review8/reviewed.tsv": {
+      "table": "784fb48b5fb11670e6bb22e8d71c2ac04f799671a2ac305dd7f143c35dc2b8d7",
+      "verdict": "ea7827f03773e8973af3e1465a4324700fe872ed603c03843cea9e1bfb19954b"
+    }
+  },
+  "accepted_sha256": "805483c84a5a4ee7bacb2e8f65fccd109a0f341693dc35d622af2143f9d47947",
+  "aliases": 22,
+  "moved": {},
+  "rewritten": {
+    "config/usa/arm9/overlays/ov004/symbols.txt": {
+      "projected_path": "config/usa/arm9/overlays/ov004/symbols.txt",
+      "before": "85ed60c5f3df6153de5bafe754d1a28760fb29ac870b26e0c6e9138fda2ec489",
+      "after": "f8255e5f5216491927790d7b7d7fe6510f1abd5cfcbc1c56822df647b337acae",
+      "tokens": 22
+    },
+    "src/ov004/Auction_HandleScriptCommand.c": {
+      "projected_path": "src/ov004/Auction_HandleScriptCommand.c",
+      "before": "c07db4b80f2b0aa610dfa0340d2812e30417714df8834e075e5c7a26c8ab8678",
+      "after": "58bf9f6780648e4dc383789dfe07c0b102e60495b2f031b8b0f255078361dfda",
+      "tokens": 4
+    },
+    "src/ov004/Auction_InitializeRuntimeResources.c": {
+      "projected_path": "src/ov004/Auction_InitializeRuntimeResources.c",
+      "before": "13f744a4022c33389fd0b914db932202307dc39956be8e8f9380450f82d33dd8",
+      "after": "f09cef3ff10f97678e5a6e8699d5cd6461b1f5851b0c80f9c950a10d476449c4",
+      "tokens": 26
+    }
+  },
+  "native": [
+    {
+      "owner": "Auction_HandleScriptCommand",
+      "path": "src/ov004/Auction_HandleScriptCommand.c",
+      "sha256": "58bf9f6780648e4dc383789dfe07c0b102e60495b2f031b8b0f255078361dfda",
+      "log_sha256": "b282fa9a01af8aa377d2ba5de4b1a810cd76fdfd0b08be43b569af7885b20f1c",
+      "exit_code": 0
+    },
+    {
+      "owner": "Auction_InitializeRuntimeResources",
+      "path": "src/ov004/Auction_InitializeRuntimeResources.c",
+      "sha256": "f09cef3ff10f97678e5a6e8699d5cd6461b1f5851b0c80f9c950a10d476449c4",
+      "log_sha256": "9366ba10a096f9c50934ed008870809aae0fc59a71d463ce7158d30fa28d3ae0",
+      "exit_code": 0
+    }
+  ],
+  "projected_only": [],
+  "registry_sha256": "ae0cf19487a153cb6aca72d623a93476ca5e7e5ae0e9de5330734fd5b1c512b6"
+}

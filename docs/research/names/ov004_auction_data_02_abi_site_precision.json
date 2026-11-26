@@ -1,0 +1,62 @@
+{
+  "status": "EXACT_EXECUTED_WINDOW_AND_LITERAL_POOL_TYPED_SEPARATELY",
+  "original_physical": {
+    "path": "build/research/names/naming-pass1/ov004_auction_remaining_01/packs/002_author_sdk/complete_models_ROM_ABI.json",
+    "sha256": "72d647a33e317d3af1e8310344eaa1441ade0adf71133a25835fc90f4548104f",
+    "bytes": 62393
+  },
+  "typed_window": [
+    {
+      "site": 34228304,
+      "word": "0xe59fc00c",
+      "instruction": "ldr r12, 0x20a4864",
+      "kind": "original_ARM_instruction",
+      "display_is_execution_semantics": true
+    },
+    {
+      "site": 34228308,
+      "word": "0xe1a02001",
+      "instruction": "mov r2, r1",
+      "kind": "original_ARM_instruction",
+      "display_is_execution_semantics": true
+    },
+    {
+      "site": 34228312,
+      "word": "0xe1a01000",
+      "instruction": "mov r1, r0",
+      "kind": "original_ARM_instruction",
+      "display_is_execution_semantics": true
+    },
+    {
+      "site": 34228316,
+      "word": "0xe3a00000",
+      "instruction": "mov r0, #0x0",
+      "kind": "original_ARM_instruction",
+      "display_is_execution_semantics": true
+    },
+    {
+      "site": 34228320,
+      "word": "0xe12fff1c",
+      "instruction": "bx r12",
+      "kind": "original_ARM_instruction",
+      "display_is_execution_semantics": true
+    },
+    {
+      "site": 34228324,
+      "word": "0x20a4818",
+      "instruction": "andeq r4, r10, #0x180000",
+      "kind": "qualified_pointer_literal_not_executed_instruction",
+      "display_is_execution_semantics": false
+    }
+  ],
+  "literal_target": {
+    "name": "UiDsl_RequestLoad",
+    "module": "main",
+    "address": 34228248,
+    "site": 34228324
+  },
+  "transfer": "LDRip from literal4864; MOVr2,r1; MOVr1,r0; MOVr0,0; BXip. The graph reference is the pool word,not a BL/call instruction.",
+  "raw_disassembler_display_for_literal_is_not_an_executed_andeq_instruction": true,
+  "source_void_prototypes_and_caller_u32_result_views_unchanged": true,
+  "no_new_compiler_native_or_body_variant": true
+}

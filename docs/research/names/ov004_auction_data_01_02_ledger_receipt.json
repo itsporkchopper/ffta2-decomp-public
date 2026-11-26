@@ -1,0 +1,93 @@
+{
+  "old_ledger_sha256": "8812fab597073140ff5955525a4db9f441d0acb9035627af0401d6fdbe3327a0",
+  "appended_rows_sha256": "805483c84a5a4ee7bacb2e8f65fccd109a0f341693dc35d622af2143f9d47947",
+  "new_ledger_sha256": "0cc42763efd559f4d68000bca19f1177362731e6603df46a37175723e0018441",
+  "original_prefix_retained": true,
+  "new_rows": 22,
+  "accepted_historical_resolutions": [
+    {
+      "owner": "data_ov004_0213df74",
+      "new_name": "gAuctionWinSys1TextureNameStorage",
+      "historical_line": 2241,
+      "historical_row_sha256": "5f137b0922355318d5b86af265058062c0a449c1993288e1cef5586761d5f68c",
+      "peer_verdict_sha256": "c5fdca12fbbcef2a305fd8202571d6b10e746f366a4353c151a5eaf1124617ff"
+    },
+    {
+      "owner": "data_ov004_0213df80",
+      "new_name": "gAuctionWinSys3TextureNameStorage",
+      "historical_line": 2242,
+      "historical_row_sha256": "3c39c39c7a3984ad7a0241cfc822cb955fa6bab6b942e68bcbc97f913c61760f",
+      "peer_verdict_sha256": "c5fdca12fbbcef2a305fd8202571d6b10e746f366a4353c151a5eaf1124617ff"
+    },
+    {
+      "owner": "data_ov004_0213df8c",
+      "new_name": "gAuctionWinSys2TextureNameStorage",
+      "historical_line": 2243,
+      "historical_row_sha256": "ed8c80ef6c181da41051aadfed800b75a3f5338e92ca4488fe6ee6713e780d03",
+      "peer_verdict_sha256": "c5fdca12fbbcef2a305fd8202571d6b10e746f366a4353c151a5eaf1124617ff"
+    },
+    {
+      "owner": "data_ov004_0213df98",
+      "new_name": "gAuctionWinMiskTextureNameStorage",
+      "historical_line": 2244,
+      "historical_row_sha256": "85078336841e19d32e8b6b3218e1c31693990106a54e2425638e44af89f82ff2",
+      "peer_verdict_sha256": "c5fdca12fbbcef2a305fd8202571d6b10e746f366a4353c151a5eaf1124617ff"
+    },
+    {
+      "owner": "data_ov004_0213dfa4",
+      "new_name": "gAuctionWinTitleTextureNameStorage",
+      "historical_line": 2245,
+      "historical_row_sha256": "bfb31c31d262c61a7d479acaa951bd0723543995993dc2ca9472494e3da69c5e",
+      "peer_verdict_sha256": "c5fdca12fbbcef2a305fd8202571d6b10e746f366a4353c151a5eaf1124617ff"
+    },
+    {
+      "owner": "data_ov004_0213dfb0",
+      "new_name": "gAuctionComSignalTextureNameStorage",
+      "historical_line": 2246,
+      "historical_row_sha256": "94e146a45e4216191acf395ac4a115dbc465a32201bfeb68e3709ea6747eeb09",
+      "peer_verdict_sha256": "c5fdca12fbbcef2a305fd8202571d6b10e746f366a4353c151a5eaf1124617ff"
+    },
+    {
+      "owner": "data_ov004_0213dfbc",
+      "new_name": "gAuctionComFigureTextureNameStorage",
+      "historical_line": 2247,
+      "historical_row_sha256": "490daa81724f5e736be38bce04e6f825d9c5e2ca190fc7adc413e3d02fa00ed1",
+      "peer_verdict_sha256": "c5fdca12fbbcef2a305fd8202571d6b10e746f366a4353c151a5eaf1124617ff"
+    },
+    {
+      "owner": "data_ov004_0213dfc8",
+      "new_name": "gAuctionFoundationTextureNameStorage",
+      "historical_line": 2248,
+      "historical_row_sha256": "52768c95a61ff7b8df7d7bce3b2bab5ecbd14be6160331db7533cdc18265452d",
+      "peer_verdict_sha256": "c5fdca12fbbcef2a305fd8202571d6b10e746f366a4353c151a5eaf1124617ff"
+    },
+    {
+      "owner": "data_ov004_0213dfe8",
+      "new_name": "gAuctionMiniWorldGraTextureNameStorage",
+      "historical_line": 2250,
+      "historical_row_sha256": "8a6834a941a3b4e5bb47490c182a12713469b2ac05ebeb42860384b4be7d31f2",
+      "peer_verdict_sha256": "c5fdca12fbbcef2a305fd8202571d6b10e746f366a4353c151a5eaf1124617ff"
+    },
+    {
+      "owner": "data_ov004_0213e00c",
+      "new_name": "gAuctionIconTextureNameStorage",
+      "historical_line": 2252,
+      "historical_row_sha256": "0c1ec785818cdacf4d2c97dc1fc9211804bf47ecae767bba34c5592d6424fd53",
+      "peer_verdict_sha256": "ea7827f03773e8973af3e1465a4324700fe872ed603c03843cea9e1bfb19954b"
+    },
+    {
+      "owner": "data_ov004_0213e024",
+      "new_name": "gAuctionMiniMapLayoutNameStorage",
+      "historical_line": 2254,
+      "historical_row_sha256": "3edefcba957378f5fe90038d50fbe2e32ae307b6b5eca6abda2e3494b04942db",
+      "peer_verdict_sha256": "ea7827f03773e8973af3e1465a4324700fe872ed603c03843cea9e1bfb19954b"
+    },
+    {
+      "owner": "data_ov004_0213e038",
+      "new_name": "gAuctionHelpLayoutNameStorage",
+      "historical_line": 2256,
+      "historical_row_sha256": "3a81422320f032a19f975a51eabf337a848d2dedc1f627cdacaf2c76cb599683",
+      "peer_verdict_sha256": "ea7827f03773e8973af3e1465a4324700fe872ed603c03843cea9e1bfb19954b"
+    }
+  ]
+}

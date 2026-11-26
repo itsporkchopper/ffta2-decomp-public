@@ -1,0 +1,485 @@
+{
+  "status": "PASS_NINE_INDEPENDENT_SEPARATE_APPEND_ONLY_STORAGE_RESOLUTIONS",
+  "author_requests": {
+    "path": "build/research/names/naming-pass1/ov004_auction_remaining_01/packs/001_author_sdk/canonical_append_requests.json",
+    "sha256": "e3b8f7896472be41e0bf857ece53f13f0cbc927c7fc3a43edd754462bf4a708d",
+    "bytes": 11636
+  },
+  "original_ledger_prefix": {
+    "path": "build/research/names/naming-pass1/ov004_auction_remaining_01/packs/001_independent_review8/frozen/canonical_original_prefix.tsv",
+    "sha256": "e6978610f3b37ad6c66a527c17c34afd2f76c8e0668577cc051842ddf7983c8c",
+    "bytes": 847908
+  },
+  "current_ledger": {
+    "path": "docs/research/names/verified-2026-11-23.tsv",
+    "sha256": "8812fab597073140ff5955525a4db9f441d0acb9035627af0401d6fdbe3327a0",
+    "bytes": 858799
+  },
+  "requests": [
+    {
+      "owner": "data_ov004_0213df74",
+      "module": "ov004",
+      "proposed": "gAuctionWinSys1TextureNameStorage",
+      "decision": "APPROVE_SEPARATE_APPEND_ONLY_NARROW_STORAGE_ALIAS",
+      "original_drop": {
+        "owner": "data_ov004_0213df74",
+        "line": 2241,
+        "row": [
+          "data",
+          "data_ov004_0213df74",
+          "",
+          "drop",
+          "Logical resource string 'win_sys_1' spans10 bytes including NUL, but configured interval spans12 bytes; trailing2 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient."
+        ],
+        "row_sha256": "44ddc387ec114d7c5b87976c666514187626edb37731a80c166a1af5934ed6e4",
+        "row_with_LF_sha256": "5f137b0922355318d5b86af265058062c0a449c1993288e1cef5586761d5f68c"
+      },
+      "original_drop_preserved": true,
+      "old_tail_exclusion_still_true": true,
+      "new_operational_evidence": {
+        "consumer": "Auction_InitializeRuntimeResources",
+        "receiver": "UiTexture_GetOrLoad",
+        "actual_operands": "(0,name,2,0)"
+      },
+      "physical": {
+        "owner": "data_ov004_0213df74",
+        "proposed": "gAuctionWinSys1TextureNameStorage",
+        "address": 34856820,
+        "linked_bytes": 12,
+        "storage_sha256": "4c49542ca63db2ecc687d63fa10b04c48014725c2cb77f77ab27fc4585e99547",
+        "logical_prefix_with_NUL_bytes": 10,
+        "unclassified_tail_bytes": 2,
+        "tail_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+        "incoming": [
+          {
+            "source": "Auction_InitializeRuntimeResources",
+            "module": "ov004",
+            "site": 34830232,
+            "word": "0x213df74",
+            "addend": 0,
+            "ambiguous": false
+          }
+        ],
+        "aliases": [],
+        "interior": [],
+        "semantic_limit": "NameStorage describes existing physical storage reached through its operational prefix; no trailing-byte ownership/array/padding/asset identity claim."
+      },
+      "scope_of_resolution": "Authorizes the existing linked base storage label only. It does not identify trailing-byte semantics, declare a complete char array/allocation, or rename/split padding. Literal-derived key identity supplies no asset/scene ownership.",
+      "required_Root_operation": "Append one new keep row for this exact owner/name after final table authorization; retain original drop row bytes and all other ledger rows. Do not overwrite, delete, or reinterpret the original exclusion."
+    },
+    {
+      "owner": "data_ov004_0213df80",
+      "module": "ov004",
+      "proposed": "gAuctionWinSys3TextureNameStorage",
+      "decision": "APPROVE_SEPARATE_APPEND_ONLY_NARROW_STORAGE_ALIAS",
+      "original_drop": {
+        "owner": "data_ov004_0213df80",
+        "line": 2242,
+        "row": [
+          "data",
+          "data_ov004_0213df80",
+          "",
+          "drop",
+          "Logical resource string 'win_sys_3' spans10 bytes including NUL, but configured interval spans12 bytes; trailing2 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient."
+        ],
+        "row_sha256": "a44a044a58386ebc6cc339dab4258378e83bb035cbd169482fa70d7ef08731c7",
+        "row_with_LF_sha256": "3c39c39c7a3984ad7a0241cfc822cb955fa6bab6b942e68bcbc97f913c61760f"
+      },
+      "original_drop_preserved": true,
+      "old_tail_exclusion_still_true": true,
+      "new_operational_evidence": {
+        "consumer": "Auction_InitializeRuntimeResources",
+        "receiver": "UiTexture_GetOrLoad",
+        "actual_operands": "(0,name,2,0)"
+      },
+      "physical": {
+        "owner": "data_ov004_0213df80",
+        "proposed": "gAuctionWinSys3TextureNameStorage",
+        "address": 34856832,
+        "linked_bytes": 12,
+        "storage_sha256": "40fd4b4a66a01054f5e3fefa5f6bb9c326878fa8f07f24773606e76c753d9a44",
+        "logical_prefix_with_NUL_bytes": 10,
+        "unclassified_tail_bytes": 2,
+        "tail_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+        "incoming": [
+          {
+            "source": "Auction_InitializeRuntimeResources",
+            "module": "ov004",
+            "site": 34830236,
+            "word": "0x213df80",
+            "addend": 0,
+            "ambiguous": false
+          }
+        ],
+        "aliases": [],
+        "interior": [],
+        "semantic_limit": "NameStorage describes existing physical storage reached through its operational prefix; no trailing-byte ownership/array/padding/asset identity claim."
+      },
+      "scope_of_resolution": "Authorizes the existing linked base storage label only. It does not identify trailing-byte semantics, declare a complete char array/allocation, or rename/split padding. Literal-derived key identity supplies no asset/scene ownership.",
+      "required_Root_operation": "Append one new keep row for this exact owner/name after final table authorization; retain original drop row bytes and all other ledger rows. Do not overwrite, delete, or reinterpret the original exclusion."
+    },
+    {
+      "owner": "data_ov004_0213df8c",
+      "module": "ov004",
+      "proposed": "gAuctionWinSys2TextureNameStorage",
+      "decision": "APPROVE_SEPARATE_APPEND_ONLY_NARROW_STORAGE_ALIAS",
+      "original_drop": {
+        "owner": "data_ov004_0213df8c",
+        "line": 2243,
+        "row": [
+          "data",
+          "data_ov004_0213df8c",
+          "",
+          "drop",
+          "Logical resource string 'win_sys_2' spans10 bytes including NUL, but configured interval spans12 bytes; trailing2 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient."
+        ],
+        "row_sha256": "60a78427785444d9b56b07512ed0b62c2fe289fa07780466d87fdcce36103a9d",
+        "row_with_LF_sha256": "ed8c80ef6c181da41051aadfed800b75a3f5338e92ca4488fe6ee6713e780d03"
+      },
+      "original_drop_preserved": true,
+      "old_tail_exclusion_still_true": true,
+      "new_operational_evidence": {
+        "consumer": "Auction_InitializeRuntimeResources",
+        "receiver": "UiTexture_GetOrLoad",
+        "actual_operands": "(0,name,2,0)"
+      },
+      "physical": {
+        "owner": "data_ov004_0213df8c",
+        "proposed": "gAuctionWinSys2TextureNameStorage",
+        "address": 34856844,
+        "linked_bytes": 12,
+        "storage_sha256": "70848731e2d0ce8d564fe044fe8292d9ae28abc00773c37e3ba6bffeb7c63660",
+        "logical_prefix_with_NUL_bytes": 10,
+        "unclassified_tail_bytes": 2,
+        "tail_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+        "incoming": [
+          {
+            "source": "Auction_InitializeRuntimeResources",
+            "module": "ov004",
+            "site": 34830240,
+            "word": "0x213df8c",
+            "addend": 0,
+            "ambiguous": false
+          }
+        ],
+        "aliases": [],
+        "interior": [],
+        "semantic_limit": "NameStorage describes existing physical storage reached through its operational prefix; no trailing-byte ownership/array/padding/asset identity claim."
+      },
+      "scope_of_resolution": "Authorizes the existing linked base storage label only. It does not identify trailing-byte semantics, declare a complete char array/allocation, or rename/split padding. Literal-derived key identity supplies no asset/scene ownership.",
+      "required_Root_operation": "Append one new keep row for this exact owner/name after final table authorization; retain original drop row bytes and all other ledger rows. Do not overwrite, delete, or reinterpret the original exclusion."
+    },
+    {
+      "owner": "data_ov004_0213df98",
+      "module": "ov004",
+      "proposed": "gAuctionWinMiskTextureNameStorage",
+      "decision": "APPROVE_SEPARATE_APPEND_ONLY_NARROW_STORAGE_ALIAS",
+      "original_drop": {
+        "owner": "data_ov004_0213df98",
+        "line": 2244,
+        "row": [
+          "data",
+          "data_ov004_0213df98",
+          "",
+          "drop",
+          "Logical resource string 'win_misk' spans9 bytes including NUL, but configured interval spans12 bytes; trailing3 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient."
+        ],
+        "row_sha256": "ddcd7e801ff636abdba2a4ddc5e3e08fbfee1cfce770eabeba4b75f2d6772830",
+        "row_with_LF_sha256": "85078336841e19d32e8b6b3218e1c31693990106a54e2425638e44af89f82ff2"
+      },
+      "original_drop_preserved": true,
+      "old_tail_exclusion_still_true": true,
+      "new_operational_evidence": {
+        "consumer": "Auction_InitializeRuntimeResources",
+        "receiver": "UiTexture_GetOrLoad",
+        "actual_operands": "(0,name,2,0)"
+      },
+      "physical": {
+        "owner": "data_ov004_0213df98",
+        "proposed": "gAuctionWinMiskTextureNameStorage",
+        "address": 34856856,
+        "linked_bytes": 12,
+        "storage_sha256": "950ba3039fcbea1a1c6112429cbb8203372dcba4c37a0f4bedf5adcbb8924528",
+        "logical_prefix_with_NUL_bytes": 9,
+        "unclassified_tail_bytes": 3,
+        "tail_sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c",
+        "incoming": [
+          {
+            "source": "Auction_InitializeRuntimeResources",
+            "module": "ov004",
+            "site": 34830244,
+            "word": "0x213df98",
+            "addend": 0,
+            "ambiguous": false
+          }
+        ],
+        "aliases": [],
+        "interior": [],
+        "semantic_limit": "NameStorage describes existing physical storage reached through its operational prefix; no trailing-byte ownership/array/padding/asset identity claim."
+      },
+      "scope_of_resolution": "Authorizes the existing linked base storage label only. It does not identify trailing-byte semantics, declare a complete char array/allocation, or rename/split padding. Literal-derived key identity supplies no asset/scene ownership.",
+      "required_Root_operation": "Append one new keep row for this exact owner/name after final table authorization; retain original drop row bytes and all other ledger rows. Do not overwrite, delete, or reinterpret the original exclusion."
+    },
+    {
+      "owner": "data_ov004_0213dfa4",
+      "module": "ov004",
+      "proposed": "gAuctionWinTitleTextureNameStorage",
+      "decision": "APPROVE_SEPARATE_APPEND_ONLY_NARROW_STORAGE_ALIAS",
+      "original_drop": {
+        "owner": "data_ov004_0213dfa4",
+        "line": 2245,
+        "row": [
+          "data",
+          "data_ov004_0213dfa4",
+          "",
+          "drop",
+          "Logical resource string 'win_title' spans10 bytes including NUL, but configured interval spans12 bytes; trailing2 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient."
+        ],
+        "row_sha256": "938dd4cb19799e7f8e6778ea462f58a2e2aa5f2b9e5c429ffef290571dbc14bc",
+        "row_with_LF_sha256": "bfb31c31d262c61a7d479acaa951bd0723543995993dc2ca9472494e3da69c5e"
+      },
+      "original_drop_preserved": true,
+      "old_tail_exclusion_still_true": true,
+      "new_operational_evidence": {
+        "consumer": "Auction_InitializeRuntimeResources",
+        "receiver": "UiTexture_GetOrLoad",
+        "actual_operands": "(0,name,2,0)"
+      },
+      "physical": {
+        "owner": "data_ov004_0213dfa4",
+        "proposed": "gAuctionWinTitleTextureNameStorage",
+        "address": 34856868,
+        "linked_bytes": 12,
+        "storage_sha256": "23ac554af2c46e5c09340729833e5979bcfc9fef6e6b418b24b5e9d56627b8b2",
+        "logical_prefix_with_NUL_bytes": 10,
+        "unclassified_tail_bytes": 2,
+        "tail_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+        "incoming": [
+          {
+            "source": "Auction_InitializeRuntimeResources",
+            "module": "ov004",
+            "site": 34830248,
+            "word": "0x213dfa4",
+            "addend": 0,
+            "ambiguous": false
+          }
+        ],
+        "aliases": [],
+        "interior": [],
+        "semantic_limit": "NameStorage describes existing physical storage reached through its operational prefix; no trailing-byte ownership/array/padding/asset identity claim."
+      },
+      "scope_of_resolution": "Authorizes the existing linked base storage label only. It does not identify trailing-byte semantics, declare a complete char array/allocation, or rename/split padding. Literal-derived key identity supplies no asset/scene ownership.",
+      "required_Root_operation": "Append one new keep row for this exact owner/name after final table authorization; retain original drop row bytes and all other ledger rows. Do not overwrite, delete, or reinterpret the original exclusion."
+    },
+    {
+      "owner": "data_ov004_0213dfb0",
+      "module": "ov004",
+      "proposed": "gAuctionComSignalTextureNameStorage",
+      "decision": "APPROVE_SEPARATE_APPEND_ONLY_NARROW_STORAGE_ALIAS",
+      "original_drop": {
+        "owner": "data_ov004_0213dfb0",
+        "line": 2246,
+        "row": [
+          "data",
+          "data_ov004_0213dfb0",
+          "",
+          "drop",
+          "Logical resource string 'com_signal' spans11 bytes including NUL, but configured interval spans12 bytes; trailing1 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient."
+        ],
+        "row_sha256": "a34c52cf0e946f0be20c54301170c3c32628970c1646e206ec0bbde174037737",
+        "row_with_LF_sha256": "94e146a45e4216191acf395ac4a115dbc465a32201bfeb68e3709ea6747eeb09"
+      },
+      "original_drop_preserved": true,
+      "old_tail_exclusion_still_true": true,
+      "new_operational_evidence": {
+        "consumer": "Auction_InitializeRuntimeResources",
+        "receiver": "UiTexture_GetOrLoad",
+        "actual_operands": "(0,name,1,0)"
+      },
+      "physical": {
+        "owner": "data_ov004_0213dfb0",
+        "proposed": "gAuctionComSignalTextureNameStorage",
+        "address": 34856880,
+        "linked_bytes": 12,
+        "storage_sha256": "069f0af4c4eb5a363325893292fc83cdeab6003cab0317a70f949353a028e8d7",
+        "logical_prefix_with_NUL_bytes": 11,
+        "unclassified_tail_bytes": 1,
+        "tail_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+        "incoming": [
+          {
+            "source": "Auction_InitializeRuntimeResources",
+            "module": "ov004",
+            "site": 34830252,
+            "word": "0x213dfb0",
+            "addend": 0,
+            "ambiguous": false
+          }
+        ],
+        "aliases": [],
+        "interior": [],
+        "semantic_limit": "NameStorage describes existing physical storage reached through its operational prefix; no trailing-byte ownership/array/padding/asset identity claim."
+      },
+      "scope_of_resolution": "Authorizes the existing linked base storage label only. It does not identify trailing-byte semantics, declare a complete char array/allocation, or rename/split padding. Literal-derived key identity supplies no asset/scene ownership.",
+      "required_Root_operation": "Append one new keep row for this exact owner/name after final table authorization; retain original drop row bytes and all other ledger rows. Do not overwrite, delete, or reinterpret the original exclusion."
+    },
+    {
+      "owner": "data_ov004_0213dfbc",
+      "module": "ov004",
+      "proposed": "gAuctionComFigureTextureNameStorage",
+      "decision": "APPROVE_SEPARATE_APPEND_ONLY_NARROW_STORAGE_ALIAS",
+      "original_drop": {
+        "owner": "data_ov004_0213dfbc",
+        "line": 2247,
+        "row": [
+          "data",
+          "data_ov004_0213dfbc",
+          "",
+          "drop",
+          "Logical resource string 'com_figure' spans11 bytes including NUL, but configured interval spans12 bytes; trailing1 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient."
+        ],
+        "row_sha256": "72d9855e7dda5833705d1085c0d2d384bcf304820d00035676a5eb408f02e81e",
+        "row_with_LF_sha256": "490daa81724f5e736be38bce04e6f825d9c5e2ca190fc7adc413e3d02fa00ed1"
+      },
+      "original_drop_preserved": true,
+      "old_tail_exclusion_still_true": true,
+      "new_operational_evidence": {
+        "consumer": "Auction_InitializeRuntimeResources",
+        "receiver": "UiTexture_GetOrLoad",
+        "actual_operands": "(0,name,1,0)"
+      },
+      "physical": {
+        "owner": "data_ov004_0213dfbc",
+        "proposed": "gAuctionComFigureTextureNameStorage",
+        "address": 34856892,
+        "linked_bytes": 12,
+        "storage_sha256": "e6e5fa55df81eac6debc371d93468fc69b0d2dcd48edf928211e370f47fab89b",
+        "logical_prefix_with_NUL_bytes": 11,
+        "unclassified_tail_bytes": 1,
+        "tail_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+        "incoming": [
+          {
+            "source": "Auction_InitializeRuntimeResources",
+            "module": "ov004",
+            "site": 34830256,
+            "word": "0x213dfbc",
+            "addend": 0,
+            "ambiguous": false
+          }
+        ],
+        "aliases": [],
+        "interior": [],
+        "semantic_limit": "NameStorage describes existing physical storage reached through its operational prefix; no trailing-byte ownership/array/padding/asset identity claim."
+      },
+      "scope_of_resolution": "Authorizes the existing linked base storage label only. It does not identify trailing-byte semantics, declare a complete char array/allocation, or rename/split padding. Literal-derived key identity supplies no asset/scene ownership.",
+      "required_Root_operation": "Append one new keep row for this exact owner/name after final table authorization; retain original drop row bytes and all other ledger rows. Do not overwrite, delete, or reinterpret the original exclusion."
+    },
+    {
+      "owner": "data_ov004_0213dfc8",
+      "module": "ov004",
+      "proposed": "gAuctionFoundationTextureNameStorage",
+      "decision": "APPROVE_SEPARATE_APPEND_ONLY_NARROW_STORAGE_ALIAS",
+      "original_drop": {
+        "owner": "data_ov004_0213dfc8",
+        "line": 2248,
+        "row": [
+          "data",
+          "data_ov004_0213dfc8",
+          "",
+          "drop",
+          "Logical resource string 'auc_foundation' spans15 bytes including NUL, but configured interval spans16 bytes; trailing1 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient."
+        ],
+        "row_sha256": "0e18f2e74232e054f937f3e9bf66ae9daef98c01d2a8ef9df55e96f726962b2b",
+        "row_with_LF_sha256": "52768c95a61ff7b8df7d7bce3b2bab5ecbd14be6160331db7533cdc18265452d"
+      },
+      "original_drop_preserved": true,
+      "old_tail_exclusion_still_true": true,
+      "new_operational_evidence": {
+        "consumer": "Auction_InitializeRuntimeResources",
+        "receiver": "UiTexture_GetOrLoad",
+        "actual_operands": "(0,name,2,0)"
+      },
+      "physical": {
+        "owner": "data_ov004_0213dfc8",
+        "proposed": "gAuctionFoundationTextureNameStorage",
+        "address": 34856904,
+        "linked_bytes": 16,
+        "storage_sha256": "7d5ee60a2a5ed82aacfd58a7d3d62f1f66786720c255bdd53029a57876a4d59f",
+        "logical_prefix_with_NUL_bytes": 15,
+        "unclassified_tail_bytes": 1,
+        "tail_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+        "incoming": [
+          {
+            "source": "Auction_InitializeRuntimeResources",
+            "module": "ov004",
+            "site": 34830260,
+            "word": "0x213dfc8",
+            "addend": 0,
+            "ambiguous": false
+          }
+        ],
+        "aliases": [],
+        "interior": [],
+        "semantic_limit": "NameStorage describes existing physical storage reached through its operational prefix; no trailing-byte ownership/array/padding/asset identity claim."
+      },
+      "scope_of_resolution": "Authorizes the existing linked base storage label only. It does not identify trailing-byte semantics, declare a complete char array/allocation, or rename/split padding. Literal-derived key identity supplies no asset/scene ownership.",
+      "required_Root_operation": "Append one new keep row for this exact owner/name after final table authorization; retain original drop row bytes and all other ledger rows. Do not overwrite, delete, or reinterpret the original exclusion."
+    },
+    {
+      "owner": "data_ov004_0213dfe8",
+      "module": "ov004",
+      "proposed": "gAuctionMiniWorldGraTextureNameStorage",
+      "decision": "APPROVE_SEPARATE_APPEND_ONLY_NARROW_STORAGE_ALIAS",
+      "original_drop": {
+        "owner": "data_ov004_0213dfe8",
+        "line": 2250,
+        "row": [
+          "data",
+          "data_ov004_0213dfe8",
+          "",
+          "drop",
+          "Logical resource string 'mini_world_gra' spans15 bytes including NUL, but configured interval spans16 bytes; trailing1 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient."
+        ],
+        "row_sha256": "98164574a4b0b08d0e687ef60b233014387a1f1493f545122c357264abad3a40",
+        "row_with_LF_sha256": "8a6834a941a3b4e5bb47490c182a12713469b2ac05ebeb42860384b4be7d31f2"
+      },
+      "original_drop_preserved": true,
+      "old_tail_exclusion_still_true": true,
+      "new_operational_evidence": {
+        "consumer": "Auction_InitializeRuntimeResources",
+        "receiver": "UiTexture_GetOrLoad",
+        "actual_operands": "(0,name,1,0)"
+      },
+      "physical": {
+        "owner": "data_ov004_0213dfe8",
+        "proposed": "gAuctionMiniWorldGraTextureNameStorage",
+        "address": 34856936,
+        "linked_bytes": 16,
+        "storage_sha256": "5b78451cad0f97309891d900834a76a9b34cb08323daa9a9e0057bb9a0192b50",
+        "logical_prefix_with_NUL_bytes": 15,
+        "unclassified_tail_bytes": 1,
+        "tail_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+        "incoming": [
+          {
+            "source": "Auction_InitializeRuntimeResources",
+            "module": "ov004",
+            "site": 34830268,
+            "word": "0x213dfe8",
+            "addend": 0,
+            "ambiguous": false
+          }
+        ],
+        "aliases": [],
+        "interior": [],
+        "semantic_limit": "NameStorage describes existing physical storage reached through its operational prefix; no trailing-byte ownership/array/padding/asset identity claim."
+      },
+      "scope_of_resolution": "Authorizes the existing linked base storage label only. It does not identify trailing-byte semantics, declare a complete char array/allocation, or rename/split padding. Literal-derived key identity supplies no asset/scene ownership.",
+      "required_Root_operation": "Append one new keep row for this exact owner/name after final table authorization; retain original drop row bytes and all other ledger rows. Do not overwrite, delete, or reinterpret the original exclusion."
+    }
+  ],
+  "approvals": 9,
+  "rejections": 0,
+  "remaining_unknown_tail_bytes": 15,
+  "physical_tail_allocation_ownership_resolved": false,
+  "ledger_mutations_by_peer": 0,
+  "limits": "A prior logical-string/full-owner exclusion is not erased or deemed false. New Storage labels deliberately describe the proved operational base within the existing linked interval while preserving exact unknown tails. Root alone appends the distinct acceptance decisions."
+}

@@ -1,0 +1,98 @@
+{
+  "status": "PASS_THREE_INDIVIDUAL_APPEND_ONLY_AUTHORIZATIONS_OLD_DROPS_EXACT",
+  "author_requests": {
+    "path": "build/research/names/naming-pass1/ov004_auction_remaining_01/packs/002_author_sdk/history_and_append_requests.json",
+    "sha256": "65093ffc4b325c5b6f53eb5581029d86d6b76c93a39ec1c16193eef217043124",
+    "bytes": 4415
+  },
+  "requests": [
+    {
+      "owner": "data_ov004_0213e00c",
+      "proposed": "gAuctionIconTextureNameStorage",
+      "decision": "APPROVE_SEPARATE_APPEND_ONLY_NARROW_STORAGE_ALIAS",
+      "original_row": [
+        "data",
+        "data_ov004_0213e00c",
+        "",
+        "drop",
+        "Logical resource string 'auc_icon' spans9 bytes including NUL, but configured interval spans12 bytes; trailing3 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient."
+      ],
+      "original_row_with_LF_sha256": "0c1ec785818cdacf4d2c97dc1fc9211804bf47ecae767bba34c5592d6424fd53",
+      "original_row_sha256": "d5bffedc357b9f62bb63e9fd078de64f98228019566c245839fb4b23bc65d234",
+      "original_drop_preserved": true,
+      "unknown_tail_ownership_resolved": false,
+      "linked_bytes": 12,
+      "unclassified_tail_bytes": 3,
+      "required_Root_operation": "Append new keep for exact existing storage alias. Preserve original drop row including LF and every other old row. No array,allocation,padding,tail semantics or extent change."
+    },
+    {
+      "owner": "data_ov004_0213e024",
+      "proposed": "gAuctionMiniMapLayoutNameStorage",
+      "decision": "APPROVE_SEPARATE_APPEND_ONLY_NARROW_STORAGE_ALIAS",
+      "original_row": [
+        "data",
+        "data_ov004_0213e024",
+        "",
+        "drop",
+        "Logical resource string 'mini_map' spans9 bytes including NUL, but configured interval spans12 bytes; trailing3 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient."
+      ],
+      "original_row_with_LF_sha256": "3edefcba957378f5fe90038d50fbe2e32ae307b6b5eca6abda2e3494b04942db",
+      "original_row_sha256": "c728aec65e643b9d757bbe730bb7c8503b4785b0720d5b9822ea0eaaa2ef827a",
+      "original_drop_preserved": true,
+      "unknown_tail_ownership_resolved": false,
+      "linked_bytes": 12,
+      "unclassified_tail_bytes": 3,
+      "required_Root_operation": "Append new keep for exact existing storage alias. Preserve original drop row including LF and every other old row. No array,allocation,padding,tail semantics or extent change."
+    },
+    {
+      "owner": "data_ov004_0213e038",
+      "proposed": "gAuctionHelpLayoutNameStorage",
+      "decision": "APPROVE_SEPARATE_APPEND_ONLY_NARROW_STORAGE_ALIAS",
+      "original_row": [
+        "data",
+        "data_ov004_0213e038",
+        "",
+        "drop",
+        "Logical resource string 'help' spans5 bytes including NUL, but configured interval spans8 bytes; trailing3 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient."
+      ],
+      "original_row_with_LF_sha256": "3a81422320f032a19f975a51eabf337a848d2dedc1f627cdacaf2c76cb599683",
+      "original_row_sha256": "5dd5ab0210944cec7edb9906d9a2cfedb29fc0ec493effdbfa9d57851c19cd7c",
+      "original_drop_preserved": true,
+      "unknown_tail_ownership_resolved": false,
+      "linked_bytes": 8,
+      "unclassified_tail_bytes": 3,
+      "required_Root_operation": "Append new keep for exact existing storage alias. Preserve original drop row including LF and every other old row. No array,allocation,padding,tail semantics or extent change."
+    }
+  ],
+  "original_ledger": {
+    "path": "build/research/names/naming-pass1/ov004_auction_remaining_01/packs/001_independent_review8/frozen/canonical_original_prefix.tsv",
+    "sha256": "e6978610f3b37ad6c66a527c17c34afd2f76c8e0668577cc051842ddf7983c8c",
+    "bytes": 847908
+  },
+  "current_ledger": {
+    "path": "docs/research/names/verified-2026-11-23.tsv",
+    "sha256": "8812fab597073140ff5955525a4db9f441d0acb9035627af0401d6fdbe3327a0",
+    "bytes": 858799
+  },
+  "old_boundary_history": [
+    {
+      "original_ledger": {
+        "path": "docs/research/names/verified-2026-11-23.tsv",
+        "sha256": "e6978610f3b37ad6c66a527c17c34afd2f76c8e0668577cc051842ddf7983c8c",
+        "bytes": 847908
+      },
+      "line": 3038,
+      "first4": [
+        "data",
+        "data_ov004_0213e0c0",
+        "gAuctionSpriteSystem",
+        "fix"
+      ],
+      "original_row_with_LF_sha256": "54609de047eee4a88929c78113404c7adabfc9d2ca83e974aec8d603cfce6340",
+      "original_reason_sha256": "ed8ceb4d5fb2bac07adeefd21db07a2296453250a2e7e5bf4a1408f035eebe63",
+      "meaning": "Prior distinct4-byte sprite-manager pointer acceptance explicitly preserves following e0c4 four-byte anonymous tail. Not a new direct canonical drop or proposed resolution."
+    }
+  ],
+  "e0c4_hold_preserved_no_new_canonical_drop": true,
+  "canonical_mutations_by_peer": 0
+}

@@ -531,3 +531,11 @@ original identifiers. See the [scope map](main_efx_instance_scope_01_map.tsv),
 The [combined OV008 and effect instance ROM gate](ov008_efx_full_gate.json)
 passed at `e4269b4a`. It verified 45 source hashes, 20 function extents,
 and 385 linked data exports on the byte-identical rebuilt ROM.
+
+The OV004 Auction data passes name 22 linked owners used for texture and
+layout keys and script argument formats. Twelve appended accepts resolve
+older drops for the verified storage roles. All original rows and the
+unclassified trailing bytes remain intact. The two affected C files
+matched after the renames. See the [first review](ov004_auction_data_01_reviewed.tsv),
+[second review](ov004_auction_data_02_reviewed.tsv), and
+[ledger receipt](ov004_auction_data_01_02_ledger_receipt.json).

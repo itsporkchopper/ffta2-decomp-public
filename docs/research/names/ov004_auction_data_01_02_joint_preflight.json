@@ -1,0 +1,110 @@
+{
+  "head": "a92cdbd9f28ba2d73883cdb074dd73d6355b87f4",
+  "status": "PROVISIONAL_COMPOSITION_AND_HISTORICAL_ROW_VERIFICATION",
+  "tables": {
+    "001_author_sdk": "6dff5f22c0e70fb0b62e0415244e27b29a441f1467fe868eacc6e4ff46e7cdf7",
+    "002_author_sdk": "784fb48b5fb11670e6bb22e8d71c2ac04f799671a2ac305dd7f143c35dc2b8d7"
+  },
+  "history": [
+    {
+      "owner": "data_ov004_0213df74",
+      "line": 2241,
+      "row_sha256": "5f137b0922355318d5b86af265058062c0a449c1993288e1cef5586761d5f68c",
+      "proposed": "gAuctionWinSys1TextureNameStorage"
+    },
+    {
+      "owner": "data_ov004_0213df80",
+      "line": 2242,
+      "row_sha256": "3c39c39c7a3984ad7a0241cfc822cb955fa6bab6b942e68bcbc97f913c61760f",
+      "proposed": "gAuctionWinSys3TextureNameStorage"
+    },
+    {
+      "owner": "data_ov004_0213df8c",
+      "line": 2243,
+      "row_sha256": "ed8c80ef6c181da41051aadfed800b75a3f5338e92ca4488fe6ee6713e780d03",
+      "proposed": "gAuctionWinSys2TextureNameStorage"
+    },
+    {
+      "owner": "data_ov004_0213df98",
+      "line": 2244,
+      "row_sha256": "85078336841e19d32e8b6b3218e1c31693990106a54e2425638e44af89f82ff2",
+      "proposed": "gAuctionWinMiskTextureNameStorage"
+    },
+    {
+      "owner": "data_ov004_0213dfa4",
+      "line": 2245,
+      "row_sha256": "bfb31c31d262c61a7d479acaa951bd0723543995993dc2ca9472494e3da69c5e",
+      "proposed": "gAuctionWinTitleTextureNameStorage"
+    },
+    {
+      "owner": "data_ov004_0213dfb0",
+      "line": 2246,
+      "row_sha256": "94e146a45e4216191acf395ac4a115dbc465a32201bfeb68e3709ea6747eeb09",
+      "proposed": "gAuctionComSignalTextureNameStorage"
+    },
+    {
+      "owner": "data_ov004_0213dfbc",
+      "line": 2247,
+      "row_sha256": "490daa81724f5e736be38bce04e6f825d9c5e2ca190fc7adc413e3d02fa00ed1",
+      "proposed": "gAuctionComFigureTextureNameStorage"
+    },
+    {
+      "owner": "data_ov004_0213dfc8",
+      "line": 2248,
+      "row_sha256": "52768c95a61ff7b8df7d7bce3b2bab5ecbd14be6160331db7533cdc18265452d",
+      "proposed": "gAuctionFoundationTextureNameStorage"
+    },
+    {
+      "owner": "data_ov004_0213dfe8",
+      "line": 2250,
+      "row_sha256": "8a6834a941a3b4e5bb47490c182a12713469b2ac05ebeb42860384b4be7d31f2",
+      "proposed": "gAuctionMiniWorldGraTextureNameStorage"
+    },
+    {
+      "owner": "data_ov004_0213e00c",
+      "line": 2252,
+      "row_sha256": "0c1ec785818cdacf4d2c97dc1fc9211804bf47ecae767bba34c5592d6424fd53",
+      "proposed": "gAuctionIconTextureNameStorage"
+    },
+    {
+      "owner": "data_ov004_0213e024",
+      "line": 2254,
+      "row_sha256": "3edefcba957378f5fe90038d50fbe2e32ae307b6b5eca6abda2e3494b04942db",
+      "proposed": "gAuctionMiniMapLayoutNameStorage"
+    },
+    {
+      "owner": "data_ov004_0213e038",
+      "line": 2256,
+      "row_sha256": "3a81422320f032a19f975a51eabf337a848d2dedc1f627cdacaf2c76cb599683",
+      "proposed": "gAuctionHelpLayoutNameStorage"
+    }
+  ],
+  "affected_paths": {
+    "config/usa/arm9/overlays/ov004/symbols.txt": {
+      "groups": [
+        "001_author_sdk",
+        "002_author_sdk"
+      ],
+      "before": "85ed60c5f3df6153de5bafe754d1a28760fb29ac870b26e0c6e9138fda2ec489",
+      "after": "f8255e5f5216491927790d7b7d7fe6510f1abd5cfcbc1c56822df647b337acae",
+      "tokens": 22
+    },
+    "src/ov004/Auction_HandleScriptCommand.c": {
+      "groups": [
+        "001_author_sdk"
+      ],
+      "before": "c07db4b80f2b0aa610dfa0340d2812e30417714df8834e075e5c7a26c8ab8678",
+      "after": "58bf9f6780648e4dc383789dfe07c0b102e60495b2f031b8b0f255078361dfda",
+      "tokens": 4
+    },
+    "src/ov004/Auction_InitializeRuntimeResources.c": {
+      "groups": [
+        "001_author_sdk",
+        "002_author_sdk"
+      ],
+      "before": "13f744a4022c33389fd0b914db932202307dc39956be8e8f9380450f82d33dd8",
+      "after": "f09cef3ff10f97678e5a6e8699d5cd6461b1f5851b0c80f9c950a10d476449c4",
+      "tokens": 26
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "status": "ADDITIVE_METADATA_GUARD_HISTORY_ORIGINAL_AUTHOR_FILES_UNCHANGED",
+  "original_author_metadata_sha256": "c1de764ee0266cffb8bd17d34346708a62e5f22a0a1de3b79583f3bd927c3018",
+  "original_inventory_sha256": "1a53546c5e536191e3568bbec22481f042c4d56fb9ab3bb91f2d03fcea58c982",
+  "outside_original_inventory": true,
+  "additional_actual_guard": {
+    "chunk": "8a19f4",
+    "exit_code": 1,
+    "reason": "After successful exact current source bridge,the full-table equality guard detected the expected34 OV008 canonical append. Original canonical prefix and three OV004 drop rows were exact; corrected guard independently compares that prefix and all34 appended first-four tuples against the actual Root-applied reviewed tables."
+  },
+  "actual_final_author_seal": {
+    "chunk": "e059e3",
+    "exit_code": 0
+  },
+  "current_bridge_sha256": "f9c0ac962eadd65033c7351e94562f8427dc3361e3485c8d5db302d7c92bd85a",
+  "no_table_name_reason_source_or_compiler_variant": true
+}
