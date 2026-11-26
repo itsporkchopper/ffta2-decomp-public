@@ -58,11 +58,11 @@ struct PartyMenuListWindowAccess {
 extern void PartyMenu_InitConfiguredWindow(PartyMenuListWindowAccess *, u32 *);
 extern void func_ov011_021348c8(PartyMenuListWindowAccess *);
 extern void PartyMenu_UpdateAuxiliaryItemPanels(PartyMenuListWindowAccess *);
-extern void func_ov011_021349ec(PartyMenuListWindowAccess *);
+extern void PartyMenu_CleanupConfiguredWindow(PartyMenuListWindowAccess *);
 extern s32 func_ov011_02134a6c(PartyMenuListWindowAccess *, void *);
 extern void func_ov011_02134638(PartyMenuListWindowAccess *);
 extern void PartyMenu_BeginListMessage(PartyMenuListWindowAccess *);
-extern void func_ov011_0213471c(PartyMenuListWindowAccess *);
+extern void PartyMenu_FreeWindowStorage(PartyMenuListWindowAccess *);
 extern s32 func_ov011_0213ea98(PartyMenuListContextAccess *, u16);
 extern s32 func_ov011_0213ff04(u8 *);
 extern s32 PartyMenu_PollWindowInput(s32 *, u8 *, u8, u32);
@@ -112,7 +112,7 @@ s32 PartyMenu_HandleListMessage(PartyMenuListWindowAccess *self, u32 *msg) {
         UiTextPanel_HideById(0x22);
         break;
     case 6:
-        func_ov011_021349ec(self);
+        PartyMenu_CleanupConfiguredWindow(self);
         break;
     case 12: {
         u32 pressedInputBits = Pad_GetPressed();
@@ -241,7 +241,7 @@ s32 PartyMenu_HandleListMessage(PartyMenuListWindowAccess *self, u32 *msg) {
         if (self->destroyMessageCallback != 0) {
             self->destroyMessageCallback(self);
         }
-        func_ov011_0213471c(self);
+        PartyMenu_FreeWindowStorage(self);
         break;
     default:
         return Stub_ReturnZero(self, 0);

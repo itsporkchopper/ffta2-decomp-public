@@ -19,7 +19,7 @@ extern s32 HelpWindow_IsReady(void);
 extern void HelpWindow_RequestClose(void);
 extern void MapCursor_SetSuspended(s32);
 extern void func_020a0798(s32);
-extern s32 func_ov011_0213f1fc(s32, s32, s32, u8, s32);
+extern s32 PartyMenu_CreateMessageWindow(s32, s32, s32, u8, s32);
 extern void UiObj_SetHitTestEnabled(void *, s32);
 
 void func_ov011_02134e10(Self *self) {
@@ -31,6 +31,6 @@ void func_ov011_02134e10(Self *self) {
     func_020a0798(4);
     self->f15 = 1;
     self->lo = 4;
-    self->w1f4 = func_ov011_0213f1fc(self->h212, 0, 0, self->lo, 0);
+    self->w1f4 = PartyMenu_CreateMessageWindow(self->h212, 0, 0, self->lo, 0);
     UiObj_SetHitTestEnabled(self->o, 0);
 }

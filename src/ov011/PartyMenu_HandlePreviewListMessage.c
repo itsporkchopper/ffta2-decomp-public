@@ -60,7 +60,7 @@ struct Msg {
 extern void PartyMenu_InitConfiguredWindow(PartyMenuPreviewWindowAccess *, Msg *);
 extern void func_ov011_021348c8(PartyMenuPreviewWindowAccess *);
 extern void HitRects_Register(void *);
-extern void func_ov011_021349ec(PartyMenuPreviewWindowAccess *);
+extern void PartyMenu_CleanupConfiguredWindow(PartyMenuPreviewWindowAccess *);
 extern void PartyMenu_ProcessPreviewListInput(PartyMenuPreviewWindowAccess *);
 extern s32 ItemInfo_IsDetailTransitioning(void);
 extern s32 func_02101b84(void);
@@ -79,11 +79,11 @@ extern s32 func_02111664(void *);
 extern s32 func_02112928(u16, s32, s32);
 extern void Sound_PlayMenuEffect(s32);
 extern void HelpWindow_RequestClose(void);
-extern s32 func_ov011_0213f1fc(u32, void *, s32, s32, s32);
+extern s32 PartyMenu_CreateMessageWindow(u32, void *, s32, s32, s32);
 extern void func_ov011_02134638(PartyMenuPreviewWindowAccess *);
 extern void UiTextPanel_HideById(s32);
 extern void HitRects_Unregister(void *);
-extern void func_ov011_0213471c(PartyMenuPreviewWindowAccess *);
+extern void PartyMenu_FreeWindowStorage(PartyMenuPreviewWindowAccess *);
 extern s32 Stub_ReturnZero(PartyMenuPreviewWindowAccess *, s32);
 
 #pragma opt_propagation off
@@ -103,7 +103,7 @@ s32 PartyMenu_HandlePreviewListMessage(PartyMenuPreviewWindowAccess *self, Msg *
         }
         break;
     case 6:
-        func_ov011_021349ec(self);
+        PartyMenu_CleanupConfiguredWindow(self);
         break;
     case 12:
         PartyMenu_ProcessPreviewListInput(self);
@@ -199,7 +199,7 @@ s32 PartyMenu_HandlePreviewListMessage(PartyMenuPreviewWindowAccess *self, Msg *
                         self->b1fc = 6;
                     }
                     self->f14 = 1;
-                    self->messageWindowId = func_ov011_0213f1fc(self->messageId, (u8 *)self + 0x1f8, 1, 0, 0);
+                    self->messageWindowId = PartyMenu_CreateMessageWindow(self->messageId, (u8 *)self + 0x1f8, 1, 0, 0);
                     UiObj_SetHitTestEnabled(self->listChild, 0);
                 }
                 return callbackResult;
@@ -232,7 +232,7 @@ s32 PartyMenu_HandlePreviewListMessage(PartyMenuPreviewWindowAccess *self, Msg *
         if (self->destroyMessageCallback != 0) {
             self->destroyMessageCallback(self);
         }
-        func_ov011_0213471c(self);
+        PartyMenu_FreeWindowStorage(self);
         break;
     default:
         return Stub_ReturnZero(self, 0);

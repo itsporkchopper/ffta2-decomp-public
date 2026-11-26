@@ -37,7 +37,7 @@ extern void UiTextPanel_SetNormalBrightnessById(s32, s32);
 extern s32 HelpWindow_IsClosed(void);
 extern s32 func_ov011_0213dcd8(void *, u16, s32, s32, s32);
 
-s32 func_ov011_02135fa0(Self *self, u32 *msg) {
+s32 PartyMenu_UpdateAbilityCategoryAndHelp(Self *self, u32 *msg) {
     s32 t;
     E *e;
     u16 h;

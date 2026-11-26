@@ -3,7 +3,7 @@
 extern s32 UiTextPanel_GetStateById(s32);
 extern void UiTextPanel_Show(s32, s32, s32, s32);
 
-void func_ov011_02134bbc(void) {
+void PartyMenu_ShowAbilityGroupMessagePanel(void) {
     if (UiTextPanel_GetStateById(0x25) == 4) {
         return;
     }

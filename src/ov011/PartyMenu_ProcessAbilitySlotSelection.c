@@ -45,7 +45,7 @@ extern void Sound_PlayMenuHenseiEffect(s32);
 extern void func_ov011_02134638(Self *);
 extern void PartyMenu_ApplyAbilitySlotSelection(Self *, Arg *);
 
-s32 func_ov011_02137fb0(Self *self, Arg *arg) {
+s32 PartyMenu_ProcessAbilitySlotSelection(Self *self, Arg *arg) {
     void *o = PartyMenu_GetSelectedEntry(self);
     Ent *e = (Ent *)(self->tab + 0x84 + arg->w8 * 12);
     u32 v;

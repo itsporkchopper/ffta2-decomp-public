@@ -23,7 +23,7 @@ typedef struct {
 extern s32 HelpWindow_IsReady(void);
 extern s32 HelpWindow_IsClosed(void);
 extern s32 ItemInfo_IsDetailTransitioning(void);
-extern BOOL func_ov011_0213e868(Self *, s32);
+extern BOOL PartyMenu_AdvanceUnitEntryIndex(Self *, s32);
 extern BOOL func_ov011_0213e8f8(Self *, s32);
 extern void func_ov011_0213e7fc(Self *, Item *);
 extern void func_ov011_021429cc(Item *);
@@ -49,7 +49,7 @@ s32 func_ov011_0213e984(Self *self, u32 keys, s32 flag) {
         r5 = 1;
     }
     if (keys & 0x100) {
-        r4 = func_ov011_0213e868(self, r5);
+        r4 = PartyMenu_AdvanceUnitEntryIndex(self, r5);
     } else if (keys & 0x200) {
         r4 = func_ov011_0213e8f8(self, r5);
     }

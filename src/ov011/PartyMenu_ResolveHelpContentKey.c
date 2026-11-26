@@ -24,7 +24,7 @@ typedef struct {
 extern s32 Unit_GetProperty(s32, s32);
 extern s32 UnitData_GetProperty(s32, s32, s32);
 
-u16 func_ov011_0213d7e4(Self *self, s32 b, u32 c) {
+u16 PartyMenu_ResolveHelpContentKey(Self *self, s32 b, u32 c) {
     u16 r = 0xffff;
     switch (self->h5ec) {
     case 1:

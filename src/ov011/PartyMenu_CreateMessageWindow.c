@@ -25,7 +25,7 @@ extern s32 func_02085774(s32);
 extern s32 Obj_CreateMessageWindow(void *, void *);
 extern void Obj_RequestOpenById(s32);
 
-s32 func_ov011_0213f1fc(s32 a, s32 *out, u32 f, u32 flags, u32 e) {
+s32 PartyMenu_CreateMessageWindow(s32 a, s32 *out, u32 f, u32 flags, u32 e) {
     Req s;
     u32 buf[4];
     s32 r;

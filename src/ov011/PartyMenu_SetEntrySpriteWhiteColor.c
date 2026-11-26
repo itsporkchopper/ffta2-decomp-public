@@ -13,7 +13,7 @@ static inline BOOL fl(void *o, u32 m) {
     return (Unit_GetProperty(o, 8) & m) != 0;
 }
 
-void func_ov011_02142aa4(Self *self) {
+void PartyMenu_SetEntrySpriteWhiteColor(Self *self) {
     if (self->p58 == 0) return;
     if (fl(self->p0, 0x200)) return;
     SpriteInstance_SetColor((u8 *)self + 4, 0x7fff);

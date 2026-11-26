@@ -110,7 +110,7 @@ extern void func_0211218c(void);
 extern void ItemInfo_ClearStatComparison(void);
 extern void UiTextPanel_SetGroupOffset(u32, u32, u32);
 extern void UiTextPanel_HideById(u32);
-extern void func_ov011_021349ec(PartyMenuBankedWindowAccess *, void *);
+extern void PartyMenu_CleanupConfiguredWindow(PartyMenuBankedWindowAccess *, void *);
 extern s32 Pad_GetPressed(void);
 extern s32 Pad_GetRepeat(void);
 extern s32 Pad_GetHeld(void);
@@ -122,7 +122,7 @@ extern void UiList_SendIndexedControlEvent(void *, u32);
 extern s32 ItemInfo_IsDetailTransitioning(void);
 extern void UiObj_SetHitTestEnabled(void *, s32);
 extern s32 PartyMenu_PollWindowInput(void *, void *, u32, void *);
-extern s32 func_ov011_0213f1fc(s32, void *, s32, s32, s32);
+extern s32 PartyMenu_CreateMessageWindow(s32, void *, s32, s32, s32);
 extern s32 func_02101b84(void);
 extern void ItemInfo_RequestRefresh(void);
 extern void PartyMenu_PreviewEquipmentSelection(PartyMenuBankedWindowAccess *, s32);
@@ -137,7 +137,7 @@ extern void func_020b3be0(void *, u32, u32, u32);
 extern void func_020b1834(void *);
 extern void func_ov011_02134638(PartyMenuBankedWindowAccess *);
 extern s32 func_ov011_02139be0(PartyMenuBankedWindowAccess *);
-extern s32 func_ov011_02139cd0(PartyMenuBankedWindowAccess *);
+extern s32 PartyMenu_AdvanceBankSelection(PartyMenuBankedWindowAccess *);
 extern s32 func_ov011_02139c00(PartyMenuBankedWindowAccess *);
 extern s32 func_ov011_02139d20(PartyMenuBankedWindowAccess *);
 extern s32 func_ov011_02139c18(PartyMenuBankedWindowAccess *, s32);
@@ -145,7 +145,7 @@ extern void func_ov011_021392a8(PartyMenuBankedWindowAccess *);
 extern void ItemInfo_ShowEquipment(s32);
 extern s32 func_02111664(void *);
 extern s32 func_02112928(u32, u32, u32);
-extern void func_ov011_0213471c(PartyMenuBankedWindowAccess *);
+extern void PartyMenu_FreeWindowStorage(PartyMenuBankedWindowAccess *);
 extern s32 Stub_ReturnZero(PartyMenuBankedWindowAccess *, u32);
 
 #pragma opt_propagation off
@@ -170,7 +170,7 @@ s32 PartyMenu_HandleBankedListMessage(PartyMenuBankedWindowAccess *window, Msg *
             window->f15 = 1;
             window->messageId = 0xcba4;
             window->lo = 4;
-            *(u32 *)window->messageWindowIdBytes = func_ov011_0213f1fc(window->messageId, 0, 1, (u8)window->lo, 0);
+            *(u32 *)window->messageWindowIdBytes = PartyMenu_CreateMessageWindow(window->messageId, 0, 1, (u8)window->lo, 0);
             UiObj_SetHitTestEnabled(window->listChild, 0);
             func_020e0c38(0x49, 0);
             func_020e0c38(0x24, 0);
@@ -212,7 +212,7 @@ s32 PartyMenu_HandleBankedListMessage(PartyMenuBankedWindowAccess *window, Msg *
         }
         break;
     case 6:
-        func_ov011_021349ec(window, msg);
+        PartyMenu_CleanupConfiguredWindow(window, msg);
         break;
     case 12: {
         s32 pressedInputBits = Pad_GetPressed();
@@ -330,7 +330,7 @@ s32 PartyMenu_HandleBankedListMessage(PartyMenuBankedWindowAccess *window, Msg *
                 s32 callbackResult = window->f1e4(window, msg);
                 if (callbackResult == 2) {
                     window->f14 = 1;
-                    *(u32 *)window->messageWindowIdBytes = func_ov011_0213f1fc(window->messageId, &window->choiceMode, 1, 0, 0);
+                    *(u32 *)window->messageWindowIdBytes = PartyMenu_CreateMessageWindow(window->messageId, &window->choiceMode, 1, 0, 0);
                     UiObj_SetHitTestEnabled(window->listChild, z);
                 }
                 return callbackResult;
@@ -359,7 +359,7 @@ s32 PartyMenu_HandleBankedListMessage(PartyMenuBankedWindowAccess *window, Msg *
             Sound_PlayMenuEffect(0xb);
             window->messageId = 0xcb92;
             window->f14 = 1;
-            *(u32 *)window->messageWindowIdBytes = func_ov011_0213f1fc(window->messageId, &window->choiceMode, 1, 0, 0);
+            *(u32 *)window->messageWindowIdBytes = PartyMenu_CreateMessageWindow(window->messageId, &window->choiceMode, 1, 0, 0);
             UiObj_SetHitTestEnabled(window->listChild, z);
             break;
         case 4:
@@ -371,9 +371,9 @@ s32 PartyMenu_HandleBankedListMessage(PartyMenuBankedWindowAccess *window, Msg *
                 if (listState->h6 == z - 1) {
                     if (window->repeatInputBits & 0x10) {
                         if (func_ov011_02139be0(window) == 0) {
-                            z = func_ov011_02139cd0(window);
+                            z = PartyMenu_AdvanceBankSelection(window);
                         } else if (window->pressedInputBits & 0x10) {
-                            z = func_ov011_02139cd0(window);
+                            z = PartyMenu_AdvanceBankSelection(window);
                         }
                     } else if (window->repeatInputBits & 0x20) {
                         if (func_ov011_02139c00(window) == 0) {
@@ -442,7 +442,7 @@ s32 PartyMenu_HandleBankedListMessage(PartyMenuBankedWindowAccess *window, Msg *
         if (window->destroyMessageCallback != 0) {
             window->destroyMessageCallback(window);
         }
-        func_ov011_0213471c(window);
+        PartyMenu_FreeWindowStorage(window);
         break;
     default:
         return Stub_ReturnZero(window, 0);

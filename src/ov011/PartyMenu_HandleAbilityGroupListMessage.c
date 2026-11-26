@@ -55,10 +55,10 @@ struct Self {
 
 extern void PartyMenu_InitConfiguredWindow(Self *, Msg *);
 extern void func_ov011_021348c8(Self *, Msg *);
-extern void func_ov011_021349ec(Self *, Msg *);
+extern void PartyMenu_CleanupConfiguredWindow(Self *, Msg *);
 extern void func_ov011_02134a6c(Self *, Msg *);
 extern void func_ov011_02134638(Self *);
-extern s32 func_ov011_0213471c(Self *);
+extern s32 PartyMenu_FreeWindowStorage(Self *);
 extern s32 Stub_ReturnZero(Self *, s32);
 extern void HitRects_Register(void *);
 extern void HitRects_Unregister(void *);
@@ -103,7 +103,7 @@ s32 PartyMenu_HandleAbilityGroupListMessage(Self *self, Msg *msg) {
         UiTextPanel_HideById(0x41);
         break;
     case 6:
-        func_ov011_021349ec(self, msg);
+        PartyMenu_CleanupConfiguredWindow(self, msg);
         break;
     case 12: {
         u32 a = Pad_GetPressed();
@@ -195,7 +195,7 @@ s32 PartyMenu_HandleAbilityGroupListMessage(Self *self, Msg *msg) {
         if (self->f1dc != 0) {
             self->f1dc(self);
         }
-        func_ov011_0213471c(self);
+        PartyMenu_FreeWindowStorage(self);
         break;
     default:
         return Stub_ReturnZero(self, 0);

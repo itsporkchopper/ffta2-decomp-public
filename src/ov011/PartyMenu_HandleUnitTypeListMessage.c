@@ -41,10 +41,10 @@ typedef struct Self {
 extern void PartyMenu_InitConfiguredWindow(Self *, u32 *);
 extern void func_ov011_021348c8(Self *, u32 *);
 extern void PartyMenu_UpdateAuxiliaryItemPanels(Self *);
-extern void func_ov011_021349ec(Self *, u32 *);
+extern void PartyMenu_CleanupConfiguredWindow(Self *, u32 *);
 extern s32 func_ov011_02134a6c(Self *, u32 *);
 extern void func_ov011_02134638(Self *);
-extern void func_ov011_0213471c(Self *);
+extern void PartyMenu_FreeWindowStorage(Self *);
 extern s32 func_ov011_0213ea98(Wrap *, u16);
 extern void HitRects_Register(void *);
 extern void HitRects_Unregister(void *);
@@ -63,7 +63,7 @@ extern void UiObj_SetHitTestEnabled(void *, s32);
 extern void ItemInfo_ClearStatComparison(void);
 extern s32 Stub_ReturnZero(Self *, s32);
 
-s32 func_ov011_0213c79c(Self *self, u32 *msg) {
+s32 PartyMenu_HandleUnitTypeListMessage(Self *self, u32 *msg) {
     switch (msg[0]) {
     case 1:
         PartyMenu_InitConfiguredWindow(self, msg);
@@ -83,7 +83,7 @@ s32 func_ov011_0213c79c(Self *self, u32 *msg) {
         PartyMenu_UpdateAuxiliaryItemPanels(self);
         break;
     case 6:
-        func_ov011_021349ec(self, msg);
+        PartyMenu_CleanupConfiguredWindow(self, msg);
         break;
     case 12: {
         s32 a = Pad_GetPressed();
@@ -158,7 +158,7 @@ s32 func_ov011_0213c79c(Self *self, u32 *msg) {
         if (self->f1dc != 0) {
             self->f1dc(self);
         }
-        func_ov011_0213471c(self);
+        PartyMenu_FreeWindowStorage(self);
         break;
     default:
         return Stub_ReturnZero(self, 0);

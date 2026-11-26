@@ -24,7 +24,7 @@ extern void func_020e167c(s32);
 extern void func_020e1494(Pkt *);
 extern void func_020e1708(Pkt *);
 extern void Sound_PlayMenuEffect(s32);
-extern u16 func_ov011_0213d7e4(Self *, s32, u32);
+extern u16 PartyMenu_ResolveHelpContentKey(Self *, s32, u32);
 
 static inline void build(Pkt *p, u16 v) {
     MI_CpuFill8(p, 0, 6);
@@ -43,7 +43,7 @@ s32 func_ov011_0213dcd8(Self *self, s32 a, u32 b, s32 c, s32 d) {
     Pkt pkt;
     if (HelpWindow_IsClosed()) {
         if (c != 0 || d != 0) {
-            v = func_ov011_0213d7e4(self, a, b);
+            v = PartyMenu_ResolveHelpContentKey(self, a, b);
             if (v == 0xffff) {
                 Sound_PlayMenuEffect(10);
             } else {
@@ -63,7 +63,7 @@ s32 func_ov011_0213dcd8(Self *self, s32 a, u32 b, s32 c, s32 d) {
             HelpWindow_RequestClose();
             return 6;
         }
-        v = func_ov011_0213d7e4(self, a, b);
+        v = PartyMenu_ResolveHelpContentKey(self, a, b);
         if (self->h5f2 != v && v != 0xffff) {
             build(&pkt, v);
             func_020e1708(&pkt);

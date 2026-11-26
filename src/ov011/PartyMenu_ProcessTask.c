@@ -76,7 +76,7 @@ extern void func_ov011_0213fd48(PartyMenuTaskContextAccess *, s32);
 extern s32 EventScript_IsMapViewMoveDone(void);
 extern void Obj_SetCurrentById(s32);
 extern void PartyMenu_UpdateChoiceAvailability(PartyMenuTaskContextAccess *);
-extern void func_ov011_02134688(s32);
+extern void PartyMenu_TryResumeListHitTesting(s32);
 extern void MapCursor_SetSuspended(s32);
 extern void func_020a0798(s32);
 extern s32 func_0208ac10(void);
@@ -99,7 +99,7 @@ extern s32 func_0208a5d4(void);
 extern s32 PartyMenu_PollCommandSelectionWindow(PartyMenuTaskContextAccess *);
 extern s32 PartyMenu_OpenActionMessageWindow(PartyMenuTaskContextAccess *);
 extern s32 PartyMenu_PollChoiceTaskState(PartyMenuTaskContextAccess *);
-extern s32 func_ov011_0213f1fc(s32, void *, s32, s32, s32);
+extern s32 PartyMenu_CreateMessageWindow(s32, void *, s32, s32, s32);
 extern s32 PartyMenu_PollWindowInput(void *, s32, s32, s32);
 extern void UiTextPanel_HideById(s32);
 extern void Obj_RequestCloseById(s32);
@@ -142,7 +142,7 @@ extern void MapCursor_GetTilePosition(s16 *, s32, s16 *);
 extern void *PartyMenu_FindEntryAtTile(PartyMenuTaskContextAccess *, s32, s32);
 extern s32 Unit_GetProperty(void *, s32);
 extern void func_02024cac(void);
-extern void func_ov011_02142b58(PartyMenuEntryAccess *, s32);
+extern void MenuUnitSprite_CreateAnimationFromEntry(PartyMenuEntryAccess *, s32);
 extern s32 func_02024ccc(void);
 extern s32 func_ov011_02142aec(void);
 extern s32 MenuSpritePalette_CopyBuffer(void);
@@ -221,7 +221,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
             PartyMenu_UpdateChoiceAvailability(context);
         }
         if (context->fc8 != 0) {
-            func_ov011_02134688(context->fc8);
+            PartyMenu_TryResumeListHitTesting(context->fc8);
             context->fc8 = 0;
         }
         task->state = context->resumeTaskState;
@@ -300,7 +300,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
         task->state = PartyMenu_PollChoiceTaskState(context);
         return;
     case 25:
-        context->messageWindowId = func_ov011_0213f1fc(context->messageId, 0, 0, context->b612, 0);
+        context->messageWindowId = PartyMenu_CreateMessageWindow(context->messageId, 0, 0, context->b612, 0);
         task->state = 0x1a;
         return;
     case 26:
@@ -316,7 +316,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
     case 12:
         if (HelpWindow_IsClosed() == 0) return;
         Sound_PlayMenuEffect(0xb);
-        context->messageWindowId = func_ov011_0213f1fc(0xcb75, 0, 0, 1, 0);
+        context->messageWindowId = PartyMenu_CreateMessageWindow(0xcb75, 0, 0, 1, 0);
         task->state = 0xd;
         return;
     case 13:
@@ -566,7 +566,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
         if (func_0208ac10() == 5 && flag_set(Unit_GetProperty(context->selectedEntryRecord->o, 8), 0x200)) {
             Sound_PlayMenuEffect(0xb);
             context->b612 = 1;
-            context->messageWindowId = func_ov011_0213f1fc(0xcb75, 0, 0, context->b612, 0);
+            context->messageWindowId = PartyMenu_CreateMessageWindow(0xcb75, 0, 0, context->b612, 0);
             context->resumeTaskState = 0x35;
             task->state = 0x1a;
             return;
@@ -606,7 +606,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
         return;
     case 40:
         func_02024cac();
-        func_ov011_02142b58(context->selectedEntryRecord, context->b60d);
+        MenuUnitSprite_CreateAnimationFromEntry(context->selectedEntryRecord, context->b60d);
         task->state = 0x29;
         return;
     case 41:

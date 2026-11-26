@@ -10,7 +10,7 @@ typedef struct {
 extern u8 *UiElement_FindById(void *, s32);
 extern void UiText_Clear(void *);
 
-s32 func_ov011_0213b58c(Self *self) {
+s32 PartyMenu_ClearAbilityGroupLabel(Self *self) {
     if (self->f21) {
         UiText_Clear(UiElement_FindById(self->x24, 0x10));
     }

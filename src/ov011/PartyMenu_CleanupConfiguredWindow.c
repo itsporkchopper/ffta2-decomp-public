@@ -25,9 +25,9 @@ struct Self {
 
 extern void func_020b18dc(void *, s32);
 extern void UiElements_RebuildTextBuffers(void *);
-extern s32 func_ov011_0213471c(Self *);
+extern s32 PartyMenu_FreeWindowStorage(Self *);
 
-void func_ov011_021349ec(Self *self) {
+void PartyMenu_CleanupConfiguredWindow(Self *self) {
     if (self->o != 0) {
         O *p = self->o ? self->o->p7c : 0;
         if (p != 0) {
@@ -41,6 +41,6 @@ void func_ov011_021349ec(Self *self) {
     if (self->f1dc != 0) {
         self->f1dc(self);
     }
-    func_ov011_0213471c(self);
+    PartyMenu_FreeWindowStorage(self);
     self->q->f1 = 0;
 }

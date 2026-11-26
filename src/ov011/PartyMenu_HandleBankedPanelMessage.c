@@ -12,14 +12,14 @@ typedef struct {
 } Self;
 
 extern void PartyMenu_InitConfiguredWindow(void *, void *);
-extern s32 func_ov011_0213471c(void *);
+extern s32 PartyMenu_FreeWindowStorage(void *);
 extern void UiObj_SetDrawPriority(void *, s32);
 extern void Stub_ReturnZero(void *, s32);
 extern void HitRects_SetEnabled(void *, s32);
 extern void HitRects_Register(void *);
 extern void HitRects_Unregister(void *);
 
-s32 func_ov011_0213ae54(Self *self, s32 *msg) {
+s32 PartyMenu_HandleBankedPanelMessage(Self *self, s32 *msg) {
     switch (msg[0]) {
     case 1:
         PartyMenu_InitConfiguredWindow(self, msg);
@@ -49,7 +49,7 @@ s32 func_ov011_0213ae54(Self *self, s32 *msg) {
         if (self->f1dc != 0) {
             self->f1dc(self);
         }
-        func_ov011_0213471c(self);
+        PartyMenu_FreeWindowStorage(self);
         break;
     default:
         Stub_ReturnZero(self, 0);

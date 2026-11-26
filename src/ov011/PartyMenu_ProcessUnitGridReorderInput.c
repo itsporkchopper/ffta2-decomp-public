@@ -23,7 +23,7 @@ extern s32 UiTextPanel_GetTouchStateById(s32);
 extern s32 HitRects_HasOtherHitAt(s32, s32, s32);
 extern void MapCursor_GetScreenPosition(s16 *, s16 *);
 extern void Sound_PlayMenuEffect(s32);
-extern void func_ov011_02142b48(P *, s32);
+extern void PartyMenu_SetEntrySpriteAlpha(P *, s32);
 extern void func_ov011_02142af8(P *);
 extern void func_020a0798(s32);
 extern void MapCursor_SetTilePosition(s32, s32);
@@ -74,7 +74,7 @@ s32 PartyMenu_ProcessUnitGridReorderInput(Self *self) {
     }
     if (r5 & 2) {
         Sound_PlayMenuEffect(4);
-        func_ov011_02142b48(r4, 0x1f);
+        PartyMenu_SetEntrySpriteAlpha(r4, 0x1f);
         i = 0;
         goto c1;
     b1:
@@ -89,7 +89,7 @@ s32 PartyMenu_ProcessUnitGridReorderInput(Self *self) {
         MapCursor_SetTilePosition(self->p6c->b6e, self->p6c->b6f);
         return 2;
     } else if (r5 & 1) {
-        func_ov011_02142b48(r4, 0x1f);
+        PartyMenu_SetEntrySpriteAlpha(r4, 0x1f);
         Sound_PlayMenuHenseiEffect(3);
         func_ov011_02140904(self);
         return 1;
@@ -99,7 +99,7 @@ s32 PartyMenu_ProcessUnitGridReorderInput(Self *self) {
         r4->b6e = s8;
         r4->b6f = s6;
         func_ov011_02142af8(r4);
-        func_ov011_02142b48(r4, 0x10);
+        PartyMenu_SetEntrySpriteAlpha(r4, 0x10);
         k = 0;
         i = k;
         goto c2;

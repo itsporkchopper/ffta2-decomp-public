@@ -19,7 +19,7 @@ typedef struct { u8 pad[0x218]; St *st; } Obj;
 
 extern s32 func_ov011_02139c18(Obj *, s32);
 
-s32 func_ov011_02139cd0(Obj *o)
+s32 PartyMenu_AdvanceBankSelection(Obj *o)
 {
     St *st = o->st;
     s32 start = st->bank;

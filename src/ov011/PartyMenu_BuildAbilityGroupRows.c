@@ -74,7 +74,7 @@ extern void UiList_RebuildHitRects(Obj *, void *, s32, s32);
 
 #pragma opt_lifetimes off
 #pragma opt_propagation off
-s32 func_ov011_0213afcc(Self *self) {
+s32 PartyMenu_BuildAbilityGroupRows(Self *self) {
     Item *it;
     Ent *e;
     s32 i;

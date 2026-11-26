@@ -51,7 +51,7 @@ extern s32 Obj_GetStateById(void *);
 extern void func_02099e94(void);
 extern void func_ov011_02140548(void *);
 extern s32 func_ov011_02140660(void *);
-extern void *func_ov011_0213f1fc(s32, s32, s32, s32, s32);
+extern void *PartyMenu_CreateMessageWindow(s32, s32, s32, s32, s32);
 extern s32 PartyMenu_PollWindowInput(void *, s32, s32, s32);
 extern s32 func_ov011_0213ff04(void *);
 extern s32 PartyMenu_CopySelectedUnitToRoster(void *);
@@ -176,7 +176,7 @@ s32 func_ov011_02133140(Self *self, u32 *msg) {
             }
             break;
         case 8:
-            self->h = func_ov011_0213f1fc(0xcb97, 0, 0, 0, 0);
+            self->h = PartyMenu_CreateMessageWindow(0xcb97, 0, 0, 0, 0);
             self->st = 9;
             break;
         case 9:
@@ -218,7 +218,7 @@ s32 func_ov011_02133140(Self *self, u32 *msg) {
             self->fl.f1 = 0;
             break;
         case 14:
-            self->h = func_ov011_0213f1fc(self->h8e, 0, 0, 0, 0);
+            self->h = PartyMenu_CreateMessageWindow(self->h8e, 0, 0, 0, 0);
             self->st = 0xf;
             break;
         case 15:

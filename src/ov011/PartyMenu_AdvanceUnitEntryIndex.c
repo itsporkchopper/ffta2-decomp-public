@@ -19,7 +19,7 @@ static inline BOOL chk(u32 r, s32 n, u32 m) {
     return (Unit_GetProperty(r, n) & m) != 0;
 }
 
-BOOL func_ov011_0213e868(Self *self, s32 flag) {
+BOOL PartyMenu_AdvanceUnitEntryIndex(Self *self, s32 flag) {
     s32 i = self->cur;
     for (;;) {
         i = (i + 1) % self->n;

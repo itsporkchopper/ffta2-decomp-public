@@ -26,7 +26,7 @@ extern s32 EventScript_IsMapViewMoveDone(void);
 extern void UiTextPanel_Show(s32, s32, s32, s32);
 extern void func_020a0798(s32);
 extern void MapCursor_SetSuspended(s32);
-extern s32 func_ov011_0213f1fc(s32, void *, s32, s32, s32);
+extern s32 PartyMenu_CreateMessageWindow(s32, void *, s32, s32, s32);
 extern s32 PartyMenu_PollWindowInput(void *, void *, s32, u32);
 extern void Sound_PlayMenuEffect(s32);
 extern void func_ov011_02140d58(void *);
@@ -90,7 +90,7 @@ s32 func_ov011_02133aa8(Self *self, u32 *msg) {
             self->st = func_ov011_02133a44(self);
             break;
         case 9:
-            self->h84 = func_ov011_0213f1fc(0xcb76, &self->w59c, 0, 1, 0);
+            self->h84 = PartyMenu_CreateMessageWindow(0xcb76, &self->w59c, 0, 1, 0);
             Sound_PlayMenuEffect(0xb);
             self->st = 0xa;
             break;

@@ -55,7 +55,7 @@ extern s32 UiTextPanel_GetTouchStateById(s32);
 extern s32 ItemInfo_GetDetailTransitionState(void);
 extern s32 UiObj_SendControlEvent(void *, s32, s32);
 extern s32 func_020efb70(void *, u8);
-extern s32 func_ov011_0213f1fc(s32, void *, s32, s32, s32);
+extern s32 PartyMenu_CreateMessageWindow(s32, void *, s32, s32, s32);
 extern s32 PartyMenu_PollWindowInput(void *, void *, s32, u32);
 extern void Sound_PlayMenuEffect(s32);
 extern s32 func_ov011_02133d18(PartyMenuEquipmentWindowAccess *);
@@ -139,7 +139,7 @@ s32 PartyMenu_HandleEquipmentMessage(PartyMenuEquipmentWindowAccess *self, u32 *
                 break;
             case 7:
                 if (func_020efb70(self->context->selectedEntryRecord->unit, self->w90) != 0) {
-                    self->messageWindowId = func_ov011_0213f1fc(0xcb2a, &self->choiceMode, 1, 1, 0);
+                    self->messageWindowId = PartyMenu_CreateMessageWindow(0xcb2a, &self->choiceMode, 1, 1, 0);
                     Sound_PlayMenuEffect(0xb);
                     func_0210a748(0);
                     self->phase = 4;
@@ -148,7 +148,7 @@ s32 PartyMenu_HandleEquipmentMessage(PartyMenuEquipmentWindowAccess *self, u32 *
                 }
                 break;
             case 8:
-                self->messageWindowId = func_ov011_0213f1fc(func_ov011_02133d18(self), &self->choiceMode, 1, 1, 0);
+                self->messageWindowId = PartyMenu_CreateMessageWindow(func_ov011_02133d18(self), &self->choiceMode, 1, 1, 0);
                 Sound_PlayMenuEffect(0xb);
                 func_0210a748(0);
                 self->phase = 3;

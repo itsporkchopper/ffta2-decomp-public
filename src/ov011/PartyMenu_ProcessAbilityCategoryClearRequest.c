@@ -31,7 +31,7 @@ extern s32 Unit_PreviewEquipmentAbilityChange(u8 *, s32);
 extern void Sound_PlayMenuEffect(s32);
 extern void func_ov011_02136310(void *, s32);
 
-s32 func_ov011_02136454(Self *self, s32 n) {
+s32 PartyMenu_ProcessAbilityCategoryClearRequest(Self *self, s32 n) {
     Rec *r = self->rec;
     s32 idx;
     u8 *ent;

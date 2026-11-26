@@ -28,7 +28,7 @@ typedef struct {
 } L8;
 
 extern u8 *PartyMenu_GetSelectedEntry(Self *);
-extern void func_ov011_02134bbc(Self *);
+extern void PartyMenu_ShowAbilityGroupMessagePanel(Self *);
 extern u32 Unit_GetProperty(u8 *, s32);
 extern s32 func_0208ac10(void);
 extern s32 func_020bc1e8(u8 *);
@@ -63,7 +63,7 @@ s32 func_ov011_021376b0(Self *self0) {
     tab->h2 = 0;
     return 0;
 go:
-    func_ov011_02134bbc(self0);
+    PartyMenu_ShowAbilityGroupMessagePanel(self0);
     a5 = (u8)Unit_GetProperty(o, 5);
     a10 = (u8)Unit_GetProperty(o, 0xa);
     if (func_0208ac10() == 3) {

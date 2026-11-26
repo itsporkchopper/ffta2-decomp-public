@@ -7,13 +7,13 @@ typedef struct {
     s8 cnt;
 } Self;
 
-extern void func_ov011_02142aa4(void *);
+extern void PartyMenu_SetEntrySpriteWhiteColor(void *);
 
 void func_ov011_02140d24(Self *self) {
     s32 i = 0;
     goto c;
 b:
-    func_ov011_02142aa4(self->arr[i]);
+    PartyMenu_SetEntrySpriteWhiteColor(self->arr[i]);
     i++;
 c:
     if (i < self->cnt) goto b;

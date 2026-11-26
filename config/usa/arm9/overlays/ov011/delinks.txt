@@ -76,7 +76,7 @@ src/ov011/func_ov011_02134638.c:
     complete
     .text       start:0x02134638 end:0x02134688
 
-src/ov011/func_ov011_02134688.c:
+src/ov011/PartyMenu_TryResumeListHitTesting.c:
     complete
     .text       start:0x02134688 end:0x021346bc
 
@@ -84,7 +84,7 @@ src/ov011/func_ov011_021346bc.c:
     complete
     .text       start:0x021346bc end:0x0213471c
 
-src/ov011/func_ov011_0213471c.c:
+src/ov011/PartyMenu_FreeWindowStorage.c:
     complete
     .text       start:0x0213471c end:0x02134744
 
@@ -108,7 +108,7 @@ src/ov011/PartyMenu_UpdateAuxiliaryItemPanels.c:
     complete
     .text       start:0x021349b0 end:0x021349ec
 
-src/ov011/func_ov011_021349ec.c:
+src/ov011/PartyMenu_CleanupConfiguredWindow.c:
     complete
     .text       start:0x021349ec end:0x02134a6c
 
@@ -124,7 +124,7 @@ src/ov011/func_ov011_02134b1c.c:
     complete
     .text       start:0x02134b1c end:0x02134b48
 
-src/ov011/func_ov011_02136454.c:
+src/ov011/PartyMenu_ProcessAbilityCategoryClearRequest.c:
     complete
     .text       start:0x02136454 end:0x02136528
 
@@ -132,7 +132,7 @@ src/ov011/func_ov011_02134b48.c:
     complete
     .text       start:0x02134b48 end:0x02134bbc
 
-src/ov011/func_ov011_02134bbc.c:
+src/ov011/PartyMenu_ShowAbilityGroupMessagePanel.c:
     complete
     .text       start:0x02134bbc end:0x02134bec
 
@@ -148,7 +148,7 @@ src/ov011/func_ov011_02136528.c:
     complete
     .text       start:0x02136528 end:0x02136648
 
-src/ov011/func_ov011_02137ccc.c:
+src/ov011/PartyMenu_ClearAbilityListLabel.c:
     complete
     .text       start:0x02137ccc end:0x02137d10
 
@@ -172,7 +172,7 @@ src/ov011/func_ov011_02137f44.c:
     complete
     .text       start:0x02137f44 end:0x02137fb0
 
-src/ov011/func_ov011_02137fb0.c:
+src/ov011/PartyMenu_ProcessAbilitySlotSelection.c:
     complete
     .text       start:0x02137fb0 end:0x021380fc
 
@@ -196,7 +196,7 @@ src/ov011/func_ov011_02139660.c:
     complete
     .text       start:0x02139660 end:0x02139740
 
-src/ov011/func_ov011_0213ae54.c:
+src/ov011/PartyMenu_HandleBankedPanelMessage.c:
     complete
     .text       start:0x0213ae54 end:0x0213af3c
 
@@ -240,7 +240,7 @@ src/ov011/func_ov011_02139c00.c:
     complete
     .text       start:0x02139c00 end:0x02139c18
 
-src/ov011/func_ov011_02139cd0.c:
+src/ov011/PartyMenu_AdvanceBankSelection.c:
     complete
     .text       start:0x02139cd0 end:0x02139d20
 
@@ -264,11 +264,11 @@ src/ov011/func_ov011_02138e4c.c:
     complete
     .text       start:0x02138e4c end:0x02138e8c
 
-src/ov011/func_ov011_0213afcc.c:
+src/ov011/PartyMenu_BuildAbilityGroupRows.c:
     complete
     .text       start:0x0213afcc end:0x0213b58c
 
-src/ov011/func_ov011_0213b58c.c:
+src/ov011/PartyMenu_ClearAbilityGroupLabel.c:
     complete
     .text       start:0x0213b58c end:0x0213b5b8
 
@@ -328,7 +328,7 @@ src/ov011/PartyMenu_FindBankedListTouchHit.c:
     complete
     .text       start:0x0213ac3c end:0x0213ac9c
 
-src/ov011/func_ov011_0213ac9c.c:
+src/ov011/PartyMenu_ReleaseBankedPanelResources.c:
     complete
     .text       start:0x0213ac9c end:0x0213ad00
 
@@ -340,7 +340,7 @@ src/ov011/func_ov011_02135ba8.c:
     complete
     .text       start:0x02135ba8 end:0x02135e6c
 
-src/ov011/func_ov011_021370e0.c:
+src/ov011/PartyMenu_UpdateItemLearningRow.c:
     complete
     .text       start:0x021370e0 end:0x02137258
 
@@ -352,7 +352,7 @@ src/ov011/func_ov011_0213a7f4.c:
     complete
     .text       start:0x0213a7f4 end:0x0213a9d4
 
-src/ov011/func_ov011_02135fa0.c:
+src/ov011/PartyMenu_UpdateAbilityCategoryAndHelp.c:
     complete
     .text       start:0x02135fa0 end:0x02136088
 
@@ -416,11 +416,11 @@ src/ov011/func_ov011_0213d278.c:
     complete
     .text       start:0x0213d278 end:0x0213d2c4
 
-src/ov011/func_ov011_0213d2c4.c:
+src/ov011/PartyMenu_ClearBankTabLabel.c:
     complete
     .text       start:0x0213d2c4 end:0x0213d2e0
 
-src/ov011/func_ov011_0213d2e0.c:
+src/ov011/PartyMenu_ClearItemNameLabel.c:
     complete
     .text       start:0x0213d2e0 end:0x0213d2fc
 
@@ -512,7 +512,7 @@ src/ov011/func_ov011_02138ecc.c:
     complete
     .text       start:0x02138ecc end:0x02138fa0
 
-src/ov011/func_ov011_0213d7e4.c:
+src/ov011/PartyMenu_ResolveHelpContentKey.c:
     complete
     .text       start:0x0213d7e4 end:0x0213dad0
 
@@ -592,7 +592,7 @@ src/ov011/func_ov011_0213fe90.c:
     complete
     .text       start:0x0213fe90 end:0x0213ff04
 
-src/ov011/func_ov011_0213e868.c:
+src/ov011/PartyMenu_AdvanceUnitEntryIndex.c:
     complete
     .text       start:0x0213e868 end:0x0213e8f8
 
@@ -608,7 +608,7 @@ src/ov011/func_ov011_021429fc.c:
     complete
     .text       start:0x021429fc end:0x02142aa4
 
-src/ov011/func_ov011_02142aa4.c:
+src/ov011/PartyMenu_SetEntrySpriteWhiteColor.c:
     complete
     .text       start:0x02142aa4 end:0x02142aec
 
@@ -616,7 +616,7 @@ src/ov011/func_ov011_02142aec.c:
     complete
     .text       start:0x02142aec end:0x02142af8
 
-src/ov011/func_ov011_02142b48.c:
+src/ov011/PartyMenu_SetEntrySpriteAlpha.c:
     complete
     .text       start:0x02142b48 end:0x02142b58
 
@@ -628,7 +628,7 @@ src/ov011/func_ov011_0213e984.c:
     complete
     .text       start:0x0213e984 end:0x0213ea98
 
-src/ov011/func_ov011_02142b58.c:
+src/ov011/MenuUnitSprite_CreateAnimationFromEntry.c:
     complete
     .text       start:0x02142b58 end:0x02142c10
 
@@ -864,7 +864,7 @@ src/ov011/func_ov011_0213fd48.c:
     complete
     .text       start:0x0213fd48 end:0x0213fe90
 
-src/ov011/func_ov011_02141340.c:
+src/ov011/PartyMenu_BuildEquipmentSet.c:
     complete
     .text       start:0x02141340 end:0x021414e8
 
@@ -888,7 +888,7 @@ src/ov011/PartyMenu_OpenActionMessageWindow.c:
     complete
     .text       start:0x0213f408 end:0x0213f68c
 
-src/ov011/func_ov011_0213f1fc.c:
+src/ov011/PartyMenu_CreateMessageWindow.c:
     complete
     .text       start:0x0213f1fc end:0x0213f328
 
@@ -896,7 +896,7 @@ src/ov011/PartyMenu_HandleListMessage.c:
     complete
     .text       start:0x021367e4 end:0x02136d0c
 
-src/ov011/func_ov011_0213c79c.c:
+src/ov011/PartyMenu_HandleUnitTypeListMessage.c:
     complete
     .text       start:0x0213c79c end:0x0213ca74
 

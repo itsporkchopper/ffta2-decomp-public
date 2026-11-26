@@ -54,7 +54,7 @@ extern void func_020b0c04(void *, u32);
 extern void UiImage_QueueTextureUpload(void *, s32, void *, s32);
 extern void UiImage_SetPaletteIndex(void *, u32);
 
-s32 func_ov011_021370e0(Self *self, void *a, s32 b, s32 c) {
+s32 PartyMenu_UpdateItemLearningRow(Self *self, void *a, s32 b, s32 c) {
     u8 *tab = self->tab;
     Ent *e = (Ent *)(tab + 0x6a0) + (c + 1);
     Sub *sub = (Sub *)(tab + 0x88) + c;

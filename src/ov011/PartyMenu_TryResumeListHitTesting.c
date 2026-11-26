@@ -10,7 +10,7 @@ typedef struct {
 
 extern void UiObj_SetHitTestEnabled(void *, s32);
 
-void func_ov011_02134688(Self *self) {
+void PartyMenu_TryResumeListHitTesting(Self *self) {
     self->b1fc = self->b1fd;
     if (self->o == 0) {
         return;

@@ -51,7 +51,7 @@ extern void func_ov011_0213ca74(G *);
 extern void func_ov011_0213fd48(G *, s32);
 extern s32 EventScript_IsMapViewMoveDone(void);
 extern void Obj_SetCurrentById(s32);
-extern void func_ov011_02134688(s32);
+extern void PartyMenu_TryResumeListHitTesting(s32);
 extern void func_ov011_0213dc54(G *);
 extern void func_ov011_0213dad0(G *);
 extern s32 func_ov011_0213dc90(G *);
@@ -122,7 +122,7 @@ void func_ov011_02140174(Self *self) {
                 Obj_SetCurrentById(g->wcc);
             }
             if (g->wc8 != 0) {
-                func_ov011_02134688(g->wc8);
+                PartyMenu_TryResumeListHitTesting(g->wc8);
                 g->wc8 = 0;
             }
             self->st = g->b602;

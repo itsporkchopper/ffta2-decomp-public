@@ -28,7 +28,7 @@ extern u32 UnitData_GetProperty(u32, u32, u32);
 extern Prim *SpriteAnim_Create(void *, u32, u32, s32, s32);
 extern void func_0203e0e0(void *, void *);
 
-void func_ov011_02142b58(Ent *self, u32 a) {
+void MenuUnitSprite_CreateAnimationFromEntry(Ent *self, u32 a) {
     G *g = &data_ov011_02143ca8;
     Ent *e = &g->e8[((s8 *)g)[0x145] + 1];
     u32 r;
