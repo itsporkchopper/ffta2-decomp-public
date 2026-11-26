@@ -28,10 +28,10 @@ typedef struct {
 extern u8 data_ov007_02142970;
 extern void MI_CpuCopy8(void *, void *, u32);
 extern void MI_CpuFill8(void *, u32, u32);
-extern u8 func_ov007_021362b4(u32);
+extern u8 MenuWidget_GetCompositePageCount(u32);
 extern void func_020f5ad4(u32, void *, u32);
-extern u8 func_ov007_0213df34(u32, void *, u32);
-extern void func_ov007_0213c9ec(void *);
+extern u8 MenuWidget_BuildEntryGroupDisplayData(u32, void *, u32);
+extern void MenuWidget_ApplyCompositeEntrySaveUpdates(void *);
 extern void ResourceLoad_RequestDestroy(void *);
 extern u32 MenuWidget_BuildPreviewUnitLoadDescriptors(u32, void *, void *, u32);
 extern void *ResourceLoad_Start(void *, u32, void *);
@@ -49,7 +49,7 @@ u32 MenuWidget_ConfigureCompositeMenu(O *o, u32 a1, u32 a2, void *src)
     }
     o->f84 = a1;
     o->f86 = a2;
-    o->f89 = func_ov007_021362b4(o->f84);
+    o->f89 = MenuWidget_GetCompositePageCount(o->f84);
     o->f88 = o->f90[0];
     o->fd0 = 9;
     switch (o->f84) {
@@ -62,7 +62,7 @@ u32 MenuWidget_ConfigureCompositeMenu(O *o, u32 a1, u32 a2, void *src)
     case 8:
     case 9:
         func_020f5ad4(o->f86, (u8 *)o + 0x92, 0);
-        o->fd0 = func_ov007_0213df34(o->f86, (u8 *)o + 0xb0, 0);
+        o->fd0 = MenuWidget_BuildEntryGroupDisplayData(o->f86, (u8 *)o + 0xb0, 0);
         r5 = 3;
         break;
     case 0:
@@ -72,7 +72,7 @@ u32 MenuWidget_ConfigureCompositeMenu(O *o, u32 a1, u32 a2, void *src)
         r5 = 5;
         break;
     }
-    func_ov007_0213c9ec(o);
+    MenuWidget_ApplyCompositeEntrySaveUpdates(o);
     if (o->f100 != 0) {
         ResourceLoad_RequestDestroy(o->f100);
         o->f100 = 0;

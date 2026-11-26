@@ -7,7 +7,7 @@ typedef struct { u8 n; u8 pad; u16 buf[0x201]; E e[3]; } G;
 
 extern void func_ov007_02137fc4(void *p, u16 *a);
 extern void func_020b1834(void *p);
-extern u8 data_ov007_021428e4[];
+extern u8 gMenuWidgetListPresetVisibleRowCountBase[];
 
 void func_ov007_021380c8(u8 *p)
 {
@@ -66,7 +66,7 @@ c2:
 b3:
     e = &post_g->e[i];
     d = e->f6 - b[i];
-    row = data_ov007_021428e4[p[0x84] * 10];
+    row = gMenuWidgetListPresetVisibleRowCountBase[p[0x84] * 10];
     if (d < 0 || e->cnt <= row) {
         e->f4 = 0;
     } else if (d + row >= e->cnt) {

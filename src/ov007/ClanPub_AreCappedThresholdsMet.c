@@ -2,7 +2,7 @@
 
 extern u8 *func_020bd270(void);
 
-BOOL func_ov007_02133120(u16 *p, s32 a, s32 lim)
+BOOL ClanPub_AreCappedThresholdsMet(u16 *p, s32 a, s32 lim)
 {
     s32 v;
     v = a + func_020bd270()[0x25e4];

@@ -4,7 +4,7 @@
 extern u8 *func_020cb288(u32 id);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 ClanPub_CalculateAverageSlotGrowthStage(u8 *e);
-extern BOOL func_ov007_02133120(u16 *p, s32 a, s32 lim);
+extern BOOL ClanPub_AreCappedThresholdsMet(u16 *p, s32 a, s32 lim);
 extern u32 _ffltu(u32 v);
 extern u32 _fdiv(u32 a, u32 b);
 extern u32 ClanPub_CalculateAdjustedGrowthStage(u32 a, u32 id, s32 flag);
@@ -36,7 +36,7 @@ void ClanPub_BuildEntryEvaluationSummary(u8 *out, u32 id, u8 *entry, ClanPubEval
     u8 *slot;
     entryMetadata = func_020cb288(id);
     MI_CpuFill8(out, 0, 6);
-    out[2] = func_ov007_02133120((u16 *)(entry + 0x4c), *(u16 *)(entry + 0x4a), ClanPub_CalculateAverageSlotGrowthStage(entry)) ? 2 : 4;
+    out[2] = ClanPub_AreCappedThresholdsMet((u16 *)(entry + 0x4c), *(u16 *)(entry + 0x4a), ClanPub_CalculateAverageSlotGrowthStage(entry)) ? 2 : 4;
     flag = 0;
     if (flagRecords != 0 && flagRecordCount != 0) {
         i = 0;

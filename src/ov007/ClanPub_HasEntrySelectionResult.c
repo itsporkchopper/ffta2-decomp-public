@@ -2,7 +2,7 @@
 
 extern u8 *gClanPubWindow;
 
-u32 func_ov007_021356e8(void)
+u32 ClanPub_HasEntrySelectionResult(void)
 {
     if (gClanPubWindow == 0) {
         return 0;

@@ -6,8 +6,8 @@ extern G *Battle_GetContext(void);
 extern const char data_0211c670[];
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern void func_ov007_02135680(void);
-extern s32 func_ov007_021356b0(void);
-extern s32 func_ov007_021356e8(void);
+extern s32 ClanPub_CanReadEntrySelectionResult(void);
+extern s32 ClanPub_HasEntrySelectionResult(void);
 extern s32 ClanPub_GetSelectedEntryIndex(void);
 extern void ClanPub_CopyWorkingEntrySlots(u8 *, s32);
 s32 func_0206b758(S *s)
@@ -17,9 +17,9 @@ s32 func_0206b758(S *s)
     if (a != 0) func_ov007_02135680();
     for (;;) {
         Battle_GetContext()->vt->f(1);
-        if (func_ov007_021356b0() != 0) break;
+        if (ClanPub_CanReadEntrySelectionResult() != 0) break;
     }
-    if (func_ov007_021356e8() == 0) {
+    if (ClanPub_HasEntrySelectionResult() == 0) {
         s->f208 = -1;
     } else {
         s->f208 = ClanPub_GetSelectedEntryIndex();

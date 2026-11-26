@@ -12,7 +12,7 @@ extern void UiObj_SetDrawPriority(u8 *p, u32 v);
 extern void UiObj_Destroy(u8 *p);
 extern void UiObj_HideTree(u8 *p);
 extern s32 Stub_ReturnZero(u8 *p, u32 v);
-extern void func_ov007_0213e8a4(u8 *p);
+extern void MenuWidget_UpdateCellOverlayOscillation(u8 *p);
 extern void MenuWidget_StepOscillatingCellOverlayPosition(u8 *p);
 
 s32 MenuWidget_HandleOscillatingCellOverlayMessage(u8 *window, u32 *message)
@@ -48,7 +48,7 @@ s32 MenuWidget_HandleOscillatingCellOverlayMessage(u8 *window, u32 *message)
         lifecycleFlags->f0 = 1;
         break;
     case 8:
-        func_ov007_0213e8a4(window);
+        MenuWidget_UpdateCellOverlayOscillation(window);
         MenuWidget_StepOscillatingCellOverlayPosition(window);
         if (lifecycleFlags->f1) {
             UiObj_HideTree(window);

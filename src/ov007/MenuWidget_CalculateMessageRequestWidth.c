@@ -3,7 +3,7 @@
 extern void Msg_GetString(u32 id, u32 *a, u32 *b);
 extern u32 func_02085498(u32 id, u32 v);
 
-u8 func_ov007_021359e8(u16 id, s32 n)
+u8 MenuWidget_CalculateMessageRequestWidth(u16 id, s32 n)
 {
     u32 b, a;
     s32 i;

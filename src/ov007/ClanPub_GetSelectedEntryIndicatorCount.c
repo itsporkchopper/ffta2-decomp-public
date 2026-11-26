@@ -12,7 +12,7 @@ typedef struct {
 } S;
 extern S *gClanPubWindow;
 
-u32 func_ov007_02135730(void)
+u32 ClanPub_GetSelectedEntryIndicatorCount(void)
 {
     S *p = gClanPubWindow;
     if (p == 0) {

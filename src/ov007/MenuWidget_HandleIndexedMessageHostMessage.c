@@ -38,7 +38,7 @@ extern void UiObj_SetRect(MenuWidgetIndexedMessageHostAccess *a, u32 b, u32 c, u
 extern u32 Stub_ReturnZero(MenuWidgetIndexedMessageHostAccess *a, u32 b);
 extern void UiObj_ShowTree(MenuWidgetIndexedMessageHostAccess *a);
 extern void func_020e5560(u32 a);
-extern u32 func_ov007_02135928(MenuWidgetIndexedMessageHostAccess *a, u32 b, u32 c);
+extern u32 MenuWidget_SubmitMessageIndexRequest(MenuWidgetIndexedMessageHostAccess *a, u32 b, u32 c);
 extern u32 MenuWidget_CreateIndexedMessageRequest(MenuWidgetIndexedMessageHostAccess *a, u32 b, u32 c);
 extern s32 func_020e5490(u32 a);
 extern void func_020e552c(u32 a);
@@ -93,7 +93,7 @@ u32 MenuWidget_HandleIndexedMessageHostMessage(MenuWidgetIndexedMessageHostAcces
         if (window->indexWindow != 0) {
             func_020e5560(window->indexWindow);
         }
-        window->indexWindow = func_ov007_02135928(window, window->variant, window->b85);
+        window->indexWindow = MenuWidget_SubmitMessageIndexRequest(window, window->variant, window->b85);
         if (window->messageWindow != 0) {
             func_020e5560(window->messageWindow);
         }

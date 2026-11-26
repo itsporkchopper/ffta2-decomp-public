@@ -18,7 +18,7 @@ typedef struct {
     MenuWidgetListColumnCountAccess *listState;
 } MenuWidgetListOwnerAccess;
 
-extern u8 data_ov007_021428e4[];
+extern u8 gMenuWidgetListPresetVisibleRowCountBase[];
 extern void func_020b3990(MenuWidgetListColumnCountAccess *w, u32 v);
 extern void UiList_ConfigureGrid(MenuWidgetListColumnCountAccess *w, s32 a, s32 b, s32 c);
 extern void UiList_SetVisibleRowCount(MenuWidgetListColumnCountAccess *w, s32 v);
@@ -31,11 +31,11 @@ void MenuWidget_ConfigureListRecordGrid(MenuWidgetListOwnerAccess *window, MenuW
     s16 tableIndex;
     if (flag != 0) {
         tableIndex = window->idx;
-        func_020b3990(window->listState, data_ov007_021428e4[tableIndex * 10]);
+        func_020b3990(window->listState, gMenuWidgetListPresetVisibleRowCountBase[tableIndex * 10]);
     }
     UiList_ConfigureGrid(window->listState, window->listState->columnCount, (s16)record->valueCount, 0);
     tableIndex = window->idx;
-    visibleRowCount = data_ov007_021428e4[tableIndex * 10];
+    visibleRowCount = gMenuWidgetListPresetVisibleRowCountBase[tableIndex * 10];
     if (visibleRowCount > record->valueCount) {
         visibleRowCount = (s16)record->valueCount;
     }

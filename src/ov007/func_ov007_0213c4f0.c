@@ -29,8 +29,8 @@ typedef struct {
     u32 ff8;
 } O;
 
-extern u16 data_ov007_0214270c[];
-extern u32 data_ov007_0214272c[];
+extern u16 gMenuWidgetChoiceWindowMessageIds[];
+extern u32 gMenuWidgetChoiceWindowCallbackFlags[];
 extern u32 data_02131b88;
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 func_020e6010(void *p);
@@ -47,14 +47,14 @@ void func_ov007_0213c4f0(O *o, u32 k)
     }
     o->fd1 = k;
     s.f28 = (u32)o;
-    s.f24 = data_ov007_0214270c[o->fd1];
+    s.f24 = gMenuWidgetChoiceWindowMessageIds[o->fd1];
     switch (k) {
     case 9:
     case 10:
         data_02131b88 = func_020f4f30(o->f86);
         break;
     }
-    if (data_ov007_0214272c[o->fd1] != 0) {
+    if (gMenuWidgetChoiceWindowCallbackFlags[o->fd1] != 0) {
         s.h0 = 1;
     } else {
         s.f2c = 3;

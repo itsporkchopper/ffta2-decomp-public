@@ -3,7 +3,7 @@
 extern void UiObj_Create(u32 a, u32 b, void *c, void *d);
 extern s32 MenuWidget_HandleOscillatingCellOverlayMessage(u8 *a, u32 *b);
 
-void func_ov007_0213eb1c(u32 a)
+void MenuWidget_CreateOscillatingCellOverlay(u32 a)
 {
     struct { u32 a; u32 b; u32 *c; u32 d; } s;
     s.a = a;

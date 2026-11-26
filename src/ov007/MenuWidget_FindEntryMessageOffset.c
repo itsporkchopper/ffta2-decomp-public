@@ -8,7 +8,7 @@ extern S *func_020cb288(void);
 extern s32 SystemData_GetTable(u32 a);
 extern u8 *func_020cb1d4(u32 a);
 
-u8 func_ov007_0213681c(void)
+u8 MenuWidget_FindEntryMessageOffset(void)
 {
     S *s = func_020cb288();
     s32 i;

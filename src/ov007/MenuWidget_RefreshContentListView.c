@@ -26,7 +26,7 @@ typedef struct {
     u8 pad6[0x3e4 - 0x2f0];
     u8 *viewLists[4];
 } MenuWidgetContentViewAccess;
-extern void func_ov007_02139e98(void *a);
+extern void MenuWidget_ConfigureActiveContentView(void *a);
 extern void func_ov007_02139864(void *a, u32 b);
 extern void MenuWidget_UpdateEntryGroupDisplays(void *a, u32 b);
 extern void MenuWidget_UpdateEntryDetailMessages(void *a, u32 b);
@@ -43,7 +43,7 @@ extern void UiList_InitHitRects(void *a, void *b, u32 c, u32 d);
 void MenuWidget_RefreshContentListView(MenuWidgetContentViewAccess *window) {
     s32 hitRect[4];
     MenuWidgetElementRectAccess *elementRect;
-    func_ov007_02139e98(window);
+    MenuWidget_ConfigureActiveContentView(window);
     if (!window->f1) {
         return;
     }

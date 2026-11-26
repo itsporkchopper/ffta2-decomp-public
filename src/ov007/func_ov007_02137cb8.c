@@ -1,5 +1,5 @@
 #include "types.h"
-extern u8 data_ov007_021428e4[];
+extern u8 gMenuWidgetListPresetVisibleRowCountBase[];
 #pragma opt_loop_invariants off
 u32 func_ov007_02137cb8(u32 a, u32 b)
 {
@@ -7,7 +7,7 @@ u32 func_ov007_02137cb8(u32 a, u32 b)
     u8 i;
     if (a >= 6) return 0;
     if (b >= 7) return 0;
-    row = data_ov007_021428e4 + a * 10;
+    row = gMenuWidgetListPresetVisibleRowCountBase + a * 10;
     i = 0;
     goto cond;
 body:

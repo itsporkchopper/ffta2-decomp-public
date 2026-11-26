@@ -21,7 +21,7 @@ typedef struct {
     u8 pad2[0x9e - 0x9a];
     s16 f9e;
 } W;
-extern u16 data_ov007_021426c2[];
+extern u16 gMenuWidgetContentViewElementIds[];
 extern void *UiElement_FindById(void *a, u32 b);
 extern void UiElement_SetVisibleWithChildren(void *a, u8 b);
 extern void UiList_SetVisibleRowCount(void *a, u32 b);
@@ -32,7 +32,7 @@ extern void MenuWidget_UpdateEntryGroupDisplays(void *a, u32 b);
 extern void MenuWidget_UpdateEntryDetailMessages(void *a, u32 b);
 extern void MenuWidget_HideUnitPreviewsIfDisabled(void *a, u32 b);
 
-void func_ov007_02139e98(S *a) {
+void MenuWidget_ConfigureActiveContentView(S *a) {
     u32 i;
     u8 c = 0;
     W *w;
@@ -55,7 +55,7 @@ body:
             MenuWidget_HideUnitPreviewsIfDisabled(a, 0);
             break;
         }
-        UiElement_SetVisibleWithChildren(UiElement_FindById((u8 *)a + 0x24, data_ov007_021426c2[i]), 0);
+        UiElement_SetVisibleWithChildren(UiElement_FindById((u8 *)a + 0x24, gMenuWidgetContentViewElementIds[i]), 0);
         if (a->p3e4[i] != 0) {
             ((W *)a->p3e4[i])->f98 = 0;
             UiList_SetVisibleRowCount(a->p3e4[i], 0);
@@ -67,7 +67,7 @@ cond:
     if (i < 4) goto body;
     if (a->f1) {
         {
-            void *o = UiElement_FindById((u8 *)a + 0x24, data_ov007_021426c2[a->f87]);
+            void *o = UiElement_FindById((u8 *)a + 0x24, gMenuWidgetContentViewElementIds[a->f87]);
             u8 q = a->f1 ? 1 : 0;
             UiElement_SetVisibleWithChildren(o, q);
         }

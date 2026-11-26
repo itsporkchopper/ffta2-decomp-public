@@ -5,7 +5,7 @@ typedef struct {
 } E;
 extern E data_ov007_021423ab[];
 
-u32 func_ov007_021362b4(u32 i)
+u32 MenuWidget_GetCompositePageCount(u32 i)
 {
     if (i >= 10) {
         return 0;

@@ -1,6 +1,6 @@
 #include "types.h"
 
-u32 func_ov007_02135874(u32 a)
+u32 MenuWidget_GetUnitPreviewAnimationId(u32 a)
 {
     switch (a) {
     case 0:

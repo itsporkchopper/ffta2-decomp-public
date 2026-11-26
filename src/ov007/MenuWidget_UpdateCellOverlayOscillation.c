@@ -5,7 +5,7 @@ extern s16 data_02114774[];
 extern u32 _s32_div_f(u32 a, u32 b);
 extern u8 *UiElement_FindById(u8 *p, u32 n);
 
-void func_ov007_0213e8a4(u8 *p)
+void MenuWidget_UpdateCellOverlayOscillation(u8 *p)
 {
     u32 m;
     u16 ang;

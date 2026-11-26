@@ -2,7 +2,7 @@
 extern u8 *Battle_GetContext(void);
 extern u8 *UnitActor_FindByUnit(u8 *a, s32 b);
 extern s32 UnitActor_GetAnimationId(void);
-extern s32 func_ov007_02135874(s32 a);
+extern s32 MenuWidget_GetUnitPreviewAnimationId(s32 a);
 extern s32 func_02065f28(s32 a);
 extern s32 func_0206e510(s32 a, s32 b);
 extern void UnitActor_QueueAnimationByUnit(s32 a, s32 b, s32 c, s32 d, s32 e);
@@ -16,7 +16,7 @@ void func_0206e544(s32 a, s32 b, s32 c, s32 d)
     if (h == 0) return;
     cur = UnitActor_GetAnimationId();
     if (c != 0) {
-        want = func_ov007_02135874(b);
+        want = MenuWidget_GetUnitPreviewAnimationId(b);
     } else {
         want = func_0206e510(b, func_02065f28(a));
     }

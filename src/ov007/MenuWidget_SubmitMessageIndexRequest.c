@@ -20,7 +20,7 @@ extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 func_020e5f60(void *p);
 extern void func_020e5354(void);
 
-u32 func_ov007_02135928(u32 a, u32 sel, u16 h)
+u32 MenuWidget_SubmitMessageIndexRequest(u32 a, u32 sel, u16 h)
 {
     S s;
     u32 r;

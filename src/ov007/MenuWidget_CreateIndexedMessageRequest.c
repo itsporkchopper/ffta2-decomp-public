@@ -22,7 +22,7 @@ extern u32 func_020e6010(void *p);
 extern void func_020e5354(void);
 extern void UiTextPanel_SetGroupOffset(u32 a, u32 b, u32 c);
 extern void UiTextPanel_Show(u32 a, u32 b, u32 c, u32 d);
-extern u8 func_ov007_021359e8(u32 a, u32 b);
+extern u8 MenuWidget_CalculateMessageRequestWidth(u32 a, u32 b);
 
 u32 MenuWidget_CreateIndexedMessageRequest(u8 *host, u32 mode, u16 messageId)
 {
@@ -50,14 +50,14 @@ u32 MenuWidget_CreateIndexedMessageRequest(u8 *host, u32 mode, u16 messageId)
     requestStorage.g3 = 1;
     switch (mode) {
     case 0:
-        requestStorage.f14 = func_ov007_021359e8(0xa7f8, 0x41);
+        requestStorage.f14 = MenuWidget_CalculateMessageRequestWidth(0xa7f8, 0x41);
         if (requestStorage.f14 < 0xf8) {
             requestStorage.f14 = 0xf8;
         }
         requestStorage.f15 = 0x38;
         break;
     case 1:
-        requestStorage.f14 = func_ov007_021359e8(0xa410, 0x48);
+        requestStorage.f14 = MenuWidget_CalculateMessageRequestWidth(0xa410, 0x48);
         if (requestStorage.f14 < 0xf8) {
             requestStorage.f14 = 0xf8;
         }

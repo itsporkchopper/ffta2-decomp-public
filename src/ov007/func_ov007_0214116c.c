@@ -49,8 +49,8 @@ extern void UiTextPanel_Show(u32 a, u32 b, u32 c, u32 d);
 extern u32 MenuWidget_CreateItemIconTextList(u32 a, u32 b);
 extern u32 MenuWidget_CreateTextPanelHost(u32 a, u32 b, u32 c);
 extern u32 func_ov007_0213ef98(u32 a);
-extern u32 func_ov007_0213eb1c(u32 a);
-extern u32 func_ov007_0213ee20(u32 a);
+extern u32 MenuWidget_CreateOscillatingCellOverlay(u32 a);
+extern u32 MenuWidget_CreateCellOverlay(u32 a);
 extern void func_ov007_0213e984(u32 a, u32 b);
 extern void func_ov007_0213ecbc(u32 a, u32 b);
 extern void func_ov007_02140eb8(P *p, s32 a, u32 b);
@@ -141,9 +141,9 @@ u32 func_ov007_0214116c(P *p, M *m)
             p->obj[1] = MenuWidget_CreateItemIconTextList(p->f86, r4);
             p->obj[2] = MenuWidget_CreateTextPanelHost(0x233b, p->f86 != 0xffff, r4);
             p->obj[0] = func_ov007_0213ef98(r4);
-            p->obj[3] = func_ov007_0213eb1c(r4);
+            p->obj[3] = MenuWidget_CreateOscillatingCellOverlay(r4);
             func_ov007_0213e984(p->obj[3], 0);
-            p->obj[4] = func_ov007_0213ee20(r4);
+            p->obj[4] = MenuWidget_CreateCellOverlay(r4);
             func_ov007_0213ecbc(p->obj[4], 0);
             func_ov007_02140eb8(p, p->f704, 0);
         }

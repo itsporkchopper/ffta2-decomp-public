@@ -4,7 +4,7 @@ extern u8 data_ov007_02142970;
 extern void func_020f5ee4(u32);
 extern void func_020f5fc0(u32);
 
-void func_ov007_0213c9ec(u8 *o)
+void MenuWidget_ApplyCompositeEntrySaveUpdates(u8 *o)
 {
     if (data_ov007_02142970 != 0) return;
     switch (o[0x84]) {

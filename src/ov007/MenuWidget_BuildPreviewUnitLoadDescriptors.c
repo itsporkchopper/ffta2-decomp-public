@@ -22,7 +22,7 @@ typedef struct {
 } MenuWidgetPreviewUnitLoadDescriptor;
 
 extern u32 MenuWidget_CollectEntryPreviews(u32 a, MenuWidgetEntryPreviewUnitAccess *buf, u32 n);
-extern u32 func_ov007_02135874(u32 v);
+extern u32 MenuWidget_GetUnitPreviewAnimationId(u32 v);
 
 #pragma opt_strength_reduction off
 u8 MenuWidget_BuildPreviewUnitLoadDescriptors(u32 entrySourceKey, MenuWidgetPreviewUnitLoadDescriptor *descriptors, MenuWidgetPreviewUnitLoadPayload *payloads, u32 descriptorLimit)
@@ -46,7 +46,7 @@ body:
             MenuWidgetPreviewUnitLoadPayload *payload;
             payloads[nonzeroUnitCount].unit = *(u32 *)(firstUnitBase + previewIndex * 32);
             payload = &payloads[nonzeroUnitCount];
-            payload->h4 = func_ov007_02135874(((u8 *)&previews[0].b5)[previewIndex * 32]);
+            payload->h4 = MenuWidget_GetUnitPreviewAnimationId(((u8 *)&previews[0].b5)[previewIndex * 32]);
             payload->b6 = 4;
             payload->lo = 0;
             payload->hi = 1;

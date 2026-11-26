@@ -49,7 +49,7 @@ extern void *MenuWidget_CreateListSelectionHost(u32, void *, u32);
 extern void MenuWidget_CloseTree(void *);
 extern s32 func_020f71e4(O *);
 extern void *MenuWidget_CreateCompositeMenu(u32, u32, void *, u32);
-extern s32 func_ov007_0213df34(u32, void *, s32);
+extern s32 MenuWidget_BuildEntryGroupDisplayData(u32, void *, s32);
 extern void func_020f65f8(void *);
 extern void func_020e639c(void);
 extern void func_020f6cc0(void *, u32);
@@ -131,9 +131,9 @@ s32 func_020f7274(O *o, u32 st)
         s32 r4;
         u32 r5;
         r4 = 1;
-        o->b80 = func_ov007_0213df34(data_02131b7c[0].p->h4, o->b88 + 0x20 - 0 , 0);
+        o->b80 = MenuWidget_BuildEntryGroupDisplayData(data_02131b7c[0].p->h4, o->b88 + 0x20 - 0 , 0);
         if (data_02131b7c[0].p->b3 == 4) r4 = 0;
-        if (r4 != 0 && o->b80 != 0) func_ov007_0213df34(data_02131b7c[0].p->h4, (u8 *)o + 0xa8, 1);
+        if (r4 != 0 && o->b80 != 0) MenuWidget_BuildEntryGroupDisplayData(data_02131b7c[0].p->h4, (u8 *)o + 0xa8, 1);
         func_020f65f8((u8 *)o + 0xa8);
         if (r4 != 0) {
             switch (o->b80) {

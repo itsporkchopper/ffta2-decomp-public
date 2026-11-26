@@ -25,7 +25,7 @@ extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
 #pragma opt_rotateloops off
-u32 func_ov007_0213df34(u32 a, void *out, s32 flag)
+u32 MenuWidget_BuildEntryGroupDisplayData(u32 a, void *out, s32 flag)
 {
     R r;
     u8 q[4];
