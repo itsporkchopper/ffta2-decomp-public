@@ -1,0 +1,35 @@
+{
+  "status": "PASS_GUARDED_ANONYMOUS_INSTALL",
+  "reviewed_main": "dc2904a561320bb2a7b481bd2c3a370c21866ab0",
+  "reviewed_stage": "5508b1fafee5b7b56939dc39331a969df6abd957",
+  "preview_sha256": "f17da5c1684ea4065ed6734a92c04d1e130275abba600607ae47f2b3c8f544ba",
+  "installer_sha256": "479f75ac27d6607a75eb5dd11ed5d76e895049f26c4e34be34be1b14334eed0b",
+  "approved_insertion": "data_ov007_021428e7 kind:data(any) addr:0x021428e7",
+  "accepted_sha256": "9816ff8999d2ef014086b18a27613c0f7e777279f62eace29a103c82ca18fc92",
+  "fixture_sha256": "f64e689d440d2cb660039a6e8c3bab072c9a4b477ed96e86c4a68e43a37dcd09",
+  "native_receipt_sha256": "c4f2dde1a404bb282ea90cc3b17ae05439fcd341c1681844162322df21a27cb9",
+  "required_exact_boundaries": [
+    {
+      "old": "data_ov007_021428e6",
+      "tail": "data_ov007_021428e7",
+      "head_bytes": 1,
+      "tail_bytes": 2,
+      "section": ".data"
+    }
+  ],
+  "anonymous_install_authority": 1,
+  "alias_authority": 0,
+  "required_before_alias": [
+    "Actual installed DSD/normalized relocs/storage and all3-byte+successor lookup proof",
+    "Anonymous intermediate538-export linked-bounds and original-ROM equality",
+    "Exact one-head-alias-only composition and final native/full-ROM538-export gate"
+  ],
+  "whole3_hold_preserved": true,
+  "tail2_classified": false,
+  "current_fixture_proofs_sha256": "7d69e3a3e031703653f80273ac1ec054ceefdeed7ee6f5064e12ded154e0741b",
+  "source_bridge_review_sha256": "5955757e1ded1e2781229e1e8a47c1ffbc0c02a2ac81ab4f66adf7c3fd833d36",
+  "guard_audit_sha256": "4dfff2c842df8aef4502c9389c0b7c5d1c190ddd21e9f14f3866621245004b85",
+  "evidence_sha256": "733dd55c3698ac43930e66e635717bb3a4cc269860c8d2676ac4a768b7adbb25",
+  "fixes": [],
+  "reviewer_actions": "Read-only current source/config/Git/native/original and existing ELF evidence; ignored evidence writes only; no DSD/compiler/native/cache/production action."
+}

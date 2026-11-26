@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "main": "dc2904a561320bb2a7b481bd2c3a370c21866ab0",
+  "stage": "7182ea00796d35426706438e1042bcef9eacf245",
+  "install_receipt_sha256": "e4976e551f734fa11d0a08b61117357b5f92a7de7af2a23f03fdfb1b99edf297",
+  "fixture_sha256": "f64e689d440d2cb660039a6e8c3bab072c9a4b477ed96e86c4a68e43a37dcd09",
+  "symbols_sha256": "2a990b8984493cacac2a58d282d97cec4d2099124f5877634e100686f035e5c6",
+  "objects_byte_equal_to_reviewed_fixture": 296,
+  "normalized_relocations_equal_to_baseline": 1731,
+  "all_byte_and_successor_lookups": {
+    "before": [
+      "data_ov007_021428e6",
+      "data_ov007_021428e6 + 0x1",
+      "data_ov007_021428e6 + 0x2",
+      "gMenuWidgetListPresetTextVariantCountBase"
+    ],
+    "after": [
+      "data_ov007_021428e6",
+      "data_ov007_021428e7",
+      "data_ov007_021428e7 + 0x1",
+      "gMenuWidgetListPresetTextVariantCountBase"
+    ]
+  }
+}

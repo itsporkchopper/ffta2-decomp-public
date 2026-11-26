@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "accepted_sha256": "9816ff8999d2ef014086b18a27613c0f7e777279f62eace29a103c82ca18fc92",
+  "reviewed_main": "dc2904a561320bb2a7b481bd2c3a370c21866ab0",
+  "reviewed_anonymous_stage": "7182ea00796d35426706438e1042bcef9eacf245",
+  "installed_dsd_sha256": "5a650f63843999ddb7145ab00ebcdff089c17533e60407b4cb7230f5c1c9e0c3",
+  "anonymous_rom_sha256": "d2ce5231307a56081b0543a9838c8b9bd8710dd4915b3d46963f416c64373d44",
+  "anonymous_exports_sha256": "c9bc059d6cb2c06b8d2fc06b399f6cec5f7a8910c331f2b4294b5435830c508b",
+  "proofs_sha256": "99c2df33b578c1e8e437ed101470e02254f50bbe1cc2631eb4921eccaaf0d0a6",
+  "head_alias_authority": 1,
+  "alias_pairs": [
+    [
+      "data_ov007_021428e6",
+      "gMenuWidgetListPresetFirstRecordType"
+    ]
+  ],
+  "required_anonymous_tail": "data_ov007_021428e7",
+  "required_unchanged_exports": 538,
+  "whole3_hold_preserved": true,
+  "tail_semantics": "unclassified",
+  "limits": [
+    "Single exact head alias only; tail anonymous",
+    "All original biased expressions/types/ABI retained",
+    "Root sole-native and final original-ROM/538-export gate required after alias"
+  ],
+  "reviewer_actions": "Read-only current installed artifacts, full ELF exports and ROM comparison; no build/compiler/DSD/native/Git mutation."
+}

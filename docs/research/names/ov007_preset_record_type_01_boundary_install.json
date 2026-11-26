@@ -1,0 +1,65 @@
+{
+  "status": "APPLIED",
+  "main": "dc2904a561320bb2a7b481bd2c3a370c21866ab0",
+  "stage": "5508b1fafee5b7b56939dc39331a969df6abd957",
+  "symbols_path": "config/usa/arm9/overlays/ov007/symbols.txt",
+  "before_sha256": "497156eeaa15dcf9368e469b1fc5bbb085fbf5ff6a960b2434f133f31543ab6f",
+  "after_sha256": "2a990b8984493cacac2a58d282d97cec4d2099124f5877634e100686f035e5c6",
+  "installer_sha256": "479f75ac27d6607a75eb5dd11ed5d76e895049f26c4e34be34be1b14334eed0b",
+  "tracked_roots": [
+    "040000 tree 623f40ada4d0e59161b8d71cedeb25eb5dad8799\tconfig",
+    "040000 tree fddc9909fac51b6656ac462997b5d1ae013440b8\tinclude",
+    "040000 tree c8f202952fd0900fdb54f9953a0cebaf5b9e70d1\tsrc",
+    "040000 tree 148b52416b657ddac31c1f2debb4c76d65774abd\ttools"
+  ],
+  "input_sha256": {
+    "build/research/names/naming-pass1/ov007_clan_preset_round_01/boundary_dsd_fixture/receipt.json": "f64e689d440d2cb660039a6e8c3bab072c9a4b477ed96e86c4a68e43a37dcd09",
+    "build/research/names/naming-pass1/ov007_clan_preset_round_01/boundary_native/receipt.json": "c4f2dde1a404bb282ea90cc3b17ae05439fcd341c1681844162322df21a27cb9",
+    "build/research/names/naming-pass1/ov007_widget_flow_round_01/boundary_current_source_bridge_dc2904a5.json": "f775089b03c7bc9d48b0cc87d8dec07452e8cc6d0411e7731a00cff445836f74",
+    "build/research/names/naming-pass1/ov007_widget_flow_round_01/linked_baseline_dc2904a5.json": "58a9b121e67d16ad64fbfcc85d3d7d01574c965f91e9783550fa74323e8d08ee",
+    "build/research/names/naming-pass1/ov007_widget_flow_round_01/boundary_independent_review8/verdict.json": "255f7f1a3806eedd0f70084a518cf5593f23b54d245c87759c76163f8a60f9f7",
+    "build/research/names/naming-pass1/ov007_widget_flow_round_01/boundary_independent_review8/requirements.json": "09fb7b562cdc71e84597a3da8fcccd595b9745f35b510d4b042bddb114dd9796",
+    "docs/research/names/ov007_widget_flow_01_boundary_candidate_names.tsv": "9816ff8999d2ef014086b18a27613c0f7e777279f62eace29a103c82ca18fc92"
+  },
+  "inserted": "data_ov007_021428e7 kind:data(any) addr:0x021428e7",
+  "objects": 296,
+  "relocations": 1731,
+  "before_exports": {
+    "data_ov007_021428e6": [
+      "021428e6 00000003 N data_ov007_021428e6"
+    ],
+    "gMenuWidgetListPresetTextVariantCountBase": [
+      "021428e9 00000001 N gMenuWidgetListPresetTextVariantCountBase"
+    ]
+  },
+  "lookups": {
+    "before": [
+      "data_ov007_021428e6",
+      "data_ov007_021428e6 + 0x1",
+      "data_ov007_021428e6 + 0x2",
+      "gMenuWidgetListPresetTextVariantCountBase"
+    ],
+    "after": [
+      "data_ov007_021428e6",
+      "data_ov007_021428e7",
+      "data_ov007_021428e7 + 0x1",
+      "gMenuWidgetListPresetTextVariantCountBase"
+    ]
+  },
+  "qualified_relocation": "from:0x021361d4 kind:load to:0x021428e6 module:overlay(7)",
+  "relocations_sha256": "f61688254042afaaa127cd20200634757765e150328e21ae6ee145ccf1bded37",
+  "original_overlay_sha256": "02d44a06317e25631cad5ae9f20a7053da0d309b31664aa9dc6aeee472677e94",
+  "literal_value": "0x021428e6",
+  "sources": {
+    "asm_sha256": "c20855340756afab90cd7defc6a39ecb225d7491dd728cb04a0ebdda6b0d6985",
+    "source_sha256": {
+      "src/ov007/MenuWidget_GetTextChoiceCount.c": "1b1fdd6270f91e073038210d40284116aeb660768b44635b925f0961a408be97",
+      "src/ov007/func_ov007_021361a4.c": "13ec44a977d4fce06ed44b1598a9d3fb65f8a7c10b0c5cf6d047f27075a165ed",
+      "src/ov007/func_ov007_02137d14.c": "d16d3701ebee0e9d4f5c6542c1746265ce4e83a8b033a95f312143cb65d6c6d8",
+      "src/ov007/MenuWidget_HandleTextChoiceMessage.c": "7cd2f6fbb2464760c1a4e6511a79e661a7c57b9ae60fb3d6151b4bf05322c7b4",
+      "src/ov007/MenuWidget_GetListPresetView.c": "a2426850b0fb108c93e3b652ae57080fbdf08ff0459e119e01f5ba67d3669458"
+    }
+  },
+  "review_sha256": "32896b4a3f62b36eeacb27068a535977096784b10e4230c2e67b4d917a5eb74c",
+  "preview_sha256": "f17da5c1684ea4065ed6734a92c04d1e130275abba600607ae47f2b3c8f544ba"
+}

@@ -1,0 +1,37 @@
+{
+  "base_head": "7182ea00796d35426706438e1042bcef9eacf245",
+  "input_pins": {
+    "docs/research/names/ov007_widget_flow_01_boundary_candidate_names.tsv": {
+      "table": "9816ff8999d2ef014086b18a27613c0f7e777279f62eace29a103c82ca18fc92",
+      "verdict": "0311d84c10e635189d5997b2cf9612162f85ec126c0152886a1ca9816bffc014"
+    }
+  },
+  "accepted_sha256": "9816ff8999d2ef014086b18a27613c0f7e777279f62eace29a103c82ca18fc92",
+  "aliases": 1,
+  "moved": {},
+  "rewritten": {
+    "config/usa/arm9/overlays/ov007/symbols.txt": {
+      "projected_path": "config/usa/arm9/overlays/ov007/symbols.txt",
+      "before": "2a990b8984493cacac2a58d282d97cec4d2099124f5877634e100686f035e5c6",
+      "after": "9da2d88328fe6be7d07b38e4275dae2bc1a00448b33209b27b217fe71ff6e916",
+      "tokens": 1
+    },
+    "src/ov007/func_ov007_021361a4.c": {
+      "projected_path": "src/ov007/func_ov007_021361a4.c",
+      "before": "13ec44a977d4fce06ed44b1598a9d3fb65f8a7c10b0c5cf6d047f27075a165ed",
+      "after": "5092f0e461bad02a174854cfe430c85d1a3945027beda87fdf608f1bd9e58e69",
+      "tokens": 2
+    }
+  },
+  "native": [
+    {
+      "owner": "func_ov007_021361a4",
+      "path": "src/ov007/func_ov007_021361a4.c",
+      "sha256": "5092f0e461bad02a174854cfe430c85d1a3945027beda87fdf608f1bd9e58e69",
+      "log_sha256": "17bc79c586c3aa6d7d87c10a95d1bd88036750466da81240fbfedcaff4cff93c",
+      "exit_code": 0
+    }
+  ],
+  "projected_only": [],
+  "registry_sha256": "34a1069586407d605ad1d1ec1c3724b82ef212f4b6c9db217117cb82ff0b008d"
+}

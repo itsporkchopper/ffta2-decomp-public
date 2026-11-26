@@ -1235,3 +1235,20 @@ data exports. The scope inventory counted 11,651 primary bindings across
 the alias batch.
 [ROM verification](ov007_widget_flow_01_full_gate.json)
 [Preset split consumer source bridge](ov007_widget_flow_01_boundary_source_bridge.json)
+
+## OV007 initial preset record type
+
+The first byte of the original three-byte preset owner is
+`gMenuWidgetListPresetFirstRecordType`. Its two-byte tail remains anonymous,
+and the adjacent text-variant count byte keeps its bounds. The original
+stride-ten access and record-index bias are preserved.
+
+The guarded insertion preserved the allocated bytes and 1,731 relocations.
+The installed 296 objects matched the reviewed DSD fixture. The anonymous
+stage matched the original ROM byte for byte and preserved all 538 tracked
+exports with the reviewed bounds before the one-byte name was applied.
+[Guard review](ov007_preset_record_type_01_guard_review.json)
+[Boundary installation](ov007_preset_record_type_01_boundary_install.json)
+[Installed DSD verification](ov007_preset_record_type_01_installed_dsd.json)
+[Anonymous ROM verification](ov007_preset_record_type_01_intermediate_rom.json)
+[Alias review](ov007_preset_record_type_01_alias_review.json)

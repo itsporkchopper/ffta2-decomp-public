@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "main": "dc2904a561320bb2a7b481bd2c3a370c21866ab0",
+  "intermediate_stage": "7182ea00796d35426706438e1042bcef9eacf245",
+  "landed_main": false,
+  "build_session": 37613,
+  "build_exit": 0,
+  "byte_cmp_exit": 0,
+  "rom_sha1": "7ec7646c527be6af87e3c7ab0ed454f952842001",
+  "checked_exports_count": 538,
+  "split_exports": {
+    "gMenuWidgetListPresetTextVariantCountBase": "021428e9 00000001 N gMenuWidgetListPresetTextVariantCountBase",
+    "data_ov007_021428e6": "021428e6 00000001 N data_ov007_021428e6",
+    "data_ov007_021428e7": "021428e7 00000002 N data_ov007_021428e7"
+  },
+  "split_sections": {
+    "gMenuWidgetListPresetTextVariantCountBase": "021428e9 g     O OV007\t00000001 gMenuWidgetListPresetTextVariantCountBase",
+    "data_ov007_021428e6": "021428e6 g     O OV007\t00000001 data_ov007_021428e6",
+    "data_ov007_021428e7": "021428e7 g     O OV007\t00000002 data_ov007_021428e7"
+  },
+  "linked_object_sha256": "d71152f9bfcb661becd9df3be008e84bf2c2ed0b1fdeed6174107a2eab938e23",
+  "installed_dsd_sha256": "5a650f63843999ddb7145ab00ebcdff089c17533e60407b4cb7230f5c1c9e0c3",
+  "installation_sha256": "e4976e551f734fa11d0a08b61117357b5f92a7de7af2a23f03fdfb1b99edf297",
+  "checked_exports_sha256": "c9bc059d6cb2c06b8d2fc06b399f6cec5f7a8910c331f2b4294b5435830c508b",
+  "build_log_sha256": "17d619f86d3da12c74cd9dba832c29549d983eb547bf2eb495859ff98e01fb31"
+}
