@@ -142,3 +142,5 @@ The [Name Entry window and transition ROM gate](name_entry_remaining_01_gate.jso
 The [combined Name Entry, Staff Roll, and OV012 data ROM gate](ov012_ov015_name_entry_scope_gate.json) passed at `d1591a35`. All 26 affected source hashes and 29 linked data exports match their proofs.
 
 [Name Entry input table research](ov012_input_tables_01_held.tsv) records two address anchors within mixed records. The [CharaMake BSS preview](ov012_charamake_bss_01_dsd_preview.json) verified the proposed four-byte pointer boundary in isolated DSD fixtures.
+
+[CharaMake state pointer](ov012_charamake_bss_01_evidence.md) records the reviewed four-byte pointer and separate anonymous tail. All three affected functions matched natively.

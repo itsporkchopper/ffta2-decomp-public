@@ -1,0 +1,11 @@
+{
+  "failed_helper": {
+    "path": "build/research/names/naming-pass1/ov012_charamake_bss_01/author/freeze_single_literal_consumer_guard.py",
+    "sha256": "bfd58338a90063e9023c9c2fe1275cbea00459c585c7daa29a80c6d1c0b7bd14",
+    "bytes": 21246
+  },
+  "actual_exit_code": 1,
+  "completed": "All3 current source/native pins,21namespace/image scans,3base literals,tail/cut/source-reference checks and source inverses;Get envelope hash checked",
+  "cause": "Expected onePC load per configured literal pool record;Get actually uses that word3times,Release2,StateStep1",
+  "correction": "Derive all6 actual PC-load consumers and their first32-bit offset0 memory accesses. Configured literal count remains3. No source/DSD/compiler/native changes."
+}

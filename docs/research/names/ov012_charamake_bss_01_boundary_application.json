@@ -1,0 +1,7 @@
+{
+  "status": "APPLIED",
+  "head": "b038898a170c145d07219c10e12b35cebab202ca",
+  "before_sha256": "3898170219745c0a9046fc3908279531ee063171d4a09dd388925ebefe33ddbc",
+  "after_sha256": "3f9fe079a1349fe6dca4648282094dced2a21be133e53417487a3d41a2c083fc",
+  "inserted": "data_ov012_021375c4 kind:bss addr:0x021375c4"
+}

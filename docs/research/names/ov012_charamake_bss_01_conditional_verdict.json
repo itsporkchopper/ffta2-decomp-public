@@ -1,0 +1,36 @@
+{
+  "status": "PASS_CONDITIONAL_PLAN_ONLY",
+  "decision": "SUPPORT_EXACT_FOUR_BYTE_STATE_POINTER_WITH_REQUIRED_ANONYMOUS_TAIL_BOUNDARY",
+  "semantic_blockers": [],
+  "name_fixes": 0,
+  "named_pointer_bytes": 4,
+  "anonymous_tail_bytes": 4,
+  "reviewed": {
+    "path": "build/research/names/naming-pass1/ov012_charamake_bss_01/independent_review8/reviewed.tsv",
+    "sha256": "468bdc6644c153c61a9953b9651594dab3e92910774da124022d64badf46791d",
+    "bytes": 407
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ov012_charamake_bss_01/independent_review8/proofs.json",
+    "sha256": "67c127dcb1516cb41473a12d94375b1332fd20d174c0404196910d2e93bfa4f7",
+    "bytes": 19578
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/ov012_charamake_bss_01/independent_review8/report.md",
+    "sha256": "1cf468bfd4d7b37778b7efcedd47db7c6fbb51a6d37f47053d7a8bafebd9a3a8",
+    "bytes": 2309
+  },
+  "requirements": {
+    "path": "build/research/names/naming-pass1/ov012_charamake_bss_01/independent_review8/requirements.json",
+    "sha256": "b2b8b123102d3fb126f86eceb062343ca21cdd804cb337e3b471945c6fc238fd",
+    "bytes": 3107
+  },
+  "application_authorized": false,
+  "remaining_conditions": [
+    "Root exact one-row guarded insertion operation with explicit resolved naming --root,pinned current table/source/reloc/delink/history inputs,unused tail token,no tail target,and compare-before-atomic-write;review its exact helper/dry-run pins before production.",
+    "Apply boundary first,then tools/rename.py ordinary alias;never apply whole8-byte alias alone.",
+    "After application:exact full production projection,three actual native matches,linked exports/relocations,selftests and original-ROM gate;Root owns them."
+  ],
+  "installed_DSD_fixture_verified": true,
+  "new_ROM_gate_claimed": false
+}

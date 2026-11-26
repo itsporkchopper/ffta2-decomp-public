@@ -1,0 +1,62 @@
+{
+  "base_head": "a6b8ce695af95fa15b006081aecf436079fc3ef9",
+  "input_pins": {
+    "build/research/names/naming-pass1/ov012_charamake_bss_01/independent_review8/reviewed.tsv": {
+      "table": "468bdc6644c153c61a9953b9651594dab3e92910774da124022d64badf46791d",
+      "verdict": "48a4a77b6a1060c9a16b49bce44b01553e82e53923228767d66094500612d973"
+    }
+  },
+  "accepted_sha256": "468bdc6644c153c61a9953b9651594dab3e92910774da124022d64badf46791d",
+  "aliases": 1,
+  "moved": {},
+  "rewritten": {
+    "config/usa/arm9/overlays/ov012/symbols.txt": {
+      "projected_path": "config/usa/arm9/overlays/ov012/symbols.txt",
+      "before": "3f9fe079a1349fe6dca4648282094dced2a21be133e53417487a3d41a2c083fc",
+      "after": "33d0994a60c17464813b79199836da1127d5211f64697c9d360774964509c5be",
+      "tokens": 1
+    },
+    "src/ov012/CharaMake_GetOrCreateState.c": {
+      "projected_path": "src/ov012/CharaMake_GetOrCreateState.c",
+      "before": "103077a59158621ddea4c70ee2e6f7d32d3e6c5534f750fdad7e49b758d4a8b7",
+      "after": "46671f3699e276962130e1a190f5b413402e52e3b92a60a59318645e1d9c84f3",
+      "tokens": 4
+    },
+    "src/ov012/CharaMake_ReleaseState.c": {
+      "projected_path": "src/ov012/CharaMake_ReleaseState.c",
+      "before": "a033201ae19ca2546fcba71bfdfb45a45f031ac36eb0380de4cf461eada6e691",
+      "after": "848fb1afe94ac8b29b8f189316f8f6699cb19436ac33b56e2b7e1742fbdf7ad4",
+      "tokens": 3
+    },
+    "src/ov012/CharaMake_StateStep.c": {
+      "projected_path": "src/ov012/CharaMake_StateStep.c",
+      "before": "3f4c589a51f68edc7edcf81b509c423ab53325411cf09b4e67a4806d0b748326",
+      "after": "121a54bec59b40bcdace5f0209afe4903a3120eb8bd1d0d027097c80955e182b",
+      "tokens": 2
+    }
+  },
+  "native": [
+    {
+      "owner": "CharaMake_GetOrCreateState",
+      "path": "src/ov012/CharaMake_GetOrCreateState.c",
+      "sha256": "46671f3699e276962130e1a190f5b413402e52e3b92a60a59318645e1d9c84f3",
+      "log_sha256": "22217a45e417f8d52e7938728183f4e72995abb0d2a02da221f320eb09dbe972",
+      "exit_code": 0
+    },
+    {
+      "owner": "CharaMake_ReleaseState",
+      "path": "src/ov012/CharaMake_ReleaseState.c",
+      "sha256": "848fb1afe94ac8b29b8f189316f8f6699cb19436ac33b56e2b7e1742fbdf7ad4",
+      "log_sha256": "e0f784dba641260a4b88d9dc3c2ff378c67a5ac6dda7b1cc269fe87be352c792",
+      "exit_code": 0
+    },
+    {
+      "owner": "CharaMake_StateStep",
+      "path": "src/ov012/CharaMake_StateStep.c",
+      "sha256": "121a54bec59b40bcdace5f0209afe4903a3120eb8bd1d0d027097c80955e182b",
+      "log_sha256": "fffad9ea35851e17e6066795844bd6eda037b2148665c4d1864d7ac4de613ddf",
+      "exit_code": 0
+    }
+  ],
+  "registry_sha256": "04eea64b5f7f8fc155cca1695c884490948d03c0568439b20ac46b39d27c8f32"
+}

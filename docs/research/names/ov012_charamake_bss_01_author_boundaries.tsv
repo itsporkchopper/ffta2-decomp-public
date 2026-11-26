@@ -1,0 +1,2 @@
+module	old_symbol	proposed_name	start	end	proved_bytes	anonymous_boundary	exact_insert_row	unknown_tail_end
+ov012	data_ov012_021375c0	gCharaMakeState	0x021375c0	0x021375c4	4	data_ov012_021375c4	data_ov012_021375c4 kind:bss addr:0x021375c4	0x021375c8

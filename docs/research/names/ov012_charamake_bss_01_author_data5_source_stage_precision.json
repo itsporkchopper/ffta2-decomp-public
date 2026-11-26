@@ -1,0 +1,41 @@
+{
+  "original_stopped_helper": {
+    "path": "build/research/names/naming-pass1/ov012_charamake_bss_01/author/freeze_initial_stale_source_guard.py",
+    "sha256": "013b1bb1912de0a21d4a509babe7572b759d49e0e616a77c298ae0114df175f9",
+    "bytes": 19183
+  },
+  "actual_exit_code": 1,
+  "stopped_at": "Third selected source-hash guard, before namespace/ROM/proposal generation;0compiler",
+  "original_certified_source": {
+    "path": "build/research/names/naming-pass1/ov012_data_recon_02/author/initial/src/ov012/CharaMake_GetOrCreateState.c",
+    "sha256": "42922adda2dc8ed89b7c966632e96091df8cd11db14ce525a91318159eaa8ebd",
+    "bytes": 1127
+  },
+  "actual_current_source": {
+    "path": "src/ov012/CharaMake_GetOrCreateState.c",
+    "sha256": "103077a59158621ddea4c70ee2e6f7d32d3e6c5534f750fdad7e49b758d4a8b7",
+    "bytes": 1139
+  },
+  "applied_root_receipt": {
+    "path": "build/research/names/naming-pass1/ov012_data_recon_02/root_apply/receipt.json",
+    "sha256": "3ea1ab7b0f6c439df0a81ead22119edf0c3eb3ca8f2ad48abc18d5f626ab41c4",
+    "bytes": 2811
+  },
+  "accepted_table": {
+    "path": "build/research/names/naming-pass1/ov012_data_recon_02/root_apply/accepted.tsv",
+    "sha256": "2ebeb9faba0a4b02ef601df537349a6e93ec072438723fc2378c66dac7e1d40b",
+    "bytes": 1554
+  },
+  "fresh_current_receipt": {
+    "path": "build/research/names/naming-pass1/ov012_charamake_bss_01_after_data5/receipt.json",
+    "sha256": "88a7f6ad1113e8a3bef48265515e139f174a71ff6926408f506112145db52299",
+    "bytes": 475
+  },
+  "fresh_current_log": {
+    "path": "build/research/names/naming-pass1/ov012_charamake_bss_01_after_data5/CharaMake_GetOrCreateState.txt",
+    "sha256": "63318cb4f065016b8da03d4683bc6e247619876f2ca2f15f1d564dc27ca64943",
+    "bytes": 519
+  },
+  "exact_change": "Only data_ov012_021375a0\u2192gCharaMakeDslResourceName,2identifier tokens. BSSglobal and allpointer behavior unchanged.",
+  "Root_stage": "d1591a352c7f64fccb17d0a5cd04795971b1e632 committed; fifthgate running perRoot,not a new gate result."
+}

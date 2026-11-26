@@ -4,27 +4,24 @@ Goal active. Production changes use agent/naming.
 Evidence is under build/research/names/naming-pass1/.
 
 Latest main d1591a35. Name Entry scope104, Staff Roll texture3 and
-OV012 data5 landed together. Full gate c1525359 verified 26 exact
-source hashes, 29 linked data exports and direct ROM equality.
-Name Entry's scope map has 492 identifier edits and one associated tag.
+OV012 data5 landed together. Gate c1525359 verified 26 exact source
+hashes, 29 linked data exports and direct ROM equality. Earlier gates
+landed Title14, Name Entry21, CharaMake scope56, Title data4, and OV012
+function24/transition4. That pass added 75 symbols and 160 bindings.
 
-This pass landed 75 symbol names and 160 scoped bindings over five full
-gates. Main now has 3606/9958 named symbols, 3581 registry entries,
-3195 canonical rows (3101 accepts, 94 historical drops), and 8070
-scope bindings across 48 maps.
+CharaMake's four-byte state pointer is named on the branch. The guarded
+BSS split retains an anonymous four-byte tail. Independent DSD review
+verified 77 objects and 480 normalized relocations. All three affected
+functions match natively. The full ROM gate is pending.
 
-Earlier gates: Title14 at 931d3fdc (2c45bdf5), Name Entry21 with
-CharaMake scope56 at b8d233ba (27c9beca), Title data4 at a3368f9e
-(7be0da0c), and OV012 function24/transition4 at 05d10950 (94ce32f3).
-All five matched 7626 functions and 1508502 code bytes. Original ROM
-SHA-1 7ec7646c527be6af87e3c7ab0ed454f952842001.
+With the pending boundary and alias: 3607/9959 named symbols, 3582
+registry entries, 3196 canonical rows (3102 accepts, 94 historical
+drops), and 8070 scoped bindings across 48 maps.
 
-OV012 has one anonymous entry point and 15 anonymous data symbols.
-Title has one anonymous data owner, Staff Roll has two timing owners.
-OV012 input-table research holds two partial address anchors in mixed
-records. CharaMake's proposed pointer boundary has a passing isolated
-DSD preview (f296f928), with 77 emitted objects and exact 4+4 bounds.
-Independent boundary review and production application are separate.
+Party Menu research covers 32 anonymous functions and 16 existing
+named owners with 536 scoped declarations. Native briefs passed for
+both cohorts. Author investigations are in progress.
 
+Original ROM SHA-1 7ec7646c527be6af87e3c7ab0ed454f952842001.
 Root owns native checks, Git, config, caches, and docs. Investigators
 write ignored evidence.

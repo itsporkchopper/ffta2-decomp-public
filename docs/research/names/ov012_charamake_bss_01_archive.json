@@ -1,0 +1,107 @@
+{
+  "ov012_charamake_bss_01_writer_approval.json": {
+    "original": "build/research/names/naming-pass1/ov012_charamake_bss_01/independent_review8/writer_approval.json",
+    "sha256": "48a4a77b6a1060c9a16b49bce44b01553e82e53923228767d66094500612d973",
+    "bytes": 3737
+  },
+  "ov012_charamake_bss_01_conditional_verdict.json": {
+    "original": "build/research/names/naming-pass1/ov012_charamake_bss_01/independent_review8/verdict.json",
+    "sha256": "96117c1f1c7a2fcd06b8f2c4583f5c437a6f6da2a4ced6dfc2ed5cf265702604",
+    "bytes": 1818
+  },
+  "ov012_charamake_bss_01_requirements.json": {
+    "original": "build/research/names/naming-pass1/ov012_charamake_bss_01/independent_review8/requirements.json",
+    "sha256": "b2b8b123102d3fb126f86eceb062343ca21cdd804cb337e3b471945c6fc238fd",
+    "bytes": 3107
+  },
+  "ov012_charamake_bss_01_peer_proofs.json": {
+    "original": "build/research/names/naming-pass1/ov012_charamake_bss_01/independent_review8/proofs.json",
+    "sha256": "67c127dcb1516cb41473a12d94375b1332fd20d174c0404196910d2e93bfa4f7",
+    "bytes": 19578
+  },
+  "ov012_charamake_bss_01_author_out.tsv": {
+    "original": "build/research/names/naming-pass1/ov012_charamake_bss_01/author/out.tsv",
+    "sha256": "468bdc6644c153c61a9953b9651594dab3e92910774da124022d64badf46791d",
+    "bytes": 407
+  },
+  "ov012_charamake_bss_01_author_boundaries.tsv": {
+    "original": "build/research/names/naming-pass1/ov012_charamake_bss_01/author/boundaries.tsv",
+    "sha256": "b25294ddda94aa089adeb16af797ae7ec1aa12d0efab0528d6ab39809fd44d85",
+    "bytes": 250
+  },
+  "ov012_charamake_bss_01_author_boundary_contract.json": {
+    "original": "build/research/names/naming-pass1/ov012_charamake_bss_01/author/boundary_contract.json",
+    "sha256": "5d79d9dac8b8c1c0df24e86f7d00bd1f9a465717af34d4ddc06aedd3696b1885",
+    "bytes": 5142
+  },
+  "ov012_charamake_bss_01_author_proofs.json": {
+    "original": "build/research/names/naming-pass1/ov012_charamake_bss_01/author/proofs.json",
+    "sha256": "71088696f3c2e01fa906cbc3c1d2c19d4834c798d2c6179ac4593ea58cefd7ff",
+    "bytes": 33332
+  },
+  "ov012_charamake_bss_01_author_unresolved.tsv": {
+    "original": "build/research/names/naming-pass1/ov012_charamake_bss_01/author/unresolved.tsv",
+    "sha256": "88794ecd347d881be700ae8881c6e206e4d85fd987c8e13985b2e78408aa3124",
+    "bytes": 324
+  },
+  "ov012_charamake_bss_01_author_data5_source_stage_precision.json": {
+    "original": "build/research/names/naming-pass1/ov012_charamake_bss_01/author/data5_source_stage_precision.json",
+    "sha256": "8b408c8723676e2582abdbed84ca0056249db93fa9b44e398854bb1d04ee2b6e",
+    "bytes": 2016
+  },
+  "ov012_charamake_bss_01_author_literal_use_guard_precision.json": {
+    "original": "build/research/names/naming-pass1/ov012_charamake_bss_01/author/literal_use_guard_precision.json",
+    "sha256": "6c65d9af0e185973073bdfda5a53651526fb31ea2a37a44c58bca07312aaccbf",
+    "bytes": 742
+  },
+  "ov012_charamake_bss_01_author_evidence.md": {
+    "original": "build/research/names/naming-pass1/ov012_charamake_bss_01/author/evidence.md",
+    "sha256": "0bf9473558173bd49efdb550de8d2da07619c72be74fdba41aeff50b7fc0c236",
+    "bytes": 3870
+  },
+  "ov012_charamake_bss_01_peer_report.md": {
+    "original": "build/research/names/naming-pass1/ov012_charamake_bss_01/independent_review8/report.md",
+    "sha256": "1cf468bfd4d7b37778b7efcedd47db7c6fbb51a6d37f47053d7a8bafebd9a3a8",
+    "bytes": 2309
+  },
+  "ov012_charamake_bss_01_writer_dry_run.json": {
+    "original": "build/research/names/naming-pass1/ov012_charamake_bss_01/root_writer_dry_run.json",
+    "sha256": "fd66dac8c44735e2f0f8d02d5b1782a5a7eea0324ea08611a58aea3f2a1888d3",
+    "bytes": 315
+  },
+  "ov012_charamake_bss_01_writer_snapshot.py": {
+    "original": "build/research/names/naming-pass1/ov012_charamake_bss_01/root_install_boundary.py",
+    "sha256": "ae00d247b1a9b3aa0f17419758c1289d700f70c78c8241e56199faf323ac02ea",
+    "bytes": 4732
+  },
+  "ov012_charamake_bss_01_independent_fixture.json": {
+    "original": "build/research/names/naming-pass1/ov012_charamake_bss_01/independent_review8/fixture_review.json",
+    "sha256": "e0a70e693de5915ced5a8577a6f640985d5d7872ffc4bd7fb095f2461ce7f3b7",
+    "bytes": 30460
+  },
+  "ov012_charamake_bss_01_reviewed.tsv": {
+    "original": "build/research/names/naming-pass1/ov012_charamake_bss_01/independent_review8/reviewed.tsv",
+    "sha256": "468bdc6644c153c61a9953b9651594dab3e92910774da124022d64badf46791d",
+    "bytes": 407
+  },
+  "ov012_charamake_bss_01_boundary_application.json": {
+    "original": "build/research/names/naming-pass1/ov012_charamake_bss_01/root_writer_apply.json",
+    "sha256": "4a2ac1ebb502814fe8c91984c4f25a027d0c2f4a274e75d46ebbbc7c13f1e85f",
+    "bytes": 315
+  },
+  "ov012_charamake_bss_01_native_receipt.json": {
+    "original": "build/research/names/naming-pass1/ov012_charamake_bss_01/root_apply/receipt.json",
+    "sha256": "2ab6de383ee66f6187f8501a495d751ac13a9147cb666c8c240c0fcd4245ecdf",
+    "bytes": 2714
+  },
+  "ov012_charamake_bss_01_original_linked_data.json": {
+    "original": "build/research/names/naming-pass1/ov012_charamake_bss_01/original_linked_ov012_data.json",
+    "sha256": "2e90ea943aac170b87834f0bccfa6389995a94e5d5bb15039ab21eb65aa09223",
+    "bytes": 2432
+  },
+  "ov012_charamake_bss_01_expected_linked_data.json": {
+    "original": "build/research/names/naming-pass1/ov012_charamake_bss_01/expected_linked_ov012_data.json",
+    "sha256": "e1d0b323bdd85e4ea6d14df3832da53a353a975dd46c657dcc303b468574aaea",
+    "bytes": 2697
+  }
+}

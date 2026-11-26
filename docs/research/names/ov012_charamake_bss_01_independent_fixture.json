@@ -1,0 +1,660 @@
+{
+  "status": "PASS_INDEPENDENT_INSTALLED_DSD_OBJECT_REVIEW",
+  "root_receipt_sha256": "f296f92806e29ee390dfd28898b8072389079aedab60ae8e952bbfebe0fa4d6e",
+  "objects": 77,
+  "byte_identical_objects": 76,
+  "all_storage_geometry_and_PROGBITS_bytes_exact": true,
+  "normalized_relocation_records": 480,
+  "all_normalized_relocations_exact": true,
+  "exact_symbol_delta": {
+    "removed": [
+      [
+        "data_ov012_021375c0",
+        0,
+        8,
+        17,
+        0,
+        ".bss"
+      ]
+    ],
+    "added": [
+      [
+        "data_ov012_021375c0",
+        0,
+        4,
+        17,
+        0,
+        ".bss"
+      ],
+      [
+        "data_ov012_021375c4",
+        4,
+        4,
+        17,
+        0,
+        ".bss"
+      ]
+    ],
+    "BSS_bytes": 32,
+    "unchanged_other_symbols": 28
+  },
+  "records": [
+    {
+      "object": "delinks/_dsd_gap@ov012_2.o",
+      "before_sha256": "9419f6d09894b6eee2908fff0b1f4d5dc5603f8cd54d7b1af31aa2a72f39da1a",
+      "after_sha256": "b6d6428210527daea16c76521c40eb1ae750dc88822c009a851a5a6f48200183",
+      "byte_identical": false,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/CharaMake_ApplyChoiceResult.o",
+      "before_sha256": "12466f376732fb3af9d7df88ce4bccffd8b68fe429d464f520e336b466835093",
+      "after_sha256": "12466f376732fb3af9d7df88ce4bccffd8b68fe429d464f520e336b466835093",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/CharaMake_CreateWindows.o",
+      "before_sha256": "f4db95a3b79ce8edcbd66e32da8bfde3a18b66867e5cdc235f7bd197d2e02bac",
+      "after_sha256": "f4db95a3b79ce8edcbd66e32da8bfde3a18b66867e5cdc235f7bd197d2e02bac",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/CharaMake_DestroyWindows.o",
+      "before_sha256": "a8f0cf801beff5342ab7f64a1949f72d09d2a7386fc643aec97e7c7769df659e",
+      "after_sha256": "a8f0cf801beff5342ab7f64a1949f72d09d2a7386fc643aec97e7c7769df659e",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/CharaMake_GetOrCreateState.o",
+      "before_sha256": "e79782eff4b94711021a0261520f63d2af01df3014219233226141a7a37fadac",
+      "after_sha256": "e79782eff4b94711021a0261520f63d2af01df3014219233226141a7a37fadac",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/CharaMake_HandleChoiceListWindowMessage.o",
+      "before_sha256": "0bbbcd42bf5999d814550c15cc3998c80a2918d3f554a72f9ea2208813eee89a",
+      "after_sha256": "0bbbcd42bf5999d814550c15cc3998c80a2918d3f554a72f9ea2208813eee89a",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/CharaMake_HandleChoiceStepWindowMessage.o",
+      "before_sha256": "11c502b1d97434de5de99c95eaeb46decd71b0b331bb2e697a19d44c5c7e303f",
+      "after_sha256": "11c502b1d97434de5de99c95eaeb46decd71b0b331bb2e697a19d44c5c7e303f",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/CharaMake_HandleSharedImageWindowMessage.o",
+      "before_sha256": "7836e03e52fbd7999195438f528e287d2dfc4154fc1d8da454d4ba130ffaef47",
+      "after_sha256": "7836e03e52fbd7999195438f528e287d2dfc4154fc1d8da454d4ba130ffaef47",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/CharaMake_PollWindowDestruction.o",
+      "before_sha256": "4e5854b56ca5c0ddf89b240f87de8e738d5ae1971638924b319d7fafc3368d83",
+      "after_sha256": "4e5854b56ca5c0ddf89b240f87de8e738d5ae1971638924b319d7fafc3368d83",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/CharaMake_ReleaseState.o",
+      "before_sha256": "b2e7fe7eacea7451f673b621233acd8f1b48152688fa437caa91428f728b046d",
+      "after_sha256": "b2e7fe7eacea7451f673b621233acd8f1b48152688fa437caa91428f728b046d",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/CharaMake_RequestWindowDestruction.o",
+      "before_sha256": "2fae999b4b578247e42b37bd15a98c012d05b8dbec5fa92c204b5dd6cf4cf3fe",
+      "after_sha256": "2fae999b4b578247e42b37bd15a98c012d05b8dbec5fa92c204b5dd6cf4cf3fe",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/CharaMake_ResetChoiceListPosition.o",
+      "before_sha256": "eb31264e6bff531180fcc5eff7826da8e9cc765cc10141948cac1e096b4056d7",
+      "after_sha256": "eb31264e6bff531180fcc5eff7826da8e9cc765cc10141948cac1e096b4056d7",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/CharaMake_StateStep.o",
+      "before_sha256": "8bd6e74d7ba60da4e56a4d3d912b5737d0f5b5604605c0308d65a3808fca823c",
+      "after_sha256": "8bd6e74d7ba60da4e56a4d3d912b5737d0f5b5604605c0308d65a3808fca823c",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/CharaMake_UpdateChoiceRowImages.o",
+      "before_sha256": "0de7ac137bfec10cd54d0f6235c8b9f9f677e71da6610ecf878820e5520e33d6",
+      "after_sha256": "0de7ac137bfec10cd54d0f6235c8b9f9f677e71da6610ecf878820e5520e33d6",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/CharaMake_UpdateMessageText.o",
+      "before_sha256": "23beaca2b72a2216543d426345342569bd2efd2083b7b44dcef841b3d75657c4",
+      "after_sha256": "23beaca2b72a2216543d426345342569bd2efd2083b7b44dcef841b3d75657c4",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_AddActionHitRects.o",
+      "before_sha256": "6bd770d8e5c436aee9a795fbf1f0e615be434746fe630cb8fc932d222ae52c1e",
+      "after_sha256": "6bd770d8e5c436aee9a795fbf1f0e615be434746fe630cb8fc932d222ae52c1e",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_AddLayoutSelectorHitRects.o",
+      "before_sha256": "6ec0a6cd24e92ad1616c9218fb33c613d2e969641a72f31eb6b0ef83089b9643",
+      "after_sha256": "6ec0a6cd24e92ad1616c9218fb33c613d2e969641a72f31eb6b0ef83089b9643",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_BeginCommitMessage.o",
+      "before_sha256": "6149c88a9e7ac89f4a3886f3ce6bfe63ed8e3b89f3b42059daa934bfa36f6f8f",
+      "after_sha256": "6149c88a9e7ac89f4a3886f3ce6bfe63ed8e3b89f3b42059daa934bfa36f6f8f",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_CommitText.o",
+      "before_sha256": "8513c9d33794191bd8dcbe8e0bb5cfb78b00fed69e1dbd7a46cbac7a52db097d",
+      "after_sha256": "8513c9d33794191bd8dcbe8e0bb5cfb78b00fed69e1dbd7a46cbac7a52db097d",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_CreateActionWindow.o",
+      "before_sha256": "fee857e6e9a82f4343d1429c4dce417f64ca83d5326aa46e5704a78b9cf0b041",
+      "after_sha256": "fee857e6e9a82f4343d1429c4dce417f64ca83d5326aa46e5704a78b9cf0b041",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_CreateKeyboardWindow.o",
+      "before_sha256": "76fe3e5e5297658d0c1fc0589c60180fda1d9c7daa536d537e6888cc0b75a9c8",
+      "after_sha256": "76fe3e5e5297658d0c1fc0589c60180fda1d9c7daa536d537e6888cc0b75a9c8",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_CreateLayout0Window.o",
+      "before_sha256": "da62d75db1de3f4fcc71fd9182f59e1387c45c8e6e4976f8c71822f3d4b40ed4",
+      "after_sha256": "da62d75db1de3f4fcc71fd9182f59e1387c45c8e6e4976f8c71822f3d4b40ed4",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_CreateLayout10Window.o",
+      "before_sha256": "77782f3063302b3fbeec45c41efd1e00572f938050acc38ec771eb8e1d396bcf",
+      "after_sha256": "77782f3063302b3fbeec45c41efd1e00572f938050acc38ec771eb8e1d396bcf",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_CreateLayoutSelectorWindow.o",
+      "before_sha256": "214242a6502233d0bdb5bbb6067ab481709074f53eedc2f72dab2317d81e211c",
+      "after_sha256": "214242a6502233d0bdb5bbb6067ab481709074f53eedc2f72dab2317d81e211c",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_CreateModeTextWindow.o",
+      "before_sha256": "c7602149771e01a921df4c327219afcd7e537b51c27fd720ca03c7abd3d4a823",
+      "after_sha256": "c7602149771e01a921df4c327219afcd7e537b51c27fd720ca03c7abd3d4a823",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_CreateTextSlotsWindow.o",
+      "before_sha256": "28fbd5e9d8c5241430430c1df6219828539ff839d033f2262739fd90d8d56bef",
+      "after_sha256": "28fbd5e9d8c5241430430c1df6219828539ff839d033f2262739fd90d8d56bef",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_DeleteCharacter.o",
+      "before_sha256": "07f8b1c539ad14da1ff40c754c64fd69fbba618e0b77ec6e7042d9a6abff84b9",
+      "after_sha256": "07f8b1c539ad14da1ff40c754c64fd69fbba618e0b77ec6e7042d9a6abff84b9",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_DispatchInputCommand.o",
+      "before_sha256": "dde546f62c78216e09d2d5f36276cd22aaf558bd2e4f5d79cab396addafc456b",
+      "after_sha256": "dde546f62c78216e09d2d5f36276cd22aaf558bd2e4f5d79cab396addafc456b",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_GetKeyboardGridDimensions.o",
+      "before_sha256": "216fbb2ca695352209ad8c060f34d99c4ec865901bd87fb067b54f1f64f5a233",
+      "after_sha256": "216fbb2ca695352209ad8c060f34d99c4ec865901bd87fb067b54f1f64f5a233",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_GetKeyboardMessageId.o",
+      "before_sha256": "d88614b2b2ef9468a44255510973e3e0f5849150fb284d582ee0ac352d2cbb40",
+      "after_sha256": "d88614b2b2ef9468a44255510973e3e0f5849150fb284d582ee0ac352d2cbb40",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_GetTextCursorIndex.o",
+      "before_sha256": "ef063f6bd6f46fbd5a6559a0c9a928eebc11408bf27c49cbdacab2627ee625cd",
+      "after_sha256": "ef063f6bd6f46fbd5a6559a0c9a928eebc11408bf27c49cbdacab2627ee625cd",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_GetTextSlotCount.o",
+      "before_sha256": "e520d3b0460c6b0ec928441dddf201e11acd8f1cdd9b7242a9d3903b7652f4e8",
+      "after_sha256": "e520d3b0460c6b0ec928441dddf201e11acd8f1cdd9b7242a9d3903b7652f4e8",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_HandleActionWindowMessage.o",
+      "before_sha256": "b2ad3bbe35587d693fbcd559132e034baeb7f061b5fbffd2d4ec299620e6bbd0",
+      "after_sha256": "b2ad3bbe35587d693fbcd559132e034baeb7f061b5fbffd2d4ec299620e6bbd0",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_HandleKeyboardWindowMessage.o",
+      "before_sha256": "1656b2d20a62265ccea937ede1556ed10504040428125caaa753e4ad2dd37878",
+      "after_sha256": "1656b2d20a62265ccea937ede1556ed10504040428125caaa753e4ad2dd37878",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_HandleLayout0WindowMessage.o",
+      "before_sha256": "e63772d1e8146b863d752712447434a055378b3b228d6aa4f9cbbb1f70c02972",
+      "after_sha256": "e63772d1e8146b863d752712447434a055378b3b228d6aa4f9cbbb1f70c02972",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_HandleLayout10WindowMessage.o",
+      "before_sha256": "5e6dbb08db60c2d09d4643cbe3f177dcd675c31727a26f5f561ae8cab313c1ee",
+      "after_sha256": "5e6dbb08db60c2d09d4643cbe3f177dcd675c31727a26f5f561ae8cab313c1ee",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_HandleLayoutSelectionRequest.o",
+      "before_sha256": "5d42e0c5d3be1c0bd84cc5187f86236906e4bad7a5b86c54ab7893ad10a12a30",
+      "after_sha256": "5d42e0c5d3be1c0bd84cc5187f86236906e4bad7a5b86c54ab7893ad10a12a30",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_HandleLayoutSelectorMessage.o",
+      "before_sha256": "86c5289afb08f848625cbbff734938e937e8313cd0ad4ad1e776c8e36d781ecb",
+      "after_sha256": "86c5289afb08f848625cbbff734938e937e8313cd0ad4ad1e776c8e36d781ecb",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_HandleModeTextWindowMessage.o",
+      "before_sha256": "1b0f187a08437ee334505472f304f71579d51853e489c464a849c1f502262d67",
+      "after_sha256": "1b0f187a08437ee334505472f304f71579d51853e489c464a849c1f502262d67",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_HandleTextSlotsMessage.o",
+      "before_sha256": "8352fd9909abfd71211a6285cbfd6d63905af5450de794fa7f1c1dbd9bcbf6da",
+      "after_sha256": "8352fd9909abfd71211a6285cbfd6d63905af5450de794fa7f1c1dbd9bcbf6da",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_HandleWindowMessage.o",
+      "before_sha256": "0645dfdf91826cd82b4a1a751b300d522abda98ade7761103e6a11c608b00270",
+      "after_sha256": "0645dfdf91826cd82b4a1a751b300d522abda98ade7761103e6a11c608b00270",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_HasNonBlankSlot.o",
+      "before_sha256": "3572e1e8855b65ecc7ccd7d69e1eac33a4bdc8e5681bf1dacaba8858d5d0430f",
+      "after_sha256": "3572e1e8855b65ecc7ccd7d69e1eac33a4bdc8e5681bf1dacaba8858d5d0430f",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_IsDone.o",
+      "before_sha256": "9bd58af925d2b2232f900bd636fae41bef3e3d39eb6973d8d3826518d620cc2b",
+      "after_sha256": "9bd58af925d2b2232f900bd636fae41bef3e3d39eb6973d8d3826518d620cc2b",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_NavigateInputFocus.o",
+      "before_sha256": "215e8e24f1d3075578db93ea9a5bcee5bb4bb59e52edc2ead315c445fe3d89dd",
+      "after_sha256": "215e8e24f1d3075578db93ea9a5bcee5bb4bb59e52edc2ead315c445fe3d89dd",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_PollChildDestruction.o",
+      "before_sha256": "7abae189a6d89ee1af667cd62a9982cca825ec42245c5c265d7b9187ff95c566",
+      "after_sha256": "7abae189a6d89ee1af667cd62a9982cca825ec42245c5c265d7b9187ff95c566",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_PollPendingWindow.o",
+      "before_sha256": "cb931a4c4b296b0aedee92234fa6e88a561e91d3d518ff83c610ab02922839db",
+      "after_sha256": "cb931a4c4b296b0aedee92234fa6e88a561e91d3d518ff83c610ab02922839db",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_PrepareKeyboardCell.o",
+      "before_sha256": "dc8cf416fc1f674561717041843bcfde56b9149877050ec9044cb180ecb014a4",
+      "after_sha256": "dc8cf416fc1f674561717041843bcfde56b9149877050ec9044cb180ecb014a4",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_PrepareTextSlotRow.o",
+      "before_sha256": "20dfbd46d22237d734b7a03f905524e5f435697a8b0b7dd3458ec51b603ee363",
+      "after_sha256": "20dfbd46d22237d734b7a03f905524e5f435697a8b0b7dd3458ec51b603ee363",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_ProcessActionPadInput.o",
+      "before_sha256": "3e50c97f8de8378f1a9995511750ac56a35e63aeb991b1327d22ddc788a16acc",
+      "after_sha256": "3e50c97f8de8378f1a9995511750ac56a35e63aeb991b1327d22ddc788a16acc",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_ProcessInput.o",
+      "before_sha256": "cc407c92638b7716aea9be8b283fa6092349a0e7e2cdcbb175b20197ed6a0577",
+      "after_sha256": "cc407c92638b7716aea9be8b283fa6092349a0e7e2cdcbb175b20197ed6a0577",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_ProcessKeyboardInput.o",
+      "before_sha256": "459009a2bbc9df338fe9a07d64ec792e1b7289891a9afdd38559a2d3ea049e1f",
+      "after_sha256": "459009a2bbc9df338fe9a07d64ec792e1b7289891a9afdd38559a2d3ea049e1f",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_ProcessLayoutSelectorPadInput.o",
+      "before_sha256": "4368599b0e8c198514568e7145353b796b90c5fdc786a876f5e8af87b264220b",
+      "after_sha256": "4368599b0e8c198514568e7145353b796b90c5fdc786a876f5e8af87b264220b",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_RefreshActionAvailability.o",
+      "before_sha256": "05fa40994b012f919694e011724b746f3af587c1e5e03e636668ecf4ace0a1c9",
+      "after_sha256": "05fa40994b012f919694e011724b746f3af587c1e5e03e636668ecf4ace0a1c9",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_RequestWindowDestruction.o",
+      "before_sha256": "b2ee06784877d5b8aa281e4fd1c401d0ed3ad569bf3e591d8401512e514bf818",
+      "after_sha256": "b2ee06784877d5b8aa281e4fd1c401d0ed3ad569bf3e591d8401512e514bf818",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_SetActionAlternateVisual.o",
+      "before_sha256": "47a6bf752c098ff3a9c92e7ebe9bd38feb8a577aa573aadb2a944a6e229b22a5",
+      "after_sha256": "47a6bf752c098ff3a9c92e7ebe9bd38feb8a577aa573aadb2a944a6e229b22a5",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_SetActionFocus.o",
+      "before_sha256": "4a8f3f711d8a5b8161cd135b4b6ce58c060fb1b140ed4a90e9a94d94313fc7aa",
+      "after_sha256": "4a8f3f711d8a5b8161cd135b4b6ce58c060fb1b140ed4a90e9a94d94313fc7aa",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_SetActionInputBlocked.o",
+      "before_sha256": "999062b4d9b92476f562048e88f0c48c10c06261872f56187f86394ead39d0e6",
+      "after_sha256": "999062b4d9b92476f562048e88f0c48c10c06261872f56187f86394ead39d0e6",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_SetActionVisualVariant.o",
+      "before_sha256": "3891d8f0bbdea3f7191471892b11aa677aa7328d9b2272cf90c05e5799ee0cc0",
+      "after_sha256": "3891d8f0bbdea3f7191471892b11aa677aa7328d9b2272cf90c05e5799ee0cc0",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_SetInputBlocked.o",
+      "before_sha256": "426284820cbdb9dd5d44995f03d99d24c26e0bb71fa881bc48619d435d405c66",
+      "after_sha256": "426284820cbdb9dd5d44995f03d99d24c26e0bb71fa881bc48619d435d405c66",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_SetInputFocus.o",
+      "before_sha256": "fd3164172782cc4c5f80e0da517d259f3a5ff7d92e30bfefec607617018633ae",
+      "after_sha256": "fd3164172782cc4c5f80e0da517d259f3a5ff7d92e30bfefec607617018633ae",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_SetKeyboardFocus.o",
+      "before_sha256": "410ee821ce4dbc004c80a9644c0b068bf483addde15e9c62031a1ef1289590fb",
+      "after_sha256": "410ee821ce4dbc004c80a9644c0b068bf483addde15e9c62031a1ef1289590fb",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_SetKeyboardGridLayout.o",
+      "before_sha256": "00c16116842451a6f12981c909653e49d72f684c60ee4ed28a21fc70ff4e3fca",
+      "after_sha256": "00c16116842451a6f12981c909653e49d72f684c60ee4ed28a21fc70ff4e3fca",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_SetKeyboardGridVariant.o",
+      "before_sha256": "0cadae84573ad4983366bd4c36e256472638dc05181dfc341d20afb006e17a36",
+      "after_sha256": "0cadae84573ad4983366bd4c36e256472638dc05181dfc341d20afb006e17a36",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_SetKeyboardLayout.o",
+      "before_sha256": "8c00732f8db9913c8ea4bd20f07997c7597086d685a1dabcf61b295d40f3f09a",
+      "after_sha256": "8c00732f8db9913c8ea4bd20f07997c7597086d685a1dabcf61b295d40f3f09a",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_SetKeyboardVariant.o",
+      "before_sha256": "36499043cf984e9fd9a0c31cac3d277f3bd9a4cf286179329d94dc770910d62c",
+      "after_sha256": "36499043cf984e9fd9a0c31cac3d277f3bd9a4cf286179329d94dc770910d62c",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_SetLayoutSelectorFocus.o",
+      "before_sha256": "d2086905535067bcae8d41040d0e295a17f9d1e6caa9226ea84e2854ef418f7a",
+      "after_sha256": "d2086905535067bcae8d41040d0e295a17f9d1e6caa9226ea84e2854ef418f7a",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_SetLayoutSelectorSelection.o",
+      "before_sha256": "ac5027d190a1fcfff8dfc9270e98076d3828760d2f5a0afd903e332f1f860b05",
+      "after_sha256": "ac5027d190a1fcfff8dfc9270e98076d3828760d2f5a0afd903e332f1f860b05",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_SetTextSlotFocus.o",
+      "before_sha256": "8549b6f240c3c88f3bee2509a9c540ea3b4f48186e4b94ca0cc1d95671b20898",
+      "after_sha256": "8549b6f240c3c88f3bee2509a9c540ea3b4f48186e4b94ca0cc1d95671b20898",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_Start.o",
+      "before_sha256": "d07c9ad85fca523f81554d2dd78025bf71f6331043c77b70f9756da871a4518f",
+      "after_sha256": "d07c9ad85fca523f81554d2dd78025bf71f6331043c77b70f9756da871a4518f",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_TryCommitText.o",
+      "before_sha256": "ba34bb4e3d889249f8524e164fee09f6e1d6efd316e3beb60f987d9acd2c2512",
+      "after_sha256": "ba34bb4e3d889249f8524e164fee09f6e1d6efd316e3beb60f987d9acd2c2512",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_TryDeleteCharacter.o",
+      "before_sha256": "55f755e440880f40d8207f0fb8ef35a800b73b77fc282c7a588f937fce3eb418",
+      "after_sha256": "55f755e440880f40d8207f0fb8ef35a800b73b77fc282c7a588f937fce3eb418",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_UpdateActionVisuals.o",
+      "before_sha256": "ab30100af9db53805eed7565afa37d275c2016afddd6d4e2ea35b2bca64fc62c",
+      "after_sha256": "ab30100af9db53805eed7565afa37d275c2016afddd6d4e2ea35b2bca64fc62c",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_UpdateLayoutSelectorVisuals.o",
+      "before_sha256": "728c375291e2ca8ec250b8f64bc837dd936d9bf94a812b5e7d2f993230606c50",
+      "after_sha256": "728c375291e2ca8ec250b8f64bc837dd936d9bf94a812b5e7d2f993230606c50",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_UpdateTextSlotSelection.o",
+      "before_sha256": "56dec489ed9b124d88f1d740b4dd03646b0c4fd1f99ee157fdeae9593a5b44fc",
+      "after_sha256": "56dec489ed9b124d88f1d740b4dd03646b0c4fd1f99ee157fdeae9593a5b44fc",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_WriteCharacter.o",
+      "before_sha256": "4ad6d84e921a6fc2799d91a40051c1a0e7db06b5635f639ee83326d94b80944c",
+      "after_sha256": "4ad6d84e921a6fc2799d91a40051c1a0e7db06b5635f639ee83326d94b80944c",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/NameEntry_WriteMessageCharacter.o",
+      "before_sha256": "b4dc38efd90639b8d340792b4ebccbf2c47efa1baf84bec6831e213f47231a65",
+      "after_sha256": "b4dc38efd90639b8d340792b4ebccbf2c47efa1baf84bec6831e213f47231a65",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    },
+    {
+      "object": "delinks/src/ov012/func_ov012_02132fc0.o",
+      "before_sha256": "d3dc5a2bf79f8e935c3d2c3995105f7b6f42ff686b3594a59b8f51c5cf039e1a",
+      "after_sha256": "d3dc5a2bf79f8e935c3d2c3995105f7b6f42ff686b3594a59b8f51c5cf039e1a",
+      "byte_identical": true,
+      "storage_geometry_and_bytes_exact": true,
+      "normalized_relocations_exact": true
+    }
+  ],
+  "compiler_DSD_or_production_runs_by_peer": 0
+}

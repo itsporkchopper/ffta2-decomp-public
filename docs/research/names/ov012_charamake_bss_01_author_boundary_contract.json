@@ -1,0 +1,152 @@
+{
+  "status": "FUTURE_CONDITIONAL_PLAN_REQUIRES_ROOT_INSTALLED_DSD_PREVIEW_AND_INDEPENDENT_APPROVAL",
+  "module": "ov012",
+  "expected_old_row": "data_ov012_021375c0 kind:bss addr:0x021375c0",
+  "existing_successor": {
+    "name": "gNameEntryWindow",
+    "kind": "bss",
+    "address": 34829768,
+    "row": "gNameEntryWindow kind:bss addr:0x021375c8",
+    "line": 101
+  },
+  "old_linked_bytes": 8,
+  "proved_pointer_span": [
+    "0x021375c0",
+    "0x021375c4"
+  ],
+  "pointer_bytes": 4,
+  "unknown_tail": [
+    "0x021375c4",
+    "0x021375c8"
+  ],
+  "anonymous_boundary_row": "data_ov012_021375c4 kind:bss addr:0x021375c4",
+  "expected_post_boundary_rows": [
+    "data_ov012_021375c0 kind:bss addr:0x021375c0",
+    "data_ov012_021375c4 kind:bss addr:0x021375c4",
+    "gNameEntryWindow kind:bss addr:0x021375c8"
+  ],
+  "expected_post_alias_rows": [
+    "gCharaMakeState kind:bss addr:0x021375c0",
+    "data_ov012_021375c4 kind:bss addr:0x021375c4",
+    "gNameEntryWindow kind:bss addr:0x021375c8"
+  ],
+  "module_BSS": [
+    "0x021375c0",
+    "0x021375e0"
+  ],
+  "expected_reserved_bytes": 32,
+  "registered_BSS_intersections": [],
+  "allkind_rows_inside_old_interval": [
+    {
+      "name": "data_ov012_021375c0",
+      "kind": "bss",
+      "address": 34829760,
+      "row": "data_ov012_021375c0 kind:bss addr:0x021375c0",
+      "line": 100
+    }
+  ],
+  "qualified_refs": [
+    {
+      "source_module": "ov012",
+      "site": 34812556,
+      "kind": "load",
+      "target": 34829760,
+      "target_modules": [
+        "ov012"
+      ],
+      "row": "from:0x0213328c kind:load to:0x021375c0 module:overlay(12)",
+      "line": 48
+    },
+    {
+      "source_module": "ov012",
+      "site": 34812632,
+      "kind": "load",
+      "target": 34829760,
+      "target_modules": [
+        "ov012"
+      ],
+      "row": "from:0x021332d8 kind:load to:0x021375c0 module:overlay(12)",
+      "line": 52
+    },
+    {
+      "source_module": "ov012",
+      "site": 34814756,
+      "kind": "load",
+      "target": 34829760,
+      "target_modules": [
+        "ov012"
+      ],
+      "row": "from:0x02133b24 kind:load to:0x021375c0 module:overlay(12)",
+      "line": 112
+    }
+  ],
+  "raw_literal_coincidences": [
+    {
+      "source_module": "ov012",
+      "site": "0x213328c",
+      "word": "0x21375c0",
+      "qualified_relocations": [
+        {
+          "source_module": "ov012",
+          "site": 34812556,
+          "kind": "load",
+          "target": 34829760,
+          "target_modules": [
+            "ov012"
+          ],
+          "row": "from:0x0213328c kind:load to:0x021375c0 module:overlay(12)",
+          "line": 48
+        }
+      ]
+    },
+    {
+      "source_module": "ov012",
+      "site": "0x21332d8",
+      "word": "0x21375c0",
+      "qualified_relocations": [
+        {
+          "source_module": "ov012",
+          "site": 34812632,
+          "kind": "load",
+          "target": 34829760,
+          "target_modules": [
+            "ov012"
+          ],
+          "row": "from:0x021332d8 kind:load to:0x021375c0 module:overlay(12)",
+          "line": 52
+        }
+      ]
+    },
+    {
+      "source_module": "ov012",
+      "site": "0x2133b24",
+      "word": "0x21375c0",
+      "qualified_relocations": [
+        {
+          "source_module": "ov012",
+          "site": 34814756,
+          "kind": "load",
+          "target": 34829760,
+          "target_modules": [
+            "ov012"
+          ],
+          "row": "from:0x02133b24 kind:load to:0x021375c0 module:overlay(12)",
+          "line": 112
+        }
+      ]
+    }
+  ],
+  "payload_role": "Published heap-state pointer only;0x38-byte pointee and loaded resource are separate allocations/data. Unknown tail is not padding or another pointer.",
+  "representation": "Existing distinct-address raw kind:bss anonymous boundary mechanism;ordinary next-symbol sizing becomes4+4 rather than8. No overlap,same-address alias,label,explicit-size hack,new source definition or total reservation change.",
+  "public_tool_contract": "tools/rename.py only checks/applies ordinary aliases;it does not create this boundary. Prior frozen5/6-boundary writers are fixed-batch examples,not generic commands for this row.",
+  "required_guards": [
+    "Pin exact current3source+brief hashes,all21symbols/relocs,OV012delinks,canonical/registry before application",
+    "Verify exact old/successor ordered rows,unused unique raw boundary name,address unoccupied inOV012 and no sourceBSS cut",
+    "Recheck no qualified target or alias in tail;module-qualify shared overlay addresses",
+    "Root installs isolated DSD preview of exact projected row bytes before naming approval;no preview was run by this author",
+    "Compare old export8\u2192pointer4 plus anonymous4;allother symbols/relocations/PROGBITS bytes,NOBITS section geometry and gap reservation unchanged",
+    "Verify existing assembly/disassembly nearest-base resolution at every tail bytec4..c7 resolves anonymous boundary;kind:label is insufficient",
+    "After independent review,Root guarded boundary insertion then ordinary rename;preserve allsource types/prototypes/expressions and full original-ROM gate"
+  ],
+  "application_authorized": false
+}

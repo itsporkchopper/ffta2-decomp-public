@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "decision": "APPROVE_EXACT_ONE_SHOT_BOUNDARY_WRITER_THEN_NORMAL_ALIAS",
+  "writer": {
+    "path": "build/research/names/naming-pass1/ov012_charamake_bss_01/root_install_boundary.py",
+    "sha256": "ae00d247b1a9b3aa0f17419758c1289d700f70c78c8241e56199faf323ac02ea",
+    "bytes": 4732
+  },
+  "dry_run": {
+    "path": "build/research/names/naming-pass1/ov012_charamake_bss_01/root_writer_dry_run.json",
+    "sha256": "fd66dac8c44735e2f0f8d02d5b1782a5a7eea0324ea08611a58aea3f2a1888d3",
+    "bytes": 315
+  },
+  "preceding_conditional_verdict": {
+    "path": "build/research/names/naming-pass1/ov012_charamake_bss_01/independent_review8/verdict.json",
+    "sha256": "96117c1f1c7a2fcd06b8f2c4583f5c437a6f6da2a4ced6dfc2ed5cf265702604",
+    "bytes": 1818
+  },
+  "installed_DSD_independent_review": {
+    "path": "build/research/names/naming-pass1/ov012_charamake_bss_01/independent_review8/fixture_review.json",
+    "sha256": "e0a70e693de5915ced5a8577a6f640985d5d7872ffc4bd7fb095f2461ce7f3b7",
+    "bytes": 30460
+  },
+  "alias_table": {
+    "path": "build/research/names/naming-pass1/ov012_charamake_bss_01/author/out.tsv",
+    "sha256": "468bdc6644c153c61a9953b9651594dab3e92910774da124022d64badf46791d",
+    "bytes": 407
+  },
+  "boundaries": {
+    "path": "build/research/names/naming-pass1/ov012_charamake_bss_01/author/boundaries.tsv",
+    "sha256": "b25294ddda94aa089adeb16af797ae7ec1aa12d0efab0528d6ab39809fd44d85",
+    "bytes": 250
+  },
+  "contract": {
+    "path": "build/research/names/naming-pass1/ov012_charamake_bss_01/author/boundary_contract.json",
+    "sha256": "5d79d9dac8b8c1c0df24e86f7d00bd1f9a465717af34d4ddc06aedd3696b1885",
+    "bytes": 5142
+  },
+  "required_naming_HEAD": "b038898a170c145d07219c10e12b35cebab202ca",
+  "guarded_production_BASE": "d1591a352c7f64fccb17d0a5cd04795971b1e632",
+  "before_symbols_sha256": "3898170219745c0a9046fc3908279531ee063171d4a09dd388925ebefe33ddbc",
+  "post_boundary_symbols_sha256": "3f9fe079a1349fe6dca4648282094dced2a21be133e53417487a3d41a2c083fc",
+  "post_boundary_then_alias_symbols_sha256": "33d0994a60c17464813b79199836da1127d5211f64697c9d360774964509c5be",
+  "exact_operation": "Insert only data_ov012_021375c4 kind:bss addr:0x021375c4 before unchanged gNameEntryWindow;commit boundary then use tools/rename.py for the exact data_ov012_021375c0->gCharaMakeState alias.",
+  "safety_checks": {
+    "explicit_resolved_naming_root_before_project": true,
+    "exact_HEAD_and_clean_entire_worktree": true,
+    "BASE_unchanged_source_config_registry_canonical": true,
+    "pinned_contract_preview_peer": true,
+    "unique_ordered_predecessor_successor_and_unoccupied_address": true,
+    "tail_name_current_exact_casefold_and_source_tokens_clear": true,
+    "module_qualified_current_tail_relocations_empty": true,
+    "exact_input_and_projected_hashes": true,
+    "single_same_directory_temporary_write_compare_then_atomic_replace": true,
+    "no_source_or_registry_write_by_boundary_helper": true,
+    "apply_once_and_no_generic_writer": true
+  },
+  "qualification": "Approval is for this exact writer and fixed current HEAD/table/config/source context. Its exact overlay(12) guard is not a generalized relocation-format parser;the pinned clean BASE context and independent current full parser check certify these actual inputs.",
+  "remaining_Root_integration": [
+    "Apply guarded boundary at the pinned stage;ordinary rename after boundary commit",
+    "Reconstruct full actual production projection and verify three renamed native owners",
+    "Linked4-byte pointer+4-byte anonymous tail/unchangedBSS geometry and references;selftests and original-ROM gate"
+  ],
+  "installed_writer_executed_by_reviewer": false,
+  "production_or_Git_changes_by_reviewer": 0
+}

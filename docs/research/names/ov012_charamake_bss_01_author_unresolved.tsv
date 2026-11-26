@@ -1,0 +1,3 @@
+module	symbol	span	decision	gap
+ov012	data_ov012_021375c4	0x021375c4..0x021375c8	hold	Four bytes remain unclassified;no padding,secondpointer or state ownership inferred
+ov012	data_ov012_021375c0	0x021375c0..0x021375c4	conditional	Requires Root installedDSD preview+independent semantic/boundary approval before split/alias
