@@ -1,7 +1,7 @@
 #include "types.h"
 #pragma opt_common_subs off
 
-void func_ov005_02134b74(u16 *buf, s32 a, s32 b, s32 n, s32 pal)
+void AuctionSub_Write2x2TilePattern(u16 *buf, s32 a, s32 b, s32 n, s32 pal)
 {
     s32 i = a + b * 32; s32 base = n * 4 + 0x300; u16 *p;
     p = (u16 *)((u8 *)buf + i * 2);

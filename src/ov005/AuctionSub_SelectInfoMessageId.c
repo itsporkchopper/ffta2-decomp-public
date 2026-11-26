@@ -9,7 +9,7 @@ extern s32 func_020e89b4(s32);
 extern s32 func_020e8a94(s32);
 extern s32 func_ov005_021335f8(void);
 
-s32 func_ov005_02136934(void)
+s32 AuctionSub_SelectInfoMessageId(void)
 {
     s32 r = 0xabf9;
     s32 i;

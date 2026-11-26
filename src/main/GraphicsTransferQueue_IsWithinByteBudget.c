@@ -1,7 +1,7 @@
 #include "types.h"
 extern u8 *gGraphicsTransferState;
 #pragma opt_loop_invariants off
-BOOL func_020837b8(u32 add)
+BOOL GraphicsTransferQueue_IsWithinByteBudget(u32 add)
 {
     u8 *p = gGraphicsTransferState;
     s32 i;

@@ -3,7 +3,7 @@
 extern u8 data_021318e0[];
 
 #pragma opt_strength_reduction off
-void func_ov005_021364a0(void)
+void AuctionSub_ClearBidderResultFlags(void)
 {
     s32 i = 0;
     u8 z = 0;

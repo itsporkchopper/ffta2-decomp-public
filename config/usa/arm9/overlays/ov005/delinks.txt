@@ -72,19 +72,19 @@ src/ov005/AuctionSub_PrepareInfoWindowsAndMessage.c:
     complete
     .text       start:0x021344ec end:0x02134618
 
-src/ov005/func_ov005_02134864.c:
+src/ov005/AuctionSub_SetDetailRowPalette.c:
     complete
     .text       start:0x02134864 end:0x021348cc
 
-src/ov005/func_ov005_021348cc.c:
+src/ov005/AuctionSub_CopyFirstDetailRowTileBits.c:
     complete
     .text       start:0x021348cc end:0x02134954
 
-src/ov005/func_ov005_021361b4.c:
+src/ov005/AuctionSub_BuildBidderList.c:
     complete
     .text       start:0x021361b4 end:0x02136210
 
-src/ov005/func_ov005_021360e0.c:
+src/ov005/AuctionSub_AddPresetBidders.c:
     complete
     .text       start:0x021360e0 end:0x021361b4
 
@@ -100,23 +100,23 @@ src/ov005/AuctionSub_WaitWindowText.c:
     complete
     .text       start:0x0213627c end:0x02136334
 
-src/ov005/func_ov005_021363c8.c:
+src/ov005/AuctionSub_ApplyDisplayedValueDeduction.c:
     complete
     .text       start:0x021363c8 end:0x02136458
 
-src/ov005/func_ov005_02136458.c:
+src/ov005/AuctionSub_WaitMessageState.c:
     complete
     .text       start:0x02136458 end:0x021364a0
 
-src/ov005/func_ov005_021364a0.c:
+src/ov005/AuctionSub_ClearBidderResultFlags.c:
     complete
     .text       start:0x021364a0 end:0x021364c8
 
-src/ov005/func_ov005_02134bc0.c:
+src/ov005/AuctionSub_Write2x3TilePattern.c:
     complete
     .text       start:0x02134bc0 end:0x02134c70
 
-src/ov005/func_ov005_021364c8.c:
+src/ov005/AuctionSub_RunThreeChoiceWindow.c:
     complete
     .text       start:0x021364c8 end:0x02136934
 
@@ -124,11 +124,11 @@ src/ov005/AuctionSub_RunFollowupChoiceSequence.c:
     complete
     .text       start:0x02136afc end:0x02136b98
 
-src/ov005/func_ov005_02136934.c:
+src/ov005/AuctionSub_SelectInfoMessageId.c:
     complete
     .text       start:0x02136934 end:0x021369cc
 
-src/ov005/func_ov005_02134c70.c:
+src/ov005/AuctionSub_AddScaledValueSprites.c:
     complete
     .text       start:0x02134c70 end:0x02134e30
 
@@ -144,7 +144,7 @@ src/ov005/AuctionSub_ComputeTypeByteTotals.c:
     complete
     .text       start:0x02136c38 end:0x02136e74
 
-src/ov005/func_ov005_02134f38.c:
+src/ov005/AuctionSub_WriteDetailByteTotals.c:
     complete
     .text       start:0x02134f38 end:0x02135004
 
@@ -168,11 +168,11 @@ src/ov005/AuctionSub_DrawFlagChoiceRow.c:
     complete
     .text       start:0x02137384 end:0x021374c0
 
-src/ov005/func_ov005_02135ca4.c:
+src/ov005/AuctionSub_TryAddAssignedBidder.c:
     complete
     .text       start:0x02135ca4 end:0x02135cd4
 
-src/ov005/func_ov005_02135cd4.c:
+src/ov005/AuctionSub_TryAddAssignedBidderByChance.c:
     complete
     .text       start:0x02135cd4 end:0x02135dac
 
@@ -184,7 +184,7 @@ src/ov005/AuctionSub_DeactivateMatchingSprites.c:
     complete
     .text       start:0x02133038 end:0x0213307c
 
-src/ov005/func_ov005_02135f68.c:
+src/ov005/AuctionSub_AddEligibleBiddersByChance.c:
     complete
     .text       start:0x02135f68 end:0x021360e0
 
@@ -200,7 +200,7 @@ src/ov005/AuctionSub_Main.c:
     complete
     .text       start:0x021388cc end:0x02138b14
 
-src/ov005/func_ov005_02134954.c:
+src/ov005/AuctionSub_FillDetailRowTiles.c:
     complete
     .text       start:0x02134954 end:0x021349b4
 
@@ -224,15 +224,15 @@ src/ov005/AuctionSub_CountSavedVariableValues.c:
     complete
     .text       start:0x02135edc end:0x02135f68
 
-src/ov005/func_ov005_02134b74.c:
+src/ov005/AuctionSub_Write2x2TilePattern.c:
     complete
     .text       start:0x02134b74 end:0x02134bc0
 
-src/ov005/func_ov005_021349b4.c:
+src/ov005/AuctionSub_UpdateDetailRowPalettes.c:
     complete
     .text       start:0x021349b4 end:0x02134a60
 
-src/ov005/func_ov005_02134e30.c:
+src/ov005/AuctionSub_AddDetailValueSprites.c:
     complete
     .text       start:0x02134e30 end:0x02134f38
 
@@ -248,7 +248,7 @@ src/ov005/AuctionSub_DrawCounterRow.c:
     complete
     .text       start:0x02136fd8 end:0x02137160
 
-src/ov005/func_ov005_021355c8.c:
+src/ov005/AuctionSub_RequestMemoryTextureAndPalette.c:
     complete
     .text       start:0x021355c8 end:0x0213563c
 
@@ -260,7 +260,7 @@ src/ov005/AuctionSub_CreatePositionedText.c:
     complete
     .text       start:0x02134618 end:0x021346bc
 
-src/ov005/func_ov005_021347f8.c:
+src/ov005/AuctionSub_WriteTwoDigitTiles.c:
     complete
     .text       start:0x021347f8 end:0x02134864
 
@@ -268,7 +268,7 @@ src/ov005/AuctionSub_CreateTextWithCentering.c:
     complete
     .text       start:0x021346bc end:0x02134778
 
-src/ov005/func_ov005_02134a60.c:
+src/ov005/AuctionSub_UpdateDetailRowHighlight.c:
     complete
     .text       start:0x02134a60 end:0x02134b74
 
@@ -276,7 +276,7 @@ src/ov005/AuctionSub_RunPendingOutcomeSequence.c:
     complete
     .text       start:0x02137bdc end:0x021388cc
 
-src/ov005/func_ov005_02135dac.c:
+src/ov005/AuctionSub_AddConfiguredBidders.c:
     complete
     .text       start:0x02135dac end:0x02135edc
 
@@ -292,7 +292,7 @@ src/ov005/AuctionSub_InitializeTypeValueRows.c:
     complete
     .text       start:0x02136e74 end:0x02136fd8
 
-src/ov005/func_ov005_02135004.c:
+src/ov005/AuctionSub_RebuildDetailDisplay.c:
     complete
     .text       start:0x02135004 end:0x021355c8
 

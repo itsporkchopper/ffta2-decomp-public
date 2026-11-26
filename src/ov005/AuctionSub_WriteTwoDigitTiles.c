@@ -1,5 +1,5 @@
 #include "types.h"
-void func_ov005_021347f8(u16 *buf, s32 a, s32 b, s32 n)
+void AuctionSub_WriteTwoDigitTiles(u16 *buf, s32 a, s32 b, s32 n)
 {
     s32 i;
     s32 hi;

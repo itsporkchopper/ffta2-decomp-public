@@ -6,7 +6,7 @@ typedef struct { s16 x; s16 y; s8 z; u8 pad; s16 w; s32 off; s32 pad2; u8 data[1
 extern s32 func_020a4120(L *, void *, s32, s32);
 extern u8 func_020a3828(s32, void *, s32);
 
-s32 func_ov005_021355c8(O *o, s32 unused, u8 *out, s32 arg)
+s32 AuctionSub_RequestMemoryTextureAndPalette(O *o, s32 unused, u8 *out, s32 arg)
 {
     L l;
     s32 r;

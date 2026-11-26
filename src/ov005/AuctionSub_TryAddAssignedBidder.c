@@ -4,7 +4,7 @@ extern s32 func_020cad30(s32);
 extern s32 func_020e88e8(s32);
 extern void AuctionSub_TryAddBidder(s32);
 
-void func_ov005_02135ca4(s32 v)
+void AuctionSub_TryAddAssignedBidder(s32 v)
 {
     s32 r;
     if (v == 0) return;

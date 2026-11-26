@@ -12,10 +12,10 @@ extern T4 data_021318ac;
 
 extern Win *UiObj_Create(u32, u32, void *, u32);
 extern void UiObj_SetHitTestEnabled(void *, u32);
-extern u8 *func_020cb770(u32);
+extern u8 *Auction_GetActionChoiceData(u32);
 extern void func_0201e698(void *, u32, u32, u32, u32, u32, u32);
 extern s32 func_0201e554(void *, u32, u32, u32, u32, u32);
-extern void func_ov005_021363c8(void *, u32, u32);
+extern void AuctionSub_ApplyDisplayedValueDeduction(void *, u32, u32);
 extern void UiObj_RequestDestroy(void *);
 extern s32 UiObj_TestRegistryAbsence(void *);
 extern s32 AuctionSub_HandleActionChoiceListMessage(void);
@@ -45,7 +45,7 @@ s32 AuctionSub_RunActionChoiceList(Obj *a)
             UiObj_SetHitTestEnabled(h->f7c, 0);
             g = gAuctionSub;
             sel2 = *(s8 *)(g + 0x3ef);
-            p = (Ent4 *)(func_020cb770(0) + 4) + sel2;
+            p = (Ent4 *)(Auction_GetActionChoiceData(0) + 4) + sel2;
             z = 0;
             if (p->h2 > *(s32 *)(g + 0x158)) {
                 func_0201e698(a, 0xac19, 0x40, z, 0, 0, 0);
@@ -62,7 +62,7 @@ s32 AuctionSub_RunActionChoiceList(Obj *a)
                     func_0201e698(a, 0xac18, 0x40, z, 0, 0, 0);
                 } else if (func_0201e554(a, 0xac1c + sel2, 0x40, z, 0, 0) == 0) {
                     s32 k;
-                    func_ov005_021363c8(a, p->h2, 0x64);
+                    AuctionSub_ApplyDisplayedValueDeduction(a, p->h2, 0x64);
                     k = *(s8 *)(gAuctionSub + 0x3ef);
                     t.b[k] = t.b[k] + 1;
                     data_021318ac.b[0] = t.b[0];

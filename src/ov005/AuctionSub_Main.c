@@ -14,7 +14,7 @@ extern void AuctionSub_ClearSpriteActiveFlags(void);
 extern void AuctionSub_EnableSpriteDrawing(void);
 extern void Task_SetPostCallback(void *, void *);
 extern void AuctionSub_DrawSpriteEntries(void);
-extern void func_ov005_02135004(s32, s32, s32);
+extern void AuctionSub_RebuildDetailDisplay(s32, s32, s32);
 extern u8 *func_020bd270(void);
 extern void func_020917dc(s32);
 extern s32 EventScript_IsQueueActive(void);
@@ -26,7 +26,7 @@ extern s32 AuctionSub_RunInitialChoiceSequence(O *, s32);
 extern s32 AuctionSub_RunFollowupChoiceSequence(O *, s32);
 extern s32 AuctionSub_RunActionChoiceList(O *);
 extern void SaveData_GetByteVariable(s32);
-extern void func_ov005_021361b4(void);
+extern void AuctionSub_BuildBidderList(void);
 extern void func_020e8964(O *, s32);
 extern void AuctionSub_Shutdown(O *, s32, s32);
 extern void AuctionSub_RunCounterAndFlagLists(O *);
@@ -45,7 +45,7 @@ s32 AuctionSub_Main(O *obj)
     AuctionSub_EnableSpriteDrawing();
     Task_SetPostCallback(obj, AuctionSub_DrawSpriteEntries);
     *(s32 *)(gAuctionSub + 0x15c) = 0;
-    func_ov005_02135004(*(s32 *)(gAuctionSub + 0x15c), *p4 != 6, 0);
+    AuctionSub_RebuildDetailDisplay(*(s32 *)(gAuctionSub + 0x15c), *p4 != 6, 0);
     st = 0;
     if (*p4 == 6) st = 1;
     sv = func_020bd270();
@@ -69,7 +69,7 @@ s32 AuctionSub_Main(O *obj)
                 if (AuctionSub_RunActionChoiceList(obj) == 0) continue;
             }
             SaveData_GetByteVariable(0x16);
-            func_ov005_021361b4();
+            AuctionSub_BuildBidderList();
             func_020e8964(obj, 1);
             *(u16 *)(sv + 0x25e0) = *(s32 *)(gAuctionSub + 0x158);
             AuctionSub_Shutdown(obj, 1, 0);

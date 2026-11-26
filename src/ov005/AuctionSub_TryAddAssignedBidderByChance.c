@@ -8,7 +8,7 @@ extern u8 *func_020cb6c4(s32);
 extern u32 Rand_NextU32(s32);
 extern void AuctionSub_TryAddBidder(s32);
 
-void func_ov005_02135cd4(s32 v, s32 k)
+void AuctionSub_TryAddAssignedBidderByChance(s32 v, s32 k)
 {
     s32 idx;
     s32 sum;

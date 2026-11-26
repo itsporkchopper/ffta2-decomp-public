@@ -10,16 +10,16 @@ extern u32 func_020e8ab8(s32);
 extern s32 func_020e88e8(s32);
 extern void AuctionSub_DeactivateMatchingSprites(s32);
 extern void AuctionSub_DestroyRecordedTextObjects(s32);
-extern void func_ov005_02134e30(void);
-extern void func_ov005_02134f38(void *);
+extern void AuctionSub_AddDetailValueSprites(void);
+extern void AuctionSub_WriteDetailByteTotals(void *);
 extern s32 AuctionSub_CreatePositionedText(s32, s32, s32);
 extern s32 AuctionSub_CreateTextWithCentering(s32, s32, s32, s32);
-extern void func_ov005_021348cc(void *, s32);
-extern void func_ov005_02134954(void *, s32);
+extern void AuctionSub_CopyFirstDetailRowTileBits(void *, s32);
+extern void AuctionSub_FillDetailRowTiles(void *, s32);
 extern s32 func_ov005_021335f8(void);
-extern void func_ov005_021349b4(s32);
-extern void func_ov005_02134bc0(void *, s32, s32, s32);
-extern void func_ov005_02134b74(void *, s32, s32, s32, s32);
+extern void AuctionSub_UpdateDetailRowPalettes(s32);
+extern void AuctionSub_Write2x3TilePattern(void *, s32, s32, s32);
+extern void AuctionSub_Write2x2TilePattern(void *, s32, s32, s32, s32);
 extern void MenuGraphics_QueueSubBgTilemap(void *, s32);
 extern void func_02102670(void *, s32);
 
@@ -32,7 +32,7 @@ extern void func_02102670(void *, s32);
 
 #pragma opt_lifetimes off
 #pragma opt_strength_reduction off
-void func_ov005_02135004(s32 a, s32 b, s32 c)
+void AuctionSub_RebuildDetailDisplay(s32 a, s32 b, s32 c)
 {
     u8 *g;
     u8 *r5;
@@ -57,11 +57,11 @@ void func_ov005_02135004(s32 a, s32 b, s32 c)
     if (a == 0) {
         s0c = g + 0xdc;
     } else {
-        func_ov005_02134e30();
+        AuctionSub_AddDetailValueSprites();
         s0c = gAuctionSub + 0x104;
     }
     r8 = *(u16 **)(s0c + 0x18);
-    if (b != 0) func_ov005_02134f38(r8);
+    if (b != 0) AuctionSub_WriteDetailByteTotals(r8);
     if (b != 0) {
         s32 r = AuctionSub_CreatePositionedText(0x3e91, 2, 3);
         PUSH(r);
@@ -85,7 +85,7 @@ void func_ov005_02135004(s32 a, s32 b, s32 c)
         i = 1;
         goto e1;
     d1:
-        func_ov005_021348cc(r5, i);
+        AuctionSub_CopyFirstDetailRowTileBits(r5, i);
         i++;
     e1:
         if (i < 4) goto d1;
@@ -99,7 +99,7 @@ void func_ov005_02135004(s32 a, s32 b, s32 c)
         if (i < 5) goto d2;
         goto e3;
     d3:
-        func_ov005_02134954(r5, i);
+        AuctionSub_FillDetailRowTiles(r5, i);
         i++;
     e3:
         if (i < 4) goto d3;
@@ -141,7 +141,7 @@ void func_ov005_02135004(s32 a, s32 b, s32 c)
     c4:
         if (i < 8) goto b4;
     }
-    func_ov005_021349b4(c);
+    AuctionSub_UpdateDetailRowPalettes(c);
     m1 = -1;
     i = 0;
     goto c5;
@@ -164,15 +164,15 @@ b5:
             s32 k = func_020e88e8(v);
             if (k == 0x20 || (w != 0 && x8 == 0)) {
                 icon = 0x32e8;
-                func_ov005_02134bc0(r8, 0, off + 7, 0);
+                AuctionSub_Write2x3TilePattern(r8, 0, off + 7, 0);
             } else {
                 icon = k + 0x2c8 + 0x3000;
-                func_ov005_02134bc0(r8, 0, off + 7, m1);
+                AuctionSub_Write2x3TilePattern(r8, 0, off + 7, m1);
             }
         }
         if (w != 0) {
-            func_ov005_02134bc0(r8, 0, (s32)((u32)i << 2) + 7, 0);
-            func_ov005_02134b74(r8, 3, (s32)((u32)i << 2) + 7, i, *(s8 *)(gAuctionSub + i + 0x154));
+            AuctionSub_Write2x3TilePattern(r8, 0, (s32)((u32)i << 2) + 7, 0);
+            AuctionSub_Write2x2TilePattern(r8, 3, (s32)((u32)i << 2) + 7, i, *(s8 *)(gAuctionSub + i + 0x154));
         }
         if (a == 0) {
             if (w != 0) {
@@ -197,7 +197,7 @@ c5:
 out5:
     goto c6;
 b6:
-    func_ov005_02134bc0(r8, 0, i * 4 + 7, -1);
+    AuctionSub_Write2x3TilePattern(r8, 0, i * 4 + 7, -1);
     i++;
 c6:
     if (i < 4) goto b6;

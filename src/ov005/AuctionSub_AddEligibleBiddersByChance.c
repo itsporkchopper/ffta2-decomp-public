@@ -12,7 +12,7 @@ extern s32 func_020cad30(s32);
 extern u32 Rand_NextU32(s32);
 extern void AuctionSub_TryAddBidder(s32);
 
-void func_ov005_02135f68(s32 k)
+void AuctionSub_AddEligibleBiddersByChance(s32 k)
 {
     s32 i;
     s32 t;

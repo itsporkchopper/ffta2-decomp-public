@@ -2,7 +2,7 @@
 
 extern u8 *SystemData_GetTable(u32 id);
 
-u8 *func_020cb770(s32 idx)
+u8 *Auction_GetActionChoiceData(s32 idx)
 {
     u8 *t = SystemData_GetTable(31);
     if (t == 0) {

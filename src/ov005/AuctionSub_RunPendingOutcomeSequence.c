@@ -10,7 +10,7 @@ extern u8 *gAuctionSub;
 extern s8 data_021318a4;
 extern u8 data_021318e0[];
 extern u8 *func_020e89a0(void);
-extern void func_ov005_02135004(s32, s32, s32);
+extern void AuctionSub_RebuildDetailDisplay(s32, s32, s32);
 extern s32 AuctionSub_PrepareInfoWindowsAndMessage(u8 *, s32, s32);
 extern void AuctionSub_WaitWindowText(O *);
 extern void AuctionSub_WaitKeyOrTouch(O *);
@@ -18,7 +18,7 @@ extern s32 func_ov005_021335f8(void);
 extern void func_020e8948(s32, u32);
 extern Task *Task_Create(s32, void *, s32, s32);
 extern void AuctionSub_RunRowSpriteSequenceTask(void);
-extern void func_ov005_02134a60(s32, s32);
+extern void AuctionSub_UpdateDetailRowHighlight(s32, s32);
 extern void AuctionSub_CopyIndexedTransferBlock(s32);
 extern u8 *func_020cb7a8(s32);
 extern s32 EventAudio_GetPlayer(s32);
@@ -61,7 +61,7 @@ s32 AuctionSub_RunPendingOutcomeSequence(O *obj, s32 a1, u8 *p8, s32 k)
     data_021318a4 = 0;
     if (*(s32 *)(gAuctionSub + 0x15c) != 0) {
         *(s32 *)(gAuctionSub + 0x15c) = x10;
-        func_ov005_02135004(*(s32 *)(gAuctionSub + 0x15c), 1, x10);
+        AuctionSub_RebuildDetailDisplay(*(s32 *)(gAuctionSub + 0x15c), 1, x10);
     }
     *(s32 *)(gAuctionSub + 0x34) = AuctionSub_PrepareInfoWindowsAndMessage(gAuctionSub, 0xac24, 0);
     AuctionSub_WaitWindowText(obj);
@@ -96,7 +96,7 @@ unit_body:
             s1c[1] = i;
             t = Task_Create(6, AuctionSub_RunRowSpriteSequenceTask, 0x1000, *(s16 *)obj);
             t->arg = s1c;
-            func_ov005_02134a60(i, 1);
+            AuctionSub_UpdateDetailRowHighlight(i, 1);
             k = 0;
             for (;;) {
                 AuctionSub_CopyIndexedTransferBlock(k & 0xf);
@@ -107,9 +107,9 @@ unit_body:
                 k++;
                 if (k > 0xf) k = 0xf;
             }
-            func_ov005_02134a60(i, 0);
+            AuctionSub_UpdateDetailRowHighlight(i, 0);
             gAuctionSub[0x3d4 + i] = 0;
-            func_ov005_02135004(*(s32 *)(gAuctionSub + 0x15c), 0, 1);
+            AuctionSub_RebuildDetailDisplay(*(s32 *)(gAuctionSub + 0x15c), 0, 1);
             gAuctionSub[0x3d9 + i] = 1;
             if (v18 == 0x20) r11++;
         }
@@ -269,7 +269,7 @@ bonus_wait_cond:
         i++;
         c4:
         if (i < 5) goto b4;
-        func_ov005_02135004(*(s32 *)(gAuctionSub + 0x15c), 1, 0);
+        AuctionSub_RebuildDetailDisplay(*(s32 *)(gAuctionSub + 0x15c), 1, 0);
     }
     r5 = 0;
     switch (r4) {

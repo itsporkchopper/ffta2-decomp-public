@@ -3,7 +3,7 @@
 extern u32 SpriteAnim_GetPaletteSize(u32 a);
 extern u8 *List_FindByKey(void *l, u32 k);
 extern u8 *SpriteResource_RequestFrameGraphics(void *c, u32 a, u32 b, void *d);
-extern s32 func_020837b8(u32 a);
+extern s32 GraphicsTransferQueue_IsWithinByteBudget(u32 a);
 extern s32 func_0208364c(u32 a, u32 b, u32 c, u32 d);
 extern void SpriteAnim_FreeTextureRange(void *g, u32 v);
 extern u32 SpriteAnim_AllocTextureRange(void *g, u32 v);
@@ -162,7 +162,7 @@ l664:
         }
         r6 = layer->animationEntry->frameTableEntry->frameTableData + command[7] * 8;
         if (layer->loadedPaletteIndex == command[1] + layer->paletteIndexOffset) paletteBytes = 0;
-        if (func_020837b8(*(u16 *)(r6 + 2) + paletteBytes) == 0) {
+        if (GraphicsTransferQueue_IsWithinByteBudget(*(u16 *)(r6 + 2) + paletteBytes) == 0) {
             layer->layerFlags |= 0x10;
             return updateResult;
         }
@@ -211,7 +211,7 @@ l918:
     }
     if (layer->layerFlags & 0x20) shouldUploadPalette = 0;
     if (layer->loadedPaletteIndex != paletteIndex + layer->paletteIndexOffset && shouldUploadPalette != 0 && paletteBytes != 0) {
-        if (func_020837b8(paletteBytes) == 0) {
+        if (GraphicsTransferQueue_IsWithinByteBudget(paletteBytes) == 0) {
             layer->layerFlags |= 0x10;
             return updateResult;
         }

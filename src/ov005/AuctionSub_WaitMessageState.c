@@ -6,7 +6,7 @@ extern S *gAuctionSub;
 extern void func_0204a944(s32);
 extern s32 Obj_GetStateById(void *);
 
-void func_ov005_02136458(C *c, s32 a)
+void AuctionSub_WaitMessageState(C *c, s32 a)
 {
     func_0204a944(1);
     for (;;) {

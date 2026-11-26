@@ -14,7 +14,7 @@ typedef struct G {
 } G;
 extern G *gAuctionSub;
 extern u16 gAuctionSubChoiceHelpMessageIds[];
-extern u16 data_ov005_02138ccc[];
+extern u16 gAuctionSubChoiceResultMessageIds[];
 extern u32 data_02131cd8;
 extern u8 *func_020e89a0(void);
 extern void Obj_SetCurrentById(void *);
@@ -26,17 +26,17 @@ extern void AuctionSub_SetWindowText(u32, s32);
 extern void Obj_ClearCurrentById(void *);
 extern void func_02053754(void *);
 extern void AuctionSub_WaitKeyOrTouch(C *);
-extern void func_ov005_021364a0(void);
-extern void func_ov005_02136458(C *, s32);
+extern void AuctionSub_ClearBidderResultFlags(void);
+extern void AuctionSub_WaitMessageState(C *, s32);
 extern void func_0205448c(void *, s32);
 extern s32 func_02053d0c(void *);
-extern void func_ov005_021363c8(C *, u32, s32);
+extern void AuctionSub_ApplyDisplayedValueDeduction(C *, u32, s32);
 extern void *AuctionSub_CreateThreeChoiceWindow(s32);
 extern void UiObj_RequestDestroy(void *);
 extern s32 UiObj_TestRegistryAbsence(void *);
 extern s32 func_ov005_021335f8(void);
 
-s32 func_ov005_021364c8(C *c, s32 d, void *h, ...)
+s32 AuctionSub_RunThreeChoiceWindow(C *c, s32 d, void *h, ...)
 {
     struct B *B = (struct B *)func_020e89a0();
     s32 s, prev, r4;
@@ -69,7 +69,7 @@ again:
     if (SaveData_GetFlag(0x4a) == 0) {
         AuctionSub_SetWindowText(0xac51, 1);
     } else {
-        AuctionSub_SetWindowText(data_ov005_02138ccc[d], 1);
+        AuctionSub_SetWindowText(gAuctionSubChoiceResultMessageIds[d], 1);
     }
 w1:
     if (Obj_GetStateById(h) != 6) {
@@ -78,10 +78,10 @@ w1:
     }
     AuctionSub_WaitKeyOrTouch(c);
     if (SaveData_GetFlag(0x4a) == 0) {
-        func_ov005_021364a0();
+        AuctionSub_ClearBidderResultFlags();
         AuctionSub_SetWindowText(0xac02, 1);
         AuctionSub_WaitKeyOrTouch(c);
-        func_ov005_02136458(c, 6);
+        AuctionSub_WaitMessageState(c, 6);
     } else if (d == 0) {
         func_0205448c(gAuctionSub->h, 1);
         AuctionSub_SetWindowText(0xac01, 1);
@@ -105,9 +105,9 @@ w1:
                 AuctionSub_SetWindowText(0xac03, 1);
                 r4 = 1;
             } else {
-                func_ov005_021364a0();
+                AuctionSub_ClearBidderResultFlags();
                 AuctionSub_SetWindowText(0xac02, 1);
-                func_ov005_021363c8(c, data_02131cd8, 10);
+                AuctionSub_ApplyDisplayedValueDeduction(c, data_02131cd8, 10);
             }
         } else {
             AuctionSub_SetWindowText(0xac04, 1);
@@ -117,9 +117,9 @@ w1:
             h = AuctionSub_CreateThreeChoiceWindow(d);
             goto again;
         }
-        func_ov005_02136458(c, 6);
+        AuctionSub_WaitMessageState(c, 6);
     } else {
-        func_ov005_02136458(c, 6);
+        AuctionSub_WaitMessageState(c, 6);
     }
     gAuctionSub->h = (void *)-1;
     if (d != 0 || B->f == 0) {

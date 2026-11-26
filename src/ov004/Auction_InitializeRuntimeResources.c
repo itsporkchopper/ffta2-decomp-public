@@ -46,7 +46,7 @@ extern u32 func_020cb688(s32 a);
 extern u32 func_020cb6c4(s32 a);
 extern u32 func_020cb700(s32 a);
 extern u32 func_020cb738(s32 a);
-extern u32 func_020cb770(s32 a);
+extern u32 Auction_GetActionChoiceData(s32 a);
 extern u32 func_020cb7a8(s32 a);
 extern s32 func_020e89b4(u32 a);
 extern s32 func_020e89a0(void);
@@ -140,7 +140,7 @@ void Auction_InitializeRuntimeResources(u8 *self)
     W32(0x958) = func_020cb6c4(0);
     W32(0x95c) = func_020cb700(0);
     W32(0x960) = func_020cb738(0);
-    W32(0x964) = func_020cb770(0);
+    W32(0x964) = Auction_GetActionChoiceData(0);
     W32(0x968) = func_020cb7a8(0);
     r9 = SaveData_GetByteVariable(0x16);
     r5 = func_020e89b4(r9);

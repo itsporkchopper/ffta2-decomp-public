@@ -3,7 +3,7 @@
 typedef struct TrackedUnitEffectNodeAccess { struct TrackedUnitEffectNodeAccess *next; u8 pad[0xc]; u32 effectHandle; } TrackedUnitEffectNodeAccess;
 typedef struct { void *f0; TrackedUnitEffectNodeAccess *trackedEffects; } TrackedUnitEffectsAccess;
 
-extern s32 func_0207d16c(u32 a);
+extern s32 BattleVisual_IsTrackedUnitEffectFinishedOrAbsent(u32 a);
 extern void BattleVisual_ReleaseTrackedUnitEffectNode(TrackedUnitEffectsAccess *l, TrackedUnitEffectNodeAccess *n);
 extern TrackedUnitEffectNodeAccess *Mem_AllocHeap5Tail(u32 n);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
@@ -19,7 +19,7 @@ void BattleVisual_CreateTrackedUnitEffect(TrackedUnitEffectsAccess *visualState,
     goto cond;
 body:
     nextEffectNode = effectNode->next;
-    if (func_0207d16c(effectNode->effectHandle) != 0) BattleVisual_ReleaseTrackedUnitEffectNode(visualState, effectNode);
+    if (BattleVisual_IsTrackedUnitEffectFinishedOrAbsent(effectNode->effectHandle) != 0) BattleVisual_ReleaseTrackedUnitEffectNode(visualState, effectNode);
     effectNode = nextEffectNode;
 cond:
     if (effectNode != 0) goto body;

@@ -9948,7 +9948,7 @@ src/main/BattleVisual_ClearTrackedUnitEffects.c:
     complete
     .text       start:0x0207d144 end:0x0207d16c
 
-src/main/func_0207d16c.c:
+src/main/BattleVisual_IsTrackedUnitEffectFinishedOrAbsent.c:
     complete
     .text       start:0x0207d16c end:0x0207d178
 
@@ -10252,7 +10252,7 @@ src/main/MsgGroup_FindIndex.c:
     complete
     .text       start:0x02084844 end:0x02084888
 
-src/main/func_02084888.c:
+src/main/Msg_GetGroupNumber.c:
     complete
     .text       start:0x02084888 end:0x02084898
 
@@ -10556,7 +10556,7 @@ src/main/Mem_FreeThunk.c:
     complete
     .text       start:0x0208610c end:0x02086118
 
-src/main/func_020837b8.c:
+src/main/GraphicsTransferQueue_IsWithinByteBudget.c:
     complete
     .text       start:0x020837b8 end:0x02083834
 
@@ -10928,7 +10928,7 @@ src/main/func_02090914.c:
     complete
     .text       start:0x02090914 end:0x02090950
 
-src/main/func_0208afdc.c:
+src/main/Map_IsInitializationPending.c:
     complete
     .text       start:0x0208afdc end:0x0208b00c
 
@@ -11580,7 +11580,7 @@ src/main/func_02091984.c:
     complete
     .text       start:0x02091984 end:0x020919a4
 
-src/main/func_02091b60.c:
+src/main/EventAudio_SetCurrentMidiId.c:
     complete
     .text       start:0x02091b60 end:0x02091b70
 
@@ -16030,7 +16030,7 @@ src/main/func_020cb738.c:
     complete
     .text       start:0x020cb738 end:0x020cb770
 
-src/main/func_020cb770.c:
+src/main/Auction_GetActionChoiceData.c:
     complete
     .text       start:0x020cb770 end:0x020cb7a8
 

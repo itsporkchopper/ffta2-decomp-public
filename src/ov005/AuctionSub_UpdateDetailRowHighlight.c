@@ -15,11 +15,11 @@ extern G *gAuctionSub;
 extern u8 *func_020e89a0(void);
 extern s32 func_ov005_021335f8(void);
 extern s32 func_020e88e8(s32);
-extern void func_ov005_02134864(void *, s32, s32);
+extern void AuctionSub_SetDetailRowPalette(void *, s32, s32);
 extern void MenuGraphics_QueueSubBgTilemap(void *, s32);
 extern void func_02102670(void *, s32);
 
-void func_ov005_02134a60(s32 sel, s32 flag)
+void AuctionSub_UpdateDetailRowHighlight(s32 sel, s32 flag)
 {
     void *h;
     s32 i;
@@ -49,10 +49,10 @@ body:
     } else {
         if (func_020e88e8(c) == 0x20) v = 9;
     }
-    func_ov005_02134864(h, n, v);
+    AuctionSub_SetDetailRowPalette(h, n, v);
     if (flag != 0) {
         if (sel == i) {
-            func_ov005_02134864(h, n, 0xb);
+            AuctionSub_SetDetailRowPalette(h, n, 0xb);
         }
     }
     n++;

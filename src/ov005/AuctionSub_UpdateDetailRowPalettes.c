@@ -7,9 +7,9 @@ extern u8 *func_020e89a0(void);
 extern s32 func_ov005_021335f8(void);
 extern s32 func_020e8ab8(s32);
 extern s32 func_020e88e8(s32);
-extern void func_ov005_02134864(void *, s32, s32);
+extern void AuctionSub_SetDetailRowPalette(void *, s32, s32);
 
-void func_ov005_021349b4(s32 flag)
+void AuctionSub_UpdateDetailRowPalettes(s32 flag)
 {
     s32 i;
     u8 *g;
@@ -37,7 +37,7 @@ body:
         if (w == 0 || x != 0 || flag != 0) {
             if (func_020e88e8(c) == 0x20) pal = 9;
         }
-        func_ov005_02134864(buf, n, pal);
+        AuctionSub_SetDetailRowPalette(buf, n, pal);
         n++;
     }
     i++;

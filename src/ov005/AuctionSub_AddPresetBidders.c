@@ -6,7 +6,7 @@ extern u8 *func_020cb7a8(u32);
 extern u8 *func_020cb688(u32);
 extern void AuctionSub_TryAddBidder(u32);
 
-void func_ov005_021360e0(s32 a)
+void AuctionSub_AddPresetBidders(s32 a)
 {
     u8 *p = func_020cb7a8(*(u32 *)((u8 *)gAuctionSub + 0x3e8));
     gAuctionSub->a = p[6];

@@ -1,6 +1,6 @@
 #include "types.h"
 
-void func_ov005_02134bc0(u16 *buf, s32 a, s32 b, s32 kind)
+void AuctionSub_Write2x3TilePattern(u16 *buf, s32 a, s32 b, s32 kind)
 {
     u32 base;
     u32 pal;

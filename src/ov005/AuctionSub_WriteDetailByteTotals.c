@@ -3,9 +3,9 @@
 extern u8 *gAuctionSub;
 extern u8 *func_020e89a0(void);
 extern u8 *func_020cb688(s32);
-extern void func_ov005_021347f8(void *, s32, s32, s32);
+extern void AuctionSub_WriteTwoDigitTiles(void *, s32, s32, s32);
 
-void func_ov005_02134f38(void *buf)
+void AuctionSub_WriteDetailByteTotals(void *buf)
 {
     u16 a, b, c;
     s32 i;
@@ -32,7 +32,7 @@ b1:
 c1:
     if (i < 5) goto b1;
 out:
-    func_ov005_021347f8(buf, 0x10, 3, a);
-    func_ov005_021347f8(buf, 0x16, 3, b);
-    func_ov005_021347f8(buf, 0x1c, 3, c);
+    AuctionSub_WriteTwoDigitTiles(buf, 0x10, 3, a);
+    AuctionSub_WriteTwoDigitTiles(buf, 0x16, 3, b);
+    AuctionSub_WriteTwoDigitTiles(buf, 0x1c, 3, c);
 }

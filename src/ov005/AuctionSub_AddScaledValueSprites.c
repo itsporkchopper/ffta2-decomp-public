@@ -2,7 +2,7 @@
 
 extern void AuctionSub_QueueSprite(s32, s32, s32, s32, s32);
 
-void func_ov005_02134c70(s32 cnt, s32 row, u8 *arr, s32 kind)
+void AuctionSub_AddScaledValueSprites(s32 cnt, s32 row, u8 *arr, s32 kind)
 {
     s32 x, y;
     if (cnt == 0) return;

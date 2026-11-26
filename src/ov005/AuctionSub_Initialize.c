@@ -33,7 +33,7 @@ extern void AuctionSub_WaitForBgResourceLoads(void *);
 extern s32 SystemData_PollLoads(void);
 extern s32 FileEntry_AreAllDone(void);
 extern void FileEntry_Close(void *);
-extern s32 func_ov005_021355c8(void *, s32, u8 *, void *);
+extern s32 AuctionSub_RequestMemoryTextureAndPalette(void *, s32, u8 *, void *);
 extern s32 UiResource_AreLoadsComplete(void);
 extern s32 SaveData_GetByteVariable(s32);
 extern s32 func_020e89b4(s32);
@@ -44,7 +44,7 @@ extern u32 UiLayout_Load(void *, s32);
 extern u8 *func_020e89a0(void);
 extern s32 func_ov005_021335f8(void);
 extern void AuctionSub_LoadItemPreviewGraphics(void *);
-extern void func_ov005_02135004(s32, s32, s32);
+extern void AuctionSub_RebuildDetailDisplay(s32, s32, s32);
 extern void AuctionSub_QueueBgResourcesAndWait(void *);
 extern void func_020e0f28(void);
 extern void Mem_Free(void *);
@@ -95,7 +95,7 @@ void AuctionSub_Initialize(C *c)
         c->cb(1);
     }
     FileEntry_Close(h);
-    *(s32 *)(gAuctionSub + 0x3e0) = func_ov005_021355c8(r4, r8, out, gAuctionSubBarTextureNameStorage);
+    *(s32 *)(gAuctionSub + 0x3e0) = AuctionSub_RequestMemoryTextureAndPalette(r4, r8, out, gAuctionSubBarTextureNameStorage);
     for (;;) {
         if (UiResource_AreLoadsComplete()) break;
         c->cb(1);
@@ -133,7 +133,7 @@ void AuctionSub_Initialize(C *c)
         if (i < 5) goto lb;
     }
     AuctionSub_LoadItemPreviewGraphics(c);
-    func_ov005_02135004(*(s32 *)(gAuctionSub + 0x15c), 1, 0);
+    AuctionSub_RebuildDetailDisplay(*(s32 *)(gAuctionSub + 0x15c), 1, 0);
     AuctionSub_QueueBgResourcesAndWait(c);
     func_020e0f28();
     Mem_Free(r4);

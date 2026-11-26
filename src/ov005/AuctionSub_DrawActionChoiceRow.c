@@ -11,7 +11,7 @@ extern u32 *UiElement_FindById(void *, u32);
 extern void UiText_SetMessage(void *, u32, u32);
 extern void UiElement_SetVisibleWithChildren(void *, u32);
 extern void UiImage_SetTextureRectIndex(void *, u32);
-extern u8 *func_020cb770(u32);
+extern u8 *Auction_GetActionChoiceData(u32);
 extern void UiNumber_SetValue(void *, u32, u32);
 extern void func_020afc1c(void *, u32);
 extern void func_020b18c4(void *, u32);
@@ -49,7 +49,7 @@ u32 AuctionSub_DrawActionChoiceRow(Obj *o, void *h, u32 unused, s32 idx)
         w[2] |= 0x400000;
     }
     if (idx >= 0 && idx <= 3) {
-        p = (Ent4 *)(func_020cb770(0) + 4) + idx;
+        p = (Ent4 *)(Auction_GetActionChoiceData(0) + 4) + idx;
         UiNumber_SetValue(UiElement_FindById(h, 6), 0, p->h2);
         t[0] = data_021318ac[0];
         t[1] = data_021318ac[1];

@@ -5,7 +5,7 @@ typedef struct S { u8 pad[0x158]; s32 v; } S;
 extern S *gAuctionSub;
 extern void Sound_PlayMenuEffect(s32);
 
-void func_ov005_021363c8(C *c, s32 a, s32 b)
+void AuctionSub_ApplyDisplayedValueDeduction(C *c, s32 a, s32 b)
 {
 w:
     if (a != 0) {
