@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "scope": "ClanPub Scope64 exact reviewed map and actual Root scratch",
+  "accepted_map_sha256": "b7d34d22f19b27fb5c6425edb03603cdccd52f1794e7baf30fd18ce8c4e7c8eb",
+  "reviewed_map": {
+    "path": "build/research/names/naming-pass1/ov007_clan_preset_round_01/scope_independent_b1/reviewed_map.tsv",
+    "sha256": "b7d34d22f19b27fb5c6425edb03603cdccd52f1794e7baf30fd18ce8c4e7c8eb",
+    "bytes": 9155
+  },
+  "root_check_receipt_sha256": "b4a027b2a456c56c6661abff99f6ded20c778b12c098706e034364610ff0b48d",
+  "root_check_receipt": {
+    "path": "build/research/names/naming-pass1/ov007_clan_preset_round_01/scope_root_check/receipt.json",
+    "sha256": "b4a027b2a456c56c6661abff99f6ded20c778b12c098706e034364610ff0b48d",
+    "bytes": 3677
+  },
+  "author_finish": {
+    "path": "build/research/names/naming-pass1/ov007_clan_preset_round_01/scope_author/finish.json",
+    "sha256": "de0144d1116aa26628e792229da486e755a7c85d45ac65cb342ceb2912ec52d4",
+    "bytes": 3538
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov007_clan_preset_round_01/scope_author/inventory.tsv",
+    "sha256": "8feb47c178f836829a867ef180abc75655b99dba60c41e757564cf3c845404a5",
+    "bytes": 1089
+  },
+  "independent_projection": {
+    "path": "build/research/names/naming-pass1/ov007_clan_preset_round_01/scope_independent_b1/independent_projection.json",
+    "sha256": "d9ca924d4111692e5c80f5b8e9c9033d7299f86e147b6315d4c4d5e39a3ddd7e",
+    "bytes": 65383
+  },
+  "final_proofs": {
+    "path": "build/research/names/naming-pass1/ov007_clan_preset_round_01/scope_independent_b1/final_proofs.json",
+    "sha256": "f46e39d4d956f87360507d35748d9ed29a6bf99a144ade70196f1ce4ef2c57a6",
+    "bytes": 5300
+  },
+  "mandatory_later_stage_precision": {
+    "path": "build/research/names/naming-pass1/ov007_clan_preset_round_01/scope_independent_b1/stage_precision.json",
+    "sha256": "8a19f8ef238359221a05c0fb5d6b2a2c6865dcb15401bfaed7ed0cc7a5265441",
+    "bytes": 2188
+  },
+  "evidence": {
+    "path": "build/research/names/naming-pass1/ov007_clan_preset_round_01/scope_independent_b1/evidence.md",
+    "sha256": "967aa07afa4acc5bb08acbbc93235d479d9a11aaceace826e43c154a9e2cd317",
+    "bytes": 4983
+  },
+  "counts": {
+    "primary": 64,
+    "associated_tags": 8,
+    "selected_CLI": 72,
+    "retained_CLI": 145,
+    "observed_CLI": 217,
+    "productive_sources": 9,
+    "noop_sources": 2,
+    "identifier_edits": 355,
+    "whole_fields": 22,
+    "field_parents": 7,
+    "type_tag_operations": 8
+  },
+  "name_reason_changes": 0,
+  "requirements": [
+    "Apply exact map b7d34d22 on the unchanged nine source preimages, preserving raw widths, ABI, types and all retained bindings.",
+    "Preserve original author artifacts and additive preset/Function2 stage proof; support body is exact native-backed identifier projection.",
+    "Root owns actual application/native verification and full original-ROM gate."
+  ],
+  "production_actions": 0
+}

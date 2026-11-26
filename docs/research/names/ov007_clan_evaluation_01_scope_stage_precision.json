@@ -1,0 +1,32 @@
+{
+  "status": "MANDATORY_ADDITIVE_LATER_STAGE_PRECISION",
+  "original_author_history_registry_sha256": "4dda2518d569db91f64afb69ba42df094e19efa27189d6c8fff385ee4d0a6c5e",
+  "post_preset_registry_sha256": "34a1069586407d605ad1d1ec1c3724b82ef212f4b6c9db217117cb82ff0b008d",
+  "current_after_function2_registry_sha256": "fcf9d4f2696b832658d937eaa0984b31b9d3cca733dede7b5daf679f8a56b695",
+  "exact_append_only_rows": [
+    "data_ov007_021428e6 gMenuWidgetListPresetFirstRecordType",
+    "func_ov007_02133098 ClanPub_BuildEntryEvaluationThresholds",
+    "func_ov007_02133368 ClanPub_UnitMatchesEvaluationGroup"
+  ],
+  "preset_apply_receipt": {
+    "path": "build/research/names/naming-pass1/ov007_clan_preset_round_01/preset_alias_root_apply/receipt.json",
+    "sha256": "4b21164f7c57b0015c559347a0b99e948797e7e227eca5a26879c981a0fb2385"
+  },
+  "function2_apply_receipt": {
+    "path": "build/research/names/naming-pass1/ov007_clan_preset_round_01/functions_root_apply/receipt.json",
+    "sha256": "16fb2f8bcebe49132798ad5de74690ce7b1a1ab5927caae99caddaa3080ff58a"
+  },
+  "scope_owner_source_overlap": 0,
+  "support_projection": {
+    "path": "src/ov007/ClanPub_BuildEntrySlotEvaluations.c",
+    "before": "d73d8d9e3f45ef1244fa6583a794173d582c2ee2de705a5b51c4c6994def489f",
+    "after": "7299af87f54ab742c70ca9c7726b48ab6e70279c353e4d52d2d4877618c21bac",
+    "identifier_edits": 2,
+    "inverse_exact": true,
+    "current_native_log": "build/research/names/naming-pass1/ov007_clan_preset_round_01/functions_root_apply/ClanPub_BuildEntrySlotEvaluations.match.txt",
+    "current_native_log_sha256": "ba2b02fb02437b3ea0b6d5004a1776f47685ed0b21591e2a45eb356893013441"
+  },
+  "guard_history": "First final-enclosure inline guard asserted current registry equals original author registry and stopped with AssertionError before final outputs. Current registry includes the separately approved preset1 and Function2 exact appends. Original independent source prediction and all nine actual355-edit output matches were already successful. No separate raw stderr file was created; this records the tool observation.",
+  "original_author_inputs_preserved": true,
+  "scope_map_or_scratch_change": false
+}

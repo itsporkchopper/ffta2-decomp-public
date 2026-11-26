@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "accepted_sha256": "d54567c81d00036eaa15ad7dc406015a1b63fd257c52afc056541f3393135146",
+  "accepted": {
+    "path": "build/research/names/naming-pass1/ov007_clan_preset_round_01/functions_independent_sdk/accepted.tsv",
+    "sha256": "d54567c81d00036eaa15ad7dc406015a1b63fd257c52afc056541f3393135146",
+    "bytes": 739
+  },
+  "held": {
+    "path": "build/research/names/naming-pass1/ov007_clan_preset_round_01/functions_independent_sdk/held.tsv",
+    "sha256": "ed88ac7fb3c20936c3e68d3f7703b7ce5e9cb447b4fc7e4d9be40a812c77b453",
+    "bytes": 5628
+  },
+  "author_final": {
+    "path": "build/research/names/naming-pass1/ov007_clan_preset_round_01/functions_author/final_metadata.json",
+    "sha256": "561c14753693a7edb795065964cbb244aae479332c4f55b300c0d702742d3a4f",
+    "bytes": 2489
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov007_clan_preset_round_01/functions_author/inventory.json",
+    "sha256": "f1b0e43c982d09e147be854a640c0f74252fc4cb2ec9121e2bfb2215095d0a63",
+    "bytes": 3474
+  },
+  "author_proofs": {
+    "path": "build/research/names/naming-pass1/ov007_clan_preset_round_01/functions_author/proofs.json",
+    "sha256": "f2ddaf6605d8d1b0de3028ad8084379c9adf7712ceae55baaae893e137255591",
+    "bytes": 62376
+  },
+  "independent_proofs": {
+    "path": "build/research/names/naming-pass1/ov007_clan_preset_round_01/functions_independent_sdk/proofs.json",
+    "sha256": "0145da02d31e32dc40b405e50b8493320a962a64e8ddc7d13c0c7f7c26e8173e",
+    "bytes": 1946
+  },
+  "counts": {
+    "candidates": 19,
+    "accepted": 2,
+    "held": 17,
+    "current_authority_models": 36,
+    "selected_outgoing": 73,
+    "all36_outgoing": 216,
+    "selected_incoming": 37,
+    "accepted_incoming": 5,
+    "accepted_ambiguous_incoming": 0,
+    "held_ambiguous_incoming": 1,
+    "historical_rows_preserved": 31,
+    "historical_held_owners": 15,
+    "projection_paths": 6,
+    "source_paths": 4,
+    "identifier_occurrences": 13,
+    "moves": 2
+  },
+  "corrections": [],
+  "required_limits": [
+    "Exact two accepted rows only. Seventeen current holds and all thirty-one old rows remain untouched.",
+    "Property6 and raw metric/factor/save/skip/controller policies remain unclassified. Table21e8 remains held at its complete80-byte linked owner.",
+    "Root must verify the current composed config preimage, apply exact identifiers only, perform native checks and pass the original-ROM gate.",
+    "Mandatory independent method_precision.json preserves the initial registration guard and its measured single-source exception."
+  ],
+  "no_production_native_compiler_cache_or_git_actions": true
+}

@@ -1,0 +1,85 @@
+{
+  "base_head": "e750d61a05c72fe2f269c61f2752975d0c3744d4",
+  "input_pins": {
+    "build/research/names/naming-pass1/ov007_clan_preset_round_01/functions_independent_sdk/accepted.tsv": {
+      "table": "d54567c81d00036eaa15ad7dc406015a1b63fd257c52afc056541f3393135146",
+      "verdict": "2fb1866a404da3210dbf9811a32a7ac3f2267cab85d84fe9fbbec483eefcae72"
+    }
+  },
+  "accepted_sha256": "d54567c81d00036eaa15ad7dc406015a1b63fd257c52afc056541f3393135146",
+  "aliases": 2,
+  "moved": {
+    "src/ov007/func_ov007_02133098.c": "src/ov007/ClanPub_BuildEntryEvaluationThresholds.c",
+    "src/ov007/func_ov007_02133368.c": "src/ov007/ClanPub_UnitMatchesEvaluationGroup.c"
+  },
+  "rewritten": {
+    "config/usa/arm9/overlays/ov007/delinks.txt": {
+      "projected_path": "config/usa/arm9/overlays/ov007/delinks.txt",
+      "before": "17bc3e9c415cd76b195e39dd8dfb5dc37deabf86b12db9b860b49ef7e5352de9",
+      "after": "89423908dc1db284a5ddb1568b5284c6d8c3b6bee044e769c42e1c2c7a56984f",
+      "tokens": 2
+    },
+    "config/usa/arm9/overlays/ov007/symbols.txt": {
+      "projected_path": "config/usa/arm9/overlays/ov007/symbols.txt",
+      "before": "9da2d88328fe6be7d07b38e4275dae2bc1a00448b33209b27b217fe71ff6e916",
+      "after": "f4442db926bc099b7bf92daee02a129b22d582a4361babdfdbcca7a5f92511d3",
+      "tokens": 2
+    },
+    "src/ov007/ClanPub_BuildEntrySlotEvaluations.c": {
+      "projected_path": "src/ov007/ClanPub_BuildEntrySlotEvaluations.c",
+      "before": "d73d8d9e3f45ef1244fa6583a794173d582c2ee2de705a5b51c4c6994def489f",
+      "after": "7299af87f54ab742c70ca9c7726b48ab6e70279c353e4d52d2d4877618c21bac",
+      "tokens": 2
+    },
+    "src/ov007/func_ov007_02133098.c": {
+      "projected_path": "src/ov007/ClanPub_BuildEntryEvaluationThresholds.c",
+      "before": "b361d09fa3b63f0b225af9b4c02c56c706e6e262f7fcd07ec441f51d8c8535c7",
+      "after": "825ac2e0bea35f183337add69aea1799bf4c56ca389fd0eab545dee7b66d5556",
+      "tokens": 1
+    },
+    "src/ov007/func_ov007_02133368.c": {
+      "projected_path": "src/ov007/ClanPub_UnitMatchesEvaluationGroup.c",
+      "before": "f2dbf440bbc49fddb627fddf1dbbe261070a6a6aea8d811322d24afaaeb5d2bc",
+      "after": "5090c4324d64e3870af77cb30fde7d738416c593a2f611a9efb18215c560b72a",
+      "tokens": 1
+    },
+    "src/ov007/func_ov007_021333f4.c": {
+      "projected_path": "src/ov007/func_ov007_021333f4.c",
+      "before": "cb8f448626257f6052cae7939d92e8b9ab68358b68616f7a69b7bd0de19548dc",
+      "after": "ea904872da88dc68cba0746566ae83150aa7984267c620c9bc807039fe68f977",
+      "tokens": 5
+    }
+  },
+  "native": [
+    {
+      "owner": "ClanPub_BuildEntryEvaluationThresholds",
+      "path": "src/ov007/ClanPub_BuildEntryEvaluationThresholds.c",
+      "sha256": "825ac2e0bea35f183337add69aea1799bf4c56ca389fd0eab545dee7b66d5556",
+      "log_sha256": "ab45889bc5d6965cd652a018cc3f72eb9eef276ead191028d2561c7acf2febf8",
+      "exit_code": 0
+    },
+    {
+      "owner": "ClanPub_BuildEntrySlotEvaluations",
+      "path": "src/ov007/ClanPub_BuildEntrySlotEvaluations.c",
+      "sha256": "7299af87f54ab742c70ca9c7726b48ab6e70279c353e4d52d2d4877618c21bac",
+      "log_sha256": "ba2b02fb02437b3ea0b6d5004a1776f47685ed0b21591e2a45eb356893013441",
+      "exit_code": 0
+    },
+    {
+      "owner": "ClanPub_UnitMatchesEvaluationGroup",
+      "path": "src/ov007/ClanPub_UnitMatchesEvaluationGroup.c",
+      "sha256": "5090c4324d64e3870af77cb30fde7d738416c593a2f611a9efb18215c560b72a",
+      "log_sha256": "af2c4030d00b744048eac3f36fcbb64614ad129ef81e0889f03ce5899096cb65",
+      "exit_code": 0
+    },
+    {
+      "owner": "func_ov007_021333f4",
+      "path": "src/ov007/func_ov007_021333f4.c",
+      "sha256": "ea904872da88dc68cba0746566ae83150aa7984267c620c9bc807039fe68f977",
+      "log_sha256": "71576014b48241bf3b304579f1eb4343f3c19364dabbf63a08d4b2719bf37b65",
+      "exit_code": 0
+    }
+  ],
+  "projected_only": [],
+  "registry_sha256": "fcf9d4f2696b832658d937eaa0984b31b9d3cca733dede7b5daf679f8a56b695"
+}

@@ -1,0 +1,65 @@
+function_symbol	scope	old	new	evidence
+ClanPub_AreCappedThresholdsMet	param:ClanPub_AreCappedThresholdsMet	p	thresholds	Existing four u16 comparison inputs; no new pointer extent or null guard
+ClanPub_AreCappedThresholdsMet	param:ClanPub_AreCappedThresholdsMet	a	adjustment	Original signed additive operand, including negative values
+ClanPub_AreCappedThresholdsMet	param:ClanPub_AreCappedThresholdsMet	lim	valueCap	Original signed upper clamp applied to each adjusted saved byte
+ClanPub_AreCappedThresholdsMet	local:ClanPub_AreCappedThresholdsMet:line7	v	cappedValue	Original signed temporary repeatedly stores saved-byte plus adjustment before upper clamp
+ClanPub_CalculateAdjustedGrowthStage	param:ClanPub_CalculateAdjustedGrowthStage	a	unit	Original unit operand passed to property0xe and raw scale helper
+ClanPub_CalculateAdjustedGrowthStage	param:ClanPub_CalculateAdjustedGrowthStage	id	entryId	Same entry operand supplied by exact current slot-evaluation caller
+ClanPub_CalculateAdjustedGrowthStage	local:ClanPub_CalculateAdjustedGrowthStage:line11	v	growthStage	Original s32 carrier of Unit_GetProperty(unit,0xe); conversion widths unchanged
+ClanPub_CalculateAdjustedGrowthStage	local:ClanPub_CalculateAdjustedGrowthStage:line12	m	multiplierBits	Original u32 raw binary32 multiplier operand passed to _fmul; no C float conversion
+ClanPub_CalculateAverageSlotGrowthStage	type	E12	ClanPubUnitSlotAccess	Entire original12-byte tagged access view; the two unclassified u32 members remain raw
+ClanPub_CalculateAverageSlotGrowthStage	field:E12.v	v	unit	Whole u32 first member tested nonzero and passed to Unit_GetProperty0xe
+ClanPub_CalculateAverageSlotGrowthStage	param:ClanPub_CalculateAverageSlotGrowthStage	a	slots	Existing six-slot read loop, preserving array declarations and missing zero-divisor guard
+ClanPub_CalculateAverageSlotGrowthStage	local:ClanPub_CalculateAverageSlotGrowthStage:line10	sum	growthStageSum	Original u32 sum of property0xe over nonzero units
+ClanPub_CalculateAverageSlotGrowthStage	local:ClanPub_CalculateAverageSlotGrowthStage:line11	n	nonzeroSlotCount	Original u8 number of nonzero first-word slots
+ClanPub_CalculateAverageSlotGrowthStage	local:ClanPub_CalculateAverageSlotGrowthStage:line12	i	slotIndex	Original signed loop index with fixed bound6
+ClanPub_GetAdjustedRosterCount	type	Ent7c	ClanPubEntrySlotCountAccess	Original124-byte entry access; only complete count byte+4 is classified
+ClanPub_GetAdjustedRosterCount	type	Sx	ClanPubEntrySelectionAccess	Original328-byte window access with declared entries[1]; no capacity claim
+ClanPub_GetAdjustedRosterCount	field:Ent7c.f4	f4	nonzeroSlotCount	Whole u8 entry+4 written by exact SetEntrySlots as nonzero slot count
+ClanPub_GetAdjustedRosterCount	field:Sx.count	count	entryCount	Whole u8 bounds original entry-index test
+ClanPub_GetAdjustedRosterCount	field:Sx.idx	idx	selectedEntryIndex	Whole u8 matches exact GetSelectedEntry selection view; unused here remains untouched in behavior
+ClanPub_GetAdjustedRosterCount	field:Sx.ents	ents	entries	Entire original one-entry declared array of stride124
+ClanPub_GetAdjustedRosterCount	param:ClanPub_GetAdjustedRosterCount	a	window	Original entry-selection access pointer; no new null validation
+ClanPub_GetAdjustedRosterCount	param:ClanPub_GetAdjustedRosterCount	i	entryIndex	Original signed index; -1 and all invalid values return collected count
+ClanPub_GetAdjustedRosterCount	local:ClanPub_GetAdjustedRosterCount:line16	buf	collectedUnits	Entire existing24-u32 scratch passed to UnitList_CollectUnits(7,0,buf,24)
+ClanPub_GetAdjustedRosterCount	local:ClanPub_GetAdjustedRosterCount:line17	r	collectedUnitCount	Original u32 query result before optional addition of entry nonzero slot count
+ClanPub_HandleUnitScrollInput	type	Sx	ClanPubScrollInputAccess	Original signed-bit access prefix through+a8; unrelated bits retained
+ClanPub_HandleUnitScrollInput	field:Sx.b5	b5	scrollInputBlocked	Original signed one-bit guard returns before Pad polling in this function only; no global policy invariant
+ClanPub_HandleUnitScrollInput	param:ClanPub_HandleUnitScrollInput	a	window	Original scroll-input flag owner
+ClanPub_HandleUnitScrollInput	local:ClanPub_HandleUnitScrollInput:line19	t	pressedKeys	Original Pad_GetPressed result
+ClanPub_HandleUnitScrollInput	local:ClanPub_HandleUnitScrollInput:line19	r	repeatedKeys	Original Pad_GetRepeat result
+ClanPub_HandleUnitScrollInput	local:ClanPub_HandleUnitScrollInput:line19	v	scrollCommand	Original raw1/2/3/4 command from0x200/0x100 tests; no invented direction enum
+ClanPub_SetState	type	S	ClanPubStateAccess	Original724-byte window access; mixed byte arrays and raw policy bits retained
+ClanPub_SetState	type	Q	ClanPubMessageRequestStorage	Whole original52-byte tagged request carrier; exact clear ranges and raw flags preserved
+ClanPub_SetState	type	F	ClanPubCompositeMenuCreateFlags	Whole original4-byte tagged local carrier passed to composite constructor; both bit identities remain raw
+ClanPub_SetState	field:S.f7c	f7c	state	Whole u8 stores requested state on every nonnull path; no state enum or range repair
+ClanPub_SetState	field:S.id	id	entryId	Whole u16 current entry operand used by exact entry helpers and constructors
+ClanPub_SetState	field:S.count	count	entryCount	Whole u8 count passed to entry-header constructor and used with selected index
+ClanPub_SetState	field:S.idx	idx	selectedEntryIndex	Whole u8 used by GetSelectedEntry and SetEntrySlots; raw FF behavior unchanged
+ClanPub_SetState	field:S.f84	f84	adjustedRosterCount	Whole u8 view receives adjusted roster query in state2; original narrowing unchanged
+ClanPub_SetState	field:S.ids	ids	entryIds	Entire original ten-u16 array; raw selected index remains unchecked
+ClanPub_SetState	field:S.f2c0	f2c0	entryHeader	Whole u32 result of ClanPub_CreateEntryHeader; raw pointer representation preserved
+ClanPub_SetState	field:S.f2c4	f2c4	compositeMenu	Whole u32 result of MenuWidget_CreateCompositeMenu; no success/lifetime guarantee
+ClanPub_SetState	field:S.f2c8	f2c8	contentLists	Whole u32 result of ClanPub_CreatePresetContentLists and later close/update target
+ClanPub_SetState	field:S.f2d0	f2d0	messageRequest	Whole u32 raw message factory result; original no-formal follow-up retained
+ClanPub_SetState	field:Q.h24	h24	messageId	Whole original u16 assigned existing message IDs; no text or policy classification
+ClanPub_SetState	field:Q.p28	p28	host	Whole original S pointer set to owner in structured request; lifetime and ABI unchanged
+ClanPub_SetState	param:ClanPub_SetState	a	window	Original state-transition owner; state formal already meaningful and retained
+ClanPub_SetState	local:ClanPub_SetState:line91	q	requestStorage	Whole52-byte request;0x34 and0x24 clear sequence unchanged
+ClanPub_SetState	local:ClanPub_SetState:line92	fl	compositeFlags	Whole4-byte local constructor flags with original bit1 literal
+ClanPub_SetState	local:ClanPub_SetState:line93	arr	displayVariantModes	Whole six-byte raw mode lookup indexed by existing display variant
+ClanPub_SetState	local:ClanPub_SetState:line95	k	resource	Original ClanPub_GetResource result passed to entry-header constructor
+ClanPub_SetState	local:ClanPub_SetState:line96	e	selectedEntry	Exact GetSelectedEntry return; original unchecked byte2 access retained
+ClanPub_UpdateEntries	param:ClanPub_UpdateEntries	a	window	Original window count copy and entry+cc stride124 writes; raw bit4 route retained
+ClanPub_UpdateEntries	local:ClanPub_UpdateEntries:line9	i	entryIndex	Original signed loop index over raw byte+82 entry count
+ClanPub_UpdateEntryEvaluation	type	E	ClanPubEntrySlotAccess	Entire original32-byte tagged entry prefix; does not enlarge the124-byte stride to a new type
+ClanPub_UpdateEntryEvaluation	field:E.id	id	entryId	Whole u16 passed to exact evaluation producers
+ClanPub_UpdateEntryEvaluation	field:E.n	n	nonzeroSlotCount	Whole u8 entry+4 count established by exact SetEntrySlots producer
+ClanPub_UpdateEntryEvaluation	field:E.f5	f5	firstSlotEvaluationCode	Whole u8 copy from evaluation byte0xb, the first slot record raw classification code
+ClanPub_UpdateEntryEvaluation	field:E.ptr	ptr	slotUnits	Entire original six-u32 array passed to exact slot-evaluation producer as units
+ClanPub_UpdateEntryEvaluation	param:ClanPub_UpdateEntryEvaluation	a	windowBytes	Original owner byte pointer is later biased by+0x140 for summary destination; mutation unchanged
+ClanPub_UpdateEntryEvaluation	param:ClanPub_UpdateEntryEvaluation	idx	entryIndex	Original signed index multiplied by124 with no added range check
+ClanPub_UpdateEntryEvaluation	local:ClanPub_UpdateEntryEvaluation:line20	off	entryByteOffset	Original signed entryIndex*124 offset used for entry/evaluation/summary addresses
+ClanPub_UpdateEntryEvaluation	local:ClanPub_UpdateEntryEvaluation:line21	e	entry	Original32-byte slot-prefix view at window+cc+offset
+ClanPub_UpdateEntryEvaluation	local:ClanPub_UpdateEntryEvaluation:line22	r	evaluation	Original84-byte cleared entry-evaluation region, then passed to exact producers
+ClanPub_CopySnapshot	param:ClanPub_CopySnapshot	out	snapshot	Original output is cleared0x218 then receives selection/flag and two exact copied regions; no new type

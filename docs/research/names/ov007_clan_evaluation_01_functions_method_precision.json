@@ -1,0 +1,15 @@
+{
+  "status": "PASS_METADATA_GUARD_PRECISION",
+  "initial_guard": "verify_original_initial_guard.py",
+  "initial_guard_sha256": "76e98d2d507ffad8833a59af66a54e5938ffad456b3bbe53b1e334e7b32116ca",
+  "initial_result": "Read-only registration equality assertion stopped before producing original proof. No native/compiler/cache/source action.",
+  "measured_exception": {
+    "owner": "func_020aa33c",
+    "source_registered_start": "0x020aa2b8",
+    "source_registered_end": "0x020aa964",
+    "source_registered_bytes": 1708,
+    "symbol_start": "0x020aa33c",
+    "symbol_size": 1576,
+    "basis": "Actual registered source spans an earlier start; symbol end equals registered end. Retain both footprints separately, without changing authority or source."
+  }
+}

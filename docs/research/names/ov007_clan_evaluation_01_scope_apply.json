@@ -1,0 +1,41 @@
+{
+  "exit_code": 0,
+  "reviewed_map_sha256": "b7d34d22f19b27fb5c6425edb03603cdccd52f1794e7baf30fd18ce8c4e7c8eb",
+  "verdict_sha256": "a29b9276bcbcc70d4a232cbe0977444255f9b7d6df18d3382f27423c9a42b124",
+  "preceding_receipt_sha256": "b4a027b2a456c56c6661abff99f6ded20c778b12c098706e034364610ff0b48d",
+  "originals": {
+    "src/ov007/ClanPub_AreCappedThresholdsMet.c": "408489af46fdb882c7561549ab5c5f6664c3cd3f46d711142e90d7ef13ae4e78",
+    "src/ov007/ClanPub_CalculateAdjustedGrowthStage.c": "ab470674d4b6af26e50ebdbc5a4ac7548a86ccb60fcfe1a5fd4ba8ecbfe28abb",
+    "src/ov007/ClanPub_CalculateAverageSlotGrowthStage.c": "5951ffdeb1e557337a1fa93d7738c90c46ca9560f3c79df94624951ee55b3795",
+    "src/ov007/ClanPub_GetAdjustedRosterCount.c": "7624f1f3dea0a48d12fb28bebbb91c53f8132f0bb58ab2fb707f715346fb71ad",
+    "src/ov007/ClanPub_HandleUnitScrollInput.c": "e49b2b50462429647b568055d82739a7687fb80b68b243d63a3d9a81767d1cff",
+    "src/ov007/ClanPub_SetState.c": "74f470ec7b89449eb5ede4a2ebc85ce07e8f09033ac0581b6c6a5719931bec3c",
+    "src/ov007/ClanPub_UpdateEntries.c": "e741e8306011c4df5e17f819a15dff78c30fa6b625e3e08eb5f2ee7ee5342be6",
+    "src/ov007/ClanPub_UpdateEntryEvaluation.c": "73b47bc2b9eafe57d5a83d006ea9493f5d569a35c05224b246dce3d59963adfe",
+    "src/ov007/ClanPub_CopySnapshot.c": "7b8e3c386d6273f3fb38b7f522d291f524e58fbad1301eb3a007bae9fe6887ec"
+  },
+  "scratch": {
+    "ov007/ClanPub_AreCappedThresholdsMet.c": "7195adf929194277b89fc46fa26d594b8501114094ba4a6eab82b37cbab19a13",
+    "ov007/ClanPub_CalculateAdjustedGrowthStage.c": "0a6e36d35a79fc3e5fbc736cf7767af8663f50bd4c4229e4b092b3f4e71eb0a0",
+    "ov007/ClanPub_CalculateAverageSlotGrowthStage.c": "78710fa70edb586c47e225fd337283a8e06ca2de92c5c4dc33699cd36587d3be",
+    "ov007/ClanPub_CopySnapshot.c": "cd1b1a4fb58e873ca62ee68c8ad94a32b36a10d3edb2c4031f50ed26be17e0e0",
+    "ov007/ClanPub_GetAdjustedRosterCount.c": "1086355b5f8e31bda901667db532696747ef9914cc7b037cb39c7195539402da",
+    "ov007/ClanPub_HandleUnitScrollInput.c": "74166a114a58c8ca55dad22313b0e3817eba9060f4321f5873cc283b3d8a3713",
+    "ov007/ClanPub_SetState.c": "d57c943d978137f534ff89b446f79dc981cb1b57adc87a69a829447f475b488e",
+    "ov007/ClanPub_UpdateEntries.c": "eec3249966bb4248254b2f7e7e7fa3436c3090cbd6e522c91b7bfefe86875f71",
+    "ov007/ClanPub_UpdateEntryEvaluation.c": "7accb710a0ed29d5569f1cfd81b022a4b535eaf88c0390dd294b2b56c88542eb"
+  },
+  "scratch_dir": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov007_clan_preset_round_01/scope_root_apply/scratch",
+  "sources": {
+    "src/ov007/ClanPub_AreCappedThresholdsMet.c": "7195adf929194277b89fc46fa26d594b8501114094ba4a6eab82b37cbab19a13",
+    "src/ov007/ClanPub_CalculateAdjustedGrowthStage.c": "0a6e36d35a79fc3e5fbc736cf7767af8663f50bd4c4229e4b092b3f4e71eb0a0",
+    "src/ov007/ClanPub_CalculateAverageSlotGrowthStage.c": "78710fa70edb586c47e225fd337283a8e06ca2de92c5c4dc33699cd36587d3be",
+    "src/ov007/ClanPub_CopySnapshot.c": "cd1b1a4fb58e873ca62ee68c8ad94a32b36a10d3edb2c4031f50ed26be17e0e0",
+    "src/ov007/ClanPub_GetAdjustedRosterCount.c": "1086355b5f8e31bda901667db532696747ef9914cc7b037cb39c7195539402da",
+    "src/ov007/ClanPub_HandleUnitScrollInput.c": "74166a114a58c8ca55dad22313b0e3817eba9060f4321f5873cc283b3d8a3713",
+    "src/ov007/ClanPub_SetState.c": "d57c943d978137f534ff89b446f79dc981cb1b57adc87a69a829447f475b488e",
+    "src/ov007/ClanPub_UpdateEntries.c": "eec3249966bb4248254b2f7e7e7fa3436c3090cbd6e522c91b7bfefe86875f71",
+    "src/ov007/ClanPub_UpdateEntryEvaluation.c": "7accb710a0ed29d5569f1cfd81b022a4b535eaf88c0390dd294b2b56c88542eb"
+  },
+  "log_sha256": "a634375dd7d6c76f69e0d70ff4615285a8cf7b695fb0cf2251610e48ab6e0801"
+}

@@ -1274,3 +1274,21 @@ Installation requires review and proof on the exact installation stage.
 [Independent review](ov007_clan_data_01_review.json)
 [Conditional split](ov007_clan_data_01_boundary_lead.json)
 [Copied DSD preview](ov007_clan_data_01_copied_boundary_dsd.json)
+
+## OV007 ClanPub entry evaluation and state
+
+Two names describe the helpers that build four entry-evaluation thresholds
+and check the unit property against a keyed evaluation group. Seventeen
+functions remain open, preserving the earlier evidence and unresolved
+roles.
+[Function names](ov007_clan_evaluation_01_functions_accepted.tsv)
+[Held functions](ov007_clan_evaluation_01_functions_held.tsv)
+[Function review](ov007_clan_evaluation_01_functions_verdict.json)
+
+Nine sources gained 64 scoped bindings, including 22 whole fields.
+Independent reconstruction matched all 355 identifier edits, including
+eight associated tags. The review accounted for 145 retained declarations
+and two additional sources with zero edits.
+[Scope map](ov007_clan_evaluation_01_scope_map.tsv)
+[Scope review](ov007_clan_evaluation_01_scope_verdict.json)
+[Scope application](ov007_clan_evaluation_01_scope_apply.json)
