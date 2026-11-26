@@ -22,7 +22,7 @@ extern u8 *gShop;
 extern u32 func_020d3a5c(void);
 extern u32 Inventory_FindEntry(u32 a);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern R *func_020cb60c(u32 a);
+extern R *Shop_GetRecipeGroupData(u32 a);
 extern u32 SaveData_GetFlag(u32 a);
 extern Q *ItemRecipe_GetData(u32 a);
 extern u32 func_020f2058(u32 a);
@@ -65,7 +65,7 @@ void Shop_BuildRecipeGroupList(S *s)
     goto c0;
 b0:
     flag = 1;
-    r = func_020cb60c(i);
+    r = Shop_GetRecipeGroupData(i);
     if (r == 0) goto n0;
     if (r->h[0] != 0 && r->h[0] > lim) goto n0;
     if (r->h[1] != 0 && SaveData_GetFlag(r->h[1]) == 0) goto n0;

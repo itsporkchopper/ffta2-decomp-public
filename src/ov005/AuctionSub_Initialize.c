@@ -6,12 +6,12 @@ typedef struct { u8 pad[0x10]; u8 *v; } H;
 
 extern u8 *gAuctionSub;
 extern u8 gAuctionSubBetTimingGaugeBarTexturePath[];
-extern u8 data_ov005_02138d6c[];
-extern u8 data_ov005_02138d74[];
-extern u8 data_ov005_02138d80[];
-extern u8 data_ov005_02138d94[];
-extern u8 data_ov005_02138da4[];
-extern u8 data_ov005_02138dac[];
+extern u8 gAuctionSubBarTextureNameStorage[];
+extern u8 gAuctionSubComFigureTextureNameStorage[];
+extern u8 gAuctionSubFoundation4BitTextureNameStorage[];
+extern u8 gAuctionSubFoundationTextureNameStorage[];
+extern u8 gAuctionSubUiDslResourceNameStorage[];
+extern u8 gAuctionSubHelpLayoutNameStorage[];
 extern u32 data_0212f280;
 
 extern u16 *Scene_GetPreviousState(void);
@@ -95,29 +95,29 @@ void AuctionSub_Initialize(C *c)
         c->cb(1);
     }
     FileEntry_Close(h);
-    *(s32 *)(gAuctionSub + 0x3e0) = func_ov005_021355c8(r4, r8, out, data_ov005_02138d6c);
+    *(s32 *)(gAuctionSub + 0x3e0) = func_ov005_021355c8(r4, r8, out, gAuctionSubBarTextureNameStorage);
     for (;;) {
         if (UiResource_AreLoadsComplete()) break;
         c->cb(1);
     }
     *(s32 *)(gAuctionSub + 0x34) = -1;
     *(s32 *)(gAuctionSub + 0x3e8) = func_020e89b4(SaveData_GetByteVariable(0x16));
-    UiTexture_GetOrLoad(0, data_ov005_02138d74, 3, 0);
-    UiTexture_GetOrLoad(0, data_ov005_02138d80, 3, 0);
-    p = data_ov005_02138d94;
+    UiTexture_GetOrLoad(0, gAuctionSubComFigureTextureNameStorage, 3, 0);
+    UiTexture_GetOrLoad(0, gAuctionSubFoundation4BitTextureNameStorage, 3, 0);
+    p = gAuctionSubFoundationTextureNameStorage;
     UiTexture_GetOrLoad(0, p, 3, 0);
     for (;;) {
         if (UiResource_AreLoadsComplete()) break;
         c->cb(1);
     }
     UiDsl_InitLoadDescriptor(&s);
-    s.p = data_ov005_02138da4;
+    s.p = gAuctionSubUiDslResourceNameStorage;
     s.a = 1;
     s.b = 1;
     s.c = 3;
     s.d = 2;
     *(u32 *)(gAuctionSub + 0x38) = UiDsl_SubmitLoadDescriptor(&s);
-    data_0212f280 = UiLayout_Load(data_ov005_02138dac, 2);
+    data_0212f280 = UiLayout_Load(gAuctionSubHelpLayoutNameStorage, 2);
     for (;;) {
         if (UiResource_AreLoadsComplete()) break;
         c->cb(1);

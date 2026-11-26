@@ -4,7 +4,7 @@ extern E gSubBgCharacterHeaps[];
 extern u8 gHeapEntryPools[];
 
 extern u32 Heap_FreeAddress(E *, u32, void *, u32);
-u32 func_020a2190(u32 i, u32 n) {
+u32 SubBgChar_FreeAddress(u32 i, u32 n) {
     if (n == -1) {
         return 0;
     }

@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void func_02101b84();
+extern void MenuTransition_IsIdle();
 
 void ItemInfo_IsMenuTransitionIdle(void)
 {
-    func_02101b84();
+    MenuTransition_IsIdle();
 }

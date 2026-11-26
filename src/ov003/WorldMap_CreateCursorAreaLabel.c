@@ -4,7 +4,7 @@ extern u8 *gWorldMap;
 extern const s8 gWorldMapAreaPointIndices[];
 extern s32 func_020918b4(void);
 extern s32 func_020cad30(s32 a);
-extern void func_0204d684(u16 a, void *b);
+extern void Text_InitMessageInput(u16 a, void *b);
 extern u16 func_0204c7f0(void *a);
 
 #pragma opt_propagation off
@@ -28,7 +28,7 @@ void WorldMap_CreateCursorAreaLabel(void)
     pointBytes = pointData + 8;
     pointByteOffset = pointIndex * 4;
     areaPoint = (s16 *)(pointBytes + pointIndex * 4);
-    func_0204d684((s16)(areaId + 0xfa0), labelInput);
+    Text_InitMessageInput((s16)(areaId + 0xfa0), labelInput);
     *(s16 *)(labelInput + 0) = 0;
     *(s16 *)(labelInput + 2) = 0;
     *(s32 *)(labelInput + 0x154) = 1;

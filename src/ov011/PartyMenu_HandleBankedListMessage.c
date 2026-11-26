@@ -123,7 +123,7 @@ extern s32 ItemInfo_IsDetailTransitioning(void);
 extern void UiObj_SetHitTestEnabled(void *, s32);
 extern s32 PartyMenu_PollWindowInput(void *, void *, u32, void *);
 extern s32 PartyMenu_CreateMessageWindow(s32, void *, s32, s32, s32);
-extern s32 func_02101b84(void);
+extern s32 MenuTransition_IsIdle(void);
 extern void ItemInfo_RequestRefresh(void);
 extern void PartyMenu_PreviewEquipmentSelection(PartyMenuBankedWindowAccess *, s32);
 extern s32 HelpWindow_IsClosed(void);
@@ -276,7 +276,7 @@ s32 PartyMenu_HandleBankedListMessage(PartyMenuBankedWindowAccess *window, Msg *
             break;
         }
         if (window->f13) {
-            if (func_02101b84() == 0) {
+            if (MenuTransition_IsIdle() == 0) {
                 break;
             }
             if (!window->f12 && listState->b3 == 0) {

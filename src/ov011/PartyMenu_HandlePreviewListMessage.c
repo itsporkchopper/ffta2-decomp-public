@@ -63,7 +63,7 @@ extern void HitRects_Register(void *);
 extern void PartyMenu_CleanupConfiguredWindow(PartyMenuPreviewWindowAccess *);
 extern void PartyMenu_ProcessPreviewListInput(PartyMenuPreviewWindowAccess *);
 extern s32 ItemInfo_IsDetailTransitioning(void);
-extern s32 func_02101b84(void);
+extern s32 MenuTransition_IsIdle(void);
 extern void PartyMenu_PreviewEquipmentItem(PartyMenuPreviewWindowAccess *);
 extern s32 HelpWindow_IsReady(void);
 extern s32 HelpWindow_IsClosed(void);
@@ -116,7 +116,7 @@ s32 PartyMenu_HandlePreviewListMessage(PartyMenuPreviewWindowAccess *self, Msg *
             self->listChild->b5 = v;
         }
         if (self->f13) {
-            if (func_02101b84() == 0) {
+            if (MenuTransition_IsIdle() == 0) {
                 break;
             }
             PartyMenu_PreviewEquipmentItem(self);

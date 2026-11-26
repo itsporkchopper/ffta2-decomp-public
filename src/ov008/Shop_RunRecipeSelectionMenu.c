@@ -111,7 +111,7 @@ extern void func_02053e10(u32 h, u32 a);
 extern ShopItemHelpWindowAccess *ItemMenu_CreateHelpPanel(void);
 extern ShopLinkedHelpWindowAccess *func_02108430(void);
 extern void UiObj_ShowTree(void *p);
-extern u32 func_02101b84(void);
+extern u32 MenuTransition_IsIdle(void);
 extern void func_0204bce8(u32 a);
 extern u32 Touch_GetFlags(void);
 extern u32 Pad_GetPressed(void);
@@ -429,7 +429,7 @@ c11:
 b12:
         task->yieldCallback(1);
 c12:
-        if (func_02101b84() == 0) goto b12;
+        if (MenuTransition_IsIdle() == 0) goto b12;
         func_02053e10(itemMessageWindowId, 0);
         for (;;) {
             if (Obj_GetStateById(itemMessageWindowId) == 5) {

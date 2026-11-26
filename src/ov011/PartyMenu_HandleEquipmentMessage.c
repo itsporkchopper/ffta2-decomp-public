@@ -66,7 +66,7 @@ extern void ItemInfo_ClearStatComparison(void);
 extern void ItemInfo_RequestRefresh(void);
 extern s32 ItemInfo_RequestUnitTransition(void *, s32);
 extern void ItemInfo_SetComparisonItem(u16);
-extern s32 func_02101b84(void);
+extern s32 MenuTransition_IsIdle(void);
 extern void UiObj_HideTree(void *);
 extern s32 func_0210aaf0(void);
 extern void ItemInfo_ShowEquipment(s32);
@@ -170,7 +170,7 @@ s32 PartyMenu_HandleEquipmentMessage(PartyMenuEquipmentWindowAccess *self, u32 *
             }
             break;
         case 2:
-            if (func_02101b84() != 0) {
+            if (MenuTransition_IsIdle() != 0) {
                 if (self->f2) {
                     self->phase = 0;
                     UiObj_HideTree(self);

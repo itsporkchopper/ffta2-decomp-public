@@ -18,14 +18,14 @@ typedef struct {
 extern S data_ov008_02139b60;
 extern u8 data_ov008_02139b6a[];
 
-extern R *func_020cb60c(void);
+extern R *Shop_GetRecipeGroupData(void);
 extern u32 ItemRecipe_GetData(u16 v);
 extern void Shop_SortRecipeIngredientIds(u16 *out, u32 v);
 extern u8 *func_020cb444(u32 v);
 
 void Shop_SetPreviewRecipeGroup(u32 a)
 {
-    R *r = func_020cb60c();
+    R *r = Shop_GetRecipeGroupData();
     u16 buf[4];
     s32 i;
     if (a == 0 || r == 0 || data_ov008_02139b60.f10 == 1) {

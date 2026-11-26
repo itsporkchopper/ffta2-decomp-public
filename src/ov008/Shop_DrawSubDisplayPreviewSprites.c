@@ -42,7 +42,7 @@ extern void SubOam_ClearRange(s32 a, s32 b);
 extern void MenuGraphics_DrawSubSprites(s32 a, void *p, s32 b, s32 c, u32 d, u32 e, s32 f, u32 g);
 extern void MenuGraphics_DrawSubSpriteRange(void *p, u8 a, s8 b, s32 c, s16 d, u32 e, u32 f, s8 g);
 extern void MenuGraphics_QueueSubOam(void);
-extern u32 func_020cb60c(u32 v);
+extern u32 Shop_GetRecipeGroupData(u32 v);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 Shop_GetRecipeSlotIndicatorGroup(u32 a, u8 b);
 
@@ -151,7 +151,7 @@ c3:
         if (i < 5) goto b3;
     }
     if (B.f10 == 1) {
-        j = func_020cb60c(B.recipeGroupId);
+        j = Shop_GetRecipeGroupData(B.recipeGroupId);
         MI_CpuFill8(buf, 1, 5);
         i = 0;
         goto c4;

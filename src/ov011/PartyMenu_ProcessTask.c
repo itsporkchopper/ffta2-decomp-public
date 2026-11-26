@@ -111,7 +111,7 @@ extern void func_ov011_0213e7fc(PartyMenuTaskContextAccess *, void *);
 extern void MapCursor_SetTilePosition(s32, s32);
 extern void Obj_DestroyById(void *);
 extern void HelpWindow_RequestClose(void);
-extern s32 func_02101b84(void);
+extern s32 MenuTransition_IsIdle(void);
 extern s32 ItemInfo_IsDetailTransitioning(void);
 extern void func_0208ac20(s32);
 extern s32 func_ov011_0213fe90(PartyMenuTaskContextAccess *, s32, s32, s32);
@@ -377,11 +377,11 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
             return;
         }
     case 50:
-        if (func_02101b84() == 0) return;
+        if (MenuTransition_IsIdle() == 0) return;
         if (ItemInfo_IsDetailTransitioning() == 0) task->state = context->resumeTaskState;
         return;
     case 51:
-        if (func_02101b84() == 0) return;
+        if (MenuTransition_IsIdle() == 0) return;
         if (ItemInfo_IsDetailTransitioning() != 0) return;
         if (HelpWindow_IsClosed() == 0) return;
         context->requestedViewCode = 0;
@@ -392,7 +392,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
         task->state = 7;
         return;
     case 52:
-        if (func_02101b84() == 0) return;
+        if (MenuTransition_IsIdle() == 0) return;
         if (ItemInfo_IsDetailTransitioning() == 0) task->state = context->resumeTaskState;
         return;
     case 33:

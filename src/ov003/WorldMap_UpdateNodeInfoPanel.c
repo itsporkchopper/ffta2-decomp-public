@@ -12,7 +12,7 @@ extern void WorldMap_DestroyNodeLabel(u32 a);
 extern void WorldMap_SetNodeInfoPanelVisible(s32 v);
 extern void WorldMap_LoadNodeGraTexture(s32 a, u32 b);
 extern u32 func_020d3a5c(void);
-extern void func_0204d684(u32 a, WorldMapNodeLabelInputAccess *b);
+extern void Text_InitMessageInput(u32 a, WorldMapNodeLabelInputAccess *b);
 extern s16 func_0204c7f0(WorldMapNodeLabelInputAccess *b);
 extern u32 func_020f5a20(u32 a);
 extern WorldMapNodeTextElementAccess *UiElement_FindById(u8 *a, u32 b);
@@ -43,7 +43,7 @@ void WorldMap_UpdateNodeInfoPanel(u8 *nodeRangeEntry, u32 loadTaskContext)
                 labelMessageId = 0x1412;
             }
         }
-        func_0204d684((u16)(s16)labelMessageId, &labelInput);
+        Text_InitMessageInput((u16)(s16)labelMessageId, &labelInput);
         labelInput.horizontalAnchor = 0x80;
         labelInput.b = gWorldMap->n - 1;
         labelInput.horizontalAlignment = 1;

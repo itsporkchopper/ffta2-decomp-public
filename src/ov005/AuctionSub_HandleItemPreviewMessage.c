@@ -5,7 +5,7 @@ typedef struct { u8 pad[0x24]; u8 sub24[0x20]; } Obj;
 typedef struct { u8 pad[4]; s16 s4; s16 s6; u16 h8; u16 ha; } P;
 
 extern u8 *gAuctionSub;
-extern T16 data_ov005_02138ce6;
+extern T16 gAuctionSubItemPreviewTransitionStorage;
 
 extern u8 *func_020e89a0(void);
 extern P *UiElements_BuildFromLayout(void *, u32, u32, void *);
@@ -39,7 +39,7 @@ s32 AuctionSub_HandleItemPreviewMessage(Obj *o, s32 *msg)
         w = UiElement_FindById(o->sub24, 5);
         UiText_SetMessage(w, v, 0);
         UiObj_SetRect(o, p->s4, p->s6, p->h8, p->ha);
-        t = data_ov005_02138ce6;
+        t = gAuctionSubItemPreviewTransitionStorage;
         UiObj_ConfigureTransitions(o, &t);
         UiObj_ShowTree(o);
         w = UiElement_FindById(o->sub24, 2);

@@ -36,7 +36,7 @@ extern u8 data_ov008_02139b6d[];
 extern u8 data_ov008_02139b90[];
 extern u8 data_ov008_02139ba0[];
 
-extern R *func_020cb60c(u32 v);
+extern R *Shop_GetRecipeGroupData(u32 v);
 extern u16 *ItemRecipe_GetData(s32 v);
 extern void Sound_PlayMenuHenseiEffect(u32 v);
 extern void Sound_PlayMenuEffect(u32 v);
@@ -73,7 +73,7 @@ void Shop_SetPreviewIngredient(u32 a0, u32 a1)
     u16 ids[10];
     u16 buf[3];
 
-    r = func_020cb60c(data_ov008_02139b60.f6);
+    r = Shop_GetRecipeGroupData(data_ov008_02139b60.f6);
     idx = data_ov008_02139b60.f12;
     id = data_ov008_02139b60.h[idx];
     if (a1 == 0) {

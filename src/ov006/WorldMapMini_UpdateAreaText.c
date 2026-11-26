@@ -28,7 +28,7 @@ extern G *data_ov006_02136200;
 extern s8 data_021318a6;
 extern void Sound_PlayMenuEffect(s32);
 extern void TextObject_DestroyById(s32);
-extern void func_0204d684(u32, void *);
+extern void Text_InitMessageInput(u32, void *);
 extern s32 Text_GetLineWidth(u32, u32);
 extern s16 func_0204c7f0(void *);
 extern void *func_020e89a0(void);
@@ -55,7 +55,7 @@ void WorldMapMini_UpdateAreaText(s32 a)
             if (data_ov006_02136200->hfc != -1) {
                 TextObject_DestroyById(data_ov006_02136200->hfc);
             }
-            func_0204d684((u16)(s16)(data_ov006_02136200->f24c + 0xfa0), &b);
+            Text_InitMessageInput((u16)(s16)(data_ov006_02136200->f24c + 0xfa0), &b);
             g = data_ov006_02136200;
             t = &g->tab[g->f24c];
             b.f154 = 1;

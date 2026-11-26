@@ -8,7 +8,7 @@
     .extern UiList_ConfigureGrid
     .extern UiList_GetVisibleRowCount
     .extern func_020b3be0
-    .extern func_020cb60c
+    .extern Shop_GetRecipeGroupData
     .extern ItemRecipe_GetData
     .extern SaveData_GetFlag
     .extern func_020d3a5c
@@ -68,7 +68,7 @@ Shop_BuildRecipeGroupList:
 .L_02134348:
     mov r0, r4
     mov r6, #0x1
-    bl func_020cb60c
+    bl Shop_GetRecipeGroupData
     movs r10, r0
     beq .L_021346d8
     ldrh r1, [r10]

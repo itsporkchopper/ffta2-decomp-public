@@ -4016,7 +4016,7 @@ src/main/Efx_ParseResourceCommand.c:
     complete
     .text       start:0x02030b1c end:0x02030e0c
 
-src/main/func_0202c0ac.c:
+src/main/EfxNodeResource_RelocateKind4Tables.c:
     complete
     .text       start:0x0202c0ac end:0x0202c0e8
 
@@ -6424,7 +6424,7 @@ src/main/func_0204c0f0.c:
     complete
     .text       start:0x0204c0f0 end:0x0204c124
 
-src/main/func_0204d684.c:
+src/main/Text_InitMessageInput.c:
     complete
     .text       start:0x0204d684 end:0x0204d6dc
 
@@ -13292,7 +13292,7 @@ src/main/SubBgChar_AllocBytes.c:
     complete
     .text       start:0x020a2120 end:0x020a2148
 
-src/main/func_020a2190.c:
+src/main/SubBgChar_FreeAddress.c:
     complete
     .text       start:0x020a2190 end:0x020a21c8
 
@@ -16006,7 +16006,7 @@ src/main/func_020cb5d4.c:
     complete
     .text       start:0x020cb5d4 end:0x020cb60c
 
-src/main/func_020cb60c.c:
+src/main/Shop_GetRecipeGroupData.c:
     complete
     .text       start:0x020cb60c end:0x020cb648
 
@@ -19794,7 +19794,7 @@ src/main/MenuTransition_Start.c:
     complete
     .text       start:0x02101b20 end:0x02101b84
 
-src/main/func_02101b84.c:
+src/main/MenuTransition_IsIdle.c:
     complete
     .text       start:0x02101b84 end:0x02101ba0
 

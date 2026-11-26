@@ -6,7 +6,7 @@ typedef struct S {
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void Msg_GetString(void *a, void *b, void *c);
 
-void func_0204d684(void *a, S *s)
+void Text_InitMessageInput(void *a, S *s)
 {
     MI_CpuFill8(s, 0, 0x160);
     s->f15c_0 = 1;
