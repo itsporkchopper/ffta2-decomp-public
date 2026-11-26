@@ -3,31 +3,30 @@
 Goal active. Production changes use agent/naming.
 Evidence is under build/research/names/naming-pass1/.
 
-Latest main 6b953517. OV013 landed 13 handshake and sharing functions and
-seven data names. The ROM gate verified 19 source hashes, 13 function
-extents and 411 data exports (5762c3d1). OV013 has 136 named functions,
-one anonymous function, 57 named data symbols and ten anonymous ones.
+Latest main 6e6c72d9 names the last OV013 function,
+WH_RequestChannelMeasurement. The ROM gate verifies two source hashes,
+one function extent and 411 data exports (ba291dcd). All 137 OV013
+functions are named. Its 57 named data symbols leave ten anonymous.
 
-At 2b0e3c77, OV013 landed five storage names (c35e44f4), leaving nine
-Pack003 holds. At 4a7dcec4, 13 OV013 function names landed (164d0a42).
-At 7da5c421, four OV013 storage names and the two-token OV006 dispatcher
-label correction landed (dad04651). Roles of 28 tail bytes are open.
+At 4989d69c, the three-token ClanPub dispatcher correction passed the
+original ROM check (63bc5eb1) along the verified normal slot-7 route.
+The old 021358a0 research hold is preserved with a separate resolution.
+At 6b953517, OV013 landed 13 functions and seven data names (5762c3d1).
+At 2b0e3c77, five storage names landed (c35e44f4), leaving nine holds.
+At 4a7dcec4, thirteen functions landed (164d0a42). At 7da5c421, four
+storage names and the OV006 dispatcher label correction landed (dad04651).
+Roles of 28 tail bytes from the first storage pass are still open.
 
-At 1c7b72fa, Shop UI landed 134 scoped names across four files (b166e2c6).
-At b0d80840, Auction landed 13 functions (0b51db51). OV004 has 148 named
+At 1c7b72fa, Shop UI landed 134 scoped names (b166e2c6). At b0d80840,
+Auction landed thirteen functions (0b51db51). OV004 has 148 named
 functions and nine anonymous. All OV008 and ITCM functions are named.
 
-Landed coverage is 4312/9961 named symbols, 4287 registry entries,
-3902 canonical rows (3807 accepts and 95 drops), and 10534 scoped
-bindings across 65 maps.
+Landed coverage is 4313/9961 named symbols, 4288 registry entries,
+3903 canonical rows (3808 accepts and 95 drops), and 10534 scoped
+bindings across 65 maps. OV013 keeps the nine Pack003 data holds and
+the mixed20 d170 hold. No OV013 function names are pending.
 
-Separate overlay-7 dispatcher qualification is active. The last OV013
-function, 021358a0, is held pending qualification; the six same-address
-main callsites and the existing research hold are retained. Exact native
-witness files are the four overlay7_dispatch_* receipts. Mixed20 d170
-and the nine Pack003 holds stay open.
-
-Eleven DTCM and three OV006 extents are held. The nine earlier OV003
+Eleven DTCM and three OV006 extents are held. The nine OV003 historical
 holds were rechecked (3f81dcf4). All 7626 functions and 1508502 code bytes
 match latest main. Original ROM SHA-1
 7ec7646c527be6af87e3c7ab0ed454f952842001.

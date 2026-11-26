@@ -681,3 +681,7 @@ landed ClanPub dispatcher correction. See the
 [reviewed alias](ov013_channel_measurement_01_peer_effective_accepted.tsv),
 [independent review](ov013_channel_measurement_01_peer_verdict.json), and
 [application receipt](ov013_channel_measurement_01_root_apply_receipt.json).
+
+The [channel measurement ROM gate](ov013_channel_measurement_01_full_gate.json)
+passed at `6e6c72d9`. The rebuilt ROM was byte-identical, with both source
+hashes, the new function extent, and 411 linked data exports verified.
