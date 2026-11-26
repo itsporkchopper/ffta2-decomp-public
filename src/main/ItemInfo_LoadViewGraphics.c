@@ -2,17 +2,17 @@
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 
-typedef struct { u32 w[10]; } W;
-typedef struct { u8 pad[0xc]; void (*fn)(u32 a); } O;
-typedef struct { u8 pad[0xc]; u32 fc; u8 pad2[0x2c]; u32 f3c; } G6;
+typedef struct { u32 w[10]; } GraphicsLoadWordsAccess;
+typedef struct { u8 pad[0xc]; void (*yieldCallback)(u32 a); } YieldCallbackAccess;
+typedef struct { u8 pad[0xc]; u32 sharedGraphicsData; u8 pad2[0x2c]; u32 viewGraphicsActive; } ItemInfoGraphicsStateAccess;
 
-extern W gItemInfoBgPaletteLoad;
-extern W gItemInfoBgCharacterLoad;
-extern W gItemInfoBg0TilemapLoad;
-extern W gItemInfoBg2TilemapLoad;
-extern W gItemInfoSpriteLoad;
-extern W gItemInfoSharedCharacterLoad;
-extern W data_02132b08;
+extern GraphicsLoadWordsAccess gItemInfoBgPaletteLoad;
+extern GraphicsLoadWordsAccess gItemInfoBgCharacterLoad;
+extern GraphicsLoadWordsAccess gItemInfoBg0TilemapLoad;
+extern GraphicsLoadWordsAccess gItemInfoBg2TilemapLoad;
+extern GraphicsLoadWordsAccess gItemInfoSpriteLoad;
+extern GraphicsLoadWordsAccess gItemInfoSharedCharacterLoad;
+extern GraphicsLoadWordsAccess data_02132b08;
 extern u8 data_0213279c[];
 extern u8 data_021327b8[];
 extern u8 data_021327bc[];
@@ -20,7 +20,7 @@ extern u8 data_021327b4[];
 extern u32 gItemInfoStatTilemapPointers[];
 extern u8 gItemInfoAbilityProgressBarTemplate[];
 extern u8 data_02132c14[];
-extern G6 gItemInfoState;
+extern ItemInfoGraphicsStateAccess gItemInfoState;
 
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void MI_CpuCopy8(void *a, void *b, u32 n);
@@ -40,13 +40,13 @@ extern u32 ResourceHeap_Alloc(u32 a, u32 b);
 extern void ItemInfo_AllocateItemIconTiles(void);
 extern void MenuGraphics_LoadSubResourcePositions(void *o, u32 a, void *b);
 
-void ItemInfo_LoadViewGraphics(u32 sel, O *o)
+void ItemInfo_LoadViewGraphics(u32 viewSelector, YieldCallbackAccess *yieldContext)
 {
     s32 i;
-    s32 m;
-    u32 base;
-    u32 off;
-    u8 *e;
+    s32 tilemapRow;
+    u32 tilemapData;
+    u32 resourceByteOffset;
+    u8 *statTilemapLoad;
 
     MI_CpuFill8(&gItemInfoBgPaletteLoad, 0, 0x24);
     gItemInfoBgPaletteLoad.w[6] = -1;
@@ -65,7 +65,7 @@ void ItemInfo_LoadViewGraphics(u32 sel, O *o)
     MI_CpuFill8(&gItemInfoBg2TilemapLoad, 0, 0x28);
     *(u32 *)((u8 *)&gItemInfoBg0TilemapLoad + 0x44) = -1;
     *(u32 *)((u8 *)&gItemInfoBg0TilemapLoad + 0x48) = 5;
-    switch (sel) {
+    switch (viewSelector) {
     case 0:
         MenuGraphics_BeginResourceLoad(&gItemInfoBg0TilemapLoad, 0x27, 2);
         MenuGraphics_BeginResourceLoad(&gItemInfoBg2TilemapLoad, 0x28, 2);
@@ -76,7 +76,7 @@ void ItemInfo_LoadViewGraphics(u32 sel, O *o)
         break;
     }
     for (;;) {
-        o->fn(1);
+        yieldContext->yieldCallback(1);
         if (MenuGraphics_FinishResourceLoad(&gItemInfoBgPaletteLoad) == 0) continue;
         if (MenuGraphics_FinishCharacterLoad(&gItemInfoBgCharacterLoad) == 0) continue;
         if (MenuGraphics_FinishTilemapLoad(&gItemInfoBg0TilemapLoad) == 0) continue;
@@ -104,7 +104,7 @@ void ItemInfo_LoadViewGraphics(u32 sel, O *o)
     MenuGraphics_BeginResourceLoad(&data_02132b08, 0x2a, 2);
 
     for (;;) {
-        o->fn(1);
+        yieldContext->yieldCallback(1);
         if (MenuGraphics_FinishSpriteLoad(&gItemInfoSpriteLoad) == 0) continue;
         if (MenuGraphics_FinishResourceLoad(&data_02132b08) == 0) continue;
         if (MenuGraphics_FinishCharacterLoad(&gItemInfoSharedCharacterLoad) == 0) continue;
@@ -113,25 +113,25 @@ void ItemInfo_LoadViewGraphics(u32 sel, O *o)
     MI_CpuCopy8((u8 *)gItemInfoSpriteLoad.w[6] + 0x2d00, gItemInfoAbilityProgressBarTemplate, 0x100);
     MenuGraphics_UploadSubObjPalette(&data_02132b08);
     MenuGraphics_UploadSubObjTextures(&gItemInfoSpriteLoad);
-    gItemInfoState.fc = gItemInfoSharedCharacterLoad.w[6];
+    gItemInfoState.sharedGraphicsData = gItemInfoSharedCharacterLoad.w[6];
     gItemInfoSharedCharacterLoad.w[6] = 0;
 
-    if (sel == 0) {
+    if (viewSelector == 0) {
         i = 0;
         goto c1;
 b1:
-        off = i * 0x28;
-        e = data_0213279c + off;
-        MI_CpuFill8(e, 0, 0x28);
-        *(volatile u32 *)(data_021327b8 + off) = -1;
-        *(volatile u32 *)(data_021327bc + off) = 5;
-        *(volatile u32 *)(data_0213279c + off + 0x24) |= 2;
-        MenuGraphics_BeginResourceLoad(e, i + 0x2c, 0);
+        resourceByteOffset = i * 0x28;
+        statTilemapLoad = data_0213279c + resourceByteOffset;
+        MI_CpuFill8(statTilemapLoad, 0, 0x28);
+        *(volatile u32 *)(data_021327b8 + resourceByteOffset) = -1;
+        *(volatile u32 *)(data_021327bc + resourceByteOffset) = 5;
+        *(volatile u32 *)(data_0213279c + resourceByteOffset + 0x24) |= 2;
+        MenuGraphics_BeginResourceLoad(statTilemapLoad, i + 0x2c, 0);
         i++;
 c1:
         if (i < 0x14) goto b1;
         do {
-            o->fn(1);
+            yieldContext->yieldCallback(1);
             i = 0;
             goto c2;
 b2:
@@ -145,22 +145,22 @@ d2:
         i = 0;
         goto c3;
 b3:
-        if (i == 0) base = G2S_GetBG2ScrPtr();
-        else base = *(u32 *)(data_021327b4 + (i - 1) * 0x28);
+        if (i == 0) tilemapData = G2S_GetBG2ScrPtr();
+        else tilemapData = *(u32 *)(data_021327b4 + (i - 1) * 0x28);
         gItemInfoStatTilemapPointers[i] = ResourceHeap_Alloc(4, 0x68);
-        m = 0;
+        tilemapRow = 0;
         goto c4;
 b4:
-        MI_CpuCopy8((u8 *)base + ((m + 9) * 0x20 + 0xc) * 2, (u8 *)gItemInfoStatTilemapPointers[i] + m * 8, 8);
-        m++;
+        MI_CpuCopy8((u8 *)tilemapData + ((tilemapRow + 9) * 0x20 + 0xc) * 2, (u8 *)gItemInfoStatTilemapPointers[i] + tilemapRow * 8, 8);
+        tilemapRow++;
 c4:
-        if (m < 0xd) goto b4;
+        if (tilemapRow < 0xd) goto b4;
         if (i > 0) MenuGraphics_ReleaseSubBgTilemap(data_0213279c + (i - 1) * 0x28, 2, 0);
         i++;
 c3:
         if (i < 0x15) goto b3;
     }
     ItemInfo_AllocateItemIconTiles();
-    MenuGraphics_LoadSubResourcePositions(o, 1, data_02132c14);
-    gItemInfoState.f3c = 1;
+    MenuGraphics_LoadSubResourcePositions(yieldContext, 1, data_02132c14);
+    gItemInfoState.viewGraphicsActive = 1;
 }

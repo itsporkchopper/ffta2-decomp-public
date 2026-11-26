@@ -1,9 +1,9 @@
 #include "types.h"
 #pragma opt_propagation off
 #pragma opt_lifetimes off
-typedef struct { u32 baseAddress; u32 remainingBytes; } P;
+typedef struct { u32 baseAddress; u32 remainingBytes; } ResourceHeapArenaAccess;
 typedef struct { u32 f0; u32 f4; u32 f8; u32 fc; u32 f10; } E;
-extern P gResourceHeapArena;
+extern ResourceHeapArenaAccess gResourceHeapArena;
 extern E gResourceHeaps[];
 extern E gResourceHeapSizes[];
 extern u32 gResourceHeapEntryPools[];

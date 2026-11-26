@@ -2,16 +2,16 @@
 #pragma opt_strength_reduction off
 #include "types.h"
 
-extern struct { u8 f0, f1; u8 pad_a[2]; u16 h4; } gItemInfoState;
+extern struct { u8 f0, f1; u8 pad_a[2]; u16 itemId; } gItemInfoState;
 extern struct { s16 h[0x60]; } data_02132c14;
-typedef struct { u16 a, b; u8 c, d; u8 e[2]; } E8;
-extern struct { u8 pad[0xc]; E8 *fc; } gItemInfoSpriteLoad;
+typedef struct { u16 a, b; u8 c, d; u8 e[2]; } SpriteListEntryAccess;
+extern struct { u8 pad[0xc]; SpriteListEntryAccess *spriteLists; } gItemInfoSpriteLoad;
 extern u32 gItemInfoDetailTextHandles[];
 extern u16 gItemInfoDetailCachedMessageIds[];
 extern s16 data_02132cbe[];
 extern s16 data_02132cc6[];
 extern s16 data_02132cb6[];
-typedef struct { u8 pad[4]; u16 h4; u8 p6; u8 b7; u8 p8; u8 b9; u8 ba; u8 pb; } E12;
+typedef struct { u8 progressPointerBytes[4]; u16 abilityId; u8 p6; u8 b7; u8 hasProgressPointer; u8 jobLabelId; u8 learningLimit; u8 packedProgress; } ItemAbilityLearningRowAccess;
 
 extern u8 *ItemData_GetRecord(u32 a);
 extern void SubOam_ClearRange(s32 a, s32 b);
@@ -31,88 +31,88 @@ extern void MenuGraphics_QueueSubOam(void);
 
 void ItemInfo_DrawItemStats(void)
 {
-    E12 e[3];
-    u8 *p = 0;
-    s32 v;
-    u32 ok;
+    ItemAbilityLearningRowAccess learningRows[3];
+    u8 *itemRecord = 0;
+    s32 statValue;
+    u32 itemIdValid;
     s32 i;
-    u16 *w;
-    E12 *q;
-    u32 r8;
-    u32 n;
-    if (gItemInfoState.h4 == 0) goto z;
-    if (gItemInfoState.h4 < 0x19c) {
-        ok = 1;
+    u16 *cachedMessageIds;
+    ItemAbilityLearningRowAccess *learningRow;
+    u32 abilityIconIndex;
+    u32 learningRowCount;
+    if (gItemInfoState.itemId == 0) goto z;
+    if (gItemInfoState.itemId < 0x19c) {
+        itemIdValid = 1;
         goto t;
     }
 z:
-    ok = 0;
+    itemIdValid = 0;
 t:
-    if (ok != 0) {
-        p = ItemData_GetRecord(gItemInfoState.h4);
+    if (itemIdValid != 0) {
+        itemRecord = ItemData_GetRecord(gItemInfoState.itemId);
     }
     SubOam_ClearRange(0, -1);
-    if (p != 0 && gItemInfoState.h4 != 0) {
-        if (p[0x19] != 0) {
-            ItemInfo_DrawNumber(0, p[0x19], 3, (s16)(C(0x2a) + C(0x2c)), C(0x2e), C(0xa), 0, 1, -1, 0, 0);
+    if (itemRecord != 0 && gItemInfoState.itemId != 0) {
+        if (itemRecord[0x19] != 0) {
+            ItemInfo_DrawNumber(0, itemRecord[0x19], 3, (s16)(C(0x2a) + C(0x2c)), C(0x2e), C(0xa), 0, 1, -1, 0, 0);
         }
-        if (p[0x1a] != 0) {
-            ItemInfo_DrawNumber(0, p[0x1a], 3, (s16)(C(0x2a) + C(0x2c)), C(0x30), C(0xa), 0, 1, -1, 0, 0);
+        if (itemRecord[0x1a] != 0) {
+            ItemInfo_DrawNumber(0, itemRecord[0x1a], 3, (s16)(C(0x2a) + C(0x2c)), C(0x30), C(0xa), 0, 1, -1, 0, 0);
         }
-        if (p[0x18] != 0) {
-            ItemInfo_DrawNumber(0, p[0x18], 3, (s16)(C(0x2a) + C(0x2c)), C(0x32), C(0xa), 0, 1, -1, 0, 0);
+        if (itemRecord[0x18] != 0) {
+            ItemInfo_DrawNumber(0, itemRecord[0x18], 3, (s16)(C(0x2a) + C(0x2c)), C(0x32), C(0xa), 0, 1, -1, 0, 0);
         }
-        if (p[0x17] != 0) {
-            ItemInfo_DrawNumber(0, p[0x17], 3, (s16)(C(0x2a) + C(0x2c)), C(0x34), C(0xa), 0, 1, -1, 0, 0);
+        if (itemRecord[0x17] != 0) {
+            ItemInfo_DrawNumber(0, itemRecord[0x17], 3, (s16)(C(0x2a) + C(0x2c)), C(0x34), C(0xa), 0, 1, -1, 0, 0);
         }
-        v = p[0x13];
-        if (gItemInfoState.h4 == 0x3f) {
-            v = (s16)(v + SaveData_GetByteVariable(5));
+        statValue = itemRecord[0x13];
+        if (gItemInfoState.itemId == 0x3f) {
+            statValue = (s16)(statValue + SaveData_GetByteVariable(5));
         }
-        if (v > 0) {
-            ItemInfo_DrawNumber(0, v, 3, (s16)(C(0x2a) + C(0x2c)), C(0x36), C(0xa), 0, 1, -1, 0, 0);
+        if (statValue > 0) {
+            ItemInfo_DrawNumber(0, statValue, 3, (s16)(C(0x2a) + C(0x2c)), C(0x36), C(0xa), 0, 1, -1, 0, 0);
         }
-        v = p[0x14];
-        if (gItemInfoState.h4 == 0x152) {
-            v = (s16)(v + SaveData_GetByteVariable(6));
+        statValue = itemRecord[0x14];
+        if (gItemInfoState.itemId == 0x152) {
+            statValue = (s16)(statValue + SaveData_GetByteVariable(6));
         }
-        if (v > 0) {
-            ItemInfo_DrawNumber(0, v, 3, (s16)(C(0x2a) + C(0x2c)), C(0x38), C(0xa), 0, 1, -1, 0, 0);
+        if (statValue > 0) {
+            ItemInfo_DrawNumber(0, statValue, 3, (s16)(C(0x2a) + C(0x2c)), C(0x38), C(0xa), 0, 1, -1, 0, 0);
         }
-        if (p[0x15] != 0) {
-            ItemInfo_DrawNumber(0, p[0x15], 3, (s16)(C(0x2a) + C(0x2c)), C(0x3a), C(0xa), 0, 1, -1, 0, 0);
+        if (itemRecord[0x15] != 0) {
+            ItemInfo_DrawNumber(0, itemRecord[0x15], 3, (s16)(C(0x2a) + C(0x2c)), C(0x3a), C(0xa), 0, 1, -1, 0, 0);
         }
-        if (p[0x16] != 0) {
-            ItemInfo_DrawNumber(0, p[0x16], 3, (s16)(C(0x2a) + C(0x2c)), C(0x3c), C(0xa), 0, 1, -1, 0, 0);
+        if (itemRecord[0x16] != 0) {
+            ItemInfo_DrawNumber(0, itemRecord[0x16], 3, (s16)(C(0x2a) + C(0x2c)), C(0x3c), C(0xa), 0, 1, -1, 0, 0);
         }
     }
-    n = ItemAbility_BuildLearningRows(0, gItemInfoState.h4, 3, e);
-    w = gItemInfoDetailCachedMessageIds;
+    learningRowCount = ItemAbility_BuildLearningRows(0, gItemInfoState.itemId, 3, learningRows);
+    cachedMessageIds = gItemInfoDetailCachedMessageIds;
     i = 0;
     goto cond1;
 body1:
     {
-        q = &e[i];
-        r8 = ItemInfo_GetAbilityIconIndex(q->h4);
-        if (q->b7 == 0) {
-            MenuGraphics_DrawSubSpriteRange(gItemInfoSpriteLoad.fc + (i + 0x37), 3, -1, 0x80, 0x60, 2, 0, -1);
-            ItemInfo_UploadJobLabel((u8)i, q->b9);
-            ItemInfo_DrawNumber(0, (s16)AbilityProgress_GetDisplayValue(q->ba), 3, C(0xa8), data_02132cbe[i], C(0xc), 0, 0, -1, 2, 0);
+        learningRow = &learningRows[i];
+        abilityIconIndex = ItemInfo_GetAbilityIconIndex(learningRow->abilityId);
+        if (learningRow->b7 == 0) {
+            MenuGraphics_DrawSubSpriteRange(gItemInfoSpriteLoad.spriteLists + (i + 0x37), 3, -1, 0x80, 0x60, 2, 0, -1);
+            ItemInfo_UploadJobLabel((u8)i, learningRow->jobLabelId);
+            ItemInfo_DrawNumber(0, (s16)AbilityProgress_GetDisplayValue(learningRow->learningLimit), 3, C(0xa8), data_02132cbe[i], C(0xc), 0, 0, -1, 2, 0);
         }
-        MenuGraphics_DrawSubSprites(-1, gItemInfoSpriteLoad.fc + (r8 + 0x19), C(0xb0), data_02132cc6[i], 2, 0, -1, 0);
+        MenuGraphics_DrawSubSprites(-1, gItemInfoSpriteLoad.spriteLists + (abilityIconIndex + 0x19), C(0xb0), data_02132cc6[i], 2, 0, -1, 0);
     }
     i++;
 cond1:
-    if (i < (s32)n) goto body1;
+    if (i < (s32)learningRowCount) goto body1;
     i = 0;
     goto cond2;
 body2:
     {
-        q = &e[i];
-        if (i < (s32)n) {
-            MenuText_UpdateCachedMessage(&gItemInfoDetailTextHandles[i + 1], (u16)(q->h4 + 0xbb8), C(0xa0), data_02132cb6[i], 1, w + (i + 1), 0);
+        learningRow = &learningRows[i];
+        if (i < (s32)learningRowCount) {
+            MenuText_UpdateCachedMessage(&gItemInfoDetailTextHandles[i + 1], (u16)(learningRow->abilityId + 0xbb8), C(0xa0), data_02132cb6[i], 1, cachedMessageIds + (i + 1), 0);
         } else {
-            MenuText_ClearCachedMessage(&gItemInfoDetailTextHandles[i + 1], w + (i + 1));
+            MenuText_ClearCachedMessage(&gItemInfoDetailTextHandles[i + 1], cachedMessageIds + (i + 1));
         }
     }
     i++;
