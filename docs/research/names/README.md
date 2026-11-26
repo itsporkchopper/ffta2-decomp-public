@@ -1185,3 +1185,10 @@ after both edit groups.
 [Scope map](ov007_bss_host_01_scope_map.tsv)
 [Scope review](ov007_bss_host_01_scope_verdict.json)
 [Alias application receipt](ov007_bss_host_01_alias_apply.json)
+
+The final ROM at `673a0e20` matches the original byte for byte.
+The gate verified 40 source hashes, 16 function extents and 523 tracked
+data exports, including the 4+4 byte split and its 20-byte neighbor.
+The scope inventory counted 11,551 primary bindings across 79 maps.
+[ROM verification](ov007_bss_host_01_full_gate.json)
+[Final BSS bounds](ov007_bss_host_01_split_gate.json)

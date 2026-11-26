@@ -1,0 +1,29 @@
+{
+  "main": "673a0e208cc412495db79b25aa74558657cd02c1",
+  "original_main": "ceff7b07028de21354377c3b0f3f5ab9ee1f421d",
+  "original_linked_baseline_sha256": "97946df3a5b7824a45c186b82bcc19b0a38ac2f583e7151835e49f964f53763f",
+  "split_expected_exports_sha256": "79a7f48744ce0d337d5e764450cda2a9da75911a3ec4fe1d72be5956964aeac3",
+  "fixture_sha256": "11b0e2af43625f2d7ceb2e3a97a67e10df006a092f767c64e987da0be60c6c01",
+  "install_sha256": "8e29134bf9af0fbb7edc1594ef318df6c3f94d8c41ea92065dc341b3f1049581",
+  "full_gate_sha256": "ae0da1dc4acf94604b439645d0629eeea04a4af8aa6286a33121b534d323ae68",
+  "pre_alias_pins": {
+    "approved_table": "efa38a652ee258c8033915b861369ba34306dbc4f2976832492a264c076bbfdf",
+    "semantic_review": "adfde147b2a05d8ae07883000f4faf56de933ab8ee248f2bd4dfcd28a192d82e",
+    "installed_dsd": "42e90224b3ec57bfe57b20f9e98ad0ea4466ec544d59206fa860896e439c00fa",
+    "intermediate_rom": "308b86e265de4b33066d7f4c624091a60eb159330c7102281159a7261ac03030"
+  },
+  "bounds": {
+    "gMenuWidgetIndexedMessageHost": {
+      "before_alias": "data_ov007_02142968",
+      "address": "02142968",
+      "size": "00000004",
+      "nm_type": "N"
+    },
+    "data_ov007_0214296c": {
+      "before_alias": "data_ov007_0214296c",
+      "address": "0214296c",
+      "size": "00000004",
+      "nm_type": "N"
+    }
+  }
+}
