@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "decision": "APPROVE_EXACT_FIVE_EXISTING_ADDRESS_DATA_ALIASES",
+  "blockers": [],
+  "aliases": 5,
+  "fixes": 0,
+  "canonical_exceptions": 0,
+  "research_lead_closures": 5,
+  "untouched_prior_deferrals": 13,
+  "reviewed": {
+    "path": "build/research/names/naming-pass1/ov012_data_recon_02/independent_review8/reviewed.tsv",
+    "sha256": "2ebeb9faba0a4b02ef601df537349a6e93ec072438723fc2378c66dac7e1d40b",
+    "bytes": 1554
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ov012_data_recon_02/independent_review8/proofs.json",
+    "sha256": "34ca9092cc3939189c28dc937deda3f028d8b616745fc82a3774a54239f2faaf",
+    "bytes": 60737
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/ov012_data_recon_02/independent_review8/report.md",
+    "sha256": "9b1eb47c5e03e5c1fe96abb4f4000433463fe30428257c1efc9b068a801ae078",
+    "bytes": 1655
+  },
+  "requirements": {
+    "path": "build/research/names/naming-pass1/ov012_data_recon_02/independent_review8/requirements.json",
+    "sha256": "c9bab4ae7e3f401800a5c6172e6dea7c6f69cf14e80ebf09d0ea0410fe0e9b93",
+    "bytes": 3261
+  },
+  "individual_decisions": [
+    {
+      "old": "data_ov012_021374d4",
+      "new": "gNameEntryModeTextMessageIds",
+      "decision": "approve"
+    },
+    {
+      "old": "data_ov012_021374d8",
+      "new": "gNameEntryModeTextElementIds",
+      "decision": "approve"
+    },
+    {
+      "old": "data_ov012_021375a0",
+      "new": "gCharaMakeDslResourceName",
+      "decision": "approve"
+    },
+    {
+      "old": "data_ov012_021375ac",
+      "new": "gNameEntryResourceLoadName",
+      "decision": "approve"
+    },
+    {
+      "old": "data_ov012_021375b4",
+      "new": "gNameEntryResourceLookupName",
+      "decision": "approve"
+    }
+  ],
+  "production_application_or_ROM_gate_claimed": false
+}

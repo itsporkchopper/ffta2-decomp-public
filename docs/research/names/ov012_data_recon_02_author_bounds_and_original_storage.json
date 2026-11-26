@@ -1,0 +1,221 @@
+{
+  "status": "PASS_EXACT_FIVE_BOUNDED_STORAGE_OWNERS",
+  "all_kind_symbol_count": 9958,
+  "original_image": {
+    "path": "extract/usa/arm9_overlays/ov012.bin",
+    "sha256": "5a1ef054744b4f0640e4df1bb479495f7ccd9e780747aaa47ee0916ad8237478",
+    "bytes": 17920,
+    "base": "0x2132fc0"
+  },
+  "rows": [
+    {
+      "symbol": {
+        "name": "data_ov012_021374d4",
+        "kind": "data",
+        "metadata": "any",
+        "address": 34829524,
+        "module": "ov012",
+        "path": "build/research/names/naming-pass1/ov012_data_recon_02/author/namespace/config/usa/arm9/overlays/ov012/symbols.txt",
+        "line": 87,
+        "raw": "data_ov012_021374d4 kind:data(any) addr:0x021374d4"
+      },
+      "address": "0x21374d4",
+      "end": "0x21374d8",
+      "length": 4,
+      "section": {
+        "start": "0x213745c",
+        "end": "0x2137598",
+        "name": ".rodata"
+      },
+      "same_address_other_labels": [],
+      "interior_labels": [],
+      "sha256": "d5e661439e943379b10570b693ff680a7f1131bdd1bf557636ebb42713841516",
+      "refs": [
+        {
+          "source": "NameEntry_HandleModeTextWindowMessage",
+          "module": "ov012",
+          "source_kind": "function",
+          "site": "0x213452c",
+          "kind": "load",
+          "offset": 0,
+          "original_word": "0x21374d4"
+        }
+      ],
+      "u16_values": [
+        9125,
+        9126
+      ]
+    },
+    {
+      "symbol": {
+        "name": "data_ov012_021374d8",
+        "kind": "data",
+        "metadata": "any",
+        "address": 34829528,
+        "module": "ov012",
+        "path": "build/research/names/naming-pass1/ov012_data_recon_02/author/namespace/config/usa/arm9/overlays/ov012/symbols.txt",
+        "line": 88,
+        "raw": "data_ov012_021374d8 kind:data(any) addr:0x021374d8"
+      },
+      "address": "0x21374d8",
+      "end": "0x21374dc",
+      "length": 4,
+      "section": {
+        "start": "0x213745c",
+        "end": "0x2137598",
+        "name": ".rodata"
+      },
+      "same_address_other_labels": [],
+      "interior_labels": [],
+      "sha256": "ab0f1058d39eccd84cbf6a2605bfe3a622aaa4faf20ab8e66190eceeb4c2d4ac",
+      "refs": [
+        {
+          "source": "NameEntry_HandleModeTextWindowMessage",
+          "module": "ov012",
+          "source_kind": "function",
+          "site": "0x2134530",
+          "kind": "load",
+          "offset": 0,
+          "original_word": "0x21374d8"
+        }
+      ],
+      "u16_values": [
+        1,
+        3
+      ]
+    },
+    {
+      "symbol": {
+        "name": "data_ov012_021375a0",
+        "kind": "data",
+        "metadata": "any",
+        "address": 34829728,
+        "module": "ov012",
+        "path": "build/research/names/naming-pass1/ov012_data_recon_02/author/namespace/config/usa/arm9/overlays/ov012/symbols.txt",
+        "line": 97,
+        "raw": "data_ov012_021375a0 kind:data(any) addr:0x021375a0"
+      },
+      "address": "0x21375a0",
+      "end": "0x21375ac",
+      "length": 12,
+      "section": {
+        "start": "0x21375a0",
+        "end": "0x21375c0",
+        "name": ".data"
+      },
+      "same_address_other_labels": [],
+      "interior_labels": [],
+      "sha256": "34d9ba57928a3e0ac640d000e3aa689f71fbae627f26fc4eb8fef4f89436ba39",
+      "refs": [
+        {
+          "source": "CharaMake_GetOrCreateState",
+          "module": "ov012",
+          "source_kind": "function",
+          "site": "0x2133290",
+          "kind": "load",
+          "offset": 0,
+          "original_word": "0x21375a0"
+        }
+      ],
+      "nul_prefix_bytes": 9,
+      "following_zero_storage_bytes": 3,
+      "raw_text_suppressed": true,
+      "original_declared_array_length": "unknown",
+      "following_zeros_are_padding": "not asserted"
+    },
+    {
+      "symbol": {
+        "name": "data_ov012_021375ac",
+        "kind": "data",
+        "metadata": "any",
+        "address": 34829740,
+        "module": "ov012",
+        "path": "build/research/names/naming-pass1/ov012_data_recon_02/author/namespace/config/usa/arm9/overlays/ov012/symbols.txt",
+        "line": 98,
+        "raw": "data_ov012_021375ac kind:data(any) addr:0x021375ac"
+      },
+      "address": "0x21375ac",
+      "end": "0x21375b4",
+      "length": 8,
+      "section": {
+        "start": "0x21375a0",
+        "end": "0x21375c0",
+        "name": ".data"
+      },
+      "same_address_other_labels": [],
+      "interior_labels": [],
+      "sha256": "661205c72b7d19bba5c4a11e2b1648656a0c3b66e99d00e63819a6430e7d079a",
+      "refs": [
+        {
+          "source": "data_ov012_02137558",
+          "module": "ov012",
+          "source_kind": "data",
+          "site": "0x213755c",
+          "kind": "load",
+          "offset": 0,
+          "original_word": "0x21375ac"
+        }
+      ],
+      "nul_prefix_bytes": 5,
+      "following_zero_storage_bytes": 3,
+      "raw_text_suppressed": true,
+      "original_declared_array_length": "unknown",
+      "following_zeros_are_padding": "not asserted"
+    },
+    {
+      "symbol": {
+        "name": "data_ov012_021375b4",
+        "kind": "data",
+        "metadata": "any",
+        "address": 34829748,
+        "module": "ov012",
+        "path": "build/research/names/naming-pass1/ov012_data_recon_02/author/namespace/config/usa/arm9/overlays/ov012/symbols.txt",
+        "line": 99,
+        "raw": "data_ov012_021375b4 kind:data(any) addr:0x021375b4"
+      },
+      "address": "0x21375b4",
+      "end": "0x21375c0",
+      "length": 12,
+      "section": {
+        "start": "0x21375a0",
+        "end": "0x21375c0",
+        "name": ".data"
+      },
+      "same_address_other_labels": [],
+      "interior_labels": [],
+      "sha256": "833902742ac897bbf3b20d2ff92994e8f81619c39c08a34f8eb16e8bd92826b5",
+      "refs": [
+        {
+          "source": "NameEntry_HandleWindowMessage",
+          "module": "ov012",
+          "source_kind": "function",
+          "site": "0x21373f8",
+          "kind": "load",
+          "offset": 0,
+          "original_word": "0x21375b4"
+        }
+      ],
+      "nul_prefix_bytes": 5,
+      "following_zero_storage_bytes": 7,
+      "raw_text_suppressed": true,
+      "original_declared_array_length": "unknown",
+      "following_zeros_are_padding": "not asserted"
+    }
+  ],
+  "equal_resource_prefixes": {
+    "load_name": "data_ov012_021375ac",
+    "lookup_name": "data_ov012_021375b4",
+    "equal_nul_prefix": true,
+    "distinct_storage_lengths": [
+      8,
+      12
+    ],
+    "coalescing_proposed": false
+  },
+  "descriptor_pointer": {
+    "site": "0x213755c",
+    "original_word": "0x21375ac",
+    "descriptor_first_type_byte": 1,
+    "whole_descriptor_owner_named": false
+  }
+}

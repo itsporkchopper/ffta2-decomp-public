@@ -1,0 +1,8 @@
+{
+  "actual_failure": "SyntaxError: expected else after if expression",
+  "cause": "Missing whitespace between else and hex literal in metadata-only helper ternary.",
+  "before_output": true,
+  "source_or_compiler_variant": false,
+  "preserved_initial_script": "freeze_proofs_initial_syntax.py",
+  "correction": "Whitespace only in helper; no source/config/cache writes."
+}

@@ -1,0 +1,62 @@
+{
+  "base_head": "7ad11ed2012d2754aa5f59f3e5b852695fd9a497",
+  "input_pins": {
+    "build/research/names/naming-pass1/ov012_data_recon_02/independent_review8/reviewed.tsv": {
+      "table": "2ebeb9faba0a4b02ef601df537349a6e93ec072438723fc2378c66dac7e1d40b",
+      "verdict": "47b58f9a91e8057b2045c40a0c532df1a2f3c732a7a359704ed889ef022ce70e"
+    }
+  },
+  "accepted_sha256": "2ebeb9faba0a4b02ef601df537349a6e93ec072438723fc2378c66dac7e1d40b",
+  "aliases": 5,
+  "moved": {},
+  "rewritten": {
+    "config/usa/arm9/overlays/ov012/symbols.txt": {
+      "projected_path": "config/usa/arm9/overlays/ov012/symbols.txt",
+      "before": "9a661214e39a063613dbd7735d86ce459eef493b17393fd84a4801751aaebfd6",
+      "after": "3898170219745c0a9046fc3908279531ee063171d4a09dd388925ebefe33ddbc",
+      "tokens": 5
+    },
+    "src/ov012/CharaMake_GetOrCreateState.c": {
+      "projected_path": "src/ov012/CharaMake_GetOrCreateState.c",
+      "before": "42922adda2dc8ed89b7c966632e96091df8cd11db14ce525a91318159eaa8ebd",
+      "after": "103077a59158621ddea4c70ee2e6f7d32d3e6c5534f750fdad7e49b758d4a8b7",
+      "tokens": 2
+    },
+    "src/ov012/NameEntry_HandleModeTextWindowMessage.c": {
+      "projected_path": "src/ov012/NameEntry_HandleModeTextWindowMessage.c",
+      "before": "9c30a9c70e13b05f4365ae2e3ba73151c7bbbb55264bedc6156ae51bdb66198b",
+      "after": "c0ed236c14ef28844bb28296044fe4152eb9bbc5734b6c8434b020c9ec79f647",
+      "tokens": 4
+    },
+    "src/ov012/NameEntry_HandleWindowMessage.c": {
+      "projected_path": "src/ov012/NameEntry_HandleWindowMessage.c",
+      "before": "4029683988dfc44d255c642df11a3e289ab707854aa1a2d05b42d0617b0047f0",
+      "after": "fce7bc0bdabff47cab51b538794be502c4e217cb8eafc63c3c64eb82656c0e81",
+      "tokens": 2
+    }
+  },
+  "native": [
+    {
+      "owner": "CharaMake_GetOrCreateState",
+      "path": "src/ov012/CharaMake_GetOrCreateState.c",
+      "sha256": "103077a59158621ddea4c70ee2e6f7d32d3e6c5534f750fdad7e49b758d4a8b7",
+      "log_sha256": "22217a45e417f8d52e7938728183f4e72995abb0d2a02da221f320eb09dbe972",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_HandleModeTextWindowMessage",
+      "path": "src/ov012/NameEntry_HandleModeTextWindowMessage.c",
+      "sha256": "c0ed236c14ef28844bb28296044fe4152eb9bbc5734b6c8434b020c9ec79f647",
+      "log_sha256": "eb2cedc2e0859c5950850fe78294137c0573dcff8a0402c69b938d2c39d5d8e4",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_HandleWindowMessage",
+      "path": "src/ov012/NameEntry_HandleWindowMessage.c",
+      "sha256": "fce7bc0bdabff47cab51b538794be502c4e217cb8eafc63c3c64eb82656c0e81",
+      "log_sha256": "ae03149c7b3451514055c03785e8253e61689280cf94fd1a83962a86857007d6",
+      "exit_code": 0
+    }
+  ],
+  "registry_sha256": "c79567e489991b0cb5dc049f0f7cd1f9066f50b016fe62e3b7d855d2dd1244de"
+}

@@ -1,0 +1,19 @@
+symbol	module	address	kind	bounded_interval_bytes	qualified_consumers	gap_or_next_proof
+data_ov012_0213745c	ov012	0x213745c	data	2	CharaMake_ApplyChoiceResult	Interleaved u16 message lookup anchor:prior CharaMake consumer indexes with four-byte stride into later labels;2-byte successor interval is not a full lookup table.
+data_ov012_0213745e	ov012	0x213745e	data	14	CharaMake_ApplyChoiceResult	Companion interleaved message-ID anchor;14-byte interval does not independently establish homogeneous array extent/all byte roles.
+data_ov012_0213746c	ov012	0x213746c	data	2	func_ov012_02135420,NameEntry_NavigateInputFocus	Base for several table views,including prior proved computed+d0/+d6 accesses at3753c/542;2-byte automatic owner cannot cover those computed uses.
+data_ov012_0213746e	ov012	0x213746e	data	2	func_ov012_02135420	Two-byte anchor in larger mixed indexed table;typed stride/domain/full owner proof missing.
+data_ov012_02137470	ov012	0x2137470	data	36	func_ov012_02135790	36-byte successor interval with a single pointer anchor;full table stride/domain/whole bytes unproved.
+data_ov012_02137494	ov012	0x2137494	data	2	func_ov012_021346a4,func_ov012_02134f34,NameEntry_SetKeyboardLayout	Base of layout lookup;actual indexed consumers traverse records beyond its2-byte successor interval. Do not name a partial anchor as whole table.
+data_ov012_02137496	ov012	0x2137496	data	4	func_ov012_0213456c,NameEntry_GetKeyboardMessageId	Keyboard message-ID base participates in16-byte-stride records;4-byte interval alone is not whole-table ownership.
+data_ov012_0213749a	ov012	0x213749a	data	2	func_ov012_02134f34	Two-byte interior lookup anchor in the shared record group;whole owner/row domains unproved.
+data_ov012_0213749c	ov012	0x213749c	data	40	func_ov012_02135184	40-byte interval whose consumer may index shared record fields;no complete row model or bound yet.
+data_ov012_021374d4	ov012	0x21374d4	data	4	func_ov012_02134368	Four-byte scalar-looking anchor;complete consumer/role and relation to adjacent constant missing.
+data_ov012_021374d8	ov012	0x21374d8	data	4	func_ov012_02134368	Four-byte scalar-looking anchor;do not infer a vector component or paired record from adjacency.
+data_ov012_0213752c	ov012	0x213752c	data	25	NameEntry_HandleTextSlotsMessage	25-byte physical interval:prior full consumers copy16-byte transition object and computed6+3 focus tables at3753c/542. Potential truthful composite requires complete bytes/all consumer and grouping proof;not a homogeneous16-byte alias.
+data_ov012_02137545	ov012	0x2137545	data	19	NameEntry_NavigateInputFocus	19-byte interval,while prior NavigateInputFocus copies16 bytes;remaining3 bytes unclassified. No padding/tail ownership assumption.
+data_ov012_02137558	ov012	0x2137558	data	64	NameEntry_HandleWindowMessage	64-byte .rodata-contained interval,notGraph72 acrosssectiongap. One ResourceLoad_Start anchor and pointer relocation+4 do not prove all descriptor fields/whole extent.
+data_ov012_021375a0	ov012	0x21375a0	data	12	CharaMake_GetOrCreateState	12-byte .data-contained interval supplied via CharaMake load descriptor;exact resource/string/data form and full byte ownership not yet examined.
+data_ov012_021375ac	ov012	0x21375ac	data	8	data_ov012_02137558	8-byte .data-contained pointee of37558+4;full string/object form and byte coverage unproved.
+data_ov012_021375b4	ov012	0x21375b4	data	12	NameEntry_HandleWindowMessage	12-byte .data-contained lookup argument;full string/object form and byte coverage unproved.
+data_ov012_021375c0	ov012	0x21375c0	bss	8	CharaMake_GetOrCreateState,CharaMake_ReleaseState,CharaMake_StateStep	8-byte BSS interval to namedgNameEntryWindow;prior primary source proves only4-byte singleton pointer.4-byte trailing storage remains unknown;requires bounded-data boundary proof before pointer-only alias.

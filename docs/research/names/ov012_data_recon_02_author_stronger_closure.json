@@ -1,0 +1,43 @@
+{
+  "status": "FIVE_NONCANONICAL_DEFERRED_LEADS_CLOSED_WITH_BOUNDED_ROLE_PROOF",
+  "prior_file": {
+    "path": "build/research/names/naming-pass1/ov012_data_recon_01/deferred.tsv",
+    "sha256": "ca622a83fcc4fbffa8a60261e74f746391bf5b83ee4e7c8ffe49c9369320a88e",
+    "bytes": 3810
+  },
+  "rows": [
+    {
+      "raw": "data_ov012_021374d4\tov012\t0x21374d4\tdata\t4\tfunc_ov012_02134368\tFour-byte scalar-looking anchor;complete consumer/role and relation to adjacent constant missing.",
+      "row_sha256": "22c38c22cb0c00090ed8f92f9e9e6f78476fb817c3057befda0f04cfcccc3a90",
+      "new": "gNameEntryModeTextMessageIds",
+      "new_reason": "Complete4-byte owner contains two u16 message IDs read by the mode-text window and passed to UiText_SetMessage. The raw u8 mode index is unchecked; neither mode meaning nor text content is inferred."
+    },
+    {
+      "raw": "data_ov012_021374d8\tov012\t0x21374d8\tdata\t4\tfunc_ov012_02134368\tFour-byte scalar-looking anchor;do not infer a vector component or paired record from adjacency.",
+      "row_sha256": "d554731cc3b1336ceed02c31ae03b3084bdcaf549aa71b62d01d9b87d7c46df5",
+      "new": "gNameEntryModeTextElementIds",
+      "new_reason": "Complete4-byte owner contains two u16 element IDs. The mode-text callback visits both entries, finds each element, and selects visibility by equality with the raw mode byte; no vector/paired-record claim."
+    },
+    {
+      "raw": "data_ov012_021375a0\tov012\t0x21375a0\tdata\t12\tCharaMake_GetOrCreateState\t12-byte .data-contained interval supplied via CharaMake load descriptor;exact resource/string/data form and full byte ownership not yet examined.",
+      "row_sha256": "383cb34aff228f5403907eb38d5109c010deb2f37e998459c4b627dd402e08a4",
+      "new": "gCharaMakeDslResourceName",
+      "new_reason": "Complete12-byte resource-name storage passed through CharaMake load-descriptor+4 into UiDsl_SubmitLoadDescriptor localized path formatting. NUL prefix9bytes and3following zero bytes; original declared array length/padding and loading success are not inferred."
+    },
+    {
+      "raw": "data_ov012_021375ac\tov012\t0x21375ac\tdata\t8\tdata_ov012_02137558\t8-byte .data-contained pointee of37558+4;full string/object form and byte coverage unproved.",
+      "row_sha256": "3335bdef0de3e4173fd3e8bf0ce5a97f4968bcf9bc0d85cbc62c130ea93b490d",
+      "new": "gNameEntryResourceLoadName",
+      "new_reason": "Complete8-byte resource-name storage referenced only by NameEntry descriptor+4. Type1 flows through ResourceLoad_Start/StartWithPayload into callback entry.f4 and batch request; typed lookup compares that stored name with strcmp. NUL prefix5bytes plus3zero bytes; whole64-byte descriptor remains unclaimed."
+    },
+    {
+      "raw": "data_ov012_021375b4\tov012\t0x21375b4\tdata\t12\tNameEntry_HandleWindowMessage\t12-byte .data-contained lookup argument;full string/object form and byte coverage unproved.",
+      "row_sha256": "3ec7ab9320b3759977f36eed75bc8b37896d2ce18e48fda8ceafd6c295cfe69f",
+      "new": "gNameEntryResourceLookupName",
+      "new_reason": "Complete12-byte lookup-name storage passed by NameEntry parent to typed resource lookup0 then1; matching entry.f4 uses strcmp and entry.f8 is returned to existing window factories. NUL prefix5bytes plus7zero bytes; equal prefix with the separate8-byte load-name object does not merge storage."
+    }
+  ],
+  "remaining_raw_rows": 13,
+  "whole_descriptor37558_still_deferred": true,
+  "original_array_lengths_tail_padding_and_return_success_unproved": true
+}

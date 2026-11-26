@@ -1,0 +1,79 @@
+{
+  "status": "PASS_EXACT_TOKEN_ONLY_METADATA_PROJECTION",
+  "source_files": 3,
+  "identifier_tokens": 8,
+  "moves": 0,
+  "effects": [
+    {
+      "source": {
+        "path": "src/ov012/CharaMake_GetOrCreateState.c",
+        "sha256": "42922adda2dc8ed89b7c966632e96091df8cd11db14ce525a91318159eaa8ebd",
+        "bytes": 1127
+      },
+      "tokens": 2,
+      "changes": [
+        {
+          "old": "data_ov012_021375a0",
+          "new": "gCharaMakeDslResourceName"
+        },
+        {
+          "old": "data_ov012_021375a0",
+          "new": "gCharaMakeDslResourceName"
+        }
+      ],
+      "projected_sha256": "103077a59158621ddea4c70ee2e6f7d32d3e6c5534f750fdad7e49b758d4a8b7",
+      "path_move": false
+    },
+    {
+      "source": {
+        "path": "src/ov012/NameEntry_HandleModeTextWindowMessage.c",
+        "sha256": "9c30a9c70e13b05f4365ae2e3ba73151c7bbbb55264bedc6156ae51bdb66198b",
+        "bytes": 2038
+      },
+      "tokens": 4,
+      "changes": [
+        {
+          "old": "data_ov012_021374d4",
+          "new": "gNameEntryModeTextMessageIds"
+        },
+        {
+          "old": "data_ov012_021374d8",
+          "new": "gNameEntryModeTextElementIds"
+        },
+        {
+          "old": "data_ov012_021374d4",
+          "new": "gNameEntryModeTextMessageIds"
+        },
+        {
+          "old": "data_ov012_021374d8",
+          "new": "gNameEntryModeTextElementIds"
+        }
+      ],
+      "projected_sha256": "c0ed236c14ef28844bb28296044fe4152eb9bbc5734b6c8434b020c9ec79f647",
+      "path_move": false
+    },
+    {
+      "source": {
+        "path": "src/ov012/NameEntry_HandleWindowMessage.c",
+        "sha256": "4029683988dfc44d255c642df11a3e289ab707854aa1a2d05b42d0617b0047f0",
+        "bytes": 7104
+      },
+      "tokens": 2,
+      "changes": [
+        {
+          "old": "data_ov012_021375b4",
+          "new": "gNameEntryResourceLookupName"
+        },
+        {
+          "old": "data_ov012_021375b4",
+          "new": "gNameEntryResourceLookupName"
+        }
+      ],
+      "projected_sha256": "fce7bc0bdabff47cab51b538794be502c4e217cb8eafc63c3c64eb82656c0e81",
+      "path_move": false
+    }
+  ],
+  "proposed_source_files_written": 0,
+  "type_layout_control_prototype_changes": 0,
+  "ordinary_data_aliases_only": true
+}
