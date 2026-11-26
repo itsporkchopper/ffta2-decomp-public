@@ -1227,3 +1227,11 @@ text-and-number code passed native matching after both edit groups.
 [Scope map](ov007_widget_flow_01_scope_map.tsv)
 [Scope review](ov007_widget_flow_01_scope_verdict.json)
 [Application receipt](ov007_widget_flow_01_alias_apply.json)
+
+The final ROM at `dc2904a5` matches the original byte for byte.
+The gate verified 51 source hashes, 17 function extents and 537 tracked
+data exports. The scope inventory counted 11,651 primary bindings across
+80 maps. The source bridge pins the three preset split consumers after
+the alias batch.
+[ROM verification](ov007_widget_flow_01_full_gate.json)
+[Preset split consumer source bridge](ov007_widget_flow_01_boundary_source_bridge.json)

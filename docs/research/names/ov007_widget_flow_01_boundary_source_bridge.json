@@ -1,0 +1,34 @@
+{
+  "head": "dc2904a561320bb2a7b481bd2c3a370c21866ab0",
+  "baseline": "673a0e208cc412495db79b25aa74558657cd02c1",
+  "input_sha256": {
+    "native_pins": "262a51cb276af49ba0d4aea9686e8199ce154bfd1becc811f550d335b376f30b",
+    "boundary_lead": "09a85f0446c397eb99b87446597e57463663fef11fbb0396a86cddfd8db8e651",
+    "boundary_verdict": "255f7f1a3806eedd0f70084a518cf5593f23b54d245c87759c76163f8a60f9f7",
+    "alias_receipt": "76eb274d42f34f9da664c6ae42b17a5c6a44f047c67e2885c45ddd0cdfb1f8e3",
+    "scope_receipt": "b171b62983837532286c1fedf9ee5757835f527d8a6901a2fbf4099cf555874d"
+  },
+  "sources": [
+    {
+      "original_owner": "func_ov007_02136180",
+      "original_path": "src/ov007/func_ov007_02136180.c",
+      "original_sha256": "e5013bdc24a42318e8d3ae9938532a1942d5a9141c45f89e66c0d01d1be6239e",
+      "current_path": "src/ov007/MenuWidget_GetTextChoiceCount.c",
+      "current_sha256": "1b1fdd6270f91e073038210d40284116aeb660768b44635b925f0961a408be97"
+    },
+    {
+      "original_owner": "func_ov007_021361a4",
+      "original_path": "src/ov007/func_ov007_021361a4.c",
+      "original_sha256": "268e02491ae4381c70af147763cb83834e50f983e5e037da5e69f27ac5c8bfc2",
+      "current_path": "src/ov007/func_ov007_021361a4.c",
+      "current_sha256": "13ec44a977d4fce06ed44b1598a9d3fb65f8a7c10b0c5cf6d047f27075a165ed"
+    },
+    {
+      "original_owner": "func_ov007_02137d14",
+      "original_path": "src/ov007/func_ov007_02137d14.c",
+      "original_sha256": "798601bf2d56061750d35184914667f97704c02586c15a214428f8eed2dad862",
+      "current_path": "src/ov007/func_ov007_02137d14.c",
+      "current_sha256": "d16d3701ebee0e9d4f5c6542c1746265ce4e83a8b033a95f312143cb65d6c6d8"
+    }
+  ]
+}
