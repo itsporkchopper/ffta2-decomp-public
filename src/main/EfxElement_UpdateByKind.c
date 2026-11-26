@@ -2,7 +2,7 @@
 extern s32 EfxElement_UpdateCommonState(u8 *p, s32 a, s32 b);
 extern s32 func_020337a0(u8 *p, s32 a, s32 b);
 extern s32 func_02032cc0(u8 *p, s32 a, s32 b);
-extern s32 func_02031d30(u8 *p, s32 a, s32 b);
+extern s32 EfxElement_UpdateWithTransformedPosition(u8 *p, s32 a, s32 b);
 extern s32 func_02040f58(u8 *p, s32 a, s32 b);
 extern s32 func_020e7fe4(u8 *p, s32 a, s32 b);
 extern s32 func_0204a7b8(u8 *p, s32 a, s32 b);
@@ -17,7 +17,7 @@ s32 EfxElement_UpdateByKind(u8 *element, s32 nodeContext, s32 increment)
     case 0: return EfxElement_UpdateCommonState(element, nodeContext, increment);
     case 2: return func_020337a0(element, nodeContext, increment);
     case 5: return func_02032cc0(element, nodeContext, increment);
-    case 0xa2: return func_02031d30(element, nodeContext, increment);
+    case 0xa2: return EfxElement_UpdateWithTransformedPosition(element, nodeContext, increment);
     case 0xd: return func_02040f58(element, nodeContext, increment);
     case 0xe: return func_020e7fe4(element, nodeContext, increment);
     case 0xd2: return func_0204a7b8(element, nodeContext, increment);

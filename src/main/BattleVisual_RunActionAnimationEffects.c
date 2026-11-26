@@ -81,7 +81,7 @@ extern s32 func_02065d80(u32 a);
 extern void func_020662ac(u8 *s, u32 a, u32 b, u32 c, u32 d);
 extern s32 UnitActor_IsAnimationFinished(u32 a);
 extern s32 UnitActor_IsAnimationPaused(u32 a);
-extern void func_02062d84(u32 a, u32 b, u32 c, u32 d);
+extern void UnitActor_UpdateItemVisual(u32 a, u32 b, u32 c, u32 d);
 extern void Efx_WaitForHandleFinishedOrAbsent(u32 a, TaskYieldAccess *b);
 extern s32 UnitActor_AreAllQueuesEmpty(u8 *a);
 extern s32 Efx_IsHandleSequenceActive(u32 a, u32 b);
@@ -469,7 +469,7 @@ void BattleVisual_RunActionAnimationEffects(ActionPresentationContextAccess *bat
             w1: if (BattleVisual_IsItemEffectSequenceWaitComplete(&resources->itemEffectCount) == 0 || unitStepState.f28.b2) { YIELD(1); goto w1; }
             UnitActor_SetAnimationPaused(actor, 0);
             if (actionContext->b35 == 1) {
-                func_02062d84(actor, resources->animationId, unitStepState.itemId, *(u16 *)((u8 *)firstLink + 0x9e));
+                UnitActor_UpdateItemVisual(actor, resources->animationId, unitStepState.itemId, *(u16 *)((u8 *)firstLink + 0x9e));
                 unitStepState.itemId = *(u16 *)((u8 *)firstLink + 0x9e);
             }
             if (func_0207d880(actionContext) != 0) unitStepState.stepIndex = 1;

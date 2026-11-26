@@ -37,7 +37,7 @@ extern void func_020d0f1c(s32, s32);
 extern void MTX_Identity43_(void *);
 extern void MTX_TransApply43(void *, void *, s32, s32, s32);
 extern void MTX_ScaleApply43(void *, void *, s32, s32, s32);
-extern s32 func_0204d720(s32);
+extern s32 TextObject_GetLineWidth(s32);
 extern void func_0204c9c8(void *, s32, s32, s32);
 
 void WorldMap_UpdateEffectTransformsAndTextPosition(void)
@@ -116,7 +116,7 @@ cond:
     x = worldMap->textX - scrollX / 4096;
     y = worldMap->textY - worldMap->scrollY / 4096;
     {
-        u32 textWidth = (u32)func_0204d720(textObjectId);
+        u32 textWidth = (u32)TextObject_GetLineWidth(textObjectId);
         if ((s32)((u32)x - (textWidth >> 1)) < 5) {
             x = (textWidth >> 1) + 5;
         } else if ((s32)(x + (textWidth >> 1)) > 0xfb) {

@@ -32,7 +32,7 @@ extern u32 Pad_GetHeld(void);
 extern u32 Touch_GetFlags(void);
 extern void UiList_HandleInput(void *, u32, u32, u32, u32);
 extern s32 Stub_ReturnZero(void *, u32);
-extern s32 func_ov005_02133614(void);
+extern s32 AuctionSub_DrawActionChoiceRow(void);
 
 s32 AuctionSub_HandleActionChoiceListMessage(Obj *o, s32 *msg)
 {
@@ -66,7 +66,7 @@ s32 AuctionSub_HandleActionChoiceListMessage(Obj *o, s32 *msg)
             }
         }
         o->f7c = (u8 *)UiElement_FindById(&o->pad[0x24], 0x18)[5];
-        UiList_SetItemDrawCallback(o->f7c, func_ov005_02133614);
+        UiList_SetItemDrawCallback(o->f7c, AuctionSub_DrawActionChoiceRow);
         UiList_ConfigureGrid(o->f7c, *(s16 *)(o->f7c + 0x9e), 6, 0);
         UiObj_SetRect(o, p->s4, p->s6, p->h8, p->ha);
         UiText_SetMessage(UiElement_FindById(&o->pad[0x24], 0x19), 0x3e89, 0);

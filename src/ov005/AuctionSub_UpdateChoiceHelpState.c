@@ -4,7 +4,7 @@
 typedef struct { u16 h0; u16 pad[2]; u16 h6; } D;
 typedef struct { u8 pad[0x9c]; u8 f9c : 1; } Q;
 
-extern D data_ov005_02138d40;
+extern D gAuctionSubChoiceHelpMessageIds;
 extern u8 *gAuctionSub;
 
 extern Q *func_020e89a0(void);
@@ -13,14 +13,14 @@ extern s32 func_ov005_021335f8(void);
 extern void SaveData_GetByteVariable(u32);
 extern s32 func_020e8ab8(void);
 
-s32 func_ov005_02133f18(void)
+s32 AuctionSub_UpdateChoiceHelpState(void)
 {
     Q *q;
     s32 r;
     s32 i;
 
-    data_ov005_02138d40.h0 = 0xabfc;
-    data_ov005_02138d40.h6 = 0xabfc + 0xe;
+    gAuctionSubChoiceHelpMessageIds.h0 = 0xabfc;
+    gAuctionSubChoiceHelpMessageIds.h6 = 0xabfc + 0xe;
     i = 0;
     r = 1;
     q = func_020e89a0();
@@ -37,25 +37,25 @@ s32 func_ov005_02133f18(void)
         }
     }
     if (r != 0) {
-        data_ov005_02138d40.h6 = 0xac0b;
+        gAuctionSubChoiceHelpMessageIds.h6 = 0xac0b;
     }
     if (r != 0) {
         if (r == 0) {
-            data_ov005_02138d40.h6 = 0xac0d;
+            gAuctionSubChoiceHelpMessageIds.h6 = 0xac0d;
         }
     }
     if (func_ov005_021335f8() != 0) {
-        data_ov005_02138d40.h6 = 0xabff;
+        gAuctionSubChoiceHelpMessageIds.h6 = 0xabff;
     }
     if (q->f9c == 0) {
-        data_ov005_02138d40.h0 = 0xabfe;
+        gAuctionSubChoiceHelpMessageIds.h0 = 0xabfe;
         return 1;
     }
     r = 0;
     SaveData_GetByteVariable(0x16);
     if (func_020e8ab8() != 0) {
-        data_ov005_02138d40.h0 = 0xabfd;
-        data_ov005_02138d40.h6 = 0xabfd + 0x15;
+        gAuctionSubChoiceHelpMessageIds.h0 = 0xabfd;
+        gAuctionSubChoiceHelpMessageIds.h6 = 0xabfd + 0x15;
         r = 1;
     }
     return r;

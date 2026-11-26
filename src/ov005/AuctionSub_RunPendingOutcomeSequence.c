@@ -11,15 +11,15 @@ extern s8 data_021318a4;
 extern u8 data_021318e0[];
 extern u8 *func_020e89a0(void);
 extern void func_ov005_02135004(s32, s32, s32);
-extern s32 func_ov005_021344ec(u8 *, s32, s32);
+extern s32 AuctionSub_PrepareInfoWindowsAndMessage(u8 *, s32, s32);
 extern void AuctionSub_WaitWindowText(O *);
 extern void AuctionSub_WaitKeyOrTouch(O *);
 extern s32 func_ov005_021335f8(void);
 extern void func_020e8948(s32, u32);
 extern Task *Task_Create(s32, void *, s32, s32);
-extern void func_ov005_02137b14(void);
+extern void AuctionSub_RunRowSpriteSequenceTask(void);
 extern void func_ov005_02134a60(s32, s32);
-extern void func_ov005_02137b9c(s32);
+extern void AuctionSub_CopyIndexedTransferBlock(s32);
 extern u8 *func_020cb7a8(s32);
 extern s32 EventAudio_GetPlayer(s32);
 extern void SndPlayer_FadeVolume(s32, s32, s32);
@@ -42,11 +42,11 @@ extern s32 func_020e8a70(s32);
 extern s32 func_020e8a94(s32);
 extern s32 func_020e88e8(s32);
 extern void SaveData_SetFlag(s32, s32);
-extern s32 func_ov005_0213402c(s32);
+extern s32 AuctionSub_CreateThreeChoiceWindow(s32);
 extern s32 Obj_GetStateById(s32);
 
 /* p8 and k are overwritten before use; their slots preserve allocation. */
-s32 func_ov005_02137bdc(O *obj, s32 a1, u8 *p8, s32 k)
+s32 AuctionSub_RunPendingOutcomeSequence(O *obj, s32 a1, u8 *p8, s32 k)
 {
     s32 s1c[2];
     u8 v18;
@@ -63,7 +63,7 @@ s32 func_ov005_02137bdc(O *obj, s32 a1, u8 *p8, s32 k)
         *(s32 *)(gAuctionSub + 0x15c) = x10;
         func_ov005_02135004(*(s32 *)(gAuctionSub + 0x15c), 1, x10);
     }
-    *(s32 *)(gAuctionSub + 0x34) = func_ov005_021344ec(gAuctionSub, 0xac24, 0);
+    *(s32 *)(gAuctionSub + 0x34) = AuctionSub_PrepareInfoWindowsAndMessage(gAuctionSub, 0xac24, 0);
     AuctionSub_WaitWindowText(obj);
     AuctionSub_WaitKeyOrTouch(obj);
     p8 = func_020e89a0();
@@ -94,12 +94,12 @@ unit_body:
             func_020e8948(id, v18);
             s1c[0] = 0;
             s1c[1] = i;
-            t = Task_Create(6, func_ov005_02137b14, 0x1000, *(s16 *)obj);
+            t = Task_Create(6, AuctionSub_RunRowSpriteSequenceTask, 0x1000, *(s16 *)obj);
             t->arg = s1c;
             func_ov005_02134a60(i, 1);
             k = 0;
             for (;;) {
-                func_ov005_02137b9c(k & 0xf);
+                AuctionSub_CopyIndexedTransferBlock(k & 0xf);
                 if (s1c[0] != 0) break;
                 obj->cb(1);
                 if (s1c[0] != 0) break;
@@ -338,7 +338,7 @@ bonus_wait_cond:
         }
         break;
     }
-    r5 = func_ov005_0213402c(a1);
+    r5 = AuctionSub_CreateThreeChoiceWindow(a1);
     w4: if (Obj_GetStateById(r5) != 3) { obj->cb(1); goto w4; }
     return r5;
 }

@@ -22,7 +22,7 @@ extern s32 func_ov005_0213430c(void);
 extern s32 AuctionSub_HandleItemPreviewMessage(void);
 extern s32 func_ov005_021343f4(void);
 
-void func_ov005_021344ec(s32 unused, s32 a, s32 b)
+void AuctionSub_PrepareInfoWindowsAndMessage(s32 unused, s32 a, s32 b)
 {
     u8 buf[0x10];
     Req r;

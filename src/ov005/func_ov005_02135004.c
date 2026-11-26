@@ -8,8 +8,8 @@ extern u8 *func_020e89a0(void);
 extern s32 SaveData_GetByteVariable(s32);
 extern u32 func_020e8ab8(s32);
 extern s32 func_020e88e8(s32);
-extern void func_ov005_02133038(s32);
-extern void func_ov005_02134778(s32);
+extern void AuctionSub_DeactivateMatchingSprites(s32);
+extern void AuctionSub_DestroyRecordedTextObjects(s32);
 extern void func_ov005_02134e30(void);
 extern void func_ov005_02134f38(void *);
 extern s32 AuctionSub_CreatePositionedText(s32, s32, s32);
@@ -50,8 +50,8 @@ void func_ov005_02135004(s32 a, s32 b, s32 c)
 
     q = func_020e89a0();
     x8 = func_020e8ab8(SaveData_GetByteVariable(0x16));
-    func_ov005_02133038(1);
-    func_ov005_02134778(b);
+    AuctionSub_DeactivateMatchingSprites(1);
+    AuctionSub_DestroyRecordedTextObjects(b);
     g = gAuctionSub;
     r5 = *(u8 **)(g + 0xcc);
     if (a == 0) {

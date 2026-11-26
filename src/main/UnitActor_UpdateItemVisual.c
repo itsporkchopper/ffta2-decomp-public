@@ -5,7 +5,7 @@ typedef struct { u8 pad[0x10]; T *p; } R;
 typedef struct { u8 pad[0x74]; R *r; } O;
 extern S *ItemData_GetRecord(s32 a);
 extern void UnitActor_SetAnimationLayerVisible(O *o, s32 a, s32 b, s32 c);
-void func_02062d84(O *o, s32 a, s32 b, s32 c)
+void UnitActor_UpdateItemVisual(O *o, s32 a, s32 b, s32 c)
 {
     S *s1 = ItemData_GetRecord(b);
     S *s2 = ItemData_GetRecord(c);

@@ -3,7 +3,7 @@
 extern u8 *gAuctionSub;
 
 #pragma opt_strength_reduction off
-void func_ov005_02133038(s32 a)
+void AuctionSub_DeactivateMatchingSprites(s32 a)
 {
     int i = 0;
     u8 z = 0;

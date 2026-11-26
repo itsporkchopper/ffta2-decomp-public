@@ -2,12 +2,12 @@
 
 extern void AuctionSub_PlayMenuSound(u32);
 extern u8 *AuctionSub_QueueSprite(s32, s32, s32, s32, s32);
-extern void func_ov005_0213307c(u8 *);
+extern void AuctionSub_DeactivateSpriteEntry(u8 *);
 
 typedef struct { u32 a; u32 b; } S6;
 typedef struct { u8 pad[8]; S6 *p; void (*cb)(s32); } S7;
 
-void func_ov005_02137b14(S7 *obj)
+void AuctionSub_RunRowSpriteSequenceTask(S7 *obj)
 {
     u8 *e;
     S6 *s;
@@ -19,6 +19,6 @@ void func_ov005_02137b14(S7 *obj)
         (*(s16 *)(e + 6))++;
     } while (*(s16 *)(e + 6) != 0x1f);
     obj->cb(2);
-    func_ov005_0213307c(e);
+    AuctionSub_DeactivateSpriteEntry(e);
     s->a = 1;
 }

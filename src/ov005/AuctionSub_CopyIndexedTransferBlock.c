@@ -5,7 +5,7 @@ extern G *gAuctionSub;
 extern void memcpy(u8 *, u8 *, s32);
 extern void func_02101dd8(u8 *);
 
-void func_ov005_02137b9c(s32 i)
+void AuctionSub_CopyIndexedTransferBlock(s32 i)
 {
     G *g = gAuctionSub;
     memcpy(g->p5c + 0x160, g->p80 + i * 32, 0x20);

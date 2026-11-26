@@ -8,7 +8,7 @@ src/ov005/AuctionSub_ClearSpriteActiveFlags.c:
     complete
     .text       start:0x02133004 end:0x02133038
 
-src/ov005/func_ov005_0213307c.c:
+src/ov005/AuctionSub_DeactivateSpriteEntry.c:
     complete
     .text       start:0x0213307c end:0x02133088
 
@@ -48,7 +48,7 @@ src/ov005/AuctionSub_QueueBgResourcesAndWait.c:
     complete
     .text       start:0x02133534 end:0x021335f8
 
-src/ov005/func_ov005_02133614.c:
+src/ov005/AuctionSub_DrawActionChoiceRow.c:
     complete
     .text       start:0x02133614 end:0x0213387c
 
@@ -60,7 +60,7 @@ src/ov005/AuctionSub_HandleItemPreviewMessage.c:
     complete
     .text       start:0x021341ac end:0x0213430c
 
-src/ov005/func_ov005_02134778.c:
+src/ov005/AuctionSub_DestroyRecordedTextObjects.c:
     complete
     .text       start:0x02134778 end:0x021347f8
 
@@ -68,7 +68,7 @@ src/ov005/func_ov005_021343f4.c:
     complete
     .text       start:0x021343f4 end:0x021344ec
 
-src/ov005/func_ov005_021344ec.c:
+src/ov005/AuctionSub_PrepareInfoWindowsAndMessage.c:
     complete
     .text       start:0x021344ec end:0x02134618
 
@@ -88,7 +88,7 @@ src/ov005/func_ov005_021360e0.c:
     complete
     .text       start:0x021360e0 end:0x021361b4
 
-src/ov005/func_ov005_0213402c.c:
+src/ov005/AuctionSub_CreateThreeChoiceWindow.c:
     complete
     .text       start:0x0213402c end:0x021341ac
 
@@ -120,7 +120,7 @@ src/ov005/func_ov005_021364c8.c:
     complete
     .text       start:0x021364c8 end:0x02136934
 
-src/ov005/func_ov005_02136afc.c:
+src/ov005/AuctionSub_RunFollowupChoiceSequence.c:
     complete
     .text       start:0x02136afc end:0x02136b98
 
@@ -140,7 +140,7 @@ src/ov005/AuctionSub_DrawSpriteEntries.c:
     complete
     .text       start:0x02136b98 end:0x02136c38
 
-src/ov005/func_ov005_02136c38.c:
+src/ov005/AuctionSub_ComputeTypeByteTotals.c:
     complete
     .text       start:0x02136c38 end:0x02136e74
 
@@ -152,11 +152,11 @@ src/ov005/func_ov005_021374c0.c:
     complete
     .text       start:0x021374c0 end:0x02137504
 
-src/ov005/func_ov005_02137b14.c:
+src/ov005/AuctionSub_RunRowSpriteSequenceTask.c:
     complete
     .text       start:0x02137b14 end:0x02137b9c
 
-src/ov005/func_ov005_02137b9c.c:
+src/ov005/AuctionSub_CopyIndexedTransferBlock.c:
     complete
     .text       start:0x02137b9c end:0x02137bdc
 
@@ -180,7 +180,7 @@ src/ov005/AuctionSub_HandleActionChoiceListMessage.c:
     complete
     .text       start:0x0213387c end:0x02133bd8
 
-src/ov005/func_ov005_02133038.c:
+src/ov005/AuctionSub_DeactivateMatchingSprites.c:
     complete
     .text       start:0x02133038 end:0x0213307c
 
@@ -212,7 +212,7 @@ src/ov005/AuctionSub_LoadItemPreviewGraphics.c:
     complete
     .text       start:0x02138b14 end:0x02138ccc
 
-src/ov005/func_ov005_02133f18.c:
+src/ov005/AuctionSub_UpdateChoiceHelpState.c:
     complete
     .text       start:0x02133f18 end:0x0213402c
 
@@ -240,7 +240,7 @@ src/ov005/AuctionSub_HandleFlagChoiceListMessage.c:
     complete
     .text       start:0x021376b8 end:0x0213788c
 
-src/ov005/func_ov005_02132fc0.c:
+src/ov005/AuctionSub_FindInactiveSpriteEntry.c:
     complete
     .text       start:0x02132fc0 end:0x02133004
 
@@ -252,7 +252,7 @@ src/ov005/func_ov005_021355c8.c:
     complete
     .text       start:0x021355c8 end:0x0213563c
 
-src/ov005/func_ov005_02133bd8.c:
+src/ov005/AuctionSub_RunActionChoiceList.c:
     complete
     .text       start:0x02133bd8 end:0x02133f18
 
@@ -272,7 +272,7 @@ src/ov005/func_ov005_02134a60.c:
     complete
     .text       start:0x02134a60 end:0x02134b74
 
-src/ov005/func_ov005_02137bdc.c:
+src/ov005/AuctionSub_RunPendingOutcomeSequence.c:
     complete
     .text       start:0x02137bdc end:0x021388cc
 
@@ -288,7 +288,7 @@ src/ov005/AuctionSub_HandleCounterListMessage.c:
     complete
     .text       start:0x02137160 end:0x02137384
 
-src/ov005/func_ov005_02136e74.c:
+src/ov005/AuctionSub_InitializeTypeValueRows.c:
     complete
     .text       start:0x02136e74 end:0x02136fd8
 

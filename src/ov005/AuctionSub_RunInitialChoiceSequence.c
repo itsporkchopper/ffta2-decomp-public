@@ -4,7 +4,7 @@ typedef struct C { u8 pad[0xc]; void (*cb)(s32); } C;
 typedef struct G { u8 pad[0x34]; void *h; } G;
 extern G *gAuctionSub;
 extern s32 func_ov005_02136934(void);
-extern void *func_ov005_021344ec(G *, s32, s32);
+extern void *AuctionSub_PrepareInfoWindowsAndMessage(G *, s32, s32);
 extern s32 Obj_GetStateById(void *);
 extern void Pad_ClearPressed(void);
 extern u32 Pad_GetPressed(void);
@@ -12,7 +12,7 @@ extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *, u8 *);
 extern s32 HitRects_HasOtherHitAt(s32, u8, u8);
 extern void func_020ca4ac(void);
-extern void *func_ov005_0213402c(s32);
+extern void *AuctionSub_CreateThreeChoiceWindow(s32);
 extern s32 func_ov005_021364c8(C *, s32, void *);
 
 s32 AuctionSub_RunInitialChoiceSequence(C *c, s32 a)
@@ -21,7 +21,7 @@ s32 AuctionSub_RunInitialChoiceSequence(C *c, s32 a)
     u32 r;
     s32 n = 0;
     void *p;
-    gAuctionSub->h = func_ov005_021344ec(gAuctionSub, func_ov005_02136934(), 1);
+    gAuctionSub->h = AuctionSub_PrepareInfoWindowsAndMessage(gAuctionSub, func_ov005_02136934(), 1);
 w1:
     if (Obj_GetStateById(gAuctionSub->h) != 3) {
         c->cb(1);
@@ -42,7 +42,7 @@ w1:
         if (n++ >= 0x78) break;
         c->cb(1);
     }
-    p = func_ov005_0213402c(a);
+    p = AuctionSub_CreateThreeChoiceWindow(a);
 w2:
     if (Obj_GetStateById(p) != 3) {
         c->cb(1);

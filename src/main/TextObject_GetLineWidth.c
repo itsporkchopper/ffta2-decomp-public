@@ -4,7 +4,7 @@ typedef struct N { u8 pad0[4]; struct N *next; s16 id; u8 pad1[0x112]; u32 f11c;
 extern N *gTextObjectLists;
 extern s32 Text_GetLineWidth(u32 a, s32 b);
 
-s32 func_0204d720(s32 id)
+s32 TextObject_GetLineWidth(s32 id)
 {
     N *n = gTextObjectLists;
     goto cond;

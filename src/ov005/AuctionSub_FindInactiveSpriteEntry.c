@@ -5,7 +5,7 @@ extern u8 *gAuctionSub;
 #pragma opt_propagation off
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
-u8 *func_ov005_02132fc0(void)
+u8 *AuctionSub_FindInactiveSpriteEntry(void)
 {
     int i;
     i = 0;

@@ -11,13 +11,13 @@ extern X data_021318af[];
 extern u32 data_02131cd8;
 extern G *gAuctionSub;
 extern s32 SaveData_GetByteVariable(s32);
-extern void func_ov005_02136c38(s32, u8 *, u8 *, u8 *, u8 *);
+extern void AuctionSub_ComputeTypeByteTotals(s32, u8 *, u8 *, u8 *, u8 *);
 extern B *func_020e89a0(void);
 extern E *func_020cb7a8(s32);
 
 #pragma opt_loop_invariants off
 #pragma opt_lifetimes off
-void func_ov005_02136e74(void)
+void AuctionSub_InitializeTypeValueRows(void)
 {
     u8 a, b, c, d;
     B *p;
@@ -35,7 +35,7 @@ b1:
 c1:
     if (i < 6) goto b1;
     i = SaveData_GetByteVariable(0x16);
-    func_ov005_02136c38(i, &a, &b, &c, &d);
+    AuctionSub_ComputeTypeByteTotals(i, &a, &b, &c, &d);
     i = 0;
     goto c2;
 b2:

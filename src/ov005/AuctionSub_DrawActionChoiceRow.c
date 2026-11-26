@@ -26,7 +26,7 @@ static inline s32 get_idx(Obj *o)
            + (*(s16 *)(s + 0xa8) + *(s16 *)(s + 0xa2));
 }
 
-u32 func_ov005_02133614(Obj *o, void *h, u32 unused, s32 idx)
+u32 AuctionSub_DrawActionChoiceRow(Obj *o, void *h, u32 unused, s32 idx)
 {
     u32 *w;
     BOOL eq;

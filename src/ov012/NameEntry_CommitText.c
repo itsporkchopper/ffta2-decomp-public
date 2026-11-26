@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern u8 *SaveData_GetMetadata(void);
-extern s32 func_0204b47c(u32);
+extern s32 NameEntry_IsBlankSlotCode(u32);
 extern void Text_Concat(u8 *, u8 *, u8 *);
 
 #pragma opt_strength_reduction off
@@ -22,7 +22,7 @@ void NameEntry_CommitText(u8 *o)
     i = 0;
     goto c1;
 b1:
-    if (func_0204b47c(*(u8 *)(o + i * 2 + 0x90)) == 0) goto d1;
+    if (NameEntry_IsBlankSlotCode(*(u8 *)(o + i * 2 + 0x90)) == 0) goto d1;
     i++;
 c1:
     if (i < o[0x85]) goto b1;
@@ -30,7 +30,7 @@ d1:
     j = o[0x85] - 1;
     goto c2;
 b2:
-    if (func_0204b47c(*(u8 *)(o + j * 2 + 0x90)) == 0) goto d2;
+    if (NameEntry_IsBlankSlotCode(*(u8 *)(o + j * 2 + 0x90)) == 0) goto d2;
     j--;
 c2:
     if (j >= 0) goto b2;

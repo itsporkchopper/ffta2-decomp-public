@@ -13,7 +13,7 @@ typedef struct G {
     u32 v158;
 } G;
 extern G *gAuctionSub;
-extern u16 data_ov005_02138d40[];
+extern u16 gAuctionSubChoiceHelpMessageIds[];
 extern u16 data_ov005_02138ccc[];
 extern u32 data_02131cd8;
 extern u8 *func_020e89a0(void);
@@ -31,7 +31,7 @@ extern void func_ov005_02136458(C *, s32);
 extern void func_0205448c(void *, s32);
 extern s32 func_02053d0c(void *);
 extern void func_ov005_021363c8(C *, u32, s32);
-extern void *func_ov005_0213402c(s32);
+extern void *AuctionSub_CreateThreeChoiceWindow(s32);
 extern void UiObj_RequestDestroy(void *);
 extern s32 UiObj_TestRegistryAbsence(void *);
 extern s32 func_ov005_021335f8(void);
@@ -60,7 +60,7 @@ again:
         d = Obj_GetChoiceIndexById(h);
         if (d != prev) {
             prev = d;
-            AuctionSub_SetWindowText(data_ov005_02138d40[d], 1);
+            AuctionSub_SetWindowText(gAuctionSubChoiceHelpMessageIds[d], 1);
         }
         c->cb(1);
     }
@@ -114,7 +114,7 @@ w1:
         }
         AuctionSub_WaitKeyOrTouch(c);
         if (r4 == 1) {
-            h = func_ov005_0213402c(d);
+            h = AuctionSub_CreateThreeChoiceWindow(d);
             goto again;
         }
         func_ov005_02136458(c, 6);

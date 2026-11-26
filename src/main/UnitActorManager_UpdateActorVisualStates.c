@@ -1,7 +1,7 @@
 #include "types.h"
 #pragma opt_lifetimes off
 
-extern u32 func_0204925c(void);
+extern u32 Timing_GetFrameCounter(void);
 extern s32 List_Count(void *n);
 extern void *UnitActor_GetUnit(void *o);
 extern u32 Unit_GetProperty(void *o, u32 k);
@@ -86,7 +86,7 @@ void UnitActorManager_UpdateActorVisualStates(u8 *self)
         SS(self)->cnt = v;
     }
     nf2 = (SS(self)->b1 == 0);
-    frameCount = func_0204925c();
+    frameCount = Timing_GetFrameCounter();
     if (frameCount % 60 < 30) {
         *((u8 *)self + 0x26ad) &= ~8;
         effectStrength = 0;
@@ -94,7 +94,7 @@ void UnitActorManager_UpdateActorVisualStates(u8 *self)
         *((u8 *)self + 0x26ad) |= 8;
         effectStrength = 0x1f;
     }
-    q = func_0204925c();
+    q = Timing_GetFrameCounter();
     paletteUpdateIndex = q % List_Count(SS(self)->head);
     v = effectStrength * SS(self)->cnt;
     effectStrength = v / 31;

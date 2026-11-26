@@ -4,7 +4,7 @@ extern u8 *gAuctionSub;
 extern void Obj_DestroyById(void *);
 
 #pragma opt_strength_reduction off
-void func_ov005_02134778(s32 a)
+void AuctionSub_DestroyRecordedTextObjects(s32 a)
 {
     int i;
     if (a != 0) {

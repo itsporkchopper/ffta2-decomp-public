@@ -20,7 +20,7 @@ extern void UiObj_RequestDestroy(void *);
 extern s32 UiObj_TestRegistryAbsence(void *);
 extern s32 AuctionSub_HandleActionChoiceListMessage(void);
 
-s32 func_ov005_02133bd8(Obj *a)
+s32 AuctionSub_RunActionChoiceList(Obj *a)
 {
     Win *h;
     u8 s0, s1, s2, s3;

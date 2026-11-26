@@ -12,7 +12,7 @@ extern void func_020e0f6c(void);
 extern void Task_SetPostCallback(void *, s32);
 extern void SubOam_ClearRange(s32, s32);
 extern void MenuGraphics_QueueSubOam(void);
-extern void func_ov005_02134778(s32);
+extern void AuctionSub_DestroyRecordedTextObjects(s32);
 extern void MenuGraphics_ReleaseSprites(void *, s32);
 extern void AuctionSub_ReleasePaletteAndCharacterResources(s32);
 extern void AuctionSub_ReleaseBgTilemaps(s32);
@@ -67,7 +67,7 @@ void AuctionSub_Shutdown(C *c, s32 a, s32 b)
     Task_SetPostCallback(c, 0);
     SubOam_ClearRange(0, -1);
     MenuGraphics_QueueSubOam();
-    if (a == 1) func_ov005_02134778(1);
+    if (a == 1) AuctionSub_DestroyRecordedTextObjects(1);
     MenuGraphics_ReleaseSprites(gAuctionSub + 0x160, 1);
     AuctionSub_ReleasePaletteAndCharacterResources(a);
     AuctionSub_ReleaseBgTilemaps(a);

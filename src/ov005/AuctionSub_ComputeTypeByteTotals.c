@@ -16,7 +16,7 @@ extern s32 func_020cad30(s32);
         *o4 += t->b2; \
     }
 
-void func_ov005_02136c38(s32 a, u8 *o1, u8 *o2, u8 *o3, u8 *o4)
+void AuctionSub_ComputeTypeByteTotals(s32 a, u8 *o1, u8 *o2, u8 *o3, u8 *o4)
 {
     T *tb;
     u32 cur;

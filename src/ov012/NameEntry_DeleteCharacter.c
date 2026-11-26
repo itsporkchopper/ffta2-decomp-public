@@ -13,7 +13,7 @@ typedef struct O {
 } O;
 
 extern void Text_Copy(void *, void *);
-extern s32 func_0204b47c(u32);
+extern s32 NameEntry_IsBlankSlotCode(u32);
 extern void func_020b1834(void *);
 
 #pragma opt_strength_reduction off
@@ -26,7 +26,7 @@ void NameEntry_DeleteCharacter(O *o)
     if (o->b87 == 0) {
         f = 0;
     } else if (o->b87 == o->b86 - 1) {
-        if (func_0204b47c(*(u8 *)&o->h90[o->b86 - 1]) == 0) f = 0;
+        if (NameEntry_IsBlankSlotCode(*(u8 *)&o->h90[o->b86 - 1]) == 0) f = 0;
     }
     if (f != 0) o->b87 = o->b87 - 1;
     if (o->w88 != -1) o->w88 = o->b87;

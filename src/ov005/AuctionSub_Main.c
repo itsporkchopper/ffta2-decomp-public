@@ -9,7 +9,7 @@ extern s8 gAuctionSubInitialBranchEntered;
 extern u8 *func_020e89a0(void);
 extern u16 *Scene_GetPreviousState(void);
 extern void AuctionSub_Initialize(O *);
-extern void func_ov005_02136e74(void);
+extern void AuctionSub_InitializeTypeValueRows(void);
 extern void AuctionSub_ClearSpriteActiveFlags(void);
 extern void AuctionSub_EnableSpriteDrawing(void);
 extern void Task_SetPostCallback(void *, void *);
@@ -23,8 +23,8 @@ extern s32 func_020a48b0(void);
 extern void func_02099e50(s32, s32);
 extern s32 UiResource_AreLoadsComplete(void);
 extern s32 AuctionSub_RunInitialChoiceSequence(O *, s32);
-extern s32 func_ov005_02136afc(O *, s32);
-extern s32 func_ov005_02133bd8(O *);
+extern s32 AuctionSub_RunFollowupChoiceSequence(O *, s32);
+extern s32 AuctionSub_RunActionChoiceList(O *);
 extern void SaveData_GetByteVariable(s32);
 extern void func_ov005_021361b4(void);
 extern void func_020e8964(O *, s32);
@@ -40,7 +40,7 @@ s32 AuctionSub_Main(O *obj)
     u8 *sv;
 
     AuctionSub_Initialize(obj);
-    func_ov005_02136e74();
+    AuctionSub_InitializeTypeValueRows();
     AuctionSub_ClearSpriteActiveFlags();
     AuctionSub_EnableSpriteDrawing();
     Task_SetPostCallback(obj, AuctionSub_DrawSpriteEntries);
@@ -61,12 +61,12 @@ s32 AuctionSub_Main(O *obj)
             gAuctionSubInitialBranchEntered = 1;
             st = AuctionSub_RunInitialChoiceSequence(obj, st);
         } else {
-            st = func_ov005_02136afc(obj, st);
+            st = AuctionSub_RunFollowupChoiceSequence(obj, st);
         }
         switch (st) {
         case 0:
             if (((Bits *)(p8 + 0x9f))->b3) {
-                if (func_ov005_02133bd8(obj) == 0) continue;
+                if (AuctionSub_RunActionChoiceList(obj) == 0) continue;
             }
             SaveData_GetByteVariable(0x16);
             func_ov005_021361b4();

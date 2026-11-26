@@ -2,7 +2,7 @@
 typedef struct { u8 pad[0x371]; u8 f371; u8 pad2[0xe]; u32 f380; } O;
 extern O *Obj_FindById(void);
 extern s32 GraphicsTransferQueue_ContainsTransfer(u32 a, u32 b);
-u32 func_02057354(void)
+u32 Obj_PollGraphicsTransfer(void)
 {
     O *o = Obj_FindById();
     if (o != 0) {
