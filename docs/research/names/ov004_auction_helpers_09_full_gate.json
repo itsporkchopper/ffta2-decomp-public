@@ -1,0 +1,1557 @@
+{
+  "main": "da623f7183df2ef1d015cd638e0147838b8d5bc3",
+  "baseline": "ef02c7df101d90f038f547917343eb2882496dd8",
+  "land_session": 29703,
+  "land_exit": 0,
+  "byte_cmp_exit": 0,
+  "rom_sha1": "7ec7646c527be6af87e3c7ab0ed454f952842001",
+  "link_seconds": 43,
+  "functions_matched": 7626,
+  "matched_code_bytes": 1508502,
+  "source_pins": {
+    "src/ov004/Auction_HandleRoundExitChoiceInput.c": "1b501b6b4a47d509f886b16cb5973d108e47a6de8e5d8a2106ba7a2751f464cb",
+    "src/ov004/Auction_Main.c": "7ae16f00dea876d58bc94e286108075c23f026556caa5d7f97c62829d31f4fac",
+    "src/ov004/Auction_WriteOrdinalAndCountGlyphs.c": "7ea1bc4dab4ae370361f77fb670d3ac03dd369cee40f0bac6b49dbb1c6b07171",
+    "src/ov004/Auction_DrawSlotAtlasCell.c": "a82447954490496db2dd2c0fcaeb3453229aab2ce080046a9114c06a628784f1",
+    "src/ov004/Auction_HandleBidderDisplayMessage.c": "f01868b5c37fdaba5da602119e501aeeb6d372d756f768d76b46f50ba6962383",
+    "src/ov004/Auction_InitializeRuntimeResources.c": "13f744a4022c33389fd0b914db932202307dc39956be8e8f9380450f82d33dd8",
+    "src/ov004/Auction_ProcessBidderSlotSelections.c": "68b8a4da529524938a1bad535c910afb0c7ec774e2bdd0ed33aaa7b86c607a2c",
+    "src/ov004/Auction_HasPendingBidderNodeMotion.c": "4d4a4434a1b4d5752b5bc67a602909d5ccfc5f9465b85b301d65c0eee3c6a690",
+    "src/ov004/func_ov004_021390e0.c": "cd97ef08796a5592e2ce59274d3d310b28f565f6493cc5c9a56f9e2ea2a24211",
+    "src/ov004/Auction_SetPresentBidderFlags.c": "385aa943e850782eb086e5b59f16e011b7dca28949fb6ec9dec1c9878cd0f713",
+    "src/ov004/func_ov004_0213932c.c": "59f668a3bd5c97f673d737b9964511a9f0c62975f5b174f3026e329ac44ba3c0",
+    "src/ov004/Auction_ShowRoundOpeningMessage.c": "ca832cf74327c955145928c73a9309c013f46ff09a9332e3892e36507cc22af7",
+    "src/ov004/Auction_WaitForBidderTaskListEmpty.c": "19effa34ffcd441f355d75994aa3a9503f9b7d95ac6146d4e6368ba04424e367",
+    "src/ov004/Auction_ResetBidderSchedulingState.c": "f7e060645e18d6594c06b4463991cf557c03c853ff2f7eae948bcc42d8858106",
+    "src/ov004/Auction_ShowRoundExitChoiceMessage.c": "7594dedfbcf9bd876ea250b081461986ba55351a3156be783e0e5075a7cc26b7",
+    "src/ov004/func_ov004_0213ce44.c": "75c47f5368dc39c775c3fb27941848cdba0bfe74d354602bfce98dea2484d94f",
+    "src/ov004/Auction_IsBidderOrderValueLimitReached.c": "16a46d4fad83d130a0f0a82c59f610dec44058aa56f582ae2e7e176896d94230",
+    "src/ov004/Auction_PlayRoundStartSoundTask.c": "bf511682ff12fdd6a254996649374a9148a13f5067f03ce06d46947f0f5fa9e8",
+    "src/ov004/Auction_PlayRoundEndSoundTask.c": "984d7ff5c1e34ea73a21e1c69d05e7e24accb690f5250330e89de3fc6104d636"
+  },
+  "function_exports": {
+    "Auction_DrawSlotAtlasCell": [
+      "02135920",
+      "000000b8",
+      "N"
+    ],
+    "Auction_HandleBidderDisplayMessage": [
+      "02135ca4",
+      "0000077c",
+      "N"
+    ],
+    "Auction_HasPendingBidderNodeMotion": [
+      "02137c34",
+      "00000070",
+      "N"
+    ],
+    "Auction_InitializeRuntimeResources": [
+      "02136d70",
+      "00000a8c",
+      "N"
+    ],
+    "Auction_IsBidderOrderValueLimitReached": [
+      "0213cf50",
+      "00000074",
+      "N"
+    ],
+    "Auction_PlayRoundEndSoundTask": [
+      "0213d064",
+      "0000005c",
+      "N"
+    ],
+    "Auction_PlayRoundStartSoundTask": [
+      "0213d01c",
+      "00000048",
+      "N"
+    ],
+    "Auction_ProcessBidderSlotSelections": [
+      "02137a78",
+      "00000120",
+      "N"
+    ],
+    "Auction_ResetBidderSchedulingState": [
+      "0213acc4",
+      "0000006c",
+      "N"
+    ],
+    "Auction_SetPresentBidderFlags": [
+      "02139198",
+      "00000128",
+      "N"
+    ],
+    "Auction_ShowRoundExitChoiceMessage": [
+      "0213c99c",
+      "000001c8",
+      "N"
+    ],
+    "Auction_ShowRoundOpeningMessage": [
+      "02139de4",
+      "000000c8",
+      "N"
+    ],
+    "Auction_WaitForBidderTaskListEmpty": [
+      "0213a468",
+      "00000060",
+      "N"
+    ],
+    "Auction_WriteOrdinalAndCountGlyphs": [
+      "02134178",
+      "00000060",
+      "N"
+    ]
+  },
+  "data_exports": {
+    "data_0211b9e4": [
+      "0211b9e4",
+      "00000004",
+      "N"
+    ],
+    "data_0211b9e8": [
+      "0211b9e8",
+      "00000018",
+      "N"
+    ],
+    "data_0211ba00": [
+      "0211ba00",
+      "00000018",
+      "N"
+    ],
+    "data_0211ba18": [
+      "0211ba18",
+      "00000018",
+      "N"
+    ],
+    "data_0211ba30": [
+      "0211ba30",
+      "00000018",
+      "N"
+    ],
+    "data_0211ba48": [
+      "0211ba48",
+      "0000003c",
+      "N"
+    ],
+    "data_0211ba84": [
+      "0211ba84",
+      "00000044",
+      "N"
+    ],
+    "data_0211bad0": [
+      "0211bad0",
+      "00000004",
+      "N"
+    ],
+    "data_0211bad4": [
+      "0211bad4",
+      "00000004",
+      "N"
+    ],
+    "data_0211bad8": [
+      "0211bad8",
+      "00000008",
+      "N"
+    ],
+    "data_0211bbd8": [
+      "0211bbd8",
+      "0000000c",
+      "N"
+    ],
+    "data_0211bbfc": [
+      "0211bbfc",
+      "00000010",
+      "N"
+    ],
+    "data_0211bc0c": [
+      "0211bc0c",
+      "00000058",
+      "N"
+    ],
+    "data_0211bc64": [
+      "0211bc64",
+      "00000088",
+      "N"
+    ],
+    "data_0211bcec": [
+      "0211bcec",
+      "00000008",
+      "N"
+    ],
+    "data_0211bcf4": [
+      "0211bcf4",
+      "00000008",
+      "N"
+    ],
+    "data_0211bcfc": [
+      "0211bcfc",
+      "00000008",
+      "N"
+    ],
+    "data_0211bd0c": [
+      "0211bd0c",
+      "00000008",
+      "N"
+    ],
+    "data_0211bd14": [
+      "0211bd14",
+      "00000008",
+      "N"
+    ],
+    "data_0211bd24": [
+      "0211bd24",
+      "00000004",
+      "N"
+    ],
+    "data_0211bd28": [
+      "0211bd28",
+      "00000004",
+      "N"
+    ],
+    "data_0211bd30": [
+      "0211bd30",
+      "00000030",
+      "N"
+    ],
+    "data_0211bd60": [
+      "0211bd60",
+      "00000028",
+      "N"
+    ],
+    "data_0211bda0": [
+      "0211bda0",
+      "00000010",
+      "N"
+    ],
+    "data_0211bdb0": [
+      "0211bdb0",
+      "00000008",
+      "N"
+    ],
+    "data_0211bdb8": [
+      "0211bdb8",
+      "00000008",
+      "N"
+    ],
+    "data_0211bdc0": [
+      "0211bdc0",
+      "00000008",
+      "N"
+    ],
+    "data_0211bdc8": [
+      "0211bdc8",
+      "00000008",
+      "N"
+    ],
+    "data_0211bdd8": [
+      "0211bdd8",
+      "00000004",
+      "N"
+    ],
+    "data_0211bddc": [
+      "0211bddc",
+      "00000004",
+      "N"
+    ],
+    "data_0211bde0": [
+      "0211bde0",
+      "00000004",
+      "N"
+    ],
+    "data_0211bde4": [
+      "0211bde4",
+      "00000004",
+      "N"
+    ],
+    "data_0211bde8": [
+      "0211bde8",
+      "00000004",
+      "N"
+    ],
+    "data_0211bdec": [
+      "0211bdec",
+      "00000004",
+      "N"
+    ],
+    "data_0211bdf0": [
+      "0211bdf0",
+      "00000004",
+      "N"
+    ],
+    "data_0211bdf4": [
+      "0211bdf4",
+      "00000004",
+      "N"
+    ],
+    "data_0211bdf8": [
+      "0211bdf8",
+      "00000004",
+      "N"
+    ],
+    "data_0211be04": [
+      "0211be04",
+      "00000004",
+      "N"
+    ],
+    "data_0211be08": [
+      "0211be08",
+      "00000004",
+      "N"
+    ],
+    "data_0211be0c": [
+      "0211be0c",
+      "00000004",
+      "N"
+    ],
+    "data_0211be10": [
+      "0211be10",
+      "00000004",
+      "N"
+    ],
+    "data_0211be14": [
+      "0211be14",
+      "00000004",
+      "N"
+    ],
+    "data_0211bf60": [
+      "0211bf60",
+      "00000010",
+      "N"
+    ],
+    "data_0211bf70": [
+      "0211bf70",
+      "00000008",
+      "N"
+    ],
+    "data_0211bf78": [
+      "0211bf78",
+      "00000008",
+      "N"
+    ],
+    "data_0211bf84": [
+      "0211bf84",
+      "00000004",
+      "N"
+    ],
+    "data_0211bfbc": [
+      "0211bfbc",
+      "00000014",
+      "N"
+    ],
+    "data_0211bfd0": [
+      "0211bfd0",
+      "00000014",
+      "N"
+    ],
+    "data_0211bfe4": [
+      "0211bfe4",
+      "00000008",
+      "N"
+    ],
+    "data_0211bfec": [
+      "0211bfec",
+      "00000008",
+      "N"
+    ],
+    "data_0211bff4": [
+      "0211bff4",
+      "00000004",
+      "N"
+    ],
+    "data_0211bff8": [
+      "0211bff8",
+      "00000004",
+      "N"
+    ],
+    "data_0211bffc": [
+      "0211bffc",
+      "00000004",
+      "N"
+    ],
+    "data_0211c000": [
+      "0211c000",
+      "00000004",
+      "N"
+    ],
+    "data_0211c010": [
+      "0211c010",
+      "00000004",
+      "N"
+    ],
+    "data_0211c014": [
+      "0211c014",
+      "00000004",
+      "N"
+    ],
+    "data_0211c024": [
+      "0211c024",
+      "00000004",
+      "N"
+    ],
+    "data_0211c028": [
+      "0211c028",
+      "00000008",
+      "N"
+    ],
+    "data_0211c048": [
+      "0211c048",
+      "00000004",
+      "N"
+    ],
+    "data_0211c04c": [
+      "0211c04c",
+      "00000008",
+      "N"
+    ],
+    "data_0211c054": [
+      "0211c054",
+      "00000004",
+      "N"
+    ],
+    "data_0211c058": [
+      "0211c058",
+      "00000008",
+      "N"
+    ],
+    "data_0211c060": [
+      "0211c060",
+      "00000008",
+      "N"
+    ],
+    "data_0211c140": [
+      "0211c140",
+      "00000018",
+      "N"
+    ],
+    "data_0211dc44": [
+      "0211dc44",
+      "00000008",
+      "N"
+    ],
+    "data_0211dc4c": [
+      "0211dc4c",
+      "00000008",
+      "N"
+    ],
+    "data_0211dc54": [
+      "0211dc54",
+      "00000008",
+      "N"
+    ],
+    "data_0211dc5c": [
+      "0211dc5c",
+      "00000008",
+      "N"
+    ],
+    "data_0211dc64": [
+      "0211dc64",
+      "00000008",
+      "N"
+    ],
+    "data_0211dc6c": [
+      "0211dc6c",
+      "00000008",
+      "N"
+    ],
+    "data_0211dc74": [
+      "0211dc74",
+      "00000008",
+      "N"
+    ],
+    "data_0211dc7c": [
+      "0211dc7c",
+      "00000004",
+      "N"
+    ],
+    "data_0211dc80": [
+      "0211dc80",
+      "00000008",
+      "N"
+    ],
+    "data_0211dc88": [
+      "0211dc88",
+      "00000008",
+      "N"
+    ],
+    "data_0211dc90": [
+      "0211dc90",
+      "0000000c",
+      "N"
+    ],
+    "data_0211dc9c": [
+      "0211dc9c",
+      "00000008",
+      "N"
+    ],
+    "data_0211dca4": [
+      "0211dca4",
+      "00000008",
+      "N"
+    ],
+    "data_0211dcb4": [
+      "0211dcb4",
+      "00000004",
+      "N"
+    ],
+    "data_0211dcc4": [
+      "0211dcc4",
+      "00000008",
+      "N"
+    ],
+    "data_0211dccc": [
+      "0211dccc",
+      "00000004",
+      "N"
+    ],
+    "data_0211dcd0": [
+      "0211dcd0",
+      "00000008",
+      "N"
+    ],
+    "data_0211dcd8": [
+      "0211dcd8",
+      "0000000c",
+      "N"
+    ],
+    "data_0211dce4": [
+      "0211dce4",
+      "00000004",
+      "N"
+    ],
+    "data_0211dd10": [
+      "0211dd10",
+      "0000000c",
+      "N"
+    ],
+    "data_0211dd1c": [
+      "0211dd1c",
+      "00000004",
+      "N"
+    ],
+    "data_0211dd20": [
+      "0211dd20",
+      "0000000c",
+      "N"
+    ],
+    "data_0211dd2c": [
+      "0211dd2c",
+      "00000008",
+      "N"
+    ],
+    "data_0211dd34": [
+      "0211dd34",
+      "00000008",
+      "N"
+    ],
+    "data_0211dd58": [
+      "0211dd58",
+      "0000000c",
+      "N"
+    ],
+    "data_0211dd64": [
+      "0211dd64",
+      "00000008",
+      "N"
+    ],
+    "data_0211dd70": [
+      "0211dd70",
+      "00000008",
+      "N"
+    ],
+    "data_0211dd78": [
+      "0211dd78",
+      "00000008",
+      "N"
+    ],
+    "data_0211dd80": [
+      "0211dd80",
+      "0000000c",
+      "N"
+    ],
+    "data_0211dd8c": [
+      "0211dd8c",
+      "00000004",
+      "N"
+    ],
+    "data_0211dd90": [
+      "0211dd90",
+      "00000004",
+      "N"
+    ],
+    "data_0211dd94": [
+      "0211dd94",
+      "00000004",
+      "N"
+    ],
+    "data_02132abc": [
+      "02132abc",
+      "00000024",
+      "N"
+    ],
+    "data_02132ae0": [
+      "02132ae0",
+      "00000028",
+      "N"
+    ],
+    "data_02132b2c": [
+      "02132b2c",
+      "00000028",
+      "N"
+    ],
+    "data_02132b54": [
+      "02132b54",
+      "00000028",
+      "N"
+    ],
+    "data_02132b7c": [
+      "02132b7c",
+      "00000024",
+      "N"
+    ],
+    "data_02132ba0": [
+      "02132ba0",
+      "00000024",
+      "N"
+    ],
+    "data_02132bdc": [
+      "02132bdc",
+      "00000004",
+      "N"
+    ],
+    "data_02132be0": [
+      "02132be0",
+      "00000004",
+      "N"
+    ],
+    "data_02132be4": [
+      "02132be4",
+      "00000004",
+      "N"
+    ],
+    "data_02132be8": [
+      "02132be8",
+      "00000004",
+      "N"
+    ],
+    "data_02132bec": [
+      "02132bec",
+      "00000004",
+      "N"
+    ],
+    "data_02132bf0": [
+      "02132bf0",
+      "00000004",
+      "N"
+    ],
+    "data_02132bf4": [
+      "02132bf4",
+      "00000004",
+      "N"
+    ],
+    "data_02132bf8": [
+      "02132bf8",
+      "00000004",
+      "N"
+    ],
+    "data_02132bfc": [
+      "02132bfc",
+      "00000004",
+      "N"
+    ],
+    "data_02132c00": [
+      "02132c00",
+      "00000014",
+      "N"
+    ],
+    "data_02132c14": [
+      "02132c14",
+      "00000062",
+      "N"
+    ],
+    "data_02132c76": [
+      "02132c76",
+      "0000000c",
+      "N"
+    ],
+    "data_02132c82": [
+      "02132c82",
+      "00000008",
+      "N"
+    ],
+    "data_02132c8a": [
+      "02132c8a",
+      "0000002c",
+      "N"
+    ],
+    "data_02132cb6": [
+      "02132cb6",
+      "00000008",
+      "N"
+    ],
+    "data_02132cbe": [
+      "02132cbe",
+      "00000008",
+      "N"
+    ],
+    "data_02132cc6": [
+      "02132cc6",
+      "0000000a",
+      "N"
+    ],
+    "data_02132cd0": [
+      "02132cd0",
+      "00000080",
+      "N"
+    ],
+    "data_02132d50": [
+      "02132d50",
+      "00000100",
+      "N"
+    ],
+    "data_02132f8c": [
+      "02132f8c",
+      "00000008",
+      "N"
+    ],
+    "data_02132f94": [
+      "02132f94",
+      "00000010",
+      "N"
+    ],
+    "data_ov003_0213ec60": [
+      "0213ec60",
+      "00000098",
+      "N"
+    ],
+    "data_ov004_0213dd80": [
+      "0213dd80",
+      "00000008",
+      "N"
+    ],
+    "data_ov004_0213de00": [
+      "0213de00",
+      "0000000c",
+      "N"
+    ],
+    "data_ov004_0213de0c": [
+      "0213de0c",
+      "0000000c",
+      "N"
+    ],
+    "data_ov004_0213df1c": [
+      "0213df1c",
+      "0000000c",
+      "N"
+    ],
+    "data_ov004_0213df28": [
+      "0213df28",
+      "0000000c",
+      "N"
+    ],
+    "data_ov004_0213df34": [
+      "0213df34",
+      "00000010",
+      "N"
+    ],
+    "data_ov004_0213df44": [
+      "0213df44",
+      "0000000c",
+      "N"
+    ],
+    "data_ov004_0213df50": [
+      "0213df50",
+      "00000008",
+      "N"
+    ],
+    "data_ov004_0213df58": [
+      "0213df58",
+      "0000000c",
+      "N"
+    ],
+    "data_ov004_0213df64": [
+      "0213df64",
+      "00000010",
+      "N"
+    ],
+    "data_ov004_0213df74": [
+      "0213df74",
+      "0000000c",
+      "N"
+    ],
+    "data_ov004_0213df80": [
+      "0213df80",
+      "0000000c",
+      "N"
+    ],
+    "data_ov004_0213df8c": [
+      "0213df8c",
+      "0000000c",
+      "N"
+    ],
+    "data_ov004_0213df98": [
+      "0213df98",
+      "0000000c",
+      "N"
+    ],
+    "data_ov004_0213dfa4": [
+      "0213dfa4",
+      "0000000c",
+      "N"
+    ],
+    "data_ov004_0213dfb0": [
+      "0213dfb0",
+      "0000000c",
+      "N"
+    ],
+    "data_ov004_0213dfbc": [
+      "0213dfbc",
+      "0000000c",
+      "N"
+    ],
+    "data_ov004_0213dfc8": [
+      "0213dfc8",
+      "00000010",
+      "N"
+    ],
+    "data_ov004_0213dfe8": [
+      "0213dfe8",
+      "00000010",
+      "N"
+    ],
+    "data_ov004_0213e00c": [
+      "0213e00c",
+      "0000000c",
+      "N"
+    ],
+    "data_ov004_0213e024": [
+      "0213e024",
+      "0000000c",
+      "N"
+    ],
+    "data_ov004_0213e038": [
+      "0213e038",
+      "00000008",
+      "N"
+    ],
+    "data_ov004_0213e0b8": [
+      "0213e0b8",
+      "00000008",
+      "N"
+    ],
+    "data_ov004_0213e0c4": [
+      "0213e0c4",
+      "00000004",
+      "N"
+    ],
+    "data_ov009_02134e60": [
+      "02134e60",
+      "00000002",
+      "N"
+    ],
+    "data_ov011_02143de8": [
+      "02143de8",
+      "00000010",
+      "N"
+    ],
+    "data_ov011_02143e00": [
+      "02143e00",
+      "00000020",
+      "N"
+    ],
+    "data_ov012_0213745c": [
+      "0213745c",
+      "00000002",
+      "N"
+    ],
+    "data_ov012_0213745e": [
+      "0213745e",
+      "0000000e",
+      "N"
+    ],
+    "data_ov012_0213746c": [
+      "0213746c",
+      "00000002",
+      "N"
+    ],
+    "data_ov012_0213746e": [
+      "0213746e",
+      "00000002",
+      "N"
+    ],
+    "data_ov012_02137470": [
+      "02137470",
+      "00000024",
+      "N"
+    ],
+    "data_ov012_02137494": [
+      "02137494",
+      "00000002",
+      "N"
+    ],
+    "data_ov012_02137496": [
+      "02137496",
+      "00000004",
+      "N"
+    ],
+    "data_ov012_0213749a": [
+      "0213749a",
+      "00000002",
+      "N"
+    ],
+    "data_ov012_0213749c": [
+      "0213749c",
+      "00000028",
+      "N"
+    ],
+    "data_ov012_021374c4": [
+      "021374c4",
+      "00000010",
+      "N"
+    ],
+    "data_ov012_021374fc": [
+      "021374fc",
+      "00000010",
+      "N"
+    ],
+    "data_ov012_0213752c": [
+      "0213752c",
+      "00000019",
+      "N"
+    ],
+    "data_ov012_02137545": [
+      "02137545",
+      "00000013",
+      "N"
+    ],
+    "data_ov012_021375c4": [
+      "021375c4",
+      "00000004",
+      "N"
+    ],
+    "gAuction": [
+      "0213e0c8",
+      "00000018",
+      "N"
+    ],
+    "gAuctionBetTimingGaugeBarTextureFileName": [
+      "0213de68",
+      "0000001c",
+      "N"
+    ],
+    "gAuctionChoiceDescriptionMessageIds": [
+      "0213dd88",
+      "00000004",
+      "N"
+    ],
+    "gAuctionFigureTextureFileName": [
+      "0213de58",
+      "00000010",
+      "N"
+    ],
+    "gAuctionFoundation4BitTextureName": [
+      "0213dff8",
+      "00000014",
+      "N"
+    ],
+    "gAuctionGaugePalettePath": [
+      "0213e0a0",
+      "00000018",
+      "N"
+    ],
+    "gAuctionInputHitRects": [
+      "0213dd8c",
+      "00000060",
+      "N"
+    ],
+    "gAuctionLayoutName": [
+      "0213e018",
+      "0000000c",
+      "N"
+    ],
+    "gAuctionLocalizedResourcePathFmt": [
+      "0213df00",
+      "00000010",
+      "N"
+    ],
+    "gAuctionMainSbnFileName": [
+      "0213de34",
+      "00000010",
+      "N"
+    ],
+    "gAuctionMiniWorldBackTextureName": [
+      "0213dfd8",
+      "00000010",
+      "N"
+    ],
+    "gAuctionNextPointIndication2TextureFileName": [
+      "0213dea4",
+      "00000020",
+      "N"
+    ],
+    "gAuctionNextPointIndicationTextureFileName": [
+      "0213de84",
+      "00000020",
+      "N"
+    ],
+    "gAuctionPointSignTextureFileName": [
+      "0213de44",
+      "00000014",
+      "N"
+    ],
+    "gAuctionResourceFileNames": [
+      "0213dec4",
+      "00000020",
+      "N"
+    ],
+    "gAuctionSharedResourcePathFmt": [
+      "0213df10",
+      "0000000c",
+      "N"
+    ],
+    "gAuctionSpriteSystem": [
+      "0213e0c0",
+      "00000004",
+      "N"
+    ],
+    "gAuctionSsNotRulePalettePath": [
+      "0213e040",
+      "00000018",
+      "N"
+    ],
+    "gAuctionSsNotRuleSelPalettePath": [
+      "0213e058",
+      "0000001c",
+      "N"
+    ],
+    "gAuctionSsRulePalettePath": [
+      "0213e074",
+      "00000014",
+      "N"
+    ],
+    "gAuctionSsRuleSelPalettePath": [
+      "0213e088",
+      "00000018",
+      "N"
+    ],
+    "gAuctionSysResourceName": [
+      "0213e030",
+      "00000008",
+      "N"
+    ],
+    "gAuctionTextureNames": [
+      "0213dee4",
+      "0000001c",
+      "N"
+    ],
+    "gAuctionTip2TextureFileName": [
+      "0213de24",
+      "00000010",
+      "N"
+    ],
+    "gAuctionTipTextureFileName": [
+      "0213de18",
+      "0000000c",
+      "N"
+    ],
+    "gBtStatusDslResourceName": [
+      "02143c84",
+      "0000000c",
+      "N"
+    ],
+    "gCharaMakeDslResourceName": [
+      "021375a0",
+      "0000000c",
+      "N"
+    ],
+    "gCharaMakeState": [
+      "021375c0",
+      "00000004",
+      "N"
+    ],
+    "gHelpDslResourceName": [
+      "02143c90",
+      "00000010",
+      "N"
+    ],
+    "gMenuConstructedUnit": [
+      "02143ccc",
+      "0000011c",
+      "N"
+    ],
+    "gMenuItemIconTextureCacheName": [
+      "02143c68",
+      "00000010",
+      "N"
+    ],
+    "gMenuSpritesContext": [
+      "02143df8",
+      "00000004",
+      "N"
+    ],
+    "gMenuSpritesDslName": [
+      "02143c60",
+      "00000008",
+      "N"
+    ],
+    "gMenuSpritesHeapId": [
+      "02143dfc",
+      "00000004",
+      "N"
+    ],
+    "gMenuSpritesSupplementalDslName": [
+      "02143c78",
+      "0000000c",
+      "N"
+    ],
+    "gMenuUnitListRuntimeHeader": [
+      "02143ca8",
+      "00000024",
+      "N"
+    ],
+    "gNameEntryActionTransitions": [
+      "0213751c",
+      "00000010",
+      "N"
+    ],
+    "gNameEntryKeyboardTransitions": [
+      "021374ec",
+      "00000010",
+      "N"
+    ],
+    "gNameEntryLayoutSelectorTransitions": [
+      "0213750c",
+      "00000010",
+      "N"
+    ],
+    "gNameEntryModeMessageTransitions": [
+      "021374dc",
+      "00000010",
+      "N"
+    ],
+    "gNameEntryModeTextElementIds": [
+      "021374d8",
+      "00000004",
+      "N"
+    ],
+    "gNameEntryModeTextMessageIds": [
+      "021374d4",
+      "00000004",
+      "N"
+    ],
+    "gNameEntryResourceLoadDescriptors": [
+      "02137558",
+      "00000040",
+      "N"
+    ],
+    "gNameEntryResourceLoadName": [
+      "021375ac",
+      "00000008",
+      "N"
+    ],
+    "gNameEntryResourceLookupName": [
+      "021375b4",
+      "0000000c",
+      "N"
+    ],
+    "gNameEntryWindow": [
+      "021375c8",
+      "00000018",
+      "N"
+    ],
+    "gPartyMenu": [
+      "02143ca0",
+      "00000008",
+      "N"
+    ],
+    "gPartyMenuBankedListTransitionPreset": [
+      "02143be0",
+      "00000010",
+      "N"
+    ],
+    "gPartyMenuBankedPanelPositiveYTransitionPreset": [
+      "02143bf0",
+      "00000010",
+      "N"
+    ],
+    "gPartyMenuEntryTextureName": [
+      "02143c40",
+      "0000000c",
+      "N"
+    ],
+    "gPartyMenuNegativeXTransitionPreset": [
+      "02143bc0",
+      "00000010",
+      "N"
+    ],
+    "gPartyMenuNegativeYTransitionPreset": [
+      "02143bd0",
+      "00000010",
+      "N"
+    ],
+    "gPartyMenuPositiveXTransitionPreset": [
+      "02143bb0",
+      "00000010",
+      "N"
+    ],
+    "gPartyMenuWindowTransitionPresets": [
+      "02143c4c",
+      "00000014",
+      "N"
+    ],
+    "gSaveMenu": [
+      "02134e6c",
+      "00000014",
+      "N"
+    ],
+    "gSaveMenuBackupLockId": [
+      "02134e62",
+      "00000002",
+      "N"
+    ],
+    "gSaveMenuComFigureTextureName": [
+      "02134e18",
+      "0000000c",
+      "N"
+    ],
+    "gSaveMenuComSignalTextureName": [
+      "02134e30",
+      "0000000c",
+      "N"
+    ],
+    "gSaveMenuDataLayoutName": [
+      "02134e3c",
+      "00000008",
+      "N"
+    ],
+    "gSaveMenuHelpLayoutName": [
+      "02134e44",
+      "0000001c",
+      "N"
+    ],
+    "gSaveMenuRewriteSourceBuffer": [
+      "02134e64",
+      "00000004",
+      "N"
+    ],
+    "gSaveMenuSlotIoBuffer": [
+      "02134e68",
+      "00000004",
+      "N"
+    ],
+    "gSaveMenuWinMiskTextureName": [
+      "02134e0c",
+      "0000000c",
+      "N"
+    ],
+    "gSaveMenuWinSys1TextureName": [
+      "02134e00",
+      "0000000c",
+      "N"
+    ],
+    "gSaveMenuWinTitleTextureName": [
+      "02134e24",
+      "0000000c",
+      "N"
+    ],
+    "gUnitSortComparators": [
+      "02143c00",
+      "0000003c",
+      "N"
+    ],
+    "gWorldMap": [
+      "0213f0a0",
+      "00000020",
+      "N"
+    ],
+    "gWorldMapAirLine1TexturePath": [
+      "0213eff0",
+      "00000018",
+      "N"
+    ],
+    "gWorldMapAirLine2TexturePath": [
+      "0213efd8",
+      "00000018",
+      "N"
+    ],
+    "gWorldMapAirLineTextureKey": [
+      "0213f008",
+      "0000000c",
+      "N"
+    ],
+    "gWorldMapArea00FileSuffix": [
+      "0213ed08",
+      "00000008",
+      "N"
+    ],
+    "gWorldMapArea01FileSuffix": [
+      "0213ed20",
+      "00000008",
+      "N"
+    ],
+    "gWorldMapArea02FileSuffix": [
+      "0213ed18",
+      "00000008",
+      "N"
+    ],
+    "gWorldMapArea03FileSuffix": [
+      "0213ed80",
+      "00000008",
+      "N"
+    ],
+    "gWorldMapArea04FileSuffix": [
+      "0213ed28",
+      "00000008",
+      "N"
+    ],
+    "gWorldMapArea05FileSuffix": [
+      "0213ed48",
+      "00000008",
+      "N"
+    ],
+    "gWorldMapArea06FileSuffix": [
+      "0213ed68",
+      "00000008",
+      "N"
+    ],
+    "gWorldMapArea07FileSuffix": [
+      "0213ed50",
+      "00000008",
+      "N"
+    ],
+    "gWorldMapArea08FileSuffix": [
+      "0213ed78",
+      "00000008",
+      "N"
+    ],
+    "gWorldMapArea09FileSuffix": [
+      "0213edac",
+      "0000000c",
+      "N"
+    ],
+    "gWorldMapArea10FileSuffix": [
+      "0213ed58",
+      "00000008",
+      "N"
+    ],
+    "gWorldMapArea11FileSuffix": [
+      "0213eda0",
+      "0000000c",
+      "N"
+    ],
+    "gWorldMapArea12FileSuffix": [
+      "0213ed38",
+      "00000008",
+      "N"
+    ],
+    "gWorldMapArea13FileSuffix": [
+      "0213ed30",
+      "00000008",
+      "N"
+    ],
+    "gWorldMapArea14FileSuffix": [
+      "0213ed88",
+      "0000000c",
+      "N"
+    ],
+    "gWorldMapArea15FileSuffix": [
+      "0213ed00",
+      "00000008",
+      "N"
+    ],
+    "gWorldMapArea16FileSuffix": [
+      "0213ed94",
+      "0000000c",
+      "N"
+    ],
+    "gWorldMapArea17FileSuffix": [
+      "0213ed40",
+      "00000008",
+      "N"
+    ],
+    "gWorldMapArea18FileSuffix": [
+      "0213ed70",
+      "00000008",
+      "N"
+    ],
+    "gWorldMapArea19FileSuffix": [
+      "0213ed10",
+      "00000008",
+      "N"
+    ],
+    "gWorldMapArea20FileSuffix": [
+      "0213ed60",
+      "00000008",
+      "N"
+    ],
+    "gWorldMapAreaElementIds": [
+      "0213ee44",
+      "00000018",
+      "N"
+    ],
+    "gWorldMapAreaFileNames": [
+      "0213edb8",
+      "00000054",
+      "N"
+    ],
+    "gWorldMapAreaPathFmt": [
+      "0213f048",
+      "0000001c",
+      "N"
+    ],
+    "gWorldMapAreaPointIndices": [
+      "0213ee2c",
+      "00000018",
+      "N"
+    ],
+    "gWorldMapAreaTextureKey": [
+      "0213f07c",
+      "00000024",
+      "N"
+    ],
+    "gWorldMapComFigureTextureName": [
+      "0213eea8",
+      "0000000c",
+      "N"
+    ],
+    "gWorldMapComSignalTextureName": [
+      "0213eeb4",
+      "0000000c",
+      "N"
+    ],
+    "gWorldMapDirectionSequences": [
+      "0213ee0c",
+      "00000020",
+      "N"
+    ],
+    "gWorldMapEriaWeatherTextureName": [
+      "0213eefc",
+      "00000010",
+      "N"
+    ],
+    "gWorldMapHelpLayoutName": [
+      "0213ef18",
+      "00000008",
+      "N"
+    ],
+    "gWorldMapKakusiNodePathFmt": [
+      "0213f014",
+      "00000020",
+      "N"
+    ],
+    "gWorldMapMapUnderTextureName": [
+      "0213eecc",
+      "0000000c",
+      "N"
+    ],
+    "gWorldMapNodeGraPath": [
+      "0213f064",
+      "00000018",
+      "N"
+    ],
+    "gWorldMapNodeGraTextureKey": [
+      "0213ee5c",
+      "00000010",
+      "N"
+    ],
+    "gWorldMapS01PalettePath": [
+      "0213ef38",
+      "00000014",
+      "N"
+    ],
+    "gWorldMapSLocaPalettePath": [
+      "0213ef4c",
+      "00000014",
+      "N"
+    ],
+    "gWorldMapSSelectPalettePath": [
+      "0213ef20",
+      "00000018",
+      "N"
+    ],
+    "gWorldMapShipLinePath": [
+      "0213efc0",
+      "00000018",
+      "N"
+    ],
+    "gWorldMapTexturePathFmt": [
+      "0213f034",
+      "00000014",
+      "N"
+    ],
+    "gWorldMapWeatherWinTextureName": [
+      "0213eef0",
+      "0000000c",
+      "N"
+    ],
+    "gWorldMapWinEventTextureName": [
+      "0213ee9c",
+      "0000000c",
+      "N"
+    ],
+    "gWorldMapWinMiskTextureName": [
+      "0213ee90",
+      "0000000c",
+      "N"
+    ],
+    "gWorldMapWinSys1TextureName": [
+      "0213ee6c",
+      "0000000c",
+      "N"
+    ],
+    "gWorldMapWinSys2TextureName": [
+      "0213ee78",
+      "0000000c",
+      "N"
+    ],
+    "gWorldMapWinSys3TextureName": [
+      "0213ee84",
+      "0000000c",
+      "N"
+    ],
+    "gWorldMapWinTitleTextureName": [
+      "0213eec0",
+      "0000000c",
+      "N"
+    ],
+    "gWorldMapWolrdBack2PalettePath": [
+      "0213ef78",
+      "0000001c",
+      "N"
+    ],
+    "gWorldMapWolrdBackPalettePath": [
+      "0213ef60",
+      "00000018",
+      "N"
+    ],
+    "gWorldMapWorldGraLayoutName": [
+      "0213ef0c",
+      "0000000c",
+      "N"
+    ],
+    "gWorldMapWorldGraTextureName": [
+      "0213eed8",
+      "0000000c",
+      "N"
+    ],
+    "gWorldMapWorldMiniPath": [
+      "0213ef94",
+      "00000018",
+      "N"
+    ],
+    "gWorldMapWorldPath": [
+      "0213efac",
+      "00000014",
+      "N"
+    ],
+    "gWorldMapWorldWinTextureName": [
+      "0213eee4",
+      "0000000c",
+      "N"
+    ]
+  },
+  "input_pins": {
+    "build/research/names/naming-pass1/ov004_auction_helpers_09/root_apply/receipt.json": "1ee44effd9f47a2b05094acba028280bee510b8620439214e9d86ac2e4194f80",
+    "build/research/names/naming-pass1/ov004_auction_helpers_09/linked_baseline_ef02c7df_worklists.json": "0aee156a41b51c1979f98696a7f2ca225963f74ca407c4614ed01bcb40848759"
+  },
+  "log": "/Users/jocole/misc-repos/ffta2-decomp-land-20261126-004300.log",
+  "log_sha256": "6bf2f8387ff8310e1bf3e8bc84ac96968e718ed9172e3424ba2cdeba62e90148"
+}

@@ -317,6 +317,10 @@ records fourteen function names and one earlier hold. The
 [application receipt](ov004_auction_helpers_09_root_apply_receipt.json)
 verifies 50 identifier edits across 19 native-matched C files.
 
+The [Auction movement and input ROM gate](ov004_auction_helpers_09_full_gate.json)
+passed at `da623f71`, verifying 19 C source hashes, fourteen function
+extents, and 289 linked data exports.
+
 [Main language, effect, and script storage](main_ranked_pack002_author_sdk_evidence.md)
 records 27 reviewed data names and five retained MSL holds. The
 [application receipt](main_ranked_pack002_root_apply_receipt.json)
