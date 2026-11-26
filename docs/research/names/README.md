@@ -668,3 +668,7 @@ the unresolved arbitrary-entry and loader-failure cases. See the
 [original route evidence](ov007_dispatch_label_01_author_physical_route_proof.json),
 [independent review](ov007_dispatch_label_01_peer_verdict.json), and
 [application receipt](ov007_dispatch_label_01_root_apply_receipt.json).
+
+The [ClanPub dispatcher ROM gate](ov007_dispatch_label_01_full_gate.json)
+passed at `4989d69c`. The rebuilt ROM was byte-identical, with the changed
+source hash and 411 linked data exports verified.
