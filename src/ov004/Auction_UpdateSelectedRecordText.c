@@ -12,7 +12,7 @@ extern void Msg_GetString(u32, u32 *, int);
 extern void UiText_SetString(u8 *, u32, int);
 extern u32 Text_GetNextSegment(u32);
 
-void func_ov004_02138514(u8 *obj)
+void Auction_UpdateSelectedRecordText(u8 *obj)
 {
     u32 v;
     u32 r;

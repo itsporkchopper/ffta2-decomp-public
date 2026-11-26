@@ -9,7 +9,7 @@ extern G gAuction;
 typedef struct { u32 pad[3]; void (*cb)(int); } A;
 
 extern int func_020e8b6c(void);
-extern void func_ov004_0213a4c8(A *, int, int, int);
+extern void Auction_QueueBidderStateIndicator(A *, int, int, int);
 extern void Auction_ConfigureBidderAnimationRequest(int);
 
 
@@ -34,9 +34,9 @@ body:
                     p->op[i] = n;
                     st = gAuction.p->op[i];
                     if (i == 0) {
-                        if (st == 3) func_ov004_0213a4c8(arg, i, st, gAuction.p->v[i]);
+                        if (st == 3) Auction_QueueBidderStateIndicator(arg, i, st, gAuction.p->v[i]);
                     } else if (st != 0) {
-                        func_ov004_0213a4c8(arg, i, st, gAuction.p->v[i]);
+                        Auction_QueueBidderStateIndicator(arg, i, st, gAuction.p->v[i]);
                     }
                 }
             }

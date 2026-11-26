@@ -11,7 +11,7 @@ static inline u32 getadd(void)
     return (*(u8 **)(*(u8 **)(gAuction + 8) + 0x964))[0x14];
 }
 
-void func_ov004_0213cdc4(void)
+void Auction_AddConfiguredCountToMatchingBidders(void)
 {
     u32 add = getadd();
     s32 v = func_020e8900(data_021318a6);

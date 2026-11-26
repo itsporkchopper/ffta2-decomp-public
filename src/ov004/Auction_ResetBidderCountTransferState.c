@@ -16,7 +16,7 @@ typedef struct {
 
 extern u8 gAuction[];
 
-void func_ov004_0213cd34(int idx)
+void Auction_ResetBidderCountTransferState(int idx)
 {
     Ent *p = (Ent *)(*(u8 **)(gAuction + 8) + 0x114 + idx * 0x118);
     int i;

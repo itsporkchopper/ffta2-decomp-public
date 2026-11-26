@@ -5,7 +5,7 @@ extern G gAuction;
 typedef struct { u32 pad[3]; void (*cb)(int); } A;
 
 extern int func_020e8b6c(void);
-extern void func_ov004_0213ae9c(void);
+extern void Auction_ApplyPendingBidderCountTransfers(void);
 extern int _s32_div_f(int, int);
 extern void Auction_SnapshotBidderSlotValues(void);
 extern void Auction_ApplyBidderSlotCountTransfer(int, int);
@@ -24,7 +24,7 @@ void Auction_RunBidderStepSequence(A *arg, int b)
     int i;
 
     *(u32 *)(gAuction.p + 0x60) = 0;
-    func_ov004_0213ae9c();
+    Auction_ApplyPendingBidderCountTransfers();
     *(u8 *)(gAuction.p + 0x96c) = 0;
     *(s8 *)(gAuction.p + 0x96d) = (s8)b;
     *(s8 *)(gAuction.p + 0x96e) = (s8)b;

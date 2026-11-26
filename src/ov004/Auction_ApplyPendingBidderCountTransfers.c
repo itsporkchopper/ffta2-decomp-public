@@ -5,7 +5,7 @@ extern G gAuction;
 extern int func_020e8b6c(void);
 
 #pragma opt_strength_reduction off
-void func_ov004_0213ae9c(void)
+void Auction_ApplyPendingBidderCountTransfers(void)
 {
     int i = 0;
     int z = i;

@@ -7,7 +7,7 @@ extern G gAuction;
 typedef struct { s32 f0; s32 f4; s32 f8; s32 fc; s32 f10; } S;
 typedef struct { u32 pad[2]; S *s; void (*cb)(int); } A;
 
-extern int func_ov004_0213a650(int, int);
+extern int Auction_CreateAndStartEffect(int, int);
 extern int func_0201de00(void *, void *, int, int, void *, int, int);
 extern void MTX_Identity43_(void *);
 extern void MTX_TransApply43(void *, void *, int, int, int);
@@ -27,7 +27,7 @@ void Auction_RunBidderSlotEffectTask(A *arg)
     int f0;
     int f4;
     s = arg->s;
-    h = func_0201de00(func_ov004_0213a650, gAuction.p + 0x198 + 0xc00, 0x2000, s->fc, mat, 0, 0);
+    h = func_0201de00(Auction_CreateAndStartEffect, gAuction.p + 0x198 + 0xc00, 0x2000, s->fc, mat, 0, 0);
     f0 = (s32)((u32)s->f0 << 12);
     f4 = (s32)((u32)s->f4 << 12);
     for (;;) {

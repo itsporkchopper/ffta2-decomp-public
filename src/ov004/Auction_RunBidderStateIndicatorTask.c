@@ -12,7 +12,7 @@ extern int func_020e7d08(int);
 extern void func_020e7dac(int);
 extern void func_020e7df4(int);
 
-void func_ov004_0213a350(B *arg)
+void Auction_RunBidderStateIndicatorTask(B *arg)
 {
     S *s = arg->s;
     int h;

@@ -24,7 +24,7 @@ extern s32 func_020e8900(s32);
 extern s32 func_020e8b6c(void);
 extern s32 Auction_HasPendingBidderNodeMotion(void);
 
-void func_ov004_0213ce44(C *a)
+void Auction_RunConfiguredBidderCountTransfer(C *a)
 {
     s32 cnt = (*(u8 **)(*(u8 **)(gAuction + 8) + 0x964))[0x14];
     s32 want;

@@ -26,13 +26,13 @@ extern void func_ov004_02133fb8(int);
 extern void Auction_QueueMainTilemaps(void);
 extern void func_0208a55c(int, int, int);
 extern int func_0208a5bc(void);
-extern void func_ov004_0213cd34(int);
+extern void Auction_ResetBidderCountTransferState(int);
 extern void Auction_RunBidderStepSequence(O *, int);
 extern void Auction_BuildBidderOrderWithRandomTies(void);
 extern void Obj_CloseAndDestroy(O *, int *, int);
 extern void Auction_QueueSpriteAnimationCommand(u32, int, int, int, int);
 extern int Auction_IsSpriteCommandQueueEmpty(u32);
-extern void func_ov004_02139840(O *, int, int);
+extern void Auction_PresentAndStoreBidderResult(O *, int, int);
 extern void func_020e8964(O *, int);
 extern void Task_Kill(int);
 
@@ -74,7 +74,7 @@ void func_ov004_02138cfc(O *o, u32 id, int val)
         if (func_0208a5bc() != 0) break;
         o->fn(1);
     }
-    func_ov004_0213cd34(0);
+    Auction_ResetBidderCountTransferState(0);
     Auction_RunBidderStepSequence(o, val);
     Auction_BuildBidderOrderWithRandomTies();
     Obj_CloseAndDestroy(o, &h, 0);
@@ -101,7 +101,7 @@ c2:
         if (cnt == func_020e8b6c()) break;
         o->fn(1);
     }
-    func_ov004_02139840(o, 1, 0);
+    Auction_PresentAndStoreBidderResult(o, 1, 0);
     func_020e8964(o, 1);
     Task_Kill(t);
 }

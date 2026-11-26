@@ -33,8 +33,8 @@ extern void Auction_ReleaseItemIcon(int);
 extern int Auction_ShowChoiceMessage(O *, int, int);
 extern void UiObj_SetVisible(int, int);
 extern void Auction_ResetBidderSlotSelections(void);
-extern void func_ov004_021390e0(O *, int, int);
-extern void func_ov004_0213cda0(void);
+extern void Auction_RunBidderSequenceWithSpriteContexts(O *, int, int);
+extern void Auction_ResetAllBidderCountTransferStates(void);
 extern void UiObj_RequestDestroy(int);
 extern int UiObj_TestRegistryAbsence(int);
 extern void Auction_DestroyListedUiObjects(void);
@@ -44,7 +44,7 @@ extern void func_ov004_02138288(void);
 extern void func_ov004_0213864c(void);
 
 #pragma opt_lifetimes off
-int func_ov004_0213932c(O *o)
+int Auction_RunRecordChoiceLoop(O *o)
 {
     int h0, h1, h2;
     int r10, r4, hh;
@@ -110,12 +110,12 @@ int func_ov004_0213932c(O *o)
         UiObj_SetVisible(h2, 0);
         *(s32 *)(gAuction.p + 0x9f0) = 1;
         Auction_ResetBidderSlotSelections();
-        func_ov004_021390e0(o, 0xac21, 0);
+        Auction_RunBidderSequenceWithSpriteContexts(o, 0xac21, 0);
         *(s32 *)(gAuction.p + 0x9f0) = 0;
         UiObj_SetVisible(h0, 1);
         UiObj_SetVisible(h1, 1);
         UiObj_SetVisible(h2, 1);
-        func_ov004_0213cda0();
+        Auction_ResetAllBidderCountTransferStates();
         *(s32 *)(gAuction.p + 0x60) = 0;
         q = gAuction.p;
         *(s8 *)(q + 0x972) = *(s8 *)(q + 0x972) + 1;

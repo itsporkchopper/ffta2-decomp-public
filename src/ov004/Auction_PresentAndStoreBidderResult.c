@@ -23,13 +23,13 @@ extern void Auction_PlaySound(u16);
 extern int Auction_LoadItemIconAndGetBankIndex(void *, int);
 extern void Auction_ShowMessageAndWaitForClose(void *, int, int);
 extern void Auction_ReleaseItemIcon(int);
-extern void func_ov004_02139824(int, int);
+extern void Auction_StoreRecordResultBidder(int, int);
 
 #define P (gAuction.p)
 #define B8(o) (*(s8 *)(P + (o)))
 #define B16(o) (*(u16 *)(P + (o)))
 
-void func_ov004_02139840(void *a, int b, int c)
+void Auction_PresentAndStoreBidderResult(void *a, int b, int c)
 {
     int cnt;
     int i;
@@ -99,6 +99,6 @@ d2:
     }
     Auction_ShowMessageAndWaitForClose(a, v, w);
     Auction_ReleaseItemIcon(r);
-    func_ov004_02139824(data_021318a6, B8(0x924));
+    Auction_StoreRecordResultBidder(data_021318a6, B8(0x924));
     q[0xa1] |= 0x10;
 }

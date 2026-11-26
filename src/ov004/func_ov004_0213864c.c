@@ -9,7 +9,7 @@ extern void UiObj_SetDrawPriority(u8 *, int);
 extern void UiObj_ShowTree(u8 *);
 extern int Stub_ReturnZero(u8 *, int);
 extern F *UiElement_FindById(u8 *, int);
-extern void func_ov004_02138514(u8 *);
+extern void Auction_UpdateSelectedRecordText(u8 *);
 
 int func_ov004_0213864c(u8 *obj, int *arg)
 {
@@ -25,7 +25,7 @@ int func_ov004_0213864c(u8 *obj, int *arg)
         UiObj_SetRect(obj, *(s16 *)(r + 4), *(s16 *)(r + 6), *(u16 *)(r + 8), *(u16 *)(r + 10));
         UiObj_SetDrawPriority(obj, 0x64);
         gAuction.p[0x8d9c] = 0;
-        func_ov004_02138514(obj);
+        Auction_UpdateSelectedRecordText(obj);
         UiElement_FindById(obj + 0x24, 3)->f = 0;
         UiElement_FindById(obj + 0x24, 2)->f = 1;
         UiObj_ShowTree(obj);
@@ -36,7 +36,7 @@ int func_ov004_0213864c(u8 *obj, int *arg)
             u8 *b = gAuction.p;
             if (*(s8 *)(b + 0x8d00 + 0x9c) != 0) {
                 *(u8 *)(b + 0x8000 + 0xd9c) = 0;
-                func_ov004_02138514(obj);
+                Auction_UpdateSelectedRecordText(obj);
             }
         }
         break;

@@ -5,13 +5,13 @@ extern G gAuction;
 typedef struct { s16 x; } Arg;
 
 extern u8 *Task_Create(int, void *, int, int);
-extern void func_ov004_0213a350(void);
+extern void Auction_RunBidderStateIndicatorTask(void);
 
 #pragma opt_propagation off
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
-void func_ov004_0213a4c8(Arg *arg, int key, int c, int d)
+void Auction_QueueBidderStateIndicator(Arg *arg, int key, int c, int d)
 {
     int i;
     int off;
@@ -37,7 +37,7 @@ d2:
     off = i * 0x18;
     *(s32 *)(gAuction.p + off + 0xa5c) = key;
     *(u32 *)(gAuction.p + off + 0xa6c) = 0;
-    h = Task_Create(6, func_ov004_0213a350, 0x1000, arg->x);
+    h = Task_Create(6, Auction_RunBidderStateIndicatorTask, 0x1000, arg->x);
     *(u8 **)(gAuction.p + off + 0xa58) = h;
     {
         u8 *q = gAuction.p + 0x258 + 0x800;
