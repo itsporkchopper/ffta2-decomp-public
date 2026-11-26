@@ -10,7 +10,7 @@ typedef struct { u8 p[0x388]; s32 m; } M;
 extern void *Mem_AllocByCategory(u32 a, s32 b);
 extern void MI_CpuFill8(void *a, s32 b, u32 c);
 extern void TransferQueue_PushAndFree(s32 a, u32 b, void *c, u32 d);
-void func_020530a8(O *o)
+void Obj_QueueClearedTransferBuffers(O *o)
 {
     s32 i;
     s32 k;

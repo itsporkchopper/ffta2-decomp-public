@@ -130,7 +130,7 @@ extern void ItemMenu_MoveCategorySelection(s32, s32);
 extern s32 func_ov008_02138f5c(void);
 extern void func_ov008_02138f08(s32);
 extern void ItemInfo_RequestDetailView(s32);
-extern void func_02112928(u32, s32, void *);
+extern void ItemInfo_RequestItemTransition(u32, s32, void *);
 extern void func_ov008_02138e8c(u32);
 extern s32 ItemMenu_PollQuantitySelectorOpen(void);
 extern void UiTextPanel_SetNormalBrightnessById(s32, s32);
@@ -500,7 +500,7 @@ L_9524:
                 Sound_PlayMenuEffect(0x10);
                 data_02132410.f0 = 1;
                 ItemInfo_RequestDetailView(0);
-                func_02112928(*data_02132410.f8->fa0c, 1, a);
+                ItemInfo_RequestItemTransition(*data_02132410.f8->fa0c, 1, a);
             }
             func_ov008_02138f08(1);
             goto L_a148;
@@ -533,7 +533,7 @@ L_9524:
                     Sound_PlayMenuEffect(0x10);
                     data_02132410.f0 = r10;
                     ItemInfo_RequestDetailView(0);
-                    func_02112928(*data_02132410.f8->fa0c, 1, a);
+                    ItemInfo_RequestItemTransition(*data_02132410.f8->fa0c, 1, a);
                 }
                 func_ov008_02138f08(1);
             }

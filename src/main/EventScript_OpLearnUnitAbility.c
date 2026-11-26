@@ -3,7 +3,7 @@ extern u8 *Unit_ResolveSelector(s32 a);
 extern s32 Unit_GetProperty(u8 *p, s32 a);
 extern s32 UnitType_FindForAbility(u32 a, u32 b, u32 c);
 extern void Unit_LearnAbility(u8 *p, u32 a, u32 b, u32 c);
-s32 func_0209f6f8(u8 *self, u8 *cmd) {
+s32 EventScript_OpLearnUnitAbility(u8 *self, u8 *cmd) {
     u8 *p = Unit_ResolveSelector(cmd[2]);
     u16 idw = cmd[3] | (cmd[4] << 8);
     u32 id = idw;

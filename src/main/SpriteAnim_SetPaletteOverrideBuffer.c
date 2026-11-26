@@ -4,7 +4,7 @@ extern u32 SpriteAnim_GetPaletteData(void *a, u8 *b, u32 *out);
 extern void MI_CpuCopy8(u32 a, u32 b, u32 c);
 extern void SpriteAnim_InvalidatePaletteUploads(u8 *b);
 
-void func_02040580(void *a, u8 *b, u32 c, s32 d)
+void SpriteAnim_SetPaletteOverrideBuffer(void *a, u8 *b, u32 c, s32 d)
 {
     u32 out;
     *(u32 *)(b + 0x14c) = c;

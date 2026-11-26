@@ -4,7 +4,7 @@ extern void EfxNodeResource_RelocateCommonTables(u8 *o);
 extern void Curve_RelocateVectorTables(u8 *p, s32 t);
 extern void Curve_RelocateChannelTables(u8 *p, s32 t);
 
-u8 *func_02030104(u8 *o, s32 t)
+u8 *EfxNodeResource_RelocateKind3Tables(u8 *o, s32 t)
 {
     EfxNodeResource_RelocateCommonTables(o);
     Curve_RelocateChannelTables(o + 0x27c, t);

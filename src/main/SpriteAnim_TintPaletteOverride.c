@@ -4,7 +4,7 @@ extern u32 SpriteAnim_GetPaletteData(void *a, u8 *b, u32 *out);
 extern void Palette_AddTint(void *a, u32 out, u32 c, u32 d, u32 n);
 extern void SpriteAnim_InvalidatePaletteUploads(u8 *b);
 
-void func_020405dc(void *a, u8 *b, u32 c, u32 d)
+void SpriteAnim_TintPaletteOverride(void *a, u8 *b, u32 c, u32 d)
 {
     u32 out;
     void *q;

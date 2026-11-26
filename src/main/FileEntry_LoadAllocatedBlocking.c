@@ -6,7 +6,7 @@ extern s32 Mem_AllocFromHeap(s32, s32, s32, s32);
 extern void FileEntry_ReadBlocking(s32, s32, s32);
 extern void FileEntry_Close(s32);
 
-s32 func_0208aca4(void)
+s32 FileEntry_LoadAllocatedBlocking(void)
 {
     s32 a, v, r;
     a = FileEntry_Open();

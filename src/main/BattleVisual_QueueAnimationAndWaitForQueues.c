@@ -8,7 +8,7 @@ extern void UnitActor_QueueAnimationWaitByUnit(void *);
 extern void UnitActor_QueueAnimationByUnit(void *, s32, s32, s32, s32);
 extern s32 Battle_GetContext(void);
 extern s32 UnitActor_AreAllQueuesEmpty(s32);
-void func_02080e44(S *s, A *a)
+void BattleVisual_QueueAnimationAndWaitForQueues(S *s, A *a)
 {
     s32 r;
     if (lt(a)) {

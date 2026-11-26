@@ -2,7 +2,7 @@
 
 extern u32 UnitActor_ResolveAnimationResource(void *o, u32 a, u32 b);
 extern void *List_FindByKey(void *a, u32 k);
-extern u32 func_0203dde0(void *a, void *b, u32 c, u32 d, u32 e, u32 f, u32 g);
+extern u32 SpriteAnim_RequestLayerResourceChange(void *a, void *b, u32 c, u32 d, u32 e, u32 f, u32 g);
 
 typedef struct {
     u8 pad[0x144];
@@ -38,5 +38,5 @@ u32 UnitActor_RequestCachedAnimationLayerChange(u8 *self, ActorAnimationCacheAcc
     } else {
         entry->animation->animationFlags &= ~0x20000000;
     }
-    return func_0203dde0(*(void **)(self + 0x25a4), entry->animation, layerIndex, replacementResourceId, replacementAnimationId, a7 == 0, a8);
+    return SpriteAnim_RequestLayerResourceChange(*(void **)(self + 0x25a4), entry->animation, layerIndex, replacementResourceId, replacementAnimationId, a7 == 0, a8);
 }

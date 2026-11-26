@@ -4000,15 +4000,15 @@ src/main/EfxTransform_Find.c:
     complete
     .text       start:0x020290b4 end:0x020290fc
 
-src/main/func_0202bf98.c:
+src/main/EfxNodeResource_RelocateKind2Tables.c:
     complete
     .text       start:0x0202bf98 end:0x0202bfec
 
-src/main/func_0202bfec.c:
+src/main/EfxNodeResource_RelocateKind5Tables.c:
     complete
     .text       start:0x0202bfec end:0x0202c04c
 
-src/main/func_0202c04c.c:
+src/main/EfxNodeResource_RelocateKind6Tables.c:
     complete
     .text       start:0x0202c04c end:0x0202c0ac
 
@@ -4364,7 +4364,7 @@ src/main/func_020300bc.c:
     complete
     .text       start:0x020300bc end:0x02030104
 
-src/main/func_02030104.c:
+src/main/EfxNodeResource_RelocateKind3Tables.c:
     complete
     .text       start:0x02030104 end:0x02030158
 
@@ -5280,7 +5280,7 @@ src/main/SpriteAnim_CompareProjectedDepth.c:
     complete
     .text       start:0x0204037c end:0x02040434
 
-src/main/func_020405dc.c:
+src/main/SpriteAnim_TintPaletteOverride.c:
     complete
     .text       start:0x020405dc end:0x02040630
 
@@ -5288,7 +5288,7 @@ src/main/SpriteInstance_InitForProjection.c:
     complete
     .text       start:0x020406bc end:0x02040720
 
-src/main/func_02040580.c:
+src/main/SpriteAnim_SetPaletteOverrideBuffer.c:
     complete
     .text       start:0x02040580 end:0x020405dc
 
@@ -6668,7 +6668,7 @@ src/main/func_02052fd4.c:
     complete
     .text       start:0x02052fd4 end:0x020530a8
 
-src/main/func_020530a8.c:
+src/main/Obj_QueueClearedTransferBuffers.c:
     complete
     .text       start:0x020530a8 end:0x02053150
 
@@ -8876,7 +8876,7 @@ src/main/UnitActor_GetRenderInstanceByUnit.c:
     complete
     .text       start:0x0206d78c end:0x0206d7b8
 
-src/main/func_0206d7b8.c:
+src/main/UnitActor_ReleaseAndRemoveUnit.c:
     complete
     .text       start:0x0206d7b8 end:0x0206d7fc
 
@@ -9940,7 +9940,7 @@ src/main/func_0207c684.c:
     complete
     .text       start:0x0207c684 end:0x0207c7a0
 
-src/main/func_0207d114.c:
+src/main/BattleVisual_ReleaseTrackedUnitEffectNode.c:
     complete
     .text       start:0x0207d114 end:0x0207d144
 
@@ -9980,7 +9980,7 @@ src/main/func_0207ad14.c:
     complete
     .text       start:0x0207ad14 end:0x0207af50
 
-src/main/func_02080e44.c:
+src/main/BattleVisual_QueueAnimationAndWaitForQueues.c:
     complete
     .text       start:0x02080e44 end:0x02080edc
 
@@ -10120,7 +10120,7 @@ src/main/GraphicsTransfer_SetImmediateMode.c:
     complete
     .text       start:0x02083460 end:0x02083470
 
-src/main/func_020833e0.c:
+src/main/GraphicsTransferQueue_InitializeState.c:
     complete
     .text       start:0x020833e0 end:0x02083460
 
@@ -10908,7 +10908,7 @@ src/main/func_0208afa0.c:
     complete
     .text       start:0x0208afa0 end:0x0208afdc
 
-src/main/func_0208aca4.c:
+src/main/FileEntry_LoadAllocatedBlocking.c:
     complete
     .text       start:0x0208aca4 end:0x0208acf4
 
@@ -12940,7 +12940,7 @@ src/main/func_0209e96c.c:
     complete
     .text       start:0x0209e96c end:0x0209e984
 
-src/main/func_0209f6f8.c:
+src/main/EventScript_OpLearnUnitAbility.c:
     complete
     .text       start:0x0209f6f8 end:0x0209f7c8
 
@@ -16326,7 +16326,7 @@ src/main/func_020cbac8.c:
     complete
     .text       start:0x020cbac8 end:0x020cbad8
 
-src/main/func_020caefc.c:
+src/main/SystemData_LoadInitialTables.c:
     complete
     .text       start:0x020caefc end:0x020cafb4
 
@@ -21146,7 +21146,7 @@ src/main/func_021129b8.c:
     complete
     .text       start:0x021129b8 end:0x021129c8
 
-src/main/func_02112928.c:
+src/main/ItemInfo_RequestItemTransition.c:
     complete
     .text       start:0x02112928 end:0x02112988
 
@@ -23665,7 +23665,7 @@ src/main/ResourceLoad_HandleMessage.c:
 src/main/func_02055ab0.c:
     complete
     .text       start:0x02055ab0 end:0x02056640
-src/main/func_02031c98.c:
+src/main/EfxElement_InitializeRandomizedState.c:
     complete
     .text       start:0x02031c98 end:0x02031d30
 
@@ -23897,7 +23897,7 @@ src/main/func_020c4f6c.c:
     complete
     .text       start:0x020c4f6c end:0x020c52a0
 
-src/main/func_0203dde0.c:
+src/main/SpriteAnim_RequestLayerResourceChange.c:
     complete
     .text       start:0x0203dde0 end:0x0203e0e0
 

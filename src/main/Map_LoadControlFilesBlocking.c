@@ -2,13 +2,13 @@
 extern u8 gMapCtrlSyncPath[], gMapDataIndexSyncPath[], gMapTextureIndexSyncPath[], gMapPaletteIndexSyncPath[];
 extern void *gMapControlData, *gMapDataArchiveIndex, *gMapTextureArchiveIndex, *gMapPaletteArchiveIndex;
 extern struct { void *p; s32 a; s32 b; } gMapControl;
-extern void *func_0208aca4(void *);
+extern void *FileEntry_LoadAllocatedBlocking(void *);
 void Map_LoadControlFilesBlocking(void)
 {
-    gMapControlData = func_0208aca4(gMapCtrlSyncPath);
-    gMapDataArchiveIndex = func_0208aca4(gMapDataIndexSyncPath);
-    gMapTextureArchiveIndex = func_0208aca4(gMapTextureIndexSyncPath);
-    gMapPaletteArchiveIndex = func_0208aca4(gMapPaletteIndexSyncPath);
+    gMapControlData = FileEntry_LoadAllocatedBlocking(gMapCtrlSyncPath);
+    gMapDataArchiveIndex = FileEntry_LoadAllocatedBlocking(gMapDataIndexSyncPath);
+    gMapTextureArchiveIndex = FileEntry_LoadAllocatedBlocking(gMapTextureIndexSyncPath);
+    gMapPaletteArchiveIndex = FileEntry_LoadAllocatedBlocking(gMapPaletteIndexSyncPath);
     gMapControl.a = 1;
     gMapControl.b = 1;
 }

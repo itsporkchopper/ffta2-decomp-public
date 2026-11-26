@@ -9,7 +9,7 @@ extern void Mem_Free(u32);
 extern void SndPlayer_UnloadArchive(u32);
 extern void Sound_UnloadCommonBanks(u32);
 extern void ItemIcon_UnloadSlot(u32);
-extern void func_0206d7b8(u32);
+extern void UnitActor_ReleaseAndRemoveUnit(u32);
 extern void func_020cba08(void);
 extern u32 data_021316c0[];
 
@@ -91,7 +91,7 @@ body:
             UiTexture_Release(entry->f8);
             break;
         case 12:
-            func_0206d7b8(entry->f8);
+            UnitActor_ReleaseAndRemoveUnit(entry->f8);
             break;
         case 13:
             func_020cba08();

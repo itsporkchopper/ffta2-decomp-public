@@ -8,7 +8,7 @@ extern void EfxElement_RefreshTransformedPosition(O *o);
 extern s32 Rand_NextBelow(s32 a);
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
-s32 func_02031c98(O *o, void *a, s32 b)
+s32 EfxElement_InitializeRandomizedState(O *o, void *a, s32 b)
 {
     u8 *pb;
     s32 z1;

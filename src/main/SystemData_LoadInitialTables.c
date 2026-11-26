@@ -3,7 +3,7 @@ extern u32 gSystemDataArchiveIndex;
 extern u8 gSystemDataRomIndexPath[];
 extern u32 UiResource_LoadFileByMode(u8 *a, s32 b, s32 c);
 extern void SystemData_LoadTable(s32 a, s32 b);
-void func_020caefc(void)
+void SystemData_LoadInitialTables(void)
 {
     gSystemDataArchiveIndex = UiResource_LoadFileByMode(gSystemDataRomIndexPath, 7, 0);
     SystemData_LoadTable(0, -1);
