@@ -1192,3 +1192,38 @@ data exports, including the 4+4 byte split and its 20-byte neighbor.
 The scope inventory counted 11,551 primary bindings across 79 maps.
 [ROM verification](ov007_bss_host_01_full_gate.json)
 [Final BSS bounds](ov007_bss_host_01_split_gate.json)
+
+## OV007 widget flow and preset data
+
+Seventeen function names cover list selection helpers, cell-overlay
+updates, message forwarding, panel refresh and composite configuration.
+The review verified the original register forwarding and the void
+declarations used by hidden-result callers. Two function roles remain
+open.
+[Function names](ov007_widget_flow_01_functions_accepted.tsv)
+[Open functions](ov007_widget_flow_01_functions_held.tsv)
+[Function review](ov007_widget_flow_01_functions_verdict.json)
+
+Twelve data names cover page and list preset bases, transition and
+resource records, and the split grid-neighbor offset storage. The
+one-byte bases retain their original cross-label indexing. Five data
+roles remain open, including the mixed 20-byte BSS owner.
+[Data names](ov007_widget_flow_01_data_accepted.tsv)
+[Open data labels](ov007_widget_flow_01_data_held.tsv)
+[Data review](ov007_widget_flow_01_data_verdict.json)
+
+The first record-type byte in the three-byte preset symbol has a
+conditional name. A copied DSD preview tested a 1+2 byte split and
+preserved storage and 1,731 relocations across 296 objects. The
+two-byte tail's role remains open.
+[Candidate name](ov007_widget_flow_01_boundary_candidate_names.tsv)
+[Split preview](ov007_widget_flow_01_boundary_preview.json)
+[Conditional review](ov007_widget_flow_01_boundary_conditional_verdict.json)
+
+Ten sources gained 100 scoped names, including 32 fields. Independent
+reconstruction reproduced all 506 edits, verified both same-file macro
+captures, and accounted for 111 retained declarations. The panel
+text-and-number code passed native matching after both edit groups.
+[Scope map](ov007_widget_flow_01_scope_map.tsv)
+[Scope review](ov007_widget_flow_01_scope_verdict.json)
+[Application receipt](ov007_widget_flow_01_alias_apply.json)

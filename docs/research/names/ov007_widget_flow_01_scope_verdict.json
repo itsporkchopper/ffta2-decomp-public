@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "semantic_decision": "APPROVE_EXACT_UNCHANGED_SCOPED_MAP",
+  "map_sha256": "9b1dd97d79a16c3d764f2dd829612388c1c4b6051594dcc7cc86c73a51f06dc9",
+  "reviewed_map_sha256": "9b1dd97d79a16c3d764f2dd829612388c1c4b6051594dcc7cc86c73a51f06dc9",
+  "root_check_receipt_sha256": "c663b11578492ca1593f4bfb3701ca098cc28226c558d40b4e11598c00962b02",
+  "author_finish_sha256": "ae34170aa6ff6080230f17c1946d2b0b626a5f4b2a31ff4f43da47f3cfec88c0",
+  "author_inventory_sha256": "3bb3a07965c1858ab5f7beac4b21725deb0c99d2c6d803f4da689298a601b30c",
+  "proofs_sha256": "17dfa03f8b70e3b7b29f5b785f3a3946f782763cdcd9ed43e5118f551a863039",
+  "evidence_sha256": "5c55c9485a4c0b69f9cfabd9d70f09bbea674a2761af7981ce8b58335d93e5c3",
+  "counts": {
+    "primary": 100,
+    "associated_tags": 3,
+    "observed": 214,
+    "selected_observations": 103,
+    "retained": 111,
+    "productive_files": 10,
+    "identifier_edits": 506,
+    "numeric_fields": 32,
+    "physical_field_parents": 12,
+    "complete_models": 15,
+    "author_artifacts": 15,
+    "original_outgoing": 147,
+    "original_primary_incoming": 18,
+    "macro_definition_captures": 2,
+    "macro_invocations": 20
+  },
+  "name_corrections": 0,
+  "reason_corrections": 0,
+  "requirements": [
+    "Exact map and actual ten Root current original/scratch hashes",
+    "Retain all111 CLI bindings,32 whole spans and raw ABI/signed/mode/bit/partial-buffer uncertainty",
+    "Exact2 G free captures and20 same-owner invocations with formal id protected",
+    "Preserve mandatory peer method precision and author guard chronology, author originals immutable",
+    "Scope first then separately reviewed global names with exact current-stage composition and Root native/full original-ROM verification"
+  ],
+  "mandatory_companions": {
+    "proofs": {
+      "path": "build/research/names/naming-pass1/ov007_widget_flow_round_01/scope_independent_sdk/proofs.json",
+      "sha256": "17dfa03f8b70e3b7b29f5b785f3a3946f782763cdcd9ed43e5118f551a863039",
+      "bytes": 2984
+    },
+    "method_precision": {
+      "path": "build/research/names/naming-pass1/ov007_widget_flow_round_01/scope_independent_sdk/method_precision.json",
+      "sha256": "16ace82d9e2998953b496288f86654b85cf3b06362acdcc7fd57a86922281093",
+      "bytes": 1857
+    },
+    "reconstruction": {
+      "path": "build/research/names/naming-pass1/ov007_widget_flow_round_01/scope_independent_sdk/reconstruction.json",
+      "sha256": "a76562aec36f35e355f355925e4bcff2799332fbcf2b3c8d630775a83e525857",
+      "bytes": 160816
+    }
+  },
+  "no_compiler_native_rebind_git_cache_or_production_actions": true
+}

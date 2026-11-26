@@ -1,0 +1,32 @@
+{
+  "status": "MANDATORY_PEER_VERIFICATION_METHOD_PRECISION",
+  "qualifiers": {
+    "first_helper": {
+      "path": "build/research/names/naming-pass1/ov007_widget_flow_round_01/scope_independent_sdk/reconstruct_first_qualifier_guard.py",
+      "sha256": "7d8dd787d1a0c1187c61d4846a85d4e8a5e2f50ed9030e01215d651d69055a21",
+      "bytes": 10193
+    },
+    "first_guard": "Pure layout reader rejected leading volatile before any expected outputs/Root postimages read",
+    "correction": "Equal-byte whitespace masking of volatile only in the arithmetic reader; exact actual source/output tokens and qualifier bytes remain preserved by reconstruction/inverse",
+    "corrected_reconstruction": {
+      "path": "build/research/names/naming-pass1/ov007_widget_flow_round_01/scope_independent_sdk/reconstruct.py",
+      "sha256": "61eb63beb58f488ed9c77f959c99373adce8567092e83bc30a77c2c7fb07df50",
+      "bytes": 10240
+    }
+  },
+  "history": {
+    "initial_narrow": {
+      "path": "build/research/names/naming-pass1/ov007_widget_flow_round_01/scope_independent_sdk/history_narrow_initial.json",
+      "sha256": "e82e7971d97c8a6861174c1a7f7c115b4775eed4b97b46aa30ff36f116729537",
+      "bytes": 18903
+    },
+    "final_complete": {
+      "path": "build/research/names/naming-pass1/ov007_widget_flow_round_01/scope_independent_sdk/history.json",
+      "sha256": "6b58d30d3b382fce6889200ab3c5ebe6894a0beb720df57d7a5d727c1fdb9172",
+      "bytes": 27235
+    },
+    "precision": "Author97/13991 all-payload basis is correct. Explicit scoped forms=13983 plus5 bare-field and3support/global-access observations. Initial peer narrow screen omitted qualified typedef/macro forms; intermediate scope-only count guard exposed8 remaining nonstandard/support rows. Final full set zero owner hits."
+  },
+  "source_or_map_corrections": 0,
+  "compiler_native_cache_actions": 0
+}

@@ -1,0 +1,24 @@
+{
+  "accepted_sha256": "9816ff8999d2ef014086b18a27613c0f7e777279f62eace29a103c82ca18fc92",
+  "status": "FUTURE_ONLY_NO_CURRENT_APPLY",
+  "reviewed_production_stage": "673a0e208cc412495db79b25aa74558657cd02c1",
+  "reviewed_fixture_stage": "01931d1a64727b483453869331db7de3c6f718f3",
+  "required_exact_boundaries": [
+    {
+      "old": "data_ov007_021428e6",
+      "tail": "data_ov007_021428e7",
+      "head_bytes": 1,
+      "tail_bytes": 2,
+      "section": ".data"
+    }
+  ],
+  "requirements": [
+    "Refreshed stage/source/namespace/config/bounds proof and guarded single-row installer reviewed before actual install",
+    "Actual installed DSD/normalized relocations and all-byte+successor lookups",
+    "Anonymous intermediate linked/original-ROM proof precedes aliases",
+    "One exact approved head alias only; tail remains anonymous; whole3 hold retained",
+    "Final exact native/full-ROM and all-export verification after ordinary alias composition"
+  ],
+  "reviewed_original_export_count": 537,
+  "expected_anonymous_export_count_if_no_other_boundaries": 538
+}

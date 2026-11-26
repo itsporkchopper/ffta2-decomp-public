@@ -1,0 +1,22 @@
+{
+  "original_accepted_sha256": "eef73975144eeb53014b5c523a6342e8e67f4f4d147fe74447a698899593f7e8",
+  "reviewed_accepted_sha256": "fc7208931c379f8306ac7ecd47751370ec08ca3731cb94b70b8632d4af29af0f",
+  "original_held_sha256": "1fa12aa8d7d995196e29f953abaa7a5010a9a2802f1056ae84b84c1a5ccfd2fa",
+  "reviewed_held_sha256": "610dc3825b5be02ee1707a002c60aa759bcdf6510f458398f2004ce6a05aed1e",
+  "changes": [
+    {
+      "owner": "data_ov007_02142858",
+      "from": "unused bytes",
+      "to": "unclassified descriptor bytes",
+      "reason": "Current descriptor consumers do not establish globally unused storage bytes."
+    },
+    {
+      "owner": "data_ov007_021428ea",
+      "from": "statically unused slots",
+      "to": "slots not consumed by the inspected getter/index domains",
+      "reason": "Restrict non-consumption to proven current access domain."
+    }
+  ],
+  "governs_repeated_evidence": true,
+  "name_action_type_extent_change": false
+}

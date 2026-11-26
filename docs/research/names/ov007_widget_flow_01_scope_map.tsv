@@ -1,0 +1,101 @@
+function_symbol	scope	old	new	evidence
+MenuWidget_FindListPresetViewIndex	param:MenuWidget_FindListPresetViewIndex	a	presetIndex	Raw preset selector checked against6; stride10 and unchecked inner count unchanged
+MenuWidget_FindListPresetViewIndex	param:MenuWidget_FindListPresetViewIndex	b	viewId	Raw searched value checked against7 and compared with preset bytes+6
+MenuWidget_FindListPresetViewIndex	local:MenuWidget_FindListPresetViewIndex:line6	row	presetRecord	Original stride10 byte record; byte5 count and byte6 array access retained
+MenuWidget_FindListPresetViewIndex	local:MenuWidget_FindListPresetViewIndex:line7	i	viewIndex	Original u8 scan index; index0 and fallback0 remain indistinguishable
+MenuWidget_CreateCompositeChoiceWindow	type	S	MenuWidgetCompositeChoiceRequestStorage	Whole original52-byte request carrier;0x34 and0x24 clear ranges and raw bits unchanged
+MenuWidget_CreateCompositeChoiceWindow	type	O	MenuWidgetCompositeChoiceAccess	Original252-byte owner access view; differs in result signedness from the consumer view
+MenuWidget_CreateCompositeChoiceWindow	field:S.f24	f24	messageId	Entire u16 from the named choice-window message-ID table
+MenuWidget_CreateCompositeChoiceWindow	field:S.f28	f28	host	Entire u32 stores the callback owner; raw pointer representation retained
+MenuWidget_CreateCompositeChoiceWindow	field:O.f86	f86	entryId	Original u16 entry operand supplied to the current entry-value helper
+MenuWidget_CreateCompositeChoiceWindow	field:O.fd1	fd1	choiceKind	Original u8 request kind; exact caller also reuses it for deferred choice creation
+MenuWidget_CreateCompositeChoiceWindow	field:O.fd2	fd2	choiceResult	Original u16 producer view reset0; same bytes are s16 in result consumer and retain-1 sentinel
+MenuWidget_CreateCompositeChoiceWindow	field:O.fd4	fd4	choiceDelayCounter	Whole u16 counter decremented by current composite callback; no timing-unit claim
+MenuWidget_CreateCompositeChoiceWindow	field:O.ff8	ff8	choiceWindow	Original u32 factory result at+f8, later polled/destroyed by exact result consumer
+MenuWidget_CreateCompositeChoiceWindow	param:MenuWidget_CreateCompositeChoiceWindow	o	window	Existing composite callback owner; exact parent routes creation here
+MenuWidget_CreateCompositeChoiceWindow	param:MenuWidget_CreateCompositeChoiceWindow	k	choiceKind	Raw kind0..15 table operand; no new enum or policy meaning
+MenuWidget_CreateCompositeChoiceWindow	local:MenuWidget_CreateCompositeChoiceWindow:line43	s	requestStorage	Whole52-byte local; larger clear followed by smaller clear preserves suffix
+Inventory_GetOwnedMinusEquippedCount	param:Inventory_GetOwnedMinusEquippedCount	a	itemId	Existing item operand passed to both exact signed-count getters; physical input ABI unchanged
+Inventory_GetOwnedMinusEquippedCount	local:Inventory_GetOwnedMinusEquippedCount:line6	r	ownedCount	Signed owned count before unchanged subtraction of signed equipped count; no clamp
+MenuWidget_ClassifyEntryGroupDeficits	type	A	MenuWidgetItemRequirement	Original4-byte u16 item/u8 required-count record; padding retained
+MenuWidget_ClassifyEntryGroupDeficits	type	B	MenuWidgetValueRequirement	Original2-byte raw saved-value index/threshold record
+MenuWidget_ClassifyEntryGroupDeficits	type	P	MenuWidgetEntryRequirementsAccess	Original28-byte requirement access view; raw mode, unchecked counts and selector policy retained
+MenuWidget_ClassifyEntryGroupDeficits	field:A.v	v	requiredCount	Whole u8 compared with signed owned-minus-equipped result
+MenuWidget_ClassifyEntryGroupDeficits	field:B.idx	idx	savedValueIndex	Whole u8 indexes four raw saved-value bytes without added bounds
+MenuWidget_ClassifyEntryGroupDeficits	field:B.th	th	requiredValue	Whole u8 numeric threshold compared with corresponding saved byte
+MenuWidget_ClassifyEntryGroupDeficits	field:P.lim	lim	valueThreshold	Whole s32 threshold compared with selected saved scalar; no currency identity
+MenuWidget_ClassifyEntryGroupDeficits	field:P.n1	n1	itemRequirementCount	Whole u8 bounds reverse iteration of the existing two-record array
+MenuWidget_ClassifyEntryGroupDeficits	field:P.a	a	itemRequirements	Entire original two-record item array; no capacity repair
+MenuWidget_ClassifyEntryGroupDeficits	field:P.n2	n2	valueRequirementCount	Whole u8 bounds reverse iteration of the existing four-record array
+MenuWidget_ClassifyEntryGroupDeficits	field:P.b	b	valueRequirements	Entire original four-record saved-value requirement array
+MenuWidget_ClassifyEntryGroupDeficits	param:MenuWidget_ClassifyEntryGroupDeficits	p	requirements	Original requirement access pointer supplied by exact display-data producer
+MenuWidget_ClassifyEntryGroupDeficits	local:MenuWidget_ClassifyEntryGroupDeficits:line31	t2	savedValues	Entire four-byte local snapshot of raw saved bytes+25e4..25e7
+MenuWidget_ClassifyEntryGroupDeficits	local:MenuWidget_ClassifyEntryGroupDeficits:line32	t1	deficitCodes	Entire six-byte local code array from original biased source references; no enum claim
+MenuWidget_ClassifyEntryGroupDeficits	local:MenuWidget_ClassifyEntryGroupDeficits:line34	n	unmetCount	Original u32 accumulator explicitly wraps through u8 on each failed requirement
+MenuWidget_RefreshListSelectionRecords	type	E	MenuWidgetListSelectionRecord	Entire original12-byte record; raw kind and conditional u8/u16 payload views preserved
+MenuWidget_RefreshListSelectionRecords	type	G	MenuWidgetListSelectionRecordsAccess	Original1064-byte access view; existing513-u16 buffer and three-record declaration unchanged
+MenuWidget_RefreshListSelectionRecords	field:E.b1	b1	rowOffset	Whole u8 offset subtracted from selectedIndex and recomputed from selectedIndex-visibleBaseIndex
+MenuWidget_RefreshListSelectionRecords	field:E.cnt	cnt	itemCount	Whole u16 bounds existing visible-base calculations; no list-capacity guarantee
+MenuWidget_RefreshListSelectionRecords	field:E.f4	f4	visibleBaseIndex	Whole u16 receives clamped base from selectedIndex minus previous row offset
+MenuWidget_RefreshListSelectionRecords	field:E.f6	f6	selectedIndex	Whole u16 indexes the existing payload using raw mode-specific element width
+MenuWidget_RefreshListSelectionRecords	field:E.ptr	ptr	payload	Whole pointer read as u8 or u16 values according to raw mode; no new type
+MenuWidget_RefreshListSelectionRecords	field:G.n	n	recordCount	Whole u8 controls original record loops; declared three-record capacity remains unchecked
+MenuWidget_RefreshListSelectionRecords	field:G.e	e	records	Entire original three-record array; preceding large buffer remains unclassified
+MenuWidget_RefreshListSelectionRecords	param:MenuWidget_RefreshListSelectionRecords	p	window	Original owner+84 raw mode and+a8 selection-record pointer; pointer chains unchanged
+MenuWidget_RefreshListSelectionRecords	local:MenuWidget_RefreshListSelectionRecords:line14	b	previousRowOffsets	Entire original u16[3] snapshot; source u8 offsets widen without extra bounds
+MenuWidget_RefreshListSelectionRecords	local:MenuWidget_RefreshListSelectionRecords:line15	a	selectedValues	Entire original u16[3] mode-specific payload values passed to exact refresh producer
+MenuWidget_RefreshListSelectionRecords	local:MenuWidget_RefreshListSelectionRecords:line16	i	recordIndex	Original signed loop index over raw recordCount
+MenuWidget_RefreshListSelectionRecords	local:MenuWidget_RefreshListSelectionRecords:line17	d	candidateVisibleBase	Original s32 selectedIndex minus prior row offset before existing clamps
+MenuWidget_RefreshListSelectionRecords	local:MenuWidget_RefreshListSelectionRecords:line18	row	visibleRowCount	Original s32 value from raw stride10 preset byte0
+MenuWidget_RefreshListSelectionRecords	local:MenuWidget_RefreshListSelectionRecords:line19	e	record	Original selected record pointer before/after existing refresh
+MenuWidget_RefreshListSelectionRecords	local:MenuWidget_RefreshListSelectionRecords:line20	g	recordsBeforeRefresh	Original record-view snapshot used in the pre-refresh mode branches
+MenuWidget_RefreshListSelectionRecords	local:MenuWidget_RefreshListSelectionRecords:line21	post_g	recordsAfterRefresh	Original owner+a8 reread after exact refresh producer
+MenuWidget_RefreshListSelectionRecords	local:MenuWidget_RefreshListSelectionRecords:line33	old_b	previousRowOffset	Original u8 record offset widened into existing u16 temporary
+MenuWidget_RefreshListSelectionRecords	local:MenuWidget_RefreshListSelectionRecords:line52	old_b	previousRowOffset	Original u8 record offset widened into existing u16 temporary
+MenuWidget_RefreshListSelectionRecords	local:MenuWidget_RefreshListSelectionRecords:line34	old_a	selectedValue	Original payload element widened/copied into existing u16 temporary
+MenuWidget_RefreshListSelectionRecords	local:MenuWidget_RefreshListSelectionRecords:line53	old_a	selectedValue	Original payload element widened/copied into existing u16 temporary
+MenuWidget_SetElementListVisibility	type	P	MenuWidgetElementVisibilityAccess	Original12-byte element-prefix view; only actual visibility bit22 is classified
+MenuWidget_SetElementListVisibility	field:P.b22	b22	visible	Unsigned one-bit member at byte8 bit22; raw flag truncation preserved, ID0x3c forces0
+MenuWidget_SetElementListVisibility	param:MenuWidget_SetElementListVisibility	a	window	Original element lookup owner+24
+MenuWidget_SetElementListVisibility	param:MenuWidget_SetElementListVisibility	ids	elementIds	Existing u16 list; lookup still occurs before the0x3c exception
+MenuWidget_SetElementListVisibility	param:MenuWidget_SetElementListVisibility	n	elementCount	Original signed loop bound; no new null or extent guarantee
+MenuWidget_SetElementListVisibility	param:MenuWidget_SetElementListVisibility	flag	visibilityBit	Raw u32 assigned to a one-bit field; no truth normalization
+MenuWidget_SetElementListVisibility	local:MenuWidget_SetElementListVisibility:line13	i	elementIndex	Original signed list index
+MenuWidget_SetElementListVisibility	local:MenuWidget_SetElementListVisibility:line17	p	element	Original UiElement_FindById result; unchecked null behavior retained
+MenuWidget_UpdateEntryPanelImages	type	O	MenuWidgetPanelElementVisibilityAccess	Original12-byte tagged access view; volatile unsigned bit22 and raw neighbors unchanged
+MenuWidget_UpdateEntryPanelImages	type	Q	MenuWidgetPanelVisibilityGroup	Original8-byte group descriptor: raw visibility word and descriptor pointer
+MenuWidget_UpdateEntryPanelImages	field:O.f	f	visible	Volatile unsigned bit22 used by current panel visibility operations; qualifiers unchanged
+MenuWidget_UpdateEntryPanelImages	field:Q.a	a	visibilityBit	Whole u32 forwarded through existing displayFlag gate to exact bit-assignment helper
+MenuWidget_UpdateEntryPanelImages	field:Q.p	p	elementListDescriptor	Whole pointer to existing count-byte/header then u16 element list; no extent guarantee
+MenuWidget_UpdateEntryPanelImages	param:MenuWidget_UpdateEntryPanelImages	a	window	Original owner+24 lookup base; same-file G macro free capture must follow this exact binding
+MenuWidget_UpdateEntryPanelImages	param:MenuWidget_UpdateEntryPanelImages	b	displayFlag	Original s32 nonzero gate; raw direct/helper bit behavior remains exact
+MenuWidget_UpdateEntryPanelImages	local:MenuWidget_UpdateEntryPanelImages:line36	z	zeroFlag	Original u32 zero copied after loop-index initialization and used as fallback visibility
+MenuWidget_UpdateEntryPanelImages	local:MenuWidget_UpdateEntryPanelImages:line37	o	imageElement	Original panel image lookup result, reused for first image visibility override
+MenuWidget_UpdateEntryPanelImages	local:MenuWidget_UpdateEntryPanelImages:line38	r4	variantImage	Original element0x3e image/palette target; raw variant taxonomy retained
+MenuWidget_UpdateEntryPanelImages	local:MenuWidget_UpdateEntryPanelImages:line39	q	visibilityGroups	Original pointer to three preset group descriptors
+MenuWidget_UpdateEntryPanelImages	local:MenuWidget_UpdateEntryPanelImages:line40	p9	imagePresetAddress	Original s32 address carrier for selected four-byte image preset; no pointer type repair
+MenuWidget_UpdateEntryPanelImages	local:MenuWidget_UpdateEntryPanelImages:line41	t	imageElementIds	Original byte-ID array consumed by four-entry image loop
+MenuWidget_UpdateEntryPanelImages	local:MenuWidget_UpdateEntryPanelImages:line42	i	presetIndex	Original signed loop carrier for image and visibility-group indices
+MenuWidget_UpdateEntryPanelImages	local:MenuWidget_UpdateEntryPanelImages:line44	r6	displayVariant	Raw display variant used for original texture/palette lookups
+MenuWidget_UpdateEntryPanelImages	local:MenuWidget_UpdateEntryPanelImages:line59	x	imagePresetValue	Raw u8 image selector widened to u32; FE show-only and FF hide remain distinct
+MenuWidget_UpdateEntryPanelImages	local:MenuWidget_UpdateEntryPanelImages:line85	flag	visibilityFlag	Original gated group word; helper retains one-bit truncation
+MenuWidget_UpdateEntryPanelImages	local:MenuWidget_UpdateEntryPanelImages:line86	count	elementCount	Original descriptor byte0 widened before pointer advances2 bytes
+MenuWidget_UpdateEntryPanelImages	local:MenuWidget_UpdateEntryPanelImages:line110	fl	firstImageVisible	Original s32 boolean assigned to first image after variant visibility override
+MenuWidget_UpdateEntryPanelTextAndNumbers	type	O	MenuWidgetPanelElementVisibilityAccess	Original12-byte tagged access view; unsigned visibility bit22 and neighbors unchanged
+MenuWidget_UpdateEntryPanelTextAndNumbers	field:O.f	f	visible	Actual unsigned one-bit visibility member; raw assignments retain low-bit behavior
+MenuWidget_UpdateEntryPanelTextAndNumbers	param:MenuWidget_UpdateEntryPanelTextAndNumbers	a	window	Original owner+24 lookup base; same-file G macro free capture must follow this exact binding
+MenuWidget_UpdateEntryPanelTextAndNumbers	param:MenuWidget_UpdateEntryPanelTextAndNumbers	b	displayFlag	Original s32 display operand passed directly to existing visibility APIs and bits
+MenuWidget_UpdateEntryPanelTextAndNumbers	local:MenuWidget_UpdateEntryPanelTextAndNumbers:line35	r4	displayedValue	Original u32 numeric carrier reused across raw entry-value branches; no gameplay identity
+MenuWidget_UpdateEntryPanelTextAndNumbers	local:MenuWidget_UpdateEntryPanelTextAndNumbers:line36	t	numberElement	Original element0x30/0x33 number target; original visibility/numeric ordering retained
+MenuWidget_UpdateEntryPanelTextAndNumbers	local:MenuWidget_UpdateEntryPanelTextAndNumbers:line38	o	element	Original shared text/indicator target; no single content role implied
+MenuWidget_UpdateEntryPanelTextAndNumbers	local:MenuWidget_UpdateEntryPanelTextAndNumbers:line39	i	elementIndex	Original unsigned three-element image/text loops
+MenuWidget_ProcessCompositeChoiceResult	type	O	MenuWidgetCompositeChoiceAccess	Original252-byte consumer access view; s16 result differs from producer u16 view without type repair
+MenuWidget_ProcessCompositeChoiceResult	field:O.fd1	fd1	choiceKind	Whole u8 original request/deferred kind used in raw result mapping
+MenuWidget_ProcessCompositeChoiceResult	field:O.fd2	fd2	choiceResult	Whole s16 callback result; -1 and unchecked table indexing remain exact
+MenuWidget_ProcessCompositeChoiceResult	field:O.fd4	fd4	choiceDelayCounter	Whole u16 assigned10 for existing callback countdown; no timing-unit claim
+MenuWidget_ProcessCompositeChoiceResult	field:O.fec	fec	contentLists	Whole pointer at+ec is the exact current parent callback contentLists child
+MenuWidget_ProcessCompositeChoiceResult	field:O.ff8	ff8	choiceWindow	Whole pointer at+f8 polled/destroyed before clearing; hidden-r0 query ABI retained
+MenuWidget_ProcessCompositeChoiceResult	param:MenuWidget_ProcessCompositeChoiceResult	o	window	Existing composite owner; original null/query/destruction/branch order unchanged
+MenuWidget_ProcessCompositeChoiceResult	local:MenuWidget_ProcessCompositeChoiceResult:line29	flag	checkDelayedFollowup	Original u32 gate set only by raw kinds2/4/7 for mapped value5 special handling
+MenuWidget_ProcessCompositeChoiceResult	local:MenuWidget_ProcessCompositeChoiceResult:line30	v	resultCode	Original u32 mapped code copied into raw owner state byte; no enum or success meaning
+MenuWidget_GetEntryDisplayVariant	param:MenuWidget_GetEntryDisplayVariant	a	entryId	Original entry operand with FFFF sentinel; raw classifier predicates and returned variants unchanged

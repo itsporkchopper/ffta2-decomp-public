@@ -1,0 +1,31 @@
+{
+  "status": "PASS_CONDITIONAL_FUTURE_ONLY",
+  "conditional": true,
+  "current_apply_authority": 0,
+  "reviewed_production_stage": "673a0e208cc412495db79b25aa74558657cd02c1",
+  "reviewed_fixture_stage": "01931d1a64727b483453869331db7de3c6f718f3",
+  "accepted_sha256": "9816ff8999d2ef014086b18a27613c0f7e777279f62eace29a103c82ca18fc92",
+  "candidate_names_sha256": "9816ff8999d2ef014086b18a27613c0f7e777279f62eace29a103c82ca18fc92",
+  "author_optional_boundary_sha256": "09a85f0446c397eb99b87446597e57463663fef11fbb0396a86cddfd8db8e651",
+  "fixture_sha256": "7c913598b17412588e82d9a6f8cffc270e0c5387f0ec47a10b79635f0e9506ed",
+  "required_exact_boundaries": [
+    {
+      "old": "data_ov007_021428e6",
+      "tail": "data_ov007_021428e7",
+      "head_bytes": 1,
+      "tail_bytes": 2,
+      "section": ".data"
+    }
+  ],
+  "head_aliases": 1,
+  "anonymous_tail_bytes": 2,
+  "whole3_hold_preserved": true,
+  "native_pins_sha256": "262a51cb276af49ba0d4aea9686e8199ce154bfd1becc811f550d335b376f30b",
+  "proofs_sha256": "c2b0f8f9bf4ac0c07e882426a31b072742d6d0a57651befadc5084f3e18f5dd1",
+  "evidence_sha256": "9bdbafa3d0e9f65ad5be7b3e27af6428064ca7465c3519ebcfd9a866af92a819",
+  "requirements_sha256": "09fb7b562cdc71e84597a3da8fcccd595b9745f35b510d4b042bddb114dd9796",
+  "review_fixture_helper_sha256": "2f5e7c307ee2f588b22c1bdc834de68e715a29d9e467fe91258196eff0b4b17c",
+  "reviewed_original_export_count": 537,
+  "fixes": [],
+  "reviewer_actions": "Read-only current/native/original/config/namespace and existing ELF proof review; ignored evidence only. No DSD/compiler/native/Git/cache/production actions."
+}

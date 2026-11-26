@@ -1,0 +1,27 @@
+{
+  "status": "OPTIONAL_FUTURE_CONDITIONAL_LEAD_NO_CURRENT_APPLY_AUTHORITY",
+  "old": "data_ov007_021428e6",
+  "current_linked_bytes": 3,
+  "hypothesis": [
+    {
+      "address": "0x021428e6",
+      "bytes": 1,
+      "candidate_name": "gMenuWidgetListPresetFirstRecordType",
+      "role": "Initial preset record-type byte read with count1 and used by exact record producer switch; raw type identity retained"
+    },
+    {
+      "address": "0x021428e7",
+      "bytes": 2,
+      "candidate_name": null,
+      "role": "Unclassified anonymous tail"
+    }
+  ],
+  "preserve": "Whole current3-byte hold; all original base+mode*10+recordIndex accesses remain biased from28e6",
+  "next_existing_label": "data_ov007_021428e9",
+  "requirements": [
+    "Separate semantic/boundary review",
+    "Fresh exact copied DSD/relocation/byte lookup viability and guarded actual installation/linked proof by Root",
+    "No inferred allocation or padding; current ordinary accepted table excludes this candidate"
+  ],
+  "current_apply_authority": 0
+}

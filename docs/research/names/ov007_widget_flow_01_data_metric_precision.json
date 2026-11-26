@@ -1,0 +1,17 @@
+{
+  "status": "GOVERNING_DIRECTIONAL_VS_PHYSICAL_PRECISION",
+  "original_reference_proofs_sha256": "cb632f15da5e9e28ff3d0b43f96216963da31c5bc1a1ab52f826ba153ee21c11",
+  "directional_observations": 42,
+  "incoming": 41,
+  "outgoing": 1,
+  "unique_physical_literals": 41,
+  "duplicate_directional_edge": [
+    {
+      "module": "ov007",
+      "site": "0x214285c",
+      "observations": 2
+    }
+  ],
+  "explanation": "The descriptor-to2920 pointer is observed once as outgoing from2858 and once as incoming to2920. It is one original physical word, not a second literal. This agrees with author41 selected-target graph rows.",
+  "earlier_messages_qualification": "Earlier peer wording42 qualified literals means42 directional observations, not42 unique words."
+}

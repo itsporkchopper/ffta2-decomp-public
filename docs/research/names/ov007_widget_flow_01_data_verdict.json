@@ -1,0 +1,124 @@
+{
+  "status": "PASS",
+  "scope": "OV007 Data17 ordinary aliases only",
+  "author_final_metadata": {
+    "path": "build/research/names/naming-pass1/ov007_widget_flow_round_01/data_author/final_metadata.json",
+    "sha256": "746244d0e45f17066c4cd6db1d5822cd18824762dc16d3dfc3a334baa713346d",
+    "bytes": 5383
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov007_widget_flow_round_01/data_author/inventory.json",
+    "sha256": "8aeff32c20b1cb8b3dd0af331ba388db8afc847cb01aa999c1cdc11f48dfd60f",
+    "bytes": 3638
+  },
+  "original_author_accepted": {
+    "path": "build/research/names/naming-pass1/ov007_widget_flow_round_01/data_author/accepted.tsv",
+    "sha256": "eef73975144eeb53014b5c523a6342e8e67f4f4d147fe74447a698899593f7e8",
+    "bytes": 3593
+  },
+  "original_author_held": {
+    "path": "build/research/names/naming-pass1/ov007_widget_flow_round_01/data_author/held.tsv",
+    "sha256": "1fa12aa8d7d995196e29f953abaa7a5010a9a2802f1056ae84b84c1a5ccfd2fa",
+    "bytes": 1319
+  },
+  "accepted": {
+    "path": "build/research/names/naming-pass1/ov007_widget_flow_round_01/data_independent_b1/accepted.tsv",
+    "sha256": "fc7208931c379f8306ac7ecd47751370ec08ca3731cb94b70b8632d4af29af0f",
+    "bytes": 3610
+  },
+  "accepted_sha256": "fc7208931c379f8306ac7ecd47751370ec08ca3731cb94b70b8632d4af29af0f",
+  "held": {
+    "path": "build/research/names/naming-pass1/ov007_widget_flow_round_01/data_independent_b1/held.tsv",
+    "sha256": "610dc3825b5be02ee1707a002c60aa759bcdf6510f458398f2004ce6a05aed1e",
+    "bytes": 1352
+  },
+  "counts": {
+    "accepted": 12,
+    "held": 5,
+    "author_artifacts": 16,
+    "models": 26,
+    "linked_bounds": 17,
+    "original_complete_model_outgoing": 272,
+    "selected_physical_literals": 41,
+    "selected_directional_observations": 42,
+    "projection_C_paths": 9,
+    "projection_config_paths": 1,
+    "projection_C_identifier_edits": 22,
+    "projection_config_identifier_edits": 12,
+    "moves": 0
+  },
+  "name_action_changes": 0,
+  "reason_only_corrections": {
+    "path": "build/research/names/naming-pass1/ov007_widget_flow_round_01/data_independent_b1/reason_precision.json",
+    "sha256": "da56e38aa4765862bd397b4a28760ee749a2c3a990f2034c569bfd98fcafa905",
+    "bytes": 947
+  },
+  "mandatory_author_precision": {
+    "path": "build/research/names/naming-pass1/ov007_widget_flow_round_01/data_author/reason_precision.json",
+    "sha256": "c67668c5d146020db938f952d0f5e76bae9fe23d7eda3d2b0f7cbdedb07dfa8a",
+    "bytes": 824
+  },
+  "mandatory_metric_precision": {
+    "path": "build/research/names/naming-pass1/ov007_widget_flow_round_01/data_independent_b1/metric_precision.json",
+    "sha256": "5234e7d05a85f170acba52eb2c28f19f9743631d4772abc7a8802d0778bdf47b",
+    "bytes": 760
+  },
+  "proofs": [
+    {
+      "path": "build/research/names/naming-pass1/ov007_widget_flow_round_01/data_independent_b1/blind_contracts.json",
+      "sha256": "2420c1bd344c1f380a457389e1a72d492292357cd098d51785fd19c6049a9009",
+      "bytes": 7369
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov007_widget_flow_round_01/data_independent_b1/blind_authority.json",
+      "sha256": "109ff1fce7a0822df39e28d51b3dd13fc08c19e77fcf5e6766b00e4ed8df6766",
+      "bytes": 11371
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov007_widget_flow_round_01/data_independent_b1/additional_authority.json",
+      "sha256": "c7bad40daccd400237c0c851942f0bc4161b44d5e260b33d11947be015515605",
+      "bytes": 3395
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov007_widget_flow_round_01/data_independent_b1/original_reference_proofs.json",
+      "sha256": "cb632f15da5e9e28ff3d0b43f96216963da31c5bc1a1ab52f826ba153ee21c11",
+      "bytes": 15726
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov007_widget_flow_round_01/data_independent_b1/projection_proofs.json",
+      "sha256": "8e661534e99b34e0e976aed823d4315e1490bb8ed43c076d352795fd5474804d",
+      "bytes": 4912
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov007_widget_flow_round_01/data_independent_b1/history_proofs.json",
+      "sha256": "05644c0873ccf167d1feedecd42a3efc47e34d44c90d41c37cdcd8121fea183c",
+      "bytes": 2870
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov007_widget_flow_round_01/data_independent_b1/enclosing_proofs.json",
+      "sha256": "46582d5f037093a91e612a0612a80054df271a3ca220ec1d844329dc530f8d46",
+      "bytes": 1059
+    }
+  ],
+  "evidence": {
+    "path": "build/research/names/naming-pass1/ov007_widget_flow_round_01/data_independent_b1/evidence.md",
+    "sha256": "e9b3787f3ff7cda9afff70d2cc88ac44a0d77e3211a092ae419f37762a915fca",
+    "bytes": 6325
+  },
+  "historical_disposition": "Approve only the bounded existing1B23ab count-base alias append; preserve older full-array/record hold verbatim. Canonical2970 row345 and all other old rows stay exact.",
+  "optional_boundary": {
+    "author_lead": {
+      "path": "build/research/names/naming-pass1/ov007_widget_flow_round_01/data_author/optional_boundary_28e6.json",
+      "sha256": "09a85f0446c397eb99b87446597e57463663fef11fbb0396a86cddfd8db8e651",
+      "bytes": 1029
+    },
+    "ordinary_apply_authority": 0,
+    "verdict": "Separate future semantic/DSD/guard/link/ROM review required; current3B hold retained."
+  },
+  "requirements": [
+    "Apply only exact12 reviewed ordinary pairs and governing reason/metric precisions.",
+    "Preserve current source ABI/raw semantics and all linked physical geometry; no source types/extent/split changes.",
+    "Root owns actual current-stage alias composition, lint/native application and full original-ROM gate."
+  ],
+  "production_actions": 0
+}

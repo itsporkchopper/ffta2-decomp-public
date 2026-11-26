@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "accepted_sha256": "a6b338f639875b3c28dd463899edcf36d239f01d3c3fabd86c94d87610772c09",
+  "held_sha256": "d374bba17ab254b7ee0203b5466b212f787164c6e9490ce3744f08836872f8fe",
+  "author_final_metadata_sha256": "4e5edef674e87a80692ac01a8184a212343ffb1116231d61d47389039ea5b097",
+  "author_proofs_sha256": "974c86042b44484d9746c4bd670e69a30b4f58817cde640a3351bc9b0a1a8c9c",
+  "reviewed_production_stage": "673a0e208cc412495db79b25aa74558657cd02c1",
+  "reviewed_naming_stage": "01931d1a64727b483453869331db7de3c6f718f3",
+  "accepted": 17,
+  "held": 2,
+  "fixes": [],
+  "reason_revisions": [],
+  "current_native_backed_models": 46,
+  "original_registered_envelopes": 19,
+  "original_qualified_words": 70,
+  "projection": {
+    "paths": 39,
+    "sources": 37,
+    "whole_word_occurrences": 118,
+    "moves": 17,
+    "inverse_exact": true,
+    "root_projection_sha256": "d26796d4a19828315730ecf0023f4b1e311ad8e17bac9f898bc3fc3373921326"
+  },
+  "evidence_sha256": "d437a2f64835c231db033c8f8859bc0de09ba982e569776f3d2870156ddac633",
+  "proofs_sha256": "efe0f191b428e2ce9588dcb37c91089e7129b2c60ee013acb0939e4eb94a1791",
+  "requirements_sha256": "a549d7452b231b8056a316933f43c245b9690904fac6a1da15c39d5415c73005",
+  "reviewer_actions": "Ignored evidence and existing native/original proof review only; no toolchain or production changes."
+}
