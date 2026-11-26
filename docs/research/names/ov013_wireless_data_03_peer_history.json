@@ -1,0 +1,16 @@
+{
+  "status": "PASS_ZERO_DIRECT_PRIOR_PRIMARY_DATA_DECISIONS14_TARGETS",
+  "author_initial_input_row_classification_precision": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/003_author_review8/history_precision.json",
+    "sha256": "e6a35237598e3cf1bada5fe34c17031574a9d55dca5dc4274e1d20ac851cd9cb",
+    "bytes": 1238
+  },
+  "direct_target_decisions": [],
+  "canonical_revivals": 0,
+  "nine_current_holds_retained_exact": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/003_independent_sdk/held.tsv",
+    "sha256": "577c1836826d81d2ff6c8feee0bebff5209a9d73e38a201f77bd8881f85af103",
+    "bytes": 3990
+  },
+  "unrelated_history_untouched": true
+}

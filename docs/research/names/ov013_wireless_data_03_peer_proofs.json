@@ -1,0 +1,60 @@
+{
+  "status": "FINAL_PASS5_ORDINARY_ALIASES9_HOLDS_NO_BOUNDARY",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/003_author_review8/final_metadata.json",
+    "sha256": "14ee93a58377ac27367f9376842b42fc1c56c14621ee8f740b376d9c222712a2",
+    "bytes": 3894
+  },
+  "author106_hash_sizes_verified": true,
+  "early_verdict": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/003_independent_sdk/early_verdict.json",
+    "sha256": "b437d901ac0ddd5fa326f3c68aaeadc74e87c6002ebb7147d5ac4e01c2d6a785",
+    "bytes": 1195
+  },
+  "physical_roles_extents": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/003_independent_sdk/physical_and_roles.json",
+    "sha256": "a8b098a8c262369f3275fdabe2123099bc7a09a4d8e513015e7087441e1b59a9",
+    "bytes": 17506
+  },
+  "current_stage_projection_inverse": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/003_independent_sdk/current_projection_and_stage.json",
+    "sha256": "22be02e56797c6a4ab17458ee5b58931da94490fff4edd4a45c82e19a7e5cbc5",
+    "bytes": 10916
+  },
+  "history": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/003_independent_sdk/history.json",
+    "sha256": "926d6b4cb96dcb27511beecf2ee0414bda207f12030a9addce2dfad4833d7307",
+    "bytes": 718
+  },
+  "author_history_and_seal_guards_preserved": [
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/003_author_review8/history_precision.json",
+      "sha256": "e6a35237598e3cf1bada5fe34c17031574a9d55dca5dc4274e1d20ac851cd9cb",
+      "bytes": 1238
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/003_author_review8/seal_stage_precision.json",
+      "sha256": "6827520074688f167ed99c639f047bb392627cc528ff62d9bb37877605744125",
+      "bytes": 720
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/003_author_review8/chronology.json",
+      "sha256": "bf407570f723914bb4a5a091c294630ae45ed5d8de5f78afbe3b0b430fd22d37",
+      "bytes": 2647
+    }
+  ],
+  "name_fixes": 0,
+  "reason_fixes": 0,
+  "new_receiver_requests": [],
+  "compiler_native_Git_cache_production_actions": 0,
+  "postgate_root_corroboration": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/003_independent_sdk/postgate_root_corroboration.json",
+    "sha256": "b051d649a7669bf7a9302e0386f2331173e5221a658c47ccc4acedf7a1321309",
+    "bytes": 796
+  },
+  "mandatory_peer_gate_schema_precision": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/003_independent_sdk/peer_gate_schema_precision.json",
+    "sha256": "e591701c54cb88507033e396907023076522c9361bc674eeb41436620671355d",
+    "bytes": 1582
+  }
+}

@@ -1,0 +1,357 @@
+{
+  "status": "PASS5_BOUNDED_ROLES9_EXPLICIT_HOLDS",
+  "complete_models_proof": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/003_author_review8/complete_models_ROM_and_storage_roles.json",
+    "sha256": "04fa51fce84babcf67a96a28340c3d76dcaf3716eca765e8529c605cf8445c3b",
+    "bytes": 100183
+  },
+  "original_PC_literal_loads": [
+    {
+      "owner": "data_ov013_021381c0",
+      "source": "Wireless_BuildSendPacket",
+      "module": "ov013",
+      "literal_site": 34815788,
+      "loads": [
+        {
+          "address": 34815624,
+          "word": "0xe59f209c",
+          "destination_register": 2,
+          "pool_site": 34815788
+        }
+      ],
+      "ambiguous": false
+    },
+    {
+      "owner": "data_ov013_021381dc",
+      "source": "WM_GetNextTgid",
+      "module": "ov013",
+      "literal_site": 34827204,
+      "loads": [
+        {
+          "address": 34827100,
+          "word": "0xe59f0060",
+          "destination_register": 0,
+          "pool_site": 34827204
+        },
+        {
+          "address": 34827144,
+          "word": "0xe59f1034",
+          "destination_register": 1,
+          "pool_site": 34827204
+        },
+        {
+          "address": 34827164,
+          "word": "0xe59f1020",
+          "destination_register": 1,
+          "pool_site": 34827204
+        }
+      ],
+      "ambiguous": false
+    },
+    {
+      "owner": "data_ov013_02138200",
+      "source": "Wireless_OpenMessageWindow",
+      "module": "ov013",
+      "literal_site": 34816252,
+      "loads": [
+        {
+          "address": 34816220,
+          "word": "0xe59f1018",
+          "destination_register": 1,
+          "pool_site": 34816252
+        }
+      ],
+      "ambiguous": false
+    },
+    {
+      "owner": "data_ov013_02138200",
+      "source": "Wireless_RunSessionTask",
+      "module": "ov013",
+      "literal_site": 34817584,
+      "loads": [
+        {
+          "address": 34816544,
+          "word": "0xe59f4408",
+          "destination_register": 4,
+          "pool_site": 34817584
+        }
+      ],
+      "ambiguous": false
+    },
+    {
+      "owner": "data_ov013_02138201",
+      "source": "Wireless_OpenMessageWindow",
+      "module": "ov013",
+      "literal_site": 34816248,
+      "loads": [
+        {
+          "address": 34816212,
+          "word": "0xe59f201c",
+          "destination_register": 2,
+          "pool_site": 34816248
+        }
+      ],
+      "ambiguous": false
+    },
+    {
+      "owner": "data_ov013_02138201",
+      "source": "Wireless_RunSessionTask",
+      "module": "ov013",
+      "literal_site": 34817580,
+      "loads": [
+        {
+          "address": 34816540,
+          "word": "0xe59fa408",
+          "destination_register": 10,
+          "pool_site": 34817580
+        }
+      ],
+      "ambiguous": false
+    },
+    {
+      "owner": "data_ov013_0213c250",
+      "source": "Wireless_AddFoundParent",
+      "module": "ov013",
+      "literal_site": 34812340,
+      "loads": [
+        {
+          "address": 34812064,
+          "word": "0xe59f210c",
+          "destination_register": 2,
+          "pool_site": 34812340
+        }
+      ],
+      "ambiguous": false
+    },
+    {
+      "owner": "data_ov013_0213c251",
+      "source": "Wireless_AddFoundParent",
+      "module": "ov013",
+      "literal_site": 34812336,
+      "loads": [
+        {
+          "address": 34812060,
+          "word": "0xe59f110c",
+          "destination_register": 1,
+          "pool_site": 34812336
+        }
+      ],
+      "ambiguous": false
+    },
+    {
+      "owner": "data_ov013_0213c252",
+      "source": "Wireless_AddFoundParent",
+      "module": "ov013",
+      "literal_site": 34812344,
+      "loads": [
+        {
+          "address": 34812068,
+          "word": "0xe59f010c",
+          "destination_register": 0,
+          "pool_site": 34812344
+        }
+      ],
+      "ambiguous": false
+    },
+    {
+      "owner": "data_ov013_0213c253",
+      "source": "Wireless_AddFoundParent",
+      "module": "ov013",
+      "literal_site": 34812348,
+      "loads": [
+        {
+          "address": 34812164,
+          "word": "0xe59f60b0",
+          "destination_register": 6,
+          "pool_site": 34812348
+        }
+      ],
+      "ambiguous": false
+    },
+    {
+      "owner": "data_ov013_0213c254",
+      "source": "Wireless_AddFoundParent",
+      "module": "ov013",
+      "literal_site": 34812352,
+      "loads": [
+        {
+          "address": 34812192,
+          "word": "0xe59f5098",
+          "destination_register": 5,
+          "pool_site": 34812352
+        }
+      ],
+      "ambiguous": false
+    },
+    {
+      "owner": "data_ov013_0213c255",
+      "source": "Wireless_AddFoundParent",
+      "module": "ov013",
+      "literal_site": 34812356,
+      "loads": [
+        {
+          "address": 34812220,
+          "word": "0xe59f4080",
+          "destination_register": 4,
+          "pool_site": 34812356
+        }
+      ],
+      "ambiguous": false
+    },
+    {
+      "owner": "data_ov013_0213e6c0",
+      "source": "WH_StateInInitialize",
+      "module": "ov013",
+      "literal_site": 34822812,
+      "loads": [
+        {
+          "address": 34822764,
+          "word": "0xe59f0028",
+          "destination_register": 0,
+          "pool_site": 34822812
+        }
+      ],
+      "ambiguous": false
+    },
+    {
+      "owner": "data_ov013_0213ebdc",
+      "source": "func_020cad48",
+      "module": "main",
+      "literal_site": 34385232,
+      "loads": [
+        {
+          "address": 34385224,
+          "word": "0xe59fc000",
+          "destination_register": 12,
+          "pool_site": 34385232
+        }
+      ],
+      "ambiguous": true
+    },
+    {
+      "owner": "data_ov013_0213ec1c",
+      "source": "func_020cad54",
+      "module": "main",
+      "literal_site": 34385244,
+      "loads": [
+        {
+          "address": 34385236,
+          "word": "0xe59fc000",
+          "destination_register": 12,
+          "pool_site": 34385244
+        }
+      ],
+      "ambiguous": true
+    },
+    {
+      "owner": "data_ov013_0213ec3c",
+      "source": "func_020cad60",
+      "module": "main",
+      "literal_site": 34385256,
+      "loads": [
+        {
+          "address": 34385248,
+          "word": "0xe59fc000",
+          "destination_register": 12,
+          "pool_site": 34385256
+        }
+      ],
+      "ambiguous": true
+    }
+  ],
+  "initialized_name": {
+    "existing_bytes": 8,
+    "first_zero_at": 5,
+    "unclassified_final_zero_bytes": 2,
+    "payload_not_reproduced": true,
+    "condition": "raw mode5/6 and pending source flag nonzero",
+    "destination": "packet offset10 byte array, existing extent22",
+    "protocol_or_game_identity_not_claimed": true
+  },
+  "TGID_counter": {
+    "storage_bits": 32,
+    "original_sentinel": 65536,
+    "seed_expression": "u16(t[2]+(t[1]<<8)) after RTC_GetTime returns0",
+    "increment": "u16(old+1)",
+    "return_bits": 16,
+    "RTC_failure_and_wrapping_preserved": true,
+    "uniqueness_or_synchronization_not_claimed": true
+  },
+  "message_toggle": {
+    "counter_bytes": 1,
+    "counter_read_as_signed_s8": true,
+    "threshold": 45,
+    "toggle_linked_storage_bytes": 3,
+    "toggle_accessed_prefix_bytes": 1,
+    "unknown_tail_bytes": 2,
+    "raw_forwarding_chain": [
+      "Wireless_RunSessionTask -> func_020539bc(handle,(u8)toggle)",
+      "Obj_FindById success -> func_02053980(object,raw operand)",
+      "kind0/1/2 -> original distinct targets; kind3 no call"
+    ],
+    "render_visibility_or_time_unit_not_claimed": true
+  },
+  "found_parent_views": {
+    "parent_base": 34849356,
+    "parent_linked_prefix_bytes": 4,
+    "comparison_offsets": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "stride": 192,
+    "whole_descriptor_copy_bytes": 192,
+    "no_bound_on_count_added": true,
+    "all_six_individual_labels_held": true,
+    "intrinsic_key_or_MAC_identity_not_inferred_from_comparison": true
+  },
+  "WM_work": {
+    "base": 34858688,
+    "linked_prefix_bytes": 1308,
+    "total_clear_operand": 3840,
+    "total_end": 34862528,
+    "DMA_operand": 1,
+    "validation": [
+      "original initialized flag",
+      "nonnull",
+      "DMA<=3",
+      "32-byte aligned base",
+      "PXI callback-ready"
+    ],
+    "retained_driver_pointer": true,
+    "carved_offsets": [
+      512,
+      1280,
+      3328,
+      3584
+    ],
+    "known_operations": [
+      "DC_InvalidateRange(base,total)",
+      "MI_DmaFill32(DMA,base,0,total)",
+      "stores original system pointers,callbacks,and raw DMA",
+      "separate message queue/FIFO buffers initialized without changing this label"
+    ],
+    "complete_prefix_type_or_full_work_extent_not_claimed": true,
+    "following_three_work_subdivisions_individually_held": true
+  },
+  "ambiguous_wrappers": {
+    "addresses": [
+      34859996,
+      34860060,
+      34860092
+    ],
+    "raw_tag": "overlays(3,13)",
+    "actual_C_targets": [
+      "WorldMap_StartMusicChange",
+      "WorldMap_IsMusicChangeComplete",
+      "WorldMap_SetAreaTextureVisible"
+    ],
+    "original_LDR_indirect_tail_dispatch_and_void_source_ABI_retained": true,
+    "work_clear_overlap_does_not_identify_each_internal_subdivision": true
+  },
+  "physical_kind_authority": "config kind + exact section placement, not nm letter N",
+  "no_new_types_prototypes_bounds_extents_fields_or_callback_ABI": true
+}

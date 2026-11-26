@@ -1,0 +1,20 @@
+{
+  "status": "PASS_ADDITIVE_OBSERVATION_CLASSIFICATION",
+  "original": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/003_author_review8/initial_physical_and_history.json",
+    "sha256": "6ca8cf254ecb993f28c53ade4d1ff68b7080efeba7c98566075d6869f488aed4",
+    "bytes": 89846
+  },
+  "effective": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/003_author_review8/complete_models_ROM_and_storage_roles.json",
+    "sha256": "04fa51fce84babcf67a96a28340c3d76dcaf3716eca765e8529c605cf8445c3b",
+    "bytes": 100183
+  },
+  "precision": "The initial direct_historical_primary_observations field included the current input ranking TSV because it tested only the kind and symbol columns. These fourteen input metadata rows are not prior decisions. The final scan also requires a recognized decision action and finds zero direct prior primary data decisions. Initial bytes are preserved; unrelated old history and all original holds remain unchanged.",
+  "effective_direct_prior_decisions": 0,
+  "canonical": {
+    "path": "docs/research/names/verified-2026-11-23.tsv",
+    "sha256": "c2c2453e743b681f165e904ebca875392a318f79a359b465779c23d4d3627c1f",
+    "bytes": 882543
+  }
+}

@@ -634,3 +634,12 @@ and [application receipt](ov013_wireless_functions_02_root_apply_receipt.json).
 The [second wireless function ROM gate](ov013_wireless_functions_02_full_gate.json)
 passed at `4a7dcec4`. The rebuilt ROM was byte-identical, with 25 source
 hashes, 13 function extents, and 411 data exports verified.
+
+The third OV013 wireless pass names five storage bases for the send
+packet, the TGID counter, message toggling, and WM work. The existing
+`0x51c` linked WM storage extent marks the start of a `0xf00`-byte work
+area. Nine labels remain held, including six coindexed found-parent
+views and three adjacent work-area subdivisions. All five affected C
+files matched. See the [reviewed table](ov013_wireless_data_03_peer_reviewed.tsv),
+[independent review](ov013_wireless_data_03_peer_verdict.json), and
+[application receipt](ov013_wireless_data_03_root_apply_receipt.json).

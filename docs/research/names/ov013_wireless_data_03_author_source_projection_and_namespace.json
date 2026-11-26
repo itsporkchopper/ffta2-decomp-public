@@ -1,0 +1,251 @@
+{
+  "status": "PASS5_ORDINARY_GLOBAL_ALIASES7711_PATHS_EXACT_INVERSE",
+  "table": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/003_author_review8/out.tsv",
+    "sha256": "308bfd1f031ea85b87a3f95b594f46481a7c55f1319c41127d42bf79128b1e36",
+    "bytes": 6120
+  },
+  "accepted_table": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/003_author_review8/accepted.tsv",
+    "sha256": "85b947d0877b0fae8574d590e839142604534231dda38d1ce2d14785448abaef",
+    "bytes": 2130
+  },
+  "held_table": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/003_author_review8/held.tsv",
+    "sha256": "577c1836826d81d2ff6c8feee0bebff5209a9d73e38a201f77bd8881f85af103",
+    "bytes": 3990
+  },
+  "production_manifest": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/003_author_review8/production_inputs.tsv",
+    "sha256": "a8f6fb36e660a92d74bc7f9d8af80846ba2f7b91bf2a11a883c9bce76d8aad09",
+    "bytes": 771918
+  },
+  "paths": 7711,
+  "effects": [
+    {
+      "path": "config/usa/arm9/overlays/ov013/symbols.txt",
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/003_author_review8/frozen/config/usa/arm9/overlays/ov013/symbols.txt",
+        "sha256": "a1f328ac975225c79c3b91134f1d69cf8ae5ad26fc66a1b8d3470c22983b4e6f",
+        "bytes": 11951
+      },
+      "before_sha256": "a1f328ac975225c79c3b91134f1d69cf8ae5ad26fc66a1b8d3470c22983b4e6f",
+      "after_sha256": "6eb0eb45cd2f67b1b972081bc0218be5ec7b12fe679506401dde6075b596c4f4",
+      "identifier_tokens": 5,
+      "exact_inverse": true
+    },
+    {
+      "path": "src/ov013/WH_StateInInitialize.c",
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/003_author_review8/frozen/src/ov013/WH_StateInInitialize.c",
+        "sha256": "3891a80872d905277147295588e708305e5344000b7fe87ef65f0a2e95a8912e",
+        "bytes": 445
+      },
+      "before_sha256": "3891a80872d905277147295588e708305e5344000b7fe87ef65f0a2e95a8912e",
+      "after_sha256": "9ca8fff82a3ff428eeb7f8737447dbdfcc9fbc65f09f83e4cf744090198536af",
+      "identifier_tokens": 2,
+      "exact_inverse": true
+    },
+    {
+      "path": "src/ov013/WM_GetNextTgid.c",
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/003_author_review8/frozen/src/ov013/WM_GetNextTgid.c",
+        "sha256": "c43eac857a6fe0cfdc79407c2944475b57fbd6e78bc0b3e631a7117a5384df0a",
+        "bytes": 421
+      },
+      "before_sha256": "c43eac857a6fe0cfdc79407c2944475b57fbd6e78bc0b3e631a7117a5384df0a",
+      "after_sha256": "d77ec3e0338b46e8d1afe64376e39cea66798f7b949261abc0d8a542ce58858f",
+      "identifier_tokens": 6,
+      "exact_inverse": true
+    },
+    {
+      "path": "src/ov013/Wireless_BuildSendPacket.c",
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/003_author_review8/frozen/src/ov013/Wireless_BuildSendPacket.c",
+        "sha256": "cc4be688bae54532f781243dbd254379698a21f1860e1cc1a7328e9d657833c2",
+        "bytes": 1640
+      },
+      "before_sha256": "cc4be688bae54532f781243dbd254379698a21f1860e1cc1a7328e9d657833c2",
+      "after_sha256": "72e66348b68bb0ba5b1007710b397876ad61c7dc60a75bff3b54814ee118e5d4",
+      "identifier_tokens": 3,
+      "exact_inverse": true
+    },
+    {
+      "path": "src/ov013/Wireless_OpenMessageWindow.c",
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/003_author_review8/frozen/src/ov013/Wireless_OpenMessageWindow.c",
+        "sha256": "e8cac35c22532227c17f96a9b62451eea28a930be6da776a272ed004e7cbed94",
+        "bytes": 1104
+      },
+      "before_sha256": "e8cac35c22532227c17f96a9b62451eea28a930be6da776a272ed004e7cbed94",
+      "after_sha256": "917a0e04dba1b019bcd5f1b9637beb4ba480811aaea7252c278763a8b1254638",
+      "identifier_tokens": 4,
+      "exact_inverse": true
+    },
+    {
+      "path": "src/ov013/Wireless_RunSessionTask.c",
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/003_author_review8/frozen/src/ov013/Wireless_RunSessionTask.c",
+        "sha256": "60a8fe09b663743843e0074f4f1c7f9f2bf58943064c7c39090914e29ff53793",
+        "bytes": 6892
+      },
+      "before_sha256": "60a8fe09b663743843e0074f4f1c7f9f2bf58943064c7c39090914e29ff53793",
+      "after_sha256": "4fdda2e76f1990afd3c0da07c2518d96f57fee33b43f138f3c5e8be830368345",
+      "identifier_tokens": 8,
+      "exact_inverse": true
+    }
+  ],
+  "C_files": 5,
+  "C_identifier_tokens": 23,
+  "config_files": 1,
+  "config_identifiers": 5,
+  "moves": 0,
+  "macro_captures": 0,
+  "macro_definition_changes": 0,
+  "sidecars": 0,
+  "all_comment_string_operator_constant_type_and_other_bytes_exact": true,
+  "all_15_certified_current_models_exact": true,
+  "nine_held_identifiers_unchanged": true,
+  "all_21_config_symbol_tables": [
+    {
+      "path": "config/usa/arm9/dtcm/symbols.txt",
+      "sha256": "2160f52dd780fbca8a2183374f9ffd29fd110a02ae4b6453de7a94505225da99",
+      "bytes": 1553
+    },
+    {
+      "path": "config/usa/arm9/itcm/symbols.txt",
+      "sha256": "b5e02ec54f624a5f237ea9f10e0d256c438ed1ac39ecd14e5b43ca4222c00023",
+      "bytes": 4266
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov000/symbols.txt",
+      "sha256": "ce424b3fc0c284f1db9d145dce35e892c907bec095088fed7a6916284a63133f",
+      "bytes": 5779
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov001/symbols.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov002/symbols.txt",
+      "sha256": "8f23c5fa41b5255f2109e3012830ba8d83d6fc259e0ab6433866e502a0913b28",
+      "bytes": 65
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov003/symbols.txt",
+      "sha256": "ccd9f1d0ed7ab71ac1597efd3d9a589f793200164999fb7c2524f84951a8f272",
+      "bytes": 11898
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov004/symbols.txt",
+      "sha256": "6c7dcd5fb5ad4d549d9a33e3dcfc42d463b1840d5e1386d7d7d7f023508bbb0c",
+      "bytes": 15171
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov005/symbols.txt",
+      "sha256": "a129500a624a337540c02f2c5925d2588a61b1058829b8cd4e9654cac1a3342b",
+      "bytes": 5950
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov006/symbols.txt",
+      "sha256": "0dabf45c8c9b4915b6b7e947f55f54c92fe1021dd8e2001d84ff438dd596d7f3",
+      "bytes": 4001
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov007/symbols.txt",
+      "sha256": "e1f5eb8d063a6a6a0d42be03a8178f87bff9553479205fc5781c0cc0416b73b7",
+      "bytes": 24011
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov008/symbols.txt",
+      "sha256": "e4d2a4c719096b2905682ba3a1d9801951f3aa4f5c4acda1a3d0fa5454b0dbbd",
+      "bytes": 7122
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov009/symbols.txt",
+      "sha256": "bc4fafe5c053083e75e4edb1a9dbacfb7d009a2be3b0d388e9c30097e5a854f1",
+      "bytes": 1929
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov010/symbols.txt",
+      "sha256": "82a3f428f0abff91dd4569cedf829af399d7fab2e2917184ecccdae7c99a8478",
+      "bytes": 1422
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov011/symbols.txt",
+      "sha256": "aa6155d577810b6e79031f7392f6a4b7ee727688cd8704c2a082ea6dea51bc40",
+      "bytes": 18166
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov012/symbols.txt",
+      "sha256": "b3ea09d721082e20cb2032c03ebb6431afa40bdf51a2617dbd698301a046adc3",
+      "bytes": 7170
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov013/symbols.txt",
+      "sha256": "a1f328ac975225c79c3b91134f1d69cf8ae5ad26fc66a1b8d3470c22983b4e6f",
+      "bytes": 11951
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov014/symbols.txt",
+      "sha256": "ee540f5808f841f60159f6c95fc716d1507a8a05bd0c76aa56e8fb2397edb4c4",
+      "bytes": 275
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov015/symbols.txt",
+      "sha256": "ce96cd56a7c4d9747e055c365641ae36c26f603ab86cc5f9505e2c1c8d30fc7a",
+      "bytes": 652
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov016/symbols.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov017/symbols.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "config/usa/arm9/symbols.txt",
+      "sha256": "3d673b4884951e8e6a764146a9eb91cf603c5a619aca10e14783ab87865679e9",
+      "bytes": 483259
+    }
+  ],
+  "casefold_collisions": 0,
+  "canonical_before_application": {
+    "path": "docs/research/names/verified-2026-11-23.tsv",
+    "sha256": "c2c2453e743b681f165e904ebca875392a318f79a359b465779c23d4d3627c1f",
+    "bytes": 882543
+  },
+  "registry_before_application": {
+    "path": "tools/renames.txt",
+    "sha256": "088d0cffedfa6bc08792d8e60e62075e650faaf67531e6e974759e80b932e27e",
+    "bytes": 174158
+  },
+  "direct_primary_history_rows": 0,
+  "rename_tool": {
+    "path": "tools/rename.py",
+    "sha256": "d0a58b903c17876cf633434698ff7e85fd83f8003fba93a77fd66bfa7c53c71c",
+    "bytes": 9643
+  },
+  "section_and_linked_inputs": [
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/pack001_linked_and_support.json",
+      "sha256": "80e51c4f4b0ad4a87966f45c9641f435d339989f1bb066ac21bd2f6311bd515f",
+      "bytes": 1631
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/linked_baseline_7da5c421.json",
+      "sha256": "3ca967c8b5238682a348c8e24f1f698bea4f2ff5d8fe1c1266a9699f0ac62d15",
+      "bytes": 41708
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/linked_baseline_1c7b72fa.json",
+      "sha256": "3585c45c40530bb372084cdfcf9410320fda1a1db6dbb73f0ebf115f7b3383fc",
+      "bytes": 41708
+    }
+  ],
+  "no_new_source_type_extent_boundary_native_compiler_Git_cache_actions": true
+}

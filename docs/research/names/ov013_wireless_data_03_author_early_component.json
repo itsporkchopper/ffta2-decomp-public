@@ -1,0 +1,82 @@
+{
+  "status": "FROZEN_EARLY5_KEEP9_HOLD_NO_PRODUCTION_APPROVAL",
+  "table": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/003_author_review8/early_out.tsv",
+    "sha256": "308bfd1f031ea85b87a3f95b594f46481a7c55f1319c41127d42bf79128b1e36",
+    "bytes": 6120
+  },
+  "supported": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/003_author_review8/early_supported.tsv",
+    "sha256": "85b947d0877b0fae8574d590e839142604534231dda38d1ce2d14785448abaef",
+    "bytes": 2130
+  },
+  "held": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/003_author_review8/early_held.tsv",
+    "sha256": "577c1836826d81d2ff6c8feee0bebff5209a9d73e38a201f77bd8881f85af103",
+    "bytes": 3990
+  },
+  "initial_source_capture": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/003_author_review8/initial_source_capture.json",
+    "sha256": "f4624def32b6019a32dce52751dfae2c1398ca5e9ce8c5850de830bdf576533d",
+    "bytes": 5308
+  },
+  "initial_physical_history": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/003_author_review8/initial_physical_and_history.json",
+    "sha256": "6ca8cf254ecb993f28c53ade4d1ff68b7080efeba7c98566075d6869f488aed4",
+    "bytes": 89846
+  },
+  "effective_counts": {
+    "candidates": 14,
+    "keep": 5,
+    "hold": 9,
+    "initialized_aliases": 2,
+    "BSS_aliases": 3
+  },
+  "work_storage_limits": {
+    "base": 34858688,
+    "existing_prefix_bytes": 1308,
+    "original_total_operand": 3840,
+    "total_end": 34862528,
+    "carved_addresses": [
+      34859200,
+      34859968,
+      34862016,
+      34862272
+    ],
+    "following_named_driver_base": 34862528,
+    "three_subdivisions_not_individually_named": true
+  },
+  "mandatory_qualifications": [
+    "Counter has no time unit or uniqueness guarantee.",
+    "Toggle storage has two unknown tail bytes and no visibility claim.",
+    "Name storage has two remaining zero bytes of unclassified purpose.",
+    "Six found-parent byte labels remain strided views, not independent arrays.",
+    "Three ambiguous numeric graph references do not establish wireless roles.",
+    "WM prefix alias is ordinary; total0xf00 work span does not alter linked1308-byte owner."
+  ],
+  "new_native_support_needs": [],
+  "native_support_authorities": [
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/pack003_receivers_and_current_fifo/receipt.json",
+      "sha256": "2b006b2e301f559376c03ab55cc21092dc352b7d4ef4f585e69bf2c92360da80",
+      "bytes": 5287
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/pack003_decisive2/receipt.json",
+      "sha256": "48edb55fe7651cdc7c0609e3e35d7718c7e2063b2f9cea5bf50dc77a82d6c098",
+      "bytes": 1123
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/pack003_forwarded_decisive2/receipt.json",
+      "sha256": "94902183ba04712d743851ea4aa60375637a65b3e2a4fc664a96144340a4e055",
+      "bytes": 1125
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/pack003_wm_init_core/receipt.json",
+      "sha256": "eeb2b06d23698125886025c2599ad4917f59cba66bbd6a3bc3ff5104d59897b1",
+      "bytes": 638
+    }
+  ],
+  "new_source_types_extents_boundaries_native_compiler_Git_cache_actions": 0,
+  "final_enclosure_and_independent_peer_pending": true
+}

@@ -1,0 +1,10 @@
+{
+  "status": "UNCHANGED_ACCEPTED_BYTES_AND_NATIVE_OUTPUTS_CONFIRMED_AGAINST_FINAL_VERDICT",
+  "first_pass_verdict_sha256": "05164dfea23b3e0ba11ec608c6f062ae0292b7e6874437306371b06facd6f29a",
+  "application_receipt_sha256": "c392636e4b2dee2140346d225b418ddf1cfc8344bf979344bbd715a48d33d98c",
+  "final_independent_PASS_sha256": "cceea042879c062b0289a40f346fa4c94e5489b7a379e13b176622428bc99d4d",
+  "accepted_table_sha256": "85b947d0877b0fae8574d590e839142604534231dda38d1ce2d14785448abaef",
+  "identical_accepted_rows": 5,
+  "exact_native_sources": 5,
+  "rebased_projection_sha256": "3783782465dd85a45e74e7a56a48dd7dd93351fcb01708d442f81dc59df0f728"
+}

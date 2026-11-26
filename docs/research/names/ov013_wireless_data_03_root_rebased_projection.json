@@ -1,0 +1,54 @@
+{
+  "head": "4a7dcec4a5622f35cde24491bfb53ff825efeb01",
+  "table_sha256": "308bfd1f031ea85b87a3f95b594f46481a7c55f1319c41127d42bf79128b1e36",
+  "effects": {
+    "config/usa/arm9/overlays/ov013/symbols.txt": {
+      "before": "4d328a536953b2c4310873829a84310f79cb905d192a014a2a47b78d6e555557",
+      "after": "b8a4a2ea305d79a007c969467f42ff6ce127ab94b47d241c393cf970be4b5b3e",
+      "tokens": 5
+    },
+    "src/ov013/WH_StateInInitialize.c": {
+      "before": "3891a80872d905277147295588e708305e5344000b7fe87ef65f0a2e95a8912e",
+      "after": "9ca8fff82a3ff428eeb7f8737447dbdfcc9fbc65f09f83e4cf744090198536af",
+      "tokens": 2
+    },
+    "src/ov013/WM_GetNextTgid.c": {
+      "before": "c43eac857a6fe0cfdc79407c2944475b57fbd6e78bc0b3e631a7117a5384df0a",
+      "after": "d77ec3e0338b46e8d1afe64376e39cea66798f7b949261abc0d8a542ce58858f",
+      "tokens": 6
+    },
+    "src/ov013/Wireless_BuildSendPacket.c": {
+      "before": "cc4be688bae54532f781243dbd254379698a21f1860e1cc1a7328e9d657833c2",
+      "after": "72e66348b68bb0ba5b1007710b397876ad61c7dc60a75bff3b54814ee118e5d4",
+      "tokens": 3
+    },
+    "src/ov013/Wireless_OpenMessageWindow.c": {
+      "before": "e8cac35c22532227c17f96a9b62451eea28a930be6da776a272ed004e7cbed94",
+      "after": "917a0e04dba1b019bcd5f1b9637beb4ba480811aaea7252c278763a8b1254638",
+      "tokens": 4
+    },
+    "src/ov013/Wireless_RunSessionTask.c": {
+      "before": "60a8fe09b663743843e0074f4f1c7f9f2bf58943064c7c39090914e29ff53793",
+      "after": "4fdda2e76f1990afd3c0da07c2518d96f57fee33b43f138f3c5e8be830368345",
+      "tokens": 8
+    }
+  },
+  "linked_data": {
+    "data_ov013_021381c0": [
+      "021381c0 00000008 N data_ov013_021381c0"
+    ],
+    "data_ov013_021381dc": [
+      "021381dc 00000004 N data_ov013_021381dc"
+    ],
+    "data_ov013_02138200": [
+      "02138200 00000001 N data_ov013_02138200"
+    ],
+    "data_ov013_02138201": [
+      "02138201 00000003 N data_ov013_02138201"
+    ],
+    "data_ov013_0213e6c0": [
+      "0213e6c0 0000051c N data_ov013_0213e6c0"
+    ]
+  },
+  "prior_canonical_rows": []
+}

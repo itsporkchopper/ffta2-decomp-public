@@ -1,0 +1,256 @@
+{
+  "status": "PASS6_PATH28_IDENTIFIERS_COMPOSED_WITH_ACTUAL_GATED_PACK002",
+  "effects": [
+    {
+      "path": "config/usa/arm9/overlays/ov013/symbols.txt",
+      "original_before": "a1f328ac975225c79c3b91134f1d69cf8ae5ad26fc66a1b8d3470c22983b4e6f",
+      "original_after": "6eb0eb45cd2f67b1b972081bc0218be5ec7b12fe679506401dde6075b596c4f4",
+      "current_before": "4d328a536953b2c4310873829a84310f79cb905d192a014a2a47b78d6e555557",
+      "current_after": "b8a4a2ea305d79a007c969467f42ff6ce127ab94b47d241c393cf970be4b5b3e",
+      "tokens": 5,
+      "inverse_exact": true,
+      "function_alias_composition_commutes": true
+    },
+    {
+      "path": "src/ov013/WH_StateInInitialize.c",
+      "original_before": "3891a80872d905277147295588e708305e5344000b7fe87ef65f0a2e95a8912e",
+      "original_after": "9ca8fff82a3ff428eeb7f8737447dbdfcc9fbc65f09f83e4cf744090198536af",
+      "current_before": "3891a80872d905277147295588e708305e5344000b7fe87ef65f0a2e95a8912e",
+      "current_after": "9ca8fff82a3ff428eeb7f8737447dbdfcc9fbc65f09f83e4cf744090198536af",
+      "tokens": 2,
+      "inverse_exact": true,
+      "function_alias_composition_commutes": true
+    },
+    {
+      "path": "src/ov013/WM_GetNextTgid.c",
+      "original_before": "c43eac857a6fe0cfdc79407c2944475b57fbd6e78bc0b3e631a7117a5384df0a",
+      "original_after": "d77ec3e0338b46e8d1afe64376e39cea66798f7b949261abc0d8a542ce58858f",
+      "current_before": "c43eac857a6fe0cfdc79407c2944475b57fbd6e78bc0b3e631a7117a5384df0a",
+      "current_after": "d77ec3e0338b46e8d1afe64376e39cea66798f7b949261abc0d8a542ce58858f",
+      "tokens": 6,
+      "inverse_exact": true,
+      "function_alias_composition_commutes": true
+    },
+    {
+      "path": "src/ov013/Wireless_BuildSendPacket.c",
+      "original_before": "cc4be688bae54532f781243dbd254379698a21f1860e1cc1a7328e9d657833c2",
+      "original_after": "72e66348b68bb0ba5b1007710b397876ad61c7dc60a75bff3b54814ee118e5d4",
+      "current_before": "cc4be688bae54532f781243dbd254379698a21f1860e1cc1a7328e9d657833c2",
+      "current_after": "72e66348b68bb0ba5b1007710b397876ad61c7dc60a75bff3b54814ee118e5d4",
+      "tokens": 3,
+      "inverse_exact": true,
+      "function_alias_composition_commutes": true
+    },
+    {
+      "path": "src/ov013/Wireless_OpenMessageWindow.c",
+      "original_before": "e8cac35c22532227c17f96a9b62451eea28a930be6da776a272ed004e7cbed94",
+      "original_after": "917a0e04dba1b019bcd5f1b9637beb4ba480811aaea7252c278763a8b1254638",
+      "current_before": "e8cac35c22532227c17f96a9b62451eea28a930be6da776a272ed004e7cbed94",
+      "current_after": "917a0e04dba1b019bcd5f1b9637beb4ba480811aaea7252c278763a8b1254638",
+      "tokens": 4,
+      "inverse_exact": true,
+      "function_alias_composition_commutes": true
+    },
+    {
+      "path": "src/ov013/Wireless_RunSessionTask.c",
+      "original_before": "60a8fe09b663743843e0074f4f1c7f9f2bf58943064c7c39090914e29ff53793",
+      "original_after": "4fdda2e76f1990afd3c0da07c2518d96f57fee33b43f138f3c5e8be830368345",
+      "current_before": "60a8fe09b663743843e0074f4f1c7f9f2bf58943064c7c39090914e29ff53793",
+      "current_after": "4fdda2e76f1990afd3c0da07c2518d96f57fee33b43f138f3c5e8be830368345",
+      "tokens": 8,
+      "inverse_exact": true,
+      "function_alias_composition_commutes": true
+    }
+  ],
+  "root_original_preflight": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov013_wireless_remaining_01/pack003_early_root_projection.json",
+    "sha256": "e25956dea09d1942d0191164c4fa09c8a3a0cbbe980aa7b20ad75cb1d6ee97da"
+  },
+  "author_actual_stage_bridge": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/003_author_review8/pack002_current_stage_bridge.json",
+    "sha256": "c04427131db3e6d99f0e6ce2d14ef398c27ff60b9bb22280a472ec43477bb0d1"
+  },
+  "actual_root_Pack002_apply": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov013_wireless_remaining_01/root_pack002_apply/receipt.json",
+    "sha256": "2c3c2265829aa7a8ec39936c64d6b0ec3a73eab956da3780bbeaa9d3591eb2b6"
+  },
+  "actual_root_Pack002_full_gate": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov013_wireless_remaining_01/pack002_functions_full_gate.json",
+    "sha256": "164d0a42a4eab2134a880f14c0cd51e9227056e6a2686b18069155ae76acecec"
+  },
+  "actual_main": "4a7dcec4a5622f35cde24491bfb53ff825efeb01",
+  "all15_current_source_bridges": [
+    {
+      "owner": "WH_StateInInitialize",
+      "original": {
+        "path": "src/ov013/WH_StateInInitialize.c",
+        "sha256": "3891a80872d905277147295588e708305e5344000b7fe87ef65f0a2e95a8912e",
+        "bytes": 445
+      },
+      "current_sha256": "3891a80872d905277147295588e708305e5344000b7fe87ef65f0a2e95a8912e",
+      "function_identifiers": 0,
+      "actual_new_native_source_authority": false
+    },
+    {
+      "owner": "WM_GetNextTgid",
+      "original": {
+        "path": "src/ov013/WM_GetNextTgid.c",
+        "sha256": "c43eac857a6fe0cfdc79407c2944475b57fbd6e78bc0b3e631a7117a5384df0a",
+        "bytes": 421
+      },
+      "current_sha256": "c43eac857a6fe0cfdc79407c2944475b57fbd6e78bc0b3e631a7117a5384df0a",
+      "function_identifiers": 0,
+      "actual_new_native_source_authority": false
+    },
+    {
+      "owner": "Wireless_AddFoundParent",
+      "original": {
+        "path": "src/ov013/Wireless_AddFoundParent.c",
+        "sha256": "fc3d5bc829bc7175f6c7d8212cf60aae25e5ffba798fec7b2186b833d52c1865",
+        "bytes": 1376
+      },
+      "current_sha256": "fc3d5bc829bc7175f6c7d8212cf60aae25e5ffba798fec7b2186b833d52c1865",
+      "function_identifiers": 0,
+      "actual_new_native_source_authority": false
+    },
+    {
+      "owner": "Wireless_BuildSendPacket",
+      "original": {
+        "path": "src/ov013/Wireless_BuildSendPacket.c",
+        "sha256": "cc4be688bae54532f781243dbd254379698a21f1860e1cc1a7328e9d657833c2",
+        "bytes": 1640
+      },
+      "current_sha256": "cc4be688bae54532f781243dbd254379698a21f1860e1cc1a7328e9d657833c2",
+      "function_identifiers": 0,
+      "actual_new_native_source_authority": false
+    },
+    {
+      "owner": "Wireless_OpenMessageWindow",
+      "original": {
+        "path": "src/ov013/Wireless_OpenMessageWindow.c",
+        "sha256": "e8cac35c22532227c17f96a9b62451eea28a930be6da776a272ed004e7cbed94",
+        "bytes": 1104
+      },
+      "current_sha256": "e8cac35c22532227c17f96a9b62451eea28a930be6da776a272ed004e7cbed94",
+      "function_identifiers": 0,
+      "actual_new_native_source_authority": false
+    },
+    {
+      "owner": "Wireless_RunSessionTask",
+      "original": {
+        "path": "src/ov013/Wireless_RunSessionTask.c",
+        "sha256": "60a8fe09b663743843e0074f4f1c7f9f2bf58943064c7c39090914e29ff53793",
+        "bytes": 6892
+      },
+      "current_sha256": "60a8fe09b663743843e0074f4f1c7f9f2bf58943064c7c39090914e29ff53793",
+      "function_identifiers": 0,
+      "actual_new_native_source_authority": false
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "original": {
+        "path": "src/ov013/WmReceiveFifo.c",
+        "sha256": "dd0dc5475fae1cb9cdbe64e6522b5deec5e02330c70cef4156a2de3dad9df31d",
+        "bytes": 5354
+      },
+      "current_sha256": "b50870cb920f1dd61adb72b6fb33b533e1e4f4c20608bc650a8c005968b5cdd3",
+      "function_identifiers": 2,
+      "actual_new_native_source_authority": true
+    },
+    {
+      "owner": "func_020cad48",
+      "original": {
+        "path": "src/main/func_020cad48.c",
+        "sha256": "9216059be6f3dd813966d5f1d0e41627c0d9f42f3ec24311f95cbf0ede7a97ab",
+        "bytes": 126
+      },
+      "current_sha256": "9216059be6f3dd813966d5f1d0e41627c0d9f42f3ec24311f95cbf0ede7a97ab",
+      "function_identifiers": 0,
+      "actual_new_native_source_authority": false
+    },
+    {
+      "owner": "func_020cad54",
+      "original": {
+        "path": "src/main/func_020cad54.c",
+        "sha256": "f20f4d72e27fefb830a5afed950f3f5cc13a72e21c728e1a41f80d49d7f5c0da",
+        "bytes": 136
+      },
+      "current_sha256": "f20f4d72e27fefb830a5afed950f3f5cc13a72e21c728e1a41f80d49d7f5c0da",
+      "function_identifiers": 0,
+      "actual_new_native_source_authority": false
+    },
+    {
+      "owner": "func_020cad60",
+      "original": {
+        "path": "src/main/func_020cad60.c",
+        "sha256": "b4b8dd30060620f6e1712f62cb5d58b407b9f7cda2fd12f4ce290e309c383e99",
+        "bytes": 136
+      },
+      "current_sha256": "b4b8dd30060620f6e1712f62cb5d58b407b9f7cda2fd12f4ce290e309c383e99",
+      "function_identifiers": 0,
+      "actual_new_native_source_authority": false
+    },
+    {
+      "owner": "WM_Initialize",
+      "original": {
+        "path": "src/ov013/WM_Initialize.c",
+        "sha256": "c0736f8f3c6eb5e99e5e5dcef27bb4545c00acb9f40181e81d1b30afe5d4cdce",
+        "bytes": 562
+      },
+      "current_sha256": "c0736f8f3c6eb5e99e5e5dcef27bb4545c00acb9f40181e81d1b30afe5d4cdce",
+      "function_identifiers": 0,
+      "actual_new_native_source_authority": false
+    },
+    {
+      "owner": "func_020539bc",
+      "original": {
+        "path": "src/main/func_020539bc.c",
+        "sha256": "1619b3ab1b40a5b6e3706ac72fe233f61f688aafc584efe91fc1be49295c59c0",
+        "bytes": 355
+      },
+      "current_sha256": "1619b3ab1b40a5b6e3706ac72fe233f61f688aafc584efe91fc1be49295c59c0",
+      "function_identifiers": 0,
+      "actual_new_native_source_authority": false
+    },
+    {
+      "owner": "WM_Init",
+      "original": {
+        "path": "src/ov013/WM_Init.c",
+        "sha256": "e8d5b8333650b659b8b73db0cef36207a2ec699589baed2317ee6611aaa16725",
+        "bytes": 257
+      },
+      "current_sha256": "e8d5b8333650b659b8b73db0cef36207a2ec699589baed2317ee6611aaa16725",
+      "function_identifiers": 0,
+      "actual_new_native_source_authority": false
+    },
+    {
+      "owner": "func_02053980",
+      "original": {
+        "path": "src/main/func_02053980.c",
+        "sha256": "f05245e43111eb1adb3a4e534210ad9c7806f81c8d138f92e61e433448be6ccb",
+        "bytes": 533
+      },
+      "current_sha256": "f05245e43111eb1adb3a4e534210ad9c7806f81c8d138f92e61e433448be6ccb",
+      "function_identifiers": 0,
+      "actual_new_native_source_authority": false
+    },
+    {
+      "owner": "WmInitCore",
+      "original": {
+        "path": "src/ov013/WmInitCore.c",
+        "sha256": "3a07408e3defadb83145a341acbd14cb5bf8d7c3848801825d5f93e46655a7f0",
+        "bytes": 2488
+      },
+      "current_sha256": "fa71afa76b79ba75bd41fe0640e0f27559d6fd299ad2eaacb76156bd3c3521aa",
+      "function_identifiers": 2,
+      "actual_new_native_source_authority": true
+    }
+  ],
+  "selected5_C_owners_byte_exact": true,
+  "post_function_alias_config_preimage_separate_from_old_capture": true,
+  "moves": 0,
+  "boundaries": 0,
+  "macro_captures": 0,
+  "sidecars": 0,
+  "no_new_compiler_native_actions": true
+}

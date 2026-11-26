@@ -1,0 +1,592 @@
+{
+  "status": "PASS5_SUPPORTED9_HELD14_LINKED_EXTENTS",
+  "source_native_input_pins": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/003_independent_sdk/input_pins.json",
+    "sha256": "ce77edc7621838b25c20d85993c3de1bdb31a6414e52cb9e1af4031fa472dda7",
+    "bytes": 4218
+  },
+  "fifteen_original_complete_model_envelopes_verified": [
+    "WH_StateInInitialize",
+    "WM_GetNextTgid",
+    "Wireless_AddFoundParent",
+    "Wireless_BuildSendPacket",
+    "Wireless_OpenMessageWindow",
+    "Wireless_RunSessionTask",
+    "WmReceiveFifo",
+    "func_020cad48",
+    "func_020cad54",
+    "func_020cad60",
+    "WM_Initialize",
+    "func_020539bc",
+    "WM_Init",
+    "func_02053980",
+    "WmInitCore"
+  ],
+  "21original_images": true,
+  "outgoing_qualified160_physical157": true,
+  "all14_targets_16_qualified_literals": [
+    {
+      "owner": "data_ov013_021381c0",
+      "address": 34832832,
+      "bytes": 8,
+      "kind": "data",
+      "linked_record": "021381c0 00000008 N data_ov013_021381c0",
+      "incoming": [
+        {
+          "source": "Wireless_BuildSendPacket",
+          "module": "ov013",
+          "site": 34815788,
+          "word": "0x21381c0",
+          "target_module": "ov013",
+          "target": "data_ov013_021381c0",
+          "addend": 0,
+          "ambiguous": false,
+          "raw_qualified_relocation": "from:0x02133f2c kind:load to:0x021381c0 module:overlay(13)",
+          "wireless_storage_role_proved_by_this_reference": true
+        }
+      ],
+      "disposition": "keep"
+    },
+    {
+      "owner": "data_ov013_021381dc",
+      "address": 34832860,
+      "bytes": 4,
+      "kind": "data",
+      "linked_record": "021381dc 00000004 N data_ov013_021381dc",
+      "incoming": [
+        {
+          "source": "WM_GetNextTgid",
+          "module": "ov013",
+          "site": 34827204,
+          "word": "0x21381dc",
+          "target_module": "ov013",
+          "target": "data_ov013_021381dc",
+          "addend": 0,
+          "ambiguous": false,
+          "raw_qualified_relocation": "from:0x02136bc4 kind:load to:0x021381dc module:overlay(13)",
+          "wireless_storage_role_proved_by_this_reference": true
+        }
+      ],
+      "disposition": "keep"
+    },
+    {
+      "owner": "data_ov013_02138200",
+      "address": 34832896,
+      "bytes": 1,
+      "kind": "bss",
+      "linked_record": "02138200 00000001 N data_ov013_02138200",
+      "incoming": [
+        {
+          "source": "Wireless_OpenMessageWindow",
+          "module": "ov013",
+          "site": 34816252,
+          "word": "0x2138200",
+          "target_module": "ov013",
+          "target": "data_ov013_02138200",
+          "addend": 0,
+          "ambiguous": false,
+          "raw_qualified_relocation": "from:0x021340fc kind:load to:0x02138200 module:overlay(13)",
+          "wireless_storage_role_proved_by_this_reference": true
+        },
+        {
+          "source": "Wireless_RunSessionTask",
+          "module": "ov013",
+          "site": 34817584,
+          "word": "0x2138200",
+          "target_module": "ov013",
+          "target": "data_ov013_02138200",
+          "addend": 0,
+          "ambiguous": false,
+          "raw_qualified_relocation": "from:0x02134630 kind:load to:0x02138200 module:overlay(13)",
+          "wireless_storage_role_proved_by_this_reference": true
+        }
+      ],
+      "disposition": "keep"
+    },
+    {
+      "owner": "data_ov013_02138201",
+      "address": 34832897,
+      "bytes": 3,
+      "kind": "bss",
+      "linked_record": "02138201 00000003 N data_ov013_02138201",
+      "incoming": [
+        {
+          "source": "Wireless_OpenMessageWindow",
+          "module": "ov013",
+          "site": 34816248,
+          "word": "0x2138201",
+          "target_module": "ov013",
+          "target": "data_ov013_02138201",
+          "addend": 0,
+          "ambiguous": false,
+          "raw_qualified_relocation": "from:0x021340f8 kind:load to:0x02138201 module:overlay(13)",
+          "wireless_storage_role_proved_by_this_reference": true
+        },
+        {
+          "source": "Wireless_RunSessionTask",
+          "module": "ov013",
+          "site": 34817580,
+          "word": "0x2138201",
+          "target_module": "ov013",
+          "target": "data_ov013_02138201",
+          "addend": 0,
+          "ambiguous": false,
+          "raw_qualified_relocation": "from:0x0213462c kind:load to:0x02138201 module:overlay(13)",
+          "wireless_storage_role_proved_by_this_reference": true
+        }
+      ],
+      "disposition": "keep"
+    },
+    {
+      "owner": "data_ov013_0213c250",
+      "address": 34849360,
+      "bytes": 1,
+      "kind": "bss",
+      "linked_record": "0213c250 00000001 N data_ov013_0213c250",
+      "incoming": [
+        {
+          "source": "Wireless_AddFoundParent",
+          "module": "ov013",
+          "site": 34812340,
+          "word": "0x213c250",
+          "target_module": "ov013",
+          "target": "data_ov013_0213c250",
+          "addend": 0,
+          "ambiguous": false,
+          "raw_qualified_relocation": "from:0x021331b4 kind:load to:0x0213c250 module:overlay(13)",
+          "wireless_storage_role_proved_by_this_reference": true
+        }
+      ],
+      "disposition": "hold"
+    },
+    {
+      "owner": "data_ov013_0213c251",
+      "address": 34849361,
+      "bytes": 1,
+      "kind": "bss",
+      "linked_record": "0213c251 00000001 N data_ov013_0213c251",
+      "incoming": [
+        {
+          "source": "Wireless_AddFoundParent",
+          "module": "ov013",
+          "site": 34812336,
+          "word": "0x213c251",
+          "target_module": "ov013",
+          "target": "data_ov013_0213c251",
+          "addend": 0,
+          "ambiguous": false,
+          "raw_qualified_relocation": "from:0x021331b0 kind:load to:0x0213c251 module:overlay(13)",
+          "wireless_storage_role_proved_by_this_reference": true
+        }
+      ],
+      "disposition": "hold"
+    },
+    {
+      "owner": "data_ov013_0213c252",
+      "address": 34849362,
+      "bytes": 1,
+      "kind": "bss",
+      "linked_record": "0213c252 00000001 N data_ov013_0213c252",
+      "incoming": [
+        {
+          "source": "Wireless_AddFoundParent",
+          "module": "ov013",
+          "site": 34812344,
+          "word": "0x213c252",
+          "target_module": "ov013",
+          "target": "data_ov013_0213c252",
+          "addend": 0,
+          "ambiguous": false,
+          "raw_qualified_relocation": "from:0x021331b8 kind:load to:0x0213c252 module:overlay(13)",
+          "wireless_storage_role_proved_by_this_reference": true
+        }
+      ],
+      "disposition": "hold"
+    },
+    {
+      "owner": "data_ov013_0213c253",
+      "address": 34849363,
+      "bytes": 1,
+      "kind": "bss",
+      "linked_record": "0213c253 00000001 N data_ov013_0213c253",
+      "incoming": [
+        {
+          "source": "Wireless_AddFoundParent",
+          "module": "ov013",
+          "site": 34812348,
+          "word": "0x213c253",
+          "target_module": "ov013",
+          "target": "data_ov013_0213c253",
+          "addend": 0,
+          "ambiguous": false,
+          "raw_qualified_relocation": "from:0x021331bc kind:load to:0x0213c253 module:overlay(13)",
+          "wireless_storage_role_proved_by_this_reference": true
+        }
+      ],
+      "disposition": "hold"
+    },
+    {
+      "owner": "data_ov013_0213c254",
+      "address": 34849364,
+      "bytes": 1,
+      "kind": "bss",
+      "linked_record": "0213c254 00000001 N data_ov013_0213c254",
+      "incoming": [
+        {
+          "source": "Wireless_AddFoundParent",
+          "module": "ov013",
+          "site": 34812352,
+          "word": "0x213c254",
+          "target_module": "ov013",
+          "target": "data_ov013_0213c254",
+          "addend": 0,
+          "ambiguous": false,
+          "raw_qualified_relocation": "from:0x021331c0 kind:load to:0x0213c254 module:overlay(13)",
+          "wireless_storage_role_proved_by_this_reference": true
+        }
+      ],
+      "disposition": "hold"
+    },
+    {
+      "owner": "data_ov013_0213c255",
+      "address": 34849365,
+      "bytes": 3831,
+      "kind": "bss",
+      "linked_record": "0213c255 00000ef7 N data_ov013_0213c255",
+      "incoming": [
+        {
+          "source": "Wireless_AddFoundParent",
+          "module": "ov013",
+          "site": 34812356,
+          "word": "0x213c255",
+          "target_module": "ov013",
+          "target": "data_ov013_0213c255",
+          "addend": 0,
+          "ambiguous": false,
+          "raw_qualified_relocation": "from:0x021331c4 kind:load to:0x0213c255 module:overlay(13)",
+          "wireless_storage_role_proved_by_this_reference": true
+        }
+      ],
+      "disposition": "hold"
+    },
+    {
+      "owner": "data_ov013_0213e6c0",
+      "address": 34858688,
+      "bytes": 1308,
+      "kind": "bss",
+      "linked_record": "0213e6c0 0000051c N data_ov013_0213e6c0",
+      "incoming": [
+        {
+          "source": "WH_StateInInitialize",
+          "module": "ov013",
+          "site": 34822812,
+          "word": "0x213e6c0",
+          "target_module": "ov013",
+          "target": "data_ov013_0213e6c0",
+          "addend": 0,
+          "ambiguous": false,
+          "raw_qualified_relocation": "from:0x02135a9c kind:load to:0x0213e6c0 module:overlay(13)",
+          "wireless_storage_role_proved_by_this_reference": true
+        }
+      ],
+      "disposition": "keep"
+    },
+    {
+      "owner": "data_ov013_0213ebdc",
+      "address": 34859996,
+      "bytes": 64,
+      "kind": "bss",
+      "linked_record": "0213ebdc 00000040 N data_ov013_0213ebdc",
+      "incoming": [
+        {
+          "source": "func_020cad48",
+          "module": "main",
+          "site": 34385232,
+          "word": "0x213ebdc",
+          "target_module": "ov013",
+          "target": "data_ov013_0213ebdc",
+          "addend": 0,
+          "ambiguous": true,
+          "raw_qualified_relocation": "from:0x020cad50 kind:load to:0x0213ebdc module:overlays(3,13)",
+          "wireless_storage_role_proved_by_this_reference": false
+        }
+      ],
+      "disposition": "hold"
+    },
+    {
+      "owner": "data_ov013_0213ec1c",
+      "address": 34860060,
+      "bytes": 32,
+      "kind": "bss",
+      "linked_record": "0213ec1c 00000020 N data_ov013_0213ec1c",
+      "incoming": [
+        {
+          "source": "func_020cad54",
+          "module": "main",
+          "site": 34385244,
+          "word": "0x213ec1c",
+          "target_module": "ov013",
+          "target": "data_ov013_0213ec1c",
+          "addend": 0,
+          "ambiguous": true,
+          "raw_qualified_relocation": "from:0x020cad5c kind:load to:0x0213ec1c module:overlays(3,13)",
+          "wireless_storage_role_proved_by_this_reference": false
+        }
+      ],
+      "disposition": "hold"
+    },
+    {
+      "owner": "data_ov013_0213ec3c",
+      "address": 34860092,
+      "bytes": 2436,
+      "kind": "bss",
+      "linked_record": "0213ec3c 00000984 N data_ov013_0213ec3c",
+      "incoming": [
+        {
+          "source": "func_020cad60",
+          "module": "main",
+          "site": 34385256,
+          "word": "0x213ec3c",
+          "target_module": "ov013",
+          "target": "data_ov013_0213ec3c",
+          "addend": 0,
+          "ambiguous": true,
+          "raw_qualified_relocation": "from:0x020cad68 kind:load to:0x0213ec3c module:overlays(3,13)",
+          "wireless_storage_role_proved_by_this_reference": false
+        }
+      ],
+      "disposition": "hold"
+    }
+  ],
+  "all_PC_literal_loads_decoded": [
+    {
+      "address": 34815624,
+      "word": "0xe59f209c",
+      "destination_register": 2,
+      "pool_site": 34815788,
+      "owner": "data_ov013_021381c0",
+      "module": "ov013"
+    },
+    {
+      "address": 34827100,
+      "word": "0xe59f0060",
+      "destination_register": 0,
+      "pool_site": 34827204,
+      "owner": "data_ov013_021381dc",
+      "module": "ov013"
+    },
+    {
+      "address": 34827144,
+      "word": "0xe59f1034",
+      "destination_register": 1,
+      "pool_site": 34827204,
+      "owner": "data_ov013_021381dc",
+      "module": "ov013"
+    },
+    {
+      "address": 34827164,
+      "word": "0xe59f1020",
+      "destination_register": 1,
+      "pool_site": 34827204,
+      "owner": "data_ov013_021381dc",
+      "module": "ov013"
+    },
+    {
+      "address": 34816220,
+      "word": "0xe59f1018",
+      "destination_register": 1,
+      "pool_site": 34816252,
+      "owner": "data_ov013_02138200",
+      "module": "ov013"
+    },
+    {
+      "address": 34816544,
+      "word": "0xe59f4408",
+      "destination_register": 4,
+      "pool_site": 34817584,
+      "owner": "data_ov013_02138200",
+      "module": "ov013"
+    },
+    {
+      "address": 34816212,
+      "word": "0xe59f201c",
+      "destination_register": 2,
+      "pool_site": 34816248,
+      "owner": "data_ov013_02138201",
+      "module": "ov013"
+    },
+    {
+      "address": 34816540,
+      "word": "0xe59fa408",
+      "destination_register": 10,
+      "pool_site": 34817580,
+      "owner": "data_ov013_02138201",
+      "module": "ov013"
+    },
+    {
+      "address": 34812064,
+      "word": "0xe59f210c",
+      "destination_register": 2,
+      "pool_site": 34812340,
+      "owner": "data_ov013_0213c250",
+      "module": "ov013"
+    },
+    {
+      "address": 34812060,
+      "word": "0xe59f110c",
+      "destination_register": 1,
+      "pool_site": 34812336,
+      "owner": "data_ov013_0213c251",
+      "module": "ov013"
+    },
+    {
+      "address": 34812068,
+      "word": "0xe59f010c",
+      "destination_register": 0,
+      "pool_site": 34812344,
+      "owner": "data_ov013_0213c252",
+      "module": "ov013"
+    },
+    {
+      "address": 34812164,
+      "word": "0xe59f60b0",
+      "destination_register": 6,
+      "pool_site": 34812348,
+      "owner": "data_ov013_0213c253",
+      "module": "ov013"
+    },
+    {
+      "address": 34812192,
+      "word": "0xe59f5098",
+      "destination_register": 5,
+      "pool_site": 34812352,
+      "owner": "data_ov013_0213c254",
+      "module": "ov013"
+    },
+    {
+      "address": 34812220,
+      "word": "0xe59f4080",
+      "destination_register": 4,
+      "pool_site": 34812356,
+      "owner": "data_ov013_0213c255",
+      "module": "ov013"
+    },
+    {
+      "address": 34822764,
+      "word": "0xe59f0028",
+      "destination_register": 0,
+      "pool_site": 34822812,
+      "owner": "data_ov013_0213e6c0",
+      "module": "ov013"
+    },
+    {
+      "address": 34385224,
+      "word": "0xe59fc000",
+      "destination_register": 12,
+      "pool_site": 34385232,
+      "owner": "data_ov013_0213ebdc",
+      "module": "main"
+    },
+    {
+      "address": 34385236,
+      "word": "0xe59fc000",
+      "destination_register": 12,
+      "pool_site": 34385244,
+      "owner": "data_ov013_0213ec1c",
+      "module": "main"
+    },
+    {
+      "address": 34385248,
+      "word": "0xe59fc000",
+      "destination_register": 12,
+      "pool_site": 34385256,
+      "owner": "data_ov013_0213ec3c",
+      "module": "main"
+    }
+  ],
+  "work": {
+    "base": 34858688,
+    "linked_prefix_bytes": 1308,
+    "clear_and_carve_operand": 3840,
+    "end_at_unchanged_driver_base": 34862528,
+    "carved_offsets": [
+      512,
+      1280,
+      3328,
+      3584
+    ],
+    "ordinary_prefix_storage_alias_only": true,
+    "no_allocation_or_boundary_growth": true,
+    "no_complete_work_type_or_sublabel_roles_claimed": true
+  },
+  "initialized_name": {
+    "linked_bytes": 8,
+    "nonzero_prefix_bytes": 5,
+    "terminator_bytes": 1,
+    "unclassified_zero_tail_bytes": 2,
+    "original_payload_hash": "987dc0c0d8d6b737b29d47170fb5b5d1dbbe4ed9244df9f9680d9d653f2920c4",
+    "raw_bytes_not_reproduced": true
+  },
+  "counter": {
+    "linked_bytes": 4,
+    "initial_u32": 65536,
+    "success_seed": "u16(t[2]+(t[1]<<8)) when RTC_GetTime returns0",
+    "increment": "u16(old+1)",
+    "return_width": 16,
+    "failure_wrap_and_no_uniqueness_time_unit_guarantee": true
+  },
+  "message_toggle": {
+    "counter_linked_bytes": 1,
+    "toggle_linked_bytes": 3,
+    "counter_session_view": "s8",
+    "other_initializer_view": "u8",
+    "threshold_signed_promoted_ge": 45,
+    "toggle_operation": "(value+1)&1,then forwarded asu8 with window handle",
+    "unknown_tail_bytes": 2,
+    "no_visibility_time_or_layout_claim": true
+  },
+  "six_coindexed_views": {
+    "base": 34849356,
+    "offsets": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "record_stride_and_copy_bytes": 192,
+    "all6held": true,
+    "no_MAC_or_intrinsic_key_byte_or_independent_array_name": true
+  },
+  "three_cross_overlay_holds": [
+    {
+      "caller": "func_020cad48",
+      "actual_named_target": "WorldMap_StartMusicChange",
+      "target_module": "ov003",
+      "same_numeric_address": 34859996,
+      "held_OV013_label": "data_ov013_0213ebdc",
+      "physical_LDR_ip_BX_ip": true,
+      "no_wireless_role_from_ambiguous_edge": true
+    },
+    {
+      "caller": "func_020cad54",
+      "actual_named_target": "WorldMap_IsMusicChangeComplete",
+      "target_module": "ov003",
+      "same_numeric_address": 34860060,
+      "held_OV013_label": "data_ov013_0213ec1c",
+      "physical_LDR_ip_BX_ip": true,
+      "no_wireless_role_from_ambiguous_edge": true
+    },
+    {
+      "caller": "func_020cad60",
+      "actual_named_target": "WorldMap_SetAreaTextureVisible",
+      "target_module": "ov003",
+      "same_numeric_address": 34860092,
+      "held_OV013_label": "data_ov013_0213ec3c",
+      "physical_LDR_ip_BX_ip": true,
+      "no_wireless_role_from_ambiguous_edge": true
+    }
+  ],
+  "no_name_reason_fixes_or_new_receiver_need": true
+}

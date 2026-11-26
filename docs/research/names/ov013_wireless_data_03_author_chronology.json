@@ -1,0 +1,49 @@
+{
+  "status": "AUTHOR_STATIC_RESEARCH_ONLY_ROOT_NATIVE_AUTHORITIES_SEPARATE",
+  "baseline_sources": "Initial ten sources/logs frozen before body reads; added exact2+2+1 receiver authorities only before each complete body read.",
+  "initial_native_receipt": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/pack003_receivers_and_current_fifo/receipt.json",
+    "sha256": "2b006b2e301f559376c03ab55cc21092dc352b7d4ef4f585e69bf2c92360da80",
+    "bytes": 5287
+  },
+  "added_native_receipts": [
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/pack003_decisive2/receipt.json",
+      "sha256": "48edb55fe7651cdc7c0609e3e35d7718c7e2063b2f9cea5bf50dc77a82d6c098",
+      "bytes": 1123
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/pack003_forwarded_decisive2/receipt.json",
+      "sha256": "94902183ba04712d743851ea4aa60375637a65b3e2a4fc664a96144340a4e055",
+      "bytes": 1125
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/pack003_wm_init_core/receipt.json",
+      "sha256": "eeb2b06d23698125886025c2599ad4917f59cba66bbd6a3bc3ff5104d59897b1",
+      "bytes": 638
+    }
+  ],
+  "root_early_projection": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/003_author_review8/frozen/build/research/names/naming-pass1/ov013_wireless_remaining_01/pack003_early_root_projection.json",
+    "sha256": "e25956dea09d1942d0191164c4fa09c8a3a0cbbe980aa7b20ad75cb1d6ee97da",
+    "bytes": 2119
+  },
+  "root_reported_lint": {
+    "accepted": 5,
+    "errors": 0,
+    "warnings": 0,
+    "observed_chunk": "18aa2c",
+    "not_rerun_by_author": true
+  },
+  "early_table_unchanged": true,
+  "source_stage": "Linked baseline1c7b72fa; latest receiver source at docs-onlyd54c0505 is exact. Shop landed changes are disjoint from all fifteen captured models; current full7711 projection is measured from that actual current stage.",
+  "initial_output_truncation": "First attempted combined complete-body display exceeded output context. Sources were subsequently read in bounded calls; no claim that the truncated display itself completed review.",
+  "initial_history_classification_precision": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/003_author_review8/history_precision.json",
+    "sha256": "e6a35237598e3cf1bada5fe34c17031574a9d55dca5dc4274e1d20ac851cd9cb",
+    "bytes": 1238
+  },
+  "author_compiler_native_rebind_DSD_cache_Git_production_actions": 0,
+  "failed_author_execution_stages": [],
+  "production_application_and_full_ROM_gate_not_claimed": true
+}

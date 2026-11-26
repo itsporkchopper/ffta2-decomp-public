@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "decision": "EARLY_GO_EXACT5_STORAGE_ALIASES_AND9_HOLDS",
+  "reviewed_table": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/003_independent_sdk/reviewed.tsv",
+    "sha256": "308bfd1f031ea85b87a3f95b594f46481a7c55f1319c41127d42bf79128b1e36",
+    "bytes": 6120
+  },
+  "accepted_table": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/003_independent_sdk/accepted.tsv",
+    "sha256": "85b947d0877b0fae8574d590e839142604534231dda38d1ce2d14785448abaef",
+    "bytes": 2130
+  },
+  "held_table": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/003_independent_sdk/held.tsv",
+    "sha256": "577c1836826d81d2ff6c8feee0bebff5209a9d73e38a201f77bd8881f85af103",
+    "bytes": 3990
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/003_independent_sdk/physical_and_roles.json",
+    "sha256": "a8b098a8c262369f3275fdabe2123099bc7a09a4d8e513015e7087441e1b59a9",
+    "bytes": 17506
+  },
+  "keep": 5,
+  "hold": 9,
+  "name_fixes": 0,
+  "reason_fixes": 0,
+  "new_receiver_requests": [],
+  "no_extent_boundary_type_ABI_changes": true
+}

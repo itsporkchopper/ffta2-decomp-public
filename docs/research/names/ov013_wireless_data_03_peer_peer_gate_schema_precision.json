@@ -1,0 +1,29 @@
+{
+  "status": "CORRECTED_PREOUTPUT_TYPED_EXPORT_SCHEMA_AND_SELECTED_SCOPE_GUARDS",
+  "actual_failed_chunk": "3cb23d",
+  "actual_failed_exit": 1,
+  "failed_helper": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/003_independent_sdk/failed_gate_export_schema.py",
+    "sha256": "6dcb0f92e0c70df88a547520c863b58c16f325395e2da51e9f9ef689e60e00c2",
+    "bytes": 18471
+  },
+  "finding": "Peer guard incorrectly compared Root gate three-cell export list [address,size,N] with linked-witness one-row list containing the symbol.",
+  "correction": "Compare actual typed three-cell schema against the first3 cells of the exact immutable linked row;the fresh linked4a7dcec4 witness independently preserves complete rows.",
+  "successful_corrected_process": {
+    "chunk": "e50814",
+    "exit": 0
+  },
+  "additional_preoutput_corroboration_guard": {
+    "chunk": "b84bde",
+    "exit": 1,
+    "failed_helper": {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/003_independent_sdk/failed_root_selected_scope_guard.py",
+      "sha256": "7370a6d14b728cc16fea9a5e693531f5bd8896cb9d87c3a7ba0e8589195c1181",
+      "bytes": 3895
+    },
+    "finding": "Root rebased proposal lists linked_data for5accepted labels only,not9held labels;peer incorrectly assumed all14.",
+    "correction": "Check all14 via fresh complete411-export linked witness,and require Root proposal linked_data exact5accepted set."
+  },
+  "no_author_source_table_bound_model_ROM_or_native_change": true,
+  "all_initial_and_final_typed_witnesses_retained": true
+}

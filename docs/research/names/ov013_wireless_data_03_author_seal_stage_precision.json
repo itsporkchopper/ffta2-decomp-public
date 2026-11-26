@@ -1,0 +1,11 @@
+{
+  "status": "PRESERVED_ACTUAL_PREOUTPUT_CURRENT_STAGE_GUARD",
+  "failed_helper": "seal_failed_current_stage.py",
+  "actual_chunk": "79210e",
+  "actual_exit_code": 1,
+  "stage": "First current native-source equality assertion, before evidence/report/requirements/validation/inventory/final-metadata writes.",
+  "reason": "Root applied the independent thirteen-function Pack002 alias table while this author was closing its original snapshot. Two support models changed only approved global identifiers; five selected owners remain exact.",
+  "actual_bridge_sha256": "c04427131db3e6d99f0e6ce2d14ef398c27ff60b9bb22280a472ec43477bb0d1",
+  "original_proofs_and_sources_preserved": true,
+  "new_compiler_native_replay": 0
+}

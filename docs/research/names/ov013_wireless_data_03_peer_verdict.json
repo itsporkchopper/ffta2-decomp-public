@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "decision": "FINAL_GO_EXACT5_ORDINARY_STORAGE_ALIASES9_HOLDS",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/003_author_review8/final_metadata.json",
+    "sha256": "14ee93a58377ac27367f9376842b42fc1c56c14621ee8f740b376d9c222712a2",
+    "bytes": 3894
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/003_author_review8/inventory.tsv",
+    "sha256": "1155fddf5dd7384402fd40cc8c95c40ddc2af9b8fd69bd06d76bdcc266bd18e9",
+    "bytes": 22741
+  },
+  "reviewed_table": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/003_independent_sdk/reviewed.tsv",
+    "sha256": "308bfd1f031ea85b87a3f95b594f46481a7c55f1319c41127d42bf79128b1e36",
+    "bytes": 6120
+  },
+  "accepted_table": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/003_independent_sdk/accepted.tsv",
+    "sha256": "85b947d0877b0fae8574d590e839142604534231dda38d1ce2d14785448abaef",
+    "bytes": 2130
+  },
+  "held_table": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/003_independent_sdk/held.tsv",
+    "sha256": "577c1836826d81d2ff6c8feee0bebff5209a9d73e38a201f77bd8881f85af103",
+    "bytes": 3990
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/003_independent_sdk/proofs.json",
+    "sha256": "d5cb4d492d798e8c17ed65f62e534e925ce9bb3d2731d5925b74433b8b7640b5",
+    "bytes": 2848
+  },
+  "durable_requirements": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/003_independent_sdk/durable_requirements.json",
+    "sha256": "111ef4638c2d0979076663ce7473af4ec5b4dc0beea1f0c8aae06a9e8785c85a",
+    "bytes": 9000
+  },
+  "actual_postauthor_gate": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov013_wireless_remaining_01/pack002_functions_full_gate.json",
+    "sha256": "164d0a42a4eab2134a880f14c0cd51e9227056e6a2686b18069155ae76acecec"
+  },
+  "keep": 5,
+  "hold": 9,
+  "name_fixes": 0,
+  "reason_fixes": 0,
+  "canonical_revivals": 0,
+  "boundary_or_extent_changes": 0,
+  "C_files": 5,
+  "identifier_tokens_total": 28,
+  "compiler_native_replay": 0,
+  "postgate_root_corroboration": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/003_independent_sdk/postgate_root_corroboration.json",
+    "sha256": "b051d649a7669bf7a9302e0386f2331173e5221a658c47ccc4acedf7a1321309",
+    "bytes": 796
+  },
+  "mandatory_peer_gate_schema_precision": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/003_independent_sdk/peer_gate_schema_precision.json",
+    "sha256": "e591701c54cb88507033e396907023076522c9361bc674eeb41436620671355d",
+    "bytes": 1582
+  }
+}

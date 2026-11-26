@@ -1,0 +1,17 @@
+{
+  "status": "PASS_EXACT_GATED14_LINKED_EXTENTS_AND6_PATH28_TOKEN_REBASE",
+  "actual_main": "4a7dcec4a5622f35cde24491bfb53ff825efeb01",
+  "root_rebased_projection": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/pack003_rebased_root_projection.json",
+    "sha256": "3783782465dd85a45e74e7a56a48dd7dd93351fcb01708d442f81dc59df0f728",
+    "bytes": 2056
+  },
+  "actual411_linked_export_witness": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/linked_baseline_4a7dcec4.json",
+    "sha256": "ab7169defce3555ef842bd72add2cd41fe5fa8e9260497ace3503aca9a56928b",
+    "bytes": 41708
+  },
+  "all14_old_linked_records_exact": true,
+  "own6_current_preimages_postimages_counts_equal_root": true,
+  "no_boundary_extent_or_new_native_action": true
+}
