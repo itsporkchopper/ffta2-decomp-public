@@ -29,61 +29,61 @@ typedef struct {
     u8 f87;
     u8 pad88[0x1d7 - 0x88];
     u8 f1d7;
-    u32 f1d8;
+    u32 stringTable;
     u32 f1dc;
     u8 pad1e0[0x2e0 - 0x1e0];
-    u8 f2e0[4];
-    u8 f2e4[4];
-    u8 *f2e8;
+    u8 iconPaletteIndices[4];
+    u8 secondaryIconPaletteIndices[4];
+    u8 *iconTextureBuffer;
     u32 f2ec;
-    u8 *f2f0;
+    u8 *iconSourceData;
     u8 pad2f4[0x30a - 0x2f4];
     u8 f30a;
     u8 pad30b[0x3e4 - 0x30b];
-    u32 f3e4;
+    u32 stringListState;
     u8 pad3e8[8];
-    u32 f3f0;
+    u32 previewListState;
     u32 pad3f4;
-    u8 *f3f8;
-} S;
+    u8 *secondaryIconSourceData;
+} MenuWidgetContentListsAccess;
 
 #pragma opt_strength_reduction off
-void MenuWidget_RefreshContentLists(S *s)
+void MenuWidget_RefreshContentLists(MenuWidgetContentListsAccess *window)
 {
-    int i;
-    u8 *p;
-    MenuWidget_SetupStringList(s, s->f1d8, s->f1dc);
-    if (s->f86 != 0 && s->f86 != 7) {
-        MenuWidget_SetupIconTextList(s);
-        MenuWidget_SetupUnitPreviewList(s);
+    int iconIndex;
+    u8 *textureDestination;
+    MenuWidget_SetupStringList(window, window->stringTable, window->f1dc);
+    if (window->f86 != 0 && window->f86 != 7) {
+        MenuWidget_SetupIconTextList(window);
+        MenuWidget_SetupUnitPreviewList(window);
     }
-    if (s->f84 == 0 && (s->f86 != 0 && s->f86 != 7)) {
-        p = s->f2e8;
-        i = 0;
+    if (window->f84 == 0 && (window->f86 != 0 && window->f86 != 7)) {
+        textureDestination = window->iconTextureBuffer;
+        iconIndex = 0;
         goto c1;
     b1:
-        s->f2e0[i] = ItemIcon_CopyTextureAndGetPaletteIndex(p, *(u16 *)(s->f2f0 + i * 4 + 6));
-        p += 0x80;
-        i++;
+        window->iconPaletteIndices[iconIndex] = ItemIcon_CopyTextureAndGetPaletteIndex(textureDestination, *(u16 *)(window->iconSourceData + iconIndex * 4 + 6));
+        textureDestination += 0x80;
+        iconIndex++;
     c1:
-        if (i < s->f2f0[5]) goto b1;
-        p = s->f2e8 + 0x200;
-        i = 0;
+        if (iconIndex < window->iconSourceData[5]) goto b1;
+        textureDestination = window->iconTextureBuffer + 0x200;
+        iconIndex = 0;
         goto c2;
     b2:
-        s->f2e4[i] = ItemIcon_CopyTextureAndGetPaletteIndex(p, *(u16 *)(s->f3f8 + i * 4 + 0xa));
-        p += 0x80;
-        i++;
+        window->secondaryIconPaletteIndices[iconIndex] = ItemIcon_CopyTextureAndGetPaletteIndex(textureDestination, *(u16 *)(window->secondaryIconSourceData + iconIndex * 4 + 0xa));
+        textureDestination += 0x80;
+        iconIndex++;
     c2:
-        if (i < s->f3f8[8]) goto b2;
+        if (iconIndex < window->secondaryIconSourceData[8]) goto b2;
     }
-    func_ov007_0213a268(s, s->f87);
-    func_020b3be0(s->f3e4, s->f1d7, s->f1d7, 0);
-    if (s->f86 != 0 && s->f86 != 7) {
-        u32 v = s->f30a;
-        if (v == 0xff) {
-            v = 0;
+    func_ov007_0213a268(window, window->f87);
+    func_020b3be0(window->stringListState, window->f1d7, window->f1d7, 0);
+    if (window->f86 != 0 && window->f86 != 7) {
+        u32 previewIndex = window->f30a;
+        if (previewIndex == 0xff) {
+            previewIndex = 0;
         }
-        func_020b3be0(s->f3f0, 0, v, 0);
+        func_020b3be0(window->previewListState, 0, previewIndex, 0);
     }
 }

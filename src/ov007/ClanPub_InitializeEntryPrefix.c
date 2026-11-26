@@ -6,12 +6,12 @@ extern u8 func_ov007_0213e298(u32 id);
 
 void ClanPub_InitializeEntryPrefix(u8 *out, u32 id)
 {
-    u8 *p = func_020cb288(id);
+    u8 *entryMetadata = func_020cb288(id);
     if (id == 0) {
         return;
     }
     MI_CpuFill8(out, 0, 0x20);
     *(u16 *)out = id;
     out[2] = func_ov007_0213e298(id);
-    out[3] = p[0x29];
+    out[3] = entryMetadata[0x29];
 }

@@ -1,35 +1,35 @@
 #pragma opt_strength_reduction off
 #include "types.h"
-typedef struct { u32 pad[2]; u32 pad2 : 22; u32 f : 1; } B;
-typedef struct { u8 n; u8 pad; u16 ids[1]; } L;
-typedef struct { u32 v; L *l; } E;
-typedef struct { E e[3]; } R;
-extern B *UiElement_FindById(void *p, u32 i);
-extern R data_ov007_021423e0[];
-void MenuWidget_ApplyListRowVisibilityPreset(void *p, u32 idx)
+typedef struct { u32 pad[2]; u32 pad2 : 22; u32 visible : 1; } MenuWidgetVisibilityElementView;
+typedef struct { u8 elementCount; u8 pad; u16 ids[1]; } MenuWidgetElementIdListView;
+typedef struct { u32 visibilityValue; MenuWidgetElementIdListView *elementList; } MenuWidgetVisibilityGroup;
+typedef struct { MenuWidgetVisibilityGroup groups[3]; } MenuWidgetVisibilityPreset;
+extern MenuWidgetVisibilityElementView *UiElement_FindById(void *p, u32 i);
+extern MenuWidgetVisibilityPreset data_ov007_021423e0[];
+void MenuWidget_ApplyListRowVisibilityPreset(void *elements, u32 presetIndex)
 {
-    s32 i;
-    s32 j;
-    R *r;
-    r = data_ov007_021423e0 + idx;
-    i = 0;
+    s32 groupIndex;
+    s32 elementIndex;
+    MenuWidgetVisibilityPreset *preset;
+    preset = data_ov007_021423e0 + presetIndex;
+    groupIndex = 0;
     goto c1;
 b1:
-    j = 0;
+    elementIndex = 0;
     goto c2;
 b2:
     {
-        B *b = UiElement_FindById(p, r->e[i].l->ids[j]);
-        if (r->e[i].l->ids[j] == 6) {
-            b->f = 0;
+        MenuWidgetVisibilityElementView *element = UiElement_FindById(elements, preset->groups[groupIndex].elementList->ids[elementIndex]);
+        if (preset->groups[groupIndex].elementList->ids[elementIndex] == 6) {
+            element->visible = 0;
         } else {
-            b->f = r->e[i].v;
+            element->visible = preset->groups[groupIndex].visibilityValue;
         }
-        j++;
+        elementIndex++;
     }
 c2:
-    if (j < r->e[i].l->n) goto b2;
-    i++;
+    if (elementIndex < preset->groups[groupIndex].elementList->elementCount) goto b2;
+    groupIndex++;
 c1:
-    if (i < 3) goto b1;
+    if (groupIndex < 3) goto b1;
 }

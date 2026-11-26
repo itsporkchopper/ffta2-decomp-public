@@ -3,14 +3,14 @@
 extern s32 MenuWidget_IsClosed(void *a);
 extern void UiObj_Destroy(void *a);
 
-void *MenuWidget_PollClosedObject(void *a)
+void *MenuWidget_PollClosedObject(void *object)
 {
-    if (a == 0) {
+    if (object == 0) {
         return 0;
     }
-    if (MenuWidget_IsClosed(a) == 0) {
-        return a;
+    if (MenuWidget_IsClosed(object) == 0) {
+        return object;
     }
-    UiObj_Destroy(a);
+    UiObj_Destroy(object);
     return 0;
 }
