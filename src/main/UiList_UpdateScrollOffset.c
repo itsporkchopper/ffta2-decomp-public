@@ -19,18 +19,18 @@ typedef struct UiListScrollView {
 
 s32 UiList_UpdateScrollOffset(UiListScrollView *list)
 {
-    s32 a = -list->scrollColumn;
-    s32 b = -list->scrollRow;
-    s16 x = a * list->cellWidth;
-    s16 y = b * list->cellHeight;
+    s32 negativeScrollColumn = -list->scrollColumn;
+    s32 negativeScrollRow = -list->scrollRow;
+    s16 childX = negativeScrollColumn * list->cellWidth;
+    s16 childY = negativeScrollRow * list->cellHeight;
     s32 changed = 0;
-    if (list->child->y != y) {
-        list->child->y = y;
+    if (list->child->y != childY) {
+        list->child->y = childY;
         changed = 1;
     }
-    if (list->child->x != x) {
+    if (list->child->x != childX) {
         changed = 1;
-        list->child->x = x;
+        list->child->x = childX;
     }
     return changed;
 }

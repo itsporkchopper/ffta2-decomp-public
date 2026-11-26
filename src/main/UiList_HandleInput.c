@@ -6,10 +6,10 @@ typedef struct UiListInputView {
     u8 pad1[0x1e];
     s16 columnCount;
     s16 itemCount;
-    s16 fa2;
-    s16 fa4;
-    s16 fa6;
-    s16 fa8;
+    s16 cursorColumn;
+    s16 cursorRow;
+    s16 scrollRow;
+    s16 scrollColumn;
     u8 pad2[0x0a];
     u16 fb4;
     u16 fb6;
@@ -26,10 +26,10 @@ extern void func_020b1834(void *p);
 extern s32 UiList_SendIndexedControlEvent(UiListInputView *w, s32 a);
 extern void UiList_PlayActionSound(UiListInputView *w, s32 a);
 
-s32 UiList_HandleInput(UiListInputView *list, u16 keyMask, s32 a, s32 b, u16 x)
+s32 UiList_HandleInput(UiListInputView *list, u16 keyMask, s32 navigationKeys, s32 b, u16 touchInputBits)
 {
-    s32 cur;
-    s32 lim;
+    s32 itemIndex;
+    s32 itemLimit;
     u8 *child;
 
     if (list == 0) {
@@ -38,7 +38,7 @@ s32 UiList_HandleInput(UiListInputView *list, u16 keyMask, s32 a, s32 b, u16 x)
     if (!list->b4 || !list->b5) {
         return 1;
     }
-    if (UiList_UpdateNavigation(list, &keyMask, a, b, x) != 0) {
+    if (UiList_UpdateNavigation(list, &keyMask, navigationKeys, b, touchInputBits) != 0) {
         s32 offsetChanged = UiList_UpdateScrollOffset(list, 0, 0);
         if (offsetChanged != 0 && list != 0 && (child = list->child) != 0) {
             func_020b1834(child + 0x24);
@@ -49,12 +49,12 @@ s32 UiList_HandleInput(UiListInputView *list, u16 keyMask, s32 a, s32 b, u16 x)
     }
     if (keyMask & list->fb4) {
         if (list == 0) {
-            cur = 0;
+            itemIndex = 0;
         } else {
-            cur = list->columnCount * (list->fa6 + list->fa4) + (list->fa8 + list->fa2);
+            itemIndex = list->columnCount * (list->scrollRow + list->cursorRow) + (list->scrollColumn + list->cursorColumn);
         }
-        lim = list != 0 ? list->itemCount : 0;
-        if (cur < lim) {
+        itemLimit = list != 0 ? list->itemCount : 0;
+        if (itemIndex < itemLimit) {
             if (UiList_SendIndexedControlEvent(list, 0x8001) == 0) {
                 UiList_PlayActionSound(list, 0);
             } else {
