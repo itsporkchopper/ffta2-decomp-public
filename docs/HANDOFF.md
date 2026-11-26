@@ -77,8 +77,9 @@ FUNC` lists a file's bindings in map spelling. `namegraph.py` is the
 reference graph both use.
 
 Measured signals (2026-11-26, `namesignal.py`; `names.py backtest` prints
-the current numbers): `brief` adds a module prefix with its held-out hit
-rate (99% in the strongest class, 91% in the next), the inferred source
+the current numbers): `brief` adds a predicted module prefix (right for
+about 6 in 7 of the functions named the next day at margin 1 and up,
+`namesignal.py holdout OLDROOT` repeats that check), the inferred source
 file (functions sharing private data: named pairs agree on the prefix 90%
 against 67% for functions ten apart), body shape, where the address is
 passed with the named functions in the same role, and what callers pass.
