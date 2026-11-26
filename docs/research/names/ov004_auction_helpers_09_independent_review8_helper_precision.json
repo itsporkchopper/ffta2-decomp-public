@@ -1,0 +1,26 @@
+{
+  "status": "READ_ONLY_PRIOR_SOURCE_PHASE_GUARD_CORRECTED",
+  "initial_failed_script": {
+    "path": "build/research/names/naming-pass1/ov004_auction_helpers_09/independent_review8/diagnostics/01_prior_body_stage_guard/check.py",
+    "sha256": "fcdfefd67677fc039c21b59e64751db971d54e0894d06ca38745477dbce9e576",
+    "bytes": 11794
+  },
+  "initial_failed_log": {
+    "path": "build/research/names/naming-pass1/ov004_auction_helpers_09/independent_review8/diagnostics/01_prior_body_stage_guard/check_run.log",
+    "sha256": "ff5293c49f8900d0e36ed86b8a1cdcd1e9ec5da430d8c80a1d0dcf4b81ad38b2",
+    "bytes": 336
+  },
+  "initial_chunk": "452f02",
+  "initial_exit_code": 1,
+  "failure_boundary": "After225 author artifact/core pin replay and27 current/pre08 source projections, before physical ROM/source-inventory proof. Old independent Auction07 complete source copies precede the accepted07 aliases; direct byte equality correctly stopped.",
+  "correction": "Project only the exact independently accepted Auction07 identifier pairs on those three retained complete bodies before comparing pre08; independently project accepted08 on all27 to current. No source bytes, author artifact or compiler/native run changed.",
+  "completion_session": 95656,
+  "completion_chunk": "fa2251",
+  "completion_exit_code": 0,
+  "completion_log": {
+    "path": "build/research/names/naming-pass1/ov004_auction_helpers_09/independent_review8/check_run.log",
+    "sha256": "409b2fbb9cbb8480f4ab0a9eb54ec787448e36e29558758732d82238171ffacd",
+    "bytes": 122
+  },
+  "compiler_native_calls": 0
+}

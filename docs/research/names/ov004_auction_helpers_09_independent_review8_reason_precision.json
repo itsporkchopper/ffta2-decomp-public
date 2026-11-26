@@ -1,0 +1,27 @@
+{
+  "status": "PASS_EXACT_ONE_REASON_ONLY_PRECISION",
+  "original": {
+    "path": "build/research/names/naming-pass1/ov004_auction_helpers_09/author_b1/out.tsv",
+    "sha256": "7eaa4c74131a11f8c83fba50d626114cd4581a88d5e003337d87abbe76efda2c",
+    "bytes": 6594
+  },
+  "reviewed": {
+    "path": "build/research/names/naming-pass1/ov004_auction_helpers_09/independent_review8/reviewed.tsv",
+    "sha256": "dd933ad2b8655225eaf3df52b11816bdee52e0b284daa7334884d2a074a84a24",
+    "bytes": 6645
+  },
+  "corrections": [
+    {
+      "owner": "func_ov004_02135920",
+      "original": "Submits the exact24-by24 atlas cell at horizontal source index24*n and source y0x20 using the existing texture handle and descriptor. Complete display caller supplies the selected slot value. Preserve unvalidated index, narrowed coordinates/depth operand, render counters and zero-handle gate; no decoded icon/asset or gameplay category.",
+      "reviewed": "Submits the exact24-by24 atlas cell at horizontal source index24*n and source y0x20 using the existing texture handle and descriptor. Complete display caller supplies the selected slot value. Preserve unvalidated index, coordinates and atlas-source x narrowed to16 bits, unchanged full32-bit depth operand, render counters and zero-handle gate; no decoded icon/asset or gameplay category.",
+      "basis": "Actual descriptor coordinate/source-x fields are16-bit; descriptor+4 and renderer f4 preserve full32-bit depth."
+    }
+  ],
+  "author_addendum": {
+    "path": "build/research/names/naming-pass1/ov004_auction_helpers_09/author_b1/depth_operand_precision.json",
+    "sha256": "fcdc736e25cc65444c4f67b2dbdf560cb33a946fcf71d5ed67ac945c8ee12f4c",
+    "bytes": 1682
+  },
+  "all_pairs_actions_and_order_unchanged": true
+}

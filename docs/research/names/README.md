@@ -311,3 +311,8 @@ verifies 408 identifier edits across eleven C files.
 The [Auction and World Map ROM gate](ov004_auction_helpers08_ov003_scope76_full_gate.json)
 passed at `ef02c7df`, verifying 32 exact C source hashes, thirteen
 function extents, and 230 linked data exports.
+
+[Auction movement and input helpers](ov004_auction_helpers_09_author_b1_evidence.md)
+records fourteen function names and one earlier hold. The
+[application receipt](ov004_auction_helpers_09_root_apply_receipt.json)
+verifies 50 identifier edits across 19 native-matched C files.

@@ -1,0 +1,32 @@
+{
+  "status": "EXACT_FUNCTION_DECISION_ROW_SCREEN",
+  "paths": 10750,
+  "unique_contents": 952,
+  "matching_prior_tables": [
+    {
+      "original": {
+        "path": "build/research/names/naming-pass1/overlay_extra_02_unresolved.tsv",
+        "sha256": "ad497f5c390a8dc9bab1b92ca05ed44d291fa471810a146c72cd4c942530c131",
+        "bytes": 1603
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov004_auction_helpers_09/author_b1/history/ad497f5c390a8dc9bab1b92ca05ed44d291fa471810a146c72cd4c942530c131/overlay_extra_02_unresolved.tsv",
+        "sha256": "ad497f5c390a8dc9bab1b92ca05ed44d291fa471810a146c72cd4c942530c131",
+        "bytes": 1603
+      },
+      "rows": [
+        {
+          "line": 2,
+          "row": "func\tfunc_ov004_02138288\t\tdrop\tLayout1 callback updates list entries from opaque predicates and membership-dependent palette selectors. Preserve actual operations as leads;no clan/eligibility/category label without primary model proof."
+        }
+      ]
+    }
+  ],
+  "canonical": {
+    "path": "docs/research/names/verified-2026-11-23.tsv",
+    "sha256": "e4eaa7c798e7f046beb0f6b6636623c4c5cda33a871954311f53b8d95577f6b5",
+    "bytes": 690902
+  },
+  "canonical_rows": [],
+  "inventory_path_observations_not_decisions": true
+}

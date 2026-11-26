@@ -1,0 +1,13 @@
+{
+  "status": "ACTUAL84397D_EXIT1_COMPLETE_OWNER_CLOSURE_GUARD",
+  "initial26model_estimate_preserved": true,
+  "missing_incoming": [
+    {
+      "owner": "func_ov004_0213ce44",
+      "target": "func_ov004_02137c34",
+      "row": "from:0x0213cf28 kind:arm_call to:0x02137c34 module:overlay(4)"
+    }
+  ],
+  "no_new_body_read": true,
+  "compiler_native_calls": 0
+}

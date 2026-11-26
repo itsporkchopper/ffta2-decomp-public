@@ -20,8 +20,9 @@ Landed coverage is 3824/9961 named symbols, 3799 registry entries,
 3414 canonical rows (3319 accepts and 95 drops), and 9072 scoped
 bindings across 56 maps.
 
-Auction09 has fourteen proposals and one earlier hold in independent
-review. Main data pack002 has 27 proposals and five earlier holds.
+Auction09 has fourteen applied aliases and 19 native matches
+(1ee44eff). Its full ROM gate is pending.
+Main data pack002 has 27 proposals and five earlier holds.
 Pack001 is tracing four native-matched MSL consumers.
 
 All 7626 functions and 1508502 code bytes match latest main.

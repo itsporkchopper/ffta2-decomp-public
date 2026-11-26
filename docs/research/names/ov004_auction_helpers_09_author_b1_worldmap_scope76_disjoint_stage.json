@@ -1,0 +1,117 @@
+{
+  "status": "PASS_EXACT_DISJOINT_SCOPE76_COMPOSITION_OF_SOURCE_INVENTORY",
+  "Root_apply": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/root_apply/receipt.json",
+    "sha256": "900ce97b3d4e8c24a999e781887ccba58ca117af530ac6fa790d402464f5a1d3",
+    "bytes": 4537
+  },
+  "receipt_copy": {
+    "path": "build/research/names/naming-pass1/ov004_auction_helpers_09/author_b1/stage_inputs/worldmap_scope76_receipt.json",
+    "sha256": "900ce97b3d4e8c24a999e781887ccba58ca117af530ac6fa790d402464f5a1d3",
+    "bytes": 4537
+  },
+  "base_projection": {
+    "path": "build/research/names/naming-pass1/ov004_auction_helpers_09/author_b1/source_effects_and_namespace.json",
+    "sha256": "2ccbdcb0fd97175f9661e9464d8157071cf7371c15a7902490706ba62cd6f7cc",
+    "bytes": 2658049
+  },
+  "all11_exact_receipt_sources_verified": 11,
+  "deltas_from_actual_observed_inventory": [
+    {
+      "path": "src/ov003/WorldMap_AddAuctionBidderCandidates.c",
+      "before": "c65b2b15d30c64c9634c780684323efac8b8b8466b987728dad724bd2f53aab6",
+      "after": "86f163a5b756241a9f9dabaa34d21a8ca63116c0d68cea6aafbdb8affb0b0084",
+      "after_bytes": 5950,
+      "projected09_sha256": "86f163a5b756241a9f9dabaa34d21a8ca63116c0d68cea6aafbdb8affb0b0084",
+      "identifier_edits09": 0
+    },
+    {
+      "path": "src/ov003/WorldMap_AreNodeRemovalTransitionsIdle.c",
+      "before": "4843e4b718db2bde61597871b99a5b3c7ff8e7e5caddc32eeec8977bcb2a5f2f",
+      "after": "4cfabf3474e8dac23ee967b760ed0d6c9c0b8c75d334c80f43ef8f2476e3110c",
+      "after_bytes": 664,
+      "projected09_sha256": "4cfabf3474e8dac23ee967b760ed0d6c9c0b8c75d334c80f43ef8f2476e3110c",
+      "identifier_edits09": 0
+    },
+    {
+      "path": "src/ov003/WorldMap_AssignAuctionBidders.c",
+      "before": "f00374e46e00d08da93c9516bfa7b4f02252f956261af5ce82a3db5faa2bea4e",
+      "after": "b0cb6e7e223e9542f5d6cf6ffa6aa020af4cd7d15acd31759929b39120af3792",
+      "after_bytes": 5615,
+      "projected09_sha256": "b0cb6e7e223e9542f5d6cf6ffa6aa020af4cd7d15acd31759929b39120af3792",
+      "identifier_edits09": 0
+    },
+    {
+      "path": "src/ov003/WorldMap_BuildAuctionBidderList.c",
+      "before": "3af0a65c0e5e48f10a2e4755a053608e14e1432dadc9b520dd888c6a6d3b91c9",
+      "after": "791177e5a43536f7b27fa0b21ad869474fb27f84b01ea1eb81952830fdcbcfbc",
+      "after_bytes": 463,
+      "projected09_sha256": "791177e5a43536f7b27fa0b21ad869474fb27f84b01ea1eb81952830fdcbcfbc",
+      "identifier_edits09": 0
+    },
+    {
+      "path": "src/ov003/WorldMap_CountAssignmentsByBidder.c",
+      "before": "71810925de16da724a1c42371e002e328df8e7d94f7539f62f1dcbee07566aff",
+      "after": "2de0e622cb50ba4dc153e4f75a6591572a356cdc8fd210486a3e8116fd2dfb8d",
+      "after_bytes": 789,
+      "projected09_sha256": "2de0e622cb50ba4dc153e4f75a6591572a356cdc8fd210486a3e8116fd2dfb8d",
+      "identifier_edits09": 0
+    },
+    {
+      "path": "src/ov003/WorldMap_HideMenuButtonOnAuctionPhaseMismatch.c",
+      "before": "124e534585fa6f88f2747ea051f2ea248f2e4fc31718bcd820e8ad08ec22c77c",
+      "after": "bc2d2746450fa468452c6b70fc14e67b30be368f991f4877166bc45b19ac27ca",
+      "after_bytes": 806,
+      "projected09_sha256": "bc2d2746450fa468452c6b70fc14e67b30be368f991f4877166bc45b19ac27ca",
+      "identifier_edits09": 0
+    },
+    {
+      "path": "src/ov003/WorldMap_ProcessNodeEventActions.c",
+      "before": "e5e831e8a57cc545967808103c5dda7c530876ed7ff7effa7bdef01f5116855a",
+      "after": "b9eb918832bd4ee86928146bfae293f0e1939eddd8ab280bf1edaf3758d73f26",
+      "after_bytes": 1963,
+      "projected09_sha256": "b9eb918832bd4ee86928146bfae293f0e1939eddd8ab280bf1edaf3758d73f26",
+      "identifier_edits09": 0
+    },
+    {
+      "path": "src/ov003/WorldMap_ProcessPendingActions.c",
+      "before": "234b26819107138701f2116597da5c93d60124e3351e93cffd9b8f22712aae8f",
+      "after": "0dbc1cbea9f5c1b560c4f0c7def492d2a56460271c0bbece31fe5732e251b411",
+      "after_bytes": 4440,
+      "projected09_sha256": "0dbc1cbea9f5c1b560c4f0c7def492d2a56460271c0bbece31fe5732e251b411",
+      "identifier_edits09": 0
+    },
+    {
+      "path": "src/ov003/WorldMap_ResetAuctionPhaseFlags.c",
+      "before": "4410fb41bf361cec1ffd1595c08a1a538cdb344fd1d5a643d18f3fa00095131f",
+      "after": "2449f1834210dc388186ca841ea09416ff80fb7edef4aea2f37922cdd006cf50",
+      "after_bytes": 1800,
+      "projected09_sha256": "2449f1834210dc388186ca841ea09416ff80fb7edef4aea2f37922cdd006cf50",
+      "identifier_edits09": 0
+    },
+    {
+      "path": "src/ov003/WorldMap_SeedAuctionBidderList.c",
+      "before": "dbbc430704c5218761a7e18dc10ac438815ec9f6c922f794058f3f9bca626128",
+      "after": "7be3f246e91ee85cf941a98a06e7643894ef981e85bdf7adf48a6d756a1b174d",
+      "after_bytes": 820,
+      "projected09_sha256": "7be3f246e91ee85cf941a98a06e7643894ef981e85bdf7adf48a6d756a1b174d",
+      "identifier_edits09": 0
+    },
+    {
+      "path": "src/ov003/WorldMap_TryAddAssignedBidder.c",
+      "before": "f49f2f2337beae49751199c8d9985b64ada260762a24737c7856ec0f49b653e4",
+      "after": "9c129e6ebed02689a590f4d2c1223e1b5f2feb2079d71bd3221a07ff69df8f1d",
+      "after_bytes": 412,
+      "projected09_sha256": "9c129e6ebed02689a590f4d2c1223e1b5f2feb2079d71bd3221a07ff69df8f1d",
+      "identifier_edits09": 0
+    }
+  ],
+  "base_rows_already_at_scope_after_hash": 0,
+  "all_other_source_artifacts_exact": true,
+  "all27_models_unchanged": true,
+  "all19_affected_C_disjoint": true,
+  "all_symbol_tables_unchanged": true,
+  "current_source_projection_representation": "base full inventory plus these exact delta hashes; scope11 have zero Auction09 identifier edits",
+  "moves_or_config_ledger_registry_effects": 0,
+  "no_compiler_native_replay": true
+}

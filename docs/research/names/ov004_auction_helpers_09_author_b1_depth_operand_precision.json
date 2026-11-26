@@ -1,0 +1,25 @@
+{
+  "status": "MANDATORY_ADDITIVE_REASON_EVIDENCE_PRECISION_NO_NAME_CHANGE",
+  "original_table": {
+    "path": "build/research/names/naming-pass1/ov004_auction_helpers_09/author_b1/out.tsv",
+    "sha256": "7eaa4c74131a11f8c83fba50d626114cd4581a88d5e003337d87abbe76efda2c",
+    "bytes": 6594
+  },
+  "original_row": "func\tfunc_ov004_02135920\tAuction_DrawSlotAtlasCell\tkeep\tSubmits the exact24-by24 atlas cell at horizontal source index24*n and source y0x20 using the existing texture handle and descriptor. Complete display caller supplies the selected slot value. Preserve unvalidated index, narrowed coordinates/depth operand, render counters and zero-handle gate; no decoded icon/asset or gameplay category.",
+  "ambiguous_original_phrase": "narrowed coordinates/depth operand",
+  "effective_precision": "x/y and atlas-source x fields narrow to16 bits; descriptor s.b at+4 is an unchanged full32-bit depth operand, consumed as renderer f4. Preserve the exact types and bit patterns; no geometry unit or ABI repair.",
+  "source": {
+    "path": "build/research/names/naming-pass1/ov004_auction_helpers_09/author_b1/sources/src/ov004/func_ov004_02135920.c",
+    "sha256": "70dd6f3423d83372df1bc3ee220eac9a19585a50fef6f5f2804c214f1cd49a7f",
+    "bytes": 790
+  },
+  "renderer": {
+    "path": "build/research/names/naming-pass1/ov004_auction_helpers_09/author_b1/reused_sources/src/main/func_020a42d0.c",
+    "sha256": "093e1d23eb95aa2df77a4d3a6112ce98cca4e39ab9799e504c5c629cf2088e12",
+    "bytes": 3479
+  },
+  "current_sources_still_exact": true,
+  "peer_reviewed_reason_and_erratum_remain_authoritative": true,
+  "original_table_unchanged": true,
+  "source_compiler_changes": 0
+}

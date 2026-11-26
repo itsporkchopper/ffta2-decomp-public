@@ -1,0 +1,25 @@
+{
+  "status": "PASS_ALL14_SPELLINGS_ONE_REASON_PRECISION_ONE_RETAINED_HOLD",
+  "complete_current_models": 27,
+  "semantic_basis": "All15 selected complete bodies and decisive receivers read; remaining support contracts measured against certified complete prior sources through accepted Auction07 then Auction08 identifier-only projections.",
+  "findings": [
+    "a468 polls exactly32 recorded bidder task slots through callback word3; creator can overrun slot32 when full. Empty recorded list does not prove all EFX, unrecorded tasks, or gameplay complete.",
+    "d01c/d064 have distinct observed opening/ending call context and exact sound/callback cadence. Both enter infinite callback loops and are externally killed; names do not promise self completion or asset taxonomy.",
+    "34178 passes ordinal+1 and unmodified count to exact double-height glyph writer at fixed grid coordinates.3932c supplies index and first-zero-derived count. No decimal/string or broader category inference.",
+    "37c34 tests six active bidder entries and their sixteen active node-motion bytes. Display handler clears active at arrival, with pause/countdown gates. It does not test all animations.",
+    "acc4 clears exact scheduling arrays and captured state/countdown words, not the complete runtime allocation. cf50 compares exact signed base-order value plus active-node count to30, preserving configured-count and override quirks.",
+    "35ca4 is the complete layout0 bidder-display message handler, including creation, node-state changes, rendering, gauge/text counters and raw slot markers. Original underinitialized z and partial views remain unchanged.",
+    "c99c uses an explicitly marked comparison choice, state2/7/9 polling and close-state5. No affirmative/negative/cancel UI meaning, successful resource acquisition, or termination guarantee is inferred.",
+    "36d70 allocates and initializes the existing runtime resources and exact captured pointers/tasks, without repairing NULL, signed allocation size, clear behavior, prototypes, or callback ABI.",
+    "38288 remains the exact prior research hold. Layout1 and opaque saved-state/palette predicates do not establish a clan, eligibility, category, or complete widget identity.",
+    "39de4 is the opening-message call in complete Main context. Existing void getter followed by zero-formal call still forwards physical r0; no new prototype or text-content assertion.",
+    "39198 sets fixed persistent flags for present configured bidder identifiers, excludes entry0, retains extra gating and does not clear absent flags. No complete player or recruitment policy claimed.",
+    "35920 submits24x24 atlas descriptor cells with unvalidated source index. Coordinates and source-x narrow16; depth remains full32. Texture handle/renderer early-return gates and counters remain exact.",
+    "37a78 processes configured slot values through conditional37980, separately updates first-entry counters, and resets full32-bit slots to5. Receiver early returns, s8 narrowing, u16 wrap-before-cap, and capacity/retry bugs remain; no transfer success guarantee."
+  ],
+  "private_types_fields_local_bindings_and_prototypes_unchanged": true,
+  "original_ROM_physical_words_verified": 487,
+  "original_incoming_cohort15": 20,
+  "original_incoming_keep14": 19,
+  "compiler_native_calls": 0
+}
