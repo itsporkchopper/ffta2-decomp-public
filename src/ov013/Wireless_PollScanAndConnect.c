@@ -2,8 +2,8 @@
 
 typedef struct { u8 p0[6]; s16 f6; } G;
 extern G gWirelessSession;
-extern s32 data_ov013_0213d168;
-extern s32 data_ov013_0213d16c;
+extern s32 gWirelessConnectionPhaseBlocked;
+extern s32 gWirelessSelectedParentIndex;
 extern u8 gWirelessFoundParents[];
 
 extern s32 WH_GetSystemState(void);
@@ -13,14 +13,14 @@ extern void Wireless_SetPhase(s32 a);
 extern void WH_ChildConnect(s32 a, void *b);
 
 #pragma opt_propagation off
-s32 func_ov013_021333f0(s32 a)
+s32 Wireless_PollScanAndConnect(s32 a)
 {
     if (gWirelessSession.f6 < a) {
-        s32 t = data_ov013_0213d168;
+        s32 t = gWirelessConnectionPhaseBlocked;
         gWirelessSession.f6++;
         if (t != 0) return 0;
     }
-    if (data_ov013_0213d168 != 0) {
+    if (gWirelessConnectionPhaseBlocked != 0) {
         if (WH_GetSystemState() == 2) WH_EndScan();
 fin:
         WirelessManager_Finalize();
@@ -32,7 +32,7 @@ fin:
         return 1;
     }
     if (WH_GetSystemState() == 1) {
-        s32 i = data_ov013_0213d16c;
+        s32 i = gWirelessSelectedParentIndex;
         if (i < 0) goto fin;
         WH_ChildConnect(5, gWirelessFoundParents + i * 0xc0);
         Wireless_SetPhase(2);

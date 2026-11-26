@@ -5,9 +5,9 @@ typedef struct { volatile s32 f0; u8 p4[4]; u16 f8; u8 pa[2]; u8 fc; u8 pd[7]; }
 typedef struct { u8 p[8]; u8 f8; } Q;
 extern G gWirelessSession[];
 extern H data_ov013_0213d170;
-extern Q *data_ov013_0213d184;
-extern s8 data_ov013_0213d18c;
-extern s8 data_ov013_0213d18d;
+extern Q *gWirelessHandshakeParentData;
+extern s8 gWirelessHandshakeStarted;
+extern s8 gWirelessHandshakeCancelPollDisabled;
 extern s8 gWirelessResult;
 extern s8 data_02129a6b;
 
@@ -16,24 +16,24 @@ extern Q *Wireless_GetParentSharedData(void);
 extern void WirelessManager_Finalize(void);
 extern void Wireless_SetPhase(s32 a);
 
-s32 func_ov013_021338fc(s32 a, s32 b)
+s32 Wireless_StepChildHandshake(s32 a, s32 b)
 {
     switch (gWirelessSession[0].f2) {
     case 0:
-        *(volatile s8 *)&data_ov013_0213d18c = 1;
+        *(volatile s8 *)&gWirelessHandshakeStarted = 1;
         data_ov013_0213d170.f8 = 0;
         data_ov013_0213d170.fc = 0;
         data_ov013_0213d170.f0 = 1;
         gWirelessSession[0].f2++;
         gWirelessSession[0].f14 = a + Rand_NextU32(0) % 60;
-        data_ov013_0213d184 = 0;
+        gWirelessHandshakeParentData = 0;
     case 1:
     {
         s32 t = gWirelessSession[0].f14;
         if (gWirelessSession[0].f6 < t) gWirelessSession[0].f6++;
         if (gWirelessSession[0].f6 < t) {
             Q *q = Wireless_GetParentSharedData();
-            data_ov013_0213d184 = q;
+            gWirelessHandshakeParentData = q;
             if (q == 0) break;
             data_ov013_0213d170.f8 = gWirelessSession[0].f0;
             data_ov013_0213d170.fc = 1;
@@ -48,7 +48,7 @@ s32 func_ov013_021338fc(s32 a, s32 b)
     case 2:
         if (gWirelessSession[0].f6 < b) gWirelessSession[0].f6++;
         if (gWirelessSession[0].f6 < b) {
-            if (data_ov013_0213d184->f8 == 1) {
+            if (gWirelessHandshakeParentData->f8 == 1) {
                 data_ov013_0213d170.f8 = gWirelessSession[0].f0;
                 data_ov013_0213d170.fc = 2;
                 data_ov013_0213d170.f0 = 1;
@@ -62,7 +62,7 @@ s32 func_ov013_021338fc(s32 a, s32 b)
     case 3:
         if (gWirelessSession[0].f6 < b) gWirelessSession[0].f6++;
         if (gWirelessSession[0].f6 < b) {
-            if (data_ov013_0213d184->f8 == 2) {
+            if (gWirelessHandshakeParentData->f8 == 2) {
                 data_ov013_0213d170.f8 = gWirelessSession[0].f0;
                 data_ov013_0213d170.fc = 3;
                 data_ov013_0213d170.f0 = 1;
@@ -76,11 +76,11 @@ s32 func_ov013_021338fc(s32 a, s32 b)
     case 4:
         if (gWirelessSession[0].f6 < b) gWirelessSession[0].f6++;
         if (gWirelessSession[0].f6 < b) {
-            if (data_ov013_0213d184->f8 == 3) {
+            if (gWirelessHandshakeParentData->f8 == 3) {
                 data_ov013_0213d170.f8 = gWirelessSession[0].f0;
                 data_ov013_0213d170.fc = 4;
                 data_ov013_0213d170.f0 = 1;
-                *(volatile s8 *)&data_ov013_0213d18d = 1;
+                *(volatile s8 *)&gWirelessHandshakeCancelPollDisabled = 1;
                 gWirelessSession[0].f2 = ((volatile G *)gWirelessSession)->f2 + 1;
                 gWirelessSession[0].f6 = 0;
             }
@@ -92,8 +92,8 @@ s32 func_ov013_021338fc(s32 a, s32 b)
     {
         if (gWirelessSession[0].f6 < b) gWirelessSession[0].f6++;
         if (gWirelessSession[0].f6 < b) {
-            if (data_ov013_0213d184->f8 == 4) {
-                *(volatile s8 *)&data_ov013_0213d18d = 1;
+            if (gWirelessHandshakeParentData->f8 == 4) {
+                *(volatile s8 *)&gWirelessHandshakeCancelPollDisabled = 1;
                 gWirelessSession[0].f2 = ((volatile G *)gWirelessSession)->f2 + 1;
                 gWirelessSession[0].f6 = 0;
                 gWirelessResult = 1;
@@ -105,15 +105,15 @@ s32 func_ov013_021338fc(s32 a, s32 b)
     }
     case 0x800:
         WirelessManager_Finalize();
-        data_ov013_0213d18d = 0;
-        data_ov013_0213d18c = 0;
+        gWirelessHandshakeCancelPollDisabled = 0;
+        gWirelessHandshakeStarted = 0;
         data_02129a6b = 2;
         gWirelessResult = 5;
         return 0;
     case 0x400:
         WirelessManager_Finalize();
         Wireless_SetPhase(0);
-        data_ov013_0213d18c = 0;
+        gWirelessHandshakeStarted = 0;
         return 0;
     }
     return 1;

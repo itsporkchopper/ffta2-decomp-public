@@ -2,7 +2,7 @@
 
 extern s32 WM_GetLinkLevel(void);
 
-s32 func_ov013_0213564c(void)
+s32 WH_GetLinkLevel(void)
 {
     return WM_GetLinkLevel();
 }

@@ -4,7 +4,7 @@ typedef struct { u8 p0[2]; u16 f2; u16 f4; s16 f6; u8 p8[2]; u16 fa; u8 pc[4]; u
 extern G gWirelessSession;
 extern u8 gWirelessFoundParents[];
 extern s32 gWirelessFoundParentCount;
-extern s32 data_ov013_0213d16c;
+extern s32 gWirelessSelectedParentIndex;
 extern u8 gWirelessBroadcastBssid[];
 
 extern void WH_StartMeasureChannel(void);
@@ -17,7 +17,7 @@ extern void WH_StartScan(void *f, void *d, u32 mode);
 extern void Wireless_OnParentFound(void);
 
 #pragma opt_propagation off
-void func_ov013_0213320c(s32 mode)
+void Wireless_BeginParentOrScanAttempt(s32 mode)
 {
     switch (mode) {
     case 0:
@@ -39,7 +39,7 @@ void func_ov013_0213320c(s32 mode)
         s32 z = 0;
         s32 m = z - 1;
         s32 *p = &gWirelessFoundParentCount;
-        s32 *q = &data_ov013_0213d16c;
+        s32 *q = &gWirelessSelectedParentIndex;
         *p = z; *q = m;
         WH_StartScan(Wireless_OnParentFound, gWirelessBroadcastBssid, z);
         gWirelessSession.f14 = Rand_NextU32(0) % 30 + 0xb4;

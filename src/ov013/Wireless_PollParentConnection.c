@@ -8,7 +8,7 @@ extern u32 WH_GetBitmap(void);
 extern void Wireless_SetPhase(s32 a);
 extern void WirelessManager_Finalize(void);
 
-s32 func_ov013_02133340(s32 a)
+s32 Wireless_PollParentConnection(s32 a)
 {
     u32 r;
     s32 i;

@@ -10,7 +10,7 @@ extern u8 data_ov013_0213c253[];
 extern u8 data_ov013_0213c254[];
 extern u8 data_ov013_0213c255[];
 extern s32 gWirelessFoundParentCount;
-extern s32 data_ov013_0213d16c;
+extern s32 gWirelessSelectedParentIndex;
 
 #pragma opt_strength_reduction off
 #pragma opt_loop_invariants off
@@ -38,7 +38,7 @@ cond:
     if (i < gWirelessFoundParentCount) goto body;
 done:
     if (i < gWirelessFoundParentCount) return;
-    data_ov013_0213d16c = 0;
+    gWirelessSelectedParentIndex = 0;
     gWirelessFoundParents[gWirelessFoundParentCount] = *(E *)a;
     gWirelessFoundParentCount++;
 }

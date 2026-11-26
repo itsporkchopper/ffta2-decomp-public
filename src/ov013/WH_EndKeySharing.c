@@ -8,7 +8,7 @@ extern void WH_SetError(s32 a);
 extern s32 WM_EndKeySharing(void *a);
 extern s32 WH_StateInEndChildMP(void);
 
-s32 func_ov013_02135498(void)
+s32 WH_EndKeySharing(void)
 {
     s32 r;
     if (sSysState != 6) return 0;

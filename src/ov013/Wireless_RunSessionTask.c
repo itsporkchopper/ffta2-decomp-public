@@ -7,19 +7,19 @@ typedef struct { u8 p[0xc]; void (*cb)(s32); } Self;
 
 /* Declared as its first 8 bytes; the later fields go through the full
    layout G. Accesses past the declared size alias every global, which
-   keeps the ROM's store order against data_ov013_0213d16c/d14c/d168. */
+   keeps the ROM's store order against gWirelessSelectedParentIndex/d14c/d168. */
 typedef struct { u16 f0; u16 f2; u16 f4; u16 f6; } G8;
 extern G8 gWirelessSession;
 #define GF (*(G *)&gWirelessSession)
-extern s32 data_ov013_0213d16c;
+extern s32 gWirelessSelectedParentIndex;
 extern s32 gWirelessFoundParentCount;
-extern s32 data_ov013_0213d168;
+extern s32 gWirelessConnectionPhaseBlocked;
 extern u8 gWirelessSharedData[];
 extern u8 gWirelessSendPacket[];
 extern s32 gWirelessSharedDataValid[];
 extern H data_ov013_0213d170;
-extern s8 data_ov013_0213d18d;
-extern s8 data_ov013_0213d18c;
+extern s8 gWirelessHandshakeCancelPollDisabled;
+extern s8 gWirelessHandshakeStarted;
 extern s8 gWirelessResult;
 extern s8 gWirelessSessionDone;
 extern s8 data_02129a6b;
@@ -30,7 +30,7 @@ extern Q *gWirelessUi;
 extern u16 WM_GetNextTgid(void);
 extern void WH_Initialize(void);
 extern void WM_SetIndCallback(void *f);
-extern void func_ov013_0213563c(s32 a);
+extern void WH_SetGameGroupId(s32 a);
 extern void func_0201ddf0(void *self, void *f);
 extern void Task_SetPostCallback(void *self, void *f);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
@@ -47,13 +47,13 @@ extern void UiTextPanel_SetNormalBrightnessById(s32 a, s32 b);
 extern s32 func_020574cc(void);
 extern void func_020539bc(s32 a, s32 b);
 extern void UiObj_SetVisible(s32 a, s32 b);
-extern s32 func_ov013_0213320c(s32 a);
-extern s32 func_ov013_02133340(s32 a);
-extern void func_ov013_021333c4(void);
-extern s32 func_ov013_021333f0(s32 a);
+extern s32 Wireless_BeginParentOrScanAttempt(s32 a);
+extern s32 Wireless_PollParentConnection(s32 a);
+extern void Wireless_PollParentHandshakeReady(void);
+extern s32 Wireless_PollScanAndConnect(s32 a);
 extern s32 Wireless_HandleError(void);
-extern s32 func_ov013_02133584(s32 a, s32 b);
-extern s32 func_ov013_021338fc(s32 a, s32 b);
+extern s32 Wireless_StepParentHandshake(s32 a, s32 b);
+extern s32 Wireless_StepChildHandshake(s32 a, s32 b);
 extern s32 WirelessManager_GetLastError(void);
 extern void WirelessManager_Reset(void);
 extern void WH_EndScan(void);
@@ -62,8 +62,8 @@ extern void func_02057478(s32 a);
 extern void UiTextPanel_HideById(s32 a);
 extern void Obj_CloseAndDestroy(void *self, void *p, s32 c);
 extern void Wireless_HandleIndication(void);
-extern void func_ov013_02133f30(void);
-extern void func_ov013_02133fa0(void);
+extern void Wireless_UpdateSessionSystemState(void);
+extern void Wireless_UpdateSessionSharingState(void);
 
 void Wireless_RunSessionTask(Self *self)
 {
@@ -76,18 +76,18 @@ void Wireless_RunSessionTask(Self *self)
     GF.f18 = 0;
     gWirelessSession.f0 = 0;
     GF.f8 = 0;
-    data_ov013_0213d16c = -1;
+    gWirelessSelectedParentIndex = -1;
     gWirelessFoundParentCount = 0;
     GF.f1c = 0;
     GF.fc = 0;
     GF.f10 = 0;
     gWirelessSession.f4 = 0;
-    data_ov013_0213d168 = 1;
+    gWirelessConnectionPhaseBlocked = 1;
     WH_Initialize();
     WM_SetIndCallback(Wireless_HandleIndication);
-    func_ov013_0213563c(0x400563);
-    func_0201ddf0(self, func_ov013_02133f30);
-    Task_SetPostCallback(self, func_ov013_02133fa0);
+    WH_SetGameGroupId(0x400563);
+    func_0201ddf0(self, Wireless_UpdateSessionSystemState);
+    Task_SetPostCallback(self, Wireless_UpdateSessionSharingState);
     MI_CpuFill8(gWirelessSharedData, 0, 0x40);
     MI_CpuFill8(gWirelessSendPacket, 0, 0x20);
     i = 0;
@@ -102,8 +102,8 @@ c0:
     UiTextPanel_Show(0, 1, 0x23de, 0);
     func_02057458(1);
     self->cb(1);
-    data_ov013_0213d18d = 0;
-    data_ov013_0213d18c = 0;
+    gWirelessHandshakeCancelPollDisabled = 0;
+    gWirelessHandshakeStarted = 0;
     r7 = 1;
     for (;;) {
         if (WH_GetSystemState() == 8) {
@@ -113,7 +113,7 @@ c0:
             self->cb(1);
             goto next;
         }
-        if (data_ov013_0213d18d == 0) {
+        if (gWirelessHandshakeCancelPollDisabled == 0) {
             r8 = Pad_GetPressed();
             if (Touch_GetFlags() & 2) {
                 if (UiTextPanel_GetTouchStateById(1) == 3) r8 = 2;
@@ -133,7 +133,7 @@ c0:
                 gWirelessResult = 2;
             }
             break;
-        } else if (data_ov013_0213d18c == 0 && GF.f8 >= 0x960) {
+        } else if (gWirelessHandshakeStarted == 0 && GF.f8 >= 0x960) {
             gWirelessResult = 3;
             UiTextPanel_SetNormalBrightnessById(1, 0);
             break;
@@ -148,34 +148,34 @@ c0:
             self->cb(1);
             goto next;
         }
-        if (data_ov013_0213d168 == 1 && GF.f1c != 3) {
+        if (gWirelessConnectionPhaseBlocked == 1 && GF.f1c != 3) {
             self->cb(1);
             goto next;
         }
         switch (GF.f1c) {
         case 0:
             UiObj_SetVisible(gWirelessUi->f4, 1);
-            func_ov013_0213320c(r7);
+            Wireless_BeginParentOrScanAttempt(r7);
             break;
         case 1:
-            r7 = func_ov013_02133340(GF.f14);
+            r7 = Wireless_PollParentConnection(GF.f14);
             break;
         case 2:
-            func_ov013_021333c4();
+            Wireless_PollParentHandshakeReady();
             break;
         case 3:
-            r7 = func_ov013_021333f0(GF.f14);
+            r7 = Wireless_PollScanAndConnect(GF.f14);
             break;
         case 4:
             if (Wireless_HandleError() != 0) data_02129a6b = 2;
             r7 = (r7 + 1) & 1;
             break;
         case 5:
-            r7 = func_ov013_02133584(0xb4, 0xf0);
+            r7 = Wireless_StepParentHandshake(0xb4, 0xf0);
             if (gWirelessResult != 1) goto join;
             goto done;
         case 6:
-            r7 = func_ov013_021338fc(0x78, 0xf0);
+            r7 = Wireless_StepChildHandshake(0x78, 0xf0);
             if (gWirelessResult == 1) goto done;
             break;
         }

@@ -7,7 +7,7 @@ extern void WH_ChangeSysState(s32 a);
 extern void WH_SetError(s32 a);
 extern void WirelessManager_Reset(void);
 extern void WirelessManager_Finalize(void);
-extern s32 func_ov013_02135440(void);
+extern s32 WH_StartKeySharing(void);
 extern s32 WM_StartDataSharing(void *a, s32 b, s32 c, s32 d, s32 e);
 
 #pragma opt_propagation off
@@ -26,7 +26,7 @@ void WH_StateOutStartChildMP(u8 *a)
         if (gWirelessConnectMode == 3) {
             if (sSysState == 6) return;
             if (sSysState == 4) {
-                if (func_ov013_02135440() != 0) return;
+                if (WH_StartKeySharing() != 0) return;
                 WirelessManager_Finalize();
                 return;
             }

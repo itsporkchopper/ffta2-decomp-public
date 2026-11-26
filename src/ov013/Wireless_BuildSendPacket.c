@@ -11,7 +11,7 @@ extern Q *gWirelessUi;
 extern s8 gWirelessSendPacketName[];
 
 extern T *Wireless_GetSendPacket(void);
-extern s32 func_ov013_0213564c(void);
+extern s32 WH_GetLinkLevel(void);
 
 #pragma opt_strength_reduction off
 void Wireless_BuildSendPacket(void)
@@ -22,10 +22,10 @@ void Wireless_BuildSendPacket(void)
     gWirelessSession.f8++;
     t = Wireless_GetSendPacket();
     { u8 fl; fl = gWirelessSession.f1c == 1 ? 0 : (fl = 0, 1); t->a = fl; }
-    t->g = func_ov013_0213564c();
+    t->g = WH_GetLinkLevel();
     t->h = 0;
     t->f6 = gWirelessSession.f8;
-    gWirelessUi->f8 = func_ov013_0213564c();
+    gWirelessUi->f8 = WH_GetLinkLevel();
     switch (gWirelessSession.f1c) {
     case 5:
     case 6:

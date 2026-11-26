@@ -84,7 +84,7 @@ src/ov013/Wireless_GetSharedData.c:
     complete
     .text       start:0x02133330 end:0x02133340
 
-src/ov013/func_ov013_02133340.c:
+src/ov013/Wireless_PollParentConnection.c:
     complete
     .text       start:0x02133340 end:0x021333c4
 
@@ -92,7 +92,7 @@ src/ov013/Wireless_OnParentFound.c:
     complete
     .text       start:0x021331d0 end:0x0213320c
 
-src/ov013/func_ov013_021333c4.c:
+src/ov013/Wireless_PollParentHandshakeReady.c:
     complete
     .text       start:0x021333c4 end:0x021333f0
 
@@ -140,7 +140,7 @@ src/ov013/WH_StateInStartChildMP.c:
     complete
     .text       start:0x021352e0 end:0x02135354
 
-src/ov013/func_ov013_02135440.c:
+src/ov013/WH_StartKeySharing.c:
     complete
     .text       start:0x02135440 end:0x02135498
 
@@ -172,11 +172,11 @@ src/ov013/WH_StateOutEnd.c:
     complete
     .text       start:0x02135614 end:0x0213563c
 
-src/ov013/func_ov013_0213563c.c:
+src/ov013/WH_SetGameGroupId.c:
     complete
     .text       start:0x0213563c end:0x0213564c
 
-src/ov013/func_ov013_0213564c.c:
+src/ov013/WH_GetLinkLevel.c:
     complete
     .text       start:0x0213564c end:0x02135658
 
@@ -220,7 +220,7 @@ src/ov013/Wireless_HandleUiMessage.c:
     complete
     .text       start:0x02134640 end:0x021346fc
 
-src/ov013/func_ov013_02133fa0.c:
+src/ov013/Wireless_UpdateSessionSharingState.c:
     complete
     .text       start:0x02133fa0 end:0x02134024
 
@@ -500,7 +500,7 @@ src/ov013/WH_StateOutStartChildMP.c:
     complete
     .text       start:0x02135354 end:0x02135440
 
-src/ov013/func_ov013_021333f0.c:
+src/ov013/Wireless_PollScanAndConnect.c:
     complete
     .text       start:0x021333f0 end:0x021334c4
 
@@ -508,11 +508,11 @@ src/ov013/WH_StateOutStartScan.c:
     complete
     .text       start:0x02134fd0 end:0x021350f8
 
-src/ov013/func_ov013_02135498.c:
+src/ov013/WH_EndKeySharing.c:
     complete
     .text       start:0x02135498 end:0x021354f0
 
-src/ov013/func_ov013_02133f30.c:
+src/ov013/Wireless_UpdateSessionSystemState.c:
     complete
     .text       start:0x02133f30 end:0x02133fa0
 
@@ -520,7 +520,7 @@ src/ov013/Wireless_BuildSendPacket.c:
     complete
     .text       start:0x02133dc8 end:0x02133f30
 
-src/ov013/func_ov013_0213320c.c:
+src/ov013/Wireless_BeginParentOrScanAttempt.c:
     complete
     .text       start:0x0213320c end:0x02133324
 
@@ -532,11 +532,11 @@ src/ov013/WH_Initialize.c:
     complete
     .text       start:0x021359d4 end:0x02135a40
 
-src/ov013/func_ov013_02133584.c:
+src/ov013/Wireless_StepParentHandshake.c:
     complete
     .text       start:0x02133584 end:0x021338fc
 
-src/ov013/func_ov013_021338fc.c:
+src/ov013/Wireless_StepChildHandshake.c:
     complete
     .text       start:0x021338fc end:0x02133c68
 
@@ -548,6 +548,6 @@ src/ov013/Wireless_RunSessionTask.c:
     complete
     .text       start:0x02134100 end:0x02134640
 
-src/ov013/func_ov013_02133008.c:
+src/ov013/Wireless_NoOpGameInfoCallback.c:
     complete
     .text       start:0x02133008 end:0x0213300c
