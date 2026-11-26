@@ -3,26 +3,26 @@
 extern const s32 gWorldMapDirectionSequences[];
 extern double atan2(double a, double b);
 
-s32 WorldMap_GetDirectionSequence(float a, float b, float c, float d)
+s32 WorldMap_GetDirectionSequence(float targetX, float targetY, float originX, float originY)
 {
     float step;
-    float ang;
-    float lo;
+    float angle;
+    float sectorLowerBound;
     s32 i;
-    double t1 = b - d;
-    double t2 = a - c;
-    ang = atan2(t1, t2);
-    lo = -2.748893f;
+    double deltaY = targetY - originY;
+    double deltaX = targetX - originX;
+    angle = atan2(deltaY, deltaX);
+    sectorLowerBound = -2.748893f;
     i = 0;
     step = 0.785398f;
     goto test;
 body:
     {
-        float hi = step + lo;
-        if (lo <= ang && ang < hi) {
+        float sectorUpperBound = step + sectorLowerBound;
+        if (sectorLowerBound <= angle && angle < sectorUpperBound) {
             goto done;
         }
-        lo = lo + step;
+        sectorLowerBound = sectorLowerBound + step;
         i++;
     }
 test:
