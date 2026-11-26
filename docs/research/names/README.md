@@ -485,3 +485,7 @@ All five revised sources passed token, Clang AST, and native match checks.
 See the [scope map](main_sprite_lifecycle_scope_01_map.tsv),
 [independent review](main_sprite_lifecycle_scope_01_verdict.json),
 and [application receipt](main_sprite_lifecycle_scope_01_root_apply_receipt.json).
+
+The [combined Auction Sub and sprite ROM gate](auction_sprite_full_gate.json)
+passed at `020accc7`. It verified 36 source hashes, 25 function extents,
+and 385 linked data exports on the byte-identical rebuilt ROM.
