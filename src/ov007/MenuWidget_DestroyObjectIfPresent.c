@@ -2,7 +2,7 @@
 
 extern void UiObj_Destroy(void *a);
 
-void func_ov007_02136140(void *a)
+void MenuWidget_DestroyObjectIfPresent(void *a)
 {
     if (a == 0) {
         return;

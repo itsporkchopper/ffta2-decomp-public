@@ -24,7 +24,7 @@ extern void func_0210691c(u32);
 extern void MenuWidget_HideContentElements(void *);
 extern void func_ov007_0213bce0(void *, u32);
 
-void func_ov007_0213c610(O *o)
+void MenuWidget_ProcessCompositeChoiceResult(O *o)
 {
     u32 flag = 0;
     u32 v;

@@ -1,7 +1,7 @@
 #include "types.h"
 extern u32 func_020f4f08(u32 a);
 extern u32 func_020f5268(u32 a);
-u32 func_ov007_0213e2a4(u32 a)
+u32 MenuWidget_GetEntryDisplayVariant(u32 a)
 {
     if (a == 0xffff) return 0;
     switch (func_020f4f08(a)) {

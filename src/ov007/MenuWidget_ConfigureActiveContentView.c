@@ -27,7 +27,7 @@ extern void UiElement_SetVisibleWithChildren(void *a, u8 b);
 extern void UiList_SetVisibleRowCount(void *a, u32 b);
 extern void UiList_ConfigureGrid(void *a, s32 b, u32 c, u32 d);
 extern void func_020b3be0(void *a, u32 b, u32 c, u32 d);
-extern void func_ov007_02139864(void *a, u32 b);
+extern void MenuWidget_NoopContentViewUpdate(void *a, u32 b);
 extern void MenuWidget_UpdateEntryGroupDisplays(void *a, u32 b);
 extern void MenuWidget_UpdateEntryDetailMessages(void *a, u32 b);
 extern void MenuWidget_HideUnitPreviewsIfDisabled(void *a, u32 b);
@@ -43,7 +43,7 @@ body:
         if (!(window->f1 && viewIndex == window->viewIndex)) {
         switch (viewIndex) {
         case 0:
-            func_ov007_02139864(window, 0);
+            MenuWidget_NoopContentViewUpdate(window, 0);
             break;
         case 1:
             MenuWidget_UpdateEntryGroupDisplays(window, 0);

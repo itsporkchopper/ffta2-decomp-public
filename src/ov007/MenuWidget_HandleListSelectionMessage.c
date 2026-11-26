@@ -50,7 +50,7 @@ extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 extern void MI_CpuFill8(void *dst, u32 v, u32 n);
 extern u32 func_020f872c(u32 a);
 extern u32 func_021064cc(u32 a);
-extern u32 func_ov007_02137cb8(u32 a, u32 b);
+extern u32 MenuWidget_FindListPresetViewIndex(u32 a, u32 b);
 extern u32 func_ov007_02137c60(u32 a);
 extern void func_ov007_02137fc4(A *a, u32 b);
 extern void MenuWidget_ApplyListSelectionState(A *a);
@@ -81,7 +81,7 @@ extern void Sound_PlayMenuEffect(u32 a);
 extern void MenuWidget_UpdateIndexedTextPanel(void *p, u32 a);
 extern u32 func_020f8780(u32 a, u32 b);
 extern u32 func_02106518(u32 a, u32 b);
-extern void func_ov007_021380c8(A *a);
+extern void MenuWidget_RefreshListSelectionRecords(A *a);
 extern void Sound_PlayMenuHenseiEffect(u32 a);
 extern u16 MenuWidget_GetListVisibleColumnBaseIndex(void *p);
 extern void UiObj_Destroy(void *p);
@@ -126,7 +126,7 @@ u32 MenuWidget_HandleListSelectionMessage(A *a, u32 *m)
         } else {
             r = func_021064cc(md);
         }
-        a->f85 = func_ov007_02137cb8(a->mode, r);
+        a->f85 = MenuWidget_FindListPresetViewIndex(a->mode, r);
         a->f86 = func_ov007_02137c60(a->mode);
         func_ov007_02137fc4(a, 0);
         MenuWidget_ApplyListSelectionState(a);
@@ -281,7 +281,7 @@ u32 MenuWidget_HandleListSelectionMessage(A *a, u32 *m)
                     } else {
                         func_02106518(r7, r5);
                     }
-                    func_ov007_021380c8(a);
+                    MenuWidget_RefreshListSelectionRecords(a);
                     MenuWidget_ApplyListRecord(a->pb4, &a->s->e[a->s->cur], 0);
                     Sound_PlayMenuHenseiEffect(3);
                 }

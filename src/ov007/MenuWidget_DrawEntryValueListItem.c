@@ -18,7 +18,7 @@ extern u32 func_020f5268(u32 id);
 extern u8 data_ov007_0214276c[];
 extern u32 data_ov007_02142970[];
 
-u32 func_ov007_0213721c(u8 *p, void *l, u32 unused, u32 idx)
+u32 MenuWidget_DrawEntryValueListItem(u8 *p, void *l, u32 unused, u32 idx)
 {
     B *b;
     u32 id;

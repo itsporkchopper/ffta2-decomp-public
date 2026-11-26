@@ -29,7 +29,7 @@ extern Tb data_ov007_02142840;
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern BOOL func_020f5120(u32 id);
 extern BOOL func_020f51f8(u32 id);
-extern u32 func_ov007_0213e2a4(u32 id);
+extern u32 MenuWidget_GetEntryDisplayVariant(u32 id);
 extern u8 *func_020e6010(Q *q);
 extern void func_020e5354(u8 *object);
 
@@ -52,7 +52,7 @@ void func_ov007_02140fd0(u8 *p)
     if (func_020f5120(id) == 0) {
         return;
     }
-    r6 = func_ov007_0213e2a4(id);
+    r6 = MenuWidget_GetEntryDisplayVariant(id);
     if (r6 == 0) {
         return;
     }

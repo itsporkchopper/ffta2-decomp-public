@@ -16,9 +16,9 @@ extern u32 (data_ov007_02142970[]);
 extern u8 *func_020cb288(u32 a);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern s32 func_020f4f40(u32 a, u32 b);
-extern u32 func_ov007_02136304(MenuWidgetEntryGroupDataStorage *r);
+extern u32 MenuWidget_ClassifyEntryGroupDeficits(MenuWidgetEntryGroupDataStorage *r);
 extern u8 *func_020bd270(void);
-extern s32 func_ov007_0213df14(u32 a);
+extern s32 Inventory_GetOwnedMinusEquippedCount(u32 a);
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 
 #pragma opt_propagation off
@@ -77,13 +77,13 @@ u32 MenuWidget_BuildEntryGroupDisplayData(u32 entryId, void *out, s32 filterForC
             displayData.group2Count++;
         }
     }
-    resultCode = func_ov007_02136304(&displayData);
+    resultCode = MenuWidget_ClassifyEntryGroupDeficits(&displayData);
     if (filterForCurrentState != 0) {
         (displayData.f0 == 1) ? (entryIndex = *(u16 *)(func_020bd270() + 0x25e0)) : (entryIndex = *(s32 *)(func_020bd270() + 0x25dc));
         if (entryIndex >= (s32)displayData.f4) displayData.f4 = -1;
         unmetCount = 0;
         for (entryIndex = displayData.itemRequirementCount - 1; entryIndex >= 0; entryIndex--) {
-            if (func_ov007_0213df14(displayData.itemRequirements[entryIndex].itemId) >= displayData.itemRequirements[entryIndex].requiredCount) {
+            if (Inventory_GetOwnedMinusEquippedCount(displayData.itemRequirements[entryIndex].itemId) >= displayData.itemRequirements[entryIndex].requiredCount) {
                 for (shiftIndex = entryIndex; shiftIndex < displayData.itemRequirementCount - 1; shiftIndex++) {
                     displayData.itemRequirements[shiftIndex].itemId = (displayData.itemRequirements + 1)[shiftIndex].itemId;
                     displayData.itemRequirements[shiftIndex].requiredCount = (displayData.itemRequirements + 1)[shiftIndex].requiredCount;

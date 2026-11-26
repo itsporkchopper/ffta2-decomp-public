@@ -38,7 +38,7 @@ extern void func_020e5354(void);
 extern void Sound_PlayMenuEffect(u32);
 extern u32 func_020f4f30(u32);
 
-void func_ov007_0213c4f0(O *o, u32 k)
+void MenuWidget_CreateCompositeChoiceWindow(O *o, u32 k)
 {
     S s;
     MI_CpuFill8(&s, 0, 0x34);

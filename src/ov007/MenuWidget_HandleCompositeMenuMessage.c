@@ -62,7 +62,7 @@ extern u32 MenuWidget_ConfigureCompositeMenu(void *o, u32 a, u32 b, u32 c);
 extern void UiObj_ShowTree(void *o);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u8 MenuWidget_GetCompositePageView(u32 a, u32 b);
-extern void func_ov007_0213cbf0(void *o, void *a, void *b);
+extern void MenuWidget_GetCompositeStringTable(void *o, void *a, void *b);
 extern void MenuWidget_CopyContentListsParameters(void *a, void *b);
 extern void MenuWidget_RefreshContentLists(void *a);
 extern void MenuWidget_SetNumberRowValue(void *a, u32 b);
@@ -73,8 +73,8 @@ extern void *MenuWidget_CreateContentLists(u8 a, u8 b, u16 c, u32 d, u32 e, u8 f
 extern void *MenuWidget_CreateNumberRow(u32 a, u32 b);
 extern void *MenuWidget_CreateHitRegion(void);
 extern u32 MenuWidget_IsReady(void *a);
-extern void func_ov007_0213c4f0(void *o, u32 k);
-extern void func_ov007_0213c610(void *o);
+extern void MenuWidget_CreateCompositeChoiceWindow(void *o, u32 k);
+extern void MenuWidget_ProcessCompositeChoiceResult(void *o);
 extern void MenuWidget_CloseTree(void *a);
 extern void *MenuWidget_PollClosedObject(void *a);
 extern void UiObj_HideTree(void *o);
@@ -123,7 +123,7 @@ u32 MenuWidget_HandleCompositeMenuMessage(MenuWidgetCompositeAccess *window, Men
         contentUpdate.f1 = window->f84;
         contentUpdate.f2 = MenuWidget_GetCompositePageView(window->f84, window->pageIndex);
         contentUpdate.f4 = window->f86;
-        func_ov007_0213cbf0(window, &contentUpdate.stringTable, &contentUpdate.fc);
+        MenuWidget_GetCompositeStringTable(window, &contentUpdate.stringTable, &contentUpdate.fc);
         contentUpdate.secondaryIconSourceData = 0;
         if (window->fd0 != 9) {
             contentUpdate.secondaryIconSourceData = (u32)window + 0xb0;
@@ -157,7 +157,7 @@ u32 MenuWidget_HandleCompositeMenuMessage(MenuWidgetCompositeAccess *window, Men
             if (window->contentLists != 0) {
                 MenuWidget_Dismiss(window->contentLists);
             }
-            func_ov007_0213cbf0(window, &d, &e);
+            MenuWidget_GetCompositeStringTable(window, &d, &e);
             if (window->fd0 != 9) {
                 secondarySourceData = (u32)window + 0xb0;
             }
@@ -193,10 +193,10 @@ u32 MenuWidget_HandleCompositeMenuMessage(MenuWidgetCompositeAccess *window, Men
             if (window->actionDelayCounter != 0) {
                 window->actionDelayCounter--;
                 if (window->actionDelayCounter == 0) {
-                    func_ov007_0213c4f0(window, window->deferredAction);
+                    MenuWidget_CreateCompositeChoiceWindow(window, window->deferredAction);
                 }
             } else if (window->ff8 != 0) {
-                func_ov007_0213c610(window);
+                MenuWidget_ProcessCompositeChoiceResult(window);
             } else if (window->f80_1) {
                 if (window->contentPanel != 0) MenuWidget_CloseTree(window->contentPanel);
                 if (window->contentLists != 0) MenuWidget_CloseTree(window->contentLists);

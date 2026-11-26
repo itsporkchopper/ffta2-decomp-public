@@ -9,7 +9,7 @@ extern void func_ov007_02137fc4(void *p, u16 *a);
 extern void func_020b1834(void *p);
 extern u8 gMenuWidgetListPresetVisibleRowCountBase[];
 
-void func_ov007_021380c8(u8 *p)
+void MenuWidget_RefreshListSelectionRecords(u8 *p)
 {
     u16 b[3];
     u16 a[3];

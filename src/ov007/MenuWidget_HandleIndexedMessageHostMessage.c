@@ -29,7 +29,7 @@ typedef struct {
     u32 outputAddress;
 } MenuWidgetIndexedMessageHostEvent;
 
-extern MenuWidgetIndexedMessageHostAccess *data_ov007_02142968;
+extern MenuWidgetIndexedMessageHostAccess *gMenuWidgetIndexedMessageHost;
 extern u8 gMenuWidgetMessageGroupLoadDescriptors[];
 extern u8 gMenuWidgetAlternateMessageGroupLoadDescriptors[];
 extern u32 func_ov007_02135ba8(u32 sel, void *a, u32 b);
@@ -57,7 +57,7 @@ u32 MenuWidget_HandleIndexedMessageHostMessage(MenuWidgetIndexedMessageHostAcces
         u8 *loadDescriptors;
         u32 sz;
         u32 descriptorCount;
-        data_ov007_02142968 = window;
+        gMenuWidgetIndexedMessageHost = window;
         window->b7c = 0x12;
         *(u32 *)((u8 *)window + 0x80) = 0;
         window->b87 = 0;
@@ -196,7 +196,7 @@ u32 MenuWidget_HandleIndexedMessageHostMessage(MenuWidgetIndexedMessageHostAcces
         }
         break;
     case 2:
-        data_ov007_02142968 = 0;
+        gMenuWidgetIndexedMessageHost = 0;
         if (window->indexWindow != 0) {
             func_020e5560(window->indexWindow);
             window->indexWindow = 0;

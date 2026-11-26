@@ -8,7 +8,7 @@ typedef struct {
 } P;
 extern P *UiElement_FindById(u8 *a, u32 id);
 
-void func_ov007_0213622c(u8 *a, u16 *ids, s32 n, u32 flag)
+void MenuWidget_SetElementListVisibility(u8 *a, u16 *ids, s32 n, u32 flag)
 {
     s32 i = 0;
     goto cond;

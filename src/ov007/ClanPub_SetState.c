@@ -62,7 +62,7 @@ extern u32 data_02131b88;
 
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
-extern u32 func_ov007_0213e2a4(u32 a);
+extern u32 MenuWidget_GetEntryDisplayVariant(u32 a);
 extern u32 MenuWidget_CreateCompositeMenu(u32 a, u32 b, void *c, u32 d);
 extern u32 ClanPub_GetAdjustedRosterCount(S *a, s32 i);
 extern void MenuWidget_Destroy(u32 a);
@@ -107,7 +107,7 @@ u32 ClanPub_SetState(S *a, u32 state)
         arr[5] = data_ov007_021421c8[0xb9];
         MI_CpuFill8(&fl, 0, 4);
         fl.b1 = 1;
-        r4 = func_ov007_0213e2a4(a->id);
+        r4 = MenuWidget_GetEntryDisplayVariant(a->id);
         a->f2c4 = MenuWidget_CreateCompositeMenu(arr[r4], a->id, &fl, 0);
         a->f84 = ClanPub_GetAdjustedRosterCount(a, -1);
         if (a->f84 == 0) {

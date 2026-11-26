@@ -5,7 +5,7 @@ typedef struct {
     u32 f1 : 1;
 } S;
 extern void MenuWidget_RefreshContentListView(void *a);
-void func_ov007_0213b2bc(S *a, u32 b) {
+void MenuWidget_SetContentViewGate(S *a, u32 b) {
     if (a != 0) {
         a->f1 = b;
         MenuWidget_RefreshContentListView(a);

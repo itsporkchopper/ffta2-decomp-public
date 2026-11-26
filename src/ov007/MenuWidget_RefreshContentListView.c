@@ -27,7 +27,7 @@ typedef struct {
     u8 *viewLists[4];
 } MenuWidgetContentViewAccess;
 extern void MenuWidget_ConfigureActiveContentView(void *a);
-extern void func_ov007_02139864(void *a, u32 b);
+extern void MenuWidget_NoopContentViewUpdate(void *a, u32 b);
 extern void MenuWidget_UpdateEntryGroupDisplays(void *a, u32 b);
 extern void MenuWidget_UpdateEntryDetailMessages(void *a, u32 b);
 extern void MenuWidget_HideUnitPreviewsIfDisabled(void *a, u32 b);
@@ -49,7 +49,7 @@ void MenuWidget_RefreshContentListView(MenuWidgetContentViewAccess *window) {
     }
     switch (window->viewIndex) {
     case 0:
-        func_ov007_02139864(window, 1);
+        MenuWidget_NoopContentViewUpdate(window, 1);
         break;
     case 1:
         MenuWidget_UpdateEntryGroupDisplays(window, 1);

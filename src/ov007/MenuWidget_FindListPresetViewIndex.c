@@ -1,7 +1,7 @@
 #include "types.h"
 extern u8 gMenuWidgetListPresetVisibleRowCountBase[];
 #pragma opt_loop_invariants off
-u32 func_ov007_02137cb8(u32 a, u32 b)
+u32 MenuWidget_FindListPresetViewIndex(u32 a, u32 b)
 {
     u8 *row;
     u8 i;

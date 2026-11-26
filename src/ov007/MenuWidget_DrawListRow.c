@@ -6,7 +6,7 @@ extern B *UiElement_FindById(void *p, u32 i);
 extern void UiImage_SetTextureRectIndex(B *b, u32 v);
 extern void MenuWidget_ApplyListRowVisibilityPreset(void *l, u32 i);
 extern u32 func_ov007_021361d8(u32 a);
-extern u32 func_ov007_0213721c(void *p, void *l, u32 a, u32 b);
+extern u32 MenuWidget_DrawEntryValueListItem(void *p, void *l, u32 a, u32 b);
 extern u32 MenuWidget_DrawIndexedMessageRow(void *p, void *l, u32 a, u32 b);
 extern u32 MenuWidget_DrawIndexedMessageImageRow(void *p, void *l, u32 a, u32 b);
 
@@ -36,7 +36,7 @@ u32 MenuWidget_DrawListRow(u8 *p, void *l, u32 a2, u32 idx)
     b->f = 0;
     switch (func_ov007_021361d8(p[0x88])) {
     case 0:
-        if (func_ov007_0213721c(p, l, a2, idx) == 0) {
+        if (MenuWidget_DrawEntryValueListItem(p, l, a2, idx) == 0) {
             return flag;
         }
         break;

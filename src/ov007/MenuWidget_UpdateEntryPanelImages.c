@@ -16,8 +16,8 @@ extern u8 *func_020cb288(u32 a);
 extern O *UiElement_FindById(void *a, u32 b);
 extern void UiImage_SetTextureRectIndex(O *o, u32 a);
 extern void UiImage_SetPaletteIndex(O *o, u32 a);
-extern void func_ov007_0213622c(u8 *a, u8 *b, u32 c, u32 d);
-extern u32 func_ov007_0213e2a4(u32 a);
+extern void MenuWidget_SetElementListVisibility(u8 *a, u8 *b, u32 c, u32 d);
+extern u32 MenuWidget_GetEntryDisplayVariant(u32 a);
 extern u8 (gMenuWidgetPanelImagePresets)[];
 extern u8 (gMenuWidgetPanelImageElementIds)[];
 extern Q (gMenuWidgetPanelVisibilityPresets)[][3];
@@ -31,7 +31,7 @@ extern u8 (data_ov007_02142970)[];
 #pragma opt_propagation off
 #define G(id) UiElement_FindById(a + 0x24, id)
 
-void func_ov007_02138c00(u8 *a, s32 b)
+void MenuWidget_UpdateEntryPanelImages(u8 *a, s32 b)
 {
     u32 z;
     O *o;
@@ -85,7 +85,7 @@ b2:
         u32 flag = b != 0 ? q[i].a : z;
         u32 count = descriptor[0];
         descriptor += 2;
-        func_ov007_0213622c(a, descriptor, count, flag);
+        MenuWidget_SetElementListVisibility(a, descriptor, count, flag);
     }
     i++;
 c2:
@@ -97,7 +97,7 @@ c2:
         r5 = 0;
         break;
     default:
-        r6 = func_ov007_0213e2a4(*(u16 *)(a + 0x86));
+        r6 = MenuWidget_GetEntryDisplayVariant(*(u16 *)(a + 0x86));
         if (r6 == 0) r5 = 0; else r5 = 1;
         break;
     }

@@ -30,7 +30,7 @@ extern u32 data_ov007_02142974;
 #define G(id) UiElement_FindById(a + 0x24, id)
 
 #pragma opt_strength_reduction off
-void func_ov007_02138dfc(u8 *a, s32 b)
+void MenuWidget_UpdateEntryPanelTextAndNumbers(u8 *a, s32 b)
 {
     u32 r4;
     O *t;

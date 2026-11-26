@@ -23,10 +23,10 @@ typedef struct {
 
 extern u8 gMenuWidgetListRowVisibilityGroup0Storage[];
 extern u8 *func_020bd270(void);
-extern s32 func_ov007_0213df14(u32 a);
+extern s32 Inventory_GetOwnedMinusEquippedCount(u32 a);
 
 #pragma opt_strength_reduction off
-u32 func_ov007_02136304(P *p)
+u32 MenuWidget_ClassifyEntryGroupDeficits(P *p)
 {
     u8 t2[4];
     u8 t1[6];
@@ -50,7 +50,7 @@ u32 func_ov007_02136304(P *p)
     i = p->n1 - 1;
     goto c1;
 b1:
-    if (func_ov007_0213df14(p->a[i].id) < p->a[i].v) {
+    if (Inventory_GetOwnedMinusEquippedCount(p->a[i].id) < p->a[i].v) {
         n = (u8)(n + 1);
     }
     i--;

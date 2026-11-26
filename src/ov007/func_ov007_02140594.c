@@ -9,7 +9,7 @@ extern Q *func_020cb37c(u32 id);
 extern u32 func_020f5120(u32 id);
 extern u32 func_020f513c(u32 id);
 extern u32 func_020f51f8(u32 id);
-extern u32 func_ov007_0213e2a4(u32 id);
+extern u32 MenuWidget_GetEntryDisplayVariant(u32 id);
 extern u8 data_ov007_02142878[];
 
 void func_ov007_02140594(u8 *p, u32 id)
@@ -54,7 +54,7 @@ void func_ov007_02140594(u8 *p, u32 id)
         }
         break;
     }
-    r = func_ov007_0213e2a4(e->id);
+    r = MenuWidget_GetEntryDisplayVariant(e->id);
     if (r == 0) {
         return;
     }

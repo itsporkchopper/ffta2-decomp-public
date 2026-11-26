@@ -12,7 +12,7 @@ extern Ent *UiElement_FindById(u8 *p, u32 n);
 extern void UiText_SetMessage(Ent *e, u32 a, u32 b);
 extern void UiElement_SetVisibleWithChildren(Ent *e, u32 a);
 extern void UiNumber_SetValue(Ent *e, u32 a, u32 b);
-extern u32 func_ov007_0213e2a4(u32 a);
+extern u32 MenuWidget_GetEntryDisplayVariant(u32 a);
 extern void UiImage_SetTextureRectIndex(Ent *e, u32 a);
 extern void UiImage_SetPaletteIndex(Ent *e, u32 a);
 extern void func_020f5ad4(u32 a, u8 *b, u32 c);
@@ -52,7 +52,7 @@ void MenuWidget_PopulateItemIconTextList(u8 *p, u32 id)
         UiNumber_SetValue(e2, 0, ((u8 *)r5)[2]);
     }
     e2 = UiElement_FindById(p + 0x24, 0x10);
-    r5 = func_ov007_0213e2a4(id);
+    r5 = MenuWidget_GetEntryDisplayVariant(id);
     on = (r5 == 0) ? 0 : (on = 0, 1);
     e2->f = on;
     if (on) {

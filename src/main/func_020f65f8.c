@@ -33,7 +33,7 @@ extern u16 data_02131ba2;
 extern s32 data_02131b94;
 extern u16 data_02131ba0;
 extern s32 data_02131b90;
-extern s32 func_ov007_0213df14(u32);
+extern s32 Inventory_GetOwnedMinusEquippedCount(u32);
 void func_020f65f8(P *p)
 {
     s32 a;
@@ -42,14 +42,14 @@ void func_020f65f8(P *p)
     if (p->f8 >= 1) {
         data_02131bb2 = p->fa + 0x2af8;
         a = p->fc;
-        b = a - func_ov007_0213df14(p->fa);
+        b = a - Inventory_GetOwnedMinusEquippedCount(p->fa);
         if (b <= 0) b = a;
         data_02131bac = b;
     }
     if (p->f8 >= 2) {
         data_02131bb0 = p->fe + 0x2af8;
         a = p->f10;
-        b = a - func_ov007_0213df14(p->fe);
+        b = a - Inventory_GetOwnedMinusEquippedCount(p->fe);
         if (b <= 0) b = a;
         data_02131ba8 = b;
     }
