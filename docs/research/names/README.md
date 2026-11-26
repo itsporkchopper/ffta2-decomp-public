@@ -709,3 +709,7 @@ token, Clang AST, and native checks. See the
 [scope map](main_uilist_navigation_scope_01_map.tsv),
 [independent review](main_uilist_navigation_scope_01_verdict.json), and
 [application receipt](main_uilist_navigation_scope_01_root_apply_receipt.json).
+
+The [combined Auction Sub, main, and UiList ROM gate](auction_sub_main_and_uilist_01_full_gate.json)
+passed at `a86c2fb8`. It verified 29 source hashes, five function extents,
+and 424 linked data exports. The rebuilt ROM was byte-identical.
