@@ -1,0 +1,9 @@
+All five preset names are approved with four reason-only precisions. The reviewed table describes stored signed local-offset parameters, rather than promising the sign of instantaneous rendered output. All name/action/order tuples remain identical to the frozen author table.
+
+The complete renderer computes offset minus offset times coefficient divided by4096, then composes object/pivot and parent transforms. The prefixes express local stored axes; they do not establish screen direction, a monotonic trajectory or timing units. Both descriptors are accounted across each16-byte object; the unused final byte of each descriptor remains unclassified. No source types, sizes, bytes or ABI change.
+
+The configured factory proves eleven creations and distinct linked banked-list and positive-Y banked-panel contexts. There is no observed selector1 producer: its negative-X preset name is supported by the complete stored parameters and consumer contract, without a runtime-use claim. The positive-Y presets have distinct data/profile hashes and remain separate.
+
+Independent checks verified all137 author inventory entries,16 complete model sources and certified authorities,21 original images,395 qualified original words, all five incoming qualified pointer references, and the exact five-token symbols-only projection and inverse. No C/source file or path changes are proposed. All five prior noncanonical research-hold rows and existing canonical drops remain exact; stronger neutral closure is additive. No compiler, native, DSD, cache, Git or production actions were performed.
+
+The original author table/evidence remain immutable. The four reason changes are mandatory wherever original table rows are repeated in durable evidence. Author path/config guard failures and the ad00/ac9c authority distinction remain pinned in the original provenance companions.

@@ -1,0 +1,24 @@
+{
+  "status": "AUTHOR_METADATA_HISTORY_ONLY_NO_SOURCE_VARIANTS",
+  "prepare_initial_failures": [
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_presets_01/author_review8/path_guard_precision.json",
+      "sha256": "3ab1489fdaf95b170c0f6c8afd9e2892e101079bdeed94040a2f7148b8810ac1",
+      "bytes": 475
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_presets_01/author_review8/config_path_guard_precision.json",
+      "sha256": "6aaf8b39811d4e264d52dd11708b6da65f07a974d63726c02ea8b0e0d0d3e618",
+      "bytes": 506
+    }
+  ],
+  "current_success": {
+    "chunk": "daf099",
+    "exit_code": 0,
+    "models": 16,
+    "qualified_original_words": 395
+  },
+  "release_callback_receipt_precision": "B1 advisory said both callbacks in support136a6b42. Initializerad00 is there; releaserac9c is actually in current/receipt.json. Its body was opened from that advisory before the exact current receipt path was located; subsequent source/log hashes match existing fresh Root authority. No conclusion relies on a new uncertified body, and the actual authority is pinned in initial_capture.",
+  "no_proposal_compiler_variants": true,
+  "compiler_native_cache_Git_production_calls": 0
+}

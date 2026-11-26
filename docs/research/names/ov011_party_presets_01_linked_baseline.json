@@ -1,0 +1,60 @@
+{
+  "head": "87e0c4da9e7ec7cb05cad7824091f553c2cf00ef",
+  "exports": {
+    "data_ov011_02143bb0": [
+      "02143bb0 00000010 N data_ov011_02143bb0"
+    ],
+    "data_ov011_02143bc0": [
+      "02143bc0 00000010 N data_ov011_02143bc0"
+    ],
+    "data_ov011_02143bd0": [
+      "02143bd0 00000010 N data_ov011_02143bd0"
+    ],
+    "data_ov011_02143be0": [
+      "02143be0 00000010 N data_ov011_02143be0"
+    ],
+    "data_ov011_02143bf0": [
+      "02143bf0 00000010 N data_ov011_02143bf0"
+    ],
+    "data_ov011_02143c84": [
+      "02143c84 0000000c N data_ov011_02143c84"
+    ],
+    "data_ov011_02143c90": [
+      "02143c90 00000010 N data_ov011_02143c90"
+    ],
+    "data_ov011_02143ca8": [
+      "02143ca8 00000024 N data_ov011_02143ca8"
+    ],
+    "data_ov011_02143ccc": [
+      "02143ccc 0000012c N data_ov011_02143ccc"
+    ],
+    "data_ov011_02143df8": [
+      "02143df8 00000004 N data_ov011_02143df8"
+    ],
+    "data_ov011_02143dfc": [
+      "02143dfc 00000024 N data_ov011_02143dfc"
+    ],
+    "gMenuItemIconTextureCacheName": [
+      "02143c68 00000010 N gMenuItemIconTextureCacheName"
+    ],
+    "gMenuSpritesDslName": [
+      "02143c60 00000008 N gMenuSpritesDslName"
+    ],
+    "gMenuSpritesSupplementalDslName": [
+      "02143c78 0000000c N gMenuSpritesSupplementalDslName"
+    ],
+    "gPartyMenu": [
+      "02143ca0 00000008 N gPartyMenu"
+    ],
+    "gPartyMenuEntryTextureName": [
+      "02143c40 0000000c N gPartyMenuEntryTextureName"
+    ],
+    "gPartyMenuWindowTransitionPresets": [
+      "02143c4c 00000014 N gPartyMenuWindowTransitionPresets"
+    ],
+    "gUnitSortComparators": [
+      "02143c00 0000003c N gUnitSortComparators"
+    ]
+  },
+  "data6_gate_sha256": "397164d2916690fef41111ceee1e38b373ba485a9cbfb6896612e2afff7c284a"
+}

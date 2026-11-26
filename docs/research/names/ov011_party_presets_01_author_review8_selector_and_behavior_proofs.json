@@ -1,0 +1,576 @@
+{
+  "status": "PASS_ACTUAL_SELECTOR_PRODUCER_AND_LOCAL_RENDER_CONTRACT",
+  "source_factory": {
+    "owner": "func_ov011_0213ca74",
+    "module": "ov011",
+    "address": 34851444,
+    "bytes": 1988,
+    "source": {
+      "path": "src/ov011/func_ov011_0213ca74.c",
+      "sha256": "4f33e1ff4bfcaabccf45bd0595024ea0d443a6e0b54dce056f5dd8a9da18a4c0",
+      "bytes": 9427
+    },
+    "source_copy": {
+      "path": "build/research/names/naming-pass1/ov011_party_presets_01/author_review8/inputs/src/ov011/func_ov011_0213ca74.c",
+      "sha256": "4f33e1ff4bfcaabccf45bd0595024ea0d443a6e0b54dce056f5dd8a9da18a4c0",
+      "bytes": 9427
+    },
+    "authority": {
+      "kind": "Exact_current_Root_brief",
+      "receipt": {
+        "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/c40_factory_brief/receipt.json",
+        "sha256": "8d047136004407fa6dddedb2d6944c6ed0cbc3a35ea9b0130047ffa831227e11",
+        "bytes": 463
+      },
+      "record": {
+        "owner": "func_ov011_0213ca74",
+        "source_path": "src/ov011/func_ov011_0213ca74.c",
+        "sha256": "4f33e1ff4bfcaabccf45bd0595024ea0d443a6e0b54dce056f5dd8a9da18a4c0",
+        "log": "build/research/names/naming-pass1/ov011_party_data_recon_01/c40_factory_brief/func_ov011_0213ca74.txt",
+        "log_sha256": "bdbb01d43e65b2c18acf2572903f4766e4a0873d8b2a80fffdcc87b3be6bcd19",
+        "exit_code": 0,
+        "matched": true
+      },
+      "log_copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_presets_01/author_review8/inputs/build/research/names/naming-pass1/ov011_party_data_recon_01/c40_factory_brief/func_ov011_0213ca74.txt",
+        "sha256": "bdbb01d43e65b2c18acf2572903f4766e4a0873d8b2a80fffdcc87b3be6bcd19",
+        "bytes": 520
+      }
+    },
+    "original_envelope": {
+      "path": "build/research/names/naming-pass1/ov011_party_presets_01/author_review8/rom/ov011/func_ov011_0213ca74.bin",
+      "sha256": "96735aebaac103573337873f58c636949d7c85cd1e1395703dbc4a3ac4f533db",
+      "bytes": 1988
+    }
+  },
+  "only_qualified_factory": "func_ov011_0213ca74",
+  "six_direct_initialization_handlers": [
+    {
+      "handler": "PartyMenu_HandleListMessage",
+      "module": "ov011",
+      "address": 34826212,
+      "direct_call_sites": [
+        34826300
+      ],
+      "qualified_factory_literal_sites": [
+        34853220
+      ]
+    },
+    {
+      "handler": "PartyMenu_HandlePreviewListMessage",
+      "module": "ov011",
+      "address": 34833896,
+      "direct_call_sites": [
+        34833980
+      ],
+      "qualified_factory_literal_sites": [
+        34853240
+      ]
+    },
+    {
+      "handler": "PartyMenu_HandleBankedListMessage",
+      "module": "ov011",
+      "address": 34839912,
+      "direct_call_sites": [
+        34840008
+      ],
+      "qualified_factory_literal_sites": [
+        34853264
+      ]
+    },
+    {
+      "handler": "func_ov011_0213ae54",
+      "module": "ov011",
+      "address": 34844244,
+      "direct_call_sites": [
+        34844296
+      ],
+      "qualified_factory_literal_sites": [
+        34853280
+      ]
+    },
+    {
+      "handler": "PartyMenu_HandleAbilityGroupListMessage",
+      "module": "ov011",
+      "address": 34846820,
+      "direct_call_sites": [
+        34846908
+      ],
+      "qualified_factory_literal_sites": [
+        34853368
+      ]
+    },
+    {
+      "handler": "func_ov011_0213c79c",
+      "module": "ov011",
+      "address": 34850716,
+      "direct_call_sites": [
+        34850804
+      ],
+      "qualified_factory_literal_sites": [
+        34853408
+      ]
+    }
+  ],
+  "field_identity": {
+    "factory_type": "Cfg",
+    "factory_offset": 8,
+    "factory_width": 2,
+    "factory_type_spelling": "u16",
+    "consumer_type": "Cfg",
+    "consumer_offset": 8,
+    "consumer_width": 2,
+    "consumer_type_spelling": "s16",
+    "new_sign_or_bounds_fix": false
+  },
+  "factory_assignments": [
+    {
+      "line": 136,
+      "selector": 0
+    },
+    {
+      "line": 153,
+      "selector": 0
+    },
+    {
+      "line": 165,
+      "selector": 3
+    },
+    {
+      "line": 178,
+      "selector": 4
+    },
+    {
+      "line": 188,
+      "selector": 2
+    },
+    {
+      "line": 209,
+      "selector": 0
+    },
+    {
+      "line": 222,
+      "selector": 0
+    },
+    {
+      "line": 237,
+      "selector": 0
+    },
+    {
+      "line": 252,
+      "selector": 0
+    },
+    {
+      "line": 267,
+      "selector": 0
+    },
+    {
+      "line": 280,
+      "selector": 0
+    }
+  ],
+  "configured_window_creations": [
+    {
+      "line": 145,
+      "selector": 0,
+      "layout_id": 0,
+      "stored_field": "w88",
+      "handler": "PartyMenu_HandleListMessage",
+      "existing_source": "self->w88 = UiObj_Create(0, 0x220, PartyMenu_HandleListMessage, &hdr);"
+    },
+    {
+      "line": 158,
+      "selector": 0,
+      "layout_id": 16,
+      "stored_field": "wa0",
+      "handler": "PartyMenu_HandlePreviewListMessage",
+      "existing_source": "self->wa0 = UiObj_Create(0, 0x220, PartyMenu_HandlePreviewListMessage, &hdr);"
+    },
+    {
+      "line": 171,
+      "selector": 3,
+      "layout_id": 17,
+      "stored_field": "wa4",
+      "handler": "PartyMenu_HandleBankedListMessage",
+      "existing_source": "self->wa4 = UiObj_Create(0, 0x220, PartyMenu_HandleBankedListMessage, &hdr);"
+    },
+    {
+      "line": 181,
+      "selector": 4,
+      "layout_id": 19,
+      "stored_field": "wac",
+      "handler": "func_ov011_0213ae54",
+      "existing_source": "self->wac = UiObj_Create(0, 0x220, func_ov011_0213ae54, &hdr);"
+    },
+    {
+      "line": 192,
+      "selector": 2,
+      "layout_id": 16,
+      "stored_field": "wa8 via local c",
+      "handler": "func_ov011_0213ae54",
+      "existing_source": "c = UiObj_Create(0, 0x220, func_ov011_0213ae54, &hdr);"
+    },
+    {
+      "line": 214,
+      "selector": 0,
+      "layout_id": 2,
+      "stored_field": "w8c",
+      "handler": "PartyMenu_HandleListMessage",
+      "existing_source": "self->w8c = UiObj_Create(0, 0x220, PartyMenu_HandleListMessage, &hdr);"
+    },
+    {
+      "line": 229,
+      "selector": 0,
+      "layout_id": 9,
+      "stored_field": "wb4",
+      "handler": "PartyMenu_HandlePreviewListMessage",
+      "existing_source": "self->wb4 = UiObj_Create(0, 0x220, PartyMenu_HandlePreviewListMessage, &hdr);"
+    },
+    {
+      "line": 244,
+      "selector": 0,
+      "layout_id": 18,
+      "stored_field": "wbc",
+      "handler": "PartyMenu_HandlePreviewListMessage",
+      "existing_source": "self->wbc = UiObj_Create(0, 0x220, PartyMenu_HandlePreviewListMessage, &hdr);"
+    },
+    {
+      "line": 258,
+      "selector": 0,
+      "layout_id": 18,
+      "stored_field": "wb8",
+      "handler": "PartyMenu_HandleAbilityGroupListMessage",
+      "existing_source": "self->wb8 = UiObj_Create(0, 0x220, PartyMenu_HandleAbilityGroupListMessage, &hdr);"
+    },
+    {
+      "line": 272,
+      "selector": 0,
+      "layout_id": 14,
+      "stored_field": "w90",
+      "handler": "PartyMenu_HandleListMessage",
+      "existing_source": "self->w90 = UiObj_Create(0, 0x220, PartyMenu_HandleListMessage, &hdr);"
+    },
+    {
+      "line": 287,
+      "selector": 0,
+      "layout_id": 11,
+      "stored_field": "w9c",
+      "handler": "func_ov011_0213c79c",
+      "existing_source": "self->w9c = UiObj_Create(0, 0x220, func_ov011_0213c79c, &hdr);"
+    }
+  ],
+  "targets": [
+    {
+      "old": "data_ov011_02143bb0",
+      "selector": 0,
+      "address": 34880432,
+      "bytes": 16,
+      "end": 34880448,
+      "whole_owner_sha256": "ab6acffffe50cd563398cb014003d690dd9052464a0ef036814ee4979dae7ccf",
+      "distinct_storage": true,
+      "traits": [
+        {
+          "slot": "show",
+          "enabled": true,
+          "x_sign": "positive",
+          "y_sign": "zero",
+          "opacityScaling": false,
+          "unconsumed_final_byte_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+        },
+        {
+          "slot": "hide",
+          "enabled": true,
+          "x_sign": "positive",
+          "y_sign": "zero",
+          "opacityScaling": false,
+          "unconsumed_final_byte_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+        }
+      ],
+      "producer_calls": [
+        {
+          "line": 145,
+          "selector": 0,
+          "layout_id": 0,
+          "stored_field": "w88",
+          "handler": "PartyMenu_HandleListMessage",
+          "existing_source": "self->w88 = UiObj_Create(0, 0x220, PartyMenu_HandleListMessage, &hdr);"
+        },
+        {
+          "line": 158,
+          "selector": 0,
+          "layout_id": 16,
+          "stored_field": "wa0",
+          "handler": "PartyMenu_HandlePreviewListMessage",
+          "existing_source": "self->wa0 = UiObj_Create(0, 0x220, PartyMenu_HandlePreviewListMessage, &hdr);"
+        },
+        {
+          "line": 214,
+          "selector": 0,
+          "layout_id": 2,
+          "stored_field": "w8c",
+          "handler": "PartyMenu_HandleListMessage",
+          "existing_source": "self->w8c = UiObj_Create(0, 0x220, PartyMenu_HandleListMessage, &hdr);"
+        },
+        {
+          "line": 229,
+          "selector": 0,
+          "layout_id": 9,
+          "stored_field": "wb4",
+          "handler": "PartyMenu_HandlePreviewListMessage",
+          "existing_source": "self->wb4 = UiObj_Create(0, 0x220, PartyMenu_HandlePreviewListMessage, &hdr);"
+        },
+        {
+          "line": 244,
+          "selector": 0,
+          "layout_id": 18,
+          "stored_field": "wbc",
+          "handler": "PartyMenu_HandlePreviewListMessage",
+          "existing_source": "self->wbc = UiObj_Create(0, 0x220, PartyMenu_HandlePreviewListMessage, &hdr);"
+        },
+        {
+          "line": 258,
+          "selector": 0,
+          "layout_id": 18,
+          "stored_field": "wb8",
+          "handler": "PartyMenu_HandleAbilityGroupListMessage",
+          "existing_source": "self->wb8 = UiObj_Create(0, 0x220, PartyMenu_HandleAbilityGroupListMessage, &hdr);"
+        },
+        {
+          "line": 272,
+          "selector": 0,
+          "layout_id": 14,
+          "stored_field": "w90",
+          "handler": "PartyMenu_HandleListMessage",
+          "existing_source": "self->w90 = UiObj_Create(0, 0x220, PartyMenu_HandleListMessage, &hdr);"
+        },
+        {
+          "line": 287,
+          "selector": 0,
+          "layout_id": 11,
+          "stored_field": "w9c",
+          "handler": "func_ov011_0213c79c",
+          "existing_source": "self->w9c = UiObj_Create(0, 0x220, func_ov011_0213c79c, &hdr);"
+        }
+      ],
+      "observed_producer_available": true,
+      "all_kind_same_address_rows": [
+        {
+          "module": "ov011",
+          "name": "data_ov011_02143bb0",
+          "kind": "data",
+          "attrs": "any",
+          "address": 34880432,
+          "line": 238,
+          "raw": "data_ov011_02143bb0 kind:data(any) addr:0x02143bb0"
+        }
+      ],
+      "interior_rows": []
+    },
+    {
+      "old": "data_ov011_02143bc0",
+      "selector": 1,
+      "address": 34880448,
+      "bytes": 16,
+      "end": 34880464,
+      "whole_owner_sha256": "18a482b8047234bf56642554036dc8d5c24f4cb48292b80bfd77a5f1fcc0a96b",
+      "distinct_storage": true,
+      "traits": [
+        {
+          "slot": "show",
+          "enabled": true,
+          "x_sign": "negative",
+          "y_sign": "zero",
+          "opacityScaling": false,
+          "unconsumed_final_byte_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+        },
+        {
+          "slot": "hide",
+          "enabled": true,
+          "x_sign": "negative",
+          "y_sign": "zero",
+          "opacityScaling": false,
+          "unconsumed_final_byte_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+        }
+      ],
+      "producer_calls": [],
+      "observed_producer_available": false,
+      "all_kind_same_address_rows": [
+        {
+          "module": "ov011",
+          "name": "data_ov011_02143bc0",
+          "kind": "data",
+          "attrs": "any",
+          "address": 34880448,
+          "line": 239,
+          "raw": "data_ov011_02143bc0 kind:data(any) addr:0x02143bc0"
+        }
+      ],
+      "interior_rows": []
+    },
+    {
+      "old": "data_ov011_02143bd0",
+      "selector": 2,
+      "address": 34880464,
+      "bytes": 16,
+      "end": 34880480,
+      "whole_owner_sha256": "fd33eff33d3f494cd49b2e672fd84917187dd2e599dbc4dc0f32e02b2bac7ca7",
+      "distinct_storage": true,
+      "traits": [
+        {
+          "slot": "show",
+          "enabled": true,
+          "x_sign": "zero",
+          "y_sign": "negative",
+          "opacityScaling": false,
+          "unconsumed_final_byte_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+        },
+        {
+          "slot": "hide",
+          "enabled": true,
+          "x_sign": "zero",
+          "y_sign": "negative",
+          "opacityScaling": false,
+          "unconsumed_final_byte_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+        }
+      ],
+      "producer_calls": [
+        {
+          "line": 192,
+          "selector": 2,
+          "layout_id": 16,
+          "stored_field": "wa8 via local c",
+          "handler": "func_ov011_0213ae54",
+          "existing_source": "c = UiObj_Create(0, 0x220, func_ov011_0213ae54, &hdr);"
+        }
+      ],
+      "observed_producer_available": true,
+      "all_kind_same_address_rows": [
+        {
+          "module": "ov011",
+          "name": "data_ov011_02143bd0",
+          "kind": "data",
+          "attrs": "any",
+          "address": 34880464,
+          "line": 240,
+          "raw": "data_ov011_02143bd0 kind:data(any) addr:0x02143bd0"
+        }
+      ],
+      "interior_rows": []
+    },
+    {
+      "old": "data_ov011_02143be0",
+      "selector": 3,
+      "address": 34880480,
+      "bytes": 16,
+      "end": 34880496,
+      "whole_owner_sha256": "5a7a58269a3a694741e35fe81bf35c9faba831ab89c8df81e4c8a9452a8258d1",
+      "distinct_storage": true,
+      "traits": [
+        {
+          "slot": "show",
+          "enabled": true,
+          "x_sign": "zero",
+          "y_sign": "positive",
+          "opacityScaling": false,
+          "unconsumed_final_byte_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+        },
+        {
+          "slot": "hide",
+          "enabled": true,
+          "x_sign": "zero",
+          "y_sign": "positive",
+          "opacityScaling": false,
+          "unconsumed_final_byte_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+        }
+      ],
+      "producer_calls": [
+        {
+          "line": 171,
+          "selector": 3,
+          "layout_id": 17,
+          "stored_field": "wa4",
+          "handler": "PartyMenu_HandleBankedListMessage",
+          "existing_source": "self->wa4 = UiObj_Create(0, 0x220, PartyMenu_HandleBankedListMessage, &hdr);"
+        }
+      ],
+      "observed_producer_available": true,
+      "all_kind_same_address_rows": [
+        {
+          "module": "ov011",
+          "name": "data_ov011_02143be0",
+          "kind": "data",
+          "attrs": "any",
+          "address": 34880480,
+          "line": 241,
+          "raw": "data_ov011_02143be0 kind:data(any) addr:0x02143be0"
+        }
+      ],
+      "interior_rows": []
+    },
+    {
+      "old": "data_ov011_02143bf0",
+      "selector": 4,
+      "address": 34880496,
+      "bytes": 16,
+      "end": 34880512,
+      "whole_owner_sha256": "61ab433785a4bd6db7b5dd6922f5655ca78f44142551c54615f1bd345257f098",
+      "distinct_storage": true,
+      "traits": [
+        {
+          "slot": "show",
+          "enabled": true,
+          "x_sign": "zero",
+          "y_sign": "positive",
+          "opacityScaling": false,
+          "unconsumed_final_byte_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+        },
+        {
+          "slot": "hide",
+          "enabled": true,
+          "x_sign": "zero",
+          "y_sign": "positive",
+          "opacityScaling": false,
+          "unconsumed_final_byte_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+        }
+      ],
+      "producer_calls": [
+        {
+          "line": 181,
+          "selector": 4,
+          "layout_id": 19,
+          "stored_field": "wac",
+          "handler": "func_ov011_0213ae54",
+          "existing_source": "self->wac = UiObj_Create(0, 0x220, func_ov011_0213ae54, &hdr);"
+        }
+      ],
+      "observed_producer_available": true,
+      "all_kind_same_address_rows": [
+        {
+          "module": "ov011",
+          "name": "data_ov011_02143bf0",
+          "kind": "data",
+          "attrs": "any",
+          "address": 34880496,
+          "line": 242,
+          "raw": "data_ov011_02143bf0 kind:data(any) addr:0x02143bf0"
+        }
+      ],
+      "interior_rows": []
+    }
+  ],
+  "render_contract": {
+    "show_uses_slot0": true,
+    "hide_uses_slot1": true,
+    "formula": "out.x = xOffset-(xOffset*coefficient)/4096; analogous out.y; renderer adds local out.x/out.y to object position and pivot before parent transform.",
+    "parent_transform_may_change_screen_direction": true,
+    "no_absolute_screen_direction_or_monotonicity_claim": true,
+    "opacity": "All5 records have flaglowbit0, so their presets do not enable coefficient opacity scaling. Parent/object opacity handling remains unchanged.",
+    "duration_or_curve_unit_aliases": false
+  },
+  "banked_panel_role": "Factory links selector3 banked list parent to selector4 wac and selector2 wa8 companions. Selector4 callbacks initialize/free four text-element/resource handles and forward selected bank row word to opaque adf8; no text taxonomy is assigned.",
+  "remaining_limits": [
+    "Selector1 has no observed producer in the only qualified factory; descriptive local offset behavior is independently proved from whole record and receiver.",
+    "Selectors3/4 both positiveY but physically distinct; names distinguish banked list versus linked banked panel, not ordinal or parameter magnitude.",
+    "Unconsumed descriptor final bytes retained, not padding; originalu16factory/s16consumer mismatch, unchecked index, time/curve overflow and ABI unchanged."
+  ]
+}

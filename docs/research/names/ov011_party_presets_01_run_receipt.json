@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "command": "/usr/bin/python3 build/research/names/naming-pass1/ov011_party_presets_01/independent_b1/check.py",
+  "actual_session": 41031,
+  "actual_exit_code": 0,
+  "checker": {
+    "path": "build/research/names/naming-pass1/ov011_party_presets_01/independent_b1/check.py",
+    "sha256": "3c29c2df179151ff85fb3cdab7824de6e27ca1c163bca095d7db2da9590cf610",
+    "bytes": 11531
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ov011_party_presets_01/independent_b1/proofs.json",
+    "sha256": "eb2e0e512b12a83541829f9c7c4a87b2a9223cb969d4205de41f886b8c7be480",
+    "bytes": 48155
+  },
+  "runtime": {
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+  },
+  "compiler_native_production_actions": 0
+}

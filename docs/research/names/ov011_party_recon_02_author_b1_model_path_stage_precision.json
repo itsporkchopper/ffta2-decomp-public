@@ -1,0 +1,9 @@
+{
+  "status": "METADATA_ONLY_PATH_ALIAS_GUARD_CORRECTION",
+  "actual_failed_tool_cell": "3181ae",
+  "actual_exit_code": 1,
+  "failed_stage": "pin(relative_to namingRoot) on Rootreceipt main-worktree spelling of shared ignored scratch path;after source hash equality, before complete_models output",
+  "correction": "Use exact naming A/ov011_party_scope_01/root_check/scratch plus same registered relative path; require originalRoot scratch hash equality. No basename/suffix matching.",
+  "partial_copies": "Completed selected/support/reused immutable copies retained byte-identical;not a compiled or source variant",
+  "compiler_native_Git_cache_production_actions": 0
+}

@@ -1,0 +1,9 @@
+{
+  "status": "AUTHOR_PRE_PROOF_CONFIG_PATH_NORMALIZATION_GUARD",
+  "actual_chunk": "3317d2",
+  "exit_code": 1,
+  "initial_script_sha256": "1ee1a6709aabe3ed2bb57ce87428fc01cbb5f86b8a25ac9720e6e6987268766a",
+  "cause": "module_dirs also yields resolved config directories; same bounded logical-root spelling normalization.",
+  "completed_before_stop": "16 exact needed model copies/envelope/authority hashes; no serialized proof or proposal output yet.",
+  "compiler_native_cache_Git_production_calls": 0
+}

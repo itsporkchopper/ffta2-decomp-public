@@ -1,0 +1,77 @@
+{
+  "ov011_party_recon_02_author_b1_evidence.md": {
+    "original": "build/research/names/naming-pass1/ov011_party_recon_02/author_b1/evidence.md",
+    "bytes": 13828,
+    "sha256": "fc6732151250698c8e91922548036f7e3af30415f5e37bd6396f311e00c0d8b5"
+  },
+  "ov011_party_recon_02_author_b1_history_screen.json": {
+    "original": "build/research/names/naming-pass1/ov011_party_recon_02/author_b1/history_screen.json",
+    "bytes": 1876,
+    "sha256": "b767d92c5dd2cf508e8447d73a126af152af9d8e9918f6f97eaf8e74fd451849"
+  },
+  "ov011_party_recon_02_author_b1_model_path_stage_precision.json": {
+    "original": "build/research/names/naming-pass1/ov011_party_recon_02/author_b1/model_path_stage_precision.json",
+    "bytes": 671,
+    "sha256": "8988bc685bd6f08f3d8e61476c5405bcc0bde4797700f273fcefb70eb237fc7e"
+  },
+  "ov011_party_recon_02_author_b1_out.tsv": {
+    "original": "build/research/names/naming-pass1/ov011_party_recon_02/author_b1/out.tsv",
+    "bytes": 7322,
+    "sha256": "30a834520fe378a6929aef7796419c85e20c940e0a743b5414e159a4671d990e"
+  },
+  "ov011_party_recon_02_author_b1_report.md": {
+    "original": "build/research/names/naming-pass1/ov011_party_recon_02/author_b1/report.md",
+    "bytes": 518,
+    "sha256": "b5081f26d48452a708b4d35a152fead7a0634e4cfaf63efd01adcb602621957e"
+  },
+  "ov011_party_recon_02_author_b1_unresolved.json": {
+    "original": "build/research/names/naming-pass1/ov011_party_recon_02/author_b1/unresolved.json",
+    "bytes": 1437,
+    "sha256": "8503de01c2df3ce1efabc63d1f21ded0109ac9cca3a51c7e2d46638948faf4b9"
+  },
+  "ov011_party_recon_02_durable_requirements.json": {
+    "original": "build/research/names/naming-pass1/ov011_party_recon_02/independent_sdk/durable_requirements.json",
+    "bytes": 2732,
+    "sha256": "474bf07df7f684b38683f4e1c21d95945b21a155d557b1fdb27f6bd9848b3ac0"
+  },
+  "ov011_party_recon_02_erratum.md": {
+    "original": "build/research/names/naming-pass1/ov011_party_recon_02/independent_sdk/erratum.md",
+    "bytes": 491,
+    "sha256": "4439c017c8fb282238f07cc26ef9c37125bb379f508593b4718af2d853acaea4"
+  },
+  "ov011_party_recon_02_proofs.json": {
+    "original": "build/research/names/naming-pass1/ov011_party_recon_02/independent_sdk/proofs.json",
+    "bytes": 1811966,
+    "sha256": "755117ecff8157b54a1b09cff196834f94178923ac900fb067b3bb4889e22f40"
+  },
+  "ov011_party_recon_02_reason_precision.json": {
+    "original": "build/research/names/naming-pass1/ov011_party_recon_02/independent_sdk/reason_precision.json",
+    "bytes": 2049,
+    "sha256": "1b4c7be70959ad31c5743e6e20e4543fb90f8be49481a62aab2e2fab1ee29ccd"
+  },
+  "ov011_party_recon_02_reference_union_precision.json": {
+    "original": "build/research/names/naming-pass1/ov011_party_recon_02/independent_sdk/reference_union_precision.json",
+    "bytes": 990,
+    "sha256": "222c7b33874e5a59408e8458c906ab2539ff67682b65469e0551e75451b53f56"
+  },
+  "ov011_party_recon_02_report.md": {
+    "original": "build/research/names/naming-pass1/ov011_party_recon_02/independent_sdk/report.md",
+    "bytes": 1412,
+    "sha256": "2d94060cb03c40fc09f873ca1cce42dc72951998b208eeeaead672d91b6b644f"
+  },
+  "ov011_party_recon_02_reviewed.tsv": {
+    "original": "build/research/names/naming-pass1/ov011_party_recon_02/independent_sdk/reviewed.tsv",
+    "bytes": 7422,
+    "sha256": "265c93e33f638c5318b41da5c9a637eead0fec4ba8bfef52ffdbe156f176afae"
+  },
+  "ov011_party_recon_02_verdict.json": {
+    "original": "build/research/names/naming-pass1/ov011_party_recon_02/independent_sdk/verdict.json",
+    "bytes": 1560,
+    "sha256": "c87d689334cc35ff5f84e85379cce3756f011027a7c09883a0bab49cf003aa90"
+  },
+  "ov011_party_recon_02_ov011_party_recon_02_root_author_inventory_replay.json": {
+    "original": "build/research/names/naming-pass1/ov011_party_recon_02/root_author_inventory_replay.json",
+    "bytes": 254,
+    "sha256": "668de23c66161445acab8a04b3485ace1cda885caf62577b573b03f4b16f2e4c"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "status": "MANDATORY_REASON_ONLY_PRECISION",
+  "original_table": {
+    "path": "build/research/names/naming-pass1/ov011_party_recon_02/author_b1/out.tsv",
+    "sha256": "30a834520fe378a6929aef7796419c85e20c940e0a743b5414e159a4671d990e",
+    "bytes": 7322
+  },
+  "reviewed_table": {
+    "path": "build/research/names/naming-pass1/ov011_party_recon_02/independent_sdk/reviewed.tsv",
+    "sha256": "265c93e33f638c5318b41da5c9a637eead0fec4ba8bfef52ffdbe156f176afae",
+    "bytes": 7422
+  },
+  "old": "func_ov011_02142b58",
+  "name": "MenuUnitSprite_CreateAnimationFromEntry",
+  "original_reason": "If the animation slot at raw signed contextbyte0x145+1 is empty, derives resource fields from the input unit entry and creates a SpriteAnim pool record, advances the manager list through existing one-formal helper and copies original flags/field. No heap-allocation, bounds, scene-owner or ignoredr1 repair.",
+  "reviewed_reason": "If the animation slot at raw signed contextbyte0x145+1 is empty, derives resource fields from the input unit entry and creates a SpriteAnim pool record, then calls the existing one-formal list-head helper with surplus incomingr1 unchanged. Copies input h6c to the destination entry; when that value is0x19 or1, sets animation flag0x400 and clears0x200. No heap-allocation, bounds, scene-owner or ABI repair.",
+  "first_four_columns_and_order_unchanged": true,
+  "actual_source": {
+    "path": "src/ov011/func_ov011_02142b58.c",
+    "sha256": "d77f33eb3302f3c42bec9a083ac7daf74809285905bf71bc4e070b59cd653045",
+    "bytes": 1030
+  },
+  "original_flag_words": {
+    "0x2142bd4": "0xe1d606bc",
+    "0x2142bd8": "0xe3500019",
+    "0x2142bdc": "0xe1c506bc",
+    "0x2142be0": "0x13500001",
+    "0x2142be4": "0x18bd80f8",
+    "0x2142be8": "0xe5951058",
+    "0x2142bec": "0xe5910144",
+    "0x2142bf0": "0xe3800b01",
+    "0x2142bf4": "0xe5810144",
+    "0x2142bf8": "0xe5951058",
+    "0x2142bfc": "0xe5910144",
+    "0x2142c00": "0xe3c00c02",
+    "0x2142c04": "0xe5810144"
+  },
+  "no_name_source_type_ABI_or_extent_change": true
+}

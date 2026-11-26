@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "decision": "approve_exact_reviewed_five_aliases_with_reason_erratum",
+  "author_table": {
+    "path": "build/research/names/naming-pass1/ov011_party_presets_01/author_review8/out.tsv",
+    "sha256": "42433688292252696377e1dd22528f68058e54fb331ef4aaa53dc2830cf2c9a0",
+    "bytes": 2005
+  },
+  "reviewed_table": {
+    "path": "build/research/names/naming-pass1/ov011_party_presets_01/independent_b1/reviewed.tsv",
+    "sha256": "f594ed69840d59267bb80a17654739ffb529500acc042a0f0f5ecbd358981dce",
+    "bytes": 2042
+  },
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov011_party_presets_01/author_review8/final_metadata.json",
+    "sha256": "48ad0179907518b4e90229d17fe63eb9dc28b799ac8ff3f49b660b3d115f0276",
+    "bytes": 3159
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov011_party_presets_01/author_review8/inventory.tsv",
+    "sha256": "49a65939cc34cb81e2c139e6be3ef4fdbef612f3cbf666c6395997ee114638cf",
+    "bytes": 26532
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ov011_party_presets_01/independent_b1/proofs.json",
+    "sha256": "eb2e0e512b12a83541829f9c7c4a87b2a9223cb969d4205de41f886b8c7be480",
+    "bytes": 48155
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/ov011_party_presets_01/independent_b1/report.md",
+    "sha256": "f7266e6f0f3ccf5d09870422e32e44a363b25c014d8ead1027d1d95d1d08caac",
+    "bytes": 1865
+  },
+  "requirements": {
+    "path": "build/research/names/naming-pass1/ov011_party_presets_01/independent_b1/requirements.json",
+    "sha256": "25f0acb9c53692f61c2dbfaca4fbe1b24b176195048ff687af54284526ac9062",
+    "bytes": 3932
+  },
+  "reason_erratum": {
+    "path": "build/research/names/naming-pass1/ov011_party_presets_01/independent_b1/reason_erratum.json",
+    "sha256": "4f763e879626d056c6c22fdaf61bb69312bf6e388819c0655af5279220de0806",
+    "bytes": 4279
+  },
+  "run": {
+    "path": "build/research/names/naming-pass1/ov011_party_presets_01/independent_b1/run_receipt.json",
+    "sha256": "7919a97b0d4e5b5030636900fddbb34c868852488ace6ab8a6c54ede303fe1dd",
+    "bytes": 857
+  },
+  "approved_aliases": 5,
+  "name_action_changes": 0,
+  "reason_only_changes": 4,
+  "source_changes": 0,
+  "config_identifier_tokens": 5,
+  "compiler_native_DSD_production_actions": 0,
+  "conditions": "Root applies only reviewed table; preserves exact required originals, additive history and reason correction. Native/link/full ROM gate remain Root-owned."
+}

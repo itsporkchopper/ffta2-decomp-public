@@ -1,0 +1,9 @@
+{
+  "status": "AUTHOR_PRE_OUTPUT_PATH_NORMALIZATION_GUARD",
+  "actual_first_chunk": "b9e368",
+  "actual_first_exit_code": 1,
+  "initial_script_sha256": "201353c179b335a54475ea820a7245874cc24a14c16b29e9ebf1cf0f57e946d4",
+  "cause": "match.source_path yields resolved worktree path; convert exact resolved-root relative path to logical naming-root spelling before pins/copies.",
+  "proposal_or_proof_outputs_before_stop": 0,
+  "compiler_native_cache_Git_production_calls": 0
+}

@@ -1,0 +1,1 @@
+Five supported behavior/role proposals, pending independent review. Exact local axes, actual selector/window producers, absent selector1producer, distinct positiveY roles and all existing ABI/stride/canonical limits are preserved. No source, extent, type or raw-data edits; only five future config symbol-name tokens.

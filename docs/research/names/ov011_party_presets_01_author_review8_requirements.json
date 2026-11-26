@@ -1,0 +1,49 @@
+{
+  "status": "AUTHOR_REQUIREMENTS_FINAL_PEER_AUTHORITATIVE",
+  "copy_exact": [
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_presets_01/author_review8/out.tsv",
+      "sha256": "42433688292252696377e1dd22528f68058e54fb331ef4aaa53dc2830cf2c9a0",
+      "bytes": 2005
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_presets_01/author_review8/selector_and_behavior_proofs.json",
+      "sha256": "64defac4c7aa3deb6406343b80879c1d4e582554c25192819cf8f925941260ff",
+      "bytes": 18097
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_presets_01/author_review8/retained_history_and_limits.json",
+      "sha256": "b8dd58374bd1f7c17d1766984d52c60a9af4e63d6faa5c2722daa6f30c3b02e5",
+      "bytes": 4655
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_presets_01/author_review8/source_effects_and_namespace.json",
+      "sha256": "10befe41baa5171c793f0e9c249fee149006bbd938ffdc6248e0cad636917d86",
+      "bytes": 1262329
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_presets_01/author_review8/provenance_precision.json",
+      "sha256": "23bf1f337fed0e223216591cf46a1fef6380988e46f3d3b0e0ab74e34cfd6e03",
+      "bytes": 1218
+    }
+  ],
+  "embed_full": [
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_presets_01/author_review8/evidence.md",
+      "sha256": "d28bedee9d53d0b9ee86ed641c4918c56d318a23c47af6e41a736b0aa5b933c0",
+      "bytes": 3657
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_presets_01/author_review8/report.md",
+      "sha256": "f2d163a1592ddc19593102f251c038dc6f9b8fd085fd31ed29dab69d9e49ac92",
+      "bytes": 318
+    }
+  ],
+  "preserve": [
+    "Exact original five research-drop rows and stronger show/hide/local-coordinate/producer closure.",
+    "Missingselector1producer and parent-transform/screen-direction limitation.",
+    "Distinctbankedlist/positiveYbankedpanel roles; uninterpreted descriptor bytes and raw callbacks/ABI unchanged.",
+    "Finalmetadata/inventory/hash authority and original21image/model/ROM checks; no raw timing/asset/text payload reproduced."
+  ],
+  "application": "Ordinary tools/rename.py data aliases after independent approval; no config writer, type/size change or new boundary."
+}

@@ -1,0 +1,38 @@
+{
+  "status": "MANDATORY_REASON_ONLY_STORED_PARAMETER_SIGN_PRECISION",
+  "original": {
+    "path": "build/research/names/naming-pass1/ov011_party_presets_01/author_review8/out.tsv",
+    "sha256": "42433688292252696377e1dd22528f68058e54fb331ef4aaa53dc2830cf2c9a0",
+    "bytes": 2005
+  },
+  "reviewed": {
+    "path": "build/research/names/naming-pass1/ov011_party_presets_01/independent_b1/reviewed.tsv",
+    "sha256": "f594ed69840d59267bb80a17654739ffb529500acc042a0f0f5ecbd358981dce",
+    "bytes": 2042
+  },
+  "changes": [
+    {
+      "row": 1,
+      "before": "data\tdata_ov011_02143bb0\tgPartyMenuPositiveXTransitionPreset\tkeep\tWhole16-byte two-slot preset applies positive local-X offsets in both show/hide slots with no transition opacity scaling. Actual signed-index consumer and common factory selector0 are proved; parent transforms mean no absolute screen-right or time guarantee. Final byte of each8-byte stride remains uninterpreted.",
+      "after": "data\tdata_ov011_02143bb0\tgPartyMenuPositiveXTransitionPreset\tkeep\tWhole16-byte two-slot preset stores positive local-X offset parameters in both show/hide slots with no transition opacity scaling. Actual signed-index consumer and common factory selector0 are proved; parent transforms mean no absolute screen-right or time guarantee. Final byte of each8-byte stride remains uninterpreted."
+    },
+    {
+      "row": 2,
+      "before": "data\tdata_ov011_02143bc0\tgPartyMenuNegativeXTransitionPreset\tkeep\tWhole16-byte two-slot preset applies negative local-X offsets in both show/hide slots with no transition opacity scaling. Selector1 has no observed producer in the sole qualified factory; behavior is proved directly from the stored record and complete renderer, not an inferred window role. Unconsumed stride bytes and unchecked selection remain.",
+      "after": "data\tdata_ov011_02143bc0\tgPartyMenuNegativeXTransitionPreset\tkeep\tWhole16-byte two-slot preset stores negative local-X offset parameters in both show/hide slots with no transition opacity scaling. Selector1 has no observed producer in the sole qualified factory; behavior is proved directly from the stored record and complete renderer, not an inferred window role. Unconsumed stride bytes and unchecked selection remain."
+    },
+    {
+      "row": 3,
+      "before": "data\tdata_ov011_02143bd0\tgPartyMenuNegativeYTransitionPreset\tkeep\tWhole16-byte two-slot preset applies negative local-Y offsets for both show/hide slots without transition opacity scaling. Selector2 configures the linked wa8 banked companion through the shared panel handler. No screen-top, contents, mode enum or timing policy is assigned; both unconsumed stride bytes stay raw.",
+      "after": "data\tdata_ov011_02143bd0\tgPartyMenuNegativeYTransitionPreset\tkeep\tWhole16-byte two-slot preset stores negative local-Y offset parameters for both show/hide slots without transition opacity scaling. Selector2 configures the linked wa8 banked companion through the shared panel handler. No screen-top, contents, mode enum or timing policy is assigned; both unconsumed stride bytes stay raw."
+    },
+    {
+      "row": 4,
+      "before": "data\tdata_ov011_02143be0\tgPartyMenuBankedListTransitionPreset\tkeep\tWhole16-byte two-slot preset configures the actual banked-list window, factory selector3 stored atwa4 and handled by PartyMenu_HandleBankedListMessage. Both slots apply positive local-Y offsets without transition opacity scaling; it remains distinct from the companion preset and does not name a mode or parameter magnitude.",
+      "after": "data\tdata_ov011_02143be0\tgPartyMenuBankedListTransitionPreset\tkeep\tWhole16-byte two-slot preset configures the actual banked-list window, factory selector3 stored atwa4 and handled by PartyMenu_HandleBankedListMessage. Both slots store positive local-Y offset parameters without transition opacity scaling; it remains distinct from the companion preset and does not name a mode or parameter magnitude."
+    }
+  ],
+  "all_first4_tuples_exact": true,
+  "meaning": "Names denote stored local offset parameter signs. Rendered output is offset-offset*coefficient/4096 before object/parent transforms;no unconditional output sign,screen direction or trajectory guarantee.",
+  "source_or_compiler_change": false
+}

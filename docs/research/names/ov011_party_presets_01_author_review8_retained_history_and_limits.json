@@ -1,0 +1,48 @@
+{
+  "status": "PRIOR_FIVE_RESEARCH_HOLDS_PRESERVED_WITH_ADDITIVE_STRONGER_CLOSURE",
+  "exact_original_table": {
+    "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/author_sdk/out.tsv",
+    "sha256": "5f0881be1ad4a0cc5816a5bb813a7935ab11080df645868c08617edc42ba3b91",
+    "bytes": 3300
+  },
+  "exact_five_prior_rows": [
+    "data\tdata_ov011_02143bb0\t\tdrop\tComplete distinct16-byte two-slot transition preset selected by the existing raw cfg.h8 table index. Individual component/profile purpose is not established by the actual factory and receiver; retain anonymous instead of assigning ordinal/address/visual/timing labels. Each8-byte stride retains its uninterpreted final byte; no extent/type change.",
+    "data\tdata_ov011_02143bc0\t\tdrop\tComplete distinct16-byte two-slot transition preset selected by the existing raw cfg.h8 table index. Individual component/profile purpose is not established by the actual factory and receiver; retain anonymous instead of assigning ordinal/address/visual/timing labels. Each8-byte stride retains its uninterpreted final byte; no extent/type change.",
+    "data\tdata_ov011_02143bd0\t\tdrop\tComplete distinct16-byte two-slot transition preset selected by the existing raw cfg.h8 table index. Individual component/profile purpose is not established by the actual factory and receiver; retain anonymous instead of assigning ordinal/address/visual/timing labels. Each8-byte stride retains its uninterpreted final byte; no extent/type change.",
+    "data\tdata_ov011_02143be0\t\tdrop\tComplete distinct16-byte two-slot transition preset selected by the existing raw cfg.h8 table index. Individual component/profile purpose is not established by the actual factory and receiver; retain anonymous instead of assigning ordinal/address/visual/timing labels. Each8-byte stride retains its uninterpreted final byte; no extent/type change.",
+    "data\tdata_ov011_02143bf0\t\tdrop\tComplete distinct16-byte two-slot transition preset selected by the existing raw cfg.h8 table index. Individual component/profile purpose is not established by the actual factory and receiver; retain anonymous instead of assigning ordinal/address/visual/timing labels. Each8-byte stride retains its uninterpreted final byte; no extent/type change."
+  ],
+  "canonical_rows_untouched": [
+    "func\tfunc_ov011_02143858\t\tdrop\tCallback drives separate bt_status transition context 02143ca8; trace dispatcher 0208aab4 and 02143350 before assigning PartyMenu domain.",
+    "func\tfunc_ov011_0213d448\t\tdrop\tComparator sorts on record byte +9 via field 7 but meaning is unproved; trace record writers before replacing numeric Field7.",
+    "data\tdata_ov011_02143ca8\t\tdrop\tThis is distinct bt_status lifecycle/list context rather than established hensei-menu singleton; trace 02143350/02142ffc to identify scene purpose."
+  ],
+  "stronger_closure": "Fresh Begin/Poll/GetRender/RenderWithContext bodies prove stored offset coordinates and show/hide slot meaning. Sole qualified selector factory and six handlers trace actual window roles; prior mixed metadata-only evidence was insufficient.",
+  "unresolved": [
+    {
+      "symbol": "selector1 producer",
+      "limit": "No observed selector1 assignment in the sole qualified factory; negativeX stored behavior independently proved. No live user/path or runtime reachability is asserted."
+    },
+    {
+      "symbol": "absolute screen direction",
+      "limit": "Outputs are local offsets composed with object transform then parent context; no absolute screen left/right/top/bottom guarantee."
+    },
+    {
+      "symbol": "two positiveY profiles",
+      "limit": "Preserve physically distinct banked list versus linked banked panel presets; parameter magnitudes/duration are not new names or ownership claims."
+    },
+    {
+      "symbol": "banked panel content",
+      "limit": "Certified callbacks only establish resources/text handles and selected bank row forwarding; raw adf8 content taxonomy remains unclassified."
+    },
+    {
+      "symbol": "unconsumed stride bytes",
+      "limit": "Both final bytes retained inside existing16-byte records; not asserted padding or renamed separately."
+    },
+    {
+      "symbol": "native/API quirks",
+      "limit": "Unchanged factoryu16/consumers16 selector mismatch, omitted callback/return operands, unchecked inputs, curve/count arithmetic, no timing/monotonicity/opacity/result success guarantees."
+    }
+  ],
+  "canonical_policy": "Append only independently approved newkeep rows; old five drops are noncanonical research history, not canonical exceptions/resolutions. Existing ca8/43858/d448 drops stay raw."
+}

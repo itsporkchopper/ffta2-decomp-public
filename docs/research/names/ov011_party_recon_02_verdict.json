@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "decision": "approve",
+  "approved": 24,
+  "fix": [],
+  "drop": [],
+  "blockers": [],
+  "reason_only_precisions": 1,
+  "original_table": {
+    "path": "build/research/names/naming-pass1/ov011_party_recon_02/author_b1/out.tsv",
+    "sha256": "30a834520fe378a6929aef7796419c85e20c940e0a743b5414e159a4671d990e",
+    "bytes": 7322
+  },
+  "reviewed_table": {
+    "path": "build/research/names/naming-pass1/ov011_party_recon_02/independent_sdk/reviewed.tsv",
+    "sha256": "265c93e33f638c5318b41da5c9a637eead0fec4ba8bfef52ffdbe156f176afae",
+    "bytes": 7422
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ov011_party_recon_02/independent_sdk/proofs.json",
+    "sha256": "755117ecff8157b54a1b09cff196834f94178923ac900fb067b3bb4889e22f40",
+    "bytes": 1811966
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/ov011_party_recon_02/independent_sdk/report.md",
+    "sha256": "2d94060cb03c40fc09f873ca1cce42dc72951998b208eeeaead672d91b6b644f",
+    "bytes": 1412
+  },
+  "mandatory_reason_precision": {
+    "path": "build/research/names/naming-pass1/ov011_party_recon_02/independent_sdk/reason_precision.json",
+    "sha256": "1b4c7be70959ad31c5743e6e20e4543fb90f8be49481a62aab2e2fab1ee29ccd",
+    "bytes": 2049
+  },
+  "durable_requirements": {
+    "path": "build/research/names/naming-pass1/ov011_party_recon_02/independent_sdk/durable_requirements.json",
+    "sha256": "474bf07df7f684b38683f4e1c21d95945b21a155d557b1fdb27f6bd9848b3ac0",
+    "bytes": 2732
+  },
+  "names_and_first_four_columns_unchanged": true
+}

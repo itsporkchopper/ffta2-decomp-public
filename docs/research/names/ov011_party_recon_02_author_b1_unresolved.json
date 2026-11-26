@@ -1,0 +1,27 @@
+{
+  "status": "NO_TARGET_HOLDS_ALL24_ACCOUNTED_RETAINED_DOMAIN_AND_HISTORY_LIMITS",
+  "target_holds": [],
+  "excluded_prior_holds": [
+    "func_ov011_0213384c",
+    "func_ov011_02139c00",
+    "func_ov011_02133140",
+    "func_ov011_02133aa8",
+    "func_ov011_02134638",
+    "func_ov011_0213d448",
+    "func_ov011_0213ff04",
+    "func_ov011_0213ff40",
+    "func_ov011_02140174",
+    "func_ov011_02143858"
+  ],
+  "raw_domains": [
+    "No job/race/faction/side/alive meaning is assigned to unit type/property masks; c79c list unit-type means only candidate values of unit byte6/table selector.",
+    "Raw ability selectors0x60..0x65 keep their original actions; no R/P or named enum conversion.",
+    "Bank0 and3384c remain held; advanceBankSelection doesnot identify bank categories or guarantee a nonempty bank.",
+    "Encoded help key spans packet domains; not uniform Msg ID.",
+    "Animation target is raw signed contextbyte145+1 in separate2143ca8 owner; source/model bounds and scene purpose remain held.",
+    "Sprite color is inlineentry+4/field44; animationpointer58 is only an existing gate, not the color destination.",
+    "Equip set uses original greedy/raw scoring, inventory availability/compatibility hooks and raw slot categories; no optimum or safety claim.",
+    "34e10 remains metadata-only incoming generic message constructor container;no unbriefed body/gameplay role claim."
+  ],
+  "no_old_decision_reopened": true
+}

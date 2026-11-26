@@ -1,0 +1,25 @@
+{
+  "status": "ADDITIVE_INDEPENDENT_REFERENCE_UNION_PRECISION",
+  "actual_initial_run": {
+    "chunk": "2e2299",
+    "exit_code": 1
+  },
+  "initial_script_sha256": "95bb1fe73657fe39eefd5fb7d66ae22c921634ea8de6ec8b25ceb9026b140407",
+  "guard": "Expected1096 after independently deriving model outgoing plus all selected incoming; actual1098.",
+  "precision": "Author1096 is the complete62-model outgoing-word cohort. Selected incoming metadata additionally includes two external BL sites outside those models. Independent complete union verifies both words and therefore counts1098. Neither original author count nor metadata is rewritten.",
+  "added_external_incoming": [
+    {
+      "module": "ov011",
+      "site": "0x2134df4",
+      "owner": "PartyMenu_BeginListMessage",
+      "to": "0x213f1fc"
+    },
+    {
+      "module": "ov011",
+      "site": "0x2134e7c",
+      "owner": "func_ov011_02134e10",
+      "to": "0x213f1fc"
+    }
+  ],
+  "new_C_body_reads_or_compiler_native_replays": 0
+}

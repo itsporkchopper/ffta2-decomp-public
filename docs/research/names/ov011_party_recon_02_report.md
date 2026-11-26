@@ -1,0 +1,7 @@
+Independent PASS for all24 operation names, with one reason-only precision. All183author artifacts/core pins,62current complete models,21original images/1098independent union reference words (author1096model-outgoing cohort plus2external incoming BLs) and42C/121identifier edits/24moves were independently checked. No pair, action or order change.
+
+MenuUnitSprite_CreateAnimationFromEntry is supported by the actual unit-derived resource selection and SpriteAnim fixed-pool creation, called from PartyMenu_ProcessTask into a shared remote context. This describes the operation and does not resolve canonical-held ca8 ownership or scene identity. All prior holds remain unchanged.
+
+Use reviewed.tsv and preserve reason_precision.json/erratum.md:42b58 copies h6c and conditionally sets0x400/clears0x200; it does not generically copy input flags. Literal LDRip/ADDr0/BX tail forwarding, surplusr1 to one-formal list helper, bare callback return and physical message operands remain exact. Raw property/category/state policy, percentages, bounds/null and signed modulo quirks are preserved.
+
+The direct global-history screen finds only this author proposal and Root equivalent preflight, with identical24pairs; no canonical target/alias collision or drop resolution. Independent lexical inverse and module-kind-address-size-order preservation pass. No compiler/native/rebind/cache/Git/production action by reviewer.

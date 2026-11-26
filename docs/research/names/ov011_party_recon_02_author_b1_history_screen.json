@@ -1,0 +1,53 @@
+{
+  "status": "ZERO_DIRECT_CANONICAL_DECISIONS_AND_PRIOR_PARTY_HOLDS_EXCLUDED",
+  "canonical_snapshot": {
+    "path": "build/research/names/naming-pass1/ov011_party_recon_02/author_b1/initial/docs/research/names/verified-2026-11-23.tsv",
+    "sha256": "e98e391bbe760bbf6a1518f6666a919ade71bb086362fe292d675524356862a3"
+  },
+  "canonical_direct_rows": [],
+  "previous_party_history": [
+    {
+      "path": "build/research/names/naming-pass1/ov011_recon_01_unresolved.tsv",
+      "sha256": "22207e2d366e165a80d9d7abffd3d514d6ef8db97c299a7d002b17cb1e0ced17",
+      "bytes": 869,
+      "direct_rows": []
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_recon_01_prior_drops.json",
+      "sha256": "7e97d0fc311347cf6e509280cd89224517ef54c69fd034d8445cf8fd7abc0f87",
+      "bytes": 3082,
+      "direct_rows": []
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_recon_01/first_author/held.tsv",
+      "sha256": "cd14d9d3edbde01300b999035a9deaa2c84f3513a98da79a999c5c6be565bd85",
+      "bytes": 288,
+      "direct_rows": []
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_recon_01/last_author/unresolved.tsv",
+      "sha256": "73974475c16bf8f3eaa1446c7a04910ae653430be8b497a284c48cded432c757",
+      "bytes": 289,
+      "direct_rows": []
+    }
+  ],
+  "explicit_held_exclusions": [
+    "func_ov011_0213384c",
+    "func_ov011_02139c00",
+    "func_ov011_02133140",
+    "func_ov011_02133aa8",
+    "func_ov011_02134638",
+    "func_ov011_0213d448",
+    "func_ov011_0213ff04",
+    "func_ov011_0213ff40",
+    "func_ov011_02140174",
+    "func_ov011_02143858"
+  ],
+  "support_only_held_reuse": [
+    "func_ov011_02140174"
+  ],
+  "limits": [
+    "A prior body or whole-role proof is not a new accepted global decision.",
+    "Oldmode/faction/bankkey/scene holds remain; proposed new operations must be self-supported."
+  ]
+}
