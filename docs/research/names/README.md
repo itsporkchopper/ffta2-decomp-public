@@ -292,3 +292,8 @@ verifies 23 affected C files and the six sidecar edits expected during landing.
 records the name for eight 8-byte descriptor records. The linked
 symbol ends before the section gap. Fourteen other OV012 data exports
 remain open.
+
+The [World Map, Auction, and Name Entry ROM gate](ov003_frontier04_ov004_auction07_ov012_full_gate.json)
+passed at `141d5291`, verifying 24 C source hashes, fifteen function
+extents, and 166 linked data exports. The [route-tree sidecar receipt](ov003_worldmap_frontier_04_sidecar_gate.json)
+verifies the six additional identifier substitutions during landing.
