@@ -253,3 +253,4 @@ data_ov011_02143ca8 kind:bss addr:0x02143ca8
 data_ov011_02143ccc kind:bss addr:0x02143ccc
 data_ov011_02143df8 kind:bss addr:0x02143df8
 data_ov011_02143dfc kind:bss addr:0x02143dfc
+data_ov011_02143e00 kind:bss addr:0x02143e00
