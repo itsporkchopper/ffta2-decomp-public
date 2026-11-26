@@ -792,3 +792,11 @@ bytes beyond the linked storage are outside the named symbol. The review
 also recorded 44 unresolved labels across World Map, Auction, Name Entry
 and Wireless. [Depth storage review](ov003_depth_storage_01_verdict.json)
 [Unresolved overlay labels](overlay_frontier_01_held.tsv)
+
+Four Auction Sub files gained 41 scoped names covering the numeric
+windows, their descriptor and rectangle views, the progress-flag query,
+and the counter and flag list driver. Six saved bitfield bindings and
+other unclassified declarations keep their previous names. The review
+verified all 158 identifier edits against the exact declaration map.
+[Scoped names](ov005_numeric_counter_scope_01_map.tsv)
+[Application receipt](ov005_numeric_counter_scope_01_root_apply.json)

@@ -1,0 +1,26 @@
+{
+  "exit_code": 0,
+  "reviewed_map_sha256": "f31e4d45aff4257cb79ee623a0a3199ac97b5481fee444edca02ae9165aa5832",
+  "verdict_sha256": "4404be1b91c1761dfac936df5d9577a8a7e1e35bdda11205f4eee157336c0215",
+  "preceding_receipt_sha256": "cdc3b600fefaf11d5d41d584a620f921d5a64af3d8713c01676223c0e2058f39",
+  "originals": {
+    "src/ov005/AuctionSub_HandleChargeAmountWindowMessage.c": "de30ba4d3c5793efd6edb16a4f9f3e5a2b4ec9b2e36118bb773330c969fd4329",
+    "src/ov005/AuctionSub_HandleAvailableBalanceWindowMessage.c": "70b0c9d161e765f3ba624f8559ba48ce10a0387362ea6bf921b23015ff26d571",
+    "src/ov005/AuctionSub_HasAnyProgressChoiceFlag.c": "a870ae26e8e605dcead43d8b2e9b55017043e57726143a1a837a527f13c77d94",
+    "src/ov005/AuctionSub_RunCounterAndFlagLists.c": "1f217f7cbcdcf9d886b026b5fb3cef4e78ddc64c22e386257993640d66e544be"
+  },
+  "scratch": {
+    "ov005/AuctionSub_HandleAvailableBalanceWindowMessage.c": "6d78a025fc0feec0f15e0cb7c38c3570815e5ff68b3394c67217ce95bbaff30f",
+    "ov005/AuctionSub_HandleChargeAmountWindowMessage.c": "6146acfebc0d0ee30c24d02007a7a9ba8a161fd0aa8344e9264a86c74a1bfa54",
+    "ov005/AuctionSub_HasAnyProgressChoiceFlag.c": "364f876175f51e5ad50a1f340cb44af2b5c73478cfdf744163d0d5477dee98a3",
+    "ov005/AuctionSub_RunCounterAndFlagLists.c": "01abaa02b915593f14cb4972bb568e9019828af33a0c292e796fc051b0e7ce7a"
+  },
+  "scratch_dir": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/near_complete_round_01/ov005_scope_root_apply/scratch",
+  "sources": {
+    "src/ov005/AuctionSub_HandleAvailableBalanceWindowMessage.c": "6d78a025fc0feec0f15e0cb7c38c3570815e5ff68b3394c67217ce95bbaff30f",
+    "src/ov005/AuctionSub_HandleChargeAmountWindowMessage.c": "6146acfebc0d0ee30c24d02007a7a9ba8a161fd0aa8344e9264a86c74a1bfa54",
+    "src/ov005/AuctionSub_HasAnyProgressChoiceFlag.c": "364f876175f51e5ad50a1f340cb44af2b5c73478cfdf744163d0d5477dee98a3",
+    "src/ov005/AuctionSub_RunCounterAndFlagLists.c": "01abaa02b915593f14cb4972bb568e9019828af33a0c292e796fc051b0e7ce7a"
+  },
+  "log_sha256": "84c5dd06420926cd2ffb51980e13219e1facced1523926d52ddf13ea10c98e2a"
+}

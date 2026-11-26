@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "decision": "PASS",
+  "accepted_map_sha256": "f31e4d45aff4257cb79ee623a0a3199ac97b5481fee444edca02ae9165aa5832",
+  "root_scratch_receipt_sha256": "cdc3b600fefaf11d5d41d584a620f921d5a64af3d8713c01676223c0e2058f39",
+  "accepted_map": {
+    "path": "build/research/names/naming-pass1/near_complete_round_01/ov005_scope_independent_b1/reviewed_map.tsv",
+    "sha256": "f31e4d45aff4257cb79ee623a0a3199ac97b5481fee444edca02ae9165aa5832",
+    "bytes": 9751
+  },
+  "actual_root_scratch": {
+    "path": "build/research/names/naming-pass1/near_complete_round_01/ov005_scope_root_reviewed_check/receipt.json",
+    "sha256": "cdc3b600fefaf11d5d41d584a620f921d5a64af3d8713c01676223c0e2058f39",
+    "bytes": 2106
+  },
+  "original_authored_map": {
+    "path": "build/research/names/naming-pass1/near_complete_round_01/ov005_scope_author/proposed_map.tsv",
+    "sha256": "a33ae3a75230d78ac04794131addab089dbf897d8ab604111268d534561df8d5",
+    "bytes": 9739
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/near_complete_round_01/ov005_scope_independent_b1/proofs.json",
+    "sha256": "cf709e6d87dad977c68020b2eb1c6c03edd71acc7f87d599994413593d7f1286",
+    "bytes": 31091
+  },
+  "requirements": {
+    "path": "build/research/names/naming-pass1/near_complete_round_01/ov005_scope_independent_b1/requirements.json",
+    "sha256": "44460777ed5124378dc5a06c0ef1041fd51fe1edd3f823b1636047a674805948",
+    "bytes": 3895
+  },
+  "evidence": {
+    "path": "build/research/names/naming-pass1/near_complete_round_01/ov005_scope_independent_b1/evidence.md",
+    "sha256": "4f2329bb2ae6f0497ba872dcd2af4ae4963d918618ac111b30d4bed229f5c7ee",
+    "bytes": 1140
+  },
+  "reason_precision": {
+    "path": "build/research/names/naming-pass1/near_complete_round_01/ov005_scope_independent_b1/evidence_precision.json",
+    "sha256": "c03dd5eb6bd7ee4443b0e56488ca93a7bd6d93901e9615af05519dc97b939489",
+    "bytes": 1748
+  },
+  "counts": {
+    "rows": 41,
+    "files": 4,
+    "tokens": 158
+  },
+  "name_fixes": 0,
+  "evidence_cell_precisions": 2,
+  "no_native_compiler_replay": true
+}

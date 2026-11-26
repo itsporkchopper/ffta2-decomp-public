@@ -1,0 +1,41 @@
+{
+  "status": "TWO_REASON_CELLS_ONLY_KEEP_UNCLASSIFIED_SLOT_BYTES",
+  "original_map_sha256": "a33ae3a75230d78ac04794131addab089dbf897d8ab604111268d534561df8d5",
+  "reviewed_map_sha256": "f31e4d45aff4257cb79ee623a0a3199ac97b5481fee444edca02ae9165aa5832",
+  "changes": [
+    {
+      "old": [
+        "AuctionSub_HandleChargeAmountWindowMessage",
+        "type",
+        "T16",
+        "AuctionSubTransitionStorage",
+        "Existing16-byte private storage copied wholesale from the accepted transition owner and passed as two8-byte slots; u16 array,unused slot bytes and alignment remain unchanged."
+      ],
+      "new": [
+        "AuctionSub_HandleChargeAmountWindowMessage",
+        "type",
+        "T16",
+        "AuctionSubTransitionStorage",
+        "Existing16-byte private storage copied wholesale from the accepted transition owner and passed as two8-byte slots; u16 array,unclassified slot bytes and alignment remain unchanged."
+      ]
+    },
+    {
+      "old": [
+        "AuctionSub_HandleAvailableBalanceWindowMessage",
+        "type",
+        "T16",
+        "AuctionSubTransitionStorage",
+        "Existing16-byte private storage copied wholesale from the accepted transition owner and passed as two8-byte slots; u16 array,unused slot bytes and alignment remain unchanged."
+      ],
+      "new": [
+        "AuctionSub_HandleAvailableBalanceWindowMessage",
+        "type",
+        "T16",
+        "AuctionSubTransitionStorage",
+        "Existing16-byte private storage copied wholesale from the accepted transition owner and passed as two8-byte slots; u16 array,unclassified slot bytes and alignment remain unchanged."
+      ]
+    }
+  ],
+  "governs_repeated_author_evidence": true,
+  "all_executable_rows_names_scopes_unchanged": true
+}
