@@ -2,8 +2,8 @@
 
 extern void UiObj_Destroy(void *p);
 
-void MenuWidget_DestroyGridObjectIfPresent(void *p)
+void MenuWidget_DestroyGridObjectIfPresent(void *gridObject)
 {
-    if (p == 0) return;
-    UiObj_Destroy(p);
+    if (gridObject == 0) return;
+    UiObj_Destroy(gridObject);
 }
