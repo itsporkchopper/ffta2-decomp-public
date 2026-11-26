@@ -1,0 +1,41 @@
+{
+  "status": "THREE_EVIDENCE_ONLY_PRECISIONS_NO_NAME_SCOPE_SOURCE_CHANGE",
+  "map03": {
+    "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/author_b1/map03.tsv",
+    "sha256": "1efddaa68b6a2c0435af6c0884772f8a94f2974620285f76420f2fb700de1c29",
+    "bytes": 27936
+  },
+  "plan03": {
+    "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/author_b1/semantic_plan03.json",
+    "sha256": "7e9d71ab1fa4a24a35fc87d93a79890ec20014a10e06982bc87647ab3825e06b",
+    "bytes": 96928
+  },
+  "changes": [
+    {
+      "owner": "SpriteResource_RequestAnimation",
+      "scope": "field:U.b5e",
+      "old": "b5e",
+      "new": "requestFlags",
+      "before": "Full byte is assigned first flag!=0 and ORed with second flag bit2; no unknown enum name.",
+      "after": "Whole byte is assigned first input!=0, then ORs literal0x2 (bit index1) when second input!=0; no unknown enum name."
+    },
+    {
+      "owner": "SpriteAnimLayer_Draw",
+      "scope": "field:XX.f36",
+      "old": "f36",
+      "new": "layerFlags",
+      "before": "Full layer flag word, with bit4 draw rejection and other policies retained.",
+      "after": "Full layer flag word, with mask0x4 draw rejection and other policies retained; distinct from Update resource-blocked mask0x10."
+    },
+    {
+      "owner": "SpriteAnimLayer_Draw",
+      "scope": "field:XX.f0",
+      "old": "f0",
+      "new": "animationEntry",
+      "before": "Layer source animation resource pointer; nested data field is separately held for selector ambiguity.",
+      "after": "Layer source animation resource pointer; nested commandData is now separately selected via exact field:XX.f10:line9 and its own declaration/use identity."
+    }
+  ],
+  "governs_repeated_map_and_plan_and_span_evidence": true,
+  "source_names_types_expressions_ABI_unchanged": true
+}

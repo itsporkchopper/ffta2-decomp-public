@@ -1,0 +1,17 @@
+{
+  "head": "fbbbb20a5cc6a653ffac4ede3af8cff8e815f2c3",
+  "exit_code": 0,
+  "reviewed_map_sha256": "1efddaa68b6a2c0435af6c0884772f8a94f2974620285f76420f2fb700de1c29",
+  "verdict_sha256": "bb08e03e0e6d880d759e0c2849ad0b770f23cd2a73144892e4c4696cf80b4b84",
+  "preceding_receipt_sha256": "199cbef40b6fbd31325d1df81a0130f7f8682699ff29aefe3cfafd37a07b7e37",
+  "log_sha256": "e7c3e5f4ae3b3095e0c53f5c109823264deaec24b9a2c7795c60397bd684807f",
+  "tool_sha256": "8f6c001be54c9b0c9e1d645409127bd6dfce5da2e808fec114524e62c41839c7",
+  "tokens": 1257,
+  "sources": {
+    "src/main/SpriteResource_UpdateLoads.c": "1468ac5800d649b16e2bd95b6ec3188c6fdfbfbdf85cee19457f3f27543bbd9c",
+    "src/main/SpriteResource_RequestAnimation.c": "37c6786135125f4aa713023dd718696ce11b20b0c2697c3ed2f13f0becc69de6",
+    "src/main/SpriteResource_ReleaseAnimation.c": "c800ad9a0d37e084aabdafa5f0f7c5bf5ed57f64a8e38f7e9723fe71d6f6f062",
+    "src/main/SpriteAnimLayer_Update.c": "9f0c04356777bb004fe2c890ec2d1bd9066b1bc5f8ef29d1cf4d178522fdd44e",
+    "src/main/SpriteAnimLayer_Draw.c": "e05a97258ab42c0ceb08c37b93ba6efff390ca48fe9fff08fe0ba402a62f9296"
+  }
+}

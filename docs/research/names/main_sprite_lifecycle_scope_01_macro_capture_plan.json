@@ -1,0 +1,301 @@
+{
+  "status": "EXACT_LEXICAL_FREE_TYPE_CAPTURES_FOR_EARLY_PEER_AND_ROOT_TYPED_SCRATCH",
+  "definitions": [
+    {
+      "owner": "SpriteResource_UpdateLoads",
+      "name": "X",
+      "definition": "#define X x",
+      "definition_offset": 2190,
+      "definition_sha256": "a4a3274b91dab74bb9ba65b5b52b83b43840ed3a14d819f78e372ebf8ef0667e",
+      "selected_free_type_tokens": [],
+      "invocation_offsets": [
+        3720,
+        3814,
+        4253,
+        4361,
+        4556
+      ],
+      "invocation_count": 5,
+      "unselected_free_value_names": [
+        "x"
+      ]
+    },
+    {
+      "owner": "SpriteResource_UpdateLoads",
+      "name": "XR",
+      "definition": "#define XR ((N *)x)",
+      "definition_offset": 2202,
+      "definition_sha256": "a6a4cfb6a0141312f967a05055706d22549082ddebeddcd118990fa6e372321e",
+      "selected_free_type_tokens": [
+        {
+          "old": "N",
+          "new": "SpriteResourceNodeView",
+          "offset": 2215,
+          "target_scope": "type",
+          "same_file_type_only": true
+        }
+      ],
+      "invocation_offsets": [
+        4766,
+        4959,
+        4994,
+        5039,
+        5109,
+        5148,
+        5183,
+        5265,
+        5436,
+        5471,
+        5516,
+        5586,
+        5625,
+        5660
+      ],
+      "invocation_count": 14,
+      "unselected_free_value_names": [
+        "x"
+      ]
+    },
+    {
+      "owner": "SpriteResource_UpdateLoads",
+      "name": "XE",
+      "definition": "#define XE ((E16 *)x)",
+      "definition_offset": 2222,
+      "definition_sha256": "b221a0afd52d51a1aaf5f7914413b9bce62057ffa4604ee615c7927a01c6d055",
+      "selected_free_type_tokens": [
+        {
+          "old": "E16",
+          "new": "SpriteFrameCommandView",
+          "offset": 2235,
+          "target_scope": "type",
+          "same_file_type_only": true
+        }
+      ],
+      "invocation_offsets": [
+        5864,
+        5949,
+        6132,
+        6344
+      ],
+      "invocation_count": 4,
+      "unselected_free_value_names": [
+        "x"
+      ]
+    },
+    {
+      "owner": "SpriteResource_UpdateLoads",
+      "name": "AN",
+      "definition": "#define AN ((N *)again)",
+      "definition_offset": 2244,
+      "definition_sha256": "a49d9b625bff89baa4325c04f9850901ac899bf89ef275f25f0421d94b27a806",
+      "selected_free_type_tokens": [
+        {
+          "old": "N",
+          "new": "SpriteResourceNodeView",
+          "offset": 2257,
+          "target_scope": "type",
+          "same_file_type_only": true
+        }
+      ],
+      "invocation_offsets": [
+        6173,
+        6289,
+        6335,
+        6413,
+        6476
+      ],
+      "invocation_count": 5,
+      "unselected_free_value_names": [
+        "again"
+      ]
+    },
+    {
+      "owner": "SpriteResource_UpdateLoads",
+      "name": "IN",
+      "definition": "#define IN ((N *)i)",
+      "definition_offset": 2268,
+      "definition_sha256": "064641cf48291563832f6b84eb3f4deee45b00cee9a0e531c06014189bc24b85",
+      "selected_free_type_tokens": [
+        {
+          "old": "N",
+          "new": "SpriteResourceNodeView",
+          "offset": 2281,
+          "target_scope": "type",
+          "same_file_type_only": true
+        }
+      ],
+      "invocation_offsets": [
+        7132,
+        7157,
+        7189,
+        7241,
+        7377,
+        7386,
+        7487,
+        7542,
+        7564,
+        7850,
+        7910,
+        7951,
+        8014,
+        8109,
+        8133,
+        8156,
+        8187
+      ],
+      "invocation_count": 17,
+      "unselected_free_value_names": [
+        "i"
+      ]
+    },
+    {
+      "owner": "SpriteResource_UpdateLoads",
+      "name": "JE",
+      "definition": "#define JE ((E8 *)j)",
+      "definition_offset": 2288,
+      "definition_sha256": "79bd1e2d39a0b3a9f4f161f1d3926451812f53ee8b9dacf95da429fe9abda190",
+      "selected_free_type_tokens": [
+        {
+          "old": "E8",
+          "new": "SpriteGraphicsTableEntry",
+          "offset": 2301,
+          "target_scope": "type",
+          "same_file_type_only": true
+        }
+      ],
+      "invocation_offsets": [
+        7216,
+        7395,
+        7403,
+        7695,
+        7769,
+        7813
+      ],
+      "invocation_count": 6,
+      "unselected_free_value_names": [
+        "j"
+      ]
+    },
+    {
+      "owner": "SpriteResource_UpdateLoads",
+      "name": "IO",
+      "definition": "#define IO ((N *)id)",
+      "definition_offset": 2309,
+      "definition_sha256": "051ae5821d5b19e319ce22a0298419aa1e21101b14c491833e44903ba5212744",
+      "selected_free_type_tokens": [
+        {
+          "old": "N",
+          "new": "SpriteResourceNodeView",
+          "offset": 2322,
+          "target_scope": "type",
+          "same_file_type_only": true
+        }
+      ],
+      "invocation_offsets": [
+        7668,
+        7721,
+        7790,
+        7859,
+        7942,
+        8005,
+        8083,
+        8100
+      ],
+      "invocation_count": 8,
+      "unselected_free_value_names": [
+        "id"
+      ]
+    },
+    {
+      "owner": "SpriteResource_ReleaseAnimation",
+      "name": "R",
+      "definition": "#define R N",
+      "definition_offset": 254,
+      "definition_sha256": "d450085d1482e2f4453fe147200bdf771ab82bbe2c6e0acb92c918ecaedbdac7",
+      "selected_free_type_tokens": [
+        {
+          "old": "N",
+          "new": "SpriteResourceNodeView",
+          "offset": 264,
+          "target_scope": "type",
+          "same_file_type_only": true
+        }
+      ],
+      "invocation_offsets": [
+        334,
+        342
+      ],
+      "invocation_count": 2,
+      "unselected_free_value_names": []
+    },
+    {
+      "owner": "SpriteResource_ReleaseAnimation",
+      "name": "L",
+      "definition": "#define L N",
+      "definition_offset": 266,
+      "definition_sha256": "11a8e62bed0ce0697f6e50d9b50d1cf3412cf7cd111b4f2c2adb3302a9367024",
+      "selected_free_type_tokens": [
+        {
+          "old": "N",
+          "new": "SpriteResourceNodeView",
+          "offset": 276,
+          "target_scope": "type",
+          "same_file_type_only": true
+        }
+      ],
+      "invocation_offsets": [
+        614,
+        773
+      ],
+      "invocation_count": 2,
+      "unselected_free_value_names": []
+    },
+    {
+      "owner": "SpriteAnimLayer_Draw",
+      "name": "REG",
+      "definition": "#define REG(a) (*(vu32 *)(a))",
+      "definition_offset": 402,
+      "definition_sha256": "43d38fc8af7c0560624ecbcfb54ecad674385862b4276d94e676f8b570e08925",
+      "selected_free_type_tokens": [],
+      "invocation_offsets": [
+        470,
+        530,
+        607,
+        627,
+        647,
+        720,
+        740,
+        760
+      ],
+      "invocation_count": 8,
+      "unselected_free_value_names": []
+    }
+  ],
+  "counts": {
+    "primary": 199,
+    "by_kind": {
+      "type": 26,
+      "field": 110,
+      "param": 21,
+      "local": 42
+    },
+    "owners": 5,
+    "productive_owners": 5,
+    "noops": 0,
+    "field_spans": 110,
+    "selected_field_parents": 23,
+    "associated_definition_tags": 3,
+    "CLI_rows": 437,
+    "selected_CLI_rows": 202,
+    "retained_CLI_rows": 235,
+    "macro_definitions": 10,
+    "selected_macro_definition_type_tokens": 8,
+    "selected_macro_expanded_type_occurrences": 58
+  },
+  "limits": [
+    "Object-like XR/XE/AN/IN/JE/IO and R/L have no formal, paste or shadowing selected type.",
+    "All selected captured spellings are unique file-local types (explicit same tag/typedef chain); no value with those uppercase names exists in CLI437.",
+    "No selected local free capture: x/again/i/j/id stay raw in UpdateLoads; REG formal a and all operators/constants remain exact.",
+    "Final rebind typed/expanded/inverse/native proof remains Root responsibility, no hypothetical source generated by author."
+  ]
+}

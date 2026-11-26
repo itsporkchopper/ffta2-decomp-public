@@ -467,3 +467,21 @@ and [registered assembly check](ov008_shop_frontier_02_root_assembly_check_recei
 The [combined DTCM, OV008, and overview ROM gate](dtcm_ov008_overview_full_gate.json)
 passed at `22ed1642`. It verified 71 production source hashes, 24
 function extents, and 370 linked data exports on the byte-identical ROM.
+
+The Auction Sub pass names 25 OV005 functions covering background graphics
+loads, menu windows, flag and counter lists, and item preview transfers.
+Two numeric-window functions remain held pending evidence of the displayed
+values. All 31 affected C sources matched after the identifier changes.
+See the [reviewed names](ov005_auction_sub_frontier_01_reviewed.tsv),
+[independent review](ov005_auction_sub_frontier_01_verdict.json),
+and [application receipt](ov005_auction_sub_frontier_01_root_apply_receipt.json).
+
+The sprite resource and animation pass names 199 bindings and three
+associated tags across five functions. Line-qualified field selectors
+separately identify the animation command data and texture address in
+`SpriteAnimLayer_Draw`. The first full check caught an alpha name collision.
+The effective map gives the computed local its own name, `effectiveAlpha`.
+All five revised sources passed token, Clang AST, and native match checks.
+See the [scope map](main_sprite_lifecycle_scope_01_map.tsv),
+[independent review](main_sprite_lifecycle_scope_01_verdict.json),
+and [application receipt](main_sprite_lifecycle_scope_01_root_apply_receipt.json).

@@ -1,0 +1,99 @@
+{
+  "status": "FULL_AUTHOR_FREEZE_MAP03_199_PENDING_FINAL_INDEPENDENT_SEMANTIC_OUTPUT_APPROVAL",
+  "core": {
+    "map03.tsv": {
+      "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/author_b1/map03.tsv",
+      "sha256": "1efddaa68b6a2c0435af6c0884772f8a94f2974620285f76420f2fb700de1c29",
+      "bytes": 27936
+    },
+    "semantic_plan03.json": {
+      "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/author_b1/semantic_plan03.json",
+      "sha256": "7e9d71ab1fa4a24a35fc87d93a79890ec20014a10e06982bc87647ab3825e06b",
+      "bytes": 96928
+    },
+    "field_spans02.json": {
+      "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/author_b1/field_spans02.json",
+      "sha256": "6351ae25c3d7e9993483ddd9ab343a43ebbae631b1433e5dcd5aa87ae20a4239",
+      "bytes": 46376
+    },
+    "macro_capture_plan02.json": {
+      "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/author_b1/macro_capture_plan02.json",
+      "sha256": "2460d3ac853daa7113f857ab07bb92261946bd35be7855effe5aa3b155d0aab6",
+      "bytes": 7735
+    },
+    "early_component03.json": {
+      "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/author_b1/early_component03.json",
+      "sha256": "668a79403d313a1ff6ddcc09e6262a020e39b3eeaf68f96c14274f46628dd33d",
+      "bytes": 5366
+    },
+    "selector_update_precision.json": {
+      "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/author_b1/selector_update_precision.json",
+      "sha256": "f16720562c0a0fa9fd1928e49e5e53f7cc4b090ebc2d5b548876ca3ade49bedf",
+      "bytes": 3261
+    },
+    "alpha_collision_precision.json": {
+      "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/author_b1/alpha_collision_precision.json",
+      "sha256": "9803219cc0d5eab9ff667e14b2d193c9549e44ca21e796478b6c3acf8d576e4a",
+      "bytes": 1501
+    },
+    "semantic_evidence_precision.json": {
+      "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/author_b1/semantic_evidence_precision.json",
+      "sha256": "d812a334496c12c6dc2dbda6aa211533ec9dd147138de2fb3f412dad067348cf",
+      "bytes": 1838
+    },
+    "shared_build_path_precision.json": {
+      "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/author_b1/shared_build_path_precision.json",
+      "sha256": "5a003fa45ada417699b7cc92d6a46765b5102cc29680d188c597ca261925019c",
+      "bytes": 1437
+    },
+    "complete_models_ROM.json": {
+      "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/author_b1/complete_models_ROM.json",
+      "sha256": "ba66b2af6eeef2a2de964d187fdf64c269db8ad9242b130eb743530aa908edd6",
+      "bytes": 51120
+    },
+    "Root_output_projection.json": {
+      "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/author_b1/Root_output_projection.json",
+      "sha256": "e70fee32bd6498976188d9f399aa1db91b5f2dbaeb91a3cfa2883449bc29afdf",
+      "bytes": 183655
+    },
+    "evidence.md": {
+      "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/author_b1/evidence.md",
+      "sha256": "6751885c2f457fd6afb6d7c38ae77c30d2025044aa7c23c581782b91c476b8b5",
+      "bytes": 2867
+    },
+    "durable_requirements.json": {
+      "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/author_b1/durable_requirements.json",
+      "sha256": "72b8f93dec5c9790feacdae181f86bf3ba6dd411abb784f2ce8ac0f0ad094e43",
+      "bytes": 5360
+    }
+  },
+  "inventory": {
+    "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/author_b1/inventory.tsv",
+    "sha256": "65d836037ddab9fc91b652e3567f37f60edc859af8921bc026df0061f2a433d9",
+    "bytes": 10046
+  },
+  "artifact_count": 57,
+  "actual_Root_check": {
+    "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/full_map03_native_check/receipt.json",
+    "sha256": "199cbef40b6fbd31325d1df81a0130f7f8682699ff29aefe3cfafd37a07b7e37",
+    "bytes": 2799
+  },
+  "counts": {
+    "primary": 199,
+    "types": 26,
+    "fields": 110,
+    "locals": 42,
+    "parameters": 21,
+    "tags": 3,
+    "physical_field_parents": 24,
+    "CLI_record_scope_labels": 23,
+    "identifier_edits": 1257,
+    "files": 5,
+    "models": 14,
+    "original_qualified_words": 126,
+    "macro_type_definition_edits": 8,
+    "macro_lexical_type_expansions": 58
+  },
+  "original197_and_failed_map02_unchanged": true,
+  "author_compiler_native_Git_cache_production_actions": 0
+}

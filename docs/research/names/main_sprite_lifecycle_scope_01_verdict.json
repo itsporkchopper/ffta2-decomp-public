@@ -1,0 +1,87 @@
+{
+  "status": "PASS",
+  "decision": "APPROVE_EXACT_MAP03_199_WITH_EXISTING_REASON_PRECISIONS",
+  "reviewed_map": {
+    "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/author_b1/map03.tsv",
+    "sha256": "1efddaa68b6a2c0435af6c0884772f8a94f2974620285f76420f2fb700de1c29",
+    "bytes": 27936
+  },
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/author_b1/final_metadata.json",
+    "sha256": "3147563c344ab341341e97500a5ef7686d10cafbfe998ade7a30074f1748dfb1",
+    "bytes": 4498
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/author_b1/inventory.tsv",
+    "sha256": "65d836037ddab9fc91b652e3567f37f60edc859af8921bc026df0061f2a433d9",
+    "bytes": 10046
+  },
+  "actual_Root_native_receipt": {
+    "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/full_map03_native_check/receipt.json",
+    "sha256": "199cbef40b6fbd31325d1df81a0130f7f8682699ff29aefe3cfafd37a07b7e37",
+    "bytes": 2799
+  },
+  "tool_review": {
+    "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/independent_sdk_tool/verdict.json",
+    "sha256": "e3fa09faa81c74ac705bd71e9aacae4db179590581f6805630583c18a456868f",
+    "bytes": 3013
+  },
+  "selected_proofs": {
+    "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/independent_sdk/selected_proofs.json",
+    "sha256": "af4804538221e4be93d690158c9ccfb7df7f35b6ef70b252bf9f12030fc2985f",
+    "bytes": 430252
+  },
+  "enclosing_ROM_proofs": {
+    "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/independent_sdk/ROM_and_enclosing_proofs.json",
+    "sha256": "6227721a9dd1647c90222855236125010e263517a635d771b4caca326f1351cb",
+    "bytes": 47524
+  },
+  "mandatory_author_precision": {
+    "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/author_b1/semantic_evidence_precision.json",
+    "sha256": "d812a334496c12c6dc2dbda6aa211533ec9dd147138de2fb3f412dad067348cf",
+    "bytes": 1838
+  },
+  "current_disjoint_OV005_stage": {
+    "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/independent_sdk/current_OV005_disjoint_stage.json",
+    "sha256": "4ea31c644de502ab02d36652870fe147098362c66692730c231cb15bf140f662",
+    "bytes": 1347
+  },
+  "mandatory_peer_precision": {
+    "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/independent_sdk/peer_precision.json",
+    "sha256": "248b1c1ca369b24d1cf5b0097a8209b9c7017d1146f967d266af08d53f276678",
+    "bytes": 4726
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/independent_sdk/report.md",
+    "sha256": "c4150caf5fdc595784068ae42b43fd6e860fd4b8549609354d0a5ebdaa235eb4",
+    "bytes": 1626
+  },
+  "requirements": {
+    "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/independent_sdk/durable_requirements.json",
+    "sha256": "1e94afbbc4ac761017232d72e270c718419560198436d597e51f724a8aebe8b6",
+    "bytes": 8145
+  },
+  "counts": {
+    "primary": 199,
+    "types": 26,
+    "fields": 110,
+    "parameters": 21,
+    "locals": 42,
+    "associated_tags": 3,
+    "owners": 5,
+    "numeric_field_parents": 24,
+    "CLI_record_labels": 23,
+    "identifier_edits": 1257,
+    "macro_definition_type_tokens": 8,
+    "lexical_expanded_type_occurrences": 58,
+    "author_artifacts": 57,
+    "complete_models": 14,
+    "original_words": 126,
+    "prior_primary_maps": 61,
+    "prior_primary_rows": 10005
+  },
+  "name_fixes": 0,
+  "scope_fixes": 0,
+  "additional_source_changes_requested": false,
+  "no_compiler_native_AST_replay_cache_Git_production_actions": true
+}

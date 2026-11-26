@@ -1,0 +1,48 @@
+{
+  "head": "fa59be34dd81015ac5933a258f5d99ab3d08e6d4",
+  "map_sha256": "1efddaa68b6a2c0435af6c0884772f8a94f2974620285f76420f2fb700de1c29",
+  "tool_sha256": "8f6c001be54c9b0c9e1d645409127bd6dfce5da2e808fec114524e62c41839c7",
+  "check_log_sha256": "784c88702464c28f0fc22a7e7a967ee1149053f6a40c275e9985e378fd99760b",
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "tools/rebind.py",
+    "check",
+    "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/author_b1/map03.tsv"
+  ],
+  "exit": 0,
+  "sources_unchanged": true,
+  "tokens": 1257,
+  "records": [
+    {
+      "source": "src/main/SpriteResource_UpdateLoads.c",
+      "before": "e3432af4f8d984b78425be2e57d35fd8317bc675abf053a920588491e7756668",
+      "proposal": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/full_map03_native_check/proposed/main/SpriteResource_UpdateLoads.c",
+      "proposal_sha256": "1468ac5800d649b16e2bd95b6ec3188c6fdfbfbdf85cee19457f3f27543bbd9c"
+    },
+    {
+      "source": "src/main/SpriteResource_RequestAnimation.c",
+      "before": "bbbbf8d361e6b3b81799a7a8819196ff07bae85085a496bebf6a4d9c2b836606",
+      "proposal": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/full_map03_native_check/proposed/main/SpriteResource_RequestAnimation.c",
+      "proposal_sha256": "37c6786135125f4aa713023dd718696ce11b20b0c2697c3ed2f13f0becc69de6"
+    },
+    {
+      "source": "src/main/SpriteResource_ReleaseAnimation.c",
+      "before": "458b9ed5339ddc193c0a539454bf78a8465e9ea5abde8f0ad8da97f47db65972",
+      "proposal": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/full_map03_native_check/proposed/main/SpriteResource_ReleaseAnimation.c",
+      "proposal_sha256": "c800ad9a0d37e084aabdafa5f0f7c5bf5ed57f64a8e38f7e9723fe71d6f6f062"
+    },
+    {
+      "source": "src/main/SpriteAnimLayer_Update.c",
+      "before": "c139101e1d7e271ea7b209c2d7c0aea7fa590c0220813f70219e4d361569d534",
+      "proposal": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/full_map03_native_check/proposed/main/SpriteAnimLayer_Update.c",
+      "proposal_sha256": "9f0c04356777bb004fe2c890ec2d1bd9066b1bc5f8ef29d1cf4d178522fdd44e"
+    },
+    {
+      "source": "src/main/SpriteAnimLayer_Draw.c",
+      "before": "f07bc1cf2afc50f83ee32e1861d8182d08f82a338377d16d3645c64dc206498e",
+      "proposal": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/full_map03_native_check/proposed/main/SpriteAnimLayer_Draw.c",
+      "proposal_sha256": "e05a97258ab42c0ceb08c37b93ba6efff390ca48fe9fff08fe0ba402a62f9296"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "status": "TWO_AGREED_REASON_ONLY_INDEPENDENT_PRECISIONS",
+  "original_table": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_frontier_01/author_sdk/out.tsv",
+    "sha256": "36a9de4dbcd79e1f1a72590165f6c2a1c77b0899e62d1e1d6789414d41d50d1e",
+    "bytes": 7995
+  },
+  "reviewed_table": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_frontier_01/independent_b1/reviewed.tsv",
+    "sha256": "fe1ec240a48faa5772a439f70c7db28d386b59a9e52d3bdea56bdd161bd5b55d",
+    "bytes": 8031
+  },
+  "changes": [
+    {
+      "owner": "func_ov005_02133120",
+      "before": "Clears seven existing palette/character/tilemap records, stores the supplied allocation carrier in the palette and tilemap records, and starts seven exact packed resources with literal read category2. The character record retains its own allocation flags; preserve24/28-byte views and failure behavior.",
+      "after": "Clears seven existing palette/character/tilemap records, stores the supplied allocation carrier in the palette and tilemap records, and starts seven exact packed resources with literal read category2. The character record retains its own allocation flags; preserve0x24/0x28-byte views (36/40 bytes) and failure behavior."
+    },
+    {
+      "owner": "func_ov005_021369cc",
+      "before": "Shows the initial message, waits for its open state and raw pad/touch or countdown condition, then creates the three-choice window and delegates the choice/cleanup sequence. Preserve per-yield counter units, disabled choices and void-C factory physicalr0 return.",
+      "after": "Shows the initial message, waits for its open state and raw pad/touch or existing increasing counter threshold, then creates the three-choice window and delegates the choice/cleanup sequence. Preserve per-yield counter units, disabled choices and void-C factory physicalr0 return."
+    }
+  ],
+  "governs_repeated_author_semantic_plan_and_body_contract_evidence": true,
+  "first_four_columns_order_actions_unchanged": true,
+  "name_or_source_changes": 0
+}

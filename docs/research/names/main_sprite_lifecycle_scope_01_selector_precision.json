@@ -1,0 +1,87 @@
+{
+  "status": "EXACT_TWO_FIELD_SELECTOR_BRIDGE_AND_WHOLE_PARENT_PRECISION",
+  "initial197": {
+    "map": {
+      "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/author_b1/draft197/semantic_plan.tsv",
+      "sha256": "7ed98aea36b2bec5fd26d64dd6a26c51afbe5589b9280205b384568166ec755a",
+      "bytes": 27487
+    },
+    "plan": {
+      "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/author_b1/draft197/semantic_plan.json",
+      "sha256": "9aaa086e16d213c040cbf891c078139a4aa24381e8502f7e0e47905de2fa6e69",
+      "bytes": 95328
+    }
+  },
+  "effective199": {
+    "map": {
+      "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/author_b1/map02.tsv",
+      "sha256": "b35359d2d37c700354e1479656640b05c02cb31d89529c10931c8887000a9e12",
+      "bytes": 27927
+    },
+    "plan": {
+      "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/author_b1/semantic_plan02.json",
+      "sha256": "5061879eb5c111d347697b52b46d68131be9e9671ac45cae066ffd356267c592",
+      "bytes": 96436
+    }
+  },
+  "Root_focused_tool_check": {
+    "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/line_qualified_native/receipt.json",
+    "sha256": "1d288267d1c6ced92e75f3179b7759c9ba6448ddfe59353f62207fb7cb7c964e",
+    "bytes": 1018
+  },
+  "Root_new_Draw_decls": {
+    "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/line_qualified_native/draw.decls.tsv",
+    "sha256": "d94d43ae176482ba55fffd89487f32a6e0055be4b83f588432633809f12425c1",
+    "bytes": 6038
+  },
+  "original_decls": {
+    "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/current/SpriteAnimLayer_Draw.decls.tsv",
+    "sha256": "fc7b0b4153e1d43adf7bdedb64f20f77f2ac4a2fb0f67814f1e7d0f8581f2adb",
+    "bytes": 6025
+  },
+  "only_CLI_display_changes": [
+    {
+      "before": [
+        "SpriteAnimLayer_Draw",
+        "field:XX.f10",
+        "f10",
+        "u8 *"
+      ],
+      "after": [
+        "SpriteAnimLayer_Draw",
+        "field:XX.f10:line9",
+        "f10",
+        "u8 *"
+      ]
+    },
+    {
+      "before": [
+        "SpriteAnimLayer_Draw",
+        "field:XX.f10",
+        "f10",
+        "u8 *"
+      ],
+      "after": [
+        "SpriteAnimLayer_Draw",
+        "field:XX.f10:line13",
+        "f10",
+        "u8 *"
+      ]
+    }
+  ],
+  "original_selector_limitation": {
+    "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/author_b1/field_selector_limitation.json",
+    "sha256": "256e24de5640b3950401c1b12d47ea0d44fed0ab0a87b778300b2622b04b1e68",
+    "bytes": 4477
+  },
+  "immutable_pre_extension_tool": {
+    "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/author_b1/pre_extension_rebind.py",
+    "sha256": "fb2ccef99b3d828a7b2b9cdabe0f304802cc1b4abd3a094f362025e36c239d63",
+    "bytes": 24831
+  },
+  "actual_field_parents": 24,
+  "scope_record_labels": 23,
+  "parent_count_definition": "Original plan02 selected_field_parents23 counts distinct owner/CLI-record-label pairs. Actual24 physical parents additionally distinguish the nested unnamed XX.f0 pointee from outer XX; both f10 offsets are+0x10 in different records.",
+  "no_source_variants": true,
+  "no_author_compiler_or_rebind": true
+}

@@ -1,0 +1,47 @@
+{
+  "status": "TWO_REASON_ONLY_PRECISIONS_NAMES_AND_DISPOSITIONS_UNCHANGED",
+  "original": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_frontier_01/author_sdk/early_out.tsv",
+    "sha256": "8814e4ae690cb1102c761ec6e634443f8057d409840553c2ad803a31192b2356",
+    "bytes": 7861
+  },
+  "effective": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_frontier_01/author_sdk/out.tsv",
+    "sha256": "36a9de4dbcd79e1f1a72590165f6c2a1c77b0899e62d1e1d6789414d41d50d1e",
+    "bytes": 7995
+  },
+  "changes": [
+    {
+      "owner": "func_ov005_02133120",
+      "before": "Clears and initializes seven existing palette/character/tilemap load records and starts their seven exact packed resources with the supplied allocation carrier. Preserve24/28-byte views, raw flags, allocation and failure behavior.",
+      "after": "Clears seven existing palette/character/tilemap records, stores the supplied allocation carrier in the palette and tilemap records, and starts seven exact packed resources with literal read category2. The character record retains its own allocation flags; preserve24/28-byte views and failure behavior."
+    },
+    {
+      "owner": "func_ov005_02136fd8",
+      "before": "Draws one of ten saved u16 values with its label and threshold-scaled bar, saturation marker and hidden extra element. System table29 supplies four-byte threshold records; preserve unchecked row indexing and division without a zero guard.",
+      "after": "Draws one of ten saved u16 values with its label and threshold-scaled bar, saturation marker and hidden extra element. System table29 supplies four-byte threshold records. The n>=limit saturation branch handles limit0 without division; unchecked row indexing and raw metric identity remain unchanged."
+    }
+  ],
+  "same_first_four_columns_and_order": true,
+  "overrides": [
+    {
+      "artifact": "semantic_plan.json",
+      "owner": "func_ov005_02133120",
+      "field": "rows[].reason",
+      "effective": "Clears seven existing palette/character/tilemap records, stores the supplied allocation carrier in the palette and tilemap records, and starts seven exact packed resources with literal read category2. The character record retains its own allocation flags; preserve24/28-byte views and failure behavior."
+    },
+    {
+      "artifact": "semantic_plan.json",
+      "owner": "func_ov005_02136fd8",
+      "field": "rows[].reason",
+      "effective": "Draws one of ten saved u16 values with its label and threshold-scaled bar, saturation marker and hidden extra element. System table29 supplies four-byte threshold records. The n>=limit saturation branch handles limit0 without division; unchecked row indexing and raw metric identity remain unchanged."
+    }
+  ],
+  "additional_initial_contract_override": {
+    "artifact": "body_contracts_initial.json",
+    "owner": "func_ov005_02136fd8",
+    "field": "limits_or_remaining_proof",
+    "effective": "The branch n>=limit handles limit0; division is reached only for n<limit, which implies limit>0 since n is a nonnegative u16-derived value/default0. Preserve unchecked indexing; do not invent divide-by-zero behavior."
+  },
+  "no_code_or_type_change": true
+}

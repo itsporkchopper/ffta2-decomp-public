@@ -1,0 +1,1609 @@
+{
+  "status": "PASS_FROZEN57_AND14_COMPLETE_ORIGINAL_MODELS126_WORDS",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/author_b1/final_metadata.json",
+    "sha256": "3147563c344ab341341e97500a5ef7686d10cafbfe998ade7a30074f1748dfb1",
+    "bytes": 4498
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/author_b1/inventory.tsv",
+    "sha256": "65d836037ddab9fc91b652e3567f37f60edc859af8921bc026df0061f2a433d9",
+    "bytes": 10046
+  },
+  "inventory_artifacts": 57,
+  "all_author_core_and_required_history_hashes_exact": true,
+  "models": [
+    {
+      "owner": "SpriteResource_UpdateLoads",
+      "module": "main",
+      "start": 33804528,
+      "bytes": 1692,
+      "sha256": "c761063c18ddc529503b395de6e6b9ed43503a1cdd4ec31e228c0fb86d408f9f",
+      "current_source": {
+        "path": "src/main/SpriteResource_UpdateLoads.c",
+        "sha256": "e3432af4f8d984b78425be2e57d35fd8317bc675abf053a920588491e7756668",
+        "bytes": 8585
+      },
+      "authority": {
+        "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/current/receipt.json",
+        "sha256": "a37cf49a5229c3c05ab4f438e6eeec507addf4ef9060445d63e3bb3137f94d15",
+        "bytes": 3741
+      }
+    },
+    {
+      "owner": "SpriteResource_RequestAnimation",
+      "module": "main",
+      "start": 33803780,
+      "bytes": 336,
+      "sha256": "d1d97ead10cb049fb51a08096c3f25461cd02d82982f7c2565ea275242087008",
+      "current_source": {
+        "path": "src/main/SpriteResource_RequestAnimation.c",
+        "sha256": "bbbbf8d361e6b3b81799a7a8819196ff07bae85085a496bebf6a4d9c2b836606",
+        "bytes": 1564
+      },
+      "authority": {
+        "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/current/receipt.json",
+        "sha256": "a37cf49a5229c3c05ab4f438e6eeec507addf4ef9060445d63e3bb3137f94d15",
+        "bytes": 3741
+      }
+    },
+    {
+      "owner": "SpriteResource_ReleaseAnimation",
+      "module": "main",
+      "start": 33806220,
+      "bytes": 560,
+      "sha256": "0556cdbdb1c3593577247cc7659db5be1925da86d275a0062e8712768800e3c3",
+      "current_source": {
+        "path": "src/main/SpriteResource_ReleaseAnimation.c",
+        "sha256": "458b9ed5339ddc193c0a539454bf78a8465e9ea5abde8f0ad8da97f47db65972",
+        "bytes": 2645
+      },
+      "authority": {
+        "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/current/receipt.json",
+        "sha256": "a37cf49a5229c3c05ab4f438e6eeec507addf4ef9060445d63e3bb3137f94d15",
+        "bytes": 3741
+      }
+    },
+    {
+      "owner": "SpriteAnimLayer_Update",
+      "module": "main",
+      "start": 33809632,
+      "bytes": 1696,
+      "sha256": "93f6bc08aeb1720d323ea0f0db1ea87ccdc99361ec1b717b7e701a01b5108c3c",
+      "current_source": {
+        "path": "src/main/SpriteAnimLayer_Update.c",
+        "sha256": "c139101e1d7e271ea7b209c2d7c0aea7fa590c0220813f70219e4d361569d534",
+        "bytes": 7062
+      },
+      "authority": {
+        "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/current/receipt.json",
+        "sha256": "a37cf49a5229c3c05ab4f438e6eeec507addf4ef9060445d63e3bb3137f94d15",
+        "bytes": 3741
+      }
+    },
+    {
+      "owner": "SpriteAnimLayer_Draw",
+      "module": "main",
+      "start": 33814280,
+      "bytes": 1572,
+      "sha256": "ca67522a5aa7b7d183d86677ae1010d81e19ef2c6c39340f0848c8ae9042d4e4",
+      "current_source": {
+        "path": "src/main/SpriteAnimLayer_Draw.c",
+        "sha256": "f07bc1cf2afc50f83ee32e1861d8182d08f82a338377d16d3645c64dc206498e",
+        "bytes": 6132
+      },
+      "authority": {
+        "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/current/receipt.json",
+        "sha256": "a37cf49a5229c3c05ab4f438e6eeec507addf4ef9060445d63e3bb3137f94d15",
+        "bytes": 3741
+      }
+    },
+    {
+      "owner": "SpriteResource_DecodeArchiveEntry",
+      "module": "main",
+      "start": 33804428,
+      "bytes": 100,
+      "sha256": "10d899851e6c87230adcd52091c2be72c98a85da5d4b6f69e06c6dfefa5b4119",
+      "current_source": {
+        "path": "src/main/SpriteResource_DecodeArchiveEntry.c",
+        "sha256": "c108ba33d100c14e763b68388d6429568780d7bfaeff319bbbf0ac66edbf26e5",
+        "bytes": 604
+      },
+      "authority": {
+        "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/first_receivers/receipt.json",
+        "sha256": "6d7763708be99b5a06b01f05e096547c886356954d7930214169ab7e754d9320",
+        "bytes": 3525
+      }
+    },
+    {
+      "owner": "SpriteResource_RequestFrameGraphics",
+      "module": "main",
+      "start": 33803544,
+      "bytes": 236,
+      "sha256": "4e1f019b805e520ca52d9893328c7131359e96501c1581a54d775501ae82a83e",
+      "current_source": {
+        "path": "src/main/SpriteResource_RequestFrameGraphics.c",
+        "sha256": "da42aff5f033581850a9de278789ef0fdcf21ff2584034b1d6b3eed3c0a6fe9f",
+        "bytes": 1054
+      },
+      "authority": {
+        "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/first_receivers/receipt.json",
+        "sha256": "6d7763708be99b5a06b01f05e096547c886356954d7930214169ab7e754d9320",
+        "bytes": 3525
+      }
+    },
+    {
+      "owner": "SpriteResource_RetainAnimation",
+      "module": "main",
+      "start": 33803268,
+      "bytes": 148,
+      "sha256": "49fada7b4161cae28e6180039e934a2e86f2e471ec2d814a0bf294e86e03078c",
+      "current_source": {
+        "path": "src/main/SpriteResource_RetainAnimation.c",
+        "sha256": "fdfd9595045390888f5d47507d112c78e105e7ba6ca03fafdfb553e6478321e8",
+        "bytes": 1047
+      },
+      "authority": {
+        "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/first_receivers/receipt.json",
+        "sha256": "6d7763708be99b5a06b01f05e096547c886356954d7930214169ab7e754d9320",
+        "bytes": 3525
+      }
+    },
+    {
+      "owner": "SpriteResource_HasAnimationLayer",
+      "module": "main",
+      "start": 33803188,
+      "bytes": 80,
+      "sha256": "4636763d06db942a159fe13026c8b13d741f974a3407ebfa11d477656e2a697d",
+      "current_source": {
+        "path": "src/main/SpriteResource_HasAnimationLayer.c",
+        "sha256": "aecc78c8f7070adda1e36689dc55f4e5f11ee496a5bb1cf6f174447228f62c26",
+        "bytes": 546
+      },
+      "authority": {
+        "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/first_receivers/receipt.json",
+        "sha256": "6d7763708be99b5a06b01f05e096547c886356954d7930214169ab7e754d9320",
+        "bytes": 3525
+      }
+    },
+    {
+      "owner": "SpriteAnim_InitManager",
+      "module": "main",
+      "start": 33806972,
+      "bytes": 152,
+      "sha256": "4672caad73ede84d497d0ab77f93aa45b1394882ed93ebd1f9a8ddcfc50ad48a",
+      "current_source": {
+        "path": "src/main/SpriteAnim_InitManager.c",
+        "sha256": "bda5c74efebaaf8a3f90364f20ac2847ad8ead11e27790985711437ebd88302a",
+        "bytes": 1107
+      },
+      "authority": {
+        "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/first_receivers/receipt.json",
+        "sha256": "6d7763708be99b5a06b01f05e096547c886356954d7930214169ab7e754d9320",
+        "bytes": 3525
+      }
+    },
+    {
+      "owner": "SpriteAnim_Draw",
+      "module": "main",
+      "start": 33816736,
+      "bytes": 688,
+      "sha256": "857a8b2f08f1db6270bba2782f0fa54a5cd542adff49bcbf9a5925356019ba61",
+      "current_source": {
+        "path": "src/main/SpriteAnim_Draw.c",
+        "sha256": "e17ee59f0b9ae201c63e4416e6d49086c410115e14bce5df2d8c5a00d24b6da7",
+        "bytes": 3976
+      },
+      "authority": {
+        "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/first_receivers/receipt.json",
+        "sha256": "6d7763708be99b5a06b01f05e096547c886356954d7930214169ab7e754d9320",
+        "bytes": 3525
+      }
+    },
+    {
+      "owner": "func_0208364c",
+      "module": "main",
+      "start": 34092620,
+      "bytes": 88,
+      "sha256": "4b90a84f86e3335c50fa34bd8721fea201f50f92d538475dab8d61b80df0e66e",
+      "current_source": {
+        "path": "src/main/func_0208364c.c",
+        "sha256": "3949474ceee05950d42e9ac703c9772545df6c8d207668f85372d9cb84ad7641",
+        "bytes": 309
+      },
+      "authority": {
+        "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/first_receivers/receipt.json",
+        "sha256": "6d7763708be99b5a06b01f05e096547c886356954d7930214169ab7e754d9320",
+        "bytes": 3525
+      }
+    },
+    {
+      "owner": "SpriteResource_InitCache",
+      "module": "main",
+      "start": 33802588,
+      "bytes": 80,
+      "sha256": "66d343bcd41583af9271eecebe0458ce8f08a30ee1e646955d9f54a6cb8c5185",
+      "current_source": {
+        "path": "src/main/SpriteResource_InitCache.c",
+        "sha256": "a42f032801155a88e1124c8786e4b35874a368cd412524d227acc7ab6b1fa0bc",
+        "bytes": 662
+      },
+      "authority": {
+        "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/cache_initializer/receipt.json",
+        "sha256": "a3408d6c9ba208723791ba9d28f5fbfd1e8e0ba976876ff1471bd798ba0e1705",
+        "bytes": 641
+      }
+    },
+    {
+      "owner": "func_ov000_01ffb8bc",
+      "module": "ov000",
+      "start": 33536188,
+      "bytes": 828,
+      "sha256": "de0318e839fb1567f13c4a56a102ddbe059594ccdab978d4f62a8862d172ed22",
+      "current_source": {
+        "path": "src/ov000/func_ov000_01ffb8bc.c",
+        "sha256": "d981d53b1358ff2b6345ef79b0271e6038d0218f23b1c126b53ffbc02966c0cb",
+        "bytes": 3259
+      },
+      "authority": {
+        "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/first_receiver_reuse.json",
+        "sha256": "d412d129eb933c6b34464ded456dddfe191f12d122c98e03c29f80582b54031a",
+        "bytes": 545
+      }
+    }
+  ],
+  "qualified_words": [
+    {
+      "owner": "SpriteResource_UpdateLoads",
+      "source_module": "main",
+      "site": 33804612,
+      "kind": "arm_call",
+      "target_address": 33683972,
+      "target_module_qualification": "main",
+      "word": "0xebff8a2e"
+    },
+    {
+      "owner": "SpriteResource_UpdateLoads",
+      "source_module": "main",
+      "site": 33804644,
+      "kind": "arm_call",
+      "target_address": 33684708,
+      "target_module_qualification": "main",
+      "word": "0xebff8ade"
+    },
+    {
+      "owner": "SpriteResource_UpdateLoads",
+      "source_module": "main",
+      "site": 33804652,
+      "kind": "arm_call",
+      "target_address": 33685152,
+      "target_module_qualification": "main",
+      "word": "0xebff8b4b"
+    },
+    {
+      "owner": "SpriteResource_UpdateLoads",
+      "source_module": "main",
+      "site": 33804684,
+      "kind": "arm_call",
+      "target_address": 33685344,
+      "target_module_qualification": "main",
+      "word": "0xebff8b73"
+    },
+    {
+      "owner": "SpriteResource_UpdateLoads",
+      "source_module": "main",
+      "site": 33804704,
+      "kind": "arm_call",
+      "target_address": 33685504,
+      "target_module_qualification": "main",
+      "word": "0xebff8b96"
+    },
+    {
+      "owner": "SpriteResource_UpdateLoads",
+      "source_module": "main",
+      "site": 33804720,
+      "kind": "arm_call",
+      "target_address": 33685480,
+      "target_module_qualification": "main",
+      "word": "0xebff8b8c"
+    },
+    {
+      "owner": "SpriteResource_UpdateLoads",
+      "source_module": "main",
+      "site": 33804752,
+      "kind": "arm_call",
+      "target_address": 33822112,
+      "target_module_qualification": "main",
+      "word": "0xeb0010f2"
+    },
+    {
+      "owner": "SpriteResource_UpdateLoads",
+      "source_module": "main",
+      "site": 33804800,
+      "kind": "arm_call",
+      "target_address": 33681800,
+      "target_module_qualification": "main",
+      "word": "0xebff87e0"
+    },
+    {
+      "owner": "SpriteResource_UpdateLoads",
+      "source_module": "main",
+      "site": 33804808,
+      "kind": "arm_call",
+      "target_address": 33802948,
+      "target_module_qualification": "main",
+      "word": "0xebfffe2d"
+    },
+    {
+      "owner": "SpriteResource_UpdateLoads",
+      "source_module": "main",
+      "site": 33804824,
+      "kind": "arm_call",
+      "target_address": 33822188,
+      "target_module_qualification": "main",
+      "word": "0xeb0010f3"
+    },
+    {
+      "owner": "SpriteResource_UpdateLoads",
+      "source_module": "main",
+      "site": 33804840,
+      "kind": "arm_call",
+      "target_address": 33681800,
+      "target_module_qualification": "main",
+      "word": "0xebff87d6"
+    },
+    {
+      "owner": "SpriteResource_UpdateLoads",
+      "source_module": "main",
+      "site": 33804852,
+      "kind": "arm_call",
+      "target_address": 33683972,
+      "target_module_qualification": "main",
+      "word": "0xebff89f2"
+    },
+    {
+      "owner": "SpriteResource_UpdateLoads",
+      "source_module": "main",
+      "site": 33804944,
+      "kind": "arm_call",
+      "target_address": 33822244,
+      "target_module_qualification": "main",
+      "word": "0xeb0010e3"
+    },
+    {
+      "owner": "SpriteResource_UpdateLoads",
+      "source_module": "main",
+      "site": 33804964,
+      "kind": "arm_call",
+      "target_address": 33803268,
+      "target_module_qualification": "main",
+      "word": "0xebfffe56"
+    },
+    {
+      "owner": "SpriteResource_UpdateLoads",
+      "source_module": "main",
+      "site": 33805056,
+      "kind": "arm_call",
+      "target_address": 33803188,
+      "target_module_qualification": "main",
+      "word": "0xebfffe2b"
+    },
+    {
+      "owner": "SpriteResource_UpdateLoads",
+      "source_module": "main",
+      "site": 33805112,
+      "kind": "arm_call",
+      "target_address": 33804428,
+      "target_module_qualification": "main",
+      "word": "0xebffff53"
+    },
+    {
+      "owner": "SpriteResource_UpdateLoads",
+      "source_module": "main",
+      "site": 33805128,
+      "kind": "arm_call",
+      "target_address": 33804248,
+      "target_module_qualification": "main",
+      "word": "0xebffff22"
+    },
+    {
+      "owner": "SpriteResource_UpdateLoads",
+      "source_module": "main",
+      "site": 33805208,
+      "kind": "arm_call",
+      "target_address": 33822244,
+      "target_module_qualification": "main",
+      "word": "0xeb0010a1"
+    },
+    {
+      "owner": "SpriteResource_UpdateLoads",
+      "source_module": "main",
+      "site": 33805244,
+      "kind": "arm_call",
+      "target_address": 33804428,
+      "target_module_qualification": "main",
+      "word": "0xebffff32"
+    },
+    {
+      "owner": "SpriteResource_UpdateLoads",
+      "source_module": "main",
+      "site": 33805256,
+      "kind": "arm_call",
+      "target_address": 33804300,
+      "target_module_qualification": "main",
+      "word": "0xebffff0f"
+    },
+    {
+      "owner": "SpriteResource_UpdateLoads",
+      "source_module": "main",
+      "site": 33805292,
+      "kind": "arm_call",
+      "target_address": 33822168,
+      "target_module_qualification": "main",
+      "word": "0xeb001079"
+    },
+    {
+      "owner": "SpriteResource_UpdateLoads",
+      "source_module": "main",
+      "site": 33805328,
+      "kind": "arm_call",
+      "target_address": 33822244,
+      "target_module_qualification": "main",
+      "word": "0xeb001083"
+    },
+    {
+      "owner": "SpriteResource_UpdateLoads",
+      "source_module": "main",
+      "site": 33805364,
+      "kind": "arm_call",
+      "target_address": 33804428,
+      "target_module_qualification": "main",
+      "word": "0xebffff14"
+    },
+    {
+      "owner": "SpriteResource_UpdateLoads",
+      "source_module": "main",
+      "site": 33805376,
+      "kind": "arm_call",
+      "target_address": 33804176,
+      "target_module_qualification": "main",
+      "word": "0xebfffed2"
+    },
+    {
+      "owner": "SpriteResource_UpdateLoads",
+      "source_module": "main",
+      "site": 33805412,
+      "kind": "arm_call",
+      "target_address": 33822168,
+      "target_module_qualification": "main",
+      "word": "0xeb00105b"
+    },
+    {
+      "owner": "SpriteResource_UpdateLoads",
+      "source_module": "main",
+      "site": 33805504,
+      "kind": "arm_call",
+      "target_address": 33822244,
+      "target_module_qualification": "main",
+      "word": "0xeb001057"
+    },
+    {
+      "owner": "SpriteResource_UpdateLoads",
+      "source_module": "main",
+      "site": 33805540,
+      "kind": "arm_call",
+      "target_address": 33822244,
+      "target_module_qualification": "main",
+      "word": "0xeb00104e"
+    },
+    {
+      "owner": "SpriteResource_UpdateLoads",
+      "source_module": "main",
+      "site": 33805576,
+      "kind": "arm_call",
+      "target_address": 33592724,
+      "target_module_qualification": "main",
+      "word": "0xebff3021"
+    },
+    {
+      "owner": "SpriteResource_UpdateLoads",
+      "source_module": "main",
+      "site": 33805596,
+      "kind": "arm_call",
+      "target_address": 33822112,
+      "target_module_qualification": "main",
+      "word": "0xeb00101f"
+    },
+    {
+      "owner": "SpriteResource_UpdateLoads",
+      "source_module": "main",
+      "site": 33805704,
+      "kind": "arm_call",
+      "target_address": 33822168,
+      "target_module_qualification": "main",
+      "word": "0xeb001012"
+    },
+    {
+      "owner": "SpriteResource_UpdateLoads",
+      "source_module": "main",
+      "site": 33805756,
+      "kind": "arm_call",
+      "target_address": 33683972,
+      "target_module_qualification": "main",
+      "word": "0xebff8910"
+    },
+    {
+      "owner": "SpriteResource_UpdateLoads",
+      "source_module": "main",
+      "site": 33805840,
+      "kind": "arm_call",
+      "target_address": 33684708,
+      "target_module_qualification": "main",
+      "word": "0xebff89b3"
+    },
+    {
+      "owner": "SpriteResource_UpdateLoads",
+      "source_module": "main",
+      "site": 33805860,
+      "kind": "arm_call",
+      "target_address": 33685380,
+      "target_module_qualification": "main",
+      "word": "0xebff8a56"
+    },
+    {
+      "owner": "SpriteResource_UpdateLoads",
+      "source_module": "main",
+      "site": 33805868,
+      "kind": "arm_call",
+      "target_address": 33685504,
+      "target_module_qualification": "main",
+      "word": "0xebff8a73"
+    },
+    {
+      "owner": "SpriteResource_UpdateLoads",
+      "source_module": "main",
+      "site": 33805884,
+      "kind": "arm_call",
+      "target_address": 33685480,
+      "target_module_qualification": "main",
+      "word": "0xebff8a69"
+    },
+    {
+      "owner": "SpriteResource_UpdateLoads",
+      "source_module": "main",
+      "site": 33805900,
+      "kind": "arm_call",
+      "target_address": 33804116,
+      "target_module_qualification": "main",
+      "word": "0xebfffe40"
+    },
+    {
+      "owner": "SpriteResource_UpdateLoads",
+      "source_module": "main",
+      "site": 33805944,
+      "kind": "arm_call",
+      "target_address": 33804372,
+      "target_module_qualification": "main",
+      "word": "0xebfffe75"
+    },
+    {
+      "owner": "SpriteResource_UpdateLoads",
+      "source_module": "main",
+      "site": 33805968,
+      "kind": "arm_call",
+      "target_address": 33593304,
+      "target_module_qualification": "main",
+      "word": "0xebff3050"
+    },
+    {
+      "owner": "SpriteResource_UpdateLoads",
+      "source_module": "main",
+      "site": 33805980,
+      "kind": "arm_call",
+      "target_address": 33822188,
+      "target_module_qualification": "main",
+      "word": "0xeb000fd2"
+    },
+    {
+      "owner": "SpriteResource_UpdateLoads",
+      "source_module": "main",
+      "site": 33806036,
+      "kind": "arm_call",
+      "target_address": 33822112,
+      "target_module_qualification": "main",
+      "word": "0xeb000fb1"
+    },
+    {
+      "owner": "SpriteResource_UpdateLoads",
+      "source_module": "main",
+      "site": 33806064,
+      "kind": "arm_call",
+      "target_address": 33681800,
+      "target_module_qualification": "main",
+      "word": "0xebff86a4"
+    },
+    {
+      "owner": "SpriteResource_UpdateLoads",
+      "source_module": "main",
+      "site": 33806072,
+      "kind": "arm_call",
+      "target_address": 33681800,
+      "target_module_qualification": "main",
+      "word": "0xebff86a2"
+    },
+    {
+      "owner": "SpriteResource_UpdateLoads",
+      "source_module": "main",
+      "site": 33806148,
+      "kind": "arm_call",
+      "target_address": 33822188,
+      "target_module_qualification": "main",
+      "word": "0xeb000fa8"
+    },
+    {
+      "owner": "SpriteResource_UpdateLoads",
+      "source_module": "main",
+      "site": 33806164,
+      "kind": "arm_call",
+      "target_address": 33802948,
+      "target_module_qualification": "main",
+      "word": "0xebfffcda"
+    },
+    {
+      "owner": "SpriteResource_UpdateLoads",
+      "source_module": "main",
+      "site": 33806172,
+      "kind": "arm_call",
+      "target_address": 33681800,
+      "target_module_qualification": "main",
+      "word": "0xebff8689"
+    },
+    {
+      "owner": "SpriteResource_UpdateLoads",
+      "source_module": "main",
+      "site": 33806212,
+      "kind": "load",
+      "target_address": 34717912,
+      "target_module_qualification": "main",
+      "word": "0x211c0d8"
+    },
+    {
+      "owner": "SpriteResource_UpdateLoads",
+      "source_module": "main",
+      "site": 33806216,
+      "kind": "load",
+      "target_address": 34717940,
+      "target_module_qualification": "main",
+      "word": "0x211c0f4"
+    },
+    {
+      "owner": "SpriteResource_RequestAnimation",
+      "source_module": "main",
+      "site": 33803852,
+      "kind": "arm_call",
+      "target_address": 33803188,
+      "target_module_qualification": "main",
+      "word": "0xebffff58"
+    },
+    {
+      "owner": "SpriteResource_RequestAnimation",
+      "source_module": "main",
+      "site": 33803888,
+      "kind": "arm_call",
+      "target_address": 33822244,
+      "target_module_qualification": "main",
+      "word": "0xeb0011eb"
+    },
+    {
+      "owner": "SpriteResource_RequestAnimation",
+      "source_module": "main",
+      "site": 33803908,
+      "kind": "arm_call",
+      "target_address": 33803268,
+      "target_module_qualification": "main",
+      "word": "0xebffff5e"
+    },
+    {
+      "owner": "SpriteResource_RequestAnimation",
+      "source_module": "main",
+      "site": 33803964,
+      "kind": "arm_call",
+      "target_address": 33822244,
+      "target_module_qualification": "main",
+      "word": "0xeb0011d8"
+    },
+    {
+      "owner": "SpriteResource_RequestAnimation",
+      "source_module": "main",
+      "site": 33804004,
+      "kind": "arm_call",
+      "target_address": 33592724,
+      "target_module_qualification": "main",
+      "word": "0xebff31aa"
+    },
+    {
+      "owner": "SpriteResource_RequestAnimation",
+      "source_module": "main",
+      "site": 33804024,
+      "kind": "arm_call",
+      "target_address": 33822112,
+      "target_module_qualification": "main",
+      "word": "0xeb0011a8"
+    },
+    {
+      "owner": "SpriteResource_ReleaseAnimation",
+      "source_module": "main",
+      "site": 33806268,
+      "kind": "arm_call",
+      "target_address": 33681800,
+      "target_module_qualification": "main",
+      "word": "0xebff8671"
+    },
+    {
+      "owner": "SpriteResource_ReleaseAnimation",
+      "source_module": "main",
+      "site": 33806284,
+      "kind": "arm_call",
+      "target_address": 33822188,
+      "target_module_qualification": "main",
+      "word": "0xeb000f86"
+    },
+    {
+      "owner": "SpriteResource_ReleaseAnimation",
+      "source_module": "main",
+      "site": 33806308,
+      "kind": "arm_call",
+      "target_address": 33592724,
+      "target_module_qualification": "main",
+      "word": "0xebff2f6a"
+    },
+    {
+      "owner": "SpriteResource_ReleaseAnimation",
+      "source_module": "main",
+      "site": 33806348,
+      "kind": "arm_call",
+      "target_address": 33681800,
+      "target_module_qualification": "main",
+      "word": "0xebff865d"
+    },
+    {
+      "owner": "SpriteResource_ReleaseAnimation",
+      "source_module": "main",
+      "site": 33806364,
+      "kind": "arm_call",
+      "target_address": 33822188,
+      "target_module_qualification": "main",
+      "word": "0xeb000f72"
+    },
+    {
+      "owner": "SpriteResource_ReleaseAnimation",
+      "source_module": "main",
+      "site": 33806388,
+      "kind": "arm_call",
+      "target_address": 33592724,
+      "target_module_qualification": "main",
+      "word": "0xebff2f56"
+    },
+    {
+      "owner": "SpriteResource_ReleaseAnimation",
+      "source_module": "main",
+      "site": 33806460,
+      "kind": "arm_call",
+      "target_address": 33822244,
+      "target_module_qualification": "main",
+      "word": "0xeb000f68"
+    },
+    {
+      "owner": "SpriteResource_ReleaseAnimation",
+      "source_module": "main",
+      "site": 33806484,
+      "kind": "arm_call",
+      "target_address": 33822244,
+      "target_module_qualification": "main",
+      "word": "0xeb000f62"
+    },
+    {
+      "owner": "SpriteResource_ReleaseAnimation",
+      "source_module": "main",
+      "site": 33806556,
+      "kind": "arm_call",
+      "target_address": 33681800,
+      "target_module_qualification": "main",
+      "word": "0xebff8629"
+    },
+    {
+      "owner": "SpriteResource_ReleaseAnimation",
+      "source_module": "main",
+      "site": 33806572,
+      "kind": "arm_call",
+      "target_address": 33685480,
+      "target_module_qualification": "main",
+      "word": "0xebff89bd"
+    },
+    {
+      "owner": "SpriteResource_ReleaseAnimation",
+      "source_module": "main",
+      "site": 33806584,
+      "kind": "arm_call",
+      "target_address": 33822188,
+      "target_module_qualification": "main",
+      "word": "0xeb000f3b"
+    },
+    {
+      "owner": "SpriteResource_ReleaseAnimation",
+      "source_module": "main",
+      "site": 33806596,
+      "kind": "arm_call",
+      "target_address": 33681800,
+      "target_module_qualification": "main",
+      "word": "0xebff861f"
+    },
+    {
+      "owner": "SpriteResource_ReleaseAnimation",
+      "source_module": "main",
+      "site": 33806640,
+      "kind": "arm_call",
+      "target_address": 33681800,
+      "target_module_qualification": "main",
+      "word": "0xebff8614"
+    },
+    {
+      "owner": "SpriteResource_ReleaseAnimation",
+      "source_module": "main",
+      "site": 33806656,
+      "kind": "arm_call",
+      "target_address": 33822188,
+      "target_module_qualification": "main",
+      "word": "0xeb000f29"
+    },
+    {
+      "owner": "SpriteResource_ReleaseAnimation",
+      "source_module": "main",
+      "site": 33806680,
+      "kind": "arm_call",
+      "target_address": 33592724,
+      "target_module_qualification": "main",
+      "word": "0xebff2f0d"
+    },
+    {
+      "owner": "SpriteResource_ReleaseAnimation",
+      "source_module": "main",
+      "site": 33806732,
+      "kind": "arm_call",
+      "target_address": 33681800,
+      "target_module_qualification": "main",
+      "word": "0xebff85fd"
+    },
+    {
+      "owner": "SpriteResource_ReleaseAnimation",
+      "source_module": "main",
+      "site": 33806748,
+      "kind": "arm_call",
+      "target_address": 33822188,
+      "target_module_qualification": "main",
+      "word": "0xeb000f12"
+    },
+    {
+      "owner": "SpriteResource_ReleaseAnimation",
+      "source_module": "main",
+      "site": 33806772,
+      "kind": "arm_call",
+      "target_address": 33592724,
+      "target_module_qualification": "main",
+      "word": "0xebff2ef6"
+    },
+    {
+      "owner": "SpriteAnimLayer_Update",
+      "source_module": "main",
+      "site": 33810056,
+      "kind": "arm_call",
+      "target_address": 33809504,
+      "target_module_qualification": "main",
+      "word": "0xebffff74"
+    },
+    {
+      "owner": "SpriteAnimLayer_Update",
+      "source_module": "main",
+      "site": 33810160,
+      "kind": "arm_call",
+      "target_address": 33822244,
+      "target_module_qualification": "main",
+      "word": "0xeb000bcb"
+    },
+    {
+      "owner": "SpriteAnimLayer_Update",
+      "source_module": "main",
+      "site": 33810216,
+      "kind": "arm_call",
+      "target_address": 33822244,
+      "target_module_qualification": "main",
+      "word": "0xeb000bbd"
+    },
+    {
+      "owner": "SpriteAnimLayer_Update",
+      "source_module": "main",
+      "site": 33810252,
+      "kind": "arm_call",
+      "target_address": 33803544,
+      "target_module_qualification": "main",
+      "word": "0xebfff971"
+    },
+    {
+      "owner": "SpriteAnimLayer_Update",
+      "source_module": "main",
+      "site": 33810352,
+      "kind": "arm_call",
+      "target_address": 34092984,
+      "target_module_qualification": "main",
+      "word": "0xeb011400"
+    },
+    {
+      "owner": "SpriteAnimLayer_Update",
+      "source_module": "main",
+      "site": 33810444,
+      "kind": "arm_call",
+      "target_address": 33806812,
+      "target_module_qualification": "main",
+      "word": "0xebfffc72"
+    },
+    {
+      "owner": "SpriteAnimLayer_Update",
+      "source_module": "main",
+      "site": 33810484,
+      "kind": "arm_call",
+      "target_address": 33806780,
+      "target_module_qualification": "main",
+      "word": "0xebfffc60"
+    },
+    {
+      "owner": "SpriteAnimLayer_Update",
+      "source_module": "main",
+      "site": 33810588,
+      "kind": "arm_call",
+      "target_address": 34092620,
+      "target_module_qualification": "main",
+      "word": "0xeb01136a"
+    },
+    {
+      "owner": "SpriteAnimLayer_Update",
+      "source_module": "main",
+      "site": 33810816,
+      "kind": "arm_call",
+      "target_address": 34092984,
+      "target_module_qualification": "main",
+      "word": "0xeb01138c"
+    },
+    {
+      "owner": "SpriteAnimLayer_Update",
+      "source_module": "main",
+      "site": 33810904,
+      "kind": "arm_call",
+      "target_address": 33806872,
+      "target_module_qualification": "main",
+      "word": "0xebfffc0e"
+    },
+    {
+      "owner": "SpriteAnimLayer_Update",
+      "source_module": "main",
+      "site": 33810944,
+      "kind": "arm_call",
+      "target_address": 33806840,
+      "target_module_qualification": "main",
+      "word": "0xebfffbfc"
+    },
+    {
+      "owner": "SpriteAnimLayer_Update",
+      "source_module": "main",
+      "site": 33811004,
+      "kind": "arm_call",
+      "target_address": 33822244,
+      "target_module_qualification": "main",
+      "word": "0xeb000af8"
+    },
+    {
+      "owner": "SpriteAnimLayer_Update",
+      "source_module": "main",
+      "site": 33811152,
+      "kind": "arm_call",
+      "target_address": 34092620,
+      "target_module_qualification": "main",
+      "word": "0xeb0112dd"
+    },
+    {
+      "owner": "SpriteAnimLayer_Update",
+      "source_module": "main",
+      "site": 33811300,
+      "kind": "arm_call",
+      "target_address": 33809632,
+      "target_module_qualification": "main",
+      "word": "0xebfffe5d"
+    },
+    {
+      "owner": "SpriteAnimLayer_Update",
+      "source_module": "main",
+      "site": 33811324,
+      "kind": "load",
+      "target_address": 33809412,
+      "target_module_qualification": "main",
+      "word": "0x203e404"
+    },
+    {
+      "owner": "SpriteAnimLayer_Draw",
+      "source_module": "main",
+      "site": 33814916,
+      "kind": "arm_call",
+      "target_address": 33575660,
+      "target_module_qualification": "main",
+      "word": "0xebff1658"
+    },
+    {
+      "owner": "SpriteAnimLayer_Draw",
+      "source_module": "main",
+      "site": 33815260,
+      "kind": "arm_call",
+      "target_address": 33814256,
+      "target_module_qualification": "main",
+      "word": "0xebffff03"
+    },
+    {
+      "owner": "SpriteAnimLayer_Draw",
+      "source_module": "main",
+      "site": 33815272,
+      "kind": "arm_call",
+      "target_address": 33814268,
+      "target_module_qualification": "main",
+      "word": "0xebffff03"
+    },
+    {
+      "owner": "SpriteAnimLayer_Draw",
+      "source_module": "main",
+      "site": 33815752,
+      "kind": "arm_call",
+      "target_address": 33536188,
+      "target_module_qualification": "ov000",
+      "word": "0xebfeeefb"
+    },
+    {
+      "owner": "SpriteAnimLayer_Draw",
+      "source_module": "main",
+      "site": 33815840,
+      "kind": "load",
+      "target_address": 34686836,
+      "target_module_qualification": "main",
+      "word": "0x2114774"
+    },
+    {
+      "owner": "SpriteResource_DecodeArchiveEntry",
+      "source_module": "main",
+      "site": 33804452,
+      "kind": "arm_call",
+      "target_address": 33826816,
+      "target_module_qualification": "main",
+      "word": "0xeb0015d5"
+    },
+    {
+      "owner": "SpriteResource_DecodeArchiveEntry",
+      "source_module": "main",
+      "site": 33804472,
+      "kind": "arm_call",
+      "target_address": 33826892,
+      "target_module_qualification": "main",
+      "word": "0xeb0015e3"
+    },
+    {
+      "owner": "SpriteResource_DecodeArchiveEntry",
+      "source_module": "main",
+      "site": 33804500,
+      "kind": "arm_call",
+      "target_address": 33804372,
+      "target_module_qualification": "main",
+      "word": "0xebffffde"
+    },
+    {
+      "owner": "SpriteResource_DecodeArchiveEntry",
+      "source_module": "main",
+      "site": 33804516,
+      "kind": "arm_call",
+      "target_address": 33593304,
+      "target_module_qualification": "main",
+      "word": "0xebff31bb"
+    },
+    {
+      "owner": "SpriteResource_RequestFrameGraphics",
+      "source_module": "main",
+      "site": 33803580,
+      "kind": "arm_call",
+      "target_address": 33822244,
+      "target_module_qualification": "main",
+      "word": "0xeb001238"
+    },
+    {
+      "owner": "SpriteResource_RequestFrameGraphics",
+      "source_module": "main",
+      "site": 33803628,
+      "kind": "arm_call",
+      "target_address": 33822244,
+      "target_module_qualification": "main",
+      "word": "0xeb00122c"
+    },
+    {
+      "owner": "SpriteResource_RequestFrameGraphics",
+      "source_module": "main",
+      "site": 33803688,
+      "kind": "arm_call",
+      "target_address": 33592724,
+      "target_module_qualification": "main",
+      "word": "0xebff31f9"
+    },
+    {
+      "owner": "SpriteResource_RequestFrameGraphics",
+      "source_module": "main",
+      "site": 33803732,
+      "kind": "arm_call",
+      "target_address": 33592724,
+      "target_module_qualification": "main",
+      "word": "0xebff31ee"
+    },
+    {
+      "owner": "SpriteResource_RequestFrameGraphics",
+      "source_module": "main",
+      "site": 33803760,
+      "kind": "arm_call",
+      "target_address": 33822112,
+      "target_module_qualification": "main",
+      "word": "0xeb0011ea"
+    },
+    {
+      "owner": "SpriteResource_RetainAnimation",
+      "source_module": "main",
+      "site": 33803368,
+      "kind": "arm_call",
+      "target_address": 33822244,
+      "target_module_qualification": "main",
+      "word": "0xeb00126d"
+    },
+    {
+      "owner": "SpriteResource_HasAnimationLayer",
+      "source_module": "main",
+      "site": 33803216,
+      "kind": "arm_call",
+      "target_address": 33803176,
+      "target_module_qualification": "main",
+      "word": "0xebfffff4"
+    },
+    {
+      "owner": "SpriteAnim_InitManager",
+      "source_module": "main",
+      "site": 33806992,
+      "kind": "arm_call",
+      "target_address": 33592724,
+      "target_module_qualification": "main",
+      "word": "0xebff2ebf"
+    },
+    {
+      "owner": "SpriteAnim_InitManager",
+      "source_module": "main",
+      "site": 33807024,
+      "kind": "arm_call",
+      "target_address": 33854124,
+      "target_module_qualification": "main",
+      "word": "0xeb002dfd"
+    },
+    {
+      "owner": "SpriteAnim_InitManager",
+      "source_module": "main",
+      "site": 33807056,
+      "kind": "arm_call",
+      "target_address": 33854124,
+      "target_module_qualification": "main",
+      "word": "0xeb002df5"
+    },
+    {
+      "owner": "SpriteAnim_InitManager",
+      "source_module": "main",
+      "site": 33807108,
+      "kind": "load",
+      "target_address": 33806900,
+      "target_module_qualification": "main",
+      "word": "0x203da34"
+    },
+    {
+      "owner": "SpriteAnim_InitManager",
+      "source_module": "main",
+      "site": 33807112,
+      "kind": "load",
+      "target_address": 33806936,
+      "target_module_qualification": "main",
+      "word": "0x203da58"
+    },
+    {
+      "owner": "SpriteAnim_InitManager",
+      "source_module": "main",
+      "site": 33807116,
+      "kind": "load",
+      "target_address": 34219256,
+      "target_module_qualification": "main",
+      "word": "0x20a24f8"
+    },
+    {
+      "owner": "SpriteAnim_InitManager",
+      "source_module": "main",
+      "site": 33807120,
+      "kind": "load",
+      "target_address": 34219832,
+      "target_module_qualification": "main",
+      "word": "0x20a2738"
+    },
+    {
+      "owner": "SpriteAnim_Draw",
+      "source_module": "main",
+      "site": 33816760,
+      "kind": "arm_call",
+      "target_address": 33816660,
+      "target_module_qualification": "main",
+      "word": "0xebffffe5"
+    },
+    {
+      "owner": "SpriteAnim_Draw",
+      "source_module": "main",
+      "site": 33816804,
+      "kind": "arm_call",
+      "target_address": 33816700,
+      "target_module_qualification": "main",
+      "word": "0xebffffe4"
+    },
+    {
+      "owner": "SpriteAnim_Draw",
+      "source_module": "main",
+      "site": 33816952,
+      "kind": "arm_call",
+      "target_address": 33818432,
+      "target_module_qualification": "main",
+      "word": "0xeb000170"
+    },
+    {
+      "owner": "SpriteAnim_Draw",
+      "source_module": "main",
+      "site": 33817364,
+      "kind": "arm_call",
+      "target_address": 33814280,
+      "target_module_qualification": "main",
+      "word": "0xebfffcfb"
+    },
+    {
+      "owner": "func_0208364c",
+      "source_module": "main",
+      "site": 34092692,
+      "kind": "arm_call",
+      "target_address": 34092144,
+      "target_module_qualification": "main",
+      "word": "0xebffff75"
+    },
+    {
+      "owner": "func_0208364c",
+      "source_module": "main",
+      "site": 34092704,
+      "kind": "load",
+      "target_address": 34792612,
+      "target_module_qualification": "main",
+      "word": "0x212e4a4"
+    },
+    {
+      "owner": "SpriteResource_InitCache",
+      "source_module": "main",
+      "site": 33802616,
+      "kind": "arm_call",
+      "target_address": 33592724,
+      "target_module_qualification": "main",
+      "word": "0xebff3305"
+    },
+    {
+      "owner": "SpriteResource_InitCache",
+      "source_module": "main",
+      "site": 33802664,
+      "kind": "load",
+      "target_address": 34770836,
+      "target_module_qualification": "main",
+      "word": "0x2128f94"
+    },
+    {
+      "owner": "func_ov000_01ffb8bc",
+      "source_module": "ov000",
+      "site": 33536360,
+      "kind": "arm_call",
+      "target_address": 33541992,
+      "target_module_qualification": "ov000",
+      "word": "0xeb00057e"
+    },
+    {
+      "owner": "func_ov000_01ffb8bc",
+      "source_module": "ov000",
+      "site": 33536520,
+      "kind": "arm_call",
+      "target_address": 33573888,
+      "target_module_qualification": "main",
+      "word": "0xeb00247c"
+    },
+    {
+      "owner": "func_ov000_01ffb8bc",
+      "source_module": "ov000",
+      "site": 33536916,
+      "kind": "arm_call",
+      "target_address": 33575164,
+      "target_module_qualification": "main",
+      "word": "0xeb002558"
+    },
+    {
+      "owner": "func_ov000_01ffb8bc",
+      "source_module": "ov000",
+      "site": 33536940,
+      "kind": "arm_call",
+      "target_address": 33533644,
+      "target_module_qualification": "ov000",
+      "word": "0xebfffcc6"
+    },
+    {
+      "owner": "func_ov000_01ffb8bc",
+      "source_module": "ov000",
+      "site": 33536948,
+      "kind": "arm_call",
+      "target_address": 33574776,
+      "target_module_qualification": "main",
+      "word": "0xeb0024ef"
+    },
+    {
+      "owner": "func_ov000_01ffb8bc",
+      "source_module": "ov000",
+      "site": 33536984,
+      "kind": "load",
+      "target_address": 41816176,
+      "target_module_qualification": "dtcm",
+      "word": "0x27e1070"
+    },
+    {
+      "owner": "func_ov000_01ffb8bc",
+      "source_module": "ov000",
+      "site": 33536988,
+      "kind": "load",
+      "target_address": 41816444,
+      "target_module_qualification": "dtcm",
+      "word": "0x27e117c"
+    },
+    {
+      "owner": "func_ov000_01ffb8bc",
+      "source_module": "ov000",
+      "site": 33536992,
+      "kind": "load",
+      "target_address": 41816168,
+      "target_module_qualification": "dtcm",
+      "word": "0x27e1068"
+    },
+    {
+      "owner": "func_ov000_01ffb8bc",
+      "source_module": "ov000",
+      "site": 33537008,
+      "kind": "load",
+      "target_address": 41816436,
+      "target_module_qualification": "dtcm",
+      "word": "0x27e1174"
+    }
+  ],
+  "images21": {
+    "main": {
+      "base": 33554432,
+      "bytes": 1173728,
+      "sha256": "35c0a8507eb0ec8fc8b0b91796fe5ace0f49fc6a743d8d355060ad0138434330"
+    },
+    "itcm": {
+      "base": 33521664,
+      "bytes": 11552,
+      "sha256": "0d2276891f77601158c940ffa5be9b19013a12eac3c98acc6b3d4267c62f0cfe"
+    },
+    "dtcm": {
+      "base": 41811968,
+      "bytes": 96,
+      "sha256": "205e955373a14ef11c4fa3d2410e93e13af7aa84a7aeecb9517042286bcfd3ce"
+    },
+    "ov000": {
+      "base": 33533216,
+      "bytes": 20608,
+      "sha256": "dfb9fcfe26ee0226f593c92e23edf9296cfdaf1de97fb6404fd6651d08568c3a"
+    },
+    "ov001": {
+      "base": 34811840,
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    },
+    "ov002": {
+      "base": 34811840,
+      "bytes": 416,
+      "sha256": "80370505c90378ee40bfd45fd26be246669efea698b91085d3b1fce71a600e9c"
+    },
+    "ov003": {
+      "base": 34811840,
+      "bytes": 49376,
+      "sha256": "c570d93c04c992570ce9f6aa268cd6587deacb27efadfef9a86af4107294d23f"
+    },
+    "ov004": {
+      "base": 34811840,
+      "bytes": 45312,
+      "sha256": "0ad1793fd56c4e3c10ff43d8cbc917ae03546e67e8c2a2b672d76c27238820d8"
+    },
+    "ov005": {
+      "base": 34811840,
+      "bytes": 24064,
+      "sha256": "86c7b7be8a18f7116959f67bdd6c3c1a03baea3bf23721d3c1924f05014279a5"
+    },
+    "ov006": {
+      "base": 34811840,
+      "bytes": 12864,
+      "sha256": "122cfe47c3195aaa7c137ebba0ebafb78c547c56dbb4c2cac5cf8dab50b508cc"
+    },
+    "ov007": {
+      "base": 34811840,
+      "bytes": 63904,
+      "sha256": "02d44a06317e25631cad5ae9f20a7053da0d309b31664aa9dc6aeee472677e94"
+    },
+    "ov008": {
+      "base": 34811840,
+      "bytes": 27520,
+      "sha256": "a1a7452b7ffc4b26a6cf34033b25921f3c13a846ad5314e017f30ec426013b61"
+    },
+    "ov009": {
+      "base": 34811840,
+      "bytes": 7840,
+      "sha256": "723021b45faed554a2b8d872d70edaf5a78491c6413a0abc69e49caceb10a6b3"
+    },
+    "ov010": {
+      "base": 34811840,
+      "bytes": 10208,
+      "sha256": "c3d3f5d4f2172dce97888deb1e46126f787da2b02430ba8d573adc821ca112b0"
+    },
+    "ov011": {
+      "base": 34811840,
+      "bytes": 68832,
+      "sha256": "1c3f3eba20b5f54d793afc85b929617636a1e3f34a7300418765f16675e5c764"
+    },
+    "ov012": {
+      "base": 34811840,
+      "bytes": 17920,
+      "sha256": "5a1ef054744b4f0640e4df1bb479495f7ccd9e780747aaa47ee0916ad8237478"
+    },
+    "ov013": {
+      "base": 34811840,
+      "bytes": 21024,
+      "sha256": "f3c20ccb1534e3e7db94506ae3d436b0a1b18b92ad01b1137f8addc97721d7e9"
+    },
+    "ov014": {
+      "base": 34811840,
+      "bytes": 1120,
+      "sha256": "3e8969da60831618f475eac4eb7cb33d0eb3dbc617e0a3c27fd5b06b24e1ae34"
+    },
+    "ov015": {
+      "base": 34811840,
+      "bytes": 1728,
+      "sha256": "d8470ec2429b4291dba4a8cefeac71921a990a2dffac1f8470e24b6cf6b5e45c"
+    },
+    "ov016": {
+      "base": 34811840,
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    },
+    "ov017": {
+      "base": 34861248,
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    }
+  },
+  "exact_map03_alpha_delta": [
+    [
+      [
+        "SpriteAnimLayer_Draw",
+        "local:SpriteAnimLayer_Draw:line44",
+        "sc",
+        "alpha",
+        "Final clamped0..31 alpha; original arithmetic preserved."
+      ],
+      [
+        "SpriteAnimLayer_Draw",
+        "local:SpriteAnimLayer_Draw:line44",
+        "sc",
+        "effectiveAlpha",
+        "Final clamped0..31 alpha; original arithmetic preserved."
+      ]
+    ]
+  ],
+  "actual_failed_map02_log": {
+    "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/full_map02_native_check/check.log",
+    "sha256": "7509a2b01f7b06421fa3472ac9f17434279c341eb95e7645be7215cac73c705d",
+    "bytes": 400
+  },
+  "actual_Root_receipt": {
+    "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/full_map03_native_check/receipt.json",
+    "sha256": "199cbef40b6fbd31325d1df81a0130f7f8682699ff29aefe3cfafd37a07b7e37",
+    "bytes": 2799
+  },
+  "original_author_guards": {
+    "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/author_b1/shared_build_path_precision.json",
+    "sha256": "5a003fa45ada417699b7cc92d6a46765b5102cc29680d188c597ca261925019c",
+    "bytes": 1437
+  },
+  "qualification_display_precision": [
+    {
+      "independent": {
+        "owner": "SpriteAnimLayer_Draw",
+        "source_module": "main",
+        "site": 33815752,
+        "kind": "arm_call",
+        "target_address": 33536188,
+        "target_module_qualification": "ov000",
+        "word": "0xebfeeefb"
+      },
+      "author": {
+        "owner": "SpriteAnimLayer_Draw",
+        "source_module": "main",
+        "site": 33815752,
+        "kind": "arm_call",
+        "target_address": 33536188,
+        "target_module_qualification": "overlay(0)",
+        "word": "0xebfeeefb"
+      }
+    },
+    {
+      "independent": {
+        "owner": "func_ov000_01ffb8bc",
+        "source_module": "ov000",
+        "site": 33536360,
+        "kind": "arm_call",
+        "target_address": 33541992,
+        "target_module_qualification": "ov000",
+        "word": "0xeb00057e"
+      },
+      "author": {
+        "owner": "func_ov000_01ffb8bc",
+        "source_module": "ov000",
+        "site": 33536360,
+        "kind": "arm_call",
+        "target_address": 33541992,
+        "target_module_qualification": "overlay(0)",
+        "word": "0xeb00057e"
+      }
+    },
+    {
+      "independent": {
+        "owner": "func_ov000_01ffb8bc",
+        "source_module": "ov000",
+        "site": 33536940,
+        "kind": "arm_call",
+        "target_address": 33533644,
+        "target_module_qualification": "ov000",
+        "word": "0xebfffcc6"
+      },
+      "author": {
+        "owner": "func_ov000_01ffb8bc",
+        "source_module": "ov000",
+        "site": 33536940,
+        "kind": "arm_call",
+        "target_address": 33533644,
+        "target_module_qualification": "overlay(0)",
+        "word": "0xebfffcc6"
+      }
+    }
+  ],
+  "required_reason_precision": {
+    "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/author_b1/semantic_evidence_precision.json",
+    "sha256": "d812a334496c12c6dc2dbda6aa211533ec9dd147138de2fb3f412dad067348cf",
+    "bytes": 1838
+  },
+  "own_selected_proof": {
+    "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/independent_sdk/selected_proofs.json",
+    "sha256": "af4804538221e4be93d690158c9ccfb7df7f35b6ef70b252bf9f12030fc2985f",
+    "bytes": 430252
+  },
+  "tool_verdict": {
+    "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/independent_sdk_tool/verdict.json",
+    "sha256": "e3fa09faa81c74ac705bd71e9aacae4db179590581f6805630583c18a456868f",
+    "bytes": 3013
+  },
+  "no_compiler_native_rebind_cache_source_Git_actions": true
+}

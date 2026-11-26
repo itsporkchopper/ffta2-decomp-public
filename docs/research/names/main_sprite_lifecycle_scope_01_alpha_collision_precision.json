@@ -1,0 +1,41 @@
+{
+  "status": "ONE_NAME_COLLISION_CORRECTION_PRESERVING_ACTUAL_FAILED_ROOT_DRY_RUN",
+  "original_map02": {
+    "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/author_b1/map02.tsv",
+    "sha256": "b35359d2d37c700354e1479656640b05c02cb31d89529c10931c8887000a9e12",
+    "bytes": 27927
+  },
+  "effective_map03": {
+    "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/author_b1/map03.tsv",
+    "sha256": "1efddaa68b6a2c0435af6c0884772f8a94f2974620285f76420f2fb700de1c29",
+    "bytes": 27936
+  },
+  "single_changed_row": {
+    "before": [
+      "SpriteAnimLayer_Draw",
+      "local:SpriteAnimLayer_Draw:line44",
+      "sc",
+      "alpha",
+      "Final clamped0..31 alpha; original arithmetic preserved."
+    ],
+    "after": [
+      "SpriteAnimLayer_Draw",
+      "local:SpriteAnimLayer_Draw:line44",
+      "sc",
+      "effectiveAlpha",
+      "Final clamped0..31 alpha; original arithmetic preserved."
+    ]
+  },
+  "actual_Root_failed_run": {
+    "session": 97450,
+    "exit_code": 1,
+    "log": {
+      "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/full_map02_native_check/check.log",
+      "sha256": "7509a2b01f7b06421fa3472ac9f17434279c341eb95e7645be7215cac73c705d",
+      "bytes": 400
+    },
+    "outcome": "Four other owners token/AST/MATCH; Draw alpha parameter/local name collision refused."
+  },
+  "no_affected_source_type_layout_or_binding_identity_change": true,
+  "no_author_compiler_native_or_proposed_source": true
+}

@@ -1,0 +1,59 @@
+{
+  "status": "PASS_EXACT_PATCH_STATIC_AND_AST_REVIEW",
+  "decision": "KEEP_PATCH_NO_CONCRETE_REGRESSION",
+  "subject": {
+    "rebind": {
+      "path": "tools/rebind.py",
+      "sha256": "8f6c001be54c9b0c9e1d645409127bd6dfce5da2e808fec114524e62c41839c7",
+      "bytes": 25813
+    },
+    "tests": {
+      "path": "tools/tests/test_rebind.py",
+      "sha256": "1ce35832d622a91eead6a7083058cdc3605ea69553fffc03fe29d5d789c20c64",
+      "bytes": 7815
+    },
+    "limitation": {
+      "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/author_b1/field_selector_limitation.json",
+      "sha256": "256e24de5640b3950401c1b12d47ea0d44fed0ab0a87b778300b2622b04b1e68",
+      "bytes": 4477
+    },
+    "prior_HEAD_tool": {
+      "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/independent_sdk_tool/original_rebind.py",
+      "sha256": "fb2ccef99b3d828a7b2b9cdabe0f304802cc1b4abd3a094f362025e36c239d63",
+      "bytes": 24831
+    }
+  },
+  "reviewed_patch": {
+    "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/independent_sdk_tool/reviewed.patch",
+    "sha256": "d7bc7baa63b7bdef3cbb66e4aecbc43110b8865cd2d4640a2ec73c955aac83fc",
+    "bytes": 6535
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/independent_sdk_tool/proofs.json",
+    "sha256": "3a4acac8e01a2c780d4eaaaf9b96e2303dd2e17b9adeffbc7b24b73b30820f71",
+    "bytes": 8224
+  },
+  "precision": {
+    "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/independent_sdk_tool/precision.json",
+    "sha256": "f4bfb1ac2c2dd4211edb1461cefdcdf7998a0d5fe84a0e07d117ca7ac2d5ec2d",
+    "bytes": 1097
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/independent_sdk_tool/report.md",
+    "sha256": "1da2ab55e0ec2972453eb403a45a7876a3c598b7ef67c85e90839183f2ef43df",
+    "bytes": 1265
+  },
+  "unit_tests": 15,
+  "old_accepted_selector_observations": 12085,
+  "actual_Draw_bindings_exact": true,
+  "old_selector_semantics_preserved": true,
+  "limitations": [
+    "Field position syntax requires explicit OLD-qualified forms: field:TYPE.OLD:lineN or field:global:VAR.OLD:lineN; field:TYPE:lineN and bare TYPE.OLD:lineN are intentionally unsupported by current docs.",
+    "Same-old/same-record/same-line declarations cannot be independently selected by line alone; explicit positional request fails closed instead of broadening.",
+    "Old broad field selectors continue to rename every matching declaration; new decls output adds line qualification only when ancestor record spelling would otherwise match multiple same-named fields.",
+    "New line values must be positive canonical decimal without leading zero.",
+    "Clang syntax AST tests are read-only with respect to production and use only ignored fixtures; no native/full selftest performed by peer."
+  ],
+  "Root_full_selftest_and_native_not_performed_by_peer": true,
+  "peer_mutation_scope": "ignored independent_sdk_tool only"
+}

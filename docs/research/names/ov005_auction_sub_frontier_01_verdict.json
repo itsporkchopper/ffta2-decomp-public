@@ -1,0 +1,63 @@
+{
+  "status": "PASS",
+  "decision": "APPROVE_EXACT25_FUNCTION_ALIASES_WITH_TWO_REASON_PRECISIONS_RETAIN_TWO_HOLDS",
+  "original_author_table_sha256": "36a9de4dbcd79e1f1a72590165f6c2a1c77b0899e62d1e1d6789414d41d50d1e",
+  "reviewed": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_frontier_01/independent_b1/reviewed.tsv",
+    "sha256": "fe1ec240a48faa5772a439f70c7db28d386b59a9e52d3bdea56bdd161bd5b55d",
+    "bytes": 8031
+  },
+  "accepted": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_frontier_01/independent_b1/accepted.tsv",
+    "sha256": "872d02834bf81f7fa3da39c9d6bacc7184cc849b7540a2c539686637381eb074",
+    "bytes": 7560
+  },
+  "held": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_frontier_01/independent_b1/held.tsv",
+    "sha256": "c832cac6a193b2804f9bd121d93a47056a2e17aaba2a3a3dc5ea3e4c346bbec0",
+    "bytes": 471
+  },
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_frontier_01/author_sdk/final_metadata.json",
+    "sha256": "b95aa6366c7d0579aa9a314c1bbb9516ec16f4666e1d2d1ed8bbd56784a3f609",
+    "bytes": 7428
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_frontier_01/author_sdk/inventory.tsv",
+    "sha256": "061367ed71112d15e524994f19a2a2555aea17a03a1d79fad531c0b00c802d98",
+    "bytes": 68042
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_frontier_01/independent_b1/final_proofs.json",
+    "sha256": "3138dc44ebf34cb3ec55fb430809e16bdb77bebfd46ce60e77a143230d7cb5b6",
+    "bytes": 4411
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_frontier_01/independent_b1/report.md",
+    "sha256": "d5077b376dc364560908a1bbd49ec366e733a720c1c8d5004891fe97898ce871",
+    "bytes": 1428
+  },
+  "durable_requirements": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_frontier_01/independent_b1/durable_requirements.json",
+    "sha256": "b25f632572139410bcc5fd68d1ea8f77ac3766a674ec9b176995a0fab7d36e60",
+    "bytes": 4177
+  },
+  "counts": {
+    "keeps": 25,
+    "holds": 2,
+    "author_artifacts": 334,
+    "complete_models": 77,
+    "original_images": 21,
+    "outgoing_physical_words": 712,
+    "keep_incoming": 30,
+    "paths": 7711,
+    "C_files": 31,
+    "C_tokens": 80,
+    "config_tokens": 50,
+    "moves": 25
+  },
+  "name_fixes": 0,
+  "reason_only_corrections": 2,
+  "compiler_native_actions": 0,
+  "Root_only_remaining": "Application, native matching and full original-ROM gate"
+}

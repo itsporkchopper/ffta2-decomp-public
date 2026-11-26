@@ -1,0 +1,77 @@
+{
+  "status": "INDEPENDENT_FINAL_PASS",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_frontier_01/author_sdk/final_metadata.json",
+    "sha256": "b95aa6366c7d0579aa9a314c1bbb9516ec16f4666e1d2d1ed8bbd56784a3f609",
+    "bytes": 7428
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_frontier_01/author_sdk/inventory.tsv",
+    "sha256": "061367ed71112d15e524994f19a2a2555aea17a03a1d79fad531c0b00c802d98",
+    "bytes": 68042
+  },
+  "author_requirements": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_frontier_01/author_sdk/durable_requirements.json",
+    "sha256": "5626912f1caba9138a07495f04a8f72a8ff81751f9e132170efdffed0a0cf6b8",
+    "bytes": 5523
+  },
+  "completed_full_source_ROM_namespace_projection": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_frontier_01/independent_b1/full_proofs.json",
+    "sha256": "1fa214aeb98d34eeceaa8f11bb571086ac04b1a9be5f2708ce2889cca9917b87",
+    "bytes": 11668
+  },
+  "actual_checker": {
+    "session": 19592,
+    "exit_code": 0,
+    "completion_chunk": "2c1596",
+    "helper": {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_frontier_01/independent_b1/final_check.py",
+      "sha256": "b1fd19c659ee5a0ed842fdb1d5e8b3ecb93a3353b4411449c1b755d8f7b6d910",
+      "bytes": 9051
+    }
+  },
+  "reviewed": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_frontier_01/independent_b1/reviewed.tsv",
+    "sha256": "fe1ec240a48faa5772a439f70c7db28d386b59a9e52d3bdea56bdd161bd5b55d",
+    "bytes": 8031
+  },
+  "accepted": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_frontier_01/independent_b1/accepted.tsv",
+    "sha256": "872d02834bf81f7fa3da39c9d6bacc7184cc849b7540a2c539686637381eb074",
+    "bytes": 7560
+  },
+  "held": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_frontier_01/independent_b1/held.tsv",
+    "sha256": "c832cac6a193b2804f9bd121d93a47056a2e17aaba2a3a3dc5ea3e4c346bbec0",
+    "bytes": 471
+  },
+  "mandatory_reason_precision": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_frontier_01/independent_b1/reason_precision.json",
+    "sha256": "91ca100c138062d5ebfc83fe3652858e538c8a1eaa4e38e33e896d970fcab668",
+    "bytes": 2045
+  },
+  "author_current_stage": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_frontier_01/author_sdk/current_stage_precision.json",
+    "sha256": "5b0f88185d98b6f8ca126f2ad36d5a065adcf5125b79405acf5ba91c11837f7a",
+    "bytes": 1685
+  },
+  "Root_input_preflight": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_frontier_01/root_review_input_validation.json",
+    "sha256": "c61f2d8d54af8cc1c025e29ae75da5a5e799d0b4ad46d64ef13ca3077bed5b61",
+    "bytes": 362
+  },
+  "name_fixes": 0,
+  "reason_only_corrections": 2,
+  "limits": [
+    "Approve25 pairs only; both numeric-window owners3430c/343f4 stay raw. Hold rows are research observations, not new canonical drops.",
+    "Retain author334 originals, early8814 and effective36a9 with authorc380 reason precision (allocation carrier/read category; limit0 saturation branch); inherit physical-return/stride precisionc244.",
+    "Append only25 accepted canonical/registry rows; exact prior decisions and namespace prefix remain unchanged.",
+    "Correct only reviewed reasons: exact0x24/0x28-byte views, and increasing n++>=0x78 threshold rather than countdown. Governs repeated initial-plan/body-contract wording.",
+    "Keep all zero-formal/void/physicalr0 and varargs/prototype quirks. No signature, record extent, return type, scalar identity or policy repair.",
+    "Icon requests use128-byte destination strides up to512 in512 allocation and copy512 bytes; no complete-write/success/capacity invariant, no newly inferred asset bytes.",
+    "Existing active-byte48-entry renderer gate is not count, raw flags/choice states/ten metrics stay opaque, signed values and invalid indices remain unchanged.",
+    "Source model union77 is distinct from the prior74 core. Independent67 newly read/10 exact previously read models and21 original images support712 qualified physical outgoing words plus30 keep-target incoming.",
+    "Full7711 projection is31C80tokens plus2config50 tokens,25C moves; no macros/ASM/sidecar changes. Root alone owns application/native/fullgate."
+  ],
+  "compiler_native_Git_cache_production_actions": 0
+}

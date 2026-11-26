@@ -1,0 +1,119 @@
+{
+  "status": "MANDATORY_PEER_SCOPE_AND_GUARD_PRECISION",
+  "exact_author_reason_overrides": {
+    "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/author_b1/semantic_evidence_precision.json",
+    "sha256": "d812a334496c12c6dc2dbda6aa211533ec9dd147138de2fb3f412dad067348cf",
+    "bytes": 1838
+  },
+  "literal_mask_distinction": {
+    "Draw_parameter_flags": "local flipX is flags&0x2 (bit index1); flipY is flags&0x4 (bit index2).",
+    "Draw_layer_flags": "Separate layer+0x36 rejects drawing on mask0x4; this is not the parameter flags word.",
+    "Update_layer_flags": "Resource-blocked path uses the separate layer mask0x10.",
+    "Request_flags": "First Boolean input occupies mask0x1; second nonzero input ORs literal0x2 (bit index1)."
+  },
+  "physical_parent_count": "24 actual records,including separate nested animation-entry record and outerXX;23 is only the owner/CLI record-label-pair count.",
+  "own_helper_runs": [
+    {
+      "chunk": "277e5c",
+      "exit_code": 1,
+      "work": "Prior arithmetic reader lacked pointer-return callback declarator normalization; no proof output or source failure."
+    },
+    {
+      "chunk": "a1723f",
+      "exit_code": 1,
+      "work": "Callback slot normalized; same prior type inference lacked exact object-like R/L aliases; no source failure."
+    },
+    {
+      "chunk": "f5c197",
+      "exit_code": 0,
+      "work": "Independent source/type arithmetic completes all199/3tags/1257/110/24/8/58 with pointer-return callback slot and actual R/L type aliases."
+    }
+  ],
+  "final_ROM_display_guard": {
+    "actual_chunk": "8d6b1a",
+    "exit_code": 1,
+    "cause": "All126 words/targets verified; raw author overlay(0) versus Graph ov000 display labels differ on three module0 edges.",
+    "diagnostic_chunk": "d78793",
+    "diagnostic_exit_code": 0,
+    "actual_differences": [
+      {
+        "independent": {
+          "owner": "SpriteAnimLayer_Draw",
+          "source_module": "main",
+          "site": 33815752,
+          "kind": "arm_call",
+          "target_address": 33536188,
+          "target_module_qualification": "ov000",
+          "word": "0xebfeeefb"
+        },
+        "author": {
+          "owner": "SpriteAnimLayer_Draw",
+          "source_module": "main",
+          "site": 33815752,
+          "kind": "arm_call",
+          "target_address": 33536188,
+          "target_module_qualification": "overlay(0)",
+          "word": "0xebfeeefb"
+        }
+      },
+      {
+        "independent": {
+          "owner": "func_ov000_01ffb8bc",
+          "source_module": "ov000",
+          "site": 33536360,
+          "kind": "arm_call",
+          "target_address": 33541992,
+          "target_module_qualification": "ov000",
+          "word": "0xeb00057e"
+        },
+        "author": {
+          "owner": "func_ov000_01ffb8bc",
+          "source_module": "ov000",
+          "site": 33536360,
+          "kind": "arm_call",
+          "target_address": 33541992,
+          "target_module_qualification": "overlay(0)",
+          "word": "0xeb00057e"
+        }
+      },
+      {
+        "independent": {
+          "owner": "func_ov000_01ffb8bc",
+          "source_module": "ov000",
+          "site": 33536940,
+          "kind": "arm_call",
+          "target_address": 33533644,
+          "target_module_qualification": "ov000",
+          "word": "0xebfffcc6"
+        },
+        "author": {
+          "owner": "func_ov000_01ffb8bc",
+          "source_module": "ov000",
+          "site": 33536940,
+          "kind": "arm_call",
+          "target_address": 33533644,
+          "target_module_qualification": "overlay(0)",
+          "word": "0xebfffcc6"
+        }
+      }
+    ],
+    "correction": "Compare explicit numeric module identity0, retaining all original display strings and counts."
+  },
+  "metadata_only_syntax_correction": {
+    "actual_chunk": "ffe3ac",
+    "exit_code": 1,
+    "cause": "Inserted a compound def after a semicolon in the ignored final helper; Python rejected before work. Corrected newline only, no source/native/compiler action."
+  },
+  "current_stage_guard": {
+    "actual_chunk": "40a8c8",
+    "exit_code": 1,
+    "cause": "The OV005 symbols table changed during review after Root applied its independently approved25 aliases. Actual Rootreceipt916d2dd2 and exact frozen33-file projection prove the later disjoint stage; all14 Sprite sources and main symbols remain exact."
+  },
+  "all_helper_versions_retained": true,
+  "tool_review_guards_separate": {
+    "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/independent_sdk_tool/precision.json",
+    "sha256": "f4bfb1ac2c2dd4211edb1461cefdcdf7998a0d5fe84a0e07d117ca7ac2d5ec2d",
+    "bytes": 1097
+  },
+  "no_source_or_compiler_replay": true
+}

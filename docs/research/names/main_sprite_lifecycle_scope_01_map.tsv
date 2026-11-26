@@ -1,0 +1,199 @@
+SpriteResource_UpdateLoads	type	E16	SpriteFrameCommandView	Sixteen-byte command access view; only opcode and graphics-ID fields selected.
+SpriteResource_UpdateLoads	type	A	SpriteAnimationCommandTableView	Signed command count plus the existing one-command prefix view; no enlarged array type.
+SpriteResource_UpdateLoads	type	E8	SpriteGraphicsTableEntry	Eight-byte graphics metadata entry carrying piece-data offset, byte count and archive-file offset.
+SpriteResource_UpdateLoads	type	P8	SpriteFrameTableEntryView	Resource-node access view at+0x10 carrying the decoded frame table.
+SpriteResource_UpdateLoads	type	N	SpriteResourceNodeView	Shared node access view for cached animation/palette/frame-table/graphics and staging entries; mixed auxiliary field stays raw.
+SpriteResource_UpdateLoads	type	T	SpriteResourceLoadRequestView	Request access view declared0x6c bytes in existing0x78 allocations; unmodeled final12 bytes stay unclassified.
+SpriteResource_UpdateLoads	type	C	SpriteResourceCacheView	Cache access view with exact lists, table, allocator callbacks and archive indices.
+SpriteResource_UpdateLoads	field:E16.b0	b0	opcode	Whole byte selects command behavior; graphics command1 is tested in both retaining and releasing resource references.
+SpriteResource_UpdateLoads	field:E16.b7	b7	graphicsId	Whole byte forms the graphics cache/archive key and selects its eight-byte metadata entry.
+SpriteResource_UpdateLoads	field:A.n	n	commandCount	Whole signed count bounds the16-byte command scan; negative/unchecked values and one-element view remain.
+SpriteResource_UpdateLoads	field:E8.h0	h0	pieceDataOffset	Same resource table entry+0 supplies the offset to the piece table used by layer drawing.
+SpriteResource_UpdateLoads	field:E8.h2	h2	graphicsByteCount	Whole u16 supplies read/allocation/upload byte counts in these original paths; no repaired compressed/decompressed extent invariant.
+SpriteResource_UpdateLoads	field:E8.w4	w4	archiveOffset	Whole u32 is passed as the packed-file read-range offset.
+SpriteResource_UpdateLoads	field:P8.tab	tab	frameTableData	Same-base resource node payload supplies the eight-byte graphics metadata table.
+SpriteResource_UpdateLoads	field:N.f8	f8	refCount	Signed reference counter incremented/copied for resource dependents; zero/negative handling unchanged.
+SpriteResource_UpdateLoads	field:N.fc	fc	entryKey	Full key word spans packed animation keys, resource IDs and graphics keys; not a uniformly decoded ID.
+SpriteResource_UpdateLoads	field:N.f10	f10	payloadData	Whole pointer carries decoded or staging payload data; pointee formats and ownership differ and are not unified.
+SpriteResource_UpdateLoads	field:N.f18	f18	frameTableEntry	Animation-entry access at this member points to its decoded0xff frame-table node, confirmed by retain and draw/update.
+SpriteResource_UpdateLoads	field:N.f1c	f1c	resourceId	Whole u16 stores the resource ID used to form dependent graphics and palette keys; truncation retained.
+SpriteResource_UpdateLoads	field:N.b1e	b1e	directionBank	Whole byte stores the two-bank loop index passed to HasAnimationLayer.
+SpriteResource_UpdateLoads	field:N.b1f	b1f	layerIndex	Whole byte stores the four-layer loop index passed to HasAnimationLayer.
+SpriteResource_UpdateLoads	field:N.f20	f20	resourceFlags	Resource flag word whose bit0 mirrors the request graphics-retention path; no Boolean or exhaustive other-bit policy claim.
+SpriteResource_UpdateLoads	field:N.f24	f24	decodedByteCount	Whole word stores DecodeArchiveEntry return, proven decoded u16 entry byte count by its complete receiver.
+SpriteResource_UpdateLoads	field:T.fc	fc	resourceKey	Whole request key can include high bit for on-demand graphics; not a normalized resource ID.
+SpriteResource_UpdateLoads	field:T.f10	f10	archiveData	Whole pointer is the loaded SST archive buffer released on request exhaustion.
+SpriteResource_UpdateLoads	field:T.f14	f14	fileEntry	Whole pointer carrier stores FileEntry_OpenPacked handle then is zeroed after close; preserve original void-pointer type.
+SpriteResource_UpdateLoads	field:T.f18	f18	graphicsRequests	Head of pending graphics-read subnodes, consumed one at a time.
+SpriteResource_UpdateLoads	field:T.arr	arr	animationIds	All32 u16 slots form allocated request-ID storage; unchecked signed count and overrun risk remain, no capacity repair.
+SpriteResource_UpdateLoads	field:T.n	n	animationCount	Signed push/pop count for pending animation IDs; exhausted -1 state remains.
+SpriteResource_UpdateLoads	field:T.b5e	b5e	requestFlags	Whole byte combines original two Boolean request inputs; bit0 dependency loading and bit1 alternate allocation route preserved.
+SpriteResource_UpdateLoads	field:T.b5f	b5f	loadState	Whole byte dispatches existing states0/1/2 without assigning additional policy.
+SpriteResource_UpdateLoads	field:T.f60	f60	animationEntries	Phase-dependent pointer: newly decoded animation-entry list in state0, existing animation entry for state2 graphics requests. No single ownership/list invariant.
+SpriteResource_UpdateLoads	field:T.f64	f64	completionCallback	Original void(T*,void*) callback invoked only at state2 completion; no ABI change.
+SpriteResource_UpdateLoads	field:T.f68	f68	callbackArgument	Whole opaque pointer forwarded as the completion callback second argument.
+SpriteResource_UpdateLoads	field:C.f3dc0	f3dc0	animationEntries	Head of cached animation-layer entries, inserted after decoding and used by packed layer keys.
+SpriteResource_UpdateLoads	field:C.f3dc4	f3dc4	graphicsEntries	Head of graphics payload cache entries keyed by resource and graphics ID, including the existing high-bit transient form.
+SpriteResource_UpdateLoads	field:C.f3dc8	f3dc8	frameTableEntries	Head of decoded resource entry0xff nodes used as per-graphics frame/piece table storage.
+SpriteResource_UpdateLoads	field:C.f3dcc	f3dcc	paletteEntries	Head of decoded resource entry0xf0 palette payload nodes.
+SpriteResource_UpdateLoads	field:C.f3dd0	f3dd0	pendingLoads	Head of 0x78-byte load-request allocations; no complete-success guarantee from an empty list.
+SpriteResource_UpdateLoads	field:C.f3dd4	f3dd4	animationTable	Same cache base+3dd4 is the animation-layer index table read by certified HasAnimationLayer; existing u32 carrier remains.
+SpriteResource_UpdateLoads	field:C.f3dd8	f3dd8	allocPrimaryBuffer	Exact InitCache parameter storage and InitManager pool allocator source; no new allocator policy.
+SpriteResource_UpdateLoads	field:C.f3ddc	f3ddc	allocAuxiliaryBuffer	Size-based allocator used for request/node allocations and the original flag-selected graphics allocation route.
+SpriteResource_UpdateLoads	field:C.f3de0	f3de0	allocReadBuffer	Size-based allocator used for SST/CG file-read and intermediate buffers.
+SpriteResource_UpdateLoads	field:C.f3de4	f3de4	cgArchiveIndex	InitCache stores archive group member b; this exact operand opens gUnitCgPakPath entries.
+SpriteResource_UpdateLoads	field:C.f3de8	f3de8	sstArchiveIndex	InitCache stores archive group member c; this exact operand opens gUnitSstPakPath entries.
+SpriteResource_UpdateLoads	param:SpriteResource_UpdateLoads	c	cache	Exact cache base for lists and allocator/archive tail.
+SpriteResource_UpdateLoads	local:SpriteResource_UpdateLoads:line60	t	request	Current outer load request.
+SpriteResource_UpdateLoads	local:SpriteResource_UpdateLoads:line66	nx	nextRequest	Next request saved before destructive list operations.
+SpriteResource_UpdateLoads	local:SpriteResource_UpdateLoads:line67	o	animationEntry	New decoded animation-layer entry.
+SpriteResource_UpdateLoads	local:SpriteResource_UpdateLoads:line68	o2	cachedEntry	Lookup result reused for cached animation or graphics entry; no narrower common subtype.
+SpriteResource_UpdateLoads	local:SpriteResource_UpdateLoads:line70	sz	readBytes	Exact SST file size passed to allocation/read.
+SpriteResource_UpdateLoads	local:SpriteResource_UpdateLoads:line71	buf	decodedData	DecodeArchiveEntry output data pointer.
+SpriteResource_UpdateLoads	local:SpriteResource_UpdateLoads:line72	bufb	packedEntry	DecodeArchiveEntry output pointer to the original packed entry header.
+SpriteResource_UpdateLoads	local:SpriteResource_UpdateLoads:line178	a	commandTable	Exact decoded animation command-table view in graphics dependency scan.
+SpriteResource_RequestAnimation	type	C	SpriteResourceCacheView	Exact cache access view for existing animation entries and load requests.
+SpriteResource_RequestAnimation	type	U	SpriteResourceLoadRequestView	Request prefix view through byte5e, preserving the fixed32-slot declaration and opaque remainder.
+SpriteResource_RequestAnimation	field:C.f3dc0	f3dc0	animationEntries	Head of cached animation-layer entries, inserted after decoding and used by packed layer keys.
+SpriteResource_RequestAnimation	field:C.f3dc4	f3dc4	graphicsEntries	Head of graphics payload cache entries keyed by resource and graphics ID, including the existing high-bit transient form.
+SpriteResource_RequestAnimation	field:C.f3dd0	f3dd0	pendingLoads	Head of 0x78-byte load-request allocations; no complete-success guarantee from an empty list.
+SpriteResource_RequestAnimation	field:C.f3ddc	f3ddc	allocAuxiliaryBuffer	Same allocator callback as certified InitCache and UpdateLoads; used for unchecked0x78 request allocation.
+SpriteResource_RequestAnimation	field:U.arr	arr	animationIds	Whole32-u16 request storage populated at signed count; no bounds fix.
+SpriteResource_RequestAnimation	field:U.n	n	animationCount	Whole signed request push count, preserving original unchecked increment.
+SpriteResource_RequestAnimation	field:U.b5e	b5e	requestFlags	Full byte is assigned first flag!=0 and ORed with second flag bit2; no unknown enum name.
+SpriteResource_RequestAnimation	param:SpriteResource_RequestAnimation	c	cache	Resource cache base.
+SpriteResource_RequestAnimation	param:SpriteResource_RequestAnimation	a	resourceId	Resource operand used in layer lookup/key and new request key; input truncation/high-bit quirks remain.
+SpriteResource_RequestAnimation	param:SpriteResource_RequestAnimation	b	animationId	Animation operand in lookup key and queued u16 request storage.
+SpriteResource_RequestAnimation	local:SpriteResource_RequestAnimation:line18	j	directionBank	Two-bank index certified by HasAnimationLayer.
+SpriteResource_RequestAnimation	local:SpriteResource_RequestAnimation:line19	i	layerIndex	Four-layer index certified by HasAnimationLayer.
+SpriteResource_RequestAnimation	local:SpriteResource_RequestAnimation:line20	found	retainedAnyLayer	Tracks whether any existing layer was retained; not complete all-layer coverage.
+SpriteResource_RequestAnimation	local:SpriteResource_RequestAnimation:line21	r	animationEntry	Found cached layer entry.
+SpriteResource_RequestAnimation	local:SpriteResource_RequestAnimation:line22	t	request	Existing or newly appended pending request.
+SpriteResource_RequestAnimation	local:SpriteResource_RequestAnimation:line23	s	requestIndex	Original signed count used as unchecked request-array index.
+SpriteResource_ReleaseAnimation	type	T	SpriteFrameCommandView	Existing16-byte command view; opcode and graphics-ID bytes only.
+SpriteResource_ReleaseAnimation	type	A	SpriteAnimationCommandTableView	Signed count and one-command prefix view retained.
+SpriteResource_ReleaseAnimation	type	N	SpriteResourceNodeView	Shared cache/request node view; mixed auxiliary field remains raw.
+SpriteResource_ReleaseAnimation	type	O	SpriteAnimationEntryView	Cached animation entry containing command data and dependent resource nodes.
+SpriteResource_ReleaseAnimation	type	C	SpriteResourceCacheView	Exact list-head cache access view.
+SpriteResource_ReleaseAnimation	field:T.b0	b0	opcode	Command discriminator; only value1 carries graphics reference.
+SpriteResource_ReleaseAnimation	field:T.b7	b7	graphicsId	Whole byte used in graphics cache and pending request keys.
+SpriteResource_ReleaseAnimation	field:A.n	n	commandCount	Whole signed number of16-byte commands; no new range validation.
+SpriteResource_ReleaseAnimation	field:N.f8	f8	refCount	Signed counter for dependent resource and pending-read entries.
+SpriteResource_ReleaseAnimation	field:N.fc	fc	entryKey	Whole lookup word, including graphics-ID comparison in pending loads.
+SpriteResource_ReleaseAnimation	field:N.f10	f10	payloadData	Pointer released for payload/intermediate data under existing branches.
+SpriteResource_ReleaseAnimation	field:N.f18	f18	graphicsRequests	Request-kind access view used for the pending graphics-read sublist, not a universal node field role.
+SpriteResource_ReleaseAnimation	field:O.f8	f8	refCount	Whole signed animation reference counter; <=0 cleanup remains.
+SpriteResource_ReleaseAnimation	field:O.fc	fc	animationKey	Same-base UpdateLoads producer writes packed resource/animation/bank/layer key.
+SpriteResource_ReleaseAnimation	field:O.f10	f10	commandData	Decoded animation command table released after final reference.
+SpriteResource_ReleaseAnimation	field:O.f14	f14	paletteEntry	Dependent decoded palette node counter and payload released under existing gates.
+SpriteResource_ReleaseAnimation	field:O.f18	f18	frameTableEntry	Dependent decoded frame-table node counter and payload released under existing gates.
+SpriteResource_ReleaseAnimation	field:O.f1c	f1c	resourceId	Whole stored u16 forms graphics and pending-request keys.
+SpriteResource_ReleaseAnimation	field:O.f20	f20	resourceFlags	Full flags word; bit0 chooses ordinary versus high-bit graphics key, other policy remains raw.
+SpriteResource_ReleaseAnimation	field:C.f3dc0	f3dc0	animationEntries	Head of cached animation-layer entries, inserted after decoding and used by packed layer keys.
+SpriteResource_ReleaseAnimation	field:C.f3dc4	f3dc4	graphicsEntries	Head of graphics payload cache entries keyed by resource and graphics ID, including the existing high-bit transient form.
+SpriteResource_ReleaseAnimation	field:C.f3dc8	f3dc8	frameTableEntries	Head of decoded resource entry0xff nodes used as per-graphics frame/piece table storage.
+SpriteResource_ReleaseAnimation	field:C.f3dcc	f3dcc	paletteEntries	Head of decoded resource entry0xf0 palette payload nodes.
+SpriteResource_ReleaseAnimation	field:C.f3dd0	f3dd0	pendingLoads	Head of 0x78-byte load-request allocations; no complete-success guarantee from an empty list.
+SpriteResource_ReleaseAnimation	param:SpriteResource_ReleaseAnimation	c	cache	Resource cache base.
+SpriteResource_ReleaseAnimation	param:SpriteResource_ReleaseAnimation	o	animationEntry	Animation entry whose dependent references are released.
+SpriteResource_ReleaseAnimation	local:SpriteResource_ReleaseAnimation:line23	e	command	Current16-byte command.
+SpriteResource_ReleaseAnimation	local:SpriteResource_ReleaseAnimation:line24	r	resourceEntry	Either cached graphics entry or pending load request; preserve distinct branches.
+SpriteResource_ReleaseAnimation	local:SpriteResource_ReleaseAnimation:line25	n	graphicsRequest	Pending graphics read subnode.
+SpriteResource_ReleaseAnimation	local:SpriteResource_ReleaseAnimation:line26	nx	nextGraphicsRequest	Saved successor before possible removal/free.
+SpriteResource_ReleaseAnimation	local:SpriteResource_ReleaseAnimation:line27	fl	resourceFlags	Full original entry flag word before bit0 test.
+SpriteResource_ReleaseAnimation	local:SpriteResource_ReleaseAnimation:line27	id	resourceId	Stored u16 resource ID promoted for key construction.
+SpriteResource_ReleaseAnimation	local:SpriteResource_ReleaseAnimation:line45	k	graphicsKey	Exact ordinary or high-bit graphics lookup key.
+SpriteAnimLayer_Update	type	Fn1	SpriteRangeAllocCallback	Original u32(u32) size-based range allocation callback cast.
+SpriteAnimLayer_Update	type	Fn1v	SpriteRangeFreeCallback	Original void(u32) range release callback cast.
+SpriteAnimLayer_Update	type	Arr	SpriteFrameTableEntryView	Resource-node prefix with decoded frame-table data pointer.
+SpriteAnimLayer_Update	type	Scr	SpriteAnimationEntryView	Animation entry prefix with command data, frame-table resource and u16 resource ID.
+SpriteAnimLayer_Update	type	P	SpriteAnimLayerStateView	Existing0x44-byte layer state view; no field order or unknown-gap interpretation.
+SpriteAnimLayer_Update	type	C	SpriteResourceCacheView	Graphics/palette list access view at exact cache offsets.
+SpriteAnimLayer_Update	type	G	SpriteAnimManagerView	Manager prefix carrying resource cache pointer at+5fa0.
+SpriteAnimLayer_Update	type	Obj	SpriteResourceEntryAccessView	Shared graphics-node and pending-request access view; preserve pointer/integer representations.
+SpriteAnimLayer_Update	field:Arr.f10	f10	frameTableData	Decoded metadata/piece table payload pointer in the0xff resource node.
+SpriteAnimLayer_Update	field:Scr.f10	f10	commandData	Same animation-table data base used for header and16-byte commands.
+SpriteAnimLayer_Update	field:Scr.f18	f18	frameTableEntry	Dependent decoded0xff node shared with loader/release paths.
+SpriteAnimLayer_Update	field:Scr.f1c	f1c	resourceId	Stored u16 resource ID used for graphics/palette lookup keys.
+SpriteAnimLayer_Update	field:P.f0	f0	animationEntry	Loaded animation entry for this layer.
+SpriteAnimLayer_Update	field:P.f4	f4	pieceTable	Pointer to piece table selected from frame-table metadata offset.
+SpriteAnimLayer_Update	field:P.f8	f8	currentCommand	Current16-byte command pointer; zero-duration recursion and stale-pointer behavior retained.
+SpriteAnimLayer_Update	field:P.fc	fc	graphicsRequest	Pending frame-graphics request pointer; existing NULL-result edge remains unchanged.
+SpriteAnimLayer_Update	field:P.f10	f10	textureAddress	Texture range address passed to existing free/allocate and upload callbacks.
+SpriteAnimLayer_Update	field:P.f14	f14	textureSource	Full u32 carrier of loaded graphics payload pointer; no type repair.
+SpriteAnimLayer_Update	field:P.f18	f18	textureByteCount	Full word receives graphics metadata u16 byte count for allocation/upload.
+SpriteAnimLayer_Update	field:P.f1c	f1c	paletteAddress	Palette range address passed to existing free/allocate/upload paths.
+SpriteAnimLayer_Update	field:P.f20	f20	paletteSource	Full u32 carrier of palette override or decoded palette data address.
+SpriteAnimLayer_Update	field:P.f24	f24	paletteByteCount	Full word receives SpriteAnim_GetPaletteSize result and bounds palette upload.
+SpriteAnimLayer_Update	field:P.f28	f28	loadedGraphicsId	Whole u16 caches command graphics byte ID; existingffff sentinel retained.
+SpriteAnimLayer_Update	field:P.b2a	b2a	loadedPaletteIndex	Byte caches current palette index plus offset with original narrowing.
+SpriteAnimLayer_Update	field:P.b2b	b2b	paletteIndexOffset	Whole byte shifts palette selection and contributes whole-palette-byte offset; no game palette-bank taxonomy.
+SpriteAnimLayer_Update	field:P.b30	b30	nextCommandIndex	Signed byte selects next command, increments then wraps/clamps under original flags.
+SpriteAnimLayer_Update	field:P.b31	b31	currentCommandIndex	Signed byte retains selected command index while elapsed duration is incomplete.
+SpriteAnimLayer_Update	field:P.s32_	s32_	commandElapsed	Signed per-update progress, including existing pause/end/zero-duration behavior; no real-time unit claim.
+SpriteAnimLayer_Update	field:P.s34	s34	commandDuration	Signed duration loaded from command u16+2, including zero and overflow quirks.
+SpriteAnimLayer_Update	field:P.f36	f36	layerFlags	Full bitmask governs pause/draw/upload/blocked behavior; unknown bit policies are not assigned.
+SpriteAnimLayer_Update	field:P.f38	f38	paletteIndex	Whole u16 is assigned zero-extended command byte1 for command1/5; upload reads low8 as before.
+SpriteAnimLayer_Update	field:P.f3c	f3c	paletteUploadCallback	Original five-u32 callback invoked for palette uploads, preserving success-test ABI.
+SpriteAnimLayer_Update	field:P.f40	f40	paletteUploadArgument	Whole opaque u32 is forwarded as callback fifth argument.
+SpriteAnimLayer_Update	field:C.f3dc4	f3dc4	graphicsEntries	Head of graphics payload cache entries keyed by resource and graphics ID, including the existing high-bit transient form.
+SpriteAnimLayer_Update	field:C.f3dcc	f3dcc	paletteEntries	Head of decoded resource entry0xf0 palette payload nodes.
+SpriteAnimLayer_Update	field:G.fa0	fa0	resourceCache	Exact InitManager producer stores this cache pointer; no whole manager-size claim.
+SpriteAnimLayer_Update	field:Obj.f8	f8	refCount	Graphics cache reference count decremented only for existing high-bit entry.
+SpriteAnimLayer_Update	field:Obj.f10	f10	graphicsData	Whole u32 carries the matched graphics payload source address.
+SpriteAnimLayer_Update	field:Obj.f64	f64	completionCallback	Pending-request access view of existing callback slot; void* type retained.
+SpriteAnimLayer_Update	field:Obj.f68	f68	callbackArgument	Pending-request access view storing manager as callback argument.
+SpriteAnimLayer_Update	param:SpriteAnimLayer_Update	g	manager	Sprite animation manager/cache base.
+SpriteAnimLayer_Update	param:SpriteAnimLayer_Update	p	layer	Current layer state.
+SpriteAnimLayer_Update	param:SpriteAnimLayer_Update	x6	paletteOverride	Optional full-width address carrier used as palette upload source under existing flags.
+SpriteAnimLayer_Update	param:SpriteAnimLayer_Update	x7	skipResourceUpdates	Nonzero bypasses resource/texture/palette update section only; command stepping remains.
+SpriteAnimLayer_Update	local:SpriteAnimLayer_Update:line95	cur	command	Selected current16-byte command.
+SpriteAnimLayer_Update	local:SpriteAnimLayer_Update:line96	obj	graphicsEntry	Cached graphics lookup result.
+SpriteAnimLayer_Update	local:SpriteAnimLayer_Update:line97	ret	updateResult	Original result bitmask propagated through zero-duration recursion.
+SpriteAnimLayer_Update	local:SpriteAnimLayer_Update:line99	r7	paletteBytes	Palette-size result, set zero under existing cached-index test.
+SpriteAnimLayer_Update	local:SpriteAnimLayer_Update:line100	loaded	textureAllocated	Tracks allocation in this invocation, not graphics-request success.
+SpriteAnimLayer_Update	local:SpriteAnimLayer_Update:line101	r4	paletteIndex	Low byte of current palette selector.
+SpriteAnimLayer_Update	local:SpriteAnimLayer_Update:line102	key	graphicsKey	Resource/graphics key, including existing transient high-bit probe.
+SpriteAnimLayer_Update	local:SpriteAnimLayer_Update:line94	r2	shouldUploadPalette	Existing Boolean combination of layer/global palette update gates.
+SpriteAnimLayer_Draw	type	Ent	SpritePieceRect	Existing four signed16 x/y/w/h components; short component names retained.
+SpriteAnimLayer_Draw	type	Rec	SpritePieceTableView	Signed piece count and one-entry prefix view, no enlarged type.
+SpriteAnimLayer_Draw	type	D	SpriteDrawDescriptorView	Standalone descriptor starts at offset0 despite original f64 spelling; unknown numeric-mode fields retained.
+SpriteAnimLayer_Draw	type	XX	SpriteAnimLayerDrawView	Existing layer draw prefix with nested anonymous animation entry; two f10 fields have distinct exact line selectors.
+SpriteAnimLayer_Draw	field:Rec.n	n	pieceCount	Whole signed count of8-byte piece rectangles; raw flag0x40 forces one as before.
+SpriteAnimLayer_Draw	field:D.b68	b68	alpha	Whole byte supplies command polygon alpha bits through certified renderer; existing<=1 receiver refusal retained.
+SpriteAnimLayer_Draw	field:D.f70	f70	textureFormat	Format value selected from animation header0/1/2 and placed into renderer texture-format bits26..28; invalid header retains uninitialized path.
+SpriteAnimLayer_Draw	field:D.f78	f78	textureWidthCode	Whole word receives Texture_GetWidthCodeThunk(piece width) and renderer texture width bits.
+SpriteAnimLayer_Draw	field:D.f7c	f7c	textureHeightCode	Whole word receives Texture_GetHeightCodeThunk(piece height) and renderer texture height bits.
+SpriteAnimLayer_Draw	field:D.f8c	f8c	textureAddress	Whole word is current layer texture address plus existing accumulated piece-byte offset.
+SpriteAnimLayer_Draw	field:D.f94	f94	paletteAddress	Whole word is passed layer palette address, converted by existing renderer palette-base shift.
+SpriteAnimLayer_Draw	field:XX.f0	f0	animationEntry	Layer source animation resource pointer; nested data field is separately held for selector ambiguity.
+SpriteAnimLayer_Draw	field:XX.f4	f4	pieceTable	Exact signed-count/8-byte-rectangle table used for rendering.
+SpriteAnimLayer_Draw	field:XX.f8	f8	currentCommand	Current16-byte command, supplying opcode/flags/offsets/depth.
+SpriteAnimLayer_Draw	field:XX.fc	fc	graphicsRequest	Same-base Update layer member carries pending graphics request; retained here as typed unused access view.
+SpriteAnimLayer_Draw	field:XX.f36	f36	layerFlags	Full layer flag word, with bit4 draw rejection and other policies retained.
+SpriteAnimLayer_Draw	param:SpriteAnimLayer_Draw	x	layer	Layer draw state.
+SpriteAnimLayer_Draw	param:SpriteAnimLayer_Draw	p1	paletteAddress	Certified SpriteAnim_Draw forwards selected layer palette address.
+SpriteAnimLayer_Draw	param:SpriteAnimLayer_Draw	p2	polygonId	Certified caller/renderer polygon ID, with existing0x11..0x14 cycling.
+SpriteAnimLayer_Draw	param:SpriteAnimLayer_Draw	v	projectedPosition	Signed16 projected instance position after exact caller offsets.
+SpriteAnimLayer_Draw	param:SpriteAnimLayer_Draw	f44	color	Caller instance color word, with existing grayscale flag path.
+SpriteAnimLayer_Draw	param:SpriteAnimLayer_Draw	f3e	alpha	Caller instance alpha byte used in existing header-weighted0..31 calculation.
+SpriteAnimLayer_Draw	param:SpriteAnimLayer_Draw	tx0	pivotX	Certified caller instance pivotX used for mirrored rotation translations.
+SpriteAnimLayer_Draw	param:SpriteAnimLayer_Draw	ty0	pivotY	Certified caller instance pivotY used for mirrored rotation translations.
+SpriteAnimLayer_Draw	param:SpriteAnimLayer_Draw	pz	usePieceDepth	Caller per-layer flag selecting the existing per-piece signed16 depth table path.
+SpriteAnimLayer_Draw	param:SpriteAnimLayer_Draw	tab	pieceDepths	Caller pointer into instance+26; existing index/fallback semantics unchanged.
+SpriteAnimLayer_Draw	param:SpriteAnimLayer_Draw	zz0	depthOffset	Caller depth-offset operand translated as existing signed<<7 without unit/policy repair.
+SpriteAnimLayer_Draw	local:SpriteAnimLayer_Draw:line31	d	descriptor	Exact renderer descriptor built on stack.
+SpriteAnimLayer_Draw	local:SpriteAnimLayer_Draw:line32	vv	textureCoordinates	Four three-word texture-coordinate vectors packed by complete renderer.
+SpriteAnimLayer_Draw	local:SpriteAnimLayer_Draw:line33	pts	vertices	All12 signed16 words form four x/y/z vertices.
+SpriteAnimLayer_Draw	local:SpriteAnimLayer_Draw:line34	col	vertexColors	Whole4-u16 array gets same computed color at all four vertices.
+SpriteAnimLayer_Draw	local:SpriteAnimLayer_Draw:line37	f2	flipX	Original flags bit1 mirror test.
+SpriteAnimLayer_Draw	local:SpriteAnimLayer_Draw:line41	r2	commandData	Loaded animation header/data pointer.
+SpriteAnimLayer_Draw	local:SpriteAnimLayer_Draw:line42	k2	pieceIndex	Current piece rectangle index.
+SpriteAnimLayer_Draw	local:SpriteAnimLayer_Draw:line43	off	textureByteOffset	Existing accumulated width*height byte offset; no format correction.
+SpriteAnimLayer_Draw	local:SpriteAnimLayer_Draw:line44	sc	effectiveAlpha	Final clamped0..31 alpha; original arithmetic preserved.
+SpriteAnimLayer_Draw	local:SpriteAnimLayer_Draw:line46	f4	flipY	Original flags bit2 mirror test.
+SpriteAnimLayer_Draw	local:SpriteAnimLayer_Draw:line47	cnt	pieceCount	Signed original piece count or flag-selected one.
+SpriteAnimLayer_Draw	local:SpriteAnimLayer_Draw:line49	en	piece	Current rectangle within the existing one-entry table view.
+SpriteAnimLayer_Draw	local:SpriteAnimLayer_Draw:line55	t	effectiveDrawFlags	Whole derived gate/mirror flag expression; no additional flag names.
+SpriteAnimLayer_Draw	field:XX.f10:line9	f10	commandData	Nested animation-entry data pointer at member+0x10; exact retained FieldDecl0x92f0ff8a8/physical offset297 has two command-data uses, distinct from the outer field.
+SpriteAnimLayer_Draw	field:XX.f10:line13	f10	textureAddress	Outer layer texture-address pointer at member+0x10; exact retained FieldDecl0x92f0ffc30/physical offset354 has the distinct texture-address use.

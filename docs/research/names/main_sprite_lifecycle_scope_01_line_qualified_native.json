@@ -1,0 +1,21 @@
+{
+  "head": "fa59be34dd81015ac5933a258f5d99ab3d08e6d4",
+  "source": "src/main/SpriteAnimLayer_Draw.c",
+  "source_sha256": "f07bc1cf2afc50f83ee32e1861d8182d08f82a338377d16d3645c64dc206498e",
+  "unchanged_source": true,
+  "pre_edit_tool_sha256": "fb2ccef99b3d828a7b2b9cdabe0f304802cc1b4abd3a094f362025e36c239d63",
+  "tool_sha256": "8f6c001be54c9b0c9e1d645409127bd6dfce5da2e808fec114524e62c41839c7",
+  "decls_sha256": "d94d43ae176482ba55fffd89487f32a6e0055be4b83f588432633809f12425c1",
+  "map_sha256": "8fdbde37fa68d353de157a7b518e170429196ee9c25b98c9cb973585a1be1723",
+  "exact_proposal_sha256": "cd83d014f90c7182c202a13634b6ecf6fa9e630f839208c1df56f255d73e7d83",
+  "check_log_sha256": "a7dacd48dc560762c18046bb6ceb07ce6b94bc9b0a574a64ef0ef4f2fe52693e",
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "tools/rebind.py",
+    "check",
+    "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/line_qualified_native/draw.tsv"
+  ],
+  "exit": 0,
+  "edited_tokens": 5
+}
