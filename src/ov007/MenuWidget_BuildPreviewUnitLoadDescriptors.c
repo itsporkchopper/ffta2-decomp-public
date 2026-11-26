@@ -4,61 +4,61 @@ typedef struct {
     u8 pad[5];
     u8 b5;
     u8 pad2[2];
-    u32 w8;
+    u32 firstUnit;
     u8 pad3[0x14];
-} E;
+} MenuWidgetEntryPreviewUnitAccess;
 typedef struct {
-    u32 w0;
+    u32 unit;
     u16 h4;
     u8 b6;
     u8 lo : 4;
     u8 hi : 4;
-} O;
+} MenuWidgetPreviewUnitLoadPayload;
 typedef struct {
     u8 b0;
     u8 b1;
     u8 pad[2];
-    O *p;
-} Q;
+    MenuWidgetPreviewUnitLoadPayload *payload;
+} MenuWidgetPreviewUnitLoadDescriptor;
 
-extern u32 MenuWidget_CollectEntryPreviews(u32 a, E *buf, u32 n);
+extern u32 MenuWidget_CollectEntryPreviews(u32 a, MenuWidgetEntryPreviewUnitAccess *buf, u32 n);
 extern u32 func_ov007_02135874(u32 v);
 
 #pragma opt_strength_reduction off
-u8 MenuWidget_BuildPreviewUnitLoadDescriptors(u32 a, Q *q, O *o, u32 max)
+u8 MenuWidget_BuildPreviewUnitLoadDescriptors(u32 entrySourceKey, MenuWidgetPreviewUnitLoadDescriptor *descriptors, MenuWidgetPreviewUnitLoadPayload *payloads, u32 descriptorLimit)
 {
-    E buf[4];
-    u8 *wp;
-    s32 cnt;
-    u8 n;
-    s32 i;
-    cnt = MenuWidget_CollectEntryPreviews(a, buf, 4);
-    if (cnt == 0) {
+    MenuWidgetEntryPreviewUnitAccess previews[4];
+    u8 *firstUnitBase;
+    s32 previewCount;
+    u8 nonzeroUnitCount;
+    s32 previewIndex;
+    previewCount = MenuWidget_CollectEntryPreviews(entrySourceKey, previews, 4);
+    if (previewCount == 0) {
         return 0;
     }
-    n = 0;
-    i = 0;
-    wp = (u8 *)&buf[0].w8;
+    nonzeroUnitCount = 0;
+    previewIndex = 0;
+    firstUnitBase = (u8 *)&previews[0].firstUnit;
     goto cond;
 body:
-    if (*(u32 *)(wp + i * 32) != 0) {
-        if (q != 0 && n < max) {
-            O *t;
-            o[n].w0 = *(u32 *)(wp + i * 32);
-            t = &o[n];
-            t->h4 = func_ov007_02135874(((u8 *)&buf[0].b5)[i * 32]);
-            t->b6 = 4;
-            t->lo = 0;
-            t->hi = 1;
-            q[n].b0 = 0xc;
-            q[n].b1 = 0xff;
-            q[n].p = t;
+    if (*(u32 *)(firstUnitBase + previewIndex * 32) != 0) {
+        if (descriptors != 0 && nonzeroUnitCount < descriptorLimit) {
+            MenuWidgetPreviewUnitLoadPayload *payload;
+            payloads[nonzeroUnitCount].unit = *(u32 *)(firstUnitBase + previewIndex * 32);
+            payload = &payloads[nonzeroUnitCount];
+            payload->h4 = func_ov007_02135874(((u8 *)&previews[0].b5)[previewIndex * 32]);
+            payload->b6 = 4;
+            payload->lo = 0;
+            payload->hi = 1;
+            descriptors[nonzeroUnitCount].b0 = 0xc;
+            descriptors[nonzeroUnitCount].b1 = 0xff;
+            descriptors[nonzeroUnitCount].payload = payload;
         }
-        n = n + 1;
+        nonzeroUnitCount = nonzeroUnitCount + 1;
     }
-    i++;
+    previewIndex++;
 cond:
-    if (i < cnt) goto body;
-    return n;
+    if (previewIndex < previewCount) goto body;
+    return nonzeroUnitCount;
 }
 #pragma opt_strength_reduction reset

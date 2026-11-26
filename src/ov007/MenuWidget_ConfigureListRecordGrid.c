@@ -2,57 +2,57 @@
 
 typedef struct {
     u8 pad0;
-    u8 b1;
-    u16 n;
-    u16 a;
-    u16 b;
-} T;
+    u8 selectionOffset;
+    u16 valueCount;
+    u16 visibleColumnBaseIndex;
+    u16 selectedValueIndex;
+} MenuWidgetListRecordPositionAccess;
 typedef struct {
     u8 pad[0x9e];
-    s16 h9e;
-} W;
+    s16 columnCount;
+} MenuWidgetListColumnCountAccess;
 typedef struct {
     u8 pad[0x84];
     u8 idx;
     u8 pad2[0x1d8 - 0x85];
-    W *w;
-} O;
+    MenuWidgetListColumnCountAccess *listState;
+} MenuWidgetListOwnerAccess;
 
 extern u8 data_ov007_021428e4[];
-extern void func_020b3990(W *w, u32 v);
-extern void UiList_ConfigureGrid(W *w, s32 a, s32 b, s32 c);
-extern void UiList_SetVisibleRowCount(W *w, s32 v);
-extern void func_020b3be0(W *w, u32 a, u32 b, u32 c);
+extern void func_020b3990(MenuWidgetListColumnCountAccess *w, u32 v);
+extern void UiList_ConfigureGrid(MenuWidgetListColumnCountAccess *w, s32 a, s32 b, s32 c);
+extern void UiList_SetVisibleRowCount(MenuWidgetListColumnCountAccess *w, s32 v);
+extern void func_020b3be0(MenuWidgetListColumnCountAccess *w, u32 a, u32 b, u32 c);
 
-void MenuWidget_ConfigureListRecordGrid(O *o, T *t, u32 flag)
+void MenuWidget_ConfigureListRecordGrid(MenuWidgetListOwnerAccess *window, MenuWidgetListRecordPositionAccess *record, u32 flag)
 {
-    s32 v;
-    u32 p;
-    s16 k;
+    s32 visibleRowCount;
+    u32 selectedIndex;
+    s16 tableIndex;
     if (flag != 0) {
-        k = o->idx;
-        func_020b3990(o->w, data_ov007_021428e4[k * 10]);
+        tableIndex = window->idx;
+        func_020b3990(window->listState, data_ov007_021428e4[tableIndex * 10]);
     }
-    UiList_ConfigureGrid(o->w, o->w->h9e, (s16)t->n, 0);
-    k = o->idx;
-    v = data_ov007_021428e4[k * 10];
-    if (v > t->n) {
-        v = (s16)t->n;
+    UiList_ConfigureGrid(window->listState, window->listState->columnCount, (s16)record->valueCount, 0);
+    tableIndex = window->idx;
+    visibleRowCount = data_ov007_021428e4[tableIndex * 10];
+    if (visibleRowCount > record->valueCount) {
+        visibleRowCount = (s16)record->valueCount;
     }
-    UiList_SetVisibleRowCount(o->w, v);
-    if (t->n <= v) {
-        t->a = 0;
-    } else if (t->n - t->a < v) {
-        t->a = t->n - v;
+    UiList_SetVisibleRowCount(window->listState, visibleRowCount);
+    if (record->valueCount <= visibleRowCount) {
+        record->visibleColumnBaseIndex = 0;
+    } else if (record->valueCount - record->visibleColumnBaseIndex < visibleRowCount) {
+        record->visibleColumnBaseIndex = record->valueCount - visibleRowCount;
     }
-    if (t->b1 == 0xff) {
-        p = t->b;
+    if (record->selectionOffset == 0xff) {
+        selectedIndex = record->selectedValueIndex;
     } else {
-        p = (u16)(t->a + t->b1);
+        selectedIndex = (u16)(record->visibleColumnBaseIndex + record->selectionOffset);
     }
-    if (p >= t->n) {
-        p = (u16)(t->n - 1);
+    if (selectedIndex >= record->valueCount) {
+        selectedIndex = (u16)(record->valueCount - 1);
     }
-    t->b = p;
-    func_020b3be0(o->w, t->a, t->b, 0);
+    record->selectedValueIndex = selectedIndex;
+    func_020b3be0(window->listState, record->visibleColumnBaseIndex, record->selectedValueIndex, 0);
 }
