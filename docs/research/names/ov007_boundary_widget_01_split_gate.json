@@ -1,0 +1,41 @@
+{
+  "main": "0c461fa7d8b6d63682d558095c6ba9cb63b2bfc0",
+  "original_main": "a5ef7591165f6bc0bd285af35c94957eaedc6051",
+  "original_linked_baseline_sha256": "e5c2ddc2d1f58fec1377bc50f0a90e45fb0541a4ab52cbc8e932b6ea218800ca",
+  "split_expected_exports_sha256": "0c41656765164942ba3cb6b077b797a6944986bf29087130f091437e316d6153",
+  "fixture_sha256": "7c451048e84c796c1a7ebf3b917a5d9de8f1609d30f7f40a34b44a7c2bf7512d",
+  "install_sha256": "203bf714d8f33a8b044374453d5e91b0d421cebfde23cb9ed3fb0e2c7779c732",
+  "full_gate_sha256": "d4c89bc4db1c80dea03e852198350e907860b617fc30a6a8d86a68805a2fc01a",
+  "pre_alias_pins": {
+    "approved_table": "d1b00d268d926e790dd76a0c0e152e8e3f3d95a186ee2d2324b1b1b694355e8d",
+    "semantic_review": "35232b1abd53c17d840f1902a3fcdf2b40f78e35628be42d1ae58078d1d97e6c",
+    "installed_dsd": "887fd9f4173d076f2ece6fe84ac05322673fad7ee870d9b6b94f411345cfb1ff",
+    "intermediate_rom": "6b927720d2f9a7ce10f84312cd14feed1f1cb0f6af7ceb6a69f006dba4845639"
+  },
+  "bounds": {
+    "gMenuWidgetPanelVisibilityPresets": {
+      "before_alias": "data_ov007_021424d0",
+      "address": "021424d0",
+      "size": "000000f0",
+      "nm_type": "N"
+    },
+    "gMenuWidgetThresholdFailureResultCodes": {
+      "before_alias": "data_ov007_021425c0",
+      "address": "021425c0",
+      "size": "00000006",
+      "nm_type": "N"
+    },
+    "gMenuWidgetOptionalTextSuffixMessageIds": {
+      "before_alias": "data_ov007_021425ea",
+      "address": "021425ea",
+      "size": "0000000e",
+      "nm_type": "N"
+    },
+    "gMenuWidgetListViewportElementIds": {
+      "before_alias": "data_ov007_021425f8",
+      "address": "021425f8",
+      "size": "00000006",
+      "nm_type": "N"
+    }
+  }
+}

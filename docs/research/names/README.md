@@ -1029,3 +1029,10 @@ three sources with scoped and global edits matched after both.
 [Scope map](ov007_boundary_widget_01_scope_map.tsv)
 [Scope review](ov007_boundary_widget_01_scope_verdict.json)
 [Alias application receipt](ov007_boundary_widget_01_alias_apply.json)
+
+The final ROM build at `0c461fa7` matches the original byte for byte.
+The gate verified 44 source hashes, 17 function extents, and 487 tracked
+data exports. The four named split segments retained their exact linked
+bounds. The scope inventory counted 11,208 primary bindings in 75 maps.
+[Combined ROM verification](ov007_boundary_widget_01_full_gate.json)
+[Final split bounds](ov007_boundary_widget_01_split_gate.json)
