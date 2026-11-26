@@ -1,0 +1,9 @@
+Focused field audit PASS: all108 proposed fields across34 record parents are supported unchanged. An independent source-token ARM32 calculation matches every declared offset, bit offset, width, array extent, declaration identity and signedness. This is the field component of the review; B1 owns full229-binding reconstruction and final integration approval.
+
+Original and post-global16 native/declaration receipts were rehashed. All536 declaration observations are byte-identical; the six changed owner sources independently equal the exact30-global word projection, with ten unchanged owners. No compiler, native, rebind or cache work was run.
+
+The only finding is satisfied by mandatory phase_alias_precision.json (b3eb401ab0aa1ba6ac0a5830209746684da1c988f8a5b27746c7c7edb8d2a6f4). ProcessTask's private h5f0→messageId view has three state32 message writes and one state25 constructor read. The same physical u16 at+0x5f0 is also written/read as choice/0xff/0 by the state24 helper. Preserve that additive qualification; no global message-only invariant or arbitrary-entry initialization guarantee is established.
+
+Signed one-bit selectable, signed query/group bytes, signed counters and callback results retain their exact representation. The complete16-pointer slot array and four-byte ID array are supported whole fields; broader arrays/tails remain raw. List column count is at0x9e. Tile coordinates use getter outputs one and three; the optional middle height output is skipped. Callback signatures, partial views, raw flags/modes, narrowing and original readiness/null quirks remain unchanged.
+
+See proofs.json for all108 individual keep decisions, source/receipt pins and numeric_spans.json. No field-name correction, map change or open blocker remains. Retain the mandatory phase precision alongside this focused receipt.

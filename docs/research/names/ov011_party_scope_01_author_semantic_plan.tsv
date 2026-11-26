@@ -1,0 +1,230 @@
+function_symbol	scope	old	new	evidence
+PartyMenu_ApplyAbilityGroupSelection	type	Item	PartyMenuAbilityGroupRowAccess	Private per-file access type for this proved operation; exact field order, omitted spans, signedness and callback prototypes remain unchanged.
+PartyMenu_ApplyAbilityGroupSelection	type	Obj	PartyMenuListChildAccess	Private per-file access type for this proved operation; exact field order, omitted spans, signedness and callback prototypes remain unchanged.
+PartyMenu_ApplyAbilityGroupSelection	type	Self	PartyMenuAbilityGroupWindowAccess	Private per-file access type for this proved operation; exact field order, omitted spans, signedness and callback prototypes remain unchanged.
+PartyMenu_ApplyAbilityGroupSelection	local:PartyMenu_ApplyAbilityGroupSelection:line42	it	groupRow	Selected row address is p218[msg->w8], checked before the group-id mutation; no index validation is added.
+PartyMenu_ApplyAbilityGroupSelection	local:PartyMenu_ApplyAbilityGroupSelection:line43	p	groupLabelElement	UiElement_FindById returns element0x10, passed to UiText_SetString for the group label.
+PartyMenu_ApplyAbilityGroupSelection	field:Msg.w8	w8	rowIndex	Whole u32 input selects the group row; no accepted-domain guarantee or bounds check.
+PartyMenu_ApplyAbilityGroupSelection	field:Self.o	o	listChild	Four-byte pointer at7c matches common initializer34744 list-child slot; its signed b9 field stays raw.
+PartyMenu_ApplyAbilityGroupSelection	field:Self.p218	p218	groupRows	Whole pointer is the base for the selected ability-group row; pointee extent remains unclaimed.
+PartyMenu_ApplyAbilityGroupSelection	field:Item.f25	f25	selectable	Existing signed one-bit value gates the selection mutation; exact truthiness/-1 representation retained, no gameplay rule inferred.
+PartyMenu_BuildAbilityRows	type	Ent	PartyMenuAbilityDisplayRowAccess	Private per-file access type for this proved operation; exact field order, omitted spans, signedness and callback prototypes remain unchanged.
+PartyMenu_BuildAbilityRows	type	Src	PartyMenuAbilitySourceRowAccess	Private per-file access type for this proved operation; exact field order, omitted spans, signedness and callback prototypes remain unchanged.
+PartyMenu_BuildAbilityRows	type	M	PartyMenuAbilityQueryBits	Private per-file access type for this proved operation; exact field order, omitted spans, signedness and callback prototypes remain unchanged.
+PartyMenu_BuildAbilityRows	type	In	PartyMenuAbilityContextAccess	Private per-file access type for this proved operation; exact field order, omitted spans, signedness and callback prototypes remain unchanged.
+PartyMenu_BuildAbilityRows	type	Self	PartyMenuAbilityWindowAccess	Private per-file access type for this proved operation; exact field order, omitted spans, signedness and callback prototypes remain unchanged.
+PartyMenu_BuildAbilityRows	param:PartyMenu_BuildAbilityRows	a	abilityGroupId	Stored into the signed low8 query field; original u8-to-signed-bitfield conversion is retained.
+PartyMenu_BuildAbilityRows	param:PartyMenu_BuildAbilityRows	out1	outMessageId	Optional u16 output receives the computed message ID; conditional writes and narrowing are unchanged.
+PartyMenu_BuildAbilityRows	param:PartyMenu_BuildAbilityRows	out2	outSelectionIndex	Optional output receives0 or the matching row index only in the existing special-view/id path; other paths may leave it untouched.
+PartyMenu_BuildAbilityRows	local:PartyMenu_BuildAbilityRows:line60	m	query	Four-byte query word passed to Unit_BuildAbilityRows; raw mode bits and unused middle bytes remain raw.
+PartyMenu_BuildAbilityRows	local:PartyMenu_BuildAbilityRows:line61	loc	progressDivisor	Unchanged output operand supplies the value cached into a byte and used as the percent divisor; no initialized/nonzero guarantee.
+PartyMenu_BuildAbilityRows	local:PartyMenu_BuildAbilityRows:line62	p	sourceRows	Temporary0x200-byte allocation is the output buffer for at most0x3f eight-byte source rows; capacity and heap calls unchanged.
+PartyMenu_BuildAbilityRows	local:PartyMenu_BuildAbilityRows:line63	x1c	messageId	Computed u16 message ID passed to the optional output; no text or title contents inferred.
+PartyMenu_BuildAbilityRows	local:PartyMenu_BuildAbilityRows:line64	id	selectedAbilityId	Zero default or current property0x28/0x29 value, matched against source-row ability IDs; no validity guarantee.
+PartyMenu_BuildAbilityRows	local:PartyMenu_BuildAbilityRows:line65	tab	rowStorage	Existing container base whose display-row view begins at+0x84; prefix/overall owner extent is not named.
+PartyMenu_BuildAbilityRows	local:PartyMenu_BuildAbilityRows:line66	src	sourceRow	Current eight-byte source row from Unit_BuildAbilityRows.
+PartyMenu_BuildAbilityRows	local:PartyMenu_BuildAbilityRows:line67	e	displayRow	Current twelve-byte display row written after the optional leading row.
+PartyMenu_BuildAbilityRows	local:PartyMenu_BuildAbilityRows:line68	o	unit	Selected entry forwarded unchanged to Unit_GetProperty and both ability APIs.
+PartyMenu_BuildAbilityRows	local:PartyMenu_BuildAbilityRows:line71	r	progressByte	Nullable result is dereferenced once as a u8 progress value; integer/pointer declaration mismatch is unchanged.
+PartyMenu_BuildAbilityRows	local:PartyMenu_BuildAbilityRows:line72	h4	abilityId	Whole u16 display/source ability ID passed to the progress resolver.
+PartyMenu_BuildAbilityRows	local:PartyMenu_BuildAbilityRows:line73	h6	entryIndex	Whole u16 source entry index passed to the progress resolver.
+PartyMenu_BuildAbilityRows	local:PartyMenu_BuildAbilityRows:line128	v	progressValue	Exact u8 progress value promoted to s32 for high-bit and low-seven-bit arithmetic.
+PartyMenu_BuildAbilityRows	field:Ent.h4	h4	abilityId	Whole u16 copied from source abilityId.
+PartyMenu_BuildAbilityRows	field:Ent.h6	h6	entryIndex	Whole u16 copied from source entryIndex.
+PartyMenu_BuildAbilityRows	field:Ent.lo	lo	progressDivisor	Whole8-bit cached divisor from the unchanged progress output operand; truncation remains.
+PartyMenu_BuildAbilityRows	field:Ent.mid	mid	progressPercent	Whole8-bit result receives100 on high-bit path or low7*100/divisor; no saturation or valid-divisor promise.
+PartyMenu_BuildAbilityRows	field:Ent.b16	b16	progressHighBitSet	One-bit field is cleared with the row buffer and set only when the read progress byte has0x80; no broader completion policy.
+PartyMenu_BuildAbilityRows	field:Src.h0	h0	abilityId	Numeric offset0/u16 matches the certified Unit_BuildAbilityRows output row.
+PartyMenu_BuildAbilityRows	field:Src.h2	h2	entryIndex	Numeric offset2/u16 matches the certified source-row entry index.
+PartyMenu_BuildAbilityRows	field:M.lo	lo	abilityGroupId	Signed8-bit query selector matches certified AbilityListQueryView; other query bits stay raw.
+PartyMenu_BuildAbilityRows	field:In.h5ec	h5ec	viewCode	Whole u16 context selector also dispatched by ProcessViewRequest; values remain raw.
+PartyMenu_BuildAbilityRows	field:Self.in	in	context	Whole context pointer supplied by the common initializer at84.
+PartyMenu_BuildAbilityRows	field:Self.w208	w208	abilityListMode	Whole u32 selector drives the existing0x60-relative query branches; no named enum or input repair.
+PartyMenu_BuildAbilityRows	field:Self.tab	tab	rowStorage	Whole pointer to existing display-row container; no header/array/tail extent asserted.
+PartyMenu_CreateContext	type	G	PartyMenuContextAccess	Private per-file access type for this proved operation; exact field order, omitted spans, signedness and callback prototypes remain unchanged.
+PartyMenu_CreateContext	param:PartyMenu_CreateContext	a	taskAddress	ProcessTask passes its task pointer through the existing u32 declaration; no prototype repair.
+PartyMenu_CreateContext	local:PartyMenu_CreateContext:line24	g	context	Allocated/cleared0x624 context published as gPartyMenu.
+PartyMenu_CreateContext	field:G.w0	w0	taskAddress	Whole32-bit task address from the caller, later used through context task pointer by HandleListMessage.
+PartyMenu_CreateContext	field:G.wcc	wcc	menuObjectId	Signed32-bit ID initialized-1 and used by ProcessTask/ViewRequest with Obj state/current/destroy APIs.
+PartyMenu_FreeContext	type	G	PartyMenuContextReleaseAccess	Private context release view; fieldw4 remains raw because its producer/domain is not established here.
+PartyMenu_GetAbilityGroupSelector	type	Self	PartyMenuAbilitySelectorAccess	Private per-file access type for this proved operation; exact field order, omitted spans, signedness and callback prototypes remain unchanged.
+PartyMenu_GetAbilityGroupSelector	local:PartyMenu_GetAbilityGroupSelector:line13	o	unit	Selected entry is forwarded unchanged to Unit_GetProperty.
+PartyMenu_GetAbilityGroupSelector	local:PartyMenu_GetAbilityGroupSelector:line14	r	groupSelector	Return byte selected from properties, literal0x56, request field or default0; no enum/domain inference.
+PartyMenu_GetAbilityGroupSelector	field:Self.w204	w204	requestArgument0	Whole first dispatcher argument is used as the group-selector source only in mode5, then narrowed to u8; high-bit meaning is not inferred.
+PartyMenu_GetAbilityGroupSelector	field:Self.w208	w208	abilityListMode	Whole u32 raw0x60-relative branch selector; no subtype naming.
+PartyMenu_GetSelectedEntry	type	Obj	PartyMenuSelectionContextAccess	Private per-file access type for this proved operation; exact field order, omitted spans, signedness and callback prototypes remain unchanged.
+PartyMenu_GetSelectedEntry	local:PartyMenu_GetSelectedEntry:line9	o	context	Four-byte parent+84 context pointer; null guard behavior unchanged.
+PartyMenu_GetSelectedEntry	field:Obj.p6c	p6c	selectedEntryRecord	Whole pointer at context+6c supplies the first entry pointer; no wider array ownership or null-object guarantee.
+PartyMenu_GetSlotObject	type	Self	PartyMenuSlotContextAccess	Private per-file access type for this proved operation; exact field order, omitted spans, signedness and callback prototypes remain unchanged.
+PartyMenu_GetSlotObject	field:Self.p88	p88	slotObjects	Entire16-pointer field is addressed by the explicitly clamped0..15 input; null/alias behavior unchanged.
+PartyMenu_HandleBankedListMessage	type	Slot	PartyMenuBankedRowAccess	Private per-file access type for this proved operation; exact field order, omitted spans, signedness and callback prototypes remain unchanged.
+PartyMenu_HandleBankedListMessage	type	Fl	PartyMenuBankedSelectionBits	Private per-file access type for this proved operation; exact field order, omitted spans, signedness and callback prototypes remain unchanged.
+PartyMenu_HandleBankedListMessage	type	St	PartyMenuBankedListStateAccess	Private per-file access type for this proved operation; exact field order, omitted spans, signedness and callback prototypes remain unchanged.
+PartyMenu_HandleBankedListMessage	type	Sub	PartyMenuBankedListChildAccess	Private per-file access type for this proved operation; exact field order, omitted spans, signedness and callback prototypes remain unchanged.
+PartyMenu_HandleBankedListMessage	type	F84	PartyMenuBankedContextAccess	Private per-file access type for this proved operation; exact field order, omitted spans, signedness and callback prototypes remain unchanged.
+PartyMenu_HandleBankedListMessage	type	Obj	PartyMenuBankedWindowAccess	Private per-file access type for this proved operation; exact field order, omitted spans, signedness and callback prototypes remain unchanged.
+PartyMenu_HandleBankedListMessage	param:PartyMenu_HandleBankedListMessage	o	window	Current registered message-callback object; declared Obj pointer preserved.
+PartyMenu_HandleBankedListMessage	param:PartyMenu_HandleBankedListMessage	m	msg	Existing message pointer; all raw event IDs and partial message contents retained.
+PartyMenu_HandleBankedListMessage	local:PartyMenu_HandleBankedListMessage:line154	st	listState	Existing window+218 state pointer; no collection extent inferred.
+PartyMenu_HandleBankedListMessage	local:PartyMenu_HandleBankedListMessage:line218	a	pressedInputBits	Pad_GetPressed result, including existing touch-triggered overwrites.
+PartyMenu_HandleBankedListMessage	local:PartyMenu_HandleBankedListMessage:line219	b	repeatInputBits	Pad_GetRepeat result, including existing synthetic0x10 overwrite.
+PartyMenu_HandleBankedListMessage	local:PartyMenu_HandleBankedListMessage:line220	c	heldInputBits	Unchanged Pad_GetHeld result.
+PartyMenu_HandleBankedListMessage	local:PartyMenu_HandleBankedListMessage:line221	d	touchFlags	Raw Touch_GetFlags result; all bit masks stay numeric.
+PartyMenu_HandleBankedListMessage	local:PartyMenu_HandleBankedListMessage:line222	e	touchHitIndex	Certified3ac3c returns the hit-rectangle index or-1; no bank/tab subtype is inferred.
+PartyMenu_HandleBankedListMessage	local:PartyMenu_HandleBankedListMessage:line267	q	callbackResult	Result of the optional window-result callback; exact zero/nonzero branch retained.
+PartyMenu_HandleBankedListMessage	local:PartyMenu_HandleBankedListMessage:line283	s2	currentListState	Local alias of window+218 inside this block.
+PartyMenu_HandleBankedListMessage	local:PartyMenu_HandleBankedListMessage:line285	sb	listBytes	Byte view of the current list child for the original selected-index expression.
+PartyMenu_HandleBankedListMessage	local:PartyMenu_HandleBankedListMessage:line286	v	selectedRowIndex	Original row-major expression or0 indexes the bank order array without added bounds checks.
+PartyMenu_HandleBankedListMessage	local:PartyMenu_HandleBankedListMessage:line287	p	itemIdPointer	Only this guarded mode0 path forwards the dereferenced row value to the equipment-preview API.
+PartyMenu_HandleBankedListMessage	local:PartyMenu_HandleBankedListMessage:line330	r	callbackResult	Existing event callback result is returned or branches on2.
+PartyMenu_HandleBankedListMessage	local:PartyMenu_HandleBankedListMessage:line341	e	selectedRow	Indexed bank slot selected through the unchanged order array.
+PartyMenu_HandleBankedListMessage	local:PartyMenu_HandleBankedListMessage:line421	s2	currentListState	Separate inner-scope alias of the same list-state pointer.
+PartyMenu_HandleBankedListMessage	local:PartyMenu_HandleBankedListMessage:line423	p	rowValuePointer	Opaque u16 selected-row value consumed by the existing function; no item subtype asserted for this branch.
+PartyMenu_HandleBankedListMessage	field:St.bank	bank	activeBankIndex	Signed8-bit bank selector used to index banks; original unchecked/sentinel behavior retained.
+PartyMenu_HandleBankedListMessage	field:Obj.sub	sub	listChild	Four-byte list child at7c passed to list/input/hit-test APIs.
+PartyMenu_HandleBankedListMessage	field:Obj.f84	f84	context	Whole common-initializer context pointer at84.
+PartyMenu_HandleBankedListMessage	field:Obj.st	st	listState	Whole pointer at218 supplies existing banked-list state.
+PartyMenu_HandleBankedListMessage	field:Obj.h200	h200	repeatInputBits	Whole u16 cache of repeat mask, including original narrowing.
+PartyMenu_HandleBankedListMessage	field:Obj.h202	h202	pressedInputBits	Whole u16 cache of pressed mask, including original narrowing.
+PartyMenu_HandleBankedListMessage	field:Obj.h212	h212	messageId	Whole u16 forwarded to certified message-window constructor.
+PartyMenu_HandleBankedListMessage	field:Obj.f1f4	f1f4	messageWindowIdBytes	All four declared bytes are read/written as the existing32-bit window ID; no type change.
+PartyMenu_HandleBankedListMessage	field:Obj.f1f8	f1f8	choiceMode	Whole word controls choice-index versus generic-result behavior in PollWindowInput; no parser subtype inferred.
+PartyMenu_HandleBankedListMessage	field:Obj.b211	b211	windowResult	Whole byte receives existing3/0xff/choice values; not guaranteed to be a valid choice.
+PartyMenu_HandleBankedListMessage	field:Obj.f1f0	f1f0	windowResultCallback	Whole callback pointer invoked with this window and the existing result byte; u32 argument/s32 return ABI stays exact.
+PartyMenu_HandleBankedListMessage	field:Obj.f1dc	f1dc	destroyMessageCallback	Called on message2 before common teardown; no guarantee the callback itself frees anything.
+PartyMenu_HandleBankedListMessage	field:F84.h5ec	h5ec	viewCode	Whole u16 selector shared with the certified context dispatcher.
+PartyMenu_HandleBankedListMessage	field:F84.w5f8	w5f8	viewArgument1	Whole request word staged to child+208 by ProcessViewRequest; raw encoded value unchanged.
+PartyMenu_HandleBankedListMessage	field:F84.w5fc	w5fc	viewArgument2	Whole request word staged to child+20c; raw value/current-view save unchanged.
+PartyMenu_HandleBankedListMessage	field:F84.h600	h600	requestedViewCode	Whole u16 desired view copied by ProcessTask into the next dispatcher selector.
+PartyMenu_HandleBankedListMessage	field:F84.b603	b603	savedTaskState	Whole byte restored through the task resume-state path; no enum labels or range guarantee.
+PartyMenu_HandleEquipmentMessage	type	P6	PartyMenuUnitEntryAccess	Private per-file access type for this proved operation; exact field order, omitted spans, signedness and callback prototypes remain unchanged.
+PartyMenu_HandleEquipmentMessage	type	Ctx	PartyMenuEquipmentContextAccess	Private per-file access type for this proved operation; exact field order, omitted spans, signedness and callback prototypes remain unchanged.
+PartyMenu_HandleEquipmentMessage	type	Self	PartyMenuEquipmentWindowAccess	Private per-file access type for this proved operation; exact field order, omitted spans, signedness and callback prototypes remain unchanged.
+PartyMenu_HandleEquipmentMessage	local:PartyMenu_HandleEquipmentMessage:line83	o	unit	Selected-entry first pointer passed to equipment-list APIs.
+PartyMenu_HandleEquipmentMessage	local:PartyMenu_HandleEquipmentMessage:line84	r4	detailView	Raw result of ItemInfo_GetDetailView; exact comparison with2 retained.
+PartyMenu_HandleEquipmentMessage	local:PartyMenu_HandleEquipmentMessage:line108	r4	pressedInputBits	Separate inner u32 Pad_GetPressed value including touch overwrite.
+PartyMenu_HandleEquipmentMessage	field:P6.o	o	unit	Complete first pointer of the selected-entry view; original void pointer type retained.
+PartyMenu_HandleEquipmentMessage	field:Ctx.p6c	p6c	selectedEntryRecord	Whole context pointer at6c; surrounding collection extents remain raw.
+PartyMenu_HandleEquipmentMessage	field:Ctx.h5ec	h5ec	viewCode	Whole u16 selector used by the context dispatcher.
+PartyMenu_HandleEquipmentMessage	field:Ctx.w5f8	w5f8	viewArgument1	Complete request word forwarded at dispatch; no item-only global domain claim.
+PartyMenu_HandleEquipmentMessage	field:Ctx.w5fc	w5fc	viewArgument2	Complete request word forwarded at dispatch; exact saved view code retained.
+PartyMenu_HandleEquipmentMessage	field:Ctx.h600	h600	requestedViewCode	Whole u16 desired view consumed by ProcessTask.
+PartyMenu_HandleEquipmentMessage	field:Self.ctx	ctx	context	Whole pointer taken from the unchanged incoming context indirection.
+PartyMenu_HandleEquipmentMessage	field:Self.h	h	messageWindowId	Signed32-bit message-window handle/result slot; original-1 and Poll behavior unchanged.
+PartyMenu_HandleEquipmentMessage	field:Self.h84	h84	choiceMode	Whole word passed as the original nonzero choice-output gate.
+PartyMenu_HandleEquipmentMessage	field:Self.lo	lo	selectedItemId	All16 declared bits passed to ItemInfo comparison item APIs; no validity/ownership guarantee.
+PartyMenu_HandleEquipmentMessage	field:Self.b98	b98	windowResult	Whole byte written by PollWindowInput and compared with0 on the existing path.
+PartyMenu_HandleEquipmentMessage	field:Self.st	st	phase	Raw u8 equipment-window switch state; no enum/state sequencing changes.
+PartyMenu_HandleEquipmentMessage	field:Self.b9a	b9a	phaseDelayCounter	Signed8-bit counter used only in phase5; decrements on the existing ready path, no frame/time unit promised.
+PartyMenu_HandleListMessage	type	Rec	PartyMenuListChildAccess	Private per-file access type for this proved operation; exact field order, omitted spans, signedness and callback prototypes remain unchanged.
+PartyMenu_HandleListMessage	type	In	PartyMenuListContextAccess	Private per-file access type for this proved operation; exact field order, omitted spans, signedness and callback prototypes remain unchanged.
+PartyMenu_HandleListMessage	type	Self	PartyMenuListWindowAccess	Private per-file access type for this proved operation; exact field order, omitted spans, signedness and callback prototypes remain unchanged.
+PartyMenu_HandleListMessage	local:PartyMenu_HandleListMessage:line118	a	pressedInputBits	Original Pad_GetPressed and touch overwrite.
+PartyMenu_HandleListMessage	local:PartyMenu_HandleListMessage:line119	b	repeatInputBits	Original Pad_GetRepeat mask.
+PartyMenu_HandleListMessage	local:PartyMenu_HandleListMessage:line120	c	heldInputBits	Original Pad_GetHeld mask.
+PartyMenu_HandleListMessage	local:PartyMenu_HandleListMessage:line121	d	touchFlags	Raw Touch_GetFlags mask.
+PartyMenu_HandleListMessage	local:PartyMenu_HandleListMessage:line164	r	callbackResult	Optional window-result callback result.
+PartyMenu_HandleListMessage	local:PartyMenu_HandleListMessage:line165	m	selectionEvent	Only existing eventId/rowIndex words are initialized; w0 remains uninitialized/raw.
+PartyMenu_HandleListMessage	local:PartyMenu_HandleListMessage:line206	r	callbackResult	Separate event callback result; signed comparison and early return unchanged.
+PartyMenu_HandleListMessage	field:Rec.h9e	h9e	columnCount	Numeric offset9e/16bits matches certified UiList_ConfigureGrid columnCount, not its9c rowCount.
+PartyMenu_HandleListMessage	field:In.p0	p0	task	Whole task pointer at context0 originates in CreateContext and writes task word2 through the existing u32 pointer view.
+PartyMenu_HandleListMessage	field:Self.rec	rec	listChild	Whole list pointer at7c; no viewport, raw-coordinate or flag repair.
+PartyMenu_HandleListMessage	field:Self.in	in	context	Whole common context pointer at84.
+PartyMenu_HandleListMessage	field:Self.cb1dc	cb1dc	destroyMessageCallback	Existing message2 callback pointer; exact callback ABI and teardown order unchanged.
+PartyMenu_HandleListMessage	field:Self.cb1f0	cb1f0	windowResultCallback	Existing callback taking the stored u8 result, with exact s32 return type.
+PartyMenu_HandleListMessage	field:Self.w1f4	w1f4	messageWindowId	Whole signed32-bit stored message-window ID.
+PartyMenu_HandleListMessage	field:Self.w1f8	w1f8	choiceMode	Whole word forwarded to PollWindowInput; no parser/domain claim.
+PartyMenu_HandleListMessage	field:Self.b211	b211	windowResult	Whole u8 result from the existing poller.
+PartyMenu_HandleListMessage	field:Self.h200	h200	repeatInputBits	Whole u16 cached repeat mask; narrowing retained.
+PartyMenu_HandleListMessage	field:Self.b1fd	b1fd	selectionEventResult	Whole signed8-bit cached callback result; truncation and zero checks unchanged.
+PartyMenu_HandleListMessage	field:Msg.w4	w4	eventId	Whole second message word selects the existing0x8000-relative event branch.
+PartyMenu_HandleListMessage	field:Msg.w8	w8	rowIndex	Whole third word of the synthetic indexed list event; no index bounds guarantee.
+PartyMenu_HandlePreviewListMessage	type	Rec	PartyMenuPreviewContextAccess	Private per-file access type for this proved operation; exact field order, omitted spans, signedness and callback prototypes remain unchanged.
+PartyMenu_HandlePreviewListMessage	type	Map	PartyMenuListChildAccess	Private per-file access type for this proved operation; exact field order, omitted spans, signedness and callback prototypes remain unchanged.
+PartyMenu_HandlePreviewListMessage	type	Self	PartyMenuPreviewWindowAccess	Private per-file access type for this proved operation; exact field order, omitted spans, signedness and callback prototypes remain unchanged.
+PartyMenu_HandlePreviewListMessage	param:PartyMenu_HandlePreviewListMessage	m	msg	Original message pointer; all raw IDs and callback ABI preserved.
+PartyMenu_HandlePreviewListMessage	local:PartyMenu_HandlePreviewListMessage:line91	r	callbackResult	Shared local stores only the two existing callback return values.
+PartyMenu_HandlePreviewListMessage	local:PartyMenu_HandlePreviewListMessage:line113	st	selectionEvent	Existing synthetic event initializes only second/third words; first word stays raw/uninitialized.
+PartyMenu_HandlePreviewListMessage	local:PartyMenu_HandlePreviewListMessage:line114	w	selectedRowIndex	Unchanged selected-index expression or0.
+PartyMenu_HandlePreviewListMessage	local:PartyMenu_HandlePreviewListMessage:line146	mp	listChild	Inner alias of the same list-child pointer, not a new object.
+PartyMenu_HandlePreviewListMessage	field:Map.h9e	h9e	columnCount	Numeric9e/u16-width field matches the certified list column count (signed s16 declaration retained).
+PartyMenu_HandlePreviewListMessage	field:Self.map	map	listChild	Whole list pointer at7c; no ownership or collection extent claim.
+PartyMenu_HandlePreviewListMessage	field:Self.rec	rec	context	Whole context pointer at84.
+PartyMenu_HandlePreviewListMessage	field:Self.f1dc	f1dc	destroyMessageCallback	Existing message2 callback; exact void(Self*) declaration retained.
+PartyMenu_HandlePreviewListMessage	field:Self.f1f0	f1f0	windowResultCallback	Existing optional callback receives the same stored byte and window pointer.
+PartyMenu_HandlePreviewListMessage	field:Self.w1f4	w1f4	messageWindowId	Whole signed32-bit poller handle slot.
+PartyMenu_HandlePreviewListMessage	field:Self.w1f8	w1f8	choiceMode	Whole signed32-bit choice-output gate; original signed prototype stays exact.
+PartyMenu_HandlePreviewListMessage	field:Self.b211	b211	windowResult	Whole u8 poller result.
+PartyMenu_HandlePreviewListMessage	field:Self.h212	h212	messageId	Whole u16 passed to message constructor.
+PartyMenu_HandlePreviewListMessage	field:Self.w208	w208	requestArgument1	Whole incoming dispatcher word at208; uses may truncate to u16 and remain unchanged.
+PartyMenu_HandlePreviewListMessage	field:Self.w20c	w20c	requestArgument2	Whole incoming dispatcher word at20c; original-1 test unchanged.
+PartyMenu_HandlePreviewListMessage	field:Msg.w4	w4	eventId	Whole second message word selects event branches.
+PartyMenu_HandlePreviewListMessage	field:Msg.w8	w8	rowIndex	Whole third indexed-event word; synthetic w0 remains raw.
+PartyMenu_PollWindowInput	type	Self	PartyMenuWindowIdAccess	Private per-file access type for this proved operation; exact field order, omitted spans, signedness and callback prototypes remain unchanged.
+PartyMenu_PollWindowInput	param:PartyMenu_PollWindowInput	c	choiceMode	Existing nonzero gate suppresses manual close in state3 and permits choice/0xff writes in states7/9; no new Boolean type/domain guarantee.
+PartyMenu_PollWindowInput	local:PartyMenu_PollWindowInput:line15	r	pressedInputBits	Pad input or literal1 from Touch flags; exact mask3 test retained.
+PartyMenu_PollWindowInput	field:Self.w0	w0	windowId	Whole signed32-bit Obj API lookup/destroy ID; no pooled-UI handle or lifetime guarantee.
+PartyMenu_PreviewEquipmentItem	type	Self	PartyMenuEquipmentPreviewAccess	Private per-file access type for this proved operation; exact field order, omitted spans, signedness and callback prototypes remain unchanged.
+PartyMenu_PreviewEquipmentItem	local:PartyMenu_PreviewEquipmentItem:line18	o	unit	Selected entry copied as the existing equipment source, with original null guard.
+PartyMenu_PreviewEquipmentItem	local:PartyMenu_PreviewEquipmentItem:line19	buf	equipmentIds	Entire five-u16 local is filled by the ten-byte equipment snapshot, optionally replaces one slot and is passed to preview.
+PartyMenu_PreviewEquipmentItem	field:Self.w204	w204	equipmentSlot	Whole signed32-bit index compared with0..4; original unmatched-index behavior preserved.
+PartyMenu_PreviewEquipmentSelection	type	Item	PartyMenuBankedSlotAccess	Private per-file access type for this proved operation; exact field order, omitted spans, signedness and callback prototypes remain unchanged.
+PartyMenu_PreviewEquipmentSelection	type	Ent	PartyMenuEquipmentBankAccess	Private per-file access type for this proved operation; exact field order, omitted spans, signedness and callback prototypes remain unchanged.
+PartyMenu_PreviewEquipmentSelection	type	Tab	PartyMenuBankedSelectionAccess	Private per-file access type for this proved operation; exact field order, omitted spans, signedness and callback prototypes remain unchanged.
+PartyMenu_PreviewEquipmentSelection	type	Self	PartyMenuEquipmentSelectionAccess	Private per-file access type for this proved operation; exact field order, omitted spans, signedness and callback prototypes remain unchanged.
+PartyMenu_PreviewEquipmentSelection	param:PartyMenu_PreviewEquipmentSelection	v	previewItemId	Whole u16 value substitutes the selected equipment slot only on the existing mode0/nonempty-bank path.
+PartyMenu_PreviewEquipmentSelection	local:PartyMenu_PreviewEquipmentSelection:line39	t	listState	Existing banked-list state pointer; raw mode and array extents retained.
+PartyMenu_PreviewEquipmentSelection	local:PartyMenu_PreviewEquipmentSelection:line40	o	unit	Existing selected-entry equipment source; original missing null guard retained.
+PartyMenu_PreviewEquipmentSelection	local:PartyMenu_PreviewEquipmentSelection:line41	e	bank	Current signed bank index selects this view before the mode check; no bounds validation added.
+PartyMenu_PreviewEquipmentSelection	local:PartyMenu_PreviewEquipmentSelection:line42	buf	equipmentIds	Whole ten-byte/five-u16 equipment snapshot passed to preview; all conditional replacement behavior remains exact.
+PartyMenu_PreviewEquipmentSelection	field:Tab.cur	cur	activeBankIndex	Whole signed8-bit bank selector; no bounds/sentinel repair.
+PartyMenu_PreviewEquipmentSelection	field:Tab.b2	b2	equipmentSlot	Whole u8 compared with the five equipment positions only in mode0; no meaning inferred for other modes.
+PartyMenu_PreviewEquipmentSelection	field:Self.tab	tab	listState	Whole4-byte banked-list pointer; no declared array tail is named.
+PartyMenu_ProcessTask	type	Fl	PartyMenuContextFlags	Private per-file access type for this proved operation; exact field order, omitted spans, signedness and callback prototypes remain unchanged.
+PartyMenu_ProcessTask	type	Sub	PartyMenuEntryAccess	Private per-file access type for this proved operation; exact field order, omitted spans, signedness and callback prototypes remain unchanged.
+PartyMenu_ProcessTask	type	G	PartyMenuTaskContextAccess	Private per-file access type for this proved operation; exact field order, omitted spans, signedness and callback prototypes remain unchanged.
+PartyMenu_ProcessTask	type	Task	PartyMenuTaskStateAccess	Private per-file access type for this proved operation; exact field order, omitted spans, signedness and callback prototypes remain unchanged.
+PartyMenu_ProcessTask	local:PartyMenu_ProcessTask:line180	g	context	Existing local alias of gPartyMenu; initialization and control order unchanged.
+PartyMenu_ProcessTask	local:PartyMenu_ProcessTask:line182	a	pressedInputBits	Pad result with existing touch/cursor overwrites.
+PartyMenu_ProcessTask	local:PartyMenu_ProcessTask:line181	b	repeatInputBits	Only Pad_GetRepeat low0x300 mask is stored as u16.
+PartyMenu_ProcessTask	local:PartyMenu_ProcessTask:line183	c	touchFlags	Raw Touch_GetFlags result.
+PartyMenu_ProcessTask	local:PartyMenu_ProcessTask:line184	sC	cursorTileX	Certified MapCursor_GetTilePosition first output is tileX; signed16 storage and caller u8 cast remain unchanged.
+PartyMenu_ProcessTask	local:PartyMenu_ProcessTask:line184	sA	cursorTileY	Certified getter third output is tileY (second is height and deliberately skipped).
+PartyMenu_ProcessTask	local:PartyMenu_ProcessTask:line184	s8_	cursorScreenX	First screen-position output is used as hit rectangle left-axis center.
+PartyMenu_ProcessTask	local:PartyMenu_ProcessTask:line184	s6	cursorScreenY	Second screen-position output is used as hit rectangle top-axis center.
+PartyMenu_ProcessTask	local:PartyMenu_ProcessTask:line185	x5	touchX	First valid Touch_GetPos byte used as horizontal hit coordinate.
+PartyMenu_ProcessTask	local:PartyMenu_ProcessTask:line185	x4	touchY	Second valid Touch_GetPos byte used as vertical hit coordinate.
+PartyMenu_ProcessTask	local:PartyMenu_ProcessTask:line186	q	tileEntry	Result of the exact tile-coordinate lookup e7b4, with original null/selected-entry comparisons.
+PartyMenu_ProcessTask	local:PartyMenu_ProcessTask:line470	in	insideCursorRect	Existing inclusive rectangle-test result; boundary comparisons/order unchanged.
+PartyMenu_ProcessTask	field:Sub.b6e	b6e	tileX	Whole byte compared with the certified first tileX output by e7b4; no tile-domain or signedness repair.
+PartyMenu_ProcessTask	field:Sub.b6f	b6f	tileY	Whole byte compared with the certified third tileY output by e7b4; no world-Z inference.
+PartyMenu_ProcessTask	field:G.p6c	p6c	selectedEntryRecord	Whole observed context pointer at6c; broad overlapping item[0x180] and tab[25] access models stay raw.
+PartyMenu_ProcessTask	field:G.fcc	fcc	menuObjectId	Whole signed32-bit Obj API ID; -1 convention and all calls retained.
+PartyMenu_ProcessTask	field:G.fd0	fd0	messageWindowId	Whole signed32-bit message-window result stored/polled by address.
+PartyMenu_ProcessTask	field:G.h5ec	h5ec	viewCode	Whole u16 dispatched by ProcessViewRequest.
+PartyMenu_ProcessTask	field:G.h5ee	h5ee	requestedViewCode	Whole u16 staged into the next view code; raw values remain numeric.
+PartyMenu_ProcessTask	field:G.h5f0	h5f0	messageId	Whole u16 passed to the certified message-window constructor.
+PartyMenu_ProcessTask	field:G.f5f4	f5f4	viewArgument0	Whole raw request word forwarded into child+204.
+PartyMenu_ProcessTask	field:G.f5f8	f5f8	viewArgument1	Whole raw request word forwarded into child+208.
+PartyMenu_ProcessTask	field:G.f5fc	f5fc	viewArgument2	Whole raw request word forwarded into child+20c.
+PartyMenu_ProcessTask	field:G.b602	b602	resumeTaskState	Whole u8 loaded into task state on existing transitions; no enum/range assumptions.
+PartyMenu_ProcessTask	field:G.b603	b603	savedTaskState	Whole byte stores/restores the prior task state through the view-return path.
+PartyMenu_ProcessTask	field:G.b60e	b60e	transitionDelayCounter	Signed byte decremented only in state49 after the existing readiness tests; no frame/time units.
+PartyMenu_ProcessTask	field:G.f61c	f61c	auxiliaryTask	Whole32-bit Task_Create result; certified41014 callback kills that task and clears the context slot. Signed declared type retained.
+PartyMenu_ProcessTask	field:Task.st	st	state	Whole signed task-state word at+8; all raw state numbers and sequencing unchanged.
+PartyMenu_ProcessViewRequest	type	Obj	PartyMenuViewWindowAccess	Private per-file access type for this proved operation; exact field order, omitted spans, signedness and callback prototypes remain unchanged.
+PartyMenu_ProcessViewRequest	type	Self	PartyMenuViewContextAccess	Private per-file access type for this proved operation; exact field order, omitted spans, signedness and callback prototypes remain unchanged.
+PartyMenu_ProcessViewRequest	local:PartyMenu_ProcessViewRequest:line45	p	configuredWindow	Slot object receiving all three staged request words before the existing open helper.
+PartyMenu_ProcessViewRequest	local:PartyMenu_ProcessViewRequest:line46	q	slotWindow	Separate local for direct slot-window cases; types and show/configure order unchanged.
+PartyMenu_ProcessViewRequest	local:PartyMenu_ProcessViewRequest:line140	x	argument0	Whole raw staging value for the corresponding dispatcher argument; original reverse declaration/read order is unchanged.
+PartyMenu_ProcessViewRequest	local:PartyMenu_ProcessViewRequest:line140	y	argument1	Whole raw staging value for the corresponding dispatcher argument; original reverse declaration/read order is unchanged.
+PartyMenu_ProcessViewRequest	local:PartyMenu_ProcessViewRequest:line140	z	argument2	Whole raw staging value for the corresponding dispatcher argument; original reverse declaration/read order is unchanged.
+PartyMenu_ProcessViewRequest	field:Obj.w204	w204	requestArgument0	Whole first raw word received from context viewArgument0.
+PartyMenu_ProcessViewRequest	field:Obj.w208	w208	requestArgument1	Whole second raw word received from context viewArgument1.
+PartyMenu_ProcessViewRequest	field:Obj.w20c	w20c	requestArgument2	Whole third raw word received from context viewArgument2.
+PartyMenu_ProcessViewRequest	field:Self.wcc	wcc	menuObjectId	Whole signed Obj API ID; -1 and state5 branches retained.
+PartyMenu_ProcessViewRequest	field:Self.h5ec	h5ec	viewCode	Whole raw view selector controlling the existing slot dispatch.
+PartyMenu_ProcessViewRequest	field:Self.h5ee	h5ee	requestedViewCode	Whole u16 next selector used by task orchestration.
+PartyMenu_ProcessViewRequest	field:Self.w5f4	w5f4	viewArgument0	Whole request value copied to child+204; mixed subtype encoding stays raw.
+PartyMenu_ProcessViewRequest	field:Self.w5f8	w5f8	viewArgument1	Whole request value copied to child+208.
+PartyMenu_ProcessViewRequest	field:Self.w5fc	w5fc	viewArgument2	Whole request value copied to child+20c.

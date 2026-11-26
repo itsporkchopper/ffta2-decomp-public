@@ -1,0 +1,4172 @@
+{
+  "status": "PASS_INDEPENDENT_SOURCE_DECLARED_ARM32_LAYOUT_CROSSCHECK_NO_COMPILER",
+  "selected_fields": 108,
+  "selected_parents": 34,
+  "fields": [
+    {
+      "owner": "PartyMenu_ApplyAbilityGroupSelection",
+      "record": "Msg",
+      "name": "w8",
+      "new": "rowIndex",
+      "span": {
+        "name": "w8",
+        "offset": 8,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 69
+      }
+    },
+    {
+      "owner": "PartyMenu_ApplyAbilityGroupSelection",
+      "record": "Self",
+      "name": "o",
+      "new": "listChild",
+      "span": {
+        "name": "o",
+        "offset": 124,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 354
+      }
+    },
+    {
+      "owner": "PartyMenu_ApplyAbilityGroupSelection",
+      "record": "Self",
+      "name": "p218",
+      "new": "groupRows",
+      "span": {
+        "name": "p218",
+        "offset": 536,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 395
+      }
+    },
+    {
+      "owner": "PartyMenu_ApplyAbilityGroupSelection",
+      "record": "Item",
+      "name": "f25",
+      "new": "selectable",
+      "span": {
+        "name": "f25",
+        "offset": 8,
+        "bit_offset": 25,
+        "width_bits": 1,
+        "declaration_offset": 193
+      }
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityRows",
+      "record": "Ent",
+      "name": "h4",
+      "new": "abilityId",
+      "span": {
+        "name": "h4",
+        "offset": 4,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 83
+      }
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityRows",
+      "record": "Ent",
+      "name": "h6",
+      "new": "entryIndex",
+      "span": {
+        "name": "h6",
+        "offset": 6,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 95
+      }
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityRows",
+      "record": "Ent",
+      "name": "lo",
+      "new": "progressDivisor",
+      "span": {
+        "name": "lo",
+        "offset": 8,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 107
+      }
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityRows",
+      "record": "Ent",
+      "name": "mid",
+      "new": "progressPercent",
+      "span": {
+        "name": "mid",
+        "offset": 8,
+        "bit_offset": 8,
+        "width_bits": 8,
+        "declaration_offset": 123
+      }
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityRows",
+      "record": "Ent",
+      "name": "b16",
+      "new": "progressHighBitSet",
+      "span": {
+        "name": "b16",
+        "offset": 8,
+        "bit_offset": 16,
+        "width_bits": 1,
+        "declaration_offset": 140
+      }
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityRows",
+      "record": "Src",
+      "name": "h0",
+      "new": "abilityId",
+      "span": {
+        "name": "h0",
+        "offset": 0,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 216
+      }
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityRows",
+      "record": "Src",
+      "name": "h2",
+      "new": "entryIndex",
+      "span": {
+        "name": "h2",
+        "offset": 2,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 228
+      }
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityRows",
+      "record": "M",
+      "name": "lo",
+      "new": "abilityGroupId",
+      "span": {
+        "name": "lo",
+        "offset": 0,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 366
+      }
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityRows",
+      "record": "In",
+      "name": "h5ec",
+      "new": "viewCode",
+      "span": {
+        "name": "h5ec",
+        "offset": 1516,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 520
+      }
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityRows",
+      "record": "Self",
+      "name": "in",
+      "new": "context",
+      "span": {
+        "name": "in",
+        "offset": 132,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 577
+      }
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityRows",
+      "record": "Self",
+      "name": "w208",
+      "new": "abilityListMode",
+      "span": {
+        "name": "w208",
+        "offset": 520,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 617
+      }
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityRows",
+      "record": "Self",
+      "name": "tab",
+      "new": "rowStorage",
+      "span": {
+        "name": "tab",
+        "offset": 536,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 661
+      }
+    },
+    {
+      "owner": "PartyMenu_CreateContext",
+      "record": "G",
+      "name": "w0",
+      "new": "taskAddress",
+      "span": {
+        "name": "w0",
+        "offset": 0,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 45
+      }
+    },
+    {
+      "owner": "PartyMenu_CreateContext",
+      "record": "G",
+      "name": "wcc",
+      "new": "menuObjectId",
+      "span": {
+        "name": "wcc",
+        "offset": 204,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 76
+      }
+    },
+    {
+      "owner": "PartyMenu_GetAbilityGroupSelector",
+      "record": "Self",
+      "name": "w204",
+      "new": "requestArgument0",
+      "span": {
+        "name": "w204",
+        "offset": 516,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 65
+      }
+    },
+    {
+      "owner": "PartyMenu_GetAbilityGroupSelector",
+      "record": "Self",
+      "name": "w208",
+      "new": "abilityListMode",
+      "span": {
+        "name": "w208",
+        "offset": 520,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 79
+      }
+    },
+    {
+      "owner": "PartyMenu_GetSelectedEntry",
+      "record": "Obj",
+      "name": "p6c",
+      "new": "selectedEntryRecord",
+      "span": {
+        "name": "p6c",
+        "offset": 108,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 66
+      }
+    },
+    {
+      "owner": "PartyMenu_GetSlotObject",
+      "record": "Self",
+      "name": "p88",
+      "new": "slotObjects",
+      "span": {
+        "name": "p88",
+        "offset": 136,
+        "bit_offset": 0,
+        "width_bits": 512,
+        "declaration_offset": 66
+      }
+    },
+    {
+      "owner": "PartyMenu_HandleBankedListMessage",
+      "record": "St",
+      "name": "bank",
+      "new": "activeBankIndex",
+      "span": {
+        "name": "bank",
+        "offset": 0,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 329
+      }
+    },
+    {
+      "owner": "PartyMenu_HandleBankedListMessage",
+      "record": "Obj",
+      "name": "sub",
+      "new": "listChild",
+      "span": {
+        "name": "sub",
+        "offset": 124,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 856
+      }
+    },
+    {
+      "owner": "PartyMenu_HandleBankedListMessage",
+      "record": "Obj",
+      "name": "f84",
+      "new": "context",
+      "span": {
+        "name": "f84",
+        "offset": 132,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 886
+      }
+    },
+    {
+      "owner": "PartyMenu_HandleBankedListMessage",
+      "record": "Obj",
+      "name": "st",
+      "new": "listState",
+      "span": {
+        "name": "st",
+        "offset": 536,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 1274
+      }
+    },
+    {
+      "owner": "PartyMenu_HandleBankedListMessage",
+      "record": "Obj",
+      "name": "h200",
+      "new": "repeatInputBits",
+      "span": {
+        "name": "h200",
+        "offset": 512,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 1163
+      }
+    },
+    {
+      "owner": "PartyMenu_HandleBankedListMessage",
+      "record": "Obj",
+      "name": "h202",
+      "new": "pressedInputBits",
+      "span": {
+        "name": "h202",
+        "offset": 514,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 1177
+      }
+    },
+    {
+      "owner": "PartyMenu_HandleBankedListMessage",
+      "record": "Obj",
+      "name": "h212",
+      "new": "messageId",
+      "span": {
+        "name": "h212",
+        "offset": 530,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 1232
+      }
+    },
+    {
+      "owner": "PartyMenu_HandleBankedListMessage",
+      "record": "Obj",
+      "name": "f1f4",
+      "new": "messageWindowIdBytes",
+      "span": {
+        "name": "f1f4",
+        "offset": 500,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 1103
+      }
+    },
+    {
+      "owner": "PartyMenu_HandleBankedListMessage",
+      "record": "Obj",
+      "name": "f1f8",
+      "new": "choiceMode",
+      "span": {
+        "name": "f1f8",
+        "offset": 504,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 1120
+      }
+    },
+    {
+      "owner": "PartyMenu_HandleBankedListMessage",
+      "record": "Obj",
+      "name": "b211",
+      "new": "windowResult",
+      "span": {
+        "name": "b211",
+        "offset": 529,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 1218
+      }
+    },
+    {
+      "owner": "PartyMenu_HandleBankedListMessage",
+      "record": "Obj",
+      "name": "f1f0",
+      "new": "windowResultCallback",
+      "span": {
+        "name": "f1f0",
+        "offset": 496,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 1077
+      }
+    },
+    {
+      "owner": "PartyMenu_HandleBankedListMessage",
+      "record": "Obj",
+      "name": "f1dc",
+      "new": "destroyMessageCallback",
+      "span": {
+        "name": "f1dc",
+        "offset": 476,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 972
+      }
+    },
+    {
+      "owner": "PartyMenu_HandleBankedListMessage",
+      "record": "F84",
+      "name": "h5ec",
+      "new": "viewCode",
+      "span": {
+        "name": "h5ec",
+        "offset": 1516,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 613
+      }
+    },
+    {
+      "owner": "PartyMenu_HandleBankedListMessage",
+      "record": "F84",
+      "name": "w5f8",
+      "new": "viewArgument1",
+      "span": {
+        "name": "w5f8",
+        "offset": 1528,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 655
+      }
+    },
+    {
+      "owner": "PartyMenu_HandleBankedListMessage",
+      "record": "F84",
+      "name": "w5fc",
+      "new": "viewArgument2",
+      "span": {
+        "name": "w5fc",
+        "offset": 1532,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 669
+      }
+    },
+    {
+      "owner": "PartyMenu_HandleBankedListMessage",
+      "record": "F84",
+      "name": "h600",
+      "new": "requestedViewCode",
+      "span": {
+        "name": "h600",
+        "offset": 1536,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 683
+      }
+    },
+    {
+      "owner": "PartyMenu_HandleBankedListMessage",
+      "record": "F84",
+      "name": "b603",
+      "new": "savedTaskState",
+      "span": {
+        "name": "b603",
+        "offset": 1539,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 712
+      }
+    },
+    {
+      "owner": "PartyMenu_HandleEquipmentMessage",
+      "record": "P6",
+      "name": "o",
+      "new": "unit",
+      "span": {
+        "name": "o",
+        "offset": 0,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 47
+      }
+    },
+    {
+      "owner": "PartyMenu_HandleEquipmentMessage",
+      "record": "Ctx",
+      "name": "p6c",
+      "new": "selectedEntryRecord",
+      "span": {
+        "name": "p6c",
+        "offset": 108,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 101
+      }
+    },
+    {
+      "owner": "PartyMenu_HandleEquipmentMessage",
+      "record": "Ctx",
+      "name": "h5ec",
+      "new": "viewCode",
+      "span": {
+        "name": "h5ec",
+        "offset": 1516,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 142
+      }
+    },
+    {
+      "owner": "PartyMenu_HandleEquipmentMessage",
+      "record": "Ctx",
+      "name": "w5f8",
+      "new": "viewArgument1",
+      "span": {
+        "name": "w5f8",
+        "offset": 1528,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 190
+      }
+    },
+    {
+      "owner": "PartyMenu_HandleEquipmentMessage",
+      "record": "Ctx",
+      "name": "w5fc",
+      "new": "viewArgument2",
+      "span": {
+        "name": "w5fc",
+        "offset": 1532,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 204
+      }
+    },
+    {
+      "owner": "PartyMenu_HandleEquipmentMessage",
+      "record": "Ctx",
+      "name": "h600",
+      "new": "requestedViewCode",
+      "span": {
+        "name": "h600",
+        "offset": 1536,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 218
+      }
+    },
+    {
+      "owner": "PartyMenu_HandleEquipmentMessage",
+      "record": "Self",
+      "name": "ctx",
+      "new": "context",
+      "span": {
+        "name": "ctx",
+        "offset": 124,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 409
+      }
+    },
+    {
+      "owner": "PartyMenu_HandleEquipmentMessage",
+      "record": "Self",
+      "name": "h",
+      "new": "messageWindowId",
+      "span": {
+        "name": "h",
+        "offset": 128,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 422
+      }
+    },
+    {
+      "owner": "PartyMenu_HandleEquipmentMessage",
+      "record": "Self",
+      "name": "h84",
+      "new": "choiceMode",
+      "span": {
+        "name": "h84",
+        "offset": 132,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 433
+      }
+    },
+    {
+      "owner": "PartyMenu_HandleEquipmentMessage",
+      "record": "Self",
+      "name": "lo",
+      "new": "selectedItemId",
+      "span": {
+        "name": "lo",
+        "offset": 140,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 459
+      }
+    },
+    {
+      "owner": "PartyMenu_HandleEquipmentMessage",
+      "record": "Self",
+      "name": "b98",
+      "new": "windowResult",
+      "span": {
+        "name": "b98",
+        "offset": 152,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 522
+      }
+    },
+    {
+      "owner": "PartyMenu_HandleEquipmentMessage",
+      "record": "Self",
+      "name": "st",
+      "new": "phase",
+      "span": {
+        "name": "st",
+        "offset": 153,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 534
+      }
+    },
+    {
+      "owner": "PartyMenu_HandleEquipmentMessage",
+      "record": "Self",
+      "name": "b9a",
+      "new": "phaseDelayCounter",
+      "span": {
+        "name": "b9a",
+        "offset": 154,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 545
+      }
+    },
+    {
+      "owner": "PartyMenu_HandleListMessage",
+      "record": "Rec",
+      "name": "h9e",
+      "new": "columnCount",
+      "span": {
+        "name": "h9e",
+        "offset": 158,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 92
+      }
+    },
+    {
+      "owner": "PartyMenu_HandleListMessage",
+      "record": "In",
+      "name": "p0",
+      "new": "task",
+      "span": {
+        "name": "p0",
+        "offset": 0,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 260
+      }
+    },
+    {
+      "owner": "PartyMenu_HandleListMessage",
+      "record": "Self",
+      "name": "rec",
+      "new": "listChild",
+      "span": {
+        "name": "rec",
+        "offset": 124,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 437
+      }
+    },
+    {
+      "owner": "PartyMenu_HandleListMessage",
+      "record": "Self",
+      "name": "in",
+      "new": "context",
+      "span": {
+        "name": "in",
+        "offset": 132,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 467
+      }
+    },
+    {
+      "owner": "PartyMenu_HandleListMessage",
+      "record": "Self",
+      "name": "cb1dc",
+      "new": "destroyMessageCallback",
+      "span": {
+        "name": "cb1dc",
+        "offset": 476,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 508
+      }
+    },
+    {
+      "owner": "PartyMenu_HandleListMessage",
+      "record": "Self",
+      "name": "cb1f0",
+      "new": "windowResultCallback",
+      "span": {
+        "name": "cb1f0",
+        "offset": 496,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 645
+      }
+    },
+    {
+      "owner": "PartyMenu_HandleListMessage",
+      "record": "Self",
+      "name": "w1f4",
+      "new": "messageWindowId",
+      "span": {
+        "name": "w1f4",
+        "offset": 500,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 673
+      }
+    },
+    {
+      "owner": "PartyMenu_HandleListMessage",
+      "record": "Self",
+      "name": "w1f8",
+      "new": "choiceMode",
+      "span": {
+        "name": "w1f8",
+        "offset": 504,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 687
+      }
+    },
+    {
+      "owner": "PartyMenu_HandleListMessage",
+      "record": "Self",
+      "name": "b211",
+      "new": "windowResult",
+      "span": {
+        "name": "b211",
+        "offset": 529,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 784
+      }
+    },
+    {
+      "owner": "PartyMenu_HandleListMessage",
+      "record": "Self",
+      "name": "h200",
+      "new": "repeatInputBits",
+      "span": {
+        "name": "h200",
+        "offset": 512,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 741
+      }
+    },
+    {
+      "owner": "PartyMenu_HandleListMessage",
+      "record": "Self",
+      "name": "b1fd",
+      "new": "selectionEventResult",
+      "span": {
+        "name": "b1fd",
+        "offset": 509,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 713
+      }
+    },
+    {
+      "owner": "PartyMenu_HandleListMessage",
+      "record": "Msg",
+      "name": "w4",
+      "new": "eventId",
+      "span": {
+        "name": "w4",
+        "offset": 4,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 345
+      }
+    },
+    {
+      "owner": "PartyMenu_HandleListMessage",
+      "record": "Msg",
+      "name": "w8",
+      "new": "rowIndex",
+      "span": {
+        "name": "w8",
+        "offset": 8,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 357
+      }
+    },
+    {
+      "owner": "PartyMenu_HandlePreviewListMessage",
+      "record": "Map",
+      "name": "h9e",
+      "new": "columnCount",
+      "span": {
+        "name": "h9e",
+        "offset": 158,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 195
+      }
+    },
+    {
+      "owner": "PartyMenu_HandlePreviewListMessage",
+      "record": "Self",
+      "name": "map",
+      "new": "listChild",
+      "span": {
+        "name": "map",
+        "offset": 124,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 429
+      }
+    },
+    {
+      "owner": "PartyMenu_HandlePreviewListMessage",
+      "record": "Self",
+      "name": "rec",
+      "new": "context",
+      "span": {
+        "name": "rec",
+        "offset": 132,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 460
+      }
+    },
+    {
+      "owner": "PartyMenu_HandlePreviewListMessage",
+      "record": "Self",
+      "name": "f1dc",
+      "new": "destroyMessageCallback",
+      "span": {
+        "name": "f1dc",
+        "offset": 476,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 504
+      }
+    },
+    {
+      "owner": "PartyMenu_HandlePreviewListMessage",
+      "record": "Self",
+      "name": "f1f0",
+      "new": "windowResultCallback",
+      "span": {
+        "name": "f1f0",
+        "offset": 496,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 609
+      }
+    },
+    {
+      "owner": "PartyMenu_HandlePreviewListMessage",
+      "record": "Self",
+      "name": "w1f4",
+      "new": "messageWindowId",
+      "span": {
+        "name": "w1f4",
+        "offset": 500,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 636
+      }
+    },
+    {
+      "owner": "PartyMenu_HandlePreviewListMessage",
+      "record": "Self",
+      "name": "w1f8",
+      "new": "choiceMode",
+      "span": {
+        "name": "w1f8",
+        "offset": 504,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 650
+      }
+    },
+    {
+      "owner": "PartyMenu_HandlePreviewListMessage",
+      "record": "Self",
+      "name": "b211",
+      "new": "windowResult",
+      "span": {
+        "name": "b211",
+        "offset": 529,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 749
+      }
+    },
+    {
+      "owner": "PartyMenu_HandlePreviewListMessage",
+      "record": "Self",
+      "name": "h212",
+      "new": "messageId",
+      "span": {
+        "name": "h212",
+        "offset": 530,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 763
+      }
+    },
+    {
+      "owner": "PartyMenu_HandlePreviewListMessage",
+      "record": "Self",
+      "name": "w208",
+      "new": "requestArgument1",
+      "span": {
+        "name": "w208",
+        "offset": 520,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 707
+      }
+    },
+    {
+      "owner": "PartyMenu_HandlePreviewListMessage",
+      "record": "Self",
+      "name": "w20c",
+      "new": "requestArgument2",
+      "span": {
+        "name": "w20c",
+        "offset": 524,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 721
+      }
+    },
+    {
+      "owner": "PartyMenu_HandlePreviewListMessage",
+      "record": "Msg",
+      "name": "w4",
+      "new": "eventId",
+      "span": {
+        "name": "w4",
+        "offset": 4,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 904
+      }
+    },
+    {
+      "owner": "PartyMenu_HandlePreviewListMessage",
+      "record": "Msg",
+      "name": "w8",
+      "new": "rowIndex",
+      "span": {
+        "name": "w8",
+        "offset": 8,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 916
+      }
+    },
+    {
+      "owner": "PartyMenu_PollWindowInput",
+      "record": "Self",
+      "name": "w0",
+      "new": "windowId",
+      "span": {
+        "name": "w0",
+        "offset": 0,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 45
+      }
+    },
+    {
+      "owner": "PartyMenu_PreviewEquipmentItem",
+      "record": "Self",
+      "name": "w204",
+      "new": "equipmentSlot",
+      "span": {
+        "name": "w204",
+        "offset": 516,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 65
+      }
+    },
+    {
+      "owner": "PartyMenu_PreviewEquipmentSelection",
+      "record": "Tab",
+      "name": "cur",
+      "new": "activeBankIndex",
+      "span": {
+        "name": "cur",
+        "offset": 0,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 237
+      }
+    },
+    {
+      "owner": "PartyMenu_PreviewEquipmentSelection",
+      "record": "Tab",
+      "name": "b2",
+      "new": "equipmentSlot",
+      "span": {
+        "name": "b2",
+        "offset": 2,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 259
+      }
+    },
+    {
+      "owner": "PartyMenu_PreviewEquipmentSelection",
+      "record": "Self",
+      "name": "tab",
+      "new": "listState",
+      "span": {
+        "name": "tab",
+        "offset": 536,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 366
+      }
+    },
+    {
+      "owner": "PartyMenu_ProcessTask",
+      "record": "Sub",
+      "name": "b6e",
+      "new": "tileX",
+      "span": {
+        "name": "b6e",
+        "offset": 110,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 296
+      }
+    },
+    {
+      "owner": "PartyMenu_ProcessTask",
+      "record": "Sub",
+      "name": "b6f",
+      "new": "tileY",
+      "span": {
+        "name": "b6f",
+        "offset": 111,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 308
+      }
+    },
+    {
+      "owner": "PartyMenu_ProcessTask",
+      "record": "G",
+      "name": "p6c",
+      "new": "selectedEntryRecord",
+      "span": {
+        "name": "p6c",
+        "offset": 108,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 382
+      }
+    },
+    {
+      "owner": "PartyMenu_ProcessTask",
+      "record": "G",
+      "name": "fcc",
+      "new": "menuObjectId",
+      "span": {
+        "name": "fcc",
+        "offset": 204,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 435
+      }
+    },
+    {
+      "owner": "PartyMenu_ProcessTask",
+      "record": "G",
+      "name": "fd0",
+      "new": "messageWindowId",
+      "span": {
+        "name": "fd0",
+        "offset": 208,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 448
+      }
+    },
+    {
+      "owner": "PartyMenu_ProcessTask",
+      "record": "G",
+      "name": "h5ec",
+      "new": "viewCode",
+      "span": {
+        "name": "h5ec",
+        "offset": 1516,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 489
+      }
+    },
+    {
+      "owner": "PartyMenu_ProcessTask",
+      "record": "G",
+      "name": "h5ee",
+      "new": "requestedViewCode",
+      "span": {
+        "name": "h5ee",
+        "offset": 1518,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 503
+      }
+    },
+    {
+      "owner": "PartyMenu_ProcessTask",
+      "record": "G",
+      "name": "h5f0",
+      "new": "messageId",
+      "span": {
+        "name": "h5f0",
+        "offset": 1520,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 517
+      }
+    },
+    {
+      "owner": "PartyMenu_ProcessTask",
+      "record": "G",
+      "name": "f5f4",
+      "new": "viewArgument0",
+      "span": {
+        "name": "f5f4",
+        "offset": 1524,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 549
+      }
+    },
+    {
+      "owner": "PartyMenu_ProcessTask",
+      "record": "G",
+      "name": "f5f8",
+      "new": "viewArgument1",
+      "span": {
+        "name": "f5f8",
+        "offset": 1528,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 563
+      }
+    },
+    {
+      "owner": "PartyMenu_ProcessTask",
+      "record": "G",
+      "name": "f5fc",
+      "new": "viewArgument2",
+      "span": {
+        "name": "f5fc",
+        "offset": 1532,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 577
+      }
+    },
+    {
+      "owner": "PartyMenu_ProcessTask",
+      "record": "G",
+      "name": "b602",
+      "new": "resumeTaskState",
+      "span": {
+        "name": "b602",
+        "offset": 1538,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 604
+      }
+    },
+    {
+      "owner": "PartyMenu_ProcessTask",
+      "record": "G",
+      "name": "b603",
+      "new": "savedTaskState",
+      "span": {
+        "name": "b603",
+        "offset": 1539,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 617
+      }
+    },
+    {
+      "owner": "PartyMenu_ProcessTask",
+      "record": "G",
+      "name": "b60e",
+      "new": "transitionDelayCounter",
+      "span": {
+        "name": "b60e",
+        "offset": 1550,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 705
+      }
+    },
+    {
+      "owner": "PartyMenu_ProcessTask",
+      "record": "G",
+      "name": "f61c",
+      "new": "auxiliaryTask",
+      "span": {
+        "name": "f61c",
+        "offset": 1564,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 768
+      }
+    },
+    {
+      "owner": "PartyMenu_ProcessTask",
+      "record": "Task",
+      "name": "st",
+      "new": "state",
+      "span": {
+        "name": "st",
+        "offset": 8,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 832
+      }
+    },
+    {
+      "owner": "PartyMenu_ProcessViewRequest",
+      "record": "Obj",
+      "name": "w204",
+      "new": "requestArgument0",
+      "span": {
+        "name": "w204",
+        "offset": 516,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 70
+      }
+    },
+    {
+      "owner": "PartyMenu_ProcessViewRequest",
+      "record": "Obj",
+      "name": "w208",
+      "new": "requestArgument1",
+      "span": {
+        "name": "w208",
+        "offset": 520,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 84
+      }
+    },
+    {
+      "owner": "PartyMenu_ProcessViewRequest",
+      "record": "Obj",
+      "name": "w20c",
+      "new": "requestArgument2",
+      "span": {
+        "name": "w20c",
+        "offset": 524,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 98
+      }
+    },
+    {
+      "owner": "PartyMenu_ProcessViewRequest",
+      "record": "Self",
+      "name": "wcc",
+      "new": "menuObjectId",
+      "span": {
+        "name": "wcc",
+        "offset": 204,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 169
+      }
+    },
+    {
+      "owner": "PartyMenu_ProcessViewRequest",
+      "record": "Self",
+      "name": "h5ec",
+      "new": "viewCode",
+      "span": {
+        "name": "h5ec",
+        "offset": 1516,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 211
+      }
+    },
+    {
+      "owner": "PartyMenu_ProcessViewRequest",
+      "record": "Self",
+      "name": "h5ee",
+      "new": "requestedViewCode",
+      "span": {
+        "name": "h5ee",
+        "offset": 1518,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 225
+      }
+    },
+    {
+      "owner": "PartyMenu_ProcessViewRequest",
+      "record": "Self",
+      "name": "w5f4",
+      "new": "viewArgument0",
+      "span": {
+        "name": "w5f4",
+        "offset": 1524,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 257
+      }
+    },
+    {
+      "owner": "PartyMenu_ProcessViewRequest",
+      "record": "Self",
+      "name": "w5f8",
+      "new": "viewArgument1",
+      "span": {
+        "name": "w5f8",
+        "offset": 1528,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 271
+      }
+    },
+    {
+      "owner": "PartyMenu_ProcessViewRequest",
+      "record": "Self",
+      "name": "w5fc",
+      "new": "viewArgument2",
+      "span": {
+        "name": "w5fc",
+        "offset": 1532,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 285
+      }
+    }
+  ],
+  "all_record_layouts": {
+    "PartyMenu_ApplyAbilityGroupSelection": {
+      "Msg": {
+        "size": 12,
+        "align": 4,
+        "fields": [
+          {
+            "name": "w0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 45
+          },
+          {
+            "name": "w4",
+            "offset": 4,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 57
+          },
+          {
+            "name": "w8",
+            "offset": 8,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 69
+          }
+        ]
+      },
+      "Item": {
+        "size": 12,
+        "align": 4,
+        "fields": [
+          {
+            "name": "w0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 106
+          },
+          {
+            "name": "h4",
+            "offset": 4,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 118
+          },
+          {
+            "name": "h6",
+            "offset": 6,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 130
+          },
+          {
+            "name": "id",
+            "offset": 8,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 142
+          },
+          {
+            "name": "pct",
+            "offset": 8,
+            "bit_offset": 16,
+            "width_bits": 8,
+            "declaration_offset": 159
+          },
+          {
+            "name": "f24",
+            "offset": 8,
+            "bit_offset": 24,
+            "width_bits": 1,
+            "declaration_offset": 176
+          },
+          {
+            "name": "f25",
+            "offset": 8,
+            "bit_offset": 25,
+            "width_bits": 1,
+            "declaration_offset": 193
+          },
+          {
+            "name": "rest",
+            "offset": 8,
+            "bit_offset": 26,
+            "width_bits": 6,
+            "declaration_offset": 210
+          }
+        ]
+      },
+      "Obj": {
+        "size": 186,
+        "align": 1,
+        "fields": [
+          {
+            "name": "pad0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 1480,
+            "declaration_offset": 253
+          },
+          {
+            "name": "b9",
+            "offset": 185,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 272
+          }
+        ]
+      },
+      "Self": {
+        "size": 540,
+        "align": 4,
+        "fields": [
+          {
+            "name": "pad0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 288,
+            "declaration_offset": 308
+          },
+          {
+            "name": "x24",
+            "offset": 36,
+            "bit_offset": 0,
+            "width_bits": 704,
+            "declaration_offset": 327
+          },
+          {
+            "name": "o",
+            "offset": 124,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 354
+          },
+          {
+            "name": "pad80",
+            "offset": 128,
+            "bit_offset": 0,
+            "width_bits": 3264,
+            "declaration_offset": 364
+          },
+          {
+            "name": "p218",
+            "offset": 536,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 395
+          }
+        ]
+      }
+    },
+    "PartyMenu_BuildAbilityRows": {
+      "Ent": {
+        "size": 12,
+        "align": 4,
+        "fields": [
+          {
+            "name": "w0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 71
+          },
+          {
+            "name": "h4",
+            "offset": 4,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 83
+          },
+          {
+            "name": "h6",
+            "offset": 6,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 95
+          },
+          {
+            "name": "lo",
+            "offset": 8,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 107
+          },
+          {
+            "name": "mid",
+            "offset": 8,
+            "bit_offset": 8,
+            "width_bits": 8,
+            "declaration_offset": 123
+          },
+          {
+            "name": "b16",
+            "offset": 8,
+            "bit_offset": 16,
+            "width_bits": 1,
+            "declaration_offset": 140
+          },
+          {
+            "name": "b17",
+            "offset": 8,
+            "bit_offset": 17,
+            "width_bits": 1,
+            "declaration_offset": 157
+          },
+          {
+            "name": "b18",
+            "offset": 8,
+            "bit_offset": 18,
+            "width_bits": 1,
+            "declaration_offset": 174
+          }
+        ]
+      },
+      "Src": {
+        "size": 8,
+        "align": 2,
+        "fields": [
+          {
+            "name": "h0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 216
+          },
+          {
+            "name": "h2",
+            "offset": 2,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 228
+          },
+          {
+            "name": "b4",
+            "offset": 4,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 239
+          },
+          {
+            "name": "pad5",
+            "offset": 5,
+            "bit_offset": 0,
+            "width_bits": 4,
+            "declaration_offset": 250
+          },
+          {
+            "name": "f4",
+            "offset": 5,
+            "bit_offset": 4,
+            "width_bits": 1,
+            "declaration_offset": 267
+          },
+          {
+            "name": "f5",
+            "offset": 5,
+            "bit_offset": 5,
+            "width_bits": 1,
+            "declaration_offset": 282
+          },
+          {
+            "name": "pad6",
+            "offset": 6,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 297
+          }
+        ]
+      },
+      "M": {
+        "size": 4,
+        "align": 4,
+        "fields": [
+          {
+            "name": "w",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 338
+          },
+          {
+            "name": "b",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 466,
+            "nested": [
+              {
+                "name": "lo",
+                "offset": 0,
+                "bit_offset": 0,
+                "width_bits": 8,
+                "declaration_offset": 366
+              },
+              {
+                "name": "mid",
+                "offset": 0,
+                "bit_offset": 8,
+                "width_bits": 8,
+                "declaration_offset": 386
+              },
+              {
+                "name": "pad16",
+                "offset": 0,
+                "bit_offset": 16,
+                "width_bits": 8,
+                "declaration_offset": 407
+              },
+              {
+                "name": "b24",
+                "offset": 0,
+                "bit_offset": 24,
+                "width_bits": 1,
+                "declaration_offset": 430
+              },
+              {
+                "name": "b25",
+                "offset": 0,
+                "bit_offset": 25,
+                "width_bits": 1,
+                "declaration_offset": 451
+              }
+            ]
+          }
+        ]
+      },
+      "In": {
+        "size": 1518,
+        "align": 2,
+        "fields": [
+          {
+            "name": "pad0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 12128,
+            "declaration_offset": 499
+          },
+          {
+            "name": "h5ec",
+            "offset": 1516,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 520
+          }
+        ]
+      },
+      "Self": {
+        "size": 540,
+        "align": 4,
+        "fields": [
+          {
+            "name": "pad0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 1056,
+            "declaration_offset": 557
+          },
+          {
+            "name": "in",
+            "offset": 132,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 577
+          },
+          {
+            "name": "pad88",
+            "offset": 136,
+            "bit_offset": 0,
+            "width_bits": 3072,
+            "declaration_offset": 588
+          },
+          {
+            "name": "w208",
+            "offset": 520,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 617
+          },
+          {
+            "name": "pad20c",
+            "offset": 524,
+            "bit_offset": 0,
+            "width_bits": 96,
+            "declaration_offset": 630
+          },
+          {
+            "name": "tab",
+            "offset": 536,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 661
+          }
+        ]
+      }
+    },
+    "PartyMenu_CreateContext": {
+      "G": {
+        "size": 1572,
+        "align": 4,
+        "fields": [
+          {
+            "name": "w0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 45
+          },
+          {
+            "name": "pad4",
+            "offset": 4,
+            "bit_offset": 0,
+            "width_bits": 1600,
+            "declaration_offset": 56
+          },
+          {
+            "name": "wcc",
+            "offset": 204,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 76
+          },
+          {
+            "name": "padd0",
+            "offset": 208,
+            "bit_offset": 0,
+            "width_bits": 10400,
+            "declaration_offset": 88
+          },
+          {
+            "name": "w5e4",
+            "offset": 1508,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 117
+          },
+          {
+            "name": "w5e8",
+            "offset": 1512,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 131
+          },
+          {
+            "name": "pad5ec",
+            "offset": 1516,
+            "bit_offset": 0,
+            "width_bits": 200,
+            "declaration_offset": 144
+          },
+          {
+            "name": "b605",
+            "offset": 1541,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 178
+          },
+          {
+            "name": "b606",
+            "offset": 1542,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 191
+          },
+          {
+            "name": "pad607",
+            "offset": 1543,
+            "bit_offset": 0,
+            "width_bits": 200,
+            "declaration_offset": 204
+          },
+          {
+            "name": "w620",
+            "offset": 1568,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 235
+          }
+        ]
+      }
+    },
+    "PartyMenu_FreeContext": {
+      "G": {
+        "size": 8,
+        "align": 4,
+        "fields": [
+          {
+            "name": "pad0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 44
+          },
+          {
+            "name": "w4",
+            "offset": 4,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 63
+          }
+        ]
+      }
+    },
+    "PartyMenu_GetAbilityGroupSelector": {
+      "Self": {
+        "size": 524,
+        "align": 4,
+        "fields": [
+          {
+            "name": "pad0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 4128,
+            "declaration_offset": 44
+          },
+          {
+            "name": "w204",
+            "offset": 516,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 65
+          },
+          {
+            "name": "w208",
+            "offset": 520,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 79
+          }
+        ]
+      }
+    },
+    "PartyMenu_GetSelectedEntry": {
+      "Obj": {
+        "size": 112,
+        "align": 4,
+        "fields": [
+          {
+            "name": "pad",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 864,
+            "declaration_offset": 44
+          },
+          {
+            "name": "p6c",
+            "offset": 108,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 66
+          }
+        ]
+      }
+    },
+    "PartyMenu_GetSlotObject": {
+      "Self": {
+        "size": 200,
+        "align": 4,
+        "fields": [
+          {
+            "name": "pad0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 1088,
+            "declaration_offset": 44
+          },
+          {
+            "name": "p88",
+            "offset": 136,
+            "bit_offset": 0,
+            "width_bits": 512,
+            "declaration_offset": 66
+          }
+        ]
+      }
+    },
+    "PartyMenu_HandleBankedListMessage": {
+      "Slot": {
+        "size": 16,
+        "align": 4,
+        "fields": [
+          {
+            "name": "a",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 46
+          },
+          {
+            "name": "b",
+            "offset": 4,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 57
+          },
+          {
+            "name": "c",
+            "offset": 8,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 68
+          },
+          {
+            "name": "f0",
+            "offset": 12,
+            "bit_offset": 0,
+            "width_bits": 1,
+            "declaration_offset": 79
+          },
+          {
+            "name": "f1",
+            "offset": 12,
+            "bit_offset": 1,
+            "width_bits": 1,
+            "declaration_offset": 95
+          }
+        ]
+      },
+      "Bank": {
+        "size": 2456,
+        "align": 4,
+        "fields": [
+          {
+            "name": "s",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 18432,
+            "declaration_offset": 138
+          },
+          {
+            "name": "order",
+            "offset": 2304,
+            "bit_offset": 0,
+            "width_bits": 1152,
+            "declaration_offset": 154
+          },
+          {
+            "name": "h990",
+            "offset": 2448,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 175
+          },
+          {
+            "name": "cur",
+            "offset": 2450,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 189
+          },
+          {
+            "name": "h994",
+            "offset": 2452,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 202
+          },
+          {
+            "name": "h996",
+            "offset": 2454,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 216
+          }
+        ]
+      },
+      "Fl": {
+        "size": 4,
+        "align": 4,
+        "fields": [
+          {
+            "name": "lo",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 256
+          },
+          {
+            "name": "mid",
+            "offset": 0,
+            "bit_offset": 8,
+            "width_bits": 8,
+            "declaration_offset": 272
+          },
+          {
+            "name": "f16",
+            "offset": 0,
+            "bit_offset": 16,
+            "width_bits": 1,
+            "declaration_offset": 289
+          }
+        ]
+      },
+      "St": {
+        "size": 20748,
+        "align": 4,
+        "fields": [
+          {
+            "name": "bank",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 329
+          },
+          {
+            "name": "n",
+            "offset": 1,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 342
+          },
+          {
+            "name": "b2",
+            "offset": 2,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 352
+          },
+          {
+            "name": "b3",
+            "offset": 3,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 363
+          },
+          {
+            "name": "pad4",
+            "offset": 4,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 374
+          },
+          {
+            "name": "h6",
+            "offset": 6,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 391
+          },
+          {
+            "name": "banks",
+            "offset": 8,
+            "bit_offset": 0,
+            "width_bits": 157184,
+            "declaration_offset": 404
+          },
+          {
+            "name": "pad",
+            "offset": 19656,
+            "bit_offset": 0,
+            "width_bits": 8704,
+            "declaration_offset": 421
+          },
+          {
+            "name": "fl",
+            "offset": 20744,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 440
+          }
+        ]
+      },
+      "Sub": {
+        "size": 200,
+        "align": 4,
+        "fields": [
+          {
+            "name": "pad",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 992,
+            "declaration_offset": 475
+          },
+          {
+            "name": "f7c",
+            "offset": 124,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 494
+          },
+          {
+            "name": "pad2",
+            "offset": 128,
+            "bit_offset": 0,
+            "width_bits": 544,
+            "declaration_offset": 506
+          },
+          {
+            "name": "w_c4_0",
+            "offset": 196,
+            "bit_offset": 0,
+            "width_bits": 5,
+            "declaration_offset": 533
+          },
+          {
+            "name": "f5",
+            "offset": 196,
+            "bit_offset": 5,
+            "width_bits": 1,
+            "declaration_offset": 553
+          }
+        ]
+      },
+      "F84": {
+        "size": 1572,
+        "align": 4,
+        "fields": [
+          {
+            "name": "pad",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 12128,
+            "declaration_offset": 593
+          },
+          {
+            "name": "h5ec",
+            "offset": 1516,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 613
+          },
+          {
+            "name": "pad2",
+            "offset": 1518,
+            "bit_offset": 0,
+            "width_bits": 80,
+            "declaration_offset": 626
+          },
+          {
+            "name": "w5f8",
+            "offset": 1528,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 655
+          },
+          {
+            "name": "w5fc",
+            "offset": 1532,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 669
+          },
+          {
+            "name": "h600",
+            "offset": 1536,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 683
+          },
+          {
+            "name": "pad3",
+            "offset": 1538,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 696
+          },
+          {
+            "name": "b603",
+            "offset": 1539,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 712
+          },
+          {
+            "name": "pad4",
+            "offset": 1540,
+            "bit_offset": 0,
+            "width_bits": 224,
+            "declaration_offset": 725
+          },
+          {
+            "name": "w620_0",
+            "offset": 1568,
+            "bit_offset": 0,
+            "width_bits": 11,
+            "declaration_offset": 754
+          },
+          {
+            "name": "f11",
+            "offset": 1568,
+            "bit_offset": 11,
+            "width_bits": 1,
+            "declaration_offset": 775
+          }
+        ]
+      },
+      "Obj": {
+        "size": 544,
+        "align": 4,
+        "fields": [
+          {
+            "name": "pad",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 992,
+            "declaration_offset": 836
+          },
+          {
+            "name": "sub",
+            "offset": 124,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 856
+          },
+          {
+            "name": "pad2",
+            "offset": 128,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 868
+          },
+          {
+            "name": "f84",
+            "offset": 132,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 886
+          },
+          {
+            "name": "f88",
+            "offset": 136,
+            "bit_offset": 0,
+            "width_bits": 2624,
+            "declaration_offset": 898
+          },
+          {
+            "name": "f1d0",
+            "offset": 464,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 927
+          },
+          {
+            "name": "pad3",
+            "offset": 468,
+            "bit_offset": 0,
+            "width_bits": 64,
+            "declaration_offset": 940
+          },
+          {
+            "name": "f1dc",
+            "offset": 476,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 972
+          },
+          {
+            "name": "f1e0",
+            "offset": 480,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 997
+          },
+          {
+            "name": "f1e4",
+            "offset": 484,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 1029
+          },
+          {
+            "name": "pad4",
+            "offset": 488,
+            "bit_offset": 0,
+            "width_bits": 64,
+            "declaration_offset": 1058
+          },
+          {
+            "name": "f1f0",
+            "offset": 496,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 1077
+          },
+          {
+            "name": "f1f4",
+            "offset": 500,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 1103
+          },
+          {
+            "name": "f1f8",
+            "offset": 504,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 1120
+          },
+          {
+            "name": "b1fc",
+            "offset": 508,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 1133
+          },
+          {
+            "name": "pad5",
+            "offset": 509,
+            "bit_offset": 0,
+            "width_bits": 24,
+            "declaration_offset": 1146
+          },
+          {
+            "name": "h200",
+            "offset": 512,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 1163
+          },
+          {
+            "name": "h202",
+            "offset": 514,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 1177
+          },
+          {
+            "name": "pad6",
+            "offset": 516,
+            "bit_offset": 0,
+            "width_bits": 104,
+            "declaration_offset": 1190
+          },
+          {
+            "name": "b211",
+            "offset": 529,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 1218
+          },
+          {
+            "name": "h212",
+            "offset": 530,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 1232
+          },
+          {
+            "name": "pad7",
+            "offset": 532,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 1245
+          },
+          {
+            "name": "st",
+            "offset": 536,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 1274
+          },
+          {
+            "name": "lo",
+            "offset": 540,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 1286
+          },
+          {
+            "name": "f8",
+            "offset": 540,
+            "bit_offset": 8,
+            "width_bits": 1,
+            "declaration_offset": 1302
+          },
+          {
+            "name": "f9",
+            "offset": 540,
+            "bit_offset": 9,
+            "width_bits": 1,
+            "declaration_offset": 1318
+          },
+          {
+            "name": "f10",
+            "offset": 540,
+            "bit_offset": 10,
+            "width_bits": 1,
+            "declaration_offset": 1334
+          },
+          {
+            "name": "f11",
+            "offset": 540,
+            "bit_offset": 11,
+            "width_bits": 1,
+            "declaration_offset": 1351
+          },
+          {
+            "name": "f12",
+            "offset": 540,
+            "bit_offset": 12,
+            "width_bits": 1,
+            "declaration_offset": 1368
+          },
+          {
+            "name": "f13",
+            "offset": 540,
+            "bit_offset": 13,
+            "width_bits": 1,
+            "declaration_offset": 1385
+          },
+          {
+            "name": "f14",
+            "offset": 540,
+            "bit_offset": 14,
+            "width_bits": 1,
+            "declaration_offset": 1402
+          },
+          {
+            "name": "f15",
+            "offset": 540,
+            "bit_offset": 15,
+            "width_bits": 1,
+            "declaration_offset": 1419
+          },
+          {
+            "name": "f16",
+            "offset": 540,
+            "bit_offset": 16,
+            "width_bits": 1,
+            "declaration_offset": 1436
+          },
+          {
+            "name": "f17",
+            "offset": 540,
+            "bit_offset": 17,
+            "width_bits": 1,
+            "declaration_offset": 1453
+          }
+        ]
+      },
+      "Msg": {
+        "size": 12,
+        "align": 4,
+        "fields": [
+          {
+            "name": "type",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 1487
+          },
+          {
+            "name": "sub",
+            "offset": 4,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 1497
+          },
+          {
+            "name": "idx",
+            "offset": 8,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 1506
+          }
+        ]
+      }
+    },
+    "PartyMenu_HandleEquipmentMessage": {
+      "P6": {
+        "size": 4,
+        "align": 4,
+        "fields": [
+          {
+            "name": "o",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 47
+          }
+        ]
+      },
+      "Ctx": {
+        "size": 1572,
+        "align": 4,
+        "fields": [
+          {
+            "name": "pad0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 864,
+            "declaration_offset": 81
+          },
+          {
+            "name": "p6c",
+            "offset": 108,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 101
+          },
+          {
+            "name": "pad70",
+            "offset": 112,
+            "bit_offset": 0,
+            "width_bits": 11232,
+            "declaration_offset": 113
+          },
+          {
+            "name": "h5ec",
+            "offset": 1516,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 142
+          },
+          {
+            "name": "pad5ee",
+            "offset": 1518,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 156
+          },
+          {
+            "name": "pad5f0",
+            "offset": 1520,
+            "bit_offset": 0,
+            "width_bits": 64,
+            "declaration_offset": 171
+          },
+          {
+            "name": "w5f8",
+            "offset": 1528,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 190
+          },
+          {
+            "name": "w5fc",
+            "offset": 1532,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 204
+          },
+          {
+            "name": "h600",
+            "offset": 1536,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 218
+          },
+          {
+            "name": "pad602",
+            "offset": 1538,
+            "bit_offset": 0,
+            "width_bits": 240,
+            "declaration_offset": 231
+          },
+          {
+            "name": "b0",
+            "offset": 1568,
+            "bit_offset": 0,
+            "width_bits": 1,
+            "declaration_offset": 262
+          },
+          {
+            "name": "b1",
+            "offset": 1568,
+            "bit_offset": 1,
+            "width_bits": 1,
+            "declaration_offset": 278
+          },
+          {
+            "name": "pad2",
+            "offset": 1568,
+            "bit_offset": 2,
+            "width_bits": 9,
+            "declaration_offset": 294
+          },
+          {
+            "name": "b11",
+            "offset": 1568,
+            "bit_offset": 11,
+            "width_bits": 1,
+            "declaration_offset": 312
+          },
+          {
+            "name": "pad12",
+            "offset": 1568,
+            "bit_offset": 12,
+            "width_bits": 1,
+            "declaration_offset": 329
+          },
+          {
+            "name": "b13",
+            "offset": 1568,
+            "bit_offset": 13,
+            "width_bits": 1,
+            "declaration_offset": 348
+          }
+        ]
+      },
+      "Self": {
+        "size": 160,
+        "align": 4,
+        "fields": [
+          {
+            "name": "pad",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 992,
+            "declaration_offset": 389
+          },
+          {
+            "name": "ctx",
+            "offset": 124,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 409
+          },
+          {
+            "name": "h",
+            "offset": 128,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 422
+          },
+          {
+            "name": "h84",
+            "offset": 132,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 433
+          },
+          {
+            "name": "w88",
+            "offset": 136,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 446
+          },
+          {
+            "name": "lo",
+            "offset": 140,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 459
+          },
+          {
+            "name": "hi",
+            "offset": 140,
+            "bit_offset": 16,
+            "width_bits": 16,
+            "declaration_offset": 476
+          },
+          {
+            "name": "w90",
+            "offset": 144,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 493
+          },
+          {
+            "name": "pad94",
+            "offset": 148,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 505
+          },
+          {
+            "name": "b98",
+            "offset": 152,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 522
+          },
+          {
+            "name": "st",
+            "offset": 153,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 534
+          },
+          {
+            "name": "b9a",
+            "offset": 154,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 545
+          },
+          {
+            "name": "pad9b",
+            "offset": 155,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 557
+          },
+          {
+            "name": "f0",
+            "offset": 156,
+            "bit_offset": 0,
+            "width_bits": 1,
+            "declaration_offset": 572
+          },
+          {
+            "name": "f1",
+            "offset": 156,
+            "bit_offset": 1,
+            "width_bits": 1,
+            "declaration_offset": 588
+          },
+          {
+            "name": "f2",
+            "offset": 156,
+            "bit_offset": 2,
+            "width_bits": 1,
+            "declaration_offset": 604
+          }
+        ]
+      }
+    },
+    "PartyMenu_HandleListMessage": {
+      "Rec": {
+        "size": 200,
+        "align": 4,
+        "fields": [
+          {
+            "name": "pad0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 1264,
+            "declaration_offset": 72
+          },
+          {
+            "name": "h9e",
+            "offset": 158,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 92
+          },
+          {
+            "name": "pad9",
+            "offset": 160,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 104
+          },
+          {
+            "name": "ha2",
+            "offset": 162,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 121
+          },
+          {
+            "name": "ha4",
+            "offset": 164,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 134
+          },
+          {
+            "name": "ha6",
+            "offset": 166,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 147
+          },
+          {
+            "name": "ha8",
+            "offset": 168,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 160
+          },
+          {
+            "name": "padaa",
+            "offset": 170,
+            "bit_offset": 0,
+            "width_bits": 208,
+            "declaration_offset": 172
+          },
+          {
+            "name": "pad5",
+            "offset": 196,
+            "bit_offset": 0,
+            "width_bits": 5,
+            "declaration_offset": 200
+          },
+          {
+            "name": "f5",
+            "offset": 196,
+            "bit_offset": 5,
+            "width_bits": 1,
+            "declaration_offset": 218
+          }
+        ]
+      },
+      "In": {
+        "size": 204,
+        "align": 4,
+        "fields": [
+          {
+            "name": "p0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 260
+          },
+          {
+            "name": "pad4",
+            "offset": 4,
+            "bit_offset": 0,
+            "width_bits": 1568,
+            "declaration_offset": 271
+          },
+          {
+            "name": "c8",
+            "offset": 200,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 297
+          }
+        ]
+      },
+      "Msg": {
+        "size": 12,
+        "align": 4,
+        "fields": [
+          {
+            "name": "w0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 333
+          },
+          {
+            "name": "w4",
+            "offset": 4,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 345
+          },
+          {
+            "name": "w8",
+            "offset": 8,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 357
+          }
+        ]
+      },
+      "Self": {
+        "size": 544,
+        "align": 4,
+        "fields": [
+          {
+            "name": "pad0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 992,
+            "declaration_offset": 416
+          },
+          {
+            "name": "rec",
+            "offset": 124,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 437
+          },
+          {
+            "name": "pad80",
+            "offset": 128,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 449
+          },
+          {
+            "name": "in",
+            "offset": 132,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 467
+          },
+          {
+            "name": "x88",
+            "offset": 136,
+            "bit_offset": 0,
+            "width_bits": 2720,
+            "declaration_offset": 478
+          },
+          {
+            "name": "cb1dc",
+            "offset": 476,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 508
+          },
+          {
+            "name": "pad1e0",
+            "offset": 480,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 531
+          },
+          {
+            "name": "cb1e4",
+            "offset": 484,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 552
+          },
+          {
+            "name": "cb1e8",
+            "offset": 488,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 586
+          },
+          {
+            "name": "cb1ec",
+            "offset": 492,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 612
+          },
+          {
+            "name": "cb1f0",
+            "offset": 496,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 645
+          },
+          {
+            "name": "w1f4",
+            "offset": 500,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 673
+          },
+          {
+            "name": "w1f8",
+            "offset": 504,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 687
+          },
+          {
+            "name": "b1fc",
+            "offset": 508,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 700
+          },
+          {
+            "name": "b1fd",
+            "offset": 509,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 713
+          },
+          {
+            "name": "h1fe",
+            "offset": 510,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 727
+          },
+          {
+            "name": "h200",
+            "offset": 512,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 741
+          },
+          {
+            "name": "pad202",
+            "offset": 514,
+            "bit_offset": 0,
+            "width_bits": 120,
+            "declaration_offset": 754
+          },
+          {
+            "name": "b211",
+            "offset": 529,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 784
+          },
+          {
+            "name": "pad212",
+            "offset": 530,
+            "bit_offset": 0,
+            "width_bits": 80,
+            "declaration_offset": 797
+          },
+          {
+            "name": "lo",
+            "offset": 540,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 828
+          },
+          {
+            "name": "f8",
+            "offset": 540,
+            "bit_offset": 8,
+            "width_bits": 1,
+            "declaration_offset": 844
+          },
+          {
+            "name": "pad9",
+            "offset": 540,
+            "bit_offset": 9,
+            "width_bits": 5,
+            "declaration_offset": 860
+          },
+          {
+            "name": "f14",
+            "offset": 540,
+            "bit_offset": 14,
+            "width_bits": 1,
+            "declaration_offset": 878
+          },
+          {
+            "name": "f15",
+            "offset": 540,
+            "bit_offset": 15,
+            "width_bits": 1,
+            "declaration_offset": 895
+          }
+        ]
+      }
+    },
+    "PartyMenu_HandlePreviewListMessage": {
+      "Rec": {
+        "size": 1572,
+        "align": 4,
+        "fields": [
+          {
+            "name": "pad0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 12544,
+            "declaration_offset": 44
+          },
+          {
+            "name": "f0",
+            "offset": 1568,
+            "bit_offset": 0,
+            "width_bits": 1,
+            "declaration_offset": 65
+          },
+          {
+            "name": "pad1",
+            "offset": 1568,
+            "bit_offset": 1,
+            "width_bits": 10,
+            "declaration_offset": 81
+          },
+          {
+            "name": "f11",
+            "offset": 1568,
+            "bit_offset": 11,
+            "width_bits": 1,
+            "declaration_offset": 100
+          },
+          {
+            "name": "f12",
+            "offset": 1568,
+            "bit_offset": 12,
+            "width_bits": 1,
+            "declaration_offset": 117
+          },
+          {
+            "name": "f13",
+            "offset": 1568,
+            "bit_offset": 13,
+            "width_bits": 1,
+            "declaration_offset": 134
+          }
+        ]
+      },
+      "Map": {
+        "size": 200,
+        "align": 4,
+        "fields": [
+          {
+            "name": "pad0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 1264,
+            "declaration_offset": 175
+          },
+          {
+            "name": "h9e",
+            "offset": 158,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 195
+          },
+          {
+            "name": "pada0",
+            "offset": 160,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 207
+          },
+          {
+            "name": "ha2",
+            "offset": 162,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 225
+          },
+          {
+            "name": "ha4",
+            "offset": 164,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 238
+          },
+          {
+            "name": "ha6",
+            "offset": 166,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 251
+          },
+          {
+            "name": "ha8",
+            "offset": 168,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 264
+          },
+          {
+            "name": "padaa",
+            "offset": 170,
+            "bit_offset": 0,
+            "width_bits": 208,
+            "declaration_offset": 276
+          },
+          {
+            "name": "pad",
+            "offset": 196,
+            "bit_offset": 0,
+            "width_bits": 5,
+            "declaration_offset": 304
+          },
+          {
+            "name": "b5",
+            "offset": 196,
+            "bit_offset": 5,
+            "width_bits": 1,
+            "declaration_offset": 321
+          }
+        ]
+      },
+      "Self": {
+        "size": 544,
+        "align": 4,
+        "fields": [
+          {
+            "name": "pad0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 992,
+            "declaration_offset": 408
+          },
+          {
+            "name": "map",
+            "offset": 124,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 429
+          },
+          {
+            "name": "pad80",
+            "offset": 128,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 441
+          },
+          {
+            "name": "rec",
+            "offset": 132,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 460
+          },
+          {
+            "name": "pad88",
+            "offset": 136,
+            "bit_offset": 0,
+            "width_bits": 2720,
+            "declaration_offset": 472
+          },
+          {
+            "name": "f1dc",
+            "offset": 476,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 504
+          },
+          {
+            "name": "pad1e0",
+            "offset": 480,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 526
+          },
+          {
+            "name": "f1e4",
+            "offset": 484,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 547
+          },
+          {
+            "name": "pad1e8",
+            "offset": 488,
+            "bit_offset": 0,
+            "width_bits": 64,
+            "declaration_offset": 576
+          },
+          {
+            "name": "f1f0",
+            "offset": 496,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 609
+          },
+          {
+            "name": "w1f4",
+            "offset": 500,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 636
+          },
+          {
+            "name": "w1f8",
+            "offset": 504,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 650
+          },
+          {
+            "name": "b1fc",
+            "offset": 508,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 663
+          },
+          {
+            "name": "pad1fd",
+            "offset": 509,
+            "bit_offset": 0,
+            "width_bits": 88,
+            "declaration_offset": 676
+          },
+          {
+            "name": "w208",
+            "offset": 520,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 707
+          },
+          {
+            "name": "w20c",
+            "offset": 524,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 721
+          },
+          {
+            "name": "pad210",
+            "offset": 528,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 734
+          },
+          {
+            "name": "b211",
+            "offset": 529,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 749
+          },
+          {
+            "name": "h212",
+            "offset": 530,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 763
+          },
+          {
+            "name": "pad214",
+            "offset": 532,
+            "bit_offset": 0,
+            "width_bits": 64,
+            "declaration_offset": 776
+          },
+          {
+            "name": "lo",
+            "offset": 540,
+            "bit_offset": 0,
+            "width_bits": 12,
+            "declaration_offset": 807
+          },
+          {
+            "name": "f12",
+            "offset": 540,
+            "bit_offset": 12,
+            "width_bits": 1,
+            "declaration_offset": 824
+          },
+          {
+            "name": "f13",
+            "offset": 540,
+            "bit_offset": 13,
+            "width_bits": 1,
+            "declaration_offset": 841
+          },
+          {
+            "name": "f14",
+            "offset": 540,
+            "bit_offset": 14,
+            "width_bits": 1,
+            "declaration_offset": 858
+          }
+        ]
+      },
+      "Msg": {
+        "size": 12,
+        "align": 4,
+        "fields": [
+          {
+            "name": "w0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 892
+          },
+          {
+            "name": "w4",
+            "offset": 4,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 904
+          },
+          {
+            "name": "w8",
+            "offset": 8,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 916
+          }
+        ]
+      }
+    },
+    "PartyMenu_PollWindowInput": {
+      "Self": {
+        "size": 4,
+        "align": 4,
+        "fields": [
+          {
+            "name": "w0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 45
+          }
+        ]
+      }
+    },
+    "PartyMenu_PreviewEquipmentItem": {
+      "Self": {
+        "size": 544,
+        "align": 4,
+        "fields": [
+          {
+            "name": "pad0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 4128,
+            "declaration_offset": 44
+          },
+          {
+            "name": "w204",
+            "offset": 516,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 65
+          },
+          {
+            "name": "pad208",
+            "offset": 520,
+            "bit_offset": 0,
+            "width_bits": 160,
+            "declaration_offset": 78
+          },
+          {
+            "name": "lo",
+            "offset": 540,
+            "bit_offset": 0,
+            "width_bits": 12,
+            "declaration_offset": 109
+          },
+          {
+            "name": "f12",
+            "offset": 540,
+            "bit_offset": 12,
+            "width_bits": 1,
+            "declaration_offset": 126
+          }
+        ]
+      }
+    },
+    "PartyMenu_PreviewEquipmentSelection": {
+      "Item": {
+        "size": 16,
+        "align": 4,
+        "fields": [
+          {
+            "name": "p",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 46
+          },
+          {
+            "name": "w4",
+            "offset": 4,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 57
+          },
+          {
+            "name": "w8",
+            "offset": 8,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 69
+          },
+          {
+            "name": "wc",
+            "offset": 12,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 81
+          }
+        ]
+      },
+      "Ent": {
+        "size": 2456,
+        "align": 4,
+        "fields": [
+          {
+            "name": "item",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 18432,
+            "declaration_offset": 120
+          },
+          {
+            "name": "idx",
+            "offset": 2304,
+            "bit_offset": 0,
+            "width_bits": 1152,
+            "declaration_offset": 139
+          },
+          {
+            "name": "cnt",
+            "offset": 2448,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 158
+          },
+          {
+            "name": "h992",
+            "offset": 2450,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 171
+          },
+          {
+            "name": "h994",
+            "offset": 2452,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 185
+          },
+          {
+            "name": "h996",
+            "offset": 2454,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 199
+          }
+        ]
+      },
+      "Tab": {
+        "size": 19656,
+        "align": 4,
+        "fields": [
+          {
+            "name": "cur",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 237
+          },
+          {
+            "name": "n",
+            "offset": 1,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 249
+          },
+          {
+            "name": "b2",
+            "offset": 2,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 259
+          },
+          {
+            "name": "b3",
+            "offset": 3,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 270
+          },
+          {
+            "name": "h4",
+            "offset": 4,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 282
+          },
+          {
+            "name": "h6",
+            "offset": 6,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 294
+          },
+          {
+            "name": "e",
+            "offset": 8,
+            "bit_offset": 0,
+            "width_bits": 157184,
+            "declaration_offset": 306
+          }
+        ]
+      },
+      "Self": {
+        "size": 540,
+        "align": 4,
+        "fields": [
+          {
+            "name": "pad0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 4288,
+            "declaration_offset": 344
+          },
+          {
+            "name": "tab",
+            "offset": 536,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 366
+          }
+        ]
+      }
+    },
+    "PartyMenu_ProcessTask": {
+      "Fl": {
+        "size": 4,
+        "align": 4,
+        "fields": [
+          {
+            "name": "b0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 1,
+            "declaration_offset": 45
+          },
+          {
+            "name": "b1",
+            "offset": 0,
+            "bit_offset": 1,
+            "width_bits": 1,
+            "declaration_offset": 61
+          },
+          {
+            "name": "b2",
+            "offset": 0,
+            "bit_offset": 2,
+            "width_bits": 1,
+            "declaration_offset": 77
+          },
+          {
+            "name": "b3",
+            "offset": 0,
+            "bit_offset": 3,
+            "width_bits": 1,
+            "declaration_offset": 93
+          },
+          {
+            "name": "b4",
+            "offset": 0,
+            "bit_offset": 4,
+            "width_bits": 1,
+            "declaration_offset": 109
+          },
+          {
+            "name": "b5",
+            "offset": 0,
+            "bit_offset": 5,
+            "width_bits": 1,
+            "declaration_offset": 125
+          },
+          {
+            "name": "b6",
+            "offset": 0,
+            "bit_offset": 6,
+            "width_bits": 1,
+            "declaration_offset": 141
+          },
+          {
+            "name": "b7",
+            "offset": 0,
+            "bit_offset": 7,
+            "width_bits": 1,
+            "declaration_offset": 157
+          },
+          {
+            "name": "b8",
+            "offset": 0,
+            "bit_offset": 8,
+            "width_bits": 1,
+            "declaration_offset": 173
+          },
+          {
+            "name": "b9",
+            "offset": 0,
+            "bit_offset": 9,
+            "width_bits": 1,
+            "declaration_offset": 189
+          },
+          {
+            "name": "b10",
+            "offset": 0,
+            "bit_offset": 10,
+            "width_bits": 1,
+            "declaration_offset": 205
+          },
+          {
+            "name": "rest",
+            "offset": 0,
+            "bit_offset": 11,
+            "width_bits": 21,
+            "declaration_offset": 222
+          }
+        ]
+      },
+      "Sub": {
+        "size": 112,
+        "align": 4,
+        "fields": [
+          {
+            "name": "o",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 267
+          },
+          {
+            "name": "pad4",
+            "offset": 4,
+            "bit_offset": 0,
+            "width_bits": 848,
+            "declaration_offset": 277
+          },
+          {
+            "name": "b6e",
+            "offset": 110,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 296
+          },
+          {
+            "name": "b6f",
+            "offset": 111,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 308
+          }
+        ]
+      },
+      "G": {
+        "size": 1572,
+        "align": 4,
+        "fields": [
+          {
+            "name": "pad0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 64,
+            "declaration_offset": 345
+          },
+          {
+            "name": "tab",
+            "offset": 8,
+            "bit_offset": 0,
+            "width_bits": 800,
+            "declaration_offset": 364
+          },
+          {
+            "name": "p6c",
+            "offset": 108,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 382
+          },
+          {
+            "name": "pad70",
+            "offset": 112,
+            "bit_offset": 0,
+            "width_bits": 704,
+            "declaration_offset": 394
+          },
+          {
+            "name": "fc8",
+            "offset": 200,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 422
+          },
+          {
+            "name": "fcc",
+            "offset": 204,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 435
+          },
+          {
+            "name": "fd0",
+            "offset": 208,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 448
+          },
+          {
+            "name": "padd4",
+            "offset": 212,
+            "bit_offset": 0,
+            "width_bits": 10432,
+            "declaration_offset": 460
+          },
+          {
+            "name": "h5ec",
+            "offset": 1516,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 489
+          },
+          {
+            "name": "h5ee",
+            "offset": 1518,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 503
+          },
+          {
+            "name": "h5f0",
+            "offset": 1520,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 517
+          },
+          {
+            "name": "pad5f2",
+            "offset": 1522,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 530
+          },
+          {
+            "name": "f5f4",
+            "offset": 1524,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 549
+          },
+          {
+            "name": "f5f8",
+            "offset": 1528,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 563
+          },
+          {
+            "name": "f5fc",
+            "offset": 1532,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 577
+          },
+          {
+            "name": "h600",
+            "offset": 1536,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 591
+          },
+          {
+            "name": "b602",
+            "offset": 1538,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 604
+          },
+          {
+            "name": "b603",
+            "offset": 1539,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 617
+          },
+          {
+            "name": "b604",
+            "offset": 1540,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 630
+          },
+          {
+            "name": "pad605",
+            "offset": 1541,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 643
+          },
+          {
+            "name": "b609",
+            "offset": 1545,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 661
+          },
+          {
+            "name": "pad60a",
+            "offset": 1546,
+            "bit_offset": 0,
+            "width_bits": 24,
+            "declaration_offset": 674
+          },
+          {
+            "name": "b60d",
+            "offset": 1549,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 692
+          },
+          {
+            "name": "b60e",
+            "offset": 1550,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 705
+          },
+          {
+            "name": "pad60f",
+            "offset": 1551,
+            "bit_offset": 0,
+            "width_bits": 24,
+            "declaration_offset": 718
+          },
+          {
+            "name": "b612",
+            "offset": 1554,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 736
+          },
+          {
+            "name": "pad613",
+            "offset": 1555,
+            "bit_offset": 0,
+            "width_bits": 72,
+            "declaration_offset": 749
+          },
+          {
+            "name": "f61c",
+            "offset": 1564,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 768
+          },
+          {
+            "name": "fl",
+            "offset": 1568,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 781
+          }
+        ]
+      },
+      "Task": {
+        "size": 12,
+        "align": 4,
+        "fields": [
+          {
+            "name": "pad0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 64,
+            "declaration_offset": 815
+          },
+          {
+            "name": "st",
+            "offset": 8,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 832
+          }
+        ]
+      }
+    },
+    "PartyMenu_ProcessViewRequest": {
+      "Obj": {
+        "size": 528,
+        "align": 4,
+        "fields": [
+          {
+            "name": "pad0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 4128,
+            "declaration_offset": 45
+          },
+          {
+            "name": "w204",
+            "offset": 516,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 70
+          },
+          {
+            "name": "w208",
+            "offset": 520,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 84
+          },
+          {
+            "name": "w20c",
+            "offset": 524,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 98
+          }
+        ]
+      },
+      "Self": {
+        "size": 1572,
+        "align": 4,
+        "fields": [
+          {
+            "name": "pad0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 1600,
+            "declaration_offset": 136
+          },
+          {
+            "name": "wc8",
+            "offset": 200,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 156
+          },
+          {
+            "name": "wcc",
+            "offset": 204,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 169
+          },
+          {
+            "name": "pad_d0",
+            "offset": 208,
+            "bit_offset": 0,
+            "width_bits": 10464,
+            "declaration_offset": 181
+          },
+          {
+            "name": "h5ec",
+            "offset": 1516,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 211
+          },
+          {
+            "name": "h5ee",
+            "offset": 1518,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 225
+          },
+          {
+            "name": "pad5f0",
+            "offset": 1520,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 238
+          },
+          {
+            "name": "w5f4",
+            "offset": 1524,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 257
+          },
+          {
+            "name": "w5f8",
+            "offset": 1528,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 271
+          },
+          {
+            "name": "w5fc",
+            "offset": 1532,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 285
+          },
+          {
+            "name": "pad600",
+            "offset": 1536,
+            "bit_offset": 0,
+            "width_bits": 256,
+            "declaration_offset": 298
+          },
+          {
+            "name": "pad620_0",
+            "offset": 1568,
+            "bit_offset": 0,
+            "width_bits": 1,
+            "declaration_offset": 329
+          },
+          {
+            "name": "f1",
+            "offset": 1568,
+            "bit_offset": 1,
+            "width_bits": 1,
+            "declaration_offset": 351
+          }
+        ]
+      }
+    }
+  },
+  "author_fields_sha256": "9f16306a66b1f8483c3ea11fc3988f886ecd930940babfbb5aa75a07979e6aee",
+  "limitations": [
+    "Independent source-derived ARM32 model, not a new native/Clang run. Root exact native sources and later rebind typed/layout check remain separate.",
+    "Pointer widths4;existing u8/u16/u32 signed bitfield widths preserved;record-local bases kept distinct."
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "status": "MANDATORY_EXACT_SCOPE_APPROVAL_REQUIREMENTS",
+  "map": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/semantic_plan.tsv",
+    "sha256": "ec59d1bec3b4aafb4d4b95b89f0510673abc3a1804999560a87172ac86b19aaa",
+    "bytes": 36801
+  },
+  "author_requirements": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/requirements.json",
+    "sha256": "5eebfe1a740b9ea4b89edefcdca2389430213e7d09fd288bf21326d5ecc3e053",
+    "bytes": 3742
+  },
+  "required_additive_phase_JSON": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_01/author_phase_precision/phase_alias_precision.json",
+    "sha256": "b3eb401ab0aa1ba6ac0a5830209746684da1c988f8a5b27746c7c7edb8d2a6f4",
+    "bytes": 4369
+  },
+  "required_additive_phase_MD": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_01/author_phase_precision/phase_alias_precision.md",
+    "sha256": "f8504cab4675f1c60256be5731c245539c95dd7c469b0e948db4f60a4c8a1b92",
+    "bytes": 1054
+  },
+  "required_additive_requirements": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_01/author_phase_precision/requirements_addendum.json",
+    "sha256": "36232469fe6b9ce9a1935daddf60d8dcbd2b09d9ec15d19a7ef33fd0adbc5d89",
+    "bytes": 792
+  },
+  "copy_exact_additional": [
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/independent_b1/projection_proofs.json",
+      "sha256": "7e17434bc3004a29bdae618ee6185e877fd8d94c574f820b0fab9e6150d8541f",
+      "bytes": 361401
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/independent_b1/numeric_field_proof.json",
+      "sha256": "86c2b4b3f6503ab3214939b2923f9b8aefa07c4f85f0300f918efbde4955d7cf",
+      "bytes": 98565
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/independent_b1/enclosing_proofs.json",
+      "sha256": "462b1ed35eea15ba2e5fabab4310c4440fc81d559e960be1408cc8791c930022",
+      "bytes": 7155
+    }
+  ],
+  "embed_full": [
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/evidence.md",
+      "sha256": "ebf1b7b3687337a082844ac4e9813c6ce5083c1d6897b586b373c020cda5240b",
+      "bytes": 2734
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/report.md",
+      "sha256": "d45ff207ef22a17eb54b2277d0b1ed28d0c59f8d30666ae2b42c69a34fb00710",
+      "bytes": 2547
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/independent_b1/report.md",
+      "sha256": "e84266c79c1815583fd8c0c4178963af015da381747280c0a50a74aff923eba6",
+      "bytes": 4703
+    }
+  ],
+  "preserve": [
+    "229primary/6physicaltags/235selectedCLI/301retainedCLI; types/layout/ABI/control/source unchanged except exact bound identifiers.",
+    "Pre-global snapshot\u2192actual global30 bridge\u2192fresh536decls\u2192Root scratch1450 success are distinct stages.",
+    "h5f0 message phase versus same-object choice phase precision is mandatory, not a global message-only invariant.",
+    "Preserve author pre-freeze mixed-bits type precision, actual stopped anchor/stage guards and reviewer stopped-checker history.",
+    "Application/native/link/original-ROM gate remain Root operations; reviewer performed none."
+  ]
+}

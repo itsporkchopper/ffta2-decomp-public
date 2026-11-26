@@ -1,0 +1,19 @@
+{
+  "status": "ADDITIVE_REQUIRED_COMPANION",
+  "original_requirements": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/requirements.json",
+    "sha256": "5eebfe1a740b9ea4b89edefcdca2389430213e7d09fd288bf21326d5ecc3e053",
+    "bytes": 3742
+  },
+  "copy_exact": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_01/author_phase_precision/phase_alias_precision.json",
+    "sha256": "b3eb401ab0aa1ba6ac0a5830209746684da1c988f8a5b27746c7c7edb8d2a6f4",
+    "bytes": 4369
+  },
+  "embed_full": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_01/author_phase_precision/phase_alias_precision.md",
+    "sha256": "f8504cab4675f1c60256be5731c245539c95dd7c469b0e948db4f60a4c8a1b92",
+    "bytes": 1054
+  },
+  "original235_unchanged": true
+}

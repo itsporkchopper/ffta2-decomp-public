@@ -1,0 +1,112 @@
+{
+  "status": "ROOT_OPERATIONAL_VERIFICATION_PASS_NOT_INDEPENDENT_SEMANTIC_APPROVAL",
+  "receipt": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_01/root_check/receipt.json",
+    "sha256": "3b3ed62538699b17320ee7730a00522058d63d67ca5019e638476342bc286b47",
+    "bytes": 6094
+  },
+  "log": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_01/root_check/rebind.log",
+    "sha256": "07f18abe3a447f70c27b7ab5801d1c5e18f696c90666cbb0db7ecf18c6e9a1a8",
+    "bytes": 80
+  },
+  "terminal_chunk": "58e8f4",
+  "exit_code": 0,
+  "map": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/semantic_plan.tsv",
+    "sha256": "ec59d1bec3b4aafb4d4b95b89f0510673abc3a1804999560a87172ac86b19aaa",
+    "bytes": 36801
+  },
+  "owners": 16,
+  "primary_rows": 229,
+  "identifier_edits": 1450,
+  "checks": [
+    "tokens",
+    "Clang AST",
+    "native MATCH"
+  ],
+  "scratch_outputs": [
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/root_check/scratch/ov011/PartyMenu_ApplyAbilityGroupSelection.c",
+      "sha256": "f1cc8de443df2f0c321a51c76b2169320c1a9e8a38bf702b4a0f32e7f77a70fe",
+      "bytes": 1581
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/root_check/scratch/ov011/PartyMenu_BuildAbilityRows.c",
+      "sha256": "8764e99c7b2e5ef68926722203eb1a662e05fbfdd5b9590b261a823137c2ccee",
+      "bytes": 5076
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/root_check/scratch/ov011/PartyMenu_CreateContext.c",
+      "sha256": "ccd8245eb9d7d3a4d4055b03f812bd3fcdb428bddf823d5a3031ce54f975aa45",
+      "bytes": 1100
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/root_check/scratch/ov011/PartyMenu_FreeContext.c",
+      "sha256": "4a1e317df15081dda0dc6217319611df5f42060d2358bfe02bbc1816d6ba1de8",
+      "bytes": 454
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/root_check/scratch/ov011/PartyMenu_GetAbilityGroupSelector.c",
+      "sha256": "d3ed852d2822396140997d9c56a9af79d23eb59f0e60ea4a3f9e9b651b949310",
+      "bytes": 779
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/root_check/scratch/ov011/PartyMenu_GetSelectedEntry.c",
+      "sha256": "0fee041760814399e5aa8f5e860f1b93dcd7789da8725a1652e4efe1c8df153f",
+      "bytes": 380
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/root_check/scratch/ov011/PartyMenu_GetSlotObject.c",
+      "sha256": "978abc34bc9786265c04990f9c387535c6fa7681ebd23de140da1845b91bb79f",
+      "bytes": 362
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/root_check/scratch/ov011/PartyMenu_HandleBankedListMessage.c",
+      "sha256": "6186cf4a139bb924e83ff3d945d6ccc5891768fd53b9cf8e5097762fd6b9bf48",
+      "bytes": 16220
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/root_check/scratch/ov011/PartyMenu_HandleEquipmentMessage.c",
+      "sha256": "2af702166259495d068c9819fed1846173f8f8308db4df35d220e7482e24df49",
+      "bytes": 8633
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/root_check/scratch/ov011/PartyMenu_HandleListMessage.c",
+      "sha256": "c48cbab4f9ae9eebe95710881e9f177766201305dc0b7736d7e558059ac18f7a",
+      "bytes": 8673
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/root_check/scratch/ov011/PartyMenu_HandlePreviewListMessage.c",
+      "sha256": "f20eaa160c1eced6823b9d64175eb715ec218e9abb5751b003f680aec78c275a",
+      "bytes": 8017
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/root_check/scratch/ov011/PartyMenu_PollWindowInput.c",
+      "sha256": "ee1cdc3ddbce12d414d3977ddc46af3e95e84514911bc52cea7f018f798b9dbd",
+      "bytes": 1209
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/root_check/scratch/ov011/PartyMenu_PreviewEquipmentItem.c",
+      "sha256": "bf1af5bb880bf7823cdbc65d9b6aa2884994f323c967b4db481917014787be9b",
+      "bytes": 996
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/root_check/scratch/ov011/PartyMenu_PreviewEquipmentSelection.c",
+      "sha256": "a1e4e233676516be7a0e143663279b6ed4001bda6ec7a973de2cfb66485a2905",
+      "bytes": 1464
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/root_check/scratch/ov011/PartyMenu_ProcessTask.c",
+      "sha256": "ece4e4843068312fbae7e68a8c328cecfa2354e127eb6b19fd2eaa3f899d0c03",
+      "bytes": 23789
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/root_check/scratch/ov011/PartyMenu_ProcessViewRequest.c",
+      "sha256": "d15c4c7a169944476ebdd4ed73784d0e6668d4ce1edff7ba3f8eec23592022c5",
+      "bytes": 4812
+    }
+  ],
+  "source_C_files_generated_by_author": 0,
+  "compiler_rebind_runs_by_author": 0
+}

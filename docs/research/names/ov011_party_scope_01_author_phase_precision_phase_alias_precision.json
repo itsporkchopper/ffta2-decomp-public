@@ -1,0 +1,103 @@
+{
+  "status": "MANDATORY_ADDITIVE_PHASE_DEPENDENT_STORAGE_PRECISION",
+  "outside_original_author_inventory": true,
+  "frozen_author_metadata": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/final_metadata.json",
+    "sha256": "c74605a5ef1fb71648026579d75098c73ce95a28e170301dfb95678842e2b41f",
+    "bytes": 9083
+  },
+  "frozen_author_inventory": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/inventory.tsv",
+    "sha256": "58737ae0c5dc61fb95410b6c9d3c4f81c260d034070264fb7400c8aed93c2809",
+    "bytes": 47576
+  },
+  "frozen_map": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/semantic_plan.tsv",
+    "sha256": "ec59d1bec3b4aafb4d4b95b89f0510673abc3a1804999560a87172ac86b19aaa",
+    "bytes": 36801
+  },
+  "unchanged_binding": {
+    "function_symbol": "PartyMenu_ProcessTask",
+    "scope": "field:G.h5f0",
+    "old": "h5f0",
+    "new": "messageId",
+    "span": [
+      "0x5f0",
+      "0x5f2"
+    ],
+    "declared_type": "u16"
+  },
+  "exact_direct_ProcessTask_member_uses": [
+    {
+      "line": 234,
+      "statement": "g->h5f0 = 0xc35b;"
+    },
+    {
+      "line": 238,
+      "statement": "g->h5f0 = 0xcb93;"
+    },
+    {
+      "line": 242,
+      "statement": "g->h5f0 = 0xcb9e;"
+    },
+    {
+      "line": 303,
+      "statement": "g->fd0 = func_ov011_0213f1fc(g->h5f0, 0, 0, g->b612, 0);"
+    }
+  ],
+  "direct_use_roles": "Three state32 writes choose raw message IDs;one state25 read supplies the message constructor. No direct G.h5f0 member access interprets a choice result.",
+  "shared_storage_other_phase": {
+    "caller_state": 24,
+    "helper": "PartyMenu_PollChoiceTaskState",
+    "helper_original": {
+      "path": "src/ov011/func_ov011_0213f68c.c",
+      "sha256": "e73eac3be788965e9f550fb8c3d1c06b6444927fbe19ad595587e6189bf99e57"
+    },
+    "helper_original_copy": {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/author_phase_precision/inputs/original_choice_helper.c",
+      "sha256": "e73eac3be788965e9f550fb8c3d1c06b6444927fbe19ad595587e6189bf99e57",
+      "bytes": 1300
+    },
+    "helper_current": {
+      "path": "src/ov011/PartyMenu_PollChoiceTaskState.c",
+      "sha256": "a5d4f212382c6ddd0cf34eb08c581cb46443e253588aed9b9cdcef164a10e3cc",
+      "bytes": 1310
+    },
+    "helper_current_copy": {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/author_phase_precision/inputs/current_choice_helper.c",
+      "sha256": "a5d4f212382c6ddd0cf34eb08c581cb46443e253588aed9b9cdcef164a10e3cc",
+      "bytes": 1310
+    },
+    "Root_native_authority": {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/author_phase_precision/inputs/original_native_receipt.json",
+      "sha256": "a7d72f86e06f7ea9a393cafea89cfa4ddc6150fda7a50c12f7c5dfe58954f828",
+      "bytes": 13654
+    },
+    "Root_native_log": {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/author_phase_precision/inputs/original_native_brief.txt",
+      "sha256": "c0bcc9f4e57c88c17c6efe5a0f52960a9816e67613dafee30a51eeed3399ac22",
+      "bytes": 517
+    },
+    "current_global_identifier_projection_exact": true,
+    "numeric_span": {
+      "offset": 1520,
+      "width_bits": 16,
+      "bit_offset": 0
+    },
+    "writes": [
+      "Obj_GetChoiceIndexById result in object-state7",
+      "0xff in object-state9,overwritten0 when existing f9 condition is true"
+    ],
+    "reads": "Object-state6 compares the same u16 with0 and2 and returns raw task-state bytes.",
+    "lifetime": "Same context object pointer passed from ProcessTask,not a separate allocation or member."
+  },
+  "semantic_limit": "messageId is only this private access view for its explicit state32/state25 message accesses. It is not a global message-only invariant for physical context+5f0. The word is phase-dependent shared storage and may hold choice0/2/0xff/other index in state24;valid message initialization is not guaranteed for arbitrary task-state entry.",
+  "map_name_or_source_change_required": false,
+  "data_type_extent_or_logic_change": false,
+  "Root_scratch_verification_unchanged": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/Root_verification.json",
+    "sha256": "70b64319916243545d988efc3165016d32f4f685d5729b120107b6e0ce01a0d8",
+    "bytes": 4934
+  },
+  "new_compiler_native_or_source_variant": 0
+}

@@ -1,0 +1,2817 @@
+{
+  "blockers": [],
+  "coordinate_support_receipt": {
+    "bytes": 925,
+    "path": "build/research/names/naming-pass1/ov011_party_scope_01/final_coordinate_support/receipt.json",
+    "sha256": "47304d64f19310f17f8645fbaf0e649b4035eaebcc1d3db255b94c6d6bef56e4"
+  },
+  "counts": {
+    "fields": 108,
+    "global_ref_only_changed_owners": 6,
+    "original_current_owners": 16,
+    "raw_declaration_observations": 536,
+    "record_parents": 34,
+    "unchanged_owners": 10
+  },
+  "field_decisions": [
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "rowIndex",
+      "numeric": {
+        "actual_record": "Msg",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 69,
+        "declared_type": "u32",
+        "name": "w8",
+        "nested": null,
+        "offset": 8,
+        "signed": false,
+        "width_bits": 32
+      },
+      "old": "w8",
+      "owner": "PartyMenu_ApplyAbilityGroupSelection",
+      "scope": "field:Msg.w8",
+      "semantic_family": "Ability records and query"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "listChild",
+      "numeric": {
+        "actual_record": "Self",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 354,
+        "declared_type": "Obj*",
+        "name": "o",
+        "nested": null,
+        "offset": 124,
+        "signed": null,
+        "width_bits": 32
+      },
+      "old": "o",
+      "owner": "PartyMenu_ApplyAbilityGroupSelection",
+      "scope": "field:Self.o",
+      "semantic_family": "Ability records and query"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "groupRows",
+      "numeric": {
+        "actual_record": "Self",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 395,
+        "declared_type": "Item*",
+        "name": "p218",
+        "nested": null,
+        "offset": 536,
+        "signed": null,
+        "width_bits": 32
+      },
+      "old": "p218",
+      "owner": "PartyMenu_ApplyAbilityGroupSelection",
+      "scope": "field:Self.p218",
+      "semantic_family": "Ability records and query"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "selectable",
+      "numeric": {
+        "actual_record": "Item",
+        "array_count": null,
+        "bit_offset": 25,
+        "declaration_offset": 193,
+        "declared_type": "s32",
+        "name": "f25",
+        "nested": null,
+        "offset": 8,
+        "signed": true,
+        "width_bits": 1
+      },
+      "old": "f25",
+      "owner": "PartyMenu_ApplyAbilityGroupSelection",
+      "scope": "field:Item.f25",
+      "semantic_family": "Ability records and query"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "abilityId",
+      "numeric": {
+        "actual_record": "Ent",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 83,
+        "declared_type": "u16",
+        "name": "h4",
+        "nested": null,
+        "offset": 4,
+        "signed": false,
+        "width_bits": 16
+      },
+      "old": "h4",
+      "owner": "PartyMenu_BuildAbilityRows",
+      "scope": "field:Ent.h4",
+      "semantic_family": "Ability records and query"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "entryIndex",
+      "numeric": {
+        "actual_record": "Ent",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 95,
+        "declared_type": "u16",
+        "name": "h6",
+        "nested": null,
+        "offset": 6,
+        "signed": false,
+        "width_bits": 16
+      },
+      "old": "h6",
+      "owner": "PartyMenu_BuildAbilityRows",
+      "scope": "field:Ent.h6",
+      "semantic_family": "Ability records and query"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "progressDivisor",
+      "numeric": {
+        "actual_record": "Ent",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 107,
+        "declared_type": "u32",
+        "name": "lo",
+        "nested": null,
+        "offset": 8,
+        "signed": false,
+        "width_bits": 8
+      },
+      "old": "lo",
+      "owner": "PartyMenu_BuildAbilityRows",
+      "scope": "field:Ent.lo",
+      "semantic_family": "Ability records and query"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "progressPercent",
+      "numeric": {
+        "actual_record": "Ent",
+        "array_count": null,
+        "bit_offset": 8,
+        "declaration_offset": 123,
+        "declared_type": "u32",
+        "name": "mid",
+        "nested": null,
+        "offset": 8,
+        "signed": false,
+        "width_bits": 8
+      },
+      "old": "mid",
+      "owner": "PartyMenu_BuildAbilityRows",
+      "scope": "field:Ent.mid",
+      "semantic_family": "Ability records and query"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "progressHighBitSet",
+      "numeric": {
+        "actual_record": "Ent",
+        "array_count": null,
+        "bit_offset": 16,
+        "declaration_offset": 140,
+        "declared_type": "u32",
+        "name": "b16",
+        "nested": null,
+        "offset": 8,
+        "signed": false,
+        "width_bits": 1
+      },
+      "old": "b16",
+      "owner": "PartyMenu_BuildAbilityRows",
+      "scope": "field:Ent.b16",
+      "semantic_family": "Ability records and query"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "abilityId",
+      "numeric": {
+        "actual_record": "Src",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 216,
+        "declared_type": "u16",
+        "name": "h0",
+        "nested": null,
+        "offset": 0,
+        "signed": false,
+        "width_bits": 16
+      },
+      "old": "h0",
+      "owner": "PartyMenu_BuildAbilityRows",
+      "scope": "field:Src.h0",
+      "semantic_family": "Ability records and query"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "entryIndex",
+      "numeric": {
+        "actual_record": "Src",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 228,
+        "declared_type": "u16",
+        "name": "h2",
+        "nested": null,
+        "offset": 2,
+        "signed": false,
+        "width_bits": 16
+      },
+      "old": "h2",
+      "owner": "PartyMenu_BuildAbilityRows",
+      "scope": "field:Src.h2",
+      "semantic_family": "Ability records and query"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "abilityGroupId",
+      "numeric": {
+        "actual_record": "M.b",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 366,
+        "declared_type": "s32",
+        "name": "lo",
+        "nested": null,
+        "offset": 0,
+        "signed": true,
+        "width_bits": 8
+      },
+      "old": "lo",
+      "owner": "PartyMenu_BuildAbilityRows",
+      "scope": "field:M.lo",
+      "semantic_family": "Ability records and query"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "viewCode",
+      "numeric": {
+        "actual_record": "In",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 520,
+        "declared_type": "u16",
+        "name": "h5ec",
+        "nested": null,
+        "offset": 1516,
+        "signed": false,
+        "width_bits": 16
+      },
+      "old": "h5ec",
+      "owner": "PartyMenu_BuildAbilityRows",
+      "scope": "field:In.h5ec",
+      "semantic_family": "Ability records and query"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "context",
+      "numeric": {
+        "actual_record": "Self",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 577,
+        "declared_type": "In*",
+        "name": "in",
+        "nested": null,
+        "offset": 132,
+        "signed": null,
+        "width_bits": 32
+      },
+      "old": "in",
+      "owner": "PartyMenu_BuildAbilityRows",
+      "scope": "field:Self.in",
+      "semantic_family": "Ability records and query"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "abilityListMode",
+      "numeric": {
+        "actual_record": "Self",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 617,
+        "declared_type": "u32",
+        "name": "w208",
+        "nested": null,
+        "offset": 520,
+        "signed": false,
+        "width_bits": 32
+      },
+      "old": "w208",
+      "owner": "PartyMenu_BuildAbilityRows",
+      "scope": "field:Self.w208",
+      "semantic_family": "Ability records and query"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "rowStorage",
+      "numeric": {
+        "actual_record": "Self",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 661,
+        "declared_type": "u8*",
+        "name": "tab",
+        "nested": null,
+        "offset": 536,
+        "signed": null,
+        "width_bits": 32
+      },
+      "old": "tab",
+      "owner": "PartyMenu_BuildAbilityRows",
+      "scope": "field:Self.tab",
+      "semantic_family": "Ability records and query"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "taskAddress",
+      "numeric": {
+        "actual_record": "G",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 45,
+        "declared_type": "u32",
+        "name": "w0",
+        "nested": null,
+        "offset": 0,
+        "signed": false,
+        "width_bits": 32
+      },
+      "old": "w0",
+      "owner": "PartyMenu_CreateContext",
+      "scope": "field:G.w0",
+      "semantic_family": "Context and selected pointers"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "menuObjectId",
+      "numeric": {
+        "actual_record": "G",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 76,
+        "declared_type": "s32",
+        "name": "wcc",
+        "nested": null,
+        "offset": 204,
+        "signed": true,
+        "width_bits": 32
+      },
+      "old": "wcc",
+      "owner": "PartyMenu_CreateContext",
+      "scope": "field:G.wcc",
+      "semantic_family": "Context and selected pointers"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "requestArgument0",
+      "numeric": {
+        "actual_record": "Self",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 65,
+        "declared_type": "u32",
+        "name": "w204",
+        "nested": null,
+        "offset": 516,
+        "signed": false,
+        "width_bits": 32
+      },
+      "old": "w204",
+      "owner": "PartyMenu_GetAbilityGroupSelector",
+      "scope": "field:Self.w204",
+      "semantic_family": "Ability records and query"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "abilityListMode",
+      "numeric": {
+        "actual_record": "Self",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 79,
+        "declared_type": "u32",
+        "name": "w208",
+        "nested": null,
+        "offset": 520,
+        "signed": false,
+        "width_bits": 32
+      },
+      "old": "w208",
+      "owner": "PartyMenu_GetAbilityGroupSelector",
+      "scope": "field:Self.w208",
+      "semantic_family": "Ability records and query"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "selectedEntryRecord",
+      "numeric": {
+        "actual_record": "Obj",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 66,
+        "declared_type": "void**",
+        "name": "p6c",
+        "nested": null,
+        "offset": 108,
+        "signed": null,
+        "width_bits": 32
+      },
+      "old": "p6c",
+      "owner": "PartyMenu_GetSelectedEntry",
+      "scope": "field:Obj.p6c",
+      "semantic_family": "Context and selected pointers"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "slotObjects",
+      "numeric": {
+        "actual_record": "Self",
+        "array_count": 16,
+        "bit_offset": 0,
+        "declaration_offset": 66,
+        "declared_type": "void*",
+        "name": "p88",
+        "nested": null,
+        "offset": 136,
+        "signed": null,
+        "width_bits": 512
+      },
+      "old": "p88",
+      "owner": "PartyMenu_GetSlotObject",
+      "scope": "field:Self.p88",
+      "semantic_family": "Context and selected pointers"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "activeBankIndex",
+      "numeric": {
+        "actual_record": "St",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 329,
+        "declared_type": "s8",
+        "name": "bank",
+        "nested": null,
+        "offset": 0,
+        "signed": true,
+        "width_bits": 8
+      },
+      "old": "bank",
+      "owner": "PartyMenu_HandleBankedListMessage",
+      "scope": "field:St.bank",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "listChild",
+      "numeric": {
+        "actual_record": "Obj",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 856,
+        "declared_type": "Sub*",
+        "name": "sub",
+        "nested": null,
+        "offset": 124,
+        "signed": null,
+        "width_bits": 32
+      },
+      "old": "sub",
+      "owner": "PartyMenu_HandleBankedListMessage",
+      "scope": "field:Obj.sub",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "context",
+      "numeric": {
+        "actual_record": "Obj",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 886,
+        "declared_type": "F84*",
+        "name": "f84",
+        "nested": null,
+        "offset": 132,
+        "signed": null,
+        "width_bits": 32
+      },
+      "old": "f84",
+      "owner": "PartyMenu_HandleBankedListMessage",
+      "scope": "field:Obj.f84",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "listState",
+      "numeric": {
+        "actual_record": "Obj",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 1274,
+        "declared_type": "St*",
+        "name": "st",
+        "nested": null,
+        "offset": 536,
+        "signed": null,
+        "width_bits": 32
+      },
+      "old": "st",
+      "owner": "PartyMenu_HandleBankedListMessage",
+      "scope": "field:Obj.st",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "repeatInputBits",
+      "numeric": {
+        "actual_record": "Obj",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 1163,
+        "declared_type": "u16",
+        "name": "h200",
+        "nested": null,
+        "offset": 512,
+        "signed": false,
+        "width_bits": 16
+      },
+      "old": "h200",
+      "owner": "PartyMenu_HandleBankedListMessage",
+      "scope": "field:Obj.h200",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "pressedInputBits",
+      "numeric": {
+        "actual_record": "Obj",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 1177,
+        "declared_type": "u16",
+        "name": "h202",
+        "nested": null,
+        "offset": 514,
+        "signed": false,
+        "width_bits": 16
+      },
+      "old": "h202",
+      "owner": "PartyMenu_HandleBankedListMessage",
+      "scope": "field:Obj.h202",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "messageId",
+      "numeric": {
+        "actual_record": "Obj",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 1232,
+        "declared_type": "u16",
+        "name": "h212",
+        "nested": null,
+        "offset": 530,
+        "signed": false,
+        "width_bits": 16
+      },
+      "old": "h212",
+      "owner": "PartyMenu_HandleBankedListMessage",
+      "scope": "field:Obj.h212",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "messageWindowIdBytes",
+      "numeric": {
+        "actual_record": "Obj",
+        "array_count": 4,
+        "bit_offset": 0,
+        "declaration_offset": 1103,
+        "declared_type": "u8",
+        "name": "f1f4",
+        "nested": null,
+        "offset": 500,
+        "signed": false,
+        "width_bits": 32
+      },
+      "old": "f1f4",
+      "owner": "PartyMenu_HandleBankedListMessage",
+      "scope": "field:Obj.f1f4",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "choiceMode",
+      "numeric": {
+        "actual_record": "Obj",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 1120,
+        "declared_type": "u32",
+        "name": "f1f8",
+        "nested": null,
+        "offset": 504,
+        "signed": false,
+        "width_bits": 32
+      },
+      "old": "f1f8",
+      "owner": "PartyMenu_HandleBankedListMessage",
+      "scope": "field:Obj.f1f8",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "windowResult",
+      "numeric": {
+        "actual_record": "Obj",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 1218,
+        "declared_type": "u8",
+        "name": "b211",
+        "nested": null,
+        "offset": 529,
+        "signed": false,
+        "width_bits": 8
+      },
+      "old": "b211",
+      "owner": "PartyMenu_HandleBankedListMessage",
+      "scope": "field:Obj.b211",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "windowResultCallback",
+      "numeric": {
+        "actual_record": "Obj",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 1077,
+        "declared_type": "function pointer",
+        "name": "f1f0",
+        "nested": null,
+        "offset": 496,
+        "signed": null,
+        "width_bits": 32
+      },
+      "old": "f1f0",
+      "owner": "PartyMenu_HandleBankedListMessage",
+      "scope": "field:Obj.f1f0",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "destroyMessageCallback",
+      "numeric": {
+        "actual_record": "Obj",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 972,
+        "declared_type": "function pointer",
+        "name": "f1dc",
+        "nested": null,
+        "offset": 476,
+        "signed": null,
+        "width_bits": 32
+      },
+      "old": "f1dc",
+      "owner": "PartyMenu_HandleBankedListMessage",
+      "scope": "field:Obj.f1dc",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "viewCode",
+      "numeric": {
+        "actual_record": "F84",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 613,
+        "declared_type": "u16",
+        "name": "h5ec",
+        "nested": null,
+        "offset": 1516,
+        "signed": false,
+        "width_bits": 16
+      },
+      "old": "h5ec",
+      "owner": "PartyMenu_HandleBankedListMessage",
+      "scope": "field:F84.h5ec",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "viewArgument1",
+      "numeric": {
+        "actual_record": "F84",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 655,
+        "declared_type": "u32",
+        "name": "w5f8",
+        "nested": null,
+        "offset": 1528,
+        "signed": false,
+        "width_bits": 32
+      },
+      "old": "w5f8",
+      "owner": "PartyMenu_HandleBankedListMessage",
+      "scope": "field:F84.w5f8",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "viewArgument2",
+      "numeric": {
+        "actual_record": "F84",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 669,
+        "declared_type": "u32",
+        "name": "w5fc",
+        "nested": null,
+        "offset": 1532,
+        "signed": false,
+        "width_bits": 32
+      },
+      "old": "w5fc",
+      "owner": "PartyMenu_HandleBankedListMessage",
+      "scope": "field:F84.w5fc",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "requestedViewCode",
+      "numeric": {
+        "actual_record": "F84",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 683,
+        "declared_type": "u16",
+        "name": "h600",
+        "nested": null,
+        "offset": 1536,
+        "signed": false,
+        "width_bits": 16
+      },
+      "old": "h600",
+      "owner": "PartyMenu_HandleBankedListMessage",
+      "scope": "field:F84.h600",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "savedTaskState",
+      "numeric": {
+        "actual_record": "F84",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 712,
+        "declared_type": "u8",
+        "name": "b603",
+        "nested": null,
+        "offset": 1539,
+        "signed": false,
+        "width_bits": 8
+      },
+      "old": "b603",
+      "owner": "PartyMenu_HandleBankedListMessage",
+      "scope": "field:F84.b603",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "unit",
+      "numeric": {
+        "actual_record": "P6",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 47,
+        "declared_type": "void*",
+        "name": "o",
+        "nested": null,
+        "offset": 0,
+        "signed": null,
+        "width_bits": 32
+      },
+      "old": "o",
+      "owner": "PartyMenu_HandleEquipmentMessage",
+      "scope": "field:P6.o",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "selectedEntryRecord",
+      "numeric": {
+        "actual_record": "Ctx",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 101,
+        "declared_type": "P6*",
+        "name": "p6c",
+        "nested": null,
+        "offset": 108,
+        "signed": null,
+        "width_bits": 32
+      },
+      "old": "p6c",
+      "owner": "PartyMenu_HandleEquipmentMessage",
+      "scope": "field:Ctx.p6c",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "viewCode",
+      "numeric": {
+        "actual_record": "Ctx",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 142,
+        "declared_type": "u16",
+        "name": "h5ec",
+        "nested": null,
+        "offset": 1516,
+        "signed": false,
+        "width_bits": 16
+      },
+      "old": "h5ec",
+      "owner": "PartyMenu_HandleEquipmentMessage",
+      "scope": "field:Ctx.h5ec",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "viewArgument1",
+      "numeric": {
+        "actual_record": "Ctx",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 190,
+        "declared_type": "u32",
+        "name": "w5f8",
+        "nested": null,
+        "offset": 1528,
+        "signed": false,
+        "width_bits": 32
+      },
+      "old": "w5f8",
+      "owner": "PartyMenu_HandleEquipmentMessage",
+      "scope": "field:Ctx.w5f8",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "viewArgument2",
+      "numeric": {
+        "actual_record": "Ctx",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 204,
+        "declared_type": "u32",
+        "name": "w5fc",
+        "nested": null,
+        "offset": 1532,
+        "signed": false,
+        "width_bits": 32
+      },
+      "old": "w5fc",
+      "owner": "PartyMenu_HandleEquipmentMessage",
+      "scope": "field:Ctx.w5fc",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "requestedViewCode",
+      "numeric": {
+        "actual_record": "Ctx",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 218,
+        "declared_type": "u16",
+        "name": "h600",
+        "nested": null,
+        "offset": 1536,
+        "signed": false,
+        "width_bits": 16
+      },
+      "old": "h600",
+      "owner": "PartyMenu_HandleEquipmentMessage",
+      "scope": "field:Ctx.h600",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "context",
+      "numeric": {
+        "actual_record": "Self",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 409,
+        "declared_type": "Ctx*",
+        "name": "ctx",
+        "nested": null,
+        "offset": 124,
+        "signed": null,
+        "width_bits": 32
+      },
+      "old": "ctx",
+      "owner": "PartyMenu_HandleEquipmentMessage",
+      "scope": "field:Self.ctx",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "messageWindowId",
+      "numeric": {
+        "actual_record": "Self",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 422,
+        "declared_type": "s32",
+        "name": "h",
+        "nested": null,
+        "offset": 128,
+        "signed": true,
+        "width_bits": 32
+      },
+      "old": "h",
+      "owner": "PartyMenu_HandleEquipmentMessage",
+      "scope": "field:Self.h",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "choiceMode",
+      "numeric": {
+        "actual_record": "Self",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 433,
+        "declared_type": "u32",
+        "name": "h84",
+        "nested": null,
+        "offset": 132,
+        "signed": false,
+        "width_bits": 32
+      },
+      "old": "h84",
+      "owner": "PartyMenu_HandleEquipmentMessage",
+      "scope": "field:Self.h84",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "selectedItemId",
+      "numeric": {
+        "actual_record": "Self",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 459,
+        "declared_type": "u32",
+        "name": "lo",
+        "nested": null,
+        "offset": 140,
+        "signed": false,
+        "width_bits": 16
+      },
+      "old": "lo",
+      "owner": "PartyMenu_HandleEquipmentMessage",
+      "scope": "field:Self.lo",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "windowResult",
+      "numeric": {
+        "actual_record": "Self",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 522,
+        "declared_type": "u8",
+        "name": "b98",
+        "nested": null,
+        "offset": 152,
+        "signed": false,
+        "width_bits": 8
+      },
+      "old": "b98",
+      "owner": "PartyMenu_HandleEquipmentMessage",
+      "scope": "field:Self.b98",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "phase",
+      "numeric": {
+        "actual_record": "Self",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 534,
+        "declared_type": "u8",
+        "name": "st",
+        "nested": null,
+        "offset": 153,
+        "signed": false,
+        "width_bits": 8
+      },
+      "old": "st",
+      "owner": "PartyMenu_HandleEquipmentMessage",
+      "scope": "field:Self.st",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "phaseDelayCounter",
+      "numeric": {
+        "actual_record": "Self",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 545,
+        "declared_type": "s8",
+        "name": "b9a",
+        "nested": null,
+        "offset": 154,
+        "signed": true,
+        "width_bits": 8
+      },
+      "old": "b9a",
+      "owner": "PartyMenu_HandleEquipmentMessage",
+      "scope": "field:Self.b9a",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "columnCount",
+      "numeric": {
+        "actual_record": "Rec",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 92,
+        "declared_type": "s16",
+        "name": "h9e",
+        "nested": null,
+        "offset": 158,
+        "signed": true,
+        "width_bits": 16
+      },
+      "old": "h9e",
+      "owner": "PartyMenu_HandleListMessage",
+      "scope": "field:Rec.h9e",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "task",
+      "numeric": {
+        "actual_record": "In",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 260,
+        "declared_type": "u32*",
+        "name": "p0",
+        "nested": null,
+        "offset": 0,
+        "signed": null,
+        "width_bits": 32
+      },
+      "old": "p0",
+      "owner": "PartyMenu_HandleListMessage",
+      "scope": "field:In.p0",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "listChild",
+      "numeric": {
+        "actual_record": "Self",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 437,
+        "declared_type": "Rec*",
+        "name": "rec",
+        "nested": null,
+        "offset": 124,
+        "signed": null,
+        "width_bits": 32
+      },
+      "old": "rec",
+      "owner": "PartyMenu_HandleListMessage",
+      "scope": "field:Self.rec",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "context",
+      "numeric": {
+        "actual_record": "Self",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 467,
+        "declared_type": "In*",
+        "name": "in",
+        "nested": null,
+        "offset": 132,
+        "signed": null,
+        "width_bits": 32
+      },
+      "old": "in",
+      "owner": "PartyMenu_HandleListMessage",
+      "scope": "field:Self.in",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "destroyMessageCallback",
+      "numeric": {
+        "actual_record": "Self",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 508,
+        "declared_type": "function pointer",
+        "name": "cb1dc",
+        "nested": null,
+        "offset": 476,
+        "signed": null,
+        "width_bits": 32
+      },
+      "old": "cb1dc",
+      "owner": "PartyMenu_HandleListMessage",
+      "scope": "field:Self.cb1dc",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "windowResultCallback",
+      "numeric": {
+        "actual_record": "Self",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 645,
+        "declared_type": "function pointer",
+        "name": "cb1f0",
+        "nested": null,
+        "offset": 496,
+        "signed": null,
+        "width_bits": 32
+      },
+      "old": "cb1f0",
+      "owner": "PartyMenu_HandleListMessage",
+      "scope": "field:Self.cb1f0",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "messageWindowId",
+      "numeric": {
+        "actual_record": "Self",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 673,
+        "declared_type": "s32",
+        "name": "w1f4",
+        "nested": null,
+        "offset": 500,
+        "signed": true,
+        "width_bits": 32
+      },
+      "old": "w1f4",
+      "owner": "PartyMenu_HandleListMessage",
+      "scope": "field:Self.w1f4",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "choiceMode",
+      "numeric": {
+        "actual_record": "Self",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 687,
+        "declared_type": "u32",
+        "name": "w1f8",
+        "nested": null,
+        "offset": 504,
+        "signed": false,
+        "width_bits": 32
+      },
+      "old": "w1f8",
+      "owner": "PartyMenu_HandleListMessage",
+      "scope": "field:Self.w1f8",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "windowResult",
+      "numeric": {
+        "actual_record": "Self",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 784,
+        "declared_type": "u8",
+        "name": "b211",
+        "nested": null,
+        "offset": 529,
+        "signed": false,
+        "width_bits": 8
+      },
+      "old": "b211",
+      "owner": "PartyMenu_HandleListMessage",
+      "scope": "field:Self.b211",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "repeatInputBits",
+      "numeric": {
+        "actual_record": "Self",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 741,
+        "declared_type": "u16",
+        "name": "h200",
+        "nested": null,
+        "offset": 512,
+        "signed": false,
+        "width_bits": 16
+      },
+      "old": "h200",
+      "owner": "PartyMenu_HandleListMessage",
+      "scope": "field:Self.h200",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "selectionEventResult",
+      "numeric": {
+        "actual_record": "Self",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 713,
+        "declared_type": "s8",
+        "name": "b1fd",
+        "nested": null,
+        "offset": 509,
+        "signed": true,
+        "width_bits": 8
+      },
+      "old": "b1fd",
+      "owner": "PartyMenu_HandleListMessage",
+      "scope": "field:Self.b1fd",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "eventId",
+      "numeric": {
+        "actual_record": "Msg",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 345,
+        "declared_type": "s32",
+        "name": "w4",
+        "nested": null,
+        "offset": 4,
+        "signed": true,
+        "width_bits": 32
+      },
+      "old": "w4",
+      "owner": "PartyMenu_HandleListMessage",
+      "scope": "field:Msg.w4",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "rowIndex",
+      "numeric": {
+        "actual_record": "Msg",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 357,
+        "declared_type": "s32",
+        "name": "w8",
+        "nested": null,
+        "offset": 8,
+        "signed": true,
+        "width_bits": 32
+      },
+      "old": "w8",
+      "owner": "PartyMenu_HandleListMessage",
+      "scope": "field:Msg.w8",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "columnCount",
+      "numeric": {
+        "actual_record": "Map",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 195,
+        "declared_type": "s16",
+        "name": "h9e",
+        "nested": null,
+        "offset": 158,
+        "signed": true,
+        "width_bits": 16
+      },
+      "old": "h9e",
+      "owner": "PartyMenu_HandlePreviewListMessage",
+      "scope": "field:Map.h9e",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "listChild",
+      "numeric": {
+        "actual_record": "Self",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 429,
+        "declared_type": "Map*",
+        "name": "map",
+        "nested": null,
+        "offset": 124,
+        "signed": null,
+        "width_bits": 32
+      },
+      "old": "map",
+      "owner": "PartyMenu_HandlePreviewListMessage",
+      "scope": "field:Self.map",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "context",
+      "numeric": {
+        "actual_record": "Self",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 460,
+        "declared_type": "Rec*",
+        "name": "rec",
+        "nested": null,
+        "offset": 132,
+        "signed": null,
+        "width_bits": 32
+      },
+      "old": "rec",
+      "owner": "PartyMenu_HandlePreviewListMessage",
+      "scope": "field:Self.rec",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "destroyMessageCallback",
+      "numeric": {
+        "actual_record": "Self",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 504,
+        "declared_type": "function pointer",
+        "name": "f1dc",
+        "nested": null,
+        "offset": 476,
+        "signed": null,
+        "width_bits": 32
+      },
+      "old": "f1dc",
+      "owner": "PartyMenu_HandlePreviewListMessage",
+      "scope": "field:Self.f1dc",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "windowResultCallback",
+      "numeric": {
+        "actual_record": "Self",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 609,
+        "declared_type": "function pointer",
+        "name": "f1f0",
+        "nested": null,
+        "offset": 496,
+        "signed": null,
+        "width_bits": 32
+      },
+      "old": "f1f0",
+      "owner": "PartyMenu_HandlePreviewListMessage",
+      "scope": "field:Self.f1f0",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "messageWindowId",
+      "numeric": {
+        "actual_record": "Self",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 636,
+        "declared_type": "s32",
+        "name": "w1f4",
+        "nested": null,
+        "offset": 500,
+        "signed": true,
+        "width_bits": 32
+      },
+      "old": "w1f4",
+      "owner": "PartyMenu_HandlePreviewListMessage",
+      "scope": "field:Self.w1f4",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "choiceMode",
+      "numeric": {
+        "actual_record": "Self",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 650,
+        "declared_type": "s32",
+        "name": "w1f8",
+        "nested": null,
+        "offset": 504,
+        "signed": true,
+        "width_bits": 32
+      },
+      "old": "w1f8",
+      "owner": "PartyMenu_HandlePreviewListMessage",
+      "scope": "field:Self.w1f8",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "windowResult",
+      "numeric": {
+        "actual_record": "Self",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 749,
+        "declared_type": "u8",
+        "name": "b211",
+        "nested": null,
+        "offset": 529,
+        "signed": false,
+        "width_bits": 8
+      },
+      "old": "b211",
+      "owner": "PartyMenu_HandlePreviewListMessage",
+      "scope": "field:Self.b211",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "messageId",
+      "numeric": {
+        "actual_record": "Self",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 763,
+        "declared_type": "u16",
+        "name": "h212",
+        "nested": null,
+        "offset": 530,
+        "signed": false,
+        "width_bits": 16
+      },
+      "old": "h212",
+      "owner": "PartyMenu_HandlePreviewListMessage",
+      "scope": "field:Self.h212",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "requestArgument1",
+      "numeric": {
+        "actual_record": "Self",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 707,
+        "declared_type": "s32",
+        "name": "w208",
+        "nested": null,
+        "offset": 520,
+        "signed": true,
+        "width_bits": 32
+      },
+      "old": "w208",
+      "owner": "PartyMenu_HandlePreviewListMessage",
+      "scope": "field:Self.w208",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "requestArgument2",
+      "numeric": {
+        "actual_record": "Self",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 721,
+        "declared_type": "s32",
+        "name": "w20c",
+        "nested": null,
+        "offset": 524,
+        "signed": true,
+        "width_bits": 32
+      },
+      "old": "w20c",
+      "owner": "PartyMenu_HandlePreviewListMessage",
+      "scope": "field:Self.w20c",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "eventId",
+      "numeric": {
+        "actual_record": "Msg",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 904,
+        "declared_type": "u32",
+        "name": "w4",
+        "nested": null,
+        "offset": 4,
+        "signed": false,
+        "width_bits": 32
+      },
+      "old": "w4",
+      "owner": "PartyMenu_HandlePreviewListMessage",
+      "scope": "field:Msg.w4",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "rowIndex",
+      "numeric": {
+        "actual_record": "Msg",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 916,
+        "declared_type": "s32",
+        "name": "w8",
+        "nested": null,
+        "offset": 8,
+        "signed": true,
+        "width_bits": 32
+      },
+      "old": "w8",
+      "owner": "PartyMenu_HandlePreviewListMessage",
+      "scope": "field:Msg.w8",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "windowId",
+      "numeric": {
+        "actual_record": "Self",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 45,
+        "declared_type": "s32",
+        "name": "w0",
+        "nested": null,
+        "offset": 0,
+        "signed": true,
+        "width_bits": 32
+      },
+      "old": "w0",
+      "owner": "PartyMenu_PollWindowInput",
+      "scope": "field:Self.w0",
+      "semantic_family": "Window/list records and callbacks"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "equipmentSlot",
+      "numeric": {
+        "actual_record": "Self",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 65,
+        "declared_type": "s32",
+        "name": "w204",
+        "nested": null,
+        "offset": 516,
+        "signed": true,
+        "width_bits": 32
+      },
+      "old": "w204",
+      "owner": "PartyMenu_PreviewEquipmentItem",
+      "scope": "field:Self.w204",
+      "semantic_family": "Equipment previews"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "activeBankIndex",
+      "numeric": {
+        "actual_record": "Tab",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 237,
+        "declared_type": "s8",
+        "name": "cur",
+        "nested": null,
+        "offset": 0,
+        "signed": true,
+        "width_bits": 8
+      },
+      "old": "cur",
+      "owner": "PartyMenu_PreviewEquipmentSelection",
+      "scope": "field:Tab.cur",
+      "semantic_family": "Equipment previews"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "equipmentSlot",
+      "numeric": {
+        "actual_record": "Tab",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 259,
+        "declared_type": "u8",
+        "name": "b2",
+        "nested": null,
+        "offset": 2,
+        "signed": false,
+        "width_bits": 8
+      },
+      "old": "b2",
+      "owner": "PartyMenu_PreviewEquipmentSelection",
+      "scope": "field:Tab.b2",
+      "semantic_family": "Equipment previews"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "listState",
+      "numeric": {
+        "actual_record": "Self",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 366,
+        "declared_type": "Tab*",
+        "name": "tab",
+        "nested": null,
+        "offset": 536,
+        "signed": null,
+        "width_bits": 32
+      },
+      "old": "tab",
+      "owner": "PartyMenu_PreviewEquipmentSelection",
+      "scope": "field:Self.tab",
+      "semantic_family": "Equipment previews"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "tileX",
+      "numeric": {
+        "actual_record": "Sub",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 296,
+        "declared_type": "u8",
+        "name": "b6e",
+        "nested": null,
+        "offset": 110,
+        "signed": false,
+        "width_bits": 8
+      },
+      "old": "b6e",
+      "owner": "PartyMenu_ProcessTask",
+      "scope": "field:Sub.b6e",
+      "semantic_family": "Task, coordinates and view staging"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "tileY",
+      "numeric": {
+        "actual_record": "Sub",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 308,
+        "declared_type": "u8",
+        "name": "b6f",
+        "nested": null,
+        "offset": 111,
+        "signed": false,
+        "width_bits": 8
+      },
+      "old": "b6f",
+      "owner": "PartyMenu_ProcessTask",
+      "scope": "field:Sub.b6f",
+      "semantic_family": "Task, coordinates and view staging"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "selectedEntryRecord",
+      "numeric": {
+        "actual_record": "G",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 382,
+        "declared_type": "Sub*",
+        "name": "p6c",
+        "nested": null,
+        "offset": 108,
+        "signed": null,
+        "width_bits": 32
+      },
+      "old": "p6c",
+      "owner": "PartyMenu_ProcessTask",
+      "scope": "field:G.p6c",
+      "semantic_family": "Task, coordinates and view staging"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "menuObjectId",
+      "numeric": {
+        "actual_record": "G",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 435,
+        "declared_type": "s32",
+        "name": "fcc",
+        "nested": null,
+        "offset": 204,
+        "signed": true,
+        "width_bits": 32
+      },
+      "old": "fcc",
+      "owner": "PartyMenu_ProcessTask",
+      "scope": "field:G.fcc",
+      "semantic_family": "Task, coordinates and view staging"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "messageWindowId",
+      "numeric": {
+        "actual_record": "G",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 448,
+        "declared_type": "s32",
+        "name": "fd0",
+        "nested": null,
+        "offset": 208,
+        "signed": true,
+        "width_bits": 32
+      },
+      "old": "fd0",
+      "owner": "PartyMenu_ProcessTask",
+      "scope": "field:G.fd0",
+      "semantic_family": "Task, coordinates and view staging"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "viewCode",
+      "numeric": {
+        "actual_record": "G",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 489,
+        "declared_type": "u16",
+        "name": "h5ec",
+        "nested": null,
+        "offset": 1516,
+        "signed": false,
+        "width_bits": 16
+      },
+      "old": "h5ec",
+      "owner": "PartyMenu_ProcessTask",
+      "scope": "field:G.h5ec",
+      "semantic_family": "Task, coordinates and view staging"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "requestedViewCode",
+      "numeric": {
+        "actual_record": "G",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 503,
+        "declared_type": "u16",
+        "name": "h5ee",
+        "nested": null,
+        "offset": 1518,
+        "signed": false,
+        "width_bits": 16
+      },
+      "old": "h5ee",
+      "owner": "PartyMenu_ProcessTask",
+      "scope": "field:G.h5ee",
+      "semantic_family": "Task, coordinates and view staging"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": true,
+      "new": "messageId",
+      "numeric": {
+        "actual_record": "G",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 517,
+        "declared_type": "u16",
+        "name": "h5f0",
+        "nested": null,
+        "offset": 1520,
+        "signed": false,
+        "width_bits": 16
+      },
+      "old": "h5f0",
+      "owner": "PartyMenu_ProcessTask",
+      "scope": "field:G.h5f0",
+      "semantic_family": "Task, coordinates and view staging"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "viewArgument0",
+      "numeric": {
+        "actual_record": "G",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 549,
+        "declared_type": "s32",
+        "name": "f5f4",
+        "nested": null,
+        "offset": 1524,
+        "signed": true,
+        "width_bits": 32
+      },
+      "old": "f5f4",
+      "owner": "PartyMenu_ProcessTask",
+      "scope": "field:G.f5f4",
+      "semantic_family": "Task, coordinates and view staging"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "viewArgument1",
+      "numeric": {
+        "actual_record": "G",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 563,
+        "declared_type": "s32",
+        "name": "f5f8",
+        "nested": null,
+        "offset": 1528,
+        "signed": true,
+        "width_bits": 32
+      },
+      "old": "f5f8",
+      "owner": "PartyMenu_ProcessTask",
+      "scope": "field:G.f5f8",
+      "semantic_family": "Task, coordinates and view staging"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "viewArgument2",
+      "numeric": {
+        "actual_record": "G",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 577,
+        "declared_type": "s32",
+        "name": "f5fc",
+        "nested": null,
+        "offset": 1532,
+        "signed": true,
+        "width_bits": 32
+      },
+      "old": "f5fc",
+      "owner": "PartyMenu_ProcessTask",
+      "scope": "field:G.f5fc",
+      "semantic_family": "Task, coordinates and view staging"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "resumeTaskState",
+      "numeric": {
+        "actual_record": "G",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 604,
+        "declared_type": "u8",
+        "name": "b602",
+        "nested": null,
+        "offset": 1538,
+        "signed": false,
+        "width_bits": 8
+      },
+      "old": "b602",
+      "owner": "PartyMenu_ProcessTask",
+      "scope": "field:G.b602",
+      "semantic_family": "Task, coordinates and view staging"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "savedTaskState",
+      "numeric": {
+        "actual_record": "G",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 617,
+        "declared_type": "u8",
+        "name": "b603",
+        "nested": null,
+        "offset": 1539,
+        "signed": false,
+        "width_bits": 8
+      },
+      "old": "b603",
+      "owner": "PartyMenu_ProcessTask",
+      "scope": "field:G.b603",
+      "semantic_family": "Task, coordinates and view staging"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "transitionDelayCounter",
+      "numeric": {
+        "actual_record": "G",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 705,
+        "declared_type": "s8",
+        "name": "b60e",
+        "nested": null,
+        "offset": 1550,
+        "signed": true,
+        "width_bits": 8
+      },
+      "old": "b60e",
+      "owner": "PartyMenu_ProcessTask",
+      "scope": "field:G.b60e",
+      "semantic_family": "Task, coordinates and view staging"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "auxiliaryTask",
+      "numeric": {
+        "actual_record": "G",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 768,
+        "declared_type": "s32",
+        "name": "f61c",
+        "nested": null,
+        "offset": 1564,
+        "signed": true,
+        "width_bits": 32
+      },
+      "old": "f61c",
+      "owner": "PartyMenu_ProcessTask",
+      "scope": "field:G.f61c",
+      "semantic_family": "Task, coordinates and view staging"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "state",
+      "numeric": {
+        "actual_record": "Task",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 832,
+        "declared_type": "s32",
+        "name": "st",
+        "nested": null,
+        "offset": 8,
+        "signed": true,
+        "width_bits": 32
+      },
+      "old": "st",
+      "owner": "PartyMenu_ProcessTask",
+      "scope": "field:Task.st",
+      "semantic_family": "Task, coordinates and view staging"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "requestArgument0",
+      "numeric": {
+        "actual_record": "Obj",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 70,
+        "declared_type": "u32",
+        "name": "w204",
+        "nested": null,
+        "offset": 516,
+        "signed": false,
+        "width_bits": 32
+      },
+      "old": "w204",
+      "owner": "PartyMenu_ProcessViewRequest",
+      "scope": "field:Obj.w204",
+      "semantic_family": "Task, coordinates and view staging"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "requestArgument1",
+      "numeric": {
+        "actual_record": "Obj",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 84,
+        "declared_type": "u32",
+        "name": "w208",
+        "nested": null,
+        "offset": 520,
+        "signed": false,
+        "width_bits": 32
+      },
+      "old": "w208",
+      "owner": "PartyMenu_ProcessViewRequest",
+      "scope": "field:Obj.w208",
+      "semantic_family": "Task, coordinates and view staging"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "requestArgument2",
+      "numeric": {
+        "actual_record": "Obj",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 98,
+        "declared_type": "u32",
+        "name": "w20c",
+        "nested": null,
+        "offset": 524,
+        "signed": false,
+        "width_bits": 32
+      },
+      "old": "w20c",
+      "owner": "PartyMenu_ProcessViewRequest",
+      "scope": "field:Obj.w20c",
+      "semantic_family": "Task, coordinates and view staging"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "menuObjectId",
+      "numeric": {
+        "actual_record": "Self",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 169,
+        "declared_type": "s32",
+        "name": "wcc",
+        "nested": null,
+        "offset": 204,
+        "signed": true,
+        "width_bits": 32
+      },
+      "old": "wcc",
+      "owner": "PartyMenu_ProcessViewRequest",
+      "scope": "field:Self.wcc",
+      "semantic_family": "Task, coordinates and view staging"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "viewCode",
+      "numeric": {
+        "actual_record": "Self",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 211,
+        "declared_type": "u16",
+        "name": "h5ec",
+        "nested": null,
+        "offset": 1516,
+        "signed": false,
+        "width_bits": 16
+      },
+      "old": "h5ec",
+      "owner": "PartyMenu_ProcessViewRequest",
+      "scope": "field:Self.h5ec",
+      "semantic_family": "Task, coordinates and view staging"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "requestedViewCode",
+      "numeric": {
+        "actual_record": "Self",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 225,
+        "declared_type": "u16",
+        "name": "h5ee",
+        "nested": null,
+        "offset": 1518,
+        "signed": false,
+        "width_bits": 16
+      },
+      "old": "h5ee",
+      "owner": "PartyMenu_ProcessViewRequest",
+      "scope": "field:Self.h5ee",
+      "semantic_family": "Task, coordinates and view staging"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "viewArgument0",
+      "numeric": {
+        "actual_record": "Self",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 257,
+        "declared_type": "u32",
+        "name": "w5f4",
+        "nested": null,
+        "offset": 1524,
+        "signed": false,
+        "width_bits": 32
+      },
+      "old": "w5f4",
+      "owner": "PartyMenu_ProcessViewRequest",
+      "scope": "field:Self.w5f4",
+      "semantic_family": "Task, coordinates and view staging"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "viewArgument1",
+      "numeric": {
+        "actual_record": "Self",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 271,
+        "declared_type": "u32",
+        "name": "w5f8",
+        "nested": null,
+        "offset": 1528,
+        "signed": false,
+        "width_bits": 32
+      },
+      "old": "w5f8",
+      "owner": "PartyMenu_ProcessViewRequest",
+      "scope": "field:Self.w5f8",
+      "semantic_family": "Task, coordinates and view staging"
+    },
+    {
+      "decision": "keep",
+      "mandatory_phase_precision": false,
+      "new": "viewArgument2",
+      "numeric": {
+        "actual_record": "Self",
+        "array_count": null,
+        "bit_offset": 0,
+        "declaration_offset": 285,
+        "declared_type": "u32",
+        "name": "w5fc",
+        "nested": null,
+        "offset": 1532,
+        "signed": false,
+        "width_bits": 32
+      },
+      "old": "w5fc",
+      "owner": "PartyMenu_ProcessViewRequest",
+      "scope": "field:Self.w5fc",
+      "semantic_family": "Task, coordinates and view staging"
+    }
+  ],
+  "independent_math_script": {
+    "bytes": 9593,
+    "path": "build/research/names/naming-pass1/ov011_party_scope_01/field_independent_sdk/layout_math.py",
+    "sha256": "79ce34ba549cb8d333ff6bceba9a1b5f618e42a8e6525970bf040d5ebbf22d74"
+  },
+  "inputs": [
+    {
+      "bytes": 36801,
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/semantic_plan.tsv",
+      "sha256": "ec59d1bec3b4aafb4d4b95b89f0510673abc3a1804999560a87172ac86b19aaa"
+    },
+    {
+      "bytes": 53437,
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/field_spans.json",
+      "sha256": "9f16306a66b1f8483c3ea11fc3988f886ecd930940babfbb5aa75a07979e6aee"
+    },
+    {
+      "bytes": 159984,
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/semantic_plan.json",
+      "sha256": "7b310f00c15988df2dec2cdcbf89069c625b6cf23c648099f0082dd471399a6c"
+    },
+    {
+      "bytes": 11444,
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/current/receipt.json",
+      "sha256": "b4cf631e814fb46210706fa3ae149e1330dd31643784899b9356200ea4792c95"
+    },
+    {
+      "bytes": 10044,
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/after_global_alias_bridge/receipt.json",
+      "sha256": "23f3951474137d98ce559e8d4dc2e496d2fbba1856d4ae513b6ec86bf775662c"
+    },
+    {
+      "bytes": 11860,
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/current_after_global/receipt.json",
+      "sha256": "52147608b2af348c48801117cb3490204f19e84c11006e3bafed2c833e459002"
+    },
+    {
+      "bytes": 2059,
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/current_after_global/decls_equivalence.json",
+      "sha256": "8ebcc1c45439c453092084b4e42883f998e6a51536b748569aefe71c645ef7b2"
+    },
+    {
+      "bytes": 925,
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/final_coordinate_support/receipt.json",
+      "sha256": "47304d64f19310f17f8645fbaf0e649b4035eaebcc1d3db255b94c6d6bef56e4"
+    },
+    {
+      "bytes": 4369,
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/author_phase_precision/phase_alias_precision.json",
+      "sha256": "b3eb401ab0aa1ba6ac0a5830209746684da1c988f8a5b27746c7c7edb8d2a6f4"
+    },
+    {
+      "bytes": 190760,
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/field_independent_sdk/numeric_spans.json",
+      "sha256": "24f83a116ebce597255130920309cf0987589e3a97f33f6a549d2a6f9a1c8790"
+    }
+  ],
+  "limits": [
+    "Focused field audit does not replace full binding/reference/patch/native review.",
+    "No new compiler, Clang, native, rebind, cache, Git or production command. Root native logs are retained inputs, not this reviewer execution.",
+    "Layout calculation derives declared ARM32 representation from complete archived source; existing original-ROM/receiver contracts and Root exact native logs anchor the physical code. No claim of fresh per-field instruction replay.",
+    "Selected whole fields are access-view identities; overlapping raw item/tab/bank backing spans and unknown bits remain raw."
+  ],
+  "mandatory_phase_precision": {
+    "bytes": 4369,
+    "path": "build/research/names/naming-pass1/ov011_party_scope_01/author_phase_precision/phase_alias_precision.json",
+    "sha256": "b3eb401ab0aa1ba6ac0a5830209746684da1c988f8a5b27746c7c7edb8d2a6f4"
+  },
+  "method": "Independent source-token ARM32 natural layout, pointer32, primitive1/2/4 alignment, arrays/constant arithmetic, LSB bitfield allocation units and nested union structs. No author reader/import/Clang/rebind/native used.",
+  "numeric_proof": {
+    "bytes": 190760,
+    "path": "build/research/names/naming-pass1/ov011_party_scope_01/field_independent_sdk/numeric_spans.json",
+    "sha256": "24f83a116ebce597255130920309cf0987589e3a97f33f6a549d2a6f9a1c8790"
+  },
+  "owner_stage_checks": [
+    {
+      "current": {
+        "bytes": 1213,
+        "path": "src/ov011/PartyMenu_ApplyAbilityGroupSelection.c",
+        "sha256": "c44ee08c8816d2a877561ba94e8593aa745826ff73728ec432bda123b02e7331"
+      },
+      "current_native_log": {
+        "bytes": 589,
+        "path": "build/research/names/naming-pass1/ov011_party_scope_01/current_after_global/PartyMenu_ApplyAbilityGroupSelection.brief.txt",
+        "sha256": "96e7d1402de5bb7bb479919f84c539a562029ca4a4c9f0fc0c44d97bef46f8bb"
+      },
+      "decls": {
+        "bytes": 1776,
+        "path": "build/research/names/naming-pass1/ov011_party_scope_01/current_after_global/PartyMenu_ApplyAbilityGroupSelection.decls.tsv",
+        "sha256": "5f34f1b8c1463335a425022acc831f57e414519472c7f6f19a5eeedaaada9be8"
+      },
+      "global_reference_only_change": false,
+      "original": {
+        "bytes": 1213,
+        "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/initial/src/ov011/PartyMenu_ApplyAbilityGroupSelection.c",
+        "sha256": "c44ee08c8816d2a877561ba94e8593aa745826ff73728ec432bda123b02e7331"
+      },
+      "owner": "PartyMenu_ApplyAbilityGroupSelection",
+      "raw_declaration_rows": 26
+    },
+    {
+      "current": {
+        "bytes": 3511,
+        "path": "src/ov011/PartyMenu_BuildAbilityRows.c",
+        "sha256": "d602c288d8f93b6eb638ca3710de7d445855e861d970e59072f11850ea7691f6"
+      },
+      "current_native_log": {
+        "bytes": 571,
+        "path": "build/research/names/naming-pass1/ov011_party_scope_01/current_after_global/PartyMenu_BuildAbilityRows.brief.txt",
+        "sha256": "362adc50ebe6507a29cde8578958c628b47c466712a1aa86ef4b776c168e72eb"
+      },
+      "decls": {
+        "bytes": 3376,
+        "path": "build/research/names/naming-pass1/ov011_party_scope_01/current_after_global/PartyMenu_BuildAbilityRows.decls.tsv",
+        "sha256": "8af6a9be965af33f7f217570fa7acd44d6cd5937b68d3d5b0a3614b260061392"
+      },
+      "global_reference_only_change": false,
+      "original": {
+        "bytes": 3511,
+        "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/initial/src/ov011/PartyMenu_BuildAbilityRows.c",
+        "sha256": "d602c288d8f93b6eb638ca3710de7d445855e861d970e59072f11850ea7691f6"
+      },
+      "owner": "PartyMenu_BuildAbilityRows",
+      "raw_declaration_rows": 55
+    },
+    {
+      "current": {
+        "bytes": 876,
+        "path": "src/ov011/PartyMenu_CreateContext.c",
+        "sha256": "53d37715722a82a0238acd600e2e6128fccfdbb1cbcfbeeaf7b10254cce123f1"
+      },
+      "current_native_log": {
+        "bytes": 529,
+        "path": "build/research/names/naming-pass1/ov011_party_scope_01/current_after_global/PartyMenu_CreateContext.brief.txt",
+        "sha256": "ea8843270d4088d223e2e4715e2d2d9fbd4e2b3bbd6f573f9f949a1e0cef908d"
+      },
+      "decls": {
+        "bytes": 763,
+        "path": "build/research/names/naming-pass1/ov011_party_scope_01/current_after_global/PartyMenu_CreateContext.decls.tsv",
+        "sha256": "785e59592cf495dd415d6bb1217b927ba62ccee954690b5ae4cac0d7577ccd5d"
+      },
+      "global_reference_only_change": false,
+      "original": {
+        "bytes": 876,
+        "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/initial/src/ov011/PartyMenu_CreateContext.c",
+        "sha256": "53d37715722a82a0238acd600e2e6128fccfdbb1cbcfbeeaf7b10254cce123f1"
+      },
+      "owner": "PartyMenu_CreateContext",
+      "raw_declaration_rows": 14
+    },
+    {
+      "current": {
+        "bytes": 398,
+        "path": "src/ov011/PartyMenu_FreeContext.c",
+        "sha256": "26b634c51e586d93219f706be74b7d11e872af916bc1b9343fce058b0de2e3ab"
+      },
+      "current_native_log": {
+        "bytes": 539,
+        "path": "build/research/names/naming-pass1/ov011_party_scope_01/current_after_global/PartyMenu_FreeContext.brief.txt",
+        "sha256": "5cfd5349df2b176e6bda1f588f42a78ed71dba9153f6d8cc2a3f0ced37506737"
+      },
+      "decls": {
+        "bytes": 198,
+        "path": "build/research/names/naming-pass1/ov011_party_scope_01/current_after_global/PartyMenu_FreeContext.decls.tsv",
+        "sha256": "8276b5d19761a6cb4252278b3de98ec0d64e56ea07d237b5baacc3c0248d62fa"
+      },
+      "global_reference_only_change": false,
+      "original": {
+        "bytes": 398,
+        "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/initial/src/ov011/PartyMenu_FreeContext.c",
+        "sha256": "26b634c51e586d93219f706be74b7d11e872af916bc1b9343fce058b0de2e3ab"
+      },
+      "owner": "PartyMenu_FreeContext",
+      "raw_declaration_rows": 3
+    },
+    {
+      "current": {
+        "bytes": 574,
+        "path": "src/ov011/PartyMenu_GetAbilityGroupSelector.c",
+        "sha256": "2c337f99f8a4175ce226c45617fdbf30de27e11ce0c6af04bc90dc9c021b8743"
+      },
+      "current_native_log": {
+        "bytes": 507,
+        "path": "build/research/names/naming-pass1/ov011_party_scope_01/current_after_global/PartyMenu_GetAbilityGroupSelector.brief.txt",
+        "sha256": "7e7eea6c0917fdc7fd785539758a46d6333fedb4fd94653e629fa40d31c843ea"
+      },
+      "decls": {
+        "bytes": 580,
+        "path": "build/research/names/naming-pass1/ov011_party_scope_01/current_after_global/PartyMenu_GetAbilityGroupSelector.decls.tsv",
+        "sha256": "6dae957fa8e738eedbc40004c84aeda3094d7f1a35423cd37587ba3839fd4f6d"
+      },
+      "global_reference_only_change": false,
+      "original": {
+        "bytes": 574,
+        "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/initial/src/ov011/PartyMenu_GetAbilityGroupSelector.c",
+        "sha256": "2c337f99f8a4175ce226c45617fdbf30de27e11ce0c6af04bc90dc9c021b8743"
+      },
+      "owner": "PartyMenu_GetAbilityGroupSelector",
+      "raw_declaration_rows": 7
+    },
+    {
+      "current": {
+        "bytes": 230,
+        "path": "src/ov011/PartyMenu_GetSelectedEntry.c",
+        "sha256": "4f085b33fbaf4a32a8631b0e03a73857bea1a3b2603abeea2287c3a9450aa17f"
+      },
+      "current_native_log": {
+        "bytes": 493,
+        "path": "build/research/names/naming-pass1/ov011_party_scope_01/current_after_global/PartyMenu_GetSelectedEntry.brief.txt",
+        "sha256": "84b5bc43bf2dcd6c37abf25d2278266fd2935a942ae3f7918a8523e92446f827"
+      },
+      "decls": {
+        "bytes": 373,
+        "path": "build/research/names/naming-pass1/ov011_party_scope_01/current_after_global/PartyMenu_GetSelectedEntry.decls.tsv",
+        "sha256": "938356e8448dbafccc83853c6ecb2670cbf37c47a7f10962005e4a8a2e656f05"
+      },
+      "global_reference_only_change": false,
+      "original": {
+        "bytes": 230,
+        "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/initial/src/ov011/PartyMenu_GetSelectedEntry.c",
+        "sha256": "4f085b33fbaf4a32a8631b0e03a73857bea1a3b2603abeea2287c3a9450aa17f"
+      },
+      "owner": "PartyMenu_GetSelectedEntry",
+      "raw_declaration_rows": 5
+    },
+    {
+      "current": {
+        "bytes": 294,
+        "path": "src/ov011/PartyMenu_GetSlotObject.c",
+        "sha256": "2e768f1f12b34aadadca6b254c3de9f64df561dcdf073ff121541d6d3fde6ef5"
+      },
+      "current_native_log": {
+        "bytes": 487,
+        "path": "build/research/names/naming-pass1/ov011_party_scope_01/current_after_global/PartyMenu_GetSlotObject.brief.txt",
+        "sha256": "2f1d6ddf568d4ea6cf3e57849217d9b2066f83c6ce189468ea74af05c4af73e4"
+      },
+      "decls": {
+        "bytes": 352,
+        "path": "build/research/names/naming-pass1/ov011_party_scope_01/current_after_global/PartyMenu_GetSlotObject.decls.tsv",
+        "sha256": "bcd41051736df2c5f1b202e2d78842edeb4a2184e81be630c68f6952b1420790"
+      },
+      "global_reference_only_change": false,
+      "original": {
+        "bytes": 294,
+        "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/initial/src/ov011/PartyMenu_GetSlotObject.c",
+        "sha256": "2e768f1f12b34aadadca6b254c3de9f64df561dcdf073ff121541d6d3fde6ef5"
+      },
+      "owner": "PartyMenu_GetSlotObject",
+      "raw_declaration_rows": 5
+    },
+    {
+      "current": {
+        "bytes": 12921,
+        "path": "src/ov011/PartyMenu_HandleBankedListMessage.c",
+        "sha256": "d30caa313035fd7040e2076710a9fb542b589000fc1bf3c100b9b9670db82b16"
+      },
+      "current_native_log": {
+        "bytes": 634,
+        "path": "build/research/names/naming-pass1/ov011_party_scope_01/current_after_global/PartyMenu_HandleBankedListMessage.brief.txt",
+        "sha256": "4a153c1c47143df37ca8dbec100ca019e23bcd9cd6f256847591abb40c7b3b23"
+      },
+      "decls": {
+        "bytes": 7085,
+        "path": "build/research/names/naming-pass1/ov011_party_scope_01/current_after_global/PartyMenu_HandleBankedListMessage.decls.tsv",
+        "sha256": "1134539305320a2f79fb22834abdc6432913902f8da83628fda3d614dfef5572"
+      },
+      "global_reference_only_change": true,
+      "original": {
+        "bytes": 12873,
+        "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/initial/src/ov011/PartyMenu_HandleBankedListMessage.c",
+        "sha256": "d6ebaf773670e4378bfc3d6d15ec9c4933df46f2fce7527c31c53ea9c6ddf6f9"
+      },
+      "owner": "PartyMenu_HandleBankedListMessage",
+      "raw_declaration_rows": 109
+    },
+    {
+      "current": {
+        "bytes": 7722,
+        "path": "src/ov011/PartyMenu_HandleEquipmentMessage.c",
+        "sha256": "b1274989283f0408a1b7705967052a372a8534471b1ef78ae32074c7e70140ce"
+      },
+      "current_native_log": {
+        "bytes": 591,
+        "path": "build/research/names/naming-pass1/ov011_party_scope_01/current_after_global/PartyMenu_HandleEquipmentMessage.brief.txt",
+        "sha256": "89d6c833f30d3da3270b122121fb2a52271900d13946a739964ad38ce018e0db"
+      },
+      "decls": {
+        "bytes": 2542,
+        "path": "build/research/names/naming-pass1/ov011_party_scope_01/current_after_global/PartyMenu_HandleEquipmentMessage.decls.tsv",
+        "sha256": "80bb2686318642a42a075623946aef18c848e599507014ac3d88e9d05e6b3d02"
+      },
+      "global_reference_only_change": true,
+      "original": {
+        "bytes": 7671,
+        "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/initial/src/ov011/PartyMenu_HandleEquipmentMessage.c",
+        "sha256": "7c30faf457f4bf2a26ec2eda9a54204e844a5984639ed0f9f904fff54cac6a69"
+      },
+      "owner": "PartyMenu_HandleEquipmentMessage",
+      "raw_declaration_rows": 41
+    },
+    {
+      "current": {
+        "bytes": 7336,
+        "path": "src/ov011/PartyMenu_HandleListMessage.c",
+        "sha256": "38e81d6c329ae8fe2f19de08219226cc34184845d88aadc55e0e40eaf37fcd60"
+      },
+      "current_native_log": {
+        "bytes": 606,
+        "path": "build/research/names/naming-pass1/ov011_party_scope_01/current_after_global/PartyMenu_HandleListMessage.brief.txt",
+        "sha256": "05334fca22e4d6aa869cb0ca402784d62c2bd381dd5b5502e6b84918446c14a8"
+      },
+      "decls": {
+        "bytes": 3421,
+        "path": "build/research/names/naming-pass1/ov011_party_scope_01/current_after_global/PartyMenu_HandleListMessage.decls.tsv",
+        "sha256": "3043c53e987beb1d089d21681f8a2d6194b616d870390dfd800288201cbc47fe"
+      },
+      "global_reference_only_change": true,
+      "original": {
+        "bytes": 7261,
+        "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/initial/src/ov011/PartyMenu_HandleListMessage.c",
+        "sha256": "f934809fc6357972be6891ed396ce03bd684d610a405f561f1232a0ed911fc0c"
+      },
+      "owner": "PartyMenu_HandleListMessage",
+      "raw_declaration_rows": 58
+    },
+    {
+      "current": {
+        "bytes": 6868,
+        "path": "src/ov011/PartyMenu_HandlePreviewListMessage.c",
+        "sha256": "7a0f905ec1eb2f405211d2df1e1e89356cac373c606c6b2887d5a37ab809cf7c"
+      },
+      "current_native_log": {
+        "bytes": 606,
+        "path": "build/research/names/naming-pass1/ov011_party_scope_01/current_after_global/PartyMenu_HandlePreviewListMessage.brief.txt",
+        "sha256": "8f9d5ab79ae5f9910f7aa85d98220ad0fc71e2e18658913298dbe8299b0b6850"
+      },
+      "decls": {
+        "bytes": 3732,
+        "path": "build/research/names/naming-pass1/ov011_party_scope_01/current_after_global/PartyMenu_HandlePreviewListMessage.decls.tsv",
+        "sha256": "6709d80dd5d3c3b7325925fb42439510c99afa92ca7d5729fc7144fcc5834007"
+      },
+      "global_reference_only_change": true,
+      "original": {
+        "bytes": 6784,
+        "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/initial/src/ov011/PartyMenu_HandlePreviewListMessage.c",
+        "sha256": "591e69589d5e0bea55e793aec16db52f73849a40570e709bb5858ffcf8b0d709"
+      },
+      "owner": "PartyMenu_HandlePreviewListMessage",
+      "raw_declaration_rows": 58
+    },
+    {
+      "current": {
+        "bytes": 1051,
+        "path": "src/ov011/PartyMenu_PollWindowInput.c",
+        "sha256": "459095ff8924d0635f83a74aad0ebafad247afce30f280c3dd98905425b9691b"
+      },
+      "current_native_log": {
+        "bytes": 536,
+        "path": "build/research/names/naming-pass1/ov011_party_scope_01/current_after_global/PartyMenu_PollWindowInput.brief.txt",
+        "sha256": "d3d89daf53a9c6c6a2224087e86045346a6da1ad28937d1fa2bd95405c017281"
+      },
+      "decls": {
+        "bytes": 510,
+        "path": "build/research/names/naming-pass1/ov011_party_scope_01/current_after_global/PartyMenu_PollWindowInput.decls.tsv",
+        "sha256": "ac7fbca597a495945dbc5cf02823edede2529fe07fb96e70af92531c767b89d4"
+      },
+      "global_reference_only_change": false,
+      "original": {
+        "bytes": 1051,
+        "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/initial/src/ov011/PartyMenu_PollWindowInput.c",
+        "sha256": "459095ff8924d0635f83a74aad0ebafad247afce30f280c3dd98905425b9691b"
+      },
+      "owner": "PartyMenu_PollWindowInput",
+      "raw_declaration_rows": 7
+    },
+    {
+      "current": {
+        "bytes": 852,
+        "path": "src/ov011/PartyMenu_PreviewEquipmentItem.c",
+        "sha256": "27a9272b5e3a745c364dbff058a1cd8f69b57e58bffa41fab6a60eabcc184d0b"
+      },
+      "current_native_log": {
+        "bytes": 593,
+        "path": "build/research/names/naming-pass1/ov011_party_scope_01/current_after_global/PartyMenu_PreviewEquipmentItem.brief.txt",
+        "sha256": "5cce5a9df8e69422909cd999548dc9d41f76d2c4d1985f86bdfcb4e056d96788"
+      },
+      "decls": {
+        "bytes": 747,
+        "path": "build/research/names/naming-pass1/ov011_party_scope_01/current_after_global/PartyMenu_PreviewEquipmentItem.decls.tsv",
+        "sha256": "7fdc6ed4b2b8420ed18d5f3f3fd829916716a4d58206e77eaca0e09eb9dc8c27"
+      },
+      "global_reference_only_change": false,
+      "original": {
+        "bytes": 852,
+        "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/initial/src/ov011/PartyMenu_PreviewEquipmentItem.c",
+        "sha256": "27a9272b5e3a745c364dbff058a1cd8f69b57e58bffa41fab6a60eabcc184d0b"
+      },
+      "owner": "PartyMenu_PreviewEquipmentItem",
+      "raw_declaration_rows": 10
+    },
+    {
+      "current": {
+        "bytes": 1013,
+        "path": "src/ov011/PartyMenu_PreviewEquipmentSelection.c",
+        "sha256": "563acc8950af7bdbd6ccaca2b08b0f6f2d3ebd2a3b020c4da3efbc1d83209672"
+      },
+      "current_native_log": {
+        "bytes": 593,
+        "path": "build/research/names/naming-pass1/ov011_party_scope_01/current_after_global/PartyMenu_PreviewEquipmentSelection.brief.txt",
+        "sha256": "c456719d9b11c50532589875acc4a4d51f4e82da58147306298d97c038806c13"
+      },
+      "decls": {
+        "bytes": 2061,
+        "path": "build/research/names/naming-pass1/ov011_party_scope_01/current_after_global/PartyMenu_PreviewEquipmentSelection.decls.tsv",
+        "sha256": "2e53d671e2d19fb69336f921c0d8e47afff98d6089aeb9c27b4c41e6cba1a269"
+      },
+      "global_reference_only_change": false,
+      "original": {
+        "bytes": 1013,
+        "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/initial/src/ov011/PartyMenu_PreviewEquipmentSelection.c",
+        "sha256": "563acc8950af7bdbd6ccaca2b08b0f6f2d3ebd2a3b020c4da3efbc1d83209672"
+      },
+      "owner": "PartyMenu_PreviewEquipmentSelection",
+      "raw_declaration_rows": 30
+    },
+    {
+      "current": {
+        "bytes": 19996,
+        "path": "src/ov011/PartyMenu_ProcessTask.c",
+        "sha256": "22221c87fbb0b885aab295e067787c617672fca5348ecc951004d240894d4012"
+      },
+      "current_native_log": {
+        "bytes": 638,
+        "path": "build/research/names/naming-pass1/ov011_party_scope_01/current_after_global/PartyMenu_ProcessTask.brief.txt",
+        "sha256": "66886e7054f61d306af167585ded39cd73451c62532ec4f8170995acd822b17c"
+      },
+      "decls": {
+        "bytes": 4161,
+        "path": "build/research/names/naming-pass1/ov011_party_scope_01/current_after_global/PartyMenu_ProcessTask.decls.tsv",
+        "sha256": "a700756b3b806c7ad579a890ecf2a3095d0f584f7fb3780db7299950aa56abc7"
+      },
+      "global_reference_only_change": true,
+      "original": {
+        "bytes": 19665,
+        "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/initial/src/ov011/PartyMenu_ProcessTask.c",
+        "sha256": "c37202f60dd1e49c304ab59559d8de20d37e033818987af3780202fe43e8a525"
+      },
+      "owner": "PartyMenu_ProcessTask",
+      "raw_declaration_rows": 83
+    },
+    {
+      "current": {
+        "bytes": 3915,
+        "path": "src/ov011/PartyMenu_ProcessViewRequest.c",
+        "sha256": "03f5418dcfc021aee0ded845d6dd4358a020a37ea1b9fa99cd51f2f6955566f3"
+      },
+      "current_native_log": {
+        "bytes": 553,
+        "path": "build/research/names/naming-pass1/ov011_party_scope_01/current_after_global/PartyMenu_ProcessViewRequest.brief.txt",
+        "sha256": "5536cc794d622d53153c93550654f5534e3652c3aa67a4da58c8c51511cf909f"
+      },
+      "decls": {
+        "bytes": 1592,
+        "path": "build/research/names/naming-pass1/ov011_party_scope_01/current_after_global/PartyMenu_ProcessViewRequest.decls.tsv",
+        "sha256": "aaab691c123207e042bc32c83ab5b0da2256da24a6b873f91a32e5619d048a82"
+      },
+      "global_reference_only_change": true,
+      "original": {
+        "bytes": 3789,
+        "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/initial/src/ov011/PartyMenu_ProcessViewRequest.c",
+        "sha256": "8572d81ab0e87e84735440f1dc37581d9abdfc247b3e54e359a5960ecd97f9f8"
+      },
+      "owner": "PartyMenu_ProcessViewRequest",
+      "raw_declaration_rows": 25
+    }
+  ],
+  "runtime": {
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "resolved": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+  },
+  "scope": "Independent focused108-field numeric/span and semantic audit only; B1 owns full229-binding reconstruction/integration verdict.",
+  "semantic_families": [
+    {
+      "family": "Ability records and query",
+      "finding": "Source/output halfwords0/2 copy to display4/6; query signed low8 is assigned the incoming group byte; progress divisor/percent/high-bit fields cover only their declared8/8/1 bits. Signed one-bit selectable retains possible -1. Raw selection, progress validity/division and query flags remain unchanged.",
+      "owners": [
+        "PartyMenu_ApplyAbilityGroupSelection",
+        "PartyMenu_BuildAbilityRows",
+        "PartyMenu_GetAbilityGroupSelector"
+      ]
+    },
+    {
+      "family": "Context and selected pointers",
+      "finding": "Task is a32-bit incoming address, menu ID is signed32 initialized -1. Selected-entry pointer is at6c; only the first entry pointer is consumed. The complete16-pointer slot field is indexed only after the explicit0..15 check. No broader pool/collection ownership is inferred.",
+      "owners": [
+        "PartyMenu_CreateContext",
+        "PartyMenu_FreeContext",
+        "PartyMenu_GetSelectedEntry",
+        "PartyMenu_GetSlotObject"
+      ]
+    },
+    {
+      "family": "Window/list records and callbacks",
+      "finding": "List child7c/context84 agree with the actual initializer. List columnCount is signed16 at9e, not rowCount9c. Signed8 activeBankIndex and selection callback result preserve narrowing. Choice mode is the poller fourth operand, with third flags unchanged. Four-byte f1f4 array is wholly used as an ID via the original casts; other files retain signed32 ID views. Callback parameter/result types remain per-file, including banked u32 versus ordinary u8 result. Delay counters are invocation/ready-path counters, not assumed frame/time measures.",
+      "owners": [
+        "PartyMenu_HandleBankedListMessage",
+        "PartyMenu_HandleEquipmentMessage",
+        "PartyMenu_HandleListMessage",
+        "PartyMenu_HandlePreviewListMessage",
+        "PartyMenu_PollWindowInput"
+      ]
+    },
+    {
+      "family": "Equipment previews",
+      "finding": "Signed32 requested slot and u8 bank selection slot are compared with the five equipment positions. Entire five-u16 snapshot is copied before conditional replacement. Mode0/nonempty-bank guard and original missing/null guards remain exact. Raw modes, flags, backing arrays and tails are not reinterpreted.",
+      "owners": [
+        "PartyMenu_PreviewEquipmentItem",
+        "PartyMenu_PreviewEquipmentSelection"
+      ]
+    },
+    {
+      "family": "Task, coordinates and view staging",
+      "finding": "MapCursor first/third outputs are tileX/tileY; optional second height output is skipped. Cached entry bytes6e/6f retain u8 storage. View staging5f4/5f8/5fc copies directly to204/208/20c; domains remain raw. State bytes602/603 and signed byte60e retain their exact access width and readiness guards. Slot5f0 is phase dependent, subject to the mandatory linked precision, not a global message-only invariant.",
+      "owners": [
+        "PartyMenu_ProcessTask",
+        "PartyMenu_ProcessViewRequest"
+      ]
+    }
+  ],
+  "status": "PASS"
+}

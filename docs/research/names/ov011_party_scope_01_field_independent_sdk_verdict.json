@@ -1,0 +1,36 @@
+{
+  "approved_fields": 108,
+  "blockers": [],
+  "component": "108-field numeric and semantic audit",
+  "drop": [],
+  "field_manifest": {
+    "bytes": 53437,
+    "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/field_spans.json",
+    "sha256": "9f16306a66b1f8483c3ea11fc3988f886ecd930940babfbb5aa75a07979e6aee"
+  },
+  "fix": [],
+  "full_binding_and_reconstruction_review_owner": "name_game_b1",
+  "map": {
+    "bytes": 36801,
+    "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/semantic_plan.tsv",
+    "sha256": "ec59d1bec3b4aafb4d4b95b89f0510673abc3a1804999560a87172ac86b19aaa"
+  },
+  "no_map_name_or_source_change": true,
+  "proofs": {
+    "bytes": 87995,
+    "path": "build/research/names/naming-pass1/ov011_party_scope_01/field_independent_sdk/proofs.json",
+    "sha256": "ca2f22d7a1b4cd3e5091d7844eb73223c8f68dff076795841a9d743bafb5c6b7"
+  },
+  "record_parents": 34,
+  "report": {
+    "bytes": 1835,
+    "path": "build/research/names/naming-pass1/ov011_party_scope_01/field_independent_sdk/report.md",
+    "sha256": "769a0a9d0d9e8c580a6975ec2800e7ffbdc6027487df556c299b7bcca4a20e52"
+  },
+  "required_additive_evidence": {
+    "bytes": 4369,
+    "path": "build/research/names/naming-pass1/ov011_party_scope_01/author_phase_precision/phase_alias_precision.json",
+    "sha256": "b3eb401ab0aa1ba6ac0a5830209746684da1c988f8a5b27746c7c7edb8d2a6f4"
+  },
+  "status": "PASS"
+}

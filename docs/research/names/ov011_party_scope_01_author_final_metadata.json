@@ -1,0 +1,200 @@
+{
+  "status": "FROZEN_AUTHOR_PARTY_SCOPE229_PENDING_INDEPENDENT_REVIEW",
+  "core": {
+    "semantic_plan.tsv": {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/semantic_plan.tsv",
+      "sha256": "ec59d1bec3b4aafb4d4b95b89f0510673abc3a1804999560a87172ac86b19aaa",
+      "bytes": 36801
+    },
+    "semantic_plan.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/semantic_plan.json",
+      "sha256": "7b310f00c15988df2dec2cdcbf89069c625b6cf23c648099f0082dd471399a6c",
+      "bytes": 159984
+    },
+    "initial_capture.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/initial_capture.json",
+      "sha256": "5a6c247bf77f510d4ace3911ab55b0903c0b021c9bdff2ceb4157dde408fb58e",
+      "bytes": 36506
+    },
+    "field_spans.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/field_spans.json",
+      "sha256": "9f16306a66b1f8483c3ea11fc3988f886ecd930940babfbb5aa75a07979e6aee",
+      "bytes": 53437
+    },
+    "declaration_accounting.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/declaration_accounting.json",
+      "sha256": "7ef58a98c34a1666066a7026302697af092639d1cce58e06a8e3231afba4afbe",
+      "bytes": 190552
+    },
+    "retained_holds.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/retained_holds.json",
+      "sha256": "fbef58d46bea6f82f31bb5d5272058a79df3586fc28837c6f1e5c87c3a89bbd7",
+      "bytes": 109882
+    },
+    "macro_and_type_eligibility.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/macro_and_type_eligibility.json",
+      "sha256": "c857a6381bf6b43c68d419cb860d8f9435da68ce1e08313d8cf69090735765b3",
+      "bytes": 15631
+    },
+    "source_and_ROM_evidence.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/source_and_ROM_evidence.json",
+      "sha256": "07416559a0aaa9f9def1fd190e1deaa27ebce4844d6709885cecdcbd288c688a",
+      "bytes": 202612
+    },
+    "prior_scope_screen.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/prior_scope_screen.json",
+      "sha256": "06a5a4bc098874dd04f041efb5ec81f49cb93f5b9a9ef81ab5b6b22655b14f6d",
+      "bytes": 9750
+    },
+    "current_stage.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/current_stage.json",
+      "sha256": "de9c3fe36302377f597bee1d72e8726a51c270dcb9079eda5d927350e040de1a",
+      "bytes": 30370
+    },
+    "Root_verification.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/Root_verification.json",
+      "sha256": "70b64319916243545d988efc3165016d32f4f685d5729b120107b6e0ce01a0d8",
+      "bytes": 4934
+    },
+    "stage_chronology.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/stage_chronology.json",
+      "sha256": "ccf5456fc298234369d621a95cf035cde4b0bd24f2501ab89e9d14b6972f4349",
+      "bytes": 2646
+    },
+    "requirements.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/requirements.json",
+      "sha256": "5eebfe1a740b9ea4b89edefcdca2389430213e7d09fd288bf21326d5ecc3e053",
+      "bytes": 3742
+    },
+    "evidence.md": {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/evidence.md",
+      "sha256": "ebf1b7b3687337a082844ac4e9813c6ce5083c1d6897b586b373c020cda5240b",
+      "bytes": 2734
+    },
+    "report.md": {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/report.md",
+      "sha256": "d45ff207ef22a17eb54b2277d0b1ed28d0c59f8d30666ae2b42c69a34fb00710",
+      "bytes": 2547
+    },
+    "validation.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/validation.json",
+      "sha256": "afdf9e46e2aba1441cb0aac8eae207db018ad0a165ccd79781cb705d0b293c7b",
+      "bytes": 1610
+    },
+    "early_component.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/early_component.json",
+      "sha256": "3ea3e6647ab5285b71464d801a85f178494f8c683fa88f29683c06b06a99598a",
+      "bytes": 2169
+    }
+  },
+  "inventory": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/inventory.tsv",
+    "sha256": "58737ae0c5dc61fb95410b6c9d3c4f81c260d034070264fb7400c8aed93c2809",
+    "bytes": 47576
+  },
+  "inventory_entries": 235,
+  "external_Root_scratch_outputs": [
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/root_check/scratch/ov011/PartyMenu_ApplyAbilityGroupSelection.c",
+      "sha256": "f1cc8de443df2f0c321a51c76b2169320c1a9e8a38bf702b4a0f32e7f77a70fe",
+      "bytes": 1581
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/root_check/scratch/ov011/PartyMenu_BuildAbilityRows.c",
+      "sha256": "8764e99c7b2e5ef68926722203eb1a662e05fbfdd5b9590b261a823137c2ccee",
+      "bytes": 5076
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/root_check/scratch/ov011/PartyMenu_CreateContext.c",
+      "sha256": "ccd8245eb9d7d3a4d4055b03f812bd3fcdb428bddf823d5a3031ce54f975aa45",
+      "bytes": 1100
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/root_check/scratch/ov011/PartyMenu_FreeContext.c",
+      "sha256": "4a1e317df15081dda0dc6217319611df5f42060d2358bfe02bbc1816d6ba1de8",
+      "bytes": 454
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/root_check/scratch/ov011/PartyMenu_GetAbilityGroupSelector.c",
+      "sha256": "d3ed852d2822396140997d9c56a9af79d23eb59f0e60ea4a3f9e9b651b949310",
+      "bytes": 779
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/root_check/scratch/ov011/PartyMenu_GetSelectedEntry.c",
+      "sha256": "0fee041760814399e5aa8f5e860f1b93dcd7789da8725a1652e4efe1c8df153f",
+      "bytes": 380
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/root_check/scratch/ov011/PartyMenu_GetSlotObject.c",
+      "sha256": "978abc34bc9786265c04990f9c387535c6fa7681ebd23de140da1845b91bb79f",
+      "bytes": 362
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/root_check/scratch/ov011/PartyMenu_HandleBankedListMessage.c",
+      "sha256": "6186cf4a139bb924e83ff3d945d6ccc5891768fd53b9cf8e5097762fd6b9bf48",
+      "bytes": 16220
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/root_check/scratch/ov011/PartyMenu_HandleEquipmentMessage.c",
+      "sha256": "2af702166259495d068c9819fed1846173f8f8308db4df35d220e7482e24df49",
+      "bytes": 8633
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/root_check/scratch/ov011/PartyMenu_HandleListMessage.c",
+      "sha256": "c48cbab4f9ae9eebe95710881e9f177766201305dc0b7736d7e558059ac18f7a",
+      "bytes": 8673
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/root_check/scratch/ov011/PartyMenu_HandlePreviewListMessage.c",
+      "sha256": "f20eaa160c1eced6823b9d64175eb715ec218e9abb5751b003f680aec78c275a",
+      "bytes": 8017
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/root_check/scratch/ov011/PartyMenu_PollWindowInput.c",
+      "sha256": "ee1cdc3ddbce12d414d3977ddc46af3e95e84514911bc52cea7f018f798b9dbd",
+      "bytes": 1209
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/root_check/scratch/ov011/PartyMenu_PreviewEquipmentItem.c",
+      "sha256": "bf1af5bb880bf7823cdbc65d9b6aa2884994f323c967b4db481917014787be9b",
+      "bytes": 996
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/root_check/scratch/ov011/PartyMenu_PreviewEquipmentSelection.c",
+      "sha256": "a1e4e233676516be7a0e143663279b6ed4001bda6ec7a973de2cfb66485a2905",
+      "bytes": 1464
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/root_check/scratch/ov011/PartyMenu_ProcessTask.c",
+      "sha256": "ece4e4843068312fbae7e68a8c328cecfa2354e127eb6b19fd2eaa3f899d0c03",
+      "bytes": 23789
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/root_check/scratch/ov011/PartyMenu_ProcessViewRequest.c",
+      "sha256": "d15c4c7a169944476ebdd4ed73784d0e6668d4ce1edff7ba3f8eec23592022c5",
+      "bytes": 4812
+    }
+  ],
+  "counts": {
+    "productive_owners": 16,
+    "noops": 0,
+    "primary_bindings": 229,
+    "params": 9,
+    "locals": 72,
+    "private_types": 40,
+    "fields": 108,
+    "associated_physical_tags": 6,
+    "selected_CLI_observations": 235,
+    "retained_CLI_observations": 301,
+    "all_CLI_observations": 536,
+    "selected_record_parents": 34,
+    "current_C_models": 30,
+    "reused_ASM_contracts": 1,
+    "proposed_source_files": 0,
+    "new_Clang_native_cache_Git_runs": 0,
+    "Root_verified_identifier_edits": 1450,
+    "Root_verified_scratch_owners": 16
+  },
+  "scope_source_production_applied": false,
+  "no_author_proposed_C_or_Clang_rebind_native_cache_Git_production_writes": true
+}

@@ -1,0 +1,5 @@
+Mandatory phase-alias qualification for PartyMenu_ProcessTask::G.h5f0 → messageId. The exact229-row map stays unchanged.
+
+All four direct member accesses in ProcessTask are message-role accesses:three writes in task state32 select a message ID,and the state25 read passes it to the message-window constructor. However,ProcessTask also passes the same context to PartyMenu_PollChoiceTaskState in state24. That helper accesses the same physical u16 at+0x5f0:it writes a choice index,0xff or conditionally0,and later compares the result with0/2 to select a raw task continuation.
+
+The per-file messageId name describes only the explicit message-phase access view. It does not assert that context+0x5f0 is globally or permanently a message ID,and it adds no validity guarantee for arbitrary state entry. This is shared phase-dependent storage. Both types,widths,all task states,helper mutations and the compiled Root scratch inputs remain exact. The original235-artifact author enclosure is immutable;this qualification is an additive mandatory companion.

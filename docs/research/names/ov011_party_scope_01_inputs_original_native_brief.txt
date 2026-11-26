@@ -1,0 +1,9 @@
+func_ov011_0213f68c  ov011 0x0213f68c size=0xf0 arm  REGISTERED (matched)
+  draft: src/ov011/func_ov011_0213f68c.c  score 0
+  diff: match
+  attempts: none recorded
+  args: 8 call(s), 0 flagged as a likely hidden argument
+  sibling 0.71 PartyMenu_PollWindowInput (callees 0.50, mix 0.91) src/ov011/PartyMenu_PollWindowInput.c
+  sibling 0.62 func_0208959c (callees 0.45, mix 0.83) src/main/func_0208959c.c
+  sibling 0.59 func_ov011_0213384c (callees 0.33, mix 0.92) src/ov011/func_ov011_0213384c.c
+  ghidra: not cached

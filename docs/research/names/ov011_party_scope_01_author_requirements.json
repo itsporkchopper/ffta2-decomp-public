@@ -1,0 +1,88 @@
+{
+  "status": "FROZEN_AUTHOR_DURABLE_REQUIREMENTS_PENDING_PEER",
+  "map": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/semantic_plan.tsv",
+    "sha256": "ec59d1bec3b4aafb4d4b95b89f0510673abc3a1804999560a87172ac86b19aaa",
+    "bytes": 36801
+  },
+  "embed_full": [
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/evidence.md",
+      "sha256": "ebf1b7b3687337a082844ac4e9813c6ce5083c1d6897b586b373c020cda5240b",
+      "bytes": 2734
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/report.md",
+      "sha256": "d45ff207ef22a17eb54b2277d0b1ed28d0c59f8d30666ae2b42c69a34fb00710",
+      "bytes": 2547
+    }
+  ],
+  "copy_exact": [
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/field_spans.json",
+      "sha256": "9f16306a66b1f8483c3ea11fc3988f886ecd930940babfbb5aa75a07979e6aee",
+      "bytes": 53437
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/retained_holds.json",
+      "sha256": "fbef58d46bea6f82f31bb5d5272058a79df3586fc28837c6f1e5c87c3a89bbd7",
+      "bytes": 109882
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/declaration_accounting.json",
+      "sha256": "7ef58a98c34a1666066a7026302697af092639d1cce58e06a8e3231afba4afbe",
+      "bytes": 190552
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/macro_and_type_eligibility.json",
+      "sha256": "c857a6381bf6b43c68d419cb860d8f9435da68ce1e08313d8cf69090735765b3",
+      "bytes": 15631
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/source_and_ROM_evidence.json",
+      "sha256": "07416559a0aaa9f9def1fd190e1deaa27ebce4844d6709885cecdcbd288c688a",
+      "bytes": 202612
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/prior_scope_screen.json",
+      "sha256": "06a5a4bc098874dd04f041efb5ec81f49cb93f5b9a9ef81ab5b6b22655b14f6d",
+      "bytes": 9750
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/current_stage.json",
+      "sha256": "de9c3fe36302377f597bee1d72e8726a51c270dcb9079eda5d927350e040de1a",
+      "bytes": 30370
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/Root_verification.json",
+      "sha256": "70b64319916243545d988efc3165016d32f4f685d5729b120107b6e0ce01a0d8",
+      "bytes": 4934
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/stage_chronology.json",
+      "sha256": "ccf5456fc298234369d621a95cf035cde4b0bd24f2501ab89e9d14b6972f4349",
+      "bytes": 2646
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/pre_freeze_semantic_precision.json",
+      "sha256": "19dbe50d0181dfae6fe4597002d2415541ef05605c6df56c766f283c434eebde",
+      "bytes": 422
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/original_current_stage_guard_precision.json",
+      "sha256": "49af925f27f79f5b3dd57e5b3305ab346f1e760e2d91a324e52aa6952498bc0c",
+      "bytes": 604
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_01/author/local_member_anchor_guard_precision.json",
+      "sha256": "c1c8c31dc420ad936fa2cbc78e66b4001e12118c63ce5b9074584696b5790d4a",
+      "bytes": 492
+    }
+  ],
+  "preserve": [
+    "Original16/536 and actual30alias bridge/current declarations",
+    "229primary plus6physicaltags;301retained observations",
+    "Raw overlapping/partial spans and exact ABI/width/sequence quirks",
+    "Root scratch1450 success distinguished from peer approval and production/ROM results"
+  ]
+}
