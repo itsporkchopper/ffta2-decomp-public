@@ -1,0 +1,14 @@
+{
+  "status": "READ_ONLY_PEER_PROOFS_NO_COMPILER_OR_SOURCE_VARIANTS",
+  "blind_actual_chunk": "1fb30b",
+  "blind_actual_exit": 0,
+  "selected_actual_session": 10962,
+  "selected_actual_exit": 0,
+  "selected_log": {
+    "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_independent_review8/check_selected_run.log",
+    "sha256": "de14134c1cc905dd42a440078527b8b252000d87ceb2f62c890b503349a6ae79",
+    "bytes": 107
+  },
+  "metadata_discovery_guards": "Two inline schema discovery probes requested storage_initial.json instead of whole_storage_and_controls.json, then affected instead of effects; stopped before any new body reads or evidence output. Correct actual frozen schemas used by successful selected proof.",
+  "compiler_native_Git_cache_or_production_actions": 0
+}

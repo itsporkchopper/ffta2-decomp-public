@@ -325,3 +325,8 @@ extents, and 289 linked data exports.
 records 27 reviewed data names and five retained MSL holds. The
 [application receipt](main_ranked_pack002_root_apply_receipt.json)
 verifies 54 identifier edits across 18 native-matched C files.
+
+[Battle script argument formats](main_ranked_pack003_author_sdk_evidence.md)
+records 32 reviewed names for the format storage passed to the script
+decoder. The [application receipt](main_ranked_pack003_root_apply_receipt.json)
+verifies 64 identifier edits across 32 native-matched C files.

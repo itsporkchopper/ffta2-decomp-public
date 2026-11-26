@@ -1,0 +1,4774 @@
+{
+  "status": "PASS_EXACT32_ORDINARY_ARGUMENT_FORMAT_STORAGE_ALIASES",
+  "blind": {
+    "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_independent_review8/blind_contracts.json",
+    "sha256": "a1083df6d8a29d1087d6941b902d6a32aaef5fb48e2b5f8ff1651f7a6dbb41a7",
+    "bytes": 84236
+  },
+  "early_component": {
+    "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/early_component.json",
+    "sha256": "a200093f6e9b1dbfb09292ffea68e3d092b16c6dc0045e6f150102231f06ddc6",
+    "bytes": 2524
+  },
+  "original_table": {
+    "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/early_out.tsv",
+    "sha256": "7d278698364b0bdfa8f2409bc747760c1e1b46438442ca8d10621c53003d675c",
+    "bytes": 20295
+  },
+  "reviewed": {
+    "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_independent_review8/reviewed.tsv",
+    "sha256": "7d278698364b0bdfa8f2409bc747760c1e1b46438442ca8d10621c53003d675c",
+    "bytes": 20295
+  },
+  "complete33models": [
+    {
+      "owner": "BattleScriptNative_PlayUnitActorAnimation",
+      "module": "main",
+      "address": 34438772,
+      "code_bytes": 136,
+      "source": {
+        "path": "src/main/BattleScriptNative_PlayUnitActorAnimation.c",
+        "sha256": "9e17ac98f36cfe48a709e964176cc177af6ef7aac73517f9ab728a2c214a8a81",
+        "bytes": 747
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/models/src/main/BattleScriptNative_PlayUnitActorAnimation.c",
+        "sha256": "9e17ac98f36cfe48a709e964176cc177af6ef7aac73517f9ab728a2c214a8a81",
+        "bytes": 747
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/original_code/main/BattleScriptNative_PlayUnitActorAnimation.bin",
+        "sha256": "5382b718ef72550fee506c0ca9c6c95838afd7a22b39a0d8207edd77ec8407aa",
+        "bytes": 136
+      },
+      "basis": "Root fresh current native MATCH",
+      "prior_models": null,
+      "prior_root_receipt": null
+    },
+    {
+      "owner": "BattleScriptNative_GetUnitActorAnimationAndDirection",
+      "module": "main",
+      "address": 34438908,
+      "code_bytes": 100,
+      "source": {
+        "path": "src/main/BattleScriptNative_GetUnitActorAnimationAndDirection.c",
+        "sha256": "9d0461000a70145b14b37b350964d9a1a8bf994cc76e0a85cde2c3646b89f9e4",
+        "bytes": 613
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/models/src/main/BattleScriptNative_GetUnitActorAnimationAndDirection.c",
+        "sha256": "9d0461000a70145b14b37b350964d9a1a8bf994cc76e0a85cde2c3646b89f9e4",
+        "bytes": 613
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/original_code/main/BattleScriptNative_GetUnitActorAnimationAndDirection.bin",
+        "sha256": "5b774dd12341171141d5322d3a33b93e6c5165993635b4744e426c5a60420c18",
+        "bytes": 100
+      },
+      "basis": "Root fresh current native MATCH",
+      "prior_models": null,
+      "prior_root_receipt": null
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorAnimationLooping",
+      "module": "main",
+      "address": 34439008,
+      "code_bytes": 88,
+      "source": {
+        "path": "src/main/BattleScriptNative_SetUnitActorAnimationLooping.c",
+        "sha256": "1b4b404f92e036f5dfc31708445cadcc70849f2b8227e64adbd2451dd6f77b84",
+        "bytes": 589
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/models/src/main/BattleScriptNative_SetUnitActorAnimationLooping.c",
+        "sha256": "1b4b404f92e036f5dfc31708445cadcc70849f2b8227e64adbd2451dd6f77b84",
+        "bytes": 589
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/original_code/main/BattleScriptNative_SetUnitActorAnimationLooping.bin",
+        "sha256": "2b6168e00da1739245c468e973974a1047add5c3e02de0d4913c0da6d27632f1",
+        "bytes": 88
+      },
+      "basis": "Root fresh current native MATCH",
+      "prior_models": null,
+      "prior_root_receipt": null
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorAnimationPaused",
+      "module": "main",
+      "address": 34439096,
+      "code_bytes": 88,
+      "source": {
+        "path": "src/main/BattleScriptNative_SetUnitActorAnimationPaused.c",
+        "sha256": "4e028b8903ca6c0a9123851c65b3a6e4a592431ba92653ba901058c92d54481f",
+        "bytes": 586
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/models/src/main/BattleScriptNative_SetUnitActorAnimationPaused.c",
+        "sha256": "4e028b8903ca6c0a9123851c65b3a6e4a592431ba92653ba901058c92d54481f",
+        "bytes": 586
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/original_code/main/BattleScriptNative_SetUnitActorAnimationPaused.bin",
+        "sha256": "606363293c459e6656faf82c39583cc3634c00006cb9aef66ce85b7da87de21b",
+        "bytes": 88
+      },
+      "basis": "Root fresh current native MATCH",
+      "prior_models": null,
+      "prior_root_receipt": null
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorRotation",
+      "module": "main",
+      "address": 34439184,
+      "code_bytes": 76,
+      "source": {
+        "path": "src/main/BattleScriptNative_SetUnitActorRotation.c",
+        "sha256": "609856e28f167db923d386f3322fe829cbffa2c25bd367bfdabc02b2cf11e5b8",
+        "bytes": 481
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/models/src/main/BattleScriptNative_SetUnitActorRotation.c",
+        "sha256": "609856e28f167db923d386f3322fe829cbffa2c25bd367bfdabc02b2cf11e5b8",
+        "bytes": 481
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/original_code/main/BattleScriptNative_SetUnitActorRotation.bin",
+        "sha256": "4efe2d8a77ef32e37f05c9634b922d026ab0dbeecd8a753f500dfa19a027ecbe",
+        "bytes": 76
+      },
+      "basis": "Root fresh current native MATCH",
+      "prior_models": null,
+      "prior_root_receipt": null
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorScale",
+      "module": "main",
+      "address": 34439260,
+      "code_bytes": 232,
+      "source": {
+        "path": "src/main/BattleScriptNative_SetUnitActorScale.c",
+        "sha256": "d049a26ab57a0afb957ea0f38708f95a6eb42b1e59988bf56e777957055e106f",
+        "bytes": 696
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/models/src/main/BattleScriptNative_SetUnitActorScale.c",
+        "sha256": "d049a26ab57a0afb957ea0f38708f95a6eb42b1e59988bf56e777957055e106f",
+        "bytes": 696
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/original_code/main/BattleScriptNative_SetUnitActorScale.bin",
+        "sha256": "2ce843b647ec0d84e3e0a3fa15565c9a85b666caec1f3edd1bb81dbfcf72a5f6",
+        "bytes": 232
+      },
+      "basis": "Root fresh current native MATCH",
+      "prior_models": null,
+      "prior_root_receipt": null
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorPivot",
+      "module": "main",
+      "address": 34439492,
+      "code_bytes": 96,
+      "source": {
+        "path": "src/main/BattleScriptNative_SetUnitActorPivot.c",
+        "sha256": "ad18379d2c337a8c595c6339894bd6cc208be248879c9804e700906aea3e0a84",
+        "bytes": 487
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/models/src/main/BattleScriptNative_SetUnitActorPivot.c",
+        "sha256": "ad18379d2c337a8c595c6339894bd6cc208be248879c9804e700906aea3e0a84",
+        "bytes": 487
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/original_code/main/BattleScriptNative_SetUnitActorPivot.bin",
+        "sha256": "87274044af77834d1dda60cba688550095f4f2eb3cb7c90e77aeb516234fc390",
+        "bytes": 96
+      },
+      "basis": "Root fresh current native MATCH",
+      "prior_models": null,
+      "prior_root_receipt": null
+    },
+    {
+      "owner": "BattleScriptNative_GetUnitActorDirection",
+      "module": "main",
+      "address": 34439588,
+      "code_bytes": 68,
+      "source": {
+        "path": "src/main/BattleScriptNative_GetUnitActorDirection.c",
+        "sha256": "92df98b44a962a4932e4fc88ec944805ae8ec554c10a6fa8834778ad309eda4c",
+        "bytes": 522
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/models/src/main/BattleScriptNative_GetUnitActorDirection.c",
+        "sha256": "92df98b44a962a4932e4fc88ec944805ae8ec554c10a6fa8834778ad309eda4c",
+        "bytes": 522
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/original_code/main/BattleScriptNative_GetUnitActorDirection.bin",
+        "sha256": "66c672b87f12b2f7029e33551778d9c189c1db721ff3b96e1c6d4ef14bbe2052",
+        "bytes": 68
+      },
+      "basis": "Root fresh current native MATCH",
+      "prior_models": null,
+      "prior_root_receipt": null
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorDirection",
+      "module": "main",
+      "address": 34439656,
+      "code_bytes": 160,
+      "source": {
+        "path": "src/main/BattleScriptNative_SetUnitActorDirection.c",
+        "sha256": "fc2dab320cb01c132cf811cdea568381d2703a88b7004d2b5fc18c0505ca0cfb",
+        "bytes": 921
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/models/src/main/BattleScriptNative_SetUnitActorDirection.c",
+        "sha256": "fc2dab320cb01c132cf811cdea568381d2703a88b7004d2b5fc18c0505ca0cfb",
+        "bytes": 921
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/original_code/main/BattleScriptNative_SetUnitActorDirection.bin",
+        "sha256": "5dc0e8a4b1d15bbc320ffa3063bc1e474d8ed39cfe09e3b204a14821b114363b",
+        "bytes": 160
+      },
+      "basis": "Root fresh current native MATCH",
+      "prior_models": null,
+      "prior_root_receipt": null
+    },
+    {
+      "owner": "BattleScriptNative_AddCurvePoint",
+      "module": "main",
+      "address": 34439840,
+      "code_bytes": 136,
+      "source": {
+        "path": "src/main/BattleScriptNative_AddCurvePoint.c",
+        "sha256": "c31dc8a6101a7257eaee29cada32d5ca5a68e9bf166b08ac2b4c1dd2e276d344",
+        "bytes": 721
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/models/src/main/BattleScriptNative_AddCurvePoint.c",
+        "sha256": "c31dc8a6101a7257eaee29cada32d5ca5a68e9bf166b08ac2b4c1dd2e276d344",
+        "bytes": 721
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/original_code/main/BattleScriptNative_AddCurvePoint.bin",
+        "sha256": "21a8f91b6de6cca8537ce9232e6cc64426f8eded38823da4775267fdb4ad6ef4",
+        "bytes": 136
+      },
+      "basis": "Root fresh current native MATCH",
+      "prior_models": null,
+      "prior_root_receipt": null
+    },
+    {
+      "owner": "BattleScriptNative_EvaluateCurvePoint",
+      "module": "main",
+      "address": 34439976,
+      "code_bytes": 140,
+      "source": {
+        "path": "src/main/BattleScriptNative_EvaluateCurvePoint.c",
+        "sha256": "9af9dd0c89dccf3098b2dd88cbb4b8133167e1c744ef20ea1907c7b4c90333d6",
+        "bytes": 853
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/models/src/main/BattleScriptNative_EvaluateCurvePoint.c",
+        "sha256": "9af9dd0c89dccf3098b2dd88cbb4b8133167e1c744ef20ea1907c7b4c90333d6",
+        "bytes": 853
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/original_code/main/BattleScriptNative_EvaluateCurvePoint.bin",
+        "sha256": "f6762ec2c02cefcab400085f9a6c62daa95783aa50c35d67fc020c620f18950c",
+        "bytes": 140
+      },
+      "basis": "Root fresh current native MATCH",
+      "prior_models": null,
+      "prior_root_receipt": null
+    },
+    {
+      "owner": "BattleScriptNative_SetCurveRange",
+      "module": "main",
+      "address": 34440116,
+      "code_bytes": 68,
+      "source": {
+        "path": "src/main/BattleScriptNative_SetCurveRange.c",
+        "sha256": "588cc19ed607af13fc5a5083c64ed738ffc4ec8c945a1d8293e79b2057a15ae4",
+        "bytes": 475
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/models/src/main/BattleScriptNative_SetCurveRange.c",
+        "sha256": "588cc19ed607af13fc5a5083c64ed738ffc4ec8c945a1d8293e79b2057a15ae4",
+        "bytes": 475
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/original_code/main/BattleScriptNative_SetCurveRange.bin",
+        "sha256": "1a24f6928e68f98f8ad064ab1bf06f49835ff5ba97e2b39fe2645f58ea5685e2",
+        "bytes": 68
+      },
+      "basis": "Root fresh current native MATCH",
+      "prior_models": null,
+      "prior_root_receipt": null
+    },
+    {
+      "owner": "BattleScriptNative_GetDirectionDelta",
+      "module": "main",
+      "address": 34440184,
+      "code_bytes": 212,
+      "source": {
+        "path": "src/main/BattleScriptNative_GetDirectionDelta.c",
+        "sha256": "c6d7ed8f46652cf8a3f1ad00cfef90f9feda221ddeb0b5db34cfb37f91fbcc59",
+        "bytes": 471
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/models/src/main/BattleScriptNative_GetDirectionDelta.c",
+        "sha256": "c6d7ed8f46652cf8a3f1ad00cfef90f9feda221ddeb0b5db34cfb37f91fbcc59",
+        "bytes": 471
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/original_code/main/BattleScriptNative_GetDirectionDelta.bin",
+        "sha256": "6a22cd9c30e30cd38728f08efa97b09c51c4ba06b17ed4d97ba50c0ca0c634b3",
+        "bytes": 212
+      },
+      "basis": "Root fresh current native MATCH",
+      "prior_models": null,
+      "prior_root_receipt": null
+    },
+    {
+      "owner": "BattleScriptNative_QueueUnitActorStateAnimation",
+      "module": "main",
+      "address": 34440472,
+      "code_bytes": 88,
+      "source": {
+        "path": "src/main/BattleScriptNative_QueueUnitActorStateAnimation.c",
+        "sha256": "c2739b4dd4ac6133544219549d5eca778203d2c1e91617f7697004ee40419fe6",
+        "bytes": 580
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/models/src/main/BattleScriptNative_QueueUnitActorStateAnimation.c",
+        "sha256": "c2739b4dd4ac6133544219549d5eca778203d2c1e91617f7697004ee40419fe6",
+        "bytes": 580
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/original_code/main/BattleScriptNative_QueueUnitActorStateAnimation.bin",
+        "sha256": "5d246ecea37244ef77fe8c32fc2dfac41b0a09e067227e30f1f7f977ef2eeabb",
+        "bytes": 88
+      },
+      "basis": "Root fresh current native MATCH",
+      "prior_models": null,
+      "prior_root_receipt": null
+    },
+    {
+      "owner": "BattleScriptNative_CreateUnitActorAfterimages",
+      "module": "main",
+      "address": 34440780,
+      "code_bytes": 156,
+      "source": {
+        "path": "src/main/BattleScriptNative_CreateUnitActorAfterimages.c",
+        "sha256": "5da4d5ac3cf46b911f5387ae6a8f6eeffe6a0cf466b48e34e823abc339964e3c",
+        "bytes": 1225
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/models/src/main/BattleScriptNative_CreateUnitActorAfterimages.c",
+        "sha256": "5da4d5ac3cf46b911f5387ae6a8f6eeffe6a0cf466b48e34e823abc339964e3c",
+        "bytes": 1225
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/original_code/main/BattleScriptNative_CreateUnitActorAfterimages.bin",
+        "sha256": "20f60507f1689dbbdb218ca92ff54a4f7df981cdb19ae3cbc45dd350ed9786d8",
+        "bytes": 156
+      },
+      "basis": "Root fresh current native MATCH",
+      "prior_models": null,
+      "prior_root_receipt": null
+    },
+    {
+      "owner": "BattleScriptNative_DestroyUnitActorAfterimages",
+      "module": "main",
+      "address": 34440936,
+      "code_bytes": 72,
+      "source": {
+        "path": "src/main/BattleScriptNative_DestroyUnitActorAfterimages.c",
+        "sha256": "9bc5361da461d9aa4a9185c9339af3ea3cc924cc453c90d3c8a00569d8b082bd",
+        "bytes": 735
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/models/src/main/BattleScriptNative_DestroyUnitActorAfterimages.c",
+        "sha256": "9bc5361da461d9aa4a9185c9339af3ea3cc924cc453c90d3c8a00569d8b082bd",
+        "bytes": 735
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/original_code/main/BattleScriptNative_DestroyUnitActorAfterimages.bin",
+        "sha256": "6b0319bd0fe812f3c4e26a3473da016fc13dce5825630d45aee5afcde26c3507",
+        "bytes": 72
+      },
+      "basis": "Root fresh current native MATCH",
+      "prior_models": null,
+      "prior_root_receipt": null
+    },
+    {
+      "owner": "BattleScriptNative_UpdateUnitActorAfterimages",
+      "module": "main",
+      "address": 34441008,
+      "code_bytes": 72,
+      "source": {
+        "path": "src/main/BattleScriptNative_UpdateUnitActorAfterimages.c",
+        "sha256": "615e387f78545dcdbf0d9920e7d4113df8327c91056c279a4dc2f07868d6a3f2",
+        "bytes": 643
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/models/src/main/BattleScriptNative_UpdateUnitActorAfterimages.c",
+        "sha256": "615e387f78545dcdbf0d9920e7d4113df8327c91056c279a4dc2f07868d6a3f2",
+        "bytes": 643
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/original_code/main/BattleScriptNative_UpdateUnitActorAfterimages.bin",
+        "sha256": "d9c9e291bc41b47223141810cc89f14984e5aae30926a36f6c93f9c63a04ff13",
+        "bytes": 72
+      },
+      "basis": "Root fresh current native MATCH",
+      "prior_models": null,
+      "prior_root_receipt": null
+    },
+    {
+      "owner": "BattleScriptNative_MoveCameraToWorldPosition",
+      "module": "main",
+      "address": 34441080,
+      "code_bytes": 244,
+      "source": {
+        "path": "src/main/BattleScriptNative_MoveCameraToWorldPosition.c",
+        "sha256": "5bab763bd4d44956d0047154c035b47ba1129fd2a0d12e2198c3b1ecdbcb5be0",
+        "bytes": 1033
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/models/src/main/BattleScriptNative_MoveCameraToWorldPosition.c",
+        "sha256": "5bab763bd4d44956d0047154c035b47ba1129fd2a0d12e2198c3b1ecdbcb5be0",
+        "bytes": 1033
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/original_code/main/BattleScriptNative_MoveCameraToWorldPosition.bin",
+        "sha256": "2b6da5bb400fffaa4bbeb320e7ddf78049a3be97ce0121741e81f3664f22dd0c",
+        "bytes": 244
+      },
+      "basis": "Root fresh current native MATCH",
+      "prior_models": null,
+      "prior_root_receipt": null
+    },
+    {
+      "owner": "BattleScriptNative_StartCurrentEffectSequence",
+      "module": "main",
+      "address": 34441376,
+      "code_bytes": 52,
+      "source": {
+        "path": "src/main/BattleScriptNative_StartCurrentEffectSequence.c",
+        "sha256": "a2a7887cdd5ca85be9895bca3b5cc578c0209c1b360a491ca6a99f8e43507310",
+        "bytes": 458
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/models/src/main/BattleScriptNative_StartCurrentEffectSequence.c",
+        "sha256": "a2a7887cdd5ca85be9895bca3b5cc578c0209c1b360a491ca6a99f8e43507310",
+        "bytes": 458
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/original_code/main/BattleScriptNative_StartCurrentEffectSequence.bin",
+        "sha256": "f14ccdc7bde5ba1a988b4d6026205c38e547c899404c1e4a67e6cb25e9bb6263",
+        "bytes": 52
+      },
+      "basis": "Root fresh current native MATCH",
+      "prior_models": null,
+      "prior_root_receipt": null
+    },
+    {
+      "owner": "BattleScriptNative_QueueUnitActorAnimation",
+      "module": "main",
+      "address": 34442528,
+      "code_bytes": 140,
+      "source": {
+        "path": "src/main/BattleScriptNative_QueueUnitActorAnimation.c",
+        "sha256": "f6a775db9171d735b07de44fc19ad767abeecae33b175b75bd49f339bb8c1e56",
+        "bytes": 455
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/models/src/main/BattleScriptNative_QueueUnitActorAnimation.c",
+        "sha256": "f6a775db9171d735b07de44fc19ad767abeecae33b175b75bd49f339bb8c1e56",
+        "bytes": 455
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/original_code/main/BattleScriptNative_QueueUnitActorAnimation.bin",
+        "sha256": "803bca318e344339fe60c21999d26019de87880e71d0e0b1310d4f99b3b8b0fa",
+        "bytes": 140
+      },
+      "basis": "Root fresh current native MATCH",
+      "prior_models": null,
+      "prior_root_receipt": null
+    },
+    {
+      "owner": "BattleScriptNative_ReleaseDropItemInstance",
+      "module": "main",
+      "address": 34442760,
+      "code_bytes": 52,
+      "source": {
+        "path": "src/main/BattleScriptNative_ReleaseDropItemInstance.c",
+        "sha256": "a27bcde8551c146747de617e348b26bf424f5a22552706a1e119ab9cb4805aae",
+        "bytes": 473
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/models/src/main/BattleScriptNative_ReleaseDropItemInstance.c",
+        "sha256": "a27bcde8551c146747de617e348b26bf424f5a22552706a1e119ab9cb4805aae",
+        "bytes": 473
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/original_code/main/BattleScriptNative_ReleaseDropItemInstance.bin",
+        "sha256": "c5757f9765f27cb40c0e9e42f5d34e5a611d1ed9a94c65dacdeb3974351144d4",
+        "bytes": 52
+      },
+      "basis": "Root fresh current native MATCH",
+      "prior_models": null,
+      "prior_root_receipt": null
+    },
+    {
+      "owner": "BattleScriptNative_SetDropItemWorldPosition",
+      "module": "main",
+      "address": 34442812,
+      "code_bytes": 92,
+      "source": {
+        "path": "src/main/BattleScriptNative_SetDropItemWorldPosition.c",
+        "sha256": "db89daeee53f73a84abd38607325bec8e31da95f2d21511f9a703257fd3962a7",
+        "bytes": 384
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/models/src/main/BattleScriptNative_SetDropItemWorldPosition.c",
+        "sha256": "db89daeee53f73a84abd38607325bec8e31da95f2d21511f9a703257fd3962a7",
+        "bytes": 384
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/original_code/main/BattleScriptNative_SetDropItemWorldPosition.bin",
+        "sha256": "64d6f3fa5734fceb2af26e92e2e12a9ab3eff2c13d807c88f89cc3c1881f6682",
+        "bytes": 92
+      },
+      "basis": "Root fresh current native MATCH",
+      "prior_models": null,
+      "prior_root_receipt": null
+    },
+    {
+      "owner": "BattleScriptNative_SetDropItemAlpha",
+      "module": "main",
+      "address": 34442904,
+      "code_bytes": 52,
+      "source": {
+        "path": "src/main/BattleScriptNative_SetDropItemAlpha.c",
+        "sha256": "bd7ffea66fd350d6060593e0ad41b565ba322f20c15fe0ba4b0df23a4cc903c9",
+        "bytes": 319
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/models/src/main/BattleScriptNative_SetDropItemAlpha.c",
+        "sha256": "bd7ffea66fd350d6060593e0ad41b565ba322f20c15fe0ba4b0df23a4cc903c9",
+        "bytes": 319
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/original_code/main/BattleScriptNative_SetDropItemAlpha.bin",
+        "sha256": "95488be531aaaedfc7fcfe2d6d06c6ec349bb2ed0cf7838de2f914d1ad240d05",
+        "bytes": 52
+      },
+      "basis": "Root fresh current native MATCH",
+      "prior_models": null,
+      "prior_root_receipt": null
+    },
+    {
+      "owner": "BattleScriptNative_SetDropItemScale",
+      "module": "main",
+      "address": 34442956,
+      "code_bytes": 196,
+      "source": {
+        "path": "src/main/BattleScriptNative_SetDropItemScale.c",
+        "sha256": "58b26d60eb5a60cfedf8628d523d31330373bff7d4e32b24a9849d630e31deb0",
+        "bytes": 698
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/models/src/main/BattleScriptNative_SetDropItemScale.c",
+        "sha256": "58b26d60eb5a60cfedf8628d523d31330373bff7d4e32b24a9849d630e31deb0",
+        "bytes": 698
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/original_code/main/BattleScriptNative_SetDropItemScale.bin",
+        "sha256": "bdbcc8e5779ef93334aeccbc44d9ecbb815909e0f09c16f1a71b22756da97da6",
+        "bytes": 196
+      },
+      "basis": "Root fresh current native MATCH",
+      "prior_models": null,
+      "prior_root_receipt": null
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorAnimationLayerVisible",
+      "module": "main",
+      "address": 34443536,
+      "code_bytes": 108,
+      "source": {
+        "path": "src/main/BattleScriptNative_SetUnitActorAnimationLayerVisible.c",
+        "sha256": "20437d4b9555f40a074289eaed18f1705c5fd8f34742e4946f16094c86bca9c1",
+        "bytes": 591
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/models/src/main/BattleScriptNative_SetUnitActorAnimationLayerVisible.c",
+        "sha256": "20437d4b9555f40a074289eaed18f1705c5fd8f34742e4946f16094c86bca9c1",
+        "bytes": 591
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/original_code/main/BattleScriptNative_SetUnitActorAnimationLayerVisible.bin",
+        "sha256": "b3e10f6fcf1db7746013e809406868ccf0b54897279bd4693fe00364023bcd8c",
+        "bytes": 108
+      },
+      "basis": "Root fresh current native MATCH",
+      "prior_models": null,
+      "prior_root_receipt": null
+    },
+    {
+      "owner": "BattleScriptNative_QueueUnitActorStateAnimationWithMode",
+      "module": "main",
+      "address": 34443644,
+      "code_bytes": 64,
+      "source": {
+        "path": "src/main/BattleScriptNative_QueueUnitActorStateAnimationWithMode.c",
+        "sha256": "573a57d54e4c80705a127b525dba18001d3132fd0d5d23b56d66095c10af3a85",
+        "bytes": 460
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/models/src/main/BattleScriptNative_QueueUnitActorStateAnimationWithMode.c",
+        "sha256": "573a57d54e4c80705a127b525dba18001d3132fd0d5d23b56d66095c10af3a85",
+        "bytes": 460
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/original_code/main/BattleScriptNative_QueueUnitActorStateAnimationWithMode.bin",
+        "sha256": "a8103179568d734576997fcc27b2b4024a7515b363882531225764ce87fa1218",
+        "bytes": 64
+      },
+      "basis": "Root fresh current native MATCH",
+      "prior_models": null,
+      "prior_root_receipt": null
+    },
+    {
+      "owner": "BattleScriptNative_TurnUnitActor",
+      "module": "main",
+      "address": 34443760,
+      "code_bytes": 132,
+      "source": {
+        "path": "src/main/BattleScriptNative_TurnUnitActor.c",
+        "sha256": "a84d5bf4b6b5bc8dbab5896807ebd4232724b987783b337ca60d892595a7617e",
+        "bytes": 721
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/models/src/main/BattleScriptNative_TurnUnitActor.c",
+        "sha256": "a84d5bf4b6b5bc8dbab5896807ebd4232724b987783b337ca60d892595a7617e",
+        "bytes": 721
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/original_code/main/BattleScriptNative_TurnUnitActor.bin",
+        "sha256": "4f1ebecd6962b4e1c4a9a69ace9c9cd1ff9f6516fe5dd4b8e787f8aead9b6ab9",
+        "bytes": 132
+      },
+      "basis": "Root fresh current native MATCH",
+      "prior_models": null,
+      "prior_root_receipt": null
+    },
+    {
+      "owner": "BattleScriptNative_GetDirectionFromDelta",
+      "module": "main",
+      "address": 34443892,
+      "code_bytes": 76,
+      "source": {
+        "path": "src/main/BattleScriptNative_GetDirectionFromDelta.c",
+        "sha256": "e29c558d8177eeed39d3f9fa86734dd0ae43af372912fed6350da5a15b11d32d",
+        "bytes": 380
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/models/src/main/BattleScriptNative_GetDirectionFromDelta.c",
+        "sha256": "e29c558d8177eeed39d3f9fa86734dd0ae43af372912fed6350da5a15b11d32d",
+        "bytes": 380
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/original_code/main/BattleScriptNative_GetDirectionFromDelta.bin",
+        "sha256": "7a8717caba278c4ba5ec779cd7b4440bf43f8053f1a6ca4c0c38fbc60d104ad5",
+        "bytes": 76
+      },
+      "basis": "Root fresh current native MATCH",
+      "prior_models": null,
+      "prior_root_receipt": null
+    },
+    {
+      "owner": "BattleScriptNative_StartCommonEffect",
+      "module": "main",
+      "address": 34443968,
+      "code_bytes": 136,
+      "source": {
+        "path": "src/main/BattleScriptNative_StartCommonEffect.c",
+        "sha256": "7ffabedbaba8fa159669eb839d86eb898d1162accc6f18ca6ed43733f9a39f3d",
+        "bytes": 676
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/models/src/main/BattleScriptNative_StartCommonEffect.c",
+        "sha256": "7ffabedbaba8fa159669eb839d86eb898d1162accc6f18ca6ed43733f9a39f3d",
+        "bytes": 676
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/original_code/main/BattleScriptNative_StartCommonEffect.bin",
+        "sha256": "229959b74a642675cacbc8896ffc4fc46dc79ce2c09d9219b889bf97cf9a5ddf",
+        "bytes": 136
+      },
+      "basis": "Root fresh current native MATCH",
+      "prior_models": null,
+      "prior_root_receipt": null
+    },
+    {
+      "owner": "BattleScriptNative_RequestEffectRelease",
+      "module": "main",
+      "address": 34444104,
+      "code_bytes": 36,
+      "source": {
+        "path": "src/main/BattleScriptNative_RequestEffectRelease.c",
+        "sha256": "47d8f1c5e8a81550220defc139e19a754abe92a54810ec7b7699d1efe597a2ba",
+        "bytes": 325
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/models/src/main/BattleScriptNative_RequestEffectRelease.c",
+        "sha256": "47d8f1c5e8a81550220defc139e19a754abe92a54810ec7b7699d1efe597a2ba",
+        "bytes": 325
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/original_code/main/BattleScriptNative_RequestEffectRelease.bin",
+        "sha256": "241dcbb5a60438d598d462fbf9983bf3bdcd94980f81f8555edb6aa1bfe6f79e",
+        "bytes": 36
+      },
+      "basis": "Root fresh current native MATCH",
+      "prior_models": null,
+      "prior_root_receipt": null
+    },
+    {
+      "owner": "BattleScriptNative_SetItemIconRendererEnabled",
+      "module": "main",
+      "address": 34444140,
+      "code_bytes": 180,
+      "source": {
+        "path": "src/main/BattleScriptNative_SetItemIconRendererEnabled.c",
+        "sha256": "9a31cbbf8b3f904a217e6834c12ddb90da1534cee012afa3f73760c7a56d1709",
+        "bytes": 1167
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/models/src/main/BattleScriptNative_SetItemIconRendererEnabled.c",
+        "sha256": "9a31cbbf8b3f904a217e6834c12ddb90da1534cee012afa3f73760c7a56d1709",
+        "bytes": 1167
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/original_code/main/BattleScriptNative_SetItemIconRendererEnabled.bin",
+        "sha256": "81c60ef0e0101d6eb6ffa9fde1a87f9728160f4f85918aeb2f64e2a750c1d725",
+        "bytes": 180
+      },
+      "basis": "Root fresh current native MATCH",
+      "prior_models": null,
+      "prior_root_receipt": null
+    },
+    {
+      "owner": "BattleScriptNative_CreateItemIconInstance",
+      "module": "main",
+      "address": 34444320,
+      "code_bytes": 156,
+      "source": {
+        "path": "src/main/BattleScriptNative_CreateItemIconInstance.c",
+        "sha256": "55a041b328e76620e7f3e2bad1d72028d4c23dd106c7662f0a127c7934ac576c",
+        "bytes": 1014
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/models/src/main/BattleScriptNative_CreateItemIconInstance.c",
+        "sha256": "55a041b328e76620e7f3e2bad1d72028d4c23dd106c7662f0a127c7934ac576c",
+        "bytes": 1014
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/original_code/main/BattleScriptNative_CreateItemIconInstance.bin",
+        "sha256": "e1053cd98db3d756271405f3b7641e7542b16ae6d487905620cce1a6e45ebd03",
+        "bytes": 156
+      },
+      "basis": "Root fresh current native MATCH",
+      "prior_models": null,
+      "prior_root_receipt": null
+    },
+    {
+      "owner": "ScriptVm_ReadArguments",
+      "module": "itcm",
+      "address": 33526296,
+      "code_bytes": 180,
+      "source": {
+        "path": "src/itcm/ScriptVm_ReadArguments.c",
+        "sha256": "173030b573dd95c36703bf34fa4960030bc40b71b1a485450c023f86ff1c5c1b",
+        "bytes": 947
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/models/src/itcm/ScriptVm_ReadArguments.c",
+        "sha256": "173030b573dd95c36703bf34fa4960030bc40b71b1a485450c023f86ff1c5c1b",
+        "bytes": 947
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/original_code/itcm/ScriptVm_ReadArguments.bin",
+        "sha256": "6b3c864add582fe6c56e1938339be61698a5200a48cbc0009a27ebbfdf02ff59",
+        "bytes": 180
+      },
+      "basis": "Exact previous fresh native-backed complete source reuse; not new compiler/current brief",
+      "prior_models": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_author_sdk/API_models.json",
+        "sha256": "986e342bec36f61f2e1d00c6c947e4ee52f7a7c177b700495e919b6f184e0483",
+        "bytes": 3141
+      },
+      "prior_root_receipt": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_API_receivers/receipt.json",
+        "sha256": "97b30d17f66bad383d9aaf0f04ae67dfcf74833df16bf31911b3da3669d48320",
+        "bytes": 1315
+      }
+    }
+  ],
+  "original21images": {
+    "main": {
+      "base": 33554432,
+      "bytes": 1173728,
+      "sha256": "35c0a8507eb0ec8fc8b0b91796fe5ace0f49fc6a743d8d355060ad0138434330"
+    },
+    "itcm": {
+      "base": 33521664,
+      "bytes": 11552,
+      "sha256": "0d2276891f77601158c940ffa5be9b19013a12eac3c98acc6b3d4267c62f0cfe"
+    },
+    "dtcm": {
+      "base": 41811968,
+      "bytes": 96,
+      "sha256": "205e955373a14ef11c4fa3d2410e93e13af7aa84a7aeecb9517042286bcfd3ce"
+    },
+    "ov000": {
+      "base": 33533216,
+      "bytes": 20608,
+      "sha256": "dfb9fcfe26ee0226f593c92e23edf9296cfdaf1de97fb6404fd6651d08568c3a"
+    },
+    "ov001": {
+      "base": 34811840,
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    },
+    "ov002": {
+      "base": 34811840,
+      "bytes": 416,
+      "sha256": "80370505c90378ee40bfd45fd26be246669efea698b91085d3b1fce71a600e9c"
+    },
+    "ov003": {
+      "base": 34811840,
+      "bytes": 49376,
+      "sha256": "c570d93c04c992570ce9f6aa268cd6587deacb27efadfef9a86af4107294d23f"
+    },
+    "ov004": {
+      "base": 34811840,
+      "bytes": 45312,
+      "sha256": "0ad1793fd56c4e3c10ff43d8cbc917ae03546e67e8c2a2b672d76c27238820d8"
+    },
+    "ov005": {
+      "base": 34811840,
+      "bytes": 24064,
+      "sha256": "86c7b7be8a18f7116959f67bdd6c3c1a03baea3bf23721d3c1924f05014279a5"
+    },
+    "ov006": {
+      "base": 34811840,
+      "bytes": 12864,
+      "sha256": "122cfe47c3195aaa7c137ebba0ebafb78c547c56dbb4c2cac5cf8dab50b508cc"
+    },
+    "ov007": {
+      "base": 34811840,
+      "bytes": 63904,
+      "sha256": "02d44a06317e25631cad5ae9f20a7053da0d309b31664aa9dc6aeee472677e94"
+    },
+    "ov008": {
+      "base": 34811840,
+      "bytes": 27520,
+      "sha256": "a1a7452b7ffc4b26a6cf34033b25921f3c13a846ad5314e017f30ec426013b61"
+    },
+    "ov009": {
+      "base": 34811840,
+      "bytes": 7840,
+      "sha256": "723021b45faed554a2b8d872d70edaf5a78491c6413a0abc69e49caceb10a6b3"
+    },
+    "ov010": {
+      "base": 34811840,
+      "bytes": 10208,
+      "sha256": "c3d3f5d4f2172dce97888deb1e46126f787da2b02430ba8d573adc821ca112b0"
+    },
+    "ov011": {
+      "base": 34811840,
+      "bytes": 68832,
+      "sha256": "1c3f3eba20b5f54d793afc85b929617636a1e3f34a7300418765f16675e5c764"
+    },
+    "ov012": {
+      "base": 34811840,
+      "bytes": 17920,
+      "sha256": "5a1ef054744b4f0640e4df1bb479495f7ccd9e780747aaa47ee0916ad8237478"
+    },
+    "ov013": {
+      "base": 34811840,
+      "bytes": 21024,
+      "sha256": "f3c20ccb1534e3e7db94506ae3d436b0a1b18b92ad01b1137f8addc97721d7e9"
+    },
+    "ov014": {
+      "base": 34811840,
+      "bytes": 1120,
+      "sha256": "3e8969da60831618f475eac4eb7cb33d0eb3dbc617e0a3c27fd5b06b24e1ae34"
+    },
+    "ov015": {
+      "base": 34811840,
+      "bytes": 1728,
+      "sha256": "d8470ec2429b4291dba4a8cefeac71921a990a2dffac1f8470e24b6cf6b5e45c"
+    },
+    "ov016": {
+      "base": 34811840,
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    },
+    "ov017": {
+      "base": 34861248,
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    }
+  },
+  "physical_outgoing": [
+    {
+      "owner": "BattleScriptNative_PlayUnitActorAnimation",
+      "module": "main",
+      "site": 34438804,
+      "word": "0xebfc84df",
+      "kind": "arm_call",
+      "target": "ScriptVm_ReadArguments",
+      "target_module": "itcm",
+      "target_address": 33526296,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_PlayUnitActorAnimation",
+      "module": "main",
+      "site": 34438840,
+      "word": "0xebfe59fb",
+      "kind": "arm_call",
+      "target": "UnitActor_QueueAnimationByUnit",
+      "target_module": "main",
+      "target_address": 34006700,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_PlayUnitActorAnimation",
+      "module": "main",
+      "site": 34438864,
+      "word": "0xebfe3d05",
+      "kind": "arm_call",
+      "target": "Battle_GetContext",
+      "target_module": "main",
+      "target_address": 33977068,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_PlayUnitActorAnimation",
+      "module": "main",
+      "site": 34438880,
+      "word": "0xebfe3139",
+      "kind": "arm_call",
+      "target": "UnitActor_IsQueueEmptyByUnit",
+      "target_module": "main",
+      "target_address": 33965004,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_PlayUnitActorAnimation",
+      "module": "main",
+      "site": 34438904,
+      "word": "0x211dc44",
+      "kind": "load",
+      "target": "data_0211dc44",
+      "target_module": "main",
+      "target_address": 34724932,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_GetUnitActorAnimationAndDirection",
+      "module": "main",
+      "site": 34438936,
+      "word": "0xebfc84be",
+      "kind": "arm_call",
+      "target": "ScriptVm_ReadArguments",
+      "target_module": "itcm",
+      "target_address": 33526296,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_GetUnitActorAnimationAndDirection",
+      "module": "main",
+      "site": 34438940,
+      "word": "0xebfe3cf2",
+      "kind": "arm_call",
+      "target": "Battle_GetContext",
+      "target_module": "main",
+      "target_address": 33977068,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_GetUnitActorAnimationAndDirection",
+      "module": "main",
+      "site": 34438956,
+      "word": "0xebfe163d",
+      "kind": "arm_call",
+      "target": "UnitActor_FindByUnit",
+      "target_module": "main",
+      "target_address": 33937448,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_GetUnitActorAnimationAndDirection",
+      "module": "main",
+      "site": 34438964,
+      "word": "0xebfe04d1",
+      "kind": "arm_call",
+      "target": "UnitActor_GetAnimationId",
+      "target_module": "main",
+      "target_address": 33919616,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_GetUnitActorAnimationAndDirection",
+      "module": "main",
+      "site": 34438980,
+      "word": "0xebfe3394",
+      "kind": "arm_call",
+      "target": "UnitActor_GetDirection",
+      "target_module": "main",
+      "target_address": 33967516,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_GetUnitActorAnimationAndDirection",
+      "module": "main",
+      "site": 34439004,
+      "word": "0x211dc4c",
+      "kind": "load",
+      "target": "data_0211dc4c",
+      "target_module": "main",
+      "target_address": 34724940,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorAnimationLooping",
+      "module": "main",
+      "site": 34439028,
+      "word": "0xebfc84a7",
+      "kind": "arm_call",
+      "target": "ScriptVm_ReadArguments",
+      "target_module": "itcm",
+      "target_address": 33526296,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorAnimationLooping",
+      "module": "main",
+      "site": 34439032,
+      "word": "0xebfe3cdb",
+      "kind": "arm_call",
+      "target": "Battle_GetContext",
+      "target_module": "main",
+      "target_address": 33977068,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorAnimationLooping",
+      "module": "main",
+      "site": 34439048,
+      "word": "0xebfe1626",
+      "kind": "arm_call",
+      "target": "UnitActor_FindByUnit",
+      "target_module": "main",
+      "target_address": 33937448,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorAnimationLooping",
+      "module": "main",
+      "site": 34439056,
+      "word": "0xebfe3cd5",
+      "kind": "arm_call",
+      "target": "Battle_GetContext",
+      "target_module": "main",
+      "target_address": 33977068,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorAnimationLooping",
+      "module": "main",
+      "site": 34439076,
+      "word": "0xebfe0573",
+      "kind": "arm_call",
+      "target": "UnitActorManager_SetAnimationLooping",
+      "target_module": "main",
+      "target_address": 33920376,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorAnimationLooping",
+      "module": "main",
+      "site": 34439092,
+      "word": "0x211dc54",
+      "kind": "load",
+      "target": "data_0211dc54",
+      "target_module": "main",
+      "target_address": 34724948,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorAnimationPaused",
+      "module": "main",
+      "site": 34439116,
+      "word": "0xebfc8491",
+      "kind": "arm_call",
+      "target": "ScriptVm_ReadArguments",
+      "target_module": "itcm",
+      "target_address": 33526296,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorAnimationPaused",
+      "module": "main",
+      "site": 34439120,
+      "word": "0xebfe3cc5",
+      "kind": "arm_call",
+      "target": "Battle_GetContext",
+      "target_module": "main",
+      "target_address": 33977068,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorAnimationPaused",
+      "module": "main",
+      "site": 34439136,
+      "word": "0xebfe1610",
+      "kind": "arm_call",
+      "target": "UnitActor_FindByUnit",
+      "target_module": "main",
+      "target_address": 33937448,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorAnimationPaused",
+      "module": "main",
+      "site": 34439144,
+      "word": "0xebfe3cbf",
+      "kind": "arm_call",
+      "target": "Battle_GetContext",
+      "target_module": "main",
+      "target_address": 33977068,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorAnimationPaused",
+      "module": "main",
+      "site": 34439164,
+      "word": "0xebfe0514",
+      "kind": "arm_call",
+      "target": "UnitActorManager_SetAnimationPaused",
+      "target_module": "main",
+      "target_address": 33920084,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorAnimationPaused",
+      "module": "main",
+      "site": 34439180,
+      "word": "0x211dc5c",
+      "kind": "load",
+      "target": "data_0211dc5c",
+      "target_module": "main",
+      "target_address": 34724956,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorRotation",
+      "module": "main",
+      "site": 34439204,
+      "word": "0xebfc847b",
+      "kind": "arm_call",
+      "target": "ScriptVm_ReadArguments",
+      "target_module": "itcm",
+      "target_address": 33526296,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorRotation",
+      "module": "main",
+      "site": 34439208,
+      "word": "0xebfe3caf",
+      "kind": "arm_call",
+      "target": "Battle_GetContext",
+      "target_module": "main",
+      "target_address": 33977068,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorRotation",
+      "module": "main",
+      "site": 34439224,
+      "word": "0xebfe15fa",
+      "kind": "arm_call",
+      "target": "UnitActor_FindByUnit",
+      "target_module": "main",
+      "target_address": 33937448,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorRotation",
+      "module": "main",
+      "site": 34439240,
+      "word": "0xebfe1a5c",
+      "kind": "arm_call",
+      "target": "UnitActor_SetRotation",
+      "target_module": "main",
+      "target_address": 33941952,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorRotation",
+      "module": "main",
+      "site": 34439256,
+      "word": "0x211dc64",
+      "kind": "load",
+      "target": "data_0211dc64",
+      "target_module": "main",
+      "target_address": 34724964,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorScale",
+      "module": "main",
+      "site": 34439288,
+      "word": "0xebfc8466",
+      "kind": "arm_call",
+      "target": "ScriptVm_ReadArguments",
+      "target_module": "itcm",
+      "target_address": 33526296,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorScale",
+      "module": "main",
+      "site": 34439292,
+      "word": "0xebfe3c9a",
+      "kind": "arm_call",
+      "target": "Battle_GetContext",
+      "target_module": "main",
+      "target_address": 33977068,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorScale",
+      "module": "main",
+      "site": 34439308,
+      "word": "0xebfe15e5",
+      "kind": "arm_call",
+      "target": "UnitActor_FindByUnit",
+      "target_module": "main",
+      "target_address": 33937448,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorScale",
+      "module": "main",
+      "site": 34439324,
+      "word": "0xebfd0383",
+      "kind": "arm_call",
+      "target": "_fgr",
+      "target_module": "main",
+      "target_address": 33656496,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorScale",
+      "module": "main",
+      "site": 34439340,
+      "word": "0xebfd054e",
+      "kind": "arm_call",
+      "target": "_fmul",
+      "target_module": "main",
+      "target_address": 33658348,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorScale",
+      "module": "main",
+      "site": 34439352,
+      "word": "0xebfd0220",
+      "kind": "arm_call",
+      "target": "_fadd",
+      "target_module": "main",
+      "target_address": 33655104,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorScale",
+      "module": "main",
+      "site": 34439364,
+      "word": "0xebfd0548",
+      "kind": "arm_call",
+      "target": "_fmul",
+      "target_module": "main",
+      "target_address": 33658348,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorScale",
+      "module": "main",
+      "site": 34439372,
+      "word": "0xebfd05fa",
+      "kind": "arm_call",
+      "target": "_fsub",
+      "target_module": "main",
+      "target_address": 33659068,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorScale",
+      "module": "main",
+      "site": 34439388,
+      "word": "0xebfd0373",
+      "kind": "arm_call",
+      "target": "_fgr",
+      "target_module": "main",
+      "target_address": 33656496,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorScale",
+      "module": "main",
+      "site": 34439404,
+      "word": "0xebfd053e",
+      "kind": "arm_call",
+      "target": "_fmul",
+      "target_module": "main",
+      "target_address": 33658348,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorScale",
+      "module": "main",
+      "site": 34439416,
+      "word": "0xebfd0210",
+      "kind": "arm_call",
+      "target": "_fadd",
+      "target_module": "main",
+      "target_address": 33655104,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorScale",
+      "module": "main",
+      "site": 34439428,
+      "word": "0xebfd0538",
+      "kind": "arm_call",
+      "target": "_fmul",
+      "target_module": "main",
+      "target_address": 33658348,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorScale",
+      "module": "main",
+      "site": 34439436,
+      "word": "0xebfd05ea",
+      "kind": "arm_call",
+      "target": "_fsub",
+      "target_module": "main",
+      "target_address": 33659068,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorScale",
+      "module": "main",
+      "site": 34439440,
+      "word": "0xebfd04f4",
+      "kind": "arm_call",
+      "target": "_ffix",
+      "target_module": "main",
+      "target_address": 33658088,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorScale",
+      "module": "main",
+      "site": 34439452,
+      "word": "0xebfd04f1",
+      "kind": "arm_call",
+      "target": "_ffix",
+      "target_module": "main",
+      "target_address": 33658088,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorScale",
+      "module": "main",
+      "site": 34439468,
+      "word": "0xebfe1a6e",
+      "kind": "arm_call",
+      "target": "UnitActor_SetScale",
+      "target_module": "main",
+      "target_address": 33942252,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorScale",
+      "module": "main",
+      "site": 34439484,
+      "word": "0x211dc6c",
+      "kind": "load",
+      "target": "data_0211dc6c",
+      "target_module": "main",
+      "target_address": 34724972,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorPivot",
+      "module": "main",
+      "site": 34439520,
+      "word": "0xebfc842c",
+      "kind": "arm_call",
+      "target": "ScriptVm_ReadArguments",
+      "target_module": "itcm",
+      "target_address": 33526296,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorPivot",
+      "module": "main",
+      "site": 34439524,
+      "word": "0xebfe3c60",
+      "kind": "arm_call",
+      "target": "Battle_GetContext",
+      "target_module": "main",
+      "target_address": 33977068,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorPivot",
+      "module": "main",
+      "site": 34439540,
+      "word": "0xebfe15ab",
+      "kind": "arm_call",
+      "target": "UnitActor_FindByUnit",
+      "target_module": "main",
+      "target_address": 33937448,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorPivot",
+      "module": "main",
+      "site": 34439568,
+      "word": "0xebfe1a05",
+      "kind": "arm_call",
+      "target": "UnitActor_SetPivot",
+      "target_module": "main",
+      "target_address": 33941932,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorPivot",
+      "module": "main",
+      "site": 34439584,
+      "word": "0x211dc74",
+      "kind": "load",
+      "target": "data_0211dc74",
+      "target_module": "main",
+      "target_address": 34724980,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_GetUnitActorDirection",
+      "module": "main",
+      "site": 34439608,
+      "word": "0xebfc8416",
+      "kind": "arm_call",
+      "target": "ScriptVm_ReadArguments",
+      "target_module": "itcm",
+      "target_address": 33526296,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_GetUnitActorDirection",
+      "module": "main",
+      "site": 34439612,
+      "word": "0xebfe3c4a",
+      "kind": "arm_call",
+      "target": "Battle_GetContext",
+      "target_module": "main",
+      "target_address": 33977068,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_GetUnitActorDirection",
+      "module": "main",
+      "site": 34439628,
+      "word": "0xebfe1595",
+      "kind": "arm_call",
+      "target": "UnitActor_FindByUnit",
+      "target_module": "main",
+      "target_address": 33937448,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_GetUnitActorDirection",
+      "module": "main",
+      "site": 34439632,
+      "word": "0xebfe32f1",
+      "kind": "arm_call",
+      "target": "UnitActor_GetDirection",
+      "target_module": "main",
+      "target_address": 33967516,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_GetUnitActorDirection",
+      "module": "main",
+      "site": 34439652,
+      "word": "0x211dc7c",
+      "kind": "load",
+      "target": "data_0211dc7c",
+      "target_module": "main",
+      "target_address": 34724988,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorDirection",
+      "module": "main",
+      "site": 34439680,
+      "word": "0xebfc8404",
+      "kind": "arm_call",
+      "target": "ScriptVm_ReadArguments",
+      "target_module": "itcm",
+      "target_address": 33526296,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorDirection",
+      "module": "main",
+      "site": 34439684,
+      "word": "0xebfe3c38",
+      "kind": "arm_call",
+      "target": "Battle_GetContext",
+      "target_module": "main",
+      "target_address": 33977068,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorDirection",
+      "module": "main",
+      "site": 34439700,
+      "word": "0xebfe1583",
+      "kind": "arm_call",
+      "target": "UnitActor_FindByUnit",
+      "target_module": "main",
+      "target_address": 33937448,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorDirection",
+      "module": "main",
+      "site": 34439716,
+      "word": "0xebfe3c30",
+      "kind": "arm_call",
+      "target": "Battle_GetContext",
+      "target_module": "main",
+      "target_address": 33977068,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorDirection",
+      "module": "main",
+      "site": 34439728,
+      "word": "0xebfe0412",
+      "kind": "arm_call",
+      "target": "UnitActor_GetAnimationId",
+      "target_module": "main",
+      "target_address": 33919616,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorDirection",
+      "module": "main",
+      "site": 34439768,
+      "word": "0xebfe1b6d",
+      "kind": "arm_call",
+      "target": "UnitActor_SwitchAnimation",
+      "target_module": "main",
+      "target_address": 33943572,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorDirection",
+      "module": "main",
+      "site": 34439812,
+      "word": "0x211dc80",
+      "kind": "load",
+      "target": "data_0211dc80",
+      "target_module": "main",
+      "target_address": 34724992,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_AddCurvePoint",
+      "module": "main",
+      "site": 34439876,
+      "word": "0xebfc83d3",
+      "kind": "arm_call",
+      "target": "ScriptVm_ReadArguments",
+      "target_module": "itcm",
+      "target_address": 33526296,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_AddCurvePoint",
+      "module": "main",
+      "site": 34439884,
+      "word": "0xebfd04a2",
+      "kind": "arm_call",
+      "target": "_fflt",
+      "target_module": "main",
+      "target_address": 33658204,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_AddCurvePoint",
+      "module": "main",
+      "site": 34439904,
+      "word": "0xebfd049d",
+      "kind": "arm_call",
+      "target": "_fflt",
+      "target_module": "main",
+      "target_address": 33658204,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_AddCurvePoint",
+      "module": "main",
+      "site": 34439924,
+      "word": "0xebfd0498",
+      "kind": "arm_call",
+      "target": "_fflt",
+      "target_module": "main",
+      "target_address": 33658204,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_AddCurvePoint",
+      "module": "main",
+      "site": 34439972,
+      "word": "0x211dc88",
+      "kind": "load",
+      "target": "data_0211dc88",
+      "target_module": "main",
+      "target_address": 34725000,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_EvaluateCurvePoint",
+      "module": "main",
+      "site": 34440016,
+      "word": "0xebfc83b0",
+      "kind": "arm_call",
+      "target": "ScriptVm_ReadArguments",
+      "target_module": "itcm",
+      "target_address": 33526296,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_EvaluateCurvePoint",
+      "module": "main",
+      "site": 34440048,
+      "word": "0xebfdab35",
+      "kind": "arm_call",
+      "target": "Curve_EvaluatePointF32",
+      "target_module": "main",
+      "target_address": 33828940,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_EvaluateCurvePoint",
+      "module": "main",
+      "site": 34440056,
+      "word": "0xebfd045a",
+      "kind": "arm_call",
+      "target": "_ffix",
+      "target_module": "main",
+      "target_address": 33658088,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_EvaluateCurvePoint",
+      "module": "main",
+      "site": 34440072,
+      "word": "0xebfd0456",
+      "kind": "arm_call",
+      "target": "_ffix",
+      "target_module": "main",
+      "target_address": 33658088,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_EvaluateCurvePoint",
+      "module": "main",
+      "site": 34440088,
+      "word": "0xebfd0452",
+      "kind": "arm_call",
+      "target": "_ffix",
+      "target_module": "main",
+      "target_address": 33658088,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_EvaluateCurvePoint",
+      "module": "main",
+      "site": 34440112,
+      "word": "0x211dc90",
+      "kind": "load",
+      "target": "data_0211dc90",
+      "target_module": "main",
+      "target_address": 34725008,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetCurveRange",
+      "module": "main",
+      "site": 34440140,
+      "word": "0xebfc8391",
+      "kind": "arm_call",
+      "target": "ScriptVm_ReadArguments",
+      "target_module": "itcm",
+      "target_address": 33526296,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetCurveRange",
+      "module": "main",
+      "site": 34440180,
+      "word": "0x211dc9c",
+      "kind": "load",
+      "target": "data_0211dc9c",
+      "target_module": "main",
+      "target_address": 34725020,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_GetDirectionDelta",
+      "module": "main",
+      "site": 34440212,
+      "word": "0xebfc837f",
+      "kind": "arm_call",
+      "target": "ScriptVm_ReadArguments",
+      "target_module": "itcm",
+      "target_address": 33526296,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_GetDirectionDelta",
+      "module": "main",
+      "site": 34440392,
+      "word": "0x211dca4",
+      "kind": "load",
+      "target": "data_0211dca4",
+      "target_module": "main",
+      "target_address": 34725028,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_QueueUnitActorStateAnimation",
+      "module": "main",
+      "site": 34440488,
+      "word": "0xebfc833a",
+      "kind": "arm_call",
+      "target": "ScriptVm_ReadArguments",
+      "target_module": "itcm",
+      "target_address": 33526296,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_QueueUnitActorStateAnimation",
+      "module": "main",
+      "site": 34440492,
+      "word": "0xebfe3b6e",
+      "kind": "arm_call",
+      "target": "Battle_GetContext",
+      "target_module": "main",
+      "target_address": 33977068,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_QueueUnitActorStateAnimation",
+      "module": "main",
+      "site": 34440508,
+      "word": "0xebfe14b9",
+      "kind": "arm_call",
+      "target": "UnitActor_FindByUnit",
+      "target_module": "main",
+      "target_address": 33937448,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_QueueUnitActorStateAnimation",
+      "module": "main",
+      "site": 34440520,
+      "word": "0xebfe3b67",
+      "kind": "arm_call",
+      "target": "Battle_GetContext",
+      "target_module": "main",
+      "target_address": 33977068,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_QueueUnitActorStateAnimation",
+      "module": "main",
+      "site": 34440540,
+      "word": "0xebfe2f4f",
+      "kind": "arm_call",
+      "target": "UnitActor_QueueStateAnimation",
+      "target_module": "main",
+      "target_address": 33964704,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_QueueUnitActorStateAnimation",
+      "module": "main",
+      "site": 34440556,
+      "word": "0x211dcb4",
+      "kind": "load",
+      "target": "data_0211dcb4",
+      "target_module": "main",
+      "target_address": 34725044,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_CreateUnitActorAfterimages",
+      "module": "main",
+      "site": 34440812,
+      "word": "0xebfc82e9",
+      "kind": "arm_call",
+      "target": "ScriptVm_ReadArguments",
+      "target_module": "itcm",
+      "target_address": 33526296,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_CreateUnitActorAfterimages",
+      "module": "main",
+      "site": 34440836,
+      "word": "0xebfda853",
+      "kind": "arm_call",
+      "target": "Mem_AllocHeap5",
+      "target_module": "main",
+      "target_address": 33826776,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_CreateUnitActorAfterimages",
+      "module": "main",
+      "site": 34440852,
+      "word": "0xebfcc3be",
+      "kind": "arm_call",
+      "target": "MI_CpuFill8",
+      "target_module": "main",
+      "target_address": 33592724,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_CreateUnitActorAfterimages",
+      "module": "main",
+      "site": 34440864,
+      "word": "0xebfe3b11",
+      "kind": "arm_call",
+      "target": "Battle_GetContext",
+      "target_module": "main",
+      "target_address": 33977068,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_CreateUnitActorAfterimages",
+      "module": "main",
+      "site": 34440880,
+      "word": "0xebfe145c",
+      "kind": "arm_call",
+      "target": "UnitActor_FindByUnit",
+      "target_module": "main",
+      "target_address": 33937448,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_CreateUnitActorAfterimages",
+      "module": "main",
+      "site": 34440912,
+      "word": "0xebfda3c0",
+      "kind": "arm_call",
+      "target": "List_Prepend",
+      "target_module": "main",
+      "target_address": 33822168,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_CreateUnitActorAfterimages",
+      "module": "main",
+      "site": 34440932,
+      "word": "0x211dcc4",
+      "kind": "load",
+      "target": "data_0211dcc4",
+      "target_module": "main",
+      "target_address": 34725060,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_DestroyUnitActorAfterimages",
+      "module": "main",
+      "site": 34440952,
+      "word": "0xebfc82c6",
+      "kind": "arm_call",
+      "target": "ScriptVm_ReadArguments",
+      "target_module": "itcm",
+      "target_address": 33526296,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_DestroyUnitActorAfterimages",
+      "module": "main",
+      "site": 34440964,
+      "word": "0xebfda3c6",
+      "kind": "arm_call",
+      "target": "List_FindByKey",
+      "target_module": "main",
+      "target_address": 33822244,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_DestroyUnitActorAfterimages",
+      "module": "main",
+      "site": 34440980,
+      "word": "0xebfda3b4",
+      "kind": "arm_call",
+      "target": "List_Remove",
+      "target_module": "main",
+      "target_address": 33822188,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_DestroyUnitActorAfterimages",
+      "module": "main",
+      "site": 34440992,
+      "word": "0xebfffc66",
+      "kind": "arm_call",
+      "target": "UnitActorAfterimage_Destroy",
+      "target_module": "main",
+      "target_address": 34437312,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_DestroyUnitActorAfterimages",
+      "module": "main",
+      "site": 34441004,
+      "word": "0x211dccc",
+      "kind": "load",
+      "target": "data_0211dccc",
+      "target_module": "main",
+      "target_address": 34725068,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_UpdateUnitActorAfterimages",
+      "module": "main",
+      "site": 34441032,
+      "word": "0xebfc82b2",
+      "kind": "arm_call",
+      "target": "ScriptVm_ReadArguments",
+      "target_module": "itcm",
+      "target_address": 33526296,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_UpdateUnitActorAfterimages",
+      "module": "main",
+      "site": 34441044,
+      "word": "0xebfda3b2",
+      "kind": "arm_call",
+      "target": "List_FindByKey",
+      "target_module": "main",
+      "target_address": 33822244,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_UpdateUnitActorAfterimages",
+      "module": "main",
+      "site": 34441060,
+      "word": "0xebfffb21",
+      "kind": "arm_call",
+      "target": "UnitActorAfterimage_Update",
+      "target_module": "main",
+      "target_address": 34436080,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_UpdateUnitActorAfterimages",
+      "module": "main",
+      "site": 34441076,
+      "word": "0x211dcd0",
+      "kind": "load",
+      "target": "data_0211dcd0",
+      "target_module": "main",
+      "target_address": 34725072,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_MoveCameraToWorldPosition",
+      "module": "main",
+      "site": 34441124,
+      "word": "0xebfc829b",
+      "kind": "arm_call",
+      "target": "ScriptVm_ReadArguments",
+      "target_module": "itcm",
+      "target_address": 33526296,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_MoveCameraToWorldPosition",
+      "module": "main",
+      "site": 34441164,
+      "word": "0xebfee6e2",
+      "kind": "arm_call",
+      "target": "func_0209235c",
+      "target_module": "main",
+      "target_address": 34153308,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_MoveCameraToWorldPosition",
+      "module": "main",
+      "site": 34441228,
+      "word": "0xebfee5f4",
+      "kind": "arm_call",
+      "target": "Map_ProjectWorldPosition",
+      "target_module": "main",
+      "target_address": 34152420,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_MoveCameraToWorldPosition",
+      "module": "main",
+      "site": 34441276,
+      "word": "0xebfe5554",
+      "kind": "arm_call",
+      "target": "Battle_StartThreePointCameraMove",
+      "target_module": "main",
+      "target_address": 34004372,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_MoveCameraToWorldPosition",
+      "module": "main",
+      "site": 34441304,
+      "word": "0xebfe555d",
+      "kind": "arm_call",
+      "target": "Battle_StartFourPointCameraMove",
+      "target_module": "main",
+      "target_address": 34004436,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_MoveCameraToWorldPosition",
+      "module": "main",
+      "site": 34441320,
+      "word": "0x211dcd8",
+      "kind": "load",
+      "target": "data_0211dcd8",
+      "target_module": "main",
+      "target_address": 34725080,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_StartCurrentEffectSequence",
+      "module": "main",
+      "site": 34441396,
+      "word": "0xebfc8257",
+      "kind": "arm_call",
+      "target": "ScriptVm_ReadArguments",
+      "target_module": "itcm",
+      "target_address": 33526296,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_StartCurrentEffectSequence",
+      "module": "main",
+      "site": 34441408,
+      "word": "0xebfd3c92",
+      "kind": "arm_call",
+      "target": "Efx_StartHandleSequence",
+      "target_module": "main",
+      "target_address": 33717008,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_StartCurrentEffectSequence",
+      "module": "main",
+      "site": 34441424,
+      "word": "0x211dce4",
+      "kind": "load",
+      "target": "data_0211dce4",
+      "target_module": "main",
+      "target_address": 34725092,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_QueueUnitActorAnimation",
+      "module": "main",
+      "site": 34442572,
+      "word": "0xebfc8131",
+      "kind": "arm_call",
+      "target": "ScriptVm_ReadArguments",
+      "target_module": "itcm",
+      "target_address": 33526296,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_QueueUnitActorAnimation",
+      "module": "main",
+      "site": 34442648,
+      "word": "0xebfe5643",
+      "kind": "arm_call",
+      "target": "UnitActor_QueueAnimationByUnit",
+      "target_module": "main",
+      "target_address": 34006700,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_QueueUnitActorAnimation",
+      "module": "main",
+      "site": 34442664,
+      "word": "0x211dd10",
+      "kind": "load",
+      "target": "data_0211dd10",
+      "target_module": "main",
+      "target_address": 34725136,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_ReleaseDropItemInstance",
+      "module": "main",
+      "site": 34442780,
+      "word": "0xebfc80fd",
+      "kind": "arm_call",
+      "target": "ScriptVm_ReadArguments",
+      "target_module": "itcm",
+      "target_address": 33526296,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_ReleaseDropItemInstance",
+      "module": "main",
+      "site": 34442792,
+      "word": "0xeb00a93a",
+      "kind": "arm_call",
+      "target": "DropItemRenderer_ReleaseInstance",
+      "target_module": "main",
+      "target_address": 34616088,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_ReleaseDropItemInstance",
+      "module": "main",
+      "site": 34442808,
+      "word": "0x211dd1c",
+      "kind": "load",
+      "target": "data_0211dd1c",
+      "target_module": "main",
+      "target_address": 34725148,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetDropItemWorldPosition",
+      "module": "main",
+      "site": 34442848,
+      "word": "0xebfc80ec",
+      "kind": "arm_call",
+      "target": "ScriptVm_ReadArguments",
+      "target_module": "itcm",
+      "target_address": 33526296,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetDropItemWorldPosition",
+      "module": "main",
+      "site": 34442900,
+      "word": "0x211dd20",
+      "kind": "load",
+      "target": "data_0211dd20",
+      "target_module": "main",
+      "target_address": 34725152,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetDropItemAlpha",
+      "module": "main",
+      "site": 34442924,
+      "word": "0xebfc80d9",
+      "kind": "arm_call",
+      "target": "ScriptVm_ReadArguments",
+      "target_module": "itcm",
+      "target_address": 33526296,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetDropItemAlpha",
+      "module": "main",
+      "site": 34442952,
+      "word": "0x211dd2c",
+      "kind": "load",
+      "target": "data_0211dd2c",
+      "target_module": "main",
+      "target_address": 34725164,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetDropItemScale",
+      "module": "main",
+      "site": 34442984,
+      "word": "0xebfc80ca",
+      "kind": "arm_call",
+      "target": "ScriptVm_ReadArguments",
+      "target_module": "itcm",
+      "target_address": 33526296,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetDropItemScale",
+      "module": "main",
+      "site": 34442996,
+      "word": "0xebfcffed",
+      "kind": "arm_call",
+      "target": "_fgr",
+      "target_module": "main",
+      "target_address": 33656496,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetDropItemScale",
+      "module": "main",
+      "site": 34443012,
+      "word": "0xebfd01b8",
+      "kind": "arm_call",
+      "target": "_fmul",
+      "target_module": "main",
+      "target_address": 33658348,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetDropItemScale",
+      "module": "main",
+      "site": 34443024,
+      "word": "0xebfcfe8a",
+      "kind": "arm_call",
+      "target": "_fadd",
+      "target_module": "main",
+      "target_address": 33655104,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetDropItemScale",
+      "module": "main",
+      "site": 34443036,
+      "word": "0xebfd01b2",
+      "kind": "arm_call",
+      "target": "_fmul",
+      "target_module": "main",
+      "target_address": 33658348,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetDropItemScale",
+      "module": "main",
+      "site": 34443044,
+      "word": "0xebfd0264",
+      "kind": "arm_call",
+      "target": "_fsub",
+      "target_module": "main",
+      "target_address": 33659068,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetDropItemScale",
+      "module": "main",
+      "site": 34443048,
+      "word": "0xebfd016e",
+      "kind": "arm_call",
+      "target": "_ffix",
+      "target_module": "main",
+      "target_address": 33658088,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetDropItemScale",
+      "module": "main",
+      "site": 34443068,
+      "word": "0xebfcffdb",
+      "kind": "arm_call",
+      "target": "_fgr",
+      "target_module": "main",
+      "target_address": 33656496,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetDropItemScale",
+      "module": "main",
+      "site": 34443084,
+      "word": "0xebfd01a6",
+      "kind": "arm_call",
+      "target": "_fmul",
+      "target_module": "main",
+      "target_address": 33658348,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetDropItemScale",
+      "module": "main",
+      "site": 34443096,
+      "word": "0xebfcfe78",
+      "kind": "arm_call",
+      "target": "_fadd",
+      "target_module": "main",
+      "target_address": 33655104,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetDropItemScale",
+      "module": "main",
+      "site": 34443108,
+      "word": "0xebfd01a0",
+      "kind": "arm_call",
+      "target": "_fmul",
+      "target_module": "main",
+      "target_address": 33658348,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetDropItemScale",
+      "module": "main",
+      "site": 34443116,
+      "word": "0xebfd0252",
+      "kind": "arm_call",
+      "target": "_fsub",
+      "target_module": "main",
+      "target_address": 33659068,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetDropItemScale",
+      "module": "main",
+      "site": 34443120,
+      "word": "0xebfd015c",
+      "kind": "arm_call",
+      "target": "_ffix",
+      "target_module": "main",
+      "target_address": 33658088,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetDropItemScale",
+      "module": "main",
+      "site": 34443144,
+      "word": "0x211dd34",
+      "kind": "load",
+      "target": "data_0211dd34",
+      "target_module": "main",
+      "target_address": 34725172,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorAnimationLayerVisible",
+      "module": "main",
+      "site": 34443572,
+      "word": "0xebfc8037",
+      "kind": "arm_call",
+      "target": "ScriptVm_ReadArguments",
+      "target_module": "itcm",
+      "target_address": 33526296,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorAnimationLayerVisible",
+      "module": "main",
+      "site": 34443576,
+      "word": "0xebfe386b",
+      "kind": "arm_call",
+      "target": "Battle_GetContext",
+      "target_module": "main",
+      "target_address": 33977068,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorAnimationLayerVisible",
+      "module": "main",
+      "site": 34443592,
+      "word": "0xebfe11b6",
+      "kind": "arm_call",
+      "target": "UnitActor_FindByUnit",
+      "target_module": "main",
+      "target_address": 33937448,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorAnimationLayerVisible",
+      "module": "main",
+      "site": 34443624,
+      "word": "0xebfe1579",
+      "kind": "arm_call",
+      "target": "UnitActor_SetAnimationLayerVisible",
+      "target_module": "main",
+      "target_address": 33941332,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorAnimationLayerVisible",
+      "module": "main",
+      "site": 34443640,
+      "word": "0x211dd58",
+      "kind": "load",
+      "target": "data_0211dd58",
+      "target_module": "main",
+      "target_address": 34725208,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_QueueUnitActorStateAnimationWithMode",
+      "module": "main",
+      "site": 34443664,
+      "word": "0xebfc8020",
+      "kind": "arm_call",
+      "target": "ScriptVm_ReadArguments",
+      "target_module": "itcm",
+      "target_address": 33526296,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_QueueUnitActorStateAnimationWithMode",
+      "module": "main",
+      "site": 34443668,
+      "word": "0xebfe3854",
+      "kind": "arm_call",
+      "target": "Battle_GetContext",
+      "target_module": "main",
+      "target_address": 33977068,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_QueueUnitActorStateAnimationWithMode",
+      "module": "main",
+      "site": 34443688,
+      "word": "0xebfe2c40",
+      "kind": "arm_call",
+      "target": "UnitActor_QueueStateAnimationByUnit",
+      "target_module": "main",
+      "target_address": 33964720,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_QueueUnitActorStateAnimationWithMode",
+      "module": "main",
+      "site": 34443704,
+      "word": "0x211dd64",
+      "kind": "load",
+      "target": "data_0211dd64",
+      "target_module": "main",
+      "target_address": 34725220,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_TurnUnitActor",
+      "module": "main",
+      "site": 34443792,
+      "word": "0xebfc8000",
+      "kind": "arm_call",
+      "target": "ScriptVm_ReadArguments",
+      "target_module": "itcm",
+      "target_address": 33526296,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_TurnUnitActor",
+      "module": "main",
+      "site": 34443820,
+      "word": "0xebfe55b1",
+      "kind": "arm_call",
+      "target": "UnitActor_QueueTurnByUnit",
+      "target_module": "main",
+      "target_address": 34007288,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_TurnUnitActor",
+      "module": "main",
+      "site": 34443848,
+      "word": "0xebfe3827",
+      "kind": "arm_call",
+      "target": "Battle_GetContext",
+      "target_module": "main",
+      "target_address": 33977068,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_TurnUnitActor",
+      "module": "main",
+      "site": 34443864,
+      "word": "0xebfe2c5b",
+      "kind": "arm_call",
+      "target": "UnitActor_IsQueueEmptyByUnit",
+      "target_module": "main",
+      "target_address": 33965004,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_TurnUnitActor",
+      "module": "main",
+      "site": 34443888,
+      "word": "0x211dd70",
+      "kind": "load",
+      "target": "data_0211dd70",
+      "target_module": "main",
+      "target_address": 34725232,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_GetDirectionFromDelta",
+      "module": "main",
+      "site": 34443916,
+      "word": "0xebfc7fe1",
+      "kind": "arm_call",
+      "target": "ScriptVm_ReadArguments",
+      "target_module": "itcm",
+      "target_address": 33526296,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_GetDirectionFromDelta",
+      "module": "main",
+      "site": 34443944,
+      "word": "0xebfdb8c3",
+      "kind": "arm_call",
+      "target": "Dir_FromDelta",
+      "target_module": "main",
+      "target_address": 33846716,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_GetDirectionFromDelta",
+      "module": "main",
+      "site": 34443964,
+      "word": "0x211dd78",
+      "kind": "load",
+      "target": "data_0211dd78",
+      "target_module": "main",
+      "target_address": 34725240,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_StartCommonEffect",
+      "module": "main",
+      "site": 34444008,
+      "word": "0xebfc7fca",
+      "kind": "arm_call",
+      "target": "ScriptVm_ReadArguments",
+      "target_module": "itcm",
+      "target_address": 33526296,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_StartCommonEffect",
+      "module": "main",
+      "site": 34444032,
+      "word": "0xebff6ec4",
+      "kind": "arm_call",
+      "target": "Unit_GetProperty",
+      "target_module": "main",
+      "target_address": 34295320,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_StartCommonEffect",
+      "module": "main",
+      "site": 34444048,
+      "word": "0xebff6ec0",
+      "kind": "arm_call",
+      "target": "Unit_GetProperty",
+      "target_module": "main",
+      "target_address": 34295320,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_StartCommonEffect",
+      "module": "main",
+      "site": 34444072,
+      "word": "0xebfd20ce",
+      "kind": "arm_call",
+      "target": "EfxCommon_CreateInstance",
+      "target_module": "main",
+      "target_address": 33691240,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_StartCommonEffect",
+      "module": "main",
+      "site": 34444084,
+      "word": "0xebfd215a",
+      "kind": "arm_call",
+      "target": "EfxCommon_StartSequence",
+      "target_module": "main",
+      "target_address": 33691812,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_StartCommonEffect",
+      "module": "main",
+      "site": 34444100,
+      "word": "0x211dd80",
+      "kind": "load",
+      "target": "data_0211dd80",
+      "target_module": "main",
+      "target_address": 34725248,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_RequestEffectRelease",
+      "module": "main",
+      "site": 34444116,
+      "word": "0xebfc7faf",
+      "kind": "arm_call",
+      "target": "ScriptVm_ReadArguments",
+      "target_module": "itcm",
+      "target_address": 33526296,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_RequestEffectRelease",
+      "module": "main",
+      "site": 34444124,
+      "word": "0xebfd3ab8",
+      "kind": "arm_call",
+      "target": "Efx_RequestHandleRelease",
+      "target_module": "main",
+      "target_address": 33717828,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_RequestEffectRelease",
+      "module": "main",
+      "site": 34444136,
+      "word": "0x211dd8c",
+      "kind": "load",
+      "target": "data_0211dd8c",
+      "target_module": "main",
+      "target_address": 34725260,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetItemIconRendererEnabled",
+      "module": "main",
+      "site": 34444156,
+      "word": "0xebfc7fa5",
+      "kind": "arm_call",
+      "target": "ScriptVm_ReadArguments",
+      "target_module": "itcm",
+      "target_address": 33526296,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetItemIconRendererEnabled",
+      "module": "main",
+      "site": 34444188,
+      "word": "0xebfda50d",
+      "kind": "arm_call",
+      "target": "Mem_AllocHeap5",
+      "target_module": "main",
+      "target_address": 33826776,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetItemIconRendererEnabled",
+      "module": "main",
+      "site": 34444196,
+      "word": "0xeb00a9ea",
+      "kind": "arm_call",
+      "target": "ItemIconRenderer_Init",
+      "target_module": "main",
+      "target_address": 34618196,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetItemIconRendererEnabled",
+      "module": "main",
+      "site": 34444228,
+      "word": "0xeb00aa68",
+      "kind": "arm_call",
+      "target": "ItemIconRenderer_AreLoadsComplete",
+      "target_module": "main",
+      "target_address": 34618732,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetItemIconRendererEnabled",
+      "module": "main",
+      "site": 34444280,
+      "word": "0xeb00aa5b",
+      "kind": "arm_call",
+      "target": "ItemIconRenderer_AreLoadsComplete",
+      "target_module": "main",
+      "target_address": 34618732,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetItemIconRendererEnabled",
+      "module": "main",
+      "site": 34444296,
+      "word": "0xebfff7c8",
+      "kind": "arm_call",
+      "target": "ItemIconRenderer_DestroyOwned",
+      "target_module": "main",
+      "target_address": 34435888,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_SetItemIconRendererEnabled",
+      "module": "main",
+      "site": 34444316,
+      "word": "0x211dd90",
+      "kind": "load",
+      "target": "data_0211dd90",
+      "target_module": "main",
+      "target_address": 34725264,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_CreateItemIconInstance",
+      "module": "main",
+      "site": 34444344,
+      "word": "0xebfc7f76",
+      "kind": "arm_call",
+      "target": "ScriptVm_ReadArguments",
+      "target_module": "itcm",
+      "target_address": 33526296,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_CreateItemIconInstance",
+      "module": "main",
+      "site": 34444364,
+      "word": "0xeb00a9fe",
+      "kind": "arm_call",
+      "target": "ItemIconRenderer_RetainResource",
+      "target_module": "main",
+      "target_address": 34618444,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_CreateItemIconInstance",
+      "module": "main",
+      "site": 34444396,
+      "word": "0xeb00aa3e",
+      "kind": "arm_call",
+      "target": "ItemIconRenderer_AreLoadsComplete",
+      "target_module": "main",
+      "target_address": 34618732,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_CreateItemIconInstance",
+      "module": "main",
+      "site": 34444412,
+      "word": "0xebfda4d5",
+      "kind": "arm_call",
+      "target": "Mem_AllocHeap5",
+      "target_module": "main",
+      "target_address": 33826776,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_CreateItemIconInstance",
+      "module": "main",
+      "site": 34444440,
+      "word": "0xeb00aa3d",
+      "kind": "arm_call",
+      "target": "ItemIconInstance_Init",
+      "target_module": "main",
+      "target_address": 34618772,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_CreateItemIconInstance",
+      "module": "main",
+      "site": 34444452,
+      "word": "0xeb00aa4d",
+      "kind": "arm_call",
+      "target": "ItemIconRenderer_AddInstance",
+      "target_module": "main",
+      "target_address": 34618848,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "BattleScriptNative_CreateItemIconInstance",
+      "module": "main",
+      "site": 34444472,
+      "word": "0x211dd94",
+      "kind": "load",
+      "target": "data_0211dd94",
+      "target_module": "main",
+      "target_address": 34725268,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "ScriptVm_ReadArguments",
+      "module": "itcm",
+      "site": 33526344,
+      "word": "0xeb006bf9",
+      "kind": "arm_call",
+      "target": "strchr",
+      "target_module": "main",
+      "target_address": 33636916,
+      "addend": 0,
+      "ambiguous": false
+    }
+  ],
+  "outgoing_count": 173,
+  "storage_observations": [
+    {
+      "symbol": "data_0211dc44",
+      "module": "main",
+      "address": 34724932,
+      "linked_bytes": 8,
+      "whole_storage_sha256": "a9080efd1d62ffca962d02f6b8ad2d329fc06a57b88cba499c4b0f71bf9f88ad",
+      "logical_prefix_bytes_including_NUL": 7,
+      "unclassified_zero_remainder_bytes": 1,
+      "receiver": "BattleScriptNative_PlayUnitActorAnimation",
+      "receiver_source": {
+        "path": "src/main/BattleScriptNative_PlayUnitActorAnimation.c",
+        "sha256": "9e17ac98f36cfe48a709e964176cc177af6ef7aac73517f9ab728a2c214a8a81",
+        "bytes": 747
+      },
+      "actual_read_arguments_outputs": [
+        "&a",
+        "&b",
+        "&c"
+      ],
+      "format_control_argument_count": 3,
+      "format_controls": [
+        "d",
+        "d",
+        "d"
+      ],
+      "qualified_literal_site": 34438904,
+      "qualified_literal_word": "0x211dc44",
+      "all_labels_and_interiors_clear": true
+    },
+    {
+      "symbol": "data_0211dc4c",
+      "module": "main",
+      "address": 34724940,
+      "linked_bytes": 8,
+      "whole_storage_sha256": "a9080efd1d62ffca962d02f6b8ad2d329fc06a57b88cba499c4b0f71bf9f88ad",
+      "logical_prefix_bytes_including_NUL": 7,
+      "unclassified_zero_remainder_bytes": 1,
+      "receiver": "BattleScriptNative_GetUnitActorAnimationAndDirection",
+      "receiver_source": {
+        "path": "src/main/BattleScriptNative_GetUnitActorAnimationAndDirection.c",
+        "sha256": "9d0461000a70145b14b37b350964d9a1a8bf994cc76e0a85cde2c3646b89f9e4",
+        "bytes": 613
+      },
+      "actual_read_arguments_outputs": [
+        "&a",
+        "&b",
+        "&c"
+      ],
+      "format_control_argument_count": 3,
+      "format_controls": [
+        "d",
+        "d",
+        "d"
+      ],
+      "qualified_literal_site": 34439004,
+      "qualified_literal_word": "0x211dc4c",
+      "all_labels_and_interiors_clear": true
+    },
+    {
+      "symbol": "data_0211dc54",
+      "module": "main",
+      "address": 34724948,
+      "linked_bytes": 8,
+      "whole_storage_sha256": "a12940a5c765ef2b12cf0fd0cb2679f2cc8534c3758019c42e40d48a8a2282e1",
+      "logical_prefix_bytes_including_NUL": 5,
+      "unclassified_zero_remainder_bytes": 3,
+      "receiver": "BattleScriptNative_SetUnitActorAnimationLooping",
+      "receiver_source": {
+        "path": "src/main/BattleScriptNative_SetUnitActorAnimationLooping.c",
+        "sha256": "1b4b404f92e036f5dfc31708445cadcc70849f2b8227e64adbd2451dd6f77b84",
+        "bytes": 589
+      },
+      "actual_read_arguments_outputs": [
+        "&a",
+        "&b"
+      ],
+      "format_control_argument_count": 2,
+      "format_controls": [
+        "d",
+        "d"
+      ],
+      "qualified_literal_site": 34439092,
+      "qualified_literal_word": "0x211dc54",
+      "all_labels_and_interiors_clear": true
+    },
+    {
+      "symbol": "data_0211dc5c",
+      "module": "main",
+      "address": 34724956,
+      "linked_bytes": 8,
+      "whole_storage_sha256": "a12940a5c765ef2b12cf0fd0cb2679f2cc8534c3758019c42e40d48a8a2282e1",
+      "logical_prefix_bytes_including_NUL": 5,
+      "unclassified_zero_remainder_bytes": 3,
+      "receiver": "BattleScriptNative_SetUnitActorAnimationPaused",
+      "receiver_source": {
+        "path": "src/main/BattleScriptNative_SetUnitActorAnimationPaused.c",
+        "sha256": "4e028b8903ca6c0a9123851c65b3a6e4a592431ba92653ba901058c92d54481f",
+        "bytes": 586
+      },
+      "actual_read_arguments_outputs": [
+        "&a",
+        "&b"
+      ],
+      "format_control_argument_count": 2,
+      "format_controls": [
+        "d",
+        "d"
+      ],
+      "qualified_literal_site": 34439180,
+      "qualified_literal_word": "0x211dc5c",
+      "all_labels_and_interiors_clear": true
+    },
+    {
+      "symbol": "data_0211dc64",
+      "module": "main",
+      "address": 34724964,
+      "linked_bytes": 8,
+      "whole_storage_sha256": "a12940a5c765ef2b12cf0fd0cb2679f2cc8534c3758019c42e40d48a8a2282e1",
+      "logical_prefix_bytes_including_NUL": 5,
+      "unclassified_zero_remainder_bytes": 3,
+      "receiver": "BattleScriptNative_SetUnitActorRotation",
+      "receiver_source": {
+        "path": "src/main/BattleScriptNative_SetUnitActorRotation.c",
+        "sha256": "609856e28f167db923d386f3322fe829cbffa2c25bd367bfdabc02b2cf11e5b8",
+        "bytes": 481
+      },
+      "actual_read_arguments_outputs": [
+        "&a",
+        "&b"
+      ],
+      "format_control_argument_count": 2,
+      "format_controls": [
+        "d",
+        "d"
+      ],
+      "qualified_literal_site": 34439256,
+      "qualified_literal_word": "0x211dc64",
+      "all_labels_and_interiors_clear": true
+    },
+    {
+      "symbol": "data_0211dc6c",
+      "module": "main",
+      "address": 34724972,
+      "linked_bytes": 8,
+      "whole_storage_sha256": "33b8f6ae1b47fb3df908572fdf6a57b6c604d9ae317b871dc56549ae4c13370b",
+      "logical_prefix_bytes_including_NUL": 7,
+      "unclassified_zero_remainder_bytes": 1,
+      "receiver": "BattleScriptNative_SetUnitActorScale",
+      "receiver_source": {
+        "path": "src/main/BattleScriptNative_SetUnitActorScale.c",
+        "sha256": "d049a26ab57a0afb957ea0f38708f95a6eb42b1e59988bf56e777957055e106f",
+        "bytes": 696
+      },
+      "actual_read_arguments_outputs": [
+        "&id",
+        "&fb",
+        "&fa"
+      ],
+      "format_control_argument_count": 3,
+      "format_controls": [
+        "d",
+        "f",
+        "f"
+      ],
+      "qualified_literal_site": 34439484,
+      "qualified_literal_word": "0x211dc6c",
+      "all_labels_and_interiors_clear": true
+    },
+    {
+      "symbol": "data_0211dc74",
+      "module": "main",
+      "address": 34724980,
+      "linked_bytes": 8,
+      "whole_storage_sha256": "a9080efd1d62ffca962d02f6b8ad2d329fc06a57b88cba499c4b0f71bf9f88ad",
+      "logical_prefix_bytes_including_NUL": 7,
+      "unclassified_zero_remainder_bytes": 1,
+      "receiver": "BattleScriptNative_SetUnitActorPivot",
+      "receiver_source": {
+        "path": "src/main/BattleScriptNative_SetUnitActorPivot.c",
+        "sha256": "ad18379d2c337a8c595c6339894bd6cc208be248879c9804e700906aea3e0a84",
+        "bytes": 487
+      },
+      "actual_read_arguments_outputs": [
+        "&a",
+        "&b",
+        "&c"
+      ],
+      "format_control_argument_count": 3,
+      "format_controls": [
+        "d",
+        "d",
+        "d"
+      ],
+      "qualified_literal_site": 34439584,
+      "qualified_literal_word": "0x211dc74",
+      "all_labels_and_interiors_clear": true
+    },
+    {
+      "symbol": "data_0211dc7c",
+      "module": "main",
+      "address": 34724988,
+      "linked_bytes": 4,
+      "whole_storage_sha256": "876f0615b4ba02af6b66da0bd9dc12d705ee74346063cf6629255ad305b3e445",
+      "logical_prefix_bytes_including_NUL": 3,
+      "unclassified_zero_remainder_bytes": 1,
+      "receiver": "BattleScriptNative_GetUnitActorDirection",
+      "receiver_source": {
+        "path": "src/main/BattleScriptNative_GetUnitActorDirection.c",
+        "sha256": "92df98b44a962a4932e4fc88ec944805ae8ec554c10a6fa8834778ad309eda4c",
+        "bytes": 522
+      },
+      "actual_read_arguments_outputs": [
+        "&a"
+      ],
+      "format_control_argument_count": 1,
+      "format_controls": [
+        "d"
+      ],
+      "qualified_literal_site": 34439652,
+      "qualified_literal_word": "0x211dc7c",
+      "all_labels_and_interiors_clear": true
+    },
+    {
+      "symbol": "data_0211dc80",
+      "module": "main",
+      "address": 34724992,
+      "linked_bytes": 8,
+      "whole_storage_sha256": "a12940a5c765ef2b12cf0fd0cb2679f2cc8534c3758019c42e40d48a8a2282e1",
+      "logical_prefix_bytes_including_NUL": 5,
+      "unclassified_zero_remainder_bytes": 3,
+      "receiver": "BattleScriptNative_SetUnitActorDirection",
+      "receiver_source": {
+        "path": "src/main/BattleScriptNative_SetUnitActorDirection.c",
+        "sha256": "fc2dab320cb01c132cf811cdea568381d2703a88b7004d2b5fc18c0505ca0cfb",
+        "bytes": 921
+      },
+      "actual_read_arguments_outputs": [
+        "&a",
+        "&b"
+      ],
+      "format_control_argument_count": 2,
+      "format_controls": [
+        "d",
+        "d"
+      ],
+      "qualified_literal_site": 34439812,
+      "qualified_literal_word": "0x211dc80",
+      "all_labels_and_interiors_clear": true
+    },
+    {
+      "symbol": "data_0211dc88",
+      "module": "main",
+      "address": 34725000,
+      "linked_bytes": 8,
+      "whole_storage_sha256": "a9080efd1d62ffca962d02f6b8ad2d329fc06a57b88cba499c4b0f71bf9f88ad",
+      "logical_prefix_bytes_including_NUL": 7,
+      "unclassified_zero_remainder_bytes": 1,
+      "receiver": "BattleScriptNative_AddCurvePoint",
+      "receiver_source": {
+        "path": "src/main/BattleScriptNative_AddCurvePoint.c",
+        "sha256": "c31dc8a6101a7257eaee29cada32d5ca5a68e9bf166b08ac2b4c1dd2e276d344",
+        "bytes": 721
+      },
+      "actual_read_arguments_outputs": [
+        "&x",
+        "&y",
+        "&z"
+      ],
+      "format_control_argument_count": 3,
+      "format_controls": [
+        "d",
+        "d",
+        "d"
+      ],
+      "qualified_literal_site": 34439972,
+      "qualified_literal_word": "0x211dc88",
+      "all_labels_and_interiors_clear": true
+    },
+    {
+      "symbol": "data_0211dc90",
+      "module": "main",
+      "address": 34725008,
+      "linked_bytes": 12,
+      "whole_storage_sha256": "c68ccfe73c7289b665a075b36cc0b3bcf7279a951ea437cbccd4e49c64dc7d19",
+      "logical_prefix_bytes_including_NUL": 9,
+      "unclassified_zero_remainder_bytes": 3,
+      "receiver": "BattleScriptNative_EvaluateCurvePoint",
+      "receiver_source": {
+        "path": "src/main/BattleScriptNative_EvaluateCurvePoint.c",
+        "sha256": "9af9dd0c89dccf3098b2dd88cbb4b8133167e1c744ef20ea1907c7b4c90333d6",
+        "bytes": 853
+      },
+      "actual_read_arguments_outputs": [
+        "&parameterBits",
+        "&xOut",
+        "&yOut",
+        "&zOut"
+      ],
+      "format_control_argument_count": 4,
+      "format_controls": [
+        "f",
+        "d",
+        "d",
+        "d"
+      ],
+      "qualified_literal_site": 34440112,
+      "qualified_literal_word": "0x211dc90",
+      "all_labels_and_interiors_clear": true
+    },
+    {
+      "symbol": "data_0211dc9c",
+      "module": "main",
+      "address": 34725020,
+      "linked_bytes": 8,
+      "whole_storage_sha256": "a12940a5c765ef2b12cf0fd0cb2679f2cc8534c3758019c42e40d48a8a2282e1",
+      "logical_prefix_bytes_including_NUL": 5,
+      "unclassified_zero_remainder_bytes": 3,
+      "receiver": "BattleScriptNative_SetCurveRange",
+      "receiver_source": {
+        "path": "src/main/BattleScriptNative_SetCurveRange.c",
+        "sha256": "588cc19ed607af13fc5a5083c64ed738ffc4ec8c945a1d8293e79b2057a15ae4",
+        "bytes": 475
+      },
+      "actual_read_arguments_outputs": [
+        "&start",
+        "&count"
+      ],
+      "format_control_argument_count": 2,
+      "format_controls": [
+        "d",
+        "d"
+      ],
+      "qualified_literal_site": 34440180,
+      "qualified_literal_word": "0x211dc9c",
+      "all_labels_and_interiors_clear": true
+    },
+    {
+      "symbol": "data_0211dca4",
+      "module": "main",
+      "address": 34725028,
+      "linked_bytes": 8,
+      "whole_storage_sha256": "a9080efd1d62ffca962d02f6b8ad2d329fc06a57b88cba499c4b0f71bf9f88ad",
+      "logical_prefix_bytes_including_NUL": 7,
+      "unclassified_zero_remainder_bytes": 1,
+      "receiver": "BattleScriptNative_GetDirectionDelta",
+      "receiver_source": {
+        "path": "src/main/BattleScriptNative_GetDirectionDelta.c",
+        "sha256": "c6d7ed8f46652cf8a3f1ad00cfef90f9feda221ddeb0b5db34cfb37f91fbcc59",
+        "bytes": 471
+      },
+      "actual_read_arguments_outputs": [
+        "&a",
+        "&b",
+        "&c"
+      ],
+      "format_control_argument_count": 3,
+      "format_controls": [
+        "d",
+        "d",
+        "d"
+      ],
+      "qualified_literal_site": 34440392,
+      "qualified_literal_word": "0x211dca4",
+      "all_labels_and_interiors_clear": true
+    },
+    {
+      "symbol": "data_0211dcb4",
+      "module": "main",
+      "address": 34725044,
+      "linked_bytes": 4,
+      "whole_storage_sha256": "876f0615b4ba02af6b66da0bd9dc12d705ee74346063cf6629255ad305b3e445",
+      "logical_prefix_bytes_including_NUL": 3,
+      "unclassified_zero_remainder_bytes": 1,
+      "receiver": "BattleScriptNative_QueueUnitActorStateAnimation",
+      "receiver_source": {
+        "path": "src/main/BattleScriptNative_QueueUnitActorStateAnimation.c",
+        "sha256": "c2739b4dd4ac6133544219549d5eca778203d2c1e91617f7697004ee40419fe6",
+        "bytes": 580
+      },
+      "actual_read_arguments_outputs": [
+        "&a"
+      ],
+      "format_control_argument_count": 1,
+      "format_controls": [
+        "d"
+      ],
+      "qualified_literal_site": 34440556,
+      "qualified_literal_word": "0x211dcb4",
+      "all_labels_and_interiors_clear": true
+    },
+    {
+      "symbol": "data_0211dcc4",
+      "module": "main",
+      "address": 34725060,
+      "linked_bytes": 8,
+      "whole_storage_sha256": "a9080efd1d62ffca962d02f6b8ad2d329fc06a57b88cba499c4b0f71bf9f88ad",
+      "logical_prefix_bytes_including_NUL": 7,
+      "unclassified_zero_remainder_bytes": 1,
+      "receiver": "BattleScriptNative_CreateUnitActorAfterimages",
+      "receiver_source": {
+        "path": "src/main/BattleScriptNative_CreateUnitActorAfterimages.c",
+        "sha256": "5da4d5ac3cf46b911f5387ae6a8f6eeffe6a0cf466b48e34e823abc339964e3c",
+        "bytes": 1225
+      },
+      "actual_read_arguments_outputs": [
+        "&unit",
+        "&capacity",
+        "&color"
+      ],
+      "format_control_argument_count": 3,
+      "format_controls": [
+        "d",
+        "d",
+        "d"
+      ],
+      "qualified_literal_site": 34440932,
+      "qualified_literal_word": "0x211dcc4",
+      "all_labels_and_interiors_clear": true
+    },
+    {
+      "symbol": "data_0211dccc",
+      "module": "main",
+      "address": 34725068,
+      "linked_bytes": 4,
+      "whole_storage_sha256": "876f0615b4ba02af6b66da0bd9dc12d705ee74346063cf6629255ad305b3e445",
+      "logical_prefix_bytes_including_NUL": 3,
+      "unclassified_zero_remainder_bytes": 1,
+      "receiver": "BattleScriptNative_DestroyUnitActorAfterimages",
+      "receiver_source": {
+        "path": "src/main/BattleScriptNative_DestroyUnitActorAfterimages.c",
+        "sha256": "9bc5361da461d9aa4a9185c9339af3ea3cc924cc453c90d3c8a00569d8b082bd",
+        "bytes": 735
+      },
+      "actual_read_arguments_outputs": [
+        "&unit"
+      ],
+      "format_control_argument_count": 1,
+      "format_controls": [
+        "d"
+      ],
+      "qualified_literal_site": 34441004,
+      "qualified_literal_word": "0x211dccc",
+      "all_labels_and_interiors_clear": true
+    },
+    {
+      "symbol": "data_0211dcd0",
+      "module": "main",
+      "address": 34725072,
+      "linked_bytes": 8,
+      "whole_storage_sha256": "a12940a5c765ef2b12cf0fd0cb2679f2cc8534c3758019c42e40d48a8a2282e1",
+      "logical_prefix_bytes_including_NUL": 5,
+      "unclassified_zero_remainder_bytes": 3,
+      "receiver": "BattleScriptNative_UpdateUnitActorAfterimages",
+      "receiver_source": {
+        "path": "src/main/BattleScriptNative_UpdateUnitActorAfterimages.c",
+        "sha256": "615e387f78545dcdbf0d9920e7d4113df8327c91056c279a4dc2f07868d6a3f2",
+        "bytes": 643
+      },
+      "actual_read_arguments_outputs": [
+        "&unit",
+        "&mode"
+      ],
+      "format_control_argument_count": 2,
+      "format_controls": [
+        "d",
+        "d"
+      ],
+      "qualified_literal_site": 34441076,
+      "qualified_literal_word": "0x211dcd0",
+      "all_labels_and_interiors_clear": true
+    },
+    {
+      "symbol": "data_0211dcd8",
+      "module": "main",
+      "address": 34725080,
+      "linked_bytes": 12,
+      "whole_storage_sha256": "78a737a5ae30454d6cc7cf708577fc8beca938744b8404eac03f079ef2f03030",
+      "logical_prefix_bytes_including_NUL": 11,
+      "unclassified_zero_remainder_bytes": 1,
+      "receiver": "BattleScriptNative_MoveCameraToWorldPosition",
+      "receiver_source": {
+        "path": "src/main/BattleScriptNative_MoveCameraToWorldPosition.c",
+        "sha256": "5bab763bd4d44956d0047154c035b47ba1129fd2a0d12e2198c3b1ecdbcb5be0",
+        "bytes": 1033
+      },
+      "actual_read_arguments_outputs": [
+        "&worldX",
+        "&worldHeight",
+        "&worldZ",
+        "&stepCount",
+        "&curveMode"
+      ],
+      "format_control_argument_count": 5,
+      "format_controls": [
+        "d",
+        "d",
+        "d",
+        "d",
+        "d"
+      ],
+      "qualified_literal_site": 34441320,
+      "qualified_literal_word": "0x211dcd8",
+      "all_labels_and_interiors_clear": true
+    },
+    {
+      "symbol": "data_0211dce4",
+      "module": "main",
+      "address": 34725092,
+      "linked_bytes": 4,
+      "whole_storage_sha256": "876f0615b4ba02af6b66da0bd9dc12d705ee74346063cf6629255ad305b3e445",
+      "logical_prefix_bytes_including_NUL": 3,
+      "unclassified_zero_remainder_bytes": 1,
+      "receiver": "BattleScriptNative_StartCurrentEffectSequence",
+      "receiver_source": {
+        "path": "src/main/BattleScriptNative_StartCurrentEffectSequence.c",
+        "sha256": "a2a7887cdd5ca85be9895bca3b5cc578c0209c1b360a491ca6a99f8e43507310",
+        "bytes": 458
+      },
+      "actual_read_arguments_outputs": [
+        "&a"
+      ],
+      "format_control_argument_count": 1,
+      "format_controls": [
+        "d"
+      ],
+      "qualified_literal_site": 34441424,
+      "qualified_literal_word": "0x211dce4",
+      "all_labels_and_interiors_clear": true
+    },
+    {
+      "symbol": "data_0211dd10",
+      "module": "main",
+      "address": 34725136,
+      "linked_bytes": 12,
+      "whole_storage_sha256": "78a737a5ae30454d6cc7cf708577fc8beca938744b8404eac03f079ef2f03030",
+      "logical_prefix_bytes_including_NUL": 11,
+      "unclassified_zero_remainder_bytes": 1,
+      "receiver": "BattleScriptNative_QueueUnitActorAnimation",
+      "receiver_source": {
+        "path": "src/main/BattleScriptNative_QueueUnitActorAnimation.c",
+        "sha256": "f6a775db9171d735b07de44fc19ad767abeecae33b175b75bd49f339bb8c1e56",
+        "bytes": 455
+      },
+      "actual_read_arguments_outputs": [
+        "&a",
+        "&b",
+        "&c",
+        "&d",
+        "&e"
+      ],
+      "format_control_argument_count": 5,
+      "format_controls": [
+        "d",
+        "d",
+        "d",
+        "d",
+        "d"
+      ],
+      "qualified_literal_site": 34442664,
+      "qualified_literal_word": "0x211dd10",
+      "all_labels_and_interiors_clear": true
+    },
+    {
+      "symbol": "data_0211dd1c",
+      "module": "main",
+      "address": 34725148,
+      "linked_bytes": 4,
+      "whole_storage_sha256": "876f0615b4ba02af6b66da0bd9dc12d705ee74346063cf6629255ad305b3e445",
+      "logical_prefix_bytes_including_NUL": 3,
+      "unclassified_zero_remainder_bytes": 1,
+      "receiver": "BattleScriptNative_ReleaseDropItemInstance",
+      "receiver_source": {
+        "path": "src/main/BattleScriptNative_ReleaseDropItemInstance.c",
+        "sha256": "a27bcde8551c146747de617e348b26bf424f5a22552706a1e119ab9cb4805aae",
+        "bytes": 473
+      },
+      "actual_read_arguments_outputs": [
+        "&a"
+      ],
+      "format_control_argument_count": 1,
+      "format_controls": [
+        "d"
+      ],
+      "qualified_literal_site": 34442808,
+      "qualified_literal_word": "0x211dd1c",
+      "all_labels_and_interiors_clear": true
+    },
+    {
+      "symbol": "data_0211dd20",
+      "module": "main",
+      "address": 34725152,
+      "linked_bytes": 12,
+      "whole_storage_sha256": "9af0f41819422e16836301aa8c80cfd00b578cf6738426455fbf6468104883e6",
+      "logical_prefix_bytes_including_NUL": 9,
+      "unclassified_zero_remainder_bytes": 3,
+      "receiver": "BattleScriptNative_SetDropItemWorldPosition",
+      "receiver_source": {
+        "path": "src/main/BattleScriptNative_SetDropItemWorldPosition.c",
+        "sha256": "db89daeee53f73a84abd38607325bec8e31da95f2d21511f9a703257fd3962a7",
+        "bytes": 384
+      },
+      "actual_read_arguments_outputs": [
+        "&t",
+        "&a",
+        "&b",
+        "&c"
+      ],
+      "format_control_argument_count": 4,
+      "format_controls": [
+        "d",
+        "d",
+        "d",
+        "d"
+      ],
+      "qualified_literal_site": 34442900,
+      "qualified_literal_word": "0x211dd20",
+      "all_labels_and_interiors_clear": true
+    },
+    {
+      "symbol": "data_0211dd2c",
+      "module": "main",
+      "address": 34725164,
+      "linked_bytes": 8,
+      "whole_storage_sha256": "a12940a5c765ef2b12cf0fd0cb2679f2cc8534c3758019c42e40d48a8a2282e1",
+      "logical_prefix_bytes_including_NUL": 5,
+      "unclassified_zero_remainder_bytes": 3,
+      "receiver": "BattleScriptNative_SetDropItemAlpha",
+      "receiver_source": {
+        "path": "src/main/BattleScriptNative_SetDropItemAlpha.c",
+        "sha256": "bd7ffea66fd350d6060593e0ad41b565ba322f20c15fe0ba4b0df23a4cc903c9",
+        "bytes": 319
+      },
+      "actual_read_arguments_outputs": [
+        "&t",
+        "&a"
+      ],
+      "format_control_argument_count": 2,
+      "format_controls": [
+        "d",
+        "d"
+      ],
+      "qualified_literal_site": 34442952,
+      "qualified_literal_word": "0x211dd2c",
+      "all_labels_and_interiors_clear": true
+    },
+    {
+      "symbol": "data_0211dd34",
+      "module": "main",
+      "address": 34725172,
+      "linked_bytes": 8,
+      "whole_storage_sha256": "a9080efd1d62ffca962d02f6b8ad2d329fc06a57b88cba499c4b0f71bf9f88ad",
+      "logical_prefix_bytes_including_NUL": 7,
+      "unclassified_zero_remainder_bytes": 1,
+      "receiver": "BattleScriptNative_SetDropItemScale",
+      "receiver_source": {
+        "path": "src/main/BattleScriptNative_SetDropItemScale.c",
+        "sha256": "58b26d60eb5a60cfedf8628d523d31330373bff7d4e32b24a9849d630e31deb0",
+        "bytes": 698
+      },
+      "actual_read_arguments_outputs": [
+        "&instance",
+        "&scaleX",
+        "&scaleY"
+      ],
+      "format_control_argument_count": 3,
+      "format_controls": [
+        "d",
+        "d",
+        "d"
+      ],
+      "qualified_literal_site": 34443144,
+      "qualified_literal_word": "0x211dd34",
+      "all_labels_and_interiors_clear": true
+    },
+    {
+      "symbol": "data_0211dd58",
+      "module": "main",
+      "address": 34725208,
+      "linked_bytes": 12,
+      "whole_storage_sha256": "9af0f41819422e16836301aa8c80cfd00b578cf6738426455fbf6468104883e6",
+      "logical_prefix_bytes_including_NUL": 9,
+      "unclassified_zero_remainder_bytes": 3,
+      "receiver": "BattleScriptNative_SetUnitActorAnimationLayerVisible",
+      "receiver_source": {
+        "path": "src/main/BattleScriptNative_SetUnitActorAnimationLayerVisible.c",
+        "sha256": "20437d4b9555f40a074289eaed18f1705c5fd8f34742e4946f16094c86bca9c1",
+        "bytes": 591
+      },
+      "actual_read_arguments_outputs": [
+        "&a",
+        "&b",
+        "&c",
+        "&d"
+      ],
+      "format_control_argument_count": 4,
+      "format_controls": [
+        "d",
+        "d",
+        "d",
+        "d"
+      ],
+      "qualified_literal_site": 34443640,
+      "qualified_literal_word": "0x211dd58",
+      "all_labels_and_interiors_clear": true
+    },
+    {
+      "symbol": "data_0211dd64",
+      "module": "main",
+      "address": 34725220,
+      "linked_bytes": 8,
+      "whole_storage_sha256": "a12940a5c765ef2b12cf0fd0cb2679f2cc8534c3758019c42e40d48a8a2282e1",
+      "logical_prefix_bytes_including_NUL": 5,
+      "unclassified_zero_remainder_bytes": 3,
+      "receiver": "BattleScriptNative_QueueUnitActorStateAnimationWithMode",
+      "receiver_source": {
+        "path": "src/main/BattleScriptNative_QueueUnitActorStateAnimationWithMode.c",
+        "sha256": "573a57d54e4c80705a127b525dba18001d3132fd0d5d23b56d66095c10af3a85",
+        "bytes": 460
+      },
+      "actual_read_arguments_outputs": [
+        "&a",
+        "&b"
+      ],
+      "format_control_argument_count": 2,
+      "format_controls": [
+        "d",
+        "d"
+      ],
+      "qualified_literal_site": 34443704,
+      "qualified_literal_word": "0x211dd64",
+      "all_labels_and_interiors_clear": true
+    },
+    {
+      "symbol": "data_0211dd70",
+      "module": "main",
+      "address": 34725232,
+      "linked_bytes": 8,
+      "whole_storage_sha256": "a9080efd1d62ffca962d02f6b8ad2d329fc06a57b88cba499c4b0f71bf9f88ad",
+      "logical_prefix_bytes_including_NUL": 7,
+      "unclassified_zero_remainder_bytes": 1,
+      "receiver": "BattleScriptNative_TurnUnitActor",
+      "receiver_source": {
+        "path": "src/main/BattleScriptNative_TurnUnitActor.c",
+        "sha256": "a84d5bf4b6b5bc8dbab5896807ebd4232724b987783b337ca60d892595a7617e",
+        "bytes": 721
+      },
+      "actual_read_arguments_outputs": [
+        "&a",
+        "&b",
+        "&c"
+      ],
+      "format_control_argument_count": 3,
+      "format_controls": [
+        "d",
+        "d",
+        "d"
+      ],
+      "qualified_literal_site": 34443888,
+      "qualified_literal_word": "0x211dd70",
+      "all_labels_and_interiors_clear": true
+    },
+    {
+      "symbol": "data_0211dd78",
+      "module": "main",
+      "address": 34725240,
+      "linked_bytes": 8,
+      "whole_storage_sha256": "a12940a5c765ef2b12cf0fd0cb2679f2cc8534c3758019c42e40d48a8a2282e1",
+      "logical_prefix_bytes_including_NUL": 5,
+      "unclassified_zero_remainder_bytes": 3,
+      "receiver": "BattleScriptNative_GetDirectionFromDelta",
+      "receiver_source": {
+        "path": "src/main/BattleScriptNative_GetDirectionFromDelta.c",
+        "sha256": "e29c558d8177eeed39d3f9fa86734dd0ae43af372912fed6350da5a15b11d32d",
+        "bytes": 380
+      },
+      "actual_read_arguments_outputs": [
+        "&a",
+        "&b"
+      ],
+      "format_control_argument_count": 2,
+      "format_controls": [
+        "d",
+        "d"
+      ],
+      "qualified_literal_site": 34443964,
+      "qualified_literal_word": "0x211dd78",
+      "all_labels_and_interiors_clear": true
+    },
+    {
+      "symbol": "data_0211dd80",
+      "module": "main",
+      "address": 34725248,
+      "linked_bytes": 12,
+      "whole_storage_sha256": "9af0f41819422e16836301aa8c80cfd00b578cf6738426455fbf6468104883e6",
+      "logical_prefix_bytes_including_NUL": 9,
+      "unclassified_zero_remainder_bytes": 3,
+      "receiver": "BattleScriptNative_StartCommonEffect",
+      "receiver_source": {
+        "path": "src/main/BattleScriptNative_StartCommonEffect.c",
+        "sha256": "7ffabedbaba8fa159669eb839d86eb898d1162accc6f18ca6ed43733f9a39f3d",
+        "bytes": 676
+      },
+      "actual_read_arguments_outputs": [
+        "&a",
+        "&b",
+        "&c",
+        "&d"
+      ],
+      "format_control_argument_count": 4,
+      "format_controls": [
+        "d",
+        "d",
+        "d",
+        "d"
+      ],
+      "qualified_literal_site": 34444100,
+      "qualified_literal_word": "0x211dd80",
+      "all_labels_and_interiors_clear": true
+    },
+    {
+      "symbol": "data_0211dd8c",
+      "module": "main",
+      "address": 34725260,
+      "linked_bytes": 4,
+      "whole_storage_sha256": "876f0615b4ba02af6b66da0bd9dc12d705ee74346063cf6629255ad305b3e445",
+      "logical_prefix_bytes_including_NUL": 3,
+      "unclassified_zero_remainder_bytes": 1,
+      "receiver": "BattleScriptNative_RequestEffectRelease",
+      "receiver_source": {
+        "path": "src/main/BattleScriptNative_RequestEffectRelease.c",
+        "sha256": "47d8f1c5e8a81550220defc139e19a754abe92a54810ec7b7699d1efe597a2ba",
+        "bytes": 325
+      },
+      "actual_read_arguments_outputs": [
+        "&a"
+      ],
+      "format_control_argument_count": 1,
+      "format_controls": [
+        "d"
+      ],
+      "qualified_literal_site": 34444136,
+      "qualified_literal_word": "0x211dd8c",
+      "all_labels_and_interiors_clear": true
+    },
+    {
+      "symbol": "data_0211dd90",
+      "module": "main",
+      "address": 34725264,
+      "linked_bytes": 4,
+      "whole_storage_sha256": "876f0615b4ba02af6b66da0bd9dc12d705ee74346063cf6629255ad305b3e445",
+      "logical_prefix_bytes_including_NUL": 3,
+      "unclassified_zero_remainder_bytes": 1,
+      "receiver": "BattleScriptNative_SetItemIconRendererEnabled",
+      "receiver_source": {
+        "path": "src/main/BattleScriptNative_SetItemIconRendererEnabled.c",
+        "sha256": "9a31cbbf8b3f904a217e6834c12ddb90da1534cee012afa3f73760c7a56d1709",
+        "bytes": 1167
+      },
+      "actual_read_arguments_outputs": [
+        "&a"
+      ],
+      "format_control_argument_count": 1,
+      "format_controls": [
+        "d"
+      ],
+      "qualified_literal_site": 34444316,
+      "qualified_literal_word": "0x211dd90",
+      "all_labels_and_interiors_clear": true
+    },
+    {
+      "symbol": "data_0211dd94",
+      "module": "main",
+      "address": 34725268,
+      "linked_bytes": 4,
+      "whole_storage_sha256": "876f0615b4ba02af6b66da0bd9dc12d705ee74346063cf6629255ad305b3e445",
+      "logical_prefix_bytes_including_NUL": 3,
+      "unclassified_zero_remainder_bytes": 1,
+      "receiver": "BattleScriptNative_CreateItemIconInstance",
+      "receiver_source": {
+        "path": "src/main/BattleScriptNative_CreateItemIconInstance.c",
+        "sha256": "55a041b328e76620e7f3e2bad1d72028d4c23dd106c7662f0a127c7934ac576c",
+        "bytes": 1014
+      },
+      "actual_read_arguments_outputs": [
+        "&a"
+      ],
+      "format_control_argument_count": 1,
+      "format_controls": [
+        "d"
+      ],
+      "qualified_literal_site": 34444472,
+      "qualified_literal_word": "0x211dd94",
+      "all_labels_and_interiors_clear": true
+    }
+  ],
+  "C_files": 32,
+  "C_identifier_edits": 64,
+  "config_symbol_edits": 32,
+  "moves": 0,
+  "source_effects": [
+    {
+      "original": {
+        "path": "config/usa/arm9/symbols.txt",
+        "sha256": "fa723eb3b84ef480a2c8dc142e96e86a1d7a18701da793571e672c82cd66777f",
+        "bytes": 479892
+      },
+      "projected_sha256": "d6f96dbeab15b0d8ce1e524381c6ef02a1be053d74a5c19d0872754660bf073b",
+      "edits": [
+        {
+          "offset": 443759,
+          "old": "data_0211dc44",
+          "new": "gBattleScriptPlayUnitActorAnimationArgumentFormat"
+        },
+        {
+          "offset": 443804,
+          "old": "data_0211dc4c",
+          "new": "gBattleScriptGetUnitActorAnimationAndDirectionArgumentFormat"
+        },
+        {
+          "offset": 443849,
+          "old": "data_0211dc54",
+          "new": "gBattleScriptSetUnitActorAnimationLoopingArgumentFormat"
+        },
+        {
+          "offset": 443894,
+          "old": "data_0211dc5c",
+          "new": "gBattleScriptSetUnitActorAnimationPausedArgumentFormat"
+        },
+        {
+          "offset": 443939,
+          "old": "data_0211dc64",
+          "new": "gBattleScriptSetUnitActorRotationArgumentFormat"
+        },
+        {
+          "offset": 443984,
+          "old": "data_0211dc6c",
+          "new": "gBattleScriptSetUnitActorScaleArgumentFormat"
+        },
+        {
+          "offset": 444029,
+          "old": "data_0211dc74",
+          "new": "gBattleScriptSetUnitActorPivotArgumentFormat"
+        },
+        {
+          "offset": 444074,
+          "old": "data_0211dc7c",
+          "new": "gBattleScriptGetUnitActorDirectionArgumentFormat"
+        },
+        {
+          "offset": 444119,
+          "old": "data_0211dc80",
+          "new": "gBattleScriptSetUnitActorDirectionArgumentFormat"
+        },
+        {
+          "offset": 444164,
+          "old": "data_0211dc88",
+          "new": "gBattleScriptAddCurvePointArgumentFormat"
+        },
+        {
+          "offset": 444209,
+          "old": "data_0211dc90",
+          "new": "gBattleScriptEvaluateCurvePointArgumentFormat"
+        },
+        {
+          "offset": 444254,
+          "old": "data_0211dc9c",
+          "new": "gBattleScriptSetCurveRangeArgumentFormat"
+        },
+        {
+          "offset": 444299,
+          "old": "data_0211dca4",
+          "new": "gBattleScriptGetDirectionDeltaArgumentFormat"
+        },
+        {
+          "offset": 444389,
+          "old": "data_0211dcb4",
+          "new": "gBattleScriptQueueUnitActorStateAnimationArgumentFormat"
+        },
+        {
+          "offset": 444479,
+          "old": "data_0211dcc4",
+          "new": "gBattleScriptCreateUnitActorAfterimagesArgumentFormat"
+        },
+        {
+          "offset": 444524,
+          "old": "data_0211dccc",
+          "new": "gBattleScriptDestroyUnitActorAfterimagesArgumentFormat"
+        },
+        {
+          "offset": 444569,
+          "old": "data_0211dcd0",
+          "new": "gBattleScriptUpdateUnitActorAfterimagesArgumentFormat"
+        },
+        {
+          "offset": 444614,
+          "old": "data_0211dcd8",
+          "new": "gBattleScriptMoveCameraToWorldPositionArgumentFormat"
+        },
+        {
+          "offset": 444659,
+          "old": "data_0211dce4",
+          "new": "gBattleScriptStartCurrentEffectSequenceArgumentFormat"
+        },
+        {
+          "offset": 444884,
+          "old": "data_0211dd10",
+          "new": "gBattleScriptQueueUnitActorAnimationArgumentFormat"
+        },
+        {
+          "offset": 444929,
+          "old": "data_0211dd1c",
+          "new": "gBattleScriptReleaseDropItemInstanceArgumentFormat"
+        },
+        {
+          "offset": 444974,
+          "old": "data_0211dd20",
+          "new": "gBattleScriptSetDropItemWorldPositionArgumentFormat"
+        },
+        {
+          "offset": 445019,
+          "old": "data_0211dd2c",
+          "new": "gBattleScriptSetDropItemAlphaArgumentFormat"
+        },
+        {
+          "offset": 445064,
+          "old": "data_0211dd34",
+          "new": "gBattleScriptSetDropItemScaleArgumentFormat"
+        },
+        {
+          "offset": 445334,
+          "old": "data_0211dd58",
+          "new": "gBattleScriptSetUnitActorAnimationLayerVisibleArgumentFormat"
+        },
+        {
+          "offset": 445379,
+          "old": "data_0211dd64",
+          "new": "gBattleScriptQueueUnitActorStateAnimationWithModeArgumentFormat"
+        },
+        {
+          "offset": 445469,
+          "old": "data_0211dd70",
+          "new": "gBattleScriptTurnUnitActorArgumentFormat"
+        },
+        {
+          "offset": 445514,
+          "old": "data_0211dd78",
+          "new": "gBattleScriptGetDirectionFromDeltaArgumentFormat"
+        },
+        {
+          "offset": 445559,
+          "old": "data_0211dd80",
+          "new": "gBattleScriptStartCommonEffectArgumentFormat"
+        },
+        {
+          "offset": 445604,
+          "old": "data_0211dd8c",
+          "new": "gBattleScriptRequestEffectReleaseArgumentFormat"
+        },
+        {
+          "offset": 445649,
+          "old": "data_0211dd90",
+          "new": "gBattleScriptSetItemIconRendererEnabledArgumentFormat"
+        },
+        {
+          "offset": 445694,
+          "old": "data_0211dd94",
+          "new": "gBattleScriptCreateItemIconInstanceArgumentFormat"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "original": {
+        "path": "src/main/BattleScriptNative_AddCurvePoint.c",
+        "sha256": "c31dc8a6101a7257eaee29cada32d5ca5a68e9bf166b08ac2b4c1dd2e276d344",
+        "bytes": 721
+      },
+      "projected_sha256": "0ca771bfbfbf2e7ae83e6a89a49d600a2bb464c2f2f691384f3770ed0542eb27",
+      "edits": [
+        {
+          "offset": 100,
+          "old": "data_0211dc88",
+          "new": "gBattleScriptAddCurvePointArgumentFormat"
+        },
+        {
+          "offset": 457,
+          "old": "data_0211dc88",
+          "new": "gBattleScriptAddCurvePointArgumentFormat"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "original": {
+        "path": "src/main/BattleScriptNative_CreateItemIconInstance.c",
+        "sha256": "55a041b328e76620e7f3e2bad1d72028d4c23dd106c7662f0a127c7934ac576c",
+        "bytes": 1014
+      },
+      "projected_sha256": "bb60ae457ba2cf515f6418c993b0495845d7a1d03923540996057eb2253d371b",
+      "edits": [
+        {
+          "offset": 100,
+          "old": "data_0211dd94",
+          "new": "gBattleScriptCreateItemIconInstanceArgumentFormat"
+        },
+        {
+          "offset": 672,
+          "old": "data_0211dd94",
+          "new": "gBattleScriptCreateItemIconInstanceArgumentFormat"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "original": {
+        "path": "src/main/BattleScriptNative_CreateUnitActorAfterimages.c",
+        "sha256": "5da4d5ac3cf46b911f5387ae6a8f6eeffe6a0cf466b48e34e823abc339964e3c",
+        "bytes": 1225
+      },
+      "projected_sha256": "bc6b3715dbcb0e7574e8627a8327fcd7780c5140dacd45c162ff146ff70dd88f",
+      "edits": [
+        {
+          "offset": 184,
+          "old": "data_0211dcc4",
+          "new": "gBattleScriptCreateUnitActorAfterimagesArgumentFormat"
+        },
+        {
+          "offset": 728,
+          "old": "data_0211dcc4",
+          "new": "gBattleScriptCreateUnitActorAfterimagesArgumentFormat"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "original": {
+        "path": "src/main/BattleScriptNative_DestroyUnitActorAfterimages.c",
+        "sha256": "9bc5361da461d9aa4a9185c9339af3ea3cc924cc453c90d3c8a00569d8b082bd",
+        "bytes": 735
+      },
+      "projected_sha256": "77b582dedd525d33d724cc3e384691498b8483b2f388516ff2aa53ba179279a2",
+      "edits": [
+        {
+          "offset": 100,
+          "old": "data_0211dccc",
+          "new": "gBattleScriptDestroyUnitActorAfterimagesArgumentFormat"
+        },
+        {
+          "offset": 513,
+          "old": "data_0211dccc",
+          "new": "gBattleScriptDestroyUnitActorAfterimagesArgumentFormat"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "original": {
+        "path": "src/main/BattleScriptNative_EvaluateCurvePoint.c",
+        "sha256": "9af9dd0c89dccf3098b2dd88cbb4b8133167e1c744ef20ea1907c7b4c90333d6",
+        "bytes": 853
+      },
+      "projected_sha256": "a940dfa5a9b8a8686fcb653cdce4a42f3d61fe6a6cf96ce12eabc2d2453eb64f",
+      "edits": [
+        {
+          "offset": 100,
+          "old": "data_0211dc90",
+          "new": "gBattleScriptEvaluateCurvePointArgumentFormat"
+        },
+        {
+          "offset": 569,
+          "old": "data_0211dc90",
+          "new": "gBattleScriptEvaluateCurvePointArgumentFormat"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "original": {
+        "path": "src/main/BattleScriptNative_GetDirectionDelta.c",
+        "sha256": "c6d7ed8f46652cf8a3f1ad00cfef90f9feda221ddeb0b5db34cfb37f91fbcc59",
+        "bytes": 471
+      },
+      "projected_sha256": "f5b47e18609d4eeef6e3c75a8088cf4b17086255a280347d1a4783ae54004d1d",
+      "edits": [
+        {
+          "offset": 100,
+          "old": "data_0211dca4",
+          "new": "gBattleScriptGetDirectionDeltaArgumentFormat"
+        },
+        {
+          "offset": 226,
+          "old": "data_0211dca4",
+          "new": "gBattleScriptGetDirectionDeltaArgumentFormat"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "original": {
+        "path": "src/main/BattleScriptNative_GetDirectionFromDelta.c",
+        "sha256": "e29c558d8177eeed39d3f9fa86734dd0ae43af372912fed6350da5a15b11d32d",
+        "bytes": 380
+      },
+      "projected_sha256": "d2bcaf722d49d5c0ab80729aecefab9dae8c9de041c7ee2eb62581cbf7a4188b",
+      "edits": [
+        {
+          "offset": 100,
+          "old": "data_0211dd78",
+          "new": "gBattleScriptGetDirectionFromDeltaArgumentFormat"
+        },
+        {
+          "offset": 297,
+          "old": "data_0211dd78",
+          "new": "gBattleScriptGetDirectionFromDeltaArgumentFormat"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "original": {
+        "path": "src/main/BattleScriptNative_GetUnitActorAnimationAndDirection.c",
+        "sha256": "9d0461000a70145b14b37b350964d9a1a8bf994cc76e0a85cde2c3646b89f9e4",
+        "bytes": 613
+      },
+      "projected_sha256": "cd6bcd5ad2cf7d1e56aae4343bb4864adc01c3fbfacc112732b668eddc37db62",
+      "edits": [
+        {
+          "offset": 184,
+          "old": "data_0211dc4c",
+          "new": "gBattleScriptGetUnitActorAnimationAndDirectionArgumentFormat"
+        },
+        {
+          "offset": 425,
+          "old": "data_0211dc4c",
+          "new": "gBattleScriptGetUnitActorAnimationAndDirectionArgumentFormat"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "original": {
+        "path": "src/main/BattleScriptNative_GetUnitActorDirection.c",
+        "sha256": "92df98b44a962a4932e4fc88ec944805ae8ec554c10a6fa8834778ad309eda4c",
+        "bytes": 522
+      },
+      "projected_sha256": "0bfe11f137def9f9424487c1fef206027f84bbe630763f9e54680b55c8bb20c8",
+      "edits": [
+        {
+          "offset": 231,
+          "old": "data_0211dc7c",
+          "new": "gBattleScriptGetUnitActorDirectionArgumentFormat"
+        },
+        {
+          "offset": 385,
+          "old": "data_0211dc7c",
+          "new": "gBattleScriptGetUnitActorDirectionArgumentFormat"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "original": {
+        "path": "src/main/BattleScriptNative_MoveCameraToWorldPosition.c",
+        "sha256": "5bab763bd4d44956d0047154c035b47ba1129fd2a0d12e2198c3b1ecdbcb5be0",
+        "bytes": 1033
+      },
+      "projected_sha256": "543824e9727cd74581a0c0c508c8dad3397f9cba3d7a1c8fca42310055ec9d91",
+      "edits": [
+        {
+          "offset": 100,
+          "old": "data_0211dcd8",
+          "new": "gBattleScriptMoveCameraToWorldPositionArgumentFormat"
+        },
+        {
+          "offset": 543,
+          "old": "data_0211dcd8",
+          "new": "gBattleScriptMoveCameraToWorldPositionArgumentFormat"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "original": {
+        "path": "src/main/BattleScriptNative_PlayUnitActorAnimation.c",
+        "sha256": "9e17ac98f36cfe48a709e964176cc177af6ef7aac73517f9ab728a2c214a8a81",
+        "bytes": 747
+      },
+      "projected_sha256": "ea3eeb4d19a511ab80ff586737abc83a07ad218fec43a9c58a91ff09c9cfc4a6",
+      "edits": [
+        {
+          "offset": 136,
+          "old": "data_0211dc44",
+          "new": "gBattleScriptPlayUnitActorAnimationArgumentFormat"
+        },
+        {
+          "offset": 511,
+          "old": "data_0211dc44",
+          "new": "gBattleScriptPlayUnitActorAnimationArgumentFormat"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "original": {
+        "path": "src/main/BattleScriptNative_QueueUnitActorAnimation.c",
+        "sha256": "f6a775db9171d735b07de44fc19ad767abeecae33b175b75bd49f339bb8c1e56",
+        "bytes": 455
+      },
+      "projected_sha256": "9da2e236db9188169439b828a053e73a470a9498a657e7972b5c45797af2d30a",
+      "edits": [
+        {
+          "offset": 100,
+          "old": "data_0211dd10",
+          "new": "gBattleScriptQueueUnitActorAnimationArgumentFormat"
+        },
+        {
+          "offset": 307,
+          "old": "data_0211dd10",
+          "new": "gBattleScriptQueueUnitActorAnimationArgumentFormat"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "original": {
+        "path": "src/main/BattleScriptNative_QueueUnitActorStateAnimation.c",
+        "sha256": "c2739b4dd4ac6133544219549d5eca778203d2c1e91617f7697004ee40419fe6",
+        "bytes": 580
+      },
+      "projected_sha256": "0fd7bc4eecc1be8a9d37e40c85d0a59b180a1e3a869e3b251a180c6c8d26b0c1",
+      "edits": [
+        {
+          "offset": 184,
+          "old": "data_0211dcb4",
+          "new": "gBattleScriptQueueUnitActorStateAnimationArgumentFormat"
+        },
+        {
+          "offset": 382,
+          "old": "data_0211dcb4",
+          "new": "gBattleScriptQueueUnitActorStateAnimationArgumentFormat"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "original": {
+        "path": "src/main/BattleScriptNative_QueueUnitActorStateAnimationWithMode.c",
+        "sha256": "573a57d54e4c80705a127b525dba18001d3132fd0d5d23b56d66095c10af3a85",
+        "bytes": 460
+      },
+      "projected_sha256": "a27440cfe3513fb519d2cedb459313188a231ee96ca4fd192d77f681eb0e6f87",
+      "edits": [
+        {
+          "offset": 136,
+          "old": "data_0211dd64",
+          "new": "gBattleScriptQueueUnitActorStateAnimationWithModeArgumentFormat"
+        },
+        {
+          "offset": 335,
+          "old": "data_0211dd64",
+          "new": "gBattleScriptQueueUnitActorStateAnimationWithModeArgumentFormat"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "original": {
+        "path": "src/main/BattleScriptNative_ReleaseDropItemInstance.c",
+        "sha256": "a27bcde8551c146747de617e348b26bf424f5a22552706a1e119ab9cb4805aae",
+        "bytes": 473
+      },
+      "projected_sha256": "d7cf3f945b6190eb0be2bdc44bd77261708711a3c1350a2a1a1b69f849f13e80",
+      "edits": [
+        {
+          "offset": 100,
+          "old": "data_0211dd1c",
+          "new": "gBattleScriptReleaseDropItemInstanceArgumentFormat"
+        },
+        {
+          "offset": 387,
+          "old": "data_0211dd1c",
+          "new": "gBattleScriptReleaseDropItemInstanceArgumentFormat"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "original": {
+        "path": "src/main/BattleScriptNative_RequestEffectRelease.c",
+        "sha256": "47d8f1c5e8a81550220defc139e19a754abe92a54810ec7b7699d1efe597a2ba",
+        "bytes": 325
+      },
+      "projected_sha256": "3bec4da23592b904c16286d2d4758f94d775c53bbf0414c12da72bc255c6fbe1",
+      "edits": [
+        {
+          "offset": 100,
+          "old": "data_0211dd8c",
+          "new": "gBattleScriptRequestEffectReleaseArgumentFormat"
+        },
+        {
+          "offset": 256,
+          "old": "data_0211dd8c",
+          "new": "gBattleScriptRequestEffectReleaseArgumentFormat"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "original": {
+        "path": "src/main/BattleScriptNative_SetCurveRange.c",
+        "sha256": "588cc19ed607af13fc5a5083c64ed738ffc4ec8c945a1d8293e79b2057a15ae4",
+        "bytes": 475
+      },
+      "projected_sha256": "0cae92fe2d1882fdaabf9fa6da906b16b0d0b6f790e8c47eadbfa1b5ae4debd2",
+      "edits": [
+        {
+          "offset": 100,
+          "old": "data_0211dc9c",
+          "new": "gBattleScriptSetCurveRangeArgumentFormat"
+        },
+        {
+          "offset": 355,
+          "old": "data_0211dc9c",
+          "new": "gBattleScriptSetCurveRangeArgumentFormat"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "original": {
+        "path": "src/main/BattleScriptNative_SetDropItemAlpha.c",
+        "sha256": "bd7ffea66fd350d6060593e0ad41b565ba322f20c15fe0ba4b0df23a4cc903c9",
+        "bytes": 319
+      },
+      "projected_sha256": "f9824b63e4919f646903f11afdfe06af726b04d99f85b8735576924979453ee0",
+      "edits": [
+        {
+          "offset": 100,
+          "old": "data_0211dd2c",
+          "new": "gBattleScriptSetDropItemAlphaArgumentFormat"
+        },
+        {
+          "offset": 263,
+          "old": "data_0211dd2c",
+          "new": "gBattleScriptSetDropItemAlphaArgumentFormat"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "original": {
+        "path": "src/main/BattleScriptNative_SetDropItemScale.c",
+        "sha256": "58b26d60eb5a60cfedf8628d523d31330373bff7d4e32b24a9849d630e31deb0",
+        "bytes": 698
+      },
+      "projected_sha256": "0ccb62934ef8990bbe8435626aec887fa3aca5431c8d9c1e27f1aa78240db989",
+      "edits": [
+        {
+          "offset": 100,
+          "old": "data_0211dd34",
+          "new": "gBattleScriptSetDropItemScaleArgumentFormat"
+        },
+        {
+          "offset": 337,
+          "old": "data_0211dd34",
+          "new": "gBattleScriptSetDropItemScaleArgumentFormat"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "original": {
+        "path": "src/main/BattleScriptNative_SetDropItemWorldPosition.c",
+        "sha256": "db89daeee53f73a84abd38607325bec8e31da95f2d21511f9a703257fd3962a7",
+        "bytes": 384
+      },
+      "projected_sha256": "61ab6645f5ff4e3a65b6dceb678e088834a72d82315dd71b0d2c36ff9f24b919",
+      "edits": [
+        {
+          "offset": 100,
+          "old": "data_0211dd20",
+          "new": "gBattleScriptSetDropItemWorldPositionArgumentFormat"
+        },
+        {
+          "offset": 288,
+          "old": "data_0211dd20",
+          "new": "gBattleScriptSetDropItemWorldPositionArgumentFormat"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "original": {
+        "path": "src/main/BattleScriptNative_SetItemIconRendererEnabled.c",
+        "sha256": "9a31cbbf8b3f904a217e6834c12ddb90da1534cee012afa3f73760c7a56d1709",
+        "bytes": 1167
+      },
+      "projected_sha256": "5e4f2f60388ce81f6a16608e98b6a577e79978ddf0c4fb488d862c49c8cc2875",
+      "edits": [
+        {
+          "offset": 100,
+          "old": "data_0211dd90",
+          "new": "gBattleScriptSetItemIconRendererEnabledArgumentFormat"
+        },
+        {
+          "offset": 596,
+          "old": "data_0211dd90",
+          "new": "gBattleScriptSetItemIconRendererEnabledArgumentFormat"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "original": {
+        "path": "src/main/BattleScriptNative_SetUnitActorAnimationLayerVisible.c",
+        "sha256": "20437d4b9555f40a074289eaed18f1705c5fd8f34742e4946f16094c86bca9c1",
+        "bytes": 591
+      },
+      "projected_sha256": "122abf425a8073ede9981f77be2e3a2bf3998b9276759e56296486211e3c5dfd",
+      "edits": [
+        {
+          "offset": 136,
+          "old": "data_0211dd58",
+          "new": "gBattleScriptSetUnitActorAnimationLayerVisibleArgumentFormat"
+        },
+        {
+          "offset": 403,
+          "old": "data_0211dd58",
+          "new": "gBattleScriptSetUnitActorAnimationLayerVisibleArgumentFormat"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "original": {
+        "path": "src/main/BattleScriptNative_SetUnitActorAnimationLooping.c",
+        "sha256": "1b4b404f92e036f5dfc31708445cadcc70849f2b8227e64adbd2451dd6f77b84",
+        "bytes": 589
+      },
+      "projected_sha256": "fdeb42b9439d4a06917de2aa0cff6ff7e9daf7a73d6e5656b419566c8db3f17f",
+      "edits": [
+        {
+          "offset": 184,
+          "old": "data_0211dc54",
+          "new": "gBattleScriptSetUnitActorAnimationLoopingArgumentFormat"
+        },
+        {
+          "offset": 392,
+          "old": "data_0211dc54",
+          "new": "gBattleScriptSetUnitActorAnimationLoopingArgumentFormat"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "original": {
+        "path": "src/main/BattleScriptNative_SetUnitActorAnimationPaused.c",
+        "sha256": "4e028b8903ca6c0a9123851c65b3a6e4a592431ba92653ba901058c92d54481f",
+        "bytes": 586
+      },
+      "projected_sha256": "80d5ef4104b60f8e2f31a377afaa4aa9346c8a413ea35691216e58f6d761f526",
+      "edits": [
+        {
+          "offset": 184,
+          "old": "data_0211dc5c",
+          "new": "gBattleScriptSetUnitActorAnimationPausedArgumentFormat"
+        },
+        {
+          "offset": 390,
+          "old": "data_0211dc5c",
+          "new": "gBattleScriptSetUnitActorAnimationPausedArgumentFormat"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "original": {
+        "path": "src/main/BattleScriptNative_SetUnitActorDirection.c",
+        "sha256": "fc2dab320cb01c132cf811cdea568381d2703a88b7004d2b5fc18c0505ca0cfb",
+        "bytes": 921
+      },
+      "projected_sha256": "ae91043764181f359256203265920db4825f74ae2b4304d2f911286df4c109c9",
+      "edits": [
+        {
+          "offset": 184,
+          "old": "data_0211dc80",
+          "new": "gBattleScriptSetUnitActorDirectionArgumentFormat"
+        },
+        {
+          "offset": 599,
+          "old": "data_0211dc80",
+          "new": "gBattleScriptSetUnitActorDirectionArgumentFormat"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "original": {
+        "path": "src/main/BattleScriptNative_SetUnitActorPivot.c",
+        "sha256": "ad18379d2c337a8c595c6339894bd6cc208be248879c9804e700906aea3e0a84",
+        "bytes": 487
+      },
+      "projected_sha256": "a88f1b533bede1d7b072cc4daf3e8861ee2d410dcd131b3d601837ddd2799543",
+      "edits": [
+        {
+          "offset": 184,
+          "old": "data_0211dc74",
+          "new": "gBattleScriptSetUnitActorPivotArgumentFormat"
+        },
+        {
+          "offset": 350,
+          "old": "data_0211dc74",
+          "new": "gBattleScriptSetUnitActorPivotArgumentFormat"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "original": {
+        "path": "src/main/BattleScriptNative_SetUnitActorRotation.c",
+        "sha256": "609856e28f167db923d386f3322fe829cbffa2c25bd367bfdabc02b2cf11e5b8",
+        "bytes": 481
+      },
+      "projected_sha256": "ea6b3f846a376b9eceb7725dee6cd096702f8d5341f545ed8f7e8434e3b0fecd",
+      "edits": [
+        {
+          "offset": 184,
+          "old": "data_0211dc64",
+          "new": "gBattleScriptSetUnitActorRotationArgumentFormat"
+        },
+        {
+          "offset": 348,
+          "old": "data_0211dc64",
+          "new": "gBattleScriptSetUnitActorRotationArgumentFormat"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "original": {
+        "path": "src/main/BattleScriptNative_SetUnitActorScale.c",
+        "sha256": "d049a26ab57a0afb957ea0f38708f95a6eb42b1e59988bf56e777957055e106f",
+        "bytes": 696
+      },
+      "projected_sha256": "c311c20ccbb65ec71f0ede07165cd254ffc18632f35912851753a9c7e1ff9544",
+      "edits": [
+        {
+          "offset": 184,
+          "old": "data_0211dc6c",
+          "new": "gBattleScriptSetUnitActorScaleArgumentFormat"
+        },
+        {
+          "offset": 392,
+          "old": "data_0211dc6c",
+          "new": "gBattleScriptSetUnitActorScaleArgumentFormat"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "original": {
+        "path": "src/main/BattleScriptNative_StartCommonEffect.c",
+        "sha256": "7ffabedbaba8fa159669eb839d86eb898d1162accc6f18ca6ed43733f9a39f3d",
+        "bytes": 676
+      },
+      "projected_sha256": "c45594ff2d5440b2e035dcf08d3c2a93058dd39685ebb7147eca76ea45e52046",
+      "edits": [
+        {
+          "offset": 100,
+          "old": "data_0211dd80",
+          "new": "gBattleScriptStartCommonEffectArgumentFormat"
+        },
+        {
+          "offset": 433,
+          "old": "data_0211dd80",
+          "new": "gBattleScriptStartCommonEffectArgumentFormat"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "original": {
+        "path": "src/main/BattleScriptNative_StartCurrentEffectSequence.c",
+        "sha256": "a2a7887cdd5ca85be9895bca3b5cc578c0209c1b360a491ca6a99f8e43507310",
+        "bytes": 458
+      },
+      "projected_sha256": "e2b57f201d589b10d21c1cd27d71b86bd75ebf1e599ccdfb7e48a7062c775761",
+      "edits": [
+        {
+          "offset": 100,
+          "old": "data_0211dce4",
+          "new": "gBattleScriptStartCurrentEffectSequenceArgumentFormat"
+        },
+        {
+          "offset": 381,
+          "old": "data_0211dce4",
+          "new": "gBattleScriptStartCurrentEffectSequenceArgumentFormat"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "original": {
+        "path": "src/main/BattleScriptNative_TurnUnitActor.c",
+        "sha256": "a84d5bf4b6b5bc8dbab5896807ebd4232724b987783b337ca60d892595a7617e",
+        "bytes": 721
+      },
+      "projected_sha256": "47da581516fcdd6d3fa85123f5fd2dab1bdfa651808e4a8dc925aa162c6e0aac",
+      "edits": [
+        {
+          "offset": 136,
+          "old": "data_0211dd70",
+          "new": "gBattleScriptTurnUnitActorArgumentFormat"
+        },
+        {
+          "offset": 486,
+          "old": "data_0211dd70",
+          "new": "gBattleScriptTurnUnitActorArgumentFormat"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "original": {
+        "path": "src/main/BattleScriptNative_UpdateUnitActorAfterimages.c",
+        "sha256": "615e387f78545dcdbf0d9920e7d4113df8327c91056c279a4dc2f07868d6a3f2",
+        "bytes": 643
+      },
+      "projected_sha256": "96bbecfa631bf894106e51f1d7feae42253d7a86aa3e901a49e0ca139fe3d03a",
+      "edits": [
+        {
+          "offset": 100,
+          "old": "data_0211dcd0",
+          "new": "gBattleScriptUpdateUnitActorAfterimagesArgumentFormat"
+        },
+        {
+          "offset": 475,
+          "old": "data_0211dcd0",
+          "new": "gBattleScriptUpdateUnitActorAfterimagesArgumentFormat"
+        }
+      ],
+      "inverse_exact": true
+    }
+  ],
+  "current7711_production_paths_all_exact": true,
+  "history": {
+    "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/initial_history.json",
+    "sha256": "fe144afd3f863908803eb30b2dee3a0ae224ee9cfd1df3fe70505f8191471195",
+    "bytes": 699
+  },
+  "registry": {
+    "path": "tools/renames.txt",
+    "sha256": "3a46a41084dd4635063fc0ff0e5a093e4d414ae7b18254bc562e1897c4e462fb",
+    "bytes": 153088
+  },
+  "canonical": {
+    "path": "docs/research/names/verified-2026-11-23.tsv",
+    "sha256": "7b2201fd655557365f43a6e1349b5fdf9ec102960bae5c55a06f586d2534a68b",
+    "bytes": 718385
+  },
+  "ABI_and_type_preserving_inverse_all_exact": true,
+  "independent_compiler_native_Git_cache_or_production_actions": 0
+}

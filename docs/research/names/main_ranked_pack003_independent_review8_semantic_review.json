@@ -1,0 +1,23 @@
+{
+  "status": "PASS32_NAMES_REASONS_UNCHANGED",
+  "blind_contracts": {
+    "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_independent_review8/blind_contracts.json",
+    "sha256": "a1083df6d8a29d1087d6941b902d6a32aaef5fb48e2b5f8ff1651f7a6dbb41a7",
+    "bytes": 84236
+  },
+  "full_current_consumer_bodies_read": 32,
+  "separate_complete_decoder_reuse": 1,
+  "limits": [
+    "All32 names describe the verified complete native consumer's existing argument-format storage.32 exact linked extents and qualified base-only references match; every physically equal record remains separate.",
+    "Logical NUL prefix and trailing initialized zero remainder remain separate. Ordinary alias never asserts padding, original C array length, resized/partial owner, consumed tail bytes, or repaired storage.",
+    "Complete decoder preserves raw32-bit stack copies for d/f controls and actual output addresses, including pointers and float locals; no new type interpretation or pointer validation.",
+    "SetDropItemScale retains integer-format controls writing into pointer/float locals. SetUnitActorScale retains actual float controls,4096 scaling and sign-dependent half-step rounding.",
+    "GetUnitActorAnimationAndDirection preserves the zero-C-formal animation getter and physical r0 from prior actor lookup. No prototype or omitted-operand repair is authorized.",
+    "Unit actor queue-empty polling is not a whole animation completion guarantee. Callback call ordering, signed curve byte writes, capacity-derived unsigned allocation, narrowing/wrap, raw selectors/flags, null/error paths and partial struct views stay exact.",
+    "Initial namespace is pre-Pack002; selected core already captured completed post-Pack002stage. Three exact initial namespace changes are measured separately; no mixed or preapply label is assigned to the exact core.",
+    "History has no older direct canonical/research decisions for these32 targets. No hold resolution, exception or new drop append is requested."
+  ],
+  "name_fixes": 0,
+  "reason_fixes": 0,
+  "storage_text_assets_or_payload_emitted": false
+}

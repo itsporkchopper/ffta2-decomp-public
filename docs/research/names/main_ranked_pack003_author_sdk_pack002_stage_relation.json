@@ -1,0 +1,69 @@
+{
+  "status": "PASS_ACTUAL_POSTPACK002_CORE_CAPTURE_AND_EXACT_INITIAL_NAMESPACE_BRIDGE",
+  "metadata_initial": {
+    "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/metadata.json",
+    "sha256": "37ef37fb77285ed5b531211b31a4fbb3185a26ceba9871b0f180b2743961296c",
+    "bytes": 35273
+  },
+  "core_snapshot": {
+    "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/source_effects_and_namespace.json",
+    "sha256": "13ac89842b550e2209a24c0162ab4fc9749fd01466b9321509701fe442f7dc1f",
+    "bytes": 2024867
+  },
+  "actual_pack002_apply": {
+    "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_root_apply/receipt.json",
+    "sha256": "9b87208d375a1f9f85f1c3e77761e3b11a14807e98d1769dcbc8b84b5eb1e919",
+    "bytes": 11894
+  },
+  "accepted27": {
+    "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_root_apply/accepted.tsv",
+    "sha256": "7594c5c43cec99bb1f59237b15928250a9195aad11c4f3ca956a22b3cebb1a66",
+    "bytes": 14811
+  },
+  "initial_namespace_changes3": [
+    {
+      "path": "config/usa/arm9/symbols.txt",
+      "before": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/initial_inputs/config/usa/arm9/symbols.txt",
+        "sha256": "1ad5ce844beadce381769620b7e57aca574469362cf65b41b0ab4a73c2aa0ddb",
+        "bytes": 479351
+      },
+      "current": {
+        "path": "config/usa/arm9/symbols.txt",
+        "sha256": "fa723eb3b84ef480a2c8dc142e96e86a1d7a18701da793571e672c82cd66777f",
+        "bytes": 479892
+      }
+    },
+    {
+      "path": "tools/renames.txt",
+      "before": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/initial_inputs/tools/renames.txt",
+        "sha256": "93ce1383edb5081f0cfcfc6c1170294fbcc080ce230112e7137cb60df8e9ed3f",
+        "bytes": 151791
+      },
+      "current": {
+        "path": "tools/renames.txt",
+        "sha256": "3a46a41084dd4635063fc0ff0e5a093e4d414ae7b18254bc562e1897c4e462fb",
+        "bytes": 153088
+      }
+    },
+    {
+      "path": "docs/research/names/verified-2026-11-23.tsv",
+      "before": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/initial_inputs/docs/research/names/verified-2026-11-23.tsv",
+        "sha256": "21e08bdc6f30129bdfaac5b740aecf5de1d745aec39835db385a8cc593a99517",
+        "bytes": 703574
+      },
+      "current": {
+        "path": "docs/research/names/verified-2026-11-23.tsv",
+        "sha256": "7b2201fd655557365f43a6e1349b5fdf9ec102960bae5c55a06f586d2534a68b",
+        "bytes": 718385
+      }
+    }
+  ],
+  "all33_source_models_unchanged": true,
+  "core_all7711_current_exact": true,
+  "all32selected_data_and_source_effects_unchanged": true,
+  "chronology": "Initial metadata captures pre-Pack002namespace; core source/config/registry/canonical hashes are already exact completed post-Pack002stage. Actual current scan finds0path deltas versus frozen core; do not relabel core as preapply or claim a mixed capture.",
+  "no_foreign_source_prototype_scope_reinterpretation": true
+}

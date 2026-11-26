@@ -1,0 +1,1455 @@
+{
+  "status": "EXACT32_LINKED_WHOLE_FORMAT_STORAGE_AND_CONTROL_DESTINATIONS",
+  "linked_baseline": {
+    "path": "build/research/names/naming-pass1/main_ranked_expanded_01/linked_baseline_ef02c7df.json",
+    "sha256": "4864d5b341f2ff67e85edc5d027c23424b30d994273f64fade8cf6ad66953abd",
+    "bytes": 4634
+  },
+  "models33": 33,
+  "objects": [
+    {
+      "owner": "data_0211dc44",
+      "address": 34724932,
+      "linked_bytes": 8,
+      "linked_end": 34724940,
+      "storage_sha256": "a9080efd1d62ffca962d02f6b8ad2d329fc06a57b88cba499c4b0f71bf9f88ad",
+      "logical_bytes_including_NUL": 7,
+      "logical_prefix_sha256": "276d0a11424716d22303f67166c52dacf1cf6749767fd7aa4a58d1763c2e10a1",
+      "trailing_zero_bytes": 1,
+      "trailing_role": "unclassified initialized storage; no padding or new source-array-length claim",
+      "consumer": "BattleScriptNative_PlayUnitActorAnimation",
+      "consumer_source": {
+        "path": "src/main/BattleScriptNative_PlayUnitActorAnimation.c",
+        "sha256": "9e17ac98f36cfe48a709e964176cc177af6ef7aac73517f9ab728a2c214a8a81",
+        "bytes": 747
+      },
+      "control_count": 3,
+      "integer_controls": 3,
+      "float_controls": 0,
+      "destination_count": 3,
+      "destination_source_call": "ScriptVm_ReadArguments(s, data_0211dc44, &a, &b, &c);",
+      "same_address": [
+        "data_0211dc44"
+      ],
+      "interior_labels": [],
+      "qualified_literal": {
+        "module": "main",
+        "site": 34438904,
+        "word": "0x211dc44",
+        "addend": 0,
+        "ambiguous": false
+      }
+    },
+    {
+      "owner": "data_0211dc4c",
+      "address": 34724940,
+      "linked_bytes": 8,
+      "linked_end": 34724948,
+      "storage_sha256": "a9080efd1d62ffca962d02f6b8ad2d329fc06a57b88cba499c4b0f71bf9f88ad",
+      "logical_bytes_including_NUL": 7,
+      "logical_prefix_sha256": "276d0a11424716d22303f67166c52dacf1cf6749767fd7aa4a58d1763c2e10a1",
+      "trailing_zero_bytes": 1,
+      "trailing_role": "unclassified initialized storage; no padding or new source-array-length claim",
+      "consumer": "BattleScriptNative_GetUnitActorAnimationAndDirection",
+      "consumer_source": {
+        "path": "src/main/BattleScriptNative_GetUnitActorAnimationAndDirection.c",
+        "sha256": "9d0461000a70145b14b37b350964d9a1a8bf994cc76e0a85cde2c3646b89f9e4",
+        "bytes": 613
+      },
+      "control_count": 3,
+      "integer_controls": 3,
+      "float_controls": 0,
+      "destination_count": 3,
+      "destination_source_call": "ScriptVm_ReadArguments(s, data_0211dc4c, &a, &b, &c);",
+      "same_address": [
+        "data_0211dc4c"
+      ],
+      "interior_labels": [],
+      "qualified_literal": {
+        "module": "main",
+        "site": 34439004,
+        "word": "0x211dc4c",
+        "addend": 0,
+        "ambiguous": false
+      }
+    },
+    {
+      "owner": "data_0211dc54",
+      "address": 34724948,
+      "linked_bytes": 8,
+      "linked_end": 34724956,
+      "storage_sha256": "a12940a5c765ef2b12cf0fd0cb2679f2cc8534c3758019c42e40d48a8a2282e1",
+      "logical_bytes_including_NUL": 5,
+      "logical_prefix_sha256": "2d7800ec3574682c4eb7d4a5258100ab1a74fe17b0ccc5ba75c460505ed1888e",
+      "trailing_zero_bytes": 3,
+      "trailing_role": "unclassified initialized storage; no padding or new source-array-length claim",
+      "consumer": "BattleScriptNative_SetUnitActorAnimationLooping",
+      "consumer_source": {
+        "path": "src/main/BattleScriptNative_SetUnitActorAnimationLooping.c",
+        "sha256": "1b4b404f92e036f5dfc31708445cadcc70849f2b8227e64adbd2451dd6f77b84",
+        "bytes": 589
+      },
+      "control_count": 2,
+      "integer_controls": 2,
+      "float_controls": 0,
+      "destination_count": 2,
+      "destination_source_call": "ScriptVm_ReadArguments(s, data_0211dc54, &a, &b);",
+      "same_address": [
+        "data_0211dc54"
+      ],
+      "interior_labels": [],
+      "qualified_literal": {
+        "module": "main",
+        "site": 34439092,
+        "word": "0x211dc54",
+        "addend": 0,
+        "ambiguous": false
+      }
+    },
+    {
+      "owner": "data_0211dc5c",
+      "address": 34724956,
+      "linked_bytes": 8,
+      "linked_end": 34724964,
+      "storage_sha256": "a12940a5c765ef2b12cf0fd0cb2679f2cc8534c3758019c42e40d48a8a2282e1",
+      "logical_bytes_including_NUL": 5,
+      "logical_prefix_sha256": "2d7800ec3574682c4eb7d4a5258100ab1a74fe17b0ccc5ba75c460505ed1888e",
+      "trailing_zero_bytes": 3,
+      "trailing_role": "unclassified initialized storage; no padding or new source-array-length claim",
+      "consumer": "BattleScriptNative_SetUnitActorAnimationPaused",
+      "consumer_source": {
+        "path": "src/main/BattleScriptNative_SetUnitActorAnimationPaused.c",
+        "sha256": "4e028b8903ca6c0a9123851c65b3a6e4a592431ba92653ba901058c92d54481f",
+        "bytes": 586
+      },
+      "control_count": 2,
+      "integer_controls": 2,
+      "float_controls": 0,
+      "destination_count": 2,
+      "destination_source_call": "ScriptVm_ReadArguments(s, data_0211dc5c, &a, &b);",
+      "same_address": [
+        "data_0211dc5c"
+      ],
+      "interior_labels": [],
+      "qualified_literal": {
+        "module": "main",
+        "site": 34439180,
+        "word": "0x211dc5c",
+        "addend": 0,
+        "ambiguous": false
+      }
+    },
+    {
+      "owner": "data_0211dc64",
+      "address": 34724964,
+      "linked_bytes": 8,
+      "linked_end": 34724972,
+      "storage_sha256": "a12940a5c765ef2b12cf0fd0cb2679f2cc8534c3758019c42e40d48a8a2282e1",
+      "logical_bytes_including_NUL": 5,
+      "logical_prefix_sha256": "2d7800ec3574682c4eb7d4a5258100ab1a74fe17b0ccc5ba75c460505ed1888e",
+      "trailing_zero_bytes": 3,
+      "trailing_role": "unclassified initialized storage; no padding or new source-array-length claim",
+      "consumer": "BattleScriptNative_SetUnitActorRotation",
+      "consumer_source": {
+        "path": "src/main/BattleScriptNative_SetUnitActorRotation.c",
+        "sha256": "609856e28f167db923d386f3322fe829cbffa2c25bd367bfdabc02b2cf11e5b8",
+        "bytes": 481
+      },
+      "control_count": 2,
+      "integer_controls": 2,
+      "float_controls": 0,
+      "destination_count": 2,
+      "destination_source_call": "ScriptVm_ReadArguments(s, data_0211dc64, &a, &b);",
+      "same_address": [
+        "data_0211dc64"
+      ],
+      "interior_labels": [],
+      "qualified_literal": {
+        "module": "main",
+        "site": 34439256,
+        "word": "0x211dc64",
+        "addend": 0,
+        "ambiguous": false
+      }
+    },
+    {
+      "owner": "data_0211dc6c",
+      "address": 34724972,
+      "linked_bytes": 8,
+      "linked_end": 34724980,
+      "storage_sha256": "33b8f6ae1b47fb3df908572fdf6a57b6c604d9ae317b871dc56549ae4c13370b",
+      "logical_bytes_including_NUL": 7,
+      "logical_prefix_sha256": "bcc0e4365b8932c52b71565b15bfae308d578300a5e720028f22bbd1a2b0e909",
+      "trailing_zero_bytes": 1,
+      "trailing_role": "unclassified initialized storage; no padding or new source-array-length claim",
+      "consumer": "BattleScriptNative_SetUnitActorScale",
+      "consumer_source": {
+        "path": "src/main/BattleScriptNative_SetUnitActorScale.c",
+        "sha256": "d049a26ab57a0afb957ea0f38708f95a6eb42b1e59988bf56e777957055e106f",
+        "bytes": 696
+      },
+      "control_count": 3,
+      "integer_controls": 1,
+      "float_controls": 2,
+      "destination_count": 3,
+      "destination_source_call": "ScriptVm_ReadArguments(s, data_0211dc6c, &id, &fb, &fa);",
+      "same_address": [
+        "data_0211dc6c"
+      ],
+      "interior_labels": [],
+      "qualified_literal": {
+        "module": "main",
+        "site": 34439484,
+        "word": "0x211dc6c",
+        "addend": 0,
+        "ambiguous": false
+      }
+    },
+    {
+      "owner": "data_0211dc74",
+      "address": 34724980,
+      "linked_bytes": 8,
+      "linked_end": 34724988,
+      "storage_sha256": "a9080efd1d62ffca962d02f6b8ad2d329fc06a57b88cba499c4b0f71bf9f88ad",
+      "logical_bytes_including_NUL": 7,
+      "logical_prefix_sha256": "276d0a11424716d22303f67166c52dacf1cf6749767fd7aa4a58d1763c2e10a1",
+      "trailing_zero_bytes": 1,
+      "trailing_role": "unclassified initialized storage; no padding or new source-array-length claim",
+      "consumer": "BattleScriptNative_SetUnitActorPivot",
+      "consumer_source": {
+        "path": "src/main/BattleScriptNative_SetUnitActorPivot.c",
+        "sha256": "ad18379d2c337a8c595c6339894bd6cc208be248879c9804e700906aea3e0a84",
+        "bytes": 487
+      },
+      "control_count": 3,
+      "integer_controls": 3,
+      "float_controls": 0,
+      "destination_count": 3,
+      "destination_source_call": "ScriptVm_ReadArguments(s, data_0211dc74, &a, &b, &c);",
+      "same_address": [
+        "data_0211dc74"
+      ],
+      "interior_labels": [],
+      "qualified_literal": {
+        "module": "main",
+        "site": 34439584,
+        "word": "0x211dc74",
+        "addend": 0,
+        "ambiguous": false
+      }
+    },
+    {
+      "owner": "data_0211dc7c",
+      "address": 34724988,
+      "linked_bytes": 4,
+      "linked_end": 34724992,
+      "storage_sha256": "876f0615b4ba02af6b66da0bd9dc12d705ee74346063cf6629255ad305b3e445",
+      "logical_bytes_including_NUL": 3,
+      "logical_prefix_sha256": "0b782fc3030dbdf3756f17e7adf2ce5808dfc513ca7589adeb679c7d25eaef6f",
+      "trailing_zero_bytes": 1,
+      "trailing_role": "unclassified initialized storage; no padding or new source-array-length claim",
+      "consumer": "BattleScriptNative_GetUnitActorDirection",
+      "consumer_source": {
+        "path": "src/main/BattleScriptNative_GetUnitActorDirection.c",
+        "sha256": "92df98b44a962a4932e4fc88ec944805ae8ec554c10a6fa8834778ad309eda4c",
+        "bytes": 522
+      },
+      "control_count": 1,
+      "integer_controls": 1,
+      "float_controls": 0,
+      "destination_count": 1,
+      "destination_source_call": "ScriptVm_ReadArguments(s, data_0211dc7c, &a);",
+      "same_address": [
+        "data_0211dc7c"
+      ],
+      "interior_labels": [],
+      "qualified_literal": {
+        "module": "main",
+        "site": 34439652,
+        "word": "0x211dc7c",
+        "addend": 0,
+        "ambiguous": false
+      }
+    },
+    {
+      "owner": "data_0211dc80",
+      "address": 34724992,
+      "linked_bytes": 8,
+      "linked_end": 34725000,
+      "storage_sha256": "a12940a5c765ef2b12cf0fd0cb2679f2cc8534c3758019c42e40d48a8a2282e1",
+      "logical_bytes_including_NUL": 5,
+      "logical_prefix_sha256": "2d7800ec3574682c4eb7d4a5258100ab1a74fe17b0ccc5ba75c460505ed1888e",
+      "trailing_zero_bytes": 3,
+      "trailing_role": "unclassified initialized storage; no padding or new source-array-length claim",
+      "consumer": "BattleScriptNative_SetUnitActorDirection",
+      "consumer_source": {
+        "path": "src/main/BattleScriptNative_SetUnitActorDirection.c",
+        "sha256": "fc2dab320cb01c132cf811cdea568381d2703a88b7004d2b5fc18c0505ca0cfb",
+        "bytes": 921
+      },
+      "control_count": 2,
+      "integer_controls": 2,
+      "float_controls": 0,
+      "destination_count": 2,
+      "destination_source_call": "ScriptVm_ReadArguments(s, data_0211dc80, &a, &b);",
+      "same_address": [
+        "data_0211dc80"
+      ],
+      "interior_labels": [],
+      "qualified_literal": {
+        "module": "main",
+        "site": 34439812,
+        "word": "0x211dc80",
+        "addend": 0,
+        "ambiguous": false
+      }
+    },
+    {
+      "owner": "data_0211dc88",
+      "address": 34725000,
+      "linked_bytes": 8,
+      "linked_end": 34725008,
+      "storage_sha256": "a9080efd1d62ffca962d02f6b8ad2d329fc06a57b88cba499c4b0f71bf9f88ad",
+      "logical_bytes_including_NUL": 7,
+      "logical_prefix_sha256": "276d0a11424716d22303f67166c52dacf1cf6749767fd7aa4a58d1763c2e10a1",
+      "trailing_zero_bytes": 1,
+      "trailing_role": "unclassified initialized storage; no padding or new source-array-length claim",
+      "consumer": "BattleScriptNative_AddCurvePoint",
+      "consumer_source": {
+        "path": "src/main/BattleScriptNative_AddCurvePoint.c",
+        "sha256": "c31dc8a6101a7257eaee29cada32d5ca5a68e9bf166b08ac2b4c1dd2e276d344",
+        "bytes": 721
+      },
+      "control_count": 3,
+      "integer_controls": 3,
+      "float_controls": 0,
+      "destination_count": 3,
+      "destination_source_call": "ScriptVm_ReadArguments(vm, data_0211dc88, &x, &y, &z);",
+      "same_address": [
+        "data_0211dc88"
+      ],
+      "interior_labels": [],
+      "qualified_literal": {
+        "module": "main",
+        "site": 34439972,
+        "word": "0x211dc88",
+        "addend": 0,
+        "ambiguous": false
+      }
+    },
+    {
+      "owner": "data_0211dc90",
+      "address": 34725008,
+      "linked_bytes": 12,
+      "linked_end": 34725020,
+      "storage_sha256": "c68ccfe73c7289b665a075b36cc0b3bcf7279a951ea437cbccd4e49c64dc7d19",
+      "logical_bytes_including_NUL": 9,
+      "logical_prefix_sha256": "60fcc8df541224f86ac8ce803c40b0a6ef3699245971b36b6dab089b942c7675",
+      "trailing_zero_bytes": 3,
+      "trailing_role": "unclassified initialized storage; no padding or new source-array-length claim",
+      "consumer": "BattleScriptNative_EvaluateCurvePoint",
+      "consumer_source": {
+        "path": "src/main/BattleScriptNative_EvaluateCurvePoint.c",
+        "sha256": "9af9dd0c89dccf3098b2dd88cbb4b8133167e1c744ef20ea1907c7b4c90333d6",
+        "bytes": 853
+      },
+      "control_count": 4,
+      "integer_controls": 3,
+      "float_controls": 1,
+      "destination_count": 4,
+      "destination_source_call": "ScriptVm_ReadArguments(vm, data_0211dc90, &parameterBits, &xOut, &yOut, &zOut);",
+      "same_address": [
+        "data_0211dc90"
+      ],
+      "interior_labels": [],
+      "qualified_literal": {
+        "module": "main",
+        "site": 34440112,
+        "word": "0x211dc90",
+        "addend": 0,
+        "ambiguous": false
+      }
+    },
+    {
+      "owner": "data_0211dc9c",
+      "address": 34725020,
+      "linked_bytes": 8,
+      "linked_end": 34725028,
+      "storage_sha256": "a12940a5c765ef2b12cf0fd0cb2679f2cc8534c3758019c42e40d48a8a2282e1",
+      "logical_bytes_including_NUL": 5,
+      "logical_prefix_sha256": "2d7800ec3574682c4eb7d4a5258100ab1a74fe17b0ccc5ba75c460505ed1888e",
+      "trailing_zero_bytes": 3,
+      "trailing_role": "unclassified initialized storage; no padding or new source-array-length claim",
+      "consumer": "BattleScriptNative_SetCurveRange",
+      "consumer_source": {
+        "path": "src/main/BattleScriptNative_SetCurveRange.c",
+        "sha256": "588cc19ed607af13fc5a5083c64ed738ffc4ec8c945a1d8293e79b2057a15ae4",
+        "bytes": 475
+      },
+      "control_count": 2,
+      "integer_controls": 2,
+      "float_controls": 0,
+      "destination_count": 2,
+      "destination_source_call": "ScriptVm_ReadArguments(vm, data_0211dc9c, &start, &count);",
+      "same_address": [
+        "data_0211dc9c"
+      ],
+      "interior_labels": [],
+      "qualified_literal": {
+        "module": "main",
+        "site": 34440180,
+        "word": "0x211dc9c",
+        "addend": 0,
+        "ambiguous": false
+      }
+    },
+    {
+      "owner": "data_0211dca4",
+      "address": 34725028,
+      "linked_bytes": 8,
+      "linked_end": 34725036,
+      "storage_sha256": "a9080efd1d62ffca962d02f6b8ad2d329fc06a57b88cba499c4b0f71bf9f88ad",
+      "logical_bytes_including_NUL": 7,
+      "logical_prefix_sha256": "276d0a11424716d22303f67166c52dacf1cf6749767fd7aa4a58d1763c2e10a1",
+      "trailing_zero_bytes": 1,
+      "trailing_role": "unclassified initialized storage; no padding or new source-array-length claim",
+      "consumer": "BattleScriptNative_GetDirectionDelta",
+      "consumer_source": {
+        "path": "src/main/BattleScriptNative_GetDirectionDelta.c",
+        "sha256": "c6d7ed8f46652cf8a3f1ad00cfef90f9feda221ddeb0b5db34cfb37f91fbcc59",
+        "bytes": 471
+      },
+      "control_count": 3,
+      "integer_controls": 3,
+      "float_controls": 0,
+      "destination_count": 3,
+      "destination_source_call": "ScriptVm_ReadArguments(s, data_0211dca4, &a, &b, &c);",
+      "same_address": [
+        "data_0211dca4"
+      ],
+      "interior_labels": [],
+      "qualified_literal": {
+        "module": "main",
+        "site": 34440392,
+        "word": "0x211dca4",
+        "addend": 0,
+        "ambiguous": false
+      }
+    },
+    {
+      "owner": "data_0211dcb4",
+      "address": 34725044,
+      "linked_bytes": 4,
+      "linked_end": 34725048,
+      "storage_sha256": "876f0615b4ba02af6b66da0bd9dc12d705ee74346063cf6629255ad305b3e445",
+      "logical_bytes_including_NUL": 3,
+      "logical_prefix_sha256": "0b782fc3030dbdf3756f17e7adf2ce5808dfc513ca7589adeb679c7d25eaef6f",
+      "trailing_zero_bytes": 1,
+      "trailing_role": "unclassified initialized storage; no padding or new source-array-length claim",
+      "consumer": "BattleScriptNative_QueueUnitActorStateAnimation",
+      "consumer_source": {
+        "path": "src/main/BattleScriptNative_QueueUnitActorStateAnimation.c",
+        "sha256": "c2739b4dd4ac6133544219549d5eca778203d2c1e91617f7697004ee40419fe6",
+        "bytes": 580
+      },
+      "control_count": 1,
+      "integer_controls": 1,
+      "float_controls": 0,
+      "destination_count": 1,
+      "destination_source_call": "ScriptVm_ReadArguments(s, data_0211dcb4, &a);",
+      "same_address": [
+        "data_0211dcb4"
+      ],
+      "interior_labels": [],
+      "qualified_literal": {
+        "module": "main",
+        "site": 34440556,
+        "word": "0x211dcb4",
+        "addend": 0,
+        "ambiguous": false
+      }
+    },
+    {
+      "owner": "data_0211dcc4",
+      "address": 34725060,
+      "linked_bytes": 8,
+      "linked_end": 34725068,
+      "storage_sha256": "a9080efd1d62ffca962d02f6b8ad2d329fc06a57b88cba499c4b0f71bf9f88ad",
+      "logical_bytes_including_NUL": 7,
+      "logical_prefix_sha256": "276d0a11424716d22303f67166c52dacf1cf6749767fd7aa4a58d1763c2e10a1",
+      "trailing_zero_bytes": 1,
+      "trailing_role": "unclassified initialized storage; no padding or new source-array-length claim",
+      "consumer": "BattleScriptNative_CreateUnitActorAfterimages",
+      "consumer_source": {
+        "path": "src/main/BattleScriptNative_CreateUnitActorAfterimages.c",
+        "sha256": "5da4d5ac3cf46b911f5387ae6a8f6eeffe6a0cf466b48e34e823abc339964e3c",
+        "bytes": 1225
+      },
+      "control_count": 3,
+      "integer_controls": 3,
+      "float_controls": 0,
+      "destination_count": 3,
+      "destination_source_call": "ScriptVm_ReadArguments(vm, data_0211dcc4, &unit, &capacity, &color);",
+      "same_address": [
+        "data_0211dcc4"
+      ],
+      "interior_labels": [],
+      "qualified_literal": {
+        "module": "main",
+        "site": 34440932,
+        "word": "0x211dcc4",
+        "addend": 0,
+        "ambiguous": false
+      }
+    },
+    {
+      "owner": "data_0211dccc",
+      "address": 34725068,
+      "linked_bytes": 4,
+      "linked_end": 34725072,
+      "storage_sha256": "876f0615b4ba02af6b66da0bd9dc12d705ee74346063cf6629255ad305b3e445",
+      "logical_bytes_including_NUL": 3,
+      "logical_prefix_sha256": "0b782fc3030dbdf3756f17e7adf2ce5808dfc513ca7589adeb679c7d25eaef6f",
+      "trailing_zero_bytes": 1,
+      "trailing_role": "unclassified initialized storage; no padding or new source-array-length claim",
+      "consumer": "BattleScriptNative_DestroyUnitActorAfterimages",
+      "consumer_source": {
+        "path": "src/main/BattleScriptNative_DestroyUnitActorAfterimages.c",
+        "sha256": "9bc5361da461d9aa4a9185c9339af3ea3cc924cc453c90d3c8a00569d8b082bd",
+        "bytes": 735
+      },
+      "control_count": 1,
+      "integer_controls": 1,
+      "float_controls": 0,
+      "destination_count": 1,
+      "destination_source_call": "ScriptVm_ReadArguments(vm, data_0211dccc, &unit);",
+      "same_address": [
+        "data_0211dccc"
+      ],
+      "interior_labels": [],
+      "qualified_literal": {
+        "module": "main",
+        "site": 34441004,
+        "word": "0x211dccc",
+        "addend": 0,
+        "ambiguous": false
+      }
+    },
+    {
+      "owner": "data_0211dcd0",
+      "address": 34725072,
+      "linked_bytes": 8,
+      "linked_end": 34725080,
+      "storage_sha256": "a12940a5c765ef2b12cf0fd0cb2679f2cc8534c3758019c42e40d48a8a2282e1",
+      "logical_bytes_including_NUL": 5,
+      "logical_prefix_sha256": "2d7800ec3574682c4eb7d4a5258100ab1a74fe17b0ccc5ba75c460505ed1888e",
+      "trailing_zero_bytes": 3,
+      "trailing_role": "unclassified initialized storage; no padding or new source-array-length claim",
+      "consumer": "BattleScriptNative_UpdateUnitActorAfterimages",
+      "consumer_source": {
+        "path": "src/main/BattleScriptNative_UpdateUnitActorAfterimages.c",
+        "sha256": "615e387f78545dcdbf0d9920e7d4113df8327c91056c279a4dc2f07868d6a3f2",
+        "bytes": 643
+      },
+      "control_count": 2,
+      "integer_controls": 2,
+      "float_controls": 0,
+      "destination_count": 2,
+      "destination_source_call": "ScriptVm_ReadArguments(vm, data_0211dcd0, &unit, &mode);",
+      "same_address": [
+        "data_0211dcd0"
+      ],
+      "interior_labels": [],
+      "qualified_literal": {
+        "module": "main",
+        "site": 34441076,
+        "word": "0x211dcd0",
+        "addend": 0,
+        "ambiguous": false
+      }
+    },
+    {
+      "owner": "data_0211dcd8",
+      "address": 34725080,
+      "linked_bytes": 12,
+      "linked_end": 34725092,
+      "storage_sha256": "78a737a5ae30454d6cc7cf708577fc8beca938744b8404eac03f079ef2f03030",
+      "logical_bytes_including_NUL": 11,
+      "logical_prefix_sha256": "f0d46b595a4ed5272a6a6e1f1f2b2fe9b67df50ad249254035dde6fd6b21979b",
+      "trailing_zero_bytes": 1,
+      "trailing_role": "unclassified initialized storage; no padding or new source-array-length claim",
+      "consumer": "BattleScriptNative_MoveCameraToWorldPosition",
+      "consumer_source": {
+        "path": "src/main/BattleScriptNative_MoveCameraToWorldPosition.c",
+        "sha256": "5bab763bd4d44956d0047154c035b47ba1129fd2a0d12e2198c3b1ecdbcb5be0",
+        "bytes": 1033
+      },
+      "control_count": 5,
+      "integer_controls": 5,
+      "float_controls": 0,
+      "destination_count": 5,
+      "destination_source_call": "ScriptVm_ReadArguments(vm, data_0211dcd8, &worldX, &worldHeight, &worldZ, &stepCount, &curveMode);",
+      "same_address": [
+        "data_0211dcd8"
+      ],
+      "interior_labels": [],
+      "qualified_literal": {
+        "module": "main",
+        "site": 34441320,
+        "word": "0x211dcd8",
+        "addend": 0,
+        "ambiguous": false
+      }
+    },
+    {
+      "owner": "data_0211dce4",
+      "address": 34725092,
+      "linked_bytes": 4,
+      "linked_end": 34725096,
+      "storage_sha256": "876f0615b4ba02af6b66da0bd9dc12d705ee74346063cf6629255ad305b3e445",
+      "logical_bytes_including_NUL": 3,
+      "logical_prefix_sha256": "0b782fc3030dbdf3756f17e7adf2ce5808dfc513ca7589adeb679c7d25eaef6f",
+      "trailing_zero_bytes": 1,
+      "trailing_role": "unclassified initialized storage; no padding or new source-array-length claim",
+      "consumer": "BattleScriptNative_StartCurrentEffectSequence",
+      "consumer_source": {
+        "path": "src/main/BattleScriptNative_StartCurrentEffectSequence.c",
+        "sha256": "a2a7887cdd5ca85be9895bca3b5cc578c0209c1b360a491ca6a99f8e43507310",
+        "bytes": 458
+      },
+      "control_count": 1,
+      "integer_controls": 1,
+      "float_controls": 0,
+      "destination_count": 1,
+      "destination_source_call": "ScriptVm_ReadArguments(s, data_0211dce4, &a);",
+      "same_address": [
+        "data_0211dce4"
+      ],
+      "interior_labels": [],
+      "qualified_literal": {
+        "module": "main",
+        "site": 34441424,
+        "word": "0x211dce4",
+        "addend": 0,
+        "ambiguous": false
+      }
+    },
+    {
+      "owner": "data_0211dd10",
+      "address": 34725136,
+      "linked_bytes": 12,
+      "linked_end": 34725148,
+      "storage_sha256": "78a737a5ae30454d6cc7cf708577fc8beca938744b8404eac03f079ef2f03030",
+      "logical_bytes_including_NUL": 11,
+      "logical_prefix_sha256": "f0d46b595a4ed5272a6a6e1f1f2b2fe9b67df50ad249254035dde6fd6b21979b",
+      "trailing_zero_bytes": 1,
+      "trailing_role": "unclassified initialized storage; no padding or new source-array-length claim",
+      "consumer": "BattleScriptNative_QueueUnitActorAnimation",
+      "consumer_source": {
+        "path": "src/main/BattleScriptNative_QueueUnitActorAnimation.c",
+        "sha256": "f6a775db9171d735b07de44fc19ad767abeecae33b175b75bd49f339bb8c1e56",
+        "bytes": 455
+      },
+      "control_count": 5,
+      "integer_controls": 5,
+      "float_controls": 0,
+      "destination_count": 5,
+      "destination_source_call": "ScriptVm_ReadArguments(s, data_0211dd10, &a, &b, &c, &d, &e);",
+      "same_address": [
+        "data_0211dd10"
+      ],
+      "interior_labels": [],
+      "qualified_literal": {
+        "module": "main",
+        "site": 34442664,
+        "word": "0x211dd10",
+        "addend": 0,
+        "ambiguous": false
+      }
+    },
+    {
+      "owner": "data_0211dd1c",
+      "address": 34725148,
+      "linked_bytes": 4,
+      "linked_end": 34725152,
+      "storage_sha256": "876f0615b4ba02af6b66da0bd9dc12d705ee74346063cf6629255ad305b3e445",
+      "logical_bytes_including_NUL": 3,
+      "logical_prefix_sha256": "0b782fc3030dbdf3756f17e7adf2ce5808dfc513ca7589adeb679c7d25eaef6f",
+      "trailing_zero_bytes": 1,
+      "trailing_role": "unclassified initialized storage; no padding or new source-array-length claim",
+      "consumer": "BattleScriptNative_ReleaseDropItemInstance",
+      "consumer_source": {
+        "path": "src/main/BattleScriptNative_ReleaseDropItemInstance.c",
+        "sha256": "a27bcde8551c146747de617e348b26bf424f5a22552706a1e119ab9cb4805aae",
+        "bytes": 473
+      },
+      "control_count": 1,
+      "integer_controls": 1,
+      "float_controls": 0,
+      "destination_count": 1,
+      "destination_source_call": "ScriptVm_ReadArguments(s, data_0211dd1c, &a);",
+      "same_address": [
+        "data_0211dd1c"
+      ],
+      "interior_labels": [],
+      "qualified_literal": {
+        "module": "main",
+        "site": 34442808,
+        "word": "0x211dd1c",
+        "addend": 0,
+        "ambiguous": false
+      }
+    },
+    {
+      "owner": "data_0211dd20",
+      "address": 34725152,
+      "linked_bytes": 12,
+      "linked_end": 34725164,
+      "storage_sha256": "9af0f41819422e16836301aa8c80cfd00b578cf6738426455fbf6468104883e6",
+      "logical_bytes_including_NUL": 9,
+      "logical_prefix_sha256": "712255ae3e82bab931d1593eccd07e740404e2a07230ef1c03f93468a0cc3d70",
+      "trailing_zero_bytes": 3,
+      "trailing_role": "unclassified initialized storage; no padding or new source-array-length claim",
+      "consumer": "BattleScriptNative_SetDropItemWorldPosition",
+      "consumer_source": {
+        "path": "src/main/BattleScriptNative_SetDropItemWorldPosition.c",
+        "sha256": "db89daeee53f73a84abd38607325bec8e31da95f2d21511f9a703257fd3962a7",
+        "bytes": 384
+      },
+      "control_count": 4,
+      "integer_controls": 4,
+      "float_controls": 0,
+      "destination_count": 4,
+      "destination_source_call": "ScriptVm_ReadArguments(s, data_0211dd20, &t, &a, &b, &c);",
+      "same_address": [
+        "data_0211dd20"
+      ],
+      "interior_labels": [],
+      "qualified_literal": {
+        "module": "main",
+        "site": 34442900,
+        "word": "0x211dd20",
+        "addend": 0,
+        "ambiguous": false
+      }
+    },
+    {
+      "owner": "data_0211dd2c",
+      "address": 34725164,
+      "linked_bytes": 8,
+      "linked_end": 34725172,
+      "storage_sha256": "a12940a5c765ef2b12cf0fd0cb2679f2cc8534c3758019c42e40d48a8a2282e1",
+      "logical_bytes_including_NUL": 5,
+      "logical_prefix_sha256": "2d7800ec3574682c4eb7d4a5258100ab1a74fe17b0ccc5ba75c460505ed1888e",
+      "trailing_zero_bytes": 3,
+      "trailing_role": "unclassified initialized storage; no padding or new source-array-length claim",
+      "consumer": "BattleScriptNative_SetDropItemAlpha",
+      "consumer_source": {
+        "path": "src/main/BattleScriptNative_SetDropItemAlpha.c",
+        "sha256": "bd7ffea66fd350d6060593e0ad41b565ba322f20c15fe0ba4b0df23a4cc903c9",
+        "bytes": 319
+      },
+      "control_count": 2,
+      "integer_controls": 2,
+      "float_controls": 0,
+      "destination_count": 2,
+      "destination_source_call": "ScriptVm_ReadArguments(s, data_0211dd2c, &t, &a);",
+      "same_address": [
+        "data_0211dd2c"
+      ],
+      "interior_labels": [],
+      "qualified_literal": {
+        "module": "main",
+        "site": 34442952,
+        "word": "0x211dd2c",
+        "addend": 0,
+        "ambiguous": false
+      }
+    },
+    {
+      "owner": "data_0211dd34",
+      "address": 34725172,
+      "linked_bytes": 8,
+      "linked_end": 34725180,
+      "storage_sha256": "a9080efd1d62ffca962d02f6b8ad2d329fc06a57b88cba499c4b0f71bf9f88ad",
+      "logical_bytes_including_NUL": 7,
+      "logical_prefix_sha256": "276d0a11424716d22303f67166c52dacf1cf6749767fd7aa4a58d1763c2e10a1",
+      "trailing_zero_bytes": 1,
+      "trailing_role": "unclassified initialized storage; no padding or new source-array-length claim",
+      "consumer": "BattleScriptNative_SetDropItemScale",
+      "consumer_source": {
+        "path": "src/main/BattleScriptNative_SetDropItemScale.c",
+        "sha256": "58b26d60eb5a60cfedf8628d523d31330373bff7d4e32b24a9849d630e31deb0",
+        "bytes": 698
+      },
+      "control_count": 3,
+      "integer_controls": 3,
+      "float_controls": 0,
+      "destination_count": 3,
+      "destination_source_call": "ScriptVm_ReadArguments(vm, data_0211dd34, &instance, &scaleX, &scaleY);",
+      "same_address": [
+        "data_0211dd34"
+      ],
+      "interior_labels": [],
+      "qualified_literal": {
+        "module": "main",
+        "site": 34443144,
+        "word": "0x211dd34",
+        "addend": 0,
+        "ambiguous": false
+      }
+    },
+    {
+      "owner": "data_0211dd58",
+      "address": 34725208,
+      "linked_bytes": 12,
+      "linked_end": 34725220,
+      "storage_sha256": "9af0f41819422e16836301aa8c80cfd00b578cf6738426455fbf6468104883e6",
+      "logical_bytes_including_NUL": 9,
+      "logical_prefix_sha256": "712255ae3e82bab931d1593eccd07e740404e2a07230ef1c03f93468a0cc3d70",
+      "trailing_zero_bytes": 3,
+      "trailing_role": "unclassified initialized storage; no padding or new source-array-length claim",
+      "consumer": "BattleScriptNative_SetUnitActorAnimationLayerVisible",
+      "consumer_source": {
+        "path": "src/main/BattleScriptNative_SetUnitActorAnimationLayerVisible.c",
+        "sha256": "20437d4b9555f40a074289eaed18f1705c5fd8f34742e4946f16094c86bca9c1",
+        "bytes": 591
+      },
+      "control_count": 4,
+      "integer_controls": 4,
+      "float_controls": 0,
+      "destination_count": 4,
+      "destination_source_call": "ScriptVm_ReadArguments(s, data_0211dd58, &a, &b, &c, &d);",
+      "same_address": [
+        "data_0211dd58"
+      ],
+      "interior_labels": [],
+      "qualified_literal": {
+        "module": "main",
+        "site": 34443640,
+        "word": "0x211dd58",
+        "addend": 0,
+        "ambiguous": false
+      }
+    },
+    {
+      "owner": "data_0211dd64",
+      "address": 34725220,
+      "linked_bytes": 8,
+      "linked_end": 34725228,
+      "storage_sha256": "a12940a5c765ef2b12cf0fd0cb2679f2cc8534c3758019c42e40d48a8a2282e1",
+      "logical_bytes_including_NUL": 5,
+      "logical_prefix_sha256": "2d7800ec3574682c4eb7d4a5258100ab1a74fe17b0ccc5ba75c460505ed1888e",
+      "trailing_zero_bytes": 3,
+      "trailing_role": "unclassified initialized storage; no padding or new source-array-length claim",
+      "consumer": "BattleScriptNative_QueueUnitActorStateAnimationWithMode",
+      "consumer_source": {
+        "path": "src/main/BattleScriptNative_QueueUnitActorStateAnimationWithMode.c",
+        "sha256": "573a57d54e4c80705a127b525dba18001d3132fd0d5d23b56d66095c10af3a85",
+        "bytes": 460
+      },
+      "control_count": 2,
+      "integer_controls": 2,
+      "float_controls": 0,
+      "destination_count": 2,
+      "destination_source_call": "ScriptVm_ReadArguments(s, data_0211dd64, &a, &b);",
+      "same_address": [
+        "data_0211dd64"
+      ],
+      "interior_labels": [],
+      "qualified_literal": {
+        "module": "main",
+        "site": 34443704,
+        "word": "0x211dd64",
+        "addend": 0,
+        "ambiguous": false
+      }
+    },
+    {
+      "owner": "data_0211dd70",
+      "address": 34725232,
+      "linked_bytes": 8,
+      "linked_end": 34725240,
+      "storage_sha256": "a9080efd1d62ffca962d02f6b8ad2d329fc06a57b88cba499c4b0f71bf9f88ad",
+      "logical_bytes_including_NUL": 7,
+      "logical_prefix_sha256": "276d0a11424716d22303f67166c52dacf1cf6749767fd7aa4a58d1763c2e10a1",
+      "trailing_zero_bytes": 1,
+      "trailing_role": "unclassified initialized storage; no padding or new source-array-length claim",
+      "consumer": "BattleScriptNative_TurnUnitActor",
+      "consumer_source": {
+        "path": "src/main/BattleScriptNative_TurnUnitActor.c",
+        "sha256": "a84d5bf4b6b5bc8dbab5896807ebd4232724b987783b337ca60d892595a7617e",
+        "bytes": 721
+      },
+      "control_count": 3,
+      "integer_controls": 3,
+      "float_controls": 0,
+      "destination_count": 3,
+      "destination_source_call": "ScriptVm_ReadArguments(s, data_0211dd70, &a, &b, &c);",
+      "same_address": [
+        "data_0211dd70"
+      ],
+      "interior_labels": [],
+      "qualified_literal": {
+        "module": "main",
+        "site": 34443888,
+        "word": "0x211dd70",
+        "addend": 0,
+        "ambiguous": false
+      }
+    },
+    {
+      "owner": "data_0211dd78",
+      "address": 34725240,
+      "linked_bytes": 8,
+      "linked_end": 34725248,
+      "storage_sha256": "a12940a5c765ef2b12cf0fd0cb2679f2cc8534c3758019c42e40d48a8a2282e1",
+      "logical_bytes_including_NUL": 5,
+      "logical_prefix_sha256": "2d7800ec3574682c4eb7d4a5258100ab1a74fe17b0ccc5ba75c460505ed1888e",
+      "trailing_zero_bytes": 3,
+      "trailing_role": "unclassified initialized storage; no padding or new source-array-length claim",
+      "consumer": "BattleScriptNative_GetDirectionFromDelta",
+      "consumer_source": {
+        "path": "src/main/BattleScriptNative_GetDirectionFromDelta.c",
+        "sha256": "e29c558d8177eeed39d3f9fa86734dd0ae43af372912fed6350da5a15b11d32d",
+        "bytes": 380
+      },
+      "control_count": 2,
+      "integer_controls": 2,
+      "float_controls": 0,
+      "destination_count": 2,
+      "destination_source_call": "ScriptVm_ReadArguments(s, data_0211dd78, &a, &b);",
+      "same_address": [
+        "data_0211dd78"
+      ],
+      "interior_labels": [],
+      "qualified_literal": {
+        "module": "main",
+        "site": 34443964,
+        "word": "0x211dd78",
+        "addend": 0,
+        "ambiguous": false
+      }
+    },
+    {
+      "owner": "data_0211dd80",
+      "address": 34725248,
+      "linked_bytes": 12,
+      "linked_end": 34725260,
+      "storage_sha256": "9af0f41819422e16836301aa8c80cfd00b578cf6738426455fbf6468104883e6",
+      "logical_bytes_including_NUL": 9,
+      "logical_prefix_sha256": "712255ae3e82bab931d1593eccd07e740404e2a07230ef1c03f93468a0cc3d70",
+      "trailing_zero_bytes": 3,
+      "trailing_role": "unclassified initialized storage; no padding or new source-array-length claim",
+      "consumer": "BattleScriptNative_StartCommonEffect",
+      "consumer_source": {
+        "path": "src/main/BattleScriptNative_StartCommonEffect.c",
+        "sha256": "7ffabedbaba8fa159669eb839d86eb898d1162accc6f18ca6ed43733f9a39f3d",
+        "bytes": 676
+      },
+      "control_count": 4,
+      "integer_controls": 4,
+      "float_controls": 0,
+      "destination_count": 4,
+      "destination_source_call": "ScriptVm_ReadArguments(s, data_0211dd80, &a, &b, &c, &d);",
+      "same_address": [
+        "data_0211dd80"
+      ],
+      "interior_labels": [],
+      "qualified_literal": {
+        "module": "main",
+        "site": 34444100,
+        "word": "0x211dd80",
+        "addend": 0,
+        "ambiguous": false
+      }
+    },
+    {
+      "owner": "data_0211dd8c",
+      "address": 34725260,
+      "linked_bytes": 4,
+      "linked_end": 34725264,
+      "storage_sha256": "876f0615b4ba02af6b66da0bd9dc12d705ee74346063cf6629255ad305b3e445",
+      "logical_bytes_including_NUL": 3,
+      "logical_prefix_sha256": "0b782fc3030dbdf3756f17e7adf2ce5808dfc513ca7589adeb679c7d25eaef6f",
+      "trailing_zero_bytes": 1,
+      "trailing_role": "unclassified initialized storage; no padding or new source-array-length claim",
+      "consumer": "BattleScriptNative_RequestEffectRelease",
+      "consumer_source": {
+        "path": "src/main/BattleScriptNative_RequestEffectRelease.c",
+        "sha256": "47d8f1c5e8a81550220defc139e19a754abe92a54810ec7b7699d1efe597a2ba",
+        "bytes": 325
+      },
+      "control_count": 1,
+      "integer_controls": 1,
+      "float_controls": 0,
+      "destination_count": 1,
+      "destination_source_call": "ScriptVm_ReadArguments(s, data_0211dd8c, &a);",
+      "same_address": [
+        "data_0211dd8c"
+      ],
+      "interior_labels": [],
+      "qualified_literal": {
+        "module": "main",
+        "site": 34444136,
+        "word": "0x211dd8c",
+        "addend": 0,
+        "ambiguous": false
+      }
+    },
+    {
+      "owner": "data_0211dd90",
+      "address": 34725264,
+      "linked_bytes": 4,
+      "linked_end": 34725268,
+      "storage_sha256": "876f0615b4ba02af6b66da0bd9dc12d705ee74346063cf6629255ad305b3e445",
+      "logical_bytes_including_NUL": 3,
+      "logical_prefix_sha256": "0b782fc3030dbdf3756f17e7adf2ce5808dfc513ca7589adeb679c7d25eaef6f",
+      "trailing_zero_bytes": 1,
+      "trailing_role": "unclassified initialized storage; no padding or new source-array-length claim",
+      "consumer": "BattleScriptNative_SetItemIconRendererEnabled",
+      "consumer_source": {
+        "path": "src/main/BattleScriptNative_SetItemIconRendererEnabled.c",
+        "sha256": "9a31cbbf8b3f904a217e6834c12ddb90da1534cee012afa3f73760c7a56d1709",
+        "bytes": 1167
+      },
+      "control_count": 1,
+      "integer_controls": 1,
+      "float_controls": 0,
+      "destination_count": 1,
+      "destination_source_call": "ScriptVm_ReadArguments(s, data_0211dd90, &a);",
+      "same_address": [
+        "data_0211dd90"
+      ],
+      "interior_labels": [],
+      "qualified_literal": {
+        "module": "main",
+        "site": 34444316,
+        "word": "0x211dd90",
+        "addend": 0,
+        "ambiguous": false
+      }
+    },
+    {
+      "owner": "data_0211dd94",
+      "address": 34725268,
+      "linked_bytes": 4,
+      "linked_end": 34725272,
+      "storage_sha256": "876f0615b4ba02af6b66da0bd9dc12d705ee74346063cf6629255ad305b3e445",
+      "logical_bytes_including_NUL": 3,
+      "logical_prefix_sha256": "0b782fc3030dbdf3756f17e7adf2ce5808dfc513ca7589adeb679c7d25eaef6f",
+      "trailing_zero_bytes": 1,
+      "trailing_role": "unclassified initialized storage; no padding or new source-array-length claim",
+      "consumer": "BattleScriptNative_CreateItemIconInstance",
+      "consumer_source": {
+        "path": "src/main/BattleScriptNative_CreateItemIconInstance.c",
+        "sha256": "55a041b328e76620e7f3e2bad1d72028d4c23dd106c7662f0a127c7934ac576c",
+        "bytes": 1014
+      },
+      "control_count": 1,
+      "integer_controls": 1,
+      "float_controls": 0,
+      "destination_count": 1,
+      "destination_source_call": "ScriptVm_ReadArguments(s, data_0211dd94, &a);",
+      "same_address": [
+        "data_0211dd94"
+      ],
+      "interior_labels": [],
+      "qualified_literal": {
+        "module": "main",
+        "site": 34444472,
+        "word": "0x211dd94",
+        "addend": 0,
+        "ambiguous": false
+      }
+    }
+  ],
+  "equal_logical_records": [
+    [
+      "data_0211dc44",
+      "data_0211dc4c"
+    ],
+    [
+      "data_0211dc44",
+      "data_0211dc74"
+    ],
+    [
+      "data_0211dc44",
+      "data_0211dc88"
+    ],
+    [
+      "data_0211dc44",
+      "data_0211dca4"
+    ],
+    [
+      "data_0211dc44",
+      "data_0211dcc4"
+    ],
+    [
+      "data_0211dc44",
+      "data_0211dd34"
+    ],
+    [
+      "data_0211dc44",
+      "data_0211dd70"
+    ],
+    [
+      "data_0211dc4c",
+      "data_0211dc74"
+    ],
+    [
+      "data_0211dc4c",
+      "data_0211dc88"
+    ],
+    [
+      "data_0211dc4c",
+      "data_0211dca4"
+    ],
+    [
+      "data_0211dc4c",
+      "data_0211dcc4"
+    ],
+    [
+      "data_0211dc4c",
+      "data_0211dd34"
+    ],
+    [
+      "data_0211dc4c",
+      "data_0211dd70"
+    ],
+    [
+      "data_0211dc54",
+      "data_0211dc5c"
+    ],
+    [
+      "data_0211dc54",
+      "data_0211dc64"
+    ],
+    [
+      "data_0211dc54",
+      "data_0211dc80"
+    ],
+    [
+      "data_0211dc54",
+      "data_0211dc9c"
+    ],
+    [
+      "data_0211dc54",
+      "data_0211dcd0"
+    ],
+    [
+      "data_0211dc54",
+      "data_0211dd2c"
+    ],
+    [
+      "data_0211dc54",
+      "data_0211dd64"
+    ],
+    [
+      "data_0211dc54",
+      "data_0211dd78"
+    ],
+    [
+      "data_0211dc5c",
+      "data_0211dc64"
+    ],
+    [
+      "data_0211dc5c",
+      "data_0211dc80"
+    ],
+    [
+      "data_0211dc5c",
+      "data_0211dc9c"
+    ],
+    [
+      "data_0211dc5c",
+      "data_0211dcd0"
+    ],
+    [
+      "data_0211dc5c",
+      "data_0211dd2c"
+    ],
+    [
+      "data_0211dc5c",
+      "data_0211dd64"
+    ],
+    [
+      "data_0211dc5c",
+      "data_0211dd78"
+    ],
+    [
+      "data_0211dc64",
+      "data_0211dc80"
+    ],
+    [
+      "data_0211dc64",
+      "data_0211dc9c"
+    ],
+    [
+      "data_0211dc64",
+      "data_0211dcd0"
+    ],
+    [
+      "data_0211dc64",
+      "data_0211dd2c"
+    ],
+    [
+      "data_0211dc64",
+      "data_0211dd64"
+    ],
+    [
+      "data_0211dc64",
+      "data_0211dd78"
+    ],
+    [
+      "data_0211dc74",
+      "data_0211dc88"
+    ],
+    [
+      "data_0211dc74",
+      "data_0211dca4"
+    ],
+    [
+      "data_0211dc74",
+      "data_0211dcc4"
+    ],
+    [
+      "data_0211dc74",
+      "data_0211dd34"
+    ],
+    [
+      "data_0211dc74",
+      "data_0211dd70"
+    ],
+    [
+      "data_0211dc7c",
+      "data_0211dcb4"
+    ],
+    [
+      "data_0211dc7c",
+      "data_0211dccc"
+    ],
+    [
+      "data_0211dc7c",
+      "data_0211dce4"
+    ],
+    [
+      "data_0211dc7c",
+      "data_0211dd1c"
+    ],
+    [
+      "data_0211dc7c",
+      "data_0211dd8c"
+    ],
+    [
+      "data_0211dc7c",
+      "data_0211dd90"
+    ],
+    [
+      "data_0211dc7c",
+      "data_0211dd94"
+    ],
+    [
+      "data_0211dc80",
+      "data_0211dc9c"
+    ],
+    [
+      "data_0211dc80",
+      "data_0211dcd0"
+    ],
+    [
+      "data_0211dc80",
+      "data_0211dd2c"
+    ],
+    [
+      "data_0211dc80",
+      "data_0211dd64"
+    ],
+    [
+      "data_0211dc80",
+      "data_0211dd78"
+    ],
+    [
+      "data_0211dc88",
+      "data_0211dca4"
+    ],
+    [
+      "data_0211dc88",
+      "data_0211dcc4"
+    ],
+    [
+      "data_0211dc88",
+      "data_0211dd34"
+    ],
+    [
+      "data_0211dc88",
+      "data_0211dd70"
+    ],
+    [
+      "data_0211dc9c",
+      "data_0211dcd0"
+    ],
+    [
+      "data_0211dc9c",
+      "data_0211dd2c"
+    ],
+    [
+      "data_0211dc9c",
+      "data_0211dd64"
+    ],
+    [
+      "data_0211dc9c",
+      "data_0211dd78"
+    ],
+    [
+      "data_0211dca4",
+      "data_0211dcc4"
+    ],
+    [
+      "data_0211dca4",
+      "data_0211dd34"
+    ],
+    [
+      "data_0211dca4",
+      "data_0211dd70"
+    ],
+    [
+      "data_0211dcb4",
+      "data_0211dccc"
+    ],
+    [
+      "data_0211dcb4",
+      "data_0211dce4"
+    ],
+    [
+      "data_0211dcb4",
+      "data_0211dd1c"
+    ],
+    [
+      "data_0211dcb4",
+      "data_0211dd8c"
+    ],
+    [
+      "data_0211dcb4",
+      "data_0211dd90"
+    ],
+    [
+      "data_0211dcb4",
+      "data_0211dd94"
+    ],
+    [
+      "data_0211dcc4",
+      "data_0211dd34"
+    ],
+    [
+      "data_0211dcc4",
+      "data_0211dd70"
+    ],
+    [
+      "data_0211dccc",
+      "data_0211dce4"
+    ],
+    [
+      "data_0211dccc",
+      "data_0211dd1c"
+    ],
+    [
+      "data_0211dccc",
+      "data_0211dd8c"
+    ],
+    [
+      "data_0211dccc",
+      "data_0211dd90"
+    ],
+    [
+      "data_0211dccc",
+      "data_0211dd94"
+    ],
+    [
+      "data_0211dcd0",
+      "data_0211dd2c"
+    ],
+    [
+      "data_0211dcd0",
+      "data_0211dd64"
+    ],
+    [
+      "data_0211dcd0",
+      "data_0211dd78"
+    ],
+    [
+      "data_0211dcd8",
+      "data_0211dd10"
+    ],
+    [
+      "data_0211dce4",
+      "data_0211dd1c"
+    ],
+    [
+      "data_0211dce4",
+      "data_0211dd8c"
+    ],
+    [
+      "data_0211dce4",
+      "data_0211dd90"
+    ],
+    [
+      "data_0211dce4",
+      "data_0211dd94"
+    ],
+    [
+      "data_0211dd1c",
+      "data_0211dd8c"
+    ],
+    [
+      "data_0211dd1c",
+      "data_0211dd90"
+    ],
+    [
+      "data_0211dd1c",
+      "data_0211dd94"
+    ],
+    [
+      "data_0211dd20",
+      "data_0211dd58"
+    ],
+    [
+      "data_0211dd20",
+      "data_0211dd80"
+    ],
+    [
+      "data_0211dd2c",
+      "data_0211dd64"
+    ],
+    [
+      "data_0211dd2c",
+      "data_0211dd78"
+    ],
+    [
+      "data_0211dd34",
+      "data_0211dd70"
+    ],
+    [
+      "data_0211dd58",
+      "data_0211dd80"
+    ],
+    [
+      "data_0211dd64",
+      "data_0211dd78"
+    ],
+    [
+      "data_0211dd8c",
+      "data_0211dd90"
+    ],
+    [
+      "data_0211dd8c",
+      "data_0211dd94"
+    ],
+    [
+      "data_0211dd90",
+      "data_0211dd94"
+    ]
+  ],
+  "game_text_asset_payload_bytes_copied": false,
+  "limits": "Only script grammar/control counts and source calls are recorded; asset/game text not copied. Null-terminated format and trailingzeros remain distinct,notpadding."
+}

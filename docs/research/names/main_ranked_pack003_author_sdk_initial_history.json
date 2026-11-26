@@ -1,0 +1,24 @@
+{
+  "status": "EXACT_SPELLING_AND_DECISION_COLUMN_LOOKUP",
+  "observations": [
+    {
+      "table": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/INDEX.tsv",
+        "sha256": "b749e9c811870bcac5e8499afd4f956318e16657c2534bbf1416ea4cf8585cb9",
+        "bytes": 190
+      },
+      "rows": [
+        {
+          "line": 4,
+          "row": "003\t32\t0\tmain\tdata_0211dc44\t1.00",
+          "sha256_no_LF": "49afbedef70e0f9683552c98a03599b196af4a6b2a0703e817ce3b3cbea9eb00",
+          "direct_decision": false
+        }
+      ]
+    }
+  ],
+  "direct_decisions": [],
+  "matching_paths": 1,
+  "unique_contents": 1,
+  "no_decision_inferred_from_inventory_reference": true
+}

@@ -23,9 +23,10 @@ Landed coverage is 3838/9961 named symbols, 3813 registry entries,
 bindings across 56 maps.
 
 Main data pack002 has 27 applied aliases and 18 native matches
-(9b87208d), with five earlier MSL holds preserved. Its ROM gate is pending.
-Pack001 is checking exact prefix extents. Pack003 is reviewing 32 script
-format records.
+(9b87208d), with five earlier MSL holds preserved. Pack003 adds 32
+applied script format aliases and 32 native matches (07637e43).
+Their combined ROM gate is pending. Pack001 is checking prefix extents.
+Pack004 is reviewing 27 BSS exports.
 
 All 7626 functions and 1508502 code bytes match latest main.
 Original ROM SHA-1 7ec7646c527be6af87e3c7ab0ed454f952842001.

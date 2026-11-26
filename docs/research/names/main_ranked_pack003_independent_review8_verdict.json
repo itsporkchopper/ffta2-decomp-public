@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "approved": "EXACT32_MAIN_BATTLE_SCRIPT_ARGUMENT_FORMAT_DATA_ALIASES_ONLY",
+  "author_metadata_sha256": "2a1a5a33e76d4c6eee36cf0a6698e6e0dd457cb70dcb1d2acc76ca141d6f6197",
+  "author_inventory_sha256": "487417afa896c9141cee0e2089f916dd4a61f87e8b37a060626746c8bb3496ad",
+  "original_table_sha256": "7d278698364b0bdfa8f2409bc747760c1e1b46438442ca8d10621c53003d675c",
+  "reviewed_table_sha256": "7d278698364b0bdfa8f2409bc747760c1e1b46438442ca8d10621c53003d675c",
+  "accepted_table_sha256": "7d278698364b0bdfa8f2409bc747760c1e1b46438442ca8d10621c53003d675c",
+  "reviewed_table": {
+    "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_independent_review8/reviewed.tsv",
+    "sha256": "7d278698364b0bdfa8f2409bc747760c1e1b46438442ca8d10621c53003d675c",
+    "bytes": 20295
+  },
+  "accepted_table": {
+    "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_independent_review8/accepted.tsv",
+    "sha256": "7d278698364b0bdfa8f2409bc747760c1e1b46438442ca8d10621c53003d675c",
+    "bytes": 20295
+  },
+  "held_table": {
+    "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_independent_review8/held.tsv",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_independent_review8/proofs.json",
+    "sha256": "4ca8e76175e3eac634cf8d4f8e17ce88e489162425046aabfe4ddcc0cc0ece17",
+    "bytes": 7182
+  },
+  "requirements": {
+    "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_independent_review8/requirements.json",
+    "sha256": "19a1f7b5053a57d459e0d7b800e27981d7ffb789ba97ddb55d8e3a7d12a2fa1d",
+    "bytes": 5439
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_independent_review8/report.md",
+    "sha256": "5fbfa674a0886a2ce35327f3ba25969e5c710e846c5b0c400b0cb840e79659b2",
+    "bytes": 1213
+  },
+  "keep": 32,
+  "hold": 0,
+  "name_fixes": 0,
+  "reason_fixes": 0,
+  "author_artifacts": 117,
+  "complete_models": 33,
+  "fresh_current_consumers": 32,
+  "exact_prior_decoder_reuse": 1,
+  "original_images": 21,
+  "outgoing_selected": 172,
+  "outgoing_decoder": 1,
+  "outgoing_full": 173,
+  "target_base_literals": 32,
+  "C_files": 32,
+  "C_identifier_edits": 64,
+  "config_label_edits": 32,
+  "moves": 0,
+  "no_production_application_or_gate_claim": true,
+  "independent_compiler_native_Git_cache_or_production_actions": 0
+}
