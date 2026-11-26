@@ -197,8 +197,8 @@ data_ov013_0213ec3c kind:bss addr:0x0213ec3c ambiguous
 gWirelessDriverState kind:bss addr:0x0213f5c0
 bufMsgQ kind:bss addr:0x0213f5c8
 bufMsg kind:bss addr:0x0213f5e8
-data_ov013_0213f610 kind:bss addr:0x0213f610
-data_ov013_0213f624 kind:bss addr:0x0213f624
-data_ov013_0213f634 kind:bss addr:0x0213f634
+gWirelessPortCallbackHeaderStorage kind:bss addr:0x0213f610
+gWirelessPortCallbackMetadataStorage kind:bss addr:0x0213f624
+gWirelessPortCallbackTailStorage kind:bss addr:0x0213f634
 fifoBuf kind:bss addr:0x0213f660
-data_ov013_02140060 kind:bss addr:0x02140060
+gWirelessGameInfoStagingStorage kind:bss addr:0x02140060

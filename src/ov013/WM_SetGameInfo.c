@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u8 data_ov013_02140060[];
+extern u8 gWirelessGameInfoStagingStorage[];
 
 extern s32 WMi_CheckStateEx(s32 a, s32 b, s32 c);
 extern void MIi_CpuCopy16(void *src, void *dst, u32 n);
@@ -22,10 +22,10 @@ s32 WM_SetGameInfo(s32 a, void *b, u32 c, u32 d, u16 e, u8 f)
     if (c > 0x70) {
         return 6;
     }
-    MIi_CpuCopy16(b, data_ov013_02140060, c);
-    DC_StoreRange(data_ov013_02140060, c);
+    MIi_CpuCopy16(b, gWirelessGameInfoStagingStorage, c);
+    DC_StoreRange(gWirelessGameInfoStagingStorage, c);
     WMi_SetCallbackTable(0x18, a);
-    r = WMi_SendCommand(0x18, 5, data_ov013_02140060, c, d, e, f);
+    r = WMi_SendCommand(0x18, 5, gWirelessGameInfoStagingStorage, c, d, e, f);
     if (r == 0) {
         r = 2;
     }

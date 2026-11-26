@@ -63,9 +63,9 @@ extern void MIi_CpuClear16(void *a, void *b, s32 n);
 extern void WM_Finish(void);
 extern void func_ov013_02136670(void);
 extern G gWirelessDriverState;
-extern u8 data_ov013_0213f610[];
-extern u8 data_ov013_0213f624[];
-extern u8 data_ov013_0213f634[];
+extern u8 gWirelessPortCallbackHeaderStorage[];
+extern u8 gWirelessPortCallbackMetadataStorage[];
+extern u8 gWirelessPortCallbackTailStorage[];
 
 void WmReceiveFifo(void *unused, u8 *m, s32 err)
 {
@@ -139,7 +139,7 @@ void WmReceiveFifo(void *unused, u8 *m, s32 err)
                 if (r5 == 7) p->f14c = p->f14c | (1 << r6);
                 else p->f14c = p->f14c & ~(1 << r6);
                 p->f150 = r7;
-                MI_CpuFill8(data_ov013_0213f610, 0, 0x44);
+                MI_CpuFill8(gWirelessPortCallbackHeaderStorage, 0, 0x44);
                 gWirelessDriverState.t50 = 0x82;
                 gWirelessDriverState.f52 = 0;
                 gWirelessDriverState.f54 = r5;
@@ -151,9 +151,9 @@ void WmReceiveFifo(void *unused, u8 *m, s32 err)
                 gWirelessDriverState.f72 = p->f14c;
                 gWirelessDriverState.f6a = 0xffff;
                 gWirelessDriverState.f8c = w;
-                MI_CpuCopy8(src, data_ov013_0213f624, 6);
-                if (r11 != 0) MIi_CpuCopy16(r11, data_ov013_0213f634, 0x18);
-                else MIi_CpuClear16(0, data_ov013_0213f634, 0x18);
+                MI_CpuCopy8(src, gWirelessPortCallbackMetadataStorage, 6);
+                if (r11 != 0) MIi_CpuCopy16(r11, gWirelessPortCallbackTailStorage, 0x18);
+                else MIi_CpuClear16(0, gWirelessPortCallbackTailStorage, 0x18);
                 gWirelessDriverState.f90 = (r7 == 0) ? r8 : r9;
                 if (r7 != 0) r9 = r8;
                 gWirelessDriverState.f92 = r9;
@@ -163,7 +163,7 @@ void WmReceiveFifo(void *unused, u8 *m, s32 err)
                     gWirelessDriverState.f56 = r6;
                     if (p->fcc[r6] != 0) {
                         gWirelessDriverState.f6c = p->f10c[r6];
-                        p->fcc[r6]((M *)data_ov013_0213f610);
+                        p->fcc[r6]((M *)gWirelessPortCallbackHeaderStorage);
                     }
                     r6++;
                     if (r6 < 16) goto loop;
