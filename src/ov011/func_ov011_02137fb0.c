@@ -43,7 +43,7 @@ extern s32 Unit_GetProperty(void *, s32);
 extern s32 Unit_PreviewEquipmentAbilityChange(void *, u32);
 extern void Sound_PlayMenuHenseiEffect(s32);
 extern void func_ov011_02134638(Self *);
-extern void func_ov011_02137e28(Self *, Arg *);
+extern void PartyMenu_ApplyAbilitySlotSelection(Self *, Arg *);
 
 s32 func_ov011_02137fb0(Self *self, Arg *arg) {
     void *o = PartyMenu_GetSelectedEntry(self);
@@ -88,6 +88,6 @@ s32 func_ov011_02137fb0(Self *self, Arg *arg) {
             return 2;
         }
     }
-    func_ov011_02137e28(self, arg);
+    PartyMenu_ApplyAbilitySlotSelection(self, arg);
     return 0;
 }

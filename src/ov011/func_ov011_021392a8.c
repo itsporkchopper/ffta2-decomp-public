@@ -40,7 +40,7 @@ typedef struct {
     Tab *tab;
 } Self;
 
-extern void func_ov011_0213a9d4(void *, s32, s32);
+extern void PartyMenu_LayoutBankTabs(void *, s32, s32);
 extern void UiList_ConfigureGrid(void *, s32, s32, s32);
 extern void func_020b3be0(void *, s32, s32, s32);
 extern void func_ov011_02138ecc(Self *);
@@ -49,7 +49,7 @@ void func_ov011_021392a8(Self *self) {
     Tab *t = self->tab;
     Ent *e = &t->e[t->cur];
     Map *m;
-    func_ov011_0213a9d4(self->w1d0, t->cur, 0);
+    PartyMenu_LayoutBankTabs(self->w1d0, t->cur, 0);
     m = self->map;
     UiList_ConfigureGrid(m, m->h9e, e->cnt, 0);
     func_020b3be0(self->map, e->h994, e->h996, 1);

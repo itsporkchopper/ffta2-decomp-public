@@ -38,9 +38,9 @@ typedef struct Self {
     u16 h200;
 } Self;
 
-extern void func_ov011_02134744(Self *, u32 *);
+extern void PartyMenu_InitConfiguredWindow(Self *, u32 *);
 extern void func_ov011_021348c8(Self *, u32 *);
-extern void func_ov011_021349b0(Self *);
+extern void PartyMenu_UpdateAuxiliaryItemPanels(Self *);
 extern void func_ov011_021349ec(Self *, u32 *);
 extern s32 func_ov011_02134a6c(Self *, u32 *);
 extern void func_ov011_02134638(Self *);
@@ -66,7 +66,7 @@ extern s32 Stub_ReturnZero(Self *, s32);
 s32 func_ov011_0213c79c(Self *self, u32 *msg) {
     switch (msg[0]) {
     case 1:
-        func_ov011_02134744(self, msg);
+        PartyMenu_InitConfiguredWindow(self, msg);
         break;
     case 3:
         func_ov011_021348c8(self, msg);
@@ -80,7 +80,7 @@ s32 func_ov011_0213c79c(Self *self, u32 *msg) {
         if (self->o7c != 0) {
             HitRects_Unregister(self->x88);
         }
-        func_ov011_021349b0(self);
+        PartyMenu_UpdateAuxiliaryItemPanels(self);
         break;
     case 6:
         func_ov011_021349ec(self, msg);

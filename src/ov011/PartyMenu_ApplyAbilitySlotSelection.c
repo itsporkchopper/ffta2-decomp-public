@@ -35,7 +35,7 @@ extern void ItemInfo_RequestRefresh(void);
 extern void Sound_PlayMenuHenseiEffect(s32);
 extern void func_ov011_02134638(Self *);
 
-void func_ov011_02137e28(Self *self, Arg *arg) {
+void PartyMenu_ApplyAbilitySlotSelection(Self *self, Arg *arg) {
     Obj *o = PartyMenu_GetSelectedEntry(self);
     Ent *e = (Ent *)(self->tab + 0x84 + arg->w8 * 12);
     u16 v = 0;

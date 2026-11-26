@@ -31,15 +31,15 @@ extern s32 func_ov011_0213dcd8(Self *, s32, s32, s32, s32);
 extern s32 Obj_GetStateById(s32);
 extern void Obj_RequestOpenById(s32);
 extern void Obj_SetCurrentById(s32);
-extern void func_ov011_0213d3ec(Self *);
+extern void PartyMenu_UpdateTextPanel(Self *);
 extern s32 func_020e02d4(s32);
 extern s32 func_ov011_0213e178(Self *);
-extern void func_ov011_0213dec0(Self *);
+extern void PartyMenu_UpdateChoiceAvailability(Self *);
 extern void *PartyMenu_GetSlotObject(Self *, s32);
-extern void func_ov011_02133138(void *, u16);
+extern void PartyMenu_SetActionRequestCode(void *, u16);
 extern void UiObj_ShowTree(void *);
-extern void func_ov011_02133d0c(void *, u32, u32);
-extern void func_ov011_021345f4(Obj *);
+extern void PartyMenu_SetEquipmentWindowParameters(void *, u32, u32);
+extern void PartyMenu_ShowWindowAndChildren(Obj *);
 
 s32 PartyMenu_ProcessViewRequest(Self *self) {
     Obj *p;
@@ -64,7 +64,7 @@ s32 PartyMenu_ProcessViewRequest(Self *self) {
                 Obj_RequestOpenById(self->wcc);
                 Obj_SetCurrentById(self->wcc);
                 if (func_0208ac10() == 0 || func_0208ac10() == 4 || func_0208ac10() == 6) {
-                    func_ov011_0213d3ec(self);
+                    PartyMenu_UpdateTextPanel(self);
                 }
             }
             if (func_020e02d4(0) == 0) {
@@ -73,7 +73,7 @@ s32 PartyMenu_ProcessViewRequest(Self *self) {
             return 0xb;
         }
         self->wcc = func_ov011_0213e178(self);
-        func_ov011_0213dec0(self);
+        PartyMenu_UpdateChoiceAvailability(self);
         Obj_RequestOpenById(self->wcc);
         Obj_SetCurrentById(self->wcc);
         return 0xb;
@@ -115,7 +115,7 @@ s32 PartyMenu_ProcessViewRequest(Self *self) {
     case 12:
         q = PartyMenu_GetSlotObject(self, 3);
         if (q != 0) {
-            func_ov011_02133138(q, self->h5ec);
+            PartyMenu_SetActionRequestCode(q, self->h5ec);
             UiObj_ShowTree(q);
             return 0x10;
         }
@@ -130,7 +130,7 @@ s32 PartyMenu_ProcessViewRequest(Self *self) {
     case 21:
         q = PartyMenu_GetSlotObject(self, 0xe);
         if (q != 0) {
-            func_ov011_02133d0c(q, self->w5f4, self->w5f8);
+            PartyMenu_SetEquipmentWindowParameters(q, self->w5f4, self->w5f8);
             UiObj_ShowTree(q);
             return 0x10;
         }
@@ -141,7 +141,7 @@ s32 PartyMenu_ProcessViewRequest(Self *self) {
         p->w204 = x;
         p->w208 = y;
         p->w20c = z; }
-        func_ov011_021345f4(p);
+        PartyMenu_ShowWindowAndChildren(p);
         return 0x10;
     }
     self->f1 = 0;

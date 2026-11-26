@@ -54,7 +54,7 @@ extern s32 func_ov011_02140660(void *);
 extern void *func_ov011_0213f1fc(s32, s32, s32, s32, s32);
 extern s32 PartyMenu_PollWindowInput(void *, s32, s32, s32);
 extern s32 func_ov011_0213ff04(void *);
-extern s32 func_ov011_02140700(void *);
+extern s32 PartyMenu_CopySelectedUnitToRoster(void *);
 extern void MsgGroup_Unload(s32);
 extern void UiObj_HideTree(void *);
 extern s32 Stub_ReturnZero(void *, s32);
@@ -200,7 +200,7 @@ s32 func_ov011_02133140(Self *self, u32 *msg) {
             }
             break;
         case 12: {
-            s32 r = func_ov011_02140700(self->ctx);
+            s32 r = PartyMenu_CopySelectedUnitToRoster(self->ctx);
             if (r != 0) {
                 self->h8e = (r == 1) ? 0xcb9d : 0xcb7c;
                 self->st = 0xe;

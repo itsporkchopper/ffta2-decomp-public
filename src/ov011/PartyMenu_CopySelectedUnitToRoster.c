@@ -17,7 +17,7 @@ extern void Inventory_RegisterUnitEquipment(s32, s32);
 extern void Unit_AssignNumber(s32);
 extern void func_02091ae4(s32);
 
-s32 func_ov011_02140700(Self *self) {
+s32 PartyMenu_CopySelectedUnitToRoster(Self *self) {
     s32 t;
     s32 r4;
     s32 r5;

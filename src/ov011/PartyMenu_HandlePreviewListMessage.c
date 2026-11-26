@@ -57,11 +57,11 @@ struct Msg {
     s32 w8;
 };
 
-extern void func_ov011_02134744(Self *, Msg *);
+extern void PartyMenu_InitConfiguredWindow(Self *, Msg *);
 extern void func_ov011_021348c8(Self *);
 extern void HitRects_Register(void *);
 extern void func_ov011_021349ec(Self *);
-extern void func_ov011_021383ac(Self *);
+extern void PartyMenu_ProcessPreviewListInput(Self *);
 extern s32 ItemInfo_IsDetailTransitioning(void);
 extern s32 func_02101b84(void);
 extern void PartyMenu_PreviewEquipmentItem(Self *);
@@ -71,7 +71,7 @@ extern void UiObj_SetHitTestEnabled(void *, s32);
 extern s32 PartyMenu_PollWindowInput(void *, void *, s32, s32);
 extern void MapCursor_SetSuspended(s32);
 extern s32 func_ov011_02134a6c(Self *, Msg *);
-extern void func_ov011_021378d8(Self *);
+extern void PartyMenu_CycleDisplayedAbilityGroup(Self *);
 extern void func_020e0c78(s32, s32);
 extern void *PartyMenu_GetSelectedEntry(Self *);
 extern s32 func_021116a0(void *, s32);
@@ -91,7 +91,7 @@ s32 PartyMenu_HandlePreviewListMessage(Self *self, Msg *m) {
     s32 r;
     switch (m->w0) {
     case 1:
-        func_ov011_02134744(self, m);
+        PartyMenu_InitConfiguredWindow(self, m);
         break;
     case 3:
         func_ov011_021348c8(self);
@@ -106,7 +106,7 @@ s32 PartyMenu_HandlePreviewListMessage(Self *self, Msg *m) {
         func_ov011_021349ec(self);
         break;
     case 12:
-        func_ov011_021383ac(self);
+        PartyMenu_ProcessPreviewListInput(self);
         break;
     case 8: {
         s32 v = ItemInfo_IsDetailTransitioning() == 1 ? 0 : (v = 0, 1);
@@ -161,7 +161,7 @@ s32 PartyMenu_HandlePreviewListMessage(Self *self, Msg *m) {
             func_ov011_02134a6c(self, m);
             break;
         case 4:
-            func_ov011_021378d8(self);
+            PartyMenu_CycleDisplayedAbilityGroup(self);
             break;
         case 5:
             func_020e0c78(0x49, 0);

@@ -28,7 +28,7 @@ typedef struct {
 extern I *Inventory_FindEntry(u32);
 extern void Inventory_AdjustQuantity(u32, s32);
 
-void func_ov011_02140d90(Self *self) {
+void PartyMenu_ReconcileEquipmentCounts(Self *self) {
     P *p;
     Q *q;
     s32 i;

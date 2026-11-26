@@ -13,7 +13,7 @@ typedef struct {
     s8 cur;
 } Self;
 
-Item *func_ov011_0213e7b4(Self *self, u32 a, u32 b) {
+Item *PartyMenu_FindEntryAtTile(Self *self, u32 a, u32 b) {
     s32 i = 0;
     goto cond;
 body:

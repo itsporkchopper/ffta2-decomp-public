@@ -29,7 +29,7 @@ extern void UiText_SetString(void *, u32, s32);
 extern void UiList_ConfigureGrid(void *, s32, s16, s32);
 extern void func_020b3be0(void *, s32, s32, s32);
 
-void func_ov011_021378d8(Self *self) {
+void PartyMenu_CycleDisplayedAbilityGroup(Self *self) {
     Tab *tab = self->tab;
     u16 out = 0;
     u32 n;

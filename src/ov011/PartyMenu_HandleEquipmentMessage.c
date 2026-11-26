@@ -60,7 +60,7 @@ extern s32 PartyMenu_PollWindowInput(void *, void *, s32, u32);
 extern void Sound_PlayMenuEffect(s32);
 extern s32 func_ov011_02133d18(Self *);
 extern void func_ov011_02133d98(Self *);
-extern void func_ov011_02133f08(Self *);
+extern void PartyMenu_PreviewStoredEquipmentItem(Self *);
 extern void func_0210a6e4(s32);
 extern void ItemInfo_ClearStatComparison(void);
 extern void ItemInfo_RequestRefresh(void);
@@ -165,7 +165,7 @@ s32 PartyMenu_HandleEquipmentMessage(Self *self, u32 *msg) {
                 break;
             case 10:
                 ItemInfo_SetComparisonItem(self->lo);
-                func_ov011_02133f08(self);
+                PartyMenu_PreviewStoredEquipmentItem(self);
                 break;
             }
             break;
@@ -177,7 +177,7 @@ s32 PartyMenu_HandleEquipmentMessage(Self *self, u32 *msg) {
                 } else {
                     if (!self->f1) {
                         ItemInfo_RequestRefresh();
-                        func_ov011_02133f08(self);
+                        PartyMenu_PreviewStoredEquipmentItem(self);
                     }
                     func_0210a748(1);
                     self->st = 1;

@@ -75,7 +75,7 @@ extern void func_ov011_0213ca74(G *);
 extern void func_ov011_0213fd48(G *, s32);
 extern s32 EventScript_IsMapViewMoveDone(void);
 extern void Obj_SetCurrentById(s32);
-extern void func_ov011_0213dec0(G *);
+extern void PartyMenu_UpdateChoiceAvailability(G *);
 extern void func_ov011_02134688(s32);
 extern void MapCursor_SetSuspended(s32);
 extern void func_020a0798(s32);
@@ -86,8 +86,8 @@ extern void func_ov011_0213dad0(G *);
 extern s32 func_ov011_0213dc90(G *);
 extern s32 PartyMenu_ProcessViewRequest(G *);
 extern s32 func_ov011_0213ff04(void *);
-extern void func_ov011_0213d3ec(G *);
-extern void func_ov011_0213d3b8(G *, s32);
+extern void PartyMenu_UpdateTextPanel(G *);
+extern void PartyMenu_ShowMessagePanel(G *, s32);
 extern void func_0210a9d0(s32);
 extern void func_0210a9e0(s32, s32);
 extern void func_020e6328(s32);
@@ -96,9 +96,9 @@ extern void func_0208a55c(s32, s32, s32);
 extern void func_020e02b8(s32);
 extern s32 func_0208a5bc(void);
 extern s32 func_0208a5d4(void);
-extern s32 func_ov011_0213f77c(G *);
-extern s32 func_ov011_0213f408(G *);
-extern s32 func_ov011_0213f68c(G *);
+extern s32 PartyMenu_PollCommandSelectionWindow(G *);
+extern s32 PartyMenu_OpenActionMessageWindow(G *);
+extern s32 PartyMenu_PollChoiceTaskState(G *);
 extern s32 func_ov011_0213f1fc(s32, void *, s32, s32, s32);
 extern s32 PartyMenu_PollWindowInput(void *, s32, s32, s32);
 extern void UiTextPanel_HideById(s32);
@@ -126,7 +126,7 @@ extern u32 Pad_GetPressed(void);
 extern u32 Pad_GetRepeat(void);
 extern u32 Touch_GetFlags(void);
 extern s32 MapCursor_GetMode(void);
-extern s32 func_ov011_02141574(void);
+extern s32 PartyMenu_AreItemInfoTextTransfersComplete(void);
 extern s32 Touch_GetPos(u8 *, u8 *);
 extern s32 HitRects_HasOtherHitAt(s32, s32, s32);
 extern void MapCursor_GetScreenPosition(s16 *, s16 *);
@@ -139,15 +139,15 @@ extern s32 func_020e02d4(s32);
 extern s32 func_ov011_0213e984(G *, u32, s32);
 extern void func_ov011_021429cc(Sub *);
 extern void MapCursor_GetTilePosition(s16 *, s32, s16 *);
-extern void *func_ov011_0213e7b4(G *, s32, s32);
+extern void *PartyMenu_FindEntryAtTile(G *, s32, s32);
 extern s32 Unit_GetProperty(void *, s32);
 extern void func_02024cac(void);
 extern void func_ov011_02142b58(Sub *, s32);
 extern s32 func_02024ccc(void);
 extern s32 func_ov011_02142aec(void);
-extern s32 func_ov011_02142c84(void);
+extern s32 MenuSpritePalette_CopyBuffer(void);
 extern s32 Task_Create(s32, void *, s32, s32);
-extern void func_ov011_02141014(void);
+extern void MenuSpritePalette_PollTintTask(void);
 extern void func_ov011_02140fc4(void);
 extern void func_02024cf0(s32, s32, void *, G *);
 extern void Sound_PlayMenuHenseiEffect(s32);
@@ -157,7 +157,7 @@ extern s32 func_020a2840(s32);
 extern void func_020a2824(void);
 extern void func_020e63cc(s32);
 extern void func_0210aac8(s32);
-extern void func_ov011_02140d90(G *);
+extern void PartyMenu_ReconcileEquipmentCounts(G *);
 extern s32 func_020e6448(void);
 extern s32 func_0210aaf0(void);
 
@@ -190,7 +190,7 @@ void PartyMenu_ProcessTask(Task *task) {
     case 3:
         if (func_0211196c() == 0) return;
         if (ItemInfo_GetSharedGraphicsData() == 0) return;
-        MapCursor_SetMoveCallback(func_ov011_02141574);
+        MapCursor_SetMoveCallback(PartyMenu_AreItemInfoTextTransfersComplete);
         g = PartyMenu_CreateContext(task);
         func_ov011_0213eb70();
         func_ov011_0213eaa8(g);
@@ -218,7 +218,7 @@ void PartyMenu_ProcessTask(Task *task) {
         g->fl.b7 = 0;
         if (g->fcc != -1) {
             Obj_SetCurrentById(g->fcc);
-            func_ov011_0213dec0(g);
+            PartyMenu_UpdateChoiceAvailability(g);
         }
         if (g->fc8 != 0) {
             func_ov011_02134688(g->fc8);
@@ -258,15 +258,15 @@ void PartyMenu_ProcessTask(Task *task) {
     case 28:
         if (func_ov011_0213ff04(g->p6c->o) == 0) return;
         if (func_0208ac10() == 0 || func_0208ac10() == 4) {
-            func_ov011_0213d3ec(g);
-            func_ov011_0213d3b8(g, 1);
+            PartyMenu_UpdateTextPanel(g);
+            PartyMenu_ShowMessagePanel(g, 1);
         }
         if (func_0208ac10() == 5) {
             func_0210a9d0(0);
             func_0210a9e0(0, -14);
             func_020e6328(0);
             UiTextPanel_SetGroupOffset(0, 0, -32);
-            func_ov011_0213d3b8(g, 0);
+            PartyMenu_ShowMessagePanel(g, 0);
         }
         func_0208a55c(0x30, 0x10, 0);
         task->st = 0x1e;
@@ -288,16 +288,16 @@ void PartyMenu_ProcessTask(Task *task) {
         task->st = 0x1d;
         return;
     case 11:
-        task->st = func_ov011_0213f77c(g);
+        task->st = PartyMenu_PollCommandSelectionWindow(g);
         return;
     case 22:
         if (func_ov011_0213dc90(g) != 0) task->st = 0x17;
         return;
     case 23:
-        task->st = func_ov011_0213f408(g);
+        task->st = PartyMenu_OpenActionMessageWindow(g);
         return;
     case 24:
-        task->st = func_ov011_0213f68c(g);
+        task->st = PartyMenu_PollChoiceTaskState(g);
         return;
     case 25:
         g->fd0 = func_ov011_0213f1fc(g->h5f0, 0, 0, g->b612, 0);
@@ -338,7 +338,7 @@ void PartyMenu_ProcessTask(Task *task) {
         return;
     case 16:
         if (g->fl.b1 != 0) return;
-        func_ov011_0213dec0(g);
+        PartyMenu_UpdateChoiceAvailability(g);
         switch (g->h5ee) {
         case 0xa:
             task->st = 0x1f;
@@ -386,7 +386,7 @@ void PartyMenu_ProcessTask(Task *task) {
         if (HelpWindow_IsClosed() == 0) return;
         g->h5ee = 0;
         UiTextPanel_SetGroupOffset(0, 0, -32);
-        func_ov011_0213d3b8(g, 0);
+        PartyMenu_ShowMessagePanel(g, 0);
         g->b602 = 0x35;
         g->b604 = 2;
         task->st = 7;
@@ -447,8 +447,8 @@ void PartyMenu_ProcessTask(Task *task) {
     case 55:
         if (func_0208ac10() == 0 || func_0208ac10() == 4) {
             g->fl.b2 = 1;
-            func_ov011_0213d3ec(g);
-            func_ov011_0213d3b8(g, 1);
+            PartyMenu_UpdateTextPanel(g);
+            PartyMenu_ShowMessagePanel(g, 1);
         }
         task->st = 0x35;
         return;
@@ -460,7 +460,7 @@ void PartyMenu_ProcessTask(Task *task) {
             func_020a0798(5);
             MapCursor_SetSuspended(0);
         }
-        if (func_ov011_02141574() == 0) return;
+        if (PartyMenu_AreItemInfoTextTransfersComplete() == 0) return;
         if (c & 2) {
             if (Touch_GetPos(&x5, &x4) != 0) {
                 if (HitRects_HasOtherHitAt(0, x5, x4) == 0) {
@@ -546,7 +546,7 @@ void PartyMenu_ProcessTask(Task *task) {
             }
         }
         MapCursor_GetTilePosition(&sC, 0, &sA);
-        q = func_ov011_0213e7b4(g, (u8)sC, (u8)sA);
+        q = PartyMenu_FindEntryAtTile(g, (u8)sC, (u8)sA);
         if (q != g->p6c) g->fl.b2 = 1;
         if (q != 0 && g->fl.b2 != 0) {
             if (func_ov011_0213ff04(*(void **)q) != 0) {
@@ -612,8 +612,8 @@ void PartyMenu_ProcessTask(Task *task) {
     case 41:
         if (func_02024ccc() == 0) return;
         if (func_ov011_02142aec() == 0) return;
-        if (func_ov011_02142c84() == 0) return;
-        g->f61c = Task_Create(5, func_ov011_02141014, 0, 0xa9);
+        if (MenuSpritePalette_CopyBuffer() == 0) return;
+        g->f61c = Task_Create(5, MenuSpritePalette_PollTintTask, 0, 0xa9);
         func_02024cf0(g->p6c->b6e, g->p6c->b6f, func_ov011_02140fc4, g);
         Sound_PlayMenuHenseiEffect(4);
         task->st = 0x2a;
@@ -649,7 +649,7 @@ void PartyMenu_ProcessTask(Task *task) {
     case 47:
         func_020e63cc(-func_0210aa84());
         func_0210aac8(-func_0210aa84());
-        func_ov011_02140d90(g);
+        PartyMenu_ReconcileEquipmentCounts(g);
         g->b60e = 0x20;
         task->st = 0x31;
         return;

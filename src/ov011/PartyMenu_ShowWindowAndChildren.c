@@ -9,7 +9,7 @@ typedef struct {
 
 extern void UiObj_ShowTree(void *);
 
-void func_ov011_021345f4(Self *self) {
+void PartyMenu_ShowWindowAndChildren(Self *self) {
     s32 i;
     self->fl |= 0x600;
     UiObj_ShowTree(self);

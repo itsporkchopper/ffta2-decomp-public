@@ -53,14 +53,14 @@ extern void UiTextPanel_SetNormalBrightnessById(s32, s32);
 extern s32 Unit_GetProperty(u32, s32);
 extern void func_ov011_0213dc54(Self *);
 extern void Msg_LoadGroup(s32, s32, s32);
-extern void func_ov011_0213d3b8(Self *, s32);
+extern void PartyMenu_ShowMessagePanel(Self *, s32);
 extern u16 data_02131b86;
 
 static inline BOOL chk(u32 r, s32 n, u32 m) {
     return (Unit_GetProperty(r, n) & m) != 0;
 }
 
-s32 func_ov011_0213f77c(Self *self) {
+s32 PartyMenu_PollCommandSelectionWindow(Self *self) {
     s32 r4;
     u32 r6;
     s32 t;
@@ -186,7 +186,7 @@ s32 func_ov011_0213f77c(Self *self) {
                 HelpWindow_RequestClose();
                 self->f0 = 0;
                 if (func_0208ac10() == 0 || func_0208ac10() == 4) {
-                    func_ov011_0213d3b8(self, 1);
+                    PartyMenu_ShowMessagePanel(self, 1);
                 }
                 if (Obj_IsCurrentById(self->hcc) != 0) {
                     Obj_ClearCurrentById(self->hcc);

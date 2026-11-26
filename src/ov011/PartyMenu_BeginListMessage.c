@@ -21,7 +21,7 @@ extern void func_020a0798(s32);
 extern s32 func_ov011_0213f1fc(s32, void *, s32, s32, s32);
 extern void UiObj_SetHitTestEnabled(void *, s32);
 
-void func_ov011_02134d94(Self *self) {
+void PartyMenu_BeginListMessage(Self *self) {
     if (HelpWindow_IsReady() != 0) {
         HelpWindow_RequestClose();
         self->b1fc = 6;

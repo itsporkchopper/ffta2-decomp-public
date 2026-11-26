@@ -35,7 +35,7 @@ extern u32 Msg_GetString(u16, s32, s32);
 extern s32 func_020e0ea0(void);
 extern s32 func_0208ac10(void);
 extern void *func_02055ab0(void *, void *);
-extern void func_ov011_0213d3ec(void *);
+extern void PartyMenu_UpdateTextPanel(void *);
 
 void func_ov011_0213e178(u8 *self) {
     ListA a;
@@ -70,7 +70,7 @@ void func_ov011_0213e178(u8 *self) {
             b->h[4] = 8;
             n = 5;
         }
-        func_ov011_0213d3ec(self);
+        PartyMenu_UpdateTextPanel(self);
         break;
     case 1:
         b->w[0] = Msg_GetString(0x23b5, 0, 0);

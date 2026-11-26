@@ -26,7 +26,7 @@ extern void *Mem_AllocFromHeap(s32, s32, s32, s32);
 extern void MI_CpuCopy8(void *, void *, s32);
 extern void func_02040580(void *, void *, void *, s32);
 
-s32 func_ov011_02142c84(void) {
+s32 MenuSpritePalette_CopyBuffer(void) {
     G *g = &data_ov011_02143ca8;
     Ent *e = &g->e8[((s8 *)g)[0x145] + 1];
     s32 v;

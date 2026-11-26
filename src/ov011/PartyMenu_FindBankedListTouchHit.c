@@ -5,7 +5,7 @@ typedef struct { u8 pad[0x218]; u8 *st; } Obj;
 extern s32 Touch_GetPos(u8 *, u8 *);
 extern s32 HitRects_FindAt(void *, u32, u32, u32);
 
-s16 func_ov011_0213ac3c(Obj *o, u32 flags)
+s16 PartyMenu_FindBankedListTouchHit(Obj *o, u32 flags)
 {
     u8 *st = o->st;
     u8 a;

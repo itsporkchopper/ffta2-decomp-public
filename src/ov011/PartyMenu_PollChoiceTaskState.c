@@ -21,7 +21,7 @@ extern void Sound_PlayMenuEffect(s32);
 extern void Obj_DestroyById(void *);
 extern void MapCursor_SetSuspended(s32);
 
-s32 func_ov011_0213f68c(Self *self) {
+s32 PartyMenu_PollChoiceTaskState(Self *self) {
     switch (Obj_GetStateById(self->wd0)) {
     case 7:
         self->h5f0 = Obj_GetChoiceIndexById(self->wd0);

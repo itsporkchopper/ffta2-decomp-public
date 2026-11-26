@@ -10,7 +10,7 @@ extern s32 UiTextPanel_GetStateById(s32);
 extern void UiTextPanel_Show(s32, s32, s32, s32);
 extern void UiTextPanel_SetNormalBrightnessById(s32, s32);
 
-void func_ov011_0213d3ec(Self *self) {
+void PartyMenu_UpdateTextPanel(Self *self) {
     if (UiTextPanel_GetStateById(0x23) != 4) {
         UiTextPanel_Show(0, 0x23, 0x23bf, 0);
     }

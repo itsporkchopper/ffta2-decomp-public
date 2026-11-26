@@ -21,7 +21,7 @@ typedef struct {
     s32 w8;
 } Arg;
 
-extern void func_ov011_02137e28(Self *, Arg *);
+extern void PartyMenu_ApplyAbilitySlotSelection(Self *, Arg *);
 
 s32 func_ov011_02137f44(Self *self, s32 flag) {
     Arg a;
@@ -38,6 +38,6 @@ s32 func_ov011_02137f44(Self *self, s32 flag) {
         v = 0;
     }
     a.w8 = v;
-    func_ov011_02137e28(self, &a);
+    PartyMenu_ApplyAbilitySlotSelection(self, &a);
     return 1;
 }

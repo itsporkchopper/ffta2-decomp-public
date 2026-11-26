@@ -32,7 +32,7 @@ extern void UiTextPanel_SetNormalBrightnessById(s32, s32);
 extern s32 HelpWindow_IsClosed(void);
 extern s32 func_ov011_0213dcd8(void *, u16, s32, s32, s32);
 
-s32 func_ov011_021355d4(Self *self, u32 *msg) {
+s32 PartyMenu_UpdateComparisonItemAndHelp(Self *self, u32 *msg) {
     E *e;
     s32 flag;
     PartyMenu_GetSelectedEntry(self);

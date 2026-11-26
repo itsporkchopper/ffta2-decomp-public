@@ -9,7 +9,7 @@ extern void SpriteResource_PurgeUnusedGraphics(void *);
 extern void SpriteResource_UpdateLoads(void *);
 extern void SpriteAnim_UpdateAll(void *);
 
-void func_ov011_02143930(Self *self) {
+void MenuSprites_UpdateTask(Self *self) {
     u8 *p = self->w8;
     SpriteResource_PurgeUnusedGraphics(p);
     SpriteResource_UpdateLoads(p);

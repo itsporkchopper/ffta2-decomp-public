@@ -10,7 +10,7 @@ typedef struct {
 extern void ItemInfo_ShowEquipment(s32);
 extern void UiTextPanel_HideById(s32);
 
-void func_ov011_021349b0(Self *self) {
+void PartyMenu_UpdateAuxiliaryItemPanels(Self *self) {
     if (self->f9) {
         ItemInfo_ShowEquipment(-1);
     }

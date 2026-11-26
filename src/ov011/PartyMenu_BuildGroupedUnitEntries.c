@@ -67,7 +67,7 @@ static inline BOOL chk(u32 r, s32 n, u32 m) {
     L##c: \
     if (i < n) goto L##b;
 
-void func_ov011_0213ec38(Self *self) {
+void PartyMenu_BuildGroupedUnitEntries(Self *self) {
     struct { u32 stk[25]; struct { u32 A[12]; u32 B[12]; u32 C[12]; } groups; u32 list[24]; } work;
     u32 cur;
     s32 k, i, a, c, b;

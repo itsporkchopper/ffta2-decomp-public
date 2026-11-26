@@ -14,7 +14,7 @@ typedef struct {
 extern void *data_ov011_02143dfc;
 extern Big *data_ov011_02143df8;
 extern Big *func_ov011_02143900(s32);
-extern void func_ov011_02143930(void);
+extern void MenuSprites_UpdateTask(void);
 extern void func_ov011_02143958(void);
 extern void MI_CpuFill8(void *, s32, s32);
 extern void SpriteResource_InitCacheBlocking(void *, void *, void *, void *, void *);
@@ -30,7 +30,7 @@ void func_ov011_02143984(Obj *self) {
     MI_CpuFill8(p, 0, 0x9dc0);
     SpriteResource_InitCacheBlocking(p, self, func_ov011_02143900, Mem_AllocHeap5, Mem_AllocHeap5Tail);
     SpriteAnim_InitManager((u8 *)p + 0x1ec + 0x3c00, p);
-    p->p9db8 = Task_Create(data_ov011_02143dfc, func_ov011_02143930, 0, 0xaa);
+    p->p9db8 = Task_Create(data_ov011_02143dfc, MenuSprites_UpdateTask, 0, 0xaa);
     p->p9db8->w8 = p;
     p->p9dbc = Task_Create(data_ov011_02143dfc, func_ov011_02143958, 0, 0xb5);
     p->p9dbc->w8 = p;

@@ -89,7 +89,7 @@ extern s32 func_020e0ea0(s32);
 extern void UiObj_SetRect(void *, s16, s16, u16, u16);
 extern void UiList_RebuildHitRects(void *, void *, s32, s32);
 
-s32 func_ov011_02136d0c(Self *self) {
+s32 PartyMenu_RefreshItemLearningPreview(Self *self) {
     u8 *tab;
     Ent *e;
     Sub *sub;

@@ -26,7 +26,7 @@ typedef struct {
 extern void MI_CpuCopy8(void *, void *, s32);
 extern void ItemInfo_PreviewEquipmentStats(void *);
 
-void func_ov011_02133f08(Self *self) {
+void PartyMenu_PreviewStoredEquipmentItem(Self *self) {
     u16 buf[5];
     s32 i;
     MI_CpuCopy8(self->ctx->p6c->o->h44, buf, 10);

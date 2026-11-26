@@ -64,7 +64,7 @@ static inline u16 *getr(Self *self, u32 wc, u16 h4) {
     return UiElements_BuildFromLayout(self->x24, wc, h4, self);
 }
 
-void func_ov011_02134744(Self *self, u32 *msg) {
+void PartyMenu_InitConfiguredWindow(Self *self, u32 *msg) {
     Cfg *cfg = (Cfg *)msg[1];
     u16 *r;
     self->w84 = cfg->w0;

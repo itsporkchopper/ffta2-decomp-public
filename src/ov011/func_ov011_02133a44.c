@@ -6,12 +6,12 @@ typedef struct {
     s32 f1 : 1;
 } Self;
 
-extern s32 func_ov011_02140ab4(void *);
+extern s32 PartyMenu_ProcessUnitGridReorderInput(void *);
 extern void func_ov011_0213fd48(void *, s32);
 extern void UiTextPanel_HideById(s32);
 
 s32 func_ov011_02133a44(Self *self) {
-    switch (func_ov011_02140ab4(*(void **)((u8 *)self + 0x7c))) {
+    switch (PartyMenu_ProcessUnitGridReorderInput(*(void **)((u8 *)self + 0x7c))) {
     case 1:
         self->f0 = 1;
     case 2:

@@ -16,7 +16,7 @@ src/ov011/func_ov011_02132fc0.c:
     complete
     .text       start:0x02132fc0 end:0x02133138
 
-src/ov011/func_ov011_02133138.c:
+src/ov011/PartyMenu_SetActionRequestCode.c:
     complete
     .text       start:0x02133138 end:0x02133140
 
@@ -48,7 +48,7 @@ src/ov011/func_ov011_02133aa8.c:
     complete
     .text       start:0x02133aa8 end:0x02133d0c
 
-src/ov011/func_ov011_02133d0c.c:
+src/ov011/PartyMenu_SetEquipmentWindowParameters.c:
     complete
     .text       start:0x02133d0c end:0x02133d18
 
@@ -56,7 +56,7 @@ src/ov011/func_ov011_02133d98.c:
     complete
     .text       start:0x02133d98 end:0x02133f08
 
-src/ov011/func_ov011_02133f08.c:
+src/ov011/PartyMenu_PreviewStoredEquipmentItem.c:
     complete
     .text       start:0x02133f08 end:0x02133f78
 
@@ -68,7 +68,7 @@ src/ov011/PartyMenu_GetSelectedEntry.c:
     complete
     .text       start:0x021345dc end:0x021345f4
 
-src/ov011/func_ov011_021345f4.c:
+src/ov011/PartyMenu_ShowWindowAndChildren.c:
     complete
     .text       start:0x021345f4 end:0x02134638
 
@@ -88,7 +88,7 @@ src/ov011/func_ov011_0213471c.c:
     complete
     .text       start:0x0213471c end:0x02134744
 
-src/ov011/func_ov011_02134744.c:
+src/ov011/PartyMenu_InitConfiguredWindow.c:
     complete
     .text       start:0x02134744 end:0x021348c8
 
@@ -104,7 +104,7 @@ src/ov011/func_ov011_021363e8.c:
     complete
     .text       start:0x021363e8 end:0x02136454
 
-src/ov011/func_ov011_021349b0.c:
+src/ov011/PartyMenu_UpdateAuxiliaryItemPanels.c:
     complete
     .text       start:0x021349b0 end:0x021349ec
 
@@ -164,7 +164,7 @@ src/ov011/func_ov011_02136738.c:
     complete
     .text       start:0x02136738 end:0x021367a4
 
-src/ov011/func_ov011_02137e28.c:
+src/ov011/PartyMenu_ApplyAbilitySlotSelection.c:
     complete
     .text       start:0x02137e28 end:0x02137f44
 
@@ -200,7 +200,7 @@ src/ov011/func_ov011_0213ae54.c:
     complete
     .text       start:0x0213ae54 end:0x0213af3c
 
-src/ov011/func_ov011_021383ac.c:
+src/ov011/PartyMenu_ProcessPreviewListInput.c:
     complete
     .text       start:0x021383ac end:0x0213855c
 
@@ -216,7 +216,7 @@ src/ov011/func_ov011_02134c58.c:
     complete
     .text       start:0x02134c58 end:0x02134d94
 
-src/ov011/func_ov011_02134d94.c:
+src/ov011/PartyMenu_BeginListMessage.c:
     complete
     .text       start:0x02134d94 end:0x02134e10
 
@@ -292,7 +292,7 @@ src/ov011/func_ov011_02138abc.c:
     complete
     .text       start:0x02138abc end:0x02138e4c
 
-src/ov011/func_ov011_021355d4.c:
+src/ov011/PartyMenu_UpdateComparisonItemAndHelp.c:
     complete
     .text       start:0x021355d4 end:0x02135680
 
@@ -324,7 +324,7 @@ src/ov011/func_ov011_02135960.c:
     complete
     .text       start:0x02135960 end:0x02135ba8
 
-src/ov011/func_ov011_0213ac3c.c:
+src/ov011/PartyMenu_FindBankedListTouchHit.c:
     complete
     .text       start:0x0213ac3c end:0x0213ac9c
 
@@ -436,11 +436,11 @@ src/ov011/PartyMenu_GetSlotObject.c:
     complete
     .text       start:0x0213d390 end:0x0213d3b8
 
-src/ov011/func_ov011_0213d3b8.c:
+src/ov011/PartyMenu_ShowMessagePanel.c:
     complete
     .text       start:0x0213d3b8 end:0x0213d3ec
 
-src/ov011/func_ov011_0213d3ec.c:
+src/ov011/PartyMenu_UpdateTextPanel.c:
     complete
     .text       start:0x0213d3ec end:0x0213d448
 
@@ -528,7 +528,7 @@ src/ov011/func_ov011_02140fc4.c:
     complete
     .text       start:0x02140fc4 end:0x02141014
 
-src/ov011/func_ov011_02141014.c:
+src/ov011/MenuSpritePalette_PollTintTask.c:
     complete
     .text       start:0x02141014 end:0x0214104c
 
@@ -572,11 +572,11 @@ src/ov011/func_ov011_0214282c.c:
     complete
     .text       start:0x0214282c end:0x021429cc
 
-src/ov011/func_ov011_02136d0c.c:
+src/ov011/PartyMenu_RefreshItemLearningPreview.c:
     complete
     .text       start:0x02136d0c end:0x02137098
 
-src/ov011/func_ov011_0213e7b4.c:
+src/ov011/PartyMenu_FindEntryAtTile.c:
     complete
     .text       start:0x0213e7b4 end:0x0213e7fc
 
@@ -668,7 +668,7 @@ src/ov011/func_ov011_02140174.c:
     complete
     .text       start:0x02140174 end:0x02140548
 
-src/ov011/func_ov011_021378d8.c:
+src/ov011/PartyMenu_CycleDisplayedAbilityGroup.c:
     complete
     .text       start:0x021378d8 end:0x02137a00
 
@@ -708,7 +708,7 @@ src/ov011/func_ov011_02140778.c:
     complete
     .text       start:0x02140778 end:0x02140788
 
-src/ov011/func_ov011_02140700.c:
+src/ov011/PartyMenu_CopySelectedUnitToRoster.c:
     complete
     .text       start:0x02140700 end:0x02140778
 
@@ -728,7 +728,7 @@ src/ov011/func_ov011_021414e8.c:
     complete
     .text       start:0x021414e8 end:0x02141574
 
-src/ov011/func_ov011_02141574.c:
+src/ov011/PartyMenu_AreItemInfoTextTransfersComplete.c:
     complete
     .text       start:0x02141574 end:0x0214158c
 
@@ -760,7 +760,7 @@ src/ov011/PartyMenu_PollWindowInput.c:
     complete
     .text       start:0x0213f328 end:0x0213f408
 
-src/ov011/func_ov011_0213f68c.c:
+src/ov011/PartyMenu_PollChoiceTaskState.c:
     complete
     .text       start:0x0213f68c end:0x0213f77c
 
@@ -776,11 +776,11 @@ src/ov011/func_ov011_02143858.c:
     complete
     .text       start:0x02143858 end:0x02143900
 
-src/ov011/func_ov011_02143930.c:
+src/ov011/MenuSprites_UpdateTask.c:
     complete
     .text       start:0x02143930 end:0x02143958
 
-src/ov011/func_ov011_02140d90.c:
+src/ov011/PartyMenu_ReconcileEquipmentCounts.c:
     complete
     .text       start:0x02140d90 end:0x02140e7c
 
@@ -848,7 +848,7 @@ src/ov011/func_ov011_02143900.c:
     complete
     .text       start:0x02143900 end:0x02143930
 
-src/ov011/func_ov011_02142c84.c:
+src/ov011/MenuSpritePalette_CopyBuffer.c:
     complete
     .text       start:0x02142c84 end:0x02142d54
 
@@ -872,7 +872,7 @@ src/ov011/PartyMenu_HandlePreviewListMessage.c:
     complete
     .text       start:0x021385e8 end:0x02138abc
 
-src/ov011/func_ov011_0213b864.c:
+src/ov011/PartyMenu_HandleAbilityGroupListMessage.c:
     complete
     .text       start:0x0213b864 end:0x0213bbf8
 
@@ -884,7 +884,7 @@ src/ov011/func_ov011_02133d18.c:
     complete
     .text       start:0x02133d18 end:0x02133d98
 
-src/ov011/func_ov011_0213f408.c:
+src/ov011/PartyMenu_OpenActionMessageWindow.c:
     complete
     .text       start:0x0213f408 end:0x0213f68c
 
@@ -904,7 +904,7 @@ src/ov011/func_ov011_02142af8.c:
     complete
     .text       start:0x02142af8 end:0x02142b48
 
-src/ov011/func_ov011_02140ab4.c:
+src/ov011/PartyMenu_ProcessUnitGridReorderInput.c:
     complete
     .text       start:0x02140ab4 end:0x02140d24
 
@@ -924,11 +924,11 @@ src/ov011/func_ov011_02140904.c:
     complete
     .text       start:0x02140904 end:0x02140ab4
 
-src/ov011/func_ov011_0213f77c.c:
+src/ov011/PartyMenu_PollCommandSelectionWindow.c:
     complete
     .text       start:0x0213f77c end:0x0213fc90
 
-src/ov011/func_ov011_0213dec0.c:
+src/ov011/PartyMenu_UpdateChoiceAvailability.c:
     complete
     .text       start:0x0213dec0 end:0x0213e178
 
@@ -936,7 +936,7 @@ src/ov011/func_ov011_021399fc.c:
     complete
     .text       start:0x021399fc end:0x02139be0
 
-src/ov011/func_ov011_0213a9d4.c:
+src/ov011/PartyMenu_LayoutBankTabs.c:
     complete
     .text       start:0x0213a9d4 end:0x0213ac3c
 
@@ -944,7 +944,7 @@ src/ov011/func_ov011_02137a00.c:
     complete
     .text       start:0x02137a00 end:0x02137ccc
 
-src/ov011/func_ov011_0213ec38.c:
+src/ov011/PartyMenu_BuildGroupedUnitEntries.c:
     complete
     .text       start:0x0213ec38 end:0x0213f0b8
 

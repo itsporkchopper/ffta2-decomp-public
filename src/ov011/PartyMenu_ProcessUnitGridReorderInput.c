@@ -37,7 +37,7 @@ static inline s32 hit(s32 x, s32 y, s32 l, s32 tp, s32 r, s32 bt)
     if (y < tp || y > bt) return 0;
     return 1;
 }
-s32 func_ov011_02140ab4(Self *self) {
+s32 PartyMenu_ProcessUnitGridReorderInput(Self *self) {
     P *r4 = self->p6c;
     u32 r5 = Pad_GetPressed();
     u32 f = Touch_GetFlags();

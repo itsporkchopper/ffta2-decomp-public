@@ -51,7 +51,7 @@ extern void UiText_SetMessage(void *, u32, u32);
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
 #pragma opt_lifetimes off
-void func_ov011_0213a9d4(Obj *o, s32 sel, s32 flag)
+void PartyMenu_LayoutBankTabs(Obj *o, s32 sel, s32 flag)
 {
     St *st;
     E **q;

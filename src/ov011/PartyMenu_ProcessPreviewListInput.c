@@ -27,7 +27,7 @@ extern void func_020e0c78(s32, s32);
 extern void Sound_PlayMenuEffect(s32);
 extern void UiList_SendIndexedControlEvent(void *, u32);
 
-void func_ov011_021383ac(Self *self) {
+void PartyMenu_ProcessPreviewListInput(Self *self) {
     u32 b;
     u32 a;
     u32 c;

@@ -53,7 +53,7 @@ struct Self {
     u32 w21c;
 };
 
-extern void func_ov011_02134744(Self *, Msg *);
+extern void PartyMenu_InitConfiguredWindow(Self *, Msg *);
 extern void func_ov011_021348c8(Self *, Msg *);
 extern void func_ov011_021349ec(Self *, Msg *);
 extern void func_ov011_02134a6c(Self *, Msg *);
@@ -82,10 +82,10 @@ extern void ItemInfo_ShowAbilityCategory(u32);
 extern void ItemInfo_ShowEquipment(s32);
 
 #pragma opt_propagation off
-s32 func_ov011_0213b864(Self *self, Msg *msg) {
+s32 PartyMenu_HandleAbilityGroupListMessage(Self *self, Msg *msg) {
     switch (msg->w0) {
     case 1:
-        func_ov011_02134744(self, msg);
+        PartyMenu_InitConfiguredWindow(self, msg);
         break;
     case 3:
         func_ov011_021348c8(self, msg);

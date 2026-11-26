@@ -11,7 +11,7 @@ typedef struct {
     s32 f19 : 1;
 } Self;
 
-extern void func_ov011_02134744(void *, void *);
+extern void PartyMenu_InitConfiguredWindow(void *, void *);
 extern s32 func_ov011_0213471c(void *);
 extern void UiObj_SetDrawPriority(void *, s32);
 extern void Stub_ReturnZero(void *, s32);
@@ -22,7 +22,7 @@ extern void HitRects_Unregister(void *);
 s32 func_ov011_0213ae54(Self *self, s32 *msg) {
     switch (msg[0]) {
     case 1:
-        func_ov011_02134744(self, msg);
+        PartyMenu_InitConfiguredWindow(self, msg);
         UiObj_SetDrawPriority(self, 0x65);
         break;
     case 3:

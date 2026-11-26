@@ -55,13 +55,13 @@ struct Self {
     s32 f15 : 1;
 };
 
-extern void func_ov011_02134744(Self *, u32 *);
+extern void PartyMenu_InitConfiguredWindow(Self *, u32 *);
 extern void func_ov011_021348c8(Self *);
-extern void func_ov011_021349b0(Self *);
+extern void PartyMenu_UpdateAuxiliaryItemPanels(Self *);
 extern void func_ov011_021349ec(Self *);
 extern s32 func_ov011_02134a6c(Self *, void *);
 extern void func_ov011_02134638(Self *);
-extern void func_ov011_02134d94(Self *);
+extern void PartyMenu_BeginListMessage(Self *);
 extern void func_ov011_0213471c(Self *);
 extern s32 func_ov011_0213ea98(In *, u16);
 extern s32 func_ov011_0213ff04(u8 *);
@@ -91,7 +91,7 @@ extern s32 Stub_ReturnZero(Self *, s32);
 s32 PartyMenu_HandleListMessage(Self *self, u32 *msg) {
     switch (msg[0]) {
     case 1:
-        func_ov011_02134744(self, msg);
+        PartyMenu_InitConfiguredWindow(self, msg);
         break;
     case 3:
         func_ov011_021348c8(self);
@@ -108,7 +108,7 @@ s32 PartyMenu_HandleListMessage(Self *self, u32 *msg) {
         if (self->rec != 0) {
             HitRects_Unregister((u8 *)self + 0x88);
         }
-        func_ov011_021349b0(self);
+        PartyMenu_UpdateAuxiliaryItemPanels(self);
         UiTextPanel_HideById(0x22);
         break;
     case 6:
@@ -207,7 +207,7 @@ s32 PartyMenu_HandleListMessage(Self *self, u32 *msg) {
                 if (r >= 0) {
                     return r;
                 }
-                func_ov011_02134d94(self);
+                PartyMenu_BeginListMessage(self);
                 return 1;
             }
             return 1;
@@ -231,7 +231,7 @@ s32 PartyMenu_HandleListMessage(Self *self, u32 *msg) {
         case 5:
             if (self->cb1ec != 0) {
                 if (self->cb1ec(self, msg) != 0) {
-                    func_ov011_02134d94(self);
+                    PartyMenu_BeginListMessage(self);
                 }
             }
             break;

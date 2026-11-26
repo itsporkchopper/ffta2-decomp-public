@@ -24,7 +24,7 @@ static inline BOOL chk4(u32 r) {
     return Unit_GetProperty(r, 4) != 0;
 }
 
-void func_ov011_0213dec0(Self *self) {
+void PartyMenu_UpdateChoiceAvailability(Self *self) {
     u32 r7;
     void *b;
     void *c4;

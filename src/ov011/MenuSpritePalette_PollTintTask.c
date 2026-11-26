@@ -11,7 +11,7 @@ extern G *gPartyMenu;
 extern s32 func_ov011_02142d54(void *);
 extern void Task_Kill(void *);
 
-void func_ov011_02141014(void *a) {
+void MenuSpritePalette_PollTintTask(void *a) {
     G *g = gPartyMenu;
     if (func_ov011_02142d54(g->p) == 0) return;
     Task_Kill(a);

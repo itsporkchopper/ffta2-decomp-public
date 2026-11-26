@@ -8,7 +8,7 @@ extern void func_ov011_02134e98(void);
 extern void func_ov011_0213518c(void);
 extern void func_ov011_021352b4(void);
 extern void func_ov011_02135348(void);
-extern void func_ov011_021355d4(void);
+extern void PartyMenu_UpdateComparisonItemAndHelp(void);
 extern void func_ov011_02135740(void);
 extern void func_ov011_02135960(void);
 extern void func_ov011_02135ba8(void);
@@ -22,7 +22,7 @@ extern void func_ov011_02136648(void);
 extern void func_ov011_02136738(void);
 extern void func_ov011_021367a4(void);
 extern void PartyMenu_HandleListMessage(void);
-extern void func_ov011_02136d0c(void);
+extern void PartyMenu_RefreshItemLearningPreview(void);
 extern void func_ov011_02137098(void);
 extern void func_ov011_021370e0(void);
 extern void func_ov011_02137a00(void);
@@ -48,7 +48,7 @@ extern void func_ov011_0213b58c(void);
 extern void func_ov011_0213b5b8(void);
 extern void PartyMenu_ApplyAbilityGroupSelection(void);
 extern void func_ov011_0213b710(void);
-extern void func_ov011_0213b864(void);
+extern void PartyMenu_HandleAbilityGroupListMessage(void);
 extern void func_ov011_0213bd20(void);
 extern void func_ov011_0213c404(void);
 extern void func_ov011_0213c4d8(void);
@@ -136,7 +136,7 @@ void func_ov011_0213ca74(Self *self) {
         cfg.h8 = 0;
         cfg.ba = 1;
         cfg.w10 = func_ov011_02135348;
-        cfg.w18 = func_ov011_021355d4;
+        cfg.w18 = PartyMenu_UpdateComparisonItemAndHelp;
         cfg.w2c = func_ov011_02135960;
         cfg.w1c = func_ov011_02135740;
         cfg.w20 = func_ov011_02134e98;
@@ -151,7 +151,7 @@ void func_ov011_0213ca74(Self *self) {
     cfg.h6 = 0xb;
     cfg.ba = 1;
     cfg.h8 = 0;
-    cfg.w10 = func_ov011_02136d0c;
+    cfg.w10 = PartyMenu_RefreshItemLearningPreview;
     cfg.w14 = func_ov011_0213d2e0;
     cfg.w18 = func_ov011_02137098;
     cfg.w2c = func_ov011_021370e0;
@@ -255,7 +255,7 @@ void func_ov011_0213ca74(Self *self) {
         cfg.w18 = func_ov011_0213b5b8;
         cfg.w2c = func_ov011_0213b710;
         cfg.w1c = PartyMenu_ApplyAbilityGroupSelection;
-        self->wb8 = UiObj_Create(0, 0x220, func_ov011_0213b864, &hdr);
+        self->wb8 = UiObj_Create(0, 0x220, PartyMenu_HandleAbilityGroupListMessage, &hdr);
     }
     if (func_0208ac10() == 3 || func_0208ac10() == 6) {
         MI_CpuFill8(&cfg, 0, 0x30);

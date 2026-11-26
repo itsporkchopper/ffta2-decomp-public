@@ -97,7 +97,7 @@ struct Obj {
 
 typedef struct { s32 type; s32 sub; s32 idx; } Msg;
 
-extern void func_ov011_02134744(Obj *, void *);
+extern void PartyMenu_InitConfiguredWindow(Obj *, void *);
 extern void func_ov011_021348c8(Obj *, void *);
 extern void HitRects_Register(void *);
 extern void HitRects_Unregister(void *);
@@ -116,7 +116,7 @@ extern s32 Pad_GetRepeat(void);
 extern s32 Pad_GetHeld(void);
 extern u32 Touch_GetFlags(void);
 extern s32 UiTextPanel_GetTouchStateById(u32);
-extern s32 func_ov011_0213ac3c(void *, u32);
+extern s32 PartyMenu_FindBankedListTouchHit(void *, u32);
 extern s32 UiList_HandleInput(void *, s32, s32, s32, u32);
 extern void UiList_SendIndexedControlEvent(void *, u32);
 extern s32 ItemInfo_IsDetailTransitioning(void);
@@ -156,7 +156,7 @@ s32 PartyMenu_HandleBankedListMessage(Obj *o, Msg *m)
 
     switch (m->type) {
     case 1:
-        func_ov011_02134744(o, m);
+        PartyMenu_InitConfiguredWindow(o, m);
         break;
     case 3:
         func_ov011_021348c8(o, m);
@@ -227,7 +227,7 @@ s32 PartyMenu_HandleBankedListMessage(Obj *o, Msg *m)
                 a = 0x100;
             }
         } else if (d & 5) {
-            e = func_ov011_0213ac3c(o->f1d0, d);
+            e = PartyMenu_FindBankedListTouchHit(o->f1d0, d);
             if (e != -1 && st->h6 != e) {
                 b = 0x10;
                 if (d & 4) {

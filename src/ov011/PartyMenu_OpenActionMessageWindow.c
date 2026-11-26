@@ -44,7 +44,7 @@ extern void Msg_CopyRecord(u32, void *);
 extern s32 Obj_CreateMessageWindow(void *, void *);
 extern void Obj_RequestOpenById(s32);
 
-s32 func_ov011_0213f408(Self *self) {
+s32 PartyMenu_OpenActionMessageWindow(Self *self) {
     u32 buf[4];
     Req s;
     u32 id = 0xcb77;
