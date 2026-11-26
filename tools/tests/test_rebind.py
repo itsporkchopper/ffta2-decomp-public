@@ -27,6 +27,11 @@ u32 Sample_Run(T *a, Q *q, u32 v)
     }
     return r + Other_Call(v) + q->n;
 }
+typedef struct {
+    struct { u16 f0; } *child;
+    u16 f0;
+} Nest;
+u32 Sample_Nest(Nest *p) { return p->child->f0 + p->f0; }
 """
 
 
@@ -78,6 +83,18 @@ class RebindTest(unittest.TestCase):
         want = self.proposed(("field:Q.f4", "f4", "count"))
         self.assertEqual(self.proposed(("field:Q", "f4", "count")), want)
         self.assertEqual(self.proposed(("Q.f4", "f4", "count")), want)
+
+    def test_field_line_selects_nested_and_outer_fields_independently(self):
+        text = self.proposed(("field:Nest.f0:line20", "f0", "frame"),
+                             ("field:Nest.f0:line21", "f0", "count"))
+        self.assertIn("struct { u16 frame; } *child;\n    u16 count;", text)
+        self.assertIn("return p->child->frame + p->count;", text)
+        broad = self.proposed(("field:Nest.f0", "f0", "value"))
+        self.assertIn("return p->child->value + p->value;", broad)
+
+    def test_decls_exposes_distinct_scopes_for_nested_and_outer_fields(self):
+        self.assertEqual([self.model.scope_of(d) for d in self.model.named("f0")],
+                         ["field:Nest.f0:line20", "field:Nest.f0:line21"])
 
     def test_field_of_a_globals_unnamed_struct(self):
         src = ('#include "types.h"\nextern struct { u16 f4; u16 n; } gThing;\n'

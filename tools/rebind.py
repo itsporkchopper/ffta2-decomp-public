@@ -26,6 +26,8 @@ the function's own source. Scopes:
                              `anonymous` is a record with no name at all
     field:global:VAR.OLD     a field of the record type of global VAR, for
                              a global declared with an unnamed struct
+                             append :lineN to either OLD-qualified field
+                             scope to select one declaration on line N
     field                    every field named OLD in the file
     enum                     an enumeration constant
     type                     a typedef, struct, union or enum tag of the file
@@ -120,14 +122,20 @@ def parse_scope(scope: str, func: str, old: str):
     if kind == "field":
         if not rest:
             return kind, None, None, None
+        line = None
+        if len(rest) > 1 and "." in rest[-2]:
+            position = re.fullmatch(r"line([1-9][0-9]*)", rest[-1])
+            if position:
+                line = int(position.group(1))
+                rest = rest[:-1]
         if rest[0] == "global" and len(rest) == 2:      # the record type of a global
             m = re.match(r"^([A-Za-z_][A-Za-z0-9_]*)\.([A-Za-z_][A-Za-z0-9_]*)$", rest[1])
             if m and m.group(2) == old:
-                return kind, m.group(1), None, None
+                return kind, m.group(1), line, None
             return None, None, None, None
         m = re.match(r"^([A-Za-z_][A-Za-z0-9_]*)(?:\.([A-Za-z_][A-Za-z0-9_]*))?$", rest[0])
         if len(rest) == 1 and m and m.group(2) in (None, old):
-            return kind, None, None, m.group(1)
+            return kind, None, line, m.group(1)
         return None, None, None, None
     if kind in ("enum", "type", "macro") and (kind == "type" or not rest):
         return kind, None, None, None
@@ -252,7 +260,14 @@ class FileModel:
         if d["kind"] == "VarDecl":
             return f"local:{d['function']}:line{d['line']}" if d["function"] else "global"
         if d["kind"] == "FieldDecl":
-            return f"field:{d['records'][0]}.{d['name']}" if d["records"] else "field"
+            fields = [candidate for candidate in self.named(d["name"]) if candidate["kind"] == "FieldDecl"]
+            if not d["records"] and len(fields) == 1:
+                return "field"
+            record = d["records"][0] if d["records"] else "anonymous"
+            scope = f"field:{record}.{d['name']}"
+            if sum(field_in_record(candidate, record) for candidate in fields) > 1:
+                scope += f":line{d['line']}"
+            return scope
         if d["kind"] == "EnumConstantDecl":
             return "enum"
         return "type"
@@ -271,6 +286,10 @@ def _nodes(node):
 
 def _wordchar(text: str, i: int) -> bool:
     return 0 <= i < len(text) and (text[i].isalnum() or text[i] == "_")
+
+
+def field_in_record(decl, record):
+    return record in decl["records"] or record == "anonymous" and not decl["records"]
 
 
 # ------------------------------------------------------------------ planning
@@ -311,19 +330,21 @@ def plan_file(model: FileModel, rows: list[Row]) -> tuple[dict[int, tuple[str, s
         targets = [d for d in named if d["kind"] == want]
         if row.kind in ("param", "local"):
             targets = [d for d in targets if d["function"] in (row.owner, current_name(row.owner))]
-            if row.line is not None:
-                targets = [d for d in targets if d["line"] == row.line]
         owner = row.owner
         if row.kind == "field" and row.record:
             fields = targets
-            targets = [d for d in fields if row.record in d["records"]
-                       or row.record == "anonymous" and not d["records"]]
+            targets = [d for d in fields if field_in_record(d, row.record)]
             if not targets and (row.record in model.globals or current_name(row.record) in model.globals):
                 targets, owner = fields, row.record      # field:VAR.OLD, VAR a global
         if row.kind == "field" and owner:
             words, unnamed = model.globals.get(owner) or model.globals.get(current_name(owner)) \
                 or (set(), None)
             targets = [d for d in targets if words & set(d["records"]) or unnamed in d["record_ids"]]
+        if row.line is not None:
+            targets = [d for d in targets if d["line"] == row.line]
+            if row.kind == "field" and len(targets) > 1:
+                errors.append(f"{row}: more than one field is declared on line {row.line}")
+                continue
         if not targets:
             have = ", ".join(sorted({model.scope_of(d) for d in named})) or "nothing"
             errors.append(f"{row}: no such binding (the file declares {row.old} as: {have})")
