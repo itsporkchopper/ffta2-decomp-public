@@ -630,3 +630,7 @@ address. Both names follow the SDK source. All 25 affected C files matched.
 See the [reviewed names](ov013_wireless_functions_02_peer_reviewed.tsv),
 [SDK spelling review](ov013_wireless_functions_02_peer_lint_disposition.json),
 and [application receipt](ov013_wireless_functions_02_root_apply_receipt.json).
+
+The [second wireless function ROM gate](ov013_wireless_functions_02_full_gate.json)
+passed at `4a7dcec4`. The rebuilt ROM was byte-identical, with 25 source
+hashes, 13 function extents, and 411 data exports verified.
