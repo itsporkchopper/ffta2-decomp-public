@@ -813,3 +813,8 @@ queues the retained tilemap data at its current screen offset and
 normalizes the `-1` sentinel to zero. The review traced the four sub-BG
 screen transfer dispatch entries. [Shared names](main_auction_and_tilemap_01_accepted.tsv)
 [Application receipt](main_script_and_auction_01_root_apply.json)
+
+The ROM build at `a03963f3` matches the original byte for byte. The gate
+verified 25 source hashes, eight function extents and 425 data exports.
+The scoped inventory counted 10,660 primary bindings across 68 maps.
+[Combined ROM verification](overlay_script_scope_01_full_gate.json)
