@@ -215,3 +215,7 @@ The [scope03 ROM gate](ov011_party_scope_03_full_gate.json) passed at
 [OV011 Party Menu helpers](ov011_party_helpers_combined_evidence.md)
 records 23 reviewed names, 55 native source comparisons, and the
 append-only resolution of the linked-window hide hold.
+
+The [Party Menu helper ROM gate](ov011_party_helpers_combined_full_gate.json)
+passed at `2e4b8155`. It verified 55 C source hashes, 23 function bounds,
+and all 20 OV011 data exports.
