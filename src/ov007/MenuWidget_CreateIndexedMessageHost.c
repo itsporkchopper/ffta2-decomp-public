@@ -3,16 +3,16 @@
 extern void UiObj_Create(u32 a, u32 b, void *fn, void *c);
 extern void MenuWidget_HandleIndexedMessageHostMessage(void);
 
-void MenuWidget_CreateIndexedMessageHost(u8 v)
+void MenuWidget_CreateIndexedMessageHost(u8 mode)
 {
     struct {
-        u8 b;
+        u8 mode;
         u8 pad[3];
         u32 f4;
-        u8 *p;
+        u8 *initArgs;
         u32 fc;
-    } s;
-    s.b = v;
-    s.p = &s.b;
-    UiObj_Create(0, 0xe0, MenuWidget_HandleIndexedMessageHostMessage, &s.f4);
+    } createStorage;
+    createStorage.mode = mode;
+    createStorage.initArgs = &createStorage.mode;
+    UiObj_Create(0, 0xe0, MenuWidget_HandleIndexedMessageHostMessage, &createStorage.f4);
 }
