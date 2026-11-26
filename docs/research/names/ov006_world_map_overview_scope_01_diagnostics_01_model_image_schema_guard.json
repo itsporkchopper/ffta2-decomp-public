@@ -1,0 +1,8 @@
+{
+  "actual_chunk": "fe1294",
+  "exit_code": 1,
+  "stage": "All53 inventory and recorded dependency hashes and all5 scratch/output pins passed; stopped before final proof/verdict output",
+  "cause": "Peer guard expected author model-image subset to contain all21 original images. Actual author image map contains main andov006 only, exactly the two modules containing all29 models; no author21-image claim. Corrected peer records2author-model images and its separately measured21-image union,without rewriting author input.",
+  "failed_helper_sha256": "be0f69c7d88fd71d17b825fed793827ba66410b547976889b9c9bbbb353430e0",
+  "native_compiler_graph_source_mutations": 0
+}

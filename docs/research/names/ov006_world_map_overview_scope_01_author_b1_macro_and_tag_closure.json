@@ -1,0 +1,185 @@
+{
+  "source_macro_definitions": [],
+  "selected_free_captures": [],
+  "associated_tags": [
+    {
+      "owner": "WorldMapMini_Initialize",
+      "type": "CB",
+      "tag": "CB",
+      "new": "WorldMapMiniTaskContext",
+      "declaration_byte": 35,
+      "typedef_byte": 79,
+      "associated_observation_indices": [
+        0
+      ]
+    },
+    {
+      "owner": "WorldMapMini_Cleanup",
+      "type": "CB",
+      "tag": "CB",
+      "new": "WorldMapMiniTaskContext",
+      "declaration_byte": 35,
+      "typedef_byte": 79,
+      "associated_observation_indices": [
+        0
+      ]
+    },
+    {
+      "owner": "WorldMapMini_Run",
+      "type": "CB",
+      "tag": "CB",
+      "new": "WorldMapMiniTaskContext",
+      "declaration_byte": 35,
+      "typedef_byte": 79,
+      "associated_observation_indices": [
+        0
+      ]
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "type": "H",
+      "tag": "H",
+      "new": "WorldMapMiniFileEntryView",
+      "declaration_byte": 99,
+      "typedef_byte": 136,
+      "associated_observation_indices": [
+        4
+      ]
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "type": "G",
+      "tag": "G",
+      "new": "WorldMapMiniInitStateView",
+      "declaration_byte": 155,
+      "typedef_byte": 736,
+      "associated_observation_indices": [
+        8
+      ]
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "type": "G",
+      "tag": "G",
+      "new": "WorldMapMiniAreaMapStateView",
+      "declaration_byte": 476,
+      "typedef_byte": 649,
+      "associated_observation_indices": [
+        32
+      ]
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "type": "G",
+      "tag": "G",
+      "new": "WorldMapMiniDetailStateView",
+      "declaration_byte": 135,
+      "typedef_byte": 327,
+      "associated_observation_indices": [
+        6
+      ]
+    },
+    {
+      "owner": "WorldMapMini_Cleanup",
+      "type": "G",
+      "tag": "G",
+      "new": "WorldMapMiniCleanupStateView",
+      "declaration_byte": 99,
+      "typedef_byte": 416,
+      "associated_observation_indices": [
+        4
+      ]
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "type": "F",
+      "tag": "F",
+      "new": "WorldMapMiniAreaElementView",
+      "declaration_byte": 124,
+      "typedef_byte": 180,
+      "associated_observation_indices": [
+        0
+      ]
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "type": "R",
+      "tag": "R",
+      "new": "WorldMapMiniLayoutGeometryView",
+      "declaration_byte": 198,
+      "typedef_byte": 274,
+      "associated_observation_indices": [
+        5
+      ]
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "type": "Q",
+      "tag": "Q",
+      "new": "WorldMapMiniAreaGroupRecordView",
+      "declaration_byte": 292,
+      "typedef_byte": 352,
+      "associated_observation_indices": [
+        16
+      ]
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "type": "GP",
+      "tag": "GP",
+      "new": "WorldMapMiniAreaGroupSourceView",
+      "declaration_byte": 370,
+      "typedef_byte": 411,
+      "associated_observation_indices": [
+        25
+      ]
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "type": "Obj",
+      "tag": "Obj",
+      "new": "WorldMapMiniAreaMapObjectView",
+      "declaration_byte": 667,
+      "typedef_byte": 693,
+      "associated_observation_indices": [
+        48
+      ]
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "type": "BG",
+      "tag": "BG",
+      "new": "WorldMapMiniTilemapResourceView",
+      "declaration_byte": 35,
+      "typedef_byte": 115,
+      "associated_observation_indices": [
+        0
+      ]
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "type": "W",
+      "tag": "W",
+      "new": "WorldMapMiniWorldStateView",
+      "declaration_byte": 346,
+      "typedef_byte": 386,
+      "associated_observation_indices": [
+        17
+      ]
+    }
+  ],
+  "header": {
+    "path": "include/types.h",
+    "sha256": "d2f12d612444ff790ef7677edff10d1c8a9548396de1503843501872729a447b",
+    "bytes": 479
+  },
+  "limits": [
+    "Only scoped identifier spellings. No types/layout/order/expression/ABI/behavior fixes.",
+    "Keep unknown task callback identities, previous-state/mode policy fields, rawflags and opaque pads.",
+    "Keep RebuildDetailContent f5cc[8] raw: only first5 icon slot bytes observed, trailing3 not classified; Cleanup f530[0x90] is mixed resource/ID storage and remains raw.",
+    "GP.tab and G.w names denote only declared single-element prefixes, never full group/rectangle arrays.",
+    "BG.f14 is loaded tilemap byte count; preserve prior global table bytes but correct pending-state wording additively in this scoped evidence.",
+    "No source macro definitions or selected free captures; four shared header macro definitions unchanged.",
+    "Raw callback signatures, void-return/physicalr0 adapters, nullable tables/allocations and raw0-ID cleanup poll unchanged."
+  ]
+}

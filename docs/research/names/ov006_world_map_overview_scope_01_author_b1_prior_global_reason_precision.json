@@ -1,0 +1,30 @@
+{
+  "status": "ADDITIVE_SCOPED_SAME_BASE_FIELD_PRECISION_PRESERVING_GLOBAL_TABLE",
+  "original_global_table": {
+    "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/early_out.tsv",
+    "sha256": "ffe7bcc498b996ddd889e80355384b78ffdb9717401d4e8a489b88f61e16d48f",
+    "bytes": 16003
+  },
+  "exact_original_row": [
+    "func",
+    "func_ov006_021346dc",
+    "WorldMapMini_RebuildDetailContent",
+    "keep",
+    "Disables key1 sprite records, destroys prior text IDs, conditionally builds value sprites, rewrites the existing detail/row tile patterns and text requests, then queues/updates the selected tilemaps through their original pending-state branch. All raw modes, limits, save-variable predicates and getter ABI remain."
+  ],
+  "original_wording": "pending-state branch",
+  "measured_current_role": "At runtime tilemap contexts+0x490/+0x4b8/+0x4e0, member+0x14 is the file-loaded tilemap byte count. The unchanged ==0 branch selects the existing queue/update routines; no pending/error/success enum is proved.",
+  "evidence": {
+    "producer": {
+      "path": "src/main/MenuGraphics_FinishTilemapLoad.c",
+      "sha256": "f6bb1ecbc612f3cd7b74d8b30e152a5386f319557d08cee7a8f971f1b466ee4d",
+      "bytes": 1264
+    },
+    "consumer": {
+      "path": "src/ov006/WorldMapMini_RebuildDetailContent.c",
+      "sha256": "aa2f34fa843d7fb2c76e0040d57fdca48e97573eb351cb592dcb527b00bbd92d",
+      "bytes": 6710
+    }
+  },
+  "change_scope": "Evidence-only additive qualification; no original row, globalname,source,type,layout,control or behavior rewrite."
+}

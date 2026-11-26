@@ -1,0 +1,58 @@
+{
+  "status": "READY_FOR_INDEPENDENT_EARLY_SCOPE_SEMANTICS_NO_PROPOSED_SOURCES",
+  "map": {
+    "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/map.tsv",
+    "sha256": "2d3631165f3fe7e5c37aa9ce9950fd85e0e8e1477ad471325efdbf86a5fa1fb9",
+    "bytes": 34697
+  },
+  "plan": {
+    "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/semantic_plan.json",
+    "sha256": "723756cac39ef05de1a7a1f10f53a701500cf1307b065c9939aadad2785942e1",
+    "bytes": 98212
+  },
+  "fields": {
+    "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/field_spans.json",
+    "sha256": "7066b172eef84525b5c6af5732312493da8921c506a2cdfa502d54c6440d5fc3",
+    "bytes": 79420
+  },
+  "declarations": {
+    "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/declaration_accounting.json",
+    "sha256": "87d46d6aa81539bc0ad220922ee05f6790c89e89e4578d6a2e5d1eeff2ca352b",
+    "bytes": 117255
+  },
+  "macros_tags": {
+    "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/macro_and_tag_closure.json",
+    "sha256": "612e330f6330cd8a19550cf23259381e605d70455163300b8bd3e92131b30664",
+    "bytes": 5034
+  },
+  "source_capture": {
+    "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/initial_capture.json",
+    "sha256": "c22c2063b5fb3d1d55c18f842c7dfda211690f299391822eb3b3acea8f87bd1e",
+    "bytes": 4064
+  },
+  "support": {
+    "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/support_reuse.json",
+    "sha256": "8d3bbbee23647b7d03dc916fb6fceb076dd078c00a19791949128e23edd4bd02",
+    "bytes": 26120
+  },
+  "mandatory_prior_reason_precision": {
+    "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/prior_global_reason_precision.json",
+    "sha256": "bc877eac11d1da14152c927eec73721fc3b524f7824da4b3662ce69c01cec218",
+    "bytes": 1588
+  },
+  "counts": {
+    "primary": 136,
+    "types": 15,
+    "fields": 82,
+    "locals": 35,
+    "params": 4,
+    "associated_tags": 15,
+    "owners": 5,
+    "CLI_total": 258,
+    "CLI_selected": 151,
+    "CLI_retained": 107,
+    "field_parents": 14,
+    "source_macros": 0
+  },
+  "compiler_rebind_native_Git_production_actions": 0
+}

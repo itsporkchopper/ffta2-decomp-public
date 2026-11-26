@@ -1,0 +1,7 @@
+{
+  "status": "AUTHOR_CHECKER_ONLY_EXTERN_POINTER_SPACING_GUARD",
+  "failed_helper_sha256": "7107528619f2c0e0436e8193762dbce1ecfad02db4f7dea7a7b74734958318cf",
+  "first_failure": "WorldMapMini_Initialize extern G *data_ov006_02136200 has no whitespace between star and identifier; old generic parser incorrectly required it.",
+  "correction": "Accept exact actual extern pointer spelling and retain named type/pointer-depth; Root scratch, map, sources and compiler outputs unchanged.",
+  "compiler_source_actions": 0
+}

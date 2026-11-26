@@ -1,0 +1,3161 @@
+{
+  "status": "FROZEN_EARLY_SCOPED_PLAN_PENDING_INDEPENDENT_SEMANTIC_REVIEW",
+  "initial_capture": {
+    "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/initial_capture.json",
+    "sha256": "c22c2063b5fb3d1d55c18f842c7dfda211690f299391822eb3b3acea8f87bd1e",
+    "bytes": 4064
+  },
+  "bindings": [
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "type",
+      "old": "CB",
+      "new": "WorldMapMiniTaskContext",
+      "evidence": "Private current file-local yield callback context view; preserves the exact declared prefix/fields, all opaque spans and actual ARM32 layout; no complete allocation/type/ABI claim.",
+      "kind": "type",
+      "declaration_byte": 79,
+      "declaration_line": 6,
+      "observation_indices": [
+        0,
+        3
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "type",
+          "CB",
+          ""
+        ],
+        [
+          "WorldMapMini_Initialize",
+          "type",
+          "CB",
+          "struct CB"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "field:CB.f",
+      "old": "f",
+      "new": "yieldCallback",
+      "evidence": "The complete task calls this exact+0xc s32 callback for yields/phase waits, with original arguments and callback ABI. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 68,
+      "declaration_line": 5,
+      "observation_indices": [
+        2
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "field:CB.f",
+          "f",
+          "void (*)(s32)"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "param:WorldMapMini_Initialize",
+      "old": "a",
+      "new": "task",
+      "evidence": "Task context supplied through current callback ABI; all cb calls and physical operands unchanged.",
+      "kind": "param",
+      "declaration_byte": 4181,
+      "declaration_line": 112,
+      "observation_indices": [
+        66
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "param:WorldMapMini_Initialize",
+          "a",
+          "CB *"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Cleanup",
+      "scope": "type",
+      "old": "CB",
+      "new": "WorldMapMiniTaskContext",
+      "evidence": "Private current file-local yield callback context view; preserves the exact declared prefix/fields, all opaque spans and actual ARM32 layout; no complete allocation/type/ABI claim.",
+      "kind": "type",
+      "declaration_byte": 79,
+      "declaration_line": 6,
+      "observation_indices": [
+        0,
+        3
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Cleanup",
+          "type",
+          "CB",
+          ""
+        ],
+        [
+          "WorldMapMini_Cleanup",
+          "type",
+          "CB",
+          "struct CB"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Cleanup",
+      "scope": "field:CB.f",
+      "old": "f",
+      "new": "yieldCallback",
+      "evidence": "The complete task calls this exact+0xc s32 callback for yields/phase waits, with original arguments and callback ABI. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 68,
+      "declaration_line": 5,
+      "observation_indices": [
+        2
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Cleanup",
+          "field:CB.f",
+          "f",
+          "void (*)(s32)"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Cleanup",
+      "scope": "param:WorldMapMini_Cleanup",
+      "old": "a",
+      "new": "task",
+      "evidence": "Task context supplied through current callback ABI; all cb calls and physical operands unchanged.",
+      "kind": "param",
+      "declaration_byte": 1560,
+      "declaration_line": 53,
+      "observation_indices": [
+        29
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Cleanup",
+          "param:WorldMapMini_Cleanup",
+          "a",
+          "CB *"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Run",
+      "scope": "type",
+      "old": "CB",
+      "new": "WorldMapMiniTaskContext",
+      "evidence": "Private current file-local yield callback context view; preserves the exact declared prefix/fields, all opaque spans and actual ARM32 layout; no complete allocation/type/ABI claim.",
+      "kind": "type",
+      "declaration_byte": 79,
+      "declaration_line": 6,
+      "observation_indices": [
+        0,
+        3
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Run",
+          "type",
+          "CB",
+          ""
+        ],
+        [
+          "WorldMapMini_Run",
+          "type",
+          "CB",
+          "struct CB"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Run",
+      "scope": "field:CB.f",
+      "old": "f",
+      "new": "yieldCallback",
+      "evidence": "The complete task calls this exact+0xc s32 callback for yields/phase waits, with original arguments and callback ABI. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 68,
+      "declaration_line": 5,
+      "observation_indices": [
+        2
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Run",
+          "field:CB.f",
+          "f",
+          "void (*)(s32)"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Run",
+      "scope": "param:WorldMapMini_Run",
+      "old": "a",
+      "new": "task",
+      "evidence": "Task context supplied through current callback ABI; all cb calls and physical operands unchanged.",
+      "kind": "param",
+      "declaration_byte": 473,
+      "declaration_line": 18,
+      "observation_indices": [
+        4
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Run",
+          "param:WorldMapMini_Run",
+          "a",
+          "CB *"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "type",
+      "old": "H",
+      "new": "WorldMapMiniFileEntryView",
+      "evidence": "Private current file-local FileEntry_OpenAndRead result/data-address access view; preserves the exact declared prefix/fields, all opaque spans and actual ARM32 layout; no complete allocation/type/ABI claim.",
+      "kind": "type",
+      "declaration_byte": 136,
+      "declaration_line": 11,
+      "observation_indices": [
+        4,
+        7
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "type",
+          "H",
+          ""
+        ],
+        [
+          "WorldMapMini_Initialize",
+          "type",
+          "H",
+          "struct H"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "field:H.f10",
+      "old": "f10",
+      "new": "dataAddress",
+      "evidence": "The exact OpenAndRead result+0x10 supplies retained file-data addresses; existing s32 address view remains s32. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 129,
+      "declaration_line": 10,
+      "observation_indices": [
+        6
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "field:H.f10",
+          "f10",
+          "s32"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "type",
+      "old": "G",
+      "new": "WorldMapMiniInitStateView",
+      "evidence": "Private current file-local local runtime-state access view; preserves the exact declared prefix/fields, all opaque spans and actual ARM32 layout; no complete allocation/type/ABI claim.",
+      "kind": "type",
+      "declaration_byte": 736,
+      "declaration_line": 38,
+      "observation_indices": [
+        8,
+        60
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "type",
+          "G",
+          ""
+        ],
+        [
+          "WorldMapMini_Initialize",
+          "type",
+          "G",
+          "struct G"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "type",
+      "old": "G",
+      "new": "WorldMapMiniAreaMapStateView",
+      "evidence": "Private current file-local local runtime-state access view; preserves the exact declared prefix/fields, all opaque spans and actual ARM32 layout; no complete allocation/type/ABI claim.",
+      "kind": "type",
+      "declaration_byte": 649,
+      "declaration_line": 34,
+      "observation_indices": [
+        32,
+        47
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_HandleAreaMapMessage",
+          "type",
+          "G",
+          ""
+        ],
+        [
+          "WorldMapMini_HandleAreaMapMessage",
+          "type",
+          "G",
+          "struct G"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_RebuildDetailContent",
+      "scope": "type",
+      "old": "G",
+      "new": "WorldMapMiniDetailStateView",
+      "evidence": "Private current file-local local runtime-state access view; preserves the exact declared prefix/fields, all opaque spans and actual ARM32 layout; no complete allocation/type/ABI claim.",
+      "kind": "type",
+      "declaration_byte": 327,
+      "declaration_line": 20,
+      "observation_indices": [
+        6,
+        16
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_RebuildDetailContent",
+          "type",
+          "G",
+          ""
+        ],
+        [
+          "WorldMapMini_RebuildDetailContent",
+          "type",
+          "G",
+          "struct G"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Cleanup",
+      "scope": "type",
+      "old": "G",
+      "new": "WorldMapMiniCleanupStateView",
+      "evidence": "Private current file-local local runtime-state access view; preserves the exact declared prefix/fields, all opaque spans and actual ARM32 layout; no complete allocation/type/ABI claim.",
+      "kind": "type",
+      "declaration_byte": 416,
+      "declaration_line": 22,
+      "observation_indices": [
+        4,
+        28
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Cleanup",
+          "type",
+          "G",
+          ""
+        ],
+        [
+          "WorldMapMini_Cleanup",
+          "type",
+          "G",
+          "struct G"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "field:G.fc",
+      "old": "fc",
+      "new": "projectionTaskId",
+      "evidence": "Task_Create callback Scene3D_SetupProjection produces this32-bit handle; Cleanup passes the same+0xc word to Task_Kill. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 179,
+      "declaration_line": 14,
+      "observation_indices": [
+        12
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "field:G.fc",
+          "fc",
+          "s32"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "field:G.f18",
+      "old": "f18",
+      "new": "systemLayoutId",
+      "evidence": "UiLayout_Load(gWorldMapMiniAucSysLayoutName,1) produces this handle, later released as loaded UI data. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 193,
+      "declaration_line": 14,
+      "observation_indices": [
+        15
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "field:G.f18",
+          "f18",
+          "s32"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "field:G.f1c",
+      "old": "f1c",
+      "new": "mapLayoutId",
+      "evidence": "UiLayout_Load(gWorldMapMiniMiniMapLayoutName,1) produces the exact layout handle used by all three map-window handlers. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 198,
+      "declaration_line": 14,
+      "observation_indices": [
+        16
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "field:G.f1c",
+          "f1c",
+          "s32"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "field:G.f20",
+      "old": "f20",
+      "new": "baseWindowId",
+      "evidence": "UiObj_Create installs HandleBaseWindowMessage; Cleanup requests destroy and polls this handle. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 211,
+      "declaration_line": 15,
+      "observation_indices": [
+        17
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "field:G.f20",
+          "f20",
+          "s32"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "field:G.f24",
+      "old": "f24",
+      "new": "areaMapWindowId",
+      "evidence": "UiObj_Create installs HandleAreaMapMessage; Cleanup requests destroy and polls this handle. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 216,
+      "declaration_line": 15,
+      "observation_indices": [
+        18
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "field:G.f24",
+          "f24",
+          "s32"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "field:G.sfc",
+      "old": "sfc",
+      "new": "hoverTextId",
+      "evidence": "Signed16 ID stores the floating hover text constructor result; text updater destroys it under existing -1 gate. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 349,
+      "declaration_line": 20,
+      "observation_indices": [
+        34
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "field:G.sfc",
+          "sfc",
+          "s16"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "field:G.f108",
+      "old": "f108",
+      "new": "miniWorldDataAddress",
+      "evidence": "Exact mini-world file data address is retained for nibble/LUT area lookup and later Mem_Free. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 424,
+      "declaration_line": 24,
+      "observation_indices": [
+        38
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "field:G.f108",
+          "f108",
+          "s32"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "field:G.f110",
+      "old": "f110",
+      "new": "areaInfoWindowId",
+      "evidence": "UiObj_Create installs HandleAreaInfoWindowMessage; Cleanup requests destroy and polls this handle. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 466,
+      "declaration_line": 27,
+      "observation_indices": [
+        41
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "field:G.f110",
+          "f110",
+          "s32"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "field:G.f5c0",
+      "old": "f5c0",
+      "new": "characterRegionBackup",
+      "evidence": "Allocated0x1000 bytes copy characterData+0x6000, later freed; no decoded character/asset meaning asserted. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 714,
+      "declaration_line": 37,
+      "observation_indices": [
+        57
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "field:G.f5c0",
+          "f5c0",
+          "u8 *"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "field:G.f5c4",
+      "old": "f5c4",
+      "new": "characterPrefixBackup",
+      "evidence": "Allocated0x400 bytes copy the prefix at characterData+0x6000, later freed; original address view unchanged. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 721,
+      "declaration_line": 37,
+      "observation_indices": [
+        58
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "field:G.f5c4",
+          "f5c4",
+          "u8 *"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "field:G.f5c8",
+      "old": "f5c8",
+      "new": "nextCharacterPrefixBackup",
+      "evidence": "Allocated0x400 bytes copy characterData+0x7000, later freed; no padding or full-page assertion. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 728,
+      "declaration_line": 37,
+      "observation_indices": [
+        59
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "field:G.f5c8",
+          "f5c8",
+          "u8 *"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Cleanup",
+      "scope": "field:G.fc",
+      "old": "fc",
+      "new": "projectionTaskId",
+      "evidence": "Task_Create callback Scene3D_SetupProjection produces this32-bit handle; Cleanup passes the same+0xc word to Task_Kill. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 123,
+      "declaration_line": 9,
+      "observation_indices": [
+        8
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Cleanup",
+          "field:G.fc",
+          "fc",
+          "s32"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Cleanup",
+      "scope": "field:G.f18",
+      "old": "f18",
+      "new": "systemLayoutId",
+      "evidence": "UiLayout_Load(gWorldMapMiniAucSysLayoutName,1) produces this handle, later released as loaded UI data. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 137,
+      "declaration_line": 9,
+      "observation_indices": [
+        11
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Cleanup",
+          "field:G.f18",
+          "f18",
+          "s32"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Cleanup",
+      "scope": "field:G.f1c",
+      "old": "f1c",
+      "new": "mapLayoutId",
+      "evidence": "UiLayout_Load(gWorldMapMiniMiniMapLayoutName,1) produces the exact layout handle used by all three map-window handlers. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 142,
+      "declaration_line": 9,
+      "observation_indices": [
+        12
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Cleanup",
+          "field:G.f1c",
+          "f1c",
+          "s32"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Cleanup",
+      "scope": "field:G.f20",
+      "old": "f20",
+      "new": "baseWindowId",
+      "evidence": "UiObj_Create installs HandleBaseWindowMessage; Cleanup requests destroy and polls this handle. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 155,
+      "declaration_line": 10,
+      "observation_indices": [
+        13
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Cleanup",
+          "field:G.f20",
+          "f20",
+          "s32"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Cleanup",
+      "scope": "field:G.f24",
+      "old": "f24",
+      "new": "areaMapWindowId",
+      "evidence": "UiObj_Create installs HandleAreaMapMessage; Cleanup requests destroy and polls this handle. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 160,
+      "declaration_line": 10,
+      "observation_indices": [
+        14
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Cleanup",
+          "field:G.f24",
+          "f24",
+          "s32"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Cleanup",
+      "scope": "field:G.sfc",
+      "old": "sfc",
+      "new": "hoverTextId",
+      "evidence": "Signed16 ID stores the floating hover text constructor result; text updater destroys it under existing -1 gate. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 200,
+      "declaration_line": 12,
+      "observation_indices": [
+        16
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Cleanup",
+          "field:G.sfc",
+          "sfc",
+          "s16"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Cleanup",
+      "scope": "field:G.f108",
+      "old": "f108",
+      "new": "miniWorldDataAddress",
+      "evidence": "Exact mini-world file data address is retained for nibble/LUT area lookup and later Mem_Free. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 242,
+      "declaration_line": 14,
+      "observation_indices": [
+        18
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Cleanup",
+          "field:G.f108",
+          "f108",
+          "s32"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Cleanup",
+      "scope": "field:G.f110",
+      "old": "f110",
+      "new": "areaInfoWindowId",
+      "evidence": "UiObj_Create installs HandleAreaInfoWindowMessage; Cleanup requests destroy and polls this handle. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 274,
+      "declaration_line": 16,
+      "observation_indices": [
+        20
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Cleanup",
+          "field:G.f110",
+          "f110",
+          "s32"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Cleanup",
+      "scope": "field:G.f5c0",
+      "old": "f5c0",
+      "new": "characterRegionBackup",
+      "evidence": "Allocated0x1000 bytes copy characterData+0x6000, later freed; no decoded character/asset meaning asserted. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 396,
+      "declaration_line": 21,
+      "observation_indices": [
+        25
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Cleanup",
+          "field:G.f5c0",
+          "f5c0",
+          "s32"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Cleanup",
+      "scope": "field:G.f5c4",
+      "old": "f5c4",
+      "new": "characterPrefixBackup",
+      "evidence": "Allocated0x400 bytes copy the prefix at characterData+0x6000, later freed; original address view unchanged. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 402,
+      "declaration_line": 21,
+      "observation_indices": [
+        26
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Cleanup",
+          "field:G.f5c4",
+          "f5c4",
+          "s32"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Cleanup",
+      "scope": "field:G.f5c8",
+      "old": "f5c8",
+      "new": "nextCharacterPrefixBackup",
+      "evidence": "Allocated0x400 bytes copy characterData+0x7000, later freed; no padding or full-page assertion. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 408,
+      "declaration_line": 21,
+      "observation_indices": [
+        27
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Cleanup",
+          "field:G.f5c8",
+          "f5c8",
+          "s32"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "field:G.f28",
+      "old": "f28",
+      "new": "foundation4bitTextureId",
+      "evidence": "UiTexture_GetOrLoad with exact accepted literal-derived Foundation4bit key produces the retained handle; basename only, no texture-format inference. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 221,
+      "declaration_line": 15,
+      "observation_indices": [
+        19
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "field:G.f28",
+          "f28",
+          "s32"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "field:G.f2c",
+      "old": "f2c",
+      "new": "cursorEffect",
+      "evidence": "The exact allocated0x4c effect-slot pointer receives screen X/Y, matrix/handle fields and is used by cursor input; allocation failure remains unchecked. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 234,
+      "declaration_line": 16,
+      "observation_indices": [
+        20
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "field:G.f2c",
+          "f2c",
+          "u8 *"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "field:G.f30",
+      "old": "f30",
+      "new": "notRuleFileDataAddress",
+      "evidence": "FileEntry result for accepted SsNotRulePalettePath supplies the retained numeric data address; naming is file-key identity only. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 247,
+      "declaration_line": 17,
+      "observation_indices": [
+        21
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "field:G.f30",
+          "f30",
+          "s32"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "field:G.f38",
+      "old": "f38",
+      "new": "notRuleSelectedFileDataAddress",
+      "evidence": "FileEntry result for accepted SsNotRuleSelPalettePath supplies the retained numeric data address; naming is file-key identity only. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 257,
+      "declaration_line": 17,
+      "observation_indices": [
+        23
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "field:G.f38",
+          "f38",
+          "s32"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "field:G.f40",
+      "old": "f40",
+      "new": "ruleFileDataAddress",
+      "evidence": "FileEntry result for accepted SsRulePalettePath supplies the retained numeric data address; naming is file-key identity only. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 267,
+      "declaration_line": 17,
+      "observation_indices": [
+        25
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "field:G.f40",
+          "f40",
+          "s32"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "field:G.f48",
+      "old": "f48",
+      "new": "ruleSelectedFileDataAddress",
+      "evidence": "FileEntry result for accepted SsRuleSelPalettePath supplies the retained numeric data address; naming is file-key identity only. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 277,
+      "declaration_line": 17,
+      "observation_indices": [
+        27
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "field:G.f48",
+          "f48",
+          "s32"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "field:G.f34",
+      "old": "f34",
+      "new": "notRuleFileBytes",
+      "evidence": "FileEntry_GetSize for accepted SsNotRulePalettePath supplies this exact32-bit byte count. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 252,
+      "declaration_line": 17,
+      "observation_indices": [
+        22
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "field:G.f34",
+          "f34",
+          "s32"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "field:G.f3c",
+      "old": "f3c",
+      "new": "notRuleSelectedFileBytes",
+      "evidence": "FileEntry_GetSize for accepted SsNotRuleSelPalettePath supplies this exact32-bit byte count. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 262,
+      "declaration_line": 17,
+      "observation_indices": [
+        24
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "field:G.f3c",
+          "f3c",
+          "s32"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "field:G.f44",
+      "old": "f44",
+      "new": "ruleFileBytes",
+      "evidence": "FileEntry_GetSize for accepted SsRulePalettePath supplies this exact32-bit byte count. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 272,
+      "declaration_line": 17,
+      "observation_indices": [
+        26
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "field:G.f44",
+          "f44",
+          "s32"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "field:G.f4c",
+      "old": "f4c",
+      "new": "ruleSelectedFileBytes",
+      "evidence": "FileEntry_GetSize for accepted SsRuleSelPalettePath supplies this exact32-bit byte count. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 282,
+      "declaration_line": 17,
+      "observation_indices": [
+        28
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "field:G.f4c",
+          "f4c",
+          "s32"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "field:G.f50",
+      "old": "f50",
+      "new": "notRuleResourceSlot",
+      "evidence": "Narrowed byte result of func_020a3828 for accepted SsNotRule file data; exact index selects its resource entry and is passed to element byte+0x1d by func_020b0b68. No success/range/palette-format invariant. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 294,
+      "declaration_line": 18,
+      "observation_indices": [
+        29
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "field:G.f50",
+          "f50",
+          "u8"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "field:G.f51",
+      "old": "f51",
+      "new": "notRuleSelectedResourceSlot",
+      "evidence": "Narrowed byte result of func_020a3828 for accepted SsNotRuleSel file data; exact index selects its resource entry and is passed to element byte+0x1d by func_020b0b68. No success/range/palette-format invariant. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 299,
+      "declaration_line": 18,
+      "observation_indices": [
+        30
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "field:G.f51",
+          "f51",
+          "u8"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "field:G.f52",
+      "old": "f52",
+      "new": "ruleResourceSlot",
+      "evidence": "Narrowed byte result of func_020a3828 for accepted SsRule file data; exact index selects its resource entry and is passed to element byte+0x1d by func_020b0b68. No success/range/palette-format invariant. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 304,
+      "declaration_line": 18,
+      "observation_indices": [
+        31
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "field:G.f52",
+          "f52",
+          "u8"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "field:G.f53",
+      "old": "f53",
+      "new": "ruleSelectedResourceSlot",
+      "evidence": "Narrowed byte result of func_020a3828 for accepted SsRuleSel file data; exact index selects its resource entry and is passed to element byte+0x1d by func_020b0b68. No success/range/palette-format invariant. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 309,
+      "declaration_line": 18,
+      "observation_indices": [
+        32
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "field:G.f53",
+          "f53",
+          "u8"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "field:G.b50",
+      "old": "b50",
+      "new": "notRuleResourceSlot",
+      "evidence": "Narrowed byte result of func_020a3828 for accepted SsNotRule file data; exact index selects its resource entry and is passed to element byte+0x1d by func_020b0b68. No success/range/palette-format invariant. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 541,
+      "declaration_line": 30,
+      "observation_indices": [
+        36
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_HandleAreaMapMessage",
+          "field:G.b50",
+          "b50",
+          "u8"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "field:G.b51",
+      "old": "b51",
+      "new": "notRuleSelectedResourceSlot",
+      "evidence": "Narrowed byte result of func_020a3828 for accepted SsNotRuleSel file data; exact index selects its resource entry and is passed to element byte+0x1d by func_020b0b68. No success/range/palette-format invariant. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 546,
+      "declaration_line": 30,
+      "observation_indices": [
+        37
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_HandleAreaMapMessage",
+          "field:G.b51",
+          "b51",
+          "u8"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "field:G.b52",
+      "old": "b52",
+      "new": "ruleResourceSlot",
+      "evidence": "Narrowed byte result of func_020a3828 for accepted SsRule file data; exact index selects its resource entry and is passed to element byte+0x1d by func_020b0b68. No success/range/palette-format invariant. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 551,
+      "declaration_line": 30,
+      "observation_indices": [
+        38
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_HandleAreaMapMessage",
+          "field:G.b52",
+          "b52",
+          "u8"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "field:G.b53",
+      "old": "b53",
+      "new": "ruleSelectedResourceSlot",
+      "evidence": "Narrowed byte result of func_020a3828 for accepted SsRuleSel file data; exact index selects its resource entry and is passed to element byte+0x1d by func_020b0b68. No success/range/palette-format invariant. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 556,
+      "declaration_line": 30,
+      "observation_indices": [
+        39
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_HandleAreaMapMessage",
+          "field:G.b53",
+          "b53",
+          "u8"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "field:G.f100",
+      "old": "f100",
+      "new": "areaGroupIndex",
+      "evidence": "Runtime value indexes the exact five signed area-slot records via worldData+0x74+groupIndex*5; no group gameplay-policy identity. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 380,
+      "declaration_line": 22,
+      "observation_indices": [
+        36
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "field:G.f100",
+          "f100",
+          "s32"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "field:G.f100",
+      "old": "f100",
+      "new": "areaGroupIndex",
+      "evidence": "Runtime value indexes the exact five signed area-slot records via worldData+0x74+groupIndex*5; no group gameplay-policy identity. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 641,
+      "declaration_line": 33,
+      "observation_indices": [
+        46
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_HandleAreaMapMessage",
+          "field:G.f100",
+          "f100",
+          "s32"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_RebuildDetailContent",
+      "scope": "field:G.f100",
+      "old": "f100",
+      "new": "areaGroupIndex",
+      "evidence": "Runtime value indexes the exact five signed area-slot records via worldData+0x74+groupIndex*5; no group gameplay-policy identity. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 167,
+      "declaration_line": 12,
+      "observation_indices": [
+        8
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_RebuildDetailContent",
+          "field:G.f100",
+          "f100",
+          "s32"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "field:G.f114",
+      "old": "f114",
+      "new": "firstGroupRecordAddress",
+      "evidence": "func_020cb688(0) returns table27/stride28 record0 address orNULL; retained32-bit view is not repaired. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 480,
+      "declaration_line": 28,
+      "observation_indices": [
+        42
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "field:G.f114",
+          "f114",
+          "s32"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "field:G.f24c",
+      "old": "f24c",
+      "new": "hoverAreaId",
+      "evidence": "Cursor input writes current mapped/available area ID; text updater reads the same+0x24c word. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 530,
+      "declaration_line": 30,
+      "observation_indices": [
+        45
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "field:G.f24c",
+          "f24c",
+          "s32"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "field:G.f250",
+      "old": "f250",
+      "new": "cachedHoverAreaId",
+      "evidence": "Text updater stores the hover area before replacing floating text, so cache does not guarantee successful creation. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 536,
+      "declaration_line": 30,
+      "observation_indices": [
+        46
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "field:G.f250",
+          "f250",
+          "s32"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "field:G.f254",
+      "old": "f254",
+      "new": "cachedInfoAreaId",
+      "evidence": "Text updater compares/stores selected-area byte to control separate info-message request. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 542,
+      "declaration_line": 30,
+      "observation_indices": [
+        47
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "field:G.f254",
+          "f254",
+          "s32"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "field:G.f258",
+      "old": "f258",
+      "new": "lastInputAreaId",
+      "evidence": "Input handler compares/stores the accepted area ID before resetting the raw+0x104 counter. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 548,
+      "declaration_line": 30,
+      "observation_indices": [
+        48
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "field:G.f258",
+          "f258",
+          "s32"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "field:G.f25c",
+      "old": "f25c",
+      "new": "hoverSoundPrimed",
+      "evidence": "Hover text updater tests nonzero under its sound argument, sets1 on nonzero-area refresh; initializer0 suppresses first sound. No globalBoolean convention. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 554,
+      "declaration_line": 30,
+      "observation_indices": [
+        49
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "field:G.f25c",
+          "f25c",
+          "s32"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "field:G.f484",
+      "old": "f484",
+      "new": "subBgCharacterData",
+      "evidence": "Exact state+0x46c character-load record+0x18 buffer is filled by certified FinishCharacterLoad; copied regions retain all original lengths. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 604,
+      "declaration_line": 32,
+      "observation_indices": [
+        52
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "field:G.f484",
+          "f484",
+          "u8 *"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "field:G.f530",
+      "old": "f530",
+      "new": "subObjSpriteResource",
+      "evidence": "Whole40-byte existing record is cleared0x28, started, finished and queued/released as the same sprite resource; complete receiver record size0x28, unknown controls remain opaque. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 647,
+      "declaration_line": 34,
+      "observation_indices": [
+        54
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "field:G.f530",
+          "f530",
+          "u8[40]"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "field:G.f558",
+      "old": "f558",
+      "new": "subObjPaletteResource",
+      "evidence": "Whole36-byte existing storage is cleared0x24 at state+0x558 and used as same palette resource for load/queue/release; s32[9] retained. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 667,
+      "declaration_line": 35,
+      "observation_indices": [
+        55
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "field:G.f558",
+          "f558",
+          "s32[9]"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Cleanup",
+      "scope": "field:G.e",
+      "old": "e",
+      "new": "effectSlots",
+      "evidence": "All four complete0x4c records share allocator/transform/update/release lifecycle and exact stride; internal opaque bytes are not individually decoded. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 317,
+      "declaration_line": 18,
+      "observation_indices": [
+        22
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Cleanup",
+          "field:G.e",
+          "e",
+          "u8[4][76]"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "type",
+      "old": "F",
+      "new": "WorldMapMiniAreaElementView",
+      "evidence": "Private current file-local area element+8 visibility-bit access view; preserves the exact declared prefix/fields, all opaque spans and actual ARM32 layout; no complete allocation/type/ABI claim.",
+      "kind": "type",
+      "declaration_byte": 180,
+      "declaration_line": 10,
+      "observation_indices": [
+        0,
+        4
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_HandleAreaMapMessage",
+          "type",
+          "F",
+          ""
+        ],
+        [
+          "WorldMapMini_HandleAreaMapMessage",
+          "type",
+          "F",
+          "struct F"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "type",
+      "old": "R",
+      "new": "WorldMapMiniLayoutGeometryView",
+      "evidence": "Private current file-local layout/element geometry receiver access view; preserves the exact declared prefix/fields, all opaque spans and actual ARM32 layout; no complete allocation/type/ABI claim.",
+      "kind": "type",
+      "declaration_byte": 274,
+      "declaration_line": 14,
+      "observation_indices": [
+        5,
+        15
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_HandleAreaMapMessage",
+          "type",
+          "R",
+          ""
+        ],
+        [
+          "WorldMapMini_HandleAreaMapMessage",
+          "type",
+          "R",
+          "struct R"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "type",
+      "old": "Q",
+      "new": "WorldMapMiniAreaGroupRecordView",
+      "evidence": "Private current file-local five-area group record access view; preserves the exact declared prefix/fields, all opaque spans and actual ARM32 layout; no complete allocation/type/ABI claim.",
+      "kind": "type",
+      "declaration_byte": 352,
+      "declaration_line": 19,
+      "observation_indices": [
+        16,
+        24
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_HandleAreaMapMessage",
+          "type",
+          "Q",
+          ""
+        ],
+        [
+          "WorldMapMini_HandleAreaMapMessage",
+          "type",
+          "Q",
+          "struct Q"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "type",
+      "old": "GP",
+      "new": "WorldMapMiniAreaGroupSourceView",
+      "evidence": "Private current file-local world-data signed group-slot prefix access view; preserves the exact declared prefix/fields, all opaque spans and actual ARM32 layout; no complete allocation/type/ABI claim.",
+      "kind": "type",
+      "declaration_byte": 411,
+      "declaration_line": 23,
+      "observation_indices": [
+        25,
+        28
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_HandleAreaMapMessage",
+          "type",
+          "GP",
+          ""
+        ],
+        [
+          "WorldMapMini_HandleAreaMapMessage",
+          "type",
+          "GP",
+          "struct GP"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "type",
+      "old": "Obj",
+      "new": "WorldMapMiniAreaMapObjectView",
+      "evidence": "Private current file-local area-map callback object prefix access view; preserves the exact declared prefix/fields, all opaque spans and actual ARM32 layout; no complete allocation/type/ABI claim.",
+      "kind": "type",
+      "declaration_byte": 693,
+      "declaration_line": 37,
+      "observation_indices": [
+        48,
+        50
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_HandleAreaMapMessage",
+          "type",
+          "Obj",
+          ""
+        ],
+        [
+          "WorldMapMini_HandleAreaMapMessage",
+          "type",
+          "Obj",
+          "struct Obj"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "field:F.b22",
+      "old": "b22",
+      "new": "visible",
+      "evidence": "Exact actual ARM32 element+8 bit22 is the same field written by certified UiElement_SetVisibleWithChildren; caller raw predicate converted by !=0 only. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 169,
+      "declaration_line": 9,
+      "observation_indices": [
+        3
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_HandleAreaMapMessage",
+          "field:F.b22",
+          "b22",
+          "u32"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "field:R.h4",
+      "old": "h4",
+      "new": "layoutX",
+      "evidence": "Returned layout geometry supplies UiObj_SetRect X. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 222,
+      "declaration_line": 12,
+      "observation_indices": [
+        7
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_HandleAreaMapMessage",
+          "field:R.h4",
+          "h4",
+          "s16"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "field:R.h6",
+      "old": "h6",
+      "new": "layoutY",
+      "evidence": "Returned layout geometry supplies UiObj_SetRect Y. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 226,
+      "declaration_line": 12,
+      "observation_indices": [
+        8
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_HandleAreaMapMessage",
+          "field:R.h6",
+          "h6",
+          "s16"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "field:R.h8",
+      "old": "h8",
+      "new": "layoutWidth",
+      "evidence": "Returned unsigned16 layout dimension supplies UiObj_SetRect width. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 234,
+      "declaration_line": 12,
+      "observation_indices": [
+        9
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_HandleAreaMapMessage",
+          "field:R.h8",
+          "h8",
+          "u16"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "field:R.ha",
+      "old": "ha",
+      "new": "layoutHeight",
+      "evidence": "Returned unsigned16 layout dimension supplies UiObj_SetRect height. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 238,
+      "declaration_line": 12,
+      "observation_indices": [
+        10
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_HandleAreaMapMessage",
+          "field:R.ha",
+          "ha",
+          "u16"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "field:R.hc",
+      "old": "hc",
+      "new": "elementX",
+      "evidence": "Element descriptor+0xc is cached then used in rectangle-center X calculation. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 250,
+      "declaration_line": 13,
+      "observation_indices": [
+        11
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_HandleAreaMapMessage",
+          "field:R.hc",
+          "hc",
+          "s16"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "field:R.he",
+      "old": "he",
+      "new": "elementY",
+      "evidence": "Element descriptor+0xe is cached then used in rectangle-center Y calculation. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 254,
+      "declaration_line": 13,
+      "observation_indices": [
+        12
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_HandleAreaMapMessage",
+          "field:R.he",
+          "he",
+          "s16"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "field:R.h10",
+      "old": "h10",
+      "new": "elementWidth",
+      "evidence": "Element descriptor+0x10 unsigned dimension is cached then divided by2 for center X. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 262,
+      "declaration_line": 13,
+      "observation_indices": [
+        13
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_HandleAreaMapMessage",
+          "field:R.h10",
+          "h10",
+          "u16"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "field:R.h12",
+      "old": "h12",
+      "new": "elementHeight",
+      "evidence": "Element descriptor+0x12 unsigned dimension is cached then divided by2 for center Y. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 267,
+      "declaration_line": 13,
+      "observation_indices": [
+        14
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_HandleAreaMapMessage",
+          "field:R.h12",
+          "h12",
+          "u16"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "field:Q.b8",
+      "old": "b8",
+      "new": "firstAreaId",
+      "evidence": "Exact group byte is supplied to UpdateAreaElementVisuals/UpdateAreaIndicatorVisuals as the area ID, preserving zero and raw-value paths. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 330,
+      "declaration_line": 18,
+      "observation_indices": [
+        19
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_HandleAreaMapMessage",
+          "field:Q.b8",
+          "b8",
+          "u8"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "field:Q.b9",
+      "old": "b9",
+      "new": "secondAreaId",
+      "evidence": "Exact group byte is supplied to UpdateAreaElementVisuals/UpdateAreaIndicatorVisuals as the area ID, preserving zero and raw-value paths. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 334,
+      "declaration_line": 18,
+      "observation_indices": [
+        20
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_HandleAreaMapMessage",
+          "field:Q.b9",
+          "b9",
+          "u8"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "field:Q.ba",
+      "old": "ba",
+      "new": "thirdAreaId",
+      "evidence": "Exact group byte is supplied to UpdateAreaElementVisuals/UpdateAreaIndicatorVisuals as the area ID, preserving zero and raw-value paths. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 338,
+      "declaration_line": 18,
+      "observation_indices": [
+        21
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_HandleAreaMapMessage",
+          "field:Q.ba",
+          "ba",
+          "u8"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "field:Q.bb",
+      "old": "bb",
+      "new": "fourthAreaId",
+      "evidence": "Exact group byte is supplied to UpdateAreaElementVisuals/UpdateAreaIndicatorVisuals as the area ID, preserving zero and raw-value paths. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 342,
+      "declaration_line": 18,
+      "observation_indices": [
+        22
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_HandleAreaMapMessage",
+          "field:Q.bb",
+          "bb",
+          "u8"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "field:Q.bc",
+      "old": "bc",
+      "new": "fifthAreaId",
+      "evidence": "Exact group byte is supplied to UpdateAreaElementVisuals/UpdateAreaIndicatorVisuals as the area ID, preserving zero and raw-value paths. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 346,
+      "declaration_line": 18,
+      "observation_indices": [
+        23
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_HandleAreaMapMessage",
+          "field:Q.bc",
+          "bc",
+          "u8"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "field:GP.tab",
+      "old": "tab",
+      "new": "areaGroupSlotPrefix",
+      "evidence": "Declared single signed byte is the start/prefix of world-data area-group slots at+0x74; raw external indexing beyond the declared prefix remains exact, no enlarged array extent. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 401,
+      "declaration_line": 22,
+      "observation_indices": [
+        27
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_HandleAreaMapMessage",
+          "field:GP.tab",
+          "tab",
+          "s8[1]"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "field:G.h0",
+      "old": "h0",
+      "new": "x",
+      "evidence": "Nested8-byte cached rectangle field0 feeds initializer center X. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 578,
+      "declaration_line": 31,
+      "observation_indices": [
+        40
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_HandleAreaMapMessage",
+          "field:G.h0",
+          "h0",
+          "s16"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "field:G.h2",
+      "old": "h2",
+      "new": "y",
+      "evidence": "Nested8-byte cached rectangle field2 feeds initializer center Y. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 582,
+      "declaration_line": 31,
+      "observation_indices": [
+        41
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_HandleAreaMapMessage",
+          "field:G.h2",
+          "h2",
+          "s16"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "field:G.h4",
+      "old": "h4",
+      "new": "width",
+      "evidence": "Nested8-byte cached rectangle field4 feeds initializer half-width. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 590,
+      "declaration_line": 31,
+      "observation_indices": [
+        42
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_HandleAreaMapMessage",
+          "field:G.h4",
+          "h4",
+          "u16"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "field:G.h6",
+      "old": "h6",
+      "new": "height",
+      "evidence": "Nested8-byte cached rectangle field6 feeds initializer half-height. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 594,
+      "declaration_line": 31,
+      "observation_indices": [
+        43
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_HandleAreaMapMessage",
+          "field:G.h6",
+          "h6",
+          "u16"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "field:G.w",
+      "old": "w",
+      "new": "areaRectPrefix",
+      "evidence": "Complete declared one-record8-byte prefix of cached area rectangle storage at+0x54; producer raw writes start at entry1 and consumers index by rawarea ID. No full-array extent/entry0 validity claim. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 600,
+      "declaration_line": 31,
+      "observation_indices": [
+        44
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_HandleAreaMapMessage",
+          "field:G.w",
+          "w",
+          "struct (unnamed struct at /Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/src/ov006/WorldMapMini_HandleAreaMapMessage.c:31:5)[1]"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "param:WorldMapMini_HandleAreaMapMessage",
+      "old": "ev",
+      "new": "message",
+      "evidence": "Exact u32 message operand array; switch message[0] dispatches existing protocol, no length/prototype repair.",
+      "kind": "param",
+      "declaration_byte": 1590,
+      "declaration_line": 60,
+      "observation_indices": [
+        52
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_HandleAreaMapMessage",
+          "param:WorldMapMini_HandleAreaMapMessage",
+          "ev",
+          "u32 *"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_RebuildDetailContent",
+      "scope": "type",
+      "old": "BG",
+      "new": "WorldMapMiniTilemapResourceView",
+      "evidence": "Private current file-local tilemap load resource prefix access view; preserves the exact declared prefix/fields, all opaque spans and actual ARM32 layout; no complete allocation/type/ABI claim.",
+      "kind": "type",
+      "declaration_byte": 115,
+      "declaration_line": 8,
+      "observation_indices": [
+        0,
+        5
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_RebuildDetailContent",
+          "type",
+          "BG",
+          ""
+        ],
+        [
+          "WorldMapMini_RebuildDetailContent",
+          "type",
+          "BG",
+          "struct BG"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_RebuildDetailContent",
+      "scope": "type",
+      "old": "W",
+      "new": "WorldMapMiniWorldStateView",
+      "evidence": "Private current file-local world-data raw flag access view; preserves the exact declared prefix/fields, all opaque spans and actual ARM32 layout; no complete allocation/type/ABI claim.",
+      "kind": "type",
+      "declaration_byte": 386,
+      "declaration_line": 25,
+      "observation_indices": [
+        17,
+        20
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_RebuildDetailContent",
+          "type",
+          "W",
+          ""
+        ],
+        [
+          "WorldMapMini_RebuildDetailContent",
+          "type",
+          "W",
+          "struct W"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_RebuildDetailContent",
+      "scope": "field:BG.f14",
+      "old": "f14",
+      "new": "tilemapByteCount",
+      "evidence": "Exact same state+0x490/0x4b8/0x4e0 record+0x14 is loaded from file metadata by certified FinishTilemapLoad. Existing ==0 queue/update branch remains, without reinterpreting the count as pending state. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 67,
+      "declaration_line": 5,
+      "observation_indices": [
+        2
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_RebuildDetailContent",
+          "field:BG.f14",
+          "f14",
+          "s32"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_RebuildDetailContent",
+      "scope": "field:BG.f18",
+      "old": "f18",
+      "new": "tilemapData",
+      "evidence": "Exact record+0x18 pointer is the loaded tilemap buffer in complete FinishTilemapLoad and transfer receivers; all raw indexing unchanged. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 81,
+      "declaration_line": 6,
+      "observation_indices": [
+        3
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_RebuildDetailContent",
+          "field:BG.f18",
+          "f18",
+          "u16 *"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_RebuildDetailContent",
+      "scope": "field:G.bg",
+      "old": "bg",
+      "new": "tilemapResources",
+      "evidence": "Whole three40-byte contexts correspond exactly to started tilemaps at+0x490/+0x4b8/+0x4e0; fourth at+0x508 lies outside member and remains raw. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 210,
+      "declaration_line": 14,
+      "observation_indices": [
+        10
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_RebuildDetailContent",
+          "field:G.bg",
+          "bg",
+          "BG[3]"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_RebuildDetailContent",
+      "scope": "field:G.f57c",
+      "old": "f57c",
+      "new": "detailTextIds",
+      "evidence": "Whole16-u32 capacity stores IDs from complete kind3 text constructor and elements pass byaddress to generic object-ID destroy loop; no count/capacity guarantee. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 255,
+      "declaration_line": 16,
+      "observation_indices": [
+        12
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_RebuildDetailContent",
+          "field:G.f57c",
+          "f57c",
+          "u32[16]"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_RebuildDetailContent",
+      "scope": "field:G.f5bc",
+      "old": "f5bc",
+      "new": "detailTextCount",
+      "evidence": "Exact signed32 count increments with constructor-ID stores and bounds destruction loop, then resets0; no nonnegative/capacity guarantee. Entire current declared member span is selected; type,width,order,signedness and unchecked/error paths remain exact.",
+      "kind": "field",
+      "declaration_byte": 273,
+      "declaration_line": 17,
+      "observation_indices": [
+        13
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_RebuildDetailContent",
+          "field:G.f5bc",
+          "f5bc",
+          "s32"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "local:WorldMapMini_Initialize:line115",
+      "old": "r5",
+      "new": "miniWorldGraTextureId",
+      "evidence": "Exact UiTexture_GetOrLoad result for accepted MiniWorldGra key, used by resource-slot registration.",
+      "kind": "local",
+      "declaration_byte": 4207,
+      "declaration_line": 115,
+      "observation_indices": [
+        68
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "local:WorldMapMini_Initialize:line115",
+          "r5",
+          "s32"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "local:WorldMapMini_Initialize:line116",
+      "old": "sel",
+      "new": "selectedAreaId",
+      "evidence": "Saved byte0x16 becomes selected-area ID under the exact existing20\u21922 fallback/group mapping.",
+      "kind": "local",
+      "declaration_byte": 4219,
+      "declaration_line": 116,
+      "observation_indices": [
+        69
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "local:WorldMapMini_Initialize:line116",
+          "sel",
+          "s32"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "local:WorldMapMini_Initialize:line117",
+      "old": "h0",
+      "new": "miniWorldFileEntry",
+      "evidence": "Complete OpenAndRead result for established mini-world file key, later closed.",
+      "kind": "local",
+      "declaration_byte": 4231,
+      "declaration_line": 117,
+      "observation_indices": [
+        70
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "local:WorldMapMini_Initialize:line117",
+          "h0",
+          "H *"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "local:WorldMapMini_Initialize:line117",
+      "old": "h1",
+      "new": "notRuleFileEntry",
+      "evidence": "OpenAndRead result for accepted SsNotRule key.",
+      "kind": "local",
+      "declaration_byte": 4236,
+      "declaration_line": 117,
+      "observation_indices": [
+        71
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "local:WorldMapMini_Initialize:line117",
+          "h1",
+          "H *"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "local:WorldMapMini_Initialize:line117",
+      "old": "h2",
+      "new": "notRuleSelectedFileEntry",
+      "evidence": "OpenAndRead result for accepted SsNotRuleSel key.",
+      "kind": "local",
+      "declaration_byte": 4241,
+      "declaration_line": 117,
+      "observation_indices": [
+        72
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "local:WorldMapMini_Initialize:line117",
+          "h2",
+          "H *"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "local:WorldMapMini_Initialize:line117",
+      "old": "h3",
+      "new": "ruleFileEntry",
+      "evidence": "OpenAndRead result for accepted SsRule key.",
+      "kind": "local",
+      "declaration_byte": 4246,
+      "declaration_line": 117,
+      "observation_indices": [
+        73
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "local:WorldMapMini_Initialize:line117",
+          "h3",
+          "H *"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "local:WorldMapMini_Initialize:line117",
+      "old": "h4",
+      "new": "ruleSelectedFileEntry",
+      "evidence": "OpenAndRead result for accepted SsRuleSel key.",
+      "kind": "local",
+      "declaration_byte": 4251,
+      "declaration_line": 117,
+      "observation_indices": [
+        74
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "local:WorldMapMini_Initialize:line117",
+          "h4",
+          "H *"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "local:WorldMapMini_Initialize:line118",
+      "old": "p",
+      "new": "worldData",
+      "evidence": "Opaque current world-data source whose selected group slots are read as signed bytes; no structure expansion.",
+      "kind": "local",
+      "declaration_byte": 4263,
+      "declaration_line": 118,
+      "observation_indices": [
+        75
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "local:WorldMapMini_Initialize:line118",
+          "p",
+          "u8 *"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "local:WorldMapMini_Initialize:line120",
+      "old": "e",
+      "new": "areaRectStateBase",
+      "evidence": "Biased runtime root+areaId*8 base whose actual rectangle fields remain+0x54..+0x5a, not a cast to a new object.",
+      "kind": "local",
+      "declaration_byte": 4288,
+      "declaration_line": 120,
+      "observation_indices": [
+        78
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "local:WorldMapMini_Initialize:line120",
+          "e",
+          "u8 *"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "local:WorldMapMini_Initialize:line121",
+      "old": "spr",
+      "new": "cursorEffect",
+      "evidence": "Pointer returned by four-slot allocator, initialized with cursor coordinates/matrix handle.",
+      "kind": "local",
+      "declaration_byte": 4299,
+      "declaration_line": 121,
+      "observation_indices": [
+        79
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "local:WorldMapMini_Initialize:line121",
+          "spr",
+          "u8 *"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "local:WorldMapMini_Initialize:line131",
+      "old": "q",
+      "new": "stateWords",
+      "evidence": "u16 view first reads previous-state words then writes copied runtime words; generic state-word role preserves both bases.",
+      "kind": "local",
+      "declaration_byte": 4595,
+      "declaration_line": 131,
+      "observation_indices": [
+        80
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "local:WorldMapMini_Initialize:line131",
+          "q",
+          "u16 *"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "local:WorldMapMini_Initialize:line132",
+      "old": "v0",
+      "new": "previousStateWord0",
+      "evidence": "Exact first previous-state u16 copied without new policy meaning.",
+      "kind": "local",
+      "declaration_byte": 4637,
+      "declaration_line": 132,
+      "observation_indices": [
+        81
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "local:WorldMapMini_Initialize:line132",
+          "v0",
+          "u16"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "local:WorldMapMini_Initialize:line133",
+      "old": "v1",
+      "new": "previousStateWord1",
+      "evidence": "Exact second previous-state u16 copied without new mode normalization.",
+      "kind": "local",
+      "declaration_byte": 4660,
+      "declaration_line": 133,
+      "observation_indices": [
+        82
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "local:WorldMapMini_Initialize:line133",
+          "v1",
+          "u16"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "local:WorldMapMini_Initialize:line157",
+      "old": "g",
+      "new": "state",
+      "evidence": "Full local runtime view used to clear the existing sprite-load record.",
+      "kind": "local",
+      "declaration_byte": 5649,
+      "declaration_line": 157,
+      "observation_indices": [
+        84
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "local:WorldMapMini_Initialize:line157",
+          "g",
+          "G *"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "local:WorldMapMini_HandleAreaMapMessage:line62",
+      "old": "d",
+      "new": "worldData",
+      "evidence": "Current world-data pointer used by exact group-slot reads.",
+      "kind": "local",
+      "declaration_byte": 1604,
+      "declaration_line": 62,
+      "observation_indices": [
+        53
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_HandleAreaMapMessage",
+          "local:WorldMapMini_HandleAreaMapMessage:line62",
+          "d",
+          "GP *"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "local:WorldMapMini_HandleAreaMapMessage:line66",
+      "old": "r",
+      "new": "geometry",
+      "evidence": "Actual returned layout/element geometry view; both producer bases retained.",
+      "kind": "local",
+      "declaration_byte": 1678,
+      "declaration_line": 66,
+      "observation_indices": [
+        54
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_HandleAreaMapMessage",
+          "local:WorldMapMini_HandleAreaMapMessage:line66",
+          "r",
+          "R *"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "local:WorldMapMini_HandleAreaMapMessage:line67",
+      "old": "h",
+      "new": "areaElementList",
+      "evidence": "The same element0 list from layout supplies all element iterators.",
+      "kind": "local",
+      "declaration_byte": 1695,
+      "declaration_line": 67,
+      "observation_indices": [
+        55
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_HandleAreaMapMessage",
+          "local:WorldMapMini_HandleAreaMapMessage:line67",
+          "h",
+          "void *"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "local:WorldMapMini_HandleAreaMapMessage:line97",
+      "old": "h",
+      "new": "areaElementList",
+      "evidence": "The same element0 list from layout supplies all element iterators.",
+      "kind": "local",
+      "declaration_byte": 2681,
+      "declaration_line": 97,
+      "observation_indices": [
+        61
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_HandleAreaMapMessage",
+          "local:WorldMapMini_HandleAreaMapMessage:line97",
+          "h",
+          "void *"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "local:WorldMapMini_HandleAreaMapMessage:line69",
+      "old": "t",
+      "new": "mapLayoutId",
+      "evidence": "Current runtime map layout handle passed unchanged to BuildFromLayout.",
+      "kind": "local",
+      "declaration_byte": 1725,
+      "declaration_line": 69,
+      "observation_indices": [
+        57
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_HandleAreaMapMessage",
+          "local:WorldMapMini_HandleAreaMapMessage:line69",
+          "t",
+          "u32"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "local:WorldMapMini_HandleAreaMapMessage:line94",
+      "old": "fl",
+      "new": "isAvailable",
+      "evidence": "Only local boolean result of func_020cad30(areaId)!=0, no gameplay predicate identity.",
+      "kind": "local",
+      "declaration_byte": 2633,
+      "declaration_line": 94,
+      "observation_indices": [
+        58
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_HandleAreaMapMessage",
+          "local:WorldMapMini_HandleAreaMapMessage:line94",
+          "fl",
+          "s32"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "local:WorldMapMini_HandleAreaMapMessage:line95",
+      "old": "v",
+      "new": "areaId",
+      "evidence": "Signed group-slot value used as one-based area-element index.",
+      "kind": "local",
+      "declaration_byte": 2649,
+      "declaration_line": 95,
+      "observation_indices": [
+        59
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_HandleAreaMapMessage",
+          "local:WorldMapMini_HandleAreaMapMessage:line95",
+          "v",
+          "s32"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "local:WorldMapMini_HandleAreaMapMessage:line96",
+      "old": "e3",
+      "new": "areaElement",
+      "evidence": "Typed selected element receiving exact resource-slot byte.",
+      "kind": "local",
+      "declaration_byte": 2663,
+      "declaration_line": 96,
+      "observation_indices": [
+        60
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_HandleAreaMapMessage",
+          "local:WorldMapMini_HandleAreaMapMessage:line96",
+          "e3",
+          "F *"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "local:WorldMapMini_HandleAreaMapMessage:line106",
+      "old": "e",
+      "new": "areaElement",
+      "evidence": "Typed iterator element receiving visible bit.",
+      "kind": "local",
+      "declaration_byte": 2867,
+      "declaration_line": 106,
+      "observation_indices": [
+        63
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_HandleAreaMapMessage",
+          "local:WorldMapMini_HandleAreaMapMessage:line106",
+          "e",
+          "F *"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "local:WorldMapMini_HandleAreaMapMessage:line120",
+      "old": "b",
+      "new": "resourceSlot",
+      "evidence": "Byte selected from exact resource-slot fields under unchanged raw predicates.",
+      "kind": "local",
+      "declaration_byte": 3267,
+      "declaration_line": 120,
+      "observation_indices": [
+        64
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_HandleAreaMapMessage",
+          "local:WorldMapMini_HandleAreaMapMessage:line120",
+          "b",
+          "u32"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "local:WorldMapMini_HandleAreaMapMessage:line137",
+      "old": "q",
+      "new": "areaGroup",
+      "evidence": "Exact group-record pointer from func_020cb7a8; rawpresence byte retained.",
+      "kind": "local",
+      "declaration_byte": 3874,
+      "declaration_line": 137,
+      "observation_indices": [
+        65
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_HandleAreaMapMessage",
+          "local:WorldMapMini_HandleAreaMapMessage:line137",
+          "q",
+          "Q *"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "local:WorldMapMini_HandleAreaMapMessage:line155",
+      "old": "q",
+      "new": "areaGroup",
+      "evidence": "Exact group-record pointer from func_020cb7a8; rawpresence byte retained.",
+      "kind": "local",
+      "declaration_byte": 4518,
+      "declaration_line": 155,
+      "observation_indices": [
+        67
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_HandleAreaMapMessage",
+          "local:WorldMapMini_HandleAreaMapMessage:line155",
+          "q",
+          "Q *"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_RebuildDetailContent",
+      "scope": "local:WorldMapMini_RebuildDetailContent:line56",
+      "old": "map2",
+      "new": "detailTilemap",
+      "evidence": "Selected mode-dependent detail tilemap pointer, original base retained.",
+      "kind": "local",
+      "declaration_byte": 1654,
+      "declaration_line": 56,
+      "observation_indices": [
+        49
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_RebuildDetailContent",
+          "local:WorldMapMini_RebuildDetailContent:line56",
+          "map2",
+          "u16 *"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_RebuildDetailContent",
+      "scope": "local:WorldMapMini_RebuildDetailContent:line57",
+      "old": "w",
+      "new": "worldData",
+      "evidence": "Opaque world-data pointer used for five group-slot reads and rawflags.",
+      "kind": "local",
+      "declaration_byte": 1668,
+      "declaration_line": 57,
+      "observation_indices": [
+        50
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_RebuildDetailContent",
+          "local:WorldMapMini_RebuildDetailContent:line57",
+          "w",
+          "u8 *"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_RebuildDetailContent",
+      "scope": "local:WorldMapMini_RebuildDetailContent:line61",
+      "old": "bg",
+      "new": "tilemapResource",
+      "evidence": "Selected existing tilemap context, including original count==0 branch.",
+      "kind": "local",
+      "declaration_byte": 1713,
+      "declaration_line": 61,
+      "observation_indices": [
+        54
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_RebuildDetailContent",
+          "local:WorldMapMini_RebuildDetailContent:line61",
+          "bg",
+          "BG *"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_RebuildDetailContent",
+      "scope": "local:WorldMapMini_RebuildDetailContent:line87",
+      "old": "q",
+      "new": "groupRecord",
+      "evidence": "Actual table27 record returned for the current signed area slot.",
+      "kind": "local",
+      "declaration_byte": 2316,
+      "declaration_line": 87,
+      "observation_indices": [
+        59
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_RebuildDetailContent",
+          "local:WorldMapMini_RebuildDetailContent:line87",
+          "q",
+          "u8 *"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_RebuildDetailContent",
+      "scope": "local:WorldMapMini_RebuildDetailContent:line104",
+      "old": "r",
+      "new": "textId",
+      "evidence": "Exact kind3 text constructor result appended to stored-ID array.",
+      "kind": "local",
+      "declaration_byte": 2916,
+      "declaration_line": 104,
+      "observation_indices": [
+        60
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_RebuildDetailContent",
+          "local:WorldMapMini_RebuildDetailContent:line104",
+          "r",
+          "u32"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_RebuildDetailContent",
+      "scope": "local:WorldMapMini_RebuildDetailContent:line202",
+      "old": "g",
+      "new": "state",
+      "evidence": "Local runtime view used only for stored text-ID/count access.",
+      "kind": "local",
+      "declaration_byte": 5566,
+      "declaration_line": 202,
+      "observation_indices": [
+        64
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_RebuildDetailContent",
+          "local:WorldMapMini_RebuildDetailContent:line202",
+          "g",
+          "G *"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_RebuildDetailContent",
+      "scope": "local:WorldMapMini_RebuildDetailContent:line237",
+      "old": "g",
+      "new": "state",
+      "evidence": "Local runtime view used only for stored text-ID/count access.",
+      "kind": "local",
+      "declaration_byte": 6250,
+      "declaration_line": 237,
+      "observation_indices": [
+        65
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_RebuildDetailContent",
+          "local:WorldMapMini_RebuildDetailContent:line237",
+          "g",
+          "G *"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Cleanup",
+      "scope": "local:WorldMapMini_Cleanup:line56",
+      "old": "h",
+      "new": "windowId",
+      "evidence": "Reused window-ID/zero-ID variable for original registry-absence polls; final rawzero poll retained.",
+      "kind": "local",
+      "declaration_byte": 1584,
+      "declaration_line": 56,
+      "observation_indices": [
+        31
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Cleanup",
+          "local:WorldMapMini_Cleanup:line56",
+          "h",
+          "s32"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_Run",
+      "scope": "local:WorldMapMini_Run:line20",
+      "old": "r",
+      "new": "pressedButtons",
+      "evidence": "Pad_GetPressed result with existing touchcancel replacement2; raw mask values unchanged.",
+      "kind": "local",
+      "declaration_byte": 486,
+      "declaration_line": 20,
+      "observation_indices": [
+        5
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Run",
+          "local:WorldMapMini_Run:line20",
+          "r",
+          "u32"
+        ]
+      ]
+    }
+  ],
+  "associated_tags": [
+    {
+      "owner": "WorldMapMini_Initialize",
+      "type": "CB",
+      "tag": "CB",
+      "new": "WorldMapMiniTaskContext",
+      "declaration_byte": 35,
+      "typedef_byte": 79,
+      "associated_observation_indices": [
+        0
+      ]
+    },
+    {
+      "owner": "WorldMapMini_Cleanup",
+      "type": "CB",
+      "tag": "CB",
+      "new": "WorldMapMiniTaskContext",
+      "declaration_byte": 35,
+      "typedef_byte": 79,
+      "associated_observation_indices": [
+        0
+      ]
+    },
+    {
+      "owner": "WorldMapMini_Run",
+      "type": "CB",
+      "tag": "CB",
+      "new": "WorldMapMiniTaskContext",
+      "declaration_byte": 35,
+      "typedef_byte": 79,
+      "associated_observation_indices": [
+        0
+      ]
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "type": "H",
+      "tag": "H",
+      "new": "WorldMapMiniFileEntryView",
+      "declaration_byte": 99,
+      "typedef_byte": 136,
+      "associated_observation_indices": [
+        4
+      ]
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "type": "G",
+      "tag": "G",
+      "new": "WorldMapMiniInitStateView",
+      "declaration_byte": 155,
+      "typedef_byte": 736,
+      "associated_observation_indices": [
+        8
+      ]
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "type": "G",
+      "tag": "G",
+      "new": "WorldMapMiniAreaMapStateView",
+      "declaration_byte": 476,
+      "typedef_byte": 649,
+      "associated_observation_indices": [
+        32
+      ]
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "type": "G",
+      "tag": "G",
+      "new": "WorldMapMiniDetailStateView",
+      "declaration_byte": 135,
+      "typedef_byte": 327,
+      "associated_observation_indices": [
+        6
+      ]
+    },
+    {
+      "owner": "WorldMapMini_Cleanup",
+      "type": "G",
+      "tag": "G",
+      "new": "WorldMapMiniCleanupStateView",
+      "declaration_byte": 99,
+      "typedef_byte": 416,
+      "associated_observation_indices": [
+        4
+      ]
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "type": "F",
+      "tag": "F",
+      "new": "WorldMapMiniAreaElementView",
+      "declaration_byte": 124,
+      "typedef_byte": 180,
+      "associated_observation_indices": [
+        0
+      ]
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "type": "R",
+      "tag": "R",
+      "new": "WorldMapMiniLayoutGeometryView",
+      "declaration_byte": 198,
+      "typedef_byte": 274,
+      "associated_observation_indices": [
+        5
+      ]
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "type": "Q",
+      "tag": "Q",
+      "new": "WorldMapMiniAreaGroupRecordView",
+      "declaration_byte": 292,
+      "typedef_byte": 352,
+      "associated_observation_indices": [
+        16
+      ]
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "type": "GP",
+      "tag": "GP",
+      "new": "WorldMapMiniAreaGroupSourceView",
+      "declaration_byte": 370,
+      "typedef_byte": 411,
+      "associated_observation_indices": [
+        25
+      ]
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "type": "Obj",
+      "tag": "Obj",
+      "new": "WorldMapMiniAreaMapObjectView",
+      "declaration_byte": 667,
+      "typedef_byte": 693,
+      "associated_observation_indices": [
+        48
+      ]
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "type": "BG",
+      "tag": "BG",
+      "new": "WorldMapMiniTilemapResourceView",
+      "declaration_byte": 35,
+      "typedef_byte": 115,
+      "associated_observation_indices": [
+        0
+      ]
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "type": "W",
+      "tag": "W",
+      "new": "WorldMapMiniWorldStateView",
+      "declaration_byte": 346,
+      "typedef_byte": 386,
+      "associated_observation_indices": [
+        17
+      ]
+    }
+  ],
+  "counts": {
+    "primary": 136,
+    "types": 15,
+    "fields": 82,
+    "locals": 35,
+    "params": 4,
+    "associated_tags": 15,
+    "owners": 5,
+    "CLI_total": 258,
+    "CLI_selected": 151,
+    "CLI_retained": 107,
+    "field_parents": 14,
+    "source_macros": 0
+  },
+  "limits": [
+    "Only scoped identifier spellings. No types/layout/order/expression/ABI/behavior fixes.",
+    "Keep unknown task callback identities, previous-state/mode policy fields, rawflags and opaque pads.",
+    "Keep RebuildDetailContent f5cc[8] raw: only first5 icon slot bytes observed, trailing3 not classified; Cleanup f530[0x90] is mixed resource/ID storage and remains raw.",
+    "GP.tab and G.w names denote only declared single-element prefixes, never full group/rectangle arrays.",
+    "BG.f14 is loaded tilemap byte count; preserve prior global table bytes but correct pending-state wording additively in this scoped evidence.",
+    "No source macro definitions or selected free captures; four shared header macro definitions unchanged.",
+    "Raw callback signatures, void-return/physicalr0 adapters, nullable tables/allocations and raw0-ID cleanup poll unchanged."
+  ]
+}

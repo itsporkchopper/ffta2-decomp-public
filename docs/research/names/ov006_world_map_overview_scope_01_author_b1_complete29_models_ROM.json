@@ -1,0 +1,413 @@
+{
+  "status": "EXACT_RELEVANT29_SOURCE_AND_ORIGINAL_ENVELOPES_NO_COMPILE",
+  "models": [
+    {
+      "owner": "MenuGraphics_BeginResourceLoad",
+      "current": {
+        "path": "src/main/MenuGraphics_BeginResourceLoad.c",
+        "sha256": "3e4f99d2bfba592230caf1185b56d71417f4d5515ea3f0bb3b926f87faaafe00",
+        "bytes": 941
+      },
+      "module": "main",
+      "address": 34610112,
+      "code_bytes": 148,
+      "original_code_sha256": "8f30e78eb3c40d156e1ea50c1b5acaf72a684fff6dc4d3bcbe544a005ee1bfd4",
+      "authority": "current5+exact15 approved local aliases+5 exact resource receivers+3 certified palette/visibility+1 exact geometry sink; see support_reuse"
+    },
+    {
+      "owner": "MenuGraphics_FinishCharacterLoad",
+      "current": {
+        "path": "src/main/MenuGraphics_FinishCharacterLoad.c",
+        "sha256": "21db7228169398e85ca8360b9335b7f34d7357557aa9b1fb1076d27971d21204",
+        "bytes": 1632
+      },
+      "module": "main",
+      "address": 34611032,
+      "code_bytes": 276,
+      "original_code_sha256": "e6ee8bc26ca7ab334dde858c5b29325be4119ee4589bb56ade95ec6cfbc184ac",
+      "authority": "current5+exact15 approved local aliases+5 exact resource receivers+3 certified palette/visibility+1 exact geometry sink; see support_reuse"
+    },
+    {
+      "owner": "MenuGraphics_FinishResourceLoad",
+      "current": {
+        "path": "src/main/MenuGraphics_FinishResourceLoad.c",
+        "sha256": "40a7c803897dff4eca47bab29aac41265217ef450391ad02f745620e5e173b02",
+        "bytes": 837
+      },
+      "module": "main",
+      "address": 34610260,
+      "code_bytes": 200,
+      "original_code_sha256": "12cfc9a561554572286188bf6e24dab7cb789ee7a4aa06168c2def4da78bb2ef",
+      "authority": "current5+exact15 approved local aliases+5 exact resource receivers+3 certified palette/visibility+1 exact geometry sink; see support_reuse"
+    },
+    {
+      "owner": "MenuGraphics_FinishSpriteLoad",
+      "current": {
+        "path": "src/main/MenuGraphics_FinishSpriteLoad.c",
+        "sha256": "ece52f07ffea53a8e5457f0669fe16fc86cff33362ec5304007bb164d07e6e91",
+        "bytes": 2932
+      },
+      "module": "main",
+      "address": 34612900,
+      "code_bytes": 440,
+      "original_code_sha256": "51a1f676a5fcde255a39b07609873444fb23d8c432c1162319ff45f1126febcd",
+      "authority": "current5+exact15 approved local aliases+5 exact resource receivers+3 certified palette/visibility+1 exact geometry sink; see support_reuse"
+    },
+    {
+      "owner": "MenuGraphics_FinishTilemapLoad",
+      "current": {
+        "path": "src/main/MenuGraphics_FinishTilemapLoad.c",
+        "sha256": "f6bb1ecbc612f3cd7b74d8b30e152a5386f319557d08cee7a8f971f1b466ee4d",
+        "bytes": 1264
+      },
+      "module": "main",
+      "address": 34611900,
+      "code_bytes": 296,
+      "original_code_sha256": "0c235df907990df07c95dc2777e640edb76932d139d684f4053cf32db2834a2a",
+      "authority": "current5+exact15 approved local aliases+5 exact resource receivers+3 certified palette/visibility+1 exact geometry sink; see support_reuse"
+    },
+    {
+      "owner": "UiElement_SetVisibleWithChildren",
+      "current": {
+        "path": "src/main/UiElement_SetVisibleWithChildren.c",
+        "sha256": "af38493e82741d1b5c5bf0a80ccdece05d30490b6f2f278046f59f6a02d97fd0",
+        "bytes": 557
+      },
+      "module": "main",
+      "address": 34274148,
+      "code_bytes": 92,
+      "original_code_sha256": "4c4fcd62abc143e7fe9163bd637c8db4de37f45a6616b71049fd88936348cabd",
+      "authority": "current5+exact15 approved local aliases+5 exact resource receivers+3 certified palette/visibility+1 exact geometry sink; see support_reuse"
+    },
+    {
+      "owner": "UiObj_SetRect",
+      "current": {
+        "path": "src/main/UiObj_SetRect.c",
+        "sha256": "409277d2499464e86d2878c965a46208baed2ad05d9769b0e5db00978ddde42d",
+        "bytes": 408
+      },
+      "module": "main",
+      "address": 34285452,
+      "code_bytes": 56,
+      "original_code_sha256": "4068eca76d300ce183a45e844ee0fe2ff0edf85d1eba1ec73864779ee1245a50",
+      "authority": "current5+exact15 approved local aliases+5 exact resource receivers+3 certified palette/visibility+1 exact geometry sink; see support_reuse"
+    },
+    {
+      "owner": "func_020a3828",
+      "current": {
+        "path": "src/main/func_020a3828.c",
+        "sha256": "f6365f97bd1f874aac853f70bb2be52c82564662fe68fd118468a16b3c4ccda1",
+        "bytes": 540
+      },
+      "module": "main",
+      "address": 34224168,
+      "code_bytes": 92,
+      "original_code_sha256": "c87525c5e3d4b940f9fd8a353207378d60b2cad0c713990c018fb31f99a4ada7",
+      "authority": "current5+exact15 approved local aliases+5 exact resource receivers+3 certified palette/visibility+1 exact geometry sink; see support_reuse"
+    },
+    {
+      "owner": "func_020b0b68",
+      "current": {
+        "path": "src/main/func_020b0b68.c",
+        "sha256": "59eefc84b3ba37ac7c4283b8230c01a8febf47953b1f9f6ece63ffed4a389e1f",
+        "bytes": 284
+      },
+      "module": "main",
+      "address": 34278248,
+      "code_bytes": 8,
+      "original_code_sha256": "0998aabde260034f784225c5b5f20876b0145076db7ad06edd35bc3313ed9d25",
+      "authority": "current5+exact15 approved local aliases+5 exact resource receivers+3 certified palette/visibility+1 exact geometry sink; see support_reuse"
+    },
+    {
+      "owner": "WorldMapMini_AllocateEffectSlot",
+      "current": {
+        "path": "src/ov006/WorldMapMini_AllocateEffectSlot.c",
+        "sha256": "5ead8f05429b7b9bf92382a91994023fc7fa18aa181b1c10306d086d2ea770f9",
+        "bytes": 607
+      },
+      "module": "ov006",
+      "address": 34811840,
+      "code_bytes": 120,
+      "original_code_sha256": "f5c174a7a39fdc518e87cf636d8fcd162d51d361c7392080f5dcea99f8b1d4dd",
+      "authority": "current5+exact15 approved local aliases+5 exact resource receivers+3 certified palette/visibility+1 exact geometry sink; see support_reuse"
+    },
+    {
+      "owner": "WorldMapMini_BeginSubBgGraphicsLoad",
+      "current": {
+        "path": "src/ov006/WorldMapMini_BeginSubBgGraphicsLoad.c",
+        "sha256": "4653d903ec3d0eff8629782adc3464b5556eb6a506d08ab4ecce38f785e9f13e",
+        "bytes": 1808
+      },
+      "module": "ov006",
+      "address": 34814952,
+      "code_bytes": 536,
+      "original_code_sha256": "69f3b248c5edad96741c5ec5f853d018612ccf63c6e4a34e7cea04a0a20a1f2a",
+      "authority": "current5+exact15 approved local aliases+5 exact resource receivers+3 certified palette/visibility+1 exact geometry sink; see support_reuse"
+    },
+    {
+      "owner": "WorldMapMini_Cleanup",
+      "current": {
+        "path": "src/ov006/WorldMapMini_Cleanup.c",
+        "sha256": "85c485d8c63d06a35da4e06bad3455881819a9d837b511aa0c1d845fff90f36e",
+        "bytes": 4007
+      },
+      "module": "ov006",
+      "address": 34822460,
+      "code_bytes": 780,
+      "original_code_sha256": "bd2b5b2747981fc39bf3c1c26493815b573f4065a02dc18b95c3a3fbf9af33ae",
+      "authority": "current5+exact15 approved local aliases+5 exact resource receivers+3 certified palette/visibility+1 exact geometry sink; see support_reuse"
+    },
+    {
+      "owner": "WorldMapMini_CreateTileText",
+      "current": {
+        "path": "src/ov006/WorldMapMini_CreateTileText.c",
+        "sha256": "cabe48a249c1ad6270fbea6bcbc7f8ed102c3a333e5b36ab384039250e730aba",
+        "bytes": 810
+      },
+      "module": "ov006",
+      "address": 34816936,
+      "code_bytes": 164,
+      "original_code_sha256": "7a02391349a8eddd36efb40b372fba9e28787a0b7879690c86cb4d73459c4775",
+      "authority": "current5+exact15 approved local aliases+5 exact resource receivers+3 certified palette/visibility+1 exact geometry sink; see support_reuse"
+    },
+    {
+      "owner": "WorldMapMini_CreateTileTextWithCenterFlag",
+      "current": {
+        "path": "src/ov006/WorldMapMini_CreateTileTextWithCenterFlag.c",
+        "sha256": "33596a4e623eb1a45720f32b347d1eb05510b72b67b5f55388411fba55036650",
+        "bytes": 807
+      },
+      "module": "ov006",
+      "address": 34817276,
+      "code_bytes": 188,
+      "original_code_sha256": "4a8d1d2a57b171c3eb4978e2ef53757b50c3053280906ca41465cb6087f6804a",
+      "authority": "current5+exact15 approved local aliases+5 exact resource receivers+3 certified palette/visibility+1 exact geometry sink; see support_reuse"
+    },
+    {
+      "owner": "WorldMapMini_DestroyDetailTextObjects",
+      "current": {
+        "path": "src/ov006/WorldMapMini_DestroyDetailTextObjects.c",
+        "sha256": "d522eff45cd468414e2b9c4d468eef4a6db2f15b6654c042c6a2091a2426b91b",
+        "bytes": 464
+      },
+      "module": "ov006",
+      "address": 34815776,
+      "code_bytes": 68,
+      "original_code_sha256": "290e12e24d8b38f95087ef3b802c358ace74cfa0afbe5696f443d2449756caeb",
+      "authority": "current5+exact15 approved local aliases+5 exact resource receivers+3 certified palette/visibility+1 exact geometry sink; see support_reuse"
+    },
+    {
+      "owner": "WorldMapMini_DrawSprites",
+      "current": {
+        "path": "src/ov006/WorldMapMini_DrawSprites.c",
+        "sha256": "1206e23c1234da3b51edb5ad7987bbf45deb71bc2017a52ef9317976a1c6750f",
+        "bytes": 1047
+      },
+      "module": "ov006",
+      "address": 34813364,
+      "code_bytes": 168,
+      "original_code_sha256": "ccba15ac463bd1d7053b06a689a43bbce752adc906539ea4392e64a173a2940b",
+      "authority": "current5+exact15 approved local aliases+5 exact resource receivers+3 certified palette/visibility+1 exact geometry sink; see support_reuse"
+    },
+    {
+      "owner": "WorldMapMini_GetAreaAt",
+      "current": {
+        "path": "src/ov006/WorldMapMini_GetAreaAt.c",
+        "sha256": "95a5d426621dfada5798a4fdd14dd5c6fd38ea0546c0938b9a7570aeba693afb",
+        "bytes": 611
+      },
+      "module": "ov006",
+      "address": 34823240,
+      "code_bytes": 160,
+      "original_code_sha256": "d289eab3137902b1fe49e22fb29958304617aeb13f203284c105d9dacb65e700",
+      "authority": "current5+exact15 approved local aliases+5 exact resource receivers+3 certified palette/visibility+1 exact geometry sink; see support_reuse"
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaInfoWindowMessage",
+      "current": {
+        "path": "src/ov006/WorldMapMini_HandleAreaInfoWindowMessage.c",
+        "sha256": "648b52bc8740669af9eff4876fa91c76cbd998dc56d0ceb401aea24ee66c50f8",
+        "bytes": 2650
+      },
+      "module": "ov006",
+      "address": 34812100,
+      "code_bytes": 496,
+      "original_code_sha256": "2c2345b9aff245768e693e2dec1a67805251fba381d10cfee1ae3d1c37c28530",
+      "authority": "current5+exact15 approved local aliases+5 exact resource receivers+3 certified palette/visibility+1 exact geometry sink; see support_reuse"
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "current": {
+        "path": "src/ov006/WorldMapMini_HandleAreaMapMessage.c",
+        "sha256": "c51f5a0803916a72faf848fe88e072a3185f444f8dd5d423c5d7ed9fd37d0206",
+        "bytes": 5174
+      },
+      "module": "ov006",
+      "address": 34813532,
+      "code_bytes": 832,
+      "original_code_sha256": "8170fa6a6611f5630527dcef54446d77f84023373088398292bc460ae6b4f4a3",
+      "authority": "current5+exact15 approved local aliases+5 exact resource receivers+3 certified palette/visibility+1 exact geometry sink; see support_reuse"
+    },
+    {
+      "owner": "WorldMapMini_HandleCursorInput",
+      "current": {
+        "path": "src/ov006/WorldMapMini_HandleCursorInput.c",
+        "sha256": "9d0daef9c9f08e88759413d6a1a1eb0ff9e3c7760bbd79bd8a7922e20111f09e",
+        "bytes": 3311
+      },
+      "module": "ov006",
+      "address": 34823608,
+      "code_bytes": 656,
+      "original_code_sha256": "559774d9d000c3fbc633f4f5e2ac1d8239e60a50d795a774f24039a307e48393",
+      "authority": "current5+exact15 approved local aliases+5 exact resource receivers+3 certified palette/visibility+1 exact geometry sink; see support_reuse"
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "current": {
+        "path": "src/ov006/WorldMapMini_Initialize.c",
+        "sha256": "db16338390883acffcf22c176b09662039353cae15eca8db94a79594ce984187",
+        "bytes": 11695
+      },
+      "module": "ov006",
+      "address": 34819756,
+      "code_bytes": 2452,
+      "original_code_sha256": "866dc3e00c7ef49ba801f207a6803b1d69528e2154a268b01337678eb185d54d",
+      "authority": "current5+exact15 approved local aliases+5 exact resource receivers+3 certified palette/visibility+1 exact geometry sink; see support_reuse"
+    },
+    {
+      "owner": "WorldMapMini_LoadDetailItemIconTiles",
+      "current": {
+        "path": "src/ov006/WorldMapMini_LoadDetailItemIconTiles.c",
+        "sha256": "ca744e85553b822d5fd830dee3cd6474e6c3e501396d22e96003a3ee2f429912",
+        "bytes": 1478
+      },
+      "module": "ov006",
+      "address": 34819456,
+      "code_bytes": 300,
+      "original_code_sha256": "3f0d9428c8c09891d8689f8b7dbd873dd2e79e5a820dc74a7456a75043e685b3",
+      "authority": "current5+exact15 approved local aliases+5 exact resource receivers+3 certified palette/visibility+1 exact geometry sink; see support_reuse"
+    },
+    {
+      "owner": "WorldMapMini_QueueSubBgGraphicsAndWait",
+      "current": {
+        "path": "src/ov006/WorldMapMini_QueueSubBgGraphicsAndWait.c",
+        "sha256": "3b61fa0614991b9d89c0fb98a24bfedc4037c3e5ce3f9a452106b1fbf7d18971",
+        "bytes": 1230
+      },
+      "module": "ov006",
+      "address": 34815488,
+      "code_bytes": 220,
+      "original_code_sha256": "9d659fdc89ceaee5cc1730fbac739a364911562f89b2615e640f0cf8632cbba6",
+      "authority": "current5+exact15 approved local aliases+5 exact resource receivers+3 certified palette/visibility+1 exact geometry sink; see support_reuse"
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "current": {
+        "path": "src/ov006/WorldMapMini_RebuildDetailContent.c",
+        "sha256": "aa2f34fa843d7fb2c76e0040d57fdca48e97573eb351cb592dcb527b00bbd92d",
+        "bytes": 6710
+      },
+      "module": "ov006",
+      "address": 34817756,
+      "code_bytes": 1524,
+      "original_code_sha256": "ab30139d842b4ac6c65e115a5074638b144ddfb9c23ff645c3825596ccaebcb0",
+      "authority": "current5+exact15 approved local aliases+5 exact resource receivers+3 certified palette/visibility+1 exact geometry sink; see support_reuse"
+    },
+    {
+      "owner": "WorldMapMini_Run",
+      "current": {
+        "path": "src/ov006/WorldMapMini_Run.c",
+        "sha256": "4f9c7268a93601e8111947df1650a208901368c993dc017ff5413b6059b2bd92",
+        "bytes": 932
+      },
+      "module": "ov006",
+      "address": 34824264,
+      "code_bytes": 136,
+      "original_code_sha256": "50c4641dacb4adae1091636683c53daf9e5943956c2e7a613297b23bfbe1739f",
+      "authority": "current5+exact15 approved local aliases+5 exact resource receivers+3 certified palette/visibility+1 exact geometry sink; see support_reuse"
+    },
+    {
+      "owner": "WorldMapMini_UpdateAreaElementVisuals",
+      "current": {
+        "path": "src/ov006/WorldMapMini_UpdateAreaElementVisuals.c",
+        "sha256": "32894d76a405f373acae78b6557b6449f789df91604ea4668259a2db1ce32ec6",
+        "bytes": 2061
+      },
+      "module": "ov006",
+      "address": 34812596,
+      "code_bytes": 444,
+      "original_code_sha256": "7fede416058300bebc17f4d1e3123ada57a7d55fd564215d56d8f45f010c46e9",
+      "authority": "current5+exact15 approved local aliases+5 exact resource receivers+3 certified palette/visibility+1 exact geometry sink; see support_reuse"
+    },
+    {
+      "owner": "WorldMapMini_UpdateAreaIndicatorVisuals",
+      "current": {
+        "path": "src/ov006/WorldMapMini_UpdateAreaIndicatorVisuals.c",
+        "sha256": "18ae0228570bf8135ba61583be1d7cd50a0facefc6c6590a79ae1a74ec77dcc2",
+        "bytes": 1153
+      },
+      "module": "ov006",
+      "address": 34813040,
+      "code_bytes": 196,
+      "original_code_sha256": "f9e12ac53533c2e995dd60704dc50ba881674b301ef69acef5e6dc803799b8ec",
+      "authority": "current5+exact15 approved local aliases+5 exact resource receivers+3 certified palette/visibility+1 exact geometry sink; see support_reuse"
+    },
+    {
+      "owner": "WorldMapMini_UpdateAreaText",
+      "current": {
+        "path": "src/ov006/WorldMapMini_UpdateAreaText.c",
+        "sha256": "bc5a8c6c38c9e2096c2ec1b96074b10c1d7a9405e3f2216f76a5a39ae6802a46",
+        "bytes": 2740
+      },
+      "module": "ov006",
+      "address": 34814364,
+      "code_bytes": 588,
+      "original_code_sha256": "b165511c6ed4c12d74fa9fcc836b80ce23ba983e5bb71fa96f8167c46c43168f",
+      "authority": "current5+exact15 approved local aliases+5 exact resource receivers+3 certified palette/visibility+1 exact geometry sink; see support_reuse"
+    },
+    {
+      "owner": "WorldMapMini_UpdateEffectTransformsAndSprites",
+      "current": {
+        "path": "src/ov006/WorldMapMini_UpdateEffectTransformsAndSprites.c",
+        "sha256": "0619cc95da4df5fadbc0250269d0c0749e7a9a49b014e6b970f6529ebe3474c4",
+        "bytes": 1115
+      },
+      "module": "ov006",
+      "address": 34823400,
+      "code_bytes": 208,
+      "original_code_sha256": "f4ec509a37a25485a502d573436030ab52a3ad7be144913ceed82b2c3b6642f5",
+      "authority": "current5+exact15 approved local aliases+5 exact resource receivers+3 certified palette/visibility+1 exact geometry sink; see support_reuse"
+    }
+  ],
+  "support_reuse": {
+    "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/support_reuse.json",
+    "sha256": "8d3bbbee23647b7d03dc916fb6fceb076dd078c00a19791949128e23edd4bd02",
+    "bytes": 26120
+  },
+  "current_owner_receipt": {
+    "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/current/receipt.json",
+    "sha256": "62838adfc8e4f18ed0a1b6dc8c898fd739808ce45e0e4700a55c58cc3465591f",
+    "bytes": 3753
+  },
+  "images": {
+    "main": {
+      "base": 33554432,
+      "bytes": 1173728,
+      "sha256": "35c0a8507eb0ec8fc8b0b91796fe5ace0f49fc6a743d8d355060ad0138434330"
+    },
+    "ov006": {
+      "base": 34811840,
+      "bytes": 12864,
+      "sha256": "122cfe47c3195aaa7c137ebba0ebafb78c547c56dbb4c2cac5cf8dab50b508cc"
+    }
+  },
+  "counts": {
+    "models": 29,
+    "current_owners": 5,
+    "prior_local_supports": 15,
+    "prior_resource_receivers": 5,
+    "palette_visibility": 3,
+    "geometry": 1
+  },
+  "compiler_native_actions": 0
+}

@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "decision": "GO_EXACT_SCOPE138_IDENTIFIER_ONLY_PATCH",
+  "map_sha256": "f04f0a6a1b2302cc61f5f936af7f50b23dbe08949a804b7ce6a6e7384f236835",
+  "root_check_receipt_sha256": "5c3a7268df5ea0967dadeb7fd7057f9bf12626a1cdc623b0fc1d6f40291aa52a",
+  "original136_map_sha256": "2d3631165f3fe7e5c37aa9ce9950fd85e0e8e1477ad471325efdbf86a5fa1fb9",
+  "author_metadata_sha256": "e627b08213dac88e39e1312448fdb02a2449dfc8b19837f215b8586b8d04a77d",
+  "author_inventory_sha256": "4f3680f5442b5b022525adfabe458da6fcd716229ce947207377b689cf661da4",
+  "accepted_primary_bindings": 138,
+  "associated_complete_tags": 15,
+  "associated_forward_tags": 0,
+  "owners": 5,
+  "identifier_edits": 533,
+  "fields": 84,
+  "field_parents": 14,
+  "CLI": 258,
+  "selected_CLI": 153,
+  "retained_CLI": 105,
+  "fixes": 0,
+  "drops": 0,
+  "scratch": {
+    "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/independent_review8/scratch_reconstruction_proofs.json",
+    "sha256": "ad44e8cdb1925962d591d0acee829a558cbeafd683578fa905f65612a30192c7",
+    "bytes": 96046
+  },
+  "enclosing": {
+    "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/independent_review8/enclosing_proofs.json",
+    "sha256": "a92b9e4106b77903420f3714b06189e2920bae1f13d668c0fd6819f7507cd84b",
+    "bytes": 144056
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/independent_review8/final_report.md",
+    "sha256": "95a09c0093df5006b9730f0b30c1d6368154d7492e89230f5379c9e274504740",
+    "bytes": 1711
+  },
+  "requirements": {
+    "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/independent_review8/durable_requirements.json",
+    "sha256": "5bd77fe4fe76bb9c57b1215bdfafbd401474c4c5b520edffa9fafc176e83ea9f",
+    "bytes": 6058
+  },
+  "production_applied_by_peer": false
+}

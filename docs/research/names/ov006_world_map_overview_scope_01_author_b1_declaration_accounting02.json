@@ -1,0 +1,3114 @@
+{
+  "counts": {
+    "primary": 138,
+    "types": 15,
+    "fields": 84,
+    "locals": 35,
+    "params": 4,
+    "associated_tags": 15,
+    "owners": 5,
+    "CLI_total": 258,
+    "CLI_selected": 153,
+    "CLI_retained": 105,
+    "field_parents": 14,
+    "source_macros": 0
+  },
+  "observations": [
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 0,
+      "row": [
+        "WorldMapMini_Initialize",
+        "type",
+        "CB",
+        ""
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 1,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:CB.pad",
+        "pad",
+        "u8[12]"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 2,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:CB.f",
+        "f",
+        "void (*)(s32)"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 3,
+      "row": [
+        "WorldMapMini_Initialize",
+        "type",
+        "CB",
+        "struct CB"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 4,
+      "row": [
+        "WorldMapMini_Initialize",
+        "type",
+        "H",
+        ""
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 5,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:H.pad",
+        "pad",
+        "u8[16]"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 6,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:H.f10",
+        "f10",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 7,
+      "row": [
+        "WorldMapMini_Initialize",
+        "type",
+        "H",
+        "struct H"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 8,
+      "row": [
+        "WorldMapMini_Initialize",
+        "type",
+        "G",
+        ""
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 9,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:G.f0",
+        "f0",
+        "s32"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 10,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:G.f4",
+        "f4",
+        "s32"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 11,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:G.f8",
+        "f8",
+        "s32"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 12,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:G.fc",
+        "fc",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 13,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:G.f10",
+        "f10",
+        "s32"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 14,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:G.f14",
+        "f14",
+        "s32"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 15,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:G.f18",
+        "f18",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 16,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:G.f1c",
+        "f1c",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 17,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:G.f20",
+        "f20",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 18,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:G.f24",
+        "f24",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 19,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:G.f28",
+        "f28",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 20,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:G.f2c",
+        "f2c",
+        "u8 *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 21,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:G.f30",
+        "f30",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 22,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:G.f34",
+        "f34",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 23,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:G.f38",
+        "f38",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 24,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:G.f3c",
+        "f3c",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 25,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:G.f40",
+        "f40",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 26,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:G.f44",
+        "f44",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 27,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:G.f48",
+        "f48",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 28,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:G.f4c",
+        "f4c",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 29,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:G.f50",
+        "f50",
+        "u8"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 30,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:G.f51",
+        "f51",
+        "u8"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 31,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:G.f52",
+        "f52",
+        "u8"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 32,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:G.f53",
+        "f53",
+        "u8"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 33,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:G.pad54",
+        "pad54",
+        "u8[168]"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 34,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:G.sfc",
+        "sfc",
+        "s16"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 35,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:G.pad_fe",
+        "pad_fe",
+        "u8[2]"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 36,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:G.f100",
+        "f100",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 37,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:G.pad104",
+        "pad104",
+        "u8[4]"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 38,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:G.f108",
+        "f108",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 39,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:G.s10c",
+        "s10c",
+        "u16"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 40,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:G.s10e",
+        "s10e",
+        "u16"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 41,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:G.f110",
+        "f110",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 42,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:G.f114",
+        "f114",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 43,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:G.pad118",
+        "pad118",
+        "u8[304]"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Complete304-byte member at runtime[0x118,0x248) is exactly four0x4c effect records. Same global base/extent is Cleanup G.e[4][0x4c] and allocator/transform/handle-release four-record loops. This names the complete storage, without expanding or decoding its existing byte-array type."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 44,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:G.f248",
+        "f248",
+        "s32"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 45,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:G.f24c",
+        "f24c",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 46,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:G.f250",
+        "f250",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 47,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:G.f254",
+        "f254",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 48,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:G.f258",
+        "f258",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 49,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:G.f25c",
+        "f25c",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 50,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:G.f260",
+        "f260",
+        "s32"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 51,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:G.pad264",
+        "pad264",
+        "u8[544]"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 52,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:G.f484",
+        "f484",
+        "u8 *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 53,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:G.pad488",
+        "pad488",
+        "u8[168]"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 54,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:G.f530",
+        "f530",
+        "u8[40]"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 55,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:G.f558",
+        "f558",
+        "s32[9]"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 56,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:G.pad57c",
+        "pad57c",
+        "u8[68]"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 57,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:G.f5c0",
+        "f5c0",
+        "u8 *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 58,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:G.f5c4",
+        "f5c4",
+        "u8 *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 59,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:G.f5c8",
+        "f5c8",
+        "u8 *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 60,
+      "row": [
+        "WorldMapMini_Initialize",
+        "type",
+        "G",
+        "struct G"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 61,
+      "row": [
+        "WorldMapMini_Initialize",
+        "type",
+        "Z",
+        ""
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 62,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:Z.pad",
+        "pad",
+        "u8[12]"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 63,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:Z.a",
+        "a",
+        "u16"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 64,
+      "row": [
+        "WorldMapMini_Initialize",
+        "field:Z.b",
+        "b",
+        "u16"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 65,
+      "row": [
+        "WorldMapMini_Initialize",
+        "type",
+        "Z",
+        "struct Z"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 66,
+      "row": [
+        "WorldMapMini_Initialize",
+        "param:WorldMapMini_Initialize",
+        "a",
+        "CB *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 67,
+      "row": [
+        "WorldMapMini_Initialize",
+        "local:WorldMapMini_Initialize:line114",
+        "one",
+        "s32"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 68,
+      "row": [
+        "WorldMapMini_Initialize",
+        "local:WorldMapMini_Initialize:line115",
+        "r5",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 69,
+      "row": [
+        "WorldMapMini_Initialize",
+        "local:WorldMapMini_Initialize:line116",
+        "sel",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 70,
+      "row": [
+        "WorldMapMini_Initialize",
+        "local:WorldMapMini_Initialize:line117",
+        "h0",
+        "H *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 71,
+      "row": [
+        "WorldMapMini_Initialize",
+        "local:WorldMapMini_Initialize:line117",
+        "h1",
+        "H *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 72,
+      "row": [
+        "WorldMapMini_Initialize",
+        "local:WorldMapMini_Initialize:line117",
+        "h2",
+        "H *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 73,
+      "row": [
+        "WorldMapMini_Initialize",
+        "local:WorldMapMini_Initialize:line117",
+        "h3",
+        "H *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 74,
+      "row": [
+        "WorldMapMini_Initialize",
+        "local:WorldMapMini_Initialize:line117",
+        "h4",
+        "H *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 75,
+      "row": [
+        "WorldMapMini_Initialize",
+        "local:WorldMapMini_Initialize:line118",
+        "p",
+        "u8 *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 76,
+      "row": [
+        "WorldMapMini_Initialize",
+        "local:WorldMapMini_Initialize:line119",
+        "x",
+        "s32"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 77,
+      "row": [
+        "WorldMapMini_Initialize",
+        "local:WorldMapMini_Initialize:line119",
+        "y",
+        "s32"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 78,
+      "row": [
+        "WorldMapMini_Initialize",
+        "local:WorldMapMini_Initialize:line120",
+        "e",
+        "u8 *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 79,
+      "row": [
+        "WorldMapMini_Initialize",
+        "local:WorldMapMini_Initialize:line121",
+        "spr",
+        "u8 *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 80,
+      "row": [
+        "WorldMapMini_Initialize",
+        "local:WorldMapMini_Initialize:line131",
+        "q",
+        "u16 *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 81,
+      "row": [
+        "WorldMapMini_Initialize",
+        "local:WorldMapMini_Initialize:line132",
+        "v0",
+        "u16"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 82,
+      "row": [
+        "WorldMapMini_Initialize",
+        "local:WorldMapMini_Initialize:line133",
+        "v1",
+        "u16"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 83,
+      "row": [
+        "WorldMapMini_Initialize",
+        "local:WorldMapMini_Initialize:line134",
+        "xx",
+        "u32"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 84,
+      "row": [
+        "WorldMapMini_Initialize",
+        "local:WorldMapMini_Initialize:line157",
+        "g",
+        "G *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "observation_index": 85,
+      "row": [
+        "WorldMapMini_Initialize",
+        "local:WorldMapMini_Initialize:line164",
+        "g",
+        "u8 *"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 0,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "type",
+        "F",
+        ""
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 1,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "field:F.pad0",
+        "pad0",
+        "u8[8]"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 2,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "field:F.lo",
+        "lo",
+        "u32"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 3,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "field:F.b22",
+        "b22",
+        "u32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 4,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "type",
+        "F",
+        "struct F"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 5,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "type",
+        "R",
+        ""
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 6,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "field:R.pad0",
+        "pad0",
+        "u8[4]"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 7,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "field:R.h4",
+        "h4",
+        "s16"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 8,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "field:R.h6",
+        "h6",
+        "s16"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 9,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "field:R.h8",
+        "h8",
+        "u16"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 10,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "field:R.ha",
+        "ha",
+        "u16"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 11,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "field:R.hc",
+        "hc",
+        "s16"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 12,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "field:R.he",
+        "he",
+        "s16"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 13,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "field:R.h10",
+        "h10",
+        "u16"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 14,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "field:R.h12",
+        "h12",
+        "u16"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 15,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "type",
+        "R",
+        "struct R"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 16,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "type",
+        "Q",
+        ""
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 17,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "field:Q.b0",
+        "b0",
+        "u8"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 18,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "field:Q.pad1",
+        "pad1",
+        "u8[7]"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 19,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "field:Q.b8",
+        "b8",
+        "u8"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 20,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "field:Q.b9",
+        "b9",
+        "u8"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 21,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "field:Q.ba",
+        "ba",
+        "u8"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 22,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "field:Q.bb",
+        "bb",
+        "u8"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 23,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "field:Q.bc",
+        "bc",
+        "u8"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 24,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "type",
+        "Q",
+        "struct Q"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 25,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "type",
+        "GP",
+        ""
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 26,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "field:GP.pad0",
+        "pad0",
+        "u8[116]"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 27,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "field:GP.tab",
+        "tab",
+        "s8[1]"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 28,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "type",
+        "GP",
+        "struct GP"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 29,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "type",
+        "Ent",
+        ""
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 30,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "field:Ent.pad",
+        "pad",
+        "u8[84]"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 31,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "type",
+        "Ent",
+        "struct Ent"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 32,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "type",
+        "G",
+        ""
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 33,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "field:G.pad0",
+        "pad0",
+        "u8[28]"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 34,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "field:G.f1c",
+        "f1c",
+        "u32"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 35,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "field:G.pad1",
+        "pad1",
+        "u8[48]"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 36,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "field:G.b50",
+        "b50",
+        "u8"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 37,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "field:G.b51",
+        "b51",
+        "u8"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 38,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "field:G.b52",
+        "b52",
+        "u8"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 39,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "field:G.b53",
+        "b53",
+        "u8"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 40,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "field:G.h0",
+        "h0",
+        "s16"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 41,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "field:G.h2",
+        "h2",
+        "s16"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 42,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "field:G.h4",
+        "h4",
+        "u16"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 43,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "field:G.h6",
+        "h6",
+        "u16"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 44,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "field:G.w",
+        "w",
+        "struct (unnamed struct at /Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/src/ov006/WorldMapMini_HandleAreaMapMessage.c:31:5)[1]"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 45,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "field:G.pad2",
+        "pad2",
+        "u8[164]"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 46,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "field:G.f100",
+        "f100",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 47,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "type",
+        "G",
+        "struct G"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 48,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "type",
+        "Obj",
+        ""
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 49,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "field:Obj.pad",
+        "pad",
+        "u8[36]"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 50,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "type",
+        "Obj",
+        "struct Obj"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 51,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "param:WorldMapMini_HandleAreaMapMessage",
+        "self",
+        "Obj *"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 52,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "param:WorldMapMini_HandleAreaMapMessage",
+        "ev",
+        "u32 *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 53,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "local:WorldMapMini_HandleAreaMapMessage:line62",
+        "d",
+        "GP *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 54,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "local:WorldMapMini_HandleAreaMapMessage:line66",
+        "r",
+        "R *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 55,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "local:WorldMapMini_HandleAreaMapMessage:line67",
+        "h",
+        "void *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 56,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "local:WorldMapMini_HandleAreaMapMessage:line68",
+        "n",
+        "s32"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 57,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "local:WorldMapMini_HandleAreaMapMessage:line69",
+        "t",
+        "u32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 58,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "local:WorldMapMini_HandleAreaMapMessage:line94",
+        "fl",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 59,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "local:WorldMapMini_HandleAreaMapMessage:line95",
+        "v",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 60,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "local:WorldMapMini_HandleAreaMapMessage:line96",
+        "e3",
+        "F *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 61,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "local:WorldMapMini_HandleAreaMapMessage:line97",
+        "h",
+        "void *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 62,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "local:WorldMapMini_HandleAreaMapMessage:line98",
+        "i",
+        "s32"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 63,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "local:WorldMapMini_HandleAreaMapMessage:line106",
+        "e",
+        "F *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 64,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "local:WorldMapMini_HandleAreaMapMessage:line120",
+        "b",
+        "u32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 65,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "local:WorldMapMini_HandleAreaMapMessage:line137",
+        "q",
+        "Q *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 66,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "local:WorldMapMini_HandleAreaMapMessage:line150",
+        "n",
+        "s32"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "observation_index": 67,
+      "row": [
+        "WorldMapMini_HandleAreaMapMessage",
+        "local:WorldMapMini_HandleAreaMapMessage:line155",
+        "q",
+        "Q *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 0,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "type",
+        "BG",
+        ""
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 1,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "field:BG.pad0",
+        "pad0",
+        "u8[20]"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 2,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "field:BG.f14",
+        "f14",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 3,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "field:BG.f18",
+        "f18",
+        "u16 *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 4,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "field:BG.pad1c",
+        "pad1c",
+        "u8[12]"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 5,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "type",
+        "BG",
+        "struct BG"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 6,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "type",
+        "G",
+        ""
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 7,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "field:G.pad0",
+        "pad0",
+        "u8[256]"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 8,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "field:G.f100",
+        "f100",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 9,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "field:G.pad104",
+        "pad104",
+        "u8[908]"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 10,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "field:G.bg",
+        "bg",
+        "BG[3]"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 11,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "field:G.pad508",
+        "pad508",
+        "u8[116]"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 12,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "field:G.f57c",
+        "f57c",
+        "u32[16]"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 13,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "field:G.f5bc",
+        "f5bc",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 14,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "field:G.pad5c0",
+        "pad5c0",
+        "u8[12]"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Complete12-byte member at runtime[0x5c0,0x5cc) is exactly the three existing32-bit addresses allocated/copied in Initialize and freed in Cleanup (0x1000/0x400/0x400 buffers). No intervening gap,unknown tail,buffer-content or stronger ownership invariant is asserted; u8[12] remains unchanged."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 15,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "field:G.f5cc",
+        "f5cc",
+        "s8[8]"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 16,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "type",
+        "G",
+        "struct G"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 17,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "type",
+        "W",
+        ""
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 18,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "field:W.pad0",
+        "pad0",
+        "u8[156]"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 19,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "field:W.b0",
+        "b0",
+        "u8"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 20,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "type",
+        "W",
+        "struct W"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 21,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "param:WorldMapMini_WriteTwoDigitTiles",
+        "buf",
+        "u16 *"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 22,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "param:WorldMapMini_WriteTwoDigitTiles",
+        "x",
+        "s32"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 23,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "param:WorldMapMini_WriteTwoDigitTiles",
+        "y",
+        "s32"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 24,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "param:WorldMapMini_WriteTwoDigitTiles",
+        "n",
+        "s32"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 25,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "param:WorldMapMini_CreateTileText",
+        "a",
+        "u32"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 26,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "param:WorldMapMini_CreateTileText",
+        "b",
+        "s32"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 27,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "param:WorldMapMini_CreateTileText",
+        "c",
+        "s32"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 28,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "param:WorldMapMini_CopyDetailRowTemplateTiles",
+        "map",
+        "u16 *"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 29,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "param:WorldMapMini_CopyDetailRowTemplateTiles",
+        "row",
+        "s32"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 30,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "param:WorldMapMini_FillDetailRowFromTemplateCell",
+        "map",
+        "u16 *"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 31,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "param:WorldMapMini_FillDetailRowFromTemplateCell",
+        "row",
+        "s32"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 32,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "param:WorldMapMini_Write2x3TilePattern",
+        "map",
+        "u16 *"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 33,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "param:WorldMapMini_Write2x3TilePattern",
+        "x",
+        "s32"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 34,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "param:WorldMapMini_Write2x3TilePattern",
+        "y",
+        "s32"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 35,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "param:WorldMapMini_Write2x3TilePattern",
+        "kind",
+        "s32"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 36,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "param:WorldMapMini_Write2x2TilePattern",
+        "map",
+        "u16 *"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 37,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "param:WorldMapMini_Write2x2TilePattern",
+        "x",
+        "s32"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 38,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "param:WorldMapMini_Write2x2TilePattern",
+        "y",
+        "s32"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 39,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "param:WorldMapMini_Write2x2TilePattern",
+        "n",
+        "s32"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 40,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "param:WorldMapMini_Write2x2TilePattern",
+        "pal",
+        "u32"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 41,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "param:WorldMapMini_CreateTileTextWithCenterFlag",
+        "a",
+        "u32"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 42,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "param:WorldMapMini_CreateTileTextWithCenterFlag",
+        "x",
+        "s32"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 43,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "param:WorldMapMini_CreateTileTextWithCenterFlag",
+        "y",
+        "s32"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 44,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "param:WorldMapMini_CreateTileTextWithCenterFlag",
+        "f",
+        "u32"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 45,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "param:WorldMapMini_RebuildDetailContent",
+        "mode",
+        "s32"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 46,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "local:WorldMapMini_RebuildDetailContent:line53",
+        "id",
+        "s32"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 47,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "local:WorldMapMini_RebuildDetailContent:line54",
+        "v",
+        "s32"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 48,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "local:WorldMapMini_RebuildDetailContent:line55",
+        "c",
+        "s32"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 49,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "local:WorldMapMini_RebuildDetailContent:line56",
+        "map2",
+        "u16 *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 50,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "local:WorldMapMini_RebuildDetailContent:line57",
+        "w",
+        "u8 *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 51,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "local:WorldMapMini_RebuildDetailContent:line58",
+        "i",
+        "s32"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 52,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "local:WorldMapMini_RebuildDetailContent:line59",
+        "a",
+        "s32"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 53,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "local:WorldMapMini_RebuildDetailContent:line60",
+        "m1",
+        "s32"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 54,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "local:WorldMapMini_RebuildDetailContent:line61",
+        "bg",
+        "BG *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 55,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "local:WorldMapMini_RebuildDetailContent:line62",
+        "sv",
+        "s32"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 56,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "local:WorldMapMini_RebuildDetailContent:line76",
+        "sa",
+        "u16"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 57,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "local:WorldMapMini_RebuildDetailContent:line77",
+        "sb",
+        "u16"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 58,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "local:WorldMapMini_RebuildDetailContent:line78",
+        "sc",
+        "u16"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 59,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "local:WorldMapMini_RebuildDetailContent:line87",
+        "q",
+        "u8 *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 60,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "local:WorldMapMini_RebuildDetailContent:line104",
+        "r",
+        "u32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 61,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "local:WorldMapMini_RebuildDetailContent:line169",
+        "k",
+        "s32"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 62,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "local:WorldMapMini_RebuildDetailContent:line170",
+        "x",
+        "u32"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 63,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "local:WorldMapMini_RebuildDetailContent:line171",
+        "r",
+        "u32"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 64,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "local:WorldMapMini_RebuildDetailContent:line202",
+        "g",
+        "G *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "observation_index": 65,
+      "row": [
+        "WorldMapMini_RebuildDetailContent",
+        "local:WorldMapMini_RebuildDetailContent:line237",
+        "g",
+        "G *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Cleanup",
+      "observation_index": 0,
+      "row": [
+        "WorldMapMini_Cleanup",
+        "type",
+        "CB",
+        ""
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Cleanup",
+      "observation_index": 1,
+      "row": [
+        "WorldMapMini_Cleanup",
+        "field:CB.pad",
+        "pad",
+        "u8[12]"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Cleanup",
+      "observation_index": 2,
+      "row": [
+        "WorldMapMini_Cleanup",
+        "field:CB.f",
+        "f",
+        "void (*)(s32)"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Cleanup",
+      "observation_index": 3,
+      "row": [
+        "WorldMapMini_Cleanup",
+        "type",
+        "CB",
+        "struct CB"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Cleanup",
+      "observation_index": 4,
+      "row": [
+        "WorldMapMini_Cleanup",
+        "type",
+        "G",
+        ""
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Cleanup",
+      "observation_index": 5,
+      "row": [
+        "WorldMapMini_Cleanup",
+        "field:G.f0",
+        "f0",
+        "s32"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Cleanup",
+      "observation_index": 6,
+      "row": [
+        "WorldMapMini_Cleanup",
+        "field:G.f4",
+        "f4",
+        "s32"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Cleanup",
+      "observation_index": 7,
+      "row": [
+        "WorldMapMini_Cleanup",
+        "field:G.f8",
+        "f8",
+        "s32"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Cleanup",
+      "observation_index": 8,
+      "row": [
+        "WorldMapMini_Cleanup",
+        "field:G.fc",
+        "fc",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Cleanup",
+      "observation_index": 9,
+      "row": [
+        "WorldMapMini_Cleanup",
+        "field:G.f10",
+        "f10",
+        "s32"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Cleanup",
+      "observation_index": 10,
+      "row": [
+        "WorldMapMini_Cleanup",
+        "field:G.f14",
+        "f14",
+        "s32"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Cleanup",
+      "observation_index": 11,
+      "row": [
+        "WorldMapMini_Cleanup",
+        "field:G.f18",
+        "f18",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Cleanup",
+      "observation_index": 12,
+      "row": [
+        "WorldMapMini_Cleanup",
+        "field:G.f1c",
+        "f1c",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Cleanup",
+      "observation_index": 13,
+      "row": [
+        "WorldMapMini_Cleanup",
+        "field:G.f20",
+        "f20",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Cleanup",
+      "observation_index": 14,
+      "row": [
+        "WorldMapMini_Cleanup",
+        "field:G.f24",
+        "f24",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Cleanup",
+      "observation_index": 15,
+      "row": [
+        "WorldMapMini_Cleanup",
+        "field:G.pad28",
+        "pad28",
+        "u8[212]"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Cleanup",
+      "observation_index": 16,
+      "row": [
+        "WorldMapMini_Cleanup",
+        "field:G.sfc",
+        "sfc",
+        "s16"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Cleanup",
+      "observation_index": 17,
+      "row": [
+        "WorldMapMini_Cleanup",
+        "field:G.pad_fe",
+        "pad_fe",
+        "u8[10]"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Cleanup",
+      "observation_index": 18,
+      "row": [
+        "WorldMapMini_Cleanup",
+        "field:G.f108",
+        "f108",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Cleanup",
+      "observation_index": 19,
+      "row": [
+        "WorldMapMini_Cleanup",
+        "field:G.pad10c",
+        "pad10c",
+        "u8[4]"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Cleanup",
+      "observation_index": 20,
+      "row": [
+        "WorldMapMini_Cleanup",
+        "field:G.f110",
+        "f110",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Cleanup",
+      "observation_index": 21,
+      "row": [
+        "WorldMapMini_Cleanup",
+        "field:G.pad114",
+        "pad114",
+        "u8[4]"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Cleanup",
+      "observation_index": 22,
+      "row": [
+        "WorldMapMini_Cleanup",
+        "field:G.e",
+        "e",
+        "u8[4][76]"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Cleanup",
+      "observation_index": 23,
+      "row": [
+        "WorldMapMini_Cleanup",
+        "field:G.pad_e",
+        "pad_e",
+        "u8[744]"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Cleanup",
+      "observation_index": 24,
+      "row": [
+        "WorldMapMini_Cleanup",
+        "field:G.f530",
+        "f530",
+        "u8[144]"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Cleanup",
+      "observation_index": 25,
+      "row": [
+        "WorldMapMini_Cleanup",
+        "field:G.f5c0",
+        "f5c0",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Cleanup",
+      "observation_index": 26,
+      "row": [
+        "WorldMapMini_Cleanup",
+        "field:G.f5c4",
+        "f5c4",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Cleanup",
+      "observation_index": 27,
+      "row": [
+        "WorldMapMini_Cleanup",
+        "field:G.f5c8",
+        "f5c8",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Cleanup",
+      "observation_index": 28,
+      "row": [
+        "WorldMapMini_Cleanup",
+        "type",
+        "G",
+        "struct G"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Cleanup",
+      "observation_index": 29,
+      "row": [
+        "WorldMapMini_Cleanup",
+        "param:WorldMapMini_Cleanup",
+        "a",
+        "CB *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Cleanup",
+      "observation_index": 30,
+      "row": [
+        "WorldMapMini_Cleanup",
+        "local:WorldMapMini_Cleanup:line55",
+        "i",
+        "s32"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Cleanup",
+      "observation_index": 31,
+      "row": [
+        "WorldMapMini_Cleanup",
+        "local:WorldMapMini_Cleanup:line56",
+        "h",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Run",
+      "observation_index": 0,
+      "row": [
+        "WorldMapMini_Run",
+        "type",
+        "CB",
+        ""
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Run",
+      "observation_index": 1,
+      "row": [
+        "WorldMapMini_Run",
+        "field:CB.pad",
+        "pad",
+        "u8[12]"
+      ],
+      "decision": "RETAINED",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Run",
+      "observation_index": 2,
+      "row": [
+        "WorldMapMini_Run",
+        "field:CB.f",
+        "f",
+        "void (*)(s32)"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Run",
+      "observation_index": 3,
+      "row": [
+        "WorldMapMini_Run",
+        "type",
+        "CB",
+        "struct CB"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Run",
+      "observation_index": 4,
+      "row": [
+        "WorldMapMini_Run",
+        "param:WorldMapMini_Run",
+        "a",
+        "CB *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    },
+    {
+      "owner": "WorldMapMini_Run",
+      "observation_index": 5,
+      "row": [
+        "WorldMapMini_Run",
+        "local:WorldMapMini_Run:line20",
+        "r",
+        "u32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_TAG",
+      "reason": "Retain useful indices/components, meaningful self/mode, extern-prototype operands, unknown task/policy/flags, unused opaque types, padding/mixed arrays or partial spans; no quota."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "decision": "GO_EXACT138_EARLY_SCOPED_MAP_BEFORE_ROOT_SCRATCH",
+  "map_sha256": "f04f0a6a1b2302cc61f5f936af7f50b23dbe08949a804b7ce6a6e7384f236835",
+  "original_map_sha256": "2d3631165f3fe7e5c37aa9ce9950fd85e0e8e1477ad471325efdbf86a5fa1fb9",
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/independent_review8/early_proofs.json",
+    "sha256": "bd35cfca195868155c4238eadd37204ee160a8e21d901c354f0a3ef2a5dace64",
+    "bytes": 74968
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/independent_review8/early_report.md",
+    "sha256": "50c9cc3a2371cc049e99cbd796985950432a0761358e5fb135904890e334b3fd",
+    "bytes": 1517
+  },
+  "mandatory_precision": {
+    "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/independent_review8/semantic_precision.json",
+    "sha256": "608864de63b40fb90c4bc7ffe0503e4ad2d45b34e7cdaf83fc8f9b4c4c894c94",
+    "bytes": 2039
+  },
+  "author_storage_closure": {
+    "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/whole_storage_closure02.json",
+    "sha256": "a2fb581a2eb5510906446907c93ece28d294021bfa7ee49068d8ce932d11b0b1",
+    "bytes": 3941
+  },
+  "author_prior_global_precision": {
+    "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/prior_global_reason_precision.json",
+    "sha256": "bc877eac11d1da14152c927eec73721fc3b524f7824da4b3662ce69c01cec218",
+    "bytes": 1588
+  },
+  "accepted": 138,
+  "fixes": 0,
+  "drops": 0,
+  "associated_tags": 15,
+  "scope": "Only exact declaration-bound identifier spelling changes; final scratch reconstruction and enclosing review remain separate."
+}

@@ -1,0 +1,108 @@
+{
+  "status": "ADDITIVE_FULL_DECLARED_STORAGE_CLOSURE_TWO_BINDINGS",
+  "original_map": {
+    "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/map.tsv",
+    "sha256": "2d3631165f3fe7e5c37aa9ce9950fd85e0e8e1477ad471325efdbf86a5fa1fb9",
+    "bytes": 34697
+  },
+  "original_plan": {
+    "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/semantic_plan.json",
+    "sha256": "723756cac39ef05de1a7a1f10f53a701500cf1307b065c9939aadad2785942e1",
+    "bytes": 98212
+  },
+  "revised_map": {
+    "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/map02.tsv",
+    "sha256": "f04f0a6a1b2302cc61f5f936af7f50b23dbe08949a804b7ce6a6e7384f236835",
+    "bytes": 35416
+  },
+  "new_bindings": [
+    {
+      "function_symbol": "WorldMapMini_Initialize",
+      "scope": "field:G.pad118",
+      "old": "pad118",
+      "new": "effectSlotStorage",
+      "evidence": "Complete304-byte member at runtime[0x118,0x248) is exactly four0x4c effect records. Same global base/extent is Cleanup G.e[4][0x4c] and allocator/transform/handle-release four-record loops. This names the complete storage, without expanding or decoding its existing byte-array type.",
+      "kind": "field",
+      "declaration_byte": 493,
+      "declaration_line": 29,
+      "observation_indices": [
+        43
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_Initialize",
+          "field:G.pad118",
+          "pad118",
+          "u8[304]"
+        ]
+      ]
+    },
+    {
+      "function_symbol": "WorldMapMini_RebuildDetailContent",
+      "scope": "field:G.pad5c0",
+      "old": "pad5c0",
+      "new": "characterBackupStorage",
+      "evidence": "Complete12-byte member at runtime[0x5c0,0x5cc) is exactly the three existing32-bit addresses allocated/copied in Initialize and freed in Cleanup (0x1000/0x400/0x400 buffers). No intervening gap,unknown tail,buffer-content or stronger ownership invariant is asserted; u8[12] remains unchanged.",
+      "kind": "field",
+      "declaration_byte": 286,
+      "declaration_line": 18,
+      "observation_indices": [
+        14
+      ],
+      "actual_declarations": [
+        [
+          "WorldMapMini_RebuildDetailContent",
+          "field:G.pad5c0",
+          "pad5c0",
+          "u8[12]"
+        ]
+      ]
+    }
+  ],
+  "physical_spans": [
+    {
+      "owner": "WorldMapMini_Initialize",
+      "begin": 280,
+      "end": 584,
+      "bytes": 304,
+      "components": "four consecutive records x0x4c; same exact Cleanup e member and allocator/update/release loops"
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "begin": 1472,
+      "end": 1484,
+      "bytes": 12,
+      "components": [
+        {
+          "offset": 1472,
+          "bytes": 4,
+          "copy_bytes": 4096,
+          "source_character_offset": 24576
+        },
+        {
+          "offset": 1476,
+          "bytes": 4,
+          "copy_bytes": 1024,
+          "source_character_offset": 24576
+        },
+        {
+          "offset": 1480,
+          "bytes": 4,
+          "copy_bytes": 1024,
+          "source_character_offset": 28672
+        }
+      ]
+    }
+  ],
+  "measured_complete_sources": {
+    "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/support_reuse.json",
+    "sha256": "8d3bbbee23647b7d03dc916fb6fceb076dd078c00a19791949128e23edd4bd02",
+    "bytes": 26120
+  },
+  "chronology": "Original136 is a real preproposal frozen selection. Two additional complete storage roles were recognized before any peer/proposal/rebind/compiler. No names or scope identities in original136 change; no imagined compiledvariant.",
+  "held_limits": [
+    "f5cc[8] staysraw: five observed icon-index bytes and three unclassified bytes.",
+    "Cleanup f530[0x90] remainsraw mixedsprite/palette/ID tracking; other mixedpads and unknown flags/modes stayraw."
+  ],
+  "compiler_native_proposal_actions": 0
+}

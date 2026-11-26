@@ -1,0 +1,5982 @@
+{
+  "status": "AUTHOR_TYPED_SOURCE_BINDING_PROJECTION_AND_INVERSE_OF_ACTUAL_ROOT_SCRATCH_PASS",
+  "map": {
+    "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/map02.tsv",
+    "sha256": "f04f0a6a1b2302cc61f5f936af7f50b23dbe08949a804b7ce6a6e7384f236835",
+    "bytes": 35416
+  },
+  "root_check": {
+    "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/root_check/receipt.json",
+    "sha256": "5c3a7268df5ea0967dadeb7fd7057f9bf12626a1cdc623b0fc1d6f40291aa52a",
+    "bytes": 2263
+  },
+  "root_actual_token_AST_native_log": {
+    "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/root_check/rebind.log",
+    "sha256": "940cd7addb2c525ce9e72aff199b9a3a3692f78890ef9e4604bdaba29474cb09",
+    "bytes": 77
+  },
+  "early_verdict": {
+    "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/independent_review8/early_verdict.json",
+    "sha256": "ebfdb0a986ce1159dbd41c0d764b838c2e5dc0a37756767dee85e69b418890ed",
+    "bytes": 1742
+  },
+  "numeric_spans": {
+    "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/field_spans02.json",
+    "sha256": "9fb81349a50f5adf8168f1da66997b5c61b3154ed081838a47f03f2380e91179",
+    "bytes": 80507
+  },
+  "mandatory_raw_limits": [
+    "Only scoped identifier spellings. No types/layout/order/expression/ABI/behavior fixes.",
+    "Keep unknown task callback identities, previous-state/mode policy fields, rawflags and opaque pads.",
+    "Keep RebuildDetailContent f5cc[8] raw: only first5 icon slot bytes observed, trailing3 not classified; Cleanup f530[0x90] is mixed resource/ID storage and remains raw.",
+    "GP.tab and G.w names denote only declared single-element prefixes, never full group/rectangle arrays.",
+    "BG.f14 is loaded tilemap byte count; preserve prior global table bytes but correct pending-state wording additively in this scoped evidence.",
+    "No source macro definitions or selected free captures; four shared header macro definitions unchanged.",
+    "Raw callback signatures, void-return/physicalr0 adapters, nullable tables/allocations and raw0-ID cleanup poll unchanged.",
+    "Two full coarse storage members are newly selected only after exact same-base/whole-span closure; this does not relax holds for mixed/partial/opaque members."
+  ],
+  "macro_capture_plan": {
+    "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/macro_and_tag_closure.json",
+    "sha256": "612e330f6330cd8a19550cf23259381e605d70455163300b8bd3e92131b30664",
+    "bytes": 5034
+  },
+  "pairs": [
+    {
+      "owner": "WorldMapMini_Initialize",
+      "original": {
+        "path": "src/ov006/WorldMapMini_Initialize.c",
+        "sha256": "db16338390883acffcf22c176b09662039353cae15eca8db94a79594ce984187"
+      },
+      "scratch": {
+        "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/root_check/scratch/ov006/WorldMapMini_Initialize.c",
+        "sha256": "c665110498975a06b862ecab65c9647e0a9abe8745eb78c834bdd85a37c4b2c7",
+        "bytes": 14709
+      },
+      "identifier_edits": [
+        {
+          "offset": 35,
+          "old": "CB",
+          "new": "WorldMapMiniTaskContext",
+          "scope": "type-tag",
+          "binding_byte": 35,
+          "kind": "associated-tag",
+          "new_offset": 35
+        },
+        {
+          "offset": 68,
+          "old": "f",
+          "new": "yieldCallback",
+          "scope": "field:CB.f",
+          "binding_byte": 68,
+          "kind": "declaration",
+          "new_offset": 89
+        },
+        {
+          "offset": 79,
+          "old": "CB",
+          "new": "WorldMapMiniTaskContext",
+          "scope": "type",
+          "binding_byte": 79,
+          "kind": "declaration",
+          "new_offset": 112
+        },
+        {
+          "offset": 99,
+          "old": "H",
+          "new": "WorldMapMiniFileEntryView",
+          "scope": "type-tag",
+          "binding_byte": 99,
+          "kind": "associated-tag",
+          "new_offset": 153
+        },
+        {
+          "offset": 129,
+          "old": "f10",
+          "new": "dataAddress",
+          "scope": "field:H.f10",
+          "binding_byte": 129,
+          "kind": "declaration",
+          "new_offset": 207
+        },
+        {
+          "offset": 136,
+          "old": "H",
+          "new": "WorldMapMiniFileEntryView",
+          "scope": "type",
+          "binding_byte": 136,
+          "kind": "declaration",
+          "new_offset": 222
+        },
+        {
+          "offset": 155,
+          "old": "G",
+          "new": "WorldMapMiniInitStateView",
+          "scope": "type-tag",
+          "binding_byte": 155,
+          "kind": "associated-tag",
+          "new_offset": 265
+        },
+        {
+          "offset": 179,
+          "old": "fc",
+          "new": "projectionTaskId",
+          "scope": "field:G.fc",
+          "binding_byte": 179,
+          "kind": "declaration",
+          "new_offset": 313
+        },
+        {
+          "offset": 193,
+          "old": "f18",
+          "new": "systemLayoutId",
+          "scope": "field:G.f18",
+          "binding_byte": 193,
+          "kind": "declaration",
+          "new_offset": 341
+        },
+        {
+          "offset": 198,
+          "old": "f1c",
+          "new": "mapLayoutId",
+          "scope": "field:G.f1c",
+          "binding_byte": 198,
+          "kind": "declaration",
+          "new_offset": 357
+        },
+        {
+          "offset": 211,
+          "old": "f20",
+          "new": "baseWindowId",
+          "scope": "field:G.f20",
+          "binding_byte": 211,
+          "kind": "declaration",
+          "new_offset": 378
+        },
+        {
+          "offset": 216,
+          "old": "f24",
+          "new": "areaMapWindowId",
+          "scope": "field:G.f24",
+          "binding_byte": 216,
+          "kind": "declaration",
+          "new_offset": 392
+        },
+        {
+          "offset": 221,
+          "old": "f28",
+          "new": "foundation4bitTextureId",
+          "scope": "field:G.f28",
+          "binding_byte": 221,
+          "kind": "declaration",
+          "new_offset": 409
+        },
+        {
+          "offset": 234,
+          "old": "f2c",
+          "new": "cursorEffect",
+          "scope": "field:G.f2c",
+          "binding_byte": 234,
+          "kind": "declaration",
+          "new_offset": 442
+        },
+        {
+          "offset": 247,
+          "old": "f30",
+          "new": "notRuleFileDataAddress",
+          "scope": "field:G.f30",
+          "binding_byte": 247,
+          "kind": "declaration",
+          "new_offset": 464
+        },
+        {
+          "offset": 252,
+          "old": "f34",
+          "new": "notRuleFileBytes",
+          "scope": "field:G.f34",
+          "binding_byte": 252,
+          "kind": "declaration",
+          "new_offset": 488
+        },
+        {
+          "offset": 257,
+          "old": "f38",
+          "new": "notRuleSelectedFileDataAddress",
+          "scope": "field:G.f38",
+          "binding_byte": 257,
+          "kind": "declaration",
+          "new_offset": 506
+        },
+        {
+          "offset": 262,
+          "old": "f3c",
+          "new": "notRuleSelectedFileBytes",
+          "scope": "field:G.f3c",
+          "binding_byte": 262,
+          "kind": "declaration",
+          "new_offset": 538
+        },
+        {
+          "offset": 267,
+          "old": "f40",
+          "new": "ruleFileDataAddress",
+          "scope": "field:G.f40",
+          "binding_byte": 267,
+          "kind": "declaration",
+          "new_offset": 564
+        },
+        {
+          "offset": 272,
+          "old": "f44",
+          "new": "ruleFileBytes",
+          "scope": "field:G.f44",
+          "binding_byte": 272,
+          "kind": "declaration",
+          "new_offset": 585
+        },
+        {
+          "offset": 277,
+          "old": "f48",
+          "new": "ruleSelectedFileDataAddress",
+          "scope": "field:G.f48",
+          "binding_byte": 277,
+          "kind": "declaration",
+          "new_offset": 600
+        },
+        {
+          "offset": 282,
+          "old": "f4c",
+          "new": "ruleSelectedFileBytes",
+          "scope": "field:G.f4c",
+          "binding_byte": 282,
+          "kind": "declaration",
+          "new_offset": 629
+        },
+        {
+          "offset": 294,
+          "old": "f50",
+          "new": "notRuleResourceSlot",
+          "scope": "field:G.f50",
+          "binding_byte": 294,
+          "kind": "declaration",
+          "new_offset": 659
+        },
+        {
+          "offset": 299,
+          "old": "f51",
+          "new": "notRuleSelectedResourceSlot",
+          "scope": "field:G.f51",
+          "binding_byte": 299,
+          "kind": "declaration",
+          "new_offset": 680
+        },
+        {
+          "offset": 304,
+          "old": "f52",
+          "new": "ruleResourceSlot",
+          "scope": "field:G.f52",
+          "binding_byte": 304,
+          "kind": "declaration",
+          "new_offset": 709
+        },
+        {
+          "offset": 309,
+          "old": "f53",
+          "new": "ruleSelectedResourceSlot",
+          "scope": "field:G.f53",
+          "binding_byte": 309,
+          "kind": "declaration",
+          "new_offset": 727
+        },
+        {
+          "offset": 349,
+          "old": "sfc",
+          "new": "hoverTextId",
+          "scope": "field:G.sfc",
+          "binding_byte": 349,
+          "kind": "declaration",
+          "new_offset": 788
+        },
+        {
+          "offset": 380,
+          "old": "f100",
+          "new": "areaGroupIndex",
+          "scope": "field:G.f100",
+          "binding_byte": 380,
+          "kind": "declaration",
+          "new_offset": 827
+        },
+        {
+          "offset": 424,
+          "old": "f108",
+          "new": "miniWorldDataAddress",
+          "scope": "field:G.f108",
+          "binding_byte": 424,
+          "kind": "declaration",
+          "new_offset": 881
+        },
+        {
+          "offset": 466,
+          "old": "f110",
+          "new": "areaInfoWindowId",
+          "scope": "field:G.f110",
+          "binding_byte": 466,
+          "kind": "declaration",
+          "new_offset": 939
+        },
+        {
+          "offset": 480,
+          "old": "f114",
+          "new": "firstGroupRecordAddress",
+          "scope": "field:G.f114",
+          "binding_byte": 480,
+          "kind": "declaration",
+          "new_offset": 965
+        },
+        {
+          "offset": 493,
+          "old": "pad118",
+          "new": "effectSlotStorage",
+          "scope": "field:G.pad118",
+          "binding_byte": 493,
+          "kind": "declaration",
+          "new_offset": 997
+        },
+        {
+          "offset": 530,
+          "old": "f24c",
+          "new": "hoverAreaId",
+          "scope": "field:G.f24c",
+          "binding_byte": 530,
+          "kind": "declaration",
+          "new_offset": 1045
+        },
+        {
+          "offset": 536,
+          "old": "f250",
+          "new": "cachedHoverAreaId",
+          "scope": "field:G.f250",
+          "binding_byte": 536,
+          "kind": "declaration",
+          "new_offset": 1058
+        },
+        {
+          "offset": 542,
+          "old": "f254",
+          "new": "cachedInfoAreaId",
+          "scope": "field:G.f254",
+          "binding_byte": 542,
+          "kind": "declaration",
+          "new_offset": 1077
+        },
+        {
+          "offset": 548,
+          "old": "f258",
+          "new": "lastInputAreaId",
+          "scope": "field:G.f258",
+          "binding_byte": 548,
+          "kind": "declaration",
+          "new_offset": 1095
+        },
+        {
+          "offset": 554,
+          "old": "f25c",
+          "new": "hoverSoundPrimed",
+          "scope": "field:G.f25c",
+          "binding_byte": 554,
+          "kind": "declaration",
+          "new_offset": 1112
+        },
+        {
+          "offset": 604,
+          "old": "f484",
+          "new": "subBgCharacterData",
+          "scope": "field:G.f484",
+          "binding_byte": 604,
+          "kind": "declaration",
+          "new_offset": 1174
+        },
+        {
+          "offset": 647,
+          "old": "f530",
+          "new": "subObjSpriteResource",
+          "scope": "field:G.f530",
+          "binding_byte": 647,
+          "kind": "declaration",
+          "new_offset": 1231
+        },
+        {
+          "offset": 667,
+          "old": "f558",
+          "new": "subObjPaletteResource",
+          "scope": "field:G.f558",
+          "binding_byte": 667,
+          "kind": "declaration",
+          "new_offset": 1267
+        },
+        {
+          "offset": 714,
+          "old": "f5c0",
+          "new": "characterRegionBackup",
+          "scope": "field:G.f5c0",
+          "binding_byte": 714,
+          "kind": "declaration",
+          "new_offset": 1331
+        },
+        {
+          "offset": 721,
+          "old": "f5c4",
+          "new": "characterPrefixBackup",
+          "scope": "field:G.f5c4",
+          "binding_byte": 721,
+          "kind": "declaration",
+          "new_offset": 1355
+        },
+        {
+          "offset": 728,
+          "old": "f5c8",
+          "new": "nextCharacterPrefixBackup",
+          "scope": "field:G.f5c8",
+          "binding_byte": 728,
+          "kind": "declaration",
+          "new_offset": 1379
+        },
+        {
+          "offset": 736,
+          "old": "G",
+          "new": "WorldMapMiniInitStateView",
+          "scope": "type",
+          "binding_byte": 736,
+          "kind": "declaration",
+          "new_offset": 1408
+        },
+        {
+          "offset": 798,
+          "old": "G",
+          "new": "WorldMapMiniInitStateView",
+          "scope": "type",
+          "binding_byte": 736,
+          "kind": "type-spelling",
+          "new_offset": 1494
+        },
+        {
+          "offset": 2602,
+          "old": "CB",
+          "new": "WorldMapMiniTaskContext",
+          "scope": "type",
+          "binding_byte": 79,
+          "kind": "type-spelling",
+          "new_offset": 3322
+        },
+        {
+          "offset": 2789,
+          "old": "H",
+          "new": "WorldMapMiniFileEntryView",
+          "scope": "type",
+          "binding_byte": 136,
+          "kind": "type-spelling",
+          "new_offset": 3530
+        },
+        {
+          "offset": 2857,
+          "old": "H",
+          "new": "WorldMapMiniFileEntryView",
+          "scope": "type",
+          "binding_byte": 136,
+          "kind": "type-spelling",
+          "new_offset": 3622
+        },
+        {
+          "offset": 2930,
+          "old": "H",
+          "new": "WorldMapMiniFileEntryView",
+          "scope": "type",
+          "binding_byte": 136,
+          "kind": "type-spelling",
+          "new_offset": 3719
+        },
+        {
+          "offset": 3493,
+          "old": "CB",
+          "new": "WorldMapMiniTaskContext",
+          "scope": "type",
+          "binding_byte": 79,
+          "kind": "type-spelling",
+          "new_offset": 4306
+        },
+        {
+          "offset": 3603,
+          "old": "CB",
+          "new": "WorldMapMiniTaskContext",
+          "scope": "type",
+          "binding_byte": 79,
+          "kind": "type-spelling",
+          "new_offset": 4437
+        },
+        {
+          "offset": 3711,
+          "old": "CB",
+          "new": "WorldMapMiniTaskContext",
+          "scope": "type",
+          "binding_byte": 79,
+          "kind": "type-spelling",
+          "new_offset": 4566
+        },
+        {
+          "offset": 4135,
+          "old": "CB",
+          "new": "WorldMapMiniTaskContext",
+          "scope": "type",
+          "binding_byte": 79,
+          "kind": "type-spelling",
+          "new_offset": 5011
+        },
+        {
+          "offset": 4177,
+          "old": "CB",
+          "new": "WorldMapMiniTaskContext",
+          "scope": "type",
+          "binding_byte": 79,
+          "kind": "type-spelling",
+          "new_offset": 5074
+        },
+        {
+          "offset": 4181,
+          "old": "a",
+          "new": "task",
+          "scope": "param:WorldMapMini_Initialize",
+          "binding_byte": 4181,
+          "kind": "declaration",
+          "new_offset": 5099
+        },
+        {
+          "offset": 4207,
+          "old": "r5",
+          "new": "miniWorldGraTextureId",
+          "scope": "local:WorldMapMini_Initialize:line115",
+          "binding_byte": 4207,
+          "kind": "declaration",
+          "new_offset": 5128
+        },
+        {
+          "offset": 4219,
+          "old": "sel",
+          "new": "selectedAreaId",
+          "scope": "local:WorldMapMini_Initialize:line116",
+          "binding_byte": 4219,
+          "kind": "declaration",
+          "new_offset": 5159
+        },
+        {
+          "offset": 4228,
+          "old": "H",
+          "new": "WorldMapMiniFileEntryView",
+          "scope": "type",
+          "binding_byte": 136,
+          "kind": "type-spelling",
+          "new_offset": 5179
+        },
+        {
+          "offset": 4231,
+          "old": "h0",
+          "new": "miniWorldFileEntry",
+          "scope": "local:WorldMapMini_Initialize:line117",
+          "binding_byte": 4231,
+          "kind": "declaration",
+          "new_offset": 5206
+        },
+        {
+          "offset": 4236,
+          "old": "h1",
+          "new": "notRuleFileEntry",
+          "scope": "local:WorldMapMini_Initialize:line117",
+          "binding_byte": 4236,
+          "kind": "declaration",
+          "new_offset": 5227
+        },
+        {
+          "offset": 4241,
+          "old": "h2",
+          "new": "notRuleSelectedFileEntry",
+          "scope": "local:WorldMapMini_Initialize:line117",
+          "binding_byte": 4241,
+          "kind": "declaration",
+          "new_offset": 5246
+        },
+        {
+          "offset": 4246,
+          "old": "h3",
+          "new": "ruleFileEntry",
+          "scope": "local:WorldMapMini_Initialize:line117",
+          "binding_byte": 4246,
+          "kind": "declaration",
+          "new_offset": 5273
+        },
+        {
+          "offset": 4251,
+          "old": "h4",
+          "new": "ruleSelectedFileEntry",
+          "scope": "local:WorldMapMini_Initialize:line117",
+          "binding_byte": 4251,
+          "kind": "declaration",
+          "new_offset": 5289
+        },
+        {
+          "offset": 4263,
+          "old": "p",
+          "new": "worldData",
+          "scope": "local:WorldMapMini_Initialize:line118",
+          "binding_byte": 4263,
+          "kind": "declaration",
+          "new_offset": 5320
+        },
+        {
+          "offset": 4288,
+          "old": "e",
+          "new": "areaRectStateBase",
+          "scope": "local:WorldMapMini_Initialize:line120",
+          "binding_byte": 4288,
+          "kind": "declaration",
+          "new_offset": 5353
+        },
+        {
+          "offset": 4299,
+          "old": "spr",
+          "new": "cursorEffect",
+          "scope": "local:WorldMapMini_Initialize:line121",
+          "binding_byte": 4299,
+          "kind": "declaration",
+          "new_offset": 5380
+        },
+        {
+          "offset": 4348,
+          "old": "a",
+          "new": "task",
+          "scope": "param:WorldMapMini_Initialize",
+          "binding_byte": 4181,
+          "kind": "lexical-variable",
+          "new_offset": 5438
+        },
+        {
+          "offset": 4351,
+          "old": "f",
+          "new": "yieldCallback",
+          "scope": "field:CB.f",
+          "binding_byte": 68,
+          "kind": "typed-member",
+          "new_offset": 5444
+        },
+        {
+          "offset": 4566,
+          "old": "sfc",
+          "new": "hoverTextId",
+          "scope": "field:G.sfc",
+          "binding_byte": 349,
+          "kind": "typed-member",
+          "new_offset": 5671
+        },
+        {
+          "offset": 4595,
+          "old": "q",
+          "new": "stateWords",
+          "scope": "local:WorldMapMini_Initialize:line131",
+          "binding_byte": 4595,
+          "kind": "declaration",
+          "new_offset": 5708
+        },
+        {
+          "offset": 4637,
+          "old": "v0",
+          "new": "previousStateWord0",
+          "scope": "local:WorldMapMini_Initialize:line132",
+          "binding_byte": 4637,
+          "kind": "declaration",
+          "new_offset": 5759
+        },
+        {
+          "offset": 4642,
+          "old": "q",
+          "new": "stateWords",
+          "scope": "local:WorldMapMini_Initialize:line131",
+          "binding_byte": 4595,
+          "kind": "lexical-variable",
+          "new_offset": 5780
+        },
+        {
+          "offset": 4660,
+          "old": "v1",
+          "new": "previousStateWord1",
+          "scope": "local:WorldMapMini_Initialize:line133",
+          "binding_byte": 4660,
+          "kind": "declaration",
+          "new_offset": 5807
+        },
+        {
+          "offset": 4665,
+          "old": "q",
+          "new": "stateWords",
+          "scope": "local:WorldMapMini_Initialize:line131",
+          "binding_byte": 4595,
+          "kind": "lexical-variable",
+          "new_offset": 5828
+        },
+        {
+          "offset": 4695,
+          "old": "q",
+          "new": "stateWords",
+          "scope": "local:WorldMapMini_Initialize:line131",
+          "binding_byte": 4595,
+          "kind": "lexical-variable",
+          "new_offset": 5867
+        },
+        {
+          "offset": 4751,
+          "old": "q",
+          "new": "stateWords",
+          "scope": "local:WorldMapMini_Initialize:line131",
+          "binding_byte": 4595,
+          "kind": "lexical-variable",
+          "new_offset": 5932
+        },
+        {
+          "offset": 4758,
+          "old": "v0",
+          "new": "previousStateWord0",
+          "scope": "local:WorldMapMini_Initialize:line132",
+          "binding_byte": 4637,
+          "kind": "lexical-variable",
+          "new_offset": 5948
+        },
+        {
+          "offset": 4770,
+          "old": "q",
+          "new": "stateWords",
+          "scope": "local:WorldMapMini_Initialize:line131",
+          "binding_byte": 4595,
+          "kind": "lexical-variable",
+          "new_offset": 5976
+        },
+        {
+          "offset": 4777,
+          "old": "v1",
+          "new": "previousStateWord1",
+          "scope": "local:WorldMapMini_Initialize:line133",
+          "binding_byte": 4660,
+          "kind": "lexical-variable",
+          "new_offset": 5992
+        },
+        {
+          "offset": 5332,
+          "old": "fc",
+          "new": "projectionTaskId",
+          "scope": "field:G.fc",
+          "binding_byte": 179,
+          "kind": "typed-member",
+          "new_offset": 6563
+        },
+        {
+          "offset": 5646,
+          "old": "G",
+          "new": "WorldMapMiniInitStateView",
+          "scope": "type",
+          "binding_byte": 736,
+          "kind": "type-spelling",
+          "new_offset": 6891
+        },
+        {
+          "offset": 5649,
+          "old": "g",
+          "new": "state",
+          "scope": "local:WorldMapMini_Initialize:line157",
+          "binding_byte": 5649,
+          "kind": "declaration",
+          "new_offset": 6918
+        },
+        {
+          "offset": 5698,
+          "old": "g",
+          "new": "state",
+          "scope": "local:WorldMapMini_Initialize:line157",
+          "binding_byte": 5649,
+          "kind": "lexical-variable",
+          "new_offset": 6971
+        },
+        {
+          "offset": 5701,
+          "old": "f530",
+          "new": "subObjSpriteResource",
+          "scope": "field:G.f530",
+          "binding_byte": 647,
+          "kind": "typed-member",
+          "new_offset": 6978
+        },
+        {
+          "offset": 5738,
+          "old": "g",
+          "new": "state",
+          "scope": "local:WorldMapMini_Initialize:line157",
+          "binding_byte": 5649,
+          "kind": "lexical-variable",
+          "new_offset": 7031
+        },
+        {
+          "offset": 5741,
+          "old": "f530",
+          "new": "subObjSpriteResource",
+          "scope": "field:G.f530",
+          "binding_byte": 647,
+          "kind": "typed-member",
+          "new_offset": 7038
+        },
+        {
+          "offset": 5781,
+          "old": "g",
+          "new": "state",
+          "scope": "local:WorldMapMini_Initialize:line157",
+          "binding_byte": 5649,
+          "kind": "lexical-variable",
+          "new_offset": 7094
+        },
+        {
+          "offset": 5784,
+          "old": "f530",
+          "new": "subObjSpriteResource",
+          "scope": "field:G.f530",
+          "binding_byte": 647,
+          "kind": "typed-member",
+          "new_offset": 7101
+        },
+        {
+          "offset": 5866,
+          "old": "f530",
+          "new": "subObjSpriteResource",
+          "scope": "field:G.f530",
+          "binding_byte": 647,
+          "kind": "typed-member",
+          "new_offset": 7199
+        },
+        {
+          "offset": 6246,
+          "old": "f530",
+          "new": "subObjSpriteResource",
+          "scope": "field:G.f530",
+          "binding_byte": 647,
+          "kind": "typed-member",
+          "new_offset": 7595
+        },
+        {
+          "offset": 6359,
+          "old": "a",
+          "new": "task",
+          "scope": "param:WorldMapMini_Initialize",
+          "binding_byte": 4181,
+          "kind": "lexical-variable",
+          "new_offset": 7724
+        },
+        {
+          "offset": 6362,
+          "old": "f",
+          "new": "yieldCallback",
+          "scope": "field:CB.f",
+          "binding_byte": 68,
+          "kind": "typed-member",
+          "new_offset": 7730
+        },
+        {
+          "offset": 6461,
+          "old": "f530",
+          "new": "subObjSpriteResource",
+          "scope": "field:G.f530",
+          "binding_byte": 647,
+          "kind": "typed-member",
+          "new_offset": 7841
+        },
+        {
+          "offset": 6624,
+          "old": "f530",
+          "new": "subObjSpriteResource",
+          "scope": "field:G.f530",
+          "binding_byte": 647,
+          "kind": "typed-member",
+          "new_offset": 8020
+        },
+        {
+          "offset": 6738,
+          "old": "a",
+          "new": "task",
+          "scope": "param:WorldMapMini_Initialize",
+          "binding_byte": 4181,
+          "kind": "lexical-variable",
+          "new_offset": 8150
+        },
+        {
+          "offset": 6741,
+          "old": "f",
+          "new": "yieldCallback",
+          "scope": "field:CB.f",
+          "binding_byte": 68,
+          "kind": "typed-member",
+          "new_offset": 8156
+        },
+        {
+          "offset": 6824,
+          "old": "a",
+          "new": "task",
+          "scope": "param:WorldMapMini_Initialize",
+          "binding_byte": 4181,
+          "kind": "lexical-variable",
+          "new_offset": 8251
+        },
+        {
+          "offset": 6974,
+          "old": "r5",
+          "new": "miniWorldGraTextureId",
+          "scope": "local:WorldMapMini_Initialize:line115",
+          "binding_byte": 4207,
+          "kind": "lexical-variable",
+          "new_offset": 8404
+        },
+        {
+          "offset": 7141,
+          "old": "f28",
+          "new": "foundation4bitTextureId",
+          "scope": "field:G.f28",
+          "binding_byte": 221,
+          "kind": "typed-member",
+          "new_offset": 8590
+        },
+        {
+          "offset": 7387,
+          "old": "f18",
+          "new": "systemLayoutId",
+          "scope": "field:G.f18",
+          "binding_byte": 193,
+          "kind": "typed-member",
+          "new_offset": 8856
+        },
+        {
+          "offset": 7467,
+          "old": "f1c",
+          "new": "mapLayoutId",
+          "scope": "field:G.f1c",
+          "binding_byte": 198,
+          "kind": "typed-member",
+          "new_offset": 8947
+        },
+        {
+          "offset": 7640,
+          "old": "a",
+          "new": "task",
+          "scope": "param:WorldMapMini_Initialize",
+          "binding_byte": 4181,
+          "kind": "lexical-variable",
+          "new_offset": 9128
+        },
+        {
+          "offset": 7643,
+          "old": "f",
+          "new": "yieldCallback",
+          "scope": "field:CB.f",
+          "binding_byte": 68,
+          "kind": "typed-member",
+          "new_offset": 9134
+        },
+        {
+          "offset": 7664,
+          "old": "h0",
+          "new": "miniWorldFileEntry",
+          "scope": "local:WorldMapMini_Initialize:line117",
+          "binding_byte": 4231,
+          "kind": "lexical-variable",
+          "new_offset": 9167
+        },
+        {
+          "offset": 7748,
+          "old": "f108",
+          "new": "miniWorldDataAddress",
+          "scope": "field:G.f108",
+          "binding_byte": 424,
+          "kind": "typed-member",
+          "new_offset": 9267
+        },
+        {
+          "offset": 7755,
+          "old": "h0",
+          "new": "miniWorldFileEntry",
+          "scope": "local:WorldMapMini_Initialize:line117",
+          "binding_byte": 4231,
+          "kind": "lexical-variable",
+          "new_offset": 9290
+        },
+        {
+          "offset": 7759,
+          "old": "f10",
+          "new": "dataAddress",
+          "scope": "field:H.f10",
+          "binding_byte": 129,
+          "kind": "typed-member",
+          "new_offset": 9310
+        },
+        {
+          "offset": 7768,
+          "old": "h1",
+          "new": "notRuleFileEntry",
+          "scope": "local:WorldMapMini_Initialize:line117",
+          "binding_byte": 4236,
+          "kind": "lexical-variable",
+          "new_offset": 9327
+        },
+        {
+          "offset": 7838,
+          "old": "h2",
+          "new": "notRuleSelectedFileEntry",
+          "scope": "local:WorldMapMini_Initialize:line117",
+          "binding_byte": 4241,
+          "kind": "lexical-variable",
+          "new_offset": 9411
+        },
+        {
+          "offset": 7911,
+          "old": "h3",
+          "new": "ruleFileEntry",
+          "scope": "local:WorldMapMini_Initialize:line117",
+          "binding_byte": 4246,
+          "kind": "lexical-variable",
+          "new_offset": 9506
+        },
+        {
+          "offset": 7978,
+          "old": "h4",
+          "new": "ruleSelectedFileEntry",
+          "scope": "local:WorldMapMini_Initialize:line117",
+          "binding_byte": 4251,
+          "kind": "lexical-variable",
+          "new_offset": 9584
+        },
+        {
+          "offset": 8069,
+          "old": "f30",
+          "new": "notRuleFileDataAddress",
+          "scope": "field:G.f30",
+          "binding_byte": 247,
+          "kind": "typed-member",
+          "new_offset": 9694
+        },
+        {
+          "offset": 8075,
+          "old": "h1",
+          "new": "notRuleFileEntry",
+          "scope": "local:WorldMapMini_Initialize:line117",
+          "binding_byte": 4236,
+          "kind": "lexical-variable",
+          "new_offset": 9719
+        },
+        {
+          "offset": 8079,
+          "old": "f10",
+          "new": "dataAddress",
+          "scope": "field:H.f10",
+          "binding_byte": 129,
+          "kind": "typed-member",
+          "new_offset": 9737
+        },
+        {
+          "offset": 8109,
+          "old": "f34",
+          "new": "notRuleFileBytes",
+          "scope": "field:G.f34",
+          "binding_byte": 252,
+          "kind": "typed-member",
+          "new_offset": 9775
+        },
+        {
+          "offset": 8133,
+          "old": "h1",
+          "new": "notRuleFileEntry",
+          "scope": "local:WorldMapMini_Initialize:line117",
+          "binding_byte": 4236,
+          "kind": "lexical-variable",
+          "new_offset": 9812
+        },
+        {
+          "offset": 8163,
+          "old": "f38",
+          "new": "notRuleSelectedFileDataAddress",
+          "scope": "field:G.f38",
+          "binding_byte": 257,
+          "kind": "typed-member",
+          "new_offset": 9856
+        },
+        {
+          "offset": 8169,
+          "old": "h2",
+          "new": "notRuleSelectedFileEntry",
+          "scope": "local:WorldMapMini_Initialize:line117",
+          "binding_byte": 4241,
+          "kind": "lexical-variable",
+          "new_offset": 9889
+        },
+        {
+          "offset": 8173,
+          "old": "f10",
+          "new": "dataAddress",
+          "scope": "field:H.f10",
+          "binding_byte": 129,
+          "kind": "typed-member",
+          "new_offset": 9915
+        },
+        {
+          "offset": 8203,
+          "old": "f3c",
+          "new": "notRuleSelectedFileBytes",
+          "scope": "field:G.f3c",
+          "binding_byte": 262,
+          "kind": "typed-member",
+          "new_offset": 9953
+        },
+        {
+          "offset": 8227,
+          "old": "h2",
+          "new": "notRuleSelectedFileEntry",
+          "scope": "local:WorldMapMini_Initialize:line117",
+          "binding_byte": 4241,
+          "kind": "lexical-variable",
+          "new_offset": 9998
+        },
+        {
+          "offset": 8257,
+          "old": "f40",
+          "new": "ruleFileDataAddress",
+          "scope": "field:G.f40",
+          "binding_byte": 267,
+          "kind": "typed-member",
+          "new_offset": 10050
+        },
+        {
+          "offset": 8263,
+          "old": "h3",
+          "new": "ruleFileEntry",
+          "scope": "local:WorldMapMini_Initialize:line117",
+          "binding_byte": 4246,
+          "kind": "lexical-variable",
+          "new_offset": 10072
+        },
+        {
+          "offset": 8267,
+          "old": "f10",
+          "new": "dataAddress",
+          "scope": "field:H.f10",
+          "binding_byte": 129,
+          "kind": "typed-member",
+          "new_offset": 10087
+        },
+        {
+          "offset": 8297,
+          "old": "f44",
+          "new": "ruleFileBytes",
+          "scope": "field:G.f44",
+          "binding_byte": 272,
+          "kind": "typed-member",
+          "new_offset": 10125
+        },
+        {
+          "offset": 8321,
+          "old": "h3",
+          "new": "ruleFileEntry",
+          "scope": "local:WorldMapMini_Initialize:line117",
+          "binding_byte": 4246,
+          "kind": "lexical-variable",
+          "new_offset": 10159
+        },
+        {
+          "offset": 8351,
+          "old": "f48",
+          "new": "ruleSelectedFileDataAddress",
+          "scope": "field:G.f48",
+          "binding_byte": 277,
+          "kind": "typed-member",
+          "new_offset": 10200
+        },
+        {
+          "offset": 8357,
+          "old": "h4",
+          "new": "ruleSelectedFileEntry",
+          "scope": "local:WorldMapMini_Initialize:line117",
+          "binding_byte": 4251,
+          "kind": "lexical-variable",
+          "new_offset": 10230
+        },
+        {
+          "offset": 8361,
+          "old": "f10",
+          "new": "dataAddress",
+          "scope": "field:H.f10",
+          "binding_byte": 129,
+          "kind": "typed-member",
+          "new_offset": 10253
+        },
+        {
+          "offset": 8391,
+          "old": "f4c",
+          "new": "ruleSelectedFileBytes",
+          "scope": "field:G.f4c",
+          "binding_byte": 282,
+          "kind": "typed-member",
+          "new_offset": 10291
+        },
+        {
+          "offset": 8415,
+          "old": "h4",
+          "new": "ruleSelectedFileEntry",
+          "scope": "local:WorldMapMini_Initialize:line117",
+          "binding_byte": 4251,
+          "kind": "lexical-variable",
+          "new_offset": 10333
+        },
+        {
+          "offset": 8494,
+          "old": "a",
+          "new": "task",
+          "scope": "param:WorldMapMini_Initialize",
+          "binding_byte": 4181,
+          "kind": "lexical-variable",
+          "new_offset": 10431
+        },
+        {
+          "offset": 8497,
+          "old": "f",
+          "new": "yieldCallback",
+          "scope": "field:CB.f",
+          "binding_byte": 68,
+          "kind": "typed-member",
+          "new_offset": 10437
+        },
+        {
+          "offset": 8534,
+          "old": "h0",
+          "new": "miniWorldFileEntry",
+          "scope": "local:WorldMapMini_Initialize:line117",
+          "binding_byte": 4231,
+          "kind": "lexical-variable",
+          "new_offset": 10486
+        },
+        {
+          "offset": 8559,
+          "old": "h1",
+          "new": "notRuleFileEntry",
+          "scope": "local:WorldMapMini_Initialize:line117",
+          "binding_byte": 4236,
+          "kind": "lexical-variable",
+          "new_offset": 10527
+        },
+        {
+          "offset": 8584,
+          "old": "h2",
+          "new": "notRuleSelectedFileEntry",
+          "scope": "local:WorldMapMini_Initialize:line117",
+          "binding_byte": 4241,
+          "kind": "lexical-variable",
+          "new_offset": 10566
+        },
+        {
+          "offset": 8609,
+          "old": "h3",
+          "new": "ruleFileEntry",
+          "scope": "local:WorldMapMini_Initialize:line117",
+          "binding_byte": 4246,
+          "kind": "lexical-variable",
+          "new_offset": 10613
+        },
+        {
+          "offset": 8634,
+          "old": "h4",
+          "new": "ruleSelectedFileEntry",
+          "scope": "local:WorldMapMini_Initialize:line117",
+          "binding_byte": 4251,
+          "kind": "lexical-variable",
+          "new_offset": 10649
+        },
+        {
+          "offset": 8664,
+          "old": "f114",
+          "new": "firstGroupRecordAddress",
+          "scope": "field:G.f114",
+          "binding_byte": 480,
+          "kind": "typed-member",
+          "new_offset": 10698
+        },
+        {
+          "offset": 8714,
+          "old": "f50",
+          "new": "notRuleResourceSlot",
+          "scope": "field:G.f50",
+          "binding_byte": 294,
+          "kind": "typed-member",
+          "new_offset": 10767
+        },
+        {
+          "offset": 8734,
+          "old": "r5",
+          "new": "miniWorldGraTextureId",
+          "scope": "local:WorldMapMini_Initialize:line115",
+          "binding_byte": 4207,
+          "kind": "lexical-variable",
+          "new_offset": 10803
+        },
+        {
+          "offset": 8759,
+          "old": "f30",
+          "new": "notRuleFileDataAddress",
+          "scope": "field:G.f30",
+          "binding_byte": 247,
+          "kind": "typed-member",
+          "new_offset": 10847
+        },
+        {
+          "offset": 8785,
+          "old": "f34",
+          "new": "notRuleFileBytes",
+          "scope": "field:G.f34",
+          "binding_byte": 252,
+          "kind": "typed-member",
+          "new_offset": 10892
+        },
+        {
+          "offset": 8816,
+          "old": "f51",
+          "new": "notRuleSelectedResourceSlot",
+          "scope": "field:G.f51",
+          "binding_byte": 299,
+          "kind": "typed-member",
+          "new_offset": 10936
+        },
+        {
+          "offset": 8836,
+          "old": "r5",
+          "new": "miniWorldGraTextureId",
+          "scope": "local:WorldMapMini_Initialize:line115",
+          "binding_byte": 4207,
+          "kind": "lexical-variable",
+          "new_offset": 10980
+        },
+        {
+          "offset": 8861,
+          "old": "f38",
+          "new": "notRuleSelectedFileDataAddress",
+          "scope": "field:G.f38",
+          "binding_byte": 257,
+          "kind": "typed-member",
+          "new_offset": 11024
+        },
+        {
+          "offset": 8887,
+          "old": "f3c",
+          "new": "notRuleSelectedFileBytes",
+          "scope": "field:G.f3c",
+          "binding_byte": 262,
+          "kind": "typed-member",
+          "new_offset": 11077
+        },
+        {
+          "offset": 8918,
+          "old": "f52",
+          "new": "ruleResourceSlot",
+          "scope": "field:G.f52",
+          "binding_byte": 304,
+          "kind": "typed-member",
+          "new_offset": 11129
+        },
+        {
+          "offset": 8938,
+          "old": "r5",
+          "new": "miniWorldGraTextureId",
+          "scope": "local:WorldMapMini_Initialize:line115",
+          "binding_byte": 4207,
+          "kind": "lexical-variable",
+          "new_offset": 11162
+        },
+        {
+          "offset": 8963,
+          "old": "f40",
+          "new": "ruleFileDataAddress",
+          "scope": "field:G.f40",
+          "binding_byte": 267,
+          "kind": "typed-member",
+          "new_offset": 11206
+        },
+        {
+          "offset": 8989,
+          "old": "f44",
+          "new": "ruleFileBytes",
+          "scope": "field:G.f44",
+          "binding_byte": 272,
+          "kind": "typed-member",
+          "new_offset": 11248
+        },
+        {
+          "offset": 9020,
+          "old": "f53",
+          "new": "ruleSelectedResourceSlot",
+          "scope": "field:G.f53",
+          "binding_byte": 309,
+          "kind": "typed-member",
+          "new_offset": 11289
+        },
+        {
+          "offset": 9040,
+          "old": "r5",
+          "new": "miniWorldGraTextureId",
+          "scope": "local:WorldMapMini_Initialize:line115",
+          "binding_byte": 4207,
+          "kind": "lexical-variable",
+          "new_offset": 11330
+        },
+        {
+          "offset": 9065,
+          "old": "f48",
+          "new": "ruleSelectedFileDataAddress",
+          "scope": "field:G.f48",
+          "binding_byte": 277,
+          "kind": "typed-member",
+          "new_offset": 11374
+        },
+        {
+          "offset": 9091,
+          "old": "f4c",
+          "new": "ruleSelectedFileBytes",
+          "scope": "field:G.f4c",
+          "binding_byte": 282,
+          "kind": "typed-member",
+          "new_offset": 11424
+        },
+        {
+          "offset": 9133,
+          "old": "r5",
+          "new": "miniWorldGraTextureId",
+          "scope": "local:WorldMapMini_Initialize:line115",
+          "binding_byte": 4207,
+          "kind": "lexical-variable",
+          "new_offset": 11484
+        },
+        {
+          "offset": 9148,
+          "old": "a",
+          "new": "task",
+          "scope": "param:WorldMapMini_Initialize",
+          "binding_byte": 4181,
+          "kind": "lexical-variable",
+          "new_offset": 11518
+        },
+        {
+          "offset": 9151,
+          "old": "f",
+          "new": "yieldCallback",
+          "scope": "field:CB.f",
+          "binding_byte": 68,
+          "kind": "typed-member",
+          "new_offset": 11524
+        },
+        {
+          "offset": 9202,
+          "old": "f30",
+          "new": "notRuleFileDataAddress",
+          "scope": "field:G.f30",
+          "binding_byte": 247,
+          "kind": "typed-member",
+          "new_offset": 11587
+        },
+        {
+          "offset": 9242,
+          "old": "f38",
+          "new": "notRuleSelectedFileDataAddress",
+          "scope": "field:G.f38",
+          "binding_byte": 257,
+          "kind": "typed-member",
+          "new_offset": 11646
+        },
+        {
+          "offset": 9282,
+          "old": "f40",
+          "new": "ruleFileDataAddress",
+          "scope": "field:G.f40",
+          "binding_byte": 267,
+          "kind": "typed-member",
+          "new_offset": 11713
+        },
+        {
+          "offset": 9322,
+          "old": "f48",
+          "new": "ruleSelectedFileDataAddress",
+          "scope": "field:G.f48",
+          "binding_byte": 277,
+          "kind": "typed-member",
+          "new_offset": 11769
+        },
+        {
+          "offset": 9332,
+          "old": "sel",
+          "new": "selectedAreaId",
+          "scope": "local:WorldMapMini_Initialize:line116",
+          "binding_byte": 4219,
+          "kind": "lexical-variable",
+          "new_offset": 11803
+        },
+        {
+          "offset": 9374,
+          "old": "p",
+          "new": "worldData",
+          "scope": "local:WorldMapMini_Initialize:line118",
+          "binding_byte": 4263,
+          "kind": "lexical-variable",
+          "new_offset": 11856
+        },
+        {
+          "offset": 9460,
+          "old": "f5c0",
+          "new": "characterRegionBackup",
+          "scope": "field:G.f5c0",
+          "binding_byte": 714,
+          "kind": "typed-member",
+          "new_offset": 11950
+        },
+        {
+          "offset": 9532,
+          "old": "f5c4",
+          "new": "characterPrefixBackup",
+          "scope": "field:G.f5c4",
+          "binding_byte": 721,
+          "kind": "typed-member",
+          "new_offset": 12039
+        },
+        {
+          "offset": 9603,
+          "old": "f5c8",
+          "new": "nextCharacterPrefixBackup",
+          "scope": "field:G.f5c8",
+          "binding_byte": 728,
+          "kind": "typed-member",
+          "new_offset": 12127
+        },
+        {
+          "offset": 9681,
+          "old": "f5c0",
+          "new": "characterRegionBackup",
+          "scope": "field:G.f5c0",
+          "binding_byte": 714,
+          "kind": "typed-member",
+          "new_offset": 12226
+        },
+        {
+          "offset": 9708,
+          "old": "f484",
+          "new": "subBgCharacterData",
+          "scope": "field:G.f484",
+          "binding_byte": 604,
+          "kind": "typed-member",
+          "new_offset": 12270
+        },
+        {
+          "offset": 9768,
+          "old": "f5c4",
+          "new": "characterPrefixBackup",
+          "scope": "field:G.f5c4",
+          "binding_byte": 721,
+          "kind": "typed-member",
+          "new_offset": 12344
+        },
+        {
+          "offset": 9795,
+          "old": "f484",
+          "new": "subBgCharacterData",
+          "scope": "field:G.f484",
+          "binding_byte": 604,
+          "kind": "typed-member",
+          "new_offset": 12388
+        },
+        {
+          "offset": 9854,
+          "old": "f5c8",
+          "new": "nextCharacterPrefixBackup",
+          "scope": "field:G.f5c8",
+          "binding_byte": 728,
+          "kind": "typed-member",
+          "new_offset": 12461
+        },
+        {
+          "offset": 9881,
+          "old": "f484",
+          "new": "subBgCharacterData",
+          "scope": "field:G.f484",
+          "binding_byte": 604,
+          "kind": "typed-member",
+          "new_offset": 12509
+        },
+        {
+          "offset": 9933,
+          "old": "f100",
+          "new": "areaGroupIndex",
+          "scope": "field:G.f100",
+          "binding_byte": 380,
+          "kind": "typed-member",
+          "new_offset": 12575
+        },
+        {
+          "offset": 9954,
+          "old": "sel",
+          "new": "selectedAreaId",
+          "scope": "local:WorldMapMini_Initialize:line116",
+          "binding_byte": 4219,
+          "kind": "lexical-variable",
+          "new_offset": 12606
+        },
+        {
+          "offset": 9992,
+          "old": "p",
+          "new": "worldData",
+          "scope": "local:WorldMapMini_Initialize:line118",
+          "binding_byte": 4263,
+          "kind": "lexical-variable",
+          "new_offset": 12655
+        },
+        {
+          "offset": 10017,
+          "old": "f100",
+          "new": "areaGroupIndex",
+          "scope": "field:G.f100",
+          "binding_byte": 380,
+          "kind": "typed-member",
+          "new_offset": 12688
+        },
+        {
+          "offset": 10060,
+          "old": "sel",
+          "new": "selectedAreaId",
+          "scope": "local:WorldMapMini_Initialize:line116",
+          "binding_byte": 4219,
+          "kind": "lexical-variable",
+          "new_offset": 12741
+        },
+        {
+          "offset": 10073,
+          "old": "sel",
+          "new": "selectedAreaId",
+          "scope": "local:WorldMapMini_Initialize:line116",
+          "binding_byte": 4219,
+          "kind": "lexical-variable",
+          "new_offset": 12765
+        },
+        {
+          "offset": 10106,
+          "old": "sel",
+          "new": "selectedAreaId",
+          "scope": "local:WorldMapMini_Initialize:line116",
+          "binding_byte": 4219,
+          "kind": "lexical-variable",
+          "new_offset": 12809
+        },
+        {
+          "offset": 10142,
+          "old": "f24c",
+          "new": "hoverAreaId",
+          "scope": "field:G.f24c",
+          "binding_byte": 530,
+          "kind": "typed-member",
+          "new_offset": 12856
+        },
+        {
+          "offset": 10177,
+          "old": "f250",
+          "new": "cachedHoverAreaId",
+          "scope": "field:G.f250",
+          "binding_byte": 536,
+          "kind": "typed-member",
+          "new_offset": 12898
+        },
+        {
+          "offset": 10213,
+          "old": "f254",
+          "new": "cachedInfoAreaId",
+          "scope": "field:G.f254",
+          "binding_byte": 542,
+          "kind": "typed-member",
+          "new_offset": 12947
+        },
+        {
+          "offset": 10249,
+          "old": "f258",
+          "new": "lastInputAreaId",
+          "scope": "field:G.f258",
+          "binding_byte": 548,
+          "kind": "typed-member",
+          "new_offset": 12995
+        },
+        {
+          "offset": 10285,
+          "old": "f25c",
+          "new": "hoverSoundPrimed",
+          "scope": "field:G.f25c",
+          "binding_byte": 554,
+          "kind": "typed-member",
+          "new_offset": 13042
+        },
+        {
+          "offset": 10320,
+          "old": "f20",
+          "new": "baseWindowId",
+          "scope": "field:G.f20",
+          "binding_byte": 211,
+          "kind": "typed-member",
+          "new_offset": 13089
+        },
+        {
+          "offset": 10415,
+          "old": "f24",
+          "new": "areaMapWindowId",
+          "scope": "field:G.f24",
+          "binding_byte": 216,
+          "kind": "typed-member",
+          "new_offset": 13193
+        },
+        {
+          "offset": 10507,
+          "old": "f110",
+          "new": "areaInfoWindowId",
+          "scope": "field:G.f110",
+          "binding_byte": 466,
+          "kind": "typed-member",
+          "new_offset": 13297
+        },
+        {
+          "offset": 10663,
+          "old": "a",
+          "new": "task",
+          "scope": "param:WorldMapMini_Initialize",
+          "binding_byte": 4181,
+          "kind": "lexical-variable",
+          "new_offset": 13465
+        },
+        {
+          "offset": 10784,
+          "old": "a",
+          "new": "task",
+          "scope": "param:WorldMapMini_Initialize",
+          "binding_byte": 4181,
+          "kind": "lexical-variable",
+          "new_offset": 13589
+        },
+        {
+          "offset": 10925,
+          "old": "a",
+          "new": "task",
+          "scope": "param:WorldMapMini_Initialize",
+          "binding_byte": 4181,
+          "kind": "lexical-variable",
+          "new_offset": 13733
+        },
+        {
+          "offset": 10980,
+          "old": "a",
+          "new": "task",
+          "scope": "param:WorldMapMini_Initialize",
+          "binding_byte": 4181,
+          "kind": "lexical-variable",
+          "new_offset": 13791
+        },
+        {
+          "offset": 10983,
+          "old": "f",
+          "new": "yieldCallback",
+          "scope": "field:CB.f",
+          "binding_byte": 68,
+          "kind": "typed-member",
+          "new_offset": 13797
+        },
+        {
+          "offset": 11016,
+          "old": "e",
+          "new": "areaRectStateBase",
+          "scope": "local:WorldMapMini_Initialize:line120",
+          "binding_byte": 4288,
+          "kind": "lexical-variable",
+          "new_offset": 13842
+        },
+        {
+          "offset": 11072,
+          "old": "e",
+          "new": "areaRectStateBase",
+          "scope": "local:WorldMapMini_Initialize:line120",
+          "binding_byte": 4288,
+          "kind": "lexical-variable",
+          "new_offset": 13914
+        },
+        {
+          "offset": 11093,
+          "old": "e",
+          "new": "areaRectStateBase",
+          "scope": "local:WorldMapMini_Initialize:line120",
+          "binding_byte": 4288,
+          "kind": "lexical-variable",
+          "new_offset": 13951
+        },
+        {
+          "offset": 11125,
+          "old": "e",
+          "new": "areaRectStateBase",
+          "scope": "local:WorldMapMini_Initialize:line120",
+          "binding_byte": 4288,
+          "kind": "lexical-variable",
+          "new_offset": 13999
+        },
+        {
+          "offset": 11146,
+          "old": "e",
+          "new": "areaRectStateBase",
+          "scope": "local:WorldMapMini_Initialize:line120",
+          "binding_byte": 4288,
+          "kind": "lexical-variable",
+          "new_offset": 14036
+        },
+        {
+          "offset": 11308,
+          "old": "spr",
+          "new": "cursorEffect",
+          "scope": "local:WorldMapMini_Initialize:line121",
+          "binding_byte": 4299,
+          "kind": "lexical-variable",
+          "new_offset": 14214
+        },
+        {
+          "offset": 11374,
+          "old": "f2c",
+          "new": "cursorEffect",
+          "scope": "field:G.f2c",
+          "binding_byte": 234,
+          "kind": "typed-member",
+          "new_offset": 14289
+        },
+        {
+          "offset": 11380,
+          "old": "spr",
+          "new": "cursorEffect",
+          "scope": "local:WorldMapMini_Initialize:line121",
+          "binding_byte": 4299,
+          "kind": "lexical-variable",
+          "new_offset": 14304
+        },
+        {
+          "offset": 11398,
+          "old": "spr",
+          "new": "cursorEffect",
+          "scope": "local:WorldMapMini_Initialize:line121",
+          "binding_byte": 4299,
+          "kind": "lexical-variable",
+          "new_offset": 14331
+        },
+        {
+          "offset": 11428,
+          "old": "spr",
+          "new": "cursorEffect",
+          "scope": "local:WorldMapMini_Initialize:line121",
+          "binding_byte": 4299,
+          "kind": "lexical-variable",
+          "new_offset": 14370
+        },
+        {
+          "offset": 11458,
+          "old": "spr",
+          "new": "cursorEffect",
+          "scope": "local:WorldMapMini_Initialize:line121",
+          "binding_byte": 4299,
+          "kind": "lexical-variable",
+          "new_offset": 14409
+        },
+        {
+          "offset": 11488,
+          "old": "spr",
+          "new": "cursorEffect",
+          "scope": "local:WorldMapMini_Initialize:line121",
+          "binding_byte": 4299,
+          "kind": "lexical-variable",
+          "new_offset": 14448
+        },
+        {
+          "offset": 11516,
+          "old": "spr",
+          "new": "cursorEffect",
+          "scope": "local:WorldMapMini_Initialize:line121",
+          "binding_byte": 4299,
+          "kind": "lexical-variable",
+          "new_offset": 14485
+        },
+        {
+          "offset": 11525,
+          "old": "spr",
+          "new": "cursorEffect",
+          "scope": "local:WorldMapMini_Initialize:line121",
+          "binding_byte": 4299,
+          "kind": "lexical-variable",
+          "new_offset": 14503
+        },
+        {
+          "offset": 11565,
+          "old": "spr",
+          "new": "cursorEffect",
+          "scope": "local:WorldMapMini_Initialize:line121",
+          "binding_byte": 4299,
+          "kind": "lexical-variable",
+          "new_offset": 14552
+        },
+        {
+          "offset": 11622,
+          "old": "a",
+          "new": "task",
+          "scope": "param:WorldMapMini_Initialize",
+          "binding_byte": 4181,
+          "kind": "lexical-variable",
+          "new_offset": 14618
+        },
+        {
+          "offset": 11625,
+          "old": "f",
+          "new": "yieldCallback",
+          "scope": "field:CB.f",
+          "binding_byte": 68,
+          "kind": "typed-member",
+          "new_offset": 14624
+        },
+        {
+          "offset": 11686,
+          "old": "a",
+          "new": "task",
+          "scope": "param:WorldMapMini_Initialize",
+          "binding_byte": 4181,
+          "kind": "lexical-variable",
+          "new_offset": 14697
+        }
+      ],
+      "typed_member_uses": [
+        {
+          "byte": 4351,
+          "old": "f",
+          "record": "CB",
+          "scope": "field:CB.f",
+          "binding_byte": 68
+        },
+        {
+          "byte": 4566,
+          "old": "sfc",
+          "record": "G",
+          "scope": "field:G.sfc",
+          "binding_byte": 349
+        },
+        {
+          "byte": 5332,
+          "old": "fc",
+          "record": "G",
+          "scope": "field:G.fc",
+          "binding_byte": 179
+        },
+        {
+          "byte": 5701,
+          "old": "f530",
+          "record": "G",
+          "scope": "field:G.f530",
+          "binding_byte": 647
+        },
+        {
+          "byte": 5741,
+          "old": "f530",
+          "record": "G",
+          "scope": "field:G.f530",
+          "binding_byte": 647
+        },
+        {
+          "byte": 5784,
+          "old": "f530",
+          "record": "G",
+          "scope": "field:G.f530",
+          "binding_byte": 647
+        },
+        {
+          "byte": 5866,
+          "old": "f530",
+          "record": "G",
+          "scope": "field:G.f530",
+          "binding_byte": 647
+        },
+        {
+          "byte": 6246,
+          "old": "f530",
+          "record": "G",
+          "scope": "field:G.f530",
+          "binding_byte": 647
+        },
+        {
+          "byte": 6362,
+          "old": "f",
+          "record": "CB",
+          "scope": "field:CB.f",
+          "binding_byte": 68
+        },
+        {
+          "byte": 6461,
+          "old": "f530",
+          "record": "G",
+          "scope": "field:G.f530",
+          "binding_byte": 647
+        },
+        {
+          "byte": 6624,
+          "old": "f530",
+          "record": "G",
+          "scope": "field:G.f530",
+          "binding_byte": 647
+        },
+        {
+          "byte": 6741,
+          "old": "f",
+          "record": "CB",
+          "scope": "field:CB.f",
+          "binding_byte": 68
+        },
+        {
+          "byte": 7141,
+          "old": "f28",
+          "record": "G",
+          "scope": "field:G.f28",
+          "binding_byte": 221
+        },
+        {
+          "byte": 7387,
+          "old": "f18",
+          "record": "G",
+          "scope": "field:G.f18",
+          "binding_byte": 193
+        },
+        {
+          "byte": 7467,
+          "old": "f1c",
+          "record": "G",
+          "scope": "field:G.f1c",
+          "binding_byte": 198
+        },
+        {
+          "byte": 7643,
+          "old": "f",
+          "record": "CB",
+          "scope": "field:CB.f",
+          "binding_byte": 68
+        },
+        {
+          "byte": 7748,
+          "old": "f108",
+          "record": "G",
+          "scope": "field:G.f108",
+          "binding_byte": 424
+        },
+        {
+          "byte": 7759,
+          "old": "f10",
+          "record": "H",
+          "scope": "field:H.f10",
+          "binding_byte": 129
+        },
+        {
+          "byte": 8069,
+          "old": "f30",
+          "record": "G",
+          "scope": "field:G.f30",
+          "binding_byte": 247
+        },
+        {
+          "byte": 8079,
+          "old": "f10",
+          "record": "H",
+          "scope": "field:H.f10",
+          "binding_byte": 129
+        },
+        {
+          "byte": 8109,
+          "old": "f34",
+          "record": "G",
+          "scope": "field:G.f34",
+          "binding_byte": 252
+        },
+        {
+          "byte": 8163,
+          "old": "f38",
+          "record": "G",
+          "scope": "field:G.f38",
+          "binding_byte": 257
+        },
+        {
+          "byte": 8173,
+          "old": "f10",
+          "record": "H",
+          "scope": "field:H.f10",
+          "binding_byte": 129
+        },
+        {
+          "byte": 8203,
+          "old": "f3c",
+          "record": "G",
+          "scope": "field:G.f3c",
+          "binding_byte": 262
+        },
+        {
+          "byte": 8257,
+          "old": "f40",
+          "record": "G",
+          "scope": "field:G.f40",
+          "binding_byte": 267
+        },
+        {
+          "byte": 8267,
+          "old": "f10",
+          "record": "H",
+          "scope": "field:H.f10",
+          "binding_byte": 129
+        },
+        {
+          "byte": 8297,
+          "old": "f44",
+          "record": "G",
+          "scope": "field:G.f44",
+          "binding_byte": 272
+        },
+        {
+          "byte": 8351,
+          "old": "f48",
+          "record": "G",
+          "scope": "field:G.f48",
+          "binding_byte": 277
+        },
+        {
+          "byte": 8361,
+          "old": "f10",
+          "record": "H",
+          "scope": "field:H.f10",
+          "binding_byte": 129
+        },
+        {
+          "byte": 8391,
+          "old": "f4c",
+          "record": "G",
+          "scope": "field:G.f4c",
+          "binding_byte": 282
+        },
+        {
+          "byte": 8497,
+          "old": "f",
+          "record": "CB",
+          "scope": "field:CB.f",
+          "binding_byte": 68
+        },
+        {
+          "byte": 8664,
+          "old": "f114",
+          "record": "G",
+          "scope": "field:G.f114",
+          "binding_byte": 480
+        },
+        {
+          "byte": 8714,
+          "old": "f50",
+          "record": "G",
+          "scope": "field:G.f50",
+          "binding_byte": 294
+        },
+        {
+          "byte": 8759,
+          "old": "f30",
+          "record": "G",
+          "scope": "field:G.f30",
+          "binding_byte": 247
+        },
+        {
+          "byte": 8785,
+          "old": "f34",
+          "record": "G",
+          "scope": "field:G.f34",
+          "binding_byte": 252
+        },
+        {
+          "byte": 8816,
+          "old": "f51",
+          "record": "G",
+          "scope": "field:G.f51",
+          "binding_byte": 299
+        },
+        {
+          "byte": 8861,
+          "old": "f38",
+          "record": "G",
+          "scope": "field:G.f38",
+          "binding_byte": 257
+        },
+        {
+          "byte": 8887,
+          "old": "f3c",
+          "record": "G",
+          "scope": "field:G.f3c",
+          "binding_byte": 262
+        },
+        {
+          "byte": 8918,
+          "old": "f52",
+          "record": "G",
+          "scope": "field:G.f52",
+          "binding_byte": 304
+        },
+        {
+          "byte": 8963,
+          "old": "f40",
+          "record": "G",
+          "scope": "field:G.f40",
+          "binding_byte": 267
+        },
+        {
+          "byte": 8989,
+          "old": "f44",
+          "record": "G",
+          "scope": "field:G.f44",
+          "binding_byte": 272
+        },
+        {
+          "byte": 9020,
+          "old": "f53",
+          "record": "G",
+          "scope": "field:G.f53",
+          "binding_byte": 309
+        },
+        {
+          "byte": 9065,
+          "old": "f48",
+          "record": "G",
+          "scope": "field:G.f48",
+          "binding_byte": 277
+        },
+        {
+          "byte": 9091,
+          "old": "f4c",
+          "record": "G",
+          "scope": "field:G.f4c",
+          "binding_byte": 282
+        },
+        {
+          "byte": 9151,
+          "old": "f",
+          "record": "CB",
+          "scope": "field:CB.f",
+          "binding_byte": 68
+        },
+        {
+          "byte": 9202,
+          "old": "f30",
+          "record": "G",
+          "scope": "field:G.f30",
+          "binding_byte": 247
+        },
+        {
+          "byte": 9242,
+          "old": "f38",
+          "record": "G",
+          "scope": "field:G.f38",
+          "binding_byte": 257
+        },
+        {
+          "byte": 9282,
+          "old": "f40",
+          "record": "G",
+          "scope": "field:G.f40",
+          "binding_byte": 267
+        },
+        {
+          "byte": 9322,
+          "old": "f48",
+          "record": "G",
+          "scope": "field:G.f48",
+          "binding_byte": 277
+        },
+        {
+          "byte": 9460,
+          "old": "f5c0",
+          "record": "G",
+          "scope": "field:G.f5c0",
+          "binding_byte": 714
+        },
+        {
+          "byte": 9532,
+          "old": "f5c4",
+          "record": "G",
+          "scope": "field:G.f5c4",
+          "binding_byte": 721
+        },
+        {
+          "byte": 9603,
+          "old": "f5c8",
+          "record": "G",
+          "scope": "field:G.f5c8",
+          "binding_byte": 728
+        },
+        {
+          "byte": 9681,
+          "old": "f5c0",
+          "record": "G",
+          "scope": "field:G.f5c0",
+          "binding_byte": 714
+        },
+        {
+          "byte": 9708,
+          "old": "f484",
+          "record": "G",
+          "scope": "field:G.f484",
+          "binding_byte": 604
+        },
+        {
+          "byte": 9768,
+          "old": "f5c4",
+          "record": "G",
+          "scope": "field:G.f5c4",
+          "binding_byte": 721
+        },
+        {
+          "byte": 9795,
+          "old": "f484",
+          "record": "G",
+          "scope": "field:G.f484",
+          "binding_byte": 604
+        },
+        {
+          "byte": 9854,
+          "old": "f5c8",
+          "record": "G",
+          "scope": "field:G.f5c8",
+          "binding_byte": 728
+        },
+        {
+          "byte": 9881,
+          "old": "f484",
+          "record": "G",
+          "scope": "field:G.f484",
+          "binding_byte": 604
+        },
+        {
+          "byte": 9933,
+          "old": "f100",
+          "record": "G",
+          "scope": "field:G.f100",
+          "binding_byte": 380
+        },
+        {
+          "byte": 10017,
+          "old": "f100",
+          "record": "G",
+          "scope": "field:G.f100",
+          "binding_byte": 380
+        },
+        {
+          "byte": 10142,
+          "old": "f24c",
+          "record": "G",
+          "scope": "field:G.f24c",
+          "binding_byte": 530
+        },
+        {
+          "byte": 10177,
+          "old": "f250",
+          "record": "G",
+          "scope": "field:G.f250",
+          "binding_byte": 536
+        },
+        {
+          "byte": 10213,
+          "old": "f254",
+          "record": "G",
+          "scope": "field:G.f254",
+          "binding_byte": 542
+        },
+        {
+          "byte": 10249,
+          "old": "f258",
+          "record": "G",
+          "scope": "field:G.f258",
+          "binding_byte": 548
+        },
+        {
+          "byte": 10285,
+          "old": "f25c",
+          "record": "G",
+          "scope": "field:G.f25c",
+          "binding_byte": 554
+        },
+        {
+          "byte": 10320,
+          "old": "f20",
+          "record": "G",
+          "scope": "field:G.f20",
+          "binding_byte": 211
+        },
+        {
+          "byte": 10415,
+          "old": "f24",
+          "record": "G",
+          "scope": "field:G.f24",
+          "binding_byte": 216
+        },
+        {
+          "byte": 10507,
+          "old": "f110",
+          "record": "G",
+          "scope": "field:G.f110",
+          "binding_byte": 466
+        },
+        {
+          "byte": 10983,
+          "old": "f",
+          "record": "CB",
+          "scope": "field:CB.f",
+          "binding_byte": 68
+        },
+        {
+          "byte": 11374,
+          "old": "f2c",
+          "record": "G",
+          "scope": "field:G.f2c",
+          "binding_byte": 234
+        },
+        {
+          "byte": 11625,
+          "old": "f",
+          "record": "CB",
+          "scope": "field:CB.f",
+          "binding_byte": 68
+        }
+      ],
+      "source_macro_definitions": [],
+      "inverse_exact": true,
+      "actual_scratch_byte_exact": true
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "original": {
+        "path": "src/ov006/WorldMapMini_HandleAreaMapMessage.c",
+        "sha256": "c51f5a0803916a72faf848fe88e072a3185f444f8dd5d423c5d7ed9fd37d0206"
+      },
+      "scratch": {
+        "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/root_check/scratch/ov006/WorldMapMini_HandleAreaMapMessage.c",
+        "sha256": "d0e892b3f64791ab47c5686275f4f2813028dd1884b8c941204534eb2ab88335",
+        "bytes": 7114
+      },
+      "identifier_edits": [
+        {
+          "offset": 124,
+          "old": "F",
+          "new": "WorldMapMiniAreaElementView",
+          "scope": "type-tag",
+          "binding_byte": 124,
+          "kind": "associated-tag",
+          "new_offset": 124
+        },
+        {
+          "offset": 169,
+          "old": "b22",
+          "new": "visible",
+          "scope": "field:F.b22",
+          "binding_byte": 169,
+          "kind": "declaration",
+          "new_offset": 195
+        },
+        {
+          "offset": 180,
+          "old": "F",
+          "new": "WorldMapMiniAreaElementView",
+          "scope": "type",
+          "binding_byte": 180,
+          "kind": "declaration",
+          "new_offset": 210
+        },
+        {
+          "offset": 198,
+          "old": "R",
+          "new": "WorldMapMiniLayoutGeometryView",
+          "scope": "type-tag",
+          "binding_byte": 198,
+          "kind": "associated-tag",
+          "new_offset": 254
+        },
+        {
+          "offset": 222,
+          "old": "h4",
+          "new": "layoutX",
+          "scope": "field:R.h4",
+          "binding_byte": 222,
+          "kind": "declaration",
+          "new_offset": 307
+        },
+        {
+          "offset": 226,
+          "old": "h6",
+          "new": "layoutY",
+          "scope": "field:R.h6",
+          "binding_byte": 226,
+          "kind": "declaration",
+          "new_offset": 316
+        },
+        {
+          "offset": 234,
+          "old": "h8",
+          "new": "layoutWidth",
+          "scope": "field:R.h8",
+          "binding_byte": 234,
+          "kind": "declaration",
+          "new_offset": 329
+        },
+        {
+          "offset": 238,
+          "old": "ha",
+          "new": "layoutHeight",
+          "scope": "field:R.ha",
+          "binding_byte": 238,
+          "kind": "declaration",
+          "new_offset": 342
+        },
+        {
+          "offset": 250,
+          "old": "hc",
+          "new": "elementX",
+          "scope": "field:R.hc",
+          "binding_byte": 250,
+          "kind": "declaration",
+          "new_offset": 364
+        },
+        {
+          "offset": 254,
+          "old": "he",
+          "new": "elementY",
+          "scope": "field:R.he",
+          "binding_byte": 254,
+          "kind": "declaration",
+          "new_offset": 374
+        },
+        {
+          "offset": 262,
+          "old": "h10",
+          "new": "elementWidth",
+          "scope": "field:R.h10",
+          "binding_byte": 262,
+          "kind": "declaration",
+          "new_offset": 388
+        },
+        {
+          "offset": 267,
+          "old": "h12",
+          "new": "elementHeight",
+          "scope": "field:R.h12",
+          "binding_byte": 267,
+          "kind": "declaration",
+          "new_offset": 402
+        },
+        {
+          "offset": 274,
+          "old": "R",
+          "new": "WorldMapMiniLayoutGeometryView",
+          "scope": "type",
+          "binding_byte": 274,
+          "kind": "declaration",
+          "new_offset": 419
+        },
+        {
+          "offset": 292,
+          "old": "Q",
+          "new": "WorldMapMiniAreaGroupRecordView",
+          "scope": "type-tag",
+          "binding_byte": 292,
+          "kind": "associated-tag",
+          "new_offset": 466
+        },
+        {
+          "offset": 330,
+          "old": "b8",
+          "new": "firstAreaId",
+          "scope": "field:Q.b8",
+          "binding_byte": 330,
+          "kind": "declaration",
+          "new_offset": 534
+        },
+        {
+          "offset": 334,
+          "old": "b9",
+          "new": "secondAreaId",
+          "scope": "field:Q.b9",
+          "binding_byte": 334,
+          "kind": "declaration",
+          "new_offset": 547
+        },
+        {
+          "offset": 338,
+          "old": "ba",
+          "new": "thirdAreaId",
+          "scope": "field:Q.ba",
+          "binding_byte": 338,
+          "kind": "declaration",
+          "new_offset": 561
+        },
+        {
+          "offset": 342,
+          "old": "bb",
+          "new": "fourthAreaId",
+          "scope": "field:Q.bb",
+          "binding_byte": 342,
+          "kind": "declaration",
+          "new_offset": 574
+        },
+        {
+          "offset": 346,
+          "old": "bc",
+          "new": "fifthAreaId",
+          "scope": "field:Q.bc",
+          "binding_byte": 346,
+          "kind": "declaration",
+          "new_offset": 588
+        },
+        {
+          "offset": 352,
+          "old": "Q",
+          "new": "WorldMapMiniAreaGroupRecordView",
+          "scope": "type",
+          "binding_byte": 352,
+          "kind": "declaration",
+          "new_offset": 603
+        },
+        {
+          "offset": 370,
+          "old": "GP",
+          "new": "WorldMapMiniAreaGroupSourceView",
+          "scope": "type-tag",
+          "binding_byte": 370,
+          "kind": "associated-tag",
+          "new_offset": 651
+        },
+        {
+          "offset": 401,
+          "old": "tab",
+          "new": "areaGroupSlotPrefix",
+          "scope": "field:GP.tab",
+          "binding_byte": 401,
+          "kind": "declaration",
+          "new_offset": 711
+        },
+        {
+          "offset": 411,
+          "old": "GP",
+          "new": "WorldMapMiniAreaGroupSourceView",
+          "scope": "type",
+          "binding_byte": 411,
+          "kind": "declaration",
+          "new_offset": 737
+        },
+        {
+          "offset": 476,
+          "old": "G",
+          "new": "WorldMapMiniAreaMapStateView",
+          "scope": "type-tag",
+          "binding_byte": 476,
+          "kind": "associated-tag",
+          "new_offset": 831
+        },
+        {
+          "offset": 541,
+          "old": "b50",
+          "new": "notRuleResourceSlot",
+          "scope": "field:G.b50",
+          "binding_byte": 541,
+          "kind": "declaration",
+          "new_offset": 923
+        },
+        {
+          "offset": 546,
+          "old": "b51",
+          "new": "notRuleSelectedResourceSlot",
+          "scope": "field:G.b51",
+          "binding_byte": 546,
+          "kind": "declaration",
+          "new_offset": 944
+        },
+        {
+          "offset": 551,
+          "old": "b52",
+          "new": "ruleResourceSlot",
+          "scope": "field:G.b52",
+          "binding_byte": 551,
+          "kind": "declaration",
+          "new_offset": 973
+        },
+        {
+          "offset": 556,
+          "old": "b53",
+          "new": "ruleSelectedResourceSlot",
+          "scope": "field:G.b53",
+          "binding_byte": 556,
+          "kind": "declaration",
+          "new_offset": 991
+        },
+        {
+          "offset": 578,
+          "old": "h0",
+          "new": "x",
+          "scope": "field:G.h0",
+          "binding_byte": 578,
+          "kind": "declaration",
+          "new_offset": 1034
+        },
+        {
+          "offset": 582,
+          "old": "h2",
+          "new": "y",
+          "scope": "field:G.h2",
+          "binding_byte": 582,
+          "kind": "declaration",
+          "new_offset": 1037
+        },
+        {
+          "offset": 590,
+          "old": "h4",
+          "new": "width",
+          "scope": "field:G.h4",
+          "binding_byte": 590,
+          "kind": "declaration",
+          "new_offset": 1044
+        },
+        {
+          "offset": 594,
+          "old": "h6",
+          "new": "height",
+          "scope": "field:G.h6",
+          "binding_byte": 594,
+          "kind": "declaration",
+          "new_offset": 1051
+        },
+        {
+          "offset": 600,
+          "old": "w",
+          "new": "areaRectPrefix",
+          "scope": "field:G.w",
+          "binding_byte": 600,
+          "kind": "declaration",
+          "new_offset": 1061
+        },
+        {
+          "offset": 641,
+          "old": "f100",
+          "new": "areaGroupIndex",
+          "scope": "field:G.f100",
+          "binding_byte": 641,
+          "kind": "declaration",
+          "new_offset": 1115
+        },
+        {
+          "offset": 649,
+          "old": "G",
+          "new": "WorldMapMiniAreaMapStateView",
+          "scope": "type",
+          "binding_byte": 649,
+          "kind": "declaration",
+          "new_offset": 1133
+        },
+        {
+          "offset": 667,
+          "old": "Obj",
+          "new": "WorldMapMiniAreaMapObjectView",
+          "scope": "type-tag",
+          "binding_byte": 667,
+          "kind": "associated-tag",
+          "new_offset": 1178
+        },
+        {
+          "offset": 693,
+          "old": "Obj",
+          "new": "WorldMapMiniAreaMapObjectView",
+          "scope": "type",
+          "binding_byte": 693,
+          "kind": "declaration",
+          "new_offset": 1230
+        },
+        {
+          "offset": 706,
+          "old": "G",
+          "new": "WorldMapMiniAreaMapStateView",
+          "scope": "type",
+          "binding_byte": 649,
+          "kind": "type-spelling",
+          "new_offset": 1269
+        },
+        {
+          "offset": 794,
+          "old": "GP",
+          "new": "WorldMapMiniAreaGroupSourceView",
+          "scope": "type",
+          "binding_byte": 411,
+          "kind": "type-spelling",
+          "new_offset": 1384
+        },
+        {
+          "offset": 826,
+          "old": "R",
+          "new": "WorldMapMiniLayoutGeometryView",
+          "scope": "type",
+          "binding_byte": 274,
+          "kind": "type-spelling",
+          "new_offset": 1445
+        },
+        {
+          "offset": 874,
+          "old": "Obj",
+          "new": "WorldMapMiniAreaMapObjectView",
+          "scope": "type",
+          "binding_byte": 693,
+          "kind": "type-spelling",
+          "new_offset": 1522
+        },
+        {
+          "offset": 908,
+          "old": "Obj",
+          "new": "WorldMapMiniAreaMapObjectView",
+          "scope": "type",
+          "binding_byte": 693,
+          "kind": "type-spelling",
+          "new_offset": 1582
+        },
+        {
+          "offset": 970,
+          "old": "Obj",
+          "new": "WorldMapMiniAreaMapObjectView",
+          "scope": "type",
+          "binding_byte": 693,
+          "kind": "type-spelling",
+          "new_offset": 1670
+        },
+        {
+          "offset": 1070,
+          "old": "R",
+          "new": "WorldMapMiniLayoutGeometryView",
+          "scope": "type",
+          "binding_byte": 274,
+          "kind": "type-spelling",
+          "new_offset": 1796
+        },
+        {
+          "offset": 1187,
+          "old": "Obj",
+          "new": "WorldMapMiniAreaMapObjectView",
+          "scope": "type",
+          "binding_byte": 693,
+          "kind": "type-spelling",
+          "new_offset": 1942
+        },
+        {
+          "offset": 1339,
+          "old": "Q",
+          "new": "WorldMapMiniAreaGroupRecordView",
+          "scope": "type",
+          "binding_byte": 352,
+          "kind": "type-spelling",
+          "new_offset": 2120
+        },
+        {
+          "offset": 1419,
+          "old": "Obj",
+          "new": "WorldMapMiniAreaMapObjectView",
+          "scope": "type",
+          "binding_byte": 693,
+          "kind": "type-spelling",
+          "new_offset": 2230
+        },
+        {
+          "offset": 1482,
+          "old": "Obj",
+          "new": "WorldMapMiniAreaMapObjectView",
+          "scope": "type",
+          "binding_byte": 693,
+          "kind": "type-spelling",
+          "new_offset": 2319
+        },
+        {
+          "offset": 1522,
+          "old": "Obj",
+          "new": "WorldMapMiniAreaMapObjectView",
+          "scope": "type",
+          "binding_byte": 693,
+          "kind": "type-spelling",
+          "new_offset": 2385
+        },
+        {
+          "offset": 1574,
+          "old": "Obj",
+          "new": "WorldMapMiniAreaMapObjectView",
+          "scope": "type",
+          "binding_byte": 693,
+          "kind": "type-spelling",
+          "new_offset": 2463
+        },
+        {
+          "offset": 1590,
+          "old": "ev",
+          "new": "message",
+          "scope": "param:WorldMapMini_HandleAreaMapMessage",
+          "binding_byte": 1590,
+          "kind": "declaration",
+          "new_offset": 2505
+        },
+        {
+          "offset": 1600,
+          "old": "GP",
+          "new": "WorldMapMiniAreaGroupSourceView",
+          "scope": "type",
+          "binding_byte": 411,
+          "kind": "type-spelling",
+          "new_offset": 2520
+        },
+        {
+          "offset": 1604,
+          "old": "d",
+          "new": "worldData",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line62",
+          "binding_byte": 1604,
+          "kind": "declaration",
+          "new_offset": 2553
+        },
+        {
+          "offset": 1611,
+          "old": "d",
+          "new": "worldData",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line62",
+          "binding_byte": 1604,
+          "kind": "lexical-variable",
+          "new_offset": 2568
+        },
+        {
+          "offset": 1644,
+          "old": "ev",
+          "new": "message",
+          "scope": "param:WorldMapMini_HandleAreaMapMessage",
+          "binding_byte": 1590,
+          "kind": "lexical-variable",
+          "new_offset": 2609
+        },
+        {
+          "offset": 1675,
+          "old": "R",
+          "new": "WorldMapMiniLayoutGeometryView",
+          "scope": "type",
+          "binding_byte": 274,
+          "kind": "type-spelling",
+          "new_offset": 2645
+        },
+        {
+          "offset": 1678,
+          "old": "r",
+          "new": "geometry",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line66",
+          "binding_byte": 1678,
+          "kind": "declaration",
+          "new_offset": 2677
+        },
+        {
+          "offset": 1695,
+          "old": "h",
+          "new": "areaElementList",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line67",
+          "binding_byte": 1695,
+          "kind": "declaration",
+          "new_offset": 2701
+        },
+        {
+          "offset": 1725,
+          "old": "t",
+          "new": "mapLayoutId",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line69",
+          "binding_byte": 1725,
+          "kind": "declaration",
+          "new_offset": 2745
+        },
+        {
+          "offset": 1792,
+          "old": "r",
+          "new": "geometry",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line66",
+          "binding_byte": 1678,
+          "kind": "lexical-variable",
+          "new_offset": 2822
+        },
+        {
+          "offset": 1828,
+          "old": "r",
+          "new": "geometry",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line66",
+          "binding_byte": 1678,
+          "kind": "lexical-variable",
+          "new_offset": 2865
+        },
+        {
+          "offset": 1878,
+          "old": "t",
+          "new": "mapLayoutId",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line69",
+          "binding_byte": 1725,
+          "kind": "lexical-variable",
+          "new_offset": 2922
+        },
+        {
+          "offset": 1929,
+          "old": "r",
+          "new": "geometry",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line66",
+          "binding_byte": 1678,
+          "kind": "lexical-variable",
+          "new_offset": 2983
+        },
+        {
+          "offset": 1932,
+          "old": "h4",
+          "new": "layoutX",
+          "scope": "field:R.h4",
+          "binding_byte": 222,
+          "kind": "typed-member",
+          "new_offset": 2993
+        },
+        {
+          "offset": 1936,
+          "old": "r",
+          "new": "geometry",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line66",
+          "binding_byte": 1678,
+          "kind": "lexical-variable",
+          "new_offset": 3002
+        },
+        {
+          "offset": 1939,
+          "old": "h6",
+          "new": "layoutY",
+          "scope": "field:R.h6",
+          "binding_byte": 226,
+          "kind": "typed-member",
+          "new_offset": 3012
+        },
+        {
+          "offset": 1943,
+          "old": "r",
+          "new": "geometry",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line66",
+          "binding_byte": 1678,
+          "kind": "lexical-variable",
+          "new_offset": 3021
+        },
+        {
+          "offset": 1946,
+          "old": "h8",
+          "new": "layoutWidth",
+          "scope": "field:R.h8",
+          "binding_byte": 234,
+          "kind": "typed-member",
+          "new_offset": 3031
+        },
+        {
+          "offset": 1950,
+          "old": "r",
+          "new": "geometry",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line66",
+          "binding_byte": 1678,
+          "kind": "lexical-variable",
+          "new_offset": 3044
+        },
+        {
+          "offset": 1953,
+          "old": "ha",
+          "new": "layoutHeight",
+          "scope": "field:R.ha",
+          "binding_byte": 238,
+          "kind": "typed-member",
+          "new_offset": 3054
+        },
+        {
+          "offset": 2009,
+          "old": "h",
+          "new": "areaElementList",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line67",
+          "binding_byte": 1695,
+          "kind": "lexical-variable",
+          "new_offset": 3120
+        },
+        {
+          "offset": 2103,
+          "old": "r",
+          "new": "geometry",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line66",
+          "binding_byte": 1678,
+          "kind": "lexical-variable",
+          "new_offset": 3228
+        },
+        {
+          "offset": 2121,
+          "old": "h",
+          "new": "areaElementList",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line67",
+          "binding_byte": 1695,
+          "kind": "lexical-variable",
+          "new_offset": 3253
+        },
+        {
+          "offset": 2202,
+          "old": "r",
+          "new": "geometry",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line66",
+          "binding_byte": 1678,
+          "kind": "lexical-variable",
+          "new_offset": 3348
+        },
+        {
+          "offset": 2205,
+          "old": "hc",
+          "new": "elementX",
+          "scope": "field:R.hc",
+          "binding_byte": 250,
+          "kind": "typed-member",
+          "new_offset": 3358
+        },
+        {
+          "offset": 2270,
+          "old": "r",
+          "new": "geometry",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line66",
+          "binding_byte": 1678,
+          "kind": "lexical-variable",
+          "new_offset": 3429
+        },
+        {
+          "offset": 2273,
+          "old": "he",
+          "new": "elementY",
+          "scope": "field:R.he",
+          "binding_byte": 254,
+          "kind": "typed-member",
+          "new_offset": 3439
+        },
+        {
+          "offset": 2338,
+          "old": "r",
+          "new": "geometry",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line66",
+          "binding_byte": 1678,
+          "kind": "lexical-variable",
+          "new_offset": 3510
+        },
+        {
+          "offset": 2341,
+          "old": "h10",
+          "new": "elementWidth",
+          "scope": "field:R.h10",
+          "binding_byte": 262,
+          "kind": "typed-member",
+          "new_offset": 3520
+        },
+        {
+          "offset": 2407,
+          "old": "r",
+          "new": "geometry",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line66",
+          "binding_byte": 1678,
+          "kind": "lexical-variable",
+          "new_offset": 3595
+        },
+        {
+          "offset": 2410,
+          "old": "h12",
+          "new": "elementHeight",
+          "scope": "field:R.h12",
+          "binding_byte": 267,
+          "kind": "typed-member",
+          "new_offset": 3605
+        },
+        {
+          "offset": 2453,
+          "old": "h",
+          "new": "areaElementList",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line67",
+          "binding_byte": 1695,
+          "kind": "lexical-variable",
+          "new_offset": 3658
+        },
+        {
+          "offset": 2633,
+          "old": "fl",
+          "new": "isAvailable",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line94",
+          "binding_byte": 2633,
+          "kind": "declaration",
+          "new_offset": 3852
+        },
+        {
+          "offset": 2649,
+          "old": "v",
+          "new": "areaId",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line95",
+          "binding_byte": 2649,
+          "kind": "declaration",
+          "new_offset": 3877
+        },
+        {
+          "offset": 2660,
+          "old": "F",
+          "new": "WorldMapMiniAreaElementView",
+          "scope": "type",
+          "binding_byte": 180,
+          "kind": "type-spelling",
+          "new_offset": 3893
+        },
+        {
+          "offset": 2663,
+          "old": "e3",
+          "new": "areaElement",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line96",
+          "binding_byte": 2663,
+          "kind": "declaration",
+          "new_offset": 3922
+        },
+        {
+          "offset": 2681,
+          "old": "h",
+          "new": "areaElementList",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line97",
+          "binding_byte": 2681,
+          "kind": "declaration",
+          "new_offset": 3949
+        },
+        {
+          "offset": 2708,
+          "old": "h",
+          "new": "areaElementList",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line97",
+          "binding_byte": 2681,
+          "kind": "lexical-variable",
+          "new_offset": 3990
+        },
+        {
+          "offset": 2802,
+          "old": "fl",
+          "new": "isAvailable",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line94",
+          "binding_byte": 2633,
+          "kind": "lexical-variable",
+          "new_offset": 4098
+        },
+        {
+          "offset": 2864,
+          "old": "F",
+          "new": "WorldMapMiniAreaElementView",
+          "scope": "type",
+          "binding_byte": 180,
+          "kind": "type-spelling",
+          "new_offset": 4169
+        },
+        {
+          "offset": 2867,
+          "old": "e",
+          "new": "areaElement",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line106",
+          "binding_byte": 2867,
+          "kind": "declaration",
+          "new_offset": 4198
+        },
+        {
+          "offset": 2872,
+          "old": "F",
+          "new": "WorldMapMiniAreaElementView",
+          "scope": "type",
+          "binding_byte": 180,
+          "kind": "type-spelling",
+          "new_offset": 4213
+        },
+        {
+          "offset": 2890,
+          "old": "h",
+          "new": "areaElementList",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line97",
+          "binding_byte": 2681,
+          "kind": "lexical-variable",
+          "new_offset": 4257
+        },
+        {
+          "offset": 2923,
+          "old": "e",
+          "new": "areaElement",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line106",
+          "binding_byte": 2867,
+          "kind": "lexical-variable",
+          "new_offset": 4304
+        },
+        {
+          "offset": 2939,
+          "old": "e",
+          "new": "areaElement",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line106",
+          "binding_byte": 2867,
+          "kind": "lexical-variable",
+          "new_offset": 4330
+        },
+        {
+          "offset": 2942,
+          "old": "b22",
+          "new": "visible",
+          "scope": "field:F.b22",
+          "binding_byte": 169,
+          "kind": "typed-member",
+          "new_offset": 4343
+        },
+        {
+          "offset": 2948,
+          "old": "fl",
+          "new": "isAvailable",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line94",
+          "binding_byte": 2633,
+          "kind": "lexical-variable",
+          "new_offset": 4353
+        },
+        {
+          "offset": 3013,
+          "old": "h",
+          "new": "areaElementList",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line97",
+          "binding_byte": 2681,
+          "kind": "lexical-variable",
+          "new_offset": 4427
+        },
+        {
+          "offset": 3148,
+          "old": "v",
+          "new": "areaId",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line95",
+          "binding_byte": 2649,
+          "kind": "lexical-variable",
+          "new_offset": 4576
+        },
+        {
+          "offset": 3166,
+          "old": "d",
+          "new": "worldData",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line62",
+          "binding_byte": 1604,
+          "kind": "lexical-variable",
+          "new_offset": 4599
+        },
+        {
+          "offset": 3191,
+          "old": "f100",
+          "new": "areaGroupIndex",
+          "scope": "field:G.f100",
+          "binding_byte": 641,
+          "kind": "typed-member",
+          "new_offset": 4632
+        },
+        {
+          "offset": 3233,
+          "old": "v",
+          "new": "areaId",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line95",
+          "binding_byte": 2649,
+          "kind": "lexical-variable",
+          "new_offset": 4684
+        },
+        {
+          "offset": 3267,
+          "old": "b",
+          "new": "resourceSlot",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line120",
+          "binding_byte": 3267,
+          "kind": "declaration",
+          "new_offset": 4723
+        },
+        {
+          "offset": 3290,
+          "old": "e3",
+          "new": "areaElement",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line96",
+          "binding_byte": 2663,
+          "kind": "lexical-variable",
+          "new_offset": 4757
+        },
+        {
+          "offset": 3296,
+          "old": "F",
+          "new": "WorldMapMiniAreaElementView",
+          "scope": "type",
+          "binding_byte": 180,
+          "kind": "type-spelling",
+          "new_offset": 4772
+        },
+        {
+          "offset": 3314,
+          "old": "h",
+          "new": "areaElementList",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line97",
+          "binding_byte": 2681,
+          "kind": "lexical-variable",
+          "new_offset": 4816
+        },
+        {
+          "offset": 3317,
+          "old": "v",
+          "new": "areaId",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line95",
+          "binding_byte": 2649,
+          "kind": "lexical-variable",
+          "new_offset": 4833
+        },
+        {
+          "offset": 3363,
+          "old": "v",
+          "new": "areaId",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line95",
+          "binding_byte": 2649,
+          "kind": "lexical-variable",
+          "new_offset": 4884
+        },
+        {
+          "offset": 3422,
+          "old": "v",
+          "new": "areaId",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line95",
+          "binding_byte": 2649,
+          "kind": "lexical-variable",
+          "new_offset": 4948
+        },
+        {
+          "offset": 3425,
+          "old": "b",
+          "new": "resourceSlot",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line120",
+          "binding_byte": 3267,
+          "kind": "lexical-variable",
+          "new_offset": 4956
+        },
+        {
+          "offset": 3450,
+          "old": "b53",
+          "new": "ruleSelectedResourceSlot",
+          "scope": "field:G.b53",
+          "binding_byte": 556,
+          "kind": "typed-member",
+          "new_offset": 4992
+        },
+        {
+          "offset": 3460,
+          "old": "b",
+          "new": "resourceSlot",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line120",
+          "binding_byte": 3267,
+          "kind": "lexical-variable",
+          "new_offset": 5023
+        },
+        {
+          "offset": 3485,
+          "old": "b52",
+          "new": "ruleResourceSlot",
+          "scope": "field:G.b52",
+          "binding_byte": 551,
+          "kind": "typed-member",
+          "new_offset": 5059
+        },
+        {
+          "offset": 3564,
+          "old": "v",
+          "new": "areaId",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line95",
+          "binding_byte": 2649,
+          "kind": "lexical-variable",
+          "new_offset": 5151
+        },
+        {
+          "offset": 3567,
+          "old": "b",
+          "new": "resourceSlot",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line120",
+          "binding_byte": 3267,
+          "kind": "lexical-variable",
+          "new_offset": 5159
+        },
+        {
+          "offset": 3592,
+          "old": "b51",
+          "new": "notRuleSelectedResourceSlot",
+          "scope": "field:G.b51",
+          "binding_byte": 546,
+          "kind": "typed-member",
+          "new_offset": 5195
+        },
+        {
+          "offset": 3602,
+          "old": "b",
+          "new": "resourceSlot",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line120",
+          "binding_byte": 3267,
+          "kind": "lexical-variable",
+          "new_offset": 5229
+        },
+        {
+          "offset": 3627,
+          "old": "b50",
+          "new": "notRuleResourceSlot",
+          "scope": "field:G.b50",
+          "binding_byte": 541,
+          "kind": "typed-member",
+          "new_offset": 5265
+        },
+        {
+          "offset": 3688,
+          "old": "e3",
+          "new": "areaElement",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line96",
+          "binding_byte": 2663,
+          "kind": "lexical-variable",
+          "new_offset": 5342
+        },
+        {
+          "offset": 3692,
+          "old": "b",
+          "new": "resourceSlot",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line120",
+          "binding_byte": 3267,
+          "kind": "lexical-variable",
+          "new_offset": 5355
+        },
+        {
+          "offset": 3871,
+          "old": "Q",
+          "new": "WorldMapMiniAreaGroupRecordView",
+          "scope": "type",
+          "binding_byte": 352,
+          "kind": "type-spelling",
+          "new_offset": 5545
+        },
+        {
+          "offset": 3874,
+          "old": "q",
+          "new": "areaGroup",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line137",
+          "binding_byte": 3874,
+          "kind": "declaration",
+          "new_offset": 5578
+        },
+        {
+          "offset": 3916,
+          "old": "q",
+          "new": "areaGroup",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line137",
+          "binding_byte": 3874,
+          "kind": "lexical-variable",
+          "new_offset": 5628
+        },
+        {
+          "offset": 3990,
+          "old": "q",
+          "new": "areaGroup",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line137",
+          "binding_byte": 3874,
+          "kind": "lexical-variable",
+          "new_offset": 5710
+        },
+        {
+          "offset": 3993,
+          "old": "b8",
+          "new": "firstAreaId",
+          "scope": "field:Q.b8",
+          "binding_byte": 330,
+          "kind": "typed-member",
+          "new_offset": 5721
+        },
+        {
+          "offset": 4064,
+          "old": "q",
+          "new": "areaGroup",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line137",
+          "binding_byte": 3874,
+          "kind": "lexical-variable",
+          "new_offset": 5801
+        },
+        {
+          "offset": 4067,
+          "old": "b9",
+          "new": "secondAreaId",
+          "scope": "field:Q.b9",
+          "binding_byte": 334,
+          "kind": "typed-member",
+          "new_offset": 5812
+        },
+        {
+          "offset": 4138,
+          "old": "q",
+          "new": "areaGroup",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line137",
+          "binding_byte": 3874,
+          "kind": "lexical-variable",
+          "new_offset": 5893
+        },
+        {
+          "offset": 4141,
+          "old": "ba",
+          "new": "thirdAreaId",
+          "scope": "field:Q.ba",
+          "binding_byte": 338,
+          "kind": "typed-member",
+          "new_offset": 5904
+        },
+        {
+          "offset": 4212,
+          "old": "q",
+          "new": "areaGroup",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line137",
+          "binding_byte": 3874,
+          "kind": "lexical-variable",
+          "new_offset": 5984
+        },
+        {
+          "offset": 4215,
+          "old": "bb",
+          "new": "fourthAreaId",
+          "scope": "field:Q.bb",
+          "binding_byte": 342,
+          "kind": "typed-member",
+          "new_offset": 5995
+        },
+        {
+          "offset": 4286,
+          "old": "q",
+          "new": "areaGroup",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line137",
+          "binding_byte": 3874,
+          "kind": "lexical-variable",
+          "new_offset": 6076
+        },
+        {
+          "offset": 4289,
+          "old": "bc",
+          "new": "fifthAreaId",
+          "scope": "field:Q.bc",
+          "binding_byte": 346,
+          "kind": "typed-member",
+          "new_offset": 6087
+        },
+        {
+          "offset": 4515,
+          "old": "Q",
+          "new": "WorldMapMiniAreaGroupRecordView",
+          "scope": "type",
+          "binding_byte": 352,
+          "kind": "type-spelling",
+          "new_offset": 6322
+        },
+        {
+          "offset": 4518,
+          "old": "q",
+          "new": "areaGroup",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line155",
+          "binding_byte": 4518,
+          "kind": "declaration",
+          "new_offset": 6355
+        },
+        {
+          "offset": 4560,
+          "old": "q",
+          "new": "areaGroup",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line155",
+          "binding_byte": 4518,
+          "kind": "lexical-variable",
+          "new_offset": 6405
+        },
+        {
+          "offset": 4632,
+          "old": "q",
+          "new": "areaGroup",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line155",
+          "binding_byte": 4518,
+          "kind": "lexical-variable",
+          "new_offset": 6485
+        },
+        {
+          "offset": 4635,
+          "old": "b8",
+          "new": "firstAreaId",
+          "scope": "field:Q.b8",
+          "binding_byte": 330,
+          "kind": "typed-member",
+          "new_offset": 6496
+        },
+        {
+          "offset": 4707,
+          "old": "q",
+          "new": "areaGroup",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line155",
+          "binding_byte": 4518,
+          "kind": "lexical-variable",
+          "new_offset": 6577
+        },
+        {
+          "offset": 4710,
+          "old": "b9",
+          "new": "secondAreaId",
+          "scope": "field:Q.b9",
+          "binding_byte": 334,
+          "kind": "typed-member",
+          "new_offset": 6588
+        },
+        {
+          "offset": 4782,
+          "old": "q",
+          "new": "areaGroup",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line155",
+          "binding_byte": 4518,
+          "kind": "lexical-variable",
+          "new_offset": 6670
+        },
+        {
+          "offset": 4785,
+          "old": "ba",
+          "new": "thirdAreaId",
+          "scope": "field:Q.ba",
+          "binding_byte": 338,
+          "kind": "typed-member",
+          "new_offset": 6681
+        },
+        {
+          "offset": 4857,
+          "old": "q",
+          "new": "areaGroup",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line155",
+          "binding_byte": 4518,
+          "kind": "lexical-variable",
+          "new_offset": 6762
+        },
+        {
+          "offset": 4860,
+          "old": "bb",
+          "new": "fourthAreaId",
+          "scope": "field:Q.bb",
+          "binding_byte": 342,
+          "kind": "typed-member",
+          "new_offset": 6773
+        },
+        {
+          "offset": 4932,
+          "old": "q",
+          "new": "areaGroup",
+          "scope": "local:WorldMapMini_HandleAreaMapMessage:line155",
+          "binding_byte": 4518,
+          "kind": "lexical-variable",
+          "new_offset": 6855
+        },
+        {
+          "offset": 4935,
+          "old": "bc",
+          "new": "fifthAreaId",
+          "scope": "field:Q.bc",
+          "binding_byte": 346,
+          "kind": "typed-member",
+          "new_offset": 6866
+        }
+      ],
+      "typed_member_uses": [
+        {
+          "byte": 1932,
+          "old": "h4",
+          "record": "R",
+          "scope": "field:R.h4",
+          "binding_byte": 222
+        },
+        {
+          "byte": 1939,
+          "old": "h6",
+          "record": "R",
+          "scope": "field:R.h6",
+          "binding_byte": 226
+        },
+        {
+          "byte": 1946,
+          "old": "h8",
+          "record": "R",
+          "scope": "field:R.h8",
+          "binding_byte": 234
+        },
+        {
+          "byte": 1953,
+          "old": "ha",
+          "record": "R",
+          "scope": "field:R.ha",
+          "binding_byte": 238
+        },
+        {
+          "byte": 2205,
+          "old": "hc",
+          "record": "R",
+          "scope": "field:R.hc",
+          "binding_byte": 250
+        },
+        {
+          "byte": 2273,
+          "old": "he",
+          "record": "R",
+          "scope": "field:R.he",
+          "binding_byte": 254
+        },
+        {
+          "byte": 2341,
+          "old": "h10",
+          "record": "R",
+          "scope": "field:R.h10",
+          "binding_byte": 262
+        },
+        {
+          "byte": 2410,
+          "old": "h12",
+          "record": "R",
+          "scope": "field:R.h12",
+          "binding_byte": 267
+        },
+        {
+          "byte": 2942,
+          "old": "b22",
+          "record": "F",
+          "scope": "field:F.b22",
+          "binding_byte": 169
+        },
+        {
+          "byte": 3191,
+          "old": "f100",
+          "record": "G",
+          "scope": "field:G.f100",
+          "binding_byte": 641
+        },
+        {
+          "byte": 3450,
+          "old": "b53",
+          "record": "G",
+          "scope": "field:G.b53",
+          "binding_byte": 556
+        },
+        {
+          "byte": 3485,
+          "old": "b52",
+          "record": "G",
+          "scope": "field:G.b52",
+          "binding_byte": 551
+        },
+        {
+          "byte": 3592,
+          "old": "b51",
+          "record": "G",
+          "scope": "field:G.b51",
+          "binding_byte": 546
+        },
+        {
+          "byte": 3627,
+          "old": "b50",
+          "record": "G",
+          "scope": "field:G.b50",
+          "binding_byte": 541
+        },
+        {
+          "byte": 3993,
+          "old": "b8",
+          "record": "Q",
+          "scope": "field:Q.b8",
+          "binding_byte": 330
+        },
+        {
+          "byte": 4067,
+          "old": "b9",
+          "record": "Q",
+          "scope": "field:Q.b9",
+          "binding_byte": 334
+        },
+        {
+          "byte": 4141,
+          "old": "ba",
+          "record": "Q",
+          "scope": "field:Q.ba",
+          "binding_byte": 338
+        },
+        {
+          "byte": 4215,
+          "old": "bb",
+          "record": "Q",
+          "scope": "field:Q.bb",
+          "binding_byte": 342
+        },
+        {
+          "byte": 4289,
+          "old": "bc",
+          "record": "Q",
+          "scope": "field:Q.bc",
+          "binding_byte": 346
+        },
+        {
+          "byte": 4635,
+          "old": "b8",
+          "record": "Q",
+          "scope": "field:Q.b8",
+          "binding_byte": 330
+        },
+        {
+          "byte": 4710,
+          "old": "b9",
+          "record": "Q",
+          "scope": "field:Q.b9",
+          "binding_byte": 334
+        },
+        {
+          "byte": 4785,
+          "old": "ba",
+          "record": "Q",
+          "scope": "field:Q.ba",
+          "binding_byte": 338
+        },
+        {
+          "byte": 4860,
+          "old": "bb",
+          "record": "Q",
+          "scope": "field:Q.bb",
+          "binding_byte": 342
+        },
+        {
+          "byte": 4935,
+          "old": "bc",
+          "record": "Q",
+          "scope": "field:Q.bc",
+          "binding_byte": 346
+        }
+      ],
+      "source_macro_definitions": [],
+      "inverse_exact": true,
+      "actual_scratch_byte_exact": true
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "original": {
+        "path": "src/ov006/WorldMapMini_RebuildDetailContent.c",
+        "sha256": "aa2f34fa843d7fb2c76e0040d57fdca48e97573eb351cb592dcb527b00bbd92d"
+      },
+      "scratch": {
+        "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/root_check/scratch/ov006/WorldMapMini_RebuildDetailContent.c",
+        "sha256": "593ff138e4684283c52ea7e46d38c1dfaadf549981f1c51c49ee7a93fa53cf8a",
+        "bytes": 7945
+      },
+      "identifier_edits": [
+        {
+          "offset": 35,
+          "old": "BG",
+          "new": "WorldMapMiniTilemapResourceView",
+          "scope": "type-tag",
+          "binding_byte": 35,
+          "kind": "associated-tag",
+          "new_offset": 35
+        },
+        {
+          "offset": 67,
+          "old": "f14",
+          "new": "tilemapByteCount",
+          "scope": "field:BG.f14",
+          "binding_byte": 67,
+          "kind": "declaration",
+          "new_offset": 96
+        },
+        {
+          "offset": 81,
+          "old": "f18",
+          "new": "tilemapData",
+          "scope": "field:BG.f18",
+          "binding_byte": 81,
+          "kind": "declaration",
+          "new_offset": 123
+        },
+        {
+          "offset": 115,
+          "old": "BG",
+          "new": "WorldMapMiniTilemapResourceView",
+          "scope": "type",
+          "binding_byte": 115,
+          "kind": "declaration",
+          "new_offset": 165
+        },
+        {
+          "offset": 135,
+          "old": "G",
+          "new": "WorldMapMiniDetailStateView",
+          "scope": "type-tag",
+          "binding_byte": 135,
+          "kind": "associated-tag",
+          "new_offset": 214
+        },
+        {
+          "offset": 167,
+          "old": "f100",
+          "new": "areaGroupIndex",
+          "scope": "field:G.f100",
+          "binding_byte": 167,
+          "kind": "declaration",
+          "new_offset": 272
+        },
+        {
+          "offset": 207,
+          "old": "BG",
+          "new": "WorldMapMiniTilemapResourceView",
+          "scope": "type",
+          "binding_byte": 115,
+          "kind": "type-spelling",
+          "new_offset": 322
+        },
+        {
+          "offset": 210,
+          "old": "bg",
+          "new": "tilemapResources",
+          "scope": "field:G.bg",
+          "binding_byte": 210,
+          "kind": "declaration",
+          "new_offset": 354
+        },
+        {
+          "offset": 255,
+          "old": "f57c",
+          "new": "detailTextIds",
+          "scope": "field:G.f57c",
+          "binding_byte": 255,
+          "kind": "declaration",
+          "new_offset": 413
+        },
+        {
+          "offset": 273,
+          "old": "f5bc",
+          "new": "detailTextCount",
+          "scope": "field:G.f5bc",
+          "binding_byte": 273,
+          "kind": "declaration",
+          "new_offset": 440
+        },
+        {
+          "offset": 286,
+          "old": "pad5c0",
+          "new": "characterBackupStorage",
+          "scope": "field:G.pad5c0",
+          "binding_byte": 286,
+          "kind": "declaration",
+          "new_offset": 464
+        },
+        {
+          "offset": 327,
+          "old": "G",
+          "new": "WorldMapMiniDetailStateView",
+          "scope": "type",
+          "binding_byte": 327,
+          "kind": "declaration",
+          "new_offset": 521
+        },
+        {
+          "offset": 346,
+          "old": "W",
+          "new": "WorldMapMiniWorldStateView",
+          "scope": "type-tag",
+          "binding_byte": 346,
+          "kind": "associated-tag",
+          "new_offset": 566
+        },
+        {
+          "offset": 386,
+          "old": "W",
+          "new": "WorldMapMiniWorldStateView",
+          "scope": "type",
+          "binding_byte": 386,
+          "kind": "declaration",
+          "new_offset": 631
+        },
+        {
+          "offset": 397,
+          "old": "G",
+          "new": "WorldMapMiniDetailStateView",
+          "scope": "type",
+          "binding_byte": 327,
+          "kind": "type-spelling",
+          "new_offset": 667
+        },
+        {
+          "offset": 1420,
+          "old": "BG",
+          "new": "WorldMapMiniTilemapResourceView",
+          "scope": "type",
+          "binding_byte": 115,
+          "kind": "type-spelling",
+          "new_offset": 1716
+        },
+        {
+          "offset": 1458,
+          "old": "BG",
+          "new": "WorldMapMiniTilemapResourceView",
+          "scope": "type",
+          "binding_byte": 115,
+          "kind": "type-spelling",
+          "new_offset": 1783
+        },
+        {
+          "offset": 1654,
+          "old": "map2",
+          "new": "detailTilemap",
+          "scope": "local:WorldMapMini_RebuildDetailContent:line56",
+          "binding_byte": 1654,
+          "kind": "declaration",
+          "new_offset": 2008
+        },
+        {
+          "offset": 1668,
+          "old": "w",
+          "new": "worldData",
+          "scope": "local:WorldMapMini_RebuildDetailContent:line57",
+          "binding_byte": 1668,
+          "kind": "declaration",
+          "new_offset": 2031
+        },
+        {
+          "offset": 1709,
+          "old": "BG",
+          "new": "WorldMapMiniTilemapResourceView",
+          "scope": "type",
+          "binding_byte": 115,
+          "kind": "type-spelling",
+          "new_offset": 2080
+        },
+        {
+          "offset": 1713,
+          "old": "bg",
+          "new": "tilemapResource",
+          "scope": "local:WorldMapMini_RebuildDetailContent:line61",
+          "binding_byte": 1713,
+          "kind": "declaration",
+          "new_offset": 2113
+        },
+        {
+          "offset": 1734,
+          "old": "w",
+          "new": "worldData",
+          "scope": "local:WorldMapMini_RebuildDetailContent:line57",
+          "binding_byte": 1668,
+          "kind": "lexical-variable",
+          "new_offset": 2147
+        },
+        {
+          "offset": 1938,
+          "old": "bg",
+          "new": "tilemapResources",
+          "scope": "field:G.bg",
+          "binding_byte": 210,
+          "kind": "typed-member",
+          "new_offset": 2359
+        },
+        {
+          "offset": 1944,
+          "old": "f18",
+          "new": "tilemapData",
+          "scope": "field:BG.f18",
+          "binding_byte": 81,
+          "kind": "typed-member",
+          "new_offset": 2379
+        },
+        {
+          "offset": 1978,
+          "old": "bg",
+          "new": "tilemapResource",
+          "scope": "local:WorldMapMini_RebuildDetailContent:line61",
+          "binding_byte": 1713,
+          "kind": "lexical-variable",
+          "new_offset": 2421
+        },
+        {
+          "offset": 2005,
+          "old": "bg",
+          "new": "tilemapResources",
+          "scope": "field:G.bg",
+          "binding_byte": 210,
+          "kind": "typed-member",
+          "new_offset": 2461
+        },
+        {
+          "offset": 2081,
+          "old": "bg",
+          "new": "tilemapResource",
+          "scope": "local:WorldMapMini_RebuildDetailContent:line61",
+          "binding_byte": 1713,
+          "kind": "lexical-variable",
+          "new_offset": 2551
+        },
+        {
+          "offset": 2108,
+          "old": "bg",
+          "new": "tilemapResources",
+          "scope": "field:G.bg",
+          "binding_byte": 210,
+          "kind": "typed-member",
+          "new_offset": 2591
+        },
+        {
+          "offset": 2249,
+          "old": "map2",
+          "new": "detailTilemap",
+          "scope": "local:WorldMapMini_RebuildDetailContent:line56",
+          "binding_byte": 1654,
+          "kind": "lexical-variable",
+          "new_offset": 2746
+        },
+        {
+          "offset": 2256,
+          "old": "bg",
+          "new": "tilemapResource",
+          "scope": "local:WorldMapMini_RebuildDetailContent:line61",
+          "binding_byte": 1713,
+          "kind": "lexical-variable",
+          "new_offset": 2762
+        },
+        {
+          "offset": 2260,
+          "old": "f18",
+          "new": "tilemapData",
+          "scope": "field:BG.f18",
+          "binding_byte": 81,
+          "kind": "typed-member",
+          "new_offset": 2779
+        },
+        {
+          "offset": 2316,
+          "old": "q",
+          "new": "groupRecord",
+          "scope": "local:WorldMapMini_RebuildDetailContent:line87",
+          "binding_byte": 2316,
+          "kind": "declaration",
+          "new_offset": 2843
+        },
+        {
+          "offset": 2343,
+          "old": "w",
+          "new": "worldData",
+          "scope": "local:WorldMapMini_RebuildDetailContent:line57",
+          "binding_byte": 1668,
+          "kind": "lexical-variable",
+          "new_offset": 2880
+        },
+        {
+          "offset": 2368,
+          "old": "f100",
+          "new": "areaGroupIndex",
+          "scope": "field:G.f100",
+          "binding_byte": 167,
+          "kind": "typed-member",
+          "new_offset": 2913
+        },
+        {
+          "offset": 2416,
+          "old": "q",
+          "new": "groupRecord",
+          "scope": "local:WorldMapMini_RebuildDetailContent:line87",
+          "binding_byte": 2316,
+          "kind": "lexical-variable",
+          "new_offset": 2971
+        },
+        {
+          "offset": 2442,
+          "old": "w",
+          "new": "worldData",
+          "scope": "local:WorldMapMini_RebuildDetailContent:line57",
+          "binding_byte": 1668,
+          "kind": "lexical-variable",
+          "new_offset": 3007
+        },
+        {
+          "offset": 2467,
+          "old": "f100",
+          "new": "areaGroupIndex",
+          "scope": "field:G.f100",
+          "binding_byte": 167,
+          "kind": "typed-member",
+          "new_offset": 3040
+        },
+        {
+          "offset": 2518,
+          "old": "q",
+          "new": "groupRecord",
+          "scope": "local:WorldMapMini_RebuildDetailContent:line87",
+          "binding_byte": 2316,
+          "kind": "lexical-variable",
+          "new_offset": 3101
+        },
+        {
+          "offset": 2553,
+          "old": "q",
+          "new": "groupRecord",
+          "scope": "local:WorldMapMini_RebuildDetailContent:line87",
+          "binding_byte": 2316,
+          "kind": "lexical-variable",
+          "new_offset": 3146
+        },
+        {
+          "offset": 2588,
+          "old": "q",
+          "new": "groupRecord",
+          "scope": "local:WorldMapMini_RebuildDetailContent:line87",
+          "binding_byte": 2316,
+          "kind": "lexical-variable",
+          "new_offset": 3191
+        },
+        {
+          "offset": 2702,
+          "old": "map2",
+          "new": "detailTilemap",
+          "scope": "local:WorldMapMini_RebuildDetailContent:line56",
+          "binding_byte": 1654,
+          "kind": "lexical-variable",
+          "new_offset": 3315
+        },
+        {
+          "offset": 2762,
+          "old": "map2",
+          "new": "detailTilemap",
+          "scope": "local:WorldMapMini_RebuildDetailContent:line56",
+          "binding_byte": 1654,
+          "kind": "lexical-variable",
+          "new_offset": 3384
+        },
+        {
+          "offset": 2822,
+          "old": "map2",
+          "new": "detailTilemap",
+          "scope": "local:WorldMapMini_RebuildDetailContent:line56",
+          "binding_byte": 1654,
+          "kind": "lexical-variable",
+          "new_offset": 3453
+        },
+        {
+          "offset": 2891,
+          "old": "f100",
+          "new": "areaGroupIndex",
+          "scope": "field:G.f100",
+          "binding_byte": 167,
+          "kind": "typed-member",
+          "new_offset": 3531
+        },
+        {
+          "offset": 2916,
+          "old": "r",
+          "new": "textId",
+          "scope": "local:WorldMapMini_RebuildDetailContent:line104",
+          "binding_byte": 2916,
+          "kind": "declaration",
+          "new_offset": 3566
+        },
+        {
+          "offset": 2992,
+          "old": "f57c",
+          "new": "detailTextIds",
+          "scope": "field:G.f57c",
+          "binding_byte": 255,
+          "kind": "typed-member",
+          "new_offset": 3647
+        },
+        {
+          "offset": 3018,
+          "old": "f5bc",
+          "new": "detailTextCount",
+          "scope": "field:G.f5bc",
+          "binding_byte": 273,
+          "kind": "typed-member",
+          "new_offset": 3682
+        },
+        {
+          "offset": 3028,
+          "old": "r",
+          "new": "textId",
+          "scope": "local:WorldMapMini_RebuildDetailContent:line104",
+          "binding_byte": 2916,
+          "kind": "lexical-variable",
+          "new_offset": 3703
+        },
+        {
+          "offset": 3205,
+          "old": "w",
+          "new": "worldData",
+          "scope": "local:WorldMapMini_RebuildDetailContent:line57",
+          "binding_byte": 1668,
+          "kind": "lexical-variable",
+          "new_offset": 3885
+        },
+        {
+          "offset": 3230,
+          "old": "f100",
+          "new": "areaGroupIndex",
+          "scope": "field:G.f100",
+          "binding_byte": 167,
+          "kind": "typed-member",
+          "new_offset": 3918
+        },
+        {
+          "offset": 3496,
+          "old": "map2",
+          "new": "detailTilemap",
+          "scope": "local:WorldMapMini_RebuildDetailContent:line56",
+          "binding_byte": 1654,
+          "kind": "lexical-variable",
+          "new_offset": 4194
+        },
+        {
+          "offset": 3569,
+          "old": "map2",
+          "new": "detailTilemap",
+          "scope": "local:WorldMapMini_RebuildDetailContent:line56",
+          "binding_byte": 1654,
+          "kind": "lexical-variable",
+          "new_offset": 4276
+        },
+        {
+          "offset": 3731,
+          "old": "map2",
+          "new": "detailTilemap",
+          "scope": "local:WorldMapMini_RebuildDetailContent:line56",
+          "binding_byte": 1654,
+          "kind": "lexical-variable",
+          "new_offset": 4447
+        },
+        {
+          "offset": 3804,
+          "old": "map2",
+          "new": "detailTilemap",
+          "scope": "local:WorldMapMini_RebuildDetailContent:line56",
+          "binding_byte": 1654,
+          "kind": "lexical-variable",
+          "new_offset": 4529
+        },
+        {
+          "offset": 3964,
+          "old": "map2",
+          "new": "detailTilemap",
+          "scope": "local:WorldMapMini_RebuildDetailContent:line56",
+          "binding_byte": 1654,
+          "kind": "lexical-variable",
+          "new_offset": 4698
+        },
+        {
+          "offset": 4037,
+          "old": "map2",
+          "new": "detailTilemap",
+          "scope": "local:WorldMapMini_RebuildDetailContent:line56",
+          "binding_byte": 1654,
+          "kind": "lexical-variable",
+          "new_offset": 4780
+        },
+        {
+          "offset": 4199,
+          "old": "map2",
+          "new": "detailTilemap",
+          "scope": "local:WorldMapMini_RebuildDetailContent:line56",
+          "binding_byte": 1654,
+          "kind": "lexical-variable",
+          "new_offset": 4951
+        },
+        {
+          "offset": 4272,
+          "old": "map2",
+          "new": "detailTilemap",
+          "scope": "local:WorldMapMini_RebuildDetailContent:line56",
+          "binding_byte": 1654,
+          "kind": "lexical-variable",
+          "new_offset": 5033
+        },
+        {
+          "offset": 4478,
+          "old": "w",
+          "new": "worldData",
+          "scope": "local:WorldMapMini_RebuildDetailContent:line57",
+          "binding_byte": 1668,
+          "kind": "lexical-variable",
+          "new_offset": 5248
+        },
+        {
+          "offset": 4503,
+          "old": "f100",
+          "new": "areaGroupIndex",
+          "scope": "field:G.f100",
+          "binding_byte": 167,
+          "kind": "typed-member",
+          "new_offset": 5281
+        },
+        {
+          "offset": 4710,
+          "old": "w",
+          "new": "worldData",
+          "scope": "local:WorldMapMini_RebuildDetailContent:line57",
+          "binding_byte": 1668,
+          "kind": "lexical-variable",
+          "new_offset": 5498
+        },
+        {
+          "offset": 4844,
+          "old": "G",
+          "new": "WorldMapMiniDetailStateView",
+          "scope": "type",
+          "binding_byte": 327,
+          "kind": "type-spelling",
+          "new_offset": 5640
+        },
+        {
+          "offset": 4852,
+          "old": "f57c",
+          "new": "detailTextIds",
+          "scope": "field:G.f57c",
+          "binding_byte": 255,
+          "kind": "typed-member",
+          "new_offset": 5674
+        },
+        {
+          "offset": 4859,
+          "old": "G",
+          "new": "WorldMapMiniDetailStateView",
+          "scope": "type",
+          "binding_byte": 327,
+          "kind": "type-spelling",
+          "new_offset": 5690
+        },
+        {
+          "offset": 4867,
+          "old": "f5bc",
+          "new": "detailTextCount",
+          "scope": "field:G.f5bc",
+          "binding_byte": 273,
+          "kind": "typed-member",
+          "new_offset": 5724
+        },
+        {
+          "offset": 4946,
+          "old": "f5bc",
+          "new": "detailTextCount",
+          "scope": "field:G.f5bc",
+          "binding_byte": 273,
+          "kind": "typed-member",
+          "new_offset": 5814
+        },
+        {
+          "offset": 5047,
+          "old": "W",
+          "new": "WorldMapMiniWorldStateView",
+          "scope": "type",
+          "binding_byte": 386,
+          "kind": "type-spelling",
+          "new_offset": 5926
+        },
+        {
+          "offset": 5051,
+          "old": "w",
+          "new": "worldData",
+          "scope": "local:WorldMapMini_RebuildDetailContent:line57",
+          "binding_byte": 1668,
+          "kind": "lexical-variable",
+          "new_offset": 5955
+        },
+        {
+          "offset": 5124,
+          "old": "map2",
+          "new": "detailTilemap",
+          "scope": "local:WorldMapMini_RebuildDetailContent:line56",
+          "binding_byte": 1654,
+          "kind": "lexical-variable",
+          "new_offset": 6036
+        },
+        {
+          "offset": 5224,
+          "old": "map2",
+          "new": "detailTilemap",
+          "scope": "local:WorldMapMini_RebuildDetailContent:line56",
+          "binding_byte": 1654,
+          "kind": "lexical-variable",
+          "new_offset": 6145
+        },
+        {
+          "offset": 5329,
+          "old": "map2",
+          "new": "detailTilemap",
+          "scope": "local:WorldMapMini_RebuildDetailContent:line56",
+          "binding_byte": 1654,
+          "kind": "lexical-variable",
+          "new_offset": 6259
+        },
+        {
+          "offset": 5390,
+          "old": "map2",
+          "new": "detailTilemap",
+          "scope": "local:WorldMapMini_RebuildDetailContent:line56",
+          "binding_byte": 1654,
+          "kind": "lexical-variable",
+          "new_offset": 6329
+        },
+        {
+          "offset": 5481,
+          "old": "W",
+          "new": "WorldMapMiniWorldStateView",
+          "scope": "type",
+          "binding_byte": 386,
+          "kind": "type-spelling",
+          "new_offset": 6429
+        },
+        {
+          "offset": 5485,
+          "old": "w",
+          "new": "worldData",
+          "scope": "local:WorldMapMini_RebuildDetailContent:line57",
+          "binding_byte": 1668,
+          "kind": "lexical-variable",
+          "new_offset": 6458
+        },
+        {
+          "offset": 5563,
+          "old": "G",
+          "new": "WorldMapMiniDetailStateView",
+          "scope": "type",
+          "binding_byte": 327,
+          "kind": "type-spelling",
+          "new_offset": 6544
+        },
+        {
+          "offset": 5566,
+          "old": "g",
+          "new": "state",
+          "scope": "local:WorldMapMini_RebuildDetailContent:line202",
+          "binding_byte": 5566,
+          "kind": "declaration",
+          "new_offset": 6573
+        },
+        {
+          "offset": 5591,
+          "old": "g",
+          "new": "state",
+          "scope": "local:WorldMapMini_RebuildDetailContent:line202",
+          "binding_byte": 5566,
+          "kind": "lexical-variable",
+          "new_offset": 6602
+        },
+        {
+          "offset": 5594,
+          "old": "f57c",
+          "new": "detailTextIds",
+          "scope": "field:G.f57c",
+          "binding_byte": 255,
+          "kind": "typed-member",
+          "new_offset": 6609
+        },
+        {
+          "offset": 5599,
+          "old": "g",
+          "new": "state",
+          "scope": "local:WorldMapMini_RebuildDetailContent:line202",
+          "binding_byte": 5566,
+          "kind": "lexical-variable",
+          "new_offset": 6623
+        },
+        {
+          "offset": 5602,
+          "old": "f5bc",
+          "new": "detailTextCount",
+          "scope": "field:G.f5bc",
+          "binding_byte": 273,
+          "kind": "typed-member",
+          "new_offset": 6630
+        },
+        {
+          "offset": 5704,
+          "old": "f5bc",
+          "new": "detailTextCount",
+          "scope": "field:G.f5bc",
+          "binding_byte": 273,
+          "kind": "typed-member",
+          "new_offset": 6743
+        },
+        {
+          "offset": 5837,
+          "old": "map2",
+          "new": "detailTilemap",
+          "scope": "local:WorldMapMini_RebuildDetailContent:line56",
+          "binding_byte": 1654,
+          "kind": "lexical-variable",
+          "new_offset": 6887
+        },
+        {
+          "offset": 6247,
+          "old": "G",
+          "new": "WorldMapMiniDetailStateView",
+          "scope": "type",
+          "binding_byte": 327,
+          "kind": "type-spelling",
+          "new_offset": 7306
+        },
+        {
+          "offset": 6250,
+          "old": "g",
+          "new": "state",
+          "scope": "local:WorldMapMini_RebuildDetailContent:line237",
+          "binding_byte": 6250,
+          "kind": "declaration",
+          "new_offset": 7335
+        },
+        {
+          "offset": 6275,
+          "old": "g",
+          "new": "state",
+          "scope": "local:WorldMapMini_RebuildDetailContent:line237",
+          "binding_byte": 6250,
+          "kind": "lexical-variable",
+          "new_offset": 7364
+        },
+        {
+          "offset": 6278,
+          "old": "f57c",
+          "new": "detailTextIds",
+          "scope": "field:G.f57c",
+          "binding_byte": 255,
+          "kind": "typed-member",
+          "new_offset": 7371
+        },
+        {
+          "offset": 6283,
+          "old": "g",
+          "new": "state",
+          "scope": "local:WorldMapMini_RebuildDetailContent:line237",
+          "binding_byte": 6250,
+          "kind": "lexical-variable",
+          "new_offset": 7385
+        },
+        {
+          "offset": 6286,
+          "old": "f5bc",
+          "new": "detailTextCount",
+          "scope": "field:G.f5bc",
+          "binding_byte": 273,
+          "kind": "typed-member",
+          "new_offset": 7392
+        },
+        {
+          "offset": 6381,
+          "old": "f5bc",
+          "new": "detailTextCount",
+          "scope": "field:G.f5bc",
+          "binding_byte": 273,
+          "kind": "typed-member",
+          "new_offset": 7498
+        },
+        {
+          "offset": 6403,
+          "old": "bg",
+          "new": "tilemapResource",
+          "scope": "local:WorldMapMini_RebuildDetailContent:line61",
+          "binding_byte": 1713,
+          "kind": "lexical-variable",
+          "new_offset": 7531
+        },
+        {
+          "offset": 6407,
+          "old": "f14",
+          "new": "tilemapByteCount",
+          "scope": "field:BG.f14",
+          "binding_byte": 67,
+          "kind": "typed-member",
+          "new_offset": 7548
+        },
+        {
+          "offset": 6458,
+          "old": "bg",
+          "new": "tilemapResource",
+          "scope": "local:WorldMapMini_RebuildDetailContent:line61",
+          "binding_byte": 1713,
+          "kind": "lexical-variable",
+          "new_offset": 7612
+        },
+        {
+          "offset": 6501,
+          "old": "bg",
+          "new": "tilemapResource",
+          "scope": "local:WorldMapMini_RebuildDetailContent:line61",
+          "binding_byte": 1713,
+          "kind": "lexical-variable",
+          "new_offset": 7668
+        },
+        {
+          "offset": 6544,
+          "old": "bg",
+          "new": "tilemapResources",
+          "scope": "field:G.bg",
+          "binding_byte": 210,
+          "kind": "typed-member",
+          "new_offset": 7724
+        },
+        {
+          "offset": 6550,
+          "old": "f14",
+          "new": "tilemapByteCount",
+          "scope": "field:BG.f14",
+          "binding_byte": 67,
+          "kind": "typed-member",
+          "new_offset": 7744
+        },
+        {
+          "offset": 6623,
+          "old": "bg",
+          "new": "tilemapResources",
+          "scope": "field:G.bg",
+          "binding_byte": 210,
+          "kind": "typed-member",
+          "new_offset": 7830
+        },
+        {
+          "offset": 6691,
+          "old": "bg",
+          "new": "tilemapResources",
+          "scope": "field:G.bg",
+          "binding_byte": 210,
+          "kind": "typed-member",
+          "new_offset": 7912
+        }
+      ],
+      "typed_member_uses": [
+        {
+          "byte": 1938,
+          "old": "bg",
+          "record": "G",
+          "scope": "field:G.bg",
+          "binding_byte": 210
+        },
+        {
+          "byte": 1944,
+          "old": "f18",
+          "record": "BG",
+          "scope": "field:BG.f18",
+          "binding_byte": 81
+        },
+        {
+          "byte": 2005,
+          "old": "bg",
+          "record": "G",
+          "scope": "field:G.bg",
+          "binding_byte": 210
+        },
+        {
+          "byte": 2108,
+          "old": "bg",
+          "record": "G",
+          "scope": "field:G.bg",
+          "binding_byte": 210
+        },
+        {
+          "byte": 2260,
+          "old": "f18",
+          "record": "BG",
+          "scope": "field:BG.f18",
+          "binding_byte": 81
+        },
+        {
+          "byte": 2368,
+          "old": "f100",
+          "record": "G",
+          "scope": "field:G.f100",
+          "binding_byte": 167
+        },
+        {
+          "byte": 2467,
+          "old": "f100",
+          "record": "G",
+          "scope": "field:G.f100",
+          "binding_byte": 167
+        },
+        {
+          "byte": 2891,
+          "old": "f100",
+          "record": "G",
+          "scope": "field:G.f100",
+          "binding_byte": 167
+        },
+        {
+          "byte": 2992,
+          "old": "f57c",
+          "record": "G",
+          "scope": "field:G.f57c",
+          "binding_byte": 255
+        },
+        {
+          "byte": 3018,
+          "old": "f5bc",
+          "record": "G",
+          "scope": "field:G.f5bc",
+          "binding_byte": 273
+        },
+        {
+          "byte": 3230,
+          "old": "f100",
+          "record": "G",
+          "scope": "field:G.f100",
+          "binding_byte": 167
+        },
+        {
+          "byte": 4503,
+          "old": "f100",
+          "record": "G",
+          "scope": "field:G.f100",
+          "binding_byte": 167
+        },
+        {
+          "byte": 4852,
+          "old": "f57c",
+          "record": "G",
+          "scope": "field:G.f57c",
+          "binding_byte": 255
+        },
+        {
+          "byte": 4867,
+          "old": "f5bc",
+          "record": "G",
+          "scope": "field:G.f5bc",
+          "binding_byte": 273
+        },
+        {
+          "byte": 4946,
+          "old": "f5bc",
+          "record": "G",
+          "scope": "field:G.f5bc",
+          "binding_byte": 273
+        },
+        {
+          "byte": 5594,
+          "old": "f57c",
+          "record": "G",
+          "scope": "field:G.f57c",
+          "binding_byte": 255
+        },
+        {
+          "byte": 5602,
+          "old": "f5bc",
+          "record": "G",
+          "scope": "field:G.f5bc",
+          "binding_byte": 273
+        },
+        {
+          "byte": 5704,
+          "old": "f5bc",
+          "record": "G",
+          "scope": "field:G.f5bc",
+          "binding_byte": 273
+        },
+        {
+          "byte": 6278,
+          "old": "f57c",
+          "record": "G",
+          "scope": "field:G.f57c",
+          "binding_byte": 255
+        },
+        {
+          "byte": 6286,
+          "old": "f5bc",
+          "record": "G",
+          "scope": "field:G.f5bc",
+          "binding_byte": 273
+        },
+        {
+          "byte": 6381,
+          "old": "f5bc",
+          "record": "G",
+          "scope": "field:G.f5bc",
+          "binding_byte": 273
+        },
+        {
+          "byte": 6407,
+          "old": "f14",
+          "record": "BG",
+          "scope": "field:BG.f14",
+          "binding_byte": 67
+        },
+        {
+          "byte": 6544,
+          "old": "bg",
+          "record": "G",
+          "scope": "field:G.bg",
+          "binding_byte": 210
+        },
+        {
+          "byte": 6550,
+          "old": "f14",
+          "record": "BG",
+          "scope": "field:BG.f14",
+          "binding_byte": 67
+        },
+        {
+          "byte": 6623,
+          "old": "bg",
+          "record": "G",
+          "scope": "field:G.bg",
+          "binding_byte": 210
+        },
+        {
+          "byte": 6691,
+          "old": "bg",
+          "record": "G",
+          "scope": "field:G.bg",
+          "binding_byte": 210
+        }
+      ],
+      "source_macro_definitions": [],
+      "inverse_exact": true,
+      "actual_scratch_byte_exact": true
+    },
+    {
+      "owner": "WorldMapMini_Cleanup",
+      "original": {
+        "path": "src/ov006/WorldMapMini_Cleanup.c",
+        "sha256": "85c485d8c63d06a35da4e06bad3455881819a9d837b511aa0c1d845fff90f36e"
+      },
+      "scratch": {
+        "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/root_check/scratch/ov006/WorldMapMini_Cleanup.c",
+        "sha256": "2bfbfc598b9ad6b6a8a1879040ec3f86e7d8a7e55592259f50947bed5f3a8360",
+        "bytes": 4778
+      },
+      "identifier_edits": [
+        {
+          "offset": 35,
+          "old": "CB",
+          "new": "WorldMapMiniTaskContext",
+          "scope": "type-tag",
+          "binding_byte": 35,
+          "kind": "associated-tag",
+          "new_offset": 35
+        },
+        {
+          "offset": 68,
+          "old": "f",
+          "new": "yieldCallback",
+          "scope": "field:CB.f",
+          "binding_byte": 68,
+          "kind": "declaration",
+          "new_offset": 89
+        },
+        {
+          "offset": 79,
+          "old": "CB",
+          "new": "WorldMapMiniTaskContext",
+          "scope": "type",
+          "binding_byte": 79,
+          "kind": "declaration",
+          "new_offset": 112
+        },
+        {
+          "offset": 99,
+          "old": "G",
+          "new": "WorldMapMiniCleanupStateView",
+          "scope": "type-tag",
+          "binding_byte": 99,
+          "kind": "associated-tag",
+          "new_offset": 153
+        },
+        {
+          "offset": 123,
+          "old": "fc",
+          "new": "projectionTaskId",
+          "scope": "field:G.fc",
+          "binding_byte": 123,
+          "kind": "declaration",
+          "new_offset": 204
+        },
+        {
+          "offset": 137,
+          "old": "f18",
+          "new": "systemLayoutId",
+          "scope": "field:G.f18",
+          "binding_byte": 137,
+          "kind": "declaration",
+          "new_offset": 232
+        },
+        {
+          "offset": 142,
+          "old": "f1c",
+          "new": "mapLayoutId",
+          "scope": "field:G.f1c",
+          "binding_byte": 142,
+          "kind": "declaration",
+          "new_offset": 248
+        },
+        {
+          "offset": 155,
+          "old": "f20",
+          "new": "baseWindowId",
+          "scope": "field:G.f20",
+          "binding_byte": 155,
+          "kind": "declaration",
+          "new_offset": 269
+        },
+        {
+          "offset": 160,
+          "old": "f24",
+          "new": "areaMapWindowId",
+          "scope": "field:G.f24",
+          "binding_byte": 160,
+          "kind": "declaration",
+          "new_offset": 283
+        },
+        {
+          "offset": 200,
+          "old": "sfc",
+          "new": "hoverTextId",
+          "scope": "field:G.sfc",
+          "binding_byte": 200,
+          "kind": "declaration",
+          "new_offset": 335
+        },
+        {
+          "offset": 242,
+          "old": "f108",
+          "new": "miniWorldDataAddress",
+          "scope": "field:G.f108",
+          "binding_byte": 242,
+          "kind": "declaration",
+          "new_offset": 385
+        },
+        {
+          "offset": 274,
+          "old": "f110",
+          "new": "areaInfoWindowId",
+          "scope": "field:G.f110",
+          "binding_byte": 274,
+          "kind": "declaration",
+          "new_offset": 433
+        },
+        {
+          "offset": 317,
+          "old": "e",
+          "new": "effectSlots",
+          "scope": "field:G.e",
+          "binding_byte": 317,
+          "kind": "declaration",
+          "new_offset": 488
+        },
+        {
+          "offset": 396,
+          "old": "f5c0",
+          "new": "characterRegionBackup",
+          "scope": "field:G.f5c0",
+          "binding_byte": 396,
+          "kind": "declaration",
+          "new_offset": 577
+        },
+        {
+          "offset": 402,
+          "old": "f5c4",
+          "new": "characterPrefixBackup",
+          "scope": "field:G.f5c4",
+          "binding_byte": 402,
+          "kind": "declaration",
+          "new_offset": 600
+        },
+        {
+          "offset": 408,
+          "old": "f5c8",
+          "new": "nextCharacterPrefixBackup",
+          "scope": "field:G.f5c8",
+          "binding_byte": 408,
+          "kind": "declaration",
+          "new_offset": 623
+        },
+        {
+          "offset": 416,
+          "old": "G",
+          "new": "WorldMapMiniCleanupStateView",
+          "scope": "type",
+          "binding_byte": 416,
+          "kind": "declaration",
+          "new_offset": 652
+        },
+        {
+          "offset": 427,
+          "old": "G",
+          "new": "WorldMapMiniCleanupStateView",
+          "scope": "type",
+          "binding_byte": 416,
+          "kind": "type-spelling",
+          "new_offset": 690
+        },
+        {
+          "offset": 535,
+          "old": "CB",
+          "new": "WorldMapMiniTaskContext",
+          "scope": "type",
+          "binding_byte": 79,
+          "kind": "type-spelling",
+          "new_offset": 825
+        },
+        {
+          "offset": 818,
+          "old": "CB",
+          "new": "WorldMapMiniTaskContext",
+          "scope": "type",
+          "binding_byte": 79,
+          "kind": "type-spelling",
+          "new_offset": 1129
+        },
+        {
+          "offset": 1556,
+          "old": "CB",
+          "new": "WorldMapMiniTaskContext",
+          "scope": "type",
+          "binding_byte": 79,
+          "kind": "type-spelling",
+          "new_offset": 1888
+        },
+        {
+          "offset": 1560,
+          "old": "a",
+          "new": "task",
+          "scope": "param:WorldMapMini_Cleanup",
+          "binding_byte": 1560,
+          "kind": "declaration",
+          "new_offset": 1913
+        },
+        {
+          "offset": 1584,
+          "old": "h",
+          "new": "windowId",
+          "scope": "local:WorldMapMini_Cleanup:line56",
+          "binding_byte": 1584,
+          "kind": "declaration",
+          "new_offset": 1940
+        },
+        {
+          "offset": 1605,
+          "old": "a",
+          "new": "task",
+          "scope": "param:WorldMapMini_Cleanup",
+          "binding_byte": 1560,
+          "kind": "lexical-variable",
+          "new_offset": 1968
+        },
+        {
+          "offset": 1717,
+          "old": "e",
+          "new": "effectSlots",
+          "scope": "field:G.e",
+          "binding_byte": 317,
+          "kind": "typed-member",
+          "new_offset": 2083
+        },
+        {
+          "offset": 1805,
+          "old": "e",
+          "new": "effectSlots",
+          "scope": "field:G.e",
+          "binding_byte": 317,
+          "kind": "typed-member",
+          "new_offset": 2181
+        },
+        {
+          "offset": 1866,
+          "old": "e",
+          "new": "effectSlots",
+          "scope": "field:G.e",
+          "binding_byte": 317,
+          "kind": "typed-member",
+          "new_offset": 2252
+        },
+        {
+          "offset": 1964,
+          "old": "sfc",
+          "new": "hoverTextId",
+          "scope": "field:G.sfc",
+          "binding_byte": 200,
+          "kind": "typed-member",
+          "new_offset": 2360
+        },
+        {
+          "offset": 2019,
+          "old": "sfc",
+          "new": "hoverTextId",
+          "scope": "field:G.sfc",
+          "binding_byte": 200,
+          "kind": "typed-member",
+          "new_offset": 2423
+        },
+        {
+          "offset": 2071,
+          "old": "f20",
+          "new": "baseWindowId",
+          "scope": "field:G.f20",
+          "binding_byte": 155,
+          "kind": "typed-member",
+          "new_offset": 2483
+        },
+        {
+          "offset": 2123,
+          "old": "f24",
+          "new": "areaMapWindowId",
+          "scope": "field:G.f24",
+          "binding_byte": 160,
+          "kind": "typed-member",
+          "new_offset": 2544
+        },
+        {
+          "offset": 2175,
+          "old": "f110",
+          "new": "areaInfoWindowId",
+          "scope": "field:G.f110",
+          "binding_byte": 274,
+          "kind": "typed-member",
+          "new_offset": 2608
+        },
+        {
+          "offset": 2186,
+          "old": "h",
+          "new": "windowId",
+          "scope": "local:WorldMapMini_Cleanup:line56",
+          "binding_byte": 1584,
+          "kind": "lexical-variable",
+          "new_offset": 2631
+        },
+        {
+          "offset": 2211,
+          "old": "f20",
+          "new": "baseWindowId",
+          "scope": "field:G.f20",
+          "binding_byte": 155,
+          "kind": "typed-member",
+          "new_offset": 2663
+        },
+        {
+          "offset": 2256,
+          "old": "h",
+          "new": "windowId",
+          "scope": "local:WorldMapMini_Cleanup:line56",
+          "binding_byte": 1584,
+          "kind": "lexical-variable",
+          "new_offset": 2717
+        },
+        {
+          "offset": 2267,
+          "old": "a",
+          "new": "task",
+          "scope": "param:WorldMapMini_Cleanup",
+          "binding_byte": 1560,
+          "kind": "lexical-variable",
+          "new_offset": 2735
+        },
+        {
+          "offset": 2270,
+          "old": "f",
+          "new": "yieldCallback",
+          "scope": "field:CB.f",
+          "binding_byte": 68,
+          "kind": "typed-member",
+          "new_offset": 2741
+        },
+        {
+          "offset": 2291,
+          "old": "h",
+          "new": "windowId",
+          "scope": "local:WorldMapMini_Cleanup:line56",
+          "binding_byte": 1584,
+          "kind": "lexical-variable",
+          "new_offset": 2774
+        },
+        {
+          "offset": 2316,
+          "old": "f24",
+          "new": "areaMapWindowId",
+          "scope": "field:G.f24",
+          "binding_byte": 160,
+          "kind": "typed-member",
+          "new_offset": 2806
+        },
+        {
+          "offset": 2361,
+          "old": "h",
+          "new": "windowId",
+          "scope": "local:WorldMapMini_Cleanup:line56",
+          "binding_byte": 1584,
+          "kind": "lexical-variable",
+          "new_offset": 2863
+        },
+        {
+          "offset": 2372,
+          "old": "a",
+          "new": "task",
+          "scope": "param:WorldMapMini_Cleanup",
+          "binding_byte": 1560,
+          "kind": "lexical-variable",
+          "new_offset": 2881
+        },
+        {
+          "offset": 2375,
+          "old": "f",
+          "new": "yieldCallback",
+          "scope": "field:CB.f",
+          "binding_byte": 68,
+          "kind": "typed-member",
+          "new_offset": 2887
+        },
+        {
+          "offset": 2396,
+          "old": "h",
+          "new": "windowId",
+          "scope": "local:WorldMapMini_Cleanup:line56",
+          "binding_byte": 1584,
+          "kind": "lexical-variable",
+          "new_offset": 2920
+        },
+        {
+          "offset": 2421,
+          "old": "f110",
+          "new": "areaInfoWindowId",
+          "scope": "field:G.f110",
+          "binding_byte": 274,
+          "kind": "typed-member",
+          "new_offset": 2952
+        },
+        {
+          "offset": 2467,
+          "old": "h",
+          "new": "windowId",
+          "scope": "local:WorldMapMini_Cleanup:line56",
+          "binding_byte": 1584,
+          "kind": "lexical-variable",
+          "new_offset": 3010
+        },
+        {
+          "offset": 2478,
+          "old": "a",
+          "new": "task",
+          "scope": "param:WorldMapMini_Cleanup",
+          "binding_byte": 1560,
+          "kind": "lexical-variable",
+          "new_offset": 3028
+        },
+        {
+          "offset": 2481,
+          "old": "f",
+          "new": "yieldCallback",
+          "scope": "field:CB.f",
+          "binding_byte": 68,
+          "kind": "typed-member",
+          "new_offset": 3034
+        },
+        {
+          "offset": 2502,
+          "old": "a",
+          "new": "task",
+          "scope": "param:WorldMapMini_Cleanup",
+          "binding_byte": 1560,
+          "kind": "lexical-variable",
+          "new_offset": 3067
+        },
+        {
+          "offset": 2505,
+          "old": "f",
+          "new": "yieldCallback",
+          "scope": "field:CB.f",
+          "binding_byte": 68,
+          "kind": "typed-member",
+          "new_offset": 3073
+        },
+        {
+          "offset": 2536,
+          "old": "h",
+          "new": "windowId",
+          "scope": "local:WorldMapMini_Cleanup:line56",
+          "binding_byte": 1584,
+          "kind": "lexical-variable",
+          "new_offset": 3116
+        },
+        {
+          "offset": 2583,
+          "old": "h",
+          "new": "windowId",
+          "scope": "local:WorldMapMini_Cleanup:line56",
+          "binding_byte": 1584,
+          "kind": "lexical-variable",
+          "new_offset": 3170
+        },
+        {
+          "offset": 2594,
+          "old": "a",
+          "new": "task",
+          "scope": "param:WorldMapMini_Cleanup",
+          "binding_byte": 1560,
+          "kind": "lexical-variable",
+          "new_offset": 3188
+        },
+        {
+          "offset": 2597,
+          "old": "f",
+          "new": "yieldCallback",
+          "scope": "field:CB.f",
+          "binding_byte": 68,
+          "kind": "typed-member",
+          "new_offset": 3194
+        },
+        {
+          "offset": 2639,
+          "old": "a",
+          "new": "task",
+          "scope": "param:WorldMapMini_Cleanup",
+          "binding_byte": 1560,
+          "kind": "lexical-variable",
+          "new_offset": 3248
+        },
+        {
+          "offset": 2801,
+          "old": "fc",
+          "new": "projectionTaskId",
+          "scope": "field:G.fc",
+          "binding_byte": 123,
+          "kind": "typed-member",
+          "new_offset": 3413
+        },
+        {
+          "offset": 3431,
+          "old": "f18",
+          "new": "systemLayoutId",
+          "scope": "field:G.f18",
+          "binding_byte": 137,
+          "kind": "typed-member",
+          "new_offset": 4057
+        },
+        {
+          "offset": 3488,
+          "old": "f1c",
+          "new": "mapLayoutId",
+          "scope": "field:G.f1c",
+          "binding_byte": 142,
+          "kind": "typed-member",
+          "new_offset": 4125
+        },
+        {
+          "offset": 3627,
+          "old": "f5c0",
+          "new": "characterRegionBackup",
+          "scope": "field:G.f5c0",
+          "binding_byte": 396,
+          "kind": "typed-member",
+          "new_offset": 4272
+        },
+        {
+          "offset": 3668,
+          "old": "f5c0",
+          "new": "characterRegionBackup",
+          "scope": "field:G.f5c0",
+          "binding_byte": 396,
+          "kind": "typed-member",
+          "new_offset": 4330
+        },
+        {
+          "offset": 3704,
+          "old": "f5c4",
+          "new": "characterPrefixBackup",
+          "scope": "field:G.f5c4",
+          "binding_byte": 402,
+          "kind": "typed-member",
+          "new_offset": 4383
+        },
+        {
+          "offset": 3745,
+          "old": "f5c4",
+          "new": "characterPrefixBackup",
+          "scope": "field:G.f5c4",
+          "binding_byte": 402,
+          "kind": "typed-member",
+          "new_offset": 4441
+        },
+        {
+          "offset": 3781,
+          "old": "f5c8",
+          "new": "nextCharacterPrefixBackup",
+          "scope": "field:G.f5c8",
+          "binding_byte": 408,
+          "kind": "typed-member",
+          "new_offset": 4494
+        },
+        {
+          "offset": 3822,
+          "old": "f5c8",
+          "new": "nextCharacterPrefixBackup",
+          "scope": "field:G.f5c8",
+          "binding_byte": 408,
+          "kind": "typed-member",
+          "new_offset": 4556
+        },
+        {
+          "offset": 3863,
+          "old": "f108",
+          "new": "miniWorldDataAddress",
+          "scope": "field:G.f108",
+          "binding_byte": 242,
+          "kind": "typed-member",
+          "new_offset": 4618
+        }
+      ],
+      "typed_member_uses": [
+        {
+          "byte": 1717,
+          "old": "e",
+          "record": "G",
+          "scope": "field:G.e",
+          "binding_byte": 317
+        },
+        {
+          "byte": 1805,
+          "old": "e",
+          "record": "G",
+          "scope": "field:G.e",
+          "binding_byte": 317
+        },
+        {
+          "byte": 1866,
+          "old": "e",
+          "record": "G",
+          "scope": "field:G.e",
+          "binding_byte": 317
+        },
+        {
+          "byte": 1964,
+          "old": "sfc",
+          "record": "G",
+          "scope": "field:G.sfc",
+          "binding_byte": 200
+        },
+        {
+          "byte": 2019,
+          "old": "sfc",
+          "record": "G",
+          "scope": "field:G.sfc",
+          "binding_byte": 200
+        },
+        {
+          "byte": 2071,
+          "old": "f20",
+          "record": "G",
+          "scope": "field:G.f20",
+          "binding_byte": 155
+        },
+        {
+          "byte": 2123,
+          "old": "f24",
+          "record": "G",
+          "scope": "field:G.f24",
+          "binding_byte": 160
+        },
+        {
+          "byte": 2175,
+          "old": "f110",
+          "record": "G",
+          "scope": "field:G.f110",
+          "binding_byte": 274
+        },
+        {
+          "byte": 2211,
+          "old": "f20",
+          "record": "G",
+          "scope": "field:G.f20",
+          "binding_byte": 155
+        },
+        {
+          "byte": 2270,
+          "old": "f",
+          "record": "CB",
+          "scope": "field:CB.f",
+          "binding_byte": 68
+        },
+        {
+          "byte": 2316,
+          "old": "f24",
+          "record": "G",
+          "scope": "field:G.f24",
+          "binding_byte": 160
+        },
+        {
+          "byte": 2375,
+          "old": "f",
+          "record": "CB",
+          "scope": "field:CB.f",
+          "binding_byte": 68
+        },
+        {
+          "byte": 2421,
+          "old": "f110",
+          "record": "G",
+          "scope": "field:G.f110",
+          "binding_byte": 274
+        },
+        {
+          "byte": 2481,
+          "old": "f",
+          "record": "CB",
+          "scope": "field:CB.f",
+          "binding_byte": 68
+        },
+        {
+          "byte": 2505,
+          "old": "f",
+          "record": "CB",
+          "scope": "field:CB.f",
+          "binding_byte": 68
+        },
+        {
+          "byte": 2597,
+          "old": "f",
+          "record": "CB",
+          "scope": "field:CB.f",
+          "binding_byte": 68
+        },
+        {
+          "byte": 2801,
+          "old": "fc",
+          "record": "G",
+          "scope": "field:G.fc",
+          "binding_byte": 123
+        },
+        {
+          "byte": 3431,
+          "old": "f18",
+          "record": "G",
+          "scope": "field:G.f18",
+          "binding_byte": 137
+        },
+        {
+          "byte": 3488,
+          "old": "f1c",
+          "record": "G",
+          "scope": "field:G.f1c",
+          "binding_byte": 142
+        },
+        {
+          "byte": 3627,
+          "old": "f5c0",
+          "record": "G",
+          "scope": "field:G.f5c0",
+          "binding_byte": 396
+        },
+        {
+          "byte": 3668,
+          "old": "f5c0",
+          "record": "G",
+          "scope": "field:G.f5c0",
+          "binding_byte": 396
+        },
+        {
+          "byte": 3704,
+          "old": "f5c4",
+          "record": "G",
+          "scope": "field:G.f5c4",
+          "binding_byte": 402
+        },
+        {
+          "byte": 3745,
+          "old": "f5c4",
+          "record": "G",
+          "scope": "field:G.f5c4",
+          "binding_byte": 402
+        },
+        {
+          "byte": 3781,
+          "old": "f5c8",
+          "record": "G",
+          "scope": "field:G.f5c8",
+          "binding_byte": 408
+        },
+        {
+          "byte": 3822,
+          "old": "f5c8",
+          "record": "G",
+          "scope": "field:G.f5c8",
+          "binding_byte": 408
+        },
+        {
+          "byte": 3863,
+          "old": "f108",
+          "record": "G",
+          "scope": "field:G.f108",
+          "binding_byte": 242
+        }
+      ],
+      "source_macro_definitions": [],
+      "inverse_exact": true,
+      "actual_scratch_byte_exact": true
+    },
+    {
+      "owner": "WorldMapMini_Run",
+      "original": {
+        "path": "src/ov006/WorldMapMini_Run.c",
+        "sha256": "4f9c7268a93601e8111947df1650a208901368c993dc017ff5413b6059b2bd92"
+      },
+      "scratch": {
+        "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/root_check/scratch/ov006/WorldMapMini_Run.c",
+        "sha256": "2c8bfb622223d6d0b5b5aecac827395c6ed32d29847d419b79b21ccccd3f1137",
+        "bytes": 1125
+      },
+      "identifier_edits": [
+        {
+          "offset": 35,
+          "old": "CB",
+          "new": "WorldMapMiniTaskContext",
+          "scope": "type-tag",
+          "binding_byte": 35,
+          "kind": "associated-tag",
+          "new_offset": 35
+        },
+        {
+          "offset": 68,
+          "old": "f",
+          "new": "yieldCallback",
+          "scope": "field:CB.f",
+          "binding_byte": 68,
+          "kind": "declaration",
+          "new_offset": 89
+        },
+        {
+          "offset": 79,
+          "old": "CB",
+          "new": "WorldMapMiniTaskContext",
+          "scope": "type",
+          "binding_byte": 79,
+          "kind": "declaration",
+          "new_offset": 112
+        },
+        {
+          "offset": 152,
+          "old": "CB",
+          "new": "WorldMapMiniTaskContext",
+          "scope": "type",
+          "binding_byte": 79,
+          "kind": "type-spelling",
+          "new_offset": 206
+        },
+        {
+          "offset": 288,
+          "old": "CB",
+          "new": "WorldMapMiniTaskContext",
+          "scope": "type",
+          "binding_byte": 79,
+          "kind": "type-spelling",
+          "new_offset": 363
+        },
+        {
+          "offset": 469,
+          "old": "CB",
+          "new": "WorldMapMiniTaskContext",
+          "scope": "type",
+          "binding_byte": 79,
+          "kind": "type-spelling",
+          "new_offset": 565
+        },
+        {
+          "offset": 473,
+          "old": "a",
+          "new": "task",
+          "scope": "param:WorldMapMini_Run",
+          "binding_byte": 473,
+          "kind": "declaration",
+          "new_offset": 590
+        },
+        {
+          "offset": 486,
+          "old": "r",
+          "new": "pressedButtons",
+          "scope": "local:WorldMapMini_Run:line20",
+          "binding_byte": 486,
+          "kind": "declaration",
+          "new_offset": 606
+        },
+        {
+          "offset": 517,
+          "old": "a",
+          "new": "task",
+          "scope": "param:WorldMapMini_Run",
+          "binding_byte": 473,
+          "kind": "lexical-variable",
+          "new_offset": 650
+        },
+        {
+          "offset": 544,
+          "old": "r",
+          "new": "pressedButtons",
+          "scope": "local:WorldMapMini_Run:line20",
+          "binding_byte": 486,
+          "kind": "lexical-variable",
+          "new_offset": 680
+        },
+        {
+          "offset": 660,
+          "old": "r",
+          "new": "pressedButtons",
+          "scope": "local:WorldMapMini_Run:line20",
+          "binding_byte": 486,
+          "kind": "lexical-variable",
+          "new_offset": 809
+        },
+        {
+          "offset": 689,
+          "old": "r",
+          "new": "pressedButtons",
+          "scope": "local:WorldMapMini_Run:line20",
+          "binding_byte": 486,
+          "kind": "lexical-variable",
+          "new_offset": 851
+        },
+        {
+          "offset": 854,
+          "old": "a",
+          "new": "task",
+          "scope": "param:WorldMapMini_Run",
+          "binding_byte": 473,
+          "kind": "lexical-variable",
+          "new_offset": 1029
+        },
+        {
+          "offset": 857,
+          "old": "f",
+          "new": "yieldCallback",
+          "scope": "field:CB.f",
+          "binding_byte": 68,
+          "kind": "typed-member",
+          "new_offset": 1035
+        },
+        {
+          "offset": 894,
+          "old": "a",
+          "new": "task",
+          "scope": "param:WorldMapMini_Run",
+          "binding_byte": 473,
+          "kind": "lexical-variable",
+          "new_offset": 1084
+        }
+      ],
+      "typed_member_uses": [
+        {
+          "byte": 857,
+          "old": "f",
+          "record": "CB",
+          "scope": "field:CB.f",
+          "binding_byte": 68
+        }
+      ],
+      "source_macro_definitions": [],
+      "inverse_exact": true,
+      "actual_scratch_byte_exact": true
+    }
+  ],
+  "counts": {
+    "files": 5,
+    "primary": 138,
+    "associated_tags": 15,
+    "edits": 533,
+    "typed_member_uses": 148
+  },
+  "method": "Independently resolve field references from unchanged original CLI declaration types, typed variable lexical ranges and explicit C pointer/cast/index/member plus exact invocation/cast expressions; reconstruct every expected edit, actual scratch and inverse. Root actual AST+native authority is separately pinned; no retained raw AST dumps exist or are claimed.",
+  "compiler_native_cache_Git_source_variant_actions": 0
+}

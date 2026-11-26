@@ -449,3 +449,10 @@ views. Eleven symbols remain held, including the split stack spans,
 the CP15 descriptor, and the relocation scratch tail. All 28 affected
 sources matched natively. See the [review](dtcm_data_frontier_01_report.md)
 and [application receipt](dtcm_data_frontier_01_root_apply_receipt.json).
+
+The World Map overview pass names 138 scoped bindings across five C
+files, with 15 associated record tags. The exact edits matched natively
+and preserve the record layouts and existing ABI. See the
+[scope map](ov006_world_map_overview_scope_01_map.tsv),
+[independent review](ov006_world_map_overview_scope_01_final_report.md),
+and [application receipt](ov006_world_map_overview_scope_01_root_apply_receipt.json).

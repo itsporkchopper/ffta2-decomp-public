@@ -1,0 +1,29 @@
+{
+  "status": "AUTHOR_BINDS_INDEPENDENT_EARLY_PRECISIONS_WITHOUT_INPUT_REWRITE",
+  "exact_peer_precision": {
+    "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/independent_review8/semantic_precision.json",
+    "sha256": "608864de63b40fb90c4bc7ffe0503e4ad2d45b34e7cdaf83fc8f9b4c4c894c94",
+    "bytes": 2039
+  },
+  "original_map": {
+    "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/map.tsv",
+    "sha256": "2d3631165f3fe7e5c37aa9ce9950fd85e0e8e1477ad471325efdbf86a5fa1fb9",
+    "bytes": 34697
+  },
+  "effective_map": {
+    "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/map02.tsv",
+    "sha256": "f04f0a6a1b2302cc61f5f936af7f50b23dbe08949a804b7ce6a6e7384f236835",
+    "bytes": 35416
+  },
+  "mandatory_prior_global_precision": {
+    "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/prior_global_reason_precision.json",
+    "sha256": "bc877eac11d1da14152c927eec73721fc3b524f7824da4b3662ce69c01cec218",
+    "bytes": 1588
+  },
+  "limits": [
+    "Callback remains void(s32) at+0xc; generic task role does not add task object fields/ABI.",
+    "Handler cached width/height are declaredu16, but Initialize rereads the physical words as s16 in original raw address arithmetic. Both views/range behavior remain exact.",
+    "isAvailable names only the local !=0 result used to drive known element visibilitybit22, not game-state policy.",
+    "No field/type/source/map spelling changes from these evidence qualifications."
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "status": "AUTHOR_REQUIRED_COMPANIONS_PENDING_INDEPENDENT_FINAL",
+  "exact_copies": [
+    {
+      "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/map02.tsv",
+      "sha256": "f04f0a6a1b2302cc61f5f936af7f50b23dbe08949a804b7ce6a6e7384f236835",
+      "bytes": 35416
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/semantic_plan02.json",
+      "sha256": "1627ca476536a95759d2f6e8511526221f51a3ce3de7fcdd684b8f878118b195",
+      "bytes": 100217
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/field_spans02.json",
+      "sha256": "9fb81349a50f5adf8168f1da66997b5c61b3154ed081838a47f03f2380e91179",
+      "bytes": 80507
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/declaration_accounting02.json",
+      "sha256": "00d38b43bae4cd4a852ecd17fe8a5c0c9f40d848ecf6644f091c4b44eb625107",
+      "bytes": 117501
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/macro_and_tag_closure.json",
+      "sha256": "612e330f6330cd8a19550cf23259381e605d70455163300b8bd3e92131b30664",
+      "bytes": 5034
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/whole_storage_closure02.json",
+      "sha256": "a2fb581a2eb5510906446907c93ece28d294021bfa7ee49068d8ce932d11b0b1",
+      "bytes": 3941
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/prior_global_reason_precision.json",
+      "sha256": "bc877eac11d1da14152c927eec73721fc3b524f7824da4b3662ce69c01cec218",
+      "bytes": 1588
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/effective_semantic_limits.json",
+      "sha256": "ea62532fd2ef646d4f10bc051dff8fc1a0ef6dda4c668c3de91be3a18e986baf",
+      "bytes": 1568
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/complete29_models_ROM.json",
+      "sha256": "40ce5bf6b30571a24b7b73d4db08d7ccce8621c40a65ca2872ac37e1940b8e98",
+      "bytes": 18296
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/support_reuse.json",
+      "sha256": "8d3bbbee23647b7d03dc916fb6fceb076dd078c00a19791949128e23edd4bd02",
+      "bytes": 26120
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/Root_scratch_projection.json",
+      "sha256": "fd4ce0ed21f53ee157c25aed2509bc74ff0eb3078b4cd9e6466db241df1410b0",
+      "bytes": 161786
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/chronology.json",
+      "sha256": "9d42557ad6eed1cab7a4fe572e8d060975a679fbea1531800518d92bd84293fa",
+      "bytes": 3637
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/scratch_checker_spacing_precision.json",
+      "sha256": "69fc4679242c1c363dfd6eed17e96b270129c928ce4557fd4ac40ce1596d9984",
+      "bytes": 519
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/early_component.json",
+      "sha256": "3be38a2890deed2caa1cf9e67160053187b16e6afecaa5e6026c34504f284d53",
+      "bytes": 2326
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/early_component02.json",
+      "sha256": "53917f51b9b0bb25504e4d8a460eb61fca6bcc9a919b0fa4e28f2b6156cd7829",
+      "bytes": 2840
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/map.tsv",
+      "sha256": "2d3631165f3fe7e5c37aa9ce9950fd85e0e8e1477ad471325efdbf86a5fa1fb9",
+      "bytes": 34697
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/semantic_plan.json",
+      "sha256": "723756cac39ef05de1a7a1f10f53a701500cf1307b065c9939aadad2785942e1",
+      "bytes": 98212
+    }
+  ],
+  "peer_requirements": [
+    {
+      "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/independent_review8/early_verdict.json",
+      "sha256": "ebfdb0a986ce1159dbd41c0d764b838c2e5dc0a37756767dee85e69b418890ed",
+      "bytes": 1742
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/independent_review8/semantic_precision.json",
+      "sha256": "608864de63b40fb90c4bc7ffe0503e4ad2d45b34e7cdaf83fc8f9b4c4c894c94",
+      "bytes": 2039
+    }
+  ],
+  "Root_authorities": [
+    {
+      "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/root_check/receipt.json",
+      "sha256": "5c3a7268df5ea0967dadeb7fd7057f9bf12626a1cdc623b0fc1d6f40291aa52a",
+      "bytes": 2263
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/root_check/rebind.log",
+      "sha256": "940cd7addb2c525ce9e72aff199b9a3a3692f78890ef9e4604bdaba29474cb09",
+      "bytes": 77
+    }
+  ],
+  "full_reports": [
+    {
+      "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/evidence.md",
+      "sha256": "050a2eb9f97ba3ce5ef25592ef6b0c66654b8af3f84bbdfaa31e4deae95ee885",
+      "bytes": 1609
+    }
+  ],
+  "limits": [
+    "Only scoped identifier spellings. No types/layout/order/expression/ABI/behavior fixes.",
+    "Keep unknown task callback identities, previous-state/mode policy fields, rawflags and opaque pads.",
+    "Keep RebuildDetailContent f5cc[8] raw: only first5 icon slot bytes observed, trailing3 not classified; Cleanup f530[0x90] is mixed resource/ID storage and remains raw.",
+    "GP.tab and G.w names denote only declared single-element prefixes, never full group/rectangle arrays.",
+    "BG.f14 is loaded tilemap byte count; preserve prior global table bytes but correct pending-state wording additively in this scoped evidence.",
+    "No source macro definitions or selected free captures; four shared header macro definitions unchanged.",
+    "Raw callback signatures, void-return/physicalr0 adapters, nullable tables/allocations and raw0-ID cleanup poll unchanged.",
+    "Two full coarse storage members are newly selected only after exact same-base/whole-span closure; this does not relax holds for mixed/partial/opaque members.",
+    "Callback remains void(s32) at+0xc; generic task role does not add task object fields/ABI.",
+    "Handler cached width/height are declaredu16, but Initialize rereads the physical words as s16 in original raw address arithmetic. Both views/range behavior remain exact.",
+    "isAvailable names only the local !=0 result used to drive known element visibilitybit22, not game-state policy.",
+    "No field/type/source/map spelling changes from these evidence qualifications."
+  ]
+}

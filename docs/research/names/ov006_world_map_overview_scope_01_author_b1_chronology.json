@@ -1,0 +1,80 @@
+{
+  "status": "EXACT_ACTUAL_CHRONOLOGY",
+  "stages": [
+    {
+      "stage": "Root current5 briefs/declarations and normalized60mapscreen",
+      "receipt": {
+        "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/current/receipt.json",
+        "sha256": "62838adfc8e4f18ed0a1b6dc8c898fd739808ce45e0e4700a55c58cc3465591f",
+        "bytes": 3753
+      },
+      "history": {
+        "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/primary_scope_history.json",
+        "sha256": "f279d9543d7656fcadcabc3609b36597b156fa434e745b48ea7f711860661a84",
+        "bytes": 7625
+      }
+    },
+    {
+      "stage": "Actual original136 early plan, no proposals/compiler",
+      "component": {
+        "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/early_component.json",
+        "sha256": "3be38a2890deed2caa1cf9e67160053187b16e6afecaa5e6026c34504f284d53",
+        "bytes": 2326
+      }
+    },
+    {
+      "stage": "Root-approved additive two full-storage roles to138, original136 preserved",
+      "component": {
+        "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/early_component02.json",
+        "sha256": "53917f51b9b0bb25504e4d8a460eb61fca6bcc9a919b0fa4e28f2b6156cd7829",
+        "bytes": 2840
+      },
+      "closure": {
+        "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/whole_storage_closure02.json",
+        "sha256": "a2fb581a2eb5510906446907c93ece28d294021bfa7ee49068d8ce932d11b0b1",
+        "bytes": 3941
+      }
+    },
+    {
+      "stage": "Independent138 semantic/field/tag/CLI GO,0fixes",
+      "verdict": {
+        "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/independent_review8/early_verdict.json",
+        "sha256": "ebfdb0a986ce1159dbd41c0d764b838c2e5dc0a37756767dee85e69b418890ed",
+        "bytes": 1742
+      },
+      "precision": {
+        "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/independent_review8/semantic_precision.json",
+        "sha256": "608864de63b40fb90c4bc7ffe0503e4ad2d45b34e7cdaf83fc8f9b4c4c894c94",
+        "bytes": 2039
+      }
+    },
+    {
+      "stage": "Actual Root scratch session41731 terminal0 tokens/AST/native5 MATCH,533edits; no productionapply",
+      "receipt": {
+        "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/root_check/receipt.json",
+        "sha256": "5c3a7268df5ea0967dadeb7fd7057f9bf12626a1cdc623b0fc1d6f40291aa52a",
+        "bytes": 2263
+      },
+      "log": {
+        "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/root_check/rebind.log",
+        "sha256": "940cd7addb2c525ce9e72aff199b9a3a3692f78890ef9e4604bdaba29474cb09",
+        "bytes": 77
+      }
+    },
+    {
+      "stage": "Author postcheck first pointer-spacing guard stopped; corrected checker consumes same unchanged Root outputs without compiler",
+      "precision": {
+        "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/scratch_checker_spacing_precision.json",
+        "sha256": "69fc4679242c1c363dfd6eed17e96b270129c928ce4557fd4ac40ce1596d9984",
+        "bytes": 519
+      },
+      "projection": {
+        "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/Root_scratch_projection.json",
+        "sha256": "fd4ce0ed21f53ee157c25aed2509bc74ff0eb3078b4cd9e6466db241df1410b0",
+        "bytes": 161786
+      }
+    }
+  ],
+  "proposed_sources_authored_by_author": 0,
+  "author_compiler_native_cache_rebind_Git_production_actions": 0
+}

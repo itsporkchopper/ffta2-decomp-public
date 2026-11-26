@@ -1,0 +1,29 @@
+{
+  "exit_code": 0,
+  "reviewed_map_sha256": "f04f0a6a1b2302cc61f5f936af7f50b23dbe08949a804b7ce6a6e7384f236835",
+  "verdict_sha256": "3b156fa8e01f0db01f44a864732f66fc166a9c965a37e2a554db1a0152e40581",
+  "preceding_receipt_sha256": "5c3a7268df5ea0967dadeb7fd7057f9bf12626a1cdc623b0fc1d6f40291aa52a",
+  "originals": {
+    "src/ov006/WorldMapMini_Initialize.c": "db16338390883acffcf22c176b09662039353cae15eca8db94a79594ce984187",
+    "src/ov006/WorldMapMini_HandleAreaMapMessage.c": "c51f5a0803916a72faf848fe88e072a3185f444f8dd5d423c5d7ed9fd37d0206",
+    "src/ov006/WorldMapMini_RebuildDetailContent.c": "aa2f34fa843d7fb2c76e0040d57fdca48e97573eb351cb592dcb527b00bbd92d",
+    "src/ov006/WorldMapMini_Cleanup.c": "85c485d8c63d06a35da4e06bad3455881819a9d837b511aa0c1d845fff90f36e",
+    "src/ov006/WorldMapMini_Run.c": "4f9c7268a93601e8111947df1650a208901368c993dc017ff5413b6059b2bd92"
+  },
+  "scratch": {
+    "ov006/WorldMapMini_Cleanup.c": "2bfbfc598b9ad6b6a8a1879040ec3f86e7d8a7e55592259f50947bed5f3a8360",
+    "ov006/WorldMapMini_HandleAreaMapMessage.c": "d0e892b3f64791ab47c5686275f4f2813028dd1884b8c941204534eb2ab88335",
+    "ov006/WorldMapMini_Initialize.c": "c665110498975a06b862ecab65c9647e0a9abe8745eb78c834bdd85a37c4b2c7",
+    "ov006/WorldMapMini_RebuildDetailContent.c": "593ff138e4684283c52ea7e46d38c1dfaadf549981f1c51c49ee7a93fa53cf8a",
+    "ov006/WorldMapMini_Run.c": "2c8bfb622223d6d0b5b5aecac827395c6ed32d29847d419b79b21ccccd3f1137"
+  },
+  "scratch_dir": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov006_world_map_overview_scope_01/root_apply/scratch",
+  "sources": {
+    "src/ov006/WorldMapMini_Cleanup.c": "2bfbfc598b9ad6b6a8a1879040ec3f86e7d8a7e55592259f50947bed5f3a8360",
+    "src/ov006/WorldMapMini_HandleAreaMapMessage.c": "d0e892b3f64791ab47c5686275f4f2813028dd1884b8c941204534eb2ab88335",
+    "src/ov006/WorldMapMini_Initialize.c": "c665110498975a06b862ecab65c9647e0a9abe8745eb78c834bdd85a37c4b2c7",
+    "src/ov006/WorldMapMini_RebuildDetailContent.c": "593ff138e4684283c52ea7e46d38c1dfaadf549981f1c51c49ee7a93fa53cf8a",
+    "src/ov006/WorldMapMini_Run.c": "2c8bfb622223d6d0b5b5aecac827395c6ed32d29847d419b79b21ccccd3f1137"
+  },
+  "log_sha256": "6b38d0db146df848ca5043f67b9756f9c44b6f1618611f02c2df64327028dac1"
+}

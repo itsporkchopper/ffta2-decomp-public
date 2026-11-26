@@ -1,0 +1,2838 @@
+{
+  "status": "PASS_EARLY_SEMANTIC_BINDING_AND_NUMERIC_REVIEW",
+  "original136_map": {
+    "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/map.tsv",
+    "sha256": "2d3631165f3fe7e5c37aa9ce9950fd85e0e8e1477ad471325efdbf86a5fa1fb9",
+    "bytes": 34697
+  },
+  "effective138_map": {
+    "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/map02.tsv",
+    "sha256": "f04f0a6a1b2302cc61f5f936af7f50b23dbe08949a804b7ce6a6e7384f236835",
+    "bytes": 35416
+  },
+  "component02": {
+    "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/early_component02.json",
+    "sha256": "53917f51b9b0bb25504e4d8a460eb61fca6bcc9a919b0fa4e28f2b6156cd7829",
+    "bytes": 2840
+  },
+  "plan": {
+    "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/semantic_plan02.json",
+    "sha256": "1627ca476536a95759d2f6e8511526221f51a3ce3de7fcdd684b8f878118b195",
+    "bytes": 100217
+  },
+  "counts": {
+    "primary": 138,
+    "types": 15,
+    "fields": 84,
+    "locals": 35,
+    "params": 4,
+    "tags": 15,
+    "owners": 5,
+    "CLI": 258,
+    "selected_CLI": 153,
+    "retained_CLI": 105,
+    "field_parents": 14
+  },
+  "independent_fields": [
+    {
+      "owner": "WorldMapMini_Initialize",
+      "scope": "field:CB.f",
+      "old": "f",
+      "new": "yieldCallback",
+      "parent": "CB",
+      "parent_size": 16,
+      "parent_alignment": 4,
+      "offset": 12,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "dimensions": [],
+      "ctype": "void (*)(s32)",
+      "root_offset": 12
+    },
+    {
+      "owner": "WorldMapMini_Cleanup",
+      "scope": "field:CB.f",
+      "old": "f",
+      "new": "yieldCallback",
+      "parent": "CB",
+      "parent_size": 16,
+      "parent_alignment": 4,
+      "offset": 12,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "dimensions": [],
+      "ctype": "void (*)(s32)",
+      "root_offset": 12
+    },
+    {
+      "owner": "WorldMapMini_Run",
+      "scope": "field:CB.f",
+      "old": "f",
+      "new": "yieldCallback",
+      "parent": "CB",
+      "parent_size": 16,
+      "parent_alignment": 4,
+      "offset": 12,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "dimensions": [],
+      "ctype": "void (*)(s32)",
+      "root_offset": 12
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "scope": "field:H.f10",
+      "old": "f10",
+      "new": "dataAddress",
+      "parent": "H",
+      "parent_size": 20,
+      "parent_alignment": 4,
+      "offset": 16,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "dimensions": [],
+      "ctype": "s32",
+      "root_offset": 16
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "scope": "field:G.fc",
+      "old": "fc",
+      "new": "projectionTaskId",
+      "parent": "G",
+      "parent_size": 1484,
+      "parent_alignment": 4,
+      "offset": 12,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "dimensions": [],
+      "ctype": "s32",
+      "root_offset": 12
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "scope": "field:G.f18",
+      "old": "f18",
+      "new": "systemLayoutId",
+      "parent": "G",
+      "parent_size": 1484,
+      "parent_alignment": 4,
+      "offset": 24,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "dimensions": [],
+      "ctype": "s32",
+      "root_offset": 24
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "scope": "field:G.f1c",
+      "old": "f1c",
+      "new": "mapLayoutId",
+      "parent": "G",
+      "parent_size": 1484,
+      "parent_alignment": 4,
+      "offset": 28,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "dimensions": [],
+      "ctype": "s32",
+      "root_offset": 28
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "scope": "field:G.f20",
+      "old": "f20",
+      "new": "baseWindowId",
+      "parent": "G",
+      "parent_size": 1484,
+      "parent_alignment": 4,
+      "offset": 32,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "dimensions": [],
+      "ctype": "s32",
+      "root_offset": 32
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "scope": "field:G.f24",
+      "old": "f24",
+      "new": "areaMapWindowId",
+      "parent": "G",
+      "parent_size": 1484,
+      "parent_alignment": 4,
+      "offset": 36,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "dimensions": [],
+      "ctype": "s32",
+      "root_offset": 36
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "scope": "field:G.sfc",
+      "old": "sfc",
+      "new": "hoverTextId",
+      "parent": "G",
+      "parent_size": 1484,
+      "parent_alignment": 4,
+      "offset": 252,
+      "bit_offset": 0,
+      "width_bits": 16,
+      "dimensions": [],
+      "ctype": "s16",
+      "root_offset": 252
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "scope": "field:G.f108",
+      "old": "f108",
+      "new": "miniWorldDataAddress",
+      "parent": "G",
+      "parent_size": 1484,
+      "parent_alignment": 4,
+      "offset": 264,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "dimensions": [],
+      "ctype": "s32",
+      "root_offset": 264
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "scope": "field:G.f110",
+      "old": "f110",
+      "new": "areaInfoWindowId",
+      "parent": "G",
+      "parent_size": 1484,
+      "parent_alignment": 4,
+      "offset": 272,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "dimensions": [],
+      "ctype": "s32",
+      "root_offset": 272
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "scope": "field:G.f5c0",
+      "old": "f5c0",
+      "new": "characterRegionBackup",
+      "parent": "G",
+      "parent_size": 1484,
+      "parent_alignment": 4,
+      "offset": 1472,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "dimensions": [],
+      "ctype": "u8 *",
+      "root_offset": 1472
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "scope": "field:G.f5c4",
+      "old": "f5c4",
+      "new": "characterPrefixBackup",
+      "parent": "G",
+      "parent_size": 1484,
+      "parent_alignment": 4,
+      "offset": 1476,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "dimensions": [],
+      "ctype": "u8 *",
+      "root_offset": 1476
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "scope": "field:G.f5c8",
+      "old": "f5c8",
+      "new": "nextCharacterPrefixBackup",
+      "parent": "G",
+      "parent_size": 1484,
+      "parent_alignment": 4,
+      "offset": 1480,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "dimensions": [],
+      "ctype": "u8 *",
+      "root_offset": 1480
+    },
+    {
+      "owner": "WorldMapMini_Cleanup",
+      "scope": "field:G.fc",
+      "old": "fc",
+      "new": "projectionTaskId",
+      "parent": "G",
+      "parent_size": 1484,
+      "parent_alignment": 4,
+      "offset": 12,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "dimensions": [],
+      "ctype": "s32",
+      "root_offset": 12
+    },
+    {
+      "owner": "WorldMapMini_Cleanup",
+      "scope": "field:G.f18",
+      "old": "f18",
+      "new": "systemLayoutId",
+      "parent": "G",
+      "parent_size": 1484,
+      "parent_alignment": 4,
+      "offset": 24,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "dimensions": [],
+      "ctype": "s32",
+      "root_offset": 24
+    },
+    {
+      "owner": "WorldMapMini_Cleanup",
+      "scope": "field:G.f1c",
+      "old": "f1c",
+      "new": "mapLayoutId",
+      "parent": "G",
+      "parent_size": 1484,
+      "parent_alignment": 4,
+      "offset": 28,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "dimensions": [],
+      "ctype": "s32",
+      "root_offset": 28
+    },
+    {
+      "owner": "WorldMapMini_Cleanup",
+      "scope": "field:G.f20",
+      "old": "f20",
+      "new": "baseWindowId",
+      "parent": "G",
+      "parent_size": 1484,
+      "parent_alignment": 4,
+      "offset": 32,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "dimensions": [],
+      "ctype": "s32",
+      "root_offset": 32
+    },
+    {
+      "owner": "WorldMapMini_Cleanup",
+      "scope": "field:G.f24",
+      "old": "f24",
+      "new": "areaMapWindowId",
+      "parent": "G",
+      "parent_size": 1484,
+      "parent_alignment": 4,
+      "offset": 36,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "dimensions": [],
+      "ctype": "s32",
+      "root_offset": 36
+    },
+    {
+      "owner": "WorldMapMini_Cleanup",
+      "scope": "field:G.sfc",
+      "old": "sfc",
+      "new": "hoverTextId",
+      "parent": "G",
+      "parent_size": 1484,
+      "parent_alignment": 4,
+      "offset": 252,
+      "bit_offset": 0,
+      "width_bits": 16,
+      "dimensions": [],
+      "ctype": "s16",
+      "root_offset": 252
+    },
+    {
+      "owner": "WorldMapMini_Cleanup",
+      "scope": "field:G.f108",
+      "old": "f108",
+      "new": "miniWorldDataAddress",
+      "parent": "G",
+      "parent_size": 1484,
+      "parent_alignment": 4,
+      "offset": 264,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "dimensions": [],
+      "ctype": "s32",
+      "root_offset": 264
+    },
+    {
+      "owner": "WorldMapMini_Cleanup",
+      "scope": "field:G.f110",
+      "old": "f110",
+      "new": "areaInfoWindowId",
+      "parent": "G",
+      "parent_size": 1484,
+      "parent_alignment": 4,
+      "offset": 272,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "dimensions": [],
+      "ctype": "s32",
+      "root_offset": 272
+    },
+    {
+      "owner": "WorldMapMini_Cleanup",
+      "scope": "field:G.f5c0",
+      "old": "f5c0",
+      "new": "characterRegionBackup",
+      "parent": "G",
+      "parent_size": 1484,
+      "parent_alignment": 4,
+      "offset": 1472,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "dimensions": [],
+      "ctype": "s32",
+      "root_offset": 1472
+    },
+    {
+      "owner": "WorldMapMini_Cleanup",
+      "scope": "field:G.f5c4",
+      "old": "f5c4",
+      "new": "characterPrefixBackup",
+      "parent": "G",
+      "parent_size": 1484,
+      "parent_alignment": 4,
+      "offset": 1476,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "dimensions": [],
+      "ctype": "s32",
+      "root_offset": 1476
+    },
+    {
+      "owner": "WorldMapMini_Cleanup",
+      "scope": "field:G.f5c8",
+      "old": "f5c8",
+      "new": "nextCharacterPrefixBackup",
+      "parent": "G",
+      "parent_size": 1484,
+      "parent_alignment": 4,
+      "offset": 1480,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "dimensions": [],
+      "ctype": "s32",
+      "root_offset": 1480
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "scope": "field:G.f28",
+      "old": "f28",
+      "new": "foundation4bitTextureId",
+      "parent": "G",
+      "parent_size": 1484,
+      "parent_alignment": 4,
+      "offset": 40,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "dimensions": [],
+      "ctype": "s32",
+      "root_offset": 40
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "scope": "field:G.f2c",
+      "old": "f2c",
+      "new": "cursorEffect",
+      "parent": "G",
+      "parent_size": 1484,
+      "parent_alignment": 4,
+      "offset": 44,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "dimensions": [],
+      "ctype": "u8 *",
+      "root_offset": 44
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "scope": "field:G.f30",
+      "old": "f30",
+      "new": "notRuleFileDataAddress",
+      "parent": "G",
+      "parent_size": 1484,
+      "parent_alignment": 4,
+      "offset": 48,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "dimensions": [],
+      "ctype": "s32",
+      "root_offset": 48
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "scope": "field:G.f38",
+      "old": "f38",
+      "new": "notRuleSelectedFileDataAddress",
+      "parent": "G",
+      "parent_size": 1484,
+      "parent_alignment": 4,
+      "offset": 56,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "dimensions": [],
+      "ctype": "s32",
+      "root_offset": 56
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "scope": "field:G.f40",
+      "old": "f40",
+      "new": "ruleFileDataAddress",
+      "parent": "G",
+      "parent_size": 1484,
+      "parent_alignment": 4,
+      "offset": 64,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "dimensions": [],
+      "ctype": "s32",
+      "root_offset": 64
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "scope": "field:G.f48",
+      "old": "f48",
+      "new": "ruleSelectedFileDataAddress",
+      "parent": "G",
+      "parent_size": 1484,
+      "parent_alignment": 4,
+      "offset": 72,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "dimensions": [],
+      "ctype": "s32",
+      "root_offset": 72
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "scope": "field:G.f34",
+      "old": "f34",
+      "new": "notRuleFileBytes",
+      "parent": "G",
+      "parent_size": 1484,
+      "parent_alignment": 4,
+      "offset": 52,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "dimensions": [],
+      "ctype": "s32",
+      "root_offset": 52
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "scope": "field:G.f3c",
+      "old": "f3c",
+      "new": "notRuleSelectedFileBytes",
+      "parent": "G",
+      "parent_size": 1484,
+      "parent_alignment": 4,
+      "offset": 60,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "dimensions": [],
+      "ctype": "s32",
+      "root_offset": 60
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "scope": "field:G.f44",
+      "old": "f44",
+      "new": "ruleFileBytes",
+      "parent": "G",
+      "parent_size": 1484,
+      "parent_alignment": 4,
+      "offset": 68,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "dimensions": [],
+      "ctype": "s32",
+      "root_offset": 68
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "scope": "field:G.f4c",
+      "old": "f4c",
+      "new": "ruleSelectedFileBytes",
+      "parent": "G",
+      "parent_size": 1484,
+      "parent_alignment": 4,
+      "offset": 76,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "dimensions": [],
+      "ctype": "s32",
+      "root_offset": 76
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "scope": "field:G.f50",
+      "old": "f50",
+      "new": "notRuleResourceSlot",
+      "parent": "G",
+      "parent_size": 1484,
+      "parent_alignment": 4,
+      "offset": 80,
+      "bit_offset": 0,
+      "width_bits": 8,
+      "dimensions": [],
+      "ctype": "u8",
+      "root_offset": 80
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "scope": "field:G.f51",
+      "old": "f51",
+      "new": "notRuleSelectedResourceSlot",
+      "parent": "G",
+      "parent_size": 1484,
+      "parent_alignment": 4,
+      "offset": 81,
+      "bit_offset": 0,
+      "width_bits": 8,
+      "dimensions": [],
+      "ctype": "u8",
+      "root_offset": 81
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "scope": "field:G.f52",
+      "old": "f52",
+      "new": "ruleResourceSlot",
+      "parent": "G",
+      "parent_size": 1484,
+      "parent_alignment": 4,
+      "offset": 82,
+      "bit_offset": 0,
+      "width_bits": 8,
+      "dimensions": [],
+      "ctype": "u8",
+      "root_offset": 82
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "scope": "field:G.f53",
+      "old": "f53",
+      "new": "ruleSelectedResourceSlot",
+      "parent": "G",
+      "parent_size": 1484,
+      "parent_alignment": 4,
+      "offset": 83,
+      "bit_offset": 0,
+      "width_bits": 8,
+      "dimensions": [],
+      "ctype": "u8",
+      "root_offset": 83
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "field:G.b50",
+      "old": "b50",
+      "new": "notRuleResourceSlot",
+      "parent": "G",
+      "parent_size": 260,
+      "parent_alignment": 4,
+      "offset": 80,
+      "bit_offset": 0,
+      "width_bits": 8,
+      "dimensions": [],
+      "ctype": "u8",
+      "root_offset": 80
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "field:G.b51",
+      "old": "b51",
+      "new": "notRuleSelectedResourceSlot",
+      "parent": "G",
+      "parent_size": 260,
+      "parent_alignment": 4,
+      "offset": 81,
+      "bit_offset": 0,
+      "width_bits": 8,
+      "dimensions": [],
+      "ctype": "u8",
+      "root_offset": 81
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "field:G.b52",
+      "old": "b52",
+      "new": "ruleResourceSlot",
+      "parent": "G",
+      "parent_size": 260,
+      "parent_alignment": 4,
+      "offset": 82,
+      "bit_offset": 0,
+      "width_bits": 8,
+      "dimensions": [],
+      "ctype": "u8",
+      "root_offset": 82
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "field:G.b53",
+      "old": "b53",
+      "new": "ruleSelectedResourceSlot",
+      "parent": "G",
+      "parent_size": 260,
+      "parent_alignment": 4,
+      "offset": 83,
+      "bit_offset": 0,
+      "width_bits": 8,
+      "dimensions": [],
+      "ctype": "u8",
+      "root_offset": 83
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "scope": "field:G.f100",
+      "old": "f100",
+      "new": "areaGroupIndex",
+      "parent": "G",
+      "parent_size": 1484,
+      "parent_alignment": 4,
+      "offset": 256,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "dimensions": [],
+      "ctype": "s32",
+      "root_offset": 256
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "field:G.f100",
+      "old": "f100",
+      "new": "areaGroupIndex",
+      "parent": "G",
+      "parent_size": 260,
+      "parent_alignment": 4,
+      "offset": 256,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "dimensions": [],
+      "ctype": "s32",
+      "root_offset": 256
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "scope": "field:G.f100",
+      "old": "f100",
+      "new": "areaGroupIndex",
+      "parent": "G",
+      "parent_size": 1492,
+      "parent_alignment": 4,
+      "offset": 256,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "dimensions": [],
+      "ctype": "s32",
+      "root_offset": 256
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "scope": "field:G.f114",
+      "old": "f114",
+      "new": "firstGroupRecordAddress",
+      "parent": "G",
+      "parent_size": 1484,
+      "parent_alignment": 4,
+      "offset": 276,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "dimensions": [],
+      "ctype": "s32",
+      "root_offset": 276
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "scope": "field:G.f24c",
+      "old": "f24c",
+      "new": "hoverAreaId",
+      "parent": "G",
+      "parent_size": 1484,
+      "parent_alignment": 4,
+      "offset": 588,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "dimensions": [],
+      "ctype": "s32",
+      "root_offset": 588
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "scope": "field:G.f250",
+      "old": "f250",
+      "new": "cachedHoverAreaId",
+      "parent": "G",
+      "parent_size": 1484,
+      "parent_alignment": 4,
+      "offset": 592,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "dimensions": [],
+      "ctype": "s32",
+      "root_offset": 592
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "scope": "field:G.f254",
+      "old": "f254",
+      "new": "cachedInfoAreaId",
+      "parent": "G",
+      "parent_size": 1484,
+      "parent_alignment": 4,
+      "offset": 596,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "dimensions": [],
+      "ctype": "s32",
+      "root_offset": 596
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "scope": "field:G.f258",
+      "old": "f258",
+      "new": "lastInputAreaId",
+      "parent": "G",
+      "parent_size": 1484,
+      "parent_alignment": 4,
+      "offset": 600,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "dimensions": [],
+      "ctype": "s32",
+      "root_offset": 600
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "scope": "field:G.f25c",
+      "old": "f25c",
+      "new": "hoverSoundPrimed",
+      "parent": "G",
+      "parent_size": 1484,
+      "parent_alignment": 4,
+      "offset": 604,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "dimensions": [],
+      "ctype": "s32",
+      "root_offset": 604
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "scope": "field:G.f484",
+      "old": "f484",
+      "new": "subBgCharacterData",
+      "parent": "G",
+      "parent_size": 1484,
+      "parent_alignment": 4,
+      "offset": 1156,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "dimensions": [],
+      "ctype": "u8 *",
+      "root_offset": 1156
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "scope": "field:G.f530",
+      "old": "f530",
+      "new": "subObjSpriteResource",
+      "parent": "G",
+      "parent_size": 1484,
+      "parent_alignment": 4,
+      "offset": 1328,
+      "bit_offset": 0,
+      "width_bits": 320,
+      "dimensions": [
+        40
+      ],
+      "ctype": "u8",
+      "root_offset": 1328
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "scope": "field:G.f558",
+      "old": "f558",
+      "new": "subObjPaletteResource",
+      "parent": "G",
+      "parent_size": 1484,
+      "parent_alignment": 4,
+      "offset": 1368,
+      "bit_offset": 0,
+      "width_bits": 288,
+      "dimensions": [
+        9
+      ],
+      "ctype": "s32",
+      "root_offset": 1368
+    },
+    {
+      "owner": "WorldMapMini_Cleanup",
+      "scope": "field:G.e",
+      "old": "e",
+      "new": "effectSlots",
+      "parent": "G",
+      "parent_size": 1484,
+      "parent_alignment": 4,
+      "offset": 280,
+      "bit_offset": 0,
+      "width_bits": 2432,
+      "dimensions": [
+        4,
+        76
+      ],
+      "ctype": "u8",
+      "root_offset": 280
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "field:F.b22",
+      "old": "b22",
+      "new": "visible",
+      "parent": "F",
+      "parent_size": 12,
+      "parent_alignment": 4,
+      "offset": 8,
+      "bit_offset": 22,
+      "width_bits": 1,
+      "dimensions": [],
+      "ctype": "u32",
+      "root_offset": 8
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "field:R.h4",
+      "old": "h4",
+      "new": "layoutX",
+      "parent": "R",
+      "parent_size": 20,
+      "parent_alignment": 2,
+      "offset": 4,
+      "bit_offset": 0,
+      "width_bits": 16,
+      "dimensions": [],
+      "ctype": "s16",
+      "root_offset": 4
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "field:R.h6",
+      "old": "h6",
+      "new": "layoutY",
+      "parent": "R",
+      "parent_size": 20,
+      "parent_alignment": 2,
+      "offset": 6,
+      "bit_offset": 0,
+      "width_bits": 16,
+      "dimensions": [],
+      "ctype": "s16",
+      "root_offset": 6
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "field:R.h8",
+      "old": "h8",
+      "new": "layoutWidth",
+      "parent": "R",
+      "parent_size": 20,
+      "parent_alignment": 2,
+      "offset": 8,
+      "bit_offset": 0,
+      "width_bits": 16,
+      "dimensions": [],
+      "ctype": "u16",
+      "root_offset": 8
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "field:R.ha",
+      "old": "ha",
+      "new": "layoutHeight",
+      "parent": "R",
+      "parent_size": 20,
+      "parent_alignment": 2,
+      "offset": 10,
+      "bit_offset": 0,
+      "width_bits": 16,
+      "dimensions": [],
+      "ctype": "u16",
+      "root_offset": 10
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "field:R.hc",
+      "old": "hc",
+      "new": "elementX",
+      "parent": "R",
+      "parent_size": 20,
+      "parent_alignment": 2,
+      "offset": 12,
+      "bit_offset": 0,
+      "width_bits": 16,
+      "dimensions": [],
+      "ctype": "s16",
+      "root_offset": 12
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "field:R.he",
+      "old": "he",
+      "new": "elementY",
+      "parent": "R",
+      "parent_size": 20,
+      "parent_alignment": 2,
+      "offset": 14,
+      "bit_offset": 0,
+      "width_bits": 16,
+      "dimensions": [],
+      "ctype": "s16",
+      "root_offset": 14
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "field:R.h10",
+      "old": "h10",
+      "new": "elementWidth",
+      "parent": "R",
+      "parent_size": 20,
+      "parent_alignment": 2,
+      "offset": 16,
+      "bit_offset": 0,
+      "width_bits": 16,
+      "dimensions": [],
+      "ctype": "u16",
+      "root_offset": 16
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "field:R.h12",
+      "old": "h12",
+      "new": "elementHeight",
+      "parent": "R",
+      "parent_size": 20,
+      "parent_alignment": 2,
+      "offset": 18,
+      "bit_offset": 0,
+      "width_bits": 16,
+      "dimensions": [],
+      "ctype": "u16",
+      "root_offset": 18
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "field:Q.b8",
+      "old": "b8",
+      "new": "firstAreaId",
+      "parent": "Q",
+      "parent_size": 13,
+      "parent_alignment": 1,
+      "offset": 8,
+      "bit_offset": 0,
+      "width_bits": 8,
+      "dimensions": [],
+      "ctype": "u8",
+      "root_offset": 8
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "field:Q.b9",
+      "old": "b9",
+      "new": "secondAreaId",
+      "parent": "Q",
+      "parent_size": 13,
+      "parent_alignment": 1,
+      "offset": 9,
+      "bit_offset": 0,
+      "width_bits": 8,
+      "dimensions": [],
+      "ctype": "u8",
+      "root_offset": 9
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "field:Q.ba",
+      "old": "ba",
+      "new": "thirdAreaId",
+      "parent": "Q",
+      "parent_size": 13,
+      "parent_alignment": 1,
+      "offset": 10,
+      "bit_offset": 0,
+      "width_bits": 8,
+      "dimensions": [],
+      "ctype": "u8",
+      "root_offset": 10
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "field:Q.bb",
+      "old": "bb",
+      "new": "fourthAreaId",
+      "parent": "Q",
+      "parent_size": 13,
+      "parent_alignment": 1,
+      "offset": 11,
+      "bit_offset": 0,
+      "width_bits": 8,
+      "dimensions": [],
+      "ctype": "u8",
+      "root_offset": 11
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "field:Q.bc",
+      "old": "bc",
+      "new": "fifthAreaId",
+      "parent": "Q",
+      "parent_size": 13,
+      "parent_alignment": 1,
+      "offset": 12,
+      "bit_offset": 0,
+      "width_bits": 8,
+      "dimensions": [],
+      "ctype": "u8",
+      "root_offset": 12
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "field:GP.tab",
+      "old": "tab",
+      "new": "areaGroupSlotPrefix",
+      "parent": "GP",
+      "parent_size": 117,
+      "parent_alignment": 1,
+      "offset": 116,
+      "bit_offset": 0,
+      "width_bits": 8,
+      "dimensions": [
+        1
+      ],
+      "ctype": "s8",
+      "root_offset": 116
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "field:G.h0",
+      "old": "h0",
+      "new": "x",
+      "parent": "G.w",
+      "parent_size": 8,
+      "parent_alignment": 2,
+      "offset": 0,
+      "bit_offset": 0,
+      "width_bits": 16,
+      "dimensions": [],
+      "ctype": "s16",
+      "root_offset": 84
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "field:G.h2",
+      "old": "h2",
+      "new": "y",
+      "parent": "G.w",
+      "parent_size": 8,
+      "parent_alignment": 2,
+      "offset": 2,
+      "bit_offset": 0,
+      "width_bits": 16,
+      "dimensions": [],
+      "ctype": "s16",
+      "root_offset": 86
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "field:G.h4",
+      "old": "h4",
+      "new": "width",
+      "parent": "G.w",
+      "parent_size": 8,
+      "parent_alignment": 2,
+      "offset": 4,
+      "bit_offset": 0,
+      "width_bits": 16,
+      "dimensions": [],
+      "ctype": "u16",
+      "root_offset": 88
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "field:G.h6",
+      "old": "h6",
+      "new": "height",
+      "parent": "G.w",
+      "parent_size": 8,
+      "parent_alignment": 2,
+      "offset": 6,
+      "bit_offset": 0,
+      "width_bits": 16,
+      "dimensions": [],
+      "ctype": "u16",
+      "root_offset": 90
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "scope": "field:G.w",
+      "old": "w",
+      "new": "areaRectPrefix",
+      "parent": "G",
+      "parent_size": 260,
+      "parent_alignment": 4,
+      "offset": 84,
+      "bit_offset": 0,
+      "width_bits": 64,
+      "dimensions": [
+        1
+      ],
+      "ctype": "G.w",
+      "root_offset": 84
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "scope": "field:BG.f14",
+      "old": "f14",
+      "new": "tilemapByteCount",
+      "parent": "BG",
+      "parent_size": 40,
+      "parent_alignment": 4,
+      "offset": 20,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "dimensions": [],
+      "ctype": "s32",
+      "root_offset": 20
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "scope": "field:BG.f18",
+      "old": "f18",
+      "new": "tilemapData",
+      "parent": "BG",
+      "parent_size": 40,
+      "parent_alignment": 4,
+      "offset": 24,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "dimensions": [],
+      "ctype": "u16 *",
+      "root_offset": 24
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "scope": "field:G.bg",
+      "old": "bg",
+      "new": "tilemapResources",
+      "parent": "G",
+      "parent_size": 1492,
+      "parent_alignment": 4,
+      "offset": 1168,
+      "bit_offset": 0,
+      "width_bits": 960,
+      "dimensions": [
+        3
+      ],
+      "ctype": "BG",
+      "root_offset": 1168
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "scope": "field:G.f57c",
+      "old": "f57c",
+      "new": "detailTextIds",
+      "parent": "G",
+      "parent_size": 1492,
+      "parent_alignment": 4,
+      "offset": 1404,
+      "bit_offset": 0,
+      "width_bits": 512,
+      "dimensions": [
+        16
+      ],
+      "ctype": "u32",
+      "root_offset": 1404
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "scope": "field:G.f5bc",
+      "old": "f5bc",
+      "new": "detailTextCount",
+      "parent": "G",
+      "parent_size": 1492,
+      "parent_alignment": 4,
+      "offset": 1468,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "dimensions": [],
+      "ctype": "s32",
+      "root_offset": 1468
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "scope": "field:G.pad118",
+      "old": "pad118",
+      "new": "effectSlotStorage",
+      "parent": "G",
+      "parent_size": 1484,
+      "parent_alignment": 4,
+      "offset": 280,
+      "bit_offset": 0,
+      "width_bits": 2432,
+      "dimensions": [
+        304
+      ],
+      "ctype": "u8",
+      "root_offset": 280
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "scope": "field:G.pad5c0",
+      "old": "pad5c0",
+      "new": "characterBackupStorage",
+      "parent": "G",
+      "parent_size": 1492,
+      "parent_alignment": 4,
+      "offset": 1472,
+      "bit_offset": 0,
+      "width_bits": 96,
+      "dimensions": [
+        12
+      ],
+      "ctype": "u8",
+      "root_offset": 1472
+    }
+  ],
+  "independent_record_layouts": {
+    "WorldMapMini_Initialize": {
+      "CB": {
+        "size": 16,
+        "alignment": 4,
+        "fields": {
+          "pad": {
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 96,
+            "dimensions": [
+              12
+            ],
+            "ctype": "u8"
+          },
+          "f": {
+            "offset": 12,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "void (*)(s32)"
+          }
+        }
+      },
+      "H": {
+        "size": 20,
+        "alignment": 4,
+        "fields": {
+          "pad": {
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 128,
+            "dimensions": [
+              16
+            ],
+            "ctype": "u8"
+          },
+          "f10": {
+            "offset": 16,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "s32"
+          }
+        }
+      },
+      "G": {
+        "size": 1484,
+        "alignment": 4,
+        "fields": {
+          "f0": {
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "s32"
+          },
+          "f4": {
+            "offset": 4,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "s32"
+          },
+          "f8": {
+            "offset": 8,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "s32"
+          },
+          "fc": {
+            "offset": 12,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "s32"
+          },
+          "f10": {
+            "offset": 16,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "s32"
+          },
+          "f14": {
+            "offset": 20,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "s32"
+          },
+          "f18": {
+            "offset": 24,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "s32"
+          },
+          "f1c": {
+            "offset": 28,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "s32"
+          },
+          "f20": {
+            "offset": 32,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "s32"
+          },
+          "f24": {
+            "offset": 36,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "s32"
+          },
+          "f28": {
+            "offset": 40,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "s32"
+          },
+          "f2c": {
+            "offset": 44,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "u8 *"
+          },
+          "f30": {
+            "offset": 48,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "s32"
+          },
+          "f34": {
+            "offset": 52,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "s32"
+          },
+          "f38": {
+            "offset": 56,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "s32"
+          },
+          "f3c": {
+            "offset": 60,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "s32"
+          },
+          "f40": {
+            "offset": 64,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "s32"
+          },
+          "f44": {
+            "offset": 68,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "s32"
+          },
+          "f48": {
+            "offset": 72,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "s32"
+          },
+          "f4c": {
+            "offset": 76,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "s32"
+          },
+          "f50": {
+            "offset": 80,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "dimensions": [],
+            "ctype": "u8"
+          },
+          "f51": {
+            "offset": 81,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "dimensions": [],
+            "ctype": "u8"
+          },
+          "f52": {
+            "offset": 82,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "dimensions": [],
+            "ctype": "u8"
+          },
+          "f53": {
+            "offset": 83,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "dimensions": [],
+            "ctype": "u8"
+          },
+          "pad54": {
+            "offset": 84,
+            "bit_offset": 0,
+            "width_bits": 1344,
+            "dimensions": [
+              168
+            ],
+            "ctype": "u8"
+          },
+          "sfc": {
+            "offset": 252,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "dimensions": [],
+            "ctype": "s16"
+          },
+          "pad_fe": {
+            "offset": 254,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "dimensions": [
+              2
+            ],
+            "ctype": "u8"
+          },
+          "f100": {
+            "offset": 256,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "s32"
+          },
+          "pad104": {
+            "offset": 260,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [
+              4
+            ],
+            "ctype": "u8"
+          },
+          "f108": {
+            "offset": 264,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "s32"
+          },
+          "s10c": {
+            "offset": 268,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "dimensions": [],
+            "ctype": "u16"
+          },
+          "s10e": {
+            "offset": 270,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "dimensions": [],
+            "ctype": "u16"
+          },
+          "f110": {
+            "offset": 272,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "s32"
+          },
+          "f114": {
+            "offset": 276,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "s32"
+          },
+          "pad118": {
+            "offset": 280,
+            "bit_offset": 0,
+            "width_bits": 2432,
+            "dimensions": [
+              304
+            ],
+            "ctype": "u8"
+          },
+          "f248": {
+            "offset": 584,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "s32"
+          },
+          "f24c": {
+            "offset": 588,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "s32"
+          },
+          "f250": {
+            "offset": 592,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "s32"
+          },
+          "f254": {
+            "offset": 596,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "s32"
+          },
+          "f258": {
+            "offset": 600,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "s32"
+          },
+          "f25c": {
+            "offset": 604,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "s32"
+          },
+          "f260": {
+            "offset": 608,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "s32"
+          },
+          "pad264": {
+            "offset": 612,
+            "bit_offset": 0,
+            "width_bits": 4352,
+            "dimensions": [
+              544
+            ],
+            "ctype": "u8"
+          },
+          "f484": {
+            "offset": 1156,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "u8 *"
+          },
+          "pad488": {
+            "offset": 1160,
+            "bit_offset": 0,
+            "width_bits": 1344,
+            "dimensions": [
+              168
+            ],
+            "ctype": "u8"
+          },
+          "f530": {
+            "offset": 1328,
+            "bit_offset": 0,
+            "width_bits": 320,
+            "dimensions": [
+              40
+            ],
+            "ctype": "u8"
+          },
+          "f558": {
+            "offset": 1368,
+            "bit_offset": 0,
+            "width_bits": 288,
+            "dimensions": [
+              9
+            ],
+            "ctype": "s32"
+          },
+          "pad57c": {
+            "offset": 1404,
+            "bit_offset": 0,
+            "width_bits": 544,
+            "dimensions": [
+              68
+            ],
+            "ctype": "u8"
+          },
+          "f5c0": {
+            "offset": 1472,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "u8 *"
+          },
+          "f5c4": {
+            "offset": 1476,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "u8 *"
+          },
+          "f5c8": {
+            "offset": 1480,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "u8 *"
+          }
+        }
+      },
+      "Z": {
+        "size": 16,
+        "alignment": 2,
+        "fields": {
+          "pad": {
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 96,
+            "dimensions": [
+              12
+            ],
+            "ctype": "u8"
+          },
+          "a": {
+            "offset": 12,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "dimensions": [],
+            "ctype": "u16"
+          },
+          "b": {
+            "offset": 14,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "dimensions": [],
+            "ctype": "u16"
+          }
+        }
+      }
+    },
+    "WorldMapMini_HandleAreaMapMessage": {
+      "F": {
+        "size": 12,
+        "alignment": 4,
+        "fields": {
+          "pad0": {
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 64,
+            "dimensions": [
+              8
+            ],
+            "ctype": "u8"
+          },
+          "lo": {
+            "offset": 8,
+            "bit_offset": 0,
+            "width_bits": 22,
+            "dimensions": [],
+            "ctype": "u32"
+          },
+          "b22": {
+            "offset": 8,
+            "bit_offset": 22,
+            "width_bits": 1,
+            "dimensions": [],
+            "ctype": "u32"
+          }
+        }
+      },
+      "R": {
+        "size": 20,
+        "alignment": 2,
+        "fields": {
+          "pad0": {
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [
+              4
+            ],
+            "ctype": "u8"
+          },
+          "h4": {
+            "offset": 4,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "dimensions": [],
+            "ctype": "s16"
+          },
+          "h6": {
+            "offset": 6,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "dimensions": [],
+            "ctype": "s16"
+          },
+          "h8": {
+            "offset": 8,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "dimensions": [],
+            "ctype": "u16"
+          },
+          "ha": {
+            "offset": 10,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "dimensions": [],
+            "ctype": "u16"
+          },
+          "hc": {
+            "offset": 12,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "dimensions": [],
+            "ctype": "s16"
+          },
+          "he": {
+            "offset": 14,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "dimensions": [],
+            "ctype": "s16"
+          },
+          "h10": {
+            "offset": 16,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "dimensions": [],
+            "ctype": "u16"
+          },
+          "h12": {
+            "offset": 18,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "dimensions": [],
+            "ctype": "u16"
+          }
+        }
+      },
+      "Q": {
+        "size": 13,
+        "alignment": 1,
+        "fields": {
+          "b0": {
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "dimensions": [],
+            "ctype": "u8"
+          },
+          "pad1": {
+            "offset": 1,
+            "bit_offset": 0,
+            "width_bits": 56,
+            "dimensions": [
+              7
+            ],
+            "ctype": "u8"
+          },
+          "b8": {
+            "offset": 8,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "dimensions": [],
+            "ctype": "u8"
+          },
+          "b9": {
+            "offset": 9,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "dimensions": [],
+            "ctype": "u8"
+          },
+          "ba": {
+            "offset": 10,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "dimensions": [],
+            "ctype": "u8"
+          },
+          "bb": {
+            "offset": 11,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "dimensions": [],
+            "ctype": "u8"
+          },
+          "bc": {
+            "offset": 12,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "dimensions": [],
+            "ctype": "u8"
+          }
+        }
+      },
+      "GP": {
+        "size": 117,
+        "alignment": 1,
+        "fields": {
+          "pad0": {
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 928,
+            "dimensions": [
+              116
+            ],
+            "ctype": "u8"
+          },
+          "tab": {
+            "offset": 116,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "dimensions": [
+              1
+            ],
+            "ctype": "s8"
+          }
+        }
+      },
+      "Ent": {
+        "size": 84,
+        "alignment": 1,
+        "fields": {
+          "pad": {
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 672,
+            "dimensions": [
+              84
+            ],
+            "ctype": "u8"
+          }
+        }
+      },
+      "G.w": {
+        "size": 8,
+        "alignment": 2,
+        "fields": {
+          "h0": {
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "dimensions": [],
+            "ctype": "s16"
+          },
+          "h2": {
+            "offset": 2,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "dimensions": [],
+            "ctype": "s16"
+          },
+          "h4": {
+            "offset": 4,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "dimensions": [],
+            "ctype": "u16"
+          },
+          "h6": {
+            "offset": 6,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "dimensions": [],
+            "ctype": "u16"
+          }
+        }
+      },
+      "G": {
+        "size": 260,
+        "alignment": 4,
+        "fields": {
+          "pad0": {
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 224,
+            "dimensions": [
+              28
+            ],
+            "ctype": "u8"
+          },
+          "f1c": {
+            "offset": 28,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "u32"
+          },
+          "pad1": {
+            "offset": 32,
+            "bit_offset": 0,
+            "width_bits": 384,
+            "dimensions": [
+              48
+            ],
+            "ctype": "u8"
+          },
+          "b50": {
+            "offset": 80,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "dimensions": [],
+            "ctype": "u8"
+          },
+          "b51": {
+            "offset": 81,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "dimensions": [],
+            "ctype": "u8"
+          },
+          "b52": {
+            "offset": 82,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "dimensions": [],
+            "ctype": "u8"
+          },
+          "b53": {
+            "offset": 83,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "dimensions": [],
+            "ctype": "u8"
+          },
+          "w": {
+            "offset": 84,
+            "bit_offset": 0,
+            "width_bits": 64,
+            "dimensions": [
+              1
+            ],
+            "ctype": "G.w"
+          },
+          "pad2": {
+            "offset": 92,
+            "bit_offset": 0,
+            "width_bits": 1312,
+            "dimensions": [
+              164
+            ],
+            "ctype": "u8"
+          },
+          "f100": {
+            "offset": 256,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "s32"
+          }
+        }
+      },
+      "Obj": {
+        "size": 36,
+        "alignment": 1,
+        "fields": {
+          "pad": {
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 288,
+            "dimensions": [
+              36
+            ],
+            "ctype": "u8"
+          }
+        }
+      }
+    },
+    "WorldMapMini_RebuildDetailContent": {
+      "BG": {
+        "size": 40,
+        "alignment": 4,
+        "fields": {
+          "pad0": {
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 160,
+            "dimensions": [
+              20
+            ],
+            "ctype": "u8"
+          },
+          "f14": {
+            "offset": 20,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "s32"
+          },
+          "f18": {
+            "offset": 24,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "u16 *"
+          },
+          "pad1c": {
+            "offset": 28,
+            "bit_offset": 0,
+            "width_bits": 96,
+            "dimensions": [
+              12
+            ],
+            "ctype": "u8"
+          }
+        }
+      },
+      "G": {
+        "size": 1492,
+        "alignment": 4,
+        "fields": {
+          "pad0": {
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 2048,
+            "dimensions": [
+              256
+            ],
+            "ctype": "u8"
+          },
+          "f100": {
+            "offset": 256,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "s32"
+          },
+          "pad104": {
+            "offset": 260,
+            "bit_offset": 0,
+            "width_bits": 7264,
+            "dimensions": [
+              908
+            ],
+            "ctype": "u8"
+          },
+          "bg": {
+            "offset": 1168,
+            "bit_offset": 0,
+            "width_bits": 960,
+            "dimensions": [
+              3
+            ],
+            "ctype": "BG"
+          },
+          "pad508": {
+            "offset": 1288,
+            "bit_offset": 0,
+            "width_bits": 928,
+            "dimensions": [
+              116
+            ],
+            "ctype": "u8"
+          },
+          "f57c": {
+            "offset": 1404,
+            "bit_offset": 0,
+            "width_bits": 512,
+            "dimensions": [
+              16
+            ],
+            "ctype": "u32"
+          },
+          "f5bc": {
+            "offset": 1468,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "s32"
+          },
+          "pad5c0": {
+            "offset": 1472,
+            "bit_offset": 0,
+            "width_bits": 96,
+            "dimensions": [
+              12
+            ],
+            "ctype": "u8"
+          },
+          "f5cc": {
+            "offset": 1484,
+            "bit_offset": 0,
+            "width_bits": 64,
+            "dimensions": [
+              8
+            ],
+            "ctype": "s8"
+          }
+        }
+      },
+      "W": {
+        "size": 157,
+        "alignment": 1,
+        "fields": {
+          "pad0": {
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 1248,
+            "dimensions": [
+              156
+            ],
+            "ctype": "u8"
+          },
+          "b0": {
+            "offset": 156,
+            "bit_offset": 0,
+            "width_bits": 1,
+            "dimensions": [],
+            "ctype": "u8"
+          }
+        }
+      }
+    },
+    "WorldMapMini_Cleanup": {
+      "CB": {
+        "size": 16,
+        "alignment": 4,
+        "fields": {
+          "pad": {
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 96,
+            "dimensions": [
+              12
+            ],
+            "ctype": "u8"
+          },
+          "f": {
+            "offset": 12,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "void (*)(s32)"
+          }
+        }
+      },
+      "G": {
+        "size": 1484,
+        "alignment": 4,
+        "fields": {
+          "f0": {
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "s32"
+          },
+          "f4": {
+            "offset": 4,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "s32"
+          },
+          "f8": {
+            "offset": 8,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "s32"
+          },
+          "fc": {
+            "offset": 12,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "s32"
+          },
+          "f10": {
+            "offset": 16,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "s32"
+          },
+          "f14": {
+            "offset": 20,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "s32"
+          },
+          "f18": {
+            "offset": 24,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "s32"
+          },
+          "f1c": {
+            "offset": 28,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "s32"
+          },
+          "f20": {
+            "offset": 32,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "s32"
+          },
+          "f24": {
+            "offset": 36,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "s32"
+          },
+          "pad28": {
+            "offset": 40,
+            "bit_offset": 0,
+            "width_bits": 1696,
+            "dimensions": [
+              212
+            ],
+            "ctype": "u8"
+          },
+          "sfc": {
+            "offset": 252,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "dimensions": [],
+            "ctype": "s16"
+          },
+          "pad_fe": {
+            "offset": 254,
+            "bit_offset": 0,
+            "width_bits": 80,
+            "dimensions": [
+              10
+            ],
+            "ctype": "u8"
+          },
+          "f108": {
+            "offset": 264,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "s32"
+          },
+          "pad10c": {
+            "offset": 268,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [
+              4
+            ],
+            "ctype": "u8"
+          },
+          "f110": {
+            "offset": 272,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "s32"
+          },
+          "pad114": {
+            "offset": 276,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [
+              4
+            ],
+            "ctype": "u8"
+          },
+          "e": {
+            "offset": 280,
+            "bit_offset": 0,
+            "width_bits": 2432,
+            "dimensions": [
+              4,
+              76
+            ],
+            "ctype": "u8"
+          },
+          "pad_e": {
+            "offset": 584,
+            "bit_offset": 0,
+            "width_bits": 5952,
+            "dimensions": [
+              744
+            ],
+            "ctype": "u8"
+          },
+          "f530": {
+            "offset": 1328,
+            "bit_offset": 0,
+            "width_bits": 1152,
+            "dimensions": [
+              144
+            ],
+            "ctype": "u8"
+          },
+          "f5c0": {
+            "offset": 1472,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "s32"
+          },
+          "f5c4": {
+            "offset": 1476,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "s32"
+          },
+          "f5c8": {
+            "offset": 1480,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "s32"
+          }
+        }
+      }
+    },
+    "WorldMapMini_Run": {
+      "CB": {
+        "size": 16,
+        "alignment": 4,
+        "fields": {
+          "pad": {
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 96,
+            "dimensions": [
+              12
+            ],
+            "ctype": "u8"
+          },
+          "f": {
+            "offset": 12,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "dimensions": [],
+            "ctype": "void (*)(s32)"
+          }
+        }
+      }
+    }
+  },
+  "all_observations_exact": true,
+  "pin_checks": [
+    {
+      "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/current/receipt.json",
+      "sha256": "62838adfc8e4f18ed0a1b6dc8c898fd739808ce45e0e4700a55c58cc3465591f",
+      "bytes": 3753
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/primary_scope_history.json",
+      "sha256": "f279d9543d7656fcadcabc3609b36597b156fa434e745b48ea7f711860661a84",
+      "bytes": 7625
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/current/receipt.json",
+      "sha256": "62838adfc8e4f18ed0a1b6dc8c898fd739808ce45e0e4700a55c58cc3465591f",
+      "bytes": 3753
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/independent_b1/source_projection.json",
+      "sha256": "d81023648a1f46dd2eddf50f167399d7eec2779d688f907df70f5de9d451c969",
+      "bytes": 1644687
+    },
+    {
+      "path": "src/ov006/WorldMapMini_QueueSubBgGraphicsAndWait.c",
+      "sha256": "3b61fa0614991b9d89c0fb98a24bfedc4037c3e5ce3f9a452106b1fbf7d18971",
+      "bytes": 1230
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/baseline/src/ov006/func_ov006_02133e00.c",
+      "sha256": "f9b305c26e7e62d9b9012ef3d9fd5ef41cf4e48c89c30782974088a0e8519953",
+      "bytes": 1211
+    },
+    {
+      "path": "src/ov006/WorldMapMini_HandleAreaInfoWindowMessage.c",
+      "sha256": "648b52bc8740669af9eff4876fa91c76cbd998dc56d0ceb401aea24ee66c50f8",
+      "bytes": 2650
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/baseline/src/ov006/func_ov006_021330c4.c",
+      "sha256": "e58fa0fe5b045b292c7963593273a81878ab5098afd1d6ed91b37efd9cbac69f",
+      "bytes": 2629
+    },
+    {
+      "path": "src/ov006/WorldMapMini_DrawSprites.c",
+      "sha256": "1206e23c1234da3b51edb5ad7987bbf45deb71bc2017a52ef9317976a1c6750f",
+      "bytes": 1047
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/baseline/src/ov006/func_ov006_021335b4.c",
+      "sha256": "d9db838c76f46ccbd7d33e2b11543df8e9f4f841cba98ffac1cc5803674aaf30",
+      "bytes": 1042
+    },
+    {
+      "path": "src/ov006/WorldMapMini_CreateTileText.c",
+      "sha256": "cabe48a249c1ad6270fbea6bcbc7f8ed102c3a333e5b36ab384039250e730aba",
+      "bytes": 810
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/baseline/src/ov006/func_ov006_021343a8.c",
+      "sha256": "a822f60bf474c2e58709ed2f87d7cca8b2b8d1a851ac26f3d3683b945dcfb4aa",
+      "bytes": 802
+    },
+    {
+      "path": "src/ov006/WorldMapMini_CreateTileTextWithCenterFlag.c",
+      "sha256": "33596a4e623eb1a45720f32b347d1eb05510b72b67b5f55388411fba55036650",
+      "bytes": 807
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/baseline/src/ov006/func_ov006_021344fc.c",
+      "sha256": "262ea6f16884169b8292c674cc990ab9d0aa3ecf2f9c1f8189c0280384090922",
+      "bytes": 785
+    },
+    {
+      "path": "src/ov006/WorldMapMini_LoadDetailItemIconTiles.c",
+      "sha256": "ca744e85553b822d5fd830dee3cd6474e6c3e501396d22e96003a3ee2f429912",
+      "bytes": 1478
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/baseline/src/ov006/func_ov006_02134d80.c",
+      "sha256": "a0382c5b3d71ec2b418b2f7a9e142acae5b3385c20c1a6507d81c8a49922a141",
+      "bytes": 1461
+    },
+    {
+      "path": "src/ov006/WorldMapMini_BeginSubBgGraphicsLoad.c",
+      "sha256": "4653d903ec3d0eff8629782adc3464b5556eb6a506d08ab4ecce38f785e9f13e",
+      "bytes": 1808
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/baseline/src/ov006/func_ov006_02133be8.c",
+      "sha256": "9a5a220f26772e0037ddd31445769c96e6b84d01ba0d9ca0da66183d659c808e",
+      "bytes": 1792
+    },
+    {
+      "path": "src/ov006/WorldMapMini_UpdateEffectTransformsAndSprites.c",
+      "sha256": "0619cc95da4df5fadbc0250269d0c0749e7a9a49b014e6b970f6529ebe3474c4",
+      "bytes": 1115
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/baseline/src/ov006/func_ov006_02135ce8.c",
+      "sha256": "91111181aafef21a97470f2ef983829ba0e43d315abe9b15a88676be34820273",
+      "bytes": 1079
+    },
+    {
+      "path": "src/ov006/WorldMapMini_HandleCursorInput.c",
+      "sha256": "9d0daef9c9f08e88759413d6a1a1eb0ff9e3c7760bbd79bd8a7922e20111f09e",
+      "bytes": 3311
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/baseline/src/ov006/func_ov006_02135db8.c",
+      "sha256": "16720171edee14e0c7789802137c9bfcbbbd1d936db2ca363ddd3dd875e653f9",
+      "bytes": 3294
+    },
+    {
+      "path": "src/ov006/WorldMapMini_DestroyDetailTextObjects.c",
+      "sha256": "d522eff45cd468414e2b9c4d468eef4a6db2f15b6654c042c6a2091a2426b91b",
+      "bytes": 464
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/baseline/src/ov006/func_ov006_02133f20.c",
+      "sha256": "0b1c60213463be05790726b8cc1d161e0aa242443126e9478c600d882c3e9570",
+      "bytes": 446
+    },
+    {
+      "path": "src/ov006/WorldMapMini_UpdateAreaText.c",
+      "sha256": "bc5a8c6c38c9e2096c2ec1b96074b10c1d7a9405e3f2216f76a5a39ae6802a46",
+      "bytes": 2740
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/baseline/src/ov006/func_ov006_0213399c.c",
+      "sha256": "2584b85efbf473d322d6aa88470cc90d6db8d24dc76fe514e802edb4d0a59b8e",
+      "bytes": 2732
+    },
+    {
+      "path": "src/ov006/WorldMapMini_UpdateAreaIndicatorVisuals.c",
+      "sha256": "18ae0228570bf8135ba61583be1d7cd50a0facefc6c6590a79ae1a74ec77dcc2",
+      "bytes": 1153
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/baseline/src/ov006/func_ov006_02133470.c",
+      "sha256": "e6c0f830a29c96e222180e3ab2b7b62933ebdd2d1ee6b32cdbf9d864990c6791",
+      "bytes": 1133
+    },
+    {
+      "path": "src/ov006/WorldMapMini_UpdateAreaElementVisuals.c",
+      "sha256": "32894d76a405f373acae78b6557b6449f789df91604ea4668259a2db1ce32ec6",
+      "bytes": 2061
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/baseline/src/ov006/func_ov006_021332b4.c",
+      "sha256": "2c2b8bce9cf6abab669fb19e2b14e6f21de5a23d7f64d45ad2ff3f27a4c25c9b",
+      "bytes": 2043
+    },
+    {
+      "path": "src/ov006/WorldMapMini_AllocateEffectSlot.c",
+      "sha256": "5ead8f05429b7b9bf92382a91994023fc7fa18aa181b1c10306d086d2ea770f9",
+      "bytes": 607
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/baseline/src/ov006/func_ov006_02132fc0.c",
+      "sha256": "3356ce24a31c594ff3b29ca32bb47e99d29514340e1defd6eee1401386b083ba",
+      "bytes": 595
+    },
+    {
+      "path": "src/ov006/WorldMapMini_GetAreaAt.c",
+      "sha256": "95a5d426621dfada5798a4fdd14dd5c6fd38ea0546c0938b9a7570aeba693afb",
+      "bytes": 611
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/baseline/src/ov006/func_ov006_02135c48.c",
+      "sha256": "3245977fdecd421bbf41ee96f8a93bcdc0534dae7250111f30a964c568196126",
+      "bytes": 608
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/prior_receiver_sources/src/main/MenuGraphics_BeginResourceLoad.c",
+      "sha256": "3e4f99d2bfba592230caf1185b56d71417f4d5515ea3f0bb3b926f87faaafe00",
+      "bytes": 941
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/prior_receiver_authority/build/research/names/naming-pass1/main_ranked_expanded_01/004_api_receivers/receipt.json",
+      "sha256": "0cd087e065424ed33a53558680d2c22cffee5c33d0929292a631d7e03a0b2db9",
+      "bytes": 4660
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/prior_receiver_sources/src/main/MenuGraphics_FinishResourceLoad.c",
+      "sha256": "40a7c803897dff4eca47bab29aac41265217ef450391ad02f745620e5e173b02",
+      "bytes": 837
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/prior_receiver_authority/build/research/names/naming-pass1/main_ranked_expanded_01/004_api_receivers/receipt.json",
+      "sha256": "0cd087e065424ed33a53558680d2c22cffee5c33d0929292a631d7e03a0b2db9",
+      "bytes": 4660
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/prior_receiver_sources/src/main/MenuGraphics_FinishCharacterLoad.c",
+      "sha256": "21db7228169398e85ca8360b9335b7f34d7357557aa9b1fb1076d27971d21204",
+      "bytes": 1632
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/prior_receiver_authority/build/research/names/naming-pass1/main_ranked_expanded_01/004_api_receivers/receipt.json",
+      "sha256": "0cd087e065424ed33a53558680d2c22cffee5c33d0929292a631d7e03a0b2db9",
+      "bytes": 4660
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/prior_receiver_sources/src/main/MenuGraphics_FinishTilemapLoad.c",
+      "sha256": "f6bb1ecbc612f3cd7b74d8b30e152a5386f319557d08cee7a8f971f1b466ee4d",
+      "bytes": 1264
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/prior_receiver_authority/build/research/names/naming-pass1/main_ranked_expanded_01/004_api_receivers/receipt.json",
+      "sha256": "0cd087e065424ed33a53558680d2c22cffee5c33d0929292a631d7e03a0b2db9",
+      "bytes": 4660
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/prior_receiver_sources/src/main/MenuGraphics_FinishSpriteLoad.c",
+      "sha256": "ece52f07ffea53a8e5457f0669fe16fc86cff33362ec5304007bb164d07e6e91",
+      "bytes": 2932
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/prior_receiver_authority/build/research/names/naming-pass1/main_ranked_expanded_01/004_api_receivers/receipt.json",
+      "sha256": "0cd087e065424ed33a53558680d2c22cffee5c33d0929292a631d7e03a0b2db9",
+      "bytes": 4660
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/palette_receiver/receipt.json",
+      "sha256": "249db71ef91bb7f32f4e3af44c7af7a3a873e45ea77cc16725569a895ed302f1",
+      "bytes": 610
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/visibility_receiver/receipt.json",
+      "sha256": "12093de031b168412ea752a12e6dc238046d44eac210af0eb50ee8cc69a72947",
+      "bytes": 670
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/palette_receiver_reuse.json",
+      "sha256": "30db09b7a2f0a2dce44ad01c75126c5854988c9523ff97a1c95a5c35fbd8bae8",
+      "bytes": 715
+    },
+    {
+      "path": "src/main/UiObj_SetRect.c",
+      "sha256": "409277d2499464e86d2878c965a46208baed2ad05d9769b0e5db00978ddde42d",
+      "bytes": 408
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/independent_b1/additional_exact_receiver_reuse.json",
+      "sha256": "07dd197300ad76b86921b06628d05fd70ee238397cc9028024d4cdbe38cc3c9b",
+      "bytes": 2645
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_lifecycle_scope_03/second_receivers/receipt.json",
+      "sha256": "30ca456a472fde62313b994164752e47279f4f35246219c3b689d0e08b0a8684",
+      "bytes": 1080
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/primary_scope_history.json",
+      "sha256": "f279d9543d7656fcadcabc3609b36597b156fa434e745b48ea7f711860661a84",
+      "bytes": 7625
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/map02.tsv",
+      "sha256": "f04f0a6a1b2302cc61f5f936af7f50b23dbe08949a804b7ce6a6e7384f236835",
+      "bytes": 35416
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/semantic_plan02.json",
+      "sha256": "1627ca476536a95759d2f6e8511526221f51a3ce3de7fcdd684b8f878118b195",
+      "bytes": 100217
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/field_spans02.json",
+      "sha256": "9fb81349a50f5adf8168f1da66997b5c61b3154ed081838a47f03f2380e91179",
+      "bytes": 80507
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/declaration_accounting02.json",
+      "sha256": "00d38b43bae4cd4a852ecd17fe8a5c0c9f40d848ecf6644f091c4b44eb625107",
+      "bytes": 117501
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/macro_and_tag_closure.json",
+      "sha256": "612e330f6330cd8a19550cf23259381e605d70455163300b8bd3e92131b30664",
+      "bytes": 5034
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/initial_capture.json",
+      "sha256": "c22c2063b5fb3d1d55c18f842c7dfda211690f299391822eb3b3acea8f87bd1e",
+      "bytes": 4064
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/support_reuse.json",
+      "sha256": "8d3bbbee23647b7d03dc916fb6fceb076dd078c00a19791949128e23edd4bd02",
+      "bytes": 26120
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/prior_global_reason_precision.json",
+      "sha256": "bc877eac11d1da14152c927eec73721fc3b524f7824da4b3662ce69c01cec218",
+      "bytes": 1588
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/whole_storage_closure02.json",
+      "sha256": "a2fb581a2eb5510906446907c93ece28d294021bfa7ee49068d8ce932d11b0b1",
+      "bytes": 3941
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/early_component.json",
+      "sha256": "3be38a2890deed2caa1cf9e67160053187b16e6afecaa5e6026c34504f284d53",
+      "bytes": 2326
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/map.tsv",
+      "sha256": "2d3631165f3fe7e5c37aa9ce9950fd85e0e8e1477ad471325efdbf86a5fa1fb9",
+      "bytes": 34697
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/semantic_plan.json",
+      "sha256": "723756cac39ef05de1a7a1f10f53a701500cf1307b065c9939aadad2785942e1",
+      "bytes": 98212
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/map02.tsv",
+      "sha256": "f04f0a6a1b2302cc61f5f936af7f50b23dbe08949a804b7ce6a6e7384f236835",
+      "bytes": 35416
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/support_reuse.json",
+      "sha256": "8d3bbbee23647b7d03dc916fb6fceb076dd078c00a19791949128e23edd4bd02",
+      "bytes": 26120
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/early_out.tsv",
+      "sha256": "ffe7bcc498b996ddd889e80355384b78ffdb9717401d4e8a489b88f61e16d48f",
+      "bytes": 16003
+    },
+    {
+      "path": "src/main/MenuGraphics_FinishTilemapLoad.c",
+      "sha256": "f6bb1ecbc612f3cd7b74d8b30e152a5386f319557d08cee7a8f971f1b466ee4d",
+      "bytes": 1264
+    },
+    {
+      "path": "src/ov006/WorldMapMini_RebuildDetailContent.c",
+      "sha256": "aa2f34fa843d7fb2c76e0040d57fdca48e97573eb351cb592dcb527b00bbd92d",
+      "bytes": 6710
+    }
+  ],
+  "macro_definition_count": 0,
+  "header_macro_definition_count": 4,
+  "free_private_type_captures": 0,
+  "precision": {
+    "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/independent_review8/semantic_precision.json",
+    "sha256": "608864de63b40fb90c4bc7ffe0503e4ad2d45b34e7cdaf83fc8f9b4c4c894c94",
+    "bytes": 2039
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/independent_review8/early_report.md",
+    "sha256": "50c9cc3a2371cc049e99cbd796985950432a0761358e5fb135904890e334b3fd",
+    "bytes": 1517
+  },
+  "compiler_native_Git_cache_production_actions": 0
+}

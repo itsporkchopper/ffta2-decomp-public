@@ -1,0 +1,3320 @@
+{
+  "status": "PASS_INDEPENDENT_SOURCE_DECLARATION_MEMBER_TYPE_AND_LEXICAL_SCOPE_RECONSTRUCTION",
+  "map": {
+    "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/map02.tsv",
+    "sha256": "f04f0a6a1b2302cc61f5f936af7f50b23dbe08949a804b7ce6a6e7384f236835",
+    "bytes": 35416
+  },
+  "original136": {
+    "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/author_b1/map.tsv",
+    "sha256": "2d3631165f3fe7e5c37aa9ce9950fd85e0e8e1477ad471325efdbf86a5fa1fb9",
+    "bytes": 34697
+  },
+  "root_check_receipt": {
+    "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/root_check/receipt.json",
+    "sha256": "5c3a7268df5ea0967dadeb7fd7057f9bf12626a1cdc623b0fc1d6f40291aa52a",
+    "bytes": 2263
+  },
+  "root_log": {
+    "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/root_check/rebind.log",
+    "sha256": "940cd7addb2c525ce9e72aff199b9a3a3692f78890ef9e4604bdaba29474cb09",
+    "bytes": 77
+  },
+  "files": [
+    {
+      "owner": "WorldMapMini_Initialize",
+      "base": {
+        "path": "src/ov006/WorldMapMini_Initialize.c",
+        "sha256": "db16338390883acffcf22c176b09662039353cae15eca8db94a79594ce984187",
+        "bytes": 11695
+      },
+      "scratch_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov006_world_map_overview_scope_01/root_check/scratch/ov006/WorldMapMini_Initialize.c",
+      "scratch_sha256": "c665110498975a06b862ecab65c9647e0a9abe8745eb78c834bdd85a37c4b2c7",
+      "edits": [
+        {
+          "byte": 35,
+          "old": "CB",
+          "new": "WorldMapMiniTaskContext",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 68,
+          "old": "f",
+          "new": "yieldCallback",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 79,
+          "old": "CB",
+          "new": "WorldMapMiniTaskContext",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 99,
+          "old": "H",
+          "new": "WorldMapMiniFileEntryView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 129,
+          "old": "f10",
+          "new": "dataAddress",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 136,
+          "old": "H",
+          "new": "WorldMapMiniFileEntryView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 155,
+          "old": "G",
+          "new": "WorldMapMiniInitStateView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 179,
+          "old": "fc",
+          "new": "projectionTaskId",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 193,
+          "old": "f18",
+          "new": "systemLayoutId",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 198,
+          "old": "f1c",
+          "new": "mapLayoutId",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 211,
+          "old": "f20",
+          "new": "baseWindowId",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 216,
+          "old": "f24",
+          "new": "areaMapWindowId",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 221,
+          "old": "f28",
+          "new": "foundation4bitTextureId",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 234,
+          "old": "f2c",
+          "new": "cursorEffect",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 247,
+          "old": "f30",
+          "new": "notRuleFileDataAddress",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 252,
+          "old": "f34",
+          "new": "notRuleFileBytes",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 257,
+          "old": "f38",
+          "new": "notRuleSelectedFileDataAddress",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 262,
+          "old": "f3c",
+          "new": "notRuleSelectedFileBytes",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 267,
+          "old": "f40",
+          "new": "ruleFileDataAddress",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 272,
+          "old": "f44",
+          "new": "ruleFileBytes",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 277,
+          "old": "f48",
+          "new": "ruleSelectedFileDataAddress",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 282,
+          "old": "f4c",
+          "new": "ruleSelectedFileBytes",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 294,
+          "old": "f50",
+          "new": "notRuleResourceSlot",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 299,
+          "old": "f51",
+          "new": "notRuleSelectedResourceSlot",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 304,
+          "old": "f52",
+          "new": "ruleResourceSlot",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 309,
+          "old": "f53",
+          "new": "ruleSelectedResourceSlot",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 349,
+          "old": "sfc",
+          "new": "hoverTextId",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 380,
+          "old": "f100",
+          "new": "areaGroupIndex",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 424,
+          "old": "f108",
+          "new": "miniWorldDataAddress",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 466,
+          "old": "f110",
+          "new": "areaInfoWindowId",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 480,
+          "old": "f114",
+          "new": "firstGroupRecordAddress",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 493,
+          "old": "pad118",
+          "new": "effectSlotStorage",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 530,
+          "old": "f24c",
+          "new": "hoverAreaId",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 536,
+          "old": "f250",
+          "new": "cachedHoverAreaId",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 542,
+          "old": "f254",
+          "new": "cachedInfoAreaId",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 548,
+          "old": "f258",
+          "new": "lastInputAreaId",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 554,
+          "old": "f25c",
+          "new": "hoverSoundPrimed",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 604,
+          "old": "f484",
+          "new": "subBgCharacterData",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 647,
+          "old": "f530",
+          "new": "subObjSpriteResource",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 667,
+          "old": "f558",
+          "new": "subObjPaletteResource",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 714,
+          "old": "f5c0",
+          "new": "characterRegionBackup",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 721,
+          "old": "f5c4",
+          "new": "characterPrefixBackup",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 728,
+          "old": "f5c8",
+          "new": "nextCharacterPrefixBackup",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 736,
+          "old": "G",
+          "new": "WorldMapMiniInitStateView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 798,
+          "old": "G",
+          "new": "WorldMapMiniInitStateView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 2602,
+          "old": "CB",
+          "new": "WorldMapMiniTaskContext",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 2789,
+          "old": "H",
+          "new": "WorldMapMiniFileEntryView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 2857,
+          "old": "H",
+          "new": "WorldMapMiniFileEntryView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 2930,
+          "old": "H",
+          "new": "WorldMapMiniFileEntryView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 3493,
+          "old": "CB",
+          "new": "WorldMapMiniTaskContext",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 3603,
+          "old": "CB",
+          "new": "WorldMapMiniTaskContext",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 3711,
+          "old": "CB",
+          "new": "WorldMapMiniTaskContext",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 4135,
+          "old": "CB",
+          "new": "WorldMapMiniTaskContext",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 4177,
+          "old": "CB",
+          "new": "WorldMapMiniTaskContext",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 4181,
+          "old": "a",
+          "new": "task",
+          "why": "exact selected variable declaration"
+        },
+        {
+          "byte": 4207,
+          "old": "r5",
+          "new": "miniWorldGraTextureId",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 4219,
+          "old": "sel",
+          "new": "selectedAreaId",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 4228,
+          "old": "H",
+          "new": "WorldMapMiniFileEntryView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 4231,
+          "old": "h0",
+          "new": "miniWorldFileEntry",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 4236,
+          "old": "h1",
+          "new": "notRuleFileEntry",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 4241,
+          "old": "h2",
+          "new": "notRuleSelectedFileEntry",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 4246,
+          "old": "h3",
+          "new": "ruleFileEntry",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 4251,
+          "old": "h4",
+          "new": "ruleSelectedFileEntry",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 4263,
+          "old": "p",
+          "new": "worldData",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 4288,
+          "old": "e",
+          "new": "areaRectStateBase",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 4299,
+          "old": "spr",
+          "new": "cursorEffect",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 4348,
+          "old": "a",
+          "new": "task",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 4351,
+          "old": "f",
+          "new": "yieldCallback",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 4566,
+          "old": "sfc",
+          "new": "hoverTextId",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 4595,
+          "old": "q",
+          "new": "stateWords",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 4637,
+          "old": "v0",
+          "new": "previousStateWord0",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 4642,
+          "old": "q",
+          "new": "stateWords",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 4660,
+          "old": "v1",
+          "new": "previousStateWord1",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 4665,
+          "old": "q",
+          "new": "stateWords",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 4695,
+          "old": "q",
+          "new": "stateWords",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 4751,
+          "old": "q",
+          "new": "stateWords",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 4758,
+          "old": "v0",
+          "new": "previousStateWord0",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 4770,
+          "old": "q",
+          "new": "stateWords",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 4777,
+          "old": "v1",
+          "new": "previousStateWord1",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 5332,
+          "old": "fc",
+          "new": "projectionTaskId",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 5646,
+          "old": "G",
+          "new": "WorldMapMiniInitStateView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 5649,
+          "old": "g",
+          "new": "state",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 5698,
+          "old": "g",
+          "new": "state",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 5701,
+          "old": "f530",
+          "new": "subObjSpriteResource",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 5738,
+          "old": "g",
+          "new": "state",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 5741,
+          "old": "f530",
+          "new": "subObjSpriteResource",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 5781,
+          "old": "g",
+          "new": "state",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 5784,
+          "old": "f530",
+          "new": "subObjSpriteResource",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 5866,
+          "old": "f530",
+          "new": "subObjSpriteResource",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 6246,
+          "old": "f530",
+          "new": "subObjSpriteResource",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 6359,
+          "old": "a",
+          "new": "task",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 6362,
+          "old": "f",
+          "new": "yieldCallback",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 6461,
+          "old": "f530",
+          "new": "subObjSpriteResource",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 6624,
+          "old": "f530",
+          "new": "subObjSpriteResource",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 6738,
+          "old": "a",
+          "new": "task",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 6741,
+          "old": "f",
+          "new": "yieldCallback",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 6824,
+          "old": "a",
+          "new": "task",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 6974,
+          "old": "r5",
+          "new": "miniWorldGraTextureId",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 7141,
+          "old": "f28",
+          "new": "foundation4bitTextureId",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 7387,
+          "old": "f18",
+          "new": "systemLayoutId",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 7467,
+          "old": "f1c",
+          "new": "mapLayoutId",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 7640,
+          "old": "a",
+          "new": "task",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 7643,
+          "old": "f",
+          "new": "yieldCallback",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 7664,
+          "old": "h0",
+          "new": "miniWorldFileEntry",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 7748,
+          "old": "f108",
+          "new": "miniWorldDataAddress",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 7755,
+          "old": "h0",
+          "new": "miniWorldFileEntry",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 7759,
+          "old": "f10",
+          "new": "dataAddress",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 7768,
+          "old": "h1",
+          "new": "notRuleFileEntry",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 7838,
+          "old": "h2",
+          "new": "notRuleSelectedFileEntry",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 7911,
+          "old": "h3",
+          "new": "ruleFileEntry",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 7978,
+          "old": "h4",
+          "new": "ruleSelectedFileEntry",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 8069,
+          "old": "f30",
+          "new": "notRuleFileDataAddress",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 8075,
+          "old": "h1",
+          "new": "notRuleFileEntry",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 8079,
+          "old": "f10",
+          "new": "dataAddress",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 8109,
+          "old": "f34",
+          "new": "notRuleFileBytes",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 8133,
+          "old": "h1",
+          "new": "notRuleFileEntry",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 8163,
+          "old": "f38",
+          "new": "notRuleSelectedFileDataAddress",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 8169,
+          "old": "h2",
+          "new": "notRuleSelectedFileEntry",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 8173,
+          "old": "f10",
+          "new": "dataAddress",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 8203,
+          "old": "f3c",
+          "new": "notRuleSelectedFileBytes",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 8227,
+          "old": "h2",
+          "new": "notRuleSelectedFileEntry",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 8257,
+          "old": "f40",
+          "new": "ruleFileDataAddress",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 8263,
+          "old": "h3",
+          "new": "ruleFileEntry",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 8267,
+          "old": "f10",
+          "new": "dataAddress",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 8297,
+          "old": "f44",
+          "new": "ruleFileBytes",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 8321,
+          "old": "h3",
+          "new": "ruleFileEntry",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 8351,
+          "old": "f48",
+          "new": "ruleSelectedFileDataAddress",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 8357,
+          "old": "h4",
+          "new": "ruleSelectedFileEntry",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 8361,
+          "old": "f10",
+          "new": "dataAddress",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 8391,
+          "old": "f4c",
+          "new": "ruleSelectedFileBytes",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 8415,
+          "old": "h4",
+          "new": "ruleSelectedFileEntry",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 8494,
+          "old": "a",
+          "new": "task",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 8497,
+          "old": "f",
+          "new": "yieldCallback",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 8534,
+          "old": "h0",
+          "new": "miniWorldFileEntry",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 8559,
+          "old": "h1",
+          "new": "notRuleFileEntry",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 8584,
+          "old": "h2",
+          "new": "notRuleSelectedFileEntry",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 8609,
+          "old": "h3",
+          "new": "ruleFileEntry",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 8634,
+          "old": "h4",
+          "new": "ruleSelectedFileEntry",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 8664,
+          "old": "f114",
+          "new": "firstGroupRecordAddress",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 8714,
+          "old": "f50",
+          "new": "notRuleResourceSlot",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 8734,
+          "old": "r5",
+          "new": "miniWorldGraTextureId",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 8759,
+          "old": "f30",
+          "new": "notRuleFileDataAddress",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 8785,
+          "old": "f34",
+          "new": "notRuleFileBytes",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 8816,
+          "old": "f51",
+          "new": "notRuleSelectedResourceSlot",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 8836,
+          "old": "r5",
+          "new": "miniWorldGraTextureId",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 8861,
+          "old": "f38",
+          "new": "notRuleSelectedFileDataAddress",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 8887,
+          "old": "f3c",
+          "new": "notRuleSelectedFileBytes",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 8918,
+          "old": "f52",
+          "new": "ruleResourceSlot",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 8938,
+          "old": "r5",
+          "new": "miniWorldGraTextureId",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 8963,
+          "old": "f40",
+          "new": "ruleFileDataAddress",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 8989,
+          "old": "f44",
+          "new": "ruleFileBytes",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 9020,
+          "old": "f53",
+          "new": "ruleSelectedResourceSlot",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 9040,
+          "old": "r5",
+          "new": "miniWorldGraTextureId",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 9065,
+          "old": "f48",
+          "new": "ruleSelectedFileDataAddress",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 9091,
+          "old": "f4c",
+          "new": "ruleSelectedFileBytes",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 9133,
+          "old": "r5",
+          "new": "miniWorldGraTextureId",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 9148,
+          "old": "a",
+          "new": "task",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 9151,
+          "old": "f",
+          "new": "yieldCallback",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 9202,
+          "old": "f30",
+          "new": "notRuleFileDataAddress",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 9242,
+          "old": "f38",
+          "new": "notRuleSelectedFileDataAddress",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 9282,
+          "old": "f40",
+          "new": "ruleFileDataAddress",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 9322,
+          "old": "f48",
+          "new": "ruleSelectedFileDataAddress",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 9332,
+          "old": "sel",
+          "new": "selectedAreaId",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 9374,
+          "old": "p",
+          "new": "worldData",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 9460,
+          "old": "f5c0",
+          "new": "characterRegionBackup",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 9532,
+          "old": "f5c4",
+          "new": "characterPrefixBackup",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 9603,
+          "old": "f5c8",
+          "new": "nextCharacterPrefixBackup",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 9681,
+          "old": "f5c0",
+          "new": "characterRegionBackup",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 9708,
+          "old": "f484",
+          "new": "subBgCharacterData",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 9768,
+          "old": "f5c4",
+          "new": "characterPrefixBackup",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 9795,
+          "old": "f484",
+          "new": "subBgCharacterData",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 9854,
+          "old": "f5c8",
+          "new": "nextCharacterPrefixBackup",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 9881,
+          "old": "f484",
+          "new": "subBgCharacterData",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 9933,
+          "old": "f100",
+          "new": "areaGroupIndex",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 9954,
+          "old": "sel",
+          "new": "selectedAreaId",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 9992,
+          "old": "p",
+          "new": "worldData",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 10017,
+          "old": "f100",
+          "new": "areaGroupIndex",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 10060,
+          "old": "sel",
+          "new": "selectedAreaId",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 10073,
+          "old": "sel",
+          "new": "selectedAreaId",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 10106,
+          "old": "sel",
+          "new": "selectedAreaId",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 10142,
+          "old": "f24c",
+          "new": "hoverAreaId",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 10177,
+          "old": "f250",
+          "new": "cachedHoverAreaId",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 10213,
+          "old": "f254",
+          "new": "cachedInfoAreaId",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 10249,
+          "old": "f258",
+          "new": "lastInputAreaId",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 10285,
+          "old": "f25c",
+          "new": "hoverSoundPrimed",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 10320,
+          "old": "f20",
+          "new": "baseWindowId",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 10415,
+          "old": "f24",
+          "new": "areaMapWindowId",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 10507,
+          "old": "f110",
+          "new": "areaInfoWindowId",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 10663,
+          "old": "a",
+          "new": "task",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 10784,
+          "old": "a",
+          "new": "task",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 10925,
+          "old": "a",
+          "new": "task",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 10980,
+          "old": "a",
+          "new": "task",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 10983,
+          "old": "f",
+          "new": "yieldCallback",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 11016,
+          "old": "e",
+          "new": "areaRectStateBase",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 11072,
+          "old": "e",
+          "new": "areaRectStateBase",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 11093,
+          "old": "e",
+          "new": "areaRectStateBase",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 11125,
+          "old": "e",
+          "new": "areaRectStateBase",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 11146,
+          "old": "e",
+          "new": "areaRectStateBase",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 11308,
+          "old": "spr",
+          "new": "cursorEffect",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 11374,
+          "old": "f2c",
+          "new": "cursorEffect",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 11380,
+          "old": "spr",
+          "new": "cursorEffect",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 11398,
+          "old": "spr",
+          "new": "cursorEffect",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 11428,
+          "old": "spr",
+          "new": "cursorEffect",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 11458,
+          "old": "spr",
+          "new": "cursorEffect",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 11488,
+          "old": "spr",
+          "new": "cursorEffect",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 11516,
+          "old": "spr",
+          "new": "cursorEffect",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 11525,
+          "old": "spr",
+          "new": "cursorEffect",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 11565,
+          "old": "spr",
+          "new": "cursorEffect",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 11622,
+          "old": "a",
+          "new": "task",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 11625,
+          "old": "f",
+          "new": "yieldCallback",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 11686,
+          "old": "a",
+          "new": "task",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        }
+      ],
+      "changed_tokens": 211,
+      "exact_reconstruction": true,
+      "exact_inverse": true,
+      "all_nonidentifier_bytes_exact": true
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "base": {
+        "path": "src/ov006/WorldMapMini_HandleAreaMapMessage.c",
+        "sha256": "c51f5a0803916a72faf848fe88e072a3185f444f8dd5d423c5d7ed9fd37d0206",
+        "bytes": 5174
+      },
+      "scratch_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov006_world_map_overview_scope_01/root_check/scratch/ov006/WorldMapMini_HandleAreaMapMessage.c",
+      "scratch_sha256": "d0e892b3f64791ab47c5686275f4f2813028dd1884b8c941204534eb2ab88335",
+      "edits": [
+        {
+          "byte": 124,
+          "old": "F",
+          "new": "WorldMapMiniAreaElementView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 169,
+          "old": "b22",
+          "new": "visible",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 180,
+          "old": "F",
+          "new": "WorldMapMiniAreaElementView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 198,
+          "old": "R",
+          "new": "WorldMapMiniLayoutGeometryView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 222,
+          "old": "h4",
+          "new": "layoutX",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 226,
+          "old": "h6",
+          "new": "layoutY",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 234,
+          "old": "h8",
+          "new": "layoutWidth",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 238,
+          "old": "ha",
+          "new": "layoutHeight",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 250,
+          "old": "hc",
+          "new": "elementX",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 254,
+          "old": "he",
+          "new": "elementY",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 262,
+          "old": "h10",
+          "new": "elementWidth",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 267,
+          "old": "h12",
+          "new": "elementHeight",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 274,
+          "old": "R",
+          "new": "WorldMapMiniLayoutGeometryView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 292,
+          "old": "Q",
+          "new": "WorldMapMiniAreaGroupRecordView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 330,
+          "old": "b8",
+          "new": "firstAreaId",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 334,
+          "old": "b9",
+          "new": "secondAreaId",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 338,
+          "old": "ba",
+          "new": "thirdAreaId",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 342,
+          "old": "bb",
+          "new": "fourthAreaId",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 346,
+          "old": "bc",
+          "new": "fifthAreaId",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 352,
+          "old": "Q",
+          "new": "WorldMapMiniAreaGroupRecordView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 370,
+          "old": "GP",
+          "new": "WorldMapMiniAreaGroupSourceView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 401,
+          "old": "tab",
+          "new": "areaGroupSlotPrefix",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 411,
+          "old": "GP",
+          "new": "WorldMapMiniAreaGroupSourceView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 476,
+          "old": "G",
+          "new": "WorldMapMiniAreaMapStateView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 541,
+          "old": "b50",
+          "new": "notRuleResourceSlot",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 546,
+          "old": "b51",
+          "new": "notRuleSelectedResourceSlot",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 551,
+          "old": "b52",
+          "new": "ruleResourceSlot",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 556,
+          "old": "b53",
+          "new": "ruleSelectedResourceSlot",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 578,
+          "old": "h0",
+          "new": "x",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 582,
+          "old": "h2",
+          "new": "y",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 590,
+          "old": "h4",
+          "new": "width",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 594,
+          "old": "h6",
+          "new": "height",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 600,
+          "old": "w",
+          "new": "areaRectPrefix",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 641,
+          "old": "f100",
+          "new": "areaGroupIndex",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 649,
+          "old": "G",
+          "new": "WorldMapMiniAreaMapStateView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 667,
+          "old": "Obj",
+          "new": "WorldMapMiniAreaMapObjectView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 693,
+          "old": "Obj",
+          "new": "WorldMapMiniAreaMapObjectView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 706,
+          "old": "G",
+          "new": "WorldMapMiniAreaMapStateView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 794,
+          "old": "GP",
+          "new": "WorldMapMiniAreaGroupSourceView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 826,
+          "old": "R",
+          "new": "WorldMapMiniLayoutGeometryView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 874,
+          "old": "Obj",
+          "new": "WorldMapMiniAreaMapObjectView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 908,
+          "old": "Obj",
+          "new": "WorldMapMiniAreaMapObjectView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 970,
+          "old": "Obj",
+          "new": "WorldMapMiniAreaMapObjectView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 1070,
+          "old": "R",
+          "new": "WorldMapMiniLayoutGeometryView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 1187,
+          "old": "Obj",
+          "new": "WorldMapMiniAreaMapObjectView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 1339,
+          "old": "Q",
+          "new": "WorldMapMiniAreaGroupRecordView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 1419,
+          "old": "Obj",
+          "new": "WorldMapMiniAreaMapObjectView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 1482,
+          "old": "Obj",
+          "new": "WorldMapMiniAreaMapObjectView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 1522,
+          "old": "Obj",
+          "new": "WorldMapMiniAreaMapObjectView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 1574,
+          "old": "Obj",
+          "new": "WorldMapMiniAreaMapObjectView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 1590,
+          "old": "ev",
+          "new": "message",
+          "why": "exact selected variable declaration"
+        },
+        {
+          "byte": 1600,
+          "old": "GP",
+          "new": "WorldMapMiniAreaGroupSourceView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 1604,
+          "old": "d",
+          "new": "worldData",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 1611,
+          "old": "d",
+          "new": "worldData",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 1644,
+          "old": "ev",
+          "new": "message",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 1675,
+          "old": "R",
+          "new": "WorldMapMiniLayoutGeometryView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 1678,
+          "old": "r",
+          "new": "geometry",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 1695,
+          "old": "h",
+          "new": "areaElementList",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 1725,
+          "old": "t",
+          "new": "mapLayoutId",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 1792,
+          "old": "r",
+          "new": "geometry",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 1828,
+          "old": "r",
+          "new": "geometry",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 1878,
+          "old": "t",
+          "new": "mapLayoutId",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 1929,
+          "old": "r",
+          "new": "geometry",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 1932,
+          "old": "h4",
+          "new": "layoutX",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 1936,
+          "old": "r",
+          "new": "geometry",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 1939,
+          "old": "h6",
+          "new": "layoutY",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 1943,
+          "old": "r",
+          "new": "geometry",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 1946,
+          "old": "h8",
+          "new": "layoutWidth",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 1950,
+          "old": "r",
+          "new": "geometry",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 1953,
+          "old": "ha",
+          "new": "layoutHeight",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 2009,
+          "old": "h",
+          "new": "areaElementList",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 2103,
+          "old": "r",
+          "new": "geometry",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 2121,
+          "old": "h",
+          "new": "areaElementList",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 2202,
+          "old": "r",
+          "new": "geometry",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 2205,
+          "old": "hc",
+          "new": "elementX",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 2270,
+          "old": "r",
+          "new": "geometry",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 2273,
+          "old": "he",
+          "new": "elementY",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 2338,
+          "old": "r",
+          "new": "geometry",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 2341,
+          "old": "h10",
+          "new": "elementWidth",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 2407,
+          "old": "r",
+          "new": "geometry",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 2410,
+          "old": "h12",
+          "new": "elementHeight",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 2453,
+          "old": "h",
+          "new": "areaElementList",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 2633,
+          "old": "fl",
+          "new": "isAvailable",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 2649,
+          "old": "v",
+          "new": "areaId",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 2660,
+          "old": "F",
+          "new": "WorldMapMiniAreaElementView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 2663,
+          "old": "e3",
+          "new": "areaElement",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 2681,
+          "old": "h",
+          "new": "areaElementList",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 2708,
+          "old": "h",
+          "new": "areaElementList",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 2802,
+          "old": "fl",
+          "new": "isAvailable",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 2864,
+          "old": "F",
+          "new": "WorldMapMiniAreaElementView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 2867,
+          "old": "e",
+          "new": "areaElement",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 2872,
+          "old": "F",
+          "new": "WorldMapMiniAreaElementView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 2890,
+          "old": "h",
+          "new": "areaElementList",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 2923,
+          "old": "e",
+          "new": "areaElement",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 2939,
+          "old": "e",
+          "new": "areaElement",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 2942,
+          "old": "b22",
+          "new": "visible",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 2948,
+          "old": "fl",
+          "new": "isAvailable",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 3013,
+          "old": "h",
+          "new": "areaElementList",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 3148,
+          "old": "v",
+          "new": "areaId",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 3166,
+          "old": "d",
+          "new": "worldData",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 3191,
+          "old": "f100",
+          "new": "areaGroupIndex",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 3233,
+          "old": "v",
+          "new": "areaId",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 3267,
+          "old": "b",
+          "new": "resourceSlot",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 3290,
+          "old": "e3",
+          "new": "areaElement",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 3296,
+          "old": "F",
+          "new": "WorldMapMiniAreaElementView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 3314,
+          "old": "h",
+          "new": "areaElementList",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 3317,
+          "old": "v",
+          "new": "areaId",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 3363,
+          "old": "v",
+          "new": "areaId",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 3422,
+          "old": "v",
+          "new": "areaId",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 3425,
+          "old": "b",
+          "new": "resourceSlot",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 3450,
+          "old": "b53",
+          "new": "ruleSelectedResourceSlot",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 3460,
+          "old": "b",
+          "new": "resourceSlot",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 3485,
+          "old": "b52",
+          "new": "ruleResourceSlot",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 3564,
+          "old": "v",
+          "new": "areaId",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 3567,
+          "old": "b",
+          "new": "resourceSlot",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 3592,
+          "old": "b51",
+          "new": "notRuleSelectedResourceSlot",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 3602,
+          "old": "b",
+          "new": "resourceSlot",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 3627,
+          "old": "b50",
+          "new": "notRuleResourceSlot",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 3688,
+          "old": "e3",
+          "new": "areaElement",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 3692,
+          "old": "b",
+          "new": "resourceSlot",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 3871,
+          "old": "Q",
+          "new": "WorldMapMiniAreaGroupRecordView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 3874,
+          "old": "q",
+          "new": "areaGroup",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 3916,
+          "old": "q",
+          "new": "areaGroup",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 3990,
+          "old": "q",
+          "new": "areaGroup",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 3993,
+          "old": "b8",
+          "new": "firstAreaId",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 4064,
+          "old": "q",
+          "new": "areaGroup",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 4067,
+          "old": "b9",
+          "new": "secondAreaId",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 4138,
+          "old": "q",
+          "new": "areaGroup",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 4141,
+          "old": "ba",
+          "new": "thirdAreaId",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 4212,
+          "old": "q",
+          "new": "areaGroup",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 4215,
+          "old": "bb",
+          "new": "fourthAreaId",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 4286,
+          "old": "q",
+          "new": "areaGroup",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 4289,
+          "old": "bc",
+          "new": "fifthAreaId",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 4515,
+          "old": "Q",
+          "new": "WorldMapMiniAreaGroupRecordView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 4518,
+          "old": "q",
+          "new": "areaGroup",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 4560,
+          "old": "q",
+          "new": "areaGroup",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 4632,
+          "old": "q",
+          "new": "areaGroup",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 4635,
+          "old": "b8",
+          "new": "firstAreaId",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 4707,
+          "old": "q",
+          "new": "areaGroup",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 4710,
+          "old": "b9",
+          "new": "secondAreaId",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 4782,
+          "old": "q",
+          "new": "areaGroup",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 4785,
+          "old": "ba",
+          "new": "thirdAreaId",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 4857,
+          "old": "q",
+          "new": "areaGroup",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 4860,
+          "old": "bb",
+          "new": "fourthAreaId",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 4932,
+          "old": "q",
+          "new": "areaGroup",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 4935,
+          "old": "bc",
+          "new": "fifthAreaId",
+          "why": "typed source member-base binding"
+        }
+      ],
+      "changed_tokens": 146,
+      "exact_reconstruction": true,
+      "exact_inverse": true,
+      "all_nonidentifier_bytes_exact": true
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "base": {
+        "path": "src/ov006/WorldMapMini_RebuildDetailContent.c",
+        "sha256": "aa2f34fa843d7fb2c76e0040d57fdca48e97573eb351cb592dcb527b00bbd92d",
+        "bytes": 6710
+      },
+      "scratch_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov006_world_map_overview_scope_01/root_check/scratch/ov006/WorldMapMini_RebuildDetailContent.c",
+      "scratch_sha256": "593ff138e4684283c52ea7e46d38c1dfaadf549981f1c51c49ee7a93fa53cf8a",
+      "edits": [
+        {
+          "byte": 35,
+          "old": "BG",
+          "new": "WorldMapMiniTilemapResourceView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 67,
+          "old": "f14",
+          "new": "tilemapByteCount",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 81,
+          "old": "f18",
+          "new": "tilemapData",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 115,
+          "old": "BG",
+          "new": "WorldMapMiniTilemapResourceView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 135,
+          "old": "G",
+          "new": "WorldMapMiniDetailStateView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 167,
+          "old": "f100",
+          "new": "areaGroupIndex",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 207,
+          "old": "BG",
+          "new": "WorldMapMiniTilemapResourceView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 210,
+          "old": "bg",
+          "new": "tilemapResources",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 255,
+          "old": "f57c",
+          "new": "detailTextIds",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 273,
+          "old": "f5bc",
+          "new": "detailTextCount",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 286,
+          "old": "pad5c0",
+          "new": "characterBackupStorage",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 327,
+          "old": "G",
+          "new": "WorldMapMiniDetailStateView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 346,
+          "old": "W",
+          "new": "WorldMapMiniWorldStateView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 386,
+          "old": "W",
+          "new": "WorldMapMiniWorldStateView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 397,
+          "old": "G",
+          "new": "WorldMapMiniDetailStateView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 1420,
+          "old": "BG",
+          "new": "WorldMapMiniTilemapResourceView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 1458,
+          "old": "BG",
+          "new": "WorldMapMiniTilemapResourceView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 1654,
+          "old": "map2",
+          "new": "detailTilemap",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 1668,
+          "old": "w",
+          "new": "worldData",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 1709,
+          "old": "BG",
+          "new": "WorldMapMiniTilemapResourceView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 1713,
+          "old": "bg",
+          "new": "tilemapResource",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 1734,
+          "old": "w",
+          "new": "worldData",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 1938,
+          "old": "bg",
+          "new": "tilemapResources",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 1944,
+          "old": "f18",
+          "new": "tilemapData",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 1978,
+          "old": "bg",
+          "new": "tilemapResource",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 2005,
+          "old": "bg",
+          "new": "tilemapResources",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 2081,
+          "old": "bg",
+          "new": "tilemapResource",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 2108,
+          "old": "bg",
+          "new": "tilemapResources",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 2249,
+          "old": "map2",
+          "new": "detailTilemap",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 2256,
+          "old": "bg",
+          "new": "tilemapResource",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 2260,
+          "old": "f18",
+          "new": "tilemapData",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 2316,
+          "old": "q",
+          "new": "groupRecord",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 2343,
+          "old": "w",
+          "new": "worldData",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 2368,
+          "old": "f100",
+          "new": "areaGroupIndex",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 2416,
+          "old": "q",
+          "new": "groupRecord",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 2442,
+          "old": "w",
+          "new": "worldData",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 2467,
+          "old": "f100",
+          "new": "areaGroupIndex",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 2518,
+          "old": "q",
+          "new": "groupRecord",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 2553,
+          "old": "q",
+          "new": "groupRecord",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 2588,
+          "old": "q",
+          "new": "groupRecord",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 2702,
+          "old": "map2",
+          "new": "detailTilemap",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 2762,
+          "old": "map2",
+          "new": "detailTilemap",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 2822,
+          "old": "map2",
+          "new": "detailTilemap",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 2891,
+          "old": "f100",
+          "new": "areaGroupIndex",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 2916,
+          "old": "r",
+          "new": "textId",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 2992,
+          "old": "f57c",
+          "new": "detailTextIds",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 3018,
+          "old": "f5bc",
+          "new": "detailTextCount",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 3028,
+          "old": "r",
+          "new": "textId",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 3205,
+          "old": "w",
+          "new": "worldData",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 3230,
+          "old": "f100",
+          "new": "areaGroupIndex",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 3496,
+          "old": "map2",
+          "new": "detailTilemap",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 3569,
+          "old": "map2",
+          "new": "detailTilemap",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 3731,
+          "old": "map2",
+          "new": "detailTilemap",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 3804,
+          "old": "map2",
+          "new": "detailTilemap",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 3964,
+          "old": "map2",
+          "new": "detailTilemap",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 4037,
+          "old": "map2",
+          "new": "detailTilemap",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 4199,
+          "old": "map2",
+          "new": "detailTilemap",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 4272,
+          "old": "map2",
+          "new": "detailTilemap",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 4478,
+          "old": "w",
+          "new": "worldData",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 4503,
+          "old": "f100",
+          "new": "areaGroupIndex",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 4710,
+          "old": "w",
+          "new": "worldData",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 4844,
+          "old": "G",
+          "new": "WorldMapMiniDetailStateView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 4852,
+          "old": "f57c",
+          "new": "detailTextIds",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 4859,
+          "old": "G",
+          "new": "WorldMapMiniDetailStateView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 4867,
+          "old": "f5bc",
+          "new": "detailTextCount",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 4946,
+          "old": "f5bc",
+          "new": "detailTextCount",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 5047,
+          "old": "W",
+          "new": "WorldMapMiniWorldStateView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 5051,
+          "old": "w",
+          "new": "worldData",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 5124,
+          "old": "map2",
+          "new": "detailTilemap",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 5224,
+          "old": "map2",
+          "new": "detailTilemap",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 5329,
+          "old": "map2",
+          "new": "detailTilemap",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 5390,
+          "old": "map2",
+          "new": "detailTilemap",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 5481,
+          "old": "W",
+          "new": "WorldMapMiniWorldStateView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 5485,
+          "old": "w",
+          "new": "worldData",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 5563,
+          "old": "G",
+          "new": "WorldMapMiniDetailStateView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 5566,
+          "old": "g",
+          "new": "state",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 5591,
+          "old": "g",
+          "new": "state",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 5594,
+          "old": "f57c",
+          "new": "detailTextIds",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 5599,
+          "old": "g",
+          "new": "state",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 5602,
+          "old": "f5bc",
+          "new": "detailTextCount",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 5704,
+          "old": "f5bc",
+          "new": "detailTextCount",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 5837,
+          "old": "map2",
+          "new": "detailTilemap",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 6247,
+          "old": "G",
+          "new": "WorldMapMiniDetailStateView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 6250,
+          "old": "g",
+          "new": "state",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 6275,
+          "old": "g",
+          "new": "state",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 6278,
+          "old": "f57c",
+          "new": "detailTextIds",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 6283,
+          "old": "g",
+          "new": "state",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 6286,
+          "old": "f5bc",
+          "new": "detailTextCount",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 6381,
+          "old": "f5bc",
+          "new": "detailTextCount",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 6403,
+          "old": "bg",
+          "new": "tilemapResource",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 6407,
+          "old": "f14",
+          "new": "tilemapByteCount",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 6458,
+          "old": "bg",
+          "new": "tilemapResource",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 6501,
+          "old": "bg",
+          "new": "tilemapResource",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 6544,
+          "old": "bg",
+          "new": "tilemapResources",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 6550,
+          "old": "f14",
+          "new": "tilemapByteCount",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 6623,
+          "old": "bg",
+          "new": "tilemapResources",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 6691,
+          "old": "bg",
+          "new": "tilemapResources",
+          "why": "typed source member-base binding"
+        }
+      ],
+      "changed_tokens": 97,
+      "exact_reconstruction": true,
+      "exact_inverse": true,
+      "all_nonidentifier_bytes_exact": true
+    },
+    {
+      "owner": "WorldMapMini_Cleanup",
+      "base": {
+        "path": "src/ov006/WorldMapMini_Cleanup.c",
+        "sha256": "85c485d8c63d06a35da4e06bad3455881819a9d837b511aa0c1d845fff90f36e",
+        "bytes": 4007
+      },
+      "scratch_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov006_world_map_overview_scope_01/root_check/scratch/ov006/WorldMapMini_Cleanup.c",
+      "scratch_sha256": "2bfbfc598b9ad6b6a8a1879040ec3f86e7d8a7e55592259f50947bed5f3a8360",
+      "edits": [
+        {
+          "byte": 35,
+          "old": "CB",
+          "new": "WorldMapMiniTaskContext",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 68,
+          "old": "f",
+          "new": "yieldCallback",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 79,
+          "old": "CB",
+          "new": "WorldMapMiniTaskContext",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 99,
+          "old": "G",
+          "new": "WorldMapMiniCleanupStateView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 123,
+          "old": "fc",
+          "new": "projectionTaskId",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 137,
+          "old": "f18",
+          "new": "systemLayoutId",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 142,
+          "old": "f1c",
+          "new": "mapLayoutId",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 155,
+          "old": "f20",
+          "new": "baseWindowId",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 160,
+          "old": "f24",
+          "new": "areaMapWindowId",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 200,
+          "old": "sfc",
+          "new": "hoverTextId",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 242,
+          "old": "f108",
+          "new": "miniWorldDataAddress",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 274,
+          "old": "f110",
+          "new": "areaInfoWindowId",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 317,
+          "old": "e",
+          "new": "effectSlots",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 396,
+          "old": "f5c0",
+          "new": "characterRegionBackup",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 402,
+          "old": "f5c4",
+          "new": "characterPrefixBackup",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 408,
+          "old": "f5c8",
+          "new": "nextCharacterPrefixBackup",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 416,
+          "old": "G",
+          "new": "WorldMapMiniCleanupStateView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 427,
+          "old": "G",
+          "new": "WorldMapMiniCleanupStateView",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 535,
+          "old": "CB",
+          "new": "WorldMapMiniTaskContext",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 818,
+          "old": "CB",
+          "new": "WorldMapMiniTaskContext",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 1556,
+          "old": "CB",
+          "new": "WorldMapMiniTaskContext",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 1560,
+          "old": "a",
+          "new": "task",
+          "why": "exact selected variable declaration"
+        },
+        {
+          "byte": 1584,
+          "old": "h",
+          "new": "windowId",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 1605,
+          "old": "a",
+          "new": "task",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 1717,
+          "old": "e",
+          "new": "effectSlots",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 1805,
+          "old": "e",
+          "new": "effectSlots",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 1866,
+          "old": "e",
+          "new": "effectSlots",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 1964,
+          "old": "sfc",
+          "new": "hoverTextId",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 2019,
+          "old": "sfc",
+          "new": "hoverTextId",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 2071,
+          "old": "f20",
+          "new": "baseWindowId",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 2123,
+          "old": "f24",
+          "new": "areaMapWindowId",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 2175,
+          "old": "f110",
+          "new": "areaInfoWindowId",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 2186,
+          "old": "h",
+          "new": "windowId",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 2211,
+          "old": "f20",
+          "new": "baseWindowId",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 2256,
+          "old": "h",
+          "new": "windowId",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 2267,
+          "old": "a",
+          "new": "task",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 2270,
+          "old": "f",
+          "new": "yieldCallback",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 2291,
+          "old": "h",
+          "new": "windowId",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 2316,
+          "old": "f24",
+          "new": "areaMapWindowId",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 2361,
+          "old": "h",
+          "new": "windowId",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 2372,
+          "old": "a",
+          "new": "task",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 2375,
+          "old": "f",
+          "new": "yieldCallback",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 2396,
+          "old": "h",
+          "new": "windowId",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 2421,
+          "old": "f110",
+          "new": "areaInfoWindowId",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 2467,
+          "old": "h",
+          "new": "windowId",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 2478,
+          "old": "a",
+          "new": "task",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 2481,
+          "old": "f",
+          "new": "yieldCallback",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 2502,
+          "old": "a",
+          "new": "task",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 2505,
+          "old": "f",
+          "new": "yieldCallback",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 2536,
+          "old": "h",
+          "new": "windowId",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 2583,
+          "old": "h",
+          "new": "windowId",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 2594,
+          "old": "a",
+          "new": "task",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 2597,
+          "old": "f",
+          "new": "yieldCallback",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 2639,
+          "old": "a",
+          "new": "task",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 2801,
+          "old": "fc",
+          "new": "projectionTaskId",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 3431,
+          "old": "f18",
+          "new": "systemLayoutId",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 3488,
+          "old": "f1c",
+          "new": "mapLayoutId",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 3627,
+          "old": "f5c0",
+          "new": "characterRegionBackup",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 3668,
+          "old": "f5c0",
+          "new": "characterRegionBackup",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 3704,
+          "old": "f5c4",
+          "new": "characterPrefixBackup",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 3745,
+          "old": "f5c4",
+          "new": "characterPrefixBackup",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 3781,
+          "old": "f5c8",
+          "new": "nextCharacterPrefixBackup",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 3822,
+          "old": "f5c8",
+          "new": "nextCharacterPrefixBackup",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 3863,
+          "old": "f108",
+          "new": "miniWorldDataAddress",
+          "why": "typed source member-base binding"
+        }
+      ],
+      "changed_tokens": 64,
+      "exact_reconstruction": true,
+      "exact_inverse": true,
+      "all_nonidentifier_bytes_exact": true
+    },
+    {
+      "owner": "WorldMapMini_Run",
+      "base": {
+        "path": "src/ov006/WorldMapMini_Run.c",
+        "sha256": "4f9c7268a93601e8111947df1650a208901368c993dc017ff5413b6059b2bd92",
+        "bytes": 932
+      },
+      "scratch_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov006_world_map_overview_scope_01/root_check/scratch/ov006/WorldMapMini_Run.c",
+      "scratch_sha256": "2c8bfb622223d6d0b5b5aecac827395c6ed32d29847d419b79b21ccccd3f1137",
+      "edits": [
+        {
+          "byte": 35,
+          "old": "CB",
+          "new": "WorldMapMiniTaskContext",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 68,
+          "old": "f",
+          "new": "yieldCallback",
+          "why": "exact selected field declaration"
+        },
+        {
+          "byte": 79,
+          "old": "CB",
+          "new": "WorldMapMiniTaskContext",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 152,
+          "old": "CB",
+          "new": "WorldMapMiniTaskContext",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 288,
+          "old": "CB",
+          "new": "WorldMapMiniTaskContext",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 469,
+          "old": "CB",
+          "new": "WorldMapMiniTaskContext",
+          "why": "private typedef/tag type-token closure"
+        },
+        {
+          "byte": 473,
+          "old": "a",
+          "new": "task",
+          "why": "exact selected variable declaration"
+        },
+        {
+          "byte": 486,
+          "old": "r",
+          "new": "pressedButtons",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 517,
+          "old": "a",
+          "new": "task",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 544,
+          "old": "r",
+          "new": "pressedButtons",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 660,
+          "old": "r",
+          "new": "pressedButtons",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 689,
+          "old": "r",
+          "new": "pressedButtons",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 854,
+          "old": "a",
+          "new": "task",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        },
+        {
+          "byte": 857,
+          "old": "f",
+          "new": "yieldCallback",
+          "why": "typed source member-base binding"
+        },
+        {
+          "byte": 894,
+          "old": "a",
+          "new": "task",
+          "why": "lexically resolved declaration/use with retained shadow handling"
+        }
+      ],
+      "changed_tokens": 15,
+      "exact_reconstruction": true,
+      "exact_inverse": true,
+      "all_nonidentifier_bytes_exact": true
+    }
+  ],
+  "owners": 5,
+  "primary": 138,
+  "tags": 15,
+  "identifier_edits": 533,
+  "all_held_bindings_and_ABI_preserved": true,
+  "early_semantics": {
+    "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/independent_review8/early_proofs.json",
+    "sha256": "bd35cfca195868155c4238eadd37204ee160a8e21d901c354f0a3ef2a5dace64",
+    "bytes": 74968
+  },
+  "mandatory_precision": {
+    "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/independent_review8/semantic_precision.json",
+    "sha256": "608864de63b40fb90c4bc7ffe0503e4ad2d45b34e7cdaf83fc8f9b4c4c894c94",
+    "bytes": 2039
+  },
+  "native_Clang_graph_replay": 0,
+  "source_Git_cache_production_changes": 0
+}
