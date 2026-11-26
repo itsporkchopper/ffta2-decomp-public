@@ -354,3 +354,7 @@ verifies 63 identifier edits in 34 native-matched C files.
 records 144 new names and 70 earlier bindings retained in place. The
 [application receipt](main_battle_script_format_scope_01_root_apply_receipt.json)
 verifies 417 identifier edits across 31 native-matched C files.
+
+The [main function and battle script ROM gate](main_function_frontier01_scope144_full_gate.json)
+passed at `b567ccbd`, verifying 65 C source hashes, 17 function extents,
+and 289 linked data exports.

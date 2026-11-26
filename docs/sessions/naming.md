@@ -3,9 +3,12 @@
 Goal active. Production changes use agent/naming.
 Evidence is under build/research/names/naming-pass1/.
 
-Latest main dcc7e1bc. Twenty DGT and BSS names landed with a
-byte-identical ROM. The build verified 14 native C sources and 289
-linked data exports (56895754), including all 20 renamed extents.
+Latest main b567ccbd. Seventeen main function names and 144 battle
+script bindings landed with a byte-identical ROM. The build verified
+65 C source hashes, 17 function extents, and 289 data exports (47cd8059).
+
+The gate at dcc7e1bc landed 20 DGT and BSS names and verified 14
+native C sources and 289 data exports (56895754).
 
 The gate at 519d289f landed 59 main data names across 50 C files
 and verified 289 linked data exports (c8537bb9).
@@ -16,20 +19,15 @@ and verified fourteen function extents and 289 data exports (844cceaa).
 The gate at ef02c7df landed thirteen Auction names and 76 scoped
 World Map bindings across 32 native-matched C files (7e9985ed).
 
-Earlier Save Menu, resource-key, and sidecar reports are in the
-research index. The Save Menu return code and OV003 depth-table
-owner remain anonymous.
+Landed coverage is 3934/9961 named symbols, 3909 registry entries,
+3524 canonical rows (3429 accepts and 95 drops), and 9216 scoped
+bindings across 57 maps.
 
-Landed coverage is 3917/9961 named symbols, 3892 registry entries,
-3507 canonical rows (3412 accepts and 95 drops), and 9072 scoped
-bindings across 56 maps.
-
-Pack001 retains 31 exact prefix questions and Pack004 has eight holds.
-The main function worklist has 17 applied aliases and 34 native matches
-(c4e760f6), with three holds. Battle script scope applied 144 names
-and 417 edits across 31 native matches (eb065ad6). They share the
-next ROM gate.
-Another scope pass has 632 declarations from 14 ItemInfo/heap owners.
+The 31 Pack001 prefix questions remain open as physical boundaries.
+Separate base-storage name proposals have address-based evidence under
+review (771658eb). Main24 has 21 proposals and three holds (124d46b5).
+ItemInfo/heap scope has 632 declarations across 14 owners and seven
+additional native receiver proofs (d55b0c06).
 
 All 7626 functions and 1508502 code bytes match latest main.
 Original ROM SHA-1 7ec7646c527be6af87e3c7ab0ed454f952842001.
