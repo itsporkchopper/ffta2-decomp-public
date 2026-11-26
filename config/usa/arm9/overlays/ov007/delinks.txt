@@ -548,7 +548,7 @@ src/ov007/MenuWidget_GetTextChoiceCount.c:
     complete
     .text       start:0x02136180 end:0x021361a4
 
-src/ov007/func_ov007_021361a4.c:
+src/ov007/MenuWidget_GetListPresetCode.c:
     complete
     .text       start:0x021361a4 end:0x021361d8
 
@@ -556,7 +556,7 @@ src/ov007/func_ov007_0213602c.c:
     complete
     .text       start:0x0213602c end:0x02136058
 
-src/ov007/func_ov007_02136124.c:
+src/ov007/MenuWidget_GetObjectCloseFlag.c:
     complete
     .text       start:0x02136124 end:0x02136140
 
@@ -616,7 +616,7 @@ src/ov007/MenuWidget_CreateList.c:
     complete
     .text       start:0x02137b5c end:0x02137b98
 
-src/ov007/func_ov007_02137b98.c:
+src/ov007/MenuWidget_GetListPayloadValue.c:
     complete
     .text       start:0x02137b98 end:0x02137c24
 
@@ -836,7 +836,7 @@ src/ov007/func_ov007_021409f0.c:
     complete
     .text       start:0x021409f0 end:0x02140ae0
 
-src/ov007/func_ov007_02140ae0.c:
+src/ov007/MenuWidget_IsGridScrollInProgress.c:
     complete
     .text       start:0x02140ae0 end:0x02140b24
 
@@ -844,7 +844,7 @@ src/ov007/func_ov007_02140b24.c:
     complete
     .text       start:0x02140b24 end:0x02140bd0
 
-src/ov007/func_ov007_02140e14.c:
+src/ov007/MenuWidget_StepGridScroll.c:
     complete
     .text       start:0x02140e14 end:0x02140eb8
 
@@ -876,11 +876,11 @@ src/ov007/func_ov007_02141cdc.c:
     complete
     .text       start:0x02141cdc end:0x02141cf8
 
-src/ov007/func_ov007_02141e2c.c:
+src/ov007/MenuWidget_GetGridObjectCloseFlag.c:
     complete
     .text       start:0x02141e2c end:0x02141e48
 
-src/ov007/func_ov007_02141e48.c:
+src/ov007/MenuWidget_DestroyGridObjectIfPresent.c:
     complete
     .text       start:0x02141e48 end:0x02141e5c
 
@@ -892,7 +892,7 @@ src/ov007/func_ov007_02141cf8.c:
     complete
     .text       start:0x02141cf8 end:0x02141d40
 
-src/ov007/func_ov007_02141d40.c:
+src/ov007/MenuWidget_CopyGridSelectionAndScroll.c:
     complete
     .text       start:0x02141d40 end:0x02141d7c
 
@@ -1068,7 +1068,7 @@ src/ov007/func_ov007_0213e65c.c:
     complete
     .text       start:0x0213e65c end:0x0213e6b4
 
-src/ov007/func_ov007_021407ac.c:
+src/ov007/MenuWidget_BuildEntryGrid.c:
     complete
     .text       start:0x021407ac end:0x021409f0
 
