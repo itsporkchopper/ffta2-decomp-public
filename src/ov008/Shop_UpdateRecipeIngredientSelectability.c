@@ -10,7 +10,7 @@ extern void ItemSelect_SetItemSelectable(u32 a, u32 b, u32 c);
 
 #define G gShop
 
-void func_ov008_02134cfc(u32 a)
+void Shop_UpdateRecipeIngredientSelectability(u32 a)
 {
     s32 i;
     s32 j;

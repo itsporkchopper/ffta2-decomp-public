@@ -99,7 +99,7 @@ extern void UiList_InitHitRects();
 
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
-void func_ov008_02139208(O *o)
+void ItemMenu_RebuildAbilityPreview(O *o)
 {
     A *a;
     T *t;

@@ -81,7 +81,7 @@ extern void UiTextPanel_HideById(u32);
 extern void Mem_FreeAny(void *);
 extern void UiTexture_Release(u32);
 extern s32 Stub_ReturnZero(void *, u32);
-extern s32 func_ov008_02136434(void);
+extern s32 Shop_DrawSellItemRow(void);
 
 typedef struct {
     u8 pad[0x9e];
@@ -94,7 +94,7 @@ typedef struct {
 } X;
 
 #pragma opt_lifetimes off
-s32 func_ov008_0213671c(O *o, u32 *msg)
+s32 Shop_HandleSellItemListMessage(O *o, u32 *msg)
 {
     s32 i;
     switch (msg[0]) {
@@ -117,7 +117,7 @@ s32 func_ov008_0213671c(O *o, u32 *msg)
         if (o->x88 != 0) {
             *(u32 *)(o->x88 + 0xc4) |= 0x40;
         }
-        UiList_SetItemDrawCallback(o->x88, func_ov008_02136434);
+        UiList_SetItemDrawCallback(o->x88, Shop_DrawSellItemRow);
         x = o->x88;
         if (x != 0) {
             r4 = *(u8 **)(x + 0x7c);

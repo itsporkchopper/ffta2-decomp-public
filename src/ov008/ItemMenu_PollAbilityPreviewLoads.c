@@ -2,7 +2,7 @@
 
 extern u32 UiResource_AreLoadsComplete(void);
 
-u32 func_ov008_02138e80(void)
+u32 ItemMenu_PollAbilityPreviewLoads(void)
 {
     return UiResource_AreLoadsComplete();
 }

@@ -14,7 +14,7 @@ extern u32 Msg_GetString(u32 a, u32 b, u32 c);
 extern void UiText_SetString(u32 a, u32 b, u32 c);
 extern u32 Text_GetNextSegment(u32 a);
 
-void func_ov008_021336d4(S *s)
+void Shop_UpdateRecipeGroupHelpText(S *s)
 {
     u32 r;
     if (s->f == 0) {

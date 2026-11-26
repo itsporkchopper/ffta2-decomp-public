@@ -19,9 +19,9 @@ extern void UiObj_ConfigureTransitions(S *s, T *t);
 extern u32 UiElement_FindById(void *a, u32 b);
 extern void UiObj_ShowTree(S *s);
 extern u32 Stub_ReturnZero(S *s, u32 a);
-extern void func_ov008_021336d4(S *s);
+extern void Shop_UpdateRecipeGroupHelpText(S *s);
 
-u32 func_ov008_02133794(S *s, u32 *m)
+u32 Shop_HandleRecipeGroupHelpMessage(S *s, u32 *m)
 {
     Q *q;
     T t;
@@ -44,7 +44,7 @@ u32 func_ov008_02133794(S *s, u32 *m)
         UiObj_ShowTree(s);
         break;
     case 0xb:
-        func_ov008_021336d4(s);
+        Shop_UpdateRecipeGroupHelpText(s);
         break;
     default:
         return Stub_ReturnZero(s, 0);

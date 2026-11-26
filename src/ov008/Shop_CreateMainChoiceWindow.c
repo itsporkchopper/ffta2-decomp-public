@@ -35,7 +35,7 @@ extern u32 func_02055ab0(void *b, void *a);
 extern void Obj_DisableChoiceById(u32 a, u32 b);
 extern void Obj_RequestOpenById(u32 a);
 
-void func_ov008_0213306c(u32 *out, u32 arg)
+void Shop_CreateMainChoiceWindow(u32 *out, u32 arg)
 {
     B b;
     A a;

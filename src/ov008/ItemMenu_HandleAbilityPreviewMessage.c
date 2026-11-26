@@ -24,7 +24,7 @@ typedef struct {
 } M;
 
 extern void func_ov008_02139128(O *o);
-extern void func_ov008_02139208(O *o);
+extern void ItemMenu_RebuildAbilityPreview(O *o);
 extern u32 func_ov008_02139618(O *o, M *m);
 extern void HitRects_Register();
 extern void HitRects_Unregister();
@@ -45,7 +45,7 @@ extern void UiList_SendIndexedControlEvent();
 extern void UiObj_RequestDestroy();
 extern u32 Stub_ReturnZero();
 
-u32 func_ov008_02139680(O *o, M *m)
+u32 ItemMenu_HandleAbilityPreviewMessage(O *o, M *m)
 {
     switch (m->f0) {
     case 1:
@@ -53,7 +53,7 @@ u32 func_ov008_02139680(O *o, M *m)
         o->f1d2 = m->f0;
         break;
     case 3:
-        func_ov008_02139208(o);
+        ItemMenu_RebuildAbilityPreview(o);
         o->f1d2 = m->f0;
         break;
     case 5:

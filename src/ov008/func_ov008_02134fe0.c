@@ -66,7 +66,7 @@ extern u32 Sound_FinishCommonBankLoads(u32 a);
 extern u8 *ResourceHeap_Alloc(u32 a, u32 b);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern W *UiObj_Create(u32 a, u32 b, void *fn, u32 d);
-extern void func_ov008_0213429c(W *w);
+extern void Shop_BuildRecipeGroupList(W *w);
 extern u32 SaveData_GetFlag(u32 a);
 extern void MenuTransition_Start(u32 a, Obj *o);
 extern void func_ov008_02137b08(u32 a);
@@ -82,12 +82,12 @@ extern void func_0210ce48(void *p, u32 a);
 extern void func_0210ce64(void *p, u32 a);
 extern u32 func_02107120(void);
 extern void *ItemSelect_CreateWindow(u32 a, void *p);
-extern void func_ov008_02134cfc(void *p);
+extern void Shop_UpdateRecipeIngredientSelectability(void *p);
 extern void func_0210cd6c(void *p, u32 a);
 extern u32 func_0210cc30(void *p);
 extern void func_ov008_02137bbc(s32 a);
 extern u32 ItemSelect_TryConsumeResult(void *p, void *ev);
-extern void func_ov008_021349ac(void **p, Obj *o);
+extern void Shop_RequestWindowDestroyAndWait(void **p, Obj *o);
 extern u32 func_ov008_02134f90(Obj *o, void *h);
 extern void func_ov008_021348c4(void);
 extern u32 func_ov008_021376b4(u32 a);
@@ -121,9 +121,9 @@ extern void MsgGroup_Unload(u32 a);
 extern void Sound_UnloadCommonBanks(u32 a);
 extern void func_ov008_02134ec0(Obj *o);
 extern void ResourceHeap_Free(u32 a, u8 *p);
-extern void func_ov008_02133c58(void);
-extern void func_ov008_02133794(void);
-extern void func_ov008_021348f0(void);
+extern void Shop_HandleRecipeGroupListMessage(void);
+extern void Shop_HandleRecipeGroupHelpMessage(void);
+extern void Shop_HandleRecipeSelectionTextMessage(void);
 
 void func_ov008_02134fe0(Obj *o, void *b, s32 i, void *a)
 {
@@ -169,10 +169,10 @@ c1:
     gShop = (D *)ResourceHeap_Alloc(4, 0x18c0);
     MI_CpuFill8(G, 0, 0x18c0);
 top:
-    a = UiObj_Create(0, 0x244, func_ov008_02133c58, 0);
-    b = UiObj_Create(0, 0x94, func_ov008_02133794, 0);
+    a = UiObj_Create(0, 0x244, Shop_HandleRecipeGroupListMessage, 0);
+    b = UiObj_Create(0, 0x94, Shop_HandleRecipeGroupHelpMessage, 0);
     ((W *)a)->w80 = (u32)b;
-    func_ov008_0213429c((W *)a);
+    Shop_BuildRecipeGroupList((W *)a);
     if (SaveData_GetFlag(0x30) == 0 && gShop->flag18b2 == 0) {
         flag = 1;
         i = 0;
@@ -252,10 +252,10 @@ c6:
     *(u16 *)buf = gShop->groups18b6[0];
     *(u16 *)(buf + 2) = 0;
     a = ItemSelect_CreateWindow(func_02107120(), buf);
-    func_ov008_02134cfc(a);
+    Shop_UpdateRecipeIngredientSelectability(a);
     func_0210cd6c(a, 0);
     if (p40 == 0) {
-        p40 = UiObj_Create(0, 0x88, func_ov008_021348f0, 0);
+        p40 = UiObj_Create(0, 0x88, Shop_HandleRecipeSelectionTextMessage, 0);
     }
     goto c7;
 b7:
@@ -272,7 +272,7 @@ c7:
     func_0210cd6c(a, 1);
 mainloop:
     if (gShop->state == 0) {
-        func_ov008_021349ac(&p40, o);
+        Shop_RequestWindowDestroyAndWait(&p40, o);
         goto restart;
     }
     r10 = 0;
@@ -319,7 +319,7 @@ c8:
             }
             func_ov008_02134b10();
             func_ov008_02137bbc(gShop->group18b5);
-            func_ov008_02134cfc(a);
+            Shop_UpdateRecipeIngredientSelectability(a);
             gShop->selected18b4 = 0;
             i = 0;
             goto c15;
@@ -389,7 +389,7 @@ c9:
         i = 0;
         func_0210cd6c(a, i);
         SaveData_SetFlag(0x45, 1);
-        func_ov008_021349ac(&p40, o);
+        Shop_RequestWindowDestroyAndWait(&p40, o);
         a = (void *)func_ov008_02134f90(o, a);
         func_02101ba0(1);
         func_02101bb0(i);

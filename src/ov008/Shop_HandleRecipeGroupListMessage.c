@@ -32,7 +32,7 @@ typedef struct { u16 h[8]; } T;
 
 extern u8 *gShop;
 extern const T data_ov008_02139a5c;
-extern void func_ov008_02133898(void);
+extern void Shop_DrawRecipeGroupRow(void);
 
 extern void func_020b18dc(void *a, u32 b);
 extern u32 func_02107120(void);
@@ -63,7 +63,7 @@ extern u32 Stub_ReturnZero(S *s, u32 a);
 
 #define G gShop
 
-u32 func_ov008_02133c58(S *s, u32 *m)
+u32 Shop_HandleRecipeGroupListMessage(S *s, u32 *m)
 {
     Q *q;
     T t;
@@ -122,7 +122,7 @@ u32 func_ov008_02133c58(S *s, u32 *m)
         s->w[26] = (u32)UiElement_FindById(y + 0x24, 0x25);
         s->w[27] = (u32)UiElement_FindById(y + 0x24, 0x26);
         s->w[28] = (u32)UiElement_FindById(y + 0x24, 0x27);
-        UiList_SetItemDrawCallback(s->x88, func_ov008_02133898);
+        UiList_SetItemDrawCallback(s->x88, Shop_DrawRecipeGroupRow);
         UiList_InitHitRects(s->x88, s->x100, 0xffff, 0);
         if (s->x88 != 0) {
             ((u8 *)s->x88)[0xbf] = 0x4a;

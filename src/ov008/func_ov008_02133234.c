@@ -20,7 +20,7 @@ extern void func_0210a5e4(void);
 extern u32 SaveData_GetFlag(u32 a);
 extern void func_ov008_02132fc0(u32 *out, u32 a);
 extern void func_ov008_02133034(u32 *p, u32 a);
-extern void func_ov008_0213306c(u32 *out, u32 a);
+extern void Shop_CreateMainChoiceWindow(u32 *out, u32 a);
 extern u32 Pad_GetPressed(void);
 extern u32 Touch_GetFlags(void);
 extern u32 Touch_GetPos(u8 *a, u8 *b);
@@ -85,7 +85,7 @@ w0:
         idx = 2;
         func_0210a5e4();
     }
-    func_ov008_0213306c(&h, idx);
+    Shop_CreateMainChoiceWindow(&h, idx);
     for (;;) {
         idx = Obj_GetChoiceIndexById(h);
         if (Obj_GetStateById(data_ov008_02139b00) == 3) {
@@ -107,7 +107,7 @@ w0:
                 }
                 data_ov008_02139b10[idx](s);
                 func_ov008_02132fc0((u32 *)(data_ov008_02139b04 - 2), data_ov008_02139b04[idx]);
-                func_ov008_0213306c(&h, idx);
+                Shop_CreateMainChoiceWindow(&h, idx);
             }
             break;
         case 9:

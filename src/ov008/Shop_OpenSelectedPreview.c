@@ -6,11 +6,11 @@ extern u8 *gShop;
 extern void func_ov008_0213763c(void);
 extern void func_ov008_02137b08(u32 v);
 extern void Task_Create(u32 a, void *f, u32 b, u32 c);
-extern void func_ov008_021389e8(void);
+extern void Shop_RunSubDisplayPreviewTask(void);
 
 void Shop_OpenSelectedPreview(void)
 {
     func_ov008_0213763c();
     func_ov008_02137b08(*(u16 *)((u8 *)&((S30 *)(gShop + 0x334))[gShop[0x1715]]));
-    Task_Create(3, func_ov008_021389e8, 0x1000, 0xbc);
+    Task_Create(3, Shop_RunSubDisplayPreviewTask, 0x1000, 0xbc);
 }

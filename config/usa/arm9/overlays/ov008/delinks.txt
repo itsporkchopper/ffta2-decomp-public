@@ -16,11 +16,11 @@ src/ov008/func_ov008_021348c4.c:
     complete
     .text       start:0x021348c4 end:0x021348f0
 
-src/ov008/func_ov008_021348f0.c:
+src/ov008/Shop_HandleRecipeSelectionTextMessage.c:
     complete
     .text       start:0x021348f0 end:0x021349ac
 
-src/ov008/func_ov008_021349ac.c:
+src/ov008/Shop_RequestWindowDestroyAndWait.c:
     complete
     .text       start:0x021349ac end:0x021349f8
 
@@ -68,11 +68,11 @@ src/ov008/func_ov008_02134c9c.c:
     complete
     .text       start:0x02134c9c end:0x02134cfc
 
-src/ov008/func_ov008_0213306c.c:
+src/ov008/Shop_CreateMainChoiceWindow.c:
     complete
     .text       start:0x0213306c end:0x02133234
 
-src/ov008/func_ov008_02139948.c:
+src/ov008/ItemMenu_RunAbilityPreviewTask.c:
     complete
     .text       start:0x02139948 end:0x02139a4c
 
@@ -84,15 +84,15 @@ src/ov008/func_ov008_02139618.c:
     complete
     .text       start:0x02139618 end:0x02139680
 
-src/ov008/func_ov008_02136244.c:
+src/ov008/Shop_UpdateSellItemHelpText.c:
     complete
     .text       start:0x02136244 end:0x02136318
 
-src/ov008/func_ov008_021394c4.c:
+src/ov008/ItemMenu_UpdateAbilityPreviewHelp.c:
     complete
     .text       start:0x021394c4 end:0x02139618
 
-src/ov008/func_ov008_02139680.c:
+src/ov008/ItemMenu_HandleAbilityPreviewMessage.c:
     complete
     .text       start:0x02139680 end:0x02139948
 
@@ -100,11 +100,11 @@ src/ov008/func_ov008_02134284.c:
     complete
     .text       start:0x02134284 end:0x0213429c
 
-src/ov008/func_ov008_021336d4.c:
+src/ov008/Shop_UpdateRecipeGroupHelpText.c:
     complete
     .text       start:0x021336d4 end:0x02133794
 
-src/ov008/func_ov008_02133794.c:
+src/ov008/Shop_HandleRecipeGroupHelpMessage.c:
     complete
     .text       start:0x02133794 end:0x02133898
 
@@ -120,7 +120,7 @@ src/ov008/func_ov008_021388b0.c:
     complete
     .text       start:0x021388b0 end:0x021389e8
 
-src/ov008/func_ov008_02135ca8.c:
+src/ov008/Shop_HandleSellCategoryPanelMessage.c:
     complete
     .text       start:0x02135ca8 end:0x021360d8
 
@@ -144,11 +144,11 @@ src/ov008/func_ov008_02138cc0.c:
     complete
     .text       start:0x02138cc0 end:0x02138d6c
 
-src/ov008/func_ov008_02138d6c.c:
+src/ov008/ItemMenu_EnsureAbilityPreviewContext.c:
     complete
     .text       start:0x02138d6c end:0x02138db0
 
-src/ov008/func_ov008_02138db0.c:
+src/ov008/ItemMenu_FreeAbilityPreviewContext.c:
     complete
     .text       start:0x02138db0 end:0x02138e04
 
@@ -156,7 +156,7 @@ src/ov008/func_ov008_02138e04.c:
     complete
     .text       start:0x02138e04 end:0x02138e80
 
-src/ov008/func_ov008_02138e80.c:
+src/ov008/ItemMenu_PollAbilityPreviewLoads.c:
     complete
     .text       start:0x02138e80 end:0x02138e8c
 
@@ -176,11 +176,11 @@ src/ov008/func_ov008_02139128.c:
     complete
     .text       start:0x02139128 end:0x02139208
 
-src/ov008/func_ov008_02138fb4.c:
+src/ov008/ItemMenu_DrawAbilityPreviewRow.c:
     complete
     .text       start:0x02138fb4 end:0x02139128
 
-src/ov008/func_ov008_02136434.c:
+src/ov008/Shop_DrawSellItemRow.c:
     complete
     .text       start:0x02136434 end:0x0213671c
 
@@ -192,7 +192,7 @@ src/ov008/func_ov008_02137bbc.c:
     complete
     .text       start:0x02137bbc end:0x02137bdc
 
-src/ov008/func_ov008_02139208.c:
+src/ov008/ItemMenu_RebuildAbilityPreview.c:
     complete
     .text       start:0x02139208 end:0x021394c4
 
@@ -220,7 +220,7 @@ src/ov008/func_ov008_02137778.c:
     complete
     .text       start:0x02137778 end:0x021378d0
 
-src/ov008/func_ov008_02133c58.c:
+src/ov008/Shop_HandleRecipeGroupListMessage.c:
     complete
     .text       start:0x02133c58 end:0x02134284
 
@@ -228,15 +228,15 @@ src/ov008/func_ov008_02138edc.c:
     complete
     .text       start:0x02138edc end:0x02138f08
 
-src/ov008/func_ov008_02134cfc.c:
+src/ov008/Shop_UpdateRecipeIngredientSelectability.c:
     complete
     .text       start:0x02134cfc end:0x02134ec0
 
-src/ov008/func_ov008_0213671c.c:
+src/ov008/Shop_HandleSellItemListMessage.c:
     complete
     .text       start:0x0213671c end:0x02136c00
 
-src/ov008/func_ov008_02136ec0.c:
+src/ov008/Shop_RunSellItemList.c:
     complete
     .text       start:0x02136ec0 end:0x0213763c
 
@@ -244,7 +244,7 @@ src/ov008/func_ov008_02134b10.c:
     complete
     .text       start:0x02134b10 end:0x02134c9c
 
-src/ov008/func_ov008_021360d8.c:
+src/ov008/Shop_SelectSellCategory.c:
     complete
     .text       start:0x021360d8 end:0x02136230
 
@@ -256,7 +256,7 @@ src/ov008/func_ov008_021387d0.c:
     complete
     .text       start:0x021387d0 end:0x021388b0
 
-src/ov008/func_ov008_02133898.c:
+src/ov008/Shop_DrawRecipeGroupRow.c:
     complete
     .text       start:0x02133898 end:0x02133c58
 
@@ -272,7 +272,7 @@ src/ov008/func_ov008_02134fe0.c:
     complete
     .text       start:0x02134fe0 end:0x02135ca8
 
-src/ov008/func_ov008_021389e8.c:
+src/ov008/Shop_RunSubDisplayPreviewTask.c:
     complete
     .text       start:0x021389e8 end:0x02138c64
 
@@ -280,6 +280,6 @@ src/ov008/func_ov008_02138168.c:
     complete
     .text       start:0x02138168 end:0x021387d0
 
-src/ov008/func_ov008_0213429c.s:
+src/ov008/Shop_BuildRecipeGroupList.s:
     complete
     .text       start:0x0213429c end:0x021348c4

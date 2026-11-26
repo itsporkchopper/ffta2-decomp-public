@@ -93,10 +93,10 @@ extern s32 ItemMenu_BuildItemList(u16 *, s32);
 extern void ItemMenu_SetItemCategory(void *, s32, s32);
 extern void ItemInfo_SetItem(u32);
 extern void MenuTransition_Start(s32, void *);
-extern void func_ov008_02138d6c(void);
+extern void ItemMenu_EnsureAbilityPreviewContext(void);
 extern void func_ov008_02138e04(void);
 extern s32 func_020e649c(void);
-extern s32 func_ov008_02138e80(void);
+extern s32 ItemMenu_PollAbilityPreviewLoads(void);
 extern u16 *Unit_GetProperty(void *, s32);
 extern void *func_020a0c74(void);
 extern void func_020efae0(void *, void *, s32, void *);
@@ -148,7 +148,7 @@ extern void ItemMenu_SetQuantity(u8);
 extern void Sound_PlayMenuExtEffect(s32);
 extern s32 UiObj_TestRegistryAbsence(void *);
 extern s32 func_ov008_02138edc(void);
-extern void func_ov008_02138db0(void);
+extern void ItemMenu_FreeAbilityPreviewContext(void);
 extern void SystemData_FreeTable(s32);
 
 void ItemMenu_RunItemList(ItemMenuYieldAccess *task)
@@ -217,12 +217,12 @@ void ItemMenu_RunItemList(ItemMenuYieldAccess *task)
         ItemInfo_SetItem(*data_02132410.listState->selectedItem);
         MenuTransition_Start(5, task);
         data_02132410.f0 = 0;
-        func_ov008_02138d6c();
+        ItemMenu_EnsureAbilityPreviewContext();
         func_ov008_02138e04();
         r4 = 1;
         WAITC(r4, func_020e649c() != 4)
         r4 = 1;
-        WAITC(r4, func_ov008_02138e80() == 0)
+        WAITC(r4, ItemMenu_PollAbilityPreviewLoads() == 0)
         goto L_929c;
     }
     equippedItemId = Unit_GetProperty(data_02132410.unit, 0x25)[data_02132410.equipmentSlot];
@@ -733,7 +733,7 @@ L_a15c:
     if (data_02132410.listState->menuMode != 2) {
         if (data_02132410.f0 != 0) MenuTransition_Start(9, task);
         else MenuTransition_Start(6, task);
-        func_ov008_02138db0();
+        ItemMenu_FreeAbilityPreviewContext();
     } else {
         func_0210a3b0(6);
         task->yieldCallback(1);

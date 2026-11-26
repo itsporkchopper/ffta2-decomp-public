@@ -38,7 +38,7 @@ extern s32 func_ov008_02134284(void *a, void *b);
 #define G gShop
 #define ENT(i) ((Ent *)(G + 0x334))[i]
 
-void func_ov008_0213429c(S *s)
+void Shop_BuildRecipeGroupList(S *s)
 {
     u16 arr[10] = {0};
     u32 lim;

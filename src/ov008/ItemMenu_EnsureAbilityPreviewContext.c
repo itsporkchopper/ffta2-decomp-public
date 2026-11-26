@@ -4,7 +4,7 @@ extern void *data_ov008_02139d10;
 extern void *Mem_AllocFromHeap(u32 a, u32 b, u32 c, u32 d);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 
-void func_ov008_02138d6c(void)
+void ItemMenu_EnsureAbilityPreviewContext(void)
 {
     void *p;
     if (data_ov008_02139d10 != 0) {

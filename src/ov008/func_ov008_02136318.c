@@ -18,7 +18,7 @@ extern u32 UiElement_FindById(void *a, u32 b);
 extern void UiObj_ShowTree(O *o);
 extern void func_02107854(u32 a, s32 b);
 extern u32 Stub_ReturnZero(O *o, u32 a);
-extern void func_ov008_02136244(O *o);
+extern void Shop_UpdateSellItemHelpText(O *o);
 
 static inline R *getr(O *x, u32 t)
 {
@@ -49,7 +49,7 @@ u32 func_ov008_02136318(O *o, u32 *msg)
         func_02107854(0, -0x3d);
         break;
     case 8:
-        func_ov008_02136244(o);
+        Shop_UpdateSellItemHelpText(o);
         break;
     default:
         return Stub_ReturnZero(o, 0);

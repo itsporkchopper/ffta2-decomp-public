@@ -20,7 +20,7 @@ typedef struct {
 
 extern G *data_ov008_02139d10;
 extern B *Task_Create(u32 a, void *f, u32 b, u32 c);
-extern void func_ov008_02139948(void);
+extern void ItemMenu_RunAbilityPreviewTask(void);
 
 void func_ov008_02138e8c(u16 v)
 {
@@ -32,6 +32,6 @@ void func_ov008_02138e8c(u16 v)
     if (g->fc != 0) {
         return;
     }
-    g->fc = Task_Create(5, func_ov008_02139948, 0, 0xb1);
+    g->fc = Task_Create(5, ItemMenu_RunAbilityPreviewTask, 0, 0xb1);
     g->fc->f8 = 0;
 }

@@ -22,15 +22,15 @@ extern void UiObj_ShowTree();
 extern s32 UiObj_TestRegistryAbsence();
 extern void MsgGroup_Unload();
 extern void Task_Kill();
-extern void func_ov008_02139680();
+extern void ItemMenu_HandleAbilityPreviewMessage();
 
-void func_ov008_02139948(A *a)
+void ItemMenu_RunAbilityPreviewTask(A *a)
 {
     G *g = data_ov008_02139d10;
     switch (a->state) {
     case 0:
         if (g->f10 == 0) {
-            g->f10 = UiObj_Create(0, 0x1dc, func_ov008_02139680, 0);
+            g->f10 = UiObj_Create(0, 0x1dc, ItemMenu_HandleAbilityPreviewMessage, 0);
         }
         Msg_LoadGroup(5, 0x1f, 1);
         a->state = 1;

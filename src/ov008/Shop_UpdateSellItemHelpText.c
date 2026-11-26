@@ -21,7 +21,7 @@ extern u32 Msg_GetString(u32 a, u32 b, u32 c);
 extern void UiText_SetString(u32 a, u32 b, u32 c);
 extern u32 Text_GetNextSegment(u32 a);
 
-void func_ov008_02136244(O *o)
+void Shop_UpdateSellItemHelpText(O *o)
 {
     u32 r;
     P *p;

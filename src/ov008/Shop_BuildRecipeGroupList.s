@@ -1,4 +1,4 @@
-; func_ov008_0213429c: hand-written assembly in the original; generated from the ROM by tools/asmsrc.py gen, do not edit.
+; Shop_BuildRecipeGroupList: hand-written assembly in the original; generated from the ROM by tools/asmsrc.py gen, do not edit.
     .text
     .extern MATH_QSort
     .extern MI_CpuFill8
@@ -16,10 +16,10 @@
     .extern func_020f2058
     .extern func_ov008_021336c0
     .extern func_ov008_02134284
-    .global func_ov008_0213429c
-    .type func_ov008_0213429c, @function
+    .global Shop_BuildRecipeGroupList
+    .type Shop_BuildRecipeGroupList, @function
     .arm
-func_ov008_0213429c:
+Shop_BuildRecipeGroupList:
     stmfd sp!, {r3-r11, lr}
     sub sp, sp, #0x20
     add r2, sp, #0xc
@@ -451,4 +451,4 @@ func_ov008_0213429c:
     .word 0xfffffe51
 .L_021348c0:
     .word func_ov008_02134284
-    .size func_ov008_0213429c, .-func_ov008_0213429c
+    .size Shop_BuildRecipeGroupList, .-Shop_BuildRecipeGroupList

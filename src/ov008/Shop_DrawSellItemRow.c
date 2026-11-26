@@ -54,7 +54,7 @@ static inline s32 calc2(X *x)
     return x->s9e * (x->sa6 + x->sa4) + (x->sa8 + x->sa2);
 }
 
-u32 func_ov008_02136434(O *o, u32 r1, u32 r2, s32 idx)
+u32 Shop_DrawSellItemRow(O *o, u32 r1, u32 r2, s32 idx)
 {
     u32 v;
     s32 d;

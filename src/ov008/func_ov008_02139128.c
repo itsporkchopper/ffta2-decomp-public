@@ -42,7 +42,7 @@ extern void UiObj_SetHitTestEnabled(u32 a, u32 b);
 extern void UiList_SetItemDrawCallback(u32 a, void *f);
 extern void UiObj_ConfigureTransitions(void *o, void *p);
 extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
-extern void func_ov008_02138fb4(void);
+extern void ItemMenu_DrawAbilityPreviewRow(void);
 
 void func_ov008_02139128(O *o)
 {
@@ -63,7 +63,7 @@ void func_ov008_02139128(O *o)
     }
     o->f7c = UiElement_FindById(o->base, 0xb)[5];
     UiObj_SetHitTestEnabled(o->f7c, 0);
-    UiList_SetItemDrawCallback(o->f7c, func_ov008_02138fb4);
+    UiList_SetItemDrawCallback(o->f7c, ItemMenu_DrawAbilityPreviewRow);
     UiObj_ConfigureTransitions(o, data_ov008_02139ad0);
     UiObj_SetRect(o, w->f4, w->f6, w->f8, w->fa);
 }

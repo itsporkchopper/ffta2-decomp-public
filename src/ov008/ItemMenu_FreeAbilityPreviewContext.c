@@ -11,7 +11,7 @@ extern void UiTexture_Release(u32 a);
 extern void UiResource_FreeLoadedData(u32 a);
 extern void Mem_Free(void *p);
 
-void func_ov008_02138db0(void)
+void ItemMenu_FreeAbilityPreviewContext(void)
 {
     G *g = data_ov008_02139d10;
     if (g == 0) {

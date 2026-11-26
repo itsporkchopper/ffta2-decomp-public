@@ -47,7 +47,7 @@ extern void func_020b0c04(void *p, u32 a);
 extern void UiImage_QueueTextureUpload(void *p, u32 a, void *b, u32 c);
 extern void UiImage_SetPaletteIndex(void *p, u32 a);
 
-u32 func_ov008_02138fb4(O *o, u32 a1, u32 a2, u32 n)
+u32 ItemMenu_DrawAbilityPreviewRow(O *o, u32 a1, u32 a2, u32 n)
 {
     X *x;
     X *p;

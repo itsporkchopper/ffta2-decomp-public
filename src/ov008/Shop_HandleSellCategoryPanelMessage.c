@@ -40,7 +40,7 @@ extern u32 Stub_ReturnZero(void *a, u32 b);
 
 #define SUB(m) ((void *)((u8 *)(m) + 0x24))
 
-u32 func_ov008_02135ca8(M *m, u32 *p)
+u32 Shop_HandleSellCategoryPanelMessage(M *m, u32 *p)
 {
     switch (*p) {
     case 1: {

@@ -10,7 +10,7 @@ extern void Stub_ReturnZero(u32 a, u32 b);
 
 typedef struct { u16 v[8]; } T16;
 
-u32 func_ov008_021348f0(u32 a, u32 *b)
+u32 Shop_HandleRecipeSelectionTextMessage(u32 a, u32 *b)
 {
     T16 t;
     switch (*b) {

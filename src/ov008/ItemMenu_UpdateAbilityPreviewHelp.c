@@ -22,7 +22,7 @@ extern void func_020e1494();
 extern void HelpWindow_RequestClose();
 extern void func_020e1708();
 
-u32 func_ov008_021394c4(O *o, u32 m, s32 a, s32 b)
+u32 ItemMenu_UpdateAbilityPreviewHelp(O *o, u32 m, s32 a, s32 b)
 {
     u16 id;
     P p;

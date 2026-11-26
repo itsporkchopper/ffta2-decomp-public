@@ -48,7 +48,7 @@ extern void func_ov008_021388b0(void);
 extern void func_ov008_02138168(void);
 extern void func_ov008_021387d0(void);
 
-void func_ov008_021389e8(P *p)
+void Shop_RunSubDisplayPreviewTask(P *p)
 {
     u32 t;
     gShop.f8 = 0;

@@ -12,7 +12,7 @@ extern u32 Pad_GetPressed(void);
 extern void Sound_PlayMenuEffect(u32 a);
 
 #pragma opt_loop_invariants off
-void func_ov008_021360d8(u32 dir, s32 sel)
+void Shop_SelectSellCategory(u32 dir, s32 sel)
 {
     P *p;
     u8 list[8];

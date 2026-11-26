@@ -47,7 +47,7 @@ extern void *UiObj_Create(u32, u32, void *, u32);
 extern u32 func_ov008_02136c9c(void *, u8);
 extern void func_ov008_02136d20(void *, u32);
 extern void func_ov008_02136df0(void);
-extern void func_ov008_021360d8(u32, s32);
+extern void Shop_SelectSellCategory(u32, s32);
 extern u32 func_020e649c(void);
 extern u32 Pad_GetPressed(void);
 extern u32 Pad_GetRepeat(void);
@@ -79,8 +79,8 @@ extern void Inventory_AdjustQuantity(u32, s32);
 extern void ItemMenu_SetQuantity(u32);
 extern void func_020e639c(void);
 extern u32 UiObj_TestRegistryAbsence(void *);
-extern void func_ov008_02135ca8(void);
-extern void func_ov008_0213671c(void);
+extern void Shop_HandleSellCategoryPanelMessage(void);
+extern void Shop_HandleSellItemListMessage(void);
 extern void func_ov008_02136318(void);
 
 static inline s32 calc1(X *x)
@@ -100,7 +100,7 @@ static inline s32 calc2(X *x)
 }
 
 #pragma opt_lifetimes off
-void func_ov008_02136ec0(C *o)
+void Shop_RunSellItemList(C *o)
 {
     u16 out[0xcc];
     N *a;
@@ -121,8 +121,8 @@ void func_ov008_02136ec0(C *o)
     gShop.p = ResourceHeap_Alloc(4, 0x1d4);
     MI_CpuFill8(gShop.p, m, 0x1d4);
     gShop.p->mode = 0;
-    a = UiObj_Create(0, 0x21c, func_ov008_02135ca8, 0);
-    b = UiObj_Create(0, 0x214, func_ov008_0213671c, 0);
+    a = UiObj_Create(0, 0x21c, Shop_HandleSellCategoryPanelMessage, 0);
+    b = UiObj_Create(0, 0x214, Shop_HandleSellItemListMessage, 0);
     c = UiObj_Create(0, 0x98, func_ov008_02136318, 0);
     a->f80 = b;
     b->f7c = a;
@@ -210,13 +210,13 @@ lc1:
                 goto done;
             }
             if (t != -1) {
-                func_ov008_021360d8(1, t);
+                Shop_SelectSellCategory(1, t);
                 func_ov008_02136d20(b, gShop.p->f19e);
             } else if (n & 0x20) {
-                func_ov008_021360d8(1, -1);
+                Shop_SelectSellCategory(1, -1);
                 func_ov008_02136d20(b, gShop.p->f19e);
             } else if (n & 0x10) {
-                func_ov008_021360d8(0, -1);
+                Shop_SelectSellCategory(0, -1);
                 func_ov008_02136d20(b, gShop.p->f19e);
             }
             break;

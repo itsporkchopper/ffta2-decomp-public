@@ -42,7 +42,7 @@ extern u32 func_ov008_02133634(u32 p, u32 i);
 #define G gShop
 
 #pragma opt_strength_reduction off
-u32 func_ov008_02133898(S *s, u32 a, u32 b, u32 idx)
+u32 Shop_DrawRecipeGroupRow(S *s, u32 a, u32 b, u32 idx)
 {
     u8 arr[8];
     s32 i;

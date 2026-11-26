@@ -5,7 +5,7 @@ extern BOOL UiObj_TestRegistryAbsence(void *p);
 
 typedef struct { u32 a; u32 b; u32 c; void (*cb)(u32); } CB;
 
-void func_ov008_021349ac(void **p, CB *q)
+void Shop_RequestWindowDestroyAndWait(void **p, CB *q)
 {
     void *h = *p;
     if (h == 0) {
