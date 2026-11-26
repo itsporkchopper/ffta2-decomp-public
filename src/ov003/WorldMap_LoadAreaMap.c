@@ -93,7 +93,7 @@ extern const char gWorldMapTexturePathFmt[];
 extern const char gWorldMapAreaPathFmt[];
 extern const s32 gWorldMapAreaFileNames[];
 extern const char gWorldMapNodeGraPath[];
-extern const char data_ov003_0213f07c[];
+extern const char gWorldMapAreaTextureKey[];
 extern const s32 data_ov003_0213ec60[];
 
 extern void sprintf(void *buf, const char *fmt, ...);
@@ -201,7 +201,7 @@ void WorldMap_LoadAreaMap(CB *cb)
     loc.e = 1;
     WorldMap_BlitNodeImages(cb, pixels, loc.b, start, end, buf);
     h2 = img->sz8;
-    res = func_020a4120(&loc, pixels, data_ov003_0213f07c, 1);
+    res = func_020a4120(&loc, pixels, gWorldMapAreaTextureKey, 1);
     func_020a3828(res, pixels + h2, img->w6);
     texture_wait:
     if (UiResource_AreLoadsComplete() == 0) {
