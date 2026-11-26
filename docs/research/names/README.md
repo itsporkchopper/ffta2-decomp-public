@@ -349,3 +349,8 @@ addresses, sizes, and linked types of 289 data exports.
 records 17 reviewed names, including effect relocation and queue
 helpers, and three holds. The [application receipt](main_function_frontier_01_root_apply_receipt.json)
 verifies 63 identifier edits in 34 native-matched C files.
+
+[Battle script scoped bindings](main_battle_script_format_scope_01_author_sdk_evidence.md)
+records 144 new names and 70 earlier bindings retained in place. The
+[application receipt](main_battle_script_format_scope_01_root_apply_receipt.json)
+verifies 417 identifier edits across 31 native-matched C files.

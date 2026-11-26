@@ -1,0 +1,20 @@
+{
+  "status": "PREOUTPUT_ZERO_PRIOR_OVERLAP_EXPECTATION_REFUTED",
+  "actual_chunk": "2a18ba",
+  "actual_exit_code": 1,
+  "phase": "Only32 source/decl copies existed; no semantic metadata/plan/map/proposedsource generated.",
+  "cause": "Unsupported expectation of zero normalized priorowner hits; actual screen found prior bindings.",
+  "actual_prior_rows": 70,
+  "actual_prior_owners": {
+    "BattleScriptNative_AddCurvePoint": 10,
+    "BattleScriptNative_EvaluateCurvePoint": 11,
+    "BattleScriptNative_SetCurveRange": 7,
+    "BattleScriptNative_MoveCameraToWorldPosition": 9,
+    "BattleScriptNative_CreateUnitActorAfterimages": 13,
+    "BattleScriptNative_DestroyUnitActorAfterimages": 6,
+    "BattleScriptNative_UpdateUnitActorAfterimages": 7,
+    "BattleScriptNative_SetDropItemScale": 7
+  },
+  "resolution": "All prior named identities excluded from newprimary counts; preserve exact fullrows/tablepins.",
+  "no_compiler_source_or_cache_action": true
+}

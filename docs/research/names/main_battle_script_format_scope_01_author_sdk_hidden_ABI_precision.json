@@ -1,0 +1,220 @@
+{
+  "status": "ORIGINAL_REGISTER_FORWARDING_PRESERVED_NOT_C_ABI_REPAIR",
+  "records": [
+    {
+      "owner": "BattleScriptNative_GetUnitActorAnimationAndDirection",
+      "module": "main",
+      "start": 34438908,
+      "end": 34439008,
+      "instructions": [
+        {
+          "address": 34438908,
+          "word": "0xe92d4010",
+          "instruction": "stmfd sp!, {r4, lr}"
+        },
+        {
+          "address": 34438912,
+          "word": "0xe24dd010",
+          "instruction": "sub sp, sp, #0x10"
+        },
+        {
+          "address": 34438916,
+          "word": "0xe28d4004",
+          "instruction": "add r4, sp, #0x4"
+        },
+        {
+          "address": 34438920,
+          "word": "0xe59f104c",
+          "instruction": "ldr r1, 0x20d7f5c"
+        },
+        {
+          "address": 34438924,
+          "word": "0xe28d200c",
+          "instruction": "add r2, sp, #0xc"
+        },
+        {
+          "address": 34438928,
+          "word": "0xe28d3008",
+          "instruction": "add r3, sp, #0x8"
+        },
+        {
+          "address": 34438932,
+          "word": "0xe58d4000",
+          "instruction": "str r4, [sp]"
+        },
+        {
+          "address": 34438936,
+          "word": "0xebfc84be",
+          "instruction": "bl 0x1ff9218"
+        },
+        {
+          "address": 34438940,
+          "word": "0xebfe3cf2",
+          "instruction": "bl 0x20672ec"
+        },
+        {
+          "address": 34438944,
+          "word": "0xe2800f6e",
+          "instruction": "add r0, r0, #0x1b8"
+        },
+        {
+          "address": 34438948,
+          "word": "0xe59d100c",
+          "instruction": "ldr r1, [sp, #0xc]"
+        },
+        {
+          "address": 34438952,
+          "word": "0xe2800b27",
+          "instruction": "add r0, r0, #0x9c00"
+        },
+        {
+          "address": 34438956,
+          "word": "0xebfe163d",
+          "instruction": "bl 0x205d828"
+        },
+        {
+          "address": 34438960,
+          "word": "0xe1a04000",
+          "instruction": "mov r4, r0"
+        },
+        {
+          "address": 34438964,
+          "word": "0xebfe04d1",
+          "instruction": "bl 0x2059280"
+        },
+        {
+          "address": 34438968,
+          "word": "0xe59d1008",
+          "instruction": "ldr r1, [sp, #0x8]"
+        },
+        {
+          "address": 34438972,
+          "word": "0xe5810000",
+          "instruction": "str r0, [r1]"
+        },
+        {
+          "address": 34438976,
+          "word": "0xe1a00004",
+          "instruction": "mov r0, r4"
+        },
+        {
+          "address": 34438980,
+          "word": "0xebfe3394",
+          "instruction": "bl 0x2064d9c"
+        },
+        {
+          "address": 34438984,
+          "word": "0xe59d1004",
+          "instruction": "ldr r1, [sp, #0x4]"
+        },
+        {
+          "address": 34438988,
+          "word": "0xe5810000",
+          "instruction": "str r0, [r1]"
+        },
+        {
+          "address": 34438992,
+          "word": "0xe3a00002",
+          "instruction": "mov r0, #0x2"
+        },
+        {
+          "address": 34438996,
+          "word": "0xe28dd010",
+          "instruction": "add sp, sp, #0x10"
+        },
+        {
+          "address": 34439000,
+          "word": "0xe8bd8010",
+          "instruction": "ldmfd sp!, {r4, pc}"
+        },
+        {
+          "address": 34439004,
+          "word": "0x211dc4c",
+          "instruction": "andeqs sp, r1, #0x4c00"
+        }
+      ]
+    },
+    {
+      "owner": "UnitActor_FindByUnit",
+      "module": "main",
+      "start": 33937448,
+      "end": 33937468,
+      "instructions": [
+        {
+          "address": 33937448,
+          "word": "0xe59fc008",
+          "instruction": "ldr r12, 0x205d838"
+        },
+        {
+          "address": 33937452,
+          "word": "0xe2800a02",
+          "instruction": "add r0, r0, #0x2000"
+        },
+        {
+          "address": 33937456,
+          "word": "0xe59005a0",
+          "instruction": "ldr r0, [r0, #0x5a0]"
+        },
+        {
+          "address": 33937460,
+          "word": "0xe12fff1c",
+          "instruction": "bx r12"
+        },
+        {
+          "address": 33937464,
+          "word": "0x2041624",
+          "instruction": "andeq r1, r4, #0x2400000"
+        }
+      ]
+    },
+    {
+      "owner": "UnitActor_GetAnimationId",
+      "module": "main",
+      "start": 33919616,
+      "end": 33919644,
+      "instructions": [
+        {
+          "address": 33919616,
+          "word": "0xe5900074",
+          "instruction": "ldr r0, [r0, #0x74]"
+        },
+        {
+          "address": 33919620,
+          "word": "0xe3500000",
+          "instruction": "cmp r0, #0x0"
+        },
+        {
+          "address": 33919624,
+          "word": "0x3a00000",
+          "instruction": "moveq r0, #0x0"
+        },
+        {
+          "address": 33919628,
+          "word": "0x15900010",
+          "instruction": "ldrne r0, [r0, #0x10]"
+        },
+        {
+          "address": 33919632,
+          "word": "0x12800c01",
+          "instruction": "addne r0, r0, #0x100"
+        },
+        {
+          "address": 33919636,
+          "word": "0x11d004ba",
+          "instruction": "ldrneh r0, [r0, #0x4a]"
+        },
+        {
+          "address": 33919640,
+          "word": "0xe12fff1e",
+          "instruction": "bx lr"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "GetAnimationAndDirection zero-C-formal call leaves actor lookup result in physicalr0 when calling UnitActor_GetAnimationId; parameter p\u2192actor changes identifiers only.",
+    "FindByUnit actual single-C-formal reader forwards incoming physicalr1 to List_FindByKey; all callers/types stay as given.",
+    "Variadic VM format controls transfer raw32-bit stackwords; float/pointer/int destination types and overflow/narrowing remain.",
+    "No prototype,control,layout,compiler/native/cache/production mutation."
+  ]
+}

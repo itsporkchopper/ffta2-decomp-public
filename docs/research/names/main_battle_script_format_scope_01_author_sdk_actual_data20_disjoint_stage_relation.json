@@ -1,0 +1,102 @@
+{
+  "status": "PASS_FROZEN_SCOPE_SOURCES_REMAIN_EXACT_AFTER_DATA20",
+  "actual_application": {
+    "path": "build/research/names/naming-pass1/main_ranked_expanded_01/001_004_root_apply/receipt.json",
+    "sha256": "fc350cc72e00ae012b8715e5c9804bd6814c4efbb78ed024d62a14e91e50a975",
+    "bytes": 9723
+  },
+  "initial_authority": {
+    "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/author_sdk/metadata.json",
+    "sha256": "95074b8d814f046ef3c4bac47156f72a871607058aaa0c05b906dd1c083a579e",
+    "bytes": 144604
+  },
+  "current_source_models51_exact": true,
+  "no_source_overlap": true,
+  "input_relations": [
+    {
+      "path": "tools/renames.txt",
+      "initial": {
+        "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/author_sdk/initial_inputs/tools/renames.txt",
+        "sha256": "fac49ea2a461de7deffcbd70492f309189f309e19052b5e7f2c9e8692f012afc",
+        "bytes": 155147
+      },
+      "current": {
+        "path": "tools/renames.txt",
+        "sha256": "987bfc474be97c103bfc2c3a47539cac181e7cb55d292d3320637044eb3eb429",
+        "bytes": 155998
+      },
+      "unchanged": false
+    },
+    {
+      "path": "docs/research/names/verified-2026-11-23.tsv",
+      "initial": {
+        "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/author_sdk/initial_inputs/docs/research/names/verified-2026-11-23.tsv",
+        "sha256": "e85d43ee10e258c6c92065399ef256abeaa1ad614116c37eedf14cf65eba5a3f",
+        "bytes": 738680
+      },
+      "current": {
+        "path": "docs/research/names/verified-2026-11-23.tsv",
+        "sha256": "b5162accafc052e3cf3bd39e379081f23f1015f68d72e03c90e64a3bd9a57912",
+        "bytes": 748459
+      },
+      "unchanged": false
+    },
+    {
+      "path": "include/types.h",
+      "initial": {
+        "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/author_sdk/initial_inputs/include/types.h",
+        "sha256": "d2f12d612444ff790ef7677edff10d1c8a9548396de1503843501872729a447b",
+        "bytes": 479
+      },
+      "current": {
+        "path": "include/types.h",
+        "sha256": "d2f12d612444ff790ef7677edff10d1c8a9548396de1503843501872729a447b",
+        "bytes": 479
+      },
+      "unchanged": true
+    },
+    {
+      "path": "config/usa/arm9/symbols.txt",
+      "initial": {
+        "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/author_sdk/initial_inputs/config/usa/arm9/symbols.txt",
+        "sha256": "d6f96dbeab15b0d8ce1e524381c6ef02a1be053d74a5c19d0872754660bf073b",
+        "bytes": 481055
+      },
+      "current": {
+        "path": "config/usa/arm9/symbols.txt",
+        "sha256": "f7ba0448be5689aab72885a1a3dcd7676b7159acb496f03346f5333ef1aa4133",
+        "bytes": 481346
+      },
+      "unchanged": false
+    },
+    {
+      "path": "config/usa/arm9/relocs.txt",
+      "initial": {
+        "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/author_sdk/initial_inputs/config/usa/arm9/relocs.txt",
+        "sha256": "00323a2c466472c0ab9675a6b6ce432299be8da43a360305f9def9285b3f53f2",
+        "bytes": 1805378
+      },
+      "current": {
+        "path": "config/usa/arm9/relocs.txt",
+        "sha256": "00323a2c466472c0ab9675a6b6ce432299be8da43a360305f9def9285b3f53f2",
+        "bytes": 1805378
+      },
+      "unchanged": true
+    },
+    {
+      "path": "config/usa/arm9/delinks.txt",
+      "initial": {
+        "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/author_sdk/initial_inputs/config/usa/arm9/delinks.txt",
+        "sha256": "6a4db27652c2e840eec13750a01b335b7d3b72e9787d4776beaa9834ac9b88ad",
+        "bytes": 575461
+      },
+      "current": {
+        "path": "config/usa/arm9/delinks.txt",
+        "sha256": "6a4db27652c2e840eec13750a01b335b7d3b72e9787d4776beaa9834ac9b88ad",
+        "bytes": 575461
+      },
+      "unchanged": true
+    }
+  ],
+  "no_relabeling_of_original_namespace": true
+}

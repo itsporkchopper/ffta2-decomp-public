@@ -1,0 +1,59 @@
+{
+  "status": "FROZEN144_SCOPE_PLAN_PENDING_INDEPENDENT_SEMANTIC_GO",
+  "map": {
+    "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/author_sdk/map.tsv",
+    "sha256": "345914b41fa47a66a381450892b07d1d604079c835892626a8b7540d238a2ca1",
+    "bytes": 41485
+  },
+  "semantic_plan": {
+    "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/author_sdk/semantic_plan.json",
+    "sha256": "b58354fe9da28a6a0bee04d7df3d7f05b6b3f06ee35e5f111effdbbebb21987e",
+    "bytes": 207588
+  },
+  "fields": {
+    "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/author_sdk/field_spans.json",
+    "sha256": "8381d7bc333700941b2b5ac03e6d32d07b7247049205ef97b470e319f1754a85",
+    "bytes": 8100
+  },
+  "metadata": {
+    "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/author_sdk/metadata.json",
+    "sha256": "95074b8d814f046ef3c4bac47156f72a871607058aaa0c05b906dd1c083a579e",
+    "bytes": 144604
+  },
+  "primary_ROM": {
+    "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/author_sdk/complete_models_ROM_ABI.json",
+    "sha256": "25fc2e5b64d03e9eda82f258880c23ff0bd8157738270d7052c8753022e6afd3",
+    "bytes": 183145
+  },
+  "prior_bindings": {
+    "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/author_sdk/prior_binding_identity_closure.json",
+    "sha256": "0bd92b7cce6a5e0248c883861e13c402eee58a4189141516fea29aa6e9b9dfe4",
+    "bytes": 101884
+  },
+  "stage_relation": {
+    "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/author_sdk/actual_data20_disjoint_stage_relation.json",
+    "sha256": "c25653b8bfcc48259cdfef5da5a14fb73d8a987d440129ff330324cf6388603e",
+    "bytes": 3951
+  },
+  "macro_type_tag_limits": {
+    "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/author_sdk/macro_type_tag_limits.json",
+    "sha256": "cedf361515d10aaab6a761ff0cf3aaa75d821b0b1658e2802e70a9caa16dc059",
+    "bytes": 10094
+  },
+  "primary": 144,
+  "categories": {
+    "type": 37,
+    "field": 17,
+    "param": 24,
+    "local": 66
+  },
+  "productive31": 31,
+  "noops1": 1,
+  "observations295": 295,
+  "prior70": 70,
+  "otherheld81": 81,
+  "physical_tags0": 0,
+  "models51": 51,
+  "outgoing_words": 250,
+  "no_compiler_native_cache_Git_source_writes": true
+}

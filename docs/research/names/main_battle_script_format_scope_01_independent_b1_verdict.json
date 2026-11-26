@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "decision": "APPROVE_EXACT_SCOPE144_SCRATCH31",
+  "reviewed_map": {
+    "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/independent_b1/reviewed.tsv",
+    "sha256": "345914b41fa47a66a381450892b07d1d604079c835892626a8b7540d238a2ca1",
+    "bytes": 41485
+  },
+  "author_map": {
+    "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/author_sdk/map.tsv",
+    "sha256": "345914b41fa47a66a381450892b07d1d604079c835892626a8b7540d238a2ca1",
+    "bytes": 41485
+  },
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/author_sdk/final_metadata.json",
+    "sha256": "7119de6477a3ed57ec21c0c14f4eb6f4504b0a8a19f2cc7a425878e1b1163cc8",
+    "bytes": 6278
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/author_sdk/inventory.tsv",
+    "sha256": "3719bb14c9a4ae5389d0ed5d2fa4fe753402c3dc872ea9dcae90282674a4586e",
+    "bytes": 40200
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/independent_b1/final_proofs.json",
+    "sha256": "1763862ebbd244810bf14fff2900d40c942247e2357cc3bf0e8ca202f4b721f5",
+    "bytes": 119524
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/independent_b1/report.md",
+    "sha256": "0e3fdbcd40b3090064bb4613a602d9c2a478a56f21e009f7b9b4a1313ec1797b",
+    "bytes": 1782
+  },
+  "requirements": {
+    "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/independent_b1/durable_requirements.json",
+    "sha256": "912578342b9762fd18b5c1d57628388d3e017ebe1916c42230e2b330dc7f25c8",
+    "bytes": 6642
+  },
+  "root_check_receipt": {
+    "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/root_check/receipt.json",
+    "sha256": "6a0c22af90877b19054d6cffd9b8da2dcd655c641aa00183f6aed4f245cadba4",
+    "bytes": 12393
+  },
+  "root_check_sha256": "6a0c22af90877b19054d6cffd9b8da2dcd655c641aa00183f6aed4f245cadba4",
+  "bindings": 144,
+  "owners": 31,
+  "identifier_edits": 417,
+  "tags": 0,
+  "name_changes": 0,
+  "held_or_dropped_selected_rows": 0,
+  "own_compiler_native_rebind_cache_Git_production_actions": 0,
+  "production_application_not_claimed": true
+}

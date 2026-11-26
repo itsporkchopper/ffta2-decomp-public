@@ -1,0 +1,2524 @@
+{
+  "status": "PASS70_PRIOR_BINDINGS_RETAINED_NOT_RECOUNTED",
+  "primary_maps56": {
+    "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/prior_primary_maps_519d289f.json",
+    "sha256": "90e3a1e22fd5c3462fbebfc272f05148a924b2a4b61f853e99b7009c876f4e84",
+    "bytes": 10118
+  },
+  "primary_rows9072": 9072,
+  "old_owner_rows70": [
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 18,
+      "row": "BattleScriptNative_AddCurvePoint\tfield:W.f0c\tf0c\tcurveEnd\tActual native format records and ScriptVm_ReadArguments plus Script07 hidden-return ARM evidence:curveEnd is endpoint/count dualrole at+0xc,curveStart at+0xd,points at+0x10. Read endpoints-start for selected range. Raw F32 words in u32/s32 draft types and struct-return ABI retained. _fflt converts integer XYZ into backing IEEE words;increments endpoint and VM result.",
+      "normalized_owner": "BattleScriptNative_AddCurvePoint"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 19,
+      "row": "BattleScriptNative_AddCurvePoint\tfield:W.f0d\tf0d\tcurveStart\tActual native format records and ScriptVm_ReadArguments plus Script07 hidden-return ARM evidence:curveEnd is endpoint/count dualrole at+0xc,curveStart at+0xd,points at+0x10. Read endpoints-start for selected range. Raw F32 words in u32/s32 draft types and struct-return ABI retained. _fflt converts integer XYZ into backing IEEE words;increments endpoint and VM result.",
+      "normalized_owner": "BattleScriptNative_AddCurvePoint"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 20,
+      "row": "BattleScriptNative_AddCurvePoint\tfield:W.e\te\tpoints\tActual native format records and ScriptVm_ReadArguments plus Script07 hidden-return ARM evidence:curveEnd is endpoint/count dualrole at+0xc,curveStart at+0xd,points at+0x10. Read endpoints-start for selected range. Raw F32 words in u32/s32 draft types and struct-return ABI retained. _fflt converts integer XYZ into backing IEEE words;increments endpoint and VM result.",
+      "normalized_owner": "BattleScriptNative_AddCurvePoint"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 21,
+      "row": "BattleScriptNative_AddCurvePoint\tfield:S.f208\tf208\tresult\tActual native format records and ScriptVm_ReadArguments plus Script07 hidden-return ARM evidence:curveEnd is endpoint/count dualrole at+0xc,curveStart at+0xd,points at+0x10. Read endpoints-start for selected range. Raw F32 words in u32/s32 draft types and struct-return ABI retained. _fflt converts integer XYZ into backing IEEE words;increments endpoint and VM result.",
+      "normalized_owner": "BattleScriptNative_AddCurvePoint"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 22,
+      "row": "BattleScriptNative_AddCurvePoint\tfield:S.f2d0\tf2d0\tcontext\tActual native format records and ScriptVm_ReadArguments plus Script07 hidden-return ARM evidence:curveEnd is endpoint/count dualrole at+0xc,curveStart at+0xd,points at+0x10. Read endpoints-start for selected range. Raw F32 words in u32/s32 draft types and struct-return ABI retained. _fflt converts integer XYZ into backing IEEE words;increments endpoint and VM result.",
+      "normalized_owner": "BattleScriptNative_AddCurvePoint"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 23,
+      "row": "BattleScriptNative_AddCurvePoint\tparameter:BattleScriptNative_AddCurvePoint\ts\tvm\tActual native format records and ScriptVm_ReadArguments plus Script07 hidden-return ARM evidence:curveEnd is endpoint/count dualrole at+0xc,curveStart at+0xd,points at+0x10. Read endpoints-start for selected range. Raw F32 words in u32/s32 draft types and struct-return ABI retained. _fflt converts integer XYZ into backing IEEE words;increments endpoint and VM result.",
+      "normalized_owner": "BattleScriptNative_AddCurvePoint"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 24,
+      "row": "BattleScriptNative_AddCurvePoint\tlocal:BattleScriptNative_AddCurvePoint:line10\ta\tx\tActual native format records and ScriptVm_ReadArguments plus Script07 hidden-return ARM evidence:curveEnd is endpoint/count dualrole at+0xc,curveStart at+0xd,points at+0x10. Read endpoints-start for selected range. Raw F32 words in u32/s32 draft types and struct-return ABI retained. _fflt converts integer XYZ into backing IEEE words;increments endpoint and VM result.",
+      "normalized_owner": "BattleScriptNative_AddCurvePoint"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 25,
+      "row": "BattleScriptNative_AddCurvePoint\tlocal:BattleScriptNative_AddCurvePoint:line10\tb\ty\tActual native format records and ScriptVm_ReadArguments plus Script07 hidden-return ARM evidence:curveEnd is endpoint/count dualrole at+0xc,curveStart at+0xd,points at+0x10. Read endpoints-start for selected range. Raw F32 words in u32/s32 draft types and struct-return ABI retained. _fflt converts integer XYZ into backing IEEE words;increments endpoint and VM result.",
+      "normalized_owner": "BattleScriptNative_AddCurvePoint"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 26,
+      "row": "BattleScriptNative_AddCurvePoint\tlocal:BattleScriptNative_AddCurvePoint:line10\tc\tz\tActual native format records and ScriptVm_ReadArguments plus Script07 hidden-return ARM evidence:curveEnd is endpoint/count dualrole at+0xc,curveStart at+0xd,points at+0x10. Read endpoints-start for selected range. Raw F32 words in u32/s32 draft types and struct-return ABI retained. _fflt converts integer XYZ into backing IEEE words;increments endpoint and VM result.",
+      "normalized_owner": "BattleScriptNative_AddCurvePoint"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 27,
+      "row": "BattleScriptNative_AddCurvePoint\tlocal:BattleScriptNative_AddCurvePoint:line11\tw\tcontext\tActual native format records and ScriptVm_ReadArguments plus Script07 hidden-return ARM evidence:curveEnd is endpoint/count dualrole at+0xc,curveStart at+0xd,points at+0x10. Read endpoints-start for selected range. Raw F32 words in u32/s32 draft types and struct-return ABI retained. _fflt converts integer XYZ into backing IEEE words;increments endpoint and VM result.",
+      "normalized_owner": "BattleScriptNative_AddCurvePoint"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 28,
+      "row": "BattleScriptNative_EvaluateCurvePoint\tfield:W.f0c\tf0c\tcurveEnd\tActual native format records and ScriptVm_ReadArguments plus Script07 hidden-return ARM evidence:curveEnd is endpoint/count dualrole at+0xc,curveStart at+0xd,points at+0x10. Read endpoints-start for selected range. Raw F32 words in u32/s32 draft types and struct-return ABI retained. Actual format %f%d%d%d;parameterBits remains s32;_ffix converts returned XYZwords.",
+      "normalized_owner": "BattleScriptNative_EvaluateCurvePoint"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 29,
+      "row": "BattleScriptNative_EvaluateCurvePoint\tfield:W.f0d\tf0d\tcurveStart\tActual native format records and ScriptVm_ReadArguments plus Script07 hidden-return ARM evidence:curveEnd is endpoint/count dualrole at+0xc,curveStart at+0xd,points at+0x10. Read endpoints-start for selected range. Raw F32 words in u32/s32 draft types and struct-return ABI retained. Actual format %f%d%d%d;parameterBits remains s32;_ffix converts returned XYZwords.",
+      "normalized_owner": "BattleScriptNative_EvaluateCurvePoint"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 30,
+      "row": "BattleScriptNative_EvaluateCurvePoint\tfield:W.e\te\tpoints\tActual native format records and ScriptVm_ReadArguments plus Script07 hidden-return ARM evidence:curveEnd is endpoint/count dualrole at+0xc,curveStart at+0xd,points at+0x10. Read endpoints-start for selected range. Raw F32 words in u32/s32 draft types and struct-return ABI retained. Actual format %f%d%d%d;parameterBits remains s32;_ffix converts returned XYZwords.",
+      "normalized_owner": "BattleScriptNative_EvaluateCurvePoint"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 31,
+      "row": "BattleScriptNative_EvaluateCurvePoint\tfield:S.f2d0\tf2d0\tcontext\tActual native format records and ScriptVm_ReadArguments plus Script07 hidden-return ARM evidence:curveEnd is endpoint/count dualrole at+0xc,curveStart at+0xd,points at+0x10. Read endpoints-start for selected range. Raw F32 words in u32/s32 draft types and struct-return ABI retained. Actual format %f%d%d%d;parameterBits remains s32;_ffix converts returned XYZwords.",
+      "normalized_owner": "BattleScriptNative_EvaluateCurvePoint"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 32,
+      "row": "BattleScriptNative_EvaluateCurvePoint\tparameter:BattleScriptNative_EvaluateCurvePoint\ts\tvm\tActual native format records and ScriptVm_ReadArguments plus Script07 hidden-return ARM evidence:curveEnd is endpoint/count dualrole at+0xc,curveStart at+0xd,points at+0x10. Read endpoints-start for selected range. Raw F32 words in u32/s32 draft types and struct-return ABI retained. Actual format %f%d%d%d;parameterBits remains s32;_ffix converts returned XYZwords.",
+      "normalized_owner": "BattleScriptNative_EvaluateCurvePoint"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 33,
+      "row": "BattleScriptNative_EvaluateCurvePoint\tlocal:BattleScriptNative_EvaluateCurvePoint:line12\ta\tparameterBits\tActual native format records and ScriptVm_ReadArguments plus Script07 hidden-return ARM evidence:curveEnd is endpoint/count dualrole at+0xc,curveStart at+0xd,points at+0x10. Read endpoints-start for selected range. Raw F32 words in u32/s32 draft types and struct-return ABI retained. Actual format %f%d%d%d;parameterBits remains s32;_ffix converts returned XYZwords.",
+      "normalized_owner": "BattleScriptNative_EvaluateCurvePoint"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 34,
+      "row": "BattleScriptNative_EvaluateCurvePoint\tlocal:BattleScriptNative_EvaluateCurvePoint:line13\tb\txOut\tActual native format records and ScriptVm_ReadArguments plus Script07 hidden-return ARM evidence:curveEnd is endpoint/count dualrole at+0xc,curveStart at+0xd,points at+0x10. Read endpoints-start for selected range. Raw F32 words in u32/s32 draft types and struct-return ABI retained. Actual format %f%d%d%d;parameterBits remains s32;_ffix converts returned XYZwords.",
+      "normalized_owner": "BattleScriptNative_EvaluateCurvePoint"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 35,
+      "row": "BattleScriptNative_EvaluateCurvePoint\tlocal:BattleScriptNative_EvaluateCurvePoint:line13\tc\tyOut\tActual native format records and ScriptVm_ReadArguments plus Script07 hidden-return ARM evidence:curveEnd is endpoint/count dualrole at+0xc,curveStart at+0xd,points at+0x10. Read endpoints-start for selected range. Raw F32 words in u32/s32 draft types and struct-return ABI retained. Actual format %f%d%d%d;parameterBits remains s32;_ffix converts returned XYZwords.",
+      "normalized_owner": "BattleScriptNative_EvaluateCurvePoint"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 36,
+      "row": "BattleScriptNative_EvaluateCurvePoint\tlocal:BattleScriptNative_EvaluateCurvePoint:line13\td\tzOut\tActual native format records and ScriptVm_ReadArguments plus Script07 hidden-return ARM evidence:curveEnd is endpoint/count dualrole at+0xc,curveStart at+0xd,points at+0x10. Read endpoints-start for selected range. Raw F32 words in u32/s32 draft types and struct-return ABI retained. Actual format %f%d%d%d;parameterBits remains s32;_ffix converts returned XYZwords.",
+      "normalized_owner": "BattleScriptNative_EvaluateCurvePoint"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 37,
+      "row": "BattleScriptNative_EvaluateCurvePoint\tlocal:BattleScriptNative_EvaluateCurvePoint:line14\tr\tpoint\tActual native format records and ScriptVm_ReadArguments plus Script07 hidden-return ARM evidence:curveEnd is endpoint/count dualrole at+0xc,curveStart at+0xd,points at+0x10. Read endpoints-start for selected range. Raw F32 words in u32/s32 draft types and struct-return ABI retained. Actual format %f%d%d%d;parameterBits remains s32;_ffix converts returned XYZwords.",
+      "normalized_owner": "BattleScriptNative_EvaluateCurvePoint"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 38,
+      "row": "BattleScriptNative_EvaluateCurvePoint\tlocal:BattleScriptNative_EvaluateCurvePoint:line15\tw\tcontext\tActual native format records and ScriptVm_ReadArguments plus Script07 hidden-return ARM evidence:curveEnd is endpoint/count dualrole at+0xc,curveStart at+0xd,points at+0x10. Read endpoints-start for selected range. Raw F32 words in u32/s32 draft types and struct-return ABI retained. Actual format %f%d%d%d;parameterBits remains s32;_ffix converts returned XYZwords.",
+      "normalized_owner": "BattleScriptNative_EvaluateCurvePoint"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 39,
+      "row": "BattleScriptNative_SetCurveRange\tfield:W.f0c\tf0c\tcurveEnd\tActual native format records and ScriptVm_ReadArguments plus Script07 hidden-return ARM evidence:curveEnd is endpoint/count dualrole at+0xc,curveStart at+0xd,points at+0x10. Read endpoints-start for selected range. Raw F32 words in u32/s32 draft types and struct-return ABI retained. Stores end=start+count,not absolute second endpoint.",
+      "normalized_owner": "BattleScriptNative_SetCurveRange"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 40,
+      "row": "BattleScriptNative_SetCurveRange\tfield:W.f0d\tf0d\tcurveStart\tActual native format records and ScriptVm_ReadArguments plus Script07 hidden-return ARM evidence:curveEnd is endpoint/count dualrole at+0xc,curveStart at+0xd,points at+0x10. Read endpoints-start for selected range. Raw F32 words in u32/s32 draft types and struct-return ABI retained. Stores end=start+count,not absolute second endpoint.",
+      "normalized_owner": "BattleScriptNative_SetCurveRange"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 41,
+      "row": "BattleScriptNative_SetCurveRange\tfield:S.f2d0\tf2d0\tcontext\tActual native format records and ScriptVm_ReadArguments plus Script07 hidden-return ARM evidence:curveEnd is endpoint/count dualrole at+0xc,curveStart at+0xd,points at+0x10. Read endpoints-start for selected range. Raw F32 words in u32/s32 draft types and struct-return ABI retained. Stores end=start+count,not absolute second endpoint.",
+      "normalized_owner": "BattleScriptNative_SetCurveRange"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 42,
+      "row": "BattleScriptNative_SetCurveRange\tparameter:BattleScriptNative_SetCurveRange\ts\tvm\tActual native format records and ScriptVm_ReadArguments plus Script07 hidden-return ARM evidence:curveEnd is endpoint/count dualrole at+0xc,curveStart at+0xd,points at+0x10. Read endpoints-start for selected range. Raw F32 words in u32/s32 draft types and struct-return ABI retained. Stores end=start+count,not absolute second endpoint.",
+      "normalized_owner": "BattleScriptNative_SetCurveRange"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 43,
+      "row": "BattleScriptNative_SetCurveRange\tlocal:BattleScriptNative_SetCurveRange:line8\ta\tstart\tActual native format records and ScriptVm_ReadArguments plus Script07 hidden-return ARM evidence:curveEnd is endpoint/count dualrole at+0xc,curveStart at+0xd,points at+0x10. Read endpoints-start for selected range. Raw F32 words in u32/s32 draft types and struct-return ABI retained. Stores end=start+count,not absolute second endpoint.",
+      "normalized_owner": "BattleScriptNative_SetCurveRange"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 44,
+      "row": "BattleScriptNative_SetCurveRange\tlocal:BattleScriptNative_SetCurveRange:line8\tb\tcount\tActual native format records and ScriptVm_ReadArguments plus Script07 hidden-return ARM evidence:curveEnd is endpoint/count dualrole at+0xc,curveStart at+0xd,points at+0x10. Read endpoints-start for selected range. Raw F32 words in u32/s32 draft types and struct-return ABI retained. Stores end=start+count,not absolute second endpoint.",
+      "normalized_owner": "BattleScriptNative_SetCurveRange"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 45,
+      "row": "BattleScriptNative_SetCurveRange\tlocal:BattleScriptNative_SetCurveRange:line9\tw\tcontext\tActual native format records and ScriptVm_ReadArguments plus Script07 hidden-return ARM evidence:curveEnd is endpoint/count dualrole at+0xc,curveStart at+0xd,points at+0x10. Read endpoints-start for selected range. Raw F32 words in u32/s32 draft types and struct-return ABI retained. Stores end=start+count,not absolute second endpoint.",
+      "normalized_owner": "BattleScriptNative_SetCurveRange"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 99,
+      "row": "BattleScriptNative_MoveCameraToWorldPosition\tparameter:BattleScriptNative_MoveCameraToWorldPosition\ts\tvm\tScript07 producer/update/caller protocol:Map_GetViewPosition supplies viewX/Y,control points use0.1scale and update restores10scale. Parameter starts0,curveEnd3/4,parameterStep from requested stepCount with original correction;unchanged-position path sets parameter/end1. Four-point count is clamped to max absolute view-axis displacement. curveEnd remains float also cast to pointcount. Decoded worldXYZ projected then viewportcenter128/120subtracted;curveMode0/1only. Negative-height terrain sampler left anonymous;no slope claim.",
+      "normalized_owner": "BattleScriptNative_MoveCameraToWorldPosition"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 100,
+      "row": "BattleScriptNative_MoveCameraToWorldPosition\tlocal:BattleScriptNative_MoveCameraToWorldPosition:line10\ta\tworldX\tScript07 producer/update/caller protocol:Map_GetViewPosition supplies viewX/Y,control points use0.1scale and update restores10scale. Parameter starts0,curveEnd3/4,parameterStep from requested stepCount with original correction;unchanged-position path sets parameter/end1. Four-point count is clamped to max absolute view-axis displacement. curveEnd remains float also cast to pointcount. Decoded worldXYZ projected then viewportcenter128/120subtracted;curveMode0/1only. Negative-height terrain sampler left anonymous;no slope claim.",
+      "normalized_owner": "BattleScriptNative_MoveCameraToWorldPosition"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 101,
+      "row": "BattleScriptNative_MoveCameraToWorldPosition\tlocal:BattleScriptNative_MoveCameraToWorldPosition:line10\tb\tworldHeight\tScript07 producer/update/caller protocol:Map_GetViewPosition supplies viewX/Y,control points use0.1scale and update restores10scale. Parameter starts0,curveEnd3/4,parameterStep from requested stepCount with original correction;unchanged-position path sets parameter/end1. Four-point count is clamped to max absolute view-axis displacement. curveEnd remains float also cast to pointcount. Decoded worldXYZ projected then viewportcenter128/120subtracted;curveMode0/1only. Negative-height terrain sampler left anonymous;no slope claim.",
+      "normalized_owner": "BattleScriptNative_MoveCameraToWorldPosition"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 102,
+      "row": "BattleScriptNative_MoveCameraToWorldPosition\tlocal:BattleScriptNative_MoveCameraToWorldPosition:line10\tc\tworldZ\tScript07 producer/update/caller protocol:Map_GetViewPosition supplies viewX/Y,control points use0.1scale and update restores10scale. Parameter starts0,curveEnd3/4,parameterStep from requested stepCount with original correction;unchanged-position path sets parameter/end1. Four-point count is clamped to max absolute view-axis displacement. curveEnd remains float also cast to pointcount. Decoded worldXYZ projected then viewportcenter128/120subtracted;curveMode0/1only. Negative-height terrain sampler left anonymous;no slope claim.",
+      "normalized_owner": "BattleScriptNative_MoveCameraToWorldPosition"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 103,
+      "row": "BattleScriptNative_MoveCameraToWorldPosition\tlocal:BattleScriptNative_MoveCameraToWorldPosition:line10\td\tstepCount\tScript07 producer/update/caller protocol:Map_GetViewPosition supplies viewX/Y,control points use0.1scale and update restores10scale. Parameter starts0,curveEnd3/4,parameterStep from requested stepCount with original correction;unchanged-position path sets parameter/end1. Four-point count is clamped to max absolute view-axis displacement. curveEnd remains float also cast to pointcount. Decoded worldXYZ projected then viewportcenter128/120subtracted;curveMode0/1only. Negative-height terrain sampler left anonymous;no slope claim.",
+      "normalized_owner": "BattleScriptNative_MoveCameraToWorldPosition"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 104,
+      "row": "BattleScriptNative_MoveCameraToWorldPosition\tlocal:BattleScriptNative_MoveCameraToWorldPosition:line10\te\tcurveMode\tScript07 producer/update/caller protocol:Map_GetViewPosition supplies viewX/Y,control points use0.1scale and update restores10scale. Parameter starts0,curveEnd3/4,parameterStep from requested stepCount with original correction;unchanged-position path sets parameter/end1. Four-point count is clamped to max absolute view-axis displacement. curveEnd remains float also cast to pointcount. Decoded worldXYZ projected then viewportcenter128/120subtracted;curveMode0/1only. Negative-height terrain sampler left anonymous;no slope claim.",
+      "normalized_owner": "BattleScriptNative_MoveCameraToWorldPosition"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 105,
+      "row": "BattleScriptNative_MoveCameraToWorldPosition\tlocal:BattleScriptNative_MoveCameraToWorldPosition:line11\tx\tprojectedX\tScript07 producer/update/caller protocol:Map_GetViewPosition supplies viewX/Y,control points use0.1scale and update restores10scale. Parameter starts0,curveEnd3/4,parameterStep from requested stepCount with original correction;unchanged-position path sets parameter/end1. Four-point count is clamped to max absolute view-axis displacement. curveEnd remains float also cast to pointcount. Decoded worldXYZ projected then viewportcenter128/120subtracted;curveMode0/1only. Negative-height terrain sampler left anonymous;no slope claim.",
+      "normalized_owner": "BattleScriptNative_MoveCameraToWorldPosition"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 106,
+      "row": "BattleScriptNative_MoveCameraToWorldPosition\tlocal:BattleScriptNative_MoveCameraToWorldPosition:line11\ty\tprojectedY\tScript07 producer/update/caller protocol:Map_GetViewPosition supplies viewX/Y,control points use0.1scale and update restores10scale. Parameter starts0,curveEnd3/4,parameterStep from requested stepCount with original correction;unchanged-position path sets parameter/end1. Four-point count is clamped to max absolute view-axis displacement. curveEnd remains float also cast to pointcount. Decoded worldXYZ projected then viewportcenter128/120subtracted;curveMode0/1only. Negative-height terrain sampler left anonymous;no slope claim.",
+      "normalized_owner": "BattleScriptNative_MoveCameraToWorldPosition"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 107,
+      "row": "BattleScriptNative_MoveCameraToWorldPosition\tlocal:BattleScriptNative_MoveCameraToWorldPosition:line11\tz\tprojectedZ\tScript07 producer/update/caller protocol:Map_GetViewPosition supplies viewX/Y,control points use0.1scale and update restores10scale. Parameter starts0,curveEnd3/4,parameterStep from requested stepCount with original correction;unchanged-position path sets parameter/end1. Four-point count is clamped to max absolute view-axis displacement. curveEnd remains float also cast to pointcount. Decoded worldXYZ projected then viewportcenter128/120subtracted;curveMode0/1only. Negative-height terrain sampler left anonymous;no slope claim.",
+      "normalized_owner": "BattleScriptNative_MoveCameraToWorldPosition"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 203,
+      "row": "BattleScriptNative_CreateUnitActorAfterimages\tfield:N.fc\tfc\tunitKey\tScript07 actual constructor/destructor/copy/renderer:afterimage allocation has actor+0x10,capacitys16+0x14,color+0x18,snapshot0x54array+0x1c. Actor+0x74animationEntry->+0x10animation->+0x150instances;List_FindByKey reads+0xc key. Renderer proves instancealpha+0x3e/color+0x44/depthOffset+0x40;List_Remove proves prev+4. All truncated records/arrays and opaque drawflags/polygon/depthpayloads retained. Extra bytes=(capacity-1)*0x54plus0x70base;size expression preserved.",
+      "normalized_owner": "BattleScriptNative_CreateUnitActorAfterimages"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 204,
+      "row": "BattleScriptNative_CreateUnitActorAfterimages\tfield:N.f10\tf10\tactor\tScript07 actual constructor/destructor/copy/renderer:afterimage allocation has actor+0x10,capacitys16+0x14,color+0x18,snapshot0x54array+0x1c. Actor+0x74animationEntry->+0x10animation->+0x150instances;List_FindByKey reads+0xc key. Renderer proves instancealpha+0x3e/color+0x44/depthOffset+0x40;List_Remove proves prev+4. All truncated records/arrays and opaque drawflags/polygon/depthpayloads retained. Extra bytes=(capacity-1)*0x54plus0x70base;size expression preserved.",
+      "normalized_owner": "BattleScriptNative_CreateUnitActorAfterimages"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 205,
+      "row": "BattleScriptNative_CreateUnitActorAfterimages\tfield:N.f14\tf14\tcapacity\tScript07 actual constructor/destructor/copy/renderer:afterimage allocation has actor+0x10,capacitys16+0x14,color+0x18,snapshot0x54array+0x1c. Actor+0x74animationEntry->+0x10animation->+0x150instances;List_FindByKey reads+0xc key. Renderer proves instancealpha+0x3e/color+0x44/depthOffset+0x40;List_Remove proves prev+4. All truncated records/arrays and opaque drawflags/polygon/depthpayloads retained. Extra bytes=(capacity-1)*0x54plus0x70base;size expression preserved.",
+      "normalized_owner": "BattleScriptNative_CreateUnitActorAfterimages"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 206,
+      "row": "BattleScriptNative_CreateUnitActorAfterimages\tfield:N.f18\tf18\tcolor\tScript07 actual constructor/destructor/copy/renderer:afterimage allocation has actor+0x10,capacitys16+0x14,color+0x18,snapshot0x54array+0x1c. Actor+0x74animationEntry->+0x10animation->+0x150instances;List_FindByKey reads+0xc key. Renderer proves instancealpha+0x3e/color+0x44/depthOffset+0x40;List_Remove proves prev+4. All truncated records/arrays and opaque drawflags/polygon/depthpayloads retained. Extra bytes=(capacity-1)*0x54plus0x70base;size expression preserved.",
+      "normalized_owner": "BattleScriptNative_CreateUnitActorAfterimages"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 207,
+      "row": "BattleScriptNative_CreateUnitActorAfterimages\tfield:W.f11c\tf11c\tafterimages\tScript07 actual constructor/destructor/copy/renderer:afterimage allocation has actor+0x10,capacitys16+0x14,color+0x18,snapshot0x54array+0x1c. Actor+0x74animationEntry->+0x10animation->+0x150instances;List_FindByKey reads+0xc key. Renderer proves instancealpha+0x3e/color+0x44/depthOffset+0x40;List_Remove proves prev+4. All truncated records/arrays and opaque drawflags/polygon/depthpayloads retained. Extra bytes=(capacity-1)*0x54plus0x70base;size expression preserved.",
+      "normalized_owner": "BattleScriptNative_CreateUnitActorAfterimages"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 208,
+      "row": "BattleScriptNative_CreateUnitActorAfterimages\tfield:S.f2d0\tf2d0\tcontext\tScript07 actual constructor/destructor/copy/renderer:afterimage allocation has actor+0x10,capacitys16+0x14,color+0x18,snapshot0x54array+0x1c. Actor+0x74animationEntry->+0x10animation->+0x150instances;List_FindByKey reads+0xc key. Renderer proves instancealpha+0x3e/color+0x44/depthOffset+0x40;List_Remove proves prev+4. All truncated records/arrays and opaque drawflags/polygon/depthpayloads retained. Extra bytes=(capacity-1)*0x54plus0x70base;size expression preserved.",
+      "normalized_owner": "BattleScriptNative_CreateUnitActorAfterimages"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 209,
+      "row": "BattleScriptNative_CreateUnitActorAfterimages\tparameter:BattleScriptNative_CreateUnitActorAfterimages\ts\tvm\tScript07 actual constructor/destructor/copy/renderer:afterimage allocation has actor+0x10,capacitys16+0x14,color+0x18,snapshot0x54array+0x1c. Actor+0x74animationEntry->+0x10animation->+0x150instances;List_FindByKey reads+0xc key. Renderer proves instancealpha+0x3e/color+0x44/depthOffset+0x40;List_Remove proves prev+4. All truncated records/arrays and opaque drawflags/polygon/depthpayloads retained. Extra bytes=(capacity-1)*0x54plus0x70base;size expression preserved.",
+      "normalized_owner": "BattleScriptNative_CreateUnitActorAfterimages"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 210,
+      "row": "BattleScriptNative_CreateUnitActorAfterimages\tlocal:BattleScriptNative_CreateUnitActorAfterimages:line14\ta\tunit\tScript07 actual constructor/destructor/copy/renderer:afterimage allocation has actor+0x10,capacitys16+0x14,color+0x18,snapshot0x54array+0x1c. Actor+0x74animationEntry->+0x10animation->+0x150instances;List_FindByKey reads+0xc key. Renderer proves instancealpha+0x3e/color+0x44/depthOffset+0x40;List_Remove proves prev+4. All truncated records/arrays and opaque drawflags/polygon/depthpayloads retained. Extra bytes=(capacity-1)*0x54plus0x70base;size expression preserved.",
+      "normalized_owner": "BattleScriptNative_CreateUnitActorAfterimages"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 211,
+      "row": "BattleScriptNative_CreateUnitActorAfterimages\tlocal:BattleScriptNative_CreateUnitActorAfterimages:line14\tb\tcapacity\tScript07 actual constructor/destructor/copy/renderer:afterimage allocation has actor+0x10,capacitys16+0x14,color+0x18,snapshot0x54array+0x1c. Actor+0x74animationEntry->+0x10animation->+0x150instances;List_FindByKey reads+0xc key. Renderer proves instancealpha+0x3e/color+0x44/depthOffset+0x40;List_Remove proves prev+4. All truncated records/arrays and opaque drawflags/polygon/depthpayloads retained. Extra bytes=(capacity-1)*0x54plus0x70base;size expression preserved.",
+      "normalized_owner": "BattleScriptNative_CreateUnitActorAfterimages"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 212,
+      "row": "BattleScriptNative_CreateUnitActorAfterimages\tlocal:BattleScriptNative_CreateUnitActorAfterimages:line15\tc\tcolor\tScript07 actual constructor/destructor/copy/renderer:afterimage allocation has actor+0x10,capacitys16+0x14,color+0x18,snapshot0x54array+0x1c. Actor+0x74animationEntry->+0x10animation->+0x150instances;List_FindByKey reads+0xc key. Renderer proves instancealpha+0x3e/color+0x44/depthOffset+0x40;List_Remove proves prev+4. All truncated records/arrays and opaque drawflags/polygon/depthpayloads retained. Extra bytes=(capacity-1)*0x54plus0x70base;size expression preserved.",
+      "normalized_owner": "BattleScriptNative_CreateUnitActorAfterimages"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 213,
+      "row": "BattleScriptNative_CreateUnitActorAfterimages\tlocal:BattleScriptNative_CreateUnitActorAfterimages:line16\tn\tafterimages\tScript07 actual constructor/destructor/copy/renderer:afterimage allocation has actor+0x10,capacitys16+0x14,color+0x18,snapshot0x54array+0x1c. Actor+0x74animationEntry->+0x10animation->+0x150instances;List_FindByKey reads+0xc key. Renderer proves instancealpha+0x3e/color+0x44/depthOffset+0x40;List_Remove proves prev+4. All truncated records/arrays and opaque drawflags/polygon/depthpayloads retained. Extra bytes=(capacity-1)*0x54plus0x70base;size expression preserved.",
+      "normalized_owner": "BattleScriptNative_CreateUnitActorAfterimages"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 214,
+      "row": "BattleScriptNative_CreateUnitActorAfterimages\tlocal:BattleScriptNative_CreateUnitActorAfterimages:line17\tsz\textraSnapshotBytes\tScript07 actual constructor/destructor/copy/renderer:afterimage allocation has actor+0x10,capacitys16+0x14,color+0x18,snapshot0x54array+0x1c. Actor+0x74animationEntry->+0x10animation->+0x150instances;List_FindByKey reads+0xc key. Renderer proves instancealpha+0x3e/color+0x44/depthOffset+0x40;List_Remove proves prev+4. All truncated records/arrays and opaque drawflags/polygon/depthpayloads retained. Extra bytes=(capacity-1)*0x54plus0x70base;size expression preserved.",
+      "normalized_owner": "BattleScriptNative_CreateUnitActorAfterimages"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 215,
+      "row": "BattleScriptNative_CreateUnitActorAfterimages\tlocal:BattleScriptNative_CreateUnitActorAfterimages:line18\tw\tcontext\tScript07 actual constructor/destructor/copy/renderer:afterimage allocation has actor+0x10,capacitys16+0x14,color+0x18,snapshot0x54array+0x1c. Actor+0x74animationEntry->+0x10animation->+0x150instances;List_FindByKey reads+0xc key. Renderer proves instancealpha+0x3e/color+0x44/depthOffset+0x40;List_Remove proves prev+4. All truncated records/arrays and opaque drawflags/polygon/depthpayloads retained. Extra bytes=(capacity-1)*0x54plus0x70base;size expression preserved.",
+      "normalized_owner": "BattleScriptNative_CreateUnitActorAfterimages"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 216,
+      "row": "BattleScriptNative_DestroyUnitActorAfterimages\tfield:W.f11c\tf11c\tafterimages\tScript07 actual constructor/destructor/copy/renderer:afterimage allocation has actor+0x10,capacitys16+0x14,color+0x18,snapshot0x54array+0x1c. Actor+0x74animationEntry->+0x10animation->+0x150instances;List_FindByKey reads+0xc key. Renderer proves instancealpha+0x3e/color+0x44/depthOffset+0x40;List_Remove proves prev+4. All truncated records/arrays and opaque drawflags/polygon/depthpayloads retained. Unit-keyed find/unlink then ownerdestructor;null behavior unchanged.",
+      "normalized_owner": "BattleScriptNative_DestroyUnitActorAfterimages"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 217,
+      "row": "BattleScriptNative_DestroyUnitActorAfterimages\tfield:S.f2d0\tf2d0\tcontext\tScript07 actual constructor/destructor/copy/renderer:afterimage allocation has actor+0x10,capacitys16+0x14,color+0x18,snapshot0x54array+0x1c. Actor+0x74animationEntry->+0x10animation->+0x150instances;List_FindByKey reads+0xc key. Renderer proves instancealpha+0x3e/color+0x44/depthOffset+0x40;List_Remove proves prev+4. All truncated records/arrays and opaque drawflags/polygon/depthpayloads retained. Unit-keyed find/unlink then ownerdestructor;null behavior unchanged.",
+      "normalized_owner": "BattleScriptNative_DestroyUnitActorAfterimages"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 218,
+      "row": "BattleScriptNative_DestroyUnitActorAfterimages\tparameter:BattleScriptNative_DestroyUnitActorAfterimages\ts\tvm\tScript07 actual constructor/destructor/copy/renderer:afterimage allocation has actor+0x10,capacitys16+0x14,color+0x18,snapshot0x54array+0x1c. Actor+0x74animationEntry->+0x10animation->+0x150instances;List_FindByKey reads+0xc key. Renderer proves instancealpha+0x3e/color+0x44/depthOffset+0x40;List_Remove proves prev+4. All truncated records/arrays and opaque drawflags/polygon/depthpayloads retained. Unit-keyed find/unlink then ownerdestructor;null behavior unchanged.",
+      "normalized_owner": "BattleScriptNative_DestroyUnitActorAfterimages"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 219,
+      "row": "BattleScriptNative_DestroyUnitActorAfterimages\tlocal:BattleScriptNative_DestroyUnitActorAfterimages:line11\ta\tunit\tScript07 actual constructor/destructor/copy/renderer:afterimage allocation has actor+0x10,capacitys16+0x14,color+0x18,snapshot0x54array+0x1c. Actor+0x74animationEntry->+0x10animation->+0x150instances;List_FindByKey reads+0xc key. Renderer proves instancealpha+0x3e/color+0x44/depthOffset+0x40;List_Remove proves prev+4. All truncated records/arrays and opaque drawflags/polygon/depthpayloads retained. Unit-keyed find/unlink then ownerdestructor;null behavior unchanged.",
+      "normalized_owner": "BattleScriptNative_DestroyUnitActorAfterimages"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 220,
+      "row": "BattleScriptNative_DestroyUnitActorAfterimages\tlocal:BattleScriptNative_DestroyUnitActorAfterimages:line12\tp\tafterimages\tScript07 actual constructor/destructor/copy/renderer:afterimage allocation has actor+0x10,capacitys16+0x14,color+0x18,snapshot0x54array+0x1c. Actor+0x74animationEntry->+0x10animation->+0x150instances;List_FindByKey reads+0xc key. Renderer proves instancealpha+0x3e/color+0x44/depthOffset+0x40;List_Remove proves prev+4. All truncated records/arrays and opaque drawflags/polygon/depthpayloads retained. Unit-keyed find/unlink then ownerdestructor;null behavior unchanged.",
+      "normalized_owner": "BattleScriptNative_DestroyUnitActorAfterimages"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 221,
+      "row": "BattleScriptNative_DestroyUnitActorAfterimages\tlocal:BattleScriptNative_DestroyUnitActorAfterimages:line13\tw\tcontext\tScript07 actual constructor/destructor/copy/renderer:afterimage allocation has actor+0x10,capacitys16+0x14,color+0x18,snapshot0x54array+0x1c. Actor+0x74animationEntry->+0x10animation->+0x150instances;List_FindByKey reads+0xc key. Renderer proves instancealpha+0x3e/color+0x44/depthOffset+0x40;List_Remove proves prev+4. All truncated records/arrays and opaque drawflags/polygon/depthpayloads retained. Unit-keyed find/unlink then ownerdestructor;null behavior unchanged.",
+      "normalized_owner": "BattleScriptNative_DestroyUnitActorAfterimages"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 222,
+      "row": "BattleScriptNative_UpdateUnitActorAfterimages\tfield:W.f11c\tf11c\tafterimages\tScript07 actual constructor/destructor/copy/renderer:afterimage allocation has actor+0x10,capacitys16+0x14,color+0x18,snapshot0x54array+0x1c. Actor+0x74animationEntry->+0x10animation->+0x150instances;List_FindByKey reads+0xc key. Renderer proves instancealpha+0x3e/color+0x44/depthOffset+0x40;List_Remove proves prev+4. All truncated records/arrays and opaque drawflags/polygon/depthpayloads retained. mode0updates;othermode meaning unknown and not labeled pause/disable.",
+      "normalized_owner": "BattleScriptNative_UpdateUnitActorAfterimages"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 223,
+      "row": "BattleScriptNative_UpdateUnitActorAfterimages\tfield:S.f2d0\tf2d0\tcontext\tScript07 actual constructor/destructor/copy/renderer:afterimage allocation has actor+0x10,capacitys16+0x14,color+0x18,snapshot0x54array+0x1c. Actor+0x74animationEntry->+0x10animation->+0x150instances;List_FindByKey reads+0xc key. Renderer proves instancealpha+0x3e/color+0x44/depthOffset+0x40;List_Remove proves prev+4. All truncated records/arrays and opaque drawflags/polygon/depthpayloads retained. mode0updates;othermode meaning unknown and not labeled pause/disable.",
+      "normalized_owner": "BattleScriptNative_UpdateUnitActorAfterimages"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 224,
+      "row": "BattleScriptNative_UpdateUnitActorAfterimages\tparameter:BattleScriptNative_UpdateUnitActorAfterimages\ts\tvm\tScript07 actual constructor/destructor/copy/renderer:afterimage allocation has actor+0x10,capacitys16+0x14,color+0x18,snapshot0x54array+0x1c. Actor+0x74animationEntry->+0x10animation->+0x150instances;List_FindByKey reads+0xc key. Renderer proves instancealpha+0x3e/color+0x44/depthOffset+0x40;List_Remove proves prev+4. All truncated records/arrays and opaque drawflags/polygon/depthpayloads retained. mode0updates;othermode meaning unknown and not labeled pause/disable.",
+      "normalized_owner": "BattleScriptNative_UpdateUnitActorAfterimages"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 225,
+      "row": "BattleScriptNative_UpdateUnitActorAfterimages\tlocal:BattleScriptNative_UpdateUnitActorAfterimages:line10\ta\tunit\tScript07 actual constructor/destructor/copy/renderer:afterimage allocation has actor+0x10,capacitys16+0x14,color+0x18,snapshot0x54array+0x1c. Actor+0x74animationEntry->+0x10animation->+0x150instances;List_FindByKey reads+0xc key. Renderer proves instancealpha+0x3e/color+0x44/depthOffset+0x40;List_Remove proves prev+4. All truncated records/arrays and opaque drawflags/polygon/depthpayloads retained. mode0updates;othermode meaning unknown and not labeled pause/disable.",
+      "normalized_owner": "BattleScriptNative_UpdateUnitActorAfterimages"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 226,
+      "row": "BattleScriptNative_UpdateUnitActorAfterimages\tlocal:BattleScriptNative_UpdateUnitActorAfterimages:line10\tb\tmode\tScript07 actual constructor/destructor/copy/renderer:afterimage allocation has actor+0x10,capacitys16+0x14,color+0x18,snapshot0x54array+0x1c. Actor+0x74animationEntry->+0x10animation->+0x150instances;List_FindByKey reads+0xc key. Renderer proves instancealpha+0x3e/color+0x44/depthOffset+0x40;List_Remove proves prev+4. All truncated records/arrays and opaque drawflags/polygon/depthpayloads retained. mode0updates;othermode meaning unknown and not labeled pause/disable.",
+      "normalized_owner": "BattleScriptNative_UpdateUnitActorAfterimages"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 227,
+      "row": "BattleScriptNative_UpdateUnitActorAfterimages\tlocal:BattleScriptNative_UpdateUnitActorAfterimages:line11\tw\tcontext\tScript07 actual constructor/destructor/copy/renderer:afterimage allocation has actor+0x10,capacitys16+0x14,color+0x18,snapshot0x54array+0x1c. Actor+0x74animationEntry->+0x10animation->+0x150instances;List_FindByKey reads+0xc key. Renderer proves instancealpha+0x3e/color+0x44/depthOffset+0x40;List_Remove proves prev+4. All truncated records/arrays and opaque drawflags/polygon/depthpayloads retained. mode0updates;othermode meaning unknown and not labeled pause/disable.",
+      "normalized_owner": "BattleScriptNative_UpdateUnitActorAfterimages"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "line": 228,
+      "row": "BattleScriptNative_UpdateUnitActorAfterimages\tlocal:BattleScriptNative_UpdateUnitActorAfterimages:line12\tp\tafterimages\tScript07 actual constructor/destructor/copy/renderer:afterimage allocation has actor+0x10,capacitys16+0x14,color+0x18,snapshot0x54array+0x1c. Actor+0x74animationEntry->+0x10animation->+0x150instances;List_FindByKey reads+0xc key. Renderer proves instancealpha+0x3e/color+0x44/depthOffset+0x40;List_Remove proves prev+4. All truncated records/arrays and opaque drawflags/polygon/depthpayloads retained. mode0updates;othermode meaning unknown and not labeled pause/disable.",
+      "normalized_owner": "BattleScriptNative_UpdateUnitActorAfterimages"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/render_locals_02_map.tsv",
+        "sha256": "b15865113f59655aa34c6a5568649bd92bbd2dc6c29f177086bd42dbd5214d38",
+        "bytes": 140541
+      },
+      "line": 201,
+      "row": "BattleScriptNative_SetDropItemScale\tfield:T.f24\tf24\tscaleX\tScript08 actual resource battle/na_bin_dropitem.bin,init/load/pool/draw/teardown andtask literal consumers prove renderer0xf0:four0x38slots,frameRuntime+e0,drawTask+e4,instances+e8,nextkey+ec. Instances referenceCount+8,key+c,currentworld+10,cachedworld+16,projected+1c,scale+24/+28,depthOffset+2c,alpha+2e,animationTask+30,owner+34. Partial recordextents/types remain unchanged;shared battlecounter unclassified.Actual ROMformats andoperations:scaleX/YF32inputwords multiply4096androundsignedhalf;fieldsconsumedas12fractionbitcoefficients. Dropnativeformat%d%d%dversusicon%d%f%fisintentionallypreserved;Vm_ReadArgumentscopiesraw32bits. ReusedroundedScalevaluechangesaxisandhasneutralname.",
+      "normalized_owner": "BattleScriptNative_SetDropItemScale"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/render_locals_02_map.tsv",
+        "sha256": "b15865113f59655aa34c6a5568649bd92bbd2dc6c29f177086bd42dbd5214d38",
+        "bytes": 140541
+      },
+      "line": 202,
+      "row": "BattleScriptNative_SetDropItemScale\tfield:T.f28\tf28\tscaleY\tScript08 actual resource battle/na_bin_dropitem.bin,init/load/pool/draw/teardown andtask literal consumers prove renderer0xf0:four0x38slots,frameRuntime+e0,drawTask+e4,instances+e8,nextkey+ec. Instances referenceCount+8,key+c,currentworld+10,cachedworld+16,projected+1c,scale+24/+28,depthOffset+2c,alpha+2e,animationTask+30,owner+34. Partial recordextents/types remain unchanged;shared battlecounter unclassified.Actual ROMformats andoperations:scaleX/YF32inputwords multiply4096androundsignedhalf;fieldsconsumedas12fractionbitcoefficients. Dropnativeformat%d%d%dversusicon%d%f%fisintentionallypreserved;Vm_ReadArgumentscopiesraw32bits. ReusedroundedScalevaluechangesaxisandhasneutralname.",
+      "normalized_owner": "BattleScriptNative_SetDropItemScale"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/render_locals_02_map.tsv",
+        "sha256": "b15865113f59655aa34c6a5568649bd92bbd2dc6c29f177086bd42dbd5214d38",
+        "bytes": 140541
+      },
+      "line": 203,
+      "row": "BattleScriptNative_SetDropItemScale\tparameter:BattleScriptNative_SetDropItemScale\ts\tvm\tScript08 actual resource battle/na_bin_dropitem.bin,init/load/pool/draw/teardown andtask literal consumers prove renderer0xf0:four0x38slots,frameRuntime+e0,drawTask+e4,instances+e8,nextkey+ec. Instances referenceCount+8,key+c,currentworld+10,cachedworld+16,projected+1c,scale+24/+28,depthOffset+2c,alpha+2e,animationTask+30,owner+34. Partial recordextents/types remain unchanged;shared battlecounter unclassified.Actual ROMformats andoperations:scaleX/YF32inputwords multiply4096androundsignedhalf;fieldsconsumedas12fractionbitcoefficients. Dropnativeformat%d%d%dversusicon%d%f%fisintentionallypreserved;Vm_ReadArgumentscopiesraw32bits. ReusedroundedScalevaluechangesaxisandhasneutralname.",
+      "normalized_owner": "BattleScriptNative_SetDropItemScale"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/render_locals_02_map.tsv",
+        "sha256": "b15865113f59655aa34c6a5568649bd92bbd2dc6c29f177086bd42dbd5214d38",
+        "bytes": 140541
+      },
+      "line": 204,
+      "row": "BattleScriptNative_SetDropItemScale\tlocal:BattleScriptNative_SetDropItemScale:line7\tt\tinstance\tScript08 actual resource battle/na_bin_dropitem.bin,init/load/pool/draw/teardown andtask literal consumers prove renderer0xf0:four0x38slots,frameRuntime+e0,drawTask+e4,instances+e8,nextkey+ec. Instances referenceCount+8,key+c,currentworld+10,cachedworld+16,projected+1c,scale+24/+28,depthOffset+2c,alpha+2e,animationTask+30,owner+34. Partial recordextents/types remain unchanged;shared battlecounter unclassified.Actual ROMformats andoperations:scaleX/YF32inputwords multiply4096androundsignedhalf;fieldsconsumedas12fractionbitcoefficients. Dropnativeformat%d%d%dversusicon%d%f%fisintentionallypreserved;Vm_ReadArgumentscopiesraw32bits. ReusedroundedScalevaluechangesaxisandhasneutralname.",
+      "normalized_owner": "BattleScriptNative_SetDropItemScale"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/render_locals_02_map.tsv",
+        "sha256": "b15865113f59655aa34c6a5568649bd92bbd2dc6c29f177086bd42dbd5214d38",
+        "bytes": 140541
+      },
+      "line": 205,
+      "row": "BattleScriptNative_SetDropItemScale\tlocal:BattleScriptNative_SetDropItemScale:line8\tx\tscaleX\tScript08 actual resource battle/na_bin_dropitem.bin,init/load/pool/draw/teardown andtask literal consumers prove renderer0xf0:four0x38slots,frameRuntime+e0,drawTask+e4,instances+e8,nextkey+ec. Instances referenceCount+8,key+c,currentworld+10,cachedworld+16,projected+1c,scale+24/+28,depthOffset+2c,alpha+2e,animationTask+30,owner+34. Partial recordextents/types remain unchanged;shared battlecounter unclassified.Actual ROMformats andoperations:scaleX/YF32inputwords multiply4096androundsignedhalf;fieldsconsumedas12fractionbitcoefficients. Dropnativeformat%d%d%dversusicon%d%f%fisintentionallypreserved;Vm_ReadArgumentscopiesraw32bits. ReusedroundedScalevaluechangesaxisandhasneutralname.",
+      "normalized_owner": "BattleScriptNative_SetDropItemScale"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/render_locals_02_map.tsv",
+        "sha256": "b15865113f59655aa34c6a5568649bd92bbd2dc6c29f177086bd42dbd5214d38",
+        "bytes": 140541
+      },
+      "line": 206,
+      "row": "BattleScriptNative_SetDropItemScale\tlocal:BattleScriptNative_SetDropItemScale:line9\ty\tscaleY\tScript08 actual resource battle/na_bin_dropitem.bin,init/load/pool/draw/teardown andtask literal consumers prove renderer0xf0:four0x38slots,frameRuntime+e0,drawTask+e4,instances+e8,nextkey+ec. Instances referenceCount+8,key+c,currentworld+10,cachedworld+16,projected+1c,scale+24/+28,depthOffset+2c,alpha+2e,animationTask+30,owner+34. Partial recordextents/types remain unchanged;shared battlecounter unclassified.Actual ROMformats andoperations:scaleX/YF32inputwords multiply4096androundsignedhalf;fieldsconsumedas12fractionbitcoefficients. Dropnativeformat%d%d%dversusicon%d%f%fisintentionallypreserved;Vm_ReadArgumentscopiesraw32bits. ReusedroundedScalevaluechangesaxisandhasneutralname.",
+      "normalized_owner": "BattleScriptNative_SetDropItemScale"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/render_locals_02_map.tsv",
+        "sha256": "b15865113f59655aa34c6a5568649bd92bbd2dc6c29f177086bd42dbd5214d38",
+        "bytes": 140541
+      },
+      "line": 207,
+      "row": "BattleScriptNative_SetDropItemScale\tlocal:BattleScriptNative_SetDropItemScale:line10\tv\troundedScale\tScript08 actual resource battle/na_bin_dropitem.bin,init/load/pool/draw/teardown andtask literal consumers prove renderer0xf0:four0x38slots,frameRuntime+e0,drawTask+e4,instances+e8,nextkey+ec. Instances referenceCount+8,key+c,currentworld+10,cachedworld+16,projected+1c,scale+24/+28,depthOffset+2c,alpha+2e,animationTask+30,owner+34. Partial recordextents/types remain unchanged;shared battlecounter unclassified.Actual ROMformats andoperations:scaleX/YF32inputwords multiply4096androundsignedhalf;fieldsconsumedas12fractionbitcoefficients. Dropnativeformat%d%d%dversusicon%d%f%fisintentionallypreserved;Vm_ReadArgumentscopiesraw32bits. ReusedroundedScalevaluechangesaxisandhasneutralname.",
+      "normalized_owner": "BattleScriptNative_SetDropItemScale"
+    }
+  ],
+  "full_relevant_maps": [
+    {
+      "original": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/author_sdk/history/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      }
+    },
+    {
+      "original": {
+        "path": "docs/research/names/render_locals_02_map.tsv",
+        "sha256": "b15865113f59655aa34c6a5568649bd92bbd2dc6c29f177086bd42dbd5214d38",
+        "bytes": 140541
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/author_sdk/history/render_locals_02_map.tsv",
+        "sha256": "b15865113f59655aa34c6a5568649bd92bbd2dc6c29f177086bd42dbd5214d38",
+        "bytes": 140541
+      }
+    }
+  ],
+  "current_observations": [
+    [
+      "BattleScriptNative_AddCurvePoint",
+      "field:E.x",
+      "x",
+      "u32"
+    ],
+    [
+      "BattleScriptNative_AddCurvePoint",
+      "field:E.y",
+      "y",
+      "u32"
+    ],
+    [
+      "BattleScriptNative_AddCurvePoint",
+      "field:E.z",
+      "z",
+      "u32"
+    ],
+    [
+      "BattleScriptNative_AddCurvePoint",
+      "field:E.w",
+      "w",
+      "u32"
+    ],
+    [
+      "BattleScriptNative_AddCurvePoint",
+      "type",
+      "E",
+      "struct E"
+    ],
+    [
+      "BattleScriptNative_AddCurvePoint",
+      "field:W.pad",
+      "pad",
+      "u8[12]"
+    ],
+    [
+      "BattleScriptNative_AddCurvePoint",
+      "field:W.curveEnd",
+      "curveEnd",
+      "s8"
+    ],
+    [
+      "BattleScriptNative_AddCurvePoint",
+      "field:W.curveStart",
+      "curveStart",
+      "s8"
+    ],
+    [
+      "BattleScriptNative_AddCurvePoint",
+      "field:W.p",
+      "p",
+      "s8[2]"
+    ],
+    [
+      "BattleScriptNative_AddCurvePoint",
+      "field:W.points",
+      "points",
+      "E[1]"
+    ],
+    [
+      "BattleScriptNative_AddCurvePoint",
+      "type",
+      "W",
+      "struct W"
+    ],
+    [
+      "BattleScriptNative_AddCurvePoint",
+      "field:S.pad",
+      "pad",
+      "u8[520]"
+    ],
+    [
+      "BattleScriptNative_AddCurvePoint",
+      "field:S.result",
+      "result",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_AddCurvePoint",
+      "field:S.pad2",
+      "pad2",
+      "u8[196]"
+    ],
+    [
+      "BattleScriptNative_AddCurvePoint",
+      "field:S.context",
+      "context",
+      "W *"
+    ],
+    [
+      "BattleScriptNative_AddCurvePoint",
+      "type",
+      "S",
+      "struct S"
+    ],
+    [
+      "BattleScriptNative_AddCurvePoint",
+      "param:BattleScriptNative_AddCurvePoint",
+      "vm",
+      "S *"
+    ],
+    [
+      "BattleScriptNative_AddCurvePoint",
+      "local:BattleScriptNative_AddCurvePoint:line10",
+      "x",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_AddCurvePoint",
+      "local:BattleScriptNative_AddCurvePoint:line10",
+      "y",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_AddCurvePoint",
+      "local:BattleScriptNative_AddCurvePoint:line10",
+      "z",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_AddCurvePoint",
+      "local:BattleScriptNative_AddCurvePoint:line11",
+      "context",
+      "W *"
+    ],
+    [
+      "BattleScriptNative_CreateItemIconInstance",
+      "field:W.pad",
+      "pad",
+      "u8[12]"
+    ],
+    [
+      "BattleScriptNative_CreateItemIconInstance",
+      "field:W.f",
+      "f",
+      "void (*)(s32)"
+    ],
+    [
+      "BattleScriptNative_CreateItemIconInstance",
+      "field:W.vt",
+      "vt",
+      "struct (unnamed struct at /Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/src/main/BattleScriptNative_CreateItemIconInstance.c:9:18) *"
+    ],
+    [
+      "BattleScriptNative_CreateItemIconInstance",
+      "field:W.pad",
+      "pad",
+      "u8[284]"
+    ],
+    [
+      "BattleScriptNative_CreateItemIconInstance",
+      "field:W.f120",
+      "f120",
+      "void *"
+    ],
+    [
+      "BattleScriptNative_CreateItemIconInstance",
+      "type",
+      "W",
+      "struct W"
+    ],
+    [
+      "BattleScriptNative_CreateItemIconInstance",
+      "field:S.pad",
+      "pad",
+      "u8[520]"
+    ],
+    [
+      "BattleScriptNative_CreateItemIconInstance",
+      "field:S.f208",
+      "f208",
+      "void *"
+    ],
+    [
+      "BattleScriptNative_CreateItemIconInstance",
+      "field:S.pad2",
+      "pad2",
+      "u8[196]"
+    ],
+    [
+      "BattleScriptNative_CreateItemIconInstance",
+      "field:S.f2d0",
+      "f2d0",
+      "W *"
+    ],
+    [
+      "BattleScriptNative_CreateItemIconInstance",
+      "type",
+      "S",
+      "struct S"
+    ],
+    [
+      "BattleScriptNative_CreateItemIconInstance",
+      "param:BattleScriptNative_CreateItemIconInstance",
+      "s",
+      "S *"
+    ],
+    [
+      "BattleScriptNative_CreateItemIconInstance",
+      "local:BattleScriptNative_CreateItemIconInstance:line13",
+      "a",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_CreateItemIconInstance",
+      "local:BattleScriptNative_CreateItemIconInstance:line14",
+      "p",
+      "void *"
+    ],
+    [
+      "BattleScriptNative_CreateItemIconInstance",
+      "local:BattleScriptNative_CreateItemIconInstance:line15",
+      "w",
+      "W *"
+    ],
+    [
+      "BattleScriptNative_CreateUnitActorAfterimages",
+      "field:N.pad",
+      "pad",
+      "u8[12]"
+    ],
+    [
+      "BattleScriptNative_CreateUnitActorAfterimages",
+      "field:N.unitKey",
+      "unitKey",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_CreateUnitActorAfterimages",
+      "field:N.actor",
+      "actor",
+      "void *"
+    ],
+    [
+      "BattleScriptNative_CreateUnitActorAfterimages",
+      "field:N.capacity",
+      "capacity",
+      "s16"
+    ],
+    [
+      "BattleScriptNative_CreateUnitActorAfterimages",
+      "field:N.p",
+      "p",
+      "u8[2]"
+    ],
+    [
+      "BattleScriptNative_CreateUnitActorAfterimages",
+      "field:N.color",
+      "color",
+      "s16"
+    ],
+    [
+      "BattleScriptNative_CreateUnitActorAfterimages",
+      "type",
+      "N",
+      "struct N"
+    ],
+    [
+      "BattleScriptNative_CreateUnitActorAfterimages",
+      "field:W.pad",
+      "pad",
+      "u8[284]"
+    ],
+    [
+      "BattleScriptNative_CreateUnitActorAfterimages",
+      "field:W.afterimages",
+      "afterimages",
+      "void *"
+    ],
+    [
+      "BattleScriptNative_CreateUnitActorAfterimages",
+      "type",
+      "W",
+      "struct W"
+    ],
+    [
+      "BattleScriptNative_CreateUnitActorAfterimages",
+      "field:S.pad",
+      "pad",
+      "u8[720]"
+    ],
+    [
+      "BattleScriptNative_CreateUnitActorAfterimages",
+      "field:S.context",
+      "context",
+      "W *"
+    ],
+    [
+      "BattleScriptNative_CreateUnitActorAfterimages",
+      "type",
+      "S",
+      "struct S"
+    ],
+    [
+      "BattleScriptNative_CreateUnitActorAfterimages",
+      "param:BattleScriptNative_CreateUnitActorAfterimages",
+      "vm",
+      "S *"
+    ],
+    [
+      "BattleScriptNative_CreateUnitActorAfterimages",
+      "local:BattleScriptNative_CreateUnitActorAfterimages:line14",
+      "unit",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_CreateUnitActorAfterimages",
+      "local:BattleScriptNative_CreateUnitActorAfterimages:line14",
+      "capacity",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_CreateUnitActorAfterimages",
+      "local:BattleScriptNative_CreateUnitActorAfterimages:line15",
+      "color",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_CreateUnitActorAfterimages",
+      "local:BattleScriptNative_CreateUnitActorAfterimages:line16",
+      "afterimages",
+      "N *"
+    ],
+    [
+      "BattleScriptNative_CreateUnitActorAfterimages",
+      "local:BattleScriptNative_CreateUnitActorAfterimages:line17",
+      "extraSnapshotBytes",
+      "u32"
+    ],
+    [
+      "BattleScriptNative_CreateUnitActorAfterimages",
+      "local:BattleScriptNative_CreateUnitActorAfterimages:line18",
+      "context",
+      "W *"
+    ],
+    [
+      "BattleScriptNative_DestroyUnitActorAfterimages",
+      "field:W.pad",
+      "pad",
+      "u8[284]"
+    ],
+    [
+      "BattleScriptNative_DestroyUnitActorAfterimages",
+      "field:W.afterimages",
+      "afterimages",
+      "void *"
+    ],
+    [
+      "BattleScriptNative_DestroyUnitActorAfterimages",
+      "type",
+      "W",
+      "struct W"
+    ],
+    [
+      "BattleScriptNative_DestroyUnitActorAfterimages",
+      "field:S.pad",
+      "pad",
+      "u8[720]"
+    ],
+    [
+      "BattleScriptNative_DestroyUnitActorAfterimages",
+      "field:S.context",
+      "context",
+      "W *"
+    ],
+    [
+      "BattleScriptNative_DestroyUnitActorAfterimages",
+      "type",
+      "S",
+      "struct S"
+    ],
+    [
+      "BattleScriptNative_DestroyUnitActorAfterimages",
+      "param:BattleScriptNative_DestroyUnitActorAfterimages",
+      "vm",
+      "S *"
+    ],
+    [
+      "BattleScriptNative_DestroyUnitActorAfterimages",
+      "local:BattleScriptNative_DestroyUnitActorAfterimages:line11",
+      "unit",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_DestroyUnitActorAfterimages",
+      "local:BattleScriptNative_DestroyUnitActorAfterimages:line12",
+      "afterimages",
+      "void *"
+    ],
+    [
+      "BattleScriptNative_DestroyUnitActorAfterimages",
+      "local:BattleScriptNative_DestroyUnitActorAfterimages:line13",
+      "context",
+      "W *"
+    ],
+    [
+      "BattleScriptNative_EvaluateCurvePoint",
+      "field:E.x",
+      "x",
+      "u32"
+    ],
+    [
+      "BattleScriptNative_EvaluateCurvePoint",
+      "field:E.y",
+      "y",
+      "u32"
+    ],
+    [
+      "BattleScriptNative_EvaluateCurvePoint",
+      "field:E.z",
+      "z",
+      "u32"
+    ],
+    [
+      "BattleScriptNative_EvaluateCurvePoint",
+      "field:E.w",
+      "w",
+      "u32"
+    ],
+    [
+      "BattleScriptNative_EvaluateCurvePoint",
+      "type",
+      "E",
+      "struct E"
+    ],
+    [
+      "BattleScriptNative_EvaluateCurvePoint",
+      "field:W.pad",
+      "pad",
+      "u8[12]"
+    ],
+    [
+      "BattleScriptNative_EvaluateCurvePoint",
+      "field:W.curveEnd",
+      "curveEnd",
+      "s8"
+    ],
+    [
+      "BattleScriptNative_EvaluateCurvePoint",
+      "field:W.curveStart",
+      "curveStart",
+      "s8"
+    ],
+    [
+      "BattleScriptNative_EvaluateCurvePoint",
+      "field:W.p",
+      "p",
+      "s8[2]"
+    ],
+    [
+      "BattleScriptNative_EvaluateCurvePoint",
+      "field:W.points",
+      "points",
+      "E[1]"
+    ],
+    [
+      "BattleScriptNative_EvaluateCurvePoint",
+      "type",
+      "W",
+      "struct W"
+    ],
+    [
+      "BattleScriptNative_EvaluateCurvePoint",
+      "field:S.pad",
+      "pad",
+      "u8[720]"
+    ],
+    [
+      "BattleScriptNative_EvaluateCurvePoint",
+      "field:S.context",
+      "context",
+      "W *"
+    ],
+    [
+      "BattleScriptNative_EvaluateCurvePoint",
+      "type",
+      "S",
+      "struct S"
+    ],
+    [
+      "BattleScriptNative_EvaluateCurvePoint",
+      "field:R.x",
+      "x",
+      "u32"
+    ],
+    [
+      "BattleScriptNative_EvaluateCurvePoint",
+      "field:R.y",
+      "y",
+      "u32"
+    ],
+    [
+      "BattleScriptNative_EvaluateCurvePoint",
+      "field:R.z",
+      "z",
+      "u32"
+    ],
+    [
+      "BattleScriptNative_EvaluateCurvePoint",
+      "field:R.w",
+      "w",
+      "u32"
+    ],
+    [
+      "BattleScriptNative_EvaluateCurvePoint",
+      "type",
+      "R",
+      "struct R"
+    ],
+    [
+      "BattleScriptNative_EvaluateCurvePoint",
+      "param:BattleScriptNative_EvaluateCurvePoint",
+      "vm",
+      "S *"
+    ],
+    [
+      "BattleScriptNative_EvaluateCurvePoint",
+      "local:BattleScriptNative_EvaluateCurvePoint:line12",
+      "parameterBits",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_EvaluateCurvePoint",
+      "local:BattleScriptNative_EvaluateCurvePoint:line13",
+      "xOut",
+      "s32 *"
+    ],
+    [
+      "BattleScriptNative_EvaluateCurvePoint",
+      "local:BattleScriptNative_EvaluateCurvePoint:line13",
+      "yOut",
+      "s32 *"
+    ],
+    [
+      "BattleScriptNative_EvaluateCurvePoint",
+      "local:BattleScriptNative_EvaluateCurvePoint:line13",
+      "zOut",
+      "s32 *"
+    ],
+    [
+      "BattleScriptNative_EvaluateCurvePoint",
+      "local:BattleScriptNative_EvaluateCurvePoint:line14",
+      "point",
+      "R"
+    ],
+    [
+      "BattleScriptNative_EvaluateCurvePoint",
+      "local:BattleScriptNative_EvaluateCurvePoint:line15",
+      "context",
+      "W *"
+    ],
+    [
+      "BattleScriptNative_GetDirectionDelta",
+      "param:BattleScriptNative_GetDirectionDelta",
+      "s",
+      "void *"
+    ],
+    [
+      "BattleScriptNative_GetDirectionDelta",
+      "local:BattleScriptNative_GetDirectionDelta:line6",
+      "a",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_GetDirectionDelta",
+      "local:BattleScriptNative_GetDirectionDelta:line7",
+      "b",
+      "s32 *"
+    ],
+    [
+      "BattleScriptNative_GetDirectionDelta",
+      "local:BattleScriptNative_GetDirectionDelta:line7",
+      "c",
+      "s32 *"
+    ],
+    [
+      "BattleScriptNative_GetDirectionFromDelta",
+      "field:S.pad",
+      "pad",
+      "u8[520]"
+    ],
+    [
+      "BattleScriptNative_GetDirectionFromDelta",
+      "field:S.f208",
+      "f208",
+      "u32"
+    ],
+    [
+      "BattleScriptNative_GetDirectionFromDelta",
+      "type",
+      "S",
+      "struct S"
+    ],
+    [
+      "BattleScriptNative_GetDirectionFromDelta",
+      "param:BattleScriptNative_GetDirectionFromDelta",
+      "s",
+      "S *"
+    ],
+    [
+      "BattleScriptNative_GetDirectionFromDelta",
+      "local:BattleScriptNative_GetDirectionFromDelta:line8",
+      "a",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_GetDirectionFromDelta",
+      "local:BattleScriptNative_GetDirectionFromDelta:line8",
+      "b",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_GetUnitActorAnimationAndDirection",
+      "param:BattleScriptNative_GetUnitActorAnimationAndDirection",
+      "s",
+      "void *"
+    ],
+    [
+      "BattleScriptNative_GetUnitActorAnimationAndDirection",
+      "local:BattleScriptNative_GetUnitActorAnimationAndDirection:line10",
+      "a",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_GetUnitActorAnimationAndDirection",
+      "local:BattleScriptNative_GetUnitActorAnimationAndDirection:line11",
+      "b",
+      "s32 *"
+    ],
+    [
+      "BattleScriptNative_GetUnitActorAnimationAndDirection",
+      "local:BattleScriptNative_GetUnitActorAnimationAndDirection:line11",
+      "c",
+      "s32 *"
+    ],
+    [
+      "BattleScriptNative_GetUnitActorAnimationAndDirection",
+      "local:BattleScriptNative_GetUnitActorAnimationAndDirection:line12",
+      "p",
+      "void *"
+    ],
+    [
+      "BattleScriptNative_GetUnitActorDirection",
+      "field:S.pad",
+      "pad",
+      "u8[520]"
+    ],
+    [
+      "BattleScriptNative_GetUnitActorDirection",
+      "field:S.f208",
+      "f208",
+      "u32"
+    ],
+    [
+      "BattleScriptNative_GetUnitActorDirection",
+      "type",
+      "S",
+      "struct S"
+    ],
+    [
+      "BattleScriptNative_GetUnitActorDirection",
+      "param:BattleScriptNative_GetUnitActorDirection",
+      "s",
+      "S *"
+    ],
+    [
+      "BattleScriptNative_GetUnitActorDirection",
+      "local:BattleScriptNative_GetUnitActorDirection:line10",
+      "a",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_MoveCameraToWorldPosition",
+      "param:BattleScriptNative_MoveCameraToWorldPosition",
+      "vm",
+      "void *"
+    ],
+    [
+      "BattleScriptNative_MoveCameraToWorldPosition",
+      "local:BattleScriptNative_MoveCameraToWorldPosition:line10",
+      "worldX",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_MoveCameraToWorldPosition",
+      "local:BattleScriptNative_MoveCameraToWorldPosition:line10",
+      "worldHeight",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_MoveCameraToWorldPosition",
+      "local:BattleScriptNative_MoveCameraToWorldPosition:line10",
+      "worldZ",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_MoveCameraToWorldPosition",
+      "local:BattleScriptNative_MoveCameraToWorldPosition:line10",
+      "stepCount",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_MoveCameraToWorldPosition",
+      "local:BattleScriptNative_MoveCameraToWorldPosition:line10",
+      "curveMode",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_MoveCameraToWorldPosition",
+      "local:BattleScriptNative_MoveCameraToWorldPosition:line11",
+      "projectedX",
+      "s16"
+    ],
+    [
+      "BattleScriptNative_MoveCameraToWorldPosition",
+      "local:BattleScriptNative_MoveCameraToWorldPosition:line11",
+      "projectedY",
+      "s16"
+    ],
+    [
+      "BattleScriptNative_MoveCameraToWorldPosition",
+      "local:BattleScriptNative_MoveCameraToWorldPosition:line11",
+      "projectedZ",
+      "s16"
+    ],
+    [
+      "BattleScriptNative_PlayUnitActorAnimation",
+      "field:V.pad",
+      "pad",
+      "u8[12]"
+    ],
+    [
+      "BattleScriptNative_PlayUnitActorAnimation",
+      "field:V.f",
+      "f",
+      "void (*)(s32)"
+    ],
+    [
+      "BattleScriptNative_PlayUnitActorAnimation",
+      "type",
+      "V",
+      "struct V"
+    ],
+    [
+      "BattleScriptNative_PlayUnitActorAnimation",
+      "field:S.pad",
+      "pad",
+      "u8[720]"
+    ],
+    [
+      "BattleScriptNative_PlayUnitActorAnimation",
+      "field:S.v",
+      "v",
+      "V *"
+    ],
+    [
+      "BattleScriptNative_PlayUnitActorAnimation",
+      "field:S.f2d0",
+      "f2d0",
+      "struct (unnamed struct at /Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/src/main/BattleScriptNative_PlayUnitActorAnimation.c:8:33) *"
+    ],
+    [
+      "BattleScriptNative_PlayUnitActorAnimation",
+      "type",
+      "S",
+      "struct S"
+    ],
+    [
+      "BattleScriptNative_PlayUnitActorAnimation",
+      "param:BattleScriptNative_PlayUnitActorAnimation",
+      "s",
+      "S *"
+    ],
+    [
+      "BattleScriptNative_PlayUnitActorAnimation",
+      "local:BattleScriptNative_PlayUnitActorAnimation:line11",
+      "a",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_PlayUnitActorAnimation",
+      "local:BattleScriptNative_PlayUnitActorAnimation:line11",
+      "b",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_PlayUnitActorAnimation",
+      "local:BattleScriptNative_PlayUnitActorAnimation:line11",
+      "c",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_PlayUnitActorAnimation",
+      "local:BattleScriptNative_PlayUnitActorAnimation:line12",
+      "q",
+      "void *"
+    ],
+    [
+      "BattleScriptNative_QueueUnitActorAnimation",
+      "param:UnitActor_QueueAnimationByUnit",
+      "a",
+      "u32"
+    ],
+    [
+      "BattleScriptNative_QueueUnitActorAnimation",
+      "param:UnitActor_QueueAnimationByUnit",
+      "b",
+      "u32"
+    ],
+    [
+      "BattleScriptNative_QueueUnitActorAnimation",
+      "param:UnitActor_QueueAnimationByUnit",
+      "c",
+      "u32"
+    ],
+    [
+      "BattleScriptNative_QueueUnitActorAnimation",
+      "param:UnitActor_QueueAnimationByUnit",
+      "d",
+      "u32"
+    ],
+    [
+      "BattleScriptNative_QueueUnitActorAnimation",
+      "param:UnitActor_QueueAnimationByUnit",
+      "e",
+      "u32"
+    ],
+    [
+      "BattleScriptNative_QueueUnitActorAnimation",
+      "param:BattleScriptNative_QueueUnitActorAnimation",
+      "s",
+      "void *"
+    ],
+    [
+      "BattleScriptNative_QueueUnitActorAnimation",
+      "local:BattleScriptNative_QueueUnitActorAnimation:line7",
+      "a",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_QueueUnitActorAnimation",
+      "local:BattleScriptNative_QueueUnitActorAnimation:line7",
+      "b",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_QueueUnitActorAnimation",
+      "local:BattleScriptNative_QueueUnitActorAnimation:line7",
+      "c",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_QueueUnitActorAnimation",
+      "local:BattleScriptNative_QueueUnitActorAnimation:line7",
+      "d",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_QueueUnitActorAnimation",
+      "local:BattleScriptNative_QueueUnitActorAnimation:line7",
+      "e",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_QueueUnitActorStateAnimation",
+      "param:BattleScriptNative_QueueUnitActorStateAnimation",
+      "s",
+      "void *"
+    ],
+    [
+      "BattleScriptNative_QueueUnitActorStateAnimation",
+      "local:BattleScriptNative_QueueUnitActorStateAnimation:line9",
+      "a",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_QueueUnitActorStateAnimation",
+      "local:BattleScriptNative_QueueUnitActorStateAnimation:line10",
+      "p",
+      "void *"
+    ],
+    [
+      "BattleScriptNative_QueueUnitActorStateAnimationWithMode",
+      "param:BattleScriptNative_QueueUnitActorStateAnimationWithMode",
+      "s",
+      "void *"
+    ],
+    [
+      "BattleScriptNative_QueueUnitActorStateAnimationWithMode",
+      "local:BattleScriptNative_QueueUnitActorStateAnimationWithMode:line8",
+      "a",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_QueueUnitActorStateAnimationWithMode",
+      "local:BattleScriptNative_QueueUnitActorStateAnimationWithMode:line8",
+      "b",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_ReleaseDropItemInstance",
+      "field:W.pad",
+      "pad",
+      "u8[296]"
+    ],
+    [
+      "BattleScriptNative_ReleaseDropItemInstance",
+      "field:W.f128",
+      "f128",
+      "u8[1]"
+    ],
+    [
+      "BattleScriptNative_ReleaseDropItemInstance",
+      "type",
+      "W",
+      "struct W"
+    ],
+    [
+      "BattleScriptNative_ReleaseDropItemInstance",
+      "field:S.pad",
+      "pad",
+      "u8[720]"
+    ],
+    [
+      "BattleScriptNative_ReleaseDropItemInstance",
+      "field:S.f2d0",
+      "f2d0",
+      "W *"
+    ],
+    [
+      "BattleScriptNative_ReleaseDropItemInstance",
+      "type",
+      "S",
+      "struct S"
+    ],
+    [
+      "BattleScriptNative_ReleaseDropItemInstance",
+      "param:BattleScriptNative_ReleaseDropItemInstance",
+      "s",
+      "S *"
+    ],
+    [
+      "BattleScriptNative_ReleaseDropItemInstance",
+      "local:BattleScriptNative_ReleaseDropItemInstance:line9",
+      "a",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_ReleaseDropItemInstance",
+      "local:BattleScriptNative_ReleaseDropItemInstance:line10",
+      "w",
+      "W *"
+    ],
+    [
+      "BattleScriptNative_RequestEffectRelease",
+      "param:BattleScriptNative_RequestEffectRelease",
+      "s",
+      "void *"
+    ],
+    [
+      "BattleScriptNative_RequestEffectRelease",
+      "local:BattleScriptNative_RequestEffectRelease:line7",
+      "a",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_SetCurveRange",
+      "field:W.pad",
+      "pad",
+      "u8[12]"
+    ],
+    [
+      "BattleScriptNative_SetCurveRange",
+      "field:W.curveEnd",
+      "curveEnd",
+      "s8"
+    ],
+    [
+      "BattleScriptNative_SetCurveRange",
+      "field:W.curveStart",
+      "curveStart",
+      "s8"
+    ],
+    [
+      "BattleScriptNative_SetCurveRange",
+      "type",
+      "W",
+      "struct W"
+    ],
+    [
+      "BattleScriptNative_SetCurveRange",
+      "field:S.pad",
+      "pad",
+      "u8[720]"
+    ],
+    [
+      "BattleScriptNative_SetCurveRange",
+      "field:S.context",
+      "context",
+      "W *"
+    ],
+    [
+      "BattleScriptNative_SetCurveRange",
+      "type",
+      "S",
+      "struct S"
+    ],
+    [
+      "BattleScriptNative_SetCurveRange",
+      "param:BattleScriptNative_SetCurveRange",
+      "vm",
+      "S *"
+    ],
+    [
+      "BattleScriptNative_SetCurveRange",
+      "local:BattleScriptNative_SetCurveRange:line8",
+      "start",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_SetCurveRange",
+      "local:BattleScriptNative_SetCurveRange:line8",
+      "count",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_SetCurveRange",
+      "local:BattleScriptNative_SetCurveRange:line9",
+      "context",
+      "W *"
+    ],
+    [
+      "BattleScriptNative_SetDropItemAlpha",
+      "field:T.pad",
+      "pad",
+      "u8[46]"
+    ],
+    [
+      "BattleScriptNative_SetDropItemAlpha",
+      "field:T.b2e",
+      "b2e",
+      "u8"
+    ],
+    [
+      "BattleScriptNative_SetDropItemAlpha",
+      "type",
+      "T",
+      "struct T"
+    ],
+    [
+      "BattleScriptNative_SetDropItemAlpha",
+      "param:BattleScriptNative_SetDropItemAlpha",
+      "s",
+      "void *"
+    ],
+    [
+      "BattleScriptNative_SetDropItemAlpha",
+      "local:BattleScriptNative_SetDropItemAlpha:line7",
+      "t",
+      "T *"
+    ],
+    [
+      "BattleScriptNative_SetDropItemAlpha",
+      "local:BattleScriptNative_SetDropItemAlpha:line8",
+      "a",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_SetDropItemScale",
+      "field:T.pad",
+      "pad",
+      "u8[36]"
+    ],
+    [
+      "BattleScriptNative_SetDropItemScale",
+      "field:T.scaleX",
+      "scaleX",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_SetDropItemScale",
+      "field:T.scaleY",
+      "scaleY",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_SetDropItemScale",
+      "type",
+      "T",
+      "struct T"
+    ],
+    [
+      "BattleScriptNative_SetDropItemScale",
+      "param:BattleScriptNative_SetDropItemScale",
+      "vm",
+      "void *"
+    ],
+    [
+      "BattleScriptNative_SetDropItemScale",
+      "local:BattleScriptNative_SetDropItemScale:line7",
+      "instance",
+      "T *"
+    ],
+    [
+      "BattleScriptNative_SetDropItemScale",
+      "local:BattleScriptNative_SetDropItemScale:line8",
+      "scaleX",
+      "float"
+    ],
+    [
+      "BattleScriptNative_SetDropItemScale",
+      "local:BattleScriptNative_SetDropItemScale:line9",
+      "scaleY",
+      "float"
+    ],
+    [
+      "BattleScriptNative_SetDropItemScale",
+      "local:BattleScriptNative_SetDropItemScale:line10",
+      "roundedScale",
+      "float"
+    ],
+    [
+      "BattleScriptNative_SetDropItemWorldPosition",
+      "field:T.pad",
+      "pad",
+      "u8[16]"
+    ],
+    [
+      "BattleScriptNative_SetDropItemWorldPosition",
+      "field:T.h10",
+      "h10",
+      "u16"
+    ],
+    [
+      "BattleScriptNative_SetDropItemWorldPosition",
+      "field:T.h12",
+      "h12",
+      "u16"
+    ],
+    [
+      "BattleScriptNative_SetDropItemWorldPosition",
+      "field:T.h14",
+      "h14",
+      "u16"
+    ],
+    [
+      "BattleScriptNative_SetDropItemWorldPosition",
+      "type",
+      "T",
+      "struct T"
+    ],
+    [
+      "BattleScriptNative_SetDropItemWorldPosition",
+      "param:BattleScriptNative_SetDropItemWorldPosition",
+      "s",
+      "void *"
+    ],
+    [
+      "BattleScriptNative_SetDropItemWorldPosition",
+      "local:BattleScriptNative_SetDropItemWorldPosition:line7",
+      "t",
+      "T *"
+    ],
+    [
+      "BattleScriptNative_SetDropItemWorldPosition",
+      "local:BattleScriptNative_SetDropItemWorldPosition:line8",
+      "a",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_SetDropItemWorldPosition",
+      "local:BattleScriptNative_SetDropItemWorldPosition:line8",
+      "b",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_SetDropItemWorldPosition",
+      "local:BattleScriptNative_SetDropItemWorldPosition:line8",
+      "c",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_SetItemIconRendererEnabled",
+      "field:X.f",
+      "f",
+      "void (*)(s32)"
+    ],
+    [
+      "BattleScriptNative_SetItemIconRendererEnabled",
+      "type",
+      "X",
+      "struct X"
+    ],
+    [
+      "BattleScriptNative_SetItemIconRendererEnabled",
+      "field:W.pad",
+      "pad",
+      "u8[12]"
+    ],
+    [
+      "BattleScriptNative_SetItemIconRendererEnabled",
+      "field:W.f",
+      "f",
+      "void (*)(s32)"
+    ],
+    [
+      "BattleScriptNative_SetItemIconRendererEnabled",
+      "field:W.vt",
+      "vt",
+      "struct (unnamed struct at /Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/src/main/BattleScriptNative_SetItemIconRendererEnabled.c:9:18) *"
+    ],
+    [
+      "BattleScriptNative_SetItemIconRendererEnabled",
+      "field:W.pad",
+      "pad",
+      "u8[284]"
+    ],
+    [
+      "BattleScriptNative_SetItemIconRendererEnabled",
+      "field:W.f120",
+      "f120",
+      "void *"
+    ],
+    [
+      "BattleScriptNative_SetItemIconRendererEnabled",
+      "type",
+      "W",
+      "struct W"
+    ],
+    [
+      "BattleScriptNative_SetItemIconRendererEnabled",
+      "field:S.pad",
+      "pad",
+      "u8[720]"
+    ],
+    [
+      "BattleScriptNative_SetItemIconRendererEnabled",
+      "field:S.f2d0",
+      "f2d0",
+      "W *"
+    ],
+    [
+      "BattleScriptNative_SetItemIconRendererEnabled",
+      "type",
+      "S",
+      "struct S"
+    ],
+    [
+      "BattleScriptNative_SetItemIconRendererEnabled",
+      "param:BattleScriptNative_SetItemIconRendererEnabled",
+      "s",
+      "S *"
+    ],
+    [
+      "BattleScriptNative_SetItemIconRendererEnabled",
+      "local:BattleScriptNative_SetItemIconRendererEnabled:line13",
+      "a",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_SetItemIconRendererEnabled",
+      "local:BattleScriptNative_SetItemIconRendererEnabled:line14",
+      "w",
+      "W *"
+    ],
+    [
+      "BattleScriptNative_SetUnitActorAnimationLayerVisible",
+      "param:BattleScriptNative_SetUnitActorAnimationLayerVisible",
+      "s",
+      "void *"
+    ],
+    [
+      "BattleScriptNative_SetUnitActorAnimationLayerVisible",
+      "local:BattleScriptNative_SetUnitActorAnimationLayerVisible:line9",
+      "a",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_SetUnitActorAnimationLayerVisible",
+      "local:BattleScriptNative_SetUnitActorAnimationLayerVisible:line9",
+      "b",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_SetUnitActorAnimationLayerVisible",
+      "local:BattleScriptNative_SetUnitActorAnimationLayerVisible:line9",
+      "c",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_SetUnitActorAnimationLayerVisible",
+      "local:BattleScriptNative_SetUnitActorAnimationLayerVisible:line9",
+      "d",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_SetUnitActorAnimationLayerVisible",
+      "local:BattleScriptNative_SetUnitActorAnimationLayerVisible:line10",
+      "o",
+      "void *"
+    ],
+    [
+      "BattleScriptNative_SetUnitActorAnimationLooping",
+      "param:BattleScriptNative_SetUnitActorAnimationLooping",
+      "s",
+      "void *"
+    ],
+    [
+      "BattleScriptNative_SetUnitActorAnimationLooping",
+      "local:BattleScriptNative_SetUnitActorAnimationLooping:line9",
+      "a",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_SetUnitActorAnimationLooping",
+      "local:BattleScriptNative_SetUnitActorAnimationLooping:line9",
+      "b",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_SetUnitActorAnimationLooping",
+      "local:BattleScriptNative_SetUnitActorAnimationLooping:line10",
+      "p",
+      "void *"
+    ],
+    [
+      "BattleScriptNative_SetUnitActorAnimationPaused",
+      "param:BattleScriptNative_SetUnitActorAnimationPaused",
+      "s",
+      "void *"
+    ],
+    [
+      "BattleScriptNative_SetUnitActorAnimationPaused",
+      "local:BattleScriptNative_SetUnitActorAnimationPaused:line9",
+      "a",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_SetUnitActorAnimationPaused",
+      "local:BattleScriptNative_SetUnitActorAnimationPaused:line9",
+      "b",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_SetUnitActorAnimationPaused",
+      "local:BattleScriptNative_SetUnitActorAnimationPaused:line10",
+      "p",
+      "void *"
+    ],
+    [
+      "BattleScriptNative_SetUnitActorDirection",
+      "field:V.f",
+      "f",
+      "void (*[4])(s32)"
+    ],
+    [
+      "BattleScriptNative_SetUnitActorDirection",
+      "type",
+      "V",
+      "struct V"
+    ],
+    [
+      "BattleScriptNative_SetUnitActorDirection",
+      "field:W.v",
+      "v",
+      "V *"
+    ],
+    [
+      "BattleScriptNative_SetUnitActorDirection",
+      "type",
+      "W",
+      "struct W"
+    ],
+    [
+      "BattleScriptNative_SetUnitActorDirection",
+      "field:S.pad",
+      "pad",
+      "u8[720]"
+    ],
+    [
+      "BattleScriptNative_SetUnitActorDirection",
+      "field:S.f2d0",
+      "f2d0",
+      "W *"
+    ],
+    [
+      "BattleScriptNative_SetUnitActorDirection",
+      "type",
+      "S",
+      "struct S"
+    ],
+    [
+      "BattleScriptNative_SetUnitActorDirection",
+      "param:BattleScriptNative_SetUnitActorDirection",
+      "s",
+      "S *"
+    ],
+    [
+      "BattleScriptNative_SetUnitActorDirection",
+      "local:BattleScriptNative_SetUnitActorDirection:line13",
+      "a",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_SetUnitActorDirection",
+      "local:BattleScriptNative_SetUnitActorDirection:line13",
+      "b",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_SetUnitActorDirection",
+      "local:BattleScriptNative_SetUnitActorDirection:line14",
+      "w",
+      "W *"
+    ],
+    [
+      "BattleScriptNative_SetUnitActorDirection",
+      "local:BattleScriptNative_SetUnitActorDirection:line15",
+      "p",
+      "void *"
+    ],
+    [
+      "BattleScriptNative_SetUnitActorDirection",
+      "local:BattleScriptNative_SetUnitActorDirection:line16",
+      "g",
+      "u8 *"
+    ],
+    [
+      "BattleScriptNative_SetUnitActorDirection",
+      "local:BattleScriptNative_SetUnitActorDirection:line17",
+      "q",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_SetUnitActorPivot",
+      "param:BattleScriptNative_SetUnitActorPivot",
+      "s",
+      "void *"
+    ],
+    [
+      "BattleScriptNative_SetUnitActorPivot",
+      "local:BattleScriptNative_SetUnitActorPivot:line9",
+      "a",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_SetUnitActorPivot",
+      "local:BattleScriptNative_SetUnitActorPivot:line9",
+      "b",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_SetUnitActorPivot",
+      "local:BattleScriptNative_SetUnitActorPivot:line9",
+      "c",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_SetUnitActorRotation",
+      "param:BattleScriptNative_SetUnitActorRotation",
+      "s",
+      "void *"
+    ],
+    [
+      "BattleScriptNative_SetUnitActorRotation",
+      "local:BattleScriptNative_SetUnitActorRotation:line9",
+      "a",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_SetUnitActorRotation",
+      "local:BattleScriptNative_SetUnitActorRotation:line9",
+      "b",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_SetUnitActorScale",
+      "param:BattleScriptNative_SetUnitActorScale",
+      "s",
+      "void *"
+    ],
+    [
+      "BattleScriptNative_SetUnitActorScale",
+      "local:BattleScriptNative_SetUnitActorScale:line9",
+      "id",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_SetUnitActorScale",
+      "local:BattleScriptNative_SetUnitActorScale:line10",
+      "fb",
+      "float"
+    ],
+    [
+      "BattleScriptNative_SetUnitActorScale",
+      "local:BattleScriptNative_SetUnitActorScale:line10",
+      "fa",
+      "float"
+    ],
+    [
+      "BattleScriptNative_SetUnitActorScale",
+      "local:BattleScriptNative_SetUnitActorScale:line11",
+      "p",
+      "void *"
+    ],
+    [
+      "BattleScriptNative_SetUnitActorScale",
+      "local:BattleScriptNative_SetUnitActorScale:line12",
+      "u",
+      "float"
+    ],
+    [
+      "BattleScriptNative_SetUnitActorScale",
+      "local:BattleScriptNative_SetUnitActorScale:line12",
+      "v",
+      "float"
+    ],
+    [
+      "BattleScriptNative_StartCommonEffect",
+      "field:S.pad",
+      "pad",
+      "u8[520]"
+    ],
+    [
+      "BattleScriptNative_StartCommonEffect",
+      "field:S.f208",
+      "f208",
+      "u32"
+    ],
+    [
+      "BattleScriptNative_StartCommonEffect",
+      "type",
+      "S",
+      "struct S"
+    ],
+    [
+      "BattleScriptNative_StartCommonEffect",
+      "param:BattleScriptNative_StartCommonEffect",
+      "s",
+      "S *"
+    ],
+    [
+      "BattleScriptNative_StartCommonEffect",
+      "local:BattleScriptNative_StartCommonEffect:line10",
+      "b",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_StartCommonEffect",
+      "local:BattleScriptNative_StartCommonEffect:line10",
+      "a",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_StartCommonEffect",
+      "local:BattleScriptNative_StartCommonEffect:line10",
+      "c",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_StartCommonEffect",
+      "local:BattleScriptNative_StartCommonEffect:line10",
+      "d",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_StartCommonEffect",
+      "local:BattleScriptNative_StartCommonEffect:line11",
+      "r",
+      "u32"
+    ],
+    [
+      "BattleScriptNative_StartCommonEffect",
+      "local:BattleScriptNative_StartCommonEffect:line12",
+      "buf",
+      "u8[1]"
+    ],
+    [
+      "BattleScriptNative_StartCurrentEffectSequence",
+      "field:W.pad",
+      "pad",
+      "u8[272]"
+    ],
+    [
+      "BattleScriptNative_StartCurrentEffectSequence",
+      "field:W.f110",
+      "f110",
+      "void *"
+    ],
+    [
+      "BattleScriptNative_StartCurrentEffectSequence",
+      "type",
+      "W",
+      "struct W"
+    ],
+    [
+      "BattleScriptNative_StartCurrentEffectSequence",
+      "field:S.pad",
+      "pad",
+      "u8[720]"
+    ],
+    [
+      "BattleScriptNative_StartCurrentEffectSequence",
+      "field:S.f2d0",
+      "f2d0",
+      "W *"
+    ],
+    [
+      "BattleScriptNative_StartCurrentEffectSequence",
+      "type",
+      "S",
+      "struct S"
+    ],
+    [
+      "BattleScriptNative_StartCurrentEffectSequence",
+      "param:BattleScriptNative_StartCurrentEffectSequence",
+      "s",
+      "S *"
+    ],
+    [
+      "BattleScriptNative_StartCurrentEffectSequence",
+      "local:BattleScriptNative_StartCurrentEffectSequence:line9",
+      "a",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_StartCurrentEffectSequence",
+      "local:BattleScriptNative_StartCurrentEffectSequence:line10",
+      "w",
+      "W *"
+    ],
+    [
+      "BattleScriptNative_TurnUnitActor",
+      "field:W.pad",
+      "pad",
+      "u8[12]"
+    ],
+    [
+      "BattleScriptNative_TurnUnitActor",
+      "field:W.f",
+      "f",
+      "void (*)(s32)"
+    ],
+    [
+      "BattleScriptNative_TurnUnitActor",
+      "field:W.vt",
+      "vt",
+      "struct (unnamed struct at /Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/src/main/BattleScriptNative_TurnUnitActor.c:7:18) *"
+    ],
+    [
+      "BattleScriptNative_TurnUnitActor",
+      "type",
+      "W",
+      "struct W"
+    ],
+    [
+      "BattleScriptNative_TurnUnitActor",
+      "field:S.pad",
+      "pad",
+      "u8[720]"
+    ],
+    [
+      "BattleScriptNative_TurnUnitActor",
+      "field:S.f2d0",
+      "f2d0",
+      "W *"
+    ],
+    [
+      "BattleScriptNative_TurnUnitActor",
+      "type",
+      "S",
+      "struct S"
+    ],
+    [
+      "BattleScriptNative_TurnUnitActor",
+      "param:BattleScriptNative_TurnUnitActor",
+      "s",
+      "S *"
+    ],
+    [
+      "BattleScriptNative_TurnUnitActor",
+      "local:BattleScriptNative_TurnUnitActor:line11",
+      "a",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_TurnUnitActor",
+      "local:BattleScriptNative_TurnUnitActor:line11",
+      "b",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_TurnUnitActor",
+      "local:BattleScriptNative_TurnUnitActor:line11",
+      "c",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_TurnUnitActor",
+      "local:BattleScriptNative_TurnUnitActor:line12",
+      "w",
+      "W *"
+    ],
+    [
+      "BattleScriptNative_UpdateUnitActorAfterimages",
+      "field:W.pad",
+      "pad",
+      "u8[284]"
+    ],
+    [
+      "BattleScriptNative_UpdateUnitActorAfterimages",
+      "field:W.afterimages",
+      "afterimages",
+      "void *"
+    ],
+    [
+      "BattleScriptNative_UpdateUnitActorAfterimages",
+      "type",
+      "W",
+      "struct W"
+    ],
+    [
+      "BattleScriptNative_UpdateUnitActorAfterimages",
+      "field:S.pad",
+      "pad",
+      "u8[720]"
+    ],
+    [
+      "BattleScriptNative_UpdateUnitActorAfterimages",
+      "field:S.context",
+      "context",
+      "W *"
+    ],
+    [
+      "BattleScriptNative_UpdateUnitActorAfterimages",
+      "type",
+      "S",
+      "struct S"
+    ],
+    [
+      "BattleScriptNative_UpdateUnitActorAfterimages",
+      "param:BattleScriptNative_UpdateUnitActorAfterimages",
+      "vm",
+      "S *"
+    ],
+    [
+      "BattleScriptNative_UpdateUnitActorAfterimages",
+      "local:BattleScriptNative_UpdateUnitActorAfterimages:line10",
+      "unit",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_UpdateUnitActorAfterimages",
+      "local:BattleScriptNative_UpdateUnitActorAfterimages:line10",
+      "mode",
+      "s32"
+    ],
+    [
+      "BattleScriptNative_UpdateUnitActorAfterimages",
+      "local:BattleScriptNative_UpdateUnitActorAfterimages:line11",
+      "context",
+      "W *"
+    ],
+    [
+      "BattleScriptNative_UpdateUnitActorAfterimages",
+      "local:BattleScriptNative_UpdateUnitActorAfterimages:line12",
+      "afterimages",
+      "void *"
+    ]
+  ],
+  "new_map": {
+    "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/author_sdk/map.tsv",
+    "sha256": "345914b41fa47a66a381450892b07d1d604079c835892626a8b7540d238a2ca1",
+    "bytes": 41485
+  },
+  "selected144": 144,
+  "prior_retained70": 70,
+  "other_retained81": 81,
+  "total295": 295,
+  "associated_tags": 0,
+  "preoutput_guard": {
+    "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/author_sdk/preoutput_guard_precision.json",
+    "sha256": "3533b1c9249ea332e870186a2fdda4e25af74b2022b27908d3551e128fe12fb9",
+    "bytes": 960
+  }
+}

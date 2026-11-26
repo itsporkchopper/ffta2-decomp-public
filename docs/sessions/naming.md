@@ -26,9 +26,9 @@ bindings across 56 maps.
 
 Pack001 retains 31 exact prefix questions and Pack004 has eight holds.
 The main function worklist has 17 applied aliases and 34 native matches
-(c4e760f6), with three holds. Its ROM gate is pending.
-Battle script scope has 144 names and 417 scratch edits verified in
-31 C files (6a0c22af). Final independent scratch review is underway.
+(c4e760f6), with three holds. Battle script scope applied 144 names
+and 417 edits across 31 native matches (eb065ad6). They share the
+next ROM gate.
 Another scope pass has 632 declarations from 14 ItemInfo/heap owners.
 
 All 7626 functions and 1508502 code bytes match latest main.

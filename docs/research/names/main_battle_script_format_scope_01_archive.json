@@ -1,0 +1,137 @@
+{
+  "main_battle_script_format_scope_01_author_sdk_actual_data20_disjoint_stage_relation.json": {
+    "original": "build/research/names/naming-pass1/main_battle_script_format_scope_01/author_sdk/actual_data20_disjoint_stage_relation.json",
+    "bytes": 3951,
+    "sha256": "c25653b8bfcc48259cdfef5da5a14fb73d8a987d440129ff330324cf6388603e"
+  },
+  "main_battle_script_format_scope_01_author_sdk_durable_requirements.json": {
+    "original": "build/research/names/naming-pass1/main_battle_script_format_scope_01/author_sdk/durable_requirements.json",
+    "bytes": 5849,
+    "sha256": "a3c04373005a81fe0badebf63f34bab20007401af952006035cb4ad7ff7b7e24"
+  },
+  "main_battle_script_format_scope_01_author_sdk_early_component.json": {
+    "original": "build/research/names/naming-pass1/main_battle_script_format_scope_01/author_sdk/early_component.json",
+    "bytes": 2356,
+    "sha256": "8710ab82b724f9c6e984c76c383532172650b1dacb3d79e4cbc7ccdd8d385237"
+  },
+  "main_battle_script_format_scope_01_author_sdk_evidence.md": {
+    "original": "build/research/names/naming-pass1/main_battle_script_format_scope_01/author_sdk/evidence.md",
+    "bytes": 4978,
+    "sha256": "e8449f68c0788af019064450490349033e821ccc3aebc21190a4d5505dea5a69"
+  },
+  "main_battle_script_format_scope_01_author_sdk_field_spans.json": {
+    "original": "build/research/names/naming-pass1/main_battle_script_format_scope_01/author_sdk/field_spans.json",
+    "bytes": 8100,
+    "sha256": "8381d7bc333700941b2b5ac03e6d32d07b7247049205ef97b470e319f1754a85"
+  },
+  "main_battle_script_format_scope_01_author_sdk_final_metadata.json": {
+    "original": "build/research/names/naming-pass1/main_battle_script_format_scope_01/author_sdk/final_metadata.json",
+    "bytes": 6278,
+    "sha256": "7119de6477a3ed57ec21c0c14f4eb6f4504b0a8a19f2cc7a425878e1b1163cc8"
+  },
+  "main_battle_script_format_scope_01_author_sdk_hidden_ABI_literal_classification_precision.json": {
+    "original": "build/research/names/naming-pass1/main_battle_script_format_scope_01/author_sdk/hidden_ABI_literal_classification_precision.json",
+    "bytes": 8400,
+    "sha256": "4512725ff4e269bcb0d7dfe9f07e742d58925cc123f5058bf001bf23ce2fc478"
+  },
+  "main_battle_script_format_scope_01_author_sdk_hidden_ABI_precision.json": {
+    "original": "build/research/names/naming-pass1/main_battle_script_format_scope_01/author_sdk/hidden_ABI_precision.json",
+    "bytes": 5851,
+    "sha256": "fd1f3bd8e31573b0301d33bf61755a3f4510c082bf6bb5acf33bf7495f15765b"
+  },
+  "main_battle_script_format_scope_01_author_sdk_inventory.tsv": {
+    "original": "build/research/names/naming-pass1/main_battle_script_format_scope_01/author_sdk/inventory.tsv",
+    "bytes": 40200,
+    "sha256": "3719bb14c9a4ae5389d0ed5d2fa4fe753402c3dc872ea9dcae90282674a4586e"
+  },
+  "main_battle_script_format_scope_01_author_sdk_macro_type_tag_limits.json": {
+    "original": "build/research/names/naming-pass1/main_battle_script_format_scope_01/author_sdk/macro_type_tag_limits.json",
+    "bytes": 10094,
+    "sha256": "cedf361515d10aaab6a761ff0cf3aaa75d821b0b1658e2802e70a9caa16dc059"
+  },
+  "main_battle_script_format_scope_01_author_sdk_map.tsv": {
+    "original": "build/research/names/naming-pass1/main_battle_script_format_scope_01/author_sdk/map.tsv",
+    "bytes": 41485,
+    "sha256": "345914b41fa47a66a381450892b07d1d604079c835892626a8b7540d238a2ca1"
+  },
+  "main_battle_script_format_scope_01_author_sdk_preoutput_guard_precision.json": {
+    "original": "build/research/names/naming-pass1/main_battle_script_format_scope_01/author_sdk/preoutput_guard_precision.json",
+    "bytes": 960,
+    "sha256": "3533b1c9249ea332e870186a2fdda4e25af74b2022b27908d3551e128fe12fb9"
+  },
+  "main_battle_script_format_scope_01_author_sdk_prior_binding_identity_closure.json": {
+    "original": "build/research/names/naming-pass1/main_battle_script_format_scope_01/author_sdk/prior_binding_identity_closure.json",
+    "bytes": 101884,
+    "sha256": "0bd92b7cce6a5e0248c883861e13c402eee58a4189141516fea29aa6e9b9dfe4"
+  },
+  "main_battle_script_format_scope_01_author_sdk_report.md": {
+    "original": "build/research/names/naming-pass1/main_battle_script_format_scope_01/author_sdk/report.md",
+    "bytes": 469,
+    "sha256": "0306473abebd812b01ac46ff15dc0da131d0cccb468267a346381d2401f0b4ec"
+  },
+  "main_battle_script_format_scope_01_author_sdk_semantic_plan.json": {
+    "original": "build/research/names/naming-pass1/main_battle_script_format_scope_01/author_sdk/semantic_plan.json",
+    "bytes": 207588,
+    "sha256": "b58354fe9da28a6a0bee04d7df3d7f05b6b3f06ee35e5f111effdbbebb21987e"
+  },
+  "main_battle_script_format_scope_01_independent_b1_completion_precision.json": {
+    "original": "build/research/names/naming-pass1/main_battle_script_format_scope_01/independent_b1/completion_precision.json",
+    "bytes": 969,
+    "sha256": "93a92c8a5ebf3be120549e810feda8666464d4d2d45f33a9e9bb4dfb2b181bd7"
+  },
+  "main_battle_script_format_scope_01_independent_b1_durable_requirements.json": {
+    "original": "build/research/names/naming-pass1/main_battle_script_format_scope_01/independent_b1/durable_requirements.json",
+    "bytes": 6642,
+    "sha256": "912578342b9762fd18b5c1d57628388d3e017ebe1916c42230e2b330dc7f25c8"
+  },
+  "main_battle_script_format_scope_01_independent_b1_early_verdict.json": {
+    "original": "build/research/names/naming-pass1/main_battle_script_format_scope_01/independent_b1/early_verdict.json",
+    "bytes": 2126,
+    "sha256": "4c60d5bc2cb4a2e02766ca08ab19ba3af040585ec8a1acfd128ec863cd3549e4"
+  },
+  "main_battle_script_format_scope_01_independent_b1_final_proofs.json": {
+    "original": "build/research/names/naming-pass1/main_battle_script_format_scope_01/independent_b1/final_proofs.json",
+    "bytes": 119524,
+    "sha256": "1763862ebbd244810bf14fff2900d40c942247e2357cc3bf0e8ca202f4b721f5"
+  },
+  "main_battle_script_format_scope_01_independent_b1_final_stage_composition.json": {
+    "original": "build/research/names/naming-pass1/main_battle_script_format_scope_01/independent_b1/final_stage_composition.json",
+    "bytes": 2566,
+    "sha256": "58afca8558579da47582b7c9273592603b44b9f5d44c50a9cd3bcb8744bb1409"
+  },
+  "main_battle_script_format_scope_01_independent_b1_noop_metadata_guard_precision.json": {
+    "original": "build/research/names/naming-pass1/main_battle_script_format_scope_01/independent_b1/noop_metadata_guard_precision.json",
+    "bytes": 600,
+    "sha256": "ec3bcf5afd2c318e726f9a158fc8efbb1b9279d2f29179534816519528b0474b"
+  },
+  "main_battle_script_format_scope_01_independent_b1_report.md": {
+    "original": "build/research/names/naming-pass1/main_battle_script_format_scope_01/independent_b1/report.md",
+    "bytes": 1782,
+    "sha256": "0e3fdbcd40b3090064bb4613a602d9c2a478a56f21e009f7b9b4a1313ec1797b"
+  },
+  "main_battle_script_format_scope_01_independent_b1_reviewed.tsv": {
+    "original": "build/research/names/naming-pass1/main_battle_script_format_scope_01/independent_b1/reviewed.tsv",
+    "bytes": 41485,
+    "sha256": "345914b41fa47a66a381450892b07d1d604079c835892626a8b7540d238a2ca1"
+  },
+  "main_battle_script_format_scope_01_independent_b1_scratch_projection.json": {
+    "original": "build/research/names/naming-pass1/main_battle_script_format_scope_01/independent_b1/scratch_projection.json",
+    "bytes": 118607,
+    "sha256": "72ae8eab120cf4c263ec9e6ff4d7a215a3b2f6f2f8266585cd11218f977107fc"
+  },
+  "main_battle_script_format_scope_01_independent_b1_verdict.json": {
+    "original": "build/research/names/naming-pass1/main_battle_script_format_scope_01/independent_b1/verdict.json",
+    "bytes": 2311,
+    "sha256": "0d2b0932c6bd401cbe86f4aec5ebc999d01f4dbb67acbbbe674c3d4c9fa99514"
+  },
+  "main_battle_script_format_scope_01_root_apply_receipt.json": {
+    "original": "build/research/names/naming-pass1/main_battle_script_format_scope_01/root_apply/receipt.json",
+    "bytes": 12393,
+    "sha256": "eb065ad6ccefc876d987a1a9bb52cf50e2f1c13a24b4e7a0a04718ea8e6cb70c"
+  },
+  "main_battle_script_format_scope_01_root_check_receipt.json": {
+    "original": "build/research/names/naming-pass1/main_battle_script_format_scope_01/root_check/receipt.json",
+    "bytes": 12393,
+    "sha256": "6a0c22af90877b19054d6cffd9b8da2dcd655c641aa00183f6aed4f245cadba4"
+  }
+}

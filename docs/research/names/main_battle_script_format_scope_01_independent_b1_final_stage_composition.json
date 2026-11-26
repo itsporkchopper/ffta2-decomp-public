@@ -1,0 +1,64 @@
+{
+  "status": "PASS51_MODELS_UNCHANGED_EXACT_DATA20_THEN_MAIN17_NAMESPACE",
+  "stages": [
+    {
+      "receipt": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/001_004_root_apply/receipt.json",
+        "sha256": "fc350cc72e00ae012b8715e5c9804bd6814c4efbb78ed024d62a14e91e50a975",
+        "bytes": 9723
+      },
+      "accepted": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/001_004_root_apply/accepted.tsv",
+        "sha256": "fb747acdda00bf7dde443c2c5ae1a989132291061eba57ab18d5946c2e11e558",
+        "bytes": 9779
+      },
+      "aliases": 20
+    },
+    {
+      "receipt": {
+        "path": "build/research/names/naming-pass1/main_function_frontier_01/root_apply/receipt.json",
+        "sha256": "c4e760f64929d54f85d7b484876f92b8643cc45727456314484568993efb6d88",
+        "bytes": 23723
+      },
+      "accepted": {
+        "path": "build/research/names/naming-pass1/main_function_frontier_01/root_apply/accepted.tsv",
+        "sha256": "0f9bcd247b4ee8fbc8b874887ef9a50b9bc05e09bc201816afee52c339eca276",
+        "bytes": 6845
+      },
+      "aliases": 17
+    }
+  ],
+  "source_overlap": [],
+  "all51_current_equal_frozen": true,
+  "namespace_checks": [
+    {
+      "path": "config/usa/arm9/symbols.txt",
+      "initial_sha256": "d6f96dbeab15b0d8ce1e524381c6ef02a1be053d74a5c19d0872754660bf073b",
+      "current_sha256": "4be36f3ab5bb524e1c8bf1abf32ada4523954bfa708c8b8a2ed8169056313461"
+    },
+    {
+      "path": "config/usa/arm9/relocs.txt",
+      "initial_sha256": "00323a2c466472c0ab9675a6b6ce432299be8da43a360305f9def9285b3f53f2",
+      "current_sha256": "00323a2c466472c0ab9675a6b6ce432299be8da43a360305f9def9285b3f53f2"
+    },
+    {
+      "path": "config/usa/arm9/delinks.txt",
+      "initial_sha256": "6a4db27652c2e840eec13750a01b335b7d3b72e9787d4776beaa9834ac9b88ad",
+      "current_sha256": "84d4cc6456a3a5e027724c49c3fb95930266955961802260919e9a9b21222841"
+    },
+    {
+      "path": "tools/renames.txt",
+      "initial_sha256": "fac49ea2a461de7deffcbd70492f309189f309e19052b5e7f2c9e8692f012afc",
+      "current_sha256": "ac704e48a0ca6c45a6c53b162ae5843cfdf68ce7c02eab53169b4eadab9c6033",
+      "exact_append_rows": 37
+    },
+    {
+      "path": "docs/research/names/verified-2026-11-23.tsv",
+      "initial_sha256": "e85d43ee10e258c6c92065399ef256abeaa1ad614116c37eedf14cf65eba5a3f",
+      "current_sha256": "da35aa172ab40db3e1fb5e1ce517cc38db15435fea68064271461a4b61fa95c4",
+      "exact_append_rows": 37
+    }
+  ],
+  "scratch31_still_exact": true,
+  "no_compile_or_source_replay": true
+}

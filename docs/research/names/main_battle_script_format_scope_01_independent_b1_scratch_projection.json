@@ -1,0 +1,3542 @@
+{
+  "status": "PASS_INDEPENDENT_EXACT_SCOPE_CLOSED_SCRATCH_PROJECTION_31",
+  "map": {
+    "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/author_sdk/map.tsv",
+    "sha256": "345914b41fa47a66a381450892b07d1d604079c835892626a8b7540d238a2ca1",
+    "bytes": 41485
+  },
+  "root_check_receipt": {
+    "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/root_check/receipt.json",
+    "sha256": "6a0c22af90877b19054d6cffd9b8da2dcd655c641aa00183f6aed4f245cadba4",
+    "bytes": 12393
+  },
+  "root_log": {
+    "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/root_check/rebind.log",
+    "sha256": "d687829266fb10541307986159d5aec63d0610012aefbc94406e0c09961ec4f0",
+    "bytes": 79
+  },
+  "early_verdict": {
+    "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/independent_b1/early_verdict.json",
+    "sha256": "4c60d5bc2cb4a2e02766ca08ab19ba3af040585ec8a1acfd128ec863cd3549e4",
+    "bytes": 2126
+  },
+  "files": [
+    {
+      "owner": "BattleScriptNative_AddCurvePoint",
+      "original": {
+        "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/independent_b1/inputs/src/main/BattleScriptNative_AddCurvePoint.c",
+        "sha256": "0ca771bfbfbf2e7ae83e6a89a49d600a2bb464c2f2f691384f3770ed0542eb27",
+        "bytes": 775
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_battle_script_format_scope_01/root_check/scratch/main/BattleScriptNative_AddCurvePoint.c",
+        "sha256": "84dd786a00e6797c452024f1e6b4b341600ec0a2a4dfbe77c759a69df3034de8",
+        "bytes": 904
+      },
+      "expected_sha256": "84dd786a00e6797c452024f1e6b4b341600ec0a2a4dfbe77c759a69df3034de8",
+      "edits": [
+        {
+          "offset": 202,
+          "old": "E",
+          "new": "CurvePointWordsAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 202
+        },
+        {
+          "offset": 266,
+          "old": "E",
+          "new": "CurvePointWordsAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 286
+        },
+        {
+          "offset": 281,
+          "old": "W",
+          "new": "CurveContextAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 321
+        },
+        {
+          "offset": 343,
+          "old": "W",
+          "new": "CurveContextAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 400
+        },
+        {
+          "offset": 357,
+          "old": "S",
+          "new": "BattleScriptVmAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 431
+        },
+        {
+          "offset": 397,
+          "old": "S",
+          "new": "BattleScriptVmAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 490
+        },
+        {
+          "offset": 427,
+          "old": "W",
+          "new": "CurveContextAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 539
+        }
+      ],
+      "edit_count": 7,
+      "type_field_signature_body_identity_guards": true,
+      "inverse_exact": true
+    },
+    {
+      "owner": "BattleScriptNative_CreateItemIconInstance",
+      "original": {
+        "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/independent_b1/inputs/src/main/BattleScriptNative_CreateItemIconInstance.c",
+        "sha256": "bb60ae457ba2cf515f6418c993b0495845d7a1d03923540996057eb2253d371b",
+        "bytes": 1086
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_battle_script_format_scope_01/root_check/scratch/main/BattleScriptNative_CreateItemIconInstance.c",
+        "sha256": "2edf1e988fdb1c10c7d09535e6b50050381924745752f69f482512c654176879",
+        "bytes": 1365
+      },
+      "expected_sha256": "2edf1e988fdb1c10c7d09535e6b50050381924745752f69f482512c654176879",
+      "edits": [
+        {
+          "offset": 496,
+          "old": "f120",
+          "new": "itemIconRenderer",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 496
+        },
+        {
+          "offset": 504,
+          "old": "W",
+          "new": "BattleScriptContextAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 516
+        },
+        {
+          "offset": 545,
+          "old": "f208",
+          "new": "result",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 581
+        },
+        {
+          "offset": 566,
+          "old": "W",
+          "new": "BattleScriptContextAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 604
+        },
+        {
+          "offset": 569,
+          "old": "f2d0",
+          "new": "context",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 631
+        },
+        {
+          "offset": 577,
+          "old": "S",
+          "new": "BattleScriptVmAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 642
+        },
+        {
+          "offset": 626,
+          "old": "S",
+          "new": "BattleScriptVmAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 710
+        },
+        {
+          "offset": 629,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 732
+        },
+        {
+          "offset": 642,
+          "old": "a",
+          "new": "iconKey",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 746
+        },
+        {
+          "offset": 655,
+          "old": "p",
+          "new": "instance",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 765
+        },
+        {
+          "offset": 662,
+          "old": "W",
+          "new": "BattleScriptContextAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 779
+        },
+        {
+          "offset": 665,
+          "old": "w",
+          "new": "context",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 806
+        },
+        {
+          "offset": 669,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 816
+        },
+        {
+          "offset": 672,
+          "old": "f2d0",
+          "new": "context",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 820
+        },
+        {
+          "offset": 705,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 856
+        },
+        {
+          "offset": 760,
+          "old": "a",
+          "new": "iconKey",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 912
+        },
+        {
+          "offset": 800,
+          "old": "w",
+          "new": "context",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 958
+        },
+        {
+          "offset": 803,
+          "old": "f120",
+          "new": "itemIconRenderer",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 967
+        },
+        {
+          "offset": 814,
+          "old": "a",
+          "new": "iconKey",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 990
+        },
+        {
+          "offset": 843,
+          "old": "w",
+          "new": "context",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 1025
+        },
+        {
+          "offset": 904,
+          "old": "w",
+          "new": "context",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 1092
+        },
+        {
+          "offset": 907,
+          "old": "f120",
+          "new": "itemIconRenderer",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 1101
+        },
+        {
+          "offset": 934,
+          "old": "p",
+          "new": "instance",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 1140
+        },
+        {
+          "offset": 986,
+          "old": "w",
+          "new": "context",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 1199
+        },
+        {
+          "offset": 989,
+          "old": "f120",
+          "new": "itemIconRenderer",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 1208
+        },
+        {
+          "offset": 995,
+          "old": "p",
+          "new": "instance",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 1226
+        },
+        {
+          "offset": 1003,
+          "old": "a",
+          "new": "iconKey",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 1241
+        },
+        {
+          "offset": 1040,
+          "old": "w",
+          "new": "context",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 1284
+        },
+        {
+          "offset": 1043,
+          "old": "f120",
+          "new": "itemIconRenderer",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 1293
+        },
+        {
+          "offset": 1049,
+          "old": "p",
+          "new": "instance",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 1311
+        },
+        {
+          "offset": 1057,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 1326
+        },
+        {
+          "offset": 1060,
+          "old": "f208",
+          "new": "result",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 1330
+        },
+        {
+          "offset": 1067,
+          "old": "p",
+          "new": "instance",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 1339
+        }
+      ],
+      "edit_count": 33,
+      "type_field_signature_body_identity_guards": true,
+      "inverse_exact": true
+    },
+    {
+      "owner": "BattleScriptNative_CreateUnitActorAfterimages",
+      "original": {
+        "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/independent_b1/inputs/src/main/BattleScriptNative_CreateUnitActorAfterimages.c",
+        "sha256": "bc6b3715dbcb0e7574e8627a8327fcd7780c5140dacd45c162ff146ff70dd88f",
+        "bytes": 1305
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_battle_script_format_scope_01/root_check/scratch/main/BattleScriptNative_CreateUnitActorAfterimages.c",
+        "sha256": "41c776406aef1a3a4b5499f67eadf03beccbb6985e89b9c14915864dc5a20ee3",
+        "bytes": 1449
+      },
+      "expected_sha256": "41c776406aef1a3a4b5499f67eadf03beccbb6985e89b9c14915864dc5a20ee3",
+      "edits": [
+        {
+          "offset": 453,
+          "old": "N",
+          "new": "AfterimageEntryAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 453
+        },
+        {
+          "offset": 509,
+          "old": "W",
+          "new": "AfterimageContextAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 529
+        },
+        {
+          "offset": 544,
+          "old": "W",
+          "new": "AfterimageContextAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 586
+        },
+        {
+          "offset": 558,
+          "old": "S",
+          "new": "BattleScriptVmAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 622
+        },
+        {
+          "offset": 611,
+          "old": "S",
+          "new": "BattleScriptVmAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 694
+        },
+        {
+          "offset": 663,
+          "old": "N",
+          "new": "AfterimageEntryAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 765
+        },
+        {
+          "offset": 711,
+          "old": "W",
+          "new": "AfterimageContextAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 833
+        }
+      ],
+      "edit_count": 7,
+      "type_field_signature_body_identity_guards": true,
+      "inverse_exact": true
+    },
+    {
+      "owner": "BattleScriptNative_DestroyUnitActorAfterimages",
+      "original": {
+        "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/independent_b1/inputs/src/main/BattleScriptNative_DestroyUnitActorAfterimages.c",
+        "sha256": "77b582dedd525d33d724cc3e384691498b8483b2f388516ff2aa53ba179279a2",
+        "bytes": 817
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_battle_script_format_scope_01/root_check/scratch/main/BattleScriptNative_DestroyUnitActorAfterimages.c",
+        "sha256": "e974d0a117ceec980ff4ae80bf825f80e72ccd8787246899701e0b29c425c7b1",
+        "bytes": 921
+      },
+      "expected_sha256": "e974d0a117ceec980ff4ae80bf825f80e72ccd8787246899701e0b29c425c7b1",
+      "edits": [
+        {
+          "offset": 344,
+          "old": "W",
+          "new": "AfterimageContextAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 344
+        },
+        {
+          "offset": 379,
+          "old": "W",
+          "new": "AfterimageContextAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 401
+        },
+        {
+          "offset": 393,
+          "old": "S",
+          "new": "BattleScriptVmAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 437
+        },
+        {
+          "offset": 447,
+          "old": "S",
+          "new": "BattleScriptVmAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 510
+        },
+        {
+          "offset": 497,
+          "old": "W",
+          "new": "AfterimageContextAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 579
+        }
+      ],
+      "edit_count": 5,
+      "type_field_signature_body_identity_guards": true,
+      "inverse_exact": true
+    },
+    {
+      "owner": "BattleScriptNative_EvaluateCurvePoint",
+      "original": {
+        "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/independent_b1/inputs/src/main/BattleScriptNative_EvaluateCurvePoint.c",
+        "sha256": "a940dfa5a9b8a8686fcb653cdce4a42f3d61fe6a6cf96ce12eabc2d2453eb64f",
+        "bytes": 917
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_battle_script_format_scope_01/root_check/scratch/main/BattleScriptNative_EvaluateCurvePoint.c",
+        "sha256": "ae71c6b9a2f482d1d7630783eb0f69f692fa52542532c16ef4674d314ea9b213",
+        "bytes": 1129
+      },
+      "expected_sha256": "ae71c6b9a2f482d1d7630783eb0f69f692fa52542532c16ef4674d314ea9b213",
+      "edits": [
+        {
+          "offset": 207,
+          "old": "E",
+          "new": "CurvePointWordsAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 207
+        },
+        {
+          "offset": 271,
+          "old": "E",
+          "new": "CurvePointWordsAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 291
+        },
+        {
+          "offset": 286,
+          "old": "W",
+          "new": "CurveContextAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 326
+        },
+        {
+          "offset": 321,
+          "old": "W",
+          "new": "CurveContextAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 378
+        },
+        {
+          "offset": 335,
+          "old": "S",
+          "new": "BattleScriptVmAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 409
+        },
+        {
+          "offset": 373,
+          "old": "R",
+          "new": "CurveResultWordsAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 466
+        },
+        {
+          "offset": 383,
+          "old": "R",
+          "new": "CurveResultWordsAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 497
+        },
+        {
+          "offset": 408,
+          "old": "E",
+          "new": "CurvePointWordsAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 543
+        },
+        {
+          "offset": 466,
+          "old": "S",
+          "new": "BattleScriptVmAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 621
+        },
+        {
+          "offset": 531,
+          "old": "R",
+          "new": "CurveResultWordsAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 705
+        },
+        {
+          "offset": 544,
+          "old": "W",
+          "new": "CurveContextAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 739
+        }
+      ],
+      "edit_count": 11,
+      "type_field_signature_body_identity_guards": true,
+      "inverse_exact": true
+    },
+    {
+      "owner": "BattleScriptNative_GetDirectionDelta",
+      "original": {
+        "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/independent_b1/inputs/src/main/BattleScriptNative_GetDirectionDelta.c",
+        "sha256": "f5b47e18609d4eeef6e3c75a8088cf4b17086255a280347d1a4783ae54004d1d",
+        "bytes": 533
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_battle_script_format_scope_01/root_check/scratch/main/BattleScriptNative_GetDirectionDelta.c",
+        "sha256": "2bd72ad3a96ed6561671b2ba02077e4c793935cc84d1723aede7dad8f8d3d643",
+        "bytes": 571
+      },
+      "expected_sha256": "2bd72ad3a96ed6561671b2ba02077e4c793935cc84d1723aede7dad8f8d3d643",
+      "edits": [
+        {
+          "offset": 195,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 195
+        },
+        {
+          "offset": 208,
+          "old": "a",
+          "new": "directionCode",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 209
+        },
+        {
+          "offset": 254,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 267
+        },
+        {
+          "offset": 304,
+          "old": "a",
+          "new": "directionCode",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 318
+        },
+        {
+          "offset": 328,
+          "old": "a",
+          "new": "directionCode",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 354
+        }
+      ],
+      "edit_count": 5,
+      "type_field_signature_body_identity_guards": true,
+      "inverse_exact": true
+    },
+    {
+      "owner": "BattleScriptNative_GetDirectionFromDelta",
+      "original": {
+        "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/independent_b1/inputs/src/main/BattleScriptNative_GetDirectionFromDelta.c",
+        "sha256": "d2bcaf722d49d5c0ab80729aecefab9dae8c9de041c7ee2eb62581cbf7a4188b",
+        "bytes": 450
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_battle_script_format_scope_01/root_check/scratch/main/BattleScriptNative_GetDirectionFromDelta.c",
+        "sha256": "8ec730b3ce7033b8264eafecb39f209f022dff7a2cc83d2aed5610fdb50549ae",
+        "bytes": 495
+      },
+      "expected_sha256": "8ec730b3ce7033b8264eafecb39f209f022dff7a2cc83d2aed5610fdb50549ae",
+      "edits": [
+        {
+          "offset": 224,
+          "old": "f208",
+          "new": "result",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 224
+        },
+        {
+          "offset": 232,
+          "old": "S",
+          "new": "BattleScriptVmAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 234
+        },
+        {
+          "offset": 280,
+          "old": "S",
+          "new": "BattleScriptVmAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 301
+        },
+        {
+          "offset": 283,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 323
+        },
+        {
+          "offset": 329,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 370
+        },
+        {
+          "offset": 395,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 437
+        },
+        {
+          "offset": 398,
+          "old": "f208",
+          "new": "result",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 441
+        }
+      ],
+      "edit_count": 7,
+      "type_field_signature_body_identity_guards": true,
+      "inverse_exact": true
+    },
+    {
+      "owner": "BattleScriptNative_GetUnitActorAnimationAndDirection",
+      "original": {
+        "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/independent_b1/inputs/src/main/BattleScriptNative_GetUnitActorAnimationAndDirection.c",
+        "sha256": "cd6bcd5ad2cf7d1e56aae4343bb4864adc01c3fbfacc112732b668eddc37db62",
+        "bytes": 707
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_battle_script_format_scope_01/root_check/scratch/main/BattleScriptNative_GetUnitActorAnimationAndDirection.c",
+        "sha256": "8a2afc9d94356ae15415188b8d9783665790296f20e3b817d3d6a95b6c70c9e4",
+        "bytes": 811
+      },
+      "expected_sha256": "8a2afc9d94356ae15415188b8d9783665790296f20e3b817d3d6a95b6c70c9e4",
+      "edits": [
+        {
+          "offset": 397,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 397
+        },
+        {
+          "offset": 410,
+          "old": "a",
+          "new": "unitKey",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 411
+        },
+        {
+          "offset": 422,
+          "old": "b",
+          "new": "animationIdOut",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 429
+        },
+        {
+          "offset": 426,
+          "old": "c",
+          "new": "directionOut",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 446
+        },
+        {
+          "offset": 439,
+          "old": "p",
+          "new": "actor",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 470
+        },
+        {
+          "offset": 469,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 504
+        },
+        {
+          "offset": 535,
+          "old": "a",
+          "new": "unitKey",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 571
+        },
+        {
+          "offset": 539,
+          "old": "b",
+          "new": "animationIdOut",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 581
+        },
+        {
+          "offset": 543,
+          "old": "c",
+          "new": "directionOut",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 598
+        },
+        {
+          "offset": 551,
+          "old": "p",
+          "new": "actor",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 617
+        },
+        {
+          "offset": 614,
+          "old": "a",
+          "new": "unitKey",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 684
+        },
+        {
+          "offset": 623,
+          "old": "b",
+          "new": "animationIdOut",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 699
+        },
+        {
+          "offset": 660,
+          "old": "c",
+          "new": "directionOut",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 749
+        },
+        {
+          "offset": 687,
+          "old": "p",
+          "new": "actor",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 787
+        }
+      ],
+      "edit_count": 14,
+      "type_field_signature_body_identity_guards": true,
+      "inverse_exact": true
+    },
+    {
+      "owner": "BattleScriptNative_GetUnitActorDirection",
+      "original": {
+        "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/independent_b1/inputs/src/main/BattleScriptNative_GetUnitActorDirection.c",
+        "sha256": "0bfe11f137def9f9424487c1fef206027f84bbe630763f9e54680b55c8bb20c8",
+        "bytes": 592
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_battle_script_format_scope_01/root_check/scratch/main/BattleScriptNative_GetUnitActorDirection.c",
+        "sha256": "979353e83f4e744df677265344d630399538f9db8656a535952f2027c95c6895",
+        "bytes": 655
+      },
+      "expected_sha256": "979353e83f4e744df677265344d630399538f9db8656a535952f2027c95c6895",
+      "edits": [
+        {
+          "offset": 202,
+          "old": "f208",
+          "new": "result",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 202
+        },
+        {
+          "offset": 210,
+          "old": "S",
+          "new": "BattleScriptVmAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 212
+        },
+        {
+          "offset": 371,
+          "old": "S",
+          "new": "BattleScriptVmAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 392
+        },
+        {
+          "offset": 374,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 414
+        },
+        {
+          "offset": 387,
+          "old": "a",
+          "new": "unitKey",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 428
+        },
+        {
+          "offset": 417,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 464
+        },
+        {
+          "offset": 471,
+          "old": "a",
+          "new": "unitKey",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 519
+        },
+        {
+          "offset": 479,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 533
+        },
+        {
+          "offset": 482,
+          "old": "f208",
+          "new": "result",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 537
+        },
+        {
+          "offset": 571,
+          "old": "a",
+          "new": "unitKey",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 628
+        }
+      ],
+      "edit_count": 10,
+      "type_field_signature_body_identity_guards": true,
+      "inverse_exact": true
+    },
+    {
+      "owner": "BattleScriptNative_PlayUnitActorAnimation",
+      "original": {
+        "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/independent_b1/inputs/src/main/BattleScriptNative_PlayUnitActorAnimation.c",
+        "sha256": "ea3eeb4d19a511ab80ff586737abc83a07ad218fec43a9c58a91ff09c9cfc4a6",
+        "bytes": 819
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_battle_script_format_scope_01/root_check/scratch/main/BattleScriptNative_PlayUnitActorAnimation.c",
+        "sha256": "513556b9c21cc43b062a7557533b08c89f03ca22a5d8db58f710f2f38e68dffd",
+        "bytes": 1040
+      },
+      "expected_sha256": "513556b9c21cc43b062a7557533b08c89f03ca22a5d8db58f710f2f38e68dffd",
+      "edits": [
+        {
+          "offset": 359,
+          "old": "V",
+          "new": "ScriptTaskCallbacksAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 359
+        },
+        {
+          "offset": 403,
+          "old": "V",
+          "new": "ScriptTaskCallbacksAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 427
+        },
+        {
+          "offset": 412,
+          "old": "f2d0",
+          "new": "context",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 460
+        },
+        {
+          "offset": 420,
+          "old": "S",
+          "new": "BattleScriptVmAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 471
+        },
+        {
+          "offset": 469,
+          "old": "S",
+          "new": "BattleScriptVmAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 539
+        },
+        {
+          "offset": 472,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 561
+        },
+        {
+          "offset": 485,
+          "old": "a",
+          "new": "unitKey",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 575
+        },
+        {
+          "offset": 488,
+          "old": "b",
+          "new": "animationId",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 584
+        },
+        {
+          "offset": 491,
+          "old": "c",
+          "new": "directionCode",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 597
+        },
+        {
+          "offset": 504,
+          "old": "q",
+          "new": "context",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 622
+        },
+        {
+          "offset": 508,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 632
+        },
+        {
+          "offset": 511,
+          "old": "f2d0",
+          "new": "context",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 636
+        },
+        {
+          "offset": 544,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 672
+        },
+        {
+          "offset": 599,
+          "old": "a",
+          "new": "unitKey",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 728
+        },
+        {
+          "offset": 603,
+          "old": "b",
+          "new": "animationId",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 738
+        },
+        {
+          "offset": 607,
+          "old": "c",
+          "new": "directionCode",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 752
+        },
+        {
+          "offset": 646,
+          "old": "a",
+          "new": "unitKey",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 803
+        },
+        {
+          "offset": 649,
+          "old": "b",
+          "new": "animationId",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 812
+        },
+        {
+          "offset": 652,
+          "old": "c",
+          "new": "directionCode",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 825
+        },
+        {
+          "offset": 690,
+          "old": "V",
+          "new": "ScriptTaskCallbacksAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 875
+        },
+        {
+          "offset": 700,
+          "old": "q",
+          "new": "context",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 909
+        },
+        {
+          "offset": 793,
+          "old": "a",
+          "new": "unitKey",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 1008
+        }
+      ],
+      "edit_count": 22,
+      "type_field_signature_body_identity_guards": true,
+      "inverse_exact": true
+    },
+    {
+      "owner": "BattleScriptNative_QueueUnitActorAnimation",
+      "original": {
+        "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/independent_b1/inputs/src/main/BattleScriptNative_QueueUnitActorAnimation.c",
+        "sha256": "9da2e236db9188169439b828a053e73a470a9498a657e7972b5c45797af2d30a",
+        "bytes": 529
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_battle_script_format_scope_01/root_check/scratch/main/BattleScriptNative_QueueUnitActorAnimation.c",
+        "sha256": "e39230d2d7c5989a0fc8e3bed50e37c5330f46cad46b83b26c53a5d25297bcfa",
+        "bytes": 615
+      },
+      "expected_sha256": "e39230d2d7c5989a0fc8e3bed50e37c5330f46cad46b83b26c53a5d25297bcfa",
+      "edits": [
+        {
+          "offset": 286,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 286
+        },
+        {
+          "offset": 299,
+          "old": "a",
+          "new": "unitKey",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 300
+        },
+        {
+          "offset": 302,
+          "old": "b",
+          "new": "animationId",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 309
+        },
+        {
+          "offset": 305,
+          "old": "c",
+          "new": "directionCode",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 322
+        },
+        {
+          "offset": 341,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 370
+        },
+        {
+          "offset": 397,
+          "old": "a",
+          "new": "unitKey",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 427
+        },
+        {
+          "offset": 401,
+          "old": "b",
+          "new": "animationId",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 437
+        },
+        {
+          "offset": 405,
+          "old": "c",
+          "new": "directionCode",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 451
+        },
+        {
+          "offset": 452,
+          "old": "a",
+          "new": "unitKey",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 510
+        },
+        {
+          "offset": 460,
+          "old": "b",
+          "new": "animationId",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 524
+        },
+        {
+          "offset": 463,
+          "old": "c",
+          "new": "directionCode",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 537
+        }
+      ],
+      "edit_count": 11,
+      "type_field_signature_body_identity_guards": true,
+      "inverse_exact": true
+    },
+    {
+      "owner": "BattleScriptNative_QueueUnitActorStateAnimation",
+      "original": {
+        "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/independent_b1/inputs/src/main/BattleScriptNative_QueueUnitActorStateAnimation.c",
+        "sha256": "0fd7bc4eecc1be8a9d37e40c85d0a59b180a1e3a869e3b251a180c6c8d26b0c1",
+        "bytes": 664
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_battle_script_format_scope_01/root_check/scratch/main/BattleScriptNative_QueueUnitActorStateAnimation.c",
+        "sha256": "57c8bc9937f87e171e21310c4716351881b19126a3fb2f39e2862b34190ec0f7",
+        "bytes": 700
+      },
+      "expected_sha256": "57c8bc9937f87e171e21310c4716351881b19126a3fb2f39e2862b34190ec0f7",
+      "edits": [
+        {
+          "offset": 365,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 365
+        },
+        {
+          "offset": 378,
+          "old": "a",
+          "new": "unitKey",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 379
+        },
+        {
+          "offset": 391,
+          "old": "p",
+          "new": "actor",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 398
+        },
+        {
+          "offset": 421,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 432
+        },
+        {
+          "offset": 482,
+          "old": "a",
+          "new": "unitKey",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 494
+        },
+        {
+          "offset": 490,
+          "old": "p",
+          "new": "actor",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 508
+        },
+        {
+          "offset": 553,
+          "old": "a",
+          "new": "unitKey",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 575
+        },
+        {
+          "offset": 565,
+          "old": "p",
+          "new": "actor",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 593
+        },
+        {
+          "offset": 641,
+          "old": "p",
+          "new": "actor",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 673
+        }
+      ],
+      "edit_count": 9,
+      "type_field_signature_body_identity_guards": true,
+      "inverse_exact": true
+    },
+    {
+      "owner": "BattleScriptNative_QueueUnitActorStateAnimationWithMode",
+      "original": {
+        "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/independent_b1/inputs/src/main/BattleScriptNative_QueueUnitActorStateAnimationWithMode.c",
+        "sha256": "a27440cfe3513fb519d2cedb459313188a231ee96ca4fd192d77f681eb0e6f87",
+        "bytes": 560
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_battle_script_format_scope_01/root_check/scratch/main/BattleScriptNative_QueueUnitActorStateAnimationWithMode.c",
+        "sha256": "a1a36321afae9dd312fc1ce62a5688879eaf1d296cd95e20e98f1c3ab3494cf7",
+        "bytes": 580
+      },
+      "expected_sha256": "a1a36321afae9dd312fc1ce62a5688879eaf1d296cd95e20e98f1c3ab3494cf7",
+      "edits": [
+        {
+          "offset": 336,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 336
+        },
+        {
+          "offset": 349,
+          "old": "a",
+          "new": "unitKey",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 350
+        },
+        {
+          "offset": 382,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 389
+        },
+        {
+          "offset": 451,
+          "old": "a",
+          "new": "unitKey",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 459
+        },
+        {
+          "offset": 537,
+          "old": "a",
+          "new": "unitKey",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 551
+        }
+      ],
+      "edit_count": 5,
+      "type_field_signature_body_identity_guards": true,
+      "inverse_exact": true
+    },
+    {
+      "owner": "BattleScriptNative_ReleaseDropItemInstance",
+      "original": {
+        "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/independent_b1/inputs/src/main/BattleScriptNative_ReleaseDropItemInstance.c",
+        "sha256": "d7cf3f945b6190eb0be2bdc44bd77261708711a3c1350a2a1a1b69f849f13e80",
+        "bytes": 547
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_battle_script_format_scope_01/root_check/scratch/main/BattleScriptNative_ReleaseDropItemInstance.c",
+        "sha256": "3c6c9849e634b5eb39cdd59d7b39f58cf575d6985a4049ec1838499917731998",
+        "bytes": 678
+      },
+      "expected_sha256": "3c6c9849e634b5eb39cdd59d7b39f58cf575d6985a4049ec1838499917731998",
+      "edits": [
+        {
+          "offset": 259,
+          "old": "W",
+          "new": "BattleScriptContextAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 259
+        },
+        {
+          "offset": 294,
+          "old": "W",
+          "new": "BattleScriptContextAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 318
+        },
+        {
+          "offset": 297,
+          "old": "f2d0",
+          "new": "context",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 345
+        },
+        {
+          "offset": 305,
+          "old": "S",
+          "new": "BattleScriptVmAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 356
+        },
+        {
+          "offset": 355,
+          "old": "S",
+          "new": "BattleScriptVmAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 425
+        },
+        {
+          "offset": 358,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 447
+        },
+        {
+          "offset": 378,
+          "old": "W",
+          "new": "BattleScriptContextAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 468
+        },
+        {
+          "offset": 381,
+          "old": "w",
+          "new": "context",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 495
+        },
+        {
+          "offset": 385,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 505
+        },
+        {
+          "offset": 388,
+          "old": "f2d0",
+          "new": "context",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 509
+        },
+        {
+          "offset": 421,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 545
+        },
+        {
+          "offset": 518,
+          "old": "w",
+          "new": "context",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 643
+        }
+      ],
+      "edit_count": 12,
+      "type_field_signature_body_identity_guards": true,
+      "inverse_exact": true
+    },
+    {
+      "owner": "BattleScriptNative_RequestEffectRelease",
+      "original": {
+        "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/independent_b1/inputs/src/main/BattleScriptNative_RequestEffectRelease.c",
+        "sha256": "3bec4da23592b904c16286d2d4758f94d775c53bbf0414c12da72bc255c6fbe1",
+        "bytes": 393
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_battle_script_format_scope_01/root_check/scratch/main/BattleScriptNative_RequestEffectRelease.c",
+        "sha256": "c1adac85026341e3b3ada9270d81da71645cb36254ee0a644f7f02a397540233",
+        "bytes": 395
+      },
+      "expected_sha256": "c1adac85026341e3b3ada9270d81da71645cb36254ee0a644f7f02a397540233",
+      "edits": [
+        {
+          "offset": 244,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 244
+        },
+        {
+          "offset": 287,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 288
+        }
+      ],
+      "edit_count": 2,
+      "type_field_signature_body_identity_guards": true,
+      "inverse_exact": true
+    },
+    {
+      "owner": "BattleScriptNative_SetCurveRange",
+      "original": {
+        "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/independent_b1/inputs/src/main/BattleScriptNative_SetCurveRange.c",
+        "sha256": "0cae92fe2d1882fdaabf9fa6da906b16b0d0b6f790e8c47eadbfa1b5ae4debd2",
+        "bytes": 529
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_battle_script_format_scope_01/root_check/scratch/main/BattleScriptNative_SetCurveRange.c",
+        "sha256": "8c6faed41cbda3b43d6848664023bc8095510b61d2ac3f515d00863baec5f009",
+        "bytes": 618
+      },
+      "expected_sha256": "8c6faed41cbda3b43d6848664023bc8095510b61d2ac3f515d00863baec5f009",
+      "edits": [
+        {
+          "offset": 201,
+          "old": "W",
+          "new": "CurveContextAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 201
+        },
+        {
+          "offset": 236,
+          "old": "W",
+          "new": "CurveContextAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 253
+        },
+        {
+          "offset": 250,
+          "old": "S",
+          "new": "BattleScriptVmAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 284
+        },
+        {
+          "offset": 290,
+          "old": "S",
+          "new": "BattleScriptVmAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 343
+        },
+        {
+          "offset": 325,
+          "old": "W",
+          "new": "CurveContextAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 397
+        }
+      ],
+      "edit_count": 5,
+      "type_field_signature_body_identity_guards": true,
+      "inverse_exact": true
+    },
+    {
+      "owner": "BattleScriptNative_SetDropItemAlpha",
+      "original": {
+        "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/independent_b1/inputs/src/main/BattleScriptNative_SetDropItemAlpha.c",
+        "sha256": "f9824b63e4919f646903f11afdfe06af726b04d99f85b8735576924979453ee0",
+        "bytes": 379
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_battle_script_format_scope_01/root_check/scratch/main/BattleScriptNative_SetDropItemAlpha.c",
+        "sha256": "5fd63fdb0f360e7d4944bba3770301a8e554c873d543d618592fcc36c81f5570",
+        "bytes": 460
+      },
+      "expected_sha256": "5fd63fdb0f360e7d4944bba3770301a8e554c873d543d618592fcc36c81f5570",
+      "edits": [
+        {
+          "offset": 181,
+          "old": "b2e",
+          "new": "alpha",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 181
+        },
+        {
+          "offset": 188,
+          "old": "T",
+          "new": "DropItemInstanceAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 190
+        },
+        {
+          "offset": 237,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 260
+        },
+        {
+          "offset": 246,
+          "old": "T",
+          "new": "DropItemInstanceAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 270
+        },
+        {
+          "offset": 249,
+          "old": "t",
+          "new": "instance",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 294
+        },
+        {
+          "offset": 260,
+          "old": "a",
+          "new": "alpha",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 312
+        },
+        {
+          "offset": 290,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 346
+        },
+        {
+          "offset": 339,
+          "old": "t",
+          "new": "instance",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 396
+        },
+        {
+          "offset": 343,
+          "old": "a",
+          "new": "alpha",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 407
+        },
+        {
+          "offset": 351,
+          "old": "t",
+          "new": "instance",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 419
+        },
+        {
+          "offset": 354,
+          "old": "b2e",
+          "new": "alpha",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 429
+        },
+        {
+          "offset": 360,
+          "old": "a",
+          "new": "alpha",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 437
+        }
+      ],
+      "edit_count": 12,
+      "type_field_signature_body_identity_guards": true,
+      "inverse_exact": true
+    },
+    {
+      "owner": "BattleScriptNative_SetDropItemScale",
+      "original": {
+        "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/independent_b1/inputs/src/main/BattleScriptNative_SetDropItemScale.c",
+        "sha256": "0ccb62934ef8990bbe8435626aec887fa3aca5431c8d9c1e27f1aa78240db989",
+        "bytes": 758
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_battle_script_format_scope_01/root_check/scratch/main/BattleScriptNative_SetDropItemScale.c",
+        "sha256": "4f33846d712666d832bba391ffd1cf7854eb5494933eb6e0bbe9332224d78b72",
+        "bytes": 800
+      },
+      "expected_sha256": "4f33846d712666d832bba391ffd1cf7854eb5494933eb6e0bbe9332224d78b72",
+      "edits": [
+        {
+          "offset": 204,
+          "old": "T",
+          "new": "DropItemInstanceAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 204
+        },
+        {
+          "offset": 263,
+          "old": "T",
+          "new": "DropItemInstanceAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 284
+        }
+      ],
+      "edit_count": 2,
+      "type_field_signature_body_identity_guards": true,
+      "inverse_exact": true
+    },
+    {
+      "owner": "BattleScriptNative_SetDropItemWorldPosition",
+      "original": {
+        "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/independent_b1/inputs/src/main/BattleScriptNative_SetDropItemWorldPosition.c",
+        "sha256": "61ab6645f5ff4e3a65b6dceb678e088834a72d82315dd71b0d2c36ff9f24b919",
+        "bytes": 460
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_battle_script_format_scope_01/root_check/scratch/main/BattleScriptNative_SetDropItemWorldPosition.c",
+        "sha256": "337fa6b694fb49254ca7d37a35ba5b8bc6b6e934201449d49578560e297e0949",
+        "bytes": 627
+      },
+      "expected_sha256": "337fa6b694fb49254ca7d37a35ba5b8bc6b6e934201449d49578560e297e0949",
+      "edits": [
+        {
+          "offset": 190,
+          "old": "h10",
+          "new": "worldX",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 190
+        },
+        {
+          "offset": 195,
+          "old": "h12",
+          "new": "worldHeight",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 198
+        },
+        {
+          "offset": 200,
+          "old": "h14",
+          "new": "worldZ",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 211
+        },
+        {
+          "offset": 207,
+          "old": "T",
+          "new": "DropItemInstanceAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 221
+        },
+        {
+          "offset": 264,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 299
+        },
+        {
+          "offset": 273,
+          "old": "T",
+          "new": "DropItemInstanceAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 309
+        },
+        {
+          "offset": 276,
+          "old": "t",
+          "new": "instance",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 333
+        },
+        {
+          "offset": 287,
+          "old": "a",
+          "new": "worldX",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 351
+        },
+        {
+          "offset": 290,
+          "old": "b",
+          "new": "worldHeight",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 359
+        },
+        {
+          "offset": 293,
+          "old": "c",
+          "new": "worldZ",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 372
+        },
+        {
+          "offset": 323,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 407
+        },
+        {
+          "offset": 380,
+          "old": "t",
+          "new": "instance",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 465
+        },
+        {
+          "offset": 384,
+          "old": "a",
+          "new": "worldX",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 476
+        },
+        {
+          "offset": 388,
+          "old": "b",
+          "new": "worldHeight",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 485
+        },
+        {
+          "offset": 392,
+          "old": "c",
+          "new": "worldZ",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 499
+        },
+        {
+          "offset": 400,
+          "old": "t",
+          "new": "instance",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 512
+        },
+        {
+          "offset": 403,
+          "old": "h10",
+          "new": "worldX",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 522
+        },
+        {
+          "offset": 409,
+          "old": "a",
+          "new": "worldX",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 531
+        },
+        {
+          "offset": 416,
+          "old": "t",
+          "new": "instance",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 543
+        },
+        {
+          "offset": 419,
+          "old": "h12",
+          "new": "worldHeight",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 553
+        },
+        {
+          "offset": 425,
+          "old": "b",
+          "new": "worldHeight",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 567
+        },
+        {
+          "offset": 432,
+          "old": "t",
+          "new": "instance",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 584
+        },
+        {
+          "offset": 435,
+          "old": "h14",
+          "new": "worldZ",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 594
+        },
+        {
+          "offset": 441,
+          "old": "c",
+          "new": "worldZ",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 603
+        }
+      ],
+      "edit_count": 24,
+      "type_field_signature_body_identity_guards": true,
+      "inverse_exact": true
+    },
+    {
+      "owner": "BattleScriptNative_SetItemIconRendererEnabled",
+      "original": {
+        "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/independent_b1/inputs/src/main/BattleScriptNative_SetItemIconRendererEnabled.c",
+        "sha256": "5e4f2f60388ce81f6a16608e98b6a577e79978ddf0c4fb488d862c49c8cc2875",
+        "bytes": 1247
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_battle_script_format_scope_01/root_check/scratch/main/BattleScriptNative_SetItemIconRendererEnabled.c",
+        "sha256": "fa44f282e4e2ba2ebbbf714205be24d70b892782dcc0a73b37b8cb1a9640bf9f",
+        "bytes": 1576
+      },
+      "expected_sha256": "fa44f282e4e2ba2ebbbf714205be24d70b892782dcc0a73b37b8cb1a9640bf9f",
+      "edits": [
+        {
+          "offset": 460,
+          "old": "f120",
+          "new": "itemIconRenderer",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 460
+        },
+        {
+          "offset": 468,
+          "old": "W",
+          "new": "BattleScriptContextAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 480
+        },
+        {
+          "offset": 503,
+          "old": "W",
+          "new": "BattleScriptContextAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 539
+        },
+        {
+          "offset": 506,
+          "old": "f2d0",
+          "new": "context",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 566
+        },
+        {
+          "offset": 514,
+          "old": "S",
+          "new": "BattleScriptVmAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 577
+        },
+        {
+          "offset": 567,
+          "old": "S",
+          "new": "BattleScriptVmAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 649
+        },
+        {
+          "offset": 570,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 671
+        },
+        {
+          "offset": 583,
+          "old": "a",
+          "new": "enableRequest",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 685
+        },
+        {
+          "offset": 590,
+          "old": "W",
+          "new": "BattleScriptContextAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 704
+        },
+        {
+          "offset": 593,
+          "old": "w",
+          "new": "context",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 731
+        },
+        {
+          "offset": 597,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 741
+        },
+        {
+          "offset": 600,
+          "old": "f2d0",
+          "new": "context",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 745
+        },
+        {
+          "offset": 633,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 781
+        },
+        {
+          "offset": 692,
+          "old": "a",
+          "new": "enableRequest",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 841
+        },
+        {
+          "offset": 704,
+          "old": "a",
+          "new": "enableRequest",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 865
+        },
+        {
+          "offset": 726,
+          "old": "w",
+          "new": "context",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 899
+        },
+        {
+          "offset": 729,
+          "old": "f120",
+          "new": "itemIconRenderer",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 908
+        },
+        {
+          "offset": 754,
+          "old": "w",
+          "new": "context",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 945
+        },
+        {
+          "offset": 757,
+          "old": "f120",
+          "new": "itemIconRenderer",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 954
+        },
+        {
+          "offset": 821,
+          "old": "w",
+          "new": "context",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 1030
+        },
+        {
+          "offset": 824,
+          "old": "f120",
+          "new": "itemIconRenderer",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 1039
+        },
+        {
+          "offset": 868,
+          "old": "w",
+          "new": "context",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 1095
+        },
+        {
+          "offset": 935,
+          "old": "w",
+          "new": "context",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 1168
+        },
+        {
+          "offset": 938,
+          "old": "f120",
+          "new": "itemIconRenderer",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 1177
+        },
+        {
+          "offset": 994,
+          "old": "w",
+          "new": "context",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 1245
+        },
+        {
+          "offset": 997,
+          "old": "f120",
+          "new": "itemIconRenderer",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 1254
+        },
+        {
+          "offset": 1047,
+          "old": "w",
+          "new": "context",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 1316
+        },
+        {
+          "offset": 1114,
+          "old": "w",
+          "new": "context",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 1389
+        },
+        {
+          "offset": 1117,
+          "old": "f120",
+          "new": "itemIconRenderer",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 1398
+        },
+        {
+          "offset": 1180,
+          "old": "w",
+          "new": "context",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 1473
+        },
+        {
+          "offset": 1183,
+          "old": "f120",
+          "new": "itemIconRenderer",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 1482
+        },
+        {
+          "offset": 1202,
+          "old": "w",
+          "new": "context",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 1513
+        },
+        {
+          "offset": 1205,
+          "old": "f120",
+          "new": "itemIconRenderer",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 1522
+        }
+      ],
+      "edit_count": 33,
+      "type_field_signature_body_identity_guards": true,
+      "inverse_exact": true
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorAnimationLayerVisible",
+      "original": {
+        "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/independent_b1/inputs/src/main/BattleScriptNative_SetUnitActorAnimationLayerVisible.c",
+        "sha256": "122abf425a8073ede9981f77be2e3a2bf3998b9276759e56296486211e3c5dfd",
+        "bytes": 685
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_battle_script_format_scope_01/root_check/scratch/main/BattleScriptNative_SetUnitActorAnimationLayerVisible.c",
+        "sha256": "e4a9049042c1020f9eacdc2bbc438c0c0825ee3c96585980524bbf01c86f81f3",
+        "bytes": 817
+      },
+      "expected_sha256": "e4a9049042c1020f9eacdc2bbc438c0c0825ee3c96585980524bbf01c86f81f3",
+      "edits": [
+        {
+          "offset": 382,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 382
+        },
+        {
+          "offset": 395,
+          "old": "a",
+          "new": "unitKey",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 396
+        },
+        {
+          "offset": 398,
+          "old": "b",
+          "new": "animationId",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 405
+        },
+        {
+          "offset": 401,
+          "old": "c",
+          "new": "layerIndex",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 418
+        },
+        {
+          "offset": 404,
+          "old": "d",
+          "new": "visibleRequest",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 430
+        },
+        {
+          "offset": 417,
+          "old": "o",
+          "new": "actor",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 456
+        },
+        {
+          "offset": 447,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 490
+        },
+        {
+          "offset": 513,
+          "old": "a",
+          "new": "unitKey",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 557
+        },
+        {
+          "offset": 517,
+          "old": "b",
+          "new": "animationId",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 567
+        },
+        {
+          "offset": 521,
+          "old": "c",
+          "new": "layerIndex",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 581
+        },
+        {
+          "offset": 525,
+          "old": "d",
+          "new": "visibleRequest",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 594
+        },
+        {
+          "offset": 533,
+          "old": "o",
+          "new": "actor",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 615
+        },
+        {
+          "offset": 596,
+          "old": "a",
+          "new": "unitKey",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 682
+        },
+        {
+          "offset": 608,
+          "old": "o",
+          "new": "actor",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 700
+        },
+        {
+          "offset": 651,
+          "old": "o",
+          "new": "actor",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 747
+        },
+        {
+          "offset": 659,
+          "old": "b",
+          "new": "animationId",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 759
+        },
+        {
+          "offset": 662,
+          "old": "c",
+          "new": "layerIndex",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 772
+        },
+        {
+          "offset": 665,
+          "old": "d",
+          "new": "visibleRequest",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 784
+        }
+      ],
+      "edit_count": 18,
+      "type_field_signature_body_identity_guards": true,
+      "inverse_exact": true
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorAnimationLooping",
+      "original": {
+        "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/independent_b1/inputs/src/main/BattleScriptNative_SetUnitActorAnimationLooping.c",
+        "sha256": "fdeb42b9439d4a06917de2aa0cff6ff7e9daf7a73d6e5656b419566c8db3f17f",
+        "bytes": 673
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_battle_script_format_scope_01/root_check/scratch/main/BattleScriptNative_SetUnitActorAnimationLooping.c",
+        "sha256": "d3cf78a5ed677d04ff0670ffd18c0fd75b17b5cb5da224e7b8468b8abeb6ac2e",
+        "bytes": 747
+      },
+      "expected_sha256": "d3cf78a5ed677d04ff0670ffd18c0fd75b17b5cb5da224e7b8468b8abeb6ac2e",
+      "edits": [
+        {
+          "offset": 372,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 372
+        },
+        {
+          "offset": 385,
+          "old": "a",
+          "new": "unitKey",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 386
+        },
+        {
+          "offset": 388,
+          "old": "b",
+          "new": "loopingArgument",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 395
+        },
+        {
+          "offset": 401,
+          "old": "p",
+          "new": "actor",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 422
+        },
+        {
+          "offset": 431,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 456
+        },
+        {
+          "offset": 492,
+          "old": "a",
+          "new": "unitKey",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 518
+        },
+        {
+          "offset": 496,
+          "old": "b",
+          "new": "loopingArgument",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 528
+        },
+        {
+          "offset": 504,
+          "old": "p",
+          "new": "actor",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 550
+        },
+        {
+          "offset": 567,
+          "old": "a",
+          "new": "unitKey",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 617
+        },
+        {
+          "offset": 650,
+          "old": "p",
+          "new": "actor",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 706
+        },
+        {
+          "offset": 653,
+          "old": "b",
+          "new": "loopingArgument",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 713
+        }
+      ],
+      "edit_count": 11,
+      "type_field_signature_body_identity_guards": true,
+      "inverse_exact": true
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorAnimationPaused",
+      "original": {
+        "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/independent_b1/inputs/src/main/BattleScriptNative_SetUnitActorAnimationPaused.c",
+        "sha256": "80d5ef4104b60f8e2f31a377afaa4aa9346c8a413ea35691216e58f6d761f526",
+        "bytes": 668
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_battle_script_format_scope_01/root_check/scratch/main/BattleScriptNative_SetUnitActorAnimationPaused.c",
+        "sha256": "9e56b02cce5abf30c3fa2bd55b78af7bdad10f5ce8ca2a14dab7be875ac0ae38",
+        "bytes": 739
+      },
+      "expected_sha256": "9e56b02cce5abf30c3fa2bd55b78af7bdad10f5ce8ca2a14dab7be875ac0ae38",
+      "edits": [
+        {
+          "offset": 369,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 369
+        },
+        {
+          "offset": 382,
+          "old": "a",
+          "new": "unitKey",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 383
+        },
+        {
+          "offset": 385,
+          "old": "b",
+          "new": "pausedArgument",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 392
+        },
+        {
+          "offset": 398,
+          "old": "p",
+          "new": "actor",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 418
+        },
+        {
+          "offset": 428,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 452
+        },
+        {
+          "offset": 488,
+          "old": "a",
+          "new": "unitKey",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 513
+        },
+        {
+          "offset": 492,
+          "old": "b",
+          "new": "pausedArgument",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 523
+        },
+        {
+          "offset": 500,
+          "old": "p",
+          "new": "actor",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 544
+        },
+        {
+          "offset": 563,
+          "old": "a",
+          "new": "unitKey",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 611
+        },
+        {
+          "offset": 645,
+          "old": "p",
+          "new": "actor",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 699
+        },
+        {
+          "offset": 648,
+          "old": "b",
+          "new": "pausedArgument",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 706
+        }
+      ],
+      "edit_count": 11,
+      "type_field_signature_body_identity_guards": true,
+      "inverse_exact": true
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorDirection",
+      "original": {
+        "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/independent_b1/inputs/src/main/BattleScriptNative_SetUnitActorDirection.c",
+        "sha256": "ae91043764181f359256203265920db4825f74ae2b4304d2f911286df4c109c9",
+        "bytes": 991
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_battle_script_format_scope_01/root_check/scratch/main/BattleScriptNative_SetUnitActorDirection.c",
+        "sha256": "048c2029aaf549a1c72310b23a8e6c02a56d50574a7f5f55bcb73808a79945bc",
+        "bytes": 1312
+      },
+      "expected_sha256": "048c2029aaf549a1c72310b23a8e6c02a56d50574a7f5f55bcb73808a79945bc",
+      "edits": [
+        {
+          "offset": 398,
+          "old": "V",
+          "new": "ScriptTaskCallbacksAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 398
+        },
+        {
+          "offset": 418,
+          "old": "V",
+          "new": "ScriptTaskCallbacksAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 442
+        },
+        {
+          "offset": 426,
+          "old": "W",
+          "new": "BattleScriptContextAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 474
+        },
+        {
+          "offset": 461,
+          "old": "W",
+          "new": "BattleScriptContextAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 533
+        },
+        {
+          "offset": 464,
+          "old": "f2d0",
+          "new": "context",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 560
+        },
+        {
+          "offset": 472,
+          "old": "S",
+          "new": "BattleScriptVmAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 571
+        },
+        {
+          "offset": 520,
+          "old": "S",
+          "new": "BattleScriptVmAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 638
+        },
+        {
+          "offset": 523,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 660
+        },
+        {
+          "offset": 536,
+          "old": "a",
+          "new": "unitKey",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 674
+        },
+        {
+          "offset": 539,
+          "old": "b",
+          "new": "directionCode",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 683
+        },
+        {
+          "offset": 546,
+          "old": "W",
+          "new": "BattleScriptContextAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 702
+        },
+        {
+          "offset": 549,
+          "old": "w",
+          "new": "context",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 729
+        },
+        {
+          "offset": 562,
+          "old": "p",
+          "new": "actor",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 748
+        },
+        {
+          "offset": 573,
+          "old": "g",
+          "new": "battleContext",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 763
+        },
+        {
+          "offset": 584,
+          "old": "q",
+          "new": "animationId",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 786
+        },
+        {
+          "offset": 591,
+          "old": "w",
+          "new": "context",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 803
+        },
+        {
+          "offset": 595,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 813
+        },
+        {
+          "offset": 598,
+          "old": "f2d0",
+          "new": "context",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 817
+        },
+        {
+          "offset": 631,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 853
+        },
+        {
+          "offset": 685,
+          "old": "a",
+          "new": "unitKey",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 908
+        },
+        {
+          "offset": 689,
+          "old": "b",
+          "new": "directionCode",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 918
+        },
+        {
+          "offset": 697,
+          "old": "p",
+          "new": "actor",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 938
+        },
+        {
+          "offset": 760,
+          "old": "a",
+          "new": "unitKey",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 1005
+        },
+        {
+          "offset": 787,
+          "old": "g",
+          "new": "battleContext",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 1038
+        },
+        {
+          "offset": 820,
+          "old": "q",
+          "new": "animationId",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 1083
+        },
+        {
+          "offset": 849,
+          "old": "p",
+          "new": "actor",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 1122
+        },
+        {
+          "offset": 891,
+          "old": "g",
+          "new": "battleContext",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 1168
+        },
+        {
+          "offset": 911,
+          "old": "p",
+          "new": "actor",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 1200
+        },
+        {
+          "offset": 914,
+          "old": "q",
+          "new": "animationId",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 1207
+        },
+        {
+          "offset": 921,
+          "old": "b",
+          "new": "directionCode",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 1224
+        },
+        {
+          "offset": 954,
+          "old": "w",
+          "new": "context",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 1269
+        }
+      ],
+      "edit_count": 31,
+      "type_field_signature_body_identity_guards": true,
+      "inverse_exact": true
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorPivot",
+      "original": {
+        "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/independent_b1/inputs/src/main/BattleScriptNative_SetUnitActorPivot.c",
+        "sha256": "a88f1b533bede1d7b072cc4daf3e8861ee2d410dcd131b3d601837ddd2799543",
+        "bytes": 549
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_battle_script_format_scope_01/root_check/scratch/main/BattleScriptNative_SetUnitActorPivot.c",
+        "sha256": "420db2033d285c7588024502bb8001784607c9a0a4c5077aef748fe17d24be3d",
+        "bytes": 686
+      },
+      "expected_sha256": "420db2033d285c7588024502bb8001784607c9a0a4c5077aef748fe17d24be3d",
+      "edits": [
+        {
+          "offset": 329,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 329
+        },
+        {
+          "offset": 342,
+          "old": "a",
+          "new": "unitKey",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 343
+        },
+        {
+          "offset": 345,
+          "old": "b",
+          "new": "firstPivotCoordinate",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 352
+        },
+        {
+          "offset": 348,
+          "old": "c",
+          "new": "secondPivotCoordinate",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 374
+        },
+        {
+          "offset": 378,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 424
+        },
+        {
+          "offset": 428,
+          "old": "a",
+          "new": "unitKey",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 475
+        },
+        {
+          "offset": 432,
+          "old": "b",
+          "new": "firstPivotCoordinate",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 485
+        },
+        {
+          "offset": 436,
+          "old": "c",
+          "new": "secondPivotCoordinate",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 508
+        },
+        {
+          "offset": 522,
+          "old": "a",
+          "new": "unitKey",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 614
+        },
+        {
+          "offset": 526,
+          "old": "b",
+          "new": "firstPivotCoordinate",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 624
+        },
+        {
+          "offset": 529,
+          "old": "c",
+          "new": "secondPivotCoordinate",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 646
+        }
+      ],
+      "edit_count": 11,
+      "type_field_signature_body_identity_guards": true,
+      "inverse_exact": true
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorRotation",
+      "original": {
+        "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/independent_b1/inputs/src/main/BattleScriptNative_SetUnitActorRotation.c",
+        "sha256": "ea6b3f846a376b9eceb7725dee6cd096702f8d5341f545ed8f7e8434e3b0fecd",
+        "bytes": 549
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_battle_script_format_scope_01/root_check/scratch/main/BattleScriptNative_SetUnitActorRotation.c",
+        "sha256": "7d28d0213a18b849ea44f1d3a1e123a666c9676f5c6d6c5b49a281c2c9ceb811",
+        "bytes": 605
+      },
+      "expected_sha256": "7d28d0213a18b849ea44f1d3a1e123a666c9676f5c6d6c5b49a281c2c9ceb811",
+      "edits": [
+        {
+          "offset": 333,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 333
+        },
+        {
+          "offset": 346,
+          "old": "a",
+          "new": "unitKey",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 347
+        },
+        {
+          "offset": 349,
+          "old": "b",
+          "new": "rotationValue",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 356
+        },
+        {
+          "offset": 379,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 398
+        },
+        {
+          "offset": 432,
+          "old": "a",
+          "new": "unitKey",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 452
+        },
+        {
+          "offset": 436,
+          "old": "b",
+          "new": "rotationValue",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 462
+        },
+        {
+          "offset": 525,
+          "old": "a",
+          "new": "unitKey",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 563
+        },
+        {
+          "offset": 529,
+          "old": "b",
+          "new": "rotationValue",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 573
+        }
+      ],
+      "edit_count": 8,
+      "type_field_signature_body_identity_guards": true,
+      "inverse_exact": true
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorScale",
+      "original": {
+        "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/independent_b1/inputs/src/main/BattleScriptNative_SetUnitActorScale.c",
+        "sha256": "c311c20ccbb65ec71f0ede07165cd254ffc18632f35912851753a9c7e1ff9544",
+        "bytes": 758
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_battle_script_format_scope_01/root_check/scratch/main/BattleScriptNative_SetUnitActorScale.c",
+        "sha256": "740600147a66b170897d2139784e56437723193668cd4f6d105f02d89522a919",
+        "bytes": 923
+      },
+      "expected_sha256": "740600147a66b170897d2139784e56437723193668cd4f6d105f02d89522a919",
+      "edits": [
+        {
+          "offset": 329,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 329
+        },
+        {
+          "offset": 342,
+          "old": "id",
+          "new": "unitKey",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 343
+        },
+        {
+          "offset": 356,
+          "old": "fb",
+          "new": "scaleX",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 362
+        },
+        {
+          "offset": 360,
+          "old": "fa",
+          "new": "scaleY",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 370
+        },
+        {
+          "offset": 374,
+          "old": "p",
+          "new": "actor",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 388
+        },
+        {
+          "offset": 387,
+          "old": "u",
+          "new": "roundedScaleY",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 405
+        },
+        {
+          "offset": 390,
+          "old": "v",
+          "new": "roundedScaleX",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 420
+        },
+        {
+          "offset": 420,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 462
+        },
+        {
+          "offset": 470,
+          "old": "id",
+          "new": "unitKey",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 513
+        },
+        {
+          "offset": 475,
+          "old": "fb",
+          "new": "scaleX",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 523
+        },
+        {
+          "offset": 480,
+          "old": "fa",
+          "new": "scaleY",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 532
+        },
+        {
+          "offset": 489,
+          "old": "p",
+          "new": "actor",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 545
+        },
+        {
+          "offset": 552,
+          "old": "id",
+          "new": "unitKey",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 612
+        },
+        {
+          "offset": 565,
+          "old": "fa",
+          "new": "scaleY",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 630
+        },
+        {
+          "offset": 573,
+          "old": "u",
+          "new": "roundedScaleY",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 642
+        },
+        {
+          "offset": 594,
+          "old": "fa",
+          "new": "scaleY",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 675
+        },
+        {
+          "offset": 603,
+          "old": "u",
+          "new": "roundedScaleY",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 688
+        },
+        {
+          "offset": 617,
+          "old": "fa",
+          "new": "scaleY",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 714
+        },
+        {
+          "offset": 636,
+          "old": "fb",
+          "new": "scaleX",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 737
+        },
+        {
+          "offset": 644,
+          "old": "v",
+          "new": "roundedScaleX",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 749
+        },
+        {
+          "offset": 665,
+          "old": "fb",
+          "new": "scaleX",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 782
+        },
+        {
+          "offset": 674,
+          "old": "v",
+          "new": "roundedScaleX",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 795
+        },
+        {
+          "offset": 688,
+          "old": "fb",
+          "new": "scaleX",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 821
+        },
+        {
+          "offset": 722,
+          "old": "p",
+          "new": "actor",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 859
+        },
+        {
+          "offset": 730,
+          "old": "v",
+          "new": "roundedScaleX",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 871
+        },
+        {
+          "offset": 738,
+          "old": "u",
+          "new": "roundedScaleY",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 891
+        }
+      ],
+      "edit_count": 26,
+      "type_field_signature_body_identity_guards": true,
+      "inverse_exact": true
+    },
+    {
+      "owner": "BattleScriptNative_StartCommonEffect",
+      "original": {
+        "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/independent_b1/inputs/src/main/BattleScriptNative_StartCommonEffect.c",
+        "sha256": "c45594ff2d5440b2e035dcf08d3c2a93058dd39685ebb7147eca76ea45e52046",
+        "bytes": 738
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_battle_script_format_scope_01/root_check/scratch/main/BattleScriptNative_StartCommonEffect.c",
+        "sha256": "63bfb6af9ee890f6bf5c27f38bf22bca92d6b877fefdbdef1d1d4ab0c9ac01b3",
+        "bytes": 1008
+      },
+      "expected_sha256": "63bfb6af9ee890f6bf5c27f38bf22bca92d6b877fefdbdef1d1d4ab0c9ac01b3",
+      "edits": [
+        {
+          "offset": 328,
+          "old": "f208",
+          "new": "result",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 328
+        },
+        {
+          "offset": 336,
+          "old": "S",
+          "new": "BattleScriptVmAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 338
+        },
+        {
+          "offset": 380,
+          "old": "S",
+          "new": "BattleScriptVmAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 401
+        },
+        {
+          "offset": 383,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 423
+        },
+        {
+          "offset": 396,
+          "old": "b",
+          "new": "secondUnitKey",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 437
+        },
+        {
+          "offset": 399,
+          "old": "a",
+          "new": "firstUnitKey",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 452
+        },
+        {
+          "offset": 405,
+          "old": "d",
+          "new": "sequenceIndex",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 469
+        },
+        {
+          "offset": 416,
+          "old": "r",
+          "new": "firstUnitProperty",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 492
+        },
+        {
+          "offset": 426,
+          "old": "buf",
+          "new": "unitPropertyBytes",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 518
+        },
+        {
+          "offset": 461,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 567
+        },
+        {
+          "offset": 511,
+          "old": "a",
+          "new": "firstUnitKey",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 618
+        },
+        {
+          "offset": 515,
+          "old": "b",
+          "new": "secondUnitKey",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 633
+        },
+        {
+          "offset": 523,
+          "old": "d",
+          "new": "sequenceIndex",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 653
+        },
+        {
+          "offset": 535,
+          "old": "a",
+          "new": "firstUnitKey",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 677
+        },
+        {
+          "offset": 543,
+          "old": "r",
+          "new": "firstUnitProperty",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 696
+        },
+        {
+          "offset": 555,
+          "old": "r",
+          "new": "firstUnitProperty",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 724
+        },
+        {
+          "offset": 576,
+          "old": "a",
+          "new": "firstUnitKey",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 761
+        },
+        {
+          "offset": 594,
+          "old": "buf",
+          "new": "unitPropertyBytes",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 790
+        },
+        {
+          "offset": 620,
+          "old": "b",
+          "new": "secondUnitKey",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 830
+        },
+        {
+          "offset": 631,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 853
+        },
+        {
+          "offset": 634,
+          "old": "f208",
+          "new": "result",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 857
+        },
+        {
+          "offset": 666,
+          "old": "r",
+          "new": "firstUnitProperty",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 891
+        },
+        {
+          "offset": 669,
+          "old": "buf",
+          "new": "unitPropertyBytes",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 910
+        },
+        {
+          "offset": 709,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 964
+        },
+        {
+          "offset": 712,
+          "old": "f208",
+          "new": "result",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 968
+        },
+        {
+          "offset": 718,
+          "old": "d",
+          "new": "sequenceIndex",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 976
+        }
+      ],
+      "edit_count": 26,
+      "type_field_signature_body_identity_guards": true,
+      "inverse_exact": true
+    },
+    {
+      "owner": "BattleScriptNative_StartCurrentEffectSequence",
+      "original": {
+        "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/independent_b1/inputs/src/main/BattleScriptNative_StartCurrentEffectSequence.c",
+        "sha256": "e2b57f201d589b10d21c1cd27d71b86bd75ebf1e599ccdfb7e48a7062c775761",
+        "bytes": 538
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_battle_script_format_scope_01/root_check/scratch/main/BattleScriptNative_StartCurrentEffectSequence.c",
+        "sha256": "afb77fb9c9ec5cf8698a1a0288974f5724b468cfcbb0b26ef23d14a58c8fad89",
+        "bytes": 714
+      },
+      "expected_sha256": "afb77fb9c9ec5cf8698a1a0288974f5724b468cfcbb0b26ef23d14a58c8fad89",
+      "edits": [
+        {
+          "offset": 253,
+          "old": "W",
+          "new": "BattleScriptContextAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 253
+        },
+        {
+          "offset": 288,
+          "old": "W",
+          "new": "BattleScriptContextAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 312
+        },
+        {
+          "offset": 291,
+          "old": "f2d0",
+          "new": "context",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 339
+        },
+        {
+          "offset": 299,
+          "old": "S",
+          "new": "BattleScriptVmAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 350
+        },
+        {
+          "offset": 352,
+          "old": "S",
+          "new": "BattleScriptVmAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 422
+        },
+        {
+          "offset": 355,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 444
+        },
+        {
+          "offset": 368,
+          "old": "a",
+          "new": "sequenceArgument",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 458
+        },
+        {
+          "offset": 375,
+          "old": "W",
+          "new": "BattleScriptContextAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 480
+        },
+        {
+          "offset": 378,
+          "old": "w",
+          "new": "context",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 507
+        },
+        {
+          "offset": 382,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 517
+        },
+        {
+          "offset": 385,
+          "old": "f2d0",
+          "new": "context",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 521
+        },
+        {
+          "offset": 418,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 557
+        },
+        {
+          "offset": 477,
+          "old": "a",
+          "new": "sequenceArgument",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 617
+        },
+        {
+          "offset": 509,
+          "old": "w",
+          "new": "context",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 664
+        },
+        {
+          "offset": 518,
+          "old": "a",
+          "new": "sequenceArgument",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 679
+        }
+      ],
+      "edit_count": 15,
+      "type_field_signature_body_identity_guards": true,
+      "inverse_exact": true
+    },
+    {
+      "owner": "BattleScriptNative_TurnUnitActor",
+      "original": {
+        "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/independent_b1/inputs/src/main/BattleScriptNative_TurnUnitActor.c",
+        "sha256": "47da581516fcdd6d3fa85123f5fd2dab1bdfa651808e4a8dc925aa162c6e0aac",
+        "bytes": 775
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_battle_script_format_scope_01/root_check/scratch/main/BattleScriptNative_TurnUnitActor.c",
+        "sha256": "db8f87ee17d1de8a44a86a700e1823eed76b9fb498338227a42ed00dcae59a0f",
+        "bytes": 966
+      },
+      "expected_sha256": "db8f87ee17d1de8a44a86a700e1823eed76b9fb498338227a42ed00dcae59a0f",
+      "edits": [
+        {
+          "offset": 352,
+          "old": "W",
+          "new": "BattleScriptContextAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 352
+        },
+        {
+          "offset": 387,
+          "old": "W",
+          "new": "BattleScriptContextAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 411
+        },
+        {
+          "offset": 390,
+          "old": "f2d0",
+          "new": "context",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 438
+        },
+        {
+          "offset": 398,
+          "old": "S",
+          "new": "BattleScriptVmAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 449
+        },
+        {
+          "offset": 438,
+          "old": "S",
+          "new": "BattleScriptVmAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 508
+        },
+        {
+          "offset": 441,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 530
+        },
+        {
+          "offset": 454,
+          "old": "a",
+          "new": "unitKey",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 544
+        },
+        {
+          "offset": 457,
+          "old": "b",
+          "new": "directionCode",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 553
+        },
+        {
+          "offset": 467,
+          "old": "W",
+          "new": "BattleScriptContextAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 575
+        },
+        {
+          "offset": 470,
+          "old": "w",
+          "new": "context",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 602
+        },
+        {
+          "offset": 474,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 612
+        },
+        {
+          "offset": 477,
+          "old": "f2d0",
+          "new": "context",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 616
+        },
+        {
+          "offset": 510,
+          "old": "s",
+          "new": "vm",
+          "binding_basis": "unique own parameter signature/body identity",
+          "new_offset": 652
+        },
+        {
+          "offset": 556,
+          "old": "a",
+          "new": "unitKey",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 699
+        },
+        {
+          "offset": 560,
+          "old": "b",
+          "new": "directionCode",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 709
+        },
+        {
+          "offset": 598,
+          "old": "a",
+          "new": "unitKey",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 759
+        },
+        {
+          "offset": 601,
+          "old": "b",
+          "new": "directionCode",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 768
+        },
+        {
+          "offset": 645,
+          "old": "w",
+          "new": "context",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 824
+        },
+        {
+          "offset": 739,
+          "old": "a",
+          "new": "unitKey",
+          "binding_basis": "unique own local declaration and body references",
+          "new_offset": 924
+        }
+      ],
+      "edit_count": 19,
+      "type_field_signature_body_identity_guards": true,
+      "inverse_exact": true
+    },
+    {
+      "owner": "BattleScriptNative_UpdateUnitActorAfterimages",
+      "original": {
+        "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/independent_b1/inputs/src/main/BattleScriptNative_UpdateUnitActorAfterimages.c",
+        "sha256": "96bbecfa631bf894106e51f1d7feae42253d7a86aa3e901a49e0ca139fe3d03a",
+        "bytes": 723
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_battle_script_format_scope_01/root_check/scratch/main/BattleScriptNative_UpdateUnitActorAfterimages.c",
+        "sha256": "2456408b4358ca190caaab7284625a4b9fe3a68a300536f6fa3f70734ee3c364",
+        "bytes": 827
+      },
+      "expected_sha256": "2456408b4358ca190caaab7284625a4b9fe3a68a300536f6fa3f70734ee3c364",
+      "edits": [
+        {
+          "offset": 300,
+          "old": "W",
+          "new": "AfterimageContextAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 300
+        },
+        {
+          "offset": 335,
+          "old": "W",
+          "new": "AfterimageContextAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 357
+        },
+        {
+          "offset": 349,
+          "old": "S",
+          "new": "BattleScriptVmAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 393
+        },
+        {
+          "offset": 402,
+          "old": "S",
+          "new": "BattleScriptVmAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 465
+        },
+        {
+          "offset": 435,
+          "old": "W",
+          "new": "AfterimageContextAccess",
+          "binding_basis": "unique private type/record field identity across this whole file",
+          "new_offset": 517
+        }
+      ],
+      "edit_count": 5,
+      "type_field_signature_body_identity_guards": true,
+      "inverse_exact": true
+    }
+  ],
+  "owners": 31,
+  "primary_bindings": 144,
+  "tags": 0,
+  "identifier_edits": 417,
+  "all_nonidentifier_bytes_comments_strings_expressions_types_order_ABI_control_exact_by_inverse": true,
+  "root_token_AST_MWCC_native_31_pass_is_root_receipt_only": true,
+  "own_compiler_native_rebind_calls": 0,
+  "proposed_sources_written_by_peer": 0,
+  "pending_final_author_enclosure": true
+}

@@ -1,0 +1,9 @@
+{
+  "actual_first_chunk": "2eac72",
+  "exit_code": 1,
+  "failure": "prior70 guard looked only at selected31 CLI dictionaries, but old bindings include deliberate32nd no-op",
+  "completed_before_failure": "all144 selected identities,17 field spans,37 types/macro/tag eligibility and18 support source/log/native receipts",
+  "correction": "add actual certified current MoveCameraToWorldPosition source/decl identity solely to prior70 guard; no selected input/name change",
+  "failed_helper_sha256": "b51d714b87d539f3077a322e85ae6b718c3ecbe2701044396afc07d669f3bc2d",
+  "new_compiler_native_calls": 0
+}

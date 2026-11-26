@@ -1,0 +1,52 @@
+{
+  "decision": "GO_EARLY_SEMANTICS_144",
+  "status": "PASS",
+  "map": {
+    "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/author_sdk/map.tsv",
+    "sha256": "345914b41fa47a66a381450892b07d1d604079c835892626a8b7540d238a2ca1",
+    "bytes": 41485
+  },
+  "plan": {
+    "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/author_sdk/semantic_plan.json",
+    "sha256": "b58354fe9da28a6a0bee04d7df3d7f05b6b3f06ee35e5f111effdbbebb21987e",
+    "bytes": 207588
+  },
+  "proof": {
+    "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/independent_b1/early_proofs.json",
+    "sha256": "9a7ddd9732ff4c72ccd2dddddf5c51a684df065e6c6c2b4d7b436f910099d838",
+    "bytes": 146647
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/independent_b1/early_report.md",
+    "sha256": "067b6633923821865571723365de962a2a708f4eefc0e194a1f8ee9aee3924ba",
+    "bytes": 1214
+  },
+  "bindings": 144,
+  "owners": 31,
+  "fields": 17,
+  "types": 37,
+  "tags": 0,
+  "old_named_bindings_retained": 70,
+  "name_fixes": 0,
+  "drops": 0,
+  "final_source_approval": false,
+  "conditions": [
+    "Root exact scratch token/type/ABI/native checks and independent scratch projection approval before production application."
+  ],
+  "compiler_native_cache_Git_production_calls": 0,
+  "checker": {
+    "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/independent_b1/review_early.py",
+    "sha256": "0cd0c1a4a3a1a1b35520bb5ee8806fdf0fae2ac3a91e7615937b66a5c20d2043",
+    "bytes": 9960
+  },
+  "guard_precision": {
+    "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/independent_b1/noop_metadata_guard_precision.json",
+    "sha256": "ec3bcf5afd2c318e726f9a158fc8efbb1b9279d2f29179534816519528b0474b",
+    "bytes": 600
+  },
+  "completion_precision": {
+    "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/independent_b1/completion_precision.json",
+    "sha256": "93a92c8a5ebf3be120549e810feda8666464d4d2d45f33a9e9bb4dfb2b181bd7",
+    "bytes": 969
+  }
+}

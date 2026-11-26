@@ -1,0 +1,283 @@
+{
+  "status": "PASS_NO_SELECTED_SOURCE_MACRO_DEFINITIONS_NO_NAMED_TAG_TOKENS",
+  "source_definitions": 0,
+  "private_definition_captures": 0,
+  "associated_named_RecordDecl_tags": 0,
+  "types37": [
+    {
+      "owner": "BattleScriptNative_AddCurvePoint",
+      "old": "E",
+      "new": "CurvePointWordsAccess",
+      "RecordDecl_tag_tokens": 0,
+      "source": "typedef struct anonymous record; no explicit named tag declaration"
+    },
+    {
+      "owner": "BattleScriptNative_AddCurvePoint",
+      "old": "W",
+      "new": "CurveContextAccess",
+      "RecordDecl_tag_tokens": 0,
+      "source": "typedef struct anonymous record; no explicit named tag declaration"
+    },
+    {
+      "owner": "BattleScriptNative_AddCurvePoint",
+      "old": "S",
+      "new": "BattleScriptVmAccess",
+      "RecordDecl_tag_tokens": 0,
+      "source": "typedef struct anonymous record; no explicit named tag declaration"
+    },
+    {
+      "owner": "BattleScriptNative_CreateItemIconInstance",
+      "old": "W",
+      "new": "BattleScriptContextAccess",
+      "RecordDecl_tag_tokens": 0,
+      "source": "typedef struct anonymous record; no explicit named tag declaration"
+    },
+    {
+      "owner": "BattleScriptNative_CreateItemIconInstance",
+      "old": "S",
+      "new": "BattleScriptVmAccess",
+      "RecordDecl_tag_tokens": 0,
+      "source": "typedef struct anonymous record; no explicit named tag declaration"
+    },
+    {
+      "owner": "BattleScriptNative_CreateUnitActorAfterimages",
+      "old": "N",
+      "new": "AfterimageEntryAccess",
+      "RecordDecl_tag_tokens": 0,
+      "source": "typedef struct anonymous record; no explicit named tag declaration"
+    },
+    {
+      "owner": "BattleScriptNative_CreateUnitActorAfterimages",
+      "old": "W",
+      "new": "AfterimageContextAccess",
+      "RecordDecl_tag_tokens": 0,
+      "source": "typedef struct anonymous record; no explicit named tag declaration"
+    },
+    {
+      "owner": "BattleScriptNative_CreateUnitActorAfterimages",
+      "old": "S",
+      "new": "BattleScriptVmAccess",
+      "RecordDecl_tag_tokens": 0,
+      "source": "typedef struct anonymous record; no explicit named tag declaration"
+    },
+    {
+      "owner": "BattleScriptNative_DestroyUnitActorAfterimages",
+      "old": "W",
+      "new": "AfterimageContextAccess",
+      "RecordDecl_tag_tokens": 0,
+      "source": "typedef struct anonymous record; no explicit named tag declaration"
+    },
+    {
+      "owner": "BattleScriptNative_DestroyUnitActorAfterimages",
+      "old": "S",
+      "new": "BattleScriptVmAccess",
+      "RecordDecl_tag_tokens": 0,
+      "source": "typedef struct anonymous record; no explicit named tag declaration"
+    },
+    {
+      "owner": "BattleScriptNative_EvaluateCurvePoint",
+      "old": "E",
+      "new": "CurvePointWordsAccess",
+      "RecordDecl_tag_tokens": 0,
+      "source": "typedef struct anonymous record; no explicit named tag declaration"
+    },
+    {
+      "owner": "BattleScriptNative_EvaluateCurvePoint",
+      "old": "W",
+      "new": "CurveContextAccess",
+      "RecordDecl_tag_tokens": 0,
+      "source": "typedef struct anonymous record; no explicit named tag declaration"
+    },
+    {
+      "owner": "BattleScriptNative_EvaluateCurvePoint",
+      "old": "S",
+      "new": "BattleScriptVmAccess",
+      "RecordDecl_tag_tokens": 0,
+      "source": "typedef struct anonymous record; no explicit named tag declaration"
+    },
+    {
+      "owner": "BattleScriptNative_EvaluateCurvePoint",
+      "old": "R",
+      "new": "CurveResultWordsAccess",
+      "RecordDecl_tag_tokens": 0,
+      "source": "typedef struct anonymous record; no explicit named tag declaration"
+    },
+    {
+      "owner": "BattleScriptNative_GetDirectionFromDelta",
+      "old": "S",
+      "new": "BattleScriptVmAccess",
+      "RecordDecl_tag_tokens": 0,
+      "source": "typedef struct anonymous record; no explicit named tag declaration"
+    },
+    {
+      "owner": "BattleScriptNative_GetUnitActorDirection",
+      "old": "S",
+      "new": "BattleScriptVmAccess",
+      "RecordDecl_tag_tokens": 0,
+      "source": "typedef struct anonymous record; no explicit named tag declaration"
+    },
+    {
+      "owner": "BattleScriptNative_PlayUnitActorAnimation",
+      "old": "V",
+      "new": "ScriptTaskCallbacksAccess",
+      "RecordDecl_tag_tokens": 0,
+      "source": "typedef struct anonymous record; no explicit named tag declaration"
+    },
+    {
+      "owner": "BattleScriptNative_PlayUnitActorAnimation",
+      "old": "S",
+      "new": "BattleScriptVmAccess",
+      "RecordDecl_tag_tokens": 0,
+      "source": "typedef struct anonymous record; no explicit named tag declaration"
+    },
+    {
+      "owner": "BattleScriptNative_ReleaseDropItemInstance",
+      "old": "W",
+      "new": "BattleScriptContextAccess",
+      "RecordDecl_tag_tokens": 0,
+      "source": "typedef struct anonymous record; no explicit named tag declaration"
+    },
+    {
+      "owner": "BattleScriptNative_ReleaseDropItemInstance",
+      "old": "S",
+      "new": "BattleScriptVmAccess",
+      "RecordDecl_tag_tokens": 0,
+      "source": "typedef struct anonymous record; no explicit named tag declaration"
+    },
+    {
+      "owner": "BattleScriptNative_SetCurveRange",
+      "old": "W",
+      "new": "CurveContextAccess",
+      "RecordDecl_tag_tokens": 0,
+      "source": "typedef struct anonymous record; no explicit named tag declaration"
+    },
+    {
+      "owner": "BattleScriptNative_SetCurveRange",
+      "old": "S",
+      "new": "BattleScriptVmAccess",
+      "RecordDecl_tag_tokens": 0,
+      "source": "typedef struct anonymous record; no explicit named tag declaration"
+    },
+    {
+      "owner": "BattleScriptNative_SetDropItemAlpha",
+      "old": "T",
+      "new": "DropItemInstanceAccess",
+      "RecordDecl_tag_tokens": 0,
+      "source": "typedef struct anonymous record; no explicit named tag declaration"
+    },
+    {
+      "owner": "BattleScriptNative_SetDropItemScale",
+      "old": "T",
+      "new": "DropItemInstanceAccess",
+      "RecordDecl_tag_tokens": 0,
+      "source": "typedef struct anonymous record; no explicit named tag declaration"
+    },
+    {
+      "owner": "BattleScriptNative_SetDropItemWorldPosition",
+      "old": "T",
+      "new": "DropItemInstanceAccess",
+      "RecordDecl_tag_tokens": 0,
+      "source": "typedef struct anonymous record; no explicit named tag declaration"
+    },
+    {
+      "owner": "BattleScriptNative_SetItemIconRendererEnabled",
+      "old": "W",
+      "new": "BattleScriptContextAccess",
+      "RecordDecl_tag_tokens": 0,
+      "source": "typedef struct anonymous record; no explicit named tag declaration"
+    },
+    {
+      "owner": "BattleScriptNative_SetItemIconRendererEnabled",
+      "old": "S",
+      "new": "BattleScriptVmAccess",
+      "RecordDecl_tag_tokens": 0,
+      "source": "typedef struct anonymous record; no explicit named tag declaration"
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorDirection",
+      "old": "V",
+      "new": "ScriptTaskCallbacksAccess",
+      "RecordDecl_tag_tokens": 0,
+      "source": "typedef struct anonymous record; no explicit named tag declaration"
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorDirection",
+      "old": "W",
+      "new": "BattleScriptContextAccess",
+      "RecordDecl_tag_tokens": 0,
+      "source": "typedef struct anonymous record; no explicit named tag declaration"
+    },
+    {
+      "owner": "BattleScriptNative_SetUnitActorDirection",
+      "old": "S",
+      "new": "BattleScriptVmAccess",
+      "RecordDecl_tag_tokens": 0,
+      "source": "typedef struct anonymous record; no explicit named tag declaration"
+    },
+    {
+      "owner": "BattleScriptNative_StartCommonEffect",
+      "old": "S",
+      "new": "BattleScriptVmAccess",
+      "RecordDecl_tag_tokens": 0,
+      "source": "typedef struct anonymous record; no explicit named tag declaration"
+    },
+    {
+      "owner": "BattleScriptNative_StartCurrentEffectSequence",
+      "old": "W",
+      "new": "BattleScriptContextAccess",
+      "RecordDecl_tag_tokens": 0,
+      "source": "typedef struct anonymous record; no explicit named tag declaration"
+    },
+    {
+      "owner": "BattleScriptNative_StartCurrentEffectSequence",
+      "old": "S",
+      "new": "BattleScriptVmAccess",
+      "RecordDecl_tag_tokens": 0,
+      "source": "typedef struct anonymous record; no explicit named tag declaration"
+    },
+    {
+      "owner": "BattleScriptNative_TurnUnitActor",
+      "old": "W",
+      "new": "BattleScriptContextAccess",
+      "RecordDecl_tag_tokens": 0,
+      "source": "typedef struct anonymous record; no explicit named tag declaration"
+    },
+    {
+      "owner": "BattleScriptNative_TurnUnitActor",
+      "old": "S",
+      "new": "BattleScriptVmAccess",
+      "RecordDecl_tag_tokens": 0,
+      "source": "typedef struct anonymous record; no explicit named tag declaration"
+    },
+    {
+      "owner": "BattleScriptNative_UpdateUnitActorAfterimages",
+      "old": "W",
+      "new": "AfterimageContextAccess",
+      "RecordDecl_tag_tokens": 0,
+      "source": "typedef struct anonymous record; no explicit named tag declaration"
+    },
+    {
+      "owner": "BattleScriptNative_UpdateUnitActorAfterimages",
+      "old": "S",
+      "new": "BattleScriptVmAccess",
+      "RecordDecl_tag_tokens": 0,
+      "source": "typedef struct anonymous record; no explicit named tag declaration"
+    }
+  ],
+  "header_frozen": {
+    "original": {
+      "path": "include/types.h",
+      "sha256": "d2f12d612444ff790ef7677edff10d1c8a9548396de1503843501872729a447b",
+      "bytes": 479
+    },
+    "copy": {
+      "path": "build/research/names/naming-pass1/main_battle_script_format_scope_01/author_sdk/initial_inputs/include/types.h",
+      "sha256": "d2f12d612444ff790ef7677edff10d1c8a9548396de1503843501872729a447b",
+      "bytes": 479
+    }
+  },
+  "limits": [
+    "No proposed source variants or expanded AST replay performed. Root exact rebind check must verify selected identities and capture freedom.",
+    "All callbacks keep raw fields/array entries; all variadic raw-word pointer/float signatures,omittedformal/r0/r1 contracts remain unchanged."
+  ]
+}
