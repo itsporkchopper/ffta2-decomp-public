@@ -1,0 +1,70 @@
+{
+  "status": "AUTHOR_ONE_ACCEPT_ONE_CANONICAL_HOLD_PENDING_PEER",
+  "required_exact": [
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/out.tsv",
+      "sha256": "424c8a3e35466ca4251b192e73d7f05ded83f4e23d1bd7c73141cac71c3e78e8",
+      "bytes": 852
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/accepted.tsv",
+      "sha256": "cc9af9018b74131e7d220cb38b4a644b5a60a022ebbb45b7bf037fdbdb70b837",
+      "bytes": 479
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/held.tsv",
+      "sha256": "5198cda2bae7b7425e433a6765324d810ca9943c987df871013a752bbc44add5",
+      "bytes": 373
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/initial_metadata.json",
+      "sha256": "a1b0dd93cc52d474f2fcd85cc737f7d9c09636774976f0ee31d9404032a69b03",
+      "bytes": 6504
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/current_authority.json",
+      "sha256": "d4d0a402efb211d53dfc7fa2dbdd04138db277fa20a0b5aacfe4f033412e9be2",
+      "bytes": 2411
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/producer_authority.json",
+      "sha256": "ce749c6cc59d98dd73f4a7fd2ad7df38e5b4db108f0e53a0c80a2d8bc6132f30",
+      "bytes": 1752
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/reset_authority.json",
+      "sha256": "e25c3da79a51d01c337870ef7c64ffb8c160c6fbc719f0dd2e0e900ca26dd42c",
+      "bytes": 673
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/positive_six_bit_contract.json",
+      "sha256": "8458a4d1d840c66d328adcf8f29cdb2f08aba307d4fff82b494936e93d352bf0",
+      "bytes": 1593
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/complete_models_ROM.json",
+      "sha256": "c99c571120d55ac18e14d1594186d0eed8ea3ba266edd7b6bc78dad1e4818d00",
+      "bytes": 59094
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/research_hold_resolution_request.json",
+      "sha256": "357a4fa3fa8312d9fd5ed2f776f228c2339b8bf789daf9954b446ac345643893",
+      "bytes": 3151
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/source_effects.json",
+      "sha256": "406ecd2d8b555f4e26e16b5efdd5544bfed595c0260baa8c0c17ddb97ed39e0a",
+      "bytes": 2024
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/report.md",
+      "sha256": "cddadf596fa88e90956e811e963c6da77382787970571cf757a4637095be5fdf",
+      "bytes": 1420
+    }
+  ],
+  "must_preserve_canonical335f8_row340": true,
+  "must_preserve_old_research374c0_hold": true,
+  "one_additive_research_resolution_only_after_explicit_independent_approval": true,
+  "policy_limits_mandatory": true,
+  "next": "Root ordinary alias preflight/application,native2C and full original-ROM gate only after independent exact proposal approval."
+}

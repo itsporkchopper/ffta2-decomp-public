@@ -1,0 +1,343 @@
+{
+  "status": "PASS_ONE_EXACT_NEUTRAL_FLAG_QUERY_ONE_CANONICAL_HOLD",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/final_metadata.json",
+    "sha256": "6b9e5974a9fe6b07f29667247559838bf56f0a949f81e90c61d8a4ccbea8be37",
+    "bytes": 2691
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/inventory.tsv",
+    "sha256": "47230e808584e946004942fa9dff12a8516c6dcc8433f5eb142063bc009530a0",
+    "bytes": 7829
+  },
+  "author_artifacts": 42,
+  "initial_authority": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/independent_review8/initial_authority.json",
+    "sha256": "04cd7c4ca5476c92d867ad9de0075163c2811a5ea9df5f3366807746adb3b483",
+    "bytes": 15364
+  },
+  "models": [
+    {
+      "owner": "func_ov005_021335f8",
+      "module": "ov005",
+      "address": "0x21335f8",
+      "source": {
+        "path": "src/ov005/func_ov005_021335f8.c",
+        "sha256": "8bbde4abbc809651118847abef8f946754433d8437a71b3a1a0a6ec54360874a",
+        "bytes": 162
+      },
+      "code_sha256": "d9be7d6861bc841a3467eca7162103ac91f5e5fb04c3f1da858e7a4ce9236627",
+      "outgoing": 2
+    },
+    {
+      "owner": "func_ov005_021374c0",
+      "module": "ov005",
+      "address": "0x21374c0",
+      "source": {
+        "path": "src/ov005/func_ov005_021374c0.c",
+        "sha256": "ac56a19e552ff06b5358c1130934b8cce8229cf8d020bd0057fa7643da164e0f",
+        "bytes": 286
+      },
+      "code_sha256": "ab698cdffed459895fa060639040f535bc27a973c30c6e49f3f3baa6d8932927",
+      "outgoing": 1
+    },
+    {
+      "owner": "func_020e8a70",
+      "module": "main",
+      "address": "0x20e8a70",
+      "source": {
+        "path": "src/main/func_020e8a70.c",
+        "sha256": "0e27b2222f86cdcd651de1f52d70ba6ed5835dbe2c200fa97bd65f19c72d23cd",
+        "bytes": 164
+      },
+      "code_sha256": "facc886afb8b6e2eda8f9697e0dbdc21dfd0d51969d55a6c15cd308dbac8520f",
+      "outgoing": 1
+    },
+    {
+      "owner": "AuctionSub_RunCounterAndFlagLists",
+      "module": "ov005",
+      "address": "0x213788c",
+      "source": {
+        "path": "src/ov005/AuctionSub_RunCounterAndFlagLists.c",
+        "sha256": "61a5b1596b954f1e909246270a728f39fe7d3a8565b9d7eae2fcb3ce2e8215fe",
+        "bytes": 3289
+      },
+      "code_sha256": "365f734e8c88a9f815f4784e07bc2880c9fdeb1cf24334be74cb093e891bff5b",
+      "outgoing": 35
+    },
+    {
+      "owner": "WorldMap_UpdateAuctionState",
+      "module": "ov003",
+      "address": "0x213b58c",
+      "source": {
+        "path": "src/ov003/WorldMap_UpdateAuctionState.c",
+        "sha256": "4cee3d5619d8ca80c3671a52203a2cb14850693fe070106b6bf270689b3b8e38",
+        "bytes": 3247
+      },
+      "code_sha256": "e6a8758f98040d6d8b252c8d6bae79ff2d0ba7fd5b3d6d950df35dbe27fa8ec6",
+      "outgoing": 36
+    },
+    {
+      "owner": "Auction_ProcessProgressThresholdEvents",
+      "module": "ov004",
+      "address": "0x213bf1c",
+      "source": {
+        "path": "src/ov004/Auction_ProcessProgressThresholdEvents.c",
+        "sha256": "df9e7bb22698b891eb6eed4285c085d1a56b8e2a7f506b3976a562cbfddf5feb",
+        "bytes": 6169
+      },
+      "code_sha256": "ce66fa89a2c71c64b55877cafa61798054c71bbf05656e21a453fb0822406701",
+      "outgoing": 33
+    },
+    {
+      "owner": "AuctionSub_DrawFlagChoiceRow",
+      "module": "ov005",
+      "address": "0x2137384",
+      "source": {
+        "path": "src/ov005/AuctionSub_DrawFlagChoiceRow.c",
+        "sha256": "40838e06815ba9b49cc3c63cfdd8e69fb296b8f9a9f3e40fd746e6655b95665a",
+        "bytes": 1294
+      },
+      "code_sha256": "0a885f1f54da5255c12afd0a478e885e389ba5753256baac1e2609aac2e0acee",
+      "outgoing": 5
+    },
+    {
+      "owner": "WorldMap_ResetAuctions",
+      "module": "ov003",
+      "address": "0x2133ecc",
+      "source": {
+        "path": "src/ov003/WorldMap_ResetAuctions.c",
+        "sha256": "63b51e9cd9675f3a0d94b276c8d40700d5c1746dd86de43a1e517a81ca85a02a",
+        "bytes": 2174
+      },
+      "code_sha256": "326ecbde883532fb6d89d347537f1e4ab2aa8579b71b846b26da4a37f258f935",
+      "outgoing": 12
+    },
+    {
+      "owner": "func_020e89a0",
+      "module": "main",
+      "address": "0x20e89a0",
+      "source": {
+        "path": "src/main/func_020e89a0.c",
+        "sha256": "bdf1b2085ede3957d7627d78785c0b10d98ab72992cb472d64ee4343eb7df022",
+        "bytes": 140
+      },
+      "code_sha256": "dc438764681892b5acdcd9ea1006ae729f66a20dcedb10d9f00490b03f3af2ff",
+      "outgoing": 1
+    }
+  ],
+  "original_outgoing": 126,
+  "images21": {
+    "main": {
+      "base": "0x2000000",
+      "bytes": 1173728,
+      "sha256": "35c0a8507eb0ec8fc8b0b91796fe5ace0f49fc6a743d8d355060ad0138434330"
+    },
+    "itcm": {
+      "base": "0x1ff8000",
+      "bytes": 11552,
+      "sha256": "0d2276891f77601158c940ffa5be9b19013a12eac3c98acc6b3d4267c62f0cfe"
+    },
+    "dtcm": {
+      "base": "0x27e0000",
+      "bytes": 96,
+      "sha256": "205e955373a14ef11c4fa3d2410e93e13af7aa84a7aeecb9517042286bcfd3ce"
+    },
+    "ov000": {
+      "base": "0x1ffad20",
+      "bytes": 20608,
+      "sha256": "dfb9fcfe26ee0226f593c92e23edf9296cfdaf1de97fb6404fd6651d08568c3a"
+    },
+    "ov001": {
+      "base": "0x2132fc0",
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    },
+    "ov002": {
+      "base": "0x2132fc0",
+      "bytes": 416,
+      "sha256": "80370505c90378ee40bfd45fd26be246669efea698b91085d3b1fce71a600e9c"
+    },
+    "ov003": {
+      "base": "0x2132fc0",
+      "bytes": 49376,
+      "sha256": "c570d93c04c992570ce9f6aa268cd6587deacb27efadfef9a86af4107294d23f"
+    },
+    "ov004": {
+      "base": "0x2132fc0",
+      "bytes": 45312,
+      "sha256": "0ad1793fd56c4e3c10ff43d8cbc917ae03546e67e8c2a2b672d76c27238820d8"
+    },
+    "ov005": {
+      "base": "0x2132fc0",
+      "bytes": 24064,
+      "sha256": "86c7b7be8a18f7116959f67bdd6c3c1a03baea3bf23721d3c1924f05014279a5"
+    },
+    "ov006": {
+      "base": "0x2132fc0",
+      "bytes": 12864,
+      "sha256": "122cfe47c3195aaa7c137ebba0ebafb78c547c56dbb4c2cac5cf8dab50b508cc"
+    },
+    "ov007": {
+      "base": "0x2132fc0",
+      "bytes": 63904,
+      "sha256": "02d44a06317e25631cad5ae9f20a7053da0d309b31664aa9dc6aeee472677e94"
+    },
+    "ov008": {
+      "base": "0x2132fc0",
+      "bytes": 27520,
+      "sha256": "a1a7452b7ffc4b26a6cf34033b25921f3c13a846ad5314e017f30ec426013b61"
+    },
+    "ov009": {
+      "base": "0x2132fc0",
+      "bytes": 7840,
+      "sha256": "723021b45faed554a2b8d872d70edaf5a78491c6413a0abc69e49caceb10a6b3"
+    },
+    "ov010": {
+      "base": "0x2132fc0",
+      "bytes": 10208,
+      "sha256": "c3d3f5d4f2172dce97888deb1e46126f787da2b02430ba8d573adc821ca112b0"
+    },
+    "ov011": {
+      "base": "0x2132fc0",
+      "bytes": 68832,
+      "sha256": "1c3f3eba20b5f54d793afc85b929617636a1e3f34a7300418765f16675e5c764"
+    },
+    "ov012": {
+      "base": "0x2132fc0",
+      "bytes": 17920,
+      "sha256": "5a1ef054744b4f0640e4df1bb479495f7ccd9e780747aaa47ee0916ad8237478"
+    },
+    "ov013": {
+      "base": "0x2132fc0",
+      "bytes": 21024,
+      "sha256": "f3c20ccb1534e3e7db94506ae3d436b0a1b18b92ad01b1137f8addc97721d7e9"
+    },
+    "ov014": {
+      "base": "0x2132fc0",
+      "bytes": 1120,
+      "sha256": "3e8969da60831618f475eac4eb7cb33d0eb3dbc617e0a3c27fd5b06b24e1ae34"
+    },
+    "ov015": {
+      "base": "0x2132fc0",
+      "bytes": 1728,
+      "sha256": "d8470ec2429b4291dba4a8cefeac71921a990a2dffac1f8470e24b6cf6b5e45c"
+    },
+    "ov016": {
+      "base": "0x2132fc0",
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    },
+    "ov017": {
+      "base": "0x213f0c0",
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    }
+  },
+  "six_bit_mapping": [
+    {
+      "event_type": 2,
+      "byte": 159,
+      "mask": 8,
+      "row": 1,
+      "label_id": 7138
+    },
+    {
+      "event_type": 3,
+      "byte": 159,
+      "mask": 16,
+      "row": 0,
+      "label_id": 7139
+    },
+    {
+      "event_type": 4,
+      "byte": 159,
+      "mask": 32,
+      "row": 2,
+      "label_id": 7140
+    },
+    {
+      "event_type": 5,
+      "byte": 159,
+      "mask": 64,
+      "row": 3,
+      "label_id": 7141
+    },
+    {
+      "event_type": 6,
+      "byte": 159,
+      "mask": 128,
+      "row": 4,
+      "label_id": 7142
+    },
+    {
+      "event_type": 7,
+      "byte": 160,
+      "mask": 1,
+      "row": 5,
+      "label_id": 7143
+    }
+  ],
+  "raw_scope": "Onlyexact6bits used bysixprogress-choice row cases; not allsavedprogressflags andno unlock,availability,visibility,winner/stat/reward-guarantee meaning.",
+  "caller_result_ignored_and_void_C_prototype_retained": true,
+  "canonical335f8_held": true,
+  "append_only_resolution": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/independent_review8/append_only_resolution.json",
+    "sha256": "c2fc3556cdca225453ee719b1a5603eb7f444e2f9cb3bb5dd327a9427d790b51",
+    "bytes": 6007
+  },
+  "source_projection": {
+    "paths_examined": 7711,
+    "effects": {
+      "config/usa/arm9/overlays/ov005/delinks.txt": {
+        "before": "9372dbe27757c3aa99d77332341e6c1a706eceffc333268177e9f3e296b7b61a",
+        "after": "2547765201bc97e0a7193dcbef91c4744847551e0c8744d2809607345cd38a14",
+        "projected_path": "config/usa/arm9/overlays/ov005/delinks.txt",
+        "tokens": 1
+      },
+      "config/usa/arm9/overlays/ov005/symbols.txt": {
+        "before": "4aa02c329e9bbb86c83617b2b1d6f05b550833fc67b9c11d81d740f9e8643d21",
+        "after": "4c14271655bd17384dfa357c200208c4b0c3745a28572da10151fa7364257190",
+        "projected_path": "config/usa/arm9/overlays/ov005/symbols.txt",
+        "tokens": 1
+      },
+      "src/ov005/AuctionSub_RunCounterAndFlagLists.c": {
+        "before": "61a5b1596b954f1e909246270a728f39fe7d3a8565b9d7eae2fcb3ce2e8215fe",
+        "after": "1f217f7cbcdcf9d886b026b5fb3cef4e78ddc64c22e386257993640d66e544be",
+        "projected_path": "src/ov005/AuctionSub_RunCounterAndFlagLists.c",
+        "tokens": 2
+      },
+      "src/ov005/func_ov005_021374c0.c": {
+        "before": "ac56a19e552ff06b5358c1130934b8cce8229cf8d020bd0057fa7643da164e0f",
+        "after": "a870ae26e8e605dcead43d8b2e9b55017043e57726143a1a837a527f13c77d94",
+        "projected_path": "src/ov005/AuctionSub_HasAnyProgressChoiceFlag.c",
+        "tokens": 1
+      }
+    },
+    "words": 5,
+    "moves": 1,
+    "strict_inverse": true,
+    "Root_projection": {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/root_rebased_projection.json",
+      "sha256": "94a6abcf150a7657a960d141674eb11a3af985c67de0ff1fd9fc55702568abbc",
+      "bytes": 1421
+    },
+    "early_Root_projection": {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/root_initial_projection.json",
+      "sha256": "2992efe5396270d2689dcec31d1ee1bc7ca0e2d2a625b8e2b1f5b4b80f8efd89",
+      "bytes": 1673
+    },
+    "actual_numeric_apply": {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/root_apply_01/receipt.json",
+      "sha256": "06ce519f92fe8e962c12831d7ba926220d8a35d61f6aaf94bf2f01fdf39876f7",
+      "bytes": 3508
+    }
+  },
+  "own_metadata_path_disclosure": "Initial read-only metadata command01f463 used nonexistent author_b1 path; no bodyread/write before current9source/nativeverification.",
+  "checker_stage_precision": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/independent_review8/checker_stage_precision.json",
+    "sha256": "0d7ddd33cd13dc430ac8582f5b885490437a265eacfba7a9d048f57746558ef5",
+    "bytes": 567
+  },
+  "new_compiler_native_Git_cache_source_actions": 0
+}

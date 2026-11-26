@@ -1,0 +1,1769 @@
+{
+  "status": "PASS_NINE_CURRENT_NATIVE_COMPLETE_MODELS_AND_ORIGINAL_REFS",
+  "models": [
+    {
+      "owner": "func_ov005_021335f8",
+      "source": {
+        "path": "src/ov005/func_ov005_021335f8.c",
+        "sha256": "8bbde4abbc809651118847abef8f946754433d8437a71b3a1a0a6ec54360874a",
+        "bytes": 162
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/sources/src/ov005/func_ov005_021335f8.c",
+        "sha256": "8bbde4abbc809651118847abef8f946754433d8437a71b3a1a0a6ec54360874a",
+        "bytes": 162
+      },
+      "receipt": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/initial_native/receipt.json",
+        "sha256": "54a333f7556dbe73b519e5d6a70b2a471b73fbfcf07f70ad1a91978ddc635ccc",
+        "bytes": 2271
+      },
+      "native": {
+        "owner": "func_ov005_021335f8",
+        "source_path": "src/ov005/func_ov005_021335f8.c",
+        "source_sha256": "8bbde4abbc809651118847abef8f946754433d8437a71b3a1a0a6ec54360874a",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/initial_native/func_ov005_021335f8.brief.txt",
+        "brief_sha256": "89a2ae5d001e6b34ba26195796f85fdc736e63edf09d9634423559c37cbe2f3f",
+        "exit_code": 0,
+        "matched": true
+      },
+      "log": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/initial_native/func_ov005_021335f8.brief.txt",
+        "sha256": "89a2ae5d001e6b34ba26195796f85fdc736e63edf09d9634423559c37cbe2f3f",
+        "bytes": 535
+      },
+      "module": "ov005",
+      "address": 34813432,
+      "original_code_bytes": 28,
+      "original_code_sha256": "d9be7d6861bc841a3467eca7162103ac91f5e5fb04c3f1da858e7a4ce9236627",
+      "outgoing": [
+        {
+          "source": "func_ov005_021335f8",
+          "module": "ov005",
+          "site": 34813452,
+          "kind": "load",
+          "word": "0x02138dc0",
+          "target": "gAuctionSub",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021335f8",
+          "module": "ov005",
+          "site": 34813456,
+          "kind": "load",
+          "word": "0x020e8a70",
+          "target": "func_020e8a70",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_ov005_021374c0",
+      "source": {
+        "path": "src/ov005/func_ov005_021374c0.c",
+        "sha256": "ac56a19e552ff06b5358c1130934b8cce8229cf8d020bd0057fa7643da164e0f",
+        "bytes": 286
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/sources/src/ov005/func_ov005_021374c0.c",
+        "sha256": "ac56a19e552ff06b5358c1130934b8cce8229cf8d020bd0057fa7643da164e0f",
+        "bytes": 286
+      },
+      "receipt": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/initial_native/receipt.json",
+        "sha256": "54a333f7556dbe73b519e5d6a70b2a471b73fbfcf07f70ad1a91978ddc635ccc",
+        "bytes": 2271
+      },
+      "native": {
+        "owner": "func_ov005_021374c0",
+        "source_path": "src/ov005/func_ov005_021374c0.c",
+        "source_sha256": "ac56a19e552ff06b5358c1130934b8cce8229cf8d020bd0057fa7643da164e0f",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/initial_native/func_ov005_021374c0.brief.txt",
+        "brief_sha256": "50ec67c04d57e4e5444ae5257f007ff372c461ba49748e352006b095e93d0c42",
+        "exit_code": 0,
+        "matched": true
+      },
+      "log": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/initial_native/func_ov005_021374c0.brief.txt",
+        "sha256": "50ec67c04d57e4e5444ae5257f007ff372c461ba49748e352006b095e93d0c42",
+        "bytes": 516
+      },
+      "module": "ov005",
+      "address": 34829504,
+      "original_code_bytes": 68,
+      "original_code_sha256": "ab698cdffed459895fa060639040f535bc27a973c30c6e49f3f3baa6d8932927",
+      "outgoing": [
+        {
+          "source": "func_ov005_021374c0",
+          "module": "ov005",
+          "site": 34829508,
+          "kind": "arm_call",
+          "word": "0xebfec535",
+          "target": "func_020e89a0",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_020e8a70",
+      "source": {
+        "path": "src/main/func_020e8a70.c",
+        "sha256": "0e27b2222f86cdcd651de1f52d70ba6ed5835dbe2c200fa97bd65f19c72d23cd",
+        "bytes": 164
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/sources/src/main/func_020e8a70.c",
+        "sha256": "0e27b2222f86cdcd651de1f52d70ba6ed5835dbe2c200fa97bd65f19c72d23cd",
+        "bytes": 164
+      },
+      "receipt": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/initial_native/receipt.json",
+        "sha256": "54a333f7556dbe73b519e5d6a70b2a471b73fbfcf07f70ad1a91978ddc635ccc",
+        "bytes": 2271
+      },
+      "native": {
+        "owner": "func_020e8a70",
+        "source_path": "src/main/func_020e8a70.c",
+        "source_sha256": "0e27b2222f86cdcd651de1f52d70ba6ed5835dbe2c200fa97bd65f19c72d23cd",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/initial_native/func_020e8a70.brief.txt",
+        "brief_sha256": "db64718cde7454af6a3dac9a79e7ab056f43382cf496d9b265983035921f679a",
+        "exit_code": 0,
+        "matched": true
+      },
+      "log": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/initial_native/func_020e8a70.brief.txt",
+        "sha256": "db64718cde7454af6a3dac9a79e7ab056f43382cf496d9b265983035921f679a",
+        "bytes": 515
+      },
+      "module": "main",
+      "address": 34507376,
+      "original_code_bytes": 36,
+      "original_code_sha256": "facc886afb8b6e2eda8f9697e0dbdc21dfd0d51969d55a6c15cd308dbac8520f",
+      "outgoing": [
+        {
+          "source": "func_020e8a70",
+          "module": "main",
+          "site": 34507384,
+          "kind": "arm_call",
+          "word": "0xebffffc8",
+          "target": "func_020e89a0",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "AuctionSub_RunCounterAndFlagLists",
+      "source": {
+        "path": "src/ov005/AuctionSub_RunCounterAndFlagLists.c",
+        "sha256": "61a5b1596b954f1e909246270a728f39fe7d3a8565b9d7eae2fcb3ce2e8215fe",
+        "bytes": 3289
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/sources/src/ov005/AuctionSub_RunCounterAndFlagLists.c",
+        "sha256": "61a5b1596b954f1e909246270a728f39fe7d3a8565b9d7eae2fcb3ce2e8215fe",
+        "bytes": 3289
+      },
+      "receipt": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/initial_native/receipt.json",
+        "sha256": "54a333f7556dbe73b519e5d6a70b2a471b73fbfcf07f70ad1a91978ddc635ccc",
+        "bytes": 2271
+      },
+      "native": {
+        "owner": "AuctionSub_RunCounterAndFlagLists",
+        "source_path": "src/ov005/AuctionSub_RunCounterAndFlagLists.c",
+        "source_sha256": "61a5b1596b954f1e909246270a728f39fe7d3a8565b9d7eae2fcb3ce2e8215fe",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/initial_native/AuctionSub_RunCounterAndFlagLists.brief.txt",
+        "brief_sha256": "714abcf73095efc0a27520473f8adea051ebde6ef487bb45b968819d32e9f558",
+        "exit_code": 0,
+        "matched": true
+      },
+      "log": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/initial_native/AuctionSub_RunCounterAndFlagLists.brief.txt",
+        "sha256": "714abcf73095efc0a27520473f8adea051ebde6ef487bb45b968819d32e9f558",
+        "bytes": 598
+      },
+      "module": "ov005",
+      "address": 34830476,
+      "original_code_bytes": 648,
+      "original_code_sha256": "365f734e8c88a9f815f4784e07bc2880c9fdeb1cf24334be74cb093e891bff5b",
+      "outgoing": [
+        {
+          "source": "AuctionSub_RunCounterAndFlagLists",
+          "module": "ov005",
+          "site": 34830524,
+          "kind": "arm_call",
+          "word": "0xebfde90e",
+          "target": "UiObj_Create",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "AuctionSub_RunCounterAndFlagLists",
+          "module": "ov005",
+          "site": 34830548,
+          "kind": "arm_call",
+          "word": "0xebfde908",
+          "target": "UiObj_Create",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "AuctionSub_RunCounterAndFlagLists",
+          "module": "ov005",
+          "site": 34830556,
+          "kind": "arm_call",
+          "word": "0xebfffef7",
+          "target": "func_ov005_021374c0",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "AuctionSub_RunCounterAndFlagLists",
+          "module": "ov005",
+          "site": 34830572,
+          "kind": "arm_call",
+          "word": "0xebfea582",
+          "target": "UiTextPanel_SetGroupOffset",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "AuctionSub_RunCounterAndFlagLists",
+          "module": "ov005",
+          "site": 34830592,
+          "kind": "arm_call",
+          "word": "0xebfea46e",
+          "target": "UiTextPanel_Show",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "AuctionSub_RunCounterAndFlagLists",
+          "module": "ov005",
+          "site": 34830608,
+          "kind": "arm_call",
+          "word": "0xebfea579",
+          "target": "UiTextPanel_SetGroupOffset",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "AuctionSub_RunCounterAndFlagLists",
+          "module": "ov005",
+          "site": 34830628,
+          "kind": "arm_call",
+          "word": "0xebfea465",
+          "target": "UiTextPanel_Show",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "AuctionSub_RunCounterAndFlagLists",
+          "module": "ov005",
+          "site": 34830640,
+          "kind": "arm_call",
+          "word": "0xebfdf3ef",
+          "target": "UiObj_SetHitTestEnabled",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "AuctionSub_RunCounterAndFlagLists",
+          "module": "ov005",
+          "site": 34830652,
+          "kind": "arm_call",
+          "word": "0xebfdeb82",
+          "target": "UiObj_SetVisible",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "AuctionSub_RunCounterAndFlagLists",
+          "module": "ov005",
+          "site": 34830684,
+          "kind": "arm_call",
+          "word": "0xebfb9c5d",
+          "target": "Pad_GetPressed",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "AuctionSub_RunCounterAndFlagLists",
+          "module": "ov005",
+          "site": 34830696,
+          "kind": "arm_call",
+          "word": "0xebfea4d4",
+          "target": "UiTextPanel_GetTouchStateById",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "AuctionSub_RunCounterAndFlagLists",
+          "module": "ov005",
+          "site": 34830712,
+          "kind": "arm_call",
+          "word": "0xebfe4acb",
+          "target": "func_020ca4ac",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "AuctionSub_RunCounterAndFlagLists",
+          "module": "ov005",
+          "site": 34830740,
+          "kind": "arm_call",
+          "word": "0xebfdac53",
+          "target": "Sound_PlayMenuEffect",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "AuctionSub_RunCounterAndFlagLists",
+          "module": "ov005",
+          "site": 34830752,
+          "kind": "arm_call",
+          "word": "0xebfdeb69",
+          "target": "UiObj_SetVisible",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "AuctionSub_RunCounterAndFlagLists",
+          "module": "ov005",
+          "site": 34830764,
+          "kind": "arm_call",
+          "word": "0xebfea492",
+          "target": "UiTextPanel_SetNormalBrightnessById",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "AuctionSub_RunCounterAndFlagLists",
+          "module": "ov005",
+          "site": 34830776,
+          "kind": "arm_call",
+          "word": "0xebfdf3cd",
+          "target": "UiObj_SetHitTestEnabled",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "AuctionSub_RunCounterAndFlagLists",
+          "module": "ov005",
+          "site": 34830788,
+          "kind": "arm_call",
+          "word": "0xebfdf3ca",
+          "target": "UiObj_SetHitTestEnabled",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "AuctionSub_RunCounterAndFlagLists",
+          "module": "ov005",
+          "site": 34830808,
+          "kind": "arm_call",
+          "word": "0xebfb9c4a",
+          "target": "Pad_ClearPressed",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "AuctionSub_RunCounterAndFlagLists",
+          "module": "ov005",
+          "site": 34830828,
+          "kind": "arm_call",
+          "word": "0xebfb9c39",
+          "target": "Pad_GetPressed",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "AuctionSub_RunCounterAndFlagLists",
+          "module": "ov005",
+          "site": 34830860,
+          "kind": "arm_call",
+          "word": "0xebfe4aa6",
+          "target": "func_020ca4ac",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "AuctionSub_RunCounterAndFlagLists",
+          "module": "ov005",
+          "site": 34830888,
+          "kind": "arm_call",
+          "word": "0xebfdac2e",
+          "target": "Sound_PlayMenuEffect",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "AuctionSub_RunCounterAndFlagLists",
+          "module": "ov005",
+          "site": 34830912,
+          "kind": "arm_call",
+          "word": "0xebfb9c30",
+          "target": "Pad_ClearPressed",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "AuctionSub_RunCounterAndFlagLists",
+          "module": "ov005",
+          "site": 34830940,
+          "kind": "arm_call",
+          "word": "0xebfdf3a4",
+          "target": "UiObj_SetHitTestEnabled",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "AuctionSub_RunCounterAndFlagLists",
+          "module": "ov005",
+          "site": 34830952,
+          "kind": "arm_call",
+          "word": "0xebfdf3a1",
+          "target": "UiObj_SetHitTestEnabled",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "AuctionSub_RunCounterAndFlagLists",
+          "module": "ov005",
+          "site": 34830964,
+          "kind": "arm_call",
+          "word": "0xebfdeb34",
+          "target": "UiObj_SetVisible",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "AuctionSub_RunCounterAndFlagLists",
+          "module": "ov005",
+          "site": 34830976,
+          "kind": "arm_call",
+          "word": "0xebfea45d",
+          "target": "UiTextPanel_SetNormalBrightnessById",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "AuctionSub_RunCounterAndFlagLists",
+          "module": "ov005",
+          "site": 34831000,
+          "kind": "arm_call",
+          "word": "0xebfea43c",
+          "target": "UiTextPanel_HideById",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "AuctionSub_RunCounterAndFlagLists",
+          "module": "ov005",
+          "site": 34831008,
+          "kind": "arm_call",
+          "word": "0xebfea43a",
+          "target": "UiTextPanel_HideById",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "AuctionSub_RunCounterAndFlagLists",
+          "module": "ov005",
+          "site": 34831016,
+          "kind": "arm_call",
+          "word": "0xebfdeb0a",
+          "target": "UiObj_RequestDestroy",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "AuctionSub_RunCounterAndFlagLists",
+          "module": "ov005",
+          "site": 34831024,
+          "kind": "arm_call",
+          "word": "0xebfdeb08",
+          "target": "UiObj_RequestDestroy",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "AuctionSub_RunCounterAndFlagLists",
+          "module": "ov005",
+          "site": 34831036,
+          "kind": "arm_call",
+          "word": "0xebfde962",
+          "target": "UiObj_TestRegistryAbsence",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "AuctionSub_RunCounterAndFlagLists",
+          "module": "ov005",
+          "site": 34831072,
+          "kind": "arm_call",
+          "word": "0xebfde959",
+          "target": "UiObj_TestRegistryAbsence",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "AuctionSub_RunCounterAndFlagLists",
+          "module": "ov005",
+          "site": 34831104,
+          "kind": "load",
+          "word": "0x02138dc0",
+          "target": "gAuctionSub",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "AuctionSub_RunCounterAndFlagLists",
+          "module": "ov005",
+          "site": 34831108,
+          "kind": "load",
+          "word": "0x02137160",
+          "target": "AuctionSub_HandleCounterListMessage",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "AuctionSub_RunCounterAndFlagLists",
+          "module": "ov005",
+          "site": 34831112,
+          "kind": "load",
+          "word": "0x021376b8",
+          "target": "AuctionSub_HandleFlagChoiceListMessage",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "WorldMap_UpdateAuctionState",
+      "source": {
+        "path": "src/ov003/WorldMap_UpdateAuctionState.c",
+        "sha256": "4cee3d5619d8ca80c3671a52203a2cb14850693fe070106b6bf270689b3b8e38",
+        "bytes": 3247
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/sources/src/ov003/WorldMap_UpdateAuctionState.c",
+        "sha256": "4cee3d5619d8ca80c3671a52203a2cb14850693fe070106b6bf270689b3b8e38",
+        "bytes": 3247
+      },
+      "receipt": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/producers/receipt.json",
+        "sha256": "475308c0cd0d8dda441c7ae2de755e1adab4b96686fdf252d3fbb1d42dd22ef3",
+        "bytes": 1820
+      },
+      "native": {
+        "owner": "WorldMap_UpdateAuctionState",
+        "source_path": "src/ov003/WorldMap_UpdateAuctionState.c",
+        "source_sha256": "4cee3d5619d8ca80c3671a52203a2cb14850693fe070106b6bf270689b3b8e38",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/producers/WorldMap_UpdateAuctionState.brief.txt",
+        "brief_sha256": "d5f952eac9a4af644b208e09dcef9e9577968fc1d39e4e52cf31de77e598a4d4",
+        "exit_code": 0,
+        "matched": true
+      },
+      "log": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/producers/WorldMap_UpdateAuctionState.brief.txt",
+        "sha256": "d5f952eac9a4af644b208e09dcef9e9577968fc1d39e4e52cf31de77e598a4d4",
+        "bytes": 572
+      },
+      "module": "ov003",
+      "address": 34846092,
+      "original_code_bytes": 716,
+      "original_code_sha256": "e6a8758f98040d6d8b252c8d6bae79ff2d0ba7fd5b3d6d950df35dbe27fa8ec6",
+      "outgoing": [
+        {
+          "source": "WorldMap_UpdateAuctionState",
+          "module": "ov003",
+          "site": 34846100,
+          "kind": "arm_call",
+          "word": "0xebfeb501",
+          "target": "func_020e89a0",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_UpdateAuctionState",
+          "module": "ov003",
+          "site": 34846112,
+          "kind": "arm_call",
+          "word": "0xebfe55aa",
+          "target": "SaveData_GetByteVariable",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_UpdateAuctionState",
+          "module": "ov003",
+          "site": 34846144,
+          "kind": "arm_call",
+          "word": "0xebfe55a2",
+          "target": "SaveData_GetByteVariable",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_UpdateAuctionState",
+          "module": "ov003",
+          "site": 34846152,
+          "kind": "arm_call",
+          "word": "0xebfecfa0",
+          "target": "func_020ef450",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_UpdateAuctionState",
+          "module": "ov003",
+          "site": 34846168,
+          "kind": "arm_call",
+          "word": "0xebffde78",
+          "target": "WorldMap_PlaySound",
+          "target_module": "ov003",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_UpdateAuctionState",
+          "module": "ov003",
+          "site": 34846192,
+          "kind": "arm_call",
+          "word": "0xebffe00e",
+          "target": "WorldMap_SetMenuButtonVisible",
+          "target_module": "ov003",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_UpdateAuctionState",
+          "module": "ov003",
+          "site": 34846200,
+          "kind": "arm_call",
+          "word": "0xebffe058",
+          "target": "WorldMap_DestroyNodeLabel",
+          "target_module": "ov003",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_UpdateAuctionState",
+          "module": "ov003",
+          "site": 34846232,
+          "kind": "arm_call",
+          "word": "0xebffe013",
+          "target": "WorldMap_SetAreaInfoPanelVisible",
+          "target_module": "ov003",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_UpdateAuctionState",
+          "module": "ov003",
+          "site": 34846272,
+          "kind": "arm_call",
+          "word": "0xebffe03e",
+          "target": "WorldMap_SetNodeInfoPanelVisible",
+          "target_module": "ov003",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_UpdateAuctionState",
+          "module": "ov003",
+          "site": 34846276,
+          "kind": "arm_call",
+          "word": "0xebffe05a",
+          "target": "WorldMap_DestroyAreaLabel",
+          "target_module": "ov003",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_UpdateAuctionState",
+          "module": "ov003",
+          "site": 34846280,
+          "kind": "arm_call",
+          "word": "0xebfffded",
+          "target": "WorldMap_ResetAuctionPhaseFlags",
+          "target_module": "ov003",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_UpdateAuctionState",
+          "module": "ov003",
+          "site": 34846284,
+          "kind": "arm_call",
+          "word": "0xebffe21e",
+          "target": "WorldMap_ResetAuctions",
+          "target_module": "ov003",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_UpdateAuctionState",
+          "module": "ov003",
+          "site": 34846328,
+          "kind": "arm_call",
+          "word": "0xebffe34f",
+          "target": "WorldMap_ShowMessageWaitInput",
+          "target_module": "ov003",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_UpdateAuctionState",
+          "module": "ov003",
+          "site": 34846332,
+          "kind": "arm_call",
+          "word": "0xebfd588c",
+          "target": "func_020918b4",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_UpdateAuctionState",
+          "module": "ov003",
+          "site": 34846348,
+          "kind": "arm_call",
+          "word": "0xebffdfe7",
+          "target": "WorldMap_SetMenuButtonVisible",
+          "target_module": "ov003",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_UpdateAuctionState",
+          "module": "ov003",
+          "site": 34846396,
+          "kind": "arm_call",
+          "word": "0xebfff398",
+          "target": "WorldMap_CreateCursorAreaLabel",
+          "target_module": "ov003",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_UpdateAuctionState",
+          "module": "ov003",
+          "site": 34846404,
+          "kind": "arm_call",
+          "word": "0xebffdfe8",
+          "target": "WorldMap_SetAreaInfoPanelVisible",
+          "target_module": "ov003",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_UpdateAuctionState",
+          "module": "ov003",
+          "site": 34846436,
+          "kind": "arm_call",
+          "word": "0xebffe015",
+          "target": "WorldMap_SetNodeInfoPanelVisible",
+          "target_module": "ov003",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_UpdateAuctionState",
+          "module": "ov003",
+          "site": 34846464,
+          "kind": "arm_call",
+          "word": "0xebfe5552",
+          "target": "SaveData_GetByteVariable",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_UpdateAuctionState",
+          "module": "ov003",
+          "site": 34846472,
+          "kind": "arm_call",
+          "word": "0xebfecf50",
+          "target": "func_020ef450",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_UpdateAuctionState",
+          "module": "ov003",
+          "site": 34846488,
+          "kind": "arm_call",
+          "word": "0xebffde28",
+          "target": "WorldMap_PlaySound",
+          "target_module": "ov003",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_UpdateAuctionState",
+          "module": "ov003",
+          "site": 34846512,
+          "kind": "arm_call",
+          "word": "0xebffdfbe",
+          "target": "WorldMap_SetMenuButtonVisible",
+          "target_module": "ov003",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_UpdateAuctionState",
+          "module": "ov003",
+          "site": 34846520,
+          "kind": "arm_call",
+          "word": "0xebffe008",
+          "target": "WorldMap_DestroyNodeLabel",
+          "target_module": "ov003",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_UpdateAuctionState",
+          "module": "ov003",
+          "site": 34846552,
+          "kind": "arm_call",
+          "word": "0xebffdfc3",
+          "target": "WorldMap_SetAreaInfoPanelVisible",
+          "target_module": "ov003",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_UpdateAuctionState",
+          "module": "ov003",
+          "site": 34846592,
+          "kind": "arm_call",
+          "word": "0xebffdfee",
+          "target": "WorldMap_SetNodeInfoPanelVisible",
+          "target_module": "ov003",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_UpdateAuctionState",
+          "module": "ov003",
+          "site": 34846596,
+          "kind": "arm_call",
+          "word": "0xebffe00a",
+          "target": "WorldMap_DestroyAreaLabel",
+          "target_module": "ov003",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_UpdateAuctionState",
+          "module": "ov003",
+          "site": 34846632,
+          "kind": "arm_call",
+          "word": "0xebfe5532",
+          "target": "SaveData_SetByteVariable",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_UpdateAuctionState",
+          "module": "ov003",
+          "site": 34846636,
+          "kind": "arm_call",
+          "word": "0xebfffe28",
+          "target": "WorldMap_AssignAuctionBidders",
+          "target_module": "ov003",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_UpdateAuctionState",
+          "module": "ov003",
+          "site": 34846652,
+          "kind": "arm_call",
+          "word": "0xebffe2fe",
+          "target": "WorldMap_ShowMessageWaitInput",
+          "target_module": "ov003",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_UpdateAuctionState",
+          "module": "ov003",
+          "site": 34846656,
+          "kind": "arm_call",
+          "word": "0xebfd583b",
+          "target": "func_020918b4",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_UpdateAuctionState",
+          "module": "ov003",
+          "site": 34846688,
+          "kind": "arm_call",
+          "word": "0xebffdf92",
+          "target": "WorldMap_SetMenuButtonVisible",
+          "target_module": "ov003",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_UpdateAuctionState",
+          "module": "ov003",
+          "site": 34846716,
+          "kind": "arm_call",
+          "word": "0xebfff348",
+          "target": "WorldMap_CreateCursorAreaLabel",
+          "target_module": "ov003",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_UpdateAuctionState",
+          "module": "ov003",
+          "site": 34846724,
+          "kind": "arm_call",
+          "word": "0xebffdf98",
+          "target": "WorldMap_SetAreaInfoPanelVisible",
+          "target_module": "ov003",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_UpdateAuctionState",
+          "module": "ov003",
+          "site": 34846756,
+          "kind": "arm_call",
+          "word": "0xebffdfc5",
+          "target": "WorldMap_SetNodeInfoPanelVisible",
+          "target_module": "ov003",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_UpdateAuctionState",
+          "module": "ov003",
+          "site": 34846780,
+          "kind": "arm_call",
+          "word": "0xebfee6c6",
+          "target": "func_020f535c",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_UpdateAuctionState",
+          "module": "ov003",
+          "site": 34846792,
+          "kind": "load",
+          "word": "0x0213f0a0",
+          "target": "gWorldMap",
+          "target_module": "ov003",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "Auction_ProcessProgressThresholdEvents",
+      "source": {
+        "path": "src/ov004/Auction_ProcessProgressThresholdEvents.c",
+        "sha256": "df9e7bb22698b891eb6eed4285c085d1a56b8e2a7f506b3976a562cbfddf5feb",
+        "bytes": 6169
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/sources/src/ov004/Auction_ProcessProgressThresholdEvents.c",
+        "sha256": "df9e7bb22698b891eb6eed4285c085d1a56b8e2a7f506b3976a562cbfddf5feb",
+        "bytes": 6169
+      },
+      "receipt": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/producers/receipt.json",
+        "sha256": "475308c0cd0d8dda441c7ae2de755e1adab4b96686fdf252d3fbb1d42dd22ef3",
+        "bytes": 1820
+      },
+      "native": {
+        "owner": "Auction_ProcessProgressThresholdEvents",
+        "source_path": "src/ov004/Auction_ProcessProgressThresholdEvents.c",
+        "source_sha256": "df9e7bb22698b891eb6eed4285c085d1a56b8e2a7f506b3976a562cbfddf5feb",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/producers/Auction_ProcessProgressThresholdEvents.brief.txt",
+        "brief_sha256": "3479c08419f44b8d3a9b5c6e0f769acec729fac4ed7306bdf2bdfd25738c6005",
+        "exit_code": 0,
+        "matched": true
+      },
+      "log": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/producers/Auction_ProcessProgressThresholdEvents.brief.txt",
+        "sha256": "3479c08419f44b8d3a9b5c6e0f769acec729fac4ed7306bdf2bdfd25738c6005",
+        "bytes": 619
+      },
+      "module": "ov004",
+      "address": 34848540,
+      "original_code_bytes": 1456,
+      "original_code_sha256": "ce66fa89a2c71c64b55877cafa61798054c71bbf05656e21a453fb0822406701",
+      "outgoing": [
+        {
+          "source": "Auction_ProcessProgressThresholdEvents",
+          "module": "ov004",
+          "site": 34848576,
+          "kind": "arm_call",
+          "word": "0xebfeb296",
+          "target": "func_020e89a0",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Auction_ProcessProgressThresholdEvents",
+          "module": "ov004",
+          "site": 34848656,
+          "kind": "arm_call",
+          "word": "0xebfd5601",
+          "target": "EventAudio_GetPlayer",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Auction_ProcessProgressThresholdEvents",
+          "module": "ov004",
+          "site": 34848676,
+          "kind": "arm_call",
+          "word": "0xebfc1962",
+          "target": "SndPlayer_FadeVolume",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Auction_ProcessProgressThresholdEvents",
+          "module": "ov004",
+          "site": 34848704,
+          "kind": "arm_call",
+          "word": "0xebfd73d9",
+          "target": "EventAudio_StopPlayer",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Auction_ProcessProgressThresholdEvents",
+          "module": "ov004",
+          "site": 34848736,
+          "kind": "arm_call",
+          "word": "0xebfd73bd",
+          "target": "EventAudio_UnloadPlayer",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Auction_ProcessProgressThresholdEvents",
+          "module": "ov004",
+          "site": 34848744,
+          "kind": "arm_call",
+          "word": "0xebfd73ad",
+          "target": "EventAudio_LoadMidi",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Auction_ProcessProgressThresholdEvents",
+          "module": "ov004",
+          "site": 34848760,
+          "kind": "arm_call",
+          "word": "0xebfd55e3",
+          "target": "EventAudio_SetPlayer",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Auction_ProcessProgressThresholdEvents",
+          "module": "ov004",
+          "site": 34848772,
+          "kind": "arm_call",
+          "word": "0xebfc1897",
+          "target": "SndPlayer_FinishArchiveLoad",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Auction_ProcessProgressThresholdEvents",
+          "module": "ov004",
+          "site": 34849480,
+          "kind": "arm_call",
+          "word": "0xebfd55f3",
+          "target": "Text_SetPrimaryArgument",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Auction_ProcessProgressThresholdEvents",
+          "module": "ov004",
+          "site": 34849496,
+          "kind": "arm_call",
+          "word": "0xebfe0407",
+          "target": "func_020bd2fc",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Auction_ProcessProgressThresholdEvents",
+          "module": "ov004",
+          "site": 34849512,
+          "kind": "arm_call",
+          "word": "0xebfd55eb",
+          "target": "Text_SetPrimaryArgument",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Auction_ProcessProgressThresholdEvents",
+          "module": "ov004",
+          "site": 34849532,
+          "kind": "arm_call",
+          "word": "0xebfed415",
+          "target": "Inventory_AdjustQuantity",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Auction_ProcessProgressThresholdEvents",
+          "module": "ov004",
+          "site": 34849576,
+          "kind": "arm_call",
+          "word": "0xebfe03d8",
+          "target": "func_020bd290",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Auction_ProcessProgressThresholdEvents",
+          "module": "ov004",
+          "site": 34849608,
+          "kind": "arm_call",
+          "word": "0xebfff3dc",
+          "target": "Auction_LoadItemIconAndGetBankIndex",
+          "target_module": "ov004",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Auction_ProcessProgressThresholdEvents",
+          "module": "ov004",
+          "site": 34849636,
+          "kind": "arm_call",
+          "word": "0xebfc1872",
+          "target": "SndPlayer_FadeVolume",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Auction_ProcessProgressThresholdEvents",
+          "module": "ov004",
+          "site": 34849648,
+          "kind": "arm_call",
+          "word": "0xebfc183a",
+          "target": "SndPlayer_Start",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Auction_ProcessProgressThresholdEvents",
+          "module": "ov004",
+          "site": 34849688,
+          "kind": "arm_call",
+          "word": "0xebfb88be",
+          "target": "func_0201e698",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Auction_ProcessProgressThresholdEvents",
+          "module": "ov004",
+          "site": 34849712,
+          "kind": "arm_call",
+          "word": "0xebfc185f",
+          "target": "SndPlayer_FadeVolume",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Auction_ProcessProgressThresholdEvents",
+          "module": "ov004",
+          "site": 34849732,
+          "kind": "arm_call",
+          "word": "0xebfc186f",
+          "target": "SndPlayer_Stop",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Auction_ProcessProgressThresholdEvents",
+          "module": "ov004",
+          "site": 34849752,
+          "kind": "arm_call",
+          "word": "0xebfff3cd",
+          "target": "Auction_ReleaseItemIcon",
+          "target_module": "ov004",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Auction_ProcessProgressThresholdEvents",
+          "module": "ov004",
+          "site": 34849792,
+          "kind": "arm_call",
+          "word": "0xebfd54e5",
+          "target": "EventAudio_GetPlayer",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Auction_ProcessProgressThresholdEvents",
+          "module": "ov004",
+          "site": 34849812,
+          "kind": "arm_call",
+          "word": "0xebfc1846",
+          "target": "SndPlayer_FadeVolume",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Auction_ProcessProgressThresholdEvents",
+          "module": "ov004",
+          "site": 34849840,
+          "kind": "arm_call",
+          "word": "0xebfd72bd",
+          "target": "EventAudio_StopPlayer",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Auction_ProcessProgressThresholdEvents",
+          "module": "ov004",
+          "site": 34849872,
+          "kind": "arm_call",
+          "word": "0xebfd72a1",
+          "target": "EventAudio_UnloadPlayer",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Auction_ProcessProgressThresholdEvents",
+          "module": "ov004",
+          "site": 34849880,
+          "kind": "arm_call",
+          "word": "0xebfd7291",
+          "target": "EventAudio_LoadMidi",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Auction_ProcessProgressThresholdEvents",
+          "module": "ov004",
+          "site": 34849896,
+          "kind": "arm_call",
+          "word": "0xebfd54c7",
+          "target": "EventAudio_SetPlayer",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Auction_ProcessProgressThresholdEvents",
+          "module": "ov004",
+          "site": 34849908,
+          "kind": "arm_call",
+          "word": "0xebfc177b",
+          "target": "SndPlayer_FinishArchiveLoad",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Auction_ProcessProgressThresholdEvents",
+          "module": "ov004",
+          "site": 34849948,
+          "kind": "arm_call",
+          "word": "0xebfc1824",
+          "target": "SndPlayer_FadeVolume",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Auction_ProcessProgressThresholdEvents",
+          "module": "ov004",
+          "site": 34849960,
+          "kind": "arm_call",
+          "word": "0xebfc17ec",
+          "target": "SndPlayer_Start",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Auction_ProcessProgressThresholdEvents",
+          "module": "ov004",
+          "site": 34849972,
+          "kind": "load",
+          "word": "0x0213e0c8",
+          "target": "gAuction",
+          "target_module": "ov004",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Auction_ProcessProgressThresholdEvents",
+          "module": "ov004",
+          "site": 34849980,
+          "kind": "load",
+          "word": "0x02131cc0",
+          "target": "gAuctionProgressEventMessageId",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Auction_ProcessProgressThresholdEvents",
+          "module": "ov004",
+          "site": 34849988,
+          "kind": "load",
+          "word": "0x02131cd8",
+          "target": "data_02131cd8",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Auction_ProcessProgressThresholdEvents",
+          "module": "ov004",
+          "site": 34849992,
+          "kind": "load",
+          "word": "0x02131cc4",
+          "target": "gAuctionThresholdLabelMessageId",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "AuctionSub_DrawFlagChoiceRow",
+      "source": {
+        "path": "src/ov005/AuctionSub_DrawFlagChoiceRow.c",
+        "sha256": "40838e06815ba9b49cc3c63cfdd8e69fb296b8f9a9f3e40fd746e6655b95665a",
+        "bytes": 1294
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/sources/src/ov005/AuctionSub_DrawFlagChoiceRow.c",
+        "sha256": "40838e06815ba9b49cc3c63cfdd8e69fb296b8f9a9f3e40fd746e6655b95665a",
+        "bytes": 1294
+      },
+      "receipt": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/producers/receipt.json",
+        "sha256": "475308c0cd0d8dda441c7ae2de755e1adab4b96686fdf252d3fbb1d42dd22ef3",
+        "bytes": 1820
+      },
+      "native": {
+        "owner": "AuctionSub_DrawFlagChoiceRow",
+        "source_path": "src/ov005/AuctionSub_DrawFlagChoiceRow.c",
+        "source_sha256": "40838e06815ba9b49cc3c63cfdd8e69fb296b8f9a9f3e40fd746e6655b95665a",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/producers/AuctionSub_DrawFlagChoiceRow.brief.txt",
+        "brief_sha256": "f3e3ee926d4e8b730a7b2b9f5dc983a60fb2a9e285b0c4b9cb927981d66f6d62",
+        "exit_code": 0,
+        "matched": true
+      },
+      "log": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/producers/AuctionSub_DrawFlagChoiceRow.brief.txt",
+        "sha256": "f3e3ee926d4e8b730a7b2b9f5dc983a60fb2a9e285b0c4b9cb927981d66f6d62",
+        "bytes": 602
+      },
+      "module": "ov005",
+      "address": 34829188,
+      "original_code_bytes": 316,
+      "original_code_sha256": "0a885f1f54da5255c12afd0a478e885e389ba5753256baac1e2609aac2e0acee",
+      "outgoing": [
+        {
+          "source": "AuctionSub_DrawFlagChoiceRow",
+          "module": "ov005",
+          "site": 34829272,
+          "kind": "arm_call",
+          "word": "0xebfde92a",
+          "target": "UiElement_FindById",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "AuctionSub_DrawFlagChoiceRow",
+          "module": "ov005",
+          "site": 34829280,
+          "kind": "arm_call",
+          "word": "0xebfde1df",
+          "target": "UiElement_SetVisibleWithChildren",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "AuctionSub_DrawFlagChoiceRow",
+          "module": "ov005",
+          "site": 34829284,
+          "kind": "arm_call",
+          "word": "0xebfec56d",
+          "target": "func_020e89a0",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "AuctionSub_DrawFlagChoiceRow",
+          "module": "ov005",
+          "site": 34829448,
+          "kind": "arm_call",
+          "word": "0xebfde8fe",
+          "target": "UiElement_FindById",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "AuctionSub_DrawFlagChoiceRow",
+          "module": "ov005",
+          "site": 34829464,
+          "kind": "arm_call",
+          "word": "0xebfde35b",
+          "target": "UiText_SetMessage",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "WorldMap_ResetAuctions",
+      "source": {
+        "path": "src/ov003/WorldMap_ResetAuctions.c",
+        "sha256": "63b51e9cd9675f3a0d94b276c8d40700d5c1746dd86de43a1e517a81ca85a02a",
+        "bytes": 2174
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/sources/src/ov003/WorldMap_ResetAuctions.c",
+        "sha256": "63b51e9cd9675f3a0d94b276c8d40700d5c1746dd86de43a1e517a81ca85a02a",
+        "bytes": 2174
+      },
+      "receipt": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/reset/receipt.json",
+        "sha256": "d5ed169e29a1db953bc693f2f551a563dbddc69c9f6f71920e93a86337333716",
+        "bytes": 685
+      },
+      "native": {
+        "owner": "WorldMap_ResetAuctions",
+        "source_path": "src/ov003/WorldMap_ResetAuctions.c",
+        "source_sha256": "63b51e9cd9675f3a0d94b276c8d40700d5c1746dd86de43a1e517a81ca85a02a",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/reset/WorldMap_ResetAuctions.brief.txt",
+        "brief_sha256": "49b71f45d05817f222a412e31b0835123ba670f154d04b175a6189c080049805",
+        "exit_code": 0,
+        "matched": true
+      },
+      "log": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/reset/WorldMap_ResetAuctions.brief.txt",
+        "sha256": "49b71f45d05817f222a412e31b0835123ba670f154d04b175a6189c080049805",
+        "bytes": 608
+      },
+      "module": "ov003",
+      "address": 34815692,
+      "original_code_bytes": 512,
+      "original_code_sha256": "326ecbde883532fb6d89d347537f1e4ab2aa8579b71b846b26da4a37f258f935",
+      "outgoing": [
+        {
+          "source": "WorldMap_ResetAuctions",
+          "module": "ov003",
+          "site": 34815696,
+          "kind": "arm_call",
+          "word": "0xebfed2b2",
+          "target": "func_020e89a0",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_ResetAuctions",
+          "module": "ov003",
+          "site": 34815784,
+          "kind": "arm_call",
+          "word": "0xebfed26e",
+          "target": "func_020e88e8",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_ResetAuctions",
+          "module": "ov003",
+          "site": 34815872,
+          "kind": "arm_call",
+          "word": "0xebfe7eb5",
+          "target": "func_020d3a5c",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_ResetAuctions",
+          "module": "ov003",
+          "site": 34815908,
+          "kind": "arm_call",
+          "word": "0xebfe5dff",
+          "target": "func_020cb7a8",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_ResetAuctions",
+          "module": "ov003",
+          "site": 34815960,
+          "kind": "arm_call",
+          "word": "0xebfe5b54",
+          "target": "func_020cad30",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_ResetAuctions",
+          "module": "ov003",
+          "site": 34815988,
+          "kind": "arm_call",
+          "word": "0xebffffa1",
+          "target": "WorldMap_RollAuctionRewards",
+          "target_module": "ov003",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_ResetAuctions",
+          "module": "ov003",
+          "site": 34816008,
+          "kind": "arm_call",
+          "word": "0xebfe5b48",
+          "target": "func_020cad30",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_ResetAuctions",
+          "module": "ov003",
+          "site": 34816052,
+          "kind": "arm_call",
+          "word": "0xebfe5b3d",
+          "target": "func_020cad30",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_ResetAuctions",
+          "module": "ov003",
+          "site": 34816100,
+          "kind": "arm_call",
+          "word": "0xebfe5b31",
+          "target": "func_020cad30",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_ResetAuctions",
+          "module": "ov003",
+          "site": 34816148,
+          "kind": "arm_call",
+          "word": "0xebfe5b25",
+          "target": "func_020cad30",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_ResetAuctions",
+          "module": "ov003",
+          "site": 34816196,
+          "kind": "load",
+          "word": "0x021318a5",
+          "target": "gAuctionSubInitialBranchEntered",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_ResetAuctions",
+          "module": "ov003",
+          "site": 34816200,
+          "kind": "load",
+          "word": "0x021318a4",
+          "target": "data_021318a4",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_020e89a0",
+      "source": {
+        "path": "src/main/func_020e89a0.c",
+        "sha256": "bdf1b2085ede3957d7627d78785c0b10d98ab72992cb472d64ee4343eb7df022",
+        "bytes": 140
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/sources/src/main/func_020e89a0.c",
+        "sha256": "bdf1b2085ede3957d7627d78785c0b10d98ab72992cb472d64ee4343eb7df022",
+        "bytes": 140
+      },
+      "receipt": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_support/receipt.json",
+        "sha256": "0e91a120eb272c5fa57ba46f048c9d4f1cc0023f6d23a8f502756999c574033f",
+        "bytes": 3531
+      },
+      "native": {
+        "owner": "func_020e89a0",
+        "source_path": "src/main/func_020e89a0.c",
+        "source_sha256": "bdf1b2085ede3957d7627d78785c0b10d98ab72992cb472d64ee4343eb7df022",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_support/func_020e89a0.brief.txt",
+        "brief_sha256": "8e3a493b3bb217049ce8b2f90b5f7077fa7ec75540b4acf09cc2f99c5642af23",
+        "exit_code": 0,
+        "matched": true
+      },
+      "log": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_author_review8/frozen/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_support/func_020e89a0.brief.txt",
+        "sha256": "8e3a493b3bb217049ce8b2f90b5f7077fa7ec75540b4acf09cc2f99c5642af23",
+        "bytes": 499
+      },
+      "module": "main",
+      "address": 34507168,
+      "original_code_bytes": 20,
+      "original_code_sha256": "dc438764681892b5acdcd9ea1006ae729f66a20dcedb10d9f00490b03f3af2ff",
+      "outgoing": [
+        {
+          "source": "func_020e89a0",
+          "module": "main",
+          "site": 34507172,
+          "kind": "arm_call",
+          "word": "0xebfe6a61",
+          "target": "SaveData_GetMainBlock",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    }
+  ],
+  "images": [
+    {
+      "module": "ov005",
+      "base": 34811840,
+      "path": "build/research/names/naming-pass1/unit_extra_03_rom/ov005.bin",
+      "sha256": "86c7b7be8a18f7116959f67bdd6c3c1a03baea3bf23721d3c1924f05014279a5",
+      "bytes": 24064
+    },
+    {
+      "module": "main",
+      "base": 33554432,
+      "path": "build/research/names/naming-pass1/unit_extra_03_rom/main.bin",
+      "sha256": "35c0a8507eb0ec8fc8b0b91796fe5ace0f49fc6a743d8d355060ad0138434330",
+      "bytes": 1173728
+    },
+    {
+      "module": "ov003",
+      "base": 34811840,
+      "path": "build/research/names/naming-pass1/unit_extra_03_rom/ov003.bin",
+      "sha256": "c570d93c04c992570ce9f6aa268cd6587deacb27efadfef9a86af4107294d23f",
+      "bytes": 49376
+    },
+    {
+      "module": "ov004",
+      "base": 34811840,
+      "path": "build/research/names/naming-pass1/unit_extra_03_rom/ov004.bin",
+      "sha256": "0ad1793fd56c4e3c10ff43d8cbc917ae03546e67e8c2a2b672d76c27238820d8",
+      "bytes": 45312
+    }
+  ],
+  "counts": {
+    "models": 9,
+    "outgoing_qualified": 126,
+    "outgoing_physical": 126
+  },
+  "no_game_text_or_asset_payload_reproduced": true
+}

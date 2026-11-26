@@ -1,0 +1,43 @@
+{
+  "status": "PASS4_CURRENT_NATIVE_BEFORE_COMPLETE_READ",
+  "receipt_path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/initial_native/receipt.json",
+  "receipt_sha256": "54a333f7556dbe73b519e5d6a70b2a471b73fbfcf07f70ad1a91978ddc635ccc",
+  "records": [
+    {
+      "owner": "func_ov005_021335f8",
+      "source_path": "src/ov005/func_ov005_021335f8.c",
+      "source_sha256": "8bbde4abbc809651118847abef8f946754433d8437a71b3a1a0a6ec54360874a",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/initial_native/func_ov005_021335f8.brief.txt",
+      "brief_sha256": "89a2ae5d001e6b34ba26195796f85fdc736e63edf09d9634423559c37cbe2f3f",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "func_ov005_021374c0",
+      "source_path": "src/ov005/func_ov005_021374c0.c",
+      "source_sha256": "ac56a19e552ff06b5358c1130934b8cce8229cf8d020bd0057fa7643da164e0f",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/initial_native/func_ov005_021374c0.brief.txt",
+      "brief_sha256": "50ec67c04d57e4e5444ae5257f007ff372c461ba49748e352006b095e93d0c42",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "func_020e8a70",
+      "source_path": "src/main/func_020e8a70.c",
+      "source_sha256": "0e27b2222f86cdcd651de1f52d70ba6ed5835dbe2c200fa97bd65f19c72d23cd",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/initial_native/func_020e8a70.brief.txt",
+      "brief_sha256": "db64718cde7454af6a3dac9a79e7ab056f43382cf496d9b265983035921f679a",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "AuctionSub_RunCounterAndFlagLists",
+      "source_path": "src/ov005/AuctionSub_RunCounterAndFlagLists.c",
+      "source_sha256": "61a5b1596b954f1e909246270a728f39fe7d3a8565b9d7eae2fcb3ce2e8215fe",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/initial_native/AuctionSub_RunCounterAndFlagLists.brief.txt",
+      "brief_sha256": "714abcf73095efc0a27520473f8adea051ebde6ef487bb45b968819d32e9f558",
+      "exit_code": 0,
+      "matched": true
+    }
+  ]
+}

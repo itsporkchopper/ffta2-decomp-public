@@ -1,0 +1,32 @@
+{
+  "alias_pairs": {
+    "func_ov005_021374c0": "AuctionSub_HasAnyProgressChoiceFlag"
+  },
+  "effects": {
+    "config/usa/arm9/overlays/ov005/delinks.txt": {
+      "after": "2547765201bc97e0a7193dcbef91c4744847551e0c8744d2809607345cd38a14",
+      "before": "9372dbe27757c3aa99d77332341e6c1a706eceffc333268177e9f3e296b7b61a",
+      "projected_path": "config/usa/arm9/overlays/ov005/delinks.txt",
+      "tokens": 1
+    },
+    "config/usa/arm9/overlays/ov005/symbols.txt": {
+      "after": "4c14271655bd17384dfa357c200208c4b0c3745a28572da10151fa7364257190",
+      "before": "4aa02c329e9bbb86c83617b2b1d6f05b550833fc67b9c11d81d740f9e8643d21",
+      "projected_path": "config/usa/arm9/overlays/ov005/symbols.txt",
+      "tokens": 1
+    },
+    "src/ov005/AuctionSub_RunCounterAndFlagLists.c": {
+      "after": "1f217f7cbcdcf9d886b026b5fb3cef4e78ddc64c22e386257993640d66e544be",
+      "before": "61a5b1596b954f1e909246270a728f39fe7d3a8565b9d7eae2fcb3ce2e8215fe",
+      "projected_path": "src/ov005/AuctionSub_RunCounterAndFlagLists.c",
+      "tokens": 2
+    },
+    "src/ov005/func_ov005_021374c0.c": {
+      "after": "a870ae26e8e605dcead43d8b2e9b55017043e57726143a1a837a527f13c77d94",
+      "before": "ac56a19e552ff06b5358c1130934b8cce8229cf8d020bd0057fa7643da164e0f",
+      "projected_path": "src/ov005/AuctionSub_HasAnyProgressChoiceFlag.c",
+      "tokens": 1
+    }
+  },
+  "head": "9eeb4b5e787be2e84d4b12ff6ecdf8ff83208bac"
+}

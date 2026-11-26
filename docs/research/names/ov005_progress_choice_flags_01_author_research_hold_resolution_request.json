@@ -1,0 +1,42 @@
+{
+  "status": "REQUEST_ADDITIVE_NONCANONICAL_ACCEPTANCE_ONLY_AFTER_INDEPENDENT_REVIEW",
+  "old_exact_hold": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_author_review8/held.tsv",
+    "sha256": "c74400cab6141c1cab1354fa5f864cb47f645777470e7ef74a81e40217a67825",
+    "bytes": 370
+  },
+  "old_row": "func\tfunc_ov005_021374c0\t\tdrop\tReturns normalized OR of six one-bit fields at saved block+0x9f bits3..7 and+0xa0 bit0. The certified counter/flag-list caller discards the result,and no decisive producer/row contract identifies the complete six-bit policy. Keep the query anonymous rather than infer unlock,availability,visibility or gameplay semantics from that caller.\n",
+  "new_exact_acceptance": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/accepted.tsv",
+    "sha256": "cc9af9018b74131e7d220cb38b4a644b5a60a022ebbb45b7bf037fdbdb70b837",
+    "bytes": 479
+  },
+  "new_positive_evidence": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/positive_six_bit_contract.json",
+    "sha256": "8458a4d1d840c66d328adcf8f29cdb2f08aba307d4fff82b494936e93d352bf0",
+    "bytes": 1593
+  },
+  "historical_rows": [
+    {
+      "path": "docs/research/names/verified-2026-11-23.tsv",
+      "line": 340,
+      "row": "func\tfunc_ov005_021335f8\t\tdrop\tWrapper tests save-block byte +0x6c[area] bit 0 via 020e8a70; actual flag meaning is unproved, so Call3e8 is rejected.\n",
+      "sha256": "584f616949a8c8a385c651eeec618fe1249c7012eba0c6cfa4ac536d426ceaf7"
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_author_b1/history_exact.json",
+      "file_sha256": "6dfff3ce81982b2f818fe2a286a179bfa6f51e0e02a8ce8c4fc7aaf8d311bf2a"
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_author_review8/held.tsv",
+      "line": 1,
+      "row": "func\tfunc_ov005_021374c0\t\tdrop\tReturns normalized OR of six one-bit fields at saved block+0x9f bits3..7 and+0xa0 bit0. The certified counter/flag-list caller discards the result,and no decisive producer/row contract identifies the complete six-bit policy. Keep the query anonymous rather than infer unlock,availability,visibility or gameplay semantics from that caller.\n",
+      "sha256": "c74400cab6141c1cab1354fa5f864cb47f645777470e7ef74a81e40217a67825"
+    }
+  ],
+  "canonical335f8_exact_row": "func\tfunc_ov005_021335f8\t\tdrop\tWrapper tests save-block byte +0x6c[area] bit 0 via 020e8a70; actual flag meaning is unproved, so Call3e8 is rejected.\n",
+  "canonical335f8_row_sha256": "584f616949a8c8a385c651eeec618fe1249c7012eba0c6cfa4ac536d426ceaf7",
+  "canonical335f8_retained": true,
+  "no_old_canonical374c0_row": true,
+  "resolution": "Old research hold lacked a decisive complete producer/row contract. New current-native threshold producer and complete six-choice row consumer close exact membership while leaving intrinsic flag policy unknown. Preserve old row and append the one independently approved neutral operation acceptance; no historical rewrite."
+}

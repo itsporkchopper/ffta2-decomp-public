@@ -1,0 +1,58 @@
+{
+  "base_head": "9eeb4b5e787be2e84d4b12ff6ecdf8ff83208bac",
+  "input_pins": {
+    "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/independent_review8/accepted.tsv": {
+      "table": "cc9af9018b74131e7d220cb38b4a644b5a60a022ebbb45b7bf037fdbdb70b837",
+      "verdict": "8302ac590e1c6a55e169398a1ae262a9cb1328582c99a1421c54e15f75216843"
+    }
+  },
+  "accepted_sha256": "cc9af9018b74131e7d220cb38b4a644b5a60a022ebbb45b7bf037fdbdb70b837",
+  "aliases": 1,
+  "moved": {
+    "src/ov005/func_ov005_021374c0.c": "src/ov005/AuctionSub_HasAnyProgressChoiceFlag.c"
+  },
+  "rewritten": {
+    "config/usa/arm9/overlays/ov005/delinks.txt": {
+      "projected_path": "config/usa/arm9/overlays/ov005/delinks.txt",
+      "before": "9372dbe27757c3aa99d77332341e6c1a706eceffc333268177e9f3e296b7b61a",
+      "after": "2547765201bc97e0a7193dcbef91c4744847551e0c8744d2809607345cd38a14",
+      "tokens": 1
+    },
+    "config/usa/arm9/overlays/ov005/symbols.txt": {
+      "projected_path": "config/usa/arm9/overlays/ov005/symbols.txt",
+      "before": "4aa02c329e9bbb86c83617b2b1d6f05b550833fc67b9c11d81d740f9e8643d21",
+      "after": "4c14271655bd17384dfa357c200208c4b0c3745a28572da10151fa7364257190",
+      "tokens": 1
+    },
+    "src/ov005/AuctionSub_RunCounterAndFlagLists.c": {
+      "projected_path": "src/ov005/AuctionSub_RunCounterAndFlagLists.c",
+      "before": "61a5b1596b954f1e909246270a728f39fe7d3a8565b9d7eae2fcb3ce2e8215fe",
+      "after": "1f217f7cbcdcf9d886b026b5fb3cef4e78ddc64c22e386257993640d66e544be",
+      "tokens": 2
+    },
+    "src/ov005/func_ov005_021374c0.c": {
+      "projected_path": "src/ov005/AuctionSub_HasAnyProgressChoiceFlag.c",
+      "before": "ac56a19e552ff06b5358c1130934b8cce8229cf8d020bd0057fa7643da164e0f",
+      "after": "a870ae26e8e605dcead43d8b2e9b55017043e57726143a1a837a527f13c77d94",
+      "tokens": 1
+    }
+  },
+  "native": [
+    {
+      "owner": "AuctionSub_HasAnyProgressChoiceFlag",
+      "path": "src/ov005/AuctionSub_HasAnyProgressChoiceFlag.c",
+      "sha256": "a870ae26e8e605dcead43d8b2e9b55017043e57726143a1a837a527f13c77d94",
+      "log_sha256": "9a411452087b4d032c472315fdaee4f5d3801e4f8911bbbd540de9568d97198f",
+      "exit_code": 0
+    },
+    {
+      "owner": "AuctionSub_RunCounterAndFlagLists",
+      "path": "src/ov005/AuctionSub_RunCounterAndFlagLists.c",
+      "sha256": "1f217f7cbcdcf9d886b026b5fb3cef4e78ddc64c22e386257993640d66e544be",
+      "log_sha256": "516f80447c150b3bf1a357bd5bbb72bc92b5230f5985fb9b49a77f9d434226e1",
+      "exit_code": 0
+    }
+  ],
+  "projected_only": [],
+  "registry_sha256": "eb3a9f7cdfc82280ee6124ccdd26e34fbfedd3641ed5a6c1aae0a6717b3e99fa"
+}

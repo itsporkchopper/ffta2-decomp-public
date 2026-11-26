@@ -1,0 +1,236 @@
+{
+  "status": "METADATA_ONLY_PENDING_FRESH_ROOT_NATIVE_AUTHORITY",
+  "owners": [
+    {
+      "owner": "func_ov005_021335f8",
+      "module": "ov005",
+      "address": 34813432,
+      "size": 28,
+      "source_path": "src/ov005/func_ov005_021335f8.c",
+      "sha256": "8bbde4abbc809651118847abef8f946754433d8437a71b3a1a0a6ec54360874a",
+      "incoming": [
+        {
+          "owner": "AuctionSub_UpdateChoiceHelpState",
+          "module": "ov005",
+          "site": 34815900,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "owner": "AuctionSub_PrepareInfoWindowsAndMessage",
+          "module": "ov005",
+          "site": 34817332,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "owner": "AuctionSub_UpdateDetailRowPalettes",
+          "module": "ov005",
+          "site": 34818516,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "owner": "AuctionSub_UpdateDetailRowHighlight",
+          "module": "ov005",
+          "site": 34818700,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "owner": "AuctionSub_RebuildDetailDisplay",
+          "module": "ov005",
+          "site": 34820604,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "owner": "AuctionSub_Initialize",
+          "module": "ov005",
+          "site": 34822468,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "owner": "AuctionSub_Shutdown",
+          "module": "ov005",
+          "site": 34822816,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "owner": "AuctionSub_RunThreeChoiceWindow",
+          "module": "ov005",
+          "site": 34826204,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "owner": "AuctionSub_RunThreeChoiceWindow",
+          "module": "ov005",
+          "site": 34826412,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "owner": "AuctionSub_SelectInfoMessageId",
+          "module": "ov005",
+          "site": 34826668,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "owner": "AuctionSub_RunPendingOutcomeSequence",
+          "module": "ov005",
+          "site": 34831480,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "owner": "AuctionSub_RunPendingOutcomeSequence",
+          "module": "ov005",
+          "site": 34832360,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "owner": "AuctionSub_RunPendingOutcomeSequence",
+          "module": "ov005",
+          "site": 34833392,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "owner": "AuctionSub_LoadItemPreviewGraphics",
+          "module": "ov005",
+          "site": 34835240,
+          "kind": "arm_call",
+          "ambiguous": false
+        }
+      ],
+      "outgoing": [
+        {
+          "owner": "gAuctionSub",
+          "module": "ov005",
+          "site": 34813452,
+          "kind": "load",
+          "ambiguous": false
+        },
+        {
+          "owner": "func_020e8a70",
+          "module": "main",
+          "site": 34813456,
+          "kind": "load",
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_ov005_021374c0",
+      "module": "ov005",
+      "address": 34829504,
+      "size": 68,
+      "source_path": "src/ov005/func_ov005_021374c0.c",
+      "sha256": "ac56a19e552ff06b5358c1130934b8cce8229cf8d020bd0057fa7643da164e0f",
+      "incoming": [
+        {
+          "owner": "AuctionSub_RunCounterAndFlagLists",
+          "module": "ov005",
+          "site": 34830556,
+          "kind": "arm_call",
+          "ambiguous": false
+        }
+      ],
+      "outgoing": [
+        {
+          "owner": "func_020e89a0",
+          "module": "main",
+          "site": 34829508,
+          "kind": "arm_call",
+          "ambiguous": false
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "path": "docs/research/names/verified-2026-11-23.tsv",
+      "line": 340,
+      "row": "func\tfunc_ov005_021335f8\t\tdrop\tWrapper tests save-block byte +0x6c[area] bit 0 via 020e8a70; actual flag meaning is unproved, so Call3e8 is rejected.\n",
+      "sha256": "584f616949a8c8a385c651eeec618fe1249c7012eba0c6cfa4ac536d426ceaf7"
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_author_b1/history_exact.json",
+      "file_sha256": "6dfff3ce81982b2f818fe2a286a179bfa6f51e0e02a8ce8c4fc7aaf8d311bf2a"
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_author_review8/held.tsv",
+      "line": 1,
+      "row": "func\tfunc_ov005_021374c0\t\tdrop\tReturns normalized OR of six one-bit fields at saved block+0x9f bits3..7 and+0xa0 bit0. The certified counter/flag-list caller discards the result,and no decisive producer/row contract identifies the complete six-bit policy. Keep the query anonymous rather than infer unlock,availability,visibility or gameplay semantics from that caller.\n",
+      "sha256": "c74400cab6141c1cab1354fa5f864cb47f645777470e7ef74a81e40217a67825"
+    }
+  ],
+  "adjacent_main_metadata": [
+    {
+      "owner": "func_020e88e8",
+      "module": "main",
+      "address": 34506984,
+      "size": 24
+    },
+    {
+      "owner": "func_020e8900",
+      "module": "main",
+      "address": 34507008,
+      "size": 72
+    },
+    {
+      "owner": "func_020e8948",
+      "module": "main",
+      "address": 34507080,
+      "size": 28
+    },
+    {
+      "owner": "func_020e8964",
+      "module": "main",
+      "address": 34507108,
+      "size": 60
+    },
+    {
+      "owner": "func_020e89a0",
+      "module": "main",
+      "address": 34507168,
+      "size": 20
+    },
+    {
+      "owner": "func_020e89b4",
+      "module": "main",
+      "address": 34507188,
+      "size": 188
+    },
+    {
+      "owner": "func_020e8a70",
+      "module": "main",
+      "address": 34507376,
+      "size": 36
+    },
+    {
+      "owner": "func_020e8a94",
+      "module": "main",
+      "address": 34507412,
+      "size": 36
+    },
+    {
+      "owner": "func_020e8ab8",
+      "module": "main",
+      "address": 34507448,
+      "size": 180
+    },
+    {
+      "owner": "func_020e8b6c",
+      "module": "main",
+      "address": 34507628,
+      "size": 16
+    }
+  ],
+  "no_new_body_reads": true
+}

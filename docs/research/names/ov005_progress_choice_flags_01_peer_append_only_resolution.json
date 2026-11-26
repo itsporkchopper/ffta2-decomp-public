@@ -1,0 +1,120 @@
+{
+  "status": "APPROVED_ONE_NONCANONICAL_RESEARCH_HOLD_RESOLUTION",
+  "owner": "func_ov005_021374c0",
+  "new_name": "AuctionSub_HasAnyProgressChoiceFlag",
+  "accepted": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/independent_review8/accepted.tsv",
+    "sha256": "cc9af9018b74131e7d220cb38b4a644b5a60a022ebbb45b7bf037fdbdb70b837",
+    "bytes": 479
+  },
+  "old_held": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_author_review8/held.tsv",
+    "sha256": "c74400cab6141c1cab1354fa5f864cb47f645777470e7ef74a81e40217a67825",
+    "bytes": 370
+  },
+  "old_exact_row": "func\tfunc_ov005_021374c0\t\tdrop\tReturns normalized OR of six one-bit fields at saved block+0x9f bits3..7 and+0xa0 bit0. The certified counter/flag-list caller discards the result,and no decisive producer/row contract identifies the complete six-bit policy. Keep the query anonymous rather than infer unlock,availability,visibility or gameplay semantics from that caller.\n",
+  "all_durable_historical_rows": [
+    {
+      "file": {
+        "path": "docs/research/names/ov005_auction_sub_functions_03_peer_held.tsv",
+        "sha256": "c74400cab6141c1cab1354fa5f864cb47f645777470e7ef74a81e40217a67825",
+        "bytes": 370
+      },
+      "line": 1,
+      "row": "func\tfunc_ov005_021374c0\t\tdrop\tReturns normalized OR of six one-bit fields at saved block+0x9f bits3..7 and+0xa0 bit0. The certified counter/flag-list caller discards the result,and no decisive producer/row contract identifies the complete six-bit policy. Keep the query anonymous rather than infer unlock,availability,visibility or gameplay semantics from that caller.\n",
+      "row_sha256": "c74400cab6141c1cab1354fa5f864cb47f645777470e7ef74a81e40217a67825"
+    },
+    {
+      "file": {
+        "path": "docs/research/names/ov005_auction_sub_functions_03_author_out.tsv",
+        "sha256": "b91e21e5d05de1b8f2a054f9b1b9bad4dbdabcba4bc98d6a9e6b6df0ac3bfc89",
+        "bytes": 3518
+      },
+      "line": 4,
+      "row": "func\tfunc_ov005_021374c0\t\tdrop\tReturns normalized OR of six one-bit fields at saved block+0x9f bits3..7 and+0xa0 bit0. The certified counter/flag-list caller discards the result,and no decisive producer/row contract identifies the complete six-bit policy. Keep the query anonymous rather than infer unlock,availability,visibility or gameplay semantics from that caller.\n",
+      "row_sha256": "c74400cab6141c1cab1354fa5f864cb47f645777470e7ef74a81e40217a67825"
+    },
+    {
+      "file": {
+        "path": "docs/research/names/ov005_auction_sub_functions_03_author_early_out.tsv",
+        "sha256": "b91e21e5d05de1b8f2a054f9b1b9bad4dbdabcba4bc98d6a9e6b6df0ac3bfc89",
+        "bytes": 3518
+      },
+      "line": 4,
+      "row": "func\tfunc_ov005_021374c0\t\tdrop\tReturns normalized OR of six one-bit fields at saved block+0x9f bits3..7 and+0xa0 bit0. The certified counter/flag-list caller discards the result,and no decisive producer/row contract identifies the complete six-bit policy. Keep the query anonymous rather than infer unlock,availability,visibility or gameplay semantics from that caller.\n",
+      "row_sha256": "c74400cab6141c1cab1354fa5f864cb47f645777470e7ef74a81e40217a67825"
+    },
+    {
+      "file": {
+        "path": "docs/research/names/ov005_auction_sub_functions_03_author_held.tsv",
+        "sha256": "c74400cab6141c1cab1354fa5f864cb47f645777470e7ef74a81e40217a67825",
+        "bytes": 370
+      },
+      "line": 1,
+      "row": "func\tfunc_ov005_021374c0\t\tdrop\tReturns normalized OR of six one-bit fields at saved block+0x9f bits3..7 and+0xa0 bit0. The certified counter/flag-list caller discards the result,and no decisive producer/row contract identifies the complete six-bit policy. Keep the query anonymous rather than infer unlock,availability,visibility or gameplay semantics from that caller.\n",
+      "row_sha256": "c74400cab6141c1cab1354fa5f864cb47f645777470e7ef74a81e40217a67825"
+    },
+    {
+      "file": {
+        "path": "docs/research/names/ov005_auction_sub_functions_03_peer_reviewed.tsv",
+        "sha256": "1f767d2b5d4f4b1fe322e82af78d431decdd5a37f68f44f1c3d10b4cb59d875e",
+        "bytes": 3586
+      },
+      "line": 4,
+      "row": "func\tfunc_ov005_021374c0\t\tdrop\tReturns normalized OR of six one-bit fields at saved block+0x9f bits3..7 and+0xa0 bit0. The certified counter/flag-list caller discards the result,and no decisive producer/row contract identifies the complete six-bit policy. Keep the query anonymous rather than infer unlock,availability,visibility or gameplay semantics from that caller.\n",
+      "row_sha256": "c74400cab6141c1cab1354fa5f864cb47f645777470e7ef74a81e40217a67825"
+    }
+  ],
+  "positive_six_bit_membership": [
+    {
+      "event_type": 2,
+      "byte": 159,
+      "mask": 8,
+      "row": 1,
+      "label_id": 7138
+    },
+    {
+      "event_type": 3,
+      "byte": 159,
+      "mask": 16,
+      "row": 0,
+      "label_id": 7139
+    },
+    {
+      "event_type": 4,
+      "byte": 159,
+      "mask": 32,
+      "row": 2,
+      "label_id": 7140
+    },
+    {
+      "event_type": 5,
+      "byte": 159,
+      "mask": 64,
+      "row": 3,
+      "label_id": 7141
+    },
+    {
+      "event_type": 6,
+      "byte": 159,
+      "mask": 128,
+      "row": 4,
+      "label_id": 7142
+    },
+    {
+      "event_type": 7,
+      "byte": 160,
+      "mask": 1,
+      "row": 5,
+      "label_id": 7143
+    }
+  ],
+  "justification": "Previouslymissingcompleteproducer/rowcontract now proves exactlythis6-bit progress-choice subset; no intrinsic flagpolicy label or caller-resultuse is inferred.",
+  "canonical335f8_row340": {
+    "row": "func\tfunc_ov005_021335f8\t\tdrop\tWrapper tests save-block byte +0x6c[area] bit 0 via 020e8a70; actual flag meaning is unproved, so Call3e8 is rejected.\n",
+    "sha256": "584f616949a8c8a385c651eeec618fe1249c7012eba0c6cfa4ac536d426ceaf7",
+    "unchanged": true
+  },
+  "no_other_old_holds_resolved": true,
+  "no_existing_row_or_table_rewrite": true
+}

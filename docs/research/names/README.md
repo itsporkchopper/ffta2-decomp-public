@@ -769,3 +769,12 @@ remains held because its upper word is unclassified. See the
 [reviewed aliases](ov005_numeric_windows_01_peer_accepted.tsv),
 [prior hold resolutions](ov005_numeric_windows_01_peer_old_hold_resolutions.json),
 and [application receipt](ov005_numeric_windows_01_root_apply_receipt.json).
+
+`AuctionSub_HasAnyProgressChoiceFlag` identifies the query over the six
+saved bits written by progress-threshold events and read by the
+flag-choice drawer. The existing caller discards the result. The older
+research hold is preserved with a separate resolution. The per-area bit
+query remains held. See the
+[reviewed alias](ov005_progress_choice_flags_01_peer_accepted.tsv),
+[hold resolution](ov005_progress_choice_flags_01_peer_append_only_resolution.json),
+and [application receipt](ov005_progress_choice_flags_01_root_apply_receipt.json).

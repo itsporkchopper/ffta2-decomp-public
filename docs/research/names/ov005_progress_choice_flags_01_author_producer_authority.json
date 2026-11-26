@@ -1,0 +1,32 @@
+{
+  "status": "PASS_THREE_EXACT_CURRENT_NATIVE_WITNESSES_BEFORE_FULL_READ",
+  "records": [
+    {
+      "owner": "WorldMap_UpdateAuctionState",
+      "source_path": "src/ov003/WorldMap_UpdateAuctionState.c",
+      "source_sha256": "4cee3d5619d8ca80c3671a52203a2cb14850693fe070106b6bf270689b3b8e38",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/producers/WorldMap_UpdateAuctionState.brief.txt",
+      "brief_sha256": "d5f952eac9a4af644b208e09dcef9e9577968fc1d39e4e52cf31de77e598a4d4",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "Auction_ProcessProgressThresholdEvents",
+      "source_path": "src/ov004/Auction_ProcessProgressThresholdEvents.c",
+      "source_sha256": "df9e7bb22698b891eb6eed4285c085d1a56b8e2a7f506b3976a562cbfddf5feb",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/producers/Auction_ProcessProgressThresholdEvents.brief.txt",
+      "brief_sha256": "3479c08419f44b8d3a9b5c6e0f769acec729fac4ed7306bdf2bdfd25738c6005",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "AuctionSub_DrawFlagChoiceRow",
+      "source_path": "src/ov005/AuctionSub_DrawFlagChoiceRow.c",
+      "source_sha256": "40838e06815ba9b49cc3c63cfdd8e69fb296b8f9a9f3e40fd746e6655b95665a",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/producers/AuctionSub_DrawFlagChoiceRow.brief.txt",
+      "brief_sha256": "f3e3ee926d4e8b730a7b2b9f5dc983a60fb2a9e285b0c4b9cb927981d66f6d62",
+      "exit_code": 0,
+      "matched": true
+    }
+  ]
+}

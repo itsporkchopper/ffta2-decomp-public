@@ -1,0 +1,58 @@
+{
+  "status": "PASS_IN_MEMORY_ORDINARY_ALIAS_AND_BYTE_EXACT_INVERSE",
+  "effects": [
+    {
+      "source": {
+        "path": "config/usa/arm9/overlays/ov005/delinks.txt",
+        "sha256": "a3d631009273a78775583e9fe7a14133b56e6a5fb0feb1ad4df8c82fc16140d1",
+        "bytes": 8251
+      },
+      "projected_path": "config/usa/arm9/overlays/ov005/delinks.txt",
+      "after_sha256": "13a673b0d2876d78374f6d0f75b0579414d8062fd0c2aaca655716032f6eed9c",
+      "identifier_edits": 1,
+      "inverse_exact": true
+    },
+    {
+      "source": {
+        "path": "config/usa/arm9/overlays/ov005/symbols.txt",
+        "sha256": "fe7fa8f1b624c262cda387b52bb8054d040620c20dc537cd147083aacd4d70ce",
+        "bytes": 6666
+      },
+      "projected_path": "config/usa/arm9/overlays/ov005/symbols.txt",
+      "after_sha256": "6232623a51b35720f39cd4f446b391d134258cbec72e52ec854ca2ed7abecc40",
+      "identifier_edits": 1,
+      "inverse_exact": true
+    },
+    {
+      "source": {
+        "path": "src/ov005/AuctionSub_RunCounterAndFlagLists.c",
+        "sha256": "61a5b1596b954f1e909246270a728f39fe7d3a8565b9d7eae2fcb3ce2e8215fe",
+        "bytes": 3289
+      },
+      "projected_path": "src/ov005/AuctionSub_RunCounterAndFlagLists.c",
+      "after_sha256": "1f217f7cbcdcf9d886b026b5fb3cef4e78ddc64c22e386257993640d66e544be",
+      "identifier_edits": 2,
+      "inverse_exact": true
+    },
+    {
+      "source": {
+        "path": "src/ov005/func_ov005_021374c0.c",
+        "sha256": "ac56a19e552ff06b5358c1130934b8cce8229cf8d020bd0057fa7643da164e0f",
+        "bytes": 286
+      },
+      "projected_path": "src/ov005/AuctionSub_HasAnyProgressChoiceFlag.c",
+      "after_sha256": "a870ae26e8e605dcead43d8b2e9b55017043e57726143a1a837a527f13c77d94",
+      "identifier_edits": 1,
+      "inverse_exact": true
+    }
+  ],
+  "counts": {
+    "C_sources": 2,
+    "config_paths": 2,
+    "all_words": 5,
+    "moves": 1
+  },
+  "held335f8_source_unchanged": true,
+  "no_source_proposals": true,
+  "Root_owns_full_path_preflight_native_and_ROM_gate": true
+}

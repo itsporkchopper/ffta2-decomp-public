@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "accepted": 1,
+  "held": 1,
+  "names_changed": 0,
+  "reasons_changed": 0,
+  "accepted_table_sha256": "cc9af9018b74131e7d220cb38b4a644b5a60a022ebbb45b7bf037fdbdb70b837",
+  "reviewed_table_sha256": "424c8a3e35466ca4251b192e73d7f05ded83f4e23d1bd7c73141cac71c3e78e8",
+  "author_metadata_sha256": "6b9e5974a9fe6b07f29667247559838bf56f0a949f81e90c61d8a4ccbea8be37",
+  "author_inventory_sha256": "47230e808584e946004942fa9dff12a8516c6dcc8433f5eb142063bc009530a0",
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/independent_review8/proofs.json",
+    "sha256": "0cdcbbcaa0a6a9f8b9478d42a7a4782c56ea0649d84e1c4ad9fd60b66123692e",
+    "bytes": 11864
+  },
+  "requirements": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/independent_review8/requirements.json",
+    "sha256": "558c38566436f6b0e6aa449a0e14ba1a2359b81003a2ede2f800996fb6032564",
+    "bytes": 2716
+  },
+  "append_only_resolution": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/independent_review8/append_only_resolution.json",
+    "sha256": "c2fc3556cdca225453ee719b1a5603eb7f444e2f9cb3bb5dd327a9427d790b51",
+    "bytes": 6007
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/independent_review8/report.md",
+    "sha256": "6a154783aed3c81d3eac479b75192d38a44b176dcff95ee3ef3a8b31bc5c79f5",
+    "bytes": 1085
+  },
+  "production_application_and_gate_not_claimed": true
+}

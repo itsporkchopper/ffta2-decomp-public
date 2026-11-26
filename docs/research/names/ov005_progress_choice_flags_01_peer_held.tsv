@@ -1,0 +1,1 @@
+func	func_ov005_021335f8		drop	Retain exact canonical row340: indexed saved+0x6c bit0 is forwarded through the original void-C thunk,but its intrinsic saved-policy meaning remains unresolved. Checked UpdateAuctionState and ResetAuctions rebuild phase/record state without directly proving that bit0 identity. No generic offset/Call3e8 name,ABI repair or canonical revival.

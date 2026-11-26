@@ -1,0 +1,5 @@
+PASS for AuctionSub_HasAnyProgressChoiceFlag unchanged. The normalized query ORs exactly saved+9f bits3..7 and+a0 bit0. Current threshold resulttypes2..7 set those bits,and the complete flag-choice row function maps them to the matching numeric label IDs,including the reversedfirsttwo row order. This establishes a narrow collective row-set identity without interpreting game text or claiming unlock,visibility,availability,stat or successful reward policy. The caller still discards the original physicalresult.
+
+The indexed saved+6c bit0 wrapper335f8 remains held andcanonicalrow340 stays byte-exact. WorldMap update/reset do not close its intrinsicpolicy. Only the old noncanonical374c0 researchhold receives explicit append-only resolution;oldrows/tables remain exact.
+
+All42author artifacts,nine complete currentnative-backed models,originalqualifiedwords andfull7711-path substitution/inverse pass. Exact effects match Rootpreflight:twoC+twoconfig,fivewords,onemove. No compiler,native,Git,cache orproduction action was performed. Rootapplication/full-ROMproof remain separate.

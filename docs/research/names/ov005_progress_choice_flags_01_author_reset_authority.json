@@ -1,0 +1,13 @@
+{
+  "status": "PASS_EXACT_CURRENT_RESET_WITNESS_BEFORE_COMPLETE_READ",
+  "receipt_sha256": "d5ed169e29a1db953bc693f2f551a563dbddc69c9f6f71920e93a86337333716",
+  "record": {
+    "owner": "WorldMap_ResetAuctions",
+    "source_path": "src/ov003/WorldMap_ResetAuctions.c",
+    "source_sha256": "63b51e9cd9675f3a0d94b276c8d40700d5c1746dd86de43a1e517a81ca85a02a",
+    "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/residual_flag_recon_01/reset/WorldMap_ResetAuctions.brief.txt",
+    "brief_sha256": "49b71f45d05817f222a412e31b0835123ba670f154d04b175a6189c080049805",
+    "exit_code": 0,
+    "matched": true
+  }
+}

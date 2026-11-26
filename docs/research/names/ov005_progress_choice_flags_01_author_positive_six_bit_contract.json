@@ -1,0 +1,60 @@
+{
+  "status": "EXACT_SIX_BIT_PRODUCER_QUERY_ROW_SET_CLOSURE",
+  "mapping": [
+    {
+      "event_type": 2,
+      "byte": 159,
+      "mask": 8,
+      "row": 1,
+      "label_id": 7138
+    },
+    {
+      "event_type": 3,
+      "byte": 159,
+      "mask": 16,
+      "row": 0,
+      "label_id": 7139
+    },
+    {
+      "event_type": 4,
+      "byte": 159,
+      "mask": 32,
+      "row": 2,
+      "label_id": 7140
+    },
+    {
+      "event_type": 5,
+      "byte": 159,
+      "mask": 64,
+      "row": 3,
+      "label_id": 7141
+    },
+    {
+      "event_type": 6,
+      "byte": 159,
+      "mask": 128,
+      "row": 4,
+      "label_id": 7142
+    },
+    {
+      "event_type": 7,
+      "byte": 160,
+      "mask": 1,
+      "row": 5,
+      "label_id": 7143
+    }
+  ],
+  "common_save_base": "All three exact current bodies use the same main func020e89a0; its exact native-backed complete body returns SaveData_GetMainBlock()+0x29ec.",
+  "producer": "Only raw configured result types2..7 correspond to this six-choice flag set. Other event types and completion flags are outside the proposed predicate name.",
+  "choice_consumer": "Rows0/1 reverse the first two producer types; remaining four rows match types4..7. Common default label is retained for unset bits,without interpreting game text.",
+  "original_caller": "RunCounterAndFlagLists declares the query void and discards physicalr0; no gating use is inferred or added.",
+  "no_intrinsic_policy_claim": [
+    "unlock",
+    "visibility",
+    "availability",
+    "winner",
+    "stat category",
+    "successful reward",
+    "all saved progress flags"
+  ]
+}
