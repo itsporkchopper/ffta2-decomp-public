@@ -1,0 +1,14 @@
+{
+  "receipt_path": "/Users/jocole/misc-repos/ffta2-decomp-naming/build/research/names/naming-pass1/main_script_twins_frontier_01/first_receivers/receipt.json",
+  "receipt_sha256": "20242f8006fa61c27bdd08ffa42af6d59c84c0efa9835161f1291e1da8a184a9",
+  "native": {
+    "owner": "func_0206c69c",
+    "source_path": "src/main/func_0206c69c.c",
+    "source_sha256": "82736c5cc924d4043fff9fc240333d820f514e291714237a4a12b56338956e2d",
+    "brief": "build/research/names/naming-pass1/main_script_twins_frontier_01/first_receivers/func_0206c69c.brief.txt",
+    "brief_sha256": "e7270c0039543226f6d422e11c613528593dc80dca34ded29b89ff0ac5700b8b",
+    "exit_code": 0,
+    "matched": true
+  },
+  "status": "PASS_EXACT_CURRENT_NATIVE_AND_SOURCE_BEFORE_BODY_READ"
+}

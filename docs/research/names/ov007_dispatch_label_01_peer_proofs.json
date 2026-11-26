@@ -1,0 +1,240 @@
+{
+  "status": "PASS_EXACT_BOUNDED_SOURCE_LABEL_QUALIFICATION",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_context/author_sdk/final_metadata.json",
+    "sha256": "9de5f90210d430a6f052c5c870a93fe99209b7f7b15d33809175e2c8c33de5e2",
+    "bytes": 1603
+  },
+  "source_correction": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_context/author_sdk/source_correction.json",
+    "sha256": "0e9dd33d7d0bb226ecb4dc3d9b7b6dbbfc07d2c4c8485e5216a8a9e98a704da0",
+    "bytes": 3786
+  },
+  "author_proof": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_context/author_sdk/physical_route_proof.json",
+    "sha256": "b7be5acb867d07332f2ace8e935f9b07aa748ff9f9e6742e6cc86e5ebc400967",
+    "bytes": 26273
+  },
+  "author_requirements": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_context/author_sdk/requirements.json",
+    "sha256": "5fa7934e4a4a7dabe3556d36c0b4679ed61816a93773d0a7ebb12538b15833d1",
+    "bytes": 3024
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_context/author_sdk/inventory.tsv",
+    "sha256": "661f3c5562cd912d10a2a03890c83691ffd453897361fd0e6554a6ef9d23d418",
+    "bytes": 5547
+  },
+  "author_artifacts_verified": 28,
+  "initial16": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_context/independent_b1/initial_capture.json",
+    "sha256": "055906e066c0ef0b34b1cc036fa445706e71ef95632f8b0d17d3efec490a3344",
+    "bytes": 22079
+  },
+  "native_dispatcher_extra": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_context/independent_b1/native_dispatcher_exact_reuse.json",
+    "sha256": "3e34377d96f93c61c049f0c203221a22b3d5c546d15ccdc2aaad0b9e6f24864a",
+    "bytes": 752
+  },
+  "loader_reuse": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_context/independent_b1/loader_exact_reuse.json",
+    "sha256": "fd6a1f6a70612faf86f9787e446fc16e6ac22ecf6dfb8a438eaf62b27b921559",
+    "bytes": 2717
+  },
+  "independent_models": {
+    "fresh_contexts": 16,
+    "genuine_OV013_helper_reused": 1,
+    "prior_loader": 1,
+    "extra_native_dispatch_table_owner": 1,
+    "total": 19
+  },
+  "original_images": [
+    {
+      "path": "build/research/names/naming-pass1/unit_extra_03_rom/main.bin",
+      "sha256": "35c0a8507eb0ec8fc8b0b91796fe5ace0f49fc6a743d8d355060ad0138434330",
+      "bytes": 1173728
+    },
+    {
+      "path": "build/research/names/naming-pass1/unit_extra_03_rom/ov007.bin",
+      "sha256": "02d44a06317e25631cad5ae9f20a7053da0d309b31664aa9dc6aeee472677e94",
+      "bytes": 63904
+    },
+    {
+      "path": "build/research/names/naming-pass1/unit_extra_03_rom/ov013.bin",
+      "sha256": "f3c20ccb1534e3e7db94506ae3d436b0a1b18b92ad01b1137f8addc97721d7e9",
+      "bytes": 21024
+    }
+  ],
+  "author_numeric_instruction_observations_replayed": 47,
+  "shared_original_sites": [
+    {
+      "site": 34266612,
+      "word": "0xeb021ea9",
+      "target": 34822304
+    },
+    {
+      "site": 34266688,
+      "word": "0xeb021e96",
+      "target": 34822304
+    },
+    {
+      "site": 34240868,
+      "word": "0xeb0237cd",
+      "target": 34822304
+    },
+    {
+      "site": 34241148,
+      "word": "0xeb023787",
+      "target": 34822304
+    },
+    {
+      "site": 34241400,
+      "word": "0xeb023748",
+      "target": 34822304
+    },
+    {
+      "site": 34241632,
+      "word": "0xeb02370e",
+      "target": 34822304
+    }
+  ],
+  "native_dispatch_table": {
+    "owner": "data_02119d20",
+    "base": 34708768,
+    "configured_bytes": 1104,
+    "dispatcher_source": {
+      "path": "src/main/func_0206c69c.c",
+      "sha256": "82736c5cc924d4043fff9fc240333d820f514e291714237a4a12b56338956e2d",
+      "bytes": 338
+    },
+    "passed_count": 138,
+    "records": [
+      {
+        "record_site": 34709656,
+        "descriptor_word": "0x0000017c",
+        "function_word_site": 34709660,
+        "function_word": "0x0206b700",
+        "target": "func_0206b700",
+        "offset_from_table": 888
+      },
+      {
+        "record_site": 34709832,
+        "descriptor_word": "0x00000192",
+        "function_word_site": 34709836,
+        "function_word": "0x0206c370",
+        "target": "func_0206c370",
+        "offset_from_table": 1064
+      }
+    ],
+    "script_order_proved": false
+  },
+  "mode_route": [
+    "func_0206b700 polls func_020ac120; wrapper passes literal2 to func_020abb60.",
+    "Builder selected setup branch writes mode2 at data02130510+6d6, builds category7 list and list phase7.",
+    "Shared draw route scene2/sub0 reaches aa964 state7\u21926fd4, whose four helper calls require raw mode2.",
+    "Separate native handler6c370 calls add1c and stores return+208; both shared calls require mode2."
+  ],
+  "ABI": {
+    "existing_OV007": "one u32 value predicate over six slots in each other entry; null/zero and selected-entry exclusion remain exact.",
+    "distinct_OV013": "two-argument callback/channel wrapper to WM_MeasureChannel; remains anonymous and unmodified.",
+    "unchanged_prototype": true,
+    "unchanged_argument_return_control": true
+  },
+  "exact_source_edits": [
+    {
+      "offset": 272,
+      "line": 7,
+      "old": "func_ov013_021358a0",
+      "new": "ClanPub_HasValueInOtherEntries",
+      "role": "extern declaration"
+    },
+    {
+      "offset": 1274,
+      "line": 52,
+      "old": "func_ov013_021358a0",
+      "new": "ClanPub_HasValueInOtherEntries",
+      "role": "call expression"
+    },
+    {
+      "offset": 1541,
+      "line": 64,
+      "old": "func_ov013_021358a0",
+      "new": "ClanPub_HasValueInOtherEntries",
+      "role": "call expression"
+    }
+  ],
+  "original": {
+    "path": "src/main/func_020add1c.c",
+    "sha256": "59c9522fbb6b5301cdbd36e70107d4155f50dd4ceeabbb9465ec4526b5613bc3",
+    "bytes": 1728
+  },
+  "candidate_sha256": "e1aa1b40446dc8b6c8c314c362b26a3e10addf7184c5730c449c8f2bfe98970b",
+  "strict_fullfile_inverse": true,
+  "Root_scratch": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_candidate_01/receipt.json",
+    "sha256": "83a7567c25cd00da11fa09da80a34f3d0f80e2d18f747477731812762baf4cb8",
+    "bytes": 1260
+  },
+  "Root_match_log": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_candidate_01/match.log",
+    "sha256": "3cf02f6c2c1f709cde6b652fd7cb0289fa11daf7b5bf5bf1010c450620ed3f52",
+    "bytes": 34
+  },
+  "actual_native_check_owned_by_Root": true,
+  "unchanged_main_relocations": {
+    "path": "config/usa/arm9/relocs.txt",
+    "sha256": "00323a2c466472c0ab9675a6b6ce432299be8da43a360305f9def9285b3f53f2",
+    "bytes": 1805378
+  },
+  "all_current_old_label_source_refs": [
+    {
+      "source": {
+        "path": "src/ov013/WH_StateInMeasureChannel.c",
+        "sha256": "89a211b5ecf0cf91ed30ee1b2baf69d8efa736b7961c8c2f8db47c4aa4d5b7f7",
+        "bytes": 679
+      },
+      "offsets": [
+        140,
+        626
+      ],
+      "remaining_after_correction": 2
+    },
+    {
+      "source": {
+        "path": "src/ov013/func_ov013_021358a0.c",
+        "sha256": "e60958a775706f1ab326ae427a24dc7ce9556ee9f33c22e7283cb84b30e62a46",
+        "bytes": 183
+      },
+      "offsets": [
+        92
+      ],
+      "remaining_after_correction": 1
+    },
+    {
+      "source": {
+        "path": "src/main/func_020add1c.c",
+        "sha256": "59c9522fbb6b5301cdbd36e70107d4155f50dd4ceeabbb9465ec4526b5613bc3",
+        "bytes": 1728
+      },
+      "offsets": [
+        272,
+        1274,
+        1541
+      ],
+      "remaining_after_correction": 0
+    }
+  ],
+  "genuine_OV013_tokens_remaining": 3,
+  "four_other_calls_unchanged": true,
+  "required_bounded_assumptions": [
+    "The source qualification describes the inspected normal ClanPub mode2 route with the expected scene task initialization and script/menu sequencing. Neither presence of two dispatch-table records nor a static call graph proves every dynamic script sequence invokes setup before selection.",
+    "When func_020abb60 reaches its list-setup branch for requested mode2, it writes +0x6d6=2 and list phase7. Early returns/default state paths need not perform that write; a call to its literal2 wrapper is not itself an unconditional mode2 assignment.",
+    "Relevant scene tasks request slot7 from two original u32 constants and later explicitly unload. This does not prove memory is always overlay7: Overlay_LoadSlot can skip a cached ID, ignores FS_LoadOverlay success, and external/reentrant overlay swaps are not excluded by this bounded cohort.",
+    "func_020add1c checks raw +0x6d6==2 before its two shared calls but does not check active overlay ID or protect arbitrary entry, stale/global mode writes, foreign calls or reentry. No runtime guard or behavior repair is being added.",
+    "Raw overlays(7,13) relocation ambiguity is retained. Existing OV007 value-filter body and known mode2 context support its source label here; matching numerical addresses alone never establish owner identity."
+  ],
+  "unqualified_all_runtime_inference_refused": true,
+  "old_Pack004_hold_unchanged": true,
+  "new_OV013_alias_or_registry_canonical_append_authorized": false,
+  "peer_compiler_native_Git_cache_production_actions": 0
+}

@@ -1,0 +1,34 @@
+{
+  "status": "FROZEN_AUTHOR_BOUNDED_THREE_TOKEN_SOURCE_QUALIFICATION_PENDING_INDEPENDENT_SEMANTIC_REVIEW",
+  "proposal": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_context/author_sdk/source_correction.json",
+    "sha256": "0e9dd33d7d0bb226ecb4dc3d9b7b6dbbfc07d2c4c8485e5216a8a9e98a704da0",
+    "bytes": 3786
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_context/author_sdk/physical_route_proof.json",
+    "sha256": "b7be5acb867d07332f2ace8e935f9b07aa748ff9f9e6742e6cc86e5ebc400967",
+    "bytes": 26273
+  },
+  "requirements": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_context/author_sdk/requirements.json",
+    "sha256": "5fa7934e4a4a7dabe3556d36c0b4679ed61816a93773d0a7ebb12538b15833d1",
+    "bytes": 3024
+  },
+  "inventory": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_context/author_sdk/inventory.tsv",
+    "sha256": "661f3c5562cd912d10a2a03890c83691ffd453897361fd0e6554a6ef9d23d418",
+    "bytes": 5547
+  },
+  "inventory_entries": 28,
+  "native_complete_models": 17,
+  "exact_prior_loader_models": 1,
+  "shared_call_sites": 6,
+  "corrected_source_identifiers": 3,
+  "actual_Root_scratch": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_candidate_01/receipt.json",
+    "sha256": "83a7567c25cd00da11fa09da80a34f3d0f80e2d18f747477731812762baf4cb8",
+    "bytes": 1260
+  },
+  "author_native_compiler_Git_cache_production_changes": 0
+}

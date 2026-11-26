@@ -1,0 +1,34 @@
+{
+  "receipt_path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_script_route/receipt.json",
+  "receipt_sha256": "e68908a00444969b845aa94141cc3fe6c3daee1dedf778b55d38489d9e670af2",
+  "records": [
+    {
+      "owner": "func_020ac120",
+      "source_path": "src/main/func_020ac120.c",
+      "source_sha256": "bb5a391bc5a7e4c069af6c29276806f15d4bd422d1958d3552d439ee774691fe",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_script_route/func_020ac120.brief.txt",
+      "brief_sha256": "91836a068c818151a60091c517a8cd9437165274784e829b43d3f0e45bcfddf8",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "func_0206b700",
+      "source_path": "src/main/func_0206b700.c",
+      "source_sha256": "5831777e2976209e1968971b01b6951a3e040d8176880b2f9180bde397e594dc",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_script_route/func_0206b700.brief.txt",
+      "brief_sha256": "65aff01220064ed021ad0a4cc9870513923ca880d59e32f0318e25836e8ad7f6",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "func_ov007_02135648",
+      "source_path": "src/ov007/func_ov007_02135648.c",
+      "source_sha256": "9680134b65c68ac858003639c905cb8328dba98dd8b272c4a33f88b76988afbe",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_script_route/func_ov007_02135648.brief.txt",
+      "brief_sha256": "c5a3aff38dc7140a7c2e6098c77661f02ef7c9d10990a0d4718b965a3015a5d4",
+      "exit_code": 0,
+      "matched": true
+    }
+  ],
+  "all3_current_native_source_pins_verified_before_body_read": true
+}

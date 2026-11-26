@@ -1,0 +1,29 @@
+{
+  "status": "ACTUAL_ORIGINAL_MATCH_FOR_THREE_IDENTIFIER_SCRATCH_ONLY",
+  "stage_head": "ac6101cf8dc116859925c7103098744f492c5e7e",
+  "source": "src/main/func_020add1c.c",
+  "source_sha256": "59c9522fbb6b5301cdbd36e70107d4155f50dd4ceeabbb9465ec4526b5613bc3",
+  "source_authority_sha256": "6e23e935a86a42573169f3bc99c17644807b0d3b55162cc1e4a26d907d2a9333",
+  "candidate": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_candidate_01/func_020add1c.c",
+  "candidate_sha256": "e1aa1b40446dc8b6c8c314c362b26a3e10addf7184c5730c449c8f2bfe98970b",
+  "old_identifier": "func_ov013_021358a0",
+  "new_identifier": "ClanPub_HasValueInOtherEntries",
+  "byte_offsets": [
+    272,
+    1274,
+    1541
+  ],
+  "source_lines": [
+    7,
+    52,
+    64
+  ],
+  "unchanged_relocations_sha256": "00323a2c466472c0ab9675a6b6ce432299be8da43a360305f9def9285b3f53f2",
+  "ambiguous_config_relocations": [
+    "from:0x020addf4 kind:arm_call to:0x021358a0 module:overlays(7,13)",
+    "from:0x020ade40 kind:arm_call to:0x021358a0 module:overlays(7,13)"
+  ],
+  "actual_check_exit": 0,
+  "actual_check_log_sha256": "3cf02f6c2c1f709cde6b652fd7cb0289fa11daf7b5bf5bf1010c450620ed3f52",
+  "production_source_unchanged": true
+}

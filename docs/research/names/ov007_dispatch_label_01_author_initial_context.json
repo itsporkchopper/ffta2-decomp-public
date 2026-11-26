@@ -1,0 +1,234 @@
+{
+  "status": "EXACT6_PHYSICAL_BL_SITES_WITH_TWO_QUALIFIED_DESTINATIONS_EACH",
+  "models": {
+    "func_020add1c": {
+      "module": "main",
+      "address": 34266396,
+      "bytes": 360,
+      "original_envelope_sha256": "a21884c62acf41a7df89e7b72101ff175952cbb001e8517c92ed88388e691b56",
+      "incoming": [
+        {
+          "source": "func_0206c370",
+          "module": "main",
+          "site": 33997688,
+          "kind": "arm_call",
+          "ambiguous": false
+        }
+      ],
+      "shared_calls": [
+        {
+          "site": 34266612,
+          "word": "0xeb021ea9",
+          "target": "ClanPub_HasValueInOtherEntries",
+          "target_module": "ov007",
+          "ambiguous": true
+        },
+        {
+          "site": 34266612,
+          "word": "0xeb021ea9",
+          "target": "func_ov013_021358a0",
+          "target_module": "ov013",
+          "ambiguous": true
+        },
+        {
+          "site": 34266688,
+          "word": "0xeb021e96",
+          "target": "ClanPub_HasValueInOtherEntries",
+          "target_module": "ov007",
+          "ambiguous": true
+        },
+        {
+          "site": 34266688,
+          "word": "0xeb021e96",
+          "target": "func_ov013_021358a0",
+          "target_module": "ov013",
+          "ambiguous": true
+        }
+      ]
+    },
+    "func_020a6fd4": {
+      "module": "main",
+      "address": 34238420,
+      "bytes": 5520,
+      "original_envelope_sha256": "8d4449aacd6a9040c5047a935f0577c624e7128a2a8af2e378515c1768268a75",
+      "incoming": [
+        {
+          "source": "func_020aa964",
+          "module": "main",
+          "site": 34255868,
+          "kind": "arm_call",
+          "ambiguous": false
+        }
+      ],
+      "shared_calls": [
+        {
+          "site": 34240868,
+          "word": "0xeb0237cd",
+          "target": "ClanPub_HasValueInOtherEntries",
+          "target_module": "ov007",
+          "ambiguous": true
+        },
+        {
+          "site": 34240868,
+          "word": "0xeb0237cd",
+          "target": "func_ov013_021358a0",
+          "target_module": "ov013",
+          "ambiguous": true
+        },
+        {
+          "site": 34241148,
+          "word": "0xeb023787",
+          "target": "ClanPub_HasValueInOtherEntries",
+          "target_module": "ov007",
+          "ambiguous": true
+        },
+        {
+          "site": 34241148,
+          "word": "0xeb023787",
+          "target": "func_ov013_021358a0",
+          "target_module": "ov013",
+          "ambiguous": true
+        },
+        {
+          "site": 34241400,
+          "word": "0xeb023748",
+          "target": "ClanPub_HasValueInOtherEntries",
+          "target_module": "ov007",
+          "ambiguous": true
+        },
+        {
+          "site": 34241400,
+          "word": "0xeb023748",
+          "target": "func_ov013_021358a0",
+          "target_module": "ov013",
+          "ambiguous": true
+        },
+        {
+          "site": 34241632,
+          "word": "0xeb02370e",
+          "target": "ClanPub_HasValueInOtherEntries",
+          "target_module": "ov007",
+          "ambiguous": true
+        },
+        {
+          "site": 34241632,
+          "word": "0xeb02370e",
+          "target": "func_ov013_021358a0",
+          "target_module": "ov013",
+          "ambiguous": true
+        }
+      ]
+    },
+    "ClanPub_HasValueInOtherEntries": {
+      "module": "ov007",
+      "address": 34822304,
+      "bytes": 136,
+      "original_envelope_sha256": "6b3b7bd703e6344ad4879ead832e808c2448043b07e75aba2447c14fca977d20",
+      "incoming": [
+        {
+          "source": "func_020a6fd4",
+          "module": "main",
+          "site": 34240868,
+          "kind": "arm_call",
+          "ambiguous": true
+        },
+        {
+          "source": "func_020a6fd4",
+          "module": "main",
+          "site": 34241148,
+          "kind": "arm_call",
+          "ambiguous": true
+        },
+        {
+          "source": "func_020a6fd4",
+          "module": "main",
+          "site": 34241400,
+          "kind": "arm_call",
+          "ambiguous": true
+        },
+        {
+          "source": "func_020a6fd4",
+          "module": "main",
+          "site": 34241632,
+          "kind": "arm_call",
+          "ambiguous": true
+        },
+        {
+          "source": "func_020add1c",
+          "module": "main",
+          "site": 34266612,
+          "kind": "arm_call",
+          "ambiguous": true
+        },
+        {
+          "source": "func_020add1c",
+          "module": "main",
+          "site": 34266688,
+          "kind": "arm_call",
+          "ambiguous": true
+        }
+      ],
+      "shared_calls": []
+    },
+    "func_ov013_021358a0": {
+      "module": "ov013",
+      "address": 34822304,
+      "bytes": 32,
+      "original_envelope_sha256": "edf7e4282864a1250a320edac72af65e9b12bb74f9e587c4e42e274eeefc5b2f",
+      "incoming": [
+        {
+          "source": "func_020a6fd4",
+          "module": "main",
+          "site": 34240868,
+          "kind": "arm_call",
+          "ambiguous": true
+        },
+        {
+          "source": "func_020a6fd4",
+          "module": "main",
+          "site": 34241148,
+          "kind": "arm_call",
+          "ambiguous": true
+        },
+        {
+          "source": "func_020a6fd4",
+          "module": "main",
+          "site": 34241400,
+          "kind": "arm_call",
+          "ambiguous": true
+        },
+        {
+          "source": "func_020a6fd4",
+          "module": "main",
+          "site": 34241632,
+          "kind": "arm_call",
+          "ambiguous": true
+        },
+        {
+          "source": "func_020add1c",
+          "module": "main",
+          "site": 34266612,
+          "kind": "arm_call",
+          "ambiguous": true
+        },
+        {
+          "source": "func_020add1c",
+          "module": "main",
+          "site": 34266688,
+          "kind": "arm_call",
+          "ambiguous": true
+        },
+        {
+          "source": "WH_StateInMeasureChannel",
+          "module": "ov013",
+          "site": 34822104,
+          "kind": "arm_call",
+          "ambiguous": false
+        }
+      ],
+      "shared_calls": []
+    }
+  },
+  "initial_semantic_limit": "Both current main bodies gate shared calls by data02130510+6d6==2;neither itself loads an overlay. Await certified upstream control contexts before proposing source correction.",
+  "candidate_source_written": false
+}

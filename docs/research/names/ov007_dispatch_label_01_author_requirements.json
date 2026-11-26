@@ -1,0 +1,57 @@
+{
+  "status": "AUTHOR_REQUIRES_EXACT_BOUNDED_SOURCE_CORRECTION_RECORDS",
+  "exact_copies": [
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_context/author_sdk/input_pins.json",
+      "sha256": "b8c604ff3fa99011b3ce218016ec232b2619ae1c7dbfb2e234be858c1abce3dc",
+      "bytes": 2562
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_context/author_sdk/six_current_pins.json",
+      "sha256": "7899307500e24af59d1967dcaa66f6caa40794904350b2e779e05bb75d4af001",
+      "bytes": 3251
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_context/author_sdk/mode_loader_pins.json",
+      "sha256": "f325f116bfa914141b8d213aa3d9a226baa3c1727bed005f70e19502f2434365",
+      "bytes": 2269
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_context/author_sdk/script_route_pins.json",
+      "sha256": "7e4959da22c69219c1756f8d7d6ac21ba2ac0841cd97b8229ead9c89571273fd",
+      "bytes": 1801
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_context/author_sdk/initial_context.json",
+      "sha256": "a2289c1c738af2d1a7467fbaa9082e688c07bcb2d2bf136b8191c51ab8e7f361",
+      "bytes": 6321
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_context/author_sdk/physical_route_proof.json",
+      "sha256": "b7be5acb867d07332f2ace8e935f9b07aa748ff9f9e6742e6cc86e5ebc400967",
+      "bytes": 26273
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_context/author_sdk/source_correction.json",
+      "sha256": "0e9dd33d7d0bb226ecb4dc3d9b7b6dbbfc07d2c4c8485e5216a8a9e98a704da0",
+      "bytes": 3786
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_context/author_sdk/report.md",
+      "sha256": "3579ae7878d47096ecc702860a6c4317067d331a2ab8a9b26e18bec10a6ef662",
+      "bytes": 1589
+    }
+  ],
+  "Root_mechanical_witness": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_candidate_01/receipt.json",
+    "sha256": "83a7567c25cd00da11fa09da80a34f3d0f80e2d18f747477731812762baf4cb8",
+    "bytes": 1260
+  },
+  "constraints": [
+    "Only source/main/add1c three identifiers272,1274,1541;exact original59c9522f and candidatee1aa1b40 full hashes govern.",
+    "No global alias record mapping distinct OV013 owner to existing OV007 owner.",
+    "Keep six ambiguous relocation rows unchanged and all genuine OV013 owner/caller source refs exact.",
+    "Retain old measurement-helper research hold;only later independently approved actual correction/native/ROM gate can satisfy its prerequisite.",
+    "Preserve bounded intended mode2 route and unchecked loader-result limitation;do not relabel this as an arbitrary-entry runtime overlay invariant."
+  ]
+}

@@ -659,3 +659,12 @@ retained two holds, including the shared-address overlay-7 calls. The
 The [fourth wireless naming ROM gate](ov013_wireless_names_04_full_gate.json)
 passed at `6b953517`. The rebuilt ROM was byte-identical, with 19 source
 hashes, 13 function extents, and 411 data exports verified.
+
+The two mode-2 calls in the main ClanPub dispatcher now use
+`ClanPub_HasValueInOtherEntries`. The same spelling is used for the
+declaration. Both shared relocations still refer to overlays 7 and 13.
+The qualification covers the inspected normal slot-7 route and records
+the unresolved arbitrary-entry and loader-failure cases. See the
+[original route evidence](ov007_dispatch_label_01_author_physical_route_proof.json),
+[independent review](ov007_dispatch_label_01_peer_verdict.json), and
+[application receipt](ov007_dispatch_label_01_root_apply_receipt.json).

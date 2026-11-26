@@ -1,0 +1,74 @@
+{
+  "decision": "REQUIRED_WITH_BOUNDED_APPROVAL",
+  "required_exact": [
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_context/author_sdk/final_metadata.json",
+      "sha256": "9de5f90210d430a6f052c5c870a93fe99209b7f7b15d33809175e2c8c33de5e2",
+      "bytes": 1603
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_context/author_sdk/source_correction.json",
+      "sha256": "0e9dd33d7d0bb226ecb4dc3d9b7b6dbbfc07d2c4c8485e5216a8a9e98a704da0",
+      "bytes": 3786
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_context/author_sdk/physical_route_proof.json",
+      "sha256": "b7be5acb867d07332f2ace8e935f9b07aa748ff9f9e6742e6cc86e5ebc400967",
+      "bytes": 26273
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_context/author_sdk/requirements.json",
+      "sha256": "5fa7934e4a4a7dabe3556d36c0b4679ed61816a93773d0a7ebb12538b15833d1",
+      "bytes": 3024
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_context/author_sdk/inventory.tsv",
+      "sha256": "661f3c5562cd912d10a2a03890c83691ffd453897361fd0e6554a6ef9d23d418",
+      "bytes": 5547
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_candidate_01/receipt.json",
+      "sha256": "83a7567c25cd00da11fa09da80a34f3d0f80e2d18f747477731812762baf4cb8",
+      "bytes": 1260
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_candidate_01/match.log",
+      "sha256": "3cf02f6c2c1f709cde6b652fd7cb0289fa11daf7b5bf5bf1010c450620ed3f52",
+      "bytes": 34
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_context/independent_b1/proofs.json",
+      "sha256": "782bad66ab1392ec054424910eae8a4b2df2c416c5478b11d104f57cbb967ef4",
+      "bytes": 9386
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_context/independent_b1/initial_capture.json",
+      "sha256": "055906e066c0ef0b34b1cc036fa445706e71ef95632f8b0d17d3efec490a3344",
+      "bytes": 22079
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_context/independent_b1/loader_exact_reuse.json",
+      "sha256": "fd6a1f6a70612faf86f9787e446fc16e6ac22ecf6dfb8a438eaf62b27b921559",
+      "bytes": 2717
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_context/independent_b1/native_dispatcher_exact_reuse.json",
+      "sha256": "3e34377d96f93c61c049f0c203221a22b3d5c546d15ccdc2aaad0b9e6f24864a",
+      "bytes": 752
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_context/independent_b1/report.md",
+      "sha256": "ff66a587734d818f77a44192ce16aaaadd9a1a8277524e923f978788b0222968",
+      "bytes": 2061
+    }
+  ],
+  "bounded_assumptions": [
+    "The source qualification describes the inspected normal ClanPub mode2 route with the expected scene task initialization and script/menu sequencing. Neither presence of two dispatch-table records nor a static call graph proves every dynamic script sequence invokes setup before selection.",
+    "When func_020abb60 reaches its list-setup branch for requested mode2, it writes +0x6d6=2 and list phase7. Early returns/default state paths need not perform that write; a call to its literal2 wrapper is not itself an unconditional mode2 assignment.",
+    "Relevant scene tasks request slot7 from two original u32 constants and later explicitly unload. This does not prove memory is always overlay7: Overlay_LoadSlot can skip a cached ID, ignores FS_LoadOverlay success, and external/reentrant overlay swaps are not excluded by this bounded cohort.",
+    "func_020add1c checks raw +0x6d6==2 before its two shared calls but does not check active overlay ID or protect arbitrary entry, stale/global mode writes, foreign calls or reentry. No runtime guard or behavior repair is being added.",
+    "Raw overlays(7,13) relocation ambiguity is retained. Existing OV007 value-filter body and known mode2 context support its source label here; matching numerical addresses alone never establish owner identity."
+  ],
+  "application": "Root may apply exactly the source_correction three identifiers after exact old-source guard,then must retain actual native/full-ROM proof. No new OV013 alias before a separate reviewed role/proposal and prerequisite clearance.",
+  "historical_policy": "Preserve original research hold75b085c4 and frozen Pack004 table/holds; this verdict is not an additive global-name acceptance."
+}

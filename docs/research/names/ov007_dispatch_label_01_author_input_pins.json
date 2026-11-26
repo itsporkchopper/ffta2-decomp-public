@@ -1,0 +1,49 @@
+{
+  "status": "PASS3_CURRENT_CONTEXTS_PLUS_DISTINCT_OV013_OWNER_NATIVE_SOURCE_PINS",
+  "context_receipt": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_context/receipt.json",
+    "sha256": "6e23e935a86a42573169f3bc99c17644807b0d3b55162cc1e4a26d907d2a9333"
+  },
+  "context_records": [
+    {
+      "owner": "func_020add1c",
+      "source_path": "src/main/func_020add1c.c",
+      "source_sha256": "59c9522fbb6b5301cdbd36e70107d4155f50dd4ceeabbb9465ec4526b5613bc3",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_context/func_020add1c.brief.txt",
+      "brief_sha256": "dddba2cc8e4bfe95ff5aa97008778f0baa4ad6db55f220cb17280b010cf28bc9",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "func_020a6fd4",
+      "source_path": "src/main/func_020a6fd4.c",
+      "source_sha256": "1e9424bbe95a319a0875b90e3f2a9e6898f3606c073a427b36593ce841af9c27",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_context/func_020a6fd4.brief.txt",
+      "brief_sha256": "b17f10bd9e669566f41ef891e58bb84946ed3c6e7e0ec57408b071677758d03f",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "ClanPub_HasValueInOtherEntries",
+      "source_path": "src/ov007/ClanPub_HasValueInOtherEntries.c",
+      "source_sha256": "874261ac5bc576239ef0a973d7a22024d3be9677bd1465b2740c1f9547ed2b5d",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_context/ClanPub_HasValueInOtherEntries.brief.txt",
+      "brief_sha256": "b7f59b4a4627eef4d4fe7d352242aa4ae951151cdb185516f3b342ce7b638a39",
+      "exit_code": 0,
+      "matched": true
+    }
+  ],
+  "ov013_receipt": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/pack004_functions/receipt.json",
+    "sha256": "f2eff41fb8202db24c38a1608e2709042d4a562a57c3f412d0a6c41174fb280c"
+  },
+  "ov013_record": {
+    "owner": "func_ov013_021358a0",
+    "source_path": "src/ov013/func_ov013_021358a0.c",
+    "source_sha256": "e60958a775706f1ab326ae427a24dc7ce9556ee9f33c22e7283cb84b30e62a46",
+    "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_remaining_01/pack004_functions/func_ov013_021358a0.brief.txt",
+    "brief_sha256": "5d75936afc9e1e79d81de31447d13e321d6a320361f686fa5c3807291917541f",
+    "exit_code": 0,
+    "matched": true
+  }
+}

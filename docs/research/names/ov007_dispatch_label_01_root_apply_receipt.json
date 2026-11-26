@@ -1,0 +1,19 @@
+{
+  "head": "ac6101cf8dc116859925c7103098744f492c5e7e",
+  "exit_code": 0,
+  "sources": {
+    "src/main/func_020add1c.c": "e1aa1b40446dc8b6c8c314c362b26a3e10addf7184c5730c449c8f2bfe98970b"
+  },
+  "source_preimage_sha256": "59c9522fbb6b5301cdbd36e70107d4155f50dd4ceeabbb9465ec4526b5613bc3",
+  "identifier_offsets": [
+    272,
+    1274,
+    1541
+  ],
+  "author_proof_sha256": "0e9dd33d7d0bb226ecb4dc3d9b7b6dbbfc07d2c4c8485e5216a8a9e98a704da0",
+  "independent_verdict_sha256": "e465a734b2781385ce0f795035c1b9f13281d09f650203d8b396da1b018bb051",
+  "scratch_receipt_sha256": "83a7567c25cd00da11fa09da80a34f3d0f80e2d18f747477731812762baf4cb8",
+  "native_log_sha256": "3cf02f6c2c1f709cde6b652fd7cb0289fa11daf7b5bf5bf1010c450620ed3f52",
+  "unchanged_relocations_sha256": "00323a2c466472c0ab9675a6b6ce432299be8da43a360305f9def9285b3f53f2",
+  "remaining_OV013_source_references": 3
+}

@@ -1,0 +1,36 @@
+{
+  "decision": "PASS",
+  "scope": "BOUNDED_THREE_IDENTIFIER_MAIN_SOURCE_LABEL_QUALIFICATION_ONLY",
+  "author_metadata_sha256": "9de5f90210d430a6f052c5c870a93fe99209b7f7b15d33809175e2c8c33de5e2",
+  "source_correction_sha256": "0e9dd33d7d0bb226ecb4dc3d9b7b6dbbfc07d2c4c8485e5216a8a9e98a704da0",
+  "Root_scratch_receipt_sha256": "83a7567c25cd00da11fa09da80a34f3d0f80e2d18f747477731812762baf4cb8",
+  "original_source_sha256": "59c9522fbb6b5301cdbd36e70107d4155f50dd4ceeabbb9465ec4526b5613bc3",
+  "candidate_sha256": "e1aa1b40446dc8b6c8c314c362b26a3e10addf7184c5730c449c8f2bfe98970b",
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_context/independent_b1/proofs.json",
+    "sha256": "782bad66ab1392ec054424910eae8a4b2df2c416c5478b11d104f57cbb967ef4",
+    "bytes": 9386
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_context/independent_b1/report.md",
+    "sha256": "ff66a587734d818f77a44192ce16aaaadd9a1a8277524e923f978788b0222968",
+    "bytes": 2061
+  },
+  "requirements": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_context/independent_b1/requirements.json",
+    "sha256": "9fd42df40f26f9801d643fc7d60df5222f1851de756906ae384b037bd8ce98e7",
+    "bytes": 4842
+  },
+  "required_runtime_qualification": "Only inspected normal mode2/slot7 loader-bracketed ClanPub routing; successful loading,arbitrary-entry exclusion,global state integrity and dynamic script order are not universally proved. No active-overlay guard exists in add1c. No guard or behavior change is added.",
+  "unqualified_runtime_invariant_approved": false,
+  "three_offsets": [
+    272,
+    1274,
+    1541
+  ],
+  "source_edits": 3,
+  "config_or_registry_canonical_changes": 0,
+  "old_Pack004_hold_retained": true,
+  "OV013_global_alias_approved": false,
+  "peer_compiler_native_production_actions": 0
+}

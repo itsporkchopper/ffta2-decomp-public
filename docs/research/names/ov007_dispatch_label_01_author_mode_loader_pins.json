@@ -1,0 +1,43 @@
+{
+  "receipt_path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_mode_loader/receipt.json",
+  "receipt_sha256": "dfa8da2ebcd89571bc1eb978fba6e3a19ce79402b6e187cd4734b91bb206a3c1",
+  "records": [
+    {
+      "owner": "func_020abb60",
+      "source_path": "src/main/func_020abb60.c",
+      "source_sha256": "cb63154aeb55a86df835e4032dae8f8d7491d7c13b9fc85faf836e0c726b74bf",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_mode_loader/func_020abb60.brief.txt",
+      "brief_sha256": "da493809f1436d712ae5f509fa4083486bcb25c485520465babc36b895bca9d6",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "func_020f87d0",
+      "source_path": "src/main/func_020f87d0.c",
+      "source_sha256": "9ddab9dd5a1139ce455aeaa79b68792523dc236555818860cfc2a76175c3e4c3",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_mode_loader/func_020f87d0.brief.txt",
+      "brief_sha256": "41be2cbd07aba075c7f95abd2f02cdd265ae0e63fa24caea3ccf83d4365f11e3",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "func_02106558",
+      "source_path": "src/main/func_02106558.c",
+      "source_sha256": "f1d694d1645aff5a5812f277f71f3e38402e371bc24073cd59de5bd01ee7bf15",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_mode_loader/func_02106558.brief.txt",
+      "brief_sha256": "2bcd06c17e999ce735c35fb8f7245a1c3be5df77979778681fcbdbd400f0d55e",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "func_02088ebc",
+      "source_path": "src/main/func_02088ebc.c",
+      "source_sha256": "543e1747cab8006cdc52012d01279cdf4419830ab19b6b1738fa51bfeafc9d41",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_mode_loader/func_02088ebc.brief.txt",
+      "brief_sha256": "66873fa625b7e60b58e11dda308a95d18a8b7095819974ea74a26a1c9dcbc556",
+      "exit_code": 0,
+      "matched": true
+    }
+  ],
+  "all4_current_native_source_pins_verified_before_body_read": true
+}

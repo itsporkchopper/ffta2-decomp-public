@@ -1,0 +1,109 @@
+{
+  "status": "SUPPORTED_THREE_IDENTIFIER_SOURCE_QUALIFICATION_REQUIRES_INDEPENDENT_REVIEW",
+  "source": {
+    "path": "src/main/func_020add1c.c",
+    "sha256": "59c9522fbb6b5301cdbd36e70107d4155f50dd4ceeabbb9465ec4526b5613bc3",
+    "bytes": 1728
+  },
+  "old_identifier": "func_ov013_021358a0",
+  "new_existing_identifier": "ClanPub_HasValueInOtherEntries",
+  "edits": [
+    {
+      "offset": 272,
+      "line": 7,
+      "old": "func_ov013_021358a0",
+      "new": "ClanPub_HasValueInOtherEntries",
+      "role": "extern declaration"
+    },
+    {
+      "offset": 1274,
+      "line": 52,
+      "old": "func_ov013_021358a0",
+      "new": "ClanPub_HasValueInOtherEntries",
+      "role": "call expression"
+    },
+    {
+      "offset": 1541,
+      "line": 64,
+      "old": "func_ov013_021358a0",
+      "new": "ClanPub_HasValueInOtherEntries",
+      "role": "call expression"
+    }
+  ],
+  "candidate_bytes": 1761,
+  "candidate_sha256": "e1aa1b40446dc8b6c8c314c362b26a3e10addf7184c5730c449c8f2bfe98970b",
+  "in_memory_inverse_exact": true,
+  "author_candidate_source_written": false,
+  "Root_independent_scratch_native_witness": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_candidate_01/receipt.json",
+    "sha256": "83a7567c25cd00da11fa09da80a34f3d0f80e2d18f747477731812762baf4cb8",
+    "bytes": 1260
+  },
+  "four_already_labelled_calls_source": {
+    "path": "src/main/func_020a6fd4.c",
+    "sha256": "1e9424bbe95a319a0875b90e3f2a9e6898f3606c073a427b36593ce841af9c27",
+    "bytes": 18289
+  },
+  "four_already_labelled_calls_unchanged": true,
+  "other_all_bytes_prototypes_ABI_macros_behavior_fixed": true,
+  "raw_qualified_relocations": [
+    "from:0x020addf4 kind:arm_call to:0x021358a0 module:overlays(7,13)",
+    "from:0x020ade40 kind:arm_call to:0x021358a0 module:overlays(7,13)"
+  ],
+  "main_relocations_pin": {
+    "path": "config/usa/arm9/relocs.txt",
+    "sha256": "00323a2c466472c0ab9675a6b6ce432299be8da43a360305f9def9285b3f53f2",
+    "bytes": 1805378
+  },
+  "genuine_OV013_refs_after_correction": [
+    {
+      "source": {
+        "path": "src/main/func_020add1c.c",
+        "sha256": "59c9522fbb6b5301cdbd36e70107d4155f50dd4ceeabbb9465ec4526b5613bc3",
+        "bytes": 1728
+      },
+      "offsets": [
+        272,
+        1274,
+        1541
+      ],
+      "remaining_after_bounded_correction": 0
+    },
+    {
+      "source": {
+        "path": "src/ov013/WH_StateInMeasureChannel.c",
+        "sha256": "89a211b5ecf0cf91ed30ee1b2baf69d8efa736b7961c8c2f8db47c4aa4d5b7f7",
+        "bytes": 679
+      },
+      "offsets": [
+        140,
+        626
+      ],
+      "remaining_after_bounded_correction": 2
+    },
+    {
+      "source": {
+        "path": "src/ov013/func_ov013_021358a0.c",
+        "sha256": "e60958a775706f1ab326ae427a24dc7ce9556ee9f33c22e7283cb84b30e62a46",
+        "bytes": 183
+      },
+      "offsets": [
+        92
+      ],
+      "remaining_after_bounded_correction": 1
+    }
+  ],
+  "genuine_remaining_OV013_identifier_tokens": 3,
+  "prior_hold_retained": {
+    "file": {
+      "path": "docs/research/names/ov013_wireless_2026-11-25.tsv",
+      "sha256": "ea960313409577d663f90d4d2065d58c9796367ab24ae5babed89cef89553e25",
+      "bytes": 35930
+    },
+    "line": 106,
+    "row": "func\tfunc_ov013_021358a0\t\tdrop\tReturns WM_MeasureChannel(callback, 3, 17, channel, 30), wh.c's measure helper (WirelessManager_RequestChannelMeasurement fits), but src/main/func_020add1c.c declares this symbol for its one-argument overlays(7,13) call that is ov007 ClanPub_HasValueInOtherEntries, so repoint that extern before naming it.",
+    "row_sha256": "75b085c4ad37699a92f7f25ba764127681bf87059459467d78acb2da59ad73c6"
+  },
+  "global_function_alias_registry_or_canonical_append": false,
+  "OV013_name_revival_approval": false
+}
