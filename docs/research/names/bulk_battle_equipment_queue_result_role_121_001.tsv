@@ -1,0 +1,1 @@
+func	func_0207631c	BattleResult_HasEquipmentRecoveryUse	keep	Original metadata bit 0x80 is set after recording equipment recovery use, scanned at +0x28 on 0x2c stride and carried to queued bit one so cancellation resets that recorded use without asserting completed recovery.

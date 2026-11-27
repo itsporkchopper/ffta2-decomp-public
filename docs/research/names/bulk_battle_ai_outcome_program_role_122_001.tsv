@@ -1,0 +1,1 @@
+func	func_020c66d8	BattleResult_HasDispelOperationOutcome	keep	Original operations 0x1f and 0x23 return first-word 0x400 after mapped flag-clear paths independently linked to the dispel ability label, and this 0x2c-stride scanner feeds the guarded AI zero-hit exclusion without proving any flag was removed.

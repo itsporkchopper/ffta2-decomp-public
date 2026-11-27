@@ -1,0 +1,17 @@
+field	EfxPool_TryReleaseInstance|field:O.b1ef|b1ef	attachmentCount	keep	Original instance creation narrows the initial attachment-data count into +0x1ef and release advances its separate byte until it equals that count.
+field	EfxPool_TryReleaseInstance|field:O.b1f4|b1f4	releaseDeferralCallsRemaining	keep	The original decrements this unsigned byte once per release call and returns zero while deferral was nonzero without proving any time unit.
+type	EfxPool_TryReleaseInstance|type|O	EfxPoolInstanceReleasePrefixView	keep	The private instance prefix exposes the count and release-call deferral fields while retaining intervening raw bytes.
+type	EfxPool_TryReleaseInstance|type|A	EfxPoolReleaseResourceGroup	keep	The forward-declared tag is used only for the resource-group pointer passed to the original release receiver and adds no storage definition.
+field	EfxPool_TryReleaseInstance|field:N.w0|w0	handle	keep	The original masks the packed handle with 0xf000003f on release while pool lookup compares its complete stored value.
+field	EfxPool_TryReleaseInstance|field:N.w4|w4	resourceGroup	keep	The original passes this entry pointer to Efx_ReleaseResourceGroup before returning the entry to the free list.
+field	EfxPool_TryReleaseInstance|field:N.o|o	instance	keep	The original matches this pointer against the requested instance and clears it after resource release.
+field	EfxPool_TryReleaseInstance|field:N.h14|h14	resourceId	keep	The original request creator stores the resource ID halfword at entry+0x14 and instance creation reads it for resource-specific handling.
+type	EfxPool_TryReleaseInstance|type|N	EfxPoolReleaseEntryView	keep	The private entry view retains the original handle, group and instance pointers, resource ID and links without classifying unrelated words.
+field	EfxPool_TryReleaseInstance|field:G.t|t	entries	keep	The original initializer clears and links sixteen entries with the exact declared 0x28-byte stride.
+field	EfxPool_TryReleaseInstance|field:G.first|first	activeHead	keep	The original traverses from this active head and replaces it with the successor when removing an entry without a predecessor.
+field	EfxPool_TryReleaseInstance|field:G.last|last	activeTail	keep	The original replaces this active tail with the predecessor when removing an entry without a successor.
+field	EfxPool_TryReleaseInstance|field:G.free|free	freeHead	keep	The original prepends released entries here and updates the former free head predecessor link.
+type	EfxPool_TryReleaseInstance|type|G	EfxPoolReleaseStatePrefixView	keep	The private pool prefix covers the sixteen entries and three list pointers without claiming later load-state storage.
+param	EfxPool_TryReleaseInstance|param:EfxPool_TryReleaseInstance|o	instance	keep	The original incoming instance supplies release deferral and count fields and selects every active entry with the same instance pointer.
+local	EfxPool_TryReleaseInstance|local:EfxPool_TryReleaseInstance:line40|n	entry	keep	The original traverses active entries through this local and releases each matching instance entry.
+local	EfxPool_TryReleaseInstance|local:EfxPool_TryReleaseInstance:line41|nx	nextEntry	keep	The original saves the active successor before unlinking the entry and reusing its next pointer for the free list.

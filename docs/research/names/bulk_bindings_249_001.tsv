@@ -1,0 +1,2 @@
+field	Efx_InitInstanceAndResourceState|field:G.h28|h28	fullUpdateTypeMask	keep	Original initialization writes 0xf to this halfword and the original updater tests bit typeIndex-minus-one to choose full processing versus its restricted update path.
+type	Efx_InitInstanceAndResourceState|type|G	EfxInstanceResourceInitializationView	keep	This private 0x58-byte aggregate initialization view preserves the original spanning clear and writes without merging global owners or classifying the retained raw fields.

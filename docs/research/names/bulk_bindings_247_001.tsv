@@ -1,0 +1,21 @@
+type	Efx_SetCurrentResourcePositionOffset|type|H	EfxResourceOffsetHandleBits	keep	The private handle view exposes only the original low-six-bit pool slot while retaining all other handle bits.
+field	Efx_SetCurrentResourcePositionOffset|field:H.idx|idx	slotIndex	keep	The original rejects extracted slot indices at least sixteen before addressing a 0x28-byte pool entry.
+type	Efx_SetCurrentResourcePositionOffset|type|P	EfxResourceOffsetInstanceAccessView	keep	The private instance view exposes three signed offset halfwords while retaining the surrounding bytes and raw control word.
+field	Efx_SetCurrentResourcePositionOffset|field:P.h21e|h21e	resourceOffsetWorldX	keep	The original field at +0x21e is added to the signed world X result before attachment projection.
+field	Efx_SetCurrentResourcePositionOffset|field:P.h220|h220	resourceOffsetWorldHeight	keep	The original field at +0x220 is added to the signed world height result before attachment projection.
+field	Efx_SetCurrentResourcePositionOffset|field:P.h222|h222	resourceOffsetWorldZ	keep	The original field at +0x222 is added to the signed world Z result before attachment projection.
+type	Efx_SetCurrentResourcePositionOffset|type|N	EfxResourceOffsetPoolEntryView	keep	The original lookup traverses exact 0x28-byte pool entries and this private view retains their unclassified words.
+field	Efx_SetCurrentResourcePositionOffset|field:N.w0|w0	handle	keep	The original requires the stored complete handle to equal the requested handle after checking its slot.
+field	Efx_SetCurrentResourcePositionOffset|field:N.w8|w8	instance	keep	The original pool constructor publishes the instance pointer at entry+8 and the offset accessor follows that exact pointer.
+type	Efx_SetCurrentResourcePositionOffset|type|G	EfxResourceOffsetPoolEntriesView	keep	The private table contains the original sixteen pool entries without assigning meaning to following storage.
+field	Efx_SetCurrentResourcePositionOffset|field:G.t|t	entries	keep	The original lookup indexes this sixteen-entry array at 0x28-byte strides and checks the complete handle word.
+field	Efx_SetCurrentResourcePositionOffset|field|w14	currentResourceHandle	keep	The original load-begin path stores its pooled request handle in this exact +0x14 word which the accessor uses unchanged.
+field	Efx_SetCurrentResourcePositionOffset|field|w80	currentResourceKind	keep	The original load-begin path stores the accepted kind in this exact +0x80 word and the accessor admits only kinds one and three.
+param	Efx_SetCurrentResourcePositionOffset|param:find|w	handle	keep	The inline lookup extracts the slot and compares the full stored word against this unchanged handle.
+local	Efx_SetCurrentResourcePositionOffset|local:find:line41|n	entry	keep	The lookup local selects a matching pool entry or the original null result for invalid or mismatched handles.
+local	Efx_SetCurrentResourcePositionOffset|local:find:line42|h	handleBits	keep	The local views the unchanged handle word only to read its low-six-bit index.
+param	Efx_SetCurrentResourcePositionOffset|param:Efx_SetCurrentResourcePositionOffset|a	worldOffsetX	keep	The original stores incoming r0 as the signed world X offset after the current-handle and kind gates.
+param	Efx_SetCurrentResourcePositionOffset|param:Efx_SetCurrentResourcePositionOffset|b	worldOffsetHeight	keep	The original stores incoming r1 as the signed world height offset after the current-handle and kind gates.
+param	Efx_SetCurrentResourcePositionOffset|param:Efx_SetCurrentResourcePositionOffset|c	worldOffsetZ	keep	The original stores incoming r2 as the signed world Z offset after the current-handle and kind gates.
+local	Efx_SetCurrentResourcePositionOffset|local:Efx_SetCurrentResourcePositionOffset:line56|n	entry	keep	The original lookup result is dereferenced to set the instance mode bit and three offsets without an added failure guard.
+local	Efx_SetCurrentResourcePositionOffset|local:Efx_SetCurrentResourcePositionOffset:line57|h	currentResourceHandle	keep	The local retains the current resource handle for its zero check and exact pool-entry lookup.

@@ -24,11 +24,11 @@ Run one tools/selftest.sh and check its exit before committing tools.
 Commit tools and docs separately from src. Run one tools/land.sh gate
 without pushing. Keep the verdict rows as the durable evidence.
 
-The first ninety-nine landings covered 5246 verified aliases.
-The one hundredth adds 6 global names and 250 scoped bindings.
-The tree has 9933/10265 global names and 20466 scoped bindings.
+The first one hundred landings covered 5252 verified aliases.
+The one hundred and first adds 2 global names and 168 scoped bindings.
+The tree has 9935/10265 global names and 20634 scoped bindings.
 Verdict tables are under docs/research/names/. Use rebind.py for scoped maps.
 
-Effect resource and cleanup scopes are in bulk_bindings_247/ through bulk_bindings_250/ and bulk_bindings_258/ through bulk_bindings_262/.
-Original sprite-callback and battle-result audits are in packs 120 through 122.
+Effect node, rendering and resource-load scopes are in bulk_bindings_269/ through bulk_bindings_277/.
+Original sprite callback, AI history and unit-strip selection audits are in packs 120, 123 and 124.
 Run names.py stale before reusing packs.

@@ -1,0 +1,24 @@
+type	Efx_IsSequenceSelectorSupported|type|H	EfxSequenceSupportHandleBitsView	keep	This private handle view exposes the exact original low-six-bit pool index while retaining the remaining bits raw.
+field	Efx_IsSequenceSelectorSupported|field:H.idx|idx	slotIndex	keep	The original extracts these low six bits and rejects indices at least sixteen before indexing the pool.
+type	Efx_IsSequenceSelectorSupported|type|N	EfxSequenceSupportPoolEntryView	keep	This private entry view retains the original 0x28-byte stride and the proved handle, resource-group address and instance pointer.
+field	Efx_IsSequenceSelectorSupported|field:N.w0|w0	handle	keep	The original compares this whole first entry word against the complete incoming handle after its slot check.
+field	Efx_IsSequenceSelectorSupported|field:N.w4|w4	resourceGroupAddress	keep	The original loaded-resource importer stores Efx_CreateResourceGroup output at entry+4 while this declaration preserves the u32 address carrier.
+type	Efx_IsSequenceSelectorSupported|type|P	EfxSequenceSupportInstanceView	keep	This partial instance view exposes the exact original resource-group pointer and sequence-resource byte while retaining its gaps.
+field	Efx_IsSequenceSelectorSupported|field:N.w8|w8	instance	keep	The original pool branch loads its instance pointer from the matched entry+8 without adding a failed-lookup guard.
+field	Efx_IsSequenceSelectorSupported|field:G.t|t	entries	keep	The original indexes this sixteen-entry array with its checked low-six-bit slot and unchanged 0x28-byte stride.
+type	Efx_IsSequenceSelectorSupported|type|G	EfxSequenceSupportPoolEntryTableView	keep	This private view covers only the original sixteen pool entries and does not classify following load-state storage.
+type	Efx_IsSequenceSelectorSupported|type|S	EfxSequenceSelectorLimitPrefixView	keep	This partial sequence-resource view exposes the upper nibble at byte +0x16 while preserving its lower nibble and preceding bytes.
+field	Efx_IsSequenceSelectorSupported|field:S.hi|hi	sequenceSelectorLimit	keep	The original compares the requested selector unsigned and inclusively against these four upper bits.
+type	Efx_IsSequenceSelectorSupported|type|T	EfxSequenceSupportResourceGroupView	keep	This private resource-group view preserves the original prefix and one-pointer table view beginning at +0x20.
+field	Efx_IsSequenceSelectorSupported|field:P.t|t	resourceGroup	keep	The original instance pointer at +0x1d0 supplies the group containing the indexed sequence-resource pointers.
+field	Efx_IsSequenceSelectorSupported|field:P.b1f0|b1f0	sequenceResourceIndex	keep	The original byte selects the group sequence resource and the instance start receiver forwards the same index to resource selection.
+field	Efx_IsSequenceSelectorSupported|field:T.s|s	sequenceResources	keep	This one-pointer declaration begins at the original sequence table and preserves the existing unchecked indexing beyond its declared first pointer.
+field	Efx_IsSequenceSelectorSupported|field:R.p|p	instance	keep	The original common-handle branch reads its instance pointer at the returned entry+8 without adding a null lookup check.
+type	Efx_IsSequenceSelectorSupported|type|R	EfxSequenceSupportCommonEntryView	keep	This private common-entry prefix exposes the original instance pointer at +8 and leaves both preceding words raw.
+param	Efx_IsSequenceSelectorSupported|param:find|w	handle	keep	The inline lookup extracts this handle slot and requires the selected entry to match the complete handle value.
+local	Efx_IsSequenceSelectorSupported|local:find:line48|n	poolEntry	keep	This original local is the indexed matching pool entry or zero after the invalid-index or handle-mismatch paths.
+local	Efx_IsSequenceSelectorSupported|local:find:line49|h	handleBits	keep	This local views the same original handle word only to extract its six-bit pool slot.
+param	Efx_IsSequenceSelectorSupported|param:Efx_IsSequenceSelectorSupported|kind	lookupKind	keep	The original selects common lookup for zero and pool lookup for one or three while unsupported values retain their uninitialized instance path.
+param	Efx_IsSequenceSelectorSupported|param:Efx_IsSequenceSelectorSupported|h	effectHandle	keep	The original forwards this complete effect handle unchanged to the selected common or pool lookup.
+param	Efx_IsSequenceSelectorSupported|param:Efx_IsSequenceSelectorSupported|lim	sequenceSelector	keep	The original unsigned selector is tested against the chosen resource upper-nibble limit before the caller starts that same selector.
+local	Efx_IsSequenceSelectorSupported|local:Efx_IsSequenceSelectorSupported:line63|p	instance	keep	This local receives the selected instance and supplies its sequence-resource index and resource-group pointer with existing unchecked paths retained.

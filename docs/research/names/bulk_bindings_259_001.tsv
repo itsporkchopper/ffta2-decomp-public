@@ -1,0 +1,10 @@
+field	EfxCommon_CreateInstance|field:EfxInstanceAccess.b1c4|b1c4	colorModulationRed	keep	The original sets byte +0x1c4 to 0x1f and the exact four-byte snapshot supplies the red input to RGBA modulation.
+field	EfxCommon_CreateInstance|field:EfxInstanceAccess.b1c5|b1c5	colorModulationGreen	keep	The original sets byte +0x1c5 to 0x1f and the exact four-byte snapshot supplies the green input to RGBA modulation.
+field	EfxCommon_CreateInstance|field:EfxInstanceAccess.b1c6|b1c6	colorModulationBlue	keep	The original sets byte +0x1c6 to 0x1f and the exact four-byte snapshot supplies the blue input to RGBA modulation.
+field	EfxCommon_CreateInstance|field:EfxInstanceAccess.b1c7|b1c7	colorModulationAlpha	keep	The original sets byte +0x1c7 to 0x1f and the exact four-byte snapshot supplies the alpha input to RGBA modulation.
+field	EfxCommon_CreateInstance|field:EfxInstanceAccess.flag|flag	releaseOnSequenceCompletion	keep	The original bit at +0x1ec selects the completed-sequence release state and this type-two instance is then unregistered and released.
+field	EfxCommon_CreateInstance|field:EfxCommonEntryAccess.fc|fc	sequenceResourceIndex	keep	The original stores the same selected resource byte in entry+0xc and instance+0x1f0 for later sequence-resource selection.
+param	EfxCommon_CreateInstance|param:EfxCommon_CreateInstance|a	primaryAttachmentSlotCode	keep	The original byte becomes instance+8 which the attachment-slot receiver normalizes and also supplies the one-byte null-source fallback.
+param	EfxCommon_CreateInstance|param:EfxCommon_CreateInstance|src	initialData	keep	The original copies the optional source to instance+0x10 and preserves the separate one-byte fallback when it is null.
+param	EfxCommon_CreateInstance|param:EfxCommon_CreateInstance|size	initialDataByteCount	keep	The original uses this count for the data copy and narrows it at instance+0x1ef after replacing it with one on the null-source path.
+param	EfxCommon_CreateInstance|param:EfxCommon_CreateInstance|d	sequenceResourceIndex	keep	The original stores this byte in the common entry and instance sequence-resource field and replaces it with zero after a failed repeated group lookup.
