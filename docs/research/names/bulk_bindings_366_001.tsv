@@ -1,0 +1,20 @@
+type	UnitActorAfterimage_Update|type|E	AfterimageSpriteInstanceView	keep	The original copies exactly eighty-four bytes from the embedded actor sprite instance while named renderers confirm its projected depths, polygon ID and callback roles.
+field	UnitActorAfterimage_Update|field:E.h24|h24	projectedDepth	keep	The original stores actor projected depth minus one here and SpriteAnim_Draw forwards the signed value as projected Z.
+field	UnitActorAfterimage_Update|field:E.h26|h26	pieceDepths	keep	The original stores four signed actor piece depths minus six and SpriteAnimLayer_Draw selects these depths for additional pieces.
+field	UnitActorAfterimage_Update|field:E.f48|f48	polygonId	keep	The original stores Graphics_AdvancePolygonId physical r0 here and SpriteAnim_Draw uses it for the first layer while the void-pointer carrier remains intact.
+field	UnitActorAfterimage_Update|field:E.f4c|f4c	positionCallback	keep	The original copies actor callback storage here and SpriteInstance_UpdateProjectedPosition invokes this offset with instance and callback data.
+type	UnitActorAfterimage_Update|type|Q	AfterimageSpriteAnimationInstanceListView	keep	This 340-byte animation view reaches only the original instance-list head at offset 0x150 without classifying its earlier bytes.
+type	UnitActorAfterimage_Update|type|Y	AfterimageActorAnimationCacheEntryView	keep	This twenty-byte animation-entry prefix exposes the animation pointer loaded from actor offset 0x74.
+field	UnitActorAfterimage_Update|field:X.h40|h40	projectedDepth	keep	The original final pass reads this signed projected-depth halfword and writes its minus-one value to every nonprimary list instance.
+field	UnitActorAfterimage_Update|field:X.h42|h42	pieceDepths	keep	The original final pass reads these four signed piece-depth halfwords and writes their minus-six values to every nonprimary instance.
+field	UnitActorAfterimage_Update|field:X.f68|f68	positionCallback	keep	The original setter writes this callback word and the afterimage updater copies it to sprite-instance offset 0x4c.
+type	UnitActorAfterimage_Update|type|X	AfterimageSourceUnitActorPrefixView	keep	This 120-byte actor prefix exposes embedded sprite depths, callback and animation entry without claiming the rest of the actor.
+type	UnitActorAfterimage_Update|type|O	UnitActorAfterimageSnapshotArrayView	keep	This 112-byte view declares one eighty-four-byte snapshot while the original creator allocates from unchecked capacity and stores that capacity as a signed halfword.
+param	UnitActorAfterimage_Update|param:_s32_div_f|a	numerator	keep	The original passes thirty-one as the signed numerator for per-update alpha decay.
+param	UnitActorAfterimage_Update|param:_s32_div_f|b	denominator	keep	The original sign-extends capacity as this divisor without adding zero or negative guards.
+param	UnitActorAfterimage_Update|param:List_Remove|list	head	keep	The original passes the animation instance head and replaces it with the removal result.
+param	UnitActorAfterimage_Update|param:List_Remove|e	node	keep	The original passes the fading or reused snapshot node to the receiver that unlinks and clears its links.
+param	UnitActorAfterimage_Update|param:List_Prepend|list	head	keep	The original passes the existing animation instance head before assigning the returned new head.
+param	UnitActorAfterimage_Update|param:List_Prepend|e	node	keep	The original passes the copied snapshot after clearing both link words and sets it as the new head.
+param	UnitActorAfterimage_Update|param:List_Count|list	head	keep	The original counts nodes from this instance head before forming the new snapshot negative depth offset.
+param	UnitActorAfterimage_Update|param:UnitActorAfterimage_AcquireInstance|o	afterimages	keep	The original receiver scans this owner snapshots for zero keys or reuses the least-alpha entry with signed unchecked capacity preserved.

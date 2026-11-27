@@ -1,0 +1,86 @@
+param	UnitActor_RunDisplacementTask|param:UnitActor_GetUnit|o	actor	keep	The original passes the displacement-context actor unchanged to this named actor receiver.
+param	UnitActor_RunDisplacementTask|param:Unit_GetBattleSlotProperty|o	unit	keep	The original passes the unit obtained from UnitActor_GetUnit unchanged to this named unit receiver.
+param	UnitActor_RunDisplacementTask|param:Unit_GetBattleSlotProperty|n	propertyId	keep	The original second argument selects the requested property in this named unit getter without changing the signed-word carrier.
+param	UnitActor_RunDisplacementTask|param:Unit_GetProperty|o	unit	keep	The original passes the unit obtained from UnitActor_GetUnit unchanged to this named unit receiver.
+param	UnitActor_RunDisplacementTask|param:Unit_GetProperty|n	propertyId	keep	The original second argument selects the requested property in this named unit getter without changing the signed-word carrier.
+param	UnitActor_RunDisplacementTask|param:UnitActor_GetTilePosition|o	actor	keep	The original passes the displacement-context actor unchanged to this named actor receiver.
+param	UnitActor_RunDisplacementTask|param:UnitActor_GetTilePosition|a	tileXOut	keep	The receiver divides the signed actor halfword at +0x30 by 32 and stores its low byte through this first tile-coordinate output.
+param	UnitActor_RunDisplacementTask|param:UnitActor_GetTilePosition|b	tileYOut	keep	The receiver divides the signed actor halfword at +0x34 by 32 and stores its low byte through this second tile-coordinate output.
+param	UnitActor_RunDisplacementTask|param:Dir_FromDelta|a	deltaX	keep	The original supplies narrowed target-minus-start tile X and the receiver chooses the X-facing direction when its absolute magnitude is larger.
+param	UnitActor_RunDisplacementTask|param:Dir_FromDelta|b	deltaY	keep	The original supplies narrowed target-minus-start tile Y and the receiver uses its sign when that axis wins the direction comparison.
+param	UnitActor_RunDisplacementTask|param:UnitActor_GetDirection|o	actor	keep	The original passes the displacement-context actor unchanged to this named actor receiver.
+param	UnitActor_RunDisplacementTask|param:UnitActor_GetRelativeDirectionAnimationFlags|a	movementDirection	keep	The first table index comes from Dir_FromDelta on the original signed-byte tile deltas.
+param	UnitActor_RunDisplacementTask|param:UnitActor_GetRelativeDirectionAnimationFlags|b	facingDirection	keep	The second table index is the current facing returned by UnitActor_GetDirection.
+param	UnitActor_RunDisplacementTask|param:Unit_GetDisplacementAnimationId|o	unit	keep	The original passes the unit obtained from UnitActor_GetUnit unchanged to this named unit receiver.
+param	UnitActor_RunDisplacementTask|param:Unit_GetStateAnimationId|o	unit	keep	The original passes the unit obtained from UnitActor_GetUnit unchanged to this named unit receiver.
+param	UnitActor_RunDisplacementTask|param:UnitActor_QueueAnimation|a	actorManager	keep	The original forwards the context manager as the command insertion and animation-cache owner.
+param	UnitActor_RunDisplacementTask|param:UnitActor_QueueAnimation|n	actor	keep	The original forwards the context actor as the animation-command recipient.
+param	UnitActor_RunDisplacementTask|param:UnitActor_QueueAnimation|c	animationId	keep	The receiver rejects IDs at least 255 and otherwise queues the supplied displacement, state or fixed animation ID.
+param	UnitActor_RunDisplacementTask|param:UnitActor_QueueAnimation|d	facingDirection	keep	The original passes the actor current facing into the queued animation command.
+param	UnitActor_RunDisplacementTask|param:UnitActor_QueueAnimation|e	animationFlags	keep	The original supplies relative-direction or branch-specific flags as the fifth queued animation operand without classifying their bits.
+param	UnitActor_RunDisplacementTask|param:UnitActor_QueueAnimation|f	forceCacheCleanup	keep	The original receiver allows nonzero here to force cache cleanup even when the manager group actor differs.
+param	UnitActor_RunDisplacementTask|param:UnitActor_QueueAnimation|g	prepend	keep	The receiver chooses UnitActor_PrependCommand when this final argument is nonzero and otherwise enqueues.
+param	UnitActor_RunDisplacementTask|param:UnitActor_QueueAnimationWait|a	actorManager	keep	This first argument is forwarded unchanged as the manager to the selected command insertion function.
+param	UnitActor_RunDisplacementTask|param:UnitActor_QueueAnimationWait|n	actor	keep	This second argument is forwarded unchanged as the actor to the selected command insertion function.
+param	UnitActor_RunDisplacementTask|param:UnitActor_QueueAnimationWait|f	prepend	keep	The receiver selects prepend for nonzero and enqueue for zero before constructing its wait command.
+param	UnitActor_RunDisplacementTask|param:UnitActor_SetAnimationPaused|o	actor	keep	The original passes the displacement-context actor unchanged to this named actor receiver.
+param	UnitActor_RunDisplacementTask|param:UnitActor_SetAnimationPaused|v	paused	keep	The receiver forwards this value to SpriteAnim_SetPaused only when the actor animation entry exists.
+param	UnitActor_RunDisplacementTask|param:UnitActor_SetVisible|o	actor	keep	The original passes the displacement-context actor unchanged to this named actor receiver.
+param	UnitActor_RunDisplacementTask|param:UnitActor_SetVisible|v	visible	keep	The receiver sets or clears actor +0x2c bit zero according to whether this signed value is nonzero.
+param	UnitActor_RunDisplacementTask|param:Map_AreWorldPositionsSurfaceConnected|a	startWorldX	keep	The original first signed-halfword argument is the starting tile X center and the receiver divides it by 32.
+param	UnitActor_RunDisplacementTask|param:Map_AreWorldPositionsSurfaceConnected|b	startWorldZ	keep	The original second signed-halfword argument is the starting tile Y center represented on world Z.
+param	UnitActor_RunDisplacementTask|param:Map_AreWorldPositionsSurfaceConnected|c	endWorldX	keep	The original third signed-halfword argument is the target tile X center used for surface connectivity.
+param	UnitActor_RunDisplacementTask|param:Map_AreWorldPositionsSurfaceConnected|d	endWorldZ	keep	The original fourth signed-halfword argument is the target tile Y center represented on world Z.
+param	UnitActor_RunDisplacementTask|param:Map_AreWorldPositionsSurfaceConnected|t	movementSurfaceParameters	keep	The original forwards slot property 0x45 as the parameter pointer whose byte +1 controls the receiver surface adjustment.
+param	UnitActor_RunDisplacementTask|param:Map_GetMovementSurfaceHeight|y	worldZ	keep	The original second argument reads signed actor +0x34 and is the planar world Z input to the surface-height lookup.
+param	UnitActor_RunDisplacementTask|param:Map_GetMovementSurfaceHeight|t	movementSurfaceParameters	keep	The original forwards the slot +0x44 parameter address to the receiver optional movement-surface adjustment.
+param	UnitActor_RunDisplacementTask|param:VEC_Subtract|a	leftVector	keep	The original receiver subtracts the second vector from this first vector component by component.
+param	UnitActor_RunDisplacementTask|param:VEC_Subtract|b	rightVector	keep	The original receiver subtracts this second vector from its first vector component by component.
+param	UnitActor_RunDisplacementTask|param:VEC_Subtract|out	resultVector	keep	The original receiver writes all three subtraction results through this third vector argument.
+param	UnitActor_RunDisplacementTask|param:VEC_MultAdd|t	factorFx12	keep	The original signed scalar multiplies each displacement component before a twelve-bit right shift.
+param	UnitActor_RunDisplacementTask|param:VEC_MultAdd|dir	directionVector	keep	The original receiver multiplies this vector by its first fixed-point scalar.
+param	UnitActor_RunDisplacementTask|param:VEC_MultAdd|base	baseVector	keep	The original receiver adds this vector after scaling the direction vector.
+param	UnitActor_RunDisplacementTask|param:VEC_MultAdd|out	resultVector	keep	The original receiver writes the three base-plus-scaled-direction components through this final pointer.
+param	UnitActor_RunDisplacementTask|param:FX_Div|a	numeratorFx12	keep	The original passes the remaining vertical separation shifted twelve as the fade-ratio numerator.
+param	UnitActor_RunDisplacementTask|param:FX_Div|b	denominatorFx12	keep	The original passes the initial vertical separation shifted twelve as the fade-ratio denominator without adding a zero guard.
+param	UnitActor_RunDisplacementTask|param:UnitActor_SetColor|o	actor	keep	The original passes the displacement-context actor unchanged to this named actor receiver.
+param	UnitActor_RunDisplacementTask|param:UnitActor_SetColor|v	vertexColorBgr555	keep	The task replicates one intensity into the three five-bit color channels and the receiver stores the low halfword unless color locked.
+param	UnitActor_RunDisplacementTask|param:UnitActor_SetAlpha|o	actor	keep	The original passes the displacement-context actor unchanged to this named actor receiver.
+param	UnitActor_RunDisplacementTask|param:UnitActor_SetAlpha|v	alpha	keep	The task supplies the intensity with a minimum of eight and byte masking while the receiver preserves the alpha-lock gate.
+param	UnitActor_RunDisplacementTask|param:UnitActor_IsWaitingForTask|o	actor	keep	The original passes the displacement-context actor unchanged to this named actor receiver.
+param	UnitActor_RunDisplacementTask|param:Sound_PlayBattleEffect|n	soundId	keep	The task supplies the unit data-property sound ID or its original fixed branch-specific sound IDs.
+param	UnitActor_RunDisplacementTask|param:Unit_GetDataProperty|o	unit	keep	The original passes the unit obtained from UnitActor_GetUnit unchanged to this named unit receiver.
+param	UnitActor_RunDisplacementTask|param:Unit_GetDataProperty|n	propertyId	keep	The original second argument selects the requested property in this named unit getter without changing the signed-word carrier.
+param	UnitActor_RunDisplacementTask|param:BattleVisual_QueueUnitValueIndicator|a	unit	keep	The original passes UnitActor_GetUnit and the receiver resolves that unit render position and slot association.
+param	UnitActor_RunDisplacementTask|param:BattleVisual_QueueUnitValueIndicator|b	value	keep	The receiver forwards this signed task value into the queued indicator numeric halfword under its original scene-mode guard.
+param	UnitActor_RunDisplacementTask|param:BattleVisual_QueueUnitIndicatorAtPosition|a	indicatorKind	keep	The receiver forwards this first argument as the indicator kind and the task supplies 0x0e.
+param	UnitActor_RunDisplacementTask|param:BattleVisual_QueueUnitIndicatorAtPosition|p	renderPosition	keep	The original supplies the saved three-halfword actor render position and the queue copies all three components.
+param	UnitActor_RunDisplacementTask|param:BattleVisual_QueueUnitIndicatorAtPosition|b	unitSlotCode	keep	The task passes the low byte of unit property two and the receiver forwards it as the indicator association code.
+param	UnitActor_RunDisplacementTask|param:Mem_Free|s	allocation	keep	The task releases the same twenty-byte context allocated by UnitActor_QueueDisplacement after its command cleanup.
+param	UnitActor_RunDisplacementTask|param:List_Remove|a	head	keep	The task passes its current command-list head here and stores the returned head after unlinking.
+param	UnitActor_RunDisplacementTask|param:List_Remove|b	node	keep	The task passes the same current command node after clearing its flags halfword.
+field	UnitActor_RunDisplacementTask|field:ActorDisplacementAccess.x|x	worldX	keep	The original signed halfword at actor +0x30 receives interpolated X and the named world-position getter confirms that axis.
+field	UnitActor_RunDisplacementTask|field:ActorDisplacementAccess.z|z	worldHeight	keep	The original signed halfword at actor +0x32 receives surface or descending height and the named world-position getter confirms the vertical role.
+field	UnitActor_RunDisplacementTask|field:ActorDisplacementAccess.y|y	worldZ	keep	The original signed halfword at actor +0x34 receives interpolated Z and the named world-position getter confirms that planar axis.
+field	UnitActor_RunDisplacementTask|field:ActorDisplacementAccess.f3c|f3c	projectedX	keep	The original copies actor +0x3c as the first saved projected-position halfword for the positioned indicator.
+field	UnitActor_RunDisplacementTask|field:ActorDisplacementAccess.f3e|f3e	projectedY	keep	The original copies actor +0x3e as the second saved projected-position halfword for the positioned indicator.
+field	UnitActor_RunDisplacementTask|field:ActorDisplacementAccess.f40|f40	projectedDepth	keep	The original copies actor +0x40 as the projected-depth halfword while preserving its unsigned local representation and signed display interpretation.
+field	UnitActor_RunDisplacementTask|field:H3.a|a	projectedX	keep	The exact six-byte copy stores the actor first projected-position halfword in this unsigned member.
+field	UnitActor_RunDisplacementTask|field:H3.b|b	projectedY	keep	The exact six-byte copy stores the actor second projected-position halfword in this unsigned member.
+field	UnitActor_RunDisplacementTask|field:H3.c|c	projectedDepth	keep	The exact six-byte copy stores the actor projected-depth halfword in this unsigned member.
+type	UnitActor_RunDisplacementTask|type|H3	DisplacementSavedRenderPositionHalfwords	keep	The original copies exactly three render-position halfwords through this six-byte view without changing the unsigned declaration.
+field	UnitActor_RunDisplacementTask|field:DisplacementContext.x|x	targetTileX	keep	The producer writes the requested X byte at context +8 and the task sign-extends it before tile-center and delta calculations.
+field	UnitActor_RunDisplacementTask|field:DisplacementContext.y|y	targetTileY	keep	The producer writes the requested Y byte at context +9 and the task sign-extends it before tile-center and delta calculations.
+local	UnitActor_RunDisplacementTask|local:UnitActor_RunDisplacementTask:line47|t	movementSurfaceParametersAddress	keep	The original retains slot property 0x45 as an unsigned address carrier passed to the surface-connectivity and height receivers.
+local	UnitActor_RunDisplacementTask|local:UnitActor_RunDisplacementTask:line48|r6	surfaceHeight	keep	The original retains the movement-surface height result here for vertical comparisons and the landing height.
+local	UnitActor_RunDisplacementTask|local:UnitActor_RunDisplacementTask:line49|bx	startWorldX	keep	The original computes the starting tile X times 32 plus 16 and narrows it to this signed halfword.
+local	UnitActor_RunDisplacementTask|local:UnitActor_RunDisplacementTask:line50|bz	startWorldZ	keep	The original computes the starting tile Y times 32 plus 16 as this signed world-Z halfword.
+local	UnitActor_RunDisplacementTask|local:UnitActor_RunDisplacementTask:line51|rx	targetWorldX	keep	The original sign-extends target X before computing its tile center and retaining the signed halfword for interpolation and final assignment.
+local	UnitActor_RunDisplacementTask|local:UnitActor_RunDisplacementTask:line52|ry	targetWorldZ	keep	The original sign-extends target Y before computing its world-Z tile center and retaining the signed halfword for final assignment.
+local	UnitActor_RunDisplacementTask|local:UnitActor_RunDisplacementTask:line57|h	savedRenderPosition	keep	The original saves actor +0x3c through +0x40 in this exact three-halfword array and passes it to the positioned indicator.
+local	UnitActor_RunDisplacementTask|local:UnitActor_RunDisplacementTask:line58|cur	startPositionFx12	keep	The original initializes this interpolation base with starting X and Z shifted twelve and vertical zero.
+local	UnitActor_RunDisplacementTask|local:UnitActor_RunDisplacementTask:line58|dst	targetPositionFx12	keep	The original initializes this destination with target X and Z shifted twelve and vertical zero.
+local	UnitActor_RunDisplacementTask|local:UnitActor_RunDisplacementTask:line58|pos	interpolatedPositionFx12	keep	VEC_MultAdd writes this fixed-point position and its X and Z become the actor planar halfwords after shifting twelve.
+local	UnitActor_RunDisplacementTask|local:UnitActor_RunDisplacementTask:line58|dir	displacementVectorFx12	keep	VEC_Subtract writes target minus start into this fixed-point vector used by the interpolation multiply-add.
+local	UnitActor_RunDisplacementTask|local:UnitActor_RunDisplacementTask:line59|z	currentHeight	keep	The original arithmetic-shifts the falling-height accumulator by twelve into this signed height used for comparisons and halfword stores.
+local	UnitActor_RunDisplacementTask|local:UnitActor_RunDisplacementTask:line115|v	grayscaleIntensityFx12	keep	The original scales the remaining-height ratio by 31 in Fx12 and clamps negative output before extracting the grayscale intensity.

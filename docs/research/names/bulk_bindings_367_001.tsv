@@ -1,0 +1,2 @@
+local	Map_EmitMergedTileQuads|local:Map_EmitMergedTileQuads:line68|fl	useLargerDepthBias	keep	The original selected cell bit controls merge comparisons and the signed-halfword vertex-depth addition of 0x68 rather than 0x48 without classifying other flag bits.
+local	Map_EmitMergedTileQuads|local:Map_EmitMergedTileQuads:line75|t	textureUBaseScratch	keep	The original signed-halfword scratch receives texture U or texture U plus sixteen before mirrored-start additions of fourteen or thirty with its narrowing preserved.

@@ -1,0 +1,29 @@
+field	UiWindow_UpdateUnitFaceTextStats|field:T.h8|h8	statePaletteImageElementIds	keep	The original loads both halfword IDs at variant offsets eight and ten for state-selected image palette updates.
+type	UiWindow_UpdateUnitFaceTextStats|type|T	UiUnitFaceStatsVariantElementsView	keep	The original uses a fifty-byte variant stride while this view retains its opaque prefix and unclassified IDs.
+type	UiWindow_UpdateUnitFaceTextStats|type|P	UiUnitFaceStatsElementPrefixView	keep	This twenty-eight-byte prefix exposes texture and enable storage without claiming later fields touched by image and text receivers.
+field	UiWindow_UpdateUnitFaceTextStats|field:O.f24|f24	layoutElements	keep	The original passes this embedded layout to lookup and the message handler initializes the same base through UiElements_BuildFromLayout.
+field	UiWindow_UpdateUnitFaceTextStats|field:O.a3|a3	extraImagesEnabled	keep	The original signed one-bit value controls image enabled bits for IDs 0x20 and 0x21 only in layout variant one.
+type	UiWindow_UpdateUnitFaceTextStats|type|O	UiUnitFaceStatsWindowPrefixView	keep	This 156-byte window prefix contains layout, unit, gauge geometry and signed controls within the larger message-handler owner.
+param	UiWindow_UpdateUnitFaceTextStats|param:Unit_GetProperty|h	unit	keep	The original unit carrier reaches the property getter with its null and special-flag gates unchanged.
+param	UiWindow_UpdateUnitFaceTextStats|param:Unit_GetProperty|i	propertyId	keep	The original selector chooses flags, growth stage, current and maximum resource words or battle slot without changing the signed carrier.
+param	UiWindow_UpdateUnitFaceTextStats|param:UiElement_FindById|p	layout	keep	The receiver reads the element-list pointer and count from this embedded layout argument.
+param	UiWindow_UpdateUnitFaceTextStats|param:UiElement_FindById|v	elementId	keep	The receiver compares this argument with the first descriptor halfword of each element before returning a match.
+param	UiWindow_UpdateUnitFaceTextStats|param:UiImage_SetPaletteIndex|p	imageElement	keep	The original receiver stores its palette byte at image offset 0x1c beyond this unchanged short prefix.
+param	UiWindow_UpdateUnitFaceTextStats|param:UiImage_SetPaletteIndex|v	paletteIndex	keep	The original receiver stores the low byte of this declared signed-word palette argument.
+param	UiWindow_UpdateUnitFaceTextStats|param:UiImage_SetTextureRectIndex|p	imageElement	keep	The original receiver writes the selected rectangle byte at image offset twenty-six.
+param	UiWindow_UpdateUnitFaceTextStats|param:UiImage_SetTextureRectIndex|v	textureRectIndex	keep	The original receiver stores only the low byte of this declared signed-word rectangle index.
+param	UiWindow_UpdateUnitFaceTextStats|param:UiText_SetPaletteIndex|p	textElement	keep	The original receiver stores its palette byte at text offset 0x26 beyond this unchanged short prefix.
+param	UiWindow_UpdateUnitFaceTextStats|param:UiText_SetPaletteIndex|v	paletteIndex	keep	The original text receiver stores this byte-valued argument in the text palette field.
+param	UiWindow_UpdateUnitFaceTextStats|param:UiNumber_UpdateDigitImages|p	digitImages	keep	The original digit renderer advances this image pointer by 0x24 per digit despite the shorter declared prefix here.
+param	UiWindow_UpdateUnitFaceTextStats|param:UiNumber_UpdateDigitImages|a	digitTextureRectBase	keep	The receiver adds each decimal digit to this base before narrowing the texture-rectangle index.
+param	UiWindow_UpdateUnitFaceTextStats|param:UiNumber_UpdateDigitImages|b	digitCount	keep	The receiver uses this signed count as decimal field width and successive digit-image update count.
+param	UiWindow_UpdateUnitFaceTextStats|param:UiNumber_UpdateDigitImages|c	formatFlags	keep	The receiver tests bit zero for zero padding while these original call sites pass zero.
+param	UiWindow_UpdateUnitFaceTextStats|param:UiNumber_UpdateDigitImages|d	value	keep	The original fifth argument supplies the numeric property value with the receiver negative-value return and upper clamps unchanged.
+param	UiWindow_UpdateUnitFaceTextStats|param:BattleSlot_GetProperty|h	battleSlot	keep	The first argument comes from unit property one and supplies the battle slot queried for gauge progress.
+param	UiWindow_UpdateUnitFaceTextStats|param:BattleSlot_GetProperty|v	propertyId	keep	The original selector requests slot property 0x35 without assigning its broader battle policy.
+param	UiWindow_UpdateUnitFaceTextStats|param:UiTexture_GetRect|a	textureAddress	keep	The original argument is the element texture address whose rectangle table the receiver reads after its null guard.
+param	UiWindow_UpdateUnitFaceTextStats|param:UiTexture_GetRect|b	rectangleIndex	keep	The original byte selector reaches signed receiver range handling and the eight-byte rectangle stride unchanged.
+param	UiWindow_UpdateUnitFaceTextStats|param:fl|h	unit	keep	The helper passes this unit carrier to property eight before applying the supplied flag mask.
+param	UiWindow_UpdateUnitFaceTextStats|param:fl|m	unitFlagMask	keep	The helper tests intersection with unit property-eight flags without giving the individual bits a gameplay identity.
+param	UiWindow_UpdateUnitFaceTextStats|param:set458|p	textElement	keep	The helper forwards this message-text element to the palette receiver while keeping the short prefix declaration.
+param	UiWindow_UpdateUnitFaceTextStats|param:set458|o	windowState	keep	The helper reads the cached signed window bit to select text palette 0x0d or zero.
