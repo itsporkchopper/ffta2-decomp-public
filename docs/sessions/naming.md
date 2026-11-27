@@ -24,12 +24,13 @@ Run one tools/selftest.sh and check its exit before committing tools.
 Commit tools and docs separately from src. Run one tools/land.sh gate
 without pushing. Keep the verdict rows as the durable evidence.
 
-The first fifty-three landings covered 5074 verified aliases.
-The fifty-fourth adds 1 global names and 108 scoped bindings.
-The BSS boundary isolates the verified unit-preview record suffix.
-The tree has 9756/10152 global names and 14066 scoped bindings.
+The first fifty-four landings covered 5075 verified aliases.
+The fifty-fifth adds 2 global names and 129 scoped bindings.
+The BSS boundary separates the preview task handle and strip-control flags.
+The tree has 9758/10153 global names and 14195 scoped bindings.
 Verdict tables are under docs/research/names/. Use rebind.py for scoped maps.
 
-The preview task and strip-control pack is bulk_preview_control_bounds_01/.
-Next UI scopes are in bulk_bindings_72/ and bulk_bindings_76/ through bulk_bindings_79/.
+Next UI scopes are in bulk_bindings_80/ through bulk_bindings_83/.
+The script dispatch audit in bulk_script_dispatch_frontier_01/ produced no confident names.
+Projected font-header fields are in bulk_font_header_bounds_01/.
 Run names.py stale before reusing packs.
