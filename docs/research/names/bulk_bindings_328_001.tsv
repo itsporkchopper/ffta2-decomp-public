@@ -1,0 +1,33 @@
+type	Efx_DrawTexturedMeshResource|type|Vt	EfxTexturedMeshVertexView	keep	The original u16 vertex references select 16-byte records and read signed XYZ words while the fourth word remains raw.
+field	Efx_DrawTexturedMeshResource|field:S.f0|f0	polygonMode	keep	Both original primitive receivers shift this material word into the polygon mode bits.
+field	Efx_DrawTexturedMeshResource|field:S.f10|f10	textureCoordinateGenerationMode	keep	The original triangle and quad receivers shift this material word by 30 into the texture parameter.
+field	Efx_DrawTexturedMeshResource|field:S.f1c|f1c	textureRepeatMode	keep	The original selector maps 0/1/4/5 to repeat bits 3/2/1/0 while other selectors leave the material word unchanged.
+field	Efx_DrawTexturedMeshResource|field:S.f20|f20	textureFlipMode	keep	Both original primitive receivers place this material word at texture parameter bits 18 and 19.
+field	Efx_DrawTexturedMeshResource|field:S.f24|f24	transparentPaletteZero	keep	Both original primitive receivers place this material word at texture parameter bit 29 for palette-zero transparency.
+field	Efx_DrawTexturedMeshResource|field:S.f2c|f2c	paletteAddressFormat	keep	Both original receivers compare this copied format with 2 to choose a palette byte-address shift of three or four.
+type	Efx_DrawTexturedMeshResource|type|S	EfxTexturedMeshMaterialView	keep	This declared 0x34-byte material view is passed to the original OV000 triangle and quad receivers with its unused word retained.
+field	Efx_DrawTexturedMeshResource|field:I.d|d	componentDrawControlCodes	keep	The original per-component byte at draw parameters plus 0xfc is stored into the draw-control code word.
+field	Efx_DrawTexturedMeshResource|field:I.g|g	componentDrawControlValueWords	keep	The original eight-byte component pairs at plus 0x178 supply the low and high draw-control value words.
+field	Efx_DrawTexturedMeshResource|field:I.f1ac|f1ac	meshInterpolationWeightFx12	keep	The original attribute preparation uses this second-mesh weight against 0x1000 and the draw path can reuse it for uniform UV scaling.
+field	Efx_DrawTexturedMeshResource|field:I.f1b1_7|f1b1_7	useComponentTextureCoordinateScaling	keep	This original bit selects component-pair UV scaling before replacing both component parameters with 0x800.
+field	Efx_DrawTexturedMeshResource|field:I.f1b2_0|f1b2_0	useInterpolationWeightUvScaling	keep	This original fallback bit selects uniform interpolation-weight UV scaling before adding 0x800 to both component parameters.
+field	Efx_DrawTexturedMeshResource|field:I.f1b4|f1b4	drawSortDepthBias	keep	The original OV000 triangle and quad queue receivers subtract this forwarded bias from their tested depth.
+field	Efx_DrawTexturedMeshResource|field:I.f1b8_0|f1b8_0	advancePolygonIdPerComponent	keep	This original bit calls Graphics_AdvancePolygonId once per component instead of forwarding the 0x20 allocation sentinel.
+field	Efx_DrawTexturedMeshResource|field:I.f1b8_1|f1b8_1	useFixedMeshTranslationZ	keep	This original bit replaces only submitted mesh translation Z with 0x14000.
+type	Efx_DrawTexturedMeshResource|type|I	EfxTexturedMeshDrawParametersView	keep	The original draw and attribute-preparation paths use these declared parameter offsets while mixed fields and unchecked component indices remain raw.
+field	Efx_DrawTexturedMeshResource|field:E.t|t	textureRepeatSelector	keep	The original word at element resource plus 0x204 and component index times 0xd8 selects the repeat-mode mapping.
+type	Efx_DrawTexturedMeshResource|type|E	EfxTexturedMeshTextureRepeatRecordView	keep	This strided view exposes the original first selector word at 0xd8 intervals and retains all intervening bytes as opaque.
+field	Efx_DrawTexturedMeshResource|field:P.e|e	componentTextureRepeatRecords	keep	The original loop selects these declared slots from resource plus 0x204 with the unchanged 0xd8 stride and unchecked index.
+type	Efx_DrawTexturedMeshResource|type|P	EfxTexturedMeshElementResourceView	keep	This declared resource view exposes the strided repeat selectors after an opaque prefix without asserting canonical component-record boundaries.
+field	Efx_DrawTexturedMeshResource|field:G.f0|f0	drawControlCode	keep	The original component code is stored here and its zero versus nonzero test chooses the polygon traversal path.
+field	Efx_DrawTexturedMeshResource|field:G.f8|f8	drawControlValueLowWord	keep	The original first word of each component value pair is copied to the low draw-control value word.
+field	Efx_DrawTexturedMeshResource|field:G.fc|fc	drawControlValueHighWord	keep	The original second word of each component value pair is copied to the high draw-control value word.
+type	Efx_DrawTexturedMeshResource|type|G	EfxTexturedMeshDrawControlWordsView	keep	This declared draw-control view exposes the code and two value words while retaining the untouched second word.
+field	Efx_DrawTexturedMeshResource|field:W.s|s	material	keep	This workspace member supplies the original OV000 textured primitive material while its unused word remains raw.
+type	Efx_DrawTexturedMeshResource|type|W	EfxTexturedMeshDrawWorkspace	keep	The original stack workspace holds narrowed vertices, UV strides, transforms and material for triangle and quad submission.
+param	Efx_DrawTexturedMeshResource|param:setg|a	drawCode	keep	The helper stores this first argument in the original draw-control code word.
+param	Efx_DrawTexturedMeshResource|param:setg|c	valueHighWord	keep	The helper stores this second argument in the original high value word.
+param	Efx_DrawTexturedMeshResource|param:setg|b	valueLowWord	keep	The helper stores this third argument in the original low value word.
+param	Efx_DrawTexturedMeshResource|param:fxm|a	leftOperandFx12	keep	The original signed multiply rounds this coordinate-scaling operand product by 0x800 before shifting right by 12.
+param	Efx_DrawTexturedMeshResource|param:fxm|b	rightOperandFx12	keep	The original coordinate-parameter multiplication treats this scale operand as Fx12 and rounds the product with a 12-bit shift.
+local	Efx_DrawTexturedMeshResource|local:fxm:line68|t	productFx24	keep	This signed 64-bit local holds the original unshifted operand product before 0x800 rounding and the 12-bit arithmetic shift.
