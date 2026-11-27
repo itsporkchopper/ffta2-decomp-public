@@ -1,0 +1,35 @@
+type	UiWindow_HandleUnitSummaryMessage|type|M	UiUnitSummaryMessage	keep	The original three signed words carry the lifecycle ID and constructor visibility selector and unit pointer without changing any message widths.
+type	UiWindow_HandleUnitSummaryMessage|type|S16	UiUnitSummaryTransitionPresetView	keep	The complete sixteen-byte view holds the original eight-halfword transition copy passed unchanged to UiObj_ConfigureTransitions.
+type	UiWindow_HandleUnitSummaryMessage|type|Rc	UiUnitSummaryHitRectangle	keep	The four-word record supplies the exact original left and top and summed right and bottom bounds to HitRects_Add.
+type	UiWindow_HandleUnitSummaryMessage|type|Q	UiUnitSummaryLayoutHeaderView	keep	The layout prefix exposes signed origins and unsigned dimensions forwarded to UiObj_SetRect without changing the unchecked layout result path.
+field	UiWindow_HandleUnitSummaryMessage|field:M.a|a	itemVisibilityMode	keep	The initialization word supplies the original item-visibility-mask selector used by the summary row getter without adding a range check.
+field	UiWindow_HandleUnitSummaryMessage|field:M.b|b	unit	keep	The initialization word supplies the unit pointer accepted by the non-null-unit constructor and consumed by the summary updater and row getter.
+field	UiWindow_HandleUnitSummaryMessage|field:S16.x|x	transitionHalfwords	keep	The unchanged eight-halfword array receives the complete original preset copy before transition configuration.
+field	UiWindow_HandleUnitSummaryMessage|field:Rc.l|l	left	keep	The signed word receives the original window X coordinate used as the registered hit rectangle left bound.
+field	UiWindow_HandleUnitSummaryMessage|field:Rc.t|t	top	keep	The signed word receives the original window Y coordinate used as the registered hit rectangle top bound.
+field	UiWindow_HandleUnitSummaryMessage|field:Rc.r|r	right	keep	The signed word receives the original X-plus-unsigned-width sum without changing the receiver endpoint comparison.
+field	UiWindow_HandleUnitSummaryMessage|field:Rc.b|b	bottom	keep	The signed word receives the original Y-plus-unsigned-height sum without changing the receiver endpoint comparison.
+field	UiWindow_HandleUnitSummaryMessage|field:Q.h4|h4	originX	keep	The original signed layout halfword is loaded with LDRSH for the window X argument.
+field	UiWindow_HandleUnitSummaryMessage|field:Q.h6|h6	originY	keep	The original signed layout halfword is loaded with LDRSH for the window Y argument.
+field	UiWindow_HandleUnitSummaryMessage|field:Q.h8|h8	width	keep	The original unsigned layout halfword supplies the window width argument.
+field	UiWindow_HandleUnitSummaryMessage|field:Q.ha|ha	height	keep	The original unsigned layout halfword supplies the stack-passed window height argument.
+field	UiWindow_HandleUnitSummaryMessage|field:O.h1c|h1c	xPosition	keep	The original signed object halfword supplies the hit rectangle left coordinate and its right-bound sum.
+field	UiWindow_HandleUnitSummaryMessage|field:O.h1e|h1e	yPosition	keep	The original signed object halfword supplies the hit rectangle top coordinate and its bottom-bound sum.
+field	UiWindow_HandleUnitSummaryMessage|field:O.h20|h20	width	keep	The original unsigned halfword is added to window X for the registered rectangle right bound.
+field	UiWindow_HandleUnitSummaryMessage|field:O.h22|h22	height	keep	The original unsigned halfword is added to window Y for the registered rectangle bottom bound.
+field	UiWindow_HandleUnitSummaryMessage|field:O.f80|f80	unit	keep	The signed word stores the constructor unit pointer used for growth stage and name and unit-type properties and row-item lookup.
+field	UiWindow_HandleUnitSummaryMessage|field:O.f84|f84	lifecyclePhase	keep	The byte receives the original lifecycle phases and only phase four admits the input case.
+field	UiWindow_HandleUnitSummaryMessage|field:O.f85|f85	stockItemIndex	keep	The original byte cycles between zero and three and selects the stock-record item slot used by the summary row getter.
+field	UiWindow_HandleUnitSummaryMessage|field:O.f88|f88	summaryList	keep	The pointer comes from element 0x16 and receives the row callback before its existing child field is checked when clearing text upload marks.
+field	UiWindow_HandleUnitSummaryMessage|field:O.f8c|f8c	resourceLoadRequest	keep	The signed word receives the resource request used for keyed layout lookup and original guarded destruction.
+field	UiWindow_HandleUnitSummaryMessage|field:O.f90|f90	hitRectsStoragePrefix	keep	The unchanged one-byte array anchors the original 0x144-byte hit storage within the constructor allocation without enlarging this prefix view.
+local	UiWindow_HandleUnitSummaryMessage|local:UiWindow_HandleUnitSummaryMessage:line62|buf	transitionPreset	keep	The local receives all eight original transition halfwords before they are passed together to transition configuration.
+local	UiWindow_HandleUnitSummaryMessage|local:UiWindow_HandleUnitSummaryMessage:line63|r	windowHitRectangle	keep	The local holds the original four-word window bounds used to register the touch region for stock-item cycling.
+local	UiWindow_HandleUnitSummaryMessage|local:UiWindow_HandleUnitSummaryMessage:line64|pr	touchCoordinates	keep	The original two-byte scratch array receives reversed touch-output addresses before passing the same byte order to HitRects_FindAt.
+local	UiWindow_HandleUnitSummaryMessage|local:UiWindow_HandleUnitSummaryMessage:line65|q	layoutHeader	keep	The pointer receives the original layout-builder result whose geometry is read without an additional null guard.
+local	UiWindow_HandleUnitSummaryMessage|local:UiWindow_HandleUnitSummaryMessage:line66|h	layoutDataAddress	keep	The signed local carries the keyed layout payload address passed to the original layout selector ten.
+local	UiWindow_HandleUnitSummaryMessage|local:UiWindow_HandleUnitSummaryMessage:line67|k	inputButtons	keep	The unsigned word receives pressed buttons and the original touch-synthesized cycle or dismiss masks with unchanged priority.
+local	UiWindow_HandleUnitSummaryMessage|local:UiWindow_HandleUnitSummaryMessage:line67|t	touchFlags	keep	The unsigned word holds the original touch flags whose masks four and two select cycling and text-panel dismissal paths.
+local	UiWindow_HandleUnitSummaryMessage|local:UiWindow_HandleUnitSummaryMessage:line68|old	previousStockItemIndex	keep	The byte saves the original stock-item index so changed selection alone clears row text marks and plays the navigation effect.
+local	UiWindow_HandleUnitSummaryMessage|local:UiWindow_HandleUnitSummaryMessage:line132|w	rowWindowAddress	keep	The signed local receives the nonzero list child word at offset 0x7c and its plus-0x24 element storage reaches the clear helper.
+param	UiWindow_HandleUnitSummaryMessage|param:UiWindow_HandleUnitSummaryMessage|m	message	keep	The parameter supplies the original lifecycle dispatch and constructor visibility and unit operands.
