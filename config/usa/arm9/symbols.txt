@@ -8167,7 +8167,7 @@ data_0213189f kind:bss addr:0x0213189f
 gAuctionOutcomeSequencePending kind:bss addr:0x021318a4
 gAuctionSubInitialBranchEntered kind:bss addr:0x021318a5
 data_021318a6 kind:bss addr:0x021318a6
-data_021318a8 kind:bss addr:0x021318a8
+gAuctionBidderListCount kind:bss addr:0x021318a8
 gAuctionFirstBidderSlotValue0 kind:bss addr:0x021318ac
 gAuctionFirstBidderSlotValue1 kind:bss addr:0x021318ad
 gAuctionFirstBidderSlotValue2 kind:bss addr:0x021318ae
