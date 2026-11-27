@@ -24,12 +24,12 @@ Run one tools/selftest.sh and check its exit before committing tools.
 Commit tools and docs separately from src. Run one tools/land.sh gate
 without pushing. Keep the verdict rows as the durable evidence.
 
-The first 105 landings covered 5266 verified aliases.
-Batch 106 adds 1 global names and 142 scoped bindings.
-The tree has 9948/10273 global names and 21501 scoped bindings.
+The first 106 landings covered 5267 verified aliases.
+Batch 107 adds 184 scoped bindings.
+The tree has 9948/10273 global names and 21685 scoped bindings.
 Verdict tables are under docs/research/names/. Use rebind.py for scoped maps.
 
-Entry-grid, value-choice and list scopes are in bulk_bindings_314/ and 322/ through 326/.
+List and timed-message scopes are in bulk_bindings_324/ through 326/.
 Effect drawing scopes are in bulk_bindings_327/ and 328/.
 The most recent fresh global packs were bulk_main_fresh_body_130/ and bulk_main_named_carrier_data_131/.
 Run names.py stale before reusing packs.

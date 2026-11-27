@@ -1,0 +1,47 @@
+field	MenuWidget_HandleListFocusInput|field:W.f8c|f8c	hitRectSetAddress	keep	Original list initialization stores the hit-set pointer at +0x8c and this handler forwards that exact word to HitRects_FindAt.
+type	MenuWidget_HandleListFocusInput|type|W	MenuWidgetListFocusHitRectView	keep	The declared 0xc8-byte list prefix exposes the hit-set address while leaving its mixed navigation word at +0xc4 raw.
+field	MenuWidget_HandleListFocusInput|field:S.f84|f84	contentMode	keep	Original parameter copying installs content mode at +0x84 and this handler proceeds only when that byte equals one.
+field	MenuWidget_HandleListFocusInput|field:S.f85|f85	resultCode	keep	Original focus paths write one or six to +0x85 and the content-list dispatcher consumes that same result byte.
+field	MenuWidget_HandleListFocusInput|field:S.f2|f2	textRowVisibilityRequest	keep	The original visibility setter stores the raw input into this signed bit and the focus handler selects its focus branch from that request.
+field	MenuWidget_HandleListFocusInput|field:S.f309|f309	previewCount	keep	The content-list owner stores preview count at +0x309 and the original endpoint comparison retains count-minus-one arithmetic without a zero-count guard.
+field	MenuWidget_HandleListFocusInput|field:S.p3f0|p3f0	previewListState	keep	The retained pointer at +0x3f0 supplies the original list hit set, signed selection fields and navigation receiver.
+field	MenuWidget_HandleListFocusInput|field:S.p3fc|p3fc	attachedTextRow	keep	The retained child pointer at +0x3fc supplies the attached text-row hit set and visibility target.
+type	MenuWidget_HandleListFocusInput|type|S	MenuWidgetListFocusWindowView	keep	The declared 0x400-byte window prefix retains the observed content mode, focus result and child pointers while preserving unused pointers and raw bits.
+field	MenuWidget_HandleListFocusInput|field:V.f9e|f9e	columnCount	keep	Original LDRSH at list+0x9e supplies the multiplier for combined cursor and scroll rows in the selected-item formula.
+field	MenuWidget_HandleListFocusInput|field:V.fa2|fa2	cursorColumn	keep	The signed halfword at +0xa2 is added to scroll column and the original list setter stores its within-view cursor column here.
+field	MenuWidget_HandleListFocusInput|field:V.fa4|fa4	cursorRow	keep	The signed halfword at +0xa4 is added to scroll row before multiplication by column count.
+field	MenuWidget_HandleListFocusInput|field:V.fa6|fa6	scrollRow	keep	The original list setter derives and stores the first visible row at +0xa6 and the focus formula adds cursor row.
+field	MenuWidget_HandleListFocusInput|field:V.fa8|fa8	scrollColumn	keep	The original list setter derives and stores the first visible column at +0xa8 and the focus formula adds cursor column.
+type	MenuWidget_HandleListFocusInput|type|V	MenuWidgetListFocusSelectionView	keep	The declared 0xaa-byte selection prefix preserves its two-byte gap and the five original signed halfword operands.
+param	MenuWidget_HandleListFocusInput|param:Touch_GetPos|a	touchXOut	keep	Original Touch_GetPos writes its first result to stack+5 and this handler passes that byte as rectangle lookup X.
+param	MenuWidget_HandleListFocusInput|param:Touch_GetPos|b	touchYOut	keep	Original Touch_GetPos writes its second result to stack+4 and this handler passes that byte as rectangle lookup Y.
+param	MenuWidget_HandleListFocusInput|param:HitRects_FindAt|a	hitRects	keep	The original receiver searches the counted enabled hit set and requires matching flags and coordinate bounds.
+param	MenuWidget_HandleListFocusInput|param:HitRects_FindAt|b	x	keep	The original rectangle receiver compares this coordinate with each matching record left and right words.
+param	MenuWidget_HandleListFocusInput|param:HitRects_FindAt|c	y	keep	The original rectangle receiver compares this coordinate with each matching record top and bottom words.
+param	MenuWidget_HandleListFocusInput|param:HitRects_FindAt|d	flagMask	keep	The original receiver intersects this argument with each record flags word and the handler retains its one and eight masks.
+param	MenuWidget_HandleListFocusInput|param:HitRects_HasOtherHitAt|a	selfHitRects	keep	The original other-hit receiver excludes this set and searches the remaining enabled entries in its eight-slot registry.
+param	MenuWidget_HandleListFocusInput|param:HitRects_HasOtherHitAt|b	x	keep	The original other-hit receiver preserves incoming r1 as the X argument forwarded to each rectangle lookup.
+param	MenuWidget_HandleListFocusInput|param:HitRects_HasOtherHitAt|c	y	keep	The original other-hit receiver preserves incoming r2 as the Y argument forwarded to each rectangle lookup.
+param	MenuWidget_HandleListFocusInput|param:UiObj_SendControlEvent|a	receiver	keep	The original wrapper forwards this object to UiObj_CallHandler with a three-word control message.
+param	MenuWidget_HandleListFocusInput|param:UiObj_SendControlEvent|b	eventCode	keep	The original wrapper stores incoming r1 in the second message word and this handler supplies 0x8002.
+param	MenuWidget_HandleListFocusInput|param:UiObj_SendControlEvent|c	eventValue	keep	The original wrapper stores incoming r2 in the third message word and this handler supplies zero.
+param	MenuWidget_HandleListFocusInput|param:UiList_SetScrollAndSelection|a	list	keep	The original receiver updates this list cursor and scroll state while retaining its null guard and child upload-mark clearing.
+param	MenuWidget_HandleListFocusInput|param:UiList_SetScrollAndSelection|b	scrollIndex	keep	The original receiver forwards this flattened scroll-origin operand to the cursor setter and this handler supplies zero.
+param	MenuWidget_HandleListFocusInput|param:UiList_SetScrollAndSelection|c	selectionIndex	keep	The original receiver forwards this target item index to its signed cursor-and-scroll setter without changing the caller carrier.
+param	MenuWidget_HandleListFocusInput|param:UiList_SetScrollAndSelection|d	notifySelectionChange	keep	The original nonzero operand triggers the indexed 0x8000 control event after the cursor and scroll update.
+param	MenuWidget_HandleListFocusInput|param:MenuWidget_SetAttachedTextRowVisibility|a	window	keep	The original visibility receiver accesses this content window attached child and signed visibility-request bit.
+param	MenuWidget_HandleListFocusInput|param:MenuWidget_SetAttachedTextRowVisibility|b	visibilityInput	keep	The original receiver retains only the raw input low bit and sign-extends the resulting request when forwarding to the text-row child.
+param	MenuWidget_HandleListFocusInput|param:Sound_PlayMenuEffect|a	effectId	keep	The original focus-change branch supplies menu effect ID eight to this sound receiver.
+param	MenuWidget_HandleListFocusInput|param:UiList_HandleInput|a	list	keep	The original fallback forwards the retained preview list to the navigation and confirmation handler.
+param	MenuWidget_HandleListFocusInput|param:UiList_HandleInput|b	pressedKeys	keep	The original fallback places the fresh Pad_GetPressed result in r1 and the receiver retains halfword key-mask reads.
+param	MenuWidget_HandleListFocusInput|param:UiList_HandleInput|c	repeatKeys	keep	The original fallback places the fresh Pad_GetRepeat result in r2 for navigation-repeat handling.
+param	MenuWidget_HandleListFocusInput|param:UiList_HandleInput|d	heldKeys	keep	The original fallback places the fresh Pad_GetHeld result in r3 for the existing navigation receiver.
+param	MenuWidget_HandleListFocusInput|param:UiList_HandleInput|e	touchFlags	keep	The original fallback stores the fresh touch flags as the fifth argument and the receiver preserves its halfword narrowing.
+param	MenuWidget_HandleListFocusInput|param:MenuWidget_HandleListFocusInput|a	window	keep	The original first argument supplies the content window preview list, attached row, result byte and focus controls.
+local	MenuWidget_HandleListFocusInput|local:MenuWidget_HandleListFocusInput:line51|r5	repeatKeys	keep	Both original assignments to this carrier receive Pad_GetRepeat and its uses remain repeat-key tests or receiver forwarding.
+local	MenuWidget_HandleListFocusInput|local:MenuWidget_HandleListFocusInput:line52|r8	attachedTextRow	keep	The original local retains the attached text-row child and accesses that child hit set at +0x84.
+local	MenuWidget_HandleListFocusInput|local:MenuWidget_HandleListFocusInput:line53|r2	selectionIndex	keep	The original local carries either the hit-record index or an endpoint choice index into selection update with unchecked and count-minus-one behavior preserved.
+local	MenuWidget_HandleListFocusInput|local:MenuWidget_HandleListFocusInput:line54|v	selectedItemIndex	keep	The original signed computation combines columns times scroll-plus-cursor rows with scroll-plus-cursor columns and retains the null fallback.
+local	MenuWidget_HandleListFocusInput|local:MenuWidget_HandleListFocusInput:line55|x5	touchX	keep	The original first touch output byte at stack+5 becomes the X operand of both hit receivers unchanged.
+local	MenuWidget_HandleListFocusInput|local:MenuWidget_HandleListFocusInput:line55|x4	touchY	keep	The original second touch output byte at stack+4 becomes the Y operand of both hit receivers unchanged.
+local	MenuWidget_HandleListFocusInput|local:MenuWidget_HandleListFocusInput:line125|w	listSelection	keep	The original local views the retained list through the signed column, cursor and scroll halfwords used by the selected-item formula.
