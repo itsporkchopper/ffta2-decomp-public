@@ -1,7 +1,7 @@
 #include "types.h"
 
 typedef struct { u8 pad0[4]; u8 *f4; u8 pad[0x14]; u8 *f1c; } G;
-extern G data_0212e4b0;
+extern G gTextFontPaletteBlockCount;
 
 extern s32 Text_IsControlCode(s32);
 extern s32 Text_GetControlArgument(u8 *);
@@ -39,6 +39,6 @@ s32 EventMessage_GetTokenAdvance(u8 *p)
             return 0;
         }
     }
-    MI_CpuCopy8(data_0212e4b0.f1c + ((u8)(r4 - 1) * 4 + 2), &v, 4);
-    return data_0212e4b0.f4[*(u16 *)(data_0212e4b0.f1c + v + 2) + 2];
+    MI_CpuCopy8(gTextFontPaletteBlockCount.f1c + ((u8)(r4 - 1) * 4 + 2), &v, 4);
+    return gTextFontPaletteBlockCount.f4[*(u16 *)(gTextFontPaletteBlockCount.f1c + v + 2) + 2];
 }

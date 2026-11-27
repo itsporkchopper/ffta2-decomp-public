@@ -1,5 +1,5 @@
 #include "types.h"
-extern struct { u8 pad[0x28]; u32 f28; } data_0212e4b0;
+extern struct { u8 pad[0x28]; u32 f28; } gTextFontPaletteBlockCount;
 extern u8 gMsgRomIndexPathFmt[];
 extern void Mem_FreeThunk();
 extern u32 Language_GetResourceIndex(void);
@@ -13,15 +13,15 @@ void Msg_LoadLocalizedArchiveIndex(void)
 {
     u8 buf[0x40];
     u32 h, sz, r;
-    if (data_0212e4b0.f28 != 0) {
+    if (gTextFontPaletteBlockCount.f28 != 0) {
         Mem_FreeThunk();
-        data_0212e4b0.f28 = 0;
+        gTextFontPaletteBlockCount.f28 = 0;
     }
     OS_SPrintf(buf, gMsgRomIndexPathFmt, Language_GetResourceIndex());
     h = FileEntry_Open(buf);
     sz = FileEntry_GetSize();
     r = Mem_AllocFromHeap(0, sz, 6, 0);
-    data_0212e4b0.f28 = r;
+    gTextFontPaletteBlockCount.f28 = r;
     FileEntry_ReadBlocking(h, r, sz);
     FileEntry_Close(h);
 }

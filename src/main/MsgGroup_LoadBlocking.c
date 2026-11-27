@@ -2,7 +2,7 @@
 #pragma opt_propagation off
 typedef struct { u32 f0, f4, f8, fc, f10, f14, f18, f1c; } E;
 extern E gMsgGroups[];
-extern struct { u8 pad[0x28]; u32 f28; } data_0212e4b0;
+extern struct { u8 pad[0x28]; u32 f28; } gTextFontPaletteBlockCount;
 extern u8 gMsgGroupPakPathFmt[];
 extern s32 MsgGroup_FindIndex();
 extern s32 MsgGroup_GetLoadState();
@@ -21,7 +21,7 @@ s32 MsgGroup_LoadBlocking(u32 a, s32 b)
     if (MsgGroup_GetLoadState(b) != 0) return 0;
     e = &gMsgGroups[(s32)e];
     OS_SPrintf(buf, gMsgGroupPakPathFmt, Language_GetResourceIndex());
-    e->f8 = FileEntry_OpenPacked(data_0212e4b0.f28, buf, b, 1);
+    e->f8 = FileEntry_OpenPacked(gTextFontPaletteBlockCount.f28, buf, b, 1);
     e->fc = FileEntry_GetSize();
     { s32 m = e->fc; s32 f; f = m < 0 ? 0 : (m = m, 1); if (m < 0) m = -m; e->f10 = Mem_AllocFromHeap(a, m, 1, f); }
     e->f0 = a;
