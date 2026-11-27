@@ -1,0 +1,67 @@
+param	UnitActor_GetOrCreate|param:UnitActor_FindByUnit|a	actorManager	keep	The original receiver loads the manager active-actor head at +0x25a0 and tail-calls List_FindByKey while preserving physical r1.
+param	UnitActor_GetOrCreate|param:UnitActor_FindFree|a	actorPool	keep	The original receiver scans eighteen 248-byte records from this base and returns one whose unit word at +0xc is zero.
+param	UnitActor_GetOrCreate|param:UnitActor_SetColor|n	actor	keep	The original supplies the newly selected actor to the receiver that writes its embedded-instance color under the existing lock gate.
+param	UnitActor_GetOrCreate|param:UnitActor_SetColor|v	colorBgr555	keep	The receiver stores the low halfword at actor +0x60 and this call supplies packed white 0x7fff.
+param	UnitActor_GetOrCreate|param:UnitActor_SetAlpha|n	actor	keep	The original supplies the newly selected actor to the receiver that writes its embedded-instance alpha under the existing lock gate.
+param	UnitActor_GetOrCreate|param:UnitActor_SetAlpha|v	alpha	keep	The receiver stores the low byte at actor +0x5a and this call supplies 31.
+param	UnitActor_GetOrCreate|param:SpriteInstance_Init|p	instance	keep	The original passes actor +0x1c and the receiver clears and initializes 84 bytes from that embedded sprite base.
+param	UnitActor_GetOrCreate|param:Unit_GetProperty|id	unit	keep	The original passes the incoming unit to Unit_GetProperty for the property-eight flag test.
+param	UnitActor_GetOrCreate|param:Unit_GetProperty|n	propertyId	keep	The original second argument is property selector eight in the named unit getter.
+param	UnitActor_GetOrCreate|param:UnitActor_ChoosePolygonId|a	actorManager	keep	The receiver searches this manager active actors and projection instances for an unused polygon ID.
+param	UnitActor_GetOrCreate|param:UnitActor_SetTileVertexColorUpdatesEnabled|n	actor	keep	The receiver uses this actor pointer to install its instance-position callback and callback context.
+param	UnitActor_GetOrCreate|param:UnitActor_SetTileVertexColorUpdatesEnabled|f	enabled	keep	The receiver installs or clears its tile-vertex-color position callback according to whether this value is nonzero.
+param	UnitActor_GetOrCreate|param:func_02065d94|id	unit	keep	The original supplies the unit whose property six is tested by this receiver before projection storage is created.
+param	UnitActor_GetOrCreate|param:Mem_AllocHeap6|n	byteCount	keep	The original requests 420 or 20 bytes from heap six through this signed byte-count carrier.
+param	UnitActor_GetOrCreate|param:MI_CpuFill8|p	destination	keep	The original passes the newly allocated projection storage as the byte-fill destination.
+param	UnitActor_GetOrCreate|param:MI_CpuFill8|v	fillValue	keep	The original supplies zero through this unchanged byte-fill value argument.
+param	UnitActor_GetOrCreate|param:MI_CpuFill8|n	byteCount	keep	The original supplies the corresponding 420-byte or 20-byte allocation extent to the byte-fill receiver.
+param	UnitActor_GetOrCreate|param:SpriteInstance_InitForProjection|p	instance	keep	The original passes each indexed 84-byte projection sprite to its initializer.
+param	UnitActor_GetOrCreate|param:UnitActor_SyncTilePlacement|n	actor	keep	The receiver reads this actor unit and its slot tile coordinates before updating the actor world position.
+param	UnitActor_GetOrCreate|param:List_Prepend|l	head	keep	The original passes the current active-actor head and replaces it with the returned prepended head.
+param	UnitActor_GetOrCreate|param:List_Prepend|n	node	keep	The original passes the initialized actor as the node inserted at the active-list front.
+param	UnitActor_GetOrCreate|param:UnitActor_QueueAnimation|a	actorManager	keep	The receiver uses this manager for command insertion and comparison against its projection-source actor.
+param	UnitActor_GetOrCreate|param:UnitActor_QueueAnimation|n	actor	keep	The receiver inserts animation and optional cache-cleanup commands for this actor.
+param	UnitActor_GetOrCreate|param:UnitActor_QueueAnimation|c	animationId	keep	The receiver accepts only animation IDs below 255 before the command builder stores its halfword ID.
+param	UnitActor_GetOrCreate|param:UnitActor_QueueAnimation|d	facing	keep	The command builder narrows this original facing argument into command byte +0x11.
+param	UnitActor_GetOrCreate|param:UnitActor_QueueAnimation|e	animationControlFlags	keep	The original forwards these control flags to the command builder which ORs bit zero and stores a halfword.
+param	UnitActor_GetOrCreate|param:UnitActor_QueueAnimation|f	forceCacheCleanup	keep	The receiver permits nonzero here to queue cache cleanup even when the requested actor differs from the projection source.
+param	UnitActor_GetOrCreate|param:UnitActor_QueueAnimation|g	prependCommands	keep	The receiver selects prepend insertion for nonzero and enqueue insertion otherwise.
+param	UnitActor_GetOrCreate|param:UnitActor_QueueStateAnimation|a	actorManager	keep	The state-animation wrapper forwards this original manager to UnitActor_QueueStateAnimationTransition.
+param	UnitActor_GetOrCreate|param:UnitActor_QueueStateAnimation|n	actor	keep	The state-animation wrapper forwards this original actor to UnitActor_QueueStateAnimationTransition.
+param	UnitActor_GetOrCreate|param:UnitActor_EnqueueCommand|a	actorManager	keep	The receiver obtains a free command from this manager before appending it.
+param	UnitActor_GetOrCreate|param:UnitActor_EnqueueCommand|n	actor	keep	The receiver appends the acquired command to this actor command-list head at +0xc4.
+param	UnitActor_GetOrCreate|param:UnitActor_AddStatusIconEntry|id	unit	keep	The receiver stores this unit in an available status-icon entry after retaining its property-eight flag gate.
+param	UnitActor_GetOrCreate|param:fl|id	unit	keep	This helper tests unit property eight mask 0x20 without assigning that raw flag a gameplay category.
+field	UnitActor_GetOrCreate|field:M.fc|fc	unit	keep	The original stores incoming r1 at actor +0xc and List_FindByKey compares that same unit key.
+field	UnitActor_GetOrCreate|field:M.f10|f10	randomState	keep	The original seeds this word and UnitActor_NextRandomU16 updates it with multiplier times state plus increment.
+field	UnitActor_GetOrCreate|field:M.f14|f14	randomMultiplier	keep	The original stores 0x5d588b65 here and UnitActor_NextRandomU16 multiplies this word by the state.
+field	UnitActor_GetOrCreate|field:M.f18|f18	randomIncrement	keep	The original stores 0x269ec3 here and UnitActor_NextRandomU16 adds this word to the state product.
+field	UnitActor_GetOrCreate|field:M.f1c|f1c	spriteInstancePrefix	keep	This declared twelve-byte prefix starts the embedded sprite passed to the original 84-byte initializer without changing its wider writes.
+field	UnitActor_GetOrCreate|field:M.f28|f28	spriteInstanceKey	keep	The original stores the embedded sprite base here at instance-relative +0xc for its instance key.
+field	UnitActor_GetOrCreate|field:M.f64|f64	polygonId	keep	The original writes the selected polygon ID at actor +0x64 which is the embedded sprite polygon-ID word at +0x48.
+field	UnitActor_GetOrCreate|field:M.fef|fef	alphaFactor	keep	The original initializes actor +0xef to 31 and UnitActor_SetAlphaFactorByUnit updates this same byte under its lock gate.
+type	UnitActor_GetOrCreate|type|M	UnitActorCreationActorPrefixView	keep	This declaration spans 240 bytes while original free-pool scanning uses 248-byte records and every wider initializer access remains unchanged.
+field	UnitActor_GetOrCreate|field:E.f48|f48	polygonId	keep	The original writes a chosen polygon ID into this +0x48 word in each projection instance.
+type	UnitActor_GetOrCreate|type|E	UnitActorCreationProjectionInstanceView	keep	This unchanged 84-byte projection view exposes its polygon-ID word and matches the original instance stride.
+field	UnitActor_GetOrCreate|field:S.f5a0|f5a0	activeActorHead	keep	The original prepends the initialized actor through this head and UnitActor_FindByUnit searches that same active list.
+field	UnitActor_GetOrCreate|field:S.f5a4|f5a4	spriteAnimationManager	keep	Projection loaders pass this manager word to SpriteAnim_Create and the palette receiver as the sprite-animation manager address.
+field	UnitActor_GetOrCreate|field:S.f5a8|f5a8	projectionActor	keep	The original publishes the projection source actor here and the projection updater reads this same actor pointer.
+field	UnitActor_GetOrCreate|field:S.f5ac|f5ac	projectionInstances	keep	The original allocates and clears 420 bytes here then initializes five instances at 84-byte strides.
+field	UnitActor_GetOrCreate|field:S.f5b0|f5b0	projectionAnimationEntries	keep	The original allocates and clears 20 bytes here and the projection bind and update paths index five animation-entry pointers.
+type	UnitActor_GetOrCreate|type|S	UnitActorCreationManagerTailView	keep	This existing tail view exposes the active actor head and projection ownership words while preserving its preceding opaque interval.
+type	UnitActor_GetOrCreate|type|A	UnitActorCreationManagerPrefixView	keep	This unchanged 0x25b4-byte manager prefix reaches the creation-related tail without asserting a complete manager allocation size.
+field	UnitActor_GetOrCreate|field:O.f10|f10	commandKind	keep	The original fallback stores command kind twelve in this byte consumed by the command dispatcher.
+field	UnitActor_GetOrCreate|field:O.f11|f11	facing	keep	The animation command builder stores the narrowed facing byte here and the dispatcher forwards it to animation switching.
+field	UnitActor_GetOrCreate|field:O.f12|f12	commandFlags	keep	The original fallback writes 0x101 into this halfword and the dispatcher retains its raw control-bit interpretation.
+type	UnitActor_GetOrCreate|type|O	UnitActorCreationCommandPrefixView	keep	This existing 20-byte command prefix exposes kind, facing and flags while leaving later command-specific operands outside its declaration.
+param	UnitActor_GetOrCreate|param:UnitActor_GetOrCreate|a	actorManager	keep	The original uses this manager for unit lookup, free-record scanning, projection storage and command insertion.
+param	UnitActor_GetOrCreate|param:UnitActor_GetOrCreate|id	unit	keep	The original preserves incoming r1 through lookup and stores it as the new actor unit key while retaining the early existing-actor return.
+param	UnitActor_GetOrCreate|param:UnitActor_GetOrCreate|c	initialAnimationId	keep	The original chooses explicit animation initialization for IDs below 255 and the state-animation fallback otherwise.
+param	UnitActor_GetOrCreate|param:UnitActor_GetOrCreate|d	initialFacing	keep	The original retains this facing carrier only for the explicit-animation queue path and preserves its byte narrowing downstream.
+param	UnitActor_GetOrCreate|param:UnitActor_GetOrCreate|e	animationControlFlags	keep	The original forwards this raw control word on the explicit-animation path and preserves downstream halfword truncation.
+local	UnitActor_GetOrCreate|local:UnitActor_GetOrCreate:line36|n	actor	keep	This local holds the original unchecked free-pool result throughout initialization and is returned after setup.
+local	UnitActor_GetOrCreate|local:UnitActor_GetOrCreate:line37|v	polygonId	keep	This local carries fixed polygon ID five or the chosen free polygon ID into the embedded sprite.
+local	UnitActor_GetOrCreate|local:UnitActor_GetOrCreate:line38|base	randomSeedBase	keep	The original adds this loaded word to Rand_NextU32 output to seed actor state without establishing a hardware-specific name.
+local	UnitActor_GetOrCreate|local:UnitActor_GetOrCreate:line39|i	projectionInstanceIndex	keep	The original counter initializes five projection instances at 84-byte strides.
+local	UnitActor_GetOrCreate|local:UnitActor_GetOrCreate:line40|t	existingActor	keep	The original returns this unit-lookup result immediately when nonnull.
+local	UnitActor_GetOrCreate|local:UnitActor_GetOrCreate:line83|o	initialCommand	keep	This local receives the fallback command whose kind is twelve and raw flags are 0x101.

@@ -1,0 +1,4 @@
+field	Auction_InitializeBidderSlots|field:GG.q|q	stateBuffer	keep	The original loads gAuction +8 as the state base for every 0x118-strided bidder byte and value-pointer access while preserving the EB and EP macros.
+type	Auction_InitializeBidderSlots|type|GG	AuctionBidderSlotStatePointerView	keep	This existing twelve-byte projection exposes the state pointer at +8 and leaves the first two global words unclassified.
+local	Auction_InitializeBidderSlots|local:Auction_InitializeBidderSlots:line13|j	slotValueIndex	keep	The original inner counter ranges zero through three while clearing bidder-relative bytes +0x128 through +0x12b.
+local	Auction_InitializeBidderSlots|local:Auction_InitializeBidderSlots:line13|i	bidderIndex	keep	The original counter first clears six records then indexes bidder IDs and four value pointers until Auction_GetBidderListCount without adding a clamp.

@@ -1,0 +1,1 @@
+data	data_021318a8	gAuctionBidderListCount	keep	The released and original owner is exactly four bytes at 0x021318a8 through 0x021318ac, with two main-qualified builder word clears, two unique-insertion word increments and the count getter word read across all five original carriers while the preceding two-byte owner and following slot bytes remain unchanged.

@@ -1,0 +1,8 @@
+type	WorldMap_TryAddBidder|type|G	WorldMapBidderListLimitView	keep	This unchanged tagged-struct and typedef view exposes the signed limit word at world-map offset 0x88b0 used by the original append rejection.
+field	WorldMap_TryAddBidder|field:G.w8b0|w8b0	bidderCountLimit	keep	The original seed routine copies group byte seven into this word and append uses signed count-at-least-limit rejection.
+type	WorldMap_TryAddBidder|type|R	AuctionBidderExclusionFlagView	keep	This unchanged 44-byte tagged prefix exposes only the original bidder-record exclusion halfword at offset 0x2a without assigning its remaining bytes.
+field	WorldMap_TryAddBidder|field:R.h2a|h2a	exclusionSaveFlagId	keep	The original reads this halfword and rejects insertion when its nonzero saved-flag ID returns set from SaveData_GetFlag.
+param	WorldMap_TryAddBidder|param:SaveData_GetFlag|a	flagId	keep	The original passes the exclusion halfword directly in r0 to the saved-flag receiver without changing its width or gate.
+param	WorldMap_TryAddBidder|param:WorldMap_TryAddBidder|a	bidderId	keep	The original preserves incoming r0 as the bidder ID, forwards it to the undeclared-argument data getter, compares full-word equality with list bytes and appends only its low byte.
+local	WorldMap_TryAddBidder|local:WorldMap_TryAddBidder:line15|i	bidderListIndex	keep	The original scans indices below the physical r0 count getter and appends only when the index equals that count and is below the signed configured limit.
+local	WorldMap_TryAddBidder|local:WorldMap_TryAddBidder:line16|h	exclusionSaveFlagId	keep	This unsigned local holds the original exclusion halfword through its nonzero and saved-flag tests without altering the physical getter return.
