@@ -15846,7 +15846,7 @@ src/main/Battle_GetDirectionTowardFilteredUnitOrRandom.c:
     complete
     .text       start:0x020c7c54 end:0x020c7d1c
 
-src/main/func_020bc3bc.c:
+src/main/Battle_AssignEntryAndInitializeSlotValues.c:
     complete
     .text       start:0x020bc3bc end:0x020bc570
 
