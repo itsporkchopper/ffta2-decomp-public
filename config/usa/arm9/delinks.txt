@@ -6488,7 +6488,7 @@ src/main/ItemData_IsWeapon.c:
     complete
     .text       start:0x02048a78 end:0x02048b08
 
-src/main/func_02048b08.c:
+src/main/ItemData_UsesDelayedMovementTransitionEffect.c:
     complete
     .text       start:0x02048b08 end:0x02048b24
 
@@ -7072,7 +7072,7 @@ src/main/UnitActor_IsVisible.c:
     complete
     .text       start:0x02059654 end:0x02059668
 
-src/main/func_02059668.c:
+src/main/UnitActor_IsHideMarked.c:
     complete
     .text       start:0x02059668 end:0x0205967c
 
@@ -7172,7 +7172,7 @@ src/main/Unit_GetMovementTileHeight.c:
     complete
     .text       start:0x0205f3d4 end:0x0205f404
 
-src/main/func_0205f404.c:
+src/main/Unit_UsesDelayedMovementTransitionEffect.c:
     complete
     .text       start:0x0205f404 end:0x0205f450
 
@@ -7324,7 +7324,7 @@ src/main/UnitActor_RunFadeInTask.c:
     complete
     .text       start:0x0205b848 end:0x0205b930
 
-src/main/func_0205b930.c:
+src/main/UnitActorManager_QueueMarkedActorFadeIns.c:
     complete
     .text       start:0x0205b930 end:0x0205b9cc
 
@@ -8672,7 +8672,7 @@ src/main/func_0206a8ec.c:
     complete
     .text       start:0x0206a8ec end:0x0206a8fc
 
-src/main/func_0206a8fc.c:
+src/main/ScriptBuiltin_QueryMovementTileInteractionStatus.c:
     complete
     .text       start:0x0206a8fc end:0x0206a960
 
@@ -9432,7 +9432,7 @@ src/main/func_0206d5e0.c:
     complete
     .text       start:0x0206d5e0 end:0x0206d61c
 
-src/main/func_0206d61c.c:
+src/main/Battle_HasMovementTileInteractionResult.c:
     complete
     .text       start:0x0206d61c end:0x0206d63c
 
@@ -11444,7 +11444,7 @@ src/main/func_02091aac.c:
     complete
     .text       start:0x02091aac end:0x02091abc
 
-src/main/func_020917fc.c:
+src/main/EventScript_SetTransitionResourceEntryId.c:
     complete
     .text       start:0x020917fc end:0x0209180c
 
@@ -11452,11 +11452,11 @@ src/main/func_0209180c.c:
     complete
     .text       start:0x0209180c end:0x0209181c
 
-src/main/func_02091abc.c:
+src/main/EventScript_SetMenuUnitTemplateIndex.c:
     complete
     .text       start:0x02091abc end:0x02091acc
 
-src/main/func_0209181c.c:
+src/main/EventScript_SetTransitionQueuedScriptId.c:
     complete
     .text       start:0x0209181c end:0x0209182c
 
@@ -11476,7 +11476,7 @@ src/main/EventScript_FreeStateBuffer.c:
     complete
     .text       start:0x02091868 end:0x02091894
 
-src/main/func_02091ae4.c:
+src/main/EventScript_SetPartyMenuRosterCopyComplete.c:
     complete
     .text       start:0x02091ae4 end:0x02091b04
 
@@ -11936,7 +11936,7 @@ src/main/EfxAux_ReleaseSavedPlaybackNodes.c:
     complete
     .text       start:0x02098d20 end:0x02098d58
 
-src/main/func_02098dec.c:
+src/main/EventScript_SetOrClearEntryMapping.c:
     complete
     .text       start:0x02098dec end:0x02098e10
 
@@ -12256,7 +12256,7 @@ src/main/EventScript_UpdateTask.c:
     complete
     .text       start:0x020992b4 end:0x02099b98
 
-src/main/func_020976e0.c:
+src/main/EventScript_TestTileRectangleOccupancy.c:
     complete
     .text       start:0x020976e0 end:0x020977d0
 
@@ -12656,7 +12656,7 @@ src/main/EventScript_OpRestoreUnitFromBackup.c:
     complete
     .text       start:0x0209f390 end:0x0209f3a0
 
-src/main/func_0209f3a0.c:
+src/main/EventScript_OpPrepareTemplateUnitMenu.c:
     complete
     .text       start:0x0209f3a0 end:0x0209f3c4
 
@@ -12936,7 +12936,7 @@ src/main/EventScript_OrUnitFlags.c:
     complete
     .text       start:0x0209e918 end:0x0209e96c
 
-src/main/func_0209e96c.c:
+src/main/EventScript_OpSetTileFlagGridPrefixByte.c:
     complete
     .text       start:0x0209e96c end:0x0209e984
 
@@ -13228,7 +13228,7 @@ src/main/func_0209e260.c:
     complete
     .text       start:0x0209e260 end:0x0209e27c
 
-src/main/func_0209e27c.c:
+src/main/EventScript_OpSetTransitionEntryAndQueuedScript.c:
     complete
     .text       start:0x0209e27c end:0x0209e2ac
 
@@ -15490,7 +15490,7 @@ src/main/SaveData_GetTileFlagsAtPosition.c:
     complete
     .text       start:0x020bcd18 end:0x020bcd4c
 
-src/main/func_020bcd4c.c:
+src/main/SaveData_SetTileFlagGridPrefixByte.c:
     complete
     .text       start:0x020bcd4c end:0x020bcd68
 
@@ -16094,7 +16094,7 @@ src/main/func_020d3bc0.c:
     complete
     .text       start:0x020d3bc0 end:0x020d3bd0
 
-src/main/func_020d3bd0.c:
+src/main/EventScript_SetSavedEventFileIndex.c:
     complete
     .text       start:0x020d3bd0 end:0x020d3be4
 
@@ -16402,7 +16402,7 @@ src/main/SystemData_GetAdjustmentRecord.c:
     complete
     .text       start:0x020cb2cc end:0x020cb308
 
-src/main/func_020cb308.c:
+src/main/SystemData_GetMenuTextContentRecord.c:
     complete
     .text       start:0x020cb308 end:0x020cb344
 
@@ -19022,11 +19022,11 @@ src/main/MenuWidget_ClearFlaggedEntryDayCountdown.c:
     complete
     .text       start:0x020f59b4 end:0x020f5a10
 
-src/main/func_020f5a10.c:
+src/main/MenuWidget_FindFirstEntryMappedToValueIncludingOverrides.c:
     complete
     .text       start:0x020f5a10 end:0x020f5a20
 
-src/main/func_020f5a20.c:
+src/main/MenuWidget_FindNodeInfoMessageEntry.c:
     complete
     .text       start:0x020f5a20 end:0x020f5a74
 
@@ -19050,23 +19050,23 @@ src/main/MenuWidget_AdvanceEntryResultPresentationState.c:
     complete
     .text       start:0x020f5b0c end:0x020f5b60
 
-src/main/func_020f4a6c.c:
+src/main/MenuWidget_CollectFilteredTextContentIds.c:
     complete
     .text       start:0x020f4a6c end:0x020f4af8
 
-src/main/func_020f4af8.c:
+src/main/MenuWidget_AssignEligibleTextContentOrder.c:
     complete
     .text       start:0x020f4af8 end:0x020f4b70
 
-src/main/func_020f4988.c:
+src/main/MenuWidget_EvaluateTextContentConditions.c:
     complete
     .text       start:0x020f4988 end:0x020f49fc
 
-src/main/func_020f49fc.c:
+src/main/MenuWidget_GetTextContentState.c:
     complete
     .text       start:0x020f49fc end:0x020f4a6c
 
-src/main/func_020f4960.c:
+src/main/MenuWidget_GetTextContentOrderStorage.c:
     complete
     .text       start:0x020f4960 end:0x020f4988
 
@@ -19098,7 +19098,7 @@ src/main/MenuWidget_GetEntryGridOrder.c:
     complete
     .text       start:0x020f5e4c end:0x020f5e88
 
-src/main/func_020f5e88.c:
+src/main/MenuWidget_GetTextContentOrder.c:
     complete
     .text       start:0x020f5e88 end:0x020f5e98
 
@@ -19110,11 +19110,11 @@ src/main/func_020f5eb8.c:
     complete
     .text       start:0x020f5eb8 end:0x020f5ec4
 
-src/main/func_020f5ec4.c:
+src/main/MenuWidget_AssignEligibleTextContentOrderIfListGateClear.c:
     complete
     .text       start:0x020f5ec4 end:0x020f5ee4
 
-src/main/func_020f5ee4.c:
+src/main/MenuWidget_ApplyTextContentSaveUpdates.c:
     complete
     .text       start:0x020f5ee4 end:0x020f5f40
 
@@ -19354,7 +19354,7 @@ src/main/MenuWidget_AdjustItemRewardCount.c:
     complete
     .text       start:0x020f6468 end:0x020f649c
 
-src/main/func_020f649c.c:
+src/main/MenuWidget_ClearItemRewardCount.c:
     complete
     .text       start:0x020f649c end:0x020f64b0
 
@@ -21174,7 +21174,7 @@ src/main/EventScript_QueryUnitPlacementCapacity.c:
     complete
     .text       start:0x021139ac end:0x021139d0
 
-src/main/func_021139d0.c:
+src/main/EventScript_QueryAnyUnitInTileRectangle.c:
     complete
     .text       start:0x021139d0 end:0x02113a58
 
@@ -21454,7 +21454,7 @@ src/main/ResourceHeap_Shutdown.c:
     complete
     .text       start:0x0211431c end:0x021143b8
 
-src/main/func_021137d4.c:
+src/main/EventScript_QueryUnitInTileRectangle.c:
     complete
     .text       start:0x021137d4 end:0x021138ac
 
@@ -22450,7 +22450,7 @@ src/main/LineStepper_InitYMajor.c:
     complete
     .text       start:0x020d7208 end:0x020d7280
 
-src/main/func_020faf54.c:
+src/main/BattleMapObject_PassesUnitInteractionFilter.c:
     complete
     .text       start:0x020faf54 end:0x020fafb8
 
