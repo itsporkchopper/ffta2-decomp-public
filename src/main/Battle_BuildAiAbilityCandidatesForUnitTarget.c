@@ -14,7 +14,7 @@ extern s32 Battle_BuildAbilityTileList(u8 *buf, u32 a, u32 b, u32 c, u32 d, u32 
 extern s32 Battle_CheckAbilityPlacementTile(u32 a, u32 b, u32 x, u32 y);
 extern s32 Battle_IsActorTileAllowedBySearchAndObjects(u8 *q, u32 x, u32 y, u32 n);
 extern s32 Unit_FootprintIntersectsTileList(u8 *p, s32 n, u32 a);
-extern s32 func_02048c08(u32 a, u32 b);
+extern s32 Battle_UsesItemArcTargetResolution(u32 a, u32 b);
 extern Inf *ItemData_GetRecord(u32 id);
 extern s32 BattleVisual_BuildTileToTileArc(u32 a, u32 b, u32 x, u32 y, u32 px, u32 py, u32 f5, Res *r, u32 z);
 extern s32 Battle_ScoreAiAbilityFootprint(void *s, u8 *base, s32 n, u32 b, u32 x, u32 y, u32 z);
@@ -71,7 +71,7 @@ jb:
     if (Battle_IsActorTileAllowedBySearchAndObjects(q, r7->x, r7->y, lim) == 0) goto next;
     m = Battle_BuildAbilityTileList(bb, s->f0, id, a, 1, r7->x, r7->y, (s8)p->x, (s8)p->y);
     if (Unit_FootprintIntersectsTileList(bb, m, c) == 0) goto next;
-    if (func_02048c08(id, a) != 0) {
+    if (Battle_UsesItemArcTargetResolution(id, a) != 0) {
         Inf *o = ItemData_GetRecord(id);
         if (BattleVisual_BuildTileToTileArc(s->f0, c, r7->x, r7->y, p->x, p->y, o->f5, &res, 0) == 0) goto next;
         if (res.f38 != c) goto next;

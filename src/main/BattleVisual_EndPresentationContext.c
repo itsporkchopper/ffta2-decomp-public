@@ -22,7 +22,7 @@ extern void EfxAux_SetPlaybackBuffersSuspended(s32);
 extern void UnitActorManager_SetRecycledAnimationCachePreference(s32, s32);
 extern void Battle_RebuildActorPaletteEffects(void);
 extern void Battle_SetActorPaletteEffectsEnabled(s32);
-extern s32 func_0206f124(void);
+extern s32 Battle_IsActorPaletteEffectWaitGateClear(void);
 extern void Battle_SetActorManagerAlphaFactor(s32);
 extern void UnitActorManager_SetPaletteUpdatesEnabled(s32, s32);
 extern s32 func_020adbe4(void);
@@ -81,7 +81,7 @@ void BattleVisual_EndPresentationContext(S *s, T *t, s32 a, s32 b, s32 e)
 b3:
     t->f0c(1);
 c3:
-    if (func_0206f124() == 0) goto b3;
+    if (Battle_IsActorPaletteEffectWaitGateClear() == 0) goto b3;
     Battle_SetActorManagerAlphaFactor(0x1f);
     UnitActorManager_SetPaletteUpdatesEnabled((s32)s + 0x9db8, 1);
     if (func_020adbe4() == 0) return;

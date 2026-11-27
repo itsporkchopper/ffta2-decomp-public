@@ -8,7 +8,7 @@ typedef struct {
     u16 w4;
 } R;
 extern const u8 data_ov007_0214279c[];
-extern u32 func_020f5e98(u32 a);
+extern u32 MenuWidget_HasTextContentMatchingFilter(u32 a);
 extern u32 MenuWidget_HasEntryMatchingFilter(u32 a);
 extern u32 MenuWidget_CollectFilteredEntryIdsThunk(u32 a, void *b, u32 c);
 extern u32 MenuWidget_CollectFilteredMessageImageIdsThunk(u32 a, void *b, u32 c);
@@ -30,7 +30,7 @@ u32 func_ov007_0213d4f4(u8 t, R *r)
     r->w4 = 0xffff;
     switch (t) {
     case 0:
-        if (func_020f5e98(3) == 0) {
+        if (MenuWidget_HasTextContentMatchingFilter(3) == 0) {
             r->code = 0xafdb;
         } else {
             r->code = 0xafda;

@@ -6,7 +6,7 @@ extern S *gAuctionSub;
 extern u8 *func_020e89a0(void);
 extern s32 func_020e88e8(s32);
 extern s32 func_020e89b4(s32);
-extern s32 func_020e8a94(s32);
+extern s32 Auction_GetAssignmentGroupFlagMaskTwo(s32);
 extern s32 func_ov005_021335f8(void);
 
 s32 AuctionSub_SelectInfoMessageId(void)
@@ -26,7 +26,7 @@ b:
         if (c == 0) goto e;
         if (func_020e88e8(c) == 0x20) {
             r = 0xabfa;
-            if (func_020e8a94(func_020e89b4(c)) != 0) r = 0xabfb;
+            if (Auction_GetAssignmentGroupFlagMaskTwo(func_020e89b4(c)) != 0) r = 0xabfb;
         }
         i++;
     }

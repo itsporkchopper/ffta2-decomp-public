@@ -3,9 +3,9 @@ typedef struct { u8 p0[0xb]; u8 b0b; u8 b0c; u8 b0d; u8 b0e; u8 p1[0x11]; u32 f0
 typedef struct { u8 p0[5]; u8 b5; } S2;
 extern S *AbilityData_GetRecord(s32 b);
 extern S2 *ItemData_GetRecord(s32 a);
-extern s32 func_02045cc4(s32 b);
+extern s32 Ability_UsesAdjacentDiamondTargeting(s32 b);
 extern s32 Ability_UsesMapObjectPlacementTargeting(s32 b);
-extern s32 func_02045cfc(s32 b, s32 *p);
+extern s32 Ability_GetDiamondAreaRadiusAndCenterPolicy(s32 b, s32 *p);
 extern s32 Battle_CollectFilteredDiamondTiles(u8 *out, s32 ptr, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
 extern s32 Battle_CollectCrossTiles(u8 *out, s32 ptr, s32 a, s32 b, s32 c, s32 d);
 extern s32 Battle_CollectBidirectionalLineTiles(u8 *out, s32 ptr, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
@@ -15,7 +15,7 @@ extern s32 Battle_CollectFilteredUnitPositions(u8 *out, s32 ptr, s32 a, s32 b, s
 extern s32 Battle_CollectAllDirectionalOffsetTiles(u8 *out, s32 ptr, s32 a, s32 b, s32 c);
 extern s32 Battle_CollectDirectionalOffsetTiles(u8 *out, s32 ptr, s32 a, s32 b, s32 c, s32 d, s32 e);
 extern s32 func_02048bb4(s32 a);
-extern s32 func_02045c74(s32 ptr, s32 b, s32 a);
+extern s32 Battle_HasWeaponAttackAreaExpansion(s32 ptr, s32 b, s32 a);
 extern s32 Battle_CollectCardinalHeightLimitedRayTiles(u8 *out, s32 ptr, s32 a, s32 b, s32 c, s32 d);
 extern s32 Battle_CollectHeightLimitedRayTiles(u8 *out, s32 ptr, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
 extern s32 Battle_CollectFourDirectionalWideRayTiles(u8 *out, s32 ptr, s32 a, s32 b, s32 c, s32 d);
@@ -25,17 +25,17 @@ extern s32 Unit_GetProperty(s32 a, s32 b);
 extern void Dir_GetDelta(s32 d, s8 *x, s8 *y);
 extern s32 Battle_CollectThreeParallelRayTiles(u8 *out, s32 ptr, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h);
 extern s32 UnitList_CollectUnits(s32 a, s32 b, s32 *c, s32 d);
-extern s32 func_02065ec4(s32 a);
+extern s32 Unit_IsType8A(s32 a);
 extern s32 SaveData_GetFlag(s32 a);
 extern s32 EventScript_ResolvePlacementTemplateIndex(s32 a);
 extern s32 Battle_ReadAndValidatePlacementTile(s32 a, u8 *b, u8 *c);
 extern s32 abs(s32 a);
 extern s32 _s32_div_f(s32 a, s32 b);
 extern u8 gDirFirstPositionGroupFlagId[];
-extern u8 data_02119bd6[][16];
-extern u8 data_02119bd7[][16];
-extern u8 data_02119bd8[][16];
-extern const u8 data_02119bd9[][16];
+extern u8 gDirFirstPositionGroupPrimaryX[][16];
+extern u8 gDirFirstPositionGroupPrimaryY[][16];
+extern u8 gDirFirstPositionGroupFirstAlternateX[][16];
+extern const u8 gDirConfiguredPositionGroupRecordTailStorage[][16];
 #define PR(o, k) (((u8 (*)[2])(o))[k])
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
@@ -60,7 +60,7 @@ s32 Battle_BuildAbilityTileList(u8 *out, s32 ptr, u16 pA, u16 pB, u32 flags, u8 
     fl = s->f1;
     sw = s->b0b;
     if (flags & 0x20) fl = 1;
-    if (func_02045cc4(pB) != 0) {
+    if (Ability_UsesAdjacentDiamondTargeting(pB) != 0) {
         pA = 0;
         sw = 7;
     }
@@ -75,7 +75,7 @@ s32 Battle_BuildAbilityTileList(u8 *out, s32 ptr, u16 pA, u16 pB, u32 flags, u8 
             if (t == 0) t = 1;
             return Battle_CollectFilteredDiamondTiles(out, ptr, t, 0xff0, a5, a6, fl, Ability_UsesMapObjectPlacementTargeting(pB));
         } else {
-            a6 = func_02045cfc(pB, &loc);
+            a6 = Ability_GetDiamondAreaRadiusAndCenterPolicy(pB, &loc);
             return Battle_CollectFilteredDiamondTiles(out, 0, loc, s->b0e << 4, (u8)a7, (u8)a8, a6, Ability_UsesMapObjectPlacementTargeting(pB));
         }
     case 1:
@@ -117,7 +117,7 @@ s32 Battle_BuildAbilityTileList(u8 *out, s32 ptr, u16 pA, u16 pB, u32 flags, u8 
         s2 = ItemData_GetRecord(pA);
         if (m == 0) {
             if (func_02048bb4(pA) != 0) {
-                if (fl != 0 || func_02045c74(ptr, pB, pA) != 0) v = 1;
+                if (fl != 0 || Battle_HasWeaponAttackAreaExpansion(ptr, pB, pA) != 0) v = 1;
                 else v = 0;
                 return Battle_CollectFilteredDiamondTiles(out, ptr, s2->b5, 0xff0, a5, a6, v, 0);
             }
@@ -125,7 +125,7 @@ s32 Battle_BuildAbilityTileList(u8 *out, s32 ptr, u16 pA, u16 pB, u32 flags, u8 
             return Battle_CollectCardinalHeightLimitedRayTiles(out, ptr, a5, a6, s2->b5, t);
         }
         if (func_02048bb4(pA) != 0) {
-            if (func_02045c74(ptr, pB, pA) != 0) {
+            if (Battle_HasWeaponAttackAreaExpansion(ptr, pB, pA) != 0) {
                 return Battle_CollectFilteredDiamondTiles(out, 0, 1, 0x30, (u8)a7, (u8)a8, 1, 0);
             }
             return Battle_CollectFilteredDiamondTiles(out, 0, 0, 0xff0, (u8)a7, (u8)a8, 1, 0);
@@ -157,11 +157,11 @@ s32 Battle_BuildAbilityTileList(u8 *out, s32 ptr, u16 pA, u16 pB, u32 flags, u8 
             j = 0;
             goto d11;
         e11:
-            t11 = data_02119bd8[i][j * 2];
+            t11 = gDirFirstPositionGroupFirstAlternateX[i][j * 2];
             if (t11 == 0xff) goto n11;
             if (out != 0) {
                 PR(out, cnt)[0] = t11;
-                PR(out, cnt)[1] = data_02119bd9[i][j * 2];
+                PR(out, cnt)[1] = gDirConfiguredPositionGroupRecordTailStorage[i][j * 2];
             }
             cnt++;
             j++;
@@ -181,7 +181,7 @@ s32 Battle_BuildAbilityTileList(u8 *out, s32 ptr, u16 pA, u16 pB, u32 flags, u8 
         i12 = 0;
         goto c12;
     b12:
-        if (func_02065ec4(((s32 *)a6)[i12]) != 0) {
+        if (Unit_IsType8A(((s32 *)a6)[i12]) != 0) {
             if (m == 0) {
                 if (out != 0) {
                     pp[0] = Unit_GetBattleSlotProperty(((s32 *)a6)[i12], 0x2e);
@@ -214,8 +214,8 @@ s32 Battle_BuildAbilityTileList(u8 *out, s32 ptr, u16 pA, u16 pB, u32 flags, u8 
     b18:
         if (SaveData_GetFlag(*(u16 *)(gDirFirstPositionGroupFlagId + i18 * 16)) == 0) {
             if (out != 0) {
-                u8o = data_02119bd6[i18][0];
-                u8p = data_02119bd7[i18][0];
+                u8o = gDirFirstPositionGroupPrimaryX[i18][0];
+                u8p = gDirFirstPositionGroupPrimaryY[i18][0];
                 PR(out, cnt18)[0] = u8o;
                 PR(out, cnt18)[1] = u8p;
             }

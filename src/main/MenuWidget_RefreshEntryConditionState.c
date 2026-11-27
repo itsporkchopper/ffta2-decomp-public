@@ -8,7 +8,7 @@ extern s32 MenuWidget_ClassifyEntryPrerequisites(u32 id);
 extern void MenuWidget_TransitionEntryState(u32 id, u32 a, u32 b);
 extern s32 SaveData_GetFlag(u32 v);
 extern void MenuWidget_BuildEntryGroupSummaryFromRecords(u32 id, void *o);
-extern void func_020f3f64(u32 id);
+extern void MenuWidget_ApplyEntryStateOneTransition(u32 id);
 void MenuWidget_RefreshEntryConditionState(u32 id)
 {
     R *r = func_020f21b8(id);
@@ -18,7 +18,7 @@ void MenuWidget_RefreshEntryConditionState(u32 id)
     switch (r->lo) {
     case 0:
         if (MenuWidget_ClassifyEntryPrerequisites(id) != 1) return;
-        func_020f3f64(id);
+        MenuWidget_ApplyEntryStateOneTransition(id);
         return;
     case 1:
         if (func_020f2214(r) != 0) return;

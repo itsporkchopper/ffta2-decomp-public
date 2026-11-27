@@ -5,7 +5,7 @@ typedef struct { u8 pad[0x20]; u16 itemId; } UnitStepItemAccess;
 typedef struct { UnitStepItemAccess *unitStepState; u8 *unitSlots; s32 unitCount; u32 task; } UnitActionStepsAccess;
 typedef struct { u32 f0; u32 f4; UnitActionStepsAccess *steps; void (*cb)(u32); } UnitActionStepsTaskAccess;
 extern void BattleVisual_PresentUnitActionStep(UnitStepItemAccess *a, u32 b, u32 c, u32 d);
-extern s32 func_02048b88(u32 a);
+extern s32 ItemData_IsTypeNineteenOrTwenty(u32 a);
 
 void BattleVisual_RunUnitActionStepsTask(UnitActionStepsTaskAccess *task)
 {
@@ -21,7 +21,7 @@ void BattleVisual_RunUnitActionStepsTask(UnitActionStepsTaskAccess *task)
         BattleVisual_PresentUnitActionStep(steps->unitStepState, steps->unitSlots[i], nextUnitSlot, i);
         j = i + 1;
         if (j >= steps->unitCount) goto end;
-        if (func_02048b88(steps->unitStepState->itemId) != 0 && ((UnitStepDelayAccess *)steps->unitStepState)->f28_1) {
+        if (ItemData_IsTypeNineteenOrTwenty(steps->unitStepState->itemId) != 0 && ((UnitStepDelayAccess *)steps->unitStepState)->f28_1) {
             task->cb(0x22);
         } else {
             task->cb(7);

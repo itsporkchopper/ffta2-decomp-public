@@ -12,7 +12,7 @@ extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 MenuWidget_CollectFilteredTextContentIdsThunk(u32 a, void *p, u32 r);
 extern void MenuWidget_AssignEligibleTextContentOrderIfListGateClear(u32 c);
 extern u32 MenuWidget_CollectFilteredEntryIdsThunk(u32 a, void *p, u32 r);
-extern void func_020f5508(u32 c);
+extern void MenuWidget_StartEntryCountdownThunk(u32 c);
 extern u32 MenuWidget_CollectFilteredMessageImageIdsThunk(u32 a, void *p, u32 r);
 extern void MenuWidget_AssignEligibleMessageImageOrder(u32 c);
 extern u32 MenuWidget_GetMessageImageListBuiltFlag(void);
@@ -69,7 +69,7 @@ c0:
         goto c1;
 b1:
         idx = off + j;
-        func_020f5508(g->buf[idx]);
+        MenuWidget_StartEntryCountdownThunk(g->buf[idx]);
         j++;
 c1:
         if (j < cnt) goto b1;
@@ -80,7 +80,7 @@ c1:
         goto c2;
 b2:
         idx = off + j;
-        func_020f5508(g->buf[idx]);
+        MenuWidget_StartEntryCountdownThunk(g->buf[idx]);
         j++;
 c2:
         if (j < cnt) goto b2;
@@ -100,7 +100,7 @@ c2:
         goto c6;
 b6:
         idx = off + j;
-        func_020f5508(g->buf[idx]);
+        MenuWidget_StartEntryCountdownThunk(g->buf[idx]);
         j++;
 c6:
         if (j < cnt) goto b6;

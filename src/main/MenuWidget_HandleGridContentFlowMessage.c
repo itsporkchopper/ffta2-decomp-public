@@ -26,7 +26,7 @@ extern void MenuWidget_SetEntryFlowMode(u32);
 extern void ItemSelect_SetSelectionConfirmationSuppressed(u32);
 extern void MenuWidget_RefreshAllEntryConditionStates(void);
 extern void UiObj_ShowTree(S *);
-extern s32 func_020f5268(u32);
+extern s32 MenuWidget_GroupHasEntryInStatesSevenEightOrTwelve(u32);
 extern void MenuWidget_EnterGridContentFlowState(S *, u32);
 extern u32 MenuWidget_ProcessGridContentFlowState(void);
 extern void UiObj_Destroy(u32);
@@ -64,7 +64,7 @@ s32 MenuWidget_HandleGridContentFlowMessage(S *self, M *msg)
     case 5: {
         u32 k = 2;
         if (data_02132400.f8->f6 != 0) {
-            if (func_020f5268(data_02132400.f8->f6) != 0) {
+            if (MenuWidget_GroupHasEntryInStatesSevenEightOrTwelve(data_02132400.f8->f6) != 0) {
                 if (data_02132400.f8->f0 == 0) k = 6; else k = 0xc;
             } else {
                 if (data_02132400.f8->f0 == 0) k = 9; else k = 0xd;

@@ -10,7 +10,7 @@ extern void *Mem_AllocHeap5(s32 n);
 extern void *UnitActorManager_FindActorCoveringTile(void *a, u32 b, u32 c);
 extern s32 UnitActor_GetUnit(void *a);
 extern s32 Unit_GetProperty(s32 a, s32 b);
-extern s32 func_02045c74(s32 o, u32 w, s32 v);
+extern s32 Battle_HasWeaponAttackAreaExpansion(s32 o, u32 w, s32 v);
 extern s32 Array_ContainsS32(s32 *a, s32 n, s32 v);
 extern s32 Battle_GetAbilityTargetResultClass(void *g, u32 w, s32 o, s32 t);
 extern void Mem_Free(void *p);
@@ -54,7 +54,7 @@ body:
     if (p == 0) goto next;
     if (chk(UnitActor_GetUnit(p))) goto next;
     if (p == cmp) {
-        if (func_02045c74(obj, (u16)*wp, v24) == 0 && info->f20.b1 == 0) goto next;
+        if (Battle_HasWeaponAttackAreaExpansion(obj, (u16)*wp, v24) == 0 && info->f20.b1 == 0) goto next;
     }
     t = UnitActor_GetUnit(p);
     if (Array_ContainsS32(out, cnt, t) != 0) goto next;

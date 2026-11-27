@@ -3,13 +3,13 @@
 extern u32 data_027e1368;
 extern u8 *EfxSequenceResource_AllocateCommandEntry(s32, s32, s32, s32, s32);
 extern void MI_CpuCopy8(void *, void *, s32);
-extern void func_020387f0(void *, void *);
+extern void EfxCommand_GetEntryBodyByKind(void *, void *);
 
 u8 *EfxSequenceResource_CopyCommandEntry(s8 *source, s32 sourceBytes)
 {
     u8 *entry = EfxSequenceResource_AllocateCommandEntry((u8)source[0], (u8)source[1], (u8)source[2], source[3], sourceBytes - 0xc);
     if (entry == 0) return 0;
     MI_CpuCopy8(source + 0x10, entry, sourceBytes - 0xc);
-    func_020387f0(entry, entry + data_027e1368);
+    EfxCommand_GetEntryBodyByKind(entry, entry + data_027e1368);
     return (u8 *)source + sourceBytes;
 }

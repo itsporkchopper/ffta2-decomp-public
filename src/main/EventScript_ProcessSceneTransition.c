@@ -11,7 +11,7 @@ extern s32 FileEntry_AreAllDone(void);
 extern void FileEntry_SetReadChunkSize(s32);
 extern void EventScript_BeginMapUnload(void);
 extern s32 Map_IsUnloadedOrUninitialized(void);
-extern s32 func_020917ec(void);
+extern s32 EventScript_GetTransitionResourceEntryId(void);
 extern s32 SystemData_GetTable(s32);
 extern void SystemData_LoadTable(s32, s32);
 extern s32 SystemData_PollLoads(void);
@@ -22,7 +22,7 @@ extern void EventScript_ResetAndSelectSceneResources(s32, s32, s32);
 extern void EventScript_GetTransitionQueuedScriptId(void);
 extern void EventScript_Enqueue(void);
 extern void SystemData_FreeTable(s32);
-extern s32 func_0206f084(void);
+extern s32 Battle_IsRuntimeIdleOrSpriteRequestsPending(void);
 extern void Scene_PauseBattleRuntimeTasks(void);
 extern void Battle_DestroyContext(void);
 extern void MapCursor_DisableGlobal(void);
@@ -64,7 +64,7 @@ s32 EventScript_ProcessSceneTransition(void)
         }
         break;
     case 7:
-        if (func_020917ec() != 0) {
+        if (EventScript_GetTransitionResourceEntryId() != 0) {
             if (SystemData_GetTable(10) == 0) {
                 SystemData_LoadTable(10, 10 - 0xb);
                 data_0212ee1e.fb = 1;
@@ -80,7 +80,7 @@ s32 EventScript_ProcessSceneTransition(void)
         break;
     case 8:
         if (SystemData_PollLoads() != 0) {
-            h = func_020917ec();
+            h = EventScript_GetTransitionResourceEntryId();
             MenuWidget_StartEntryGroupDayCountdownThunk(h, 1);
             a = SystemData_GetEntryResourceRecord(h);
             b = func_020cb288(h);
@@ -100,7 +100,7 @@ s32 EventScript_ProcessSceneTransition(void)
         break;
     case 6:
         if (FileEntry_AreAllDone() != 0) {
-            if (func_0206f084() != 0) {
+            if (Battle_IsRuntimeIdleOrSpriteRequestsPending() != 0) {
                 FileEntry_SetReadChunkSize(0x800);
                 Scene_PauseBattleRuntimeTasks();
                 Battle_DestroyContext();

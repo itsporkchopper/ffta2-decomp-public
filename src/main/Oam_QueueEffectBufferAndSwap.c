@@ -17,7 +17,7 @@ typedef struct {
 extern G *data_02128fac;
 extern void TransferQueue_Push(s32 a, u32 b, u32 c, u32 d);
 extern void Oam_ClearEffectBuffer(s32 a);
-extern void func_02041770(void);
+extern void Oam_ClearEffectAuxiliaryBuffer(void);
 
 void Oam_QueueEffectBufferAndSwap(void)
 {
@@ -34,5 +34,5 @@ void Oam_QueueEffectBufferAndSwap(void)
     }
     data_02128fac->fe = 0;
     Oam_ClearEffectBuffer(data_02128fac->fc);
-    func_02041770();
+    Oam_ClearEffectAuxiliaryBuffer();
 }

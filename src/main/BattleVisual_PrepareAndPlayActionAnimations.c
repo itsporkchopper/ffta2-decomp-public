@@ -46,7 +46,7 @@ typedef struct { u8 pad[0x1c]; float f1c; u8 pad2[4]; float f24; u8 pad3[0x3c - 
 typedef struct { u8 *a; u16 b; } T;
 
 extern u16 BattleVisual_GetEffectiveAbilityId(S *s);
-extern u16 func_0207c0d0(S *s);
+extern u16 BattleVisual_GetStoredAbilityId(S *s);
 extern R *SystemData_GetAbilityVisualEntry(u32 id);
 extern void AbilityEntry_GetData(u32 id);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
@@ -62,7 +62,7 @@ extern void UnitActor_SetAnimationPaused(u8 *h, u32 z);
 extern void BattleVisual_PlayFlaggedUnitEffects(S *s, Vt *v);
 extern void BattleVisual_PlayAnimationAndUnitEffect(u32 a, u32 b, u32 c, Vt *v);
 extern s32 BattleVisual_UsesReactionAbilityPresentation(S *s);
-extern s32 func_02048c08(u32 a, u32 b);
+extern s32 Battle_UsesItemArcTargetResolution(u32 a, u32 b);
 extern s32 func_02048c64(u32 a, u32 b);
 extern Q *func_0207b998(S *s);
 extern void Unit_GetTilePosition(u32 h, u8 *a, u8 *b);
@@ -132,7 +132,7 @@ u32 BattleVisual_PrepareAndPlayActionAnimations(G *a0, S *s, O *o)
     BattleVisual_PlayFlaggedUnitEffects(s, a0->vt);
     if (s->h2c & 4) BattleVisual_PlayAnimationAndUnitEffect(s->f38, 3, s->b34, a0->vt);
     if (BattleVisual_UsesReactionAbilityPresentation(s) != 0) goto end;
-    if (func_02048c08(s->h2e, id) != 0) {
+    if (Battle_UsesItemArcTargetResolution(s->h2e, id) != 0) {
         Q *q = func_0207b998(s);
         if (q == 0) {
             Unit_GetTilePosition(s->f38, &l.pb[3], &l.pb[2]);
@@ -175,7 +175,7 @@ afterstr:
             o->h4 = 0xfffe;
         } else {
             u32 r10 = s->b35 == 1;
-            u16 cc = func_0207c0d0(s);
+            u16 cc = BattleVisual_GetStoredAbilityId(s);
             o->h4 = UnitActor_PrepareWeaponAnimationLayers((u8 *)a0 + 0x1b8 + 0x9c00, hh, s->h2e, r9, cc, (u8)o->h6, r10, a0->vt);
         }
         if (r->f16) {
@@ -206,7 +206,7 @@ afterstr:
             if ((s->h2c & 1) && s->h30 == 0x340) {
                 r5 = 7;
             } else {
-                r5 = UnitActor_PrepareAbilityAnimation((u8 *)a0 + 0x1b8 + 0x9c00, h, s->h2e, (u16)s->f20, func_0207c0d0(s), &l.flag, a0->vt);
+                r5 = UnitActor_PrepareAbilityAnimation((u8 *)a0 + 0x1b8 + 0x9c00, h, s->h2e, (u16)s->f20, BattleVisual_GetStoredAbilityId(s), &l.flag, a0->vt);
             }
         } else {
             r5 = 0xff;

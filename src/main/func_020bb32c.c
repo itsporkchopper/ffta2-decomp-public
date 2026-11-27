@@ -1,6 +1,6 @@
 #include "types.h"
 extern u32 Unit_GetProperty(u32 o, u32 m);
-extern u32 func_020b51d4(u32 o);
+extern u32 Unit_HasItemClassPermissionOverride(u32 o);
 static inline BOOL has(u32 o, u32 m) {
     return (Unit_GetProperty(o, 8) & m) != 0;
 }
@@ -18,7 +18,7 @@ BOOL func_020bb32c(u32 o) {
     }
     if (a == 0) goto no;
 yes:
-    if (func_020b51d4(o) != 0) return 1;
+    if (Unit_HasItemClassPermissionOverride(o) != 0) return 1;
 no:
     return 0;
 }

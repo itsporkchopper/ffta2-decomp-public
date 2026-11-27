@@ -46,7 +46,7 @@ extern void MI_CpuFill8(void *, s32, s32);
 extern s32 Unit_GetDataProperty(void *, s32);
 extern u32 Rand_NextU32(s32);
 extern void Msg_CopyRecord(u16, void *);
-extern void *func_02054034(void *, void *);
+extern void *Obj_CreateSideSlidingMessageWindow(void *, void *);
 extern s32 Obj_GetStateById(void *);
 extern void EventScript_ReleaseChoiceFaceTexture(void);
 extern void PartyMenu_RemoveSelectedUnitEntryAndClearRecord(void *);
@@ -145,7 +145,7 @@ s32 PartyMenu_HandleUnitRecordActionMessage(PartyMenuRecordActionWindowAccess *s
             r4 = Unit_GetDataProperty(*((PartyMenuRecordActionContextAccess *)self->context)->selectedEntry, 0xb5);
             randomValue = Rand_NextU32(0);
             Msg_CopyRecord((u16)(0xbb80 + (u8)(r4 + (u8)(randomValue % 3))), b);
-            self->messageObjectId = func_02054034(a, b);
+            self->messageObjectId = Obj_CreateSideSlidingMessageWindow(a, b);
             self->phase = 5;
             break;
         }

@@ -6,7 +6,7 @@ extern void Obj_ReleaseListStorage(void);
 extern void TextObject_ReleaseListsAndInlineTexture(void);
 extern void HelpWindow_DestroyObjectAndTask(void);
 extern s32 Scene_GetSharedUiMessageUnloadGate(void);
-extern void func_0208580c();
+extern void Scene_SetSharedUiMessageUnloadGate();
 extern void MsgGroup_Unload();
 void Scene_ReleaseUiResources(void)
 {
@@ -29,7 +29,7 @@ void Scene_ReleaseUiResources(void)
             MsgGroup_Unload(0x25);
             MsgGroup_Unload(0xb);
         } else {
-            func_0208580c(1);
+            Scene_SetSharedUiMessageUnloadGate(1);
         }
         break;
     case 2:
@@ -43,7 +43,7 @@ void Scene_ReleaseUiResources(void)
                 MsgGroup_Unload(0x25);
                 MsgGroup_Unload(0xb);
             } else {
-                func_0208580c(1);
+                Scene_SetSharedUiMessageUnloadGate(1);
             }
             break;
         case 2:

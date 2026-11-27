@@ -2,7 +2,7 @@
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern const char gBattleScriptNativeCreatePooledEfxForUnitArgumentFormat[];
 extern s32 Efx_RequestUnitTransitionResource(void);
-extern s32 func_020248a0(void);
+extern s32 Efx_RequestDelayedUnitTransitionResource(void);
 extern void Efx_WaitForHandleReadyOrAbsent(s32, s32);
 extern u32 Unit_GetProperty(s32, s32);
 extern void EfxPool_CreateInstanceWithInitialData(s32, u8 *, s32);
@@ -13,7 +13,7 @@ s32 BattleScriptNative_CreatePooledEfxForUnit(S *s)
     s32 a, b;
     u8 v;
     ScriptVm_ReadArguments(s, gBattleScriptNativeCreatePooledEfxForUnitArgumentFormat, &a, &b);
-    if (a == 0) s->f208 = Efx_RequestUnitTransitionResource(); else s->f208 = func_020248a0();
+    if (a == 0) s->f208 = Efx_RequestUnitTransitionResource(); else s->f208 = Efx_RequestDelayedUnitTransitionResource();
     Efx_WaitForHandleReadyOrAbsent(s->f208, *t);
     v = Unit_GetProperty(b, 2);
     EfxPool_CreateInstanceWithInitialData(s->f208, &v, 1);

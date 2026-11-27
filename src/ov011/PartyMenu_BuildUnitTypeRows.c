@@ -60,7 +60,7 @@ extern s32 Unit_GetDataProperty(PartyMenuUnitTypeAccess *, s32);
 extern void Unit_CalculateEquipmentStats(void *, PartyMenuUnitTypeAccess *, s32);
 extern s32 Unit_GetProperty(PartyMenuUnitTypeAccess *, s32);
 extern void MI_CpuCopy8(s32, void *, s32);
-extern s32 func_020b51d4(PartyMenuUnitTypeAccess *);
+extern s32 Unit_HasItemClassPermissionOverride(PartyMenuUnitTypeAccess *);
 extern PartyMenuUnitTypeChoiceMetadataAccess *SystemData_GetUnitTypeRequirementRecord(s32);
 extern s32 UnitData_GetProperty(s32, s32, s32);
 extern void *Msg_GetString(u16, s32, s32);
@@ -103,7 +103,7 @@ s32 PartyMenu_BuildUnitTypeRows(PartyMenuUnitTypeWindowAccess *self) {
         originalUnitTypeId = (u8)Unit_GetProperty(unit, 6);
         p10 = (u16)Unit_GetProperty(unit, 0x29);
         MI_CpuCopy8(Unit_GetProperty(unit, 0x25), equipmentBytes, 10);
-        p14 = func_020b51d4(unit);
+        p14 = Unit_HasItemClassPermissionOverride(unit);
         i = 0;
         goto cond;
     body:

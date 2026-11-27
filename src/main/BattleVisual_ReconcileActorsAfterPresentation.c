@@ -15,7 +15,7 @@ extern void UnitActor_SetVisibleByUnit(void *, s32);
 extern void UnitActor_SetAlphaByUnit(void *, s32);
 extern s32 Unit_IsEligibleForCurrentOrderSelection(void *);
 extern s32 func_020ad8fc(void *);
-extern s32 func_02065f28(void *);
+extern s32 Unit_IsTypeRange9DToA2(void *);
 extern void Unit_ResetTypeAndBaseProperties(void *);
 extern void MenuGraphics_RefreshUnitResourceAndStatusIcons(void *);
 extern s32 func_020adbe4(void);
@@ -81,7 +81,7 @@ cond:
     j = flag = 0;
     goto jc1;
 jb1:
-    if (func_02065f28(p[j]) != 0) {
+    if (Unit_IsTypeRange9DToA2(p[j]) != 0) {
         Unit_ResetTypeAndBaseProperties(p[j]);
         MenuGraphics_RefreshUnitResourceAndStatusIcons(p[j]);
         flag = 1;

@@ -1,8 +1,8 @@
 #include "types.h"
-extern u8 data_02119bd6[][16];
-extern u8 data_02119bd7[][16];
-extern u8 data_02119bd8[][16];
-extern u8 data_02119bd9[][16];
+extern u8 gDirFirstPositionGroupPrimaryX[][16];
+extern u8 gDirFirstPositionGroupPrimaryY[][16];
+extern u8 gDirFirstPositionGroupFirstAlternateX[][16];
+extern u8 gDirConfiguredPositionGroupRecordTailStorage[][16];
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 #pragma opt_propagation off
@@ -14,12 +14,12 @@ s32 Dir_FindConfiguredPositionGroup(u8 *p) {
     goto condi;
 bodyi:
     c = p[0];
-    if (c == data_02119bd6[i][0] && p[1] == data_02119bd7[i][0]) return i;
+    if (c == gDirFirstPositionGroupPrimaryX[i][0] && p[1] == gDirFirstPositionGroupPrimaryY[i][0]) return i;
     k = 0;
     goto condk;
 bodyk:
-    if (data_02119bd8[i][k * 2] == 0xff) goto nexti;
-    if (c == data_02119bd8[i][k * 2] && p[1] == data_02119bd9[i][k * 2]) return i;
+    if (gDirFirstPositionGroupFirstAlternateX[i][k * 2] == 0xff) goto nexti;
+    if (c == gDirFirstPositionGroupFirstAlternateX[i][k * 2] && p[1] == gDirConfiguredPositionGroupRecordTailStorage[i][k * 2]) return i;
     k++;
 condk:
     if (k < 6) goto bodyk;

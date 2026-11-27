@@ -4,10 +4,10 @@ extern const u16 data_ov012_0213745c[];
 extern const u16 data_ov012_0213745e[];
 extern void UiObj_ShowTree(u32);
 extern u8 *CharaMake_GetChoiceResultData(s32);
-extern void func_020bd3a0(u32);
-extern void func_020bd3c0(u32);
-extern void func_020bd3e0(u32);
-extern void func_020bd400(u32);
+extern void SaveData_AdjustByteCounterZero(u32);
+extern void SaveData_AdjustByteCounterOne(u32);
+extern void SaveData_AdjustByteCounterTwo(u32);
+extern void SaveData_AdjustByteCounterThree(u32);
 extern void SaveData_SetFlag(u32, s32);
 
 #pragma opt_propagation off
@@ -34,10 +34,10 @@ void CharaMake_ApplyChoiceResult(u8 *self) {
 body:
     resultRecord = CharaMake_GetChoiceResultData(i);
     if (resultRecord[0] == key) {
-        func_020bd3a0(resultRecord[3]);
-        func_020bd3c0(resultRecord[4]);
-        func_020bd3e0(resultRecord[1]);
-        func_020bd400(resultRecord[2]);
+        SaveData_AdjustByteCounterZero(resultRecord[3]);
+        SaveData_AdjustByteCounterOne(resultRecord[4]);
+        SaveData_AdjustByteCounterTwo(resultRecord[1]);
+        SaveData_AdjustByteCounterThree(resultRecord[2]);
         if (*(u16 *)(resultRecord + 6) != 0) SaveData_SetFlag(*(u16 *)(resultRecord + 6), 1);
         if (*(u16 *)(resultRecord + 8) != 0) SaveData_SetFlag(*(u16 *)(resultRecord + 8), 1);
         if (*(u16 *)(resultRecord + 0xa) != 0) SaveData_SetFlag(*(u16 *)(resultRecord + 0xa), 1);

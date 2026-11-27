@@ -1,7 +1,7 @@
 #include "types.h"
 #pragma opt_lifetimes off
 
-extern u32 func_02065f28(void *o);
+extern u32 Unit_IsTypeRange9DToA2(void *o);
 extern u16 *Unit_GetProperty(void *o, u32 k);
 extern u32 ItemData_IsWeapon(u32 a);
 
@@ -11,7 +11,7 @@ u32 Unit_GetNthWeapon(void *o, s32 n)
     u16 *p;
     s32 i;
     s32 cnt;
-    if (func_02065f28(o) != 0) return 0;
+    if (Unit_IsTypeRange9DToA2(o) != 0) return 0;
     p = Unit_GetProperty(o, 0x25);
     res = 0;
     cnt = 0;

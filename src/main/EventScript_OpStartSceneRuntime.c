@@ -6,7 +6,7 @@ extern void EventScript_ResetSavedSceneRuntimeState(void);
 extern B *func_020bca7c(void);
 extern s32 EventScript_GetSkipSceneLocalResetFlag(void);
 extern void EventScript_GetSceneResourceEntryId(void);
-extern void func_02089534(void);
+extern void EventScript_SetSavedSceneResourceEntryId(void);
 extern void func_020919bc(u32);
 extern void EventScript_SetSkipSceneLocalResetFlag(u32);
 extern void EventScript_SetTransitionResourceEntryId(u32);
@@ -30,7 +30,7 @@ s32 EventScript_OpStartSceneRuntime(void *o, u8 *p)
     if (func_020bca7c()->t == 0) {
         if (EventScript_GetSkipSceneLocalResetFlag() == 0) EventScript_ResetSceneLocalVariablesAndFlags();
         EventScript_GetSceneResourceEntryId();
-        func_02089534();
+        EventScript_SetSavedSceneResourceEntryId();
     }
     func_020919bc(0);
     EventScript_SetSkipSceneLocalResetFlag(0);

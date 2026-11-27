@@ -19,7 +19,7 @@ extern s32 Inventory_HasOwnedEquipment(void);
 extern G *func_020a0c74(void);
 extern void *PartyMenu_GetSelectedEntry(Self *);
 extern s32 Inventory_CountOwnedEquipmentEntries(void);
-extern s32 func_020f1b68(void);
+extern s32 Inventory_CountOwnedCategorySevenEntries(void);
 extern s32 Inventory_GetOwnedEntryByOrdinal(s32);
 extern void Unit_CheckEquipmentCandidate(void *, s32, u32, s32 *);
 
@@ -40,7 +40,7 @@ s32 PartyMenu_CanOpenEquipmentSelection(Self *self) {
         return 0;
     }
     a = Inventory_CountOwnedEquipmentEntries();
-    n = a + func_020f1b68();
+    n = a + Inventory_CountOwnedCategorySevenEntries();
     i = 0;
     goto cond;
 body:

@@ -7,8 +7,8 @@
 extern u32 Unit_GetBattleSlotProperty(u32 a, u32 b);
 extern u32 Unit_GetProperty(u32 a, u32 b);
 extern u32 Unit_GetNthWeapon(u32 a, u32 b);
-extern s32 func_02047104(u32 a);
-extern s32 func_02045c74(u32 a, u32 b, u32 c);
+extern s32 Ability_HasEffectOperation0F(u32 a);
+extern s32 Battle_HasWeaponAttackAreaExpansion(u32 a, u32 b, u32 c);
 extern u32 EventScript_ResolvePlacementTemplateIndex(u32 a);
 extern u32 AbilityData_GetRecord(u32 a);
 extern s32 Battle_CheckReactionAbilityFromUnitFlags(u32 a, u32 b, u32 c, u32 d, s32 e, s32 f, u32 g, void *h);
@@ -144,7 +144,7 @@ s32 Battle_CalculateAbilityEffectResults(u8 *a, B *b)
         *(u16 *)(b->g + 0xc400 + 0xac) = n;
     }
     if (chk(b->o2)) return 0;
-    if (func_02047104(b->id) != 0) {
+    if (Ability_HasEffectOperation0F(b->id) != 0) {
         if (EventScript_ResolvePlacementTemplateIndex(0x7f) == 0xff) return 0;
     }
     v40p = AbilityData_GetRecord(b->id);
@@ -199,7 +199,7 @@ lbody:
         break;
     }
     if (r10 == 0) goto lexit;
-    if (func_02045c74(b->o1, b->id, v38) != 0) r10 = 0xf;
+    if (Battle_HasWeaponAttackAreaExpansion(b->o1, b->id, v38) != 0) r10 = 0xf;
     if (G32(0xc930) & 0x40000000) r10 = 0xf;
     if (r10 == 2) {
         if (r6 != 0) goto lnext;

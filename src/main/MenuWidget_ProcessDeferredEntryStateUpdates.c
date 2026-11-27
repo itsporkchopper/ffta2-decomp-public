@@ -13,8 +13,8 @@ extern void MenuWidget_AdvanceAllEntryCalendarStates(void);
 extern void MenuWidget_RefreshEntryConditionState(u32 id);
 extern void MenuWidget_UpdateEntryMappedFlagsAndBytes(u32 a, u32 b, u32 c);
 extern void MenuWidget_CompactSavedEntryStateOrders(u32 i);
-extern void func_020f6208(void);
-extern void func_020f62d4(void);
+extern void MenuWidget_RecountTypeOneAndTwoStateFilteredEntries(void);
+extern void MenuWidget_RecountStateFilteredAssignedUnits(void);
 void MenuWidget_ProcessDeferredEntryStateUpdates(void)
 {
     u32 i;
@@ -77,6 +77,6 @@ b5:
     i++;
 c5:
     if ((s32)i < 4) goto b5;
-    func_020f6208();
-    func_020f62d4();
+    MenuWidget_RecountTypeOneAndTwoStateFilteredEntries();
+    MenuWidget_RecountStateFilteredAssignedUnits();
 }

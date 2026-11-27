@@ -3,8 +3,8 @@
 typedef struct { u8 pad[0xc]; void (*f)(s32); } Vt;
 typedef struct { u8 pad[0xc90c]; Vt *vt; } G;
 
-extern const char data_0211c6a0[];
-extern const char data_0211c6a4[];
+extern const char gScriptBuiltinProcessUnitHideAndRemovalSequenceArgumentFormatStorage[];
+extern const char gScriptBuiltinUnitRemovalDropQueryArgumentFormatStorage[];
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern void Unit_GetTilePosition(u32, u8 *, u8 *);
 extern u32 Unit_GetProperty(u32, s32);
@@ -40,7 +40,7 @@ s32 ScriptBuiltin_ProcessUnitHideAndRemovalSequence(void *s)
     u32 r5;
     u32 r6;
 
-    ScriptVm_ReadArguments(s, data_0211c6a0, &id);
+    ScriptVm_ReadArguments(s, gScriptBuiltinProcessUnitHideAndRemovalSequenceArgumentFormatStorage, &id);
     r4 = 0;
     Unit_GetTilePosition(id, &pr[1], &pr[0]);
     if (chk(id)) {
@@ -50,7 +50,7 @@ s32 ScriptBuiltin_ProcessUnitHideAndRemovalSequence(void *s)
             if (BattleCalc_IsRuntimeReady((u8 *)Battle_GetContext() + 0x6c + 0xc400) != 0) break;
             Battle_GetContext()->vt->f(r4);
         }
-        r4 = (u16)BattleCalc_CallFunction((u8 *)Battle_GetContext() + 0x6c + 0xc400, 4, 0x4007, data_0211c6a4, id);
+        r4 = (u16)BattleCalc_CallFunction((u8 *)Battle_GetContext() + 0x6c + 0xc400, 4, 0x4007, gScriptBuiltinUnitRemovalDropQueryArgumentFormatStorage, id);
         BattleCalc_Release((u8 *)Battle_GetContext() + 0x6c + 0xc400);
     }
     r5 = Efx_RequestUnitHideSequenceResource();

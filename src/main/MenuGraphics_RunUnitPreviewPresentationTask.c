@@ -3,7 +3,7 @@ typedef struct { u16 f0; u16 f2; u16 f4; u8 f6; u8 f7; u32 f8; u8 fc; u8 fd; u8 
 typedef struct { u8 pad[0xc]; void (*f0c)(s32); } Ctx;
 extern struct { u32 pad[3]; u32 fc; } gMenuGraphicsLowerSubDisplayTextObjectId;
 extern u8 gMenuGraphicsUpperLabelTextObjectId, gMenuGraphicsMessageLineTextObjectId;
-extern u8 data_0211d2a0;
+extern u8 gJobLabelTextureCacheKeyStorage;
 extern u8 gMenuGraphicsSharedSubObjPaletteResource7;
 extern struct { u8 pad[0x864]; u32 f0 : 1; u32 f1 : 1; u32 f2 : 1; u32 f3 : 1; u32 f4 : 1; u32 f5 : 1; u32 f6 : 1; u32 f7 : 1; u32 f8 : 1; } data_02130510;
 extern struct { u32 pad[7]; u32 f1c; } data_02130174x;
@@ -138,7 +138,7 @@ step:
 after:
     MenuGraphics_DestroySubDisplayMessageTextIfValid(&gMenuGraphicsMessageLineTextObjectId);
     MenuGraphics_DestroyUpperSubDisplayTextIfValid(&gMenuGraphicsUpperLabelTextObjectId);
-    MenuGraphics_DestroyLowerSubDisplayTextIfValid(&data_0211d2a0 + 0xc);
+    MenuGraphics_DestroyLowerSubDisplayTextIfValid(&gJobLabelTextureCacheKeyStorage + 0xc);
     MI_CpuFill8(&D, 0, 0x28);
     D.f18 = 1;
     D.f10 = 0;

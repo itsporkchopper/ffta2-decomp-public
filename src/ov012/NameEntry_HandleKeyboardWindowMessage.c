@@ -80,7 +80,7 @@ typedef struct NameEntryTransitionStorage {
 
 extern NameEntryTransitionStorage gNameEntryKeyboardTransitions;
 
-extern void func_020b18dc(void *, u32);
+extern void UiElements_SetTextBufferSlotBlockCount(void *, u32);
 extern NameEntryLayoutRectView *UiElements_BuildFromLayout(void *, u32, u32, void *);
 extern void UiObj_SetRect(NameEntryKeyboardWindowView *, s32, s32, u32, u32);
 extern u8 *UiElement_FindById(void *, u32);
@@ -124,7 +124,7 @@ s32 NameEntry_HandleKeyboardWindowMessage(NameEntryKeyboardWindowView *window, N
         window->w8c = -1;
         window->w90 = -1;
         window->messageRecipient = initArgs->messageRecipient;
-        if (window != 0) func_020b18dc(window->sub, 2);
+        if (window != 0) UiElements_SetTextBufferSlotBlockCount(window->sub, 2);
         layoutRect = func_sel(window, initArgs->layoutResourceId);
         UiObj_SetRect(window, layoutRect->x, layoutRect->y, layoutRect->width, layoutRect->height);
         window->child = (NameEntryKeyboardListView *)((u32 *)UiElement_FindById(window->sub, 0))[5];

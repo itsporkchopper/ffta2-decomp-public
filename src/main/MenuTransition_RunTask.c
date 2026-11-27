@@ -29,7 +29,7 @@ extern void MenuTransition_RestoreMenuAfterUnitView(void);
 extern void MenuTransition_StartItemView(void);
 extern void MenuTransition_RestoreMenuAfterItemView(void);
 extern void MenuTransition_RestoreMenuAfterItemInfoResourcesRelease(void);
-extern s32 func_020abb44(void);
+extern s32 MenuGraphics_IsSubDisplayStateSeven(void);
 extern s32 MenuGraphics_IsSubScreenMenuTaskReady(void);
 extern void ItemInfo_StartItemViewTask(void);
 extern void ItemInfo_StopItemView(void);
@@ -70,7 +70,7 @@ c3:
         break;
     case 1:
         MenuTransition_RestoreMenuAfterUnitView();
-        WAIT_Z(func_020abb44);
+        WAIT_Z(MenuGraphics_IsSubDisplayStateSeven);
         break;
     case 2:
         MenuTransition_StartItemView();
@@ -78,11 +78,11 @@ c3:
         break;
     case 3:
         MenuTransition_RestoreMenuAfterItemView();
-        WAIT_Z(func_020abb44);
+        WAIT_Z(MenuGraphics_IsSubDisplayStateSeven);
         break;
     case 4:
         MenuTransition_RestoreMenuAfterItemInfoResourcesRelease();
-        WAIT_Z(func_020abb44);
+        WAIT_Z(MenuGraphics_IsSubDisplayStateSeven);
         break;
     case 5:
         MenuGraphics_StopSceneTask();

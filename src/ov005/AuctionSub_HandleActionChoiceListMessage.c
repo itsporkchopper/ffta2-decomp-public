@@ -10,7 +10,7 @@ typedef struct { u8 pad[4]; s16 s4; s16 s6; u16 h8; u16 ha; } P;
 extern u8 *gAuctionSub;
 extern T16 gAuctionSubActionChoiceTransitionStorage;
 
-extern void func_020b18dc(void *, u32);
+extern void UiElements_SetTextBufferSlotBlockCount(void *, u32);
 extern P *UiElements_BuildFromLayout(void *, u32, u32, void *);
 extern u32 *UiElement_FindById(void *, u32);
 extern void UiList_SetItemDrawCallback(void *, void *);
@@ -55,7 +55,7 @@ s32 AuctionSub_HandleActionChoiceListMessage(Obj *o, s32 *msg)
     L_1: {
         P *p;
         if (o != 0) {
-            func_020b18dc(&o->pad[0x24], 0x28);
+            UiElements_SetTextBufferSlotBlockCount(&o->pad[0x24], 0x28);
         }
         {
             u32 x = *(u32 *)(gAuctionSub + 0x38);

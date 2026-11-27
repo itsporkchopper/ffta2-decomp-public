@@ -35,7 +35,7 @@ typedef struct {
 extern G *data_ov008_02139d10;
 extern u8 gItemMenuAbilityPreviewTransitions[];
 
-extern void func_020b18dc(void *p, u32 a);
+extern void UiElements_SetTextBufferSlotBlockCount(void *p, u32 a);
 extern W *UiElements_BuildFromLayout(void *p, W *w, u32 a, void *o);
 extern u32 *UiElement_FindById(void *p, u32 a);
 extern void UiObj_SetHitTestEnabled(u32 a, u32 b);
@@ -54,7 +54,7 @@ void ItemMenu_InitializeAbilityPreview(O *o)
     o->f1d4 = 0xffff;
     o->f1d7 = 1;
     if (o != 0) {
-        func_020b18dc(o->base, 0);
+        UiElements_SetTextBufferSlotBlockCount(o->base, 0);
     }
     if (o == 0) {
         w = 0;

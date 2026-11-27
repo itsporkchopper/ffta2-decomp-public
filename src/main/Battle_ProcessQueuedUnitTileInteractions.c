@@ -40,8 +40,8 @@ extern void MI_CpuCopy8(void *d, void *s, u32 n);
 extern u32 func_020634ec(u32 id);
 extern u32 func_02063524(u32 id);
 extern s32 BattleCalc_CallFunction(void *q, s32 n, s32 x, const void *tab, ...);
-extern u32 func_02062df8(u32 id, u32 k);
-extern u32 func_02062e9c(u32 id, u32 k);
+extern u32 Unit_GetAbilityResultAnimationId(u32 id, u32 k);
+extern u32 Unit_GetAbilityEmptyResultAnimationId(u32 id, u32 k);
 extern void BattleResult_BuildUnitPresentation(u8 *g, void *out, void *arr, s32 count, u32 a5, u32 a6, u32 a7, u32 a8, u32 a9, u32 id, u32 a11, u32 a12, u32 a13, void *a14, u32 a15);
 extern void Battle_AppendUnitStateChangeRecord(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, void *h);
 extern Node *List_Remove(void *list, void *n);
@@ -99,8 +99,8 @@ body2:
         l.s6c = BattleCalc_CallFunction(B + 0x6c + 0xc400, 0, 0x4001, gBattleTileInteractionApplyOperationArgumentFormat, n->id, BattleMapObject_GetTileData(p), l.s74, 0);
         MI_CpuCopy8(B + 0x4c0 + 0xc000, l.b88, 0xc);
         MI_CpuCopy8(B + 0xb4 + 0xc400, l.b7c, 0xc);
-        v4c = func_02062df8(n->id, 0x31f);
-        BattleResult_BuildUnitPresentation(B, (u8 *)r8 + 0x60, &l, 1, v4c, func_02062e9c(n->id, 0x31f), 0, 0, 0, n->id, 0, 0, 0, C, 0);
+        v4c = Unit_GetAbilityResultAnimationId(n->id, 0x31f);
+        BattleResult_BuildUnitPresentation(B, (u8 *)r8 + 0x60, &l, 1, v4c, Unit_GetAbilityEmptyResultAnimationId(n->id, 0x31f), 0, 0, 0, n->id, 0, 0, 0, C, 0);
         r8->n++;
         if (r9 == 0 && func_020621f8(n->id) != 0) {
             r9 = 1;

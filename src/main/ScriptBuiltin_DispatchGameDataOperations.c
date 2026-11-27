@@ -274,7 +274,7 @@ extern s32 Map_GetTileInfo();
 extern s32 Unit_RecordSavedSelectorAssociationFromBattleSlot();
 extern s32 Battle_HasUnitPlacementCapacity();
 extern s32 Unit_GetProperty();
-extern s32 func_020b51d4();
+extern s32 Unit_HasItemClassPermissionOverride();
 extern s32 Unit_GetBattleSlotProperty();
 extern s32 Battle_GetUnitBySlotIndex();
 extern s32 Unit_TestFlagSafe();
@@ -717,7 +717,7 @@ s32 ScriptBuiltin_DispatchGameDataOperations(S *s, u32 op)
     }
     case 0x62c: {
         ScriptVm_ReadArguments(s, gScriptBuiltinGameDataOperation1580ArgumentFormat, &G.l_d8);
-        s->f208 = func_020b51d4(G.l_d8);
+        s->f208 = Unit_HasItemClassPermissionOverride(G.l_d8);
         return 2;
     }
     case 0x62d: {

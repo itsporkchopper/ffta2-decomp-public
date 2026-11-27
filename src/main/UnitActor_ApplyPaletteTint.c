@@ -1,8 +1,8 @@
 #include "types.h"
 
 extern void *UnitActor_GetUnit(void *o);
-extern u32 func_02065ea8(void *a);
-extern u32 func_02065ec4(void *a);
+extern u32 Unit_IsType89(void *a);
+extern u32 Unit_IsType8A(void *a);
 extern void Palette_TintByGrayLevel(u32 a, u32 b, u32 c, u32 d, u32 e);
 extern void Palette_AddTint(u32 a, u32 b, u32 c, u32 d, u32 e);
 extern void Palette_Desaturate(u32 a, u32 b, u32 c, u32 d);
@@ -21,7 +21,7 @@ void UnitActor_ApplyPaletteTint(ActorPaletteAccess *actor, u32 tintColor)
 {
     u32 colorCount = (u16)((s32)actor->paletteByteCount >> 1);
     if (colorCount == 0) return;
-    if (func_02065ea8(UnitActor_GetUnit(actor)) != 0 || func_02065ec4(UnitActor_GetUnit(actor)) != 0) {
+    if (Unit_IsType89(UnitActor_GetUnit(actor)) != 0 || Unit_IsType8A(UnitActor_GetUnit(actor)) != 0) {
         Palette_TintByGrayLevel(actor->paletteBuffer, actor->sourcePalette, tintColor, 0x1f, colorCount);
     } else if (actor->paletteEffectMode != 1) {
         Palette_AddTint(actor->paletteBuffer, actor->sourcePalette, tintColor, 0x1f, colorCount);

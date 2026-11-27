@@ -57,8 +57,8 @@ extern void ScriptVm_ClearGlobals(s32, s32);
 extern void func_0208328c(s32);
 extern void UnitActorManager_AdjustUnitOrderReadinessCost(u8 *p, s32 a);
 extern u32 Unit_GetNthWeapon(u32 a, u32 b);
-extern s32 func_02045c74(s32 a, s32 b, s32 c);
-extern s32 func_02045c24(s32 a, s32 b, s32 c);
+extern s32 Battle_HasWeaponAttackAreaExpansion(s32 a, s32 b, s32 c);
+extern s32 Battle_ShouldDuplicateWeaponActionCommands(s32 a, s32 b, s32 c);
 extern u32 BattleScript_CallCommandLoopHook(void *o, u32 id);
 extern void Unit_SetFlag(u32 a, u32 b, u32 c);
 extern void Battle_ResolveActionSequence(u32, void *, void *, s32, s32, s32, s32, s32);
@@ -434,10 +434,10 @@ wend:
         func_0208328c(1);
         UnitActorManager_AdjustUnitOrderReadinessCost(Battle_GetContext() + 0x1b8 + 0x9c00, 0x14);
         if (r5 == 0) {
-            if (func_02045c74(A, (u16)en[0].w.f0, Unit_GetNthWeapon(A, 0)) != 0 ||
-                func_02045c24(A, (u16)en[0].w.f0, Unit_GetNthWeapon(A, 0)) != 0)
+            if (Battle_HasWeaponAttackAreaExpansion(A, (u16)en[0].w.f0, Unit_GetNthWeapon(A, 0)) != 0 ||
+                Battle_ShouldDuplicateWeaponActionCommands(A, (u16)en[0].w.f0, Unit_GetNthWeapon(A, 0)) != 0)
                 en[0].fl.a2 = 1;
-            if (func_02045c24(A, (u16)en[0].w.f0, Unit_GetNthWeapon(A, 0)) != 0) {
+            if (Battle_ShouldDuplicateWeaponActionCommands(A, (u16)en[0].w.f0, Unit_GetNthWeapon(A, 0)) != 0) {
                 r11 = 0;
                 goto cp1c;
 cp1b:

@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 pad[0x208]; s32 f208; } S;
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
-extern const char data_0211c5fc[];
+extern const char gScriptBuiltinQueryTextPanelOrMapCursorTouchStateArgumentFormatStorage[];
 extern s32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *, u8 *);
 extern s32 HitRects_HasOtherHitAt(s32, s32, s32);
@@ -10,7 +10,7 @@ extern s32 UiTextPanel_GetTouchStateById(void);
 s32 ScriptBuiltin_QueryTextPanelOrMapCursorTouchState(S *s)
 {
     s32 a;
-    ScriptVm_ReadArguments(s, data_0211c5fc, &a);
+    ScriptVm_ReadArguments(s, gScriptBuiltinQueryTextPanelOrMapCursorTouchStateArgumentFormatStorage, &a);
     if (a >= 0x400) {
         s32 f;
         f = Touch_GetFlags();

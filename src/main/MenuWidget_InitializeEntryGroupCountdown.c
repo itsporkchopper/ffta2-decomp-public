@@ -10,8 +10,8 @@ extern u32 MenuWidget_GetEntryInitialDayCountdown(u32 id);
 extern s32 MenuWidget_BuildEntryGroupSummaryFromRecords(u32 id, W *w);
 extern s32 func_020f22b0(R *r);
 extern void MenuWidget_InitializeEntryMemberEvaluationCountdown(u32 id, u32 v);
-extern void func_020f6208(void);
-extern void func_020f62d4(void);
+extern void MenuWidget_RecountTypeOneAndTwoStateFilteredEntries(void);
+extern void MenuWidget_RecountStateFilteredAssignedUnits(void);
 extern void MI_CpuFill8(void *p, s32 v, u32 n);
 extern u32 UnitList_CollectUnits(u32 a, u32 id, u32 *buf, u32 n);
 extern void MenuWidget_StoreEntryEvaluationSummary(u32 id, B *b, u32 z);
@@ -52,8 +52,8 @@ b0:
     k++;
 c0:
     if (k < n) goto b0;
-    func_020f6208();
-    func_020f62d4();
+    MenuWidget_RecountTypeOneAndTwoStateFilteredEntries();
+    MenuWidget_RecountStateFilteredAssignedUnits();
     if (flag == 0) return;
     MI_CpuFill8(&b, 0, 1);
     b.n = UnitList_CollectUnits(1, id, arr, 6);

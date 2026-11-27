@@ -27,7 +27,7 @@ extern void UiWindow_DrawEntryResultsListRow(void);
 extern void UiImage_SetTexture(void *a, u32 b);
 extern void MenuWidget_MarkRepresentativeEntryGroupFlagged(u32 a);
 extern void SaveData_UpdateFlaggedEntryCount(void);
-extern void func_020f5950(u32 a);
+extern void MenuWidget_ApplyEntryStateFourteenTransition(u32 a);
 extern void UiWindow_ApplyAndDisplayEntryResults(O *o);
 extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
 extern void UiObj_ShowTree(void *o);
@@ -83,7 +83,7 @@ s32 UiWindow_HandleEntryResultsListMessage(O *o, M *m)
         UiImage_SetTexture(UiElement_FindById((u8 *)w + 0x24, 3), v);
         if (o->fd8_2) MenuWidget_MarkRepresentativeEntryGroupFlagged(o->h84);
         SaveData_UpdateFlaggedEntryCount();
-        func_020f5950(o->h84);
+        MenuWidget_ApplyEntryStateFourteenTransition(o->h84);
         UiWindow_ApplyAndDisplayEntryResults(o);
         UiObj_SetRect(o, r->h4, r->h6, r->h8, r->ha);
         UiObj_ShowTree(o);

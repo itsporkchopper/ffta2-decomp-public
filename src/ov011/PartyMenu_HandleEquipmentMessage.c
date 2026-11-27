@@ -48,7 +48,7 @@ extern void ItemMenu_RequestEquipmentList(void *, u8);
 extern s32 ItemMenu_ReadEquipmentListResult(void *);
 extern void ItemInfo_ShowItemComparison(u16);
 extern s32 ItemMenu_GetEquipmentListInputEnabled(void);
-extern s32 func_0210ac14(void);
+extern s32 ItemMenu_IsQuantitySelectionActive(void);
 extern u32 Pad_GetPressed(void);
 extern u32 Touch_GetFlags(void);
 extern s32 UiTextPanel_GetTouchStateById(s32);
@@ -104,7 +104,7 @@ s32 PartyMenu_HandleEquipmentMessage(PartyMenuEquipmentWindowAccess *self, u32 *
         if (ItemMenu_GetEquipmentListInputEnabled() != 0) {
             if (self->phase == 1) {
                 if (ItemMenu_ReadEquipmentListResult(0) == 3) {
-                    if (func_0210ac14() == 0) {
+                    if (ItemMenu_IsQuantitySelectionActive() == 0) {
                         u32 pressedInputBits = Pad_GetPressed();
                         if (Touch_GetFlags() & 2) {
                             if (UiTextPanel_GetTouchStateById(0x49) == 3) {
@@ -116,7 +116,7 @@ s32 PartyMenu_HandleEquipmentMessage(PartyMenuEquipmentWindowAccess *self, u32 *
                                 UiObj_SendControlEvent(self, 0x8005, 0);
                             }
                         } else if (pressedInputBits & 0x200) {
-                            if (func_0210ac14() == 0) {
+                            if (ItemMenu_IsQuantitySelectionActive() == 0) {
                                 UiObj_SendControlEvent(self, 0x8004, 0);
                             }
                         }

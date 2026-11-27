@@ -7,7 +7,7 @@ extern const char gScriptBuiltinFindAiAbilityByFilterArgumentFormat[];
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern H *Battle_GetCurrentAiAbilityList(void *);
 extern s32 Ability_HasEffectOperation9F(s32);
-extern s32 func_02047104(s32);
+extern s32 Ability_HasEffectOperation0F(s32);
 extern s32 Ability_HasEffectOperation2COr3DOr0C(s32);
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
@@ -58,7 +58,7 @@ s32 ScriptBuiltin_FindAiAbilityByFilter(S *s)
         s->f208 = 0;
         goto c2;
     t2:
-        if (func_02047104(h->e[i].id) != 0) {
+        if (Ability_HasEffectOperation0F(h->e[i].id) != 0) {
             s->f208 = h->e[i].id;
             goto end;
         }

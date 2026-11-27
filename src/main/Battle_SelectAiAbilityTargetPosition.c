@@ -5,7 +5,7 @@ extern R *Battle_FindAiAbilityUnitRecordInList(u32 *l, s32 a, s32 b);
 extern s32 Battle_BuildAiAbilityTargetPositionCandidates(u8 *o, s32 a, s32 b, s32 c);
 extern void Battle_SortAiPositionCandidates(u8 *o, s32 a, s32 b);
 extern u8 *Battle_GetAiPositionCandidate(u8 *o, s32 i);
-extern s32 func_02046f7c(s32 a);
+extern s32 Ability_SkipsTargetTileOccupantRequirement(s32 a);
 extern s32 Unit_FootprintContainsTile(u32 a, u32 b, u32 c, u32 d, u32 e);
 extern u32 Unit_FindAtTile(u32 a, u32 b);
 extern u32 Unit_GetBattleSlotProperty(u32 id, u32 k);
@@ -30,7 +30,7 @@ s32 Battle_SelectAiAbilityTargetPosition(u8 *self, s32 a, s32 b, s32 c, s32 d, u
     goto cd;
 bd:
     p = Battle_GetAiPositionCandidate(self, i);
-    if (func_02046f7c(a) != 0) goto L1;
+    if (Ability_SkipsTargetTileOccupantRequirement(a) != 0) goto L1;
     if (Unit_FootprintContainsTile(*(u32 *)self, p[0], p[1], p[2], p[3]) != 0) goto L1;
     q = Unit_FindAtTile(p[2], p[3]);
     if (q == 0 || q == *(u32 *)self) goto nx;

@@ -10,7 +10,7 @@ extern s32 func_02048e08(s32);
 extern void ScriptVm_ClearGlobals(s32, s32);
 extern Rec *AbilityData_GetRecord(s32);
 extern s32 Battle_BuildAbilityTileList(Pt *, s32, u16, u16, s32, u8, u8, s8, s8);
-extern s32 func_020470b4(s32);
+extern s32 Ability_UsesTargetModeEighteen(s32);
 extern Pt *Mem_AllocHeap5(s32);
 extern s32 UnitActorManager_FindActorCoveringTile(s32, s32, s32);
 extern void *BattleMapObject_FindFirstEntryAtTile(s32, s32, s32);
@@ -21,11 +21,11 @@ extern s32 Dir_FromDelta(s32, s32);
 extern s32 func_0209877c(s32, s32);
 extern s32 UnitActor_GetUnit(s32);
 extern s32 Battle_GetAbilityTargetResultClass(s32, s32, s32, s32);
-extern s32 func_02045c74(s32, s32, s32);
+extern s32 Battle_HasWeaponAttackAreaExpansion(s32, s32, s32);
 extern s32 Ability_PrefersDirectionTargetSelection(s32);
-extern s32 func_02046f7c(s32);
+extern s32 Ability_SkipsTargetTileOccupantRequirement(s32);
 extern s32 UnitList_CollectUnitsWithUnsetTilePosition(u32 *, s32);
-extern s32 func_02047518(s32);
+extern s32 Ability_HasEffectType2A(s32);
 extern s32 Battle_SelectUnitsForFreeTiles(u32 *, s32, Pt *, s32);
 extern void Mem_Free(void *);
 #pragma opt_lifetimes off
@@ -60,7 +60,7 @@ s32 Battle_TestAbilityTargetArea(s32 a, s32 b, u16 c, u16 d, u8 e, u8 f, u8 g, u
     idx = i;
     n = Battle_BuildAbilityTileList(0, b, c, d, idx, e, f, sg, sh);
     if (n == 0) return 0;
-    if (func_020470b4(d) != 0) return 1;
+    if (Ability_UsesTargetModeEighteen(d) != 0) return 1;
     buf = Mem_AllocHeap5(n * 2u);
     Battle_BuildAbilityTileList(buf, b, c, d, idx, e, f, sg, sh);
     s34 = 0;
@@ -118,7 +118,7 @@ lc:
     if (idx < n) goto lb;
     if (s2c != 0 && rec->f20.b1 == 0) {
         if (d != 0x31f) { r7 = 0; goto end; }
-        if (func_02045c74(b, d, c) == 0) { r7 = 0; goto end; }
+        if (Battle_HasWeaponAttackAreaExpansion(b, d, c) == 0) { r7 = 0; goto end; }
     }
     if (j == 0) {
         if (s30 == 0) {
@@ -127,7 +127,7 @@ lc:
             goto end;
         }
         if (rec->b10 == 2) { r7 = 1; goto end; }
-        if (func_02046f7c(d) != 0 || func_02045c74(b, d, c) != 0) {
+        if (Ability_SkipsTargetTileOccupantRequirement(d) != 0 || Battle_HasWeaponAttackAreaExpansion(b, d, c) != 0) {
             if (rec->b10 != 8) { r7 = 1; goto end; }
         }
         r7 = (s34 != 0);
@@ -141,7 +141,7 @@ lc:
         }
         goto end;
     }
-    if (func_02047518(d) != 0 && s38 == 0) {
+    if (Ability_HasEffectType2A(d) != 0 && s38 == 0) {
         cnt = UnitList_CollectUnitsWithUnsetTilePosition(tabA, 0xc);
         if (rec->b0b != 5) cnt = Battle_SelectUnitsForFreeTiles(tabA, cnt, buf, n);
         if (cnt != 0) {
@@ -162,7 +162,7 @@ lc:
         r7 = (r11 != 0);
     } else if (rec->b10 == 8) {
         r7 = (s38 != 0);
-    } else if (func_02046f7c(d) != 0 || func_02045c74(b, d, c) != 0) {
+    } else if (Ability_SkipsTargetTileOccupantRequirement(d) != 0 || Battle_HasWeaponAttackAreaExpansion(b, d, c) != 0) {
         r7 = (s38 != 0);
     } else {
         r7 = (s34 != 0);

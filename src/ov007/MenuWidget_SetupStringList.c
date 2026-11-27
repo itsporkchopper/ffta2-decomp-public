@@ -23,7 +23,7 @@ typedef struct {
 extern P *UiElement_FindById(void *a, u32 b);
 extern u32 UiList_GetVisibleRowCount(Q *q);
 extern void UiList_SetVisibleRowCount(Q *q);
-extern void func_020b18dc(void *a, u32 b);
+extern void UiElements_SetTextBufferSlotBlockCount(void *a, u32 b);
 extern void UiList_SetItemDrawCallback(Q *q, void *cb);
 extern u32 MenuWidget_CollectStringSegments(u32 a, void *b, u32 c);
 extern u32 MenuWidget_DrawStringListRow(void);
@@ -38,7 +38,7 @@ void MenuWidget_SetupStringList(S *a, u32 b, u32 c) {
     }
     t = a->p3e4 ? a->p3e4->p7c : 0;
     if (t != 0) {
-        func_020b18dc(t + 0x24, 0x3e);
+        UiElements_SetTextBufferSlotBlockCount(t + 0x24, 0x3e);
     }
     UiList_SetItemDrawCallback(a->p3e4, MenuWidget_DrawStringListRow);
     if (a->f84 == 0) {

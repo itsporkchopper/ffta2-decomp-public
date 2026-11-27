@@ -6,7 +6,7 @@ typedef struct F { u32 lo : 12; s32 f : 1; u32 rest : 19; } F;
 extern F *func_020bca7c(void);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 EventScript_GetEntryDataHeaderValue(u32 a);
-extern void func_020dfa44(u32 *p);
+extern void UiWindow_CreateBattleStartTextSequenceModeOneIfAbsent(u32 *p);
 extern s32 UiWindow_IsBattleStartTextSequenceAbsent(void);
 
 s32 Scene_RunBattleStartTextSequenceAndWait(T *t)
@@ -15,7 +15,7 @@ s32 Scene_RunBattleStartTextSequenceAndWait(T *t)
     if (func_020bca7c()->f == 0) return 0;
     MI_CpuFill8(b, 0, 8);
     b[0] = EventScript_GetEntryDataHeaderValue(3);
-    func_020dfa44(b);
+    UiWindow_CreateBattleStartTextSequenceModeOneIfAbsent(b);
     for (;;) {
         if (UiWindow_IsBattleStartTextSequenceAbsent() != 0) break;
         t->f0c(1);

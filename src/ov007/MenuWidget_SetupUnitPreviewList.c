@@ -36,14 +36,14 @@ typedef struct {
 extern MenuWidgetPreviewListElementView *UiElement_FindById(void *a, u32 b);
 extern u32 UiList_GetVisibleRowCount(MenuWidgetListChildView *q);
 extern void UiList_SetVisibleRowCount(MenuWidgetListChildView *q);
-extern void func_020b18dc(void *a, u32 b);
+extern void UiElements_SetTextBufferSlotBlockCount(void *a, u32 b);
 extern void UiList_SetItemDrawCallback(MenuWidgetListChildView *q, void *cb);
 extern void Map_GetViewPosition(void *a, void *b);
 extern u8 MenuWidget_CollectEntryPreviews(u32 a, void *b, u32 c);
 extern void MI_CpuFill8(void *a, u32 b, u32 c);
 extern u32 ResourceLoad_FindUnitByKey(u32 a, u32 b);
 extern u32 UnitActor_GetRenderInstanceByUnit(u32 a);
-extern void func_02040720(u32 a, u32 b);
+extern void SpriteInstance_SetDepthScalingEnabled(u32 a, u32 b);
 extern u32 MenuWidget_DrawUnitPreviewListRow(void);
 
 #pragma opt_strength_reduction off
@@ -64,7 +64,7 @@ void MenuWidget_SetupUnitPreviewList(MenuWidgetUnitPreviewListView *window) {
     }
     childWindow = window->listState ? window->listState->childWindow : 0;
     if (childWindow != 0) {
-        func_020b18dc(childWindow + 0x24, 0x3e);
+        UiElements_SetTextBufferSlotBlockCount(childWindow + 0x24, 0x3e);
     }
     UiList_SetItemDrawCallback(window->listState, MenuWidget_DrawUnitPreviewListRow);
     Map_GetViewPosition(&window->mapViewX, &window->mapViewY);
@@ -79,7 +79,7 @@ body:
         if (r != 0) {
             r = UnitActor_GetRenderInstanceByUnit(r);
             if (r != 0) {
-                func_02040720(r, 0);
+                SpriteInstance_SetDepthScalingEnabled(r, 0);
             }
         }
     }

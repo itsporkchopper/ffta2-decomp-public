@@ -1,10 +1,10 @@
 #include "types.h"
 
 extern u8 *func_020bd270(void);
-extern void func_020bd3a0(s32 v);
-extern void func_020bd3c0(s32 v);
-extern void func_020bd3e0(s32 v);
-extern void func_020bd400(s32 v);
+extern void SaveData_AdjustByteCounterZero(s32 v);
+extern void SaveData_AdjustByteCounterOne(s32 v);
+extern void SaveData_AdjustByteCounterTwo(s32 v);
+extern void SaveData_AdjustByteCounterThree(s32 v);
 
 void UiWindow_ApplySavedCounterAdjustment(u8 *self, u32 idx)
 {
@@ -48,16 +48,16 @@ void UiWindow_ApplySavedCounterAdjustment(u8 *self, u32 idx)
     }
     switch (idx) {
     case 0:
-        func_020bd3a0(r);
+        SaveData_AdjustByteCounterZero(r);
         break;
     case 1:
-        func_020bd3c0(r);
+        SaveData_AdjustByteCounterOne(r);
         break;
     case 2:
-        func_020bd3e0(r);
+        SaveData_AdjustByteCounterTwo(r);
         break;
     case 3:
-        func_020bd400(r);
+        SaveData_AdjustByteCounterThree(r);
         break;
     }
 }

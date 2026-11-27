@@ -6,7 +6,7 @@ extern u32 Battle_RunAbilityDirectionSelection(u32 a, u8 *b, u32 c, void *d, u32
 extern u32 Ability_PrefersDirectionTargetSelection(u32 a);
 extern u32 Ability_PrefersActorCenteredTargetSelection(u32 a);
 extern u32 Ability_HasOperation0FWithTargetModeNineteen(u32 a);
-extern u32 func_020470b4(u32 a);
+extern u32 Ability_UsesTargetModeEighteen(u32 a);
 extern u32 func_020c37a8(u32 a);
 extern u8 *UnitActor_FindByUnit(u8 *a, u32 b);
 extern u32 Battle_RunAbilityTargetSelectionByType(u32 a, u8 *b, u32 c, void *d, u32 *e, u32 s, u32 f, u32 g, u32 h, u32 i, u32 j, u32 l, u32 k);
@@ -45,7 +45,7 @@ u32 Battle_RunAbilityTargetSelection(O *a, u8 *b, u32 c, u32 d, S16 *e, u32 f, u
         r = Battle_RunAbilityDirectionSelection((u32)a, b, c, &buf, f, 1, h);
     } else if (d == 0 && Ability_PrefersDirectionTargetSelection((u16)e->w[0]) != 0) {
         r = Battle_RunAbilityDirectionSelection((u32)a, b, c, e, f, 0, h);
-    } else if (d != 0 || Ability_PrefersActorCenteredTargetSelection((u16)e->w[0]) != 0 || (Ability_HasOperation0FWithTargetModeNineteen((u16)e->w[0]) != 0 && func_020c37a8(c) != 0) || func_020470b4((u16)e->w[0]) != 0) {
+    } else if (d != 0 || Ability_PrefersActorCenteredTargetSelection((u16)e->w[0]) != 0 || (Ability_HasOperation0FWithTargetModeNineteen((u16)e->w[0]) != 0 && func_020c37a8(c) != 0) || Ability_UsesTargetModeEighteen((u16)e->w[0]) != 0) {
         s16 sx;
         s16 sy;
         p = UnitActor_FindByUnit(b + 0x1b8 + 0x9c00, c);

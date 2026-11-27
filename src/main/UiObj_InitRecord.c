@@ -34,7 +34,7 @@ typedef struct {
 
 extern const UiObjectMessageAccess gUiObjectInitMessageTemplate;
 extern void MI_CpuFill8(void *p, s32 v, u32 n);
-extern void func_020b18dc(void *p, u8 v);
+extern void UiElements_SetTextBufferSlotBlockCount(void *p, u8 v);
 extern void UiObj_SetRect(UiObjectInitAccess *o, s32 a, s32 b, s32 c, s32 d);
 extern void Stub_ReturnZero();
 extern void UiObj_CallHandler(UiObjectInitAccess *o, void *p);
@@ -64,7 +64,7 @@ void UiObj_InitRecord(UiObjectInitAccess *object, u32 size, u32 handlerAddress, 
     object->showTransitionEnabled = 0;
     object->hideTransitionEnabled = 0;
     if (object != 0) {
-        func_020b18dc(object->elementStorage, 0x18);
+        UiElements_SetTextBufferSlotBlockCount(object->elementStorage, 0x18);
     }
     if (object != 0) {
         object->f70 = 0x4650;

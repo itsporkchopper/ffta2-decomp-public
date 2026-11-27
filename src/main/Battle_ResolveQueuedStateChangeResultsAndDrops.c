@@ -45,7 +45,7 @@ extern u16 BattleCalc_CallFunction(void *, s32, s32, void *, s32);
 extern void Inventory_AdjustQuantity(u32, s32);
 extern void *Mem_AllocHeap5Tail(u32);
 extern void MI_CpuFill8(void *, u32, u32);
-extern u8 data_0211c8f4[];
+extern u8 gBattleQueuedStateChangeDropQueryArgumentFormatStorage[];
 
 static inline BOOL chk400(E *e) { return (Unit_GetProperty(e->f10, 8) & 0x400) != 0; }
 static inline BOOL chk1(E *e) { return (Unit_GetProperty(e->f10, 8) & 1) != 0; }
@@ -97,7 +97,7 @@ b3:
     if ((e->h18 & 0x7f) == 0 && !chk400(e) && chk1(e) && !n->b2) goto work;
     if (!n->b3) goto next;
 work:
-    e->h1c = BattleCalc_CallFunction(g + 0xc400, 4, 0x4007, data_0211c8f4, e->f10);
+    e->h1c = BattleCalc_CallFunction(g + 0xc400, 4, 0x4007, gBattleQueuedStateChangeDropQueryArgumentFormatStorage, e->f10);
     if (e->h1c != 0) {
         Inventory_AdjustQuantity(e->h1c, 1);
         n = Mem_AllocHeap5Tail(0x20);

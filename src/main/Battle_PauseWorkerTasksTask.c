@@ -1,6 +1,6 @@
 #include "types.h"
 extern u8 *Battle_GetContext(void);
-extern BOOL func_0206f084(void);
+extern BOOL Battle_IsRuntimeIdleOrSpriteRequestsPending(void);
 extern s32 UnitActor_AreAllQueuesEmpty(void *p);
 extern void Task_PauseById(s32 a);
 extern u32 data_02129a8c;
@@ -10,7 +10,7 @@ void Battle_PauseWorkerTasksTask(M *m)
     s32 r;
     for (;;) {
         m->cb(1);
-        if (func_0206f084() == 0) continue;
+        if (Battle_IsRuntimeIdleOrSpriteRequestsPending() == 0) continue;
         if (*(s32 *)(Battle_GetContext() + 0x3dd0) != 0) continue;
         if (*(s32 *)(Battle_GetContext() + 0x3dd0) != 0) continue;
         if (Battle_GetContext() == 0) r = 1;

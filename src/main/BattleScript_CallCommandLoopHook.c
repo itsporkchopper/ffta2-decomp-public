@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { void *f0; } O;
-extern const char data_0211e334[];
+extern const char gBattleScriptCommandLoopHookNoArgumentFormatStorage[];
 extern u32 Unit_GetProperty(u32, u32);
 extern void ScriptVm_PushArguments(void *, const char *);
 extern s32 ScriptVm_CallFunction(void *, u32, u32);
@@ -9,6 +9,6 @@ s32 BattleScript_CallCommandLoopHook(O *o, u32 id)
 {
     if (c8(id, 1)) return 0;
     if (c8(id, 0x20)) return 0;
-    ScriptVm_PushArguments(o->f0, data_0211e334);
+    ScriptVm_PushArguments(o->f0, gBattleScriptCommandLoopHookNoArgumentFormatStorage);
     return ScriptVm_CallFunction(o->f0, 2, 1);
 }

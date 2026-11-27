@@ -46,7 +46,7 @@ extern void Obj_CloseAndDestroy(C *c, void *p, u32 a);
 extern void SaveMenu_ShowMessageAndWait(C *c, u32 a);
 extern void SaveMenu_SetRememberedSlotIndex(s8 a);
 extern void SaveMenu_SetOperationStatus(s32 a);
-extern void func_020cabb4(void);
+extern void WorldMap_ResetMenuResumeStates(void);
 
 u32 SaveMenu_LoadSlot(C *c)
 {
@@ -111,7 +111,7 @@ u32 SaveMenu_LoadSlot(C *c)
         SaveMenu_ShowMessageAndWait(c, 0xcb8a);
         SaveMenu_SetRememberedSlotIndex(idx);
         SaveMenu_SetOperationStatus(2);
-        func_020cabb4();
+        WorldMap_ResetMenuResumeStates();
         return 1;
     }
 }

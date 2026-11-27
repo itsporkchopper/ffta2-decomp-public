@@ -26,7 +26,7 @@ typedef struct {
 
 extern void EventMessage_InitBorrowedTextRecord(void *a, u32 b, void *c);
 extern void Msg_CopyRecord(u16 id, void *buf);
-extern s32 func_02054034(void *a, void *b);
+extern s32 Obj_CreateSideSlidingMessageWindow(void *a, void *b);
 extern void Obj_RequestOpenById(void);
 
 void UiWindow_StartLoadedMessageRequest(O *o)
@@ -37,7 +37,7 @@ void UiWindow_StartLoadedMessageRequest(O *o)
     } else {
         Msg_CopyRecord(o->fb4, buf);
     }
-    o->fdc = func_02054034(o->fc4, buf);
+    o->fdc = Obj_CreateSideSlidingMessageWindow(o->fc4, buf);
     Obj_RequestOpenById();
     o->fa3 = 1;
     o->fa4 = 0;

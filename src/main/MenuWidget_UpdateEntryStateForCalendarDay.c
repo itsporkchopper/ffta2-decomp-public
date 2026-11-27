@@ -11,7 +11,7 @@ extern void MenuWidget_ApplyEntryDayCountdown(u32 id, u32 v);
 extern void MenuWidget_BuildEntryGroupSummaryFromRecords(u32 id, void *o);
 extern void MenuWidget_ApplyEntryGroupStateFourTransition(u32 id);
 extern void MenuWidget_ProcessExpiredEntryGroupCountdown(u32 id, u32 v);
-extern void func_020f3f64(u32 id);
+extern void MenuWidget_ApplyEntryStateOneTransition(u32 id);
 void MenuWidget_UpdateEntryStateForCalendarDay(u32 id)
 {
     R *r = func_020f21b8(id);
@@ -51,7 +51,7 @@ void MenuWidget_UpdateEntryStateForCalendarDay(u32 id)
         MenuWidget_ProcessExpiredEntryGroupCountdown(id, 0);
         return;
     case 9:
-        func_020f3f64(id);
+        MenuWidget_ApplyEntryStateOneTransition(id);
         break;
     default:
         break;

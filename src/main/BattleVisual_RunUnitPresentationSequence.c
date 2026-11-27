@@ -38,7 +38,7 @@ extern void Efx_WaitForHandleFinishedOrAbsent(u32, T *);
 extern void MenuGraphics_ResetUnitStripAndStopTask(void);
 extern void EventAudio_UnloadTemporarySoundEffectArchive(void);
 extern s32 EventAudio_IsTemporarySoundEffectPlayerTaskIdle(void);
-extern void func_020ec72c(u32);
+extern void BattleVisual_RecordUnitPresentationSequenceCompletion(u32);
 extern void BattleVisual_EndPresentationContext(u8 *, T *, u32, u32, u32);
 extern void Obj_RunMessagePromptUntilClosed(u32, s32, u32, T *);
 #pragma opt_lifetimes off
@@ -124,7 +124,7 @@ b3:
     self->f0c(1);
 c3:
     if (EventAudio_IsTemporarySoundEffectPlayerTaskIdle() == 0) goto b3;
-    func_020ec72c(1);
+    BattleVisual_RecordUnitPresentationSequenceCompletion(1);
     BattleVisual_EndPresentationContext(Battle_GetContext(), self, w.f10, 0, 0);
     Obj_RunMessagePromptUntilClosed(0x90d1, -1, 1, self);
 }

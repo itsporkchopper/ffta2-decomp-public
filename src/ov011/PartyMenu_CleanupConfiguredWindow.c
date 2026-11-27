@@ -23,7 +23,7 @@ struct PartyMenuCleanupWindowAccess {
     void (*cleanupCallback)(PartyMenuCleanupWindowAccess *);
 };
 
-extern void func_020b18dc(void *, s32);
+extern void UiElements_SetTextBufferSlotBlockCount(void *, s32);
 extern void UiElements_RebuildTextBuffers(void *);
 extern s32 PartyMenu_FreeWindowStorage(PartyMenuCleanupWindowAccess *);
 
@@ -31,7 +31,7 @@ void PartyMenu_CleanupConfiguredWindow(PartyMenuCleanupWindowAccess *self) {
     if (self->listChild != 0) {
         PartyMenuCleanupChildAccess *nestedChild = self->listChild ? self->listChild->p7c : 0;
         if (nestedChild != 0) {
-            func_020b18dc(nestedChild->x24, 0);
+            UiElements_SetTextBufferSlotBlockCount(nestedChild->x24, 0);
         }
         nestedChild = self->listChild ? self->listChild->p7c : 0;
         if (nestedChild != 0) {

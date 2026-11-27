@@ -13,7 +13,7 @@ extern u32 EventScript_GetOriginSceneId();
 extern void EventScript_ResetQueueState();
 extern void EventScript_ReleaseManager();
 extern void EventScript_PopQueuedScript();
-extern s32 func_0208a3c8();
+extern s32 EventScript_TryChangeSceneModeFourteenToNine();
 extern void EventScript_RestartQueueFromSavedSelection();
 extern s32 EventScript_GetQueueCount();
 extern s32 Scene_GetCurrentId();
@@ -24,7 +24,7 @@ extern void EventScript_ClearQueue();
 extern void EventScript_ReleaseResourcesAndResetSelection(s32);
 extern void EventScript_SetPendingSceneRequest(u32);
 extern void EventScript_SetSceneTransitionState(s32);
-extern s32 func_020917ec();
+extern s32 EventScript_GetTransitionResourceEntryId();
 
 void EventScript_UpdateQueueTask(S *s)
 {
@@ -62,7 +62,7 @@ void EventScript_UpdateQueueTask(S *s)
     EventScript_ResetQueueState();
     EventScript_ReleaseManager();
     EventScript_PopQueuedScript();
-    if (func_0208a3c8() != 0) {
+    if (EventScript_TryChangeSceneModeFourteenToNine() != 0) {
         EventScript_RestartQueueFromSavedSelection();
         s->st = 0;
         return;
@@ -99,7 +99,7 @@ void EventScript_UpdateQueueTask(S *s)
             case 2:
                 EventScript_SetPendingSceneRequest(r5);
                 MapCursor_SetSuspended(0);
-                if (func_020917ec() != 0) {
+                if (EventScript_GetTransitionResourceEntryId() != 0) {
                     MapCursor_SetSuspended(1);
                     EventScript_SetSceneTransitionState(7);
                     EventScript_SetPendingSceneRequest((u16)(r5 | 0x8000));

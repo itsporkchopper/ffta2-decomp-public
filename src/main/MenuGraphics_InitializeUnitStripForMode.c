@@ -12,7 +12,7 @@ extern struct { u8 pad[0x18]; void *f18; } data_02130da0;
 extern u8 gMenuGraphicsSharedSubObjPaletteResource7[];
 extern struct { u8 pad[0x14]; void *f14; } gMenuGraphicsUnitStripObjPaletteResource;
 extern s16 gMenuGraphicsUnitStripFirstSlotX[];
-extern s16 data_0211d2be[];
+extern s16 gMenuGraphicsUnitStripSlotXPositionsAfterFirst[];
 extern void MenuGraphics_StartSubDisplayMessageTransition(s32);
 extern s32 MenuGraphics_GetSubDisplayMessageTransitionState(void);
 extern s32 MenuGraphics_GetUpperSubDisplayTextTransitionState(void);
@@ -166,7 +166,7 @@ c0:
     goto c4;
 b4:
     e = &data_02130510.e[i];
-    e->f4 = ofs + data_0211d2be[i];
+    e->f4 = ofs + gMenuGraphicsUnitStripSlotXPositionsAfterFirst[i];
     if (e->f4 > 0x1f0) {
         e->f4 = 0x1f0;
     }

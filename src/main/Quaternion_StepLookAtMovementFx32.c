@@ -9,8 +9,8 @@ typedef struct {
     s32 n;
     s32 m;
 } O;
-extern const V3 data_02119b8c;
-extern const V3 data_02119b98;
+extern const V3 gQuaternionLookAtMovementUpVector;
+extern const V3 gQuaternionLookAtMovementNegativeZVector;
 extern void Quaternion_FromLookAtFx32(B16 *out, V3 *a, V3 *b, V3 *c);
 extern void Quaternion_InterpolateFx32(O *o, B16 *b, O *o2, s32 n);
 extern void Quaternion_ToMatrix43Fx32(M43 *m, O *o);
@@ -21,8 +21,8 @@ extern s32 VEC_Mag(V3 *v);
 BOOL Quaternion_StepLookAtMovementFx32(O *o, s32 lim) {
     B16 t;
     M43 mat;
-    V3 up = data_02119b8c;
-    V3 v = data_02119b98;
+    V3 up = gQuaternionLookAtMovementUpVector;
+    V3 v = gQuaternionLookAtMovementNegativeZVector;
     V3 d;
     Quaternion_FromLookAtFx32(&t, &o->b, &up, &o->a);
     Quaternion_InterpolateFx32(o, &t, o, o->n);

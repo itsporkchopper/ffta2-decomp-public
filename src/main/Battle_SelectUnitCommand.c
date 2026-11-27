@@ -15,7 +15,7 @@ extern void Battle_EnableCursorHeightWindow(void);
 extern s32 func_020c37a8(s32 a);
 extern void Battle_SetUnitSelectionEnabled(s32 a);
 extern void Battle_InitializeUnitAiRuntime(s32 a, M *m, u32 f);
-extern s32 func_020c2fc0(void);
+extern s32 Battle_IsUnitAiScriptWorkerPending(void);
 extern void Battle_ReleaseUnitAiRuntime(void);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void BattleMenu_SetChoiceResult(void *p);
@@ -44,7 +44,7 @@ u32 Battle_SelectUnitCommand(u8 *a, s32 b, u32 c, L *d, E *e)
             f |= 4;
             Battle_InitializeUnitAiRuntime(b, *(M **)(a + 0xc90c), f);
             for (;;) {
-                if (func_020c2fc0() == 0) break;
+                if (Battle_IsUnitAiScriptWorkerPending() == 0) break;
                 (*(M **)(a + 0xc90c))->cb(1);
             }
             Battle_ReleaseUnitAiRuntime();

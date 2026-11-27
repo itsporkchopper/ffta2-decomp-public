@@ -41,9 +41,9 @@ extern void MapCursor_GetTilePosition(s16 *, s32, s16 *);
 extern void EventScript_SetSavedCursorTilePosition(u8, u8);
 extern void Map_GetViewPosition(s16 *, s16 *);
 extern void EventScript_SetSavedMapViewPosition(s16, s16);
-extern void func_02096050(void);
-extern void func_0208580c(s32);
-extern void func_0209c6ec(void);
+extern void BattleMapObject_SnapshotTileAuxPlaybackOverrides(void);
+extern void Scene_SetSharedUiMessageUnloadGate(s32);
+extern void EventScript_TryMarkInputFadeOutTaskExitReady(void);
 extern u8 *Battle_GetContext(void);
 extern F *func_020bca7c(void);
 extern void Battle_ReleaseContextCreationGate(s32);
@@ -64,7 +64,7 @@ extern s32 Scene_FinishSharedWindowTextureRebinding(void);
 extern u32 UiLayout_Load(const char *, s32);
 extern s32 UiResource_AreLoadsComplete(void);
 extern void UiWindow_CreateSharedWindows(s32);
-extern s32 func_02098e98(void);
+extern s32 EventScript_IsSubDisplaySetupComplete(void);
 extern u32 EventScript_GetEffectSignaledUnit(void);
 extern s32 Wireless_GetOverlayResult(void);
 extern void EventScript_SetWirelessOverlayResult(void);
@@ -180,8 +180,8 @@ void EventScript_UpdateTask(A *a)
             EventScript_SetSavedCursorTilePosition(s6, s4);
             Map_GetViewPosition(&s2, &s0);
             EventScript_SetSavedMapViewPosition(s2, s0);
-            func_02096050();
-            func_0208580c(0);
+            BattleMapObject_SnapshotTileAuxPlaybackOverrides();
+            Scene_SetSharedUiMessageUnloadGate(0);
             if (t->f4 == -1) return;
             EventScript_DestroyTask(t->f4);
             return;
@@ -190,7 +190,7 @@ void EventScript_UpdateTask(A *a)
         return;
     case 36:
         if (func_02089508() != 0) return;
-        func_0209c6ec();
+        EventScript_TryMarkInputFadeOutTaskExitReady();
         t->fd = 1;
         return;
     case 25:
@@ -270,7 +270,7 @@ void EventScript_UpdateTask(A *a)
     case 33:
         switch (t->fc) {
         case 0:
-            if (func_02098e98() != 0) t->fc = 1;
+            if (EventScript_IsSubDisplaySetupComplete() != 0) t->fc = 1;
             return;
         case 1:
             if (SystemData_PollLoads() == 0) return;

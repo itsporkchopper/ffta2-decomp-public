@@ -44,7 +44,7 @@ extern u32 gTextEntryDetailSubstitutionValue;
 extern MenuWidgetListElementView *UiElement_FindById(void *a, u32 b);
 extern u32 UiList_GetVisibleRowCount(MenuWidgetListChildView *q);
 extern void UiList_SetVisibleRowCount(MenuWidgetListChildView *q, s32 index);
-extern void func_020b18dc(void *a, u32 b);
+extern void UiElements_SetTextBufferSlotBlockCount(void *a, u32 b);
 extern void UiList_SetItemDrawCallback(MenuWidgetListChildView *q, void *cb);
 extern u32 ResourceLoad_GetItemIconTexture(u32 a);
 extern void UiImage_SetTexture(void *a, u32 b);
@@ -63,7 +63,7 @@ void MenuWidget_SetupIconTextList(MenuWidgetIconTextListView *window) {
     }
     childWindow = window->listState ? window->listState->childWindow : 0;
     if (childWindow != 0) {
-        func_020b18dc(childWindow + 0x24, 0x3e);
+        UiElements_SetTextBufferSlotBlockCount(childWindow + 0x24, 0x3e);
     }
     UiList_SetItemDrawCallback(window->listState, MenuWidget_DrawIconTextListItem);
     if (window->f84 != 0) {

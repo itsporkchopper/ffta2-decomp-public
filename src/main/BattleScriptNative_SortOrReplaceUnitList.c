@@ -4,7 +4,7 @@ extern const char gBattleScriptNativeSortOrReplaceUnitListArgumentFormat[];
 extern void MI_CpuFill8(void *, s32, u32);
 extern void BattleScript_GetUnitListMeanProjectedPosition(u32 *, s32, s32 *, s32 *);
 extern void MATH_QSort(u32 *, s32, s32, void *, s32);
-extern s32 func_020d99a8(u32 *, s32);
+extern s32 BattleScript_CollectUnitsExcludingFlagOne(u32 *, s32);
 extern s32 BattleScript_CompareUnitsAroundCenter();
 extern u16 gBattleScriptSortCenterX;
 extern u16 gBattleScriptSortCenterY;
@@ -27,7 +27,7 @@ s32 BattleScriptNative_SortOrReplaceUnitList(S *s)
         s->f208 = t->h114;
         break;
     case 1: {
-        s32 n = func_020d99a8(buf, 12);
+        s32 n = BattleScript_CollectUnitsExcludingFlagOne(buf, 12);
         s32 i = 0;
         goto c;
     b:

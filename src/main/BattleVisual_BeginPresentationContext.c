@@ -8,7 +8,7 @@ extern s32 Battle_GetContext(void);
 extern void UnitActorManager_QueueStateAnimationTransitions(s32, s32, s32);
 extern void UnitActorManager_SetRecycledAnimationCachePreference(s32, s32);
 extern void Battle_SetActorPaletteEffectsEnabled(s32);
-extern s32 func_0206f124(void);
+extern s32 Battle_IsActorPaletteEffectWaitGateClear(void);
 extern void EfxAux_SetPlaybackBuffersSuspended(s32);
 extern void Battle_DisableCursorHeightWindow(void);
 extern void Battle_SetUnitWindowSelection(s32, s32, s32, s32);
@@ -39,7 +39,7 @@ void BattleVisual_BeginPresentationContext(S *s, u8 flag, T *t)
 b1:
     t->f0c(1);
 c1:
-    if (func_0206f124() == 0) goto b1;
+    if (Battle_IsActorPaletteEffectWaitGateClear() == 0) goto b1;
     EfxAux_SetPlaybackBuffersSuspended(1);
     Battle_DisableCursorHeightWindow();
     Battle_SetUnitWindowSelection(0, 0, 0, 0);

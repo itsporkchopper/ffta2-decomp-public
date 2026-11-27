@@ -16,7 +16,7 @@ typedef struct { u8 a; u8 p[2]; u8 f3 : 1; } C2;
 typedef struct { u32 w; u32 x; } W;
 typedef struct { u8 b; u8 p[7]; } B;
 extern const W gMenuWidgetFirstEntryStateFilterMask[5];
-extern const B data_0211b218[];
+extern const B gMenuWidgetEntryStateFilterRecordTailStorage[];
 extern F *func_020f21b8(u32 id);
 extern C2 *func_020cb288(u32 id);
 extern s32 MenuWidget_BuildEntryGroupSummaryFromSceneParameters(u32 id, S *o, u16 *src);
@@ -144,7 +144,7 @@ s32 MenuWidget_MatchesEntryFilter(u32 mask, s32 id, s32 flag, u16 *src)
     goto c5;
 b5:
     if (mask & gMenuWidgetFirstEntryStateFilterMask[id].w) {
-        if (data_0211b218[id].b == q->lo) return 1;
+        if (gMenuWidgetEntryStateFilterRecordTailStorage[id].b == q->lo) return 1;
     }
     id++;
 c5:

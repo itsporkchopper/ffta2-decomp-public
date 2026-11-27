@@ -84,7 +84,7 @@ extern u32 ItemIcon_CopyTextureAndGetPaletteIndex();
 extern s32 ItemAbility_BuildLearningRows();
 extern void JobLabel_CopyTexture();
 extern void UiList_ConfigureGrid();
-extern void func_020b18dc();
+extern void UiElements_SetTextBufferSlotBlockCount();
 extern void UiElements_RebuildTextBuffers();
 extern s32 UiTextPanel_GetStateById();
 extern void UiTextPanel_Show();
@@ -141,7 +141,7 @@ cond:
     if (i < n) goto body;
     UiList_ConfigureGrid(o->f7c, o->f7c->f9e, (s16)n, 0);
     n = (s32)(o->f7c ? o->f7c->f7c : 0);
-    if (n != 0) func_020b18dc((u8 *)n + 0x24, 0x18);
+    if (n != 0) UiElements_SetTextBufferSlotBlockCount((u8 *)n + 0x24, 0x18);
     n = (s32)(o->f7c ? o->f7c->f7c : 0);
     if (n != 0) UiElements_RebuildTextBuffers((u8 *)n + 0x24);
     if (UiTextPanel_GetStateById(0x48) != 4) {

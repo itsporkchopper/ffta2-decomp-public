@@ -1,7 +1,7 @@
 #include "types.h"
 #pragma opt_lifetimes off
 extern void func_020f33cc(u8 *a, u32 *b);
-extern u32 func_020f32c0(u16 id);
+extern u32 MenuWidget_ClassifyEntryListingPriority(u16 id);
 extern u32 MenuWidget_AppendEntryPassingAdditionalFilters(u16 id, u32 flags, u16 *list, u32 n);
 extern s32 MenuWidget_MatchesEntryFilter(u32 flags, u16 id, s32 a, s32 b);
 u32 MenuWidget_CollectFilteredEntryIds(u32 flags, u16 *list, u32 limit)
@@ -19,7 +19,7 @@ u32 MenuWidget_CollectFilteredEntryIds(u32 flags, u16 *list, u32 limit)
         m10 = flags & 0x10;
         goto c0;
 b0:
-        r = func_020f32c0(i);
+        r = MenuWidget_ClassifyEntryListingPriority(i);
         if (r < a) {
             if (m10 != 0) cnt = MenuWidget_AppendEntryPassingAdditionalFilters(i, flags, list, cnt);
         } else if (r == a) {

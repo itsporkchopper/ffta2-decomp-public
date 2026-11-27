@@ -43,7 +43,7 @@ extern s32 UiWindow_FormatSegmentedTextPage(O *o);
 extern u32 UiWindow_CreateSegmentedTextRequest(W *w, u32 b);
 extern void *ResourceLoad_GetSoundPlayerByKey(u32 a, u32 b);
 extern void SndPlayer_Start(void *a, u32 b);
-extern void func_020f5950(u32 a);
+extern void MenuWidget_ApplyEntryStateFourteenTransition(u32 a);
 void UiWindow_CreateSegmentedPageRequest(O *o, u32 b)
 {
     W w;
@@ -86,6 +86,6 @@ void UiWindow_CreateSegmentedPageRequest(O *o, u32 b)
     if (((s32)(o->f9c << 31) >> 31) == 0) return;
     if (o->b90 != 1) return;
     SndPlayer_Start(ResourceLoad_GetSoundPlayerByKey(o->f124, 0x2e), 0);
-    func_020f5950(o->h84);
+    MenuWidget_ApplyEntryStateFourteenTransition(o->h84);
     o->h98 = 0x3c;
 }

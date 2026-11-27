@@ -31,12 +31,12 @@ extern Obj *AbilityData_GetRecord(u32);
 extern u32 func_020621f8(u32);
 extern u32 Unit_CalculateAbilityCost(u32, u32);
 extern u32 Unit_UsesAlternateAbilityCostResource(u32);
-extern u32 func_02048b24(u32);
-extern u32 func_02048b88(u32);
-extern u32 func_02048b6c(u32);
+extern u32 ItemData_IsTypeFifteenOrSixteen(u32);
+extern u32 ItemData_IsTypeNineteenOrTwenty(u32);
+extern u32 ItemData_IsTypeSeventeen(u32);
 extern u32 func_02048bb4(u32);
-extern u32 func_02048c08(u32, u32);
-extern u32 func_02048b50(u32);
+extern u32 Battle_UsesItemArcTargetResolution(u32, u32);
+extern u32 ItemData_IsTypeTwentyFour(u32);
 extern void Unit_GetNearestFootprintTiles(u32, u32, u8 *, u8 *, u8 *, u8 *);
 extern u32 Battle_IsTileInBothAbilityTileSets(u32, u32, u32, u32, u32, s32, s32);
 u32 Battle_CheckReactionAbilityWithFlagSet(u32 a, u32 b, u32 c, u8 d, s8 e, s8 f, u16 g, u16 *h, u32 i)
@@ -106,7 +106,7 @@ u32 Battle_CheckReactionAbilityWithFlagSet(u32 a, u32 b, u32 c, u8 d, s8 e, s8 f
     case 0x33b:
         if (g != 0x31f) return 0;
         if (o->b0b != 7) return 0;
-        if (func_02048b24(Unit_GetNthWeapon(a, 0)) == 0) return 0;
+        if (ItemData_IsTypeFifteenOrSixteen(Unit_GetNthWeapon(a, 0)) == 0) return 0;
         break;
     case 0x345:
         if (g != 0x31f) return 0;
@@ -114,7 +114,7 @@ u32 Battle_CheckReactionAbilityWithFlagSet(u32 a, u32 b, u32 c, u8 d, s8 e, s8 f
         if (o->b0b != 7) return 0;
         {
             u32 q = Unit_GetNthWeapon(a, 0);
-            if (func_02048b88(q) == 0 && func_02048b6c(q) == 0) return 0;
+            if (ItemData_IsTypeNineteenOrTwenty(q) == 0 && ItemData_IsTypeSeventeen(q) == 0) return 0;
         }
         break;
     case 0x33c:
@@ -134,14 +134,14 @@ u32 Battle_CheckReactionAbilityWithFlagSet(u32 a, u32 b, u32 c, u8 d, s8 e, s8 f
     case 0x33e:
         if (func_020621f8(a) != 0) return 0;
         if (g != 0x31f) return 0;
-        if (func_02048c08(Unit_GetNthWeapon(a, 0), g) == 0) return 0;
+        if (Battle_UsesItemArcTargetResolution(Unit_GetNthWeapon(a, 0), g) == 0) return 0;
         break;
     case 0x33a:
         if (g != 0x31f) return 0;
         if (o->b0b != 7) break;
         {
             u32 q = Unit_GetNthWeapon(a, 0);
-            if (func_02048b50(q) != 0) break;
+            if (ItemData_IsTypeTwentyFour(q) != 0) break;
             if (func_02048bb4(q) == 0) break;
             return 0;
         }

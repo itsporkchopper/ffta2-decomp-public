@@ -7,7 +7,7 @@ extern s32 MsgGroup_GetLoadState(u32 a);
 extern void Msg_LoadGroup(s32 a, u32 b, s32 c);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void Msg_CopyRecord(u32 a, void *b);
-extern u32 func_02054034(void *a, void *b);
+extern u32 Obj_CreateSideSlidingMessageWindow(void *a, void *b);
 extern s32 Obj_GetStateById(u32 a);
 extern void MsgGroup_Unload(u32 a);
 extern void EventScript_ReleaseChoiceFaceTexture(void);
@@ -37,7 +37,7 @@ void EventMessage_UpdateGroup40UnitMessageTask(R *r)
         a.f8 = o->b17 != 0;
         if (a.f0 <= 1) a.h4 = 0x12;
         Msg_CopyRecord(o->h14, b);
-        *(u32 *)((u8 *)o + 8) = func_02054034(&a, b);
+        *(u32 *)((u8 *)o + 8) = Obj_CreateSideSlidingMessageWindow(&a, b);
         o->st = 2;
         return;
     case 2:

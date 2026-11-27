@@ -39,7 +39,7 @@ extern void Text_ReleaseInlineItemIconResources(s32);
 extern s32 SaveData_GetByteVariable(s32);
 extern s32 func_020e89b4(s32);
 extern s32 func_020e8a70(s32);
-extern s32 func_020e8a94(s32);
+extern s32 Auction_GetAssignmentGroupFlagMaskTwo(s32);
 extern s32 func_020e88e8(s32);
 extern void SaveData_SetFlag(s32, s32);
 extern s32 AuctionSub_CreateThreeChoiceWindow(s32);
@@ -275,7 +275,7 @@ bonus_wait_cond:
     switch (r4) {
     case 2:
         r4 = func_020e89b4(2);
-        if (func_020e8a70(r4) == 0 && func_020e8a94(r4) == 0) {
+        if (func_020e8a70(r4) == 0 && Auction_GetAssignmentGroupFlagMaskTwo(r4) == 0) {
             if (func_020e88e8(2) == 0x20) { SaveData_SetFlag(0x6da, 1); r5 = 1; }
             if (func_020e88e8(1) == 0x20) { SaveData_SetFlag(0x6db, 1); r5 = 1; }
             if (func_020e88e8(3) == 0x20) r5 = 1;
@@ -287,7 +287,7 @@ bonus_wait_cond:
         break;
     case 5:
         r4 = func_020e89b4(5);
-        if (func_020e8a70(r4) == 0 && func_020e8a94(r4) == 0) {
+        if (func_020e8a70(r4) == 0 && Auction_GetAssignmentGroupFlagMaskTwo(r4) == 0) {
             if (func_020e88e8(5) == 0x20) r5 = 1;
             if (func_020e88e8(4) == 0x20) r5 = 1;
             if (func_020e88e8(6) == 0x20) { SaveData_SetFlag(0x6dd, 1); r5 = 1; }
@@ -300,7 +300,7 @@ bonus_wait_cond:
         break;
     case 9:
         r4 = func_020e89b4(9);
-        if (func_020e8a70(r4) == 0 && func_020e8a94(r4) == 0) {
+        if (func_020e8a70(r4) == 0 && Auction_GetAssignmentGroupFlagMaskTwo(r4) == 0) {
             if (func_020e88e8(9) == 0x20) r5 = 1;
             if (func_020e88e8(8) == 0x20) { SaveData_SetFlag(0x6dc, 1); r5 = 1; }
             if (func_020e88e8(0xf) == 0x20) r5 = 1;
@@ -313,7 +313,7 @@ bonus_wait_cond:
         break;
     case 10:
         r4 = func_020e89b4(10);
-        if (func_020e8a70(r4) == 0 && func_020e8a94(r4) == 0) {
+        if (func_020e8a70(r4) == 0 && Auction_GetAssignmentGroupFlagMaskTwo(r4) == 0) {
             if (func_020e88e8(10) == 0x20) r5 = 1;
             if (func_020e88e8(11) == 0x20) r5 = 1;
             if (func_020e88e8(14) == 0x20) r5 = 1;
@@ -326,7 +326,7 @@ bonus_wait_cond:
         break;
     case 0x11:
         r4 = func_020e89b4(0x11);
-        if (func_020e8a70(r4) == 0 && func_020e8a94(r4) == 0) {
+        if (func_020e8a70(r4) == 0 && Auction_GetAssignmentGroupFlagMaskTwo(r4) == 0) {
             if (func_020e88e8(0x11) == 0x20) r5 = 1;
             if (func_020e88e8(0xd) == 0x20) r5 = 1;
             if (func_020e88e8(0x12) == 0x20) r5 = 1;

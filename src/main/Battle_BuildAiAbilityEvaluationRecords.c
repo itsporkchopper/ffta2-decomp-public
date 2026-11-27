@@ -11,13 +11,13 @@ extern s32 func_02045748(u32);
 extern s32 Ability_HasEffectOperation9F(u32);
 extern s32 Ability_UsesMapObjectPlacementTargeting(u32);
 extern s32 Ability_HasEffectOperation2COr3DOr0C(u32);
-extern s32 func_02047104(u32);
+extern s32 Ability_HasEffectOperation0F(u32);
 extern s32 Ability_HasOperation0FWithTargetModeNineteen(u32);
 extern s32 Battle_BuildAbilityTileList(s32, s32, s32, u32, s32, s32, s32, s32, s32);
 extern s32 func_0204588c(u32);
 extern s32 func_02046e6c(u32);
 extern s32 func_02045728(u32);
-extern s32 func_02045d94(void *, void *, u32, s32);
+extern s32 Battle_CalculateAiAbilityRangeEstimate(void *, void *, u32, s32);
 
 s32 Battle_BuildAiAbilityEvaluationRecords(E *out, s32 max, void *x, u16 t, T *tab, s32 cnt, u16 *flags, s32 d, s32 h)
 {
@@ -36,7 +36,7 @@ body:
     if (Ability_HasEffectOperation9F(tab[i].id) != 0) fl |= 4;
     if (Ability_UsesMapObjectPlacementTargeting(tab[i].id) != 0) fl |= 0x20;
     if (Ability_HasEffectOperation2COr3DOr0C(tab[i].id) != 0) fl |= 0x100;
-    if (func_02047104(tab[i].id) != 0) {
+    if (Ability_HasEffectOperation0F(tab[i].id) != 0) {
         if (Ability_HasOperation0FWithTargetModeNineteen(tab[i].id) != 0) {
             if (Battle_BuildAbilityTileList(0, 0, 0, tab[i].id, 0, 0, 0, 0, 0) <= 0) goto next;
         }
@@ -51,7 +51,7 @@ body:
     o = n * 0x1c;
     *(T *)((u8 *)out + o + 0x10) = tab[i];
     *(u32 *)((u8 *)out + o + 0xc) = tab[i].id;
-    v = func_02045d94(x, t, tab[i].id, h);
+    v = Battle_CalculateAiAbilityRangeEstimate(x, t, tab[i].id, h);
     if (v > 0xff) v = 0xff;
     if (v < 0) v = 0;
     *((u8 *)out + o + 0x18) = v;

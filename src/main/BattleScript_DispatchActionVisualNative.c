@@ -43,10 +43,10 @@ extern u32 BattleVisual_IsItemEffectSequenceWaitComplete(u32 a);
 extern u32 func_0207b998(ActionUnitAccess *w);
 extern UnitStepItemAccess *Battle_GetActionUnitEntryByIndex(ActionFlagAccess *a, u32 b);
 extern u32 *BattleVisual_FindItemEffectResourceEntry(u32 a, u32 b);
-extern s32 func_02048b6c(u32 a);
-extern s32 func_02048b24(u32 a);
-extern s32 func_02048b88(u32 a);
-extern s32 func_02048b50(u32 a);
+extern s32 ItemData_IsTypeSeventeen(u32 a);
+extern s32 ItemData_IsTypeFifteenOrSixteen(u32 a);
+extern s32 ItemData_IsTypeNineteenOrTwenty(u32 a);
+extern s32 ItemData_IsTypeTwentyFour(u32 a);
 extern s32 func_02048a3c(u32 a);
 extern void EfxPool_StartMappedSequenceWithInitialData(u32 a, u32 b, u32 c, u8 *d, u32 e, u32 f);
 extern void UnitActor_QueueAnimationByUnit(u32 a, u32 b, u32 c, u32 d, u32 e);
@@ -134,10 +134,10 @@ s32 BattleScript_DispatchActionVisualNative(ActionScriptVmAccess *self, u32 msg)
         if (itemEffectEntry != 0) {
             ScriptVm_ReadArguments(self, gBattleScriptStartItemEffectSequenceArgumentFormat, &b, &a, &c);
             if ((u32)(c - 1) <= 2) {
-                if (func_02048b6c(visualOwner->unitStepState->itemId) != 0) return 2;
-                if (func_02048b24(visualOwner->unitStepState->itemId) != 0) return 2;
-                if (func_02048b88(visualOwner->unitStepState->itemId) != 0) return 2;
-                if (func_02048b50(visualOwner->unitStepState->itemId) != 0) return 2;
+                if (ItemData_IsTypeSeventeen(visualOwner->unitStepState->itemId) != 0) return 2;
+                if (ItemData_IsTypeFifteenOrSixteen(visualOwner->unitStepState->itemId) != 0) return 2;
+                if (ItemData_IsTypeNineteenOrTwenty(visualOwner->unitStepState->itemId) != 0) return 2;
+                if (ItemData_IsTypeTwentyFour(visualOwner->unitStepState->itemId) != 0) return 2;
                 if (func_02048a3c(visualOwner->unitStepState->itemId) != 0) return 2;
             }
             {

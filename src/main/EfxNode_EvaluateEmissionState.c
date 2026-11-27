@@ -9,7 +9,7 @@ extern void EfxNode_EvaluatePlanarRadialEmission(O *o, s32 t);
 extern void EfxNode_EvaluateSpatialRadialEmission(O *o, s32 t);
 extern void EfxNode_EvaluateBoxEmission(O *o, s32 t);
 extern void EfxNode_EvaluateCylindricalEmission(O *o, s32 t);
-extern void func_0202d250(O *o, s32 t);
+extern void EfxNode_EvaluateRandomAngleRadialEmission(O *o, s32 t);
 extern void EfxNode_EvaluateDiscreteRadialEmission(O *o, s32 t);
 extern void EfxNode_EvaluatePointTableEmission(O *o, s32 t);
 
@@ -30,7 +30,7 @@ void EfxNode_EvaluateEmissionState(O *node, s32 evaluationInput, S *sourceElemen
     case 3: EfxNode_EvaluateSpatialRadialEmission(node, evaluationInput); break;
     case 4: EfxNode_EvaluateBoxEmission(node, evaluationInput); break;
     case 5: EfxNode_EvaluateCylindricalEmission(node, evaluationInput); break;
-    case 6: func_0202d250(node, evaluationInput); break;
+    case 6: EfxNode_EvaluateRandomAngleRadialEmission(node, evaluationInput); break;
     case 7: EfxNode_EvaluateDiscreteRadialEmission(node, evaluationInput); break;
     case 8: EfxNode_EvaluatePointTableEmission(node, evaluationInput); break;
     }

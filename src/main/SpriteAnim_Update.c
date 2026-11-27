@@ -3,7 +3,7 @@
 extern u32 SpriteAnim_ResolveDirectionBank(void *e, u32 b);
 extern u32 SpriteAnim_GetLayerResourceIds(void *e, s32 i, u16 *a, u16 *b);
 extern u32 List_FindByKey(void *l, u32 k);
-extern s32 func_0209171c(void);
+extern s32 EventScript_GetNormalSpriteAnimationStepOverride(void);
 extern u32 SpriteAnimLayer_Update(void *g, void *p, u32 a, u32 b, u32 c, u32 d, u32 e);
 
 typedef struct {
@@ -84,7 +84,7 @@ void SpriteAnim_Update(G *g, E *e)
         e->f144 = (e->f144 | 0x1000) & ~0x10000000;
     }
     if ((e->f144 & 1) == 0) return;
-    if (func_0209171c() == 0 && (e->f144 & 0x18000000) == 0x18000000) {
+    if (EventScript_GetNormalSpriteAnimationStepOverride() == 0 && (e->f144 & 0x18000000) == 0x18000000) {
         goto done;
     }
     n2 = e->f140;
@@ -96,7 +96,7 @@ kb:
     C = flags;
     if (B != 0) C = C & ~0x20000;
     A = ((e->f144 & 0xc000000) == 0x4000000) ? 1 : 0;
-    if (func_0209171c() != 0) A = 0;
+    if (EventScript_GetNormalSpriteAnimationStepOverride() != 0) A = 0;
 again:
     res = SpriteAnimLayer_Update(g, (u8 *)e + 0x30 + B * 0x44, (e->f144 & 0x800) ? 1 : 0, (B == 0) ? 0 : (A, 1),
                         C | ((B == 0) ? 0x10000 : 0), (B != 0) ? 0 : e->f14c, A);

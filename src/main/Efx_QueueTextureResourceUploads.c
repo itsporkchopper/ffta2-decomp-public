@@ -14,7 +14,7 @@ extern s32 FX_ModS32(s32, s32);
 extern s32 Heap_AllocById(s32, s32);
 extern void GraphicsTransfer_QueuePaletteBuffer(u32, s32, s32, s32);
 extern void GraphicsTransfer_QueueBuffer(u32, u32, s32, s32);
-extern u8 func_020301b4(u16);
+extern u8 Efx_GetTextureDimensionExponent(u16);
 
 #pragma opt_strength_reduction off
 s32 Efx_QueueTextureResourceUploads(N *n) {
@@ -51,7 +51,7 @@ s32 Efx_QueueTextureResourceUploads(N *n) {
         }
         n->b0 = 0;
     }
-    n->c0 = func_020301b4(n->a4);
-    n->c1 = func_020301b4(n->a6);
+    n->c0 = Efx_GetTextureDimensionExponent(n->a4);
+    n->c1 = Efx_GetTextureDimensionExponent(n->a6);
     return 1;
 }

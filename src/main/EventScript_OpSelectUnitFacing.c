@@ -3,7 +3,7 @@ extern u32 Unit_ResolveSelector(u32 a);
 extern void Unit_GetTilePosition(u32 a, u8 *b, u8 *c);
 extern u32 EventScript_GetEntryDataHeaderValue(u32 a);
 extern u32 Unit_GetProperty(u32 a, u32 b);
-extern u32 func_020bd1bc(u32 a);
+extern u32 Unit_GetSavedBattleSlotDirection(u32 a);
 extern u32 EventScript_GetDirectionTowardTile(u32 a, u32 b, u32 c);
 extern u32 EventScript_QueueUnitTurn(u32 a, u32 b);
 #pragma opt_lifetimes off
@@ -33,7 +33,7 @@ s32 EventScript_OpSelectUnitFacing(u8 *self, u8 *p) {
         break;
     case 3:
         t = (u8)Unit_GetProperty(h, 2);
-        if (t != 0) a = func_020bd1bc((u8)(t - 1));
+        if (t != 0) a = Unit_GetSavedBattleSlotDirection((u8)(t - 1));
         break;
     }
     if (flag != 0) a = EventScript_GetDirectionTowardTile(h, s[1], s[0]);

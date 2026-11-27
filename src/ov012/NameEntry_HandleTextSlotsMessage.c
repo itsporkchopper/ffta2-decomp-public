@@ -53,7 +53,7 @@ typedef struct NameEntryTransitionStorage {
 extern NameEntryTransitionStorage data_ov012_0213752c;
 
 extern u8 *SaveData_GetMetadata(void);
-extern void func_020b18dc(void *, u32);
+extern void UiElements_SetTextBufferSlotBlockCount(void *, u32);
 extern NameEntryLayoutRectView *UiElements_BuildFromLayout(void *, u32, u32, void *);
 extern void UiObj_SetRect(NameEntryTextSlotsWindowView *, s32, s32, u32, u32);
 extern u8 *UiElement_FindById(void *, u32);
@@ -102,7 +102,7 @@ s32 NameEntry_HandleTextSlotsMessage(NameEntryTextSlotsWindowView *window, NameE
             savedText = SaveData_GetMetadata() + 0x18;
             break;
         }
-        if (window != 0) func_020b18dc(window->sub, 2);
+        if (window != 0) UiElements_SetTextBufferSlotBlockCount(window->sub, 2);
         layoutRect = func_sel(window, initArgs->layoutResourceId);
         UiObj_SetRect(window, layoutRect->x, layoutRect->y, layoutRect->width, layoutRect->height);
         window->textSlotList = (u8 *)((u32 *)UiElement_FindById(window->sub, 0xc))[5];

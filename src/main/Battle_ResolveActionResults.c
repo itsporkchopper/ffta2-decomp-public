@@ -40,7 +40,7 @@ extern u32 Unit_GetProperty(u32, u32);
 extern u8 Dir_FromDelta(s32, s32);
 extern void Unit_SetBattleDirectionIfAllowed(u32, s32);
 extern u16 Unit_GetNthWeapon(u32, s32);
-extern s32 func_02045c74(u32, u32, u32);
+extern s32 Battle_HasWeaponAttackAreaExpansion(u32, u32, u32);
 extern u16 Unit_GetStateAnimationId(u32);
 extern u16 Ability_GetInventoryItemId(u32);
 extern void Inventory_AdjustQuantity(u32, s32);
@@ -72,13 +72,13 @@ extern s32 Battle_FindNextResultUnitSlot(u32, s32, void *);
 extern u32 Battle_GetUnitTableEntry(s32);
 extern s32 Unit_FootprintContainsTile(u32, u32, u8, u8, u8);
 extern s32 func_0207620c(E *, u32);
-extern s32 func_02048c08(u32, u32);
+extern s32 Battle_UsesItemArcTargetResolution(u32, u32);
 extern void BattleVisual_TryBuildItemArcBetweenUnits(u32, u32, u32, void *);
 extern u32 Battle_FindPositionOverrideOriginalUnit(void *, u32);
 extern s32 Unit_CanReflectAbilities(u32);
 extern s32 Unit_IgnoresAbilityReflection(u32);
-extern u32 func_02062df8(u32, u32);
-extern u32 func_02062e9c(u32, u32);
+extern u32 Unit_GetAbilityResultAnimationId(u32, u32);
+extern u32 Unit_GetAbilityEmptyResultAnimationId(u32, u32);
 extern s32 func_020621f8(u32);
 extern s32 Unit_TestFlagSafe(u32, s32);
 extern s32 Battle_CheckReactionAbilityFromUnitFlags(u32, u32, u32, u32, s8, s8, u16, u16 *);
@@ -119,11 +119,11 @@ extern void BattleResult_SetAllPresentationAnimationIds(R *, u32);
 extern void Dir_GetDelta(u32, u8 *, u8 *);
 extern u8 *Mem_AllocHeap5Tail(u32);
 extern u32 List_Append(u32, void *);
-extern s32 func_020470b4(u16);
+extern s32 Ability_UsesTargetModeEighteen(u16);
 extern u32 Dir_FindConfiguredPositionGroup(u8 *);
 extern u32 Dir_GetConfiguredPositionGroupFlagId(u32);
 extern void SaveData_SetFlag(u32, s32);
-extern s32 func_02047104(u16);
+extern s32 Ability_HasEffectOperation0F(u16);
 extern s32 Battle_HasUnitPlacementCapacity(s32);
 extern u8 Battle_GetDirectionToFilteredUnitCentroid(s32, u32, u32);
 extern s32 EventScript_ResolvePlacementTemplateIndex(s32);
@@ -132,7 +132,7 @@ extern void Battle_SetUnitReadinessToOneHundred(s32);
 extern s32 MenuGraphics_AppendUnitResourceLoad(s32);
 extern void UnitActor_SetVisibleByUnit(s32, s32);
 extern void UnitActor_SetAlphaByUnit(s32, s32);
-extern s32 func_02047518(u16);
+extern s32 Ability_HasEffectType2A(u16);
 extern s32 UnitList_CollectUnitsWithUnsetTilePosition(u32 *, s32);
 extern s32 Ability_UsesUnitCenteredPlacementTiles(u16);
 extern void Map_GetTileDimensions(u8 *, u8 *);
@@ -221,7 +221,7 @@ u32 Battle_ResolveActionResults(u32 resultListOwner, u8 *battleContextInput, A *
         sourceTileY = hy;
     }
     actionResultNode->f2e = Unit_GetNthWeapon(actionResultNode->f38, 0);
-    if (func_02045c74(initiatingUnit, (u16)actionDescriptor->fc, actionResultNode->f2e) != 0) actionResultNode->f2c |= 0x20;
+    if (Battle_HasWeaponAttackAreaExpansion(initiatingUnit, (u16)actionDescriptor->fc, actionResultNode->f2e) != 0) actionResultNode->f2c |= 0x20;
     actionResultNode->f32 = Unit_GetStateAnimationId(actionResultNode->f38);
     if (p7 == 0 && !flg(actionResultNode->f38, 0x10)) {
         u32 hh = actionResultNode->f38;
@@ -412,7 +412,7 @@ b780e8:
     if (s84 == 0) {
         r6 = Battle_GetUnitTableEntry(sb4);
         if (flg(r6, 0x20)) goto n79a58;
-        if (r6 == actionResultNode->f38 && p13 == 0 && !actionDescriptor->b11 && func_02045c74(actionResultNode->f38, (u16)actionDescriptor->fc, actionResultNode->f2e) == 0
+        if (r6 == actionResultNode->f38 && p13 == 0 && !actionDescriptor->b11 && Battle_HasWeaponAttackAreaExpansion(actionResultNode->f38, (u16)actionDescriptor->fc, actionResultNode->f2e) == 0
              && abilityRecord->b1 == 0 && p10 == 0 && !actionDescriptor->b8 && !actionDescriptor->b15) goto n79a58;
         targetUnitTileX = (u8)Unit_GetBattleSlotProperty(r6, 0x2e);
         targetUnitTileY = (u8)Unit_GetBattleSlotProperty(r6, 0x2f);
@@ -427,7 +427,7 @@ b780e8:
         targetUnitTileY = (u8)Unit_GetBattleSlotProperty(r6, 0x2f);
     }
     sa4 = 0;
-    s74 = func_02048c08(actionResultNode->f2e, abilityId);
+    s74 = Battle_UsesItemArcTargetResolution(actionResultNode->f2e, abilityId);
     if (p13 != 0 || actionDescriptor->kind != 0) s74 = 0;
     if (s74 != 0) {
         BattleVisual_TryBuildItemArcBetweenUnits(actionResultNode->f38, r6, actionResultNode->f2e, &buf2c4);
@@ -441,8 +441,8 @@ b780e8:
         s68 = 1;
         s84 = actionResultNode->f38;
     }
-    s8c = func_02062df8(r6, abilityId);
-    s88 = func_02062e9c(r6, abilityId);
+    s8c = Unit_GetAbilityResultAnimationId(r6, abilityId);
+    s88 = Unit_GetAbilityEmptyResultAnimationId(r6, abilityId);
     G8(0xc937) = 0;
     if (actionDescriptor->kind == 4 && actionDescriptor->b2 == 0) {
         if (Unit_GetNthWeapon(actionResultNode->f38, 1) != 0) G8(0xc937) = 1;
@@ -600,8 +600,8 @@ l78744:
             s8c = 0xff;
             s88 = 0xff;
         } else {
-            s8c = func_02062df8(r6, abilityId);
-            s88 = func_02062e9c(r6, abilityId);
+            s8c = Unit_GetAbilityResultAnimationId(r6, abilityId);
+            s88 = Unit_GetAbilityEmptyResultAnimationId(r6, abilityId);
         }
         G8(0xc937) = 1;
         if (actionDescriptor->kind == 4 && actionDescriptor->b2 != 0) G8(0xc937) = 0;
@@ -786,8 +786,8 @@ l7926c:
             unitResultNode->b4 = s74;
             *(B16 *)((u8 *)unitResultNode + 0x1c) = *(B16 *)((u8 *)&buf2c4 + 0x20);
             *(B16 *)((u8 *)unitResultNode + 0x3c) = *(B16 *)&buf2c4;
-            s8c = func_02062df8(actionResultNode->f38, (u16)actionResultNode->a.fc);
-            s88 = func_02062e9c(actionResultNode->f38, (u16)actionResultNode->a.fc);
+            s8c = Unit_GetAbilityResultAnimationId(actionResultNode->f38, (u16)actionResultNode->a.fc);
+            s88 = Unit_GetAbilityEmptyResultAnimationId(actionResultNode->f38, (u16)actionResultNode->a.fc);
             unitResultNode->u.el[0].f6 = Unit_GetNthWeapon(actionResultNode->f38, 0);
             BattleResult_BuildUnitPresentation(g, unitResultNode->u.el, res, r7, s8c, s88, 0, 0, 0, actionResultNode->f38, 0, 0, 0, p8, 1);
             s70 = 0;
@@ -827,7 +827,7 @@ c79a70:
     currentTargetTile = currentTargetTile + 2;
 c79aa0:
     if (targetTileIndex < targetTileCount) goto b77ff8;
-    if (func_020470b4(abilityId) != 0) {
+    if (Ability_UsesTargetModeEighteen(abilityId) != 0) {
         s32 nn;
         Dir_ShufflePositions(targetTiles, targetTileCount);
         nn = targetTileCount;
@@ -849,7 +849,7 @@ c79aa0:
     if (selfEffectsProcessed == 0) {
         selfEffectResultNode = Battle_ResolveSelfAbilityEffects(res3b4, resultListOwner, g, actionDescriptor, actionResultNode, sourceTileX, sourceTileY, sourceTileX, sourceTileY, p7, 0, p8);
     }
-    if (func_02047104(abilityId) != 0) {
+    if (Ability_HasEffectOperation0F(abilityId) != 0) {
         currentTargetTile = targetTiles;
         targetTileIndex = 0;
         goto c79d34;
@@ -881,7 +881,7 @@ c79aa0:
     }
 l79d44:
     if (p7 == 0) {
-        if ((func_02047518(abilityId) != 0 && !flg(actionResultNode->f38, 1)) || actionDescriptor->f4 != 0) {
+        if ((Ability_HasEffectType2A(abilityId) != 0 && !flg(actionResultNode->f38, 1)) || actionDescriptor->f4 != 0) {
             if (actionDescriptor->f4 != 0) {
                 placementUnits[0] = actionDescriptor->f4;
                 s54 = 1;
@@ -940,10 +940,10 @@ l79d44:
                 Unit_SetBattleDirectionIfAllowed(placementUnits[k3], Rand_NextU32(0) & 3);
                 unitResultNode->dir = placementUnitSlot[0xa];
                 unitResultNode->f18 = 0xfffe;
-                s8c = func_02062df8(placementUnits[k3], (u16)actionResultNode->a.fc);
+                s8c = Unit_GetAbilityResultAnimationId(placementUnits[k3], (u16)actionResultNode->a.fc);
                 if (actionDescriptor->f4 == 0) s8c = 0x1e;
                 tgt = placementUnits[k3];
-                s88 = func_02062e9c(tgt, abilityId);
+                s88 = Unit_GetAbilityEmptyResultAnimationId(tgt, abilityId);
                 BattleResult_BuildUnitPresentation(g, unitResultNode->u.el, res214, cnt, s8c, s88, 0, 0, 0, tgt, 0, 0, 0, p8, 1);
                 unitResultNode->n = unitResultNode->n + 1;
                 UnitActor_SetAlpha(UnitActor_GetOrCreateDefault(g + 0x9db8, placementUnits[k3]), 0);

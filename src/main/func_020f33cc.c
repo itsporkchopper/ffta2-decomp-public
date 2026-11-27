@@ -1,6 +1,6 @@
 #include "types.h"
 extern void MI_CpuFill8(void *p, s32 v, u32 n);
-extern u32 func_020f32c0(u16 id);
+extern u32 MenuWidget_ClassifyEntryListingPriority(u16 id);
 void func_020f33cc(u8 *out, s32 *out2)
 {
     u8 c[6];
@@ -11,7 +11,7 @@ void func_020f33cc(u8 *out, s32 *out2)
     i = 0;
     goto c0;
 b0:
-    r = func_020f32c0(i);
+    r = MenuWidget_ClassifyEntryListingPriority(i);
     i++;
     if (r != 7 && r != 8) c[r]++;
 c0:

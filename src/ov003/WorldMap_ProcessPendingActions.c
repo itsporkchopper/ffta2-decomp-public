@@ -4,7 +4,7 @@ typedef struct WorldMapAuctionPhaseAccess { u8 pad[0x9c]; u8 auctionPhaseBit : 1
 typedef struct WorldMapPendingActionAccess { u8 pad0[0x8391]; s8 b8391; s8 b8392; s8 b8393; } WorldMapPendingActionAccess;
 extern WorldMapPendingActionAccess *gWorldMap;
 extern WorldMapAuctionPhaseAccess *func_020e89a0(void);
-extern u32 func_02100c70(void);
+extern u32 UiWindow_PreparePendingEntryResultFlags(void);
 extern void WorldMap_FadeOutAndUnloadMusic(u32 *a, u32 b);
 extern void WorldMap_LoadAndStartMusic(u32 *a, u32 b);
 extern void WorldMap_SetMenuButtonVisible(u32 a);
@@ -24,7 +24,7 @@ extern s32 EventScript_IsQueueActive(void);
 extern void WorldMap_RunScreenFade(u32 *a, u32 b);
 extern void WorldMap_ExitAndRequestScene(u32 *a, u32 b);
 extern void WorldMap_PlayFlaggedMusicAndEffect(u32 *a);
-extern s32 func_02100c54(void);
+extern s32 UiWindow_PreparePendingEntryResults(void);
 
 u32 WorldMap_ProcessPendingActions(u32 *context, s32 querySelector, s32 queryResult)
 {
@@ -35,7 +35,7 @@ u32 WorldMap_ProcessPendingActions(u32 *context, s32 querySelector, s32 queryRes
     s32 sceneSelector;
     u32 musicFlag;
     auctionSave = func_020e89a0();
-    pendingUiFlags = func_02100c70();
+    pendingUiFlags = UiWindow_PreparePendingEntryResultFlags();
     if (pendingUiFlags != 0) {
         musicFlag = pendingUiFlags & 1;
         if (musicFlag != 0) WorldMap_FadeOutAndUnloadMusic(context, 0x1e);
@@ -96,7 +96,7 @@ other:
         WorldMap_ExitAndRequestScene(context, sceneSelector);
 after:
         if ((ret & 1) != 0) {
-            if (func_02100c54() == 1) {
+            if (UiWindow_PreparePendingEntryResults() == 1) {
                 WorldMap_FadeOutAndUnloadMusic(context, 0x1e);
                 if (UiWindow_RunEntryResultSequenceAndWait(context) == 1) WorldMap_LoadAndStartMusic(context, 0x26);
             }

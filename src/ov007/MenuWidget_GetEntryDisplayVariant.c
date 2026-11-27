@@ -1,6 +1,6 @@
 #include "types.h"
 extern u32 MenuWidget_GetSavedEntryState(u32 a);
-extern u32 func_020f5268(u32 a);
+extern u32 MenuWidget_GroupHasEntryInStatesSevenEightOrTwelve(u32 a);
 u32 MenuWidget_GetEntryDisplayVariant(u32 entryId)
 {
     if (entryId == 0xffff) return 0;
@@ -14,7 +14,7 @@ u32 MenuWidget_GetEntryDisplayVariant(u32 entryId)
     case 6:
     case 10:
     case 11:
-        if (func_020f5268(entryId) != 0) return 3;
+        if (MenuWidget_GroupHasEntryInStatesSevenEightOrTwelve(entryId) != 0) return 3;
         return 2;
     case 7:
     case 8:

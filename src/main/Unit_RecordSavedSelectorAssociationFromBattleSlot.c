@@ -3,7 +3,7 @@
 extern u32 Unit_GetProperty(u32, u32);
 extern u32 BattleSlot_GetProperty();
 extern u32 Unit_ResolveSelector();
-extern void func_020bd200();
+extern void SaveData_SetRecordedUnitAssociation();
 static inline BOOL z6(u32 a) { return Unit_GetProperty(a, 6) == 0; }
 static inline BOOL m8(u32 a, u32 m) { return (Unit_GetProperty(a, 8) & m) != 0; }
 void Unit_RecordSavedSelectorAssociationFromBattleSlot(u32 a, u32 b)
@@ -38,5 +38,5 @@ void Unit_RecordSavedSelectorAssociationFromBattleSlot(u32 a, u32 b)
     if (y) b = (u8)(b | 0x20);
     if (m8(h, 1)) b = (u8)(b | 0x40);
     if (m8(h, 4)) b = (u8)(b | 0x80);
-    func_020bd200((u8)(n - 0xc0), b);
+    SaveData_SetRecordedUnitAssociation((u8)(n - 0xc0), b);
 }

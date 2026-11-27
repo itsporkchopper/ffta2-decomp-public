@@ -1,7 +1,7 @@
 #include "types.h"
 extern u32 Unit_GetProperty(u8 *o, u32 m);
 extern u32 BattleSlot_GetProperty(u8 *o, u32 k);
-extern u32 func_020bc250(u8 *o);
+extern u32 Unit_GetEquippedItemAbilityGroupMask(u8 *o);
 static inline BOOL z(u8 *o) {
     return Unit_GetProperty(o, 6) == 0;
 }
@@ -18,7 +18,7 @@ BOOL func_020bc2f8(u8 *o) {
     p = (u8 *)Unit_GetProperty(o, 1);
     if (p == 0) return 0;
     if (BattleSlot_GetProperty(p, 0x35) < 0x1e) return 0;
-    m = func_020bc250(o);
+    m = Unit_GetEquippedItemAbilityGroupMask(o);
     w = BattleSlot_GetProperty(p, 0x38);
     k = 0;
     goto cond;

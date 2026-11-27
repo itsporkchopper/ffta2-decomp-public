@@ -18,7 +18,7 @@ typedef struct {
 
 extern s32 Inventory_CountOwnedEquipmentEntries(void);
 extern s32 Unit_GetProperty(void *, s32);
-extern s32 func_020b51d4(void *);
+extern s32 Unit_HasItemClassPermissionOverride(void *);
 extern s32 Unit_GetDataProperty(void *, s32);
 extern Ent *Inventory_GetOwnedEquipmentEntryByOrdinal(s32);
 extern s32 ItemMenu_GetItemCategory(u16);
@@ -50,7 +50,7 @@ u16 PartyMenu_SelectRankedEquipmentCandidate(void *obj, u16 *arr, s32 lo, s32 hi
     ret = 0;
     v4 = (u8)Unit_GetProperty(obj, 4);
     v6 = (u8)Unit_GetProperty(obj, 6);
-    v40 = func_020b51d4(obj);
+    v40 = Unit_HasItemClassPermissionOverride(obj);
     v20 = (u16)Unit_GetProperty(obj, 0x29);
     v30 = Unit_GetDataProperty(obj, 0x7c);
     bb = ba = -1;

@@ -8,14 +8,14 @@ extern u32 EventScript_GetSavedEventFileIndexThunk(void);
 extern s32 Obj_RunMessageChoicePrompt(T *t, u32 a);
 extern s32 SaveMenu_GetExtraSceneSaveConfirmationFlag(void);
 extern s32 FileEntry_AreAllDone(void);
-extern s32 func_0206f084(void);
+extern s32 Battle_IsRuntimeIdleOrSpriteRequestsPending(void);
 extern void EventScript_SetSavedEventFileIndexThunk(u32 a);
 extern u32 *func_020bca7c(void);
 extern u8 *Battle_GetContext(void);
 extern void SaveData_UpdateSavedBattleSlotIndexForUnit(u32 a);
 extern void Map_GetViewPosition(s16 *a, s16 *b);
 extern void EventScript_SetSavedMapViewPosition(s32 a, s32 b);
-extern void func_02096050(void);
+extern void BattleMapObject_SnapshotTileAuxPlaybackOverrides(void);
 extern s32 EventAudio_IsStreamActive(void);
 extern void AudioStream_FadeVolumePercent(u32 a, u32 b);
 extern s32 AudioStream_GetVolumePercent(void);
@@ -45,7 +45,7 @@ s32 SaveMenu_RunSceneSaveSequence(T *t)
         if (r != 0) return r;
     }
     for (;;) {
-        if (FileEntry_AreAllDone() != 0 && func_0206f084() != 0) break;
+        if (FileEntry_AreAllDone() != 0 && Battle_IsRuntimeIdleOrSpriteRequestsPending() != 0) break;
         t->f0c(1);
     }
     EventScript_SetSavedEventFileIndexThunk(0x28);
@@ -54,7 +54,7 @@ s32 SaveMenu_RunSceneSaveSequence(T *t)
     SaveData_UpdateSavedBattleSlotIndexForUnit(*(u32 *)(Battle_GetContext() + 0xc918));
     Map_GetViewPosition(&pr[1], &pr[0]);
     EventScript_SetSavedMapViewPosition(pr[1], pr[0]);
-    func_02096050();
+    BattleMapObject_SnapshotTileAuxPlaybackOverrides();
     if (EventAudio_IsStreamActive() != 0) {
         AudioStream_FadeVolumePercent(0x20, 0);
         for (;;) {

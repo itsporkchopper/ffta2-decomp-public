@@ -5,7 +5,7 @@ extern u8 *Battle_GetContext(void);
 extern s32 UnitActor_FindUnitAtTile(void *, u8, u8);
 extern s32 func_02065fb4();
 extern s32 Unit_GetProperty();
-extern s32 func_02061d90();
+extern s32 Unit_IsStateFlagOneClear();
 extern s32 Map_GetTileHeightForMovementProfile();
 extern s32 abs();
 extern s32 Battle_IsTileSearchHeightStepAllowed();
@@ -40,7 +40,7 @@ BOOL Battle_CanTraverseTileSearchStep(B *a, B *b, s32 c, s32 d, s32 x, s32 y, S 
             q1 = bit(h, 1) ? 1 : 0;
             q2 = (fl & 2) ? 1 : 0;
             if (q2 != q1) {
-                if (func_02061d90(h) != 0) return 0;
+                if (Unit_IsStateFlagOneClear(h) != 0) return 0;
             }
         }
         dx = x - c;

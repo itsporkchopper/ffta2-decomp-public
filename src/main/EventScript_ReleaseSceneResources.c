@@ -2,7 +2,7 @@
 
 typedef struct { u32 pad : 9; s32 f : 1; } B;
 
-extern s32 func_020917ec(void);
+extern s32 EventScript_GetTransitionResourceEntryId(void);
 extern void *func_020bca7c(void);
 extern void EventScript_ReleaseResourcesAndResetSelection(s32 a);
 extern void Scene_StopRuntimeTasks(void);
@@ -14,7 +14,7 @@ extern void GraphicsHeap_Shutdown(void);
 
 void EventScript_ReleaseSceneResources(void)
 {
-    if (func_020917ec() == 0) {
+    if (EventScript_GetTransitionResourceEntryId() == 0) {
         s32 v;
         switch (((B *)func_020bca7c())->f) {
         default:

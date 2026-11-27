@@ -12,12 +12,12 @@ extern ItemEffectGateAccess *SystemData_GetAbilityVisualEntry(void);
 extern void Unit_GetTilePosition(u32 a, u8 *b, u8 *c);
 extern ItemEffectSoundAccess *BattleVisual_FindItemEffectResourceEntry(u32 a, u8 *b);
 extern void EfxElement_SetSceneOffsetScale(u32 v);
-extern s32 func_02048b6c(u32 v);
+extern s32 ItemData_IsTypeSeventeen(u32 v);
 extern void EfxPool_StartMappedSequenceWithInitialData(void *a, s32 b, u32 c, void *d, u32 e, u32 f);
 extern s32 BattleVisual_ShouldOverrideItemEffectSound(u32 v);
 extern void Sound_PlayBattleEffect(u32 v);
-extern s32 func_02048b24(u32 v);
-extern s32 func_02048b50(u32 v);
+extern s32 ItemData_IsTypeFifteenOrSixteen(u32 v);
+extern s32 ItemData_IsTypeTwentyFour(u32 v);
 
 void BattleVisual_StartItemEffectSequence(ItemEffectStateAccess *visualState, u32 referenceUnitSlot, u8 unitSlot, UnitVisualStepAccess *step) {
     u8 x9, x8;
@@ -35,16 +35,16 @@ void BattleVisual_StartItemEffectSequence(ItemEffectStateAccess *visualState, u3
     if (visualDefinition->f16_4 == 0) return;
     if (step->f4 & 0x2000) EfxElement_SetSceneOffsetScale(0x4000);
     else EfxElement_SetSceneOffsetScale(0x1000);
-    EfxPool_StartMappedSequenceWithInitialData(itemEffectEntry->effectHandle, func_02048b6c(visualState->itemId) != 0 ? 6 : 4, referenceUnitSlot, &unitSlot, 1, 0);
+    EfxPool_StartMappedSequenceWithInitialData(itemEffectEntry->effectHandle, ItemData_IsTypeSeventeen(visualState->itemId) != 0 ? 6 : 4, referenceUnitSlot, &unitSlot, 1, 0);
     if (visualState->actionContext->f12_3 != 0) return;
     if (BattleVisual_ShouldOverrideItemEffectSound(visualState->itemId) == 0) {
         Sound_PlayBattleEffect(itemEffectEntry->soundId);
         return;
     }
-    if (func_02048b24(visualState->itemId) != 0) {
+    if (ItemData_IsTypeFifteenOrSixteen(visualState->itemId) != 0) {
         Sound_PlayBattleEffect(0x22);
         return;
     }
-    if (func_02048b50(visualState->itemId) == 0) return;
+    if (ItemData_IsTypeTwentyFour(visualState->itemId) == 0) return;
     Sound_PlayBattleEffect(0x12);
 }

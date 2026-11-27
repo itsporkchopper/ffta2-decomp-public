@@ -16,7 +16,7 @@ extern u32 Unit_GetFaceTextureId(void *object);
 extern void EventScript_EnsureChoiceFaceTexture(u32 a, u32 b);
 extern u32 UiResource_AreLoadsComplete(void);
 extern u32 ItemMenu_GetEquipmentStateResetFlag(void);
-extern void func_0210a5e4(void);
+extern void ItemMenu_ClearEquipmentStateResetFlag(void);
 extern u32 SaveData_GetFlag(u32 a);
 extern void Shop_CreateMessageWindow(u32 *out, u32 a);
 extern void Shop_SetMessageWindowText(u32 *p, u32 a);
@@ -83,7 +83,7 @@ w0:
         }
     } else {
         idx = 2;
-        func_0210a5e4();
+        ItemMenu_ClearEquipmentStateResetFlag();
     }
     Shop_CreateMainChoiceWindow(&h, idx);
     for (;;) {

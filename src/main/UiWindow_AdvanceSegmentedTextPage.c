@@ -21,7 +21,7 @@ extern s32 UiWindow_FormatSegmentedTextPage(O *o);
 extern void UiWindow_SetSegmentedTextVariant(u32 a, void *b, u32 c);
 extern void *ResourceLoad_GetPayloadByIndex(u32 a, u32 b);
 extern void SndPlayer_Start(void *a, u32 b);
-extern void func_020f5950(u32 a);
+extern void MenuWidget_ApplyEntryStateFourteenTransition(u32 a);
 u32 UiWindow_AdvanceSegmentedTextPage(O *o)
 {
     o->b91++;
@@ -35,7 +35,7 @@ u32 UiWindow_AdvanceSegmentedTextPage(O *o)
     if (o->f9c.b0 != 0 && o->b91 == o->b90 - 1) {
         SndPlayer_Start(ResourceLoad_GetPayloadByIndex(o->f124, 0)
 , 0);
-        func_020f5950(o->h84);
+        MenuWidget_ApplyEntryStateFourteenTransition(o->h84);
         o->h98 = 0x3c;
     }
     return 1;

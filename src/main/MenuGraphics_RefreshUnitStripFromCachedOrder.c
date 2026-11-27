@@ -6,7 +6,7 @@ typedef struct { Ent e[9]; s32 f1b0; u8 pad[0x6c0 - 0x1b4]; u8 f6c0; u8 pad2[0x8
 extern G5 data_02130510;
 extern struct { u8 pad[0x10]; s16 f10; u8 pad2[6]; s16 f18; } gMenuGraphicsLowerSubDisplayTextObjectId;
 extern s16 gMenuGraphicsUnitStripFirstSlotX[];
-extern s16 data_0211d2be[];
+extern s16 gMenuGraphicsUnitStripSlotXPositionsAfterFirst[];
 extern s32 MenuGraphics_GetSelectedUnit(void);
 extern void Battle_CopyCachedUnitOrder(void *, s32, s32);
 extern void MenuGraphics_RebuildStripStatusIconSelections(void);
@@ -58,7 +58,7 @@ b2:
     e->id = buf[i];
     e = &data_02130510.e[i];
     e->b2d = (Unit_GetProperty(e->id, 8) & 1) != 0;
-    e->f4 = i == 0 ? gMenuGraphicsLowerSubDisplayTextObjectId.f18 : data_0211d2be[i];
+    e->f4 = i == 0 ? gMenuGraphicsLowerSubDisplayTextObjectId.f18 : gMenuGraphicsUnitStripSlotXPositionsAfterFirst[i];
     e->fa = i == 0 ? gMenuGraphicsLowerSubDisplayTextObjectId.f10 : gMenuGraphicsUnitStripFirstSlotX[i];
     e->fc = FX_DivS32(e->fa - e->f4, 10);
     MenuGraphics_RebuildUnitStatusIconSelection(e->sub, e->id);

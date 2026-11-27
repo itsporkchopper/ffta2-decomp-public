@@ -17,7 +17,7 @@ extern void *UiObj_Create(u32, u32, void *, u32);
 extern s32 func_ov005_021335f8(void);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void Msg_CopyRecord(u16, void *);
-extern void func_02054034(void *, void *);
+extern void Obj_CreateSideSlidingMessageWindow(void *, void *);
 extern s32 AuctionSub_HandleChargeAmountWindowMessage(void);
 extern s32 AuctionSub_HandleItemPreviewMessage(void);
 extern s32 AuctionSub_HandleAvailableBalanceWindowMessage(void);
@@ -46,5 +46,5 @@ void AuctionSub_PrepareInfoWindowsAndMessage(s32 unused, s32 a, s32 b)
     r.fc = b ? 1 : 0;
     r.b10 = 0xf8;
     Msg_CopyRecord(a, buf);
-    func_02054034(&r, buf);
+    Obj_CreateSideSlidingMessageWindow(&r, buf);
 }

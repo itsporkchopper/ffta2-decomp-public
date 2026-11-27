@@ -48,7 +48,7 @@ typedef struct {
 } Self;
 
 extern const u32 gPartyMenuWindowTransitionPresets[];
-extern void func_020b18dc(void *, s32);
+extern void UiElements_SetTextBufferSlotBlockCount(void *, s32);
 extern u16 *UiElements_BuildFromLayout(void *, u32, u16, void *);
 extern void UiObj_SetRect(void *, s16, s16, u16, u16);
 extern u8 *UiElement_FindById(void *, u16);
@@ -77,7 +77,7 @@ void PartyMenu_InitConfiguredWindow(Self *self, u32 *msg) {
     self->w1f0 = cfg->w28;
     self->f19 = cfg->bb;
     if (self != 0) {
-        func_020b18dc(self->x24, 0);
+        UiElements_SetTextBufferSlotBlockCount(self->x24, 0);
     }
     self->w1f4 = -1;
     self->p80 = getr(self, cfg->wc, cfg->h4);

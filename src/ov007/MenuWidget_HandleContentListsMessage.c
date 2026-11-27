@@ -71,7 +71,7 @@ extern u8 data_ov007_02142970[];
 extern u16 gMenuWidgetContentListsTransitions[];
 
 extern void MI_CpuFill8(void *, u32, u32);
-extern void func_020b18dc(void *, u32);
+extern void UiElements_SetTextBufferSlotBlockCount(void *, u32);
 extern void *MenuWidget_GetTimedEntryFlowLayoutResource(void);
 extern void *MenuWidget_GetGridContentFlowLayoutResource(void);
 extern void *ClanPub_GetResource(void);
@@ -133,7 +133,7 @@ u32 MenuWidget_HandleContentListsMessage(MenuWidgetContentListsAccess *window, M
         MI_CpuFill8((u8 *)window + 0x3e4, descriptorCount, 0x10);
         MI_CpuFill8((u8 *)window + 0x3f4, descriptorCount, 4);
         if (window != 0) {
-            func_020b18dc((u8 *)window + 0x24, descriptorCount);
+            UiElements_SetTextBufferSlotBlockCount((u8 *)window + 0x24, descriptorCount);
         }
         switch (data_ov007_02142970[0]) {
         case 0:

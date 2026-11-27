@@ -4,7 +4,7 @@ typedef struct { u8 pad[0x64]; u8 f64[8]; u32 unit; u8 savedFacing; u8 transitio
 typedef struct { u8 pad[0x1c]; u32 f1c; } Q;
 typedef struct { u8 pad[0xc]; Q *f0c; u8 *f10; u8 *battleContext; } BattleVisualTransitionAccess;
 
-extern s32 func_02045548(u32 v);
+extern s32 Ability_UsesTargetModeFour(u32 v);
 extern void Unit_GetTilePosition(u32 a, u8 *b, u8 *c);
 extern u32 Unit_GetBattleSlotProperty(u32 a, u32 b);
 extern s32 Dir_FromDelta(s32 a, s32 b);
@@ -20,7 +20,7 @@ void BattleVisual_QueueActorRenderCopyTransition(BattleVisualTransitionAccess *v
     RenderCopyTransitionAccess *copyNode;
     u32 referenceActor, copiedActor;
 
-    if (func_02045548((u16)visualContext->f0c->f1c)) {
+    if (Ability_UsesTargetModeFour((u16)visualContext->f0c->f1c)) {
         Unit_GetTilePosition(referenceUnit, &w.c4[3], &w.c4[2]);
         Unit_GetTilePosition(referenceActorUnit, &w.c4[1], &w.c4[0]);
         w.c4[3] = Unit_GetBattleSlotProperty(referenceUnit, 0x2e);

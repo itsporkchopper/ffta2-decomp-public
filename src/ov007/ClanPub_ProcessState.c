@@ -38,7 +38,7 @@ extern ClanPubStateAccess *gClanPubWindow;
 
 extern BOOL MenuWidget_IsReady(u32 a);
 extern void func_020894f8(u32 a);
-extern BOOL func_0208a3c8(void);
+extern BOOL EventScript_TryChangeSceneModeFourteenToNine(void);
 extern void ClanPub_SuspendMapCursor(ClanPubStateAccess *a);
 extern void func_ov007_02134468(ClanPubStateAccess *a, u32 b);
 extern BOOL SaveData_GetFlag(u32 a);
@@ -80,7 +80,7 @@ u32 ClanPub_ProcessState(ClanPubStateAccess *window)
         }
         return window->b4 != 0 ? 9 : 4;
     case 3:
-        if (func_0208a3c8() == 0) {
+        if (EventScript_TryChangeSceneModeFourteenToNine() == 0) {
             break;
         }
         ClanPub_SuspendMapCursor(window);

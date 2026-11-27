@@ -49,7 +49,7 @@ extern u32 _u32_div_f(u32 numerator, u32 denominator);
 
 extern s32 func_02046f5c(u32 id);
 extern void BattleResult_SumSelfValueChanges(void *buf, u32 n, s16 *x, s16 *y);
-extern s32 func_02046ec4(u32 id);
+extern s32 Ability_UsesDiamondTargetingExceptAdjacentCase(u32 id);
 extern s32 Battle_TestAiAbilityTargetPositions(A *a, u32 o, u32 x, u32 y, u32 id);
 extern u32 Battle_GetAiAbilityEvaluationFlags(A *a);
 extern s32 func_02046e88(u32 id);
@@ -246,7 +246,7 @@ bnd:
     if (en->f2c > 0) {
         if ((s32)Unit_GetProperty(o, 0x1d) <= en->f2c) en->f20 |= 8;
     }
-    if (a->f0 != o && func_02046ec4(en->f24) != 0) {
+    if (a->f0 != o && Ability_UsesDiamondTargetingExceptAdjacentCase(en->f24) != 0) {
         u32 xx = Unit_GetBattleSlotProperty(o, 0x2e);
         u32 yy = Unit_GetBattleSlotProperty(o, 0x2f);
         if (Battle_TestAiAbilityTargetPositions(a, o, (u8)xx, (u8)yy, en->f24) == 0) en->f20 |= 0x40;

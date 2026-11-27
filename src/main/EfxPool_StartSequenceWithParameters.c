@@ -29,7 +29,7 @@ typedef struct {
     u8 rem : 7;
 } M;
 extern G data_02128068;
-extern void func_02037604(u8);
+extern void EfxCommand_ArmNextMultiTargetSignalOverride(u8);
 extern BOOL EfxPool_StartSequence(u32, s32);
 static inline N *find(u32 w)
 {
@@ -70,7 +70,7 @@ BOOL EfxPool_StartSequenceWithParameters(M *m)
     cond:
         if (i < p->n1ef) goto body;
     done:
-        func_02037604(next);
+        EfxCommand_ArmNextMultiTargetSignalOverride(next);
     } else {
         p->f228 |= 0x100;
     }

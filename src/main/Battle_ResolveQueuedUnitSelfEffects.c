@@ -60,8 +60,8 @@ extern E *Battle_AppendUnitResultNode(void *, s32, s32);
 extern s32 Unit_GetBattleSlotProperty(s32, s32);
 extern s32 Battle_CalculateAbilityEffectResults(void *, void *);
 extern u32 Unit_GetStateAnimationId(s32);
-extern u32 func_02062df8(s32, u32);
-extern u32 func_02062e9c(s32, u32);
+extern u32 Unit_GetAbilityResultAnimationId(s32, u32);
+extern u32 Unit_GetAbilityEmptyResultAnimationId(s32, u32);
 extern void BattleResult_BuildUnitPresentation(void *, void *, void *, s32, u32, u32, u32, u32, u32, s32, u32, u32, u32, void *, u32);
 
 void Battle_ResolveQueuedUnitSelfEffects(void *a, void *b, C *c)
@@ -116,8 +116,8 @@ body:
     r = Battle_CalculateAbilityEffectResults(buf, &req);
     e->v = (u8)Unit_GetBattleSlotProperty(e->f10, 0x30);
     e->h18 = Unit_GetStateAnimationId(e->f10);
-    q = func_02062df8(e->f10, (u16)t->f1c);
-    w = func_02062e9c(e->f10, (u16)t->f20);
+    q = Unit_GetAbilityResultAnimationId(e->f10, (u16)t->f1c);
+    w = Unit_GetAbilityEmptyResultAnimationId(e->f10, (u16)t->f20);
     {
         u32 i = e->idx;
         e->idx = (u8)(i + 1);

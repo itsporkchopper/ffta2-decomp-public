@@ -34,7 +34,7 @@ extern u8 *gShop;
 extern const ShopRecipeGroupTransitionConfig gShopRecipeGroupListTransitions;
 extern void Shop_DrawRecipeGroupRow(void);
 
-extern void func_020b18dc(void *a, u32 b);
+extern void UiElements_SetTextBufferSlotBlockCount(void *a, u32 b);
 extern u32 ItemMenu_GetSharedLayoutResource(void);
 extern ShopRecipeLayoutRectAccess *UiElements_BuildFromLayout(void *a, u32 b, u32 c, void *d);
 extern void UiObj_SetRect(ShopRecipeGroupWindowAccess *s, s32 a, s32 b, u32 c, u32 d);
@@ -74,7 +74,7 @@ u32 Shop_HandleRecipeGroupListMessage(ShopRecipeGroupWindowAccess *window, u32 *
     switch (message[0]) {
     case 1:
         if (window != 0) {
-            func_020b18dc(window->x, 0x1e);
+            UiElements_SetTextBufferSlotBlockCount(window->x, 0x1e);
         }
         layoutHandle = ItemMenu_GetSharedLayoutResource();
         if (window == 0) {

@@ -80,7 +80,7 @@ typedef struct {
 extern UiListLayoutAccess *UiResource_FindLayoutById(u32 a, u32 b);
 extern UiChildListAccess *UiList_Create(UiChildListCreateInfo *s);
 extern void UiObj_SetRect(UiChildListAccess *x, s32 a, s32 b, u32 c, u32 d);
-extern void func_020b18dc(void *q, s32 a);
+extern void UiElements_SetTextBufferSlotBlockCount(void *q, s32 a);
 extern void UiElements_BuildFromLayout(void *q, u32 a, u32 b, u32 c);
 extern void UiObj_AttachChild(void *a, UiChildListAccess *x);
 
@@ -119,7 +119,7 @@ s32 UiElement_InitChildList(UiChildListElementAccess *element, u32 resource, u8 
     renderObject->f40 |= 2;
     ((u8 *)renderObject)[0x34] = descriptor->rowCount;
     ((u8 *)renderObject)[0x35] = descriptor->columnCount;
-    func_020b18dc((u8 *)renderObject + 0x24, (s8)parentObject[0x37]);
+    UiElements_SetTextBufferSlotBlockCount((u8 *)renderObject + 0x24, (s8)parentObject[0x37]);
     UiElements_BuildFromLayout((u8 *)renderObject + 0x24, resource, descriptor->layoutId, 0);
     if ((u8 *)renderObject + 0x24 != 0) {
         renderObject->f40 &= ~1;

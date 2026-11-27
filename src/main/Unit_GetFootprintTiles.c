@@ -2,7 +2,7 @@
 extern u32 Unit_GetBattleSlotProperty(void *a, s32 b);
 extern s32 func_02065d94(void *a);
 extern s32 func_02065fb4(void *a);
-extern s32 func_02065ea8(void *a);
+extern s32 Unit_IsType89(void *a);
 extern const s8 gUnitSixTileFootprintOffsets[];
 extern const s8 gUnitNineTileFootprintOffsets[];
 extern const s8 gUnitThreeTileFootprintOffsets[];
@@ -56,7 +56,7 @@ s32 Unit_GetFootprintTiles(u8 *out, void *o, u32 x, u32 y)
         }
         return 9;
     }
-    if (func_02065ea8(o) != 0) {
+    if (Unit_IsType89(o) != 0) {
         if (out != 0) {
             out[0] = x;
             out[1] = y;

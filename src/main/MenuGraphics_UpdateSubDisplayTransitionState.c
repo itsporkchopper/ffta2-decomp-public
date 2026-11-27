@@ -60,7 +60,7 @@ static s32 d04 = 1;
 s32 gMenuGraphicsUpperLabelTextObjectId = -1;     /* +0x08 */
 s32 gMenuGraphicsMessageLineTextObjectId = -1;     /* +0x0c */
 s16 gMenuGraphicsUnitStripFirstSlotX = -16;    /* +0x10 */
-s16 data_0211d2be[15] = { 17, 47, 77, 128, 179, 209, 239, 269, 299, 299, 299, 299, 299, 299, 299 };
+s16 gMenuGraphicsUnitStripSlotXPositionsAfterFirst[15] = { 17, 47, 77, 128, 179, 209, 239, 269, 299, 299, 299, 299, 299, 299, 299 };
 static s32 d30 = 1;         /* +0x30 (MenuGraphics_PrepareSubDisplayForMenu only) */
 static s32 d34 = 1;         /* +0x34 (MenuGraphics_PollSharedResourceFadeIn only) */
 

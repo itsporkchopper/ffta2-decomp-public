@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { u8 p[0xa]; u16 f0 : 1; u16 f1 : 1; u16 f2 : 7; u16 f9 : 1; u16 f10 : 6; u8 q[0xc]; u16 h18; } O;
-extern void func_020f62d4(void);
+extern void MenuWidget_RecountStateFilteredAssignedUnits(void);
 void ClanPub_ApplyEntrySlotObjectAssociations(u16 v, O **arr, s32 n)
 {
     s32 i = 0;
@@ -17,5 +17,5 @@ b:
     i++;
 c:
     if (i < n) goto b;
-    func_020f62d4();
+    MenuWidget_RecountStateFilteredAssignedUnits();
 }

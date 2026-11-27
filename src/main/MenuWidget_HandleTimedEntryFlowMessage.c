@@ -18,7 +18,7 @@ extern void MenuWidget_SetVariantSelector(s32);
 extern void MenuWidget_SetEntryFlowMode(s32);
 extern void MenuWidget_Dismiss(u32);
 extern void MenuWidget_RefreshAllEntryConditionStates(void);
-extern s32 func_020f5268(u32);
+extern s32 MenuWidget_GroupHasEntryInStatesSevenEightOrTwelve(u32);
 extern s32 SaveData_GetFlag(s32);
 extern void MenuWidget_InitializeHostChoiceSelection(u8 *);
 extern void MenuWidget_EnterTimedEntryFlowState(u8 *, s32);
@@ -58,7 +58,7 @@ s32 MenuWidget_HandleTimedEntryFlowMessage(u8 *self, u32 *msg)
         if (chk39()) {
             r5 = 4;
         } else if (gMenuWidgetTimedEntryFlowState.q->h4 != 0) {
-            if (func_020f5268(gMenuWidgetTimedEntryFlowState.q->h4) != 0) {
+            if (MenuWidget_GroupHasEntryInStatesSevenEightOrTwelve(gMenuWidgetTimedEntryFlowState.q->h4) != 0) {
                 Q *q = gMenuWidgetTimedEntryFlowState.q;
                 t = q->b2;
                 if (t != 1 && t != 2) {

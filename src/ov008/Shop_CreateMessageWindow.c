@@ -13,7 +13,7 @@ typedef struct {
 
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void Msg_CopyRecord(u32 a, void *b);
-extern u32 func_02054034(void *a, void *b);
+extern u32 Obj_CreateSideSlidingMessageWindow(void *a, void *b);
 
 void Shop_CreateMessageWindow(u32 *out, u32 a)
 {
@@ -28,5 +28,5 @@ void Shop_CreateMessageWindow(u32 *out, u32 a)
     t.f0 = 1;
     t.f2 = 1;
     Msg_CopyRecord(a, buf);
-    *out = func_02054034(&t, buf);
+    *out = Obj_CreateSideSlidingMessageWindow(&t, buf);
 }

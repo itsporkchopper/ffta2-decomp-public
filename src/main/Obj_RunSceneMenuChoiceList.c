@@ -27,7 +27,7 @@ extern void Obj_DisableChoiceById(u32 h, u32 f);
 extern s32 func_0201d61c(void);
 extern s32 func_0201d62c(void);
 extern s32 Inventory_CountOwnedEquipmentEntries(void);
-extern s32 func_020f1b68(void);
+extern s32 Inventory_CountOwnedCategorySevenEntries(void);
 extern void UiWindow_GetOrCreateNumericWindow(u32 z, Q *q);
 extern u32 Obj_GetStateById(u32 h);
 extern void UiWindow_RequestDefaultNumericWindowClose(void);
@@ -92,7 +92,7 @@ out:
     if (func_0201d61c() != 0) Obj_DisableChoiceById(h, 1);
     if (func_0201d62c() != 0) Obj_DisableChoiceById(h, 1);
     if (func_0201d61c() != 0) Obj_DisableChoiceById(h, 2);
-    if (Inventory_CountOwnedEquipmentEntries() + func_020f1b68() == 0) Obj_DisableChoiceById(h, 4);
+    if (Inventory_CountOwnedEquipmentEntries() + Inventory_CountOwnedCategorySevenEntries() == 0) Obj_DisableChoiceById(h, 4);
     MI_CpuFill8(&q, 0, 0x10);
     q.w[2] = 0;
     q.h10 = 0xfff;

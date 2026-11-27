@@ -134,7 +134,7 @@ extern WorldMapEffectSlotAccess *WorldMap_AllocateEffectSlot(void);
 extern s32 EfxCommon_CreateInstanceHandleThunk(s32, void *, void *);
 extern void EfxCommon_StartCachedInstanceSequenceFromByteId(s32, s32);
 extern void WorldMap_SetMenuButtonVisible(s32);
-extern u32 func_02100c70(void);
+extern u32 UiWindow_PreparePendingEntryResultFlags(void);
 extern s32 EventAudio_LoadMidi(s32);
 extern s32 SndPlayer_FinishArchiveLoad(s32);
 extern void WorldMap_ResetMarkerToCurrentArea(void);
@@ -368,7 +368,7 @@ void WorldMap_Init(TaskCallbackAccess *self)
         gWorldMap->f2dc = gWorldMap->f2d8;
         EfxCommon_StartCachedInstanceSequenceFromByteId(effectSlot->effectHandle, gWorldMap->f2d8);
     }
-    if ((func_02100c70() & 1) == 0) {
+    if ((UiWindow_PreparePendingEntryResultFlags() & 1) == 0) {
         gWorldMap->f8470 = EventAudio_LoadMidi(0x26);
         WAIT(SndPlayer_FinishArchiveLoad(gWorldMap->f8470));
     }

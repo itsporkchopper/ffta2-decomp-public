@@ -47,7 +47,7 @@ extern void BattleEffect_SetActorPaletteTransfersSuppressed(u32 a);
 extern void *Task_Create(u32 a, void *f, u32 b, u32 c);
 extern void Task_Pause(TaskYieldAccess *v);
 extern ActionVisualDefinitionAccess *SystemData_GetAbilityVisualEntry(u32 a);
-extern s32 func_02065ee0(u32 a);
+extern s32 Unit_IsType85(u32 a);
 extern void EfxPool_ApplyDirectionFlags(u32 *out, u32 a);
 extern u32 Unit_GetProperty(u32 a, u32 b);
 extern Nd *func_0207b998(ActionInputAccess *w);
@@ -58,14 +58,14 @@ extern s32 UnitActor_IsQueueEmptyByUnit(u8 *a, u32 b);
 extern u32 UnitActor_FindByUnit(u8 *a, u32 b);
 extern void UnitActor_SetAnimationLayerVisible(u32 a, u32 b, u32 c, u32 d);
 extern void UnitActor_QueueAnimationByUnit(u32 a, u32 b, u32 c, u32 d, u32 e);
-extern s32 func_02048b88(u32 a);
-extern s32 func_02048b24(u32 a);
-extern s32 func_02048b6c(u32 a);
+extern s32 ItemData_IsTypeNineteenOrTwenty(u32 a);
+extern s32 ItemData_IsTypeFifteenOrSixteen(u32 a);
+extern s32 ItemData_IsTypeSeventeen(u32 a);
 extern s32 func_02048a3c(u32 a);
 extern s32 func_02048c64(u32 a, u32 b);
 extern void Sound_PlayBattleEffect(u32 a);
 extern void UnitActor_SetAnimationPaused(u32 a, u32 b);
-extern u32 func_0207f220(ActionInputAccess *w);
+extern u32 BattleVisual_BuildFlaggedActionUnitMask(ActionInputAccess *w);
 extern void EfxPool_CreateInstance(ActionEffectRequestAccess *e);
 extern u32 UnitActor_CollectFirstLayerAnimationEvents(u8 *buf, u32 a);
 extern s32 Array_ContainsS16(u8 *buf, u32 r6, u32 n);
@@ -73,9 +73,9 @@ extern Nd *BattleVisual_FindItemEffectResourceEntry(u32 a, u32 *b);
 extern u32 ItemData_GetRecord(u32 a);
 extern u32 BattleVisual_SelectItemEffectSequenceIndex(u32 a);
 extern void EfxPool_StartMappedSequenceWithInitialData(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f);
-extern s32 func_0207d880(ActionInputAccess *w);
+extern s32 BattleVisual_FirstUnitResultHasMultiplePresentationSteps(ActionInputAccess *w);
 extern s32 BattleVisual_IsItemEffectSequenceWaitComplete(u32 *a);
-extern s32 func_0206ec5c(u32 a);
+extern s32 UnitActor_IsBelowFlaggedTileSurfaceByUnit(u32 a);
 extern void Unit_GetTilePosition(u32 a, u8 *b, u8 *c);
 extern s32 func_02065d80(u32 a);
 extern void UnitActorManager_QueueFrameSequenceAtTile(u8 *s, u32 a, u32 b, u32 c, u32 d);
@@ -117,7 +117,7 @@ static inline s32 ltff(ActionVisualResourcesAccess *a) { return (s32)(a->animati
             if (actionContext->v12 == 0 || actionContext->v12 > 4) { \
                 WAITLOOP(actionContext->unit, wa##N, wb##N); \
                 UnitActor_QueueAnimationByUnit(actionContext->unit, resources->animationId, actionContext->b34, (u8)(((unitStepState.f28.b1 && unitStepState.itemId != 0) ? 0x40 : 0) | 2), 0); \
-                if (actionContext->v12 == 0 && unitStepState.f28.b1 && func_02048b88(unitStepState.itemId) != 0 && soundGateRecord->h2 != 0xfffb) Sound_PlayBattleEffect(0x4c); \
+                if (actionContext->v12 == 0 && unitStepState.f28.b1 && ItemData_IsTypeNineteenOrTwenty(unitStepState.itemId) != 0 && soundGateRecord->h2 != 0xfffb) Sound_PlayBattleEffect(0x4c); \
                 WAITLOOP(actionContext->unit, wc##N, wd##N); \
                 UnitActor_SetAnimationPaused(actor, 0); \
             } \
@@ -138,7 +138,7 @@ static inline s32 ltff(ActionVisualResourcesAccess *a) { return (s32)(a->animati
     (ee).b10 = actionContext->b10; \
     (ee).b11 = actionContext->b11; \
     (ee).fl70 = fl70; \
-    (ee).mask = func_0207f220(actionContext); \
+    (ee).mask = BattleVisual_BuildFlaggedActionUnitMask(actionContext); \
     EfxPool_CreateInstance(&(ee)); \
     scriptState.b12.effectRequestSubmitted = 1
 
@@ -226,7 +226,7 @@ void BattleVisual_RunActionAnimationEffects(ActionPresentationContextAccess *bat
     fl70 = 0;
     visualDefinition = SystemData_GetAbilityVisualEntry(abilityId);
     if (visualDefinition->p16_3) fl70 |= 1;
-    if (func_02065ee0(actionContext->unit) != 0) EfxPool_ApplyDirectionFlags(&fl70, 2);
+    if (Unit_IsType85(actionContext->unit) != 0) EfxPool_ApplyDirectionFlags(&fl70, 2);
     else EfxPool_ApplyDirectionFlags(&fl70, actionContext->b34);
     if (visualDefinition->p16_6) fl70 |= 8;
     effectUnitSlot = actionUnitSlot = 0;
@@ -328,16 +328,16 @@ void BattleVisual_RunActionAnimationEffects(ActionPresentationContextAccess *bat
         itemSoundHandled = 0;
         itemEffectEntry = BattleVisual_FindItemEffectResourceEntry(unitStepState.itemId, &resources->itemEffectCount);
         if (unitStepState.f28.b1) {
-            if (func_02048b24(unitStepState.itemId) != 0) {
+            if (ItemData_IsTypeFifteenOrSixteen(unitStepState.itemId) != 0) {
                 Sound_PlayBattleEffect(0x4b);
                 itemSoundHandled = 1;
-            } else if (func_02048b88(unitStepState.itemId) != 0) {
+            } else if (ItemData_IsTypeNineteenOrTwenty(unitStepState.itemId) != 0) {
                 if (actionContext->v12 == 0) Sound_PlayBattleEffect(*(u8 *)(ItemData_GetRecord(unitStepState.itemId) + 0xd));
                 itemSoundHandled = 1;
             }
         }
         if (itemEffectEntry != 0 && itemSoundHandled == 0) {
-            if (unitStepState.f28.b1 && func_02048b6c(unitStepState.itemId) != 0) {
+            if (unitStepState.f28.b1 && ItemData_IsTypeSeventeen(unitStepState.itemId) != 0) {
                 if (soundGateRecord->h2 != 0xfffb) Sound_PlayBattleEffect(0x4c);
             } else if (itemEffectEntry != 0) {
                 if (func_02048a3c(unitStepState.itemId) == 0 && !visualDefinition->p16_5) {
@@ -415,14 +415,14 @@ void BattleVisual_RunActionAnimationEffects(ActionPresentationContextAccess *bat
     }
     if (fI == 0 && Array_ContainsS16(buf104, cueCount, 0xe) != 0) {
         fI = 1;
-        if (func_0206ec5c(actionContext->unit) != 0) {
+        if (UnitActor_IsBelowFlaggedTileSurfaceByUnit(actionContext->unit) != 0) {
             Unit_GetTilePosition(actionContext->unit, &pr[3], &pr[2]);
             UnitActorManager_QueueFrameSequenceAtTile((u8 *)battleContext + 0x3e0 + 0xc000, pr[3], pr[2], func_02065d80(actionContext->unit) != 0, 1);
         }
     }
     if (fJ == 0 && Array_ContainsS16(buf104, cueCount, 0xd) != 0) {
         fJ = 1;
-        if (func_0206ec5c(actionContext->unit) != 0) {
+        if (UnitActor_IsBelowFlaggedTileSurfaceByUnit(actionContext->unit) != 0) {
             Unit_GetTilePosition(actionContext->unit, &pr[1], &pr[0]);
             UnitActorManager_QueueFrameSequenceAtTile((u8 *)battleContext + 0x3e0 + 0xc000, pr[1], pr[0], func_02065d80(actionContext->unit) != 0, 0);
         }
@@ -433,13 +433,13 @@ void BattleVisual_RunActionAnimationEffects(ActionPresentationContextAccess *bat
         fF = 1;
     }
     if (fG == 0 && Array_ContainsS16(buf104, cueCount, 3) != 0) {
-        if (func_0207d880(actionContext) != 0) unitStepState.stepIndex = 1;
+        if (BattleVisual_FirstUnitResultHasMultiplePresentationSteps(actionContext) != 0) unitStepState.stepIndex = 1;
         processUnitSteps = 1;
         fG = 1;
     }
     if (processUnitSteps != 0) {
         if (unitStepState.f28.b1) {
-            if (func_02048b24(unitStepState.itemId) != 0 || func_02048b6c(unitStepState.itemId) != 0) Sound_PlayBattleEffect(*(u8 *)(ItemData_GetRecord(unitStepState.itemId) + 0xd));
+            if (ItemData_IsTypeFifteenOrSixteen(unitStepState.itemId) != 0 || ItemData_IsTypeSeventeen(unitStepState.itemId) != 0) Sound_PlayBattleEffect(*(u8 *)(ItemData_GetRecord(unitStepState.itemId) + 0xd));
         }
         if (firstLink != 0 && firstLink->p1b_4) {
             TaskUserDataAccess *newCurveTask;
@@ -472,7 +472,7 @@ void BattleVisual_RunActionAnimationEffects(ActionPresentationContextAccess *bat
                 UnitActor_UpdateItemVisual(actor, resources->animationId, unitStepState.itemId, *(u16 *)((u8 *)firstLink + 0x9e));
                 unitStepState.itemId = *(u16 *)((u8 *)firstLink + 0x9e);
             }
-            if (func_0207d880(actionContext) != 0) unitStepState.stepIndex = 1;
+            if (BattleVisual_FirstUnitResultHasMultiplePresentationSteps(actionContext) != 0) unitStepState.stepIndex = 1;
         }
     }
     if (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, actionContext->unit) == 0) goto top;

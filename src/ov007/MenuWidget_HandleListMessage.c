@@ -22,7 +22,7 @@ typedef struct { u8 pad[4]; s16 x; s16 y; u16 width; u16 height; } MenuWidgetLay
 typedef struct { u8 pad[0x14]; u8 *listState; } MenuWidgetListElementView;
 typedef struct { u8 pad[0xbf]; u8 fbf; } MenuWidgetListByteView;
 
-extern void func_020b18dc(void *p, u32 i);
+extern void UiElements_SetTextBufferSlotBlockCount(void *p, u32 i);
 extern MenuWidgetLayoutRectView *UiElements_BuildFromLayout(void *p, void *a, u32 b, void *c);
 extern MenuWidgetListElementView *UiElement_FindById(void *p, u32 i);
 extern void UiList_SetItemDrawCallback(void *p, void *f);
@@ -62,7 +62,7 @@ u32 MenuWidget_HandleListMessage(MenuWidgetListWindowView *window, u32 *message)
         window->f7c = 2;
         window->f84 = initArgs[0];
         if (window) {
-            func_020b18dc(window->f94 - 0x70, 0x3e);
+            UiElements_SetTextBufferSlotBlockCount(window->f94 - 0x70, 0x3e);
         }
         switch (data_ov007_02142970[0]) {
         case 0:

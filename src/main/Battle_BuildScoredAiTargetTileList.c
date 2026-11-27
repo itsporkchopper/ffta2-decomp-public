@@ -18,7 +18,7 @@ extern s32 Battle_CheckAbilityPlacementTile(u32 u, u32 b, u32 x, u32 y);
 extern C *Battle_GetAiGridCellRecord(O *o, u32 x, u32 y);
 extern s32 Battle_BuildAbilityTileList(u8 *p, u32 u, u16 r, u32 b, s32 f, s32 a, s32 c, s8 d, s32 e);
 extern s32 Battle_IsActorTileAllowedBySearchAndObjects(u32 q, u32 x, u32 y, s32 z);
-extern s32 func_02046ec4(u32 b);
+extern s32 Ability_UsesDiamondTargetingExceptAdjacentCase(u32 b);
 extern u32 Battle_FindFilteredUnitAtFootprintTile(u32 u, u32 x, u32 y, u32 bx, u32 by);
 extern s32 Unit_FootprintIntersectsTileList(u8 *p, s32 n, u32 a);
 extern s32 Battle_ScoreAiAbilityFootprint(O *o, u8 *p, s32 n, u32 b, u32 x, u32 y, s32 z);
@@ -107,7 +107,7 @@ ci:
     bj:
         if (Battle_IsActorTileAllowedBySearchAndObjects(q, p6[j * 2], (p6 + j * 2)[1], 0xff) == 0) goto nj;
         cnt3 = Battle_BuildAbilityTileList(p7, o->u, r, b, 1, p6[j * 2], (p6 + j * 2)[1], (s8)ax, (s8)ay2);
-        if (func_02046ec4(b) == 0 || rr->f19 == 0) {
+        if (Ability_UsesDiamondTargetingExceptAdjacentCase(b) == 0 || rr->f19 == 0) {
             u32 c;
             s32 k;
             u32 w;

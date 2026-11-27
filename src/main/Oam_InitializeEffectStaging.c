@@ -19,7 +19,7 @@ extern G *data_02128fac;
 extern void Oam_ReleaseEffectStaging(void);
 extern u32 Mem_AllocSigned(s32 a, u32 b);
 extern void Oam_ClearEffectBuffer(s32 a);
-extern void func_02041770(void);
+extern void Oam_ClearEffectAuxiliaryBuffer(void);
 
 void Oam_InitializeEffectStaging(u8 a, u8 b)
 {
@@ -35,6 +35,6 @@ void Oam_InitializeEffectStaging(u8 a, u8 b)
     data_02128fac->fc = 0;
     data_02128fac->f14 = data_02128fac->fd >> 2;
     data_02128fac->f10 = Mem_AllocSigned(4, data_02128fac->f14 << 2);
-    func_02041770();
+    Oam_ClearEffectAuxiliaryBuffer();
     data_02128fac->f18 = 1;
 }

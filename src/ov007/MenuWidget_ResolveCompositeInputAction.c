@@ -3,7 +3,7 @@
 typedef struct { u8 pad[5]; u8 f5_0 : 6; u8 f5_6 : 1; } Q;
 
 extern u8 data_ov007_02142970;
-extern u32 func_020f6290(void);
+extern u32 MenuWidget_GetTypeOneAndTwoStateFilteredEntryCount(void);
 extern u32 func_ov007_021364c0(u32);
 extern u32 func_ov007_0213647c(u32, u32);
 extern Q *SystemData_GetMenuMessageImageRecord(u32);
@@ -29,7 +29,7 @@ u32 MenuWidget_ResolveCompositeInputAction(u8 *o, u32 r4)
         if (o[0xd0] != 0) {
             return 0x11;
         }
-        if (func_020f6290() < 0xf) {
+        if (MenuWidget_GetTypeOneAndTwoStateFilteredEntryCount() < 0xf) {
             if (func_ov007_021364c0(*(u16 *)(o + 0x86)) != 0) {
                 return 2;
             }
