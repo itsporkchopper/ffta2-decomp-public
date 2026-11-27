@@ -8,7 +8,7 @@ src/ov011/PartyMenu_ApplySelectedUnitSort.c:
     complete
     .text       start:0x021339c4 end:0x02133a04
 
-src/ov011/func_ov011_021367a4.c:
+src/ov011/PartyMenu_UpdateUnitFlagRow.c:
     complete
     .text       start:0x021367a4 end:0x021367e4
 
@@ -80,7 +80,7 @@ src/ov011/PartyMenu_TryResumeListHitTesting.c:
     complete
     .text       start:0x02134688 end:0x021346bc
 
-src/ov011/func_ov011_021346bc.c:
+src/ov011/PartyMenu_EnsureAndClearWindowStorage.c:
     complete
     .text       start:0x021346bc end:0x0213471c
 
@@ -136,7 +136,7 @@ src/ov011/PartyMenu_ShowAbilityGroupMessagePanel.c:
     complete
     .text       start:0x02134bbc end:0x02134bec
 
-src/ov011/func_ov011_02134bec.c:
+src/ov011/PartyMenu_ShowBankedItemMessagePanel.c:
     complete
     .text       start:0x02134bec end:0x02134c28
 
@@ -144,7 +144,7 @@ src/ov011/PartyMenu_ShowAbilityListMessagePanel.c:
     complete
     .text       start:0x02134c28 end:0x02134c58
 
-src/ov011/func_ov011_02136528.c:
+src/ov011/PartyMenu_UpdateAbilityCategoryRow.c:
     complete
     .text       start:0x02136528 end:0x02136648
 
@@ -152,7 +152,7 @@ src/ov011/PartyMenu_ClearAbilityListLabel.c:
     complete
     .text       start:0x02137ccc end:0x02137d10
 
-src/ov011/func_ov011_02136648.c:
+src/ov011/PartyMenu_BuildUnitFlagRows.c:
     complete
     .text       start:0x02136648 end:0x02136738
 
@@ -176,7 +176,7 @@ src/ov011/PartyMenu_ProcessAbilitySlotSelection.c:
     complete
     .text       start:0x02137fb0 end:0x021380fc
 
-src/ov011/func_ov011_021380fc.c:
+src/ov011/PartyMenu_UpdateAbilityListRow.c:
     complete
     .text       start:0x021380fc end:0x02138254
 
@@ -188,7 +188,7 @@ src/ov011/func_ov011_021395ac.c:
     complete
     .text       start:0x021395ac end:0x02139660
 
-src/ov011/func_ov011_02138254.c:
+src/ov011/PartyMenu_UpdateAlternateAbilityListRow.c:
     complete
     .text       start:0x02138254 end:0x021383ac
 
@@ -252,7 +252,7 @@ src/ov011/func_ov011_021352b4.c:
     complete
     .text       start:0x021352b4 end:0x02135348
 
-src/ov011/func_ov011_02135068.c:
+src/ov011/PartyMenu_ApplyEquipmentSlotRemoval.c:
     complete
     .text       start:0x02135068 end:0x0213518c
 
@@ -284,7 +284,7 @@ src/ov011/PartyMenu_ApplyAbilityGroupSelection.c:
     complete
     .text       start:0x0213b65c end:0x0213b710
 
-src/ov011/func_ov011_0213b710.c:
+src/ov011/PartyMenu_UpdateAbilityGroupRow.c:
     complete
     .text       start:0x0213b710 end:0x0213b864
 
@@ -320,7 +320,7 @@ src/ov011/func_ov011_0213bc9c.c:
     complete
     .text       start:0x0213bc9c end:0x0213bd20
 
-src/ov011/func_ov011_02135960.c:
+src/ov011/PartyMenu_UpdateEquipmentSlotRow.c:
     complete
     .text       start:0x02135960 end:0x02135ba8
 
@@ -336,7 +336,7 @@ src/ov011/func_ov011_0213ad00.c:
     complete
     .text       start:0x0213ad00 end:0x0213adf8
 
-src/ov011/func_ov011_02135ba8.c:
+src/ov011/PartyMenu_BuildAbilityCategoryRows.c:
     complete
     .text       start:0x02135ba8 end:0x02135e6c
 
@@ -360,7 +360,7 @@ src/ov011/PartyMenu_SortInventoryAndRebuildBanks.c:
     complete
     .text       start:0x02138fa0 end:0x02139078
 
-src/ov011/func_ov011_02136088.c:
+src/ov011/PartyMenu_ProcessAbilityCategorySelection.c:
     complete
     .text       start:0x02136088 end:0x02136310
 
@@ -376,7 +376,7 @@ src/ov011/PartyMenu_UpdateComparisonStatsAndHelp.c:
     complete
     .text       start:0x0213c404 end:0x0213c4d8
 
-src/ov011/func_ov011_02134e98.c:
+src/ov011/PartyMenu_BuildEquipmentSlotRows.c:
     complete
     .text       start:0x02134e98 end:0x02135068
 
@@ -388,7 +388,7 @@ src/ov011/PartyMenu_PreviewEquipmentSelection.c:
     complete
     .text       start:0x02139310 end:0x021393a4
 
-src/ov011/func_ov011_021393a4.c:
+src/ov011/PartyMenu_UpdateBankedItemSelectionPreview.c:
     complete
     .text       start:0x021393a4 end:0x021394a0
 
@@ -400,7 +400,7 @@ src/ov011/PartyMenu_GetAbilityGroupSelector.c:
     complete
     .text       start:0x02137600 end:0x02137674
 
-src/ov011/func_ov011_021394a0.c:
+src/ov011/PartyMenu_EquipSelectedBankedItem.c:
     complete
     .text       start:0x021394a0 end:0x021395ac
 
@@ -604,7 +604,7 @@ src/ov011/func_ov011_021429cc.c:
     complete
     .text       start:0x021429cc end:0x021429fc
 
-src/ov011/func_ov011_021429fc.c:
+src/ov011/MenuUnitSprite_ReleaseEntryAnimation.c:
     complete
     .text       start:0x021429fc end:0x02142aa4
 
@@ -660,7 +660,7 @@ src/ov011/PartyMenu_ImportUnitListState.c:
     complete
     .text       start:0x0213eb70 end:0x0213ec38
 
-src/ov011/func_ov011_0213c674.c:
+src/ov011/PartyMenu_UpdateUnitTypeRow.c:
     complete
     .text       start:0x0213c674 end:0x0213c79c
 
@@ -932,7 +932,7 @@ src/ov011/PartyMenu_UpdateChoiceAvailability.c:
     complete
     .text       start:0x0213dec0 end:0x0213e178
 
-src/ov011/func_ov011_021399fc.c:
+src/ov011/PartyMenu_UpdateBankedItemRow.c:
     complete
     .text       start:0x021399fc end:0x02139be0
 
