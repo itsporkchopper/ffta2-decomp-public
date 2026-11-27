@@ -1,0 +1,18 @@
+field	EfxPool_StartSequence|field:H.idx|idx	slotIndex	keep	Original 0x020250f4 extracts the low six handle bits and rejects slots at least sixteen before selecting a 0x28-byte pool entry.
+field	EfxPool_StartSequence|field:H.mid|mid	handleGeneration	keep	The pool request producer writes its incrementing generation into these twenty-two handle bits and the lookup retains full-word equality.
+field	EfxPool_StartSequence|field:H.f|f	handleType	keep	EfxPool_InitializeEntries sets the upper four handle bits to type one and Efx_StartHandleSequence dispatches that type to this pool backend.
+type	EfxPool_StartSequence|type|H	EfxPoolSequenceStartHandleBits	keep	This private four-byte handle view preserves six slot bits, twenty-two generation bits and four type bits while keeping full-handle validation.
+field	EfxPool_StartSequence|field:N.w0|w0	handle	keep	The original compares this stored complete first entry word with the requested handle before accessing the instance.
+field	EfxPool_StartSequence|field:N.w4|w4	resourceGroupAddress	keep	The pool importer stores the created group address at this entry offset and EfxPool_CreateInstance copies it into its effect instance.
+field	EfxPool_StartSequence|field:N.w8|w8	instanceAddress	keep	The pool creator stores its instance address in this word and the original rejects zero before forwarding it to Efx_StartInstanceSequence.
+field	EfxPool_StartSequence|field:N.h14|h14	resourceId	keep	The pool request producer stores the requested resource ID in this halfword for file-size lookup and resource-group import.
+type	EfxPool_StartSequence|type|N	EfxPoolSequenceStartEntryView	keep	This existing 0x28-byte entry projection retains the handle, group and instance words and resource halfword while leaving its whole state byte and other storage raw.
+field	EfxPool_StartSequence|field:G.t|t	entries	keep	The original validated slot addresses one of sixteen existing entries using a 0x28-byte stride.
+type	EfxPool_StartSequence|type|G	EfxPoolSequenceStartTableView	keep	This private 0x280-byte table view contains exactly sixteen pool entries with the original slot-bound rejection retained.
+param	EfxPool_StartSequence|param:find|w	handle	keep	The inline helper extracts the slot from this input handle and requires the complete stored handle to match.
+local	EfxPool_StartSequence|local:find:line32|n	entry	keep	This helper local holds the selected pool entry or null after slot-bound and full-handle rejection.
+local	EfxPool_StartSequence|local:find:line33|h	handleBits	keep	This helper pointer views the handle packed fields for slot extraction while its complete word remains available for equality testing.
+param	EfxPool_StartSequence|param:EfxPool_StartSequence|h	handle	keep	The original first argument must identify an exact pool entry with a nonzero instance address before its sequence can be started.
+param	EfxPool_StartSequence|param:EfxPool_StartSequence|k	sequenceSelector	keep	The original signed selector must be one through ten and reaches the instance command-selector lookup unchanged.
+local	EfxPool_StartSequence|local:EfxPool_StartSequence:line47|n	entry	keep	This local holds the validated pool entry whose instance-address word reaches the sequence-start receiver.
+local	EfxPool_StartSequence|local:EfxPool_StartSequence:line62|fl	sequenceStartResult	keep	The original compares the receiver return with zero and normalizes it to zero or one without representing completed playback.

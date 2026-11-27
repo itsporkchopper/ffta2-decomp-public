@@ -1,0 +1,1 @@
+data	data_ov007_02142970	gMenuWidgetResourceSource	keep	Requires the exact cut at 0x02142971 because the original OV007 setter stores one byte and qualified byte readers route timed-entry, grid-content and ClanPub resources while all aggregate offsets and the nineteen-byte remainder remain unclassified.

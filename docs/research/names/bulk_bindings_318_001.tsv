@@ -1,0 +1,1 @@
+local	MenuWidget_IsEntryDispatchAllowed|local:MenuWidget_IsEntryDispatchAllowed:line7|p	entryDefinition	keep	Original OV007 0x021364c0 forwards incoming physical r0 through its first call and this local receives the nullable definition used for the byte-0x2a and type-two tests.

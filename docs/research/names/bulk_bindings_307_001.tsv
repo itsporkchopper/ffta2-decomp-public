@@ -1,0 +1,20 @@
+type	EfxPool_StartSequenceWithInitialByte|type|H	EfxPoolInitialByteHandleBits	keep	This private four-byte view retains the original six-bit slot, twenty-two-bit generation and upper type nibble used for complete handle identity.
+field	EfxPool_StartSequenceWithInitialByte|field:H.idx|idx	slotIndex	keep	Original extracts the low six handle bits and rejects slots at or above sixteen before its 0x28-stride entry lookup.
+field	EfxPool_StartSequenceWithInitialByte|field:H.mid|mid	handleGeneration	keep	Original request creation writes the incrementing generation into these twenty-two bits while this lookup still compares the complete handle.
+field	EfxPool_StartSequenceWithInitialByte|field:H.f|f	handleType	keep	Original initialization reserves the upper nibble for pool type one and this helper retains complete stored-word equality.
+type	EfxPool_StartSequenceWithInitialByte|type|N	EfxPoolInitialByteEntryView	keep	This declared 0x28-byte entry view retains handle, resource and instance fields without classifying its opaque words or whole state byte.
+field	EfxPool_StartSequenceWithInitialByte|field:N.w0|w0	handle	keep	Original lookup compares the complete entry word at offset zero with the requested handle before any instance write.
+field	EfxPool_StartSequenceWithInitialByte|field:N.w4|w4	resourceGroupAddress	keep	Original import stores the resource-group address in this entry word and instance creation copies it into the effect instance.
+field	EfxPool_StartSequenceWithInitialByte|field:N.w8|w8	instance	keep	Original null-checks entry+8 before writing the instance initial byte and count then forwarding the handle to sequence start.
+field	EfxPool_StartSequenceWithInitialByte|field:N.h14|h14	resourceId	keep	Original request creation stores the resource ID at entry+0x14 and the resource loader reads the same halfword.
+field	EfxPool_StartSequenceWithInitialByte|field:G.t|t	entries	keep	Original validated slot selects one of the sixteen declared forty-byte entries.
+field	EfxPool_StartSequenceWithInitialByte|field:G.first|first	activeHead	keep	Original load-request creation maintains this pointer as the active head when appending into an empty active list.
+field	EfxPool_StartSequenceWithInitialByte|field:G.last|last	activeTail	keep	Original load-request creation appends entries after this active tail and then updates it.
+field	EfxPool_StartSequenceWithInitialByte|field:G.free|free	freeHead	keep	Original load-request creation removes the first available entry through this free-list head pointer.
+type	EfxPool_StartSequenceWithInitialByte|type|G	EfxPoolInitialBytePoolPrefixView	keep	This declared 0x28c-byte pool prefix ends after sixteen entries and three list pointers without claiming subsequent load controls.
+param	EfxPool_StartSequenceWithInitialByte|param:find|w	handle	keep	Original lookup uses this requested handle for both low-slot extraction and complete stored-word comparison.
+local	EfxPool_StartSequenceWithInitialByte|local:find:line34|n	entry	keep	Original local is the selected entry or null after the slot bound and exact handle checks.
+local	EfxPool_StartSequenceWithInitialByte|local:find:line35|h	handleBits	keep	Original local views the requested handle bitfields without changing their storage or complete-word validation.
+param	EfxPool_StartSequenceWithInitialByte|param:EfxPool_StartSequenceWithInitialByte|h	handle	keep	Original incoming handle resolves the instance and is forwarded unchanged to the exact selector-one sequence call.
+param	EfxPool_StartSequenceWithInitialByte|param:EfxPool_StartSequenceWithInitialByte|c	initialDataByte	keep	Original stores the incoming byte at instance+0x10 and writes count one at +0x1ef before starting selector one.
+local	EfxPool_StartSequenceWithInitialByte|local:EfxPool_StartSequenceWithInitialByte:line49|n	entry	keep	Original validated entry supplies the instance pointer for both byte writes before the sequence-start result is returned without rollback.

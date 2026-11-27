@@ -24,11 +24,12 @@ Run one tools/selftest.sh and check its exit before committing tools.
 Commit tools and docs separately from src. Run one tools/land.sh gate
 without pushing. Keep the verdict rows as the durable evidence.
 
-The first 103 landings covered 5259 verified aliases.
-Batch 104 adds 2 global names and 150 scoped bindings.
-The tree has 9942/10266 global names and 21178 scoped bindings.
+The first 104 landings covered 5261 verified aliases.
+Batch 105 adds 5 global names and 181 scoped bindings.
+The tree has 9947/10272 global names and 21359 scoped bindings.
 Verdict tables are under docs/research/names/. Use rebind.py for scoped maps.
 
-Effect and menu scopes are in bulk_bindings_305/ through bulk_bindings_316/.
-Review the OV007 menu-state storage after its final unnamed caller has a name.
+Next named-carrier data packs are in bulk_main_named_carrier_data_131/.
+Fresh main function packs are in bulk_main_fresh_body_130/.
+Remaining menu scopes are in bulk_bindings_313/ through bulk_bindings_316/.
 Run names.py stale before reusing packs.
