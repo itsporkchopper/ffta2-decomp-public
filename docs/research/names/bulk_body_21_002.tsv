@@ -1,0 +1,17 @@
+func	func_020f46b4	MenuWidget_UpdateEntryStateForCalendarDay	keep	Decrements the saved day timer and processes entry-state branches using calendar tests and group countdown helpers.
+func	func_020f4f08	MenuWidget_GetSavedEntryState	keep	Returns the saved entry record low four bits written by MenuWidget_TransitionEntryState.
+func	func_020f5038	MenuWidget_GetEntryGroupRepresentativeId	keep	Returns the group summary representative halfword populated by MenuWidget_BuildEntryGroupSummaryFromRecords.
+func	func_020f516c	MenuWidget_MarkRepresentativeEntryGroupFlagged	keep	For the representative only, sets every group member flag at ID plus 0x2e0 and reports whether the representative flag was clear.
+func	func_020f52e8	MenuWidget_AdvanceAllEntryCalendarStates	keep	SaveData_AdvanceCalendarDay invokes the all-entry update and refresh, with absent-table days counted for deferred processing.
+func	func_020f535c	MenuWidget_ProcessDeferredEntryStateUpdates	keep	Consumes queued group countdowns, deferred days and save operations before compacting orders and refreshing counts.
+func	func_020f5618	MenuWidget_ClearEntryUnitAssignmentsThunk	keep	Original LDR-ip/BX-ip forwards the entry ID to cleanup that clears collected units association halfwords and two flags.
+func	func_020f5630	MenuWidget_ApplyEntryGroupResult	keep	Applies guarded entry-group result states, packed save operations and member flags without identifying the raw outcome boolean.
+func	func_020f5904	MenuWidget_GetSavedEntryResultCode	keep	Original instructions forward the entry ID and return saved bits 4 through 6 used by result presentation consumers.
+func	func_020f5970	MenuWidget_ApplyEntryGroupResultCountdown	keep	Derives a flag from group codes 2 or 3 and applies the group day countdown with subordinate-state and unit-assignment reset.
+func	func_020f59b4	MenuWidget_ClearFlaggedEntryDayCountdown	keep	For a valid flagged entry in state 9, transitions to state 13 and clears its saved day timer.
+func	func_020f5b0c	MenuWidget_AdvanceEntryResultPresentationState	keep	The result-flow caller invokes this transition from saved states 5 to 6 or 10 to 11 before presentation.
+func	func_020f63cc	MenuWidget_GetLastResultEntryId	keep	Returns the ID stored at data_0211e47c plus 4 by result application and preferentially selected by the grouped results UI.
+func	func_020fe6a0	UiWindow_CreateEntryUnitGrowthResultsWindow	keep	Packs supplied parameters and creates the object with UiWindow_HandleEntryUnitGrowthResultsMessage while preserving physical r0.
+func	func_02100d28	UiWindow_RunEntryResultSequenceAndWait	keep	After its pending-result check creates the result sequence, yields until its shared pointer clears, and resets flags and conditions.
+func	func_02106954	MenuWidget_IsMessageIndexFlagEnabled	keep	Original r0 forwarding selects the clamped four-byte message-index record and tests its nonzero saved-flag ID at offset 2.
+func	func_021069fc	MenuWidget_CollectFlagEnabledMessageIndicesOrDefault	keep	Original instructions forward buffer and capacity, preserving a nonzero collected count or storing default index 1 and returning 1.

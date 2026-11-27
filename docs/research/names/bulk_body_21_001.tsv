@@ -1,0 +1,12 @@
+func	func_0206a288	ScriptBuiltin_GetEntryPlacementDirection	keep	It returns header selector 0 narrowed to a byte, and the placement caller supplies that same value as Unit_PlaceInBattle direction.
+func	func_02089df4	Scene_RunBattleStartTextSequenceAndWait	keep	Under its scene flag it creates the object registered to the battle-start text-sequence handler and yields until the handler-owned window slot is null.
+func	func_020afa64	MenuGraphics_PollLowerSubDisplayTextTransition	keep	The lower-text starter sets state 4 and the pending word, and this poller returns 0 when idle, 1 while that state persists or 2 after clearing the pending word.
+func	func_020bd260	SaveData_GetSelectedMessageIndex	keep	It returns metadata byte 0x44, written by the message-index selection handler and added to the saved lower-display message base by both consumers.
+func	func_020cb2cc	SystemData_GetAdjustmentRecord	keep	The clamped table-12 accessor returns a 20-byte record consumed by saved-counter adjustments and entry or item price scaling.
+func	func_020dfb68	UiWindow_IsFiveChoiceWindowAbsent	keep	It tests gUiWindows slot 4 for null, exactly the slot guarded by the five-choice constructor and registered as the opcode wait predicate.
+func	func_020f2354	MenuWidget_AggregateEntryGroupState	keep	Both group-summary builders call it to aggregate every member saved-state predicate and three-bit result code into the summary flag and result state.
+func	func_020f3be4	MenuWidget_PackEntryGroupSaveOperations	keep	It builds the representative-first group ID list and packs four descriptor operations consumed by the flag-and-byte-variable operation helper.
+func	func_020f3e1c	MenuWidget_InitializeEntryGroupMemberDayCountdown	keep	It stores the member day-countdown byte, optionally updates its saved variables and initializes primary state 3 with result code 1.
+func	func_020f3e7c	MenuWidget_StartEntryGroupDayCountdown	keep	After type and saved-state guards it clears the configured flag and initializes every member countdown from descriptor byte 0x10 with the representative-dependent update rule.
+func	func_020f4240	MenuWidget_ProcessExpiredEntryGroupCountdown	keep	The expired calendar-countdown and forced-zero paths call it to clear the tracked byte, update group states and optionally apply grouped save operations.
+func	func_020f448c	MenuWidget_ApplyEntryGroupDayCountdownAndResetMembers	keep	Only the representative applies the day-countdown mode, then clears each member unit association and resets other member entry states to zero.

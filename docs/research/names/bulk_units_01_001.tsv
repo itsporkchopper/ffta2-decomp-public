@@ -1,0 +1,39 @@
+func	func_0201e4f8	System_ProbeAndGetBackupInitializationResult	keep	Probes backup capacity only for a zero cached initialization result, records failure, releases the lock ID and returns the cache.
+func	func_02026ea0	Efx_SetNewSpriteTextureXFlipEnabled	keep	Stores the creation flag normalized into new sprites and used for horizontal texture reversal and the related rotation adjustment.
+func	func_02026eb0	Efx_GetNewSpriteTextureXFlipEnabled	keep	Returns the creation flag copied into sprite byte 0x25d and consumed by horizontal texture-coordinate reversal.
+func	func_020458f4	Dir_GetConfiguredPositionGroupFlagId	keep	Returns the configured position-group halfword that Dir_ReadPositionAndTestFlag supplies to SaveData_GetFlag.
+func	func_02047808	Battle_CopyUnitWindowSelectionDescriptor	keep	Original forwarding copies eight bytes from the indexed window descriptor into caller storage before the windows are hidden.
+func	func_0204782c	Battle_GetUnitWindowSelectedUnit	keep	Resolves the indexed window selection byte through Battle_GetUnitBySlotIndex or returns zero for an empty slot.
+func	func_02057458	Wireless_SetCommunicationActive	keep	Writes the communication-active byte set around Wireless_RunSessionTask and read by the sleep callbacks.
+func	func_02057478	Wireless_SetSleepHandshakeState	keep	Writes the signed handshake byte used by wireless disconnection, acknowledgement and wake handling.
+func	func_02057488	Wireless_RequestSleepDisconnect	keep	Changes an idle handshake to state 1, which the wireless session loop interprets as a disconnect request.
+func	func_020574a4	Wireless_MarkSleepResume	keep	The wake callback invokes this notification that sets the wireless handshake state to 3.
+func	func_020574b4	Wireless_IsSleepDisconnectAcknowledged	keep	Tests for handshake state 2 published after session disconnection and polled by the sleep-completion callback.
+func	func_020574cc	Wireless_GetSleepHandshakeState	keep	Returns the signed shared handshake byte inspected by session teardown and acknowledgement logic.
+func	func_02057584	Wireless_RequestOverlayCommand	keep	Posts the overlay command byte only while active and with no pending command, otherwise recording result minus one.
+func	func_020575b8	Wireless_GetOverlayResult	keep	Returns the signed overlay result byte populated by Wireless_RunOverlayTask and polled by EventScript_UpdateTask.
+func	func_02087ce0	Graphics_RecordUntrackedPaletteAllocation	keep	Palette allocation callers pass the allocated address, which is recorded only if absent from the tracked palette-transform entries.
+func	func_02088008	Graphics_DisableMainScreenFadeOverlay	keep	Clears the main-screen flag that enables Graphics_DrawFadeOverlay and suppresses hardware-brightness updates.
+func	func_020916d0	EventScript_SetLastWindowChoiceIndex	keep	Stores the cached choice byte, with original callers forwarding physical r0 immediately from Obj_GetChoiceIndexById.
+func	func_020916e8	EventScript_GetLastWindowChoiceIndex	keep	Returns the cached last-window choice byte or zero when the event manager is absent.
+func	func_02091750	EventScript_GetEffectSignaledUnit	keep	Returns the manager word written by EventScript_SetEffectSignaledUnit and compared by the event-task consumer.
+func	func_02093bdc	EventScript_SetSceneResourceEntryId	keep	Writes the scene-resource halfword returned with sentinel normalization by EventScript_GetSceneResourceEntryId.
+func	func_020a1a1c	GraphicsHeap_ConfigureDualScreenEffectLayout	keep	The dual-screen effect task invokes this heap reset and temporary heap-one layout configuration before loading the effect.
+func	func_020a1ac0	GraphicsHeap_RestoreAfterDualScreenEffect	keep	The dual-screen effect task invokes this heap-one address and size restoration after restoring the normal bank configuration.
+func	func_020be128	BattleMenu_BuildItemCategoryChoices	keep	Builds six item-category labels and selection values, disabling categories whose available-item list is empty.
+func	func_020be22c	BattleMenu_BuildAvailableItemChoices	keep	Builds item-name choices and available quantities from the selected category using the unit available-item APIs.
+func	func_020be380	BattleMenu_BuildUniqueFilteredLoadoutAbilityChoices	keep	Selects ability mode 1, whose builder filters loadout records by the existing flag and removes duplicate ability IDs.
+func	func_020d29d0	BattleEffect_NoopDraw	keep	Is the empty draw dispatch for kind 0xd4, paired with BattleEffect_InitializeActorPaletteAndTransforms.
+func	func_020d6b4c	EfxElement_NoopSceneColorDraw	keep	Is the empty draw dispatch for kind 0xd5, paired with EfxElement_InitializeSceneColorAndTransforms.
+func	func_020d6cac	EfxElement_SetSceneActorCaptureEnabled	keep	Sets the shared gate for eligible scene-actor capture in scene-color initialization while retaining the other guards.
+func	func_020d6f40	Fog_NoopDraw	keep	Is the empty draw dispatch for kind 0xd6, paired with Fog_InitializeEffectState.
+func	func_020e7e38	MenuGraphics_SetKeyedVisualTasksPaused	keep	Walks the keyed-visual list and pauses or resumes every non-null task handle according to the argument.
+func	func_020f86fc	MenuWidget_GetTimedEntryFlowLayoutResource	keep	Fetches the timed-entry-flow owner resource payload used by widget handlers as their layout resource.
+func	func_021042f0	MenuGraphics_RunSubTilemapSceneTask	keep	Loads and uploads the sub-tilemap scene resources, then updates palette animation and sub OAM until shutdown.
+func	func_02104b90	MenuGraphics_IsSubTilemapSceneReady	keep	Returns the flag set after sub-tilemap scene uploads and cleared by scene-resource release.
+func	func_0210649c	MenuWidget_GetGridContentFlowLayoutResource	keep	Fetches the grid-content-flow owner resource payload used by widget handlers to build their layouts.
+func	func_02106518	MenuWidget_SetCompositeListView	keep	Updates the per-mode view bytes returned by MenuWidget_GetCompositeListView under the active-flow and less-than-seven guards.
+func	func_0210691c	MenuWidget_SetCompositeListElementsVisible	keep	Stores inverted visibility control whose getter supplies the composite host kind-two element visibility bits.
+func	func_02106938	MenuWidget_AreCompositeListElementsVisible	keep	Reverses the stored control into the visibility value assigned to composite host kind-two elements.
+func	func_0210a6e4	ItemMenu_SaveOrResetEquipmentListPosition	keep	Sets equipment-list state 4 and either saves current category and list positions or restores their existing defaults.
+func	func_0210f8ec	ItemInfo_GetUnitStatsIconIndex	keep	Maps the selected unit property-five value to a bounded icon index used by ItemInfo_DrawUnitStats.
