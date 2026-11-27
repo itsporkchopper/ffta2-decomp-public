@@ -1,90 +1,90 @@
 #include "types.h"
-typedef struct { u8 p0[1]; u8 b1; u16 h2; u16 h4; u8 p6[6]; u32 fc; } R;
-typedef struct { R *r; u8 b4, b5, b6, b7; u16 h8, ha; u32 f : 1; } Ent;
-typedef struct { u8 p0[8]; u8 b8; u8 p9[3]; u32 off[1]; } H0;
+typedef struct { u8 p0[1]; u8 frameCount; u16 frameUpdateInterval; u16 initialDelayUpdates; u8 p6[6]; u32 fc; } MapTextureAnimationDefinitionPrefixView;
+typedef struct { MapTextureAnimationDefinitionPrefixView *definition; u8 currentFrameIndex, firstFrameIndex, lastFrameIndex, b7; u16 frameUpdatesRemaining, delayUpdatesRemaining; u32 paused : 1; } MapTextureAnimationState;
+typedef struct { u8 p0[8]; u8 animationCount; u8 p9[3]; u32 definitionOffsets[1]; } MapTextureAnimationSectionView;
 typedef struct { u8 p0[8]; u16 n; u8 pad[2]; s16 xy[1]; } H1;
-typedef struct { s16 x, y, x2, y2; } Bx;
+typedef struct { s16 firstVertexX, firstVertexY, x2, y2; } MapQuadExtentScanPrefixView;
 typedef struct { s16 x0, y0, a, b; } Dummy;
 typedef struct {
-    u8 p0[0x3e]; s16 h3e, h40, h42, h44;
+    u8 p0[0x3e]; s16 minimumQuadX, minimumQuadY, maximumQuadX, maximumQuadY;
     u8 p46[0x8a];
-    u8 *tab[7];
-    Ent *fec;
-} S;
-typedef struct { u8 p0[0x10]; u8 off; u8 n; } D;
+    u8 *resourceSections[7];
+    MapTextureAnimationState *textureAnimationStates;
+} MapResourceSectionInitializationView;
+typedef struct { u8 p0[0x10]; u8 sectionsByteOffset; u8 sectionCount; } MapResourceHeaderPrefixView;
 extern s32 Map_FindResourceSectionType(void *);
 extern void Map_SortLayerQuadsAndRemapAnimations(void *);
 extern void MI_CpuFill8(void *, s32, s32);
 extern void *Mem_AllocFromHeap(s32, s32, s32, s32);
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
-void Map_InitializeResourceSectionsAndAnimations(S *s0, D *d0)
+void Map_InitializeResourceSectionsAndAnimations(MapResourceSectionInitializationView *layerContext, MapResourceHeaderPrefixView *mapResource)
 {
         s32 i;
-    D *d;
-    S *s;
-    u8 *p;
-        d = d0;
-    s = s0;
+    MapResourceHeaderPrefixView *resourceHeader;
+    MapResourceSectionInitializationView *layer;
+    u8 *sectionCursor;
+        resourceHeader = mapResource;
+    layer = layerContext;
     i = 0;
-    p = (u8 *)d + d->off;
+    sectionCursor = (u8 *)resourceHeader + resourceHeader->sectionsByteOffset;
     goto c1;
 b1:
-    switch (Map_FindResourceSectionType(p)) {
-    case 0: s->tab[0] = p; break;
-    case 1: s->tab[1] = p; break;
-    case 2: s->tab[2] = p; break;
-    case 3: s->tab[3] = p; break;
-    case 4: s->tab[4] = p; break;
-    case 5: s->tab[5] = p; break;
-    case 6: s->tab[6] = p; break;
+    switch (Map_FindResourceSectionType(sectionCursor)) {
+    case 0: layer->resourceSections[0] = sectionCursor; break;
+    case 1: layer->resourceSections[1] = sectionCursor; break;
+    case 2: layer->resourceSections[2] = sectionCursor; break;
+    case 3: layer->resourceSections[3] = sectionCursor; break;
+    case 4: layer->resourceSections[4] = sectionCursor; break;
+    case 5: layer->resourceSections[5] = sectionCursor; break;
+    case 6: layer->resourceSections[6] = sectionCursor; break;
     }
     i++;
-    p += *(u32 *)(p + 4);
+    sectionCursor += *(u32 *)(sectionCursor + 4);
 c1:
-    if (i < d->n) goto b1;
-    Map_SortLayerQuadsAndRemapAnimations(s);
-    s->h3e = 0x400;
+    if (i < resourceHeader->sectionCount) goto b1;
+    Map_SortLayerQuadsAndRemapAnimations(layer);
+    layer->minimumQuadX = 0x400;
     i = 0;
-    s->h42 = i;
-    s->h40 = 0x300;
-    s->h44 = i;
-    if (s->tab[0] != 0) {
+    layer->maximumQuadX = i;
+    layer->minimumQuadY = 0x300;
+    layer->maximumQuadY = i;
+    if (layer->resourceSections[0] != 0) {
         goto c2;
 b2:
         {
-            Bx *e = (Bx *)(s->tab[0] + 0xc + i * 0x3c);
+            MapQuadExtentScanPrefixView *quadPrefix = (MapQuadExtentScanPrefixView *)(layer->resourceSections[0] + 0xc + i * 0x3c);
             i++;
-            if (e->x < s->h3e) s->h3e = e->x;
-            if (((s16 *)e)[12] > s->h42) s->h42 = ((s16 *)e)[12];
-            if (e->y < s->h40) s->h40 = e->y;
-            if (((s16 *)e)[13] > s->h44) s->h44 = ((s16 *)e)[13];
+            if (quadPrefix->firstVertexX < layer->minimumQuadX) layer->minimumQuadX = quadPrefix->firstVertexX;
+            if (((s16 *)quadPrefix)[12] > layer->maximumQuadX) layer->maximumQuadX = ((s16 *)quadPrefix)[12];
+            if (quadPrefix->firstVertexY < layer->minimumQuadY) layer->minimumQuadY = quadPrefix->firstVertexY;
+            if (((s16 *)quadPrefix)[13] > layer->maximumQuadY) layer->maximumQuadY = ((s16 *)quadPrefix)[13];
         }
 c2:
-        if (i < *(u16 *)(s->tab[0] + 8)) goto b2;
+        if (i < *(u16 *)(layer->resourceSections[0] + 8)) goto b2;
     }
-    if (s->tab[4] != 0) {
-        s32 n = *(u8 *)(s->tab[4] + 8);
-        Ent *q;
-        u8 *t;
-        s32 sz = n << 4;
-        q = Mem_AllocFromHeap(6, sz >= 0 ? sz : -sz, 5, 1);
-        MI_CpuFill8(q, 0, sz);
+    if (layer->resourceSections[4] != 0) {
+        s32 animationCount = *(u8 *)(layer->resourceSections[4] + 8);
+        MapTextureAnimationState *animationState;
+        u8 *animationSection;
+        s32 animationStateByteCount = animationCount << 4;
+        animationState = Mem_AllocFromHeap(6, animationStateByteCount >= 0 ? animationStateByteCount : -animationStateByteCount, 5, 1);
+        MI_CpuFill8(animationState, 0, animationStateByteCount);
         i = 0;
-        s->fec = q;
+        layer->textureAnimationStates = animationState;
         goto c3;
 b3:
-        t = ((volatile S *)s)->tab[4];
-        q->r = (R *)(t + *(u32 *)(t + i * 4 + 0xc));
-        q->b4 = 0;
-        q->b5 = 0;
-        q->b6 = q->r->b1 - 1;
-        q->h8 = q->r->h2;
-        q->ha = q->r->h4;
-        if ((q->r->fc & 1) == 0) q->f = 1;
+        animationSection = ((volatile MapResourceSectionInitializationView *)layer)->resourceSections[4];
+        animationState->definition = (MapTextureAnimationDefinitionPrefixView *)(animationSection + *(u32 *)(animationSection + i * 4 + 0xc));
+        animationState->currentFrameIndex = 0;
+        animationState->firstFrameIndex = 0;
+        animationState->lastFrameIndex = animationState->definition->frameCount - 1;
+        animationState->frameUpdatesRemaining = animationState->definition->frameUpdateInterval;
+        animationState->delayUpdatesRemaining = animationState->definition->initialDelayUpdates;
+        if ((animationState->definition->fc & 1) == 0) animationState->paused = 1;
         i++;
-        q++;
+        animationState++;
 c3:
-        if (i < *(u8 *)(s->tab[4] + 8)) goto b3;
+        if (i < *(u8 *)(layer->resourceSections[4] + 8)) goto b3;
     }
 }

@@ -14,7 +14,7 @@ extern u8 gHeapEntryPools[];
 extern N *gGraphicsHeapRuntimeState[2];
 extern const u32 data_0211a934[4];
 extern const u32 data_0211a944[4];
-extern const u32 data_0211a954[4];
+extern const u32 gTitleSubBgCharacterHeapSizes[4];
 extern void GraphicsHeap_InitEntryPools(u32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void GraphicsHeap_ResetById(u32);
@@ -168,7 +168,7 @@ c3:
         {
             A baseOffsets = {0, 0, 0, 0};
             A heapSizes;
-            heapSizes = *(const A *)data_0211a954;
+            heapSizes = *(const A *)gTitleSubBgCharacterHeapSizes;
             i = 0;
             goto c4;
 b4:
