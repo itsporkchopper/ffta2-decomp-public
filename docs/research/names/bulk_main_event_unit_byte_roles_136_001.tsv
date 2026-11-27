@@ -1,0 +1,3 @@
+func	func_02113738	EventScript_QueryUnitTemplateId	keep	The original event query resolves only the selector low byte and returns core byte five copied from configuration and used as the template-table index while retaining null and variant behavior.
+func	func_02113750	EventScript_QueryUnitDataGroupId	keep	The original event query returns core byte seven populated from data property 0x5a and matched by unit-type requirements and ability progress groups without adding taxonomy or variant guards.
+func	func_021137bc	EventScript_QueryUnitTurnStartCount	keep	The original event query reads slot byte 0xb through property 0x31 shared with the guarded saturating turn-start updater and preserves low-byte selector resolution and missing-unit or slot zero returns.

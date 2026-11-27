@@ -1,0 +1,3 @@
+func	func_0209efd0	EventScript_OpSetUnitAiProgramIndex	keep	The original opcode stores its parsed halfword in slot offset 0x18 shared with event-template initialization and AI program loading while retaining unit-type and slot guards.
+func	func_0209f848	EventScript_OpSetUnitDisplacementBlockFlag	keep	The original opcode changes only slot mask 0x4000 whose tested state blocks the actual tile-displacement gate while preserving other bits and rejection conditions.
+func	func_02113a70	EventScript_QueryUnitAiProgramIndex	keep	The original value query returns the stored slot halfword through property 0x39 before the separate AI resolver applies overrides and retains selector narrowing and missing-slot zero.

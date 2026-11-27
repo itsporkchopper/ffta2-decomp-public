@@ -24,11 +24,11 @@ Run one tools/selftest.sh and check its exit before committing tools.
 Commit tools and docs separately from src. Run one tools/land.sh gate
 without pushing. Keep the verdict rows as the durable evidence.
 
-The first 114 landings covered 5268 verified aliases.
-Batch 115 adds 1 global data name and 163 scoped bindings.
-The tree has 9950/10274 global names and 22795 scoped bindings.
+The first 115 landings covered 5269 verified aliases.
+Batch 116 adds 8 global function names and 172 scoped bindings.
+The tree has 9958/10274 global names and 22967 scoped bindings.
 Verdict tables are under docs/research/names/. Use rebind.py for scoped maps.
 
-Map geometry and graphics primitive scopes are in bulk_bindings_361/ and 362/.
-Event-script original role investigations are in packs 135 through 137.
+Map, unit UI and actor scopes are in bulk_bindings_364/ through 367/.
+Battle native flag and shared World Map roles are in packs 138 and 139.
 Run names.py stale before reusing packs.

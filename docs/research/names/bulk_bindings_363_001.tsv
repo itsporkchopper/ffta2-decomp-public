@@ -1,0 +1,33 @@
+field	Map_DrawTileGeometry|field:Q.f0|f0	polygonMode	keep	Original initialization stores zero in this word and the draw path shifts it left four into polygon attributes.
+field	Map_DrawTileGeometry|field:Q.f4|f4	alpha	keep	Original initialization writes alpha31 to this byte and the draw path zero-extends it before shifting it into polygon attributes.
+field	Map_DrawTileGeometry|field:Q.f0c|f0c	textureFormat	keep	Map_ConfigureCursorTileTexture copies the found texture format byte into this word and original drawing shifts it left twenty-six into texture parameters.
+field	Map_DrawTileGeometry|field:Q.f14|f14	textureWidthCode	keep	The initializer copies the texture width code byte here and original drawing shifts the word left twenty into the size-S field.
+field	Map_DrawTileGeometry|field:Q.f18|f18	textureHeightCode	keep	The initializer copies the texture height code byte here and original drawing shifts the word left twenty-three into the size-T field.
+field	Map_DrawTileGeometry|field:Q.f28|f28	textureAddress	keep	The initializer copies the texture image-address word here and original drawing shifts it right three into texture parameters.
+field	Map_DrawTileGeometry|field:Q.f2c|f2c	paletteFormat	keep	The initializer duplicates the texture format into this word and original drawing compares it with two to select the palette-address shift.
+field	Map_DrawTileGeometry|field:Q.f30|f30	paletteAddress	keep	The initializer stores UiTexture_GetPaletteAddress plus five times the selected palette offset here before original palette-register scaling.
+type	Map_DrawTileGeometry|type|Q	MapCursorTileMaterialView	keep	This unchanged 52-byte material projection receives Map_ConfigureCursorTileTexture output and supplies the actual immediate texture, palette and polygon operands.
+field	Map_DrawTileGeometry|field:V.x|x	baseDepth	keep	The original stores selected tile-edge world X plus world Z into this signed halfword and the merger uses it as the vertex-depth base.
+field	Map_DrawTileGeometry|field:V.b0|b0	largerDepthBias	keep	The original sets this bit from the cell high nibble and the merger selects depth addition 0x68 rather than 0x48 when it is set.
+type	Map_DrawTileGeometry|type|V	MapCursorTileMergeCellView	keep	The four-byte cell declaration exposes signed depth and bias bit while original merger accesses to the undeclared emitted bit remain unchanged.
+field	Map_DrawTileGeometry|field:O.f4|f4	textureU	keep	The initializer copies the first texture-rectangle halfword here and the merger reads it with LDRSH as texture U without changing the unsigned declaration.
+field	Map_DrawTileGeometry|field:O.f6|f6	textureV	keep	The initializer copies the second texture-rectangle halfword here and the merger reads it with LDRSH as texture V without changing the unsigned declaration.
+field	Map_DrawTileGeometry|field:O.f8|f8	vertexColor	keep	The initializer writes 0x7fff into this halfword and the merger zero-extends it into the geometry color register.
+field	Map_DrawTileGeometry|field:O.fb|fb	bandCount	keep	The initializer writes two, three or four into this byte and both population and merging use it as the band-loop bound.
+field	Map_DrawTileGeometry|field:O.fc|fc	textureUFlipControl	keep	The initializer clears the full word and conditionally sets bit zero which the merger tests for reversed texture-U progression while other bits stay raw.
+field	Map_DrawTileGeometry|field:O.v|v	mergeCells	keep	The original indexes these four-byte cells by band times eight plus half times four and the merger compares their depth and bias before setting emitted bit one.
+type	Map_DrawTileGeometry|type|O	MapCursorTileMergeBlockView	keep	The original clears exactly 48 bytes for this merge block then fills its projection, texture coordinates and eight cells without widening the declaration.
+field	Map_DrawTileGeometry|field:N.lo|lo	rightEdgeMask	keep	The original low-nibble test selects tile X plus one for a band bit that is set and tile X for a clear bit before world conversion.
+field	Map_DrawTileGeometry|field:N.hi|hi	largerDepthBiasMask	keep	The original high-nibble test selects the matching cell bias bit for each band and half without assigning a broader tile policy.
+type	Map_DrawTileGeometry|type|N	MapCursorTileNibbleView	keep	This unchanged one-byte view projects the two nibble masks from original cell offsets eight and nine while keeping their unchecked band indexing.
+param	Map_DrawTileGeometry|param:Map_DrawTileGeometry|a	tileCoordinates	keep	The original reads coordinate bytes zero and one as tile X and Y for height lookup, world conversion and cell selection.
+param	Map_DrawTileGeometry|param:Map_DrawTileGeometry|b	tileDataSection	keep	The original passes this section pointer to Map_GetCell whose byte dimensions bound lookup of twelve-byte tile records.
+local	Map_DrawTileGeometry|local:Map_DrawTileGeometry:line18|q	tileMaterial	keep	The original passes this local to Map_ConfigureCursorTileTexture and then reads its exact immediate-register operands.
+local	Map_DrawTileGeometry|local:Map_DrawTileGeometry:line19|o	mergeBlock	keep	The original clears and populates this local 48-byte block before forwarding it as the physical second argument to Map_EmitMergedTileQuads.
+local	Map_DrawTileGeometry|local:Map_DrawTileGeometry:line20|vc	worldX	keep	The original helper writes world X here and the loop reuses the signed halfword for each selected tile edge before restoring the tile-center world X.
+local	Map_DrawTileGeometry|local:Map_DrawTileGeometry:line21|va	worldHeight	keep	Map_TileToWorldPosition writes tile height times sixteen into this signed halfword used in the projected-Y subtraction.
+local	Map_DrawTileGeometry|local:Map_DrawTileGeometry:line22|v8	worldZ	keep	Map_TileToWorldPosition writes tile Y times thirty-two plus sixteen into this signed halfword used in depth sums and projected coordinates.
+local	Map_DrawTileGeometry|local:Map_DrawTileGeometry:line24|r4	tileCellData	keep	This local retains the Map_GetCell pointer used by initialization and unchecked nibble-byte reads at offsets eight and nine.
+local	Map_DrawTileGeometry|local:Map_DrawTileGeometry:line25|i	halfIndex	keep	The original unsigned-byte loop runs over the two horizontal halves and selects the corresponding nibble byte and four-byte cell column.
+local	Map_DrawTileGeometry|local:Map_DrawTileGeometry:line26|j	bandIndex	keep	The original unsigned-byte loop runs below the initialized band count and addresses each eight-byte row of paired merge cells.
+local	Map_DrawTileGeometry|local:Map_DrawTileGeometry:line27|r6	tileY	keep	The original copies coordinate byte one into this signed-word carrier and forwards it unchanged to the height and world-position calls.
