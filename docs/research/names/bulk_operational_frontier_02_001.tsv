@@ -1,0 +1,2 @@
+func	func_020c9a5c	Battle_SetUnitAiProgramOverride	keep	The guarded original stores both bytes and sets battle-slot AI program index 0x25 unless already 0x27, which feeds the AI loader through the resolver while the entrance caller separately restores its saved index.
+func	func_020c9ac4	Battle_ResetUnitAiProgramOverride	keep	The original unguardedly clears both battle-slot bytes and stores AI program index 0xff when the script caller selects reset for either negative argument without restoring an earlier index.
