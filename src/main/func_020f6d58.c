@@ -42,7 +42,7 @@ typedef struct {
 } W;
 extern s32 SaveData_GetFlag(s32);
 extern void MI_CpuFill8(void *, u32, u32);
-extern s32 func_ov007_0213e584(E *, u32);
+extern s32 MenuWidget_FindPackedChoiceIndexByType(E *, u32);
 extern void *UiWindow_CreateChoiceRequest(void *);
 extern void UiObj_SetRect(O *, s32, s32, s32, s32);
 extern void UiObj_ShowTree(O *);
@@ -89,7 +89,7 @@ s32 func_020f6d58(O *o, Msg *m)
         w.f1b = z;
         w.f20 = 8;
         if (SaveData_GetFlag(0x39) != 0 ? 1 : z) w.f48 |= 8;
-        r = func_ov007_0213e584(o->f88, p->b0);
+        r = MenuWidget_FindPackedChoiceIndexByType(o->f88, p->b0);
         if (r == -1) r = 0;
         w.f1b = r;
         o->f8c = UiWindow_CreateChoiceRequest(&w);

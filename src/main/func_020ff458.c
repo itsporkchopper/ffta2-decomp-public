@@ -25,7 +25,7 @@ extern void Inventory_AdjustQuantity(u32 a, s32 b);
 extern u32 ItemIcon_CopyTextureAndGetPaletteIndex(void *a, u32 b);
 extern X *UiElement_FindById(void *a, s32 b);
 extern void UiText_SetMessage(void *a, u32 b, s32 c);
-extern s32 func_02085498(u32 a, u32 b);
+extern s32 Msg_MeasureMaxLineWidth(u32 a, u32 b);
 extern void UiList_ConfigureGrid(void *a, s32 b, u32 c, u32 d);
 extern void UiNumber_SetValue(void *a, u32 b, u32 c);
 extern void func_020bd290(u32 a);
@@ -106,7 +106,7 @@ c1:
     data_02131b86 = o->h84 + 0x770 + 0x1000;
     xx = UiElement_FindById((u8 *)o + 0x24, 0x4a);
     UiText_SetMessage(xx, 0xaff8, 0);
-    u = func_02085498(0xaff8, xx->f1c);
+    u = Msg_MeasureMaxLineWidth(0xaff8, xx->f1c);
     u = xx->h10 - u;
     xx->hc = ((s32)u) / 2 + xx->hc;
     UiText_SetMessage(UiElement_FindById((u8 *)o + 0x24, 0x49), 0x42a5, 0);

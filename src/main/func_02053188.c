@@ -6,7 +6,7 @@ typedef struct { u32 f0; List *list; Obj *cur; } G;
 extern G gObjManager;
 extern void func_0204fa0c(Obj *o);
 extern void func_0205005c(Obj *o);
-extern void func_02050d24(Obj *o);
+extern void Obj_ReleaseListResources(Obj *o);
 extern void Obj_FreeSubBgCharacterTiles(Obj *o, s32 f);
 extern void DList_RemoveAndFree(Obj *o, List *l);
 extern void DList_Remove(Obj *o, List *l);
@@ -30,7 +30,7 @@ body:
         DList_RemoveAndFree(o, gObjManager.list);
         break;
     case 2:
-        func_02050d24(o);
+        Obj_ReleaseListResources(o);
         DList_RemoveAndFree(o, gObjManager.list);
         break;
     case 3:

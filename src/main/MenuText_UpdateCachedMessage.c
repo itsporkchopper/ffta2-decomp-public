@@ -3,7 +3,7 @@ typedef struct { u16 x, y; u32 f4, textData, fc, f10, f14, f18; u16 messageId, h
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void Obj_DestroyById(s32 *p);
 extern void Msg_GetString(u32 a, void *b, void *c);
-extern s32 func_02056fb4(S *s);
+extern s32 Obj_CreateTileText(S *s);
 void MenuText_UpdateCachedMessage(s32 *textObjectId, u16 messageId, u16 x, u16 y, u32 e, u16 *cachedMessageId, u32 f)
 {
     S textParams;
@@ -28,5 +28,5 @@ void MenuText_UpdateCachedMessage(s32 *textObjectId, u16 messageId, u16 x, u16 y
     textParams.f10 = f;
     textParams.messageId = messageId;
     textParams.f18 = e;
-    *textObjectId = func_02056fb4(&textParams);
+    *textObjectId = Obj_CreateTileText(&textParams);
 }

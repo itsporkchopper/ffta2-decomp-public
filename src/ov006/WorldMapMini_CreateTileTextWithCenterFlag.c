@@ -16,7 +16,7 @@ typedef struct S {
 extern void MI_CpuFill8(void *, u32, u32);
 extern u32 Text_ResolveSubstitution(u32, u32 *);
 extern void Msg_GetString(u32, void *, void *);
-extern void func_02056fb4(void *);
+extern void Obj_CreateTileText(void *);
 
 void WorldMapMini_CreateTileTextWithCenterFlag(u32 a, s32 x, s32 y, u32 f)
 {
@@ -34,5 +34,5 @@ void WorldMapMini_CreateTileTextWithCenterFlag(u32 a, s32 x, s32 y, u32 f)
     s.bd = 0;
     s.f10 = 0;
     s.f18 = 1;
-    func_02056fb4(&s);
+    Obj_CreateTileText(&s);
 }

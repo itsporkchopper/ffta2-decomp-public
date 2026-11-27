@@ -133,7 +133,7 @@ extern s32 func_020ac130(s32);
 extern void UnitActor_SetVisibleByUnit(s32, s32);
 extern void UnitActor_SetAlphaByUnit(s32, s32);
 extern s32 func_02047518(u16);
-extern s32 func_02066dc8(u32 *, s32);
+extern s32 UnitList_CollectUnitsWithUnsetTilePosition(u32 *, s32);
 extern s32 func_020474c0(u16);
 extern void func_02090140(u8 *, u8 *);
 extern s32 func_020631c8(u32, u8 *);
@@ -886,7 +886,7 @@ l79d44:
                 tl[0] = d->f4;
                 s54 = 1;
             } else {
-                s54 = func_02066dc8(tl, 0xc);
+                s54 = UnitList_CollectUnitsWithUnsetTilePosition(tl, 0xc);
                 if (func_020474c0(id) != 0) {
                     Mem_Free(sc8);
                     func_02090140(&q.q135, &q.q134);

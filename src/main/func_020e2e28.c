@@ -73,7 +73,7 @@ extern void func_020e9060(void *a, void *b, void *c, void *d, void *e);
 extern void func_020ea920(void *a, void *b);
 extern void *func_020e8d64(void *a, s32 b);
 extern void func_02098690(Buf *b);
-extern void func_020ea634(void *a, void *b, u32 c, u32 d, s32 e, s32 f);
+extern void Text_SetLineListEntry(void *a, void *b, u32 c, u32 d, s32 e, s32 f);
 extern void func_020ea770(void *a, void *b, s32 c, s32 d);
 extern T *Task_Create(s32 a, void *f, s32 b, s32 c);
 extern void func_020e2d98(void);
@@ -126,7 +126,7 @@ void func_020e2e28(O *o)
             if (r8 != 0) {
                 if (o->e[i].id == 0xfffe) {
                     func_02098690(&buf);
-                    func_020ea634(o->fdc, r8, buf.b, buf.c, 0, buf.a);
+                    Text_SetLineListEntry(o->fdc, r8, buf.b, buf.c, 0, buf.a);
                 } else {
                     func_020ea770(o->fdc, r8, o->e[i].id, 0);
                 }

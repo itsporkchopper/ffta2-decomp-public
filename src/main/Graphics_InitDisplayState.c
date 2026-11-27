@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_020210b4(u32 a);
+extern void Graphics_ConfigureDisplayLayout(u32 a);
 extern void G3X_Init(void);
 extern void G3X_SetFog(u32 a, u32 b, u32 c, u32 d);
 extern void G3X_SetClearColor(u32 a, u32 b, u32 c, u32 d, u32 e);
@@ -10,7 +10,7 @@ extern void G3i_PerspectiveW_(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u
 void Graphics_InitDisplayState(void)
 {
     *(vu16 *)0x04000304 &= ~0x8000;
-    func_020210b4(0);
+    Graphics_ConfigureDisplayLayout(0);
     G3X_Init();
     *(vu16 *)0x04000060 = (*(vu16 *)0x04000060 & 0xffffcffd) | 2;
     *(vu16 *)0x04000060 = (*(vu16 *)0x04000060 & ~0x3000) | 0x10;

@@ -1,13 +1,13 @@
 #include "types.h"
 
-extern void func_02106ae0(u32 a, s32 b);
+extern void ItemMenu_ReleaseListResources(u32 a, s32 b);
 extern void func_0210a5b8(void);
 extern void Overlay_UnloadCurrent(void);
 extern void func_02093d0c(s32 a);
 
 void func_0210a300(u8 *self)
 {
-    func_02106ae0((u32)self, 0);
+    ItemMenu_ReleaseListResources((u32)self, 0);
     func_0210a5b8();
     Overlay_UnloadCurrent();
     func_02093d0c(5);

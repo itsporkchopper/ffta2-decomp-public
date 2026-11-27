@@ -15,7 +15,7 @@ extern u8 gAuctionGaugePalettePath[], gAuctionScriptEntryEmptyArgFormatStorage[]
 
 extern s32 FileEntry_AreAllDone(void);
 extern void FileEntry_SetReadChunkSize(s32 a);
-extern void func_020210b4(s32 a);
+extern void Graphics_ConfigureDisplayLayout(s32 a);
 extern void GraphicsHeap_Init(s32 a);
 extern void func_020838e4(s32 a);
 extern void func_02026454(void);
@@ -94,7 +94,7 @@ void Auction_InitializeRuntimeResources(u8 *self)
     data_021318a4 = 1;
     WAIT(FileEntry_AreAllDone());
     FileEntry_SetReadChunkSize(0x40000);
-    func_020210b4(7);
+    Graphics_ConfigureDisplayLayout(7);
     GraphicsHeap_Init(5);
     func_020838e4(5);
     func_02026454();

@@ -5,12 +5,12 @@ typedef struct O {
     u8 pad2[0x100]; u32 f11c; u8 pad3[0x28]; u32 f148;
 } O;
 typedef struct F { u32 pad : 6; u32 b6 : 1; } F;
-extern O *func_0204c124(void);
+extern O *TextObject_CreateFromParameters(void);
 extern u32 Text_AllocAndBuildGlyphUpload(u32 a, u32 *b, u32 c, u32 d);
 
 s32 func_0204c7f0(O *a)
 {
-    O *o = func_0204c124();
+    O *o = TextObject_CreateFromParameters();
     u32 r;
     if (((F *)&o->f148)->b6 == 0) {
         r = Text_AllocAndBuildGlyphUpload(o->f11c, &o->f14, a->f148, 1);

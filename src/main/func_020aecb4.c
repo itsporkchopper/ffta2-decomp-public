@@ -14,7 +14,7 @@ extern void Bg_SetSubScroll(s32, s32, s32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void func_02098690(u32 *);
 extern void Msg_GetString(u32, u32 *, u32 *);
-extern u32 func_02056fb4(S *);
+extern u32 Obj_CreateTileText(S *);
 extern u32 G2S_GetBG0CharPtr(void);
 
 extern u32 G2S_GetBG2CharPtr(void);
@@ -80,7 +80,7 @@ void func_020aecb4(Ctx *c)
     A.f10 = 5;
     A.f18 = 3;
     A.f1c = 0;
-    h = func_02056fb4(&A);
+    h = Obj_CreateTileText(&A);
     Bg_SetSubScroll(2, 0, 0xc0);
     r8 = G2S_GetBG0CharPtr();
     MI_CpuCopy8(r8, G2S_GetBG2CharPtr(), 0x8000);
@@ -159,7 +159,7 @@ after:
     D.f10 = 5;
     D.f18 = 1;
     D.f1c = 0;
-    data_0211d2ac.fc = func_02056fb4(&D);
+    data_0211d2ac.fc = Obj_CreateTileText(&D);
     c->f0c(1);
     r4 = G2S_GetBG2ScrPtr();
     MI_CpuCopy8(r4, G2S_GetBG0ScrPtr(), 0x800);

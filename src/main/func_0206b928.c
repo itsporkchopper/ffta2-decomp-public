@@ -17,7 +17,7 @@ extern s32 UnitActor_GetOrCreateDefault(u8 *, s32);
 extern void UnitActor_SetVisible(s32, s32);
 extern void UnitActor_SetAlpha(s32, s32);
 extern void func_0206e544(s32, u32, s32, s32);
-extern void func_0206bcec(s32, s32);
+extern void Battle_ApplyWorkingEntryAnimations(s32, s32);
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 #pragma opt_common_subs off
@@ -73,7 +73,7 @@ b4: if (g[i] != 0 && (fl[i] != 0 || g[i] != Battle_GetContext()->f940[i])) {
     }
     i++;
 c4: if ((u32)i < 6) goto b4;
-    func_0206bcec(1, 1);
+    Battle_ApplyWorkingEntryAnimations(1, 1);
     i = 0;
     goto c5;
 b5: UnitActor_QueueFadeByUnit(*(s32 *)((u8 *)Battle_GetContext()->f940 + i * 4 + 0x18), 16, 0);

@@ -5,15 +5,15 @@ typedef struct { StaffRollSoundPlayerAccess *soundPlayer; u32 b; u32 c; u32 d; }
 typedef struct { u8 pad[8]; s32 state; } StaffRollTaskAccess;
 extern StaffRollContextAccess gStaffRoll;
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern void func_020210b4(s32 a);
+extern void Graphics_ConfigureDisplayLayout(s32 a);
 extern void GraphicsHeap_Init(s32 a);
 extern void func_020838e4(s32 a);
 extern void func_02088410(s32 a);
 extern void StaffRoll_LoadResources(void);
 extern void Sound_UnloadCommonBanks(s32 a);
-extern s32 func_020885bc(void);
+extern s32 Scene_PollSharedResourceLoads(void);
 extern void func_02026454(void);
-extern void func_02088ebc(s32 a);
+extern void Scene_StartRuntimeTasks(s32 a);
 extern u32 EventAudio_LoadMidi(s32 a);
 extern s32 SndPlayer_FinishArchiveLoad(u32 a);
 extern void StaffRoll_CreateWindow(void);
@@ -35,7 +35,7 @@ void StaffRoll_StateStep(StaffRollTaskAccess *self)
     switch (self->state) {
     case 3:
         MI_CpuFill8(context, 0, 0x10);
-        func_020210b4(6);
+        Graphics_ConfigureDisplayLayout(6);
         GraphicsHeap_Init(10);
         func_020838e4(10);
         func_02088410(10);
@@ -44,9 +44,9 @@ void StaffRoll_StateStep(StaffRollTaskAccess *self)
         self->state = 4;
         break;
     case 4:
-        if (func_020885bc() == 0) return;
+        if (Scene_PollSharedResourceLoads() == 0) return;
         func_02026454();
-        func_02088ebc(0);
+        Scene_StartRuntimeTasks(0);
         context->soundPlayer = (StaffRollSoundPlayerAccess *)EventAudio_LoadMidi(0x11);
         self->state = 5;
         break;

@@ -31,7 +31,7 @@ extern void func_020a19d0(s32 h, s32 n);
 extern void func_02053788(s32 w, void *buf);
 extern void *Mem_AllocSigned(s32 a, s32 b);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern void func_020e11dc(void *p, u16 id);
+extern void HelpWindow_FormatItemText(void *p, u16 id);
 extern s32 Text_GetSizeWithTerminator(void *p);
 extern void EventMessage_InitOwnedTextRecord(void *a, s32 b, s32 c, void *d);
 extern void Mem_FreeThunk(void *p);
@@ -62,7 +62,7 @@ void func_020e1708(P *p)
         func_0205384c(w);
         r5 = Mem_AllocSigned(5, 0xc8);
         MI_CpuFill8(r5, 0, 0xc8);
-        func_020e11dc(r5, p->f0);
+        HelpWindow_FormatItemText(r5, p->f0);
         EventMessage_InitOwnedTextRecord(r5, Text_GetSizeWithTerminator(r5), 0, buf);
         func_020a19d0(data_0211e0ec.h, 0x3200);
         func_02053788(data_0211e0ec.w, buf);

@@ -7,7 +7,7 @@ typedef struct {
 extern void Mem_Free(void *p);
 extern E *List_Remove(E *a, E *b);
 extern void SpriteResource_ReleaseAnimation(void *p, s32 v);
-extern void func_0203cafc(void *p);
+extern void SpriteResource_FreeReadRequests(void *p);
 void SpriteResource_FreeCache(C *p)
 {
     E *e;
@@ -25,5 +25,5 @@ b2:
 c2:
     v = p->f3dc0;
     if (v != 0) goto b2;
-    func_0203cafc(p->f3dd0);
+    SpriteResource_FreeReadRequests(p->f3dd0);
 }

@@ -46,7 +46,7 @@ extern void func_020e639c(void);
 extern u32 func_020f67f8(u32);
 extern u32 MenuWidget_IsReady(u32);
 extern u32 func_ov007_0213dca8(u32, void *);
-extern void func_ov007_0213d7f8(u32, void *);
+extern void MenuWidget_CopyListSelectionSnapshot(u32, void *);
 extern u32 func_ov007_0213db68(u32);
 extern void func_ov007_0213db9c(u32, s32);
 extern void func_ov007_0213dbe4(u32, void *);
@@ -156,7 +156,7 @@ s32 func_020f795c(Sx *self)
         data_02131b7c.q->b3 = l.tc.a;
         data_02131b7c.q->b2 = l.tc.b;
         data_02131b7c.q->h4 = l.tc.h;
-        func_ov007_0213d7f8(*(u32 *)((u8 *)self + 0xd0), (u8 *)data_02131b7c.q + 0x436);
+        MenuWidget_CopyListSelectionSnapshot(*(u32 *)((u8 *)self + 0xd0), (u8 *)data_02131b7c.q + 0x436);
         if (data_02131b7c.q->b3 == 1) {
             data_02131b7c.q->f454 = (u8 *)data_02131b7c.q + 0x436;
         } else {

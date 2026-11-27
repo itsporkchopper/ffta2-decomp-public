@@ -26,7 +26,7 @@ typedef struct {
 extern s32 EfxElement_InitializeCommonState(void);
 extern void func_02040f7c(S *s);
 extern s32 DualScreen3D_IsEnabled(void);
-extern void func_0204a874(s32 a);
+extern void Graphics_SetHBlankEffectsEnabled(s32 a);
 
 s32 func_02040ee4(S *s)
 {
@@ -43,7 +43,7 @@ s32 func_02040ee4(S *s)
     s->f214 = 0;
     func_02040f7c(s);
     if (DualScreen3D_IsEnabled() != 0) {
-        func_0204a874(1);
+        Graphics_SetHBlankEffectsEnabled(1);
     }
     return 1;
 }

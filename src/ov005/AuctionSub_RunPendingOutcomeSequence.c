@@ -32,7 +32,7 @@ extern void SndPlayer_Start(s32, s32);
 extern void AuctionSub_SetWindowText(s32, s32);
 extern void Text_SetPrimaryArgument(s32);
 extern void Text_SetSecondaryArgument(s32);
-extern s32 func_0204bb00(u16, s32);
+extern s32 Text_LoadInlineItemIcon(u16, s32);
 extern void Inventory_AdjustQuantity(u16, s32);
 extern void Obj_ShowMessageAndWaitForClose(O *, s32, s32, s32, s32, s32, s32);
 extern void func_0204bce8(s32);
@@ -181,7 +181,7 @@ reward_body:
 reward_wait_body:
                     obj->cb(1);
 reward_wait_cond:
-                    if (func_0204bb00(h, 0) == 0) goto reward_wait_body;
+                    if (Text_LoadInlineItemIcon(h, 0) == 0) goto reward_wait_body;
                     Inventory_AdjustQuantity(h, 1);
                     Obj_ShowMessageAndWaitForClose(obj, 0xac35, 0x58, 0, 0, 0, 0);
                     func_0204bce8(0);
@@ -196,7 +196,7 @@ reward_cond:
 bonus_wait_body:
                 obj->cb(1);
 bonus_wait_cond:
-                if (func_0204bb00(h, 0) == 0) goto bonus_wait_body;
+                if (Text_LoadInlineItemIcon(h, 0) == 0) goto bonus_wait_body;
                 Inventory_AdjustQuantity(h, 1);
                 Obj_ShowMessageAndWaitForClose(obj, 0xac36, 0x58, 0, 0, 0, 0);
                 func_0204bce8(0);

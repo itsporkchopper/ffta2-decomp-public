@@ -6,7 +6,7 @@ extern void Unit_GetTilePosition(s32 a, u8 *b, u8 *c);
 extern void func_020a0798(s32 a);
 extern void MapCursor_SetTilePosition(s32 a, s32 b);
 extern u8 *Battle_GetContext(void);
-extern void func_02061540(u8 *p, s32 a, s32 b, u32 c);
+extern void Battle_MoveCameraToUnitAndWait(u8 *p, s32 a, s32 b, u32 c);
 s32 func_0206922c(void *self)
 {
     s32 a, b;
@@ -24,6 +24,6 @@ no:
     func_020a0798(0);
 done:
     g = Battle_GetContext();
-    func_02061540(g + 0x1b8 + 0x9c00, a, b, *(u32 *)(Battle_GetContext() + 0xc000 + 0x90c));
+    Battle_MoveCameraToUnitAndWait(g + 0x1b8 + 0x9c00, a, b, *(u32 *)(Battle_GetContext() + 0xc000 + 0x90c));
     return 2;
 }

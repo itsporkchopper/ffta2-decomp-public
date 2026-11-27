@@ -6,7 +6,7 @@ extern s32 Unit_GetProperty(s32 a, s32 b);
 extern s32 Unit_TestFlagSafe(s32 a, s32 b);
 extern s32 BitArray_Test(s32 a, s32 b);
 extern void BitArray_Set(s32 a, s32 b, s32 c);
-extern void func_0206ece0(void);
+extern void UnitActorManager_ShowAllActorsOpaque(void);
 
 static inline s32 z(s32 a) { return Unit_GetProperty(a, 6) == 0; }
 
@@ -35,5 +35,5 @@ next:
     p += 0x48;
 cond:
     if (i < 0x12) goto body;
-    func_0206ece0();
+    UnitActorManager_ShowAllActorsOpaque();
 }

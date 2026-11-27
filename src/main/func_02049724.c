@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 p[0xc]; void (*f)(u32); } O;
 typedef struct N { struct N *next; u8 p0[0xc]; u32 f10; u32 f14; u8 p1[4]; u8 type; } N;
-extern void func_02049b38(u32 a, u32 b, O *o);
+extern void Obj_RunDismissibleMessagePrompt(u32 a, u32 b, O *o);
 extern void Text_SetPrimaryArgument(u32 a);
 extern void func_020e0fa0(u32 a, u32 b);
 extern s32 func_020e0ff4(void);
@@ -19,15 +19,15 @@ void func_02049724(N *n, O *o)
 body:
     switch (n->type) {
     case 4:
-        func_02049b38(0x90cf, 6, o);
+        Obj_RunDismissibleMessagePrompt(0x90cf, 6, o);
         break;
     case 0:
         Text_SetPrimaryArgument(*(u16 *)((u8 *)n + 0x10));
-        func_02049b38(0x9098, 5, o);
+        Obj_RunDismissibleMessagePrompt(0x9098, 5, o);
         break;
     case 1:
         Text_SetPrimaryArgument(*(u16 *)((u8 *)n + 0x10));
-        func_02049b38(0x9099, 5, o);
+        Obj_RunDismissibleMessagePrompt(0x9099, 5, o);
         break;
     case 2: {
         u32 i;
@@ -51,13 +51,13 @@ body:
     }
     case 5:
         Text_SetPrimaryArgument(*(u16 *)((u8 *)n + 0x10));
-        func_02049b38(0x90ce, 5, o);
+        Obj_RunDismissibleMessagePrompt(0x90ce, 5, o);
         break;
     case 6:
-        func_02049b38(0x90e5, 5, o);
+        Obj_RunDismissibleMessagePrompt(0x90e5, 5, o);
         break;
     case 7:
-        func_02049b38(0x90e4, 5, o);
+        Obj_RunDismissibleMessagePrompt(0x90e4, 5, o);
         break;
     case 8: {
         u32 a, b, i;
@@ -72,7 +72,7 @@ body:
     c8: if (Battle_GetCameraMoveState() != 0) goto l8;
         func_02049578(n->f10, o);
         Text_SetPrimaryArgument(*(u16 *)((u8 *)n + 0x14));
-        func_02049b38(0x90e6, 5, o);
+        Obj_RunDismissibleMessagePrompt(0x90e6, 5, o);
         UnitActor_QueueStateAnimationByUnit(Battle_GetContext() + 0x9db8, n->f10, 0);
         i = 1;
         goto d8;
@@ -82,7 +82,7 @@ body:
     }
     case 9:
         Text_SetPrimaryArgument(*(u16 *)((u8 *)n + 0x10));
-        func_02049b38(0x90e7, 5, o);
+        Obj_RunDismissibleMessagePrompt(0x90e7, 5, o);
         break;
     }
     n = n->next;

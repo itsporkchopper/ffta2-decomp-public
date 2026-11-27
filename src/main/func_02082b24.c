@@ -36,7 +36,7 @@ extern s32 func_020adbe4(void);
 extern void func_020ad2dc(u32 *, u32, u32);
 extern void Unit_RemoveFromBattle(u32);
 extern void func_02062034(void);
-extern void func_0206eb8c(u32);
+extern void UnitActor_CopyDirectionAndPlacementToBattleSlot(u32);
 extern void func_02082388(u8 *, T *, u32, u32, u32);
 extern const u8 gBattleCrideOffScriptPath[];
 extern const u8 gBattleCrideScriptPath[];
@@ -126,6 +126,6 @@ c3:
         Unit_RemoveFromBattle(d);
         func_02062034();
     }
-    func_0206eb8c(r8);
+    UnitActor_CopyDirectionAndPlacementToBattleSlot(r8);
     func_02082388(self, r9, 0, 0, 0);
 }

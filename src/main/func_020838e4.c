@@ -2,7 +2,7 @@
 extern void func_02084398(s32);
 extern void Bg_EnableAllSubScroll(void);
 extern void func_0204bed4(void);
-extern void func_02053260(void);
+extern void Obj_InitializeListStorage(void);
 extern s32 Scene_GetSubmode(void);
 extern void Msg_LoadGroup();
 extern void func_020e1010(void);
@@ -13,7 +13,7 @@ void func_020838e4(s32 r4)
     func_02084398(r4);
     Bg_EnableAllSubScroll();
     func_0204bed4();
-    func_02053260();
+    Obj_InitializeListStorage();
     switch (r4) {
     case 9:
         Msg_LoadGroup(8, 0x34, 1);

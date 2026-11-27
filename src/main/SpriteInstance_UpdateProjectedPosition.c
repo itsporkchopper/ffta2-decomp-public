@@ -11,7 +11,7 @@ typedef struct {
 
 extern s16 data_02119aa4[];
 extern s16 data_02119aa6[];
-extern s16 func_0209235c(s32 a, s32 b);
+extern s16 Map_GetSurfaceHeightAtWorldPosition(s32 a, s32 b);
 extern void Map_ProjectWorldPositionVector(void *dst, void *src);
 extern s32 func_0208fb5c(void *v);
 
@@ -44,7 +44,7 @@ void SpriteInstance_UpdateProjectedPosition(u8 *animation, L *instance)
             l.v1c.x = instance->worldPosition.x;
             l.v1c.z = instance->worldPosition.z;
             l.v10 = instance->worldPosition;
-            l.v1c.y = func_0209235c(instance->worldPosition.x, instance->worldPosition.z);
+            l.v1c.y = Map_GetSurfaceHeightAtWorldPosition(instance->worldPosition.x, instance->worldPosition.z);
             if (((volatile V *)&l.v1c)->y > instance->worldPosition.y || *(u16 *)(animation + 0x148) == 0x129) {
                 if (*(u16 *)(animation + 0x148) != 0x64) {
                     l.v1c.y = ((volatile V *)&l.v1c)->y - 0x10;
@@ -63,7 +63,7 @@ void SpriteInstance_UpdateProjectedPosition(u8 *animation, L *instance)
         } else {
             l.v1c.x = instance->worldPosition.x;
             l.v1c.z = instance->worldPosition.z;
-            l.v1c.y = func_0209235c(instance->worldPosition.x, instance->worldPosition.z);
+            l.v1c.y = Map_GetSurfaceHeightAtWorldPosition(instance->worldPosition.x, instance->worldPosition.z);
             if (l.v1c.y < instance->worldPosition.y) {
                 l.v1c.y = instance->worldPosition.y;
             }

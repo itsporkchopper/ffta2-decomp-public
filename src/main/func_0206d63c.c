@@ -3,7 +3,7 @@ extern u8 *Battle_GetContext(void);
 extern void *func_020fadf0(void *);
 extern s32 BattleMapObject_GetTileData(void *);
 extern void *func_020fadf8(void *);
-extern void func_020face4(void *, void *);
+extern void BattleMapObject_UnlinkEntry(void *, void *);
 void func_0206d63c(s32 a)
 {
     s32 t;
@@ -12,7 +12,7 @@ void func_0206d63c(s32 a)
 body:
     t = BattleMapObject_GetTileData(p);
     if (t == a) {
-        func_020face4(Battle_GetContext() + 0x328 + 0xc400, p);
+        BattleMapObject_UnlinkEntry(Battle_GetContext() + 0x328 + 0xc400, p);
         return;
     }
     p = func_020fadf8(p);

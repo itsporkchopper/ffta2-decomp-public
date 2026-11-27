@@ -18,7 +18,7 @@ extern void BattleVisual_RunActionAnimationEffects(ActionPresentationContextAcce
 extern s32 UnitActor_AreAllQueuesEmpty(s32);
 extern void func_0207c410(void *);
 extern void BattleVisual_QueueAnimationAndWaitForQueues(ActionPresentationContextAccess *, ActionPresentationInputAccess *);
-extern void func_0206dbec(void);
+extern void Battle_ClearArrowFrameAndInstances(void);
 extern s32 func_0206ef30(void);
 extern void func_0206ed84(void);
 extern void BattleVisual_PruneActorAnimationCaches(void);
@@ -62,7 +62,7 @@ void BattleVisual_RunActionPresentation(ActionPresentationContextAccess *battleC
     } while (queuesEmpty == 0);
     func_0207c410(&workspace.resourceStorage[0xc]);
     BattleVisual_QueueAnimationAndWaitForQueues(battleContext, actionContext);
-    func_0206dbec();
+    Battle_ClearArrowFrameAndInstances();
     do {
         do {
             battleContext->task->yield(1);

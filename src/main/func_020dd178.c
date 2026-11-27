@@ -20,7 +20,7 @@ typedef struct {
 
 extern G gUiWindows;
 
-extern u32 func_020a4990(u32 id);
+extern u32 UiTexture_FindFaceForUnit(u32 id);
 extern u32 func_020a48b0(u32 id);
 extern u32 func_020a48ec(u32 a, s32 b);
 
@@ -39,7 +39,7 @@ u32 func_020dd178(u32 id, u32 *out)
     if (gUiWindows.f24 == 0) {
         return 0;
     }
-    h = func_020a4990(id);
+    h = UiTexture_FindFaceForUnit(id);
     if (h != 0) {
         i = 0;
         goto c1;

@@ -50,7 +50,7 @@ extern u8 gSaveMenuBackupLockId[];
 extern s32 SaveMenu_GetRememberedSlotIndex(void);
 extern s32 SaveMenu_GetMode(void);
 extern s32 SaveMenu_SelectSlot(C *c, s32 a, s32 b);
-extern s32 func_0201e554(void *, u32, u32, u32, u32, u32);
+extern s32 Obj_RunMessagePromptAndCompareChoice(void *, u32, u32, u32, u32, u32);
 extern s32 func_0210d52c(C *c, void *buf, void *p);
 extern void func_0210dd04(C *c, u32 a);
 extern s32 SaveMenu_GetLatestDirectoryIndex(void *buf);
@@ -112,7 +112,7 @@ u32 SaveMenu_WriteSlot(C *c)
             x = SaveMenu_FindSlotPayloadIndex(b, idx);
             if (x >= 0) {
                 Text_SetPrimaryArgument(idx + 1);
-                if (func_0201e554(c, 0xcb85, 0x40, 0, 0, 0) != 0) {
+                if (Obj_RunMessagePromptAndCompareChoice(c, 0xcb85, 0x40, 0, 0, 0) != 0) {
                     continue;
                 }
                 c->cb(8);

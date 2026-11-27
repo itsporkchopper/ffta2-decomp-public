@@ -21,7 +21,7 @@ extern const char data_0211c614[];
 extern const char data_0211c61c[];
 extern const char data_0211c620[];
 extern const char data_0211c624[];
-extern void func_020700dc(s32);
+extern void BattleCalc_AcquireRuntime(s32);
 extern s32 func_020701f8(s32);
 extern void BattleCalc_Release(s32);
 extern void Sound_PlayBattleEffect(s32);
@@ -80,7 +80,7 @@ s32 func_0206a9d4(void *self)
     s32 tmp;
     ScriptVm_ReadArguments(self, data_0211c614, &a, &cmd);
     done = 0;
-    func_020700dc(Battle_GetContext() + 0x6c + 0xc400);
+    BattleCalc_AcquireRuntime(Battle_GetContext() + 0x6c + 0xc400);
     for (;;) {
         if (func_020701f8(Battle_GetContext() + 0x6c + 0xc400) != 0) break;
         (*(T **)(Battle_GetContext() + 0xc90c))->f0c(1);

@@ -17,7 +17,7 @@ extern void func_020b3be0(u32 a, u32 b, u32 c, u32 d);
 extern void UiObj_SetRect(u8 *p, s32 a, s32 b, u32 c, u32 d);
 extern void UiObj_ConfigureTransitions(u8 *p, Tbl *t);
 extern void UiObj_ShowTree(u8 *p);
-extern void func_020e6524(Tg *a, u32 b, u32 c);
+extern void UiElement_ApplyStoredImageListAttributes(Tg *a, u32 b, u32 c);
 extern void UiObj_HideTree(u8 *p);
 extern void UiObj_Destroy(u8 *p);
 extern void UiObj_CallHandler(u32 a);
@@ -74,7 +74,7 @@ s32 MenuWidget_HandleMaskedIconListMessage(u8 *p, s32 *m)
         if (g != 0) {
             *(u32 *)((u8 *)g + 0x70) = 0x9470;
         }
-        func_020e6524(g, 1, 5);
+        UiElement_ApplyStoredImageListAttributes(g, 1, 5);
         break;
     }
     case 5:

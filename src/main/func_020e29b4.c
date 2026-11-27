@@ -12,7 +12,7 @@ typedef struct {
     u16 fb4;
 } O;
 
-extern void func_020e2948(O *o);
+extern void UiWindow_StartLoadedMessageRequest(O *o);
 extern s32 UiObj_ShowTree(void *o);
 
 s32 func_020e29b4(O *o)
@@ -24,7 +24,7 @@ s32 func_020e29b4(O *o)
     if (((s32)(o->fa8 << 23) >> 31) == 0) {
         o->fa8 |= 0x80;
     } else {
-        func_020e2948(o);
+        UiWindow_StartLoadedMessageRequest(o);
     }
     if (o != 0) {
         o->f78_7 = 0;

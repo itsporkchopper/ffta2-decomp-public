@@ -19,7 +19,7 @@ extern void func_020e086c(u32 a);
 extern void Sound_PlayMenuEffect(s32 a);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_020e167c(s32 a);
-extern void func_020e1494(void *p);
+extern void HelpWindow_CreateFromRequest(void *p);
 extern void HelpWindow_RequestClose(void);
 extern void func_020e1708(void *p);
 
@@ -45,7 +45,7 @@ s32 func_020bf5e8(u8 *s, s32 n)
                 p.f = 1;
                 p.c = -16;
                 func_020e167c(1);
-                func_020e1494(&p);
+                HelpWindow_CreateFromRequest(&p);
                 *(u16 *)(s + 0x7d8) = v;
                 return 3;
             }

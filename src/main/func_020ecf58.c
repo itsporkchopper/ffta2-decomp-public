@@ -14,8 +14,8 @@ extern s32 func_0205d368(u8 *buf, s32 w, u32 a, u32 b);
 extern s32 func_02065d94(s32 w);
 extern s32 func_02065fb4(s32 w);
 extern u32 Unit_GetProperty(s32 w, s32 id);
-extern s32 func_02092234(s16 *a, s16 *b, s16 *c, u32 d, u32 e);
-extern s16 func_0209235c(s32 a, s32 b);
+extern s32 Map_GetTileSurfaceWorldPosition(s16 *a, s16 *b, s16 *c, u32 d, u32 e);
+extern s16 Map_GetSurfaceHeightAtWorldPosition(s32 a, s32 b);
 extern s32 VEC_Distance(V *a, V *b);
 extern void Rect_Union(s32 *o, s32 *a, s32 *b);
 extern s32 Unit_TestFlagSafe(s32 w, s32 id);
@@ -101,14 +101,14 @@ loop:
         u32 q1, q2;
         q1 = Unit_GetBattleSlotProperty(w, 0x2e);
         q2 = Unit_GetBattleSlotProperty(w, 0x2f);
-        func_02092234(&sa[2], &sa[1], &sa[0], q1 & 0xff, q2 & 0xff);
+        Map_GetTileSurfaceWorldPosition(&sa[2], &sa[1], &sa[0], q1 & 0xff, q2 & 0xff);
     }
     bound += sa[1] << 12;
     R.x = sa[2] << 12;
     R.z = sa[0] << 12;
     R.y = 0;
 after:
-    dist = func_0209235c((s16)(P.x >> 12), (s16)(P.z >> 12));
+    dist = Map_GetSurfaceHeightAtWorldPosition((s16)(P.x >> 12), (s16)(P.z >> 12));
     if (P.y <= dist << 12) {
         *f = 0;
         *e = P;
@@ -138,7 +138,7 @@ after:
         if (VEC_Distance(&T, &R) < lim + 0x4000) *g = 1;
         goto next;
     }
-    func_02092234(&sb[2], &sb[1], &sb[0], buf[0], buf[1]);
+    Map_GetTileSurfaceWorldPosition(&sb[2], &sb[1], &sb[0], buf[0], buf[1]);
     Q[1] = sb[2];
     Q[0] = sb[2];
     Q[3] = sb[0];
@@ -146,7 +146,7 @@ after:
     i = 1;
     goto c1;
 b1:
-    func_02092234(&sb[2], &sb[1], &sb[0], buf[i * 2], ((u8 (*)[2])(buf + 1))[i][0]);
+    Map_GetTileSurfaceWorldPosition(&sb[2], &sb[1], &sb[0], buf[i * 2], ((u8 (*)[2])(buf + 1))[i][0]);
     Q2[1] = sb[2];
     Q2[0] = sb[2];
     Q2[3] = sb[0];
@@ -166,7 +166,7 @@ c1:
     i = 1;
     goto c2;
 b2:
-    func_02092234(&sb[2], &sb[1], &sb[0], buf[i * 2], ((u8 (*)[2])(buf + 1))[i][0]);
+    Map_GetTileSurfaceWorldPosition(&sb[2], &sb[1], &sb[0], buf[i * 2], ((u8 (*)[2])(buf + 1))[i][0]);
     i++;
 c2:
     if (i < n) goto b2;

@@ -12,7 +12,7 @@ extern void func_02044158(u8 *x, u8 *y);
 extern Q *UnitActorManager_FindActorCoveringTile(s32 a, s32 x, s32 y);
 extern void func_020479fc(s32 a, s32 b);
 extern s32 func_020adb74(void);
-extern void func_02061b44(s32 a, s32 b, s32 c);
+extern void Battle_PositionCursorAtUnit(s32 a, s32 b, s32 c);
 extern void func_020ac718(s32 a);
 extern s32 Unit_GetProperty(s32 a, s32 b);
 
@@ -43,7 +43,7 @@ s32 func_02061bdc(s32 a, s32 b, s32 c, s32 unused, s32 d)
         return b;
     }
     if (b == 0) {
-        func_02061b44(a, func_020adb74(), 1);
+        Battle_PositionCursorAtUnit(a, func_020adb74(), 1);
         return c;
     }
     if (k1 & 0x200) r = 1;
@@ -53,7 +53,7 @@ s32 func_02061bdc(s32 a, s32 b, s32 c, s32 unused, s32 d)
     func_020ac718(r);
     r = func_020adb74();
     if (b != r) {
-        if (!chk(r)) func_02061b44(a, r, 0);
+        if (!chk(r)) Battle_PositionCursorAtUnit(a, r, 0);
     }
     return r;
 }

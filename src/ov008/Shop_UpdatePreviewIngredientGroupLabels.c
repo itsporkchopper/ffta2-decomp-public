@@ -12,7 +12,7 @@ extern u32 gShopPreviewGroupLabelObjectIds[];
 extern s16 gShopPreviewGroupLabelRightX[];
 extern s16 gShopPreviewIngredientLayoutParams[];
 
-extern s32 func_02085498(u32 id, u32 b);
+extern s32 Msg_MeasureMaxLineWidth(u32 id, u32 b);
 extern void MenuText_UpdateCachedMessage(void *a, u32 b, s32 c, s32 d, u32 e, void *f, u32 g);
 extern void Obj_DestroyById(void *p);
 
@@ -27,7 +27,7 @@ void Shop_UpdatePreviewIngredientGroupLabels(void)
     goto c1;
 b1:
     id = (u16)(gShopPreviewIngredientDisplayCodes[i] + 0x4687);
-    r = func_02085498(id, 0);
+    r = Msg_MeasureMaxLineWidth(id, 0);
     r = (s16)(gShopPreviewGroupLabelRightX[0] - r);
     MenuText_UpdateCachedMessage(&gShopPreviewGroupLabelObjectIds[i], id, r, gShopPreviewIngredientLayoutParams[i], 1, &gShopPreviewTextMessageIdCache[i], 0);
     i++;

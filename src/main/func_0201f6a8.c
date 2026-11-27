@@ -24,7 +24,7 @@ extern u32 data_021276f4;
 
 extern s32 func_0201f7e4(const u8 *p);
 extern E *Mem_AllocFromHeap(u32 a, s32 b, u32 c, s32 d);
-extern void func_0201f814(const u8 *p, E *e, s32 n);
+extern void FileEntry_ReadFileBlocking(const u8 *p, E *e, s32 n);
 extern void FS_OpenFile(u8 *p, const u8 *q);
 
 void func_0201f6a8(void)
@@ -39,13 +39,13 @@ void func_0201f6a8(void)
     f = n < 0 ? 0 : (m = n, 1);
     if (m < 0) m = -m;
     data_02126e30 = Mem_AllocFromHeap(0, m, 1, f);
-    func_0201f814(data_0211be2c, data_02126e30, n);
+    FileEntry_ReadFileBlocking(data_0211be2c, data_02126e30, n);
     n = func_0201f7e4(data_0211be3c);
     m = n;
     f = n < 0 ? 0 : (m = n, 1);
     if (m < 0) m = -m;
     data_02126e2c = Mem_AllocFromHeap(0, m, 1, f);
-    func_0201f814(data_0211be54, data_02126e2c, n);
+    FileEntry_ReadFileBlocking(data_0211be54, data_02126e2c, n);
     data_02126194.f4 = data_02126e30->a;
     FS_OpenFile(data_0212619c, data_0211be6c);
     i = 0;

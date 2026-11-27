@@ -30,11 +30,11 @@ extern s32 Map_IsViewMoving(void);
 extern void MapView_UpdateMove(void *, s16 *, s16 *);
 extern void MapView_SetPosition(void *, s32, s32);
 extern void func_0208c564(void *, void *);
-extern s32 func_0208c608(void *);
+extern s32 Map_StepViewScaleInterpolation(void *);
 extern void Mem_Free(void *);
 extern void func_020d5f44(void);
 extern void func_020d5d08(void);
-extern void func_0208c048(void);
+extern void Map_ResetViewAndRenderState(void);
 extern void Map_ReleaseContext(void);
 
 static inline void fr(void *p) { if (p) Mem_Free(p); }
@@ -64,7 +64,7 @@ void func_0208f29c(void)
         if (gMapControl->f4c.b1 != 0) {
             gMapControl->f4c.b1 = 0;
         } else if (gMapControl->f4c.b3 != 0) {
-            if (func_0208c608(gMapControl->fa8) != 0) gMapControl->f4c.b3 = 0;
+            if (Map_StepViewScaleInterpolation(gMapControl->fa8) != 0) gMapControl->f4c.b3 = 0;
         }
         gMapControl->f12++;
         if (gMapControl->f12 >= 0x38) gMapControl->f12 = 0;
@@ -78,7 +78,7 @@ void func_0208f29c(void)
         if (gMapControl->f190 != 0) { fr(gMapControl->f190); gMapControl->f190 = 0; }
         if (gMapControl->f194 != 0) { fr(gMapControl->f194); gMapControl->f194 = 0; }
         if (gMapControl->f184 != 0) { fr(gMapControl->f184); gMapControl->f184 = 0; }
-        func_0208c048();
+        Map_ResetViewAndRenderState();
         gMapControl->f0 = 2;
         if (gMapControl->fl.b1 != 0) Map_ReleaseContext();
         break;

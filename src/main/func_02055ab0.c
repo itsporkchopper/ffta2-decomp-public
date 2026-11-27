@@ -85,7 +85,7 @@ extern s32 UiTexture_GetPaletteAddress(R *r, s32 v);
 extern void Obj_SetUpdateEnabled(O *o, s32 v);
 extern void Obj_SetDrawEnabled(O *o, s32 v);
 extern void DList_Append(O *o, L *l);
-extern void func_02051794(O *o, u8 *b, P2 c);
+extern void Obj_BuildListTextRows(O *o, u8 *b, P2 c);
 extern s32 func_0204c7f0(W *w);
 extern void func_02052f38(O *o, s32 v);
 #define LB(n, v) v = 0; goto c##n; b##n:
@@ -355,7 +355,7 @@ cj:
         o->b699 = o->b16 - 0x11;
     }
     gObjManager.list->id++;
-    func_02051794(o, b, a->f2c);
+    Obj_BuildListTextRows(o, b, a->f2c);
     if (o->f67c == 2 && a->f34 != 0) {
         W w;
         MI_CpuFill8(&w, 0, 0x160);

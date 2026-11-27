@@ -11,7 +11,7 @@ extern s32 abs();
 extern s32 func_02092834();
 extern s32 func_02042ae0();
 extern s32 func_02092820();
-extern void func_02090384(void *, u8, u8);
+extern void Map_GetTileInfo(void *, u8, u8);
 static inline BOOL is2(S *s) { return ((volatile S *)s)->b1 == 2; }
 static inline BOOL bit(void *h, s32 m) { return (Unit_GetProperty(h, 8) & m) != 0; }
 BOOL func_020928bc(B *a, B *b, s32 c, s32 d, s32 x, s32 y, S *s, u32 fl)
@@ -62,7 +62,7 @@ BOOL func_020928bc(B *a, B *b, s32 c, s32 d, s32 x, s32 y, S *s, u32 fl)
         if ((u32)k < (u32)abs(sb - sa)) return 0;
         c += dx >> 1;
         k = d + (dy >> 1);
-        func_02090384(&loc, c, k);
+        Map_GetTileInfo(&loc, c, k);
         if (loc.valid == 0) return 0;
         if (loc.flags & 8) return 0;
         h = func_020428e0(s, &loc);

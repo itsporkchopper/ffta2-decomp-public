@@ -1,6 +1,6 @@
 #include "types.h"
 extern u32 Unit_GetProperty(u32, u32);
-extern void func_0206eb8c();
+extern void UnitActor_CopyDirectionAndPlacementToBattleSlot();
 static inline BOOL z6(u32 a) { return Unit_GetProperty(a, 6) == 0; }
 static inline BOOL m8(u32 a, u32 m) { return (Unit_GetProperty(a, 8) & m) != 0; }
 void func_02094ab8(u32 a)
@@ -12,5 +12,5 @@ void func_02094ab8(u32 a)
         if (m8(a, 0x80)) n = 1;
     }
     if (n) return;
-    func_0206eb8c(a);
+    UnitActor_CopyDirectionAndPlacementToBattleSlot(a);
 }

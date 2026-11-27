@@ -33,7 +33,7 @@ typedef struct {
     u8 bb;
 } P;
 
-extern s32 func_02090384(void *, u32, u32);
+extern s32 Map_GetTileInfo(void *, u32, u32);
 extern s32 func_02042ae0(P *, P *, s8, s8);
 
 static inline s32 is2(P *p)
@@ -54,8 +54,8 @@ s32 func_020429d8(s32 a, s32 b, s32 c, s32 d, P *p)
     }
     dx = x1 - x0;
     dy = y1 - y0;
-    func_02090384(&q0, (u8)x0, (u8)y0);
-    func_02090384(&q1, (u8)x1, (u8)y1);
+    Map_GetTileInfo(&q0, (u8)x0, (u8)y0);
+    Map_GetTileInfo(&q1, (u8)x1, (u8)y1);
     if (is2(p) != 0) {
         if (q0.fl & 2) {
             q0.b1 -= 1;

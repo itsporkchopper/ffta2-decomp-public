@@ -27,7 +27,7 @@ extern void Bg_ConfigureSubLayout(s32);
 extern void func_020ab9d0(void);
 extern void func_020ab9e0(void);
 extern void func_020aba4c(void);
-extern void func_020aba5c(void);
+extern void MenuTransition_RestoreMenuAfterItemView(void);
 extern void func_020abad0(void);
 extern s32 func_020abb44(void);
 extern s32 func_020ebcf8(void);
@@ -77,7 +77,7 @@ c3:
         WAIT_Z(ItemInfo_IsReady);
         break;
     case 3:
-        func_020aba5c();
+        MenuTransition_RestoreMenuAfterItemView();
         WAIT_Z(func_020abb44);
         break;
     case 4:

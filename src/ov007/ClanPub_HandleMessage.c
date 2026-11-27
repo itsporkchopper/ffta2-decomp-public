@@ -52,7 +52,7 @@ extern void UiObj_ShowTree(ClanPubWindowAccess *a);
 extern void func_020f5b00(u32 a, void *b);
 extern void MenuWidget_SetResourceSource(u32 a);
 extern void MenuWidget_SetVariantSelector(u32 a);
-extern void func_02089360(void);
+extern void MapCursor_EnsureUpdateAndDrawTasks(void);
 extern void func_020893c0(void);
 extern u32 Task_Create(u32 a, void *b, u32 c, u32 d);
 extern void Task_Kill(u32 a);
@@ -97,7 +97,7 @@ u32 ClanPub_HandleMessage(ClanPubWindowAccess *window, ClanPubMessageAccess *mes
         UiObj_SetRect(window, 0, 0, 0x100, 0xc0);
         MenuWidget_SetResourceSource(2);
         MenuWidget_SetVariantSelector(0);
-        func_02089360();
+        MapCursor_EnsureUpdateAndDrawTasks();
         window->f2d8 = Task_Create(3, func_ov007_02132ff4, 0, 0xa4);
         window->f2dc = Task_Create(3, func_ov007_02133000, 0, 0xa4);
         gClanPubWindow = window;

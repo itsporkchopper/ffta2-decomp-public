@@ -60,7 +60,7 @@ extern void UiList_SetItemDrawCallback(void *, void *);
 extern u32 UiList_GetVisibleRowCount(void *);
 extern void *Mem_AllocByCategory(u32, u32);
 extern void MI_CpuFill8(void *, u32, u32);
-extern u32 func_020a5278(void *, u32, u32);
+extern u32 ItemIcon_CreateTextureStrip(void *, u32, u32);
 extern void UiImage_SetTexture(u32, u32);
 extern void UiList_InitHitRects(void *, void *, u32, u32);
 extern void UiObj_ConfigureTransitions(void *, void *);
@@ -149,7 +149,7 @@ s32 Shop_HandleSellItemListMessage(ShopSellListWindowAccess *window, u32 *messag
         rowIndex++;
     c1:
         if (rowIndex < window->visibleRowCount) goto b1;
-        window->rowIconTexture = func_020a5278(data_0211e1ec, window->visibleRowCount, 3);
+        window->rowIconTexture = ItemIcon_CreateTextureStrip(data_0211e1ec, window->visibleRowCount, 3);
         UiImage_SetTexture(window->iconImage, window->rowIconTexture);
         UiList_InitHitRects(window->list, window->subd0, 0xffff, 0);
         if (window->list != 0) {

@@ -10,7 +10,7 @@ extern void func_0210da34(u32 *h);
 extern void SaveData_ResumePlayTime(void);
 extern void SoftReset_ClearInhibit(s32);
 extern void func_0210dd04(T *t, u32 a);
-extern void func_020897c4(T *t, u32 a, u32 b);
+extern void Obj_ShowMessageAndWaitForAcknowledge(T *t, u32 a, u32 b);
 
 s32 func_02089b4c(T *t)
 {
@@ -27,7 +27,7 @@ s32 func_02089b4c(T *t)
     if (r != 0) {
         func_0210dd04(t, 0x90a7);
     } else {
-        func_020897c4(t, 0x90be, 0x48);
+        Obj_ShowMessageAndWaitForAcknowledge(t, 0x90be, 0x48);
     }
     return r;
 }

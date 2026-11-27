@@ -1,14 +1,14 @@
 #include "types.h"
 
-extern void func_020210b4(s32);
+extern void Graphics_ConfigureDisplayLayout(s32);
 extern void GraphicsHeap_Init(s32);
 extern void func_020838e4(s32);
 extern void SystemData_LoadTable(s32, s32);
 extern void Msg_LoadGroup(s32, s32, s32);
 extern void func_02088410(s32);
-extern s32 func_020885bc(void);
+extern s32 Scene_PollSharedResourceLoads(void);
 extern void func_02026454(void);
-extern void func_02088ebc(s32);
+extern void Scene_StartRuntimeTasks(s32);
 extern void func_02091b40(s32);
 extern void EventScript_CreateQueueTask(s32);
 extern void func_02093a8c(s32, s32, s32);
@@ -44,7 +44,7 @@ void func_ov012_02132fc0(u32 *self) {
     case 2:
         break;
     case 3:
-        func_020210b4(9);
+        Graphics_ConfigureDisplayLayout(9);
         GraphicsHeap_Init(7);
         func_020838e4(7);
         SystemData_LoadTable(0x2c, -1);
@@ -53,9 +53,9 @@ void func_ov012_02132fc0(u32 *self) {
         self[2] = 4;
         break;
     case 4:
-        if (func_020885bc() == 0) return;
+        if (Scene_PollSharedResourceLoads() == 0) return;
         func_02026454();
-        func_02088ebc(0);
+        Scene_StartRuntimeTasks(0);
         self[2] = 5;
         break;
     case 5:

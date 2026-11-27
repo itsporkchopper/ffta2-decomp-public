@@ -1,9 +1,9 @@
 #include "types.h"
 typedef struct { u8 x, y; } P;
-extern s32 func_02090384(void *out, u8 x, u8 y);
+extern s32 Map_GetTileInfo(void *out, u8 x, u8 y);
 extern void func_02090140(u8 *w, u8 *h);
 extern s32 func_020428e0(void *p, void *buf);
-extern s32 func_0209235c(s16 x, s16 y);
+extern s32 Map_GetSurfaceHeightAtWorldPosition(s16 x, s16 y);
 extern s32 abs(s32 x);
 extern BOOL func_02044270(void *p);
 #pragma opt_strength_reduction off
@@ -21,7 +21,7 @@ s32 func_02044748(P *out, void *handle, u8 x, u8 y, s8 dx, s8 dy, s32 range, s32
     s32 x2;
     s32 ddx;
     s32 y2;
-    if (func_02090384(L.buf, x, y) == 0) return 0;
+    if (Map_GetTileInfo(L.buf, x, y) == 0) return 0;
     func_02090140(&L.ww, &L.hh);
     v = func_020428e0(handle, L.buf);
     ddx = dx;
@@ -34,12 +34,12 @@ body:
     x2 = x + ddx * i;
     y2 = ddy * i + y;
     if (x2 < 0 || y2 < 0 || x2 >= L.ww || y2 >= L.hh) goto done;
-    if (func_02090384(L.buf, x2, y2) == 0) goto next;
+    if (Map_GetTileInfo(L.buf, x2, y2) == 0) goto next;
     if (fl != 0) {
-        res = func_0209235c(x2 * 32 + 16, y2 * 32 + 16);
+        res = Map_GetSurfaceHeightAtWorldPosition(x2 * 32 + 16, y2 * 32 + 16);
         ok = res <= v;
     } else {
-        res = func_0209235c(x2 * 32 + 16, y2 * 32 + 16);
+        res = Map_GetSurfaceHeightAtWorldPosition(x2 * 32 + 16, y2 * 32 + 16);
         ok = res >= v;
     }
     ar = abs(res);

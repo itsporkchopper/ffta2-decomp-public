@@ -31,7 +31,7 @@ extern void func_0206c760(s32, s32, u32, s32);
 extern void func_02063574(s32);
 extern u32 BattleCalc_CallFunction(void *, s32, s32, const char *, s32);
 extern void BattleCalc_Release(void *);
-extern void func_0206cea0(u32, s32, s32, Vt *);
+extern void BattleVisual_RequestItemIncrementAndShowDrop(u32, s32, s32, Vt *);
 extern void func_020611b8(void *, s32, s32, s32, s32 *, s32, s32);
 extern s32 func_020adbe4(void);
 extern void func_020ad2dc(s32 *, s32, s32);
@@ -100,7 +100,7 @@ s32 func_0206cf80(u8 *a0, Vt *vt, s32 p2, s32 p3, s32 p4, u16 p5, s32 p6, s32 p7
                 r6 = (u16)BattleCalc_CallFunction(a0 + 0x6c + 0xc400, 4, 0x4007, data_0211c6c8, p2);
             }
             BattleCalc_Release((u8 *)Battle_GetContext() + 0x6c + 0xc400);
-            if (r6 != 0) func_0206cea0(r6, q[1], q[0], vt);
+            if (r6 != 0) BattleVisual_RequestItemIncrementAndShowDrop(r6, q[1], q[0], vt);
             if (Unit_TestFlagSafe(p2, 2) == 0 && !c400(p2)) {
                 func_020611b8((u8 *)Battle_GetContext() + 0x380 + 0xc000, 0, 0x18, 0, &p2, 1, 0x32);
                 if (func_020adbe4() != 0) {

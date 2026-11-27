@@ -4,8 +4,8 @@ typedef struct { u32 f0; u32 f4; u32 f8; void (*fc)(s32); } S;
 extern u32 data_0211e82c;
 extern s32 func_020917cc(void);
 extern void Overlay_LoadSlot(u32);
-extern void func_02106b80(S *, s32);
-extern void func_02106ae0(S *, s32);
+extern void ItemMenu_LoadListResources(S *, s32);
+extern void ItemMenu_ReleaseListResources(S *, s32);
 extern void func_020917dc(s32);
 extern s32 EventScript_IsQueueActive(void);
 extern s32 Shop_RunMainChoiceMenu(S *);
@@ -27,13 +27,13 @@ void func_02106c94(S *a)
 w1:
     if (func_020917cc() != 1) { s->fc(t); goto w1; }
     Overlay_LoadSlot(data_0211e82c);
-    func_02106b80(s, 0);
+    ItemMenu_LoadListResources(s, 0);
     func_020917dc(2);
     t = 1;
 w2:
     if (EventScript_IsQueueActive() != 0) { s->fc(t); goto w2; }
     if (Shop_RunMainChoiceMenu(s) != 0) func_0210a300(s);
-    func_02106ae0(s, 0);
+    ItemMenu_ReleaseListResources(s, 0);
     if (SaveData_GetFlag(0x4c) == 0) {
         func_02099e94();
         func_02093d0c(7);
@@ -45,9 +45,9 @@ w2:
         t = 1;
     w4:
         if (UiResource_AreLoadsComplete() == 0) { s->fc(t); goto w4; }
-        func_02106b80(s, 0);
+        ItemMenu_LoadListResources(s, 0);
         if (Shop_RunMainChoiceMenu(s) != 0) func_0210a300(s);
-        func_02106ae0(s, 0);
+        ItemMenu_ReleaseListResources(s, 0);
     }
     Overlay_UnloadCurrent();
     func_02093d0c(1);

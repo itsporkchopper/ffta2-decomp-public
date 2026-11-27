@@ -21,7 +21,7 @@ extern void HelpWindow_RequestClose(void);
 extern void MI_CpuFill8(void *, s32, s32);
 extern s32 func_0208ac10(void);
 extern void func_020e167c(s32);
-extern void func_020e1494(Pkt *);
+extern void HelpWindow_CreateFromRequest(Pkt *);
 extern void func_020e1708(Pkt *);
 extern void Sound_PlayMenuEffect(s32);
 extern u16 PartyMenu_ResolveHelpContentKey(Self *, s32, u32);
@@ -53,7 +53,7 @@ s32 func_ov011_0213dcd8(Self *self, s32 a, u32 b, s32 c, s32 d) {
                 } else {
                     func_020e167c(1);
                 }
-                func_020e1494(&pkt);
+                HelpWindow_CreateFromRequest(&pkt);
                 self->h5f2 = v;
                 return 3;
             }

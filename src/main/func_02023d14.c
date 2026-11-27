@@ -10,13 +10,13 @@ typedef struct {
 } G;
 
 extern G gEfxMapController;
-extern void func_02114510(u32);
+extern void ResourceHeap_InitExternalRegion(u32);
 extern u32 EfxMap_CreateLoadRequest(u32);
 
 void func_02023d14(u32 a, u32 b)
 {
     gEfxMapController.a = a;
-    func_02114510(b);
+    ResourceHeap_InitExternalRegion(b);
     gEfxMapController.b = EfxMap_CreateLoadRequest(gEfxMapController.a);
     gEfxMapController.c = 0;
     gEfxMapController.d = 0;

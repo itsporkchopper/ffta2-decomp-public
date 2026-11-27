@@ -19,7 +19,7 @@ extern u8 gItemMenuAbilityPreviewTextureKeyStorage[];
 extern void UiDsl_InitLoadDescriptor(void *p);
 extern u32 UiDsl_SubmitLoadDescriptor(void *p);
 extern u32 func_020a5354(u32 a);
-extern u32 func_020a5278(void *p, u32 a, u32 b);
+extern u32 ItemIcon_CreateTextureStrip(void *p, u32 a, u32 b);
 
 void ItemMenu_LoadAbilityPreviewResources(void)
 {
@@ -34,5 +34,5 @@ void ItemMenu_LoadAbilityPreviewResources(void)
     l.f9 = 3;
     g->f0 = UiDsl_SubmitLoadDescriptor(&l);
     g->f4 = func_020a5354(3);
-    g->f8 = func_020a5278(gItemMenuAbilityPreviewTextureKeyStorage, 1, 3);
+    g->f8 = ItemIcon_CreateTextureStrip(gItemMenuAbilityPreviewTextureKeyStorage, 1, 3);
 }

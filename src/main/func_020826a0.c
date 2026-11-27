@@ -9,7 +9,7 @@ extern void func_02081f24(S *, N *, T *);
 extern void func_02081af8(S *, N *, u32);
 extern void BattleVisual_RunActionPresentation(S *, N *);
 extern u32 func_020fae00(void *, u32, u32);
-extern u32 func_020face4(void *, u32);
+extern u32 BattleMapObject_UnlinkEntry(void *, u32);
 extern void func_020ba308(u32);
 extern u32 Unit_GetProperty(u32, u32);
 extern void func_020fab54(void *, u32, u32, u32, u32);
@@ -34,7 +34,7 @@ A:
     goto tail;
 L2:
     if (n->f35 == 0xa) {
-        func_020ba308(func_020face4((u8 *)self + 0x328 + 0xc400, func_020fae00((u8 *)self + 0x328 + 0xc400, n->f10, n->f11)));
+        func_020ba308(BattleMapObject_UnlinkEntry((u8 *)self + 0x328 + 0xc400, func_020fae00((u8 *)self + 0x328 + 0xc400, n->f10, n->f11)));
     } else if (n->f35 == 0xb) {
         u32 t = bit(n->f38);
         func_020fab54((u8 *)self + 0x328 + 0xc400, (u8)n->f36, n->f10, n->f11, t);

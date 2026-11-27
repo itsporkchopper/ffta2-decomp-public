@@ -20,7 +20,7 @@ extern void Title_ProbeSaveAvailability(void *self, s32 *a, s32 *b);
 extern s32 func_0201d61c(void);
 extern s32 func_0201d62c(void);
 extern s32 Title_GetLanguageChoiceIndex(void);
-extern void func_020210b4(s32 a);
+extern void Graphics_ConfigureDisplayLayout(s32 a);
 extern void Bg_ConfigureSubLayout(s32 a);
 extern void GraphicsHeap_Init(s32 a);
 extern void func_020838e4(s32 a);
@@ -92,7 +92,7 @@ void Title_Initialize(u8 *self)
     }
     W32(0xf0) = 0;
     W32(0xf4) = Title_GetLanguageChoiceIndex();
-    func_020210b4(5);
+    Graphics_ConfigureDisplayLayout(5);
     Bg_ConfigureSubLayout(5);
     GraphicsHeap_Init(9);
     func_020838e4(9);

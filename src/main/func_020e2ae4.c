@@ -58,9 +58,9 @@ extern void MI_CpuCopy8(void *src, void *dst, s32 n);
 extern s32 ResourceLoad_Start(R *r, s32 v, O *o);
 extern void func_020e6130(O *o, u32 a, u32 b);
 extern void func_020e61d0(O *o, u16 v);
-extern void func_020e2948(O *o);
+extern void UiWindow_StartLoadedMessageRequest(O *o);
 extern s32 Obj_GetStateById(s32 h);
-extern void func_020e2a80(O *o);
+extern void UiWindow_BeginLoadedMessageRequestClose(O *o);
 extern void UiWindow_FinalizeLoadedMessageRequest(O *o);
 extern void Obj_RequestCloseIfNeeded(s32 h);
 extern void Obj_RequestCloseById(s32 h);
@@ -115,7 +115,7 @@ s32 func_020e2ae4(O *o, M *m)
             if (!o->fa8_8) {
                 break;
             }
-            func_020e2948(o);
+            UiWindow_StartLoadedMessageRequest(o);
             o->fa8_7 = 0;
         }
         switch (o->fa3) {
@@ -134,7 +134,7 @@ s32 func_020e2ae4(O *o, M *m)
                 o->fba++;
             }
             if (o->fa8_1) {
-                func_020e2a80(o);
+                UiWindow_BeginLoadedMessageRequestClose(o);
             }
             break;
         case 3:

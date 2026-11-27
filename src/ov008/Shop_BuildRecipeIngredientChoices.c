@@ -10,7 +10,7 @@ extern u8 *gShop;
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u16 *ItemRecipe_GetData(u32 a);
 extern K *func_020cb444(u32 a);
-extern void func_0210aca0(void *p, u32 n);
+extern void ItemMenu_SortItemIds(void *p, u32 n);
 extern void Shop_SortRecipeIngredientIds(u16 *o, u16 *i);
 
 #define G gShop
@@ -50,7 +50,7 @@ b2:
     i++;
 c2:
     if (i < 0xcc) goto b2;
-    func_0210aca0(G + 0x171a, G[0x18b3]);
+    ItemMenu_SortItemIds(G + 0x171a, G[0x18b3]);
 }
 
 #pragma opt_lifetimes reset

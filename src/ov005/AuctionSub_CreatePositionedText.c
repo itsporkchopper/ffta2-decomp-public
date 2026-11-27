@@ -20,7 +20,7 @@ typedef struct {
 extern void MI_CpuFill8(void *, u32, u32);
 extern u32 Text_ResolveSubstitution(u32, u32 *);
 extern void Msg_GetString(u16, void *, void *);
-extern void func_02056fb4(void *);
+extern void Obj_CreateTileText(void *);
 
 void AuctionSub_CreatePositionedText(int a, u32 b, int c)
 {
@@ -43,5 +43,5 @@ void AuctionSub_CreatePositionedText(int a, u32 b, int c)
     r.bd = 0;
     r.f10 = 0;
     r.f18 = 1;
-    func_02056fb4(&r);
+    Obj_CreateTileText(&r);
 }

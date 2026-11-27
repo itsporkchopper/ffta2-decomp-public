@@ -45,13 +45,13 @@ typedef struct { u8 pad[0x274]; T *row[256]; } Rows274;
 typedef struct { u8 pad[0x474]; T *row[256]; } Rows474;
 extern void func_02052f38(O *o, s32 v);
 extern void Obj_SetChoiceIndicatorsVisible(O *o, s32 v);
-extern void func_02050e28(O *o);
+extern void Obj_InitListHitRects(O *o);
 extern void TextObject_TranslateArray(void *p, s32 a, s32 b, s32 c);
 extern void TextObject_TranslateIdArray(void *p, s32 a, s32 b, s32 c);
 extern void func_02050d98(O *o, s32 v);
 extern void Obj_SetUpdateEnabled(O *o, s32 v);
 extern void Obj_SetDrawEnabled(O *o, s32 v);
-extern void func_02051d68(O *o);
+extern void Obj_ProcessListInput(O *o);
 extern void func_0204ccb4(s32 a, s32 b);
 extern void func_0204cc08(s32 a, s32 b);
 extern void func_0204cd38(T *t, s32 v);
@@ -84,7 +84,7 @@ s32 func_02050fd8(O *o)
         switch (o->f680) {
         case 0:
             Obj_SetChoiceIndicatorsVisible(o, 1);
-            func_02050e28(o);
+            Obj_InitListHitRects(o);
             break;
         case 1:
             Obj_SetChoiceIndicatorsVisible(o, 1);
@@ -95,7 +95,7 @@ s32 func_02050fd8(O *o)
             TextObject_TranslateIdArray((u8 *)o + 0x674, 1, -16, 0);
             if (o->x > o->h694) break;
             func_02050d98(o, v);
-            func_02050e28(o);
+            Obj_InitListHitRects(o);
             break;
         case 2:
             Obj_SetChoiceIndicatorsVisible(o, 1);
@@ -106,7 +106,7 @@ s32 func_02050fd8(O *o)
             TextObject_TranslateIdArray((u8 *)o + 0x674, 1, 16, 0);
             if (o->x < o->h694) break;
             func_02050d98(o, v);
-            func_02050e28(o);
+            Obj_InitListHitRects(o);
             break;
         case 3:
             func_02052f38(o, 0);
@@ -116,12 +116,12 @@ s32 func_02050fd8(O *o)
             if (o->f1a8 < 0x1000) break;
             o->f1a8 = 0x1000;
             Obj_SetChoiceIndicatorsVisible(o, 1);
-            func_02050e28(o);
+            Obj_InitListHitRects(o);
             break;
         }
         break;
     case 4:
-        func_02051d68(o);
+        Obj_ProcessListInput(o);
         break;
     case 3:
         four = 4;

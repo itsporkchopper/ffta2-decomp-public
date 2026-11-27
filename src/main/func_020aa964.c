@@ -34,7 +34,7 @@ extern void func_020aa2b8(void);
 extern void DC_FlushRange(u8 *, u32);
 extern void GXS_LoadOAM(u8 *, u32, u32);
 extern void func_020aa18c(void);
-extern void func_020a8564(void);
+extern void MenuGraphics_ReleaseStateWhenReadsComplete(void);
 extern void func_020a8748(void);
 extern void func_020aa068(void);
 extern void func_020af528(void);
@@ -131,7 +131,7 @@ void func_020aa964(void)
                         DC_FlushRange(SubOam_GetBuffer(), 0x400);
                         GXS_LoadOAM(SubOam_GetBuffer(), 0, 0x400);
                         func_020aa18c();
-                        func_020a8564();
+                        MenuGraphics_ReleaseStateWhenReadsComplete();
                         func_020a8748();
                         data_02130174.f14 = 6;
                         data_02130174.f48 = 0;

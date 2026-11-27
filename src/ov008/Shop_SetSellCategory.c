@@ -19,7 +19,7 @@ typedef struct {
 } O;
 extern G gShop;
 extern u32 Shop_CollectSellCategoryItems(void *out, s32 sel);
-extern void func_0210aca0(void *a, u32 b);
+extern void ItemMenu_SortItemIds(void *a, u32 b);
 extern void UiList_ConfigureGrid(u8 *o, s32 a, u32 b, u32 c);
 extern void func_020b3be0(u8 *o, u32 a, u32 b, u32 c);
 extern void Shop_RequestSellItemHelpRefresh(u32 a);
@@ -29,7 +29,7 @@ void Shop_SetSellCategory(O *o, s32 sel)
     u32 v;
     gShop.p->f19e = sel;
     gShop.p->f19c = Shop_CollectSellCategoryItems(gShop.p->f4, sel);
-    func_0210aca0(gShop.p->f4, gShop.p->f19c);
+    ItemMenu_SortItemIds(gShop.p->f4, gShop.p->f19c);
     gShop.p->f19d = gShop.p->f1a0[sel];
     if (gShop.p->f19d >= gShop.p->f19c) {
         gShop.p->f19d = gShop.p->f19c - 1;

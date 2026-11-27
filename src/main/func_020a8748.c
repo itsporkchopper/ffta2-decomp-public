@@ -4,14 +4,14 @@ typedef struct { E16 e[9]; u8 pad[0x4770 - 0x90]; u8 f4770; } G;
 extern G *data_0213050c;
 extern struct { u32 pad[5]; u32 f14; u32 f18; u32 f1c; } data_02130da0;
 extern struct { u32 pad[4]; u32 f10; u32 f14; u32 f18; } data_02130dec;
-extern void func_020a8564(void);
+extern void MenuGraphics_ReleaseStateWhenReadsComplete(void);
 extern void *ResourceHeap_Alloc(s32, s32);
 extern void MI_CpuFill8(void *, s32, s32);
 #pragma opt_strength_reduction off
 void func_020a8748(void)
 {
     u32 i;
-    func_020a8564();
+    MenuGraphics_ReleaseStateWhenReadsComplete();
     data_0213050c = ResourceHeap_Alloc(4, 0x579c);
     MI_CpuFill8(data_0213050c, 0, 0x579c);
     i = 0;

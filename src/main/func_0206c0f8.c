@@ -10,7 +10,7 @@ extern void Unit_GetTilePosition(u32, u8 *, u8 *);
 extern u32 Unit_GetProperty(u32, s32);
 extern s32 Unit_TestFlagSafe(u32, s32);
 extern G *Battle_GetContext(void);
-extern void func_020700dc(void *);
+extern void BattleCalc_AcquireRuntime(void *);
 extern s32 func_020701f8(void *);
 extern u32 BattleCalc_CallFunction(void *, s32, s32, const char *, u32);
 extern void BattleCalc_Release(void *);
@@ -25,7 +25,7 @@ extern void func_020ad2dc(u32 *, s32, s32);
 extern void *UnitActor_FindByUnit(void *, u32);
 extern void UnitActor_Release(void *, void *);
 extern void func_0205d69c(u32);
-extern void func_0206cea0(u32, s32, s32, Vt *);
+extern void BattleVisual_RequestItemIncrementAndShowDrop(u32, s32, s32, Vt *);
 
 static inline BOOL chk(u32 id)
 {
@@ -44,7 +44,7 @@ s32 func_0206c0f8(void *s)
     r4 = 0;
     Unit_GetTilePosition(id, &pr[1], &pr[0]);
     if (chk(id)) {
-        func_020700dc((u8 *)Battle_GetContext() + 0x6c + 0xc400);
+        BattleCalc_AcquireRuntime((u8 *)Battle_GetContext() + 0x6c + 0xc400);
         r4 = 1;
         for (;;) {
             if (func_020701f8((u8 *)Battle_GetContext() + 0x6c + 0xc400) != 0) break;
@@ -73,7 +73,7 @@ s32 func_0206c0f8(void *s)
         func_0205d69c(id);
     }
     if (r4 != 0) {
-        func_0206cea0(r4, pr[1], pr[0], Battle_GetContext()->vt);
+        BattleVisual_RequestItemIncrementAndShowDrop(r4, pr[1], pr[0], Battle_GetContext()->vt);
     }
     return 2;
 }

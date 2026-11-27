@@ -46,7 +46,7 @@ extern void UiObj_SetRect(Obj *o, s32 a, s32 b, s32 c, s32 d);
 extern void UiObj_SetDrawPriority(Obj *o, s32 a);
 extern s32 Stub_ReturnZero(Obj *o, s32 a);
 extern void UiTextPanel_ClearText(Obj *o);
-extern void func_020dedb8(Obj *o, void *buf);
+extern void UiTextPanel_GetBounds(Obj *o, void *buf);
 extern void HitRects_Init(void *p);
 extern void HitRects_Add(void *p, void *q, s32 n);
 extern void HitRects_Register(void *p);
@@ -94,7 +94,7 @@ s32 UiTextPanel_HandleMessage(Obj *self, Msg *msg)
         self->f80 = 1;
         break;
     case 5:
-        func_020dedb8(self, buf);
+        UiTextPanel_GetBounds(self, buf);
         HitRects_Init((u8 *)self + 0x8c);
         HitRects_Add((u8 *)self + 0x8c, buf, 1);
         HitRects_Register((u8 *)self + 0x8c);

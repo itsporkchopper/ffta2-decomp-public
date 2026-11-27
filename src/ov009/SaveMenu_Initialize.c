@@ -36,7 +36,7 @@ extern void *Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern PreviousSceneState *Scene_GetPreviousState(void);
 extern void SaveMenu_SetMode(s32 a);
-extern void func_020210b4(s32 a);
+extern void Graphics_ConfigureDisplayLayout(s32 a);
 extern void GraphicsHeap_Init(s32 a);
 extern void MenuGraphics_ResetSubDisplay(void);
 extern void func_020838e4(s32 a);
@@ -86,7 +86,7 @@ u32 SaveMenu_Initialize(TaskContextAccess *taskContext)
     if (previousSceneState.a == 4) {
         data_ov009_02134e60 = 4;
     }
-    func_020210b4(4);
+    Graphics_ConfigureDisplayLayout(4);
     GraphicsHeap_Init(8);
     MenuGraphics_ResetSubDisplay();
     func_020838e4(8);

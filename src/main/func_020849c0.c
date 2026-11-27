@@ -1,14 +1,14 @@
 #include "types.h"
-extern void func_02084898(void);
+extern void Msg_LoadLocalizedArchiveIndex(void);
 extern void MsgGroup_Unload();
-extern void func_02084bc0();
+extern void MsgGroup_LoadBlocking();
 void func_020849c0(void)
 {
-    func_02084898();
+    Msg_LoadLocalizedArchiveIndex();
     MsgGroup_Unload(0);
     MsgGroup_Unload(1);
     MsgGroup_Unload(9);
-    func_02084bc0(8, 0);
-    func_02084bc0(8, 1);
-    func_02084bc0(8, 9);
+    MsgGroup_LoadBlocking(8, 0);
+    MsgGroup_LoadBlocking(8, 1);
+    MsgGroup_LoadBlocking(8, 9);
 }

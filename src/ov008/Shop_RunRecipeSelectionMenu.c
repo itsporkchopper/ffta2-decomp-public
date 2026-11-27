@@ -103,7 +103,7 @@ extern void ItemInfo_SetItem(u32 a);
 extern void func_020f2088(u32 a, u32 b);
 extern void func_0210a534(u32 a, u32 b);
 extern void Shop_RequestSelectedIngredientDecrements(void);
-extern u32 func_0204bb00(u32 a, u32 b);
+extern u32 Text_LoadInlineItemIcon(u32 a, u32 b);
 extern void Text_SetPrimaryArgument(u32 a);
 extern void Sound_PlayMenuExtEffect(u32 a);
 extern void func_020535b4(u32 h, u32 a, u32 b);
@@ -407,7 +407,7 @@ c9:
 b10:
         task->yieldCallback(1);
 c10:
-        if (func_0204bb00(gShop->pendingItemId, 0) == 0) goto b10;
+        if (Text_LoadInlineItemIcon(gShop->pendingItemId, 0) == 0) goto b10;
         Text_SetPrimaryArgument(gShop->pendingItemId);
         Sound_PlayMenuExtEffect(0);
         itemMessageWindowId = MenuText_OpenMessageWindow(0xc35e, 0, -1, 0);

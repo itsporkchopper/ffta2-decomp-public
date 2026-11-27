@@ -1,6 +1,6 @@
 #include "types.h"
 extern void func_02090140(u8 *w, u8 *h);
-extern s32 func_02090384(void *buf, s32 x, s32 y);
+extern s32 Map_GetTileInfo(void *buf, s32 x, s32 y);
 extern s32 Unit_GetBattleSlotProperty(s32 a, s32 b);
 extern s32 func_020428e0(s32 h, void *buf);
 extern s32 Dir_FromDelta(s32 a, s32 b);
@@ -17,7 +17,7 @@ s32 func_02045088(u8 *out, s32 a, s32 x, s32 y, s8 ax, s8 ay, s32 thr) {
     s32 dx, dy;
     s32 k;
     s8 *p;
-    if (func_02090384(cell, x, y) == 0) return 0;
+    if (Map_GetTileInfo(cell, x, y) == 0) return 0;
     ang = func_020428e0(Unit_GetBattleSlotProperty(a, 0x45), cell);
     tab = data_0211c118[Dir_FromDelta((s8)(ax - x), (s8)(ay - y))];
     func_02090140(&sz[1], &sz[0]);

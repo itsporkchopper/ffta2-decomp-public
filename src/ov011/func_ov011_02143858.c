@@ -9,7 +9,7 @@ extern s32 FileEntry_AreAllDone(void);
 extern s32 EventAudio_IsStreamActive(void);
 extern void FileEntry_SetReadChunkSize(u32);
 extern void MenuUnitList_InitializeRuntime(void);
-extern s32 func_020885bc(void);
+extern s32 Scene_PollSharedResourceLoads(void);
 extern void func_ov011_02142e84(void);
 extern s32 func_ov011_02143350(void);
 extern void func_ov011_02142edc(void);
@@ -27,7 +27,7 @@ void func_ov011_02143858(Self *self) {
         self->w8 = 5;
         return;
     case 5:
-        if (func_020885bc() == 0) return;
+        if (Scene_PollSharedResourceLoads() == 0) return;
         func_ov011_02142e84();
         self->w8 = 6;
         return;

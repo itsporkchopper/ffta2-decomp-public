@@ -4,7 +4,7 @@ typedef struct { s32 x, y, z; } V;
 typedef struct { float a, b, c, d; } F4;
 typedef struct { float f[0x1a]; s32 n; } O;
 
-extern s32 func_02092234(s16 *a, s16 *b, s16 *c, u32 d, u32 e);
+extern s32 Map_GetTileSurfaceWorldPosition(s16 *a, s16 *b, s16 *c, u32 d, u32 e);
 extern s32 func_020ed594(s32 a, s32 b, V *arr, s32 n, V *e, s32 *f, s32 *g, s32 h);
 extern s32 VEC_Distance(V *a, V *b);
 extern s32 FX_Div(s32 a, s32 b);
@@ -23,8 +23,8 @@ void func_020edd7c(s32 a, s32 b, u32 c, u32 d, u8 e, u8 f, O *o, s32 h)
     s16 s1[3];
     s32 fl[2];
 
-    func_02092234(&s0[0], &s0[1], &s0[2], c, d);
-    func_02092234(&s1[0], &s1[1], &s1[2], e, f);
+    Map_GetTileSurfaceWorldPosition(&s0[0], &s0[1], &s0[2], c, d);
+    Map_GetTileSurfaceWorldPosition(&s1[0], &s1[1], &s1[2], e, f);
     p[0].x = s0[0] << 12;
     p[0].y = (s0[1] + 0x18) << 12;
     p[0].z = s0[2] << 12;

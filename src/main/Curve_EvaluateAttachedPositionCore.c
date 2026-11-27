@@ -14,7 +14,7 @@ extern G *gEfxCurrentInstance;
 extern V Curve_EvaluateVector(A *a, s32 b);
 extern s32 Map_IsLoaded(void);
 extern void Map_ProjectTileSurfacePosition(s16 *a, s16 *b, s16 *c, u8 d, u8 e);
-extern void func_02092234(s16 *a, s16 *b, s16 *c, u8 d, u8 e);
+extern void Map_GetTileSurfaceWorldPosition(s16 *a, s16 *b, s16 *c, u8 d, u8 e);
 extern void Map_ProjectWorldPosition(s16 *a, s16 *b, s16 *c, s32 d, s32 e, s32 f);
 extern s32 DualScreen3D_IsEnabled(void);
 extern void Map_GetViewPosition(s16 *a, s16 *b);
@@ -109,7 +109,7 @@ s32 Curve_EvaluateAttachedPositionCore(A *descriptor, S *transform, M *m, V *out
                     q = transform->f0f8;
                 }
                 if (gEfxCurrentInstance->b3 || gEfxCurrentInstance->b4) {
-                    func_02092234(&tx, &ty, &tz, p, q);
+                    Map_GetTileSurfaceWorldPosition(&tx, &ty, &tz, p, q);
                     tx += gEfxCurrentInstance->s21e;
                     ty += gEfxCurrentInstance->s220;
                     tz += gEfxCurrentInstance->s222;
@@ -134,7 +134,7 @@ s32 Curve_EvaluateAttachedPositionCore(A *descriptor, S *transform, M *m, V *out
                 s16 vx, vy, vz, tx, ty, tz;
                 func_02026268(n, &p, &q);
                 if (gEfxCurrentInstance->b3 || gEfxCurrentInstance->b4) {
-                    func_02092234(&tx, &ty, &tz, p, q);
+                    Map_GetTileSurfaceWorldPosition(&tx, &ty, &tz, p, q);
                     tx += gEfxCurrentInstance->s21e;
                     ty += gEfxCurrentInstance->s220;
                     tz += gEfxCurrentInstance->s222;

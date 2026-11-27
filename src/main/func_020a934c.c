@@ -16,7 +16,7 @@ extern struct { u32 pad[5]; s32 f14; } data_02130174;
 extern struct { u8 pad[0x76d]; u8 f76d; } data_02130510;
 extern void MI_CpuFill8(void *, s32, s32);
 extern void MenuGraphics_BeginResourceLoad(void *, s32, s32);
-extern void func_020a91d8(void);
+extern void MenuGraphics_BeginSubResourcePositionLoad(void);
 void func_020a934c(void)
 {
     MI_CpuFill8(&data_02130ed0, 0, 0x24);
@@ -80,5 +80,5 @@ void func_020a934c(void)
     if (data_02130174.f14 != 0xd) {
         MenuGraphics_BeginResourceLoad(&data_02130d78, 8, 2);
     }
-    func_020a91d8();
+    MenuGraphics_BeginSubResourcePositionLoad();
 }

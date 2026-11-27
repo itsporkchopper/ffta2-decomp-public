@@ -17,8 +17,8 @@ extern const u16 data_02119cf0[];
 extern const u16 data_02119cd8[];
 extern u32 UnitActor_GetUnit(O *);
 extern BOOL func_02065efc(u32);
-extern BOOL func_02090384(u8 *, u32, u32);
-extern s32 func_0209235c(s32, s32);
+extern BOOL Map_GetTileInfo(u8 *, u32, u32);
+extern s32 Map_GetSurfaceHeightAtWorldPosition(s32, s32);
 extern void func_02065600(O *, s32, s32, s32, u32, s16 *);
 extern BOOL func_02058200(u32);
 extern s32 Unit_ResolveSpriteResource(u32, u32);
@@ -45,8 +45,8 @@ void func_02065780(u8 *a, O *o)
     z = o->f34;
     tz = z / 32;
     tx = x / 32;
-    func_02090384((u8 *)&sb1, (u8)tx, (u8)tz);
-    r6 = func_0209235c(x, z);
+    Map_GetTileInfo((u8 *)&sb1, (u8)tx, (u8)tz);
+    r6 = Map_GetSurfaceHeightAtWorldPosition(x, z);
     y = o->f32;
     if (sb1.f4 & 4) return;
     fl = o->fda;
@@ -108,7 +108,7 @@ void func_02065780(u8 *a, O *o)
         if (r5 <= 1) {
             r9 = *(u32 *)(a + 0x26a4);
             r11 = 0;
-            func_02090384((u8 *)&sb, (u8)tx, (u8)tz);
+            Map_GetTileInfo((u8 *)&sb, (u8)tx, (u8)tz);
             if (r5 == 0) {
                 r7 = r11;
                 if (sb.f4 & 0x40) {

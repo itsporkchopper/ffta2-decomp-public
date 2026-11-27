@@ -3,7 +3,7 @@ typedef struct { u16 f0; u16 f2; u16 f4; u8 f6; u8 f7; u32 f8; u8 fc; u8 fd; u8 
 extern struct { u32 pad[2]; u32 f8; } data_0211d2ac;
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void Msg_GetString(u16 a, u32 *b, u32 *c);
-extern u32 func_02056fb4(S *s);
+extern u32 Obj_CreateTileText(S *s);
 void func_020af478(u32 a, u16 b)
 {
     S s;
@@ -20,5 +20,5 @@ void func_020af478(u32 a, u16 b)
     s.f10 = 2;
     s.f18 = a;
     s.f1c = b;
-    data_0211d2ac.f8 = func_02056fb4(&s);
+    data_0211d2ac.f8 = Obj_CreateTileText(&s);
 }

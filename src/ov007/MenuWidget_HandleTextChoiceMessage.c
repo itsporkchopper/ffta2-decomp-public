@@ -60,7 +60,7 @@ extern u32 MenuWidget_CollectTextChoiceElements(O *o, B **out);
 extern void HitRects_Init(void *p);
 extern u8 MenuWidget_GetListPresetCode(u32 m, u32 i);
 extern void UiText_SetMessage(B *b, u32 id, u32 z);
-extern s32 func_02085498(u32 id, u32 v);
+extern s32 Msg_MeasureMaxLineWidth(u32 id, u32 v);
 extern void HitRects_Add(void *p, Rc *r, u32 n);
 extern void MenuWidget_SetTextChoiceSelection(O *o, u32 idx);
 extern void UiObj_ConfigureTransitions(O *o, T *t);
@@ -118,7 +118,7 @@ b1:
                 UiText_SetMessage(arr[i], t, 0);
                 rc.x0 = o->x + arr[i]->xc;
                 rc.y0 = o->y + arr[i]->ye;
-                rc.x1 = rc.x0 + func_02085498(t, 0);
+                rc.x1 = rc.x0 + Msg_MeasureMaxLineWidth(t, 0);
                 rc.y1 = rc.y0 + arr[i]->h12;
                 HitRects_Add(o->sub, &rc, 4);
             }

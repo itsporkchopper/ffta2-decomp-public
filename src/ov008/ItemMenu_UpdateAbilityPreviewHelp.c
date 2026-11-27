@@ -18,7 +18,7 @@ extern s32 HelpWindow_IsReady();
 extern void Sound_PlayMenuEffect();
 extern void MI_CpuFill8();
 extern void func_020e167c();
-extern void func_020e1494();
+extern void HelpWindow_CreateFromRequest();
 extern void HelpWindow_RequestClose();
 extern void func_020e1708();
 
@@ -38,7 +38,7 @@ u32 ItemMenu_UpdateAbilityPreviewHelp(O *o, u32 m, s32 a, s32 b)
         p.id = id;
         p.flag0 = 1;
         func_020e167c(1);
-        func_020e1494(&p);
+        HelpWindow_CreateFromRequest(&p);
         o->f1d4 = id;
         return 3;
     }

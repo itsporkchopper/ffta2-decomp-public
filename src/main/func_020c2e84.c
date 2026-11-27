@@ -7,7 +7,7 @@ extern F data_02131170;
 extern P data_02131168;
 extern B *Battle_GetContext(void);
 extern void BattleCalc_Release(void *);
-extern void func_0201dfac(u32);
+extern void CallbackQueue_CancelHeadAndRestartWorker(u32);
 extern void FileEntry_Close(s32);
 extern void Mem_Free(void *);
 extern void ScriptVm_Destroy(s32);
@@ -15,7 +15,7 @@ void func_020c2e84(void)
 {
     BattleCalc_Release((u8 *)Battle_GetContext() + 0xc46c);
     if ((u32)data_02131170.f0 != 0) {
-        func_0201dfac(*(u32 *)&data_02131170);
+        CallbackQueue_CancelHeadAndRestartWorker(*(u32 *)&data_02131170);
         data_02131170.f0 = 0;
     }
     if (data_02131168.p != 0) {

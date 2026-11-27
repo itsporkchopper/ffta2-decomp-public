@@ -4,14 +4,14 @@ typedef struct { u32 actionContext; u8 f4[4]; u32 parentTask; u8 pad[0x210]; u32
 typedef struct { u8 pad[0x14]; u16 scriptId; } ActionScriptResourceAccess;
 extern u32 BattleVisual_GetEffectiveAbilityId(u32 a);
 extern ActionScriptResourceAccess *func_020cb14c(u32 a);
-extern void func_020da6a4(void *a, u32 b, u32 c, u32 d);
+extern void BattleScript_RunActionProgram(void *a, u32 b, u32 c, u32 d);
 extern void Task_Resume(u32 a);
 
 void BattleVisual_RunActionScriptTask(u32 *task)
 {
     ActionScriptTaskStateAccess *visualState = (ActionScriptTaskStateAccess *)task[2];
     ActionScriptResourceAccess *r = func_020cb14c(BattleVisual_GetEffectiveAbilityId(visualState->actionContext));
-    func_020da6a4(visualState->f4, r->scriptId, visualState->preparedResources[2], 0);
+    BattleScript_RunActionProgram(visualState->f4, r->scriptId, visualState->preparedResources[2], 0);
     Task_Resume(visualState->parentTask);
     *(u32 *)((u8 *)visualState + 0x224) = 0;
 }

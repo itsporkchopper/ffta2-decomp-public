@@ -17,7 +17,7 @@ extern void UiList_SetItemDrawCallback(u32 a, void *b);
 extern void UiObj_SetRect(u8 *p, s32 a, s32 b, u32 c, u32 d);
 extern void UiObj_ConfigureTransitions(u8 *p, Tbl *t);
 extern void UiObj_ShowTree(u8 *p);
-extern void func_020e6524(void *a, u32 b, u32 c);
+extern void UiElement_ApplyStoredImageListAttributes(void *a, u32 b, u32 c);
 extern void UiObj_HideTree(u8 *p);
 extern void UiObj_Destroy(u8 *p);
 extern s32 Stub_ReturnZero(u8 *p, u32 v);
@@ -75,8 +75,8 @@ s32 func_ov007_02140258(u8 *p, u32 *m)
         if (g != 0) {
             g->f70 = 0xbb80;
         }
-        func_020e6524(p, 0, 0);
-        func_020e6524(g, 0, 0);
+        UiElement_ApplyStoredImageListAttributes(p, 0, 0);
+        UiElement_ApplyStoredImageListAttributes(g, 0, 0);
         break;
     }
     case 5:

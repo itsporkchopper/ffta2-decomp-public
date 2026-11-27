@@ -13,13 +13,13 @@ typedef struct O {
     u8 pad31c[0x388 - 0x31c];
     s32 f388;
 } O;
-extern void func_0204e4ac(O *o, s32 v);
+extern void Obj_DrawWindowFrame(O *o, s32 v);
 extern void func_0204ebe0(void *p, s32 v);
 
 void func_0204fffc(O *o)
 {
     if (o->f388 != 1) {
-        func_0204e4ac(o, 200);
+        Obj_DrawWindowFrame(o, 200);
     }
     if (o->f288 != 7) return;
     if (o->f1a4 != 3 && o->f1a4 < 7) return;

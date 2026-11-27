@@ -2,7 +2,7 @@
 #pragma opt_common_subs off
 #pragma opt_lifetimes off
 extern s32 Unit_GetBattleSlotProperty(s32 a, s32 b);
-extern s32 func_02090384(void *buf, u8 x, u8 y);
+extern s32 Map_GetTileInfo(void *buf, u8 x, u8 y);
 extern s32 abs(s32 v);
 extern s32 func_020428e0(s32 h, void *buf);
 extern s32 func_020449c0(u8 *out, s32 a, s32 x, s32 y, s32 dx, s32 dy, s32 range, s32 thr, s32 ang, u8 ua, u8 ub);
@@ -26,7 +26,7 @@ s32 func_02045218(u8 *out, s32 a, s32 x, s32 y, s8 tx, s8 ty, s32 e, s32 f) {
     h = Unit_GetBattleSlotProperty(a, 0x45);
     uy = (u8)yy;
     ux = (u8)x;
-    if (func_02090384(cell, ux, uy) == 0) return n;
+    if (Map_GetTileInfo(cell, ux, uy) == 0) return n;
     dx = (s8)((u32)tx - (u32)x);
     dy = (s8)((u32)ty - (u32)yy);
     t = abs(dx);

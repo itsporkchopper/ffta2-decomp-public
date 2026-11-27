@@ -40,7 +40,7 @@ extern void func_020ec9b0(void);
 extern s32 func_020ec9dc(void);
 extern void func_020ec72c(u32);
 extern void func_02082388(u8 *, T *, u32, u32, u32);
-extern void func_020499a4(u32, s32, u32, T *);
+extern void Obj_RunMessagePromptUntilClosed(u32, s32, u32, T *);
 #pragma opt_lifetimes off
 void func_020ec408(T *self)
 {
@@ -126,5 +126,5 @@ c3:
     if (func_020ec9dc() == 0) goto b3;
     func_020ec72c(1);
     func_02082388(Battle_GetContext(), self, w.f10, 0, 0);
-    func_020499a4(0x90d1, -1, 1, self);
+    Obj_RunMessagePromptUntilClosed(0x90d1, -1, 1, self);
 }

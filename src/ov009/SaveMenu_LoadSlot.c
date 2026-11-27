@@ -28,7 +28,7 @@ extern s32 SaveMenu_GetRememberedSlotIndex(void);
 extern s32 SaveMenu_GetMode(void);
 extern s32 SaveMenu_SelectSlot(C *c, s32 a, s32 b);
 extern void Text_SetPrimaryArgument(s32 a);
-extern s32 func_0201e554(void *, u32, u32, u32, u32, u32);
+extern s32 Obj_RunMessagePromptAndCompareChoice(void *, u32, u32, u32, u32, u32);
 extern u32 SaveMenu_OpenMessageWindow(C *c, u32 a, u32 b);
 extern s32 func_0210d52c(C *c, void *buf, void *p);
 extern void SaveMenu_CloseAndHandleSlotReadError(C *c, u32 *p, s32 idx, u32 flag);
@@ -65,7 +65,7 @@ u32 SaveMenu_LoadSlot(C *c)
             return 0;
         }
         Text_SetPrimaryArgument(idx + 1);
-        if (func_0201e554(c, 0xcb88, 0x40, 0, 0, 0) != 0) {
+        if (Obj_RunMessagePromptAndCompareChoice(c, 0xcb88, 0x40, 0, 0, 0) != 0) {
             continue;
         }
         c->cb(8);

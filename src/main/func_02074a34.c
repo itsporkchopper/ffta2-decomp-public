@@ -18,7 +18,7 @@ extern void Task_WaitForInputOrTimeout(u32 a, u32 b, u32 c, u32 d, u32 e);
 extern void UiTextPanel_Show(u32 a, u32 b, u32 c, u32 d);
 extern u32 Dir_FromDelta(s32 a, s32 b);
 extern u32 Pad_GetPressed(void);
-extern u32 func_02064c54(u32 a, u8 *b, u8 *c, u8 *d);
+extern u32 Battle_ApplyDirectionTouchInput(u32 a, u8 *b, u8 *c, u8 *d);
 extern u32 *func_020a0c74(void);
 extern void Sound_PlayMenuEffect(u32 a);
 extern void UnitActor_QueueTurnByUnit(u32 a, u32 b, u32 c);
@@ -109,7 +109,7 @@ u32 func_02074a34(u32 a, u8 *b, u32 c, u32 *d, u32 x, u32 f8, u32 t)
             else r6 = 1;
         } else {
             r6 = Pad_GetPressed();
-            if ((r6 & 0xf0) == 0) z28 = func_02064c54(0, (u8 *)p, &b39, &b38);
+            if ((r6 & 0xf0) == 0) z28 = Battle_ApplyDirectionTouchInput(0, (u8 *)p, &b39, &b38);
             if (z28 != 0) {
                 r6 = z28;
                 goto norm;

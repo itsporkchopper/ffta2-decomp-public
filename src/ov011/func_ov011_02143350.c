@@ -15,7 +15,7 @@ extern u8 gHelpDslResourceName[];
 extern void *data_0212f28c;
 extern void *data_0212f280;
 
-extern void func_02088ebc(s32);
+extern void Scene_StartRuntimeTasks(s32);
 extern s32 Map_IsInitialized(void);
 extern void func_020a0798(s32);
 extern void MapCursor_SetSuspended(s32);
@@ -75,7 +75,7 @@ s32 func_ov011_02143350(void) {
     s32 a, b, c;
     switch (gMenuUnitListRuntimeHeader.h0) {
     case 1:
-        func_02088ebc(0);
+        Scene_StartRuntimeTasks(0);
         gMenuUnitListRuntimeHeader.h0 = 4;
         break;
     case 4:

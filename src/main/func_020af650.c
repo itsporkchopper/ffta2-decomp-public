@@ -5,7 +5,7 @@ extern s32 data_02130174[];
 extern struct { u8 pad[0x76d]; u8 f76d; } data_02130510;
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void Msg_GetString(u32 a, u32 *b, u32 *c);
-extern u32 func_02056fb4(S *s);
+extern u32 Obj_CreateTileText(S *s);
 extern void func_02098690(u32 *t);
 void func_020af650(u32 a, u32 b)
 {
@@ -41,5 +41,5 @@ void func_020af650(u32 a, u32 b)
         s.f10 = 1;
     }
     s.f18 = a;
-    data_0211d2ac.fc = func_02056fb4(&s);
+    data_0211d2ac.fc = Obj_CreateTileText(&s);
 }

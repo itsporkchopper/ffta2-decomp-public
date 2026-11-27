@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern void Msg_GetString(u32 id, u32 *a, u32 *b);
-extern u32 func_02085498(u32 id, u32 v);
+extern u32 Msg_MeasureMaxLineWidth(u32 id, u32 v);
 
 u8 MenuWidget_CalculateMessageRequestWidth(u16 id, s32 n)
 {
@@ -13,7 +13,7 @@ u8 MenuWidget_CalculateMessageRequestWidth(u16 id, s32 n)
     goto cond;
 body:
     Msg_GetString(id, &b, &a);
-    w = func_02085498(id, a);
+    w = Msg_MeasureMaxLineWidth(id, a);
     if (w > max) {
         max = w;
     }

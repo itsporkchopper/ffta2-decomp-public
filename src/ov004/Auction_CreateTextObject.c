@@ -3,7 +3,7 @@ typedef struct { u16 xPixels; u16 yPixels; u16 f4; u8 f6; u8 f7; u32 messageStri
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 Text_ResolveSubstitution(u32 a, u32 *b);
 extern void Msg_GetString(u16 a, u32 *b, u32 *c);
-extern u32 func_02056fb4(S *s);
+extern u32 Obj_CreateTileText(S *s);
 u32 Auction_CreateTextObject(u32 messageSelector, u32 gridX, u32 gridY) {
     S descriptor;
     MI_CpuFill8(&descriptor, 0, 0x28);
@@ -23,5 +23,5 @@ u32 Auction_CreateTextObject(u32 messageSelector, u32 gridX, u32 gridY) {
     descriptor.fd = 0;
     descriptor.f10 = 0;
     descriptor.f18 = 1;
-    return func_02056fb4(&descriptor);
+    return Obj_CreateTileText(&descriptor);
 }

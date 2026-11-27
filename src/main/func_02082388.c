@@ -14,7 +14,7 @@ extern void func_02081b38(s32, s32, T *);
 extern void func_020a2824(void);
 extern s32 func_020a2840(s32);
 extern void func_02027fb8(void);
-extern void func_0206dbec(void);
+extern void Battle_ClearArrowFrameAndInstances(void);
 extern void UnitActorManager_SetPaletteUpdatesWithRefresh(s32, s32);
 extern void func_02067174(s32, void *);
 extern void UnitActor_SyncAllBattleSlotDirectionsAndPlacements(void);
@@ -23,7 +23,7 @@ extern void func_02057d30(s32, s32);
 extern void Battle_RebuildActorPaletteEffects(void);
 extern void func_0206f0bc(s32);
 extern s32 func_0206f124(void);
-extern void func_0206dd60(s32);
+extern void Battle_SetActorManagerAlphaFactor(s32);
 extern void UnitActorManager_SetPaletteUpdatesEnabled(s32, s32);
 extern s32 func_020adbe4(void);
 extern void func_020ad788(void);
@@ -61,7 +61,7 @@ void func_02082388(S *s, T *t, s32 a, s32 b, s32 e)
         t->f0c(1);
     }
     func_02027fb8();
-    func_0206dbec();
+    Battle_ClearArrowFrameAndInstances();
     UnitActorManager_SetPaletteUpdatesWithRefresh((s32)s + 0x9db8, 1);
     func_02067174((s32)s + 0x9db8, ((Z *)s)->f90c);
     UnitActor_SyncAllBattleSlotDirectionsAndPlacements();
@@ -82,7 +82,7 @@ b3:
     t->f0c(1);
 c3:
     if (func_0206f124() == 0) goto b3;
-    func_0206dd60(0x1f);
+    Battle_SetActorManagerAlphaFactor(0x1f);
     UnitActorManager_SetPaletteUpdatesEnabled((s32)s + 0x9db8, 1);
     if (func_020adbe4() == 0) return;
     func_020ad788();

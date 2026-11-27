@@ -33,7 +33,7 @@ extern u32 func_02040c88(N *, u32);
 extern void func_02041a18(N *, K *);
 extern u32 func_02041af8(N *, u32);
 extern void func_020e84c4(N *, K *);
-extern u32 func_020e8690(N *, u32);
+extern u32 Efx_ReadBg3ResourcePayload(N *, u32);
 
 u32 func_02036784(u32 a0)
 {
@@ -81,7 +81,7 @@ u32 func_02036784(u32 a0)
     case 0x5d:
         n = Mem_AllocByCategory(0x30, 0);
         func_020e84c4(n, &k);
-        a = func_020e8690(n, a);
+        a = Efx_ReadBg3ResourcePayload(n, a);
         break;
     case 0x53:
     case 0x55:

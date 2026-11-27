@@ -82,7 +82,7 @@ extern s32 func_0210509c(s32, void *);
 extern void MenuWidget_SetVariantSelector(s32);
 extern s32 UiWindow_DestroyChoiceHostIfClosed(s32);
 extern s32 func_ov007_0213dca8(s32, void *);
-extern void func_ov007_0213d7f8(s32, void *);
+extern void MenuWidget_CopyListSelectionSnapshot(s32, void *);
 extern s32 ItemSelect_TryConsumeResult(s32, void *);
 extern s32 func_ov007_0213608c(s32, void *);
 extern s32 MenuWidget_DestroyIfClosed(s32);
@@ -170,7 +170,7 @@ s32 func_02105a00(S *s)
             data_02132400.f8->f4 = t7.a;
             data_02132400.f8->f3 = t7.b;
             data_02132400.f8->f6 = t7.c;
-            func_ov007_0213d7f8(s->f98, (u8 *)data_02132400.f8 + 0x436);
+            MenuWidget_CopyListSelectionSnapshot(s->f98, (u8 *)data_02132400.f8 + 0x436);
             if (t7.a == 1) {
                 data_02132400.f8->f454 = (P *)((u8 *)data_02132400.f8 + 0x436);
             } else {

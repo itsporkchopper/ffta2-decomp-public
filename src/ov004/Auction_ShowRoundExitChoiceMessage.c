@@ -31,7 +31,7 @@ extern u8 *func_020e89a0(void);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern u32 Obj_CreateMessageWindow(AuctionExitChoiceWindowConfig *t, AuctionExitChoiceMessageRecord *u);
 extern s32 func_02053d0c(u32 h);
-extern void func_02053e70(u32 h, s32 a, s32 b);
+extern void Obj_SetChoiceDisabledWithTextColorById(u32 h, s32 a, s32 b);
 extern void Obj_SetScreenOverlayAlphaById(u32 h, s32 v);
 extern void Graphics_FadeToBlack(s32, s32);
 extern void func_020880bc(s32, s32);
@@ -72,7 +72,7 @@ s32 Auction_ShowRoundExitChoiceMessage(AuctionExitChoiceTaskAccess *task, s32 me
     windowConfig.f = 0x7fff;
     windowId = Obj_CreateMessageWindow(&windowConfig, &messageRecord);
     if (!choiceFlags->b4) {
-        func_02053e70(windowId, func_02053d0c(windowId), 1);
+        Obj_SetChoiceDisabledWithTextColorById(windowId, func_02053d0c(windowId), 1);
     }
     Obj_SetScreenOverlayAlphaById(windowId, 0x1f);
     Graphics_FadeToBlack(2, 0);

@@ -11,7 +11,7 @@ extern u32 func_020fae50(u32, u32, u32);
 extern s32 func_020faf54(u32);
 extern void func_020e7098(void);
 extern u8 *Battle_GetContext(void);
-extern void func_020700dc(void *);
+extern void BattleCalc_AcquireRuntime(void *);
 extern s32 func_020701f8(void *);
 extern u32 func_020634ec(u32);
 extern u32 func_02062464(u32);
@@ -20,15 +20,15 @@ extern u32 BattleCalc_CallFunction(void *, s32, u32, const void *, ...);
 extern void MI_CpuCopy8(void *, void *, u32);
 extern u32 func_020623ec(u32);
 extern void func_020fb060(E *, u32, u32, DD *);
-extern void *func_020face4(u32, u32);
+extern void *BattleMapObject_UnlinkEntry(u32, u32);
 extern void func_020ba308(void *);
 extern void func_020faa60(u32);
 extern s32 Unit_TestFlagSafe(u32, u32);
 extern s32 func_020621f8(u32);
 extern s32 func_02063524(u32);
 extern void BattleCalc_Release(void *);
-extern void func_0206eb8c(u32);
-extern void func_02049b38(u32, s32, DD *);
+extern void UnitActor_CopyDirectionAndPlacementToBattleSlot(u32);
+extern void Obj_RunDismissibleMessagePrompt(u32, s32, DD *);
 extern void func_02082154(u8 *, u32, DD *);
 extern s32 func_020fb1b0(E *, s32, s32, DD *, u32 *);
 extern u32 UnitType_FindAbilityEntryIndex(u32, u32);
@@ -122,7 +122,7 @@ qb:
     if (f3c == 0) {
         func_020e7098();
         if (f34 == 0) {
-            func_020700dc(SYS);
+            BattleCalc_AcquireRuntime(SYS);
             do {
                 d->fc(1);
             } while (func_020701f8(SYS) == 0);
@@ -156,8 +156,8 @@ jc:
         BattleCalc_Release(SYS);
         f34 = 0;
     }
-    func_0206eb8c(h);
-    func_02049b38(0x90e3, -1, d);
+    UnitActor_CopyDirectionAndPlacementToBattleSlot(h);
+    Obj_RunDismissibleMessagePrompt(0x90e3, -1, d);
     }
     if (B != 0 && cnt != 0) func_02082154(Battle_GetContext(), 0, d);
     fl = 0;
@@ -165,7 +165,7 @@ jc:
     goto c3;
 b3:
     func_020fb060(&w[i], u1, u2, d);
-    func_020ba308(func_020face4(A, w[i].q));
+    func_020ba308(BattleMapObject_UnlinkEntry(A, w[i].q));
     func_020faa60(2);
     func_020faa60(1);
     if (Unit_TestFlagSafe(w[i].h, 2) != 0) goto set;
@@ -179,7 +179,7 @@ c3:
     f30 = 0;
     if (fl != 0) {
         if (f34 == 0) {
-            func_020700dc(SYS);
+            BattleCalc_AcquireRuntime(SYS);
             do {
                 d->fc(1);
             } while (func_020701f8(SYS) == 0);
@@ -191,7 +191,7 @@ c3:
     if (func_02063524(B) == 0) goto lad0;
 l9a4:
     if (f34 == 0) {
-        func_020700dc(SYS);
+        BattleCalc_AcquireRuntime(SYS);
         do {
             d->fc(1);
         } while (func_020701f8(SYS) == 0);
@@ -213,7 +213,7 @@ n4:
 c4:
     if (i < cnt) goto b4;
     BattleCalc_Release(SYS);
-    func_0206eb8c(h);
+    UnitActor_CopyDirectionAndPlacementToBattleSlot(h);
     f34 = 0;
 lad0:
     if (head != 0) {

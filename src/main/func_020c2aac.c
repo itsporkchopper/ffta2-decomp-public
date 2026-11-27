@@ -9,7 +9,7 @@ typedef struct { T *p; T *q; } P;
 extern P data_02131168;
 extern const char data_0211d4cc[];
 extern B *Battle_GetContext(void);
-extern void func_020700dc(void *);
+extern void BattleCalc_AcquireRuntime(void *);
 extern s32 func_020701f8(void *);
 extern R *UnitActor_FindByUnit(void *, s32);
 extern void func_02090140(u8 *, u8 *);
@@ -53,7 +53,7 @@ void func_020c2aac(s32 p0, O *p1, s32 p2)
     s32 sum;
     B *bb = Battle_GetContext();
     bb->f = bb->f + 1;
-    func_020700dc((u8 *)Battle_GetContext() + 0xc46c);
+    BattleCalc_AcquireRuntime((u8 *)Battle_GetContext() + 0xc46c);
     r6 = UnitActor_FindByUnit((u8 *)Battle_GetContext() + 0x1b8 + 0x9c00, p0);
     if (r6->fc0 == 0) {
         func_02090140(&c1, &c0);

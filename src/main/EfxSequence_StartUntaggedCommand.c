@@ -15,7 +15,7 @@ typedef struct {
 extern O *gEfxCurrentSequenceContext;
 extern void *Mem_AllocTailByCategory(s32, s32);
 extern void EfxCommand_Init(void *, void *, s32, s32);
-extern s32 func_0203a254(void *, s32);
+extern s32 EfxCommand_StartPlayback(void *, s32);
 extern void func_0203a24c(void *);
 extern void Mem_FreeAny(void *);
 
@@ -34,7 +34,7 @@ body:
         }
         EfxCommand_Init(o->a[i], p, o->f6e, r);
         ((u8 *)o->a[i])[0xd] = 0;
-        if (func_0203a254(o->a[i], i) == 0) {
+        if (EfxCommand_StartPlayback(o->a[i], i) == 0) {
             if (o->a[i] != 0) {
                 func_0203a24c(o->a[i]);
                 Mem_FreeAny(o->a[i]);

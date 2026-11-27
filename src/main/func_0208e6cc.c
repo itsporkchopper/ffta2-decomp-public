@@ -31,7 +31,7 @@ extern s32 gMapDataArchiveIndex, gMapTextureArchiveIndex, gMapPaletteArchiveInde
 extern u8 gMapCtrlAsyncPath[], gMapDataIndexAsyncPath[], gMapTextureIndexAsyncPath[], gMapPaletteIndexAsyncPath[], data_0211cc68[], gMapDataArchivePath[], data_0211cc90[], data_0211cca4[], gMapTextureDataArchivePath[], data_0211cccc[], gMapPaletteDataArchivePath[];
 extern s32 FileEntry_QueueAllocatedRead(void *, s32, s32, void *);
 extern s32 FileEntry_PollFourLoadRecords(void *);
-extern s32 func_0208adfc();
+extern s32 FileEntry_QueuePackedAllocatedRead();
 extern s32 TransferQueue_QueueNextChunk();
 extern void OS_SPrintf(void *, void *, ...);
 extern s32 GraphicsTransferQueue_ContainsTransfer(s32, s32);
@@ -115,7 +115,7 @@ s32 func_0208e6cc(void)
             r6 = gMapControl.p->fa8;
             OS_SPrintf(b90, data_0211cc68, r6);
             r5 = (s32)gMapControl.p;
-            gMapControl.p->f1bc = func_0208adfc(((G *)r5)->f1c8, 6, gMapDataArchiveIndex, gMapDataArchivePath, r6, 0);
+            gMapControl.p->f1bc = FileEntry_QueuePackedAllocatedRead(((G *)r5)->f1c8, 6, gMapDataArchiveIndex, gMapDataArchivePath, r6, 0);
         }
         break;
     case 6:
@@ -134,9 +134,9 @@ s32 func_0208e6cc(void)
             OS_SPrintf(b50, data_0211cc90, r5);
             r6 = (s32)gMapControl.p;
             if (((G *)r6)->fl.b8 != 0) {
-                gMapControl.p->f1c0 = func_0208adfc(((G *)r6)->f1c8, 5, gMapTextureArchiveIndex, data_0211cca4, r5, &vc);
+                gMapControl.p->f1c0 = FileEntry_QueuePackedAllocatedRead(((G *)r6)->f1c8, 5, gMapTextureArchiveIndex, data_0211cca4, r5, &vc);
             } else {
-                gMapControl.p->f1c0 = func_0208adfc(((G *)r6)->f1c8, 6, gMapTextureArchiveIndex, gMapTextureDataArchivePath, r5, &vc);
+                gMapControl.p->f1c0 = FileEntry_QueuePackedAllocatedRead(((G *)r6)->f1c8, 6, gMapTextureArchiveIndex, gMapTextureDataArchivePath, r5, &vc);
             }
             gMapControl.p->fd8 = vc;
         }
@@ -158,7 +158,7 @@ s32 func_0208e6cc(void)
             if (gMapControl.p->f4 < (*(T * volatile *)&gMapControlData)->e[i].f3) r5 += gMapControl.p->f4;
             OS_SPrintf(b10, data_0211cccc, r5);
             r6 = (s32)gMapControl.p;
-            gMapControl.p->f1c4 = func_0208adfc(((G *)r6)->f1c8, 5, gMapPaletteArchiveIndex, gMapPaletteDataArchivePath, r5, &v8);
+            gMapControl.p->f1c4 = FileEntry_QueuePackedAllocatedRead(((G *)r6)->f1c8, 5, gMapPaletteArchiveIndex, gMapPaletteDataArchivePath, r5, &v8);
             gMapControl.p->fe2 = v8;
         }
         break;

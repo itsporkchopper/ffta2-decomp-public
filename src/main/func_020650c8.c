@@ -11,7 +11,7 @@ extern u32 MapCursor_GetMode(void);
 extern void func_020a0798(u32);
 extern u32 UnitActor_GetUnit(O *);
 extern void func_020479fc(u32, u32);
-extern void func_02061540(u32, u32, u32, F *);
+extern void Battle_MoveCameraToUnitAndWait(u32, u32, u32, F *);
 extern BOOL func_020c37a8(u32);
 extern void UiTextPanel_Show(u32, u32, u32, u32);
 extern void UiTextPanel_SetNormalBrightnessById(u32, u32);
@@ -22,7 +22,7 @@ extern u8 func_02064f50(u32, u32, u32);
 extern u8 func_02064dcc(u32, u32, u32);
 extern void func_02082ac4(u8 *);
 extern u32 Pad_GetPressed(void);
-extern u32 func_02064c54(u32, O *, u8 *, u8 *);
+extern u32 Battle_ApplyDirectionTouchInput(u32, O *, u8 *, u8 *);
 extern void *func_020a0c74(void);
 extern void Sound_PlayMenuEffect(u32);
 extern void UnitActor_QueueTurnByUnit(u32, u32, u32);
@@ -47,7 +47,7 @@ u32 func_020650c8(u32 a, O *o, u32 c, u32 d, u32 e, F *f)
     v14 = MapCursor_GetMode();
     func_020a0798(0);
     if (e) func_020479fc(UnitActor_GetUnit(o), 1);
-    func_02061540(a, UnitActor_GetUnit(o), c, f);
+    Battle_MoveCameraToUnitAndWait(a, UnitActor_GetUnit(o), c, f);
     if (!func_020c37a8(UnitActor_GetUnit(o))) {
         UiTextPanel_Show(0, 3, 0x23de, 0);
         UiTextPanel_SetNormalBrightnessById(3, d);
@@ -85,7 +85,7 @@ u32 func_020650c8(u32 a, O *o, u32 c, u32 d, u32 e, F *f)
             func_02082ac4(Battle_GetContext());
         } else {
             r8 = Pad_GetPressed();
-            if (!(r8 & 0xf0)) r7 = func_02064c54(0, o, &l.b20, &l.b21);
+            if (!(r8 & 0xf0)) r7 = Battle_ApplyDirectionTouchInput(0, o, &l.b20, &l.b21);
             if (r7 != 0) { r8 = r7; goto dpad; }
         }
         if (!((Fl *)func_020a0c74())->f0) {

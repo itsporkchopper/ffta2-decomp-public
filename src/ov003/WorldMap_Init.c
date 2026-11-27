@@ -91,7 +91,7 @@ extern u8 gWorldMapAirLine2TexturePath[], gWorldMapAirLine1TexturePath[], gWorld
 
 extern s32 FileEntry_AreAllDone(void);
 extern void FileEntry_SetReadChunkSize(s32);
-extern void func_020210b4(s32);
+extern void Graphics_ConfigureDisplayLayout(s32);
 extern void GraphicsHeap_Init(s32);
 extern void func_020838e4(s32);
 extern void func_02026454(void);
@@ -117,7 +117,7 @@ extern s32 FileEntry_GetSize(FileReadBufferAccess *);
 extern void FileEntry_Close(FileReadBufferAccess *);
 extern u8 func_020a3828(s32, s32, s32);
 extern s32 UiTexture_PollTransfers(s32, s32);
-extern s32 func_020a4120(void *, void *, void *, s32);
+extern s32 UiTexture_CreateFromPixelBuffer(void *, void *, void *, s32);
 extern void Mem_Free(void *);
 extern s32 UiObj_Create(s32, s32, void *, s32);
 extern void UiObj_ShowTree(s32);
@@ -169,7 +169,7 @@ void WorldMap_Init(TaskCallbackAccess *self)
 
     WAIT(FileEntry_AreAllDone());
     FileEntry_SetReadChunkSize(0x40000);
-    func_020210b4(3);
+    Graphics_ConfigureDisplayLayout(3);
     GraphicsHeap_Init(4);
     func_020838e4(4);
     func_02026454();
@@ -285,7 +285,7 @@ void WorldMap_Init(TaskCallbackAccess *self)
         textureDescriptor.e = 1;
         paletteData = airLineTextureData->d;
         paletteData += airLineTextureData->paletteByteOffset;
-        gWorldMap->fe8 = func_020a4120(&textureDescriptor, airLineTextureData->d, gWorldMapAirLineTextureKey, 1);
+        gWorldMap->fe8 = UiTexture_CreateFromPixelBuffer(&textureDescriptor, airLineTextureData->d, gWorldMapAirLineTextureKey, 1);
         func_020a3828(gWorldMap->fe8, (s32)paletteData, airLineTextureData->s6);
         WAIT(UiResource_AreLoadsComplete());
         {

@@ -40,10 +40,10 @@ extern void Obj_DestroyById(void *);
 extern s32 FX_ModS32(s32, s32);
 extern s32 FX_DivS32(s32, s32);
 extern s32 Msg_GetString(u32, void *, void *);
-extern s32 func_02085498(u32, u32);
+extern s32 Msg_MeasureMaxLineWidth(u32, u32);
 extern s32 Text_GetLineWidth(void *, u32);
 extern void MI_CpuFill8(void *, u32, u32);
-extern s32 func_02056fb4(void *);
+extern s32 Obj_CreateTileText(void *);
 extern u32 Unit_GetProperty(u32, u32);
 extern u32 Unit_GetBattleSlotProperty(u32, u32);
 extern void Battle_CopyCachedUnitOrder(void *, u32, u32);
@@ -134,7 +134,7 @@ body:
                 w.c.h2 = 0x68;
                 Msg_GetString(r4, &w.c.f8, &w.c.f14);
                 w.c.f1c = r4;
-                data_02130510.f6cc = func_02056fb4(&w.c);
+                data_02130510.f6cc = Obj_CreateTileText(&w.c);
                 data_02130510.f6d4 = e->f25;
             } else if (e->f24 != 1) {
                 if (data_02130510.f6cc != -1) Obj_DestroyById(data_02130bdc);
@@ -213,15 +213,15 @@ L7398:
             Text_Concat(data_02130f0c, r9, w.buf34);
             w.b.f8 = (u32)data_02130f0c;
             w.b.h0 = 0xb8 - (Text_GetLineWidth(data_02130f0c, 0) >> 1);
-            data_02130510.f6d0 = func_02056fb4(&w.b);
+            data_02130510.f6d0 = Obj_CreateTileText(&w.b);
         } else {
             w.b.f1c = r6;
             Msg_GetString(r6, &w.b.f8, &w.b.f14);
-            w.b.h0 = 0xb8 - (func_02085498(r6, 0) >> 1);
+            w.b.h0 = 0xb8 - (Msg_MeasureMaxLineWidth(r6, 0) >> 1);
             {
                 E12 *t = func_020a6ec0(w.b.f1c);
                 if (t != 0) w.b.f20 = (u32)t->buf;
-                cc = func_02056fb4(&w.b);
+                cc = Obj_CreateTileText(&w.b);
                 data_02130510.f6d0 = cc;
                 if (t == 0) {
                     Z *z = Obj_FindById(cc);

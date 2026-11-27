@@ -30,7 +30,7 @@ typedef struct {
 extern G data_02128068;
 extern u16 data_0211bedc[];
 extern s32 EfxPool_BeginResourceLoad(N *);
-extern void func_021145a0(void);
+extern void ResourceHeap_EnsureAllocatedRegion(void);
 
 u32 EfxPool_CreateLoadRequest(u32 a0, u16 a1, u32 a2)
 {
@@ -70,7 +70,7 @@ u32 EfxPool_CreateLoadRequest(u32 a0, u16 a1, u32 a2)
     body:
         if (a1 == v) {
             n->w24 = 5;
-            func_021145a0();
+            ResourceHeap_EnsureAllocatedRegion();
         }
         i++;
     cond:

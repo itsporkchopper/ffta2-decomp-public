@@ -6,7 +6,7 @@ typedef struct {
 
 extern MenuUnitLifecycleAccess gMenuUnitListRuntimeHeader;
 extern void MI_CpuFill8(void *, s32, s32);
-extern void func_020210b4(s32);
+extern void Graphics_ConfigureDisplayLayout(s32);
 extern void GraphicsHeap_Init(s32);
 extern void func_020838e4(s32);
 extern void Msg_LoadGroup(s32, s32, s32);
@@ -17,7 +17,7 @@ extern void SystemData_LoadTable(s32, s32);
 void MenuUnitList_InitializeRuntime(void) {
     MI_CpuFill8(&gMenuUnitListRuntimeHeader, 0, 0x14c);
     gMenuUnitListRuntimeHeader.lifecycleState = 1;
-    func_020210b4(2);
+    Graphics_ConfigureDisplayLayout(2);
     GraphicsHeap_Init(3);
     func_020838e4(3);
     Msg_LoadGroup(5, 0x34, 0);

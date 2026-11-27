@@ -60,7 +60,7 @@ extern void func_0205967c(u8 *h, u32 z);
 extern void UnitActor_SetVisible(u8 *h, u32 z);
 extern void UnitActor_SetAnimationPaused(u8 *h, u32 z);
 extern void func_0207c564(S *s, Vt *v);
-extern void func_0207c49c(u32 a, u32 b, u32 c, Vt *v);
+extern void BattleVisual_PlayAnimationAndUnitEffect(u32 a, u32 b, u32 c, Vt *v);
 extern s32 func_0207c5c4(S *s);
 extern s32 func_02048c08(u32 a, u32 b);
 extern s32 func_02048c64(u32 a, u32 b);
@@ -79,13 +79,13 @@ extern const u8 data_0211c930[];
 extern void BattleScript_DispatchNative(void);
 extern u16 func_02048f74(u32 a, u32 b, u32 c, u32 d);
 extern u32 func_02062ab4(void *g, u8 *h, u32 a, u16 b, u16 c, u8 d, s32 e, Vt *v);
-extern void func_021145a0(void);
+extern void ResourceHeap_EnsureAllocatedRegion(void);
 extern s32 func_0207c448(S *s);
 extern void func_0207c194(S *s, void *l);
 extern s32 BattleVisual_AreEffectHandlesReadyOrAbsent(void *l);
 extern void func_0207c250(S *s, void *l);
 extern void UnitActor_QueueTurnByUnit(u32 h, u32 a, u32 n);
-extern u32 func_02062964(void *g, u8 *h, u32 a, u32 b, u32 c, s32 *d, Vt *v);
+extern u32 UnitActor_PrepareAbilityAnimation(void *g, u8 *h, u32 a, u32 b, u32 c, s32 *d, Vt *v);
 extern void UnitActor_QueueAnimationByUnit(u32 a, u32 b, u32 c, u8 d, u32 e);
 extern void UnitActor_QueueAnimationWaitByUnit(u32 h);
 extern void *Task_Create(u32 a, void *cb, u32 b, u32 c);
@@ -130,7 +130,7 @@ u32 func_0207c7a0(G *a0, S *s, O *o)
         }
     }
     func_0207c564(s, a0->vt);
-    if (s->h2c & 4) func_0207c49c(s->f38, 3, s->b34, a0->vt);
+    if (s->h2c & 4) BattleVisual_PlayAnimationAndUnitEffect(s->f38, 3, s->b34, a0->vt);
     if (func_0207c5c4(s) != 0) goto end;
     if (func_02048c08(s->h2e, id) != 0) {
         Q *q = func_0207b998(s);
@@ -179,7 +179,7 @@ afterstr:
             o->h4 = func_02062ab4((u8 *)a0 + 0x1b8 + 0x9c00, hh, s->h2e, r9, cc, (u8)o->h6, r10, a0->vt);
         }
         if (r->f16) {
-            func_021145a0();
+            ResourceHeap_EnsureAllocatedRegion();
             if (r->h4 == 0xffff || r->h4 == 0xfffd) {
                 if (func_0207c448(s) != 0) func_0207c194(s, o->fc);
             }
@@ -206,7 +206,7 @@ afterstr:
             if ((s->h2c & 1) && s->h30 == 0x340) {
                 r5 = 7;
             } else {
-                r5 = func_02062964((u8 *)a0 + 0x1b8 + 0x9c00, h, s->h2e, (u16)s->f20, func_0207c0d0(s), &l.flag, a0->vt);
+                r5 = UnitActor_PrepareAbilityAnimation((u8 *)a0 + 0x1b8 + 0x9c00, h, s->h2e, (u16)s->f20, func_0207c0d0(s), &l.flag, a0->vt);
             }
         } else {
             r5 = 0xff;

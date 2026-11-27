@@ -3,15 +3,15 @@ typedef struct { u16 v; u8 pad[30]; } E;
 extern u8 gMsgGroups[];
 extern u16 data_0211a238[];
 extern E gMsgGroupBaseMessageIds[];
-extern void func_02084898(void);
+extern void Msg_LoadLocalizedArchiveIndex(void);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void MsgGroup_Unload();
-extern void func_02084bc0();
-extern void func_020a97ac(void);
+extern void MsgGroup_LoadBlocking();
+extern void MenuGraphics_LoadUnitArchiveIndex(void);
 void func_0208492c(void)
 {
     s32 i;
-    func_02084898();
+    Msg_LoadLocalizedArchiveIndex();
     MI_CpuFill8(gMsgGroups, 0, 0x5e0);
     i = 0;
     goto cond;
@@ -21,10 +21,10 @@ body:
 cond:
     if (i < 0x2f) goto body;
     MsgGroup_Unload(0);
-    func_02084bc0(8, 0);
+    MsgGroup_LoadBlocking(8, 0);
     MsgGroup_Unload(1);
-    func_02084bc0(8, 1);
+    MsgGroup_LoadBlocking(8, 1);
     MsgGroup_Unload(9);
-    func_02084bc0(8, 9);
-    func_020a97ac();
+    MsgGroup_LoadBlocking(8, 9);
+    MenuGraphics_LoadUnitArchiveIndex();
 }

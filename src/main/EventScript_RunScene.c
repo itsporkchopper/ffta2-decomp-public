@@ -7,7 +7,7 @@ extern s32 EventAudio_IsStreamActive(void);
 extern void func_0208871c(void);
 extern void EventScript_CreateQueueTask(s32);
 extern void EventScript_SetSceneTransitionState(s32);
-extern s32 func_020885bc(void);
+extern s32 Scene_PollSharedResourceLoads(void);
 extern void func_02088798(void);
 extern s32 func_02088b58(void);
 extern s32 func_020ab6e8(void);
@@ -33,7 +33,7 @@ void EventScript_RunScene(S *s)
         s->state = 1;
         return;
     case 1:
-        if (func_020885bc() == 0) return;
+        if (Scene_PollSharedResourceLoads() == 0) return;
         func_02088798();
         s->state = 2;
         return;

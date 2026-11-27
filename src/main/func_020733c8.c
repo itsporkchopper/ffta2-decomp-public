@@ -12,7 +12,7 @@ extern void func_0206d6d8(void);
 extern s32 Unit_GetNthWeapon(s32 o, s32 k);
 extern s32 func_02072480(u8 *g, s32 a, s32 b, u16 c, u8 e, u8 f, s8 h, s8 k, s32 d);
 extern s32 func_02072804(u32 *out, u8 *g, s32 obj, void *cmp, H *wp, u8 h, u8 k, s32 fl);
-extern void func_02072a50(u32 *a, s32 n, s32 v);
+extern void UnitActor_SetPalettePulseEnabledForUnitArray(u32 *a, s32 n, s32 v);
 extern void func_020478e4(s32 a, s32 b, s32 c, void *d);
 extern s32 AbilityData_GetRecord(u32 a);
 extern s32 func_02047068(u16 a);
@@ -106,7 +106,7 @@ s32 func_020733c8(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, u8 p6, u8 p7, s32 p8, 
         ok = 0;
     } else {
         cnt44 = func_02072804(arr138, g, obj, P, wp, p6, p7, p10);
-        func_02072a50(arr138, cnt44, 1);
+        UnitActor_SetPalettePulseEnabledForUnitArray(arr138, cnt44, 1);
         if (cnt44 != 0) {
             ok = 1;
         } else {
@@ -233,7 +233,7 @@ L3c50:
                 Sound_PlayMenuEffect(0xa);
             } else {
                 Sound_PlayMenuEffect(4);
-                func_02072a50(arr138, cnt44, 0);
+                UnitActor_SetPalettePulseEnabledForUnitArray(arr138, cnt44, 0);
                 ((Hd *)(g + 0xc000))->p->f(1);
                 func_020727a0(p11, wp->f0, irq);
                 if (irq == 0 || p8 == 0) {
@@ -278,7 +278,7 @@ L3c50:
             } else {
                 Sound_PlayMenuEffect(1);
                 func_020479fc(0, 0);
-                func_02072a50(arr138, cnt44, 0);
+                UnitActor_SetPalettePulseEnabledForUnitArray(arr138, cnt44, 0);
                 *(volatile u8 *)outp = p6;
                 outp[1] = p7;
                 ((Out2 *)(outp + 2))->f3 = (u8)p10;

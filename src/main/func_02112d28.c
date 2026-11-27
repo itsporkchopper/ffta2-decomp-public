@@ -77,7 +77,7 @@ typedef struct {
 } F;
 
 extern const Ents data_0211b8c0;
-extern s32 func_02085498(u32, s32);
+extern s32 Msg_MeasureMaxLineWidth(u32, s32);
 extern s32 Msg_GetString(u32, s32, s32);
 extern s32 Text_CountExpandedUnits(s32);
 extern F *func_020a0c74(void);
@@ -94,7 +94,7 @@ extern s32 UiTextPanel_GetTouchStateById(s32);
 extern void Sound_PlayMenuEffect(s32);
 extern void Obj_RequestCloseById(s32);
 extern s32 Obj_GetChoiceIndexById(s32);
-extern void func_02056700(s32, s32, s32, s32);
+extern void Obj_ReplaceListRowTextById(s32, s32, s32, s32);
 extern void func_0205384c(s32);
 extern void func_02053788(s32, void *);
 extern void UiTextPanel_HideById(s32);
@@ -131,13 +131,13 @@ s32 func_02112d28(u8 *o)
     i = 0;
     goto cond1;
 body1:
-    v = func_02085498(*(u16 *)((u8 *)&w.ents + i * 8), 0);
+    v = Msg_MeasureMaxLineWidth(*(u16 *)((u8 *)&w.ents + i * 8), 0);
     if (v > mA) mA = v;
     bb = *(u16 *)((u8 *)&w.ents.e[0].h[1] + i * 8);
-    v = func_02085498(bb, 0);
+    v = Msg_MeasureMaxLineWidth(bb, 0);
     if (v > mB) mB = v;
     cc = *(u16 *)((u8 *)&w.ents.e[0].h[2] + i * 8);
-    v = func_02085498(cc, 0);
+    v = Msg_MeasureMaxLineWidth(cc, 0);
     if (v > mB) mB = v;
     v = Text_CountExpandedUnits(Msg_GetString(bb, 0, 0));
     if (v > mC) mC = v;
@@ -236,7 +236,7 @@ cond2:
             d = (s32)((u32)st - 0xc);
             pf[idx] = pf[idx] ^ 1;
             if ((u32)d <= 1) Sound_PlayMenuEffect(1);
-            func_02056700(w.h1, idx, Msg_GetString(*(u16 *)((u8 *)((&w.ents.e[0].h[0]) + idx * 4) + pf[idx] * 2), 0, 0), 1);
+            Obj_ReplaceListRowTextById(w.h1, idx, Msg_GetString(*(u16 *)((u8 *)((&w.ents.e[0].h[0]) + idx * 4) + pf[idx] * 2), 0, 0), 1);
             last = 0xfe;
         }
         if (idx == last && (u32)d > 1) goto skip;

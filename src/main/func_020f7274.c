@@ -42,7 +42,7 @@ extern void func_020f7164(O *);
 extern void MenuWidget_SetNestedListHitTestEnabled(void *, s32);
 extern void *MenuWidget_CreateMessageRequestHost(u32);
 extern void *func_020f7054(u32, void *, void *);
-extern s32 func_ov007_0213e5c0(void *, u32);
+extern s32 MenuWidget_GetPackedChoiceCodeByType(void *, u32);
 extern void func_020f677c(void *);
 extern void MenuWidget_Dismiss(void *);
 extern void *MenuWidget_CreateListSelectionHost(u32, void *, u32);
@@ -94,7 +94,7 @@ s32 func_020f7274(O *o, u32 st)
     case 4: {
         s32 r;
         func_020f7164(o);
-        r = func_ov007_0213e5c0(o->b88, data_02131b7c[0].p->b0);
+        r = MenuWidget_GetPackedChoiceCodeByType(o->b88, data_02131b7c[0].p->b0);
         MI_CpuFill8(&sb, 0, 8);
         sb.fl0 = 1;
         sb.fl1 = 1;

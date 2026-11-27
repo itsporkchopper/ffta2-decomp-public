@@ -30,7 +30,7 @@ typedef struct {
     u32 c;
 } P;
 
-extern s32 func_02090384(void *, u32, u32);
+extern s32 Map_GetTileInfo(void *, u32, u32);
 
 s32 func_02042d8c(P *a, s32 x, s32 y)
 {
@@ -39,7 +39,7 @@ s32 func_02042d8c(P *a, s32 x, s32 y)
     if (x < 0 || y < 0) {
         return 0;
     }
-    if (func_02090384(&q, (u8)x, (u8)y) == 0) {
+    if (Map_GetTileInfo(&q, (u8)x, (u8)y) == 0) {
         return 0;
     }
     f = q.fl;

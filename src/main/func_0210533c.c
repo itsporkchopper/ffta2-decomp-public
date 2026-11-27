@@ -11,8 +11,8 @@ extern u16 Pad_GetRepeat(void);
 extern void MenuWidget_MapTouchHitToPadInput(s32, u16 *, u16 *, s32);
 extern u32 func_ov007_021420d0(s32);
 extern u32 func_ov007_02142100(s32);
-extern u32 func_ov007_021420ac(s32);
-extern u32 func_ov007_02142070(s32);
+extern u32 MenuWidget_GetStoredGridEntryId(s32);
+extern u32 MenuWidget_GetCurrentGridCellEntryId(s32);
 extern u32 func_020f5e4c(u32);
 
 u32 func_0210533c(S *s)
@@ -37,9 +37,9 @@ u32 func_0210533c(S *s)
     } else {
         return 0xffff;
     }
-    r6 = func_ov007_021420ac(s->fa0);
+    r6 = MenuWidget_GetStoredGridEntryId(s->fa0);
     if (r5 == r6) {
-        t = func_ov007_02142070(s->fa0);
+        t = MenuWidget_GetCurrentGridCellEntryId(s->fa0);
         if (t == r6) return 0xffff;
     }
     r6 = func_020f5e4c(r6);

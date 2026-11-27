@@ -61,7 +61,7 @@ extern void UiList_InitHitRects(void *w, void *a, s32 b, s32 c);
 extern u32 UiList_GetVisibleRowCount(void *w);
 extern void *Mem_AllocByCategory(u32 n, s32 z);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern void *func_020a5278(void *a, s32 b, s32 c);
+extern void *ItemIcon_CreateTextureStrip(void *a, s32 b, s32 c);
 extern void UiImage_SetTexture(void *a, void *b);
 extern void UiObj_ConfigureTransitions(void *o, UiTransitionHalfwordPair *p);
 extern void UiObj_ShowTree(void *o);
@@ -130,7 +130,7 @@ s32 ItemMenu_HandleItemListEvent(ItemMenuListPanelAccess *panel, s32 *message)
         i++;
         lc1:
         if (i < panel->visibleRowCount) goto lb1;
-        panel->rowTextureResource = func_020a5278(data_0211e1ec, panel->visibleRowCount, 3);
+        panel->rowTextureResource = ItemIcon_CreateTextureStrip(data_0211e1ec, panel->visibleRowCount, 3);
         UiImage_SetTexture(panel->iconElement, panel->rowTextureResource);
         transitions = *(UiTransitionConfigCopy *)gItemMenuItemListTransitionStorage;
         UiObj_ConfigureTransitions(panel, transitions.pairs);

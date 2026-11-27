@@ -3,7 +3,7 @@
 #pragma opt_lifetimes off
 
 extern void Msg_GetString(u32, s32 *, s32 *);
-extern u32 func_02085498(u32, s32);
+extern u32 Msg_MeasureMaxLineWidth(u32, s32);
 
 u8 func_020daa00(u16 id, s32 n)
 {
@@ -16,7 +16,7 @@ u8 func_020daa00(u16 id, s32 n)
     goto cond;
 body:
     Msg_GetString(id, &a, &b);
-    v = func_02085498(id, b);
+    v = Msg_MeasureMaxLineWidth(id, b);
     if (v > mx) mx = v;
     i++;
     id = id + 1;

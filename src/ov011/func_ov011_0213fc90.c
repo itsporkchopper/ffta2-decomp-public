@@ -20,7 +20,7 @@ extern u8 gMenuItemIconTextureCacheName[];
 extern u8 gMenuSpritesSupplementalDslName[];
 extern void UiDsl_InitLoadDescriptor(void *);
 extern u32 UiDsl_SubmitLoadDescriptor(void *);
-extern u32 func_020a5278(void *, s32, s32);
+extern u32 ItemIcon_CreateTextureStrip(void *, s32, s32);
 extern u32 func_020a5354(s32);
 extern s32 func_0208ac10(void);
 
@@ -31,7 +31,7 @@ void func_ov011_0213fc90(Self *self) {
     s.c = 2;
     s.d = 3;
     self->w78 = UiDsl_SubmitLoadDescriptor(&s);
-    self->w80 = func_020a5278(gMenuItemIconTextureCacheName, 8, 3);
+    self->w80 = ItemIcon_CreateTextureStrip(gMenuItemIconTextureCacheName, 8, 3);
     self->w84 = func_020a5354(3);
     if (func_0208ac10() == 0 || func_0208ac10() == 4 || func_0208ac10() == 7) {
         s.b = (u32)gMenuSpritesSupplementalDslName;

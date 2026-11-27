@@ -5,12 +5,12 @@ extern void func_02033a34(O *o, s32 q);
 extern void func_02032f64(O *o, s32 q);
 extern void func_02031dbc(O *o, s32 q);
 extern void func_02041130(O *o, s32 q);
-extern void func_020e81bc(O *o, s32 q);
+extern void EfxElement_ApplyBg3BlendAndQueueAffine(O *o, s32 q);
 extern void func_020d29d0(O *o, s32 q);
 extern void func_020d6b4c(O *o, s32 q);
 extern void func_020d6f40(O *o, s32 q);
 extern void func_020f0518(O *o, s32 q);
-extern void func_020f9f84(O *o, s32 q);
+extern void EfxElement_DrawTransformed3DQuad(O *o, s32 q);
 void EfxElement_DrawByKind(O *element, s32 nodeContext)
 {
     if (element->elementResource->drawToggleThreshold != 0) {
@@ -26,13 +26,13 @@ void EfxElement_DrawByKind(O *element, s32 nodeContext)
     case 5: func_02032f64(element, nodeContext); break;
     case 0xa2: func_02031dbc(element, nodeContext); break;
     case 0xd: func_02041130(element, nodeContext); break;
-    case 0xe: func_020e81bc(element, nodeContext); break;
+    case 0xe: EfxElement_ApplyBg3BlendAndQueueAffine(element, nodeContext); break;
     case 0xd2: break;
     case 0xd4: func_020d29d0(element, nodeContext); break;
     case 0xd5: func_020d6b4c(element, nodeContext); break;
     case 0xd6: func_020d6f40(element, nodeContext); break;
     case 0: case 1: case 3: case 4: case 6: case 7: case 8: case 9: case 10: case 11: case 12: break;
     case 0xf: func_020f0518(element, nodeContext); break;
-    case 0x10: func_020f9f84(element, nodeContext); break;
+    case 0x10: EfxElement_DrawTransformed3DQuad(element, nodeContext); break;
     }
 }

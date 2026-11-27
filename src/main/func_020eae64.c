@@ -74,7 +74,7 @@ extern s32 func_020d3a5c(void);
 extern s32 Text_ResolveSubstitution(s32 a, s32 b);
 extern void Text_Copy(void *a, s32 b);
 extern s32 Msg_GetString(s32 a, s32 b, s32 c);
-extern s32 func_02056fb4(void *q);
+extern s32 Obj_CreateTileText(void *q);
 extern s32 Scene_GetCurrentId(void);
 extern s32 SystemData_GetTable(s32 a);
 extern void SubOam_ClearRange(s32 a, s32 b);
@@ -158,7 +158,7 @@ c1:
     } else {
         Text_Copy(q.f8, Msg_GetString(0x23c2, 0, 0));
     }
-    data_0211e2d4[0] = func_02056fb4(&q);
+    data_0211e2d4[0] = Obj_CreateTileText(&q);
     if (Scene_GetCurrentId() == 4) {
         goto wc;
     wb:
@@ -297,7 +297,7 @@ c1:
                 if (MsgGroup_GetLoadState(7) != 2) goto wb2;
                 Text_Copy(q.f8, Msg_GetString((u16)(n + 0x358 + 0x1800), 0, 0));
                 if (data_0211e2d4[3] != -1) Obj_DestroyById(data_0211e2e0);
-                data_0211e2d4[3] = func_02056fb4(&q);
+                data_0211e2d4[3] = Obj_CreateTileText(&q);
                 cnt = n;
             } else if (n == 0) {
                 if (data_0211e2d4[3] != -1) Obj_DestroyById(data_0211e2e0);
@@ -317,7 +317,7 @@ c1:
                 q.f1c = n + 0x328 + 0x2000;
                 q.f8 = buf;
                 if (data_0211e2d4[2] != -1) Obj_DestroyById(data_0211e2dc);
-                data_0211e2d4[2] = func_02056fb4(&q);
+                data_0211e2d4[2] = Obj_CreateTileText(&q);
                 k = SaveData_GetByteVariable(0xc3);
                 if (k != 0) {
                     MI_CpuFill8(&q, 0, 0x28);
@@ -358,7 +358,7 @@ c1:
                         q.f8 = bp;
                         if (h != -1) Obj_DestroyById(data_0211e2d8);
                     }
-                    data_0211e2d4[1] = func_02056fb4(&q);
+                    data_0211e2d4[1] = Obj_CreateTileText(&q);
                     func_020eaaa8(data_02131a30.f1c + G2S_GetBG0ScrPtr(), v);
                 } else {
                     if (data_0211e2d4[1] != -1) Obj_DestroyById(data_0211e2d8);

@@ -66,7 +66,7 @@ extern s32 func_0210d16c(u32, u16 *, u8 *, u32, u32);
 extern void OS_ReleaseLockID(u32);
 extern void func_021129b8(s32);
 extern void Obj_ShowMessageAndWaitForClose(TitleSceneCallbackAccess *a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g);
-extern s32 func_0201e554(TitleSceneCallbackAccess *a, u32 b, u32 c, u32 d, u32 e, u32 f);
+extern s32 Obj_RunMessagePromptAndCompareChoice(TitleSceneCallbackAccess *a, u32 b, u32 c, u32 d, u32 e, u32 f);
 extern s32 Title_CheckLinkedSavePayloads(TitleSceneCallbackAccess *a, u16 *b);
 extern void func_0210da34(u16 *);
 extern void func_02112c40(TitleSceneCallbackAccess *a, u32 b);
@@ -492,7 +492,7 @@ fin:
                     scene->callback(one);
                 }
                 Sound_PlayMenuEffect(0xb);
-                if (func_0201e554(scene, 0xcb90, 0x20, 0, 0, 1) != 0) {
+                if (Obj_RunMessagePromptAndCompareChoice(scene, 0xcb90, 0x20, 0, 0, 1) != 0) {
                     done = 0;
                 }
                 if (Title_CheckLinkedSavePayloads(scene, &w.buf38) != 0) {

@@ -14,7 +14,7 @@ extern Win *UiObj_Create(u32, u32, void *, u32);
 extern void UiObj_SetHitTestEnabled(void *, u32);
 extern u8 *Auction_GetActionChoiceData(u32);
 extern void Obj_ShowMessageAndWaitForClose(void *, u32, u32, u32, u32, u32, u32);
-extern s32 func_0201e554(void *, u32, u32, u32, u32, u32);
+extern s32 Obj_RunMessagePromptAndCompareChoice(void *, u32, u32, u32, u32, u32);
 extern void AuctionSub_ApplyDisplayedValueDeduction(void *, u32, u32);
 extern void UiObj_RequestDestroy(void *);
 extern s32 UiObj_TestRegistryAbsence(void *);
@@ -60,7 +60,7 @@ s32 AuctionSub_RunActionChoiceList(Obj *a)
                 ((volatile T4 *)&t)->b[3] = x3;
                 if (t.b[sel2] >= p->b1) {
                     Obj_ShowMessageAndWaitForClose(a, 0xac18, 0x40, z, 0, 0, 0);
-                } else if (func_0201e554(a, 0xac1c + sel2, 0x40, z, 0, 0) == 0) {
+                } else if (Obj_RunMessagePromptAndCompareChoice(a, 0xac1c + sel2, 0x40, z, 0, 0) == 0) {
                     s32 k;
                     AuctionSub_ApplyDisplayedValueDeduction(a, p->h2, 0x64);
                     k = *(s8 *)(gAuctionSub + 0x3ef);
@@ -82,7 +82,7 @@ s32 AuctionSub_RunActionChoiceList(Obj *a)
         if (sel == 5) {
             UiObj_SetHitTestEnabled(h->f7c, 0);
             *(s8 *)(gAuctionSub + 0x3ef) = -1;
-            if (func_0201e554(a, 0xac1a, 0x40, 0, 0, 0) == 0) {
+            if (Obj_RunMessagePromptAndCompareChoice(a, 0xac1a, 0x40, 0, 0, 0) == 0) {
                 res = 0;
                 Obj_ShowMessageAndWaitForClose(a, 0xac1b, 0x40, 0, 0, 0, 0);
                 UiObj_SetHitTestEnabled(h->f7c, 1);

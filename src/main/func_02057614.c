@@ -17,9 +17,9 @@ extern s32 CameraCurve_Update(void *p);
 extern void func_02047850(void);
 extern s32 MapCursor_GetMode(void);
 extern void MapCursor_GetTilePosition(s16 *a, s16 *b, s16 *c);
-extern void func_02092234(s16 *a, s16 *b, s16 *c, s32 d, s32 e);
+extern void Map_GetTileSurfaceWorldPosition(s16 *a, s16 *b, s16 *c, s32 d, s32 e);
 extern s32 func_020e0934(void);
-extern void func_020e08d4(s32 v);
+extern void UiWindow_ShowFixedPointValue(s32 v);
 extern void UiWindow_SetFixedPointValue(s32 v);
 extern void func_020575c8(void *p);
 extern void func_020440a0(void);
@@ -52,12 +52,12 @@ void func_02057614(void)
     if (Battle_GetContext()->f930 & 2) {
         if (MapCursor_GetMode() != 0) {
             MapCursor_GetTilePosition(&x8, &x6, &x4);
-            func_02092234(&x8, &x6, &x4, x8 & 0xff, x4 & 0xff);
+            Map_GetTileSurfaceWorldPosition(&x8, &x6, &x4, x8 & 0xff, x4 & 0xff);
             F(0xc938) = x6;
         }
         e = func_020e0934();
         if (e == 0 || e == 6) {
-            func_020e08d4(F(0xc938));
+            UiWindow_ShowFixedPointValue(F(0xc938));
         } else {
             G *g = Battle_GetContext();
             if (*(s16 *)((u8 *)g + 0xc93a) != F(0xc938)) UiWindow_SetFixedPointValue(F(0xc938));

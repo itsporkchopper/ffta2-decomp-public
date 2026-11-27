@@ -6,7 +6,7 @@
 extern u32 *func_02053b38(void);
 extern u8 *UiTexture_FindByName(const void *p);
 extern u32 UiTexture_GetPaletteAddress(u8 *t, s32 z);
-extern void func_0204e4ac(void *o, s32 a);
+extern void Obj_DrawWindowFrame(void *o, s32 a);
 extern void UiScrollbar_InitDrawInfo(void *a, void *o);
 extern void UiScrollbar_Draw(void *a);
 extern s32 func_02053f8c();
@@ -142,7 +142,7 @@ c2:
         R(0x4000448) = 1;
         st = 6;
     }
-    func_0204e4ac(o, 0x190);
+    Obj_DrawWindowFrame(o, 0x190);
     if (*(u16 *)(o + 0x832) == 0) return;
     R(0x4000440) = 1;
     R(0x4000444) = 0;

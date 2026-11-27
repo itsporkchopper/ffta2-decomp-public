@@ -8,7 +8,7 @@ typedef struct {
     u8 f00; u8 pad[3]; u8 *f04; s32 f08; void *f0c; void *f10; N *f14; void *f18; N *f1c; u8 f20; u8 f21; u8 pad2[2]; u8 f24[12];
 } O;
 typedef struct { u8 b0; u8 b1; u8 b2; u8 pr[0x15]; O o; } W;
-extern void func_02049b38(s32, s32);
+extern void Obj_RunDismissibleMessagePrompt(s32, s32);
 extern N *func_0207b998(void *);
 extern N *func_0207b9a0(void *, N *);
 extern s32 Unit_GetProperty(void *, s32);
@@ -28,7 +28,7 @@ extern s32 UnitActor_IsQueueEmptyByUnit(s32, void *);
 extern s32 func_0206ef30(void);
 extern s32 func_0205d368(void *, void *, s32, s32);
 extern s32 func_020fae00(void *, s32, s32);
-extern void func_020face4(void *, s32);
+extern void BattleMapObject_UnlinkEntry(void *, s32);
 extern void func_020ba308(void);
 extern void BattleVisual_ApplyUnitVisualStateSequence(void);
 void func_02081f24(u8 *s, void *list, T *t)
@@ -44,7 +44,7 @@ void func_02081f24(u8 *s, void *list, T *t)
     s32 h;
     s32 r;
     z = 0;
-    func_02049b38(0x90e3, -1);
+    Obj_RunDismissibleMessagePrompt(0x90e3, -1);
     n = func_0207b998(list);
     goto c0;
 b0:
@@ -93,7 +93,7 @@ b2:
     r = func_020fae00(s + 0x328 + 0xc400, p0[k * 2], p1[k * 2]);
     goto c3;
 b3:
-    func_020face4(s + 0x328 + 0xc400, r);
+    BattleMapObject_UnlinkEntry(s + 0x328 + 0xc400, r);
     func_020ba308();
     r = func_020fae00(s + 0x328 + 0xc400, p0[k * 2], p1[k * 2]);
 c3:

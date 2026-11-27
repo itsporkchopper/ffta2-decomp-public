@@ -14,7 +14,7 @@ typedef struct E { u8 b0, b1, b2, b3; } E;
 extern s32 UnitActor_SwitchAnimation(void *a, u8 *b, s32 c, s32 d, s32 e, s32 f, s32 g);
 extern void UnitActor_SetAnimationPaused(u8 *b, s32 x);
 extern void Sound_PlayBattleEffect();
-extern void func_02090384(void *buf, s32 x, s32 y);
+extern void Map_GetTileInfo(void *buf, s32 x, s32 y);
 extern u8 *Unit_GetBattleSlotProperty(u8 *o, s32 k);
 extern s32 func_020428e0(void *a, void *b);
 extern void Math_LerpVec3Fx8(void *out, void *p, void *q, s32 t);
@@ -86,7 +86,7 @@ top:
             S32(0x8c) = S16(0x30) << 8;
             S32(0x90) = S16(0x32) << 8;
             S32(0x94) = S16(0x34) << 8;
-            func_02090384(L.l70, cmd->b2, cmd->b3);
+            Map_GetTileInfo(L.l70, cmd->b2, cmd->b3);
             p = Unit_GetBattleSlotProperty(*(u8 **)(b + 0xc), 0x45);
             i = cmd->b2 * 32 + 16;
             j = cmd->b3 * 32 + 16;
@@ -140,7 +140,7 @@ top:
                 if (UnitActor_SwitchAnimation(a, b, 2, cmd->b0, 0, 0, 0) == 0) return 0;
             }
             U8(0x87) = 2;
-            func_02090384(L.l58, cmd->b2, cmd->b3);
+            Map_GetTileInfo(L.l58, cmd->b2, cmd->b3);
             v = func_020428e0(Unit_GetBattleSlotProperty(*(u8 **)(b + 0xc), 0x45), L.l58);
             fa = _ffltu(v);
             FL(0x9c) = 1.0f;

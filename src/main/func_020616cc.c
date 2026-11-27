@@ -29,7 +29,7 @@ extern P *UnitActor_FindByUnit(s32 a, s32 b);
 extern s32 func_020927b4(Q *q);
 extern s32 func_02066f5c(s32 a);
 extern void func_02093240(Q *q, s32 a, s32 b);
-extern void func_02061540(s32 a, s32 b, s32 c, C *d);
+extern void Battle_MoveCameraToUnitAndWait(s32 a, s32 b, s32 c, C *d);
 extern s32 func_020c37a8(s32 a);
 extern u8 *Battle_GetContext(void);
 extern void Task_WaitForInputOrTimeout(C *c, s32 a, s32 b, s32 d, s32 e);
@@ -87,7 +87,7 @@ w1:
     }
     t34 = Unit_GetBattleSlotProperty(b, 0x34);
     func_02093240(p->c0, (u8)func_02066f5c(b), (u16)t34);
-    func_02061540(a, b, p5, cb);
+    Battle_MoveCameraToUnitAndWait(a, b, p5, cb);
     if (func_020c37a8(b) != 0) {
         s = *(S **)(Battle_GetContext() + 0xc92c);
         Task_WaitForInputOrTimeout(cb, 8, 1, 0xa9, 0);
@@ -151,7 +151,7 @@ c2:
             func_020a0798(0);
             func_020479fc(0, 1);
             func_020477d4();
-            func_02061540(a, b, p5, cb);
+            Battle_MoveCameraToUnitAndWait(a, b, p5, cb);
             tb = Battle_GetContext();
             *(s16 *)(tb + 0xc900 + 0x3e) = func_02093394(p->c0, w.buf, w.x13, w.y12) - 1;
             if (p->c0 == 0 || (p->c0 != 0 && p->c0->b14 == 3)) {

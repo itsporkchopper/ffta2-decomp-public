@@ -270,7 +270,7 @@ extern s32 func_0208a3f4();
 extern s32 func_0208a3fc();
 extern s32 BitArray_Test();
 extern s32 BitArray_Set();
-extern s32 func_02090384();
+extern s32 Map_GetTileInfo();
 extern s32 func_02094860();
 extern s32 func_020984d8();
 extern s32 Unit_GetProperty();
@@ -1024,7 +1024,7 @@ s32 func_020cceb0(S *s, u32 op)
         s32 l_68;
         s32 l_64;
         ScriptVm_ReadArguments(s, data_0211d9a4, &G.l_d8, &l_74, &l_70, &l_6c, &l_68, &l_64);
-        func_02090384(G.bufx, (u8)l_74, (u8)l_70);
+        Map_GetTileInfo(G.bufx, (u8)l_74, (u8)l_70);
         *(s32 *)l_68 = func_020428e0(Unit_GetBattleSlotProperty(G.l_d8, 0x45), G.bufx);
         *(s32 *)l_6c = (l_74 << 5) + 0x10;
         *(s32 *)l_64 = (l_70 << 5) + 0x10;
@@ -1103,7 +1103,7 @@ s32 func_020cceb0(S *s, u32 op)
         ScriptVm_ReadArguments(s, data_0211d9e8, &G.l_d8);
         a = Unit_GetBattleSlotProperty(G.l_d8, 0x2e) & 0xff;
         b = Unit_GetBattleSlotProperty(G.l_d8, 0x2f) & 0xff;
-        if (func_02090384(G.bufw, a, b) == 0) s->f208 = 0;
+        if (Map_GetTileInfo(G.bufw, a, b) == 0) s->f208 = 0;
         else s->f208 = (G.bufw[1] & 0x12) != 0;
         return 2;
     }

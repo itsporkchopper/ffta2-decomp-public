@@ -4,8 +4,8 @@ extern u32 data_0211d2ac[];
 extern struct { u32 pad[3]; u8 *fc; } data_02130d78;
 extern void Bg_SetSubScroll(s32, s32, s32);
 extern void func_020af564(s32, u32);
-extern void func_020aa120(void);
-extern void func_020aa268(void);
+extern void MenuGraphics_UploadSubObjPixels(void);
+extern void MenuGraphics_UploadStagedSubObjPalette(void);
 extern void SubOam_ClearRange(s32, s32);
 extern void MTX_Scale22_(s32 *, u32, u32);
 extern u8 *SubOam_GetBuffer(void);
@@ -42,8 +42,8 @@ void func_020af900(u32 a)
 w:
     if ((s32)*vc < 0x60) goto w;
     if ((s32)*vc > 0x96) goto w;
-    func_020aa120();
-    func_020aa268();
+    MenuGraphics_UploadSubObjPixels();
+    MenuGraphics_UploadStagedSubObjPalette();
     SubOam_ClearRange(0, -1);
     MTX_Scale22_(v, 0x1000, 0x1000);
     r7 = v[0] >> 4;

@@ -39,7 +39,7 @@ extern void UnitActor_QueueDisplacementByUnit(u32 id, s32 a, s32 b, s32 c);
 extern u32 *Mem_AllocHeap5Tail(u32 n);
 extern void UnitActor_QueueDisplacementCallbackByUnit(u32 id, s32 a, s32 b, void *fn, void *arg);
 extern void BattleVisual_ApplyDisplacementStepVisuals();
-extern void func_0206ca10(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g);
+extern void BattleVisual_QueueUnitActionAnimation(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g);
 extern void UnitActor_QueueAnimationWaitByUnit(u32 id);
 extern void BattleVisual_QueueActorRenderCopyTransition(UnitActionStepStateAccess *o, u32 a, u32 b, u32 c, u32 d, u32 e);
 extern void UnitActor_QueueAnimationByUnit(u32 id, u32 a, u32 b, u32 c, u32 d);
@@ -164,7 +164,7 @@ kbody:
                 postStepAnimationPending = 0;
             }
         } else {
-            func_0206ca10(visualState->actionContext->unit, unit, unitLink->renderSourceUnit, unitLink->b1b, animationId, usedFallbackLink, 0);
+            BattleVisual_QueueUnitActionAnimation(visualState->actionContext->unit, unit, unitLink->renderSourceUnit, unitLink->b1b, animationId, usedFallbackLink, 0);
             switch (animationId < 0xff) { default: if (usedFallbackLink != 0) visualState->f28 |= 0x10; case 0: break; }
         }
         break;

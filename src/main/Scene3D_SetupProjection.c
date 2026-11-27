@@ -11,7 +11,7 @@ extern s32 DualScreen3D_GetSwapParity(void);
 extern s32 func_0203c118(void);
 extern void G3i_OrthoW_(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i);
 extern void G3i_LookAt_(void *a, void *b, void *c, s32 d, void *e);
-extern void func_020f9804(void);
+extern void DualScreen3D_DrawRenderStateQuad(void);
 extern void func_ov000_01ffb3ec(void *p);
 extern void func_02026e58(void);
 extern void func_02057430(void);
@@ -40,7 +40,7 @@ void Scene3D_SetupProjection(void) {
         g[0xb] = 0xc80;
         g[0xb] = 0xc80 - 0x1900;
         g[0xb] = 0x5000;
-        func_020f9804();
+        DualScreen3D_DrawRenderStateQuad();
         break;
     case 4: case 5: case 6: case 7: case 8: case 9: case 10:
         v20 = gScene3DProjectionLookAtTarget;

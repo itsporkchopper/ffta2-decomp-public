@@ -29,8 +29,8 @@ typedef struct {
     u8 b8;
 } P;
 
-extern s16 func_0209235c(void);
-extern s32 func_02090384(void *, u32, u32);
+extern s16 Map_GetSurfaceHeightAtWorldPosition(void);
+extern s32 Map_GetTileInfo(void *, u32, u32);
 
 static inline s32 is2(P *p)
 {
@@ -44,14 +44,14 @@ s32 func_02042924(s32 x, s32 y, P *p)
         u32 fl;
         u32 c;
     } buf;
-    s16 h = func_0209235c();
+    s16 h = Map_GetSurfaceHeightAtWorldPosition();
     if (p == 0) {
         return h;
     }
     if (is2(p) == 0) {
         return h;
     }
-    if (func_02090384(&buf, (u8)(x / 32), (u8)(y / 32)) == 0) {
+    if (Map_GetTileInfo(&buf, (u8)(x / 32), (u8)(y / 32)) == 0) {
         return h;
     }
     if (buf.fl & 4) {

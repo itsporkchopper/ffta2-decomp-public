@@ -13,7 +13,7 @@ extern void UnitActor_SetAlpha(void *, u32);
 extern u32 func_0208ffd0(s32);
 extern void func_0208ffa4(s32, u32);
 extern void Map_GetViewPosition(s16 *, s16 *);
-extern void func_02090b20(s32);
+extern void Map_FitViewToMapBounds(s32);
 extern void Graphics_FadeToBlack(s32, s32);
 extern s32 Map_IsFittedViewMoving(void);
 extern s32 func_02086dfc(s32);
@@ -27,7 +27,7 @@ extern u32 GraphicsHeap_ResolveVramAddress(s32, s32);
 extern void MI_CpuCopy8(u32, u32, s32);
 extern void GX_SetBankForTex(s32);
 extern void func_020a1a1c(void);
-extern void func_020f8ba0(void *);
+extern void DualScreen3D_InitSubOamGrid(void *);
 extern void GraphicsTransfer_SetImmediateMode(s32);
 extern void DualScreen3D_RequestEffectResourceLoad(void);
 extern s32 DualScreen3D_IsEffectResourceReady(void);
@@ -39,7 +39,7 @@ extern s32 DualScreen3D_PollEffectFinished(void);
 extern void Graphics_FadeToWhite(s32, s32);
 extern s32 GraphicsHeap_GetUsedSizeById(s32);
 extern void SndPlayer_FadeOutAndStop(u32, s32);
-extern void func_020f8cc4(S *);
+extern void DualScreen3D_UnloadArchiveAndRequestCommonBanks(S *);
 extern void GX_SetGraphicsMode(s32, s32, s32);
 extern void Bg_ConfigureSubLayout(s32);
 extern void Bg_SetSubScrollEnabled(s32, s32);
@@ -120,7 +120,7 @@ void DualScreen3D_RunEffectTask(S *self)
         WAIT(1);
     }
     Map_GetViewPosition(&se, &sc);
-    func_02090b20(0x3c);
+    Map_FitViewToMapBounds(0x3c);
     WAIT(0x32);
     Graphics_FadeToBlack(3, 0x3c);
     WHILE(Map_IsFittedViewMoving());
@@ -143,7 +143,7 @@ void DualScreen3D_RunEffectTask(S *self)
     GX_SetBankForTex(3);
     func_020a1a1c();
     G3X_SetClearColor(0, 0x1f, 0x7fff, 0x3f, 0);
-    func_020f8ba0(buf);
+    DualScreen3D_InitSubOamGrid(buf);
     WAIT(1);
     gDualScreen3D.f4 = 1;
     GraphicsTransfer_SetImmediateMode(1);
@@ -170,7 +170,7 @@ void DualScreen3D_RunEffectTask(S *self)
         if (GraphicsHeap_GetUsedSizeById(1) == 0) {
             SndPlayer_FadeOutAndStop(gDualScreen3D.fc, 4);
             WAIT(6);
-            func_020f8cc4(self);
+            DualScreen3D_UnloadArchiveAndRequestCommonBanks(self);
             break;
         }
         WAIT(1);

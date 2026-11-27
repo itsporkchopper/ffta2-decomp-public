@@ -5,7 +5,7 @@ typedef struct { C *commands[0x18]; u8 pad[0xe]; s8 serial; } L;
 extern L *gEfxCurrentSequenceContext;
 extern C *Mem_AllocTailByCategory(s32, s32);
 extern void EfxCommand_Init(C *, s32, s32, s32);
-extern s32 func_0203a254(C *, s32);
+extern s32 EfxCommand_StartPlayback(C *, s32);
 extern void func_0203a24c(C *);
 extern void Mem_FreeAny(C *);
 
@@ -22,7 +22,7 @@ body:
         sequence->commands[i]->tag = tag;
         sequence->commands[i]->f0e = c;
         sequence->commands[i]->f0f = d;
-        if (func_0203a254(sequence->commands[i], i) == 0) {
+        if (EfxCommand_StartPlayback(sequence->commands[i], i) == 0) {
             if (sequence->commands[i] != 0) {
                 func_0203a24c(sequence->commands[i]);
                 Mem_FreeAny(sequence->commands[i]);

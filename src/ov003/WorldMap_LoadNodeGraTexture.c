@@ -27,7 +27,7 @@ typedef struct Hd {
 extern G *gWorldMap;
 extern u8 gWorldMapNodeGraTextureKey[];
 extern void MI_CpuFill8(void *, u32, u32);
-extern void *func_020a4120(void *, void *, void *, s32);
+extern void *UiTexture_CreateFromPixelBuffer(void *, void *, void *, s32);
 extern u32 func_020a3828(void *, void *, s32);
 extern s32 UiResource_AreLoadsComplete(void);
 extern void UiTexture_QueuePixelUpload(void *, void *);
@@ -71,7 +71,7 @@ c2:
 c1:
     if (i < s.h4) goto b1;
     if (gWorldMap->f836c == 0) {
-        h = func_020a4120(&s, gWorldMap->f8370, gWorldMapNodeGraTextureKey, 3);
+        h = UiTexture_CreateFromPixelBuffer(&s, gWorldMap->f8370, gWorldMapNodeGraTextureKey, 3);
         r = func_020a3828(h, src + off, 0x200) & 0xff;
         one = 1;
         for (;;) {

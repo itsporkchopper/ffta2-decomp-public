@@ -5,14 +5,14 @@ extern u8 data_0211e0f4[];
 extern u8 data_021316a8[];
 extern void Obj_RequestCloseAndDestroyByIdPointer(void *);
 extern s32 Obj_GetStateById(s32);
-extern void func_020e1494(void *);
+extern void HelpWindow_CreateFromRequest(void *);
 void func_020e168c(W *w)
 {
     Obj_RequestCloseAndDestroyByIdPointer(data_0211e0f4);
     do {
         w->wait(1);
     } while (Obj_GetStateById(*(s32 *)(data_0211e0ec + 8)) != 6);
-    func_020e1494(data_021316a8);
+    HelpWindow_CreateFromRequest(data_021316a8);
     do {
         w->wait(1);
     } while (Obj_GetStateById(*(s32 *)(data_0211e0ec + 8)) != 2);

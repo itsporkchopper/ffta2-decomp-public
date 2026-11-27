@@ -44,7 +44,7 @@ extern s32 func_02029d7c(s32);
 extern s32 func_02029dd8(s32);
 extern s32 Unit_GetByBattleSlot(s32);
 extern u32 UnitActor_FindByUnit(void *, u32);
-extern void func_020d1d28(O *, S *, u32, s32);
+extern void BattleEffect_ApplyActorColorRotationAndScale(O *, S *, u32, s32);
 extern void func_020d1d6c(O *, S *, C *, u32, u32, u32);
 
 #pragma opt_strength_reduction off
@@ -129,7 +129,7 @@ void func_020d1e80(S *s)
             xa_0 = *(u32 *)(g + 0xc358);
             goto c0;
         b0:
-            func_020d1d28(o, s, xa_0, col);
+            BattleEffect_ApplyActorColorRotationAndScale(o, s, xa_0, col);
             xa_0 = *(u32 *)xa_0;
         c0:
             if (xa_0 != 0) goto b0;
@@ -137,12 +137,12 @@ void func_020d1e80(S *s)
         case 1:
             xa_1 = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(func_02029d7c(*(s8 *)(s->f4 + 0x10b))));
             if (xa_1 == 0) return;
-            func_020d1d28(o, s, xa_1, col);
+            BattleEffect_ApplyActorColorRotationAndScale(o, s, xa_1, col);
             return;
         case 2:
             xa_2 = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(func_02029dd8(*(s8 *)(s->f4 + 0x10b))));
             if (xa_2 == 0) return;
-            func_020d1d28(o, s, xa_2, col);
+            BattleEffect_ApplyActorColorRotationAndScale(o, s, xa_2, col);
             return;
         case 3:
             xa_3 = func_02029d7c(*(s8 *)(s->f4 + 0x10b));
@@ -152,9 +152,9 @@ void func_020d1e80(S *s)
             xa_3 = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, xa_3);
             ya = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, ya);
             if (xa_3 == 0) return;
-            func_020d1d28(o, s, xa_3, col);
+            BattleEffect_ApplyActorColorRotationAndScale(o, s, xa_3, col);
             if (ya == 0) return;
-            func_020d1d28(o, s, ya, col);
+            BattleEffect_ApplyActorColorRotationAndScale(o, s, ya, col);
             return;
         case 4:
             za = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(func_02029d7c(*(s8 *)(s->f4 + 0x10b))));
@@ -183,7 +183,7 @@ void func_020d1e80(S *s)
                 lp_4 = *(u32 *)lp_4;
                 goto c4;
             }
-            func_020d1d28(o, s, lp_4, col);
+            BattleEffect_ApplyActorColorRotationAndScale(o, s, lp_4, col);
             lp_4 = *(u32 *)lp_4;
         c4:
             if (lp_4 != 0) goto b4;
@@ -194,7 +194,7 @@ void func_020d1e80(S *s)
         b5:
             xa_5 = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(func_02029dd8(ia_5)));
             if (xa_5 == 0) return;
-            func_020d1d28(o, s, xa_5, col);
+            BattleEffect_ApplyActorColorRotationAndScale(o, s, xa_5, col);
             ia_5++;
         c5:
             if (ia_5 < gEfxCurrentInstance->n) goto b5;
@@ -202,13 +202,13 @@ void func_020d1e80(S *s)
         case 6:
             xa_6 = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(func_02029d7c(*(s8 *)(s->f4 + 0x10b))));
             if (xa_6 == 0) return;
-            func_020d1d28(o, s, xa_6, col);
+            BattleEffect_ApplyActorColorRotationAndScale(o, s, xa_6, col);
             ia_6 = 0;
             goto c6;
         b6:
             xa_6 = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(func_02029dd8(ia_6)));
             if (xa_6 == 0) return;
-            func_020d1d28(o, s, xa_6, col);
+            BattleEffect_ApplyActorColorRotationAndScale(o, s, xa_6, col);
             ia_6++;
         c6:
             if (ia_6 < gEfxCurrentInstance->n) goto b6;
@@ -219,7 +219,7 @@ void func_020d1e80(S *s)
             goto c7;
         b7:
             BattleEffect_FindActorPaletteRecord(s, xa_7);
-            if (xa_7 != z7) func_020d1d28(o, s, xa_7, col);
+            if (xa_7 != z7) BattleEffect_ApplyActorColorRotationAndScale(o, s, xa_7, col);
             xa_7 = *(u32 *)xa_7;
         c7:
             if (xa_7 != 0) goto b7;
@@ -230,7 +230,7 @@ void func_020d1e80(S *s)
             goto c8;
         b8:
             BattleEffect_FindActorPaletteRecord(s, xa_8);
-            if (xa_8 != z8) func_020d1d28(o, s, xa_8, col);
+            if (xa_8 != z8) BattleEffect_ApplyActorColorRotationAndScale(o, s, xa_8, col);
             xa_8 = *(u32 *)xa_8;
         c8:
             if (xa_8 != 0) goto b8;

@@ -1,9 +1,9 @@
 #include "types.h"
-extern s32 func_02090384(void *out, s32 a, s32 b);
+extern s32 Map_GetTileInfo(void *out, s32 a, s32 b);
 extern BOOL func_02044270(void *p);
 BOOL func_02044294(s32 a, s32 b) {
     u8 buf[12];
-    if (func_02090384(buf, a, b) == 0) return 0;
+    if (Map_GetTileInfo(buf, a, b) == 0) return 0;
     if (func_02044270(buf) != 0) return 1;
     return 0;
 }

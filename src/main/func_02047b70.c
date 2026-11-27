@@ -1,5 +1,5 @@
 #include "types.h"
-extern s32 func_0209235c(s16 a, s16 b);
+extern s32 Map_GetSurfaceHeightAtWorldPosition(s16 a, s16 b);
 extern s32 abs(s32 a);
 extern u32 Rand_NextU32(s32 a);
 
@@ -45,14 +45,14 @@ void func_02047b70(s32 kind, s32 dir, s32 x, s32 y, s8 *dx, s8 *dy)
     default:
         break;
     }
-    a = func_0209235c(x * 32 + 16, y * 32 + 16);
-    b = func_0209235c((x + *dx) * 32 + 16, (y + *dy) * 32 + 16);
+    a = Map_GetSurfaceHeightAtWorldPosition(x * 32 + 16, y * 32 + 16);
+    b = Map_GetSurfaceHeightAtWorldPosition((x + *dx) * 32 + 16, (y + *dy) * 32 + 16);
     if (b <= 0) {
         *dx *= -1; *dy *= -1;
         return;
     }
     d1 = b - a;
-    c = func_0209235c((x - *dx) * 32 + 16, (y - *dy) * 32 + 16);
+    c = Map_GetSurfaceHeightAtWorldPosition((x - *dx) * 32 + 16, (y - *dy) * 32 + 16);
     if (c <= 0) {
         return;
     }

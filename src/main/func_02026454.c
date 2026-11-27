@@ -9,7 +9,7 @@ extern struct {
     u8 b34;
 } data_02128308;
 extern u32 data_02128300;
-extern void func_02026ee0(void);
+extern void Efx_InitInstanceAndResourceState(void);
 extern void func_02030158(void);
 extern void func_02024118(void);
 extern void EfxCommon_InitForScene(void);
@@ -25,7 +25,7 @@ void func_02026454(void)
 {
     vu16 *d;
 
-    func_02026ee0();
+    Efx_InitInstanceAndResourceState();
     func_02030158();
     func_02024118();
     EfxCommon_InitForScene();

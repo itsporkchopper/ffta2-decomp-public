@@ -12,7 +12,7 @@ typedef struct { u32 pad; u32 pad2; O *o; } S;
 extern void Text_SetPrimaryArgument(u32 a);
 extern void Text_SetSecondaryArgument(u32 a);
 extern u32 EventScript_GetResult();
-extern s32 func_0204bb00(u32 a, u32 b);
+extern s32 Text_LoadInlineItemIcon(u32 a, u32 b);
 extern void func_0204bce8(u32 a);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 EventScript_GetMessageData(void);
@@ -38,7 +38,7 @@ void EventScript_UpdateArgumentMessageWindowTask(S *s)
         o->fd = 1;
         break;
     case 3:
-        if (func_0204bb00(o->f12, 0) != 0) o->fd = 1;
+        if (Text_LoadInlineItemIcon(o->f12, 0) != 0) o->fd = 1;
         break;
     case 1: {
         W w;

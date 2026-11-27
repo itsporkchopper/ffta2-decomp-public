@@ -19,15 +19,15 @@ extern void UnitActor_GetBattleSlotPosition(void *n, u8 *a, u8 *b);
 extern u32 UnitActorManager_FindActorCoveringTile(void *a, u32 b, u32 c);
 extern u32 UnitActor_GetUnit(void);
 extern void SaveData_SetByteVariable(u32 a, u32 b);
-extern s32 func_02049b38(u32 a, s32 b, u32 c);
+extern s32 Obj_RunDismissibleMessagePrompt(u32 a, s32 b, u32 c);
 extern void func_02082b24(u8 *self, u32 r9, u32 r8, u32 d, u32 e);
-extern void func_020700dc(void *);
+extern void BattleCalc_AcquireRuntime(void *);
 extern s32 func_020701f8(void *);
 extern void BattleCalc_Release(void *);
 extern u32 func_020751f8(void *a, u8 *b, u32 c, u32 d, void *e, void *f, u32 g, u32 h);
 extern void func_020e0834(void);
 extern void MsgGroup_Unload(s32 a);
-extern void func_0206eb8c(u32);
+extern void UnitActor_CopyDirectionAndPlacementToBattleSlot(u32);
 extern s32 func_02098118(s32);
 extern void func_02097f74(s32, u8 *, u8 *);
 extern s32 func_020984d8(s32 a);
@@ -228,12 +228,12 @@ top:
         SaveData_SetByteVariable(0x173, 0);
         break;
     case 13:
-        if (func_02049b38(0x90b3, -1, F(u32, 0xc90c)) != 0) goto top;
+        if (Obj_RunDismissibleMessagePrompt(0x90b3, -1, F(u32, 0xc90c)) != 0) goto top;
         func_02082b24(Battle_GetContext(), F(u32, 0xc90c), A, 0, 1);
         *(u32 *)(self + 0x208) = 0x80000000;
         return 2;
     case 14:
-        func_020700dc(Battle_GetContext() + 0x6c + 0xc400);
+        BattleCalc_AcquireRuntime(Battle_GetContext() + 0x6c + 0xc400);
         r4 = 1;
         WAITWHILE(func_020701f8(Battle_GetContext() + 0x6c + 0xc400) == 0)
         MI_CpuFill8(&w[0], 0, 0x10);
@@ -254,7 +254,7 @@ top:
         *(u32 *)(self + 0x208) = 0x80000000;
         return 2;
     case 15:
-        func_0206eb8c(A);
+        UnitActor_CopyDirectionAndPlacementToBattleSlot(A);
         r4 = func_02098118(A);
         func_02097f74(r4, &b2d, &b2c);
         if (func_020984d8(-1) != 0) {
@@ -281,7 +281,7 @@ c15:
         return 2;
     }
 e78:
-    func_020700dc(Battle_GetContext() + 0x6c + 0xc400);
+    BattleCalc_AcquireRuntime(Battle_GetContext() + 0x6c + 0xc400);
     r8 = 0;
     r4 = 1;
     for (;;) {
@@ -389,19 +389,19 @@ wbody:
 wcond:
         if (func_020ade84(func_020adb74()) == 0) goto wbody;
 wend:
-        func_020700dc(Battle_GetContext() + 0x6c + 0xc400);
+        BattleCalc_AcquireRuntime(Battle_GetContext() + 0x6c + 0xc400);
         r4 = 1;
         WAITWHILE(func_020701f8(Battle_GetContext() + 0x6c + 0xc400) == 0)
         if (!chk(A)) {
             Hh *h = (Hh *)UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, A);
-            func_0206eb8c(A);
-            func_0206eb8c(A0);
+            UnitActor_CopyDirectionAndPlacementToBattleSlot(A);
+            UnitActor_CopyDirectionAndPlacementToBattleSlot(A0);
             if (h != 0 && *(u32 *)((u8 *)h + 0xc0) != 0) {
                 func_020925ec();
                 Mem_Free((void *)*(u32 *)((u8 *)h + 0xc0));
                 *(u32 *)((u8 *)h + 0xc0) = 0;
             }
-            func_0206eb8c(A);
+            UnitActor_CopyDirectionAndPlacementToBattleSlot(A);
             v1c = (u8)(*(s16 *)((u8 *)h + 0x30) / 32);
             v18 = (u8)(*(s16 *)((u8 *)h + 0x34) / 32);
         }

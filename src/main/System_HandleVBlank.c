@@ -4,7 +4,7 @@ extern u32 data_02125fd4;
 extern u8 data_027e0000[];
 extern void GraphicsTransferQueue_ProcessVBlank(void);
 extern void func_02057564(void);
-extern void func_020882ec(void);
+extern void Bg_ApplySubScrollRegisters(void);
 extern void DualScreen3D_SwapOnVBlank(void);
 extern void func_0201e1b8(void);
 
@@ -18,7 +18,7 @@ void System_HandleVBlank(void)
         data_02125fd4 = 0;
         func_02057564();
     }
-    func_020882ec();
+    Bg_ApplySubScrollRegisters();
     DualScreen3D_SwapOnVBlank();
     ((u32 *)data_027e0000)[0xffe] |= 1;
     func_0201e1b8();

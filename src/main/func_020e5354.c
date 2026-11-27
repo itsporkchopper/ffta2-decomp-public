@@ -36,8 +36,8 @@ typedef struct O {
     u32 fa8;
 } O;
 
-extern void func_020e1cf4(O *o);
-extern void func_020e1fb0(O *o);
+extern void UiWindow_StartTextRequest(O *o);
+extern void UiWindow_StartChoiceRequest(O *o);
 extern void UiWindow_OpenQueuedMessageRequest(O *o);
 extern void func_020e29b4(O *o);
 extern void func_020e3048(O *o);
@@ -60,10 +60,10 @@ void func_020e5354(O *o)
     o->fa8 &= ~2;
     switch (o->f80 - 0x80) {
     case 0:
-        func_020e1cf4(o);
+        UiWindow_StartTextRequest(o);
         return;
     case 1:
-        func_020e1fb0(o);
+        UiWindow_StartChoiceRequest(o);
         return;
     case 2:
         UiWindow_OpenQueuedMessageRequest(o);

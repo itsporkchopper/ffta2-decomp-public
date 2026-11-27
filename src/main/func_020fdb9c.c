@@ -4,7 +4,7 @@ typedef struct { u8 pad[0x98]; Fl f98; } O;
 extern void *UiElement_FindById(void *p, u32 id);
 extern u32 Graphics_AdvancePolygonId(void);
 extern void func_020e6550(void *e, s32 a, u32 b);
-extern void func_020e6524(void *o, s32 a, u32 b);
+extern void UiElement_ApplyStoredImageListAttributes(void *o, s32 a, u32 b);
 void func_020fdb9c(O *o, u32 id)
 {
     s32 i = 0;
@@ -34,5 +34,5 @@ done:
         func_020e6550(UiElement_FindById((u8 *)o + 0x24, 0x25), 2, id);
         func_020e6550(UiElement_FindById((u8 *)o + 0x24, 0x3a), 2, id);
     }
-    func_020e6524(o, 2, id);
+    UiElement_ApplyStoredImageListAttributes(o, 2, id);
 }

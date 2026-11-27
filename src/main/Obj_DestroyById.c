@@ -7,7 +7,7 @@ extern G gObjManager;
 extern Obj *Obj_FindById(s32 id);
 extern void func_0204fa0c(Obj *o);
 extern void func_0205005c(Obj *o);
-extern void func_02050d24(Obj *o);
+extern void Obj_ReleaseListResources(Obj *o);
 extern void Obj_QueueClearedTransferBuffers(Obj *o);
 extern void Obj_FreeSubBgCharacterTiles(Obj *o, s32 f);
 extern void DList_RemoveAndFree(Obj *o, List *l);
@@ -32,7 +32,7 @@ void Obj_DestroyById(s32 *p)
         DList_RemoveAndFree(o, gObjManager.list);
         break;
     case 2:
-        func_02050d24(o);
+        Obj_ReleaseListResources(o);
         DList_RemoveAndFree(o, gObjManager.list);
         break;
     case 3:

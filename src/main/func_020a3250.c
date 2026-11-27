@@ -23,7 +23,7 @@ extern u32 func_020a30d8(O *);
 extern u32 UiTexture_GetPaletteBankByteSize(O *);
 extern s32 UiTexture_GetPixelDataSize(O *);
 extern void UiTexture_ReleasePixelAddress(O *, u32);
-extern void func_020a2dc0(O *, u32, s32);
+extern void UiTexture_AllocateAndQueuePixelUpload(O *, u32, s32);
 extern void UiTexture_ReleasePaletteAddress(void *, u32);
 extern void UiTexture_AllocateAndQueuePaletteUpload(void *, u32, u32);
 void func_020a3250(O *o, E *src, u32 k) {
@@ -101,7 +101,7 @@ void func_020a3250(O *o, E *src, u32 k) {
     o->f12 = UiTexture_GetPaletteBankByteSize(o);
     sz = UiTexture_GetPixelDataSize(o);
     UiTexture_ReleasePixelAddress(o, k);
-    func_020a2dc0(o, k, sz);
+    UiTexture_AllocateAndQueuePixelUpload(o, k, sz);
     sz = o ? o->w : 0;
     UiTexture_ReleasePaletteAddress(o->f3c, k);
     UiTexture_AllocateAndQueuePaletteUpload(o->f3c, k, sz);

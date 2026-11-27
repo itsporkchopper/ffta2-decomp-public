@@ -13,7 +13,7 @@ extern void func_0206ec8c(s32, s32);
 extern void UnitActor_SetAlphaByUnit(s32, s32);
 extern void UnitActor_SetVisibleByUnit(s32, s32);
 extern u32 Unit_GetBattleSlotProperty(s32, s32);
-extern void func_0206ca10(s32, s32, s32, u32, u16, s32, s32);
+extern void BattleVisual_QueueUnitActionAnimation(s32, s32, s32, u32, u16, s32, s32);
 extern void UnitActor_QueueFadeByUnit(s32, s32, s32);
 extern void func_0206ee28(s32, s32);
 s32 func_0206cb50(u8 *g, s32 a1, s32 a2, s32 a3, s32 a4, u32 a5, u32 a6, s32 a7, u16 a8, s32 a9, s32 a10, s32 *o)
@@ -48,7 +48,7 @@ s32 func_0206cb50(u8 *g, s32 a1, s32 a2, s32 a3, s32 a4, u32 a5, u32 a6, s32 a7,
         u32 c;
         r = 1;
         c = Unit_GetBattleSlotProperty(a1, 0x30);
-        func_0206ca10(a2, a1, 0, (u8)c, a8, 0, r);
+        BattleVisual_QueueUnitActionAnimation(a2, a1, 0, (u8)c, a8, 0, r);
         UnitActor_QueueFadeByUnit(a1, 0x10, 0);
     }
     if (a5 & 0x1000) func_0206ee28(a1, 4);

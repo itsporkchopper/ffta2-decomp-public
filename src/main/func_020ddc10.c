@@ -102,7 +102,7 @@ extern void func_020dd2e4(s32 h);
 extern s32 func_020dd178(s32 a, s32 *out);
 extern s32 func_020dd344(s32 h);
 extern void UiText_SetMessage(void *p, u32 a, s32 z);
-extern s32 func_02085498(s32 a, s32 b);
+extern s32 Msg_MeasureMaxLineWidth(s32 a, s32 b);
 extern void func_020b048c(void *p, u8 f);
 extern s32 func_020bc2f8(s32 h);
 extern void UiImage_SetPaletteIndex(void *p, s32 v);
@@ -212,7 +212,7 @@ s32 func_020ddc10(Obj *o, s32 *msg)
                             b = 1;
                             break;
                         case 2:
-                            if (func_02085498(o->f86, 0) > q->f10) b = 1;
+                            if (Msg_MeasureMaxLineWidth(o->f86, 0) > q->f10) b = 1;
                             break;
                         }
                         func_020b048c(q, b != 0);

@@ -11,7 +11,7 @@ typedef struct { s16 x, y, z; } V3;
 
 extern Node *func_02022f40(u8);
 extern s32 Map_IsLoaded(void);
-extern void func_02092234(s16 *, s16 *, s16 *, u32, u32);
+extern void Map_GetTileSurfaceWorldPosition(s16 *, s16 *, s16 *, u32, u32);
 extern void Map_ProjectWorldPosition(s16 *, s16 *, s16 *, s32, s32, s32);
 extern s32 func_0208fb5c(V3 *);
 extern double _dflt(s32);
@@ -27,7 +27,7 @@ s32 func_02022fac(u8 key, u32 a, u32 b, s32 c, s8 d, s8 e)
     n = func_02022f40(key);
     if (n == 0) return 0;
     if (Map_IsLoaded() != 0) {
-        func_02092234(&x, &y, &z, a, b);
+        Map_GetTileSurfaceWorldPosition(&x, &y, &z, a, b);
         x = x + c;
         y = y + d;
         t.x = x;

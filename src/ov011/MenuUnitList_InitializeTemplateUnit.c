@@ -24,7 +24,7 @@ extern void func_020963e8(void *, void *);
 extern u8 UnitRoster_CalculateBiasedGrowthAverage(s32);
 extern void Unit_InitRecord(void *, void *);
 extern void Unit_RerollDuplicateName(void *, s32);
-extern void func_02096098(void *, void *);
+extern void Unit_LearnTemplateAbilities(void *, void *);
 
 void MenuUnitList_InitializeTemplateUnit(void) {
     MenuUnitCreationConfigAccess creationConfig;
@@ -41,5 +41,5 @@ void MenuUnitList_InitializeTemplateUnit(void) {
     if (config->growthAdvanceLimit > templateEntry->upperGrowthBound) config->growthAdvanceLimit = templateEntry->upperGrowthBound;
     Unit_InitRecord(constructedUnit, config);
     Unit_RerollDuplicateName(constructedUnit, 0);
-    func_02096098(constructedUnit, templateEntry);
+    Unit_LearnTemplateAbilities(constructedUnit, templateEntry);
 }

@@ -28,7 +28,7 @@ extern s32 UnitData_GetProperty(s32 a, s32 b, s32 c);
 extern u32 UnitRoster_CalculateBiasedGrowthAverage(u32 a);
 extern u32 Unit_AdjustGeneratedGrowthStage(u32 a, u32 b);
 extern s32 Unit_FindOrCreateAndPlaceFromConfig(L *l);
-extern void func_02096098(s32 p, Q *q);
+extern void Unit_LearnTemplateAbilities(s32 p, Q *q);
 extern void func_02096210(s32 p, Q *q, s32 n);
 extern u8 *Unit_GetProperty(s32 p, s32 k);
 extern u8 *Battle_GetContext(void);
@@ -93,7 +93,7 @@ s32 func_0209648c(s32 a, u32 b, u32 c, u32 d, u8 e)
         lp->b3 = Unit_AdjustGeneratedGrowthStage(lp->b3, lp->he);
     }
     p = Unit_FindOrCreateAndPlaceFromConfig(&l);
-    func_02096098(p, q);
+    Unit_LearnTemplateAbilities(p, q);
     func_02096210(p, q, a);
     g = 0;
     if (chk(p, 0x20)) {
@@ -116,7 +116,7 @@ s32 func_0209648c(s32 a, u32 b, u32 c, u32 d, u8 e)
         if (lp->b3 < q->b2) lp->b3 = q->b2;
         if (lp->b3 > q->b3) lp->b3 = q->b3;
         p = UnitRoster_CreateUnit(lp);
-        func_02096098(p, q);
+        Unit_LearnTemplateAbilities(p, q);
     }
     return p;
 }

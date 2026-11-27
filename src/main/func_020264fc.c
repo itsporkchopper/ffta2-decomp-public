@@ -44,7 +44,7 @@ extern void Efx_UpdateInstancesByType(u32);
 extern void func_020228ac(void);
 extern void UnitActor_LockAlphaFactorByUnit(u32);
 extern void UnitActor_UnlockAlphaFactorByUnit(u32);
-extern void func_0206dd60(s32);
+extern void Battle_SetActorManagerAlphaFactor(s32);
 extern u8 *Battle_GetContext(void);
 extern void UnitActor_SetColor(void *, u32);
 extern void UnitActor_SetAlpha(void *, u32);
@@ -114,7 +114,7 @@ void func_020264fc(void)
             data_02128308.b34 = 1;
             data_02128308.b0 = 0;
         }
-        func_0206dd60(data_02128308.b34);
+        Battle_SetActorManagerAlphaFactor(data_02128308.b34);
         n = 0;
         goto c2;
     b2:
@@ -135,7 +135,7 @@ void func_020264fc(void)
             data_02128308.b34 = 0x1f;
             data_02128308.b0 = 0;
         }
-        func_0206dd60(data_02128308.b34);
+        Battle_SetActorManagerAlphaFactor(data_02128308.b34);
         n = 0;
         goto c4;
     b4:

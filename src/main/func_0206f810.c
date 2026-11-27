@@ -14,7 +14,7 @@ extern void func_020924d0(void);
 extern void BattleCalc_Release(void *p);
 extern void func_0206ef60(void);
 extern void func_0206ed84(void);
-extern void func_0206dbec(void);
+extern void Battle_ClearArrowFrameAndInstances(void);
 #define F(o) (*(u32 *)(gBattleControl.p + (o)))
 void func_0206f810(void)
 {
@@ -40,7 +40,7 @@ void func_0206f810(void)
         BattleCalc_Release(gBattleControl.p + 0xc46c);
         func_0206ef60();
         func_0206ed84();
-        func_0206dbec();
+        Battle_ClearArrowFrameAndInstances();
         Mem_Free(gBattleControl.p);
     }
     gBattleControl.p = 0;

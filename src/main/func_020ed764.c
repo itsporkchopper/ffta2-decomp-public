@@ -11,7 +11,7 @@ typedef struct {
 } O;
 
 extern s32 abs(s32 x);
-extern s32 func_02092234(s16 *a, s16 *b, s16 *c, u32 d, u32 e);
+extern s32 Map_GetTileSurfaceWorldPosition(s16 *a, s16 *b, s16 *c, u32 d, u32 e);
 extern s32 func_020ed594(s32 a, s32 b, V *arr, s32 n, V *e, s32 *f, s32 *g, s32 h);
 extern s32 VEC_Distance(V *a, V *b);
 extern s32 FX_Div(s32 a, s32 b);
@@ -44,11 +44,11 @@ s32 func_020ed764(s32 a, s32 b, u32 c, u32 d, u8 e, u8 f, u8 g, O *o, s32 h)
     if (n > g) n = g;
     r5 = (s16)((s16)(g * 2 - n) << 4);
     o->f40 = 12.0f / (float)(s16)(n * 32 + 0x10);
-    func_02092234(&s0[0], &s0[1], &s0[2], c, d);
+    Map_GetTileSurfaceWorldPosition(&s0[0], &s0[1], &s0[2], c, d);
     c5[0].x = s0[0] << 12;
     c5[0].y = (s0[1] + 0x18) << 12;
     c5[0].z = s0[2] << 12;
-    func_02092234(&s1[0], &s1[1], &s1[2], e, f);
+    Map_GetTileSurfaceWorldPosition(&s1[0], &s1[1], &s1[2], e, f);
     c5[4].x = s1[0] << 12;
     c5[4].y = (s1[1] + 0x18) << 12;
     c5[4].z = s1[2] << 12;

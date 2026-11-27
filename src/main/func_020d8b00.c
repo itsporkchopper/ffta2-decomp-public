@@ -5,7 +5,7 @@ extern const char data_0211dd00[];
 extern void *UnitActor_FindByUnit(void *, s32);
 extern void UnitActor_QueueAnimationByUnit(s32, u32, u32, u32, u32);
 extern s32 UnitActor_IsQueueEmptyByUnit(void *, s32);
-extern s32 func_0205911c(s16 *, void *, s32);
+extern s32 UnitActor_CollectAnimationLayerEvents(s16 *, void *, s32);
 extern void UnitActor_SetAnimationLayerPaused(void *, s32, s32);
 extern s32 UnitActor_IsAnimationFinished(void *);
 extern void UnitActorManager_SetAnimationPaused(void *, void *, s32);
@@ -33,7 +33,7 @@ top:
     goto icond;
 ibody:
     if (e & (1 << i)) {
-        n = func_0205911c(buf, o, i);
+        n = UnitActor_CollectAnimationLayerEvents(buf, o, i);
         if (n != 0) {
             j = 0;
             goto jcond;

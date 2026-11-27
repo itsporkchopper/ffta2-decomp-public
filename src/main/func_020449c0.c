@@ -1,11 +1,11 @@
 #include "types.h"
 extern void func_02090140(u8 *w, u8 *h);
 extern s32 Unit_GetBattleSlotProperty(s32 a, s32 b);
-extern s32 func_02090384(void *buf, s32 x, s32 y);
+extern s32 Map_GetTileInfo(void *buf, s32 x, s32 y);
 extern s32 func_020428e0(s32 h, void *buf);
 extern s32 func_02065fb4(s32 h);
 extern BOOL func_02044270(void *buf);
-extern s32 func_0209235c(s32 x, s32 y);
+extern s32 Map_GetSurfaceHeightAtWorldPosition(s32 x, s32 y);
 extern s32 abs(s32 v);
 extern s32 Unit_FootprintContainsTile(s32 h, s32 a, s32 b, s32 x, s32 y);
 #pragma opt_strength_reduction off
@@ -26,7 +26,7 @@ s32 func_020449c0(u8 *out, s32 a, s32 x, s32 y, s8 dx, s8 dy, s32 range, s32 thr
     s32 lang;
     func_02090140(&sz[1], &sz[0]);
     h = Unit_GetBattleSlotProperty(a, 0x45);
-    if (func_02090384(cell, (u8)x, (u8)y) == 0) return n;
+    if (Map_GetTileInfo(cell, (u8)x, (u8)y) == 0) return n;
     lang = ang;
     if (lang < 0) lang = func_020428e0(h, cell);
     q = func_02065fb4(a);
@@ -37,9 +37,9 @@ body:
     px = x + ldx * i;
     py = y + ldy * i;
     if (px < 0 || py < 0 || !(px < sz[1] && py < sz[0])) goto done;
-    if (func_02090384(cell, (u8)px, (u8)py) != 0) {
+    if (Map_GetTileInfo(cell, (u8)px, (u8)py) != 0) {
         if (func_02044270(cell) != 0) {
-            if (abs(lang - func_0209235c((s16)(px * 32 + 16), (s16)(py * 32 + 16))) <= lthr) {
+            if (abs(lang - Map_GetSurfaceHeightAtWorldPosition((s16)(px * 32 + 16), (s16)(py * 32 + 16))) <= lthr) {
                 if (q == 0 || Unit_FootprintContainsTile(a, lua, lub, (u8)px, (u8)py) == 0) {
                     if (out != 0) {
                         out[n * 2] = px;

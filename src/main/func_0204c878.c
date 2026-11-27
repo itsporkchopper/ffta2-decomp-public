@@ -1,6 +1,6 @@
 #include "types.h"
-extern void *func_0204c124(void);
+extern void *TextObject_CreateFromParameters(void);
 void *func_0204c878(void)
 {
-    return func_0204c124();
+    return TextObject_CreateFromParameters();
 }

@@ -7,8 +7,8 @@ extern void EfxNodeResource_RelocateKind3Tables(void *, s32);
 extern void EfxNodeResource_RelocateKind4Tables(void *, s32);
 extern void EfxNodeResource_RelocateKind5Tables(void *, s32);
 extern void EfxNodeResource_RelocateKind6Tables(void *, s32);
-extern void func_020300bc(void *, s32);
-extern void func_02030020(void *, s32);
+extern void EfxNodeResource_RelocateKind7Tables(void *, s32);
+extern void EfxNodeResource_RelocateKind8Tables(void *, s32);
 
 void EfxNodeResource_RelocateByKind(u8 *nodeResource, s32 relocationDelta)
 {
@@ -20,7 +20,7 @@ void EfxNodeResource_RelocateByKind(u8 *nodeResource, s32 relocationDelta)
     case 4: EfxNodeResource_RelocateKind4Tables(nodeResource, relocationDelta); break;
     case 5: EfxNodeResource_RelocateKind5Tables(nodeResource, relocationDelta); break;
     case 6: EfxNodeResource_RelocateKind6Tables(nodeResource, relocationDelta); break;
-    case 7: func_020300bc(nodeResource, relocationDelta); break;
-    case 8: func_02030020(nodeResource, relocationDelta); break;
+    case 7: EfxNodeResource_RelocateKind7Tables(nodeResource, relocationDelta); break;
+    case 8: EfxNodeResource_RelocateKind8Tables(nodeResource, relocationDelta); break;
     }
 }

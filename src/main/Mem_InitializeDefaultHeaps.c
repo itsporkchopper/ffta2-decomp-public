@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void func_0201eff0(void);
+extern void Mem_InitializeDefaultArenaLayout(void);
 
 void Mem_InitializeDefaultHeaps(void)
 {
-    func_0201eff0();
+    Mem_InitializeDefaultArenaLayout();
 }

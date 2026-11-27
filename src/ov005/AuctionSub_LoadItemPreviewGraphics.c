@@ -11,7 +11,7 @@ extern s32 ItemIcon_StartTextureRead(u8 *, s32);
 extern s32 ItemIcon_PollLoads(void);
 extern void func_02085c0c(u8 *, u8 *, s32, s32, s32, s32, s32);
 extern void ItemIcon_StartPaletteLoad(s32);
-extern u32 func_020a5278(const u8 *, s32, s32);
+extern u32 ItemIcon_CreateTextureStrip(const u8 *, s32, s32);
 extern s32 UiResource_AreLoadsComplete(void);
 extern void ItemIcon_UnloadSlot(s32);
 extern void memcpy(u8 *, u8 *, s32);
@@ -51,7 +51,7 @@ done:
     r = ItemIcon_StartTextureRead(gAuctionSub + 0x400, *(u16 *)(p8 + *(s32 *)(gAuctionSub + 0x3e8) * 2 + 0x5c));
     ItemIcon_StartPaletteLoad(5);
     w2: if (ItemIcon_PollLoads() == 0) { obj->cb(1); goto w2; }
-    *(u32 *)(gAuctionSub + 0x3fc) = func_020a5278(data_0211e1ec, 1, 3);
+    *(u32 *)(gAuctionSub + 0x3fc) = ItemIcon_CreateTextureStrip(data_0211e1ec, 1, 3);
     *(s32 *)(gAuctionSub + 0x480) = r;
     w3: if (UiResource_AreLoadsComplete() == 0) { obj->cb(1); goto w3; }
     ItemIcon_UnloadSlot(3);

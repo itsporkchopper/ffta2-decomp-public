@@ -1,9 +1,9 @@
 #include "types.h"
 
-extern void func_0206dbec(void);
+extern void Battle_ClearArrowFrameAndInstances(void);
 
 s32 func_020ee224(void)
 {
-    func_0206dbec();
+    Battle_ClearArrowFrameAndInstances();
     return 2;
 }

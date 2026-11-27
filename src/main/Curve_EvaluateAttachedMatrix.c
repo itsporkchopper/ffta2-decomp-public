@@ -18,7 +18,7 @@ extern s16 data_02114774[];
 extern V Curve_EvaluateVector(A *a, s32 b);
 extern s32 Map_IsLoaded(void);
 extern void Map_ProjectTileSurfacePosition(s16 *a, s16 *b, s16 *c, u8 d, u8 e);
-extern s32 func_02092234(s16 *a, s16 *b, s16 *c, s32 d, u8 e);
+extern s32 Map_GetTileSurfaceWorldPosition(s16 *a, s16 *b, s16 *c, s32 d, u8 e);
 extern void Map_ProjectWorldPosition(s16 *a, s16 *b, s16 *c, s16 d, s16 e, s16 f);
 extern s32 DualScreen3D_IsEnabled(void);
 extern s32 Map_GetViewPosition(s16 *a, s16 *b);

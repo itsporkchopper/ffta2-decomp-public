@@ -1,8 +1,8 @@
 #include "types.h"
 
 extern void Msg_GetString(s32 a, s32 *b, s32 *c);
-extern s32 func_02085498(s32 a, s32 b);
-extern void func_020ea634(void *a, void *b, s32 c, s32 d, s32 e, s32 f);
+extern s32 Msg_MeasureMaxLineWidth(s32 a, s32 b);
+extern void Text_SetLineListEntry(void *a, void *b, s32 c, s32 d, s32 e, s32 f);
 
 void func_020ea770(void *a, void *b, s32 c, s32 d)
 {
@@ -10,6 +10,6 @@ void func_020ea770(void *a, void *b, s32 c, s32 d)
     s32 y;
     s32 z;
     Msg_GetString(c, &x, &y);
-    z = func_02085498(c, y);
-    func_020ea634(a, b, x, y, d, z);
+    z = Msg_MeasureMaxLineWidth(c, y);
+    Text_SetLineListEntry(a, b, x, y, d, z);
 }

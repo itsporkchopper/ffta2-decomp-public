@@ -46,7 +46,7 @@ extern u32 Unit_GetProperty(u32, s32);
 extern s32 FX_DivS32(s32, s32);
 extern void func_020a6c08(void *, u32);
 extern void MI_CpuFill8(void *, s32, s32);
-extern void func_020a8564(void);
+extern void MenuGraphics_ReleaseStateWhenReadsComplete(void);
 extern void func_020a8748(void);
 extern void func_020adfb0(u32, s32);
 extern s32 Task_Create(s32, void *, s32, s32);
@@ -329,7 +329,7 @@ c4:
             data_02130510.f1b0 = 0;
             data_02130174.f14 = 6;
             MI_CpuFill8(&data_02130510, 0, 0x1b0);
-            func_020a8564();
+            MenuGraphics_ReleaseStateWhenReadsComplete();
             func_020a8748();
         }
         func_020a6bd4();

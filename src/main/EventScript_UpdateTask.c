@@ -50,7 +50,7 @@ extern void func_0206d94c(s32);
 extern void func_02094458(u32, u32);
 extern s32 UnitActor_AreAllQueuesEmpty(u8 *);
 extern s32 UnitActor_IsQueueEmptyByUnit(u8 *, u32);
-extern void func_0206eb8c(u32);
+extern void UnitActor_CopyDirectionAndPlacementToBattleSlot(u32);
 extern s32 func_0206da64(u32);
 extern void func_0206d9d4(u32);
 extern void Task_Kill(u32);
@@ -216,7 +216,7 @@ void EventScript_UpdateTask(A *a)
             if (r != 0) t->fd = 1;
         } else {
             if (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, t->f8) == 0) return;
-            if (t->fc == 2) func_0206eb8c(t->f8);
+            if (t->fc == 2) UnitActor_CopyDirectionAndPlacementToBattleSlot(t->f8);
             t->fd = 1;
         }
         return;
@@ -225,7 +225,7 @@ void EventScript_UpdateTask(A *a)
         if (p == 0) return;
         if (func_0206da64(p) == 0) return;
         func_0206d9d4(p);
-        func_0206eb8c(p);
+        UnitActor_CopyDirectionAndPlacementToBattleSlot(p);
         t->fd = 1;
         return;
     }

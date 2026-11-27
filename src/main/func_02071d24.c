@@ -24,7 +24,7 @@ extern s32 func_02071c1c(s32, s32, s32, s32);
 extern s32 func_02045c74(s32, s32, s32);
 extern s32 func_020454e0(s32);
 extern s32 func_02046f7c(s32);
-extern s32 func_02066dc8(u32 *, s32);
+extern s32 UnitList_CollectUnitsWithUnsetTilePosition(u32 *, s32);
 extern s32 func_02047518(s32);
 extern s32 func_02063204(u32 *, s32, Pt *, s32);
 extern void Mem_Free(void *);
@@ -133,7 +133,7 @@ lc:
         r7 = (s34 != 0);
         if (rec->b10 == 8 && r7 == 0) {
             if (rec->b0f == 1) {
-                if (func_02066dc8(tabB, 0xc) == 0) goto end;
+                if (UnitList_CollectUnitsWithUnsetTilePosition(tabB, 0xc) == 0) goto end;
                 r7 = (*out != 0);
             } else {
                 r7 = (*out != 0);
@@ -142,7 +142,7 @@ lc:
         goto end;
     }
     if (func_02047518(d) != 0 && s38 == 0) {
-        cnt = func_02066dc8(tabA, 0xc);
+        cnt = UnitList_CollectUnitsWithUnsetTilePosition(tabA, 0xc);
         if (rec->b0b != 5) cnt = func_02063204(tabA, cnt, buf, n);
         if (cnt != 0) {
             r7 = 0;
