@@ -3,14 +3,14 @@
 
 
 typedef struct {
-    u8 b0;
+    u8 opcode;
     u8 b1;
-    u16 w2;
+    u16 triggerTick;
     u32 f4;
     u32 f8;
     u8 pad[0x30 - 0xc];
-    u8 b30;
-} E;
+    u8 lastAttachmentOnly;
+} EfxTimedEventRecordView;
 
 typedef struct {
     u8 pad0[8];
@@ -19,21 +19,21 @@ typedef struct {
     u32 fc;
     u8 b10[0x1a4];
     u8 pad2[0x1c];
-    u32 p1d0;
+    u32 resourceGroup;
     u8 pad3[0x1ec - 0x1d4];
     u8 b1ec;
     u8 pad4[2];
-    u8 b1ef;
+    u8 attachmentCount;
     u8 pad5;
-    u8 b1f1;
+    u8 signalProgressCount;
     u16 lo1f2 : 9;
     u16 bit9 : 1;
     u16 hi1f2 : 6;
     u8 pad6[0x204 - 0x1f4];
-    void (*fn204)(u32, u32, u32, u32);
-    u32 p208;
-    void (*fn20c)(u32, u32, u32, u32);
-    u32 p210;
+    void (*attachmentSignalCallback)(u32, u32, u32, u32);
+    u32 attachmentSignalArgument;
+    void (*primarySignalCallback)(u32, u32, u32, u32);
+    u32 primarySignalArgument;
     u8 pad7[0x21c - 0x214];
     u8 b21c;
     u8 b21d;
@@ -41,9 +41,9 @@ typedef struct {
     u32 lo228 : 8;
     u32 bit8 : 1;
     u32 hi228 : 23;
-} A;
+} EfxInstanceTimedEventStateView;
 
-typedef struct { u8 pad[0xc]; s8 cur; } B;
+typedef struct { u8 pad[0xc]; s8 attachmentIndex; } EfxCommandAttachmentContextPrefix;
 typedef struct { u8 pad[0x60]; struct { u8 pad[0x26]; s16 h26; u8 pad2[2]; s16 h2a; } *f60; u8 pad2[0xc]; s32 f70; } C3;
 typedef struct { u8 pad[0xa0]; u8 lo : 4; u8 bit4 : 1; u8 hi : 3; } G76;
 typedef struct {
@@ -52,19 +52,19 @@ typedef struct {
     u8 b1 : 1;
     u8 b2rest : 6;
     u8 pad[0x3ac - 3];
-    u32 f3ac, f3b0, f3b4, f3b8, f3bc, f3c0;
+    u32 layer0RedStepFx12, layer0RedValueFx12, layer2RedStepFx12, layer2RedValueFx12, layer1RedStepFx12, layer1RedValueFx12;
     u8 pad2[0x3cc - 0x3c4];
-    u32 f3cc, f3d0, f3d4, f3d8, f3dc, f3e0;
+    u32 layer0GreenStepFx12, layer0GreenValueFx12, layer2GreenStepFx12, layer2GreenValueFx12, layer1GreenStepFx12, layer1GreenValueFx12;
     u8 pad3[0x3ec - 0x3e4];
-    u32 f3ec, f3f0, f3f4, f3f8, f3fc, f400;
+    u32 layer0BlueStepFx12, layer0BlueValueFx12, layer2BlueStepFx12, layer2BlueValueFx12, layer1BlueStepFx12, layer1BlueValueFx12;
     u8 pad4[0x41c - 0x404];
-    u32 f41c, f420;
-} G40;
-typedef struct { u32 x, y, z; } V3;
-typedef struct Nd { struct Nd *next; u8 pad[0x56]; u8 b5a; } Nd;
+    u32 layer1AlphaStepFx12, layer1AlphaValueFx12;
+} EfxScenePaletteTransitionControlView;
+typedef struct { u32 redFx12, greenFx12, blueFx12; } EfxPaletteRgbComponentsFx12;
+typedef struct Nd { struct Nd *next; u8 pad[0x56]; u8 alpha; } Nd;
 
-extern A *gEfxCurrentInstance;
-extern B *gEfxCurrentCommandContext;
+extern EfxInstanceTimedEventStateView *gEfxCurrentInstance;
+extern EfxCommandAttachmentContextPrefix *gEfxCurrentCommandContext;
 extern u32 gEfxCurrentSequenceContext;
 extern u32 gEfxCurrentResourceGroup;
 extern u32 gEfxCurrentResourceNodeListPointerStorage, gEfxCurrentSequenceResourceTable, gEfxCurrentTransformResourceTableSlot, gEfxCurrentNodeResourceTableSlot, gEfxCurrentElementResourceTableSlot;
@@ -72,7 +72,7 @@ extern u32 gEfxCurrentTransformList, gEfxCurrentSequenceSlots, gEfxCurrentNodeCo
 extern struct { u32 a; u8 b; } gEfxCommandNextMultiTargetSignalOverrideStorage;
 extern u8 gEfxSceneActorAlphaTransitionPhaseStorage[];
 extern G76 data_0212876c;
-extern G40 gEfxScenePaletteTransitionControlStorage;
+extern EfxScenePaletteTransitionControlView gEfxScenePaletteTransitionControlStorage;
 typedef u32 Row8[8];
 extern Row8 gEfxFirstActorRedTransitionStep[], gEfxFirstActorRedTransitionValue[], gEfxFirstActorGreenTransitionStep[], gEfxFirstActorGreenTransitionValue[];
 extern Row8 gEfxFirstActorBlueTransitionStep[], gEfxFirstActorBlueTransitionValue[], gEfxFirstActorAlphaTransitionStep[], gEfxFirstActorAlphaTransitionValue[];
@@ -80,10 +80,10 @@ extern u8 gEfxFirstActorPaletteTransitionByteCount[], gEfxFirstActorPaletteTrans
 
 extern void EfxNode_ReleaseExceptSerial(s32);
 extern void EfxTransform_ReleaseExceptCurrentAndKey(s32);
-extern void Efx_CopyInstanceStateToContext(A *);
+extern void Efx_CopyInstanceStateToContext(EfxInstanceTimedEventStateView *);
 extern u32 Battle_GetUnitBySlotIndex(u32);
 extern void EventScript_SetEffectSignaledUnit(u32);
-extern void EfxAudio_PlaySoundEvent(u32, E *, s32, s32, s32);
+extern void EfxAudio_PlaySoundEvent(u32, EfxTimedEventRecordView *, s32, s32, s32);
 extern void EfxSequence_ReleaseCommandsExceptEntry(u32, u32);
 extern void Map_ResumeAllTextureAnimations(void);
 extern void Map_PauseAllTextureAnimations(void);
@@ -121,9 +121,9 @@ extern void MapCursor_GetTilePosition(s16 *a, s16 *b, s16 *c);
 extern void UnitActor_GetEffectAttachmentPosition(s32 a, s16 *v);
 extern void Battle_StartFourPointCameraMove(s32 a, s32 b, s32 c);
 
-static inline void setctx(A *a)
+static inline void setctx(EfxInstanceTimedEventStateView *a)
 {
-    u32 p = a->p1d0;
+    u32 p = a->resourceGroup;
     gEfxCurrentResourceGroup = p;
     gEfxCurrentInstance = a;
     gEfxCurrentResourceNodeListPointerStorage = p + 0x10;
@@ -156,12 +156,12 @@ s32 EfxCommand_ExecuteTimedEvents(u8 *commandEntry, s32 a1, s32 a2, s32 playback
     s32 playbackTime;
     Nd *paletteActor;
     u32 paletteActorIndex;
-    E *event;
+    EfxTimedEventRecordView *event;
     u32 signaledBattleSlot;
     u32 savedResourceGroup;
     u32 savedSequenceContext;
-    B *savedCommandContext;
-    A *savedInstance;
+    EfxCommandAttachmentContextPrefix *savedCommandContext;
+    EfxInstanceTimedEventStateView *savedInstance;
     void (*signalCallback)(u32, u32, u32, u32);
     s32 k;
     if (commandEntry[0x10] == 0) return 1;
@@ -169,13 +169,13 @@ s32 EfxCommand_ExecuteTimedEvents(u8 *commandEntry, s32 a1, s32 a2, s32 playback
     eventIndex = 0;
     goto cond;
 body:
-    event = (E *)(commandEntry + 0x14 + eventIndex * 0x34);
-    if (event->w2 > playbackTime) goto end;
-    if (event->w2 < playbackTime - 1) goto next;
-    if (event->b30 == 1) {
-        if (gEfxCurrentCommandContext->cur != gEfxCurrentInstance->b1ef - 1) goto next;
+    event = (EfxTimedEventRecordView *)(commandEntry + 0x14 + eventIndex * 0x34);
+    if (event->triggerTick > playbackTime) goto end;
+    if (event->triggerTick < playbackTime - 1) goto next;
+    if (event->lastAttachmentOnly == 1) {
+        if (gEfxCurrentCommandContext->attachmentIndex != gEfxCurrentInstance->attachmentCount - 1) goto next;
     }
-    switch (event->b0) {
+    switch (event->opcode) {
     case 0x2a:
         EfxNode_ReleaseExceptSerial(-1);
         EfxTransform_ReleaseExceptCurrentAndKey(a1);
@@ -183,30 +183,30 @@ body:
     case 3: {
         s32 attachmentCount;
         savedCommandContext = gEfxCurrentCommandContext;
-        k = savedCommandContext->cur;
+        k = savedCommandContext->attachmentIndex;
         if (k == -1) k = 0;
         savedInstance = gEfxCurrentInstance;
-        attachmentCount = savedInstance->b1ef;
+        attachmentCount = savedInstance->attachmentCount;
         if (k >= attachmentCount) break;
         if (savedInstance->bit8 == 1) break;
         if (savedInstance->bit9 == 0) {
             signaledBattleSlot = savedInstance->b10[k];
             savedSequenceContext = gEfxCurrentSequenceContext;
             savedResourceGroup = gEfxCurrentResourceGroup;
-            signalCallback = savedInstance->fn204;
+            signalCallback = savedInstance->attachmentSignalCallback;
             if (signalCallback != 0) {
                 if (attachmentCount == 1 || k == attachmentCount - 1) {
-                    signalCallback((*(A *volatile *)&gEfxCurrentInstance)->p208, signaledBattleSlot, 0, attachmentCount - 1);
+                    signalCallback((*(EfxInstanceTimedEventStateView *volatile *)&gEfxCurrentInstance)->attachmentSignalArgument, signaledBattleSlot, 0, attachmentCount - 1);
                 } else if (gEfxCommandNextMultiTargetSignalOverrideStorage.a != 0) {
                     gEfxCommandNextMultiTargetSignalOverrideStorage.a = 0;
                     {
                         u32 bb = gEfxCommandNextMultiTargetSignalOverrideStorage.b;
                         signaledBattleSlot = savedInstance->b10[0];
                         /* ROM forwards r5, also used by the later palette and target loops. */
-                        savedInstance->fn204(savedInstance->p208, signaledBattleSlot, bb, cursor);
+                        savedInstance->attachmentSignalCallback(savedInstance->attachmentSignalArgument, signaledBattleSlot, bb, cursor);
                     }
                 } else {
-                    signalCallback(savedInstance->p208, signaledBattleSlot, (&savedInstance->b10[k])[1], k);
+                    signalCallback(savedInstance->attachmentSignalArgument, signaledBattleSlot, (&savedInstance->b10[k])[1], k);
                 }
             }
             gEfxCurrentInstance = savedInstance;
@@ -214,35 +214,35 @@ body:
             setctx(savedInstance);
             gEfxCurrentCommandContext = savedCommandContext;
             gEfxCurrentSequenceContext = savedSequenceContext;
-            gEfxCurrentInstance->b1f1++;
+            gEfxCurrentInstance->signalProgressCount++;
             EventScript_SetEffectSignaledUnit(Battle_GetUnitBySlotIndex(signaledBattleSlot));
         } else {
             if (data_0212876c.bit4) savedInstance->fc |= 1 << k;
-            gEfxCurrentInstance->b1f1++;
+            gEfxCurrentInstance->signalProgressCount++;
         }
         break;
     }
     case 4: {
         savedCommandContext = gEfxCurrentCommandContext;
-        k = savedCommandContext->cur;
+        k = savedCommandContext->attachmentIndex;
         if (k == -1) k = 0;
         savedInstance = gEfxCurrentInstance;
         if (savedInstance->bit9 == 0) {
             signaledBattleSlot = savedInstance->b8;
             savedSequenceContext = gEfxCurrentSequenceContext;
             savedResourceGroup = gEfxCurrentResourceGroup;
-            signalCallback = savedInstance->fn20c;
-            if (signalCallback != 0) signalCallback(savedInstance->p210, signaledBattleSlot, 0, 0);
+            signalCallback = savedInstance->primarySignalCallback;
+            if (signalCallback != 0) signalCallback(savedInstance->primarySignalArgument, signaledBattleSlot, 0, 0);
             gEfxCurrentInstance = savedInstance;
             gEfxCurrentResourceGroup = savedResourceGroup;
             setctx(savedInstance);
             gEfxCurrentCommandContext = savedCommandContext;
             gEfxCurrentSequenceContext = savedSequenceContext;
-            gEfxCurrentInstance->b1f1++;
+            gEfxCurrentInstance->signalProgressCount++;
             EventScript_SetEffectSignaledUnit(Battle_GetUnitBySlotIndex(signaledBattleSlot));
         } else {
             if (data_0212876c.bit4) savedInstance->fc |= 1 << k;
-            gEfxCurrentInstance->b1f1++;
+            gEfxCurrentInstance->signalProgressCount++;
         }
         break;
     }
@@ -307,7 +307,7 @@ c6a:
         Map_PauseAllTextureAnimations();
         break;
     case 13:
-        EfxCommon_StartSequence(EfxCommon_CreateInstance(gEfxCurrentInstance->b8, (u32)gEfxCurrentInstance + 0x10, gEfxCurrentInstance->b1ef, event->f4), event->f8);
+        EfxCommon_StartSequence(EfxCommon_CreateInstance(gEfxCurrentInstance->b8, (u32)gEfxCurrentInstance + 0x10, gEfxCurrentInstance->attachmentCount, event->f4), event->f8);
         break;
     case 22:
         if (Efx_GetSceneRuntimeState() == 1) Efx_SetSceneRuntimeState(2);
@@ -354,7 +354,7 @@ b21b:
                 s32 cr = c & 0x1f;
                 s32 cg = ((c & 0x3e0) >> 5) & 0xff;
                 s32 cb = ((c & 0x7c00) >> 10) & 0xff;
-                s32 ca = paletteActor->b5a;
+                s32 ca = paletteActor->alpha;
                 gEfxFirstActorRedTransitionValue[paletteActorIndex][0] = cr << 12;
                 gEfxFirstActorGreenTransitionValue[paletteActorIndex][0] = cg << 12;
                 gEfxFirstActorBlueTransitionValue[paletteActorIndex][0] = cb << 12;
@@ -378,9 +378,9 @@ b21c:
                     u8 hr = h & 0x1f;
                     u8 hg = (h & 0x3e0) >> 5;
                     u8 hb = (h & 0x7c00) >> 10;
-                    ((V3 *)*(u8 **)(gEfxFirstActorPaletteTransitionValues + (u32)paletteActorIndex * 0x14))[cursor].x = hr << 12;
-                    ((V3 *)*(u8 **)(gEfxFirstActorPaletteTransitionValues + (u32)paletteActorIndex * 0x14))[cursor].y = hg << 12;
-                    ((V3 *)*(u8 **)(gEfxFirstActorPaletteTransitionValues + (u32)paletteActorIndex * 0x14))[cursor].z = hb << 12;
+                    ((EfxPaletteRgbComponentsFx12 *)*(u8 **)(gEfxFirstActorPaletteTransitionValues + (u32)paletteActorIndex * 0x14))[cursor].redFx12 = hr << 12;
+                    ((EfxPaletteRgbComponentsFx12 *)*(u8 **)(gEfxFirstActorPaletteTransitionValues + (u32)paletteActorIndex * 0x14))[cursor].greenFx12 = hg << 12;
+                    ((EfxPaletteRgbComponentsFx12 *)*(u8 **)(gEfxFirstActorPaletteTransitionValues + (u32)paletteActorIndex * 0x14))[cursor].blueFx12 = hb << 12;
                     cursor++;
                 }
 c21c:
@@ -395,24 +395,24 @@ c21b:
                 u8 cr = c & 0x1f;
                 u8 cg = (c & 0x3e0) >> 5;
                 u8 cb = (c & 0x7c00) >> 10;
-                gEfxScenePaletteTransitionControlStorage.f3b0 = cr << 12;
-                gEfxScenePaletteTransitionControlStorage.f3d0 = cg << 12;
-                gEfxScenePaletteTransitionControlStorage.f3f0 = cb << 12;
-                gEfxScenePaletteTransitionControlStorage.f3ac = ((0x1f - cr) << 12) / event->f4;
-                gEfxScenePaletteTransitionControlStorage.f3cc = ((0x1f - cg) << 12) / event->f4;
-                gEfxScenePaletteTransitionControlStorage.f3ec = ((0x1f - cb) << 12) / event->f4;
+                gEfxScenePaletteTransitionControlStorage.layer0RedValueFx12 = cr << 12;
+                gEfxScenePaletteTransitionControlStorage.layer0GreenValueFx12 = cg << 12;
+                gEfxScenePaletteTransitionControlStorage.layer0BlueValueFx12 = cb << 12;
+                gEfxScenePaletteTransitionControlStorage.layer0RedStepFx12 = ((0x1f - cr) << 12) / event->f4;
+                gEfxScenePaletteTransitionControlStorage.layer0GreenStepFx12 = ((0x1f - cg) << 12) / event->f4;
+                gEfxScenePaletteTransitionControlStorage.layer0BlueStepFx12 = ((0x1f - cb) << 12) / event->f4;
             }
             {
                 u16 c = Map_GetLayerColor(2);
                 u8 cr = c & 0x1f;
                 u8 cg = (c & 0x3e0) >> 5;
                 u8 cb = (c & 0x7c00) >> 10;
-                gEfxScenePaletteTransitionControlStorage.f3b8 = cr << 12;
-                gEfxScenePaletteTransitionControlStorage.f3d8 = cg << 12;
-                gEfxScenePaletteTransitionControlStorage.f3f8 = cb << 12;
-                gEfxScenePaletteTransitionControlStorage.f3b4 = ((0x1f - cr) << 12) / event->f4;
-                gEfxScenePaletteTransitionControlStorage.f3d4 = ((0x1f - cg) << 12) / event->f4;
-                gEfxScenePaletteTransitionControlStorage.f3f4 = ((0x1f - cb) << 12) / event->f4;
+                gEfxScenePaletteTransitionControlStorage.layer2RedValueFx12 = cr << 12;
+                gEfxScenePaletteTransitionControlStorage.layer2GreenValueFx12 = cg << 12;
+                gEfxScenePaletteTransitionControlStorage.layer2BlueValueFx12 = cb << 12;
+                gEfxScenePaletteTransitionControlStorage.layer2RedStepFx12 = ((0x1f - cr) << 12) / event->f4;
+                gEfxScenePaletteTransitionControlStorage.layer2GreenStepFx12 = ((0x1f - cg) << 12) / event->f4;
+                gEfxScenePaletteTransitionControlStorage.layer2BlueStepFx12 = ((0x1f - cb) << 12) / event->f4;
             }
             {
                 u16 c = Map_GetLayerColor(1);
@@ -420,14 +420,14 @@ c21b:
                 u8 cg = (c & 0x3e0) >> 5;
                 u8 cb = (c & 0x7c00) >> 10;
                 u8 ca = Map_GetEnvironmentLayerAlpha(1);
-                gEfxScenePaletteTransitionControlStorage.f3c0 = cr << 12;
-                gEfxScenePaletteTransitionControlStorage.f3e0 = cg << 12;
-                gEfxScenePaletteTransitionControlStorage.f400 = cb << 12;
-                gEfxScenePaletteTransitionControlStorage.f420 = ca << 12;
-                gEfxScenePaletteTransitionControlStorage.f3bc = ((0x1f - cr) << 12) / event->f4;
-                gEfxScenePaletteTransitionControlStorage.f3dc = ((0x1f - cg) << 12) / event->f4;
-                gEfxScenePaletteTransitionControlStorage.f3fc = ((0x1f - cb) << 12) / event->f4;
-                gEfxScenePaletteTransitionControlStorage.f41c = ((0x1fU - ca) << 12) / event->f4;
+                gEfxScenePaletteTransitionControlStorage.layer1RedValueFx12 = cr << 12;
+                gEfxScenePaletteTransitionControlStorage.layer1GreenValueFx12 = cg << 12;
+                gEfxScenePaletteTransitionControlStorage.layer1BlueValueFx12 = cb << 12;
+                gEfxScenePaletteTransitionControlStorage.layer1AlphaValueFx12 = ca << 12;
+                gEfxScenePaletteTransitionControlStorage.layer1RedStepFx12 = ((0x1f - cr) << 12) / event->f4;
+                gEfxScenePaletteTransitionControlStorage.layer1GreenStepFx12 = ((0x1f - cg) << 12) / event->f4;
+                gEfxScenePaletteTransitionControlStorage.layer1BlueStepFx12 = ((0x1f - cb) << 12) / event->f4;
+                gEfxScenePaletteTransitionControlStorage.layer1AlphaStepFx12 = ((0x1fU - ca) << 12) / event->f4;
             }
             Map_SetLayerColorIntensity(0, 0x1f);
             Map_SetLayerColorMode(0, 0);
@@ -449,14 +449,14 @@ c21b:
         if (v == 0) v = 1;
         switch (*(u8 *)&event->f8) {
         case 1: {
-            u8 *h = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(Efx_GetAttachmentBattleSlot(gEfxCurrentCommandContext->cur)));
+            u8 *h = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(Efx_GetAttachmentBattleSlot(gEfxCurrentCommandContext->attachmentIndex)));
             if (h == 0) break;
             UnitActor_GetEffectiveTilePosition(h, (u8 *)&tileX, (u8 *)&tileY);
             Map_ProjectTileSurfacePosition(&cameraFocusX, &cameraFocusY, &s46, (u8)tileX, (u8)tileY);
             goto show;
         }
         case 2: {
-            u8 *h = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(func_02029dd8(gEfxCurrentCommandContext->cur)));
+            u8 *h = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(func_02029dd8(gEfxCurrentCommandContext->attachmentIndex)));
             if (h == 0) break;
             UnitActor_GetEffectiveTilePosition(h, (u8 *)&tileX, (u8 *)&tileY);
             Map_ProjectTileSurfacePosition(&cameraFocusX, &cameraFocusY, &s46, (u8)tileX, (u8)tileY);
@@ -497,7 +497,7 @@ b2b:
 n2b:
             cursor++;
 c2b:
-            if ((s32)cursor < gEfxCurrentInstance->b1ef) goto b2b;
+            if ((s32)cursor < gEfxCurrentInstance->attachmentCount) goto b2b;
             cameraFocusX = minx + (maxx - minx) / 2;
             cameraFocusY = miny + (maxy - miny) / 2;
             s46 = maxz;
@@ -510,7 +510,7 @@ c2b:
             Map_ProjectTileSurfacePosition(&cameraFocusX, &cameraFocusY, &s46, (u8)tileX, (u8)tileY);
             goto show;
         case 6:
-            UnitActor_GetEffectAttachmentPosition(Unit_GetByBattleSlot(Efx_GetAttachmentBattleSlot(gEfxCurrentCommandContext->cur)), (s16 *)&attachmentPosition);
+            UnitActor_GetEffectAttachmentPosition(Unit_GetByBattleSlot(Efx_GetAttachmentBattleSlot(gEfxCurrentCommandContext->attachmentIndex)), (s16 *)&attachmentPosition);
             cameraFocusX = attachmentPosition.x;
             cameraFocusY = attachmentPosition.y + 0xc;
         case 3:
@@ -523,7 +523,7 @@ c2b:
     case 26: {
         C3 *p = (C3 *)gEfxCurrentSequenceContext;
         s32 m = p->f70;
-        u32 base = (gEfxCurrentInstance->b1ef - 1) * (u32)m;
+        u32 base = (gEfxCurrentInstance->attachmentCount - 1) * (u32)m;
         s32 h = p->f60->h26;
         u32 sum = h + base;
         if (h > 0 && m > 0) {

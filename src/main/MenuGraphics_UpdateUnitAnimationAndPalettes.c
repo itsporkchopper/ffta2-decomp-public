@@ -8,7 +8,7 @@ typedef struct { u32 id; void *key; u32 imageTransferByteOffset; u32 paletteTran
 extern u8 *gMenuGraphicsUnitResourceState;
 typedef struct { u8 pad[0x14]; s32 subDisplayState; } MenuGraphicsSubDisplayStatePrefixView;
 extern MenuGraphicsSubDisplayStatePrefixView gMenuGraphicsSubDisplayTransitionOffsetX;
-extern u8 data_0211d304[];
+extern u8 gMenuGraphicsUnitAnimationPhaseTransferSelectors[];
 extern void *MenuGraphics_GetSelectedUnit(void);
 extern void *MenuGraphics_FindUnitTransferSlot(void *k);
 extern void *MenuGraphics_AcquireUnitResourceSlot(void);
@@ -78,7 +78,7 @@ void MenuGraphics_UpdateUnitAnimationAndPalettes(void)
                     animationSlot->animationStepCounter = 0;
                 }
                 if (animationSlot->animationStepIndex != animationSlot->cachedAnimationStepIndex) {
-                    u32 imageSelector = data_0211d304[animationSlot->animationStepIndex];
+                    u32 imageSelector = gMenuGraphicsUnitAnimationPhaseTransferSelectors[animationSlot->animationStepIndex];
                     if (imageSelector == 0) MenuGraphics_QueueUnitResourceTransfers(selectedUnitTransferSlot);
                     else TransferQueue_Push(0x23, selectedUnitTransferSlot->imageTransferByteOffset, animationSlot->alternateImageFrames + (imageSelector - 1) * 0x280, 0x280);
                     animationSlot->cachedAnimationStepIndex = animationSlot->animationStepIndex;

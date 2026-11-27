@@ -12,7 +12,7 @@ typedef struct {
 } Obj;
 
 extern struct { Node *p0; void *p4; Node *p8; Obj *pc; } gEfxAuxSharedPlaybackHeadAndResource;
-extern const s8 data_0211bebc[];
+extern const s8 gEfxAuxTilePlaybackIndexBySelectorPrefix[];
 extern void EfxAux_DrawPlaybackNode(void *, Node *, s32, s32);
 
 #pragma opt_lifetimes off
@@ -25,7 +25,7 @@ void EfxAux_DrawSharedPlaybackLists(void)
     n = gEfxAuxSharedPlaybackHeadAndResource.p8;
     goto c1;
 b1:
-    EfxAux_DrawPlaybackNode(gEfxAuxSharedPlaybackHeadAndResource.pc, n, data_0211bebc[n->f8], 1);
+    EfxAux_DrawPlaybackNode(gEfxAuxSharedPlaybackHeadAndResource.pc, n, gEfxAuxTilePlaybackIndexBySelectorPrefix[n->f8], 1);
     n = n->next;
 c1:
     if (n != 0) goto b1;
