@@ -1,0 +1,1 @@
+func	func_020bc3bc	Battle_AssignEntryAndInitializeSlotValues	keep	The original scene-entry ID is forwarded in r0 into a guarded saved-entry assignment pass, followed by a separately guarded 18-slot pass snapshotting current primary resource into u16 slot+4 and clearing script-readable u16 slot+6 without naming its finer policy.

@@ -1,0 +1,7 @@
+field	Title_Initialize|field:Self.cb|cb	yieldToScheduler	keep	All six original WAIT paths call the same offset-0xc callback with one while preserving the single member binding and unchanged WAIT formal parameter.
+type	Title_Initialize|type|Self	TitleTaskYieldContextPrefix	keep	The exact sixteen-byte private prefix exposes only the original yield callback and keeps the preceding twelve bytes opaque across all six WAIT expansions.
+field	Title_Initialize|field|a	loadContextAddress	keep	The cleared descriptor word overwrites the preliminary selector store in request offset 0x10 and supplies the context used for original completion counting and callback dispatch.
+field	Title_Initialize|field|c	fileHeapSelector	keep	The original descriptor byte selects file heap three only when equal to two and heap six otherwise while its request-word store is still overwritten by the context word.
+field	Title_Initialize|field|d	firstTexturePreloadSelector	keep	The byte reaches request offset 0xd and is consumed first by the original pixel-heap and texture-preload selector loop without altering the WAIT macro formal c.
+field	Title_Initialize|field|e	secondTexturePreloadSelector	keep	The byte reaches request offset 0xe as the second preload selector while the original loop returns immediately on a zero selector.
+field	Title_Initialize|field|f	thirdTexturePreloadSelector	keep	The byte reaches request offset 0xf as the third preload selector while original texture-count and unchecked fixed-array behavior remain unchanged.

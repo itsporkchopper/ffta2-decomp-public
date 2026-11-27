@@ -1,0 +1,70 @@
+field	Obj_CreateListWindow|field:Q.x|x	textureRectX	keep	The original unsigned halfword is the texture rectangle X origin shifted left twelve before UV generation.
+field	Obj_CreateListWindow|field:Q.y|y	textureRectY	keep	The original unsigned halfword is the texture rectangle Y origin shifted left twelve before UV generation.
+field	Obj_CreateListWindow|field:Q.w|w	textureRectWidth	keep	The original unsigned halfword supplies rectangle width before byte narrowing and source-U span construction.
+field	Obj_CreateListWindow|field:Q.h|h	textureRectHeight	keep	The original unsigned halfword supplies rectangle height before byte narrowing and source-V span construction.
+type	Obj_CreateListWindow|type|Q	ListTextureRectView	keep	The exact eight-byte rectangle view returned by UiTexture_GetRect contains four unsigned origin and dimension halfwords.
+field	Obj_CreateListWindow|field:E.b1|b1	pieceOffsetX	keep	The original byte accumulates preceding piece widths and supplies renderer translation relative to the window origin.
+field	Obj_CreateListWindow|field:E.b2|b2	pieceOffsetY	keep	The original byte accumulates preceding piece heights and supplies renderer translation relative to the window origin.
+field	Obj_CreateListWindow|field:E.b3|b3	sourceWidthPixels	keep	The original narrowed byte stores source rectangle width and determines the U-coordinate span independently of stretched draw width.
+field	Obj_CreateListWindow|field:E.b4|b4	sourceHeightPixels	keep	The original narrowed byte stores source rectangle height and determines the V-coordinate span independently of stretched draw height.
+field	Obj_CreateListWindow|field:E.b5|b5	drawWidthPixels	keep	The original byte holds stretched quad width and becomes the renderer right-side vertex coordinate with its existing byte wrapping.
+field	Obj_CreateListWindow|field:E.b6|b6	drawHeightPixels	keep	The original byte holds stretched quad height and becomes the renderer bottom vertex coordinate with its existing byte wrapping.
+field	Obj_CreateListWindow|field:E.w8|w8	vertex0TextureU	keep	The original signed word stores the twelve-fractional-bit texture U coordinate submitted for quad vertex 0 with existing mirroring and shifts retained.
+field	Obj_CreateListWindow|field:E.wc|wc	vertex1TextureU	keep	The original signed word stores the twelve-fractional-bit texture U coordinate submitted for quad vertex 1 with existing mirroring and shifts retained.
+field	Obj_CreateListWindow|field:E.w10|w10	vertex2TextureU	keep	The original signed word stores the twelve-fractional-bit texture U coordinate submitted for quad vertex 2 with existing mirroring and shifts retained.
+field	Obj_CreateListWindow|field:E.w14|w14	vertex3TextureU	keep	The original signed word stores the twelve-fractional-bit texture U coordinate submitted for quad vertex 3 with existing mirroring and shifts retained.
+field	Obj_CreateListWindow|field:E.w18|w18	vertex0TextureV	keep	The original signed word stores the twelve-fractional-bit texture V coordinate submitted for quad vertex 0 with existing mirroring and shifts retained.
+field	Obj_CreateListWindow|field:E.w1c|w1c	vertex1TextureV	keep	The original signed word stores the twelve-fractional-bit texture V coordinate submitted for quad vertex 1 with existing mirroring and shifts retained.
+field	Obj_CreateListWindow|field:E.w20|w20	vertex2TextureV	keep	The original signed word stores the twelve-fractional-bit texture V coordinate submitted for quad vertex 2 with existing mirroring and shifts retained.
+field	Obj_CreateListWindow|field:E.w24|w24	vertex3TextureV	keep	The original signed word stores the twelve-fractional-bit texture V coordinate submitted for quad vertex 3 with existing mirroring and shifts retained.
+type	Obj_CreateListWindow|type|E	ListWindowQuadPieceView	keep	The original 0x28-byte record contains narrowed piece geometry and four signed fixed-point UV pairs while its raw enable and reserved bytes remain unchanged.
+field	Obj_CreateListWindow|field:O.f8|f8	objectId	keep	The word receives the manager next object ID and is returned after list append and the original manager increment.
+field	Obj_CreateListWindow|field:O.x10|x10	windowOriginX	keep	The signed halfword is set by list placement and supplies the window origin for frame translation and text placement.
+field	Obj_CreateListWindow|field:O.x12|x12	windowOriginY	keep	The signed halfword is set by list placement and supplies the window origin for frame translation and text placement.
+field	Obj_CreateListWindow|field:O.w14|w14	windowWidthPixels	keep	The unsigned halfword stores the configured or measured complete window width used by placement and frame geometry.
+field	Obj_CreateListWindow|field:O.b16|b16	windowHeightPixels	keep	The byte stores visible-row height plus original frame and title margins and supplies layout and renderer height.
+field	Obj_CreateListWindow|field:O.e|e	frameQuadPieces	keep	The complete nine-record array forms the original three-by-three frame while preserving each 0x28-byte record and unchecked byte geometry.
+field	Obj_CreateListWindow|field:O.f180|f180	frameTextureFormat	keep	The word receives texture byte six and is shifted left twenty-six into the original GPU texture format field.
+field	Obj_CreateListWindow|field:O.f184|f184	frameTextureSizeS	keep	The word receives texture byte 0x10 and is shifted left twenty into the original GPU S-size encoding.
+field	Obj_CreateListWindow|field:O.f188|f188	frameTextureSizeT	keep	The word receives texture byte 0x11 and is shifted left twenty-three into the original GPU T-size encoding.
+field	Obj_CreateListWindow|field:O.f18c|f18c	frameTextureAddress	keep	The word receives texture offset 0x38 and is shifted right three into the original GPU texture address field.
+field	Obj_CreateListWindow|field:O.f190|f190	framePaletteAddress	keep	The word combines the selected palette-bank stride and texture palette address before the original format-dependent palette register shift.
+field	Obj_CreateListWindow|field:O.h194|h194	transitionDelayTicks	keep	The constructor stores five in the halfword and the updater decrements its unchanged signed receiver view before visibility transitions.
+field	Obj_CreateListWindow|field:O.f1a0|f1a0	listWindowState	keep	The zero-initialized word controls original hidden, opening, input and closing processing separately from the externally queried status word.
+field	Obj_CreateListWindow|field:O.f1a4|f1a4	listStatusCode	keep	The word stores transition and input-result statuses read by Obj_GetStateById while the separate internal lifecycle word remains distinct.
+field	Obj_CreateListWindow|field:O.f1a8|f1a8	frameScaleFixed	keep	The word starts at zero or 0x1000 and is used as the original twelve-fractional-bit frame scale in vertex and centered-origin arithmetic.
+field	Obj_CreateListWindow|field:O.f1b0|f1b0	primaryTitleSelector	fix	The word selects the primary title rectangle from one fixed title atlas with values zero and one retaining their original special handling and larger values selecting rectangle ID minus two.
+field	Obj_CreateListWindow|field:O.a|a	primaryRowTextObjects	keep	The complete 128-word array receives primary row text-object pointers used by visibility, glyph and translation helpers.
+field	Obj_CreateListWindow|field:O.b|b	secondaryRowTextObjects	keep	The complete 128-word array receives optional secondary row text-object pointers used by visibility, glyph and translation helpers.
+field	Obj_CreateListWindow|field:O.h674|h674	extraTextObjectId	keep	The signed halfword starts at minus one and receives the narrowed extra text-object ID used by original ID-based visibility and translation helpers.
+field	Obj_CreateListWindow|field:O.f678|f678	widthCalculationMode	keep	The copied word selects configured versus content-measured width in the original width helper.
+field	Obj_CreateListWindow|field:O.f67c|f67c	listLayoutMode	keep	The copied word selects the original standard, three-piece-overlay or two-piece-overlay layout branches.
+field	Obj_CreateListWindow|field:O.f680|f680	visibilityTransitionMode	keep	The copied word selects original immediate, horizontal-slide or fixed-scale placement and visibility transitions without adding mode validation.
+field	Obj_CreateListWindow|field:O.f684|f684	frameStyleSelector	keep	The copied word selects the original frame texture set and corresponding piece flips.
+field	Obj_CreateListWindow|field:O.b68d|b68d	visibleChoiceRowCount	keep	The byte supplies visible choice rows and sizes two glyph-buffer banks with two spare rows each without changing zero or overflow behavior.
+field	Obj_CreateListWindow|field:O.b68e|b68e	selectedChoice	keep	The byte receives the constructor-clamped initial choice and supplies subsequent input selection, row highlighting and returned item lookup.
+field	Obj_CreateListWindow|field:O.b68f|b68f	selectionRowWithinView	keep	The byte stores the selected row within the visible window and is subtracted from the selected choice to obtain the first visible choice.
+field	Obj_CreateListWindow|field:O.b698|b698	scrollbarEnabled	keep	The byte is set by the row builder when total choices exceed visible rows and gates original scrollbar drawing and input paths.
+field	Obj_CreateListWindow|field:O.b699|b699	scrollbarTrackHeight	keep	The byte stores window height minus original layout margins and supplies proportional scrollbar geometry with byte narrowing retained.
+field	Obj_CreateListWindow|field:O.f81c|f81c	rowGlyphUploadBuffers	keep	The word points to two banks of glyph-upload allocation words initialized to minus one and released by the original heap and list cleanup helpers.
+field	Obj_CreateListWindow|field:O.f820|f820	heldInputCallback	keep	The word defaults to Pad_GetHeld and accepts the original nonzero configuration override before indirect input polling.
+field	Obj_CreateListWindow|field:O.f824|f824	pressedInputCallback	keep	The word defaults to Pad_GetPressed and is called by the original list-input handler for newly pressed bits.
+field	Obj_CreateListWindow|field:O.f828|f828	repeatInputCallback	keep	The word defaults to Pad_GetRepeat and accepts the original nonzero override before repeated-input polling.
+field	Obj_CreateListWindow|field:O.f|f	threePieceOverlayQuads	keep	The complete three-record array receives the original three overlay rectangles and is drawn only in layout mode one.
+field	Obj_CreateListWindow|field:O.g|g	twoPieceOverlayQuads	keep	The complete two-record array receives original overlay rectangles six and seven and is drawn only in layout mode two.
+type	Obj_CreateListWindow|type|O	ListWindowCreationView	keep	The constructor initializes the original 0x908-byte list allocation through this private view while retaining all opaque gaps and packed flags.
+field	Obj_CreateListWindow|field:A.f0|f0	configuredListLayoutMode	keep	The configuration word is copied to the original standard or overlay list layout selector.
+field	Obj_CreateListWindow|field:A.f4|f4	configuredWidthMode	keep	The configuration word is copied to the original configured-width or measured-width selector.
+field	Obj_CreateListWindow|field:A.f8|f8	configuredTransitionMode	keep	The configuration word is copied to the original placement and immediate, slide or scale visibility selector.
+field	Obj_CreateListWindow|field:A.f10|f10	configuredFrameStyle	keep	The configuration word selects the original frame texture set and matching flip branches.
+field	Obj_CreateListWindow|field:A.b1a|b1a	configuredVisibleRowCount	keep	The byte supplies the original visible-row count and two upload-bank allocation sizes with two extra rows per bank.
+field	Obj_CreateListWindow|field:A.b1b|b1b	configuredInitialChoice	keep	The constructor mutates this byte when it is outside the supplied count and copies the resulting choice index without adding a zero-count guard.
+field	Obj_CreateListWindow|field:A.b1c|b1c	preferredSelectionRow	keep	The original signed byte overrides the derived selection row only when positive and below the visible-row count.
+field	Obj_CreateListWindow|field:A.f2c|f2c	textRowLayoutArguments	keep	The original LDM passes both words at offsets 0x2c and 0x30 in r2 and r3 as the text-row mode and packed byte-byte-signed-halfword layout operands without repairing the existing prototype.
+field	Obj_CreateListWindow|field:A.f34|f34	extraTextString	keep	The word supplies the extra encoded-text string to the layout-two text constructor and the original width measurement path.
+field	Obj_CreateListWindow|field:A.f3c|f3c	configuredHeldInputCallback	keep	A nonzero configuration word replaces the original Pad_GetHeld callback at object offset 0x820.
+field	Obj_CreateListWindow|field:A.f40|f40	configuredPressedInputCallback	keep	A nonzero configuration word replaces the original Pad_GetPressed callback at object offset 0x824.
+field	Obj_CreateListWindow|field:A.f44|f44	configuredRepeatInputCallback	keep	A nonzero configuration word replaces the original Pad_GetRepeat callback at object offset 0x828.
+type	Obj_CreateListWindow|type|A	ListWindowCreationConfigView	keep	The original 0x4c-byte configuration view supplies layout, selection and optional callbacks while preserving its mixed two-word text-layout payload and gaps.
+local	Obj_CreateListWindow|local:Obj_CreateListWindow:line308|w	frameUvSwapBase	keep	The original biased word pointer selects the four U words of corresponding left and right frame pieces for horizontal mirroring while every index is retained.
+local	Obj_CreateListWindow|local:Obj_CreateListWindow:line309|t	swappedTextureU	keep	The temporary saves one original signed fixed-point U word during the three left-right frame-piece exchanges.

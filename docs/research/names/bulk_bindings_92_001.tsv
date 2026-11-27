@@ -1,0 +1,31 @@
+type	Obj_RunSceneMenuChoiceList|type|T	UiSceneMenuTaskContextPrefixView	keep	The sixteen-byte task prefix exposes only the callback loaded from offset 0xc and invoked with one while list lifetime is polled.
+type	Obj_RunSceneMenuChoiceList|type|A	UiSceneMenuChoiceDataView	keep	The 0x510-byte declared data view stores five text pointers and five halfword IDs at the original offsets while the full clear preserves all other bytes.
+type	Obj_RunSceneMenuChoiceList|type|B	UiSceneMenuListParameters	keep	The complete 0x4c-byte declared configuration supplies list width, placement, row and selection controls with raw options and gaps unchanged.
+type	Obj_RunSceneMenuChoiceList|type|P	UiSceneMenuLoadParametersPrefixView	keep	The saved-load prefix exposes byte 0x11 only for choosing the third label while the preceding seventeen bytes remain unclassified.
+type	Obj_RunSceneMenuChoiceList|type|Q	UiSceneMenuNumericWindowParameters	keep	The sixteen-byte initialization view consists of three unchanged words followed by the actual placement halfwords at offsets 0xc and 0xe.
+field	Obj_RunSceneMenuChoiceList|field:T.f0c|f0c	yieldFrames	keep	The original task callback at offset 0xc receives one on each polling-loop iteration until destroyed state 6 returns the result.
+field	Obj_RunSceneMenuChoiceList|field:A.b0|b0	choiceCount	keep	The byte is assigned five, bounds the initial-ID search and is consumed as the list row count by the constructor.
+field	Obj_RunSceneMenuChoiceList|field:A.w|w	choiceTextAddresses	keep	All five words store Msg_GetString pointers that Obj_BuildListTextRows consumes as the first text column.
+field	Obj_RunSceneMenuChoiceList|field:A.h|h	choiceIds	keep	The five halfwords are initialized to IDs zero through four and copied into the list selection array returned through Obj_GetSelectedItemById.
+field	Obj_RunSceneMenuChoiceList|field:B.f4|f4	widthMode	keep	The word initializes the constructor width selector to one, whose receiver computes width from the actual list text.
+field	Obj_RunSceneMenuChoiceList|field:B.f8|f8	placementMode	keep	The word initializes the constructor placement and transition selector to one without adding bounds or meanings for unsupported modes.
+field	Obj_RunSceneMenuChoiceList|field:B.fc|fc	placementAnchorMode	keep	The word initializes anchor mode three and the placement receiver uses it to select right-relative X and bottom-relative Y arithmetic.
+field	Obj_RunSceneMenuChoiceList|field:B.h14|h14	xPlacementOperand	keep	The declared u16 is initialized to zero and the original placement receiver reads the same offset 0x14 with LDRSH.
+field	Obj_RunSceneMenuChoiceList|field:B.h16|h16	yPlacementOperand	keep	The declared u16 stores minimum panel-group Y minus 0xd4 and the placement receiver reads offset 0x16 as a signed halfword.
+field	Obj_RunSceneMenuChoiceList|field:B.b1a|b1a	visibleRowCount	keep	The byte supplies five visible rows for list height calculation and allocation of the visible-row buffers.
+field	Obj_RunSceneMenuChoiceList|field:B.b1b|b1b	initialChoiceIndex	keep	The byte receives the position of the caller requested choice ID before the constructor clamps it against the original row count.
+field	Obj_RunSceneMenuChoiceList|field:B.b1c|b1c	preferredCursorRow	keep	The declared unsigned byte remains zero here while the constructor reads it with LDRSB and accepts it only when positive and below the visible-row count.
+field	Obj_RunSceneMenuChoiceList|field:B.b38|b38	minimumWidthPixels	keep	The byte supplies the original 0x48 minimum-width comparison after content-based width computation.
+field	Obj_RunSceneMenuChoiceList|field:P.f11|f11	thirdChoiceLabelVariant	keep	The byte chooses the label for choice ID two and the same original saved-load byte selects its action branch in Scene_RunMenuTask.
+field	Obj_RunSceneMenuChoiceList|field:Q.h10|h10	xPlacementOperand	keep	The declared halfword is physically at Q offset 0xc and the original STRH writes 0xfff into the numeric payload X operand.
+field	Obj_RunSceneMenuChoiceList|field:Q.h12|h12	yPlacementOperand	keep	The declared halfword is physically at Q offset 0xe and the original STRH writes 0xfff into the numeric payload Y operand.
+local	Obj_RunSceneMenuChoiceList|local:Obj_RunSceneMenuChoiceList:line40|p	sceneLoadParameters	keep	The pointer receives SaveData_GetSceneLoadParameters and reads its byte 0x11 for the third-label alternative.
+local	Obj_RunSceneMenuChoiceList|local:Obj_RunSceneMenuChoiceList:line41|bb	listParameters	keep	The stack record receives the full 0x4c-byte clear and supplies the original width, placement, rows and selection arguments to Obj_CreateListWindow.
+local	Obj_RunSceneMenuChoiceList|local:Obj_RunSceneMenuChoiceList:line42|a	choiceData	keep	The stack record receives the full 0x510-byte clear before storing the five encoded-text pointers and corresponding choice IDs.
+local	Obj_RunSceneMenuChoiceList|local:Obj_RunSceneMenuChoiceList:line43|q	numericWindowParameters	keep	The stack record receives the full sixteen-byte clear and the two 0xfff placement stores before the numeric-window call.
+local	Obj_RunSceneMenuChoiceList|local:Obj_RunSceneMenuChoiceList:line44|h	listWindowId	keep	The word stores the list object ID used by current-object selection, open, disable, state, result and destruction operations.
+local	Obj_RunSceneMenuChoiceList|local:Obj_RunSceneMenuChoiceList:line45|r	selectedChoiceId	keep	The signed local retains minus one for cancellation or the selected halfword choice ID until the list reaches state 6.
+local	Obj_RunSceneMenuChoiceList|local:Obj_RunSceneMenuChoiceList:line46|n	choiceCount	keep	The byte is assigned five and copied into both the list-data count and configured visible-row count.
+local	Obj_RunSceneMenuChoiceList|local:Obj_RunSceneMenuChoiceList:line47|i	choiceIndex	keep	The signed loop index scans the choice IDs and supplies the matching position for the initial list selection.
+param	Obj_RunSceneMenuChoiceList|param:Obj_RunSceneMenuChoiceList|t	taskContext	keep	The parameter supplies the original offset-0xc callback used to yield during selection and list destruction polling.
+param	Obj_RunSceneMenuChoiceList|param:Obj_RunSceneMenuChoiceList|b	initialChoiceId	keep	The unsigned halfword parameter is compared with the five choice IDs to establish the caller requested initial selection.

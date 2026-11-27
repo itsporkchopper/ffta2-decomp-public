@@ -24,12 +24,13 @@ Run one tools/selftest.sh and check its exit before committing tools.
 Commit tools and docs separately from src. Run one tools/land.sh gate
 without pushing. Keep the verdict rows as the durable evidence.
 
-The first fifty-six landings covered 5086 verified aliases.
-The fifty-seventh adds 4 global names and 114 scoped bindings.
-Exact boundaries identify the selected fields in the two unit-window records.
-The tree has 9771/10167 global names and 14417 scoped bindings.
+The first fifty-seven landings covered 5090 verified aliases.
+The fifty-eighth adds 4 global names and 134 scoped bindings.
+The battle routine assigns entry IDs and initializes slot values.
+Sub-screen globals have exact position, spacing and counter-change widths.
+The tree has 9775/10170 global names and 14551 scoped bindings.
 Verdict tables are under docs/research/names/. Use rebind.py for scoped maps.
 
-Next UI scopes are in bulk_bindings_87/ through bulk_bindings_92/.
-The next data candidates are in bulk_sub_screen_storage_bounds_01/.
+Next transform and window scopes are in bulk_bindings_94/ through bulk_bindings_96/.
+The EfxMap storage evidence is under review in bulk_efx_map_storage_01/.
 Run names.py stale before reusing packs.
