@@ -1,0 +1,16 @@
+param	ItemInfo_UploadAbilityProgressBar|param:Mem_AllocByCategory|a	allocationByteCount	keep	The original passes 0x100 through this size operand for each allocated empty or partial-bar buffer.
+param	ItemInfo_UploadAbilityProgressBar|param:Mem_AllocByCategory|b	allocationCategory	keep	The original passes category zero and the allocator indexes its category-to-heap table with this operand.
+param	ItemInfo_UploadAbilityProgressBar|param:MI_CpuFill8|p	destination	keep	The original passes the empty-bar buffer or selected tile-region pointer as this fill destination.
+param	ItemInfo_UploadAbilityProgressBar|param:MI_CpuFill8|v	fillByte	keep	The original supplies zero through this fill-value operand in both complete-buffer and tile-region clears.
+param	ItemInfo_UploadAbilityProgressBar|param:MI_CpuFill8|n	byteCount	keep	The original supplies 0x100 or 0x20 through this byte-count operand with unchanged buffer arithmetic.
+param	ItemInfo_UploadAbilityProgressBar|param:MI_CpuCopy8|a	source	keep	The original supplies the complete progress-bar template as this copy source.
+param	ItemInfo_UploadAbilityProgressBar|param:MI_CpuCopy8|b	destination	keep	The original supplies its newly allocated partial-bar buffer as this copy destination.
+param	ItemInfo_UploadAbilityProgressBar|param:MI_CpuCopy8|n	byteCount	keep	The original copies exactly 0x100 bytes through this size operand before the existing tile and nibble masking.
+param	ItemInfo_UploadAbilityProgressBar|param:TransferQueue_PushAndFree|a	transferKind	keep	The original passes kind 0x23 here and the queue wrapper forwards that dispatch value unchanged.
+param	ItemInfo_UploadAbilityProgressBar|param:TransferQueue_PushAndFree|b	destination	keep	The original passes the sprite texture destination plus the selected slot byte offset through this unchanged pointer operand.
+param	ItemInfo_UploadAbilityProgressBar|param:TransferQueue_PushAndFree|c	sourceBuffer	keep	The original passes the allocated empty or partial-bar buffer here and the wrapper enables source release while its result remains ignored.
+param	ItemInfo_UploadAbilityProgressBar|param:TransferQueue_PushAndFree|d	byteCount	keep	The original passes transfer length 0x100 here in both allocated-buffer branches.
+param	ItemInfo_UploadAbilityProgressBar|param:TransferQueue_Push|a	transferKind	keep	The original passes kind 0x23 here and the nonfreeing wrapper forwards that dispatch value unchanged.
+param	ItemInfo_UploadAbilityProgressBar|param:TransferQueue_Push|b	destination	keep	The original passes the sprite texture destination plus the selected slot byte offset through this unchanged pointer operand.
+param	ItemInfo_UploadAbilityProgressBar|param:TransferQueue_Push|c	sourceBuffer	keep	The completed-bar branch supplies the original template here and the wrapper disables source release while its result remains ignored.
+param	ItemInfo_UploadAbilityProgressBar|param:TransferQueue_Push|d	byteCount	keep	The original completed-bar branch passes transfer length 0x100 through this operand without allocating a staging copy.

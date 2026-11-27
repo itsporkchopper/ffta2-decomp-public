@@ -24,12 +24,11 @@ Run one tools/selftest.sh and check its exit before committing tools.
 Commit tools and docs separately from src. Run one tools/land.sh gate
 without pushing. Keep the verdict rows as the durable evidence.
 
-The first eighty-four landings covered 5205 verified aliases.
-The eighty-fifth adds 5 global names and 131 scoped bindings.
-The Auction names cover the first bidder's four snapshot bytes. The item-info prefix owns 98 bytes of the original file-copy view.
-The tree has 9891/10256 global names and 18003 scoped bindings.
+The first eighty-five landings covered 5210 verified aliases.
+The eighty-sixth adds 4 global names and 109 scoped bindings.
+The tree has 9895/10256 global names and 18112 scoped bindings.
 Verdict tables are under docs/research/names/. Use rebind.py for scoped maps.
 
-Item-info layout and draw scopes are in bulk_bindings_172/ through bulk_bindings_175/.
-The six later item-info layout intervals are in bulk_iteminfo_layout_continuation_91/.
+Item-info permission, icon and shared-resource scopes are in bulk_bindings_177/ through bulk_bindings_180/.
+The two remaining mixed item-info ranges are under review.
 Run names.py stale before reusing packs.

@@ -1,0 +1,44 @@
+param	ItemInfo_DrawItemStats|param:ItemData_GetRecord|a	itemId	keep	The receiver clamps this item ID and selects a forty-byte record from system-data table sixteen.
+param	ItemInfo_DrawItemStats|param:SubOam_ClearRange|a	firstOamIndex	keep	The original clear receiver starts at this OAM index times eight and stores it as the shared cursor.
+param	ItemInfo_DrawItemStats|param:SubOam_ClearRange|b	lastOamIndex	keep	The original clear receiver includes this final index and maps a negative endpoint to 127.
+param	ItemInfo_DrawItemStats|param:ItemInfo_DrawNumber|a	signedMode	keep	The number receiver uses this operand for zero suppression and signed glyph and palette handling.
+param	ItemInfo_DrawItemStats|param:ItemInfo_DrawNumber|b	value	keep	The original passes the displayed value here and retains the number receiver signed-halfword interpretation and overflow path.
+param	ItemInfo_DrawItemStats|param:ItemInfo_DrawNumber|c	maxDigits	keep	The number receiver compares its digit index with this maximum digit count.
+param	ItemInfo_DrawItemStats|param:ItemInfo_DrawNumber|d	rightX	keep	The number receiver subtracts digit index times spacing from this X origin before its existing halfword narrowing.
+param	ItemInfo_DrawItemStats|param:ItemInfo_DrawNumber|e	yPosition	keep	The number receiver forwards this vertical operand unchanged to each glyph sprite draw.
+param	ItemInfo_DrawItemStats|param:ItemInfo_DrawNumber|f	digitSpacing	keep	The number receiver multiplies this spacing by the digit index when placing digits to the left.
+param	ItemInfo_DrawItemStats|param:ItemInfo_DrawNumber|g	showLeadingZeros	keep	The number receiver draws otherwise absent higher-order zeros when this operand is nonzero.
+param	ItemInfo_DrawItemStats|param:ItemInfo_DrawNumber|h	glyphBankSelector	keep	The number receiver selects digit sprite-list base four or fourteen from this operand.
+param	ItemInfo_DrawItemStats|param:ItemInfo_DrawNumber|i	paletteOverride	keep	The number receiver forwards this palette override after its existing sign-dependent substitutions.
+param	ItemInfo_DrawItemStats|param:ItemInfo_DrawNumber|j	priority	keep	The number receiver passes this operand as each glyph sprite priority.
+param	ItemInfo_DrawItemStats|param:ItemInfo_DrawNumber|k	useOverflowGlyphs	keep	The number receiver emits repeated overflow glyphs instead of clamping values above 999 when this operand is set.
+param	ItemInfo_DrawItemStats|param:SaveData_GetByteVariable|a	variableId	keep	The original special-item branches pass byte-variable IDs five and six before their signed-halfword sum narrowing.
+param	ItemInfo_DrawItemStats|param:ItemAbility_BuildLearningRows|a	unit	keep	The original passes zero as this optional unit operand while the learning-row builder retains its normal progress-resolution paths.
+param	ItemInfo_DrawItemStats|param:ItemAbility_BuildLearningRows|b	itemId	keep	The learning-row builder reads the item record selected by this item ID for its three possible ability entries.
+param	ItemInfo_DrawItemStats|param:ItemAbility_BuildLearningRows|c	clearRowCount	keep	The learning-row builder uses this operand only for its initial twelve-byte-row clear and independently scans three source abilities.
+param	ItemInfo_DrawItemStats|param:ItemAbility_BuildLearningRows|out	learningRowsOut	keep	The learning-row builder writes compact twelve-byte records through this output pointer and the caller declares three records.
+param	ItemInfo_DrawItemStats|param:ItemInfo_GetAbilityIconIndex|a	abilityId	keep	The original supplies the learning-row ability-ID halfword to the icon-range lookup.
+param	ItemInfo_DrawItemStats|param:MenuGraphics_DrawSubSpriteRange|p	spriteList	keep	The range renderer reads the count and sprite pointer from this eight-byte list entry.
+param	ItemInfo_DrawItemStats|param:MenuGraphics_DrawSubSpriteRange|a	firstSpriteIndex	keep	The original range call starts its inclusive source-sprite scan at index three through this operand.
+param	ItemInfo_DrawItemStats|param:MenuGraphics_DrawSubSpriteRange|b	lastSpriteIndex	keep	The range renderer keeps the low-byte endpoint or replaces an endpoint below the start with the list final index.
+param	ItemInfo_DrawItemStats|param:MenuGraphics_DrawSubSpriteRange|c	xTranslation	keep	The original range renderer adds this horizontal translation to the signed sprite X before packing OAM coordinate bits.
+param	ItemInfo_DrawItemStats|param:MenuGraphics_DrawSubSpriteRange|d	yTranslation	keep	The original range renderer adds this vertical translation to the signed sprite Y before retaining its low byte.
+param	ItemInfo_DrawItemStats|param:MenuGraphics_DrawSubSpriteRange|e	priority	keep	The original range renderer inserts this operand at bit ten of OAM attribute two.
+param	ItemInfo_DrawItemStats|param:MenuGraphics_DrawSubSpriteRange|g	paletteOverride	keep	The range renderer substitutes this operand low byte for the sprite palette unless it equals minus one.
+param	ItemInfo_DrawItemStats|param:ItemInfo_UploadJobLabel|a	labelSlotIndex	keep	The original narrows the learning-row index to a byte before the label uploader chooses its destination slot.
+param	ItemInfo_DrawItemStats|param:ItemInfo_UploadJobLabel|b	jobLabelId	keep	The label uploader resolves this job-label ID to an atlas entry before copying the label texture.
+param	ItemInfo_DrawItemStats|param:AbilityProgress_GetDisplayValue|a	progressValue	keep	The display helper multiplies this value by ten and clamps its signed result to zero through 999.
+param	ItemInfo_DrawItemStats|param:MenuGraphics_DrawSubSprites|a	startOamIndex	keep	The original sprite renderer uses this starting OAM index or the shared cursor when negative.
+param	ItemInfo_DrawItemStats|param:MenuGraphics_DrawSubSprites|p	spriteList	keep	The original sprite renderer follows this list entry pointer to its sprite records.
+param	ItemInfo_DrawItemStats|param:MenuGraphics_DrawSubSprites|b	xTranslation	keep	The original sprite renderer adds this horizontal translation to each signed source X before OAM packing.
+param	ItemInfo_DrawItemStats|param:MenuGraphics_DrawSubSprites|c	yTranslation	keep	The original sprite renderer adds this vertical translation to each signed source Y before retaining its low byte.
+param	ItemInfo_DrawItemStats|param:MenuGraphics_DrawSubSprites|d	priority	keep	The original sprite renderer inserts this stack operand into the priority bits of OAM attribute two.
+param	ItemInfo_DrawItemStats|param:MenuGraphics_DrawSubSprites|f	paletteOverride	keep	The sprite renderer substitutes this palette operand low byte unless its value is minus one.
+param	ItemInfo_DrawItemStats|param:MenuText_UpdateCachedMessage|p	textObjectId	keep	The cached-text receiver destroys and replaces the text object ID through this pointer.
+param	ItemInfo_DrawItemStats|param:MenuText_UpdateCachedMessage|v	messageId	keep	The original narrows the ability-derived message ID and the cached-text receiver compares and stores its halfword.
+param	ItemInfo_DrawItemStats|param:MenuText_UpdateCachedMessage|a	xPosition	keep	The cached-text receiver stores this signed layout X carrier into the text-parameter halfword.
+param	ItemInfo_DrawItemStats|param:MenuText_UpdateCachedMessage|b	yPosition	keep	The cached-text receiver stores this signed layout Y carrier into the text-parameter halfword.
+param	ItemInfo_DrawItemStats|param:MenuText_UpdateCachedMessage|q	cachedMessageId	keep	The cached-text receiver reads and updates the cached message halfword through this optional pointer.
+param	ItemInfo_DrawItemStats|param:MenuText_ClearCachedMessage|p	textObjectId	keep	The clear receiver forwards this object-ID pointer to Obj_DestroyById.
+param	ItemInfo_DrawItemStats|param:MenuText_ClearCachedMessage|q	cachedMessageId	keep	The clear receiver writes the cached-message halfword sentinel 0xffff through this pointer.
+local	ItemInfo_DrawItemStats|local:ItemInfo_DrawItemStats:line38|i	learningRowIndex	keep	This signed local indexes twelve-byte learning rows and corresponding one-based text slots in both the produced-count draw loop and fixed-three cleanup loop.
