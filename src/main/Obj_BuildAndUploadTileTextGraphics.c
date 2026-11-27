@@ -16,7 +16,7 @@ extern void Text_QueueFontPaletteEntryUpload(s32 fontPaletteEntryIndex);
 extern u32 SubBgChar_AllocTiles(s32 bgIndex, s32 tileCount);
 extern void TransferQueue_PushAndFree(s32 transferKind, s32 destinationByteOffset, void *sourceBuffer, s32 byteCount);
 extern void TransferQueue_Push(s32 transferKind, s32 destinationByteOffset, void *sourceBuffer, s32 byteCount);
-typedef struct { u8 encodedByteCount; u8 pad[3]; u32 a[1]; } TileTextEncodedLinePrefixView;
+typedef struct { u8 encodedByteCount; u8 pad[3]; u32 paletteGroupWords[1]; } TileTextEncodedLinePrefixView;
 typedef struct { u8 tmp[9]; u8 dst[0x80]; u8 src[0x80]; } B;
 void Obj_BuildAndUploadTileTextGraphics(u8 *tileTextObject, u8 glyphAdvanceReduction, u8 p2, u8 *encodedLine, u8 *suppliedTileGraphics)
 {

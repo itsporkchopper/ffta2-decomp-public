@@ -16,15 +16,15 @@ typedef struct FramedWindowTextAccessView {
     u32 ownsRemainingTextBuffer : 1;
     u32 textAdvanceInputSuppressed : 1;
     u32 choiceCancellationDisabled : 1;
-    u32 fl3 : 1;
+    u32 cancelButtonAdvancesText : 1;
     u32 touchTextAdvanceDisabled : 1;
     u8 pad354[0x38c - 0x354];
     u32 pad_b : 1;
-    u32 g1 : 1;
+    u32 useHeap8ForGlyphUpload : 1;
 } FramedWindowTextAccessView;
 typedef struct FramedWindowTextSetupParameters { FramedWindowTextAccessView *window; FramedWindowTextInputPrefixView *textInput; s32 revealDelayMode; u32 textAdvanceInputSuppressed : 1; u32 choiceCancellationDisabled : 1; u32 touchTextAdvanceDisabled : 1; } FramedWindowTextSetupParameters;
 extern void Obj_ResetWindowTextState(void *pageState);
-extern void Obj_BuildWindowTextPage(FramedWindowTextAccessView *window, void *pageState, s32 sourceTextAddress, s32 sourceByteCount, s32 initializeRemainingBuffer, s32 d);
+extern void Obj_BuildWindowTextPage(FramedWindowTextAccessView *window, void *pageState, s32 sourceTextAddress, s32 sourceByteCount, s32 initializeRemainingBuffer, s32 useHeap8ForGlyphUpload);
 extern void TextObject_SetAllGlyphPaletteOffsetsById(s32 textObjectId, s32 glyphPaletteOffset);
 extern void Obj_DestroyFramedWindowTextObjects(void);
 extern void Obj_BuildNextFramedWindowTextPage(void);
@@ -55,7 +55,7 @@ void Obj_SetFramedWindowText(FramedWindowTextSetupParameters *setup)
     window->textAdvanceInputSuppressed = setup->textAdvanceInputSuppressed;
     window->choiceCancellationDisabled = setup->choiceCancellationDisabled;
     window->touchTextAdvanceDisabled = setup->touchTextAdvanceDisabled;
-    Obj_BuildWindowTextPage(window, &window->window, textInput->textAddress, textInput->textByteCount, 1, window->g1);
+    Obj_BuildWindowTextPage(window, &window->window, textInput->textAddress, textInput->textByteCount, 1, window->useHeap8ForGlyphUpload);
     textRowIndex = 0;
     goto cond;
 body:

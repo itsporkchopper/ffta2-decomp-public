@@ -13,52 +13,52 @@
 #define PTR(p, o) (*(void **)((u8 *)(p) + (o)))
 
 typedef struct WindowTextControlEntry { s32 kind; s16 argument; u8 rowIndex; u8 rowByteIndex; } WindowTextControlEntry;
-typedef struct Y {
+typedef struct WindowPageBuildStateView {
     u8 *window; s16 remainingBufferByteCount; u8 pad6[2]; void *remainingTextBuffer; void *nextPageCursor; s32 pageAdvanceMode; u8 pad14[8]; s32 revealDelayMode; u8 controlEntryCount;
     u8 pad21[3]; WindowTextControlEntry controlEntries[16];
     u8 pada4[8]; s16 ac[24];
     u32 ownsRemainingTextBuffer : 1;
-} Y;
+} WindowPageBuildStateView;
 
-extern s32 Text_IsControlCode(s32 c);
-extern s32 Text_ControlCodeEquals(s32 c, s32 k);
-extern s32 Text_GetControlCode(s32 c);
-extern u8 Text_GetControlArgument(u8 *p);
-extern u8 *Text_ResolveSubstitution(u32 v, s32 *out);
-extern u32 Text_GetLineLength(u8 *s);
-extern s32 HitRects_InitIndexedStorage(s32 v);
-extern s32 FX_ModS32(s32 a, s32 b);
+extern s32 Text_IsControlCode(s32 encodedValue);
+extern s32 Text_ControlCodeEquals(s32 encodedValue, s32 controlCode);
+extern s32 Text_GetControlCode(s32 encodedValue);
+extern u8 Text_GetControlArgument(u8 *encodedToken);
+extern u8 *Text_ResolveSubstitution(u32 substitutionId, s32 *out);
+extern u32 Text_GetLineLength(u8 *encodedText);
+extern s32 HitRects_InitIndexedStorage(s32 storageIndex);
+extern s32 FX_ModS32(s32 dividend, s32 divisor);
 extern u32 *SaveData_GetMenuOptionFlags(void);
-extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern void MI_CpuCopy8(void *src, void *dst, s32 n);
-extern void *Mem_AllocSigned(s32 heap, s32 size);
-extern void Mem_FreeThunk(void *p);
-extern s32 Text_GetLineWidth(void *p, s32 v);
-extern void Text_Copy(void *a, void *b);
-extern s32 TextObject_CreateWithGlyphUpload(void *p);
-extern s32 TextObject_CreateWithLinearGlyphUpload(void *p);
-extern void TextObject_SetAllGlyphPaletteOffsetsById(s32 id, s32 v);
-extern void TextObject_OffsetGlyphXPositionsById(s32 id, s32 i, s32 d);
-extern void TextObject_SetIdArrayPosition(void *ids, s32 n, s32 x, s32 y);
-extern void TextObject_TranslateIdArray(void *ids, s32 n, s32 x, s32 y);
-extern void HitRects_Add(void *handle, void *rect, u32 flag);
-extern void TextObject_SetRevealSoundEnabled(s32 id, s32 v);
+extern void MI_CpuFill8(void *destination, s32 fillValue, s32 byteCount);
+extern void MI_CpuCopy8(void *source, void *destination, s32 byteCount);
+extern void *Mem_AllocSigned(s32 heap, s32 signedSize);
+extern void Mem_FreeThunk(void *allocation);
+extern s32 Text_GetLineWidth(void *encodedText, s32 v);
+extern void Text_Copy(void *destination, void *source);
+extern s32 TextObject_CreateWithGlyphUpload(void *textParameters);
+extern s32 TextObject_CreateWithLinearGlyphUpload(void *textParameters);
+extern void TextObject_SetAllGlyphPaletteOffsetsById(s32 id, s32 paletteOffset);
+extern void TextObject_OffsetGlyphXPositionsById(s32 id, s32 firstGlyphIndex, s32 offsetPixels);
+extern void TextObject_SetIdArrayPosition(void *ids, s32 textObjectCount, s32 positionX, s32 positionY);
+extern void TextObject_TranslateIdArray(void *ids, s32 textObjectCount, s32 deltaX, s32 deltaY);
+extern void HitRects_Add(void *hitRects, void *bounds, u32 hitFlags);
+extern void TextObject_SetRevealSoundEnabled(s32 id, s32 enabled);
 
 typedef struct WindowTextRowParameters {
-    s16 x, y;
-    s32 z;
+    s16 positionX, positionY;
+    s32 positionZ;
     u32 initialRevealDelay;
     u8 *text;
     s32 glyphPaletteOffsets[62];
     u8 revealDelayBytes[64];
     u32 extra;
     void *owner;
-    u8 dflt;
+    u8 alpha;
     u8 pad151;
     u16 vertexColor;
     u32 horizontalAlignment;
     u32 allocationHeap;
-    u8 b0 : 1;
+    u8 visible : 1;
     u8 ownsTextBuffer : 1;
     u8 formatTextAsEncodedValue : 1;
     u8 useAllocationHeapOverride : 1;
@@ -67,14 +67,14 @@ typedef struct WindowTextRowParameters {
     u8 pad15d[3];
 } WindowTextRowParameters;
 typedef struct WindowTextObjectIdView { u8 pad[0x354]; s16 id; } WindowTextObjectIdView;
-typedef struct Q { s32 x0, y0, x1, y1; } Q;
+typedef struct WindowPageChoiceHitRectS32 { s32 left, top, right, bottom; } WindowPageChoiceHitRectS32;
 
-void Obj_BuildWindowTextPage(void *window, Y *pageState, u8 *sourceText, u32 sourceByteCount, s32 initializeRemainingBuffer, s32 flag)
+void Obj_BuildWindowTextPage(void *window, WindowPageBuildStateView *pageState, u8 *sourceText, u32 sourceByteCount, s32 initializeRemainingBuffer, s32 flag)
 {
     u8 rowTextBuffer[0x3e];
     u8 rowRevealDelays[0x3e];
     WindowTextRowParameters rowParameters;
-    Q choiceHitRect;
+    WindowPageChoiceHitRectS32 choiceHitRect;
     s32 rowIndex;
     u16 cumulativeRevealDelay;
     u8 previousRowByteCount;
@@ -83,7 +83,7 @@ void Obj_BuildWindowTextPage(void *window, Y *pageState, u8 *sourceText, u32 sou
     u8 suppressRevealSound;
     s16 choiceAlignedX;
     u8 hitRectWidthReduction;
-    u8 c0;
+    u8 choiceControlCount;
     s16 textObjectId;
     s32 out40;
     u8 rowByteCount;
@@ -102,7 +102,7 @@ void Obj_BuildWindowTextPage(void *window, Y *pageState, u8 *sourceText, u32 sou
     hitRectWidthReduction = 0;
     textCursor = sourceText;
     currentPaletteOffset = 0;
-    c0 = 0;
+    choiceControlCount = 0;
     goto outer_cond;
 outer_body:
     rowByteCount = 0;
@@ -124,12 +124,12 @@ inner_body:
         U8(pageState, 0xa5) = FX_ModS32(controlArgument, 0x10);
         choiceBlockActive = 1;
         remainingChoiceRows = S8(pageState, 0xa4);
-        c0 = (u8)(c0 + 1);
+        choiceControlCount = (u8)(choiceControlCount + 1);
         break;
     case 8:
         if (controlArgument == 1) U8(pageState, 0xa7) = U8(pageState, 0xa4) - remainingChoiceRows;
         remainingChoiceRows = (s8)(remainingChoiceRows - 1);
-        c0 = (u8)(c0 + 1);
+        choiceControlCount = (u8)(choiceControlCount + 1);
         goto inner_exit;
     case 10: {
         u8 *substitutionText;
@@ -248,9 +248,9 @@ inner_exit:
         textObjectId = -1;
         MI_CpuFill8(&rowParameters, 0, 0x160);
         rowParameters.initialRevealDelay = cumulativeRevealDelay;
-        rowParameters.b0 = 1;
-        rowParameters.dflt = 0x1f;
-        rowParameters.b0 = 0;
+        rowParameters.visible = 1;
+        rowParameters.alpha = 0x1f;
+        rowParameters.visible = 0;
         rowParameters.vertexColor = 0x7fff;
         rowParameters.text = Mem_AllocSigned(3, rowByteCount + 1);
         rowParameters.ownsTextBuffer = 1;
@@ -274,22 +274,22 @@ inner_exit:
             case 2:
                 if (U32(pageState->window, 0x360) != 0) {
                     hitRectWidthReduction = 0x4c;
-                    rowParameters.x = 0x40;
+                    rowParameters.positionX = 0x40;
                 } else {
                     hitRectWidthReduction = 0x48;
-                    rowParameters.x = 8;
+                    rowParameters.positionX = 8;
                 }
                 break;
             case 1:
             case 3:
                 hitRectWidthReduction = 0x4c;
-                rowParameters.x = 0x114 - U16(window, 0x14);
+                rowParameters.positionX = 0x114 - U16(window, 0x14);
                 break;
             default:
                 break;
             }
-            rowParameters.y = S16(window, 0x12) + 7 + (rowIndex << 4);
-            rowParameters.z = -500;
+            rowParameters.positionY = S16(window, 0x12) + 7 + (rowIndex << 4);
+            rowParameters.positionZ = -500;
             textObjectId = TextObject_CreateWithGlyphUpload(&rowParameters);
             ((WindowTextObjectIdView *)(pageState->window + rowIndex * 2))->id = textObjectId;
             TextObject_SetAllGlyphPaletteOffsetsById(textObjectId, 8);
@@ -297,19 +297,19 @@ inner_exit:
         case 1:
             if (((U32(window, 0x270) << 24) >> 31) == 0) {
                 hitRectWidthReduction = 0x10;
-                rowParameters.x = S16(window, 0x10) + 8;
+                rowParameters.positionX = S16(window, 0x10) + 8;
             } else {
                 s32 rowWidthPixels;
                 hitRectWidthReduction = 0x10;
                 rowWidthPixels = Text_GetLineWidth(rowParameters.text, 0);
-                rowParameters.x = S16(window, 0x10) + ((s32)(U16(window, 0x14) - rowWidthPixels) / 2);
+                rowParameters.positionX = S16(window, 0x10) + ((s32)(U16(window, 0x14) - rowWidthPixels) / 2);
             }
             if (S32(window, 0x1b0) == 0) {
-                rowParameters.y = S16(window, 0x12) + 4 + (rowIndex << 4);
+                rowParameters.positionY = S16(window, 0x12) + 4 + (rowIndex << 4);
             } else {
-                rowParameters.y = S16(window, 0x12) + 13 + (rowIndex << 4);
+                rowParameters.positionY = S16(window, 0x12) + 13 + (rowIndex << 4);
             }
-            rowParameters.z = -100;
+            rowParameters.positionZ = -100;
             if (((U32(window, 0x270) << 19) >> 31) != 0) {
                 textObjectId = TextObject_CreateWithLinearGlyphUpload(&rowParameters);
             } else {
@@ -359,9 +359,9 @@ inner_exit:
             pageState->ac[(u8)(U8(pageState, 0xa4) - remainingChoiceRows - 1)] = textObjectId;
             if (((U32(window, 0x270) << 24) >> 31) == 1) {
                 if (choiceAlignedX == 0) {
-                    choiceAlignedX = rowParameters.x;
+                    choiceAlignedX = rowParameters.positionX;
                 } else {
-                    TextObject_SetIdArrayPosition(&textObjectId, 1, choiceAlignedX, rowParameters.y);
+                    TextObject_SetIdArrayPosition(&textObjectId, 1, choiceAlignedX, rowParameters.positionY);
                 }
             } else {
                 TextObject_TranslateIdArray(&textObjectId, 1, 12, 0);
@@ -369,19 +369,19 @@ inner_exit:
             TextObject_SetAllGlyphPaletteOffsetsById(textObjectId, 0);
             if (remainingChoiceRows == 0) choiceBlockActive = 0;
             if (PTR(window, 0x19c) != 0) {
-                choiceHitRect.x0 = rowParameters.x;
-                choiceHitRect.y0 = rowParameters.y;
-                choiceHitRect.x1 = choiceHitRect.x0 + U16(window, 0x14) - hitRectWidthReduction;
-                choiceHitRect.y1 = choiceHitRect.y0 + 16;
+                choiceHitRect.left = rowParameters.positionX;
+                choiceHitRect.top = rowParameters.positionY;
+                choiceHitRect.right = choiceHitRect.left + U16(window, 0x14) - hitRectWidthReduction;
+                choiceHitRect.bottom = choiceHitRect.top + 16;
                 HitRects_Add(PTR(window, 0x19c), &choiceHitRect, 1);
             }
         }
     }
     if (Text_ControlCodeEquals(*textCursor, 1) != 0) {
         if (initializeRemainingBuffer != 0) {
-            u32 offset = (textCursor + 2) - sourceText;
-            if (sourceByteCount != offset) {
-                pageState->remainingBufferByteCount = sourceByteCount - offset;
+            u32 consumedSourceByteCount = (textCursor + 2) - sourceText;
+            if (sourceByteCount != consumedSourceByteCount) {
+                pageState->remainingBufferByteCount = sourceByteCount - consumedSourceByteCount;
                 if (pageState->ownsRemainingTextBuffer == 0) {
                     pageState->remainingTextBuffer = textCursor + 2;
                 } else {
@@ -405,12 +405,12 @@ inner_exit:
         if (Text_IsControlCode(*textCursor) != 0) textCursor++;
         rowIndex++;
         textCursor++;
-        if (S32(window, 0xc) == 0 && rowIndex >= c0 + 3) {
+        if (S32(window, 0xc) == 0 && rowIndex >= choiceControlCount + 3) {
             pageState->pageAdvanceMode = 1;
             if (initializeRemainingBuffer != 0) {
-                u32 offset = textCursor - sourceText;
-                if (sourceByteCount != offset) {
-                    pageState->remainingBufferByteCount = sourceByteCount - offset;
+                u32 consumedSourceByteCount = textCursor - sourceText;
+                if (sourceByteCount != consumedSourceByteCount) {
+                    pageState->remainingBufferByteCount = sourceByteCount - consumedSourceByteCount;
                     if (pageState->ownsRemainingTextBuffer == 0) {
                         pageState->remainingTextBuffer = textCursor;
                     } else {
