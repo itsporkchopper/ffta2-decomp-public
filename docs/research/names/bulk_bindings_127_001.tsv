@@ -1,0 +1,58 @@
+field	UnitActor_DrawGroundEffects|field:S38.f0a|f0a	layerOffsetX	keep	The current command +0xa is read with LDRSH and negated or substituted before being added to projected X.
+field	UnitActor_DrawGroundEffects|field:S38.f0c|f0c	layerOffsetY	keep	The current command +0xc supplies the signed Y offset whose original flips and possible substitution into X remain unchanged.
+field	UnitActor_DrawGroundEffects|field:P.f38|f38	baseLayerCommand	keep	The first animation layer begins at +0x30 and its +8 command pointer is read here at animation +0x38.
+field	UnitActor_DrawGroundEffects|field:P.f60|f60	baseLayerFrameIndex	keep	TrySetFrame stores the layer index at +0x60 and the original ground draw sign-extends that byte before its unsigned subtraction loop.
+field	UnitActor_DrawGroundEffects|field:P.f142|f142	direction	keep	The animation +0x142 direction byte controls the horizontal flip tests here and is returned by UnitActor_GetDirection.
+field	UnitActor_DrawGroundEffects|field:P.f144|f144	animationFlags	keep	SpriteAnim_Create initializes the +0x144 flag word and this branch combines it with direction and instance masks without refining unknown bits.
+field	UnitActor_DrawGroundEffects|field:P.f148|f148	resourceId	keep	The animation +0x148 halfword is the default resource ID returned by GetLayerResourceIds and consumed by the direction-flip predicate.
+field	UnitActor_DrawGroundEffects|field:P.f14a|f14a	animationId	keep	The animation +0x14a halfword is the default animation ID passed to IsBaseOrFlagAnimationId.
+field	UnitActor_DrawGroundEffects|field:Q.p|p	animation	keep	LoadAnimationCacheEntry stores either a created or shared SpriteAnim pointer in the cache entry +0x10 slot followed here.
+field	UnitActor_DrawGroundEffects|field:O.f2c|f2c	instanceDrawFlags	keep	SpriteInstance_Init receives actor +0x1c and initializes instance +0x10 flags which are actor +0x2c and supply this routine's draw masks.
+field	UnitActor_DrawGroundEffects|field:O.f30|f30	worldX	keep	SetWorldPosition and GetWorldPosition store and sign-extend the actor +0x30 X halfword used by both tile and projection calls.
+field	UnitActor_DrawGroundEffects|field:O.f32|f32	worldHeight	keep	The actor +0x32 signed height halfword can lower the chosen ground projection height without changing its original comparison.
+field	UnitActor_DrawGroundEffects|field:O.f34|f34	worldZ	keep	The actor +0x34 signed Z halfword feeds surface height and projection with the original coordinate order.
+field	UnitActor_DrawGroundEffects|field:O.f4c|f4c	scaleXFx12	keep	SetScale writes X scale at actor +0x4c and this word reaches the original fixed-point sprite transform scaling input.
+field	UnitActor_DrawGroundEffects|field:O.f5a|f5a	alpha	keep	The actor +0x5a byte is returned by GetAlphaByUnit and passed directly or through the original factor calculation to sprite alpha.
+field	UnitActor_DrawGroundEffects|field:O.f5c|f5c	depthOffset	keep	The actor +0x5c halfword is sign-extended for the transformed offset and contributes only when negative in the other draw route.
+field	UnitActor_DrawGroundEffects|field:O.f60|f60	color	keep	GetColor reads actor +0x60 and the transformed draw forwards this halfword to the vertex color input.
+field	UnitActor_DrawGroundEffects|field:O.f64|f64	polygonId	keep	GetOrCreate stores ChoosePolygonId or its special constant at actor +0x64 and this draw retains its original depth-offset arithmetic.
+field	UnitActor_DrawGroundEffects|field:O.f74|f74	animationEntry	keep	LoadAnimationCacheEntry assigns the active cache entry at actor +0x74 and the ground draw follows that entry's animation pointer.
+field	UnitActor_DrawGroundEffects|field:O.fc8|fc8	groundProjectedX	keep	The projection helper writes the X halfword at actor +0xc8 which is read signed as the sprite draw X origin.
+field	UnitActor_DrawGroundEffects|field:O.fca|fca	groundProjectedY	keep	The projection helper writes the Y halfword at actor +0xca which is read signed as the sprite draw Y origin.
+field	UnitActor_DrawGroundEffects|field:O.fcc|fcc	groundProjectedDepth	keep	The projection helper adjusts actor +0xcc and both drawing routes consume its signed halfword as depth.
+field	UnitActor_DrawGroundEffects|field:O.fce|fce	firstPieceDepth	keep	The original helper writes the first piece-depth halfword at +0xce and the scalar view and ignored sixth argument remain unchanged while its address reaches indexed rendering.
+field	UnitActor_DrawGroundEffects|field:O.fda|fda	actorFlags	keep	The actor +0xda halfword supplies the original branch masks without assigning any additional policy to its bits.
+field	UnitActor_DrawGroundEffects|field:O.fef|fef	alphaFactor	keep	SetAlphaFactorByUnit writes actor +0xef and this routine uses that byte directly or multiplies it by alpha divided by 31.
+field	UnitActor_DrawGroundEffects|field:SB.f4|f4	tileFlags	keep	Map_GetTileInfo writes its +4 word from GetMaskedTileFlags and the original draw tests masks 4 and 0x40.
+field	UnitActor_DrawGroundEffects|field:SB.b0|b0	firstSlopeCode	keep	Map_GetTileSlopeCodes writes its first byte to tile-info +8 and this routine tests value 1 for frame selection.
+field	UnitActor_DrawGroundEffects|field:SB.b1|b1	secondSlopeCode	keep	Map_GetTileSlopeCodes writes its second byte to tile-info +9 and this routine tests value 3 for horizontal flipping.
+type	UnitActor_DrawGroundEffects|type|S38	GroundEffectSpriteCommandPrefix	keep	This 14-byte command prefix exposes the two signed offset halfwords and keeps the preceding command bytes unclassified.
+type	UnitActor_DrawGroundEffects|type|P	GroundEffectAnimationView	keep	The sparse animation view retains its raw gaps and existing widths through the two default ID halfwords at +0x148 and +0x14a.
+type	UnitActor_DrawGroundEffects|type|Q	GroundEffectAnimationEntryPrefix	keep	This cache-entry prefix reaches only the animation pointer at +0x10 and leaves the leading bytes unclassified.
+type	UnitActor_DrawGroundEffects|type|O	GroundEffectActorView	keep	The actor view exposes the exact ground draw fields through byte +0xf4 without redefining the hidden layout or neighboring depth fields.
+type	UnitActor_DrawGroundEffects|type|SB	GroundEffectTileInfoView	keep	The 12-byte Map_GetTileInfo output is viewed through the flag word and two slope bytes while its other bytes retain their declarations.
+param	UnitActor_DrawGroundEffects|param:UnitActor_DrawGroundEffects|a	actorManager	keep	The manager list walker passes its manager first and this routine uses its three ground-effect frame-set slots.
+param	UnitActor_DrawGroundEffects|param:UnitActor_DrawGroundEffects|o	actor	keep	The manager walker passes each actor list node as the second argument for unit lookup and ground-effect drawing.
+local	UnitActor_DrawGroundEffects|local:UnitActor_DrawGroundEffects:line33|sb1	surfaceTileInfo	keep	The initial 12-byte tile-info output supplies the early flag rejection and its lookup result remains ignored.
+local	UnitActor_DrawGroundEffects|local:UnitActor_DrawGroundEffects:line35|z	worldZ	keep	This signed local retains the actor Z coordinate for division by 32 and both height and projection receivers.
+local	UnitActor_DrawGroundEffects|local:UnitActor_DrawGroundEffects:line36|tx	tileX	keep	The original signed X division by 32 truncates toward zero and its result is narrowed to a byte at the tile lookup.
+local	UnitActor_DrawGroundEffects|local:UnitActor_DrawGroundEffects:line37|y	worldHeight	keep	This local contains actor height and only lowers the surface height selected for the second projection route.
+local	UnitActor_DrawGroundEffects|local:UnitActor_DrawGroundEffects:line38|tz	tileY	keep	The original signed Z division by 32 produces the tile Y input before its byte narrowing.
+local	UnitActor_DrawGroundEffects|local:UnitActor_DrawGroundEffects:line40|fl	actorFlags	keep	This local captures the actor flag halfword used by the early visibility and branch tests.
+local	UnitActor_DrawGroundEffects|local:UnitActor_DrawGroundEffects:line41|fl2	updatedActorFlags	keep	This local reloads the actor flags after projection and supplies the animation gate and resource selection bit.
+local	UnitActor_DrawGroundEffects|local:UnitActor_DrawGroundEffects:line42|sb	groundTileInfo	keep	The second tile-info output supplies the original slope-dependent frame and flip choices.
+local	UnitActor_DrawGroundEffects|local:UnitActor_DrawGroundEffects:line57|tab	groundEffectFrames	keep	This pointer chooses among the four named ground-effect frame-ID tables using the resolved sprite resource.
+local	UnitActor_DrawGroundEffects|local:UnitActor_DrawGroundEffects:line59|r7	drawFlags	keep	This branch builds the transformed draw flags from the enable bit plus fog and direction flips.
+local	UnitActor_DrawGroundEffects|local:UnitActor_DrawGroundEffects:line60|m	frameCycleLength	keep	Every table branch assigns four and the signed frame byte passes through the original unsigned repeated-subtraction wrap.
+local	UnitActor_DrawGroundEffects|local:UnitActor_DrawGroundEffects:line95|s6	layerOffsetY	keep	This signed local carries the command Y offset through its negations and optional replacement of the horizontal offset.
+local	UnitActor_DrawGroundEffects|local:UnitActor_DrawGroundEffects:line96|r7	groundEffectFrameId	keep	The unit selector and slope bytes determine this frame ID which is passed to the unrotated renderer.
+local	UnitActor_DrawGroundEffects|local:UnitActor_DrawGroundEffects:line97|r8	drawFlags	keep	This branch builds the unrotated draw flags from its initial enable bit and slope or animation direction flips.
+local	UnitActor_DrawGroundEffects|local:UnitActor_DrawGroundEffects:line98|r11	usePieceDepth	keep	The original Boolean-like value reaches the indexed piece-depth control through both sprite wrapper calls.
+local	UnitActor_DrawGroundEffects|local:UnitActor_DrawGroundEffects:line99|r9	frameSet	keep	This word holds one of the manager frame-set pointers and its null check prevents the unrotated draw.
+local	UnitActor_DrawGroundEffects|local:UnitActor_DrawGroundEffects:line100|r3	groundEffectAlpha	keep	The original signed intermediate contains direct or factored alpha and must be positive before byte narrowing.
+local	UnitActor_DrawGroundEffects|local:UnitActor_DrawGroundEffects:line102|s34	groundOffsetX	keep	This local starts at zero and receives the flipped command offset used in projected X while preserving the axis substitution.
+local	UnitActor_DrawGroundEffects|local:UnitActor_DrawGroundEffects:line130|f5	combinedDrawFlags	keep	This local combines animation flags and the original direction and masked instance XOR operations before testing offset transforms.
+local	UnitActor_DrawGroundEffects|local:UnitActor_DrawGroundEffects:line131|p	animation	keep	This local follows the active cache entry to its animation and is used only for the current command and animation metadata.
+local	UnitActor_DrawGroundEffects|local:UnitActor_DrawGroundEffects:line158|t	drawAlphaByte	keep	The original AND with 0xff narrows the positive alpha intermediate before the renderer argument.
+local	UnitActor_DrawGroundEffects|local:UnitActor_DrawGroundEffects:line160|sel	polygonId	keep	The actor flag chooses polygon ID 0x15 or 0x16 and both wrappers forward that value to the quad renderer.
+local	UnitActor_DrawGroundEffects|local:UnitActor_DrawGroundEffects:line161|c	groundProjectedDepth	keep	This signed local preserves actor projected depth before adding the nonpositive offset and narrowing the draw depth.

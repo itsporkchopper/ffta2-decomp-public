@@ -1,0 +1,57 @@
+field	System_RunOptionsMenu|field:St.f0|f0	sizeMode	keep	The framed-window receiver copies the +0 word to sizeMode and its switch selects explicit dimensions or content-derived dimensions.
+field	System_RunOptionsMenu|field:St.f4|f4	verticalAnchorMode	keep	The framed-window receiver uses the +4 word to choose direct Y placement or screen-bottom-relative placement.
+field	System_RunOptionsMenu|field:St.f8|f8	transitionMode	keep	The framed-window receiver copies the +8 word to transitionMode and derives its initial Fx12 transition scale from that mode.
+field	System_RunOptionsMenu|field:St.fc|fc	frameStyle	keep	The framed-window receiver uses the +0xc word to select standard, absent or full-width frame geometry and texture.
+field	System_RunOptionsMenu|field:St.f10|f10	xPlacementOperand	keep	The original signed halfword at +0x10 supplies framed-window X placement with the unchanged 0x7fff centering sentinel.
+field	System_RunOptionsMenu|field:St.f12|f12	yPlacementOperand	keep	The original signed halfword at +0x12 supplies framed-window Y placement under the configured vertical anchor mode.
+field	System_RunOptionsMenu|field:St.f14|f14	widthOperandPixels	keep	The framed-window receiver reads the +0x14 byte as explicit or minimum content width in pixels.
+field	System_RunOptionsMenu|field:St.f15|f15	heightPixels	keep	The framed-window receiver reads the +0x15 byte as the explicit height in the size mode initialized to zero here.
+field	System_RunOptionsMenu|field:St.f18|f18	titleSelector	keep	The framed-window receiver copies the +0x18 word to the title selector used by its title texture and rectangle lookups.
+type	System_RunOptionsMenu|type|St	OptionsMenuMessageWindowParameters	keep	This 0x24-byte cleared record is passed unchanged to Obj_CreateMessageWindow with its opaque text-layout word and packed flags retained.
+type	System_RunOptionsMenu|type|Ent	OptionsMenuMessageRow	keep	The original eight-byte table stride supplies value IDs at halfwords zero and one and a primary label ID at halfword two while the fourth halfword remains raw.
+field	System_RunOptionsMenu|field:Ents.e|e	rows	keep	The original copies all four eight-byte rows and later indexes their message halfwords at that same stride.
+type	System_RunOptionsMenu|type|Ents	OptionsMenuMessageTable	keep	This 32-byte table contains exactly four copied message rows without assigning a role to their unconsumed fourth halfwords.
+field	System_RunOptionsMenu|field:S1.n|n	choiceCount	keep	The original initializes this byte to four and the list constructor and row builder use it as the choice count.
+field	System_RunOptionsMenu|field:S1.A|A	primaryRowTextPointers	keep	The original stores resolved label pointers in the +4 array and the row builder uses that array as primary text sources.
+field	System_RunOptionsMenu|field:S1.B|B	secondaryRowTextPointers	keep	The original stores resolved option-value pointers in the +0x204 array and the row builder uses that array as secondary text sources.
+type	System_RunOptionsMenu|type|S1	OptionsMenuListDataView	keep	This 0x510-byte list-data view retains the choice byte, two 128-word text-pointer arrays and the unchanged trailing metadata view.
+field	System_RunOptionsMenu|field:S2.f0|f0	listLayoutMode	keep	The list constructor copies configuration +0 to listLayoutMode used by the height, placement and text-row receivers.
+field	System_RunOptionsMenu|field:S2.f4|f4	widthCalculationMode	keep	The list constructor copies configuration +4 to widthCalculationMode which selects explicit versus measured width processing.
+field	System_RunOptionsMenu|field:S2.f8|f8	transitionMode	keep	The list constructor copies configuration +8 to visibilityTransitionMode consumed by the placement and initial-scale logic.
+field	System_RunOptionsMenu|field:S2.fc|fc	anchorMode	keep	The placement receiver reads configuration +0xc to select direct or screen-edge-relative X and Y operands.
+field	System_RunOptionsMenu|field:S2.f10|f10	frameStyle	keep	The list constructor forwards the full configuration +0x10 word to Obj_GetListFrameTextureRects and stores it as the frame-style selector.
+field	System_RunOptionsMenu|field:S2.f14|f14	xPlacementOperand	keep	The placement receiver loads configuration +0x14 as the signed X operand for direct or edge-relative placement.
+field	System_RunOptionsMenu|field:S2.f16|f16	yPlacementOperand	keep	The placement receiver loads configuration +0x16 as the signed Y operand for direct or edge-relative placement.
+field	System_RunOptionsMenu|field:S2.f18|f18	widthOperandPixels	keep	The width receiver reads configuration +0x18 through its unsigned halfword view while the original signed declaration and bits remain unchanged.
+field	System_RunOptionsMenu|field:S2.f1a|f1a	visibleRowCount	keep	The list constructor reads configuration +0x1a as the visible row count and sizes upload-buffer slots from that byte.
+field	System_RunOptionsMenu|field:S2.f1b|f1b	initialChoiceIndex	keep	The list constructor reads configuration +0x1b as the initial choice and retains its original unchecked zero-count and clamp behavior.
+field	System_RunOptionsMenu|field:S2.f20|f20	primaryTitleSelector	keep	The title receiver copies configuration +0x20 into the first title selector and uses it for the title texture and rectangle lookups.
+field	System_RunOptionsMenu|field:S2.f24|f24	secondaryTitleSelector	keep	The title receiver copies configuration +0x24 into the second title selector and conditionally constructs its title geometry.
+field	System_RunOptionsMenu|field:S2.f2c|f2c	textRowLayoutMode	keep	The list constructor passes configuration +0x2c as the first word of the original two-word text-row layout argument.
+field	System_RunOptionsMenu|field:S2.f30|f30	primaryToSecondarySpacingPixels	keep	The row builder adds the low byte of the second layout word after maximum primary text width when placing the secondary column in mode one.
+field	System_RunOptionsMenu|field:S2.f32|f32	secondaryGlyphCountFloor	keep	The original row-builder prologue loads the high signed halfword of the second layout word to seed the secondary glyph maximum before increasing it for actual rows.
+type	System_RunOptionsMenu|type|S2	OptionsMenuListWindowParameters	keep	This cleared 0x4c-byte list-window parameter record preserves its original packed layout, opaque suffix and callback slots.
+field	System_RunOptionsMenu|field:W.h2|h2	helpWindowId	keep	This signed ID word receives the message-window constructor return and is used for help replacement, close polling and destruction through its address.
+field	System_RunOptionsMenu|field:W.h1|h1	optionsWindowId	keep	This signed ID word receives the list-window constructor return and is used for selection queries, row replacement and close polling.
+field	System_RunOptionsMenu|field:W.st|st	helpWindowParameters	keep	This embedded record is cleared and initialized before its address is passed to help-message window creation.
+field	System_RunOptionsMenu|field:W.ents|ents	optionMessageTable	keep	This embedded table receives the complete constant options table and supplies all original label and value lookups.
+field	System_RunOptionsMenu|field:W.ids|ids	helpMessageIds	keep	The eight halfwords are indexed by option times two plus its current value to select help messages without adding index checks.
+field	System_RunOptionsMenu|field:W.buf|buf	helpMessageRecord	keep	This 16-byte storage receives Msg_CopyRecord output and is passed to both initial help-window creation and later help-text replacement.
+field	System_RunOptionsMenu|field:W.fl|fl	optionValues	keep	The original extracts metadata bits 0, 1, 2 and 4 into these four words then toggles and writes them back to the same bit positions.
+field	System_RunOptionsMenu|field:W.s1|s1	listData	keep	This embedded list-data record supplies four choices and the two text-pointer arrays to Obj_CreateListWindow.
+field	System_RunOptionsMenu|field:W.s2|s2	listWindowParameters	keep	This embedded list-parameter record supplies the unchanged dimensions, modes and title settings to Obj_CreateListWindow.
+type	System_RunOptionsMenu|type|W	OptionsMenuWorkspace	keep	This stack workspace contains both IDs, both creation records, copied message tables and the four edited metadata values.
+param	System_RunOptionsMenu|param:System_RunOptionsMenu|o	taskContext	keep	The original retains this pointer and invokes its callback word at +0xc with one during input and both close waits.
+local	System_RunOptionsMenu|local:System_RunOptionsMenu:line108|w	menuWorkspace	keep	This local workspace is the source of both window records and retains their IDs, message data and edited values throughout the loop.
+local	System_RunOptionsMenu|local:System_RunOptionsMenu:line113|i	optionIndex	keep	This byte counter traverses four message rows then the four initialized choices with original eight-bit increments.
+local	System_RunOptionsMenu|local:System_RunOptionsMenu:line114|bb	valueOneMessageId	keep	The original halfword load reads row element one which later supplies the value-one secondary message text.
+local	System_RunOptionsMenu|local:System_RunOptionsMenu:line115|cc	optionLabelMessageId	keep	The original halfword load reads row element two which supplies the primary option-label text.
+local	System_RunOptionsMenu|local:System_RunOptionsMenu:line118|pA	primaryRowTextPointers	keep	This local points to the primary list text-pointer array and receives resolved option-label strings.
+local	System_RunOptionsMenu|local:System_RunOptionsMenu:line119|pf	optionValues	keep	This local points to the four edited option words used for message selection, toggling and metadata writeback.
+local	System_RunOptionsMenu|local:System_RunOptionsMenu:line120|idx	selectedOptionIndex	keep	This local receives the current choice index and drives the unchanged option toggle and help-message indexing.
+local	System_RunOptionsMenu|local:System_RunOptionsMenu:line121|k	touchFlags	keep	This local receives Touch_GetFlags and participates in the original bit-one touch-close condition.
+local	System_RunOptionsMenu|local:System_RunOptionsMenu:line122|last	lastHelpOptionIndex	keep	This local caches the last help choice and retains the original 0xfe invalidation sentinel after a value toggle.
+local	System_RunOptionsMenu|local:System_RunOptionsMenu:line123|st	listStatusCode	keep	This local receives Obj_GetStateById and retains the original raw toggle and close status comparisons.
+local	System_RunOptionsMenu|local:System_RunOptionsMenu:line125|pc	optionLabelMessageBase	keep	This pointer starts at row halfword two and the original eight-byte row stride selects each option label.
+local	System_RunOptionsMenu|local:System_RunOptionsMenu:line184|t0	optionLabelText	keep	This local receives the resolved label string before it is stored in the primary row pointer array.
+local	System_RunOptionsMenu|local:System_RunOptionsMenu:line184|k0	optionValue	keep	This local reads the current edited value and selects the secondary message ID using the original halfword indexing.
