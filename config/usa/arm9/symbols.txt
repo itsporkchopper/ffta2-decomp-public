@@ -8095,7 +8095,8 @@ gUiRenderScratchContext kind:bss addr:0x02130f58
 gUiResourceBatchPool kind:bss addr:0x02130f98
 gUiObjectRegistry kind:bss addr:0x02130fc8
 data_021310ac kind:bss addr:0x021310ac
-data_021310b0 kind:bss addr:0x021310b0
+gBattleUnitTable kind:bss addr:0x021310b0
+data_021310f8 kind:bss addr:0x021310f8
 gBattleMenuChoiceHost kind:bss addr:0x021310fc
 gBattleMenuCurrentTextRequestEnabled kind:bss addr:0x02131100
 gBattleMenuRetainedChoiceState kind:bss addr:0x02131104
@@ -8138,7 +8139,8 @@ gUiWindowNumericWindows kind:bss addr:0x021316b8
 gResourceLoadSharedPayloadBuffersStorage kind:bss addr:0x021316c0
 gMenuGraphicsIconAnimationIndexStorage kind:bss addr:0x021316e0
 gMenuGraphicsKeyedVisualListHead kind:bss addr:0x021316e8
-data_021316ec kind:bss addr:0x021316ec
+gUnitActorFirstStatusIconEntryActive kind:bss addr:0x021316ec
+data_021316ed kind:bss addr:0x021316ed
 gUnitActorFirstStatusIconUnit kind:bss addr:0x021316f0
 gUnitActorFirstStatusIconAnimationState kind:bss addr:0x021316f4
 gUnitActorStatusIconEntriesAfterFirst kind:bss addr:0x02131710
@@ -8313,7 +8315,8 @@ data_02132e52 kind:bss addr:0x02132e52
 gNameEntryOwnsOverlay kind:bss addr:0x02132e58
 gSleepEnableAndPauseRequestState kind:bss addr:0x02132e60
 gSleepPreSleepCallbackRecord kind:bss addr:0x02132e68
-data_02132e74 kind:bss addr:0x02132e74
+gSleepPostSleepCallbackRecord kind:bss addr:0x02132e74
+data_02132e80 kind:bss addr:0x02132e80
 gSaveDataPlayTimeClockStorage kind:bss addr:0x02132e84
 gResourceHeapArena kind:bss addr:0x02132ea0
 gRenderScratchBufferState kind:bss addr:0x02132ea8
