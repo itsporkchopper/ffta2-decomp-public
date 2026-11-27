@@ -3,11 +3,11 @@ typedef struct { u8 pad[0x208]; s32 f208; } S;
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 
 extern const char gScriptBuiltinFindUnoccupiedAiAbilityTileArgumentFormat[];
-extern void *data_02131168;
+extern void *gBattleCurrentUnitAiRuntime;
 extern s32 Battle_FindUnoccupiedAiAbilityTile(void *, u16, s32, u8 *);
 s32 ScriptBuiltin_FindUnoccupiedAiAbilityTile(S *s)
 {
-    void *g = data_02131168;
+    void *g = gBattleCurrentUnitAiRuntime;
     s32 A, B;
     s32 *C, *D;
     u8 a0[2];

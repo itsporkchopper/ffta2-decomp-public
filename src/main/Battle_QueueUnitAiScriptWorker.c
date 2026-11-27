@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 p[0xa]; u16 h; } G;
 typedef struct { u32 b : 1; } F;
-extern G *data_02131168;
+extern G *gBattleCurrentUnitAiRuntime;
 extern F gBattleUnitAiScriptWorkerQueueHandleStorage;
 extern void Battle_RunUnitAiScriptWorker();
 extern void Battle_MarkUnitAiScriptWorkerComplete();
@@ -13,9 +13,9 @@ void Battle_QueueUnitAiScriptWorker(void)
     volatile u32 t;
     u32 rr;
     u32 bb;
-    if (data_02131168 == 0) return;
-    if (data_02131168->h & 2) return;
-    if (data_02131168->h & 1) return;
+    if (gBattleCurrentUnitAiRuntime == 0) return;
+    if (gBattleCurrentUnitAiRuntime->h & 2) return;
+    if (gBattleCurrentUnitAiRuntime->h & 1) return;
     if (gBattleUnitAiScriptWorkerQueueHandleStorage.b) {
         if (CallbackQueue_IsHandlePending(*(u32 *)&gBattleUnitAiScriptWorkerQueueHandleStorage) != 0) return;
     }

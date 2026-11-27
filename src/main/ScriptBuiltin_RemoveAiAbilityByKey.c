@@ -4,13 +4,13 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 
 typedef struct { s32 f0; } H;
 extern const char gScriptBuiltinRemoveAiAbilityByKeyArgumentFormat[];
-extern void *data_02131168;
+extern void *gBattleCurrentUnitAiRuntime;
 extern H *Battle_GetCurrentAiAbilityList(void *);
 extern s32 List_FindByKey(s32, s32);
 extern void List_RemoveAndUpdateHead(H *, s32);
 s32 ScriptBuiltin_RemoveAiAbilityByKey(S *s)
 {
-    void *g = data_02131168;
+    void *g = gBattleCurrentUnitAiRuntime;
     s32 a;
     H *h;
     s32 r;

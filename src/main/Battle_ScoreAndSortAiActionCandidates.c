@@ -5,7 +5,7 @@ typedef struct Ent {
 } Ent;
 typedef struct { Ent *head; } L;
 typedef struct { u8 p[4]; u8 f4; u8 f5; } G;
-extern G *data_02131168;
+extern G *gBattleCurrentUnitAiRuntime;
 extern u32 Unit_TestFlag(u32 o, u32 n);
 extern L *Battle_GetCurrentAiActionList(u32 *a);
 extern s32 Ability_IsKindTen(u32 id);
@@ -127,7 +127,7 @@ body:
             }
             break;
         case 5:
-            g = data_02131168;
+            g = gBattleCurrentUnitAiRuntime;
             xx = (u8)Unit_GetBattleSlotProperty(e->f10, 0x2e);
             y5 = (u8)Unit_GetBattleSlotProperty(e->f10, 0x2f);
             e->f14 = (s16)(abs(xx - g->f4) + abs(y5 - g->f5));
@@ -137,7 +137,7 @@ body:
             }
             break;
         case 6:
-            g = data_02131168;
+            g = gBattleCurrentUnitAiRuntime;
             xx = (u8)Unit_GetBattleSlotProperty(e->f10, 0x2e);
             y6 = (u8)Unit_GetBattleSlotProperty(e->f10, 0x2f);
             e->f14 = (s16)(0x400 - (abs(xx - g->f4) + abs(y6 - g->f5)));

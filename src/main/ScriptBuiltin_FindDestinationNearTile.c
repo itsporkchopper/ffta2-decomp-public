@@ -3,12 +3,12 @@ typedef struct { u8 pad[0x208]; s32 f208; } S;
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 
 extern const char gScriptBuiltinFindDestinationNearTileArgumentFormat[];
-extern void *data_02131168;
+extern void *gBattleCurrentUnitAiRuntime;
 extern s32 Battle_FindReachableDestinationNearTile(void *, s32, s32, s32, s32);
 s32 ScriptBuiltin_FindDestinationNearTile(S *s)
 {
     s32 a, b, c, d;
     ScriptVm_ReadArguments(s, gScriptBuiltinFindDestinationNearTileArgumentFormat, &a, &b, &c, &d);
-    s->f208 = Battle_FindReachableDestinationNearTile(data_02131168, a, b, c, d);
+    s->f208 = Battle_FindReachableDestinationNearTile(gBattleCurrentUnitAiRuntime, a, b, c, d);
     return 2;
 }

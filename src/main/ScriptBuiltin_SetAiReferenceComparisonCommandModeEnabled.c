@@ -4,15 +4,15 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 
 typedef struct { u16 pad0[5]; u16 pad : 3; u16 f3 : 1; } X;
 extern const char data_0211d4c8[];
-extern X *data_02131168;
+extern X *gBattleCurrentUnitAiRuntime;
 s32 ScriptBuiltin_SetAiReferenceComparisonCommandModeEnabled(S *s)
 {
     s32 a;
     ScriptVm_ReadArguments(s, data_0211d4c8, &a);
     if (a != 0) {
-        data_02131168->f3 = 1;
+        gBattleCurrentUnitAiRuntime->f3 = 1;
     } else {
-        data_02131168->f3 = 0;
+        gBattleCurrentUnitAiRuntime->f3 = 0;
     }
     return 2;
 }

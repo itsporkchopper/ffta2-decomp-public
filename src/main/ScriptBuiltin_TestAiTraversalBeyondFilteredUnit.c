@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { u8 pad[0x208]; s32 f208; } S;
-extern void **data_02131168;
+extern void **gBattleCurrentUnitAiRuntime;
 extern s32 UnitList_CollectUnits(s32, s32, s32 *, s32);
 extern s32 Unit_IsEligibleForCommandLoopSelection(s32);
 extern s32 Unit_GetBattleSlotProperty(s32, s32);
@@ -8,7 +8,7 @@ extern s32 Unit_IsTileOutsidePositiveYDirection(void *, s32, s32);
 extern s32 Battle_FindTraversableTileBeyondUnit(void *, s32, u8 *, u8 *);
 s32 ScriptBuiltin_TestAiTraversalBeyondFilteredUnit(S *s)
 {
-    void **g = data_02131168;
+    void **g = gBattleCurrentUnitAiRuntime;
     s32 buf[12];
     u8 b5, b4;
     s32 n, i, a, b;

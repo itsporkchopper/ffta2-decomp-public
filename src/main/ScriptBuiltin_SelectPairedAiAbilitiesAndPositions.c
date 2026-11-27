@@ -2,7 +2,7 @@
 typedef struct { u8 pad[0x208]; s32 f208; } S;
 typedef struct { u16 pad0[5]; u16 pad : 4; u16 f4 : 1; } X;
 extern const char gScriptBuiltinSelectPairedAiAbilitiesAndPositionsArgumentFormat[];
-extern S *data_02131168;
+extern S *gBattleCurrentUnitAiRuntime;
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 Battle_SelectPairedAiAbilitiesAndPositions(void *, s32, s32, s32, u16 *, u16 *, u8 *, u8 *, u8 *, s32);
 s32 ScriptBuiltin_SelectPairedAiAbilitiesAndPositions(S *s)
@@ -19,8 +19,8 @@ s32 ScriptBuiltin_SelectPairedAiAbilitiesAndPositions(S *s)
     r4 = E == 0 ? 0 : a0;
     r5 = G == 0 ? 0 : a1;
     r6 = J == 0 ? 0 : a2;
-    ((X *)data_02131168)->f4 = 1;
-    s->f208 = Battle_SelectPairedAiAbilitiesAndPositions(data_02131168, A, B, C, &w30, &w2e, r4, r5, r6, L);
+    ((X *)gBattleCurrentUnitAiRuntime)->f4 = 1;
+    s->f208 = Battle_SelectPairedAiAbilitiesAndPositions(gBattleCurrentUnitAiRuntime, A, B, C, &w30, &w2e, r4, r5, r6, L);
     *D = w30;
     *I = w2e;
     if (r4 != 0) {

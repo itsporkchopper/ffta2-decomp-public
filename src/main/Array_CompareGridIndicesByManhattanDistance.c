@@ -1,7 +1,7 @@
 #include "types.h"
 #pragma opt_common_subs off
 typedef struct { u8 p0[4]; u8 b4, b5; u8 p1[2]; u8 b8; u8 p2[0x1b]; u8 b24, b25; } G;
-extern G *data_02131168;
+extern G *gBattleCurrentUnitAiRuntime;
 extern s32 abs(s32 v);
 s32 Array_CompareGridIndicesByManhattanDistance(u16 *a, u16 *b)
 {
@@ -19,7 +19,7 @@ s32 Array_CompareGridIndicesByManhattanDistance(u16 *a, u16 *b)
     s8 ay;
     x = *a;
     y = *b;
-    g = data_02131168;
+    g = gBattleCurrentUnitAiRuntime;
     n = g->b8;
     ax = x % n;
     ay = x / n;

@@ -1,12 +1,12 @@
 #include "types.h"
 extern u8 gScriptBuiltinGetListedAiUnitArgumentFormat[];
-extern u8 *data_02131168;
+extern u8 *gBattleCurrentUnitAiRuntime;
 extern void ScriptVm_ReadArguments(u8 *o, u8 *fmt, u32 *p);
 extern u32 UnitList_GetFilteredBattleUnitAtIndex(u8 *g, u32 a);
 s32 ScriptBuiltin_GetListedAiUnit(u8 *o)
 {
     u32 x;
     ScriptVm_ReadArguments(o, gScriptBuiltinGetListedAiUnitArgumentFormat, &x);
-    *(u32 *)(o + 0x208) = UnitList_GetFilteredBattleUnitAtIndex(data_02131168, x);
+    *(u32 *)(o + 0x208) = UnitList_GetFilteredBattleUnitAtIndex(gBattleCurrentUnitAiRuntime, x);
     return 2;
 }

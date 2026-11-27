@@ -2,7 +2,7 @@
 typedef struct { u32 pad : 12; u32 m : 4; u32 pad2 : 1; u32 b17 : 1; } Q;
 typedef struct { u8 pad[0xc0]; u32 fc0; } S;
 typedef struct { u32 f0; u8 f4; u8 f5; } G;
-extern G *data_02131168;
+extern G *gBattleCurrentUnitAiRuntime;
 extern u32 UnitActor_GetUnit(S *s);
 extern s32 Unit_TestFlag(u32 o, u32 n);
 extern u32 Battle_GetContext(void);
@@ -51,7 +51,7 @@ s32 Battle_IsActorTileAllowedBySearchAndObjects(S *s, u32 b, u32 c, u32 d)
         return 0;
     }
     {
-        G *g = data_02131168;
+        G *g = gBattleCurrentUnitAiRuntime;
         if (g->f0 == o && d == 0) {
             return (g->f4 == b && g->f5 == c) ? 1 : 0;
         }

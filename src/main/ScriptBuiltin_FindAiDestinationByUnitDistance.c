@@ -3,7 +3,7 @@ typedef struct { u8 pad[0x208]; s32 f208; } S;
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 
 extern const char gScriptBuiltinFindAiDestinationByUnitDistanceArgumentFormat[];
-extern void *data_02131168;
+extern void *gBattleCurrentUnitAiRuntime;
 extern s32 Battle_FindAiDestinationByUnitDistance(void *, s32, u8 *);
 s32 ScriptBuiltin_FindAiDestinationByUnitDistance(S *s)
 {
@@ -14,7 +14,7 @@ s32 ScriptBuiltin_FindAiDestinationByUnitDistance(S *s)
     ScriptVm_ReadArguments(s, gScriptBuiltinFindAiDestinationByUnitDistanceArgumentFormat, &X, &P, &Q);
     r4 = 0;
     if (P != 0 && Q != 0) r4 = a0;
-    s->f208 = Battle_FindAiDestinationByUnitDistance(data_02131168, X, r4);
+    s->f208 = Battle_FindAiDestinationByUnitDistance(gBattleCurrentUnitAiRuntime, X, r4);
     if (r4 != 0) {
         *P = r4[0];
         *Q = r4[1];

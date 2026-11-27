@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 pad[0x208]; s32 f208; } S;
 extern const char gScriptBuiltinSelectAiActionAbilityAndPositionArgumentFormat[];
-extern S *data_02131168;
+extern S *gBattleCurrentUnitAiRuntime;
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 Battle_SelectAiActionAbilityAndPosition(void *, s32, s32, s32, u16 *, u8 *, u8 *);
 s32 ScriptBuiltin_SelectAiActionAbilityAndPosition(S *s)
@@ -17,7 +17,7 @@ s32 ScriptBuiltin_SelectAiActionAbilityAndPosition(S *s)
     r5 = r4;
     if (p1 != 0 && p2 != 0) r4 = arr1;
     if (p3 != 0 && p4 != 0) r5 = arr2;
-    s->f208 = Battle_SelectAiActionAbilityAndPosition(data_02131168, a, b, c, &v, r4, r5);
+    s->f208 = Battle_SelectAiActionAbilityAndPosition(gBattleCurrentUnitAiRuntime, a, b, c, &v, r4, r5);
     if (r4 != 0) {
         *p1 = r4[0];
         *p2 = r4[1];

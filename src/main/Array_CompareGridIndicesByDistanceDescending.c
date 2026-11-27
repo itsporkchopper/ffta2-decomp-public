@@ -1,7 +1,7 @@
 #include "types.h"
 #pragma opt_propagation off
 typedef struct { u8 pad0[8]; u8 f8; u8 pad9[0x1b]; u8 f24; u8 f25; } G;
-extern G *data_02131168;
+extern G *gBattleCurrentUnitAiRuntime;
 extern s32 abs(s32 v);
 extern s32 Array_CompareGridIndicesByRandomKey(u16 *a, u16 *b);
 s32 Array_CompareGridIndicesByDistanceDescending(u16 *a, u16 *b)
@@ -16,7 +16,7 @@ s32 Array_CompareGridIndicesByDistanceDescending(u16 *a, u16 *b)
     u8 cx;
     u8 cy;
     s32 n;
-    g = data_02131168;
+    g = gBattleCurrentUnitAiRuntime;
     x = *a;
     n = g->f8;
     rx = x % n;

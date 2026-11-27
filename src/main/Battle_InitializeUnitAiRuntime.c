@@ -6,7 +6,7 @@ typedef struct { s32 f0; u8 f4, f5; u16 f6; u8 f8, f9; u8 pad[2]; s32 fc, f10, f
 typedef struct { u32 pad[2]; u32 fl; } W;
 typedef struct { u8 b0, b1, b2, b3; } E;
 typedef struct { T *p; T *q; } P;
-extern P data_02131168;
+extern P gBattleCurrentUnitAiRuntime;
 extern const char gBattleUnitAiProgramPathFormatStorage[];
 extern B *Battle_GetContext(void);
 extern void BattleCalc_AcquireRuntime(void *);
@@ -70,7 +70,7 @@ l0:
     Map_GetTileDimensions(&c3, &c2);
     size = (c3 * c2 - 1) * 4 + 0x10;
     t = Mem_AllocHeap5(size + 0x11000);
-    data_02131168.q = t;
+    gBattleCurrentUnitAiRuntime.q = t;
     MI_CpuFill8(t, 0, size + 0x11000);
     t->f0 = p0;
     t->f8 = c3;
@@ -146,6 +146,6 @@ c4:
     t->f1c = Mem_AllocFromHeap(0xc, 0x1700, 4, 0);
     MI_CpuFill8((void *)t->f1c, 0xff, 0x1700);
     Battle_ResetActionCommands(Battle_GetContext());
-    data_02131168.q = 0;
-    data_02131168.p = t;
+    gBattleCurrentUnitAiRuntime.q = 0;
+    gBattleCurrentUnitAiRuntime.p = t;
 }

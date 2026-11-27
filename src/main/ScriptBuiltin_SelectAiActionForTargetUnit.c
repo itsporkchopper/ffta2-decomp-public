@@ -3,7 +3,7 @@ typedef struct { u8 pad[0x208]; s32 f208; } S;
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 
 extern const char gScriptBuiltinSelectAiActionForTargetUnitArgumentFormat[];
-extern void *data_02131168;
+extern void *gBattleCurrentUnitAiRuntime;
 extern s32 Battle_SelectAiActionForTargetUnit(void *, s32, s32, s32, u8 *, u8 *, s32, s32);
 s32 ScriptBuiltin_SelectAiActionForTargetUnit(S *s)
 {
@@ -18,7 +18,7 @@ s32 ScriptBuiltin_SelectAiActionForTargetUnit(S *s)
     r4 = r5;
     if (D != 0 && E != 0) r4 = a0;
     if (F != 0 && G != 0) r5 = a1;
-    s->f208 = Battle_SelectAiActionForTargetUnit(data_02131168, A, B, C, r4, r5, H, I);
+    s->f208 = Battle_SelectAiActionForTargetUnit(gBattleCurrentUnitAiRuntime, A, B, C, r4, r5, H, I);
     if (r4 != 0) {
         *D = r4[0];
         *E = r4[1];

@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 p[6]; s16 cnt; } H;
 typedef struct { u32 f0; u8 p4[6]; u16 ha; u8 pc[0xc]; u32 f18; u32 f1c; u8 *f20; u8 p24[0x54]; u8 f78[4]; u16 h7c; u8 p7e[0x10f8a]; u32 f11008; } G;
-extern G *data_02131168;
+extern G *gBattleCurrentUnitAiRuntime;
 extern u8 gBattleUnitAiScriptEntryArgumentFormat[];
 extern void Battle_DispatchUnitAiGameDataNative();
 extern void Battle_DispatchAiVmNative();
@@ -19,7 +19,7 @@ extern void ScriptVm_PrepareEntryCall(u8 *a, void *b, u32 c, u32 d);
 extern void ScriptVm_ResumeAfterDelay(u8 *a);
 void Battle_InitializeAndRunUnitAiScript(void)
 {
-    G *g = data_02131168;
+    G *g = gBattleCurrentUnitAiRuntime;
     H *h;
     s32 fl;
     g->ha |= 1;

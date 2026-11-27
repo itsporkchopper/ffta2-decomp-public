@@ -1,13 +1,13 @@
 #include "types.h"
 typedef struct { u8 pad[0x208]; s32 f208; } S;
 extern const char gScriptBuiltinClassifyAiTileReachabilityArgumentFormat[];
-extern S *data_02131168;
+extern S *gBattleCurrentUnitAiRuntime;
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 Battle_ClassifyUnitAiTileReachability(void *, s32, s32);
 s32 ScriptBuiltin_ClassifyAiTileReachability(S *s)
 {
     s32 a, b;
     ScriptVm_ReadArguments(s, gScriptBuiltinClassifyAiTileReachabilityArgumentFormat, &a, &b);
-    s->f208 = Battle_ClassifyUnitAiTileReachability(data_02131168, (u8)a, (u8)b);
+    s->f208 = Battle_ClassifyUnitAiTileReachability(gBattleCurrentUnitAiRuntime, (u8)a, (u8)b);
     return 2;
 }

@@ -1,13 +1,13 @@
 #include "types.h"
 typedef struct { u8 pad[0x208]; s32 f208; } S;
 extern const char gScriptBuiltinBuildAiAbilityOriginTileListArgumentFormat[];
-extern S *data_02131168;
+extern S *gBattleCurrentUnitAiRuntime;
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 Battle_BuildAiAbilityOriginTileList(void *, s32, s32, s32, s32);
 s32 ScriptBuiltin_BuildAiAbilityOriginTileList(S *s)
 {
     s32 a, b, c, d;
     ScriptVm_ReadArguments(s, gScriptBuiltinBuildAiAbilityOriginTileListArgumentFormat, &a, &b, &c, &d);
-    s->f208 = Battle_BuildAiAbilityOriginTileList(data_02131168, (u16)a, (u8)b, (u8)c, d);
+    s->f208 = Battle_BuildAiAbilityOriginTileList(gBattleCurrentUnitAiRuntime, (u16)a, (u8)b, (u8)c, d);
     return 2;
 }

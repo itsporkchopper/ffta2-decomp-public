@@ -4,7 +4,7 @@ typedef struct { u32 used, sizeBytes, buffer, fileEntry; } E;
 typedef struct { char c[15]; } S15;
 typedef struct { char a, b; } P2;
 typedef struct { P2 p[10]; } S20;
-extern E data_021298dc[];
+extern E gEfxFirstLoadRequestInUse[];
 extern const char gEfxEventLoadPathPrefixStorage[], gEfxEventLoadFileNameFormatStorage[], gEfxMapCommonLoadPathPrefixStorage[], gEfxMapCommonLoadFileNameFormatStorage[];
 extern const char gEfxMagicLoadPathPrefixStorage[], gEfxMagicLoadFileNameFormatStorage[], gEfxTitleLoopLoadPathFormatStorage[], gEfxTitleLoopLoadFileNameFormatStorage[];
 extern void sprintf(char *d, const char *f, u32 a);
@@ -18,7 +18,7 @@ BOOL Efx_StartLoadRequest(u32 resourceKind, u32 resourceId, u32 sizeBytes, u32 r
 {
     char path[256];
     char pathSuffix[256];
-    E *request = &data_021298dc[requestIndex];
+    E *request = &gEfxFirstLoadRequestInUse[requestIndex];
     request->sizeBytes = sizeBytes;
     request->buffer = Mem_AllocSigned(5, sizeBytes);
     switch (resourceKind) {

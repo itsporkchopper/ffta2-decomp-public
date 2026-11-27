@@ -12,12 +12,12 @@
 #define S32(p, o) (*(s32 *)((u8 *)(p) + (o)))
 #define PTR(p, o) (*(void **)((u8 *)(p) + (o)))
 
-typedef struct Ent { s32 kind; s16 x; u8 b2a; u8 b2b; } Ent;
+typedef struct WindowTextControlEntry { s32 kind; s16 argument; u8 rowIndex; u8 rowByteIndex; } WindowTextControlEntry;
 typedef struct Y {
-    u8 *p0; s16 f4; u8 pad6[2]; void *f8; void *fc; s32 f10; u8 pad14[8]; s32 f1c; u8 cnt;
-    u8 pad21[3]; Ent e[16];
+    u8 *window; s16 remainingBufferByteCount; u8 pad6[2]; void *remainingTextBuffer; void *nextPageCursor; s32 pageAdvanceMode; u8 pad14[8]; s32 revealDelayMode; u8 controlEntryCount;
+    u8 pad21[3]; WindowTextControlEntry controlEntries[16];
     u8 pada4[8]; s16 ac[24];
-    u32 own : 1;
+    u32 ownsRemainingTextBuffer : 1;
 } Y;
 
 extern s32 Text_IsControlCode(s32 c);
@@ -44,412 +44,412 @@ extern void TextObject_TranslateIdArray(void *ids, s32 n, s32 x, s32 y);
 extern void HitRects_Add(void *handle, void *rect, u32 flag);
 extern void TextObject_SetRevealSoundEnabled(s32 id, s32 v);
 
-typedef struct D {
+typedef struct WindowTextRowParameters {
     s16 x, y;
     s32 z;
-    u32 accum;
+    u32 initialRevealDelay;
     u8 *text;
-    s32 values[62];
-    u8 flags[64];
+    s32 glyphPaletteOffsets[62];
+    u8 revealDelayBytes[64];
     u32 extra;
     void *owner;
     u8 dflt;
     u8 pad151;
-    u16 max;
-    u32 f154;
-    u32 f158;
+    u16 vertexColor;
+    u32 horizontalAlignment;
+    u32 allocationHeap;
     u8 b0 : 1;
-    u8 b1 : 1;
-    u8 b2 : 1;
-    u8 b3 : 1;
+    u8 ownsTextBuffer : 1;
+    u8 formatTextAsEncodedValue : 1;
+    u8 useAllocationHeapOverride : 1;
     u8 b4 : 1;
     u8 pad15c : 3;
     u8 pad15d[3];
-} D;
-typedef struct IdSlot { u8 pad[0x354]; s16 id; } IdSlot;
+} WindowTextRowParameters;
+typedef struct WindowTextObjectIdView { u8 pad[0x354]; s16 id; } WindowTextObjectIdView;
 typedef struct Q { s32 x0, y0, x1, y1; } Q;
 
-void Obj_BuildWindowTextPage(void *x, Y *y, u8 *s, u32 len, s32 copy, s32 flag)
+void Obj_BuildWindowTextPage(void *window, Y *pageState, u8 *sourceText, u32 sourceByteCount, s32 initializeRemainingBuffer, s32 flag)
 {
-    u8 buf92[0x3e];
-    u8 buf54[0x3e];
-    D desc;
-    Q rect;
-    s32 i2c;
-    u16 a28;
-    u8 n24;
-    u8 f20;
-    s8 f1c;
-    u8 f18;
-    s16 f14;
-    u8 f10;
+    u8 rowTextBuffer[0x3e];
+    u8 rowRevealDelays[0x3e];
+    WindowTextRowParameters rowParameters;
+    Q choiceHitRect;
+    s32 rowIndex;
+    u16 cumulativeRevealDelay;
+    u8 previousRowByteCount;
+    u8 choiceBlockActive;
+    s8 remainingChoiceRows;
+    u8 suppressRevealSound;
+    s16 choiceAlignedX;
+    u8 hitRectWidthReduction;
     u8 c0;
-    s16 id3c;
+    s16 textObjectId;
     s32 out40;
-    u8 cnt;
-    u8 *p;
-    s32 values[62];
-    s32 v6;
-    s32 r7;
+    u8 rowByteCount;
+    u8 *textCursor;
+    s32 rowPaletteOffsets[62];
+    s32 currentPaletteOffset;
+    s32 controlArgument;
     s32 i;
-    i2c = 0;
-    a28 = 0;
-    n24 = 0;
-    f20 = 0;
-    f1c = 0;
-    f18 = 0;
-    f14 = 0;
-    f10 = 0;
-    p = s;
-    v6 = 0;
+    rowIndex = 0;
+    cumulativeRevealDelay = 0;
+    previousRowByteCount = 0;
+    choiceBlockActive = 0;
+    remainingChoiceRows = 0;
+    suppressRevealSound = 0;
+    choiceAlignedX = 0;
+    hitRectWidthReduction = 0;
+    textCursor = sourceText;
+    currentPaletteOffset = 0;
     c0 = 0;
     goto outer_cond;
 outer_body:
-    cnt = 0;
+    rowByteCount = 0;
     goto inner_cond;
 inner_body:
-    if (Text_IsControlCode(*p) == 0) goto plain;
-    r7 = Text_GetControlArgument(p);
-    switch (Text_GetControlCode(*p)) {
-    case 2: y->f10 = 2; break;
-    case 3: y->f10 = 1; break;
+    if (Text_IsControlCode(*textCursor) == 0) goto plain;
+    controlArgument = Text_GetControlArgument(textCursor);
+    switch (Text_GetControlCode(*textCursor)) {
+    case 2: pageState->pageAdvanceMode = 2; break;
+    case 3: pageState->pageAdvanceMode = 1; break;
     case 4:
-        if (r7 == 0) y->f1c = 0;
-        else if (r7 == 1) y->f1c = 1;
+        if (controlArgument == 0) pageState->revealDelayMode = 0;
+        else if (controlArgument == 1) pageState->revealDelayMode = 1;
         break;
-    case 5: v6 = r7; break;
+    case 5: currentPaletteOffset = controlArgument; break;
     case 7:
-        U32(x, 0x19c) = HitRects_InitIndexedStorage(1);
-        U8(y, 0xa4) = (r7 >> 4) + 2;
-        U8(y, 0xa5) = FX_ModS32(r7, 0x10);
-        f20 = 1;
-        f1c = S8(y, 0xa4);
+        U32(window, 0x19c) = HitRects_InitIndexedStorage(1);
+        U8(pageState, 0xa4) = (controlArgument >> 4) + 2;
+        U8(pageState, 0xa5) = FX_ModS32(controlArgument, 0x10);
+        choiceBlockActive = 1;
+        remainingChoiceRows = S8(pageState, 0xa4);
         c0 = (u8)(c0 + 1);
         break;
     case 8:
-        if (r7 == 1) U8(y, 0xa7) = U8(y, 0xa4) - f1c;
-        f1c = (s8)(f1c - 1);
+        if (controlArgument == 1) U8(pageState, 0xa7) = U8(pageState, 0xa4) - remainingChoiceRows;
+        remainingChoiceRows = (s8)(remainingChoiceRows - 1);
         c0 = (u8)(c0 + 1);
         goto inner_exit;
     case 10: {
-        u8 *t;
-        u32 cn;
+        u8 *substitutionText;
+        u32 substitutionByteCount;
         out40 = 0;
-        t = Text_ResolveSubstitution(r7, &out40);
-        if (t == 0) break;
-        if (U32(x, 0x198) == 0) U32(x, 0x198) = out40;
-        cn = Text_GetLineLength(t);
+        substitutionText = Text_ResolveSubstitution(controlArgument, &out40);
+        if (substitutionText == 0) break;
+        if (U32(window, 0x198) == 0) U32(window, 0x198) = out40;
+        substitutionByteCount = Text_GetLineLength(substitutionText);
         i = 0;
         goto c10_cond;
     c10_body: {
-            buf92[cnt] = t[i];
-            values[cnt] = v6;
-            switch (y->f1c) {
+            rowTextBuffer[rowByteCount] = substitutionText[i];
+            rowPaletteOffsets[rowByteCount] = currentPaletteOffset;
+            switch (pageState->revealDelayMode) {
             case 0:
-                if ((((*func_020a0c74()) << 30) >> 31) == 1) buf54[cnt] = 2;
-                else buf54[cnt] = 0;
+                if ((((*func_020a0c74()) << 30) >> 31) == 1) rowRevealDelays[rowByteCount] = 2;
+                else rowRevealDelays[rowByteCount] = 0;
                 break;
             case 1:
-                buf54[cnt] = 0;
+                rowRevealDelays[rowByteCount] = 0;
                 break;
             }
-            cnt = cnt + 1;
+            rowByteCount = rowByteCount + 1;
         }
         i++;
     c10_cond:
-        if (i < cn) goto c10_body;
+        if (i < substitutionByteCount) goto c10_body;
         break;
     }
     case 11: goto plain;
     case 12:
-        y->e[y->cnt].kind = 12;
-        y->e[y->cnt].x = -r7;
-        y->e[y->cnt].b2a = i2c;
-        y->e[y->cnt].b2b = cnt;
-        y->cnt = y->cnt + 1;
+        pageState->controlEntries[pageState->controlEntryCount].kind = 12;
+        pageState->controlEntries[pageState->controlEntryCount].argument = -controlArgument;
+        pageState->controlEntries[pageState->controlEntryCount].rowIndex = rowIndex;
+        pageState->controlEntries[pageState->controlEntryCount].rowByteIndex = rowByteCount;
+        pageState->controlEntryCount = pageState->controlEntryCount + 1;
         break;
     case 13:
-        y->e[y->cnt].kind = 13;
-        y->e[y->cnt].x = r7;
-        y->e[y->cnt].b2a = i2c;
-        y->e[y->cnt].b2b = cnt;
-        y->cnt = y->cnt + 1;
+        pageState->controlEntries[pageState->controlEntryCount].kind = 13;
+        pageState->controlEntries[pageState->controlEntryCount].argument = controlArgument;
+        pageState->controlEntries[pageState->controlEntryCount].rowIndex = rowIndex;
+        pageState->controlEntries[pageState->controlEntryCount].rowByteIndex = rowByteCount;
+        pageState->controlEntryCount = pageState->controlEntryCount + 1;
         break;
     case 15:
-        y->e[y->cnt].kind = 15;
-        y->e[y->cnt].x = r7 + 1;
-        y->e[y->cnt].b2a = i2c;
-        y->e[y->cnt].b2b = cnt;
-        y->cnt = y->cnt + 1;
+        pageState->controlEntries[pageState->controlEntryCount].kind = 15;
+        pageState->controlEntries[pageState->controlEntryCount].argument = controlArgument + 1;
+        pageState->controlEntries[pageState->controlEntryCount].rowIndex = rowIndex;
+        pageState->controlEntries[pageState->controlEntryCount].rowByteIndex = rowByteCount;
+        pageState->controlEntryCount = pageState->controlEntryCount + 1;
         break;
     case 6:
     case 9:
     case 14:
-        if (Text_GetControlCode(*p) == 14) f18 = 1;
-        y->e[y->cnt].kind = Text_GetControlCode(*p);
-        y->e[y->cnt].x = r7;
-        if (cnt == 0) {
-            if (i2c == 0) {
-                y->e[y->cnt].b2a = 0;
-                y->e[y->cnt].b2b = 0;
+        if (Text_GetControlCode(*textCursor) == 14) suppressRevealSound = 1;
+        pageState->controlEntries[pageState->controlEntryCount].kind = Text_GetControlCode(*textCursor);
+        pageState->controlEntries[pageState->controlEntryCount].argument = controlArgument;
+        if (rowByteCount == 0) {
+            if (rowIndex == 0) {
+                pageState->controlEntries[pageState->controlEntryCount].rowIndex = 0;
+                pageState->controlEntries[pageState->controlEntryCount].rowByteIndex = 0;
             } else {
-                y->e[y->cnt].b2a = (u8)(i2c - 1);
-                y->e[y->cnt].b2b = (u8)(n24 - 1);
+                pageState->controlEntries[pageState->controlEntryCount].rowIndex = (u8)(rowIndex - 1);
+                pageState->controlEntries[pageState->controlEntryCount].rowByteIndex = (u8)(previousRowByteCount - 1);
             }
         } else {
-            y->e[y->cnt].b2a = i2c;
-            y->e[y->cnt].b2b = cnt - 1;
+            pageState->controlEntries[pageState->controlEntryCount].rowIndex = rowIndex;
+            pageState->controlEntries[pageState->controlEntryCount].rowByteIndex = rowByteCount - 1;
         }
-        y->cnt = y->cnt + 1;
+        pageState->controlEntryCount = pageState->controlEntryCount + 1;
         break;
     default:
         break;
     }
-    p += 2;
+    textCursor += 2;
     goto inner_cond;
 plain:
-    buf92[cnt] = *p;
-    values[cnt] = v6;
-    switch (y->f1c) {
+    rowTextBuffer[rowByteCount] = *textCursor;
+    rowPaletteOffsets[rowByteCount] = currentPaletteOffset;
+    switch (pageState->revealDelayMode) {
     case 0:
-        if ((((*func_020a0c74()) << 30) >> 31) == 1) buf54[cnt] = 2;
-        else buf54[cnt] = 0;
+        if ((((*func_020a0c74()) << 30) >> 31) == 1) rowRevealDelays[rowByteCount] = 2;
+        else rowRevealDelays[rowByteCount] = 0;
         break;
     case 1:
-        buf54[cnt] = 0;
+        rowRevealDelays[rowByteCount] = 0;
         break;
     }
-    if (Text_ControlCodeEquals(*p, 11) != 0) {
-        cnt = cnt + 1;
-        buf92[cnt] = p[1];
-        values[cnt] = v6;
-        switch (y->f1c) {
+    if (Text_ControlCodeEquals(*textCursor, 11) != 0) {
+        rowByteCount = rowByteCount + 1;
+        rowTextBuffer[rowByteCount] = textCursor[1];
+        rowPaletteOffsets[rowByteCount] = currentPaletteOffset;
+        switch (pageState->revealDelayMode) {
         case 0:
-            if ((((*func_020a0c74()) << 30) >> 31) == 1) buf54[cnt] = 2;
-            else buf54[cnt] = 0;
+            if ((((*func_020a0c74()) << 30) >> 31) == 1) rowRevealDelays[rowByteCount] = 2;
+            else rowRevealDelays[rowByteCount] = 0;
             break;
         case 1:
-            buf54[cnt] = 0;
+            rowRevealDelays[rowByteCount] = 0;
             break;
         }
     }
-    if (Text_IsControlCode(*p) != 0) p++;
-    p++;
-    cnt = cnt + 1;
+    if (Text_IsControlCode(*textCursor) != 0) textCursor++;
+    textCursor++;
+    rowByteCount = rowByteCount + 1;
 inner_cond:
-    if (Text_ControlCodeEquals(*p, 0) != 0) goto inner_exit;
-    if (Text_ControlCodeEquals(*p, 1) == 0) goto inner_body;
+    if (Text_ControlCodeEquals(*textCursor, 0) != 0) goto inner_exit;
+    if (Text_ControlCodeEquals(*textCursor, 1) == 0) goto inner_body;
 inner_exit:
-    if (cnt != 0) {
+    if (rowByteCount != 0) {
         s32 j;
-        Ent *entries;
-        buf92[cnt] = 0;
-        n24 = cnt;
-        id3c = -1;
-        MI_CpuFill8(&desc, 0, 0x160);
-        desc.accum = a28;
-        desc.b0 = 1;
-        desc.dflt = 0x1f;
-        desc.b0 = 0;
-        desc.max = 0x7fff;
-        desc.text = Mem_AllocSigned(3, cnt + 1);
-        desc.b1 = 1;
-        Text_Copy(desc.text, buf92);
-        MI_CpuCopy8(values, desc.values, 0xf8);
-        MI_CpuCopy8(buf54, desc.flags, 0x3e);
-        desc.extra = U32(x, 0x198);
+        WindowTextControlEntry *controlEntries;
+        rowTextBuffer[rowByteCount] = 0;
+        previousRowByteCount = rowByteCount;
+        textObjectId = -1;
+        MI_CpuFill8(&rowParameters, 0, 0x160);
+        rowParameters.initialRevealDelay = cumulativeRevealDelay;
+        rowParameters.b0 = 1;
+        rowParameters.dflt = 0x1f;
+        rowParameters.b0 = 0;
+        rowParameters.vertexColor = 0x7fff;
+        rowParameters.text = Mem_AllocSigned(3, rowByteCount + 1);
+        rowParameters.ownsTextBuffer = 1;
+        Text_Copy(rowParameters.text, rowTextBuffer);
+        MI_CpuCopy8(rowPaletteOffsets, rowParameters.glyphPaletteOffsets, 0xf8);
+        MI_CpuCopy8(rowRevealDelays, rowParameters.revealDelayBytes, 0x3e);
+        rowParameters.extra = U32(window, 0x198);
         j = 0;
         goto accum_cond;
     accum_body:
-        a28 = (u16)(a28 + desc.flags[j]);
+        cumulativeRevealDelay = (u16)(cumulativeRevealDelay + rowParameters.revealDelayBytes[j]);
         j++;
     accum_cond:
-        if (j < cnt) goto accum_body;
-        desc.owner = x;
-        desc.b4 = (u8)flag;
-        switch (S32(x, 0xc)) {
+        if (j < rowByteCount) goto accum_body;
+        rowParameters.owner = window;
+        rowParameters.b4 = (u8)flag;
+        switch (S32(window, 0xc)) {
         case 0:
-            switch (U32(y->p0, 0x35c)) {
+            switch (U32(pageState->window, 0x35c)) {
             case 0:
             case 2:
-                if (U32(y->p0, 0x360) != 0) {
-                    f10 = 0x4c;
-                    desc.x = 0x40;
+                if (U32(pageState->window, 0x360) != 0) {
+                    hitRectWidthReduction = 0x4c;
+                    rowParameters.x = 0x40;
                 } else {
-                    f10 = 0x48;
-                    desc.x = 8;
+                    hitRectWidthReduction = 0x48;
+                    rowParameters.x = 8;
                 }
                 break;
             case 1:
             case 3:
-                f10 = 0x4c;
-                desc.x = 0x114 - U16(x, 0x14);
+                hitRectWidthReduction = 0x4c;
+                rowParameters.x = 0x114 - U16(window, 0x14);
                 break;
             default:
                 break;
             }
-            desc.y = S16(x, 0x12) + 7 + (i2c << 4);
-            desc.z = -500;
-            id3c = TextObject_CreateWithGlyphUpload(&desc);
-            ((IdSlot *)(y->p0 + i2c * 2))->id = id3c;
-            TextObject_SetAllGlyphPaletteOffsetsById(id3c, 8);
+            rowParameters.y = S16(window, 0x12) + 7 + (rowIndex << 4);
+            rowParameters.z = -500;
+            textObjectId = TextObject_CreateWithGlyphUpload(&rowParameters);
+            ((WindowTextObjectIdView *)(pageState->window + rowIndex * 2))->id = textObjectId;
+            TextObject_SetAllGlyphPaletteOffsetsById(textObjectId, 8);
             break;
         case 1:
-            if (((U32(x, 0x270) << 24) >> 31) == 0) {
-                f10 = 0x10;
-                desc.x = S16(x, 0x10) + 8;
+            if (((U32(window, 0x270) << 24) >> 31) == 0) {
+                hitRectWidthReduction = 0x10;
+                rowParameters.x = S16(window, 0x10) + 8;
             } else {
-                s32 width;
-                f10 = 0x10;
-                width = Text_GetLineWidth(desc.text, 0);
-                desc.x = S16(x, 0x10) + ((s32)(U16(x, 0x14) - width) / 2);
+                s32 rowWidthPixels;
+                hitRectWidthReduction = 0x10;
+                rowWidthPixels = Text_GetLineWidth(rowParameters.text, 0);
+                rowParameters.x = S16(window, 0x10) + ((s32)(U16(window, 0x14) - rowWidthPixels) / 2);
             }
-            if (S32(x, 0x1b0) == 0) {
-                desc.y = S16(x, 0x12) + 4 + (i2c << 4);
+            if (S32(window, 0x1b0) == 0) {
+                rowParameters.y = S16(window, 0x12) + 4 + (rowIndex << 4);
             } else {
-                desc.y = S16(x, 0x12) + 13 + (i2c << 4);
+                rowParameters.y = S16(window, 0x12) + 13 + (rowIndex << 4);
             }
-            desc.z = -100;
-            if (((U32(x, 0x270) << 19) >> 31) != 0) {
-                id3c = TextObject_CreateWithLinearGlyphUpload(&desc);
+            rowParameters.z = -100;
+            if (((U32(window, 0x270) << 19) >> 31) != 0) {
+                textObjectId = TextObject_CreateWithLinearGlyphUpload(&rowParameters);
             } else {
-                id3c = TextObject_CreateWithGlyphUpload(&desc);
+                textObjectId = TextObject_CreateWithGlyphUpload(&rowParameters);
             }
-            ((IdSlot *)(y->p0 + i2c * 2))->id = id3c;
+            ((WindowTextObjectIdView *)(pageState->window + rowIndex * 2))->id = textObjectId;
             break;
         }
         j = 0;
-        entries = y->e;
+        controlEntries = pageState->controlEntries;
         goto ent_cond;
     ent_body: {
-        Ent *e = &entries[j];
-        if (e->kind != 12 && e->kind != 13) goto other;
-        if (e->x != 0) {
-            s32 n;
-            TextObject_OffsetGlyphXPositionsById(((IdSlot *)(y->p0 + i2c * 2))->id, e->b2b, e->x);
-            n = j;
+        WindowTextControlEntry *controlEntry = &controlEntries[j];
+        if (controlEntry->kind != 12 && controlEntry->kind != 13) goto other;
+        if (controlEntry->argument != 0) {
+            s32 positionControlShiftIndex;
+            TextObject_OffsetGlyphXPositionsById(((WindowTextObjectIdView *)(pageState->window + rowIndex * 2))->id, controlEntry->rowByteIndex, controlEntry->argument);
+            positionControlShiftIndex = j;
             goto shift1_cond;
         shift1_body:
-            y->e[n] = y->e[n + 1];
-            n++;
+            pageState->controlEntries[positionControlShiftIndex] = pageState->controlEntries[positionControlShiftIndex + 1];
+            positionControlShiftIndex++;
         shift1_cond:
-            if (n < y->cnt - 1) goto shift1_body;
+            if (positionControlShiftIndex < pageState->controlEntryCount - 1) goto shift1_body;
             j--;
-            y->cnt--;
-        } else other: if (e->kind == 15 && e->x != 0) {
-            s32 n;
-            if (e->x == 1) {
-                TextObject_OffsetGlyphXPositionsById(((IdSlot *)(y->p0 + i2c * 2))->id, e->b2b, 6);
+            pageState->controlEntryCount--;
+        } else other: if (controlEntry->kind == 15 && controlEntry->argument != 0) {
+            s32 spacingControlShiftIndex;
+            if (controlEntry->argument == 1) {
+                TextObject_OffsetGlyphXPositionsById(((WindowTextObjectIdView *)(pageState->window + rowIndex * 2))->id, controlEntry->rowByteIndex, 6);
             }
-            n = j;
+            spacingControlShiftIndex = j;
             goto shift2_cond;
         shift2_body:
-            y->e[n] = y->e[n + 1];
-            n++;
+            pageState->controlEntries[spacingControlShiftIndex] = pageState->controlEntries[spacingControlShiftIndex + 1];
+            spacingControlShiftIndex++;
         shift2_cond:
-            if (n < y->cnt - 1) goto shift2_body;
+            if (spacingControlShiftIndex < pageState->controlEntryCount - 1) goto shift2_body;
             j--;
-            y->cnt--;
+            pageState->controlEntryCount--;
         }
         }
         j++;
     ent_cond:
-        if (j < y->cnt) goto ent_body;
-        if (f20 == 1) {
-            y->ac[(u8)(U8(y, 0xa4) - f1c - 1)] = id3c;
-            if (((U32(x, 0x270) << 24) >> 31) == 1) {
-                if (f14 == 0) {
-                    f14 = desc.x;
+        if (j < pageState->controlEntryCount) goto ent_body;
+        if (choiceBlockActive == 1) {
+            pageState->ac[(u8)(U8(pageState, 0xa4) - remainingChoiceRows - 1)] = textObjectId;
+            if (((U32(window, 0x270) << 24) >> 31) == 1) {
+                if (choiceAlignedX == 0) {
+                    choiceAlignedX = rowParameters.x;
                 } else {
-                    TextObject_SetIdArrayPosition(&id3c, 1, f14, desc.y);
+                    TextObject_SetIdArrayPosition(&textObjectId, 1, choiceAlignedX, rowParameters.y);
                 }
             } else {
-                TextObject_TranslateIdArray(&id3c, 1, 12, 0);
+                TextObject_TranslateIdArray(&textObjectId, 1, 12, 0);
             }
-            TextObject_SetAllGlyphPaletteOffsetsById(id3c, 0);
-            if (f1c == 0) f20 = 0;
-            if (PTR(x, 0x19c) != 0) {
-                rect.x0 = desc.x;
-                rect.y0 = desc.y;
-                rect.x1 = rect.x0 + U16(x, 0x14) - f10;
-                rect.y1 = rect.y0 + 16;
-                HitRects_Add(PTR(x, 0x19c), &rect, 1);
+            TextObject_SetAllGlyphPaletteOffsetsById(textObjectId, 0);
+            if (remainingChoiceRows == 0) choiceBlockActive = 0;
+            if (PTR(window, 0x19c) != 0) {
+                choiceHitRect.x0 = rowParameters.x;
+                choiceHitRect.y0 = rowParameters.y;
+                choiceHitRect.x1 = choiceHitRect.x0 + U16(window, 0x14) - hitRectWidthReduction;
+                choiceHitRect.y1 = choiceHitRect.y0 + 16;
+                HitRects_Add(PTR(window, 0x19c), &choiceHitRect, 1);
             }
         }
     }
-    if (Text_ControlCodeEquals(*p, 1) != 0) {
-        if (copy != 0) {
-            u32 offset = (p + 2) - s;
-            if (len != offset) {
-                y->f4 = len - offset;
-                if (y->own == 0) {
-                    y->f8 = p + 2;
+    if (Text_ControlCodeEquals(*textCursor, 1) != 0) {
+        if (initializeRemainingBuffer != 0) {
+            u32 offset = (textCursor + 2) - sourceText;
+            if (sourceByteCount != offset) {
+                pageState->remainingBufferByteCount = sourceByteCount - offset;
+                if (pageState->ownsRemainingTextBuffer == 0) {
+                    pageState->remainingTextBuffer = textCursor + 2;
                 } else {
-                    y->f8 = Mem_AllocSigned(3, y->f4);
-                    MI_CpuCopy8(p + 2, y->f8, y->f4);
+                    pageState->remainingTextBuffer = Mem_AllocSigned(3, pageState->remainingBufferByteCount);
+                    MI_CpuCopy8(textCursor + 2, pageState->remainingTextBuffer, pageState->remainingBufferByteCount);
                 }
-                y->fc = y->f8;
+                pageState->nextPageCursor = pageState->remainingTextBuffer;
             }
-            if (y->own != 0) Mem_FreeThunk(s);
+            if (pageState->ownsRemainingTextBuffer != 0) Mem_FreeThunk(sourceText);
         } else {
-            y->fc = p + 2;
-            if ((s32)((u8 *)y->fc - (u8 *)y->f8) >= y->f4) {
-                if (y->own != 0) Mem_FreeThunk(y->f8);
-                y->f8 = 0;
-                y->fc = 0;
-                y->f4 = 0;
+            pageState->nextPageCursor = textCursor + 2;
+            if ((s32)((u8 *)pageState->nextPageCursor - (u8 *)pageState->remainingTextBuffer) >= pageState->remainingBufferByteCount) {
+                if (pageState->ownsRemainingTextBuffer != 0) Mem_FreeThunk(pageState->remainingTextBuffer);
+                pageState->remainingTextBuffer = 0;
+                pageState->nextPageCursor = 0;
+                pageState->remainingBufferByteCount = 0;
             }
         }
         goto finish;
     } else {
-        if (Text_IsControlCode(*p) != 0) p++;
-        i2c++;
-        p++;
-        if (S32(x, 0xc) == 0 && i2c >= c0 + 3) {
-            y->f10 = 1;
-            if (copy != 0) {
-                u32 offset = p - s;
-                if (len != offset) {
-                    y->f4 = len - offset;
-                    if (y->own == 0) {
-                        y->f8 = p;
+        if (Text_IsControlCode(*textCursor) != 0) textCursor++;
+        rowIndex++;
+        textCursor++;
+        if (S32(window, 0xc) == 0 && rowIndex >= c0 + 3) {
+            pageState->pageAdvanceMode = 1;
+            if (initializeRemainingBuffer != 0) {
+                u32 offset = textCursor - sourceText;
+                if (sourceByteCount != offset) {
+                    pageState->remainingBufferByteCount = sourceByteCount - offset;
+                    if (pageState->ownsRemainingTextBuffer == 0) {
+                        pageState->remainingTextBuffer = textCursor;
                     } else {
-                        y->f8 = Mem_AllocSigned(3, y->f4);
-                        MI_CpuCopy8(p, y->f8, y->f4);
+                        pageState->remainingTextBuffer = Mem_AllocSigned(3, pageState->remainingBufferByteCount);
+                        MI_CpuCopy8(textCursor, pageState->remainingTextBuffer, pageState->remainingBufferByteCount);
                     }
-                    y->fc = y->f8;
+                    pageState->nextPageCursor = pageState->remainingTextBuffer;
                 }
-                if (y->own != 0) Mem_FreeThunk(s);
+                if (pageState->ownsRemainingTextBuffer != 0) Mem_FreeThunk(sourceText);
             } else {
-                y->fc = p;
+                pageState->nextPageCursor = textCursor;
             }
             goto finish;
         }
     }
 outer_cond:
-    if ((u32)(p - s) <= len) goto outer_body;
+    if ((u32)(textCursor - sourceText) <= sourceByteCount) goto outer_body;
 finish:
-    if (f18 == 0) return;
-    switch (U32(x, 0xc)) {
+    if (suppressRevealSound == 0) return;
+    switch (U32(window, 0xc)) {
     case 0:
         i = 0;
         goto fina_cond;
     fina_body:
         if (i >= 3) return;
-        if (((IdSlot *)(y->p0 + i * 2))->id != -1) TextObject_SetRevealSoundEnabled(((IdSlot *)(y->p0 + i * 2))->id, 0);
+        if (((WindowTextObjectIdView *)(pageState->window + i * 2))->id != -1) TextObject_SetRevealSoundEnabled(((WindowTextObjectIdView *)(pageState->window + i * 2))->id, 0);
         i++;
     fina_cond:
-        if (i < i2c + 1) goto fina_body;
+        if (i < rowIndex + 1) goto fina_body;
         return;
     case 1:
         i = 0;
         goto finb_cond;
     finb_body:
         if (i >= 10) return;
-        if (((IdSlot *)(y->p0 + i * 2))->id != -1) TextObject_SetRevealSoundEnabled(((IdSlot *)(y->p0 + i * 2))->id, 0);
+        if (((WindowTextObjectIdView *)(pageState->window + i * 2))->id != -1) TextObject_SetRevealSoundEnabled(((WindowTextObjectIdView *)(pageState->window + i * 2))->id, 0);
         i++;
     finb_cond:
-        if (i < i2c + 1) goto finb_body;
+        if (i < rowIndex + 1) goto finb_body;
     }
 
 }

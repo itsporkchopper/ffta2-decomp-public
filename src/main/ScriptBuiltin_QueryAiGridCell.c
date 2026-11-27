@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 pad[0x208]; s32 f208; } S;
 extern const char gScriptBuiltinQueryAiGridCellArgumentFormat[];
-extern S *data_02131168;
+extern S *gBattleCurrentUnitAiRuntime;
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 Battle_QueryAiGridCell(void *, s32, s32, s32);
 s32 ScriptBuiltin_QueryAiGridCell(S *s)
@@ -9,6 +9,6 @@ s32 ScriptBuiltin_QueryAiGridCell(S *s)
     s32 a, b, c;
     s32 d;
     ScriptVm_ReadArguments(s, gScriptBuiltinQueryAiGridCellArgumentFormat, &a, &b, &c);
-    s->f208 = Battle_QueryAiGridCell(data_02131168, a, (u8)b, (u8)c);
+    s->f208 = Battle_QueryAiGridCell(gBattleCurrentUnitAiRuntime, a, (u8)b, (u8)c);
     return 2;
 }

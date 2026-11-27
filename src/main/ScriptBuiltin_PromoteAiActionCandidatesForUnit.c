@@ -3,12 +3,12 @@ typedef struct { u8 pad[0x208]; s32 f208; } S;
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 
 extern const char gScriptBuiltinPromoteAiActionCandidatesForUnitArgumentFormat[];
-extern void *data_02131168;
+extern void *gBattleCurrentUnitAiRuntime;
 extern s32 Battle_PromoteAiActionCandidatesForUnit(void *, s32, s32);
 s32 ScriptBuiltin_PromoteAiActionCandidatesForUnit(S *s)
 {
     s32 a, b;
     ScriptVm_ReadArguments(s, gScriptBuiltinPromoteAiActionCandidatesForUnitArgumentFormat, &a, &b);
-    s->f208 = Battle_PromoteAiActionCandidatesForUnit(data_02131168, a, b);
+    s->f208 = Battle_PromoteAiActionCandidatesForUnit(gBattleCurrentUnitAiRuntime, a, b);
     return 2;
 }
