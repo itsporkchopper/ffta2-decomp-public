@@ -1,106 +1,106 @@
 #pragma opt_propagation off
 #include "types.h"
 typedef struct {
-    u8 ok : 1;
-    u8 type : 7;
-    u8 b1;
-    u16 code;
-    u16 w4;
-} R;
-extern const u8 data_ov007_0214279c[];
-extern u32 MenuWidget_HasTextContentMatchingFilter(u32 a);
-extern u32 MenuWidget_HasEntryMatchingFilter(u32 a);
-extern u32 MenuWidget_CollectFilteredEntryIdsThunk(u32 a, void *b, u32 c);
-extern u32 MenuWidget_CollectFilteredMessageImageIdsThunk(u32 a, void *b, u32 c);
-extern u32 MenuWidget_IsTypeFourMessageImage(u32 a);
-extern u32 MenuWidget_IsMessageImageFlagSet(u32 a);
+    u8 choiceEnabled : 1;
+    u8 choiceType : 7;
+    u8 choiceKey;
+    u16 timedMessageId;
+    u16 referencedEntryId;
+} MenuWidgetPackedChoiceAvailabilityRecord;
+extern const u8 gMenuWidgetPackedChoiceKeyByTypePrefix[];
+extern u32 MenuWidget_HasTextContentMatchingFilter(u32 filterMask);
+extern u32 MenuWidget_HasEntryMatchingFilter(u32 filterFlags);
+extern u32 MenuWidget_CollectFilteredEntryIdsThunk(u32 filterFlags, void *entryIdsOut, u32 maxCount);
+extern u32 MenuWidget_CollectFilteredMessageImageIdsThunk(u32 filterMask, void *messageImageIdsOut, u32 maxCount);
+extern u32 MenuWidget_IsTypeFourMessageImage(u32 messageImageId);
+extern u32 MenuWidget_IsMessageImageFlagSet(u32 messageImageId);
 
-u32 MenuWidget_BuildPackedChoiceAvailabilityRecord(u8 t, R *r)
+u32 MenuWidget_BuildPackedChoiceAvailabilityRecord(u8 choiceType, MenuWidgetPackedChoiceAvailabilityRecord *availabilityRecord)
 {
     u8 buf[0x84];
-    u32 n;
-    u8 *p;
-    u32 j;
-    u8 *q;
-    u32 i;
+    u32 messageImageCount;
+    u8 *messageImageIds;
+    u32 typeCheckIndex;
+    u8 *flagCheckIds;
+    u32 flagCheckIndex;
 
-    r->ok = 0;
-    r->type = t;
-    r->b1 = data_ov007_0214279c[t];
-    r->w4 = 0xffff;
-    switch (t) {
+    availabilityRecord->choiceEnabled = 0;
+    availabilityRecord->choiceType = choiceType;
+    availabilityRecord->choiceKey = gMenuWidgetPackedChoiceKeyByTypePrefix[choiceType];
+    availabilityRecord->referencedEntryId = 0xffff;
+    switch (choiceType) {
     case 0:
         if (MenuWidget_HasTextContentMatchingFilter(3) == 0) {
-            r->code = 0xafdb;
+            availabilityRecord->timedMessageId = 0xafdb;
         } else {
-            r->code = 0xafda;
-            r->ok = 1;
+            availabilityRecord->timedMessageId = 0xafda;
+            availabilityRecord->choiceEnabled = 1;
         }
         break;
     case 1:
         if (MenuWidget_HasEntryMatchingFilter(0x20030) == 0) {
-            r->code = 0xafdd;
+            availabilityRecord->timedMessageId = 0xafdd;
         } else {
-            r->code = 0xafdc;
-            r->ok = 1;
+            availabilityRecord->timedMessageId = 0xafdc;
+            availabilityRecord->choiceEnabled = 1;
         }
         break;
     case 2:
         if (MenuWidget_HasEntryMatchingFilter(0x2100) == 0) {
-            r->code = 0xafe1;
+            availabilityRecord->timedMessageId = 0xafe1;
         } else {
-            r->code = 0xafe0;
-            r->ok = 1;
+            availabilityRecord->timedMessageId = 0xafe0;
+            availabilityRecord->choiceEnabled = 1;
         }
         break;
     case 3:
         if (MenuWidget_CollectFilteredEntryIdsThunk(0x4002100, buf, 1) != 0) {
-            r->code = 0xafdf;
-            r->ok = 1;
-            r->w4 = *(u16 *)buf;
+            availabilityRecord->timedMessageId = 0xafdf;
+            availabilityRecord->choiceEnabled = 1;
+            availabilityRecord->referencedEntryId = *(u16 *)buf;
         } else if (MenuWidget_HasEntryMatchingFilter(0x40) != 0) {
-            r->code = 0xafde;
-            r->ok = 1;
+            availabilityRecord->timedMessageId = 0xafde;
+            availabilityRecord->choiceEnabled = 1;
         } else {
             return 0;
         }
         break;
     case 4:
-        n = MenuWidget_CollectFilteredMessageImageIdsThunk(3, buf + 2, 0x80);
-        if (n == 0) {
-            r->code = 0xafe4;
+        messageImageCount = MenuWidget_CollectFilteredMessageImageIdsThunk(3, buf + 2, 0x80);
+        if (messageImageCount == 0) {
+            availabilityRecord->timedMessageId = 0xafe4;
             break;
         }
-        j = 0;
-        p = buf + 2;
+        typeCheckIndex = 0;
+        messageImageIds = buf + 2;
         goto c1;
     b1:
-        if (MenuWidget_IsTypeFourMessageImage(p[j]) != 0) {
-            r->code = 0xafe2;
-            r->ok = 1;
+        if (MenuWidget_IsTypeFourMessageImage(messageImageIds[typeCheckIndex]) != 0) {
+            availabilityRecord->timedMessageId = 0xafe2;
+            availabilityRecord->choiceEnabled = 1;
             goto e1;
         }
-        j++;
+        typeCheckIndex++;
     c1:
-        if (j < n) goto b1;
+        if (typeCheckIndex < messageImageCount) goto b1;
     e1:
-        if (r->ok == 0) {
-            i = 0;
+        if (availabilityRecord->choiceEnabled == 0) {
+            flagCheckIndex = 0;
             goto c2;
         b2:
-            q = buf + 2;
-            if (MenuWidget_IsMessageImageFlagSet(q[i]) == 0) {
-                r->code = 0xaff5;
-                r->ok = 1;
+            flagCheckIds = buf + 2;
+            if (MenuWidget_IsMessageImageFlagSet(flagCheckIds[flagCheckIndex]) == 0) {
+                availabilityRecord->timedMessageId = 0xaff5;
+                availabilityRecord->choiceEnabled = 1;
                 goto e2;
             }
-            i++;
+            flagCheckIndex++;
         c2:
-            if (i < n) goto b2;
+            if (flagCheckIndex < messageImageCount) goto b2;
         e2:
-            if (r->ok == 0) {
-                r->code = 0xafe3;
-                r->ok = 1;
+            if (availabilityRecord->choiceEnabled == 0) {
+                availabilityRecord->timedMessageId = 0xafe3;
+                availabilityRecord->choiceEnabled = 1;
             }
         }
         break;

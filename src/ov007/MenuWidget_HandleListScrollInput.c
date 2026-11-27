@@ -2,140 +2,140 @@
 #include "types.h"
 typedef struct {
     u8 pad[0x96];
-    s16 f96;
+    s16 cellHeight;
     u8 pad2[0x9c - 0x98];
-    s16 f9c;
-    s16 f9e;
+    s16 rowCount;
+    s16 columnCount;
     u8 pad3[2];
-    s16 fa2;
+    s16 cursorColumn;
     s16 fa4;
-    s16 fa6;
-    s16 fa8;
-} W;
+    s16 scrollRow;
+    s16 scrollColumn;
+} MenuWidgetScrollListStateView;
 typedef struct {
     u8 pad[0x87];
-    u8 f87;
+    u8 viewIndex;
     u8 pad88[0x90 - 0x88];
-    u32 p90;
+    u32 firstHitRectTop;
     u8 pad2[0x1d6 - 0x94];
-    u8 f1d6;
+    u8 stringItemCount;
     u8 pad3[0x3e4 - 0x1d7];
-    W *p3e4;
-} S;
+    MenuWidgetScrollListStateView *stringListState;
+} MenuWidgetStringListScrollWindowView;
 typedef struct { s32 v; u8 pad[0x10]; } E14;
-#define WW ((W *)w8)
-extern s32 UiList_GetVisibleRowCount(W *w);
+#define WW ((MenuWidgetScrollListStateView *)w8)
+extern s32 UiList_GetVisibleRowCount(MenuWidgetScrollListStateView *list);
 extern u16 Pad_GetHeld(void);
 extern u16 Pad_GetRepeat(void);
 extern u32 Touch_GetFlags(void);
-extern u32 Touch_GetPos(u8 *a, u8 *b);
-extern s32 HitRects_FindFilteredIndexAt(void *a, u32 b, u32 c, u32 d);
-extern s32 HitRects_FindAt(void *a, u32 b, u32 c, u32 d);
-extern void UiList_SetScrollAndSelection(void *a, u32 b, u32 c, u32 d);
-extern void Sound_PlayMenuEffect(u32 a);
+extern u32 Touch_GetPos(u8 *touchXOut, u8 *touchYOut);
+extern s32 HitRects_FindFilteredIndexAt(void *hitRects, u32 x, u32 y, u32 flagMask);
+extern s32 HitRects_FindAt(void *hitRects, u32 x, u32 y, u32 flagMask);
+extern void UiList_SetScrollAndSelection(void *list, u32 scrollIndex, u32 selectionIndex, u32 notifySelectionChange);
+extern void Sound_PlayMenuEffect(u32 effectId);
 
-void MenuWidget_HandleListScrollInput(S *a) {
-    s32 mid;
-    s32 step;
-    s32 spc;
-    s32 r4;
-    s32 r11;
-    s32 r5;
-    enum { SEARCH_W40_MIN = (-2147483647 - 1), SEARCH_W40_MAX = 2147483647 } e;
-    u16 r6;
-    u16 r7;
-    s32 sp8;
+void MenuWidget_HandleListScrollInput(MenuWidgetStringListScrollWindowView *window) {
+    s32 thumbCenter;
+    s32 pageScrollStep;
+    s32 hitRectIndex;
+    s32 visibleRowCount;
+    s32 scrollbarTrackHeight;
+    s32 scrollbarPartIndex;
+    enum { SEARCH_W40_MIN = (-2147483647 - 1), SEARCH_W40_MAX = 2147483647 } hitRectTop;
+    u16 heldKeys;
+    u16 repeatKeys;
+    s32 thumbHeight;
     s32 s16v;
-    u16 v;
-    u8 x11, x10;
-    s32 H;
+    u16 thumbOffset;
+    u8 touchX, touchY;
+    s32 totalRowCount;
     s32 half;
-    s32 r9;
-    W *w;
-    u32 changed = 0;
-    u32 flags;
-    if (a == 0) {
+    s32 scrollAnchorIndex;
+    MenuWidgetScrollListStateView *listState;
+    u32 scrollChanged = 0;
+    u32 touchFlags;
+    if (window == 0) {
         return;
     }
-    if (a->f87 != 0) {
+    if (window->viewIndex != 0) {
         return;
     }
-    w = a->p3e4;
-    if (w == 0) {
+    listState = window->stringListState;
+    if (listState == 0) {
         return;
     }
-    r4 = UiList_GetVisibleRowCount(w);
-    step = r4;
-    if (a->f1d6 <= r4) {
+    visibleRowCount = UiList_GetVisibleRowCount(listState);
+    pageScrollStep = visibleRowCount;
+    if (window->stringItemCount <= visibleRowCount) {
         return;
     }
-    if (w == 0) {
-        r9 = 0;
+    if (listState == 0) {
+        scrollAnchorIndex = 0;
     } else {
-        r9 = w->f9e * w->fa6 + (w->fa8 + w->fa2);
+        scrollAnchorIndex = listState->columnCount * listState->scrollRow + (listState->scrollColumn + listState->cursorColumn);
     }
-    r6 = Pad_GetHeld();
-    r7 = Pad_GetRepeat();
-    flags = Touch_GetFlags();
-    if (flags & 0xc) {
-        if (Touch_GetPos(&x11, &x10) != 0) {
-            r5 = HitRects_FindFilteredIndexAt((u8 *)a + 0x8c, x11, x10, 2);
-            spc = HitRects_FindAt((u8 *)a + 0x8c, x11, x10, 2);
-            if (r5 == 0) {
-                H = w->f9c;
-                r11 = w->f96 * r4 - 0x18;
-                sp8 = (r4 * r11) / H;
-                if (r9 >= H - r4) {
-                    v = r11 - sp8;
+    heldKeys = Pad_GetHeld();
+    repeatKeys = Pad_GetRepeat();
+    touchFlags = Touch_GetFlags();
+    if (touchFlags & 0xc) {
+        if (Touch_GetPos(&touchX, &touchY) != 0) {
+            scrollbarPartIndex = HitRects_FindFilteredIndexAt((u8 *)window + 0x8c, touchX, touchY, 2);
+            hitRectIndex = HitRects_FindAt((u8 *)window + 0x8c, touchX, touchY, 2);
+            if (scrollbarPartIndex == 0) {
+                totalRowCount = listState->rowCount;
+                scrollbarTrackHeight = listState->cellHeight * visibleRowCount - 0x18;
+                thumbHeight = (visibleRowCount * scrollbarTrackHeight) / totalRowCount;
+                if (scrollAnchorIndex >= totalRowCount - visibleRowCount) {
+                    thumbOffset = scrollbarTrackHeight - thumbHeight;
                 } else {
-                    v = (r9 * r11) / H;
+                    thumbOffset = (scrollAnchorIndex * scrollbarTrackHeight) / totalRowCount;
                 }
-                mid = v + sp8 / 2;
-                { s32 off = spc * 0x14; u8 *ba = (u8 *)&a->p90; e = *(s32 *)(ba + off); }
-                if (x10 - e > mid + sp8 / 2) {
-                    r6 = 0x400;
-                    r5 = 2;
-                } else if (x10 - e < mid - sp8 / 2) {
-                    r6 = 0x400;
-                    r5 = 1;
+                thumbCenter = thumbOffset + thumbHeight / 2;
+                { s32 hitRectByteOffset = hitRectIndex * 0x14; u8 *firstHitRectTopAddress = (u8 *)&window->firstHitRectTop; hitRectTop = *(s32 *)(firstHitRectTopAddress + hitRectByteOffset); }
+                if (touchY - hitRectTop > thumbCenter + thumbHeight / 2) {
+                    heldKeys = 0x400;
+                    scrollbarPartIndex = 2;
+                } else if (touchY - hitRectTop < thumbCenter - thumbHeight / 2) {
+                    heldKeys = 0x400;
+                    scrollbarPartIndex = 1;
                 }
             }
-            if (flags & 8) {
-                if (r5 == 1) {
-                    r7 |= 0x40;
-                } else if (r5 == 2) {
-                    r7 |= 0x80;
+            if (touchFlags & 8) {
+                if (scrollbarPartIndex == 1) {
+                    repeatKeys |= 0x40;
+                } else if (scrollbarPartIndex == 2) {
+                    repeatKeys |= 0x80;
                 }
             }
         }
     }
-    if (r7 & 0x40) {
-        if (r9 > 0) {
-            if (r6 & 0x400) {
-                r9 -= r4;
+    if (repeatKeys & 0x40) {
+        if (scrollAnchorIndex > 0) {
+            if (heldKeys & 0x400) {
+                scrollAnchorIndex -= visibleRowCount;
             } else {
-                r9 -= 1;
+                scrollAnchorIndex -= 1;
             }
-            if (r9 < 0) {
-                r9 = 0;
+            if (scrollAnchorIndex < 0) {
+                scrollAnchorIndex = 0;
             }
-            changed = 1;
+            scrollChanged = 1;
         }
-    } else if (r7 & 0x80) {
-        if (r9 + r4 < a->f1d6) {
-            if (r6 & 0x400) {
-                r9 += step;
+    } else if (repeatKeys & 0x80) {
+        if (scrollAnchorIndex + visibleRowCount < window->stringItemCount) {
+            if (heldKeys & 0x400) {
+                scrollAnchorIndex += pageScrollStep;
             } else {
-                r9 += 1;
+                scrollAnchorIndex += 1;
             }
-            if (r9 > a->f1d6 - r4) {
-                r9 = a->f1d6 - r4;
+            if (scrollAnchorIndex > window->stringItemCount - visibleRowCount) {
+                scrollAnchorIndex = window->stringItemCount - visibleRowCount;
             }
-            changed = 1;
+            scrollChanged = 1;
         }
     }
-    if (changed) {
-        UiList_SetScrollAndSelection(a->p3e4, r9, r9, 0);
+    if (scrollChanged) {
+        UiList_SetScrollAndSelection(window->stringListState, scrollAnchorIndex, scrollAnchorIndex, 0);
         Sound_PlayMenuEffect(8);
     }
 }
