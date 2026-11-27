@@ -7880,7 +7880,7 @@ src/main/Unit_IsFlagFiveSet.c:
     complete
     .text       start:0x020634ec end:0x02063508
 
-src/main/func_02063508.c:
+src/main/Unit_ResetEquipmentRecoveryUse.c:
     complete
     .text       start:0x02063508 end:0x02063524
 
@@ -7900,11 +7900,11 @@ src/main/Battle_CompareDestinationOffsetsByDistanceBand.c:
     complete
     .text       start:0x0205c594 end:0x0205c64c
 
-src/main/func_02063524.c:
+src/main/Unit_CanTriggerEquipmentRecovery.c:
     complete
     .text       start:0x02063524 end:0x02063574
 
-src/main/func_02063574.c:
+src/main/Unit_RecordEquipmentRecoveryUse.c:
     complete
     .text       start:0x02063574 end:0x020635a4
 
