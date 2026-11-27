@@ -1,0 +1,62 @@
+param	EfxNode_EvaluateCylindricalEmission|param:Curve_EvaluateVector|out	sampleOut	keep	The original call passes the sampled-vector destination in r0 and retains the sixteen-byte carrier with its unspecified fourth word.
+param	EfxNode_EvaluateCylindricalEmission|param:Curve_EvaluateVector|in	vectorCurveGroup	keep	The receiver evaluates three adjacent channel descriptors at this resource address.
+param	EfxNode_EvaluateCylindricalEmission|param:Curve_EvaluateVector|s	evaluationIndex	keep	The original passes the input arithmetic-shifted twelve bits as the vector evaluation index.
+param	EfxNode_EvaluateCylindricalEmission|param:Curve_EvaluateChannel|in	curveChannel	keep	The scalar evaluator receives the selected resource channel address through this operand.
+param	EfxNode_EvaluateCylindricalEmission|param:Curve_EvaluateChannel|s	evaluationIndex	keep	Every original scalar sample receives the same signed integer evaluation index.
+param	EfxNode_EvaluateCylindricalEmission|param:Vec3_AddTo|a	destinationVector	keep	Vec3_AddTo updates the first operand XYZ in place and leaves the fourth word untouched.
+param	EfxNode_EvaluateCylindricalEmission|param:Vec3_AddTo|b	sourceVector	keep	Vec3_AddTo reads this operand XYZ as the addend for the first operand.
+param	EfxNode_EvaluateCylindricalEmission|param:Mtx_BuildFromRotation|a	rotationVector	keep	The receiver reads three rotation words from this first operand.
+param	EfxNode_EvaluateCylindricalEmission|param:Mtx_BuildFromRotation|b	matrixOut	keep	The receiver writes the selected four-by-four rotation matrix through this second operand.
+param	EfxNode_EvaluateCylindricalEmission|param:Mtx_BuildFromRotation|c	rotationOrder	keep	The receiver selects one of six Euler rotation orders using this argument without a default write.
+param	EfxNode_EvaluateCylindricalEmission|param:Mtx_BuildBasisFromYDirection|a	matrixOut	keep	The receiver writes its full four-by-four basis matrix through this first operand.
+param	EfxNode_EvaluateCylindricalEmission|param:Mtx_BuildBasisFromYDirection|b	directionVector	keep	The receiver uses this vector as its Y basis direction while retaining zero-direction fallback.
+param	EfxNode_EvaluateCylindricalEmission|param:Mtx_BuildBasisFromYDirection|c	referenceVectorInOut	keep	The receiver reads this reference vector for cross products and writes back the computed reference with the original fourth-word accesses.
+param	EfxNode_EvaluateCylindricalEmission|param:Mtx_BuildBasisFromXDirection|a	matrixOut	keep	The receiver writes its full four-by-four basis matrix through this first operand.
+param	EfxNode_EvaluateCylindricalEmission|param:Mtx_BuildBasisFromXDirection|b	directionVector	keep	The receiver uses this vector as its X basis direction while retaining zero-direction fallback.
+param	EfxNode_EvaluateCylindricalEmission|param:Mtx_BuildBasisFromXDirection|c	referenceVectorInOut	keep	The receiver reads this reference vector for cross products and writes back the computed reference with the original fourth-word accesses.
+param	EfxNode_EvaluateCylindricalEmission|param:Vec3_NormalizeWithZeroW|a	vectorInOut	keep	The receiver normalizes the supplied XYZ in place and writes zero to the fourth word.
+param	EfxNode_EvaluateCylindricalEmission|param:Rand_NextBelow|a	upperBound	keep	The receiver scales its generated fraction by this signed bound while retaining zero and negative input behavior.
+param	EfxNode_EvaluateCylindricalEmission|param:Mtx_SetCurrent|a	matrix	keep	The receiver copies exactly sixty-four bytes from this matrix into current-transform storage.
+param	EfxNode_EvaluateCylindricalEmission|param:Mtx_TransformPoint|a	sourcePoint	keep	The receiver reads this point carrier before applying current-matrix XYZ and translation.
+param	EfxNode_EvaluateCylindricalEmission|param:Mtx_TransformPoint|b	pointOut	keep	The receiver writes the three transformed XYZ words through this destination without setting its fourth word.
+param	EfxNode_EvaluateCylindricalEmission|param:Vec3_MultiplyFx32InPlace|a	vectorInOut	keep	The receiver updates the supplied XYZ in place with signed fixed-point products.
+param	EfxNode_EvaluateCylindricalEmission|param:Vec3_MultiplyFx32InPlace|b	scaleFx12	keep	The receiver uses this signed factor in products rounded by 0x800 before shifting twelve bits.
+param	EfxNode_EvaluateCylindricalEmission|param:MTX_Concat44|a	firstMatrix	keep	MTX_Concat44 reads rows from this left matrix for its four-by-four product.
+param	EfxNode_EvaluateCylindricalEmission|param:MTX_Concat44|b	secondMatrix	keep	MTX_Concat44 reads columns from this right matrix and preserves destination-alias handling.
+param	EfxNode_EvaluateCylindricalEmission|param:MTX_Concat44|c	matrixOut	keep	MTX_Concat44 writes its complete matrix product through this third operand.
+param	EfxNode_EvaluateCylindricalEmission|param:MTX_ScaleApply44|a	sourceMatrix	keep	The receiver reads this source matrix and preserves its translation row in the result.
+param	EfxNode_EvaluateCylindricalEmission|param:MTX_ScaleApply44|b	matrixOut	keep	The receiver writes the scaled matrix through this second operand and supports the original in-place call.
+param	EfxNode_EvaluateCylindricalEmission|param:MTX_ScaleApply44|c	scaleXFx12	keep	The receiver scales its X matrix row with this signed factor using twelve-bit fractional products.
+param	EfxNode_EvaluateCylindricalEmission|param:MTX_ScaleApply44|d	scaleYFx12	keep	The receiver scales its Y matrix row with this signed factor using twelve-bit fractional products.
+param	EfxNode_EvaluateCylindricalEmission|param:MTX_ScaleApply44|e	scaleZFx12	keep	The receiver scales its Z matrix row with this signed factor using twelve-bit fractional products.
+param	EfxNode_EvaluateCylindricalEmission|param:EfxNodeResource_ApplyAttachmentTransform|o	node	keep	The receiver reads the node resource and key before adjusting the node emission-position XYZ through the original attachment cases.
+type	EfxNode_EvaluateCylindricalEmission|type|V16	EfxCylindricalEmissionVectorCarrier	keep	The private sixteen-byte carrier holds sampled XYZ without asserting a meaning for the original unspecified fourth word.
+field	EfxNode_EvaluateCylindricalEmission|field:M64.w|w	matrixWords	keep	The entire sixteen-word member is the four-by-four matrix written by the receivers and copied into node plus 0x2c.
+type	EfxNode_EvaluateCylindricalEmission|type|M64	EfxCylindricalEmissionMatrix44	keep	The private sixty-four-byte carrier is used by four-by-four matrix routines and the complete node-matrix copy.
+field	EfxNode_EvaluateCylindricalEmission|field:Q.f251|f251	rotationOrder	keep	The original byte at resource plus 0x251 is passed as the rotation-order selector.
+field	EfxNode_EvaluateCylindricalEmission|field:Q.f264_b|f264_b	directionMatrixMode	keep	The original two-bit selector chooses replacement rotation or either matrix composition path and preserves the raw fourth case.
+field	EfxNode_EvaluateCylindricalEmission|field:Q.f264_c|f264_c	radialSamplingMode	keep	Only selector zero replaces the radial sample with Rand_NextBelow while the other values preserve it.
+field	EfxNode_EvaluateCylindricalEmission|field:Q.f264_d|f264_d	positionBasisMode	keep	Only selector three concatenates the Y-direction basis into the position matrix.
+field	EfxNode_EvaluateCylindricalEmission|field:Q.f265_f|f265_f	normalizeTransformedDirection	keep	The original bit selects transforming unit X then normalizing and scaling instead of directly transforming the scaled X seed.
+field	EfxNode_EvaluateCylindricalEmission|field:Q.f265_d|f265_d	axialSamplingMode	keep	The original cases choose random axial offset minus signed half-range or full range or no subtraction while case three preserves the sample.
+type	EfxNode_EvaluateCylindricalEmission|type|Q	EfxCylindricalEmissionResourcePrefixView	keep	This partial resource view preserves the original byte and bit-field widths while later curve descriptors remain accessed beyond the declared prefix.
+field	EfxNode_EvaluateCylindricalEmission|field:G.f1f2_f|f1f2_f	useInstanceRotationOffset	keep	Original instance bit eleven gates adding the XYZ rotation offset at instance plus 0x1a4.
+type	EfxNode_EvaluateCylindricalEmission|type|G	EfxCylindricalEmissionInstanceFlagView	keep	This sparse instance view exposes the rotation-offset enable bit without interpreting its remaining flag bits.
+field	EfxNode_EvaluateCylindricalEmission|field:W.b4|b4	compositionMatrix	keep	This whole matrix is reused for basis and sampled rotations before the original concatenations.
+field	EfxNode_EvaluateCylindricalEmission|field:W.b44|b44	emissionMatrix	keep	This matrix first transforms the cylindrical position seed and is then retained or recomposed for the position-delta stage.
+field	EfxNode_EvaluateCylindricalEmission|field:W.v84|v84	positionOffsetSample	keep	The curve sample from resource plus 0x70 is added to emission-position XYZ while its fourth word remains unclassified.
+field	EfxNode_EvaluateCylindricalEmission|field:W.v94|v94	scaleSample	keep	The original sample at resource plus 0x2f0 supplies the X and Y and Z scale factors without classifying its fourth word.
+field	EfxNode_EvaluateCylindricalEmission|field:W.va4|va4	vectorWorkspace	keep	This four-word scratch member is reused for Y rotation and cylindrical position and X direction seeds with its fourth word left unwritten.
+field	EfxNode_EvaluateCylindricalEmission|field:W.vb4|vb4	directionRotationSample	keep	The resource plus 0xa4 sample receives the optional instance rotation offset before direction-matrix construction.
+field	EfxNode_EvaluateCylindricalEmission|field:W.vc4|vc4	positionRotationSample	keep	The resource plus 0x2bc sample builds the initial scaled position rotation matrix.
+type	EfxNode_EvaluateCylindricalEmission|type|W	EfxCylindricalEmissionWorkspace	keep	This workspace holds two complete matrices and five sixteen-byte carriers with the original mixed and partial-initialization behavior.
+param	EfxNode_EvaluateCylindricalEmission|param:EfxNode_EvaluateCylindricalEmission|o	node	keep	The original node pointer supplies the resource at plus 0xec and receives the matrix and emission-position and position-delta XYZ.
+param	EfxNode_EvaluateCylindricalEmission|param:EfxNode_EvaluateCylindricalEmission|a	emissionInputFx12	keep	The original second argument is arithmetic-shifted twelve bits before the curve samples.
+local	EfxNode_EvaluateCylindricalEmission|local:EfxNode_EvaluateCylindricalEmission:line43|w	workspace	keep	This automatic record contains the matrices and sample carriers used throughout cylindrical emission.
+local	EfxNode_EvaluateCylindricalEmission|local:EfxNode_EvaluateCylindricalEmission:line44|q	nodeResource	keep	The original loads this pointer from node plus 0xec before its curve and packed-selector reads.
+local	EfxNode_EvaluateCylindricalEmission|local:EfxNode_EvaluateCylindricalEmission:line45|r10	positionDeltaScaleFx12	keep	The resource plus 0x60 sample scales normalized position-delta XYZ or directly seeds its transformed X component.
+local	EfxNode_EvaluateCylindricalEmission|local:EfxNode_EvaluateCylindricalEmission:line46|r11	baseRadialOffset	keep	The resource plus 0x27c sample is the base term added to the radial X seed.
+local	EfxNode_EvaluateCylindricalEmission|local:EfxNode_EvaluateCylindricalEmission:line47|r5	radialOffset	keep	The resource plus 0x28c sample is randomized only in mode zero before being added to the base radial seed.
+local	EfxNode_EvaluateCylindricalEmission|local:EfxNode_EvaluateCylindricalEmission:line48|r6	yRotationRandomRange	keep	The resource plus 0x29c sample bounds the random Y rotation and its signed half-range subtraction.
+local	EfxNode_EvaluateCylindricalEmission|local:EfxNode_EvaluateCylindricalEmission:line49|r7	axialOffset	keep	The resource plus 0x2ac sample is randomized according to its mode before becoming the local position Y component.
+local	EfxNode_EvaluateCylindricalEmission|local:EfxNode_EvaluateCylindricalEmission:line50|s	evaluationIndex	keep	This signed local retains the input shifted right twelve bits and is forwarded to every curve evaluator.

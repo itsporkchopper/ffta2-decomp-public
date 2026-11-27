@@ -1,0 +1,55 @@
+param	EfxNode_EvaluatePlanarRadialEmission|param:Curve_EvaluateVector|out	sampleOut	keep	The original physical output argument receives sixteen bytes from the vector evaluator while the fourth word remains unspecified.
+param	EfxNode_EvaluatePlanarRadialEmission|param:Curve_EvaluateVector|in	vectorCurveGroup	keep	The original pointer selects the adjacent three-channel vector descriptors used by the evaluator.
+param	EfxNode_EvaluatePlanarRadialEmission|param:Curve_EvaluateVector|s	evaluationIndex	keep	The original passes its arithmetic twelve-bit-shifted input as the vector evaluation index.
+param	EfxNode_EvaluatePlanarRadialEmission|param:Curve_EvaluateChannel|in	channel	keep	The original pointer selects the scalar resource channel whose value is sampled.
+param	EfxNode_EvaluatePlanarRadialEmission|param:Curve_EvaluateChannel|s	evaluationIndex	keep	The original passes the same whole input value as the scalar channel evaluation index.
+param	EfxNode_EvaluatePlanarRadialEmission|param:Vec3_AddTo|a	destination	keep	The receiver adds three signed source components into this first vector operand.
+param	EfxNode_EvaluatePlanarRadialEmission|param:Vec3_AddTo|b	addend	keep	The receiver reads three signed components from this addend without changing the fourth destination word.
+param	EfxNode_EvaluatePlanarRadialEmission|param:Mtx_BuildFromRotation|a	rotationVector	keep	The receiver reads the first three rotation components from this carrier and leaves its fourth word unclassified.
+param	EfxNode_EvaluatePlanarRadialEmission|param:Mtx_BuildFromRotation|b	destinationMatrix	keep	The receiver writes the selected rotation matrix through this output argument.
+param	EfxNode_EvaluatePlanarRadialEmission|param:Mtx_BuildFromRotation|c	rotationOrder	keep	The receiver routes this selector through its six original axis-order cases with no added default initialization.
+param	EfxNode_EvaluatePlanarRadialEmission|param:Mtx_BuildBasisFromYDirection|a	destinationMatrix	keep	The original Y-direction basis receiver writes the complete four-by-four output matrix through this argument.
+param	EfxNode_EvaluatePlanarRadialEmission|param:Mtx_BuildBasisFromYDirection|b	direction	keep	The original Y-direction basis receiver uses this second vector as its direction while retaining its zero-vector fallback.
+param	EfxNode_EvaluatePlanarRadialEmission|param:Mtx_BuildBasisFromYDirection|c	referenceVectorInOut	keep	The Y-direction basis receiver reads and updates this reference carrier including its original fourth-word accesses.
+param	EfxNode_EvaluatePlanarRadialEmission|param:Mtx_BuildBasisFromXDirection|a	destinationMatrix	keep	The original X-direction basis receiver writes the complete four-by-four output matrix through this argument.
+param	EfxNode_EvaluatePlanarRadialEmission|param:Mtx_BuildBasisFromXDirection|b	direction	keep	The original X-direction basis receiver uses this second vector as its direction while retaining its zero-vector fallback.
+param	EfxNode_EvaluatePlanarRadialEmission|param:Mtx_BuildBasisFromXDirection|c	referenceVectorInOut	keep	The X-direction basis receiver reads and updates this reference carrier including its original fourth-word accesses.
+param	EfxNode_EvaluatePlanarRadialEmission|param:Vec3_NormalizeWithZeroW|a	vector	keep	The receiver normalizes this vector XYZ in place and explicitly stores zero into its fourth word.
+param	EfxNode_EvaluatePlanarRadialEmission|param:Rand_NextBelow|a	bound	keep	The exact overlay-zero RNG returns zero for a zero bound and otherwise multiplies its generated fraction by this signed operand.
+param	EfxNode_EvaluatePlanarRadialEmission|param:Mtx_SetCurrent|a	matrix	keep	The receiver copies exactly 0x40 bytes from this matrix into the current transform storage.
+param	EfxNode_EvaluatePlanarRadialEmission|param:Mtx_TransformPoint|a	sourcePoint	keep	The receiver reads the source point carrier and applies the current matrix to its XYZ components.
+param	EfxNode_EvaluatePlanarRadialEmission|param:Mtx_TransformPoint|b	destinationPoint	keep	The receiver stores only the three transformed coordinates through this output argument.
+param	EfxNode_EvaluatePlanarRadialEmission|param:Vec3_MultiplyFx32InPlace|a	vector	keep	The receiver updates the first three vector components through this in-place argument.
+param	EfxNode_EvaluatePlanarRadialEmission|param:Vec3_MultiplyFx32InPlace|b	factorFx12	keep	The receiver uses this signed Fx12 factor in rounded three-component products shifted by twelve.
+param	EfxNode_EvaluatePlanarRadialEmission|param:MTX_Concat44|a	leftMatrix	keep	The original concatenation multiplies rows from this first matrix by columns from the second matrix.
+param	EfxNode_EvaluatePlanarRadialEmission|param:MTX_Concat44|b	rightMatrix	keep	The original concatenation reads this second matrix and retains its temporary output path when the destination aliases it.
+param	EfxNode_EvaluatePlanarRadialEmission|param:MTX_Concat44|c	destinationMatrix	keep	The concatenation receiver writes the complete four-by-four product through this output argument.
+param	EfxNode_EvaluatePlanarRadialEmission|param:MTX_ScaleApply44|a	sourceMatrix	keep	The scale receiver reads the original four-by-four source matrix through this operand.
+param	EfxNode_EvaluatePlanarRadialEmission|param:MTX_ScaleApply44|b	destinationMatrix	keep	The scale receiver writes this destination and retains the source translation row on the original nonalias path.
+param	EfxNode_EvaluatePlanarRadialEmission|param:MTX_ScaleApply44|c	scaleXFx12	keep	The receiver multiplies matrix words zero through three by this signed scale before shifting each product by twelve.
+param	EfxNode_EvaluatePlanarRadialEmission|param:MTX_ScaleApply44|d	scaleYFx12	keep	The receiver multiplies matrix words four through seven by this signed scale before shifting each product by twelve.
+param	EfxNode_EvaluatePlanarRadialEmission|param:MTX_ScaleApply44|e	scaleZFx12	keep	The receiver multiplies matrix words eight through eleven by this signed scale before shifting each product by twelve.
+param	EfxNode_EvaluatePlanarRadialEmission|param:EfxNodeResource_ApplyAttachmentTransform|o	node	keep	The original attachment receiver reads this node resource and key and adjusts its emission position in the selected transform modes.
+type	EfxNode_EvaluatePlanarRadialEmission|type|V16	PlanarEmissionVectorCarrier	keep	This declared sixteen-byte carrier retains the complete vector return while its fourth word remains unspecified.
+type	EfxNode_EvaluatePlanarRadialEmission|type|M64	PlanarEmissionMatrix44	keep	This declared sixteen-word matrix is consumed by four-by-four operations and copied for exactly sixty-four bytes.
+field	EfxNode_EvaluatePlanarRadialEmission|field:Q.f251|f251	rotationOrder	keep	The original resource byte selects the rotation order supplied to each rotation-matrix receiver.
+field	EfxNode_EvaluatePlanarRadialEmission|field:Q.f265_f|f265_f	normalizeEmissionDirection	keep	The original bit selects transformed-unit-X normalization and signed scaling instead of direct transformation of the sampled X value.
+type	EfxNode_EvaluatePlanarRadialEmission|type|Q	PlanarRadialEmissionResourcePrefixView	keep	This resource prefix retains its exact packed widths while the later curve descriptors stay addressed beyond its declared range.
+field	EfxNode_EvaluatePlanarRadialEmission|field:G.f1f2_f|f1f2_f	useInstanceRotationOffset	keep	The original instance bit eleven gates addition of the three rotation-offset words at instance plus 0x1a4.
+type	EfxNode_EvaluatePlanarRadialEmission|type|G	PlanarEmissionInstanceRotationView	keep	This sparse instance view exposes the original rotation-offset gate and retains the unclassified low eleven bits.
+field	EfxNode_EvaluatePlanarRadialEmission|field:W.b4|b4	compositionMatrix	keep	This complete matrix workspace is reused for direction bases and rotation matrices before the original concatenations.
+field	EfxNode_EvaluatePlanarRadialEmission|field:W.b44|b44	emissionTransformMatrix	keep	This complete matrix transforms the position seed and is later retained or recomposed for the node transform copy.
+field	EfxNode_EvaluatePlanarRadialEmission|field:W.v84|v84	emissionPositionOffsetSample	keep	The original vector sample at resource plus 0x70 supplies the XYZ offset added to the node emission position.
+field	EfxNode_EvaluatePlanarRadialEmission|field:W.v94|v94	planarScaleSample	keep	The original scale sample supplies X and Z while its Y word is explicitly replaced with 0x1000 before matrix scaling.
+field	EfxNode_EvaluatePlanarRadialEmission|field:W.vb4|vb4	emissionRotationSample	keep	The original resource-plus-0xa4 sample optionally receives the instance rotation offset before the direction matrix is constructed.
+field	EfxNode_EvaluatePlanarRadialEmission|field:W.vc4|vc4	radialRotationSample	keep	The original resource-plus-0x2ac sample constructs the rotation used for the radial position seed.
+type	EfxNode_EvaluatePlanarRadialEmission|type|W	PlanarRadialEmissionWorkspace	keep	This exact workspace retains both matrices and the original vector carriers while leaving the mixed scratch vector unchanged.
+param	EfxNode_EvaluatePlanarRadialEmission|param:EfxNode_EvaluatePlanarRadialEmission|o	node	keep	The original node argument supplies its resource and receives the matrix at 0x2c and XYZ outputs at 0x6c and 0x7c.
+param	EfxNode_EvaluatePlanarRadialEmission|param:EfxNode_EvaluatePlanarRadialEmission|a	evaluationInputFx12	keep	The original signed second argument is arithmetic-shifted by twelve before every curve evaluation.
+local	EfxNode_EvaluatePlanarRadialEmission|local:EfxNode_EvaluatePlanarRadialEmission:line43|w	emissionWorkspace	keep	This local contains the original automatic matrices and curve carriers used through the complete emission operation.
+local	EfxNode_EvaluatePlanarRadialEmission|local:EfxNode_EvaluatePlanarRadialEmission:line44|q	nodeResource	keep	This local retains the node resource pointer read from offset 0xec for all mode and curve accesses.
+local	EfxNode_EvaluatePlanarRadialEmission|local:EfxNode_EvaluatePlanarRadialEmission:line45|r5	directionScaleFx12	keep	This signed channel sample scales normalized output or supplies the X seed of the direct transformed position-delta path.
+local	EfxNode_EvaluatePlanarRadialEmission|local:EfxNode_EvaluatePlanarRadialEmission:line46|r6	radialOffsetFx12	keep	This signed radial sample is randomized only for mode zero before it is added to the base X seed.
+local	EfxNode_EvaluatePlanarRadialEmission|local:EfxNode_EvaluatePlanarRadialEmission:line47|r7	yRotationVariationRange	keep	This signed sample is the random Y-rotation bound and retains the original signed half-range subtraction.
+local	EfxNode_EvaluatePlanarRadialEmission|local:EfxNode_EvaluatePlanarRadialEmission:line48|r10	baseRadialOffsetFx12	keep	This signed sample is the base radial X term added before the position transform.
+local	EfxNode_EvaluatePlanarRadialEmission|local:EfxNode_EvaluatePlanarRadialEmission:line49|s	evaluationIndex	keep	This local retains the arithmetic twelve-bit-shifted input passed unchanged to each evaluator.

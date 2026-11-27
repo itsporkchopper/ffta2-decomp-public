@@ -1,0 +1,40 @@
+field	EfxAux_DrawSpriteFrame|field:Info.a|a	textureAddress	keep	The original texture helper copies resource offset 0xb8 here and the explicit OV000 primitive packs that address shifted right by three.
+field	EfxAux_DrawSpriteFrame|field:Info.b|b	paletteAddress	keep	The original helper copies resource offset 0xbc here and the primitive shifts it into the palette-base parameter.
+field	EfxAux_DrawSpriteFrame|field:Info.c|c	textureFormat	keep	The original helper narrows resource offset 0xc4 to this byte before it drives texture format and palette alignment.
+field	EfxAux_DrawSpriteFrame|field:Info.x|x	textureWidthShift	keep	The upload producer stores the texture-width exponent here and the original draw code uses it for U shifts and width-code subtraction.
+field	EfxAux_DrawSpriteFrame|field:Info.y|y	textureHeightShift	keep	The upload producer stores the texture-height exponent here and the original draw code uses it for V shifts and height-code subtraction.
+type	EfxAux_DrawSpriteFrame|type|Info	EfxAuxSpriteTextureInfo	keep	This declared twelve-byte result contains the two addresses and three consumed metadata bytes while retaining its trailing byte.
+field	EfxAux_DrawSpriteFrame|field:Big.f0|f0	polygonMode	keep	The original zero word is shifted by four into polygon attributes by the qualified primitive receiver.
+field	EfxAux_DrawSpriteFrame|field:Big.f4|f4	polygonAlpha	keep	The original modulated alpha is byte-stored here and the primitive applies its threshold clamp and polygon-alpha packing.
+field	EfxAux_DrawSpriteFrame|field:Big.fc|fc	textureFormat	keep	The original zero-extended format byte reaches this word before the primitive shifts it into texture-image format bits.
+field	EfxAux_DrawSpriteFrame|field:Big.f14|f14	textureWidthCode	keep	The original width exponent minus three reaches the primitive texture-width code bits through this word.
+field	EfxAux_DrawSpriteFrame|field:Big.f18|f18	textureHeightCode	keep	The original height exponent minus three reaches the primitive texture-height code bits through this word.
+field	EfxAux_DrawSpriteFrame|field:Big.f28|f28	textureAddress	keep	The primitive reads this original texture-address word and encodes it after a three-bit right shift.
+field	EfxAux_DrawSpriteFrame|field:Big.f2c|f2c	paletteFormat	keep	The primitive compares this copied format word against two when choosing palette-address alignment.
+field	EfxAux_DrawSpriteFrame|field:Big.f30|f30	paletteAddress	keep	The primitive reads this original palette-address word for its format-dependent base shift.
+type	EfxAux_DrawSpriteFrame|type|Big	EfxAuxTexturedPrimitiveMaterialView	keep	This private material view matches the primitive field offsets while retaining the original unwritten gap and raw control words.
+type	EfxAux_DrawSpriteFrame|type|V3	EfxAuxVertexPositionS16	keep	This six-byte record holds the original three narrowed frame coordinates passed unchanged to the primitive.
+field	EfxAux_DrawSpriteFrame|field:E3.a|a	coordinateComponent	keep	The original biases this six-byte stride view separately to X Y and Z so its first halfword is a selected component rather than one fixed axis.
+type	EfxAux_DrawSpriteFrame|type|E3	EfxAuxCoordinateHalfwordStrideView	keep	This private six-byte stride view retains the other two halfwords while addressing one selected coordinate component.
+field	EfxAux_DrawSpriteFrame|field:M3.a|a	textureU	keep	The original stores frame U values shifted by the texture-width exponent into the first word at each twelve-byte stride.
+field	EfxAux_DrawSpriteFrame|field:M3.b|b	textureV	keep	The original stores frame V values shifted by the texture-height exponent into the second word at each twelve-byte stride.
+type	EfxAux_DrawSpriteFrame|type|M3	EfxAuxTextureCoordinateStrideView	keep	This private twelve-byte stride carrier supplies U and V while retaining its unwritten third word.
+type	EfxAux_DrawSpriteFrame|type|Col	EfxAuxModulatedRgbaBytes	keep	This four-byte local result retains the RGB and alpha values returned by the original component-wise color multiplier.
+type	EfxAux_DrawSpriteFrame|type|P16	EfxAuxSpriteFrameVertexView	keep	This sixteen-byte frame prefix exposes the three coordinate words narrowed into each output vertex while leaving its fourth word unclassified.
+field	EfxAux_DrawSpriteFrame|field:S.f38|f38	transformMatrixAddress	keep	The original caller stores its matrix address here and the qualified primitive copies sixty-four bytes from that address.
+field	EfxAux_DrawSpriteFrame|field:S.f40|f40	frameIndex	keep	The original LDRH supplies this frame index in physical r1 to the frame lookup.
+field	EfxAux_DrawSpriteFrame|field:S.f44|f44	depthSortOffset	keep	The original word reaches the primitive sort argument which is subtracted from position-test Z before command insertion.
+field	EfxAux_DrawSpriteFrame|field:S.f50|f50	alphaScaleByteAddress	keep	The original address reaches the primitive optional byte read used to multiply polygon alpha before division by thirty-one.
+type	EfxAux_DrawSpriteFrame|type|S	EfxAuxSpriteDrawParameterView	keep	This private render-parameter view preserves the original color bytes gaps and raw word around its proven frame transform and receiver inputs.
+param	EfxAux_DrawSpriteFrame|param:EfxAux_DrawSpriteFrame|a	spriteResource	keep	The original address-valued resource selects the frame record and its associated texture metadata.
+param	EfxAux_DrawSpriteFrame|param:EfxAux_DrawSpriteFrame|s	renderParameters	keep	This original pointer supplies the frame index color modulation matrix address and primitive arguments.
+param	EfxAux_DrawSpriteFrame|param:EfxAux_DrawSpriteFrame|unused	frameIndexMode	keep	The original preserves incoming physical r2 into the frame lookup mode despite the two-formal C declaration and the sole caller explicitly supplies zero.
+param	EfxAux_DrawSpriteFrame|param:EfxAux_DrawSpriteFrame|flag	useTilePlaybackAlpha	keep	The original nonzero path uses the tile-indexed playback alpha byte while the zero path uses the shared playback alpha byte.
+local	EfxAux_DrawSpriteFrame|local:EfxAux_DrawSpriteFrame:line56|info	textureInfo	keep	This local receives the frame-selected texture metadata before material and texture-coordinate construction.
+local	EfxAux_DrawSpriteFrame|local:EfxAux_DrawSpriteFrame:line57|big	primitiveMaterial	keep	This local holds the exact original material fields supplied to the qualified four-vertex primitive.
+local	EfxAux_DrawSpriteFrame|local:EfxAux_DrawSpriteFrame:line58|v	vertexPositions	keep	The original fills all four XYZ records through halfword stores before passing this vertex buffer to the primitive.
+local	EfxAux_DrawSpriteFrame|local:EfxAux_DrawSpriteFrame:line59|m	textureCoordinates	keep	The original fills four U and V pairs at twelve-byte strides while retaining each unwritten third word.
+local	EfxAux_DrawSpriteFrame|local:EfxAux_DrawSpriteFrame:line60|col	modulatedColor	keep	This local holds the component-wise frame and caller color product used for alpha rejection and packed RGB.
+local	EfxAux_DrawSpriteFrame|local:EfxAux_DrawSpriteFrame:line61|i	vertexIndex	keep	The original signed loop counter visits four frame coordinate records and six-byte output records.
+local	EfxAux_DrawSpriteFrame|local:EfxAux_DrawSpriteFrame:line62|p	frameRecord	keep	This local receives the frame lookup result and the original returns before any access when it is null.
+local	EfxAux_DrawSpriteFrame|local:EfxAux_DrawSpriteFrame:line63|r5	polygonId	keep	This local retains Graphics_AdvancePolygonId output for the primitive polygon-ID argument.
