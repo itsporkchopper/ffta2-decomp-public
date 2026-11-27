@@ -1,0 +1,15 @@
+field	EfxCommand_ActivateScheduledNode|field:A.f0|f0	commandEntryId	keep	The original loads entry byte zero as the node command-entry ID and also shifts it into the optional transform compound key.
+field	EfxCommand_ActivateScheduledNode|field:A.f2|f2	nodeLifetimeMode	keep	The original zero byte selects end minus start as emission lifetime while every nonzero value passes zero without identifying a broader lifetime policy.
+field	EfxCommand_ActivateScheduledNode|field:A.f8|f8	startTick	keep	The original signed start word gates activation against playback time shifted right twelve and is subtracted from the timing arguments.
+field	EfxCommand_ActivateScheduledNode|field:A.fc|fc	endTick	keep	The original endpoint word minus the start word is passed as emission lifetime only in the zero-mode branch.
+field	EfxCommand_ActivateScheduledNode|field:A.f10|f10	nodeResourceId	keep	The original node-resource halfword guards activation and indexes the current node-resource pointer table.
+field	EfxCommand_ActivateScheduledNode|field:A.f12|f12	elementResourceId	keep	The original element-resource halfword reaches the activation receiver that indexes the element-resource pointer table.
+field	EfxCommand_ActivateScheduledNode|field:A.f14|f14	useEntryTransformKey	keep	The original low bit gates transform-tree setup and combining command-entry ID shifted eight with the signed serial.
+type	EfxCommand_ActivateScheduledNode|type|A	EfxScheduledNodeActivationEntryView	keep	The private entry prefix retains the original byte, signed timing word, halfword and low-bit widths with all skipped storage unchanged.
+field	EfxCommand_ActivateScheduledNode|field:B.f4|f4	commandSerial	keep	The original initializer stores the serial at command offset four and this routine reads it signed to form the node compound key.
+field	EfxCommand_ActivateScheduledNode|field:B.f8|f8	playbackTimeFx12	keep	The original playback step adds its fixed-point increment to this word and activation subtracts start tick shifted twelve.
+type	EfxCommand_ActivateScheduledNode|type|B	EfxScheduledNodePlaybackContextPrefix	keep	The twelve-byte private command prefix exposes only the original signed halfword serial and fixed-point playback word with its gaps retained.
+field	EfxCommand_ActivateScheduledNode|field|p	resourcePointers	keep	The original dereferences the current node-resource slot then its first word to obtain the resource-pointer array indexed by node ID.
+param	EfxCommand_ActivateScheduledNode|param:EfxCommand_ActivateScheduledNode|a	commandEntry	keep	The original scheduled-entry dispatcher passes the resource entry supplying the activation IDs, times and transform-key bit.
+param	EfxCommand_ActivateScheduledNode|param:EfxCommand_ActivateScheduledNode|b	command	keep	The original scheduled-entry dispatcher passes the playback command supplying the signed serial and fixed-point time.
+local	EfxCommand_ActivateScheduledNode|local:EfxCommand_ActivateScheduledNode:line22|r	nodeCompoundKey	keep	The original local preserves the sign-extended command serial optionally ORed with entry ID shifted eight before node activation.

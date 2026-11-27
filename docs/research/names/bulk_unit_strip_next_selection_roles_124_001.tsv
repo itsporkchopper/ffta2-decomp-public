@@ -1,0 +1,2 @@
+func	func_0206c370	ScriptBuiltin_GetNextUnmarkedUnitStripUnit	keep	The original opcode 0x192 wrapper stores the scanner unit-or-zero return at VM+0x208 and separately returns native status 2.
+func	func_020add1c	MenuGraphics_FindNextUnmarkedUnitStripUnit	keep	The original initializer collects the unit-strip list and the scanner searches after the selected unit then wraps for clear entry bit zero in modes one and two while retaining the additional mode-two predicate with unresolved overlay routing and the zero fallback.

@@ -1,0 +1,13 @@
+type	EfxTransform_UpdateCurves|type|V	EfxTransformCurveVectorCarrier	keep	The original copies complete sixteen-byte curve carriers while only XYZ acquire defined vector roles through its arithmetic receivers.
+type	EfxTransform_UpdateCurves|type|K	EfxTransformCurveResourceView	keep	This private resource projection exposes the original orientation byte and position offset and limit halfwords while leaving its skipped intervals raw.
+field	EfxTransform_UpdateCurves|field:K.b9f|b9f	orientationMode	keep	The original nonzero byte enables position-history tracking and the same resource byte selects orientation paths in EfxTransform_BuildMatrices.
+field	EfxTransform_UpdateCurves|field:K.ha2|ha2	curvePositionOffset	keep	The original subtracts this unsigned halfword from the whole fixed-point curve position before evaluating its channels.
+field	EfxTransform_UpdateCurves|field:K.ha4|ha4	curvePositionLimit	keep	The original compares the adjusted position unsigned with this halfword and returns zero only above a nonzero limit.
+type	EfxTransform_UpdateCurves|type|O	EfxTransformCurveStateView	keep	This private transform projection preserves the original vector carriers, curve progress and basis-reference words without classifying its retained gaps.
+field	EfxTransform_UpdateCurves|field:O.d0|d0	basisReferenceX	keep	The original initializes this X word to zero and matrix construction passes its containing carrier as the mutable basis-reference vector.
+field	EfxTransform_UpdateCurves|field:O.d4|d4	basisReferenceY	keep	The original initializes this Y word to 0x1000 and matrix construction passes its containing carrier as the mutable basis-reference vector.
+field	EfxTransform_UpdateCurves|field:O.d8|d8	basisReferenceZ	keep	The original initializes this Z word to zero and matrix construction passes its containing carrier as the mutable basis-reference vector.
+param	EfxTransform_UpdateCurves|param:Curve_EvaluateVector|out	vectorOut	keep	The original vector evaluator saves physical r0 as the destination for its sixteen-byte returned carrier without classifying the fourth word.
+param	EfxTransform_UpdateCurves|param:Curve_EvaluateVector|k	descriptor	keep	The original vector evaluator reads its component channels and controls through physical r1 supplied by this descriptor argument.
+param	EfxTransform_UpdateCurves|param:Curve_EvaluateVector|n	curvePosition	keep	The original vector evaluator forwards the signed physical r2 value as the evaluation position of its selected component tracks.
+param	EfxTransform_UpdateCurves|param:EfxTransform_UpdateCurves|delta	positionDeltaFx12	keep	The original adds this signed increment to the curve clock, clears the sign bit and shifts right twelve bits before subtracting the resource offset.

@@ -1,0 +1,24 @@
+field	EfxElement_InitializeMesh|field:P.a|a	firstTextureParameterOffset	keep	Original stores at element+0x254+i*8 are added to the first evaluated component texture parameter by the draw routine.
+field	EfxElement_InitializeMesh|field:P.b|b	secondTextureParameterOffset	keep	Original stores at element+0x258+i*8 are added to the second evaluated component texture parameter by the draw routine.
+type	EfxElement_InitializeMesh|type|P	EfxMeshComponentTextureParameterOffsetPair	keep	The declared pair contains exactly two signed words used as additive component texture parameters without assigning fixed UV units.
+field	EfxElement_InitializeMesh|field:X.b4|b4	useSelectedMeshForComponents	keep	Original resource+0x4d0 bit four gates initialization of the selected mesh index and the drawing path uses that same bit for component mesh lookup.
+field	EfxElement_InitializeMesh|field:X.f4d1|f4d1	meshSelectionRandomBound	keep	Original LDRB at resource+0x4d1 supplies the random mesh bound with the existing zero-or-one shortcut and unchecked lookup preserved.
+type	EfxElement_InitializeMesh|type|X	EfxMeshInitializationSelectionView	keep	This private resource view declares only the selection bit and unsigned bound beyond its retained opaque prefix.
+field	EfxElement_InitializeMesh|field:O.d|d	elementResource	keep	Original common initialization stores the node element-resource pointer at element+0x10 before this routine reads its parameter and selection data.
+field	EfxElement_InitializeMesh|field:O.f250|f250	meshResourceIndex	keep	Original stores at element+0x250 hold the randomized or fallback mesh index later used for mesh-table and interpolation lookup.
+field	EfxElement_InitializeMesh|field:O.p|p	componentTextureParameterOffsets	keep	The declared array is exactly two eight-byte offset pairs initialized here while the draw routine retains its wider four-component projection.
+type	EfxElement_InitializeMesh|type|O	EfxMeshInitializationAccessView	keep	This private access view retains the resource pointer and mesh-index word followed by exactly two declared parameter pairs.
+param	EfxElement_InitializeMesh|param:EfxElement_InitializeCommonState|o	element	keep	Original r0 receives the element that common initialization populates before mesh-specific setup.
+param	EfxElement_InitializeMesh|param:EfxElement_InitializeCommonState|a	emittingNode	keep	Original common initialization reads incoming r1 as the emitting node and copies its resource pointers and emission state.
+param	EfxElement_InitializeMesh|param:EfxElement_InitializeCommonState|b	emissionInputFx12	keep	Original common initialization forwards incoming r2 to the resource lifetime channel evaluator as its fixed-point input.
+param	EfxElement_InitializeMesh|param:EfxElement_UpdateMeshCurvesAndTransform|o	element	keep	The original updater receives this element and writes evaluated mesh position, color, rotation, scale and matrix state.
+param	EfxElement_InitializeMesh|param:Rand_NextBelow|a	rangeLimit	keep	Original OV000 code multiplies the random sample by this signed range input while retaining the zero shortcut.
+param	EfxElement_InitializeMesh|param:Rand_NextBelowForEffects|n	rangeLimit	keep	Original effect RNG entry uses the same shared state and scales its sample by this signed range input.
+param	EfxElement_InitializeMesh|param:EfxElement_InitializeMesh|o	element	keep	Original incoming r0 is the element passed through common setup and then populated with mesh parameters and selection state.
+param	EfxElement_InitializeMesh|param:EfxElement_InitializeMesh|a	emittingNode	keep	Original incoming r1 is forwarded unchanged to common setup as the emitting node.
+param	EfxElement_InitializeMesh|param:EfxElement_InitializeMesh|b	emissionInputFx12	keep	Original incoming r2 is forwarded unchanged to common setup as its fixed-point emission evaluation input.
+local	EfxElement_InitializeMesh|local:EfxElement_InitializeMesh:line15|pb	secondTextureParameterBoundBase	keep	Original resource+0x200 is the base of second parameter bounds read at component strides of 0xd8 bytes.
+local	EfxElement_InitializeMesh|local:EfxElement_InitializeMesh:line17|pa	firstTextureParameterBoundBase	keep	Original resource+0x1fc is the base of first parameter bounds read at component strides of 0xd8 bytes.
+local	EfxElement_InitializeMesh|local:EfxElement_InitializeMesh:line18|d	elementResource	keep	Original local holds the resource pointer loaded from element+0x10 for parameter and mesh-selection reads.
+local	EfxElement_InitializeMesh|local:EfxElement_InitializeMesh:line19|i	scanIndex	keep	Original signed index is reused for the two component initializations and the separate thirty-two-entry fallback mesh search.
+local	EfxElement_InitializeMesh|local:EfxElement_InitializeMesh:line20|off	componentResourceByteOffset	keep	Original multiplication by 0xd8 yields the component byte offset added to each random-bound base.

@@ -1,0 +1,3 @@
+param	BattleResult_HasDispelOperationOutcome|param:BattleResult_HasDispelOperationOutcome|a	results	keep	The original examines each supplied result first word at the 0x2c-byte stride for the dispel-operation outcome marker established by the packed calculation handlers.
+param	BattleResult_HasDispelOperationOutcome|param:BattleResult_HasDispelOperationOutcome|n	resultCount	keep	The original signed count bounds the result scan and preserves the false return without reads for nonpositive counts.
+local	BattleResult_HasDispelOperationOutcome|local:BattleResult_HasDispelOperationOutcome:line6|i	resultIndex	keep	The original local indexes the first word at index times 0x2c before testing mask 0x400 without interpreting the separate metadata word.

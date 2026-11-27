@@ -1,0 +1,22 @@
+field	EfxPool_UpdateLoads|field:N.w0|w0	handle	keep	Original initialization and creation encode type, slot and generation in this word and cancellation masks it with 0xf000003f.
+field	EfxPool_UpdateLoads|field:N.w4|w4	resourceGroup	keep	Original import stores the created resource-group address at entry+4 for archive polling and resource release.
+field	EfxPool_UpdateLoads|field:N.w8|w8	instanceAddress	keep	Original instance creation stores the resulting instance address at entry+8 and cancellation clears that same word.
+field	EfxPool_UpdateLoads|field:N.w0c|w0c	loadRequestIndex	keep	Original begin-load stores the acquired request index at entry+0xc and update passes it to request polling and size lookup.
+field	EfxPool_UpdateLoads|field:N.w10|w10	resourceByteCount	keep	Original entry+0x10 first receives file size then loaded size and import passes that byte count to the resource parser.
+field	EfxPool_UpdateLoads|field:N.b14|b14	resourceIdLowByte	keep	This declared byte is the little-endian low byte of the original resource-ID halfword loaded from entry+0x14.
+field	EfxPool_UpdateLoads|field:N.b15|b15	resourceIdHighByte	keep	This declared byte is the little-endian high byte of the original resource-ID halfword without changing the wider original loads.
+field	EfxPool_UpdateLoads|field:N.lo16|lo16	state	keep	Original low-nibble dispatch selects queued, polling, import, cancellation and transfer/audio completion states while retaining the upper nibble.
+field	EfxPool_UpdateLoads|field:N.b20|b20	sequenceResourceIndex	keep	Original creation stores the sequence selector here and import indexes its sequence table after the unchanged size-based override to one.
+field	EfxPool_UpdateLoads|field:N.w24|w24	resourceKind	keep	Original resource kind is passed to file-size and load calls with exact kind five selecting the import allocation override.
+type	EfxPool_UpdateLoads|type|N	EfxPoolLoadEntryView	keep	This declared forty-byte entry view retains the handle, request and instance words plus byte selectors and links without classifying skipped fields.
+field	EfxPool_UpdateLoads|field:G.t|t	entries	keep	Original initialization constructs and links exactly sixteen entries at a stride of 0x28 bytes.
+field	EfxPool_UpdateLoads|field:G.first|first	activeHead	keep	Original traversal starts at pool+0x280 and cancellation updates this pointer when removing the first active entry.
+field	EfxPool_UpdateLoads|field:G.last|last	activeTail	keep	Original request creation appends through pool+0x284 and cancellation updates it when removing the final active entry.
+field	EfxPool_UpdateLoads|field:G.free|free	freeHead	keep	Original creation removes from pool+0x288 and cancellation prepends the returned entry to that free list.
+field	EfxPool_UpdateLoads|field:G.cnt|cnt	handleGenerationCounter	keep	Original creation increments pool+0x28c and embeds its low generation bits in each new handle rather than counting active entries.
+field	EfxPool_UpdateLoads|field:G.b290|b290	resourceLoadActive	keep	Original begin-load sets pool+0x290 and completion or cancellation clears it while queued loads test the byte.
+type	EfxPool_UpdateLoads|type|G	EfxPoolLoadStatePrefixView	keep	This private pool prefix declares the sixteen entries, active and free heads, generation word and load byte without claiming later storage.
+field	EfxPool_UpdateLoads|field:D.be4|be4	mapResourceLoadActive	keep	Original map begin-load sets offset 0xe4 and map import or release clears it while queued pool loads test the same byte.
+type	EfxPool_UpdateLoads|type|D	EfxMapLoadGatePrefixView	keep	This private map prefix exposes only the load-gate byte at 0xe4 and leaves the preceding storage opaque.
+local	EfxPool_UpdateLoads|local:EfxPool_UpdateLoads:line47|n	entry	keep	Original current entry supplies the state nibble and request fields during active-list traversal.
+local	EfxPool_UpdateLoads|local:EfxPool_UpdateLoads:line48|next	nextEntry	keep	Original loads entry+0x18 before dispatch and resumes from that saved successor after entry links may change.

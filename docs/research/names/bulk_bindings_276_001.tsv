@@ -1,0 +1,22 @@
+field	EfxPool_CreateLoadRequest|field:N.idx|idx	slotIndex	keep	Original initializer writes the entry index into the low six bits and handle lookup uses those bits with the sixteen-slot bound.
+field	EfxPool_CreateLoadRequest|field:N.mid|mid	handleGeneration	keep	Original creation stores the incremented generation in these twenty-two bits with its existing truncation.
+field	EfxPool_CreateLoadRequest|field:N.f|f	handleType	keep	Original initialization sets this upper nibble to one and original release dispatch routes that type to the pool backend.
+field	EfxPool_CreateLoadRequest|field:N.w4|w4	resourceGroup	keep	Original creation clears entry+4 before import stores the resource-group address later consumed by release.
+field	EfxPool_CreateLoadRequest|field:N.h14|h14	resourceId	keep	Original STRH stores the incoming resource ID at entry+0x14 and begin-load reads that halfword for file lookup.
+field	EfxPool_CreateLoadRequest|field:N.lo16|lo16	state	keep	Original creation clears only the low state nibble and begin-load writes queued or polling values while retaining the upper nibble.
+field	EfxPool_CreateLoadRequest|field:N.b20|b20	sequenceResourceIndex	keep	Original creation stores the selector at entry+0x20 and import uses it as the sequence-table index with existing overrides retained.
+field	EfxPool_CreateLoadRequest|field:N.w24|w24	resourceKind	keep	Original creation stores the requested resource kind at entry+0x24 and listed resource IDs replace it with kind five.
+type	EfxPool_CreateLoadRequest|type|N	EfxPoolLoadRequestEntryView	keep	This declared forty-byte request entry preserves the handle bitfields, resource ID, selector and links without classifying opaque words.
+field	EfxPool_CreateLoadRequest|field:G.t|t	entries	keep	Original initialization builds exactly sixteen entries at the declared 0x28-byte stride.
+field	EfxPool_CreateLoadRequest|field:G.first|first	activeHead	keep	Original creation sets this pointer when the acquired entry is appended to an empty active list.
+field	EfxPool_CreateLoadRequest|field:G.last|last	activeTail	keep	Original creation links after this active tail and updates it to the acquired entry.
+field	EfxPool_CreateLoadRequest|field:G.free|free	freeHead	keep	Original creation removes the head entry and installs its former successor as the new free head.
+field	EfxPool_CreateLoadRequest|field:G.cnt|cnt	handleGenerationCounter	keep	Original creation increments pool+0x28c once per acquired entry and copies truncated bits into the handle generation.
+field	EfxPool_CreateLoadRequest|field:G.b290|b290	resourceLoadActive	keep	Original begin-load tests and sets this byte and original completion or cancellation clears it to permit queued loading.
+type	EfxPool_CreateLoadRequest|type|G	EfxPoolLoadRequestStateView	keep	This existing pool view retains all sixteen entries, list pointers, generation and control bytes while leaving the final byte unnamed.
+param	EfxPool_CreateLoadRequest|param:EfxPool_CreateLoadRequest|a0	resourceKind	keep	Original incoming r0 is stored as resource kind before the exact resource-ID override loop.
+param	EfxPool_CreateLoadRequest|param:EfxPool_CreateLoadRequest|a1	resourceId	keep	Original incoming r1 is the declared halfword resource ID stored at entry+0x14 and compared against the override table.
+param	EfxPool_CreateLoadRequest|param:EfxPool_CreateLoadRequest|a2	sequenceResourceIndex	keep	Original compares the full incoming r2 with 0xff before substituting one and narrowing to the sequence-index byte.
+local	EfxPool_CreateLoadRequest|local:EfxPool_CreateLoadRequest:line37|n	entry	keep	Original local holds the acquired free entry while it is appended and populated as a load request.
+local	EfxPool_CreateLoadRequest|local:EfxPool_CreateLoadRequest:line38|nx	nextFreeEntry	keep	Original local preserves the acquired entry successor before that successor becomes the free-list head.
+local	EfxPool_CreateLoadRequest|local:EfxPool_CreateLoadRequest:line39|i	heapOverrideResourceIndex	keep	Original signed loop index scans only the zero-terminated resource-ID heap-override table.

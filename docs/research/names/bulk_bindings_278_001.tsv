@@ -1,0 +1,5 @@
+field	BattleResult_HasEquipmentRecoveryUse|field:E.f|f	equipmentRecoveryUseRecorded	keep	The original tests bit seven of each result metadata word at offset 0x28 and the calculation producer sets that bit after invoking Unit_RecordEquipmentRecoveryUse.
+type	BattleResult_HasEquipmentRecoveryUse|type|E	BattleEquipmentRecoveryResultScanView	keep	This private forty-four-byte record projection exposes only the recorded-use metadata bit and retains the remaining words and neighboring bits as raw storage.
+param	BattleResult_HasEquipmentRecoveryUse|param:BattleResult_HasEquipmentRecoveryUse|o	results	keep	The original scans the supplied ability-effect result records at the unchanged 0x2c-byte stride.
+param	BattleResult_HasEquipmentRecoveryUse|param:BattleResult_HasEquipmentRecoveryUse|n	resultCount	keep	The original signed count bounds the scan and nonpositive values return false before reading a result.
+local	BattleResult_HasEquipmentRecoveryUse|local:BattleResult_HasEquipmentRecoveryUse:line6|i	resultIndex	keep	The original zero-based local selects each result metadata word until a recorded-use bit is found or the signed count is reached.
