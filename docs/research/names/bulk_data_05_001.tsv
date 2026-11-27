@@ -1,0 +1,52 @@
+data	data_0211a170	gBattleAbilityDirectionTileOffsets	keep	The eight bytes are four signed XY offsets copied and indexed by the ability-direction selection path.
+data	data_0211a97c	gMenuGraphicsItemPropertyIconPriorities	keep	The four copied bytes rank the nonexcluded item-property icon states under the existing comparison rule.
+data	data_0211b034	gUiWindowFiveChoiceResourceLoadDescriptors	keep	The full 16-byte object contains the two type-three resource descriptors passed to the five-choice window load group.
+data	data_0211c230	gEfxTitleLoopSizeQueryFileNameFormatStorage	keep	The terminated 12-byte format storage supplies the numbered title-loop suffix during resource size lookup.
+data	data_0211c23c	gEfxEventLoadPathPrefixStorage	keep	The 16-byte terminated prefix storage initializes the event-resource load path while retaining its trailing zero byte.
+data	data_0211c24c	gEfxEventLoadFileNameFormatStorage	keep	The 12-byte terminated format storage supplies the numbered event-resource load suffix.
+data	data_0211c258	gEfxMapCommonLoadPathPrefixStorage	keep	The complete 20-byte terminated prefix initializes the map-common resource load path.
+data	data_0211c26c	gEfxMapCommonLoadFileNameFormatStorage	keep	The 12-byte terminated format storage supplies the numbered map-common resource load suffix.
+data	data_0211c278	gEfxMagicLoadPathPrefixStorage	keep	The 16-byte terminated prefix storage initializes both magic-resource load branches while retaining its trailing zero byte.
+data	data_0211c288	gEfxMagicLoadFileNameFormatStorage	keep	The 12-byte terminated format storage supplies the numbered magic-resource load suffix.
+data	data_0211c294	gEfxTitleLoopLoadPathFormatStorage	keep	The terminated 24-byte format storage inserts the language code into the title-loop load directory.
+data	data_0211c2ac	gEfxTitleLoopLoadFileNameFormatStorage	keep	The terminated 12-byte format storage supplies the numbered suffix appended to the title-loop load directory.
+data	data_0211c2b8	gEfxCommonResourceReadFilePathStorage	keep	The complete terminated 24-byte path storage is opened for the common effect-resource read.
+data	data_0211c2d0	gEfxWorldMapCommonResourceReadPathFormatStorage	keep	The terminated 36-byte format storage inserts the language code before opening the World Map common resource.
+data	data_0211c2f4	gEfxAuctionCommonResourceReadPathFormatStorage	keep	The terminated 36-byte format storage inserts the language code before opening the Auction common resource.
+data	data_0211c318	gEfxTitleCommonResourceReadFilePathStorage	keep	The complete terminated 32-byte path storage is opened for the title-common resource read.
+data	data_0211c370	gTextInlineGraphicsLoadTextureName	keep	The complete eight-byte terminated key is passed to UiTexture_GetOrLoad when inline graphics are initialized.
+data	data_0211c378	gTextInlineGraphicsReleaseTextureName	keep	The separate complete eight-byte terminated key locates the inline-graphics texture before its release.
+data	data_0211c390	gObjBouncingMessageMarkerTextureNameStorage	keep	The terminated 12-byte key storage locates the texture whose rectangle two is drawn as the bouncing marker.
+data	data_0211c3a8	gObjListWindowThreePieceOverlayDrawTextureNameStorage	keep	The terminated 12-byte key storage locates the texture drawn across the three overlay pieces.
+data	data_0211c3b4	gObjListWindowTwoPieceOverlayDrawTextureNameStorage	keep	The terminated 12-byte key storage locates the texture drawn across the two overlay pieces.
+data	data_0211c3c0	gObjChoiceIndicatorTextureNameStorage	keep	The terminated 12-byte key storage locates the two rectangles cached for choice-indicator drawing.
+data	data_0211c3d8	gObjStandardFramedWindowTextureNameStorage	keep	The terminated 12-byte key storage locates all nine rectangles for the standard framed-window branch.
+data	data_0211c3e4	gObjFullWidthFramedWindowTextureNameStorage	keep	The terminated 12-byte key storage locates all nine rectangles for the branch forcing the frame to screen width.
+data	data_0211c3f0	gObjFirstWindowFramePresetRed	keep	The exact one-byte owner supplies preset zero red in RGB packing, with later strided reads outside its bound.
+data	data_0211c3f1	gObjFirstWindowFramePresetGreen	keep	The exact one-byte owner supplies preset zero green shifted by five, with later strided reads outside its bound.
+data	data_0211c3f2	gObjFirstWindowFramePresetBlue	keep	The exact one-byte owner supplies preset zero blue shifted by ten, with later strided reads outside its bound.
+data	data_0211c3f8	gObjDefaultListFrameTextureNameStorage	keep	The terminated 12-byte key storage selects all nine frame rectangles in list-frame mode zero.
+data	data_0211c404	gObjListFrameStyleOneTextureNameStorage	keep	The terminated 12-byte key storage selects all nine frame rectangles in list-frame mode one.
+data	data_0211c410	gObjMirroredListFrameTextureNameStorage	keep	The terminated 12-byte key storage selects the reduced rectangle set reused and flipped for list-frame mode two.
+data	data_0211c41c	gObjListWindowThreePieceOverlayLoadTextureNameStorage	keep	The terminated 12-byte key storage supplies rectangles zero through two for list-window overlay construction.
+data	data_0211c428	gObjListWindowTwoPieceOverlayLoadTextureNameStorage	keep	The terminated 12-byte key storage supplies rectangles six and seven for the two-piece list-window overlay.
+data	data_0211c434	gBattleRuntimeCurrentUnitQueryArgumentFormat	keep	The full four-byte empty format precedes runtime script function four whose result is the current selection-updater unit.
+data	data_0211c438	gBattleRuntimeFallbackUnitQueryArgumentFormat	keep	The separate four-byte empty format precedes runtime script function six whose result is the selection-updater fallback unit.
+data	data_0211c43c	gBattleRuntimeUnitSelectionChangeArgumentFormat	keep	The four-byte format passes the changed selected unit to runtime script function five.
+data	data_0211c4c4	gBattleCalcSpCalcEntryArgumentFormat	keep	The four-byte format passes the entry word before BattleCalc_CallSpCalcEntry invokes script function zero.
+data	data_0211c4cc	gScriptBuiltinRunUnitCommandLoopArgumentFormat	keep	The eight-byte format decodes the three VM words consumed by the unit-command loop.
+data	data_0211c4d4	gBattleUnitCommandLoopEmptyArgumentFormat	keep	The full four-byte empty format precedes the unit-command loop script-function-two callback.
+data	data_0211c4d8	gScriptBuiltinGetMapCursorTilePositionArgumentFormat	keep	The eight-byte format decodes the two output pointers subsequently written with cursor tile coordinates.
+data	data_0211c4e0	gScriptBuiltinSetMapCursorTilePositionArgumentFormat	keep	The eight-byte format decodes the two words narrowed to cursor tile coordinates.
+data	data_0211c4e8	gScriptBuiltinSetMapCursorModeFromBooleanArgumentFormat	keep	The four-byte format decodes the word normalized to a boolean cursor mode.
+data	data_0211c4ec	gScriptBuiltinFindUnitAtTileArgumentFormat	keep	The eight-byte format decodes the two coordinate words used by the unit-at-tile query.
+data	data_0211c4f4	gScriptBuiltinFindUnitAtTileExceptArgumentFormat	keep	The eight-byte format decodes the excluded unit and two coordinate words used by the exclusion query.
+data	data_0211c4fc	gScriptBuiltinMoveUnitOneAxisStepArgumentFormat	keep	The eight-byte format decodes the unit, axis selector and movement mode used for one-axis movement.
+data	data_0211c504	gScriptBuiltinQueueStateAnimationAndWaitArgumentFormat	keep	The four-byte format decodes the unit whose state animation is queued and waited on.
+data	data_0211c508	gScriptBuiltinEnsureUnitTileSearchRequestArgumentFormat	keep	The four-byte format decodes the unit whose actor receives a tile-search request when one is missing.
+data	data_0211c510	gScriptBuiltinMoveUnitAlongTileSearchPathArgumentFormat	keep	The 12-byte format decodes four words used to construct and execute the tile-search movement path.
+data	data_0211c524	gScriptBuiltinSyncPlacementAndStateAnimationArgumentFormat	keep	The four-byte format decodes the unit whose placement and state-animation queue are synchronized.
+data	data_0211c528	gScriptBuiltinApplyUnitActorDirectionAndPlacementArgumentFormat	keep	The four-byte format decodes the unit whose actor direction and placement are copied to its battle slot.
+data	data_0211c52c	gScriptBuiltinMoveCameraToUnitAndWaitArgumentFormat	keep	The eight-byte format decodes the unit and additional argument passed to the camera movement wait.
+data	data_0211c534	gScriptBuiltinRunUnitMovementSelectionAndInteractionsArgumentFormat	keep	The 16-byte format decodes the six words passed to movement selection followed by conditional tile interactions.
+data	data_0211c54c	gScriptBuiltinSelectUnitWindowAndTrackUnitArgumentFormat	keep	The four-byte format decodes the unit passed to the unit-window selector with tracking enabled.

@@ -1,0 +1,29 @@
+func	func_02024888	Efx_RequestUnitTransitionResource	keep	The void wrapper requests resource 0x18f variant one for entrance, removal and movement transitions while preserving its physical return value.
+func	func_02024c3c	Efx_RequestUnitPresentationResource	keep	Requests resource 0xbb variant one used by the complete unit-presentation opening and closing flow.
+func	func_02024c9c	EfxPool_StartUnitPresentationClosingSequence	keep	Starts sequence two after the presentation display and preview work and before its completion wait.
+func	func_02036690	Efx_PrepareInterpolatedMeshDirections	keep	Prepares weighted three-component mesh direction data while preserving the original repeated second-vector X contribution and normalization arithmetic.
+func	func_020407b0	SpriteAnim_CompactResourceBuffers	keep	Reallocates the four cached resource-buffer lists around the heap pass and repairs sprite-layer pointers to the moved data.
+func	func_0205d69c	Unit_FinalizeBattleRemoval	keep	Clears removal-related state, removes flag-one units and conditionally resets the remaining special unit forms after visual cleanup.
+func	func_0205f368	UnitActor_CalculateMovementClearanceHeight	keep	Computes tile height plus fixed clearance and an actor-occupancy adjustment for movement-trajectory construction.
+func	func_0205f3d4	Unit_GetMovementTileHeight	keep	Looks up the physically forwarded tile coordinates and returns the tile height for the unit movement profile.
+func	func_020607f8	UnitActor_BeginMovementPath	keep	Stores the movement path and step increment, clears cursor and progress, and sets the movement-active and supplied mode bits.
+func	func_02060b98	Unit_GetBaseReadinessIncrement	keep	Returns the signed slot value used as the base unit-order readiness increment, retaining its zero case.
+func	func_02060c2c	Unit_GetFlagCounterIfSet	keep	Returns the selected signed counter byte only when the supplied unit flag is set.
+func	func_020636dc	Battle_CheckReactionAbilityWithFlagSet	keep	Resolves the reaction ability and checks the supplied flag set, ability properties, costs, weapon conditions and applicable range.
+func	func_0206433c	UnitActor_QueuePaletteOverrideUpdate	keep	Enqueues command kind 0xe, whose command-queue branch updates the actor palette override.
+func	func_0206558c	Unit_UsesFixedSpriteFacing	keep	Tests direction-flip-disabled resources and special forms for the predicate that bypasses interactive facing selection.
+func	func_02066134	UnitActorManager_FindUnusedFrameSequenceSlot	keep	Returns the first of four inactive records that QueueFrameSequenceAtTile initializes and links as a frame sequence.
+func	func_02067668	Battle_LoadCommandMessageGroupAndWait	keep	Retries loading command message group 0x2f and yields until its load state is ready.
+func	func_020676d4	Battle_RunPostActionScriptAndEffects	keep	Refreshes the order strip, invokes battle script function three and conditionally presents action-list unit effects.
+func	func_020695e0	ScriptBuiltin_ProcessSceneActionWithStatusChecks	keep	Decodes and remaps the scene-action selector, calls the status-checking processor and stores result three or zero.
+func	func_0206b250	ScriptBuiltin_OpenPartyMenuForUnit	keep	Decodes the unit, hides the shared message window, disables unit selection and starts its unit-specific PartyMenu task.
+func	func_0206b700	ScriptBuiltin_ApplyClanPubEntrySlotAssociations	keep	Waits for mode-two strip initialization and invokes the original overlay-seven-qualified ClanPub entry-slot association routine.
+func	func_0207270c	Battle_ReleaseActionList	keep	With a null guard, drains action-result nodes and notification nodes before freeing the owning action list.
+func	func_0207b874	Battle_CreateActionList	keep	Allocates and clears the 0x20-byte action-list owner subsequently used by action resolution and result-list cleanup.
+func	func_0208abe0	PartyMenu_SetInitialSelectedUnit	keep	Stores the unit read during grouped-entry construction to choose the initial entry and order its unit groups.
+func	func_02091b30	EventScript_GetPendingSceneResourceEntryId	keep	Returns the pending entry halfword read during scene-resource processing and reset through its matching setter.
+func	func_02091f30	EventScript_ClearQueueAndProcessSceneAction	keep	Clears the event queue, processes scene action six and appends the existing minus-one terminator.
+func	func_020925ec	Battle_CancelTileSearchRequest	keep	Cancels and restarts an active tile-search worker when necessary, then unlinks the request without freeing it.
+func	func_020941b8	Battle_AreResourceAndActorQueuesEmpty	keep	Tests the resource-request head and actor queues while retaining the original context access before its later null check.
+func	func_0209f130	EventScript_OpOpenSavedCounterAdjustmentWindowAndWait	keep	The registered opcode creates the saved-counter adjustment window from command byte two and installs its absence predicate before yielding.
+func	func_0209f164	EventScript_OpApplySceneUnitCountAndFlagChecks	keep	The registered opcode calls the scene unit-count and flag checker with zero and returns continuation status 0x10.

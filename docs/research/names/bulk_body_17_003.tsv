@@ -1,0 +1,42 @@
+func	func_020af834	MenuGraphics_StartUpperSubDisplayTextTransition	keep	Sets the upper-text scroll origin and transition state, creates the text and preserves the state-twelve immediate tilemap upload.
+func	func_020af900	MenuGraphics_StartLowerSubDisplayTextTransition	keep	Sets the lower-text transition state and conditionally uploads object pixels, palette and OAM within the original scanline interval.
+func	func_020c1798	ScriptBuiltin_BuildAiAbilityOriginTileList	keep	Decodes four raw VM words, calls Battle_BuildAiAbilityOriginTileList with the original narrowing and stores its result.
+func	func_020c225c	ScriptBuiltin_SelectAiMapObjectFreeAbilityPosition	keep	Decodes the AI ability-position operands, calls the map-object-free selector and writes its ability and optional coordinate outputs.
+func	func_020c252c	ScriptBuiltin_FindAiDestinationByUnitDistance	keep	Decodes the distance selector and optional coordinate outputs and stores Battle_FindAiDestinationByUnitDistance's result.
+func	func_020c89b4	Battle_CompareAiAbilityShuffleKeys	keep	Compares unsigned ability-record halfword shuffle keys ascending, which the caller fills using Rand_NextU16 before sorting.
+func	func_020cac64	SaveData_AdvanceCalendarDays	keep	Advances the saved day index repeatedly and updates the tracked-month flag against SaveData_GetCalendarMonth.
+func	func_020d29d4	BattleEffect_RestoreActorsAndReleasePaletteBuffers	fix	Restores selected actor color, alpha, rotation, scale and palette-update state under the original guards and frees the cached palette buffers.
+func	func_020d3b2c	EventScript_SetSceneActionMode	keep	Writes the saved byte selected by EventScript_ProcessSceneAction for indexed versus resource-backed scene action modes.
+func	func_020d3b40	EventScript_GetSceneActionMode	keep	Returns the saved scene-action mode byte read during action processing and event-queue cleanup.
+func	func_020dc998	UiWindow_HandleBattleClearSequenceChildMessage	keep	The battle-clear child constructor installs this handler to initialize request parameters and process UiSequence commands on update messages.
+func	func_020dfb24	UiWindow_CreateFiveChoiceWindowIfAbsent	keep	Creates the five-choice handler object only when its shared window slot is empty and forwards the supplied selector.
+func	func_020e70c0	UnitActor_IsStatusIconFadeComplete	keep	Reports completion when fade-out reaches alpha one or no fade-in is active, matching the status-icon state updater.
+func	func_020ebd08	MenuGraphics_SetEntryResultCounterChanges	keep	Copies the four byte-sized entry-result counter changes into subdisplay state and marks the changes pending.
+func	func_020ec38c	BattleVisual_DrawUnitPresentationTask	keep	The unit-presentation task draws its display instance using the map-view-relative matrix and retained draw arguments.
+func	func_020ec7d4	BattleVisual_RunUnitPresentationTask	keep	Runs BattleVisual_RunUnitPresentationSequence and clears the shared presentation task handle after it returns.
+func	func_020ecf58	BattleVisual_TraceSegmentCollisions	keep	Samples the supplied segment against terrain and eligible unit volumes and returns its hit fraction and output position.
+func	func_020edd7c	BattleVisual_BuildArrowCurveBetweenTiles	keep	Builds a tile-to-tile arrow curve with either two points or five raised points and sets timing after the collision trace.
+func	func_020ef4b4	SaveData_ConvertCalendarDateToDayIndex	keep	Converts month and day to the twenty-day-month calendar index used by SaveData_GetDaysUntilCalendarDate, retaining byte narrowing.
+func	func_020f3124	MenuWidget_ClassifyEntryPrerequisites	keep	Checks entry prerequisites and returns zero for failure, one for satisfied explicit requirements or two when none are specified.
+func	func_020f3fa0	MenuWidget_ResolveEntryDayCountdown	keep	Resolves the entry's selected countdown byte or calendar-relative interval and preserves the negative sentinel results consumed by its setter.
+func	func_020f52bc	MenuWidget_HasEntryMatchingFilter	keep	Calls MenuWidget_CollectFilteredEntryIds with null output and limit one and reports whether it found a match.
+func	func_020f5ad4	MenuWidget_GetEntryResultValues	keep	Original instructions preserve the entry ID in r0 for lookup and then decode its result fields into the caller's supplied output.
+func	func_020f5b00	MenuWidget_BuildEntryGroupSummary	keep	Its original register-preserving tail jump reaches the helper that builds group IDs, representative entry and saved-state summary.
+func	func_020f5b60	SaveData_PackSceneEntryParameters	keep	Packs the entry group IDs, four compact descriptors and source-state fields into the auxiliary saved scene-entry record.
+func	func_020f67f8	MenuWidget_DestroyTimedMessageHostIfClosed	keep	Returns the timed-message host until its teardown flag is set, then destroys the object and returns null.
+func	func_020f6d08	MenuWidget_IsTimedMessageHostOpen	keep	Requires the timed host's active state and an attached request with lifecycle code three or four before reporting it open.
+func	func_020f7090	MenuWidget_TryReadPackedChoiceHostResult	keep	Reports a packed-choice host result only in its result state and optionally copies status, selected type and code.
+func	func_020f7164	MenuWidget_InitializeHostChoiceSelection	keep	Builds the host choice table and replaces an unset selection with the first enabled packed type or the original fallback.
+func	func_020f71e4	MenuWidget_CanStepHostListSelection	keep	Checks the host list and raw mode gates and requires at least two entries before allowing selection stepping.
+func	func_020f77b4	MenuWidget_StepHostListSelection	keep	Applies repeated pad or mapped-touch navigation to the host cursor and visible window and returns its selected entry or minus one.
+func	func_020f8434	MenuWidget_HandleTimedEntryFlowMessage	keep	Handles timed-entry host initialization, resource teardown and lifecycle dispatch into the named enter-state and process-state functions.
+func	func_020fc084	UiWindow_ApplyEntryResultBonus	keep	Applies the selected percentage or fixed bonus to the result value with the original minimum-one percentage increment.
+func	func_020fdfdc	UiWindow_CreateEntryUnitGrowthResults	keep	Builds per-unit growth-result records, consumes the saved auxiliary counters and creates and positions the growth-result child windows.
+func	func_02104d24	MenuWidget_RequestValueChoiceHostClose	keep	Advances the value-choice request in its active state and sets close-request flags unless closure was already requested or completed.
+func	func_0210509c	MenuWidget_TryReadValueChoiceHostResult	keep	Reports the value-choice host's result state and optionally copies its result status and selected value byte.
+func	func_0210624c	MenuWidget_HandleGridContentFlowMessage	keep	Initializes and releases grid-content flow resources and children and dispatches lifecycle updates to its named state handlers.
+func	func_02106a18	MenuWidget_HasFlagEnabledMessageIndex	keep	Uses a bounded enumeration to test whether any message index has its associated nonzero saved flag enabled.
+func	func_02106a60	MenuWidget_CollectFlaggedMessageIndices	keep	Collects message indices whose saved flags are set, preserving optional-output, limit and byte-count behavior.
+func	func_0210ac3c	ItemMenu_IsAuctionPriceAdjustmentActive	keep	Tests the effective auction assignment that enables the buy discount, sell increase and entry-price reduction without naming the raw category.
+func	func_0210ac5c	ItemMenu_CompareItemRowIndicatorCodeAndId	keep	Compares the extended-item indicator byte descending and item IDs ascending, preserving equality for missing records.
+func	func_02113a88	EventScript_GetCalendarMonth	keep	The registered event value-query callback directly forwards to SaveData_GetCalendarMonth.
