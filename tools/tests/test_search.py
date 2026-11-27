@@ -208,16 +208,12 @@ class ConstExternTests(unittest.TestCase):
 
 class DataSectionTests(unittest.TestCase):
     def test_section_of_real_symbols(self):
-        self.assertEqual(search.data_section("data_02114774"), ".rodata")    # start of main's .rodata
+        # Look up these fixtures by address so a naming pass can relabel them.
+        main_data = {symbol.addr: symbol.name for symbol in search.load_symbols().values()
+                     if symbol.module == "main" and symbol.kind == "data"}
+        self.assertEqual(search.data_section(main_data[0x02114774]), ".rodata")
         self.assertEqual(search.data_section("gAuction"), ".bss")  # written by func_ov004_02133e24
-        # Resolve the empty printf storage by address so a naming pass can relabel it.
-        empty_printf_storage = next(
-            (symbol.name for symbol in search.load_symbols().values()
-             if symbol.module == "main" and symbol.addr == 0x0211BD28 and symbol.kind == "data"),
-            None,
-        )
-        self.assertIsNotNone(empty_printf_storage)
-        self.assertEqual(search.data_section(empty_printf_storage), ".data")
+        self.assertEqual(search.data_section(main_data[0x0211BD28]), ".data")
         self.assertIsNone(search.data_section("no_such_symbol"))
 
     def test_data_written_by_another_function_is_not_const(self):
