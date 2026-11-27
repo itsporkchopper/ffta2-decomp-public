@@ -1,0 +1,65 @@
+func	func_0209ea18	EventScript_OpCreateEfxOffsetMoveTask	keep	Forwards the original opcode call to the creator of the three-axis effect-offset interpolation task and returns child-task status 0x13.
+func	func_0209ea28	EventScript_OpCreateUnitRemovalTask	keep	Forwards to the creator of EventScript_UpdateUnitRemovalTask while retaining the underdeclared operand-forwarding ABI.
+func	func_0209ea40	EventScript_OpCreateUnitEntranceTask	keep	Forwards to the configured unit-entrance task creator with its original packed operands and child-task return status.
+func	func_0209eb64	EventScript_OpWaitTrackedCommonEfxSequence	keep	Polls tracked common-effect sequence completion and installs that keyed poll as the script wait callback when incomplete.
+func	func_0209ed1c	EventScript_OpConfigureFullscreenOverlay	keep	Decodes the overlay mode and depth choice and forwards them to Graphics_ConfigureFullscreenOverlay with the original surplus operand.
+func	func_0209ed54	EventScript_OpSetMapObjectAuxPlaybackEnabled	keep	Booleanizes the opcode operand and calls the battle-context wrapper for BattleMapObject_SetAllAuxPlaybackEnabled.
+func	func_0209ee34	EventScript_OpPlaceConfiguredUnitAndWait	keep	Builds and places the configured unit through the mode-zero helper and installs the battle-work wait only when placement succeeds.
+func	func_0209f460	EventScript_OpAdjustDefaultAnimatedNumberAndWait	keep	Applies the signed 16-bit adjustment to the default animated number and installs its completion poll as the script wait condition.
+func	func_0209f7c8	EventScript_OpSelectMessageRecord	keep	Stores the byte used by EventScript_ReadSelectedMessageRecord as its message-record index.
+func	func_0209f90c	EventScript_OpShowAllActorsOpaque	keep	Clears the existing per-unit saved bit and invokes UnitActorManager_ShowAllActorsOpaque through its wrapper.
+func	func_0209fa30	EventScript_OpStartWorldMapMusicChange	keep	Forwards to the WorldMap_StartMusicChange wrapper and retains the original opcode status 0x29.
+func	func_020a0800	Scene3D_SetProjectionOffsets	keep	Stores the two offsets that Scene3D_SetupProjection forwards to the helper which shifts its eye and target coordinates.
+func	func_020a0810	Scene3D_SetProjectionRoll	keep	Stores the angle used by the scene projection helper to rotate its look-at up vector through sine and cosine.
+func	func_020a4aec	UiTexture_EnsureSharedPixelPool	keep	Allocates the absent shared pixel pool with one or two scene-selected slots and initializes the slot reservations to minus one.
+func	func_020a4b74	UiTexture_ReserveSharedPixelPoolSlot	keep	Reserves a free shared pixel-buffer slot for a fitting request and returns its address or minus one.
+func	func_020a5b1c	MenuGraphics_FindUnitTransferSlotIndex	keep	Searches the nine keyed unit-transfer slots for the index used by MenuGraphics_FindUnitSpriteGroup, preserving null-key zero and missing-key minus one.
+func	func_020a6ec0	MenuGraphics_FindCachedBufferCopyById	keep	Searches the twelve ID-keyed buffer-copy records populated by MenuGraphics_StoreBufferCopyById and reused by unit-strip text drawing.
+func	func_020a6fd4	MenuGraphics_DrawUnitStripAndPreviews	keep	Draws unit-strip sprites, status and text indicators, scroll markers and active previews while retaining its original text and state updates.
+func	func_020a88d8	MenuGraphics_UpdateUnitStripState	keep	Polls resource loads and advances the unit-strip movement, replacement, exit and mirrored-preview state machine.
+func	func_020a9950	MenuGraphics_RunSubDisplaySetupTask	keep	Runs shared sub-display preparation and load waits, conditionally prepares unit images and requests the concluding fade before marking setup complete.
+func	func_020ac718	MenuGraphics_RequestUnitStripScroll	keep	Requests directional unit-strip scrolling by building the next entry window, transfers and interpolation state under the existing boundary gates.
+func	func_020ae3f8	MenuGraphics_StepUnitPreviewDrop	keep	Advances the first phase-two preview's downward Y motion and clamps it to the baseline before changing its state.
+func	func_020ae860	MenuGraphics_StepUnitPreviewOverlayDrop	fix	Increases phase-six preview overlay Y toward the baseline passed directly to sub OAM drawing, so the motion is a drop rather than a rise.
+func	func_020b0460	UiText_SetColor	keep	Stores the text element's color halfword passed by party and shop row drawers from UiColor_Get.
+func	func_020ba2c8	BattleMapObject_AcquireTileDataRecord	keep	Reserves and returns the first tile-data record with a clear allocation bit in the 24-entry map-object pool.
+func	func_020ba340	BattleMapObject_CountAllocatedTileDataRecords	keep	Counts records with the allocation bit set across the same 24-entry map-object tile-data pool.
+func	func_020bcd00	SaveData_ClearTileFlagCode	keep	Clears mask 0x78 through SaveData_ClearTileFlags, exactly the four code bits written by SaveData_SetTileFlagCode.
+func	func_020bcd18	SaveData_GetTileFlagsAtPosition	keep	Returns the saved tile-grid flag byte for coordinates below sixteen and returns zero outside those bounds.
+func	func_020bcd80	EfxAux_FindFreeSavedPlaybackRecord	keep	Finds the first zero-key record among ten saved auxiliary playback records without reserving or modifying it.
+func	func_020bce08	EfxAux_GetSavedPlaybackRecordByIndex	keep	Clamps the requested saved playback-record index to zero through nine and returns only a record with a nonzero key.
+func	func_020bcf10	Map_ResetSavedAnimationStates	keep	Clears all 64 saved map animation-state words and establishes the existing default bit in each record.
+func	func_020bf140	BattleMenu_ProcessChoiceCancelRequest	keep	Processes choice cancellation or parent navigation with the original cancel gates, saved configuration and window cleanup.
+func	func_020c011c	BattleMenu_CopyChoiceConfiguration	keep	Copies the five-word choice configuration to a supplied output and clears option bit 0x40 only in that copy.
+func	func_020c0d8c	Battle_HasAiTargetTileIndex	keep	Tests membership in the selected halfword tile-index list populated by the AI ability-target grid builder.
+func	func_020c0fa0	Battle_ScoreAiAbilityFootprint	keep	Scores filtered units covered by the ability footprint while preserving the original flag, relation and direction-based rejection cases.
+func	func_020c39e8	Battle_QueueAiAbilityAction	keep	Appends an AI ability command and target position, adjusts working cost and preserves stock-item and alternate-target rules.
+func	func_020c3ef4	Battle_GetListedAiAbility	keep	Traverses the filtered AI ability list to the requested ordinal and returns its ability ID or zero.
+func	func_020c4914	Battle_CompareAiTileCandidatesByMode	keep	Compares AI tile candidates by the selected raw score-byte or Manhattan-distance criterion and returns zero on a tie.
+func	func_020c4ba4	Battle_CompareAiPositionCandidates	keep	Compares primary then secondary AI position criteria followed by the existing descending tie byte.
+func	func_020c52a0	Battle_BuildAiAbilityPositionCandidates	keep	Builds scored movement and targeting position candidates whose ability footprints cover the selected unit under the original limits and capacity checks.
+func	func_020c7be8	Battle_ReadAiActionCandidate	keep	Reads the indexed AI action candidate's unit and ability outputs and returns its score or the existing minus-one failure result.
+func	func_020c9884	Battle_NormalizeAiActionCandidateScores	keep	Reduces every AI action-candidate score to its sign while preserving zero before candidate promotion.
+func	func_020c98c0	Battle_GetMaxAiActionScoreOrZero	keep	Returns the maximum AI action-candidate score starting from zero, including zero for an empty or wholly nonpositive list.
+func	func_020d47a8	Scene3D_ProcessEnvironmentCommandStream	keep	Initializes the environment command cursor when absent and processes commands until the stream ends or its pending-resource flag stops progress.
+func	func_020d4be0	Scene3D_DrawEnvironmentTextureElements	keep	Draws environment texture elements with group offsets, scaling, color and alpha modulation and the optional rectangle-cutout path.
+func	func_020d6188	Scene3D_SetEnvironmentLayerColor	keep	Unpacks the supplied RGB15 color into the three existing environment-layer color bytes when the layer exists.
+func	func_020d61c0	Scene3D_GetEnvironmentLayerPackedColor	keep	Packs the existing environment-layer color bytes into a halfword without added masking and returns zero when the layer is absent.
+func	func_020d61f4	Scene3D_SetEnvironmentLayerColorIntensity	keep	Stores the fourth environment color byte consumed as RGB intensity by Color_ModulateBgr555WithRgba and the map intensity interface.
+func	func_020d620c	Scene3D_GetEnvironmentLayerColorIntensity	keep	Returns that environment color-intensity byte through the interface used by Map_GetLayerColorIntensity, or zero when absent.
+func	func_020da0fc	BattleScriptNative_IsUnitSelectionIdle	keep	Writes the same state-zero-or-one predicate as UnitSelection_IsIdle into the native VM result slot and returns completion code two.
+func	func_020dd464	UiWindow_HandleSharedTextureHostMessage	keep	Initializes, polls and releases the shared host's two texture slots across create, update and destroy messages.
+func	func_020de134	UiWindow_FindSharedMessageWindowWithoutPendingFaceLoad	keep	Returns the first window in the selected pair with its face-load flag clear, retaining the original identifier normalization and unchecked slot dereferences.
+func	func_020de188	UiWindow_HideAndOptionallyClearSharedMessageWindow	keep	Hides the shared message window and optionally clears its face and text and marks it retired under the existing guards.
+func	func_020e007c	UiWindow_TryShowUnitMessageWindow	keep	Assigns unit and text options to a reusable shared window and configures and shows it only after face-texture setup succeeds.
+func	func_020e02a8	UiWindow_SetSharedTextAllocation	keep	Stores the shared text allocation used by UiWindow_HandleUnitFaceTextMessage when assigning its text element storage.
+func	func_020e0300	UiWindow_GetSharedMessageWindowUnit	keep	Returns the active shared message window's assigned unit only when its stored channel matches the input.
+func	func_020e032c	UiWindow_AreSharedFaceTextureSlotsEmpty	keep	Requires both pending-load and retained nonpending texture-slot counts to be zero, also succeeding when the shared host is absent.
+func	func_020e33bc	UiWindow_GetNumericWindowForDisplayType	keep	Routes display type three to its separate numeric-window slot and all other types to the default slot.
+func	func_020e3424	UiWindow_ReadNumericWindowSourceValue	keep	Reads the saved word, saved halfword or local numeric value selected by the window's source type.
+func	func_020e391c	UiWindow_RequestNumericWindowClose	keep	Sets the numeric window close-request bit, preserving null no-op behavior and deferred handling by the window state machine.
+func	func_020e65ec	UnitActor_GetStatusIconPaletteSelector	keep	Looks up the status-class selector whose zero or nonzero value chooses the palette in UnitActor_DrawStatusIcons.
+func	func_020e729c	MenuGraphics_ReadKeyedVisualPhaseCurves	keep	Reads the three scalar channels for a keyed visual phase into its scale and two position-curve arrays.
+func	func_020e72d0	MenuGraphics_RequestKeyedVisualRemoval	keep	Sets the removal bit observed by the keyed visual task, which later frees curve storage and removes the list node.
+func	func_020e7dac	MenuGraphics_StartKeyedVisualExitPhase	keep	Selects curve phase two and resets its frame counter for the keyed visual, whose completed exit phase requests removal.
+func	func_020e7df4	MenuGraphics_RequestKeyedVisualRemovalByKey	keep	Finds a matching keyed visual and sets its removal request through the node helper, reporting whether it found one.

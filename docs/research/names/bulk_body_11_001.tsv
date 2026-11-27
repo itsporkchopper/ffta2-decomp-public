@@ -1,0 +1,58 @@
+func	func_020e84c4	Efx_InitializeBg3PayloadState	keep	func_020e84c4 copies the resource key, clears the four BG3 payload buffers and initializes the remaining state through Efx_ReleaseBg3PayloadBuffers.
+func	func_020e8cb4	Graphics_GetDisplayResourceEntry	keep	func_020e8cb4 checks the entry count and resolves the indexed u16 offset relative to the display-resource table.
+func	func_020e8e90	Graphics_CalculateDisplayPaletteBufferSize	keep	Graphics_CalculateDisplayTreeStorageSize omits node bytes in mode one and sums the two-byte palette elements consumed by the display evaluator.
+func	func_020e90b8	Graphics_BuildDisplayInstanceNodes	keep	func_020e90b8 points the instance at inline node storage and constructs its tree from the two instance resources.
+func	func_020e90f4	Graphics_SetDisplayInstanceNumber	keep	func_020e90f4 writes the absolute number decimal digits into linked display nodes with the original padding and visibility flags.
+func	func_020ea968	Graphics_TraverseDisplayInstance	keep	func_020ea968 starts the recursive display evaluator at the instance root with alpha 31 and forwards its transform, time and callback arguments.
+func	func_020ebc64	MenuGraphics_ReleaseSubScreenBgAndObjResources	keep	func_020ebc64 releases the named sub-screen BG and OBJ graphics resources and clears their loaded marker.
+func	func_020eca4c	BattleVisual_GetArrowDirectionBetweenTiles	keep	func_020eca4c converts both tiles to signed tile-center pixel coordinates before calling the point-based arrow-direction helper.
+func	func_020ee990	BattleVisual_FindActiveDisplayNodeByKey	keep	func_020ee990 searches the supplied list suffix for the requested key with elapsed time below duration.
+func	func_020ee9f8	BattleVisual_IsNumericDisplayNode	keep	The predicate accepts display types zero and one and is used by BattleVisual_FindActiveNumericDisplayByKey to identify numeric displays.
+func	func_020ef014	BattleVisual_ProcessIndicatorQueues	keep	func_020ef014 creates eligible queued numeric and resource indicators, unlinks successful requests and adjusts active-node timing.
+func	func_020f1220	Inventory_GetEntryArray	keep	The getter returns the saved inventory array at main-block offset 0x1c3c used by the inventory enumeration and category-array helper.
+func	func_020f1a04	Inventory_CountOwnedEntries	keep	func_020f1a04 counts nonzero item IDs with positive signed quantities across the complete saved inventory array.
+func	func_020f1aac	Inventory_CountOwnedEquipmentEntries	keep	func_020f1aac counts owned entries in the equipment partition selected by Inventory_GetEntryArrayForItem with item zero.
+func	func_020f1afc	Inventory_GetOwnedEquipmentEntryByOrdinal	keep	func_020f1afc returns the requested ordinal among positive-quantity equipment entries or null if it is absent.
+func	func_020f1bb8	Inventory_HasOwnedEquipment	keep	func_020f1bb8 tests for a positive-quantity inventory entry whose item ID is within the equipment interval.
+func	func_020f1f18	Inventory_MoveEntryToEntryPosition	keep	func_020f1f18 shifts the shared inventory array so the second supplied entry occupies the first entry position.
+func	func_020f6bac	MenuWidget_GetTimedMessageHostResultCode	keep	The timed-message host result getter maps its active page and preset through data_0211b3c2 and otherwise returns code 12.
+func	func_020f6c08	MenuWidget_ReadTimedMessageHostResult	keep	func_020f6c08 reports a completed timed-host result and optionally writes the completion byte and mapped result code.
+func	func_020fa95c	BattleMapObject_CountActiveEntriesByGroup	keep	func_020fa95c counts active tile-data groups one and two while preserving the original repeated group-one output.
+func	func_020fadf0	BattleMapObject_GetEntryListHead	keep	The getter returns the list head used by the named BattleMapObject entry walkers.
+func	func_020fadf8	BattleMapObject_GetNextEntry	keep	The getter returns the entry next link consumed by the named BattleMapObject list walkers.
+func	func_020fdcf8	UiObj_UpdatePulsingImageOpacity	keep	func_020fdcf8 advances three repeating countdowns and applies sine-derived opacity weights to their selected child images.
+func	func_021013d4	MenuGraphics_SetSceneTaskIndex	keep	The setter writes the selector that MenuGraphics_StartSceneTask indexes through its scene-task mapping table.
+func	func_021013e4	MenuGraphics_GetSceneTaskIndex	keep	The getter returns the same scene-task selector consumed by task creation and scene-specific heap selection.
+func	func_0210533c	MenuWidget_ReadGridEntryCycleInput	keep	func_0210533c resolves repeated shoulder or mapped touch input into a gated previous or next grid entry request.
+func	func_0210a300	Shop_ExitToQueuedSceneScript	keep	Shop_RunOverlayTask calls this path to release list resources, unload the overlay, start queued mode script five and yield forever.
+func	func_0210a9b0	ItemMenu_StartEquipmentCostColorUpdateTask	keep	The task creator starts the body that compares the equipment cost total with saved currency and sets numeric-window image colors.
+func	func_0210aa3c	ItemMenu_IsEquipmentCostWindowReady	keep	func_0210aa3c tests equipment-cost numeric window kind three for its ready state four.
+func	func_0210aa68	ItemMenu_IsEquipmentCostWindowClosed	keep	func_0210aa68 tests equipment-cost numeric window kind three for state six, which the state getter also returns when absent.
+func	func_0210c044	ItemSelect_BuildCategoryLists	keep	func_0210c044 collects owned item IDs by requested categories, sorts them and restores saved category and selection positions.
+func	func_0210cd6c	ItemSelect_SetWindowInputEnabled	keep	func_0210cd6c null-checks and verifies window type 0x13 before forwarding the input-enabled state to ItemSelect_SetInputEnabled.
+func	func_0210d2fc	SaveMenu_LoadOrInitializeLanguageRecord	keep	func_0210d2fc reads and validates the stored language record or initializes and rewrites it using the owner language information.
+func	func_0210d460	SaveMenu_InitializeBackupStorage	keep	func_0210d460 initializes backup-related state, probes capacity, repairs invalid directory markers and processes the language footer.
+func	func_0210d6f4	SaveMenu_EncodeMainPayload	keep	func_0210d6f4 builds the main-payload header and checksum and encodes its copied 0x3400-byte contents with the seeded byte generator.
+func	func_0210d770	SaveMenu_WriteEncodedMainPayload	keep	func_0210d770 forwards the encoded 0x3408-byte main payload and indexed backup offset without altering its original void-C declaration.
+func	func_0210d798	SaveMenu_BuildSlotSummary	keep	func_0210d798 fills the slot summary with roster count, saved metadata and counters, name bytes, play time and the supplied marker.
+func	func_0210d828	SaveMenu_WriteDirectoryBlock	keep	func_0210d828 recomputes the directory-block checksum and sends its 0xdc bytes to the indexed backup offset.
+func	func_0210d93c	SaveMenu_ReadAndDecodeMainPayload	keep	func_0210d93c reads and decodes the main payload and distinguishes read failure from invalid checksum or type.
+func	func_0210d9f0	SaveMenu_AllocateWorkBufferAndProbeBackup	keep	func_0210d9f0 allocates the shared save work buffer and reports whether backup-capacity probing succeeds.
+func	func_0210da34	SaveMenu_ReleaseWorkBufferAndBackupLock	keep	func_0210da34 frees and clears the shared work buffer, releases the supplied lock ID and zeroes that ID.
+func	func_0210da84	SaveMenu_ReadAndDecodeSecondaryPayload	keep	func_0210da84 reads and decodes the indexed secondary payload and checks its checksum and type.
+func	func_0210db3c	SaveMenu_LoadSlotTwoLinkedPayloads	keep	func_0210db3c validates logical slot two, copies its main and linked secondary payloads into saved storage and clears the directory link.
+func	func_0210dca4	SaveMenu_RunLinkedPayloadLoad	keep	func_0210dca4 wraps the linked-payload load with reset inhibition and play-time pause and releases the work buffer and lock.
+func	func_0210dd04	SaveMenu_ShowTerminalMessage	keep	func_0210dd04 disables pad and touch input, shows the supplied message through the close-wait helper and then yields indefinitely.
+func	func_02112988	Title_ShouldPlayInitialEffects	keep	The getter tests the same byte that Title_SkipInitialEffects sets, and Title_Main uses the inverse test before initial effects.
+func	func_02113348	CharaMake_StartTaskIfAbsent	keep	func_02113348 creates CharaMake_RunTask only when its task slot is empty and preserves the underdeclared task-setter call.
+func	func_021138ac	EventScript_QueryBattleChoiceCode	keep	func_021138ac returns the first choice-result word through the registered event-script query interface.
+func	func_02113958	EventScript_QueryCurrency	keep	The query returns the saved word at offset 0x25dc that the item-cost color updater compares against the equipment cost total.
+func	func_02113c70	Sleep_ResumeAudioAfterWake	keep	The post-sleep callback resumes active audio paths and clears the shared pause-request flag.
+func	func_02113ca8	Sleep_RequestAudioPause	keep	The sleep request helper asks active audio paths to pause and sets the shared request flag.
+func	func_02113ce0	Sleep_IsAudioPauseComplete	keep	The sleep controller predicate waits for each active audio path to pause before returning the shared request flag.
+func	func_02113d2c	Sleep_InitializeCallbacks	keep	func_02113d2c installs the pre-sleep no-op and post-sleep audio-resume callbacks and enables sleep processing.
+func	func_02113dec	SaveData_IncrementPlayTimeSecond	keep	func_02113dec increments seconds with base-sixty carries and saturates the saved clock at 999:59:59.
+func	func_02113e64	SaveData_InitializePlayTimeClock	keep	func_02113e64 initializes the tick baseline and starts the play-time clock paused when ticks are available.
+func	func_02113ea0	SaveData_UpdatePlayTime	keep	func_02113ea0 accumulates unpaused tick deltas and converts whole elapsed seconds into saved play-time increments.
+func	func_02114560	ResourceHeap_ClearExternalRegion	keep	func_02114560 returns both external-region lists to the pool and clears the base and size set by ResourceHeap_InitExternalRegion.
+func	func_0211460c	ResourceHeap_ReleaseAllocatedRegion	keep	func_0211460c returns both allocated-region lists to the pool and frees and clears its allocated base while retaining the original size-field behavior.

@@ -1,0 +1,55 @@
+func	func_0201de40	Task_InitializeResumeContext	keep	Stores preserved registers and the task-entry trampoline in the resume context initialized by Task_Create and Task_ReplaceFunctionAndRestart.
+func	func_02021e84	EfxAux_ReadColorCurve	keep	Reads four scalar channel records that EfxAux_UpdatePlaybackCurves evaluates and combines as four color components.
+func	func_02021eb8	EfxAux_ReleaseColorCurve	keep	Releases and clears the four allocated channel pointers of the color curve, retaining the null-object guard.
+func	func_02021ee4	EfxAux_ReadVectorCurve	keep	Sets vector evaluation mode and reads the three scalar channels subsequently consumed by Curve_EvaluateVector.
+func	func_02021f1c	EfxAux_ReleaseVectorCurve	keep	Releases and clears each of the vector curve's three allocated channel pointers.
+func	func_02022fac	EfxAux_CreateTilePositionedPlaybackNode	fix	Allocates and appends a keyed playback node with duplicate-key failure, then projects its tile and offsets only when a map is loaded.
+func	func_02025a38	EfxPool_SetPlaybackState	keep	Resolves a pool handle and writes the instance playback-state byte only when its existing value is zero or one.
+func	func_02025b00	Efx_ReserveTrackedInstanceSlot	keep	Marks the first available tracked-instance slot reserved and stores its input byte, returning zero when all four are occupied.
+func	func_02026024	Efx_RequestCurrentHandleReleaseAndReset	keep	Conditionally requests current-handle release, clears the handle and attachment state and resumes map texture animations.
+func	func_02033e38	Efx_InitializeSpriteResourceDescriptor	keep	Initializes links, key, payload pointers and flags for the sprite descriptor selected by Efx_ReadOrCreateResourcePayload.
+func	func_02036744	Efx_InitializeResourceNodeList	keep	Clears the current resource-node list links and counters during Efx_CreateResourceGroup.
+func	func_02036af4	Efx_FindResourceNodeByKey	keep	Searches the resource-node list for all three signed key components and returns the matching node or null.
+func	func_02036cb0	Efx_InitializeTextureResourceDescriptor	keep	Initializes the texture descriptor's links and key, clears owned pointers and sets invalid handles before its reset helper.
+func	func_02040bc8	Color_InitializeTransferResourceDescriptor	keep	Initializes the keyed descriptor, null buffers and invalid handle consumed by Color_ReadTransferResourcePayload.
+func	func_02041a18	Efx_InitializeOamSpriteResourceDescriptor	keep	Initializes the keyed descriptor and storage fields used by Efx_ReadOamSpriteResourcePayload.
+func	func_0204cc08	TextObject_SetVisibleById	keep	Finds the text-object ID and sets the visibility bit tested by TextObject_DrawGlyphQuads.
+func	func_0204eb18	Obj_ResetWindowTextState	keep	Frees buffered text and resets the shared window-text cursors, timing, callback, choice and control fields.
+func	func_0204fde0	Obj_DestroyMessageWindowTextObjects	keep	Destroys and invalidates each valid ID in the message window's three-text-object array.
+func	func_0204fe68	Obj_IsMessageWindowTextRevealComplete	keep	Requires every valid message-window text object to pass the text countdown and glyph-countdown completion test.
+func	func_0204ff0c	Obj_IsMessageWindowGlyphRevealComplete	keep	Tests the indexed message-window glyph countdown while retaining unconditional success for the first glyph.
+func	func_020506b4	Obj_BuildNextFramedWindowTextPage	keep	Builds the framed window's next page from its current remaining-text pointer and remaining character count.
+func	func_020506fc	Obj_IsFramedWindowTextRevealComplete	keep	Requires reveal completion for every valid ID in the framed window's ten-text-object array.
+func	func_020507a0	Obj_IsFramedWindowGlyphRevealComplete	keep	Tests the indexed framed-window glyph countdown while retaining the first-glyph success exception.
+func	func_02052f38	Obj_SetListWindowTextVisible	keep	Updates both row-object visibility arrays and the list text ID while preserving the disabled-list show guard.
+func	func_020575c8	UnitActorManager_StepPendingMovements	keep	Steps movement commands for actors with the pending bit and clears that bit when their processing completes.
+func	func_02061474	Battle_CopyCachedUnitOrderFromStart	keep	Forwards the output buffer and requested count to Battle_CopyCachedUnitOrder with starting index zero.
+func	func_020616cc	Battle_RunUnitMovementSelection	keep	Selects a movement destination through input or the existing automated path, executes actor movement and clears the movement display.
+func	func_02061bdc	Battle_UpdateUnitSelectionFromInput	keep	Resolves the cursor-covered unit or cycles selection from shoulder input and moves the cursor to the newly selected unit when permitted.
+func	func_02064510	UnitActor_GetRelativeDirectionAnimationFlags	keep	Looks up a direction-pair byte that displacement and battle-action callers combine with unit animation flags.
+func	func_02065d24	UnitActorManager_DrawActorGroundEffects	keep	Walks all actors and invokes the renderer that draws their surface-dependent effects and shadow sprites.
+func	func_02069778	ScriptBuiltin_PreviewUnitMovementRange	keep	Displays the unit tile-search range during the held-button preview and then restores selection state and frees a temporary search when allocated.
+func	func_0206b4a8	ScriptBuiltin_RunSceneMenu	keep	Saves and hides unit windows, runs the scene menu task and either restores the windows or starts queued events and yields indefinitely.
+func	func_0206c640	ScriptBuiltin_ShowSegmentedTextPanelBlocking	keep	Starts the segmented text-panel task from script arguments and yields until its absence predicate succeeds.
+func	func_0206d6bc	Battle_EnableCursorHeightWindow	keep	Enables the context bit that Battle_UpdateRuntimeTask uses to display and update cursor surface height.
+func	func_02084244	Text_AllocateFontResourceBytes	keep	Rounds the requested size to four bytes and allocates it from the font resource buffer subject to the existing capacity check.
+func	func_020860d4	MenuGraphics_AcquireCharacterStagingBuffer	keep	Reserves the fixed character-load staging buffer only when it is not busy and the request fits its capacity.
+func	func_02086118	MenuGraphics_ReleaseCharacterStagingBuffer	keep	Clears the character staging reservation only for the fixed buffer address and an active reservation.
+func	func_02087e78	Graphics_GetScreenBlendBrightness	keep	Returns the selected screen's signed brightness state later submitted by Graphics_FlushPendingScreenBrightness.
+func	func_02089404	Scene_HasRuntimeTasks	keep	Scans the same 24 task-pointer slots populated by Scene_StartRuntimeTasks and reports whether any remain nonnull.
+func	func_02089458	EventScript_SetSelectedMapId	keep	Stores the selected map ID set by scene-transition commands and consumed by EventScript_RequestSelectedMapAndEfxLoad.
+func	func_0208946c	EventScript_GetSelectedMapId	keep	Returns the saved map ID passed to Map_RequestLoad by EventScript_RequestSelectedMapAndEfxLoad.
+func	func_0208947c	EventScript_SetSceneLoadParameters	keep	Writes the four scene-load parameter bytes exposed by EventScript_GetSceneLoadParameters, preserving their original permutation.
+func	func_020898bc	SaveMenu_WriteSlotDataBlock	keep	Submits a slot-indexed 0x1608-byte save block at the secondary backup offset through the existing blocking writer and void-C ABI.
+func	func_0208c564	Map_StepTextureAnimation	keep	Advances an unpaused texture animation after its delay and frame countdown, applying the next or loop-start frame when appropriate.
+func	func_0208cafc	Map_DrawBatchedLayerQuads	keep	Draws visible layer quads in grouped geometry batches with shared texture state, clipping and depth offsets.
+func	func_0208ce30	Map_DrawLayerQuadsIndividually	keep	Submits visible map-layer quads individually with per-entry texture, alpha and depth settings and returns the largest sort value.
+func	func_020906c4	Map_StartTextureAnimationRange	keep	Validates the requested animation range, clears pause and delay state and applies the initial range frame.
+func	func_02090780	Map_ResetAndStopTextureAnimation	keep	Reapplies the configured range's first frame and clears the frame and delay countdowns to stop the texture animation.
+func	func_020907e8	Map_PauseTextureAnimation	keep	Finds the selected map texture animation and sets its pause bit, returning failure when no animation exists.
+func	func_02090814	Map_ResumeTextureAnimation	keep	Finds the selected map texture animation and clears its pause bit, returning failure when no animation exists.
+func	func_020925dc	Battle_QueueBackgroundWorkersTask	keep	Runs as the scene's battle worker task and attempts to queue both tile-search and unit AI-script workers.
+func	func_0209a994	EventScript_UpdateEffectPositionOffsetTask	keep	Interpolates all three current effect position-offset coordinates with line steppers and finalizes the task context after completion.
+func	func_0209d708	EventScript_OpAppendEffectAttachmentTile	keep	Forwards the script attachment key and packed tile coordinates to the bounded attachment-tile append helper.
+func	func_0209dbc4	EventScript_OpWaitCurrentEffectPlayback	keep	Installs the current-effect playback poll as the script wait condition under its scene gate, preserving the absent-handle behavior.
+func	func_0209dd5c	EventScript_OpStopMapTextureAnimation	keep	Resets and stops the selected map texture animation and updates its corresponding saved animation-state bits.
