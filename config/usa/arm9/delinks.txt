@@ -8696,7 +8696,7 @@ src/main/ScriptBuiltin_FindAdjacentGeneratedReplacementTarget.c:
     complete
     .text       start:0x0206b160 end:0x0206b194
 
-src/main/func_0206b194.c:
+src/main/ScriptBuiltin_SetPrimaryTextArgumentOpcode15F.c:
     complete
     .text       start:0x0206b194 end:0x0206b1b8
 
@@ -8708,7 +8708,7 @@ src/main/ScriptBuiltin_SetCursorHeightWindowEnabled.c:
     complete
     .text       start:0x0206b300 end:0x0206b334
 
-src/main/func_0206b1f8.c:
+src/main/ScriptBuiltin_SetPrimaryTextArgumentOpcode162.c:
     complete
     .text       start:0x0206b1f8 end:0x0206b21c
 
@@ -21270,7 +21270,7 @@ src/main/EventScript_ReadSavedByteSelectedStockItemForText.c:
     complete
     .text       start:0x02113c1c end:0x02113c54
 
-src/main/func_02113c54.c:
+src/main/EventScript_IsSegmentedTextPanelExitRequested.c:
     complete
     .text       start:0x02113c54 end:0x02113c6c
 
