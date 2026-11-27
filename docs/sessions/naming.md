@@ -24,11 +24,11 @@ Run one tools/selftest.sh and check its exit before committing tools.
 Commit tools and docs separately from src. Run one tools/land.sh gate
 without pushing. Keep the verdict rows as the durable evidence.
 
-The first eighty-eight landings covered 5219 verified aliases.
-The eighty-ninth adds 1 global names and 122 scoped bindings.
-The tree has 9901/10262 global names and 18518 scoped bindings.
+The first eighty-nine landings covered 5220 verified aliases.
+The ninetieth adds 0 global names and 153 scoped bindings.
+The tree has 9901/10262 global names and 18671 scoped bindings.
 Verdict tables are under docs/research/names/. Use rebind.py for scoped maps.
 
-Window text scopes are in bulk_bindings_188/ through bulk_bindings_191/.
-The OV012 step is under original-code and overlay-qualification review.
+Prompt and window scopes are in bulk_bindings_192/ through bulk_bindings_195/.
+The original OV012 program and SDK menu-byte roles are under review.
 Run names.py stale before reusing packs.

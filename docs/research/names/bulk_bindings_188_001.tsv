@@ -1,0 +1,22 @@
+field	Obj_ShowMessageAndWaitForInput|field:St.f0|f0	sizeMode	keep	The original stores one in this word and the constructor uses size mode one for message-derived window width and height.
+field	Obj_ShowMessageAndWaitForInput|field:St.f4|f4	verticalAnchorMode	keep	The constructor uses this zeroed word to interpret the signed Y placement operand relative to its existing anchor rules.
+field	Obj_ShowMessageAndWaitForInput|field:St.f8|f8	transitionMode	keep	The original supplies transition mode one and the constructor initializes the frame scale for the updater's scale transition.
+field	Obj_ShowMessageAndWaitForInput|field:St.fc|fc	frameStyle	keep	The original zero word is the constructor frame-style selector retaining the standard frame route.
+field	Obj_ShowMessageAndWaitForInput|field:St.f10|f10	xPlacementOperand	keep	The signed halfword receives 0x7fff and the constructor applies its horizontal-centering sentinel behavior.
+field	Obj_ShowMessageAndWaitForInput|field:St.f12|f12	yPlacementOperand	keep	The original stores the signed third parameter in this Y halfword and the constructor preserves its anchor and sentinel interpretation.
+field	Obj_ShowMessageAndWaitForInput|field:St.f14|f14	widthOperandPixels	keep	The constructor reads this byte as the width operand before comparing it to message content width on the active size path.
+field	Obj_ShowMessageAndWaitForInput|field:St.f15|f15	heightPixels	keep	This byte is the constructor explicit height operand retained for size modes that consume a supplied height.
+field	Obj_ShowMessageAndWaitForInput|field:St.f18|f18	titleSelector	keep	This zero word supplies the original absent-title selector used by constructor geometry.
+field	Obj_ShowMessageAndWaitForInput|field:St.f1c|f1c	revealDelayMode	keep	The message constructor forwards this word set to one to the page builder's zero-delay reveal mode.
+field	Obj_ShowMessageAndWaitForInput|field:St.b3|b3	textAdvanceInputSuppressed	keep	The original set bit reaches page-control bit one which clears text-advance requests in the controller.
+type	Obj_ShowMessageAndWaitForInput|type|St	MessageWindowCreationParameters	keep	This private 0x24-byte constructor record retains exact mode words, signed placements, byte dimensions and packed controls.
+field	Obj_ShowMessageAndWaitForInput|field:W.pr|pr	touchPositionBytes	keep	The original Touch_GetPos call writes the two coordinate bytes in reversed array order and only its return value qualifies dismissal.
+field	Obj_ShowMessageAndWaitForInput|field:W.h|h	windowId	keep	This word retains the created object ID for state polling and the pointer supplied to final close-and-destroy.
+field	Obj_ShowMessageAndWaitForInput|field:W.st|st	windowParameters	keep	This embedded record is cleared over exactly 0x24 bytes and populated before creating the message window.
+field	Obj_ShowMessageAndWaitForInput|field:W.buf|buf	messageRecord	keep	This sixteen-byte record receives low-halfword message lookup output and is passed unchanged to construction without a new success guard.
+type	Obj_ShowMessageAndWaitForInput|type|W	MessageWindowWaitWorkspace	keep	This private stack workspace preserves both touch bytes, padding, object ID, constructor record and copied message descriptor.
+param	Obj_ShowMessageAndWaitForInput|param:Obj_ShowMessageAndWaitForInput|o	taskContext	keep	The first argument supplies the offset-twelve yield callback used in both waits and is forwarded unchanged to the close helper.
+param	Obj_ShowMessageAndWaitForInput|param:Obj_ShowMessageAndWaitForInput|id	messageId	keep	The original truncates this word to sixteen bits before Msg_CopyRecord resolves the message descriptor.
+param	Obj_ShowMessageAndWaitForInput|param:Obj_ShowMessageAndWaitForInput|v	yPlacementOperand	keep	The original third parameter is signed halfword-sized and is stored into the creation record Y placement halfword.
+local	Obj_ShowMessageAndWaitForInput|local:Obj_ShowMessageAndWaitForInput:line41|w	messageWindowWorkspace	keep	This stack local retains the original descriptor, parameters, ID and touch-output bytes across the open and input waits.
+local	Obj_ShowMessageAndWaitForInput|local:Obj_ShowMessageAndWaitForInput:line42|r	dismissInputMask	keep	This signed local receives pressed-button bits or synthetic one after successful touch sampling before the original mask-three test.

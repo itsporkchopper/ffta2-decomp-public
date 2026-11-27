@@ -1,0 +1,53 @@
+field	Obj_CreateTileText|field:L.id|id	nextObjectId	keep	The original loads list offset eight into the new object ID and increments that word after appending the object.
+type	Obj_CreateTileText|type|L	TileTextObjectListPrefixView	keep	The declared twelve-byte list prefix retains its first eight bytes and exposes only the registration ID counter.
+field	Obj_CreateTileText|field:G.list|list	objectList	keep	The original manager word at offset four supplies both the ID-counter owner and the DList_Append list argument.
+type	Obj_CreateTileText|type|G	TileTextObjectManagerPrefixView	keep	The declared eight-byte manager prefix contains the registration-list pointer without classifying the preceding word.
+field	Obj_CreateTileText|field:A.a|a	positionX	keep	The original copies this halfword to object X at 0x10 and the layout and raster receivers load it signed.
+field	Obj_CreateTileText|field:A.b|b	positionY	keep	The original copies this halfword to object Y at 0x12 and the raster receiver retains its signed wrapped row-offset calculation.
+field	Obj_CreateTileText|field:A.str|str	encodedText	keep	This pointer supplies the control-aware input scan and the optional line-width measurement.
+field	Obj_CreateTileText|field:A.w0|w0	glyphAdvanceReduction	keep	The original byte is passed to layout and raster receivers which subtract it from glyph advances.
+field	Obj_CreateTileText|field:A.f10|f10	fontPaletteEntryIndex	keep	The original stores this word at object 0x384 for font palette upload and the palette-group and tilemap-bank calculations.
+field	Obj_CreateTileText|field:A.f18|f18	bgIndex	keep	The original stores this word at object 0x388 for sub-BG tile allocation and the two transfer-kind selections.
+field	Obj_CreateTileText|field:A.f1c|f1c	messageId	keep	The original copies this halfword to object 0x372 and the message-ID getter returns that exact halfword.
+field	Obj_CreateTileText|field:A.f20|f20	suppliedTileGraphics	keep	The original forwards this word as the fifth upload argument and nonzero selects borrowed character graphics rather than internal raster allocation.
+field	Obj_CreateTileText|field:A.flag|flag	centerHorizontally	keep	The original bit selects the measured-width centering calculation before the resulting X value is stored as a halfword.
+type	Obj_CreateTileText|type|A	TileTextCreationParameters	keep	The complete declared 0x28-byte parameter record retains its halfword positions and raw unused members while supplying tile-text construction.
+param	Obj_CreateTileText|param:ResourceHeap_Alloc|a	heapId	keep	The original supplies heap selector four and ResourceHeap_Alloc uses it to choose the heap descriptor independently of entry-pool index three.
+param	Obj_CreateTileText|param:ResourceHeap_Alloc|b	byteCount	keep	The original requests 0x3a0 allocation bytes through this argument with its signed local prototype retained.
+param	Obj_CreateTileText|param:MI_CpuFill8|p	destination	keep	This pointer receives the original byte fills of the object and encoded-line workspaces.
+param	Obj_CreateTileText|param:MI_CpuFill8|v	fillByte	keep	The original supplies zero through this operand for each byte fill.
+param	Obj_CreateTileText|param:MI_CpuFill8|n	byteCount	keep	The original passes each fill extent in bytes including the object and both line workspaces.
+param	Obj_CreateTileText|param:MI_CpuCopy8|s	source	keep	The original copy source is the stack array of palette-group words.
+param	Obj_CreateTileText|param:MI_CpuCopy8|d	destination	keep	The original copy destination is object offset 0x278.
+param	Obj_CreateTileText|param:MI_CpuCopy8|n	byteCount	keep	The original copy transfers exactly 0xf8 bytes of palette-group workspace.
+param	Obj_CreateTileText|param:Obj_InitBaseState|o	object	keep	The receiver clears and initializes the allocated object common prefix through this pointer.
+param	Obj_CreateTileText|param:Text_GetLineWidth|s	encodedText	keep	The receiver scans this encoded input to return the low-byte line width used for horizontal centering.
+param	Obj_CreateTileText|param:Text_IsControlCode|c	encodedByte	keep	The receiver classifies this encoded byte by testing whether both high bits are set.
+param	Obj_CreateTileText|param:Text_ControlCodeEquals|c	encodedByte	keep	The receiver passes this encoded byte to Text_GetControlCode before comparing the result.
+param	Obj_CreateTileText|param:Text_ControlCodeEquals|w	controlCode	keep	The receiver compares this argument with the decoded code or the original negative-one result.
+param	Obj_CreateTileText|param:Text_GetControlCode|c	encodedByte	keep	The receiver returns this encoded byte low five bits only when its control-byte test succeeds.
+param	Obj_CreateTileText|param:Text_GetControlArgument|p	controlToken	keep	The receiver loads the argument byte at this control-token pointer plus one.
+param	Obj_CreateTileText|param:Text_GetLineLength|s	encodedText	keep	The receiver counts encoded bytes from this pointer while skipping control arguments and stopping at the original terminators.
+param	Obj_CreateTileText|param:Text_ResolveSubstitution|a	substitutionId	keep	The original control-ten argument is passed as this resolver selector to obtain substitution text.
+param	Obj_CreateTileText|param:FX_ModS32|a	dividend	keep	The original font palette index is the dividend loaded into the signed hardware remainder operation.
+param	Obj_CreateTileText|param:FX_ModS32|b	divisor	keep	The original supplies four as the hardware remainder divisor while retaining the declared unsigned carrier.
+param	Obj_CreateTileText|param:Obj_InitializeTileTextTransferLayout|o	tileTextObject	keep	The receiver reads this tile-text object byte count and signed positions before storing tile counts and screen offsets.
+param	Obj_CreateTileText|param:Obj_InitializeTileTextTransferLayout|a	glyphAdvanceReduction	keep	The receiver subtracts this amount times the inter-glyph count before narrowing the computed width to a byte.
+param	Obj_CreateTileText|param:Obj_InitializeTileTextTransferLayout|c	encodedLine	keep	The original fourth argument points at the finalized encoded-line bytes used by the transfer-layout scan.
+param	Obj_CreateTileText|param:Obj_BuildAndUploadTileTextGraphics|o	tileTextObject	keep	The receiver reads this object geometry and palette-group words before building and uploading tile graphics.
+param	Obj_CreateTileText|param:Obj_BuildAndUploadTileTextGraphics|a	glyphAdvanceReduction	keep	The original input byte reaches the receiver advance subtraction without changing its narrower declared representation.
+param	Obj_CreateTileText|param:Obj_BuildAndUploadTileTextGraphics|c	encodedLine	keep	The original fourth argument supplies the encoded glyph and control stream consumed by the raster builder.
+param	Obj_CreateTileText|param:Obj_BuildAndUploadTileTextGraphics|d	suppliedTileGraphics	keep	The receiver nonzero path uses this fifth argument as borrowed row graphics and queues transfers without freeing that source.
+param	Obj_CreateTileText|param:DList_Append|o	object	keep	The original append receiver links this new object through its preceding and following node pointers.
+param	Obj_CreateTileText|param:DList_Append|l	objectList	keep	The original append receiver treats this argument as the list-head address passed from the manager.
+param	Obj_CreateTileText|param:Obj_CreateTileText|a	parameters	keep	This record supplies all original construction operands while its unresolved members retain their existing representations.
+local	Obj_CreateTileText|local:Obj_CreateTileText:line36|vals	paletteGroupWords	keep	This local points at the stack palette words filled by encoded-byte index and copied to object offset 0x278.
+local	Obj_CreateTileText|local:Obj_CreateTileText:line37|data	encodedLineBuffer	keep	This local points at the shared buffer cleared for 0x3e bytes before the original unchecked encoded writes.
+local	Obj_CreateTileText|local:Obj_CreateTileText:line39|o	tileTextObject	keep	This local retains the new 0x3a0-byte object through initialization and registration before returning its ID.
+local	Obj_CreateTileText|local:Obj_CreateTileText:line40|r6	encodedTextCursor	keep	This local scans the encoded source while retaining the original two-byte source advance for each emitted substitution byte.
+local	Obj_CreateTileText|local:Obj_CreateTileText:line41|hi	paletteGroupBits	keep	This local retains control-five argument bits which are ORed with the font palette remainder for each emitted byte.
+local	Obj_CreateTileText|local:Obj_CreateTileText:line42|n	encodedByteCount	keep	This local counts emitted encoded bytes with the original mask to eight bits before storage at object offset 0x274.
+local	Obj_CreateTileText|local:Obj_CreateTileText:line43|r9	substitutionText	keep	This local receives the substitution resolver output and supplies bytes under the original null and line-length tests.
+local	Obj_CreateTileText|local:Obj_CreateTileText:line44|frame	encodedLineWorkspace	keep	This declared stack aggregate contains the volatile parser counter followed by the palette-group workspace.
+field	Obj_CreateTileText|field|line	parsedLineCount	keep	The original stack word counts parser line advances with eight-bit wrapping and does not determine the two-row transfer layout.
+field	Obj_CreateTileText|field|vals	encodedBytePaletteGroups	keep	The complete sixty-two-word array is cleared and copied for 0xf8 bytes while preserving its unchecked encoded-byte indexing.
