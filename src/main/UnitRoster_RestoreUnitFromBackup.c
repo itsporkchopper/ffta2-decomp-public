@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u8 *func_020bd270(void);
+extern u8 *SaveData_GetUnitRosterBase(void);
 extern s32 Unit_GetProperty(void *, s32);
 extern void *Unit_FindFreeRecord(s32);
 extern void MI_CpuCopy8(const void *, void *, s32);
@@ -20,7 +20,7 @@ static inline BOOL nz4(void *p)
 void UnitRoster_RestoreUnitFromBackup(void)
 {
     u8 *q; void *r5;
-    q = func_020bd270() + 0x1aa0;
+    q = SaveData_GetUnitRosterBase() + 0x1aa0;
     if (zero6(q)) return;
     if (!nz4(q)) return;
     r5 = Unit_FindFreeRecord(0);

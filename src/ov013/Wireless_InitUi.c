@@ -6,7 +6,7 @@ extern Q *gWirelessUi;
 extern u8 gWirelessResult;
 extern u8 gWirelessResourceName[];
 extern u8 gWirelessHelpLayoutName[];
-extern u32 data_0212f280;
+extern u32 gUiWindowSharedHelpLayoutResource;
 
 extern Q *Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
@@ -31,8 +31,8 @@ void Wireless_InitUi(Self *self)
     sp.d = 3;
     sp.e = 2;
     gWirelessUi->f0 = UiDsl_SubmitLoadDescriptor(&sp);
-    if (data_0212f280 == 0) {
-        data_0212f280 = UiLayout_Load(gWirelessHelpLayoutName, 2);
+    if (gUiWindowSharedHelpLayoutResource == 0) {
+        gUiWindowSharedHelpLayoutResource = UiLayout_Load(gWirelessHelpLayoutName, 2);
     }
     for (;;) {
         if (UiResource_AreLoadsComplete() != 0) break;

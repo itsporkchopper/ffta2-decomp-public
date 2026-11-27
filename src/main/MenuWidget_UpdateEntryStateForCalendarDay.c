@@ -4,7 +4,7 @@ typedef struct { u8 p0[0xb]; u8 b0b; u8 b0c; u8 b0d; u8 p1[2]; u8 b10; u8 b11; u
 typedef struct { u8 a[28]; } B;
 extern R *MenuWidget_GetSavedEntryRecord(u32 id);
 extern C *SystemData_GetMenuEntryDefinition(u32 id);
-extern s32 func_020f2214(R *r);
+extern s32 MenuWidget_HasNonzeroEntryRecordResultCode(R *r);
 extern u32 SaveData_GetCalendarMonth(void);
 extern u32 SaveData_GetCalendarDayOfMonth(void);
 extern void MenuWidget_ApplyEntryDayCountdown(u32 id, u32 v);
@@ -24,7 +24,7 @@ void MenuWidget_UpdateEntryStateForCalendarDay(u32 id)
     switch (r->lo) {
     case 1:
         ch = 0;
-        if (func_020f2214(r) == 0) return;
+        if (MenuWidget_HasNonzeroEntryRecordResultCode(r) == 0) return;
         if (c->b0b != 0) {
             if (c->b0b != SaveData_GetCalendarMonth()) ch = 1;
         }

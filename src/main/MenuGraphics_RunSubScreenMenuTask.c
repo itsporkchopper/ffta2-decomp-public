@@ -65,7 +65,7 @@ extern u8 gMenuGraphicsSubScreenVariableMessageTextObjectId[];
 extern u8 gMenuGraphicsSubScreenCombinedMessageTextObjectId[];
 extern u8 gMenuGraphicsSubScreenEncodedValueTextObjectId[];
 
-extern u8 *func_020bd270(void);
+extern u8 *SaveData_GetUnitRosterBase(void);
 extern void MI_CpuFill8(void *p, s32 v, u32 n);
 extern void Bg_ConfigureSubLayout(s32 a);
 extern void MenuGraphics_ResetSubDisplay(void);
@@ -101,7 +101,7 @@ extern void MenuGraphics_ApplySubBgTilemapVariant(void *o, s32 f);
 extern void Bg_SetSubScroll(s32 a, s32 b, s32 c);
 extern void MenuGraphics_QueueSubOam(void);
 
-#define SV() (func_020bd270() + 0x2000)
+#define SV() (SaveData_GetUnitRosterBase() + 0x2000)
 #define P data_02131aa0
 
 void MenuGraphics_RunSubScreenMenuTask(O *o)
@@ -241,7 +241,7 @@ c1:
                 MenuGraphics_DrawSubSprites(-1, gMenuGraphicsSubScreenMenuSpriteResource.f0c + 120, (s16)(P[16] - 0x60 + (v * 0x44) / 0x63), P[20], 3, 0, -1, 0);
             }
 
-            t1 = *(u16 *)(func_020bd270() + 0x25e0);
+            t1 = *(u16 *)(SaveData_GetUnitRosterBase() + 0x25e0);
             MenuGraphics_DrawSubDecimalDigits(t1, P[0x2a / 2], P[0x2c / 2], P[0x2e / 2], 4, 0, 5);
             t2 = *(u32 *)(SV() + 0x5dc);
             MenuGraphics_DrawSubDecimalDigits(t2, P[0x30 / 2], P[0x32 / 2], P[0x34 / 2], 8, 0, 6);

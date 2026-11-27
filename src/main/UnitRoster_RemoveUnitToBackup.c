@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern s32 UnitRoster_FindByProperty(s32, s32);
-extern u8 *func_020bd270(void);
+extern u8 *SaveData_GetUnitRosterBase(void);
 extern s32 Unit_GetProperty(void *, s32);
 extern void Unit_ClearEquipmentSlots(s32);
 extern void MI_CpuCopy8(s32, void *, s32);
@@ -28,7 +28,7 @@ void UnitRoster_RemoveUnitToBackup(s32 a)
     u8 *r4;
     s32 r5;
     r5 = UnitRoster_FindByProperty(4, a);
-    r4 = func_020bd270() + 0xaa0;
+    r4 = SaveData_GetUnitRosterBase() + 0xaa0;
     if (zero6(r5)) return;
     if (bit8(r5, 8)) return;
     if (nz4(r4 + 0x1000)) return;

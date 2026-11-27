@@ -21,7 +21,7 @@ extern struct {
     s32 f3c;
     s32 f40;
     s32 f44;
-} data_02132704;
+} gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad;
 extern const u8 gJobLabelIdsByAtlasIndexStorage[];
 extern u16 *ItemData_GetRecord(u32);
 extern u8 *JobLabel_GetUnitTypes(u32);
@@ -57,11 +57,11 @@ void ItemInfo_UpdateUnitTypeEquipmentPermissionTilemaps(void)
     u32 j;
 
     hd = *ItemData_GetRecord(gItemInfoState.f4);
-    pp[0] = Mem_AllocByCategory(data_02132704.f14, 0);
-    MI_CpuCopy8(data_02132704.f18, pp[0], data_02132704.f14);
-    B = Mem_AllocByCategory(data_02132704.f3c, 0);
+    pp[0] = Mem_AllocByCategory(gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad.f14, 0);
+    MI_CpuCopy8(gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad.f18, pp[0], gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad.f14);
+    B = Mem_AllocByCategory(gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad.f3c, 0);
     pp[1] = B;
-    MI_CpuCopy8(data_02132704.f40, B, data_02132704.f3c);
+    MI_CpuCopy8(gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad.f40, B, gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad.f3c);
     i = 0;
     goto cond;
 body:
@@ -131,6 +131,6 @@ c2:
 cond:
     t = gJobLabelIdsByAtlasIndexStorage[i];
     if (t != 0) goto body;
-    TransferQueue_PushAndFree(0x18, data_02132704.f1c, pp[0], data_02132704.f14);
-    TransferQueue_PushAndFree(0x1a, data_02132704.f44, B, data_02132704.f3c);
+    TransferQueue_PushAndFree(0x18, gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad.f1c, pp[0], gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad.f14);
+    TransferQueue_PushAndFree(0x1a, gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad.f44, B, gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad.f3c);
 }

@@ -48,7 +48,7 @@ typedef struct Self {
 } Self;
 
 extern G *gWorldMap;
-extern void *data_0212f280;
+extern void *gUiWindowSharedHelpLayoutResource;
 extern void UiObj_RequestDestroy(void *);
 extern void UiTexture_Release(void *);
 extern void Mem_Free(void *);
@@ -117,8 +117,8 @@ void WorldMap_Exit(Self *self)
     Efx_ReleaseSceneRuntimeResources();
     Scene_ReleaseUiResources();
     UiResource_FreeLoadedData(gWorldMap->f18c);
-    UiResource_FreeLoadedData(data_0212f280);
-    data_0212f280 = 0;
+    UiResource_FreeLoadedData(gUiWindowSharedHelpLayoutResource);
+    gUiWindowSharedHelpLayoutResource = 0;
     UiTexture_ReleaseAll();
     UiResource_ReleaseAllLoadRequests();
     func_020b1950();

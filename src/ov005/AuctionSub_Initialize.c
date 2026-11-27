@@ -12,7 +12,7 @@ extern u8 gAuctionSubFoundation4BitTextureNameStorage[];
 extern u8 gAuctionSubFoundationTextureNameStorage[];
 extern u8 gAuctionSubUiDslResourceNameStorage[];
 extern u8 gAuctionSubHelpLayoutNameStorage[];
-extern u32 data_0212f280;
+extern u32 gUiWindowSharedHelpLayoutResource;
 
 extern u16 *Scene_GetPreviousState(void);
 extern void MenuGraphics_ResetSubDisplay(void);
@@ -117,7 +117,7 @@ void AuctionSub_Initialize(C *c)
     s.c = 3;
     s.d = 2;
     *(u32 *)(gAuctionSub + 0x38) = UiDsl_SubmitLoadDescriptor(&s);
-    data_0212f280 = UiLayout_Load(gAuctionSubHelpLayoutNameStorage, 2);
+    gUiWindowSharedHelpLayoutResource = UiLayout_Load(gAuctionSubHelpLayoutNameStorage, 2);
     for (;;) {
         if (UiResource_AreLoadsComplete()) break;
         c->cb(1);

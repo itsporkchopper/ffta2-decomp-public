@@ -2,7 +2,7 @@
 extern BOOL MenuGraphics_GetUnitStripState(void);
 extern s32 UnitList_CollectUnits(s32 a, s32 b, u32 *out, s32 n);
 extern s32 Unit_IsEligibleForCurrentOrderSelection(u32 o);
-extern void func_020ad95c(u32 *p, u8 n);
+extern void MenuGraphics_ClearUnitStripExitMarksForUnits(u32 *p, u8 n);
 void MenuGraphics_ClearEligibleUnitStripExitMarks(void)
 {
     u32 b[12];
@@ -24,5 +24,5 @@ body:
 cond:
     if (i < n) goto body;
     if (cnt == 0) return;
-    func_020ad95c(a, cnt);
+    MenuGraphics_ClearUnitStripExitMarksForUnits(a, cnt);
 }

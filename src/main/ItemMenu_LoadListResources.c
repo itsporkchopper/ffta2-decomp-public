@@ -4,7 +4,7 @@ typedef struct { u32 f0; u32 f4; u32 f8; void (*fc)(s32); } S;
 typedef struct { u32 f0; u32 f4; u8 f8; u8 f9; } L;
 extern u8 gItemMenuListLayoutLoadKeyStorage[];
 extern u8 gItemMenuHelpLayoutLoadKeyStorage[];
-extern u32 data_0212f280;
+extern u32 gUiWindowSharedHelpLayoutResource;
 extern void ResourceHeap_Shutdown(void);
 extern void ResourceHeap_InitCompactLayout(void);
 extern void UiDsl_InitLoadDescriptor(void *);
@@ -34,7 +34,7 @@ void ItemMenu_LoadListResources(S *a, s32 b)
     UiDsl_SubmitLoadDescriptor(&l);
     ItemMenu_SetSharedLayoutResource();
     if (b == 0) {
-        data_0212f280 = UiLayout_Load(gItemMenuHelpLayoutLoadKeyStorage, 2);
+        gUiWindowSharedHelpLayoutResource = UiLayout_Load(gItemMenuHelpLayoutLoadKeyStorage, 2);
     }
     if (b == 0) {
         i = 0;

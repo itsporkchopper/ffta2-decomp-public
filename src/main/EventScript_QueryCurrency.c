@@ -1,6 +1,6 @@
 #include "types.h"
-extern u8 *func_020bd270(void);
+extern u8 *SaveData_GetUnitRosterBase(void);
 u32 EventScript_QueryCurrency(void)
 {
-    return *(u32 *)(func_020bd270() + 0x25dc);
+    return *(u32 *)(SaveData_GetUnitRosterBase() + 0x25dc);
 }

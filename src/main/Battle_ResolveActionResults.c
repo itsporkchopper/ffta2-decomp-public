@@ -9,7 +9,7 @@ typedef struct {
 typedef struct {
     u8 pad0[0x10]; A actionDescriptor;
     u16 f2c; u16 primaryWeaponId; u16 f30; u16 actorStateAnimationId; u8 facingDirection; u8 f35; u16 f36; u32 actingUnit;
-} E;
+} BattleActionResultPrefix;
 typedef struct {
     u8 pad0[0x10]; u32 unit; u32 positionOverrideOriginalUnit; u16 stateAnimationId;
     u8 presentationCount : 4; u8 n_hi : 4; u8 facingDirection : 4; u8 itemArcActive : 1; u8 b5 : 1; u8 reflectionRequested : 1; u8 b7 : 1;
@@ -19,11 +19,11 @@ typedef struct {
         struct { u8 pad[0x114]; u8 f174; u8 f175; u8 pad176[2]; } tail;
     } u;
     u8 targetTileX; u8 targetTileY;
-} R;
+} BattleUnitResultView;
 typedef struct {
     u32 battleContext; u32 sourceUnit; u32 targetUnit; u16 abilityId; u16 h1; u8 sourceTileX, sourceTileY; s8 targetTileX, targetTileY; s32 effectValueScaleFx12;
     u32 f0 : 1; u32 f1 : 1; u32 f2 : 1; u32 f3 : 1; u32 f4 : 1; u32 f5 : 1; u32 f6 : 1; u32 f7 : 1; u32 f8 : 1;
-} L;
+} BattleAbilityEffectCalculationInput;
 typedef struct { u32 f0; u32 f4; u32 f8; u8 pad[0x20]; } Rs;
 typedef struct { u8 pad[0x20]; u32 pad0 : 1; u32 b1 : 1; u32 pad2 : 5; u32 b7 : 1; u32 pad8 : 3; u32 b11 : 1; u32 pad12 : 9; u32 b21 : 1; } Rec;
 typedef struct { u32 pad; u32 f4; u32 f8; u32 fc; u32 f10; } Item;
@@ -32,7 +32,7 @@ typedef struct { u32 w[4]; } B16;
 typedef struct { u8 pad[0xc]; u32 f0c; } O8;
 
 extern void MI_CpuFill8(void *, u32, u32);
-extern E *Battle_AppendActionResultNode(u32);
+extern BattleActionResultPrefix *Battle_AppendActionResultNode(u32);
 extern void Unit_SetFlag(u32, u32, u32);
 extern void Battle_ConfigureAbilityCalculationFlags(u8 *, u32, s32, s32, s32, u16);
 extern u32 Unit_GetBattleSlotProperty(u32, s32);
@@ -47,7 +47,7 @@ extern void Inventory_AdjustQuantity(u32, s32);
 extern void SaveData_AdjustBoundedIntCounter(s32);
 extern s32 Battle_CollectUnitFootprintTargetTiles(void *, u32, s32, s32, s32);
 extern s32 Battle_BuildAbilityTileList(void *, u32, u32, u32, u32, s32, s32, s32, s32);
-extern u32 Battle_GetPreviousActionResultNode(u32, E *);
+extern u32 Battle_GetPreviousActionResultNode(u32, BattleActionResultPrefix *);
 extern s32 Battle_CountActionUnitEntries(u32);
 extern u8 *Mem_AllocHeap5(s32);
 extern Item *Battle_GetActionUnitEntryByIndex(u32, s32);
@@ -57,21 +57,21 @@ extern s32 Battle_FindEligibleAbilityTargetTile(u32, u8 *, u8 *, s32, u8 *, u16)
 extern s32 Ability_UsesRandomUnitTargetSelection(u16);
 extern u32 Unit_FindAtTile(u32, u32);
 extern s32 Battle_GetAbilityTargetResultClass(u8 *, u32, u32, u32);
-extern s32 Battle_ApplyAbilityResourceCost(u8 *, A *, E *, s32, s32);
-extern s32 Battle_CalculateAbilityEffectResults(Rs *, L *);
+extern s32 Battle_ApplyAbilityResourceCost(u8 *, A *, BattleActionResultPrefix *, s32, s32);
+extern s32 Battle_CalculateAbilityEffectResults(Rs *, BattleAbilityEffectCalculationInput *);
 extern void Battle_AppendResultNotifications(u32, Rs *, s32, u32, u32);
 extern void Mem_Free(void *);
 extern u16 Battle_SelectRandomReplacementAbilityId(void);
 extern s32 Ability_UsesTileItemCollectionEffect(u16);
 extern u32 BattleMapObject_SelectTileItemAndRequestInventoryIncrement(u8 *, u32, u32, u32);
 extern void Battle_ApplyTemporaryUnitPositionOverrides(u8 *, void *, u32, u8 *, s32, u32);
-extern void Battle_ReleaseActionResultNode(u32, E *);
+extern void Battle_ReleaseActionResultNode(u32, BattleActionResultPrefix *);
 extern s32 abs(s32);
 extern s32 Battle_FindFirstResultUnitSlot(u32, void *);
 extern s32 Battle_FindNextResultUnitSlot(u32, s32, void *);
 extern u32 Battle_GetUnitTableEntry(s32);
 extern s32 Unit_FootprintContainsTile(u32, u32, u8, u8, u8);
-extern s32 BattleResult_HasUnitOutsideReflectionFollowup(E *, u32);
+extern s32 BattleResult_HasUnitOutsideReflectionFollowup(BattleActionResultPrefix *, u32);
 extern s32 Battle_UsesItemArcTargetResolution(u32, u32);
 extern void BattleVisual_TryBuildItemArcBetweenUnits(u32, u32, u32, void *);
 extern u32 Battle_FindPositionOverrideOriginalUnit(void *, u32);
@@ -90,7 +90,7 @@ extern s32 BattleResult_HasDropQueryOverride(Rs *, s32);
 extern s32 BattleResult_HasTileDisplacementRequest(Rs *, s32);
 extern s32 BattleResult_HasUnitPlacementRequest(Rs *, s32);
 extern void Unit_RecordAbilityFiveOutcome(u32, u32);
-extern R *Battle_AppendUnitResultNode(E *, u32, u32);
+extern BattleUnitResultView *Battle_AppendUnitResultNode(BattleActionResultPrefix *, u32, u32);
 extern s32 func_02062228(u32, u32);
 extern Rec *AbilityData_GetRecord(u32);
 extern void Unit_RecordAbilityReflection(u32);
@@ -106,16 +106,16 @@ extern s32 Battle_FindTraversableTileBeyondUnit(u32, u32, u8 *, u8 *);
 extern void Battle_ChooseRandomTraversableDestination(u32, u32, u32, u8 *, u8 *);
 extern void Battle_FindNearbyTraversableUnitDestination(u32, u32, u32, u32, u8 *, u8 *);
 extern void Battle_QueueUnitTileInteractions(u8 *, void *, u32);
-extern R *Battle_ResolveSelfAbilityEffects(Rs *, u32, u8 *, A *, E *, u8, u8, u8, u8, s32, s32, void *);
-extern s32 BattleResult_HasNonemptyUnitPresentations(R *);
-extern s32 Battle_TryDisplaceUnitAndApplyHeightChangeEffects(u8 *, u8, u8, u32, u32, u32, R *, void *, s32, u32, s32, s32, void *);
+extern BattleUnitResultView *Battle_ResolveSelfAbilityEffects(Rs *, u32, u8 *, A *, BattleActionResultPrefix *, u8, u8, u8, u8, s32, s32, void *);
+extern s32 BattleResult_HasNonemptyUnitPresentations(BattleUnitResultView *);
+extern s32 Battle_TryDisplaceUnitAndApplyHeightChangeEffects(u8 *, u8, u8, u32, u32, u32, BattleUnitResultView *, void *, s32, u32, s32, s32, void *);
 extern void Battle_AppendUnitStateChangeRecord(u32, s32, s32, s32, s32, s32, s32, void *);
 extern s32 Ability_UsesCurrentUnitFlagsForReactionCheck(u16);
 extern s32 Ability_IsAllowedForFallbackReaction(u16);
-extern s32 BattleResult_SumPresentationValueChanges(R *, s16 *);
+extern s32 BattleResult_SumPresentationValueChanges(BattleUnitResultView *, s16 *);
 extern s32 Unit_TestFlag(u32, s32);
 extern void Battle_QueueUnitFollowupAction(void *, u32, u32, u32, u32, u32, s32);
-extern void BattleResult_SetAllPresentationAnimationIds(R *, u32);
+extern void BattleResult_SetAllPresentationAnimationIds(BattleUnitResultView *, u32);
 extern void Dir_GetDelta(u32, u8 *, u8 *);
 extern u8 *Mem_AllocHeap5Tail(u32);
 extern u32 List_Append(u32, void *);
@@ -147,7 +147,7 @@ extern u8 *Battle_GetContext(void);
 extern s32 BattleScript_CallUnitOutcomeHook(u8 *, u32);
 extern s32 Ability_UsesContiguousTargetDisplacement(u16);
 extern void Battle_RestoreTemporaryUnitPositions(void *);
-extern void Battle_MoveDisplacementMarksToFinalUnitResults(E *);
+extern void Battle_MoveDisplacementMarksToFinalUnitResults(BattleActionResultPrefix *);
 extern s32 Battle_ProcessQueuedUnitTileInteractions(u32, u8 *, void *, s32);
 
 #pragma opt_lifetimes off
@@ -164,8 +164,8 @@ static inline s32 flg(u32 h, u32 m)
 
 u32 Battle_ResolveActionResults(u32 resultListOwner, u8 *battleContextInput, A *actionDescriptorInput, u32 initiatingUnit, u8 sourceTileX, u8 sourceTileY, u16 p6, s32 p7, void *p8, s32 p9, s32 p10, s32 p11, s32 effectValueScaleFx12, s32 p13)
 {
-    E *actionResultNode;
-    R *unitResultNode;
+    BattleActionResultPrefix *actionResultNode;
+    BattleUnitResultView *unitResultNode;
     u32 r6;
     s32 r7;
     s32 k3;
@@ -179,17 +179,17 @@ u32 Battle_ResolveActionResults(u32 resultListOwner, u8 *battleContextInput, A *
     B44 buf2c4;
     Rs placementEffectResults[4];
     u8 footprintTileBuffer[12];
-    L primaryCalculationInputs;
-    L secondaryWeaponCalculationInputs;
+    BattleAbilityEffectCalculationInput primaryCalculationInputs;
+    BattleAbilityEffectCalculationInput secondaryWeaponCalculationInputs;
     u32 placementUnits[12];
-    L untargetedCalculationInputs;
-    L selfReactionCalculationInputs;
-    L placementCalculationInputs;
+    BattleAbilityEffectCalculationInput untargetedCalculationInputs;
+    BattleAbilityEffectCalculationInput selfReactionCalculationInputs;
+    BattleAbilityEffectCalculationInput placementCalculationInputs;
     typedef struct { u8 x, y; } Pt;
     struct { u8 q134; u8 q135; s8 q136; s8 q137; u8 q138; u8 q139; u8 q13a; u8 q13b; s16 q13c; u16 q13e; u16 q140; u16 pad142; s32 q144; s32 q148; } q;
-    Rec *abilityRecord; u8 *targetTiles; u8 *currentTargetTile; R *sc0;
+    Rec *abilityRecord; u8 *targetTiles; u8 *currentTargetTile; BattleUnitResultView *sc0;
     s32 targetTileCount; s32 targetTileIndex; s32 sb4; s32 selfEffectsProcessed; s32 sac; s32 sa8; s32 sa4; s32 sa0;
-    u32 s9c; R *selfEffectResultNode; s32 s94; s32 resourceValueBeforeCost; u32 resultAnimationId; u32 emptyResultAnimationId; u32 pendingReflectionUnit; s32 s80; u8 targetUnitTileX; u8 targetUnitTileY;
+    u32 s9c; BattleUnitResultView *selfEffectResultNode; s32 s94; s32 resourceValueBeforeCost; u32 resultAnimationId; u32 emptyResultAnimationId; u32 pendingReflectionUnit; s32 s80; u8 targetUnitTileX; u8 targetUnitTileY;
     s32 s74; s32 s70; s32 s6c; s32 reflectionRequested; s32 fadeOutRequested; u32 positionOverrideOriginalUnit; s32 s5c; s32 s58;
     s32 placementUnitCount; u8 *placementUnitSlot; u32 s4c; u16 s48; u32 s44; s32 s40; s32 s3c; s32 s38; s32 s34;
     s32 i;
@@ -544,11 +544,11 @@ l78744:
     unitResultNode->u.el[0].f6 = Unit_GetNthWeapon(actionResultNode->actingUnit, G8(0xc937));
     BattleResult_BuildUnitPresentation(g, unitResultNode->u.el, effectResults, r7, resultAnimationId, emptyResultAnimationId, 0, 0, p13 ? 0 : actionResultNode->actingUnit, r6, unitResultNode->u.el[0].f6, abilityId, actionDescriptor->kind, p8, 1);
     Battle_AppendResultNotifications(resultListOwner, effectResults, r7, actionResultNode->actingUnit, r6);
-    sc0 = (R *)((u8 *)unitResultNode + 0x98);
+    sc0 = (BattleUnitResultView *)((u8 *)unitResultNode + 0x98);
     unitResultNode->presentationCount = unitResultNode->presentationCount + 1;
     if (BattleResult_HasSecondaryPresentationPhase(effectResults, r7) != 0) {
         BattleResult_BuildUnitPresentation(g, sc0, effectResults, r7, resultAnimationId, emptyResultAnimationId, 0, 1, p13 ? 0 : actionResultNode->actingUnit, r6, ((u16 *)sc0)[3], abilityId, actionDescriptor->kind, p8, 1);
-        sc0 = (R *)((u8 *)sc0 + 0x38);
+        sc0 = (BattleUnitResultView *)((u8 *)sc0 + 0x38);
         unitResultNode->presentationCount = unitResultNode->presentationCount + 1;
     }
     q.q144 = BattleResult_GetOutcomeFlags(effectResults, r7);

@@ -13,7 +13,7 @@ extern G gMenuUnitListRuntimeHeader;
 extern u8 gBtStatusDslResourceName[];
 extern u8 gHelpDslResourceName[];
 extern void *gUiWindowSharedStatusLayoutResource;
-extern void *data_0212f280;
+extern void *gUiWindowSharedHelpLayoutResource;
 
 extern void Scene_StartRuntimeTasks(s32);
 extern s32 Map_IsInitialized(void);
@@ -112,7 +112,7 @@ s32 PartyMenu_StepSceneLifecycle(void) {
         }
         Scene_EnsureSharedWindowTextures();
         gUiWindowSharedStatusLayoutResource = UiLayout_Load(gBtStatusDslResourceName, 2);
-        data_0212f280 = UiLayout_Load(gHelpDslResourceName, 2);
+        gUiWindowSharedHelpLayoutResource = UiLayout_Load(gHelpDslResourceName, 2);
         MenuSprites_StartContextCreationTask(6);
         gMenuUnitListRuntimeHeader.h0 = 10;
         break;

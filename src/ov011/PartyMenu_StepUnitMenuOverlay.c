@@ -39,7 +39,7 @@ extern s32 UiTextPanel_AreAllRegisteredSlotsUnused(void);
 extern G *PartyMenu_CreateContext(Self *);
 extern void PartyMenu_EnsureSharedWindowTextAllocation(void);
 extern void PartyMenu_BuildGroupedUnitEntries(G *);
-extern void func_02111458(u32);
+extern void ItemInfo_RequestUnitViewTransition(u32);
 extern s32 PartyMenu_TryShowUnitMessageWindow(u32);
 extern void ItemIcon_StartPaletteLoad(s32);
 extern void ItemIcon_StartBankLoad(s32, s32);
@@ -66,7 +66,7 @@ extern void PartyMenu_ReleaseSharedWindowTextAllocation(G *);
 extern void Obj_DestroyById(s32 *);
 extern void PartyMenu_ReleaseTexturesAndLoadedData(G *);
 extern void ItemIcon_UnloadSlot(s32);
-extern void func_0211147c(void);
+extern void ItemInfo_RequestMenuRestoreAfterUnitView(void);
 extern void MapCursor_SetTilePosition(s32, s32);
 extern void PartyMenu_FreeContext(void);
 
@@ -80,7 +80,7 @@ void PartyMenu_StepUnitMenuOverlay(Self *self) {
                 g = PartyMenu_CreateContext(self);
                 PartyMenu_EnsureSharedWindowTextAllocation();
                 PartyMenu_BuildGroupedUnitEntries(g);
-                func_02111458(g->p6c->w0);
+                ItemInfo_RequestUnitViewTransition(g->p6c->w0);
                 self->st = 0x2f;
             }
         }
@@ -191,7 +191,7 @@ void PartyMenu_StepUnitMenuOverlay(Self *self) {
                 ItemIcon_UnloadSlot(3);
                 ItemIcon_UnloadSlot(0);
                 ItemIcon_UnloadSlot(1);
-                func_0211147c();
+                ItemInfo_RequestMenuRestoreAfterUnitView();
                 MapCursor_SetTilePosition(g->p6c->b6e, g->p6c->b6f);
                 self->st = 7;
                 g->b602 = 0x39;

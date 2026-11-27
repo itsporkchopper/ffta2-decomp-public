@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u32 data_02125fd4;
+extern u32 gSystemVBlankDeferredWorkRequested;
 extern u8 data_027e0000[];
 extern void GraphicsTransferQueue_ProcessVBlank(void);
 extern void Wireless_TryBuildSendPacket(void);
@@ -11,11 +11,11 @@ extern void System_WakeThreadsOnVBlank(void);
 #pragma opt_propagation off
 void System_HandleVBlank(void)
 {
-    if (data_02125fd4 != 0) {
+    if (gSystemVBlankDeferredWorkRequested != 0) {
         GraphicsTransferQueue_ProcessVBlank();
     }
-    if (data_02125fd4 != 0) {
-        data_02125fd4 = 0;
+    if (gSystemVBlankDeferredWorkRequested != 0) {
+        gSystemVBlankDeferredWorkRequested = 0;
         Wireless_TryBuildSendPacket();
     }
     Bg_ApplySubScrollRegisters();

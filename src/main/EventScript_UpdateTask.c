@@ -15,7 +15,7 @@ typedef struct { u8 pad[8]; T *f8; } A;
 typedef struct { u32 p0 : 10; s32 f10 : 1; } F;
 
 extern u32 gUiWindowSharedStatusLayoutResource;
-extern u32 data_0212f280;
+extern u32 gUiWindowSharedHelpLayoutResource;
 extern const char gEventScriptSceneLoadStatusLayoutNameStorage[];
 extern const char gEventScriptSceneLoadHelpLayoutNameStorage[];
 extern const char gEventScriptCommonLoadStatusLayoutNameStorage[];
@@ -257,7 +257,7 @@ void EventScript_UpdateTask(A *a)
         case 2:
             if (Scene_FinishSharedWindowTextureRebinding() == 0) return;
             if (gUiWindowSharedStatusLayoutResource == 0) gUiWindowSharedStatusLayoutResource = UiLayout_Load(gEventScriptSceneLoadStatusLayoutNameStorage, 2);
-            if (data_0212f280 == 0) data_0212f280 = UiLayout_Load(gEventScriptSceneLoadHelpLayoutNameStorage, 2);
+            if (gUiWindowSharedHelpLayoutResource == 0) gUiWindowSharedHelpLayoutResource = UiLayout_Load(gEventScriptSceneLoadHelpLayoutNameStorage, 2);
             t->fc = 3;
             return;
         case 3:
@@ -281,7 +281,7 @@ void EventScript_UpdateTask(A *a)
         case 2:
             if (Scene_FinishSharedWindowTextureRebinding() == 0) return;
             if (gUiWindowSharedStatusLayoutResource == 0) gUiWindowSharedStatusLayoutResource = UiLayout_Load(gEventScriptCommonLoadStatusLayoutNameStorage, 2);
-            if (data_0212f280 == 0) data_0212f280 = UiLayout_Load(gEventScriptCommonLoadHelpLayoutNameStorage, 2);
+            if (gUiWindowSharedHelpLayoutResource == 0) gUiWindowSharedHelpLayoutResource = UiLayout_Load(gEventScriptCommonLoadHelpLayoutNameStorage, 2);
             t->fc = 3;
             return;
         case 3:

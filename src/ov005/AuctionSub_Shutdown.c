@@ -3,7 +3,7 @@
 typedef struct { u8 pad[0xc]; void (*cb)(s32); } C;
 
 extern u8 *gAuctionSub;
-extern u32 *data_0212f280;
+extern u32 *gUiWindowSharedHelpLayoutResource;
 extern void UiObj_RequestDestroy(void);
 extern s32 UiObj_TestRegistryAbsence(void *);
 extern u8 *Auction_GetSavedState(void);
@@ -80,10 +80,10 @@ void AuctionSub_Shutdown(C *c, s32 a, s32 b)
         MenuGraphics_SetSubScreenLayoutResetPending(1);
     }
     UiResource_FreeLoadedData(*(void **)(gAuctionSub + 0x38));
-    UiResource_FreeLoadedData(data_0212f280);
+    UiResource_FreeLoadedData(gUiWindowSharedHelpLayoutResource);
     {
         void *p = gAuctionSub;
-        data_0212f280 = 0;
+        gUiWindowSharedHelpLayoutResource = 0;
         Mem_Free(p);
     }
     gAuctionSub = 0;

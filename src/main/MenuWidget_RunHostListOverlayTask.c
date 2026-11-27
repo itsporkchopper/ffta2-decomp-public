@@ -5,7 +5,7 @@ typedef struct {
 extern struct { u32 p; Q *q; } gMenuWidgetTimedEntryFlowState;
 extern u32 gMenuWidgetHostListOverlaySlotId;
 extern u8 gMenuWidgetHostListHelpLayoutKeyStorage[];
-extern u32 data_0212f280;
+extern u32 gUiWindowSharedHelpLayoutResource;
 extern const u8 gMenuWidgetHostListInitialStateTemplate[];
 extern s32 EventScript_GetOverlayLoadHandshakeState(void);
 extern void Overlay_LoadSlot(u32);
@@ -51,7 +51,7 @@ void MenuWidget_RunHostListOverlayTask(u32 *self)
     case 0:
         if (EventScript_GetOverlayLoadHandshakeState() != 1) return;
         Overlay_LoadSlot(gMenuWidgetHostListOverlaySlotId);
-        data_0212f280 = UiLayout_Load(gMenuWidgetHostListHelpLayoutKeyStorage, 2);
+        gUiWindowSharedHelpLayoutResource = UiLayout_Load(gMenuWidgetHostListHelpLayoutKeyStorage, 2);
         if (MsgGroup_GetLoadState(0x11) == 0) Msg_LoadGroup(6, 0x11, 1);
         self[2] = 1;
     case 1:
@@ -92,8 +92,8 @@ void MenuWidget_RunHostListOverlayTask(u32 *self)
                 gMenuWidgetTimedEntryFlowState.q = 0;
             }
             UiTextPanel_ReleaseGroup();
-            UiResource_FreeLoadedData(data_0212f280);
-            data_0212f280 = 0;
+            UiResource_FreeLoadedData(gUiWindowSharedHelpLayoutResource);
+            gUiWindowSharedHelpLayoutResource = 0;
             MsgGroup_Unload(0x11);
             UiTextPanel_SetGroupOffset(2, 0, 0);
             Overlay_UnloadCurrent();
@@ -142,8 +142,8 @@ void MenuWidget_RunHostListOverlayTask(u32 *self)
         if (gMenuWidgetTimedEntryFlowState.q->b434 == 2) {
             gMenuWidgetTimedEntryFlowState.q->f678 = (u32)gMenuWidgetTimedEntryFlowState.q + 0x460;
             UiTextPanel_ReleaseGroup();
-            UiResource_FreeLoadedData(data_0212f280);
-            data_0212f280 = 0;
+            UiResource_FreeLoadedData(gUiWindowSharedHelpLayoutResource);
+            gUiWindowSharedHelpLayoutResource = 0;
             MsgGroup_Unload(0x11);
             UiTextPanel_SetGroupOffset(2, 0, 0);
             Overlay_UnloadCurrent();

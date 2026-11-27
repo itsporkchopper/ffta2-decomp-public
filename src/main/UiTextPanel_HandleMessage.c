@@ -34,7 +34,7 @@ typedef struct Msg {
     s32 f8;
 } Msg;
 
-extern void *data_0212f280;
+extern void *gUiWindowSharedHelpLayoutResource;
 extern const u8 gUiTextPanelNonzeroSelectorTransitionPreset[];
 extern const u8 gUiTextPanelZeroSelectorTransitionPreset[];
 
@@ -63,7 +63,7 @@ s32 UiTextPanel_HandleMessage(Obj *self, Msg *msg)
     switch (msg->f0) {
     case 1:
         n = msg->f8;
-        g = data_0212f280;
+        g = gUiWindowSharedHelpLayoutResource;
         if (self == 0) {
             r = 0;
         } else {

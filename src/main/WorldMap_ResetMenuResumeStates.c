@@ -1,8 +1,8 @@
 #include "types.h"
 typedef struct { u8 a, b, c, d; } F;
-extern F data_0213143c;
+extern F gWorldMapMainMenuChoiceIndexStorage;
 void WorldMap_ResetMenuResumeStates(void)
 {
-    data_0213143c.c = 0;
-    data_0213143c.b = 0;
+    gWorldMapMainMenuChoiceIndexStorage.c = 0;
+    gWorldMapMainMenuChoiceIndexStorage.b = 0;
 }

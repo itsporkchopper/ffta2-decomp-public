@@ -1,25 +1,25 @@
 #include "types.h"
-typedef struct { s32 unit; s16 drawX; s16 drawY; u8 pad8[4]; s16 hc; u8 padE[2]; u8 statusIconAnimationPrefix[0x10]; s32 f20; u8 statusIconCount; u8 selectedStatusFlag; s8 statusIconYOffset; u8 pad27[5]; u8 affineIndex; u8 alternateSpriteVariant : 1; u8 f2d_r : 7; u8 pad2e[2]; } E30;
-typedef struct { s16 textX; s16 textY; u32 f4; u32 text; u32 fc; u32 f10; u32 f14; u32 f18; u16 messageId; u16 pad1e; u32 cachedGraphicsBuffer; u32 f24; } T;
+typedef struct { s32 unit; s16 drawX; s16 drawY; u8 pad8[4]; s16 hc; u8 padE[2]; u8 statusIconAnimationPrefix[0x10]; s32 f20; u8 statusIconCount; u8 selectedStatusFlag; s8 statusIconYOffset; u8 pad27[5]; u8 affineIndex; u8 alternateSpriteVariant : 1; u8 f2d_r : 7; u8 pad2e[2]; } MenuGraphicsUnitStripEntryView;
+typedef struct { s16 textX; s16 textY; u32 f4; u32 text; u32 fc; u32 f10; u32 f14; u32 f18; u16 messageId; u16 pad1e; u32 cachedGraphicsBuffer; u32 f24; } MenuGraphicsUnitStripTileTextParameters;
 typedef struct { u32 a, b; } P8;
 typedef struct { u8 alternateMarkerSprites : 1; u8 b1 : 7; } B1;
-typedef struct { u8 markerEntryCount; u8 markerY; s8 markerYStep; u8 markerTargetY; B1 fl[1]; } SL;
+typedef struct { u8 markerEntryCount; u8 markerY; s8 markerYStep; u8 markerTargetY; B1 fl[1]; } MenuGraphicsUnitStripMarkerStatePrefix;
 typedef struct { u32 a, b; u8 *e; u32 f, g, h; } A;
 typedef struct { u8 pad[0xc]; u8 *spriteGroups; } PP;
-typedef struct { s32 noStripSpriteGroups; u8 propertyIconCounts[4]; s32 formattedOrderValue; A valueFormat; u8 formattedValueText[0x40]; T detailTextParameters; T statusTextParameters; s32 cachedOrderUnits[20]; } W;
+typedef struct { s32 noStripSpriteGroups; u8 propertyIconCounts[4]; s32 formattedOrderValue; A valueFormat; u8 formattedValueText[0x40]; MenuGraphicsUnitStripTileTextParameters detailTextParameters; MenuGraphicsUnitStripTileTextParameters statusTextParameters; s32 cachedOrderUnits[20]; } MenuGraphicsUnitStripDrawWorkspace;
 typedef struct { u32 f0; u32 f4; u32 f8; } E12x;
-typedef struct { u8 pad[0x38c]; u32 renderedTextBytes; u32 renderedTextBuffer; } Z;
+typedef struct { u8 pad[0x38c]; u32 renderedTextBytes; u32 renderedTextBuffer; } MenuGraphicsTileTextObjectPrefix;
 typedef struct { s32 f0; s32 f4; s32 f8; u8 pad[0x10]; s32 f1c; s32 f20; u32 pad24[1]; } E28;
 typedef struct {
-    E30 stripEntries[9]; s32 f1b0; s32 f1b4; u32 pad1b8; u32 pad1bc; u32 pad1c0; s32 f1c4;
+    MenuGraphicsUnitStripEntryView stripEntries[9]; s32 f1b0; s32 f1b4; u32 pad1b8; u32 pad1bc; u32 pad1c0; s32 f1c4;
     u8 pad1c8[0x6c0 - 0x1c8];
     u8 selectedOrderPosition; u8 pad6c1[0xb]; s32 statusTextObjectId; s32 detailTextObjectId; u8 cachedStatusFlag; u8 pad6d5; u8 stripDisplayMode; u8 pad6d7[0x76e - 0x6d7]; u8 previewCount; u8 pad76f[0x864 - 0x76f];
     u32 b0 : 1; u32 statusDisplayEnabled : 1; u32 unitDetailsEnabled : 1; u32 b3 : 1; u32 b4 : 1; u32 b5 : 1; u32 b6 : 1; u32 b7 : 1; u32 b8 : 1; u32 stripSpriteGroupsAbsent : 1; u32 b10 : 1; u32 b11 : 1;
-} D510;
-extern D510 data_02130510;
+} MenuGraphicsUnitStripRenderStateView;
+extern MenuGraphicsUnitStripRenderStateView data_02130510;
 extern PP data_02130da0;
 extern u8 gMenuGraphicsStatusTextObjectId[];
-extern SL gMenuGraphicsUnitStripMarkerState;
+extern MenuGraphicsUnitStripMarkerStatePrefix gMenuGraphicsUnitStripMarkerState;
 extern u8 data_02130bbc[];
 extern s16 data_02130ef4[];
 extern struct { u8 pad[0xc2]; u16 hc2; } data_02130b10;
@@ -62,15 +62,15 @@ extern E12 *MenuGraphics_FindCachedBufferCopyById(u32);
 #define FC (data_02130da0.spriteGroups)
 void MenuGraphics_DrawUnitStripAndPreviews(void)
 {
-    D510 *unitStripState;
+    MenuGraphicsUnitStripRenderStateView *unitStripState;
     P8 *unitSpriteGroup;
     s32 hasMoreMarkerEntries;
-    W drawWorkspace;
+    MenuGraphicsUnitStripDrawWorkspace drawWorkspace;
     u32 r4;
     s32 i;
     u32 r6;
     u32 centerUnit;
-    E30 *stripEntry;
+    MenuGraphicsUnitStripEntryView *stripEntry;
     u32 r9;
     s32 decimalQuotient;
     s32 t;
@@ -79,7 +79,7 @@ void MenuGraphics_DrawUnitStripAndPreviews(void)
     u32 wrappedMarkerIndex;
     s32 markerIndex;
     u8 *markerSpriteData;
-    SL *stripMarkerState;
+    MenuGraphicsUnitStripMarkerStatePrefix *stripMarkerState;
     u8 *indicatorSpriteGroup;
     s32 cc;
     s32 previewByteOffset;
@@ -92,9 +92,9 @@ body:
     stripEntry = &data_02130510.stripEntries[i];
     unitSpriteGroup = MenuGraphics_FindUnitSpriteGroup(stripEntry);
     if (unitSpriteGroup == 0) goto next;
-    ((volatile W *)&drawWorkspace)->noStripSpriteGroups = 0;
+    ((volatile MenuGraphicsUnitStripDrawWorkspace *)&drawWorkspace)->noStripSpriteGroups = 0;
     unitStripState = &data_02130510;
-    if (((volatile D510 *)unitStripState)->stripDisplayMode == 0) {
+    if (((volatile MenuGraphicsUnitStripRenderStateView *)unitStripState)->stripDisplayMode == 0) {
         if (unitStripState->selectedOrderPosition + i - 5 >= 0x14) goto after;
     }
     if (data_02130510.statusDisplayEnabled != 0) {
@@ -224,7 +224,7 @@ L7398:
                 cc = Obj_CreateTileText(&drawWorkspace.detailTextParameters);
                 data_02130510.detailTextObjectId = cc;
                 if (cachedTextBufferEntry == 0) {
-                    Z *textObject = Obj_FindById(cc);
+                    MenuGraphicsTileTextObjectPrefix *textObject = Obj_FindById(cc);
                     MenuGraphics_StoreBufferCopyById(drawWorkspace.detailTextParameters.messageId, textObject->renderedTextBytes, textObject->renderedTextBuffer);
                 }
             }

@@ -1,7 +1,7 @@
 #include "types.h"
 
 typedef struct { u32 f0; u32 f4; u32 f8; void (*fc)(s32); } S;
-extern u32 data_0212f280;
+extern u32 gUiWindowSharedHelpLayoutResource;
 extern void UiTextPanel_ReleaseGroup(void);
 extern void EventScript_ReleaseChoiceFaceTexture(void);
 extern u32 ItemMenu_GetSharedLayoutResource(void);
@@ -18,8 +18,8 @@ void ItemMenu_ReleaseListResources(S *a, s32 b)
     EventScript_ReleaseChoiceFaceTexture();
     UiResource_FreeLoadedData(ItemMenu_GetSharedLayoutResource());
     if (b == 0) {
-        UiResource_FreeLoadedData(data_0212f280);
-        data_0212f280 = 0;
+        UiResource_FreeLoadedData(gUiWindowSharedHelpLayoutResource);
+        gUiWindowSharedHelpLayoutResource = 0;
     }
     if (b == 0) {
         i = 0;

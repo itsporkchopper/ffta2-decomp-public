@@ -17,7 +17,7 @@ extern u8 *SystemData_GetMenuEntryDefinition(u32 a);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern s32 MenuWidget_GetEntryRequiredAmount(u32 a, u32 b);
 extern u32 MenuWidget_ClassifyEntryGroupDeficits(MenuWidgetEntryGroupDataStorage *r);
-extern u8 *func_020bd270(void);
+extern u8 *SaveData_GetUnitRosterBase(void);
 extern s32 Inventory_GetOwnedMinusEquippedCount(u32 a);
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 
@@ -79,7 +79,7 @@ u32 MenuWidget_BuildEntryGroupDisplayData(u32 entryId, void *out, s32 filterForC
     }
     resultCode = MenuWidget_ClassifyEntryGroupDeficits(&displayData);
     if (filterForCurrentState != 0) {
-        (displayData.f0 == 1) ? (entryIndex = *(u16 *)(func_020bd270() + 0x25e0)) : (entryIndex = *(s32 *)(func_020bd270() + 0x25dc));
+        (displayData.f0 == 1) ? (entryIndex = *(u16 *)(SaveData_GetUnitRosterBase() + 0x25e0)) : (entryIndex = *(s32 *)(SaveData_GetUnitRosterBase() + 0x25dc));
         if (entryIndex >= (s32)displayData.f4) displayData.f4 = -1;
         unmetCount = 0;
         for (entryIndex = displayData.itemRequirementCount - 1; entryIndex >= 0; entryIndex--) {
@@ -93,10 +93,10 @@ u32 MenuWidget_BuildEntryGroupDisplayData(u32 entryId, void *out, s32 filterForC
             }
         }
         displayData.itemRequirementCount = unmetCount;
-        valueBuffer[0] = func_020bd270()[0x25e4];
-        valueBuffer[1] = func_020bd270()[0x25e5];
-        valueBuffer[2] = func_020bd270()[0x25e6];
-        valueBuffer[3] = func_020bd270()[0x25e7];
+        valueBuffer[0] = SaveData_GetUnitRosterBase()[0x25e4];
+        valueBuffer[1] = SaveData_GetUnitRosterBase()[0x25e5];
+        valueBuffer[2] = SaveData_GetUnitRosterBase()[0x25e6];
+        valueBuffer[3] = SaveData_GetUnitRosterBase()[0x25e7];
         nonzeroValueCount = unmetCount = 0;
         for (entryIndex = displayData.valueRequirementCount - 1; entryIndex >= 0; entryIndex--) {
             if (displayData.valueRequirements[entryIndex].requiredValue != 0) {

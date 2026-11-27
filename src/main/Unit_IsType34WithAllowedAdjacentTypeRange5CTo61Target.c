@@ -3,7 +3,7 @@
 extern s32 Unit_IsType34(void);
 extern s32 Unit_IsAdjacentTypeRange5CTo61TargetAllowed(s32, s32);
 
-s32 func_02098938(s32 a)
+s32 Unit_IsType34WithAllowedAdjacentTypeRange5CTo61Target(s32 a)
 {
     s32 r = Unit_IsType34();
     if (r == 0) return r;

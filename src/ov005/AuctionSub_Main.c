@@ -15,7 +15,7 @@ extern void AuctionSub_EnableSpriteDrawing(void);
 extern void Task_SetPostCallback(void *, void *);
 extern void AuctionSub_DrawSpriteEntries(void);
 extern void AuctionSub_RebuildDetailDisplay(s32, s32, s32);
-extern u8 *func_020bd270(void);
+extern u8 *SaveData_GetUnitRosterBase(void);
 extern void EventScript_SetOverlayLoadHandshakeState(s32);
 extern s32 EventScript_IsQueueActive(void);
 extern void Unit_ResolveSelector(s32);
@@ -48,7 +48,7 @@ s32 AuctionSub_Main(O *obj)
     AuctionSub_RebuildDetailDisplay(*(s32 *)(gAuctionSub + 0x15c), *p4 != 6, 0);
     st = 0;
     if (*p4 == 6) st = 1;
-    sv = func_020bd270();
+    sv = SaveData_GetUnitRosterBase();
     *(s32 *)(gAuctionSub + 0x158) = *(u16 *)(sv + 0x25e0);
     EventScript_SetOverlayLoadHandshakeState(2);
     w1: if (EventScript_IsQueueActive() != 0) { obj->cb(1); goto w1; }

@@ -79,7 +79,7 @@ typedef struct WorldMapInitAccess {
 } WorldMapInitAccess;
 
 extern WorldMapInitAccess *gWorldMap;
-extern s32 data_0212f280;
+extern s32 gUiWindowSharedHelpLayoutResource;
 extern s8 gWorldMapAreaPointIndices[];
 extern u8 gWorldMapWinSys1TextureName[], gWorldMapWinSys2TextureName[], gWorldMapWinSys3TextureName[], gWorldMapWinMiskTextureName[];
 extern u8 gWorldMapWinEventTextureName[], gWorldMapComFigureTextureName[], gWorldMapComSignalTextureName[], gWorldMapWinTitleTextureName[];
@@ -211,7 +211,7 @@ void WorldMap_Init(TaskCallbackAccess *self)
     gWorldMap->weatherWinTexture = UiTexture_GetOrLoad(0, gWorldMapWeatherWinTextureName, 2, 0);
     gWorldMap->areaWeatherTexture = UiTexture_GetOrLoad(0, gWorldMapEriaWeatherTextureName, 2, 0);
     gWorldMap->worldGraLayoutResource = UiLayout_Load(gWorldMapWorldGraLayoutName, 1);
-    data_0212f280 = UiLayout_Load(gWorldMapHelpLayoutName, 2);
+    gUiWindowSharedHelpLayoutResource = UiLayout_Load(gWorldMapHelpLayoutName, 2);
     WAIT(UiResource_AreLoadsComplete());
     gWorldMap->cursorAreaId = SaveData_GetByteVariable(0x16);
     gWorldMap->viewAreaId = gWorldMap->cursorAreaId;

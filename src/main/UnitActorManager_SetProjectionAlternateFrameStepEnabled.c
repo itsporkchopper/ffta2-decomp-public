@@ -7,7 +7,7 @@ typedef struct { u8 pad[0x2000]; u8 pad2[0x5a8]; O *f5a8; u8 pad3[4]; N **f5b0; 
 
 extern void UnitActor_SetDoubleAnimationStepEnabled(O *, u32);
 
-void func_0205929c(W *w, O *o, u32 v)
+void UnitActorManager_SetProjectionAlternateFrameStepEnabled(W *w, O *o, u32 v)
 {
     s32 i;
     UnitActor_SetDoubleAnimationStepEnabled(o, v);

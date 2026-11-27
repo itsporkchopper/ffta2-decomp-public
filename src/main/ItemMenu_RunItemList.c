@@ -143,7 +143,7 @@ extern void UiWindow_AdjustDefaultAnimatedNumber(s32);
 extern s32 UiWindow_IsDefaultNumberAnimationComplete(void);
 extern void Inventory_AdjustQuantity(u32, s32);
 extern void ItemMenu_SetEquipmentRowIndicatorFlag(u32, s32);
-extern s32 func_020bd270(void);
+extern s32 SaveData_GetUnitRosterBase(void);
 extern void ItemMenu_SetQuantity(u8);
 extern void Sound_PlayMenuExtEffect(s32);
 extern s32 UiObj_TestRegistryAbsence(void *);
@@ -650,7 +650,7 @@ L_9524:
             r4 = (u8)(r4 + 1);
             if (r4 + r10 == 0x63) goto L_9fb8;
         L_9f9c:
-            purchaseBudget = *(u32 *)((u8 *)func_020bd270() + 0x2000 + 0x5dc);
+            purchaseBudget = *(u32 *)((u8 *)SaveData_GetUnitRosterBase() + 0x2000 + 0x5dc);
             if ((u32)((r4 + 1) * r11) <= purchaseBudget) goto L_9f88;
         L_9fb8:
             if (itemRecord != 0) {

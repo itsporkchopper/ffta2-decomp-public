@@ -7,7 +7,7 @@ extern s32 func_020bb714(u32 *out, s32 max);
 extern s32 UnitList_CollectUnitsInSavedIndexByteList(u32 *out, s32 max);
 extern BOOL UnitList_IsModeTwoUnitEligible(u32);
 extern BOOL UnitList_IsModeFiveUnitEligible(u32);
-extern BOOL func_020bb32c(u32);
+extern BOOL UnitList_IsModeNineUnitEligible(u32);
 s32 UnitList_CollectUnits(u32 mode, u32 a, u32 *out, s32 max) {
     if (out != 0) MI_CpuFill8(out, 0, max * 4);
     switch (mode) {
@@ -20,7 +20,7 @@ s32 UnitList_CollectUnits(u32 mode, u32 a, u32 *out, s32 max) {
     case 6: return UnitRoster_CollectUnits(out, max, 1);
     case 7: return UnitRoster_CollectUnits(out, max, 2);
     case 8: return UnitList_CollectUnitsInSavedIndexByteList(out, max);
-    case 9: return Battle_CollectUnitsByPredicate(out, max, func_020bb32c);
+    case 9: return Battle_CollectUnitsByPredicate(out, max, UnitList_IsModeNineUnitEligible);
     }
     return 0;
 }

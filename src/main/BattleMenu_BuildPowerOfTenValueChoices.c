@@ -2,7 +2,7 @@
 extern struct { u32 pad[1]; u32 f4; } gBattleMenuRetainedChoiceState;
 extern u32 Msg_GetString(u32 a, s32 b, s32 c);
 extern u32 Unit_GetProperty(u32 a, s32 b);
-extern u8 *func_020bd270(void);
+extern u8 *SaveData_GetUnitRosterBase(void);
 extern void BattleMenu_DisableEntry(void *self, s32 i);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 UiTextPanel_GetMinimumGroupY(s32 a);
@@ -67,7 +67,7 @@ body:
                 BattleMenu_DisableEntry(self, i);
             }
         } else {
-            if (acc > *(u32 *)(func_020bd270() + 0x25dc)) BattleMenu_DisableEntry(self, i);
+            if (acc > *(u32 *)(SaveData_GetUnitRosterBase() + 0x25dc)) BattleMenu_DisableEntry(self, i);
         }
         self->f5c4[i] = acc;
         acc = acc * 10;

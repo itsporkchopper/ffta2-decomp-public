@@ -41,7 +41,7 @@ typedef struct Z { u8 pad[0xc]; u16 a; u16 b; } Z;
 extern WorldMapMiniInitStateView *data_ov006_02136200;
 extern u16 data_ov006_02136100;
 extern s8 data_021318a6;
-extern s32 data_0212f280;
+extern s32 gUiWindowSharedHelpLayoutResource;
 extern u8 gWorldMapMiniMiniWorldBackTextureName[], gWorldMapMiniMiniWorldGraTextureName[], gWorldMapMiniComFigureTextureName[];
 extern u8 gWorldMapMiniAucFoundation4bitTextureName[], gWorldMapMiniAucFoundationTextureName[], gWorldMapMiniComSignalTextureName[];
 extern u8 gWorldMapMiniAucSysLayoutName[], gWorldMapMiniMiniMapLayoutName[], gWorldMapMiniHelpLayoutName[];
@@ -195,7 +195,7 @@ w0:
     UiTexture_GetOrLoad(0, gWorldMapMiniComSignalTextureName, 2, 0);
     data_ov006_02136200->systemLayoutId = UiLayout_Load(gWorldMapMiniAucSysLayoutName, 1);
     data_ov006_02136200->mapLayoutId = UiLayout_Load(gWorldMapMiniMiniMapLayoutName, 1);
-    data_0212f280 = UiLayout_Load(gWorldMapMiniHelpLayoutName, 2);
+    gUiWindowSharedHelpLayoutResource = UiLayout_Load(gWorldMapMiniHelpLayoutName, 2);
 w3:
     if (UiResource_AreLoadsComplete() == 0) { task->yieldCallback(1); goto w3; }
     miniWorldFileEntry = FileEntry_OpenAndRead(gWorldMapMiniWorldMiniPath, 6);

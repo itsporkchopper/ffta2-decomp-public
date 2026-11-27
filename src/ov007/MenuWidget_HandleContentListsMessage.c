@@ -89,7 +89,7 @@ extern void UiTextPanel_Show(u32, u32, u32, u32);
 extern void MenuWidget_RefreshContentLists(void *);
 extern void UiObj_ConfigureTransitions(void *, void *);
 extern void UiObj_ShowTree(void *);
-extern u32 func_ov007_021355f0(void);
+extern u32 ClanPub_AreWindowEntryLeadSlotsPopulatedWithStateExclusions(void);
 extern u32 MenuWidget_CreateTextRow(u32, u32, u32);
 extern void MenuWidget_SetAttachedTextRowVisibility(void *, u32);
 extern void HitRects_Register(void *);
@@ -231,7 +231,7 @@ u32 MenuWidget_HandleContentListsMessage(MenuWidgetContentListsAccess *window, M
         break;
     }
     case 3:
-        if (data_ov007_02142970[0] == 2 && func_ov007_021355f0() != 0) {
+        if (data_ov007_02142970[0] == 2 && ClanPub_AreWindowEntryLeadSlotsPopulatedWithStateExclusions() != 0) {
             window->attachedTextRow = (void *)MenuWidget_CreateTextRow((u8)(window->previewCount - 1), 0x4310, 0);
             if (window->f30a == 0xff) {
                 MenuWidget_SetAttachedTextRowVisibility(window, 1);

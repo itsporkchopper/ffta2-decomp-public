@@ -3,7 +3,7 @@ typedef struct { u8 lo : 4; u8 f : 3; u8 b1; } R;
 typedef struct { u8 p0[0x58]; u16 h58; } C;
 extern R *MenuWidget_GetSavedEntryRecord(u32 id);
 extern C *SystemData_GetMenuEntryDefinition(u32 id);
-extern s32 func_020f2214(R *r);
+extern s32 MenuWidget_HasNonzeroEntryRecordResultCode(R *r);
 extern s32 MenuWidget_ClassifyEntryPrerequisites(u32 id);
 extern void MenuWidget_TransitionEntryState(u32 id, u32 a, u32 b);
 extern s32 SaveData_GetFlag(u32 v);
@@ -21,7 +21,7 @@ void MenuWidget_RefreshEntryConditionState(u32 id)
         MenuWidget_ApplyEntryStateOneTransition(id);
         return;
     case 1:
-        if (func_020f2214(r) != 0) return;
+        if (MenuWidget_HasNonzeroEntryRecordResultCode(r) != 0) return;
         if (MenuWidget_ClassifyEntryPrerequisites(id) == 1) return;
         MenuWidget_TransitionEntryState(id, 0, 0);
         return;

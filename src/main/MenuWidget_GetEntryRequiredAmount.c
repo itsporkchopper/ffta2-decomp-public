@@ -3,7 +3,7 @@ typedef struct { u8 b0; u8 p[0x12]; u8 b13; } C;
 typedef struct { u8 p[9]; u8 b9; } D;
 extern C *SystemData_GetMenuEntryDefinition(u32 id);
 extern void *SystemData_GetTable(s32 n);
-extern u8 *func_020bd270(void);
+extern u8 *SaveData_GetUnitRosterBase(void);
 extern D *SystemData_GetAdjustmentRecord(u32 id);
 extern s32 ItemMenu_IsAuctionPriceAdjustmentActive(void);
 extern float _ffltu(u32 v);
@@ -26,7 +26,7 @@ u32 MenuWidget_GetEntryRequiredAmount(u32 id, s32 flag)
     if (flag != 0) {
         f = 1.0f;
         if (SystemData_GetTable(12) != 0) {
-            d = SystemData_GetAdjustmentRecord(func_020bd270()[0x2000 + 0x5e8]);
+            d = SystemData_GetAdjustmentRecord(SaveData_GetUnitRosterBase()[0x2000 + 0x5e8]);
             if (d->b9 != 0) {
                 f = (float)(100 - d->b9) / 100.0f;
             }

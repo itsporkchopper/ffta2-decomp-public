@@ -3,7 +3,7 @@
 #pragma opt_strength_reduction off
 
 extern s32 gCallbackQueueVBlankCount;
-extern u32 data_02125fd4;
+extern u32 gSystemVBlankDeferredWorkRequested;
 extern u8 gCallbackQueueFirstHeadIndex[];
 extern u8 gCallbackQueueFirstSequenceCounter[];
 extern u8 gCallbackQueueRecordsAndSecondHeaderStorage[];
@@ -23,7 +23,7 @@ void CallbackQueue_Initialize(u32 a)
     s32 j;
     s32 i;
     gCallbackQueueVBlankCount = 0;
-    data_02125fd4 = 0;
+    gSystemVBlankDeferredWorkRequested = 0;
     i = 0;
     goto ocond;
 obody:

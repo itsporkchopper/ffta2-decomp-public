@@ -10,7 +10,7 @@ typedef struct Glob {
 } Glob;
 
 extern Glob gAuction;
-extern u32 data_0212f280;
+extern u32 gUiWindowSharedHelpLayoutResource;
 extern void Auction_ReleaseMainGraphics(void);
 extern void Auction_ReleaseAuxGraphics(void);
 extern void UiTextPanel_ReleaseGroup(void);
@@ -50,8 +50,8 @@ void Auction_ReleaseRuntimeResources(u32 *arg)
     UiResource_FreeLoadedData(gAuction.s->p[9]);
     UiResource_FreeLoadedData(gAuction.s->p[10]);
     UiResource_FreeLoadedData(gAuction.s->p[11]);
-    UiResource_FreeLoadedData(data_0212f280);
-    data_0212f280 = 0;
+    UiResource_FreeLoadedData(gUiWindowSharedHelpLayoutResource);
+    gUiWindowSharedHelpLayoutResource = 0;
     UiTexture_ReleaseAll();
     UiResource_ReleaseAllLoadRequests();
     func_020b1950();

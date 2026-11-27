@@ -51,21 +51,21 @@ typedef struct {
 } Fb;
 typedef struct {
     u8 *g;
-    u32 o1;
-    u32 o2;
-    u16 id;
-    u16 h0e;
-    u8 b10;
-    u8 b11;
-    s8 s12;
-    s8 s13;
-    s32 scale;
+    u32 sourceUnit;
+    u32 targetUnit;
+    u16 abilityId;
+    u16 reactionCheckAbilityId;
+    u8 sourceTileX;
+    u8 sourceTileY;
+    s8 targetTileX;
+    s8 targetTileY;
+    s32 effectValueScaleFx12;
     Fb fl;
-} B;
+} BattleAbilityEffectCalculationInput;
 typedef struct {
-    u32 f0, f4, f8, fc;
-    u32 p10[6];
-    u32 f28;
+    u32 f0, hitChancePercent, effectValue, operationFunctionIndex;
+    u32 unitFlagChangeBitsets[6];
+    u32 effectIndexAndFlags;
 } E;
 typedef struct { u8 pad[0x20]; union { u32 f20; struct { u32 lo : 24; u32 b24 : 1; } s; } u; } V40;
 typedef struct { u32 a, b, c; } Bf;
@@ -77,24 +77,24 @@ static inline s32 chk(u32 id)
 
 #define G32(off) (*(u32 *)(b->g + (off)))
 
-s32 Battle_CalculateAbilityEffectResults(u8 *a, B *b)
+s32 Battle_CalculateAbilityEffectResults(u8 *effectResultBuffer, BattleAbilityEffectCalculationInput *b)
 {
-    u32 r4;
-    u32 r5;
-    u32 r6;
-    u32 r7;
-    E *r8;
-    u32 r10;
-    u8 *r11;
+    u32 operationFunctionIndex;
+    u32 previewMode;
+    u32 effectTargetUnit;
+    u32 resultByteOffset;
+    E *effectResult;
+    u32 eligibilityFunctionIndex;
+    u8 *effectValueBase;
     Bf buf;
-    u16 h;
+    u16 reactionAbilityId;
     u32 o94;
     s32 mn;
-    u8 *p8c;
-    s32 n;
-    s32 i;
-    u32 v80;
-    u32 v7c;
+    u8 *hitChanceBase;
+    s32 effectResultCount;
+    s32 abilityEffectIndex;
+    u32 hitChanceFunctionIndex;
+    u32 effectValueFunctionIndex;
     s32 v78;
     u32 v74;
     u32 v70;
@@ -104,226 +104,226 @@ s32 Battle_CalculateAbilityEffectResults(u8 *a, B *b)
     u32 v60;
     u32 v5c;
     u32 v58;
-    u32 v54;
-    u32 v50;
-    u32 v4c;
-    u32 v48;
+    u32 savedSourceTileX;
+    u32 savedSourceTileY;
+    u32 savedTargetTileX;
+    u32 savedTargetTileY;
     u32 v44;
-    u32 v40p;
-    u32 v3c;
-    u32 v38;
+    u32 abilityRecordAddress;
+    u32 previewOutcomeFlags;
+    u32 sourcePrimaryWeaponId;
     u32 v34;
     u32 v30;
-    u32 ok;
+    u32 passesHitGate;
     u8 *g;
     u32 v2c;
     u32 v28;
-    u32 *p24;
-    u32 v20;
+    u32 *hitChanceSlot;
+    u32 operationValue;
     E *e1;
     u32 v18;
-    s32 t;
+    s32 hitChancePercent;
     u32 mc;
     u32 hv;
     u32 m4;
 
-    r5 = b->fl.f0;
-    if (b->o1 != 0) {
-        v54 = (u8)Unit_GetBattleSlotProperty(b->o1, 0x2e);
-        v50 = (u8)Unit_GetBattleSlotProperty(b->o1, 0x2f);
+    previewMode = b->fl.f0;
+    if (b->sourceUnit != 0) {
+        savedSourceTileX = (u8)Unit_GetBattleSlotProperty(b->sourceUnit, 0x2e);
+        savedSourceTileY = (u8)Unit_GetBattleSlotProperty(b->sourceUnit, 0x2f);
     }
-    if (b->o2 != 0) {
-        v4c = (u8)Unit_GetBattleSlotProperty(b->o2, 0x2e);
-        v48 = (u8)Unit_GetBattleSlotProperty(b->o2, 0x2f);
+    if (b->targetUnit != 0) {
+        savedTargetTileX = (u8)Unit_GetBattleSlotProperty(b->targetUnit, 0x2e);
+        savedTargetTileY = (u8)Unit_GetBattleSlotProperty(b->targetUnit, 0x2f);
     }
-    v38 = Unit_GetNthWeapon(b->o1, 0);
-    h = n = 0;
+    sourcePrimaryWeaponId = Unit_GetNthWeapon(b->sourceUnit, 0);
+    reactionAbilityId = effectResultCount = 0;
     if (b->fl.f2 == 0) {
-        *(u16 *)(b->g + 0xc400 + 0xae) = n;
-        *(u32 *)(b->g + 0xc000 + 0x4a8) = (u32)a;
-        *(u16 *)(b->g + 0xc400 + 0xac) = n;
+        *(u16 *)(b->g + 0xc400 + 0xae) = effectResultCount;
+        *(u32 *)(b->g + 0xc000 + 0x4a8) = (u32)effectResultBuffer;
+        *(u16 *)(b->g + 0xc400 + 0xac) = effectResultCount;
     }
-    if (chk(b->o2)) return 0;
-    if (Ability_HasEffectOperation0F(b->id) != 0) {
+    if (chk(b->targetUnit)) return 0;
+    if (Ability_HasEffectOperation0F(b->abilityId) != 0) {
         if (EventScript_ResolvePlacementTemplateIndex(0x7f) == 0xff) return 0;
     }
-    v40p = AbilityData_GetRecord(b->id);
+    abilityRecordAddress = AbilityData_GetRecord(b->abilityId);
     v74 = 0;
     if (b->fl.f2 != 0) {
         v60 = v74;
     } else {
-        r6 = b->o2;
-        v60 = Battle_CheckReactionAbilityFromUnitFlags(b->o1, r6, b->b10, b->b11, b->s12, b->s13, b->h0e, &h);
+        effectTargetUnit = b->targetUnit;
+        v60 = Battle_CheckReactionAbilityFromUnitFlags(b->sourceUnit, effectTargetUnit, b->sourceTileX, b->sourceTileY, b->targetTileX, b->targetTileY, b->reactionCheckAbilityId, &reactionAbilityId);
     }
     v6c = 0;
-    if (b->o2 != 0) v6c = Unit_TestFlagSafe(b->o2, 1);
-    if (b->o1 != 0) Unit_TestFlagSafe(b->o1, 1);
+    if (b->targetUnit != 0) v6c = Unit_TestFlagSafe(b->targetUnit, 1);
+    if (b->sourceUnit != 0) Unit_TestFlagSafe(b->sourceUnit, 1);
     if (b->fl.f4) v18 = 1; else v18 = 0;
-    v58 = Unit_TestFlag(r6, 0xe);
-    i = 0;
-    p8c = a + 4;
-    r11 = a + 8;
+    v58 = Unit_TestFlag(effectTargetUnit, 0xe);
+    abilityEffectIndex = 0;
+    hitChanceBase = effectResultBuffer + 4;
+    effectValueBase = effectResultBuffer + 8;
     { s32 K = 999; mn = -K; }
     goto lcond;
 lbody:
     v68 = v6c;
-    r6 = b->o2;
+    effectTargetUnit = b->targetUnit;
     v70 = 0;
-    *(u8 *)(b->g + 0xc000 + 0x4b3) = i;
+    *(u8 *)(b->g + 0xc000 + 0x4b3) = abilityEffectIndex;
     v64 = 0;
     v5c = 0;
-    switch (i) {
+    switch (abilityEffectIndex) {
     case 0:
-        r10 = *(u8 *)(v40p + 0x10);
-        r4 = *(u8 *)(v40p + 0x11);
-        v80 = *(u8 *)(v40p + 0x12);
-        v7c = *(u8 *)(v40p + 0x13);
+        eligibilityFunctionIndex = *(u8 *)(abilityRecordAddress + 0x10);
+        operationFunctionIndex = *(u8 *)(abilityRecordAddress + 0x11);
+        hitChanceFunctionIndex = *(u8 *)(abilityRecordAddress + 0x12);
+        effectValueFunctionIndex = *(u8 *)(abilityRecordAddress + 0x13);
         break;
     case 1:
-        r10 = *(u8 *)(v40p + 0x14);
-        r4 = *(u8 *)(v40p + 0x15);
-        v80 = *(u8 *)(v40p + 0x16);
-        v7c = *(u8 *)(v40p + 0x17);
+        eligibilityFunctionIndex = *(u8 *)(abilityRecordAddress + 0x14);
+        operationFunctionIndex = *(u8 *)(abilityRecordAddress + 0x15);
+        hitChanceFunctionIndex = *(u8 *)(abilityRecordAddress + 0x16);
+        effectValueFunctionIndex = *(u8 *)(abilityRecordAddress + 0x17);
         break;
     case 2:
-        r10 = *(u8 *)(v40p + 0x18);
-        r4 = *(u8 *)(v40p + 0x19);
-        v80 = *(u8 *)(v40p + 0x1a);
-        v7c = *(u8 *)(v40p + 0x1b);
+        eligibilityFunctionIndex = *(u8 *)(abilityRecordAddress + 0x18);
+        operationFunctionIndex = *(u8 *)(abilityRecordAddress + 0x19);
+        hitChanceFunctionIndex = *(u8 *)(abilityRecordAddress + 0x1a);
+        effectValueFunctionIndex = *(u8 *)(abilityRecordAddress + 0x1b);
         break;
     case 3:
-        r10 = *(u8 *)(v40p + 0x1c);
-        r4 = *(u8 *)(v40p + 0x1d);
-        v80 = *(u8 *)(v40p + 0x1e);
-        v7c = *(u8 *)(v40p + 0x1f);
+        eligibilityFunctionIndex = *(u8 *)(abilityRecordAddress + 0x1c);
+        operationFunctionIndex = *(u8 *)(abilityRecordAddress + 0x1d);
+        hitChanceFunctionIndex = *(u8 *)(abilityRecordAddress + 0x1e);
+        effectValueFunctionIndex = *(u8 *)(abilityRecordAddress + 0x1f);
         break;
     }
-    if (r10 == 0) goto lexit;
-    if (Battle_HasWeaponAttackAreaExpansion(b->o1, b->id, v38) != 0) r10 = 0xf;
-    if (G32(0xc930) & 0x40000000) r10 = 0xf;
-    if (r10 == 2) {
-        if (r6 != 0) goto lnext;
+    if (eligibilityFunctionIndex == 0) goto lexit;
+    if (Battle_HasWeaponAttackAreaExpansion(b->sourceUnit, b->abilityId, sourcePrimaryWeaponId) != 0) eligibilityFunctionIndex = 0xf;
+    if (G32(0xc930) & 0x40000000) eligibilityFunctionIndex = 0xf;
+    if (eligibilityFunctionIndex == 2) {
+        if (effectTargetUnit != 0) goto lnext;
     }
-    if (r10 == 0xa) {
+    if (eligibilityFunctionIndex == 0xa) {
         if (b->fl.f2 == 0) goto lnext;
-        r7 = n * 0x2c;
-        r6 = b->o1;
-        r8 = (E *)(a + r7);
-        r8->f28 |= 0x10;
+        resultByteOffset = effectResultCount * 0x2c;
+        effectTargetUnit = b->sourceUnit;
+        effectResult = (E *)(effectResultBuffer + resultByteOffset);
+        effectResult->effectIndexAndFlags |= 0x10;
         v68 = 0;
     } else {
         if (b->fl.f2 != 0) goto lnext;
-        r7 = n * 0x2c;
-        r8 = (E *)(a + r7);
-        r8->f28 &= ~0x10;
+        resultByteOffset = effectResultCount * 0x2c;
+        effectResult = (E *)(effectResultBuffer + resultByteOffset);
+        effectResult->effectIndexAndFlags &= ~0x10;
     }
-    if (Ability_HasBeyondUnitRelocationOperation(b->id) != 0) Unit_SetFlag(r6, 0xe, 0);
-    v78 = BattleCalc_CallFunction(b->g + 0x6c + 0xc400, 2, r10, gBattleEffectEligibilityArgumentFormat, b->o1, r6, b->id, r5);
-    if (r5 != 0) {
-        if (Ability_HasBeyondUnitRelocationOperation(b->id) != 0) Unit_SetFlag(r6, 0xe, v58);
+    if (Ability_HasBeyondUnitRelocationOperation(b->abilityId) != 0) Unit_SetFlag(effectTargetUnit, 0xe, 0);
+    v78 = BattleCalc_CallFunction(b->g + 0x6c + 0xc400, 2, eligibilityFunctionIndex, gBattleEffectEligibilityArgumentFormat, b->sourceUnit, effectTargetUnit, b->abilityId, previewMode);
+    if (previewMode != 0) {
+        if (Ability_HasBeyondUnitRelocationOperation(b->abilityId) != 0) Unit_SetFlag(effectTargetUnit, 0xe, v58);
     }
-    if (r10 == 0x12 || r10 == 0x14 || r10 - 0x16 <= 1) {
+    if (eligibilityFunctionIndex == 0x12 || eligibilityFunctionIndex == 0x14 || eligibilityFunctionIndex - 0x16 <= 1) {
         if (v18 != 0) v78 = 1;
     } else if (b->fl.f3 != 0) {
-        if (v78 == 0 && r5 == 0) {
-            v2c = Unit_TestFlagSafe(r6, 1);
-            v44 = Unit_TestFlagSafe(r6, 2);
+        if (v78 == 0 && previewMode == 0) {
+            v2c = Unit_TestFlagSafe(effectTargetUnit, 1);
+            v44 = Unit_TestFlagSafe(effectTargetUnit, 2);
             if (v2c != 0 || v44 != 0) {
-                Unit_SetFlag(r6, 1, 0);
-                Unit_SetFlag(r6, 2, 0);
-                v78 = BattleCalc_CallFunction(b->g + 0x6c + 0xc400, 2, r10, gBattleEffectRetryEligibilityArgumentFormat, b->o1, r6, b->id, 1);
+                Unit_SetFlag(effectTargetUnit, 1, 0);
+                Unit_SetFlag(effectTargetUnit, 2, 0);
+                v78 = BattleCalc_CallFunction(b->g + 0x6c + 0xc400, 2, eligibilityFunctionIndex, gBattleEffectRetryEligibilityArgumentFormat, b->sourceUnit, effectTargetUnit, b->abilityId, 1);
                 if (v78 != 0) v70 = 1;
-                Unit_SetFlag(r6, 1, v2c);
-                Unit_SetFlag(r6, 2, v44);
+                Unit_SetFlag(effectTargetUnit, 1, v2c);
+                Unit_SetFlag(effectTargetUnit, 2, v44);
             }
         }
     }
     if (b->fl.f6 == 0 && v70 == 0 && v78 == 0) goto lnext;
-    ((E *)(a + n * 0x2c))->fc = r4;
-    r8->f0 = 0;
-    if (v80 == 0) {
-        *(u32 *)(p8c + r7) = 0;
-        p24 = (u32 *)(p8c + r7);
+    ((E *)(effectResultBuffer + effectResultCount * 0x2c))->operationFunctionIndex = operationFunctionIndex;
+    effectResult->f0 = 0;
+    if (hitChanceFunctionIndex == 0) {
+        *(u32 *)(hitChanceBase + resultByteOffset) = 0;
+        hitChanceSlot = (u32 *)(hitChanceBase + resultByteOffset);
     } else {
         if (v70 != 0) {
-            v2c = Unit_TestFlagSafe(r6, 1);
-            v44 = Unit_TestFlagSafe(r6, 2);
-            Unit_SetFlag(r6, 1, 0);
-            Unit_SetFlag(r6, 2, 0);
+            v2c = Unit_TestFlagSafe(effectTargetUnit, 1);
+            v44 = Unit_TestFlagSafe(effectTargetUnit, 2);
+            Unit_SetFlag(effectTargetUnit, 1, 0);
+            Unit_SetFlag(effectTargetUnit, 2, 0);
         }
-        p24 = (u32 *)(p8c + r7);
-        *(u32 *)(p8c + r7) = BattleCalc_CallFunction(b->g + 0x6c + 0xc400, 1, v80, gBattleEffectHitChanceArgumentFormat, b->o1, r6, b->id, r5);
+        hitChanceSlot = (u32 *)(hitChanceBase + resultByteOffset);
+        *(u32 *)(hitChanceBase + resultByteOffset) = BattleCalc_CallFunction(b->g + 0x6c + 0xc400, 1, hitChanceFunctionIndex, gBattleEffectHitChanceArgumentFormat, b->sourceUnit, effectTargetUnit, b->abilityId, previewMode);
         if (v70 != 0) {
-            Unit_SetFlag(r6, 1, v2c);
-            Unit_SetFlag(r6, 2, v44);
+            Unit_SetFlag(effectTargetUnit, 1, v2c);
+            Unit_SetFlag(effectTargetUnit, 2, v44);
         }
-        if (r5 == 0 && *p24 == 0) {
-            Unit_RecordZeroHitChance(r6);
-            func_020670a8(b->o1);
+        if (previewMode == 0 && *hitChanceSlot == 0) {
+            Unit_RecordZeroHitChance(effectTargetUnit);
+            func_020670a8(b->sourceUnit);
         }
     }
-    if (*p24 != 0) {
-        if (v70 == 0 && v18 == 0) {} else *p24 = 0x64;
+    if (*hitChanceSlot != 0) {
+        if (v70 == 0 && v18 == 0) {} else *hitChanceSlot = 0x64;
     }
-    *(u32 *)(r11 + r7) = 0;
-    if (b->fl.f7) v7c = 2;
-    if (v7c != 0) {
-        *(u32 *)(r11 + r7) = BattleCalc_CallFunction(b->g + 0x6c + 0xc400, 4, v7c, gBattleEffectValueArgumentFormat, b->o1, r6, b->id, r5);
-        if (v70 != 0 && (s32)*(u32 *)(r11 + r7) < 0) *(u32 *)(r11 + r7) = 0;
+    *(u32 *)(effectValueBase + resultByteOffset) = 0;
+    if (b->fl.f7) effectValueFunctionIndex = 2;
+    if (effectValueFunctionIndex != 0) {
+        *(u32 *)(effectValueBase + resultByteOffset) = BattleCalc_CallFunction(b->g + 0x6c + 0xc400, 4, effectValueFunctionIndex, gBattleEffectValueArgumentFormat, b->sourceUnit, effectTargetUnit, b->abilityId, previewMode);
+        if (v70 != 0 && (s32)*(u32 *)(effectValueBase + resultByteOffset) < 0) *(u32 *)(effectValueBase + resultByteOffset) = 0;
     }
-    v20 = ((E *)r11)[n].f0;
-    v3c = BattleCalc_CallFunction(b->g + 0x6c + 0xc400, 0, r4, gBattleEffectPreviewOperationArgumentFormat, b->o1, r6, b->id, 1, v20);
-    mc = v3c & 0xc;
+    operationValue = ((E *)effectValueBase)[effectResultCount].f0;
+    previewOutcomeFlags = BattleCalc_CallFunction(b->g + 0x6c + 0xc400, 0, operationFunctionIndex, gBattleEffectPreviewOperationArgumentFormat, b->sourceUnit, effectTargetUnit, b->abilityId, 1, operationValue);
+    mc = previewOutcomeFlags & 0xc;
     if (mc != 0) {
-        s32 *e = (s32 *)(r11 + n * 0x2c);
+        s32 *e = (s32 *)(effectValueBase + effectResultCount * 0x2c);
         s32 x;
-        *e = (s32)((s64)((s64)(*e << 12) * b->scale + 0x800) >> 12) >> 12;
+        *e = (s32)((s64)((s64)(*e << 12) * b->effectValueScaleFx12 + 0x800) >> 12) >> 12;
         x = *e;
         x = (-999 > x) ? mn : (x > 999) ? 999 : x;
-        *(s32 *)(r11 + r7) = x;
+        *(s32 *)(effectValueBase + resultByteOffset) = x;
     }
-    if (b->fl.f1 != 0 && r10 != 0xa) {
-        r8->f28 &= ~0x400;
+    if (b->fl.f1 != 0 && eligibilityFunctionIndex != 0xa) {
+        effectResult->effectIndexAndFlags &= ~0x400;
         if (v60 != 0) {
-            hv = h;
+            hv = reactionAbilityId;
             switch (hv) {
             case 825: case 826: case 828:
                 goto l1358;
             case 827: case 830: case 837:
                 if (b->fl.f8 != 0) goto l14ac;
 l1358:
-                if (*p24 == 0x64) goto l14ac;
+                if (*hitChanceSlot == 0x64) goto l14ac;
                 v74 = 1;
-                *p24 = 0;
-                if (r5 == 0) {
-                    Unit_RecordReactionAbilityActivation(r6);
-                    func_020670a8(b->o1);
+                *hitChanceSlot = 0;
+                if (previewMode == 0) {
+                    Unit_RecordReactionAbilityActivation(effectTargetUnit);
+                    func_020670a8(b->sourceUnit);
                 }
                 goto l14ac;
             case 834: case 839:
-                if (r4 != 0 && mc != 0) {
-                    if (!(((v3c & 1) && (s32)*(u32 *)(r11 + r7) > 0) || ((v3c & 2) && (s32)*(u32 *)(r11 + r7) < 0))) goto l14ac;
-                    m4 = v3c & 4;
-                    if (m4 && (v3c & 8)) goto l14ac;
+                if (operationFunctionIndex != 0 && mc != 0) {
+                    if (!(((previewOutcomeFlags & 1) && (s32)*(u32 *)(effectValueBase + resultByteOffset) > 0) || ((previewOutcomeFlags & 2) && (s32)*(u32 *)(effectValueBase + resultByteOffset) < 0))) goto l14ac;
+                    m4 = previewOutcomeFlags & 4;
+                    if (m4 && (previewOutcomeFlags & 8)) goto l14ac;
                     switch (hv) {
                     case 834:
-                        if (r4 != 1) goto l14ac;
+                        if (operationFunctionIndex != 1) goto l14ac;
                         if (m4 == 0) goto l14ac;
-                        if (r5 == 0) v64 = 1;
-                        r8->f28 |= 0x400;
+                        if (previewMode == 0) v64 = 1;
+                        effectResult->effectIndexAndFlags |= 0x400;
                         v74 = 1;
                         v5c = 1;
                         goto l14ac;
                     case 839:
                         if (m4 == 0) goto l14ac;
-                        ((E *)(a + n * 0x2c))->f28 |= 0x400;
-                        *p24 = 0;
-                        ((E *)(a + n * 0x2c))->f28 |= 0x800;
-                        if (r5 == 0) {
-                            Unit_RecordReactionAbilityActivation(r6);
-                            func_020670a8(b->o1);
+                        ((E *)(effectResultBuffer + effectResultCount * 0x2c))->effectIndexAndFlags |= 0x400;
+                        *hitChanceSlot = 0;
+                        ((E *)(effectResultBuffer + effectResultCount * 0x2c))->effectIndexAndFlags |= 0x800;
+                        if (previewMode == 0) {
+                            Unit_RecordReactionAbilityActivation(effectTargetUnit);
+                            func_020670a8(b->sourceUnit);
                         }
-                        if (r5 != 0) r8->f0 = v3c;
+                        if (previewMode != 0) effectResult->f0 = previewOutcomeFlags;
                         v74 = 1;
                         goto l14ac;
                     }
@@ -333,87 +333,87 @@ l1358:
         }
     }
 l14ac:
-    if (r5 != 0) { ok = 1; goto lok; }
-    t = *p24;
-    if (t >= 0x64) { ok = 1; goto lok; }
-    if (t != 0) { if (UnitActor_TestPercentChance(r6, t) != 0) goto lone; }
-    ok = 0;
+    if (previewMode != 0) { passesHitGate = 1; goto lok; }
+    hitChancePercent = *hitChanceSlot;
+    if (hitChancePercent >= 0x64) { passesHitGate = 1; goto lok; }
+    if (hitChancePercent != 0) { if (UnitActor_TestPercentChance(effectTargetUnit, hitChancePercent) != 0) goto lone; }
+    passesHitGate = 0;
     goto lok;
 lone:
-    ok = 1;
+    passesHitGate = 1;
 lok:
     if (b->fl.f9 == 0) {
-        t = *p24;
-        if (t == 0) ok = 0;
-        if (t >= 0x64) ok = 1;
+        hitChancePercent = *hitChanceSlot;
+        if (hitChancePercent == 0) passesHitGate = 0;
+        if (hitChancePercent >= 0x64) passesHitGate = 1;
     }
-    if (ok == 0 && v5c != 0) {
+    if (passesHitGate == 0 && v5c != 0) {
         v74 = 0;
-        r8->f28 &= ~0x400;
+        effectResult->effectIndexAndFlags &= ~0x400;
         v64 = 0;
     }
-    if (r4 == 0) goto l197c;
-    if (ok == 0) {
-        if (r5 != 0) goto l197c;
+    if (operationFunctionIndex == 0) goto l197c;
+    if (passesHitGate == 0) {
+        if (previewMode != 0) goto l197c;
         MI_CpuFill8(b->g + 0x4c0 + 0xc000, 0, 0xc);
         MI_CpuFill8(b->g + 0xb4 + 0xc400, 0, 0xc);
-        if (BattleCalc_CallFunction(b->g + 0x6c + 0xc400, 0, r4, gBattleEffectUnsuccessfulOperationArgumentFormat, b->o1, r6, b->id, 1, *(u32 *)(r11 + r7)) & 0x2000)
-            r8->f0 |= 0x2000;
+        if (BattleCalc_CallFunction(b->g + 0x6c + 0xc400, 0, operationFunctionIndex, gBattleEffectUnsuccessfulOperationArgumentFormat, b->sourceUnit, effectTargetUnit, b->abilityId, 1, *(u32 *)(effectValueBase + resultByteOffset)) & 0x2000)
+            effectResult->f0 |= 0x2000;
         goto l197c;
-    } else if (ok != 0) {
-        *(u16 *)(b->g + 0xc400 + 0xae) = 1 << i;
+    } else if (passesHitGate != 0) {
+        *(u16 *)(b->g + 0xc400 + 0xae) = 1 << abilityEffectIndex;
     }
-    r8->f0 = 0;
-    v30 = Unit_TestFlag(r6, 1);
+    effectResult->f0 = 0;
+    v30 = Unit_TestFlag(effectTargetUnit, 1);
     MI_CpuFill8(b->g + 0x4c0 + 0xc000, 0, 0xc);
     MI_CpuFill8(b->g + 0xb4 + 0xc400, 0, 0xc);
-    func_0205d62c(&buf, r6);
-    if (v64 != 0 && r4 == 1) {
+    func_0205d62c(&buf, effectTargetUnit);
+    if (v64 != 0 && operationFunctionIndex == 1) {
         s32 d;
-        r4 = 3;
-        d = Unit_GetProperty(r6, 0x1f) - v20;
+        operationFunctionIndex = 3;
+        d = Unit_GetProperty(effectTargetUnit, 0x1f) - operationValue;
         if (d >= 0) {
             v28 = 0;
         } else {
-            v20 += d;
+            operationValue += d;
             v28 = -d;
         }
     }
-    if (r4 == 0xa7) r8->f28 |= 0x20;
-    if (r4 == 0xa9) {
-        r8->f28 |= 0x200;
-    } else if (v58 != 0 && r5 == 0 && Ability_HasBeyondUnitRelocationOperation(b->id) != 0) {
+    if (operationFunctionIndex == 0xa7) effectResult->effectIndexAndFlags |= 0x20;
+    if (operationFunctionIndex == 0xa9) {
+        effectResult->effectIndexAndFlags |= 0x200;
+    } else if (v58 != 0 && previewMode == 0 && Ability_HasBeyondUnitRelocationOperation(b->abilityId) != 0) {
         v58 = 0;
         BitArray_Set(b->g + 0xb4 + 0xc400, 0xe, 1);
-        r8->f0 |= 0x10;
+        effectResult->f0 |= 0x10;
     }
-    if (r4 == 0xa8) r8->f28 |= 0x100;
+    if (operationFunctionIndex == 0xa8) effectResult->effectIndexAndFlags |= 0x100;
     v34 = 0;
-    if (v68 == 0) v34 = Unit_IsFlagFiveSet(r6);
-    r8->f0 |= BattleCalc_CallFunction(b->g + 0x6c + 0xc400, 0, r4, gBattleEffectPrimaryOperationArgumentFormat, b->o1, r6, b->id, r5, v20);
+    if (v68 == 0) v34 = Unit_IsFlagFiveSet(effectTargetUnit);
+    effectResult->f0 |= BattleCalc_CallFunction(b->g + 0x6c + 0xc400, 0, operationFunctionIndex, gBattleEffectPrimaryOperationArgumentFormat, b->sourceUnit, effectTargetUnit, b->abilityId, previewMode, operationValue);
     if (v64 != 0) {
         if ((s32)v28 > 0) {
             u32 x;
-            o94 = n * 0x2c;
-            x = BattleCalc_CallFunction(b->g + 0x6c + 0xc400, 0, 1, gBattleEffectRemainderOperationArgumentFormat, b->o1, r6, b->id, r5, v28);
-            *(u32 *)(a + o94) |= x;
-            *(u32 *)(a + o94) &= ~8;
+            o94 = effectResultCount * 0x2c;
+            x = BattleCalc_CallFunction(b->g + 0x6c + 0xc400, 0, 1, gBattleEffectRemainderOperationArgumentFormat, b->sourceUnit, effectTargetUnit, b->abilityId, previewMode, v28);
+            *(u32 *)(effectResultBuffer + o94) |= x;
+            *(u32 *)(effectResultBuffer + o94) &= ~8;
         }
     }
-    if (r8->f0 != 0) v18 = 0;
-    if (r5 == 0 && v30 == 0) {
+    if (effectResult->f0 != 0) v18 = 0;
+    if (previewMode == 0 && v30 == 0) {
         if (v34 == 0) {
-            if (func_02063524(r6) == 0) goto l18ac;
+            if (func_02063524(effectTargetUnit) == 0) goto l18ac;
             if (v68 != 0) goto l18ac;
         }
-        if (Unit_TestFlag(r6, 1) != 0) {
-            u32 t28 = r8->f28;
+        if (Unit_TestFlag(effectTargetUnit, 1) != 0) {
+            u32 t28 = effectResult->effectIndexAndFlags;
             if (((t28 << 25) >> 31) == 0) {
-                r8->f28 = t28 | 0x40;
+                effectResult->effectIndexAndFlags = t28 | 0x40;
                 if (v34 == 0) {
-                    if (func_02063524(r6) != 0) {
-                        func_02063574(r6);
-                        r8->f28 |= 0x80;
+                    if (func_02063524(effectTargetUnit) != 0) {
+                        func_02063574(effectTargetUnit);
+                        effectResult->effectIndexAndFlags |= 0x80;
                     }
                 }
             }
@@ -421,57 +421,57 @@ lok:
     }
 l18ac:
     {
-        e1 = (E *)(a + n * 0x2c);
+        e1 = (E *)(effectResultBuffer + effectResultCount * 0x2c);
         MI_CpuCopy8(b->g + 0x4c0 + 0xc000, (u8 *)e1 + 0x1c, 0xc);
         MI_CpuCopy8(b->g + 0xb4 + 0xc400, (u8 *)e1 + 0x10, 0xc);
     }
     g = b->g;
     if ((*(u32 *)(g + 0xc930) & 0x40000000) == 0) {
-        if (b->fl.f5 == 0 && r5 == 0 && b->fl.f1 != 0) {
-            if (BattleScript_CallEntryFunctionWithArguments(g + 0x94 + 0xc400, b->o1, r6, b->id, *(u32 *)(r11 + r7), r8->f0 & ~0x1000, h, r4) != 0)
+        if (b->fl.f5 == 0 && previewMode == 0 && b->fl.f1 != 0) {
+            if (BattleScript_CallEntryFunctionWithArguments(g + 0x94 + 0xc400, b->sourceUnit, effectTargetUnit, b->abilityId, *(u32 *)(effectValueBase + resultByteOffset), effectResult->f0 & ~0x1000, reactionAbilityId, operationFunctionIndex) != 0)
                 G32(0xc930) |= 8;
         }
     }
 l197c:
-    if (r5 != 0 && r10 == 0x25) {
-        if (v7c == 0x60 || v7c == 0x17 || v7c == 0x13) r8->f28 |= 0x1000;
+    if (previewMode != 0 && eligibilityFunctionIndex == 0x25) {
+        if (effectValueFunctionIndex == 0x60 || effectValueFunctionIndex == 0x17 || effectValueFunctionIndex == 0x13) effectResult->effectIndexAndFlags |= 0x1000;
     }
-    BattleCalc_CallFunction(b->g + 0x6c + 0xc400, 0, 0x4005, gBattleEffectUnitPairHookArgumentFormat, b->o1, r6);
-    if (r5 == 0 && ((V40 *)v40p)->u.s.b24 != 0 && r6 != 0) {
-        if (func_02062228(b->o1, r6) != 0) {
-            if ((BattleResult_GetOutcomeFlags(a + r7, 1) & 7) == 2) {
-                func_02066fd4(r6);
-                if (b->o1 != 0) func_020670a8(b->o1);
+    BattleCalc_CallFunction(b->g + 0x6c + 0xc400, 0, 0x4005, gBattleEffectUnitPairHookArgumentFormat, b->sourceUnit, effectTargetUnit);
+    if (previewMode == 0 && ((V40 *)abilityRecordAddress)->u.s.b24 != 0 && effectTargetUnit != 0) {
+        if (func_02062228(b->sourceUnit, effectTargetUnit) != 0) {
+            if ((BattleResult_GetOutcomeFlags(effectResultBuffer + resultByteOffset, 1) & 7) == 2) {
+                func_02066fd4(effectTargetUnit);
+                if (b->sourceUnit != 0) func_020670a8(b->sourceUnit);
             }
         }
     }
-    r8->f28 = (r8->f28 & ~0xf) | (i & 0xf);
-    n++;
+    effectResult->effectIndexAndFlags = (effectResult->effectIndexAndFlags & ~0xf) | (abilityEffectIndex & 0xf);
+    effectResultCount++;
     if (b->fl.f2 == 0) {
-        *(u16 *)(b->g + 0xc400 + 0xac) = n;
+        *(u16 *)(b->g + 0xc400 + 0xac) = effectResultCount;
     } else {
         *(s16 *)(b->g + 0xc400 + 0xac) += 1;
     }
 lnext:
-    i++;
+    abilityEffectIndex++;
 lcond:
-    if (i < 4) goto lbody;
+    if (abilityEffectIndex < 4) goto lbody;
 lexit:
-    if (r5 == 0 && v74 != 0) {
-        if (BattleScript_CallUnitOutcomeHook(b->g + 0x94 + 0xc400, r6) != 0) G32(0xc930) |= 8;
+    if (previewMode == 0 && v74 != 0) {
+        if (BattleScript_CallUnitOutcomeHook(b->g + 0x94 + 0xc400, effectTargetUnit) != 0) G32(0xc930) |= 8;
     }
-    if (r5 == 0 && b->fl.f2 == 0) {
-        BattleCalc_CallFunction(b->g + 0x6c + 0xc400, 0, 0x4006, gBattleEffectCompletionHookArgumentFormat, b->o1, r6, b->id);
+    if (previewMode == 0 && b->fl.f2 == 0) {
+        BattleCalc_CallFunction(b->g + 0x6c + 0xc400, 0, 0x4006, gBattleEffectCompletionHookArgumentFormat, b->sourceUnit, effectTargetUnit, b->abilityId);
     }
-    if (b->o1 != 0) {
-        u8 *p = (u8 *)Unit_GetProperty(b->o1, 1);
-        p[8] = v54;
-        p[9] = v50;
+    if (b->sourceUnit != 0) {
+        u8 *p = (u8 *)Unit_GetProperty(b->sourceUnit, 1);
+        p[8] = savedSourceTileX;
+        p[9] = savedSourceTileY;
     }
-    if (b->o2 != 0) {
-        u8 *p = (u8 *)Unit_GetProperty(b->o2, 1);
-        p[8] = v4c;
-        p[9] = v48;
+    if (b->targetUnit != 0) {
+        u8 *p = (u8 *)Unit_GetProperty(b->targetUnit, 1);
+        p[8] = savedTargetTileX;
+        p[9] = savedTargetTileY;
     }
-    return n;
+    return effectResultCount;
 }

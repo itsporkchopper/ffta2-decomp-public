@@ -33,7 +33,7 @@ typedef struct {
 } Self;
 
 extern u8 *gWorldMap;
-extern s8 data_0213143c;
+extern s8 gWorldMapMainMenuChoiceIndexStorage;
 extern s8 gWorldMapMainMenuResumeState;
 
 extern void MI_CpuFill8(void *, u32, u32);
@@ -84,7 +84,7 @@ s32 WorldMap_RunMainMenu(Self *self)
         s.f48 = 1;
     }
     MI_CpuFill8(z, 0, 0x510);
-    s.b1b = data_0213143c;
+    s.b1b = gWorldMapMainMenuChoiceIndexStorage;
     z->h0 = 0;
     Msg_GetString(0x2342, &z->arr[0], (u8 *)z->arr + 0x400);
     z->h1 = 1;
@@ -131,7 +131,7 @@ s32 WorldMap_RunMainMenu(Self *self)
     r6 = Obj_GetChoiceIndexById(h);
     r4 = Obj_GetSelectedItemById(h);
     Obj_CloseAndDestroy(self, &h, 0);
-    data_0213143c = r6;
+    gWorldMapMainMenuChoiceIndexStorage = r6;
     if (r7 != 0) {
         switch (r4) {
         case 0:

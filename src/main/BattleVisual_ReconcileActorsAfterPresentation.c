@@ -19,7 +19,7 @@ extern s32 Unit_IsTypeRange9DToA2(void *);
 extern void Unit_ResetTypeAndBaseProperties(void *);
 extern void MenuGraphics_RefreshUnitResourceAndStatusIcons(void *);
 extern s32 MenuGraphics_GetUnitStripState(void);
-extern void func_020ad95c(void *, s32);
+extern void MenuGraphics_ClearUnitStripExitMarksForUnits(void *, s32);
 extern s32 MenuGraphics_PollUnitResourceReadsComplete(void);
 extern void UnitSelection_WaitUntilIdle(T *);
 extern void Battle_BuildUnitOrder(void *, s32, s32, s32, void *, s32, s32);
@@ -91,7 +91,7 @@ jc1:
     if (j < i) goto jb1;
     }
     if (flag != 0 && MenuGraphics_GetUnitStripState() != 0) {
-        func_020ad95c((u8 *)s + 0x2400 + 0x1c8, 0x18);
+        MenuGraphics_ClearUnitStripExitMarksForUnits((u8 *)s + 0x2400 + 0x1c8, 0x18);
         do {
             t->f0c(1);
         } while (MenuGraphics_PollUnitResourceReadsComplete() == 0);

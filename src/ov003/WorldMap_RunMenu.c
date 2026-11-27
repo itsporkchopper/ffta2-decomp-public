@@ -1,6 +1,6 @@
 #include "types.h"
 extern u8 *gWorldMap;
-extern s8 data_0213143c;
+extern s8 gWorldMapMainMenuChoiceIndexStorage;
 extern s8 gWorldMapSaveLoadOptionsMenuResumeState;
 extern s8 gWorldMapMainMenuResumeState;
 extern s8 gWorldMapSaveLoadOptionsMenuChoiceIndexStorage;
@@ -48,7 +48,7 @@ void WorldMap_RunMenu(u32 a)
             System_RunOptionsMenu(a);
         }
     }
-    data_0213143c = 0;
+    gWorldMapMainMenuChoiceIndexStorage = 0;
     gWorldMapSaveLoadOptionsMenuChoiceIndexStorage = 0;
     gWorldMapMainMenuResumeState = 0;
     gWorldMapSaveLoadOptionsMenuResumeState = 0;

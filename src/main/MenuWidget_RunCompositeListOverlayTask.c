@@ -20,7 +20,7 @@ extern H data_02132400;
 extern u32 gMenuWidgetCompositeListOverlaySlotId;
 extern u8 gMenuWidgetCompositeListHelpLayoutKeyStorage[];
 extern u8 data_0211b72c[];
-extern u32 data_0212f280;
+extern u32 gUiWindowSharedHelpLayoutResource;
 extern s32 EventScript_GetOverlayLoadHandshakeState(void);
 extern void Overlay_LoadSlot(u32);
 extern u32 UiLayout_Load(void *, u32);
@@ -68,7 +68,7 @@ void MenuWidget_RunCompositeListOverlayTask(S *self)
     case 0:
         if (EventScript_GetOverlayLoadHandshakeState() != 1) return;
         Overlay_LoadSlot(gMenuWidgetCompositeListOverlaySlotId);
-        data_0212f280 = UiLayout_Load(gMenuWidgetCompositeListHelpLayoutKeyStorage, 2);
+        gUiWindowSharedHelpLayoutResource = UiLayout_Load(gMenuWidgetCompositeListHelpLayoutKeyStorage, 2);
         if (MsgGroup_GetLoadState(0x11) == 0) Msg_LoadGroup(6, 0x11, 1);
         self->f8 = 1;
     case 1:
@@ -118,8 +118,8 @@ void MenuWidget_RunCompositeListOverlayTask(S *self)
                 data_02132400.f8 = 0;
             }
             UiTextPanel_ReleaseGroup();
-            UiResource_FreeLoadedData(data_0212f280);
-            data_0212f280 = 0;
+            UiResource_FreeLoadedData(gUiWindowSharedHelpLayoutResource);
+            gUiWindowSharedHelpLayoutResource = 0;
             MsgGroup_Unload(0x11);
             Overlay_UnloadCurrent();
             Graphics_SetNextScreenFadeSuppressed(2, 1);
@@ -152,8 +152,8 @@ void MenuWidget_RunCompositeListOverlayTask(S *self)
         if (data_02132400.f8->f434 == 2) {
             data_02132400.f8->f684 = (u8 *)data_02132400.f8 + 0x46c;
             UiTextPanel_ReleaseGroup();
-            UiResource_FreeLoadedData(data_0212f280);
-            data_0212f280 = 0;
+            UiResource_FreeLoadedData(gUiWindowSharedHelpLayoutResource);
+            gUiWindowSharedHelpLayoutResource = 0;
             MsgGroup_Unload(0x11);
             Overlay_UnloadCurrent();
             v = 10;

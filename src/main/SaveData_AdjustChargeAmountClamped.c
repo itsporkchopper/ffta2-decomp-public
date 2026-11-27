@@ -1,8 +1,8 @@
 #include "types.h"
-extern u8 *func_020bd270(void);
+extern u8 *SaveData_GetUnitRosterBase(void);
 s32 SaveData_AdjustChargeAmountClamped(s32 d)
 {
-    u8 *b = func_020bd270();
+    u8 *b = SaveData_GetUnitRosterBase();
     s16 v = *(s16 *)(b + 0x25e0) + d;
     s32 over = 0;
     if (v > 9999) {

@@ -59,7 +59,7 @@ typedef struct Obj {
 } Obj;
 
 extern Gl gUiWindows;
-extern void *data_0212f280;
+extern void *gUiWindowSharedHelpLayoutResource;
 extern const u16 data_0211b078[];
 
 extern Rec *UiResource_FindLayoutById(void *g, u32 n);
@@ -80,7 +80,7 @@ void UiTextPanel_PositionForMessage(Obj *o, u8 a1, P *p)
     s32 w;
     s32 t;
 
-    rec = UiResource_FindLayoutById(data_0212f280, o->f84);
+    rec = UiResource_FindLayoutById(gUiWindowSharedHelpLayoutResource, o->f84);
     if (o == 0) return;
     if (o->f88_19 == 0) {
         t = rec->f4;

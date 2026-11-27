@@ -1,8 +1,8 @@
 #include "types.h"
-extern u8 *func_020bd270(void);
+extern u8 *SaveData_GetUnitRosterBase(void);
 s32 SaveData_SetCounterAdjustmentRecordId(u32 v)
 {
-    u8 *b = func_020bd270();
+    u8 *b = SaveData_GetUnitRosterBase();
     if (v >= 0x80) {
         b = 0;
     } else {

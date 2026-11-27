@@ -2,7 +2,7 @@
 
 typedef struct { u32 a; u32 b; } G;
 extern G *gWirelessUi;
-extern u32 data_0212f280;
+extern u32 gUiWindowSharedHelpLayoutResource;
 extern void UiObj_RequestDestroy(void);
 extern s32 UiObj_TestRegistryAbsence(u32 a);
 extern void UiTextPanel_ReleaseGroup(void);
@@ -23,8 +23,8 @@ void Wireless_DestroyUi(u32 *a)
     }
     UiTextPanel_ReleaseGroup();
     UiResource_FreeLoadedData(gWirelessUi->a);
-    UiResource_FreeLoadedData(data_0212f280);
-    data_0212f280 = 0;
+    UiResource_FreeLoadedData(gUiWindowSharedHelpLayoutResource);
+    gUiWindowSharedHelpLayoutResource = 0;
     Mem_Free(gWirelessUi);
     gWirelessUi = 0;
 }

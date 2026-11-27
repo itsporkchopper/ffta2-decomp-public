@@ -9,7 +9,7 @@ extern u8 gMenuWidgetEntryOrderCompactionPending[];
 extern R *MenuWidget_GetSavedEntryRecord(u32 id);
 extern void MenuWidget_CompactSavedEntryStateOrders(u32 i);
 extern void MenuWidget_DecrementSavedEntryStateOrders(u32 i);
-extern s32 func_020f222c(R *r);
+extern s32 MenuWidget_IsEntryRecordInStatesThreeToEightOrTenToTwelve(R *r);
 extern void MenuWidget_RecountTypeOneAndTwoStateFilteredEntries(void);
 extern s32 MenuWidget_IsEntryStateFour(R *r);
 extern s32 MenuWidget_IsEntryRecordInStatesFiveSixEightTenToTwelveOrFourteen(R *r);
@@ -62,9 +62,9 @@ void MenuWidget_TransitionEntryState(u32 id, u32 state, P *p)
         data_0211e482[i] = v;
         gMenuWidgetEntryOrderCompactionPending[i] = 1;
     }
-    a = func_020f222c(r);
+    a = MenuWidget_IsEntryRecordInStatesThreeToEightOrTenToTwelve(r);
     *(u8 *)r = (*(u8 *)r & ~0xf) | (state & 0xf);
-    if (func_020f222c(r) != 0 || a != 0) MenuWidget_RecountTypeOneAndTwoStateFilteredEntries();
+    if (MenuWidget_IsEntryRecordInStatesThreeToEightOrTenToTwelve(r) != 0 || a != 0) MenuWidget_RecountTypeOneAndTwoStateFilteredEntries();
     if (MenuWidget_IsEntryStateFour(r) != 0) {
         if ((a = MenuWidget_MatchesEntryFilter(0x200, id, 0, p)) == 0) return;
         { u8 *g = SaveData_GetMainBlock(); *(u16 *)(g + 0x3390) |= 0x2000; return; }

@@ -4,7 +4,7 @@ extern struct { s8 b0; u8 pad; s16 h2; u16 h4; } gMenuWidgetEntryResultCountersA
 extern s32 SystemData_GetTable(s32);
 extern T *SystemData_GetMenuEntryDefinition(u32);
 extern T *MenuWidget_GetSavedEntryRecord(u32);
-extern s32 func_020f222c(T *);
+extern s32 MenuWidget_IsEntryRecordInStatesThreeToEightOrTenToTwelve(T *);
 #pragma opt_common_subs off
 void MenuWidget_RecountTypeOneAndTwoStateFilteredEntries(void)
 {
@@ -21,7 +21,7 @@ body:
         b = MenuWidget_GetSavedEntryRecord((u16)i);
         if (a != 0 && b != 0) {
             if (a->type != 1) { if (a->type != 2) goto skip; }
-            if (func_020f222c(b) != 0) n = n + 1;
+            if (MenuWidget_IsEntryRecordInStatesThreeToEightOrTenToTwelve(b) != 0) n = n + 1;
 skip:;
         }
     }

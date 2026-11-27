@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { u8 lo : 4; u8 f : 3; } F;
-s32 func_020f222c(F *p)
+s32 MenuWidget_IsEntryRecordInStatesThreeToEightOrTenToTwelve(F *p)
 {
     switch (p->lo) {
     case 3: case 4: case 5: case 6: case 7: case 8:

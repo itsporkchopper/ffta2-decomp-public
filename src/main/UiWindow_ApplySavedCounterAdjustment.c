@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u8 *func_020bd270(void);
+extern u8 *SaveData_GetUnitRosterBase(void);
 extern void SaveData_AdjustByteCounterZero(s32 v);
 extern void SaveData_AdjustByteCounterOne(s32 v);
 extern void SaveData_AdjustByteCounterTwo(s32 v);
@@ -17,22 +17,22 @@ void UiWindow_ApplySavedCounterAdjustment(u8 *self, u32 idx)
     case 0:
         a = self[0xb];
         b = self[0xc];
-        v = func_020bd270()[0x25e4];
+        v = SaveData_GetUnitRosterBase()[0x25e4];
         break;
     case 1:
         a = self[0xd];
         b = self[0xe];
-        v = func_020bd270()[0x25e5];
+        v = SaveData_GetUnitRosterBase()[0x25e5];
         break;
     case 2:
         a = self[0xf];
         b = self[0x10];
-        v = func_020bd270()[0x25e6];
+        v = SaveData_GetUnitRosterBase()[0x25e6];
         break;
     case 3:
         a = self[0x11];
         b = self[0x12];
-        v = func_020bd270()[0x25e7];
+        v = SaveData_GetUnitRosterBase()[0x25e7];
         break;
     }
     switch (a) {

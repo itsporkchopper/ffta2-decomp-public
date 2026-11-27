@@ -4,7 +4,7 @@ typedef struct { u32 a; u32 b; u8 *q; } G;
 typedef struct { u8 pad[0xc]; void (*cb)(s32); } Self;
 extern G gAuction;
 extern u8 gAuctionOutcomeSequencePending;
-extern u32 data_0212f280;
+extern u32 gUiWindowSharedHelpLayoutResource;
 
 extern u8 gAuctionWinSys1TextureNameStorage[], gAuctionWinSys3TextureNameStorage[], gAuctionWinSys2TextureNameStorage[], gAuctionWinMiskTextureNameStorage[];
 extern u8 gAuctionWinTitleTextureNameStorage[], gAuctionComSignalTextureNameStorage[], gAuctionComFigureTextureNameStorage[], gAuctionFoundationTextureNameStorage[];
@@ -200,7 +200,7 @@ ld:
     sp.f = 2;
     sp.b = (u32)gAuctionSysResourceName;
     W32(0x2c) = UiDsl_SubmitLoadDescriptor(&sp);
-    data_0212f280 = UiLayout_Load(gAuctionHelpLayoutNameStorage, 2);
+    gUiWindowSharedHelpLayoutResource = UiLayout_Load(gAuctionHelpLayoutNameStorage, 2);
     WAIT(UiResource_AreLoadsComplete());
     s0 = FileEntry_OpenAndRead(gAuctionSsNotRulePalettePath, 6);
     r11 = FileEntry_OpenAndRead(gAuctionSsNotRuleSelPalettePath, 6);

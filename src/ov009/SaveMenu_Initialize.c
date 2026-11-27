@@ -27,7 +27,7 @@ extern u8 gSaveMenuWinTitleTextureName[];
 extern u8 gSaveMenuComSignalTextureName[];
 extern u8 gSaveMenuDataLayoutName[];
 extern u8 gSaveMenuHelpLayoutName[];
-extern u32 data_0212f280;
+extern u32 gUiWindowSharedHelpLayoutResource;
 
 extern void SoftReset_SetInhibit(s32 a);
 extern s32 FileEntry_AreAllDone(void);
@@ -106,7 +106,7 @@ u32 SaveMenu_Initialize(TaskContextAccess *taskContext)
     loadDescriptor.c = 3;
     loadDescriptor.d = 2;
     gSaveMenu->layoutHandle = UiDsl_SubmitLoadDescriptor(&loadDescriptor);
-    data_0212f280 = UiLayout_Load(gSaveMenuHelpLayoutName, 2);
+    gUiWindowSharedHelpLayoutResource = UiLayout_Load(gSaveMenuHelpLayoutName, 2);
     one = 1;
     for (;;) {
         if (UiResource_AreLoadsComplete()) break;

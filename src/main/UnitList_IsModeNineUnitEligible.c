@@ -4,7 +4,7 @@ extern u32 Unit_HasItemClassPermissionOverride(u32 o);
 static inline BOOL has(u32 o, u32 m) {
     return (Unit_GetProperty(o, 8) & m) != 0;
 }
-BOOL func_020bb32c(u32 o) {
+BOOL UnitList_IsModeNineUnitEligible(u32 o) {
     s32 a;
     s32 b;
     if (has(o, 4)) goto yes;

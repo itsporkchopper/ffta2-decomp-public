@@ -12,7 +12,7 @@ extern void UiObj_SetRect(void *, s32, s32, u32, u32);
 extern void UiObj_ConfigureTransitions(void *, void *);
 extern void UiObj_ShowTree(void *);
 extern void LineStepper_StepYMajor(void *);
-extern u8 *func_020bd270(void);
+extern u8 *SaveData_GetUnitRosterBase(void);
 extern void SaveData_AdjustBoundedIntCounter(s32);
 extern void SaveData_AdjustChargeAmountClamped(s32);
 extern void UiWindow_PlayNumericAdjustmentSound(void *);
@@ -125,13 +125,13 @@ s32 UiWindow_HandleNumericWindowMessage(O *o, u32 *m) {
                 switch (o->f84) {
                 case 0:
                     {
-                        u32 v = *(u32 *)(func_020bd270() + 0x25dc);
+                        u32 v = *(u32 *)(SaveData_GetUnitRosterBase() + 0x25dc);
                         SaveData_AdjustBoundedIntCounter(o->f94 - v);
                     }
                     break;
                 case 2:
                     {
-                        u32 v = *(u16 *)(func_020bd270() + 0x25e0);
+                        u32 v = *(u16 *)(SaveData_GetUnitRosterBase() + 0x25e0);
                         SaveData_AdjustChargeAmountClamped(o->f94 - v);
                     }
                     break;
@@ -143,8 +143,8 @@ s32 UiWindow_HandleNumericWindowMessage(O *o, u32 *m) {
                 if (o->fbc <= 0) UiWindow_PlayNumericAdjustmentSound(o);
             } else {
                 switch (o->f84) {
-                case 0: cur = *(u32 *)(func_020bd270() + 0x25dc); break;
-                case 2: cur = *(u16 *)(func_020bd270() + 0x25e0); break;
+                case 0: cur = *(u32 *)(SaveData_GetUnitRosterBase() + 0x25dc); break;
+                case 2: cur = *(u16 *)(SaveData_GetUnitRosterBase() + 0x25e0); break;
                 default: cur = o->f88; break;
                 }
                 if (o->fc0 != cur) UiWindow_RefreshDisplayedNumericValue(o);

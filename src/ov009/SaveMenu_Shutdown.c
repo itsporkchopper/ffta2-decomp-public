@@ -17,7 +17,7 @@ extern SaveMenuLifecycleAccess *gSaveMenu;
 extern u16 gSaveMenuBackupLockId;
 extern void *gSaveMenuSlotIoBuffer;
 extern void *gSaveMenuRewriteSourceBuffer;
-extern u32 data_0212f280;
+extern u32 gUiWindowSharedHelpLayoutResource;
 
 extern void SndPlayer_FadeVolume(void *a, s32 b, s32 c);
 extern void Graphics_RequestScreenFadeFromFlags(s32 a, s32 b, s32 c);
@@ -80,8 +80,8 @@ void SaveMenu_Shutdown(TaskContextAccess *taskContext)
     Task_Kill(gSaveMenu->w14);
     Scene_ReleaseUiResources();
     UiResource_FreeLoadedData(gSaveMenu->layoutHandle);
-    UiResource_FreeLoadedData(data_0212f280);
-    data_0212f280 = 0;
+    UiResource_FreeLoadedData(gUiWindowSharedHelpLayoutResource);
+    gUiWindowSharedHelpLayoutResource = 0;
     UiTexture_ReleaseAll();
     UiResource_ReleaseAllLoadRequests();
     func_020b1950();

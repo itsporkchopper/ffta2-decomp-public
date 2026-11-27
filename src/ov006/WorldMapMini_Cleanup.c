@@ -23,7 +23,7 @@ typedef struct WorldMapMiniCleanupStateView {
 
 extern WorldMapMiniCleanupStateView *data_ov006_02136200;
 extern u16 data_ov006_02136100;
-extern s32 data_0212f280;
+extern s32 gUiWindowSharedHelpLayoutResource;
 extern void Auction_RunScreenFade(WorldMapMiniTaskContext *, s32);
 extern void UiTextPanel_HideById(s32);
 extern void Efx_RequestHandleRelease(s32);
@@ -105,8 +105,8 @@ cond:
     }
     Efx_ReleaseSceneRuntimeResources();
     Scene_ReleaseUiResources();
-    UiResource_FreeLoadedData(data_0212f280);
-    data_0212f280 = 0;
+    UiResource_FreeLoadedData(gUiWindowSharedHelpLayoutResource);
+    gUiWindowSharedHelpLayoutResource = 0;
     UiResource_FreeLoadedData(data_ov006_02136200->systemLayoutId);
     UiResource_FreeLoadedData(data_ov006_02136200->mapLayoutId);
     UiTexture_ReleaseAll();

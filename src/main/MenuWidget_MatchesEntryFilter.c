@@ -22,7 +22,7 @@ extern C2 *SystemData_GetMenuEntryDefinition(u32 id);
 extern s32 MenuWidget_BuildEntryGroupSummaryFromSceneParameters(u32 id, S *o, u16 *src);
 extern s32 MenuWidget_BuildEntryGroupSummaryFromRecords(u32 id, S *o);
 extern s32 MenuWidget_HasEntryResultCodeTwoOrThree(F *p);
-extern s32 func_020f2214(F *p);
+extern s32 MenuWidget_HasNonzeroEntryRecordResultCode(F *p);
 extern s32 MenuWidget_IsEntryRecordInStatesSevenEightOrTwelve(F *p);
 extern s32 MenuWidget_IsEntryFlagSet(u32 id);
 
@@ -103,10 +103,10 @@ s32 MenuWidget_MatchesEntryFilter(u32 mask, s32 id, s32 flag, u16 *src)
         }
     }
     if (mask & 0x40000000) {
-        if (func_020f2214(q) != 0) return 1;
+        if (MenuWidget_HasNonzeroEntryRecordResultCode(q) != 0) return 1;
     }
     if (mask & 0x10000000) {
-        if (func_020f2214(q) != 0) return 1;
+        if (MenuWidget_HasNonzeroEntryRecordResultCode(q) != 0) return 1;
     }
     if (mask & 0x20000000) {
         if (MenuWidget_IsEntryFlagSet(id) != 0) return 1;
