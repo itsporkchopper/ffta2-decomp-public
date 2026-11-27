@@ -1,148 +1,148 @@
 #pragma opt_strength_reduction off
 #include "types.h"
-typedef struct { u8 p0; u8 p1; u8 f : 1; u8 b : 7; u8 p3; u16 h4; } E;
+typedef struct { u8 p0; u8 p1; u8 choiceEnabled : 1; u8 choiceTypeAndLabelOffset : 7; u8 p3; u16 timedMessageId; } MenuWidgetPackedChoiceStrideView;
 typedef struct {
     u8 pad0[0x7c];
     u8 state;
     u8 pad7d[3];
-    s32 f80_0 : 1;
-    s32 f80_1 : 1;
+    s32 choiceRequestReadyToAdvance : 1;
+    s32 hideWhenChoiceRequestCompletes : 1;
     s32 f80_2 : 1;
-    s32 f80_3 : 1;
+    s32 closed : 1;
     u8 pad84[0x0];
-    u8 f84;
+    u8 resultCode;
     u8 pad85[3];
-    E *f88;
-    void *f8c;
-    void *f90;
-} O;
-typedef struct { s32 type; s32 f4; s32 f8; } Msg;
-typedef struct { u8 b0; u8 pad[3]; E *tab; void *f8; } P;
+    MenuWidgetPackedChoiceStrideView *choiceTable;
+    void *choiceRequest;
+    void *timedMessageHost;
+} MenuWidgetPackedChoiceHostView;
+typedef struct { s32 type; s32 f4; s32 f8; } MenuWidgetPackedChoiceHostEvent;
+typedef struct { u8 initialChoiceType; u8 pad[3]; MenuWidgetPackedChoiceStrideView *choiceTable; void *timedMessageHost; } MenuWidgetPackedChoiceHostInitArguments;
 typedef struct {
-    u32 f0;
-    u32 f4;
-    u32 f8;
-    u32 fc;
-    u32 f10;
-    u16 f14;
-    s16 f16;
+    u32 listLayoutMode;
+    u32 widthCalculationMode;
+    u32 visibilityTransitionMode;
+    u32 placementAnchorMode;
+    u32 frameStyleSelector;
+    u16 windowXOffset;
+    s16 windowYOffset;
     u8 pad18[2];
-    u8 f1a;
-    u8 f1b;
+    u8 visibleChoiceRowCount;
+    u8 initialChoiceIndex;
     u8 pad1c[4];
-    u32 f20;
-    u32 f24;
+    u32 primaryTitleSelector;
+    u32 secondaryTitleSelector;
     u8 pad28[0x10];
     u8 f38;
     u8 pad39[0xf];
     u32 f48;
-    u16 f4c;
+    u16 choiceCount;
     u16 pad4e;
-    O *f50;
-} W;
+    MenuWidgetPackedChoiceHostView *callbackHost;
+} MenuWidgetPackedChoiceRequestParameters;
 extern s32 SaveData_GetFlag(s32);
 extern void MI_CpuFill8(void *, u32, u32);
-extern s32 MenuWidget_FindPackedChoiceIndexByType(E *, u32);
+extern s32 MenuWidget_FindPackedChoiceIndexByType(MenuWidgetPackedChoiceStrideView *, u32);
 extern void *UiWindow_CreateChoiceRequest(void *);
-extern void UiObj_SetRect(O *, s32, s32, s32, s32);
-extern void UiObj_ShowTree(O *);
+extern void UiObj_SetRect(MenuWidgetPackedChoiceHostView *, s32, s32, s32, s32);
+extern void UiObj_ShowTree(MenuWidgetPackedChoiceHostView *);
 extern void UiWindow_OpenRequest(void *);
 extern void UiWindow_SetRequestChoiceEnabled(void *, u32, u32);
 extern s32 UiWindow_IsRequestReadyToAdvance(void *);
 extern s32 UiWindow_IsRequestComplete(void *);
-extern void UiObj_HideTree(O *);
+extern void UiObj_HideTree(MenuWidgetPackedChoiceHostView *);
 extern void MenuWidget_SetTimedMessageHostMessageId(void *, u32);
 extern void Sound_PlayMenuEffect(s32);
 extern void UiWindow_DestroyRequest(void *);
-extern s32 Stub_ReturnZero(O *, s32);
+extern s32 Stub_ReturnZero(MenuWidgetPackedChoiceHostView *, s32);
 
 static inline BOOL chk39(void) { return SaveData_GetFlag(0x39) != 0; }
-s32 MenuWidget_HandlePackedChoiceHostMessage(O *o, Msg *m)
+s32 MenuWidget_HandlePackedChoiceHostMessage(MenuWidgetPackedChoiceHostView *host, MenuWidgetPackedChoiceHostEvent *message)
 {
-    W w;
-    switch (m->type) {
+    MenuWidgetPackedChoiceRequestParameters choiceRequestParameters;
+    switch (message->type) {
     case 1: {
-        P *p = (P *)m->f4;
-        E *tab;
-        s32 r;
+        MenuWidgetPackedChoiceHostInitArguments *initArguments = (MenuWidgetPackedChoiceHostInitArguments *)message->f4;
+        MenuWidgetPackedChoiceStrideView *choiceTable;
+        s32 initialChoiceIndex;
         s32 z;
         s32 b;
-        o->state = 1;
-        *(u32 *)((u8 *)o + 0x80) = 0;
-        o->f84 = 0;
-        o->f88 = p->tab;
-        tab = o->f88;
-        w.f4c = *(u8 *)tab;
-        w.f50 = o;
-        MI_CpuFill8(&w, 0, 0x4c);
+        host->state = 1;
+        *(u32 *)((u8 *)host + 0x80) = 0;
+        host->resultCode = 0;
+        host->choiceTable = initArguments->choiceTable;
+        choiceTable = host->choiceTable;
+        choiceRequestParameters.choiceCount = *(u8 *)choiceTable;
+        choiceRequestParameters.callbackHost = host;
+        MI_CpuFill8(&choiceRequestParameters, 0, 0x4c);
         z = 0;
-        w.f20 = z;
-        w.f24 = z;
-        w.f4 = 1;
-        w.f8 = 2;
-        w.f38 = 0x48;
-        w.f10 = z;
-        w.fc = 2;
-        w.f14 = z;
-        w.f16 = -6;
-        w.f1a = *(u8 *)o->f88;
-        w.f1b = z;
-        w.f20 = 8;
-        if (SaveData_GetFlag(0x39) != 0 ? 1 : z) w.f48 |= 8;
-        r = MenuWidget_FindPackedChoiceIndexByType(o->f88, p->b0);
-        if (r == -1) r = 0;
-        w.f1b = r;
-        o->f8c = UiWindow_CreateChoiceRequest(&w);
-        o->f90 = p->f8;
-        UiObj_SetRect(o, 0, 0, 0x100, 0xc0);
-        UiObj_ShowTree(o);
+        choiceRequestParameters.primaryTitleSelector = z;
+        choiceRequestParameters.secondaryTitleSelector = z;
+        choiceRequestParameters.widthCalculationMode = 1;
+        choiceRequestParameters.visibilityTransitionMode = 2;
+        choiceRequestParameters.f38 = 0x48;
+        choiceRequestParameters.frameStyleSelector = z;
+        choiceRequestParameters.placementAnchorMode = 2;
+        choiceRequestParameters.windowXOffset = z;
+        choiceRequestParameters.windowYOffset = -6;
+        choiceRequestParameters.visibleChoiceRowCount = *(u8 *)host->choiceTable;
+        choiceRequestParameters.initialChoiceIndex = z;
+        choiceRequestParameters.primaryTitleSelector = 8;
+        if (SaveData_GetFlag(0x39) != 0 ? 1 : z) choiceRequestParameters.f48 |= 8;
+        initialChoiceIndex = MenuWidget_FindPackedChoiceIndexByType(host->choiceTable, initArguments->initialChoiceType);
+        if (initialChoiceIndex == -1) initialChoiceIndex = 0;
+        choiceRequestParameters.initialChoiceIndex = initialChoiceIndex;
+        host->choiceRequest = UiWindow_CreateChoiceRequest(&choiceRequestParameters);
+        host->timedMessageHost = initArguments->timedMessageHost;
+        UiObj_SetRect(host, 0, 0, 0x100, 0xc0);
+        UiObj_ShowTree(host);
         break;
     }
     case 3: {
-        s32 i;
-        UiWindow_OpenRequest(o->f8c);
-        i = 0;
+        s32 choiceIndex;
+        UiWindow_OpenRequest(host->choiceRequest);
+        choiceIndex = 0;
         goto c3;
     b3:
-        UiWindow_SetRequestChoiceEnabled(o->f8c, (u16)i, o->f88[i].f);
-        i++;
+        UiWindow_SetRequestChoiceEnabled(host->choiceRequest, (u16)choiceIndex, host->choiceTable[choiceIndex].choiceEnabled);
+        choiceIndex++;
     c3:
-        if (i < *(u8 *)o->f88) goto b3;
+        if (choiceIndex < *(u8 *)host->choiceTable) goto b3;
         break;
     }
     case 8:
-        if (!o->f80_0) {
-            if (UiWindow_IsRequestReadyToAdvance(o->f8c) != 0) o->f80_0 = 1;
+        if (!host->choiceRequestReadyToAdvance) {
+            if (UiWindow_IsRequestReadyToAdvance(host->choiceRequest) != 0) host->choiceRequestReadyToAdvance = 1;
         }
-        if (o->f80_1) {
-            if (UiWindow_IsRequestComplete(o->f8c) != 0) {
-                UiObj_HideTree(o);
-                o->f80_1 = 0;
+        if (host->hideWhenChoiceRequestCompletes) {
+            if (UiWindow_IsRequestComplete(host->choiceRequest) != 0) {
+                UiObj_HideTree(host);
+                host->hideWhenChoiceRequestCompletes = 0;
             }
         }
         break;
     case 14:
-        *(u16 *)m->f8 = o->f88[m->f4].b + 0x4269;
+        *(u16 *)message->f8 = host->choiceTable[message->f4].choiceTypeAndLabelOffset + 0x4269;
         break;
     case 15:
-        MenuWidget_SetTimedMessageHostMessageId(o->f90, o->f88[m->f4].h4);
+        MenuWidget_SetTimedMessageHostMessageId(host->timedMessageHost, host->choiceTable[message->f4].timedMessageId);
         break;
     case 16:
-        if (o->f88[m->f4].f) o->f84 = 1;
+        if (host->choiceTable[message->f4].choiceEnabled) host->resultCode = 1;
         break;
     case 17:
         if (!chk39()) {
-            o->f84 = 2;
+            host->resultCode = 2;
         } else {
             Sound_PlayMenuEffect(10);
         }
         break;
     case 6:
-        UiWindow_DestroyRequest(o->f8c);
-        o->f80_3 = 1;
+        UiWindow_DestroyRequest(host->choiceRequest);
+        host->closed = 1;
         break;
     default:
-        return Stub_ReturnZero(o, 0);
+        return Stub_ReturnZero(host, 0);
     }
     return 0;
 }

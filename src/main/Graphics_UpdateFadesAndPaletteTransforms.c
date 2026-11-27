@@ -52,7 +52,7 @@ extern FadeByte gGraphicsPreviousScreenFadeLevelsStorage[];
 extern T gGraphicsFirstActorPaletteTransformBufferState[];
 extern T gGraphicsMapPaletteTransformState[];
 extern U gGraphicsBackdropPaletteTransformBuffers;
-extern struct { u8 pad[0xb4]; u16 transformStepCount; } data_0212ed3c;
+extern struct { u8 pad[0xb4]; u16 transformStepCount; } gGraphicsActorFifteenPaletteTransformRecordTail;
 
 extern u8 *Battle_GetContext(void);
 extern u32 PaletteHeap_GetMappedAddress(u32 paletteAddressOffset);
@@ -68,9 +68,9 @@ extern s32 Scene3D_HasWeatherResource(void);
     vg = (u8)((p & 0x3e0) >> 5); \
     vr = p & 0x1f; \
     Color_ConvertLumaChromaToBgr555(Color_CalculateLumaFx32(vr, vg, vb), -11563, 0x1bbb, &transformedRed, &transformedGreen, &transformedBlue); \
-    (t)->redStepsFx12[paletteColorIndex] = (((transformedRed - vr) << 12) * gGraphicsCurrentScreenFadeValues.transformPercent / data_0212ed3c.transformStepCount) / 100; \
-    (t)->greenStepsFx12[paletteColorIndex] = (((transformedGreen - vg) << 12) * gGraphicsCurrentScreenFadeValues.transformPercent / data_0212ed3c.transformStepCount) / 100; \
-    (t)->blueStepsFx12[paletteColorIndex] = (((transformedBlue - vb) << 12) * gGraphicsCurrentScreenFadeValues.transformPercent / data_0212ed3c.transformStepCount) / 100; \
+    (t)->redStepsFx12[paletteColorIndex] = (((transformedRed - vr) << 12) * gGraphicsCurrentScreenFadeValues.transformPercent / gGraphicsActorFifteenPaletteTransformRecordTail.transformStepCount) / 100; \
+    (t)->greenStepsFx12[paletteColorIndex] = (((transformedGreen - vg) << 12) * gGraphicsCurrentScreenFadeValues.transformPercent / gGraphicsActorFifteenPaletteTransformRecordTail.transformStepCount) / 100; \
+    (t)->blueStepsFx12[paletteColorIndex] = (((transformedBlue - vb) << 12) * gGraphicsCurrentScreenFadeValues.transformPercent / gGraphicsActorFifteenPaletteTransformRecordTail.transformStepCount) / 100; \
 }
 /* Each channel's extract (xr, xg, xb) and delta (dr, dg, db) is read once, so
  * expression propagation folds both into the sum, delta first. Summing into the
@@ -141,7 +141,7 @@ b0:
 c0:
     if (i < 2) goto b0;
 
-    if (gGraphicsCurrentScreenFadeValues.elapsedTransformSteps >= data_0212ed3c.transformStepCount) {
+    if (gGraphicsCurrentScreenFadeValues.elapsedTransformSteps >= gGraphicsActorFifteenPaletteTransformRecordTail.transformStepCount) {
         return;
     }
     actorNode = *(Nd **)(Battle_GetContext() + 0xc358);

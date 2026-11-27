@@ -50,7 +50,7 @@ extern ScenePaletteTransformEntry gGraphicsFirstActorPaletteTransformBufferState
 extern ScenePaletteTransformEntry gGraphicsMapPaletteTransformState[];
 extern BackdropPaletteTransformView gGraphicsBackdropPaletteTransformBuffers;
 extern u8 gGraphicsPaletteTransformElapsedSteps[];
-extern struct { u8 pad[0xb4]; u16 transformStepCount; } data_0212ed3c;
+extern struct { u8 pad[0xb4]; u16 transformStepCount; } gGraphicsActorFifteenPaletteTransformRecordTail;
 
 extern u8 *Battle_GetContext(void);
 extern void Mem_FreeAny(void *p);
@@ -238,7 +238,7 @@ s32 Graphics_ConfigureScenePaletteTransform(ScenePaletteTransformParameters *par
     bd5:
         {
         basePaletteColor = t->baseColors[i0];
-        x1 = data_0212ed3c.transformStepCount;
+        x1 = gGraphicsActorFifteenPaletteTransformRecordTail.transformStepCount;
         redComponentValue = basePaletteColor & 0x1f;
         baseGreen = (u8)((basePaletteColor & 0x3e0) >> 5);
         baseBlue = (u8)((basePaletteColor & 0x7c00) >> 10);
@@ -272,7 +272,7 @@ s32 Graphics_ConfigureScenePaletteTransform(ScenePaletteTransformParameters *par
     bd7:
         {
         basePaletteColor = t->baseColors[r];
-        x1 = data_0212ed3c.transformStepCount;
+        x1 = gGraphicsActorFifteenPaletteTransformRecordTail.transformStepCount;
         y2 = basePaletteColor & 0x1f;
         baseGreen = (u8)((basePaletteColor & 0x3e0) >> 5);
         baseBlue = (u8)((basePaletteColor & 0x7c00) >> 10);
@@ -302,7 +302,7 @@ s32 Graphics_ConfigureScenePaletteTransform(ScenePaletteTransformParameters *par
         {
         backdropBaseColor = ((BackdropPaletteTransformView *)t0)->baseColors[j0];
         b2 = backdropBaseColor & 0x1f;
-        x1 = data_0212ed3c.transformStepCount;
+        x1 = gGraphicsActorFifteenPaletteTransformRecordTail.transformStepCount;
         baseGreen = (u8)((backdropBaseColor & 0x3e0) >> 5);
         baseBlue = (u8)((backdropBaseColor & 0x7c00) >> 10);
         transformedRed = b2 + ((s32)((u32)x1 * (u32)((BackdropPaletteTransformView *)t0)->redStepsFx12[j0]) >> 12);
@@ -325,7 +325,7 @@ s32 Graphics_ConfigureScenePaletteTransform(ScenePaletteTransformParameters *par
         return 0;
     }
     gGraphicsCurrentScreenFadeValues.paletteBuffersInitialized = 1;
-    data_0212ed3c.transformStepCount = parameters->stepCountMinusOne + 1;
+    gGraphicsActorFifteenPaletteTransformRecordTail.transformStepCount = parameters->stepCountMinusOne + 1;
     gGraphicsCurrentScreenFadeValues.transformPercent = parameters->transformPercent;
     gGraphicsCurrentScreenFadeValues.elapsedTransformSteps = 0;
     return 1;
