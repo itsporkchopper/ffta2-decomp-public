@@ -24,12 +24,12 @@ Run one tools/selftest.sh and check its exit before committing tools.
 Commit tools and docs separately from src. Run one tools/land.sh gate
 without pushing. Keep the verdict rows as the durable evidence.
 
-The first fifty-nine landings covered 5097 verified aliases.
-The sixtieth adds 4 global names and 113 scoped bindings.
-Three wrappers call the world-map overlay. The comparator returns equality in its mode.
-The tree has 9782/10173 global names and 14790 scoped bindings.
+The first sixty landings covered 5101 verified aliases.
+The sixty-first adds 8 global names and 103 scoped bindings.
+The SDK fields have exact widths. Adjacent unknown bytes retain anonymous labels.
+The tree has 9790/10184 global names and 14893 scoped bindings.
 Verdict tables are under docs/research/names/. Use rebind.py for scoped maps.
 
-Battle-menu and animated-display scopes are in bulk_bindings_98/ and bulk_bindings_99/.
-Narrow SDK storage candidates are under review in bulk_sdk_storage_audit_01/.
+Environment texture and actor-effect scopes are in bulk_bindings_100/ and bulk_bindings_101/.
+Next global packs cover AI flags and sound capture, starting with bulk_ai_flag_consumers_01/ and bulk_capture_layout_audit_01/.
 Run names.py stale before reusing packs.
