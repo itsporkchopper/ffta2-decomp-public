@@ -600,7 +600,7 @@ src/ov011/PartyMenu_SelectRankedEquipmentCandidate.c:
     complete
     .text       start:0x0214107c end:0x02141340
 
-src/ov011/func_ov011_021429cc.c:
+src/ov011/MenuUnitSprite_DisableAnimationTwentyFiveLooping.c:
     complete
     .text       start:0x021429cc end:0x021429fc
 

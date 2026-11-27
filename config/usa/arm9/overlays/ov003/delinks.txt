@@ -268,7 +268,7 @@ src/ov003/WorldMap_BuildAuctionBidderList.c:
     complete
     .text       start:0x0213add0 end:0x0213ae04
 
-src/ov003/func_ov003_02132fe8.c:
+src/ov003/WorldMap_RunSaveLoadOptionsMenu.c:
     complete
     .text       start:0x02132fe8 end:0x021332ec
 

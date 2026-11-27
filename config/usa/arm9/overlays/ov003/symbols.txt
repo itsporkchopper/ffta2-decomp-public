@@ -1,5 +1,5 @@
 WorldMap_PlaySound kind:function(arm,size=0x28) addr:0x02132fc0
-func_ov003_02132fe8 kind:function(arm,size=0x304) addr:0x02132fe8
+WorldMap_RunSaveLoadOptionsMenu kind:function(arm,size=0x304) addr:0x02132fe8
 WorldMap_RunMainMenu kind:function(arm,size=0x344) addr:0x021332ec
 WorldMap_SetMenuButtonVisible kind:function(arm,size=0x3c) addr:0x02133630
 WorldMap_SetAreaInfoPanelVisible kind:function(arm,size=0x20) addr:0x0213366c

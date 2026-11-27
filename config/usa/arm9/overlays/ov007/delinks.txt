@@ -32,7 +32,7 @@ src/ov007/func_ov007_021331d4.c:
     complete
     .text       start:0x021331d4 end:0x021332e4
 
-src/ov007/func_ov007_021332e4.c:
+src/ov007/ClanPub_GetUnitEvaluationComparisonValue.c:
     complete
     .text       start:0x021332e4 end:0x02133368
 
@@ -192,7 +192,7 @@ src/ov007/MenuWidget_SetupStringList.c:
     complete
     .text       start:0x0213a310 end:0x0213a3bc
 
-src/ov007/func_ov007_02133530.c:
+src/ov007/ClanPub_CalculateLeadSlotEvaluationValue.c:
     complete
     .text       start:0x02133530 end:0x0213357c
 
@@ -228,7 +228,7 @@ src/ov007/func_ov007_021336ac.c:
     complete
     .text       start:0x021336ac end:0x021336bc
 
-src/ov007/func_ov007_021336bc.c:
+src/ov007/ClanPub_CalculateMemberSlotEvaluationValue.c:
     complete
     .text       start:0x021336bc end:0x02133708
 
@@ -248,7 +248,7 @@ src/ov007/MenuWidget_FindPackedChoiceTypeByKey.c:
     complete
     .text       start:0x0213e604 end:0x0213e65c
 
-src/ov007/func_ov007_0213e6b4.c:
+src/ov007/MenuWidget_IsPackedChoiceAvailableWithoutEntryReference.c:
     complete
     .text       start:0x0213e6b4 end:0x0213e70c
 
@@ -484,15 +484,15 @@ src/ov007/func_ov007_02133fdc.c:
     complete
     .text       start:0x02133fdc end:0x02134040
 
-src/ov007/func_ov007_02134040.c:
+src/ov007/ClanPub_RequestSelectedEntryUnitSelection.c:
     complete
     .text       start:0x02134040 end:0x021340a4
 
-src/ov007/func_ov007_021340a4.c:
+src/ov007/ClanPub_UpdateSelectedEntryUnitStripFlags.c:
     complete
     .text       start:0x021340a4 end:0x0213413c
 
-src/ov007/func_ov007_0213413c.c:
+src/ov007/ClanPub_UpdateUnitStripScrollingEnabled.c:
     complete
     .text       start:0x0213413c end:0x0213416c
 
@@ -660,7 +660,7 @@ src/ov007/MenuWidget_SetListHitTestEnabled.c:
     complete
     .text       start:0x0213dd8c end:0x0213dda4
 
-src/ov007/func_ov007_02134468.c:
+src/ov007/ClanPub_ClearListedEntryUnitAssignments.c:
     complete
     .text       start:0x02134468 end:0x021344ac
 
@@ -668,7 +668,7 @@ src/ov007/ClanPub_ApplyEntrySlotAssociations.c:
     complete
     .text       start:0x02134408 end:0x02134468
 
-src/ov007/func_ov007_021344ac.c:
+src/ov007/ClanPub_PrepareSelectedEntryResourceLoads.c:
     complete
     .text       start:0x021344ac end:0x0213450c
 
@@ -812,7 +812,7 @@ src/ov007/MenuWidget_HandleMaskedIconListMessage.c:
     complete
     .text       start:0x0213fdc8 end:0x02140004
 
-src/ov007/func_ov007_02140258.c:
+src/ov007/MenuWidget_HandleListHostMessage.c:
     complete
     .text       start:0x02140258 end:0x02140504
 
@@ -864,7 +864,7 @@ src/ov007/MenuWidget_SelectGridEntryById.c:
     complete
     .text       start:0x02141c50 end:0x02141c90
 
-src/ov007/func_ov007_02141c90.c:
+src/ov007/MenuWidget_IsGridContentChoiceTypeOneAvailable.c:
     complete
     .text       start:0x02141c90 end:0x02141ca0
 
@@ -1148,7 +1148,7 @@ src/ov007/MenuWidget_PopulateItemIconTextList.c:
     complete
     .text       start:0x0213f250 end:0x0213f478
 
-src/ov007/func_ov007_0213d4f4.c:
+src/ov007/MenuWidget_BuildPackedChoiceAvailabilityRecord.c:
     complete
     .text       start:0x0213d4f4 end:0x0213d78c
 
