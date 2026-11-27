@@ -4,7 +4,7 @@ extern char abs_0000000f[];
 extern void Overlay_LoadSlot(s32);
 extern void Overlay_UnloadCurrent(void);
 extern void Scene_RequestChange(s32);
-extern void func_ov007_0213300c();
+extern void StaffRoll_StateStep();
 void StaffRoll_RunScene(u8 *o)
 {
     switch (*(u32 *)(o + 8)) {
@@ -20,7 +20,7 @@ void StaffRoll_RunScene(u8 *o)
         gStaffRollReturnToTitleStorage = 0;
         return;
     default:
-        func_ov007_0213300c();
+        StaffRoll_StateStep();
         return;
     }
 }

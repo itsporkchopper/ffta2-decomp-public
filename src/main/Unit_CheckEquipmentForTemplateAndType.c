@@ -3,9 +3,9 @@
 #pragma opt_lifetimes off
 #include "types.h"
 typedef struct {
-    u16 h0;
+    u16 itemClassId;
     u8 p2[4];
-    u8 b6;
+    u8 equipmentCategory;
     u8 p7[0x1d];
     u8 b24_0 : 1;
     u8 b24_1 : 1;
@@ -13,133 +13,133 @@ typedef struct {
     u8 b24_3 : 1;
     u8 b24_4 : 4;
     u8 b25_0 : 5;
-    u8 b25_5 : 1;
+    u8 usesClassPermissionOverride : 1;
     u8 b25_6 : 2;
-} R;
+} EquipmentCompatibilityItemPrefixView;
 extern void MI_CpuFill8(void *, u32, u32);
 extern void Unit_BuildEquipmentClassPermissionBits(u32, u32, void *);
-extern R *ItemData_GetRecord(u32);
+extern EquipmentCompatibilityItemPrefixView *ItemData_GetRecord(u32);
 extern u32 BitArray_Test(void *, u32);
-u32 Unit_CheckEquipmentForTemplateAndType(u32 a, u32 b, u32 c, u32 d, u16 *e, u32 m, s8 sidx)
+u32 Unit_CheckEquipmentForTemplateAndType(u32 templateId, u32 unitType, u32 classPermissionOverride, u32 equippedPAbilityId, u16 *equipmentItems, u32 checkMask, s8 checkSlotIndex)
 {
     u32 v;
-    u32 f = 1;
-    s32 i;
-    u16 list[5];
-    u32 out[2];
-    u8 cnt[7];
-    MI_CpuFill8(cnt, 0, 7);
-    i = 0;
-    if (sidx >= 0) {
+    u32 checkFlags = 1;
+    s32 equipmentIndex;
+    u16 orderedEquipmentItems[5];
+    u32 classPermissionBits[2];
+    u8 equipmentCategoryState[7];
+    MI_CpuFill8(equipmentCategoryState, 0, 7);
+    equipmentIndex = 0;
+    if (checkSlotIndex >= 0) {
         goto c1;
 b1:
-        list[i] = e[i];
-        if (m & (1 << i)) list[i] |= 0x8000;
-        i++;
+        orderedEquipmentItems[equipmentIndex] = equipmentItems[equipmentIndex];
+        if (checkMask & (1 << equipmentIndex)) orderedEquipmentItems[equipmentIndex] |= 0x8000;
+        equipmentIndex++;
 c1:
-        if (i < 5) goto b1;
-        m = 0;
-        i = m;
+        if (equipmentIndex < 5) goto b1;
+        checkMask = 0;
+        equipmentIndex = checkMask;
         {
-            s32 j = m;
+            s32 sourceEquipmentIndex = checkMask;
 top:
-            if (j == 5) goto out1;
-            if (j == sidx) {
-                v = list[j];
-                j++;
+            if (sourceEquipmentIndex == 5) goto out1;
+            if (sourceEquipmentIndex == checkSlotIndex) {
+                v = orderedEquipmentItems[sourceEquipmentIndex];
+                sourceEquipmentIndex++;
                 goto top;
             }
-            list[i] = list[j];
-            i++;
-            j++;
+            orderedEquipmentItems[equipmentIndex] = orderedEquipmentItems[sourceEquipmentIndex];
+            equipmentIndex++;
+            sourceEquipmentIndex++;
             goto top;
         }
 out1:
-        list[4] = v;
-        i = 0;
+        orderedEquipmentItems[4] = v;
+        equipmentIndex = 0;
         goto c3;
 b3:
-        if (list[i] & 0x8000) {
-            m |= 1 << i;
-            list[i] &= ~0x8000;
+        if (orderedEquipmentItems[equipmentIndex] & 0x8000) {
+            checkMask |= 1 << equipmentIndex;
+            orderedEquipmentItems[equipmentIndex] &= ~0x8000;
         }
-        i++;
+        equipmentIndex++;
 c3:
-        if (i < 5) goto b3;
+        if (equipmentIndex < 5) goto b3;
     } else {
         goto c2;
 b2:
-        list[i] = e[i];
-        i++;
+        orderedEquipmentItems[equipmentIndex] = equipmentItems[equipmentIndex];
+        equipmentIndex++;
 c2:
-        if (i < 5) goto b2;
+        if (equipmentIndex < 5) goto b2;
     }
-    Unit_BuildEquipmentClassPermissionBits(a, b, out);
-    i = 0;
+    Unit_BuildEquipmentClassPermissionBits(templateId, unitType, classPermissionBits);
+    equipmentIndex = 0;
     goto c4;
 b4:
-    v = list[i];
+    v = orderedEquipmentItems[equipmentIndex];
     if (v == 0) goto n4;
-    if (m & (1 << i)) f |= 2; else f &= ~2;
+    if (checkMask & (1 << equipmentIndex)) checkFlags |= 2; else checkFlags &= ~2;
     if (v < 1 || v > 0x19b) goto n4;
     {
-        R *r;
-        u32 x;
+        EquipmentCompatibilityItemPrefixView *itemRecord;
+        u32 classPermissionAllowed;
         v = (u32)ItemData_GetRecord(v);
-        r = (R *)v;
-        x = BitArray_Test(out, r->h0);
-        if (r->b25_5) x = c;
-        if (x == 0) {
-            switch (r->h0) {
+        itemRecord = (EquipmentCompatibilityItemPrefixView *)v;
+        classPermissionAllowed = BitArray_Test(classPermissionBits, itemRecord->itemClassId);
+        if (itemRecord->usesClassPermissionOverride) classPermissionAllowed = classPermissionOverride;
+        if (classPermissionAllowed == 0) {
+            switch (itemRecord->itemClassId) {
             case 0x1a:
-                if (d == 0x363) x = 1;
+                if (equippedPAbilityId == 0x363) classPermissionAllowed = 1;
                 break;
             case 0x1c:
-                if (d == 0x373) x = 1;
+                if (equippedPAbilityId == 0x373) classPermissionAllowed = 1;
                 break;
             case 0x1b:
             case 0x1e:
-                if (d == 0x374) x = 1;
+                if (equippedPAbilityId == 0x374) classPermissionAllowed = 1;
                 break;
             }
         }
-        if (x == 0) return f | 4;
-        switch (r->b6) {
+        if (classPermissionAllowed == 0) return checkFlags | 4;
+        switch (itemRecord->equipmentCategory) {
         case 1: {
-            s32 k;
-            s32 y = cnt[1];
+            s32 capacityCost;
+            s32 categoryOneState = equipmentCategoryState[1];
             u32 s;
-            s32 q = y & 0x1f;
-            if (q > 2) return f | 0x100;
-            s = r->b24_0;
-            k = 1;
-            if (s) k = 2;
-            if (d != 0x35c && r->h0 != 0x1a) {
-                if (y & 0x40) return f | 0x1000;
+            s32 capacityUsed = categoryOneState & 0x1f;
+            if (capacityUsed > 2) return checkFlags | 0x100;
+            s = itemRecord->b24_0;
+            capacityCost = 1;
+            if (s) capacityCost = 2;
+            if (equippedPAbilityId != 0x35c && itemRecord->itemClassId != 0x1a) {
+                if (categoryOneState & 0x40) return checkFlags | 0x1000;
             }
-            if (d == 0x35a) {
-                if (!r->b24_3) {
-                    if (s) return f | 0x2000;
+            if (equippedPAbilityId == 0x35a) {
+                if (!itemRecord->b24_3) {
+                    if (s) return checkFlags | 0x2000;
                 }
-                k = 1;
+                capacityCost = 1;
             }
-            if (d == 0x35b) {
-                if (!r->b24_2 && s == 0) return f | 0x4000;
-                k = 2;
+            if (equippedPAbilityId == 0x35b) {
+                if (!itemRecord->b24_2 && s == 0) return checkFlags | 0x4000;
+                capacityCost = 2;
             }
-            if (d == 0x35c) {
-                if (q >= 1 && r->h0 != 0x1a && (y & 0x40)) {
-                    if (!(y & 0x20) || !r->b24_1) return f | 0x8000;
+            if (equippedPAbilityId == 0x35c) {
+                if (capacityUsed >= 1 && itemRecord->itemClassId != 0x1a && (categoryOneState & 0x40)) {
+                    if (!(categoryOneState & 0x20) || !itemRecord->b24_1) return checkFlags | 0x8000;
                 }
-                if (r->b24_1) cnt[1] |= 0x20;
+                if (itemRecord->b24_1) equipmentCategoryState[1] |= 0x20;
             }
-            if (r->h0 == 0x1a) cnt[1] |= 0x80;
-            else cnt[1] |= 0x40;
-            cnt[1] += k;
-            q = cnt[1] & 0x1f;
-            if (q > 2) {
-                if (q - k <= 1) f |= 0x200;
-                return f | 0x100;
+            if (itemRecord->itemClassId == 0x1a) equipmentCategoryState[1] |= 0x80;
+            else equipmentCategoryState[1] |= 0x40;
+            equipmentCategoryState[1] += capacityCost;
+            capacityUsed = equipmentCategoryState[1] & 0x1f;
+            if (capacityUsed > 2) {
+                if (capacityUsed - capacityCost <= 1) checkFlags |= 0x200;
+                return checkFlags | 0x100;
             }
             break;
         }
@@ -147,19 +147,19 @@ b4:
         case 3:
         case 4:
         case 5:
-            if (cnt[r->b6] != 0) return f | 0x100;
-            cnt[r->b6]++;
+            if (equipmentCategoryState[itemRecord->equipmentCategory] != 0) return checkFlags | 0x100;
+            equipmentCategoryState[itemRecord->equipmentCategory]++;
             break;
         case 6:
-            cnt[6]++;
+            equipmentCategoryState[6]++;
             break;
         default:
             break;
         }
     }
 n4:
-    i++;
+    equipmentIndex++;
 c4:
-    if (i < 5) goto b4;
+    if (equipmentIndex < 5) goto b4;
     return 0;
 }

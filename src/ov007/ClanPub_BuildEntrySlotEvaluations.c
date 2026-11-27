@@ -4,7 +4,7 @@ extern u8 *SystemData_GetMenuEntryDefinition(u32 id);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void ClanPub_BuildEntryEvaluationThresholds(u8 *out, u32 id);
 extern u8 ClanPub_CalculateLeadSlotEvaluationValue(u32 a, u32 id);
-extern u32 func_ov007_0213357c(u32 a, u32 id);
+extern u32 ClanPub_CalculateLeadSlotEvaluationRatio(u32 a, u32 id);
 extern u8 ClanPub_GetLeadSlotEvaluationComparisonByte(u32 a);
 extern BOOL ClanPub_AreSlotThresholdsMet(u8 *r, u8 *q);
 extern BOOL func_ov007_02133624(u8 *r, u32 id);
@@ -16,7 +16,7 @@ extern u32 _fadd(u32 a, u32 b);
 extern u32 _fdiv(u32 a, u32 b);
 extern u32 _ffixu(u32 a);
 extern u32 Unit_GetProperty(u32 a, u32 b);
-extern u16 func_ov007_0213300c(u8 *a, u32 b);
+extern u16 ClanPub_GetEntryEvaluationScale(u8 *a, u32 b);
 extern s32 ClanPub_CalculateAdjustedGrowthStage(u32 a, u32 id, s32 flag);
 extern u32 gClanPubSlotEvaluationWeights[];
 extern u8 gClanPubSlotEvaluationThresholds[];
@@ -40,7 +40,7 @@ void ClanPub_BuildEntrySlotEvaluations(u8 *evaluation, u32 entryId, u32 *slotUni
     *(u32 *)evaluation = slotUnits[0];
     if (*(u32 *)evaluation != 0) {
         evaluation[8] = ClanPub_CalculateLeadSlotEvaluationValue(*(u32 *)evaluation, entryId);
-        *(u32 *)(evaluation + 4) = func_ov007_0213357c(*(u32 *)evaluation, entryId);
+        *(u32 *)(evaluation + 4) = ClanPub_CalculateLeadSlotEvaluationRatio(*(u32 *)evaluation, entryId);
         evaluation[9] = ClanPub_GetLeadSlotEvaluationComparisonByte(*(u32 *)evaluation);
         a = ClanPub_AreSlotThresholdsMet(evaluation, evaluation + 0x4c);
         b = func_ov007_02133624(evaluation, entryId);
@@ -86,7 +86,7 @@ body:
                 y = -y;
             }
             d = y / 10;
-            x = entryMetadata[2] * func_ov007_0213300c(entryMetadata, 1) / 100;
+            x = entryMetadata[2] * ClanPub_GetEntryEvaluationScale(entryMetadata, 1) / 100;
             y = ClanPub_CalculateAdjustedGrowthStage(*(u32 *)slotEvaluation, entryId, 0);
             if (x - y > 0) {
                 d += x - y;

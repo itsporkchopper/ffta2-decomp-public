@@ -7,7 +7,7 @@ extern u32 _ffltu(u32 v);
 extern u32 _ffixu(u32 v);
 extern u32 _fmul(u32 a, u32 b);
 
-u16 func_ov007_0213300c(u8 *a, u8 *b)
+u16 ClanPub_GetEntryEvaluationScale(u8 *a, u8 *b)
 {
     u8 *d = (u8 *)data_ov007_021421c8;
     s32 v = a[0x2e];

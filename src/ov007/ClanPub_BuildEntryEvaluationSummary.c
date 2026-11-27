@@ -13,7 +13,7 @@ extern u32 _fmul(u32 a, u32 b);
 extern u32 _fadd(u32 a, u32 b);
 extern u32 _ffixu(u32 a);
 extern u32 Unit_GetProperty(u32 a, u32 b);
-extern u16 func_ov007_0213300c(u8 *a, u8 *b);
+extern u16 ClanPub_GetEntryEvaluationScale(u8 *a, u8 *b);
 extern s32 _ffix(u32 a);
 extern u32 gClanPubSlotContributionWeights[];
 
@@ -73,7 +73,7 @@ c2:
     }
     out[3] = 0;
     if (flag != 0) {
-        s32 comparisonThreshold = _ffix(_fdiv(_fflt(entryMetadata[2] * func_ov007_0213300c(entryMetadata, (u8 *)1)), 0x42c80000));
+        s32 comparisonThreshold = _ffix(_fdiv(_fflt(entryMetadata[2] * ClanPub_GetEntryEvaluationScale(entryMetadata, (u8 *)1)), 0x42c80000));
         if (*(u16 *)out >= comparisonThreshold) {
             out[3] = 2;
         } else {

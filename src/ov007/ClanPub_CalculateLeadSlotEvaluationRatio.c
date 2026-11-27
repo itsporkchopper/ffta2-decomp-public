@@ -4,9 +4,9 @@ extern u32 ClanPub_CalculateLeadSlotEvaluationValue(u32 a, u32 id);
 extern u32 _ffltu(u32 a);
 extern u32 _fdiv(u32 a, u32 b);
 extern u8 *SystemData_GetMenuEntryDefinition(u32 id);
-extern u16 func_ov007_0213300c(u8 *a, u8 *b);
+extern u16 ClanPub_GetEntryEvaluationScale(u8 *a, u8 *b);
 
-u32 func_ov007_0213357c(u32 a, u32 id)
+u32 ClanPub_CalculateLeadSlotEvaluationRatio(u32 a, u32 id)
 {
     u32 r;
     u8 *p;
@@ -22,7 +22,7 @@ u32 func_ov007_0213357c(u32 a, u32 id)
     if (p == 0) {
         return 0;
     }
-    t = func_ov007_0213300c(p, 0);
+    t = ClanPub_GetEntryEvaluationScale(p, 0);
     if (t != 0) {
         r = _fdiv(r, _ffltu(t));
     }
