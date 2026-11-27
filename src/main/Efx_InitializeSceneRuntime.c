@@ -10,7 +10,7 @@ extern struct {
 } gEfxSceneActorAlphaTransitionPhaseStorage;
 extern u32 gEfxSceneRuntimeControl;
 extern void Efx_InitInstanceAndResourceState(void);
-extern void func_02030158(void);
+extern void Efx_ResetDrawControlCodeAndValueThunk(void);
 extern void EfxPool_InitializeEntries(void);
 extern void EfxCommon_InitForScene(void);
 extern void EfxMap_Init(void);
@@ -26,7 +26,7 @@ void Efx_InitializeSceneRuntime(void)
     vu16 *d;
 
     Efx_InitInstanceAndResourceState();
-    func_02030158();
+    Efx_ResetDrawControlCodeAndValueThunk();
     EfxPool_InitializeEntries();
     EfxCommon_InitForScene();
     EfxMap_Init();

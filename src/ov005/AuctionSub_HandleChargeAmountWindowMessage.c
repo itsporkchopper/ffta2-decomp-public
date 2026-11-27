@@ -6,7 +6,7 @@ typedef struct { u8 pad[4]; s16 x; s16 y; u16 width; u16 height; } AuctionSubLay
 
 extern u8 *gAuctionSub;
 extern AuctionSubTransitionStorage gAuctionSubChargeAmountWindowTransitions;
-extern u32 data_02131cd8;
+extern u32 gAuctionChargeAmountArgument;
 
 extern AuctionSubLayoutRectView *UiElements_BuildFromLayout(void *, u32, u32, void *);
 extern void *UiElement_FindById(void *, u32);
@@ -28,7 +28,7 @@ s32 AuctionSub_HandleChargeAmountWindowMessage(AuctionSubNumericWindowView *wind
         } else {
             layoutRect = 0;
         }
-        UiNumber_SetValue(UiElement_FindById(window->elementGroup, 2), 0, data_02131cd8);
+        UiNumber_SetValue(UiElement_FindById(window->elementGroup, 2), 0, gAuctionChargeAmountArgument);
         UiObj_SetRect(window, layoutRect->x, layoutRect->y, layoutRect->width, layoutRect->height);
         transitions = gAuctionSubChargeAmountWindowTransitions;
         UiObj_ConfigureTransitions(window, &transitions);

@@ -8,7 +8,7 @@ extern X gAuctionFirstBidderSlotValue0[];
 extern X gAuctionFirstBidderSlotValue1[];
 extern X gAuctionFirstBidderSlotValue2[];
 extern X gAuctionFirstBidderSlotValue3[];
-extern u32 data_02131cd8;
+extern u32 gAuctionChargeAmountArgument;
 extern G *gAuctionSub;
 extern s32 SaveData_GetByteVariable(s32);
 extern void AuctionSub_ComputeTypeByteTotals(s32, u8 *, u8 *, u8 *, u8 *);
@@ -51,5 +51,5 @@ c2:
     if (p->f6) gAuctionFirstBidderSlotValue0[0].b++;
     if (p->f7) gAuctionFirstBidderSlotValue0[0].c++;
     if (p->f8) gAuctionFirstBidderSlotValue0[0].d++;
-    data_02131cd8 = Auction_GetAssignmentGroupData(gAuctionSub->idx)->w4;
+    gAuctionChargeAmountArgument = Auction_GetAssignmentGroupData(gAuctionSub->idx)->w4;
 }

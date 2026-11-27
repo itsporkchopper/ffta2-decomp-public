@@ -1,6 +1,6 @@
 #include "types.h"
 extern u8 *gAuction;
-extern u8 data_021318e4[];
+extern u8 gAuctionFirstBidderId[];
 extern void MenuGraphics_QueueSubBgPalette(u8 *p);
 extern void MenuGraphics_QueueSubBgCharacters(u8 *p, u32 a);
 extern void MenuGraphics_QueueSubBgTilemap(u8 *p, u32 a);
@@ -29,7 +29,7 @@ void Auction_UploadMainGraphicsAndCreateText(u8 *task) {
     goto cond;
 body:
     {
-        u32 messageSelector = data_021318e4[i];
+        u32 messageSelector = gAuctionFirstBidderId[i];
         u32 messageId = (messageSelector == 0x20) ? 0x32e8 : messageSelector + 0x32c8;
         *(u32 *)(gAuction + 0x98 + i * 4) = Auction_CreateTextObject(messageId, 2, i * 2 + 10);
     }

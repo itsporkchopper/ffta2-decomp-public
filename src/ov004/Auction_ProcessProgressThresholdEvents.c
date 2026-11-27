@@ -35,7 +35,7 @@ typedef struct {
 extern struct { u8 pad[8]; u8 *g; } gAuction;
 extern struct { volatile u32 value; } gAuctionProgressEventMessageId;
 extern struct { u32 value; } gAuctionThresholdLabelMessageId;
-extern struct { u32 value; } data_02131cd8;
+extern struct { u32 value; } gAuctionChargeAmountArgument;
 
 extern u8 *Auction_GetSavedState(void);
 extern s32 EventAudio_GetPlayer(s32);
@@ -167,7 +167,7 @@ b2:
                 break;
             case 10: {
                 u32 amount = *(u16 *)(lim + 2);
-                data_02131cd8.value = amount;
+                gAuctionChargeAmountArgument.value = amount;
                 gAuctionProgressEventMessageId.value = 0x1be9;
                 SaveData_AdjustChargeAmountClamped(amount);
                 v = 0xac30;

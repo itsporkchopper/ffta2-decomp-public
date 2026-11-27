@@ -8,7 +8,7 @@ extern G gAuction;
 extern const char gAuctionCommand11ArgumentFormatStorage[];
 extern const char gAuctionCommand12ArgumentFormatStorage[];
 extern s8 data_021318a6;
-extern u8 data_021318e4[];
+extern u8 gAuctionFirstBidderId[];
 
 extern void ScriptVm_ReadArguments(u8 *self, const char *fmt, s32 *e, s32 *op, ...);
 extern s32 ScriptBuiltin_DispatchGameDataOperations(u8 *self, s32 id);
@@ -393,7 +393,7 @@ all_done:;
             *(s32 *)(self + 0x208) = r5;
             break;
         case 18:
-            *(s32 *)(self + 0x208) = data_021318e4[b1];
+            *(s32 *)(self + 0x208) = gAuctionFirstBidderId[b1];
             break;
         case 19:
             *(s32 *)(self + 0x208) = *(s8 *)(Q + 0x96f);

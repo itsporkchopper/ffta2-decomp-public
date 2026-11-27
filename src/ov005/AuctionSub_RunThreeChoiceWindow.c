@@ -15,7 +15,7 @@ typedef struct G {
 extern G *gAuctionSub;
 extern u16 gAuctionSubChoiceHelpMessageIds[];
 extern u16 gAuctionSubChoiceResultMessageIds[];
-extern u32 data_02131cd8;
+extern u32 gAuctionChargeAmountArgument;
 extern u8 *Auction_GetSavedState(void);
 extern void Obj_SetCurrentById(void *);
 extern s32 Obj_GetStateById(void *);
@@ -101,13 +101,13 @@ w1:
         }
         func_0205448c(gAuctionSub->h, 0);
         if (r4 == 0) {
-            if (gAuctionSub->v158 < data_02131cd8) {
+            if (gAuctionSub->v158 < gAuctionChargeAmountArgument) {
                 AuctionSub_SetWindowText(0xac03, 1);
                 r4 = 1;
             } else {
                 AuctionSub_ClearBidderResultFlags();
                 AuctionSub_SetWindowText(0xac02, 1);
-                AuctionSub_ApplyDisplayedValueDeduction(c, data_02131cd8, 10);
+                AuctionSub_ApplyDisplayedValueDeduction(c, gAuctionChargeAmountArgument, 10);
             }
         } else {
             AuctionSub_SetWindowText(0xac04, 1);

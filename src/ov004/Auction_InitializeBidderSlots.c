@@ -3,7 +3,7 @@
 typedef struct { u32 a; u32 b; u8 *q; } GG;
 extern GG gAuction;
 extern u8 gAuctionFirstBidderSlotValue0[][8];
-extern u8 data_021318e4[];
+extern u8 gAuctionFirstBidderId[];
 extern s32 func_020e8b6c(void);
 #define EB(i, o) (*((u8 *)(gAuction.q) + (i) * 0x118 + (o)))
 #define EP(i, o) (*(u8 **)((u8 *)(gAuction.q) + (i) * 0x118 + (o)))
@@ -30,7 +30,7 @@ c1:
 b2:
     EB(i, 0x124) = 1;
     EB(i, 0x125) = 4;
-    EB(i, 0x127) = data_021318e4[i];
+    EB(i, 0x127) = gAuctionFirstBidderId[i];
     EB(i, 0x126) = z1;
     EP(i, 0x114) = &gAuctionFirstBidderSlotValue0[i][0];
     EP(i, 0x118) = &gAuctionFirstBidderSlotValue0[i][1];

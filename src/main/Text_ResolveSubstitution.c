@@ -12,7 +12,7 @@ extern u8 gTextSubstitutionToken18MessageId[], gTextSubstitutionToken4MessageId[
 extern u8 gTextSubstitutionToken41MessageId[], gTextSubstitutionToken43MessageId[], gTextSubstitutionToken17MessageId[], gTextSubstitutionToken36MessageId[];
 extern u8 gTextSubstitutionToken13MessageId[], gTextSubstitutionToken15MessageId[];
 extern u8 gTextSubstitutionToken5Value[], gTextSubstitutionToken7Value[], gTextSubstitutionToken9Value[], gTextSubstitutionToken11Value[], gTextSubstitutionToken42Value[];
-extern u8 gTextSubstitutionToken44Value[], gTextEntryDetailSubstitutionValue[], gTextSubstitutionToken37Value[], data_02131cd8[], gTextSubstitutionToken16Value[], gAuctionTextToken27Value[];
+extern u8 gTextSubstitutionToken44Value[], gTextEntryDetailSubstitutionValue[], gTextSubstitutionToken37Value[], gAuctionChargeAmountArgument[], gTextSubstitutionToken16Value[], gAuctionTextToken27Value[];
 extern u8 gAuctionTextToken28Value[], data_02131c90[], gAuctionThresholdLabelMessageId[], gAuctionProgressEventMessageId[], data_02131c7c[];
 
 u8 *Text_ResolveSubstitution(u32 id, s32 arg)
@@ -95,7 +95,7 @@ u8 *Text_ResolveSubstitution(u32 id, s32 arg)
         return Msg_GetString(*(u16 *)gTextSubstitutionToken13MessageId, 0, 0);
     case 14:
     case 31:
-        Text_FormatValueToBuffer(data_02131cd8, data_02131c7c);
+        Text_FormatValueToBuffer(gAuctionChargeAmountArgument, data_02131c7c);
         return data_02131c7c;
     case 15:
         return Msg_GetString(*(u16 *)gTextSubstitutionToken15MessageId, 0, 0);

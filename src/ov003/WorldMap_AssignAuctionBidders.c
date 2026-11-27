@@ -6,7 +6,7 @@
 typedef struct WorldMapAuctionAssignmentSaveAccess { u8 pad[0x9c]; u8 f0 : 1; u8 f1 : 1; u8 f2 : 1; u8 f3 : 1; u8 f4 : 1; u8 f5 : 1; } WorldMapAuctionAssignmentSaveAccess;
 typedef struct WorldMapBidderSlotWeightsAccess { u8 pad[0xd]; u8 slotWeights[20]; } WorldMapBidderSlotWeightsAccess;
 extern u8 *gWorldMap;
-extern u8 data_021318e4[];
+extern u8 gAuctionFirstBidderId[];
 extern WorldMapAuctionAssignmentSaveAccess *Auction_GetSavedState(void);
 extern u8 *Auction_GetAssignmentGroupData(u32 a);
 extern u8 *Auction_GetAssignmentCountWeights(u32 a);
@@ -72,7 +72,7 @@ pbody:
     candidateIndex = 0;
     goto scond;
 sbody:
-    bidderId = data_021318e4[candidateIndex];
+    bidderId = gAuctionFirstBidderId[candidateIndex];
     if (passIndex == 5) {
         selectedBidderId = bidderId;
         goto sdone;
