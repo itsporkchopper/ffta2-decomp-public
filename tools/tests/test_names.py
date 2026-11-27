@@ -70,6 +70,35 @@ class GraphTest(unittest.TestCase):
         self.assertEqual([s.name for s in self.g.callers(self.g.by_name["Task_Sleep"])], ["Task_Run"])
         self.assertIn("_inner", self.g.by_name)
 
+    def test_zero_size_data_alias_preserves_explicit_table_and_reference_ownership(self):
+        dtcm = """\
+gIrqHandlers kind:data(word[22]) addr:0x027e0000
+gDtcmConfigLiteral kind:data(byte[0]) addr:0x027e0021
+gAfterIrqHandlers kind:data(word) addr:0x027e0058
+"""
+        graph = namegraph.Graph(
+            {"main": namegraph.parse_symbols(MAIN, "main"),
+             "dtcm": namegraph.parse_symbols(dtcm, "dtcm")},
+            {"main": namegraph.parse_relocs("""\
+from:0x02030104 kind:load to:0x027e0021 module:dtcm
+from:0x02030108 kind:load to:0x027e0024 module:dtcm
+"""),
+             "dtcm": namegraph.parse_relocs("""\
+from:0x027e0020 kind:load to:0x02030100 module:main
+from:0x027e0024 kind:load to:0x02030120 module:main
+""")})
+        table = graph.by_name["gIrqHandlers"]
+        alias = graph.by_name["gDtcmConfigLiteral"]
+        self.assertEqual((table.size, alias.size), (0x58, 0))
+        self.assertEqual(graph.by_name["gAfterIrqHandlers"].size, 4)
+        self.assertIs(graph.containing("dtcm", 0x027e0021), table)
+        self.assertIs(graph.containing("dtcm", 0x027e0057), table)
+        self.assertIs(graph.containing("dtcm", 0x027e0058), graph.by_name["gAfterIrqHandlers"])
+        self.assertEqual([edge.at for edge in graph.out[table]], [0x027e0020, 0x027e0024])
+        self.assertEqual(graph.out[alias], [])
+        edges = graph.out[graph.by_name["Task_Create"]]
+        self.assertEqual([(edge.dst, edge.offset) for edge in edges], [(alias, 0), (table, 0x24)])
+
     def test_data_extends_to_the_next_symbol(self):
         self.assertEqual(self.g.by_name["data_02031000"].size, 0x10)
         self.assertEqual(self.g.unresolved, [])

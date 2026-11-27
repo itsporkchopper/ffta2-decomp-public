@@ -14,10 +14,11 @@ call or a pool/data word pointing at the target. Symbols are keyed by
 only unique because rename.py keeps it so.
 
 Approximate:
-- A data or bss symbol has no size in the config; it is taken to end at
-  the next symbol of its module (the last one of a module: 1 MiB on).
-  A relocation into the gap after a function is attached to that
-  function.
+- Data and bss with no explicit size are taken to end at the next
+  storage symbol of the module (the last one: 1 MiB on). Typed data
+  uses its declared width, and a zero-width data alias can be a
+  relocation target without owning any storage. A relocation into the
+  gap after a function is attached to that function.
 - A relocation tagged `overlays(a,b,...)` is resolved to every listed
   overlay that has a symbol at that address (edge.ambiguous is set).
 - References that need no relocation are invisible: a branch inside a
@@ -40,6 +41,8 @@ from match import ROOT, module_dirs  # noqa: E402
 SYM_RE = re.compile(r"^(\S+) kind:(\w+)(?:\(([^)]*)\))? addr:0x([0-9a-f]+)")
 REL_RE = re.compile(r"^from:0x([0-9a-f]+) kind:(\w+)(?:\([^)]*\))? to:0x([0-9a-f]+)"
                     r"(?: add:(-?0x[0-9a-f]+|-?\d+))? module:(\S+)")
+DATA_TYPE_RE = re.compile(r"(byte|short|word)(?:\[(0x[0-9a-fA-F]+|[0-9]+)\])?")
+DATA_WIDTHS = {"byte": 1, "short": 2, "word": 4}
 LAST_SIZE = 0x100000   # assumed extent of a module's last unsized symbol
 ANON_RE = re.compile(r"^(func|data)_(ov\d+_)?[0-9a-f]{8}$")
 
@@ -99,8 +102,14 @@ def parse_symbols(text: str, module: str) -> list[Sym]:
             continue
         name, kind, attrs, addr = m.group(1), m.group(2), m.group(3) or "", int(m.group(4), 16)
         sm = re.search(r"size=0x([0-9a-f]+)", attrs)
-        out.append(Sym(name, kind, module, addr, int(sm.group(1), 16) if sm else 0,
-                       "thumb" in attrs.split(","), bool(sm)))
+        size = int(sm.group(1), 16) if sm else None
+        data = DATA_TYPE_RE.fullmatch(attrs) if kind == "data" else None
+        if data:
+            element, length = data.groups()
+            count = int(length, 16 if length.startswith("0x") else 10) if length else 1
+            size = DATA_WIDTHS[element] * count
+        out.append(Sym(name, kind, module, addr, size if size is not None else 0,
+                       "thumb" in attrs.split(","), size is not None))
     return out
 
 
@@ -119,7 +128,9 @@ class Graph:
         self.syms: list[Sym] = []
         self.by_name: dict[str, Sym] = {}
         self.mod: dict[str, list[Sym]] = {}
+        self._ranges: dict[str, list[Sym]] = {}
         self._addrs: dict[str, list[int]] = {}
+        self._aliases: dict[tuple[str, int], Sym] = {}
         self.out: dict[Sym, list[Edge]] = {}
         self.inn: dict[Sym, list[Edge]] = {}
         self.unresolved: list[tuple[str, int, str, int, str]] = []
@@ -127,12 +138,18 @@ class Graph:
             syms = sorted(syms, key=lambda s: (s.addr, s.kind == "label"))
             # A label inside a function (_ll_sdiv in _ll_udiv's body) is a
             # name, not a container: keep it findable, off the range table.
-            ranged = [s for s in syms if s.kind != "label"]
+            self.mod[module] = [s for s in syms if s.kind != "label"]
+            ranged = []
+            for s in self.mod[module]:
+                if s.kind == "data" and s.sized and s.size == 0:
+                    self._aliases.setdefault(s.key, s)
+                else:
+                    ranged.append(s)
             for i, s in enumerate(ranged):
                 if not s.sized:
                     nxt = ranged[i + 1].addr if i + 1 < len(ranged) else s.addr + LAST_SIZE
                     s.size = max(nxt - s.addr, 1)
-            self.mod[module] = ranged
+            self._ranges[module] = ranged
             self._addrs[module] = [s.addr for s in ranged]
             for s in syms:
                 self.syms.append(s)
@@ -144,7 +161,7 @@ class Graph:
                 src = self.containing(module, frm, loose=True)
                 cands = []
                 for tm in _target_modules(tag):
-                    d = self.containing(tm, to)
+                    d = self._aliases.get((tm, to)) or self.containing(tm, to)
                     if d is not None:
                         cands.append(d)
                 if src is None or not cands:
@@ -178,7 +195,7 @@ class Graph:
         i = bisect.bisect_right(addrs, addr) - 1
         if i < 0:
             return None
-        s = self.mod[module][i]
+        s = self._ranges[module][i]
         if addr < s.addr + s.size or loose:
             return s
         return None
