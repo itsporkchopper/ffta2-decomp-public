@@ -8,7 +8,7 @@ typedef struct Obj {
     u8 f85;
 } Obj;
 
-extern const u8 data_0211b124[];
+extern const u8 gUiWindowUnitSummaryRowEventTemplatePropertyIds[];
 extern const u8 gUiWindowUnitSummaryItemVisibilityMasks[];
 
 extern s32 Unit_GetEventTemplateProperty(s32 a, s32 b);
@@ -22,7 +22,7 @@ s32 UiWindow_GetUnitSummaryRowItemAndFlag(Obj *o, u32 idx, s32 *out)
     s32 h;
     s32 x;
 
-    r = Unit_GetEventTemplateProperty(o->f80, data_0211b124[idx]);
+    r = Unit_GetEventTemplateProperty(o->f80, gUiWindowUnitSummaryRowEventTemplatePropertyIds[idx]);
     h = Unit_GetStockRecordItemAtIndex(r, o->f85);
     x = Unit_GetProperty(o->f80, 1);
     *out = 0;

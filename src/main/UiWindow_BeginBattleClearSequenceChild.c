@@ -11,7 +11,7 @@ typedef struct {
     u32 f8;
 } P;
 
-extern const u8 data_0211df10[];
+extern const u8 gUiWindowBattleClearSequenceChildCommands[];
 
 extern void UiWindow_SetLayoutId(void *o, s32 v);
 extern void UiSequence_SetCommands(void *o, const void *p, s32 n);
@@ -23,7 +23,7 @@ void UiWindow_BeginBattleClearSequenceChild(O *o)
     P *p;
 
     UiWindow_SetLayoutId(o, 0);
-    UiSequence_SetCommands(o, data_0211df10, 4);
+    UiSequence_SetCommands(o, gUiWindowBattleClearSequenceChildCommands, 4);
     UiWindow_OpenRequest(o);
     switch (o->fac) {
     case 0:

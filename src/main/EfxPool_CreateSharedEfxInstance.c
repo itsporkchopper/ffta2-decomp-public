@@ -9,7 +9,7 @@ typedef struct {
 
 extern u32 gEfxPoolSharedMagicResourceHandle[];
 extern u8 gEfxPoolResourceHeapOverrideIds[];
-extern u8 data_0211bf59[];
+extern u8 gEfxPoolSharedEfxAlphaFactor[];
 extern void MI_CpuFill8(void *, u32, u32);
 extern void EfxPool_CreateInstance(Req *);
 extern void EfxElement_SetSceneActorCaptureEnabled(u32);
@@ -24,7 +24,7 @@ void EfxPool_CreateSharedEfxInstance(void)
     MI_CpuFill8(&q, 0, 0x30);
     q.w0c = gEfxPoolSharedMagicResourceHandle[2];
     gEfxPoolResourceHeapOverrideIds[0x7d] = 0x1f;
-    q.w2c = (u32)data_0211bf59;
+    q.w2c = (u32)gEfxPoolSharedEfxAlphaFactor;
     EfxPool_CreateInstance(&q);
     EfxElement_SetSceneActorCaptureEnabled(0);
 }

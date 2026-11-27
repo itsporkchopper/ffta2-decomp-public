@@ -2,7 +2,7 @@
 #pragma opt_strength_reduction off
 #include "types.h"
 typedef struct { u16 h; u8 b2; u8 b3; } Q;
-extern s16 data_0211e482[];
+extern s16 gMenuWidgetEntryStateOrderCache[];
 extern struct { u8 n; u8 p[11]; } data_02131b60;
 extern u16 gMenuWidgetDeferredCountdownEntryIds[];
 extern u8 gMenuWidgetEntryOrderCompactionPending[];
@@ -24,7 +24,7 @@ void MenuWidget_ProcessDeferredEntryStateUpdates(void)
     i = 0;
     goto c0;
 b0:
-    data_0211e482[i] = -1;
+    gMenuWidgetEntryStateOrderCache[i] = -1;
     i++;
 c0:
     if ((s32)i < 4) goto b0;

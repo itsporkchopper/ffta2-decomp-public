@@ -22,7 +22,7 @@ typedef struct {
     } f4;
 } P;
 
-extern G data_0211e0ec;
+extern G gHelpWindowMessageFlagNineSourceStorage;
 extern P gHelpWindowLastRequestStorage;
 extern void HelpWindow_RecreateFromRequestTask(void);
 extern void Obj_ClearWindowTextById(s32 w);
@@ -41,36 +41,36 @@ void HelpWindow_UpdateFromRequest(P *p)
 {
     u8 buf[16];
     void *r5;
-    s32 w = data_0211e0ec.w;
+    s32 w = gHelpWindowMessageFlagNineSourceStorage.w;
     if (w == -1) {
         return;
     }
     if (p->f4.b.b0 == 0 && p->f4.b.b1 == 0) {
         return;
     }
-    if (data_0211e0ec.f1 == 0) {
+    if (gHelpWindowMessageFlagNineSourceStorage.f1 == 0) {
         return;
     }
-    data_0211e0ec.f1 = 0;
+    gHelpWindowMessageFlagNineSourceStorage.f1 = 0;
     if (gHelpWindowLastRequestStorage.f4.b.b0 == 1 && p->f4.b.b0 == 1) {
         Obj_ClearWindowTextById(w);
         Msg_CopyRecord(p->f0, buf);
-        GraphicsHeap_SetGlyphUploadLinearBuffer(data_0211e0ec.h, 0x3200);
-        Obj_SetWindowTextById(data_0211e0ec.w, buf);
-        data_0211e0ec.f1 = 1;
+        GraphicsHeap_SetGlyphUploadLinearBuffer(gHelpWindowMessageFlagNineSourceStorage.h, 0x3200);
+        Obj_SetWindowTextById(gHelpWindowMessageFlagNineSourceStorage.w, buf);
+        gHelpWindowMessageFlagNineSourceStorage.f1 = 1;
     } else if (gHelpWindowLastRequestStorage.f4.b.b1 == 1 && p->f4.b.b1 == 1) {
         Obj_ClearWindowTextById(w);
         r5 = Mem_AllocSigned(5, 0xc8);
         MI_CpuFill8(r5, 0, 0xc8);
         HelpWindow_FormatItemText(r5, p->f0);
         EventMessage_InitOwnedTextRecord(r5, Text_GetSizeWithTerminator(r5), 0, buf);
-        GraphicsHeap_SetGlyphUploadLinearBuffer(data_0211e0ec.h, 0x3200);
-        Obj_SetWindowTextById(data_0211e0ec.w, buf);
+        GraphicsHeap_SetGlyphUploadLinearBuffer(gHelpWindowMessageFlagNineSourceStorage.h, 0x3200);
+        Obj_SetWindowTextById(gHelpWindowMessageFlagNineSourceStorage.w, buf);
         Mem_FreeThunk(r5);
-        data_0211e0ec.f1 = 1;
+        gHelpWindowMessageFlagNineSourceStorage.f1 = 1;
     } else {
         Task_Create(5, HelpWindow_RecreateFromRequestTask, 0x1000, 0xaf);
-        data_0211e0ec.f1 = 0;
+        gHelpWindowMessageFlagNineSourceStorage.f1 = 0;
     }
     gHelpWindowLastRequestStorage = *p;
 }

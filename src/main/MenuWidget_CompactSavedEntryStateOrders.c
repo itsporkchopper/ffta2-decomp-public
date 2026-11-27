@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 b0; u8 b1; u8 b2; } E;
 extern const u32 gMenuWidgetEntryStateOrderFilterMasks[];
-extern s16 data_0211e482[];
+extern s16 gMenuWidgetEntryStateOrderCache[];
 extern s32 MenuWidget_MatchesEntryFilter(u32 mask, u16 id, s32 flag, void *src);
 extern E *MenuWidget_GetSavedEntryRecord(u16 id);
 void MenuWidget_CompactSavedEntryStateOrders(u32 idx)
@@ -40,11 +40,11 @@ body:
             i++;
         c2:
             if (i < 0x200) goto b2;
-            data_0211e482[idx] = k;
+            gMenuWidgetEntryStateOrderCache[idx] = k;
         }
     k++;
 cond:
     if (k < 0xff) goto body;
 done:
-    if (data_0211e482[idx] == -1) data_0211e482[idx] = k - 1;
+    if (gMenuWidgetEntryStateOrderCache[idx] == -1) gMenuWidgetEntryStateOrderCache[idx] = k - 1;
 }

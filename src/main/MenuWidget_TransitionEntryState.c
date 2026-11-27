@@ -4,7 +4,7 @@ typedef struct { u8 p[0x21]; u8 b21; } P;
 typedef struct { u16 h0, h2; u16 l[8]; s32 f0 : 1; s32 f1 : 1; u8 b18; } W;
 typedef struct { u8 p[0x90]; u16 h90; } G;
 typedef struct { u8 p[0x3390]; u16 h3390; } G2;
-extern s16 data_0211e482[];
+extern s16 gMenuWidgetEntryStateOrderCache[];
 extern u8 gMenuWidgetEntryOrderCompactionPending[];
 extern R *MenuWidget_GetSavedEntryRecord(u32 id);
 extern void MenuWidget_CompactSavedEntryStateOrders(u32 i);
@@ -49,8 +49,8 @@ void MenuWidget_TransitionEntryState(u32 id, u32 state, P *p)
         break;
     }
     if (i != 5) {
-        if (data_0211e482[i] == -1) MenuWidget_CompactSavedEntryStateOrders(i);
-        v = data_0211e482[i];
+        if (gMenuWidgetEntryStateOrderCache[i] == -1) MenuWidget_CompactSavedEntryStateOrders(i);
+        v = gMenuWidgetEntryStateOrderCache[i];
     }
     if (v != -1) {
         v = v + 1;
@@ -59,7 +59,7 @@ void MenuWidget_TransitionEntryState(u32 id, u32 state, P *p)
             v = 0xff;
         }
         r->b2 = v;
-        data_0211e482[i] = v;
+        gMenuWidgetEntryStateOrderCache[i] = v;
         gMenuWidgetEntryOrderCompactionPending[i] = 1;
     }
     a = MenuWidget_IsEntryRecordInStatesThreeToEightOrTenToTwelve(r);

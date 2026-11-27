@@ -73,7 +73,7 @@ typedef struct ItemMenuCheckRequestAccess {
 } ItemMenuCheckRequestAccess;
 
 extern ItemMenuControlAccess gItemMenuControlStateStorage;
-extern ItemMenuSelectionCacheAccess data_0211e82c;
+extern ItemMenuSelectionCacheAccess gShopOverlaySlotId;
 extern char abs_0000c358[];
 extern char abs_0000c35f[];
 extern char abs_0000c35a[];
@@ -265,7 +265,7 @@ c_inner:
 c_outer:
     if (r4 < 7) goto b_outer;
     {
-        s32 categoryIndex = data_0211e82c.savedCategoryIndex;
+        s32 categoryIndex = gShopOverlaySlotId.savedCategoryIndex;
         if (categoryIndex == 9) {
             categoryIndex = ItemMenu_GetItemCategory(equippedItemId);
             if (categoryIndex == 9 || gItemMenuControlStateStorage.listState->categoryDisabled[categoryIndex] == 1) {
@@ -285,14 +285,14 @@ c_outer:
     L_9200:
         ItemMenu_SetItemCategory(listPanel, (u8)categoryIndex, 1);
     }
-    if (data_0211e82c.savedCategoryIndex != 9) {
+    if (gShopOverlaySlotId.savedCategoryIndex != 9) {
         gItemMenuControlStateStorage.listState->selectedIndex = gItemMenuControlStateStorage.savedSelectedIndex;
         {
             u8 selectedIndex = gItemMenuControlStateStorage.savedSelectedIndex;
             gItemMenuControlStateStorage.listState->selectedItem = &gItemMenuControlStateStorage.listState->itemIds[selectedIndex];
-            gItemMenuControlStateStorage.listState->savedSelection[data_0211e82c.savedCategoryIndex] = selectedIndex;
+            gItemMenuControlStateStorage.listState->savedSelection[gShopOverlaySlotId.savedCategoryIndex] = selectedIndex;
         }
-        gItemMenuControlStateStorage.listState->savedScroll[data_0211e82c.savedCategoryIndex] = gItemMenuControlStateStorage.savedFirstVisibleIndex;
+        gItemMenuControlStateStorage.listState->savedScroll[gShopOverlaySlotId.savedCategoryIndex] = gItemMenuControlStateStorage.savedFirstVisibleIndex;
         UiList_SetScrollAndSelection(listPanel->listWidget, gItemMenuControlStateStorage.savedFirstVisibleIndex, gItemMenuControlStateStorage.savedSelectedIndex, 0);
     }
     r4 = 1;
@@ -314,8 +314,8 @@ L_92b8:
         ItemMenu_SetEquipmentListState(3);
         goto L_9524;
     case 3:
-        if (data_0211e82c.observedSelectionIndex != gItemMenuControlStateStorage.listState->selectedIndex) {
-            data_0211e82c.observedSelectionIndex = gItemMenuControlStateStorage.listState->selectedIndex;
+        if (gShopOverlaySlotId.observedSelectionIndex != gItemMenuControlStateStorage.listState->selectedIndex) {
+            gShopOverlaySlotId.observedSelectionIndex = gItemMenuControlStateStorage.listState->selectedIndex;
             ItemMenu_SetEquipmentListState(0xa);
         }
         if (gItemMenuControlStateStorage.f14 != 0) goto L_9524;
@@ -330,9 +330,9 @@ L_92b8:
         goto L_92b8;
     case 4:
         ItemMenu_SetEquipmentListState(5);
-        if (data_0211e82c.savedCategoryIndex == 9) {
+        if (gShopOverlaySlotId.savedCategoryIndex == 9) {
             ItemMenu_DismissPanels(1, 1, task, categoryPanel, listPanel, helpPanel, linkedPanel);
-            data_0211e82c.observedSelectionIndex = 0xff;
+            gShopOverlaySlotId.observedSelectionIndex = 0xff;
             goto L_a158;
         }
         Sound_PlayMenuEffect(8);

@@ -1,20 +1,20 @@
 #pragma opt_strength_reduction off
 #include "types.h"
 #pragma opt_lifetimes off
-typedef struct { u16 x, y, w, h; } Rect;
+typedef struct { u16 textureX, textureY, width, height; } Rect;
 typedef struct { u8 pad0[6]; u8 b6; u8 pad1[9]; u8 b10; u8 b11; u8 pad2[0x26]; s32 f38; } Tab;
 typedef struct {
-    u8 a0, a1, a2, a3, a4, a5, a6, a7;
-    s32 w8, wc, w10, w14, w18, w1c, w20, w24;
+    u8 enabled, offsetX, offsetY, sourceWidth, sourceHeight, drawWidth, drawHeight, a7;
+    s32 textureU0Fx12, textureU1Fx12, textureU2Fx12, textureU3Fx12, textureV0Fx12, textureV1Fx12, textureV2Fx12, textureV3Fx12;
 } Ent;
 typedef struct {
     u8 pad0[8];
     u32 id;
     s32 kind;
-    s16 x10;
-    s16 x12;
-    u16 w14;
-    u8 b16;
+    s16 windowX;
+    s16 windowY;
+    u16 windowWidth;
+    u8 windowHeight;
     u8 pad17;
     Ent e[2];
     u8 pad68[0x180 - 0x68];
@@ -35,12 +35,12 @@ typedef struct {
     s32 f360;
 } Obj;
 typedef struct {
-    s32 f0;
-    s16 f4;
+    s32 placementMode;
+    s16 verticalOffset;
     s16 pad6;
-    s32 f8;
+    s32 faceTextureEnabled;
     s32 fc;
-    u8 f10;
+    u8 requestedWidth;
     u8 pad11[3];
     struct { u32 b0 : 1; u32 b1 : 1; u32 b2 : 1; u32 b3 : 1; u32 rest : 28; } f14;
 } Par;
@@ -58,142 +58,142 @@ extern void DList_Append(Obj *, void *);
 extern void Obj_SetMessageWindowText(Obj *, u8 *, s32);
 extern s32 UiTexture_GetPaletteAddress(Tab *, s32);
 
-s32 Obj_CreateSideSlidingMessageWindow(Par *p0, u8 *q0)
+s32 Obj_CreateSideSlidingMessageWindow(Par *inputWindowParams, u8 *inputMessageRecord)
 {
-    s32 i;
-    s32 a, b, c, d;
-    Tab *t;
-    Rect *r5;
-    Rect *r6;
-    Obj *o;
-    u8 *q;
-    Par *p;
-    q = q0;
-    p = p0;
-    t = UiTexture_FindByName(gObjSideSlidingMessageWindowTextureKeyStorage);
-    r5 = UiTexture_GetRect(t, 0);
-    r6 = UiTexture_GetRect(t, 1);
-    o = (Obj *)Mem_AllocSigned(3, 0x368);
-    MI_CpuFill8(o, 0, 0x368);
-    o->f35c = p->f0;
-    o->f360 = p->f8;
-    Obj_InitBaseState(o);
-    o->id = gObjManager.list->cnt;
-    o->kind = 0;
-    if (p->f10 == 0) {
-        if (o->f360 != 0) o->w14 = q[0] + 0x54;
-        else o->w14 = q[0] + 0x1c;
+    s32 initializationIndex;
+    s32 textureUFx12, textureVFx12, sourceWidth, sourceHeight;
+    Tab *windowTexture;
+    Rect *firstTextureRect;
+    Rect *secondTextureRect;
+    Obj *window;
+    u8 *messageRecord;
+    Par *windowParams;
+    messageRecord = inputMessageRecord;
+    windowParams = inputWindowParams;
+    windowTexture = UiTexture_FindByName(gObjSideSlidingMessageWindowTextureKeyStorage);
+    firstTextureRect = UiTexture_GetRect(windowTexture, 0);
+    secondTextureRect = UiTexture_GetRect(windowTexture, 1);
+    window = (Obj *)Mem_AllocSigned(3, 0x368);
+    MI_CpuFill8(window, 0, 0x368);
+    window->f35c = windowParams->placementMode;
+    window->f360 = windowParams->faceTextureEnabled;
+    Obj_InitBaseState(window);
+    window->id = gObjManager.list->cnt;
+    window->kind = 0;
+    if (windowParams->requestedWidth == 0) {
+        if (window->f360 != 0) window->windowWidth = messageRecord[0] + 0x54;
+        else window->windowWidth = messageRecord[0] + 0x1c;
     } else {
-        o->w14 = p->f10;
+        window->windowWidth = windowParams->requestedWidth;
     }
-    if (o->w14 < 0x88) o->w14 = 0x88;
-    o->b16 = 0x40;
-    switch (o->f35c) {
+    if (window->windowWidth < 0x88) window->windowWidth = 0x88;
+    window->windowHeight = 0x40;
+    switch (window->f35c) {
     case 0:
-        o->x10 = -o->w14;
-        o->x12 = p->f4;
+        window->windowX = -window->windowWidth;
+        window->windowY = windowParams->verticalOffset;
         break;
     case 2:
-        o->x10 = -o->w14;
-        o->x12 = 0xc0 - o->b16 + p->f4;
+        window->windowX = -window->windowWidth;
+        window->windowY = 0xc0 - window->windowHeight + windowParams->verticalOffset;
         break;
     case 1:
-        o->x10 = 0x100;
-        o->x12 = p->f4;
+        window->windowX = 0x100;
+        window->windowY = windowParams->verticalOffset;
         break;
     case 3:
-        o->x10 = 0x100;
-        o->x12 = 0xc0 - o->b16 + p->f4;
+        window->windowX = 0x100;
+        window->windowY = 0xc0 - window->windowHeight + windowParams->verticalOffset;
         break;
     }
-    i = 0;
+    initializationIndex = 0;
     goto c1;
 b1:
-    o->e[i].a0 = 1;
-    i++;
+    window->e[initializationIndex].enabled = 1;
+    initializationIndex++;
 c1:
-    if (i < 2) goto b1;
-    o->e[0].a3 = r6 ? r6->w : 0;
-    o->e[0].a4 = r6 ? r6->h : 0;
-    o->e[1].a3 = r5 ? r5->w : 0;
-    o->e[1].a4 = r5 ? r5->h : 0;
-    o->e[1].a5 = o->e[1].a3;
-    o->e[1].a6 = o->e[1].a4;
-    o->e[0].a5 = o->w14 - o->e[1].a5;
-    o->e[0].a6 = o->e[0].a4;
-    switch (o->f35c) {
+    if (initializationIndex < 2) goto b1;
+    window->e[0].sourceWidth = secondTextureRect ? secondTextureRect->width : 0;
+    window->e[0].sourceHeight = secondTextureRect ? secondTextureRect->height : 0;
+    window->e[1].sourceWidth = firstTextureRect ? firstTextureRect->width : 0;
+    window->e[1].sourceHeight = firstTextureRect ? firstTextureRect->height : 0;
+    window->e[1].drawWidth = window->e[1].sourceWidth;
+    window->e[1].drawHeight = window->e[1].sourceHeight;
+    window->e[0].drawWidth = window->windowWidth - window->e[1].drawWidth;
+    window->e[0].drawHeight = window->e[0].sourceHeight;
+    switch (window->f35c) {
     case 0:
     case 2:
-        o->e[0].a1 = 0;
-        o->e[1].a1 = o->e[0].a5;
+        window->e[0].offsetX = 0;
+        window->e[1].offsetX = window->e[0].drawWidth;
         break;
     case 1:
     case 3:
-        o->e[0].a1 = o->e[1].a5;
-        o->e[1].a1 = 0;
+        window->e[0].offsetX = window->e[1].drawWidth;
+        window->e[1].offsetX = 0;
         break;
     }
-    o->e[0].a2 = 0;
-    o->e[1].a2 = 0;
-    a = (r6 ? r6->x : 0) << 12;
-    b = (r6 ? r6->y : 0) << 12;
-    c = r6 ? r6->w : 0;
-    d = r6 ? r6->h : 0;
-    o->e[0].w8 = a;
-    o->e[0].wc = a;
-    o->e[0].w1c = b + (d << 12);
-    o->e[0].w10 = a + (c << 12);
-    o->e[0].w20 = b + (d << 12);
-    o->e[0].w14 = a + (c << 12);
-    o->e[0].w24 = b;
-    a = (r5 ? r5->x : 0) << 12;
-    b = (r5 ? r5->y : 0) << 12;
-    c = r5 ? r5->w : 0;
-    d = r5 ? r5->h : 0;
-    o->e[1].w18 = b;
-    o->e[1].w1c = b + (d << 12);
-    o->e[1].w20 = b + (d << 12);
-    o->e[1].w24 = b;
-    switch (o->f35c) {
+    window->e[0].offsetY = 0;
+    window->e[1].offsetY = 0;
+    textureUFx12 = (secondTextureRect ? secondTextureRect->textureX : 0) << 12;
+    textureVFx12 = (secondTextureRect ? secondTextureRect->textureY : 0) << 12;
+    sourceWidth = secondTextureRect ? secondTextureRect->width : 0;
+    sourceHeight = secondTextureRect ? secondTextureRect->height : 0;
+    window->e[0].textureU0Fx12 = textureUFx12;
+    window->e[0].textureU1Fx12 = textureUFx12;
+    window->e[0].textureV1Fx12 = textureVFx12 + (sourceHeight << 12);
+    window->e[0].textureU2Fx12 = textureUFx12 + (sourceWidth << 12);
+    window->e[0].textureV2Fx12 = textureVFx12 + (sourceHeight << 12);
+    window->e[0].textureU3Fx12 = textureUFx12 + (sourceWidth << 12);
+    window->e[0].textureV3Fx12 = textureVFx12;
+    textureUFx12 = (firstTextureRect ? firstTextureRect->textureX : 0) << 12;
+    textureVFx12 = (firstTextureRect ? firstTextureRect->textureY : 0) << 12;
+    sourceWidth = firstTextureRect ? firstTextureRect->width : 0;
+    sourceHeight = firstTextureRect ? firstTextureRect->height : 0;
+    window->e[1].textureV0Fx12 = textureVFx12;
+    window->e[1].textureV1Fx12 = textureVFx12 + (sourceHeight << 12);
+    window->e[1].textureV2Fx12 = textureVFx12 + (sourceHeight << 12);
+    window->e[1].textureV3Fx12 = textureVFx12;
+    switch (window->f35c) {
     case 0:
     case 2:
-        o->e[1].w8 = a + (c << 12);
-        o->e[1].wc = a + (c << 12);
-        o->e[1].w10 = a;
-        o->e[1].w14 = a;
+        window->e[1].textureU0Fx12 = textureUFx12 + (sourceWidth << 12);
+        window->e[1].textureU1Fx12 = textureUFx12 + (sourceWidth << 12);
+        window->e[1].textureU2Fx12 = textureUFx12;
+        window->e[1].textureU3Fx12 = textureUFx12;
         break;
     case 1:
     case 3:
-        o->e[1].w8 = a;
-        o->e[1].wc = a;
-        o->e[1].w10 = a + (c << 12);
-        o->e[1].w14 = a + (c << 12);
+        window->e[1].textureU0Fx12 = textureUFx12;
+        window->e[1].textureU1Fx12 = textureUFx12;
+        window->e[1].textureU2Fx12 = textureUFx12 + (sourceWidth << 12);
+        window->e[1].textureU3Fx12 = textureUFx12 + (sourceWidth << 12);
         break;
     }
-    o->f180 = t->b6;
-    o->f184 = t->b10;
-    o->f188 = t->b11;
-    o->f18c = t->f38;
-    o->f190 = UiTexture_GetPaletteAddress(t, 0);
-    o->fl270.b1 = 1;
-    o->fl270.b2 = 1;
-    o->fl270.b5 = p->f14.b1;
-    o->fl270.b6 = p->f14.b2;
-    o->x194 = 0;
-    o->f1a0 = 0;
-    Obj_RequestOpen(o);
-    o->f1a8 = 0x1000;
-    i = 0;
+    window->f180 = windowTexture->b6;
+    window->f184 = windowTexture->b10;
+    window->f188 = windowTexture->b11;
+    window->f18c = windowTexture->f38;
+    window->f190 = UiTexture_GetPaletteAddress(windowTexture, 0);
+    window->fl270.b1 = 1;
+    window->fl270.b2 = 1;
+    window->fl270.b5 = windowParams->f14.b1;
+    window->fl270.b6 = windowParams->f14.b2;
+    window->x194 = 0;
+    window->f1a0 = 0;
+    Obj_RequestOpen(window);
+    window->f1a8 = 0x1000;
+    initializationIndex = 0;
     goto c3;
 b3:
-    o->x354[i] = -1;
-    i++;
+    window->x354[initializationIndex] = -1;
+    initializationIndex++;
 c3:
-    if (i < 3) goto b3;
-    DList_Append(o, gObjManager.list);
+    if (initializationIndex < 3) goto b3;
+    DList_Append(window, gObjManager.list);
     gObjManager.list->cnt++;
-    Obj_SetMessageWindowText(o, q, p->fc);
-    o->fl350.b1 = p->f14.b0;
-    o->fl350.b3 = p->f14.b3;
-    return o->id;
+    Obj_SetMessageWindowText(window, messageRecord, windowParams->fc);
+    window->fl350.b1 = windowParams->f14.b0;
+    window->fl350.b3 = windowParams->f14.b3;
+    return window->id;
 }

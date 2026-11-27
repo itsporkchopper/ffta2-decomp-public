@@ -18,18 +18,18 @@ typedef struct {
 
 extern G gItemMenuControlStateStorage;
 
-extern struct { u32 f0; u32 f4; } data_0211e82c;
+extern struct { u32 f0; u32 f4; } gShopOverlaySlotId;
 
 void ItemMenu_SaveOrResetEquipmentListPosition(s32 a)
 {
     gItemMenuControlStateStorage.f20 = 4;
     if (a != 0) {
         gItemMenuControlStateStorage.f12 = gItemMenuControlStateStorage.f8[0xa09];
-        data_0211e82c.f4 = *(u32 *)(gItemMenuControlStateStorage.f8 + 0xa10);
+        gShopOverlaySlotId.f4 = *(u32 *)(gItemMenuControlStateStorage.f8 + 0xa10);
         gItemMenuControlStateStorage.f11 = (gItemMenuControlStateStorage.f8 + *(u32 *)(gItemMenuControlStateStorage.f8 + 0xa10))[0xa1c];
         return;
     }
     gItemMenuControlStateStorage.f12 = 0;
-    data_0211e82c.f4 = 9;
+    gShopOverlaySlotId.f4 = 9;
     gItemMenuControlStateStorage.f11 = 0;
 }

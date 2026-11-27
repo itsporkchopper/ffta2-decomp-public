@@ -4,7 +4,7 @@ typedef struct { u8 pad[4]; s16 h4; s16 h6; u16 h8; u16 ha; } P;
 typedef struct { u16 h[7]; } Tab;
 typedef struct { s32 k; u8 *p; u32 f8; } M;
 extern const u8 gEventMessageSegmentTextElementIds[];
-extern const u8 data_0211a32a[];
+extern const u8 gEventMessageSegmentedTextPanelTransitionPreset[];
 extern P *UiElements_BuildFromLayout(void *a, u32 b, s32 c, void *d);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern u32 EventScript_GetMessageData(void);
@@ -66,7 +66,7 @@ s32 EventMessage_HandleSegmentedTextPanelMessage(u8 *o, M *m)
             if (i < 7) goto b2;
         }
     done:
-        UiObj_ConfigureTransitions(o, data_0211a32a);
+        UiObj_ConfigureTransitions(o, gEventMessageSegmentedTextPanelTransitionPreset);
         UiObj_SetRect(o, p->h4, p->h6, p->h8, p->ha);
         UiObj_ShowTree(o);
     } else {

@@ -83,7 +83,7 @@ typedef struct Obj {
 
 extern void *gUiWindowSharedStatusLayoutResource;
 extern Ent gUiWindowUnitFaceTextVariantElementIds[];
-extern const u8 data_0211b064[];
+extern const u8 gUiWindowUnitFaceTextVariantZeroTransitionPreset[];
 extern const u8 gUiWindowUnitFaceTextPaletteCycle[];
 extern s32 gUiWindowSharedTextChoiceAndSequenceStorage;
 
@@ -169,7 +169,7 @@ s32 UiWindow_HandleUnitFaceTextMessage(Obj *o, s32 *msg)
         p2->f8 |= 0x40000000;
         UiText_Clear(UiElement_FindById(o->f24, ent->h30));
         UiObj_SetRect(o, rec->f4, rec->f6, rec->f8, rec->fa);
-        UiObj_ConfigureTransitions(o, data_0211b064 + o->f85 * 16);
+        UiObj_ConfigureTransitions(o, gUiWindowUnitFaceTextVariantZeroTransitionPreset + o->f85 * 16);
         o->f84 = 2;
         break;
     case 3:

@@ -31,7 +31,7 @@ typedef struct P {
 
 typedef struct T { u8 b[16]; } T;
 
-extern T data_0211b064[];
+extern T gUiWindowUnitFaceTextVariantZeroTransitionPreset[];
 extern P *UiWindow_FindActiveSharedMessageWindow(void);
 extern P *UiWindow_FindSharedMessageWindowWithoutPendingFaceLoad(s32 a);
 extern void UiWindow_HideAndOptionallyClearSharedMessageWindow(P *p, s32 a);
@@ -83,13 +83,13 @@ s32 UiWindow_TryShowUnitMessageWindow(s32 a, s32 b, Opt *c)
     {
         s32 z;
         if (c) z = c->f0; else z = 0;
-        if (z == 0) n = (s32)&data_0211b064[p->f85];
+        if (z == 0) n = (s32)&gUiWindowUnitFaceTextVariantZeroTransitionPreset[p->f85];
     }
     UiObj_ConfigureTransitionSlot(p, 0, (void *)n);
     {
         s32 z;
         if (c) z = c->f1; else z = 0;
-        if (z == 0) q = (u8 *)&data_0211b064[p->f85] + 8;
+        if (z == 0) q = (u8 *)&gUiWindowUnitFaceTextVariantZeroTransitionPreset[p->f85] + 8;
     }
     UiObj_ConfigureTransitionSlot(p, 1, q);
     UiObj_ShowTree(p);

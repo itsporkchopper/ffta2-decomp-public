@@ -1,11 +1,11 @@
 #include "types.h"
 
 typedef struct T { s32 v[11]; } T;
-extern const T data_02119940;
+extern const T gEfxTextureDimensionExponentThresholds;
 
 s32 Efx_GetTextureDimensionExponent(s32 x)
 {
-    T t = data_02119940;
+    T t = gEfxTextureDimensionExponentThresholds;
     s32 i = 0;
     goto c;
 b:

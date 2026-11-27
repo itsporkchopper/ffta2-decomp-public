@@ -60,7 +60,7 @@ typedef struct Obj {
 
 extern Gl gUiWindows;
 extern void *gUiWindowSharedHelpLayoutResource;
-extern const u16 data_0211b078[];
+extern const u16 gUiWindowUnitFaceTextVariantOneTransitionTail[];
 
 extern Rec *UiResource_FindLayoutById(void *g, u32 n);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
@@ -99,7 +99,7 @@ void UiTextPanel_PositionForMessage(Obj *o, u8 a1, P *p)
     if (o->f88_19 == 0 && p->f20 != 0) {
         m = 0;
         if (o->f82 == 0x4274) {
-            arr = *(A6 *)(data_0211b078 + 0x16);
+            arr = *(A6 *)(gUiWindowUnitFaceTextVariantOneTransitionTail + 0x16);
             j = 0;
             goto cond;
         body:

@@ -3,7 +3,7 @@ typedef struct { u8 pad[0x68]; u8 *f68; u8 pad2[0x24]; u8 *f90; } G;
 extern G (gMenuGraphicsSubBg0TilemapLoadPrefix);
 extern const u16 (gMenuGraphicsFirstSubTilemapSectionStartIndex[]);
 extern const u16 (gMenuGraphicsFirstSubTilemapSectionWidth[]);
-extern const u16 (data_0211e77a[]);
+extern const u16 (gMenuGraphicsFirstSubTilemapSectionHeight[]);
 extern s32 MenuGraphics_GetSavedSubTilemapVariant(void);
 extern s32 EventScript_GetSavedEventState(void);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
@@ -47,7 +47,7 @@ b2:
         MI_CpuFill8(dst + (T(tc, off) + j * 32) * 2, z1, T(tw, off) * 2);
         j++;
 c2:
-        if (j < T(data_0211e77a, off)) goto b2;
+        if (j < T(gMenuGraphicsFirstSubTilemapSectionHeight, off)) goto b2;
     }
     i++;
 c1:
@@ -76,6 +76,6 @@ c4:
     i++;
 c3:
     z = 0;
-    tw = (const u8 *)data_0211e77a;
+    tw = (const u8 *)gMenuGraphicsFirstSubTilemapSectionHeight;
     if (i < T(tw, k * 6)) goto b3;
 }

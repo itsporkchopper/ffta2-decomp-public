@@ -19,7 +19,7 @@ typedef struct { u32 f0; u32 f4; G *f8; } H;
 extern H gMenuWidgetGridContentFlowObject;
 extern u32 gMenuWidgetCompositeListOverlaySlotId;
 extern u8 gMenuWidgetCompositeListHelpLayoutKeyStorage[];
-extern u8 data_0211b72c[];
+extern u8 gMenuWidgetGridContentFlowInitialStatePrefix[];
 extern u32 gUiWindowSharedHelpLayoutResource;
 extern s32 EventScript_GetOverlayLoadHandshakeState(void);
 extern void Overlay_LoadSlot(u32);
@@ -78,7 +78,7 @@ void MenuWidget_RunCompositeListOverlayTask(S *self)
         if (gMenuWidgetGridContentFlowObject.f8 == 0) {
             gMenuWidgetGridContentFlowObject.f8 = Mem_AllocFromHeap(0, 0x688, 5, 1);
             MI_CpuFill8(gMenuWidgetGridContentFlowObject.f8, 0, 0x688);
-            MI_CpuCopy8(data_0211b72c, gMenuWidgetGridContentFlowObject.f8, 10);
+            MI_CpuCopy8(gMenuWidgetGridContentFlowInitialStatePrefix, gMenuWidgetGridContentFlowObject.f8, 10);
             EventScript_SetOverlayLoadHandshakeState(2);
             self->f8 = 2;
             if (*Scene_GetPreviousState() == 6) gMenuWidgetGridContentFlowObject.f8->f0 = 2;

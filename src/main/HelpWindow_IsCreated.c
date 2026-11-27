@@ -1,6 +1,6 @@
 #include "types.h"
-extern u8 data_0211e0ec[];
+extern u8 gHelpWindowMessageFlagNineSourceStorage[];
 s32 HelpWindow_IsCreated(void)
 {
-    return *(s32 *)(data_0211e0ec + 8) != -1;
+    return *(s32 *)(gHelpWindowMessageFlagNineSourceStorage + 8) != -1;
 }

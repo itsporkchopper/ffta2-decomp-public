@@ -18,14 +18,14 @@ typedef struct {
 } G;
 
 extern G gItemMenuControlStateStorage;
-extern struct { u32 f0; u32 categoryIndex; } data_0211e82c;
+extern struct { u32 f0; u32 categoryIndex; } gShopOverlaySlotId;
 extern void ItemMenu_RunEquipmentList(void);
 extern void Task_Create(s32 a, void *b, s32 c, s32 d);
 
 void ItemMenu_RequestEquipmentList(u32 unit, u8 equipmentSlot)
 {
     u32 one = 1;
-    u32 savedCategoryIndex = ((volatile typeof(data_0211e82c) *)&data_0211e82c)->categoryIndex;
+    u32 savedCategoryIndex = ((volatile typeof(gShopOverlaySlotId) *)&gShopOverlaySlotId)->categoryIndex;
     gItemMenuControlStateStorage.f20 = one;
     if (savedCategoryIndex != 9) return;
     gItemMenuControlStateStorage.selectedUnit = unit;

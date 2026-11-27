@@ -1,7 +1,7 @@
 #include "types.h"
 
 typedef struct { u32 f0; u32 f4; u32 f8; void (*fc)(s32); } S;
-extern u32 data_0211e82c;
+extern u32 gShopOverlaySlotId;
 extern s32 EventScript_GetOverlayLoadHandshakeState(void);
 extern void Overlay_LoadSlot(u32);
 extern void ItemMenu_LoadListResources(S *, s32);
@@ -26,7 +26,7 @@ void Shop_RunOverlayTask(S *a)
     t = 1;
 w1:
     if (EventScript_GetOverlayLoadHandshakeState() != 1) { s->fc(t); goto w1; }
-    Overlay_LoadSlot(data_0211e82c);
+    Overlay_LoadSlot(gShopOverlaySlotId);
     ItemMenu_LoadListResources(s, 0);
     EventScript_SetOverlayLoadHandshakeState(2);
     t = 1;

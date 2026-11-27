@@ -1,6 +1,6 @@
 #include "types.h"
-extern u8 data_0211e0ec[];
+extern u8 gHelpWindowMessageFlagNineSourceStorage[];
 void HelpWindow_SetMessageWindowFlagNine(u8 a)
 {
-    data_0211e0ec[0] = a;
+    gHelpWindowMessageFlagNineSourceStorage[0] = a;
 }

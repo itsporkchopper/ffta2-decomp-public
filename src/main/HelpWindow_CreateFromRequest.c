@@ -9,7 +9,7 @@ typedef struct {
     s32 f18, f1c;
     u32 fl;
 } S;
-extern struct { u8 b0, b1; u8 pad[2]; s32 f4; s32 f8; } data_0211e0ec;
+extern struct { u8 b0, b1; u8 pad[2]; s32 f4; s32 f8; } gHelpWindowMessageFlagNineSourceStorage;
 extern T6 gHelpWindowLastRequestStorage;
 extern void Msg_CopyRecord(u32, void *);
 extern u8 *Mem_AllocSigned(u32, u32);
@@ -27,7 +27,7 @@ void HelpWindow_CreateFromRequest(A *a)
 {
     u8 *p = 0;
     struct { u32 buf[4]; S s; } w;
-    if (data_0211e0ec.f8 != -1) return;
+    if (gHelpWindowMessageFlagNineSourceStorage.f8 != -1) return;
     if (a->f4_0 == 1) {
         Msg_CopyRecord(a->h0, w.buf);
     } else {
@@ -53,14 +53,14 @@ void HelpWindow_CreateFromRequest(A *a)
     if (a->f4_0 == 1) w.s.b15 = 0x38; else w.s.b15 = 0x48;
     w.s.fl = (w.s.fl & ~1) | 3;
     w.s.f18 = 0;
-    w.s.fl = (w.s.fl & ~0x200) | ((data_0211e0ec.b0 & 1) << 9);
+    w.s.fl = (w.s.fl & ~0x200) | ((gHelpWindowMessageFlagNineSourceStorage.b0 & 1) << 9);
     if (Scene_GetCurrentId() != 3) w.s.fl |= 0x1000;
     GraphicsHeap_SetGlyphUploadLinearBuffer(-1, 0);
-    if (data_0211e0ec.f4 != -1) {
+    if (gHelpWindowMessageFlagNineSourceStorage.f4 != -1) {
         w.s.fl |= 0x800;
-        GraphicsHeap_SetGlyphUploadLinearBuffer(data_0211e0ec.f4, 0x3200);
+        GraphicsHeap_SetGlyphUploadLinearBuffer(gHelpWindowMessageFlagNineSourceStorage.f4, 0x3200);
     }
-    data_0211e0ec.f8 = Obj_CreateMessageWindow(&w.s, w.buf);
+    gHelpWindowMessageFlagNineSourceStorage.f8 = Obj_CreateMessageWindow(&w.s, w.buf);
     Obj_RequestOpenById();
     if (p != 0) Mem_FreeThunk(p);
     gHelpWindowLastRequestStorage = *(T6 *)a;
