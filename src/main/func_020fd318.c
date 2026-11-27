@@ -18,7 +18,7 @@ typedef struct {
     u32 f124;
 } O;
 extern s32 func_020fc46c(O *o);
-extern void func_020fca64(u32 a, void *b, u32 c);
+extern void UiWindow_SetSegmentedTextVariant(u32 a, void *b, u32 c);
 extern void *ResourceLoad_GetPayloadByIndex(u32 a, u32 b);
 extern void SndPlayer_Start(void *a, u32 b);
 extern void func_020f5950(u32 a);
@@ -27,7 +27,7 @@ u32 func_020fd318(O *o)
     o->b91++;
     if (o->b91 >= o->b90) return 0;
     func_020fc46c(o);
-    func_020fca64(o->f120, (u8 *)o + 0xa0, o->b93);
+    UiWindow_SetSegmentedTextVariant(o->f120, (u8 *)o + 0xa0, o->b93);
     o->h94 = 0;
     o->h96 = 0;
     o->h98 = 0x14;

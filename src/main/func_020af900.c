@@ -9,7 +9,7 @@ extern void MenuGraphics_UploadStagedSubObjPalette(void);
 extern void SubOam_ClearRange(s32, s32);
 extern void MTX_Scale22_(s32 *, u32, u32);
 extern u8 *SubOam_GetBuffer(void);
-extern void func_020a652c(u8 *, u32, u32, s32, u32, s32);
+extern void MenuGraphics_DrawSubSpriteGroup(u8 *, u32, u32, s32, u32, s32);
 extern void DC_FlushRange(u8 *, u32);
 extern void GXS_LoadOAM(u8 *, u32, u32);
 #pragma opt_propagation off
@@ -54,7 +54,7 @@ w:
     *(s16 *)(SubOam_GetBuffer() + 0x8e) = r6;
     *(s16 *)(SubOam_GetBuffer() + 0x96) = r5;
     *(s16 *)(SubOam_GetBuffer() + 0x9e) = r4;
-    func_020a652c(data_02130d78.fc + 0x28, 0xec, 0x40, -1, 1, -1);
+    MenuGraphics_DrawSubSpriteGroup(data_02130d78.fc + 0x28, 0xec, 0x40, -1, 1, -1);
     DC_FlushRange(SubOam_GetBuffer(), 0x400);
     GXS_LoadOAM(SubOam_GetBuffer(), 0, 0x400);
 }

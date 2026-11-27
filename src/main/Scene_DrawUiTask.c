@@ -6,15 +6,15 @@ extern V3 data_0211a22c;
 extern u32 func_0203c118(void);
 extern void G3i_OrthoW_();
 extern void G3i_LookAt_();
-extern void func_0208817c(void);
+extern void Graphics_DrawFullscreenOverlay(void);
 extern s32 Scene_GetCurrentId(void);
 extern s32 Scene_GetSubmode(void);
 extern void UiObj_RenderMatchingRootTrees();
 extern void func_020532e8(void);
-extern void func_0204bf7c(void);
+extern void TextObject_DrawListWithInlineGraphics(void);
 extern void func_02087eb8();
 extern void func_020ab68c(void);
-extern void func_020e67f8(void);
+extern void UnitActor_DrawStatusIcons(void);
 void Scene_DrawUiTask(void)
 {
     u8 d[0x30];
@@ -30,28 +30,28 @@ void Scene_DrawUiTask(void)
     q->c = 0;
     a = data_0211a22c;
     G3i_LookAt_(q, &a, &b, 1, d);
-    func_0208817c();
+    Graphics_DrawFullscreenOverlay();
     switch (Scene_GetCurrentId()) {
     default:
         UiObj_RenderMatchingRootTrees(0);
         func_020532e8();
-        func_0204bf7c();
+        TextObject_DrawListWithInlineGraphics();
         break;
     case 3:
         func_02087eb8(d);
         UiObj_RenderMatchingRootTrees(0);
         func_020532e8();
-        func_0204bf7c();
+        TextObject_DrawListWithInlineGraphics();
         break;
     case 2:
         func_02087eb8(d);
         UiObj_RenderMatchingRootTrees(0);
         func_020532e8();
-        func_0204bf7c();
+        TextObject_DrawListWithInlineGraphics();
         switch (Scene_GetSubmode()) {
         case 0:
             func_020ab68c();
-            func_020e67f8();
+            UnitActor_DrawStatusIcons();
             break;
         case 1: case 2: case 3: case 4: case 5: case 6: case 7: case 8:
             break;
@@ -60,13 +60,13 @@ void Scene_DrawUiTask(void)
     case 4: case 5: case 6: case 7: case 8: case 10:
         UiObj_RenderMatchingRootTrees(0);
         func_020532e8();
-        func_0204bf7c();
+        TextObject_DrawListWithInlineGraphics();
         break;
     case 9:
         func_02087eb8(d);
         UiObj_RenderMatchingRootTrees(0);
         func_020532e8();
-        func_0204bf7c();
+        TextObject_DrawListWithInlineGraphics();
         break;
     }
 }

@@ -7,7 +7,7 @@ extern void *Mem_AllocByCategory(s32 n, s32 i);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void MI_CpuCopy8(void *s, void *d, s32 n);
 extern s32 Text_GetGlyphTable(void);
-extern void func_020846c8(u32 c, u8 *buf, s32 a, u32 b);
+extern void Text_CopyEncodedGlyphToTiles(u32 c, u8 *buf, s32 a, u32 b);
 extern s32 Text_IsControlCode(u32 c);
 extern u32 Text_GetControlArgument(u8 *p);
 extern u32 Text_GetControlCode(u32 c);
@@ -79,7 +79,7 @@ body:
         }
         goto next;
 plain:
-        func_020846c8(p3[r5], src, sp20, ((u32 *)((u8 *)g + 4))[r5] & 0xff);
+        Text_CopyEncodedGlyphToTiles(p3[r5], src, sp20, ((u32 *)((u8 *)g + 4))[r5] & 0xff);
         r6 = 0;
         goto c1;
 b1:

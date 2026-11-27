@@ -11,7 +11,7 @@ typedef struct {
 } S;
 
 extern void func_02040c18(S *s);
-extern void func_02040d08(S *s);
+extern void Color_AllocateAndQueueTransferBuffer(S *s);
 extern void MI_CpuCopy8(u8 *src, void *dst, u32 n);
 extern u32 Mem_AllocByCategory(u32 n, u32 b);
 
@@ -24,6 +24,6 @@ u8 *func_02040c88(S *s, u8 *p)
     s->f18 = Mem_AllocByCategory(s->f14, 0);
     s->f20 = Mem_AllocByCategory(s->f14, 0);
     MI_CpuCopy8(p + 7, (void *)s->f18, s->f14);
-    func_02040d08(s);
+    Color_AllocateAndQueueTransferBuffer(s);
     return p + 7;
 }

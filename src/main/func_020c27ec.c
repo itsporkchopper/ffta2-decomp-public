@@ -7,7 +7,7 @@ extern void *data_02131168;
 extern s32 ScriptVm_DispatchNativeFunction(S *, u32, const char *, s32);
 extern void func_020c60ec(void *);
 extern void func_020c60fc(void *);
-extern s32 func_020c7c54(void *);
+extern s32 Battle_GetDirectionTowardFilteredUnitOrRandom(void *);
 extern s32 func_020c7c4c(void *);
 extern s32 func_020cceb0(S *, u32);
 s32 func_020c27ec(S *s, u32 msg)
@@ -25,7 +25,7 @@ s32 func_020c27ec(S *s, u32 msg)
         func_020c60fc(data_02131168);
         return 2;
     case 0x571:
-        s->f208 = func_020c7c54(data_02131168);
+        s->f208 = Battle_GetDirectionTowardFilteredUnitOrRandom(data_02131168);
         return 2;
     case 0x563:
         s->f208 = func_020c7c4c(data_02131168);

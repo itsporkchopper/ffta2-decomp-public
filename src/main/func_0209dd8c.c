@@ -1,7 +1,7 @@
 #include "types.h"
 extern void func_020970d8(void);
 extern void func_020941b8(void);
-extern s32 func_0209709c(u32 a, u32 b, u32 c, u32 d);
+extern s32 EventScript_SetUnitTilePositionAndTurn(u32 a, u32 b, u32 c, u32 d);
 s32 func_0209dd8c(u8 *self, u8 *p) {
     s32 r;
     if (p[2] == 0xff) {
@@ -9,7 +9,7 @@ s32 func_0209dd8c(u8 *self, u8 *p) {
         *(void **)(self + 0x1c) = (void *)func_020941b8;
         return 0x15;
     }
-    r = func_0209709c(p[2], p[3] & 0xf, (p[3] >> 4) & 0xf, p[4]);
+    r = EventScript_SetUnitTilePositionAndTurn(p[2], p[3] & 0xf, (p[3] >> 4) & 0xf, p[4]);
     if (r == 0) return 0x10;
     *(s32 *)(self + 8) = r;
     self[0xc] = 2;

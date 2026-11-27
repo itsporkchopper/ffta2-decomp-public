@@ -4,7 +4,7 @@ typedef struct N N;
 extern N *func_0207b998(u32 a);
 extern N *func_0207b9a0(u32 a, N *n);
 extern u32 func_02076404(N *a, N *b, u32 c);
-extern s32 func_0205d58c(u32 a);
+extern s32 Battle_FindUnitSlot(u32 a);
 extern u32 Battle_GetUnitTableEntry(u32 a);
 extern s32 Battle_FindNextOccupiedUnitSlot(u32 a);
 s32 func_02076560(u32 a, u32 b, u32 c)
@@ -28,7 +28,7 @@ s32 func_02076560(u32 a, u32 b, u32 c)
         body2:
             r = func_02076404(p, m, c);
             if (r != 0) {
-                return func_0205d58c(r);
+                return Battle_FindUnitSlot(r);
             }
             p = m;
             m = func_0207b9a0(a, m);

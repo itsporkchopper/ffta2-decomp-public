@@ -19,7 +19,7 @@ typedef struct {
 extern const char data_0211dba4[];
 extern s32 Map_PollPendingFileLoadsComplete(void);
 extern void OS_SPrintf(u8 *, const char *, u32);
-extern void *func_020a40c0(void *, u8 *, s32);
+extern void *UiTexture_CreateFromTextureData(void *, u8 *, s32);
 extern s32 UiTexture_IsLoadRequestInactive(void *);
 extern void Mem_Free(void *);
 extern u32 func_020d47a8(S *, u32, void *);
@@ -33,7 +33,7 @@ u32 func_020d4a44(S *s)
     if (s->fl.f0) {
         if (Map_PollPendingFileLoadsComplete() != 0) {
             OS_SPrintf(buf, data_0211dba4, s->f38);
-            s->p70 = func_020a40c0(s->p6c, buf, 4);
+            s->p70 = UiTexture_CreateFromTextureData(s->p6c, buf, 4);
             s->fl.f0 = 0;
             s->fl.f1 = 1;
         } else {

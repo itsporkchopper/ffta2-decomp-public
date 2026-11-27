@@ -22,7 +22,7 @@ typedef struct {
 
 extern void MI_CpuFill8(void *, u32, u32);
 extern u32 UiWindow_CreateMessageRequest(void *);
-extern void func_020e5354(void);
+extern void UiWindow_OpenRequest(void);
 extern void NameEntry_SetInputBlocked(void *, u32);
 
 void NameEntry_BeginCommitMessage(u8 *window)
@@ -52,7 +52,7 @@ void NameEntry_BeginCommitMessage(u8 *window)
     messageRequest.c20 = 1;
     messageRequest.a20 = 1;
     *(u32 *)(window + 0x1f8) = UiWindow_CreateMessageRequest(&messageRequest);
-    func_020e5354();
+    UiWindow_OpenRequest();
     *(u16 *)(window + 0x8a) = 0;
     NameEntry_SetInputBlocked(window, 1);
     window[0x84] = 3;

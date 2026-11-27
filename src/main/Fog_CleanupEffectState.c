@@ -5,7 +5,7 @@ typedef struct { u8 p[0x10]; R *f10; } O;
 extern u32 gClearedFogDensityTable[];
 extern s32 gActiveFogEffectCount;
 extern void G3X_SetFogTable(void *p);
-extern void func_0208ff48(s32 a, s32 b);
+extern void Map_SetLayerFogEnabled(s32 a, s32 b);
 extern u8 *Battle_GetContext(void);
 extern void UnitActor_SetFogEnabled(N *n, s32 v);
 void Fog_CleanupEffectState(O *o)
@@ -22,13 +22,13 @@ c:
     if (i < 8) goto b;
     G3X_SetFogTable(gClearedFogDensityTable);
     if (r->fa4 & 1) {
-        func_0208ff48(0, 0);
+        Map_SetLayerFogEnabled(0, 0);
     }
     if (r->fa4 & 2) {
-        func_0208ff48(2, 0);
+        Map_SetLayerFogEnabled(2, 0);
     }
     if (r->fa4 & 4) {
-        func_0208ff48(1, 0);
+        Map_SetLayerFogEnabled(1, 0);
     }
     if (r->fa4 & 8) {
         n = *(N **)(Battle_GetContext() + 0xc358);

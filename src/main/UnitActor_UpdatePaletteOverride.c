@@ -10,13 +10,13 @@ typedef struct ActorPaletteAccess {
 extern s32 UnitActor_ArePaletteUpdatesEnabled(ActorPaletteAccess *);
 extern void UnitActor_BindPaletteOverride(ActorPaletteAccess *);
 extern void *UnitActor_GetUnit(ActorPaletteAccess *);
-extern void func_020d399c(void *, void *, u32);
+extern void BattleEffect_RequestActorPaletteRefresh(void *, void *, u32);
 
 void UnitActor_UpdatePaletteOverride(ActorPaletteAccess *actor)
 {
     if (UnitActor_ArePaletteUpdatesEnabled(actor) != 0) {
         UnitActor_BindPaletteOverride(actor);
     } else {
-        func_020d399c(UnitActor_GetUnit(actor), actor->paletteBuffer, actor->paletteByteCount);
+        BattleEffect_RequestActorPaletteRefresh(UnitActor_GetUnit(actor), actor->paletteBuffer, actor->paletteByteCount);
     }
 }

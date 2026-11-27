@@ -39,8 +39,8 @@ extern s32 ItemIcon_PollLoads(void);
 extern s32 Sound_FinishCommonBankLoads(s32);
 extern s32 ItemInfo_IsTaskActive(void);
 extern void func_020dfe44(s32);
-extern void func_020cb968(s32, s32);
-extern s32 func_020cba64(void);
+extern void ResourceLoad_BeginEntryDataPairLoads(s32, s32);
+extern s32 ResourceLoad_PollEntryDataPairLoads(void);
 extern void MenuUnitList_InitializeTemplateUnit(void);
 extern void func_020cba08(void);
 extern s32 MenuSprites_HasContext(void);
@@ -127,11 +127,11 @@ s32 func_ov011_02143350(void) {
         gMenuUnitListRuntimeHeader.h0 = a;
         break;
     case 11:
-        func_020cb968(0, 7);
+        ResourceLoad_BeginEntryDataPairLoads(0, 7);
         gMenuUnitListRuntimeHeader.h0 = 0xc;
         break;
     case 12:
-        if (func_020cba64() == 0) break;
+        if (ResourceLoad_PollEntryDataPairLoads() == 0) break;
         MenuUnitList_InitializeTemplateUnit();
         func_020cba08();
         gMenuUnitListRuntimeHeader.h0 = 0xd;

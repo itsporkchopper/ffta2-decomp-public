@@ -1,6 +1,6 @@
 #pragma opt_lifetimes off
 #include "types.h"
-extern u32 *func_02053b38(void);
+extern u32 *Obj_GetChoiceIndicatorDrawInfo(void);
 extern void func_0204cdb4(s32 h, s32 c);
 extern void func_0204ccb4(s32 h, s32 c);
 extern s32 TextObject_GetYById(s32 h);
@@ -24,7 +24,7 @@ void func_0204ebe0(u8 *o, u32 a)
     u8 i;
     u32 *g;
     u32 t0, t1, t2, t3;
-    g = func_02053b38();
+    g = Obj_GetChoiceIndicatorDrawInfo();
     i = 0;
     goto c1;
 b1:

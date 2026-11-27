@@ -5,7 +5,7 @@ typedef struct { u8 pad[4]; u16 f4; u16 pad6; u16 entryCount : 8; u16 b8 : 1; u1
 
 extern s32 func_02089508(void);
 extern s32 abs(s32 v);
-extern void func_0206ee84(void *a, s32 b, u32 c, s32 d);
+extern void BattleVisual_QueueUnitValueIndicator(void *a, s32 b, u32 c, s32 d);
 
 static inline s32 is16(void) { return func_02089508() == 0x10; }
 
@@ -21,14 +21,14 @@ void BattleVisual_QueueUnitValueIndicators(void *unit, UnitValueListAccess *step
 body:
     switch (step->entries[i].type) {
     case 1:
-        func_0206ee84(unit, abs(step->entries[i].value), step->f4 & 0x2000, 0);
+        BattleVisual_QueueUnitValueIndicator(unit, abs(step->entries[i].value), step->f4 & 0x2000, 0);
         break;
     case 2:
-        func_0206ee84(unit, abs(step->entries[i].value), step->f4 & 0x2000, 1);
+        BattleVisual_QueueUnitValueIndicator(unit, abs(step->entries[i].value), step->f4 & 0x2000, 1);
         break;
     }
     if (referenceUnit != 0 && step->queueForReferenceUnit != 0) {
-        func_0206ee84(referenceUnit, abs(step->entries[i].value), step->f4 & 0x2000, 1);
+        BattleVisual_QueueUnitValueIndicator(referenceUnit, abs(step->entries[i].value), step->f4 & 0x2000, 1);
     }
     i++;
 cond:

@@ -16,7 +16,7 @@ typedef struct {
 
 extern G data_02132410;
 extern s32 ItemMenu_BuildItemList(u16 *buf, u32 i);
-extern void func_020efae0(u32 a, T *t, u32 b, u32 *res);
+extern void Unit_CheckEquipmentCandidate(u32 a, T *t, u32 b, u32 *res);
 
 u32 func_0210a768(u32 a, u8 b)
 {
@@ -40,7 +40,7 @@ body2:
     t.h = buf[j];
     t.b2 = 0;
     t.b3 = 1;
-    func_020efae0(a, &t, b, &res);
+    Unit_CheckEquipmentCandidate(a, &t, b, &res);
     j++;
     if (res != 0) cnt = (u16)(cnt + 1);
 cond2:

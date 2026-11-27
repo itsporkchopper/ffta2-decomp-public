@@ -85,7 +85,7 @@ extern void GX_SetBankForSubBG(s32 a);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void func_020a934c(void);
 extern s32 func_020aa05c(void);
-extern void func_020aa068(void);
+extern void MenuGraphics_UploadStagedSubBgTilemap(void);
 extern void func_020aa18c(void);
 extern void func_020aa2b8(void);
 extern void *func_020a5b6c(void *a);
@@ -206,7 +206,7 @@ void func_020aa33c(void)
         if (t == 0 && v2c > 1) {
             if (func_020aa05c() == 0) return;
             v34 = 1;
-            func_020aa068();
+            MenuGraphics_UploadStagedSubBgTilemap();
             func_020af528();
             func_020af614();
             func_020aa18c();

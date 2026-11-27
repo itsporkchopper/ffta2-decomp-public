@@ -5,7 +5,7 @@ extern s32 func_0206cdf8(u32, u32, void *, void *, u32, u32, u32, u32, u32, u32)
 extern u32 Unit_GetDirection(u32);
 extern void UnitActor_QueueAnimationByUnit(u32, u32, u32, u32, u32);
 extern void UnitActor_QueueAnimationWaitByUnit(u32);
-extern void func_0206ee84(u32, u32, u32, u32);
+extern void BattleVisual_QueueUnitValueIndicator(u32, u32, u32, u32);
 s32 func_020fafb8(S *s, u32 x)
 {
     u32 h = Battle_GetUnitBySlotIndex(x);
@@ -14,6 +14,6 @@ s32 func_020fafb8(S *s, u32 x)
         UnitActor_QueueAnimationByUnit(h, s->f10, r, 0, 0);
     }
     UnitActor_QueueAnimationWaitByUnit(h);
-    if (s->fc & 0xc) func_0206ee84(h, s->f8, 0, 0);
+    if (s->fc & 0xc) BattleVisual_QueueUnitValueIndicator(h, s->f8, 0, 0);
     return -1;
 }

@@ -25,7 +25,7 @@ extern Ent gFileEntries[];
 
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
-extern void func_0201fa3c(u32 a, u32 *x, u32 *y, u32 *z);
+extern void FileEntry_ResolvePackedPathInfo(u32 a, u32 *x, u32 *y, u32 *z);
 
 Ent *FileEntry_OpenPacked(u8 *a, u32 b, s32 c, u32 d)
 {
@@ -50,7 +50,7 @@ Ent *FileEntry_OpenPacked(u8 *a, u32 b, s32 c, u32 d)
 body:
     if (e->state == 0) {
         e->idx = i;
-        func_0201fa3c(b, &o18, &o10, &o14);
+        FileEntry_ResolvePackedPathInfo(b, &o18, &o10, &o14);
         e->type = pa->type;
         if (e->type == 0) {
             e->f8 = (pb->off - pa->off) << 2;

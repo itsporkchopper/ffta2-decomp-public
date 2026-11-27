@@ -11,7 +11,7 @@ extern void SaveData_SetFlag(u16, s32);
 extern void SaveData_SetByteVariable(s32, s32);
 extern s32 ResourceLoad_Start(const char *, s32, O *);
 extern void func_020db480(O *);
-extern s32 func_020e55f8(O *);
+extern s32 UiSequence_ProcessCommands(O *);
 extern void ResourceLoad_RequestDestroy(s32);
 extern s32 func_020e50ec(s32);
 extern void UiObj_RequestDestroy(O *);
@@ -47,7 +47,7 @@ s32 func_020db730(O *self, Msg *m)
         break;
     case 8:
         if (self->st == 1) {
-            if (func_020e55f8(self) != 0) {
+            if (UiSequence_ProcessCommands(self) != 0) {
                 if (self->fb4 != 0) {
                     self->fb4 = func_020e50ec(self->fb4);
                 }

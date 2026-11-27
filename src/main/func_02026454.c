@@ -11,10 +11,10 @@ extern struct {
 extern u32 data_02128300;
 extern void Efx_InitInstanceAndResourceState(void);
 extern void func_02030158(void);
-extern void func_02024118(void);
+extern void EfxPool_InitializeEntries(void);
 extern void EfxCommon_InitForScene(void);
 extern void EfxMap_Init(void);
-extern void func_ov000_01ffe318(u32);
+extern void Rand_SeedLcg(u32);
 extern void EfxAudio_InitArchiveCache(void);
 extern void func_02026ea0(u32);
 extern void func_020d6c9c(u32);
@@ -27,10 +27,10 @@ void func_02026454(void)
 
     Efx_InitInstanceAndResourceState();
     func_02030158();
-    func_02024118();
+    EfxPool_InitializeEntries();
     EfxCommon_InitForScene();
     EfxMap_Init();
-    func_ov000_01ffe318(0x11b9);
+    Rand_SeedLcg(0x11b9);
     data_0212f044.b0 = 0;
     data_0212f044.b1 = 0;
     EfxAudio_InitArchiveCache();

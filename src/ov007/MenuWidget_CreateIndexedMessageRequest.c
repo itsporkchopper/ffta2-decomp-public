@@ -19,7 +19,7 @@ typedef struct {
 } MenuWidgetIndexedMessageRequestStorage;
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 UiWindow_CreateMessageRequest(void *p);
-extern void func_020e5354(void);
+extern void UiWindow_OpenRequest(void);
 extern void UiTextPanel_SetGroupOffset(u32 a, u32 b, u32 c);
 extern void UiTextPanel_Show(u32 a, u32 b, u32 c, u32 d);
 extern u8 MenuWidget_CalculateMessageRequestWidth(u32 a, u32 b);
@@ -65,7 +65,7 @@ u32 MenuWidget_CreateIndexedMessageRequest(u8 *host, u32 mode, u16 messageId)
         break;
     }
     messageRequest = UiWindow_CreateMessageRequest(&requestStorage);
-    func_020e5354();
+    UiWindow_OpenRequest();
     UiTextPanel_SetGroupOffset(0, 0, 0);
     UiTextPanel_SetGroupOffset(2, 0, 0xad);
     UiTextPanel_Show(0, 0x20, 0x23de, 0);

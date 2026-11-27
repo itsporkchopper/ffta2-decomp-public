@@ -31,7 +31,7 @@ extern u32 ClanPub_HasValueInOtherEntries(u32);
 extern s32 func_020a6e60(u32);
 extern void func_020a66a4(void *, s32, s32, s32);
 extern void func_020a67a4(void *, s32, s32, s32);
-extern void func_020a652c(u8 *, s32, s32, s32, u8, s8);
+extern void MenuGraphics_DrawSubSpriteGroup(u8 *, s32, s32, s32, u8, s8);
 extern s32 func_020e6d78(void *);
 extern s32 func_020e6e58(u32, u32);
 extern u8 func_020e6f28(u32);
@@ -51,7 +51,7 @@ extern void Text_FormatEncodedValue(void *, void *);
 extern void Text_Concat(void *, s32, void *);
 extern void func_020a6b64(u32);
 extern void Math_SubtractAndClampMinimum(void *, s32, s32);
-extern void func_020a6f00(u32, u32, u32);
+extern void MenuGraphics_StoreBufferCopyById(u32, u32, u32);
 extern void *Obj_FindById(s32);
 typedef struct { u16 id; u16 p; u32 sz; E12x *buf; } E12;
 extern E12 *func_020a6ec0(u32);
@@ -108,21 +108,21 @@ body:
             if ((e->f24 == 1 || r6 != 0) && r4 != -1) {
                 r9 = (s8)(i + 8);
                 if (e->f24 == 1) r9 = -1;
-                func_020a652c(FC + ((r4 + 0xf) << 3), 0x14, 0x68, r9, 2, func_020e6f28(r4));
+                MenuGraphics_DrawSubSpriteGroup(FC + ((r4 + 0xf) << 3), 0x14, 0x68, r9, 2, func_020e6f28(r4));
             }
             r9 = func_020e6d14(e->f10);
             r4 = FX_ModS32(r9, 10);
             j = FX_DivS32(r9, 10);
-            func_020a652c(FC + ((r4 + 0x3c) << 3), 0x18, 0x61, -1, 2, 3);
+            MenuGraphics_DrawSubSpriteGroup(FC + ((r4 + 0x3c) << 3), 0x18, 0x61, -1, 2, 3);
             r4 = j;
-            func_020a652c(FC + ((r4 + 0x3c) << 3), 0x13, 0x61, -1, 2, 3);
+            MenuGraphics_DrawSubSpriteGroup(FC + ((r4 + 0x3c) << 3), 0x13, 0x61, -1, 2, 3);
             r9 = e->f24;
             r4 = FX_ModS32(r9, 10);
             j = FX_DivS32(r9, 10);
-            func_020a652c(FC + ((r4 + 0x3c) << 3), 0x26, 0x61, -1, 2, 3);
+            MenuGraphics_DrawSubSpriteGroup(FC + ((r4 + 0x3c) << 3), 0x26, 0x61, -1, 2, 3);
             r4 = j;
-            func_020a652c(FC + ((r4 + 0x3c) << 3), 0x21, 0x61, -1, 2, 3);
-            func_020a652c(FC + 0x230, 0x80, 0x5f, -1, 2, -1);
+            MenuGraphics_DrawSubSpriteGroup(FC + ((r4 + 0x3c) << 3), 0x21, 0x61, -1, 2, 3);
+            MenuGraphics_DrawSubSpriteGroup(FC + 0x230, 0x80, 0x5f, -1, 2, -1);
             if (e->f24 == 1 || r6 != 0) {
                 if (data_02130510.f6d4 == e->f25 && data_02130510.f6cc != -1) goto L7398;
                 r4 = (u16)(e->f25 + 0x2ee0);
@@ -141,7 +141,7 @@ body:
             }
         } else {
             if (r6 != 0 && r4 != -1) {
-                func_020a652c(FC + ((r4 + 0xf) << 3), (s16)(e->h4 - 8), (s16)(e->f26 + 0x86), (s8)(i + 8), 1, func_020e6f28(r4));
+                MenuGraphics_DrawSubSpriteGroup(FC + ((r4 + 0xf) << 3), (s16)(e->h4 - 8), (s16)(e->f26 + 0x86), (s8)(i + 8), 1, func_020e6f28(r4));
             }
         }
     }
@@ -155,18 +155,18 @@ L7398:
             if (t != 0) r4 = 1;
         }
         if (r4 != 0) {
-            func_020a652c(FC + 0x240, 0x80, 0x5f, -1, 2, -1);
+            MenuGraphics_DrawSubSpriteGroup(FC + 0x240, 0x80, 0x5f, -1, 2, -1);
         } else {
             r9 = Unit_GetProperty(h, 0xe);
             r4 = FX_ModS32(r9, 10);
             j = FX_DivS32(r9, 10);
-            func_020a652c(FC + ((r4 + 0x3c) << 3), 0x9a, 0x61, -1, 2, -1);
+            MenuGraphics_DrawSubSpriteGroup(FC + ((r4 + 0x3c) << 3), 0x9a, 0x61, -1, 2, -1);
             r4 = j;
-            func_020a652c(FC + ((r4 + 0x3c) << 3), 0x95, 0x61, -1, 2, -1);
+            MenuGraphics_DrawSubSpriteGroup(FC + ((r4 + 0x3c) << 3), 0x95, 0x61, -1, 2, -1);
             if (data_02130510.e[4].f2d == 1) {
-                func_020a652c(FC + 0x250, 0x80, 0x5f, -1, 2, -1);
+                MenuGraphics_DrawSubSpriteGroup(FC + 0x250, 0x80, 0x5f, -1, 2, -1);
             } else {
-                func_020a652c(FC + 0x1d8, 0x80, 0x5f, -1, 2, -1);
+                MenuGraphics_DrawSubSpriteGroup(FC + 0x1d8, 0x80, 0x5f, -1, 2, -1);
             }
         }
         if (r6 == data_02130b10.hc2) {
@@ -225,7 +225,7 @@ L7398:
                 data_02130510.f6d0 = cc;
                 if (t == 0) {
                     Z *z = Obj_FindById(cc);
-                    func_020a6f00(w.b.f1c, z->f38c, z->f390);
+                    MenuGraphics_StoreBufferCopyById(w.b.f1c, z->f38c, z->f390);
                 }
             }
         }
@@ -243,19 +243,19 @@ L7754:
         q = FC + ((r6 + 0x26) << 3);
         switch (data_02130bbc[r6]) {
         case 0:
-            func_020a652c(q, (s16)(data_02130ef4[0] + data_02130ef4[8] * w.cnt[0]), data_02130ef4[1], -1, 2, -1);
+            MenuGraphics_DrawSubSpriteGroup(q, (s16)(data_02130ef4[0] + data_02130ef4[8] * w.cnt[0]), data_02130ef4[1], -1, 2, -1);
             w.cnt[0]++;
             break;
         case 2:
-            func_020a652c(q, (s16)(data_02130ef4[4] + data_02130ef4[8] * w.cnt[1]), data_02130ef4[5], -1, 2, -1);
+            MenuGraphics_DrawSubSpriteGroup(q, (s16)(data_02130ef4[4] + data_02130ef4[8] * w.cnt[1]), data_02130ef4[5], -1, 2, -1);
             w.cnt[1]++;
             break;
         case 3:
-            func_020a652c(q, (s16)(data_02130ef4[2] + data_02130ef4[8] * w.cnt[2]), data_02130ef4[3], -1, 2, -1);
+            MenuGraphics_DrawSubSpriteGroup(q, (s16)(data_02130ef4[2] + data_02130ef4[8] * w.cnt[2]), data_02130ef4[3], -1, 2, -1);
             w.cnt[2]++;
             break;
         case 4:
-            func_020a652c(q, (s16)(data_02130ef4[6] + data_02130ef4[8] * w.cnt[3]), data_02130ef4[7], -1, 2, -1);
+            MenuGraphics_DrawSubSpriteGroup(q, (s16)(data_02130ef4[6] + data_02130ef4[8] * w.cnt[3]), data_02130ef4[7], -1, 2, -1);
             w.cnt[3]++;
             break;
         default:
@@ -265,7 +265,7 @@ L7754:
     c78c4:
         if ((s32)r6 < 9) goto b77a0;
         if (w.cnt[0] != 0 || w.cnt[1] != 0 || w.cnt[2] != 0 || w.cnt[3] != 0) {
-            func_020a652c(FC + 0x1d0, 0x80, 0x60, -1, 2, -1);
+            MenuGraphics_DrawSubSpriteGroup(FC + 0x1d0, 0x80, 0x60, -1, 2, -1);
         }
     }
     if (e->h6 >= 0xe6) goto next;
@@ -308,12 +308,12 @@ L7754:
         if (e->f2d == 1) e->f2c = 4; else e->f2c = 0;
     }
     if (data_02130510.f6d6 == 2) {
-        if (ClanPub_HasValueInOtherEntries(e->f0) != 0) func_020a652c(FC + 0x258, e->h4, e->h6, 4, 1, -1);
-        if (func_020a6e60(e->f0) != 0) func_020a652c(FC + 0x260, e->h4, e->h6, 4, 1, -1);
+        if (ClanPub_HasValueInOtherEntries(e->f0) != 0) MenuGraphics_DrawSubSpriteGroup(FC + 0x258, e->h4, e->h6, 4, 1, -1);
+        if (func_020a6e60(e->f0) != 0) MenuGraphics_DrawSubSpriteGroup(FC + 0x260, e->h4, e->h6, 4, 1, -1);
     } else if (data_02130510.f6d6 == 1) {
-        if (func_020a6e60(e->f0) != 0) func_020a652c(FC + 0x260, e->h4, e->h6, 4, 1, -1);
+        if (func_020a6e60(e->f0) != 0) MenuGraphics_DrawSubSpriteGroup(FC + 0x260, e->h4, e->h6, 4, 1, -1);
     }
-    func_020a652c((u8 *)p, e->h4, e->h6, (s8)e->f2c, 1, -1);
+    MenuGraphics_DrawSubSpriteGroup((u8 *)p, e->h4, e->h6, (s8)e->f2c, 1, -1);
 next:
     i++;
 cond:
@@ -332,7 +332,7 @@ after:
         if (s->pos == s->target) s->dir = 0;
         if (data_02130510.f6d6 != 0) {
             base = FC;
-            func_020a652c(base + 0x188, XP((s16)(data_02130510.f6c0 - 1)), s->pos, -1, 3, -1);
+            MenuGraphics_DrawSubSpriteGroup(base + 0x188, XP((s16)(data_02130510.f6c0 - 1)), s->pos, -1, 3, -1);
             if (s->n > 1) {
                 ok = 1;
                 i = 0;
@@ -346,12 +346,12 @@ after:
                 if (idx < 0) {
                     idx = (s16)(idx + s->n);
                     if (s->n <= 8) {
-                        func_020a652c(base + 0x190, XP(idx), s->pos, -1, 3, -1);
+                        MenuGraphics_DrawSubSpriteGroup(base + 0x190, XP(idx), s->pos, -1, 3, -1);
                     } else {
-                        func_020a652c(base + 0x1a0, XP(idx), s->pos, -1, 3, -1);
+                        MenuGraphics_DrawSubSpriteGroup(base + 0x1a0, XP(idx), s->pos, -1, 3, -1);
                     }
                 } else {
-                    func_020a652c(base + 0x190, XP(idx), s->pos, -1, 3, -1);
+                    MenuGraphics_DrawSubSpriteGroup(base + 0x190, XP(idx), s->pos, -1, 3, -1);
                 }
                 i++;
             c7f34:
@@ -369,12 +369,12 @@ after:
                     if (s->n <= idx) {
                         idx = (s16)(idx - s->n);
                         if (s->n <= 8) {
-                            func_020a652c(base + 0x190, XP(idx), s->pos, -1, 3, -1);
+                            MenuGraphics_DrawSubSpriteGroup(base + 0x190, XP(idx), s->pos, -1, 3, -1);
                         } else {
-                            func_020a652c(base + 0x1a0, XP(idx), s->pos, -1, 3, -1);
+                            MenuGraphics_DrawSubSpriteGroup(base + 0x1a0, XP(idx), s->pos, -1, 3, -1);
                         }
                     } else {
-                        func_020a652c(base + 0x190, XP(idx), s->pos, -1, 3, -1);
+                        MenuGraphics_DrawSubSpriteGroup(base + 0x190, XP(idx), s->pos, -1, 3, -1);
                     }
                     i++;
                 c8068:
@@ -388,15 +388,15 @@ after:
                     if (idx < 0) {
                         n = (s16)(idx + s->n);
                         if (s->n <= 8) {
-                            func_020a652c(base + 0x190, XP(n), s->pos, -1, 3, -1);
+                            MenuGraphics_DrawSubSpriteGroup(base + 0x190, XP(n), s->pos, -1, 3, -1);
                         } else {
-                            func_020a652c(base + 0x1a0, XP(n), s->pos, -1, 3, -1);
+                            MenuGraphics_DrawSubSpriteGroup(base + 0x1a0, XP(n), s->pos, -1, 3, -1);
                         }
                     } else {
                         if (s->n <= 8) {
-                            func_020a652c(base + 0x190, XP(idx), s->pos, -1, 3, -1);
+                            MenuGraphics_DrawSubSpriteGroup(base + 0x190, XP(idx), s->pos, -1, 3, -1);
                         } else {
-                            func_020a652c(g + 0x1a8, XP(idx), s->pos, -1, 3, -1);
+                            MenuGraphics_DrawSubSpriteGroup(g + 0x1a8, XP(idx), s->pos, -1, 3, -1);
                         }
                     }
                     g = FC;
@@ -404,15 +404,15 @@ after:
                     if (s->n <= idx) {
                         n = (s16)(idx - s->n);
                         if (s->n <= 8) {
-                            func_020a652c(base + 0x190, XP(n), s->pos, -1, 3, -1);
+                            MenuGraphics_DrawSubSpriteGroup(base + 0x190, XP(n), s->pos, -1, 3, -1);
                         } else {
-                            func_020a652c(base + 0x1a0, XP(n), s->pos, -1, 3, -1);
+                            MenuGraphics_DrawSubSpriteGroup(base + 0x1a0, XP(n), s->pos, -1, 3, -1);
                         }
                     } else {
                         if (s->n <= 8) {
-                            func_020a652c(base + 0x190, XP(idx), s->pos, -1, 3, -1);
+                            MenuGraphics_DrawSubSpriteGroup(base + 0x190, XP(idx), s->pos, -1, 3, -1);
                         } else {
-                            func_020a652c(g + 0x198, XP(idx), s->pos, -1, 3, -1);
+                            MenuGraphics_DrawSubSpriteGroup(g + 0x198, XP(idx), s->pos, -1, 3, -1);
                         }
                     }
                     if (s->n > 8) {
@@ -422,9 +422,9 @@ after:
                         idx = (s16)(data_02130510.f6c0 + 4 + i);
                         if (s->n <= idx) idx = (s16)(idx - s->n);
                         if (s->n <= 8) {
-                            func_020a652c(base + 0x190, XP(idx), s->pos, -1, 3, -1);
+                            MenuGraphics_DrawSubSpriteGroup(base + 0x190, XP(idx), s->pos, -1, 3, -1);
                         } else {
-                            func_020a652c(base + 0x1a0, XP(idx), s->pos, -1, 3, -1);
+                            MenuGraphics_DrawSubSpriteGroup(base + 0x1a0, XP(idx), s->pos, -1, 3, -1);
                         }
                         i++;
                     c835c:
@@ -452,7 +452,7 @@ after:
                     q = FC + ((v + 0x34) << 3);
                 }
             }
-            func_020a652c(q, XP(i), s->pos, -1, 3, -1);
+            MenuGraphics_DrawSubSpriteGroup(q, XP(i), s->pos, -1, 3, -1);
             i++;
         c845c:
             if (i < s->n) goto b838c;
@@ -464,7 +464,7 @@ after:
 b8480:
     o = i * 0x28;
     if (*(s32 *)((u8 *)data_02130c80 + o) >= 2 && *(s32 *)((u8 *)data_02130c80 + o) <= 4) {
-        func_020a652c(FC + 0x68, (s16)(o + 0x1c), (((E28 *)((u8 *)data_02130c80 + o))->f8 << 4) >> 16, 0, 0, -1);
+        MenuGraphics_DrawSubSpriteGroup(FC + 0x68, (s16)(o + 0x1c), (((E28 *)((u8 *)data_02130c80 + o))->f8 << 4) >> 16, 0, 0, -1);
         goto L84e4;
     }
     i++;
@@ -476,7 +476,7 @@ L84e4:
 b8504:
     o = i * 0x28;
     if (*(s32 *)((u8 *)data_02130c80 + o) == 6) {
-        func_020a652c(FC + 0x238, (s16)(o + 0x1c), (((E28 *)((u8 *)data_02130c80 + o))->f20 << 4) >> 16, -1, 2, -1);
+        MenuGraphics_DrawSubSpriteGroup(FC + 0x238, (s16)(o + 0x1c), (((E28 *)((u8 *)data_02130c80 + o))->f20 << 4) >> 16, -1, 2, -1);
     }
     i++;
 c854c:

@@ -16,7 +16,7 @@ typedef struct {
 } Ent;
 extern Ent gFileEntries[];
 
-extern void func_0201fa3c(u32 a, u32 *x, u32 *y, u32 *z);
+extern void FileEntry_ResolvePackedPathInfo(u32 a, u32 *x, u32 *y, u32 *z);
 
 Ent *FileEntry_Alloc(u32 a, u32 b)
 {
@@ -29,7 +29,7 @@ body:
     e = &gFileEntries[i];
     if (gFileEntries[i].state == 0) {
         e->idx = i;
-        func_0201fa3c(a, &s[1], &e->f4, &s[0]);
+        FileEntry_ResolvePackedPathInfo(a, &s[1], &e->f4, &s[0]);
         if (s[0] != 0) {
             e->f8 = s[0];
             e->type = 8;

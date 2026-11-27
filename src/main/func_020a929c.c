@@ -7,7 +7,7 @@ extern GG data_021301f4;
 extern u8 data_02130ef4[];
 extern s32 FileEntry_IsDone(void *);
 extern void MI_CpuCopy8(u32, void *, u32);
-extern void func_020a9250(void);
+extern void MenuGraphics_ClearSubResourcePositionLoad(void);
 s32 func_020a929c(void)
 {
     u32 h[4];
@@ -23,7 +23,7 @@ body:
 cond:
         if (i < 4) goto body;
         { u32 t = h[2] + (h[0] + h[1]) + 0x10; MI_CpuCopy8((u32)data_021301f4.f4 + t, data_02130ef4, h[3]); }
-        func_020a9250();
+        MenuGraphics_ClearSubResourcePositionLoad();
         return 1;
     }
     return 0;

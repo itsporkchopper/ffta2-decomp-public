@@ -34,7 +34,7 @@ extern u32 gMenuWidgetChoiceWindowCallbackFlags[];
 extern u32 data_02131b88;
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 UiWindow_CreateMessageRequest(void *p);
-extern void func_020e5354(void);
+extern void UiWindow_OpenRequest(void);
 extern void Sound_PlayMenuEffect(u32);
 extern u32 func_020f4f30(u32);
 
@@ -73,7 +73,7 @@ void MenuWidget_CreateCompositeChoiceWindow(MenuWidgetCompositeChoiceAccess *win
     requestStorage.g3 = 1;
     requestStorage.g0 = 1;
     window->choiceWindow = UiWindow_CreateMessageRequest(&requestStorage);
-    func_020e5354();
+    UiWindow_OpenRequest();
     Sound_PlayMenuEffect(1);
     window->choiceResult = 0;
 }

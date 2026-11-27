@@ -31,7 +31,7 @@ typedef struct {
 } B;
 
 extern void UiWindow_ResetRequestState(void *o);
-extern void func_020e55f8(void *o);
+extern void UiSequence_ProcessCommands(void *o);
 extern void func_020dc91c(void *o);
 extern u32 Stub_ReturnZero(void *o, s32 v);
 
@@ -52,7 +52,7 @@ u32 func_020dc998(O *o, Msg *m)
         break;
     }
     case 8:
-        func_020e55f8(o);
+        UiSequence_ProcessCommands(o);
         break;
     default:
         return Stub_ReturnZero(o, 0);

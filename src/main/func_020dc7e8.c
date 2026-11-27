@@ -20,7 +20,7 @@ extern void *ResourceLoad_Start(const void *a, s32 b, void *c);
 extern void ResourceLoad_RequestDestroy(void *p);
 extern void *func_020e50ec(void *p);
 extern void UiWindow_ResetRequestState(void *o);
-extern s32 func_020e55f8(void *o);
+extern s32 UiSequence_ProcessCommands(void *o);
 extern void func_020dc6c4(void *o);
 extern void UiObj_RequestDestroy(void *o);
 extern u32 Stub_ReturnZero(void *o, s32 v);
@@ -49,7 +49,7 @@ u32 func_020dc7e8(O *o, Msg *m)
         break;
     case 8:
         if (o->bac == 1) {
-            if (func_020e55f8(o) != 0) {
+            if (UiSequence_ProcessCommands(o) != 0) {
                 if (o->f1a4 != 0) {
                     o->f1a4 = func_020e50ec(o->f1a4);
                 }

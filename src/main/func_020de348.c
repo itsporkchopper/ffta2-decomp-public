@@ -1,11 +1,11 @@
 #include "types.h"
 
-extern s32 func_020e5db4(void *p);
+extern s32 UiWindow_QueryRequestLifecycleCode(void *p);
 
 s32 func_020de348(void *p)
 {
     if (p == 0) return 0;
-    switch (func_020e5db4(p)) {
+    switch (UiWindow_QueryRequestLifecycleCode(p)) {
     case 0:
     case 1:
     case 6:

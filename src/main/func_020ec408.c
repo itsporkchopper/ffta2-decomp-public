@@ -9,7 +9,7 @@ extern const char data_0211e338[], data_0211e35c[];
 extern void MI_CpuFill8(void *, u32, u32);
 extern u8 *Battle_GetContext(void);
 extern void func_02082154(u8 *, u32, T *);
-extern void func_020ec94c(void);
+extern void EventAudio_StartTemporarySoundEffectPlayerTask(void);
 extern s32 func_020ec984(void);
 extern u8 *Language_GetResourceCode(void);
 extern void OS_SPrintf(char *, const u8 *, ...);
@@ -59,7 +59,7 @@ void func_020ec408(T *self)
     w.fc = (self->f8 & 1) != 0;
     w.f10 = (self->f8 & 2) != 0;
     func_02082154(Battle_GetContext(), 0, self);
-    func_020ec94c();
+    EventAudio_StartTemporarySoundEffectPlayerTask();
     goto c0;
 b0:
     self->f0c(1);

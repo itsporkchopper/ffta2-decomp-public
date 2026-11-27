@@ -38,7 +38,7 @@ typedef struct Spec {
 extern Gl gUiWindows;
 
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern s32 func_020e5e08(Spec *s);
+extern s32 UiWindow_CreateTextRequest(Spec *s);
 extern void UiObj_SetRect(Obj *o, s32 a, s32 b, s32 c, s32 d);
 extern void UiObj_ShowTree(Obj *o);
 extern void UiObj_Destroy(s32 h);
@@ -69,8 +69,8 @@ s32 func_020de3a4(Obj *self, s32 *msg)
         s.f20.x.a = 0;
         s.f20.raw |= 3;
         s.f12 = 0xc;
-        self->f80 = func_020e5e08(&s);
-        self->f84 = func_020e5e08(&s);
+        self->f80 = UiWindow_CreateTextRequest(&s);
+        self->f84 = UiWindow_CreateTextRequest(&s);
         self->f7e = 0xff;
         UiObj_SetRect(self, 0, 0, 0x100, 0xc0);
         UiObj_ShowTree(self);

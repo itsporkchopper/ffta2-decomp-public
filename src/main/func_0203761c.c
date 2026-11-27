@@ -84,9 +84,9 @@ extern void Efx_CopyInstanceStateToContext(A *);
 extern u32 Battle_GetUnitBySlotIndex(u32);
 extern void func_02091738(u32);
 extern void EfxAudio_PlaySoundEvent(u32, E *, s32, s32, s32);
-extern void func_02039f58(u32, u32);
-extern void func_020908a8(void);
-extern void func_0209083c(void);
+extern void EfxSequence_ReleaseCommandsExceptEntry(u32, u32);
+extern void Map_ResumeAllTextureAnimations(void);
+extern void Map_PauseAllTextureAnimations(void);
 extern u32 EfxCommon_CreateInstance(u32, u32, u32, u32);
 extern void EfxCommon_StartSequence(u32, u32);
 extern s32 func_02026ed0(void);
@@ -109,7 +109,7 @@ extern void func_0208ffa4(s32 a, s32 b);
 extern u16 UnitActor_GetColor(void *);
 extern void *Mem_AllocByCategory(u32, u32);
 extern u32 PaletteHeap_GetMappedAddress(u32 id);
-extern u16 func_0208fe34(s32 a);
+extern u16 Map_GetLayerColor(s32 a);
 extern u8 func_0208ffd0(s32 a);
 extern s32 func_02029d7c(s32);
 extern s32 Unit_GetByBattleSlot(s32);
@@ -296,15 +296,15 @@ c6a:
         break;
     }
     case 8:
-        func_02039f58(gEfxCurrentSequenceContext, (u32)gEfxCurrentCommandContext);
+        EfxSequence_ReleaseCommandsExceptEntry(gEfxCurrentSequenceContext, (u32)gEfxCurrentCommandContext);
         func_02029384(a1);
         gEfxCurrentInstance->b1ec &= ~4;
         break;
     case 10:
-        func_020908a8();
+        Map_ResumeAllTextureAnimations();
         break;
     case 11:
-        func_0209083c();
+        Map_PauseAllTextureAnimations();
         break;
     case 13:
         EfxCommon_StartSequence(EfxCommon_CreateInstance(gEfxCurrentInstance->b8, (u32)gEfxCurrentInstance + 0x10, gEfxCurrentInstance->b1ef, e->f4), e->f8);
@@ -391,7 +391,7 @@ c21c:
 c21b:
             if (nd != 0) goto b21b;
             {
-                u16 c = func_0208fe34(0);
+                u16 c = Map_GetLayerColor(0);
                 u8 cr = c & 0x1f;
                 u8 cg = (c & 0x3e0) >> 5;
                 u8 cb = (c & 0x7c00) >> 10;
@@ -403,7 +403,7 @@ c21b:
                 data_02128340.f3ec = ((0x1f - cb) << 12) / e->f4;
             }
             {
-                u16 c = func_0208fe34(2);
+                u16 c = Map_GetLayerColor(2);
                 u8 cr = c & 0x1f;
                 u8 cg = (c & 0x3e0) >> 5;
                 u8 cb = (c & 0x7c00) >> 10;
@@ -415,7 +415,7 @@ c21b:
                 data_02128340.f3f4 = ((0x1f - cb) << 12) / e->f4;
             }
             {
-                u16 c = func_0208fe34(1);
+                u16 c = Map_GetLayerColor(1);
                 u8 cr = c & 0x1f;
                 u8 cg = (c & 0x3e0) >> 5;
                 u8 cb = (c & 0x7c00) >> 10;

@@ -7,7 +7,7 @@ extern u32 Unit_GetProperty(void *, s32);
 extern u8 *Battle_GetContext(void);
 extern void *UnitActor_FindByUnit(void *, void *);
 extern u32 Unit_GetBattleSlotProperty(void *, s32);
-extern void *func_020c7c54(void *);
+extern void *Battle_GetDirectionTowardFilteredUnitOrRandom(void *);
 extern void func_020c3940(void *, void *);
 extern u32 BattleSlot_GetProperty(u32, s32);
 extern u32 func_020c09ec(T *, u32, u32, u32);
@@ -28,7 +28,7 @@ u32 func_020c3844(void **o, u32 x, u32 y)
     a = Unit_GetBattleSlotProperty(*o, 0x2e) & 0xff;
     b = Unit_GetBattleSlotProperty(*o, 0x2f) & 0xff;
     if (a == x && b == y) {
-        func_020c3940(o, func_020c7c54(o));
+        func_020c3940(o, Battle_GetDirectionTowardFilteredUnitOrRandom(o));
         return 1;
     }
     if (((T *)t)->fc0 == 0) {

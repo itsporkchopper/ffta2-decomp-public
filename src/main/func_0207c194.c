@@ -17,7 +17,7 @@ extern void func_02040e48(void);
 extern Q *func_0207b998(S *s);
 extern Q *func_0207b9a0(S *s, Q *q);
 extern void *BattleVisual_FindItemEffectResourceEntry(u32 id, L *l);
-extern s32 func_0207c0e0(u32 id, E *e);
+extern s32 BattleVisual_RequestItemEffectResource(u32 id, E *e);
 
 #pragma opt_propagation off
 void func_0207c194(S *s, L *l)
@@ -35,7 +35,7 @@ qbody:
     goto icond;
 ibody:
     if (BattleVisual_FindItemEffectResourceEntry(*(u16 *)((u8 *)q + 0x66 + i * 0x38), l) == 0) {
-        if (func_0207c0e0(*(u16 *)((u8 *)q + 0x66 + i * 0x38), &l->e[l->n]) != 0) l->n++;
+        if (BattleVisual_RequestItemEffectResource(*(u16 *)((u8 *)q + 0x66 + i * 0x38), &l->e[l->n]) != 0) l->n++;
     }
     i++;
 icond:

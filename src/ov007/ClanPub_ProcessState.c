@@ -56,7 +56,7 @@ extern BOOL UiWindow_IsRequestComplete(u32 a);
 extern void UiWindow_DestroyRequest(u32 a);
 extern void ClanPub_ApplyEntryEvaluationResults(ClanPubStateAccess *a);
 extern u32 MenuWidget_DestroyIfClosed(u32 a);
-extern BOOL func_020cba64(void);
+extern BOOL ResourceLoad_PollEntryDataPairLoads(void);
 extern BOOL func_02047768(void);
 extern void MenuWidget_SetListHitTestEnabled(u32 a, u32 b);
 extern u32 MenuWidget_CreateMessageRequestHost(u32 a);
@@ -194,7 +194,7 @@ u32 ClanPub_ProcessState(ClanPubStateAccess *window)
         break;
     case 10:
         if (window->b0 != 0) {
-            if (func_020cba64() == 0) {
+            if (ResourceLoad_PollEntryDataPairLoads() == 0) {
                 break;
             }
         }

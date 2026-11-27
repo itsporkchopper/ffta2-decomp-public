@@ -3,7 +3,7 @@
 typedef struct { u8 b0; u8 b1; u8 b2; u8 b3; } S;
 
 extern S *func_020894a8(void);
-extern void func_02023db0(void);
+extern void EfxMapController_CreateInstance(void);
 extern void EfxMapController_RequestSequence(s32 a);
 extern void func_0206ef78(void);
 extern void MapCursor_InitForCurrentMap(void);
@@ -12,7 +12,7 @@ void func_02088b00(void)
 {
     S *s = func_020894a8();
     if (s->b1 != 0) {
-        func_02023db0();
+        EfxMapController_CreateInstance();
         EfxMapController_RequestSequence(s->b3);
     }
     func_0206ef78();

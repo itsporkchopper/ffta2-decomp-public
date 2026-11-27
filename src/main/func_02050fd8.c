@@ -48,7 +48,7 @@ extern void Obj_SetChoiceIndicatorsVisible(O *o, s32 v);
 extern void Obj_InitListHitRects(O *o);
 extern void TextObject_TranslateArray(void *p, s32 a, s32 b, s32 c);
 extern void TextObject_TranslateIdArray(void *p, s32 a, s32 b, s32 c);
-extern void func_02050d98(O *o, s32 v);
+extern void Obj_SnapListWindowToTargetX(O *o, s32 v);
 extern void Obj_SetUpdateEnabled(O *o, s32 v);
 extern void Obj_SetDrawEnabled(O *o, s32 v);
 extern void Obj_ProcessListInput(O *o);
@@ -94,7 +94,7 @@ s32 func_02050fd8(O *o)
             TextObject_TranslateArray((u8 *)o + 0x474, o->b68c, -16, 0);
             TextObject_TranslateIdArray((u8 *)o + 0x674, 1, -16, 0);
             if (o->x > o->h694) break;
-            func_02050d98(o, v);
+            Obj_SnapListWindowToTargetX(o, v);
             Obj_InitListHitRects(o);
             break;
         case 2:
@@ -105,7 +105,7 @@ s32 func_02050fd8(O *o)
             TextObject_TranslateArray((u8 *)o + 0x474, o->b68c, 16, 0);
             TextObject_TranslateIdArray((u8 *)o + 0x674, 1, 16, 0);
             if (o->x < o->h694) break;
-            func_02050d98(o, v);
+            Obj_SnapListWindowToTargetX(o, v);
             Obj_InitListHitRects(o);
             break;
         case 3:

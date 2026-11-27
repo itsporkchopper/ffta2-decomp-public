@@ -3,7 +3,7 @@
 #pragma opt_lifetimes off
 typedef struct { u16 id; s8 equippedCount; s8 ownedCount; } InventoryEntry;
 extern InventoryEntry *func_020f1234(u32, s32 *);
-extern void func_020f12a4(u32);
+extern void Inventory_CompactEmptyQuantityEntries(u32);
 s32 Inventory_AdjustQuantity(u32 itemId, s32 quantityDelta)
 {
     s32 entryCount;
@@ -47,6 +47,6 @@ e2: if (r == 0) return 0;
         if (updatedQuantity < 0) { r = updatedQuantity; updatedQuantity = 0; } else r = 0;
     }
     entry->ownedCount = updatedQuantity;
-    if (entry->ownedCount <= 0) func_020f12a4(entry->id);
+    if (entry->ownedCount <= 0) Inventory_CompactEmptyQuantityEntries(entry->id);
     return r;
 }

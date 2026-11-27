@@ -45,7 +45,7 @@ extern s32 func_02029dd8(s32);
 extern s32 Unit_GetByBattleSlot(s32);
 extern u32 UnitActor_FindByUnit(void *, u32);
 extern void BattleEffect_ApplyActorColorRotationAndScale(O *, S *, u32, s32);
-extern void func_020d1d6c(O *, S *, C *, u32, u32, u32);
+extern void BattleEffect_ApplyPaletteOffsetsAndActorTransforms(O *, S *, C *, u32, u32, u32);
 
 #pragma opt_strength_reduction off
 void func_020d1e80(S *s)
@@ -248,7 +248,7 @@ void func_020d1e80(S *s)
     d0b:
         eb = &s->e[ib0];
         if (eb->f0 == 0) return;
-        func_020d1d6c(o, s, eb, cb, cg, cr);
+        BattleEffect_ApplyPaletteOffsetsAndActorTransforms(o, s, eb, cb, cg, cr);
         ib0++;
     d0c:
         if (ib0 < 0x12) goto d0b;
@@ -258,14 +258,14 @@ void func_020d1e80(S *s)
         if (xb == 0) return;
         eb = BattleEffect_FindActorPaletteRecord(s, xb);
         if (eb == 0) return;
-        func_020d1d6c(o, s, eb, cb, cg, cr);
+        BattleEffect_ApplyPaletteOffsetsAndActorTransforms(o, s, eb, cb, cg, cr);
         return;
     case 2:
         xb = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(func_02029dd8(*(s8 *)(s->f4 + 0x10b))));
         if (xb == 0) return;
         eb = BattleEffect_FindActorPaletteRecord(s, xb);
         if (eb == 0) return;
-        func_020d1d6c(o, s, eb, cb, cg, cr);
+        BattleEffect_ApplyPaletteOffsetsAndActorTransforms(o, s, eb, cb, cg, cr);
         return;
     case 3:
         xb = func_02029d7c(*(s8 *)(s->f4 + 0x10b));
@@ -277,11 +277,11 @@ void func_020d1e80(S *s)
         if (xb == 0) return;
         eb = BattleEffect_FindActorPaletteRecord(s, xb);
         if (eb == 0) return;
-        func_020d1d6c(o, s, eb, cb, cg, cr);
+        BattleEffect_ApplyPaletteOffsetsAndActorTransforms(o, s, eb, cb, cg, cr);
         if (yb == 0) return;
         eb = BattleEffect_FindActorPaletteRecord(s, yb);
         if (eb == 0) return;
-        func_020d1d6c(o, s, eb, cb, cg, cr);
+        BattleEffect_ApplyPaletteOffsetsAndActorTransforms(o, s, eb, cb, cg, cr);
         return;
     case 4:
         zb = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(func_02029d7c(*(s8 *)(s->f4 + 0x10b))));
@@ -307,7 +307,7 @@ void func_020d1e80(S *s)
         }
         eb = BattleEffect_FindActorPaletteRecord(s, xb);
         if (eb == 0) return;
-        func_020d1d6c(o, s, eb, cb, cg, cr);
+        BattleEffect_ApplyPaletteOffsetsAndActorTransforms(o, s, eb, cb, cg, cr);
         xb = *(u32 *)xb;
     e4c:
         if (xb != 0) goto e4b;
@@ -320,7 +320,7 @@ void func_020d1e80(S *s)
         if (xb == 0) return;
         eb = BattleEffect_FindActorPaletteRecord(s, xb);
         if (eb == 0) return;
-        func_020d1d6c(o, s, eb, cb, cg, cr);
+        BattleEffect_ApplyPaletteOffsetsAndActorTransforms(o, s, eb, cb, cg, cr);
         ib5++;
     e5c:
         if (ib5 < gEfxCurrentInstance->n) goto e5b;
@@ -330,7 +330,7 @@ void func_020d1e80(S *s)
         if (xb == 0) return;
         eb = BattleEffect_FindActorPaletteRecord(s, xb);
         if (eb == 0) return;
-        func_020d1d6c(o, s, eb, cb, cg, cr);
+        BattleEffect_ApplyPaletteOffsetsAndActorTransforms(o, s, eb, cb, cg, cr);
         ib6 = 0;
         goto e6c;
     e6b:
@@ -338,7 +338,7 @@ void func_020d1e80(S *s)
         if (xb == 0) return;
         eb = BattleEffect_FindActorPaletteRecord(s, xb);
         if (eb == 0) return;
-        func_020d1d6c(o, s, eb, cb, cg, cr);
+        BattleEffect_ApplyPaletteOffsetsAndActorTransforms(o, s, eb, cb, cg, cr);
         ib6++;
     e6c:
         if (ib6 < gEfxCurrentInstance->n) goto e6b;
@@ -352,7 +352,7 @@ void func_020d1e80(S *s)
         if (xb == (u32)g) goto e7n;
         eb = BattleEffect_FindActorPaletteRecord(s, xb);
         if (eb == 0) return;
-        func_020d1d6c(o, s, eb, cb, cg, cr);
+        BattleEffect_ApplyPaletteOffsetsAndActorTransforms(o, s, eb, cb, cg, cr);
     e7n:
         xb = *(u32 *)xb;
     e7c:
@@ -367,7 +367,7 @@ void func_020d1e80(S *s)
         if (xb == (u32)g) goto e8n;
         eb = BattleEffect_FindActorPaletteRecord(s, xb);
         if (eb == 0) return;
-        func_020d1d6c(o, s, eb, cb, cg, cr);
+        BattleEffect_ApplyPaletteOffsetsAndActorTransforms(o, s, eb, cb, cg, cr);
     e8n:
         xb = *(u32 *)xb;
     e8c:

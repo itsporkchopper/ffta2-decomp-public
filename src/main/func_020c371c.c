@@ -7,7 +7,7 @@ extern void func_020c3008();
 extern void func_020c2fec();
 extern s32 func_0201e3a8(u32 w);
 extern s32 func_0201e36c(s32 a);
-extern u32 func_0201e2a0(void *a, s32 b, s32 c, void *d);
+extern u32 CallbackQueue_Enqueue(void *a, s32 b, s32 c, void *d);
 void func_020c371c(void)
 {
     volatile u32 t;
@@ -20,7 +20,7 @@ void func_020c371c(void)
         if (func_0201e3a8(*(u32 *)&data_02131170) != 0) return;
     }
     if (func_0201e36c(0) >= 0x20) return;
-    rr = func_0201e2a0(func_020c3008, 0, 0, func_020c2fec);
+    rr = CallbackQueue_Enqueue(func_020c3008, 0, 0, func_020c2fec);
     t = rr;
     *(u32 *)&data_02131170 = rr;
 }

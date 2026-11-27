@@ -1,6 +1,6 @@
 #include "types.h"
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
-extern void func_02030184(void *p);
+extern void Graphics_SetAndCachePostTransform(void *p);
 extern void EfxSequenceResource_ClearTable(void *p);
 extern void EfxTransformResource_ClearTable(void *p);
 extern void EfxNodeResource_ClearTable(void *p);
@@ -29,7 +29,7 @@ void Efx_ParseResourceCommand(EfxResourceCommandPrefix *chunk, s32 chunkBytes)
     switch (chunk->commandId) {
     case 0x401:
         MI_CpuCopy8(chunk->payload, metadataBuffer, 0x40);
-        func_02030184(metadataBuffer);
+        Graphics_SetAndCachePostTransform(metadataBuffer);
         MI_CpuCopy8(metadataBuffer, data_0212896c, 0x40);
         break;
     case 0x500: EfxSequenceResource_ClearTable(chunk); break;

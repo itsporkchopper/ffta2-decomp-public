@@ -2,9 +2,9 @@
 typedef struct { u8 pad[0x208]; s32 f208; } S;
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 Battle_GetContext(void);
-extern void func_020dfd58(void);
+extern void UiWindow_HideNumberPair(void);
 s32 func_0206a3ac(S *s)
 {
-    func_020dfd58();
+    UiWindow_HideNumberPair();
     return 2;
 }

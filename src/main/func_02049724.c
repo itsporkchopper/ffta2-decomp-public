@@ -3,7 +3,7 @@ typedef struct { u8 p[0xc]; void (*f)(u32); } O;
 typedef struct N { struct N *next; u8 p0[0xc]; u32 f10; u32 f14; u8 p1[4]; u8 type; } N;
 extern void Obj_RunDismissibleMessagePrompt(u32 a, u32 b, O *o);
 extern void Text_SetPrimaryArgument(u32 a);
-extern void func_020e0fa0(u32 a, u32 b);
+extern void UiWindow_CreateUnitSummary(u32 a, u32 b);
 extern s32 func_020e0ff4(void);
 extern u32 Unit_GetBattleSlotProperty(u32 a, u32 b);
 extern void func_020922fc(s16 *a, s16 *b, s16 *c, u32 d, u32 e);
@@ -31,7 +31,7 @@ body:
         break;
     case 2: {
         u32 i;
-        func_020e0fa0(0, n->f10);
+        UiWindow_CreateUnitSummary(0, n->f10);
         o->f(1);
         i = 1;
         goto c2;
@@ -41,7 +41,7 @@ body:
     }
     case 3: {
         u32 i;
-        func_020e0fa0(1, n->f10);
+        UiWindow_CreateUnitSummary(1, n->f10);
         o->f(1);
         i = 1;
         goto c3;

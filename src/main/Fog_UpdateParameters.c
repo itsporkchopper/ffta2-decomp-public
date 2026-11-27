@@ -14,7 +14,7 @@ extern u32 gFogDensityTable[];
 extern u32 func_ov000_01fff668(void *p, u32 v);
 extern s32 Curve_EvaluateChannel(void *p, u32 v);
 extern void G3X_SetFogTable(void *p);
-extern void func_0208ff48(s32 a, s32 b);
+extern void Map_SetLayerFogEnabled(s32 a, s32 b);
 extern u8 *Battle_GetContext(void);
 extern void UnitActor_SetFogEnabled(N *n, s32 v);
 static inline void setfog(u16 rgb, s32 a)
@@ -69,19 +69,19 @@ c:
     if (i < 8) goto b;
     G3X_SetFogTable(gFogDensityTable);
     if (r->fa4 & 1) {
-        func_0208ff48(0, 1);
+        Map_SetLayerFogEnabled(0, 1);
     } else {
-        func_0208ff48(0, 0);
+        Map_SetLayerFogEnabled(0, 0);
     }
     if (r->fa4 & 2) {
-        func_0208ff48(2, 1);
+        Map_SetLayerFogEnabled(2, 1);
     } else {
-        func_0208ff48(2, 0);
+        Map_SetLayerFogEnabled(2, 0);
     }
     if (r->fa4 & 4) {
-        func_0208ff48(1, 1);
+        Map_SetLayerFogEnabled(1, 1);
     } else {
-        func_0208ff48(1, 0);
+        Map_SetLayerFogEnabled(1, 0);
     }
     if (r->fa4 & 8) {
         n = *(N **)(Battle_GetContext() + 0xc358);

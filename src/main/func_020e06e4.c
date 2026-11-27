@@ -9,8 +9,8 @@ extern G gUiWindows;
 extern void func_020de37c(void *);
 extern s32 func_020de348(void *);
 extern u8 *UiWindow_GetTextRequestDescriptor(void *);
-extern void func_020e5e54(void *, u32);
-extern void func_020e5354(void *);
+extern void UiWindow_ReplaceTextRequestMessage(void *, u32);
+extern void UiWindow_OpenRequest(void *);
 extern void *UiWindow_GetRequestObjectId(void *);
 extern void func_02054f48(void *, s32);
 
@@ -61,8 +61,8 @@ void func_020e06e4(u32 a, M *m)
     y->f8 = md;
     y->b2 = t;
     y->fc = (m->b0 != 0) ? 0 : 2;
-    func_020e5e54(h, a);
-    func_020e5354(h);
+    UiWindow_ReplaceTextRequestMessage(h, a);
+    UiWindow_OpenRequest(h);
     if (m->b0 == 0) {
         func_02054f48(UiWindow_GetRequestObjectId(h), 0);
     }

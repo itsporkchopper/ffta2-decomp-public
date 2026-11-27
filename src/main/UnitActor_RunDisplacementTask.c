@@ -23,7 +23,7 @@ extern void UnitActor_SetAlpha(void *o, u32 v);
 extern BOOL UnitActor_IsWaitingForTask(void *o);
 extern void Sound_PlayBattleEffect(s32 n);
 extern s32 Unit_GetDataProperty(void *o, s32 n);
-extern void func_0206ee84(void *a, s32 b, s32 c, s32 d);
+extern void BattleVisual_QueueUnitValueIndicator(void *a, s32 b, s32 c, s32 d);
 extern void func_0206edd0(s32 a, void *p, u32 b);
 extern void Mem_Free(void *s);
 extern void *List_Remove(void *a, void *b);
@@ -142,7 +142,7 @@ l2:
     context->actor->z = func_02042924(context->actor->x, context->actor->y, (void *)t);
     r4 = context->m;
     if (r4 == 0 && context->callback == 0) goto ac00;
-    if (context->callback == 0) func_0206ee84(UnitActor_GetUnit(context->actor), r4, 0, 0);
+    if (context->callback == 0) BattleVisual_QueueUnitValueIndicator(UnitActor_GetUnit(context->actor), r4, 0, 0);
     UnitActor_SetAnimationPaused(context->actor, 0);
     Sound_PlayBattleEffect(0x12);
     r4 = func_020623ec(UnitActor_GetUnit(context->actor));

@@ -8,7 +8,7 @@ extern void UiWindow_ResetRequestState(O *);
 extern void MI_CpuCopy8(s32, void *, s32);
 extern s32 ResourceLoad_Start(const char *, s32, O *);
 extern void func_020db1ac(O *);
-extern s32 func_020e55f8(O *);
+extern s32 UiSequence_ProcessCommands(O *);
 extern void ResourceLoad_RequestDestroy(s32);
 extern s32 func_020e50ec(s32);
 extern void UiObj_RequestDestroy(O *);
@@ -39,7 +39,7 @@ s32 func_020db338(O *self, Msg *m)
         break;
     case 8:
         if (self->st == 1) {
-            if (func_020e55f8(self) != 0) {
+            if (UiSequence_ProcessCommands(self) != 0) {
                 if (self->fb0 != 0) {
                     self->fb0 = func_020e50ec(self->fb0);
                 }

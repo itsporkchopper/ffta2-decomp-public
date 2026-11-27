@@ -8,7 +8,7 @@ extern void Sound_SetBattleEffectVolumePercent(u32 a);
 extern void Sound_SetMenuEffectVolumePercent(u32 a);
 extern void func_02023200(u32 a);
 extern void func_02023f58(u32 a, u32 b);
-extern void func_020908a8(void);
+extern void Map_ResumeAllTextureAnimations(void);
 extern void func_02090ed0(u32 a);
 
 void func_02027fb8(void)
@@ -21,7 +21,7 @@ void func_02027fb8(void)
     Sound_SetMenuEffectVolumePercent(0x64);
     func_02023200(0);
     func_02023f58(0, 1);
-    func_020908a8();
+    Map_ResumeAllTextureAnimations();
     if (data_021289cc.f8 == 0) return;
     data_021289cc.f8 = 0;
     func_02090ed0(1);

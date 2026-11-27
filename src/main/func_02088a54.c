@@ -10,7 +10,7 @@ extern void Map_RequestLoad(s32 a, T *t);
 extern void EventScript_FreeStateBuffer(void);
 extern void EventScript_AllocateStateBuffer(void);
 extern s32 func_0209182c(void);
-extern void func_02023d14(s32 a, s32 b);
+extern void EfxMapController_InitializeLoad(s32 a, s32 b);
 
 void func_02088a54(void)
 {
@@ -28,5 +28,5 @@ void func_02088a54(void)
     }
     EventScript_FreeStateBuffer();
     EventScript_AllocateStateBuffer();
-    func_02023d14(s->b1, func_0209182c());
+    EfxMapController_InitializeLoad(s->b1, func_0209182c());
 }

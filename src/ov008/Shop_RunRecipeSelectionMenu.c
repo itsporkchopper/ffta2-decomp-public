@@ -106,7 +106,7 @@ extern void Shop_RequestSelectedIngredientDecrements(void);
 extern u32 Text_LoadInlineItemIcon(u32 a, u32 b);
 extern void Text_SetPrimaryArgument(u32 a);
 extern void Sound_PlayMenuExtEffect(u32 a);
-extern void func_020535b4(u32 h, u32 a, u32 b);
+extern void Obj_TranslateById(u32 h, u32 a, u32 b);
 extern void func_02053e10(u32 h, u32 a);
 extern ShopItemHelpWindowAccess *ItemMenu_CreateHelpPanel(void);
 extern ShopLinkedHelpWindowAccess *func_02108430(void);
@@ -411,7 +411,7 @@ c10:
         Text_SetPrimaryArgument(gShop->pendingItemId);
         Sound_PlayMenuExtEffect(0);
         itemMessageWindowId = MenuText_OpenMessageWindow(0xc35e, 0, -1, 0);
-        func_020535b4(itemMessageWindowId, 0, -0x20);
+        Obj_TranslateById(itemMessageWindowId, 0, -0x20);
         func_02053e10(itemMessageWindowId, 1);
         goto c11;
 b11:

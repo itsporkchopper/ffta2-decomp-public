@@ -62,7 +62,7 @@ extern s32 func_02055ab0(W *, u8 *);
 extern void Obj_DisableChoiceById(s32, u32);
 extern s32 func_0201d61c(void);
 extern void Obj_GetRectById(s32, R8 *);
-extern void func_020535b4(s32, s32, s32);
+extern void Obj_TranslateById(s32, s32, s32);
 extern void Obj_RequestOpenById(s32);
 extern s32 Obj_GetStateById(s32);
 extern void Obj_SetCurrentById(s32);
@@ -179,7 +179,7 @@ void WorldMap_RunNodeMenu(Self *self, u32 unused, Fl *p)
     if (func_020d3a5c() < 0x5a && k >= 0) Obj_DisableChoiceById(h, k & 0xff);
     if (func_0201d61c() != 0 && k >= 0) Obj_DisableChoiceById(h, k & 0xff);
     Obj_GetRectById(h, &rr);
-    func_020535b4(h, 0, (s16)(u16)(0x58 - (rr.b6 / 2)));
+    Obj_TranslateById(h, 0, (s16)(u16)(0x58 - (rr.b6 / 2)));
     Obj_RequestOpenById(h);
     i = 1;
     tl1: if (Obj_GetStateById(h) != 2) {

@@ -7,7 +7,7 @@ extern u32 Touch_GetFlags(void);
 extern void NNS_SndSetMasterVolume(s32 a);
 extern void GXx_SetMasterBrightness_(s32 a, s32 b);
 extern void func_020894f8(s32 a);
-extern void func_0206f9f4(void);
+extern void Battle_StartWorkerPauseTask(void);
 extern void func_02024f18(void);
 extern BOOL func_0209c640(void);
 extern s32 func_0206fa20(void);
@@ -42,7 +42,7 @@ void func_0209c73c(R *r)
             o->st = 4;
             return;
         }
-        func_0206f9f4();
+        Battle_StartWorkerPauseTask();
         func_02024f18();
         o->st = 3;
         return;

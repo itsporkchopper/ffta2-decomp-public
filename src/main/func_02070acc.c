@@ -19,7 +19,7 @@ extern s32 func_02047068(u32 a);
 extern u32 BattleCalc_CallFunction(void *q, s32 n, s32 x, const void *tab, ...);
 extern void func_02067154(u32 a);
 extern void func_020670a8(u32 a);
-extern s32 func_0206f204(u32 a, s32 probability);
+extern s32 UnitActor_TestPercentChance(u32 a, s32 probability);
 extern void func_0206706c(u32 a);
 extern void func_0205d62c(void *a, u32 b);
 extern void BitArray_Set(void *p, s32 i, s32 v);
@@ -27,7 +27,7 @@ extern u32 func_020634ec(u32 o);
 extern s32 func_02063524(u32 o);
 extern void func_02063574(u32 o);
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
-extern s32 func_020ebfb4(void *p, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g);
+extern s32 BattleScript_CallEntryFunctionWithArguments(void *p, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g);
 extern s32 func_02062228(u32 a, u32 b);
 extern u32 BattleResult_GetOutcomeFlags(void *a, s32 n);
 extern void func_02066fd4(u32 a);
@@ -336,7 +336,7 @@ l14ac:
     if (r5 != 0) { ok = 1; goto lok; }
     t = *p24;
     if (t >= 0x64) { ok = 1; goto lok; }
-    if (t != 0) { if (func_0206f204(r6, t) != 0) goto lone; }
+    if (t != 0) { if (UnitActor_TestPercentChance(r6, t) != 0) goto lone; }
     ok = 0;
     goto lok;
 lone:
@@ -428,7 +428,7 @@ l18ac:
     g = b->g;
     if ((*(u32 *)(g + 0xc930) & 0x40000000) == 0) {
         if (b->fl.f5 == 0 && r5 == 0 && b->fl.f1 != 0) {
-            if (func_020ebfb4(g + 0x94 + 0xc400, b->o1, r6, b->id, *(u32 *)(r11 + r7), r8->f0 & ~0x1000, h, r4) != 0)
+            if (BattleScript_CallEntryFunctionWithArguments(g + 0x94 + 0xc400, b->o1, r6, b->id, *(u32 *)(r11 + r7), r8->f0 & ~0x1000, h, r4) != 0)
                 G32(0xc930) |= 8;
         }
     }

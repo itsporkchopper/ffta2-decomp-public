@@ -115,7 +115,7 @@ extern void func_020d0f0c(s32 a, s32 b);
 extern WorldMapEffectSlotAccess *WorldMap_AllocateEffectSlot(void);
 extern void WorldMap_BlitNodeImages(void *obj, void *dst, u32 w, s32 start, s32 end, void *buf);
 extern void *UiTexture_CreateFromPixelBuffer(void *a, void *b, const char *c, s32 d);
-extern void func_020a3828(void *a, void *b, s32 c);
+extern void UiTexture_AddPaletteFromMemory(void *a, void *b, s32 c);
 extern s32 UiResource_AreLoadsComplete(void);
 extern s32 func_020d3a5c(void);
 extern s32 func_020b28f0(s32 a);
@@ -202,7 +202,7 @@ void WorldMap_LoadAreaMap(YieldCallbackAccess *yieldContext)
     WorldMap_BlitNodeImages(yieldContext, pixels, textureDescriptor.b, start, end, buf);
     h2 = img->paletteByteOffset;
     areaTextureResource = UiTexture_CreateFromPixelBuffer(&textureDescriptor, pixels, gWorldMapAreaTextureKey, 1);
-    func_020a3828(areaTextureResource, pixels + h2, img->w6);
+    UiTexture_AddPaletteFromMemory(areaTextureResource, pixels + h2, img->w6);
     texture_wait:
     if (UiResource_AreLoadsComplete() == 0) {
         yieldContext->yieldCallback(1);

@@ -78,7 +78,7 @@ extern const u8 gBattleSpaScriptPathFmt[];
 extern const u8 data_0211c930[];
 extern void BattleScript_DispatchNative(void);
 extern u16 func_02048f74(u32 a, u32 b, u32 c, u32 d);
-extern u32 func_02062ab4(void *g, u8 *h, u32 a, u16 b, u16 c, u8 d, s32 e, Vt *v);
+extern u32 UnitActor_PrepareWeaponAnimationLayers(void *g, u8 *h, u32 a, u16 b, u16 c, u8 d, s32 e, Vt *v);
 extern void ResourceHeap_EnsureAllocatedRegion(void);
 extern s32 func_0207c448(S *s);
 extern void func_0207c194(S *s, void *l);
@@ -176,7 +176,7 @@ afterstr:
         } else {
             u32 r10 = s->b35 == 1;
             u16 cc = func_0207c0d0(s);
-            o->h4 = func_02062ab4((u8 *)a0 + 0x1b8 + 0x9c00, hh, s->h2e, r9, cc, (u8)o->h6, r10, a0->vt);
+            o->h4 = UnitActor_PrepareWeaponAnimationLayers((u8 *)a0 + 0x1b8 + 0x9c00, hh, s->h2e, r9, cc, (u8)o->h6, r10, a0->vt);
         }
         if (r->f16) {
             ResourceHeap_EnsureAllocatedRegion();

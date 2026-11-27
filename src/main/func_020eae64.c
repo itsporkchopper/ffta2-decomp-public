@@ -79,7 +79,7 @@ extern s32 Scene_GetCurrentId(void);
 extern s32 SystemData_GetTable(s32 a);
 extern void SubOam_ClearRange(s32 a, s32 b);
 extern void MenuGraphics_DrawSubSprites(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h);
-extern void func_020ea9b0(u32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
+extern void MenuGraphics_DrawSubDecimalDigits(u32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
 extern s32 UnitRoster_CountUnits(void);
 extern s32 func_020f638c(void);
 extern s32 func_020e8900(s32 a);
@@ -242,15 +242,15 @@ c1:
             }
 
             t1 = *(u16 *)(func_020bd270() + 0x25e0);
-            func_020ea9b0(t1, P[0x2a / 2], P[0x2c / 2], P[0x2e / 2], 4, 0, 5);
+            MenuGraphics_DrawSubDecimalDigits(t1, P[0x2a / 2], P[0x2c / 2], P[0x2e / 2], 4, 0, 5);
             t2 = *(u32 *)(SV() + 0x5dc);
-            func_020ea9b0(t2, P[0x30 / 2], P[0x32 / 2], P[0x34 / 2], 8, 0, 6);
+            MenuGraphics_DrawSubDecimalDigits(t2, P[0x30 / 2], P[0x32 / 2], P[0x34 / 2], 8, 0, 6);
             nb = UnitRoster_CountUnits();
             m = func_020f638c();
             xo = 0;
             yo = 0;
-            func_020ea9b0(nb, P[0x36 / 2], P[0x38 / 2], P[0x3a / 2], 2, 0, -1);
-            func_020ea9b0(m, P[0x3c / 2], P[0x3e / 2], P[0x40 / 2], 2, 0, 7);
+            MenuGraphics_DrawSubDecimalDigits(nb, P[0x36 / 2], P[0x38 / 2], P[0x3a / 2], 2, 0, -1);
+            MenuGraphics_DrawSubDecimalDigits(m, P[0x3c / 2], P[0x3e / 2], P[0x40 / 2], 2, 0, 7);
             i = 0;
             goto c3;
         b3:
@@ -274,14 +274,14 @@ c1:
             i++;
         c4:
             if ((u32)i < 0x14) goto b4;
-            func_020ea9b0(m, P[0x42 / 2], P[0x44 / 2], P[0x46 / 2], 2, 0, -1);
-            func_020ea9b0(func_020f6290(), P[0x48 / 2], P[0x4a / 2], P[0x4c / 2], 3, 0, -1);
+            MenuGraphics_DrawSubDecimalDigits(m, P[0x42 / 2], P[0x44 / 2], P[0x46 / 2], 2, 0, -1);
+            MenuGraphics_DrawSubDecimalDigits(func_020f6290(), P[0x48 / 2], P[0x4a / 2], P[0x4c / 2], 3, 0, -1);
             n = func_020f61ec();
             if ((u32)n >= 0x12c) {
                 n = 0x12c;
                 MenuGraphics_DrawSubSprites(-1, data_021319bc.f0c + 0xd0, 0x8a, 0x60, 0, 0, -1, 0);
             }
-            func_020ea9b0(n, P[0x4e / 2], P[0x50 / 2], P[0x52 / 2], 3, 0, -1);
+            MenuGraphics_DrawSubDecimalDigits(n, P[0x4e / 2], P[0x50 / 2], P[0x52 / 2], 3, 0, -1);
             n = SV()[0x5e8];
             if (n != 0 && cnt != n) {
                 MI_CpuFill8(&q, 0, 0x28);

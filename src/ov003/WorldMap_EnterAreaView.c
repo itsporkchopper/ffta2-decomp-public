@@ -82,7 +82,7 @@ extern s32 UiObj_Create(s32, s32, void *, s32);
 extern void UiObj_ShowTree(s32);
 extern void WorldMap_HandleAreaLabelMessage(void);
 extern void WorldMap_BlendPalette(u16 *, u16 *, u16 *, u32, int);
-extern void func_020a3884(void *, u32, void *, u32);
+extern void UiTexture_ReplacePaletteFromMemory(void *, u32, void *, u32);
 extern void WorldMap_ReleaseListedEffects(void);
 
 void WorldMap_EnterAreaView(YieldCallbackAccess *self, s32 animate, WorldMapPointAccess *positions, s32 nodeIndex)
@@ -182,9 +182,9 @@ kc:
     WorldMap_BlendPalette(gWorldMap->c4, gWorldMap->c8, (u16 *)gWorldMap, i, 0x40);
     WorldMap_BlendPalette(gWorldMap->c0, gWorldMap->c8, (u16 *)gWorldMap + 0x20, i, 0x40);
     WorldMap_BlendPalette(gWorldMap->cc, gWorldMap->d0, (u16 *)gWorldMap + 0x40, i, 0x40);
-    func_020a3884(gWorldMap->f178, gWorldMap->bfd, gWorldMap, 0x40);
-    func_020a3884(gWorldMap->f178, gWorldMap->bfc, (u16 *)gWorldMap + 0x20, 0x40);
-    func_020a3884(gWorldMap->f184, gWorldMap->bff, (u16 *)gWorldMap + 0x40, 0x40);
+    UiTexture_ReplacePaletteFromMemory(gWorldMap->f178, gWorldMap->bfd, gWorldMap, 0x40);
+    UiTexture_ReplacePaletteFromMemory(gWorldMap->f178, gWorldMap->bfc, (u16 *)gWorldMap + 0x20, 0x40);
+    UiTexture_ReplacePaletteFromMemory(gWorldMap->f184, gWorldMap->bff, (u16 *)gWorldMap + 0x40, 0x40);
     if (animate != 0) self->yieldCallback(1);
     i += 8;
 cond:

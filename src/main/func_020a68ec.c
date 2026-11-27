@@ -6,7 +6,7 @@ typedef struct { u8 p[0x1b8]; s32 f1b8; } G;
 extern G data_02130510;
 extern char abs_04001050[];
 extern u32 Oam_PackShapeAndSize(u32 a, u32 b);
-extern void func_020a64fc(Out *o);
+extern void MenuGraphics_AppendSubOamEntry(Out *o);
 extern void G2x_SetBlendAlpha_(s32 a, s32 b, s32 c, s32 d, s32 e);
 #pragma opt_lifetimes off
 void func_020a68ec(Grp *g, s32 x0, s32 y0, s32 fl0, u8 a)
@@ -31,7 +31,7 @@ void func_020a68ec(Grp *g, s32 x0, s32 y0, s32 fl0, u8 a)
         o.h = ((fl << 10) | fe) | (fd << 12);
     }
     m = 0;
-    func_020a64fc(&o);
+    MenuGraphics_AppendSubOamEntry(&o);
     {
         u32 fd = e->fd;
         u32 D = ((u32)((e->x + x + kk) << 23)) >> 7;
@@ -39,7 +39,7 @@ void func_020a68ec(Grp *g, s32 x0, s32 y0, s32 fl0, u8 a)
         o.w = (((e->y + y - kk) & 0xff) | 0x400 | 0xa000000) | v5 | D | 0x300;
         o.h = (fd << 12) | ((fl << 10) | fe);
     }
-    func_020a64fc(&o);
+    MenuGraphics_AppendSubOamEntry(&o);
     if (y != 0x7c) m = 1;
     {
         u32 fd = e->fd;
@@ -52,7 +52,7 @@ void func_020a68ec(Grp *g, s32 x0, s32 y0, s32 fl0, u8 a)
         o.w = W;
         o.h = B | (fd << 12);
     }
-    func_020a64fc(&o);
+    MenuGraphics_AppendSubOamEntry(&o);
     {
         u32 fd = e->fd;
         u32 fe = e->fe;
@@ -61,6 +61,6 @@ void func_020a68ec(Grp *g, s32 x0, s32 y0, s32 fl0, u8 a)
         o.w = W;
         o.h = (fd << 12) | ((fl << 10) | fe);
     }
-    func_020a64fc(&o);
+    MenuGraphics_AppendSubOamEntry(&o);
     G2x_SetBlendAlpha_((s32)abs_04001050, 0, 1, a, 0x10 - a);
 }

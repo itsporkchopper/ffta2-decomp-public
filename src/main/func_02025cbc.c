@@ -49,7 +49,7 @@ extern struct {
     u8 pad[0x80];
     u32 w80;
 } data_0211bedc;
-extern void func_0209083c(void);
+extern void Map_PauseAllTextureAnimations(void);
 extern u32 EfxCommon_CreateInstance(u32, void *, u32, u32);
 extern void func_020217f8(u32, u8, u8);
 extern u32 Efx_GetHandleStatus(u32);
@@ -64,7 +64,7 @@ u32 func_02025cbc(M *m)
     s32 i;
     E *e;
 
-    func_0209083c();
+    Map_PauseAllTextureAnimations();
     if (m->b3 != 0) {
         i = 0;
         goto c0;

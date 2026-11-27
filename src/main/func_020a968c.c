@@ -10,7 +10,7 @@ extern void SubBgChar_FreeTiles(s32, u32);
 extern void Mem_FreeThunk(s32);
 extern void MenuGraphics_ReleaseSubObjPalette(void *, s32);
 extern void MenuGraphics_ReleaseSprites(void *, s32);
-extern void func_020a9250(void);
+extern void MenuGraphics_ClearSubResourcePositionLoad(void);
 void func_020a968c(void)
 {
     s32 v;
@@ -32,5 +32,5 @@ void func_020a968c(void)
     MenuGraphics_ReleaseSubObjPalette(data_02130dc8, 1);
     MenuGraphics_ReleaseSprites(data_02130da0, 1);
     MenuGraphics_ReleaseSprites(data_02130d78, 1);
-    func_020a9250();
+    MenuGraphics_ClearSubResourcePositionLoad();
 }

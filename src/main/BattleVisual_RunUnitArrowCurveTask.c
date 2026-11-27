@@ -12,8 +12,8 @@ extern ArrowTargetLinkAccess *func_0207b998(void *a);
 extern void func_020ed700(u32 a, u32 b, void *c, u32 d);
 extern void Battle_ClearArrowCardInstances(void);
 extern V3 Curve_EvaluatePointF32(void *buf, u32 a, float t);
-extern void func_0206dc48(s32 a, s32 b, s32 c, u32 d, u32 e, u32 f);
-extern void func_0206dc98(u32 a);
+extern void Battle_AppendProjectedArrowCard(s32 a, s32 b, s32 c, u32 d, u32 e, u32 f);
+extern void Battle_DecayArrowCardsRepeated(u32 a);
 extern u32 Unit_GetProperty(u32 a, u32 b);
 extern s32 BattleVisual_PresentUnitActionStep(UnitArrowVisualStateAccess *p, u32 id, u32 b, u32 c);
 
@@ -38,10 +38,10 @@ body:
         curveX = 100.0f * curveWorkspace.v.x;
         curveY = 100.0f * curveWorkspace.v.y;
         curveZ = 100.0f * curveWorkspace.v.z;
-        func_0206dc48((s16)curveX, (s16)curveY, (s16)curveZ, 0x1f, cnt, 0);
+        Battle_AppendProjectedArrowCard((s16)curveX, (s16)curveY, (s16)curveZ, 0x1f, cnt, 0);
         task->yield(1);
         cnt = cnt - 0xfff;
-        func_0206dc98(7);
+        Battle_DecayArrowCardsRepeated(7);
         t = t + curveWorkspace.buf.step;
     }
 cond:

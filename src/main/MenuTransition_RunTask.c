@@ -25,7 +25,7 @@ extern void func_02101304(void);
 extern void func_0210137c(void);
 extern void Bg_ConfigureSubLayout(s32);
 extern void func_020ab9d0(void);
-extern void func_020ab9e0(void);
+extern void MenuTransition_RestoreMenuAfterUnitView(void);
 extern void func_020aba4c(void);
 extern void MenuTransition_RestoreMenuAfterItemView(void);
 extern void func_020abad0(void);
@@ -69,7 +69,7 @@ c3:
         WAIT_Z(ItemInfo_IsReady);
         break;
     case 1:
-        func_020ab9e0();
+        MenuTransition_RestoreMenuAfterUnitView();
         WAIT_Z(func_020abb44);
         break;
     case 2:

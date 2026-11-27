@@ -25,7 +25,7 @@ typedef struct {
     void *f1bc;
 } G;
 extern G *gMapControl;
-extern s32 func_0208e6cc(void);
+extern s32 Map_StepResourceLoadState(void);
 extern s32 Map_IsViewMoving(void);
 extern void MapView_UpdateMove(void *, s16 *, s16 *);
 extern void MapView_SetPosition(void *, s32, s32);
@@ -43,7 +43,7 @@ void func_0208f29c(void)
 {
     if (gMapControl == 0) return;
     if (gMapControl->f0 < 0x10) {
-        while (func_0208e6cc() == 0) {}
+        while (Map_StepResourceLoadState() == 0) {}
     }
     switch (gMapControl->f0) {
     case 0x10: {

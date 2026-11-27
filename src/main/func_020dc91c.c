@@ -15,7 +15,7 @@ extern const u8 data_0211df10[];
 
 extern void func_020e5d14(void *o, s32 v);
 extern void UiSequence_SetCommands(void *o, const void *p, s32 n);
-extern void func_020e5354(void *o);
+extern void UiWindow_OpenRequest(void *o);
 extern P *UiElement_FindById(void *p, s32 v);
 
 void func_020dc91c(O *o)
@@ -24,7 +24,7 @@ void func_020dc91c(O *o)
 
     func_020e5d14(o, 0);
     UiSequence_SetCommands(o, data_0211df10, 4);
-    func_020e5354(o);
+    UiWindow_OpenRequest(o);
     switch (o->fac) {
     case 0:
         p = UiElement_FindById(o->f24, 0);

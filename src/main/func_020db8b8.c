@@ -13,7 +13,7 @@ typedef struct { u8 pad[0xd0]; s32 fd0; } O;
 extern void MI_CpuFill8(void *, s32, s32);
 extern void Text_SetPrimaryArgument(s32);
 extern s32 UiWindow_CreateMessageRequest(L *);
-extern void func_020e5354(void);
+extern void UiWindow_OpenRequest(void);
 extern void Sound_PlayMenuEffect(s32);
 extern void func_020dafbc(s32);
 
@@ -43,7 +43,7 @@ void func_020db8b8(O *o, s32 a, s32 flag)
     l.a3 = 1;
     l.a0 = 1;
     o->fd0 = UiWindow_CreateMessageRequest(&l);
-    func_020e5354();
+    UiWindow_OpenRequest();
     Sound_PlayMenuEffect(1);
     func_020dafbc(1);
 }

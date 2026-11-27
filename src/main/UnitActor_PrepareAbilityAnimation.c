@@ -2,7 +2,7 @@
 typedef struct { u8 pad[2]; u16 h2; } K;
 typedef struct { u8 pad[0xc]; void (*cb)(s32); } V;
 extern K *AbilityEntry_GetData(s32 k);
-extern u32 func_020624e4(u8 *o, s32 op, u32 id, s32 mode, u16 *a, u16 *b);
+extern u32 UnitActor_ResolveActionAnimation(u8 *o, s32 op, u32 id, s32 mode, u16 *a, u16 *b);
 extern u8 *UnitActor_GetUnit(u8 *o);
 extern u32 Unit_ResolveSpriteResource(u8 *o, s32 x);
 extern void UnitActor_PreloadAnimation(u32 a, u8 *o, u32 r, s32 z);
@@ -18,7 +18,7 @@ u32 UnitActor_PrepareAbilityAnimation(u32 a, u8 *o, u32 id, s32 k, s32 unused, s
     if (k == 0) return 0xff;
     kk = AbilityEntry_GetData(k);
     if (kk == 0) return 0xff;
-    r = func_020624e4(o, kk->h2, id, 1, &he, &hc);
+    r = UnitActor_ResolveActionAnimation(o, kk->h2, id, 1, &he, &hc);
     if (r == 0xff) return 0xff;
     if ((u16)(Unit_ResolveSpriteResource(UnitActor_GetUnit(o), 0) + 0xff86) <= 1) {
         if (r == 0x36) r = 7;

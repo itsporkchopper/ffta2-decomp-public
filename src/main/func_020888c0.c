@@ -4,7 +4,7 @@ typedef struct { u8 pad[0x60]; s32 f60; } G;
 extern G data_0212ee2c;
 extern s32 Scene_GetSubmode(void);
 extern s32 UiResource_AreLoadsComplete(void);
-extern void func_020dffe4(s32 a);
+extern void UiWindow_UpdateSharedImageTextureBindings(s32 a);
 
 s32 func_020888c0(void)
 {
@@ -18,6 +18,6 @@ s32 func_020888c0(void)
     if (UiResource_AreLoadsComplete() == 0) {
         return 0;
     }
-    func_020dffe4(1);
+    UiWindow_UpdateSharedImageTextureBindings(1);
     return 1;
 }

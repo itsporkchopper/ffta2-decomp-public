@@ -1,6 +1,6 @@
 #include "types.h"
 extern u8 *Battle_GetContext(void);
-extern s32 func_0206f140(s32 a);
+extern s32 Battle_GetMaxScriptProgramFileSize(s32 a);
 extern void *Mem_AllocHeap6(void *a);
 extern void MI_CpuCopy8(void *a, void *b, s32 c);
 extern void Mem_Free(void *p);
@@ -15,7 +15,7 @@ void Battle_OnAtProcessLoaded(O *request, s32 task)
 {
     u8 *battleContext = request->battleContext;
     void *programData, *vmSizeBytes;
-    programData = Mem_AllocHeap6((void *)func_0206f140(task));
+    programData = Mem_AllocHeap6((void *)Battle_GetMaxScriptProgramFileSize(task));
     MI_CpuCopy8(request->data, programData, request->fileSize);
     Mem_Free(request->data);
     request->data = 0;

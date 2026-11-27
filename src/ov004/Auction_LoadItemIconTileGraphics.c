@@ -18,7 +18,7 @@ extern s32 func_020e8a70(s32);
 extern u8 *Mem_AllocFromHeap(s32, s32, s32, s32);
 extern s32 ItemIcon_StartTextureRead(void *, u32);
 extern s32 ItemIcon_PollLoads(void);
-extern void func_02085c0c(void *, void *, s32, s32, s32, s32, s32);
+extern void Graphics_ConvertIndexedImageToTiles(void *, void *, s32, s32, s32, s32, s32);
 extern void memcpy(void *, void *, s32);
 extern void Mem_Free(void *);
 extern u8 *data_ov004_0213e0c8_p;
@@ -49,7 +49,7 @@ w:
             goto w;
         }
         ((*(u8 **)(gAuction + 8)) + iconIndex)[0x8d98] = paletteIndex + 0xd;
-        func_02085c0c(stagingBuffer + iconIndex * 0x80, iconPixels, 0, 3, 0x10, 0x10, 0);
+        Graphics_ConvertIndexedImageToTiles(stagingBuffer + iconIndex * 0x80, iconPixels, 0, 3, 0x10, 0x10, 0);
         iconIndex++;
         inputIndex++;
     }

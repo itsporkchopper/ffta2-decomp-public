@@ -43,7 +43,7 @@ extern s32 AudioStream_GetVolumePercent(void);
 extern void AudioStream_RequestDrain(void);
 extern s32 AudioStream_IsDrainComplete(void);
 extern void AudioStream_Stop(void);
-extern void func_020e55f8(void *o);
+extern void UiSequence_ProcessCommands(void *o);
 extern void func_020bc9d0(void);
 extern u32 Stub_ReturnZero(void *o, s32 v);
 
@@ -87,7 +87,7 @@ u32 func_020dcb84(O *o, Msg *m)
             AudioStream_Stop();
             o->b = 0;
         }
-        func_020e55f8(o);
+        UiSequence_ProcessCommands(o);
         break;
     case 2:
         if (o->fb0 != 0) {

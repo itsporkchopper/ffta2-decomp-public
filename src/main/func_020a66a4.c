@@ -7,7 +7,7 @@ extern G data_02130510;
 extern u32 Oam_PackShapeAndSize(u32 a, u32 b);
 extern s32 ObjShapeSize_GetWidth(u32 v);
 extern s32 ObjShapeSize_GetHeight(u32 v);
-extern void func_020a64fc(Out *o);
+extern void MenuGraphics_AppendSubOamEntry(Out *o);
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
 void func_020a66a4(Grp *g, s32 x, s32 y, s32 fl)
@@ -44,7 +44,7 @@ body:
         u32 C = (x + (e->x - (r7 >> 1))) << 23;
         o.w = v6 | ((Y & 0xff) | (fl << 25)) | (C >> 7) | 0x300;
         o.h = B | (fd << 12);
-        func_020a64fc(&o);
+        MenuGraphics_AppendSubOamEntry(&o);
     }
     i++;
 cond:

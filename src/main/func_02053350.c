@@ -15,7 +15,7 @@ typedef struct { s16 x0, y0, x1, y1; } R;
 extern G gObjManager;
 extern R data_021299f4[];
 extern s32 func_0204fa24(Obj *o);
-extern s32 func_02050074(Obj *o);
+extern s32 Obj_UpdateFramedWindow(Obj *o);
 extern s32 func_02050fd8(Obj *o);
 extern void Obj_DestroyById(s32 *p);
 void func_02053350(void)
@@ -46,7 +46,7 @@ body:
         dx = -2;
         dy = -1;
         if (o->f388 == 0) flag = 1;
-        if (func_02050074(o) != 0) {
+        if (Obj_UpdateFramedWindow(o) != 0) {
             Obj_DestroyById((s32 *)((u8 *)o + 8));
             flag = 0;
         }

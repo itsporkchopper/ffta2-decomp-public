@@ -25,7 +25,7 @@ extern const char gWeatherBinFileNameFmt[];
 extern const char gBackdropBinFileNameFmt[];
 extern s32 func_020d3d18(void);
 extern void OS_SPrintf(u8 *, const char *);
-extern void *func_020d3d48(u8 *);
+extern void *Map_QueueBackgroundReadByName(u8 *);
 extern s32 Map_PollPendingFileLoadsComplete(void);
 extern s32 func_020d4a44(G *);
 extern void func_020d3e28(G *);
@@ -55,7 +55,7 @@ void func_020d5d08(void)
         if (ent->h2 != 0xffff) {
             if (g->p80 == 0) {
                 OS_SPrintf(buf, gWeatherBinFileNameFmt);
-                data_021315e4->p80 = func_020d3d48(buf);
+                data_021315e4->p80 = Map_QueueBackgroundReadByName(buf);
             }
             g = data_021315e4;
             if (g->p80 != 0) {
@@ -67,7 +67,7 @@ void func_020d5d08(void)
         if (ent->h4 != 0xffff) {
             if (g->p84 == 0) {
                 OS_SPrintf(buf, gBackdropBinFileNameFmt);
-                data_021315e4->p84 = func_020d3d48(buf);
+                data_021315e4->p84 = Map_QueueBackgroundReadByName(buf);
             }
             g = data_021315e4;
             if (g->p84 != 0) {

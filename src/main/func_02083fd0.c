@@ -4,7 +4,7 @@ extern s32 Scene_GetCurrentId(void);
 extern s32 Scene_GetSubmode(void);
 extern void func_020a4c2c();
 extern void func_02053350(void);
-extern void func_0204bf04(void);
+extern void TextObject_UpdateListRevealTimers(void);
 extern void func_020aa33c(void);
 extern void func_020e66c4(void);
 void func_02083fd0(void)
@@ -14,17 +14,17 @@ void func_02083fd0(void)
     default:
         func_020a4c2c(0);
         func_02053350();
-        func_0204bf04();
+        TextObject_UpdateListRevealTimers();
         break;
     case 3:
         func_020a4c2c(0);
         func_02053350();
-        func_0204bf04();
+        TextObject_UpdateListRevealTimers();
         break;
     case 2:
         func_020a4c2c(0);
         func_02053350();
-        func_0204bf04();
+        TextObject_UpdateListRevealTimers();
         switch (Scene_GetSubmode()) {
         case 0:
             func_020aa33c();
@@ -37,7 +37,7 @@ void func_02083fd0(void)
     case 4: case 5: case 6: case 7: case 8: case 9: case 10:
         func_020a4c2c(0);
         func_02053350();
-        func_0204bf04();
+        TextObject_UpdateListRevealTimers();
         break;
     }
 }

@@ -19,7 +19,7 @@ extern void Mem_Free(void *);
 extern E *Mem_AllocFromHeap(u32, u32, u32, u32);
 extern u32 UiTexture_ResolveHardwareFormat(O *);
 extern u32 UiTexture_GetWidthExponent(O *);
-extern u32 func_020a30d8(O *);
+extern u32 UiTexture_GetHeightExponent(O *);
 extern u32 UiTexture_GetPaletteBankByteSize(O *);
 extern s32 UiTexture_GetPixelDataSize(O *);
 extern void UiTexture_ReleasePixelAddress(O *, u32);
@@ -97,7 +97,7 @@ void func_020a3250(O *o, E *src, u32 k) {
         o->f40 = (u32)o->f34 + UiTexture_GetPixelDataSize(o);
     }
     o->f10 = UiTexture_GetWidthExponent(o);
-    o->f11 = func_020a30d8(o);
+    o->f11 = UiTexture_GetHeightExponent(o);
     o->f12 = UiTexture_GetPaletteBankByteSize(o);
     sz = UiTexture_GetPixelDataSize(o);
     UiTexture_ReleasePixelAddress(o, k);

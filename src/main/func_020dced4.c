@@ -18,7 +18,7 @@ extern G1 gUiWindows;
 extern void *ResourceLoad_Start(const void *a, s32 b, void *c);
 extern void ResourceLoad_RequestDestroy(void *p);
 extern void UiWindow_ResetRequestState(void *o);
-extern void func_020e55f8(void *o);
+extern void UiSequence_ProcessCommands(void *o);
 extern void func_020dcd3c(void *o);
 extern u32 Stub_ReturnZero(void *o, s32 v);
 
@@ -36,7 +36,7 @@ u32 func_020dced4(O *o, Msg *m)
         o->bac = 1;
         break;
     case 8:
-        func_020e55f8(o);
+        UiSequence_ProcessCommands(o);
         break;
     case 4:
         o->bac = 3;

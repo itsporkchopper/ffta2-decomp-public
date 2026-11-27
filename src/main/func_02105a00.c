@@ -86,7 +86,7 @@ extern void MenuWidget_CopyListSelectionSnapshot(s32, void *);
 extern s32 ItemSelect_TryConsumeResult(s32, void *);
 extern s32 func_ov007_0213608c(s32, void *);
 extern s32 MenuWidget_DestroyIfClosed(s32);
-extern s32 func_0210cd40(s32);
+extern s32 ItemSelect_PollAndDestroyClosedWindow(s32);
 extern s32 MenuWidget_DestroyObjectWhenClosed(s32);
 extern s32 func_ov007_0213db68(s32);
 extern void func_ov007_0213db9c(s32, s32);
@@ -94,7 +94,7 @@ extern void func_ov007_0213dbe4(s32, void *);
 extern void func_ov007_02141d7c(s32);
 extern void func_0208a49c(s32, s32, s32, s32);
 extern s32 func_ov007_0213da58(s32);
-extern s32 func_02105194(S *);
+extern s32 MenuWidget_StepCompositeListSelection(S *);
 extern void MenuWidget_ReconfigureCompositeMenu(s32, s32, u32, void *);
 extern void Sound_PlayMenuEffect(s32);
 extern s32 func_02105844(S *);
@@ -203,7 +203,7 @@ s32 func_02105a00(S *s)
                 return 3;
             }
         case 1:
-            s->f98 = func_0210cd40(s->f98);
+            s->f98 = ItemSelect_PollAndDestroyClosedWindow(s->f98);
             if (s->f98 != 0) break;
             return 3;
         case 2:
@@ -254,7 +254,7 @@ s32 func_02105a00(S *s)
                 return 0xb;
             }
             if (func_ov007_0213da58(s->f9c) == 0) break;
-            r4 = func_02105194(s);
+            r4 = MenuWidget_StepCompositeListSelection(s);
             if (r4 == -1) break;
             func_ov007_0213dbe4(s->f9c, &buf);
             func_ov007_0213db9c(s->f9c, 0);

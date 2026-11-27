@@ -3,7 +3,7 @@
 #define TEXP(f, a, s, t) ((a >> 3) | (f << 26) | (s << 20) | (t << 23) | 0x20000000)
 #define R(a) (*(vu32 *)(a))
 
-extern u32 *func_02053b38(void);
+extern u32 *Obj_GetChoiceIndicatorDrawInfo(void);
 extern u8 *UiTexture_FindByName(const void *p);
 extern u32 UiTexture_GetPaletteAddress(u8 *t, s32 z);
 extern void Obj_DrawWindowFrame(void *o, s32 a);
@@ -78,7 +78,7 @@ void func_020525e8(u8 *o)
     s32 st;
     u32 *P;
 
-    P = func_02053b38();
+    P = Obj_GetChoiceIndicatorDrawInfo();
     st = 0;
     if (*(s32 *)(o + 0x67c) == 1) {
         u32 t6;

@@ -7,12 +7,12 @@ typedef struct {
     s32 f1f8;
 } G;
 extern G *gEfxCurrentInstance;
-extern void func_02039f58(void *, void *);
+extern void EfxSequence_ReleaseCommandsExceptEntry(void *, void *);
 
 void func_0203a008(void *a, C *b, s32 c) {
     if (a == 0 || b == 0) return;
     if (c < 2) {
-        func_02039f58(a, b);
+        EfxSequence_ReleaseCommandsExceptEntry(a, b);
         return;
     }
     gEfxCurrentInstance->b2 = 1;

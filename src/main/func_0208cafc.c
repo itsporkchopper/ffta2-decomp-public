@@ -3,7 +3,7 @@
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
 
-extern void func_0208c688(void *, void *);
+extern void Map_BuildLayerRenderState(void *, void *);
 extern void func_0208c6f4(void *, void *, s32);
 extern void func_0208c7f4(void *, void *, u32);
 extern BOOL Map_IntersectsViewportRectangle(void *, void *);
@@ -76,7 +76,7 @@ s32 func_0208cafc(O *a)
     hb = A_.h;
     vb = A_.v;
     if (e == 0 || tabB == 0 || tabC == 0) return 0;
-    func_0208c688(&X_, a);
+    Map_BuildLayerRenderState(&X_, a);
     n = X_.f30;
     { u32 v2 = a->flag ? 0x8000 : 0; u32 v1 = (a->fac << 4) | 0xc0; *(vu32 *)0x40004a4 = (v2 | v1) | 0x1f0000 | 0x1000000; }
     prev = 0;

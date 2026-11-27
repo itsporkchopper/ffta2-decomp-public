@@ -58,7 +58,7 @@ extern s32 EventScript_GetSceneTransitionState(void);
 extern s32 func_020907c0(u32);
 extern s32 SystemData_PollLoads(void);
 extern s32 func_02088a04(void);
-extern s32 func_02088a1c(void);
+extern s32 EventScript_PollSceneResourceLoads(void);
 extern void func_020887f8(void);
 extern s32 func_020888c0(void);
 extern u32 UiLayout_Load(const char *, s32);
@@ -250,7 +250,7 @@ void EventScript_UpdateTask(A *a)
             if (func_02088a04() != 0) t->fc = 1;
             return;
         case 1:
-            if (func_02088a1c() == 0) return;
+            if (EventScript_PollSceneResourceLoads() == 0) return;
             func_020887f8();
             t->fc = 2;
             return;

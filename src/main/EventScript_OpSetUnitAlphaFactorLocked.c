@@ -1,0 +1,7 @@
+#include "types.h"
+extern void *Unit_ResolveSelector(s32 a);
+extern void EventScript_SetUnitAlphaFactorLocked(void *p, s32 f);
+s32 EventScript_OpSetUnitAlphaFactorLocked(u8 *self, u8 *cmd) {
+    EventScript_SetUnitAlphaFactorLocked(Unit_ResolveSelector(cmd[2]), cmd[3] != 0);
+    return 0x10;
+}

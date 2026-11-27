@@ -1,0 +1,48 @@
+#include "types.h"
+typedef struct { u8 *p; u8 f4; } G;
+extern G gBattleControl;
+extern u8 *Battle_GetContext(void);
+extern void func_020c2e84(void);
+extern void Mem_Free(void *p);
+extern void SpriteFrame_FreeRuntimeAndClear(void);
+extern void func_0207270c(u32 a);
+extern void *ScriptVm_Destroy(void);
+extern void UnitActorManager_ReleaseActorsAndFrames(void *p);
+extern void SpriteAnim_FreeManager(void *p);
+extern void SpriteResource_FreeCache(void *p);
+extern void func_020924d0(void);
+extern void BattleCalc_Release(void *p);
+extern void func_0206ef60(void);
+extern void func_0206ed84(void);
+extern void Battle_ClearArrowFrameAndInstances(void);
+#define F(o) (*(u32 *)(gBattleControl.p + (o)))
+void Battle_DestroyContext(void)
+{
+    func_020c2e84();
+    if (gBattleControl.p != 0) {
+        if (F(0xc940) != 0) {
+            Mem_Free((void *)*(u32 *)(Battle_GetContext() + 0xc940));
+            *(u32 *)(Battle_GetContext() + 0xc940) = 0;
+        }
+        if (F(0xc920) != 0) {
+            SpriteFrame_FreeRuntimeAndClear();
+            F(0xc920) = 0;
+        }
+        func_0207270c(F(0xc91c));
+        F(0xc91c) = 0;
+        if (F(0xc910) != 0) {
+            Mem_Free(ScriptVm_Destroy());
+        }
+        UnitActorManager_ReleaseActorsAndFrames(gBattleControl.p + 0x9db8);
+        SpriteAnim_FreeManager(gBattleControl.p + 0x3dec);
+        SpriteResource_FreeCache(gBattleControl.p);
+        func_020924d0();
+        BattleCalc_Release(gBattleControl.p + 0xc46c);
+        func_0206ef60();
+        func_0206ed84();
+        Battle_ClearArrowFrameAndInstances();
+        Mem_Free(gBattleControl.p);
+    }
+    gBattleControl.p = 0;
+    gBattleControl.f4 = 0;
+}

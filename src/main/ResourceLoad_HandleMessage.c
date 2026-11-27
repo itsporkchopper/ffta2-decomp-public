@@ -32,12 +32,12 @@ extern void Sound_RequestCommonBanks(u32);
 extern void ItemIcon_StartBankLoad(u32, u32);
 extern s32 ItemIcon_GetPaletteData();
 extern void ItemIcon_StartPaletteLoad(u32);
-extern u32 func_0206d710(u32, u32, u32, u32);
+extern u32 Battle_CloneUnitWithActor(u32, u32, u32, u32);
 extern u16 *UnitActor_GetRenderInstanceByUnit(u32);
-extern void func_0206d758(u32, void *);
+extern void UnitActor_SetPositionCallbackByUnit(u32, void *);
 extern void func_020a3a70(void);
 extern s32 func_020cbab8(void);
-extern void func_020cb968(u32, u32);
+extern void ResourceLoad_BeginEntryDataPairLoads(u32, u32);
 extern s32 UiResource_CopyTextureNamePointers(u32, void *, s32);
 extern u32 ResourceLoad_StartReferencedTextures(u32, void *);
 extern void UiObj_SetRect(void *, s32, s32, u32, u32);
@@ -343,13 +343,13 @@ s32 ResourceLoad_HandleMessage(ResourceLoadGroupView *groupObject, u32 *messageW
             case 12: {
                 S12 *s = (S12 *)q->f4;
                 x8 = s->f0;
-                q->f8 = func_0206d710(x8, s->h4, s->lo, s->b6);
+                q->f8 = Battle_CloneUnitWithActor(x8, s->h4, s->lo, s->b6);
                 if (s->hi == 1) {
                     u16 *h = UnitActor_GetRenderInstanceByUnit(q->f8);
                     h[0x10] = 0;
                     h[0x11] = 0;
                     h[0x12] = 0;
-                    func_0206d758(q->f8, func_020e3a70);
+                    UnitActor_SetPositionCallbackByUnit(q->f8, func_020e3a70);
                 }
                 q->f4 = x8;
                 q->state = 2;
@@ -360,8 +360,8 @@ s32 ResourceLoad_HandleMessage(ResourceLoadGroupView *groupObject, u32 *messageW
                 if (func_020cbab8() != 0) {
                     q->state = 1;
                 } else {
-                    if (descriptor->b1 == 0xff) func_020cb968((u16)descriptor->f4, 7);
-                    else func_020cb968((u16)descriptor->f4, descriptor->b1);
+                    if (descriptor->b1 == 0xff) ResourceLoad_BeginEntryDataPairLoads((u16)descriptor->f4, 7);
+                    else ResourceLoad_BeginEntryDataPairLoads((u16)descriptor->f4, descriptor->b1);
                     q->state = 2;
                 }
                 q->f8 = 0;

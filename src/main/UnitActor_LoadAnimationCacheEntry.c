@@ -15,7 +15,7 @@ typedef struct { u8 pad[0x2000]; u8 pad2[0x5a4]; u32 spriteManager; } ActorManag
 extern void *UnitActor_GetUnit(ActorAnimationAccess *);
 extern u32 func_02062208(void *);
 extern u32 UnitActor_ResolveAnimationResource(ActorAnimationAccess *, u32, u32);
-extern u32 func_020582e0(ActorManagerAccess *, u32, u32, u32, u32, u32);
+extern u32 UnitActorManager_LoadProjectionAnimationCacheEntries(ActorManagerAccess *, u32, u32, u32, u32, u32);
 extern AnimationCacheEntryAccess *List_FindByKey(AnimationCacheEntryAccess *, u32);
 extern AnimationCacheEntryAccess *List_Remove(AnimationCacheEntryAccess *, AnimationCacheEntryAccess *);
 extern AnimationCacheEntryAccess *List_Prepend(AnimationCacheEntryAccess *, AnimationCacheEntryAccess *);
@@ -31,7 +31,7 @@ extern void UnitActor_PollPaletteReady(ActorManagerAccess *, ActorAnimationAcces
 extern void UnitActor_ApplyAnimationDirection(ActorAnimationAccess *, AnimationCacheEntryAccess *, u32, u32);
 extern void func_02058248(ActorAnimationAccess *, AnimationCacheEntryAccess *, u32);
 extern void UnitActorManager_BindProjectionAnimations(ActorManagerAccess *, ActorAnimationAccess *, u32, u32);
-extern AnimationCacheEntryAccess *func_02057fb0(ActorManagerAccess *, ActorAnimationAccess *);
+extern AnimationCacheEntryAccess *UnitActorManager_AcquireAnimationCacheEntry(ActorManagerAccess *, ActorAnimationAccess *);
 extern void UnitActor_RefreshAnimationPaletteOffset(ActorAnimationAccess *);
 extern u32 Unit_GetProperty(void *, u32);
 extern void UnitActor_UpdateAnimationPaletteOffset(ActorAnimationAccess *, AnimationCacheEntryAccess *);
@@ -65,7 +65,7 @@ u32 UnitActor_LoadAnimationCacheEntry(ActorManagerAccess *manager, ActorAnimatio
         actor->animationEntry = 0;
         return 1;
     }
-    projectionsReady = func_020582e0(manager, resourceId, animationId, b, p5, p8);
+    projectionsReady = UnitActorManager_LoadProjectionAnimationCacheEntries(manager, resourceId, animationId, b, p5, p8);
     if (projectionsReady == 0 && preloadMode == 0) return 0;
     cacheIndex = 0;
     goto lcond;
@@ -130,7 +130,7 @@ lnext:
     cacheIndex++;
 lcond:
     if (cacheIndex < 2) goto lbody;
-    entry = func_02057fb0(manager, actor);
+    entry = UnitActorManager_AcquireAnimationCacheEntry(manager, actor);
     if (entry == 0) return 0;
     UnitActor_RefreshAnimationPaletteOffset(actor);
     if (!bit20(actor)) {

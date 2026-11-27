@@ -4,8 +4,8 @@ typedef struct { u8 pad[0xc]; void (*f0c)(s32); } T;
 extern void func_0208338c(void);
 extern void func_020da8a0(void);
 extern void SaveData_SetByteVariable(s32, s32);
-extern void func_020cb968(s32, s32);
-extern s32 func_020cba64(void);
+extern void ResourceLoad_BeginEntryDataPairLoads(s32, s32);
+extern s32 ResourceLoad_PollEntryDataPairLoads(void);
 extern void SystemData_LoadTable(s32, s32);
 extern s32 SystemData_PollLoads(void);
 extern void func_020966f0(s32);
@@ -20,12 +20,12 @@ s32 func_020da914(T *t, s32 b)
     func_0208338c();
     func_020da8a0();
     SaveData_SetByteVariable(4, (u8)b);
-    func_020cb968(0, 7);
+    ResourceLoad_BeginEntryDataPairLoads(0, 7);
     goto c1;
 b1:
     t->f0c(1);
 c1:
-    if (func_020cba64() == 0) goto b1;
+    if (ResourceLoad_PollEntryDataPairLoads() == 0) goto b1;
     SystemData_LoadTable(3, -1);
     SystemData_LoadTable(2, -1);
     goto c2;

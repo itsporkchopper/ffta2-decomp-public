@@ -7,7 +7,7 @@ extern P *UiTextPanel_FindById(s32);
 extern P *UiTextPanel_FindUnusedSlot(s32, u32);
 extern void UiTextPanel_Hide(P *, u32);
 extern s32 UiTextPanel_GetStateCode(P *);
-extern s32 func_020de914(P *, s32, u32, u32);
+extern s32 UiTextPanel_AssignMessageAndShow(P *, s32, u32, u32);
 s32 UiTextPanel_Show(s32 a, s32 b, u32 c, u32 d)
 {
     P *q;
@@ -24,5 +24,5 @@ s32 UiTextPanel_Show(s32 a, s32 b, u32 c, u32 d)
     if (q != 0) UiTextPanel_Hide(q, 1);
     q = UiTextPanel_FindUnusedSlot(a, c);
     if (q == 0) return 0;
-    return func_020de914(q, b, d, c);
+    return UiTextPanel_AssignMessageAndShow(q, b, d, c);
 }

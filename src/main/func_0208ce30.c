@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_0208c688(void *, void *);
+extern void Map_BuildLayerRenderState(void *, void *);
 extern void func_0208c6f4(void *, void *, s32);
 extern void func_0208c7f4(void *, void *, u32);
 extern void func_0208c858(void *, void *, void *, void *, void *);
@@ -92,7 +92,7 @@ s32 func_0208ce30(O *a)
     opt.f4 = 1;
     opt.f8 = a->fac;
     opt.fc = a->flag ? 0x8000 : 0;
-    func_0208c688(&X_, a);
+    Map_BuildLayerRenderState(&X_, a);
     i = 0;
     *(u32 *)((u8 *)&P_ + 0x10) = 1;
     *(u32 *)((u8 *)&P_ + 0x1c) = i;

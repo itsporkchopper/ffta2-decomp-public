@@ -9,7 +9,7 @@ extern s32 func_ov005_021335f8(void);
 extern u8 *Mem_AllocFromHeap(s32, s32, s32, s32);
 extern s32 ItemIcon_StartTextureRead(u8 *, s32);
 extern s32 ItemIcon_PollLoads(void);
-extern void func_02085c0c(u8 *, u8 *, s32, s32, s32, s32, s32);
+extern void Graphics_ConvertIndexedImageToTiles(u8 *, u8 *, s32, s32, s32, s32, s32);
 extern void ItemIcon_StartPaletteLoad(s32);
 extern u32 ItemIcon_CreateTextureStrip(const u8 *, s32, s32);
 extern s32 UiResource_AreLoadsComplete(void);
@@ -41,7 +41,7 @@ body:
         w1: if (ItemIcon_PollLoads() == 0) { obj->cb(1); goto w1; }
         *(gAuctionSub + n + 0x154) = r + 0xd;
         r = 0;
-        func_02085c0c(buf + n * 128, tmp, 0, 3, 0x10, 0x10, r);
+        Graphics_ConvertIndexedImageToTiles(buf + n * 128, tmp, 0, 3, 0x10, 0x10, r);
         n++;
         i++;
     }

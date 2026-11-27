@@ -1,7 +1,7 @@
 #include "types.h"
 extern struct { u8 pad[0x14]; u8 *f14; u8 *f18; } data_0212e4b0;
 extern void MI_CpuCopy8(void *, void *, u32);
-extern void func_02084284(void);
+extern void Text_UploadFontPalettes(void);
 void func_02084738(s32 m)
 {
     if (m == 0) {
@@ -13,5 +13,5 @@ void func_02084738(s32 m)
     } else {
         return;
     }
-    func_02084284();
+    Text_UploadFontPalettes();
 }

@@ -3,7 +3,7 @@
 extern u32 gShopSubBgIconSlotAddresses[];
 extern u32 ItemIcon_CopyTextureAndGetPaletteIndex(void *buf, u32 a);
 extern void *Mem_AllocByCategory(u32 a, u32 b);
-extern void func_02085c0c(void *a, void *b, u32 c, u32 d, u32 e, u32 f, u32 g);
+extern void Graphics_ConvertIndexedImageToTiles(void *a, void *b, u32 c, u32 d, u32 e, u32 f, u32 g);
 extern void SubBgChar_QueueTransfer(u32 a, void *b, u32 c, u32 d, u32 e);
 extern void TransferQueue_PushAndFree(u32 a, u32 b, void *c, u32 d);
 extern void Shop_QueueSubBgIconFallback(u32 i);
@@ -23,7 +23,7 @@ void Shop_QueueSubBgItemIcon(u32 idx, u32 a1)
     }
     q = ItemIcon_CopyTextureAndGetPaletteIndex(buf, a1);
     p = Mem_AllocByCategory(0x80, 0);
-    func_02085c0c(p, buf, 0, 3, 16, 16, 0);
+    Graphics_ConvertIndexedImageToTiles(p, buf, 0, 3, 16, 16, 0);
     SubBgChar_QueueTransfer(1, p, gShopSubBgIconSlotAddresses[idx], 0x80, 1);
     switch (idx) {
     case 0:

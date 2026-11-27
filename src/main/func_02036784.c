@@ -23,7 +23,7 @@ extern N *Mem_AllocByCategory(u32, u32);
 extern void func_02034c9c(N *, K *);
 extern u32 func_02034e48(N *, u32);
 extern void func_02036cb0(N *, K *);
-extern u32 func_02036f48(N *, u32);
+extern u32 Efx_ReadTextureResourcePayload(N *, u32);
 extern void func_02033e38(N *, K *);
 extern u32 func_02033f08(N *, u32);
 extern void func_02037248(N *, K *);
@@ -56,7 +56,7 @@ u32 func_02036784(u32 a0)
     case 0x52:
         n = Mem_AllocByCategory(0xc8, 0);
         func_02036cb0(n, &k);
-        a = func_02036f48(n, a);
+        a = Efx_ReadTextureResourcePayload(n, a);
         break;
     case 0x50:
         n = Mem_AllocByCategory(0x28, 0);

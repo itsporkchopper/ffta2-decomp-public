@@ -45,10 +45,10 @@ typedef struct { u8 a; u8 b; u8 pad[2]; s32 c; } X;
 extern void func_020f6824(O *, s32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern s32 Battle_FindUnitByTemplate(s32);
-extern void *func_020e60e4(void *);
+extern void *UiWindow_CreateLoadedMessageRequest(void *);
 extern void UiObj_SetRect(O *, s32, s32, s32, s32);
 extern void UiObj_ShowTree(O *);
-extern void func_020e5354(void *);
+extern void UiWindow_OpenRequest(void *);
 extern s32 func_020e5490(void *);
 extern s32 UiWindow_IsRequestComplete(void *);
 extern void UiObj_HideTree(O *);
@@ -90,13 +90,13 @@ s32 func_020f68b4(O *o, Msg *m)
         x.b = 1;
         x.c = Battle_FindUnitByTemplate(0x19);
         w.f28 = &x;
-        o->f9c = func_020e60e4(&w);
+        o->f9c = UiWindow_CreateLoadedMessageRequest(&w);
         UiObj_SetRect(o, 0, 0, 0x100, 0xc0);
         UiObj_ShowTree(o);
         break;
     }
     case 3:
-        func_020e5354(o->f9c);
+        UiWindow_OpenRequest(o->f9c);
         break;
     case 8:
         if (!o->f80_0) {

@@ -11,7 +11,7 @@ extern void UiWindow_ResetRequestState();
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 extern u32 ResourceLoad_Start(S *s, s32 a, void *o);
 extern P *UiElements_BuildFromLayout(void *a, u32 b, s32 c, void *d);
-extern void func_020fca64(O *o, u32 a, u32 b);
+extern void UiWindow_SetSegmentedTextVariant(O *o, u32 a, u32 b);
 extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
 extern void UiObj_ConfigureTransitions(void *o, void *t);
 extern void UiObj_SetVisible(void *o, s32 a);
@@ -48,7 +48,7 @@ s32 func_020fce0c(O *o, M *m)
         id = m->id;
         if (o == 0) p = 0;
         else p = UiElements_BuildFromLayout((u8 *)o + 0x24, id, 0, o);
-        func_020fca64(o, d->f18, d->f1c);
+        UiWindow_SetSegmentedTextVariant(o, d->f18, d->f1c);
         UiObj_SetRect(o, p->h4, p->h6, p->h8, p->ha);
         tab = *(Tab *)data_0211b5e2;
         UiObj_ConfigureTransitions(o, &tab);

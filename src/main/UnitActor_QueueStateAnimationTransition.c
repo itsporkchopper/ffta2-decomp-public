@@ -8,7 +8,7 @@ extern u32 UnitActor_IsAnimationPaused(ActorFlagsAccess *);
 extern void UnitActor_SetAnimationFrame(ActorFlagsAccess *, u32);
 extern AnimationCommandAccess *UnitActor_EnqueueCommand(u32, ActorFlagsAccess *);
 extern u8 UnitActor_GetDirection(ActorFlagsAccess *);
-extern void func_02063f04(ActorFlagsAccess *);
+extern void UnitActor_ApplyUnitStateRenderFlags(ActorFlagsAccess *);
 extern u32 Unit_GetBattleSlotProperty(u32, u32);
 void UnitActor_QueueStateAnimationTransition(u32 manager, ActorFlagsAccess *actor, u32 c, u32 d)
 {
@@ -31,7 +31,7 @@ void UnitActor_QueueStateAnimationTransition(u32 manager, ActorFlagsAccess *acto
 other:
     commandFlags = (c != 0 ? 2 : 0) | 5 | 0x800;
     commandFlags = (u16)commandFlags;
-    func_02063f04(actor);
+    UnitActor_ApplyUnitStateRenderFlags(actor);
     {
         u32 actorFlags = actor->actorFlags;
         if (actorFlags & 0x800) commandFlags = (u16)(commandFlags | 0x200);

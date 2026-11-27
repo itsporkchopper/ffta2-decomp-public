@@ -115,7 +115,7 @@ extern FileReadBufferAccess *FileEntry_OpenAndRead(void *, s32);
 extern s32 func_020918b4(void);
 extern s32 FileEntry_GetSize(FileReadBufferAccess *);
 extern void FileEntry_Close(FileReadBufferAccess *);
-extern u8 func_020a3828(s32, s32, s32);
+extern u8 UiTexture_AddPaletteFromMemory(s32, s32, s32);
 extern s32 UiTexture_PollTransfers(s32, s32);
 extern s32 UiTexture_CreateFromPixelBuffer(void *, void *, void *, s32);
 extern void Mem_Free(void *);
@@ -267,10 +267,10 @@ void WorldMap_Init(TaskCallbackAccess *self)
         FileEntry_Close(shipLineFile);
         FileEntry_Close(airLineTextureFile);
     }
-    gWorldMap->selectedPaletteSlot = func_020a3828(gWorldMap->worldGraTexture, gWorldMap->selectPaletteData, selectPaletteFileBytes);
-    gWorldMap->normalPaletteSlot = func_020a3828(gWorldMap->worldGraTexture, gWorldMap->normalPaletteData, normalPaletteFileBytes);
-    gWorldMap->locaPaletteSlot = func_020a3828(gWorldMap->worldGraTexture, gWorldMap->locaPaletteData, locaPaletteFileBytes);
-    gWorldMap->mapUnderPaletteSlot = func_020a3828(gWorldMap->mapUnderTexture, gWorldMap->worldBackPaletteData, worldBackPaletteFileBytes);
+    gWorldMap->selectedPaletteSlot = UiTexture_AddPaletteFromMemory(gWorldMap->worldGraTexture, gWorldMap->selectPaletteData, selectPaletteFileBytes);
+    gWorldMap->normalPaletteSlot = UiTexture_AddPaletteFromMemory(gWorldMap->worldGraTexture, gWorldMap->normalPaletteData, normalPaletteFileBytes);
+    gWorldMap->locaPaletteSlot = UiTexture_AddPaletteFromMemory(gWorldMap->worldGraTexture, gWorldMap->locaPaletteData, locaPaletteFileBytes);
+    gWorldMap->mapUnderPaletteSlot = UiTexture_AddPaletteFromMemory(gWorldMap->mapUnderTexture, gWorldMap->worldBackPaletteData, worldBackPaletteFileBytes);
     for (;;) {
         if (UiTexture_PollTransfers(gWorldMap->worldGraTexture, 0) != 0 && UiTexture_PollTransfers(gWorldMap->mapUnderTexture, 0) != 0) break;
         self->taskCallback(1);
@@ -286,7 +286,7 @@ void WorldMap_Init(TaskCallbackAccess *self)
         paletteData = airLineTextureData->d;
         paletteData += airLineTextureData->paletteByteOffset;
         gWorldMap->fe8 = UiTexture_CreateFromPixelBuffer(&textureDescriptor, airLineTextureData->d, gWorldMapAirLineTextureKey, 1);
-        func_020a3828(gWorldMap->fe8, (s32)paletteData, airLineTextureData->s6);
+        UiTexture_AddPaletteFromMemory(gWorldMap->fe8, (s32)paletteData, airLineTextureData->s6);
         WAIT(UiResource_AreLoadsComplete());
         {
             s32 i;

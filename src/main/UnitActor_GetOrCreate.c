@@ -17,7 +17,7 @@ extern void *List_Prepend(void *l, void *n);
 extern void UnitActor_QueueAnimation(void *a, void *n, u32 c, u32 d, u32 e, u32 f, u32 g);
 extern void UnitActor_QueueStateAnimation(void *a, void *n, s32 z);
 extern void *UnitActor_EnqueueCommand(void *a, void *n);
-extern void func_020e6f78(u32 id);
+extern void UnitActor_AddStatusIconEntry(u32 id);
 
 static inline BOOL fl(u32 id) { return (Unit_GetProperty(id, 8) & 0x20) != 0; }
 static inline BOOL lt(u32 c) { return c < 0xff; }
@@ -86,6 +86,6 @@ cond:
         }
         break;
     }
-    func_020e6f78(id);
+    UnitActor_AddStatusIconEntry(id);
     return n;
 }

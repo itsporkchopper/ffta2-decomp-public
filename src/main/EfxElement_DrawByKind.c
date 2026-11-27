@@ -4,7 +4,7 @@ typedef struct { u8 type; u8 drawToggleBit : 1; u16 cnt; u8 pad2[0x10 - 4]; C *e
 extern void func_02033a34(O *o, s32 q);
 extern void func_02032f64(O *o, s32 q);
 extern void func_02031dbc(O *o, s32 q);
-extern void func_02041130(O *o, s32 q);
+extern void EfxElement_DrawOamSprites(O *o, s32 q);
 extern void EfxElement_ApplyBg3BlendAndQueueAffine(O *o, s32 q);
 extern void func_020d29d0(O *o, s32 q);
 extern void func_020d6b4c(O *o, s32 q);
@@ -25,7 +25,7 @@ void EfxElement_DrawByKind(O *element, s32 nodeContext)
     case 2: func_02033a34(element, nodeContext); break;
     case 5: func_02032f64(element, nodeContext); break;
     case 0xa2: func_02031dbc(element, nodeContext); break;
-    case 0xd: func_02041130(element, nodeContext); break;
+    case 0xd: EfxElement_DrawOamSprites(element, nodeContext); break;
     case 0xe: EfxElement_ApplyBg3BlendAndQueueAffine(element, nodeContext); break;
     case 0xd2: break;
     case 0xd4: func_020d29d0(element, nodeContext); break;

@@ -55,7 +55,7 @@ extern s32 func_020f1aac(void);
 extern s32 func_020f1b68(void);
 extern u16 *func_020f1a50(s32);
 extern s32 ItemMenu_GetItemCategory(u32);
-extern u32 func_020efae0(void *, void *, u32, u32 *);
+extern u32 Unit_CheckEquipmentCandidate(void *, void *, u32, u32 *);
 typedef struct {
     u32 pad : 2;
     u32 b2 : 1;
@@ -115,7 +115,7 @@ b3:
         goto next2;
     }
     if (t->b3 == 0) {
-        z = func_020efae0(o, p, t->b2, &flag);
+        z = Unit_CheckEquipmentCandidate(o, p, t->b2, &flag);
         if (func_020a0c74()->b2 == 1 && flag == 0) {
             goto next3;
         }

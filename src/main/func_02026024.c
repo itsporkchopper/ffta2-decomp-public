@@ -10,7 +10,7 @@ extern u8 data_02128050[];
 extern s32 Efx_GetHandleStatus(u32);
 extern void Efx_RequestHandleRelease(u32);
 extern void MI_CpuFill8(void *, u32, u32);
-extern void func_020908a8(void);
+extern void Map_ResumeAllTextureAnimations(void);
 
 u32 func_02026024(void)
 {
@@ -24,6 +24,6 @@ u32 func_02026024(void)
     data_02128014.b18 = 0;
     data_02128014.b19 = 0;
     MI_CpuFill8(data_02128050, 0, 0x18);
-    func_020908a8();
+    Map_ResumeAllTextureAnimations();
     return 1;
 }

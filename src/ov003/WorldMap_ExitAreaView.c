@@ -76,7 +76,7 @@ extern void WorldMap_ClampScrollOffset(void);
 extern void WorldMap_ReleaseListedEffects(void);
 extern void WorldMap_CreateEffectList(void);
 extern void WorldMap_BlendPalette(u16 *, u16 *, u16 *, u32, int);
-extern void func_020a3884(void *, u32, void *, u32);
+extern void UiTexture_ReplacePaletteFromMemory(void *, u32, void *, u32);
 extern u32 WorldMap_StepScrollOffset(s32, s32);
 extern void WorldMap_ReleaseEffectSlot(void *);
 extern void WorldMap_UnloadArea(void);
@@ -157,9 +157,9 @@ kc:
     WorldMap_BlendPalette(gWorldMap->c8, gWorldMap->c4, (u16 *)gWorldMap, i, 0x40);
     WorldMap_BlendPalette(gWorldMap->c8, gWorldMap->c0, (u16 *)gWorldMap + 0x20, i, 0x40);
     WorldMap_BlendPalette(gWorldMap->d0, gWorldMap->cc, (u16 *)gWorldMap + 0x40, i, 0x40);
-    func_020a3884(gWorldMap->f178, gWorldMap->bfd, gWorldMap, 0x40);
-    func_020a3884(gWorldMap->f178, gWorldMap->bfc, (u16 *)gWorldMap + 0x20, 0x40);
-    func_020a3884(gWorldMap->f184, gWorldMap->bff, (u16 *)gWorldMap + 0x40, 0x40);
+    UiTexture_ReplacePaletteFromMemory(gWorldMap->f178, gWorldMap->bfd, gWorldMap, 0x40);
+    UiTexture_ReplacePaletteFromMemory(gWorldMap->f178, gWorldMap->bfc, (u16 *)gWorldMap + 0x20, 0x40);
+    UiTexture_ReplacePaletteFromMemory(gWorldMap->f184, gWorldMap->bff, (u16 *)gWorldMap + 0x40, 0x40);
     WorldMap_StepScrollOffset(sx, targetScrollY);
     {
         AreaElementRectAccess *previousAreaRect = (AreaElementRectAccess *)((u8 *)gWorldMap + 0x83a0) + previousAreaId;

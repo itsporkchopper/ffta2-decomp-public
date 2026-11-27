@@ -15,7 +15,7 @@ extern T *func_02082a50(u8 *g);
 extern void func_02082a30(u8 *g, T *t);
 extern s32 func_020470d0(u32 id);
 extern s32 func_02045f50(u8 *p, u32 u, s32 r, u32 id, s32 a, s32 b, s32 c, s32 d, s32 e);
-extern void func_02045a0c(u8 *p, s32 v);
+extern void Dir_ShufflePositions(u8 *p, s32 v);
 extern R *AbilityData_GetRecord(u32 id);
 extern u32 Unit_GetRandomStockItem(u32 u);
 extern u32 func_020c7c4c(O *o);
@@ -56,7 +56,7 @@ s32 func_020c39e8(O *o, u32 id, u32 x, u32 y)
         p = (u8 *)o + 8 + 0x10000;
         rr = func_02045f50(p, o->u, 0, id, 0, hx, w, (s8)hx, (s8)w);
         if (rr != 0) {
-            func_02045a0c(p, rr);
+            Dir_ShufflePositions(p, rr);
             t->b18 = p[0];
             t->b19 = p[1];
         }

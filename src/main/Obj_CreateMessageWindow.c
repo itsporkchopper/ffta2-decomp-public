@@ -4,15 +4,15 @@ typedef struct { u8 pad[0x8]; s32 id; u8 pad1[0x350 - 0xc]; Bits fl350; u8 pad2[
 typedef struct { u8 pad[0x1c]; s32 f1c; Bits f20; } Par;
 typedef struct { Obj *o; u8 *q; s32 f8; Bits fl; } Loc;
 
-extern Obj *func_020544b4(Par *p, s32 a, s32 b);
+extern Obj *Obj_CreateFramedWindow(Par *p, s32 a, s32 b);
 extern void func_020502c0(Loc *l);
 
 s32 Obj_CreateMessageWindow(Par *p, u8 *q)
 {
     Obj *o;
     Loc l;
-    if (q != 0) o = func_020544b4(p, q[0], q[1]);
-    else o = func_020544b4(p, 0, 0);
+    if (q != 0) o = Obj_CreateFramedWindow(p, q[0], q[1]);
+    else o = Obj_CreateFramedWindow(p, 0, 0);
     o->f384 = 0;
     if (q != 0) {
         l.o = o;

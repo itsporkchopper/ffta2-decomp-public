@@ -14,7 +14,7 @@ extern s32 FileEntry_IsDone(s32 a);
 extern void FileEntry_Close(s32 a);
 extern void ScriptVm_BindProgram(void *a, void *b, s32 c, void *d);
 extern void ScriptVm_PrepareEntryCall(void *a, void *b, s32 c);
-extern void func_0206f810(void);
+extern void Battle_DestroyContext(void);
 extern void BattleScript_DispatchBuiltinOrNative(void);
 extern u8 data_0211c7a4[];
 typedef struct { u8 pad[0xc]; void (*cb)(s32); } M;
@@ -55,5 +55,5 @@ void Battle_RunScriptTask(M *m)
         }
         m->cb(1);
     }
-    func_0206f810();
+    Battle_DestroyContext();
 }

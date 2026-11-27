@@ -63,8 +63,8 @@ extern Z data_0212876c;
 extern u32 data_02128854[];
 extern s32 EfxElement_InitializeCommonState(void *o);
 extern void MI_CpuFill8(void *p, s32 v, u32 n);
-extern u16 func_0208fe34(s32 a);
-extern u8 func_0208fef0(s32 a);
+extern u16 Map_GetLayerColor(s32 a);
+extern u8 Map_GetLayerColorIntensity(s32 a);
 extern u8 func_0208ffd0(s32 a);
 extern void func_020d66dc(void *o);
 extern u32 Util_ZeroToOne(u32 a);
@@ -87,13 +87,13 @@ BOOL func_020d6478(O *o)
     r = o->f10;
     MI_CpuFill8(&o->h21c, 0, 12);
     if (r->fe != 0) {
-        o->h21c = func_0208fe34(0);
-        o->f21f = func_0208fef0(0);
-        o->h220 = func_0208fe34(2);
-        o->f223 = func_0208fef0(2);
-        o->h224 = func_0208fe34(1);
+        o->h21c = Map_GetLayerColor(0);
+        o->f21f = Map_GetLayerColorIntensity(0);
+        o->h220 = Map_GetLayerColor(2);
+        o->f223 = Map_GetLayerColorIntensity(2);
+        o->h224 = Map_GetLayerColor(1);
         o->f226 = func_0208ffd0(1);
-        o->f227 = func_0208fef0(1);
+        o->f227 = Map_GetLayerColorIntensity(1);
     }
     func_020d66dc(o);
     if (r->ff0 != 0) goto ret;

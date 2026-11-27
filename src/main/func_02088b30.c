@@ -4,7 +4,7 @@ typedef struct { u8 b0; u8 b1; } S;
 
 extern S *func_020894a8(void);
 extern void Map_RequestUnload(void);
-extern void func_02023d50(void);
+extern void EfxMapController_ReleaseResources(void);
 extern void EventScript_FreeStateBuffer(void);
 
 void func_02088b30(void)
@@ -14,6 +14,6 @@ void func_02088b30(void)
     if (s->b1 == 0) {
         return;
     }
-    func_02023d50();
+    EfxMapController_ReleaseResources();
     EventScript_FreeStateBuffer();
 }

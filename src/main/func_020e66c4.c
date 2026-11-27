@@ -16,7 +16,7 @@ typedef struct {
 extern G data_021316ec;
 extern s32 DualScreen3D_IsEnabled(void);
 extern void func_020e6d78(void *p);
-extern void func_020e6bf0(u32 a, void *p, s32 c);
+extern void UnitActor_RebuildStatusIconSelection(u32 a, void *p, s32 c);
 void func_020e66c4(void)
 {
     s32 i;
@@ -57,7 +57,7 @@ c1:
         goto c2;
 b2:
         if (data_021316ec.e[i].b0 != 0) {
-            func_020e6bf0(data_021316ec.e[i].f4, data_021316ec.e[i].rest, 1);
+            UnitActor_RebuildStatusIconSelection(data_021316ec.e[i].f4, data_021316ec.e[i].rest, 1);
         }
         i++;
 c2:

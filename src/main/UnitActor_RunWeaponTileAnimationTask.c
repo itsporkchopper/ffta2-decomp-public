@@ -37,7 +37,7 @@ typedef struct BattleGateAccess {
 extern void UnitActor_GetTilePosition(void *, u8 *, u8 *);
 extern s32 func_02048f74(s32, s32, s32, s32);
 extern s32 Dir_FromDelta(s8, s8);
-extern s32 func_02062ab4(void *, void *, u16, s32, s32, s32, s32, void *);
+extern s32 UnitActor_PrepareWeaponAnimationLayers(void *, void *, u16, s32, s32, s32, s32, void *);
 extern BattleGateAccess *Battle_GetContext(void);
 extern void *List_Remove(void *, void *);
 extern void UnitActor_QueueAnimation(void *, void *, s32, s32, s32, s32, s32);
@@ -53,7 +53,7 @@ void UnitActor_RunWeaponTileAnimationTask(TaskYieldAccess *self)
     UnitActor_GetTilePosition(context->actor, &sourceTile[1], &sourceTile[0]);
     heightRelation = func_02048f74(sourceTile[1], sourceTile[0], context->targetTileX, context->targetTileY);
     facing = Dir_FromDelta(context->targetTileX - sourceTile[1], context->targetTileY - sourceTile[0]);
-    animationId = func_02062ab4(context->manager, context->actor, context->weaponId, 0, 0x31f, heightRelation, 0, self);
+    animationId = UnitActor_PrepareWeaponAnimationLayers(context->manager, context->actor, context->weaponId, 0, 0x31f, heightRelation, 0, self);
     goto cond;
 body:
     self->yield(1);

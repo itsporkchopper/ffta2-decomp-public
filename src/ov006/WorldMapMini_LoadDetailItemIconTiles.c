@@ -21,7 +21,7 @@ extern u8 *Mem_AllocFromHeap(s32, s32, s32, s32);
 extern void Mem_Free(void *);
 extern s32 ItemIcon_StartTextureRead(void *, u32);
 extern s32 ItemIcon_PollLoads(void);
-extern void func_02085c0c(void *, void *, s32, s32, s32, s32, s32);
+extern void Graphics_ConvertIndexedImageToTiles(void *, void *, s32, s32, s32, s32, s32);
 extern void memcpy(void *, void *, s32);
 
 #pragma opt_strength_reduction off
@@ -48,7 +48,7 @@ body:
         if (ItemIcon_PollLoads() == 0) { a->f(1); goto w; }
         data_ov006_02136200->f5cc[j] = r + 13;
         r = 0;
-        func_02085c0c(buf + j * 0x80, tmp, r, 3, 16, 16, r);
+        Graphics_ConvertIndexedImageToTiles(buf + j * 0x80, tmp, r, 3, 16, 16, r);
         j++;
         i++;
     }

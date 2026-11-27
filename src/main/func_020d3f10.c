@@ -55,7 +55,7 @@ extern Ee *func_020d3d74(S *s, u32 id);
 extern Ec *func_020d3dac(S *s, u32 id);
 extern Ec *func_020d3de4(S *s, u8 id);
 extern Er *func_020d3ed4(S *s, Ee *e);
-extern Er *func_020d3d48(u8 *buf);
+extern Er *Map_QueueBackgroundReadByName(u8 *buf);
 extern void OS_SPrintf(u8 *, const char *, u32);
 extern void *Mem_AllocFromHeap(s32, s32, s32, s32);
 extern void MI_CpuFill8(void *, s32, s32);
@@ -104,7 +104,7 @@ u32 func_020d3f10(S *s, void *rd)
             u32 id = c.b1;
             s->f38 = id;
             OS_SPrintf(buf, gWeatherDstFileNameFmt, id);
-            s->p6c = func_020d3d48(buf);
+            s->p6c = Map_QueueBackgroundReadByName(buf);
             if (s->p6c != 0) {
                 ((Fl *)&s->flags)->f0 = 1;
             }

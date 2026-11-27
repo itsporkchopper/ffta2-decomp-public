@@ -9,7 +9,7 @@ extern Ent data_02130c80[];
 extern struct { u8 pad[0x76f]; u8 f76f; } data_02130510;
 extern struct { u8 pad[0x10]; u32 f10; } data_02130174;
 extern B *func_020bca7c(void);
-extern void func_020ec94c(void);
+extern void EventAudio_StartTemporarySoundEffectPlayerTask(void);
 extern s32 func_020ec984(void);
 extern u32 G2S_GetBG0CharPtr(void);
 extern u32 G2S_GetBG3CharPtr(void);
@@ -36,7 +36,7 @@ void func_020aea28(Cb *cb) {
     s32 first;
     first = 1;
     if (func_020bca7c()->f) {
-        func_020ec94c();
+        EventAudio_StartTemporarySoundEffectPlayerTask();
         goto c1;
 b1:
     cb->f(1);

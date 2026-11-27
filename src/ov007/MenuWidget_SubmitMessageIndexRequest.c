@@ -18,7 +18,7 @@ typedef struct {
 } MenuWidgetMessageIndexRequestStorage;
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 UiWindow_CreateChoiceRequest(void *p);
-extern void func_020e5354(void);
+extern void UiWindow_OpenRequest(void);
 
 u32 MenuWidget_SubmitMessageIndexRequest(u32 host, u32 mode, u16 h)
 {
@@ -50,6 +50,6 @@ u32 MenuWidget_SubmitMessageIndexRequest(u32 host, u32 mode, u16 h)
         break;
     }
     indexRequest = UiWindow_CreateChoiceRequest(&requestStorage);
-    func_020e5354();
+    UiWindow_OpenRequest();
     return indexRequest;
 }

@@ -2,7 +2,7 @@
 typedef struct Nd { struct Nd *next; u32 f4, f8; u32 fc; u32 f10; } Nd;
 typedef struct { u8 pad[0x74]; Nd *f74; Nd *f78; } O;
 extern Nd *List_Remove(Nd *l, Nd *n);
-extern void func_0205cff8(void *a, u32 b);
+extern void UnitActorManager_ReleaseProjectionAnimationCacheEntries(void *a, u32 b);
 extern void SpriteAnim_Release(u32 a, u32 b);
 extern void MI_CpuFill8(void *a, s32 b, s32 c);
 
@@ -20,7 +20,7 @@ c1:
 b2:
     r = o->f78;
     o->f78 = List_Remove(r, r);
-    if (*(O **)(a + 0x2000 + 0x5a8) == o) func_0205cff8(a, (u16)r->fc);
+    if (*(O **)(a + 0x2000 + 0x5a8) == o) UnitActorManager_ReleaseProjectionAnimationCacheEntries(a, (u16)r->fc);
     SpriteAnim_Release(*(u32 *)(a + 0x2000 + 0x5a4), r->f10);
     MI_CpuFill8(r, 0, 0x14);
 c2:

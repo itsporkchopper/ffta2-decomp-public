@@ -22,7 +22,7 @@ extern void SubOam_ClearRange(s32, s32);
 extern void MenuGraphics_QueueSubOam(void);
 extern void MTX_Scale22_(s32 *, u32, u32);
 extern u8 *SubOam_GetBuffer(void);
-extern void func_020a652c(u8 *, u32, u32, s32, u32, s32);
+extern void MenuGraphics_DrawSubSpriteGroup(u8 *, u32, u32, s32, u32, s32);
 extern void func_020a68ec(u8 *, u32, u32, s32, u32);
 extern void Bg_SetSubScroll(s32, s32, s32);
 extern s32 func_02057330(s32);
@@ -36,10 +36,10 @@ extern void GXS_LoadOAM(u8 *, u32, u32);
 extern void func_020aa18c(void);
 extern void MenuGraphics_ReleaseStateWhenReadsComplete(void);
 extern void func_020a8748(void);
-extern void func_020aa068(void);
+extern void MenuGraphics_UploadStagedSubBgTilemap(void);
 extern void func_020af528(void);
-extern void func_020aa0cc(void);
-extern void func_020aa230(void);
+extern void MenuGraphics_UploadRetainedSubObjPixels(void);
+extern void MenuGraphics_UploadRetainedSubObjPalette(void);
 extern void func_020a6fd4(void);
 extern void func_020a90bc(void);
 extern void func_020a9190(void);
@@ -81,19 +81,19 @@ void func_020aa964(void)
         *(volatile s16 *)(data_021301cc + 0x1e) = *(volatile s32 *)&w.ve.q[3] >> 4;
         break;
     case 1:
-        func_020a652c(data_02130d78.fc + 0x18, (s16)(data_02130174.f0 + 0x80), (s16)(data_02130174.f2 + 0x60), -1, 3, -1);
+        MenuGraphics_DrawSubSpriteGroup(data_02130d78.fc + 0x18, (s16)(data_02130174.f0 + 0x80), (s16)(data_02130174.f2 + 0x60), -1, 3, -1);
         Bg_SetSubScroll(2, (s16)-data_02130174.f0, (s16)-data_02130174.f2);
         break;
     case 2:
-        func_020a652c(data_02130d78.fc + 0x18, 0x80, 0x60, -1, 3, -1);
-        func_020a652c(data_02130d78.fc + 0x28, (s16)(data_02130174.f0 + 0xec), (s16)(data_02130174.f2 + 0x40), -1, 2, -1);
-        func_020a652c(data_02130d78.fc, (s16)(data_02130174.f0 + 0x80), (s16)(data_02130174.f2 + 0x60), -1, 2, -1);
+        MenuGraphics_DrawSubSpriteGroup(data_02130d78.fc + 0x18, 0x80, 0x60, -1, 3, -1);
+        MenuGraphics_DrawSubSpriteGroup(data_02130d78.fc + 0x28, (s16)(data_02130174.f0 + 0xec), (s16)(data_02130174.f2 + 0x40), -1, 2, -1);
+        MenuGraphics_DrawSubSpriteGroup(data_02130d78.fc, (s16)(data_02130174.f0 + 0x80), (s16)(data_02130174.f2 + 0x60), -1, 2, -1);
         break;
     case 3:
-        func_020a652c(data_02130d78.fc + 0x18, 0x80, 0x60, -1, 3, -1);
-        func_020a652c(data_02130d78.fc + 0x28, 0xec, 0x40, -1, 1, -1);
-        func_020a652c(data_02130d78.fc, 0x80, 0x60, -1, 1, -1);
-        func_020a652c(data_02130d78.fc + 8, (s16)(data_02130174.f0 + 0x80), (s16)(data_02130174.f2 + 0x60), -1, 3, -1);
+        MenuGraphics_DrawSubSpriteGroup(data_02130d78.fc + 0x18, 0x80, 0x60, -1, 3, -1);
+        MenuGraphics_DrawSubSpriteGroup(data_02130d78.fc + 0x28, 0xec, 0x40, -1, 1, -1);
+        MenuGraphics_DrawSubSpriteGroup(data_02130d78.fc, 0x80, 0x60, -1, 1, -1);
+        MenuGraphics_DrawSubSpriteGroup(data_02130d78.fc + 8, (s16)(data_02130174.f0 + 0x80), (s16)(data_02130174.f2 + 0x60), -1, 3, -1);
         Bg_SetSubScroll(2, (s16)-data_02130174.f0, (s16)-data_02130174.f2);
         break;
     case 4:
@@ -127,7 +127,7 @@ void func_020aa964(void)
                         H(SubOam_GetBuffer(), 0x8e) = b;
                         H(SubOam_GetBuffer(), 0x96) = c;
                         H(SubOam_GetBuffer(), 0x9e) = d;
-                        func_020a652c(data_02130da0.fc + 0x68, 0xec, 0x40, -1, 1, -1);
+                        MenuGraphics_DrawSubSpriteGroup(data_02130da0.fc + 0x68, 0xec, 0x40, -1, 1, -1);
                         DC_FlushRange(SubOam_GetBuffer(), 0x400);
                         GXS_LoadOAM(SubOam_GetBuffer(), 0, 0x400);
                         func_020aa18c();
@@ -141,26 +141,26 @@ void func_020aa964(void)
             }
         }
         if (data_0211d2ac.f4 == 0) {
-            func_020a652c(data_02130d78.fc + 0x18, 0x80, 0x60, -1, 3, -1);
+            MenuGraphics_DrawSubSpriteGroup(data_02130d78.fc + 0x18, 0x80, 0x60, -1, 3, -1);
         }
-        func_020a652c(data_02130d78.fc + 0x28, 0xec, 0x40, -1, 1, -1);
-        func_020a652c(data_02130d78.fc, 0x80, 0x60, -1, 1, -1);
+        MenuGraphics_DrawSubSpriteGroup(data_02130d78.fc + 0x28, 0xec, 0x40, -1, 1, -1);
+        MenuGraphics_DrawSubSpriteGroup(data_02130d78.fc, 0x80, 0x60, -1, 1, -1);
         if (data_0211d2ac.f4 == 0) {
-            func_020a652c(data_02130d78.fc + 8, 0x80, 0x60, -1, 3, -1);
+            MenuGraphics_DrawSubSpriteGroup(data_02130d78.fc + 8, 0x80, 0x60, -1, 3, -1);
         }
-        func_020a652c(data_02130d78.fc + 0x10, (s16)(data_02130174.f0 + 0x80), 0x60, -1, 3, -1);
+        MenuGraphics_DrawSubSpriteGroup(data_02130d78.fc + 0x10, (s16)(data_02130174.f0 + 0x80), 0x60, -1, 3, -1);
         Bg_SetSubScroll(2, (s16)-data_02130174.f0, 0);
         break;
     case 5:
         if (data_0211d2ac.f3c != 0) {
-            func_020a652c(data_02130d78.fc + 0x18, 0x80, 0x60, -1, 3, -1);
+            MenuGraphics_DrawSubSpriteGroup(data_02130d78.fc + 0x18, 0x80, 0x60, -1, 3, -1);
             if (data_0211d2ac.f8 != -1) {
-                func_020a652c(data_02130d78.fc + 0x28, 0xec, 0x40, -1, 1, -1);
-                func_020a652c(data_02130d78.fc, 0x80, 0x60, -1, 1, -1);
-                func_020a652c(data_02130d78.fc + 8, 0x80, 0x60, -1, 3, -1);
+                MenuGraphics_DrawSubSpriteGroup(data_02130d78.fc + 0x28, 0xec, 0x40, -1, 1, -1);
+                MenuGraphics_DrawSubSpriteGroup(data_02130d78.fc, 0x80, 0x60, -1, 1, -1);
+                MenuGraphics_DrawSubSpriteGroup(data_02130d78.fc + 8, 0x80, 0x60, -1, 3, -1);
             }
             if (data_0211d2ac.f0 != -1) {
-                func_020a652c(data_02130d78.fc + 0x10, 0x80, 0x60, -1, 3, -1);
+                MenuGraphics_DrawSubSpriteGroup(data_02130d78.fc + 0x10, 0x80, 0x60, -1, 3, -1);
             }
         }
         if (data_02130174.f2 != 0) {
@@ -175,7 +175,7 @@ void func_020aa964(void)
                 if (v3 > 0x10000 && v1 >= 0) {
                     data_0211d2ac.f44 = -0x888;
                     data_0211d2ac.f40 = v3 + -0x888;
-                    func_020aa068();
+                    MenuGraphics_UploadStagedSubBgTilemap();
                     func_020af528();
                     func_020af614();
                     data_0211d2ac.f3c = 0;
@@ -185,7 +185,7 @@ void func_020aa964(void)
                 w2:
                     if ((s32)*(vu16 *)0x4000006 < 0x60) goto w2;
                     if ((s32)*(vu16 *)0x4000006 > 0x96) goto w2;
-                    func_020aa0cc();
+                    MenuGraphics_UploadRetainedSubObjPixels();
                     if (data_0211d2ac.f8 != -1) {
                         MTX_Scale22_(w.vb.q, 0x1000, 0x1000);
                         a5 = w.vb.q[0] >> 4;
@@ -196,11 +196,11 @@ void func_020aa964(void)
                         H(SubOam_GetBuffer(), 0x8e) = b5;
                         H(SubOam_GetBuffer(), 0x96) = c5;
                         H(SubOam_GetBuffer(), 0x9e) = d5;
-                        func_020a652c(data_02130da0.fc + 0x68, 0xec, 0x40, -1, 1, -1);
+                        MenuGraphics_DrawSubSpriteGroup(data_02130da0.fc + 0x68, 0xec, 0x40, -1, 1, -1);
                         DC_FlushRange(SubOam_GetBuffer(), 0x400);
                         GXS_LoadOAM(SubOam_GetBuffer(), 0, 0x400);
                     }
-                    func_020aa230();
+                    MenuGraphics_UploadRetainedSubObjPalette();
                     func_020a8748();
                     data_02130174.f14 = 6;
                     data_02130174.f4c = 0;
@@ -213,7 +213,7 @@ void func_020aa964(void)
         }
         func_020a68ec(data_02130d78.fc + 0x20, 0x60, (s16)(data_02130174.f2 + 0x7c), 3, (data_0211d2ac.f40 >> 12) & 0xff);
         if (data_0211d2ac.f3c == 0 && data_0211d2ac.f8 != -1) {
-            func_020a652c(data_02130d78.fc + 0x28, 0xec, 0x40, -1, 1, -1);
+            MenuGraphics_DrawSubSpriteGroup(data_02130d78.fc + 0x28, 0xec, 0x40, -1, 1, -1);
         }
         break;
     case 6:
@@ -225,31 +225,31 @@ void func_020aa964(void)
             o = i * 0x28;
             if (*(s32 *)((u8 *)e) == 6) {
                 o += 0x1c;
-                func_020a652c(data_02130da0.fc + 0x238, (s16)o, ((s32)((u32)e->f20 << 4)) >> 16, -1, 2, -1);
+                MenuGraphics_DrawSubSpriteGroup(data_02130da0.fc + 0x238, (s16)o, ((s32)((u32)e->f20 << 4)) >> 16, -1, 2, -1);
             }
             i++;
         c6:
             if (i < data_02130510.f76e) goto b6;
         } else if (data_0211d2ac.f8 != -1) {
-            func_020a652c(data_02130da0.fc + 0x68, 0xec, 0x40, -1, data_02130510.b7 == 0 ? 1 : 3, -1);
+            MenuGraphics_DrawSubSpriteGroup(data_02130da0.fc + 0x68, 0xec, 0x40, -1, data_02130510.b7 == 0 ? 1 : 3, -1);
         }
         break;
     case 7:
         if (data_02130510.b3 * data_02130510.b4 != 0) {
             if (data_02130510.f6d6 != 0) {
-                { u8 *q = data_02130da0.fc + 0x178; func_020a652c(q, 0x60, 0xa9, -1, 1, -1); }
-                { u8 *q = data_02130da0.fc + 0x180; func_020a652c(q, 0x90, 0xa9, -1, 1, -1); }
+                { u8 *q = data_02130da0.fc + 0x178; MenuGraphics_DrawSubSpriteGroup(q, 0x60, 0xa9, -1, 1, -1); }
+                { u8 *q = data_02130da0.fc + 0x180; MenuGraphics_DrawSubSpriteGroup(q, 0x90, 0xa9, -1, 1, -1); }
             } else {
                 if (data_02130510.f6c0 != 1) {
-                    { u8 *q = data_02130da0.fc + 0x178; func_020a652c(q, 0x60, 0xa9, -1, 1, -1); }
+                    { u8 *q = data_02130da0.fc + 0x178; MenuGraphics_DrawSubSpriteGroup(q, 0x60, 0xa9, -1, 1, -1); }
                 }
                 if (data_02130510.f6c0 != 0x14) {
-                    { u8 *q = data_02130da0.fc + 0x180; func_020a652c(q, 0x90, 0xa9, -1, 1, -1); }
+                    { u8 *q = data_02130da0.fc + 0x180; MenuGraphics_DrawSubSpriteGroup(q, 0x90, 0xa9, -1, 1, -1); }
                 }
             }
         }
         if (data_0211d2ac.f8 != -1) {
-            func_020a652c(data_02130da0.fc + 0x68, 0xec, 0x40, -1, 3, -1);
+            MenuGraphics_DrawSubSpriteGroup(data_02130da0.fc + 0x68, 0xec, 0x40, -1, 3, -1);
         }
         func_020a6fd4();
         if (data_02130510.b0 == 1 && data_02130510.b9 == 0) {

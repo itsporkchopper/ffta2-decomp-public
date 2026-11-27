@@ -27,7 +27,7 @@ extern const volatile s16 data_02114774[];
 
 extern E *func_0203407c(void *o, s32 idx, s32 mode);
 extern u8 Graphics_AdvancePolygonId(void);
-extern void func_ov000_01ffea18(void *o, void *a, void *b);
+extern void Vec3_AddXYKeepFirstZ(void *o, void *a, void *b);
 extern void Color_MultiplyRgbaBytes(void *o, void *a, void *b);
 extern void func_0203412c(void *o, void *e, void *r);
 extern s16 *Graphics_GetNormalizedFirstColumn(void);
@@ -96,10 +96,10 @@ s32 func_02034164(void *obj, S *s, s32 mode)
         }
     }
 top:
-    func_ov000_01ffea18(&v[0], e, (u8 *)s + 0x30);
-    func_ov000_01ffea18(&v[4], (u8 *)e + 0x10, (u8 *)s + 0x30);
-    func_ov000_01ffea18(&v[8], (u8 *)e + 0x20, (u8 *)s + 0x30);
-    func_ov000_01ffea18(&v[12], (u8 *)e + 0x30, (u8 *)s + 0x30);
+    Vec3_AddXYKeepFirstZ(&v[0], e, (u8 *)s + 0x30);
+    Vec3_AddXYKeepFirstZ(&v[4], (u8 *)e + 0x10, (u8 *)s + 0x30);
+    Vec3_AddXYKeepFirstZ(&v[8], (u8 *)e + 0x20, (u8 *)s + 0x30);
+    Vec3_AddXYKeepFirstZ(&v[12], (u8 *)e + 0x30, (u8 *)s + 0x30);
     flipx = ((u32)s->flags << 27) >> 31;
     if (flipx || ((u32)s->flags << 26) >> 31) {
         if (flipx) {

@@ -7,7 +7,7 @@ extern void *func_020e51f0(void *, void *);
 extern void *UiElements_BuildFromLayout(void *, void *, s32, void *);
 extern void *UiElement_FindById(void *, u32);
 extern void UiElement_SetVisibleWithChildren(void *, u32);
-extern void func_020e3468(void *);
+extern void UiWindow_RefreshDisplayedNumericValue(void *);
 extern void UiObj_SetRect(void *, s32, s32, u32, u32);
 extern void UiObj_ConfigureTransitions(void *, void *);
 extern void UiObj_ShowTree(void *);
@@ -77,7 +77,7 @@ s32 func_020e34a4(O *o, u32 *m) {
         i++;
     c7:
         if ((u32)i < 4) goto b7;
-        func_020e3468(o);
+        UiWindow_RefreshDisplayedNumericValue(o);
         {
             s32 mode = o->f8c;
             a = *(s16 *)(p + 4);
@@ -139,7 +139,7 @@ s32 func_020e34a4(O *o, u32 *m) {
                     o->f88 = o->f94;
                     break;
                 }
-                func_020e3468(o);
+                UiWindow_RefreshDisplayedNumericValue(o);
                 if (o->fbc <= 0) func_020e3494(o);
             } else {
                 switch (o->f84) {
@@ -147,7 +147,7 @@ s32 func_020e34a4(O *o, u32 *m) {
                 case 2: cur = *(u16 *)(func_020bd270() + 0x25e0); break;
                 default: cur = o->f88; break;
                 }
-                if (o->fc0 != cur) func_020e3468(o);
+                if (o->fc0 != cur) UiWindow_RefreshDisplayedNumericValue(o);
                 if (o->fc4.f0) {
                     UiObj_RequestDestroy(o);
                     o->f80 = 5;

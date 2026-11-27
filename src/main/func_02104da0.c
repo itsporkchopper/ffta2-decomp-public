@@ -39,7 +39,7 @@ extern s32 UiWindow_FindChoiceIndexByValue(E *, s32);
 extern void *UiWindow_CreateChoiceRequest(void *);
 extern void UiObj_SetRect(void *, s32, s32, s32, s32);
 extern void UiObj_ShowTree(void *);
-extern void func_020e5354(void *);
+extern void UiWindow_OpenRequest(void *);
 extern void UiWindow_SetRequestChoiceEnabled(void *, u32, s32);
 extern s32 func_020e5490(void *);
 extern s32 UiWindow_IsRequestComplete(void *);
@@ -86,7 +86,7 @@ s32 func_02104da0(O *o, Msg *m)
         UiObj_ShowTree(o);
         break;
     case 3:
-        func_020e5354(o->f8c);
+        UiWindow_OpenRequest(o->f8c);
         i = 0;
         goto c3;
     b3:

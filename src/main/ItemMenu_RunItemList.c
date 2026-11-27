@@ -99,7 +99,7 @@ extern s32 func_020e649c(void);
 extern s32 ItemMenu_PollAbilityPreviewLoads(void);
 extern u16 *Unit_GetProperty(void *, s32);
 extern void *func_020a0c74(void);
-extern void func_020efae0(void *, void *, s32, void *);
+extern void Unit_CheckEquipmentCandidate(void *, void *, s32, void *);
 extern s32 Inventory_GetOwnedCount(s32);
 extern s32 ItemMenu_GetItemCategory(u32);
 extern void func_020b3be0(void *, s32, s32, s32);
@@ -247,7 +247,7 @@ b_inner:
     itemCheck.a = 0;
     itemCheck.b = 1;
     itemCheck.itemId = equipmentItems[r5];
-    func_020efae0(data_02132410.unit, &itemCheck, data_02132410.equipmentSlot, &compatibilityResult);
+    Unit_CheckEquipmentCandidate(data_02132410.unit, &itemCheck, data_02132410.equipmentSlot, &compatibilityResult);
     if (compatibilityResult != 0) {
         data_02132410.listState->categoryDisabled[r4] = 0;
         if (Inventory_GetOwnedCount(equipmentItems[r5]) < 0x63) {

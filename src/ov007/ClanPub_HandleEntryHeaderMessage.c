@@ -54,7 +54,7 @@ extern void func_020dfe44(u32 a);
 extern void UiTextPanel_SetGroupOffset(u32 a, u32 b, u32 c);
 extern void UiObj_HideTree(ClanPubEntryHeaderAccess *a);
 extern void UiObj_Destroy(ClanPubEntryHeaderAccess *a);
-extern void func_020dff30(u32 a);
+extern void UiWindow_ReleaseSharedWindows(u32 a);
 extern void ResourceLoad_RequestDestroy(u32 a);
 extern u32 Stub_ReturnZero(ClanPubEntryHeaderAccess *a, u32 b);
 
@@ -119,7 +119,7 @@ u32 ClanPub_HandleEntryHeaderMessage(ClanPubEntryHeaderAccess *window, ClanPubEn
         }
         break;
     case 2:
-        func_020dff30(0);
+        UiWindow_ReleaseSharedWindows(0);
         if (window->cacheWasPresent == 0) {
             data_0212f28c = 0;
         }

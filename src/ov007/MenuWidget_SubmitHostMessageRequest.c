@@ -17,7 +17,7 @@ typedef struct {
 } S;
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 UiWindow_CreateMessageRequest(void *p);
-extern void func_020e5354(void);
+extern void UiWindow_OpenRequest(void);
 void MenuWidget_SubmitHostMessageRequest(u8 *a, u16 b)
 {
     S s;
@@ -40,5 +40,5 @@ void MenuWidget_SubmitHostMessageRequest(u8 *a, u16 b)
     s.c2 = 1;
     s.f18 = 0;
     *(u32 *)(a + 0x88) = UiWindow_CreateMessageRequest(&s);
-    func_020e5354();
+    UiWindow_OpenRequest();
 }

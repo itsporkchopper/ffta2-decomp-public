@@ -4,7 +4,7 @@ extern u32 gItemInfoIconCharOffsets[];
 extern void ItemInfo_ClearItemIcon(u32 idx, u32 a);
 extern u32 ItemIcon_CopyTextureAndGetPaletteIndex(void *buf);
 extern void *Mem_AllocByCategory(u32 a, u32 b);
-extern void func_02085c0c(void *a, void *b, u32 c, u32 d, u32 e, u32 f, u32 g);
+extern void Graphics_ConvertIndexedImageToTiles(void *a, void *b, u32 c, u32 d, u32 e, u32 f, u32 g);
 extern void SubBgChar_QueueTransfer(u32 a, void *b, u32 c, u32 d, u32 e);
 extern void TransferQueue_PushAndFree(u32 a, u32 b, void *c, u32 d);
 
@@ -25,7 +25,7 @@ void ItemInfo_UpdateItemIcon(u32 iconSlot, u32 itemId, u32 bgIndex)
     }
     paletteIndex = (u8)ItemIcon_CopyTextureAndGetPaletteIndex(iconTexture);
     tileData = Mem_AllocByCategory(0x80, 0);
-    func_02085c0c(tileData, iconTexture, 0, 3, 0x10, 0x10, 0);
+    Graphics_ConvertIndexedImageToTiles(tileData, iconTexture, 0, 3, 0x10, 0x10, 0);
     SubBgChar_QueueTransfer(bgIndex, tileData, gItemInfoIconCharOffsets[iconSlot], 0x80, 1);
     switch (bgIndex) {
     case 0: tilemapTransferKind = 0x18; break;

@@ -6,7 +6,7 @@ typedef struct { u16 itemId; u8 b2; s8 quantity; } R;
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 ItemMenu_IsItemListed(u16 a, s32 b);
 extern u32 *func_020a0c74(void);
-extern void func_020efae0(u32 a, void *b, u32 c, void *d);
+extern void Unit_CheckEquipmentCandidate(u32 a, void *b, u32 c, void *d);
 extern u32 func_020f1a04(void);
 extern R *func_020f1a50(u32 i);
 extern s32 ItemMenu_GetItemCategory(u16 id);
@@ -42,7 +42,7 @@ s32 ItemMenu_BuildItemList(u16 *itemIds, u32 categoryIndex)
                 itemCandidate.h = i;
                 itemCandidate.b6 = 0;
                 itemCandidate.b7 = 1;
-                func_020efae0(data_02132410.selectedUnit, &itemCandidate, data_02132410.equipmentSlot, &compatibilityResult);
+                Unit_CheckEquipmentCandidate(data_02132410.selectedUnit, &itemCandidate, data_02132410.equipmentSlot, &compatibilityResult);
                 if (compatibilityResult != 0) {
                     { itemIds[itemCount] = i; itemCount = (u8)(itemCount + 1); }
                 }

@@ -1,7 +1,7 @@
 #include "types.h"
 extern void func_020c00ec(s32);
 extern void func_020d3b2c(s32);
-extern void func_02091da0(s32);
+extern void EventScript_RunIndexedProgramUntilYield(s32);
 extern s32 EventScript_GetQueueCount(void);
 extern u32 func_02091b30(void);
 extern void func_02091b40(u32);
@@ -23,7 +23,7 @@ s32 func_02091de4(s32 a)
     if (a <= 6) {
         if (a == 1) func_020c00ec(0);
         func_020d3b2c(2);
-        func_02091da0(a - 1);
+        EventScript_RunIndexedProgramUntilYield(a - 1);
         if (EventScript_GetQueueCount() != 0) r4 = 1; else r4 = 0;
         goto end;
     }
@@ -50,7 +50,7 @@ L1:
         func_02093a8c(r5, r4, func_020cb288(r5));
         func_02093e0c(0x60);
         if (func_02093acc(1) == 0) return 0;
-        func_02091da0(a);
+        EventScript_RunIndexedProgramUntilYield(a);
         if (EventScript_GetQueueCount() != 0) r4 = 1; else r4 = 0;
         if (func_020d3b40() == 2) func_02093e0c(0x61);
     }

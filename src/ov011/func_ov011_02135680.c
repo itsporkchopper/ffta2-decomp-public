@@ -21,7 +21,7 @@ extern void *PartyMenu_GetSelectedEntry(Self *);
 extern s32 func_020f1aac(void);
 extern s32 func_020f1b68(void);
 extern s32 func_020f1a50(s32);
-extern void func_020efae0(void *, s32, u32, s32 *);
+extern void Unit_CheckEquipmentCandidate(void *, s32, u32, s32 *);
 
 s32 func_ov011_02135680(Self *self) {
     void *obj;
@@ -44,7 +44,7 @@ s32 func_ov011_02135680(Self *self) {
     i = 0;
     goto cond;
 body:
-    func_020efae0(obj, func_020f1a50(i), (u8)self->q->w5f4, &out);
+    Unit_CheckEquipmentCandidate(obj, func_020f1a50(i), (u8)self->q->w5f4, &out);
     if (out != 0) {
         return 1;
     }

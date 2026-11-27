@@ -1,0 +1,35 @@
+#include "types.h"
+
+extern s32 data_02131690[2][2];
+extern s32 gUiWindows[];
+extern void func_020a4b40(void);
+extern void UiObj_Destroy(s32 p);
+extern void UiTextPanel_ReleaseGroup(void);
+
+void UiWindow_ReleaseSharedWindows(void)
+{
+    s32 i, j, z;
+
+    func_020a4b40();
+    i = z = 0;
+    goto c1;
+b1:
+    j = 0;
+    goto c2;
+b2:
+    if (data_02131690[i][j] != 0) {
+        UiObj_Destroy(data_02131690[i][j]);
+        data_02131690[i][j] = z;
+    }
+    j++;
+c2:
+    if (j < 2) goto b2;
+    i++;
+c1:
+    if (i < 2) goto b1;
+    if (gUiWindows[9] != 0) UiObj_Destroy(gUiWindows[9]);
+    if (gUiWindows[8] != 0) UiObj_Destroy(gUiWindows[8]);
+    if (gUiWindows[7] != 0) UiObj_Destroy(gUiWindows[7]);
+    if (gUiWindows[6] != 0) UiObj_Destroy(gUiWindows[6]);
+    UiTextPanel_ReleaseGroup();
+}

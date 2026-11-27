@@ -20,7 +20,7 @@ extern void Unit_SetFlag(u32 id, u32 a, u32 b);
 extern u32 func_02063524(u32 id);
 extern void func_02063574(u32 id);
 extern void func_020767a0(void *g, u32 a, u32 id);
-extern s32 func_020ebfb4(void *p, u32 e, u32 id, u32 d, u32 a, u32 b, u32 c, s32 f);
+extern s32 BattleScript_CallEntryFunctionWithArguments(void *p, u32 e, u32 id, u32 d, u32 a, u32 b, u32 c, s32 f);
 extern void func_0208317c(void *p);
 extern const u8 data_0211c8dc[];
 extern const u8 data_0211c8e4[];
@@ -155,7 +155,7 @@ s32 func_02076bb8(u8 *g, s32 x, s32 y, u16 d, u32 e, u32 id, Ent *ent, u32 a8, u
         func_020767a0(g, a8, id);
         rr = 0;
         if (a12 == 0) {
-            rr = func_020ebfb4(g + 0x94 + 0xc400, e, id, d, 0, 0x1000, 0, -1);
+            rr = BattleScript_CallEntryFunctionWithArguments(g + 0x94 + 0xc400, e, id, d, 0, 0x1000, 0, -1);
         }
         if (rr != 0) {
             *(u32 *)(g + 0xc930) |= 8;

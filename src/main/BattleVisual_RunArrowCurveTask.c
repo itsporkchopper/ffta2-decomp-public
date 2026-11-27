@@ -15,7 +15,7 @@ extern V4 Curve_EvaluatePointF32(void *obj, s32 mode, float t);
 extern I3 *BattleVisual_GetArrowOrientationIndex(I3 *a, I3 *b);
 extern s32 BattleVisual_StepArrowOrientation(s32 a, s32 b);
 extern void Battle_ClearArrowCardInstances(void);
-extern void func_0206dc48(s32 a, s32 b, s32 c, u32 d, u32 e, u32 f);
+extern void Battle_AppendProjectedArrowCard(s32 a, s32 b, s32 c, u32 d, u32 e, u32 f);
 extern ArrowUnitLinkAccess *func_0207b998(ArrowActionContextAccess *f);
 extern ArrowUnitLinkAccess *func_0207b9b0(ArrowActionContextAccess *f);
 extern u32 UnitActor_FindByUnit(void *a, u32 b);
@@ -91,7 +91,7 @@ body:
         arrowDirectionIndex = BattleVisual_StepArrowOrientation(arrowDirectionIndex, segmentDirection);
     }
     Battle_ClearArrowCardInstances();
-    func_0206dc48((s16)(s32)(100.0f * vb.x), (s16)(s32)(100.0f * vb.y), (s16)(s32)(100.0f * vb.z), 0x1f, 0, arrowDirectionIndex);
+    Battle_AppendProjectedArrowCard((s16)(s32)(100.0f * vb.x), (s16)(s32)(100.0f * vb.y), (s16)(s32)(100.0f * vb.z), 0x1f, 0, arrowDirectionIndex);
     task->yield(1);
     va = vb;
     t = t + visualState->curve->parameterStep;
@@ -142,7 +142,7 @@ cond:
         goto c2;
     b2:
         Battle_ClearArrowCardInstances();
-        func_0206dc48((s16)(s32)(100.0f * vb.x), (s16)(s32)(100.0f * vb.y), (s16)(s32)(100.0f * vb.z), 0x1f, 0, arrowDirectionIndex & 0xff);
+        Battle_AppendProjectedArrowCard((s16)(s32)(100.0f * vb.x), (s16)(s32)(100.0f * vb.y), (s16)(s32)(100.0f * vb.z), 0x1f, 0, arrowDirectionIndex & 0xff);
         task->yield(1);
         arrowDirectionIndex = arrowDirectionIndex + rotationStep;
         if (arrowDirectionIndex < 0) arrowDirectionIndex = 15;

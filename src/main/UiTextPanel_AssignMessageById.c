@@ -4,7 +4,7 @@ typedef struct { u32 pad[5]; void *f14; } G;
 extern G gUiWindows;
 extern P *UiTextPanel_FindById(u32);
 extern void UiTextPanel_Hide(P *, u32);
-extern s32 func_020de914(P *, u32, u32, u32);
+extern s32 UiTextPanel_AssignMessageAndShow(P *, u32, u32, u32);
 extern s32 UiTextPanel_FindInUseBySelectors(u32, u32);
 extern P *UiTextPanel_FindUnusedSlot(u32, u32);
 #pragma opt_lifetimes off
@@ -17,7 +17,7 @@ s32 UiTextPanel_AssignMessageById(u32 a, u32 b, u32 c)
     if (p != 0) {
         i = p->f81;
         UiTextPanel_Hide(p, 1);
-        return func_020de914(p, b, i, c);
+        return UiTextPanel_AssignMessageAndShow(p, b, i, c);
     }
     i = 0;
     goto cond;
@@ -30,5 +30,5 @@ out:
     if (i >= 3) return 0;
     p = UiTextPanel_FindUnusedSlot(a, c);
     if (p == 0) return 0;
-    return func_020de914(p, b, i, c);
+    return UiTextPanel_AssignMessageAndShow(p, b, i, c);
 }

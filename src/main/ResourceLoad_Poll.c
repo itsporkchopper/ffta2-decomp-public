@@ -8,7 +8,7 @@ extern s32 UiTexture_IsLoadRequestInactive(u32);
 extern s32 SystemData_PollLoads(void);
 extern s32 Sound_FinishCommonBankLoads(u32);
 extern s32 ItemIcon_PollLoads(void);
-extern s32 func_020cba64(void);
+extern s32 ResourceLoad_PollEntryDataPairLoads(void);
 extern s32 UiResource_AreLoadsComplete(void);
 extern s32 FileEntry_IsDone(u32);
 extern void FileEntry_Close(u32);
@@ -90,7 +90,7 @@ body1:
                 if (ItemIcon_PollLoads() != 0) entry->state = 0;
                 break;
             case 13:
-                if (func_020cba64() != 0) entry->state = 0;
+                if (ResourceLoad_PollEntryDataPairLoads() != 0) entry->state = 0;
                 break;
             default:
                 break;
@@ -147,7 +147,7 @@ body1:
                 if (group->f90 & 0x1000) entry->state = 3;
                 break;
             case 13:
-                if (func_020cba64() != 0) entry->state = 3;
+                if (ResourceLoad_PollEntryDataPairLoads() != 0) entry->state = 3;
                 break;
             default:
                 break;

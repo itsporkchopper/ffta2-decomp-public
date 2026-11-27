@@ -5,7 +5,7 @@ extern s32 EventScript_GetSceneTransitionState(void);
 extern void EventScript_SetSceneTransitionState(s32);
 extern s32 Map_IsInitialized(void);
 extern void func_02088a54(void);
-extern s32 func_02088ac0(void);
+extern s32 Scene_IsMapAndRequiredEfxReady(void);
 extern void func_02088b00(void);
 extern s32 FileEntry_AreAllDone(void);
 extern void FileEntry_SetReadChunkSize(s32);
@@ -24,7 +24,7 @@ extern void EventScript_Enqueue(void);
 extern void SystemData_FreeTable(s32);
 extern s32 func_0206f084(void);
 extern void func_020891c4(void);
-extern void func_0206f810(void);
+extern void Battle_DestroyContext(void);
 extern void MapCursor_DisableGlobal(void);
 extern void Map_ReleaseContext(void);
 extern void Sound_UnloadCommonBanks(s32);
@@ -43,7 +43,7 @@ s32 func_02088b58(void)
         }
         break;
     case 2:
-        if (func_02088ac0() != 0) {
+        if (Scene_IsMapAndRequiredEfxReady() != 0) {
             func_02088b00();
             EventScript_SetSceneTransitionState(3);
         }
@@ -103,7 +103,7 @@ s32 func_02088b58(void)
             if (func_0206f084() != 0) {
                 FileEntry_SetReadChunkSize(0x800);
                 func_020891c4();
-                func_0206f810();
+                Battle_DestroyContext();
                 MapCursor_DisableGlobal();
                 Map_ReleaseContext();
                 Sound_UnloadCommonBanks(10);

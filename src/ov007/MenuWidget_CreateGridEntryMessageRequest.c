@@ -31,7 +31,7 @@ extern BOOL func_020f5120(u32 id);
 extern BOOL func_020f51f8(u32 id);
 extern u32 MenuWidget_GetEntryDisplayVariant(u32 id);
 extern u8 *UiWindow_CreateMessageRequest(Q *q);
-extern void func_020e5354(u8 *object);
+extern void UiWindow_OpenRequest(u8 *object);
 
 void MenuWidget_CreateGridEntryMessageRequest(u8 *p)
 {
@@ -84,6 +84,6 @@ void MenuWidget_CreateGridEntryMessageRequest(u8 *p)
     {
         u8 *object = UiWindow_CreateMessageRequest(&q);
         *(u8 **)(p + 0x728) = object;
-        func_020e5354(object);
+        UiWindow_OpenRequest(object);
     }
 }

@@ -52,7 +52,7 @@ extern s32 func_0207b9b8(u32);
 extern u8 *Mem_AllocHeap5(s32);
 extern Item *func_0207b9f0(u32, s32);
 extern s32 func_02047068(u16);
-extern void func_02045a0c(u8 *, s32);
+extern void Dir_ShufflePositions(u8 *, s32);
 extern s32 func_0207702c(u32, u8 *, u8 *, s32, u8 *, u16);
 extern s32 func_02048cf4(u16);
 extern u32 Unit_FindAtTile(u32, u32);
@@ -125,7 +125,7 @@ extern u32 func_020458f4(u32);
 extern void SaveData_SetFlag(u32, s32);
 extern s32 func_02047104(u16);
 extern s32 func_020984d8(s32);
-extern u8 func_02066d34(s32, u32, u32);
+extern u8 Battle_GetDirectionToFilteredUnitCentroid(s32, u32, u32);
 extern s32 func_020967dc(s32);
 extern s32 func_0209648c(u32, u32, u32, u32, s32);
 extern void func_02066b14(s32);
@@ -299,13 +299,13 @@ u32 func_02077520(u32 p0, u8 *g0, A *d0, u32 a3, u8 p4, u8 p5, u16 p6, s32 p7, v
         func_02045f50(sc8, e->f38, e->f2e, (u16)d->fc, (d->b11 ? 0x20 : 0) | 1, p4, p5, (s8)e->a.x, (s8)e->a.y);
     }
     if (func_02047068((u16)d->fc) != 0) {
-        func_02045a0c(sc8, sbc);
+        Dir_ShufflePositions(sc8, sbc);
         sbc = func_0207702c(e->f38, sc8, sc8, sbc, g, (u16)d->fc);
     }
     if (p10 != 0) {
         if (sbc > 0) sbc = 1;
     } else if (p7 == 0 && func_02048cf4((u16)d->fc) != 0) {
-        func_02045a0c(sc8, sbc);
+        Dir_ShufflePositions(sc8, sbc);
         r5 = 0;
         goto c77ca8;
     b77c50:
@@ -829,7 +829,7 @@ c79aa0:
     if (sb8 < sbc) goto b77ff8;
     if (func_020470b4(id) != 0) {
         s32 nn;
-        func_02045a0c(sc8, sbc);
+        Dir_ShufflePositions(sc8, sbc);
         nn = sbc;
         if (sbc > 3) nn = 3;
         sc4 = sc8;
@@ -858,7 +858,7 @@ c79aa0:
             s32 hv;
             u8 dirv;
             if (func_020984d8(-1) == 0) goto l79d44;
-            dirv = func_02066d34(flg(a3, 1) == 0, sc4[0], sc4[1]);
+            dirv = Battle_GetDirectionToFilteredUnitCentroid(flg(a3, 1) == 0, sc4[0], sc4[1]);
             hv = func_020967dc(0x7f);
             if (hv != 0xff) {
                 hv = func_0209648c((u8)hv, 0x80, sc4[0], sc4[1], dirv);

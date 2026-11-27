@@ -6,7 +6,7 @@ typedef struct { u8 pad[0x7c]; s32 f7c; u8 pad2[0x10]; s32 f90; } O;
 extern struct { s32 f0; O *f4; } gUiWindows;
 extern void UiWindow_ResetRequestState(O *);
 extern void func_020daac8(O *, s32);
-extern void func_020e55f8(O *);
+extern void UiSequence_ProcessCommands(O *);
 extern s32 UiObj_CallHandler(s32, Cfg *);
 extern void func_020e605c(s32, s32);
 extern s32 UiSequence_GetCurrentCommandType(O *);
@@ -28,7 +28,7 @@ s32 func_020dadd0(O *self, Msg *m)
         func_020daac8(self, m->f8);
         break;
     case 8:
-        func_020e55f8(self);
+        UiSequence_ProcessCommands(self);
         break;
     case 0xe:
         ca.f0 = 0xe;

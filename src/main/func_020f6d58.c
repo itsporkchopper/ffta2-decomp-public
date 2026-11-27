@@ -46,7 +46,7 @@ extern s32 MenuWidget_FindPackedChoiceIndexByType(E *, u32);
 extern void *UiWindow_CreateChoiceRequest(void *);
 extern void UiObj_SetRect(O *, s32, s32, s32, s32);
 extern void UiObj_ShowTree(O *);
-extern void func_020e5354(void *);
+extern void UiWindow_OpenRequest(void *);
 extern void UiWindow_SetRequestChoiceEnabled(void *, u32, u32);
 extern s32 func_020e5490(void *);
 extern s32 UiWindow_IsRequestComplete(void *);
@@ -100,7 +100,7 @@ s32 func_020f6d58(O *o, Msg *m)
     }
     case 3: {
         s32 i;
-        func_020e5354(o->f8c);
+        UiWindow_OpenRequest(o->f8c);
         i = 0;
         goto c3;
     b3:
