@@ -3,7 +3,7 @@
 extern void MI_CpuFill8(void *a, u32 b, u32 c);
 extern u32 Msg_GetString(u32 a, u32 b, u32 c);
 extern void Text_Copy(void *a, u32 b);
-extern void func_0204acf4(void *a, void *b, u32 c);
+extern void Text_ConcatFirstSegments(void *a, void *b, u32 c);
 extern void func_020e0d58(u32 a, void *b);
 extern u8 data_ov007_02142984[];
 extern u16 gMenuWidgetOptionalTextSuffixMessageIds[];
@@ -22,7 +22,7 @@ void MenuWidget_UpdateIndexedTextPanel(u8 *p, u32 idx)
     v = gMenuWidgetOptionalTextSuffixMessageIds[idx];
     if (v != 0xffff) {
         r = Msg_GetString(v, 0, 0);
-        func_0204acf4(data_ov007_02142984, data_ov007_02142984, r);
+        Text_ConcatFirstSegments(data_ov007_02142984, data_ov007_02142984, r);
     }
     func_020e0d58(0x63, data_ov007_02142984);
 }

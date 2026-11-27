@@ -28,7 +28,7 @@ extern const volatile s16 data_02114774[];
 extern E *func_0203407c(void *o, s32 idx, s32 mode);
 extern u8 Graphics_AdvancePolygonId(void);
 extern void func_ov000_01ffea18(void *o, void *a, void *b);
-extern void func_ov000_01ffeb28(void *o, void *a, void *b);
+extern void Color_MultiplyRgbaBytes(void *o, void *a, void *b);
 extern void func_0203412c(void *o, void *e, void *r);
 extern s16 *Graphics_GetNormalizedFirstColumn(void);
 extern s16 *Graphics_GetNormalizedSecondColumn(void);
@@ -109,7 +109,7 @@ top:
             v[1] = (s32)(0u - (u32)v[1]); v[5] = (s32)(0u - (u32)v[5]); v[9] = (s32)(0u - (u32)v[9]); v[13] = (s32)(0u - (u32)v[13]);
         }
     }
-    func_ov000_01ffeb28(col, (u8 *)e + 0x60, (u8 *)s + 0x3c);
+    Color_MultiplyRgbaBytes(col, (u8 *)e + 0x60, (u8 *)s + 0x3c);
     if (col[3] <= 1) goto done;
     func_0203412c(obj, e, &r);
     if (((Flags *)&s->flags)->b0) {

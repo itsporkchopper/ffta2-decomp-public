@@ -4,12 +4,12 @@ typedef struct V { s32 x, y, z, w; } V;
 typedef struct K { u8 pad[0x49]; u8 b0 : 1; u8 b1 : 1; u8 b2 : 1; u8 b3 : 1; } K;
 extern V Curve_EvaluateVector(void *k, s32 n);
 extern void Vec3_AddTo(void *a, void *b);
-extern void func_ov000_01ffe9b4(void *a, void *b);
+extern void Vec3_MultiplyComponentsFx32InPlace(void *a, void *b);
 extern void Mtx_SetCurrent(void *a);
 extern void Mtx_TransformPoint(void *a, void *b);
 extern s32 func_ov000_01ffed38(void *a, s32 b);
 extern s32 func_ov000_01fff668(void *a, s32 b);
-extern void func_ov000_01ffeb28(void *a, void *b, void *c);
+extern void Color_MultiplyRgbaBytes(void *a, void *b, void *c);
 extern void func_020e8778(void *a, void *b);
 extern void EfxNode_ProcessActivationSlots(s32 a, void *o);
 
@@ -36,7 +36,7 @@ void func_020e8008(u8 *o)
     if (((K *)k)->b3) Vec3_AddTo(o + 0xf0, o + 0xc0);
     vc = Curve_EvaluateVector(k + 0xfc, *(s32 *)(o + 0x28));
     *(V *)(o + 0x100) = vc;
-    if (((K *)k)->b2) func_ov000_01ffe9b4(o + 0x100, o + 0xe0);
+    if (((K *)k)->b2) Vec3_MultiplyComponentsFx32InPlace(o + 0x100, o + 0xe0);
     r = func_ov000_01ffed38(k + 0x130, *(s32 *)(o + 0x28));
     *(s32 *)(o + 0x20c) = r;
     if (r < 0) {
@@ -58,7 +58,7 @@ void func_020e8008(u8 *o)
             *(s32 *)(o + 0x1d4) = r;
             t = r;
             if (*(s32 *)(o + 0x1d0) != 0x10101010) {
-                func_ov000_01ffeb28(o + 0x1d4, o + 0x1d4, o + 0x1d0);
+                Color_MultiplyRgbaBytes(o + 0x1d4, o + 0x1d4, o + 0x1d0);
             }
             func_020e8778(*(void **)(k + 0x154), o + 0x1d4);
         }

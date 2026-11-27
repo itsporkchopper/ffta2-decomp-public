@@ -14,14 +14,14 @@ extern s32 data_02132110[];
 extern E14 data_02132164[];
 extern s32 data_02132108;
 extern s32 data_02132104;
-extern s32 func_02100f10(s32);
+extern s32 MenuGraphics_ResolveSceneIndex(s32);
 extern void Task_Kill(s32);
 extern void func_020ebc64(void);
 
 void func_02101230(s32 a)
 {
     s32 cur = data_0213210c;
-    s32 nxt = func_02100f10(a);
+    s32 nxt = MenuGraphics_ResolveSceneIndex(a);
     s32 c1 = data_02132110[cur];
     E14 *e = &data_02132164[c1];
     s32 c2 = data_02132110[nxt];

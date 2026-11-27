@@ -5,10 +5,10 @@ extern s32 Curve_EvaluateChannel(void *in, s32 s);
 extern void Vec3_AddTo(void *a, void *b);
 extern void Mtx_BuildFromRotation(void *a, void *b, s32 c);
 extern void func_ov000_01ffe7a4(void *a, void *b, void *c);
-extern void func_ov000_01ffe4d8(void *a);
+extern void Vec3_NormalizeWithZeroW(void *a);
 extern void Mtx_SetCurrent(void *a);
 extern void Mtx_TransformPoint(void *a, void *b);
-extern void func_ov000_01ffe444(void *a, s32 b);
+extern void Vec3_MultiplyFx32InPlace(void *a, s32 b);
 extern void MTX_Concat44(void *a, void *b, void *c);
 extern void EfxNodeResource_ApplyAttachmentTransform(void *o);
 
@@ -57,7 +57,7 @@ void func_0202c22c(u8 *o, s32 a)
         MTX_Concat44(&w.b50, &w.b10, &w.b50);
     }
     if (q->f264_b != 0 && q->f264_b != 1 && q->f264_b == 2) {
-        func_ov000_01ffe4d8(o + 0x11c);
+        Vec3_NormalizeWithZeroW(o + 0x11c);
         func_ov000_01ffe7a4(&w.b10, o + 0x11c, o + 0x12c);
         Mtx_BuildFromRotation(&w.va0, &w.b50, (*(Q **)(o + 0xec))->f251);
         MTX_Concat44(&w.b50, &w.b10, &w.b50);
@@ -70,8 +70,8 @@ void func_0202c22c(u8 *o, s32 a)
         w.v90[1] = 0;
         w.v90[2] = 0;
         Mtx_TransformPoint(w.v90, o + 0x7c);
-        func_ov000_01ffe4d8(o + 0x7c);
-        func_ov000_01ffe444(o + 0x7c, r5);
+        Vec3_NormalizeWithZeroW(o + 0x7c);
+        Vec3_MultiplyFx32InPlace(o + 0x7c, r5);
     } else {
         w.v90[0] = r5;
         w.v90[1] = 0;

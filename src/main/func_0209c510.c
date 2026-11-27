@@ -8,11 +8,11 @@ extern void func_02024d9c(s32 a);
 extern u32 UiLayout_Load(const char *a, s32 b);
 extern s32 func_02024dd8(void);
 extern s32 UiResource_AreLoadsComplete(void);
-extern void func_0209c488(O *o);
+extern void EventMessage_CreateSegmentedTextPanel(O *o);
 extern void func_02024e08(void);
-extern void func_0209c4c8(O *o);
+extern void EventMessage_RequestSegmentedTextPanelDestroy(O *o);
 extern void func_02024e78(void);
-extern s32 func_0209c4e0(O *o);
+extern s32 EventMessage_PollSegmentedTextPanelAbsent(O *o);
 extern s32 func_02024ea0(void);
 extern void UiResource_FreeLoadedData(u32 a);
 extern void EventScript_FinalizeTaskContext(R *r);
@@ -34,7 +34,7 @@ void func_0209c510(R *r)
     case 1:
         if (func_02024dd8() == 0) return;
         if (UiResource_AreLoadsComplete() == 0) return;
-        func_0209c488(o);
+        EventMessage_CreateSegmentedTextPanel(o);
         func_02024e08();
         o->st = 2;
         return;
@@ -44,11 +44,11 @@ void func_0209c510(R *r)
             if (func_0209c718() == 0) return;
         }
         o->st = 3;
-        func_0209c4c8(o);
+        EventMessage_RequestSegmentedTextPanelDestroy(o);
         func_02024e78();
         return;
     case 3:
-        if (func_0209c4e0(o) == 0) return;
+        if (EventMessage_PollSegmentedTextPanelAbsent(o) == 0) return;
         if (func_02024ea0() != 0) o->st = 4;
         return;
     case 4:

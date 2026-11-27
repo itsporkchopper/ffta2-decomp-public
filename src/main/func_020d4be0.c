@@ -43,7 +43,7 @@ extern Sp *UiTexture_GetRect(Pt *, u32);
 extern s32 func_02090f08(void);
 extern void *func_02090f8c(void);
 extern s32 func_02090f60(void);
-extern u32 func_020d70e0(Cr *, u32);
+extern u32 Color_ModulateBgr555WithRgba(Cr *, u32);
 extern Q *Graphics_SubtractRectsFromTexturedColorQuad(Q *, void *, s32, Q *);
 
 #define W(a, v) (*(vu32 *)(a) = (v))
@@ -181,7 +181,7 @@ ib:
         goto vc;
     vb:
         if (r9->f8 == 0) {
-            col = func_020d70e0(r11, e->k[j]);
+            col = Color_ModulateBgr555WithRgba(r11, e->k[j]);
         }
         b[0] = col;
         b[2] = (u32)(u16)(s16)(xs[j] >> 8) | ((u32)(u16)(s16)(ys[j] >> 8) << 16);
@@ -207,7 +207,7 @@ sb:
         if (q.s[4 + j] <= sy) goto sdone;
     }
     if (r9->f8 == 0) {
-        col = func_020d70e0(r11, e->k[j]);
+        col = Color_ModulateBgr555WithRgba(r11, e->k[j]);
     }
     q.c[j] = col;
     q.w[j] = xs[j];

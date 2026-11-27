@@ -29,12 +29,12 @@ extern s32 UiResource_AreLoadsComplete(void);
 extern void func_ov011_0213ca74(G *);
 extern void PartyMenu_UnloadStoredMessageGroups(G *);
 extern void func_ov011_0213dad0(G *);
-extern s32 func_ov011_0213dc90(G *);
+extern s32 PartyMenu_AreStoredMessageGroupsLoaded(G *);
 extern s32 MsgGroup_PollAllPendingLoads(void);
 extern s32 PartyMenu_ProcessViewRequest(G *);
 extern void MsgGroup_Unload(s32);
 extern void PartyMenu_TeardownWindowSlots(G *);
-extern s32 func_ov011_0213d340(G *);
+extern s32 PartyMenu_PollWindowSlotsAbsent(G *);
 extern void PartyMenu_ReleaseTexturesAndLoadedData(G *);
 extern void ItemIcon_UnloadSlot(s32);
 extern void PartyMenu_FreeContext(void);
@@ -78,7 +78,7 @@ void func_ov011_0213ff40(Self *self) {
         self->st = 10;
         break;
     case 10:
-        if (func_ov011_0213dc90(g) != 0) {
+        if (PartyMenu_AreStoredMessageGroupsLoaded(g) != 0) {
             if (MsgGroup_PollAllPendingLoads() != 0) {
                 self->st = PartyMenu_ProcessViewRequest(g);
             }
@@ -98,7 +98,7 @@ void func_ov011_0213ff40(Self *self) {
         }
         break;
     case 0x39:
-        if (func_ov011_0213d340(g) != 0) {
+        if (PartyMenu_PollWindowSlotsAbsent(g) != 0) {
             if (ItemInfo_IsMenuTransitionIdle() != 0) {
                 PartyMenu_ReleaseTexturesAndLoadedData(g);
                 ItemIcon_UnloadSlot(3);

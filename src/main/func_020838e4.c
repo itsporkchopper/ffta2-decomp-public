@@ -1,6 +1,6 @@
 #include "types.h"
 extern void func_02084398(s32);
-extern void func_020882c4(void);
+extern void Bg_EnableAllSubScroll(void);
 extern void func_0204bed4(void);
 extern void func_02053260(void);
 extern s32 Scene_GetSubmode(void);
@@ -11,7 +11,7 @@ extern void func_02088168();
 void func_020838e4(s32 r4)
 {
     func_02084398(r4);
-    func_020882c4();
+    Bg_EnableAllSubScroll();
     func_0204bed4();
     func_02053260();
     switch (r4) {

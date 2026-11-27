@@ -23,7 +23,7 @@ extern u32 Pad_GetHeld(void);
 extern u32 Touch_GetFlags(void);
 extern s32 UiTextPanel_GetTouchStateById(s32);
 extern s32 UiList_HandleInput(void *, u32, u32, u32, u32);
-extern void func_020e0c78(s32, s32);
+extern void UiTextPanel_SetPaletteFlashEnabledById(s32, s32);
 extern void Sound_PlayMenuEffect(s32);
 extern void UiList_SendIndexedControlEvent(void *, u32);
 
@@ -52,7 +52,7 @@ void PartyMenu_ProcessPreviewListInput(Self *self) {
         return;
     }
     if (a & 0x800) {
-        func_020e0c78(0x20, 1);
+        UiTextPanel_SetPaletteFlashEnabledById(0x20, 1);
         Sound_PlayMenuEffect(8);
         UiList_SendIndexedControlEvent(self->map, 0x8003);
         return;

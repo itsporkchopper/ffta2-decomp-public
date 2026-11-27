@@ -48,7 +48,7 @@ typedef struct {
 } Self;
 
 extern P *UiElement_FindById(void *, s32);
-extern void func_020b491c(void *, s32, s32);
+extern void UiList_UpdateSelectedRowMarker(void *, s32, s32);
 extern s32 UiElement_GetLayoutRelativeX(P *);
 extern void func_020b18c4(void *, s8);
 extern void UiText_SetString(P *, void *, s32);
@@ -66,7 +66,7 @@ s32 func_ov011_02135960(Self *self, void *x, s32 a, s32 idx) {
     p = UiElement_FindById(x, 6);
     h8 = p->h10;
     p->f22 = idx != 5;
-    func_020b491c(self->o, a, idx);
+    UiList_UpdateSelectedRowMarker(self->o, a, idx);
     p = UiElement_FindById(x, 2);
     if (idx != 5) {
         p->hc = UiElement_GetLayoutRelativeX(p);

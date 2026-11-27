@@ -16,7 +16,7 @@ extern s32 func_0210dca4(u8 *);
 extern void func_0201e544(s32);
 extern void func_020849c0(void);
 extern void EventScript_ReloadMessageIndex(void);
-extern void func_02101108(u8 *);
+extern void MenuGraphics_LoadLocalizedIndex(u8 *);
 extern s32 func_02093c6c(s32);
 extern void SoftReset_ClearInhibit(s32);
 extern void Scene_RequestChange(u32);
@@ -61,7 +61,7 @@ void Title_RunScene(u8 *o)
     case 4:
         func_020849c0();
         EventScript_ReloadMessageIndex();
-        func_02101108(o);
+        MenuGraphics_LoadLocalizedIndex(o);
         Scene_SetSubmode(0);
         r = 9;
         break;

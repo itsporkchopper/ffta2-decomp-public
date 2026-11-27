@@ -20,13 +20,13 @@ extern void MapCursor_GetTilePosition(s16 *a, s16 *b, s16 *c);
 extern void func_02092234(s16 *a, s16 *b, s16 *c, s32 d, s32 e);
 extern s32 func_020e0934(void);
 extern void func_020e08d4(s32 v);
-extern void func_020e0950(s32 v);
+extern void UiWindow_SetFixedPointValue(s32 v);
 extern void func_020575c8(void *p);
 extern void func_020440a0(void);
 extern void func_02047f5c(u32 v);
 extern void SpriteResource_PurgeUnusedGraphics(void *p);
 extern void SpriteResource_UpdateLoads(void *p);
-extern void func_02064a48(void *p);
+extern void UnitActorManager_ProcessCommandQueues(void *p);
 extern void ScriptVm_PushArguments(u32 a, const void *b, ...);
 extern s32 ScriptVm_CallFunction(u32 a, s32 b, s32 c);
 extern s32 func_02061bdc(void *p, s32 a, s32 b, u32 c, s32 d);
@@ -60,7 +60,7 @@ void func_02057614(void)
             func_020e08d4(F(0xc938));
         } else {
             G *g = Battle_GetContext();
-            if (*(s16 *)((u8 *)g + 0xc93a) != F(0xc938)) func_020e0950(F(0xc938));
+            if (*(s16 *)((u8 *)g + 0xc93a) != F(0xc938)) UiWindow_SetFixedPointValue(F(0xc938));
         }
         {
             G *g = Battle_GetContext();
@@ -72,7 +72,7 @@ void func_02057614(void)
     if (U32(0xc920) != 0) func_02047f5c(U32(0xc920));
     SpriteResource_PurgeUnusedGraphics(Battle_GetContext());
     SpriteResource_UpdateLoads(Battle_GetContext());
-    func_02064a48(PTR(0x9db8));
+    UnitActorManager_ProcessCommandQueues(PTR(0x9db8));
     if (Battle_GetContext()->f930 & 1) {
         ScriptVm_PushArguments(Battle_GetContext()->f910, data_0211c434);
         r4 = ScriptVm_CallFunction(Battle_GetContext()->f910, 4, 1);

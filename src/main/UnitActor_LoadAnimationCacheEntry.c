@@ -23,7 +23,7 @@ extern BOOL SpriteAnim_AreResourcesReady(SpriteAnimationAccess *);
 extern void func_0203f2f8(SpriteAnimationAccess *, u32);
 extern void SpriteAnim_SetPaused(SpriteAnimationAccess *, u32);
 extern void SpriteAnim_TransferRenderState(u32, SpriteAnimationAccess *, SpriteAnimationAccess *);
-extern void func_0203e0e0(u32, SpriteAnimationAccess *);
+extern void SpriteAnim_AddToActiveList(u32, SpriteAnimationAccess *);
 extern BOOL SpriteAnim_HasDirectionBankLayers(SpriteAnimationAccess *, u32);
 extern void UnitActorManager_SetAnimationFrame(ActorManagerAccess *, ActorAnimationAccess *, u32);
 extern void UnitActor_SetPaletteUpdatesEnabled(ActorAnimationAccess *, u32);
@@ -174,7 +174,7 @@ lcond:
         entry->animation->animationFlags |= 1;
         entry->animation->animationFlags &= ~0x80;
     }
-    if (registerAnimation != 0) func_0203e0e0(manager->spriteManager, entry->animation);
+    if (registerAnimation != 0) SpriteAnim_AddToActiveList(manager->spriteManager, entry->animation);
     if (b != 0) {
         actor->f7c = List_Prepend(actor->f7c, entry);
     } else {

@@ -6,7 +6,7 @@ typedef struct { u32 f0, f4, f8, fc; u8 oamCursor; } G;
 extern G gMenuGraphicsControl;
 extern T gSubOamBuffer[];
 extern u32 Oam_PackShapeAndSize(u32 a, u32 b);
-extern void func_02102a2c(void);
+extern void MenuGraphics_AdvanceSubOamCursor(void);
 #pragma opt_strength_reduction off
 #pragma opt_loop_invariants off
 u32 MenuGraphics_DrawSubSpriteRange(L *spriteList, s32 spriteIndex, s32 lastSpriteIndex, u8 dx, u8 dy, u8 priority, u32 a6, s32 paletteOverride)
@@ -35,7 +35,7 @@ body:
         x = sprite->x + dx;
         oamEntries[outputIndex].packedAttributes01 = shapeAndSize | ((u8)y | (a6 << 13)) | ((u32)(x << 23) >> 7);
         oamEntries[outputIndex].attribute2 = baseAttribute2 | (priority << 10) | (paletteIndex << 12);
-        func_02102a2c();
+        MenuGraphics_AdvanceSubOamCursor();
         spriteIndex++;
         outputIndex++;
 cond:

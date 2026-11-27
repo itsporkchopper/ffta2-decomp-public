@@ -66,7 +66,7 @@ extern void *Shop_WaitForChoiceConfirmation(void *, u32);
 extern u32 Obj_GetStateById(u32);
 extern void Obj_DestroyById(u32 *);
 extern void ItemMenu_OpenQuantitySelector(u32, s32);
-extern void func_020e0c78(u32, u32);
+extern void UiTextPanel_SetPaletteFlashEnabledById(u32, u32);
 extern void ItemMenu_DismissPanels(u32, u32, void *, void *, void *, void *, u32);
 extern u32 ItemMenu_PollQuantitySelectorOpen(void);
 extern u32 ItemMenu_PollQuantitySelectorClosed(void);
@@ -204,7 +204,7 @@ lc1:
                 break;
             }
             if (m & 2) {
-                func_020e0c78(0x4a, 1);
+                UiTextPanel_SetPaletteFlashEnabledById(0x4a, 1);
                 Sound_PlayMenuEffect(4);
                 ItemMenu_DismissPanels(0, 1, o, a, b, c, 0);
                 goto done;

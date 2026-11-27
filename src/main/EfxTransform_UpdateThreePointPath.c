@@ -8,7 +8,7 @@ extern s32 EfxTransform_UpdateCurves(void *self);
 extern s32 Curve_EvaluateAttachedPosition(void *a, void *b, void *c, void *d);
 extern s32 Curve_EvaluateChannel(void *p, s32 a);
 extern void Vec3_SubtractInPlace(void *a, void *b);
-extern void func_ov000_01ffe444(void *a, s32 b);
+extern void Vec3_MultiplyFx32InPlace(void *a, s32 b);
 extern void Vec3_AddTo(void *a, void *b);
 extern void Vec3_EvaluateQuadraticBSplineFx32(s32 k, void *a, void *d);
 extern s32 Vec3_CalculateDistance(void *a, void *b);
@@ -46,7 +46,7 @@ s32 EfxTransform_UpdateThreePointPath(S *transform, s32 delta)
         } else {
             k = FX_Div(t, x6 * 2);
             Vec3_SubtractInPlace(&controlPoint, &startPoint);
-            func_ov000_01ffe444(&controlPoint, k);
+            Vec3_MultiplyFx32InPlace(&controlPoint, k);
             Vec3_AddTo(&controlPoint, &startPoint);
             position = controlPoint;
         }
@@ -56,7 +56,7 @@ s32 EfxTransform_UpdateThreePointPath(S *transform, s32 delta)
         } else {
             k = FX_Div(t - x6 * 2, 0x1000 - x6 * 2);
             Vec3_SubtractInPlace(&endPoint, &controlPoint);
-            func_ov000_01ffe444(&endPoint, k);
+            Vec3_MultiplyFx32InPlace(&endPoint, k);
             Vec3_AddTo(&endPoint, &controlPoint);
             position = endPoint;
         }

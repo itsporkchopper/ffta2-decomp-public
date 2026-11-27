@@ -8,7 +8,7 @@ extern void func_020ddc10(void);
 extern void func_020de1e4(void);
 extern void func_020de3a4(void);
 extern void func_020de4e8(void);
-extern void func_020e0f28(void);
+extern void UiTextPanel_AcquireGroup(void);
 
 void func_020dfe44(void)
 {
@@ -36,5 +36,5 @@ c1:
     UiObj_Create(0, 0x84, func_020de1e4, 0);
     UiObj_Create(0, 0x88, func_020de3a4, 0);
     UiObj_Create(0, 0x80, func_020de4e8, 0);
-    func_020e0f28();
+    UiTextPanel_AcquireGroup();
 }

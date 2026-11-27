@@ -6,7 +6,7 @@ extern u32 data_02131448[];
 extern u32 data_02131450[];
 extern void func_020cba08(void);
 extern u32 UiResource_LoadFileByMode(u8 *a, s32 b, s32 c);
-extern u32 *func_020a4004(u32 h, u8 *name, u32 idx, u32 d, s32 e, s32 f);
+extern u32 *FileEntry_LoadPackedAllocatedByMode(u32 h, u8 *name, u32 idx, u32 d, s32 e, s32 f);
 extern void Mem_Free(u32);
 
 void func_020cb968(u32 a, u32 b)
@@ -23,7 +23,7 @@ void func_020cb968(u32 a, u32 b)
     goto cond;
 body:
     {
-        u32 *p = func_020a4004(h, nm, i + s, b, 1, 1);
+        u32 *p = FileEntry_LoadPackedAllocatedByMode(h, nm, i + s, b, 1, 1);
         data_02131448[i] = p[4];
         data_02131450[i] = (u32)p;
         i++;

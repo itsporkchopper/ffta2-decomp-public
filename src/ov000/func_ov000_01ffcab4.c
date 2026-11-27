@@ -87,7 +87,7 @@ extern void G3_LoadMtx44(u32);
 extern void G3_LoadMtx43(u32);
 extern u32 G3X_GetPositionTestResult(void *, void *);
 extern u32 G3X_GetClipMtx(void *);
-extern void func_ov000_01ffaecc(void *, u32, u32);
+extern void Graphics_AppendCommandRecord(void *, u32, u32);
 extern u32 func_0203c118(void);
 
 void func_ov000_01ffcab4(Src *p, u32 a1, u16 *a2, u32 a3, s32 *a4, u32 a5, u32 a6, u32 a7, u8 *a8, u32 a9, u32 a10, u32 a11)
@@ -164,7 +164,7 @@ void func_ov000_01ffcab4(Src *p, u32 a1, u16 *a2, u32 a3, s32 *a4, u32 a5, u32 a
     r4->f94 = a2[11];
     *(P8 *)&r4->f98 = *(P8 *)gGraphicsCommandTrailer;
     do { } while (G3X_GetPositionTestResult(&t, &q) != 0);
-    func_ov000_01ffaecc(r4, 0xa0, t.c - a6);
+    Graphics_AppendCommandRecord(r4, 0xa0, t.c - a6);
     do { } while (G3X_GetClipMtx((u8 *)r4 + 0x14) != 0);
     *(vu32 *)0x4000448 = 1;
     if (flag == 0) return;

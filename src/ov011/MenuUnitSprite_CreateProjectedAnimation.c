@@ -26,7 +26,7 @@ extern u32 Unit_GetProperty(void *, s32);
 extern void SpriteInstance_InitForProjection(void *);
 extern u32 Unit_GetDataProperty(void *, s32);
 extern MenuUnitAnimationFlagsAccess *SpriteAnim_Create(void *, u32, u32, s32, s32);
-extern void func_0203e0e0(void *, void *);
+extern void SpriteAnim_AddToActiveList(void *, void *);
 extern void SpriteAnim_AttachInstance(void *, void *);
 extern void SpriteAnim_SetLayerPaletteOffset(void *, s32, u32);
 extern void func_ov011_02142af8(void *);
@@ -53,7 +53,7 @@ void MenuUnitSprite_CreateProjectedAnimation(MenuUnitSpriteEntryAccess *self) {
     animationResourceId = Unit_GetDataProperty(self->unit, 0x53);
     paletteOffset = Unit_GetDataProperty(self->unit, 0x57);
     self->animation = SpriteAnim_Create(runtimeAccess->animationManager, animationResourceId, self->animationId, 1, 0);
-    func_0203e0e0(runtimeAccess->animationManager, self->animation);
+    SpriteAnim_AddToActiveList(runtimeAccess->animationManager, self->animation);
     SpriteAnim_AttachInstance(self->animation, (u8 *)self + 4);
     SpriteAnim_SetLayerPaletteOffset(self->animation, 0, paletteOffset);
     func_ov011_02142af8(self);

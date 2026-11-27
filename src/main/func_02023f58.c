@@ -10,7 +10,7 @@ typedef struct {
 } G;
 
 extern G gEfxMapController;
-extern u32 func_02023ec8(u32);
+extern u32 EfxMapController_RequestSequence(u32);
 extern void EfxMap_RequestReleaseThunk(u32);
 
 void func_02023f58(u32 a, u32 b)
@@ -18,11 +18,11 @@ void func_02023f58(u32 a, u32 b)
     gEfxMapController.d = a;
     if (a != 0) {
         if (b != 0) {
-            func_02023ec8(10);
+            EfxMapController_RequestSequence(10);
         } else {
             EfxMap_RequestReleaseThunk(gEfxMapController.b);
         }
     } else {
-        func_02023ec8(gEfxMapController.c);
+        EfxMapController_RequestSequence(gEfxMapController.c);
     }
 }

@@ -4,7 +4,7 @@
 extern s32 UnitList_CollectUnits(s32 a, s32 b, void *c, s32 d);
 extern u8 *Mem_AllocHeap6OrHeap5Tail(u32 n);
 extern void func_02090140(u8 *a, u8 *b);
-extern void *func_0205c64c(void *arr, s32 n, s32 x, s32 y, void *o);
+extern void *UnitList_FindAtTileExcept(void *arr, s32 n, s32 x, s32 y, void *o);
 extern s32 func_0205cc84(void *o, s32 x, s32 y);
 extern void *Unit_FindAtTile(u32 x, u32 y);
 extern void MATH_QSort(void *base, s32 n, s32 sz, void *cmp, s32 e);
@@ -47,7 +47,7 @@ by:
     goto cx;
 bx:
     if (x == ax && y == ay) goto nx;
-    if (func_0205c64c(tmp, cnt, x, y, o) != 0) goto nx;
+    if (UnitList_FindAtTileExcept(tmp, cnt, x, y, o) != 0) goto nx;
     if (func_0205cc84(o, (s8)x, yy) == 0) goto nx;
     {
         void *p = Unit_FindAtTile(x, y);

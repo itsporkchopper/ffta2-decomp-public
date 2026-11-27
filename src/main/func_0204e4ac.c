@@ -19,7 +19,7 @@ static inline void G3_Vtx(s16 x, s16 y, s16 z) { REG(0x400048c) = (u32)(u16)x | 
 
 
 extern void MI_CpuFill8(void *p, int v, int n);
-extern void func_02085df8(void *p);
+extern void Graphics_DrawQuadWithVertexColors(void *p);
 extern u8 Graphics_AdvancePolygonId(void);
 
 typedef struct { u32 b0 : 1; u32 b1 : 1; u32 b2 : 1; u32 b3 : 1; u32 b4 : 1; u32 b5 : 1; u32 b6 : 1; u32 b7 : 1; u32 b8 : 1; } Fl;
@@ -69,7 +69,7 @@ void func_0204e4ac(O *o, s32 a)
         *(s32 *)(buf + 0x10) = 0xc0000;
         buf[0x1c] = o->f197;
         buf[0x1d] = Graphics_AdvancePolygonId();
-        func_02085df8(buf);
+        Graphics_DrawQuadWithVertexColors(buf);
     }
     sc = o->f1a8;
     d = 0x1000u - sc;
@@ -91,8 +91,8 @@ void func_0204e4ac(O *o, s32 a)
         f = 1;
         break;
     }
-    if (f != 0 && o->f1b0 > 1) func_02085df8((u8 *)o + 0x1b4);
-    if (f != 0 && o->f20c > 1) func_02085df8((u8 *)o + 0x210);
+    if (f != 0 && o->f1b0 > 1) Graphics_DrawQuadWithVertexColors((u8 *)o + 0x1b4);
+    if (f != 0 && o->f20c > 1) Graphics_DrawQuadWithVertexColors((u8 *)o + 0x210);
     R(0x4000470) = 0;
     R(0x4000470) = 0;
     R(0x4000470) = 0u - a;

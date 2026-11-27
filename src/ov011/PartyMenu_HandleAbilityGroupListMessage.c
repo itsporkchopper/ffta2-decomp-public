@@ -77,7 +77,7 @@ extern s32 HelpWindow_IsReady(void);
 extern s32 HelpWindow_IsClosed(void);
 extern void UiObj_SetHitTestEnabled(Obj *, s32);
 extern s32 ItemInfo_GetDetailView(void);
-extern void func_020e0c78(s32, s32);
+extern void UiTextPanel_SetPaletteFlashEnabledById(s32, s32);
 extern void ItemInfo_ShowAbilityCategory(u32);
 extern void ItemInfo_ShowEquipment(s32);
 
@@ -174,7 +174,7 @@ s32 PartyMenu_HandleAbilityGroupListMessage(Self *self, Msg *msg) {
             break;
         case 4: {
             s32 r = ItemInfo_GetDetailView();
-            func_020e0c78(0x24, 1);
+            UiTextPanel_SetPaletteFlashEnabledById(0x24, 1);
             if (r == 1) {
                 ItemInfo_ShowAbilityCategory(self->p218[msg->w8].id);
                 Sound_PlayMenuEffect(8);

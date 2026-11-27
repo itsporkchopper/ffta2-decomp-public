@@ -89,7 +89,7 @@ extern void G3_MultTransMtx33(u32, Qd *);
 extern void *func_0203c118(void);
 extern u32 G3X_GetClipMtx(void *);
 extern void MI_Copy64B(void *, void *);
-extern void func_ov000_01ffaf1c(void *, u32, u32, u32);
+extern void Graphics_AppendTypedCommandRecord(void *, u32, u32, u32);
 extern Q *Graphics_SubtractRectsFromTexturedQuad(Q *q, R *rects, s32 n, Q *out);
 
 #pragma opt_strength_reduction off
@@ -184,7 +184,7 @@ wb:
         r6->f90 = (u16)r5->x[3] | ((u32)(u16)r5->y[3] << 16);
         r6->f94 = 0;
         *(P8 *)&r6->f98 = *(P8 *)gGraphicsCommandTrailer;
-        func_ov000_01ffaf1c(r6, 0xa0, q->f8, idx);
+        Graphics_AppendTypedCommandRecord(r6, 0xa0, q->f8, idx);
         r5++;
     }
 wc:

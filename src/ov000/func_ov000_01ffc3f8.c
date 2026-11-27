@@ -86,7 +86,7 @@ extern double _dflt(s32);
 extern void G3_MultMtx44(void *);
 extern u32 G3X_GetPositionTestResult(void *, void *);
 extern u32 G3X_GetClipMtx(void *);
-extern void func_ov000_01ffaecc(void *, u32, u32);
+extern void Graphics_AppendCommandRecord(void *, u32, u32);
 
 void func_ov000_01ffc3f8(Src *p, u32 a1, s32 *pos, u16 *a2, u16 a3, s32 *a4, u32 a5, u32 a6)
 {
@@ -143,7 +143,7 @@ done:
     r4->f84 = a2[8];
     *(P8 *)&r4->f88 = *(P8 *)gGraphicsCommandTrailer;
     do { } while (G3X_GetPositionTestResult(&t, &q) != 0);
-    func_ov000_01ffaecc(r4, 0x90, t.c - a6);
+    Graphics_AppendCommandRecord(r4, 0x90, t.c - a6);
     do { } while (G3X_GetClipMtx((u8 *)r4 + 0x14) != 0);
     *(vu32 *)0x4000448 = 1;
 }

@@ -27,7 +27,7 @@ extern u32 UiLayout_Load(void *, u32);
 extern s32 MsgGroup_GetLoadState(u32);
 extern void Msg_LoadGroup(u32, u32, u32);
 extern s32 UiResource_AreLoadsComplete(void);
-extern void func_020e0f28(void);
+extern void UiTextPanel_AcquireGroup(void);
 extern G *Mem_AllocFromHeap(u32, u32, u32, u32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void MI_CpuCopy8(void *, void *, u32);
@@ -74,7 +74,7 @@ void func_02106558(S *self)
     case 1:
         if (MsgGroup_GetLoadState(0x11) != 2) return;
         if (UiResource_AreLoadsComplete() == 0) return;
-        func_020e0f28();
+        UiTextPanel_AcquireGroup();
         if (data_02132400.f8 == 0) {
             data_02132400.f8 = Mem_AllocFromHeap(0, 0x688, 5, 1);
             MI_CpuFill8(data_02132400.f8, 0, 0x688);

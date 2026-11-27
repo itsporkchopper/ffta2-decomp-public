@@ -49,10 +49,10 @@ typedef struct {
 
 extern void *PartyMenu_GetSelectedEntry(Self *);
 extern void func_020b1834(void *);
-extern void func_ov011_0213adf8(void *, u32);
+extern void PartyMenu_UpdateBankedItemHelp(void *, u32);
 extern void ItemInfo_SetComparisonItem(u32);
 extern void PartyMenu_PreviewEquipmentSelection(Self *, u32);
-extern void func_ov011_02138ecc(Self *);
+extern void PartyMenu_UpdateVisibleBankItemIcons(Self *);
 
 #pragma opt_lifetimes off
 s32 func_ov011_021393a4(Self *self, Msg *m) {
@@ -91,9 +91,9 @@ cond:
     if (p != 0) {
         v = *p;
     }
-    func_ov011_0213adf8(self->w1cc, v);
+    PartyMenu_UpdateBankedItemHelp(self->w1cc, v);
     ItemInfo_SetComparisonItem(v);
     PartyMenu_PreviewEquipmentSelection(self, v);
-    func_ov011_02138ecc(self);
+    PartyMenu_UpdateVisibleBankItemIcons(self);
     return 0;
 }

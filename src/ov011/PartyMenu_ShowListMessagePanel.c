@@ -3,7 +3,7 @@
 extern s32 UiTextPanel_GetStateById(s32);
 extern void UiTextPanel_SetGroupOffset(s32, s32, s32);
 extern void UiTextPanel_Show(s32, s32, s32, s32);
-extern void func_020e0c78(s32, s32);
+extern void UiTextPanel_SetPaletteFlashEnabledById(s32, s32);
 
 void PartyMenu_ShowListMessagePanel(s32 a, s32 b) {
     if (UiTextPanel_GetStateById(0x24) == 4) {
@@ -15,5 +15,5 @@ void PartyMenu_ShowListMessagePanel(s32 a, s32 b) {
     } else {
         UiTextPanel_Show(1, 0x24, 0x23d6, 0);
     }
-    func_020e0c78(0x24, 0);
+    UiTextPanel_SetPaletteFlashEnabledById(0x24, 0);
 }

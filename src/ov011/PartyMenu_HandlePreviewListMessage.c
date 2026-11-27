@@ -72,7 +72,7 @@ extern s32 PartyMenu_PollWindowInput(void *, void *, s32, s32);
 extern void MapCursor_SetSuspended(s32);
 extern s32 PartyMenu_DispatchWindowCallback(PartyMenuPreviewWindowAccess *, Msg *);
 extern void PartyMenu_CycleDisplayedAbilityGroup(PartyMenuPreviewWindowAccess *);
-extern void func_020e0c78(s32, s32);
+extern void UiTextPanel_SetPaletteFlashEnabledById(s32, s32);
 extern void *PartyMenu_GetSelectedEntry(PartyMenuPreviewWindowAccess *);
 extern s32 ItemInfo_RequestUnitTransition(void *, s32);
 extern s32 func_02111664(void *);
@@ -164,8 +164,8 @@ s32 PartyMenu_HandlePreviewListMessage(PartyMenuPreviewWindowAccess *self, Msg *
             PartyMenu_CycleDisplayedAbilityGroup(self);
             break;
         case 5:
-            func_020e0c78(0x49, 0);
-            func_020e0c78(0x20, 0);
+            UiTextPanel_SetPaletteFlashEnabledById(0x49, 0);
+            UiTextPanel_SetPaletteFlashEnabledById(0x20, 0);
             if (self->f12) {
                 if (self->context->f13) {
                     if (ItemInfo_RequestUnitTransition(PartyMenu_GetSelectedEntry(self), 0) != 0) {
@@ -206,7 +206,7 @@ s32 PartyMenu_HandlePreviewListMessage(PartyMenuPreviewWindowAccess *self, Msg *
             }
             return 1;
         case 2:
-            func_020e0c78(0x49, 1);
+            UiTextPanel_SetPaletteFlashEnabledById(0x49, 1);
             self->context->f12 = 0;
             self->context->f11 = self->f12;
             PartyMenu_BeginLinkedWindowHide(self);

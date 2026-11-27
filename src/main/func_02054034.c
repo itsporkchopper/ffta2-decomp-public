@@ -53,7 +53,7 @@ extern Rect *UiTexture_GetRect(Tab *, s32);
 extern void *Mem_AllocSigned(s32, s32);
 extern void MI_CpuFill8(void *, s32, s32);
 extern void Obj_InitBaseState(Obj *);
-extern void func_0204ea90(Obj *);
+extern void Obj_RequestOpen(Obj *);
 extern void DList_Append(Obj *, void *);
 extern void func_0204fcb8(Obj *, u8 *, s32);
 extern s32 UiTexture_GetPaletteAddress(Tab *, s32);
@@ -181,7 +181,7 @@ c1:
     o->fl270.b6 = p->f14.b2;
     o->x194 = 0;
     o->f1a0 = 0;
-    func_0204ea90(o);
+    Obj_RequestOpen(o);
     o->f1a8 = 0x1000;
     i = 0;
     goto c3;

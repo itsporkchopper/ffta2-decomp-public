@@ -75,7 +75,7 @@ extern u32 func_020f5230(u32 a);
 extern MenuWidgetPreviewRenderAccess *UnitActor_GetRenderInstanceByUnit(u32 a);
 extern u32 Msg_GetString(u32 a, u32 b, void *c);
 extern u32 Text_GetSizeWithTerminator(u32 a);
-extern void func_0204acf4(void *a, u32 b, u32 c);
+extern void Text_ConcatFirstSegments(void *a, u32 b, u32 c);
 extern void UiText_SetString(void *a, u32 b, u32 c);
 extern void UiImage_SetTextureRectIndex(void *a, u32 b);
 
@@ -175,7 +175,7 @@ u32 MenuWidget_DrawUnitPreviewListRow(MenuWidgetUnitPreviewRowAccess *window, vo
         if ((u32)r5 + entryStringSize > 0x3e) {
             UiText_SetString(r6, prefixString, sp8);
         } else {
-            func_0204acf4((u8 *)window + 0x3a4, prefixString, entryString);
+            Text_ConcatFirstSegments((u8 *)window + 0x3a4, prefixString, entryString);
             UiText_SetString(r6, (u8 *)window + 0x3a4, sp8);
         }
         r7 = 1;

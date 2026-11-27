@@ -83,7 +83,7 @@ extern s32 func_0208ac10(void);
 extern s32 func_ov011_0214281c(void);
 extern void PartyMenu_UnloadStoredMessageGroups(PartyMenuTaskContextAccess *);
 extern void func_ov011_0213dad0(PartyMenuTaskContextAccess *);
-extern s32 func_ov011_0213dc90(PartyMenuTaskContextAccess *);
+extern s32 PartyMenu_AreStoredMessageGroupsLoaded(PartyMenuTaskContextAccess *);
 extern s32 PartyMenu_ProcessViewRequest(PartyMenuTaskContextAccess *);
 extern s32 func_ov011_0213ff04(void *);
 extern void PartyMenu_UpdateTextPanel(PartyMenuTaskContextAccess *);
@@ -118,7 +118,7 @@ extern s32 func_ov011_0213fe90(PartyMenuTaskContextAccess *, s32, s32, s32);
 extern s32 UiTextPanel_GetStateById(s32);
 extern s32 HelpWindow_IsCreated(void);
 extern void PartyMenu_TeardownWindowSlots(PartyMenuTaskContextAccess *);
-extern s32 func_ov011_0213d340(PartyMenuTaskContextAccess *);
+extern s32 PartyMenu_PollWindowSlotsAbsent(PartyMenuTaskContextAccess *);
 extern void func_ov011_0213ead8(PartyMenuTaskContextAccess *);
 extern void PartyMenu_ReleaseTexturesAndLoadedData(PartyMenuTaskContextAccess *);
 extern void PartyMenu_FreeContext(void);
@@ -252,7 +252,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
         task->state = 10;
         return;
     case 10:
-        if (func_ov011_0213dc90(context) == 0) return;
+        if (PartyMenu_AreStoredMessageGroupsLoaded(context) == 0) return;
         task->state = PartyMenu_ProcessViewRequest(context);
         return;
     case 28:
@@ -291,7 +291,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
         task->state = PartyMenu_PollCommandSelectionWindow(context);
         return;
     case 22:
-        if (func_ov011_0213dc90(context) != 0) task->state = 0x17;
+        if (PartyMenu_AreStoredMessageGroupsLoaded(context) != 0) task->state = 0x17;
         return;
     case 23:
         task->state = PartyMenu_OpenActionMessageWindow(context);
@@ -436,7 +436,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
         task->state = 0x39;
         return;
     case 57:
-        if (func_ov011_0213d340(context) == 0) return;
+        if (PartyMenu_PollWindowSlotsAbsent(context) == 0) return;
         func_ov011_0213ead8(context);
         Obj_DestroyById(&context->menuObjectId);
         PartyMenu_ReleaseTexturesAndLoadedData(context);
@@ -597,7 +597,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
         task->state = 0x27;
         return;
     case 39:
-        if (func_ov011_0213d340(context) == 0) return;
+        if (PartyMenu_PollWindowSlotsAbsent(context) == 0) return;
         func_020a2840(0);
         func_ov011_0213ead8(context);
         PartyMenu_ReleaseTexturesAndLoadedData(context);

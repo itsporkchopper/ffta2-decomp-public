@@ -12,7 +12,7 @@ typedef struct {
     s32 wdc;
 } O;
 extern void func_0205384c(s32 w);
-extern void func_02084fe0(void *a, s32 b, void *buf);
+extern void EventMessage_InitBorrowedTextRecord(void *a, s32 b, void *buf);
 extern void func_02053788(s32 w, void *buf);
 void func_020e6130(O *o, void *a, s32 b)
 {
@@ -28,7 +28,7 @@ void func_020e6130(O *o, void *a, s32 b)
             func_0205384c(o->wdc);
         }
         if (a != 0) {
-            func_02084fe0(a, b, buf);
+            EventMessage_InitBorrowedTextRecord(a, b, buf);
             func_02053788(o->wdc, buf);
         }
     }

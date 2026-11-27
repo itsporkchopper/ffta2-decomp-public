@@ -36,7 +36,7 @@ typedef struct {
     E *f1c;
 } B;
 
-extern E *func_020ea5ec(T *t);
+extern E *Text_FindUnusedLineListEntry(T *t);
 extern u32 List_Prepend(u32 a, E *e);
 extern void Heap_FreeById(s32 a, void *b);
 extern void MI_CpuFill8(void *p, s32 v, u32 n);
@@ -50,7 +50,7 @@ void func_020ea634(A *a, B *b, u32 c, u32 d, u32 e, u16 f)
     E *p;
     p = b->f1c;
     if (p == 0) {
-        b->f1c = func_020ea5ec(a->fc);
+        b->f1c = Text_FindUnusedLineListEntry(a->fc);
         a->fc->f0 = List_Prepend(a->fc->f0, b->f1c);
         b->f1c->f8 = b->f1c->f8 + 1;
     } else {

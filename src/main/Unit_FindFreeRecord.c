@@ -8,8 +8,8 @@ typedef struct {
 
 extern u32 Unit_GetProperty(U *u, u32 n);
 extern U *UnitRoster_GetArray(void);
-extern U *func_020bcaa4(void);
-extern U *func_020bcab8(void);
+extern U *Unit_GetAuxiliaryFullRecordPool(void);
+extern U *Unit_GetCompactRecordPool(void);
 
 static inline BOOL z6(U *unit)
 {
@@ -30,11 +30,11 @@ U *Unit_FindFreeRecord(s32 poolSelector)
         recordCount = 0x18;
         break;
     case 1:
-        longRecord = func_020bcaa4();
+        longRecord = Unit_GetAuxiliaryFullRecordPool();
         recordCount = 0xc;
         break;
     case 2:
-        compactRecord = func_020bcab8();
+        compactRecord = Unit_GetCompactRecordPool();
         compactRecordCount = 6;
         recordCount = compactRecordCount;
         break;

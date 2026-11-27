@@ -67,7 +67,7 @@ extern s32 ScriptVm_GetContextSizeForProgram(s32 a, s32 b);
 extern void ScriptVm_BindProgram(s32 a, s32 b, s32 c, void *d);
 extern void ScriptVm_PrepareEntryCall(s32 a, void *b);
 extern void Task_SetPostCallback(void *self, void *b);
-extern void func_020e0f28(void);
+extern void UiTextPanel_AcquireGroup(void);
 extern void Auction_HandleScriptCommand(void);
 extern void Auction_UpdateScriptAndBlinkSprites(void);
 
@@ -239,7 +239,7 @@ ld:
     ScriptVm_BindProgram(W32(0x5c), v2, 0x400, Auction_HandleScriptCommand);
     ScriptVm_PrepareEntryCall(W32(0x5c), gAuctionScriptEntryEmptyArgFormatStorage);
     Task_SetPostCallback(self, Auction_UpdateScriptAndBlinkSprites);
-    func_020e0f28();
+    UiTextPanel_AcquireGroup();
     WAIT(FileEntry_AreAllDone());
     FileEntry_SetReadChunkSize(0x800);
 }

@@ -8,7 +8,7 @@ extern D *gEfxCurrentInstance;
 extern void EfxElement_ReleaseThunk(void *o, void *x);
 extern u16 FX_Atan2Idx(s32 a, s32 b);
 extern void EfxElement_InitColorModulation(void *o, void *a, void *b);
-extern void func_ov000_01ffeb28(void *a, void *b, void *c);
+extern void Color_MultiplyRgbaBytes(void *a, void *b, void *c);
 extern s32 func_ov000_01ffed38(void *a, s32 b);
 extern s32 func_02034164(void *a, void *b, s32 c);
 extern u8 *func_02037498(void *a, void *b);
@@ -98,7 +98,7 @@ void func_02033a34(O *o, void *arg)
         }
     }
     EfxElement_InitColorModulation(o, (u8 *)o + 0x238, w.col);
-    func_ov000_01ffeb28(w.s.col, (u8 *)o + 0x248, w.col);
+    Color_MultiplyRgbaBytes(w.s.col, (u8 *)o + 0x248, w.col);
     if (w.col[3] == 0) return;
     w.s.f38 = (u8 *)o + 0x1f8;
     w.s.a = q->f49a;

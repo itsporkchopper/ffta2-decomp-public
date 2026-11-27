@@ -16,7 +16,7 @@ typedef struct { u8 pad[0x2d0]; S *f2d0; s32 f2d4; } O;
 
 extern s32 data_02131634;
 extern const char data_0211dee0[];
-extern O *func_020da5ec(T *, s32);
+extern O *BattleScript_LoadProgramAndCreateVm(T *, s32);
 extern void strcpy(char *, s32);
 extern void ScriptVm_Destroy(O *);
 extern void Mem_Free(void);
@@ -44,7 +44,7 @@ void func_020da6a4(S *self, s32 b, O *o, Node *flag)
 
     data_02131634 = 0;
     if (o == 0) {
-        o = func_020da5ec(self->f0, b);
+        o = BattleScript_LoadProgramAndCreateVm(self->f0, b);
     }
     o->f2d0 = self;
     st = 2;

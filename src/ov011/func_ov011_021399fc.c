@@ -38,7 +38,7 @@ typedef struct {
 
 typedef struct { u8 pad[0x7c]; u8 *sub; u8 pad2[0x84 - 0x80]; u8 *f84; u8 pad3[0x218 - 0x88]; St *st; } Obj;
 
-extern void func_020b491c(void *, u32, u32);
+extern void UiList_UpdateSelectedRowMarker(void *, u32, u32);
 extern Wf *UiElement_FindById(void *, u32);
 extern void UiText_SetString(void *, u32, u32);
 extern u32 UiColor_Get(u32);
@@ -60,7 +60,7 @@ s32 func_ov011_021399fc(Obj *o, void *h, u32 a2, u32 idx)
     w = (Wf *)&st->banks[st->bank];
     e = &((Bank *)w)->s[((Bank *)w)->order[idx]];
 
-    func_020b491c(o->sub, a2, idx);
+    UiList_UpdateSelectedRowMarker(o->sub, a2, idx);
     w = UiElement_FindById(h, 0xb);
     UiText_SetString(w, e->b, 0);
     w->f27 = (e->f0 == 0);

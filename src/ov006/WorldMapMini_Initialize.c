@@ -100,7 +100,7 @@ extern void WorldMapMini_QueueSubBgGraphicsAndWait(WorldMapMiniTaskContext *);
 extern s32 WorldMapMini_CreateSpriteEntry(s32, s32, s32, s32, s32);
 extern void Task_SetPostCallback(WorldMapMiniTaskContext *, void *);
 extern void WorldMapMini_UpdateEffectTransformsAndSprites(void);
-extern void func_020e0f28(void);
+extern void UiTextPanel_AcquireGroup(void);
 extern void UiTextPanel_SetGroupOffset(s32, s32, s32);
 extern void UiTextPanel_Show(s32, s32, s32, s32);
 extern void WorldMapMini_UpdateAreaText(s32);
@@ -265,7 +265,7 @@ w5:
     areaRectStateBase = (u8 *)data_ov006_02136200 + x * 8;
     x = *(s16 *)(areaRectStateBase + 0x54) + *(s16 *)(areaRectStateBase + 0x58) / 2;
     y = *(s16 *)(areaRectStateBase + 0x56) + *(s16 *)(areaRectStateBase + 0x5a) / 2;
-    func_020e0f28();
+    UiTextPanel_AcquireGroup();
     UiTextPanel_SetGroupOffset(2, 0, 0x70);
     UiTextPanel_Show(0, 0x80, 0x23de, 0);
     WorldMapMini_UpdateAreaText(0);

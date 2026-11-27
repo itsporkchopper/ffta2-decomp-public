@@ -74,7 +74,7 @@ extern void UiList_HandleInput(void *, u32, u32, u32, u32);
 extern void Shop_RequestSellItemHelpRefresh(u32);
 extern void UiTextPanel_SetGroupOffset(u32, u32, u32);
 extern void UiTextPanel_Show(u32, u32, u32, u32);
-extern void func_020e0c78(u32, u32);
+extern void UiTextPanel_SetPaletteFlashEnabledById(u32, u32);
 extern void HitRects_Register(void *);
 extern void HitRects_Unregister(void *);
 extern void UiTextPanel_HideById(u32);
@@ -213,7 +213,7 @@ s32 Shop_HandleSellItemListMessage(ShopSellListWindowAccess *window, u32 *messag
     case 3:
         UiTextPanel_SetGroupOffset(2, 0, 0xad);
         UiTextPanel_Show(1, 0x4a, 0x23de, 0);
-        func_020e0c78(0x4a, 0);
+        UiTextPanel_SetPaletteFlashEnabledById(0x4a, 0);
         break;
     case 5:
         HitRects_Register(window->subd0);

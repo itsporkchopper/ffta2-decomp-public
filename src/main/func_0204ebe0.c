@@ -3,8 +3,8 @@
 extern u32 *func_02053b38(void);
 extern void func_0204cdb4(s32 h, s32 c);
 extern void func_0204ccb4(s32 h, s32 c);
-extern s32 func_0204cd80(s32 h);
-extern s32 func_0204cb50(s32 h);
+extern s32 TextObject_GetYById(s32 h);
+extern s32 TextObject_GetXById(s32 h);
 
 #define R(a) (*(vu32 *)(a))
 static inline u32 PK(u32 hi, u32 lo){ s32 h = (s32)(hi << 8) >> 16; s32 l = (s32)(lo << 8) >> 16; return (u32)(u16)l | ((u32)(u16)h << 16); }
@@ -52,8 +52,8 @@ b2:
     {
         hh = ((s16 *)(o + 8))[i];
         R(0x4000444) = 0;
-        x = func_0204cd80(hh) + 4;
-        R(0x4000470) = func_0204cb50(hh) - 0xc;
+        x = TextObject_GetYById(hh) + 4;
+        R(0x4000470) = TextObject_GetXById(hh) - 0xc;
         R(0x4000470) = x;
         R(0x4000470) = -a;
         if (i == o[2]) {

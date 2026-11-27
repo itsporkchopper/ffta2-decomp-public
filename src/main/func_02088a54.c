@@ -8,7 +8,7 @@ extern void func_020a0798(s32 a);
 extern s32 func_0208946c(void);
 extern void Map_RequestLoad(s32 a, T *t);
 extern void EventScript_FreeStateBuffer(void);
-extern void func_0209183c(void);
+extern void EventScript_AllocateStateBuffer(void);
 extern s32 func_0209182c(void);
 extern void func_02023d14(s32 a, s32 b);
 
@@ -27,6 +27,6 @@ void func_02088a54(void)
         return;
     }
     EventScript_FreeStateBuffer();
-    func_0209183c();
+    EventScript_AllocateStateBuffer();
     func_02023d14(s->b1, func_0209182c());
 }

@@ -50,7 +50,7 @@ extern void Battle_CopyCachedUnitOrder(void *, u32, u32);
 extern void Text_FormatEncodedValue(void *, void *);
 extern void Text_Concat(void *, s32, void *);
 extern void func_020a6b64(u32);
-extern void func_020a6e40(void *, s32, s32);
+extern void Math_SubtractAndClampMinimum(void *, s32, s32);
 extern void func_020a6f00(u32, u32, u32);
 extern void *Obj_FindById(s32);
 typedef struct { u16 id; u16 p; u32 sz; E12x *buf; } E12;
@@ -282,7 +282,7 @@ L7754:
     }
     if ((i == 3 && e->hc < 0) || (data_02130510.f1b0 == 2 && data_02130510.f1b4 == 0 && i == 0)) {
         if (e->f2d == 1) e->f2c = 6; else e->f2c = 2;
-        func_020a6e40(data_021306d0, data_02130510.f1c4, 0x1000);
+        Math_SubtractAndClampMinimum(data_021306d0, data_02130510.f1c4, 0x1000);
         if (data_02130510.f6d6 == 2) {
             if (ClanPub_HasValueInOtherEntries(e->f0) != 0) func_020a67a4(FC + 0x258, e->h4, e->h6, 6);
             if (func_020a6e60(e->f0) != 0) func_020a67a4(FC + 0x260, e->h4, e->h6, 6);
@@ -294,7 +294,7 @@ L7754:
     }
     if (i == 5 && e->hc > 0) {
         if (e->f2d == 1) e->f2c = 6; else e->f2c = 2;
-        func_020a6e40(data_021306d0, data_02130510.f1c4, 0x1000);
+        Math_SubtractAndClampMinimum(data_021306d0, data_02130510.f1c4, 0x1000);
         if (data_02130510.f6d6 == 2) {
             if (ClanPub_HasValueInOtherEntries(e->f0) != 0) func_020a67a4(FC + 0x258, e->h4, e->h6, 6);
             if (func_020a6e60(e->f0) != 0) func_020a67a4(FC + 0x260, e->h4, e->h6, 6);

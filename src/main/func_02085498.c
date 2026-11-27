@@ -5,7 +5,7 @@ typedef struct { u8 pad[0x10]; u8 *f10; u8 pad2[0x0c]; } E;
 extern E gMsgGroups[];
 
 extern s32 Text_ResolveSubstitution(s32, s32);
-extern s32 func_02085258(s32);
+extern s32 Msg_GetEncodedByteLength(s32);
 extern s32 EventMessage_MeasureMaxLineWidth(u32, u8 *, s32);
 extern s32 MsgGroup_FindIndex(s32);
 extern s32 MsgGroup_GetNumber(void);
@@ -24,12 +24,12 @@ s32 func_02085498(s32 id, s32 arg)
     u32 v;
     if (id == 1) {
         h = Text_ResolveSubstitution(0, 0);
-        a = func_02085258(id) + 1;
+        a = Msg_GetEncodedByteLength(id) + 1;
         return EventMessage_MeasureMaxLineWidth(a, (u8 *)h, 0);
     }
     if (id == 0x32e8) {
         h = Text_ResolveSubstitution(1, 0);
-        a = func_02085258(id) + 1;
+        a = Msg_GetEncodedByteLength(id) + 1;
         return EventMessage_MeasureMaxLineWidth(a, (u8 *)h, 0);
     }
     e = (E *)MsgGroup_FindIndex(id);

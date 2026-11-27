@@ -7,7 +7,7 @@ extern s32 EfxTransform_UpdateCurves(void *self);
 extern s32 Curve_EvaluateAttachedPosition(void *a, void *b, void *c, void *d);
 extern s32 Curve_EvaluateChannel(void *p, s32 a);
 extern void Vec3_SubtractInPlace(void *a, void *b);
-extern void func_ov000_01ffe444(void *a, s32 b);
+extern void Vec3_MultiplyFx32InPlace(void *a, s32 b);
 extern void Vec3_AddTo(void *a, void *b);
 extern void EfxTransform_BuildMatrices(void *self, void *v);
 
@@ -22,7 +22,7 @@ s32 EfxTransform_UpdateLinearPath(S *transform, s32 delta)
     if (Curve_EvaluateAttachedPosition(resource + 0x140, transform, (u8 *)transform + 0x148, &a) == 0) return 0;
     weight = Curve_EvaluateChannel(resource + 0xac, transform->positionWhole);
     Vec3_SubtractInPlace(&a, &b);
-    func_ov000_01ffe444(&a, weight);
+    Vec3_MultiplyFx32InPlace(&a, weight);
     Vec3_AddTo(&b, &a);
     EfxTransform_BuildMatrices(transform, &b);
     return 1;

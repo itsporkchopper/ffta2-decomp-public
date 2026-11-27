@@ -39,7 +39,7 @@ extern void *List_Remove(void *l, void *n);
 extern SpriteResourceNodeView *List_FindByKey(void *l, u32 k);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void MI_UncompressLZ8(void *d, void *s);
-extern void func_0203cac4(void *p);
+extern void SpriteResource_FreeGraphicsRequests(void *p);
 extern BOOL SpriteResource_HasAnimationLayer(void *c, u32 a, u32 b, s32 j, s32 i);
 extern void SpriteResource_RetainAnimation(void *r, void *c, u32 a);
 extern SpriteResourceNodeView *SpriteResource_FindFreeGraphicsEntry(void *c);
@@ -101,7 +101,7 @@ top:
         request->animationCount--;
         if (request->animationCount < 0) {
             Mem_Free(request->archiveData);
-            func_0203cac4(request->graphicsRequests);
+            SpriteResource_FreeGraphicsRequests(request->graphicsRequests);
             cache->pendingLoads = List_Remove(cache->pendingLoads, request);
             Mem_Free(request);
             return;
@@ -247,7 +247,7 @@ c3:
         }
         if (request->completionCallback != 0) request->completionCallback(request, request->callbackArgument);
         cache->pendingLoads = List_Remove(cache->pendingLoads, request);
-        func_0203cac4(request->graphicsRequests);
+        SpriteResource_FreeGraphicsRequests(request->graphicsRequests);
         Mem_Free(request);
         return;
     default:

@@ -12,7 +12,7 @@ extern s32 func_0210d59c(R *r, u32 *o);
 extern void func_0210d874(R *r, s32 a, s32 b);
 extern s32 SaveMenu_FindSlotPayloadIndex(R *r, s32 a);
 extern s32 func_0210d6c4(R *r);
-extern u32 func_02089700(T *t, u32 a, u32 b);
+extern u32 Obj_ShowMessageWindowAndWaitOpen(T *t, u32 a, u32 b);
 extern void func_0210d798(u8 *e, s32 a);
 extern u32 SaveData_GetMainBlock(void);
 extern u32 SaveData_GetSecondaryBlock(void);
@@ -62,7 +62,7 @@ s32 func_020898e8(T *t, u32 *p)
             r7->f4 = 1;
         }
     }
-    h = func_02089700(t, 0x90a5, 0x48);
+    h = Obj_ShowMessageWindowAndWaitOpen(t, 0x90a5, 0x48);
     func_0210d798((u8 *)r7 + 0x34 + r4 * 0x2c, 2);
     func_0210d6f4(r8 + 0x1b8, SaveData_GetMainBlock());
     func_02089840(r8 + 0x35c0, SaveData_GetSecondaryBlock());

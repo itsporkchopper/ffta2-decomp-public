@@ -36,7 +36,7 @@ typedef struct {
 typedef struct { u8 pad[0x2000]; u8 pad2[0x5a4]; u32 f5a4; O *f5a8; E *f5ac; N **f5b0; } W;
 
 extern const s8 data_02119c8a[];
-extern void func_0203ed50(u32, I *, u32, u32);
+extern void SpriteAnim_SetLayerPaletteAddress(u32, I *, u32, u32);
 
 #pragma opt_common_subs off
 #pragma opt_strength_reduction off
@@ -64,7 +64,7 @@ body:
     *(s16 *)((u8 *)w->f5ac + 0x18 + i * 0x54) += tab[i * 2 + 1] << 5;
     ((E *)((u8 *)w->f5ac + i * 0x54))->f10 = o->f2c;
     if (o->f74 != 0 && w->f5b0[i] != 0) {
-        func_0203ed50(w->f5a4, w->f5b0[i]->p10, 0, o->f74->p10->f4c);
+        SpriteAnim_SetLayerPaletteAddress(w->f5a4, w->f5b0[i]->p10, 0, o->f74->p10->f4c);
     }
     i++;
 cond:

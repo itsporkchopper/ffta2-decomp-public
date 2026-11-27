@@ -4,7 +4,7 @@ typedef struct { u32 f0, f4, f8, fc, f10; } E;
 extern void func_020fab0c(void *, u32, u32);
 extern void func_020fa95c(u8 *, u8 *, u8 *);
 extern W *func_020fa9d8(u32);
-extern E *func_020fade0(void *, W *);
+extern E *BattleMapObject_FindEntryByKey(void *, W *);
 extern W *func_020face4(void *, E *);
 extern void func_020ba308(W *);
 extern void func_020faa60(u32);
@@ -22,14 +22,14 @@ E *func_020fab54(void *o, u32 v, u32 a, u32 b, u32 flag)
     if (flag != 0) {
         if (n2 >= 8) {
             e = func_020fa9d8(2);
-            func_020face4(o, func_020fade0(o, e));
+            func_020face4(o, BattleMapObject_FindEntryByKey(o, e));
             func_020ba308(e);
             func_020faa60(2);
         }
     } else {
         if (n1 >= 8) {
             e = func_020fa9d8(1);
-            func_020face4(o, func_020fade0(o, e));
+            func_020face4(o, BattleMapObject_FindEntryByKey(o, e));
             func_020ba308(e);
             func_020faa60(1);
         }

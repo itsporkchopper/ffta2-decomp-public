@@ -44,7 +44,7 @@ extern G *gEfxCurrentInstance;
 extern s16 data_02114774[8192];
 
 extern W4 func_ov000_01fff668(void *, s32);
-extern void func_ov000_01ffeb28(void *, void *, void *);
+extern void Color_MultiplyRgbaBytes(void *, void *, void *);
 extern void EfxElement_InitColorModulation(void *, void *, void *);
 extern void MI_CpuFill8(void *, u32, u32);
 extern s32 func_02090f08(void);
@@ -107,12 +107,12 @@ void func_02031dbc(u8 *self0)
     c1 = func_ov000_01fff668(c + 0x50, time);
     color = &c1;
     if (*(u32 *)(self + 0x1d0) != 0x10101010) {
-        func_ov000_01ffeb28(color, color, self + 0x1d0);
+        Color_MultiplyRgbaBytes(color, color, self + 0x1d0);
     }
     if (c1.b[3] == 0) return;
     EfxElement_InitColorModulation(self, self + 0x50, &c2);
     if (c2.w != 0x10101010) {
-        func_ov000_01ffeb28(&c1, &c1, &c2);
+        Color_MultiplyRgbaBytes(&c1, &c1, &c2);
     }
     if (c1.b[3] == 0) return;
     MI_CpuFill8(&l.t168, 0, 0x34);
@@ -326,7 +326,7 @@ after:
     c2 = func_ov000_01fff668(c + 0x220 + off, *(s32 *)(self + 0x28));
     color = &c2;
     if (c1.w != 0x10101010) {
-        func_ov000_01ffeb28(color, color, &c1);
+        Color_MultiplyRgbaBytes(color, color, &c1);
     }
     col24 = (u16)(c2.b[0] | (c2.b[1] << 5) | (c2.b[2] << 10));
     if (c2.b[3] == 0) return;

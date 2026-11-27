@@ -32,7 +32,7 @@ extern void func_02093240(Q *q, s32 a, s32 b);
 extern void func_02061540(s32 a, s32 b, s32 c, C *d);
 extern s32 func_020c37a8(s32 a);
 extern u8 *Battle_GetContext(void);
-extern void func_02049518(C *c, s32 a, s32 b, s32 d, s32 e);
+extern void Task_WaitForInputOrTimeout(C *c, s32 a, s32 b, s32 d, s32 e);
 extern void Sound_PlayMenuEffect(s32 a);
 extern void func_020479fc(s32 a, s32 b);
 extern void Unit_GetTilePosition(s32 a, u8 *x, u8 *y);
@@ -43,7 +43,7 @@ extern void func_02082ac4();
 extern void UiTextPanel_Show(s32 a, s32 b, s32 c, s32 d);
 extern void Battle_SetUnitSelectionEnabled(s32 a);
 extern s32 Pad_GetPressed(void);
-extern s32 func_02061600(s32 a);
+extern s32 Battle_ApplyTouchConfirmCancel(s32 a);
 extern void func_020e0bc8(s32 a);
 extern void Map_GetCursorTile(u8 *x, u8 *y);
 extern s32 func_020932d4(Q *q, s32 x, s32 y, s32 t);
@@ -90,7 +90,7 @@ w1:
     func_02061540(a, b, p5, cb);
     if (func_020c37a8(b) != 0) {
         s = *(S **)(Battle_GetContext() + 0xc92c);
-        func_02049518(cb, 8, 1, 0xa9, 0);
+        Task_WaitForInputOrTimeout(cb, 8, 1, 0xa9, 0);
         w.x13 = s->b18;
         w.y12 = s->b19;
         r6 = 1;
@@ -106,7 +106,7 @@ w2:
         cb->fn(r4);
 c2:
         if (Battle_GetCameraMoveState() != 0) goto w2;
-        func_02049518(cb, 8, 1, 0xa9, 0);
+        Task_WaitForInputOrTimeout(cb, 8, 1, 0xa9, 0);
         Battle_GetContext();
         func_02082ac4();
         Sound_PlayMenuEffect(1);
@@ -119,7 +119,7 @@ c2:
         r5 = t34;
         r5 &= 0xffff;
         for (;;) {
-            r4 = func_02061600(Pad_GetPressed());
+            r4 = Battle_ApplyTouchConfirmCancel(Pad_GetPressed());
             if (r4 & 2) {
                 r6 = 0;
                 Sound_PlayMenuEffect(4);

@@ -36,7 +36,7 @@ typedef struct {
     u32 f88;
 } O;
 
-extern void func_020b491c(u32 a, u32 b, u32 c);
+extern void UiList_UpdateSelectedRowMarker(u32 a, u32 b, u32 c);
 extern X *UiElement_FindById(u32 a, u32 b);
 extern void UiText_SetString(void *p, u32 a, u32 b);
 extern void UiElement_SetVisibleWithChildren(void *p, u8 a);
@@ -62,7 +62,7 @@ u32 ItemMenu_DrawAbilityPreviewRow(O *o, u32 a1, u32 a2, u32 n)
     if (e->c != 0) {
         r7 = 0;
     }
-    func_020b491c(o->f7c, a2, n);
+    UiList_UpdateSelectedRowMarker(o->f7c, a2, n);
     UiText_SetString(UiElement_FindById(r8, 0xc), e->f0, 0);
     x = UiElement_FindById(r8, 0xd);
     UiElement_SetVisibleWithChildren(x, r7);

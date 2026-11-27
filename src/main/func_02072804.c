@@ -11,7 +11,7 @@ extern void *UnitActorManager_FindActorCoveringTile(void *a, u32 b, u32 c);
 extern s32 UnitActor_GetUnit(void *a);
 extern s32 Unit_GetProperty(s32 a, s32 b);
 extern s32 func_02045c74(s32 o, u32 w, s32 v);
-extern s32 func_02072774(s32 *a, s32 n, s32 v);
+extern s32 Array_ContainsS32(s32 *a, s32 n, s32 v);
 extern s32 func_02071c1c(void *g, u32 w, s32 o, s32 t);
 extern void Mem_Free(void *p);
 typedef struct { u32 pad : 1; u32 b1 : 1; } Fl;
@@ -57,7 +57,7 @@ body:
         if (func_02045c74(obj, (u16)*wp, v24) == 0 && info->f20.b1 == 0) goto next;
     }
     t = UnitActor_GetUnit(p);
-    if (func_02072774(out, cnt, t) != 0) goto next;
+    if (Array_ContainsS32(out, cnt, t) != 0) goto next;
     if (func_02071c1c(g, (u16)*wp, obj, t) == 0) goto next;
     out[cnt] = UnitActor_GetUnit(p);
     cnt++;

@@ -24,7 +24,7 @@ typedef struct {
     void *fe0;
 } O;
 
-extern void func_02084fe0(void *a, u32 b, void *c);
+extern void EventMessage_InitBorrowedTextRecord(void *a, u32 b, void *c);
 extern void Msg_CopyRecord(u16 id, void *buf);
 extern s32 func_02054034(void *a, void *b);
 extern void Obj_RequestOpenById(void);
@@ -33,7 +33,7 @@ void func_020e2948(O *o)
 {
     u8 buf[16];
     if (o->fac != 0) {
-        func_02084fe0(o->fac, o->fb0, buf);
+        EventMessage_InitBorrowedTextRecord(o->fac, o->fb0, buf);
     } else {
         Msg_CopyRecord(o->fb4, buf);
     }

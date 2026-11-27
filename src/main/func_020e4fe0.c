@@ -9,10 +9,10 @@ typedef struct O {
     u16 f1e;
 } O;
 
-extern u32 func_020e4f10(u32 *p, u32 n, u32 m, u32 v);
+extern u32 UiElement_ApplyImageListAttributes(u32 *p, u32 n, u32 m, u32 v);
 
 u32 func_020e4fe0(O *o, u32 m, u32 v)
 {
     if (o == 0) return -1;
-    return func_020e4f10((u32 *)o->b->f4 + (o->a->f4 + 1), o->f1e, m, v);
+    return UiElement_ApplyImageListAttributes((u32 *)o->b->f4 + (o->a->f4 + 1), o->f1e, m, v);
 }

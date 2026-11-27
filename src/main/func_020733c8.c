@@ -31,7 +31,7 @@ extern void HitRects_Add(s32 h, s32 *r, s32 n);
 extern void HitRects_Register(s32 h);
 extern s32 func_020e065c(s32 *r);
 extern s32 func_020e0274(s32 *r);
-extern void func_02049518(void *o, s32 a, s32 b, s32 c, s32 e);
+extern void Task_WaitForInputOrTimeout(void *o, s32 a, s32 b, s32 c, s32 e);
 extern s32 Pad_GetPressed(void);
 extern s32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *a, u8 *b);
@@ -185,7 +185,7 @@ s32 func_020733c8(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, u8 p6, u8 p7, s32 p8, 
     for (;;) {
         if (func_020c37a8(p11) != 0) {
             r10 = 1;
-            func_02049518(hd->p, 0x78, r10, 0xa9, h3c);
+            Task_WaitForInputOrTimeout(hd->p, 0x78, r10, 0xa9, h3c);
             goto L3c50;
         }
         r10 = Pad_GetPressed();

@@ -6,17 +6,17 @@ typedef struct { u8 r, g, b, a; } Col;
 
 extern V16 Curve_EvaluateVector(void *, s32);
 extern void Vec3_AddTo(void *, void *);
-extern void func_ov000_01ffe9b4(void *, void *);
+extern void Vec3_MultiplyComponentsFx32InPlace(void *, void *);
 extern void Mtx_SetCurrent(void);
 extern void Mtx_TransformPoint(void *, void *);
 extern u32 func_ov000_01fff668(void *, s32);
-extern void func_ov000_01ffeb28(void *, void *, void *);
+extern void Color_MultiplyRgbaBytes(void *, void *, void *);
 extern s32 func_ov000_01ffed38(void *, s32);
 extern void G3X_SetClearColor(u32, s32, s32, s32, s32);
 extern void DualScreen3D_SetTransform(V12, V12, V12);
 extern void DualScreen3D_SetSortDepthOffset(s32);
 extern void DualScreen3D_SetColorAndAlpha(u32, u32, u32, u32);
-extern void func_020f9b34(s32, s32);
+extern void DualScreen3D_SetCaptureBlendCoefficients(s32, s32);
 extern void EfxNode_ProcessActivationSlots(s32, void *);
 
 typedef struct { u32 b0 : 1; } F1;
@@ -44,12 +44,12 @@ void func_020f9d18(u8 *s)
     if (((T *)c)->f49_3) Vec3_AddTo(s + 0xf0, s + 0xc0);
     d = Curve_EvaluateVector(c + 0xc8, *(s32 *)(s + 0x28));
     *(V16 *)(s + 0x100) = d;
-    if (((T *)c)->f49_2) func_ov000_01ffe9b4(s + 0x100, s + 0xe0);
+    if (((T *)c)->f49_2) Vec3_MultiplyComponentsFx32InPlace(s + 0x100, s + 0xe0);
     r1 = func_ov000_01fff668(c + 0x50, *(s32 *)(s + 0x28));
     *(u32 *)(s + 0x1d4) = r1;
     d18 = r1;
     if (*(u32 *)(s + 0x1d0) != 0x10101010) {
-        func_ov000_01ffeb28(s + 0x1d4, s + 0x1d4, s + 0x1d0);
+        Color_MultiplyRgbaBytes(s + 0x1d4, s + 0x1d4, s + 0x1d0);
     }
     *(s32 *)(s + 0x208) = func_ov000_01ffed38(c + 0xfc, *(s32 *)(s + 0x28));
     *(s32 *)(s + 0x20c) = func_ov000_01ffed38(c + 0x140, *(s32 *)(s + 0x28));
@@ -65,7 +65,7 @@ void func_020f9d18(u8 *s)
         DualScreen3D_SetTransform(v1, v2, v3);
         DualScreen3D_SetSortDepthOffset(*(s32 *)(s + 0x208));
         DualScreen3D_SetColorAndAlpha(s[0x1d4], s[0x1d5], s[0x1d6], s[0x1d7]);
-        func_020f9b34(*(s32 *)(s + 0x20c) & 0xff, *(s32 *)(s + 0x210) & 0xff);
+        DualScreen3D_SetCaptureBlendCoefficients(*(s32 *)(s + 0x20c) & 0xff, *(s32 *)(s + 0x210) & 0xff);
     }
     EfxNode_ProcessActivationSlots(2, s);
 }

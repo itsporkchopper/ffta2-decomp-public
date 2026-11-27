@@ -75,7 +75,7 @@ extern void func_ov011_021346bc(Self *, s32);
 extern Obj *UiElement_FindById(void *, s32);
 extern void func_ov011_02138abc(Self *);
 extern void UiList_ConfigureGrid(void *, s32, s16, s32);
-extern void func_ov011_02138ecc(Self *);
+extern void PartyMenu_UpdateVisibleBankItemIcons(Self *);
 extern s32 ItemInfo_GetDetailView(void);
 extern void ItemInfo_SetComparisonItem(u32);
 extern void ItemInfo_ShowItemComparison(u32);
@@ -123,7 +123,7 @@ s32 func_ov011_02139078(Self *self) {
     t = self->tab;
     e = &t->e[t->cur];
     m = self->map; UiList_ConfigureGrid(m, m->h9e, e->cnt == 0 ? 1 : e->cnt, 0);
-    func_ov011_02138ecc(self);
+    PartyMenu_UpdateVisibleBankItemIcons(self);
     m = self->map;
     if (m != 0) {
         w = m->h9e * (m->ha6 + m->ha4) + (m->ha8 + m->ha2);

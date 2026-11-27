@@ -30,7 +30,7 @@ typedef struct {
     Item *p218;
 } Self;
 
-extern void func_020b491c(void *, s32, s32);
+extern void UiList_UpdateSelectedRowMarker(void *, s32, s32);
 extern Sub *UiElement_FindById(void *, s32);
 extern void UiText_SetString(void *, u32, s32);
 extern s32 UiColor_Get(s32);
@@ -46,7 +46,7 @@ s32 func_ov011_0213b710(Self *self, void *cont, s32 a, s32 idx) {
     if (it->f24) {
         flag = 0;
     }
-    func_020b491c(self->o, a, idx);
+    UiList_UpdateSelectedRowMarker(self->o, a, idx);
     p = UiElement_FindById(cont, 5);
     UiText_SetString(p, it->w0, 0);
     if (!it->f25 && !it->f27) {

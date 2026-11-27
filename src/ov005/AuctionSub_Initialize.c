@@ -46,7 +46,7 @@ extern s32 func_ov005_021335f8(void);
 extern void AuctionSub_LoadItemPreviewGraphics(void *);
 extern void AuctionSub_RebuildDetailDisplay(s32, s32, s32);
 extern void AuctionSub_QueueBgResourcesAndWait(void *);
-extern void func_020e0f28(void);
+extern void UiTextPanel_AcquireGroup(void);
 extern void Mem_Free(void *);
 
 #pragma opt_propagation off
@@ -135,6 +135,6 @@ void AuctionSub_Initialize(C *c)
     AuctionSub_LoadItemPreviewGraphics(c);
     AuctionSub_RebuildDetailDisplay(*(s32 *)(gAuctionSub + 0x15c), 1, 0);
     AuctionSub_QueueBgResourcesAndWait(c);
-    func_020e0f28();
+    UiTextPanel_AcquireGroup();
     Mem_Free(r4);
 }

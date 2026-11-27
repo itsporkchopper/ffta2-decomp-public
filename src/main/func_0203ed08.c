@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern u32 func_0203ec30(void *a, void *b, u32 c);
+extern u32 SpriteAnim_CollectLayerEvents(void *a, void *b, u32 c);
 
 u32 func_0203ed08(void *a, void *b)
 {
-    return func_0203ec30(a, b, 0);
+    return SpriteAnim_CollectLayerEvents(a, b, 0);
 }

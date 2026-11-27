@@ -52,7 +52,7 @@ typedef struct {
 extern void Sound_PlayMenuHenseiEffect(s32);
 extern void func_020f1de8(s32);
 extern void func_ov011_02138abc(Self *);
-extern void func_ov011_02138ecc(Self *);
+extern void PartyMenu_UpdateVisibleBankItemIcons(Self *);
 extern void func_020b1834(void *);
 
 void func_ov011_02138fa0(Self *self) {
@@ -79,7 +79,7 @@ void func_ov011_02138fa0(Self *self) {
     t->f17 = 1;
     func_ov011_02138abc(self);
     t->f17 = 0;
-    func_ov011_02138ecc(self);
+    PartyMenu_UpdateVisibleBankItemIcons(self);
     if (self->map != 0 && self->map->p7c != 0) {
         func_020b1834(self->map->p7c + 0x24);
     }

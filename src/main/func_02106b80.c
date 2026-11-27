@@ -17,7 +17,7 @@ extern void SystemData_LoadTable(s32, s32);
 extern s32 UiResource_AreLoadsComplete(void);
 extern s32 ItemIcon_PollLoads(void);
 extern s32 SystemData_PollLoads(void);
-extern void func_020e0f28(void);
+extern void UiTextPanel_AcquireGroup(void);
 
 void func_02106b80(S *a, s32 b)
 {
@@ -55,5 +55,5 @@ void func_02106b80(S *a, s32 b)
         a->fc(1);
     }
     if (b != 0) return;
-    func_020e0f28();
+    UiTextPanel_AcquireGroup();
 }

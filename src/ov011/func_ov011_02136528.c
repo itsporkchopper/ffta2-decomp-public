@@ -21,7 +21,7 @@ typedef struct {
     Ent *tab;
 } Self;
 
-extern void func_020b491c(void *, s32, s32);
+extern void UiList_UpdateSelectedRowMarker(void *, s32, s32);
 extern Obj *UiElement_FindById(void *, s32);
 extern void UiText_SetString(void *, u32, s32);
 extern s32 UiColor_Get(s32);
@@ -36,7 +36,7 @@ s32 func_ov011_02136528(Self *self, void *a, s32 b, s32 c) {
     s32 z;
     u32 v;
     z = 0;
-    func_020b491c(self->rec, b, c);
+    UiList_UpdateSelectedRowMarker(self->rec, b, c);
     o = UiElement_FindById(a, 8);
     UiText_SetString(o, e->w88, z);
     if (e->f0 && !e->f1) {

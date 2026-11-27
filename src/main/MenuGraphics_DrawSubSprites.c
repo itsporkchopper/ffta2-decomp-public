@@ -7,7 +7,7 @@ extern G gMenuGraphicsControl;
 extern T gSubOamBuffer[];
 extern u32 Oam_PackShapeAndSize(u32 a, u32 b);
 extern u32 Oam_PackTransformFlags(u32 a, u32 b, u32 c, u32 d);
-extern void func_02102a2c(void);
+extern void MenuGraphics_AdvanceSubOamCursor(void);
 #pragma opt_loop_invariants off
 u32 MenuGraphics_DrawSubSprites(s8 startOamIndex, L *spriteList, u8 dx, u8 dy, u32 priority, u32 a6, s32 paletteOverride, u32 a8)
 {
@@ -49,7 +49,7 @@ body:
         }
     }
     oamEntries[spriteIndex].attribute2 = baseAttribute2 | (priority << 10) | (paletteIndex << 12);
-    func_02102a2c();
+    MenuGraphics_AdvanceSubOamCursor();
     spriteIndex++;
 cond:
     if (spriteIndex < spriteList->spriteCount) goto body;

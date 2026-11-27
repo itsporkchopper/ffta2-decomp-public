@@ -11,7 +11,7 @@ typedef struct {
     u8 p0[0x5fa0]; u8 *g; u8 p1[0x5fc0 - 0x5fa4]; void (*fc0)(u32); void (*fc4)(u32);
 } A;
 
-extern void func_0203cac4(u32 v);
+extern void SpriteResource_FreeGraphicsRequests(u32 v);
 extern u32 List_Remove(u32 a, u8 *b);
 extern void Mem_Free(void *p);
 extern u32 SpriteAnim_ArePaletteUpdatesEnabled(O *c);
@@ -72,7 +72,7 @@ body:
         r7->f32 = 0;
         r7->f30 = 0;
         if (r8->fc != 0) {
-            func_0203cac4(*(u32 *)(r8->fc + 0x18));
+            SpriteResource_FreeGraphicsRequests(*(u32 *)(r8->fc + 0x18));
             *(u32 *)(a->g + 0x3dd0) = List_Remove(*(u32 *)(a->g + 0x3dd0), r8->fc);
             Mem_Free(r8->fc);
             r8->fc = 0;

@@ -5,7 +5,7 @@ extern void SystemData_LoadTable(s32 a, s32 b);
 extern s32 SystemData_PollLoads(void);
 extern void func_0201e21c(s32 a);
 extern u8 *func_020cb688(s32 a);
-extern void func_020e8948(s32 i, u32 v);
+extern void Auction_SetAssignedBidder(s32 i, u32 v);
 extern void SystemData_FreeTable(s32 a);
 
 void func_020e887c(void)
@@ -23,7 +23,7 @@ void func_020e887c(void)
     i = 0;
     goto cond;
 body:
-    func_020e8948(i, e[i * 0x1c + 6]);
+    Auction_SetAssignedBidder(i, e[i * 0x1c + 6]);
     i++;
 cond:
     if (i < 0x15) goto body;

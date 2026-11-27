@@ -34,7 +34,7 @@ typedef struct {
 
 extern void *PartyMenu_GetSelectedEntry(Self *);
 extern void func_ov011_02134aec(Self *);
-extern void func_ov011_02134b1c(Self *, s32, s32);
+extern void PartyMenu_ShowMessagePanelForView(Self *, s32, s32);
 extern s32 func_ov011_021346bc(Self *, s32);
 extern s32 func_ov011_02135ba8(Self *);
 extern s32 func_0208ac10(void);
@@ -53,7 +53,7 @@ s32 func_ov011_02135e6c(Self *self) {
     u16 h;
     PartyMenu_GetSelectedEntry(self);
     func_ov011_02134aec(self);
-    func_ov011_02134b1c(self, 5, 0x23c1);
+    PartyMenu_ShowMessagePanelForView(self, 5, 0x23c1);
     func_ov011_021346bc(self, 0x2e4);
     n = func_ov011_02135ba8(self);
     if (func_0208ac10() == 3 || func_0208ac10() == 6) {

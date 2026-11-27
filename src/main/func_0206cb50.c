@@ -8,7 +8,7 @@ extern s32 BitArray_Test(s32, s32);
 extern void UnitActor_QueueScaledAnimationSwitchByUnit(s32, s32, s32);
 extern void *Battle_GetContext(void);
 extern void UnitActor_QueueStateAnimationByUnit(void *, s32, s32);
-extern void func_0206e2f0(s32, s32);
+extern void UnitActor_SetPaletteDesaturationEnabledByUnit(s32, s32);
 extern void func_0206ec8c(s32, s32);
 extern void UnitActor_SetAlphaByUnit(s32, s32);
 extern void UnitActor_SetVisibleByUnit(s32, s32);
@@ -31,11 +31,11 @@ s32 func_0206cb50(u8 *g, s32 a1, s32 a2, s32 a3, s32 a4, u32 a5, u32 a6, s32 a7,
         if (BitArray_Test(a4, 0xb) != 0) UnitActor_QueueScaledAnimationSwitchByUnit(a1, 0, a7);
         if (BitArray_Test(a3, 9) != 0) {
             UnitActor_QueueStateAnimationByUnit((u8 *)Battle_GetContext() + 0x1b8 + 0x9c00, a1, 1);
-            func_0206e2f0(a1, 1);
+            UnitActor_SetPaletteDesaturationEnabledByUnit(a1, 1);
             o[1] = 1;
         }
         if (BitArray_Test(a4, 9) != 0) {
-            func_0206e2f0(a1, 0);
+            UnitActor_SetPaletteDesaturationEnabledByUnit(a1, 0);
             o[1] = 1;
         }
         if (BitArray_Test(a4, 0xe) != 0) {

@@ -54,14 +54,14 @@ extern void Obj_SetCurrentById(s32);
 extern void PartyMenu_TryResumeListHitTesting(s32);
 extern void PartyMenu_UnloadStoredMessageGroups(G *);
 extern void func_ov011_0213dad0(G *);
-extern s32 func_ov011_0213dc90(G *);
+extern s32 PartyMenu_AreStoredMessageGroupsLoaded(G *);
 extern s32 PartyMenu_ProcessViewRequest(G *);
 extern s32 PartyMenu_PollCommandSelectionWindow(G *);
 extern s32 func_ov011_0213fe90(G *, s32, s32, s32);
 extern s32 UiTextPanel_GetStateById(s32);
 extern s32 HelpWindow_IsCreated(void);
 extern void PartyMenu_TeardownWindowSlots(G *);
-extern s32 func_ov011_0213d340(G *);
+extern s32 PartyMenu_PollWindowSlotsAbsent(G *);
 extern void func_ov011_0213ead8(G *);
 extern void Obj_DestroyById(s32 *);
 extern void PartyMenu_ReleaseTexturesAndLoadedData(G *);
@@ -134,7 +134,7 @@ void func_ov011_02140174(Self *self) {
         self->st = 10;
         break;
     case 10:
-        if (func_ov011_0213dc90(g) != 0) {
+        if (PartyMenu_AreStoredMessageGroupsLoaded(g) != 0) {
             self->st = PartyMenu_ProcessViewRequest(g);
         }
         break;
@@ -183,7 +183,7 @@ void func_ov011_02140174(Self *self) {
         }
         break;
     case 20:
-        if (func_ov011_0213d340(g) != 0) {
+        if (PartyMenu_PollWindowSlotsAbsent(g) != 0) {
             if (func_ov011_0213ff04(g->p6c->w0) != 0) {
                 func_ov011_0213ead8(g);
                 Obj_DestroyById(&g->wcc);

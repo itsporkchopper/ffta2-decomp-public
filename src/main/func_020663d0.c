@@ -11,7 +11,7 @@ extern void Dir_GetDelta(u32, s8 *, s8 *);
 extern BOOL Unit_FootprintContainsTile(u32, u32, u8, u8, u8);
 extern BOOL func_0205cc84(u32, s32, s32);
 extern BOOL func_02046a84(u32, u32, u32, u32, u8);
-extern E *func_02066398(E *, s32, u32, u32);
+extern E *Array_FindFourByteRecordByBytePair(E *, s32, u32, u32);
 #pragma opt_lifetimes off
 #pragma opt_strength_reduction off
 s32 func_020663d0(E *a, u32 o)
@@ -63,7 +63,7 @@ kbody:
             if (Unit_FootprintContainsTile(e, x, y, ux, uy)) goto knext;
             if (!func_0205cc84(o, dx, dy)) goto knext;
             if (!func_02046a84(v10, ux, uy, pr[0], pr[1])) goto knext;
-            ent = func_02066398(a, n, ux, uy);
+            ent = Array_FindFourByteRecordByBytePair(a, n, ux, uy);
             if (ent == 0) {
                 a[n].x = ux;
                 ent = &a[n];

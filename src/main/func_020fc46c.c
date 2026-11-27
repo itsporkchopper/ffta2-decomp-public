@@ -18,7 +18,7 @@ extern void Text_Concat(void *, void *, void *);
 extern s32 Text_GetLineLength(void *);
 extern u32 Text_MakeControlCode(u32);
 extern u32 Text_MakeControlArgument(u32, u32);
-extern s32 func_0204acf4(void *, void *, void *);
+extern s32 Text_ConcatFirstSegments(void *, void *, void *);
 #define APP(bp, h, idv) \
     { \
         v = idv; \
@@ -77,7 +77,7 @@ s32 func_020fc46c(A *a)
     }
     Text_GetSizeWithTerminator(w.b);
     Text_GetSizeWithTerminator(w.a);
-    c = (C *)func_0204acf4(a->fa0, w.a, w.b);
+    c = (C *)Text_ConcatFirstSegments(a->fa0, w.a, w.b);
     MI_CpuFill8(&w, 0, 0x7c);
     switch (t->f8) {
     case 0: r8 = a->f88; break;
@@ -119,6 +119,6 @@ s32 func_020fc46c(A *a)
     }
     bp = w.a;
     if (Text_GetSizeWithTerminator(a->fa0) + Text_GetSizeWithTerminator(bp) > 0x80) return 0;
-    func_0204acf4(a->fa0 + ((s32)c - 1), a->fa0 + ((s32)c - 1), bp);
+    Text_ConcatFirstSegments(a->fa0 + ((s32)c - 1), a->fa0 + ((s32)c - 1), bp);
     return 1;
 }

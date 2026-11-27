@@ -72,7 +72,7 @@ extern void UiTextPanel_SetGroupOffset(s32, s32, s32);
 extern void func_ov011_021346bc(Self *, s32);
 extern Obj *UiElement_FindById(void *, s32);
 extern void func_ov011_02134aec(Self *);
-extern void func_020e0c78(s32, s32);
+extern void UiTextPanel_SetPaletteFlashEnabledById(s32, s32);
 extern u32 Msg_GetString(u16, s32, s32);
 extern u32 ItemIcon_CopyTextureAndGetPaletteIndex(void *, u32);
 extern u8 *PartyMenu_GetSelectedEntry(Self *);
@@ -113,7 +113,7 @@ s32 PartyMenu_RefreshItemLearningPreview(Self *self) {
         self->in->w5fc = -1;
         self->in->h600 = self->w20c;
         func_ov011_02134aec(self);
-        func_020e0c78(0x20, 0);
+        UiTextPanel_SetPaletteFlashEnabledById(0x20, 0);
     } else {
         self->in->h600 = 2;
     }

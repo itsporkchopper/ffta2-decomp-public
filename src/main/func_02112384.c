@@ -24,7 +24,7 @@ extern struct {
 } data_02132704;
 extern const u8 data_0211e894[];
 extern u16 *ItemData_GetRecord(u32);
-extern u8 *func_020cb888(u32);
+extern u8 *JobLabel_GetUnitTypes(u32);
 extern u8 *func_020cb494(u32);
 extern u32 UnitData_GetProperty(s32, u32, u32);
 extern s32 UnitRoster_FindByProperty(s32, u32);
@@ -66,7 +66,7 @@ void func_02112384(void)
     goto cond;
 body:
     {
-        ch = *func_020cb888(t);
+        ch = *JobLabel_GetUnitTypes(t);
         w = UnitData_GetProperty(0, ch, 0x87) & 0xff;
         q = func_020cb494(w);
         q0 = *(u16 *)q;

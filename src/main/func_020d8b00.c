@@ -6,7 +6,7 @@ extern void *UnitActor_FindByUnit(void *, s32);
 extern void UnitActor_QueueAnimationByUnit(s32, u32, u32, u32, u32);
 extern s32 UnitActor_IsQueueEmptyByUnit(void *, s32);
 extern s32 func_0205911c(s16 *, void *, s32);
-extern void func_02059248(void *, s32, s32);
+extern void UnitActor_SetAnimationLayerPaused(void *, s32, s32);
 extern s32 UnitActor_IsAnimationFinished(void *);
 extern void UnitActorManager_SetAnimationPaused(void *, void *, s32);
 typedef struct { struct { u8 pad[0xc]; void (*f)(s32); } *vt; } W;
@@ -40,7 +40,7 @@ ibody:
 jbody:
             if ((s16)d == buf[j]) {
                 e = e & ~(1 << i);
-                func_02059248(o, i, 1);
+                UnitActor_SetAnimationLayerPaused(o, i, 1);
                 goto inext;
             }
             j++;
@@ -62,7 +62,7 @@ end:
     j = 0;
     goto fcond;
 fbody:
-    func_02059248(o, i, j);
+    UnitActor_SetAnimationLayerPaused(o, i, j);
     i++;
 fcond:
     if (i < 4) goto fbody;

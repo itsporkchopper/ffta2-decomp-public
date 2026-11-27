@@ -61,7 +61,7 @@ extern u32 func_020e6448(void);
 extern u32 UiWindow_IsRequestComplete(u32);
 extern void UiWindow_DestroyRequest(u32);
 extern void MI_CpuFill8(void *, s32, s32);
-extern u32 func_020e6010(void *);
+extern u32 UiWindow_CreateMessageRequest(void *);
 extern void func_020e5354(void);
 extern s32 func_020e649c(void);
 extern u32 func_0208a5bc(void);
@@ -349,7 +349,7 @@ s32 func_020f795c(Sx *self)
             l.w.f0 = 1;
             *(u32 *)&l.w.f20 = fl;
             }
-            *(u32 *)((u8 *)self + 0xdc) = func_020e6010(&l.w);
+            *(u32 *)((u8 *)self + 0xdc) = UiWindow_CreateMessageRequest(&l.w);
             func_020e5354();
             return 0x11;
         }

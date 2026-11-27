@@ -8,13 +8,13 @@ typedef struct O {
     u8 pad68d[0x694 - 0x68d];
     s16 h694;
 } O;
-extern void func_0204cb30(void *p, s32 a, s32 b);
+extern void TextObject_SetArrayX(void *p, s32 a, s32 b);
 extern void TextObject_TranslateArray(void *p, s32 a, s32 b, s32 c);
 extern void func_0204cad4(void *p, s32 a, s32 b);
 
 void func_02050d98(O *o, s32 d)
 {
-    func_0204cb30((u8 *)o + 0x274, o->b68c, (s16)(o->h694 + 0x10 + d));
+    TextObject_SetArrayX((u8 *)o + 0x274, o->b68c, (s16)(o->h694 + 0x10 + d));
     TextObject_TranslateArray((u8 *)o + 0x474, o->b68c, (s16)(o->h694 - o->x), 0);
     func_0204cad4((u8 *)o + 0x674, 1, (s16)(o->h694 + 0xf));
     o->x = o->h694;

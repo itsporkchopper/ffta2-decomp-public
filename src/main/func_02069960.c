@@ -6,7 +6,7 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern u8 *Battle_GetContext(void);
 extern s32 func_0206558c(s32 a);
 extern s32 func_020c37a8(s32 a);
-extern void func_02049518(u32 a, s32 b, s32 c, s32 d, s32 e);
+extern void Task_WaitForInputOrTimeout(u32 a, s32 b, s32 c, s32 d, s32 e);
 extern void func_020479fc(s32 a, s32 b);
 extern void Sound_PlayMenuEffect(s32 a);
 extern void func_020c2aac(s32 a, u32 b, s32 c);
@@ -28,7 +28,7 @@ s32 func_02069960(S *self)
         if (func_020c37a8(a) != 0) {
             u32 v = *(u32 *)(Battle_GetContext() + 0xc000 + 0x90c);
             t = 0;
-            func_02049518(v, 4, 1, 0xa9, t);
+            Task_WaitForInputOrTimeout(v, 4, 1, 0xa9, t);
         }
         func_020479fc(0, 0);
         Sound_PlayMenuEffect(1);

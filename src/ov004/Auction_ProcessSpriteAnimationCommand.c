@@ -13,7 +13,7 @@ extern void SpriteAnim_SetPaused(u8 *o, u32 v);
 extern BOOL SpriteAnim_AreResourcesReady(u8 *o);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u8 *SpriteAnim_Create(u8 *a, u32 b, u32 c, u32 d, u32 e);
-extern void func_0203e0e0(u8 *a, u8 *o);
+extern void SpriteAnim_AddToActiveList(u8 *a, u8 *o);
 extern void SpriteAnim_TransferRenderState(u8 *a, u8 *o1, u8 *o2);
 static inline BOOL bit2(u32 x) { return (x & 2) != 0; }
 BOOL Auction_ProcessSpriteAnimationCommand(u8 *spriteSystem, Ctx *context, Cmd *command) {
@@ -45,7 +45,7 @@ BOOL Auction_ProcessSpriteAnimationCommand(u8 *spriteSystem, Ctx *context, Cmd *
         cacheEntry->animation = SpriteAnim_Create(spriteSystem + 0x1ec + 0x3c00, context->resourceId, command->animationId, 1, 0);
         SpriteAnim_SetDirection(cacheEntry->animation, command->direction & 0xff);
         cacheEntry->animation[0x142] = command->direction;
-        func_0203e0e0(spriteSystem + 0x1ec + 0x3c00, cacheEntry->animation);
+        SpriteAnim_AddToActiveList(spriteSystem + 0x1ec + 0x3c00, cacheEntry->animation);
     }
     cacheEntry->animation[0x5b] = context->f3a;
     if (context->currentSpriteEntry != 0) {

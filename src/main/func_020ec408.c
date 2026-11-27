@@ -24,7 +24,7 @@ extern void EventAudio_RunDelayedSoundEffectTask(void);
 extern void func_020ec38c(void);
 extern u32 func_02024c3c(void);
 extern void Efx_ForwardHandleReadyWait(u32, T *);
-extern void func_02024c50(u32);
+extern void EfxPool_CreateInstanceAndStartSequence(u32);
 extern u32 EventAudio_GetLoadedSoundEffectPlayer(void);
 extern void SndPlayer_Start(u32, u32);
 extern B *func_020bca7c(void);
@@ -91,7 +91,7 @@ c0:
     }
     r11 = func_02024c3c();
     Efx_ForwardHandleReadyWait(r11, self);
-    func_02024c50(r11);
+    EfxPool_CreateInstanceAndStartSequence(r11);
     SndPlayer_Start(EventAudio_GetLoadedSoundEffectPlayer(), 0);
     r8 = func_020bca7c()->f == 0;
     if (r8) {

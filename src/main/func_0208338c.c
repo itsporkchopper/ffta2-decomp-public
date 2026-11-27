@@ -1,5 +1,5 @@
 #include "types.h"
-extern void func_02083354(void);
+extern void SaveData_ClearBlocks(void);
 extern void func_020a0c28(void);
 extern void func_020bd3a0(u32);
 extern void func_020bd3c0(u32);
@@ -7,7 +7,7 @@ extern void func_020bd3e0(u32);
 extern void func_020bd400(u32);
 void func_0208338c(void)
 {
-    func_02083354();
+    SaveData_ClearBlocks();
     func_020a0c28();
     func_020bd3a0(1);
     func_020bd3c0(1);

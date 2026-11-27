@@ -23,14 +23,14 @@ typedef struct { s16 s[8]; u16 c[4]; s32 w[8]; } Q;
 extern R *func_020d4b58(u32);
 extern Cr *func_020d4bb0(u32);
 extern void Map_GetViewPosition(s16 *, s16 *);
-extern s32 func_0208fc5c(void);
+extern s32 Map_GetViewScale(void);
 extern void Map_GetViewBounds(s16 *);
 extern void func_ov000_01ffd06c(s32, s32, s32, s32);
 extern s32 _s32_div_f(s32, s32);
 extern s32 func_02090f08(void);
 extern void *func_02090f8c(void);
 extern s32 func_02090f60(void);
-extern u16 func_020d70e0(Cr *, u32);
+extern u16 Color_ModulateBgr555WithRgba(Cr *, u32);
 extern Q *Graphics_SubtractRectsFromColorQuad(Q *, void *, s32, Q *);
 
 #define W(a, v) (*(vu32 *)(a) = (v))
@@ -94,7 +94,7 @@ void func_020d52e0(S *s)
     }
     limx = 0x100;
     limy = 0xc0;
-    sc = func_0208fc5c();
+    sc = Map_GetViewScale();
     if (sc > 0 && sc < 0x1000) {
         s32 m;
         s32 a;
@@ -144,26 +144,26 @@ ob:
     }
     if (func_02090f08() == 0) {
         W(0x4000500, 1);
-        col = func_020d70e0(cr, s->h5a[i]);
+        col = Color_ModulateBgr555WithRgba(cr, s->h5a[i]);
         yal = (u32)(u16)(s16)ya << 16;
         xl = (u16)xx;
         w0 = yal | xl;
         W(0x4000480, col);
         W(0x400048c, w0);
         W(0x400048c, 0);
-        col = func_020d70e0(cr, s->h5a[i + 1]);
+        col = Color_ModulateBgr555WithRgba(cr, s->h5a[i + 1]);
         W(0x4000480, col);
         ybl = (u32)(u16)(s16)yb << 16;
         w1 = ybl | xl;
         W(0x400048c, w1);
         W(0x400048c, 0);
-        col = func_020d70e0(cr, s->h5a[i + 1]);
+        col = Color_ModulateBgr555WithRgba(cr, s->h5a[i + 1]);
         W(0x4000480, col);
         xrl = (u16)xr;
         w2 = ybl | xrl;
         W(0x400048c, w2);
         W(0x400048c, 0);
-        col = func_020d70e0(cr, s->h5a[i]);
+        col = Color_ModulateBgr555WithRgba(cr, s->h5a[i]);
         W(0x4000480, col);
         w3 = yal | xrl;
         W(0x400048c, w3);
@@ -180,7 +180,7 @@ ob:
             W(0x400048c, 0);
         }
         if (i == s->f48 - 2 && yb < sy + limy) {
-            col = func_020d70e0(cr, s->h5a[i + 1]);
+            col = Color_ModulateBgr555WithRgba(cr, s->h5a[i + 1]);
             W(0x4000480, col);
             W(0x400048c, w1);
             W(0x400048c, 0);
@@ -199,19 +199,19 @@ ob:
         W(0x4000504, 0);
         goto nx;
     }
-    col = func_020d70e0(cr, s->h5a[i]);
+    col = Color_ModulateBgr555WithRgba(cr, s->h5a[i]);
     q.c[0] = col;
     q.s[0] = xx;
     q.s[4] = ya;
-    col = func_020d70e0(cr, s->h5a[i + 1]);
+    col = Color_ModulateBgr555WithRgba(cr, s->h5a[i + 1]);
     q.c[1] = col;
     q.s[1] = xx;
     q.s[5] = yb;
-    col = func_020d70e0(cr, s->h5a[i + 1]);
+    col = Color_ModulateBgr555WithRgba(cr, s->h5a[i + 1]);
     q.c[2] = col;
     q.s[2] = xr;
     q.s[6] = yb;
-    col = func_020d70e0(cr, s->h5a[i]);
+    col = Color_ModulateBgr555WithRgba(cr, s->h5a[i]);
     q.c[3] = col;
     q.s[3] = xr;
     q.s[7] = ya;
@@ -266,7 +266,7 @@ ob:
         }
     }
     if (i == s->f48 - 2 && yb < sy + limy) {
-        col = func_020d70e0(cr, s->h5a[i + 1]);
+        col = Color_ModulateBgr555WithRgba(cr, s->h5a[i + 1]);
         q.c[0] = col;
         q.s[0] = xx;
         q.s[4] = yb;

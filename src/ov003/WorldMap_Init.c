@@ -124,7 +124,7 @@ extern void UiObj_ShowTree(s32);
 extern void SystemData_LoadTable(s32, s32);
 extern void func_020f655c(void);
 extern s32 SystemData_PollLoads(void);
-extern void func_020e0f28(void);
+extern void UiTextPanel_AcquireGroup(void);
 extern void func_020f535c(void);
 extern s32 func_020cb1d4(s32);
 extern s32 func_020cb20c(s32);
@@ -311,7 +311,7 @@ void WorldMap_Init(TaskCallbackAccess *self)
     SystemData_LoadTable(0xa, -1);
     func_020f655c();
     WAIT(SystemData_PollLoads());
-    func_020e0f28();
+    UiTextPanel_AcquireGroup();
     func_020f535c();
     gWorldMap->areaNodeRanges = func_020cb1d4(0);
     gWorldMap->nodeDefinitions = func_020cb20c(0);

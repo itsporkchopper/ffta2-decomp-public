@@ -9,7 +9,7 @@ extern O *func_020c0dd0(S *s, u32 a, u32 b);
 extern s32 func_020c0e98(S *s, u32 a, u32 b);
 extern s32 Array_ReadSignedByteGridCell(S *s, s8 *buf, u32 x, u32 y);
 extern s32 abs(s32 v);
-extern void func_020c5714(S *s, s8 *buf, u32 x, u32 y, s32 v, u32 add);
+extern void Array_WriteSignedByteGridCell(S *s, s8 *buf, u32 x, u32 y, s32 v, u32 add);
 
 #pragma opt_propagation off
 #pragma opt_common_subs off
@@ -50,9 +50,9 @@ body:
             }
         }
         if (flag != 0 && t > 0) {
-            func_020c5714(s, buf, list[k].x, list[k].y, 2, 1);
+            Array_WriteSignedByteGridCell(s, buf, list[k].x, list[k].y, 2, 1);
         } else {
-            func_020c5714(s, buf, list[k].x, list[k].y, m1, 0);
+            Array_WriteSignedByteGridCell(s, buf, list[k].x, list[k].y, m1, 0);
         }
     }
 next:

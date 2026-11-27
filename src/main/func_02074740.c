@@ -7,10 +7,10 @@ extern u32 func_020c37a8(u32 a);
 extern void MapCursor_GetTilePosition(s16 *a, s16 *b, s16 *c);
 extern void MapCursor_SetTilePosition(u32 a, u32 b);
 extern void Sound_PlayMenuEffect(u32 a);
-extern void func_02049518(u32 a, u32 b, u32 c, u32 d, u32 e);
+extern void Task_WaitForInputOrTimeout(u32 a, u32 b, u32 c, u32 d, u32 e);
 extern void UiTextPanel_Show(u32 a, u32 b, u32 c, u32 d);
 extern u16 Pad_GetPressed(void);
-extern u32 func_02061600(u32);
+extern u32 Battle_ApplyTouchConfirmCancel(u32);
 extern void func_020e0bc8(u32 a);
 extern void func_02090640(void);
 extern void func_02090550(u32 a);
@@ -51,7 +51,7 @@ top:
         }
         x4 = q->b18;
         x5 = q->b19;
-        func_02049518(*(u32 *)(b + 0xc000 + 0x90c), 8, 1, 0xa9, 0);
+        Task_WaitForInputOrTimeout(*(u32 *)(b + 0xc000 + 0x90c), 8, 1, 0xa9, 0);
     } else {
         UiTextPanel_Show(0, 3, 0x23de, 0);
     }
@@ -61,7 +61,7 @@ mid:
         k = 1;
     } else {
         k = Pad_GetPressed();
-        k = func_02061600(k);
+        k = Battle_ApplyTouchConfirmCancel(k);
     }
     if (k & 2) {
         Sound_PlayMenuEffect(4);

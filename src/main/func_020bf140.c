@@ -58,7 +58,7 @@ typedef struct {
 
 extern u32 data_02131100;
 extern struct { u16 a; u16 b; u16 c; } data_02131130;
-extern u32 func_020566ec(u32 h);
+extern u32 Obj_GetLastChoiceKeyMaskById(u32 h);
 extern void Obj_ClearCurrentById(u32 h);
 extern void MsgGroup_Unload(s32 a);
 extern void Sound_PlayMenuEffect(s32 a);
@@ -73,7 +73,7 @@ s32 func_020bf140(S *s)
 {
     u32 f = 0;
     R *r = &s->r;
-    if (func_020566ec(s->f84) & 0x100) {
+    if (Obj_GetLastChoiceKeyMaskById(s->f84) & 0x100) {
         f = 1;
         goto L1c8;
     }
@@ -99,7 +99,7 @@ s32 func_020bf140(S *s)
         Obj_ClearCurrentById(s->f84);
         s->w.fA = 1;
         s->f5b8 = 0;
-        s->f5b4 = (func_020566ec(s->f84) & 0x100) ? 0x10000002 : 0x10000001;
+        s->f5b4 = (Obj_GetLastChoiceKeyMaskById(s->f84) & 0x100) ? 0x10000002 : 0x10000001;
         func_020e639c();
         UiTextPanel_HideById(0x10);
         UiTextPanel_HideById(0x20);

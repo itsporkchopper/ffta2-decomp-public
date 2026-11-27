@@ -24,7 +24,7 @@ extern struct {
 } data_02126194;
 
 extern s32 strlen(const u8 *s);
-extern s32 func_0201f590(u8 *a, u32 b);
+extern s32 FileEntry_HashPath(u8 *a, u32 b);
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 
 #define LE32(p) ((u32)(p)[0] + ((u32)(p)[1] << 8) + ((u32)(p)[2] << 16) + ((u32)(p)[3] << 24))
@@ -49,7 +49,7 @@ void func_0201fa3c(u8 *a, u32 *o0, u32 *o1, u32 *o2)
     pl = &l;
     *(u32 *)((u8 *)pl + 8) = 0;
     n = strlen(a);
-    idx = func_0201f590(a, data_02126194.f4);
+    idx = FileEntry_HashPath(a, data_02126194.f4);
     MI_CpuCopy8(data_02126e30[0] + 8 + (u32)idx * 9, pl, 9);
     if (pl->flag == 0) {
         *o1 = pl->off << 2;

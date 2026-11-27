@@ -4,7 +4,7 @@ typedef struct N { struct N *n0; } N;
 typedef struct { u8 pad[0x2000]; u8 pad2[0x5a0]; N *f5a0; } W;
 
 extern BOOL func_02057e00(W *);
-extern N *func_02057e34(W *);
+extern N *UnitActorManager_FindFreeAnimationCacheEntry(W *);
 extern N *func_02057e7c(W *, N *);
 
 N *func_02057fb0(W *w, N *a)
@@ -12,7 +12,7 @@ N *func_02057fb0(W *w, N *a)
     N *r = 0;
     N *p;
     if (!func_02057e00(w) || a == 0) {
-        r = func_02057e34(w);
+        r = UnitActorManager_FindFreeAnimationCacheEntry(w);
     }
     if (a == 0) return r;
     if (r == 0) {
@@ -29,7 +29,7 @@ N *func_02057fb0(W *w, N *a)
         cond:
             if (p != 0) goto body;
         out:
-            if (r == 0) r = func_02057e34(w);
+            if (r == 0) r = UnitActorManager_FindFreeAnimationCacheEntry(w);
         }
     }
     return r;

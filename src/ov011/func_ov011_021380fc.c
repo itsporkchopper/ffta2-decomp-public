@@ -26,7 +26,7 @@ typedef struct {
     u8 *tab;
 } Self;
 
-extern void func_020b491c(void *, s32, s32);
+extern void UiList_UpdateSelectedRowMarker(void *, s32, s32);
 extern Obj *UiElement_FindById(void *, s32);
 extern void UiText_SetString(void *, u32, s32);
 extern void UiElement_SetVisibleWithChildren(void *, u8);
@@ -43,7 +43,7 @@ s32 func_ov011_021380fc(Self *self, void *a, s32 b, s32 c) {
     if (e->f16) {
         t = 0;
     }
-    func_020b491c(self->rec, b, c);
+    UiList_UpdateSelectedRowMarker(self->rec, b, c);
     o = UiElement_FindById(a, 0xe);
     UiText_SetString(o, e->w0, 0);
     o->b27 = e->f17;

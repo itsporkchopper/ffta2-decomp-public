@@ -14,7 +14,7 @@ extern WorldMapBidderSlotWeightsAccess *Auction_GetBidderData(u32 a);
 extern void WorldMap_BuildAuctionBidderList(s32 a, s32 b, u32 c);
 extern s32 func_020e8b6c(void);
 extern u32 Rand_NextU32(u32 a);
-extern void func_020e8948(s32 a, u32 b);
+extern void Auction_SetAssignedBidder(s32 a, u32 b);
 extern u32 func_020e89b4(u32 a);
 extern s32 func_020e8a70(u32 a);
 extern s32 func_020e88e8(u32 a);
@@ -117,7 +117,7 @@ sdone:
 pcond:
     if (passIndex < 6) goto pbody;
 pdone:
-    if (selectedBidderId >= 0) func_020e8948(assignmentSlot, selectedBidderId & 0xff);
+    if (selectedBidderId >= 0) Auction_SetAssignedBidder(assignmentSlot, selectedBidderId & 0xff);
 jnext:
     j++;
 jcond:

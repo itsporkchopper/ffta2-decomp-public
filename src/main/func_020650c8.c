@@ -16,7 +16,7 @@ extern BOOL func_020c37a8(u32);
 extern void UiTextPanel_Show(u32, u32, u32, u32);
 extern void UiTextPanel_SetNormalBrightnessById(u32, u32);
 extern void BattleVisual_LoadDirectionCursorFrame(B *, F *);
-extern void func_02049518(F *, u32, u32, u32, u32);
+extern void Task_WaitForInputOrTimeout(F *, u32, u32, u32, u32);
 extern void UnitActor_GetTilePosition(O *, u8 *, u8 *);
 extern u8 func_02064f50(u32, u32, u32);
 extern u8 func_02064dcc(u32, u32, u32);
@@ -71,7 +71,7 @@ u32 func_020650c8(u32 a, O *o, u32 c, u32 d, u32 e, F *f)
     for (;;) {
         if (func_020c37a8(UnitActor_GetUnit(o))) {
             r4 = 0;
-            func_02049518(f, 4, 1, 0xa9, r4);
+            Task_WaitForInputOrTimeout(f, 4, 1, 0xa9, r4);
             r8 = 1;
             G = Battle_GetContext();
             l.b20 = *(u8 *)(*(u32 *)(G + 0xc92c) + 0x1a);

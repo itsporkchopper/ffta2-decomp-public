@@ -85,7 +85,7 @@ extern u32 Graphics_AdvancePolygonId(void);
 extern void G3_MultMtx43(u32);
 extern u32 G3X_GetPositionTestResult(void *, void *);
 extern u32 G3X_GetClipMtx(void *);
-extern void func_ov000_01ffaecc(void *, u32, u32);
+extern void Graphics_AppendCommandRecord(void *, u32, u32);
 
 void func_ov000_01ffb8bc(Src *p, u32 a1, u16 *a2, u16 *a3, s32 *a4, u32 a5)
 {
@@ -134,7 +134,7 @@ void func_ov000_01ffb8bc(Src *p, u32 a1, u16 *a2, u16 *a3, s32 *a4, u32 a5)
     r4->f94 = a2[11];
     *(P8 *)&r4->f98 = *(P8 *)gGraphicsCommandTrailer;
     do { } while (G3X_GetPositionTestResult(&t, &q) != 0);
-    func_ov000_01ffaecc(r4, 0xa0, t.c);
+    Graphics_AppendCommandRecord(r4, 0xa0, t.c);
     do { } while (G3X_GetClipMtx((u8 *)r4 + 0x14) != 0);
     if (a1 != 0) *(vu32 *)0x4000448 = 1;
 }

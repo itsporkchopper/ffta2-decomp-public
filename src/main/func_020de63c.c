@@ -66,7 +66,7 @@ extern Rec *UiResource_FindLayoutById(void *g, u32 n);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 Msg_GetString(s32 a, s32 b, s32 c);
 extern void Text_Copy(void *p, s32 a);
-extern void func_0204acf4(void *p, void *q, s32 a);
+extern void Text_ConcatFirstSegments(void *p, void *q, s32 a);
 extern s32 Text_GetLineWidth(void *p, s32 a);
 
 void func_020de63c(Obj *o, u8 a1, P *p)
@@ -106,7 +106,7 @@ void func_020de63c(Obj *o, u8 a1, P *p)
             {
                 MI_CpuFill8(buf, 0, 0x3e);
                 Text_Copy(buf, Msg_GetString(0x4274, 0, 0));
-                func_0204acf4(buf, buf, Msg_GetString(arr.h[j], 0, 0));
+                Text_ConcatFirstSegments(buf, buf, Msg_GetString(arr.h[j], 0, 0));
                 w = Text_GetLineWidth(buf, 0);
                 if (m < w) m = w;
                 j++;

@@ -39,7 +39,7 @@ extern void func_ov011_021346bc(void *, u32);
 extern u32 Heap_AllocById(u32, u32);
 extern u32 *UiElement_FindById(void *, u32);
 extern s32 func_0208ac10(void);
-extern void func_ov011_0213adf8(void *, u32);
+extern void PartyMenu_UpdateBankedItemHelp(void *, u32);
 
 s32 func_ov011_0213ad00(Obj *o)
 {
@@ -73,6 +73,6 @@ s32 func_ov011_0213ad00(Obj *o)
             + (*(s16 *)(s + 0xa8) + *(s16 *)(s + 0xa2));
     }
     a = bank->s[bank->order[v]].a;
-    func_ov011_0213adf8(o, a != 0 ? *a : 0);
+    PartyMenu_UpdateBankedItemHelp(o, a != 0 ? *a : 0);
     return 0;
 }

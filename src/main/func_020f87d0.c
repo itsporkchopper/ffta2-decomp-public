@@ -37,7 +37,7 @@ extern void ClanPub_CopySnapshot(u8 *);
 extern void ClanPub_DestroyIfClosed(void);
 extern s32 func_020ab878(void);
 extern s32 UiResource_AreLoadsComplete(void);
-extern void func_020e0f28(void);
+extern void UiTextPanel_AcquireGroup(void);
 extern Q *Mem_AllocFromHeap(s32, s32, s32, s32);
 extern void MI_CpuFill8(void *, s32, s32);
 extern void MI_CpuCopy8(const u8 *, void *, s32);
@@ -57,7 +57,7 @@ void func_020f87d0(u32 *self)
     case 1:
         if (MsgGroup_GetLoadState(0x11) != 2) return;
         if (UiResource_AreLoadsComplete() == 0) return;
-        func_020e0f28();
+        UiTextPanel_AcquireGroup();
         UiTextPanel_SetGroupOffset(2, 0, 0xad);
         if (data_02131b7c.q != 0) {
             self[2] = 6;

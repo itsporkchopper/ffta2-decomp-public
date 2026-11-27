@@ -3,7 +3,7 @@
 extern u32 SpriteAnim_GetLayerResourceIds(void *e, s32 i, u16 *a, u16 *b);
 extern u8 *List_FindByKey(void *l, u32 k);
 extern void SpriteResource_ReleaseAnimation(void *c, u32 v);
-extern void func_0203cac4(void *p);
+extern void SpriteResource_FreeGraphicsRequests(void *p);
 extern void *List_Remove(void *l, void *n);
 extern void FileEntry_Close(void *p);
 extern void Mem_Free(void *p);
@@ -82,7 +82,7 @@ ob:
     if (r == 0) goto onext;
     r->f8 = r->f8 - 1;
     if (r->f8 > 0) goto more;
-    func_0203cac4(r->f18);
+    SpriteResource_FreeGraphicsRequests(r->f18);
     g->fa0->f3dd0 = List_Remove(g->fa0->f3dd0, r);
     if (r->f14 != 0) {
         FileEntry_Close(r->f14);

@@ -35,7 +35,7 @@ extern vu16 data_02131b86;
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void Sound_PlayMenuExtEffect(s32 a);
 extern Q *func_020cb288(u32 a);
-extern u32 func_020e6010(W *w);
+extern u32 UiWindow_CreateMessageRequest(W *w);
 extern void func_020e5354(void);
 void func_020fd1ec(O *o)
 {
@@ -67,7 +67,7 @@ void func_020fd1ec(O *o)
         break;
     }
     data_02131b86 = o->h84 + 0x1770;
-    o->f120 = func_020e6010(&w);
+    o->f120 = UiWindow_CreateMessageRequest(&w);
     func_020e5354();
     o->b90 = 1;
     o->b91 = 0;

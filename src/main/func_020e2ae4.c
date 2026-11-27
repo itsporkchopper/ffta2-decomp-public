@@ -61,7 +61,7 @@ extern void func_020e61d0(O *o, u16 v);
 extern void func_020e2948(O *o);
 extern s32 Obj_GetStateById(s32 h);
 extern void func_020e2a80(O *o);
-extern void func_020e2a14(O *o);
+extern void UiWindow_FinalizeLoadedMessageRequest(O *o);
 extern void Obj_RequestCloseIfNeeded(s32 h);
 extern void Obj_RequestCloseById(s32 h);
 extern void Obj_DestroyById(s32 *h);
@@ -143,7 +143,7 @@ s32 func_020e2ae4(O *o, M *m)
                 if (s != 5 && s != 6) {
                     goto e2;
                 }
-                func_020e2a14(o);
+                UiWindow_FinalizeLoadedMessageRequest(o);
             e2:;
             }
             break;

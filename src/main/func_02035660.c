@@ -56,7 +56,7 @@ extern s32 func_02035388(O *, I *);
 extern s32 func_020351ec(O *, I *);
 extern u8 Graphics_AdvancePolygonId(void);
 extern void Color_ModulateRgbaArray(void *, void *, void *, s32);
-extern void func_02036564(void *, void *, s32);
+extern void Array_CopySwappedPairs32(void *, void *, s32);
 extern void func_02036590(void *, void *, void *, s32);
 extern void func_020365e8(void *, void *, void *, s32);
 extern void func_02036640(void *, void *, void *, s32);
@@ -148,7 +148,7 @@ body:
     case 0:
         break;
     case 1:
-        func_02036564(uv, p2c, o->h1a);
+        Array_CopySwappedPairs32(uv, p2c, o->h1a);
         uv = p2c;
         break;
     case 2:

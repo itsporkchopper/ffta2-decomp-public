@@ -43,7 +43,7 @@ typedef struct {
     u8 *rowStorage;
 } PartyMenuItemLearningWindowAccess;
 
-extern void func_020b491c(void *, s32, s32);
+extern void UiList_UpdateSelectedRowMarker(void *, s32, s32);
 extern PartyMenuLearningElementAccess *UiElement_FindById(void *, s32);
 extern void UiText_SetString(void *, u32, s32);
 extern void UiElement_SetVisibleWithChildren(void *, u8);
@@ -63,7 +63,7 @@ s32 PartyMenu_UpdateItemLearningRow(PartyMenuItemLearningWindowAccess *self, voi
     if (learningRow->b16) {
         progressVisibility = 0;
     }
-    func_020b491c(self->listChild, b, rowIndex);
+    UiList_UpdateSelectedRowMarker(self->listChild, b, rowIndex);
     UiText_SetString(UiElement_FindById(rowElements, 0xc), learningRow->labelText, 0);
     element = UiElement_FindById(rowElements, 0xd);
     UiElement_SetVisibleWithChildren(element, progressVisibility);

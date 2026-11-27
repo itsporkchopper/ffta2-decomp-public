@@ -90,7 +90,7 @@ extern void MTX_Copy33To44_(u32, void *);
 extern void G3_MultMtx44(void *);
 extern u32 G3X_GetPositionTestResult(void *, void *);
 extern u32 G3X_GetClipMtx(void *);
-extern void func_ov000_01ffaecc(void *, u32, u32);
+extern void Graphics_AppendCommandRecord(void *, u32, u32);
 
 void func_ov000_01ffb53c(Src *p, u32 a1, V3 *a8, u16 *a2, u16 *a3, s32 *a4, u32 a5)
 {
@@ -144,7 +144,7 @@ void func_ov000_01ffb53c(Src *p, u32 a1, V3 *a8, u16 *a2, u16 *a3, s32 *a4, u32 
     r4->fa0 = a2[11];
     *(P8 *)&r4->fa4 = *(P8 *)gGraphicsCommandTrailer;
     do { } while (G3X_GetPositionTestResult(&t, &q) != 0);
-    func_ov000_01ffaecc(r4, 0xac, t.c);
+    Graphics_AppendCommandRecord(r4, 0xac, t.c);
     do { } while (G3X_GetClipMtx((u8 *)r4 + 0x14) != 0);
     *(vu32 *)0x4000448 = 1;
 }

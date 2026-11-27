@@ -59,7 +59,7 @@ extern void Sound_PlayMenuHenseiEffect(s32);
 extern void Sound_PlayMenuEffect(s32);
 extern void func_020f1f18(void *, void *);
 extern void func_ov011_02138abc(void *);
-extern void func_ov011_02138ecc(void *);
+extern void PartyMenu_UpdateVisibleBankItemIcons(void *);
 extern void func_020b1834(void *);
 extern s32 func_020efb70(void *, u32);
 typedef struct { u32 f0 : 1; u32 f1 : 1; u32 f2 : 1; } Gf;
@@ -96,7 +96,7 @@ s32 func_ov011_02139740(Obj *o, Msg *m)
             if (bank->cur != m->idx) {
                 func_020f1f18(bank->s[m->idx].a, bank->s[bank->cur].a);
                 func_ov011_02138abc(o);
-                func_ov011_02138ecc(o);
+                PartyMenu_UpdateVisibleBankItemIcons(o);
                 if (o->sub != 0 && o->sub->f7c != 0) {
                     func_020b1834(o->sub->f7c + 0x24);
                 }

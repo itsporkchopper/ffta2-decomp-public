@@ -54,7 +54,7 @@ typedef struct {
 
 extern void MTX_Identity44_(M44 *);
 extern Col func_ov000_01fff668(void *, s32);
-extern void func_ov000_01ffeb28(Col *, Col *, Col *);
+extern void Color_MultiplyRgbaBytes(Col *, Col *, Col *);
 extern s32 Scene_GetCurrentId(void);
 extern s32 DualScreen3D_IsEnabled(void);
 extern s32 Map_GetViewPosition(s16 *, s16 *);
@@ -111,7 +111,7 @@ void func_020f0518(A *a)
     stA = (s16)((h1 - a->h210) / n * 2);
     stB = (s16)((a->h214 - h1) / n * 2);
     c68 = func_ov000_01fff668(g->col, a->f28);
-    if (a->f1d0.w != 0x10101010) func_ov000_01ffeb28(&c68, &c68, &a->f1d0);
+    if (a->f1d0.w != 0x10101010) Color_MultiplyRgbaBytes(&c68, &c68, &a->f1d0);
     if (c68.c.a == 0) return;
     if (Scene_GetCurrentId() == 2) {
         if (DualScreen3D_IsEnabled() == 0) {
@@ -132,7 +132,7 @@ bj:
     if (g->f1) v20 = 0x20;
     else v20 = Graphics_AdvancePolygonId();
     c64 = func_ov000_01fff668(e->col, a->f28);
-    if (c68.w != 0x10101010) func_ov000_01ffeb28(&c64, &c64, &c68);
+    if (c68.w != 0x10101010) Color_MultiplyRgbaBytes(&c64, &c64, &c68);
     v30 = (u16)(c64.c.r | (c64.c.g << 5) | (c64.c.b << 10));
     if (c64.c.a <= 1) goto nj;
     s.b = c64.c.a;

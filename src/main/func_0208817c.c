@@ -16,7 +16,7 @@ typedef struct {
 
 extern struct { u8 pad[0x44]; s32 f44; u32 f48; } data_0212eacc;
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern void func_02085df8(S *s);
+extern void Graphics_DrawQuadWithVertexColors(S *s);
 
 #pragma opt_strength_reduction off
 void func_0208817c(void)
@@ -87,5 +87,5 @@ void func_0208817c(void)
         break;
     }
     s.f20 = 0;
-    func_02085df8(&s);
+    Graphics_DrawQuadWithVertexColors(&s);
 }

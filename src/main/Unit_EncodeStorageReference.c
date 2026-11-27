@@ -2,8 +2,8 @@
 
 extern u32 Unit_GetProperty(void *u, u32 n);
 extern u8 *UnitRoster_GetArray(void);
-extern u8 *func_020bcaa4(void);
-extern u8 *func_020bcab8(void);
+extern u8 *Unit_GetAuxiliaryFullRecordPool(void);
+extern u8 *Unit_GetCompactRecordPool(void);
 
 static inline BOOL z6(void *unit)
 {
@@ -25,7 +25,7 @@ b1:
     recordCursor += 0x11c;
 c1:
     if (i < 0x18) goto b1;
-    recordCursor = func_020bcaa4();
+    recordCursor = Unit_GetAuxiliaryFullRecordPool();
     i = 0;
     goto c2;
 b2:
@@ -34,7 +34,7 @@ b2:
     recordCursor += 0x11c;
 c2:
     if (i < 0xc) goto b2;
-    recordCursor = func_020bcab8();
+    recordCursor = Unit_GetCompactRecordPool();
     i = 0;
     goto c3;
 b3:

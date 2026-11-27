@@ -3,7 +3,7 @@
 
 typedef struct { u8 pad[3]; u8 unitType; u8 b; u8 c; } UnitTypeRequirementView;
 
-extern u8 *func_020cb888(s32 a);
+extern u8 *JobLabel_GetUnitTypes(s32 a);
 extern UnitTypeRequirementView *func_020cb494(s32 i);
 extern s32 UnitData_GetProperty(s32 a, s32 b, s32 c);
 
@@ -16,7 +16,7 @@ s32 UnitType_TestJobLabelCompatibility(s32 unitDataGroupId, s32 templateId, s32 
     s32 i;
     s32 found;
 
-    labelUnitTypes = func_020cb888(jobLabelId);
+    labelUnitTypes = JobLabel_GetUnitTypes(jobLabelId);
     found = 0;
     if (UnitData_GetProperty(found, unitType, 0x8a) == 0) {
         if (labelUnitTypes[0] == unitType) found = 1;

@@ -26,7 +26,7 @@ extern MenuSpriteContextAccess gMenuUnitListRuntimeHeader;
 extern u32 Unit_GetProperty(void *, s32);
 extern u32 UnitData_GetProperty(u32, u32, u32);
 extern MenuSpriteAnimationFlagsAccess *SpriteAnim_Create(void *, u32, u32, s32, s32);
-extern void func_0203e0e0(void *, void *);
+extern void SpriteAnim_AddToActiveList(void *, void *);
 
 void MenuUnitSprite_CreateAnimationFromEntry(MenuSpriteEntryAccess *self, u32 a) {
     MenuSpriteContextAccess *context = &gMenuUnitListRuntimeHeader;
@@ -36,7 +36,7 @@ void MenuUnitSprite_CreateAnimationFromEntry(MenuSpriteEntryAccess *self, u32 a)
     r = Unit_GetProperty(self->unit, 4);
     r = UnitData_GetProperty(r & 0xff, a, 0x53);
     extraEntry->animation = SpriteAnim_Create(context->animationManager, r, self->h6c, 1, 0);
-    func_0203e0e0(context->animationManager, extraEntry->animation);
+    SpriteAnim_AddToActiveList(context->animationManager, extraEntry->animation);
     if ((extraEntry->h6c = self->h6c) == 0x19 || extraEntry->h6c == 1) {
         extraEntry->animation->w144 |= 0x400;
         extraEntry->animation->w144 &= ~0x200;

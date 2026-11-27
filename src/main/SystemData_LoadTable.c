@@ -5,7 +5,7 @@ extern P gSystemDataTables[];
 extern P gSystemDataPendingRequests[];
 extern u32 gSystemDataArchiveIndex;
 extern u8 gSystemDataPakPath[];
-extern R *func_020a4004(u32 a, u8 *b, u32 c, s32 d, s32 e, s32 f);
+extern R *FileEntry_LoadPackedAllocatedByMode(u32 a, u8 *b, u32 c, s32 d, s32 e, s32 f);
 void SystemData_LoadTable(u32 idx, s32 a)
 {
     u32 n = idx;
@@ -27,7 +27,7 @@ void SystemData_LoadTable(u32 idx, s32 a)
         }
     }
     {
-        R *r = func_020a4004(g, gSystemDataPakPath, n, t, 1, 1);
+        R *r = FileEntry_LoadPackedAllocatedByMode(g, gSystemDataPakPath, n, t, 1, 1);
         gSystemDataTables[n].v = r->f10;
         gSystemDataPendingRequests[n].v = (u32)r;
     }

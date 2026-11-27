@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern s32 func_02085258(s32);
+extern s32 Msg_GetEncodedByteLength(s32);
 extern s32 Msg_GetString(s32, u8 **, s32);
 extern s32 Text_ControlCodeEquals(s32, s32);
 extern s32 Text_IsControlCode(s32);
@@ -10,7 +10,7 @@ s32 func_02085774(s32 id)
     u8 *s;
     u32 i;
     u32 n;
-    n = func_02085258(id);
+    n = Msg_GetEncodedByteLength(id);
     Msg_GetString(id, &s, 0);
     i = 0;
     goto cond;

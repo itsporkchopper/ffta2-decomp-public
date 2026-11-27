@@ -22,7 +22,7 @@ extern N *func_02057fb0(W *, N *);
 extern I *SpriteAnim_Create(u32, u32, u32, u32, u32);
 extern void func_0203f2f8(I *, u32);
 extern void SpriteAnim_SetPaused(I *, u32);
-extern void func_0203e0e0(u32, I *);
+extern void SpriteAnim_AddToActiveList(u32, I *);
 extern N *List_Prepend(N *, N *);
 extern BOOL SpriteAnim_AreResourcesReady(I *);
 
@@ -65,7 +65,7 @@ body:
         func_0203f2f8(n->p10, a5);
         SpriteAnim_SetPaused(n->p10, 1);
         n->fc = r6 | (tab[i] << 16);
-        func_0203e0e0(w->f5a4, n->p10);
+        SpriteAnim_AddToActiveList(w->f5a4, n->p10);
         n->p10->f144 &= ~1;
         w->f5b4[i] = List_Prepend(w->f5b4[i], n);
     } else {

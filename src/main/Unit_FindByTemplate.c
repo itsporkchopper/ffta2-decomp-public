@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern u32 Unit_GetProperty(void *u, u32 n);
-extern u8 *func_020bcaa4(void);
+extern u8 *Unit_GetAuxiliaryFullRecordPool(void);
 extern void *UnitRoster_FindByProperty(u32 a, void *u);
 
 static inline BOOL z6(void *unit)
@@ -15,7 +15,7 @@ void *Unit_FindByTemplate(void *templateId)
     s32 i;
 
     if (templateId == 0) return 0;
-    unitCursor = func_020bcaa4();
+    unitCursor = Unit_GetAuxiliaryFullRecordPool();
     i = 0;
     goto cond;
 body:

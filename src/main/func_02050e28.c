@@ -20,7 +20,7 @@ typedef struct O {
     u8 b906;
 } O;
 extern s32 func_020ca6e0(s32 v);
-extern void func_0204c98c(void *p, s32 a, s32 b, s32 c, s16 *out);
+extern void TextObject_GetArrayPosition(void *p, s32 a, s32 b, s32 c, s16 *out);
 extern void HitRects_Add(s32 h, s32 *r, s32 n);
 extern void HitRects_Register(s32 h);
 
@@ -42,7 +42,7 @@ void func_02050e28(O *o)
         i = 0;
         goto cond;
     body:
-        func_0204c98c((u8 *)o + 0x274, o->b68c, i + (o->b68e - o->b68f), 0, out);
+        TextObject_GetArrayPosition((u8 *)o + 0x274, o->b68c, i + (o->b68e - o->b68f), 0, out);
         rc[0] = x0;
         rc[2] = x0 + w;
         rc[1] = out[0];

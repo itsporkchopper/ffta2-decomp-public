@@ -6,7 +6,7 @@ extern s16 data_02114774[];
 extern void Vec3_SubtractInPlace(void *a, void *b);
 extern void func_ov000_01ffe7a4(void *a, void *b, void *c);
 extern s32 Curve_EvaluateChannel(void *a, void *b);
-extern void func_ov000_01ffe444(void *a, s32 b);
+extern void Vec3_MultiplyFx32InPlace(void *a, s32 b);
 extern void Vec3_AddTo(void *a, void *b);
 extern void Mtx_SetCurrent(void *a);
 extern void Mtx_TransformPoint(void *a, void *b);
@@ -27,7 +27,7 @@ void EfxTransform_EvaluatePathControlPoint(u8 *controlPointCurves, void *curvePo
     v50.y = 0x1000;
     func_ov000_01ffe7a4(&basisMatrix, &v40, &v50);
     axisWeight = Curve_EvaluateChannel(controlPointCurves, curvePosition);
-    func_ov000_01ffe444(&v40, axisWeight);
+    Vec3_MultiplyFx32InPlace(&v40, axisWeight);
     Vec3_AddTo(&v40, startPoint);
     *(V *)&basisMatrix.m[12] = v40;
     Mtx_SetCurrent(&basisMatrix);

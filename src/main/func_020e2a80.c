@@ -27,7 +27,7 @@ typedef struct {
 extern void UiObj_HideTree(O *o);
 extern void func_020e61d0(O *o, u32 v);
 extern void Obj_RequestCloseIfNeeded(s32 h);
-extern void func_020e2a14(O *o);
+extern void UiWindow_FinalizeLoadedMessageRequest(O *o);
 
 void func_020e2a80(O *o)
 {
@@ -38,7 +38,7 @@ void func_020e2a80(O *o)
     func_020e61d0(o, 0xffff);
     if (o->fa8_4) {
         Obj_RequestCloseIfNeeded(o->fdc);
-        func_020e2a14(o);
+        UiWindow_FinalizeLoadedMessageRequest(o);
         o->fa8_4 = 0;
     }
     o->fa8_5 = 0;

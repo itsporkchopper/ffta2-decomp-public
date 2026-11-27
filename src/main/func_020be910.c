@@ -5,7 +5,7 @@ extern void UiTextPanel_Show(s32 a, s32 b, s32 c, s32 d);
 extern void UiTextPanel_SetNormalBrightnessById(s32 a, s32 b);
 extern u32 func_02055ab0(void *p, u8 *q);
 extern void Obj_DisableChoiceById(u32 a, s32 b);
-extern void func_020566d4(u32 a, s32 b);
+extern void Obj_SetCancelKeyMaskById(u32 a, s32 b);
 extern void Obj_SetCurrentById(u32 a);
 extern s32 BitArray_Test(u8 *p, s32 i);
 extern s32 (*const data_0211aa08[])(void *self, void *w, u8 *b);
@@ -130,10 +130,10 @@ c2:
     if (i < cnt) goto b2;
     idx = ((IdBits *)p)->id;
     if (idx != 0xc && idx != 0xb && idx != 6) goto other;
-    func_020566d4(*(u32 *)(p + 0x84), 2);
+    Obj_SetCancelKeyMaskById(*(u32 *)(p + 0x84), 2);
     goto fin;
 other:
-    func_020566d4(*(u32 *)(p + 0x84), 0x102);
+    Obj_SetCancelKeyMaskById(*(u32 *)(p + 0x84), 0x102);
 fin:
     Obj_SetCurrentById(*(u32 *)(p + 0x84));
     return 1;

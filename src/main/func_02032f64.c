@@ -74,7 +74,7 @@ typedef struct {
     u8 b3_0 : 1; u8 b3_1 : 1;
 } T;
 extern void EfxElement_InitColorModulation(void *o, void *x, u8 *out);
-extern void func_ov000_01ffeb28(void *a, void *b, void *c);
+extern void Color_MultiplyRgbaBytes(void *a, void *b, void *c);
 extern s32 func_ov000_01fff668(void *p, s32 n);
 extern s32 Curve_EvaluateChannel(void *p, s32 n);
 extern s32 func_ov000_01ffed38(void *p, s32 n);
@@ -100,7 +100,7 @@ void func_02032f64(u8 *o)
     if (q->f4a_m == 3 && F(s32, 0x24) == 0) return;
     if (q->slot[0] == 0) return;
     EfxElement_InitColorModulation(o, o + 0x1f8, sc);
-    func_ov000_01ffeb28(&t.f40, o + 0x208, sc);
+    Color_MultiplyRgbaBytes(&t.f40, o + 0x208, sc);
     t.mat = F(M64, 0x20c);
     t.b1_m = q->f4a_m;
     t.b1_3 = q->f4d0_0 | q->f4d0_5;

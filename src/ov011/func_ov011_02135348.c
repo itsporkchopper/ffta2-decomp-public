@@ -62,7 +62,7 @@ extern void func_0210a9e0(s32, s32);
 extern void func_020e6328(s32);
 extern void UiTextPanel_SetGroupOffset(s32, s32, s32);
 extern void func_ov011_02134aec(Self *);
-extern void func_ov011_02134b1c(Self *, s32, s32);
+extern void PartyMenu_ShowMessagePanelForView(Self *, s32, s32);
 extern s32 func_ov011_021346bc(Self *, s32);
 extern P *UiElement_FindById(void *, s32);
 extern void func_020b3990(void *, s32);
@@ -86,8 +86,8 @@ s32 func_ov011_02135348(Self *self) {
         UiTextPanel_SetGroupOffset(0, 0, -0x20);
     }
     func_ov011_02134aec(self);
-    func_ov011_02134b1c(self, 3, 0x23c0);
-    func_ov011_02134b1c(self, 0x14, 0x23c0);
+    PartyMenu_ShowMessagePanelForView(self, 3, 0x23c0);
+    PartyMenu_ShowMessagePanelForView(self, 0x14, 0x23c0);
     func_ov011_021346bc(self, 0x378);
     if (func_0208ac10() == 3 || func_0208ac10() == 6) {
         P *p = UiElement_FindById((u8 *)self + 0x24, 0xe);

@@ -43,7 +43,7 @@ typedef struct {
 extern s32 SaveData_GetFlag(s32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern s32 func_ov007_0213e584(E *, u32);
-extern void *func_020e5f60(void *);
+extern void *UiWindow_CreateChoiceRequest(void *);
 extern void UiObj_SetRect(O *, s32, s32, s32, s32);
 extern void UiObj_ShowTree(O *);
 extern void func_020e5354(void *);
@@ -92,7 +92,7 @@ s32 func_020f6d58(O *o, Msg *m)
         r = func_ov007_0213e584(o->f88, p->b0);
         if (r == -1) r = 0;
         w.f1b = r;
-        o->f8c = func_020e5f60(&w);
+        o->f8c = UiWindow_CreateChoiceRequest(&w);
         o->f90 = p->f8;
         UiObj_SetRect(o, 0, 0, 0x100, 0xc0);
         UiObj_ShowTree(o);

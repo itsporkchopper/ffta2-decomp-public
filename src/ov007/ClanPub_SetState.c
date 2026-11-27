@@ -74,7 +74,7 @@ extern void Sound_PlayMenuEffect(u32 a);
 extern u32 func_020f5054(u32 a);
 extern BOOL func_ov007_02133fdc(ClanPubStateAccess *a);
 extern BOOL func_020f5230(u32 a);
-extern u32 func_020e6010(ClanPubMessageRequestStorage *q);
+extern u32 UiWindow_CreateMessageRequest(ClanPubMessageRequestStorage *q);
 extern void func_020e5354(void);
 extern void MenuWidget_CloseTree(u32 a);
 extern void func_ov007_0213413c(ClanPubStateAccess *a, u32 b);
@@ -174,7 +174,7 @@ u32 ClanPub_SetState(ClanPubStateAccess *window, u32 state)
         if (requestStorage.f0 == 0) {
             requestStorage.h2c = 3;
         }
-        window->messageRequest = func_020e6010(&requestStorage);
+        window->messageRequest = UiWindow_CreateMessageRequest(&requestStorage);
         func_020e5354();
         if (r4 == 0) {
             Sound_PlayMenuEffect(1);

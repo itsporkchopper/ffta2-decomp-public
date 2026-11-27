@@ -40,8 +40,8 @@ extern void MTX_Concat44(void *, void *, void *);
 extern s32 Rand_NextBelow(s32);
 extern void Mtx_SetCurrent(void *);
 extern void Mtx_TransformPoint(void *, void *);
-extern void func_ov000_01ffe4d8(void *);
-extern void func_ov000_01ffe444(void *, s32);
+extern void Vec3_NormalizeWithZeroW(void *);
+extern void Vec3_MultiplyFx32InPlace(void *, s32);
 extern void EfxNodeResource_ApplyAttachmentTransform(void *);
 
 extern void MI_CpuCopy8(void *, void *, u32);
@@ -132,8 +132,8 @@ void func_0202d890(u8 *o, s32 t, s32 w)
         if (p2 != 0) {
             s = p->f20[v];
             b = p2->f20[v];
-            func_ov000_01ffe444(&s, 0x1000 - w);
-            func_ov000_01ffe444(&b, w);
+            Vec3_MultiplyFx32InPlace(&s, 0x1000 - w);
+            Vec3_MultiplyFx32InPlace(&b, w);
             Vec3_AddTo(&s, &b);
         } else {
             s = p->f20[v];
@@ -156,7 +156,7 @@ void func_0202d890(u8 *o, s32 t, s32 w)
         MTX_Concat44(&m1, &m2, &m2);
         break;
     case 2:
-        func_ov000_01ffe4d8(o + 0x11c);
+        Vec3_NormalizeWithZeroW(o + 0x11c);
         func_ov000_01ffe7a4(&m1, o + 0x11c, o + 0x12c);
         Mtx_BuildFromRotation(&va, &m2, (*(R **)(o + 0xec))->f251);
         MTX_Concat44(&m2, &m1, &m2);
@@ -170,8 +170,8 @@ void func_0202d890(u8 *o, s32 t, s32 w)
         s.y = 0;
         s.z = 0;
         Mtx_TransformPoint(&s, o + 0x7c);
-        func_ov000_01ffe4d8(o + 0x7c);
-        func_ov000_01ffe444(o + 0x7c, w4);
+        Vec3_NormalizeWithZeroW(o + 0x7c);
+        Vec3_MultiplyFx32InPlace(o + 0x7c, w4);
     } else {
         s.x = w4;
         s.y = 0;

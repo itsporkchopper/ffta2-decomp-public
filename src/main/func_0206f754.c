@@ -4,7 +4,7 @@ extern struct { u32 pad; u8 f4; u8 pad2[7]; u32 n; } gBattleControl;
 extern void func_02057ca8(void *a, void *b, s32 c);
 extern void func_02057b14(void *a, void *b, s32 c, s32 d);
 extern void func_020579dc(void *a, void *b, s32 c, s32 d);
-extern void func_0203dc44(void *p);
+extern void SpriteAnim_RequestAllGraphicsUploads(void *p);
 typedef struct { u8 pad[0xc]; void (*cb)(s32); } M;
 void func_0206f754(M *m)
 {
@@ -13,7 +13,7 @@ void func_0206f754(M *m)
     if (gBattleControl.f4 & 2) {
         func_020579dc(Battle_GetContext() + 0x9db8, m, (*(s32 **)(Battle_GetContext() + 0xc454))[2], 1);
     }
-    func_0203dc44(Battle_GetContext() + 0x3dec);
+    SpriteAnim_RequestAllGraphicsUploads(Battle_GetContext() + 0x3dec);
     m->cb(4);
     gBattleControl.n = 1;
 }

@@ -5,8 +5,8 @@ typedef struct { u32 pad : 17; u32 f17 : 1; u32 f18 : 1; } B;
 extern P *BattleSlot_GetArray(void);
 extern void *BattleSlot_GetProperty(void *, s32);
 extern u8 *UnitRoster_GetArray(void);
-extern u8 *func_020bcaa4(void);
-extern u8 *func_020bcab8(void);
+extern u8 *Unit_GetAuxiliaryFullRecordPool(void);
+extern u8 *Unit_GetCompactRecordPool(void);
 extern u32 Unit_EncodeStorageReference(void *);
 extern void BattleSlot_UpdateDerivedProperties(void *);
 extern void Battle_InsertUnitPointer(void *);
@@ -44,10 +44,10 @@ body:
             r9 = UnitRoster_GetArray() + ((v & 0xff) - 1) * 0x11c;
             break;
         case 1:
-            r9 = func_020bcaa4() + ((v & 0xff) - 1) * 0x11c;
+            r9 = Unit_GetAuxiliaryFullRecordPool() + ((v & 0xff) - 1) * 0x11c;
             break;
         case 4:
-            r9 = func_020bcab8() + ((v & 0xff) - 1) * 0x14;
+            r9 = Unit_GetCompactRecordPool() + ((v & 0xff) - 1) * 0x14;
             break;
         }
         *(void **)r9 = p;

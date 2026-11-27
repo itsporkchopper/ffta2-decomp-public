@@ -31,7 +31,7 @@ extern void func_0206eb8c(u32);
 extern s32 func_02098118(s32);
 extern void func_02097f74(s32, u8 *, u8 *);
 extern s32 func_020984d8(s32 a);
-extern void func_020984a8(void *a);
+extern void Unit_CommitPendingSaveFlag(void *a);
 extern u32 Rand_NextU32(u32 a);
 extern u32 func_02067370(u8 *o, u32 c, u32 r6, u32 r4);
 extern void func_020675f0(s32);
@@ -261,7 +261,7 @@ top:
             u32 tick = Rand_NextU32(0);
             if (ge(b2d, tick % 99 + 1)) goto c15;
         }
-        func_020984a8((void *)r4);
+        Unit_CommitPendingSaveFlag((void *)r4);
         return 2;
 c15:
         *(u32 *)(self + 0x208) = 0x8000031f;

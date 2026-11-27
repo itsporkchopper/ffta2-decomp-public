@@ -20,7 +20,7 @@ extern void func_02067174(s32, void *);
 extern void func_0206ec2c(void);
 extern void func_02022e8c(s32);
 extern void func_02057d30(s32, s32);
-extern void func_0206e2d8(void);
+extern void Battle_RebuildActorPaletteEffects(void);
 extern void func_0206f0bc(s32);
 extern s32 func_0206f124(void);
 extern void func_0206dd60(s32);
@@ -75,7 +75,7 @@ void func_02082388(S *s, T *t, s32 a, s32 b, s32 e)
     } while (v == 0);
     func_02022e8c(0);
     func_02057d30((s32)s + 0x9db8, 1);
-    func_0206e2d8();
+    Battle_RebuildActorPaletteEffects();
     func_0206f0bc(1);
     goto c3;
 b3:

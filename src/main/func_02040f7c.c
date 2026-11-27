@@ -38,12 +38,12 @@ typedef struct {
 
 extern void Curve_EvaluateVector(V *out, void *k, s32 n);
 extern void Vec3_AddTo(void *a, void *b);
-extern void func_ov000_01ffe9b4(void *a, void *b);
+extern void Vec3_MultiplyComponentsFx32InPlace(void *a, void *b);
 extern void Mtx_SetCurrent(u32 a);
 extern void Mtx_TransformPoint(void *a, void *b);
 extern s32 func_ov000_01ffed38(void *a, s32 n);
 extern u32 func_ov000_01fff668(void *a, s32 n);
-extern void func_ov000_01ffeb28(void *a, void *b, void *c);
+extern void Color_MultiplyRgbaBytes(void *a, void *b, void *c);
 extern void func_02040d84(u8 *a, void *b);
 extern void EfxNode_ProcessActivationSlots(s32 a, void *b, u32 c);
 
@@ -70,7 +70,7 @@ void func_02040f7c(S *o)
     Curve_EvaluateVector(&l.c, (u8 *)p + 0xfc, *(s32 *)(ob + 0x28));
     *(V *)(ob + 0x100) = l.c;
     if (((Fl *)p)->b2) {
-        func_ov000_01ffe9b4(ob + 0x100, ob + 0xe0);
+        Vec3_MultiplyComponentsFx32InPlace(ob + 0x100, ob + 0xe0);
     }
     {
         s32 x = func_ov000_01ffed38((u8 *)p + 0x130, *(s32 *)(ob + 0x28));
@@ -97,7 +97,7 @@ void func_02040f7c(S *o)
         k = *(u32 *)(ob + 0x1d0);
         l.w = r;
         if (k != 0x10101010) {
-        func_ov000_01ffeb28(ob + 0x1d4, ob + 0x1d4, ob + 0x1d0);
+        Color_MultiplyRgbaBytes(ob + 0x1d4, ob + 0x1d4, ob + 0x1d0);
     }
     }
     func_02040d84(p->f154, ob + 0x1d4);

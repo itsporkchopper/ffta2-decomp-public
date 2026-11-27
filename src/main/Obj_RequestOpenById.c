@@ -7,12 +7,12 @@ extern Obj *Obj_FindById(s32 id);
 
 extern void Obj_SetUpdateEnabled(Obj *o, s32 a);
 extern void Obj_SetDrawEnabled(Obj *o, s32 a);
-extern void func_0204ea90(Obj *o);
+extern void Obj_RequestOpen(Obj *o);
 void Obj_RequestOpenById(s32 id)
 {
     Obj *o = Obj_FindById(id);
     if (o == 0) return;
     Obj_SetUpdateEnabled(o, 1);
     Obj_SetDrawEnabled(o, 1);
-    func_0204ea90(o);
+    Obj_RequestOpen(o);
 }

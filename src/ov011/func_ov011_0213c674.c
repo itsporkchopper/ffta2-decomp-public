@@ -27,7 +27,7 @@ typedef struct {
     Ent *e218;
 } Self;
 
-extern void func_020b491c(u32, s32, s32);
+extern void UiList_UpdateSelectedRowMarker(u32, s32, s32);
 extern Flg *UiElement_FindById(s32, s32);
 extern void UiText_SetString(Flg *, u32, s32);
 extern void func_020b0460(Flg *, s32);
@@ -42,7 +42,7 @@ s32 func_ov011_0213c674(Self *self, s32 p, s32 a, s32 idx) {
     if (e->f8) {
         r6 = 0;
     }
-    func_020b491c(self->w7c, a, idx);
+    UiList_UpdateSelectedRowMarker(self->w7c, a, idx);
     f = UiElement_FindById(p, 5);
     UiText_SetString(f, e->w0, 0);
     if (e->f10) {

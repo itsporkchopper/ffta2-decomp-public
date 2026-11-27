@@ -10,7 +10,7 @@ extern s32 Vec3_CalculateDistance(V *a, V *b);
 extern s32 FX_Div(s32 a, s32 b);
 extern s32 Curve_EvaluateChannel(u8 *a, s32 b);
 extern void Vec3_SubtractInPlace(V *a, V *b);
-extern void func_ov000_01ffe444(V *a, s32 b);
+extern void Vec3_MultiplyFx32InPlace(V *a, s32 b);
 extern void Vec3_AddTo(V *a, V *b);
 extern void Vec3_EvaluateQuadraticBSplineFx32(s32 t, V *a, V *out);
 extern void EfxTransform_BuildMatrices(S *s, V *v);
@@ -57,7 +57,7 @@ s32 EfxTransform_UpdateFourPointPath(S *transform, u32 delta)
         } else {
             l3 = FX_Div(r, l2);
             Vec3_SubtractInPlace(&firstControlPoint, &startPoint);
-            func_ov000_01ffe444(&firstControlPoint, l3);
+            Vec3_MultiplyFx32InPlace(&firstControlPoint, l3);
             Vec3_AddTo(&firstControlPoint, &startPoint);
             position = firstControlPoint;
         }
@@ -68,7 +68,7 @@ s32 EfxTransform_UpdateFourPointPath(S *transform, u32 delta)
         } else {
             l3 = FX_Div(r - (0x1000 - k), k);
             Vec3_SubtractInPlace(&endPoint, &secondControlPoint);
-            func_ov000_01ffe444(&endPoint, l3);
+            Vec3_MultiplyFx32InPlace(&endPoint, l3);
             Vec3_AddTo(&endPoint, &secondControlPoint);
             position = endPoint;
         }

@@ -4,7 +4,7 @@ typedef struct F { u8 pad[0x265]; u8 b0 : 1; u8 b1 : 1; u8 b2 : 1; u8 b3 : 1; u8
 typedef struct O { u8 pad[0xec]; F *nodeResource; } O;
 #define W(p, off) (*(s32 *)((u8 *)(p) + (off)))
 
-extern void func_ov000_01ffeb28(u8 *a, u8 *b, u8 *c);
+extern void Color_MultiplyRgbaBytes(u8 *a, u8 *b, u8 *c);
 
 void EfxNode_ApplySourceElementState(O *node, u8 *sourceElement)
 {
@@ -38,5 +38,5 @@ void EfxNode_ApplySourceElementState(O *node, u8 *sourceElement)
         W(node, 0xd0) = (W(node, 0xd0) * W(sourceElement, 0x104)) >> 12;
         W(node, 0xd4) = (W(node, 0xd4) * W(sourceElement, 0x108)) >> 12;
     }
-    if (node->nodeResource->b4) func_ov000_01ffeb28((u8 *)node + 0xdc, (u8 *)node + 0xdc, sourceElement + 0x1d0);
+    if (node->nodeResource->b4) Color_MultiplyRgbaBytes((u8 *)node + 0xdc, (u8 *)node + 0xdc, sourceElement + 0x1d0);
 }

@@ -13,7 +13,7 @@ extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 Obj_CreateMessageWindow(A *a, void *b);
 extern void Obj_RequestOpenById(u32 h);
 extern u32 Obj_GetStateById(u32 h);
-extern void func_0203b700(s32 a);
+extern void Sound_PlayMenuCue(s32 a);
 extern u32 Obj_GetChoiceIndexById(u32 h);
 extern void Obj_DestroyById(u32 *h);
 extern void Obj_RequestCloseById(u32 h);
@@ -51,7 +51,7 @@ u32 func_02049b38(u32 a, s32 b, O *o)
     h = Obj_CreateMessageWindow(&x, B);
     Obj_RequestOpenById(h);
     do { o->f(1); } while (Obj_GetStateById(h) != 3);
-    func_0203b700(b);
+    Sound_PlayMenuCue(b);
     r = 1;
     for (;;) {
         o->f(1);

@@ -8,7 +8,7 @@ typedef struct { u8 pad[8]; u32 f8; u32 fc; u8 pad2[0x10]; u32 pad3 : 2; u32 b2 
 extern G gUiWindows;
 extern void func_020de37c(void *);
 extern s32 func_020de348(void *);
-extern u8 *func_020e5f40(void *);
+extern u8 *UiWindow_GetTextRequestDescriptor(void *);
 extern void func_020e5e54(void *, u32);
 extern void func_020e5354(void *);
 extern void *UiWindow_GetRequestObjectId(void *);
@@ -57,7 +57,7 @@ void func_020e06e4(u32 a, M *m)
         p->idx = 0xff;
         return;
     }
-    y = (Y *)func_020e5f40(h);
+    y = (Y *)UiWindow_GetTextRequestDescriptor(h);
     y->f8 = md;
     y->b2 = t;
     y->fc = (m->b0 != 0) ? 0 : 2;

@@ -15,7 +15,7 @@ extern s32 AuctionSub_PrepareInfoWindowsAndMessage(u8 *, s32, s32);
 extern void AuctionSub_WaitWindowText(O *);
 extern void AuctionSub_WaitKeyOrTouch(O *);
 extern s32 func_ov005_021335f8(void);
-extern void func_020e8948(s32, u32);
+extern void Auction_SetAssignedBidder(s32, u32);
 extern Task *Task_Create(s32, void *, s32, s32);
 extern void AuctionSub_RunRowSpriteSequenceTask(void);
 extern void AuctionSub_UpdateDetailRowHighlight(s32, s32);
@@ -91,7 +91,7 @@ unit_body:
         s32 id = ((s8 (*)[5])(p8 + 0x74))[*(s32 *)(gAuctionSub + 0x3e8)][i];
         if (id != 0) {
             v18 = p8[id + 0x14];
-            func_020e8948(id, v18);
+            Auction_SetAssignedBidder(id, v18);
             s1c[0] = 0;
             s1c[1] = i;
             t = Task_Create(6, AuctionSub_RunRowSpriteSequenceTask, 0x1000, *(s16 *)obj);

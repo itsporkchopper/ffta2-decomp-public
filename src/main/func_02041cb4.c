@@ -14,7 +14,7 @@ typedef struct B {
 extern void FS_InitFile(B *);
 extern S FS_GetOverlayFileID(F *);
 extern BOOL FS_OpenFileFast(B *, S);
-extern u32 func_02041c98(F *);
+extern u32 Overlay_GetStoredBinarySize(F *);
 extern void FS_ClearOverlayImage(F *);
 extern s32 FS_ReadFile(B *, u32, u32);
 extern void FS_CloseFile(B *);
@@ -32,7 +32,7 @@ BOOL func_02041cb4(F *f)
     if (!FS_OpenFileFast(&b, s)) {
         return 0;
     }
-    n = func_02041c98(f);
+    n = Overlay_GetStoredBinarySize(f);
     FS_ClearOverlayImage(f);
     p = f->f4;
     for (;;) {

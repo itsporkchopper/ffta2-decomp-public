@@ -7,7 +7,7 @@ extern struct { u8 pad[0x18]; u32 f18; } data_02130dec;
 extern u32 func_020a5524(u32, u32 *, u32 *, s32);
 extern s32 func_020a5778(u32 *, u32, s32, u32);
 extern void func_020a57e0(u8 *, u32 *, s32, s32);
-extern void func_02085d84(u8 *);
+extern void Graphics_Flip4bppTileHorizontally(u8 *);
 extern void MI_CpuCopy8(void *, void *, s32);
 extern s32 TransferQueue_Push(u32, u32, void *, u32);
 extern s32 GraphicsTransferQueue_ContainsTransfer(u32, u32);
@@ -40,7 +40,7 @@ body:
                 k = 0;
                 goto c1;
             b1:
-                func_02085d84(a + k * 0x20);
+                Graphics_Flip4bppTileHorizontally(a + k * 0x20);
                 k++;
             c1:
                 if (k < 0x14) goto b1;

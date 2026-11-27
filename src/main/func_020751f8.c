@@ -12,7 +12,7 @@ extern u8 *UnitActor_FindByUnit(u8 *a, u32 b);
 extern u32 func_02074614(u32 a, u8 *b, u32 c, void *d, u32 *e, u32 s, u32 f, u32 g, u32 h, u32 i, u32 j, u32 l, u32 k);
 extern void func_020727a0(u32 a, u32 b, u32 c);
 extern void Battle_SetUnitSelectionEnabled(u32 a);
-extern void func_02049518(u32 a, u32 b, u32 c, u32 d, u32 e);
+extern void Task_WaitForInputOrTimeout(u32 a, u32 b, u32 c, u32 d, u32 e);
 extern u32 func_02074740(u32 a, u8 *b, u32 c, void *d, u32 *e, u32 s, u32 t);
 extern void UnitActor_ResetLinkedListColors(u8 *a);
 extern void func_02090640(void);
@@ -68,7 +68,7 @@ u32 func_020751f8(O *a, u8 *b, u32 c, u32 d, S16 *e, u32 f, u32 g, u32 h)
         } else {
             func_020727a0(h, (u16)e->w[0], 4);
             Battle_SetUnitSelectionEnabled(0);
-            func_02049518(*(u32 *)(b + 0xc000 + 0x90c), 8, 1, 0xa9, 0);
+            Task_WaitForInputOrTimeout(*(u32 *)(b + 0xc000 + 0x90c), 8, 1, 0xa9, 0);
         }
         r = func_02074740((u32)a, b, c, p, (u32 *)e, f, h);
     }
@@ -78,7 +78,7 @@ u32 func_020751f8(O *a, u8 *b, u32 c, u32 d, S16 *e, u32 f, u32 g, u32 h)
     func_020479fc(0, 1);
     if (func_020c37a8(h) != 0) {
         func_02082ac4(b);
-        func_02049518(*(u32 *)(b + 0xc000 + 0x90c), 8, 1, 0xa9, 0);
+        Task_WaitForInputOrTimeout(*(u32 *)(b + 0xc000 + 0x90c), 8, 1, 0xa9, 0);
     } else {
         ((W *)(b + 0xc000))->t->f(1);
     }

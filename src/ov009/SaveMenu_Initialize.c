@@ -52,7 +52,7 @@ extern u32 UiLayout_Load(void *p, s32 a);
 extern s32 UiResource_AreLoadsComplete(void);
 extern void *EventAudio_LoadMidi(s32 a);
 extern s32 SndPlayer_FinishArchiveLoad(void *a);
-extern void func_020e0f28(void);
+extern void UiTextPanel_AcquireGroup(void);
 extern void *UiObj_Create(s32 a, s32 b, void *f, s32 c);
 extern void func_0201f698(s32 a);
 extern s32 SaveMenu_ProbeBackupCapacity(void *p);
@@ -118,7 +118,7 @@ u32 SaveMenu_Initialize(TaskContextAccess *taskContext)
         if (SndPlayer_FinishArchiveLoad(gSaveMenu->audioHandle)) break;
         taskContext->cb(one);
     }
-    func_020e0f28();
+    UiTextPanel_AcquireGroup();
     gSaveMenu->windowObject = (u32)UiObj_Create(0, 0x1c4, SaveMenu_HandleWindowMessage, 0);
     one = 1;
     for (;;) {

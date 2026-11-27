@@ -82,7 +82,7 @@ extern u32 func_02062ab4(void *g, u8 *h, u32 a, u16 b, u16 c, u8 d, s32 e, Vt *v
 extern void func_021145a0(void);
 extern s32 func_0207c448(S *s);
 extern void func_0207c194(S *s, void *l);
-extern s32 func_0207c2d0(void *l);
+extern s32 BattleVisual_AreEffectHandlesReadyOrAbsent(void *l);
 extern void func_0207c250(S *s, void *l);
 extern void UnitActor_QueueTurnByUnit(u32 h, u32 a, u32 n);
 extern u32 func_02062964(void *g, u8 *h, u32 a, u32 b, u32 c, s32 *d, Vt *v);
@@ -90,7 +90,7 @@ extern void UnitActor_QueueAnimationByUnit(u32 a, u32 b, u32 c, u8 d, u32 e);
 extern void UnitActor_QueueAnimationWaitByUnit(u32 h);
 extern void *Task_Create(u32 a, void *cb, u32 b, u32 c);
 extern void BattleVisual_PlayActorAnimationSoundsTask(void *v);
-extern void *func_020da5ec(Vt *v, u32 a);
+extern void *BattleScript_LoadProgramAndCreateVm(Vt *v, u32 a);
 extern void ScriptVm_PushArguments(void *o, const void *f, u32 a, u32 b);
 extern s32 ScriptVm_CallFunction(void *o, u32 a, u32 b);
 extern u32 Efx_RequestMagicResource(u32 a, u32 b);
@@ -183,7 +183,7 @@ afterstr:
             if (r->h4 == 0xffff || r->h4 == 0xfffd) {
                 if (func_0207c448(s) != 0) func_0207c194(s, o->fc);
             }
-            do { a0->vt->wait(1); } while (func_0207c2d0(o->fc) == 0);
+            do { a0->vt->wait(1); } while (BattleVisual_AreEffectHandlesReadyOrAbsent(o->fc) == 0);
         }
         if (r->h4 == 0xffff || r->h4 == 0xfffd) {
             WAIT_FREE();
@@ -236,7 +236,7 @@ cA: if (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, s->f3
         }
     }
     if (s->b35 != 7 && s->b35 != 8 && r->h14 != 0) {
-        if (func_0207c448(s) != 0) o->f8 = func_020da5ec(a0->vt, r->h14);
+        if (func_0207c448(s) != 0) o->f8 = BattleScript_LoadProgramAndCreateVm(a0->vt, r->h14);
     }
     o->f0 = 0;
     if (r->h0 != 0 && func_0207c448(s) != 0) {

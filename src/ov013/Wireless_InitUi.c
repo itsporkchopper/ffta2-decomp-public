@@ -14,7 +14,7 @@ extern void UiDsl_InitLoadDescriptor(void *a);
 extern s32 UiDsl_SubmitLoadDescriptor(void *a);
 extern u32 UiLayout_Load(void *a, s32 b);
 extern s32 UiResource_AreLoadsComplete(void);
-extern void func_020e0f28(void);
+extern void UiTextPanel_AcquireGroup(void);
 extern s32 UiObj_Create(s32 a, s32 b, void *c, s32 d);
 extern void UiObj_SetVisible(s32 a, s32 b);
 extern s32 Wireless_HandleUiMessage(void);
@@ -38,7 +38,7 @@ void Wireless_InitUi(Self *self)
         if (UiResource_AreLoadsComplete() != 0) break;
         self->cb(1);
     }
-    func_020e0f28();
+    UiTextPanel_AcquireGroup();
     gWirelessUi->f4 = UiObj_Create(0, 0x7c, Wireless_HandleUiMessage, 0);
     UiObj_SetVisible(gWirelessUi->f4, 0);
 }

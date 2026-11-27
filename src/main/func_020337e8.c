@@ -4,8 +4,8 @@ extern void Curve_EvaluateVector(void *out, void *in, s32 s);
 extern s32 func_ov000_01ffed38(void *in, s32 s);
 extern s32 func_ov000_01fff668(void *in, s32 s);
 extern void Vec3_AddTo(void *a, void *b);
-extern void func_ov000_01ffe9b4(void *a, void *b);
-extern void func_ov000_01ffeb28(void *a, void *b, void *c);
+extern void Vec3_MultiplyComponentsFx32InPlace(void *a, void *b);
+extern void Color_MultiplyRgbaBytes(void *a, void *b, void *c);
 extern void Mtx_BuildFromRotation(void *a, void *b, s32 c);
 extern void Mtx_SetCurrent(void *a);
 extern void Mtx_TransformPoint(void *a, void *b);
@@ -44,7 +44,7 @@ void func_020337e8(u8 *o)
     *(s32 *)(o + 0x248) = c;
     dead = c;
     if (*(s32 *)(o + 0x1d0) != 0x10101010) {
-        func_ov000_01ffeb28(o + 0x248, o + 0x248, o + 0x1d0);
+        Color_MultiplyRgbaBytes(o + 0x248, o + 0x248, o + 0x1d0);
     }
     if (((Q *)q)->f49_a != 0) {
         c = func_ov000_01ffed38(q + 0x30, *(s32 *)(o + 0x28));
@@ -66,7 +66,7 @@ void func_020337e8(u8 *o)
     Curve_EvaluateVector(&t8, q + 0xc8, *(s32 *)(o + 0x28));
     *(V16 *)(o + 0x100) = t8;
     if (((Q *)q)->f49_c) {
-        func_ov000_01ffe9b4(o + 0x100, o + 0xe0);
+        Vec3_MultiplyComponentsFx32InPlace(o + 0x100, o + 0xe0);
     }
     Mtx_BuildFromRotation(o + 0xf0, o + 0x1f8, q[0x48]);
     if (*(u8 **)(o + 8)) {

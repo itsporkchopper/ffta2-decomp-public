@@ -128,11 +128,11 @@ extern void ItemInfo_RequestRefresh(void);
 extern void PartyMenu_PreviewEquipmentSelection(PartyMenuBankedWindowAccess *, s32);
 extern s32 HelpWindow_IsClosed(void);
 extern void UiTextPanel_SetHitRectsEnabled(u32, u32);
-extern void func_020e0c78(u32, u32);
+extern void UiTextPanel_SetPaletteFlashEnabledById(u32, u32);
 extern void Sound_PlayMenuEffect(u32);
 extern void Sound_PlayMenuHenseiEffect(u32);
 extern void func_ov011_02138abc(PartyMenuBankedWindowAccess *);
-extern void func_ov011_02138ecc(PartyMenuBankedWindowAccess *);
+extern void PartyMenu_UpdateVisibleBankItemIcons(PartyMenuBankedWindowAccess *);
 extern void func_020b3be0(void *, u32, u32, u32);
 extern void func_020b1834(void *);
 extern void PartyMenu_BeginLinkedWindowHide(PartyMenuBankedWindowAccess *);
@@ -339,13 +339,13 @@ s32 PartyMenu_HandleBankedListMessage(PartyMenuBankedWindowAccess *window, Msg *
         case 2: {
             Bank *bank = &listState->banks[listState->activeBankIndex];
             PartyMenuBankedRowAccess *selectedRow = &bank->s[bank->order[msg->idx]];
-            func_020e0c78(0x24, 1);
+            UiTextPanel_SetPaletteFlashEnabledById(0x24, 1);
             if (listState->fl.f16) {
                 selectedRow->f1 = 0;
                 listState->fl.f16 = 0;
                 func_ov011_02138abc(window);
                 func_020b3be0(window->listChild, listState->fl.lo, listState->fl.mid, 0);
-                func_ov011_02138ecc(window);
+                PartyMenu_UpdateVisibleBankItemIcons(window);
                 if (window->listChild != 0 && window->listChild->f7c != 0) {
                     func_020b1834(window->listChild->f7c + 0x24);
                 }
@@ -395,7 +395,7 @@ s32 PartyMenu_HandleBankedListMessage(PartyMenuBankedWindowAccess *window, Msg *
             break;
         case 7: {
             Bank *bank;
-            func_020e0c78(0x49, 1);
+            UiTextPanel_SetPaletteFlashEnabledById(0x49, 1);
             if (listState->b3 == 0) {
                 ItemInfo_ShowEquipment(listState->b2);
             }
@@ -411,7 +411,7 @@ s32 PartyMenu_HandleBankedListMessage(PartyMenuBankedWindowAccess *window, Msg *
             break;
         }
         case 6: {
-            func_020e0c78(0x49, z);
+            UiTextPanel_SetPaletteFlashEnabledById(0x49, z);
             if (window->f12) {
                 if (func_02111664(PartyMenu_GetSelectedEntry(window)) != 0) {
                     window->f12 = 0;
