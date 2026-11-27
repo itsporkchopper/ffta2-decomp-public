@@ -1,0 +1,1 @@
+data	data_021318a6	gAuctionSelectedAreaId	keep	Conditional on cut 0x021318a7 within the released two-byte owner, name only the selected-area byte written with STRB and read with LDRSB by OV004 and OV006 through all nineteen main-qualified base carriers while leaving the unreferenced final byte anonymous.

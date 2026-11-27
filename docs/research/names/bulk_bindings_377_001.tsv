@@ -1,0 +1,18 @@
+param	Unit_GetFootprintTiles|param:Unit_GetBattleSlotProperty|a	unit	keep	The original receiver obtains the slot pointer through property one of this unit and forwards it to BattleSlot_GetProperty.
+param	Unit_GetFootprintTiles|param:Unit_GetBattleSlotProperty|b	propertyId	keep	The original receiver preserves this second argument across unit lookup and forwards it as the slot property ID.
+param	Unit_GetFootprintTiles|param:func_02065d94|a	unit	keep	The original passes the unit whose type property is compared with 0x84 for the six-tile branch.
+param	Unit_GetFootprintTiles|param:func_02065fb4|a	unit	keep	The original passes this unit through the raw data-property predicate selecting the nine-tile branch without assigning its category.
+param	Unit_GetFootprintTiles|param:Unit_IsType89|a	unit	keep	The original passes the unit whose type property is compared with 0x89 for the three-tile branch.
+param	Unit_GetFootprintTiles|param:Unit_GetFootprintTiles|out	tileCoordinatesOut	keep	The original conditionally writes interleaved tile-coordinate bytes through this pointer and returns the footprint count when it is null.
+param	Unit_GetFootprintTiles|param:Unit_GetFootprintTiles|o	unit	keep	The original uses this unit for its footprint predicates and slot-coordinate fallback lookups.
+param	Unit_GetFootprintTiles|param:Unit_GetFootprintTiles|x	anchorTileX	keep	The original substitutes slot property 0x2e only for sentinel 0xff and otherwise adds signed X offsets with byte stores.
+param	Unit_GetFootprintTiles|param:Unit_GetFootprintTiles|y	anchorTileY	keep	The original substitutes slot property 0x2f only for sentinel 0xff and otherwise adds signed Y offsets with byte stores.
+local	Unit_GetFootprintTiles|local:Unit_GetFootprintTiles:line13|i	sixTileOffsetIndex	keep	The original unsigned counter visits the five offset pairs after the six-tile branch separately writes its anchor.
+local	Unit_GetFootprintTiles|local:Unit_GetFootprintTiles:line14|t	sixTileOffsets	keep	The original reads five signed offset pairs from this advancing pointer to complete its three-column by two-row footprint.
+local	Unit_GetFootprintTiles|local:Unit_GetFootprintTiles:line15|q	sixTileOutputCursor	keep	This original byte cursor starts after the anchor pair and advances two bytes for each remaining six-tile coordinate.
+local	Unit_GetFootprintTiles|local:Unit_GetFootprintTiles:line16|i2	nineTileOffsetIndex	keep	The original unsigned counter visits the eight additional offset pairs in the nine-tile branch.
+local	Unit_GetFootprintTiles|local:Unit_GetFootprintTiles:line16|i3	threeTileOffsetIndex	keep	The original unsigned counter visits the two additional offset pairs in the three-tile branch.
+local	Unit_GetFootprintTiles|local:Unit_GetFootprintTiles:line17|t2	nineTileOffsets	keep	The original reads eight signed pairs from this pointer to complete the three-by-three footprint without identifying its raw predicate category.
+local	Unit_GetFootprintTiles|local:Unit_GetFootprintTiles:line17|t3	threeTileOffsets	keep	The original reads the signed left and right horizontal offset pairs from this pointer for the three-tile branch.
+local	Unit_GetFootprintTiles|local:Unit_GetFootprintTiles:line18|q2	nineTileOutputCursor	keep	This original byte cursor starts after the anchor pair and advances two bytes for each of the eight remaining nine-tile coordinates.
+local	Unit_GetFootprintTiles|local:Unit_GetFootprintTiles:line18|q3	threeTileOutputCursor	keep	This original byte cursor starts after the anchor pair and advances two bytes for the two remaining three-tile coordinates.

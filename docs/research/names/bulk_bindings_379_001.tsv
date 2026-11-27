@@ -1,0 +1,23 @@
+field	Unit_InitRecord|field:UnitInitConfigView.f2|f2	secondaryAbilityGroupId	keep	The original stores this configuration byte at unit offset0xf and the secondary ability-group row path reads that byte through property11.
+field	Unit_InitRecord|field:UnitInitConfigView.f3|f3	growthAdvanceCount	keep	The original compares the successful growth-advance loop index against this byte while retaining its failure exit and preserved initial state.
+field	Unit_InitRecord|field:UnitInitConfigView.fa|fa	labelMessageIdOverride	keep	The original nonzero configuration halfword replaces unit offset0x10 whose property12 value is rendered as the second ItemInfo label.
+field	Unit_InitRecord|field:UnitInitConfigView.fc|fc	helpContentKeyOverride	keep	The original nonzero configuration halfword replaces unit offset0x12 whose property13 value is returned by the OV011 unit-help path.
+field	Unit_InitRecord|field:UnitInitRecordView.f7|f7	unitDataGroupId	keep	The original narrows data property0x5a into this byte and property5 supplies it to the independent ability-record group comparisons.
+field	Unit_InitRecord|field:UnitInitRecordView.fe|fe	primaryAbilityGroupId	keep	The original narrows data property0x7a into unit offset0xe and the primary ability-group row path reads it through property10.
+field	Unit_InitRecord|field:UnitInitRecordView.ff|ff	secondaryAbilityGroupId	keep	The original copies the configuration byte into unit offset0xf and the secondary ability-group selection and row paths read property11.
+field	Unit_InitRecord|field:UnitInitRecordView.f10|f10	labelMessageId	keep	The original stores and conditionally overrides this halfword and ItemInfo_UpdateUnitLabels forwards its property12 value to the label renderer.
+field	Unit_InitRecord|field:UnitInitRecordView.f12|f12	helpContentKey	keep	The original stores and conditionally overrides this halfword and PartyMenu_ResolveHelpContentKey returns its property13 value for the unit view.
+field	Unit_InitRecord|field:UnitTemplateInitView.f14|f14	labelMessageIdOverride	keep	The original nonzero template halfword overrides the data-derived label ID before the separate configuration override is applied.
+field	Unit_InitRecord|field:UnitTemplateInitView.f16|f16	helpContentKeyOverride	keep	The original nonzero template halfword overrides the data-derived help key before the separate configuration override is applied.
+param	Unit_InitRecord|param:MI_CpuFill8|p	destination	keep	The original passes the unit record as the first argument of the conditional byte clear.
+param	Unit_InitRecord|param:MI_CpuFill8|v	fillValue	keep	The original passes zero as the byte-fill value for both conditional record-clear extents.
+param	Unit_InitRecord|param:MI_CpuFill8|n	byteCount	keep	The original passes0x14 or0x11c as the byte count while preserving the raw flag test that selects the clear extent.
+param	Unit_InitRecord|param:Unit_GetDataProperty|u	unit	keep	The original passes the initialized unit to the template-and-type data-property receiver.
+param	Unit_InitRecord|param:Unit_GetDataProperty|n	propertyId	keep	The original passes the requested data selector in the second argument without changing its unsigned declaration.
+param	Unit_InitRecord|param:Unit_GetProperty|u	unit	keep	The original passes the same initialized unit to the property receiver used for the flag0x40 early-return gate.
+param	Unit_InitRecord|param:Unit_GetProperty|n	propertyId	keep	The original passes property8 in this second argument and preserves the raw flags returned by the receiver.
+param	Unit_InitRecord|param:Unit_AdvanceGrowthStage|u	unit	keep	The original passes this unit to the growth-stage receiver whose successful path updates its stage and derived resources.
+param	Unit_InitRecord|param:Unit_GenerateNameMessageId|u	unit	keep	The original name generator receives this unit and reads its data property0x7f before selecting a generated message ID.
+param	Unit_InitRecord|param:Unit_CopyConfigurationLoadout|u	unit	keep	The original receiver writes equipment bytes and equipped ability halfwords into this destination unit.
+param	Unit_InitRecord|param:Unit_CopyConfigurationLoadout|s	config	keep	The original receiver reads this configuration source at offsets0x10,4 and6 for the equipment and ability loadout copy.
+local	Unit_InitRecord|local:Unit_InitRecord:line43|i	growthAdvanceIndex	keep	The original increments this index only after successful growth-advance calls and compares it with the configuration count byte.

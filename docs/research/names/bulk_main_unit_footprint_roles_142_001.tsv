@@ -1,0 +1,1 @@
+func	func_02065d94	Unit_UsesThreeByTwoFootprint	keep	The original type-0x84 predicate selects the footprint branch returning six from the base tile plus offsets (-1,0), (1,0), (-1,1), (0,1) and (1,1), preserving null-output and byte-wrapping behavior.

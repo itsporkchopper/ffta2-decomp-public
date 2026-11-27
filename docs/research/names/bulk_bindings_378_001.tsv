@@ -1,0 +1,50 @@
+field	Unit_FindOrCreateFromEventTemplate|field:L.b0|b0	templateId	keep	The original builder copies the template-ID byte here and Unit_InitRecord stores it as the unit template ID.
+field	Unit_FindOrCreateFromEventTemplate|field:L.b1|b1	unitType	keep	The original passes this byte as the unit-type operand to UnitData_GetProperty and Unit_InitRecord copies it into unit type.
+field	Unit_FindOrCreateFromEventTemplate|field:L.b3|b3	growthStage	keep	The original stores the generated growth stage in this byte before the creation receiver uses it to limit growth advancement.
+field	Unit_FindOrCreateFromEventTemplate|field:L.he|he	unitFlags	keep	The original combines its growth-bias flags in this halfword which Unit_InitRecord copies to the unit flag word.
+field	Unit_FindOrCreateFromEventTemplate|field:L.b1c|b1c	tileX	keep	The original narrows incoming r2 into this byte and the placement receiver forwards it as tile X.
+field	Unit_FindOrCreateFromEventTemplate|field:L.b1d|b1d	tileY	keep	The original narrows incoming r3 into this byte and the placement receiver forwards it as tile Y.
+field	Unit_FindOrCreateFromEventTemplate|field:L.b1e|b1e	direction	keep	The original stores the fifth argument here as the placement direction while preserving the receiver mode-specific override.
+field	Unit_FindOrCreateFromEventTemplate|field:L.b1f|b1f	creationMode	keep	The original derives this byte from template and type controls and the placement receiver uses it to select its search or allocation branch.
+type	Unit_FindOrCreateFromEventTemplate|type|L	EventTemplatePlacementConfigView	keep	This existing 36-byte configuration is cleared and populated before creation while all opaque intervals keep their layout.
+field	Unit_FindOrCreateFromEventTemplate|field:Q.b2|b2	minimumGrowthStage	keep	The original reads this unsigned byte as the lower generated-stage clamp on both creation paths.
+field	Unit_FindOrCreateFromEventTemplate|field:Q.b3|b3	maximumGrowthStage	keep	The original reads this unsigned byte as the upper generated-stage clamp before the placement path optional adjustment.
+type	Unit_FindOrCreateFromEventTemplate|type|Q	EventUnitCreationTemplateView	keep	This unchanged 60-byte template view matches the original unchecked record stride and retains its raw creation controls.
+param	Unit_FindOrCreateFromEventTemplate|param:MI_CpuFill8|d	destination	keep	The original passes the 36-byte local configuration as the byte-fill destination.
+param	Unit_FindOrCreateFromEventTemplate|param:MI_CpuFill8|v	fillValue	keep	The original passes zero through this repeated-byte fill value argument.
+param	Unit_FindOrCreateFromEventTemplate|param:MI_CpuFill8|n	byteCount	keep	The original passes 0x24 through this unsigned byte-clear count.
+param	Unit_FindOrCreateFromEventTemplate|param:Unit_BuildPlacementConfigFromEventTemplate|l	placementConfigOut	keep	The receiver writes template-derived fields through this original configuration output pointer.
+param	Unit_FindOrCreateFromEventTemplate|param:Unit_BuildPlacementConfigFromEventTemplate|q	eventTemplate	keep	The receiver reads template fields through this original source-record pointer.
+param	Unit_FindOrCreateFromEventTemplate|param:UnitData_GetProperty|a	templateId	keep	The actual receiver treats the first operand as template ID and this call supplies zero to select type data.
+param	Unit_FindOrCreateFromEventTemplate|param:UnitData_GetProperty|b	unitType	keep	The original supplies the configuration unit-type byte as the second data-property operand.
+param	Unit_FindOrCreateFromEventTemplate|param:UnitData_GetProperty|c	propertyId	keep	The original supplies property selector 0x8c as this third argument.
+param	Unit_FindOrCreateFromEventTemplate|param:UnitRoster_CalculateBiasedGrowthAverage|a	growthBiasFlags	keep	The receiver tests masks four, two and one of this original word to bias the roster growth-stage average.
+param	Unit_FindOrCreateFromEventTemplate|param:Unit_AdjustGeneratedGrowthStage|a	growthStage	keep	The receiver adjusts this stage and returns its low byte without changing this local prototype width.
+param	Unit_FindOrCreateFromEventTemplate|param:Unit_AdjustGeneratedGrowthStage|b	growthAdjustmentFlags	keep	The receiver tests masks one and two of this original word to select the stage adjustment.
+param	Unit_FindOrCreateFromEventTemplate|param:Unit_FindOrCreateAndPlaceFromConfig|l	placementConfig	keep	The receiver reads this configuration creation mode and placement bytes to obtain and place a unit.
+param	Unit_FindOrCreateFromEventTemplate|param:Unit_LearnTemplateAbilities|p	unit	keep	The original passes the created unit as the recipient of template ability learning.
+param	Unit_FindOrCreateFromEventTemplate|param:Unit_LearnTemplateAbilities|q	eventTemplate	keep	The learning receiver reads this template ability IDs and its existing raw group selector.
+param	Unit_FindOrCreateFromEventTemplate|param:Unit_ApplyEventTemplateBattleState|p	unit	keep	The state receiver retrieves this unit slot and applies template state under its original guards.
+param	Unit_FindOrCreateFromEventTemplate|param:Unit_ApplyEventTemplateBattleState|q	eventTemplate	keep	The state receiver reads this record state bits and AI-program byte without changing those raw controls.
+param	Unit_FindOrCreateFromEventTemplate|param:Unit_ApplyEventTemplateBattleState|n	eventTemplateIndex	keep	The original passes its selected template index and the state receiver stores the incremented low byte in slot +0x1d.
+param	Unit_FindOrCreateFromEventTemplate|param:Unit_GetProperty|p	unit	keep	The original passes the created unit to the flags and slot-pointer property queries.
+param	Unit_FindOrCreateFromEventTemplate|param:Unit_GetProperty|k	propertyId	keep	The original second argument selects the unit flag word or slot pointer in the named getter.
+param	Unit_FindOrCreateFromEventTemplate|param:UnitActor_GetOrCreateDefault|a	actorManager	keep	The original passes Battle_GetContext plus 0x9db8 as the manager for default actor creation.
+param	Unit_FindOrCreateFromEventTemplate|param:UnitActor_GetOrCreateDefault|p	unit	keep	The original second argument selects the created unit whose default actor is requested.
+param	Unit_FindOrCreateFromEventTemplate|param:UnitActor_SetAlphaByUnit|p	unit	keep	The original passes the created unit to its actor-alpha wrapper.
+param	Unit_FindOrCreateFromEventTemplate|param:UnitActor_SetAlphaByUnit|k	alpha	keep	The original supplies zero as the actor alpha when its saved high-control-bit gate is taken.
+param	Unit_FindOrCreateFromEventTemplate|param:UnitRoster_CreateUnit|l	unitConfig	keep	The roster receiver passes this configuration to Unit_InitRecord after finding a free roster record.
+param	Unit_FindOrCreateFromEventTemplate|param:chk|p	unit	keep	The inline helper passes this unit to property eight before testing flags.
+param	Unit_FindOrCreateFromEventTemplate|param:chk|m	unitFlagMask	keep	The inline helper intersects unit property eight with this supplied mask without assigning new policy to its bits.
+param	Unit_FindOrCreateFromEventTemplate|param:Unit_FindOrCreateFromEventTemplate|a	eventTemplateIndex	keep	The original first argument selects an unchecked 60-byte template record and is also passed to the template-state receiver.
+param	Unit_FindOrCreateFromEventTemplate|param:Unit_FindOrCreateFromEventTemplate|c	tileX	keep	The original r2 value is narrowed into placement byte +0x1c on the placement path.
+param	Unit_FindOrCreateFromEventTemplate|param:Unit_FindOrCreateFromEventTemplate|d	tileY	keep	The original r3 value is narrowed into placement byte +0x1d on the placement path.
+param	Unit_FindOrCreateFromEventTemplate|param:Unit_FindOrCreateFromEventTemplate|e	direction	keep	The original fifth byte argument is stored in placement direction byte +0x1e.
+local	Unit_FindOrCreateFromEventTemplate|local:Unit_FindOrCreateFromEventTemplate:line46|base	eventTemplates	keep	The original receives the entry-template array base from ResourceLoad_GetEntryTemplateData.
+local	Unit_FindOrCreateFromEventTemplate|local:Unit_FindOrCreateFromEventTemplate:line47|q	eventTemplate	keep	The original computes this unchecked template-record pointer using the 60-byte stride.
+local	Unit_FindOrCreateFromEventTemplate|local:Unit_FindOrCreateFromEventTemplate:line48|l	placementConfig	keep	The original clears this 36-byte stack configuration before either creation path consumes it.
+local	Unit_FindOrCreateFromEventTemplate|local:Unit_FindOrCreateFromEventTemplate:line49|lp	placementConfigPtr	keep	This original pointer aliases the stack placement configuration for its field updates.
+local	Unit_FindOrCreateFromEventTemplate|local:Unit_FindOrCreateFromEventTemplate:line50|fl	clearActorAlpha	keep	The saved nonzero test of incoming mask 0xc0 gates the later actor-alpha write of zero on the placement path.
+local	Unit_FindOrCreateFromEventTemplate|local:Unit_FindOrCreateFromEventTemplate:line51|g	skipDefaultActorCreation	keep	The original conjunction of masks 0x20 and 0x80 skips the default-actor request without classifying either flag.
+local	Unit_FindOrCreateFromEventTemplate|local:Unit_FindOrCreateFromEventTemplate:line52|p	unit	keep	This original local holds and returns the unit produced by either creation path.
+local	Unit_FindOrCreateFromEventTemplate|local:Unit_FindOrCreateFromEventTemplate:line54|t	battleSlotPrefix	keep	The original retains the property-one slot pointer in this short view and preserves the later mask-0x40 test after that bit was cleared.
