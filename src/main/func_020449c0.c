@@ -2,7 +2,7 @@
 extern void func_02090140(u8 *w, u8 *h);
 extern s32 Unit_GetBattleSlotProperty(s32 a, s32 b);
 extern s32 Map_GetTileInfo(void *buf, s32 x, s32 y);
-extern s32 func_020428e0(s32 h, void *buf);
+extern s32 Map_GetTileHeightForMovementProfile(s32 h, void *buf);
 extern s32 func_02065fb4(s32 h);
 extern BOOL func_02044270(void *buf);
 extern s32 Map_GetSurfaceHeightAtWorldPosition(s32 x, s32 y);
@@ -28,7 +28,7 @@ s32 func_020449c0(u8 *out, s32 a, s32 x, s32 y, s8 dx, s8 dy, s32 range, s32 thr
     h = Unit_GetBattleSlotProperty(a, 0x45);
     if (Map_GetTileInfo(cell, (u8)x, (u8)y) == 0) return n;
     lang = ang;
-    if (lang < 0) lang = func_020428e0(h, cell);
+    if (lang < 0) lang = Map_GetTileHeightForMovementProfile(h, cell);
     q = func_02065fb4(a);
     i = 1;
     ldx = dx; ldy = dy; lua = ua; lub = ub; lthr = thr; lrange = range;

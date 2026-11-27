@@ -78,7 +78,7 @@ extern s32 BattleVisual_IsItemEffectSequenceWaitComplete(u32 *a);
 extern s32 func_0206ec5c(u32 a);
 extern void Unit_GetTilePosition(u32 a, u8 *b, u8 *c);
 extern s32 func_02065d80(u32 a);
-extern void func_020662ac(u8 *s, u32 a, u32 b, u32 c, u32 d);
+extern void UnitActorManager_QueueFrameSequenceAtTile(u8 *s, u32 a, u32 b, u32 c, u32 d);
 extern s32 UnitActor_IsAnimationFinished(u32 a);
 extern s32 UnitActor_IsAnimationPaused(u32 a);
 extern void UnitActor_UpdateItemVisual(u32 a, u32 b, u32 c, u32 d);
@@ -417,14 +417,14 @@ void BattleVisual_RunActionAnimationEffects(ActionPresentationContextAccess *bat
         fI = 1;
         if (func_0206ec5c(actionContext->unit) != 0) {
             Unit_GetTilePosition(actionContext->unit, &pr[3], &pr[2]);
-            func_020662ac((u8 *)battleContext + 0x3e0 + 0xc000, pr[3], pr[2], func_02065d80(actionContext->unit) != 0, 1);
+            UnitActorManager_QueueFrameSequenceAtTile((u8 *)battleContext + 0x3e0 + 0xc000, pr[3], pr[2], func_02065d80(actionContext->unit) != 0, 1);
         }
     }
     if (fJ == 0 && Array_ContainsS16(buf104, cueCount, 0xd) != 0) {
         fJ = 1;
         if (func_0206ec5c(actionContext->unit) != 0) {
             Unit_GetTilePosition(actionContext->unit, &pr[1], &pr[0]);
-            func_020662ac((u8 *)battleContext + 0x3e0 + 0xc000, pr[1], pr[0], func_02065d80(actionContext->unit) != 0, 0);
+            UnitActorManager_QueueFrameSequenceAtTile((u8 *)battleContext + 0x3e0 + 0xc000, pr[1], pr[0], func_02065d80(actionContext->unit) != 0, 0);
         }
     }
     if (fF == 0 && Array_ContainsS16(buf104, cueCount, 9) != 0) {

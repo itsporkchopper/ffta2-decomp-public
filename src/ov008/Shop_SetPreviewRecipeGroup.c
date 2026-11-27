@@ -21,7 +21,7 @@ extern u8 gShopPreviewIngredientDisplayCodes[];
 extern R *Shop_GetRecipeGroupData(void);
 extern u32 ItemRecipe_GetData(u16 v);
 extern void Shop_SortRecipeIngredientIds(u16 *out, u32 v);
-extern u8 *func_020cb444(u32 v);
+extern u8 *SystemData_GetExtendedItemRecord(u32 v);
 
 void Shop_SetPreviewRecipeGroup(u32 a)
 {
@@ -38,7 +38,7 @@ void Shop_SetPreviewRecipeGroup(u32 a)
     goto cond;
 body:
     if (buf[i] != 0) {
-        u8 *p = func_020cb444(buf[i]);
+        u8 *p = SystemData_GetExtendedItemRecord(buf[i]);
         ((volatile u8 *)gShopPreviewIngredientDisplayCodes)[gShopRecipePreviewSelection.f11] = p[4];
         ((volatile S *)&gShopRecipePreviewSelection)->f11++;
     }

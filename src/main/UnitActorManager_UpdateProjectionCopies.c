@@ -35,7 +35,7 @@ typedef struct {
 } O;
 typedef struct { u8 pad[0x2000]; u8 pad2[0x5a4]; u32 f5a4; O *f5a8; E *f5ac; N **f5b0; } W;
 
-extern const s8 data_02119c8a[];
+extern const s8 gUnitSixTileFootprintOffsets[];
 extern void SpriteAnim_SetLayerPaletteAddress(u32, I *, u32, u32);
 
 #pragma opt_common_subs off
@@ -50,7 +50,7 @@ void UnitActorManager_UpdateProjectionCopies(W *w)
     const s8 *tab;
     if (w->f5ac == 0 || (o = w->f5a8) == 0) return;
     i = 0;
-    tab = data_02119c8a;
+    tab = gUnitSixTileFootprintOffsets;
     goto cond;
 body:
     e = (E *)((u8 *)w->f5ac + i * 0x54);

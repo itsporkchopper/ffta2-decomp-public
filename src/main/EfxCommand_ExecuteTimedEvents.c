@@ -111,7 +111,7 @@ extern void *Mem_AllocByCategory(u32, u32);
 extern u32 PaletteHeap_GetMappedAddress(u32 id);
 extern u16 Map_GetLayerColor(s32 a);
 extern u8 Map_GetEnvironmentLayerAlpha(s32 a);
-extern s32 func_02029d7c(s32);
+extern s32 Efx_GetAttachmentBattleSlot(s32);
 extern s32 Unit_GetByBattleSlot(s32);
 extern u8 *UnitActor_FindByUnit(u8 *, u32);
 extern void UnitActor_GetEffectiveTilePosition(u8 *h, u8 *a, u8 *b);
@@ -449,7 +449,7 @@ c21b:
         if (v == 0) v = 1;
         switch (*(u8 *)&e->f8) {
         case 1: {
-            u8 *h = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(func_02029d7c(gEfxCurrentCommandContext->cur)));
+            u8 *h = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(Efx_GetAttachmentBattleSlot(gEfxCurrentCommandContext->cur)));
             if (h == 0) break;
             UnitActor_GetEffectiveTilePosition(h, (u8 *)&s4e, (u8 *)&s4c);
             Map_ProjectTileSurfacePosition(&s4a, &s48, &s46, (u8)s4e, (u8)s4c);
@@ -510,7 +510,7 @@ c2b:
             Map_ProjectTileSurfacePosition(&s4a, &s48, &s46, (u8)s4e, (u8)s4c);
             goto show;
         case 6:
-            func_0206deec(Unit_GetByBattleSlot(func_02029d7c(gEfxCurrentCommandContext->cur)), (s16 *)&s50);
+            func_0206deec(Unit_GetByBattleSlot(Efx_GetAttachmentBattleSlot(gEfxCurrentCommandContext->cur)), (s16 *)&s50);
             s4a = s50.x;
             s48 = s50.y + 0xc;
         case 3:

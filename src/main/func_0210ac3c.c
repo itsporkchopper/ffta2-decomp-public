@@ -20,9 +20,9 @@ typedef struct {
 extern G data_02132410;
 
 extern u32 SaveData_GetByteVariable(s32 a);
-extern s32 func_020e8900(u32 a);
+extern s32 Auction_GetEffectiveAssignmentCode(u32 a);
 
 BOOL func_0210ac3c(void)
 {
-    return func_020e8900(SaveData_GetByteVariable(0x16)) == 0x20;
+    return Auction_GetEffectiveAssignmentCode(SaveData_GetByteVariable(0x16)) == 0x20;
 }

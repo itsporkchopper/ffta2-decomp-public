@@ -18,7 +18,7 @@ extern void EventScript_SetDefaultOriginSceneId(s32);
 extern void Scene_SetSubmode(s32);
 extern void EventScript_LoadResourcesFromSavedSelection(s32);
 extern void EventScript_RequestQueueStart(void);
-extern s32 func_020917cc(void);
+extern s32 EventScript_GetOverlayLoadHandshakeState(void);
 extern void EventScript_SetOverlayLoadHandshakeState(s32);
 extern s32 EventScript_IsQueueActive(void);
 extern void EventScript_ReleaseResourcesAndResetSelection(s32);
@@ -71,7 +71,7 @@ void func_ov012_02132fc0(u32 *self) {
         self[2] = 6;
         break;
     case 6:
-        if (func_020917cc() == 1) self[2] = 7;
+        if (EventScript_GetOverlayLoadHandshakeState() == 1) self[2] = 7;
         break;
     case 7:
         EventScript_SetOverlayLoadHandshakeState(2);

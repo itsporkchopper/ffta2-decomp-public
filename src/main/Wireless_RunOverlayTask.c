@@ -2,7 +2,7 @@
 typedef struct { u8 pad[0xc]; void (*cb)(s32); } O;
 extern char abs_0000000d[];
 extern s8 data_02129a68[];
-extern s32 func_020917cc(void);
+extern s32 EventScript_GetOverlayLoadHandshakeState(void);
 extern void EventScript_SetOverlayLoadHandshakeState(s32 v);
 extern void Overlay_LoadSlot(s32 v);
 extern s32 Wireless_Main(O *o);
@@ -15,7 +15,7 @@ void Wireless_RunOverlayTask(O *o)
     data_02129a68[2] = 0;
     one = 1;
     for (;;) {
-        if (func_020917cc() == 1) break;
+        if (EventScript_GetOverlayLoadHandshakeState() == 1) break;
         o->cb(one);
     }
     EventScript_SetOverlayLoadHandshakeState(2);

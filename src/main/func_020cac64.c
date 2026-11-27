@@ -2,7 +2,7 @@
 typedef struct { u8 p[0x9c]; u8 f9c : 1; u8 q[4]; u8 fa1; } S;
 extern S *func_020e89a0(void);
 extern void func_020ef480(void);
-extern s32 func_020ef450(void);
+extern s32 SaveData_GetCalendarMonth(void);
 extern s32 SaveData_GetByteVariable(s32 n);
 void func_020cac64(s32 n)
 {
@@ -18,13 +18,13 @@ body:
     if (SaveData_GetByteVariable(k2) != 0) {
         if (on == 0) {
             r = SaveData_GetByteVariable(k);
-            if (r == func_020ef450()) {
+            if (r == SaveData_GetCalendarMonth()) {
                 on = 1;
                 s->fa1 |= 8;
             }
         } else {
             r = SaveData_GetByteVariable(0xc3);
-            if (r != func_020ef450()) {
+            if (r != SaveData_GetCalendarMonth()) {
                 on = 0;
                 s->fa1 &= ~8;
             }

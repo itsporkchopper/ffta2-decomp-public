@@ -27,8 +27,8 @@ extern void ItemSelect_SetSelectionConfirmationSuppressed(u32);
 extern void func_020f54d0(void);
 extern void UiObj_ShowTree(S *);
 extern s32 func_020f5268(u32);
-extern void func_02105460(S *, u32);
-extern u32 func_02105a00(void);
+extern void MenuWidget_EnterGridContentFlowState(S *, u32);
+extern u32 MenuWidget_ProcessGridContentFlowState(void);
 extern void UiObj_Destroy(u32);
 extern void MenuWidget_Dismiss(u32);
 extern void ResourceLoad_RequestDestroy(u32);
@@ -70,12 +70,12 @@ s32 func_0210624c(S *self, M *msg)
                 if (data_02132400.f8->f0 == 0) k = 9; else k = 0xd;
             }
         }
-        func_02105460(self, k);
+        MenuWidget_EnterGridContentFlowState(self, k);
         break;
     }
     case 8: {
-        u32 r = func_02105a00();
-        if (r != 0) func_02105460(self, r);
+        u32 r = MenuWidget_ProcessGridContentFlowState();
+        if (r != 0) MenuWidget_EnterGridContentFlowState(self, r);
         break;
     }
     case 2:

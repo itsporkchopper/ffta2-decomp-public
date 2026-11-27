@@ -3,7 +3,7 @@ typedef struct { u8 pad[8]; u32 f8; } E;
 typedef struct { u8 pad[4]; s16 h4; s16 h6; u16 h8; u16 ha; } P;
 typedef struct { u16 h[7]; } Tab;
 typedef struct { s32 k; u8 *p; u32 f8; } M;
-extern const u8 data_0211a31c[];
+extern const u8 gEventMessageSegmentTextElementIds[];
 extern const u8 data_0211a32a[];
 extern P *UiElements_BuildFromLayout(void *a, u32 b, s32 c, void *d);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
@@ -29,7 +29,7 @@ s32 EventMessage_HandleSegmentedTextPanelMessage(u8 *o, M *m)
         u32 x = *(u32 *)(m->p + 0x10);
         if (o == 0) p = 0;
         else p = UiElements_BuildFromLayout(o + 0x24, x, 0, o);
-        tab = *(Tab *)data_0211a31c;
+        tab = *(Tab *)gEventMessageSegmentTextElementIds;
         MI_CpuFill8(buf, 0, 0x10);
         {
             u32 a = EventScript_GetMessageData();

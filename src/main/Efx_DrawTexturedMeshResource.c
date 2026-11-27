@@ -52,7 +52,7 @@ typedef struct {
 } W;
 extern G data_02128b8c;
 extern u8 *RenderScratch_GetBuffer(u32);
-extern s32 func_02035388(O *, I *);
+extern s32 Efx_PrepareInterpolatedMeshAttributes(O *, I *);
 extern s32 func_020351ec(O *, I *);
 extern u8 Graphics_AdvancePolygonId(void);
 extern void Color_ModulateRgbaArray(void *, void *, void *, s32);
@@ -89,7 +89,7 @@ s32 Efx_DrawTexturedMeshResource(O *o, I *in, P *p3) {
     if (!o->c) return 0;
     if (in->f1a8 != 0) {
         if (o->a) {
-            if (func_02035388(o, in) == 0) return 0;
+            if (Efx_PrepareInterpolatedMeshAttributes(o, in) == 0) return 0;
         } else {
             return 0;
         }

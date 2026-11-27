@@ -11,10 +11,10 @@ typedef struct {
     u8 pad6[0xc]; Q *f74; u8 pad7[0x50]; s16 fc8; s16 fca; s16 fcc; s16 fce; u8 pad8[0xa];
     u16 fda; u8 pad9[0x13]; u8 fef; u8 padA[4]; u8 ff4;
 } O;
-extern const u16 data_02119ce0[];
-extern const u16 data_02119ce8[];
-extern const u16 data_02119cf0[];
-extern const u16 data_02119cd8[];
+extern const u16 gUnitActorGroundEffectFrames3To5[];
+extern const u16 gUnitActorGroundEffectFrames6To8[];
+extern const u16 gUnitActorGroundEffectFrames9To11[];
+extern const u16 gUnitActorDefaultGroundEffectFrames[];
 extern u32 UnitActor_GetUnit(O *);
 extern BOOL func_02065efc(u32);
 extern BOOL Map_GetTileInfo(u8 *, u32, u32);
@@ -25,7 +25,7 @@ extern s32 Unit_ResolveSpriteResource(u32, u32);
 extern BOOL UnitActor_IsFogEnabled(O *);
 extern void SpriteFrame_DrawTransformed(void *, s32, s32, s32, s16, s32, s32, u32, s8, s32, u8, s32, s16 *, u16, s16, u16, s32);
 extern s32 SpriteFrame_DrawUnrotated(s32, s32, s32, s32, s16, s32, s8, s32, u8, s32, s32);
-extern BOOL func_02040740(u32);
+extern BOOL SpriteAnim_ResourceDisablesDirectionFlips(u32);
 extern u8 func_02065d80(u32);
 typedef struct { u8 pad[4]; u32 f4; u8 b0, b1; u8 pad2[2]; } SB;
 void UnitActor_DrawGroundEffects(u8 *a, O *o)
@@ -70,13 +70,13 @@ void UnitActor_DrawGroundEffects(u8 *a, O *o)
         r5 = (fl2 & 0x100) != 0;
         switch (Unit_ResolveSpriteResource(UnitActor_GetUnit(o), r5)) {
         case 0x68: case 0x6a: case 0x86:
-            tab = data_02119ce0; m = 4; break;
+            tab = gUnitActorGroundEffectFrames3To5; m = 4; break;
         case 0x6e: case 0x70: case 0x71: case 0x77: case 0x81: case 0x82: case 0x83: case 0x84: case 0x85: case 0x8b: case 0x8c:
-            tab = data_02119ce8; m = 4; break;
+            tab = gUnitActorGroundEffectFrames6To8; m = 4; break;
         case 0x6b: case 0x6c: case 0x78: case 0x79: case 0x8a:
-            tab = data_02119cf0; m = 4; break;
+            tab = gUnitActorGroundEffectFrames9To11; m = 4; break;
         default:
-            tab = data_02119cd8; m = 4; break;
+            tab = gUnitActorDefaultGroundEffectFrames; m = 4; break;
         }
         {
             r6 = o->f74->p->f60;
@@ -134,7 +134,7 @@ void UnitActor_DrawGroundEffects(u8 *a, O *o)
                 f5 ^= o->f2c & 0xe00006;
                 x = o->f74->p->f38->f0a;
                 s6 = o->f74->p->f38->f0c;
-                if (func_02040740(o->f74->p->f148)) f5 &= ~6;
+                if (SpriteAnim_ResourceDisablesDirectionFlips(o->f74->p->f148)) f5 &= ~6;
                 if (f5 & 2) x *= -1;
                 if (f5 & 4) s6 *= -1;
                 if (f5 & 0x200000) x *= -1;
@@ -142,7 +142,7 @@ void UnitActor_DrawGroundEffects(u8 *a, O *o)
                 if (f5 & 0x800000) x = s6;
                 s34 = x;
             }
-            if (!func_02040740(Unit_ResolveSpriteResource(UnitActor_GetUnit(o), 1))) {
+            if (!SpriteAnim_ResourceDisablesDirectionFlips(Unit_ResolveSpriteResource(UnitActor_GetUnit(o), 1))) {
                 if (o->f74) {
                     if (o->f74->p->f142 >= 2) r8 |= 2;
                 }

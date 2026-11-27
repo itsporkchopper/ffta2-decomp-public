@@ -2,7 +2,7 @@
 
 extern u32 Unit_GetProperty(void *, s32);
 extern u32 BattleSlot_GetProperty(void *, s32);
-extern s32 func_020455fc(void *, s32, s32, s32, s32, s32, s32);
+extern s32 Battle_IsTileInBothAbilityTileSets(void *, s32, s32, s32, s32, s32, s32);
 extern void SaveData_SetTileFlagCode(s32, s32, s32);
 
 static inline BOOL z6(void *o) { return Unit_GetProperty(o, 6) == 0; }
@@ -32,19 +32,19 @@ void Unit_MarkAdjacentTileFlagCodes(void *a)
     sy = (s8)y;
     sx = (s8)x;
     m = x - 1;
-    if (func_020455fc(a, 0, 0x31f, (u8)m, y, sx, sy) != 0) {
+    if (Battle_IsTileInBothAbilityTileSets(a, 0, 0x31f, (u8)m, y, sx, sy) != 0) {
         SaveData_SetTileFlagCode(0xf, (u8)m, y);
     }
     m = x + 1;
-    if (func_020455fc(a, 0, 0x31f, (u8)m, y, sx, sy) != 0) {
+    if (Battle_IsTileInBothAbilityTileSets(a, 0, 0x31f, (u8)m, y, sx, sy) != 0) {
         SaveData_SetTileFlagCode(0xf, (u8)m, y);
     }
     m = y - 1;
-    if (func_020455fc(a, 0, 0x31f, x, (u8)m, sx, sy) != 0) {
+    if (Battle_IsTileInBothAbilityTileSets(a, 0, 0x31f, x, (u8)m, sx, sy) != 0) {
         SaveData_SetTileFlagCode(0xf, x, (u8)m);
     }
     m = y + 1;
-    if (func_020455fc(a, 0, 0x31f, x, (u8)m, sx, sy) != 0) {
+    if (Battle_IsTileInBothAbilityTileSets(a, 0, 0x31f, x, (u8)m, sx, sy) != 0) {
         SaveData_SetTileFlagCode(0xf, x, (u8)m);
     }
 }

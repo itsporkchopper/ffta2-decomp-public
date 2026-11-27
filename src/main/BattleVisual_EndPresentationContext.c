@@ -16,7 +16,7 @@ extern s32 Scene_SwitchSharedWindowTextureResources(s32);
 extern void func_02027fb8(void);
 extern void Battle_ClearArrowFrameAndInstances(void);
 extern void UnitActorManager_SetPaletteUpdatesWithRefresh(s32, s32);
-extern void func_02067174(s32, void *);
+extern void UnitActorManager_RefreshActorResources(s32, void *);
 extern void UnitActor_SyncAllBattleSlotDirectionsAndPlacements(void);
 extern void func_02022e8c(s32);
 extern void func_02057d30(s32, s32);
@@ -63,7 +63,7 @@ void BattleVisual_EndPresentationContext(S *s, T *t, s32 a, s32 b, s32 e)
     func_02027fb8();
     Battle_ClearArrowFrameAndInstances();
     UnitActorManager_SetPaletteUpdatesWithRefresh((s32)s + 0x9db8, 1);
-    func_02067174((s32)s + 0x9db8, ((Z *)s)->f90c);
+    UnitActorManager_RefreshActorResources((s32)s + 0x9db8, ((Z *)s)->f90c);
     UnitActor_SyncAllBattleSlotDirectionsAndPlacements();
     do {
         t->f0c(1);

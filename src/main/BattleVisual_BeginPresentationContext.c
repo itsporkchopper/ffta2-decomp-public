@@ -19,7 +19,7 @@ extern s32 UiWindow_AreSharedFaceTextureSlotsEmpty(void);
 extern void func_02027f10(s32);
 extern s32 Scene_SwitchSharedWindowTextureResources(s32);
 extern void func_020a2824(void);
-extern void func_0206ed34(T *);
+extern void BattleVisual_EnsureDisplayRuntime(T *);
 extern void func_02063e84(s32);
 extern void UnitActorManager_SetTileVertexColorUpdatesEnabled(s32, s32);
 extern s32 UnitActor_AreAllQueuesEmpty(s32);
@@ -89,7 +89,7 @@ w5:
         goto w5;
     }
     func_020a2824();
-    func_0206ed34(t);
+    BattleVisual_EnsureDisplayRuntime(t);
     func_02063e84((s32)s + 0x9db8);
     UnitActorManager_SetTileVertexColorUpdatesEnabled((s32)s + 0x9db8, 0);
     for (;;) {

@@ -5,8 +5,8 @@ extern s32 EventPath_CopyPoints(u8 *p, s32 a, s32 b);
 extern u32 Map_GetMaskedTileFlags(s32 a, s32 b);
 extern void MI_CpuCopy8(void *d, void *s, u32 n);
 extern void MI_CpuFill8(void *d, s32 v, u32 n);
-extern void func_0206daa0(s32 a, u8 *p);
-extern void func_0206d990(s32 a, s32 b, u8 *p, s32 c);
+extern void UnitActor_AnnotateMovementPathByUnit(s32 a, u8 *p);
+extern void UnitActor_BeginMovementPathByUnit(s32 a, s32 b, u8 *p, s32 c);
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
@@ -69,7 +69,7 @@ s32 EventScript_QueueUnitMoveFromPath(u8 *p, s32 a1, s32 a2, s32 a3, s32 e4, s32
         if (i < n) goto b2;
     }
 out:
-    func_0206daa0(q, p);
-    func_0206d990(q, a3, p, e4);
+    UnitActor_AnnotateMovementPathByUnit(q, p);
+    UnitActor_BeginMovementPathByUnit(q, a3, p, e4);
     return q;
 }

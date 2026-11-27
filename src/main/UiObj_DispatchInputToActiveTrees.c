@@ -20,7 +20,7 @@ typedef struct T {
 typedef struct { u32 a, b, c; } V3;
 typedef struct { u8 pad[0x70]; T *t[0x1c]; } Tab;
 
-extern const V3 data_0211a9e0;
+extern const V3 gUiObjInputDispatchMessageTemplate;
 extern Tab gUiObjectRegistry;
 extern s32 UiObj_CallHandler(T *t, void *v);
 extern T *UiObj_StepPreorderCursor(T *t, T **out);
@@ -29,7 +29,7 @@ extern T *UiObj_StepPreorderCursor(T *t, T **out);
 void UiObj_DispatchInputToActiveTrees(u32 a)
 {
     T *n;
-    V3 v = data_0211a9e0;
+    V3 v = gUiObjInputDispatchMessageTemplate;
     Tab *tb = &gUiObjectRegistry;
     s32 i = 0;
     T *o;

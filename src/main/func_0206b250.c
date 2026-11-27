@@ -8,7 +8,7 @@ extern void Map_GetCursorTile(u8 *, u8 *);
 extern void UiWindow_HideSharedMessageWindow(s32);
 extern void Battle_SetUnitSelectionEnabled(s32);
 extern void func_020a0798(s32);
-extern void func_0208ab40(s32, s32);
+extern void PartyMenu_StartOverlayTaskIfAbsent(s32, s32);
 s32 func_0206b250(S *s)
 {
     s32 a;
@@ -19,6 +19,6 @@ s32 func_0206b250(S *s)
     UiWindow_HideSharedMessageWindow(0);
     Battle_SetUnitSelectionEnabled(0);
     func_020a0798(4);
-    func_0208ab40(a, 1);
+    PartyMenu_StartOverlayTaskIfAbsent(a, 1);
     return 2;
 }

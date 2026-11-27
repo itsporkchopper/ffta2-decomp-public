@@ -20,8 +20,8 @@ extern C *func_020cb344(u32 id);
 extern u32 func_020d3a5c(void);
 extern s32 SaveData_GetFlag(u32 v);
 extern u32 SaveData_GetByteVariable(void);
-extern u32 func_020ef450(void);
-extern u32 func_020ef41c(void);
+extern u32 SaveData_GetCalendarMonth(void);
+extern u32 SaveData_GetCalendarDayOfMonth(void);
 extern s32 func_020f20c0(s32 *a, s32 n);
 s32 func_020f4b98(u32 id)
 {
@@ -43,11 +43,11 @@ s32 func_020f4b98(u32 id)
         ok = 1;
     }
     if (c->b0b != 0) {
-        if (c->b0b != func_020ef450()) return 0;
+        if (c->b0b != SaveData_GetCalendarMonth()) return 0;
         ok = 1;
     }
     if (c->b0c != 0) {
-        if (c->b0c != func_020ef41c()) return 0;
+        if (c->b0c != SaveData_GetCalendarDayOfMonth()) return 0;
         ok = 1;
     }
     if (ok == 0) return 2;

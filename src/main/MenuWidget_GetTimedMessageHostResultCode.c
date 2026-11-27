@@ -9,12 +9,12 @@ typedef struct {
     u8 pad85[3];
     u8 f88;
 } O;
-extern u8 data_0211b3c2[][0x15];
+extern u8 gMenuWidgetTimedMessageResultCodes[][0x15];
 u32 MenuWidget_GetTimedMessageHostResultCode(O *o)
 {
     if (o == 0) return 0xc;
     if (o->state != 0) return 0xc;
     if (!o->f80_0) return 0xc;
     if (o->f88 >= 2) return 0xc;
-    return data_0211b3c2[o->f88][o->f84];
+    return gMenuWidgetTimedMessageResultCodes[o->f88][o->f84];
 }

@@ -21,8 +21,8 @@ extern void func_020f54d0(void);
 extern s32 func_020f5268(u32);
 extern s32 SaveData_GetFlag(s32);
 extern void func_020f7164(u8 *);
-extern void func_020f7274(u8 *, s32);
-extern s32 func_020f795c(u8 *);
+extern void MenuWidget_EnterTimedEntryFlowState(u8 *, s32);
+extern s32 MenuWidget_ProcessTimedEntryFlowState(u8 *);
 static inline BOOL chk39(void) { return SaveData_GetFlag(0x39) != 0; }
 s32 func_020f8434(u8 *self, u32 *msg)
 {
@@ -72,11 +72,11 @@ s32 func_020f8434(u8 *self, u32 *msg)
             }
         }
         if (r5 != 2) func_020f7164(self);
-        func_020f7274(self, r5);
+        MenuWidget_EnterTimedEntryFlowState(self, r5);
         break;
     case 8:
-        t = func_020f795c(self);
-        if (t != 0) func_020f7274(self, t);
+        t = MenuWidget_ProcessTimedEntryFlowState(self);
+        if (t != 0) MenuWidget_EnterTimedEntryFlowState(self, t);
         break;
     case 2:
         if (*(u32 *)(self + 0xc8) != 0) {

@@ -13,7 +13,7 @@ extern u32 MenuWidget_GetPreviousGridEntryId(s32);
 extern u32 MenuWidget_GetNextGridEntryId(s32);
 extern u32 MenuWidget_GetStoredGridEntryId(s32);
 extern u32 MenuWidget_GetCurrentGridCellEntryId(s32);
-extern u32 func_020f5e4c(u32);
+extern u32 MenuWidget_GetEntryGridOrder(u32);
 
 u32 MenuWidget_ReadGridEntryCycleInput(S *s)
 {
@@ -42,8 +42,8 @@ u32 MenuWidget_ReadGridEntryCycleInput(S *s)
         t = MenuWidget_GetCurrentGridCellEntryId(s->fa0);
         if (t == r6) return 0xffff;
     }
-    r6 = func_020f5e4c(r6);
-    x = func_020f5e4c(r5);
+    r6 = MenuWidget_GetEntryGridOrder(r6);
+    x = MenuWidget_GetEntryGridOrder(r5);
     if (x != 0xffff) {
         if (r7 != 0) {
             if (x > r6) {

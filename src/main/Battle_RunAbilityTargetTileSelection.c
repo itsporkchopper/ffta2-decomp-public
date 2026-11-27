@@ -15,7 +15,7 @@ extern void UiTextPanel_HideGroup(u32 a);
 extern void Map_ClearAllTileHighlightCodes(void);
 extern void Map_SetTileHighlightDrawingEnabled(u32 a);
 extern u32 func_02071d24(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32 h, u32 i, u32 j, u32 k, u32 *l);
-extern u32 func_02074614(u32 a, u32 b, u32 c, u32 d, u32 *e, u32 s, u32 f, u32 g, u32 h, u32 i, u32 j, u32 l, u32 k);
+extern u32 Battle_RunAbilityTargetSelectionByType(u32 a, u32 b, u32 c, u32 d, u32 *e, u32 s, u32 f, u32 g, u32 h, u32 i, u32 j, u32 l, u32 k);
 
 
 typedef struct { u8 pad[0x30]; s16 x; s16 pad2; s16 y; } P;
@@ -84,7 +84,7 @@ mid:
         }
         Sound_PlayMenuEffect(1);
         UiTextPanel_HideGroup(0);
-        if (func_02074614(a, (u32)b, c, (u32)d, e, s, x4, x5, 1, 0, v38, 0, t) != 0) return 1;
+        if (Battle_RunAbilityTargetSelectionByType(a, (u32)b, c, (u32)d, e, s, x4, x5, 1, 0, v38, 0, t) != 0) return 1;
         ((W *)(b + 0xc000))->t->f(1);
         goto top;
     }

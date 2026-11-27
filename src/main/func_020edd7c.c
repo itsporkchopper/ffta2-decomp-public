@@ -5,7 +5,7 @@ typedef struct { float a, b, c, d; } F4;
 typedef struct { float f[0x1a]; s32 n; } O;
 
 extern s32 Map_GetTileSurfaceWorldPosition(s16 *a, s16 *b, s16 *c, u32 d, u32 e);
-extern s32 func_020ed594(s32 a, s32 b, V *arr, s32 n, V *e, s32 *f, s32 *g, s32 h);
+extern s32 BattleVisual_TracePolylineCollisions(s32 a, s32 b, V *arr, s32 n, V *e, s32 *f, s32 *g, s32 h);
 extern s32 VEC_Distance(V *a, V *b);
 extern s32 FX_Div(s32 a, s32 b);
 extern void VEC_Subtract(V *a, V *b, V *r);
@@ -31,7 +31,7 @@ void func_020edd7c(s32 a, s32 b, u32 c, u32 d, u8 e, u8 f, O *o, s32 h)
     p[1].x = s1[0] << 12;
     p[1].y = (s1[1] + 0x18) << 12;
     p[1].z = s1[2] << 12;
-    r = func_020ed594(a, b, p, 2, &out, &fl[0], &fl[1], 0);
+    r = BattleVisual_TracePolylineCollisions(a, b, p, 2, &out, &fl[0], &fl[1], 0);
     if (b == fl[0]) {
         s32 t, u;
         t = FX_Div(VEC_Distance(&p[1], &p[0]), 0x8000);

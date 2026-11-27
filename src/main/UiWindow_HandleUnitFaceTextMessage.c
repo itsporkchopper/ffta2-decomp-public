@@ -82,9 +82,9 @@ typedef struct Obj {
 } Obj;
 
 extern void *data_0212f28c;
-extern Ent data_0211af78[];
+extern Ent gUiWindowUnitFaceTextVariantElementIds[];
 extern const u8 data_0211b064[];
-extern const u8 data_0211b118[];
+extern const u8 gUiWindowUnitFaceTextPaletteCycle[];
 extern s32 data_0211dee8;
 
 extern Rec *UiElements_BuildFromLayout(void *p, void *g, s32 n, Obj *o);
@@ -142,11 +142,11 @@ s32 UiWindow_HandleUnitFaceTextMessage(Obj *o, s32 *msg)
         o->f9c = 0;
         o->fa0 = 0;
         g = data_0212f28c;
-        ent = &data_0211af78[0];
+        ent = &gUiWindowUnitFaceTextVariantElementIds[0];
         k = ((volatile Obj *)o)->f85;
         off = k * 0x32;
-        h0 = *(u16 *)((u8 *)data_0211af78 + off);
-        ent = (Ent *)((u8 *)data_0211af78 + off);
+        h0 = *(u16 *)((u8 *)gUiWindowUnitFaceTextVariantElementIds + off);
+        ent = (Ent *)((u8 *)gUiWindowUnitFaceTextVariantElementIds + off);
         rec = 0;
         if (o != 0) rec = UiElements_BuildFromLayout(o->f24, g, h0, o);
         i = 0;
@@ -181,7 +181,7 @@ s32 UiWindow_HandleUnitFaceTextMessage(Obj *o, s32 *msg)
         o->f84 = 4;
         break;
     case 8:
-        ent = (Ent *)((u8 *)data_0211af78 + o->f85 * 0x32);
+        ent = (Ent *)((u8 *)gUiWindowUnitFaceTextVariantElementIds + o->f85 * 0x32);
         if (o->f9c != 0) {
             if (o->fa0 != 0) {
                 UiWindow_ReleaseUnitFaceTexture(o->fa0);
@@ -236,7 +236,7 @@ s32 UiWindow_HandleUnitFaceTextMessage(Obj *o, s32 *msg)
         break;
     case 10:
         if (o->f80 != 0) {
-            p2 = (Part2 *)((u8 *)data_0211af78 + o->f85 * 0x32);
+            p2 = (Part2 *)((u8 *)gUiWindowUnitFaceTextVariantElementIds + o->f85 * 0x32);
             p2 = UiElement_FindById(o->f24, ((Ent *)p2)->hc);
             UiTexture_GetRect(p2->f14, p2->f1a);
             BB = 0;
@@ -245,7 +245,7 @@ s32 UiWindow_HandleUnitFaceTextMessage(Obj *o, s32 *msg)
                 if (rr != 0) BB = 1;
             }
             if (BB != 0) {
-                UiImage_SetPaletteIndex(p2, data_0211b118[(u32)o->f8c >> 3]);
+                UiImage_SetPaletteIndex(p2, gUiWindowUnitFaceTextPaletteCycle[(u32)o->f8c >> 3]);
             } else {
                 UiImage_SetPaletteIndex(p2, 1);
             }

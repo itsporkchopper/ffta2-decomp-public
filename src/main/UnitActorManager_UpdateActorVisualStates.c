@@ -14,7 +14,7 @@ extern s32 Map_IsTexturePaletteReloadPending(void);
 extern s32 func_02065fcc(void *n);
 extern void UnitActor_GetTilePosition(void *n, u8 *a, u8 *b);
 extern s32 func_02065d80(void *t);
-extern void func_020662ac(u8 *s, u32 a, u32 b, u32 c, u32 d);
+extern void UnitActorManager_QueueFrameSequenceAtTile(u8 *s, u32 a, u32 b, u32 c, u32 d);
 extern void UnitActor_UpdateSinglePieceDrawMode(void *n, u32 x);
 extern void UnitActor_QueueCurrentAnimation(void *s, void *n);
 
@@ -148,7 +148,7 @@ body:
                 if (!(actor->actorFlags & 4)) {
                     actor->actorFlags |= 4;
                     UnitActor_GetTilePosition(actor, &a, &b);
-                    func_020662ac(self + 0x228 + 0x2400, a, b, func_02065d80(UnitActor_GetUnit(actor)) != 0, 1);
+                    UnitActorManager_QueueFrameSequenceAtTile(self + 0x228 + 0x2400, a, b, func_02065d80(UnitActor_GetUnit(actor)) != 0, 1);
                     actor->d2 = 0;
                     actor->d4 = 0;
                     actor->d6 = 0;
@@ -157,7 +157,7 @@ body:
             } else if (actor->actorFlags & 4) {
                 actor->actorFlags &= ~4;
                 UnitActor_GetTilePosition(actor, &c, &d);
-                func_020662ac(self + 0x228 + 0x2400, c, d, func_02065d80(UnitActor_GetUnit(actor)) != 0, 0);
+                UnitActorManager_QueueFrameSequenceAtTile(self + 0x228 + 0x2400, c, d, func_02065d80(UnitActor_GetUnit(actor)) != 0, 0);
                 actor->d2 = 0;
                 actor->d4 = 0;
                 actor->d6 = 0;

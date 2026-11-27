@@ -19,7 +19,7 @@ extern u32 BattleMapObject_GetTileData(u32);
 extern u32 BattleCalc_CallFunction(void *, s32, u32, const void *, ...);
 extern void MI_CpuCopy8(void *, void *, u32);
 extern u32 func_020623ec(u32);
-extern void func_020fb060(E *, u32, u32, DD *);
+extern void BattleMapObject_RunTileInteractionEffect(E *, u32, u32, DD *);
 extern void *BattleMapObject_UnlinkEntry(u32, u32);
 extern void BattleMapObject_TryClearTileData(void *);
 extern void BattleMapObject_ReindexGroupEntries(u32);
@@ -164,7 +164,7 @@ jc:
     i = 0;
     goto c3;
 b3:
-    func_020fb060(&w[i], u1, u2, d);
+    BattleMapObject_RunTileInteractionEffect(&w[i], u1, u2, d);
     BattleMapObject_TryClearTileData(BattleMapObject_UnlinkEntry(A, w[i].q));
     BattleMapObject_ReindexGroupEntries(2);
     BattleMapObject_ReindexGroupEntries(1);

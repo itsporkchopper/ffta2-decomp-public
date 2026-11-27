@@ -45,7 +45,7 @@ extern u32 data_0211db74;
 extern D data_02128340;
 extern Cnt *gEfxCurrentInstance;
 extern u8 *Battle_GetContext(void);
-extern s32 func_02029d7c(s32);
+extern s32 Efx_GetAttachmentBattleSlot(s32);
 extern s32 func_02029dd8(s32);
 extern s32 Unit_GetByBattleSlot(s32);
 extern void *UnitActor_FindByUnit(u8 *, s32);
@@ -134,7 +134,7 @@ void func_020d29d4(S *self)
         d = 0;
         goto fin;
     case 1:
-        o = OBJ(func_02029d7c, (s8)SEL(self));
+        o = OBJ(Efx_GetAttachmentBattleSlot, (s8)SEL(self));
         if (o == 0) goto fin;
         e = BattleEffect_FindActorPaletteRecord(self, o);
         if (e == 0) goto fin;
@@ -157,7 +157,7 @@ void func_020d29d4(S *self)
         goto fin;
     case 3:
         {
-            s32 a = func_02029d7c((s8)SEL(self));
+            s32 a = Efx_GetAttachmentBattleSlot((s8)SEL(self));
             s32 b = func_02029dd8((s8)SEL(self));
             a = Unit_GetByBattleSlot(a);
             b = Unit_GetByBattleSlot(b);
@@ -182,7 +182,7 @@ void func_020d29d4(S *self)
         BLK_TAIL(e, f)
         goto fin;
     case 4:
-        tgt = OBJ(func_02029d7c, (s8)SEL(self));
+        tgt = OBJ(Efx_GetAttachmentBattleSlot, (s8)SEL(self));
         it = *(N **)(g + 0xc000 + 0x358);
         idx = 0;
         goto c4;
@@ -242,7 +242,7 @@ void func_020d29d4(S *self)
         d = 0;
         goto fin;
     case 6:
-        o = OBJ(func_02029d7c, (s8)SEL(self));
+        o = OBJ(Efx_GetAttachmentBattleSlot, (s8)SEL(self));
         if (o == 0) goto fin;
         e = BattleEffect_FindActorPaletteRecord(self, o);
         if (e == 0) goto fin;
@@ -269,7 +269,7 @@ void func_020d29d4(S *self)
         d = 0;
         goto fin;
     case 7:
-        t = OBJ(func_02029d7c, (s8)SEL(self));
+        t = OBJ(Efx_GetAttachmentBattleSlot, (s8)SEL(self));
         it = *(N **)(g + 0xc000 + 0x358);
         i = 0;
         goto c7;

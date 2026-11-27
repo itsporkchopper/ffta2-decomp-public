@@ -20,7 +20,7 @@ extern u32 BattleMapObject_IsTileAuxPlaybackAllowed(u32 *);
 extern s32 Dir_FromDelta(s32, s32);
 extern s32 func_0209877c(s32, s32);
 extern s32 UnitActor_GetUnit(s32);
-extern s32 func_02071c1c(s32, s32, s32, s32);
+extern s32 Battle_GetAbilityTargetResultClass(s32, s32, s32, s32);
 extern s32 func_02045c74(s32, s32, s32);
 extern s32 func_020454e0(s32);
 extern s32 func_02046f7c(s32);
@@ -96,7 +96,7 @@ lb:
             s32 t;
             if (ent == 0) t = 0;
             else t = UnitActor_GetUnit(ent);
-            r7 = func_02071c1c(a, d, b, t);
+            r7 = Battle_GetAbilityTargetResultClass(a, d, b, t);
             s24 = (u8)(s24 + 1);
             if (s24 >= 8) {
                 (*((Hd *)a)->p->f)(1);
@@ -149,7 +149,7 @@ lc:
             idx = r7;
             goto c2;
         b2:
-            r7 = func_02071c1c(a, d, b, tabA[idx]);
+            r7 = Battle_GetAbilityTargetResultClass(a, d, b, tabA[idx]);
             if (r7 != 0) goto end;
             idx++;
         c2:

@@ -12,8 +12,8 @@ typedef struct {
     Ent *fec;
 } S;
 typedef struct { u8 p0[0x10]; u8 off; u8 n; } D;
-extern s32 func_0208afa0(void *);
-extern void func_0208b840(void *);
+extern s32 Map_FindResourceSectionType(void *);
+extern void Map_SortLayerQuadsAndRemapAnimations(void *);
 extern void MI_CpuFill8(void *, s32, s32);
 extern void *Mem_AllocFromHeap(s32, s32, s32, s32);
 #pragma opt_strength_reduction off
@@ -30,7 +30,7 @@ void Map_InitializeResourceSectionsAndAnimations(S *s0, D *d0)
     p = (u8 *)d + d->off;
     goto c1;
 b1:
-    switch (func_0208afa0(p)) {
+    switch (Map_FindResourceSectionType(p)) {
     case 0: s->tab[0] = p; break;
     case 1: s->tab[1] = p; break;
     case 2: s->tab[2] = p; break;
@@ -43,7 +43,7 @@ b1:
     p += *(u32 *)(p + 4);
 c1:
     if (i < d->n) goto b1;
-    func_0208b840(s);
+    Map_SortLayerQuadsAndRemapAnimations(s);
     s->h3e = 0x400;
     i = 0;
     s->h42 = i;

@@ -18,7 +18,7 @@ typedef struct {
 
 extern s32 SpriteAnim_IsDrawable(A *a);
 extern s32 SpriteAnim_DispatchPositionUpdate(A *a, u32 b, u32 c);
-extern s32 func_02040740(u32 v);
+extern s32 SpriteAnim_ResourceDisablesDirectionFlips(u32 v);
 extern u32 SpriteAnimLayer_Draw(E *x, u32 a, u32 b, V *v, u32 flags, u32 f44, u32 f3e, s32 f38, s32 f39,
                          u32 f30, u32 f34, u32 f3c, u32 r9, u16 *p, s32 lr, u32 ip);
 
@@ -57,7 +57,7 @@ qbody:
     if ((t & 1) == 0) goto qnext;
     drawFlags = (drawFlags ^ (t & 0xe00006)) & ~0x2000000;
     drawFlags |= t & 0x2000000;
-    if (func_02040740(anim->resourceId) != 0) {
+    if (SpriteAnim_ResourceDisablesDirectionFlips(anim->resourceId) != 0) {
         drawFlags &= ~6;
     }
     i = 0;

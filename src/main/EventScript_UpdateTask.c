@@ -23,7 +23,7 @@ extern const char data_0211ce94[];
 
 extern s32 EventScript_RunUntilYield(T *);
 extern void EventScript_DestroyTask(s32);
-extern s32 func_020917cc(void);
+extern s32 EventScript_GetOverlayLoadHandshakeState(void);
 extern s32 EventScript_IsThreadRunning(u32);
 extern s32 EventAudio_GetPlayer(u32);
 extern s32 SndPlayer_FinishArchiveLoad(s32);
@@ -35,7 +35,7 @@ extern s32 AudioStream_GetVolumePercent(void);
 extern s32 Sound_FinishCommonBankLoads(s32);
 extern s32 func_020cad54(void);
 extern s32 func_02089508(void);
-extern void func_0209475c(void);
+extern void Unit_SaveAllBattleSlotDirections(void);
 extern void MapCursor_SetSuspended(s32);
 extern void MapCursor_GetTilePosition(s16 *, s32, s16 *);
 extern void EventScript_SetSavedCursorTilePosition(u8, u8);
@@ -92,7 +92,7 @@ void EventScript_UpdateTask(A *a)
         t->fd = r;
         return;
     case 24:
-        if (func_020917cc() == 2) t->fd = 1;
+        if (EventScript_GetOverlayLoadHandshakeState() == 2) t->fd = 1;
         return;
     case 17:
         if (EventScript_IsThreadRunning(t->fc) == 0) t->fd = 1;
@@ -170,7 +170,7 @@ void EventScript_UpdateTask(A *a)
     case 35:
         switch (func_02089508()) {
         case 0:
-            func_0209475c();
+            Unit_SaveAllBattleSlotDirections();
             MapCursor_SetSuspended(1);
             t->fd = 1;
             return;

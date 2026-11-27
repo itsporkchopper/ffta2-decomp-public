@@ -21,7 +21,7 @@ extern u32 data_0211e7f0;
 extern u8 data_0211e824[];
 extern u8 data_0211b72c[];
 extern u32 data_0212f280;
-extern s32 func_020917cc(void);
+extern s32 EventScript_GetOverlayLoadHandshakeState(void);
 extern void Overlay_LoadSlot(u32);
 extern u32 UiLayout_Load(void *, u32);
 extern s32 MsgGroup_GetLoadState(u32);
@@ -66,7 +66,7 @@ void func_02106558(S *self)
     u32 v;
     switch (self->f8) {
     case 0:
-        if (func_020917cc() != 1) return;
+        if (EventScript_GetOverlayLoadHandshakeState() != 1) return;
         Overlay_LoadSlot(data_0211e7f0);
         data_0212f280 = UiLayout_Load(data_0211e824, 2);
         if (MsgGroup_GetLoadState(0x11) == 0) Msg_LoadGroup(6, 0x11, 1);

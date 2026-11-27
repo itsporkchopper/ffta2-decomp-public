@@ -13,7 +13,7 @@ typedef struct {
     u8 b85;
 } O;
 
-extern T data_0211af78[];
+extern T gUiWindowUnitFaceTextVariantElementIds[];
 
 extern void *UiElement_FindById(void *p, s32 v);
 extern void UiText_Clear(void *p);
@@ -26,7 +26,7 @@ void UiWindow_ClearFaceAndText(O *o)
     if (o == 0) {
         return;
     }
-    t = &data_0211af78[o->b85];
+    t = &gUiWindowUnitFaceTextVariantElementIds[o->b85];
     UiText_Clear(UiElement_FindById(o->f24, t->h30));
     UiWindow_ClearUnitFaceTexture(o);
     o->f80 = 0;

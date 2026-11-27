@@ -33,7 +33,7 @@ extern void UiText_SetColor(W *w, u32 a);
 extern u32 Inventory_GetOwnedCount(u32 a);
 extern u32 ItemMenu_GetSellPrice(u32 a);
 extern void UiNumber_SetValue(u32 h, u32 a, u32 b);
-extern Q *func_020cb444(u32 a);
+extern Q *SystemData_GetExtendedItemRecord(u32 a);
 extern u32 ItemIcon_CopyTextureAndGetPaletteIndex(u32 a, u32 b);
 extern void UiImage_QueueTextureUpload(u32 h, u32 a, u32 b, u32 c);
 extern void UiImage_SetPaletteIndex(u32 h, u32 a);
@@ -88,7 +88,7 @@ u32 Shop_DrawSellItemRow(O *o, u32 r1, u32 r2, s32 idx)
     UiElement_SetVisibleWithChildren(o->ha4, 1);
     UiNumber_SetValue(o->ha8, 0, u);
     UiNumber_SetValue(o->ha4, 0, t);
-    switch (func_020cb444(v)->b5) {
+    switch (SystemData_GetExtendedItemRecord(v)->b5) {
     case 0:
     case 1:
     case 2:

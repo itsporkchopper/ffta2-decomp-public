@@ -72,8 +72,8 @@ typedef struct { s32 x0, y0, x1, y1; } Rc;
 
 extern const L gItemSelectCategoryPanelTransitionPreset;
 extern const u8 data_0211b828[];
-extern const u8 data_0211b82a[];
-extern const u8 data_0211b82c[];
+extern const u8 gItemSelectFirstSelectedTabElementId[];
+extern const u8 gItemSelectCategoryTabElementIdTail[];
 
 extern Z *UiElements_BuildFromLayout(void *a, void *b, s32 c, void *d);
 extern E *UiElement_FindById(void *p, u32 id);
@@ -140,7 +140,7 @@ b2:
             rows = ((volatile A *)a)->f4;
             off = (i + n) * 6;
             v = ((Row *)rows)[i].b4;
-            tid = *(const volatile u16 *)(data_0211b82a + off);
+            tid = *(const volatile u16 *)(gItemSelectFirstSelectedTabElementId + off);
             cb[i] = v;
             { u32 k = 0x34; id = (u8)(k + (v - 1) * 2); }
             e = UiElement_FindById(o->f24, tid);
@@ -153,7 +153,7 @@ b2:
                 rc.y1 = rc.y0 + zz->h12;
             }
             HitRects_Add(o->f84, &rc, 4);
-            UiImage_SetTextureRectIndex(UiElement_FindById(o->f24, *(const u16 *)(data_0211b82c + off)), (u8)(id + 1));
+            UiImage_SetTextureRectIndex(UiElement_FindById(o->f24, *(const u16 *)(gItemSelectCategoryTabElementIdTail + off)), (u8)(id + 1));
             i++;
         }
 c2:

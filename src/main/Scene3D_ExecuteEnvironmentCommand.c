@@ -50,11 +50,11 @@ typedef struct S {
 } S;
 
 extern const char gWeatherDstFileNameFmt[];
-extern u32 func_020d3bf4(void *rd, Cmd *c);
-extern Ee *func_020d3d74(S *s, u32 id);
-extern Ec *func_020d3dac(S *s, u32 id);
-extern Ec *func_020d3de4(S *s, u8 id);
-extern Er *func_020d3ed4(S *s, Ee *e);
+extern u32 Scene3D_ReadEnvironmentCommand(void *rd, Cmd *c);
+extern Ee *Scene3D_FindEnvironmentElement(S *s, u32 id);
+extern Ec *Scene3D_FindEnvironmentBoundsGroup(S *s, u32 id);
+extern Ec *Scene3D_AllocateEnvironmentBoundsGroup(S *s, u8 id);
+extern Er *Scene3D_GetOrAllocateEnvironmentMotionState(S *s, Ee *e);
 extern Er *Map_QueueBackgroundReadByName(u8 *buf);
 extern void OS_SPrintf(u8 *, const char *, u32);
 extern void *Mem_AllocFromHeap(s32, s32, s32, s32);
@@ -74,13 +74,13 @@ u32 Scene3D_ExecuteEnvironmentCommand(S *s, void *rd)
     u8 n;
     s32 j;
 
-    if (func_020d3bf4(rd, &c) != 0) {
+    if (Scene3D_ReadEnvironmentCommand(rd, &c) != 0) {
         return 1;
     }
     switch (c.t) {
     case 5: case 6: case 7: case 8: case 9:
     case 10: case 11: case 12: case 13:
-        e = func_020d3d74(s, c.b1);
+        e = Scene3D_FindEnvironmentElement(s, c.b1);
         if (e == 0) {
             return 0;
         }
@@ -146,12 +146,12 @@ u32 Scene3D_ExecuteEnvironmentCommand(S *s, void *rd)
         if (s->f3a >= s->f3b) {
             break;
         }
-        if (func_020d3d74(s, c.b1) != 0) {
+        if (Scene3D_FindEnvironmentElement(s, c.b1) != 0) {
             break;
         }
-        ec = func_020d3dac(s, ((u8 *)c.h)[1]);
+        ec = Scene3D_FindEnvironmentBoundsGroup(s, ((u8 *)c.h)[1]);
         if (ec == 0) {
-            ec = func_020d3de4(s, ((u8 *)c.h)[1]);
+            ec = Scene3D_AllocateEnvironmentBoundsGroup(s, ((u8 *)c.h)[1]);
             if (ec == 0) {
                 break;
             }
@@ -239,7 +239,7 @@ u32 Scene3D_ExecuteEnvironmentCommand(S *s, void *rd)
         e->h26 = c.h[1];
         break;
     case 11:
-        r = func_020d3ed4(s, e);
+        r = Scene3D_GetOrAllocateEnvironmentMotionState(s, e);
         if (r == 0) {
             break;
         }
@@ -253,7 +253,7 @@ u32 Scene3D_ExecuteEnvironmentCommand(S *s, void *rd)
         e->p28 = r;
         break;
     case 12:
-        r = func_020d3ed4(s, e);
+        r = Scene3D_GetOrAllocateEnvironmentMotionState(s, e);
         if (r == 0) {
             break;
         }
@@ -272,7 +272,7 @@ u32 Scene3D_ExecuteEnvironmentCommand(S *s, void *rd)
         e->p28 = r;
         break;
     case 13:
-        r = func_020d3ed4(s, e);
+        r = Scene3D_GetOrAllocateEnvironmentMotionState(s, e);
         if (r == 0) {
             break;
         }
@@ -290,9 +290,9 @@ u32 Scene3D_ExecuteEnvironmentCommand(S *s, void *rd)
         e->p28 = r;
         break;
     case 14:
-        ec = func_020d3dac(s, c.b1);
+        ec = Scene3D_FindEnvironmentBoundsGroup(s, c.b1);
         if (ec == 0) {
-            ec = func_020d3de4(s, c.b1);
+            ec = Scene3D_AllocateEnvironmentBoundsGroup(s, c.b1);
             if (ec == 0) {
                 break;
             }

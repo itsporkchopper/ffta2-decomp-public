@@ -50,7 +50,7 @@ typedef struct { u32 a; ShopSellRuntimeAccess *sellRuntime; } ShopSellGlobalAcce
 
 extern ShopSellGlobalAccess gShop;
 extern ShopSellListTransitionConfig gShopSellItemListTransitions;
-extern u8 data_0211e1ec[];
+extern u8 gItemIconTextureNameStorage[];
 
 extern u32 ItemMenu_GetSharedLayoutResource(void);
 extern ShopSellLayoutRectAccess *UiElements_BuildFromLayout(void *, u32, u32, void *);
@@ -149,7 +149,7 @@ s32 Shop_HandleSellItemListMessage(ShopSellListWindowAccess *window, u32 *messag
         rowIndex++;
     c1:
         if (rowIndex < window->visibleRowCount) goto b1;
-        window->rowIconTexture = ItemIcon_CreateTextureStrip(data_0211e1ec, window->visibleRowCount, 3);
+        window->rowIconTexture = ItemIcon_CreateTextureStrip(gItemIconTextureNameStorage, window->visibleRowCount, 3);
         UiImage_SetTexture(window->iconImage, window->rowIconTexture);
         UiList_InitHitRects(window->list, window->subd0, 0xffff, 0);
         if (window->list != 0) {

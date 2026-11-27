@@ -24,7 +24,7 @@ typedef struct {
 typedef struct { s32 id[3]; } Ids;
 typedef struct { s32 f0; s32 f4; void *f8; } Cfg;
 
-extern const Ids data_0211afdc;
+extern const Ids gUiWindowChildRequestConstructors;
 extern void MI_CpuFill8(void *, s32, s32);
 extern s32 UiObj_CallHandler(s32, Cfg *);
 extern void UiSequence_SetCommands(O *, Cmd *, s32);
@@ -33,7 +33,7 @@ extern void UiObj_ShowTree(O *);
 
 void UiWindow_BuildChildRequestSequence(O *o, u8 *tbl)
 {
-    Ids ids = data_0211afdc;
+    Ids ids = gUiWindowChildRequestConstructors;
     Cfg cfg;
     s32 fl[3];
     u16 h;

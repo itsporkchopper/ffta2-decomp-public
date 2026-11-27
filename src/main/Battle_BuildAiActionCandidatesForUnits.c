@@ -50,7 +50,7 @@ extern u32 _u32_div_f(u32 numerator, u32 denominator);
 extern s32 func_02046f5c(u32 id);
 extern void func_02070564(void *buf, u32 n, s16 *x, s16 *y);
 extern s32 func_02046ec4(u32 id);
-extern s32 func_020ca254(A *a, u32 o, u32 x, u32 y, u32 id);
+extern s32 Battle_TestAiAbilityTargetPositions(A *a, u32 o, u32 x, u32 y, u32 id);
 extern u32 Battle_GetAiAbilityEvaluationFlags(A *a);
 extern s32 func_02046e88(u32 id);
 extern s16 List_Count(Ent *h);
@@ -249,7 +249,7 @@ bnd:
     if (a->f0 != o && func_02046ec4(en->f24) != 0) {
         u32 xx = Unit_GetBattleSlotProperty(o, 0x2e);
         u32 yy = Unit_GetBattleSlotProperty(o, 0x2f);
-        if (func_020ca254(a, o, (u8)xx, (u8)yy, en->f24) == 0) en->f20 |= 0x40;
+        if (Battle_TestAiAbilityTargetPositions(a, o, (u8)xx, (u8)yy, en->f24) == 0) en->f20 |= 0x40;
     }
     l->head = List_Prepend(l->head, en);
 inc:

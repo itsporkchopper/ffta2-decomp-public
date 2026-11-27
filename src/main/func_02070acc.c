@@ -9,7 +9,7 @@ extern u32 Unit_GetProperty(u32 a, u32 b);
 extern u32 Unit_GetNthWeapon(u32 a, u32 b);
 extern s32 func_02047104(u32 a);
 extern s32 func_02045c74(u32 a, u32 b, u32 c);
-extern u32 func_020967dc(u32 a);
+extern u32 EventScript_ResolvePlacementTemplateIndex(u32 a);
 extern u32 AbilityData_GetRecord(u32 a);
 extern s32 func_02063d78(u32 a, u32 b, u32 c, u32 d, s32 e, s32 f, u32 g, void *h);
 extern s32 Unit_TestFlagSafe(u32 w, u32 v);
@@ -145,7 +145,7 @@ s32 func_02070acc(u8 *a, B *b)
     }
     if (chk(b->o2)) return 0;
     if (func_02047104(b->id) != 0) {
-        if (func_020967dc(0x7f) == 0xff) return 0;
+        if (EventScript_ResolvePlacementTemplateIndex(0x7f) == 0xff) return 0;
     }
     v40p = AbilityData_GetRecord(b->id);
     v74 = 0;

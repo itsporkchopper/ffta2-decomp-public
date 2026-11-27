@@ -18,7 +18,7 @@ typedef struct { u8 x, y; } P;
 extern void func_02090140(u8 *w, u8 *h);
 extern s32 Map_GetTileInfo(void *out, s32 x, s32 y);
 extern void *Unit_GetBattleSlotProperty(u32 h, s32 k);
-extern s32 func_020428e0(void *p, void *buf);
+extern s32 Map_GetTileHeightForMovementProfile(void *p, void *buf);
 extern s32 func_020428b4(void *buf);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern BOOL func_02044344(S *s, s16 x, s16 y);
@@ -35,7 +35,7 @@ s32 func_020444c0(P *out, s32 h, s32 range, s32 lim, s16 x, s16 y, u32 fa, u32 f
     s32 k;
     func_02090140(&ww, &hh);
     if (Map_GetTileInfo(buf, x, y) == 0) return cnt;
-    if (h != 0) v = func_020428e0(Unit_GetBattleSlotProperty(h, 0x45), buf);
+    if (h != 0) v = Map_GetTileHeightForMovementProfile(Unit_GetBattleSlotProperty(h, 0x45), buf);
     else v = func_020428b4(buf);
     MI_CpuFill8(&s, 0, 0x10);
     s.h = h;

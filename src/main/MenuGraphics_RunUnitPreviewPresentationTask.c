@@ -2,7 +2,7 @@
 typedef struct { u16 f0; u16 f2; u16 f4; u8 f6; u8 f7; u32 f8; u8 fc; u8 fd; u8 fe[2]; u32 f10; u32 f14; u32 f18; u16 f1c; u8 pad[0x28 - 0x1e]; } S;
 typedef struct { u8 pad[0xc]; void (*f0c)(s32); } Ctx;
 extern struct { u32 pad[3]; u32 fc; } data_0211d2ac;
-extern u8 data_0211d2b4, data_0211d2b8;
+extern u8 gMenuGraphicsUpperLabelTextObjectId, gMenuGraphicsMessageLineTextObjectId;
 extern u8 data_0211d2a0;
 extern u8 data_02130dc8;
 extern struct { u8 pad[0x864]; u32 f0 : 1; u32 f1 : 1; u32 f2 : 1; u32 f3 : 1; u32 f4 : 1; u32 f5 : 1; u32 f6 : 1; u32 f7 : 1; u32 f8 : 1; } data_02130510;
@@ -28,9 +28,9 @@ extern s32 MenuGraphics_PollTilemapTransfer(u32 *);
 extern s32 MenuGraphics_PollPaletteTransfer(u32 *);
 extern u32 EventAudio_GetLoadedSoundEffectPlayer(void);
 extern void SndPlayer_Start(u32, u32);
-extern void func_020af750(void *);
-extern void func_020af508(void *);
-extern void func_020af5f4(void *);
+extern void MenuGraphics_DestroySubDisplayMessageTextIfValid(void *);
+extern void MenuGraphics_DestroyUpperSubDisplayTextIfValid(void *);
+extern void MenuGraphics_DestroyLowerSubDisplayTextIfValid(void *);
 extern u32 G2S_GetBG2ScrPtr(void);
 extern u32 G2S_GetBG0ScrPtr(void);
 extern void MenuGraphics_ReleaseSubBgTilemap(u32 *, u32, u32);
@@ -136,9 +136,9 @@ step:
     c->f0c(1);
     goto loop;
 after:
-    func_020af750(&data_0211d2b8);
-    func_020af508(&data_0211d2b4);
-    func_020af5f4(&data_0211d2a0 + 0xc);
+    MenuGraphics_DestroySubDisplayMessageTextIfValid(&gMenuGraphicsMessageLineTextObjectId);
+    MenuGraphics_DestroyUpperSubDisplayTextIfValid(&gMenuGraphicsUpperLabelTextObjectId);
+    MenuGraphics_DestroyLowerSubDisplayTextIfValid(&data_0211d2a0 + 0xc);
     MI_CpuFill8(&D, 0, 0x28);
     D.f18 = 1;
     D.f10 = 0;
@@ -188,7 +188,7 @@ b3:
 c3:
     if (j < 6) goto b3;
     MenuGraphics_RunMirroredUnitPreviewSequence(c);
-    func_020af750(&h);
+    MenuGraphics_DestroySubDisplayMessageTextIfValid(&h);
     MenuGraphics_ReleaseSubObjPalette(&data_02130dc8, 0);
     MenuGraphics_ReleaseSubBgTilemap(B, 0, 0);
     data_02130510.f8 = 0;

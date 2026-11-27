@@ -52,7 +52,7 @@ typedef struct {
 } ItemMenuListStateAccess;
 extern struct { u32 f0; u32 layoutResource; ItemMenuListStateAccess *listState; } data_02132410;
 extern const UiTransitionHalfwordPair gItemMenuItemListTransitionStorage[4];
-extern u8 data_0211e1ec[];
+extern u8 gItemIconTextureNameStorage[];
 extern UiLayoutBoundsAccess *UiElements_BuildFromLayout(void *a, u32 b, s32 c, void *d);
 extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
 extern UiListElementAccess *UiElement_FindById(void *a, s32 id);
@@ -130,7 +130,7 @@ s32 ItemMenu_HandleItemListEvent(ItemMenuListPanelAccess *panel, s32 *message)
         i++;
         lc1:
         if (i < panel->visibleRowCount) goto lb1;
-        panel->rowTextureResource = ItemIcon_CreateTextureStrip(data_0211e1ec, panel->visibleRowCount, 3);
+        panel->rowTextureResource = ItemIcon_CreateTextureStrip(gItemIconTextureNameStorage, panel->visibleRowCount, 3);
         UiImage_SetTexture(panel->iconElement, panel->rowTextureResource);
         transitions = *(UiTransitionConfigCopy *)gItemMenuItemListTransitionStorage;
         UiObj_ConfigureTransitions(panel, transitions.pairs);

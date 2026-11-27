@@ -55,15 +55,15 @@ extern G data_021318ec;
 extern u8 data_02131b4c[];
 /* Declared sizes matter: mwccarm treats accesses in the upper half of a
    sized object as possibly aliased, which sets the ROM's load/store order. */
-extern s32 data_0211e2d4[2];
+extern s32 gMenuGraphicsSubScreenHeadingTextObjectId[2];
 extern u8 data_021319b4[];
 extern u8 data_02131b0c[];
 extern s16 data_02131aa0[54];
 extern T data_021319bc;
 extern C data_02131a30;
-extern u8 data_0211e2e0[];
-extern u8 data_0211e2dc[];
-extern u8 data_0211e2d8[];
+extern u8 gMenuGraphicsSubScreenVariableMessageTextObjectId[];
+extern u8 gMenuGraphicsSubScreenCombinedMessageTextObjectId[];
+extern u8 gMenuGraphicsSubScreenEncodedValueTextObjectId[];
 
 extern u8 *func_020bd270(void);
 extern void MI_CpuFill8(void *p, s32 v, u32 n);
@@ -82,19 +82,19 @@ extern void MenuGraphics_DrawSubSprites(s32 a, void *b, s32 c, s32 d, s32 e, s32
 extern void MenuGraphics_DrawSubDecimalDigits(u32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
 extern s32 UnitRoster_CountUnits(void);
 extern s32 func_020f638c(void);
-extern s32 func_020e8900(s32 a);
+extern s32 Auction_GetEffectiveAssignmentCode(s32 a);
 extern s32 func_020f6290(void);
 extern s32 func_020f61ec(void);
 extern s32 MsgGroup_GetLoadState(s32 a);
 extern void Obj_DestroyById(void *p);
-extern s32 func_020ef40c(void);
-extern s32 func_020ef450(void);
-extern s32 func_020ef41c(void);
+extern s32 SaveData_GetCalendarDayIndex(void);
+extern s32 SaveData_GetCalendarMonth(void);
+extern s32 SaveData_GetCalendarDayOfMonth(void);
 extern void Text_Concat(void *a, void *b, s32 c);
 extern s32 SaveData_GetByteVariable(s32 a);
 extern u8 *SaveData_GetMainBlock(void);
-extern s32 func_020ef500(s32 a);
-extern s32 func_020ef4c8(s32 a, s32 b);
+extern s32 SaveData_GetNextCalendarMonth(s32 a);
+extern s32 SaveData_GetDaysUntilCalendarDate(s32 a, s32 b);
 extern void Text_FormatEncodedValue(void *a, void *b);
 extern s32 G2S_GetBG0ScrPtr(void);
 extern void MenuGraphics_ApplySubBgTilemapVariant(void *o, s32 f);
@@ -131,10 +131,10 @@ b1:
     i++;
 c1:
     if ((u32)i < 4) goto b1;
-    data_0211e2d4[0] = -1;
-    data_0211e2d4[3] = -1;
-    data_0211e2d4[2] = -1;
-    data_0211e2d4[1] = -1;
+    gMenuGraphicsSubScreenHeadingTextObjectId[0] = -1;
+    gMenuGraphicsSubScreenHeadingTextObjectId[3] = -1;
+    gMenuGraphicsSubScreenHeadingTextObjectId[2] = -1;
+    gMenuGraphicsSubScreenHeadingTextObjectId[1] = -1;
     data_021318ec.b0 = 0xf1;
     MI_CpuFill8(data_021319b4, 0, 5);
     if (data_021318ec.f4 != 0) {
@@ -158,7 +158,7 @@ c1:
     } else {
         Text_Copy(q.f8, Msg_GetString(0x23c2, 0, 0));
     }
-    data_0211e2d4[0] = Obj_CreateTileText(&q);
+    gMenuGraphicsSubScreenHeadingTextObjectId[0] = Obj_CreateTileText(&q);
     if (Scene_GetCurrentId() == 4) {
         goto wc;
     wb:
@@ -270,7 +270,7 @@ c1:
             i = 1;
             goto c4;
         b4:
-            if (func_020e8900(i) == 0x20) m++;
+            if (Auction_GetEffectiveAssignmentCode(i) == 0x20) m++;
             i++;
         c4:
             if ((u32)i < 0x14) goto b4;
@@ -296,16 +296,16 @@ c1:
             wc2:
                 if (MsgGroup_GetLoadState(7) != 2) goto wb2;
                 Text_Copy(q.f8, Msg_GetString((u16)(n + 0x358 + 0x1800), 0, 0));
-                if (data_0211e2d4[3] != -1) Obj_DestroyById(data_0211e2e0);
-                data_0211e2d4[3] = Obj_CreateTileText(&q);
+                if (gMenuGraphicsSubScreenHeadingTextObjectId[3] != -1) Obj_DestroyById(gMenuGraphicsSubScreenVariableMessageTextObjectId);
+                gMenuGraphicsSubScreenHeadingTextObjectId[3] = Obj_CreateTileText(&q);
                 cnt = n;
             } else if (n == 0) {
-                if (data_0211e2d4[3] != -1) Obj_DestroyById(data_0211e2e0);
+                if (gMenuGraphicsSubScreenHeadingTextObjectId[3] != -1) Obj_DestroyById(gMenuGraphicsSubScreenVariableMessageTextObjectId);
             }
-            if (data_021318ec.b0 != func_020ef40c()) {
-                n = func_020ef450();
-                w.x14 = func_020ef41c();
-                data_021318ec.b0 = func_020ef40c();
+            if (data_021318ec.b0 != SaveData_GetCalendarDayIndex()) {
+                n = SaveData_GetCalendarMonth();
+                w.x14 = SaveData_GetCalendarDayOfMonth();
+                data_021318ec.b0 = SaveData_GetCalendarDayIndex();
                 MI_CpuFill8(&q, 0, 0x28);
                 q.f18 = 1;
                 q.f10 = 0;
@@ -316,8 +316,8 @@ c1:
                 Text_Concat(buf, buf, Msg_GetString((u16)(n + 0x328 + 0x2000), 0, 0));
                 q.f1c = n + 0x328 + 0x2000;
                 q.f8 = buf;
-                if (data_0211e2d4[2] != -1) Obj_DestroyById(data_0211e2dc);
-                data_0211e2d4[2] = Obj_CreateTileText(&q);
+                if (gMenuGraphicsSubScreenHeadingTextObjectId[2] != -1) Obj_DestroyById(gMenuGraphicsSubScreenCombinedMessageTextObjectId);
+                gMenuGraphicsSubScreenHeadingTextObjectId[2] = Obj_CreateTileText(&q);
                 k = SaveData_GetByteVariable(0xc3);
                 if (k != 0) {
                     MI_CpuFill8(&q, 0, 0x28);
@@ -326,23 +326,23 @@ c1:
                     if ((((u32)(SaveData_GetMainBlock() + 0x2000)[0xa8d] << 28) >> 31) == 1) {
                         q.a = P[0x64 / 2];
                         q.b = P[0x66 / 2];
-                        w.x14 = func_020ef4c8(func_020ef500(k), 1);
+                        w.x14 = SaveData_GetDaysUntilCalendarDate(SaveData_GetNextCalendarMonth(k), 1);
                         v = 0;
                         if (w.x14 == 0) {
                             q.a = P[0x60 / 2];
                             q.b = P[0x62 / 2];
-                            w.x14 = func_020ef4c8(k, 1);
+                            w.x14 = SaveData_GetDaysUntilCalendarDate(k, 1);
                             v = 1;
                         }
                     } else {
                         q.a = P[0x60 / 2];
                         q.b = P[0x62 / 2];
-                        w.x14 = func_020ef4c8(k, 1);
+                        w.x14 = SaveData_GetDaysUntilCalendarDate(k, 1);
                         v = 1;
                         if (w.x14 == 0) {
                             q.a = P[0x64 / 2];
                             q.b = P[0x66 / 2];
-                            w.x14 = func_020ef4c8(func_020ef500(k), v);
+                            w.x14 = SaveData_GetDaysUntilCalendarDate(SaveData_GetNextCalendarMonth(k), v);
                             v = 0;
                         }
                     }
@@ -354,14 +354,14 @@ c1:
                     Text_FormatEncodedValue(buf, &r);
                     {
                         u8 *bp = buf;
-                        s32 h = data_0211e2d4[1];
+                        s32 h = gMenuGraphicsSubScreenHeadingTextObjectId[1];
                         q.f8 = bp;
-                        if (h != -1) Obj_DestroyById(data_0211e2d8);
+                        if (h != -1) Obj_DestroyById(gMenuGraphicsSubScreenEncodedValueTextObjectId);
                     }
-                    data_0211e2d4[1] = Obj_CreateTileText(&q);
+                    gMenuGraphicsSubScreenHeadingTextObjectId[1] = Obj_CreateTileText(&q);
                     MenuGraphics_ApplySubBgTilemapVariant(data_02131a30.f1c + G2S_GetBG0ScrPtr(), v);
                 } else {
-                    if (data_0211e2d4[1] != -1) Obj_DestroyById(data_0211e2d8);
+                    if (gMenuGraphicsSubScreenHeadingTextObjectId[1] != -1) Obj_DestroyById(gMenuGraphicsSubScreenEncodedValueTextObjectId);
                 }
             }
             data_021318ec.f8 = (s32)((u32)data_021318ec.f8 + 0x424u);

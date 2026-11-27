@@ -15,13 +15,13 @@ typedef struct {
 typedef struct { u32 pad[3]; void *fc; } G1;
 
 extern G1 gUiWindows;
-extern const u8 data_0211b044[];
+extern const u8 gUiWindowSavedCounterLoadDescriptor[];
 
 extern void *ResourceLoad_Start(const void *a, s32 b, void *c);
 extern void ResourceLoad_RequestDestroy(void *p);
 extern void UiObj_RequestDestroy(void *o);
 extern u32 Stub_ReturnZero(void *o, s32 v);
-extern s32 func_020bd420(u32 v);
+extern s32 SaveData_SetCounterAdjustmentRecordId(u32 v);
 extern void *func_020cb2cc(u32 v);
 extern void UiWindow_ApplySavedCounterAdjustment(void *p, u32 i);
 
@@ -30,11 +30,11 @@ u32 UiWindow_HandleSavedCounterAdjustmentMessage(O *o, Msg *m)
     switch (m->f0) {
     case 1:
         o->b7c = m->f4;
-        o->f80 = ResourceLoad_Start(data_0211b044, 1, o);
+        o->f80 = ResourceLoad_Start(gUiWindowSavedCounterLoadDescriptor, 1, o);
         gUiWindows.fc = o;
         break;
     case 7:
-        if (func_020bd420(o->b7c) != 0) {
+        if (SaveData_SetCounterAdjustmentRecordId(o->b7c) != 0) {
             void *p = func_020cb2cc(o->b7c);
             u8 i = 0;
             goto cond;

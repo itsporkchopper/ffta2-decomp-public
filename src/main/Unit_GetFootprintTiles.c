@@ -3,9 +3,9 @@ extern u32 Unit_GetBattleSlotProperty(void *a, s32 b);
 extern s32 func_02065d94(void *a);
 extern s32 func_02065fb4(void *a);
 extern s32 func_02065ea8(void *a);
-extern const s8 data_02119c8a[];
-extern const s8 data_02119c7a[];
-extern const s8 data_02119c94[];
+extern const s8 gUnitSixTileFootprintOffsets[];
+extern const s8 gUnitNineTileFootprintOffsets[];
+extern const s8 gUnitThreeTileFootprintOffsets[];
 
 #pragma opt_strength_reduction off
 s32 Unit_GetFootprintTiles(u8 *out, void *o, u32 x, u32 y)
@@ -23,7 +23,7 @@ s32 Unit_GetFootprintTiles(u8 *out, void *o, u32 x, u32 y)
             out[0] = x;
             out[1] = y;
             q = out + 2;
-            t = data_02119c8a;
+            t = gUnitSixTileFootprintOffsets;
             i = 0;
             goto c5;
         b5:
@@ -42,7 +42,7 @@ s32 Unit_GetFootprintTiles(u8 *out, void *o, u32 x, u32 y)
             out[0] = x;
             out[1] = y;
             q2 = out + 2;
-            t2 = data_02119c7a;
+            t2 = gUnitNineTileFootprintOffsets;
             i2 = 0;
             goto c8;
         b8:
@@ -61,7 +61,7 @@ s32 Unit_GetFootprintTiles(u8 *out, void *o, u32 x, u32 y)
             out[0] = x;
             out[1] = y;
             q3 = out + 2;
-            t3 = data_02119c94;
+            t3 = gUnitThreeTileFootprintOffsets;
             i3 = 0;
             goto c2;
         b2:

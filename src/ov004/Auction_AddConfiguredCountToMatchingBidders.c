@@ -3,7 +3,7 @@
 
 extern u8 gAuction[];
 extern s8 data_021318a6;
-extern s32 func_020e8900(s32);
+extern s32 Auction_GetEffectiveAssignmentCode(s32);
 extern s32 func_020e8b6c(void);
 
 static inline u32 getadd(void)
@@ -14,7 +14,7 @@ static inline u32 getadd(void)
 void Auction_AddConfiguredCountToMatchingBidders(void)
 {
     u32 add = getadd();
-    s32 v = func_020e8900(data_021318a6);
+    s32 v = Auction_GetEffectiveAssignmentCode(data_021318a6);
     s32 i = 0;
     goto c;
 b:

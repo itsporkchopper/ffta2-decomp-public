@@ -76,7 +76,7 @@ extern void WorldMap_DestroyAreaLabel(void);
 extern void WorldMap_HideAreaInfoPanel(void);
 extern void WorldMap_EnterAreaView(Self *, s32, void *, s32);
 extern void WorldMap_LoadNodeGraTexture(s32, Self *);
-extern s32 func_02091f4c(s32);
+extern s32 EventScript_ProcessSceneActionWithStatusChecks(s32);
 extern s32 func_02100c54(void);
 extern void WorldMap_SetMenuButtonVisible(s32);
 extern u32 WorldMap_HideMenuButtonOnAuctionPhaseMismatch(void);
@@ -183,7 +183,7 @@ c1:
     gWorldMap->h10a = -1;
     WorldMap_EnterAreaView(self, a1, hdr + 8, idx);
     WorldMap_LoadNodeGraTexture(gWorldMap->h108, self);
-    i = func_02091f4c(0xc);
+    i = EventScript_ProcessSceneActionWithStatusChecks(0xc);
     if (func_02100c54() == 1 || i != 0) {
         WorldMap_SetMenuButtonVisible(0);
     }

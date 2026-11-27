@@ -39,7 +39,7 @@ typedef struct { Row r[4]; } Tab;
 
 extern const Tab data_0211b868;
 
-extern R *func_020cb444(u32 a);
+extern R *SystemData_GetExtendedItemRecord(u32 a);
 extern E *UiElement_FindById(void *p, u32 id);
 extern u32 ItemIcon_CopyTextureAndGetPaletteIndex(void *a, u32 b);
 extern void UiImage_QueueTextureUpload(void *p, s32 a, void *b, s32 c);
@@ -64,7 +64,7 @@ u32 ItemSelect_DrawItemListRow(O *o, void *sub, s32 unused, u32 idx)
     E *e;
     u32 r;
 
-    p = func_020cb444(id);
+    p = SystemData_GetExtendedItemRecord(id);
     if (p == 0) return z;
     if (fl & 1) a = 1;
     UiElement_FindById(sub, 0x2c)->b22 = (fl & 2) != 0;

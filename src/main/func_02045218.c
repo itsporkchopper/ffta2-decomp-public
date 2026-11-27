@@ -4,7 +4,7 @@
 extern s32 Unit_GetBattleSlotProperty(s32 a, s32 b);
 extern s32 Map_GetTileInfo(void *buf, u8 x, u8 y);
 extern s32 abs(s32 v);
-extern s32 func_020428e0(s32 h, void *buf);
+extern s32 Map_GetTileHeightForMovementProfile(s32 h, void *buf);
 extern s32 func_020449c0(u8 *out, s32 a, s32 x, s32 y, s32 dx, s32 dy, s32 range, s32 thr, s32 ang, u8 ua, u8 ub);
 s32 func_02045218(u8 *out, s32 a, s32 x, s32 y, s8 tx, s8 ty, s32 e, s32 f) {
     s32 dx;
@@ -36,7 +36,7 @@ s32 func_02045218(u8 *out, s32 a, s32 x, s32 y, s8 tx, s8 ty, s32 e, s32 f) {
     if (dy != 0) dy = (s8)(dy / abs(dy));
     t = (s32)((u32)x + (u32)dx);
     yy = (s32)((u32)yy + (u32)dy);
-    x = func_020428e0(h, cell);
+    x = Map_GetTileHeightForMovementProfile(h, cell);
     n += (u32)func_020449c0(b == 0 ? 0 : (u8 *)b, a, (s8)t, (s8)yy, dx, dy, e, f, x, ux, uy);
     n += (u32)func_020449c0(b == 0 ? 0 : (u8 *)((u32)b + (u32)n * 2u), a, (s8)((u32)t + (u32)dy), (s8)((u32)yy + (u32)dx), dx, dy, e, f, x, ux, uy);
     return n + (u32)func_020449c0(b == 0 ? 0 : (u8 *)((u32)b + (u32)n * 2u), a, (s8)((u32)t - (u32)dy), (s8)((u32)yy - (u32)dx), dx, dy, e, f, x, ux, uy);

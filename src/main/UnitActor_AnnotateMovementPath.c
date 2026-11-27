@@ -4,7 +4,7 @@
 extern u32 Unit_GetBattleSlotProperty(u32 o, s32 k);
 extern void *UnitActor_GetUnit();
 extern void Map_GetTileInfo(void *v, u32 a, u32 b);
-extern s32 func_020428e0(void *r, void *v);
+extern s32 Map_GetTileHeightForMovementProfile(void *r, void *v);
 extern u32 Unit_GetDataProperty(void *o, u32 k);
 extern s32 abs(s32 a);
 extern void *Battle_GetContext(void);
@@ -13,7 +13,7 @@ extern u32 Unit_GetProperty(void *o, u32 k);
 extern s32 func_020621f8(void *a);
 extern s32 func_02062228(void *a, void *b);
 extern s32 Map_AreWorldPositionsSurfaceConnected(s16 a, s16 b, s16 c, s16 d, void *r);
-extern void func_0205da50(void *s, void *buf);
+extern void UnitActor_ConvertPathToAirborneCommands(void *s, void *buf);
 
 typedef struct {
     u32 a, b, c;
@@ -44,7 +44,7 @@ void UnitActor_AnnotateMovementPath(O *self, u8 *buf, s32 x, s32 y, s32 flag)
     rec = (u8 *)Unit_GetBattleSlotProperty(self->fc, 0x45);
     sp18 = (u8)Unit_GetBattleSlotProperty((u32)UnitActor_GetUnit(self), 0x30);
     Map_GetTileInfo(&cur, x, y);
-    sp14 = func_020428e0(rec, &cur);
+    sp14 = Map_GetTileHeightForMovementProfile(rec, &cur);
     r8 = 0;
     r7 = rec[0];
     if (flag != 0) {
@@ -59,7 +59,7 @@ body:
     r5 = (s8)(b2 - x);
     r6 = (s8)(b3 - y);
     Map_GetTileInfo(&nxt, b2, b3);
-    sp10 = func_020428e0(rec, &nxt);
+    sp10 = Map_GetTileHeightForMovementProfile(rec, &nxt);
     if (r5 == 0 && r6 == 0 && r7 != 3) {
         p[1] = (p == buf) ? 0x50 : 0x51;
         p[0] = sp18;
@@ -143,6 +143,6 @@ cond:
     if (p[1] != 0xff) goto body;
     p[0] = sp18;
     if (r8 != 0) {
-        func_0205da50(self, buf);
+        UnitActor_ConvertPathToAirborneCommands(self, buf);
     }
 }

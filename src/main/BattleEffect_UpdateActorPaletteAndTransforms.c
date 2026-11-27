@@ -40,7 +40,7 @@ extern C *BattleEffect_FindActorPaletteRecord(S *, u32);
 extern void MI_CpuCopy8(void *, void *, u32);
 extern u32 Curve_EvaluateColorChannels(void *, u32);
 extern void Curve_EvaluateVector(void *, void *, u32);
-extern s32 func_02029d7c(s32);
+extern s32 Efx_GetAttachmentBattleSlot(s32);
 extern s32 func_02029dd8(s32);
 extern s32 Unit_GetByBattleSlot(s32);
 extern u32 UnitActor_FindByUnit(void *, u32);
@@ -135,7 +135,7 @@ void BattleEffect_UpdateActorPaletteAndTransforms(S *s)
             if (xa_0 != 0) goto b0;
             return;
         case 1:
-            xa_1 = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(func_02029d7c(*(s8 *)(s->f4 + 0x10b))));
+            xa_1 = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(Efx_GetAttachmentBattleSlot(*(s8 *)(s->f4 + 0x10b))));
             if (xa_1 == 0) return;
             BattleEffect_ApplyActorColorRotationAndScale(o, s, xa_1, col);
             return;
@@ -145,7 +145,7 @@ void BattleEffect_UpdateActorPaletteAndTransforms(S *s)
             BattleEffect_ApplyActorColorRotationAndScale(o, s, xa_2, col);
             return;
         case 3:
-            xa_3 = func_02029d7c(*(s8 *)(s->f4 + 0x10b));
+            xa_3 = Efx_GetAttachmentBattleSlot(*(s8 *)(s->f4 + 0x10b));
             ya = func_02029dd8(*(s8 *)(s->f4 + 0x10b));
             xa_3 = Unit_GetByBattleSlot(xa_3);
             ya = Unit_GetByBattleSlot(ya);
@@ -157,7 +157,7 @@ void BattleEffect_UpdateActorPaletteAndTransforms(S *s)
             BattleEffect_ApplyActorColorRotationAndScale(o, s, ya, col);
             return;
         case 4:
-            za = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(func_02029d7c(*(s8 *)(s->f4 + 0x10b))));
+            za = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(Efx_GetAttachmentBattleSlot(*(s8 *)(s->f4 + 0x10b))));
             lp_4 = *(u32 *)(g + 0xc358);
             goto c4;
         b4:
@@ -200,7 +200,7 @@ void BattleEffect_UpdateActorPaletteAndTransforms(S *s)
             if (ia_5 < gEfxCurrentInstance->n) goto b5;
             return;
         case 6:
-            xa_6 = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(func_02029d7c(*(s8 *)(s->f4 + 0x10b))));
+            xa_6 = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(Efx_GetAttachmentBattleSlot(*(s8 *)(s->f4 + 0x10b))));
             if (xa_6 == 0) return;
             BattleEffect_ApplyActorColorRotationAndScale(o, s, xa_6, col);
             ia_6 = 0;
@@ -214,7 +214,7 @@ void BattleEffect_UpdateActorPaletteAndTransforms(S *s)
             if (ia_6 < gEfxCurrentInstance->n) goto b6;
             return;
         case 7:
-            z7 = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(func_02029d7c(*(s8 *)(s->f4 + 0x10b))));
+            z7 = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(Efx_GetAttachmentBattleSlot(*(s8 *)(s->f4 + 0x10b))));
             xa_7 = *(u32 *)(g + 0xc358);
             goto c7;
         b7:
@@ -254,7 +254,7 @@ void BattleEffect_UpdateActorPaletteAndTransforms(S *s)
         if (ib0 < 0x12) goto d0b;
         return;
     case 1:
-        xb = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(func_02029d7c(*(s8 *)(s->f4 + 0x10b))));
+        xb = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(Efx_GetAttachmentBattleSlot(*(s8 *)(s->f4 + 0x10b))));
         if (xb == 0) return;
         eb = BattleEffect_FindActorPaletteRecord(s, xb);
         if (eb == 0) return;
@@ -268,7 +268,7 @@ void BattleEffect_UpdateActorPaletteAndTransforms(S *s)
         BattleEffect_ApplyPaletteOffsetsAndActorTransforms(o, s, eb, cb, cg, cr);
         return;
     case 3:
-        xb = func_02029d7c(*(s8 *)(s->f4 + 0x10b));
+        xb = Efx_GetAttachmentBattleSlot(*(s8 *)(s->f4 + 0x10b));
         yb = func_02029dd8(*(s8 *)(s->f4 + 0x10b));
         xb = Unit_GetByBattleSlot(xb);
         yb = Unit_GetByBattleSlot(yb);
@@ -284,7 +284,7 @@ void BattleEffect_UpdateActorPaletteAndTransforms(S *s)
         BattleEffect_ApplyPaletteOffsetsAndActorTransforms(o, s, eb, cb, cg, cr);
         return;
     case 4:
-        zb = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(func_02029d7c(*(s8 *)(s->f4 + 0x10b))));
+        zb = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(Efx_GetAttachmentBattleSlot(*(s8 *)(s->f4 + 0x10b))));
         xb = *(u32 *)(g + 0xc358);
         goto e4c;
     e4b:
@@ -326,7 +326,7 @@ void BattleEffect_UpdateActorPaletteAndTransforms(S *s)
         if (ib5 < gEfxCurrentInstance->n) goto e5b;
         return;
     case 6:
-        xb = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(func_02029d7c(*(s8 *)(s->f4 + 0x10b))));
+        xb = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(Efx_GetAttachmentBattleSlot(*(s8 *)(s->f4 + 0x10b))));
         if (xb == 0) return;
         eb = BattleEffect_FindActorPaletteRecord(s, xb);
         if (eb == 0) return;
@@ -344,7 +344,7 @@ void BattleEffect_UpdateActorPaletteAndTransforms(S *s)
         if (ib6 < gEfxCurrentInstance->n) goto e6b;
         return;
     case 7:
-        zb = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(func_02029d7c(*(s8 *)(s->f4 + 0x10b))));
+        zb = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(Efx_GetAttachmentBattleSlot(*(s8 *)(s->f4 + 0x10b))));
         xb = *(u32 *)(g + 0xc358);
         g = (u8 *)zb;
         goto e7c;

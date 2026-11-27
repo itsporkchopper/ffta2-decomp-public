@@ -3,7 +3,7 @@ extern u32 data_02130174[];
 extern u32 data_0211d2ac[];
 extern struct { u32 pad[3]; u8 *fc; } data_02130d78;
 extern void Bg_SetSubScroll(s32, s32, s32);
-extern void func_020af564(s32, u32);
+extern void MenuGraphics_CreateLowerSubDisplayText(s32, u32);
 extern void MenuGraphics_UploadSubObjPixels(void);
 extern void MenuGraphics_UploadStagedSubObjPalette(void);
 extern void SubOam_ClearRange(s32, s32);
@@ -33,7 +33,7 @@ void func_020af900(u32 a)
     Bg_SetSubScroll(2, 0x100, 0xc0);
     ((s16 *)data_02130174)[0] = 0x100;
     ((s16 *)data_02130174)[1] = 0;
-    func_020af564(2, a);
+    MenuGraphics_CreateLowerSubDisplayText(2, a);
     data_02130174[8] = 1;
     if (data_0211d2ac[1] == 0) {
         return;

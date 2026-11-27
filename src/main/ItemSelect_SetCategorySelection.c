@@ -19,8 +19,8 @@ typedef struct {
 
 extern E *UiElement_FindById(void *p, u32 id);
 extern void UiText_SetMessage(void *p, u32 v, u32 z);
-extern const u8 data_0211b82a[];
-extern const u8 data_0211b82c[];
+extern const u8 gItemSelectFirstSelectedTabElementId[];
+extern const u8 gItemSelectCategoryTabElementIdTail[];
 
 void ItemSelect_SetCategorySelection(O *categoryPanel, u32 selectedIndex)
 {
@@ -38,9 +38,9 @@ body:
     {
         s32 tableOffset = (tabIndex + hiddenTabCount) * 6;
         E *tabImage;
-        tabImage = UiElement_FindById(categoryPanel->layoutData, *(const u16 *)(data_0211b82a + tableOffset));
+        tabImage = UiElement_FindById(categoryPanel->layoutData, *(const u16 *)(gItemSelectFirstSelectedTabElementId + tableOffset));
         tabImage->f = tabIndex == selectedIndex;
-        tabImage = UiElement_FindById(categoryPanel->layoutData, *(const u16 *)(data_0211b82c + tableOffset));
+        tabImage = UiElement_FindById(categoryPanel->layoutData, *(const u16 *)(gItemSelectCategoryTabElementIdTail + tableOffset));
         tabImage->f = tabIndex == selectedIndex ? 0 : (tabIndex = tabIndex, 1);
     }
     tabIndex++;

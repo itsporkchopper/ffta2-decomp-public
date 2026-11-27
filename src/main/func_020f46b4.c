@@ -5,8 +5,8 @@ typedef struct { u8 a[28]; } B;
 extern R *func_020f21b8(u32 id);
 extern C *func_020cb288(u32 id);
 extern s32 func_020f2214(R *r);
-extern u32 func_020ef450(void);
-extern u32 func_020ef41c(void);
+extern u32 SaveData_GetCalendarMonth(void);
+extern u32 SaveData_GetCalendarDayOfMonth(void);
 extern void func_020f4044(u32 id, u32 v);
 extern void func_020f2478(u32 id, void *o);
 extern void func_020f45ac(u32 id);
@@ -26,10 +26,10 @@ void func_020f46b4(u32 id)
         ch = 0;
         if (func_020f2214(r) == 0) return;
         if (c->b0b != 0) {
-            if (c->b0b != func_020ef450()) ch = 1;
+            if (c->b0b != SaveData_GetCalendarMonth()) ch = 1;
         }
         if (c->b0c != 0) {
-            if (c->b0c != func_020ef41c()) ch = 1;
+            if (c->b0c != SaveData_GetCalendarDayOfMonth()) ch = 1;
         }
         if (ch == 0) return;
         v = c->b11;

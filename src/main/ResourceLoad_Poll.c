@@ -17,7 +17,7 @@ extern u32 ItemIcon_CreateTextureStrip(void *, u32, s32);
 extern void ItemIcon_UnloadSlot(s32);
 extern void UiObj_CallHandler(u32, void *);
 extern u8 gResourceLoadReadyMessageTemplate[];
-extern u8 data_0211e1ec[];
+extern u8 gItemIconTextureNameStorage[];
 extern u32 data_021316b4[];
 
 typedef struct { u32 messageId, payload, c; } UiReadyMessage;
@@ -135,7 +135,7 @@ body1:
             case 11:
                 if (entry->g1) {
                     if (ItemIcon_PollLoads() != 0) {
-                        entry->f8 = ItemIcon_CreateTextureStrip(data_0211e1ec, (u16)entry->f4, 3);
+                        entry->f8 = ItemIcon_CreateTextureStrip(gItemIconTextureNameStorage, (u16)entry->f4, 3);
                         entry->g1 = 0;
                     }
                 } else if (UiTexture_IsLoadRequestInactive(entry->f8) != 0) {

@@ -51,7 +51,7 @@ extern void PartyMenu_UpdateAbilityGroupRow(void);
 extern void PartyMenu_HandleAbilityGroupListMessage(void);
 extern void PartyMenu_BuildUnitTypeRows(void);
 extern void PartyMenu_UpdateComparisonStatsAndHelp(void);
-extern void func_ov011_0213c4d8(void);
+extern void PartyMenu_ProcessUnitTypeSelection(void);
 extern void PartyMenu_UpdateUnitTypeRow(void);
 extern void PartyMenu_HandleUnitTypeListMessage(void);
 extern void PartyMenu_InitializeUnitTypeListWindow(void);
@@ -282,7 +282,7 @@ void PartyMenu_CreateChildWindows(Self *self) {
         cfg.w10 = PartyMenu_InitializeUnitTypeListWindow;
         cfg.w18 = PartyMenu_UpdateComparisonStatsAndHelp;
         cfg.w2c = PartyMenu_UpdateUnitTypeRow;
-        cfg.w1c = func_ov011_0213c4d8;
+        cfg.w1c = PartyMenu_ProcessUnitTypeSelection;
         cfg.w20 = PartyMenu_BuildUnitTypeRows;
         self->w9c = UiObj_Create(0, 0x220, PartyMenu_HandleUnitTypeListMessage, &hdr);
     }

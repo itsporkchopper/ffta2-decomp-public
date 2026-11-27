@@ -4,12 +4,12 @@ extern G gEventResources;
 extern void Scene_SetSubmode();
 extern void EventScript_ReleaseResourcesAndResetSelection();
 extern void EventScript_SetSavedResourceSelection();
-extern void func_020bcae0();
+extern void SaveData_UpdateSceneLoadParameters();
 void EventScript_ResetAndSelectSceneResources(u16 a, s32 b, s32 c)
 {
     Scene_SetSubmode(0);
     EventScript_ReleaseResourcesAndResetSelection(1);
     gEventResources.h20 = a;
     EventScript_SetSavedResourceSelection(b);
-    func_020bcae0(c);
+    SaveData_UpdateSceneLoadParameters(c);
 }

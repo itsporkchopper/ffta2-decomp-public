@@ -1,6 +1,6 @@
 #include "types.h"
-extern s32 func_0208b408();
+extern s32 Map_GetWorldPositionDepthOffset();
 s32 Map_GetWorldPositionDepthOffsetThunk()
 {
-    return func_0208b408();
+    return Map_GetWorldPositionDepthOffset();
 }

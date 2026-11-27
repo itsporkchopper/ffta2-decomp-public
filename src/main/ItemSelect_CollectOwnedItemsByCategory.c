@@ -2,7 +2,7 @@
 
 typedef struct { u8 pad[4]; u8 b4; } R;
 extern s32 Inventory_GetOwnedCount(u32 a);
-extern R *func_020cb444(u32 a);
+extern R *SystemData_GetExtendedItemRecord(u32 a);
 
 u32 ItemSelect_CollectOwnedItemsByCategory(u32 a, u16 *buf, s32 max)
 {
@@ -14,7 +14,7 @@ u32 ItemSelect_CollectOwnedItemsByCategory(u32 a, u16 *buf, s32 max)
 body:
     if (Inventory_GetOwnedCount((u16)(i + 0x1af)) == 0) goto next;
     if (a != 0xff) {
-        r = func_020cb444(i + 0x1af);
+        r = SystemData_GetExtendedItemRecord(i + 0x1af);
         if (r == 0) goto next;
         if (r->b4 != a) goto next;
     }

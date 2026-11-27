@@ -6,7 +6,7 @@ extern s32 UnitActor_FindUnitAtTile(void *, u8, u8);
 extern s32 func_02065fb4();
 extern s32 Unit_GetProperty();
 extern s32 func_02061d90();
-extern s32 func_020428e0();
+extern s32 Map_GetTileHeightForMovementProfile();
 extern s32 abs();
 extern s32 func_02092834();
 extern s32 Map_GetTileSurfaceConnectionFlags();
@@ -45,8 +45,8 @@ BOOL Battle_CanTraverseTileSearchStep(B *a, B *b, s32 c, s32 d, s32 x, s32 y, S 
         }
         dx = x - c;
         dy = y - d;
-        sa = func_020428e0(s, a);
-        sb = func_020428e0(s, b);
+        sa = Map_GetTileHeightForMovementProfile(s, a);
+        sb = Map_GetTileHeightForMovementProfile(s, b);
         if (abs(dx) <= 1 && abs(dy) <= 1) {
             if (func_02092834(s, sb, sa) != 0) goto one;
             m = Map_GetTileSurfaceConnectionFlags(a, b, (s8)dx, (s8)dy);
@@ -65,7 +65,7 @@ BOOL Battle_CanTraverseTileSearchStep(B *a, B *b, s32 c, s32 d, s32 x, s32 y, S 
         Map_GetTileInfo(&loc, c, k);
         if (loc.valid == 0) return 0;
         if (loc.flags & 8) return 0;
-        h = func_020428e0(s, &loc);
+        h = Map_GetTileHeightForMovementProfile(s, &loc);
         if ((u32)h > (u32)sb) return 0;
         h2 = UnitActor_FindUnitAtTile(Battle_GetContext() + 0x1b8 + 0x9c00, c, k);
         if (h2 != 0) {

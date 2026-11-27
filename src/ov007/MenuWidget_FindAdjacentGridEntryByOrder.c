@@ -1,5 +1,5 @@
 #include "types.h"
-extern s32 func_020f5e4c(u32 id);
+extern s32 MenuWidget_GetEntryGridOrder(u32 id);
 #pragma opt_common_subs off
 #pragma opt_propagation off
 #pragma opt_strength_reduction off
@@ -14,7 +14,7 @@ u32 MenuWidget_FindAdjacentGridEntryByOrder(u8 *s, s32 flag)
     best = 400;
 
     if (s == 0) return 0xffff;
-    cur = func_020f5e4c(*(u16 *)(s + 0x86));
+    cur = MenuWidget_GetEntryGridOrder(*(u16 *)(s + 0x86));
     if (cur == 0xffff) {
         if (flag != 0) cur = 0x200;
         else cur = 0xffff - 0x10000;
@@ -25,7 +25,7 @@ u32 MenuWidget_FindAdjacentGridEntryByOrder(u8 *s, s32 flag)
     goto cond;
 body:
     b = s + 0x88;
-    v = func_020f5e4c(*(u16 *)(b + i * 4));
+    v = MenuWidget_GetEntryGridOrder(*(u16 *)(b + i * 4));
     if (v == 0xffff) goto next;
     if (flag != 0) {
         if (v >= cur) goto next;

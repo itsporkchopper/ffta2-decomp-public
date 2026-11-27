@@ -19,7 +19,7 @@ extern void Map_ProjectWorldPosition(s16 *a, s16 *b, s16 *c, s32 d, s32 e, s32 f
 extern s32 DualScreen3D_IsEnabled(void);
 extern void Map_GetViewPosition(s16 *a, s16 *b);
 extern M *DualScreen3D_GetRenderState(void);
-extern s32 func_02029d7c(s32 a);
+extern s32 Efx_GetAttachmentBattleSlot(s32 a);
 extern s32 func_02029dd8(s32 a);
 extern s32 Unit_GetByBattleSlot(s32 a);
 extern s32 Battle_GetContext(void);
@@ -152,7 +152,7 @@ s32 Curve_EvaluateAttachedPositionCore(A *descriptor, S *transform, M *m, V *out
         }
         TAIL;
     case 1: {
-        s32 r = func_02029d7c(contextIndex);
+        s32 r = Efx_GetAttachmentBattleSlot(contextIndex);
         if (r == -1) goto L_bd8;
         r7 = Unit_GetByBattleSlot(r);
     }

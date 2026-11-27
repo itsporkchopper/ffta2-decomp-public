@@ -9,8 +9,8 @@ typedef struct {
     u8 p0[0x144]; u32 f144; u16 f148_pad; u8 p1[0x148 - 0x148]; u8 p2[0];
 } A;
 
-extern s16 data_02119aa4[];
-extern s16 data_02119aa6[];
+extern s16 gSpriteInstanceFirstDepthCornerXOffset[];
+extern s16 gSpriteInstanceDepthCornerOffsetTail[];
 extern s16 Map_GetSurfaceHeightAtWorldPosition(s32 a, s32 b);
 extern void Map_ProjectWorldPositionVector(void *dst, void *src);
 extern s32 Map_GetWorldPositionDepthOffsetThunk(void *v);
@@ -82,8 +82,8 @@ void SpriteInstance_UpdateProjectedPosition(u8 *animation, L *instance)
         i = 0;
         goto lc;
 lb:
-            l.va.x = instance->worldPosition.x + data_02119aa4[i * 2];
-            l.va.z = instance->worldPosition.z + data_02119aa6[i * 2];
+            l.va.x = instance->worldPosition.x + gSpriteInstanceFirstDepthCornerXOffset[i * 2];
+            l.va.z = instance->worldPosition.z + gSpriteInstanceDepthCornerOffsetTail[i * 2];
             Map_ProjectWorldPositionVector(&l.v4, &l.va);
             l.v4.z = l.v4.z + Map_GetWorldPositionDepthOffsetThunk(&l.va);
             instance->f26[i] = l.v4.z;

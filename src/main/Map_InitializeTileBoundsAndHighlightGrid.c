@@ -7,7 +7,7 @@ typedef struct { u8 pad[8]; u8 w, h; } I;
 extern s32 Map_IsTileDataReady(void);
 extern void MI_CpuFill8(void *, s32, s32);
 extern BOOL Map_IsTileAllowedForCursorBounds(u32, u32);
-extern BOOL func_0208b084(u32, u32);
+extern BOOL Map_IsTileAllowedForHighlightBounds(u32, u32);
 extern u32 Map_GetTileHeight(u32, u32);
 extern void *Mem_AllocFromHeap(s32, s32, s32, s32);
 void Map_InitializeTileBoundsAndHighlightGrid(O *o, I *in)
@@ -42,7 +42,7 @@ bx:
         if (x > maxx) maxx = x;
         if (y < miny) miny = y;
         if (y > maxy) maxy = y;
-        if (func_0208b084(x, y) != 0) {
+        if (Map_IsTileAllowedForHighlightBounds(x, y) != 0) {
             v = Map_GetTileHeight(x, y);
             if (v < o->b8) o->b8 = v;
             if (v > o->b9) o->b9 = v;

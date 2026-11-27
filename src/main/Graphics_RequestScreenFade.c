@@ -5,7 +5,7 @@ extern void Graphics_FadeToBlack(s32, u32);
 extern void func_020880f0(s32, u32);
 extern void Graphics_FadeToWhite(s32, u32);
 extern u8 data_0212ee94;
-extern s32 data_0211cb68;
+extern s32 gGraphicsLastRequestedFadeScreen;
 
 void Graphics_RequestScreenFade(s32 a, s32 b, u32 c)
 {
@@ -25,5 +25,5 @@ void Graphics_RequestScreenFade(s32 a, s32 b, u32 c)
     case 3: Graphics_FadeToWhite(t, (u16)c); break;
     }
     data_0212ee94 = a;
-    data_0211cb68 = t;
+    gGraphicsLastRequestedFadeScreen = t;
 }

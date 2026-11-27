@@ -38,7 +38,7 @@ extern u32 func_02048bb4(u32);
 extern u32 func_02048c08(u32, u32);
 extern u32 func_02048b50(u32);
 extern void Unit_GetNearestFootprintTiles(u32, u32, u8 *, u8 *, u8 *, u8 *);
-extern u32 func_020455fc(u32, u32, u32, u32, u32, s32, s32);
+extern u32 Battle_IsTileInBothAbilityTileSets(u32, u32, u32, u32, u32, s32, s32);
 u32 func_020636dc(u32 a, u32 b, u32 c, u8 d, s8 e, s8 f, u16 g, u16 *h, u32 i)
 {
     Loc l;
@@ -128,7 +128,7 @@ u32 func_020636dc(u32 a, u32 b, u32 c, u8 d, s8 e, s8 f, u16 g, u16 *h, u32 i)
         if (func_02048bb4(v14) != 0) v14 = 0;
         if (c != 0xff) {
             Unit_GetNearestFootprintTiles(a, b, &l.z0, &l.y0, &l.x0, &l.w0);
-            if (func_020455fc(b, v14, 0x31f, l.w0, l.w1, l.x0, l.x1) == 0) return 0;
+            if (Battle_IsTileInBothAbilityTileSets(b, v14, 0x31f, l.w0, l.w1, l.x0, l.x1) == 0) return 0;
         }
         break;
     case 0x33e:

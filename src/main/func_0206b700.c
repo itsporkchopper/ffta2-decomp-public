@@ -3,7 +3,7 @@ typedef struct { u8 pad[0xc]; void (*f)(s32); } Vt;
 typedef struct { u8 pad[0xc90c]; Vt *vt; u8 pad2[0x30]; u8 *f940; } G;
 extern G *Battle_GetContext(void);
 extern void func_ov007_02135644(void);
-extern void func_ov007_02135648(void);
+extern void ClanPub_ApplyCurrentEntrySlotAssociations(void);
 extern s32 func_020ac120(void);
 s32 func_0206b700(void)
 {
@@ -12,6 +12,6 @@ s32 func_0206b700(void)
         if (func_020ac120() != 0) break;
         Battle_GetContext()->vt->f(1);
     }
-    func_ov007_02135648();
+    ClanPub_ApplyCurrentEntrySlotAssociations();
     return 2;
 }

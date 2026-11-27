@@ -248,7 +248,7 @@ extern const char data_0211db64[];
 extern const char data_0211db68[];
 extern const char data_0211db70[];
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
-extern s32 func_020428e0();
+extern s32 Map_GetTileHeightForMovementProfile();
 extern s32 Map_GetMovementSurfaceHeight();
 extern s32 func_02048e20();
 extern s32 func_0205cac4();
@@ -1025,7 +1025,7 @@ s32 func_020cceb0(S *s, u32 op)
         s32 l_64;
         ScriptVm_ReadArguments(s, data_0211d9a4, &G.l_d8, &l_74, &l_70, &l_6c, &l_68, &l_64);
         Map_GetTileInfo(G.bufx, (u8)l_74, (u8)l_70);
-        *(s32 *)l_68 = func_020428e0(Unit_GetBattleSlotProperty(G.l_d8, 0x45), G.bufx);
+        *(s32 *)l_68 = Map_GetTileHeightForMovementProfile(Unit_GetBattleSlotProperty(G.l_d8, 0x45), G.bufx);
         *(s32 *)l_6c = (l_74 << 5) + 0x10;
         *(s32 *)l_64 = (l_70 << 5) + 0x10;
         return 2;

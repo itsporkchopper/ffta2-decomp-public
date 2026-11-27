@@ -2,7 +2,7 @@
 
 typedef struct { u8 pad[0x24]; u8 lo : 6; u8 f : 1; } E;
 extern E *ItemData_GetRecord(u32);
-extern void func_020f2088(u32, u32);
+extern void ItemMenu_SetItemListingFlag(u32, u32);
 
 void ItemMenu_InitializeItemListingFlags(void)
 {
@@ -10,9 +10,9 @@ void ItemMenu_InitializeItemListingFlags(void)
     goto cond;
 body:
     if (ItemData_GetRecord(i)->f == 1) {
-        func_020f2088((u16)i, 1);
+        ItemMenu_SetItemListingFlag((u16)i, 1);
     } else {
-        func_020f2088((u16)i, 0);
+        ItemMenu_SetItemListingFlag((u16)i, 0);
     }
     i++;
 cond:

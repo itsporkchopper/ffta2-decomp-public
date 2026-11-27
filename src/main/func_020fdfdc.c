@@ -43,7 +43,7 @@ extern Cd *Unit_GetProperty(void *o, u32 a);
 extern u16 func_020fc23c(u32 a, void *b);
 extern s32 SaveData_GetByteVariable(u32 a);
 extern void SaveData_SetByteVariable(u32 a, u32 b);
-extern Q *func_020fdfb0(St *s);
+extern Q *UiWindow_CreateUnitGrowthResult(St *s);
 static inline BOOL fl8(u32 id)
 {
     return ((u32)Unit_GetProperty((void *)id, 8) & 0x800) != 0;
@@ -123,7 +123,7 @@ c4:
     i = 0;
     goto c5;
 b5:
-    q = func_020fdfb0(&st[i]);
+    q = UiWindow_CreateUnitGrowthResult(&st[i]);
     o->f94[i] = q;
     if (i % 2 != 0) {
         q->h1c = q->h1c + q->h20;

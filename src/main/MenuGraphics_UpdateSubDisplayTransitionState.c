@@ -57,23 +57,23 @@ static u32 v2c = 0;         /* +0x2c */
 /* .data block of the TU: 0x0211d2ac */
 s32 data_0211d2ac = -1;     /* +0x00 */
 static s32 d04 = 1;
-s32 data_0211d2b4 = -1;     /* +0x08 */
-s32 data_0211d2b8 = -1;     /* +0x0c */
+s32 gMenuGraphicsUpperLabelTextObjectId = -1;     /* +0x08 */
+s32 gMenuGraphicsMessageLineTextObjectId = -1;     /* +0x0c */
 s16 data_0211d2bc = -16;    /* +0x10 */
 s16 data_0211d2be[15] = { 17, 47, 77, 128, 179, 209, 239, 269, 299, 299, 299, 299, 299, 299, 299 };
 static s32 d30 = 1;         /* +0x30 (MenuGraphics_PrepareSubDisplayForMenu only) */
 static s32 d34 = 1;         /* +0x34 (MenuGraphics_PollSharedResourceFadeIn only) */
 
-extern s32 func_02057344(s32 a);
-extern s32 func_02057330(s32 a);
+extern s32 Obj_GetTileTextSubBgLayer(s32 a);
+extern s32 Obj_GetTileTextMessageId(s32 a);
 extern void MenuGraphics_CreateSubDisplayMessageText(s32 a, s32 b);
-extern void func_020af750(u32 *a);
-extern void func_020af478(s32 a, s32 b);
-extern void func_020af508(u32 *a);
-extern void func_020af564(s32 a, s32 b);
-extern void func_020af5f4(void *a);
-extern void func_020af528(void);
-extern void func_020af614(void);
+extern void MenuGraphics_DestroySubDisplayMessageTextIfValid(u32 *a);
+extern void MenuGraphics_CreateUpperSubDisplayText(s32 a, s32 b);
+extern void MenuGraphics_DestroyUpperSubDisplayTextIfValid(u32 *a);
+extern void MenuGraphics_CreateLowerSubDisplayText(s32 a, s32 b);
+extern void MenuGraphics_DestroyLowerSubDisplayTextIfValid(void *a);
+extern void MenuGraphics_UploadUpperSubDisplayTextTilemap(void);
+extern void MenuGraphics_UploadLowerSubDisplayTextTilemap(void);
 extern void MenuGraphics_UpdateUnitStripState(void);
 extern void MenuGraphics_UpdateTwoDigitTileIndices(s32 a);
 extern void MenuGraphics_RebuildUnitPropertyIconStates(s32 a, s32 b);
@@ -86,7 +86,7 @@ extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void MenuGraphics_BeginSharedSubResourceLoads(void);
 extern s32 MenuGraphics_FinishAndUploadSharedResourcesThunk(void);
 extern void MenuGraphics_UploadStagedSubBgTilemap(void);
-extern void func_020aa18c(void);
+extern void MenuGraphics_ReallocateAndUploadSubObjPixels(void);
 extern void MenuGraphics_UploadSubObjPaletteWithConditionalRelease(void);
 extern void *MenuGraphics_FindUnitTransferSlot(void *a);
 extern void MenuGraphics_QueueUnitResourceTransfers(void *);
@@ -125,10 +125,10 @@ void MenuGraphics_UpdateSubDisplayTransitionState(void)
         v2 += 2;
         if (v2 < 0) return;
         v2 = 0;
-        if (func_02057344(data_0211d2b8) == 1) return;
-        x4 = data_0211d2b8;
+        if (Obj_GetTileTextSubBgLayer(gMenuGraphicsMessageLineTextObjectId) == 1) return;
+        x4 = gMenuGraphicsMessageLineTextObjectId;
         MenuGraphics_CreateSubDisplayMessageText(1, 0);
-        func_020af750(&x4);
+        MenuGraphics_DestroySubDisplayMessageTextIfValid(&x4);
         return;
     case 2:
         data_02130174 -= 4;
@@ -144,12 +144,12 @@ void MenuGraphics_UpdateSubDisplayTransitionState(void)
     case 3:
         data_02130174 -= 0xc;
         if (data_02130174 > 0) return;
-        r4 = func_02057330(data_0211d2b4);
+        r4 = Obj_GetTileTextMessageId(gMenuGraphicsUpperLabelTextObjectId);
         data_02130174 = 0;
-        if (func_02057344(data_0211d2b4) == 1) return;
-        x0 = data_0211d2b4;
-        func_020af478(1, r4);
-        func_020af508(&x0);
+        if (Obj_GetTileTextSubBgLayer(gMenuGraphicsUpperLabelTextObjectId) == 1) return;
+        x0 = gMenuGraphicsUpperLabelTextObjectId;
+        MenuGraphics_CreateUpperSubDisplayText(1, r4);
+        MenuGraphics_DestroyUpperSubDisplayTextIfValid(&x0);
         return;
     case 5:
         r4 = v2;
@@ -207,9 +207,9 @@ void MenuGraphics_UpdateSubDisplayTransitionState(void)
             if (MenuGraphics_FinishAndUploadSharedResourcesThunk() == 0) return;
             v34 = 1;
             MenuGraphics_UploadStagedSubBgTilemap();
-            func_020af528();
-            func_020af614();
-            func_020aa18c();
+            MenuGraphics_UploadUpperSubDisplayTextTilemap();
+            MenuGraphics_UploadLowerSubDisplayTextTilemap();
+            MenuGraphics_ReallocateAndUploadSubObjPixels();
             MenuGraphics_UploadSubObjPaletteWithConditionalRelease();
             i = 0;
             goto c1;
@@ -218,19 +218,19 @@ void MenuGraphics_UpdateSubDisplayTransitionState(void)
             i++;
         c1:
             if (i < 9) goto b1;
-            if (data_0211d2b4 != -1) {
-                r4 = func_02057330(data_0211d2b4);
-                func_020af508((u32 *)&data_0211d2b4);
-                func_020af478(1, r4);
+            if (gMenuGraphicsUpperLabelTextObjectId != -1) {
+                r4 = Obj_GetTileTextMessageId(gMenuGraphicsUpperLabelTextObjectId);
+                MenuGraphics_DestroyUpperSubDisplayTextIfValid((u32 *)&gMenuGraphicsUpperLabelTextObjectId);
+                MenuGraphics_CreateUpperSubDisplayText(1, r4);
             }
-            if (data_0211d2b8 != -1) {
-                func_020af750((u32 *)&data_0211d2b8);
+            if (gMenuGraphicsMessageLineTextObjectId != -1) {
+                MenuGraphics_DestroySubDisplayMessageTextIfValid((u32 *)&gMenuGraphicsMessageLineTextObjectId);
                 MenuGraphics_CreateSubDisplayMessageText(1, 0);
             }
             if (data_0211d2ac != -1) {
-                r4 = func_02057330(data_0211d2ac);
-                func_020af5f4(&data_0211d2ac);
-                func_020af564(1, r4);
+                r4 = Obj_GetTileTextMessageId(data_0211d2ac);
+                MenuGraphics_DestroyLowerSubDisplayTextIfValid(&data_0211d2ac);
+                MenuGraphics_CreateLowerSubDisplayText(1, r4);
             }
             if (v38 != 0) {
                 MsgGroup_Unload(0xe);

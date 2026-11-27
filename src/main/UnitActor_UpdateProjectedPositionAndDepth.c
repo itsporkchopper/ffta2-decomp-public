@@ -1,8 +1,8 @@
 #include "types.h"
 typedef struct { s16 x, y, z; } V;
 typedef struct { s16 a, b; } T;
-extern const T data_02119cd0[];
-extern const T data_02119cd2[];
+extern const T gUnitActorFirstDepthCornerXOffset[];
+extern const T gUnitActorDepthCornerOffsetTail[];
 extern void Map_ProjectWorldPositionVector(V *, V *);
 extern s32 Map_GetWorldPositionDepthOffsetThunk(V *);
 extern u32 UnitActor_GetUnit(u8 *);
@@ -35,8 +35,8 @@ void UnitActor_UpdateProjectedPositionAndDepth(O *o, s32 x, s32 y, s32 z, s32 e)
     goto cond;
 body:
     {
-        l.b.x = o->fd2.x + data_02119cd0[i].a;
-        l.b.z = o->fd2.z + data_02119cd2[i].a;
+        l.b.x = o->fd2.x + gUnitActorFirstDepthCornerXOffset[i].a;
+        l.b.z = o->fd2.z + gUnitActorDepthCornerOffsetTail[i].a;
         Map_ProjectWorldPositionVector(&l.a, &l.b);
         l.a.z = l.a.z + Map_GetWorldPositionDepthOffsetThunk(&l.b);
         l.a.z = l.a.z - 3;

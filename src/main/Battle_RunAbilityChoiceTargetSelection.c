@@ -8,7 +8,7 @@ extern u32 Unit_GetNthWeapon(u32 a, u32 b);
 extern s32 Battle_RefreshAbilityTargetHighlights(u8 *a, s32 b, s32 c, s32 d, u8 e, u8 f, s8 g, s8 h, s32 i);
 extern void Battle_RunUnitCommandSelection(void *a, void *b, u32 c);
 extern void Battle_SetUnitWindowSelectionFromUnit(u32 a, u32 b);
-extern u32 func_02073f44(u32 a, u8 *b, u32 c, u32 d, void *e, u8 f, u8 g, u32 h, u32 i, u16 j, u32 k);
+extern u32 Battle_ConfirmAbilityTargetWithCamera(u32 a, u8 *b, u32 c, u32 d, void *e, u8 f, u8 g, u32 h, u32 i, u16 j, u32 k);
 
 #pragma opt_propagation off
 #pragma opt_loop_invariants off
@@ -57,6 +57,6 @@ u32 Battle_RunAbilityChoiceTargetSelection(O *out, u8 *b, u32 c, P *d, u32 *e, S
             Battle_SetUnitWindowSelectionFromUnit(0, 1);
             return 0;
         }
-        if (func_02073f44((u32)out, b, c, (u32)d, buf, f, g, h, 0, 0, c) != 0) return 1;
+        if (Battle_ConfirmAbilityTargetWithCamera((u32)out, b, c, (u32)d, buf, f, g, h, 0, 0, c) != 0) return 1;
     }
 }

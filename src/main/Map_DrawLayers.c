@@ -19,7 +19,7 @@ typedef struct {
 extern G *gMapControl;
 extern s32 Map_IsLoaded(void);
 extern void Graphics_SetMapRelativeViewMatrix(s32, s32, s32, s32);
-extern void func_ov000_01ffd05c(s32);
+extern void Graphics_SetForcedPolygonFogEnabled(s32);
 extern s32 Map_DrawBatchedLayerQuads(void *);
 extern s32 Map_DrawLayerQuadsIndividually(void *);
 extern void Map_DrawVisibleTileGeometry(void *, void *);
@@ -37,7 +37,7 @@ void Map_DrawLayers(void)
     g[0] = 3;
     g[5] = 0;
     g[0] = 2;
-    func_ov000_01ffd05c(gMapControl->fc8.b0);
+    Graphics_SetForcedPolygonFogEnabled(gMapControl->fc8.b0);
     d = (vu16 *)0x4000060;
     *d = (*d & ~0x3000) | 4;
     *(vu16 *)0x4000340 = 0;
@@ -56,7 +56,7 @@ void Map_DrawLayers(void)
         if (m > n) n = m;
     }
     n++;
-    func_ov000_01ffd05c(0);
+    Graphics_SetForcedPolygonFogEnabled(0);
     if (gMapControl->fl.b3 != 0 && gMapControl->f1a != 0) {
         g = (vu32 *)0x4000444;
         g[0] = 0;

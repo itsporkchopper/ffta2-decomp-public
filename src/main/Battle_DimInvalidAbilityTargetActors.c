@@ -4,7 +4,7 @@ extern s32 MapCursor_GetMode(void);
 extern void func_020a0798(s32 a);
 extern void *UnitActorManager_FindActorCoveringTile(void *a, u32 b, u32 c);
 extern void *UnitActor_GetUnit(void *a);
-extern s32 func_02071c1c(void *g, s32 a, s32 b, void *c);
+extern s32 Battle_GetAbilityTargetResultClass(void *g, s32 a, s32 b, void *c);
 extern void UnitActor_SetColor(void *a, s32 b);
 typedef struct { u8 pad[0x90c]; struct { u8 pad[0xc]; void (*cb)(s32); } *f90c; } T;
 void Battle_DimInvalidAbilityTargetActors(u8 *buf, s32 n, s32 pa, s32 pb, u8 *g)
@@ -36,7 +36,7 @@ body:
     q = UnitActor_GetUnit(p);
     aa = a;
     bb = b;
-    if (func_02071c1c(g, aa, bb, q) == 0) {
+    if (Battle_GetAbilityTargetResultClass(g, aa, bb, q) == 0) {
         UnitActor_SetColor(p, 0x4210);
     }
     cnt++;

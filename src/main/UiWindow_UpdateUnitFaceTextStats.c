@@ -48,7 +48,7 @@ typedef struct {
     s32 rest : 25;
 } O;
 
-extern T data_0211af78[];
+extern T gUiWindowUnitFaceTextVariantElementIds[];
 
 extern u32 Unit_GetProperty(s32 h, s32 i);
 extern P *UiElement_FindById(void *p, s32 v);
@@ -98,7 +98,7 @@ void UiWindow_UpdateUnitFaceTextStats(O *o)
             o->a2 = 1;
         }
     }
-    t = &data_0211af78[o->b85];
+    t = &gUiWindowUnitFaceTextVariantElementIds[o->b85];
     if (o->a0 != 0) {
         v = 3;
     } else {

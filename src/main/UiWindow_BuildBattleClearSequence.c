@@ -23,7 +23,7 @@ typedef struct {
 } O;
 
 extern const u8 data_0211e070[];
-extern void func_020dca18(void *o);
+extern void UiWindow_CreateBattleClearSequenceChild(void *o);
 
 extern u32 ResourceLoad_GetFilePayloadByKey(void *a, const void *b);
 extern void UiSequence_SetCommandBuffer(void *o, void *p, s32 n);
@@ -41,7 +41,7 @@ void UiWindow_BuildBattleClearSequence(O *o)
     u32 w = ResourceLoad_GetFilePayloadByKey(o->fb0, data_0211e070);
     R *r = &o->r;
     o->r.b0 = 0;
-    r->f4 = func_020dca18;
+    r->f4 = UiWindow_CreateBattleClearSequenceChild;
     r->f8 = w;
     r->hc = 0;
     r->be = 0;

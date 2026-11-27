@@ -5,7 +5,7 @@ extern Nd *List_FindByKey(Nd *l, u32 k);
 extern Nd *List_Remove(Nd *l, Nd *n);
 extern void SpriteAnim_Release(u32 a, u32 b);
 extern void MI_CpuFill8(void *a, s32 b, s32 c);
-extern const u16 data_02119c70[];
+extern const u16 gUnitActorProjectionSpriteResourceIds[];
 
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
@@ -15,7 +15,7 @@ void UnitActorManager_ReleaseProjectionAnimationCacheEntries(u8 *a, u32 x)
     const u16 *w;
     if (*(u32 *)(a + 0x25a8) == 0) return;
     i = 0;
-    w = data_02119c70;
+    w = gUnitActorProjectionSpriteResourceIds;
     goto cond;
 body:
     if (*(Nd **)(a + i * 4 + 0x25b4) != 0) {

@@ -11,7 +11,7 @@ typedef struct {
     AnimationCacheEntryAccess *projectionCacheHeads[5];
 } ActorProjectionManagerAccess;
 
-extern const u16 data_02119c70[];
+extern const u16 gUnitActorProjectionSpriteResourceIds[];
 extern u32 UnitActorManager_ResolveProjectionAnimationId(u32, u32);
 extern AnimationCacheEntryAccess *List_FindByKey(AnimationCacheEntryAccess *, u32);
 extern AnimationCacheEntryAccess *List_Remove(AnimationCacheEntryAccess *, AnimationCacheEntryAccess *);
@@ -27,7 +27,7 @@ void UnitActorManager_BindProjectionAnimations(ActorProjectionManagerAccess *man
     s32 firstLayerIndex;
     u32 animationId16;
     AnimationCacheEntryAccess *entry;
-    const u16 *projectionResourceIds = data_02119c70;
+    const u16 *projectionResourceIds = gUnitActorProjectionSpriteResourceIds;
     if (resourceId != 0x91) return;
     animationId16 = animationId;
     animationId16 <<= 16;

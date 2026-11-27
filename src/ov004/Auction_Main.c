@@ -113,7 +113,7 @@ extern void Auction_RunBidderSequenceWithSpriteContexts(AuctionMainTaskAccess *,
 extern void Auction_ResetAllBidderCountTransferStates(void);
 extern void Auction_RunProgressCounterResults(AuctionMainTaskAccess *);
 extern s32 func_020d3a5c(void);
-extern s32 func_020ef450(void);
+extern s32 SaveData_GetCalendarMonth(void);
 extern void SaveData_SetByteVariable(s32, s32);
 extern void SaveData_SetFlag(s32, s32);
 extern void Auction_DestroySpriteSystem(void);
@@ -401,7 +401,7 @@ end:
     Task_Kill(bidderAnimationTask);
     Auction_RunProgressCounterResults(task);
     if (func_020d3a5c() == 0x172) {
-        SaveData_SetByteVariable(0xc3, func_020ef450());
+        SaveData_SetByteVariable(0xc3, SaveData_GetCalendarMonth());
     }
     SaveData_SetFlag(0x3a, 1);
     SaveData_SetFlag(0x711, 1);

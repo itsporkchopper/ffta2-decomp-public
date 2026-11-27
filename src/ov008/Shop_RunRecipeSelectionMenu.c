@@ -100,7 +100,7 @@ extern void SaveData_SetFlag(u32 a, u32 b);
 extern void MenuTransition_SetCompletionHold(u32 a);
 extern void func_02101bb0(u32 a);
 extern void ItemInfo_SetItem(u32 a);
-extern void func_020f2088(u32 a, u32 b);
+extern void ItemMenu_SetItemListingFlag(u32 a, u32 b);
 extern void func_0210a534(u32 a, u32 b);
 extern void Shop_RequestSelectedIngredientDecrements(void);
 extern u32 Text_LoadInlineItemIcon(u32 a, u32 b);
@@ -397,7 +397,7 @@ c9:
         MenuTransition_Start(0xc, (ShopRecipeTaskAccess *)i);
         task->yieldCallback(0x3c);
         MenuTransition_SetCompletionHold(i);
-        func_020f2088(gShop->pendingItemId, 1);
+        ItemMenu_SetItemListingFlag(gShop->pendingItemId, 1);
         func_0210a534(gShop->pendingItemId, 1);
         Shop_RequestSelectedIngredientDecrements();
         if (gShop->pendingItemId == 0xe5 || gShop->pendingItemId == 0xe3) {

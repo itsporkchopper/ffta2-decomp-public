@@ -14,10 +14,10 @@ extern void WorldMap_SetAreaInfoPanelVisible(u32 a);
 extern void WorldMap_DestroyAreaLabel(void);
 extern s32 func_02100d28(u32 *a);
 extern u32 SaveData_GetByteVariable(u32 a);
-extern u32 func_020ef450(void);
+extern u32 SaveData_GetCalendarMonth(void);
 extern void WorldMap_UpdateCursorAreaInfo(void);
 extern void SaveData_SetFlag(u32 a, u32 b);
-extern s32 func_02091f4c(s32 a);
+extern s32 EventScript_ProcessSceneActionWithStatusChecks(s32 a);
 extern s32 func_020d3b40(void);
 extern void EventScript_RequestQueueStart(void);
 extern s32 EventScript_IsQueueActive(void);
@@ -56,16 +56,16 @@ u32 WorldMap_ProcessPendingActions(u32 *context, s32 querySelector, s32 queryRes
             if (savedUpdateState != 0) WorldMap_SetNodeInfoPanelVisible(1);
             WorldMap_SetMenuButtonVisible(1);
             if (auctionSave->auctionPhaseBit == 0) {
-                if (SaveData_GetByteVariable(0xc3) == func_020ef450()) WorldMap_SetMenuButtonVisible(0);
+                if (SaveData_GetByteVariable(0xc3) == SaveData_GetCalendarMonth()) WorldMap_SetMenuButtonVisible(0);
             } else {
-                if (SaveData_GetByteVariable(0xc3) != func_020ef450()) WorldMap_SetMenuButtonVisible(0);
+                if (SaveData_GetByteVariable(0xc3) != SaveData_GetCalendarMonth()) WorldMap_SetMenuButtonVisible(0);
             }
             if (gWorldMap->b8393 != 0) WorldMap_UpdateCursorAreaInfo();
         }
     }
     if (querySelector != 0xc) {
         SaveData_SetFlag(0x2c, 0);
-        queryResult = func_02091f4c(querySelector);
+        queryResult = EventScript_ProcessSceneActionWithStatusChecks(querySelector);
     }
     if (queryResult > 0) {
         WorldMap_DestroyNodeLabel(1);

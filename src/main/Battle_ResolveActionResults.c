@@ -56,7 +56,7 @@ extern void Dir_ShufflePositions(u8 *, s32);
 extern s32 func_0207702c(u32, u8 *, u8 *, s32, u8 *, u16);
 extern s32 func_02048cf4(u16);
 extern u32 Unit_FindAtTile(u32, u32);
-extern s32 func_02071c1c(u8 *, u32, u32, u32);
+extern s32 Battle_GetAbilityTargetResultClass(u8 *, u32, u32, u32);
 extern s32 func_020770c4(u8 *, A *, E *, s32, s32);
 extern s32 func_02070acc(Rs *, L *);
 extern void func_02075690(u32, Rs *, s32, u32, u32);
@@ -73,7 +73,7 @@ extern u32 Battle_GetUnitTableEntry(s32);
 extern s32 Unit_FootprintContainsTile(u32, u32, u8, u8, u8);
 extern s32 func_0207620c(E *, u32);
 extern s32 func_02048c08(u32, u32);
-extern void func_020ed62c(u32, u32, u32, void *);
+extern void BattleVisual_TryBuildItemArcBetweenUnits(u32, u32, u32, void *);
 extern u32 func_02083260(void *, u32);
 extern s32 func_020635a4(u32);
 extern s32 func_020634c8(u32);
@@ -126,7 +126,7 @@ extern void SaveData_SetFlag(u32, s32);
 extern s32 func_02047104(u16);
 extern s32 func_020984d8(s32);
 extern u8 Battle_GetDirectionToFilteredUnitCentroid(s32, u32, u32);
-extern s32 func_020967dc(s32);
+extern s32 EventScript_ResolvePlacementTemplateIndex(s32);
 extern s32 Unit_FindOrCreateFromEventTemplate(u32, u32, u32, u32, s32);
 extern void func_02066b14(s32);
 extern s32 MenuGraphics_AppendUnitResourceLoad(s32);
@@ -311,7 +311,7 @@ u32 Battle_ResolveActionResults(u32 p0, u8 *g0, A *d0, u32 a3, u8 p4, u8 p5, u16
     b77c50:
         {
             u32 t = Unit_FindAtTile(((Pt *)sc8)[r5].x, ((Pt *)sc8)[r5].y);
-            if (t != 0 && func_02071c1c(g, id, e->f38, t) != 0) {
+            if (t != 0 && Battle_GetAbilityTargetResultClass(g, id, e->f38, t) != 0) {
                 *(Pt *)sc8 = ((Pt *)sc8)[r5];
                 goto d77cb4;
             }
@@ -331,7 +331,7 @@ u32 Battle_ResolveActionResults(u32 p0, u8 *g0, A *d0, u32 a3, u8 p4, u8 p5, u16
     } else {
         s44 = func_0207b988(p0, e);
     }
-    if (func_02071c1c(g, (u16)d->fc, a3, 0) == 3) {
+    if (Battle_GetAbilityTargetResultClass(g, (u16)d->fc, a3, 0) == 3) {
         u16 fcid;
         u32 hh;
         s32 vx;
@@ -430,7 +430,7 @@ b780e8:
     s74 = func_02048c08(e->f2e, id);
     if (p13 != 0 || d->kind != 0) s74 = 0;
     if (s74 != 0) {
-        func_020ed62c(e->f38, r6, e->f2e, &buf2c4);
+        BattleVisual_TryBuildItemArcBetweenUnits(e->f38, r6, e->f2e, &buf2c4);
         r6 = buf2c4.w[14];
     } else {
         MI_CpuFill8(&buf2c4, 0, 0x44);
@@ -458,9 +458,9 @@ b780e8:
     }
     r7 = 0;
     if (s60 != 0) {
-        if (func_02071c1c(g, id, e->f38, s60) == 0) goto n79a58;
+        if (Battle_GetAbilityTargetResultClass(g, id, e->f38, s60) == 0) goto n79a58;
     }
-    s5c = func_02071c1c(g, id, e->f38, r6);
+    s5c = Battle_GetAbilityTargetResultClass(g, id, e->f38, r6);
     if (s68 != 0) {
         if (s5c == 0) {
             s84 = 0;
@@ -859,7 +859,7 @@ c79aa0:
             u8 dirv;
             if (func_020984d8(-1) == 0) goto l79d44;
             dirv = Battle_GetDirectionToFilteredUnitCentroid(flg(a3, 1) == 0, sc4[0], sc4[1]);
-            hv = func_020967dc(0x7f);
+            hv = EventScript_ResolvePlacementTemplateIndex(0x7f);
             if (hv != 0xff) {
                 hv = Unit_FindOrCreateFromEventTemplate((u8)hv, 0x80, sc4[0], sc4[1], dirv);
                 func_02066b14(hv);

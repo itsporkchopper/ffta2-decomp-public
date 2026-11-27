@@ -11,7 +11,7 @@ typedef struct {
 extern u8 *gWorldMap;
 extern Obj *func_020e89a0(void);
 extern s32 SaveData_GetByteVariable(s32 x);
-extern s32 func_020ef450(void);
+extern s32 SaveData_GetCalendarMonth(void);
 extern void SaveData_SetByteVariable(s32 a, s32 b);
 extern s32 func_020918b4(void);
 extern void func_020f535c(void);
@@ -36,7 +36,7 @@ void WorldMap_UpdateAuctionState(s32 a) {
     if (SaveData_GetByteVariable(0xc3) == 0) return;
     if (o->f0 == 0) {
         r = SaveData_GetByteVariable(0xc3);
-        if (r != func_020ef450()) return;
+        if (r != SaveData_GetCalendarMonth()) return;
         WorldMap_PlaySound(0x8006);
         OBJ50 = 0;
         WorldMap_SetMenuButtonVisible(0);
@@ -64,7 +64,7 @@ void WorldMap_UpdateAuctionState(s32 a) {
         *(s16 *)(S + 0x10a) = -1;
     } else {
         r = SaveData_GetByteVariable(0xc3);
-        if (r == func_020ef450()) return;
+        if (r == SaveData_GetCalendarMonth()) return;
         WorldMap_PlaySound(0x8006);
         OBJ50 = 0;
         WorldMap_SetMenuButtonVisible(0);

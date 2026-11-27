@@ -30,7 +30,7 @@ extern s32 Unit_GetProperty(s32, s32);
 extern s32 MenuGraphics_IsUnitResourceKeyReserved(s32);
 extern void MenuGraphics_RebuildUnitStatusIconSelection(void *, s32);
 extern void MenuGraphics_EnableUnitAnimationAdvance(void);
-extern void func_020adbf4(s32);
+extern void MenuGraphics_SetUnitStripCountAndResetState(s32);
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 #pragma opt_common_subs off
@@ -235,10 +235,10 @@ c4:
     switch (mode) {
     case 0:
     case 2:
-        func_020adbf4(data_02130510.f76c);
+        MenuGraphics_SetUnitStripCountAndResetState(data_02130510.f76c);
         break;
     case 1:
-        func_020adbf4(0x14);
+        MenuGraphics_SetUnitStripCountAndResetState(0x14);
         break;
     }
     return 1;

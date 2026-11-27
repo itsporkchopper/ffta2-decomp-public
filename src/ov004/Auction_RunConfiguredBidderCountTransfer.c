@@ -20,7 +20,7 @@ typedef struct { u8 pad[0xc]; void (*cb)(s32); } C;
 
 extern u8 gAuction[];
 extern s8 data_021318a6;
-extern s32 func_020e8900(s32);
+extern s32 Auction_GetEffectiveAssignmentCode(s32);
 extern s32 func_020e8b6c(void);
 extern s32 Auction_HasPendingBidderNodeMotion(void);
 
@@ -30,7 +30,7 @@ void Auction_RunConfiguredBidderCountTransfer(C *a)
     s32 want;
     s32 i;
     if (cnt == 0) return;
-    want = func_020e8900(data_021318a6);
+    want = Auction_GetEffectiveAssignmentCode(data_021318a6);
     i = 0;
     goto c;
 b:

@@ -12,7 +12,7 @@ typedef struct {
 
 extern s32 abs(s32 x);
 extern s32 Map_GetTileSurfaceWorldPosition(s16 *a, s16 *b, s16 *c, u32 d, u32 e);
-extern s32 func_020ed594(s32 a, s32 b, V *arr, s32 n, V *e, s32 *f, s32 *g, s32 h);
+extern s32 BattleVisual_TracePolylineCollisions(s32 a, s32 b, V *arr, s32 n, V *e, s32 *f, s32 *g, s32 h);
 extern s32 VEC_Distance(V *a, V *b);
 extern s32 FX_Div(s32 a, s32 b);
 extern void Curve_EvaluatePointF32(float *out, float *in, s32 a, float b);
@@ -73,7 +73,7 @@ s32 BattleVisual_BuildTileToTileArc(s32 a, s32 b, u32 c, u32 d, u8 e, u8 f, u8 g
     c5[3].x = (s32)(100.0f * fo[0]) << 12;
     c5[3].y = (s32)(100.0f * fo[1]) << 12;
     c5[3].z = (s32)(100.0f * fo[2]) << 12;
-    res = func_020ed594(a, b, c5, 5, &ev, &fl[1], &fl[0], h);
+    res = BattleVisual_TracePolylineCollisions(a, b, c5, 5, &ev, &fl[1], &fl[0], h);
     if (!(fl[1] == b && fl[0] == 0) && r5 > n) {
         sv = c5[2];
         c5[2].y = (r5 + ymid + 0x18) << 12;
@@ -86,7 +86,7 @@ s32 BattleVisual_BuildTileToTileArc(s32 a, s32 b, u32 c, u32 d, u8 e, u8 f, u8 g
         c5[3].x = (s32)(100.0f * fo[0]) << 12;
         c5[3].y = (s32)(100.0f * fo[1]) << 12;
         c5[3].z = (s32)(100.0f * fo[2]) << 12;
-        n = func_020ed594(a, b, c5, 5, &e2, &x14, &fl[0], h);
+        n = BattleVisual_TracePolylineCollisions(a, b, c5, 5, &e2, &x14, &fl[0], h);
         if (b != x14 && b == fl[1]) {
             c5[2] = sv;
         } else {

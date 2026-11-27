@@ -5,9 +5,9 @@ extern s32 Scene_GetSubmode(void);
 extern s32 Graphics_GetScreenBlendBrightness(s32);
 extern void Graphics_FadeToBlack(s32, s32);
 extern s32 Graphics_IsScreenFadeComplete(s32);
-extern void func_020af508(void *);
-extern void func_020af5f4(void *);
-extern void func_020af750(void *);
+extern void MenuGraphics_DestroyUpperSubDisplayTextIfValid(void *);
+extern void MenuGraphics_DestroyLowerSubDisplayTextIfValid(void *);
+extern void MenuGraphics_DestroySubDisplayMessageTextIfValid(void *);
 extern void MenuGraphics_QueueSubBg1TilePairUpdate(void);
 extern void ResourceHeap_Free(s32, s32);
 extern void SubOam_ClearRange(s32, s32);
@@ -21,8 +21,8 @@ typedef struct { u32 pad0; s32 f4; u32 pad[3]; s32 f14; u32 pad2[4]; s32 f28; } 
 extern GA data_02130174;
 typedef struct { u32 pad[18]; s32 f48; } GC;
 extern GC data_0211d2ac;
-extern char data_0211d2b4[];
-extern char data_0211d2b8[];
+extern char gMenuGraphicsUpperLabelTextObjectId[];
+extern char gMenuGraphicsMessageLineTextObjectId[];
 typedef struct { u8 pad[0x1b0]; u32 f1b0; } GB;
 extern GB data_02130510;
 
@@ -43,9 +43,9 @@ s32 MenuGraphics_PollShutdownAfterFade(void)
         data_0211d2ac.f48 = 0;
     }
     if (Graphics_IsScreenFadeComplete(2) == 0) return 0;
-    func_020af508(data_0211d2b4);
-    func_020af5f4(data_0211d2b4 - 8);
-    func_020af750(data_0211d2b8);
+    MenuGraphics_DestroyUpperSubDisplayTextIfValid(gMenuGraphicsUpperLabelTextObjectId);
+    MenuGraphics_DestroyLowerSubDisplayTextIfValid(gMenuGraphicsUpperLabelTextObjectId - 8);
+    MenuGraphics_DestroySubDisplayMessageTextIfValid(gMenuGraphicsMessageLineTextObjectId);
     MenuGraphics_QueueSubBg1TilePairUpdate();
     v = data_02130174.f4;
     if (v != 0) {

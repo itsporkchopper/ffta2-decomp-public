@@ -3,7 +3,7 @@
 
 typedef struct { u8 pad[0xc]; void (*cb)(s32); } O;
 extern u8 *gAuctionSub;
-extern const u8 data_0211e1ec[];
+extern const u8 gItemIconTextureNameStorage[];
 extern u8 *func_020e89a0(void);
 extern s32 func_ov005_021335f8(void);
 extern u8 *Mem_AllocFromHeap(s32, s32, s32, s32);
@@ -51,7 +51,7 @@ done:
     r = ItemIcon_StartTextureRead(gAuctionSub + 0x400, *(u16 *)(p8 + *(s32 *)(gAuctionSub + 0x3e8) * 2 + 0x5c));
     ItemIcon_StartPaletteLoad(5);
     w2: if (ItemIcon_PollLoads() == 0) { obj->cb(1); goto w2; }
-    *(u32 *)(gAuctionSub + 0x3fc) = ItemIcon_CreateTextureStrip(data_0211e1ec, 1, 3);
+    *(u32 *)(gAuctionSub + 0x3fc) = ItemIcon_CreateTextureStrip(gItemIconTextureNameStorage, 1, 3);
     *(s32 *)(gAuctionSub + 0x480) = r;
     w3: if (UiResource_AreLoadsComplete() == 0) { obj->cb(1); goto w3; }
     ItemIcon_UnloadSlot(3);

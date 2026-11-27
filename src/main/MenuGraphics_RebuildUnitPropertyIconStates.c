@@ -8,7 +8,7 @@ extern void MI_CpuCopy8(void *s, void *d, u32 n);
 extern void MI_CpuFill8(void *d, u32 v, u32 n);
 extern O *ItemData_GetRecord(u32 id);
 extern s32 ItemData_IsWeapon(u32 id);
-extern void func_020a6c48(O *o);
+extern void MenuGraphics_ApplyItemPropertyIconState(O *o);
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 void MenuGraphics_RebuildUnitPropertyIconStates(u32 a, s32 b)
@@ -28,7 +28,7 @@ b1:
         O *o = ItemData_GetRecord(q[i]);
         if (q[i] != 0 && o != 0) {
             u32 f = o->f12;
-            if (f >= 1 && f <= 0x27) func_020a6c48(o);
+            if (f >= 1 && f <= 0x27) MenuGraphics_ApplyItemPropertyIconState(o);
         }
     }
     i++;

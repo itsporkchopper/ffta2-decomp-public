@@ -1,0 +1,495 @@
+#include "types.h"
+#pragma opt_propagation off
+#pragma opt_strength_reduction off
+
+
+typedef struct E { u8 b0, b1, b2, b3; } E;
+
+#define U8(o) (*(u8 *)(b + (o)))
+#define S16(o) (*(s16 *)(b + (o)))
+#define U16(o) (*(u16 *)(b + (o)))
+#define S32(o) (*(s32 *)(b + (o)))
+#define FL(o) (*(float *)(b + (o)))
+
+extern s32 UnitActor_SwitchAnimation(void *a, u8 *b, s32 c, s32 d, s32 e, s32 f, s32 g);
+extern void UnitActor_SetAnimationPaused(u8 *b, s32 x);
+extern void Sound_PlayBattleEffect();
+extern void Map_GetTileInfo(void *buf, s32 x, s32 y);
+extern u8 *Unit_GetBattleSlotProperty(u8 *o, s32 k);
+extern s32 Map_GetTileHeightForMovementProfile(void *a, void *b);
+extern void Math_LerpVec3Fx8(void *out, void *p, void *q, s32 t);
+extern s32 Map_GetMovementSurfaceHeight(s32 x, s32 y, void *p);
+extern void SpriteAnim_SetFrame(void *p, s32 x);
+extern float _ffltu(u32 v);
+extern void Curve_EvaluatePointF32(void *out, void *p, s32 n, float t);
+extern void UnitActor_PreloadAnimation(void *a, u8 *b, s32 c, s32 d);
+extern void UnitActor_SetAnimationLooping(u8 *b, s32 x);
+extern u8 *Battle_GetContext(void);
+extern s32 func_0205f368(void *a, s32 x, s32 y, u8 *b);
+extern void VEC_Subtract(void *a, void *b, void *c);
+extern s32 FX_DivS32(s32 a, s32 b);
+extern void VEC_Add(void *a, void *b, void *c);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
+extern void *UnitActor_GetUnit(u8 *b);
+extern s32 func_0205f3d4(void *p, s32 x, s32 y);
+extern void func_0208328c(s32 x);
+extern s32 func_0205f404(void *p);
+extern s32 func_020248a0(void);
+extern s32 func_02024888(void);
+extern s32 Efx_IsHandleReadyOrAbsent(s32 x);
+extern s32 Unit_GetProperty(void *p, s32 k);
+extern void EfxPool_CreateInstanceWithInitialData(s32 a, void *b, s32 c);
+extern void EfxPool_StartSequenceThunk(s32 a, s32 b);
+extern s32 Efx_IsHandleSequenceActive(s32 a, s32 b);
+extern s32 UnitActor_GetDirection(u8 *b);
+
+s32 UnitActor_StepMovementCommands(u8 *a, u8 *b)
+{
+    E *cmd;
+    struct {
+        u8 l10;
+        u8 pad10[3];
+        u32 l14[3];
+        s32 l20;
+        s32 l24;
+        s32 l28;
+        s32 l2c;
+        s32 l30;
+        s32 l34;
+        float l38[3];
+        s32 pad44;
+        float f48;
+        s32 pad4c;
+        float f50;
+        s32 pad54;
+        u32 l58[3];
+        u32 l64[3];
+        u32 l70[3];
+    } L;
+    s32 again;
+    s32 i, j, k, v;
+    s32 n;
+    u8 *p;
+    float fa, fb;
+    s32 flag;
+
+    cmd = (E *)(*(u8 **)(b + 0x88) + U16(0x80) * 4);
+top:
+    again = 0;
+    switch (cmd->b1) {
+    case 0:
+    case 0x20:
+        if (S16(0x84) == 0) {
+            if (UnitActor_SwitchAnimation(a, b, 1, cmd->b0, 0, 0, 0) == 0) return 0;
+            UnitActor_SetAnimationPaused(b, 1);
+            if (U16(0xda) & 4) Sound_PlayBattleEffect(0x2f);
+            S32(0x8c) = S16(0x30) << 8;
+            S32(0x90) = S16(0x32) << 8;
+            S32(0x94) = S16(0x34) << 8;
+            Map_GetTileInfo(L.l70, cmd->b2, cmd->b3);
+            p = Unit_GetBattleSlotProperty(*(u8 **)(b + 0xc), 0x45);
+            i = cmd->b2 * 32 + 16;
+            j = cmd->b3 * 32 + 16;
+            S32(0x98) = i << 8;
+            v = Map_GetTileHeightForMovementProfile(p, L.l70);
+            S32(0x9c) = v << 8;
+            S32(0xa0) = j << 8;
+        }
+        if (cmd->b1 == 0x20) {
+            v = S16(0x82) >> 1;
+            if (v <= 0) v = 0;
+            S16(0x84) = S16(0x84) + v;
+        } else {
+            S16(0x84) = S16(0x84) + S16(0x82);
+        }
+        if (S16(0x84) >= 0x20) S16(0x84) = 0x20;
+        p = Unit_GetBattleSlotProperty(*(u8 **)(b + 0xc), 0x45);
+        Math_LerpVec3Fx8(L.l64, b + 0x8c, b + 0x98, S16(0x84) << 3);
+        S16(0x30) = (s32)L.l64[0] >> 8;
+        if (p[1] == 4) v = (s32)L.l64[1] >> 8;
+        else v = Map_GetMovementSurfaceHeight(S16(0x30), S16(0x34), p);
+        S16(0x32) = v;
+        S16(0x34) = (s32)L.l64[2] >> 8;
+        v = S16(0x84) >> 4;
+        if (U8(0x86) & 1) v += 2;
+        SpriteAnim_SetFrame(*(u8 **)(*(u8 **)(b + 0x74) + 0x10), v & 3);
+        if (S16(0x84) >= 0x20) U8(0x87) = 0xff;
+        break;
+    case 1:
+    case 2:
+    case 4:
+        switch (U8(0x87)) {
+        case 0:
+            if (cmd->b1 != 2) {
+                if (UnitActor_SwitchAnimation(a, b, 3, cmd->b0, again, again, again) == 0) return 0;
+                U8(0x87) = 1;
+                S32(0x8c) = 6;
+                break;
+            }
+            if (UnitActor_SwitchAnimation(a, b, 1, cmd->b0, again, again, again) == 0) return 0;
+            S32(0x8c) = 0;
+            if (U8(0x86) & 1) SpriteAnim_SetFrame(*(u8 **)(*(u8 **)(b + 0x74) + 0x10), 3);
+            else SpriteAnim_SetFrame(*(u8 **)(*(u8 **)(b + 0x74) + 0x10), 1);
+            /* fallthrough */
+        case 1:
+            if (S32(0x8c) > 0) {
+                S32(0x8c) = S32(0x8c) - 1;
+                break;
+            }
+            if (cmd->b1 != 2) {
+                if (UnitActor_SwitchAnimation(a, b, 2, cmd->b0, 0, 0, 0) == 0) return 0;
+            }
+            U8(0x87) = 2;
+            Map_GetTileInfo(L.l58, cmd->b2, cmd->b3);
+            v = Map_GetTileHeightForMovementProfile(Unit_GetBattleSlotProperty(*(u8 **)(b + 0xc), 0x45), L.l58);
+            fa = _ffltu(v);
+            FL(0x9c) = 1.0f;
+            FL(0xac) = 1.0f;
+            fb = fa;
+            FL(0xbc) = 1.0f;
+            FL(0x90) = (float)S16(0x30);
+            FL(0x94) = (float)S16(0x32);
+            FL(0x98) = (float)S16(0x34);
+            L.f48 = (float)(cmd->b2 * 32 + 16);
+            L.f50 = (float)(cmd->b3 * 32 + 16);
+            FL(0xa0) = FL(0x90) + (L.f48 - FL(0x90)) / 2.0f;
+            FL(0xa8) = FL(0x98) + (L.f50 - FL(0x98)) / 2.0f;
+            if (FL(0x94) > fa) fa = FL(0x94);
+            if (U8(0x86) & 2) FL(0xa4) = fa;
+            else FL(0xa4) = 16.0f + fa;
+            FL(0xb0) = (float)(cmd->b2 * 32 + 16);
+            FL(0xb8) = (float)(cmd->b3 * 32 + 16);
+            FL(0xb4) = fb;
+            {
+                float (*q2)[4];
+                float (*q1)[4];
+                float (*q0)[4];
+                v = 0;
+                goto lc;
+            lb:
+                q0 = (float (*)[4])(b + 0x90);
+                q1 = (float (*)[4])(b + 0x94);
+                q2 = (float (*)[4])(b + 0x98);
+                q0[v][0] = q0[v][0] / 100.0f;
+                q1[v][0] = q1[v][0] / 100.0f;
+                q2[v][0] = q2[v][0] / 100.0f;
+                v++;
+            lc:
+                if (v < 3) goto lb;
+            }
+            S16(0x84) = 0;
+            break;
+        case 2:
+            S16(0x84) = S16(0x84) + S16(0x82);
+            if (S16(0x84) >= 0x20) S16(0x84) = 0x20;
+            Curve_EvaluatePointF32(L.l38, b + 0x90, 3, _ffltu(S16(0x84) * 3) / 32.0f);
+            S16(0x30) = (s32)(100.0f * L.l38[0]);
+            S16(0x32) = (s32)(100.0f * L.l38[1]);
+            S16(0x34) = (s32)(100.0f * L.l38[2]);
+            if (S16(0x84) >= 0x20) {
+                if (cmd->b1 != 2) {
+                    U8(0x87) = 3;
+                } else {
+                    U8(0x87) = 4;
+                    S32(0x8c) = 0;
+                    again = 1;
+                }
+            }
+            break;
+        case 3:
+            if (UnitActor_SwitchAnimation(a, b, 3, cmd->b0, again, again, again) == 0) return 0;
+            S32(0x8c) = 6;
+            U8(0x87) = 4;
+            break;
+        case 4:
+            if (S32(0x8c) > 0) S32(0x8c) = S32(0x8c) - 1;
+            else U8(0x87) = 0xff;
+            break;
+        }
+        break;
+    case 0x10:
+        switch (U8(0x87)) {
+        case 0:
+            if (UnitActor_SwitchAnimation(a, b, 3, cmd->b0, 0, 0, 0) == 0) return 0;
+            UnitActor_PreloadAnimation(a, b, 5, 0);
+            U8(0x87) = 1;
+            U8(0x94) = 8;
+            return 0;
+        case 1:
+            if (*(s32 *)(Battle_GetContext() + 0x3dd0) != 0) return 0;
+            if (U8(0x94) != 0) {
+                U8(0x94) = U8(0x94) - 1;
+                return 0;
+            }
+            if (UnitActor_SwitchAnimation(a, b, 5, cmd->b0, 0, 0, 0) == 0) return 0;
+            UnitActor_SetAnimationLooping(b, 1);
+            UnitActor_SetAnimationPaused(b, 0);
+            U8(0x87) = 2;
+            S32(0x8c) = S16(0x32) << 12;
+            S32(0x90) = 0x3000;
+            Sound_PlayBattleEffect(0x30);
+            return 0;
+        case 2:
+            S32(0x8c) = S32(0x8c) + S32(0x90);
+            S16(0x32) = S32(0x8c) >> 12;
+            if (S32(0x90) >= 0) {
+                S32(0x90) = S32(0x90) - 410;
+                return 0;
+            }
+            U8(0x94) = 8;
+            U8(0x87) = 3;
+            return 0;
+        case 3:
+            if (U8(0x94) != 0) {
+                U8(0x94) = U8(0x94) - 1;
+                return 0;
+            }
+            U8(0x87) = 4;
+            S16(0x84) = 0;
+            return 0;
+        default:
+            goto l_11;
+        }
+        break;
+    case 0x11:
+    case 0x12:
+    l_11:
+        if (S16(0x84) == 0) {
+            j = 0;
+            L.l2c = 0;
+            L.l30 = S16(0x32) << 12;
+            goto kc;
+        kb:
+            j++;
+        kc:
+            if (cmd[j].b1 != 0xff) goto kb;
+            do {
+                j--;
+                L.l20 = (j * 32 + 16) << 12;
+                flag = 0;
+                L.l24 = func_0205f368(a, cmd[j].b2, cmd[j].b3, b) << 12;
+                VEC_Subtract(&L.l20, &L.l2c, &L.l20);
+                L.l20 = FX_DivS32(L.l20, j);
+                v = FX_DivS32(L.l24, j);
+                L.l24 = v;
+                k = flag;
+                for (;;) {
+                    VEC_Add(&L.l2c, &L.l20, &L.l2c);
+                    i = func_0205f368(a, cmd[k].b2, cmd[k].b3, b);
+                    if (v < (i << 12)) {
+                        flag = 0;
+                        v = i << 12;
+                    }
+                    if (k < j) {
+                        k++;
+                        continue;
+                    }
+                    break;
+                }
+            } while (flag != 0);
+            i = v >> 12;
+            if (S16(0x32) < i) {
+                U8(0x87) = 5;
+                if (UnitActor_SwitchAnimation(a, b, 5, cmd->b0, 0, 0, 0) == 0) return 0;
+                UnitActor_SetAnimationPaused(b, 0);
+                S16(0x84) = S16(0x84) + 1;
+                MI_CpuFill8(b + 0x8c, 0, 0x14);
+                S32(0x8c) = S16(0x32) << 12;
+                S32(0x90) = i << 12;
+                Sound_PlayBattleEffect(0x32);
+            } else {
+                S32(0x8c) = S16(0x32) << 12;
+                S32(0x90) = FX_DivS32(L.l24, 0x18);
+                if (S32(0x90) < -410) S32(0x90) = -410;
+                U16(0x94) = j + 1;
+                U16(0x96) = 0;
+                S32(0x98) = 0;
+                S16(0x84) = 1;
+                U8(0x87) = 4;
+            }
+        }
+        switch (U8(0x87)) {
+        case 4:
+            if (S32(0x98) == 0) {
+                if (UnitActor_SwitchAnimation(a, b, 5, cmd->b0, 0, 0, 0) == 0) return 0;
+                UnitActor_SetAnimationPaused(b, 1);
+                S32(0x9c) = S16(0x30) << 8;
+                S32(0xa0) = S16(0x32) << 8;
+                S32(0xa4) = S16(0x34) << 8;
+                i = cmd->b2 * 32 + 16;
+                j = cmd->b3 * 32 + 16;
+                S32(0xa8) = i << 8;
+                S32(0xac) = S32(0xa0);
+                S32(0xb0) = j << 8;
+                S32(0x98) = 0;
+                Sound_PlayBattleEffect(0x32, 0);
+            }
+            S32(0x8c) = S32(0x8c) + S32(0x90);
+            S32(0x98) = S32(0x98) + S16(0x82);
+            if (S32(0x98) >= 0x20) S32(0x98) = 0x20;
+            Math_LerpVec3Fx8(L.l14, b + 0x9c, b + 0xa8, S32(0x98) << 3);
+            S16(0x30) = (s32)L.l14[0] >> 8;
+            j = L.l14[1];
+            S16(0x34) = (s32)L.l14[2] >> 8;
+            v = S32(0x8c) >> 12;
+            i = (s32)(j << 8) >> 16;
+            if (v < i) v = i;
+            S16(0x32) = v;
+            v = S32(0x98) >> 4;
+            if (U8(0x86) & 1) v += 2;
+            SpriteAnim_SetFrame(*(u8 **)(*(u8 **)(b + 0x74) + 0x10), v & 3);
+            if (S32(0x98) >= 0x20) {
+                S32(0x98) = 0;
+                S16(0x96) = S16(0x96) + 1;
+                if (S16(0x96) >= S16(0x94)) {
+                    if (cmd->b1 != 0x12) {
+                        U8(0x87) = 0xff;
+                    } else {
+                        U8(0x87) = 6;
+                        UnitActor_SetAnimationLooping(b, 1);
+                        UnitActor_SetAnimationPaused(b, 0);
+                        MI_CpuFill8(b + 0x8c, 0, 0x14);
+                        Sound_PlayBattleEffect(0x32);
+                        S32(0x8c) = S16(0x32) << 12;
+                        v = func_0205f3d4(UnitActor_GetUnit(b), cmd->b2, cmd->b3);
+                        S32(0x90) = (v << 12) + 0x18000;
+                        if (S32(0x90) >= S32(0x8c)) S32(0x94) = 0x100;
+                    }
+                } else {
+                    U16(0x80) = U16(0x80) + 1;
+                    U8(0x86) = U8(0x86) ^ 1;
+                }
+            }
+            break;
+        case 5:
+        case 6:
+            if (S32(0x94) < 0x100) {
+                if (S32(0x94) > 0x80) {
+                    v = (0x100 - S32(0x94)) / 6;
+                    if (v <= 0) v = 1;
+                    S32(0x94) = S32(0x94) + v;
+                } else {
+                    v = S32(0x94) / 6;
+                    if (v <= 0) v = 1;
+                    S32(0x94) = S32(0x94) + v;
+                    if (S32(0x94) > 0x80) Sound_PlayBattleEffect(0x32);
+                }
+                if (S32(0x94) > 0x100) S32(0x94) = 0x100;
+                S16(0x32) = (S32(0x8c) + (S32(0x94) * (S32(0x90) - S32(0x8c)) >> 8)) >> 12;
+                break;
+            }
+            if (U8(0x87) != 6) {
+                S16(0x84) = 0;
+                break;
+            }
+            if (UnitActor_SwitchAnimation(a, b, 2, cmd->b0, 0, 0, 0) == 0) return 0;
+            U8(0x87) = 7;
+            Sound_PlayBattleEffect(0x31);
+            break;
+        case 7:
+            i = S32(0x90);
+            j = i >> 12;
+            v = func_0205f3d4(UnitActor_GetUnit(b), cmd->b2, cmd->b3);
+            S16(0x32) = j;
+            if (v < (i >> 12)) {
+                S32(0x90) = S32(0x90) + S32(0x98);
+                S32(0x98) = S32(0x98) - 0x200;
+                break;
+            }
+            S16(0x32) = v;
+            if (UnitActor_SwitchAnimation(a, b, 3, cmd->b0, 0, 0, 0) == 0) return 0;
+            U8(0x87) = 8;
+            S32(0x9c) = 8;
+            break;
+        case 8:
+            S32(0x9c) = S32(0x9c) - 1;
+            if (S32(0x9c) <= 0) U8(0x87) = 0xff;
+            break;
+        }
+        break;
+    case 0x30:
+        if (U8(0x87) == 0) {
+            MI_CpuFill8(b + 0x8c, again, 8);
+            func_0208328c(1);
+            if (func_0205f404(UnitActor_GetUnit(b)) != 0) S32(0x8c) = func_020248a0();
+            else S32(0x8c) = func_02024888();
+            U8(0x87) = U8(0x87) + 1;
+        } else if (U8(0x87) == 1) {
+            if (U8(0x90) != 0) break;
+            if (Efx_IsHandleReadyOrAbsent(S32(0x8c)) == 0) break;
+            U8(0x90) = 1;
+            L.l10 = Unit_GetProperty(UnitActor_GetUnit(b), 2);
+            U8(0x87) = U8(0x87) + 1;
+            EfxPool_CreateInstanceWithInitialData(S32(0x8c), &L.l10, 1);
+            if (func_0205f404(UnitActor_GetUnit(b)) != 0) {
+                U8(0x93) = 0x32;
+                break;
+            }
+            EfxPool_StartSequenceThunk(S32(0x8c), 1);
+            U8(0x87) = U8(0x87) + 1;
+        } else if (U8(0x87) == 2) {
+            if (U8(0x93) != 0) {
+                U8(0x93) = U8(0x93) - 1;
+                break;
+            }
+            EfxPool_StartSequenceThunk(S32(0x8c), 1);
+            U8(0x87) = U8(0x87) + 1;
+        } else {
+            if (U8(0x91) == 0) {
+                if (Efx_IsHandleSequenceActive(S32(0x8c), 1) != 0) break;
+                U8(0x91) = 1;
+                U8(0x93) = 0;
+            }
+            U8(0x87) = 0xff;
+        }
+        break;
+    case 0x31:
+        if (U8(0x87) == 0) {
+            Unit_GetProperty(UnitActor_GetUnit(b), 2);
+            S16(0x30) = cmd->b2 * 32 + 16;
+            S16(0x34) = cmd->b3 * 32 + 16;
+            S16(0x32) = func_0205f3d4(UnitActor_GetUnit(b), cmd->b2, cmd->b3);
+            if (U8(0x93) < 2) {
+                U8(0x93) = U8(0x93) + 1;
+                break;
+            }
+            U8(0x87) = U8(0x87) + 1;
+            EfxPool_StartSequenceThunk(S32(0x8c), 2);
+        } else {
+            if (Efx_IsHandleSequenceActive(S32(0x8c), 2) != 0) break;
+            func_0208328c(0);
+            U8(0x87) = 0xff;
+        }
+        break;
+    case 0x32:
+        again = 1;
+        U16(0x80) = U16(0x80) + 1;
+        cmd++;
+        break;
+    case 0x50:
+    case 0x51:
+        U8(0x87) = 0xff;
+        S16(0x84) = 0;
+        again = 1;
+        U16(0x80) = U16(0x80) + 1;
+        U8(0x87) = 0;
+        cmd = (E *)(*(u8 **)(b + 0x88) + U16(0x80) * 4);
+        break;
+    case 0xff:
+        if (S16(0x84) == 0) {
+            v = UnitActor_GetDirection(b);
+            if (UnitActor_SwitchAnimation(a, b, 1, v, 0, 0, 0) == 0) return 0;
+            UnitActor_SetAnimationPaused(b, 1);
+            S16(0x84) = S16(0x84) + 1;
+        }
+        return 1;
+    }
+    if (again != 0) goto top;
+    if (U8(0x87) >= 0xff) {
+        U8(0x86) = U8(0x86) ^ 1;
+        S16(0x84) = 0;
+        U16(0x80) = U16(0x80) + 1;
+        U8(0x87) = 0;
+    }
+    return 0;
+}

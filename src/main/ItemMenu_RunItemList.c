@@ -138,7 +138,7 @@ extern s32 ItemMenu_PollQuantitySelectorClosed(void);
 extern s32 ItemMenu_GetSellPrice(u32);
 extern s32 ItemMenu_GetQuantityTouchRegion(void);
 extern void ItemMenu_RequestQuantitySelectorClose(void);
-extern void func_020f2088(u32, s32);
+extern void ItemMenu_SetItemListingFlag(u32, s32);
 extern void UiWindow_AdjustDefaultAnimatedNumber(s32);
 extern s32 UiWindow_IsDefaultNumberAnimationComplete(void);
 extern void Inventory_AdjustQuantity(u32, s32);
@@ -614,7 +614,7 @@ L_9524:
                     if (r10 != 0 && (u32)r10 < 0x19c) itemIdValid = 1;
                     else itemIdValid = 0;
                     if (itemIdValid != 0) {
-                        if (((ItemDataFlagAccess *)itemRecord)->b5 == 1) func_020f2088(r10, 0);
+                        if (((ItemDataFlagAccess *)itemRecord)->b5 == 1) ItemMenu_SetItemListingFlag(r10, 0);
                     }
                 }
                 r5 = 1;

@@ -38,7 +38,7 @@ extern s32 Unit_GetNthWeapon(s32, s32);
 extern s32 func_020621f8(s32);
 extern s32 func_0205d8b0(s32);
 extern s32 Unit_TestFlag(s32, s32);
-extern s32 func_02071c1c(s32, s32, s32, s32);
+extern s32 Battle_GetAbilityTargetResultClass(s32, s32, s32, s32);
 extern void MI_CpuFill8(void *, s32, s32);
 extern void UnitActor_RequestStatusIconFadeOut(void);
 extern s32 Unit_GetBattleSlotProperty(s32, s32);
@@ -59,7 +59,7 @@ extern s32 func_020634ec(s32);
 extern s32 BattleCalc_CallFunction();
 extern s32 func_02062464(s32);
 extern s32 abs(s32);
-extern void func_0206cf80(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void BattleVisual_RunUnitStateChangeSequence(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void MenuGraphics_EnableUnitAnimationAdvance(void);
 extern s32 UnitType_FindAbilityEntryIndex(s32, s32);
 extern void func_0206c760(s32, s32, s32, s32);
@@ -140,7 +140,7 @@ B:
         if (func_0205d8b0(a) == 0) goto Lend;
         r5 = func_0205d8b0(a);
         r4 = Unit_TestFlag(a, 0x33);
-        if (func_02071c1c(Battle_GetContext(), 0x31f, a, r5) == 0) goto Lend;
+        if (Battle_GetAbilityTargetResultClass(Battle_GetContext(), 0x31f, a, r5) == 0) goto Lend;
         MI_CpuFill8(&st, 0, 0x1c);
         UnitActor_RequestStatusIconFadeOut();
         st.f0 = 0;
@@ -214,7 +214,7 @@ B:
         q5 = Battle_GetContext();
         r11 = abs(r4);
         q4 = Battle_GetContext();
-        func_0206cf80(q6, *(s32 *)(q5 + 0xc90c), a, r11, r7, r10, r9,
+        BattleVisual_RunUnitStateChangeSequence(q6, *(s32 *)(q5 + 0xc90c), a, r11, r7, r10, r9,
                       q4 + 0x4c0 + 0xc000, Battle_GetContext() + 0xb4 + 0xc400, done);
         UnitActor_RequestStatusIconSelectionRebuild();
         UnitActor_RequestStatusIconFadeIn();

@@ -28,7 +28,7 @@ extern void UiImage_SetTexture(void *a, u32 b);
 extern void func_020f516c(u32 a);
 extern void func_020f613c(void);
 extern void func_020f5950(u32 a);
-extern void func_020ff458(O *o);
+extern void UiWindow_ApplyAndDisplayEntryResults(O *o);
 extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
 extern void UiObj_ShowTree(void *o);
 extern u32 func_020ff330(u32 a);
@@ -84,7 +84,7 @@ s32 func_020ffa54(O *o, M *m)
         if (o->fd8_2) func_020f516c(o->h84);
         func_020f613c();
         func_020f5950(o->h84);
-        func_020ff458(o);
+        UiWindow_ApplyAndDisplayEntryResults(o);
         UiObj_SetRect(o, r->h4, r->h6, r->h8, r->ha);
         UiObj_ShowTree(o);
         break;

@@ -32,7 +32,7 @@ typedef struct {
     Slot *f3c;
 } Obj;
 
-extern s32 func_020228d4(Obj *, s32);
+extern s32 EfxAux_FindPlaybackResourceIndex(Obj *, s32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void EfxAux_DrawSpriteFrame(u32, S *, u32, u32);
 
@@ -42,7 +42,7 @@ void EfxAux_DrawPlaybackNode(Obj *o, u32 *src, s32 idx, u32 flag)
     s32 a, b;
 
     a = o->f4[idx];
-    b = func_020228d4(o, o->f18[a]);
+    b = EfxAux_FindPlaybackResourceIndex(o, o->f18[a]);
     MI_CpuFill8(&s, 0, 0x54);
     s.f3c = o->f2c[idx];
     if (flag != 0) {

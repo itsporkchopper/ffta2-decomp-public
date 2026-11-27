@@ -4,7 +4,7 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 
 extern const char data_0211d494[];
 extern void *data_02131168;
-extern s32 func_020c912c(void *, s32, u8 *);
+extern s32 Battle_FindAiDestinationByUnitDistance(void *, s32, u8 *);
 s32 func_020c252c(S *s)
 {
     s32 *P, *Q;
@@ -14,7 +14,7 @@ s32 func_020c252c(S *s)
     ScriptVm_ReadArguments(s, data_0211d494, &X, &P, &Q);
     r4 = 0;
     if (P != 0 && Q != 0) r4 = a0;
-    s->f208 = func_020c912c(data_02131168, X, r4);
+    s->f208 = Battle_FindAiDestinationByUnitDistance(data_02131168, X, r4);
     if (r4 != 0) {
         *P = r4[0];
         *Q = r4[1];

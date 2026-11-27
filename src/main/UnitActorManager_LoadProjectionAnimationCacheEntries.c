@@ -15,7 +15,7 @@ typedef struct {
     N *f5b4[5];
 } W;
 
-extern const u16 data_02119c70[];
+extern const u16 gUnitActorProjectionSpriteResourceIds[];
 extern u32 UnitActorManager_ResolveProjectionAnimationId(u32, u32);
 extern N *List_FindByKey(N *, u32);
 extern N *UnitActorManager_AcquireAnimationCacheEntry(W *, N *);
@@ -33,7 +33,7 @@ BOOL UnitActorManager_LoadProjectionAnimationCacheEntries(W *w, u32 msg, u32 a2,
     BOOL ok;
     u32 r6;
     N *n;
-    const u16 *tab = data_02119c70;
+    const u16 *tab = gUnitActorProjectionSpriteResourceIds;
     N *p;
     s32 i;
     if (msg != 0x91) return 1;

@@ -10,7 +10,7 @@ typedef struct {
     s32 f20;
 } S;
 
-extern void func_020419f0(u8 *e);
+extern void Efx_ReleaseOamSpriteEntryBuffer(u8 *e);
 extern void Mem_FreeAny(u8 *p);
 extern void Mem_FreeThunk(u32 p);
 extern void Heap_FreeById(s32 a, s32 *b);
@@ -22,7 +22,7 @@ void Efx_ReleaseOamSpriteResourcePayload(S *s)
         s32 i = 0;
         goto cond;
     body:
-        func_020419f0(s->f14 + i * 8);
+        Efx_ReleaseOamSpriteEntryBuffer(s->f14 + i * 8);
         i++;
     cond:
         if (i < s->f10) goto body;

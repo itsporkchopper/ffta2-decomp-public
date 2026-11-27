@@ -63,7 +63,7 @@ typedef struct EfxPoolEntryAccess {
 
 typedef struct { u32 f0; u32 *resources[128]; } EfxSequenceResourceTableAccess;
 extern EfxSequenceResourceTableAccess *gEfxCurrentSequenceResourceTable;
-extern u8 data_02119800[];
+extern u8 gEfxAudioArchivePathTemplateStorage[];
 extern u8 gEfxAudioCommonArchiveSkipTag[];
 extern u8 gEfxAudioEventArchiveSkipTag[];
 extern u8 gEfxAudioSumnArchiveSkipTag[];
@@ -123,7 +123,7 @@ bj:
 bk:
             entryData = sequenceGroup + 0x14 + k * 0x34;
             if (entryData[0] == 5 && *(u32 *)(entryData + 0x2c) == 0 && entryData[0x2a] != 0) {
-                buf = *(EfxArchivePathBuffer *)data_02119800;
+                buf = *(EfxArchivePathBuffer *)gEfxAudioArchivePathTemplateStorage;
                 if (strstr(entryData + 0x12, gEfxAudioCommonArchiveSkipTag) == 0
                     && strstr(entryData + 0x12, gEfxAudioEventArchiveSkipTag) == 0
                     && strstr(entryData + 0x12, gEfxAudioSumnArchiveSkipTag) == 0) {

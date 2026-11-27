@@ -17,7 +17,7 @@ extern u8 data_0212619c[];
 extern s8 data_02126194;
 extern u8 gFileEntryQueue[];
 extern Ent gFileEntries[];
-extern s32 data_0211be18;
+extern s32 gFileEntryReadChunkSize;
 
 extern void FS_SeekFile(u8 *o, u32 a, u32 b);
 extern void FS_ReadFile(u8 *o, u32 a, u32 b);
@@ -53,7 +53,7 @@ body:
     FS_SeekFile(o, e->f4 + e->f14, 0);
     for (;;) {
         data_02126194 = 1;
-        n = data_0211be18;
+        n = gFileEntryReadChunkSize;
         if (rem > n) {
             rem -= n;
         } else {

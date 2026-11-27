@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 p[0xb]; u8 b0b, b0c; u8 p2[4]; u8 b11, b12; } T;
 extern u32 func_020f2130(u32 a, u32 b);
-extern u32 func_020ef40c(void);
+extern u32 SaveData_GetCalendarDayIndex(void);
 s32 func_020f3fa0(T *t, s32 flag)
 {
     s32 v;
@@ -15,7 +15,7 @@ s32 func_020f3fa0(T *t, s32 flag)
             u32 s = t->b0c;
             if (s == 0) s = 1;
             a = func_020f2130(t->b0b, s);
-            b = func_020ef40c();
+            b = SaveData_GetCalendarDayIndex();
             if (a > b) {
                 v = a - b;
             } else {

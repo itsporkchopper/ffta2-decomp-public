@@ -27,7 +27,7 @@ extern s32 func_02045218(u8 *out, s32 ptr, s32 a, s32 b, s32 c, s32 d, s32 e, s3
 extern s32 UnitList_CollectUnits(s32 a, s32 b, s32 *c, s32 d);
 extern s32 func_02065ec4(s32 a);
 extern s32 SaveData_GetFlag(s32 a);
-extern s32 func_020967dc(s32 a);
+extern s32 EventScript_ResolvePlacementTemplateIndex(s32 a);
 extern s32 func_0209698c(s32 a, u8 *b, u8 *c);
 extern s32 abs(s32 a);
 extern s32 _s32_div_f(s32 a, s32 b);
@@ -246,7 +246,7 @@ s32 Battle_BuildAbilityTileList(u8 *out, s32 ptr, u16 pA, u16 pB, u32 flags, u8 
         Dir_GetDelta(t, (s8 *)&v33, (s8 *)&v32);
         return func_02045218(out, ptr, (s8)a5, (s8)a6, (s8)(a5 + (s8)v33), (s8)(a6 + (s8)v32), s->b0d, s->b0e << 4, v35, v34);
     case 19:
-        if (func_020967dc(0x7f) == 0xff) return 0;
+        if (EventScript_ResolvePlacementTemplateIndex(0x7f) == 0xff) return 0;
         cnt = 0;
         i = 4;
         goto c19;

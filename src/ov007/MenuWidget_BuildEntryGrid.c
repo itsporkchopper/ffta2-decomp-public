@@ -4,7 +4,7 @@ typedef struct MenuWidgetEntryGridCell { u16 entryId; u8 neighborMask; u8 lo : 4
 
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void MenuWidget_PopulateEntryGridCell(u8 *p, u32 id);
-extern s32 func_020f5e4c(u32 id);
+extern s32 MenuWidget_GetEntryGridOrder(u32 id);
 extern u8 gMenuWidgetGridNeighborFirstDeltaX[];
 extern u8 gMenuWidgetGridNeighborOffsetSuffix[];
 
@@ -80,7 +80,7 @@ c5:
         if (scanIndex < 8) goto b5;
     }
     if (cell->b4) {
-        s32 entryMetric = func_020f5e4c(cell->entryId);
+        s32 entryMetric = MenuWidget_GetEntryGridOrder(cell->entryId);
         if (entryMetric < minimumMetric) {
             minimumMetric = entryMetric;
             minimumMetricCellIndex = cellIndex;

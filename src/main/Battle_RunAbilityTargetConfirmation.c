@@ -11,7 +11,7 @@ extern s32 Battle_SetUnitSelectionEnabled(s32 a);
 extern void Battle_DisableCursorHeightWindow(void);
 extern s32 Unit_GetNthWeapon(s32 o, s32 k);
 extern s32 Battle_RefreshAbilityTargetHighlights(u8 *g, s32 a, s32 b, u16 c, u8 e, u8 f, s8 h, s8 k, s32 d);
-extern s32 func_02072804(u32 *out, u8 *g, s32 obj, void *cmp, H *wp, u8 h, u8 k, s32 fl);
+extern s32 Battle_CollectAbilityTargetUnits(u32 *out, u8 *g, s32 obj, void *cmp, H *wp, u8 h, u8 k, s32 fl);
 extern void UnitActor_SetPalettePulseEnabledForUnitArray(u32 *a, s32 n, s32 v);
 extern void Battle_SetUnitWindowSelection(s32 a, s32 b, s32 c, void *d);
 extern s32 AbilityData_GetRecord(u32 a);
@@ -21,7 +21,7 @@ extern void MapCursor_GetTilePosition(s16 *a, s16 *b, s16 *c);
 extern s32 UnitList_FindIndexAtTile(u32 *a, s32 n, u32 x, u32 y);
 extern s32 Unit_GetTilePosition(s32 o, u8 *x, u8 *y);
 extern void MapCursor_SetTilePosition(u8 x, u8 y);
-extern s32 func_02072ffc(u8 *g, u16 k, s32 obj, s32 obj2, s16 *p5, s16 *p6, u8 p7, u8 p8, s32 p9, void *buf, s32 cnt);
+extern s32 Battle_CalculateAbilityTargetPreview(u8 *g, u16 k, s32 obj, s32 obj2, s16 *p5, s16 *p6, u8 p7, u8 p8, s32 p9, void *buf, s32 cnt);
 extern void UiWindow_SetPercentAndValue(u8 a, s16 b);
 extern s32 func_020c37a8(s32 a);
 extern void Battle_UpdateAbilityTargetWindowAndCursor(u8 *g, s32 n, s32 obj, u16 r4v, s32 p5, u8 A, u8 B, u8 C, u8 D, s32 E, s32 F, s32 G, void *arr, s32 an);
@@ -30,7 +30,7 @@ extern s32 HitRects_InitIndexedStorage(s32 a);
 extern void HitRects_Add(s32 h, s32 *r, s32 n);
 extern void HitRects_Register(s32 h);
 extern s32 UiWindow_GetPercentValueBounds(s32 *r);
-extern s32 func_020e0274(s32 *r);
+extern s32 UiWindow_GetTargetConfirmationHitRect(s32 *r);
 extern void Task_WaitForInputOrTimeout(void *o, s32 a, s32 b, s32 c, s32 e);
 extern s32 Pad_GetPressed(void);
 extern s32 Touch_GetFlags(void);
@@ -42,7 +42,7 @@ extern void *UnitActorManager_FindActorCoveringTile(void *a, u32 b, u32 c);
 extern s32 UnitActor_GetUnit(void *a);
 extern s32 func_02071d24(u8 *g, s32 obj, s32 v2, u16 k, u8 a, u8 b, u8 c, u8 d, s32 e, s32 f, s32 p9, s16 *l);
 extern void HitRects_Unregister(s32 h);
-extern void func_020e06b0(void);
+extern void UiWindow_HidePercentAndValue(void);
 extern void Battle_EnableCursorHeightWindow(void);
 #pragma opt_propagation off
 #pragma opt_lifetimes off
@@ -105,7 +105,7 @@ s32 Battle_RunAbilityTargetConfirmation(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, 
         cnt44 = 1;
         ok = 0;
     } else {
-        cnt44 = func_02072804(arr138, g, obj, P, wp, p6, p7, p10);
+        cnt44 = Battle_CollectAbilityTargetUnits(arr138, g, obj, P, wp, p6, p7, p10);
         UnitActor_SetPalettePulseEnabledForUnitArray(arr138, cnt44, 1);
         if (cnt44 != 0) {
             ok = 1;
@@ -138,7 +138,7 @@ s32 Battle_RunAbilityTargetConfirmation(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, 
         MapCursor_SetModeForAbility(p11, wp->f0, 4);
     }
     if (p9 == 0 && cnt44 > 0) {
-        t40 = func_02072ffc(g, wp->f0, obj, arr138[i9], &s64, &s62, p6, p7, p10 != 0, buf88, 4);
+        t40 = Battle_CalculateAbilityTargetPreview(g, wp->f0, obj, arr138[i9], &s64, &s62, p6, p7, p10 != 0, buf88, 4);
         if (func_02047068(wp->f0) == 0) {
             UiWindow_SetPercentAndValue(s64, s62);
         }
@@ -165,12 +165,12 @@ s32 Battle_RunAbilityTargetConfirmation(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, 
         if (p9 == 0) {
             if (UiWindow_GetPercentValueBounds(s78) != 0) HitRects_Add(h3c, s78, 0x10);
         }
-        if (func_020e0274(s78) != 0) HitRects_Add(h3c, s78, 0x10);
+        if (UiWindow_GetTargetConfirmationHitRect(s78) != 0) HitRects_Add(h3c, s78, 0x10);
         HitRects_Register(h3c);
     } else {
         switch ((s32)wp->f0) {
         case 0x198: case 0x199: case 0x19a: case 0x19b: case 0x1c5:
-            if (func_020e0274(s78) != 0) {
+            if (UiWindow_GetTargetConfirmationHitRect(s78) != 0) {
                 s78[2] >>= 1;
                 HitRects_Add(h3c, s78, 0x10);
                 HitRects_Register(h3c);
@@ -202,7 +202,7 @@ s32 Battle_RunAbilityTargetConfirmation(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, 
             if (r10 & 0x110) {
                 i9 = (s32)((u32)i9 + 1);
                 if (i9 >= cnt44) i9 = 0;
-                t40 = func_02072ffc(g, wp->f0, obj, arr138[i9], &s60, &s5e, p6, p7, p10 != 0, buf88, 4);
+                t40 = Battle_CalculateAbilityTargetPreview(g, wp->f0, obj, arr138[i9], &s60, &s5e, p6, p7, p10 != 0, buf88, 4);
                 {
                     s32 a = (p10 != 0);
                     s32 b = (wp->f8 == 2);
@@ -215,7 +215,7 @@ s32 Battle_RunAbilityTargetConfirmation(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, 
             } else if (r10 & 0x220) {
                 i9 = (s32)((u32)i9 - 1);
                 if (i9 < 0) i9 = cnt4c;
-                t40 = func_02072ffc(g, wp->f0, obj, arr138[i9], &s60, &s5e, p6, p7, p10 != 0, buf88, 4);
+                t40 = Battle_CalculateAbilityTargetPreview(g, wp->f0, obj, arr138[i9], &s60, &s5e, p6, p7, p10 != 0, buf88, 4);
                 {
                     s32 a = (p10 != 0);
                     s32 b = (wp->f8 == 2);
@@ -290,7 +290,7 @@ L3c50:
     }
     HitRects_Unregister(h3c);
     Battle_UpdateAbilityTargetWindowAndCursor(g, 0, 0, wp->f0, 0, 0, 0, 0, 0, p9, 0, p10 != 0, 0, 0);
-    func_020e06b0();
+    UiWindow_HidePercentAndValue();
     if (r10 == 0) Battle_EnableCursorHeightWindow();
     return r10;
 }

@@ -4,8 +4,8 @@ extern T *func_020cb288(u32 id);
 extern u32 func_020d3a5c(u16 v);
 extern u32 SaveData_GetFlag(u16 v);
 extern u32 SaveData_GetByteVariable(u16 v);
-extern u32 func_020ef450(u8 v);
-extern u32 func_020ef41c(u8 v);
+extern u32 SaveData_GetCalendarMonth(u8 v);
+extern u32 SaveData_GetCalendarDayOfMonth(u8 v);
 extern u32 UnitRoster_HasLearnedAbility(u16 v, u32 f);
 u32 func_020f3124(u32 id)
 {
@@ -28,11 +28,11 @@ u32 func_020f3124(u32 id)
         flag = 1;
     }
     if (t->b11 != 0) {
-        if (t->b11 != func_020ef450(t->b11)) return 0;
+        if (t->b11 != SaveData_GetCalendarMonth(t->b11)) return 0;
         flag = 1;
     }
     if (t->b12 != 0) {
-        if (t->b12 != func_020ef41c(t->b12)) return 0;
+        if (t->b12 != SaveData_GetCalendarDayOfMonth(t->b12)) return 0;
         flag = 1;
     }
     if (t->h14 != 0) {

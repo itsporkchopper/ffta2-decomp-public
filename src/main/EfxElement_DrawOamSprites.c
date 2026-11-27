@@ -58,7 +58,7 @@ typedef struct {
 
 typedef struct { u32 a; u16 b; } Oam;
 
-extern u32 data_0211c10c;
+extern u32 gEfxOamSpriteDrawingEnabled;
 extern const s16 data_02114774[];
 extern s32 DualScreen3D_IsEnabled(void);
 extern s32 DualScreen3D_GetSwapParity(void);
@@ -93,7 +93,7 @@ void EfxElement_DrawOamSprites(S *o)
     if (p->f150 == 0 || p->f151 == 0) {
         return;
     }
-    if (data_0211c10c == 0) {
+    if (gEfxOamSpriteDrawingEnabled == 0) {
         return;
     }
     ox = (o->f1f8 * 100) / 4096;

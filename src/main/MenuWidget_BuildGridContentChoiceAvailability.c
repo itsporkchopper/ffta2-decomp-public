@@ -1,0 +1,91 @@
+#include "types.h"
+
+extern u8 data_0211b724[];
+
+extern s32 func_020f52bc(s32);
+extern s32 func_ov007_02141c90(void);
+extern u32 func_020d3a5c(void);
+extern s32 func_020f5e98(s32);
+extern s32 func_020f5f60(s32);
+extern s32 ItemSelect_CollectOwnedItemsByCategory(s32, s32, s32);
+extern s32 func_02106a18(void);
+extern s32 func_02106a60(s32, s32);
+
+typedef struct {
+    u8 n;
+    u8 e[1][2];
+} L;
+typedef u8 P[2];
+static inline s32 nz(s32 v)
+{
+    switch (v) {
+    default:
+        return 1;
+    case 0:
+        return 0;
+    }
+}
+
+#pragma opt_strength_reduction off
+#pragma opt_lifetimes off
+void MenuWidget_BuildGridContentChoiceAvailability(L *l)
+{
+    P *e;
+    u8 *out;
+    s32 i;
+    u8 t;
+    u32 n;
+    l->n = 0;
+    e = (P *)((u8 *)l + 1);
+    i = 0;
+    goto cond;
+body:
+    n = l->n;
+    out = e[n];
+    out[0] = 0;
+    t = data_0211b724[i];
+    switch (t) {
+    case 0:
+        if (func_020f52bc(0x2100) != 0) {
+            out[0] = 1;
+        }
+        break;
+    case 1:
+        if (func_ov007_02141c90() != 0) {
+            out[0] = 1;
+        }
+        break;
+    case 2:
+        if (func_020d3a5c() >= 0x17c) {
+            out[0] = 1;
+        }
+        break;
+    case 3:
+        if (func_020f5e98(4) != 0) {
+            out[0] = 1;
+        } else if (func_020f5f60(4) != 0) {
+            out[0] = 1;
+        }
+        break;
+    case 4:
+        if (nz(ItemSelect_CollectOwnedItemsByCategory(0xff, 0, 1)) != 0) {
+            out[0] = 1;
+        }
+        break;
+    case 5:
+        if (func_02106a18() != 0) {
+            out[0] = 1;
+        }
+        break;
+    case 6:
+        if (nz(func_02106a60(0, 1)) != 0) {
+            out[0] = 1;
+        }
+        break;
+    }
+    out[1] = t;
+    l->n++;
+    i++;
+cond:
+    if (i < 7) goto body;
+}

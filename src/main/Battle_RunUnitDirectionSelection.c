@@ -19,7 +19,7 @@ extern void BattleVisual_LoadDirectionCursorFrame(B *, F *);
 extern void Task_WaitForInputOrTimeout(F *, u32, u32, u32, u32);
 extern void UnitActor_GetTilePosition(O *, u8 *, u8 *);
 extern u8 Battle_GetDirectionTowardNearestFilteredUnitOrRandom(u32, u32, u32);
-extern u8 func_02064dcc(u32, u32, u32);
+extern u8 Battle_GetPreferredUnitFacingDirection(u32, u32, u32);
 extern void Battle_RemoveFirstActionCommand(u8 *);
 extern u32 Pad_GetPressed(void);
 extern u32 Battle_ApplyDirectionTouchInput(u32, O *, u8 *, u8 *);
@@ -80,7 +80,7 @@ u32 Battle_RunUnitDirectionSelection(u32 a, O *o, u32 c, u32 d, u32 e, F *f)
                 l.b20 = Battle_GetDirectionTowardNearestFilteredUnitOrRandom(UnitActor_GetUnit(o), l.b1f, l.b1e);
             } else if (l.b20 == 0xfe) {
                 UnitActor_GetTilePosition(o, &l.b1d, &l.b1c);
-                l.b20 = func_02064dcc(UnitActor_GetUnit(o), l.b1d, l.b1c);
+                l.b20 = Battle_GetPreferredUnitFacingDirection(UnitActor_GetUnit(o), l.b1d, l.b1c);
             }
             Battle_RemoveFirstActionCommand(Battle_GetContext());
         } else {
