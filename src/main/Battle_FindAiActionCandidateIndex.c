@@ -11,13 +11,13 @@ typedef struct N {
     u16 h24;
 } N;
 
-extern void *func_020ca0dc(void *);
+extern void *Battle_GetCurrentAiActionList(void *);
 extern N *Battle_GetAiActionCandidateByIndex(void *, s32);
 
 s32 Battle_FindAiActionCandidateIndex(void *a, s32 idx, s32 key, s32 key2)
 {
     N *n;
-    func_020ca0dc(a);
+    Battle_GetCurrentAiActionList(a);
     n = Battle_GetAiActionCandidateByIndex(a, idx);
     goto cond;
 body:

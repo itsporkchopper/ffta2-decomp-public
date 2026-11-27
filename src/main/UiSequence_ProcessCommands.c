@@ -44,7 +44,7 @@ extern BOOL UiWindow_IsRequestComplete(u32 h);
 extern void UiWindow_DestroyRequest(u32 h);
 extern u32 UiWindow_QueryRequestLifecycleCode(u32 h);
 extern u32 func_020af7e0();
-extern u32 func_020af770(u32 v);
+extern u32 MenuGraphics_StartSubDisplayMessageTransition(u32 v);
 extern u32 func_020af8a4();
 extern void func_020af834(u32 v);
 extern u32 func_020afa64();
@@ -53,7 +53,7 @@ extern void UiWindow_SetResourceRequestPaused(u32 h, u32 v);
 extern void UiWindow_SetResourceRequestLoopRange(u32 h, void *p);
 extern void SndPlayer_Start(void *p, u32 v);
 extern void SndPlayer_FadeVolume(u32 a, u32 b, u32 c);
-extern const u32 data_0211b188[];
+extern const u32 gUiSequenceCommonSoundBankMasks[];
 extern u32 Sound_HasCommonBank(u32 v);
 extern void Sound_PlayMenuEffect(u32 v);
 extern void Sound_PlayBattleEffect(u32 v);
@@ -198,7 +198,7 @@ top:
         C15 *p = (C15 *)e->p;
         switch (p->b0) {
         case 0:
-            if (func_020af7e0() == 0) func_020af770(0);
+            if (func_020af7e0() == 0) MenuGraphics_StartSubDisplayMessageTransition(0);
             break;
         case 1:
             if (func_020af8a4() == 0) func_020af834(p->h2);
@@ -252,7 +252,7 @@ top:
         u16 lo = x;
         u16 idx = (s32)x >> 16;
         r6 = 1;
-        if (Sound_HasCommonBank(data_0211b188[idx]) != 0) {
+        if (Sound_HasCommonBank(gUiSequenceCommonSoundBankMasks[idx]) != 0) {
             switch (idx) {
             case 0: Sound_PlayMenuEffect(lo); break;
             case 1: Sound_PlayBattleEffect(lo); break;

@@ -1,5 +1,5 @@
 #include "types.h"
-extern BOOL func_0208b04c(u32, u32);
+extern BOOL Map_IsTileAllowedForCursorBounds(u32, u32);
 void Map_FindInitialCursorTile(u8 *o)
 {
     u8 i = 0;
@@ -12,7 +12,7 @@ body:
     j = i;
     for (;;) {
         k = i - j;
-        if (func_0208b04c(k, j) != 0) {
+        if (Map_IsTileAllowedForCursorBounds(k, j) != 0) {
             o[0] = k;
             o[1] = j;
             return;

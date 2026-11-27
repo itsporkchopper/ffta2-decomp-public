@@ -4,7 +4,7 @@ extern u32 Msg_GetString(u32 a, s32 b, s32 c);
 extern u32 UnitList_CollectUnits(s32 a, s32 b, u8 *c, s32 d);
 extern u32 Unit_GetProperty(u32 a, s32 b);
 extern void BitArray_Set(u8 *p, s32 i, s32 v);
-extern s32 func_0205cc84(u32 a, s32 b, s32 c);
+extern s32 Unit_IsTileTraversable(u32 a, s32 b, s32 c);
 extern u32 *func_020bca7c(void);
 extern void BattleMenu_DisableEntry(void *self, s32 i);
 typedef struct {
@@ -59,7 +59,7 @@ body:
             if (!chk(h, 4)) f = 0;
         }
         if (f) BitArray_Set((u8 *)self + 0x3c4 + 0x400, j, 1);
-        if (func_0205cc84(self->f5c4[j], (s8)(u8)self->b, (s8)(u8)self->c) == 0) {
+        if (Unit_IsTileTraversable(self->f5c4[j], (s8)(u8)self->b, (s8)(u8)self->c) == 0) {
             BitArray_Set((u8 *)self + 0x3c4 + 0x400, j, 1);
         } else if (((*func_020bca7c() << 23) >> 31) != 0) {
             BattleMenu_DisableEntry(self, j);

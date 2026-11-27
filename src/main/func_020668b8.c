@@ -1,13 +1,13 @@
 #include "types.h"
 extern s32 SaveData_GetByteVariable(s32 a);
 extern s32 func_02066834(s32 v, u8 *a, u8 *b);
-extern void func_02097344(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
+extern void SaveData_UpdateTileFlagRectangle(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
 s32 func_020668b8(void)
 {
     u8 y, x;
     if (func_02066834(SaveData_GetByteVariable(0x173), &y, &x) == 0)
         return 0;
-    func_02097344(2, 0, 0, y, x, y, x);
-    func_02097344(2, 1, 0xc, y, x, y, x);
+    SaveData_UpdateTileFlagRectangle(2, 0, 0, y, x, y, x);
+    SaveData_UpdateTileFlagRectangle(2, 1, 0xc, y, x, y, x);
     return 1;
 }

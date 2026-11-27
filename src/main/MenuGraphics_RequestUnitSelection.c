@@ -7,7 +7,7 @@ extern s32 data_02130c04[];
 extern s32 MenuGraphics_GetSelectedUnit(void);
 extern void MenuGraphics_ClearStatusTextObject(void);
 extern s32 Battle_FindCachedUnitOrderIndex(s32, s32);
-extern s32 func_020ad014(s32, s32);
+extern s32 MenuGraphics_QueueUnitStripSelectionScroll(s32, s32);
 s32 MenuGraphics_RequestUnitSelection(s32 a) {
     s32 i;
     s32 d;
@@ -46,11 +46,11 @@ s32 MenuGraphics_RequestUnitSelection(s32 a) {
         return 1;
     }
     if (d > 0) {
-        if (func_020ad014(6, d & 0xff) != 0) {
+        if (MenuGraphics_QueueUnitStripSelectionScroll(6, d & 0xff) != 0) {
             return 1;
         }
     } else {
-        if (func_020ad014(5, -d & 0xff) != 0) {
+        if (MenuGraphics_QueueUnitStripSelectionScroll(5, -d & 0xff) != 0) {
             return 1;
         }
     }

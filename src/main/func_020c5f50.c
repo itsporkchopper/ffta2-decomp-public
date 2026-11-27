@@ -8,7 +8,7 @@ extern W *Battle_GetAiTargetTileIndexList(S *s);
 extern u8 *Battle_GetContext(void);
 extern u8 *UnitActor_FindByUnit(u8 *p, u32 a);
 extern u16 Unit_GetNthWeapon(u32 a, u32 b);
-extern s32 func_02045f50(u8 *buf, u32 a, u16 b, u16 c, u32 d, u32 e, u32 f, s32 g, s32 h);
+extern s32 Battle_BuildAbilityTileList(u8 *buf, u32 a, u16 b, u16 c, u32 d, u32 e, u32 f, s32 g, s32 h);
 extern u32 Unit_GetProperty(u32 a, u32 b);
 extern u32 BattleSlot_GetProperty(u32 a, u32 b);
 extern s32 Battle_IsActorTileAllowedBySearchAndObjects(u8 *q, u32 x, u32 y, u32 n);
@@ -35,7 +35,7 @@ BOOL func_020c5f50(S *s, u16 a, u8 x, u8 y, u32 flag)
     sx = (s8)x;
     base = (u8 *)s + 0x10008;
     base2 = (u8 *)s + 0x10808;
-    n = func_02045f50(base, s->f0, id, a, 0x10, x, y, sx, sy);
+    n = Battle_BuildAbilityTileList(base, s->f0, id, a, 0x10, x, y, sx, sy);
     w->cnt = 0;
     lim = Unit_GetProperty(s->f0, 1);
     if (flag == 0) {
@@ -48,7 +48,7 @@ BOOL func_020c5f50(S *s, u16 a, u8 x, u8 y, u32 flag)
     goto cond;
 body:
     if (Battle_IsActorTileAllowedBySearchAndObjects(q, ((Pr *)base)[i].x, ((Pr *)base)[i].y, lim) != 0) {
-        s32 m = func_02045f50(base2, s->f0, id, a, 1, ((Pr *)base)[i].x, ((Pr *)base)[i].y, sx, sy);
+        s32 m = Battle_BuildAbilityTileList(base2, s->f0, id, a, 1, ((Pr *)base)[i].x, ((Pr *)base)[i].y, sx, sy);
         if (m != 0 && Array_ContainsBytePair(base2, m, ((Pr *)base)[i].x, ((Pr *)base)[i].y) == 0) {
             w->arr[w->cnt++] = s->w * ((Pr *)base)[i].y + ((Pr *)base)[i].x;
         }

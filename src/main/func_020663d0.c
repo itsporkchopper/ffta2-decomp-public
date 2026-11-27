@@ -9,7 +9,7 @@ extern s32 Unit_GetFootprintTiles(u8 *, u32, u32, u32);
 extern BOOL func_02062228(u32, u32);
 extern void Dir_GetDelta(u32, s8 *, s8 *);
 extern BOOL Unit_FootprintContainsTile(u32, u32, u8, u8, u8);
-extern BOOL func_0205cc84(u32, s32, s32);
+extern BOOL Unit_IsTileTraversable(u32, s32, s32);
 extern BOOL func_02046a84(u32, u32, u32, u32, u8);
 extern E *Array_FindFourByteRecordByBytePair(E *, s32, u32, u32);
 #pragma opt_lifetimes off
@@ -61,7 +61,7 @@ kbody:
             uy = (u8)dy;
             ux = (u8)dx;
             if (Unit_FootprintContainsTile(e, x, y, ux, uy)) goto knext;
-            if (!func_0205cc84(o, dx, dy)) goto knext;
+            if (!Unit_IsTileTraversable(o, dx, dy)) goto knext;
             if (!func_02046a84(v10, ux, uy, pr[0], pr[1])) goto knext;
             ent = Array_FindFourByteRecordByBytePair(a, n, ux, uy);
             if (ent == 0) {

@@ -66,7 +66,7 @@ static s32 d34 = 1;         /* +0x34 (MenuGraphics_PollSharedResourceFadeIn only
 
 extern s32 func_02057344(s32 a);
 extern s32 func_02057330(s32 a);
-extern void func_020af650(s32 a, s32 b);
+extern void MenuGraphics_CreateSubDisplayMessageText(s32 a, s32 b);
 extern void func_020af750(u32 *a);
 extern void func_020af478(s32 a, s32 b);
 extern void func_020af508(u32 *a);
@@ -127,7 +127,7 @@ void MenuGraphics_UpdateSubDisplayTransitionState(void)
         v2 = 0;
         if (func_02057344(data_0211d2b8) == 1) return;
         x4 = data_0211d2b8;
-        func_020af650(1, 0);
+        MenuGraphics_CreateSubDisplayMessageText(1, 0);
         func_020af750(&x4);
         return;
     case 2:
@@ -225,7 +225,7 @@ void MenuGraphics_UpdateSubDisplayTransitionState(void)
             }
             if (data_0211d2b8 != -1) {
                 func_020af750((u32 *)&data_0211d2b8);
-                func_020af650(1, 0);
+                MenuGraphics_CreateSubDisplayMessageText(1, 0);
             }
             if (data_0211d2ac != -1) {
                 r4 = func_02057330(data_0211d2ac);

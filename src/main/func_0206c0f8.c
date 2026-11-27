@@ -21,7 +21,7 @@ extern void BattleVisual_RunUnitHideOrEffectSequence(u32, u32, u32, Vt *);
 extern void Efx_RequestHandleReleaseThunk(u32);
 extern void Battle_BuildUnitOrder(void *, s32, s32, s32, u32 *, s32, s32);
 extern s32 func_020adbe4(void);
-extern void func_020ad2dc(u32 *, s32, s32);
+extern void MenuGraphics_StartUnitStripUnitListTransition(u32 *, s32, s32);
 extern void *UnitActor_FindByUnit(void *, u32);
 extern void UnitActor_Release(void *, void *);
 extern void func_0205d69c(u32);
@@ -62,7 +62,7 @@ s32 func_0206c0f8(void *s)
     if (Unit_TestFlagSafe(id, 2) == 0) {
         Battle_BuildUnitOrder((u8 *)Battle_GetContext() + 0x380 + 0xc000, 0, 0x18, 0, &id, 1, 0x32);
         if (func_020adbe4() != 0) {
-            func_020ad2dc(&id, 1, 1);
+            MenuGraphics_StartUnitStripUnitListTransition(&id, 1, 1);
             r5 = 1;
             do {
                 Battle_GetContext()->vt->f(r5);

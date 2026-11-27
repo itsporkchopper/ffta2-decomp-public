@@ -5,9 +5,9 @@ typedef struct { u8 x, y; } Pr;
 
 extern s32 Unit_GetBattleSlotProperty(u32 a, u32 b);
 extern s32 Unit_GetFootprintTiles(u8 *buf, u32 a, u32 b, u32 c);
-extern s32 func_02045f50(u8 *buf, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, s32 g, s32 h);
+extern s32 Battle_BuildAbilityTileList(u8 *buf, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, s32 g, s32 h);
 extern s32 Battle_ScoreAiAbilityFootprint(void *s, u8 *base, u32 n, u32 b, u32 x, u32 y, u32 z);
-extern u8 *func_020c4bec(void *s);
+extern u8 *Battle_AllocateAiPositionCandidate(void *s);
 extern void MI_CpuFill8(u8 *p, u32 v, u32 n);
 extern s32 Rand_NextU16(void);
 
@@ -33,7 +33,7 @@ s32 Battle_BuildAiAbilityCandidateAtCurrentTile(T *s, u32 b, u32 c)
     y = Unit_GetBattleSlotProperty(c, 0x2f);
     cnt = Unit_GetFootprintTiles((u8 *)buf, c, x & 0xff, y & 0xff);
     base = (u8 *)s + 8 + 0x10000;
-    n = func_02045f50(base, s->f0, 0, b, 1, s->f4, s->f5, (s8)s->f4, (s8)s->f5);
+    n = Battle_BuildAbilityTileList(base, s->f0, 0, b, 1, s->f4, s->f5, (s8)s->f4, (s8)s->f5);
     if (n == 0) {
         return 0;
     }
@@ -51,7 +51,7 @@ jb:
         if (r != 0) {
             if (r > 0xff) r = 0xff;
             if (r < 0) r = 0;
-            e = func_020c4bec(s);
+            e = Battle_AllocateAiPositionCandidate(s);
             if (e == 0) {
                 return s->n;
             }

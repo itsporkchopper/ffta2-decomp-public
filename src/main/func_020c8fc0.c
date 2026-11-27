@@ -3,7 +3,7 @@
 typedef struct { u8 p0[4]; u8 b4, b5; u8 p1[2]; u8 b8, b9; } S;
 extern s32 func_020984d8(s32 a);
 extern s32 func_020967dc(s32 a);
-extern s32 func_02045f50(u8 *p, u32 a, u32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h);
+extern s32 Battle_BuildAbilityTileList(u8 *p, u32 a, u32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h);
 extern u32 Unit_FindAtTile(u32 a, u32 b);
 extern s32 Rand_NextU16(void);
 extern void Array_SortGridIndicesByMode(u8 *s, s32 k, u32 n);
@@ -21,7 +21,7 @@ s32 func_020c8fc0(u8 *self, s32 a, s32 b, u8 *c)
     y = self[5];
     x = self[4];
     p = self + 8 + 0x10000;
-    n = func_02045f50(p, *(u32 *)self, 0, a, 0, x, y, (s8)x, (s8)y);
+    n = Battle_BuildAbilityTileList(p, *(u32 *)self, 0, a, 0, x, y, (s8)x, (s8)y);
     if (n == 0) return 0;
     base = self + 0x80 + *(s32 *)(self + 0x74) * 0x802;
     cnt = (u16 *)(base + 0x800);

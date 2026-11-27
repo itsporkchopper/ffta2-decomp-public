@@ -10,7 +10,7 @@ typedef struct {
 extern const u8 data_ov007_0214279c[];
 extern u32 func_020f5e98(u32 a);
 extern u32 func_020f52bc(u32 a);
-extern u32 func_020f52dc(u32 a, void *b, u32 c);
+extern u32 MenuWidget_CollectFilteredEntryIdsThunk(u32 a, void *b, u32 c);
 extern u32 func_020f5f80(u32 a, void *b, u32 c);
 extern u32 func_020f6028(u32 a);
 extern u32 func_020f5ff8(u32 a);
@@ -54,7 +54,7 @@ u32 func_ov007_0213d4f4(u8 t, R *r)
         }
         break;
     case 3:
-        if (func_020f52dc(0x4002100, buf, 1) != 0) {
+        if (MenuWidget_CollectFilteredEntryIdsThunk(0x4002100, buf, 1) != 0) {
             r->code = 0xafdf;
             r->ok = 1;
             r->w4 = *(u16 *)buf;

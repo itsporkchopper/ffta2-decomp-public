@@ -5,7 +5,7 @@ typedef struct {
     s32 f88;
 } O;
 extern O *UiWindow_FindNumericWindowByKind(s32 a);
-extern void func_020bd2fc(s32 a);
+extern void SaveData_AdjustBoundedIntCounter(s32 a);
 void UiWindow_AddNumericWindowValue(s32 a, s32 d)
 {
     O *o = UiWindow_FindNumericWindowByKind(a);
@@ -13,7 +13,7 @@ void UiWindow_AddNumericWindowValue(s32 a, s32 d)
         return;
     }
     if (o->f84 == 0) {
-        func_020bd2fc(d);
+        SaveData_AdjustBoundedIntCounter(d);
     } else {
         o->f88 += d;
     }

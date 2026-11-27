@@ -7,7 +7,7 @@ typedef struct { Ent *head; } L;
 typedef struct { u8 p[4]; u8 f4; u8 f5; } G;
 extern G *data_02131168;
 extern u32 Unit_TestFlag(u32 o, u32 n);
-extern L *func_020ca0dc(u32 *a);
+extern L *Battle_GetCurrentAiActionList(u32 *a);
 extern s32 func_02045748(u32 id);
 extern s32 Rand_NextU16(void);
 extern void func_020c7334(void *a, Ent *e);
@@ -52,7 +52,7 @@ void func_020c7448(u32 *a, u32 mode)
     fa = Unit_TestFlag(a[0], 0x10);
     cnt = 0;
     k = (u8)mode;
-    l = func_020ca0dc(a);
+    l = Battle_GetCurrentAiActionList(a);
     e = l->head;
     goto cond;
 body:

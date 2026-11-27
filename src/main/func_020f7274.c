@@ -56,7 +56,7 @@ extern void MenuWidget_SetTimedMessageHostMessageId(void *, u32);
 extern void MenuWidget_SetTimedMessageHostPreset(void *, s32);
 extern void Sound_PlayMenuEffect(s32);
 extern void Graphics_RequestScreenFade(s32, s32, s32, s32);
-extern void func_020f710c(O *);
+extern void MenuWidget_EnsureDefaultNumericWindow(O *);
 
 s32 func_020f7274(O *o, u32 st)
 {
@@ -195,7 +195,7 @@ s32 func_020f7274(O *o, u32 st)
     case 4:
     case 5:
     case 14:
-        func_020f710c(o);
+        MenuWidget_EnsureDefaultNumericWindow(o);
         break;
     }
     return 1;

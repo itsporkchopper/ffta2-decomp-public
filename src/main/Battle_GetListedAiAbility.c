@@ -1,12 +1,12 @@
 #include "types.h"
 typedef struct N { struct N *next; u8 p[0xc]; u16 h; } N;
 typedef struct { N *head; } H;
-extern H *func_020c9ef4(u32 o);
+extern H *Battle_GetCurrentAiAbilityList(u32 o);
 u32 Battle_GetListedAiAbility(u32 o, s32 idx)
 {
     s32 i;
     N *n;
-    n = func_020c9ef4(o)->head;
+    n = Battle_GetCurrentAiAbilityList(o)->head;
     i = 0;
     goto c;
 b:

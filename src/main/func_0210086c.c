@@ -25,7 +25,7 @@ typedef struct {
 extern const char data_0211e6b8[];
 extern const char data_0211e6c8[];
 extern s32 ResourceLoad_GetFilePayloadByKey(s32, const char *);
-extern u16 *func_020cb248(u16);
+extern u16 *SystemData_GetEntryResourceRecord(u16);
 extern s32 func_020fe6a0(u16, s32, s32, s32, s32, s32);
 extern u32 *func_020bca7c(void);
 extern void func_020f6468(s32);
@@ -44,7 +44,7 @@ void func_0210086c(W *self, s32 st)
         s32 r5 = 0;
         r4 = ResourceLoad_GetFilePayloadByKey(self->f90, data_0211e6b8);
         if (self->fl.b3 != 0) {
-            r5 = *func_020cb248(self->h7e);
+            r5 = *SystemData_GetEntryResourceRecord(self->h7e);
         }
         self->f88 = func_020fe6a0(self->h7e, r5, self->b80, self->b81, 0, r4);
         break;

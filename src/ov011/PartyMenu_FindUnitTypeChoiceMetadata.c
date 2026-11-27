@@ -7,14 +7,14 @@ typedef struct {
     u8 b3;
 } Ent;
 
-extern Ent *func_020cb494(s32);
+extern Ent *SystemData_GetUnitTypeRequirementRecord(s32);
 
 Ent *PartyMenu_FindUnitTypeChoiceMetadata(u32 key) {
     s32 i = 0;
     goto cond;
 body:
     {
-        Ent *e = func_020cb494(i);
+        Ent *e = SystemData_GetUnitTypeRequirementRecord(i);
         if (e->b3 == key) {
             return e;
         }

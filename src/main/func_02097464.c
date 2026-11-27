@@ -2,7 +2,7 @@
 
 extern void Unit_GetTilePosition(s32, u8 *, u8 *);
 extern s32 func_020455fc(s32, s32, s32, s32, s32, s32, s32);
-extern void func_02097344(s32, s32, s32, s32, s32, s32, s32);
+extern void SaveData_UpdateTileFlagRectangle(s32, s32, s32, s32, s32, s32, s32);
 
 void func_02097464(s32 a, s32 b, s32 c, s32 d)
 {
@@ -13,7 +13,7 @@ void func_02097464(s32 a, s32 b, s32 c, s32 d)
         m = (u8)(pr[1] - 1);
         u = pr[0];
         if (func_020455fc(a, 0, 0x31f, m, u, (s8)pr[1], (s8)pr[0]) != 0) {
-            func_02097344(b, c, d, m, u, m, u);
+            SaveData_UpdateTileFlagRectangle(b, c, d, m, u, m, u);
         }
     }
     {
@@ -21,7 +21,7 @@ void func_02097464(s32 a, s32 b, s32 c, s32 d)
         m = (u8)(pr[1] + 1);
         u = pr[0];
         if (func_020455fc(a, 0, 0x31f, m, u, (s8)pr[1], (s8)pr[0]) != 0) {
-            func_02097344(b, c, d, m, u, m, u);
+            SaveData_UpdateTileFlagRectangle(b, c, d, m, u, m, u);
         }
     }
     {
@@ -29,7 +29,7 @@ void func_02097464(s32 a, s32 b, s32 c, s32 d)
         m = pr[0] - 1;
         u = pr[1];
         if (func_020455fc(a, 0, 0x31f, u, m, (s8)pr[1], (s8)pr[0]) != 0) {
-            func_02097344(b, c, d, u, m, u, m);
+            SaveData_UpdateTileFlagRectangle(b, c, d, u, m, u, m);
         }
     }
     {
@@ -37,7 +37,7 @@ void func_02097464(s32 a, s32 b, s32 c, s32 d)
         m = pr[0] + 1;
         u = pr[1];
         if (func_020455fc(a, 0, 0x31f, u, m, (s8)pr[1], (s8)pr[0]) != 0) {
-            func_02097344(b, c, d, u, m, u, m);
+            SaveData_UpdateTileFlagRectangle(b, c, d, u, m, u, m);
         }
     }
 }

@@ -40,7 +40,7 @@ extern s32 func_0205d8b0(s32);
 extern s32 Unit_TestFlag(s32, s32);
 extern s32 func_02071c1c(s32, s32, s32, s32);
 extern void MI_CpuFill8(void *, s32, s32);
-extern void func_020e7098(void);
+extern void UnitActor_RequestStatusIconFadeOut(void);
 extern s32 Unit_GetBattleSlotProperty(s32, s32);
 extern s32 func_0207b874(void);
 extern void func_0208328c(s32);
@@ -48,12 +48,12 @@ extern void func_0207bbfc(s32, s32, void *, s32, s32, s32, s32, s32);
 extern void Map_CalculateTilePairViewOffset(s16 *, s32, s32, s32, u8);
 extern void Battle_StartFourPointCameraMove(s32, s32, s32);
 extern s32 Battle_GetCameraMoveState(void);
-extern void func_020827f8(s32, s32, s32, s32);
+extern void BattleVisual_PresentActionListAndUnitMessages(s32, s32, s32, s32);
 extern void func_020676d4(void);
 extern void BattleSlot_UpdateDerivedProperties(void);
 extern void func_0206d530(void);
-extern void func_020e70fc(void);
-extern void func_020e70ac(void);
+extern void UnitActor_RequestStatusIconSelectionRebuild(void);
+extern void UnitActor_RequestStatusIconFadeIn(void);
 extern void MenuGraphics_ResetUnitAnimationAndRefreshStripTransfers(void);
 extern s32 func_020634ec(s32);
 extern s32 BattleCalc_CallFunction();
@@ -142,7 +142,7 @@ B:
         r4 = Unit_TestFlag(a, 0x33);
         if (func_02071c1c(Battle_GetContext(), 0x31f, a, r5) == 0) goto Lend;
         MI_CpuFill8(&st, 0, 0x1c);
-        func_020e7098();
+        UnitActor_RequestStatusIconFadeOut();
         st.f0 = 0;
         st.a = Unit_GetBattleSlotProperty(r5, 0x2e);
         st.b = Unit_GetBattleSlotProperty(r5, 0x2f);
@@ -177,20 +177,20 @@ B:
     c3:
         if (Battle_GetCameraMoveState() != 0) goto b3;
         r4 = Battle_GetContext();
-        func_020827f8(r4, *(s32 *)(Battle_GetContext() + 0xc91c), 0, 0);
+        BattleVisual_PresentActionListAndUnitMessages(r4, *(s32 *)(Battle_GetContext() + 0xc91c), 0, 0);
         func_020676d4();
         Unit_GetProperty(a, 1);
         BattleSlot_UpdateDerivedProperties();
         func_0206d530();
-        func_020e70fc();
-        func_020e70ac();
+        UnitActor_RequestStatusIconSelectionRebuild();
+        UnitActor_RequestStatusIconFadeIn();
         done = 1;
         goto Lend;
     }
     L6: {
         s32 r4, r7, r9, r10, r11, q6, q5, q4;
         MenuGraphics_ResetUnitAnimationAndRefreshStripTransfers();
-        func_020e7098();
+        UnitActor_RequestStatusIconFadeOut();
         done = func_020634ec(a);
         if (cmd == 0xc) {
             r4 = BattleCalc_CallFunction(Battle_GetContext() + 0x6c + 0xc400, 4, 0x4002, data_0211c61c, a);
@@ -216,8 +216,8 @@ B:
         q4 = Battle_GetContext();
         func_0206cf80(q6, *(s32 *)(q5 + 0xc90c), a, r11, r7, r10, r9,
                       q4 + 0x4c0 + 0xc000, Battle_GetContext() + 0xb4 + 0xc400, done);
-        func_020e70fc();
-        func_020e70ac();
+        UnitActor_RequestStatusIconSelectionRebuild();
+        UnitActor_RequestStatusIconFadeIn();
         MenuGraphics_EnableUnitAnimationAdvance();
         goto Lend;
     }

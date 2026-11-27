@@ -42,7 +42,7 @@ extern void func_02100dac(s32 a, u8 *b);
 extern void func_02100e18();
 extern void func_0209570c();
 extern void func_020af2e4();
-extern void func_020957ec();
+extern void EventScript_PollUnitPreloadAndPresentation();
 
 void *func_02095870(u32 c)
 {
@@ -132,7 +132,7 @@ void *func_02095870(u32 c)
         }
         data_0212ef60 = 0;
         func_020af2e4();
-        return (void *)func_020957ec;
+        return (void *)EventScript_PollUnitPreloadAndPresentation;
     default:
         return 0;
     }

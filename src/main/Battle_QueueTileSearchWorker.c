@@ -5,7 +5,7 @@ extern F data_0212ef1c;
 extern s32 CallbackQueue_IsHandlePending();
 extern s32 CallbackQueue_CountPendingEntries();
 extern s32 CallbackQueue_Enqueue();
-extern void func_02092514();
+extern void Battle_RunTileSearchWorker();
 extern void func_02092804();
 void Battle_QueueTileSearchWorker(void)
 {
@@ -17,7 +17,7 @@ void Battle_QueueTileSearchWorker(void)
     }
     data_0212ef1c.f0 = 0;
     if (CallbackQueue_CountPendingEntries(1) >= 0x20) return;
-    r = CallbackQueue_Enqueue(func_02092514, 1, 0, func_02092804);
+    r = CallbackQueue_Enqueue(Battle_RunTileSearchWorker, 1, 0, func_02092804);
     t = r;
     *(s32 *)&data_0212ef1c = r;
 }

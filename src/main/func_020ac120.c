@@ -1,5 +1,5 @@
 #include "types.h"
-extern s32 func_020abb60(s32);
+extern s32 MenuGraphics_InitializeUnitStripForMode(s32);
 s32 func_020ac120(void) {
-    return func_020abb60(2);
+    return MenuGraphics_InitializeUnitStripForMode(2);
 }

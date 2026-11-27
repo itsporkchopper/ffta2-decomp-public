@@ -26,7 +26,7 @@ typedef struct O {
 extern s32 gUiWindows[];
 extern const char data_0211b0dc[];
 extern const char data_0211e0e0[];
-extern const S16 data_0211b104;
+extern const S16 gUiWindowUnitSummaryTransitionPreset;
 
 extern s32 ResourceLoad_Start(const char *a, s32 b, void *c);
 extern s32 ResourceLoad_GetFilePayloadByKey(s32 a, const char *b);
@@ -84,7 +84,7 @@ s32 UiWindow_HandleUnitSummaryMessage(O *self, M *m)
         UiList_SetItemDrawCallback(self->f88, UiWindow_DrawUnitSummaryRow);
         UiWindow_UpdateUnitSummary(self);
         UiObj_SetRect(self, q->h4, q->h6, q->h8, q->ha);
-        buf = data_0211b104;
+        buf = gUiWindowUnitSummaryTransitionPreset;
         UiObj_ConfigureTransitions(self, &buf);
         UiObj_ShowTree(self);
         UiTextPanel_SetGroupOffset(0, 0, 0);

@@ -5,7 +5,7 @@ typedef struct { u32 f0; u8 pad[0x10004]; u8 t[1]; } S;
 
 extern u16 Unit_GetNthWeapon(u32 a, u32 b);
 extern s32 Unit_GetFootprintTiles(u8 *buf, u32 a, u32 b, u32 c);
-extern s32 func_02045f50(u8 *buf, u32 a, u16 b, u16 c, u32 d, u32 e, u32 f, s32 g, s32 h);
+extern s32 Battle_BuildAbilityTileList(u8 *buf, u32 a, u16 b, u16 c, u32 d, u32 e, u32 f, s32 g, s32 h);
 extern u32 Dir_AppendUniquePosition(u32 a, u32 b, u32 c, u32 d, u32 e);
 
 #pragma opt_strength_reduction off
@@ -29,7 +29,7 @@ kb:
     {
         u8 y = ((Pr *)(buf + 1))[k].x;
         u8 x = ((Pr *)buf)[k].x;
-        n = func_02045f50(base, s->f0, id, c, 0x11, x, y, (s8)x, (s8)y);
+        n = Battle_BuildAbilityTileList(base, s->f0, id, c, 0x11, x, y, (s8)x, (s8)y);
     }
     m = 0;
     goto mc;

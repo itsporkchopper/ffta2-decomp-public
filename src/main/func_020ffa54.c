@@ -15,7 +15,7 @@ extern u8 data_0211e668[];
 extern void MI_CpuFill8(void *a, u32 b, u32 c);
 extern u32 ResourceLoad_Start(void *a, s32 b, void *c);
 extern void ResourceLoad_RequestDestroy(u32 a);
-extern u32 func_020e5238(u32 a, s32 b);
+extern u32 ResourceLoad_GetSoundPlayerByKey(u32 a, s32 b);
 extern u32 func_020e524c(u32 a);
 extern void SndPlayer_Start(u32 a, s32 b);
 extern void SndPlayer_FadeVolume(u32 a, s32 b, s32 c);
@@ -89,7 +89,7 @@ s32 func_020ffa54(O *o, M *m)
         UiObj_ShowTree(o);
         break;
     case 3:
-        SndPlayer_Start(func_020e5238(o->fe4, 0x2d), 0);
+        SndPlayer_Start(ResourceLoad_GetSoundPlayerByKey(o->fe4, 0x2d), 0);
         o->b7c = 3;
         break;
     case 5:
@@ -125,7 +125,7 @@ s32 func_020ffa54(O *o, M *m)
             o->b7c = 5;
             break;
         }
-        SndPlayer_FadeVolume(func_020e5238(o->fe4, 0x2d), 0x1e, 0);
+        SndPlayer_FadeVolume(ResourceLoad_GetSoundPlayerByKey(o->fe4, 0x2d), 0x1e, 0);
         o->h82 = 0x26;
         o->fd8_3 = 1;
         break;

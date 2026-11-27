@@ -21,7 +21,7 @@ extern G *gEfxCurrentInstance;
 extern X ***gEfxCurrentNodeResourceTableSlot;
 extern s32 EfxTransform_Find(s32, s32);
 extern void EfxTransform_Create(s32, s32, s32, s32, s32, s32);
-extern void func_0203761c(E *, s32, s32, s32);
+extern void EfxCommand_ExecuteTimedEvents(E *, s32, s32, s32);
 extern void EfxCommand_EnsureNodeTransformTree(C *, X *, s32);
 extern void EfxNode_ActivateFromResources(s32, s32, s32, s32, s32, s32, s32);
 
@@ -64,7 +64,7 @@ s32 EfxCommand_StartPlayback(C *c, s32 idx0) {
 b2:
     e = s->e[i];
     if (e != 0 && e->b0 && e->f1 == 2) {
-        func_0203761c(e, c->id, c->f6, c->f8);
+        EfxCommand_ExecuteTimedEvents(e, c->id, c->f6, c->f8);
         if ((*(C ***)x)[idx] == 0) return 0;
     }
     i++;

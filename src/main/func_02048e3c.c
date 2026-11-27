@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { u8 p[4]; u16 a; } S;
-extern S *func_020cb59c(s32 i);
+extern S *SystemData_GetUnitFlagRecord(s32 i);
 #pragma opt_propagation off
 BOOL func_02048e3c(u32 v)
 {
@@ -11,7 +11,7 @@ BOOL func_02048e3c(u32 v)
     goto cond;
 body:
     {
-        S *s = func_020cb59c(i);
+        S *s = SystemData_GetUnitFlagRecord(i);
         u32 t;
         u32 ok;
         if (s == 0) goto end;

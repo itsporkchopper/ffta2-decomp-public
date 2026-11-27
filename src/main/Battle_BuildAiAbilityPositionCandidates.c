@@ -9,15 +9,15 @@ extern u8 *Battle_GetContext(void);
 extern u8 *UnitActor_FindByUnit(u8 *p, u32 a);
 extern s32 Unit_GetFootprintTiles(u8 *buf, u32 a, u32 b, u32 c);
 extern u32 Unit_GetNthWeapon(u32 a, u32 b);
-extern s32 func_02045f50(u8 *buf, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, s32 g, s32 h);
-extern s32 func_020c0300(u32 a, u32 b, u32 x, u32 y);
+extern s32 Battle_BuildAbilityTileList(u8 *buf, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, s32 g, s32 h);
+extern s32 Battle_CheckAbilityPlacementTile(u32 a, u32 b, u32 x, u32 y);
 extern s32 Battle_IsActorTileAllowedBySearchAndObjects(u8 *q, u32 x, u32 y, u32 n);
 extern s32 Unit_FootprintIntersectsTileList(u8 *p, s32 n, u32 a);
 extern O *Battle_FindAiAbilityUnitRecord(S *s, u32 a, u32 b);
-extern s32 func_020c0df0(S *s, u32 a, u32 b, O *o);
+extern s32 Battle_IsAiAbilityTargetRecordAllowed(S *s, u32 a, u32 b, O *o);
 extern s32 Battle_ScoreAiAbilityFootprint(void *s, u8 *base, s32 n, u32 b, u32 x, u32 y, u32 z);
-extern u8 *func_020c2910(S *s, u32 x, u32 y);
-extern u8 *func_020c4bec(S *s);
+extern u8 *Battle_GetAiGridCellRecord(S *s, u32 x, u32 y);
+extern u8 *Battle_AllocateAiPositionCandidate(S *s);
 extern u32 Rand_NextU32(u32 a);
 
 #pragma opt_strength_reduction off
@@ -79,19 +79,19 @@ s32 Battle_BuildAiAbilityPositionCandidates(S *s, u32 a, u32 c, s32 flag)
 kb:
     bk = &buf[k];
     if (s->f0 == c) {
-        n1 = func_02045f50(base2, s->f0, id, a, 0, bk->x, bk->y, (s8)bk->x, (s8)bk->y);
+        n1 = Battle_BuildAbilityTileList(base2, s->f0, id, a, 0, bk->x, bk->y, (s8)bk->x, (s8)bk->y);
     } else {
-        n1 = func_02045f50(base2, s->f0, id, a, 0x11, bk->x, bk->y, (s8)bk->x, (s8)bk->y);
+        n1 = Battle_BuildAbilityTileList(base2, s->f0, id, a, 0x11, bk->x, bk->y, (s8)bk->x, (s8)bk->y);
     }
     j = 0;
     goto jc;
 jb:
     p = &((Pr *)base2)[j];
-    m = func_02045f50(base0 + 0x10c00, s->f0, id, a, 0x11, p->x, p->y, (s8)p->x, (s8)p->y);
+    m = Battle_BuildAbilityTileList(base0 + 0x10c00, s->f0, id, a, 0x11, p->x, p->y, (s8)p->x, (s8)p->y);
     if (Unit_FootprintIntersectsTileList(base0 + 0x10c00, m, c) == 0) goto jnext;
     v = 0;
     if (s->f0 == c) {
-        v = func_020c0df0(s, a, c, o);
+        v = Battle_IsAiAbilityTargetRecordAllowed(s, a, c, o);
     }
     if (v != 0) {
         r = Battle_ScoreAiAbilityFootprint(s, base0 + 0x10c00, m, a, p->x, p->y, s->f0);
@@ -99,19 +99,19 @@ jb:
         r = Battle_ScoreAiAbilityFootprint(s, base0 + 0x10c00, m, a, 0xff, 0xff, 0);
     }
     if (r == 0) goto jnext;
-    n2 = func_02045f50(base1, s->f0, id, a, 0x10, p->x, p->y, (s8)p->x, (s8)p->y);
+    n2 = Battle_BuildAbilityTileList(base1, s->f0, id, a, 0x10, p->x, p->y, (s8)p->x, (s8)p->y);
     i = 0;
     goto ic;
 ib:
     p2 = &((Pr *)base1)[i];
-    if (func_020c0300(s->f0, a, ((Pr *)base1)[i].x, p2->y) == 0) goto inext;
+    if (Battle_CheckAbilityPlacementTile(s->f0, a, ((Pr *)base1)[i].x, p2->y) == 0) goto inext;
     if (Battle_IsActorTileAllowedBySearchAndObjects(q, p2->x, p2->y, lim) == 0) goto inext;
     r7 = Battle_ScoreAiAbilityFootprint(s, base0 + 0x10c00, m, a, p2->x, p2->y, s->f0);
     if (r7 == 0) goto inext;
     if (r7 > 0xff) r7 = 0xff;
     if (r7 < 0) r7 = 0;
-    q2 = func_020c2910(s, p2->x, p2->y);
-    e = func_020c4bec(s);
+    q2 = Battle_GetAiGridCellRecord(s, p2->x, p2->y);
+    e = Battle_AllocateAiPositionCandidate(s);
     if (e == 0) {
         return s->n;
     }

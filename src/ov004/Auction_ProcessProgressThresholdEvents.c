@@ -46,7 +46,7 @@ extern s32 EventAudio_LoadMidi(s32);
 extern void EventAudio_SetPlayer(s32, s32);
 extern s32 SndPlayer_FinishArchiveLoad(s32);
 extern void Text_SetPrimaryArgument(u32);
-extern void func_020bd2fc(u32);
+extern void SaveData_AdjustBoundedIntCounter(u32);
 extern void Inventory_AdjustQuantity(u32, s32);
 extern s32 SaveData_AdjustChargeAmountClamped(s32);
 extern s32 Auction_LoadItemIconAndGetBankIndex(C *, u32);
@@ -155,7 +155,7 @@ b2:
             case 9:
                 Text_SetPrimaryArgument(*(u16 *)(lim + 2));
                 gAuctionProgressEventMessageId.value = 0x1be8;
-                func_020bd2fc(*(u16 *)(lim + 2));
+                SaveData_AdjustBoundedIntCounter(*(u16 *)(lim + 2));
                 v = 0xac30;
                 break;
             case 8:

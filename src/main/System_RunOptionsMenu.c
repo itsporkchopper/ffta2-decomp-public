@@ -76,7 +76,7 @@ typedef struct {
     u32 b4 : 1;
 } F;
 
-extern const Ents data_0211b8c0;
+extern const Ents gSystemOptionsMenuMessageTableStorage;
 extern s32 Msg_MeasureMaxLineWidth(u32, s32);
 extern s32 Msg_GetString(u32, s32, s32);
 extern s32 Text_CountExpandedUnits(s32);
@@ -127,7 +127,7 @@ s32 System_RunOptionsMenu(u8 *o)
     w.h1 = -1;
     w.h2 = -1;
     mC = mB = mA = 0;
-    w.ents = data_0211b8c0;
+    w.ents = gSystemOptionsMenuMessageTableStorage;
     i = 0;
     goto cond1;
 body1:

@@ -21,7 +21,7 @@ extern void Efx_ReleaseInstancesByType(u32);
 extern s32 Scene_GetCurrentId(void);
 extern s32 Scene_GetSubmode(void);
 extern void Mem_SetAllocMode(u32);
-extern void func_02036c8c(u32);
+extern void Efx_SetTextureResourceHeapId(u32);
 extern void EfxCommon_LoadDefaultResources(void);
 extern void Efx_ResetTextureResourceHeapSelection(void);
 extern void Mem_ResetAllocMode(void);
@@ -52,7 +52,7 @@ cond:
         && Scene_GetSubmode() != 4 && Scene_GetSubmode() != 5 && Scene_GetSubmode() != 6
         && Scene_GetSubmode() != 7 && Scene_GetSubmode() != 8) {
         Mem_SetAllocMode(2);
-        func_02036c8c(0);
+        Efx_SetTextureResourceHeapId(0);
         EfxCommon_LoadDefaultResources();
         Efx_ResetTextureResourceHeapSelection();
         Mem_ResetAllocMode();
@@ -68,7 +68,7 @@ cond:
         Mem_ResetAllocMode();
     } else if (Scene_GetCurrentId() == 9) {
         Mem_SetAllocMode(2);
-        func_02036c8c(0);
+        Efx_SetTextureResourceHeapId(0);
         EfxCommon_LoadTitleResources();
         Efx_ResetTextureResourceHeapSelection();
         Mem_ResetAllocMode();

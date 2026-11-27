@@ -33,7 +33,7 @@ extern PH data_02128590[];
 extern struct { u8 b; u8 p[0x13]; } data_02128594[];
 typedef struct { s32 v; u32 p[7]; } E32;
 
-extern void func_02036c8c(u32);
+extern void Efx_SetTextureResourceHeapId(u32);
 extern void Mem_SetAllocMode(u32);
 extern void EfxMap_UpdateLoads(void);
 extern void Efx_ResetTextureResourceHeapSelection(void);
@@ -79,7 +79,7 @@ void Efx_UpdateSceneRuntime(void)
     u32 cnt;
     s32 d;
 
-    func_02036c8c(2);
+    Efx_SetTextureResourceHeapId(2);
     Mem_SetAllocMode(4);
     EfxMap_UpdateLoads();
     Efx_ResetTextureResourceHeapSelection();
@@ -87,7 +87,7 @@ void Efx_UpdateSceneRuntime(void)
     EfxPool_UpdateLoads();
     data_02128768 = 1;
     if (func_02021c4c() != 0) {
-        func_02036c8c(0);
+        Efx_SetTextureResourceHeapId(0);
         Mem_SetAllocMode(6);
         Efx_UpdateInstancesByType(2);
         EfxAux_UpdateSharedPlaybackCurves();
@@ -95,7 +95,7 @@ void Efx_UpdateSceneRuntime(void)
         Mem_ResetAllocMode();
     }
     Efx_UpdateInstancesByType(1);
-    func_02036c8c(2);
+    Efx_SetTextureResourceHeapId(2);
     Mem_SetAllocMode(4);
     Efx_UpdateInstancesByType(3);
     Efx_ResetTextureResourceHeapSelection();

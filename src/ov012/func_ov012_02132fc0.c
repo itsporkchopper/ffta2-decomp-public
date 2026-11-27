@@ -9,9 +9,9 @@ extern void Scene_BeginSharedResourceLoads(s32);
 extern s32 Scene_PollSharedResourceLoads(void);
 extern void Efx_InitializeSceneRuntime(void);
 extern void Scene_StartRuntimeTasks(s32);
-extern void func_02091b40(s32);
+extern void EventScript_SetPendingSceneResourceEntryId(s32);
 extern void EventScript_CreateQueueTask(s32);
-extern void func_02093a8c(s32, s32, s32);
+extern void EventScript_ResetAndSelectSceneResources(s32, s32, s32);
 extern void func_02093e0c(s32);
 extern void EventScript_Enqueue(s32);
 extern void EventScript_SetDefaultOriginSceneId(s32);
@@ -19,12 +19,12 @@ extern void Scene_SetSubmode(s32);
 extern void EventScript_LoadResourcesFromSavedSelection(s32);
 extern void EventScript_RequestQueueStart(void);
 extern s32 func_020917cc(void);
-extern void func_020917dc(s32);
+extern void EventScript_SetOverlayLoadHandshakeState(s32);
 extern s32 EventScript_IsQueueActive(void);
 extern void EventScript_ReleaseResourcesAndResetSelection(s32);
 extern void EventScript_DestroyQueueTask(void);
 extern s32 SystemData_PollLoads(void);
-extern s32 func_020cb248(s32);
+extern s32 SystemData_GetEntryResourceRecord(s32);
 extern s32 func_020cb288(s32);
 extern void func_020f5514(s32, s32);
 extern void SystemData_FreeTable(s32);
@@ -59,9 +59,9 @@ void func_ov012_02132fc0(u32 *self) {
         self[2] = 5;
         break;
     case 5:
-        func_02091b40(0xffff);
+        EventScript_SetPendingSceneResourceEntryId(0xffff);
         EventScript_CreateQueueTask(0x82);
-        func_02093a8c(0xffff, 0, 0);
+        EventScript_ResetAndSelectSceneResources(0xffff, 0, 0);
         func_02093e0c(0x2a);
         EventScript_Enqueue(0);
         EventScript_SetDefaultOriginSceneId(7);
@@ -74,7 +74,7 @@ void func_ov012_02132fc0(u32 *self) {
         if (func_020917cc() == 1) self[2] = 7;
         break;
     case 7:
-        func_020917dc(2);
+        EventScript_SetOverlayLoadHandshakeState(2);
         self[2] = 8;
         break;
     case 8:
@@ -90,10 +90,10 @@ void func_ov012_02132fc0(u32 *self) {
     case 10: {
         s32 a, b;
         if (SystemData_PollLoads() == 0) return;
-        a = func_020cb248(1);
+        a = SystemData_GetEntryResourceRecord(1);
         b = func_020cb288(1);
         func_020f5514(1, 1);
-        func_02093a8c(1, a, b);
+        EventScript_ResetAndSelectSceneResources(1, a, b);
         func_02093e0c(0x67);
         EventScript_Enqueue(0);
         SystemData_FreeTable(10);

@@ -8,8 +8,8 @@ typedef struct {
 } T;
 extern s32 Unit_GetProperty(u32, s32);
 extern W *BattleMapObject_GetTileData(u32);
-extern void func_020fa7c8(u8);
-extern u32 func_02022f10(void);
+extern void BattleMapObject_NormalizeAuxPlaybackSelector(u8);
+extern u32 EfxAux_GetIndexedMagicResourceId(void);
 extern u32 Efx_RequestMagicResource(u32, u32);
 extern void Efx_WaitForHandleReadyOrAbsent(u32, D *);
 extern void MI_CpuFill8(void *, u32, u32);
@@ -29,8 +29,8 @@ void func_020fb060(A *a, u32 b, u32 c, D *d)
     u32 r4;
     s32 v;
     loc = Unit_GetProperty(a->f0, 2);
-    func_020fa7c8(BattleMapObject_GetTileData(a->f4)->c);
-    r4 = Efx_RequestMagicResource(func_02022f10(), 1);
+    BattleMapObject_NormalizeAuxPlaybackSelector(BattleMapObject_GetTileData(a->f4)->c);
+    r4 = Efx_RequestMagicResource(EfxAux_GetIndexedMagicResourceId(), 1);
     Efx_WaitForHandleReadyOrAbsent(r4, d);
     MI_CpuFill8(&t, 0, 0x30);
     t.f0 = loc;

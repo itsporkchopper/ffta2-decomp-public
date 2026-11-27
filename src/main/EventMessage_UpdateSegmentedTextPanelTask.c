@@ -3,13 +3,13 @@ typedef struct { u8 pad[0xd]; u8 st; u8 pad2[2]; u32 f10; u8 b14; u8 pad3; s16 h
 typedef struct { u8 pad[8]; O *o; } R;
 extern struct { u32 f0, f4; R *f8; u32 fc, f10, f14; } data_0212eff8;
 extern const char data_0211cecc[];
-extern u32 func_0209c718(void);
+extern u32 EventMessage_IsSegmentedTextPanelExitRequested(void);
 extern void EfxPool_BeginSharedEfxLoad(s32 a);
 extern u32 UiLayout_Load(const char *a, s32 b);
 extern s32 EfxPool_IsSharedEfxLoadReady(void);
 extern s32 UiResource_AreLoadsComplete(void);
 extern void EventMessage_CreateSegmentedTextPanel(O *o);
-extern void func_02024e08(void);
+extern void EfxPool_CreateSharedEfxInstance(void);
 extern void EventMessage_RequestSegmentedTextPanelDestroy(O *o);
 extern void EfxPool_RequestSharedEfxFadeOut(void);
 extern s32 EventMessage_PollSegmentedTextPanelAbsent(O *o);
@@ -23,7 +23,7 @@ void EventMessage_UpdateSegmentedTextPanelTask(R *r)
     if (o == 0) return;
     switch (o->st) {
     case 0:
-        if (func_0209c718() != 0) {
+        if (EventMessage_IsSegmentedTextPanelExitRequested() != 0) {
             o->st = 4;
             return;
         }
@@ -35,13 +35,13 @@ void EventMessage_UpdateSegmentedTextPanelTask(R *r)
         if (EfxPool_IsSharedEfxLoadReady() == 0) return;
         if (UiResource_AreLoadsComplete() == 0) return;
         EventMessage_CreateSegmentedTextPanel(o);
-        func_02024e08();
+        EfxPool_CreateSharedEfxInstance();
         o->st = 2;
         return;
     case 2:
         if (o->h16 < 0x1c0) {
             o->h16++;
-            if (func_0209c718() == 0) return;
+            if (EventMessage_IsSegmentedTextPanelExitRequested() == 0) return;
         }
         o->st = 3;
         EventMessage_RequestSegmentedTextPanelDestroy(o);

@@ -30,7 +30,7 @@ extern u8 data_0211b5fc[];
 extern u8 data_0211e63c[];
 extern u32 ResourceLoad_Start(void *s, s32 a, void *o);
 extern void UiWindow_OpenSegmentedSequenceMessage(O *o);
-extern void func_020fd074(O *o, u32 b);
+extern void UiWindow_CreateSegmentedPageRequest(O *o, u32 b);
 extern u32 ResourceLoad_GetFilePayloadByKey(u32 a, void *b);
 extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
 extern void UiObj_ShowTree(void *o);
@@ -80,7 +80,7 @@ s32 UiWindow_HandleSegmentedTextSequenceHost(O *o, M *m)
         UiWindow_OpenSegmentedSequenceMessage(o);
         goto done7;
     old:
-        func_020fd074(o, ResourceLoad_GetFilePayloadByKey(o->f124, data_0211e63c));
+        UiWindow_CreateSegmentedPageRequest(o, ResourceLoad_GetFilePayloadByKey(o->f124, data_0211e63c));
     done7:
         UiObj_SetRect(o, 0, 0, 0x100, 0xc0);
         UiObj_ShowTree(o);

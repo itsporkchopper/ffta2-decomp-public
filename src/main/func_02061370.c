@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_02061190(s32 *out, s32 a, s32 b, s32 c);
+extern void Battle_BuildUnitOrderWithDefaultCost(s32 *out, s32 a, s32 b, s32 c);
 extern s32 Unit_TestFlag(s32 a, s32 b);
 extern void Unit_SetFlag(s32 a, s32 b, s32 c);
 extern u8 *Unit_GetProperty(s32 a, s32 b);
@@ -10,11 +10,11 @@ void func_02061370(s32 x)
     s32 buf[18];
     s32 a, h;
     u8 *p;
-    func_02061190(buf, 0, 0x12, 0);
+    Battle_BuildUnitOrderWithDefaultCost(buf, 0, 0x12, 0);
     a = buf[0];
     if (Unit_TestFlag(a, 4) != 0) {
         Unit_SetFlag(a, 4, 0);
-        func_02061190(buf, 0, 0x12, 0);
+        Battle_BuildUnitOrderWithDefaultCost(buf, 0, 0x12, 0);
         a = buf[0];
     }
     if (a == x) return;

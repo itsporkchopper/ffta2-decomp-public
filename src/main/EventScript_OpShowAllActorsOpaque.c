@@ -1,6 +1,6 @@
 #include "types.h"
-extern void func_020955ac(void);
+extern void EventScript_ResetActorVisibility(void);
 s32 EventScript_OpShowAllActorsOpaque(u8 *self, u8 *cmd) {
-    func_020955ac();
+    EventScript_ResetActorVisibility();
     return 0x10;
 }

@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 pad[0x7e]; u8 b7e; u8 b7f; u16 h80[12]; u16 h98; u8 pad9a[3]; u8 b9d; u8 pad9e[6]; u32 f0 : 1; u32 f1 : 1; u32 f2 : 1; u32 rest : 29; } O;
 typedef struct { u32 f0; u16 h[8]; s32 a : 1; s32 b : 1; s32 rest : 30; u8 b18; } L;
-extern s32 func_020f52dc(s32 a, void *b, s32 c);
+extern s32 MenuWidget_CollectFilteredEntryIdsThunk(s32 a, void *b, s32 c);
 extern s32 func_020f5b00(u32 a, L *b);
 extern s32 func_020f524c(u32 a);
 extern s32 func_020f4f08(u32 a);
@@ -25,7 +25,7 @@ s32 func_020ffe08(O *o, s32 mode)
     o->f0 = 0;
     o->f1 = 0;
     o->f2 = 0;
-    if (func_020f52dc(k, &o->h98, 1) == 0) return 0;
+    if (MenuWidget_CollectFilteredEntryIdsThunk(k, &o->h98, 1) == 0) return 0;
     n = func_020f5b00(o->h98, &l);
     o->b9d = l.b18;
     if (n == 1) {

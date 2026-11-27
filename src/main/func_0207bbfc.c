@@ -44,7 +44,7 @@ extern P *func_0207b998(P *p);
 extern P *func_0207b9a0(P *p, P *q);
 extern void MATH_QSort(void *a, u32 b, u32 c, void *cb, u32 d);
 extern void func_020766b0(P *p);
-extern void func_0207af50(O *a, G *g, u8 p6, u8 p7, s32 p8, void *buf);
+extern void Battle_ResolveQueuedFollowupActions(O *a, G *g, u8 p6, u8 p7, s32 p8, void *buf);
 extern void func_0207aac0(G *g, O *a, void *buf);
 extern void func_0207ad14(O *a, G *g, void *buf);
 extern void BattleVisual_LearnAbilitiesAndAppendNotifications(O *a);
@@ -146,7 +146,7 @@ b6:
     i++;
 c6:
     if (i < n) goto b6;
-    func_0207af50(a, g, p6, p7, p8, buf);
+    Battle_ResolveQueuedFollowupActions(a, g, p6, p7, p8, buf);
     ((u32 *)g)[0xc930 / 4] &= ~0x40000000;
     if (p8 == 0) {
         func_0207aac0(g, a, buf);

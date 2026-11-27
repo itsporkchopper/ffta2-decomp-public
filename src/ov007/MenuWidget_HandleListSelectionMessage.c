@@ -48,8 +48,8 @@ extern u8 data_ov007_02142970[];
 
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 extern void MI_CpuFill8(void *dst, u32 v, u32 n);
-extern u32 func_020f872c(u32 a);
-extern u32 func_021064cc(u32 a);
+extern u32 MenuWidget_GetHostListView(u32 a);
+extern u32 MenuWidget_GetCompositeListView(u32 a);
 extern u32 MenuWidget_FindListPresetViewIndex(u32 a, u32 b);
 extern u32 MenuWidget_GetListPresetViewCount(u32 a);
 extern void MenuWidget_RebuildAndSortContentLists(A *a, u32 b);
@@ -122,9 +122,9 @@ u32 MenuWidget_HandleListSelectionMessage(A *a, u32 *m)
         MI_CpuFill8(a->s, 0, 0x428);
         md = a->mode;
         if (data_ov007_02142970[0] == 0) {
-            r = func_020f872c(md);
+            r = MenuWidget_GetHostListView(md);
         } else {
-            r = func_021064cc(md);
+            r = MenuWidget_GetCompositeListView(md);
         }
         a->f85 = MenuWidget_FindListPresetViewIndex(a->mode, r);
         a->f86 = MenuWidget_GetListPresetViewCount(a->mode);

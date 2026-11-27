@@ -23,7 +23,7 @@ extern void func_020ad95c(void *, s32);
 extern s32 MenuGraphics_PollUnitResourceReadsComplete(void);
 extern void UnitSelection_WaitUntilIdle(T *);
 extern void Battle_BuildUnitOrder(void *, s32, s32, s32, void *, s32, s32);
-extern void func_020ad2dc(void *, s32, s32);
+extern void MenuGraphics_StartUnitStripUnitListTransition(void *, s32, s32);
 extern void func_0205d69c(void *);
 extern void Unit_RemoveFromBattle(void *);
 extern void func_02062034(void);
@@ -99,7 +99,7 @@ jc1:
     UnitSelection_WaitUntilIdle(t);
     Battle_BuildUnitOrder((u8 *)s + 0x2400 + 0x1c8, 0, 0x18, 0, p, i, *(u16 *)((u8 *)s + 0x2600 + 0xae));
     if (func_020adbe4() != 0 && i != 0) {
-        func_020ad2dc(p, i & 0xff, 1);
+        MenuGraphics_StartUnitStripUnitListTransition(p, i & 0xff, 1);
         do {
             t->f0c(1);
         } while (func_020adbe4() != 1);

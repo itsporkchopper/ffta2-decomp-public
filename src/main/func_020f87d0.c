@@ -27,15 +27,15 @@ extern void Graphics_SetNextScreenFadeSuppressed(s32, s32);
 extern u8 *func_020cb288(u32);
 extern void func_020f86dc(void);
 extern void EventScript_StartQueuedModeScript(s32);
-extern s32 func_020a9904(void);
-extern void func_020af770(u32);
-extern void func_020917dc(s32);
+extern s32 MenuGraphics_BeginSharedSubDisplaySetup(void);
+extern void MenuGraphics_StartSubDisplayMessageTransition(u32);
+extern void EventScript_SetOverlayLoadHandshakeState(s32);
 extern s32 MenuGraphics_PollSharedResourceFadeIn(void);
 extern void ClanPub_Create(u32, u32);
 extern u8 ClanPub_GetCloseStatus(void);
 extern void ClanPub_CopySnapshot(u8 *);
 extern void ClanPub_DestroyIfClosed(void);
-extern s32 func_020ab878(void);
+extern s32 MenuGraphics_FinishSubDisplayShutdownAndStartSceneTask(void);
 extern s32 UiResource_AreLoadsComplete(void);
 extern void UiTextPanel_AcquireGroup(void);
 extern Q *Mem_AllocFromHeap(s32, s32, s32, s32);
@@ -68,7 +68,7 @@ void func_020f87d0(u32 *self)
         MI_CpuCopy8(data_0211b23c, data_02131b7c.q, 0xc);
         func_020f5f40(0);
         func_020f6074(0);
-        func_020917dc(2);
+        EventScript_SetOverlayLoadHandshakeState(2);
         self[2] = 2;
         return;
     case 2:
@@ -113,18 +113,18 @@ void func_020f87d0(u32 *self)
         EventScript_StartQueuedModeScript(r5);
         return;
     case 5:
-        if (func_020a9904() == 0) return;
+        if (MenuGraphics_BeginSharedSubDisplaySetup() == 0) return;
         rr = data_02131b7c.q->b435 + 0x8b;
         rr += 0x4200;
-        func_020af770((u16)rr);
+        MenuGraphics_StartSubDisplayMessageTransition((u16)rr);
         self[2] = 7;
         return;
     case 6:
-        if (func_020a9904() == 0) return;
+        if (MenuGraphics_BeginSharedSubDisplaySetup() == 0) return;
         rr = data_02131b7c.q->b435 + 0x8b;
         rr += 0x4200;
-        func_020af770((u16)rr);
-        func_020917dc(2);
+        MenuGraphics_StartSubDisplayMessageTransition((u16)rr);
+        EventScript_SetOverlayLoadHandshakeState(2);
         self[2] = 7;
     case 7:
         if (MenuGraphics_PollSharedResourceFadeIn() == 0) return;
@@ -138,7 +138,7 @@ void func_020f87d0(u32 *self)
         ClanPub_DestroyIfClosed();
         self[2] = 9;
     case 9:
-        if (func_020ab878() == 0) return;
+        if (MenuGraphics_FinishSubDisplayShutdownAndStartSceneTask() == 0) return;
         if (data_02131b7c.q->b434 == 2) {
             data_02131b7c.q->f678 = (u32)data_02131b7c.q + 0x460;
             UiTextPanel_ReleaseGroup();

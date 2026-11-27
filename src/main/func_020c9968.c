@@ -8,7 +8,7 @@ typedef struct N {
 } N;
 typedef struct { u8 pad[4]; s16 h4; } H;
 
-extern H *func_020ca0dc(void *);
+extern H *Battle_GetCurrentAiActionList(void *);
 extern void Rand_GenerateScaledSignedOffsetPair(N *, s32 *, s32 *);
 
 #pragma opt_lifetimes off
@@ -17,7 +17,7 @@ s32 func_020c9968(void *a, u32 pfl)
     u32 f40, fl, f2, f8, f4, f1;
     s32 vx, vy;
     N *n;
-    func_020ca0dc(a);
+    Battle_GetCurrentAiActionList(a);
     fl = pfl;
     f4 = fl & 4;
     f8 = fl & 8;
@@ -44,5 +44,5 @@ next:
     n = n->next;
 cond:
     if (n != 0) goto body;
-    return func_020ca0dc(a)->h4;
+    return Battle_GetCurrentAiActionList(a)->h4;
 }

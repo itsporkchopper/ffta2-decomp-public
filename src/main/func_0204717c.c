@@ -6,7 +6,7 @@ extern void UnitActor_GetRenderPositionByUnit(s32 a, s16 *v);
 extern s32 func_020c37a8(s32 a, s32 b);
 extern s32 func_020456c8(s32 c);
 extern void Unit_GetTilePosition(s32 a, u8 *x, u8 *y);
-extern s32 func_02045f50(u8 *buf, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h);
+extern s32 Battle_BuildAbilityTileList(u8 *buf, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h);
 extern void Map_GetTileSurfaceWorldPosition(s16 *x, s16 *y, s16 *z, s32 a, s32 b);
 extern void Map_ProjectWorldPosition(s16 *x, s16 *y, s16 *z, s32 a, s32 b, s32 c);
 #pragma opt_strength_reduction off
@@ -34,11 +34,11 @@ void func_0204717c(s16 *out, s32 a, u8 b, s32 c, u16 e, s8 f, s8 g)
     go:;
     }
     Unit_GetTilePosition(a, &ya, &xa);
-    n = func_02045f50(0, a, sv, c, 1, ya, xa, f, g);
+    n = Battle_BuildAbilityTileList(0, a, sv, c, 1, ya, xa, f, g);
     if (n == 0) return;
     {
         buf = (u8 *)__alloca(n * 2);
-        func_02045f50(buf, a, sv, c, 1, ya, xa, f, g);
+        Battle_BuildAbilityTileList(buf, a, sv, c, 1, ya, xa, f, g);
         i = sx = sy = sz = 0;
         goto cond;
     body:

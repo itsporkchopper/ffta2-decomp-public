@@ -21,7 +21,7 @@ typedef struct {
 } Slot;
 
 extern Slot data_02127f28[8];
-extern void func_02036c8c(u32);
+extern void Efx_SetTextureResourceHeapId(u32);
 extern void Mem_SetAllocMode(u32);
 extern void Efx_ResetTextureResourceHeapSelection(void);
 extern void Mem_ResetAllocMode(void);
@@ -42,7 +42,7 @@ b:
     if (s->id == 0) return 0;
     if (s->id == id) {
         if (s->fc == 0) return 0;
-        func_02036c8c(2);
+        Efx_SetTextureResourceHeapId(2);
         Mem_SetAllocMode(4);
         if (Efx_StartInstanceSequence(s->fc, v) == 0) {
             Efx_ResetTextureResourceHeapSelection();

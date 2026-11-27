@@ -1,15 +1,15 @@
 #include "types.h"
 typedef struct { u8 pad[0xc000 + 0x90c]; void *f90c; } S;
 typedef struct { u8 pad[0x35]; u8 f35; } M;
-extern void func_02082154(S *, s32, void *);
+extern void BattleVisual_BeginPresentationContext(S *, s32, void *);
 extern M *func_0207b980(void *);
 extern M *func_0207b990(void *, M *);
 extern void BattleVisual_RunActionListUnitEffects(S *, M *, s32);
-extern void func_02082388(S *, void *, s32, s32, s32);
+extern void BattleVisual_EndPresentationContext(S *, void *, s32, s32, s32);
 void func_02082618(S *s, void *list)
 {
     M *m;
-    func_02082154(s, 0, s->f90c);
+    BattleVisual_BeginPresentationContext(s, 0, s->f90c);
     m = func_0207b980(list);
     goto c1;
 b1:
@@ -19,5 +19,5 @@ b1:
     m = func_0207b990(list, m);
 c1:
     if (m != 0) goto b1;
-    func_02082388(s, s->f90c, 0, 0, 1);
+    BattleVisual_EndPresentationContext(s, s->f90c, 0, 0, 1);
 }

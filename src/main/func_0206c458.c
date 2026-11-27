@@ -24,7 +24,7 @@ extern s32 BattleCalc_IsRuntimeReady(void *);
 extern void BattleCalc_Release(void *);
 extern u32 func_0207b874(void);
 extern void func_0207bbfc(u32, void *, void *, s32, s32, s32, s32, s32);
-extern void func_020827f8(void *, u32, s32, s32);
+extern void BattleVisual_PresentActionListAndUnitMessages(void *, u32, s32, s32);
 extern void func_0206d530(void);
 s32 func_0206c458(void *s)
 {
@@ -68,7 +68,7 @@ s32 func_0206c458(void *s)
     {
         G *g1 = Battle_GetContext();
         G *g2 = Battle_GetContext();
-        func_020827f8(g1, g2->f91c, 0, 0);
+        BattleVisual_PresentActionListAndUnitMessages(g1, g2->f91c, 0, 0);
     }
     func_0206d530();
     return 2;

@@ -6,7 +6,7 @@ typedef struct { u8 pad[0x20]; u32 f20; } O;
 
 extern s32 Unit_GetBattleSlotProperty(u32 a, u32 b);
 extern O *Battle_FindAiAbilityUnitRecord(S *s, u32 a, u32 b);
-extern s32 func_020c0e98(S *s, u32 a, u32 b);
+extern s32 Battle_ClassifyAiAbilityTargetEligibility(S *s, u32 a, u32 b);
 extern s32 Array_ReadSignedByteGridCell(S *s, s8 *buf, u32 x, u32 y);
 extern s32 abs(s32 v);
 extern void Array_WriteSignedByteGridCell(S *s, s8 *buf, u32 x, u32 y, s32 v, u32 add);
@@ -26,7 +26,7 @@ void func_020c5850(S *s, s8 *buf, u32 c, u32 d, Pr *list, s32 count)
     cx = Unit_GetBattleSlotProperty(c, 0x2e) & 0xff;
     cy = Unit_GetBattleSlotProperty(c, 0x2f) & 0xff;
     o = Battle_FindAiAbilityUnitRecord(s, d, c);
-    t = func_020c0e98(s, c, d);
+    t = Battle_ClassifyAiAbilityTargetEligibility(s, c, d);
     if (t == -2) {
         return;
     }

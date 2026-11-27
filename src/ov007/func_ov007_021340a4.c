@@ -10,7 +10,7 @@ typedef struct Sx {
 } Sx;
 
 extern BOOL func_020f5230(u32 a);
-extern void func_020adca4(u32 a, s32 b);
+extern void MenuGraphics_SetUnitStripEntryFlag(u32 a, s32 b);
 
 #pragma opt_strength_reduction off
 void func_ov007_021340a4(Sx *a)
@@ -30,9 +30,9 @@ body:
 b2:
             if (e->ptr[j] != 0) {
                 if (i == a->idx) {
-                    func_020adca4(e->ptr[j], 1);
+                    MenuGraphics_SetUnitStripEntryFlag(e->ptr[j], 1);
                 } else {
-                    func_020adca4(e->ptr[j], 0);
+                    MenuGraphics_SetUnitStripEntryFlag(e->ptr[j], 0);
                 }
             }
             j++;

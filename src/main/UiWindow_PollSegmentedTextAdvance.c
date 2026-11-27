@@ -20,7 +20,7 @@ typedef struct {
 extern u32 Pad_GetPressed(void);
 extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *a, u8 *b);
-extern void *func_020e5238(u32 a, u32 b);
+extern void *ResourceLoad_GetSoundPlayerByKey(u32 a, u32 b);
 extern void SndPlayer_FadeVolume(void *a, u32 b, u32 c);
 s32 UiWindow_PollSegmentedTextAdvance(O *o)
 {
@@ -40,7 +40,7 @@ s32 UiWindow_PollSegmentedTextAdvance(O *o)
     if (o->b91 < o->b90 - 1) return 1;
     if (o->f9c.b0 == 0) return 1;
     if (o->h94 >= 0xf0) return 1;
-    SndPlayer_FadeVolume(func_020e5238(o->f124, 0x2e), 0x1e, 0);
+    SndPlayer_FadeVolume(ResourceLoad_GetSoundPlayerByKey(o->f124, 0x2e), 0x1e, 0);
     o->h96 = 0x22;
     o->h94 = 0;
     *(u32 *)&o->f9c |= 2;

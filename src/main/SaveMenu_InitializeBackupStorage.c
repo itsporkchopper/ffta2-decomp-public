@@ -13,7 +13,7 @@ extern s32 SaveMenu_ProbeBackupCapacity(void *h);
 extern s32 SaveMenu_ReadDirectoryBlocks(s32 a, void *b, void *c);
 extern s32 SaveMenu_HasInvalidDirectoryMarkers(void *b);
 extern void SaveMenu_InitializeEmptyDirectoryBlocks(void *b);
-extern s32 func_0210d16c(s32 o, void *h, void *buf, s32 n, s32 c);
+extern s32 SaveMenu_WriteBackupBlocking(s32 o, void *h, void *buf, s32 n, s32 c);
 extern s32 SaveMenu_LoadOrInitializeLanguageRecord(void *h, s32 n);
 extern void OS_ReleaseLockID(u32 h);
 
@@ -32,7 +32,7 @@ s32 SaveMenu_InitializeBackupStorage(void)
     if (r4 == 0) {
         if (SaveMenu_HasInvalidDirectoryMarkers(s.buf) == 1) {
             SaveMenu_InitializeEmptyDirectoryBlocks(s.buf);
-            r4 = func_0210d16c(r6, &s.h, s.buf, 0x1b8, r6);
+            r4 = SaveMenu_WriteBackupBlocking(r6, &s.h, s.buf, 0x1b8, r6);
             r6 = 1;
         }
         if (r4 == 0) r4 = SaveMenu_LoadOrInitializeLanguageRecord(&s.h, r5);

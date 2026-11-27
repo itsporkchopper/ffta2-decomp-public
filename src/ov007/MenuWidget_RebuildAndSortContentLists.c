@@ -5,8 +5,8 @@
 typedef struct { u8 type; u8 b1; u16 cnt; u16 f4; u16 f6; u16 *ptr; } E;
 typedef struct { u8 n; u8 pad; u16 buf[0x201]; E e[3]; } G;
 
-extern u32 func_020f872c(u32 a);
-extern u32 func_021064cc(u32 a);
+extern u32 MenuWidget_GetHostListView(u32 a);
+extern u32 MenuWidget_GetCompositeListView(u32 a);
 extern void MenuWidget_BuildPresetListSelectionRecords(G *g, u32 m);
 extern void MenuWidget_SortHalfwordContentList(E *e, u32 a, u32 b);
 extern void MenuWidget_SortByteContentList(E *e, u32 a, u32 b);
@@ -19,9 +19,9 @@ void MenuWidget_RebuildAndSortContentLists(u8 *p, u16 *arr)
     u32 m;
     m = p[0x84];
     if (data_ov007_02142970[0] == 0) {
-        r = func_020f872c(m);
+        r = MenuWidget_GetHostListView(m);
     } else {
-        r = func_021064cc(m);
+        r = MenuWidget_GetCompositeListView(m);
     }
     MenuWidget_BuildPresetListSelectionRecords(*(G **)(p + 0xa8), p[0x84]);
     switch (p[0x84]) {

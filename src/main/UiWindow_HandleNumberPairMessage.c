@@ -30,7 +30,7 @@ typedef struct { u32 pad[10]; void *f28; } G1;
 
 extern G1 gUiWindows;
 extern Z *data_0212f28c;
-extern const L data_0211b054;
+extern const L gUiWindowNumberPairTransitionPreset;
 
 extern Z *UiElements_BuildFromLayout(void *a, Z *b, s32 c, void *d);
 extern void *UiElement_FindById(void *p, s32 v);
@@ -70,7 +70,7 @@ u32 UiWindow_HandleNumberPairMessage(O *o, Msg *m)
         UiNumber_UpdateDigitImages(q, 3, 1, 0, o->b7d);
         UiImage_SetRelativePolygonId(UiElement_FindById(o->f24, 5), 0);
         UiObj_SetRect(o, z->h4, z->h6, z->h8, z->ha);
-        l = data_0211b054;
+        l = gUiWindowNumberPairTransitionPreset;
         UiObj_ConfigureTransitions(o, &l);
         UiObj_ShowTree(o);
         break;

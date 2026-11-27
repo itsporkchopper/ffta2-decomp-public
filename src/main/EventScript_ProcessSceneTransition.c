@@ -16,9 +16,9 @@ extern s32 SystemData_GetTable(s32);
 extern void SystemData_LoadTable(s32, s32);
 extern s32 SystemData_PollLoads(void);
 extern void func_020f5514(s32, s32);
-extern s32 func_020cb248(s32);
+extern s32 SystemData_GetEntryResourceRecord(s32);
 extern s32 func_020cb288(s32);
-extern void func_02093a8c(s32, s32, s32);
+extern void EventScript_ResetAndSelectSceneResources(s32, s32, s32);
 extern void func_0209180c(void);
 extern void EventScript_Enqueue(void);
 extern void SystemData_FreeTable(s32);
@@ -82,9 +82,9 @@ s32 EventScript_ProcessSceneTransition(void)
         if (SystemData_PollLoads() != 0) {
             h = func_020917ec();
             func_020f5514(h, 1);
-            a = func_020cb248(h);
+            a = SystemData_GetEntryResourceRecord(h);
             b = func_020cb288(h);
-            func_02093a8c(h, a, b);
+            EventScript_ResetAndSelectSceneResources(h, a, b);
             func_0209180c();
             EventScript_Enqueue();
             if (data_0212ee1e.fb != 0) {

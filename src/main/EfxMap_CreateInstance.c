@@ -44,7 +44,7 @@ typedef struct {
 } EfxInstancePrototype;
 
 extern EfxMapEntryAccess data_02127f28[8];
-extern void func_02036c8c(u32);
+extern void Efx_SetTextureResourceHeapId(u32);
 extern void Mem_SetAllocMode(u32);
 extern void Efx_ResetTextureResourceHeapSelection(void);
 extern void Mem_ResetAllocMode(void);
@@ -60,7 +60,7 @@ u32 EfxMap_CreateInstance(u8 a, void *initialData, s32 initialDataSize, u32 hand
     EfxMapEntryAccess *entry;
     EfxInstancePrototype req;
 
-    func_02036c8c(2);
+    Efx_SetTextureResourceHeapId(2);
     Mem_SetAllocMode(4);
     i = 0;
     goto c;

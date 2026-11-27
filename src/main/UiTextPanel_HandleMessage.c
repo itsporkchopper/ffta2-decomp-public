@@ -35,8 +35,8 @@ typedef struct Msg {
 } Msg;
 
 extern void *data_0212f280;
-extern const u8 data_0211b0b0[];
-extern const u8 data_0211b0c0[];
+extern const u8 gUiTextPanelNonzeroSelectorTransitionPreset[];
+extern const u8 gUiTextPanelZeroSelectorTransitionPreset[];
 
 extern Rec *UiElements_BuildFromLayout(void *p, void *g, s32 n, Obj *o);
 extern void *UiElement_FindById(void *p, s32 n);
@@ -86,9 +86,9 @@ s32 UiTextPanel_HandleMessage(Obj *self, Msg *msg)
         break;
     case 3:
         if (self->f86 != 0) {
-            UiObj_ConfigureTransitions(self, data_0211b0b0);
+            UiObj_ConfigureTransitions(self, gUiTextPanelNonzeroSelectorTransitionPreset);
         } else {
-            UiObj_ConfigureTransitions(self, data_0211b0c0);
+            UiObj_ConfigureTransitions(self, gUiTextPanelZeroSelectorTransitionPreset);
         }
         if (self->f7c & 0x80) UiObj_ConfigureTransitions(self, 0);
         self->f80 = 1;

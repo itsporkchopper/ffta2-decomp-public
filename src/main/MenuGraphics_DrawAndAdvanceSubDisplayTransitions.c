@@ -42,7 +42,7 @@ extern void MenuGraphics_UploadRetainedSubObjPixels(void);
 extern void MenuGraphics_UploadRetainedSubObjPalette(void);
 extern void MenuGraphics_DrawUnitStripAndPreviews(void);
 extern void func_020a90bc(void);
-extern void func_020a9190(void);
+extern void MenuGraphics_QueueSubBg1TilePairUpdate(void);
 extern s32 FX_Div(s32, s32);
 #define HU(p, o) (*(u16 *)((u8 *)(p) + (o)))
 #define H(p, o) (*(s16 *)((u8 *)(p) + (o)))
@@ -255,7 +255,7 @@ void MenuGraphics_DrawAndAdvanceSubDisplayTransitions(void)
         if (data_02130510.b0 == 1 && data_02130510.b9 == 0) {
             func_020a90bc();
         } else {
-            func_020a9190();
+            MenuGraphics_QueueSubBg1TilePairUpdate();
         }
         break;
     case 9:

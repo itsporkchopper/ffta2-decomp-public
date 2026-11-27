@@ -6,7 +6,7 @@ typedef struct { u8 w, h; u8 pad2[2]; u8 b4, b5, b6, b7; u8 b8, b9; u8 pada[2]; 
 typedef struct { u8 pad[8]; u8 w, h; } I;
 extern s32 Map_IsTileDataReady(void);
 extern void MI_CpuFill8(void *, s32, s32);
-extern BOOL func_0208b04c(u32, u32);
+extern BOOL Map_IsTileAllowedForCursorBounds(u32, u32);
 extern BOOL func_0208b084(u32, u32);
 extern u32 Map_GetTileHeight(u32, u32);
 extern void *Mem_AllocFromHeap(s32, s32, s32, s32);
@@ -37,7 +37,7 @@ by:
     x = 0;
     goto cx;
 bx:
-    if (func_0208b04c(x, y) != 0) {
+    if (Map_IsTileAllowedForCursorBounds(x, y) != 0) {
         if (x < minx) minx = x;
         if (x > maxx) maxx = x;
         if (y < miny) miny = y;

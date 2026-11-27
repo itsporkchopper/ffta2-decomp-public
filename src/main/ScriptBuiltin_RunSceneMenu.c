@@ -6,7 +6,7 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern void Battle_SaveAndHideUnitWindows(Vt *, u8 *, u8 *, u8 *, u32 *, u32 *);
 extern void Battle_RestoreUnitWindowSelections(Vt *, u32, u32, u8 *, u32, u32, u32);
 extern void Scene_StartMenuTaskThunk(void);
-extern s32 func_020c0218(void);
+extern s32 EventScript_IsSaveTaskIdleThunk(void);
 extern s32 EventScript_QueryQueueNonempty(void);
 extern void EventScript_RequestQueueStart(void);
 s32 ScriptBuiltin_RunSceneMenu(void)
@@ -18,7 +18,7 @@ s32 ScriptBuiltin_RunSceneMenu(void)
     Scene_StartMenuTaskThunk();
     goto c;
 b:  Battle_GetContext()->vt->f(1);
-c:  if (func_020c0218() == 0) goto b;
+c:  if (EventScript_IsSaveTaskIdleThunk() == 0) goto b;
     if (EventScript_QueryQueueNonempty() == 1) {
         EventScript_RequestQueueStart();
         for (;;) Battle_GetContext()->vt->f(1);

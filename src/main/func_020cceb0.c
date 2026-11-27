@@ -252,7 +252,7 @@ extern s32 func_020428e0();
 extern s32 Map_GetMovementSurfaceHeight();
 extern s32 func_02048e20();
 extern s32 func_0205cac4();
-extern s32 func_0205cc84(s32, s8, s8);
+extern s32 Unit_IsTileTraversable(s32, s8, s8);
 extern s32 UnitActor_GetUnit();
 extern s32 func_0205d878();
 extern s32 func_0205d8b0();
@@ -281,11 +281,11 @@ extern s32 Unit_TestFlagSafe();
 extern s32 Battle_CountUnitMatches();
 extern s32 UnitList_CollectUnits();
 extern s32 func_020bca7c();
-extern s32 func_020bd2fc();
+extern s32 SaveData_AdjustBoundedIntCounter();
 extern s32 AbilityData_GetRecord();
 extern s32 ItemData_GetRecord();
 extern s32 func_020cb4d0();
-extern s32 func_020cb59c();
+extern s32 SystemData_GetUnitFlagRecord();
 extern s32 func_020cce30();
 extern s32 Unit_GetStockRecordItemAtIndex();
 extern s32 Unit_GetRandomItemFromStockRecord();
@@ -1050,13 +1050,13 @@ s32 func_020cceb0(S *s, u32 op)
     case 0x6b4: {
         s32 l_58;
         ScriptVm_ReadArguments(s, data_0211d9c0, &l_58);
-        s->f208 = ((*(u8 *)((u8 *)func_020cb59c(l_58) + 0x6) & 0x80) != 0);
+        s->f208 = ((*(u8 *)((u8 *)SystemData_GetUnitFlagRecord(l_58) + 0x6) & 0x80) != 0);
         return 2;
     }
     case 0x6a4: {
         s32 l_54;
         ScriptVm_ReadArguments(s, data_0211d9c4, &l_54);
-        s->f208 = *(u8 *)((u8 *)func_020cb59c(l_54) + 0x7);
+        s->f208 = *(u8 *)((u8 *)SystemData_GetUnitFlagRecord(l_54) + 0x7);
         return 2;
     }
     case 0x6a5: {
@@ -1142,7 +1142,7 @@ s32 func_020cceb0(S *s, u32 op)
     }
     case 0x6b1: {
         ScriptVm_ReadArguments(s, data_0211d9f4, &G.l_d8, &G.l_cc, &G.l_c8);
-        s->f208 = func_0205cc84(G.l_d8, (u8)G.l_cc, (u8)G.l_c8);
+        s->f208 = Unit_IsTileTraversable(G.l_d8, (u8)G.l_cc, (u8)G.l_c8);
         return 2;
     }
     case 0x900: {
@@ -1619,7 +1619,7 @@ s32 func_020cceb0(S *s, u32 op)
     }
     case 0xb06: {
         ScriptVm_ReadArguments(s, data_0211db70, &G.l_d0);
-        func_020bd2fc(G.l_d0);
+        SaveData_AdjustBoundedIntCounter(G.l_d0);
         return 2;
     }
     case 0xb07: {
@@ -1631,6 +1631,6 @@ s32 func_020cceb0(S *s, u32 op)
         return 2;
     }
     default:
-        return func_020cbc98(s);
+        return ScriptBuiltin_DispatchUnitDataQueries(s);
     }
 }

@@ -26,7 +26,7 @@ typedef struct Sx {
     E ents[1];
 } Sx;
 
-extern void func_020f560c(u32 id, u32 *p, u32 n);
+extern void ClanPub_AssociateSlotObjectsWithEntry(u32 id, u32 *p, u32 n);
 extern void func_ov007_02134040(Sx *a);
 
 #pragma opt_strength_reduction off
@@ -38,7 +38,7 @@ void ClanPub_ApplyEntrySlotAssociations(Sx *a, s32 flag)
 body:
     e = &a->ents[i];
     if (e->n != 0) {
-        func_020f560c(e->id, e->ptr, 6);
+        ClanPub_AssociateSlotObjectsWithEntry(e->id, e->ptr, 6);
     }
     i++;
 cond:

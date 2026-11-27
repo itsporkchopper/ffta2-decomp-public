@@ -8,7 +8,7 @@ extern void ResourceLoad_BeginEntryDataPairLoads(s32, s32);
 extern s32 ResourceLoad_PollEntryDataPairLoads(void);
 extern void SystemData_LoadTable(s32, s32);
 extern s32 SystemData_PollLoads(void);
-extern void func_020966f0(s32);
+extern void EventScript_PlaceTemplateUnitsAndObjects(s32);
 extern void ResourceLoad_ReleaseEntryDataPair(void);
 extern void SystemData_FreeTable(s32);
 extern void Setup_StartInitialEventScript(void);
@@ -33,7 +33,7 @@ b2:
     t->f0c(1);
 c2:
     if (SystemData_PollLoads() == 0) goto b2;
-    func_020966f0(1);
+    EventScript_PlaceTemplateUnitsAndObjects(1);
     ResourceLoad_ReleaseEntryDataPair();
     SystemData_FreeTable(2);
     SystemData_FreeTable(3);

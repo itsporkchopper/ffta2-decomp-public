@@ -9,7 +9,7 @@ extern H *UnitActor_FindByUnit(void *p, s32 id);
 extern void MapCursor_SetTilePosition(u8 a, u8 b);
 extern void func_020a0798(s32 a);
 extern u32 Unit_GetProperty(s32 a, s32 b);
-extern void func_020477b8(u32 a);
+extern void Battle_RequestFirstCachedOrderUnitPreviewAndWait(u32 a);
 extern void Battle_SetUnitWindowSelectionFromUnit(u32 a, s32 b);
 extern void Battle_EnableCursorHeightWindow(void);
 extern s32 func_020c37a8(s32 a);
@@ -32,7 +32,7 @@ u32 Battle_SelectUnitCommand(u8 *a, s32 b, u32 c, L *d, E *e)
     e->f0 = Unit_GetProperty(b, 1);
     e->f4 = c;
     e->flag = (c & 0x10) != 0;
-    func_020477b8(*(u32 *)(a + 0xc90c));
+    Battle_RequestFirstCachedOrderUnitPreviewAndWait(*(u32 *)(a + 0xc90c));
     Battle_SetUnitWindowSelectionFromUnit(b, 0);
     Battle_EnableCursorHeightWindow();
     if (func_020c37a8(b) != 0) {

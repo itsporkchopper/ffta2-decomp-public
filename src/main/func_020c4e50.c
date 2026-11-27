@@ -5,9 +5,9 @@ typedef struct { u8 f[8]; } E;
 typedef struct { u8 x, y; } Pr;
 
 extern s32 Unit_GetBattleSlotProperty(u32 a, u32 b);
-extern s32 func_020c0300(u32 a, u32 b, u8 x, u8 y);
-extern u8 *func_020c2910(S *s, u8 x, u8 y);
-extern E *func_020c4bec(S *s);
+extern s32 Battle_CheckAbilityPlacementTile(u32 a, u32 b, u8 x, u8 y);
+extern u8 *Battle_GetAiGridCellRecord(S *s, u8 x, u8 y);
+extern E *Battle_AllocateAiPositionCandidate(S *s);
 extern u32 Rand_NextU32(u32 a);
 
 #pragma opt_lifetimes off
@@ -32,11 +32,11 @@ jb:
     goto ic;
 ib:
     {
-        if (func_020c0300(s->f0, b, (u8)i, jj) == 0) {
+        if (Battle_CheckAbilityPlacementTile(s->f0, b, (u8)i, jj) == 0) {
             goto next;
         }
-        q = func_020c2910(s, (u8)i, jj);
-        e = func_020c4bec(s);
+        q = Battle_GetAiGridCellRecord(s, (u8)i, jj);
+        e = Battle_AllocateAiPositionCandidate(s);
         if (e == 0) {
             return s->n;
         }

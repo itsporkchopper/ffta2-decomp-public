@@ -2,7 +2,7 @@
 #pragma opt_loop_invariants off
 
 extern s32 func_020f60cc(void);
-extern s32 func_020f52dc(s32, u16 *, s32);
+extern s32 MenuWidget_CollectFilteredEntryIdsThunk(s32, u16 *, s32);
 extern void func_020fbf80(u16);
 extern void func_020f5970(u16);
 extern void func_020f613c(void);
@@ -20,7 +20,7 @@ s32 func_02100c70(void)
     s32 r5;
     if (func_020f60cc() != 0) {
         for (;;) {
-            n = func_020f52dc(0x8019c00, buf, 0x10);
+            n = MenuWidget_CollectFilteredEntryIdsThunk(0x8019c00, buf, 0x10);
             if (n == 0) {
                 break;
             }

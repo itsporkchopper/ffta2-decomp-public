@@ -54,7 +54,7 @@ extern void Obj_ClearCurrentById(void *);
 extern s32 Obj_GetChoiceIndexById(void *);
 extern void Obj_CloseAndDestroy(void *, void *, s32);
 extern void SaveMenu_SetMode(s32);
-extern void func_020caa84(void *, s32);
+extern void WorldMap_ExitAndRequestScene(void *, s32);
 
 s32 func_ov003_02132fe8(Self *self)
 {
@@ -132,13 +132,13 @@ s32 func_ov003_02132fe8(Self *self)
             WorldMap_RunScreenFade(self, 1);
             data_0213143d = 2;
             SaveMenu_SetMode(1);
-            func_020caa84(self, 8);
+            WorldMap_ExitAndRequestScene(self, 8);
             break;
         case 1:
             WorldMap_RunScreenFade(self, 1);
             data_0213143d = 2;
             SaveMenu_SetMode(0);
-            func_020caa84(self, 8);
+            WorldMap_ExitAndRequestScene(self, 8);
             break;
         case 2:
             data_0213143d = 1;

@@ -13,7 +13,7 @@ extern s32 func_020456c8(u32);
 extern s32 func_02045764(u32);
 extern s32 func_02047104(u32);
 extern s32 func_020470d0(u32);
-extern s32 func_02045f50(s32, s32, s32, u32, s32, s32, s32, s32, s32);
+extern s32 Battle_BuildAbilityTileList(s32, s32, s32, u32, s32, s32, s32, s32, s32);
 extern s32 func_0204588c(u32);
 extern s32 func_02046e6c(u32);
 extern s32 func_02045728(u32);
@@ -38,7 +38,7 @@ body:
     if (func_02045764(tab[i].id) != 0) fl |= 0x100;
     if (func_02047104(tab[i].id) != 0) {
         if (func_020470d0(tab[i].id) != 0) {
-            if (func_02045f50(0, 0, 0, tab[i].id, 0, 0, 0, 0, 0) <= 0) goto next;
+            if (Battle_BuildAbilityTileList(0, 0, 0, tab[i].id, 0, 0, 0, 0, 0) <= 0) goto next;
         }
         fl |= 0x10;
     }

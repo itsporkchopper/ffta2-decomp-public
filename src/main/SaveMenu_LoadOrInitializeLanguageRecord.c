@@ -5,8 +5,8 @@ typedef struct {
     s8 v;
 } L;
 
-extern s32 func_0210d03c(void *o, void *h, void *buf, s32 five, s32 c);
-extern s32 func_0210d16c(void *o, void *h, void *buf, s32 five, s32 c);
+extern s32 SaveMenu_ReadBackupBlocking(void *o, void *h, void *buf, s32 five, s32 c);
+extern s32 SaveMenu_WriteBackupBlocking(void *o, void *h, void *buf, s32 five, s32 c);
 extern s32 strcmp(void *a, void *b);
 extern s32 Language_InitializeResourceIndexFromOwnerInfo(void);
 extern void Language_SetResourceIndex(s32 v);
@@ -17,7 +17,7 @@ s32 SaveMenu_LoadOrInitializeLanguageRecord(void *h, s32 n)
     L l;
     s32 v;
     s32 r;
-    r = func_0210d03c(0, h, l.t, 5, n - 5);
+    r = SaveMenu_ReadBackupBlocking(0, h, l.t, 5, n - 5);
     if (r == 0) {
         v = l.v;
         l.v = 0;
@@ -29,7 +29,7 @@ s32 SaveMenu_LoadOrInitializeLanguageRecord(void *h, s32 n)
             l.t[1] = 0x41;
             l.t[2] = 0x4e;
             l.t[3] = 0x47;
-            r = func_0210d16c(0, h, l.t, 5, n - 5);
+            r = SaveMenu_WriteBackupBlocking(0, h, l.t, 5, n - 5);
         }
     }
     return r;

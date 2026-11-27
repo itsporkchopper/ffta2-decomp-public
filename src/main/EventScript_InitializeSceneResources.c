@@ -12,7 +12,7 @@ extern void GraphicsHeap_Init(s32 a);
 extern void Scene_InitializeUiResources(s32 a);
 extern void Scene_BeginSharedResourceLoads(s32 a);
 extern void EventScript_ResetResourcesAndQueueProgramZero(void);
-extern void func_02088680(void);
+extern void EventScript_ResetSavedSceneRuntimeState(void);
 extern void EventScript_LoadResourcesFromSavedSelection(s32 a);
 
 void EventScript_InitializeSceneResources(void)
@@ -28,7 +28,7 @@ void EventScript_InitializeSceneResources(void)
     if (((B *)func_020bca7c())->f) {
         EventScript_ResetResourcesAndQueueProgramZero();
     } else {
-        func_02088680();
+        EventScript_ResetSavedSceneRuntimeState();
     }
     EventScript_LoadResourcesFromSavedSelection(0);
 }

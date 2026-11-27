@@ -7,7 +7,7 @@ extern void MI_CpuCopy8(void *, void *, s32);
 extern void ClanPub_CopySlotEvaluationCodes(s32 *, u8 *, s32);
 extern s32 UnitActor_AreAllQueuesEmpty(u8 *);
 extern void UnitActor_QueueFadeByUnit(s32, s32, s32);
-extern void func_020adca4(s32, s32);
+extern void MenuGraphics_SetUnitStripEntryFlag(s32, s32);
 extern s32 UnitActor_FindByUnit(u8 *, s32);
 extern void UnitActor_Release(u8 *, s32);
 extern void Unit_RemoveFromBattle(s32);
@@ -40,7 +40,7 @@ void Battle_ReplaceWorkingEntrySlotUnits(void)
 b1: x1 = g[i];
     if (x1 != 0 && x1 != *(s32 *)((u8 *)Battle_GetContext()->f940 + i * 4 + 0x18)) {
         UnitActor_QueueFadeByUnit(x1, 16, 1);
-        func_020adca4(g[i], 0);
+        MenuGraphics_SetUnitStripEntryFlag(g[i], 0);
         fl[i] = 1;
     }
     i++;

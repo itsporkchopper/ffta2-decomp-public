@@ -2,7 +2,7 @@
 
 typedef struct G { s32 f0; s32 f4; s32 f8; } G;
 extern G data_021289cc;
-extern void func_020ab8b0(void);
+extern void MenuGraphics_SuspendUnitStripUpdates(void);
 extern s32 AudioStream_GetVolumePercent(void);
 extern void AudioStream_FadeVolumePercent(u32 a, s32 b);
 extern void func_02023200(u32 a);
@@ -10,12 +10,12 @@ extern void func_02023f58(u32 a, u32 b);
 extern void Map_PauseAllTextureAnimations(void);
 extern s32 Map_HasActiveRectangleCutouts(void);
 extern void Task_Create(u32 a, void *f, u32 c, u32 d);
-extern void func_02027ee4(void);
+extern void Efx_DisableMapCutoutsAfterDelayTask(void);
 
 void func_02027f10(u32 p)
 {
     s32 r;
-    func_020ab8b0();
+    MenuGraphics_SuspendUnitStripUpdates();
     if (p < 0x289 || p > 0x289 + 0xc) {
         r = AudioStream_GetVolumePercent();
         data_021289cc.f4 = r;
@@ -27,7 +27,7 @@ void func_02027f10(u32 p)
     func_02023f58(1, 1);
     Map_PauseAllTextureAnimations();
     if (Map_HasActiveRectangleCutouts() != 0) {
-        Task_Create(5, func_02027ee4, 0x400, 0xad);
+        Task_Create(5, Efx_DisableMapCutoutsAfterDelayTask, 0x400, 0xad);
     } else {
         data_021289cc.f8 = 0;
     }

@@ -15,7 +15,7 @@ extern s32 data_02131b8c;
 
 extern Ent *UiElement_FindById(void *p, s32 n);
 extern void UiText_SetMessage(Ent *e, u32 a, s32 z);
-extern s32 func_020df2a0(Obj *o, u32 idx, s32 *out);
+extern s32 UiWindow_GetUnitSummaryRowItemAndFlag(Obj *o, u32 idx, s32 *out);
 extern s32 Unit_GetProperty(s32 a, s32 b);
 
 s32 UiWindow_DrawUnitSummaryRow(Obj *o, void *p, s32 unused, u32 id)
@@ -27,7 +27,7 @@ s32 UiWindow_DrawUnitSummaryRow(Obj *o, void *p, s32 unused, u32 id)
 
     e = UiElement_FindById(p, 2);
     UiText_SetMessage(e, (u16)(id + 0x23b7), 0);
-    r = func_020df2a0(o, id, &flag);
+    r = UiWindow_GetUnitSummaryRowItemAndFlag(o, id, &flag);
     e->f8_27 = (flag != 0);
     e = UiElement_FindById(p, 3);
     n = 0x23bd;

@@ -8,7 +8,7 @@ extern u8 UiWindow_GetSharedWindowActivityMask(void);
 extern void func_02047808(u8 *, s32);
 extern s32 func_0204782c(s32);
 extern void Battle_SetUnitWindowSelection(s32, s32, s32, s32);
-extern void func_0206d6d8(void);
+extern void Battle_DisableCursorHeightWindow(void);
 extern s32 Battle_AreUnitTextPanelsInactive(void);
 void Battle_SaveAndHideUnitWindows(Vt *vt, u8 *b, u8 *c, u8 *d, s32 *s0, s32 *s1)
 {
@@ -28,7 +28,7 @@ c1:
     *s1 = func_0204782c(1);
     Battle_SetUnitWindowSelection(0, 0, 0, 0);
     Battle_SetUnitWindowSelection(0, 0, 1, 0);
-    func_0206d6d8();
+    Battle_DisableCursorHeightWindow();
     goto c2;
 b2:
     vt->f(1);

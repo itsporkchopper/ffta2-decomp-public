@@ -1,6 +1,6 @@
 #include "types.h"
-extern s32 func_0209c718(void);
+extern s32 EventMessage_IsSegmentedTextPanelExitRequested(void);
 s32 func_02113c54(void)
 {
-    return func_0209c718() != 0;
+    return EventMessage_IsSegmentedTextPanelExitRequested() != 0;
 }

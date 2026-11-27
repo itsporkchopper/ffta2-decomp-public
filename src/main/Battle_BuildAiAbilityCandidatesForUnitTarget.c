@@ -10,16 +10,16 @@ extern u8 *Battle_GetContext(void);
 extern u8 *UnitActor_FindByUnit(u8 *p, u32 a);
 extern s32 Unit_GetFootprintTiles(u8 *buf, u32 a, u32 b, u32 c);
 extern u32 Unit_GetNthWeapon(u32 a, u32 b);
-extern s32 func_02045f50(u8 *buf, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, s32 g, s32 h);
-extern s32 func_020c0300(u32 a, u32 b, u32 x, u32 y);
+extern s32 Battle_BuildAbilityTileList(u8 *buf, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, s32 g, s32 h);
+extern s32 Battle_CheckAbilityPlacementTile(u32 a, u32 b, u32 x, u32 y);
 extern s32 Battle_IsActorTileAllowedBySearchAndObjects(u8 *q, u32 x, u32 y, u32 n);
 extern s32 Unit_FootprintIntersectsTileList(u8 *p, s32 n, u32 a);
 extern s32 func_02048c08(u32 a, u32 b);
 extern Inf *ItemData_GetRecord(u32 id);
 extern s32 BattleVisual_BuildTileToTileArc(u32 a, u32 b, u32 x, u32 y, u32 px, u32 py, u32 f5, Res *r, u32 z);
 extern s32 Battle_ScoreAiAbilityFootprint(void *s, u8 *base, s32 n, u32 b, u32 x, u32 y, u32 z);
-extern u8 *func_020c2910(S *s, u32 x, u32 y);
-extern u8 *func_020c4bec(S *s);
+extern u8 *Battle_GetAiGridCellRecord(S *s, u32 x, u32 y);
+extern u8 *Battle_AllocateAiPositionCandidate(S *s);
 extern u32 Rand_NextU32(u32 a);
 
 #pragma opt_strength_reduction off
@@ -62,14 +62,14 @@ s32 Battle_BuildAiAbilityCandidatesForUnitTarget(S *s, u32 a, u32 c, s32 flag)
     goto kc;
 kb:
     p = &buf[k];
-    n1 = func_02045f50(base1, s->f0, id, a, 0x10, p->x, p->y, (s8)p->x, (s8)p->y);
+    n1 = Battle_BuildAbilityTileList(base1, s->f0, id, a, 0x10, p->x, p->y, (s8)p->x, (s8)p->y);
     j = 0;
     goto jc;
 jb:
     r7 = &((Pr *)base1)[j];
-    if (func_020c0300(s->f0, a, ((Pr *)base1)[j].x, r7->y) == 0) goto next;
+    if (Battle_CheckAbilityPlacementTile(s->f0, a, ((Pr *)base1)[j].x, r7->y) == 0) goto next;
     if (Battle_IsActorTileAllowedBySearchAndObjects(q, r7->x, r7->y, lim) == 0) goto next;
-    m = func_02045f50(bb, s->f0, id, a, 1, r7->x, r7->y, (s8)p->x, (s8)p->y);
+    m = Battle_BuildAbilityTileList(bb, s->f0, id, a, 1, r7->x, r7->y, (s8)p->x, (s8)p->y);
     if (Unit_FootprintIntersectsTileList(bb, m, c) == 0) goto next;
     if (func_02048c08(id, a) != 0) {
         Inf *o = ItemData_GetRecord(id);
@@ -80,8 +80,8 @@ jb:
     if (r == 0) goto next;
     if (r > 0xff) r = 0xff;
     if (r < 0) r = 0;
-    q2 = func_020c2910(s, r7->x, r7->y);
-    e = func_020c4bec(s);
+    q2 = Battle_GetAiGridCellRecord(s, r7->x, r7->y);
+    e = Battle_AllocateAiPositionCandidate(s);
     if (e == 0) {
         return s->n;
     }

@@ -56,7 +56,7 @@ extern void MenuWidget_ReconfigureCompositeMenu(u32, u32, u32, void *);
 extern void Sound_PlayMenuEffect(s32);
 extern void UiWindow_AdjustDefaultAnimatedNumber(s32);
 extern void Inventory_AdjustQuantity(u32, s32);
-extern u32 func_020f76e4(void *);
+extern u32 MenuWidget_AdvanceTimedMessageAndApplyActions(void *);
 extern u32 UiWindow_IsDefaultNumberAnimationComplete(void);
 extern u32 UiWindow_IsRequestComplete(u32);
 extern void UiWindow_DestroyRequest(u32);
@@ -292,7 +292,7 @@ s32 func_020f795c(Sx *self)
             self->b7d = 0x1e;
             return 0x10;
         }
-        if (func_020f76e4(self) == 0) break;
+        if (MenuWidget_AdvanceTimedMessageAndApplyActions(self) == 0) break;
         return 0x12;
     }
     case 16:
@@ -308,7 +308,7 @@ s32 func_020f795c(Sx *self)
             self->b7d--;
             break;
         }
-        if (func_020f76e4(self) != 0) return 0x12;
+        if (MenuWidget_AdvanceTimedMessageAndApplyActions(self) != 0) return 0x12;
         return 0xf;
     case 17:
         if (self->b7f == 5) {

@@ -1,7 +1,7 @@
 #include "types.h"
 extern struct { u8 pad[0x14]; s32 f14; u8 pad2[0x38]; void *f50; } data_02130174;
 extern void *data_0213050c;
-extern void func_020a9190(void);
+extern void MenuGraphics_QueueSubBg1TilePairUpdate(void);
 extern void MenuGraphics_ResetStatusTextCache(s32);
 extern void MenuGraphics_ClearStatusTextObject(void);
 extern void SubOam_ClearRange(s32, s32);
@@ -13,7 +13,7 @@ extern void MI_CpuCopy8(void *, void *, s32);
 extern void ResourceHeap_Free(s32, void *);
 void MenuTransition_BackupMenuAndReleaseGraphics(void) {
     data_02130174.f14 = 10;
-    func_020a9190();
+    MenuGraphics_QueueSubBg1TilePairUpdate();
     MenuGraphics_ResetStatusTextCache(0);
     MenuGraphics_ClearStatusTextObject();
     SubOam_ClearRange(0, -1);

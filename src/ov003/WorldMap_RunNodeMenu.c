@@ -72,7 +72,7 @@ extern void Obj_CloseAndDestroy(Self *, s32 *, s32);
 extern void WorldMap_RunScreenFade(Self *, u32);
 extern void func_0201f578(u32, u32);
 extern s32 EventScript_QueueSceneEntry(s32);
-extern void func_020caa84(Self *, s32);
+extern void WorldMap_ExitAndRequestScene(Self *, s32);
 extern void WorldMap_ResetAuctions(void);
 extern void WorldMap_RefreshAuctionLineup(u32);
 extern void EventScript_PopQueuedScript(void);
@@ -204,17 +204,17 @@ void WorldMap_RunNodeMenu(Self *self, u32 unused, Fl *p)
         if (a == i) {
             WorldMap_RunScreenFade(self, 0x21);
             func_0201f578(4, 1);
-            func_020caa84(self, EventScript_QueueSceneEntry(4));
+            WorldMap_ExitAndRequestScene(self, EventScript_QueueSceneEntry(4));
         }
         if (b == i) {
             WorldMap_RunScreenFade(self, 0x21);
             func_0201f578(4, 2);
-            func_020caa84(self, EventScript_QueueSceneEntry(3));
+            WorldMap_ExitAndRequestScene(self, EventScript_QueueSceneEntry(3));
         }
         if (c == i) {
             WorldMap_RunScreenFade(self, 1);
             func_0201f578(4, 4);
-            func_020caa84(self, EventScript_QueueSceneEntry(5));
+            WorldMap_ExitAndRequestScene(self, EventScript_QueueSceneEntry(5));
         }
         if (e == i) {
             WorldMap_RunScreenFade(self, 1);
@@ -225,7 +225,7 @@ void WorldMap_RunNodeMenu(Self *self, u32 unused, Fl *p)
             }
             WorldMap_RefreshAuctionLineup(SaveData_GetByteVariable(0x16));
             func_0201f578(4, 3);
-            func_020caa84(self, EventScript_QueueSceneEntry(2));
+            WorldMap_ExitAndRequestScene(self, EventScript_QueueSceneEntry(2));
         }
         if (d == i) {
             EventScript_QueueSceneEntry(0xd);

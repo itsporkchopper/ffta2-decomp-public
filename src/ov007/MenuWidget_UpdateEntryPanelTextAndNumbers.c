@@ -17,7 +17,7 @@ extern void UiText_SetMessage(MenuWidgetPanelElementVisibilityAccess *o, u32 a, 
 extern void UiElement_SetVisibleWithChildren(MenuWidgetPanelElementVisibilityAccess *o, u8 a);
 extern void UiNumber_SetValue(MenuWidgetPanelElementVisibilityAccess *o, u32 a, u32 b);
 extern u32 func_020f4f08(u32 a);
-extern u32 func_020f4f30(u32 a);
+extern u32 MenuWidget_GetSavedEntryDisplayValue(u32 a);
 extern u32 func_020f5054(u32 a);
 extern u32 func_020f4f40(u32 a, u32 b);
 extern u32 SaveData_GetFlag(u32 a);
@@ -66,7 +66,7 @@ c1:
                 if (func_020f4f08(*(u16 *)(window + 0x86)) == 2) {
                     displayedValue = r5[0x10];
                 } else {
-                    displayedValue = func_020f4f30(*(u16 *)(window + 0x86));
+                    displayedValue = MenuWidget_GetSavedEntryDisplayValue(*(u16 *)(window + 0x86));
                 }
                 if (displayedValue != 0) {
                     UiNumber_UpdateDigitImages(G(0x39), 0x18, 3, 0, displayedValue);

@@ -2,7 +2,7 @@
 
 typedef struct G { s32 f0; s32 f4; s32 f8; } G;
 extern G data_021289cc;
-extern void func_020ab8d0(void);
+extern void MenuGraphics_ResumeUnitStripUpdates(void);
 extern void AudioStream_FadeVolumePercent(u32 a);
 extern void Sound_SetBattleEffectVolumePercent(u32 a);
 extern void Sound_SetMenuEffectVolumePercent(u32 a);
@@ -13,7 +13,7 @@ extern void Map_SetRectangleCutoutsEnabled(u32 a);
 
 void func_02027fb8(void)
 {
-    func_020ab8d0();
+    MenuGraphics_ResumeUnitStripUpdates();
     if (data_021289cc.f4 != -1) {
         AudioStream_FadeVolumePercent(0x3c);
     }

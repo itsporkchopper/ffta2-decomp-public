@@ -16,7 +16,7 @@ extern void Task_SetPostCallback(void *, void *);
 extern void AuctionSub_DrawSpriteEntries(void);
 extern void AuctionSub_RebuildDetailDisplay(s32, s32, s32);
 extern u8 *func_020bd270(void);
-extern void func_020917dc(s32);
+extern void EventScript_SetOverlayLoadHandshakeState(s32);
 extern s32 EventScript_IsQueueActive(void);
 extern void Unit_ResolveSelector(s32);
 extern s32 Unit_GetFaceTextureId(void);
@@ -50,7 +50,7 @@ s32 AuctionSub_Main(O *obj)
     if (*p4 == 6) st = 1;
     sv = func_020bd270();
     *(s32 *)(gAuctionSub + 0x158) = *(u16 *)(sv + 0x25e0);
-    func_020917dc(2);
+    EventScript_SetOverlayLoadHandshakeState(2);
     w1: if (EventScript_IsQueueActive() != 0) { obj->cb(1); goto w1; }
     Unit_ResolveSelector(0x1b);
     EventScript_EnsureChoiceFaceTexture(Unit_GetFaceTextureId(), 1);

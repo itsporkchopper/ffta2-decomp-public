@@ -52,9 +52,9 @@ extern s32 ResourceLoad_GetFilePayloadByKey(s32, const char *);
 extern s32 func_020ffdcc(u16, s32, s32);
 extern void func_020f5574(u16);
 extern X *func_020cb288(u16);
-extern u16 *func_020cb248(u16);
+extern u16 *SystemData_GetEntryResourceRecord(u16);
 extern s32 func_020fe6a0(u16, s32, s32, s32, s32, s32);
-extern s32 func_020f52dc(s32, u16 *, s32);
+extern s32 MenuWidget_CollectFilteredEntryIdsThunk(s32, u16 *, s32);
 extern void func_020f5970(u16);
 
 void func_020fff5c(W *self, s32 st)
@@ -149,7 +149,7 @@ void func_020fff5c(W *self, s32 st)
     case 10: {
         u16 h = self->arr[self->b7e];
         X *x = func_020cb288(h);
-        u16 *p = func_020cb248(h);
+        u16 *p = SystemData_GetEntryResourceRecord(h);
         s32 b = x->b5e;
         s32 s = ResourceLoad_GetFilePayloadByKey(self->fb4, data_0211e688);
         self->fb0 = func_020fe6a0(h, *p, 0, b, 1, s);
@@ -171,7 +171,7 @@ void func_020fff5c(W *self, s32 st)
         self->fa8 = UiWindow_CreateSegmentedTextSequenceHost(6, &self->h98, 0);
         break;
     case 17:
-        self->b7f = func_020f52dc(0x200, &self->h98, 1);
+        self->b7f = MenuWidget_CollectFilteredEntryIdsThunk(0x200, &self->h98, 1);
         break;
     case 18:
         self->fa8 = UiWindow_CreateSegmentedTextSequenceHost(5, &self->h98, 0);

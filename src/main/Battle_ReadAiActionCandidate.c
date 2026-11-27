@@ -1,9 +1,9 @@
 #include "types.h"
 typedef struct N { struct N *next; u8 p0[0xc]; u32 f10; u32 f14; u8 p1[8]; u32 f20; u16 f24; } N;
-extern N **func_020ca0dc(void);
+extern N **Battle_GetCurrentAiActionList(void);
 s32 Battle_ReadAiActionCandidate(void *a, s32 idx, u32 *o32, u16 *o16)
 {
-    N *n = *func_020ca0dc();
+    N *n = *Battle_GetCurrentAiActionList();
     s32 i = 0;
     goto c;
 b:

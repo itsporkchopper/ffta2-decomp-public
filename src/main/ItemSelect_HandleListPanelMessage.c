@@ -66,7 +66,7 @@ typedef struct {
     void *f14;
 } E;
 
-extern const L data_0211b898;
+extern const L gItemSelectListPanelTransitionPreset;
 extern s32 ItemSelect_DrawItemListRow();
 
 extern Z *UiElements_BuildFromLayout(void *a, void *b, s32 c, void *d);
@@ -123,7 +123,7 @@ u32 ItemSelect_HandleListPanelMessage(O *o, Msg *m)
         UiObj_SetRect(o, z->h4, z->h6, z->h8, z->ha);
         ItemSelect_SetListContents(o, a->f4);
         UiList_InitHitRects(o->f1e8, o->f98, 0xffff, 0);
-        l = data_0211b898;
+        l = gItemSelectListPanelTransitionPreset;
         UiObj_ConfigureTransitions(o, &l);
         UiObj_ShowTree(o);
         break;

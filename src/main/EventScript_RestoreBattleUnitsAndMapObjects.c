@@ -20,7 +20,7 @@ extern void UnitActor_SetAlphaFactorByUnit(void *, s32);
 extern void UnitActor_LockAlphaFactorByUnit(void *);
 extern B *BattleMapObject_GetActiveTileDataByIndex(s32);
 extern void BattleMapObject_CreateForTileData(u8 *, void *);
-extern void func_020972e0(void);
+extern void Map_ApplySavedTileHighBitState(void);
 
 static inline BOOL t20(void *o) { return (Unit_GetProperty(o, 8) & 0x20) != 0; }
 static inline BOOL t80(void *o) { return (Unit_GetProperty(o, 8) & 0x80) != 0; }
@@ -89,5 +89,5 @@ body2:
     i++;
 cond2:
     if (i < 0x18) goto body2;
-    func_020972e0();
+    Map_ApplySavedTileHighBitState();
 }

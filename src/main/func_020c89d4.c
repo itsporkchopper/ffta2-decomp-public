@@ -8,7 +8,7 @@ typedef struct { u16 a; u16 b; } P;
 typedef struct { u8 a, b; } Pr;
 extern void BattleMapObject_CountActiveEntriesByGroup(u8 *a, u8 *b, u8 *c);
 extern s32 Unit_GetProperty(u32 a, s32 b);
-extern N **func_020c9ef4(u8 *s);
+extern N **Battle_GetCurrentAiAbilityList(u8 *s);
 extern s32 func_020456c8(u32 a);
 extern s32 Rand_NextU16(void);
 extern void Array_SortRecordsWithWorkspace(void *a, void *b, s32 c, s32 d, void *e);
@@ -22,7 +22,7 @@ extern s32 func_02044308(u32 a, u32 b);
 extern u32 Unit_FindAtTile(u32 a, u32 b);
 extern s32 BattleMapObject_FindFirstEntryAtTile(u8 *p, u32 a, u32 b);
 extern u32 Unit_GetNthWeapon(u32 a, s32 b);
-extern s32 func_02045f50(u8 *p, u32 a, u32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h);
+extern s32 Battle_BuildAbilityTileList(u8 *p, u32 a, u32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h);
 extern void func_020c60ec(u8 *s);
 extern void func_020c60fc(u8 *s);
 extern s32 Battle_IsActorTileAllowedBySearchAndObjects(u8 *h, u32 a, u32 b, u32 c);
@@ -65,7 +65,7 @@ s32 func_020c89d4(u8 *self, u16 *a, s32 b, s32 c, u8 *s0, u8 *s1, s32 s2)
         if (s0 == 0 || (*(u32 *)(self + 0x11008) & 1) == 0) return 0;
     }
     cnt = 0;
-    n = *func_020c9ef4(self);
+    n = *Battle_GetCurrentAiAbilityList(self);
     goto cn;
 bn:
     if (func_020456c8(n->h10) != 0) {
@@ -100,7 +100,7 @@ bm:
     goto ck;
 bk:
     id = arr[k].a;
-    cnt2 = func_02045f50(tab, *(u32 *)self, Unit_GetNthWeapon(*(u32 *)self, 0), id, 0x10, x, y, (s8)x, (s8)y);
+    cnt2 = Battle_BuildAbilityTileList(tab, *(u32 *)self, Unit_GetNthWeapon(*(u32 *)self, 0), id, 0x10, x, y, (s8)x, (s8)y);
     if (cnt2 == 0) goto nk;
     func_020c60ec(self);
     w = self + 0x80 + *(s32 *)(self + 0x74) * 0x802;

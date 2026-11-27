@@ -8,7 +8,7 @@ typedef struct { u32 pad : 8; u32 f : 1; } B;
 extern const char data_0211e338[], data_0211e35c[];
 extern void MI_CpuFill8(void *, u32, u32);
 extern u8 *Battle_GetContext(void);
-extern void func_02082154(u8 *, u32, T *);
+extern void BattleVisual_BeginPresentationContext(u8 *, u32, T *);
 extern void EventAudio_StartTemporarySoundEffectPlayerTask(void);
 extern s32 EventAudio_IsTemporarySoundEffectPlayerLoaded(void);
 extern u8 *Language_GetResourceCode(void);
@@ -35,11 +35,11 @@ extern void Heap_FreeById(u32, void *);
 extern void Mem_Free(void *);
 extern void func_02024c9c(u32);
 extern void Efx_WaitForHandleFinishedOrAbsent(u32, T *);
-extern void func_020af280(void);
+extern void MenuGraphics_ResetUnitStripAndStopTask(void);
 extern void EventAudio_UnloadTemporarySoundEffectArchive(void);
 extern s32 EventAudio_IsTemporarySoundEffectPlayerTaskIdle(void);
 extern void func_020ec72c(u32);
-extern void func_02082388(u8 *, T *, u32, u32, u32);
+extern void BattleVisual_EndPresentationContext(u8 *, T *, u32, u32, u32);
 extern void Obj_RunMessagePromptUntilClosed(u32, s32, u32, T *);
 #pragma opt_lifetimes off
 void func_020ec408(T *self)
@@ -58,7 +58,7 @@ void func_020ec408(T *self)
     MI_CpuFill8(&w, 0, 0x1c);
     w.fc = (self->f8 & 1) != 0;
     w.f10 = (self->f8 & 2) != 0;
-    func_02082154(Battle_GetContext(), 0, self);
+    BattleVisual_BeginPresentationContext(Battle_GetContext(), 0, self);
     EventAudio_StartTemporarySoundEffectPlayerTask();
     goto c0;
 b0:
@@ -117,7 +117,7 @@ c0:
     if (r5 != 0) Mem_Free(r5);
     func_02024c9c(r11);
     Efx_WaitForHandleFinishedOrAbsent(r11, self);
-    if (r8 != 0) func_020af280();
+    if (r8 != 0) MenuGraphics_ResetUnitStripAndStopTask();
     EventAudio_UnloadTemporarySoundEffectArchive();
     goto c3;
 b3:
@@ -125,6 +125,6 @@ b3:
 c3:
     if (EventAudio_IsTemporarySoundEffectPlayerTaskIdle() == 0) goto b3;
     func_020ec72c(1);
-    func_02082388(Battle_GetContext(), self, w.f10, 0, 0);
+    BattleVisual_EndPresentationContext(Battle_GetContext(), self, w.f10, 0, 0);
     Obj_RunMessagePromptUntilClosed(0x90d1, -1, 1, self);
 }

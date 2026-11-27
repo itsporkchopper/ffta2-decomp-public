@@ -12,7 +12,7 @@ typedef struct ActorPaletteAccess {
 
 extern void *UnitActor_GetUnit(ActorPaletteAccess *o);
 extern s32 Unit_TestFlag(void *a, s32 i);
-extern u8 *func_020cb59c(s32 i);
+extern u8 *SystemData_GetUnitFlagRecord(s32 i);
 extern void MI_CpuCopy8();
 extern void UnitActor_BindPaletteOverride(ActorPaletteAccess *o);
 
@@ -25,7 +25,7 @@ void UnitActor_RefreshPaletteEffectMode(ActorPaletteAccess *actor)
     goto cond;
 body:
     if (Unit_TestFlag(UnitActor_GetUnit(actor), i) != 0) {
-        flagData = func_020cb59c(i);
+        flagData = SystemData_GetUnitFlagRecord(i);
         if (flagData[1] != 0) {
             actor->paletteEffectMode = flagData[1];
             goto done;

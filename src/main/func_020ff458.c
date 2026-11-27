@@ -19,7 +19,7 @@ extern u16 (data_02131b86);
 extern u32 func_020f5b00(u32 a, L *b);
 extern void func_020f5ad4(u32 a, void *b, s32 c);
 extern u32 func_020fc084(u32 a, u32 b);
-extern void func_020bd2fc(u32 a);
+extern void SaveData_AdjustBoundedIntCounter(u32 a);
 extern void *Mem_AllocFromHeap(u32 a, s32 b, u32 c, u32 d);
 extern void Inventory_AdjustQuantity(u32 a, s32 b);
 extern u32 ItemIcon_CopyTextureAndGetPaletteIndex(void *a, u32 b);
@@ -76,7 +76,7 @@ void func_020ff458(O *o)
         q->b2 = 0;
         q->b3 = 0xff;
         o->b86++;
-        func_020bd2fc(o->h9c);
+        SaveData_AdjustBoundedIntCounter(o->h9c);
         o->fd8_1 = 1;
     }
     k = o->ba1 << 7;

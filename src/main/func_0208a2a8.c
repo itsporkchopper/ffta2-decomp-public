@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void func_0208a1c0(void);
+extern void Scene_RunMenuTask(void);
 
 void func_0208a2a8(void)
 {
-    func_0208a1c0();
+    Scene_RunMenuTask();
 }

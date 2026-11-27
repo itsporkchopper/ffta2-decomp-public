@@ -16,7 +16,7 @@ typedef struct {
 } H;
 
 extern H data_02132400;
-extern u32 func_020f52dc(u32, void *, u32);
+extern u32 MenuWidget_CollectFilteredEntryIdsThunk(u32, void *, u32);
 
 #pragma opt_common_subs off
 s32 func_021050fc(s32 a)
@@ -35,7 +35,7 @@ L1:
     if (((u16 *)((u8 *)data_02132400.f8 + data_02132400.f8->fd * 12 + 0x400))[9] >= 2) return 1;
     goto Lend;
 L2:
-    if (func_020f52dc(0x40000000, &buf, 2) >= 2) return 1;
+    if (MenuWidget_CollectFilteredEntryIdsThunk(0x40000000, &buf, 2) >= 2) return 1;
 Lend:
     return 0;
 }

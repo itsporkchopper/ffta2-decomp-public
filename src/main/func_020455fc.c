@@ -1,5 +1,5 @@
 #include "types.h"
-extern s32 func_02045f50(u8 *out, s32 ptr, u16 pA, u16 pB, u32 flags, u8 a5, s32 a6, s8 a7, s32 a8);
+extern s32 Battle_BuildAbilityTileList(u8 *out, s32 ptr, u16 pA, u16 pB, u32 flags, u8 a5, s32 a6, s8 a7, s32 a8);
 #pragma opt_strength_reduction off
 #pragma opt_loop_invariants off
 BOOL func_020455fc(s32 a, u16 b, u16 c, u8 d, s32 e, s8 f, s32 g) {
@@ -10,7 +10,7 @@ BOOL func_020455fc(s32 a, u16 b, u16 c, u8 d, s32 e, s8 f, s32 g) {
     BOOL found;
     goto cj;
 bj:
-    n = func_02045f50(buf, a, b, c, j, d, e, f, g);
+    n = Battle_BuildAbilityTileList(buf, a, b, c, j, d, e, f, g);
     if (n == 0) return 0;
     found = 0;
     k = 0;

@@ -5,7 +5,7 @@ extern void UnitActor_ResetLinkedListColors(void *a);
 extern s32 func_020456c8(s32 a);
 extern s32 func_020c37a8(s32 a);
 extern s32 func_020470d0(s32 a);
-extern s32 func_02045f50(void *buf, s32 a, s32 b, s32 c, s32 d, u8 e, u8 f, s8 g, s8 h);
+extern s32 Battle_BuildAbilityTileList(void *buf, s32 a, s32 b, s32 c, s32 d, u8 e, u8 f, s8 g, s8 h);
 extern void *Mem_AllocHeap5(s32 n);
 extern s32 Battle_GetUnitTileHighlightCode(s32 a);
 extern void Map_SetTileHighlightCode(u32 a, u32 b, u32 c);
@@ -38,10 +38,10 @@ s32 Battle_RefreshAbilityTargetHighlights(u8 *g0, s32 a0, s32 b0, s32 c0, u8 e, 
         if (func_020c37a8(a) != 0) return 1;
     }
     dd = d;
-    n = func_02045f50(0, a, b, c, dd, e, f, h, k);
+    n = Battle_BuildAbilityTileList(0, a, b, c, dd, e, f, h, k);
     if (n == 0) return 1;
     buf = Mem_AllocHeap5(n * 2);
-    func_02045f50(buf, a, b, c, dd, e, f, h, k);
+    Battle_BuildAbilityTileList(buf, a, b, c, dd, e, f, h, k);
     i = 0;
     goto cond;
 body:

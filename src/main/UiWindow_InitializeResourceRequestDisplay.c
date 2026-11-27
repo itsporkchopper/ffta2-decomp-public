@@ -70,7 +70,7 @@ extern void *Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void Text_InitLineList(void *a, s32 n, s32 c);
 extern void Graphics_InitializeDisplayInstance(void *a, void *b, void *c, void *d, void *e);
-extern void func_020ea920(void *a, void *b);
+extern void Graphics_ExchangeDisplayLineList(void *a, void *b);
 extern void *Graphics_FindDisplayInstanceNode(void *a, s32 b);
 extern void EventScript_ReadSelectedMessageRecord(Buf *b);
 extern void Text_SetLineListEntry(void *a, void *b, u32 c, u32 d, s32 e, s32 f);
@@ -117,7 +117,7 @@ void UiWindow_InitializeResourceRequestDisplay(O *o)
     }
     Graphics_InitializeDisplayInstance(o->fdc, r4, r5, o->fac, o->fb0);
     if (f) {
-        func_020ea920(o->fdc, o->fe0);
+        Graphics_ExchangeDisplayLineList(o->fdc, o->fe0);
         i = 0;
         goto cond;
     body:

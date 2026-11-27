@@ -2,7 +2,7 @@
 #pragma opt_lifetimes off
 #pragma opt_strength_reduction off
 extern s32 EfxElement_InitializeCommonState();
-extern void func_020f0338(void *);
+extern void EfxElement_UpdatePositionHistoryAndChannels(void *);
 extern s32 Rand_NextBelow(u32);
 typedef struct {
     u8 p0[0x10];
@@ -22,7 +22,7 @@ u32 func_020f0214(T *a)
     s32 i;
     if (EfxElement_InitializeCommonState() == 0) return 0;
     g = a->g;
-    func_020f0338(a);
+    EfxElement_UpdatePositionHistoryAndChannels(a);
     i = 1;
     goto c1;
 b1: a->A[i] = a->A[0];

@@ -11,7 +11,7 @@ extern u32 BattleMapObject_FindNextEntryAtTile(u32 a, u32 b, u32 c);
 extern Q *BattleMapObject_GetTileData(u32 a);
 extern u32 Unit_GetProperty(u32 a, u32 b);
 extern u32 Unit_GetBattleSlotProperty(u32 a, u32 b);
-extern s32 func_020932d4(u32 a, u32 b, u32 c, u32 d);
+extern s32 Battle_IsTileSearchDestinationAllowed(u32 a, u32 b, u32 c, u32 d);
 static inline BOOL flag(u32 o, u32 n) { return (Unit_GetProperty(o, n) & 1) != 0; }
 #pragma opt_lifetimes off
 #pragma opt_common_subs off
@@ -55,6 +55,6 @@ s32 Battle_IsActorTileAllowedBySearchAndObjects(S *s, u32 b, u32 c, u32 d)
         if (g->f0 == o && d == 0) {
             return (g->f4 == b && g->f5 == c) ? 1 : 0;
         }
-        return func_020932d4(f, b, c, d);
+        return Battle_IsTileSearchDestinationAllowed(f, b, c, d);
     }
 }

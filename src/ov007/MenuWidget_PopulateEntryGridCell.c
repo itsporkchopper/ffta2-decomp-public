@@ -5,10 +5,10 @@ typedef struct Q { u8 col; u8 row; u8 b0 : 1; u8 b1 : 1; u8 b2 : 1; u8 b3 : 1; u
 typedef struct E { u16 id; u8 m; u8 lo : 4; u8 b4 : 1; u8 b5 : 1; u8 b6 : 1; } E;
 
 extern D *func_020cb288(u32 id);
-extern Q *func_020cb37c(u32 id);
+extern Q *SystemData_GetEntryGridCellRecord(u32 id);
 extern u32 func_020f5120(u32 id);
 extern u32 func_020f513c(u32 id);
-extern u32 func_020f51f8(u32 id);
+extern u32 MenuWidget_HasAlternateEntryGridMessage(u32 id);
 extern u32 MenuWidget_GetEntryDisplayVariant(u32 id);
 extern u8 data_ov007_02142878[];
 
@@ -30,7 +30,7 @@ void MenuWidget_PopulateEntryGridCell(u8 *p, u32 id)
     if (d->f0 == 0) {
         return;
     }
-    q = func_020cb37c(id);
+    q = SystemData_GetEntryGridCellRecord(id);
     if (q->col == 0xff || q->row == 0xff) {
         return;
     }
@@ -59,7 +59,7 @@ void MenuWidget_PopulateEntryGridCell(u8 *p, u32 id)
         return;
     }
     e->lo = data_ov007_02142878[r];
-    e->b6 = (u8)func_020f51f8(e->id);
+    e->b6 = (u8)MenuWidget_HasAlternateEntryGridMessage(e->id);
     fl[0] = q->b0;
     fl[1] = q->b1;
     fl[2] = q->b2;

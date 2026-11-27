@@ -13,7 +13,7 @@ extern void UnitActor_GetOrCreateDefault(u8 *g, u32 a);
 extern void UnitActor_SetVisibleByUnit(u32 a, s32 b);
 extern s32 func_020adbe4(void);
 extern s32 MenuGraphics_AppendUnitResourceLoad(u32 a);
-extern void func_02082154(u8 *o, s32 a, C *c);
+extern void BattleVisual_BeginPresentationContext(u8 *o, s32 a, C *c);
 extern u32 func_02082ea4(void);
 extern void Efx_WaitForHandleReadyOrAbsent(u32 a, C *c);
 extern void EfxPool_CreateInstanceFromHandleThunk(u32 a);
@@ -22,7 +22,7 @@ extern s32 func_02082ee4(u32 a);
 extern void func_02082ef0(u32 a);
 extern void UnitActor_Release(u8 *g, u32 a);
 extern void Unit_RemoveFromBattle(u32 a);
-extern void func_02082388(u8 *o, C *c, s32 a, s32 b, s32 d);
+extern void BattleVisual_EndPresentationContext(u8 *o, C *c, s32 a, s32 b, s32 d);
 u32 func_02067370(u8 *o, C *c, u32 r6, u32 r4)
 {
     u8 d7, d6, d5, d4;
@@ -60,7 +60,7 @@ b4:
     c->cb(1);
 c4:
     if (MenuGraphics_AppendUnitResourceLoad(r5) == 0) goto b4;
-    func_02082154(o, 0, c);
+    BattleVisual_BeginPresentationContext(o, 0, c);
     r4 = func_02082ea4();
     Efx_WaitForHandleReadyOrAbsent(r4, c);
     EfxPool_CreateInstanceFromHandleThunk(r4);
@@ -75,6 +75,6 @@ c4:
     t = UnitActor_FindByUnit((u8 *)Battle_GetContext() + 0x9db8, r6);
     UnitActor_Release(o + 0x9db8, t);
     Unit_RemoveFromBattle(r6);
-    func_02082388(o, c, 0, 0, 0);
+    BattleVisual_EndPresentationContext(o, c, 0, 0, 0);
     return r5;
 }

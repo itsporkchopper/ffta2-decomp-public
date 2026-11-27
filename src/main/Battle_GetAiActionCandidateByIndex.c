@@ -2,11 +2,11 @@
 
 typedef struct N { struct N *next; } N;
 
-extern N *func_020ca0dc(void *);
+extern N *Battle_GetCurrentAiActionList(void *);
 
 N *Battle_GetAiActionCandidateByIndex(void *a, s32 idx)
 {
-    N *n = func_020ca0dc(a)->next;
+    N *n = Battle_GetCurrentAiActionList(a)->next;
     s32 i = 0;
     goto cond;
 body:

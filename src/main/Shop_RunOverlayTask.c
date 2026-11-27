@@ -6,7 +6,7 @@ extern s32 func_020917cc(void);
 extern void Overlay_LoadSlot(u32);
 extern void ItemMenu_LoadListResources(S *, s32);
 extern void ItemMenu_ReleaseListResources(S *, s32);
-extern void func_020917dc(s32);
+extern void EventScript_SetOverlayLoadHandshakeState(s32);
 extern s32 EventScript_IsQueueActive(void);
 extern s32 Shop_RunMainChoiceMenu(S *);
 extern void Shop_ExitToQueuedSceneScript(S *);
@@ -28,7 +28,7 @@ w1:
     if (func_020917cc() != 1) { s->fc(t); goto w1; }
     Overlay_LoadSlot(data_0211e82c);
     ItemMenu_LoadListResources(s, 0);
-    func_020917dc(2);
+    EventScript_SetOverlayLoadHandshakeState(2);
     t = 1;
 w2:
     if (EventScript_IsQueueActive() != 0) { s->fc(t); goto w2; }

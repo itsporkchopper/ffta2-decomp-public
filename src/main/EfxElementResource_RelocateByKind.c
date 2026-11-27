@@ -3,7 +3,7 @@
 extern void EfxElementResource_RelocateBaseChannels(void *p, s32 a);
 extern void func_0202befc(void *p, s32 a);
 extern void EfxElementResource_RelocateAndResolveReferences(void *p, s32 a);
-extern void func_0202b9e4(void *p, s32 a);
+extern void EfxElementResource_RelocateOrthographicComponentCurves(void *p, s32 a);
 extern void EfxElementResource_RelocateOamSpriteChannels(void *p, s32 a);
 extern void EfxElementResource_RelocateBg3Curves(void *p, s32 a);
 extern void EfxElementResource_RelocateHBlankWaveCurves(void *p, s32 a);
@@ -19,7 +19,7 @@ void EfxElementResource_RelocateByKind(u8 *p, s32 a)
     case 0: EfxElementResource_RelocateBaseChannels(p, a); break;
     case 2: func_0202befc(p, a); break;
     case 5: EfxElementResource_RelocateAndResolveReferences(p, a); break;
-    case 0xa2: func_0202b9e4(p, a); break;
+    case 0xa2: EfxElementResource_RelocateOrthographicComponentCurves(p, a); break;
     case 13: EfxElementResource_RelocateOamSpriteChannels(p, a); break;
     case 14: EfxElementResource_RelocateBg3Curves(p, a); break;
     case 0xd2: EfxElementResource_RelocateHBlankWaveCurves(p, a); break;

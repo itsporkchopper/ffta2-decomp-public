@@ -1,9 +1,9 @@
 #include "types.h"
 typedef struct { u8 pad[0x4d]; u8 drawToggleThreshold; } C;
 typedef struct { u8 type; u8 drawToggleBit : 1; u16 cnt; u8 pad2[0x10 - 4]; C *elementResource; } O;
-extern void func_02033a34(O *o, s32 q);
-extern void func_02032f64(O *o, s32 q);
-extern void func_02031dbc(O *o, s32 q);
+extern void EfxElement_DrawSpriteResource(O *o, s32 q);
+extern void EfxElement_DrawMeshComponents(O *o, s32 q);
+extern void EfxElement_DrawOrthographicComponents(O *o, s32 q);
 extern void EfxElement_DrawOamSprites(O *o, s32 q);
 extern void EfxElement_ApplyBg3BlendAndQueueAffine(O *o, s32 q);
 extern void func_020d29d0(O *o, s32 q);
@@ -22,9 +22,9 @@ void EfxElement_DrawByKind(O *element, s32 nodeContext)
         }
     }
     switch (element->type) {
-    case 2: func_02033a34(element, nodeContext); break;
-    case 5: func_02032f64(element, nodeContext); break;
-    case 0xa2: func_02031dbc(element, nodeContext); break;
+    case 2: EfxElement_DrawSpriteResource(element, nodeContext); break;
+    case 5: EfxElement_DrawMeshComponents(element, nodeContext); break;
+    case 0xa2: EfxElement_DrawOrthographicComponents(element, nodeContext); break;
     case 0xd: EfxElement_DrawOamSprites(element, nodeContext); break;
     case 0xe: EfxElement_ApplyBg3BlendAndQueueAffine(element, nodeContext); break;
     case 0xd2: break;

@@ -5,7 +5,7 @@ extern void func_02090140(u8 *, u8 *);
 extern u32 Unit_GetBattleSlotProperty(void *, s32);
 extern u32 Map_GetMaskedTileFlags(s32, s32);
 extern u32 Unit_FindAtTile(u32, u32);
-extern s32 func_0205cc84(void *, s32, s32);
+extern s32 Unit_IsTileTraversable(void *, s32, s32);
 
 #pragma opt_loop_invariants off
 s32 func_0205c400(void *a, void *b, u8 *c, u8 *d)
@@ -46,7 +46,7 @@ bk:
         cnt++;
     }
     if (Unit_FindAtTile((u8)col, r) == 0) {
-        if (func_0205cc84(b, (s8)(u8)col, sr) != 0) {
+        if (Unit_IsTileTraversable(b, (s8)(u8)col, sr) != 0) {
             *c = col;
             *d = row;
             return 1;

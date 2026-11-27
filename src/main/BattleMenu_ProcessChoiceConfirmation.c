@@ -68,7 +68,7 @@ extern void UiWindow_RequestDefaultNumericWindowClose(void);
 extern void MsgGroup_Unload(s32 a);
 extern u32 Unit_GetProperty(u32 a, u32 b);
 extern u8 *AbilityData_GetRecord(u32 a);
-extern s32 func_020beb74(s32 a);
+extern s32 BattleMenu_MapAbilityKindToChoiceType(s32 a);
 
 void BattleMenu_ProcessChoiceConfirmation(S *s)
 {
@@ -138,7 +138,7 @@ void BattleMenu_ProcessChoiceConfirmation(S *s)
     case 10: {
         T *t = &s->t[a - 10];
         u8 *p = AbilityData_GetRecord(t->a);
-        s32 k = func_020beb74(p[0xf]);
+        s32 k = BattleMenu_MapAbilityKindToChoiceType(p[0xf]);
         if (k >= 0) {
             s->w.fA = 0;
             s->w.fC = 1;

@@ -34,7 +34,7 @@ typedef struct {
 
 extern s32 func_020228d4(Obj *, s32);
 extern void MI_CpuFill8(void *, u32, u32);
-extern void func_02022914(u32, S *, u32, u32);
+extern void EfxAux_DrawSpriteFrame(u32, S *, u32, u32);
 
 void EfxAux_DrawPlaybackNode(Obj *o, u32 *src, s32 idx, u32 flag)
 {
@@ -57,5 +57,5 @@ void EfxAux_DrawPlaybackNode(Obj *o, u32 *src, s32 idx, u32 flag)
     s.f38 = (u32)&o->f3c[a];
     s.f48_1 = 3;
     s.f44 = o->f38[a];
-    func_02022914(o->f20[b], &s, 0, flag);
+    EfxAux_DrawSpriteFrame(o->f20[b], &s, 0, flag);
 }

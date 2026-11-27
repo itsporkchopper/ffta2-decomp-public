@@ -23,13 +23,13 @@ typedef struct { u8 pad[0x1a]; u8 b1a; } T;
 
 extern Q *func_020cbac8(void);
 extern void MI_CpuFill8(void *d, s32 v, u32 n);
-extern void func_020963e8(L *l, Q *q);
+extern void Unit_BuildPlacementConfigFromEventTemplate(L *l, Q *q);
 extern s32 UnitData_GetProperty(s32 a, s32 b, s32 c);
 extern u32 UnitRoster_CalculateBiasedGrowthAverage(u32 a);
 extern u32 Unit_AdjustGeneratedGrowthStage(u32 a, u32 b);
 extern s32 Unit_FindOrCreateAndPlaceFromConfig(L *l);
 extern void Unit_LearnTemplateAbilities(s32 p, Q *q);
-extern void func_02096210(s32 p, Q *q, s32 n);
+extern void Unit_ApplyEventTemplateBattleState(s32 p, Q *q, s32 n);
 extern u8 *Unit_GetProperty(s32 p, s32 k);
 extern u8 *Battle_GetContext(void);
 extern void UnitActor_GetOrCreateDefault(u8 *a, s32 p);
@@ -65,7 +65,7 @@ s32 Unit_FindOrCreateFromEventTemplate(s32 a, u32 b, u32 c, u32 d, u8 e)
     b &= 0x3f;
     MI_CpuFill8(&l, 0, 0x24);
     lp = &l;
-    func_020963e8(lp, q);
+    Unit_BuildPlacementConfigFromEventTemplate(lp, q);
     if (b == 0) {
     l.b1c = c;
     l.b1d = d;
@@ -94,7 +94,7 @@ s32 Unit_FindOrCreateFromEventTemplate(s32 a, u32 b, u32 c, u32 d, u8 e)
     }
     p = Unit_FindOrCreateAndPlaceFromConfig(&l);
     Unit_LearnTemplateAbilities(p, q);
-    func_02096210(p, q, a);
+    Unit_ApplyEventTemplateBattleState(p, q, a);
     g = 0;
     if (chk(p, 0x20)) {
         if (chk(p, 0x80)) {

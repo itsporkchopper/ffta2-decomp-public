@@ -28,7 +28,7 @@ extern u8 data_021306d0[];
 extern E28 data_02130c80[];
 extern P8 *MenuGraphics_FindUnitSpriteGroup(void *);
 extern u32 ClanPub_HasValueInOtherEntries(u32);
-extern s32 func_020a6e60(u32);
+extern s32 MenuGraphics_IsUnitStripEntryFlagSet(u32);
 extern void MenuGraphics_DrawSubSpritesWithFixedPointYScale(void *, s32, s32, s32);
 extern void MenuGraphics_DrawSubSpritesWithFloatYScale(void *, s32, s32, s32);
 extern void MenuGraphics_DrawSubSpriteGroup(u8 *, s32, s32, s32, u8, s8);
@@ -273,9 +273,9 @@ L7754:
         if (e->f2d == 1) e->f2c = 5; else e->f2c = 1;
         if (data_02130510.f6d6 == 2) {
             if (ClanPub_HasValueInOtherEntries(e->f0) != 0) MenuGraphics_DrawSubSpritesWithFixedPointYScale(FC + 0x258, e->h4, e->h6, 5);
-            if (func_020a6e60(e->f0) != 0) MenuGraphics_DrawSubSpritesWithFixedPointYScale(FC + 0x260, e->h4, e->h6, 5);
+            if (MenuGraphics_IsUnitStripEntryFlagSet(e->f0) != 0) MenuGraphics_DrawSubSpritesWithFixedPointYScale(FC + 0x260, e->h4, e->h6, 5);
         } else if (data_02130510.f6d6 == 1) {
-            if (func_020a6e60(e->f0) != 0) MenuGraphics_DrawSubSpritesWithFixedPointYScale(FC + 0x260, e->h4, e->h6, 5);
+            if (MenuGraphics_IsUnitStripEntryFlagSet(e->f0) != 0) MenuGraphics_DrawSubSpritesWithFixedPointYScale(FC + 0x260, e->h4, e->h6, 5);
         }
         MenuGraphics_DrawSubSpritesWithFixedPointYScale(p, e->h4, e->h6, e->f2c);
         goto next;
@@ -285,9 +285,9 @@ L7754:
         Math_SubtractAndClampMinimum(data_021306d0, data_02130510.f1c4, 0x1000);
         if (data_02130510.f6d6 == 2) {
             if (ClanPub_HasValueInOtherEntries(e->f0) != 0) MenuGraphics_DrawSubSpritesWithFloatYScale(FC + 0x258, e->h4, e->h6, 6);
-            if (func_020a6e60(e->f0) != 0) MenuGraphics_DrawSubSpritesWithFloatYScale(FC + 0x260, e->h4, e->h6, 6);
+            if (MenuGraphics_IsUnitStripEntryFlagSet(e->f0) != 0) MenuGraphics_DrawSubSpritesWithFloatYScale(FC + 0x260, e->h4, e->h6, 6);
         } else if (data_02130510.f6d6 == 1) {
-            if (func_020a6e60(e->f0) != 0) MenuGraphics_DrawSubSpritesWithFloatYScale(FC + 0x260, e->h4, e->h6, 6);
+            if (MenuGraphics_IsUnitStripEntryFlagSet(e->f0) != 0) MenuGraphics_DrawSubSpritesWithFloatYScale(FC + 0x260, e->h4, e->h6, 6);
         }
         MenuGraphics_DrawSubSpritesWithFloatYScale(p, e->h4, e->h6, e->f2c);
         goto next;
@@ -297,9 +297,9 @@ L7754:
         Math_SubtractAndClampMinimum(data_021306d0, data_02130510.f1c4, 0x1000);
         if (data_02130510.f6d6 == 2) {
             if (ClanPub_HasValueInOtherEntries(e->f0) != 0) MenuGraphics_DrawSubSpritesWithFloatYScale(FC + 0x258, e->h4, e->h6, 6);
-            if (func_020a6e60(e->f0) != 0) MenuGraphics_DrawSubSpritesWithFloatYScale(FC + 0x260, e->h4, e->h6, 6);
+            if (MenuGraphics_IsUnitStripEntryFlagSet(e->f0) != 0) MenuGraphics_DrawSubSpritesWithFloatYScale(FC + 0x260, e->h4, e->h6, 6);
         } else if (data_02130510.f6d6 == 1) {
-            if (func_020a6e60(e->f0) != 0) MenuGraphics_DrawSubSpritesWithFloatYScale(FC + 0x260, e->h4, e->h6, 6);
+            if (MenuGraphics_IsUnitStripEntryFlagSet(e->f0) != 0) MenuGraphics_DrawSubSpritesWithFloatYScale(FC + 0x260, e->h4, e->h6, 6);
         }
         MenuGraphics_DrawSubSpritesWithFloatYScale(p, e->h4, e->h6, e->f2c);
         goto next;
@@ -309,9 +309,9 @@ L7754:
     }
     if (data_02130510.f6d6 == 2) {
         if (ClanPub_HasValueInOtherEntries(e->f0) != 0) MenuGraphics_DrawSubSpriteGroup(FC + 0x258, e->h4, e->h6, 4, 1, -1);
-        if (func_020a6e60(e->f0) != 0) MenuGraphics_DrawSubSpriteGroup(FC + 0x260, e->h4, e->h6, 4, 1, -1);
+        if (MenuGraphics_IsUnitStripEntryFlagSet(e->f0) != 0) MenuGraphics_DrawSubSpriteGroup(FC + 0x260, e->h4, e->h6, 4, 1, -1);
     } else if (data_02130510.f6d6 == 1) {
-        if (func_020a6e60(e->f0) != 0) MenuGraphics_DrawSubSpriteGroup(FC + 0x260, e->h4, e->h6, 4, 1, -1);
+        if (MenuGraphics_IsUnitStripEntryFlagSet(e->f0) != 0) MenuGraphics_DrawSubSpriteGroup(FC + 0x260, e->h4, e->h6, 4, 1, -1);
     }
     MenuGraphics_DrawSubSpriteGroup((u8 *)p, e->h4, e->h6, (s8)e->f2c, 1, -1);
 next:

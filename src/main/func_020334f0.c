@@ -76,7 +76,7 @@ typedef struct {
 } S;
 
 extern s32 EfxElement_InitializeCommonState(O *, S *);
-extern void func_020337e8(O *);
+extern void EfxElement_UpdateSpriteCurvesAndTransform(O *);
 extern s32 func_ov000_01ffe35c(s32);
 extern s32 FX_ModS32(u32, u32);
 extern s32 func_02026eb0(void);
@@ -94,7 +94,7 @@ u32 func_020334f0(O *o, S *s)
         return sum;
     }
     o->w250 = 0;
-    func_020337e8(o);
+    EfxElement_UpdateSpriteCurvesAndTransform(o);
     o->b256 = 0;
     o->b257 = 0;
     p = o->p;

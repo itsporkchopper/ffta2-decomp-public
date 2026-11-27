@@ -20,7 +20,7 @@ extern u8 gMenuConstructedUnit[];
 extern MenuUnitTemplateBoundsAccess *func_020cbac8(void);
 extern void MI_CpuFill8(void *, s32, s32);
 extern s32 func_02091aac(void);
-extern void func_020963e8(void *, void *);
+extern void Unit_BuildPlacementConfigFromEventTemplate(void *, void *);
 extern u8 UnitRoster_CalculateBiasedGrowthAverage(s32);
 extern void Unit_InitRecord(void *, void *);
 extern void Unit_RerollDuplicateName(void *, s32);
@@ -35,7 +35,7 @@ void MenuUnitList_InitializeTemplateUnit(void) {
     config = &creationConfig;
     MI_CpuFill8(config, 0, 0x1c);
     templateEntry = templateEntries + func_02091aac();
-    func_020963e8(config, templateEntry);
+    Unit_BuildPlacementConfigFromEventTemplate(config, templateEntry);
     config->growthAdvanceLimit = UnitRoster_CalculateBiasedGrowthAverage(0);
     if (config->growthAdvanceLimit < templateEntry->lowerGrowthBound) config->growthAdvanceLimit = templateEntry->lowerGrowthBound;
     if (config->growthAdvanceLimit > templateEntry->upperGrowthBound) config->growthAdvanceLimit = templateEntry->upperGrowthBound;

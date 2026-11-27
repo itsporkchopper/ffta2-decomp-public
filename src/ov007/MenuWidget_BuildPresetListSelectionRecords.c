@@ -11,7 +11,7 @@ extern u8 MenuWidget_GetListPresetCode(u32 m, u32 i);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 func_020f5eb8(u32 a, void *p, u32 r);
 extern void func_020f5ec4(u32 c);
-extern u32 func_020f52dc(u32 a, void *p, u32 r);
+extern u32 MenuWidget_CollectFilteredEntryIdsThunk(u32 a, void *p, u32 r);
 extern void func_020f5508(u32 c);
 extern u32 func_020f5f80(u32 a, void *p, u32 r);
 extern void func_020f5f8c(u32 c);
@@ -64,7 +64,7 @@ c0:
         }
         break;
     case 1:
-        cnt = func_020f52dc(0x1000010, &g->buf[off], rem);
+        cnt = MenuWidget_CollectFilteredEntryIdsThunk(0x1000010, &g->buf[off], rem);
         j = 0;
         goto c1;
 b1:
@@ -75,7 +75,7 @@ c1:
         if (j < cnt) goto b1;
         break;
     case 2:
-        cnt = func_020f52dc(0x1000020, &g->buf[off], rem);
+        cnt = MenuWidget_CollectFilteredEntryIdsThunk(0x1000020, &g->buf[off], rem);
         j = 0;
         goto c2;
 b2:
@@ -86,16 +86,16 @@ c2:
         if (j < cnt) goto b2;
         break;
     case 3:
-        cnt = func_020f52dc(0x1020000, &g->buf[off], rem);
+        cnt = MenuWidget_CollectFilteredEntryIdsThunk(0x1020000, &g->buf[off], rem);
         break;
     case 4:
-        cnt = func_020f52dc(0x100, &g->buf[off], rem);
+        cnt = MenuWidget_CollectFilteredEntryIdsThunk(0x100, &g->buf[off], rem);
         break;
     case 5:
-        cnt = func_020f52dc(0x2000, &g->buf[off], rem);
+        cnt = MenuWidget_CollectFilteredEntryIdsThunk(0x2000, &g->buf[off], rem);
         break;
     case 6:
-        cnt = func_020f52dc(0x40, &g->buf[off], rem);
+        cnt = MenuWidget_CollectFilteredEntryIdsThunk(0x40, &g->buf[off], rem);
         j = 0;
         goto c6;
 b6:

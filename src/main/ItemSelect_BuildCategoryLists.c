@@ -32,7 +32,7 @@ typedef struct {
     Q t[1];
 } P;
 
-extern const L data_0211b8b8;
+extern const L gItemSelectCategoryOrder;
 extern u32 ItemSelect_CollectOwnedItemsByCategory(u32 a, u16 *buf, u32 max);
 extern void ItemMenu_SortItemIds(void *p, u32 n);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
@@ -56,7 +56,7 @@ void ItemSelect_BuildCategoryLists(Out *o0, s32 unused, u16 *buf, u8 *buf2, P *p
     Q *q;
     u32 h2v;
 
-    l = data_0211b8b8;
+    l = gItemSelectCategoryOrder;
     off = 0;
     out->h0 = 0;
     out->h2 = 0;

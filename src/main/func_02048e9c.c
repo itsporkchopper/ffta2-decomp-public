@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { u8 p[4]; u16 a; } S;
-extern S *func_020cb59c(s32 i);
+extern S *SystemData_GetUnitFlagRecord(s32 i);
 extern BOOL BitArray_Test(u32 a, s32 i);
 #pragma opt_propagation off
 u32 func_02048e9c(u32 v, s32 *out)
@@ -14,7 +14,7 @@ u32 func_02048e9c(u32 v, s32 *out)
         goto cond;
 body:
         if (BitArray_Test(v, i) != 0) {
-            S *s = func_020cb59c(i);
+            S *s = SystemData_GetUnitFlagRecord(i);
             u32 ok;
             if (s == 0) goto end;
             ok = (s->a < 0xff) ? one : zero;

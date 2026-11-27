@@ -13,7 +13,7 @@ extern void UiObj_ConfigureTransitions(void *, void *);
 extern void UiObj_ShowTree(void *);
 extern void LineStepper_StepYMajor(void *);
 extern u8 *func_020bd270(void);
-extern void func_020bd2fc(s32);
+extern void SaveData_AdjustBoundedIntCounter(s32);
 extern void SaveData_AdjustChargeAmountClamped(s32);
 extern void UiWindow_PlayNumericAdjustmentSound(void *);
 extern void UiObj_RequestDestroy(void *);
@@ -21,8 +21,8 @@ extern void ResourceLoad_RequestDestroy(void *);
 extern s32 Stub_ReturnZero(void *, s32);
 extern u32 data_0211b12c[2];
 extern u8 data_0211e1e8[];
-extern u32 data_0211b134[];
-extern u16 data_0211b144[8];
+extern u32 gUiWindowNumericVariantElementIds[];
+extern u16 gUiWindowNumericTransitionPreset[8];
 
 typedef struct { s32 f0 : 1; u32 r : 31; } C4;
 typedef struct { u32 w[2]; } W2;
@@ -71,7 +71,7 @@ s32 UiWindow_HandleNumericWindowMessage(O *o, u32 *m) {
         goto c7;
     b7:
         {
-            void *q = UiElement_FindById((u8 *)o + 0x24, data_0211b134[i]);
+            void *q = UiElement_FindById((u8 *)o + 0x24, gUiWindowNumericVariantElementIds[i]);
             UiElement_SetVisibleWithChildren(q, (u8)(i == k ? 1 : 0));
         }
         i++;
@@ -104,7 +104,7 @@ s32 UiWindow_HandleNumericWindowMessage(O *o, u32 *m) {
             }
         }
         UiObj_SetRect(o, a, b, (u16)c, (u16)d);
-        bb = *(B *)data_0211b144;
+        bb = *(B *)gUiWindowNumericTransitionPreset;
         if (o->f7c == 4) {
             bb.h[1] = 0x40;
             bb.h[5] = 0x40;
@@ -126,7 +126,7 @@ s32 UiWindow_HandleNumericWindowMessage(O *o, u32 *m) {
                 case 0:
                     {
                         u32 v = *(u32 *)(func_020bd270() + 0x25dc);
-                        func_020bd2fc(o->f94 - v);
+                        SaveData_AdjustBoundedIntCounter(o->f94 - v);
                     }
                     break;
                 case 2:

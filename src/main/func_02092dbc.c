@@ -12,7 +12,7 @@ extern s32 abs();
 extern s32 Map_GetTileInfo(void *, u8, u8);
 extern s32 Unit_FindAtTile(u8, u8);
 extern s32 func_020428e0();
-extern s32 func_020928bc();
+extern s32 Battle_CanTraverseTileSearchStep();
 extern E *func_02092c9c();
 extern s32 func_02092cfc();
 #pragma opt_strength_reduction off
@@ -79,7 +79,7 @@ okm:
     flag = 0;
     if (q != 0) flag = 1;
     Map_GetTileInfo(&b1, e->x, e->y);
-    if (func_020928bc(&b2, &b1, e->x, e->y, nx, ny, (u8 *)o + 0x14, o->f18) == 0) goto next;
+    if (Battle_CanTraverseTileSearchStep(&b2, &b1, e->x, e->y, nx, ny, (u8 *)o + 0x14, o->f18) == 0) goto next;
     cost = e->cost + (s32)r;
     if (!(b2.flags & 2)) goto acc;
     if (o->b15 == 4 || o->b15 == 3) goto acc;

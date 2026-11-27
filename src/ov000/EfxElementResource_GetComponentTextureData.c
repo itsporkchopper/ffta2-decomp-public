@@ -34,9 +34,9 @@ typedef struct {
 typedef struct { s32 x, y, z; } Out2;
 typedef struct { u8 pad[0xa]; s16 fa; } V;
 
-extern V *func_020373a4(void *, s32, s32);
-extern T *func_0203407c(void *, s32, s32);
-extern void func_0203412c(void *, T *, void *);
+extern V *Efx_GetSpriteSequenceEntryAtTime(void *, s32, s32);
+extern T *Efx_GetSpriteFrameByIndex(void *, s32, s32);
+extern void Efx_GetSpriteFrameTextureInfo(void *, T *, void *);
 
 void *EfxElementResource_GetComponentTextureData(O *o, Out1 *out, Out2 *out2, s32 d) {
     switch (o->f88) {
@@ -70,13 +70,13 @@ void *EfxElementResource_GetComponentTextureData(O *o, Out1 *out, Out2 *out2, s3
         T *t;
         if (o->fa4 == 0) return 0;
         if (o->fa8 != 0) {
-            V *v = func_020373a4(o->fa8, d, o->f92);
+            V *v = Efx_GetSpriteSequenceEntryAtTime(o->fa8, d, o->f92);
             if (v == 0) return 0;
             d = v->fa;
         }
-        t = func_0203407c(o->fa4, d, o->f92);
+        t = Efx_GetSpriteFrameByIndex(o->fa4, d, o->f92);
         if (t == 0) return 0;
-        func_0203412c(o->fa4, t, out);
+        Efx_GetSpriteFrameTextureInfo(o->fa4, t, out);
         out2->x = t->f40;
         out2->y = t->f44;
         out2->z = t->f50 - t->f40;

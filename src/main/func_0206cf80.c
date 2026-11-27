@@ -19,7 +19,7 @@ extern void BattleVisual_ReleaseDisplayRuntime(void);
 extern s32 func_020621f8(s32);
 extern s32 Unit_TestFlagSafe(s32, s32);
 extern s32 func_02063524(s32);
-extern void func_02082154(void *, s32, Vt *);
+extern void BattleVisual_BeginPresentationContext(void *, s32, Vt *);
 extern void *func_02024904(void);
 extern void Efx_WaitForHandleReadyOrAbsent(void *, Vt *);
 extern void EfxPool_CreateInstanceFromHandle(void *);
@@ -34,11 +34,11 @@ extern void BattleCalc_Release(void *);
 extern void BattleVisual_RequestItemIncrementAndShowDrop(u32, s32, s32, Vt *);
 extern void Battle_BuildUnitOrder(void *, s32, s32, s32, s32 *, s32, s32);
 extern s32 func_020adbe4(void);
-extern void func_020ad2dc(s32 *, s32, s32);
+extern void MenuGraphics_StartUnitStripUnitListTransition(s32 *, s32, s32);
 extern void *UnitActor_FindByUnit(void *, s32);
 extern void UnitActor_Release(void *, void *);
 extern void func_0205d69c(s32);
-extern void func_02082388(void *, Vt *, s32, s32, s32);
+extern void BattleVisual_EndPresentationContext(void *, Vt *, s32, s32, s32);
 extern void MenuGraphics_ReloadCachedUnitResources(void);
 extern void UnitActor_QueueStateAnimationByUnit(void *, s32, s32);
 extern void func_02062034(void);
@@ -80,7 +80,7 @@ s32 func_0206cf80(u8 *a0, Vt *vt, s32 p2, s32 p3, s32 p4, u16 p5, s32 p6, s32 p7
         r6 = 0;
         if (Unit_TestFlagSafe(p2, 2) != 0) r7 = 1; else r7 = r6;
         if (p9 != 0 || func_02063524(p2) != 0) r7 |= 0x80;
-        func_02082154(a0, 0, vt);
+        BattleVisual_BeginPresentationContext(a0, 0, vt);
         r5 = 0;
         if ((r7 & 0x7f) == 1) {
             void *h = func_02024904();
@@ -104,7 +104,7 @@ s32 func_0206cf80(u8 *a0, Vt *vt, s32 p2, s32 p3, s32 p4, u16 p5, s32 p6, s32 p7
             if (Unit_TestFlagSafe(p2, 2) == 0 && !c400(p2)) {
                 Battle_BuildUnitOrder((u8 *)Battle_GetContext() + 0x380 + 0xc000, 0, 0x18, 0, &p2, 1, 0x32);
                 if (func_020adbe4() != 0) {
-                    func_020ad2dc(&p2, 1, 1);
+                    MenuGraphics_StartUnitStripUnitListTransition(&p2, 1, 1);
                     do {
                         Battle_GetContext()->vt->f(1);
                     } while (func_020adbe4() != 1);
@@ -118,7 +118,7 @@ s32 func_0206cf80(u8 *a0, Vt *vt, s32 p2, s32 p3, s32 p4, u16 p5, s32 p6, s32 p7
                 r4 = 0;
             }
         }
-        func_02082388(a0, vt, 0, 0, 0);
+        BattleVisual_EndPresentationContext(a0, vt, 0, 0, 0);
     } else {
         BattleCalc_Release((u8 *)Battle_GetContext() + 0x6c + 0xc400);
     }

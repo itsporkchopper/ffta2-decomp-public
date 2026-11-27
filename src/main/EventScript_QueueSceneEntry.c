@@ -1,6 +1,6 @@
 #include "types.h"
 extern void Scene_SetSubmode();
-extern void func_02093a8c();
+extern void EventScript_ResetAndSelectSceneResources();
 extern void func_02093e0c();
 extern void EventScript_Enqueue();
 s32 EventScript_QueueSceneEntry(s32 a)
@@ -13,7 +13,7 @@ s32 EventScript_QueueSceneEntry(s32 a)
     if (a == 13) a = 10;
     if (a <= 0) a = 1;
     n = a - 1;
-    func_02093a8c(0xffff, 0, 0);
+    EventScript_ResetAndSelectSceneResources(0xffff, 0, 0);
     if (a == 12) {
         func_02093e0c(0x2b);
     } else {

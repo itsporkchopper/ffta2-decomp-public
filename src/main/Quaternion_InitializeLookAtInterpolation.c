@@ -7,10 +7,10 @@ typedef struct {
     s32 n;
     s32 m;
 } O;
-extern const V3 data_02119b80;
+extern const V3 gQuaternionLookAtUpVector;
 extern void Quaternion_FromLookAtFx32(O *o, s32 *a, V3 *b, s32 *c);
 void Quaternion_InitializeLookAtInterpolation(O *o, V3 *p, V3 *q, s32 n, s32 m) {
-    V3 up = data_02119b80;
+    V3 up = gQuaternionLookAtUpVector;
     s32 a;
     s32 b;
     s32 c;

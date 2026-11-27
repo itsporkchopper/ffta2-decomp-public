@@ -11,11 +11,11 @@ typedef struct {
     u8 b2;
 } Ent;
 
-extern Ent *func_020cb494(u32);
+extern Ent *SystemData_GetUnitTypeRequirementRecord(u32);
 
 s32 func_ov011_0213bbf8(Rec *a, Rec *b) {
-    Ent *ea = func_020cb494(a->h4);
-    Ent *eb = func_020cb494(b->h4);
+    Ent *ea = SystemData_GetUnitTypeRequirementRecord(a->h4);
+    Ent *eb = SystemData_GetUnitTypeRequirementRecord(b->h4);
     s32 d = ea->b2 - eb->b2;
     if (d == 0) {
         d = a->h4 - b->h4;

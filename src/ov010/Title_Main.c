@@ -62,7 +62,7 @@ extern void SaveData_PausePlayTime(void);
 extern void SaveData_ResumePlayTime(void);
 extern s32 SaveMenu_ProbeBackupCapacity(u16 *);
 extern u32 Language_GetResourceIndex(void);
-extern s32 func_0210d16c(u32, u16 *, u8 *, u32, u32);
+extern s32 SaveMenu_WriteBackupBlocking(u32, u16 *, u8 *, u32, u32);
 extern void OS_ReleaseLockID(u32);
 extern void func_021129b8(s32);
 extern void Obj_ShowMessageAndWaitForClose(TitleSceneCallbackAccess *a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g);
@@ -444,7 +444,7 @@ fin:
                     w.key[2] = 0x4e;
                     w.key[3] = 0x47;
                     w.key[4] = Language_GetResourceIndex();
-                    r = func_0210d16c(0, &w.buf36, w.key, 5, r - 5);
+                    r = SaveMenu_WriteBackupBlocking(0, &w.buf36, w.key, 5, r - 5);
                     OS_ReleaseLockID(w.buf36);
                     w.buf36 = 0;
                     if (r != 0) {

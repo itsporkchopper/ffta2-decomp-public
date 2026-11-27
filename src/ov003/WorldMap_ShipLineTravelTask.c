@@ -27,7 +27,7 @@ extern void func_020cac64(s32 a);
 extern void WorldMap_UpdateAuctionState(Self *);
 extern void func_0201f578(s32, s32);
 extern s32 EventScript_QueueSceneEntry(s32);
-extern void func_020caa84(Self *, s32);
+extern void WorldMap_ExitAndRequestScene(Self *, s32);
 
 void WorldMap_ShipLineTravelTask(Self *self)
 {
@@ -117,5 +117,5 @@ cond:
     WorldMap_UpdateAuctionState(self);
     WorldMap_RunScreenFade(self, 1);
     func_0201f578(4, 4);
-    func_020caa84(self, EventScript_QueueSceneEntry(5));
+    WorldMap_ExitAndRequestScene(self, EventScript_QueueSceneEntry(5));
 }

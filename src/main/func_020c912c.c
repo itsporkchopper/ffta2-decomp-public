@@ -3,8 +3,8 @@
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
 extern u32 Unit_GetBattleSlotProperty(u32 id, u32 k);
-extern s32 func_0205cc84(u32 a, s32 b, s32 c);
-extern u8 *func_020c2910(u8 *s, s32 a, s32 b);
+extern s32 Unit_IsTileTraversable(u32 a, s32 b, s32 c);
+extern u8 *Battle_GetAiGridCellRecord(u8 *s, s32 a, s32 b);
 extern s32 abs(s32 v);
 extern void Array_SortGridIndicesByMode(u8 *s, s32 k, u32 n);
 extern void Array_GetSortedGridCoordinates(u8 *s, s32 i, u8 *r, u8 *q);
@@ -38,8 +38,8 @@ by:
     goto cx;
 bx:
     xb = x & 0xff;
-    if (func_0205cc84(*(u32 *)self, (s8)xb, (s8)yy) != 0) {
-        e = func_020c2910(self, x & 0xff, yy);
+    if (Unit_IsTileTraversable(*(u32 *)self, (s8)xb, (s8)yy) != 0) {
+        e = Battle_GetAiGridCellRecord(self, x & 0xff, yy);
         dx = abs(pr[1] - x);
         dy = abs(pr[0] - y);
         dx += dy;

@@ -2,7 +2,7 @@
 extern s32 UnitList_CollectUnits(s32 a, s32 b, void *c, s32 d);
 extern u32 Unit_GetBattleSlotProperty(void *o, s32 k);
 extern void *UnitList_FindAtTileExcept(void *arr, s32 n, s32 x, s32 y, void *o);
-extern s32 func_0205cc84(void *o, s32 x, s32 y);
+extern s32 Unit_IsTileTraversable(void *o, s32 x, s32 y);
 extern void *Unit_FindAtTile(u32 x, u32 y);
 extern s32 abs(s32 x);
 extern const s8 data_02119ca8[];
@@ -34,7 +34,7 @@ bj:
 bk:
     nx = (u8)(t[0] + cx);
     ny = (u8)(t[1] + cy);
-    if (func_0205cc84(o, nx, ny) == 0) goto nk;
+    if (Unit_IsTileTraversable(o, nx, ny) == 0) goto nk;
     if (UnitList_FindAtTileExcept(tmp, cnt, (u8)nx, (u8)ny, o) != 0) goto nk;
     {
         void *q = Unit_FindAtTile(px, py);

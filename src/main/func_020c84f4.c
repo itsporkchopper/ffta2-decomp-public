@@ -8,20 +8,20 @@ typedef struct { u32 f0; u16 h4; u16 pad; } E;
 typedef struct { u8 a, b; } Pr;
 typedef struct { u32 f0; u8 f4, f5, f6, f7, f8, f9, pa, pb; } R;
 typedef struct { u8 p0[4]; u8 b4, b5; u8 p1[0x74]; u16 h7a; u8 p2[0x2008 - 0x7c + 0x80]; } S;
-extern N **func_020ca0dc(u32 s);
+extern N **Battle_GetCurrentAiActionList(u32 s);
 extern s32 func_02045748(u32 a);
 extern u8 *Unit_GetProperty(u32 a, s32 b);
 extern void func_020c9f0c(u8 *s);
-extern u8 *func_020c9ef4(u8 *s);
+extern u8 *Battle_GetCurrentAiAbilityList(u8 *s);
 extern void List_RemoveAllAndUpdateHead(u8 *s);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 Battle_BuildUnitAiAbilityEvaluationRecords(u32 a, u8 *b, s32 c, s32 d, s32 e, u16 *f);
 extern u32 Unit_GetBattleSlotProperty(u32 id, u32 k);
 extern s32 Battle_BuildFilteredAiAbilityList(u8 *s, s32 a);
 extern s32 Unit_TestFlag(u32 a, s32 b);
-extern s32 func_020c670c(u8 *s, s32 a, s32 b, s32 c, u32 d);
+extern s32 Battle_BuildAiActionCandidatesForUnits(u8 *s, s32 a, s32 b, s32 c, u32 d);
 extern void func_020c7448(u8 *s, s32 a);
-extern s32 func_020c82bc(u8 *s, s32 a, s32 b, s32 c, u16 *o, u8 *p, u8 *q);
+extern s32 Battle_SelectAiActionAbilityAndPosition(u8 *s, s32 a, s32 b, s32 c, u16 *o, u8 *p, u8 *q);
 extern s32 func_020c8240(u8 *s, s32 a, s32 b, s32 c, s32 d, u8 *e, u8 *f, u8 *g, u8 *h);
 s32 func_020c84f4(u8 *self, s32 a, s32 b, s32 c, u16 *oa, u16 *ob, u8 *r9, u8 *r11, u8 *s4, u8 *s5)
 {
@@ -41,7 +41,7 @@ s32 func_020c84f4(u8 *self, s32 a, s32 b, s32 c, u16 *oa, u16 *ob, u8 *r9, u8 *r
     R rec[12];
     *oa = *ob = 0;
     *(u16 *)(self + 0x7a) = 0;
-    n = *func_020ca0dc((u32)self);
+    n = *Battle_GetCurrentAiActionList((u32)self);
     goto c1;
 b1:
     if (func_02045748(n->f24) != 0) {
@@ -97,9 +97,9 @@ c2:
 b4:
     r6 = &tab[i];
     r8 = &rec[i];
-    List_RemoveAllAndUpdateHead(func_020c9ef4(self));
-    MI_CpuFill8(func_020ca0dc((u32)self), 0, 0x6c08);
-    *(u16 *)(func_020c9ef4(self) + 6) = Battle_BuildUnitAiAbilityEvaluationRecords(tab[i].f0, func_020c9ef4(self) + 8, 0x20, 1, 0, &hh);
+    List_RemoveAllAndUpdateHead(Battle_GetCurrentAiAbilityList(self));
+    MI_CpuFill8(Battle_GetCurrentAiActionList((u32)self), 0, 0x6c08);
+    *(u16 *)(Battle_GetCurrentAiAbilityList(self) + 6) = Battle_BuildUnitAiAbilityEvaluationRecords(tab[i].f0, Battle_GetCurrentAiAbilityList(self) + 8, 0x20, 1, 0, &hh);
     *(u32 *)self = tab[i].f0;
     self[4] = Unit_GetBattleSlotProperty(tab[i].f0, 0x2e);
     self[5] = Unit_GetBattleSlotProperty(tab[i].f0, 0x2f);
@@ -110,10 +110,10 @@ b4:
         q[9] = r8->f7;
     case 2:
         if (Battle_BuildFilteredAiAbilityList(self, 0) <= 0) goto nx;
-        if (func_020c670c(self, 3, Unit_TestFlag(so, 0x1e), Unit_TestFlag(so, 0x1d), so) <= 0) goto nx;
+        if (Battle_BuildAiActionCandidatesForUnits(self, 3, Unit_TestFlag(so, 0x1e), Unit_TestFlag(so, 0x1d), so) <= 0) goto nx;
         func_020c7448(self, 0);
         func_020c7448(self, a);
-        r = func_020c82bc(self, b, c, (s32)s5, ob, s4, 0);
+        r = Battle_SelectAiActionAbilityAndPosition(self, b, c, (s32)s5, ob, s4, 0);
     }
     if (r != 2) goto nx;
     s28 = r8->f0;

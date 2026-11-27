@@ -1,7 +1,7 @@
 #include "types.h"
-extern void func_020c3cd4(void);
+extern void Battle_ResetCurrentActionCommands(void);
 s32 func_020c13c0(void)
 {
-    func_020c3cd4();
+    Battle_ResetCurrentActionCommands();
     return 2;
 }

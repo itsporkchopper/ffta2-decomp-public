@@ -11,7 +11,7 @@ extern s32 func_020c5758(A *, void *, s32, s32, s32, s32, s32);
 extern u32 Unit_GetBattleSlotProperty(void *, s32);
 extern u8 *Battle_GetContext(void);
 extern void *UnitActor_FindByUnit(void *, void *);
-extern s32 func_02045f50(void *, void *, void *, s32, s32, s32, s32, s32, s32);
+extern s32 Battle_BuildAbilityTileList(void *, void *, void *, s32, s32, s32, s32, s32, s32);
 extern s32 Battle_IsActorTileAllowedBySearchAndObjects(void *, u32, u32, u32);
 
 #pragma opt_lifetimes off
@@ -46,7 +46,7 @@ s32 func_020ca254(A *a, s32 b, s32 c, s32 d, s32 e)
 ibody:
     y = p[i][1];
     x = p[i][0];
-    cnt = func_02045f50(q, a->p, t, e, 0x10, x, y, (s8)x, (s8)y);
+    cnt = Battle_BuildAbilityTileList(q, a->p, t, e, 0x10, x, y, (s8)x, (s8)y);
     j = 0;
     goto jcond;
 jbody:

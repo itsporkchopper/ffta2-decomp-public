@@ -8,7 +8,7 @@ extern struct { u32 w; u8 pad[0x2c]; } data_02130540[];
 extern s16 data_0211d2be[];
 extern u32 Unit_GetProperty(u32, s32);
 extern s32 FX_DivS32(s32, s32);
-extern void func_020a9190(void);
+extern void MenuGraphics_QueueSubBg1TilePairUpdate(void);
 extern void MenuGraphics_ResetStatusTextCache(s32);
 extern void func_020adc24(void);
 extern void MenuGraphics_ResetUnitAnimationAndRefreshStripTransfers(void);
@@ -43,7 +43,7 @@ cond:
     data_02130510.f1bc = 0x500;
     data_02130510.f1c0 = 0x2000;
     data_02130510.f1c4 = 0x200;
-    func_020a9190();
+    MenuGraphics_QueueSubBg1TilePairUpdate();
     data_02130510.b0 = 0;
     MenuGraphics_ResetStatusTextCache(0);
     data_02130510.b2 = 0;

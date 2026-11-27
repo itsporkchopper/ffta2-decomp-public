@@ -8,7 +8,7 @@ extern s32 Graphics_IsScreenFadeComplete(s32);
 extern void func_020af508(void *);
 extern void func_020af5f4(void *);
 extern void func_020af750(void *);
-extern void func_020a9190(void);
+extern void MenuGraphics_QueueSubBg1TilePairUpdate(void);
 extern void ResourceHeap_Free(s32, s32);
 extern void SubOam_ClearRange(s32, s32);
 extern u32 SubOam_GetBuffer(void);
@@ -46,7 +46,7 @@ s32 MenuGraphics_PollShutdownAfterFade(void)
     func_020af508(data_0211d2b4);
     func_020af5f4(data_0211d2b4 - 8);
     func_020af750(data_0211d2b8);
-    func_020a9190();
+    MenuGraphics_QueueSubBg1TilePairUpdate();
     v = data_02130174.f4;
     if (v != 0) {
         ResourceHeap_Free(4, v);

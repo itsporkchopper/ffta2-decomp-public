@@ -31,7 +31,7 @@ extern s32 func_020941b8(void);
 extern s32 func_020adbe4(void);
 extern void BitArray_Set(u32 a, u32 b, u32 c);
 extern void Battle_RebuildUnitOrderByMode(u32 a);
-extern void func_020ad2dc(void *a, u32 b, u32 c);
+extern void MenuGraphics_StartUnitStripUnitListTransition(void *a, u32 b, u32 c);
 extern u32 Unit_GetBattleSlotProperty(u8 *h, u32 a);
 extern void SaveData_SetByteVariable(u32 a, u32 b);
 extern s32 Unit_TestFlagSafe(u8 *h, u32 a);
@@ -143,8 +143,8 @@ void EventScript_UpdateUnitRemovalTask(S *s)
             BitArray_Set(Unit_GetProperty(h, 0x27), 1, 1);
             Battle_RebuildUnitOrderByMode(0);
             o->f14 = (u32)h;
-            if (chk(h, 0x800)) func_020ad2dc(&o->f14, 1, 0);
-            else func_020ad2dc(&o->f14, 1, 1);
+            if (chk(h, 0x800)) MenuGraphics_StartUnitStripUnitListTransition(&o->f14, 1, 0);
+            else MenuGraphics_StartUnitStripUnitListTransition(&o->f14, 1, 1);
             o->fd = 8;
         } else {
             o->fd = 10;

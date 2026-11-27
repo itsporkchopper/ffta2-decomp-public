@@ -9,7 +9,7 @@ extern u32 Unit_GetBattleSlotProperty(u32, u32);
 extern u32 BattleMapObject_FindFirstEntryAtTile(u32, u32, u32);
 extern u32 BattleMapObject_FindNextEntryAtTile(u32, u32, u32);
 extern s32 func_020faf54(u32);
-extern void func_020e7098(void);
+extern void UnitActor_RequestStatusIconFadeOut(void);
 extern u8 *Battle_GetContext(void);
 extern void BattleCalc_AcquireRuntime(void *);
 extern s32 BattleCalc_IsRuntimeReady(void *);
@@ -29,8 +29,8 @@ extern s32 func_02063524(u32);
 extern void BattleCalc_Release(void *);
 extern void UnitActor_CopyDirectionAndPlacementToBattleSlot(u32);
 extern void Obj_RunDismissibleMessagePrompt(u32, s32, DD *);
-extern void func_02082154(u8 *, u32, DD *);
-extern s32 func_020fb1b0(E *, s32, s32, DD *, u32 *);
+extern void BattleVisual_BeginPresentationContext(u8 *, u32, DD *);
+extern s32 BattleMapObject_RunUnitHideAndItemDrops(E *, s32, s32, DD *, u32 *);
 extern u32 UnitType_FindAbilityEntryIndex(u32, u32);
 extern void func_0206c800(u32, u32, u32, u32);
 extern void BattleVisual_RunActionListPresentations(u8 *, u32);
@@ -39,13 +39,13 @@ extern void func_02063574(u32);
 extern void BattleVisual_RunMessageAndUnitSummaryList(u32, DD *);
 extern u32 List_Remove(u32, u32);
 extern void Mem_Free(u32);
-extern void func_02082388(u8 *, DD *, s32, s32, s32);
+extern void BattleVisual_EndPresentationContext(u8 *, DD *, s32, s32, s32);
 extern void ScriptVm_PushArguments(u32, const void *, ...);
 extern void ScriptVm_CallFunction(u32, u32, u32);
 extern void UnitActor_QueueStateAnimationByUnit(u8 *, u32, u32);
 extern s32 UnitActor_AreAllQueuesEmpty(u8 *);
-extern void func_020e70fc(void);
-extern void func_020e70ac(void);
+extern void UnitActor_RequestStatusIconSelectionRebuild(void);
+extern void UnitActor_RequestStatusIconFadeIn(void);
 extern void *data_0211e610;
 extern void *data_0211e618;
 extern void *data_0211e624;
@@ -120,7 +120,7 @@ qb:
     nxt = BattleMapObject_FindNextEntryAtTile(q, u1, u2);
     if (func_020faf54(h) == 0) goto qn;
     if (f3c == 0) {
-        func_020e7098();
+        UnitActor_RequestStatusIconFadeOut();
         if (f34 == 0) {
             BattleCalc_AcquireRuntime(SYS);
             do {
@@ -159,7 +159,7 @@ jc:
     UnitActor_CopyDirectionAndPlacementToBattleSlot(h);
     Obj_RunDismissibleMessagePrompt(0x90e3, -1, d);
     }
-    if (B != 0 && cnt != 0) func_02082154(Battle_GetContext(), 0, d);
+    if (B != 0 && cnt != 0) BattleVisual_BeginPresentationContext(Battle_GetContext(), 0, d);
     fl = 0;
     i = 0;
     goto c3;
@@ -185,7 +185,7 @@ c3:
             } while (BattleCalc_IsRuntimeReady(SYS) == 0);
             f34 = 1;
         }
-        f30 = func_020fb1b0(w, cnt, 1, d, &head);
+        f30 = BattleMapObject_RunUnitHideAndItemDrops(w, cnt, 1, d, &head);
     }
     if (f38 != 0) goto l9a4;
     if (func_02063524(B) == 0) goto lad0;
@@ -228,13 +228,13 @@ lad0:
     }
     if (f34 != 0) BattleCalc_Release(SYS);
     if (B != 0 && cnt != 0) {
-        func_02082388(Battle_GetContext(), d, f30, f30, 0);
+        BattleVisual_EndPresentationContext(Battle_GetContext(), d, f30, f30, 0);
         ScriptVm_PushArguments(G(0x910), &data_0211e624);
         ScriptVm_CallFunction(G(0x910), 3, 1);
         if (f30 != 0) {
-            func_02082154(Battle_GetContext(), 0, d);
-            func_020fb1b0(w, cnt, 0, d, &head);
-            func_02082388(Battle_GetContext(), d, 0, 0, 1);
+            BattleVisual_BeginPresentationContext(Battle_GetContext(), 0, d);
+            BattleMapObject_RunUnitHideAndItemDrops(w, cnt, 0, d, &head);
+            BattleVisual_EndPresentationContext(Battle_GetContext(), d, 0, 0, 1);
         }
         if (head != 0) {
             BattleVisual_RunMessageAndUnitSummaryList(head, d);
@@ -258,8 +258,8 @@ w5:
         if (Battle_GetContext() == 0) fl = 1;
         else fl = UnitActor_AreAllQueuesEmpty(SYS2);
         if (fl == 0) goto w5;
-        func_020e70fc();
-        func_020e70ac();
+        UnitActor_RequestStatusIconSelectionRebuild();
+        UnitActor_RequestStatusIconFadeIn();
     }
     return f3c;
 }

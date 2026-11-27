@@ -28,7 +28,7 @@ typedef struct Q {
 extern Tb gMenuWidgetEntryGridChoiceMessageIdStorage;
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern BOOL func_020f5120(u32 id);
-extern BOOL func_020f51f8(u32 id);
+extern BOOL MenuWidget_HasAlternateEntryGridMessage(u32 id);
 extern u32 MenuWidget_GetEntryDisplayVariant(u32 id);
 extern u8 *UiWindow_CreateMessageRequest(Q *q);
 extern void UiWindow_OpenRequest(u8 *object);
@@ -57,7 +57,7 @@ void MenuWidget_CreateGridEntryMessageRequest(u8 *p)
         return;
     }
     r5 = 0;
-    if (func_020f51f8(id) != 0) {
+    if (MenuWidget_HasAlternateEntryGridMessage(id) != 0) {
         r5 = 1;
     }
     MI_CpuFill8(&q, 0, 0x34);

@@ -25,11 +25,11 @@ typedef struct {
 
 extern const volatile s16 data_02114774[];
 
-extern E *func_0203407c(void *o, s32 idx, s32 mode);
+extern E *Efx_GetSpriteFrameByIndex(void *o, s32 idx, s32 mode);
 extern u8 Graphics_AdvancePolygonId(void);
 extern void Vec3_AddXYKeepFirstZ(void *o, void *a, void *b);
 extern void Color_MultiplyRgbaBytes(void *o, void *a, void *b);
-extern void func_0203412c(void *o, void *e, void *r);
+extern void Efx_GetSpriteFrameTextureInfo(void *o, void *e, void *r);
 extern s16 *Graphics_GetNormalizedFirstColumn(void);
 extern s16 *Graphics_GetNormalizedSecondColumn(void);
 extern s32 *Graphics_GetNormalizedThirdColumn(void);
@@ -69,7 +69,7 @@ s32 func_02034164(void *obj, S *s, s32 mode)
 
     f28 = 0;
     f24 = 0;
-    e = func_0203407c(obj, s->f40, mode);
+    e = Efx_GetSpriteFrameByIndex(obj, s->f40, mode);
     if (e == 0) return 0;
     s2c = Graphics_AdvancePolygonId();
     if (((u32)s->flags << 23) >> 31 == 1) {
@@ -85,7 +85,7 @@ s32 func_02034164(void *obj, S *s, s32 mode)
         } else if (cnt == 1) {
             f24 = 1;
         }
-        e = func_0203407c(obj, s->f40, mode);
+        e = Efx_GetSpriteFrameByIndex(obj, s->f40, mode);
         if (f28 != 0) {
             if (e->f40 <= 0x100 && e->f44 <= 0x100 && e->f50 >= 0xf00 && e->f54 >= 0xf00) {
             } else {
@@ -111,7 +111,7 @@ top:
     }
     Color_MultiplyRgbaBytes(col, (u8 *)e + 0x60, (u8 *)s + 0x3c);
     if (col[3] <= 1) goto done;
-    func_0203412c(obj, e, &r);
+    Efx_GetSpriteFrameTextureInfo(obj, e, &r);
     if (((Flags *)&s->flags)->b0) {
         s16 *r7 = Graphics_GetNormalizedFirstColumn();
         s16 *r8 = Graphics_GetNormalizedSecondColumn();

@@ -5,7 +5,7 @@ extern s32 Unit_FindAtTile(u32 a, u32 b);
 extern u32 Map_GetMaskedTileFlags(u32 a, u32 b);
 extern u32 Unit_GetBattleSlotProperty(u32 o, s32 k);
 extern void MATH_QSort(u32 *list, s32 n, s32 sz, void *cmp, s32 z);
-extern s32 func_0205cc84(u32 o, s32 a, s32 b);
+extern s32 Unit_IsTileTraversable(u32 o, s32 a, s32 b);
 extern void MI_CpuCopy8(void *src, void *dst, s32 n);
 extern s32 func_02062fc8(u32 *a, u32 *b);
 extern s32 func_02063058(u32 *a, u32 *b);
@@ -50,21 +50,21 @@ c2:
         MATH_QSort(list, n, 4, func_02062fc8, 0);
         t = list[0];
         if (t == 0) goto end;
-        if (func_0205cc84(t, (s8)p[0], (s8)p[1]) == 0) goto next;
+        if (Unit_IsTileTraversable(t, (s8)p[0], (s8)p[1]) == 0) goto next;
         out[w++] = t;
         list[0] = 0;
     } else if (f & 0x2) {
         MATH_QSort(list, n, 4, func_02063058, 0);
         t = list[0];
         if (t == 0) goto end;
-        if (func_0205cc84(t, (s8)p[0], (s8)p[1]) == 0) goto next;
+        if (Unit_IsTileTraversable(t, (s8)p[0], (s8)p[1]) == 0) goto next;
         out[w++] = t;
         list[0] = 0;
     } else {
         MATH_QSort(list, n, 4, func_02063100, 0);
         t = list[0];
         if (t == 0) goto end;
-        if (func_0205cc84(t, (s8)p[0], (s8)p[1]) == 0) goto next;
+        if (Unit_IsTileTraversable(t, (s8)p[0], (s8)p[1]) == 0) goto next;
         out[w++] = t;
         list[0] = 0;
     }

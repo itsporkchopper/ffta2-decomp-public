@@ -7,7 +7,7 @@ typedef struct { N *head; s16 h4; } L;
 typedef struct { u32 pad : 24; u32 b24 : 1; u32 b25 : 1; u32 b26 : 1; } R;
 typedef struct { u8 p[0x20]; R r; } Q;
 typedef struct { u32 u; u8 p[6]; u16 ha; u8 pc[0x70]; u16 h7c; } O;
-extern L *func_020c9ef4(O *o);
+extern L *Battle_GetCurrentAiAbilityList(O *o);
 extern void List_RemoveAllAndUpdateHead(L *l);
 extern void func_020c9f64(u32 a, L *l, u32 b);
 extern void func_020ca010(L *l);
@@ -26,7 +26,7 @@ s32 Battle_BuildFilteredAiAbilityList(O *o, u32 fl)
     N *nx;
     hi = fl & ~0xff;
     m = fl & 0xff;
-    l = func_020c9ef4(o);
+    l = Battle_GetCurrentAiAbilityList(o);
     List_RemoveAllAndUpdateHead(l);
     if (hi & 0x100) {
         func_020c9f64(o->u, l, o->h7c);

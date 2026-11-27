@@ -8,14 +8,14 @@ extern s32 MenuGraphics_PrepareSubDisplayForMenu(s32);
 extern void MenuGraphics_ClearUnitPreviewEntries(void);
 extern void MenuGraphics_EnableAndLoadSharedSubResources(void);
 extern s32 MenuGraphics_FinishAndUploadSharedResourcesThunk(void);
-extern void func_020af770(s32);
+extern void MenuGraphics_StartSubDisplayMessageTransition(s32);
 extern s32 Msg_LoadGroup(s32, s32, s32);
 extern s32 MsgGroup_GetLoadState(s32);
 extern void func_020af834(u32);
 extern void MsgGroup_Unload(s32);
 extern void func_020af900(u32);
-extern s32 func_020ac110(void);
-extern s32 func_020ac100(void);
+extern s32 MenuGraphics_InitializeBattleOrderUnitStrip(void);
+extern s32 MenuGraphics_InitializeCollectedUnitStrip(void);
 extern void Bg_SetSubScroll(s32, s32, s32);
 extern void UnitList_CollectUnits(s32, s32, void *, s32);
 extern void MenuGraphics_BeginUnitBg2ImageLoad(u32);
@@ -42,7 +42,7 @@ c1: if (MenuGraphics_PrepareSubDisplayForMenu(1) == 0) goto b1;
 goto c2;
 b2: s->cb(1);
 c2: if (MenuGraphics_FinishAndUploadSharedResourcesThunk() == 0) goto b2;
-    func_020af770(0);
+    MenuGraphics_StartSubDisplayMessageTransition(0);
     r4 = Msg_LoadGroup(5, 0xe, 1);
     r5 = Msg_LoadGroup(5, 0xf, 1);
 goto c3;
@@ -58,11 +58,11 @@ c4: if (MsgGroup_GetLoadState(0xf) != 2) goto b4;
     if (data_021301ec.c == 1) {
 goto c5;
 b5: s->cb(1);
-c5: if (func_020ac110() == 0) goto b5;
+c5: if (MenuGraphics_InitializeBattleOrderUnitStrip() == 0) goto b5;
     } else {
 goto c6;
 b6: s->cb(1);
-c6: if (func_020ac100() == 0) goto b6;
+c6: if (MenuGraphics_InitializeCollectedUnitStrip() == 0) goto b6;
     }
     if (data_021301ec.b == 1) {
 goto c7;

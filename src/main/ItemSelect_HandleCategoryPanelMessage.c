@@ -70,7 +70,7 @@ typedef struct {
 
 typedef struct { s32 x0, y0, x1, y1; } Rc;
 
-extern const L data_0211b858;
+extern const L gItemSelectCategoryPanelTransitionPreset;
 extern const u8 data_0211b828[];
 extern const u8 data_0211b82a[];
 extern const u8 data_0211b82c[];
@@ -163,7 +163,7 @@ c2:
             UiElement_FindById(o->f24, 8)->f8 &= ~0x400000;
             UiElement_FindById(o->f24, 9)->f8 &= ~0x400000;
         }
-        l = data_0211b858;
+        l = gItemSelectCategoryPanelTransitionPreset;
         UiObj_ConfigureTransitions(o, &l);
         UiObj_ShowTree(o);
         break;

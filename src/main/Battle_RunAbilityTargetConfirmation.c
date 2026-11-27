@@ -8,7 +8,7 @@ typedef struct { u16 pad : 3; u16 f3 : 5; } Out2;
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern u8 MapCursor_GetMode(void);
 extern s32 Battle_SetUnitSelectionEnabled(s32 a);
-extern void func_0206d6d8(void);
+extern void Battle_DisableCursorHeightWindow(void);
 extern s32 Unit_GetNthWeapon(s32 o, s32 k);
 extern s32 Battle_RefreshAbilityTargetHighlights(u8 *g, s32 a, s32 b, u16 c, u8 e, u8 f, s8 h, s8 k, s32 d);
 extern s32 func_02072804(u32 *out, u8 *g, s32 obj, void *cmp, H *wp, u8 h, u8 k, s32 fl);
@@ -91,7 +91,7 @@ s32 Battle_RunAbilityTargetConfirmation(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, 
         flag34 = 0;
     }
     Battle_SetUnitSelectionEnabled(0);
-    func_0206d6d8();
+    Battle_DisableCursorHeightWindow();
     if (p10 == 0) {
         if (p9 != 0) {
             v2 = 0;

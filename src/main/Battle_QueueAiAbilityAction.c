@@ -14,11 +14,11 @@ extern u8 *Battle_GetContext(void);
 extern T *Battle_FindFreeActionCommand(u8 *g);
 extern void Battle_AppendActionCommand(u8 *g, T *t);
 extern s32 func_020470d0(u32 id);
-extern s32 func_02045f50(u8 *p, u32 u, s32 r, u32 id, s32 a, s32 b, s32 c, s32 d, s32 e);
+extern s32 Battle_BuildAbilityTileList(u8 *p, u32 u, s32 r, u32 id, s32 a, s32 b, s32 c, s32 d, s32 e);
 extern void Dir_ShufflePositions(u8 *p, s32 v);
 extern R *AbilityData_GetRecord(u32 id);
 extern u32 Unit_GetRandomStockItem(u32 u);
-extern u32 func_020c7c4c(O *o);
+extern u32 Battle_GetAiAbilityEvaluationFlags(O *o);
 extern s32 func_02046e88(u32 id);
 extern s32 Unit_GetNthWeapon(u32 u, s32 v);
 extern u8 *Unit_GetProperty(u32 u, s32 v);
@@ -54,7 +54,7 @@ s32 Battle_QueueAiAbilityAction(O *o, u32 id, u32 x, u32 y)
         u32 hx = o->b4;
         s32 rr;
         p = (u8 *)o + 8 + 0x10000;
-        rr = func_02045f50(p, o->u, 0, id, 0, hx, w, (s8)hx, (s8)w);
+        rr = Battle_BuildAbilityTileList(p, o->u, 0, id, 0, hx, w, (s8)hx, (s8)w);
         if (rr != 0) {
             Dir_ShufflePositions(p, rr);
             t->b18 = p[0];
@@ -67,7 +67,7 @@ s32 Battle_QueueAiAbilityAction(O *o, u32 id, u32 x, u32 y)
         t->b20 = 9;
         goto end;
     }
-    if ((func_020c7c4c(o) & 0x40) == 0) goto end;
+    if ((Battle_GetAiAbilityEvaluationFlags(o) & 0x40) == 0) goto end;
     if ((o->ha & 8) == 0) goto end;
     if (func_02046e88(id) == 0) goto end;
     {
@@ -85,7 +85,7 @@ s32 Battle_QueueAiAbilityAction(O *o, u32 id, u32 x, u32 y)
         E *e;
         pp = (u8 *)o + 8 + 0x10000;
         r = Unit_GetNthWeapon(o->u, 0);
-        cnt = func_02045f50(pp, o->u, r, id, 1, x, y, (s8)x, (s8)y);
+        cnt = Battle_BuildAbilityTileList(pp, o->u, r, id, 1, x, y, (s8)x, (s8)y);
         fl = 1;
         q = Unit_GetProperty(o->u, 1);
         sx = Unit_GetBattleSlotProperty(o->u, 0x2e) & 0xff;

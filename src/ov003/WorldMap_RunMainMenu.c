@@ -56,7 +56,7 @@ extern s32 Obj_GetSelectedItemById(void *);
 extern void Obj_CloseAndDestroy(void *, void *, s32);
 extern void func_0201f578(s32, s32);
 extern s32 EventScript_QueueSceneEntry(s32);
-extern void func_020caa84(void *, s32);
+extern void WorldMap_ExitAndRequestScene(void *, s32);
 
 s32 WorldMap_RunMainMenu(Self *self)
 {
@@ -138,13 +138,13 @@ s32 WorldMap_RunMainMenu(Self *self)
             WorldMap_RunScreenFade(self, 1);
             gWorldMapMainMenuResumeState = 2;
             func_0201f578(4, 6);
-            func_020caa84(self, EventScript_QueueSceneEntry(0xa));
+            WorldMap_ExitAndRequestScene(self, EventScript_QueueSceneEntry(0xa));
             break;
         case 1:
             WorldMap_RunScreenFade(self, 0x21);
             gWorldMapMainMenuResumeState = 2;
             func_0201f578(4, 5);
-            func_020caa84(self, EventScript_QueueSceneEntry(6));
+            WorldMap_ExitAndRequestScene(self, EventScript_QueueSceneEntry(6));
             break;
         case 2:
             gWorldMapMainMenuResumeState = 1;

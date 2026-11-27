@@ -28,7 +28,7 @@ extern void UiResource_FinishFaceArchiveIndexLoad(void);
 extern void SystemData_LoadTable(s32, s32);
 extern void ResourceLoad_BeginEntryDataPairLoads(s32, s32);
 extern s32 ResourceLoad_PollEntryDataPairLoads(void);
-extern void func_020966f0(s32);
+extern void EventScript_PlaceTemplateUnitsAndObjects(s32);
 extern void ResourceLoad_ReleaseEntryDataPair(void);
 extern void SystemData_FreeTable(s32);
 extern void Setup_StartInitialEventScript(void);
@@ -81,7 +81,7 @@ void Setup_SequenceStep(O *o) {
         break;
     case 4:
         if (ResourceLoad_PollEntryDataPairLoads() == 0) break;
-        func_020966f0(1);
+        EventScript_PlaceTemplateUnitsAndObjects(1);
         ResourceLoad_ReleaseEntryDataPair();
         SystemData_FreeTable(2);
         SystemData_FreeTable(3);

@@ -36,7 +36,7 @@ extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 UiWindow_CreateMessageRequest(void *p);
 extern void UiWindow_OpenRequest(void);
 extern void Sound_PlayMenuEffect(u32);
-extern u32 func_020f4f30(u32);
+extern u32 MenuWidget_GetSavedEntryDisplayValue(u32);
 
 void MenuWidget_CreateCompositeChoiceWindow(MenuWidgetCompositeChoiceAccess *window, u32 choiceKind)
 {
@@ -51,7 +51,7 @@ void MenuWidget_CreateCompositeChoiceWindow(MenuWidgetCompositeChoiceAccess *win
     switch (choiceKind) {
     case 9:
     case 10:
-        data_02131b88 = func_020f4f30(window->entryId);
+        data_02131b88 = MenuWidget_GetSavedEntryDisplayValue(window->entryId);
         break;
     }
     if (gMenuWidgetChoiceWindowCallbackFlags[window->choiceKind] != 0) {

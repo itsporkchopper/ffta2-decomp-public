@@ -4,7 +4,7 @@ extern const char data_0211d3e4[];
 extern void **data_02131168;
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 Unit_TestFlag(void *, s32);
-extern s32 func_020c670c(void *, s32, s32, s32, void *);
+extern s32 Battle_BuildAiActionCandidatesForUnits(void *, s32, s32, s32, void *);
 s32 func_020c18e0(S *s)
 {
     s32 a;
@@ -14,6 +14,6 @@ s32 func_020c18e0(S *s)
     p = *data_02131168;
     x = Unit_TestFlag(p, 0x1e);
     y = Unit_TestFlag(p, 0x1d);
-    s->f208 = func_020c670c(data_02131168, a, x, y, p);
+    s->f208 = Battle_BuildAiActionCandidatesForUnits(data_02131168, a, x, y, p);
     return 2;
 }

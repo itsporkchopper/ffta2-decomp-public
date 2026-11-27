@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 pad[0xc]; void (*f0c)(s32 a); } V;
 extern void func_0206f04c(void);
-extern s32 func_020ac110(void);
+extern s32 MenuGraphics_InitializeBattleOrderUnitStrip(void);
 extern u8 *Battle_GetContext(void);
 extern void UnitSelection_WaitUntilIdle(u32 a);
 s32 func_02069460(void)
@@ -10,7 +10,7 @@ s32 func_02069460(void)
     func_0206f04c();
     t = 1;
 w:
-    if (func_020ac110() == 0) {
+    if (MenuGraphics_InitializeBattleOrderUnitStrip() == 0) {
         ((V *)*(u32 *)(Battle_GetContext() + 0xc000 + 0x90c))->f0c(t);
         goto w;
     }

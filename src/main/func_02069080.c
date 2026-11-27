@@ -5,8 +5,8 @@ extern const char data_0211c51c[];
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern u8 *Battle_GetContext(void);
 extern H *UnitActor_FindByUnit(u8 *a, s32 b);
-extern s32 func_02068dfc(void *self, s32 x);
-extern s32 func_020932d4(void *h, s32 a, s32 b, s32 c);
+extern s32 ScriptBuiltin_EnsureUnitTileSearchRequest(void *self, s32 x);
+extern s32 Battle_IsTileSearchDestinationAllowed(void *h, s32 a, s32 b, s32 c);
 s32 func_02069080(S *self)
 {
     s32 a, b, c;
@@ -14,8 +14,8 @@ s32 func_02069080(S *self)
     ScriptVm_ReadArguments(self, data_0211c51c, &a, &b, &c);
     h = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a);
     if (h != 0) {
-        if (h->f0c0 == 0) func_02068dfc(self, 0x108);
-        self->f208 = func_020932d4(h->f0c0, (u8)b, (u8)c, 0xff);
+        if (h->f0c0 == 0) ScriptBuiltin_EnsureUnitTileSearchRequest(self, 0x108);
+        self->f208 = Battle_IsTileSearchDestinationAllowed(h->f0c0, (u8)b, (u8)c, 0xff);
     }
     return 2;
 }

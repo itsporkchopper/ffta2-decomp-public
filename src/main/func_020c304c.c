@@ -6,7 +6,7 @@ extern s32 Unit_TestFlag(u32 a, s32 b);
 extern u32 Rand_NextU32(u32 a);
 extern s32 Unit_GetBattleSlotProperty(u32 a, s32 b);
 extern s32 abs(s32 a);
-extern u8 *func_020c2910(u32 *o, u32 x, u32 y);
+extern u8 *Battle_GetAiGridCellRecord(u32 *o, u32 x, u32 y);
 void func_020c304c(u32 *o0, u32 q0)
 {
     s32 y;
@@ -43,7 +43,7 @@ yb:
 xb:
     d = abs(x - cx) + abs(y - cy);
     if (d > r) goto xn;
-    e = func_020c2910(o, (u8)x, (u8)y);
+    e = Battle_GetAiGridCellRecord(o, (u8)x, (u8)y);
     t = r - d;
     if (f != 0) {
         v = e[0] + t + 1;

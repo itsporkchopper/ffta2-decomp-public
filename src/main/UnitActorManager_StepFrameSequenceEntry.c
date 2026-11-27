@@ -1,13 +1,13 @@
 #include "types.h"
 typedef struct { u16 a, b; } T;
-extern const T data_02119d0c[];
-extern const T data_02119cf8[];
+extern const T gUnitActorAlternateFrameSequence[];
+extern const T gUnitActorDefaultFrameSequence[];
 typedef struct { u8 pad[0x16]; u8 f16; u8 f17; u8 f18; u8 f19; } E;
 extern u32 List_Remove(u32);
 void UnitActorManager_StepFrameSequenceEntry(u8 *a, E *e)
 {
     const T *t;
-    if (e->f19 & 2) t = data_02119d0c; else t = data_02119cf8;
+    if (e->f19 & 2) t = gUnitActorAlternateFrameSequence; else t = gUnitActorDefaultFrameSequence;
     if (e->f16 != 0) {
         e->f16--;
         return;

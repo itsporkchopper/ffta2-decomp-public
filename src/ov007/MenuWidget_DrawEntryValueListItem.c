@@ -10,7 +10,7 @@ extern u32 func_020f513c(u32 id);
 extern void UiText_SetMessage(B *b, u32 id, u32 z);
 extern void UiNumber_SetValue(B *b, u32 a, u32 v);
 extern u32 func_020f4f08(u32 id);
-extern u32 func_020f4f30(u32 id);
+extern u32 MenuWidget_GetSavedEntryDisplayValue(u32 id);
 extern u32 func_020f4f40(u32 id, u32 a);
 extern void UiImage_SetTextureRectIndex(B *b, u32 v);
 extern u32 func_ov007_021364c0(u32 id);
@@ -39,7 +39,7 @@ u32 MenuWidget_DrawEntryValueListItem(u8 *p, void *l, u32 unused, u32 idx)
     if (func_020f4f08(id) == 2) {
         v = info[0x10];
     } else {
-        v = func_020f4f30(id);
+        v = MenuWidget_GetSavedEntryDisplayValue(id);
     }
     if (v != 0) {
         b = UiElement_FindById(l, 0xa);

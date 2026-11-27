@@ -4,11 +4,11 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 
 typedef struct { s32 f0; s16 f4; } H;
 extern void *data_02131168;
-extern H *func_020c9ef4(void *);
+extern H *Battle_GetCurrentAiAbilityList(void *);
 extern s16 List_Count(s32);
 s32 ScriptBuiltin_CountAiAbilities(S *s)
 {
-    H *h = func_020c9ef4(data_02131168);
+    H *h = Battle_GetCurrentAiAbilityList(data_02131168);
     h->f4 = List_Count(h->f0);
     s->f208 = h->f4;
     return 2;

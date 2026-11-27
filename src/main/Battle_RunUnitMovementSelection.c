@@ -46,13 +46,13 @@ extern s32 Pad_GetPressed(void);
 extern s32 Battle_ApplyTouchConfirmCancel(s32 a);
 extern void UiTextPanel_HideGroup(s32 a);
 extern void Map_GetCursorTile(u8 *x, u8 *y);
-extern s32 func_020932d4(Q *q, s32 x, s32 y, s32 t);
+extern s32 Battle_IsTileSearchDestinationAllowed(Q *q, s32 x, s32 y, s32 t);
 extern void Map_ClearAllTileHighlightCodes(void);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void Map_SetTileHighlightCode(s32 a, s32 b, s32 c);
 extern void Map_SetTileHighlightDrawingEnabled(s32 a);
 extern void Battle_RequestFirstCachedOrderUnitPreview();
-extern s32 func_02093394(Q *q, u8 *buf, s32 x, s32 y);
+extern s32 Battle_BuildTileSearchPath(Q *q, u8 *buf, s32 x, s32 y);
 extern s32 abs(s32 v);
 extern void UnitActor_AnnotateMovementPath(P *p, u8 *buf, s32 x, s32 y, s32 z);
 extern void UnitActor_RunMovementWithCameraTracking(s32 a, P *p, u8 *buf, s32 d, C *c);
@@ -128,7 +128,7 @@ c2:
             }
             if (r4 & 1) {
                 Map_GetCursorTile(&w.x13, &w.y12);
-                if (func_020932d4(p->c0, w.x13, w.y12, r5) != 0) {
+                if (Battle_IsTileSearchDestinationAllowed(p->c0, w.x13, w.y12, r5) != 0) {
                     r6 = 1;
                     Sound_PlayMenuEffect(1);
                     UiTextPanel_HideGroup(0);
@@ -153,7 +153,7 @@ c2:
             Battle_RequestFirstCachedOrderUnitPreview();
             Battle_MoveCameraToUnitAndWait(a, b, p5, cb);
             tb = Battle_GetContext();
-            *(s16 *)(tb + 0xc900 + 0x3e) = func_02093394(p->c0, w.buf, w.x13, w.y12) - 1;
+            *(s16 *)(tb + 0xc900 + 0x3e) = Battle_BuildTileSearchPath(p->c0, w.buf, w.x13, w.y12) - 1;
             if (p->c0 == 0 || (p->c0 != 0 && p->c0->b14 == 3)) {
                 tb = Battle_GetContext();
                 r4 = abs(x0 - w.x13);

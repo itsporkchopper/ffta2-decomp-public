@@ -23,7 +23,7 @@ extern s32 Unit_GetDataProperty(void *, s32);
 extern Ent *Inventory_GetOwnedEquipmentEntryByOrdinal(s32);
 extern s32 ItemMenu_GetItemCategory(u16);
 extern s32 Unit_CountEquippedItemCopies(void *, u16);
-extern s32 func_020ef63c(s32, s32, s32, s32, u16 *, s32, s8);
+extern s32 Unit_CheckEquipmentForTemplateAndType(s32, s32, s32, s32, u16 *, s32, s8);
 extern Info *ItemData_GetRecord(u16);
 extern s32 SaveData_GetByteVariable(s32);
 
@@ -73,7 +73,7 @@ icond:
         if (j <= n - 1) goto ibody;
         if (x >= e->s3) goto next;
         arr[n] = e->id;
-        if (func_020ef63c(v4, v6, v40, v20, arr, 0, n) != 0) goto next;
+        if (Unit_CheckEquipmentForTemplateAndType(v4, v6, v40, v20, arr, 0, n) != 0) goto next;
         p = ItemData_GetRecord(e->id);
         a = ba;
         b = bb;

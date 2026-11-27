@@ -21,10 +21,10 @@ extern void func_020a0798(s32);
 extern void MapCursor_SetSuspended(s32);
 extern void MapCursor_SetWrapEnabled(s32);
 extern s32 func_0208ac10(void);
-extern void func_0208fa14(s32);
+extern void Map_SetDirectQuadSubmissionEnabled(s32);
 extern void Map_RequestDefaultLoad(s32);
 extern s32 Map_IsLoaded(void);
-extern void func_02090234(s32, s32, s32);
+extern void Map_SetCellHighBitInverted(s32, s32, s32);
 extern void Map_SetQuadGroupVisible(s32, s32);
 extern void MapCursor_InitForCurrentMap(void);
 extern s32 ResourceHeap_Alloc(s32, s32);
@@ -86,7 +86,7 @@ s32 PartyMenu_StepSceneLifecycle(void) {
             MapCursor_SetSuspended(1);
             MapCursor_SetWrapEnabled(1);
             if (func_0208ac10() == 1) v = 0x1772;
-            func_0208fa14(1);
+            Map_SetDirectQuadSubmissionEnabled(1);
             Map_RequestDefaultLoad(v);
         }
         gMenuUnitListRuntimeHeader.h0 = 5;
@@ -94,7 +94,7 @@ s32 PartyMenu_StepSceneLifecycle(void) {
     case 5:
         if (Map_IsLoaded() == 0) break;
         if (func_0208ac10() == 0 || func_0208ac10() == 4 || func_0208ac10() == 5) {
-            func_02090234(0, 0, 0);
+            Map_SetCellHighBitInverted(0, 0, 0);
             Map_SetQuadGroupVisible(5, 0);
             Map_SetQuadGroupVisible(1, 0);
         }

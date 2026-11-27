@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { u32 head; } H;
-extern H *func_020c9ef4(u32 o);
+extern H *Battle_GetCurrentAiAbilityList(u32 o);
 extern void List_RemoveAndUpdateHead(H *h, u32 n);
 extern void Array_SortRecordsWithWorkspace(void *a, void *b, s32 c, s32 d, u32 e);
 extern u32 List_Prepend(u32 a, u32 b);
@@ -9,7 +9,7 @@ void Battle_SortAiAbilityListByMode(u32 o, s32 k)
 {
     u32 buf[32];
     u8 tmp[0x64];
-    H *h = func_020c9ef4(o);
+    H *h = Battle_GetCurrentAiAbilityList(o);
     s32 n = 0;
     u32 cmp;
     goto c1;

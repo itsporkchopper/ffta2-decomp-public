@@ -3,7 +3,7 @@
 
 typedef struct { u8 pad[3]; u8 unitType; u8 b; u8 c; } UnitTypeRequirementView;
 
-extern UnitTypeRequirementView *func_020cb494(s32 i);
+extern UnitTypeRequirementView *SystemData_GetUnitTypeRequirementRecord(s32 i);
 extern s32 UnitData_GetProperty(s32 a, s32 b, s32 c);
 extern s32 AbilityGroup_FindEntryIndex(s32 a, s32 b);
 
@@ -17,7 +17,7 @@ s32 UnitType_FindForAbility(s32 unitDataGroupId, s32 templateId, s32 abilityId)
     z = i = 0;
     goto cond;
 body:
-    requirement = func_020cb494(i);
+    requirement = SystemData_GetUnitTypeRequirementRecord(i);
     unitType = requirement->unitType;
     if (unitDataGroupId == UnitData_GetProperty(z, unitType, 0x5a)) {
         if (requirement->b == 0 && requirement->c == 0) {

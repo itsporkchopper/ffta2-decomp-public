@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern s32 func_02089448(void);
+extern s32 Scene_GetMenuTaskHandle(void);
 
 s32 func_0208abb8(void)
 {
-    return func_02089448() == 0;
+    return Scene_GetMenuTaskHandle() == 0;
 }

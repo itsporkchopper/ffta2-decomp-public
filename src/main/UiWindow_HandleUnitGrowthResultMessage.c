@@ -19,7 +19,7 @@ typedef struct {
     Fu f98;
 } O;
 typedef struct { u16 h[8]; } Tab;
-extern const u8 data_0211b61a[];
+extern const u8 gUiWindowUnitGrowthResultTransitionPreset[];
 extern P *UiElements_BuildFromLayout(void *a, u32 b, s32 c, void *d);
 extern E *UiElement_FindById(void *p, u32 id);
 extern void func_020fd948(O *o);
@@ -57,7 +57,7 @@ s32 UiWindow_HandleUnitGrowthResultMessage(O *o, M *m)
         func_020fd948(o);
         o->b7c = 3;
         UiObj_SetRect(o, p->h4, p->h6, p->h8, p->ha);
-        tab = *(Tab *)data_0211b61a;
+        tab = *(Tab *)gUiWindowUnitGrowthResultTransitionPreset;
         UiObj_ConfigureTransitions(o, &tab);
         UiObj_ShowTree(o);
         break;

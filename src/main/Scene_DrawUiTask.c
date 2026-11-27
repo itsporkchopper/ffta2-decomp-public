@@ -1,8 +1,8 @@
 #include "types.h"
 #pragma opt_propagation off
 typedef struct { u32 a, b, c; } V3;
-extern V3 data_0211a220;
-extern V3 data_0211a22c;
+extern V3 gSceneUiCameraTarget;
+extern V3 gSceneUiCameraUpVector;
 extern u32 Graphics_GetProjectionMatrixStorage(void);
 extern void G3i_OrthoW_();
 extern void G3i_LookAt_();
@@ -24,11 +24,11 @@ void Scene_DrawUiTask(void)
     V3 *q;
     G3i_OrthoW_(0, 0xc0, 0, 0x100, 0, 0x80000, 0x1000, 1, Graphics_GetProjectionMatrixStorage());
     q = &c;
-    b = data_0211a220;
+    b = gSceneUiCameraTarget;
     q->a = 0;
     q->b = 0;
     q->c = 0;
-    a = data_0211a22c;
+    a = gSceneUiCameraUpVector;
     G3i_LookAt_(q, &a, &b, 1, d);
     Graphics_DrawFullscreenOverlay();
     switch (Scene_GetCurrentId()) {

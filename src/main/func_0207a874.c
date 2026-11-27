@@ -8,11 +8,11 @@ extern void Dir_GetDelta(u32, u8 *, u8 *);
 extern s32 Battle_CollectContiguousUnitsAlongTileStep(void *, s32, s32 *, s32, s32, s32);
 extern s32 func_0207a644(s32 *, s32, s32, s32);
 extern s32 func_0207a228(void *, void *, s32, s32, s32);
-extern void func_020767a0(void *, void *, s32);
+extern void Battle_QueueUnitTileInteractions(void *, void *, s32);
 extern void func_0207a804(void *, s32);
 extern u8 *func_0207b8dc(void *, s32, s32);
 extern u8 *Unit_GetProperty(s32, s32);
-extern s32 func_0207680c(void *, void *, void *, u32);
+extern s32 Battle_ProcessQueuedUnitTileInteractions(void *, void *, void *, u32);
 
 #pragma opt_lifetimes off
 s32 func_0207a874(u8 *a, u8 *b, u8 *c, u32 d)
@@ -58,7 +58,7 @@ b3:
     {
         e = (u8 *)arr1[i];
         k = func_0207a228(a, e, *(s32 *)(p + 0x38), (s8)pr[1], (s8)pr[0]);
-        func_020767a0(a, c, *(s32 *)(e + 0x10));
+        Battle_QueueUnitTileInteractions(a, c, *(s32 *)(e + 0x10));
         if (k != 0) func_0207a804(c, *(s32 *)(e + 0x10));
     }
     i++;
@@ -72,7 +72,7 @@ b4:
         *(s32 *)(e + 0x10) = arr2[i];
         e[0x1a] = (e[0x1a] & ~0xf) | 1;
         k = func_0207a228(a, e, *(s32 *)(p + 0x38), (s8)pr[1], (s8)pr[0]);
-        func_020767a0(a, c, *(s32 *)(e + 0x10));
+        Battle_QueueUnitTileInteractions(a, c, *(s32 *)(e + 0x10));
         if (k != 0) func_0207a804(c, arr2[i]);
     }
     i++;
@@ -80,6 +80,6 @@ c4:
     if (i < m) goto b4;
     Unit_GetProperty(*(s32 *)(p + 0x38), 1)[8] += (s8)pr[1];
     Unit_GetProperty(*(s32 *)(p + 0x38), 1)[9] += (s8)pr[0];
-    func_020767a0(a, c, *(s32 *)(p + 0x38));
-    return func_0207680c(b, a, c, d);
+    Battle_QueueUnitTileInteractions(a, c, *(s32 *)(p + 0x38));
+    return Battle_ProcessQueuedUnitTileInteractions(b, a, c, d);
 }
