@@ -12904,7 +12904,7 @@ src/main/EventScript_OpSetUnitTilePositionAndTurn.c:
     complete
     .text       start:0x0209dd8c end:0x0209ddf0
 
-src/main/func_0209f91c.c:
+src/main/EventScript_OpSetUnitAiProgramOverride.c:
     complete
     .text       start:0x0209f91c end:0x0209f984
 
