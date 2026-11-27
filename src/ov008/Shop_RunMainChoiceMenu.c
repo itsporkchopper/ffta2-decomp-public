@@ -12,7 +12,7 @@ extern u16 gShopMainChoiceMessageStorage[];
 extern void (*gShopMainChoiceCallbacks[])(S *s);
 
 extern void *Unit_ResolveSelector(u32 a);
-extern u32 func_020a48b0(void *object);
+extern u32 Unit_GetFaceTextureId(void *object);
 extern void EventScript_EnsureChoiceFaceTexture(u32 a, u32 b);
 extern u32 UiResource_AreLoadsComplete(void);
 extern u32 func_0210a5a8(void);
@@ -30,7 +30,7 @@ extern void Obj_SetCurrentById(u32 h);
 extern void Obj_RequestCloseById(u32 h);
 extern void Obj_DestroyById(u32 *h);
 extern void Sound_PlayMenuEffect(u32 a);
-extern void func_02088120(u32 a, u32 b);
+extern void Graphics_SetNextScreenFadeSuppressed(u32 a, u32 b);
 
 u32 Shop_RunMainChoiceMenu(S *s)
 {
@@ -47,7 +47,7 @@ u32 Shop_RunMainChoiceMenu(S *s)
     idx = 0;
     fl1 = idx;
     prev = 5;
-    EventScript_EnsureChoiceFaceTexture(func_020a48b0(Unit_ResolveSelector(0x1a)), 1);
+    EventScript_EnsureChoiceFaceTexture(Unit_GetFaceTextureId(Unit_ResolveSelector(0x1a)), 1);
 w0:
     if (UiResource_AreLoadsComplete() == 0) {
         s->cb(1);
@@ -168,7 +168,7 @@ done:
         s->cb(1);
     }
     if (SaveData_GetFlag(0x4c) == 1) {
-        func_02088120(2, 1);
+        Graphics_SetNextScreenFadeSuppressed(2, 1);
     }
     return 0;
 }

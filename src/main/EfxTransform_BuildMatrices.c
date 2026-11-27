@@ -20,8 +20,8 @@ typedef struct {
 extern void Mtx_BuildFromRotation(void *a, void *b, s32 c);
 extern void Vec3_AddTo(void *a, void *b);
 extern void Vec3_SubtractInPlace(void *a, void *b);
-extern void func_ov000_01ffe7a4(void *a, void *b, void *c);
-extern void func_ov000_01ffe528(void *a, void *b, void *c);
+extern void Mtx_BuildBasisFromXDirection(void *a, void *b, void *c);
+extern void Mtx_BuildBasisFromZDirection(void *a, void *b, void *c);
 extern void Mtx_SetCurrent(void *a);
 extern void Mtx_TransformPoint(void *a, void *b);
 extern void MTX_Concat44(void *a, void *b, void *c);
@@ -62,18 +62,18 @@ void EfxTransform_BuildMatrices(S *transform, void *pathPosition)
         switch (transform->resource->a0) {
         case 3:
         case 5:
-            func_ov000_01ffe7a4(&orientationMatrix, &v, (u8 *)transform + 0xd0);
+            Mtx_BuildBasisFromXDirection(&orientationMatrix, &v, (u8 *)transform + 0xd0);
             break;
         case 1:
         case 4:
             v.v[0] = -v.v[0];
             v.v[1] = -v.v[1];
             v.v[2] = -v.v[2];
-            func_ov000_01ffe7a4(&orientationMatrix, &v, (u8 *)transform + 0xd0);
+            Mtx_BuildBasisFromXDirection(&orientationMatrix, &v, (u8 *)transform + 0xd0);
             break;
         case 0:
         case 2:
-            func_ov000_01ffe528(&orientationMatrix, &v, (u8 *)transform + 0xd0);
+            Mtx_BuildBasisFromZDirection(&orientationMatrix, &v, (u8 *)transform + 0xd0);
             break;
         }
         MTX_Concat44(transform, &orientationMatrix, transform);

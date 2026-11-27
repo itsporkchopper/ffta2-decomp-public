@@ -89,8 +89,8 @@ extern s32 func_ov011_0213ff04(void *);
 extern void PartyMenu_UpdateTextPanel(PartyMenuTaskContextAccess *);
 extern void PartyMenu_ShowMessagePanel(PartyMenuTaskContextAccess *, s32);
 extern void func_0210a9d0(s32);
-extern void func_0210a9e0(s32, s32);
-extern void func_020e6328(s32);
+extern void UiWindow_ShowComparisonNumber(s32, s32);
+extern void UiWindow_GetOrCreateNumericWindowWithDefaults(s32);
 extern void UiTextPanel_SetGroupOffset(s32, s32, s32);
 extern void Graphics_RequestScreenFadeFromFlags(s32, s32, s32);
 extern void UiWindow_HideSharedMessageWindow(s32);
@@ -114,7 +114,7 @@ extern void HelpWindow_RequestClose(void);
 extern s32 MenuTransition_IsIdle(void);
 extern s32 ItemInfo_IsDetailTransitioning(void);
 extern void func_0208ac20(s32);
-extern s32 func_ov011_0213fe90(PartyMenuTaskContextAccess *, s32, s32, s32);
+extern s32 PartyMenu_PollSelectedUnitWindowSetup(PartyMenuTaskContextAccess *, s32, s32, s32);
 extern s32 UiTextPanel_GetStateById(s32);
 extern s32 HelpWindow_IsCreated(void);
 extern void PartyMenu_TeardownWindowSlots(PartyMenuTaskContextAccess *);
@@ -263,8 +263,8 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
         }
         if (func_0208ac10() == 5) {
             func_0210a9d0(0);
-            func_0210a9e0(0, -14);
-            func_020e6328(0);
+            UiWindow_ShowComparisonNumber(0, -14);
+            UiWindow_GetOrCreateNumericWindowWithDefaults(0);
             UiTextPanel_SetGroupOffset(0, 0, -32);
             PartyMenu_ShowMessagePanel(context, 0);
         }
@@ -419,10 +419,10 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
         task->state = 7;
         return;
     case 17:
-        task->state = func_ov011_0213fe90(context, task->state, 0xb, 1);
+        task->state = PartyMenu_PollSelectedUnitWindowSetup(context, task->state, 0xb, 1);
         return;
     case 21:
-        task->state = func_ov011_0213fe90(context, task->state, 0x10, 0);
+        task->state = PartyMenu_PollSelectedUnitWindowSetup(context, task->state, 0x10, 0);
         return;
     case 18:
         x = UiTextPanel_GetStateById(0x20);

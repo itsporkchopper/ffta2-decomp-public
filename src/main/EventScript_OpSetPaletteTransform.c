@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { s32 a; u8 b; u8 pad; u16 h; } L;
 extern void MI_CpuFill8(void *d, u32 v, u32 n);
-extern s32 func_02087060(L *l);
+extern s32 Graphics_ConfigureScenePaletteTransform(L *l);
 extern void Graphics_IsPaletteTransformComplete(void);
 extern void Graphics_ReleasePaletteTransformBuffers(void);
 s32 EventScript_OpSetPaletteTransform(u8 *self, u8 *p) {
@@ -15,7 +15,7 @@ s32 EventScript_OpSetPaletteTransform(u8 *self, u8 *p) {
         l.b = 0;
     }
     l.h = p[3];
-    if (func_02087060(&l) == 0) return 0x10;
+    if (Graphics_ConfigureScenePaletteTransform(&l) == 0) return 0x10;
     *(void **)(self + 0x1c) = (void *)Graphics_IsPaletteTransformComplete;
     if (p[2] != 0) *(void **)(self + 8) = (void *)Graphics_ReleasePaletteTransformBuffers;
     return 0x15;

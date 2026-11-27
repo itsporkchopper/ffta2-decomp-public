@@ -27,7 +27,7 @@ extern void FileEntry_StartRead(s32, s32, s32);
 extern s32 FileEntry_IsDone(s32);
 extern void FileEntry_Close(s32);
 extern O *ScriptVm_Create(s32, s32, void *);
-extern s32 func_0207b9b8(Q *);
+extern s32 Battle_CountActionUnitEntries(Q *);
 extern void ScriptVm_PrepareEntryCall(O *, const char *, s32, s32, s32);
 extern s32 ScriptVm_ResumeAfterDelay(O *);
 extern Node *List_Remove(Node *, Node *);
@@ -70,7 +70,7 @@ w2:
     }
     if (flag == 0 && st == 2) {
         q = self->f8;
-        ScriptVm_PrepareEntryCall(o, data_0211dee0, q->f38, q->b34, func_0207b9b8(q));
+        ScriptVm_PrepareEntryCall(o, data_0211dee0, q->f38, q->b34, Battle_CountActionUnitEntries(q));
     }
     st = ScriptVm_ResumeAfterDelay(o);
     if (st != 0) {

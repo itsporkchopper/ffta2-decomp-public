@@ -21,7 +21,7 @@ typedef struct {
 
 extern void MI_CpuFill8(void *, s32, s32);
 extern void Msg_CopyRecord(s32, void *);
-extern s32 func_02085774(s32);
+extern s32 Msg_ContainsChoiceControl(s32);
 extern s32 Obj_CreateMessageWindow(void *, void *);
 extern void Obj_RequestOpenById(s32);
 
@@ -32,7 +32,7 @@ s32 PartyMenu_CreateMessageWindow(s32 messageId, s32 *hasControl7Out, u32 f, u32
     MI_CpuFill8(messageRecord, 0, 0x10);
     Msg_CopyRecord(messageId, messageRecord);
     if (hasControl7Out != 0) {
-        *hasControl7Out = func_02085774(messageId) != 0;
+        *hasControl7Out = Msg_ContainsChoiceControl(messageId) != 0;
     }
     MI_CpuFill8(&request, 0, 0x24);
     request.w1c = 1;

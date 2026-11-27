@@ -64,7 +64,7 @@ extern void MsgGroup_Unload(s32 a);
 extern void Sound_PlayMenuEffect(s32 a);
 extern void UiWindow_AdvanceCurrentTextRequest(void);
 extern void UiTextPanel_HideById(s32 a);
-extern void func_020e086c(u32 a);
+extern void UiWindow_SetCurrentTextRequestEnabled(u32 a);
 extern void HelpWindow_RequestClose(void);
 extern void UiWindow_RequestDefaultNumericWindowClose(void);
 extern u32 Unit_GetProperty(u32 a, u32 b);
@@ -103,7 +103,7 @@ s32 func_020bf140(S *s)
         UiWindow_RequestDefaultNumericWindowClose();
         UiTextPanel_HideById(0x10);
         UiTextPanel_HideById(0x20);
-        func_020e086c(data_02131100);
+        UiWindow_SetCurrentTextRequestEnabled(data_02131100);
         HelpWindow_RequestClose();
         return 1;
     case 1:

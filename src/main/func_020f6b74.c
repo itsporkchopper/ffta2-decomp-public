@@ -1,6 +1,6 @@
 #include "types.h"
 extern void *UiObj_Create(s32, s32, void *, void *);
-extern s32 func_020f68b4();
+extern s32 MenuWidget_HandleTimedMessageHostMessage();
 void *func_020f6b74(u8 a, u32 b)
 {
     struct { u32 pad; void *p; u32 pad2; } t;
@@ -8,5 +8,5 @@ void *func_020f6b74(u8 a, u32 b)
     s.a = a;
     s.b = b;
     t.p = &s;
-    return UiObj_Create(0, 0xa0, func_020f68b4, &t);
+    return UiObj_Create(0, 0xa0, MenuWidget_HandleTimedMessageHostMessage, &t);
 }

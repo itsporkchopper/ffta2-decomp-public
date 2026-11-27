@@ -32,7 +32,7 @@ typedef struct G {
 } G;
 
 extern G *gWorldMap;
-extern void func_020d0f0c(s32, s32);
+extern void EfxCommon_StartCachedInstanceSequenceFromByteId(s32, s32);
 extern void func_020d0f1c(s32, s32);
 extern void MTX_Identity43_(void *);
 extern void MTX_TransApply43(void *, void *, s32, s32, s32);
@@ -62,7 +62,7 @@ void WorldMap_UpdateEffectTransformsAndTextPosition(void)
     if (worldMap == 0) return;
     if (worldMap->f2d8 != worldMap->f2dc) {
         worldMap->f2dc = worldMap->f2d8;
-        func_020d0f0c(gWorldMap->f1c0->f10, gWorldMap->f2d8);
+        EfxCommon_StartCachedInstanceSequenceFromByteId(gWorldMap->f1c0->f10, gWorldMap->f2d8);
     }
     slotIndex = 0;
     goto cond;

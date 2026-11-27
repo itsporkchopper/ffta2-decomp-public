@@ -5,7 +5,7 @@ extern void UnitActor_QueueAnimationByUnit(u32 a, u32 b, u32 c, u32 d, u32 e);
 extern u8 *Battle_GetContext(void);
 extern s32 UnitActor_IsQueueEmptyByUnit(u8 *p, u32 a);
 extern u32 Unit_GetProperty(u32 a, u32 b);
-extern u32 func_02021c9c(u32 a);
+extern u32 EfxCommon_CreateSingleTargetInstance(u32 a);
 extern s32 Efx_IsHandleFinished(u32 a);
 void func_02049578(u32 a, O *o)
 {
@@ -15,7 +15,7 @@ void func_02049578(u32 a, O *o)
 l1: o->f(1);
 c1: if (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x9db8, a) == 0) goto l1;
     o->f(0x10);
-    h = func_02021c9c((u8)Unit_GetProperty(a, 2));
+    h = EfxCommon_CreateSingleTargetInstance((u8)Unit_GetProperty(a, 2));
     UnitActor_QueueAnimationByUnit(a, 3, Unit_GetDirection(a), 0, 0);
     goto c2;
 l2: o->f(1);

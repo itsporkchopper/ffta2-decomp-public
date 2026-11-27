@@ -23,7 +23,7 @@ extern void UiResource_FreeLoadedData(u32);
 extern void MsgGroup_Unload(s32);
 extern void UiTextPanel_SetGroupOffset(s32, s32, s32);
 extern void Overlay_UnloadCurrent(void);
-extern void func_02088120(s32, s32);
+extern void Graphics_SetNextScreenFadeSuppressed(s32, s32);
 extern u8 *func_020cb288(u32);
 extern void func_020f86dc(void);
 extern void EventScript_StartQueuedModeScript(s32);
@@ -97,7 +97,7 @@ void func_020f87d0(u32 *self)
             MsgGroup_Unload(0x11);
             UiTextPanel_SetGroupOffset(2, 0, 0);
             Overlay_UnloadCurrent();
-            func_02088120(2, 1);
+            Graphics_SetNextScreenFadeSuppressed(2, 1);
             r5 = 1;
             self[2] = 10;
             break;

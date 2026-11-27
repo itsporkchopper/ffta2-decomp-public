@@ -24,7 +24,7 @@ typedef struct {
 } S;
 
 extern s32 EfxElement_InitializeCommonState(void);
-extern void func_02040f7c(S *s);
+extern void EfxElement_UpdateOamSpriteCurves(S *s);
 extern s32 DualScreen3D_IsEnabled(void);
 extern void Graphics_SetHBlankEffectsEnabled(s32 a);
 
@@ -41,7 +41,7 @@ s32 EfxElement_InitializeOamSprites(S *s)
     s->f208 = p->f158->f14 + (p->f152 - 1) * 8;
     s->f210 = 0;
     s->f214 = 0;
-    func_02040f7c(s);
+    EfxElement_UpdateOamSpriteCurves(s);
     if (DualScreen3D_IsEnabled() != 0) {
         Graphics_SetHBlankEffectsEnabled(1);
     }

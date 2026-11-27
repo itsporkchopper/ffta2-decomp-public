@@ -21,7 +21,7 @@ extern s32 func_02091f4c(s32 a);
 extern s32 func_020d3b40(void);
 extern void EventScript_RequestQueueStart(void);
 extern s32 EventScript_IsQueueActive(void);
-extern void func_020cab04(u32 *a, u32 b);
+extern void WorldMap_RunScreenFade(u32 *a, u32 b);
 extern void func_020caa84(u32 *a, u32 b);
 extern void WorldMap_PlayFlaggedMusicAndEffect(u32 *a);
 extern s32 func_02100c54(void);
@@ -78,7 +78,7 @@ u32 WorldMap_ProcessPendingActions(u32 *context, s32 querySelector, s32 queryRes
         if (sceneSelector != 9) goto other;
         EventScript_RequestQueueStart();
         do { ((void (*)(u32))context[3])(1); } while (EventScript_IsQueueActive() != 0);
-        func_020cab04(context, 1);
+        WorldMap_RunScreenFade(context, 1);
         func_020caa84(context, 9);
         goto after;
 four:
@@ -91,7 +91,7 @@ four:
         }
 other:
         WorldMap_PlayFlaggedMusicAndEffect(context);
-        func_020cab04(context, 1);
+        WorldMap_RunScreenFade(context, 1);
         if (sceneSelector != 3) SaveData_SetFlag(0x7c2, 1);
         func_020caa84(context, sceneSelector);
 after:

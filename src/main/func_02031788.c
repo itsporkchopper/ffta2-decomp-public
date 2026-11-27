@@ -6,7 +6,7 @@ extern void Vec3_SubtractInPlace(V4 *a, V4 *b);
 extern s32 Vec3_CalculateMagnitude(V4 *a);
 extern void Mtx_SetCurrent(void *a);
 extern void Mtx_TransformPoint(V4 *a, V4 *b);
-extern void func_ov000_01ffe66c(M44 *out, V4 *a, V4 *b);
+extern void Mtx_BuildBasisFromYDirection(M44 *out, V4 *a, V4 *b);
 M44 func_02031788(O *o, V4 *b, V4 *a)
 {
     V4 t;
@@ -26,6 +26,6 @@ M44 func_02031788(O *o, V4 *b, V4 *a)
         Mtx_SetCurrent(o->p4 + 0x2c);
         Mtx_TransformPoint(&o->v120, &o->v120);
     }
-    func_ov000_01ffe66c(&m, &o->v110, &o->v120);
+    Mtx_BuildBasisFromYDirection(&m, &o->v110, &o->v120);
     return m;
 }

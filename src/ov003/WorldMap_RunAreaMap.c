@@ -80,7 +80,7 @@ extern s32 func_02091f4c(s32);
 extern s32 func_02100c54(void);
 extern void WorldMap_SetMenuButtonVisible(s32);
 extern u32 WorldMap_HideMenuButtonOnAuctionPhaseMismatch(void);
-extern void func_020cab04(Self *, s32);
+extern void WorldMap_RunScreenFade(Self *, s32);
 extern void WorldMap_ProcessPendingActions(Self *, s32, s32);
 extern void WorldMap_UpdateAuctionState(Self *);
 extern s32 WorldMap_HasPendingNodeStateEffects(void);
@@ -189,7 +189,7 @@ c1:
     }
     WorldMap_HideMenuButtonOnAuctionPhaseMismatch();
     if (a1 == 0 && gWorldMapMainMenuResumeState == 0 && data_0213143d == 0) {
-        func_020cab04(self, 0);
+        WorldMap_RunScreenFade(self, 0);
     }
     sv = gWorldMap->f1c0;
     gWorldMap->f1c0 = gWorldMap->f1c4;

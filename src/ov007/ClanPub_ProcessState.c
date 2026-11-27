@@ -57,7 +57,7 @@ extern void UiWindow_DestroyRequest(u32 a);
 extern void ClanPub_ApplyEntryEvaluationResults(ClanPubStateAccess *a);
 extern u32 MenuWidget_DestroyIfClosed(u32 a);
 extern BOOL ResourceLoad_PollEntryDataPairLoads(void);
-extern BOOL func_02047768(void);
+extern BOOL UnitSelection_IsIdle(void);
 extern void MenuWidget_SetListHitTestEnabled(u32 a, u32 b);
 extern u32 MenuWidget_CreateMessageRequestHost(u32 a);
 extern BOOL func_02089508(void);
@@ -224,7 +224,7 @@ u32 ClanPub_ProcessState(ClanPubStateAccess *window)
                 window->delayCounter--;
                 goto end12;
             }
-            if (func_02047768() == 0) {
+            if (UnitSelection_IsIdle() == 0) {
                 goto end12;
             }
 set7:

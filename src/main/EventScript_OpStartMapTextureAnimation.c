@@ -7,7 +7,7 @@ typedef struct {
     u32 pad1 : 1;
     u32 f20 : 1;
 } W;
-extern void func_02090914(u32 a, u32 b);
+extern void Map_SetTextureAnimationLoopEnabled(u32 a, u32 b);
 extern void func_020906c4(u32 a, s32 b, s32 c);
 extern W *Map_GetSavedAnimationStateByIndex(u32 a);
 extern s32 Map_IsTextureAnimationLooping(u32 a);
@@ -17,7 +17,7 @@ s32 EventScript_OpStartMapTextureAnimation(u8 *self, u8 *p) {
     s32 b = (s8)p[3];
     s32 c = (s8)p[4];
     W *w;
-    func_02090914(id, p[5] != 0);
+    Map_SetTextureAnimationLoopEnabled(id, p[5] != 0);
     func_020906c4(id, b, c);
     w = Map_GetSavedAnimationStateByIndex(id);
     w->f18 = (p[5] != 0);

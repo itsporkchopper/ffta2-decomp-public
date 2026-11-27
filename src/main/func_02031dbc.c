@@ -64,8 +64,8 @@ extern s32 MTX_Inverse33(void *, void *);
 extern void VEC_Subtract(void *, void *, void *);
 extern void VEC_Add(void *, void *, void *);
 extern void MTX_MultVec33(void *, void *, void *);
-extern void func_ov000_01ffbbf8(void *, void *, void *, s32, s32, u32, void *, u32);
-extern void func_ov000_01ffbfac(void *, void *, void *, s32, s32, u32, void *, u32, void *, u32);
+extern void Graphics_QueueOrthographicTexturedQuad(void *, void *, void *, s32, s32, u32, void *, u32);
+extern void Graphics_QueueOrthographicTexturedQuadWithRectExclusions(void *, void *, void *, s32, s32, u32, void *, u32, void *, u32);
 
 static inline s16 SinIdx(s32 i) { return data_02114774[i * 2]; }
 static inline s16 CosIdx(s32 i) { return data_02114774[i * 2 + 1]; }
@@ -414,9 +414,9 @@ after:
         if (j < 4) goto b5;
     }
     if (flag == 0) {
-        func_ov000_01ffbbf8(&l.t168, &l.m144, &l.p138, 0x1000, 0x1000, col24, l.t108, b20);
+        Graphics_QueueOrthographicTexturedQuad(&l.t168, &l.m144, &l.p138, 0x1000, 0x1000, col24, l.t108, b20);
     } else {
-        func_ov000_01ffbfac(&l.t168, &l.m144, &l.p138, 0x1000, 0x1000, col24, l.t108, b20, q, n28);
+        Graphics_QueueOrthographicTexturedQuadWithRectExclusions(&l.t168, &l.m144, &l.p138, 0x1000, 0x1000, col24, l.t108, b20, q, n28);
     }
 next:
     i++;

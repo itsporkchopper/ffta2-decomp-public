@@ -14,7 +14,7 @@ typedef struct { u8 p0[6]; u8 f6; u8 p1[0x12 - 7 - 0]; u16 f12; } H;
 extern G gObjManager;
 extern const u8 data_0211c3c0[];
 extern u8 *UiTexture_FindByName(const u8 *a);
-extern s32 func_02053f8c(void);
+extern s32 Obj_GetWindowPaletteIndex(void);
 extern s32 UiTexture_GetPaletteAddress(u8 *h, s32 a);
 extern u16 *UiTexture_GetRect(u8 *h, s32 a);
 u8 *Obj_GetChoiceIndicatorDrawInfo(void)
@@ -28,7 +28,7 @@ u8 *Obj_GetChoiceIndicatorDrawInfo(void)
     s32 w;
     s32 hh;
     h = UiTexture_FindByName(data_0211c3c0);
-    a = func_02053f8c();
+    a = Obj_GetWindowPaletteIndex();
     b = *(u16 *)(h + 0x12);
     gObjManager.list->f1c = a * b + UiTexture_GetPaletteAddress(h, 0);
     if (gObjManager.list->f60 == 0) {

@@ -132,7 +132,7 @@ extern void WorldMap_SetNodeInfoPanelVisible(s32);
 extern void WorldMap_SetAreaInfoPanelVisible(s32);
 extern WorldMapEffectSlotAccess *WorldMap_AllocateEffectSlot(void);
 extern s32 func_020d0f00(s32, void *, void *);
-extern void func_020d0f0c(s32, s32);
+extern void EfxCommon_StartCachedInstanceSequenceFromByteId(s32, s32);
 extern void WorldMap_SetMenuButtonVisible(s32);
 extern u32 func_02100c70(void);
 extern s32 EventAudio_LoadMidi(s32);
@@ -347,7 +347,7 @@ void WorldMap_Init(TaskCallbackAccess *self)
     effectSlot->positionY = 0;
     effectSlot->depth = 0x15bf0;
     effectSlot->effectHandle = func_020d0f00(4, effectSlot->transformMatrix, effectSlot->f4c);
-    func_020d0f0c(effectSlot->effectHandle, 1);
+    EfxCommon_StartCachedInstanceSequenceFromByteId(effectSlot->effectHandle, 1);
     effectSlot = WorldMap_AllocateEffectSlot();
     gWorldMap->markerEffectSlot = effectSlot;
     effectSlot->scale = 0x1000;
@@ -357,16 +357,16 @@ void WorldMap_Init(TaskCallbackAccess *self)
     if (shipLineFile != 0) {
         effectSlot->depth = 0x15bf0;
         effectSlot->effectHandle = func_020d0f00(0x10, effectSlot->transformMatrix, effectSlot->f4c);
-        func_020d0f0c(effectSlot->effectHandle, 1);
+        EfxCommon_StartCachedInstanceSequenceFromByteId(effectSlot->effectHandle, 1);
         if (gWorldMap->cursorAreaId == 9) effectSlot->horizontalScaleMultiplier = -1; else effectSlot->horizontalScaleMultiplier = 1;
         WorldMap_SetMenuButtonVisible(0);
     } else {
         effectSlot->depth = 0x3adf8;
         effectSlot->effectHandle = func_020d0f00(1, effectSlot->transformMatrix, effectSlot->f4c);
-        func_020d0f0c(effectSlot->effectHandle, 1);
+        EfxCommon_StartCachedInstanceSequenceFromByteId(effectSlot->effectHandle, 1);
         gWorldMap->f2d8 = 1;
         gWorldMap->f2dc = gWorldMap->f2d8;
-        func_020d0f0c(effectSlot->effectHandle, gWorldMap->f2d8);
+        EfxCommon_StartCachedInstanceSequenceFromByteId(effectSlot->effectHandle, gWorldMap->f2d8);
     }
     if ((func_02100c70() & 1) == 0) {
         gWorldMap->f8470 = EventAudio_LoadMidi(0x26);

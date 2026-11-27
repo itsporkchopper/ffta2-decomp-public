@@ -1,6 +1,6 @@
 #include "types.h"
-extern void func_02090588();
+extern void Map_SetTileHighlightCode();
 void func_02090630(s32 a, s32 b)
 {
-    func_02090588(a, b, 0);
+    Map_SetTileHighlightCode(a, b, 0);
 }

@@ -1,8 +1,8 @@
 #pragma opt_lifetimes off
 #include "types.h"
 extern u32 *Obj_GetChoiceIndicatorDrawInfo(void);
-extern void func_0204cdb4(s32 h, s32 c);
-extern void func_0204ccb4(s32 h, s32 c);
+extern void TextObject_SetColorById(s32 h, s32 c);
+extern void TextObject_SetAllGlyphPaletteOffsetsById(s32 h, s32 c);
 extern s32 TextObject_GetYById(s32 h);
 extern s32 TextObject_GetXById(s32 h);
 
@@ -30,12 +30,12 @@ void Obj_DrawChoiceIndicators(u8 *o, u32 a)
 b1:
     {
         if (((F *)(o + 0x10))[i].b == 1) {
-            func_0204cdb4(((s16 *)(o + 8))[i], 0x4210);
-            func_0204ccb4(((s16 *)(o + 8))[i], 0);
+            TextObject_SetColorById(((s16 *)(o + 8))[i], 0x4210);
+            TextObject_SetAllGlyphPaletteOffsetsById(((s16 *)(o + 8))[i], 0);
         } else {
-            func_0204cdb4(((s16 *)(o + 8))[i], 0x7fff);
-            if (i == o[2]) func_0204ccb4(((s16 *)(o + 8))[i], 9);
-            else func_0204ccb4(((s16 *)(o + 8))[i], 0);
+            TextObject_SetColorById(((s16 *)(o + 8))[i], 0x7fff);
+            if (i == o[2]) TextObject_SetAllGlyphPaletteOffsetsById(((s16 *)(o + 8))[i], 9);
+            else TextObject_SetAllGlyphPaletteOffsetsById(((s16 *)(o + 8))[i], 0);
         }
     }
     i++;

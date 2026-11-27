@@ -4,7 +4,7 @@ typedef struct V { s32 x, y, z, w; } V;
 typedef struct M { s32 m[16]; } M;
 extern s16 data_02114774[];
 extern void Vec3_SubtractInPlace(void *a, void *b);
-extern void func_ov000_01ffe7a4(void *a, void *b, void *c);
+extern void Mtx_BuildBasisFromXDirection(void *a, void *b, void *c);
 extern s32 Curve_EvaluateChannel(void *a, void *b);
 extern void Vec3_MultiplyFx32InPlace(void *a, s32 b);
 extern void Vec3_AddTo(void *a, void *b);
@@ -24,7 +24,7 @@ void EfxTransform_EvaluatePathControlPointWithAngle(u8 *controlPointCurves, void
     v50.x = 0;
     v50.z = 0;
     v50.y = 0x1000;
-    func_ov000_01ffe7a4(&basisMatrix, &v40, &v50);
+    Mtx_BuildBasisFromXDirection(&basisMatrix, &v40, &v50);
     axisWeight = Curve_EvaluateChannel(controlPointCurves, curvePosition);
     Vec3_MultiplyFx32InPlace(&v40, axisWeight);
     Vec3_AddTo(&v40, startPoint);

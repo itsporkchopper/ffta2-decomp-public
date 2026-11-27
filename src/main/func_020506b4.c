@@ -11,10 +11,10 @@ typedef struct O {
     u32 pad_b : 1;
     u32 g1 : 1;
 } O;
-extern void func_0204d770(O *o, void *sub, s32 a, s32 b, s32 c, s32 d);
+extern void Obj_BuildWindowTextPage(O *o, void *sub, s32 a, s32 b, s32 c, s32 d);
 
 void func_020506b4(O *o)
 {
     s32 d = o->f280;
-    func_0204d770(o, o->sub, d, o->h278 - (d - o->f27c), 0, o->g1);
+    Obj_BuildWindowTextPage(o, o->sub, d, o->h278 - (d - o->f27c), 0, o->g1);
 }

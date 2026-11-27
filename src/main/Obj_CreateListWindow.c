@@ -80,7 +80,7 @@ extern void func_02055088(O *o, A *a, u8 *b, s32 c);
 extern void func_020552a8(O *o, A *a);
 extern void func_02054fa8(O *o, s32 i);
 extern void func_02055018(O *o, s32 i);
-extern s32 func_02053f8c(void);
+extern s32 Obj_GetWindowPaletteIndex(void);
 extern s32 UiTexture_GetPaletteAddress(R *r, s32 v);
 extern void Obj_SetUpdateEnabled(O *o, s32 v);
 extern void Obj_SetDrawEnabled(O *o, s32 v);
@@ -325,7 +325,7 @@ cj:
     o->f188 = r->b11;
     o->f18c = r->f38;
     {
-        s32 k = func_02053f8c();
+        s32 k = Obj_GetWindowPaletteIndex();
         s32 w = r->h12;
         o->f190 = k * w + UiTexture_GetPaletteAddress(r, 0);
     }

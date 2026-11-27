@@ -21,7 +21,7 @@ typedef struct {
 extern G *gMapControl;
 extern void MI_CpuFill8(void *, s32, s32);
 extern void MapView_SetPosition(G *, s32, s32);
-extern void func_020d7014(void *);
+extern void Color_ResetRgbaToWhite(void *);
 void Map_ResetViewAndRenderState(void)
 {
     if (gMapControl == 0) return;
@@ -29,7 +29,7 @@ void Map_ResetViewAndRenderState(void)
     MapView_SetPosition(gMapControl, 0x180, 0xb0);
     gMapControl->f30 = 0x1000;
     gMapControl->fcc = 0;
-    func_020d7014((u8 *)gMapControl + 0xd0);
+    Color_ResetRgbaToWhite((u8 *)gMapControl + 0xd0);
     gMapControl->fd4 = 0;
     gMapControl->fdc = 0x2a000;
     gMapControl->he0 = 0x2e00;

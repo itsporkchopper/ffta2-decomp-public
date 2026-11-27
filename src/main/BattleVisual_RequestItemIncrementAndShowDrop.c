@@ -9,7 +9,7 @@ extern s32 DropItemRenderer_SpawnBounceAtTile(void *, s32, s32);
 extern s32 DropItemRenderer_HasInstances(void *);
 extern void DropItemRenderer_Destroy(void *);
 extern void MI_CpuFill8(void *, u32, u32);
-extern void func_02049724(void *, Vt *);
+extern void BattleVisual_RunMessageAndUnitSummaryList(void *, Vt *);
 void BattleVisual_RequestItemIncrementAndShowDrop(u16 a, s32 b, s32 c, Vt *vt)
 {
     W w;
@@ -34,5 +34,5 @@ c3:
     MI_CpuFill8(&w.t, 0, 0x20);
     w.t.h10 = a;
     w.t.b1c = 0;
-    func_02049724(&w.t, vt);
+    BattleVisual_RunMessageAndUnitSummaryList(&w.t, vt);
 }

@@ -10,7 +10,7 @@ extern void func_020894f8(s32 a);
 extern void Battle_StartWorkerPauseTask(void);
 extern void EfxPool_RequestSharedResourceCleanup(void);
 extern BOOL EventMessage_IsSegmentedTextPanelTaskAbsent(void);
-extern s32 func_0206fa20(void);
+extern s32 Battle_IsWorkerPauseTaskAbsent(void);
 extern s32 EfxPool_PollSharedResourceCleanup(void);
 extern void EventScript_FinalizeTaskContext(R *r);
 extern void Task_Kill(R *r);
@@ -48,7 +48,7 @@ void func_0209c73c(R *r)
         return;
     case 3:
         if (EventMessage_IsSegmentedTextPanelTaskAbsent() == 0) return;
-        if (func_0206fa20() == 0) return;
+        if (Battle_IsWorkerPauseTaskAbsent() == 0) return;
         if (EfxPool_PollSharedResourceCleanup() == 0) return;
         func_020894f8(0);
         o->st = 4;

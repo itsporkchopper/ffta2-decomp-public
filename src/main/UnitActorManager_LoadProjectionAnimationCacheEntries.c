@@ -16,7 +16,7 @@ typedef struct {
 } W;
 
 extern const u16 data_02119c70[];
-extern u32 func_020582bc(u32, u32);
+extern u32 UnitActorManager_ResolveProjectionAnimationId(u32, u32);
 extern N *List_FindByKey(N *, u32);
 extern N *UnitActorManager_AcquireAnimationCacheEntry(W *, N *);
 extern I *SpriteAnim_Create(u32, u32, u32, u32, u32);
@@ -41,7 +41,7 @@ BOOL UnitActorManager_LoadProjectionAnimationCacheEntries(W *w, u32 msg, u32 a2,
     i = 0;
     goto cond;
 body:
-    r6 = func_020582bc((u16)a2, i);
+    r6 = UnitActorManager_ResolveProjectionAnimationId((u16)a2, i);
     buf[i] = List_FindByKey(w->f5b4[i], r6 | (tab[i] << 16));
     if (buf[i] == 0) {
         ok = 0;

@@ -22,10 +22,10 @@ extern u32 UnitActor_FindByUnit(void *a, u32 b);
 extern u32 Unit_GetProperty(u32 a, u32 b);
 extern void BattleVisual_PresentUnitActionStep(ArrowCurveVisualStateAccess *o, u32 id, u32 a, u32 b);
 extern void UnitActor_QueueAnimationByUnit(u32 id, u32 a, u32 b, u32 c, u32 d);
-extern void func_02021c9c(u32 v);
+extern void EfxCommon_CreateSingleTargetInstance(u32 v);
 extern u8 *Battle_GetContext(void);
 extern s32 UnitActor_IsQueueEmptyByUnit(void *a, u32 b);
-extern u32 func_0205913c(void *a, u32 b);
+extern u32 UnitActor_CollectFirstLayerAnimationEvents(void *a, u32 b);
 extern s32 Array_ContainsS16(void *a, u32 b, u32 c);
 extern ItemEffectSoundAccess *BattleVisual_FindItemEffectResourceEntry(u32 a, u8 *b);
 extern void Sound_PlayBattleEffect(u32 v);
@@ -109,13 +109,13 @@ cond:
             }
             UnitActor_QueueAnimationByUnit(*(u32 *)((u8 *)unitLink + 0x10), unitLink->animationId, unitLink->b1b, 0, 0);
             Battle_ClearArrowCardInstances();
-            func_02021c9c(Unit_GetProperty(*(u32 *)((u8 *)unitLink + 0x10), 2) & 0xff);
+            EfxCommon_CreateSingleTargetInstance(Unit_GetProperty(*(u32 *)((u8 *)unitLink + 0x10), 2) & 0xff);
             do {
                 task->yield(1);
             } while (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, *(u32 *)((u8 *)unitLink + 0x10)) == 0);
             {
                 for (;;) {
-                    if (Array_ContainsS16(buf, func_0205913c(buf, actor), 0) != 0) {
+                    if (Array_ContainsS16(buf, UnitActor_CollectFirstLayerAnimationEvents(buf, actor), 0) != 0) {
                         ItemEffectSoundAccess *v = BattleVisual_FindItemEffectResourceEntry(visualState->actionContext->itemId, visualState->preparedResources + 0xc);
                         if (visualState->actionContext->h12_3 == 0 && v != 0) Sound_PlayBattleEffect(v->soundId);
                         UnitActor_QueueAnimationWaitByUnit(*(u32 *)((u8 *)unitLink + 0x10));

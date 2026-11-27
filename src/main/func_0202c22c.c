@@ -4,7 +4,7 @@ extern void Curve_EvaluateVector(void *out, void *in, s32 s);
 extern s32 Curve_EvaluateChannel(void *in, s32 s);
 extern void Vec3_AddTo(void *a, void *b);
 extern void Mtx_BuildFromRotation(void *a, void *b, s32 c);
-extern void func_ov000_01ffe7a4(void *a, void *b, void *c);
+extern void Mtx_BuildBasisFromXDirection(void *a, void *b, void *c);
 extern void Vec3_NormalizeWithZeroW(void *a);
 extern void Mtx_SetCurrent(void *a);
 extern void Mtx_TransformPoint(void *a, void *b);
@@ -53,12 +53,12 @@ void func_0202c22c(u8 *o, s32 a)
     }
     Mtx_BuildFromRotation(&w.va0, &w.b50, q->f251);
     if (q->f264_d != 1 && q->f264_d != 2 && q->f264_d == 3) {
-        func_ov000_01ffe7a4(&w.b10, o + 0x11c, o + 0x12c);
+        Mtx_BuildBasisFromXDirection(&w.b10, o + 0x11c, o + 0x12c);
         MTX_Concat44(&w.b50, &w.b10, &w.b50);
     }
     if (q->f264_b != 0 && q->f264_b != 1 && q->f264_b == 2) {
         Vec3_NormalizeWithZeroW(o + 0x11c);
-        func_ov000_01ffe7a4(&w.b10, o + 0x11c, o + 0x12c);
+        Mtx_BuildBasisFromXDirection(&w.b10, o + 0x11c, o + 0x12c);
         Mtx_BuildFromRotation(&w.va0, &w.b50, (*(Q **)(o + 0xec))->f251);
         MTX_Concat44(&w.b50, &w.b10, &w.b50);
     }

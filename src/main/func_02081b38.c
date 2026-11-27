@@ -20,7 +20,7 @@ extern void func_02098bf8(void *);
 extern void MenuGraphics_RefreshUnitResourceAndStatusIcons(void *);
 extern s32 func_020adbe4(void);
 extern void func_020ad95c(void *, s32);
-extern s32 func_020ad9e4(void);
+extern s32 MenuGraphics_PollUnitResourceReadsComplete(void);
 extern void UnitSelection_WaitUntilIdle(T *);
 extern void Battle_BuildUnitOrder(void *, s32, s32, s32, void *, s32, s32);
 extern void func_020ad2dc(void *, s32, s32);
@@ -94,7 +94,7 @@ jc1:
         func_020ad95c((u8 *)s + 0x2400 + 0x1c8, 0x18);
         do {
             t->f0c(1);
-        } while (func_020ad9e4() == 0);
+        } while (MenuGraphics_PollUnitResourceReadsComplete() == 0);
     }
     UnitSelection_WaitUntilIdle(t);
     Battle_BuildUnitOrder((u8 *)s + 0x2400 + 0x1c8, 0, 0x18, 0, p, i, *(u16 *)((u8 *)s + 0x2600 + 0xae));

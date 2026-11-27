@@ -9,7 +9,7 @@ extern s32 SaveMenu_RunSceneSaveSequence(void *);
 extern Q *func_020bcb88(void);
 extern s32 func_02089d88(void *);
 extern s32 func_02089dac(void *);
-extern void func_02112d28(void *);
+extern void System_RunOptionsMenu(void *);
 extern void func_02089e6c(void *);
 
 void func_0208a1c0(void *a)
@@ -42,7 +42,7 @@ body:
         }
         break;
     case 3:
-        func_02112d28(a);
+        System_RunOptionsMenu(a);
         break;
     case 4:
         func_02089e6c(a);

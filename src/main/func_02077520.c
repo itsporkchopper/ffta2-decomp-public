@@ -48,7 +48,7 @@ extern void func_020bd2fc(s32);
 extern s32 func_02046b68(void *, u32, s32, s32, s32);
 extern s32 func_02045f50(void *, u32, u32, u32, u32, s32, s32, s32, s32);
 extern u32 func_0207b988(u32, E *);
-extern s32 func_0207b9b8(u32);
+extern s32 Battle_CountActionUnitEntries(u32);
 extern u8 *Mem_AllocHeap5(s32);
 extern Item *Battle_GetActionUnitEntryByIndex(u32, s32);
 extern s32 func_02047068(u16);
@@ -108,7 +108,7 @@ extern void func_0205c904(u32, u32, u32, u32, u8 *, u8 *);
 extern void func_020767a0(u8 *, void *, u32);
 extern R *func_02077200(Rs *, u32, u8 *, A *, E *, u8, u8, u8, u8, s32, s32, void *);
 extern s32 func_020760ac(R *);
-extern s32 func_02076bb8(u8 *, u8, u8, u32, u32, u32, R *, void *, s32, u32, s32, s32, void *);
+extern s32 Battle_TryDisplaceUnitAndApplyHeightChangeEffects(u8 *, u8, u8, u32, u32, u32, R *, void *, s32, u32, s32, s32, void *);
 extern void func_020766e8(u32, s32, s32, s32, s32, s32, s32, void *);
 extern s32 func_02048da8(u16);
 extern s32 func_02072d30(u16);
@@ -272,7 +272,7 @@ u32 func_02077520(u32 p0, u8 *g0, A *d0, u32 a3, u8 p4, u8 p5, u16 p6, s32 p7, v
     id = (u16)e->a.fc;
     scc = AbilityData_GetRecord(id);
     if ((d->kind == 4 && func_0207b988(p0, e) != 0) || d->b10) {
-        sbc = func_0207b9b8(func_0207b988(p0, e));
+        sbc = Battle_CountActionUnitEntries(func_0207b988(p0, e));
         sac = 1;
     } else if (d->kind != 0 && d->kind != 0xc) {
         sbc = func_02046b68(0, e->f38, p4, p5, d->kind);
@@ -656,7 +656,7 @@ l78744:
         if (p13 != 0) e->f35 = 8; else e->f35 = 1;
     }
     if (d->b2 == 0 && s60 == 0 && (p7 == 0 || d->b9) && s80 != 0 && func_020760ac(r) != 0) {
-        s70 |= func_02076bb8(g, p4, p5, (u16)d->fc, e->f38, r6, r, p8, p7, e->f34, p13, p9, wk308);
+        s70 |= Battle_TryDisplaceUnitAndApplyHeightChangeEffects(g, p4, p5, (u16)d->fc, e->f38, r6, r, p8, p7, e->f34, p13, p9, wk308);
     }
     if (s60 == 0) {
         x7c = (u8)Unit_GetBattleSlotProperty(r6, 0x2e);
@@ -797,7 +797,7 @@ l7926c:
                 Dir_GetDelta(e->f34, &q.q137, &q.q136);
                 q.q137 *= -1;
                 q.q136 *= -1;
-                s70 |= func_02076bb8(g, x7c, y78, 0x31f, r6, e->f38, r, p8, p7, Dir_FromDelta(q.q137, q.q136), 0, 1, wk308);
+                s70 |= Battle_TryDisplaceUnitAndApplyHeightChangeEffects(g, x7c, y78, 0x31f, r6, e->f38, r, p8, p7, Dir_FromDelta(q.q137, q.q136), 0, 1, wk308);
             }
             if (func_020621f8(e->f38) != 0 || Unit_TestFlagSafe(e->f38, 2) != 0) {
                 func_020766e8(e->f38, Unit_TestFlagSafe(e->f38, 2), 0, s70, s6c, 0, 0, p8);
@@ -971,7 +971,7 @@ l79d44:
         O8 *po = (O8 *)p8;
         po->f0c = List_Append(po->f0c, s98);
     }
-    if (func_0207b9b8(e) == 0) {
+    if (Battle_CountActionUnitEntries(e) == 0) {
         s9c |= 2;
         *(u16 *)((u8 *)e->f38 + 0x38) = s90;
     }

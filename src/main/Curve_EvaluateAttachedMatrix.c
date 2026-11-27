@@ -35,8 +35,8 @@ extern void func_0206deec(s32 a, s16 *v);
 extern void UnitActor_GetEffectiveRenderPositionByUnit(s32 a, s16 *v);
 extern s32 Unit_GetDataProperty(s32 a, s32 b);
 extern void UnitActor_GetEffectiveTilePosition(u8 *h, u8 *a, u8 *b);
-extern void func_02029d1c(s32 i, s8 *a, s8 *b);
-extern void func_02026268(s32 a, u8 *b, u8 *c);
+extern void Curve_GetSharedAttachmentOffset(s32 i, s8 *a, s8 *b);
+extern void Efx_GetAttachmentTilePosition(s32 a, u8 *b, u8 *c);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void MTX_Identity44_(void *p);
 extern void MTX_Scale44_(void *p, s32 a, s32 b, s32 c);
@@ -114,7 +114,7 @@ s32 Curve_EvaluateAttachedMatrix(A *descriptor, S *transform, Mt *attachmentMatr
         if (Map_IsLoaded()) {
             u8 p, q;
             s16 vx, vy, vz;
-            func_02026268(n, &p, &q);
+            Efx_GetAttachmentTilePosition(n, &p, &q);
             Map_ProjectTileSurfacePosition(&vx, &vy, &vz, p, q);
             loc.x = (s32)((u32)loc.x + (u32)((vx * 0x1000) / 100));
             loc.y = (s32)((u32)loc.y - (u32)((vy * 0x1000) / 100));
@@ -162,7 +162,7 @@ s32 Curve_EvaluateAttachedMatrix(A *descriptor, S *transform, Mt *attachmentMatr
                 break;
             case 4:
                 UnitActor_GetEffectiveRenderPositionByUnit(r7, vv);
-                func_02029d1c(0, &q1, &q0);
+                Curve_GetSharedAttachmentOffset(0, &q1, &q0);
                 q1 *= -1;
                 break;
             }

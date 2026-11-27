@@ -1,6 +1,6 @@
 #include "types.h"
 extern s32 UnitList_BuildFilteredSortedBattleUnits(void *o, u32 a, u32 b);
-extern u32 func_020c3ce4(void *o, s32 i);
+extern u32 UnitList_GetFilteredBattleUnitAtIndex(void *o, s32 i);
 extern u32 Unit_GetBattleSlotProperty(u32 id, u32 k);
 extern u32 Rand_NextU32(u32 a);
 extern s32 Dir_FromDelta(s32 a, s32 b);
@@ -15,7 +15,7 @@ s32 Battle_GetDirectionTowardFilteredUnitOrRandom(u32 *o)
     i = 0;
     goto cd;
 b:
-    c = func_020c3ce4(o, i);
+    c = UnitList_GetFilteredBattleUnitAtIndex(o, i);
     if (o[0] == c) goto nx;
     ax = Unit_GetBattleSlotProperty(o[0], 0x2e) & 0xff;
     ay = Unit_GetBattleSlotProperty(o[0], 0x2f) & 0xff;

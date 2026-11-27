@@ -20,7 +20,7 @@ typedef struct {
 extern void Sprite_ApplyDrawTransform(s32 p, s32 b, s32 c, s32 d, s32 e, s32 f, u32 flags, u16 ang);
 extern s32 Texture_GetWidthCode(s32 a);
 extern s32 Texture_GetHeightCode(s32 a);
-extern void func_ov000_01ffb8bc(void *d, s32 a, void *pts, void *col, void *v, s32 h);
+extern void Graphics_QueueTexturedQuadWithMatrix43(void *d, s32 a, void *pts, void *col, void *v, s32 h);
 void SpriteFrame_DrawTransformed(Pk *frameSet, s32 frameId, s32 drawX, s32 drawY, s16 drawZ, s32 scaleX, s32 scaleY, u32 flags, s8 g, s32 polygonId, u8 alpha, s32 usePieceDepth, s16 *pieceDepths, u16 rotation, s16 verticalOffset, u16 color, s32 depthOffset)
 {
     s32 textureByteOffset;
@@ -158,7 +158,7 @@ void SpriteFrame_DrawTransformed(Pk *frameSet, s32 frameId, s32 drawX, s32 drawY
             vertices[8] = zz;
             vertices[5] = zz;
             vertices[2] = zz;
-            func_ov000_01ffb8bc(&drawParams, 0, vertices, vertexColors, texCoords, polygonId);
+            Graphics_QueueTexturedQuadWithMatrix43(&drawParams, 0, vertices, vertexColors, texCoords, polygonId);
             idx++;
             quad++;
         } while (idx < frame->quadCount);

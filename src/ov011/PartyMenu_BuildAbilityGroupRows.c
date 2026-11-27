@@ -54,7 +54,7 @@ extern void PartyMenu_ShowListMessagePanel(PartyMenuAbilityGroupWindowAccess *, 
 extern void PartyMenu_ShowAbilityListMessagePanel(PartyMenuAbilityGroupWindowAccess *);
 extern void PartyMenu_SortAbilityGroupRows(PartyMenuAbilityGroupRowAccess *, s32);
 extern s32 Unit_GetProperty(void *, s32);
-extern s32 func_020bc1e8(void *);
+extern s32 Unit_HasFixedLoadoutAbilityGroup(void *);
 extern void *Msg_GetString(u16, s32, s32);
 extern s32 Unit_SummarizeAbilityGroupLearning(void *, u8, u16 *);
 extern PartyMenuAbilityGroupEligibilityAccess *AbilityGroup_GetData(s32);
@@ -104,7 +104,7 @@ s32 PartyMenu_BuildAbilityGroupRows(PartyMenuAbilityGroupWindowAccess *self) {
     row = self->rows;
     unitMaskIndex = (u8)Unit_GetProperty(unit, 5);
     primaryGroupId = (u8)Unit_GetProperty(unit, 0xa);
-    includeExtraGroup = func_020bc1e8(unit);
+    includeExtraGroup = Unit_HasFixedLoadoutAbilityGroup(unit);
 
     row[0].id = 0;
     row[0].labelText = (u32)Msg_GetString(0x23d8, 0, 0);

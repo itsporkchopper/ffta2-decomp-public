@@ -11,7 +11,7 @@ extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_02093394(void *h, void *buf, s32 a, s32 b);
 extern s32 Unit_GetBattleSlotProperty(s32 a, s32 b);
 extern void func_0205dac0(H *h, void *buf, s32 a, s32 b, s32 c);
-extern void func_0206087c(u8 *a, H *h, void *buf, s32 d, void *v);
+extern void UnitActor_RunMovementWithCameraTracking(u8 *a, H *h, void *buf, s32 d, void *v);
 s32 func_02068f4c(void *self)
 {
     s32 a, b, c, d;
@@ -36,7 +36,7 @@ s32 func_02068f4c(void *self)
         t = Unit_GetBattleSlotProperty(a, 0x2e);
         func_0205dac0(h, buf, (u8)t, (u8)Unit_GetBattleSlotProperty(a, 0x2f), 0);
         g = Battle_GetContext();
-        func_0206087c(g + 0x1b8 + 0x9c00, h, buf, d, *(void **)(Battle_GetContext() + 0xc000 + 0x90c));
+        UnitActor_RunMovementWithCameraTracking(g + 0x1b8 + 0x9c00, h, buf, d, *(void **)(Battle_GetContext() + 0xc000 + 0x90c));
     }
     return 2;
 }

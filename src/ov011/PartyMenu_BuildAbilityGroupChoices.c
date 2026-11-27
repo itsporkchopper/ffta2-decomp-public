@@ -31,7 +31,7 @@ extern u8 *PartyMenu_GetSelectedEntry(Self *);
 extern void PartyMenu_ShowAbilityGroupMessagePanel(Self *);
 extern u32 Unit_GetProperty(u8 *, s32);
 extern s32 func_0208ac10(void);
-extern s32 func_020bc1e8(u8 *);
+extern s32 Unit_HasFixedLoadoutAbilityGroup(u8 *);
 extern Ent *AbilityGroup_GetData(s32);
 extern void AbilityGroup_CopyUnitMask(void *, L8 *);
 extern s32 BitArray_Test(L8 *, u32);
@@ -77,7 +77,7 @@ go:
             tab->w[tab->h2] = x;
             tab->h2 = tab->h2 + 1;
         }
-        if (func_020bc1e8(o) != 0) {
+        if (Unit_HasFixedLoadoutAbilityGroup(o) != 0) {
             tab->w[tab->h2] = 0x56;
             tab->h2 = tab->h2 + 1;
         }

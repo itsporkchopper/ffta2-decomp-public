@@ -20,7 +20,7 @@ extern void Auction_WriteOrdinalAndCountGlyphs(int, int);
 extern void Auction_WriteSelectionStateGlyph(void);
 extern void Auction_QueueMainTilemaps(void);
 extern void Auction_SetPresentBidderFlags(void);
-extern void func_020e8964(O *, int);
+extern void Auction_RunScreenFade(O *, int);
 extern u8 *func_020e89a0(void);
 extern u32 SaveData_GetByteVariable(u32);
 extern u32 func_020e89b4(u32);
@@ -76,7 +76,7 @@ int Auction_RunRecordChoiceLoop(O *o)
     Auction_QueueMainTilemaps();
     Auction_SetPresentBidderFlags();
     o->fn(4);
-    func_020e8964(o, 0);
+    Auction_RunScreenFade(o, 0);
     r5 = func_020e89a0();
     for (;;) {
         q = gAuction.p;
@@ -104,7 +104,7 @@ int Auction_RunRecordChoiceLoop(O *o)
             if (r10 == 0) goto done;
             if (Auction_ShowChoiceMessage(o, 0xac20, 0x20) == 0) break;
         }
-        func_020e8964(o, 1);
+        Auction_RunScreenFade(o, 1);
         UiObj_SetVisible(h0, 0);
         UiObj_SetVisible(h1, 0);
         UiObj_SetVisible(h2, 0);
@@ -130,11 +130,11 @@ int Auction_RunRecordChoiceLoop(O *o)
             Auction_WriteSelectionStateGlyph();
             Auction_QueueMainTilemaps();
             o->fn(4);
-            func_020e8964(o, 0);
+            Auction_RunScreenFade(o, 0);
         }
     }
 done:
-    func_020e8964(o, 1);
+    Auction_RunScreenFade(o, 1);
     *(vu16 *)0x04000304 |= 0x8000;
     UiObj_RequestDestroy(h0);
     UiObj_RequestDestroy(h1);

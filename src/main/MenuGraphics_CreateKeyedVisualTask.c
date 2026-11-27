@@ -6,7 +6,7 @@ extern void *Mem_AllocSigned(s32 a, s32 b);
 extern void func_020e7118(void *p);
 extern P *Task_Create(s32 a, void (*fn)(void), s32 b, s32 c);
 extern void DList_Append(void *o, void *d);
-extern void func_020e72e0(void);
+extern void MenuGraphics_RunKeyedVisualTask(void);
 extern u8 data_021316e8;
 
 void MenuGraphics_CreateKeyedVisualTask(u32 a, u32 b, u32 c, u32 d)
@@ -15,7 +15,7 @@ void MenuGraphics_CreateKeyedVisualTask(u32 a, u32 b, u32 c, u32 d)
     P *p;
     o = Mem_AllocSigned(3, 0xbc);
     func_020e7118(o);
-    o->f8 = Task_Create(3, func_020e72e0, 0x1000, 0xb9);
+    o->f8 = Task_Create(3, MenuGraphics_RunKeyedVisualTask, 0x1000, 0xb9);
     ((P *)o->f8)->f8 = (u32)o;
     o->f10 = d;
     if (a != 0) {

@@ -34,7 +34,7 @@ extern void Map_TileToWorldPosition(s16 *, s16 *, s16 *, s32, s32, s32);
 extern C12 *Map_GetCell(void *, u32, u32);
 extern s32 func_0208df08(S *, C12 *, s32);
 extern BOOL Map_IntersectsViewportRectangle(void *, void *);
-extern void func_0208d128(s32, S *, s32);
+extern void Map_EmitMergedTileQuads(s32, S *, s32);
 
 void Map_DrawVisibleTileGeometry(Hd *a0, void *b0)
 {
@@ -110,7 +110,7 @@ rowcond:
     rc_.c = s.x + 0x20;
     rc_.d = s.y + s.fb * 8;
     if (Map_IntersectsViewportRectangle(gMapControl + 0x20, &rc_) == 0) goto xnext;
-    func_0208d128(l_ret, &s, 0);
+    Map_EmitMergedTileQuads(l_ret, &s, 0);
     l_count = (u16)(l_count + 1);
     if (l_count == l_a->cnt) return;
 xnext:

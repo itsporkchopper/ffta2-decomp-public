@@ -9,7 +9,7 @@ extern void BattleVisual_DrawActiveDisplays(u32 a);
 extern void UnitActorManager_UpdateProjectionCopies(void *p);
 extern void SpriteAnim_DrawAll(void *p);
 extern void func_02065d24(void *p);
-extern void func_020661cc(void *p);
+extern void UnitActorManager_DrawFrameSequences(void *p);
 void Battle_DrawTask(void)
 {
     u8 *g;
@@ -21,5 +21,5 @@ void Battle_DrawTask(void)
     UnitActorManager_UpdateProjectionCopies(Battle_GetContext() + 0x9db8);
     SpriteAnim_DrawAll(Battle_GetContext() + 0x3dec);
     func_02065d24(Battle_GetContext() + 0x9db8);
-    func_020661cc(Battle_GetContext() + 0xc3e0);
+    UnitActorManager_DrawFrameSequences(Battle_GetContext() + 0xc3e0);
 }

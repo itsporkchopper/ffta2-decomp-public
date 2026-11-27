@@ -12,7 +12,7 @@ typedef struct {
 } ActorProjectionManagerAccess;
 
 extern const u16 data_02119c70[];
-extern u32 func_020582bc(u32, u32);
+extern u32 UnitActorManager_ResolveProjectionAnimationId(u32, u32);
 extern AnimationCacheEntryAccess *List_FindByKey(AnimationCacheEntryAccess *, u32);
 extern AnimationCacheEntryAccess *List_Remove(AnimationCacheEntryAccess *, AnimationCacheEntryAccess *);
 extern AnimationCacheEntryAccess *List_Prepend(AnimationCacheEntryAccess *, AnimationCacheEntryAccess *);
@@ -36,7 +36,7 @@ void UnitActorManager_BindProjectionAnimations(ActorProjectionManagerAccess *man
     firstLayerIndex = i;
     goto cond;
 body:
-    entry = List_FindByKey(manager->projectionCacheHeads[i], func_020582bc(animationId16, i) | (projectionResourceIds[i] << 16));
+    entry = List_FindByKey(manager->projectionCacheHeads[i], UnitActorManager_ResolveProjectionAnimationId(animationId16, i) | (projectionResourceIds[i] << 16));
     manager->projectionCacheHeads[i] = List_Remove(manager->projectionCacheHeads[i], entry);
     manager->projectionCacheHeads[i] = List_Prepend(manager->projectionCacheHeads[i], entry);
     if (manager->projectionAnimationEntries[i] != 0) {

@@ -3,7 +3,7 @@ typedef struct { u8 pad[0xc]; void (*f)(s32); } Vt;
 typedef struct { u8 pad[0x3dd0]; s32 f3dd0; u8 pad2[0xc000 + 0x90c - 0x3dd4]; Vt *vt; u8 pad3[0x30]; u32 *f940; } G;
 extern G *Battle_GetContext(void);
 extern u32 ClanPub_CopyWorkingEntrySlots(void *, u32);
-extern void func_0206b928(void);
+extern void Battle_ReplaceWorkingEntrySlotUnits(void);
 s32 ScriptBuiltin_SyncWorkingEntrySlotsFromClanPub(void)
 {
     u32 b[6];
@@ -25,7 +25,7 @@ wb:
 wc:
         if (Battle_GetContext()->f3dd0 != 0) goto wb;
         ClanPub_CopyWorkingEntrySlots(Battle_GetContext()->f940 + 6, 6);
-        func_0206b928();
+        Battle_ReplaceWorkingEntrySlotUnits();
     }
     return 2;
 }

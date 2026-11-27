@@ -6,7 +6,7 @@ extern void func_0208580c(s32);
 extern void Scene_StopRuntimeTasks(void);
 extern void func_02026e88(void);
 extern void Scene_ReleaseUiResources(void);
-extern void func_02088618(void);
+extern void Scene_ReleaseLoadedUiResources(void);
 extern void SystemData_FreeTable(s32);
 extern void MsgGroup_Unload(s32);
 extern void UiTexture_ReleaseAll(void);
@@ -24,7 +24,7 @@ void MenuUnitList_ReleaseSceneResources(void) {
     Scene_StopRuntimeTasks();
     func_02026e88();
     Scene_ReleaseUiResources();
-    func_02088618();
+    Scene_ReleaseLoadedUiResources();
     if (func_0208ac10() == 5) {
         SystemData_FreeTable(0xc);
     }

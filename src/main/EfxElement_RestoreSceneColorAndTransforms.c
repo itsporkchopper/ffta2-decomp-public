@@ -18,12 +18,12 @@ typedef struct {
 extern void Map_SetLayerColor(s32 a, s32 b);
 extern void Map_SetLayerColorIntensity(s32 a, s32 b);
 extern void Map_SetLayerColorMode(s32 a, s32 b);
-extern s32 func_02026ed0(void);
-extern void func_0208ffa4(s32 a, s32 b);
-extern void func_0208fc84(s32 a, s32 b, s32 c);
-extern void func_0208fd1c(s32 a, s32 b);
-extern void func_0206fbdc(s32 a, s32 b);
-extern void func_0206fc10(s32 a);
+extern s32 Efx_GetSceneRuntimeState(void);
+extern void Map_SetEnvironmentLayerAlpha(s32 a, s32 b);
+extern void Map_SetLayerOffsets(s32 a, s32 b, s32 c);
+extern void Map_SetLayerRotation(s32 a, s32 b);
+extern void Battle_SetDrawViewOffset(s32 a, s32 b);
+extern void Battle_SetDrawViewRoll(s32 a);
 extern void func_020a0800(s32 a, s32 b);
 extern void func_020a0810(s32 a);
 void EfxElement_RestoreSceneColorAndTransforms(u8 *o)
@@ -42,20 +42,20 @@ void EfxElement_RestoreSceneColorAndTransforms(u8 *o)
         }
         if (r->fc & 4) {
             Map_SetLayerColor(1, *(u16 *)(o + 0x224));
-            if (func_02026ed0() == 0) {
-                func_0208ffa4(1, o[0x226]);
+            if (Efx_GetSceneRuntimeState() == 0) {
+                Map_SetEnvironmentLayerAlpha(1, o[0x226]);
             }
             Map_SetLayerColorIntensity(1, o[0x227]);
             Map_SetLayerColorMode(1, 0);
         }
     }
     if (r->ff1 == 0) {
-        func_0208fc84(0, 0, 0);
-        func_0208fd1c(0, 0);
-        func_0208fc84(1, 0, 0);
-        func_0208fd1c(1, 0);
-        func_0206fbdc(0, 0);
-        func_0206fc10(0);
+        Map_SetLayerOffsets(0, 0, 0);
+        Map_SetLayerRotation(0, 0);
+        Map_SetLayerOffsets(1, 0, 0);
+        Map_SetLayerRotation(1, 0);
+        Battle_SetDrawViewOffset(0, 0);
+        Battle_SetDrawViewRoll(0);
         func_020a0800(0, 0);
         func_020a0810(0);
     }

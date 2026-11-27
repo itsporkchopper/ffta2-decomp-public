@@ -52,8 +52,8 @@ extern void *MenuWidget_CreateCompositeMenu(u32, u32, void *, u32);
 extern s32 MenuWidget_BuildEntryGroupDisplayData(u32, void *, s32);
 extern void Text_SetEntryDetailSubstitutions(void *);
 extern void UiWindow_RequestDefaultNumericWindowClose(void);
-extern void func_020f6cc0(void *, u32);
-extern void func_020f6824(void *, s32);
+extern void MenuWidget_SetTimedMessageHostMessageId(void *, u32);
+extern void MenuWidget_SetTimedMessageHostPreset(void *, s32);
 extern void Sound_PlayMenuEffect(s32);
 extern void Graphics_RequestScreenFade(s32, s32, s32, s32);
 extern void func_020f710c(O *);
@@ -174,8 +174,8 @@ s32 func_020f7274(O *o, u32 st)
     case 21:
         func_020f677c(o->fcc);
         UiWindow_RequestDefaultNumericWindowClose();
-        func_020f6cc0(o->fc8, (u32)abs_0000aff1);
-        func_020f6824(o->fc8, 1);
+        MenuWidget_SetTimedMessageHostMessageId(o->fc8, (u32)abs_0000aff1);
+        MenuWidget_SetTimedMessageHostPreset(o->fc8, 1);
         break;
     case 22:
         func_020f677c(o->fc8);

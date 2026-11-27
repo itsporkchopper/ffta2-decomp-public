@@ -38,7 +38,7 @@ extern void MTX_MultVec33(void *v, void *m, void *o);
 extern void MTX_Scale44_(void *m, s32 x, s32 y, s32 z);
 extern void MTX_Identity44_(void *m);
 extern void MTX_ScaleApply44(void *a, void *b, s32 x, s32 y, s32 z);
-extern void func_ov000_01ffcab4(void *a, void *b, void *c, u16 col, void *pts, s32 s2c, s32 s44, s32 s4c, s32 s50, s32 z1, s32 z2, s32 one);
+extern void Graphics_QueueTexturedFourVertexPrimitive(void *a, void *b, void *c, u16 col, void *pts, s32 s2c, s32 s44, s32 s4c, s32 s50, s32 z1, s32 z2, s32 one);
 
 static inline s32 fxm(s32 a, s32 b)
 {
@@ -202,7 +202,7 @@ rotate_cond:
         pta[3].y = e->f5c << sb;
         ta.f4 = col[3];
         if (((u32)s->flags << 25) >> 31 == 1) ma[14] = 0x14000;
-        func_ov000_01ffcab4(&ta, ma, pa, col[0] | (col[1] << 5) | (col[2] << 10), pta, s2c, s->f44, s->f4c, s->f50, 0, 0, 1);
+        Graphics_QueueTexturedFourVertexPrimitive(&ta, ma, pa, col[0] | (col[1] << 5) | (col[2] << 10), pta, s2c, s->f44, s->f4c, s->f50, 0, 0, 1);
     } else {
         s32 a, b, sa, sb;
         s32 kk;
@@ -305,7 +305,7 @@ plain_cond:
         }
         tb.f4 = col[3];
         if (((u32)s->flags << 25) >> 31 == 1) mb[14] = 0x14000;
-        func_ov000_01ffcab4(&tb, mb, pb, col[0] | (col[1] << 5) | (col[2] << 10), ptb, s2c, s->f44, s->f4c, s->f50, 0, 0, 1);
+        Graphics_QueueTexturedFourVertexPrimitive(&tb, mb, pb, col[0] | (col[1] << 5) | (col[2] << 10), ptb, s2c, s->f44, s->f4c, s->f50, 0, 0, 1);
     }
     if (f28 == 0 && f24 == 0) {
         if (!(e->f6c & 2)) {

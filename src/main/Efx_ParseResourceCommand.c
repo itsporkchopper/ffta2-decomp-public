@@ -5,7 +5,7 @@ extern void EfxSequenceResource_ClearTable(void *p);
 extern void EfxTransformResource_ClearTable(void *p);
 extern void EfxNodeResource_ClearTable(void *p);
 extern void EfxElementResource_ClearTable(void *p);
-extern void func_02036a20(void *p);
+extern void Efx_UnlinkAndDestroyResourceByKey(void *p);
 extern void EfxSequenceResource_CopyHeader(void *p);
 extern void EfxSequenceResource_ProcessReleaseCommand(void *p);
 extern void EfxSequenceResource_CopyCommandHeader(void *p, s32 n);
@@ -38,7 +38,7 @@ void Efx_ParseResourceCommand(EfxResourceCommandPrefix *chunk, s32 chunkBytes)
     case 0x530: EfxElementResource_ClearTable(chunk); break;
     case 0x540:
         MI_CpuCopy8(chunk->payload, t, 4);
-        func_02036a20(t);
+        Efx_UnlinkAndDestroyResourceByKey(t);
         break;
     case 0x600: EfxSequenceResource_CopyHeader(chunk->payload); break;
     case 0x601: EfxSequenceResource_ProcessReleaseCommand(chunk->payload); break;

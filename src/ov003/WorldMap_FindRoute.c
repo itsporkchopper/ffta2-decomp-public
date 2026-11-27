@@ -8,7 +8,7 @@ extern u32 WorldMap_TestAreaRouteNodeFlag(s32 x);
 extern BOOL WorldMap_TestReciprocalAreaLink(s32 a, s32 b);
 extern void WorldMap_PlaySound(s32 x);
 extern void WorldMap_SearchShortestRoute(void);
-extern void func_0201de00(void *fn, void *p, s32 sz, s32 a, s32 b, s32 m, s32 off);
+extern void Thread_CallWithTemporaryStack(void *fn, void *p, s32 sz, s32 a, s32 b, s32 m, s32 off);
 
 s32 WorldMap_FindRoute(WorldMapRouteHeaderAccess *routeHeader, s32 endpointA, s32 endpointB, s32 mode, s32 off) {
     s32 o;
@@ -47,7 +47,7 @@ done:
         gWorldMap->res = 0xffff;
         gWorldMap->edges = routeEdges;
         gWorldMap->edgeCount = routeHeader->edgeCount;
-        func_0201de00(WorldMap_SearchShortestRoute, (u8 *)gWorldMap + 0xde0, 0x2000, endpointA, endpointB, mode, *(volatile s32 *)&off);
+        Thread_CallWithTemporaryStack(WorldMap_SearchShortestRoute, (u8 *)gWorldMap + 0xde0, 0x2000, endpointA, endpointB, mode, *(volatile s32 *)&off);
     } else {
         gWorldMap->res = 1;
         gWorldMap->idx = i;

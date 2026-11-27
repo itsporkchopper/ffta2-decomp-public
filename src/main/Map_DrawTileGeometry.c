@@ -9,7 +9,7 @@ extern s32 Map_GetTileHeight(s32, s32);
 extern void Map_TileToWorldPosition(s16 *, s16 *, s16 *, s32, s32, s32);
 extern void *Map_GetCell(void *, s32, s32);
 extern s32 func_0208e3b8(O *, u8 *);
-extern void func_0208d128(s32, O *, s32);
+extern void Map_EmitMergedTileQuads(s32, O *, s32);
 
 #pragma opt_strength_reduction off
 #pragma opt_loop_invariants off
@@ -60,5 +60,5 @@ c1:
     o.y += 0x100;
     o.x -= 0x10;
     o.y -= 8;
-    func_0208d128(res, &o, 0);
+    Map_EmitMergedTileQuads(res, &o, 0);
 }

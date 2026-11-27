@@ -38,12 +38,12 @@ extern void Graphics_SetToonTableEntry(s32 a, s32 b);
 extern void Map_SetLayerColor(s32 a, s32 b);
 extern void Map_SetLayerColorMode(s32 a, s32 b);
 extern void Map_SetLayerColorIntensity(s32 a, s32 b);
-extern s32 func_02026ed0(void);
-extern void func_0208ffa4(s32 a, s32 b);
-extern void func_0208fc84(s32 a, s32 b, s32 c);
-extern void func_0208fd1c(s32 a, s32 b);
-extern void func_0206fbdc(s32 a, s32 b);
-extern void func_0206fc10(s32 a);
+extern s32 Efx_GetSceneRuntimeState(void);
+extern void Map_SetEnvironmentLayerAlpha(s32 a, s32 b);
+extern void Map_SetLayerOffsets(s32 a, s32 b, s32 c);
+extern void Map_SetLayerRotation(s32 a, s32 b);
+extern void Battle_SetDrawViewOffset(s32 a, s32 b);
+extern void Battle_SetDrawViewRoll(s32 a);
 extern void func_020a0800(s32 a, s32 b);
 extern void func_020a0810(s32 a);
 
@@ -92,8 +92,8 @@ void EfxElement_ApplySceneColorAndTransforms(O *o)
             }
             if (r->ffc & 4) {
                 Map_SetLayerColor(1, c5);
-                if (func_02026ed0() == 0) {
-                    func_0208ffa4(1, o->c[3]);
+                if (Efx_GetSceneRuntimeState() == 0) {
+                    Map_SetEnvironmentLayerAlpha(1, o->c[3]);
                 }
             }
         } else if (r->ffd == 1) {
@@ -132,20 +132,20 @@ void EfxElement_ApplySceneColorAndTransforms(O *o)
     {
         s32 x = fxm(o->v1.v[1], data_0211dbec);
         s32 y = fxm(o->v1.v[0], data_0211dbec);
-        func_0208fc84(0, (s16)(y >> 12), (s16)(-x >> 12));
+        Map_SetLayerOffsets(0, (s16)(y >> 12), (s16)(-x >> 12));
     }
-    func_0208fd1c(0, (u16)o->v2.v[2]);
+    Map_SetLayerRotation(0, (u16)o->v2.v[2]);
     if (*((u8 *)r + 0x102) != 0) {
         s32 x = fxm(o->v1.v[1], data_0211dbec);
         s32 y = fxm(o->v1.v[0], data_0211dbec);
-        func_0208fc84(1, (s16)(y >> 12), (s16)(-x >> 12));
-        func_0208fd1c(1, (u16)o->v2.v[2]);
+        Map_SetLayerOffsets(1, (s16)(y >> 12), (s16)(-x >> 12));
+        Map_SetLayerRotation(1, (u16)o->v2.v[2]);
     }
     if (*((u8 *)r + 0x100) != 0) {
         s32 x = fxm(o->v1.v[1], data_0211dbec);
         s32 y = fxm(o->v1.v[0], data_0211dbec);
-        func_0206fbdc((s16)(y >> 12), (s16)(-x >> 12));
-        func_0206fc10((u16)o->v2.v[2]);
+        Battle_SetDrawViewOffset((s16)(y >> 12), (s16)(-x >> 12));
+        Battle_SetDrawViewRoll((u16)o->v2.v[2]);
     }
     if (*((u8 *)r + 0x101) == 0) {
         return;

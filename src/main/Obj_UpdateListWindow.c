@@ -52,7 +52,7 @@ extern void Obj_SnapListWindowToTargetX(O *o, s32 v);
 extern void Obj_SetUpdateEnabled(O *o, s32 v);
 extern void Obj_SetDrawEnabled(O *o, s32 v);
 extern void Obj_ProcessListInput(O *o);
-extern void func_0204ccb4(s32 a, s32 b);
+extern void TextObject_SetAllGlyphPaletteOffsetsById(s32 a, s32 b);
 extern void func_0204cc08(s32 a, s32 b);
 extern void func_0204cd38(T *t, s32 v);
 
@@ -175,7 +175,7 @@ s32 Obj_UpdateListWindow(O *o)
         }
         break;
     }
-    func_0204ccb4(*(s16 *)((u8 *)o + 0x674), 12);
+    TextObject_SetAllGlyphPaletteOffsetsById(*(s16 *)((u8 *)o + 0x674), 12);
     i = 0;
     goto c1;
 b1:

@@ -19,7 +19,7 @@ extern s32 func_020af8a4(void);
 extern void MenuGraphics_InitializeState(void);
 extern s32 func_020990c0(void);
 extern s32 UnitList_CollectUnits(s32, s32, void *, s32);
-extern s32 func_020a5524(s32, void *, void *, s32);
+extern s32 MenuGraphics_BeginUnitResourceRead(s32, void *, void *, s32);
 extern void MenuGraphics_ReleaseSprites(void *, s32);
 extern void Mem_FreeThunk(void *);
 extern void MenuGraphics_ReleaseSubObjPalette(void *, s32);
@@ -27,7 +27,7 @@ extern void *Battle_GetUnitTable(void);
 extern void Battle_CopyCachedUnitOrder(void *, s32, s32);
 extern s32 FX_DivS32(s32, s32);
 extern s32 Unit_GetProperty(s32, s32);
-extern s32 func_020a5da0(s32);
+extern s32 MenuGraphics_IsUnitResourceKeyReserved(s32);
 extern void MenuGraphics_RebuildUnitStatusIconSelection(void *, s32);
 extern void MenuGraphics_EnableUnitAnimationAdvance(void);
 extern void func_020adbf4(s32);
@@ -105,7 +105,7 @@ c0:
     b1:
         p = &data_0213050c->e[i];
         p->f2e0 = data_02130c04[i];
-        p->f2ec = func_020a5524(p->f2e0, &p->f2e4, &p->f2e8, 0);
+        p->f2ec = MenuGraphics_BeginUnitResourceRead(p->f2e0, &p->f2e4, &p->f2e8, 0);
         i++;
     c1:
         if (i < ((G5 *)list)->f76c) goto b1;
@@ -121,7 +121,7 @@ c0:
     b2:
         p = &data_0213050c->e[i];
         p->f2e0 = data_02130c04[i];
-        p->f2ec = func_020a5524(p->f2e0, &p->f2e4, &p->f2e8, 0);
+        p->f2ec = MenuGraphics_BeginUnitResourceRead(p->f2e0, &p->f2e4, &p->f2e8, 0);
         i++;
     c2:
         if (i < ((G5 *)list)->f76c) goto b2;
@@ -149,7 +149,7 @@ c0:
         { s32 v = list[i];
         if (v != 0) {
             p->f2e0 = v;
-            p->f2ec = func_020a5524(v, &p->f2e4, &p->f2e8, 0);
+            p->f2ec = MenuGraphics_BeginUnitResourceRead(v, &p->f2e4, &p->f2e8, 0);
             if (p->f2ec == 0) {
                 p->f2e0 = (s32)e;
             } else {
@@ -201,7 +201,7 @@ b4:
         e->b2d = (Unit_GetProperty(e->id, 8) & 1) != 0;
         break;
     }
-    if (func_020a5da0(e->id) == 0) {
+    if (MenuGraphics_IsUnitResourceKeyReserved(e->id) == 0) {
         Slot *s;
         Slot *q;
         u32 k;

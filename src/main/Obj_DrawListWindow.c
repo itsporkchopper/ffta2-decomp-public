@@ -9,7 +9,7 @@ extern u32 UiTexture_GetPaletteAddress(u8 *t, s32 z);
 extern void Obj_DrawWindowFrame(void *o, s32 a);
 extern void UiScrollbar_InitDrawInfo(void *a, void *o);
 extern void UiScrollbar_Draw(void *a);
-extern s32 func_02053f8c();
+extern s32 Obj_GetWindowPaletteIndex();
 extern const u8 data_0211c3a8[];
 extern const u8 data_0211c3b4[];
 
@@ -225,7 +225,7 @@ out:
         a.h4 = ((O *)o)->f14 - 0xb;
         a.h6 = *(s16 *)(o + 0x904);
         a.w0 = 0;
-        if (func_02053f8c() == 0) {
+        if (Obj_GetWindowPaletteIndex() == 0) {
             a.be = 0x2c;
             a.bf = 0x2d;
         } else {

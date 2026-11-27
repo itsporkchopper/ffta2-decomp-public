@@ -14,7 +14,7 @@ extern s32 Battle_GetContext(void);
 extern s32 UnitActor_IsQueueEmptyByUnit(void *, u32);
 extern void UnitActor_QueueAnimationByUnit(u32, s32, s32, s32, s32);
 extern void Unit_SetBattleDirectionIfAllowed(u32, s32);
-extern void func_020826a0(S *, void *);
+extern void BattleVisual_RunActionListPresentations(S *, void *);
 extern void func_02064b60(void);
 extern void func_02082388(S *, T *, u32, u32, u32);
 extern void BattleMapObject_RefreshAuxPlayback(void *);
@@ -22,7 +22,7 @@ extern void func_0205b930(void *);
 extern s32 func_0209becc(u32, u32);
 extern void func_0209c0c0(u32, u32);
 extern s32 EventMessage_IsUnitMessageTaskAbsent(void);
-extern void func_02049724(u32, T *);
+extern void BattleVisual_RunMessageAndUnitSummaryList(u32, T *);
 void func_020827f8(S *s, A *a, u32 c, u32 d)
 {
     Q *q;
@@ -52,7 +52,7 @@ c2:
             s->f90c->f0c(4);
         }
     }
-    func_020826a0(s, a);
+    BattleVisual_RunActionListPresentations(s, a);
     func_02064b60();
     func_02082388(s, s->f90c, c, d, 0);
     BattleMapObject_RefreshAuxPlayback((u8 *)s + 0x328 + 0xc400);
@@ -71,5 +71,5 @@ c3:
             }
         }
     }
-    func_02049724(func_0207b978(a), s->f90c);
+    BattleVisual_RunMessageAndUnitSummaryList(func_0207b978(a), s->f90c);
 }

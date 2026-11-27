@@ -1,7 +1,7 @@
 #include "types.h"
 extern s32 Scene_GetCurrentId(void);
 extern s32 Scene_GetSubmode(void);
-extern void func_020843fc(void);
+extern void Text_ReleaseFontPaletteAllocationThunk(void);
 extern void Obj_ReleaseListStorage(void);
 extern void TextObject_ReleaseListsAndInlineTexture(void);
 extern void HelpWindow_DestroyObjectAndTask(void);
@@ -11,7 +11,7 @@ extern void MsgGroup_Unload();
 void Scene_ReleaseUiResources(void)
 {
     s32 r4 = Scene_GetCurrentId();
-    func_020843fc();
+    Text_ReleaseFontPaletteAllocationThunk();
     Obj_ReleaseListStorage();
     TextObject_ReleaseListsAndInlineTexture();
     switch (r4) {

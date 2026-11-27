@@ -26,7 +26,7 @@ extern u32 Unit_GetProperty(void *w, s32 k);
 extern s32 Unit_TestFlagSafe(void *w, u32 v);
 extern s32 Unit_GetDataProperty(void *w, s32 k);
 extern s32 func_020b5110(void *w);
-extern s32 func_020bc1e8(void *w);
+extern s32 Unit_HasFixedLoadoutAbilityGroup(void *w);
 extern s32 Unit_BuildAbilityRows(s32 n, AbilityListRowView *out, void *w, AbilityListQueryView *f);
 
 static inline BOOL isz(void *unit)
@@ -105,7 +105,7 @@ u16 Unit_BuildLoadoutAbilityRows(s32 rowCapacity, AbilityListRowView *out, void 
             cnt = cnt + (s16)Unit_BuildAbilityRows((s16)(rowCapacity - cnt), out + cnt, unit, query);
         }
     }
-    if (func_020bc1e8(unit) != 0) {
+    if (Unit_HasFixedLoadoutAbilityGroup(unit) != 0) {
         query->abilityGroupId = 0x56;
         cnt = cnt + (s16)Unit_BuildAbilityRows((s16)(rowCapacity - cnt), out + cnt, unit, query);
     }

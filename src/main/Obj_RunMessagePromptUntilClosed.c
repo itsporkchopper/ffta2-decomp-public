@@ -5,7 +5,7 @@ typedef struct {
     s16 f10; s16 f12; u32 f14; u32 f18; u32 f1c;
     u32 b0 : 1; u32 b1 : 2; u32 b3 : 1; u32 b4 : 1; u32 b5 : 1;
 } A;
-extern u32 func_02085774(u16 a);
+extern u32 Msg_ContainsChoiceControl(u16 a);
 extern void Msg_CopyRecord(u16 a, void *b);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 Obj_CreateMessageWindow(A *a, void *b);
@@ -21,7 +21,7 @@ u32 Obj_RunMessagePromptUntilClosed(u32 a, s32 b, s32 c, O *o)
     u32 h;
     u32 r;
     u32 run;
-    func_02085774((u16)a);
+    Msg_ContainsChoiceControl((u16)a);
     Msg_CopyRecord((u16)a, B);
     MI_CpuFill8(&x, 0, 0x24);
     x.f18 = 0;

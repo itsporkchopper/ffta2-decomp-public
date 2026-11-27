@@ -18,7 +18,7 @@ extern void HelpWindow_FormatItemText(u8 *, u32);
 extern u32 Text_GetSizeWithTerminator(u8 *);
 extern void EventMessage_InitOwnedTextRecord(u8 *, u32, u32, void *);
 extern s32 Scene_GetCurrentId(void);
-extern void func_020a19d0(s32, u32);
+extern void GraphicsHeap_SetGlyphUploadLinearBuffer(s32, u32);
 extern s32 Obj_CreateMessageWindow(void *, void *);
 extern void Obj_RequestOpenById(void);
 extern void Mem_FreeThunk(void *);
@@ -55,10 +55,10 @@ void HelpWindow_CreateFromRequest(A *a)
     w.s.f18 = 0;
     w.s.fl = (w.s.fl & ~0x200) | ((data_0211e0ec.b0 & 1) << 9);
     if (Scene_GetCurrentId() != 3) w.s.fl |= 0x1000;
-    func_020a19d0(-1, 0);
+    GraphicsHeap_SetGlyphUploadLinearBuffer(-1, 0);
     if (data_0211e0ec.f4 != -1) {
         w.s.fl |= 0x800;
-        func_020a19d0(data_0211e0ec.f4, 0x3200);
+        GraphicsHeap_SetGlyphUploadLinearBuffer(data_0211e0ec.f4, 0x3200);
     }
     data_0211e0ec.f8 = Obj_CreateMessageWindow(&w.s, w.buf);
     Obj_RequestOpenById();

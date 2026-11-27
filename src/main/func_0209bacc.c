@@ -7,7 +7,7 @@ extern void func_0209bcb4(void);
 extern u32 Unit_GetProperty(u32 o, u32 m);
 extern s32 Unit_GetDataProperty(u32 o, u32 k);
 extern s32 Unit_GetDirection(u32 o);
-extern u32 func_020a48b0(u32 o);
+extern u32 Unit_GetFaceTextureId(u32 o);
 extern void EventScript_EnsureChoiceFaceTexture(u32 a, u32 b);
 extern u32 Rand_NextU32(s32 a);
 static inline BOOL zero6(u32 o) {
@@ -47,7 +47,7 @@ void func_0209bacc(u32 arg)
         if (Unit_GetDataProperty(arg, fl ? 0x50 : 0x4f) == 0) o->b17 = 0;
     }
     if (o->b17 != 0) {
-        f = (o->b16 & 1) != 0; q = func_020a48b0(arg); EventScript_EnsureChoiceFaceTexture(q, f);
+        f = (o->b16 & 1) != 0; q = Unit_GetFaceTextureId(arg); EventScript_EnsureChoiceFaceTexture(q, f);
     }
     o->h14 = 0x9c40;
     a = Unit_GetDataProperty(arg, 0xb5) & 0xff;

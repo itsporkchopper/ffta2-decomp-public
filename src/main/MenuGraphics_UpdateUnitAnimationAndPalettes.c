@@ -15,7 +15,7 @@ extern void *MenuGraphics_AcquireUnitResourceSlot(void);
 extern s32 Unit_TestFlagSafe(void *o, u32 b);
 extern void MenuGraphics_QueueUnitResourceTransfers(void *p);
 extern void TransferQueue_Push(s32 a, u32 b, void *c, u32 d);
-extern u32 func_020a5524(void *k, void *a, void *b, u32 c);
+extern u32 MenuGraphics_BeginUnitResourceRead(void *k, void *a, void *b, u32 c);
 extern s32 func_020a5778(void *h, u32 a, u32 b, u32 c);
 extern void func_020a57e0(void *a, void *b, u32 c, u32 d);
 extern s32 func_0206da0c(void *k, u8 *out);
@@ -46,7 +46,7 @@ void MenuGraphics_UpdateUnitAnimationAndPalettes(void)
     if (cur->f4 == key) {
         switch (cur->f0) {
         case 1:
-            cur->f510 = func_020a5524(cur->f4, &cur->f508, &cur->f50c, 0);
+            cur->f510 = MenuGraphics_BeginUnitResourceRead(cur->f4, &cur->f508, &cur->f50c, 0);
             cur->f0 = 2;
             break;
         case 2:

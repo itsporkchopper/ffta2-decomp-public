@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_020e086c(s32 a);
+extern void UiWindow_SetCurrentTextRequestEnabled(s32 a);
 extern void UiWindow_AdvanceCurrentTextRequest(void);
 extern u16 *AbilityData_GetRecord(s32 a);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
@@ -13,7 +13,7 @@ void UiWindow_SetAbilityTextRequest(s32 unused, s32 n, s32 flag)
     u32 buf[3];
     u16 *p;
     if (flag != 0) {
-        func_020e086c(0);
+        UiWindow_SetCurrentTextRequestEnabled(0);
         UiWindow_AdvanceCurrentTextRequest();
     }
     if (n == 0) return;
@@ -23,7 +23,7 @@ void UiWindow_SetAbilityTextRequest(s32 unused, s32 n, s32 flag)
     if (flag != 0) {
         MI_CpuFill8(buf, 0, 12);
         UiWindow_ReplaceAlternatingTextRequest(0, buf);
-        func_020e086c(1);
+        UiWindow_SetCurrentTextRequestEnabled(1);
     }
     UiWindow_ReplaceCurrentTextRequestMessage((((*func_020a0c74() << 27) >> 31) != 0) ? *p : (u16)(n + 0x3b8 + 0x800));
 }

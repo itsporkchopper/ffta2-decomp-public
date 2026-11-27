@@ -4,7 +4,7 @@ typedef struct { void *p[0x18]; } G;
 extern G data_0212ee2c;
 extern s32 Scene_GetCurrentId(void);
 extern void *Task_Create(s32, void *, s32, s32);
-extern void func_02057614(void);
+extern void Battle_UpdateRuntimeTask(void);
 extern void Battle_RunScriptTask(void);
 extern void Battle_DrawTask(void);
 extern void func_020925dc(void);
@@ -19,7 +19,7 @@ extern void GraphicsTransferQueue_FreeDeferredSourcesTask(void);
 extern void Efx_UpdateFrameTask(void);
 extern void Scene3D_SetupProjection(void);
 extern void AuctionSub_RunOverlayTask(void);
-extern void func_02106c94(void);
+extern void Shop_RunOverlayTask(void);
 extern void func_020f87d0(void);
 extern void func_02106558(void);
 extern void func_020574dc(void);
@@ -31,7 +31,7 @@ void Scene_StartRuntimeTasks(s32 m)
     G *g = &data_0212ee2c;
     s32 r = Scene_GetCurrentId();
     if (r == 2) {
-        g->p[0] = Task_Create(6, func_02057614, 0, 0xaa);
+        g->p[0] = Task_Create(6, Battle_UpdateRuntimeTask, 0, 0xaa);
         g->p[1] = Task_Create(6, Battle_RunScriptTask, 0x2000, 0xa8);
         g->p[2] = Task_Create(6, Battle_DrawTask, 0, 0xb5);
         g->p[3] = Task_Create(6, func_020925dc, 0, 0xab);
@@ -54,7 +54,7 @@ void Scene_StartRuntimeTasks(s32 m)
         g->p[14] = Task_Create(6, AuctionSub_RunOverlayTask, 0x1000, 0xb0);
         return;
     case 3:
-        g->p[14] = Task_Create(6, func_02106c94, 0x1000, 0xb0);
+        g->p[14] = Task_Create(6, Shop_RunOverlayTask, 0x1000, 0xb0);
         return;
     case 4:
         g->p[14] = Task_Create(6, func_020f87d0, 0, 0xb0);

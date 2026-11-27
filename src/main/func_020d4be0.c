@@ -42,7 +42,7 @@ extern u32 UiTexture_GetPaletteAddress(Pt *, s32);
 extern Sp *UiTexture_GetRect(Pt *, u32);
 extern s32 func_02090f08(void);
 extern void *func_02090f8c(void);
-extern s32 func_02090f60(void);
+extern s32 Map_GetRectangleCutoutCount(void);
 extern u32 Color_ModulateBgr555WithRgba(Cr *, u32);
 extern Q *Graphics_SubtractRectsFromTexturedColorQuad(Q *, void *, s32, Q *);
 
@@ -222,7 +222,7 @@ sdone:
         s32 cnt;
         o = out;
         rc = func_02090f8c();
-        cnt = func_02090f60();
+        cnt = Map_GetRectangleCutoutCount();
         oe = Graphics_SubtractRectsFromTexturedColorQuad(&q, rc, cnt, o);
         if (oe != o) {
             b[0x20] = 1;

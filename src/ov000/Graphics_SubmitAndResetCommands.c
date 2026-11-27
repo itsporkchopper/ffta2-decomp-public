@@ -14,13 +14,13 @@ typedef struct {
     u32 nb;
 } Ctx;
 extern Ctx *gGraphicsCommandContext;
-extern void func_ov000_01ffada4(void);
+extern void Graphics_SortAndSubmitCommandLists(void);
 extern void G3X_SetToonTable(void *);
 extern void Oam_QueueEffectBufferAndSwap(void);
 extern u8 gGraphicsToonTable[];
 
 void Graphics_SubmitAndResetCommands(s32 x) {
-    func_ov000_01ffada4();
+    Graphics_SortAndSubmitCommandLists();
     G3X_SetToonTable(gGraphicsToonTable);
     if (x != 0) {
         *(vu32 *)0x4000540 = 1;

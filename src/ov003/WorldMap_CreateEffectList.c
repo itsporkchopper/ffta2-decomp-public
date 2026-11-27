@@ -22,7 +22,7 @@ extern s8 gWorldMapAreaPointIndices[];
 extern s32 SaveData_GetFlag(u32);
 extern Slot *WorldMap_AllocateEffectSlot(void);
 extern s32 func_020d0f00(s32, void *, void *);
-extern void func_020d0f0c(s32, s32);
+extern void EfxCommon_StartCachedInstanceSequenceFromByteId(s32, s32);
 
 void WorldMap_CreateEffectList(void)
 {
@@ -53,7 +53,7 @@ body:
             s->f8 = q->y << 12;
             s->f48 = 0x15bf0;
             s->f10 = func_020d0f00(12, (u8 *)s + 0x14, (u8 *)s + 0x4c);
-            func_020d0f0c(s->f10, 1);
+            EfxCommon_StartCachedInstanceSequenceFromByteId(s->f10, 1);
         }
     }
     id++;

@@ -21,7 +21,7 @@ extern G data_02132410;
 
 extern s32 UiWindow_GetNumericWindowStateByKind(s32 a);
 extern u8 *func_020bd270(void);
-extern void func_020e64f4(s32 a, s32 b, s32 c, s32 d);
+extern void UiWindow_SetNumericWindowImageColors(s32 a, s32 b, s32 c, s32 d);
 
 void func_0210a934(u8 *self)
 {
@@ -34,8 +34,8 @@ void func_0210a934(u8 *self)
     }
     lim = *(u32 *)(func_020bd270() + 0x2000 + 0x5dc);
     if (data_02132410.f28 > lim) {
-        func_020e64f4(3, 0x30, 0x30, 0);
+        UiWindow_SetNumericWindowImageColors(3, 0x30, 0x30, 0);
     } else {
-        func_020e64f4(3, -1, -1, 0);
+        UiWindow_SetNumericWindowImageColors(3, -1, -1, 0);
     }
 }

@@ -62,7 +62,7 @@ extern u32 data_0211c10c;
 extern const s16 data_02114774[];
 extern s32 DualScreen3D_IsEnabled(void);
 extern s32 DualScreen3D_GetSwapParity(void);
-extern void func_020f9b58(s32 a);
+extern void DualScreen3D_SetHBlankLayerSplitMode(s32 a);
 extern s32 Map_IsLoaded(void);
 extern void Map_GetViewPosition(s16 *a, s16 *b);
 extern void G2x_SetBlendAlpha_(u32 a, s32 b, s32 c, s32 d, s32 e);
@@ -166,24 +166,24 @@ body:
                     goto next;
                 }
                 if (y >= 0x80) {
-                    func_020f9b58(3);
+                    DualScreen3D_SetHBlankLayerSplitMode(3);
                 } else {
-                    func_020f9b58(0);
+                    DualScreen3D_SetHBlankLayerSplitMode(0);
                 }
             } else if (DualScreen3D_GetSwapParity() == 0) {
                 y += 0xc0;
                 if (y >= 0x80) {
-                    func_020f9b58(1);
+                    DualScreen3D_SetHBlankLayerSplitMode(1);
                 } else if (y <= 0) {
-                    func_020f9b58(2);
+                    DualScreen3D_SetHBlankLayerSplitMode(2);
                 } else {
-                    func_020f9b58(0);
+                    DualScreen3D_SetHBlankLayerSplitMode(0);
                 }
             } else {
                 if (y < -128) {
                     goto next;
                 }
-                func_020f9b58(4);
+                DualScreen3D_SetHBlankLayerSplitMode(4);
             }
         }
         {

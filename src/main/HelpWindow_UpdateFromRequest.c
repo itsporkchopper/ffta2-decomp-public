@@ -27,7 +27,7 @@ extern P data_021316a8;
 extern void func_020e168c(void);
 extern void Obj_ClearWindowTextById(s32 w);
 extern void Msg_CopyRecord(u16 id, void *buf);
-extern void func_020a19d0(s32 h, s32 n);
+extern void GraphicsHeap_SetGlyphUploadLinearBuffer(s32 h, s32 n);
 extern void Obj_SetWindowTextById(s32 w, void *buf);
 extern void *Mem_AllocSigned(s32 a, s32 b);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
@@ -55,7 +55,7 @@ void HelpWindow_UpdateFromRequest(P *p)
     if (data_021316a8.f4.b.b0 == 1 && p->f4.b.b0 == 1) {
         Obj_ClearWindowTextById(w);
         Msg_CopyRecord(p->f0, buf);
-        func_020a19d0(data_0211e0ec.h, 0x3200);
+        GraphicsHeap_SetGlyphUploadLinearBuffer(data_0211e0ec.h, 0x3200);
         Obj_SetWindowTextById(data_0211e0ec.w, buf);
         data_0211e0ec.f1 = 1;
     } else if (data_021316a8.f4.b.b1 == 1 && p->f4.b.b1 == 1) {
@@ -64,7 +64,7 @@ void HelpWindow_UpdateFromRequest(P *p)
         MI_CpuFill8(r5, 0, 0xc8);
         HelpWindow_FormatItemText(r5, p->f0);
         EventMessage_InitOwnedTextRecord(r5, Text_GetSizeWithTerminator(r5), 0, buf);
-        func_020a19d0(data_0211e0ec.h, 0x3200);
+        GraphicsHeap_SetGlyphUploadLinearBuffer(data_0211e0ec.h, 0x3200);
         Obj_SetWindowTextById(data_0211e0ec.w, buf);
         Mem_FreeThunk(r5);
         data_0211e0ec.f1 = 1;

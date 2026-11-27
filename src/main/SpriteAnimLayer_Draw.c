@@ -23,7 +23,7 @@ extern const s16 data_02114774[8192];
 extern void G3_RotZ(s32 a, s32 b);
 extern s32 Texture_GetWidthCodeThunk(s32 a);
 extern s32 Texture_GetHeightCodeThunk(s32 a);
-extern void func_ov000_01ffb8bc(void *d, s32 a, void *pts, void *col, void *v, s32 h);
+extern void Graphics_QueueTexturedQuadWithMatrix43(void *d, s32 a, void *pts, void *col, void *v, s32 h);
 
 s32 SpriteAnimLayer_Draw(SpriteAnimLayerDrawView *layer, s32 paletteAddress, s32 polygonId, V3 *projectedPosition, u32 flags, u16 color, u8 alpha, s32 pivotX, s32 pivotY,
                   s32 scx, s32 scy, u16 rot, s32 usePieceDepth, s16 *pieceDepths, s32 depthOffset, s32 scz)
@@ -224,7 +224,7 @@ s32 SpriteAnimLayer_Draw(SpriteAnimLayerDrawView *layer, s32 paletteAddress, s32
             vertices[2] = vertices[11];
         }
         textureByteOffset = (s32)((u32)textureByteOffset + (u32)(piece->w * piece->h));
-        func_ov000_01ffb8bc(&descriptor, 0, vertices, vertexColors, textureCoordinates, polygonId);
+        Graphics_QueueTexturedQuadWithMatrix43(&descriptor, 0, vertices, vertexColors, textureCoordinates, polygonId);
         pieceIndex++;
     } while (pieceIndex < pieceCount);
     polygonId = (s32)((u32)polygonId + 1);

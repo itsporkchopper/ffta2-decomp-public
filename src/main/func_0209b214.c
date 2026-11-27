@@ -5,10 +5,10 @@ extern R *EventScript_CreateTask(u32 a, void *b, s32 c, u32 *d);
 extern u32 SaveData_GetByteVariable(u32 a);
 extern u32 func_020967dc(void);
 extern u32 func_02096a58(u32 a);
-extern void func_0209b344(void);
+extern void EventScript_UpdateUnitEntranceTask(void);
 R *func_0209b214(u32 *a, u8 *b)
 {
-    R *r = EventScript_CreateTask(0x50, func_0209b344, *(s16 *)a[1], a);
+    R *r = EventScript_CreateTask(0x50, EventScript_UpdateUnitEntranceTask, *(s16 *)a[1], a);
     O *o = r->o;
     u32 v;
     o->fd = 0;

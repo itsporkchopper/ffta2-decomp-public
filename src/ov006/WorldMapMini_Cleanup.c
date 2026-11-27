@@ -24,7 +24,7 @@ typedef struct WorldMapMiniCleanupStateView {
 extern WorldMapMiniCleanupStateView *data_ov006_02136200;
 extern u16 data_ov006_02136100;
 extern s32 data_0212f280;
-extern void func_020e8964(WorldMapMiniTaskContext *, s32);
+extern void Auction_RunScreenFade(WorldMapMiniTaskContext *, s32);
 extern void UiTextPanel_HideById(s32);
 extern void Efx_RequestHandleRelease(s32);
 extern void TextObject_DestroyById(s32);
@@ -54,7 +54,7 @@ void WorldMapMini_Cleanup(WorldMapMiniTaskContext *task)
 {
     s32 i;
     s32 windowId;
-    func_020e8964(task, 0x21);
+    Auction_RunScreenFade(task, 0x21);
     UiTextPanel_HideById(0x80);
     i = 0;
     goto cond;

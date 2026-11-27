@@ -57,7 +57,7 @@ extern void PartyMenu_LoadViewMessageGroups(G *);
 extern s32 PartyMenu_AreStoredMessageGroupsLoaded(G *);
 extern s32 PartyMenu_ProcessViewRequest(G *);
 extern s32 PartyMenu_PollCommandSelectionWindow(G *);
-extern s32 func_ov011_0213fe90(G *, s32, s32, s32);
+extern s32 PartyMenu_PollSelectedUnitWindowSetup(G *, s32, s32, s32);
 extern s32 UiTextPanel_GetStateById(s32);
 extern s32 HelpWindow_IsCreated(void);
 extern void PartyMenu_TeardownWindowSlots(G *);
@@ -159,10 +159,10 @@ void func_ov011_02140174(Self *self) {
         }
         break;
     case 17:
-        self->st = func_ov011_0213fe90(g, self->st, 0xb, 1);
+        self->st = PartyMenu_PollSelectedUnitWindowSetup(g, self->st, 0xb, 1);
         break;
     case 21:
-        self->st = func_ov011_0213fe90(g, self->st, 0x10, 0);
+        self->st = PartyMenu_PollSelectedUnitWindowSetup(g, self->st, 0x10, 0);
         break;
     case 18:
         r = UiTextPanel_GetStateById(0x20);

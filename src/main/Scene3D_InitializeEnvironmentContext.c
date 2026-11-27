@@ -33,7 +33,7 @@ typedef struct {
 
 extern G0 *data_021315e4;
 extern void MI_CpuFill8(void *, s32, s32);
-extern void func_020d7014(void *);
+extern void Color_ResetRgbaToWhite(void *);
 extern s32 Map_GetViewBounds(void *);
 
 #pragma opt_strength_reduction off
@@ -56,7 +56,7 @@ BOOL Scene3D_InitializeEnvironmentContext(void *a, Tab *t, Key *k)
 b0:
     s = &data_021315e4->sl[i];
     s->f8 = z;
-    func_020d7014(s->pc);
+    Color_ResetRgbaToWhite(s->pc);
     s->b6 = 0x1f;
     i++;
 c0:

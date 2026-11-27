@@ -28,7 +28,7 @@ extern void BattleVisual_QueueUnitValueIndicators(u32 a, void *b, u32 c);
 extern s32 BattleVisual_ApplyUnitVisualStateRecord(u32 a, u32 b, u32 c, void *d, u32 e, void *f, u32 g, u32 h);
 extern s32 func_02046fd8(u32 v);
 extern void UnitActor_QueueFadeByUnit(u32 a, u32 b, u32 c);
-extern void func_0206ee28(u32 a, u32 b);
+extern void BattleVisual_QueueIndicatorAboveUnit(u32 a, u32 b);
 extern void BattleVisual_StartItemEffectSequence(UnitActionStepStateAccess *o, u32 a, u32 b, void *it);
 extern ItemEffectSoundsAccess *BattleVisual_FindItemEffectResourceEntry(u32 a, u8 *b);
 extern void Sound_PlayBattleEffect(u32 v);
@@ -46,7 +46,7 @@ extern void UnitActor_QueueAnimationByUnit(u32 id, u32 a, u32 b, u32 c, u32 d);
 extern s32 func_0207da14(UnitVisualLinkAccess *e);
 extern void UnitActor_QueueAnimationPreloadByUnit(u32 id, s32 b);
 extern s32 func_0207da88(UnitVisualLinkAccess *e);
-extern void func_02021c9c(u32 v);
+extern void EfxCommon_CreateSingleTargetInstance(u32 v);
 extern void func_0206deec(u32 a, s16 *b);
 extern void Battle_StartFourPointCameraMove(s32 a, s32 b, u32 c);
 
@@ -132,7 +132,7 @@ kbody:
                 }
             }
         }
-        if (stepCursor->h4 & 0x2000) func_0206ee28(unit, 3);
+        if (stepCursor->h4 & 0x2000) BattleVisual_QueueIndicatorAboveUnit(unit, 3);
         if (stepCursor->h4 & 0x4002) {
             if (usedFallbackLink == 0) BattleVisual_StartItemEffectSequence(visualState, referenceUnitSlot, unitSlot, stepCursor);
             ret = 0x12;
@@ -209,7 +209,7 @@ tail:
                 UnitStepActionAccess *f = visualState->actionContext;
                 BattleVisual_QueueActorRenderCopyTransition(visualState, f->unit, nextLink->renderSourceUnit, nextUnit, 1, f->b34);
             }
-            if (func_0207da88(nextLink) != 0) func_02021c9c(Unit_GetProperty(nextLink->unit, 2) & 0xff);
+            if (func_0207da88(nextLink) != 0) EfxCommon_CreateSingleTargetInstance(Unit_GetProperty(nextLink->unit, 2) & 0xff);
             if (visualState->stepIndex == 0) {
                 if (nextLink->b1a_4) {
                     func_0206deec(visualState->actionContext->unit, xy);

@@ -23,7 +23,7 @@ extern u8 *RenderScratch_GetBuffer(u32);
 extern void Mtx_SetCurrent(void *);
 extern void Mtx_TransformPoint(void *, void *);
 extern void Vec3_SubtractInPlace(void *, void *);
-extern void func_ov000_01ffe528(void *, void *, void *);
+extern void Mtx_BuildBasisFromZDirection(void *, void *, void *);
 extern void Mtx_RotateY(void *, u32);
 extern void MTX_Identity44_(void *);
 extern s32 FX_Atan2Idx();
@@ -46,7 +46,7 @@ s32 func_020351ec(O *o, I *in) {
         Mtx_TransformPoint(&l.v70, &l.v70);
         l.v60 = data_02128d4c;
         Vec3_SubtractInPlace(&l.v60, &l.v70);
-        func_ov000_01ffe528(&l.m90, &l.v60, &l.v80);
+        Mtx_BuildBasisFromZDirection(&l.m90, &l.v60, &l.v80);
         break;
     case 5:
         Mtx_SetCurrent(data_02128c9c);

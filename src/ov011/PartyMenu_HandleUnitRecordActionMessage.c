@@ -39,7 +39,7 @@ extern s32 EventScript_IsMapViewMoveDone(void);
 extern s32 UiWindow_GetSharedMessageWindowState(s32);
 extern s32 MsgGroup_GetLoadState(u32);
 extern void Msg_LoadGroup(u32, u32, s32);
-extern void *func_020a48b0(void *);
+extern void *Unit_GetFaceTextureId(void *);
 extern void EventScript_EnsureChoiceFaceTexture(void *, s32);
 extern s32 UiResource_AreLoadsComplete(void);
 extern void MI_CpuFill8(void *, s32, s32);
@@ -122,7 +122,7 @@ s32 PartyMenu_HandleUnitRecordActionMessage(PartyMenuRecordActionWindowAccess *s
                 Msg_LoadGroup(self->a88, self->messageGroupId, 1);
                 self->fl.messageLoadRequested = 1;
             }
-            EventScript_EnsureChoiceFaceTexture(func_020a48b0(*((PartyMenuRecordActionContextAccess *)self->context)->selectedEntry), 0);
+            EventScript_EnsureChoiceFaceTexture(Unit_GetFaceTextureId(*((PartyMenuRecordActionContextAccess *)self->context)->selectedEntry), 0);
             self->phase = 3;
             break;
         case 3:

@@ -19,7 +19,7 @@ extern u8 *func_020bd270(void);
 extern void func_020917dc(s32);
 extern s32 EventScript_IsQueueActive(void);
 extern void Unit_ResolveSelector(s32);
-extern s32 func_020a48b0(void);
+extern s32 Unit_GetFaceTextureId(void);
 extern void EventScript_EnsureChoiceFaceTexture(s32, s32);
 extern s32 UiResource_AreLoadsComplete(void);
 extern s32 AuctionSub_RunInitialChoiceSequence(O *, s32);
@@ -27,7 +27,7 @@ extern s32 AuctionSub_RunFollowupChoiceSequence(O *, s32);
 extern s32 AuctionSub_RunActionChoiceList(O *);
 extern void SaveData_GetByteVariable(s32);
 extern void AuctionSub_BuildBidderList(void);
-extern void func_020e8964(O *, s32);
+extern void Auction_RunScreenFade(O *, s32);
 extern void AuctionSub_Shutdown(O *, s32, s32);
 extern void AuctionSub_RunCounterAndFlagLists(O *);
 extern void SaveData_SetFlag(s32, s32);
@@ -53,7 +53,7 @@ s32 AuctionSub_Main(O *obj)
     func_020917dc(2);
     w1: if (EventScript_IsQueueActive() != 0) { obj->cb(1); goto w1; }
     Unit_ResolveSelector(0x1b);
-    EventScript_EnsureChoiceFaceTexture(func_020a48b0(), 1);
+    EventScript_EnsureChoiceFaceTexture(Unit_GetFaceTextureId(), 1);
     w2: if (UiResource_AreLoadsComplete() == 0) { obj->cb(1); goto w2; }
     for (;;) {
         *(s32 *)(gAuctionSub + 0x158) = *(u16 *)(sv + 0x25e0);
@@ -70,7 +70,7 @@ s32 AuctionSub_Main(O *obj)
             }
             SaveData_GetByteVariable(0x16);
             AuctionSub_BuildBidderList();
-            func_020e8964(obj, 1);
+            Auction_RunScreenFade(obj, 1);
             *(u16 *)(sv + 0x25e0) = *(s32 *)(gAuctionSub + 0x158);
             AuctionSub_Shutdown(obj, 1, 0);
             return 2;
@@ -78,7 +78,7 @@ s32 AuctionSub_Main(O *obj)
             AuctionSub_RunCounterAndFlagLists(obj);
             break;
         case 1:
-            func_020e8964(obj, 0x21);
+            Auction_RunScreenFade(obj, 0x21);
             AuctionSub_Shutdown(obj, 0, 2);
             SaveData_SetFlag(0x711, 1);
             return 3;

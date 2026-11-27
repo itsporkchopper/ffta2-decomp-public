@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern u32 EfxElement_UpdateCommonState(void);
-extern void func_02040f7c(void *s);
+extern void EfxElement_UpdateOamSpriteCurves(void *s);
 
 u32 EfxElement_UpdateOamSprites(void *s)
 {
@@ -9,6 +9,6 @@ u32 EfxElement_UpdateOamSprites(void *s)
     if (r == 0) {
         return r;
     }
-    func_02040f7c(s);
+    EfxElement_UpdateOamSpriteCurves(s);
     return r;
 }

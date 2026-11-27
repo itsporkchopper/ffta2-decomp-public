@@ -46,7 +46,7 @@ extern s32 SaveData_GetFlag(u16 a);
 extern void SaveData_SetFlag(u16 a, s32 b);
 extern void SaveData_SetByteVariable(u16 a, s32 b);
 extern s32 func_020d0f00(u8 a, void *b, void *c);
-extern void func_020d0f0c(s32 a, s32 b);
+extern void EfxCommon_StartCachedInstanceSequenceFromByteId(s32 a, s32 b);
 extern void Efx_RequestHandleRelease(s32 a);
 extern void WorldMap_PlaySound(s32 a);
 extern void WorldMap_ReleaseNodeStateEffect(s32 i);
@@ -81,7 +81,7 @@ void WorldMap_UpdateNodeStateEffect(s32 a, s32 i, s32 c, s32 *f1, s32 *f2)
             s32 v;
             switch (e->f1e) {
             case 0:
-                func_020d0f0c(h, 2);
+                EfxCommon_StartCachedInstanceSequenceFromByteId(h, 2);
                 e->f1e = 1;
                 e->f1d = 0x3c;
                 if (*f1 == 0) {
@@ -94,7 +94,7 @@ void WorldMap_UpdateNodeStateEffect(s32 a, s32 i, s32 c, s32 *f1, s32 *f2)
                 e->f14 = 9;
                 v = func_020d0f00(9, &e->o->f14[0], &e->o->f4c);
                 e->o->h = v;
-                func_020d0f0c(v, 3);
+                EfxCommon_StartCachedInstanceSequenceFromByteId(v, 3);
                 e->f1e = 2;
                 e->f1d = 0x3c;
                 if (*f1 == 0) {
@@ -125,7 +125,7 @@ void WorldMap_UpdateNodeStateEffect(s32 a, s32 i, s32 c, s32 *f1, s32 *f2)
                 e->s2 = 1;
                 e->f1d = 0x3c;
                 e->f1e = 1;
-                func_020d0f0c(gWorldMap->p[i]->h, 2);
+                EfxCommon_StartCachedInstanceSequenceFromByteId(gWorldMap->p[i]->h, 2);
                 if (*f1 == 0) {
                     WorldMap_PlaySound(0x8004);
                     *f1 = 1;
@@ -172,7 +172,7 @@ void WorldMap_UpdateNodeStateEffect(s32 a, s32 i, s32 c, s32 *f1, s32 *f2)
                 if (SaveData_GetFlag(a + 0x58d) != 0) {
                     s = 0x1e;
                 } else {
-                    func_020d0f0c(o->h, 1);
+                    EfxCommon_StartCachedInstanceSequenceFromByteId(o->h, 1);
                     s = 0;
                 }
                 e->f1d = s;
@@ -193,7 +193,7 @@ void WorldMap_UpdateNodeStateEffect(s32 a, s32 i, s32 c, s32 *f1, s32 *f2)
     }
     switch (e->f1e) {
     case 0:
-        func_020d0f0c(gWorldMap->p[i]->h, 3);
+        EfxCommon_StartCachedInstanceSequenceFromByteId(gWorldMap->p[i]->h, 3);
         e->f1e = 1;
         e->f1d = 0x3c;
         if (*f2 == 0) {

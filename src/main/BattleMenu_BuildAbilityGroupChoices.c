@@ -2,7 +2,7 @@
 extern s32 data_02131100;
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void UiWindow_ReplaceAlternatingTextRequest(s32 a, void *b);
-extern void func_020e086c(s32 v);
+extern void UiWindow_SetCurrentTextRequestEnabled(s32 v);
 extern s32 MsgGroup_GetLoadState(s32 a);
 extern void Msg_LoadGroup(s32 a, s32 b, s32 c);
 extern u32 Unit_GetDataProperty(u32 a, s32 b);
@@ -13,7 +13,7 @@ extern u32 Unit_GetProperty(u32 a, s32 b);
 extern s32 Unit_CountAbilityRows(u32 a, void *w);
 extern void BattleMenu_DisableEntry(void *self, s32 i);
 extern s32 func_020b5110(u32 a);
-extern s32 func_020bc1e8(u32 a);
+extern s32 Unit_HasFixedLoadoutAbilityGroup(u32 a);
 extern s32 func_020bc250(u32 a);
 extern s32 func_020bc2f8(u32 a);
 extern s32 Unit_TestFlagSafe(u32 a, s32 b);
@@ -51,7 +51,7 @@ s32 BattleMenu_BuildAbilityGroupChoices(S *self, A *a, u8 *b)
     s32 n = 0;
     MI_CpuFill8(buf, 0, 12);
     UiWindow_ReplaceAlternatingTextRequest(n, buf);
-    func_020e086c(n);
+    UiWindow_SetCurrentTextRequestEnabled(n);
     data_02131100 = n;
     MI_CpuFill8(&w, n, 4);
     w.f24 = 1;
@@ -92,7 +92,7 @@ s32 BattleMenu_BuildAbilityGroupChoices(S *self, A *a, u8 *b)
         if (func_020b5110(self->f7c) != 0) BattleMenu_DisableEntry(self, n);
         n++;
     }
-    if (func_020bc1e8(self->f7c) != 0) {
+    if (Unit_HasFixedLoadoutAbilityGroup(self->f7c) != 0) {
         *(u32 *)(b + n * 4 + 4) = Msg_GetString(0x826, 0, 0);
         *(u16 *)(b + n * 2 + 0x408) = 8;
         w.b0 = 0x56;

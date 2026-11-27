@@ -44,7 +44,7 @@ extern u32 Unit_GetProperty(u32 o, u32 i);
 extern void MenuText_UpdateCachedMessage(void *p, u32 v, s32 a, s32 b, s32 c, void *q, s32 d);
 extern void ItemInfo_UpdateItemIcon(u32 a, u32 b, u32 c);
 extern void MenuText_ClearCachedMessage(void *p, void *q);
-extern u32 func_020bc1e8(u32 o);
+extern u32 Unit_HasFixedLoadoutAbilityGroup(u32 o);
 extern u32 ItemAbility_BuildLearningRows(u32 o, u32 h, u32 c, void *out);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void ResourceHeap_Free(u32 a, void *p);
@@ -84,7 +84,7 @@ void ItemInfo_RebuildDetailContent(u32 detailMode)
         ItemInfo_UpdateItemIcon(5, unitItemIds[4], 3);
         { u32 messageId = (u16)((u16)Unit_GetProperty(gItemInfoState.unit, 0xa) + 0x7d0); MenuText_UpdateCachedMessage(&gItemInfoDetailTextHandleSlot5, messageId, data_02132c14[0x3e / 2], data_02132c14[0x4a / 2], 3, cachedMessageIds + 5, 0); }
         { u32 messageId = (u16)((u16)Unit_GetProperty(gItemInfoState.unit, 0xb) + 0x7d0); MenuText_UpdateCachedMessage(&gItemInfoDetailTextHandleSlot6, messageId, data_02132c14[0x3e / 2], data_02132c14[0x4c / 2], 3, cachedMessageIds + 6, 0); }
-        if (func_020bc1e8(gItemInfoState.unit) != 0) {
+        if (Unit_HasFixedLoadoutAbilityGroup(gItemInfoState.unit) != 0) {
             MenuText_UpdateCachedMessage(&gItemInfoDetailTextHandleSlot7, 0x826, data_02132c14[0x3e / 2], data_02132c14[0x4e / 2], 3, cachedMessageIds + 7, 0);
             MenuText_UpdateCachedMessage(&gItemInfoDetailTextHandleSlot8, (u16)((u16)Unit_GetProperty(gItemInfoState.unit, 0x28) + 0xbb8), data_02132c14[0x3e / 2], data_02132c14[0x50 / 2], 3, cachedMessageIds + 8, 0);
             { u32 messageId = (u16)((u16)Unit_GetProperty(gItemInfoState.unit, 0x29) + 0xbb8); MenuText_UpdateCachedMessage(&gItemInfoDetailTextHandleSlot9, messageId, data_02132c14[0x3e / 2], data_02132c14[0x52 / 2], 3, cachedMessageIds + 9, 0); }

@@ -20,10 +20,10 @@ typedef struct {
 extern G data_02132410;
 
 extern u32 ItemMenu_AdjustEquipmentCostTotal(u32 a);
-extern void func_020e6410(s32 a, u32 b, u32 c);
+extern void UiWindow_AddNumericWindowValue(s32 a, u32 b, u32 c);
 
 void ItemMenu_ApplyEquipmentCostAdjustment(u32 a)
 {
     u32 r = ItemMenu_AdjustEquipmentCostTotal(a);
-    func_020e6410(3, data_02132410.f28 - r, r);
+    UiWindow_AddNumericWindowValue(3, data_02132410.f28 - r, r);
 }

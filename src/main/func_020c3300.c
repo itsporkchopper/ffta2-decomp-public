@@ -4,7 +4,7 @@ typedef struct { u8 pad[0x10]; u16 f10; u8 pad2[6]; u8 f18; u8 f19; u8 f1a; u8 p
 typedef struct { u8 pad[6]; s16 n; En e[1]; } L;
 typedef struct { u8 pad[4]; u8 f4; u8 f5; u8 pad2[0x78]; u16 f7e; } S;
 extern void UnitList_BuildFilteredSortedBattleUnits(S *, s32, s32);
-extern void *func_020c3ce4(S *, s32);
+extern void *UnitList_GetFilteredBattleUnitAtIndex(S *, s32);
 extern L *func_020c9ef4(S *);
 extern s32 Unit_GetBattleSlotProperty(void *, s32);
 extern s32 func_02046f3c(u32);
@@ -26,9 +26,9 @@ void func_020c3300(S *s)
     s32 ax, ay, bx, by;
     if (s->f7e != 0xff) return;
     UnitList_BuildFilteredSortedBattleUnits(s, 1, 0);
-    oa = func_020c3ce4(s, 0);
+    oa = UnitList_GetFilteredBattleUnitAtIndex(s, 0);
     UnitList_BuildFilteredSortedBattleUnits(s, 2, 0);
-    ob = func_020c3ce4(s, 0);
+    ob = UnitList_GetFilteredBattleUnitAtIndex(s, 0);
     l = func_020c9ef4(s);
     ca = 0;
     cb = 0;

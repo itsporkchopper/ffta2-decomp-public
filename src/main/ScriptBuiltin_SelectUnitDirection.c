@@ -1,0 +1,66 @@
+#include "types.h"
+typedef struct { u8 pad[0x208]; s32 f208; } S;
+typedef struct { u8 pad[0xc]; void (*f0c)(s32 a); } V;
+extern const char data_0211c570[];
+extern void ScriptVm_ReadArguments(void *, const char *, ...);
+extern u8 *Battle_GetContext(void);
+extern s32 func_0206558c(s32 a);
+extern s32 func_020c37a8(s32 a);
+extern void Task_WaitForInputOrTimeout(u32 a, s32 b, s32 c, s32 d, s32 e);
+extern void func_020479fc(s32 a, s32 b);
+extern void Sound_PlayMenuEffect(s32 a);
+extern void Battle_InitializeUnitAiRuntime(s32 a, u32 b, s32 c);
+extern s32 func_020c2fc0(void);
+extern void Battle_ReleaseUnitAiRuntime(void);
+extern u8 *UnitActor_FindByUnit(u8 *a, s32 b);
+extern s32 Battle_RunUnitDirectionSelection(u8 *a, u8 *h, s32 b, s32 c, s32 d, u32 e);
+extern void UnitActor_QueueStateAnimationByUnit(u8 *p, s32 a, s32 b);
+extern s32 UnitActor_IsQueueEmptyByUnit(u8 *p, s32 a);
+#pragma opt_propagation off
+s32 ScriptBuiltin_SelectUnitDirection(S *self)
+{
+    s32 a, c, b, d;
+    u8 *h;
+    u8 *g;
+    s32 t;
+    ScriptVm_ReadArguments(self, data_0211c570, &a, &b, &c, &d);
+    if (func_0206558c(a) != 0) {
+        if (func_020c37a8(a) != 0) {
+            u32 v = *(u32 *)(Battle_GetContext() + 0xc000 + 0x90c);
+            t = 0;
+            Task_WaitForInputOrTimeout(v, 4, 1, 0xa9, t);
+        }
+        func_020479fc(0, 0);
+        Sound_PlayMenuEffect(1);
+        self->f208 = 1;
+        return 2;
+    }
+    if (func_020c37a8(a) != 0) {
+        if (d != 0) func_020479fc(a, 1);
+        if (*(u32 *)(Battle_GetContext() + 0xc000 + 0x92c) == 0) {
+            Battle_InitializeUnitAiRuntime(a, *(u32 *)(Battle_GetContext() + 0xc000 + 0x90c), 4);
+            t = 1;
+        w:
+            if (func_020c2fc0() != 0) {
+                ((V *)*(u32 *)(Battle_GetContext() + 0xc000 + 0x90c))->f0c(t);
+                goto w;
+            }
+            Battle_ReleaseUnitAiRuntime();
+        }
+    }
+    h = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a);
+    if (h != 0) {
+        g = Battle_GetContext();
+        self->f208 = Battle_RunUnitDirectionSelection(g + 0x1b8 + 0x9c00, h, b, c, d, *(u32 *)(Battle_GetContext() + 0xc000 + 0x90c));
+        if (self->f208 == 0) {
+            UnitActor_QueueStateAnimationByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a, 0);
+            t = 1;
+            goto c1;
+        b1:
+            ((V *)*(u32 *)(Battle_GetContext() + 0xc000 + 0x90c))->f0c(t);
+        c1:
+            if (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a) == 0) goto b1;
+        }
+    }
+    return 2;
+}

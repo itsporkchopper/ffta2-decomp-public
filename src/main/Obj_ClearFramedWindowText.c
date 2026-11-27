@@ -11,12 +11,12 @@ typedef struct O {
     u8 pad28c[0x350 - 0x28c];
     u32 flag0 : 1;
 } O;
-extern void func_02050630(O *o);
+extern void Obj_DestroyFramedWindowTextObjects(O *o);
 extern void Mem_FreeThunk(void *p);
 
 void Obj_ClearFramedWindowText(O *o)
 {
-    func_02050630(o);
+    Obj_DestroyFramedWindowTextObjects(o);
     if (o->p27c != 0) {
         if (o->flag0) {
             Mem_FreeThunk(o->p27c);

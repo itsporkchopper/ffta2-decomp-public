@@ -15,7 +15,7 @@ extern s32 SndPlayer_FinishArchiveLoad(void *a);
 extern void SndPlayer_Start(void *a, u32 b);
 extern N *WorldMap_AllocateEffectSlot(void);
 extern u32 func_020d0f00(u32 a, void *b, void *c);
-extern void func_020d0f0c(u32 a, u32 b);
+extern void EfxCommon_StartCachedInstanceSequenceFromByteId(u32 a, u32 b);
 extern s32 Efx_GetHandleStatus(u32 a);
 extern void WorldMap_ReleaseEffectSlot(N *a);
 
@@ -39,7 +39,7 @@ u32 WorldMap_PlayFlaggedMusicAndEffect(u32 *a)
     n->w8 = gWorldMap->p1c4->w8;
     n->w48 = 0x15fd8;
     n->w10 = func_020d0f00(0xf, &n->pad[0], &n->w4c);
-    func_020d0f0c(n->w10, 1);
+    EfxCommon_StartCachedInstanceSequenceFromByteId(n->w10, 1);
     goto cond;
 body:
     ((void (*)(u32))a[3])(1);

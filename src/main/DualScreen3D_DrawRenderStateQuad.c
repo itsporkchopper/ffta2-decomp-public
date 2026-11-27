@@ -7,7 +7,7 @@ typedef struct { u32 a; u8 b; u32 c, d, e, f, g, h, i, j, k, l, m; } SA;
 typedef struct { s16 v[12]; } SB;
 typedef struct { s32 v[12]; } SC;
 extern u32 DualScreen3D_IsEnabled(void);
-extern void func_ov000_01ffcab4(SA *, void *, SB *, u32, SC *, u32, u32, u32, u32, u32, u32, u32);
+extern void Graphics_QueueTexturedFourVertexPrimitive(SA *, void *, SB *, u32, SC *, u32, u32, u32, u32, u32, u32, u32);
 void DualScreen3D_DrawRenderStateQuad(void)
 {
     SA a;
@@ -52,5 +52,5 @@ void DualScreen3D_DrawRenderStateQuad(void)
     c.v[9] = 0x100000;
     c.v[10] = 0;
     c.v[11] = 0;
-    func_ov000_01ffcab4(&a, &gDualScreen3DRenderState, &b, gDualScreen3DRenderState.f40, &c, 0x20, gDualScreen3DRenderState.f44, 0, 0, 0, 0, 1);
+    Graphics_QueueTexturedFourVertexPrimitive(&a, &gDualScreen3DRenderState, &b, gDualScreen3DRenderState.f40, &c, 0x20, gDualScreen3DRenderState.f44, 0, 0, 0, 0, 1);
 }

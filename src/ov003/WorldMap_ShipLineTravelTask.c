@@ -21,7 +21,7 @@ extern float WorldMap_EvalCubicSpline(float a, s32 n, void *c);
 extern float _fsqrt(float a);
 extern void WorldMap_ClampScrollOffsetToCursorX(void);
 extern void WorldMap_ClampScrollOffset(void);
-extern void func_020cab04(Self *, s32);
+extern void WorldMap_RunScreenFade(Self *, s32);
 extern void WorldMap_PlaySound(s32 x);
 extern void func_020cac64(s32 a);
 extern void WorldMap_UpdateAuctionState(Self *);
@@ -102,7 +102,7 @@ body:
             self->fn(1);
             if (firstUpdateHandled == 0) {
                 firstUpdateHandled = 1;
-                func_020cab04(self, 0);
+                WorldMap_RunScreenFade(self, 0);
                 self->fn(0x78);
             }
             if (movementUpdateCount % 3 == 0) WorldMap_PlaySound(0x8005);
@@ -115,7 +115,7 @@ cond:
     self->fn(0x78);
     func_020cac64(1);
     WorldMap_UpdateAuctionState(self);
-    func_020cab04(self, 1);
+    WorldMap_RunScreenFade(self, 1);
     func_0201f578(4, 4);
     func_020caa84(self, EventScript_QueueSceneEntry(5));
 }

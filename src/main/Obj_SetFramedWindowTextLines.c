@@ -41,7 +41,7 @@ extern void func_0204eb18(void *p);
 extern void MI_CpuFill8(void *, u32, u32);
 extern s32 Text_GetLineWidth(s32 v, s32 z);
 extern s16 TextObject_CreateWithGlyphUpload(S *s);
-extern void func_0204ccb4(s32 id, s32 v);
+extern void TextObject_SetAllGlyphPaletteOffsetsById(s32 id, s32 v);
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
@@ -88,8 +88,8 @@ cond1:
     i = 0;
     goto cond2;
 body2:
-    if (o->ids[i] != -1) func_0204ccb4(o->ids[i], o->f26c);
-    if (o->ids2[i] != -1) func_0204ccb4(o->ids2[i], o->f26c);
+    if (o->ids[i] != -1) TextObject_SetAllGlyphPaletteOffsetsById(o->ids[i], o->f26c);
+    if (o->ids2[i] != -1) TextObject_SetAllGlyphPaletteOffsetsById(o->ids2[i], o->f26c);
     i++;
 cond2:
     if (i < 10) goto body2;

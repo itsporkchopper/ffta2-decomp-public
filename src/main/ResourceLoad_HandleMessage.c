@@ -15,7 +15,7 @@ extern void Msg_LoadGroup(u32, u32, s32);
 extern s32 SystemData_GetTable(u32);
 extern void SystemData_LoadTable(u32, s32);
 extern u32 Unit_ResolveSelector(u32);
-extern u32 func_020a48b0(u32);
+extern u32 Unit_GetFaceTextureId(u32);
 extern void EventScript_EnsureChoiceFaceTexture(u32, u32);
 extern u32 Language_GetResourceIndex(void);
 extern u32 Language_GetResourceCode(void);
@@ -185,11 +185,11 @@ s32 ResourceLoad_HandleMessage(ResourceLoadGroupView *groupObject, u32 *messageW
                 switch (s->a) {
                 case 0:
                     c = s->b != 0 ? 1 : 0;
-                    EventScript_EnsureChoiceFaceTexture(func_020a48b0(Unit_ResolveSelector(s->f4 & 0xff)), c);
+                    EventScript_EnsureChoiceFaceTexture(Unit_GetFaceTextureId(Unit_ResolveSelector(s->f4 & 0xff)), c);
                     break;
                 case 1:
                     c = s->b != 0 ? 1 : 0;
-                    EventScript_EnsureChoiceFaceTexture(func_020a48b0(s->f4), c);
+                    EventScript_EnsureChoiceFaceTexture(Unit_GetFaceTextureId(s->f4), c);
                     break;
                 }
                 q->f8 = 0;

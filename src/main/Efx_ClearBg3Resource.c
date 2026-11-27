@@ -8,7 +8,7 @@ extern void MI_CpuFill8(void *p, s32 a, u32 b);
 extern void DC_FlushRange(void *p, u32 a);
 extern void GX_LoadBG3Scr(void *p, s32 a, u32 b);
 extern void Mem_FreeAny(void *p);
-extern void func_020e858c(void *o);
+extern void Efx_ReleaseBg3PayloadBuffers(void *o);
 
 void Efx_ClearBg3Resource(O *o)
 {
@@ -24,5 +24,5 @@ void Efx_ClearBg3Resource(O *o)
             Mem_FreeAny(h);
         }
     }
-    func_020e858c(o);
+    Efx_ReleaseBg3PayloadBuffers(o);
 }

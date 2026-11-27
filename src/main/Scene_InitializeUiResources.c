@@ -7,7 +7,7 @@ extern s32 Scene_GetSubmode(void);
 extern void Msg_LoadGroup();
 extern void HelpWindow_InitializeState(void);
 extern void UnitActor_ResetStatusIconState(void);
-extern void func_02088168();
+extern void Graphics_ConfigureFullscreenOverlay();
 void Scene_InitializeUiResources(s32 r4)
 {
     Text_SelectFontPaletteForScene(r4);
@@ -74,5 +74,5 @@ void Scene_InitializeUiResources(s32 r4)
         break;
     }
     UnitActor_ResetStatusIconState();
-    func_02088168(0, 0x4650);
+    Graphics_ConfigureFullscreenOverlay(0, 0x4650);
 }

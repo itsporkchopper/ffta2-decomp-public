@@ -1,14 +1,14 @@
 #include "types.h"
 
 typedef struct O { u8 pad[0x10]; u32 f10, f14; u16 f18; u16 pad2; u32 f1c, f20, f24, f28, f2c; } O;
-extern void func_020e858c(O *o);
+extern void Efx_ReleaseBg3PayloadBuffers(O *o);
 extern void MI_CpuCopy8(void *dst, void *src, u32 n);
 extern void *Mem_AllocByCategory(u32 a, s32 b);
 extern void *Mem_AllocTailByCategory(u32 a, s32 b);
 
 u8 *Efx_ReadBg3ResourcePayload(O *o, u8 *out)
 {
-    func_020e858c(o);
+    Efx_ReleaseBg3PayloadBuffers(o);
     MI_CpuCopy8(out, &o->f10, 4);
     MI_CpuCopy8(out + 4, &o->f14, 4);
     MI_CpuCopy8(out + 8, &o->f18, 2);

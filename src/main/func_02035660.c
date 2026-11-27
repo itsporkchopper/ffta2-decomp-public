@@ -60,8 +60,8 @@ extern void Array_CopySwappedPairs32(void *, void *, s32);
 extern void func_02036590(void *, void *, void *, s32);
 extern void func_020365e8(void *, void *, void *, s32);
 extern void func_02036640(void *, void *, void *, s32);
-extern void func_ov000_01ffc3f8(S *, s32 *, s32 *, s16 *, u16, s32 *, u32, u32);
-extern void func_ov000_01ffcab4(S *, s32 *, s16 *, u16, s32 *, u32, u32, u32, u32, u32, u32, u32);
+extern void Graphics_QueueMapRelativeTexturedTriangle(S *, s32 *, s32 *, s16 *, u16, s32 *, u32, u32);
+extern void Graphics_QueueTexturedFourVertexPrimitive(S *, s32 *, s16 *, u16, s32 *, u32, u32, u32, u32, u32, u32, u32);
 
 static inline void setg(u32 a, u32 c, u32 b) { data_02128b8c.f0 = a; data_02128b8c.f8 = b; data_02128b8c.fc = c; }
 
@@ -261,7 +261,7 @@ body:
             w.s.f4 = col[r5][3];
             if (w.s.f4 > 1) {
                 if (in->f1b8_1) w.va8[2] = 0x14000;
-                func_ov000_01ffc3f8(&w.s, w.m12c, w.va8, w.hd8,
+                Graphics_QueueMapRelativeTexturedTriangle(&w.s, w.m12c, w.va8, w.hd8,
                     (u16)(col[r5][0] | (col[r5][1] << 5) | (col[r5][2] << 10)),
                     w.vb4, s24, in->f1b4);
             }
@@ -313,7 +313,7 @@ body:
             w.s.f4 = col[r5][3];
             if (w.s.f4 > 1) {
                 if (in->f1b8_1) w.mec[14] = 0x14000;
-                func_ov000_01ffcab4(&w.s, w.mec, w.h90,
+                Graphics_QueueTexturedFourVertexPrimitive(&w.s, w.mec, w.h90,
                     (u16)(col[r5][0] | (col[r5][1] << 5) | (col[r5][2] << 10)),
                     w.v60, s24, in->f1b4, 0, 0, 0, 0, 1);
             }

@@ -1,13 +1,13 @@
 #include "types.h"
 typedef struct { u8 a, b, c, d, e, f; } T;
-extern void func_02098d58(void);
+extern void EfxAux_UpdateSavedNodePositions(void);
 extern void func_020bcdbc(void);
 extern T *func_020bcd80(void);
 extern void func_02022fac(u32 a, u32 b, u32 c, s32 d, s32 e, s32 f);
 s32 EventScript_OpApplyAuxPlaybackPositions(u8 *self, u8 *p) {
     T *t;
     if (p[2] == 0) {
-        func_02098d58();
+        EfxAux_UpdateSavedNodePositions();
         return 0x10;
     }
     func_020bcdbc();

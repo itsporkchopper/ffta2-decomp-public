@@ -5,7 +5,7 @@ typedef struct { u8 pad[0x20]; u32 f20; } R;
 extern L *func_020ca0dc(u8 *s);
 extern s32 func_020c7be8(u8 *s, s32 i, u32 *id, u16 *h);
 extern R *AbilityData_GetRecord(u32 h);
-extern s32 func_020c7d1c(u8 *s, s32 a, s32 b, u8 *c);
+extern s32 Battle_FindReachableSortedGridDestination(u8 *s, s32 a, s32 b, u8 *c);
 extern s32 func_020c8240(u8 *s, s32 a, s32 b, s32 c, s32 d, u8 *e, u8 *f, u8 *g, u8 *h);
 s32 func_020c82bc(u8 *self, s32 a, s32 b, s32 c, u16 *out, u8 *e, u8 *f)
 {
@@ -37,7 +37,7 @@ bd:
         if (w.pr[2] != 0xff) goto end;
         if ((*(u32 *)(self + 0x11008) & 2) == 0) goto end;
         if (f2 != 0) {
-            if (func_020c7d1c(self, b, 0xff, f2) != 0) return 3;
+            if (Battle_FindReachableSortedGridDestination(self, b, 0xff, f2) != 0) return 3;
         }
         return 0;
     }

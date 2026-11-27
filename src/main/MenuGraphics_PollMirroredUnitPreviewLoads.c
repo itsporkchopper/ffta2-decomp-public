@@ -4,7 +4,7 @@ typedef struct { u32 f0; u32 f4; u32 f8; u32 fc; } P;
 extern Ent data_02130c80[];
 extern struct { u8 pad[0x1c]; u32 f1c; } data_02130da0;
 extern struct { u8 pad[0x18]; u32 f18; } data_02130dec;
-extern u32 func_020a5524(u32, u32 *, u32 *, s32);
+extern u32 MenuGraphics_BeginUnitResourceRead(u32, u32 *, u32 *, s32);
 extern s32 func_020a5778(u32 *, u32, s32, u32);
 extern void func_020a57e0(u8 *, u32 *, s32, s32);
 extern void Graphics_Flip4bppTileHorizontally(u8 *);
@@ -34,7 +34,7 @@ body:
         }
         if (e->f0 == 3) {
             if (e->f10 == 0) {
-                e->f18 = func_020a5524(e->f4, &e->f10, &e->f14, 0);
+                e->f18 = MenuGraphics_BeginUnitResourceRead(e->f4, &e->f10, &e->f14, 0);
             } else if (func_020a5778(&e->f10, b, 0, e->f18) != 0) {
                 func_020a57e0(a, &e->f18, 3, 1);
                 k = 0;

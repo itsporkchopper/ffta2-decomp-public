@@ -78,7 +78,7 @@ typedef struct {
 extern u32 Graphics_AdvancePolygonId(void);
 extern s32 Texture_GetWidthCode(s32);
 extern s32 Texture_GetHeightCode(s32 a);
-extern void func_ov000_01ffb8bc(T2 *a, T1 *b, s16 *c, s16 *d, V *e, u32 f);
+extern void Graphics_QueueTexturedQuadWithMatrix43(T2 *a, T1 *b, s16 *c, s16 *d, V *e, u32 f);
 
 #pragma opt_strength_reduction off
 void func_020ea1f8(T1 *a, X *ctx, M *c)
@@ -194,7 +194,7 @@ body:
         ((s16 *)(u32)q)[8] = z;
         ((s16 *)(u32)q)[10] = e->y;
         ((s16 *)(u32)q)[11] = z;
-        func_ov000_01ffb8bc(&t2, &t1, ((s16 *)(u32)q), small, v, ret0);
+        Graphics_QueueTexturedQuadWithMatrix43(&t2, &t1, ((s16 *)(u32)q), small, v, ret0);
         i++;
     }
 cond:

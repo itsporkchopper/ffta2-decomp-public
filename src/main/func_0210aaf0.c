@@ -19,9 +19,9 @@ typedef struct {
 
 extern G data_02132410;
 
-extern void func_020e6474(s32 a);
+extern void UiWindow_IsNumericWindowAnimationComplete(s32 a);
 
 void func_0210aaf0(void)
 {
-    func_020e6474(3);
+    UiWindow_IsNumericWindowAnimationComplete(3);
 }

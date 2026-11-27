@@ -31,7 +31,7 @@ extern u32 func_020372e4(N *, u32);
 extern void func_02040bc8(N *, K *);
 extern u32 Color_ReadTransferResourcePayload(N *, u32);
 extern void func_02041a18(N *, K *);
-extern u32 func_02041af8(N *, u32);
+extern u32 Efx_ReadOamSpriteResourcePayload(N *, u32);
 extern void func_020e84c4(N *, K *);
 extern u32 Efx_ReadBg3ResourcePayload(N *, u32);
 
@@ -76,7 +76,7 @@ u32 Efx_ReadOrCreateResourcePayload(u32 a0)
     case 0x5c:
         n = Mem_AllocByCategory(0x24, 0);
         func_02041a18(n, &k);
-        a = func_02041af8(n, a);
+        a = Efx_ReadOamSpriteResourcePayload(n, a);
         break;
     case 0x5d:
         n = Mem_AllocByCategory(0x30, 0);

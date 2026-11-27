@@ -1,5 +1,5 @@
 #include "types.h"
-extern s32 func_020a5da0(void *k);
+extern s32 MenuGraphics_IsUnitResourceKeyReserved(void *k);
 extern void MenuGraphics_ReserveAndQueueUnitResourceTransfers(void *k);
 void MenuGraphics_EnsureUnitStripTransfers(void **a)
 {
@@ -8,7 +8,7 @@ void MenuGraphics_EnsureUnitStripTransfers(void **a)
     goto cond;
 body:
     if (a[i] != 0) {
-        if (func_020a5da0(a[i]) == 0) MenuGraphics_ReserveAndQueueUnitResourceTransfers(a[i]);
+        if (MenuGraphics_IsUnitResourceKeyReserved(a[i]) == 0) MenuGraphics_ReserveAndQueueUnitResourceTransfers(a[i]);
     }
     i++;
 cond:

@@ -11,7 +11,7 @@ extern u8 *Battle_GetContext(void);
 extern u32 Unit_GetByBattleSlot(u32);
 extern void UnitActor_SetAlpha(void *, u32);
 extern u32 func_0208ffd0(s32);
-extern void func_0208ffa4(s32, u32);
+extern void Map_SetEnvironmentLayerAlpha(s32, u32);
 extern void Map_GetViewPosition(s16 *, s16 *);
 extern void Map_FitViewToMapBounds(s32);
 extern void Graphics_FadeToBlack(s32, s32);
@@ -113,7 +113,7 @@ void DualScreen3D_RunEffectTask(S *self)
         if (p != 0) goto lb;
         n = func_0208ffd0(1);
         if (n > 1) {
-            func_0208ffa4(1, (u8)(n - 1));
+            Map_SetEnvironmentLayerAlpha(1, (u8)(n - 1));
             flag2 = 0;
         }
         if (ok != 0 && flag2 != 0) break;
@@ -215,7 +215,7 @@ lb2:
     p = (N *)p->next;
 lc2:
     if (p != 0) goto lb2;
-    func_0208ffa4(1, 0x1f);
+    Map_SetEnvironmentLayerAlpha(1, 0x1f);
     GraphicsTransfer_SetImmediateMode(0);
     func_020880f0(3, 0x3c);
     UNTIL(Graphics_IsScreenFadeComplete(3));

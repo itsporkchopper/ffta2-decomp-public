@@ -6,7 +6,7 @@
 
 typedef struct { u8 pad[0xc]; s32 f0c; } G;
 extern G *gMapControl;
-extern void func_ov000_01ffb53c(void *, s32, s32, void *, void *, void *, s32);
+extern void Graphics_QueueVertexColoredTexturedQuad(void *, s32, s32, void *, void *, void *, s32);
 
 typedef struct {
     u8 b0; u8 pad1[3]; u32 f4; u32 f8; u32 fc;
@@ -37,7 +37,7 @@ void func_0208c858(A *a, P *p, s32 x, s32 y, Opt *o)
             ip = o->f4;
         }
         if ((gMapControl->f0c << 21) >> 31 == 0) {
-            func_ov000_01ffb53c(p, x, y, a, (u8 *)a + 0x18, (u8 *)a + 0x20, ip);
+            Graphics_QueueVertexColoredTexturedQuad(p, x, y, a, (u8 *)a + 0x18, (u8 *)a + 0x20, ip);
             return;
         }
         *(vu32 *)0x40004a8 = (p->f28 >> 3) | (p->f0c << 26) | (p->f10 << 30) | (p->f14 << 20)

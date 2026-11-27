@@ -21,7 +21,7 @@ typedef struct {
 extern G gUiWindows;
 
 extern u32 UiTexture_FindFaceForUnit(u32 id);
-extern u32 func_020a48b0(u32 id);
+extern u32 Unit_GetFaceTextureId(u32 id);
 extern u32 UiTexture_RequestFaceById(u32 a, s32 b);
 
 #pragma opt_strength_reduction off
@@ -65,7 +65,7 @@ d2:
     if (i == 2) {
         return 0;
     }
-    e->f0 = UiTexture_RequestFaceById(func_020a48b0(id), 1);
+    e->f0 = UiTexture_RequestFaceById(Unit_GetFaceTextureId(id), 1);
     e->b4 = 0;
     e->flag = 0;
     if (e->f0 == 0) {

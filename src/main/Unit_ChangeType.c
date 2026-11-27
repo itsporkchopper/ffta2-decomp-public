@@ -13,7 +13,7 @@ extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void Unit_ClearEquipmentSlots(s32 a);
 extern void Unit_InitRecord(s32 a, UnitReinitConfigView *s);
 extern void Unit_LearnPrimaryAbilities(s32 a, s32 b);
-extern s32 func_020bc1e8(s32 a);
+extern s32 Unit_HasFixedLoadoutAbilityGroup(s32 a);
 extern s32 Unit_HasLearnedAbility(s32 a, s32 b);
 extern s32 Unit_CheckEquipment(s32 a, void *buf, u32 mask, s8 idx);
 extern void Unit_SetEquipmentSlot(s32 a, u8 i, u32 v, s32 one);
@@ -54,7 +54,7 @@ void Unit_ChangeType(s32 unit, u8 newUnitType)
         *(u16 *)(unit + 0xc) &= ~0x8000;
     }
     if (c != (u8)Unit_GetProperty(unit, 0xa)) {
-        if (func_020bc1e8(unit) != 0) {
+        if (Unit_HasFixedLoadoutAbilityGroup(unit) != 0) {
             if (c != 0x56) {
                 *(u8 *)(unit + 0xf) = c;
             }

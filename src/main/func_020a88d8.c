@@ -50,7 +50,7 @@ extern void MenuGraphics_ReleaseStateWhenReadsComplete(void);
 extern void MenuGraphics_InitializeState(void);
 extern void MenuGraphics_AppendUnitPreview(u32, s32);
 extern s32 Task_Create(s32, void *, s32, s32);
-extern void func_020aea28(void);
+extern void MenuGraphics_RunMirroredUnitPreviewSequence(void);
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 #pragma opt_propagation off
@@ -353,7 +353,7 @@ b5:
 c5:
             if (j < x5->b1) goto b5;
             if (found5 == 0) goto L3b;
-            data_02130510.f860 = Task_Create(3, func_020aea28, 0x2000, 0xaf);
+            data_02130510.f860 = Task_Create(3, MenuGraphics_RunMirroredUnitPreviewSequence, 0x2000, 0xaf);
             data_02130174.f10 = 0;
         }
         if (data_02130174.f10 == 0) return;

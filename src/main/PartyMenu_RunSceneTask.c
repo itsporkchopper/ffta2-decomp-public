@@ -1,0 +1,79 @@
+#include "types.h"
+extern char abs_0000000b[];
+
+typedef struct { u8 b0; u8 pad[3]; s32 f4; } E9C;
+typedef struct { u8 pad[8]; s32 f8; } T;
+extern E9C data_0212ee9c;
+extern void func_0208ac00(s32);
+extern void func_0208ac20(s32);
+extern void UnitRoster_GetArray(void);
+extern void func_0208abe0(void);
+extern void Overlay_LoadById(s32, s32);
+extern void Overlay_UnloadById(s32);
+extern u16 *Scene_GetPreviousState(void);
+extern s32 func_020918d4(void);
+extern void func_020918e4(s32);
+extern void func_02091984(s32);
+extern s32 EventScript_QueueSceneEntry(s32);
+extern void EventScript_PopQueuedScript(void);
+extern void EventScript_Enqueue(s32);
+extern void Scene_RequestChange(s32);
+extern void func_ov011_02143858(T *);
+
+void PartyMenu_RunSceneTask(T *t)
+{
+    u16 *p;
+    s32 r;
+
+    switch (t->f8) {
+    case 0:
+        func_0208ac00(1);
+        if (data_0212ee9c.b0 == 3 || data_0212ee9c.b0 == 7) {
+            func_0208ac20(0);
+        }
+        if (data_0212ee9c.b0 == 0 || data_0212ee9c.b0 == 5) {
+            UnitRoster_GetArray();
+            func_0208abe0();
+        }
+        if ((u8)(data_0212ee9c.b0 + 0xfc) <= 1) {
+            func_0208ac00(0);
+        }
+        t->f8 = 3;
+        Overlay_LoadById((s32)abs_0000000b, 1);
+        return;
+    case 1:
+        p = Scene_GetPreviousState();
+        r = *p;
+        t->f8 = 2;
+        if (func_020918d4() == 10) {
+            r = 4;
+            func_020918e4(0);
+        } else if (r == 2) {
+            switch (p[1]) {
+            case 3:
+                func_02091984(1);
+                r = EventScript_QueueSceneEntry(3);
+                break;
+            case 4:
+                func_02091984(1);
+                r = EventScript_QueueSceneEntry(4);
+                EventScript_PopQueuedScript();
+                EventScript_Enqueue(8);
+                break;
+            case 6:
+                func_02091984(1);
+                r = EventScript_QueueSceneEntry(6);
+                EventScript_PopQueuedScript();
+                EventScript_Enqueue(8);
+                break;
+            }
+        }
+        Overlay_UnloadById((s32)abs_0000000b);
+        func_0208ac20(0);
+        Scene_RequestChange(r);
+        return;
+    default:
+        func_ov011_02143858(t);
+        return;
+    }
+}

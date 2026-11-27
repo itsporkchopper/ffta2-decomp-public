@@ -9,7 +9,7 @@ extern s32 Text_GetLineWidth(s32 a, s32 b);
 extern s32 Text_GetFormattedValueWidth(s32 a);
 extern void *Heap_AllocById(s32 a, s32 b);
 extern s32 _s32_div_f(s32 a, s32 b);
-extern void *func_0204c878(void *d);
+extern void *TextObject_CreateFromParametersThunk(void *d);
 extern s32 func_02051760(void *h);
 extern void Obj_RefreshListGlyphUploads(void *s);
 
@@ -181,7 +181,7 @@ b2:
             d.y = s->y + 0x11 + i * 16 - z * 16;
         }
         d.f4 = -300;
-        s->a[i] = func_0204c878(&d);
+        s->a[i] = TextObject_CreateFromParametersThunk(&d);
         tmp = func_02051760(s->a[i]);
         if (maxa < tmp) maxa = tmp;
         if (c->q[i] != 0) {
@@ -201,7 +201,7 @@ b2:
                 break;
             }
             }
-            s->b[i] = func_0204c878(&d);
+            s->b[i] = TextObject_CreateFromParametersThunk(&d);
             s->fl[i] |= 2;
             tmp = func_02051760(s->b[i]);
             if (maxb < tmp) maxb = tmp;

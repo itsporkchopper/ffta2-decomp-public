@@ -58,8 +58,8 @@ typedef struct {
 } Self;
 
 extern s32 func_0208ac10(void);
-extern void func_0210a9e0(s32, s32);
-extern void func_020e6328(s32);
+extern void UiWindow_ShowComparisonNumber(s32, s32);
+extern void UiWindow_GetOrCreateNumericWindowWithDefaults(s32);
 extern void UiTextPanel_SetGroupOffset(s32, s32, s32);
 extern void func_ov011_02134aec(Self *);
 extern void PartyMenu_ShowMessagePanelForView(Self *, s32, s32);
@@ -81,8 +81,8 @@ s32 PartyMenu_PrepareEquipmentComparisonList(Self *self) {
     E *e;
     s32 r;
     if (func_0208ac10() == 5) {
-        func_0210a9e0(0, -0xe);
-        func_020e6328(0);
+        UiWindow_ShowComparisonNumber(0, -0xe);
+        UiWindow_GetOrCreateNumericWindowWithDefaults(0);
         UiTextPanel_SetGroupOffset(0, 0, -0x20);
     }
     func_ov011_02134aec(self);

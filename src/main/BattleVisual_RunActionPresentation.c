@@ -10,7 +10,7 @@ extern s32 Battle_GetContext(void);
 extern void MI_CpuCopy8(void *, void *, s32);
 extern void Unit_ClearEquippedWeapons(void *);
 extern void MI_CpuFill8(void *, s32, s32);
-extern void func_0207c7a0(ActionPresentationContextAccess *, ActionPresentationInputAccess *, void *);
+extern void BattleVisual_PrepareAndPlayActionAnimations(ActionPresentationContextAccess *, ActionPresentationInputAccess *, void *);
 extern s32 func_0207c5c4(ActionPresentationInputAccess *);
 extern void func_02080f38(ActionPresentationContextAccess *, ActionPresentationInputAccess *);
 extern s32 func_0207c448(ActionPresentationInputAccess *);
@@ -44,7 +44,7 @@ void BattleVisual_RunActionPresentation(ActionPresentationContextAccess *battleC
         }
     }
     MI_CpuFill8(&workspace.resourceStorage, 0, 0xa0);
-    func_0207c7a0(battleContext, actionContext, &workspace.resourceStorage);
+    BattleVisual_PrepareAndPlayActionAnimations(battleContext, actionContext, &workspace.resourceStorage);
     if (func_0207c5c4(actionContext) != 0) {
         func_02080f38(battleContext, actionContext);
     } else if (func_0207c448(actionContext) != 0) {

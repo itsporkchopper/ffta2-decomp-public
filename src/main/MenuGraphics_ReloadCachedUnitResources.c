@@ -3,7 +3,7 @@ typedef struct { u8 pad[0x2e0]; u32 key; u32 f2e4; u32 f2e8; u32 f2ec; u8 pad2[0
 typedef struct { u8 e[0x90]; B b[0x18]; } G;
 extern G *data_0213050c;
 extern struct { u8 pad[0xc0]; u32 fc0; } data_02130510;
-extern u32 func_020a5524(u32, u32 *, u32 *, s32);
+extern u32 MenuGraphics_BeginUnitResourceRead(u32, u32 *, u32 *, s32);
 extern s32 MenuGraphics_FindUnitResourceSlot(u32);
 extern void MenuGraphics_ResetUnitResourceSlot(void);
 extern void MenuGraphics_RebuildStripStatusIconSelections(void);
@@ -18,7 +18,7 @@ body:
     {
         B *b = &data_0213050c->b[i];
         if (b->key != 0 && b->f2e4 == 0 && b->f2ec == 0) {
-            b->f2ec = func_020a5524(b->key, &b->f2e4, &b->f2e8, 0);
+            b->f2ec = MenuGraphics_BeginUnitResourceRead(b->key, &b->f2e4, &b->f2e8, 0);
             if (MenuGraphics_FindUnitResourceSlot(b->key) != 0) {
                 MenuGraphics_ResetUnitResourceSlot();
             }

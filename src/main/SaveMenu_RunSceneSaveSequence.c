@@ -22,7 +22,7 @@ extern s32 AudioStream_GetVolumePercent(void);
 extern void AudioStream_RequestDrain(void);
 extern s32 AudioStream_IsDrainComplete(void);
 extern void AudioStream_Stop(void);
-extern s32 func_02089b4c(T *t);
+extern s32 SaveMenu_WriteSlotTwoWithResultMessage(T *t);
 extern void EventScript_ReleaseResourcesAndResetSelection(u32 a);
 extern void EventScript_LoadResourcesFromSavedSelection(u32 a);
 extern void EventScript_Enqueue(u32 a);
@@ -69,7 +69,7 @@ s32 SaveMenu_RunSceneSaveSequence(T *t)
         AudioStream_Stop();
     }
     t->f0c(1);
-    r = func_02089b4c(t);
+    r = SaveMenu_WriteSlotTwoWithResultMessage(t);
     t->f0c(1);
     p = func_020bca7c();
     *p &= ~0x200;

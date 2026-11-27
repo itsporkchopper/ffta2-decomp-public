@@ -29,7 +29,7 @@ extern void func_ov000_01ffd06c(s32, s32, s32, s32);
 extern s32 _s32_div_f(s32, s32);
 extern s32 func_02090f08(void);
 extern void *func_02090f8c(void);
-extern s32 func_02090f60(void);
+extern s32 Map_GetRectangleCutoutCount(void);
 extern u16 Color_ModulateBgr555WithRgba(Cr *, u32);
 extern Q *Graphics_SubtractRectsFromColorQuad(Q *, void *, s32, Q *);
 
@@ -218,7 +218,7 @@ ob:
     c3 = col;
     o = out;
     rc2 = func_02090f8c();
-    oe = Graphics_SubtractRectsFromColorQuad(&q, rc2, func_02090f60(), out);
+    oe = Graphics_SubtractRectsFromColorQuad(&q, rc2, Map_GetRectangleCutoutCount(), out);
     W(0x4000500, 1);
     if (oe != out) {
         do {
@@ -249,7 +249,7 @@ ob:
         q.s[7] = sy;
         o = out;
         rc2 = func_02090f8c();
-        oe = Graphics_SubtractRectsFromColorQuad(&q, rc2, func_02090f60(), out);
+        oe = Graphics_SubtractRectsFromColorQuad(&q, rc2, Map_GetRectangleCutoutCount(), out);
         if (oe != out) {
             do {
                 j = 0;
@@ -281,7 +281,7 @@ ob:
         q.s[7] = yb;
         o = out;
         rc2 = func_02090f8c();
-        oe = Graphics_SubtractRectsFromColorQuad(&q, rc2, func_02090f60(), out);
+        oe = Graphics_SubtractRectsFromColorQuad(&q, rc2, Map_GetRectangleCutoutCount(), out);
         if (oe != out) {
             do {
                 j = 0;

@@ -10,7 +10,7 @@ typedef struct {
 } A;
 
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern s32 func_02086e90(A *a);
+extern s32 Graphics_ConfigureScreenFadeFromDescriptor(A *a);
 
 s32 Graphics_ConfigureMainScreenFade(u32 mode, u8 vol, u16 fa)
 {
@@ -21,5 +21,5 @@ s32 Graphics_ConfigureMainScreenFade(u32 mode, u8 vol, u16 fa)
     a.vol = vol;
     a.fa = fa;
     a.fc = 1;
-    return func_02086e90(&a);
+    return Graphics_ConfigureScreenFadeFromDescriptor(&a);
 }

@@ -76,7 +76,7 @@ extern void Obj_SetUpdateEnabled(Obj *, s32);
 extern void Obj_SetDrawEnabled(Obj *, s32);
 extern Tab *UiTexture_FindWindowTitle(s32);
 extern Rect *UiTexture_GetWindowTitleRect(s32);
-extern s32 func_02053f8c(void);
+extern s32 Obj_GetWindowPaletteIndex(void);
 extern s32 UiTexture_GetPaletteAddress(Tab *, s32);
 extern void *UiTexture_FindByName(const u8 *);
 extern Rect *UiTexture_GetRect(void *, s32);
@@ -120,7 +120,7 @@ Obj *Obj_CreateFramedWindow(Par *p, u32 a, s32 b)
         s->w28 = t1->b10;
         s->w2c = t1->b11;
         s->w30 = t1->f38;
-        q = func_02053f8c();
+        q = Obj_GetWindowPaletteIndex();
         hh1 = t1->h12;
         s->w34 = q * hh1 + UiTexture_GetPaletteAddress(t1, 0);
         s->w38 = x;
@@ -310,7 +310,7 @@ c3:
         o->f184 = t->b10;
         o->f188 = t->b11;
         o->f18c = t->f38;
-        q = func_02053f8c();
+        q = Obj_GetWindowPaletteIndex();
         hh = t->h12;
         o->f190 = q * hh + UiTexture_GetPaletteAddress(t, 0);
     }

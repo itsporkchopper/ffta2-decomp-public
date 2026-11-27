@@ -11,7 +11,7 @@ typedef struct {
     s32 f8;
 } B;
 
-extern void func_02104da0(void);
+extern void MenuWidget_HandleValueChoiceHostMessage(void);
 extern void UiObj_Create(s32, s32, void *, void *);
 
 void func_02105064(u8 a, s32 b)
@@ -21,5 +21,5 @@ void func_02105064(u8 a, s32 b)
     x.a = a;
     x.b = b;
     y.f4 = &x;
-    UiObj_Create(0, 0x90, func_02104da0, &y);
+    UiObj_Create(0, 0x90, MenuWidget_HandleValueChoiceHostMessage, &y);
 }

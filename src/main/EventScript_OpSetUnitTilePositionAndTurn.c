@@ -1,11 +1,11 @@
 #include "types.h"
-extern void func_020970d8(void);
+extern void EventScript_RestoreBattleUnitsAndMapObjects(void);
 extern void func_020941b8(void);
 extern s32 EventScript_SetUnitTilePositionAndTurn(u32 a, u32 b, u32 c, u32 d);
 s32 EventScript_OpSetUnitTilePositionAndTurn(u8 *self, u8 *p) {
     s32 r;
     if (p[2] == 0xff) {
-        func_020970d8();
+        EventScript_RestoreBattleUnitsAndMapObjects();
         *(void **)(self + 0x1c) = (void *)func_020941b8;
         return 0x15;
     }

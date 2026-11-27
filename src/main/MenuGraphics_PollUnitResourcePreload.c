@@ -6,7 +6,7 @@ extern u32 data_02130174[];
 extern u32 data_0211d2ac[];
 extern void MenuGraphics_InitializeState(void);
 extern s32 UnitList_CollectUnits(u32, u32, u32 *, u32);
-extern u32 func_020a5524(u32, u32 *, u32 *, u32);
+extern u32 MenuGraphics_BeginUnitResourceRead(u32, u32 *, u32 *, u32);
 extern s32 func_020a5778(u32 *, u8 *, u32, u32);
 extern u32 MenuGraphics_FindUnitTransferSlot(u32);
 extern void MI_CpuCopy8(void *, void *, u32);
@@ -34,7 +34,7 @@ s32 MenuGraphics_PollUnitResourcePreload(void)
     b1:
         e = &data_0213050c->e[i];
         e->f2e0 = buf[i];
-        e->f2ec = func_020a5524(e->f2e0, &e->f2e4, &e->f2e8, 0);
+        e->f2ec = MenuGraphics_BeginUnitResourceRead(e->f2e0, &e->f2e4, &e->f2e8, 0);
         i++;
     c1:
         if (i < n) goto b1;

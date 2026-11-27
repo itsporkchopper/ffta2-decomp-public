@@ -4,7 +4,7 @@ extern int Efx_ReadTextureResourcePayload(N *);
 extern int Efx_ReadSpriteResourcePayload(N *);
 extern int func_020372e4(N *);
 extern int Color_ReadTransferResourcePayload(N *);
-extern int func_02041af8(N *);
+extern int Efx_ReadOamSpriteResourcePayload(N *);
 extern int Efx_ReadBg3ResourcePayload(N *);
 
 int Efx_ReadResourcePayloadByKind(N *n, int r) {
@@ -14,7 +14,7 @@ int Efx_ReadResourcePayloadByKind(N *n, int r) {
     case 0x50: r = Efx_ReadSpriteResourcePayload(n); break;
     case 0x51: r = func_020372e4(n); break;
     case 0x5b: r = Color_ReadTransferResourcePayload(n); break;
-    case 0x5c: r = func_02041af8(n); break;
+    case 0x5c: r = Efx_ReadOamSpriteResourcePayload(n); break;
     case 0x5d: r = Efx_ReadBg3ResourcePayload(n); break;
     default: break;
     }

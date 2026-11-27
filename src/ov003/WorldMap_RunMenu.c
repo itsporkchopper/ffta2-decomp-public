@@ -11,7 +11,7 @@ extern void WorldMap_SetAreaInfoPanelVisible(u32 a);
 extern void WorldMap_SetNodeInfoPanelVisible(u32 a);
 extern s32 WorldMap_RunMainMenu(u32 a);
 extern s32 func_ov003_02132fe8(u32 a);
-extern void func_02112d28(u32 a);
+extern void System_RunOptionsMenu(u32 a);
 extern void Pad_ClearPressed(void);
 
 void WorldMap_RunMenu(u32 a)
@@ -45,7 +45,7 @@ void WorldMap_RunMenu(u32 a)
             if (r != 1) {
                 continue;
             }
-            func_02112d28(a);
+            System_RunOptionsMenu(a);
         }
     }
     data_0213143c = 0;

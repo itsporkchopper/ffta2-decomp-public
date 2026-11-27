@@ -111,7 +111,7 @@ extern s32 SaveData_GetFlag(u16 a);
 extern void SaveData_SetFlag(u16 a, s32 b);
 extern void SaveData_SetByteVariable(u16 a, s32 b);
 extern s32 func_020d0f00(u8 a, void *b, void *c);
-extern void func_020d0f0c(s32 a, s32 b);
+extern void EfxCommon_StartCachedInstanceSequenceFromByteId(s32 a, s32 b);
 extern WorldMapEffectSlotAccess *WorldMap_AllocateEffectSlot(void);
 extern void WorldMap_BlitNodeImages(void *obj, void *dst, u32 w, s32 start, s32 end, void *buf);
 extern void *UiTexture_CreateFromPixelBuffer(void *a, void *b, const char *c, s32 d);
@@ -222,7 +222,7 @@ void WorldMap_LoadAreaMap(YieldCallbackAccess *yieldContext)
     effectSlot->f4c = k;
     effectSlot->depth = 0x15fd8;
     effectSlot->effectHandle = func_020d0f00(1, &effectSlot->transformMatrix[0], &effectSlot->f4c);
-    func_020d0f0c(effectSlot->effectHandle, 1);
+    EfxCommon_StartCachedInstanceSequenceFromByteId(effectSlot->effectHandle, 1);
     areaFileWords = GP(s32 *, 0xdc);
     nodeCount = areaFileWords[0];
     pts = (WorldMapPointAccess *)(areaFileWords + 2);
@@ -290,7 +290,7 @@ node_create:
             effectSlot->depth = 0x163c0;
             effectSlot->f4c = 0;
             effectSlot->effectHandle = func_020d0f00(effectChoice, &effectSlot->transformMatrix[0], &effectSlot->f4c);
-            func_020d0f0c(effectSlot->effectHandle, 1);
+            EfxCommon_StartCachedInstanceSequenceFromByteId(effectSlot->effectHandle, 1);
             k++;
             GP(AreaNodeRuntimeAccess *, 0x8360)[j].s0 = 1;
             GP(AreaNodeRuntimeAccess *, 0x8360)[j].s2 = 0;
@@ -339,7 +339,7 @@ node_create:
         }
         effectSlot->effectHandle = func_020d0f00(slotEffectChoice, &effectSlot->transformMatrix[0], &effectSlot->f4c);
     }
-    func_020d0f0c(effectSlot->effectHandle, 1);
+    EfxCommon_StartCachedInstanceSequenceFromByteId(effectSlot->effectHandle, 1);
     depthSortEntries = alloc(nodeCount * 8);
     k = 0;
     goto fill_test;

@@ -7,7 +7,7 @@ extern void Overlay_LoadSlot(s32);
 extern s32 Title_Main(u8 *);
 extern void Overlay_UnloadCurrent(void);
 extern void Rand_Init(void);
-extern s32 func_020da914(u8 *, s32);
+extern s32 Setup_RunInitialEventSequence(u8 *, s32);
 extern s32 func_0210ce84(void);
 extern void SaveData_SetFlag(s32, s32);
 extern void SaveMenu_SetMode(s32);
@@ -32,7 +32,7 @@ void Title_RunScene(u8 *o)
     Rand_Init();
     switch (s) {
     case 0:
-        r = func_020da914(o, data_02132e50.f1);
+        r = Setup_RunInitialEventSequence(o, data_02132e50.f1);
         if (func_0210ce84() != 0) {
             SaveData_SetFlag(0x37, 1);
             SaveData_SetFlag(0x74a, 1);

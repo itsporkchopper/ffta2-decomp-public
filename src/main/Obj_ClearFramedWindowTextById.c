@@ -6,11 +6,11 @@ extern G gObjManager;
 extern Obj *Obj_FindById(s32 id);
 
 struct Obj { u8 pad0[0xc]; s32 type; };
-extern void func_02050630(Obj *o);
+extern void Obj_DestroyFramedWindowTextObjects(Obj *o);
 void Obj_ClearFramedWindowTextById(s32 id)
 {
     Obj *o = Obj_FindById(id);
     if (o == 0) return;
     if (o->type != 1) return;
-    func_02050630(o);
+    Obj_DestroyFramedWindowTextObjects(o);
 }

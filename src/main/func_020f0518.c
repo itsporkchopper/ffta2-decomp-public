@@ -65,8 +65,8 @@ extern V4 Curve_EvaluateVector(E *, s32);
 extern void VEC_Fx16Normalize(V3s *, V3s *);
 extern void *Graphics_GetProjectionMatrix(void);
 extern u8 *Graphics_GetDepthScaledViewMatrix(void);
-extern void func_ov000_01ffc76c(SA *, M44 *, Quad *, u32, s32, s32, void *, u8 *, s32);
-extern void func_ov000_01ffcab4(SA *, M44 *, Quad *, u32, UV *, s32, s32, s32, s32, void *, u8 *, s32);
+extern void Graphics_QueueSolidFourVertexPrimitive(SA *, M44 *, Quad *, u32, s32, s32, void *, u8 *, s32);
+extern void Graphics_QueueTexturedFourVertexPrimitive(SA *, M44 *, Quad *, u32, UV *, s32, s32, s32, s32, void *, u8 *, s32);
 
 #define NRM(p) if ((p).x != 0 || (p).y != 0 || (p).z != 0) VEC_Fx16Normalize(&(p), &(p))
 #define DIRV(p, hi, lo) { s16 dy = a->y[hi] - a->y[lo]; s16 dx = a->x[hi] - a->x[lo]; (p).x = dx; (p).z = 0; (p).y = dy; NRM(p); }
@@ -180,7 +180,7 @@ bj:
         q.v[3].z = 0;
         if (g->f0) mtx.m[14] = 0x14000;
         else mtx.m[14] = a->f200;
-        func_ov000_01ffc76c(&s, &mtx, &q, v30, v20, a->f20c, Graphics_GetProjectionMatrix(), Graphics_GetDepthScaledViewMatrix(), 2);
+        Graphics_QueueSolidFourVertexPrimitive(&s, &mtx, &q, v30, v20, a->f20c, Graphics_GetProjectionMatrix(), Graphics_GetDepthScaledViewMatrix(), 2);
         i++;
     c5:
         if (!(i < g->n - 1)) break;
@@ -264,7 +264,7 @@ bj:
         uv.v[3].x = v2c * (i2 + 1) - v8c.x;
         if (g->f0) mtx.m[14] = 0x14000;
         else mtx.m[14] = a->f200;
-        func_ov000_01ffcab4(&s, &mtx, &q, v30, &uv, v20, a->f20c, 0, 0, Graphics_GetProjectionMatrix(), Graphics_GetDepthScaledViewMatrix(), 2);
+        Graphics_QueueTexturedFourVertexPrimitive(&s, &mtx, &q, v30, &uv, v20, a->f20c, 0, 0, Graphics_GetProjectionMatrix(), Graphics_GetDepthScaledViewMatrix(), 2);
         i2++;
     c2:
         if (!(i2 < g->n - 1)) break;

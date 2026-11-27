@@ -33,7 +33,7 @@ extern void Obj_CloseAndDestroy(O *, int *, int);
 extern void Auction_QueueSpriteAnimationCommand(u32, int, int, int, int);
 extern int Auction_IsSpriteCommandQueueEmpty(u32);
 extern void Auction_PresentAndStoreBidderResult(O *, int, int);
-extern void func_020e8964(O *, int);
+extern void Auction_RunScreenFade(O *, int);
 extern void Task_Kill(int);
 
 
@@ -102,6 +102,6 @@ c2:
         o->fn(1);
     }
     Auction_PresentAndStoreBidderResult(o, 1, 0);
-    func_020e8964(o, 1);
+    Auction_RunScreenFade(o, 1);
     Task_Kill(t);
 }

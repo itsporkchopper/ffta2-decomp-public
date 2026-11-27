@@ -55,7 +55,7 @@ extern void UnitActor_SetPaletteUpdatesEnabled(void *, u32);
 extern void Map_SetLayerColor(u32, u32);
 extern void Map_SetLayerColorIntensity(u32, u32);
 extern void Map_SetLayerColorMode(u32, u32);
-extern void func_0208ffa4(u32, u32);
+extern void Map_SetEnvironmentLayerAlpha(u32, u32);
 extern s32 func_0208ffd0(u32);
 extern void Mem_FreeAny(void *);
 extern void MI_CpuFill8(void *, u32, u32);
@@ -172,7 +172,7 @@ void func_020264fc(void)
             Map_SetLayerColorIntensity(2, 0x1f);
             Map_SetLayerColorMode(2, 0);
             Map_SetLayerColor(1, 0x7fff);
-            func_0208ffa4(1, 0x1f);
+            Map_SetEnvironmentLayerAlpha(1, 0x1f);
             Map_SetLayerColorIntensity(1, 0x1f);
             Map_SetLayerColorMode(1, 0);
             k = 0;
@@ -314,7 +314,7 @@ void func_020264fc(void)
                 d = data_02128340.w[28] * dt + data_02128340.w[29];
                 data_02128340.w[29] = d;
                 Map_SetLayerColor(1, col);
-                func_0208ffa4(1, (d >> 12) & 0xff);
+                Map_SetEnvironmentLayerAlpha(1, (d >> 12) & 0xff);
             }
         }
     }
@@ -326,7 +326,7 @@ void func_020264fc(void)
         s8 v = func_0208ffd0(1);
         v = v - 1;
         if (v <= 1) v = 1;
-        func_0208ffa4(1, (u8)v);
+        Map_SetEnvironmentLayerAlpha(1, (u8)v);
         break;
     }
     case 2: {
@@ -336,7 +336,7 @@ void func_020264fc(void)
             data_02128300 = 0;
             v = 0x1f;
         }
-        func_0208ffa4(1, (u8)v);
+        Map_SetEnvironmentLayerAlpha(1, (u8)v);
         break;
     }
     }

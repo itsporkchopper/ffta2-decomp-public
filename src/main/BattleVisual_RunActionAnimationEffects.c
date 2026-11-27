@@ -42,8 +42,8 @@ extern void func_020d6c9c(u32 a);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern u32 BattleVisual_GetEffectiveAbilityId(ActionInputAccess *w);
 extern void BattleVisual_CreateActorRenderCopies(UnitActionStepStateAccess *q, ActionInputAccess *w);
-extern void func_02041584(u32 a);
-extern void func_020d3a2c(u32 a);
+extern void EfxElement_SetOamSpriteDrawingSuppressed(u32 a);
+extern void BattleEffect_SetActorPaletteTransfersSuppressed(u32 a);
 extern void *Task_Create(u32 a, void *f, u32 b, u32 c);
 extern void Task_Pause(TaskYieldAccess *v);
 extern ActionVisualDefinitionAccess *func_020cb14c(u32 a);
@@ -67,7 +67,7 @@ extern void Sound_PlayBattleEffect(u32 a);
 extern void UnitActor_SetAnimationPaused(u32 a, u32 b);
 extern u32 func_0207f220(ActionInputAccess *w);
 extern void EfxPool_CreateInstance(ActionEffectRequestAccess *e);
-extern u32 func_0205913c(u8 *buf, u32 a);
+extern u32 UnitActor_CollectFirstLayerAnimationEvents(u8 *buf, u32 a);
 extern s32 Array_ContainsS16(u8 *buf, u32 r6, u32 n);
 extern Nd *BattleVisual_FindItemEffectResourceEntry(u32 a, u32 *b);
 extern u32 ItemData_GetRecord(u32 a);
@@ -203,8 +203,8 @@ void BattleVisual_RunActionAnimationEffects(ActionPresentationContextAccess *bat
     if (actionContext->h2c & 0x10) abilityId = actionContext->overrideAbilityId;
     BattleVisual_CreateActorRenderCopies(&unitStepState, actionContext);
     if (actionContext->h2c & 0x20) {
-        func_02041584(1);
-        func_020d3a2c(1);
+        EfxElement_SetOamSpriteDrawingSuppressed(1);
+        BattleEffect_SetActorPaletteTransfersSuppressed(1);
     }
     if (resources->scriptVm != 0) {
         TaskUserDataAccess *scriptTask;
@@ -321,7 +321,7 @@ void BattleVisual_RunActionAnimationEffects(ActionPresentationContextAccess *bat
     }
     YIELD(1);
     if (actor == 0) cueCount = 0;
-    else cueCount = func_0205913c(buf104, actor);
+    else cueCount = UnitActor_CollectFirstLayerAnimationEvents(buf104, actor);
     if (fA == 0 && Array_ContainsS16(buf104, cueCount, 0) != 0) { r10 = 1; fA = 1; }
     if (fL == 0 && Array_ContainsS16(buf104, cueCount, 2) != 0) { r10 = 1; fL = 1; }
     if (r10 != 0) {
@@ -508,8 +508,8 @@ done:
     do { YIELD(1); } while (scriptState.scriptTaskPending != 0);
     w2: if (unitSteps.task != 0) { YIELD(1); goto w2; }
     do { YIELD(1); } while (BattleVisual_IsItemEffectSequenceWaitComplete(&resources->itemEffectCount) == 0);
-    func_020d3a2c(0);
-    func_02041584(0);
+    BattleEffect_SetActorPaletteTransfersSuppressed(0);
+    EfxElement_SetOamSpriteDrawingSuppressed(0);
     do { YIELD(1); } while (data_02128340.b2);
     UnitActor_QueueAllAnimationWaits(OTHER);
     {

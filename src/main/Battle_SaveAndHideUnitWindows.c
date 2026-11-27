@@ -4,7 +4,7 @@ extern void UiTextPanel_HideGroup(s32);
 extern u8 MapCursor_GetMode(void);
 extern void func_020a0798(s32);
 extern s32 Battle_GetBusyUnitWindowCode(void);
-extern u8 func_02047abc(void);
+extern u8 UiWindow_GetSharedWindowActivityMask(void);
 extern void func_02047808(u8 *, s32);
 extern s32 func_0204782c(s32);
 extern void Battle_SetUnitWindowSelection(s32, s32, s32, s32);
@@ -21,7 +21,7 @@ b1:
     vt->f(1);
 c1:
     if (Battle_GetBusyUnitWindowCode() != 0) goto b1;
-    *c = func_02047abc();
+    *c = UiWindow_GetSharedWindowActivityMask();
     func_02047808(d, 0);
     func_02047808(d + 8, 1);
     *s0 = func_0204782c(0);
@@ -38,5 +38,5 @@ c2:
 b3:
     vt->f(1);
 c3:
-    if (func_02047abc() != 0) goto b3;
+    if (UiWindow_GetSharedWindowActivityMask() != 0) goto b3;
 }

@@ -10,7 +10,7 @@ typedef struct {
 
 extern s32 Unit_GetProperty(s32 p, s32 k);
 extern void Unit_LearnAbility(s32 p, s32 k, s32 v, s32 f);
-extern s32 func_020bc1e8(s32 p);
+extern s32 Unit_HasFixedLoadoutAbilityGroup(s32 p);
 extern void Unit_LearnPrimaryAbilities(s32 p, s32 k);
 
 static inline BOOL chk(s32 p)
@@ -34,7 +34,7 @@ void Unit_LearnTemplateAbilities(s32 p, Q *q)
         Unit_LearnAbility(p, 0xa, q->h18, 0);
     }
     r = Unit_GetProperty(p, 0xb) & 0xff;
-    if (func_020bc1e8(p) != 0) {
+    if (Unit_HasFixedLoadoutAbilityGroup(p) != 0) {
         if (q->b1a == 0x56) goto skip;
     }
     if (r == 0) goto skip;
@@ -43,7 +43,7 @@ void Unit_LearnTemplateAbilities(s32 p, Q *q)
     Unit_LearnAbility(p, 0xb, q->h20, 0);
     Unit_LearnAbility(p, 0xb, q->h22, 0);
 skip:
-    func_020bc1e8(p);
+    Unit_HasFixedLoadoutAbilityGroup(p);
     Unit_LearnAbility(p, 0, q->h24, 1);
     Unit_LearnAbility(p, 0, q->h26, 2);
     Unit_LearnPrimaryAbilities(p, 0);

@@ -28,11 +28,11 @@ extern V16 Curve_EvaluateVector(void *, u32);
 extern s32 Curve_EvaluateChannel(void *, s32);
 extern s32 func_ov000_01ffed38(void *, s32);
 extern s32 func_ov000_01ffe35c(s32);
-extern void func_ov000_01ffe66c(void *, void *, void *);
+extern void Mtx_BuildBasisFromYDirection(void *, void *, void *);
 extern void Vec3_AddTo(void *, void *);
 extern void Mtx_BuildFromRotation(void *, void *, u32);
 extern void MTX_ScaleApply44(void *, void *, u32, u32, u32);
-extern void func_ov000_01ffe7a4(void *, void *, void *);
+extern void Mtx_BuildBasisFromXDirection(void *, void *, void *);
 extern void MTX_Concat44(void *, void *, void *);
 extern s32 Rand_NextBelow(s32);
 extern void Mtx_SetCurrent(void *);
@@ -76,7 +76,7 @@ void func_0202d574(u8 *o, s32 t)
     case 2:
         break;
     case 3:
-        func_ov000_01ffe66c(&m1, o + 0x11c, o + 0x12c);
+        Mtx_BuildBasisFromYDirection(&m1, o + 0x11c, o + 0x12c);
         MTX_Concat44(&m2, &m1, &m2);
     }
     switch (r->a4) {
@@ -113,7 +113,7 @@ void func_0202d574(u8 *o, s32 t)
         break;
     case 2:
         Vec3_NormalizeWithZeroW(o + 0x11c);
-        func_ov000_01ffe7a4(&m1, o + 0x11c, o + 0x12c);
+        Mtx_BuildBasisFromXDirection(&m1, o + 0x11c, o + 0x12c);
         Mtx_BuildFromRotation(&va, &m2, (*(R **)(o + 0xec))->f251);
         MTX_Concat44(&m2, &m1, &m2);
         break;

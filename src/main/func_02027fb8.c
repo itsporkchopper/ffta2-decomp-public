@@ -9,7 +9,7 @@ extern void Sound_SetMenuEffectVolumePercent(u32 a);
 extern void func_02023200(u32 a);
 extern void func_02023f58(u32 a, u32 b);
 extern void Map_ResumeAllTextureAnimations(void);
-extern void func_02090ed0(u32 a);
+extern void Map_SetRectangleCutoutsEnabled(u32 a);
 
 void func_02027fb8(void)
 {
@@ -24,5 +24,5 @@ void func_02027fb8(void)
     Map_ResumeAllTextureAnimations();
     if (data_021289cc.f8 == 0) return;
     data_021289cc.f8 = 0;
-    func_02090ed0(1);
+    Map_SetRectangleCutoutsEnabled(1);
 }

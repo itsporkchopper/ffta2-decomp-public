@@ -5,7 +5,7 @@ typedef struct { u8 p0[0xa]; s16 a; s16 b; u8 p1[2]; u32 c; u8 p2[8]; u32 d; u8 
 extern u8 *Obj_FindById(s32 id);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void TextObject_DestroyThunk(void *p);
-extern void *func_0204c878(W *w);
+extern void *TextObject_CreateFromParametersThunk(W *w);
 extern void Obj_RefreshListGlyphUploads(u8 *o);
 void Obj_ReplaceListRowTextById(s32 id, u32 idx, u32 e, s32 flag)
 {
@@ -28,7 +28,7 @@ void Obj_ReplaceListRowTextById(s32 id, u32 idx, u32 e, s32 flag)
         w.g = s->f20;
         w.h = 0;
         TextObject_DestroyThunk(*(void **)(o + idx * 4 + 0x474));
-        *(void **)(o + idx * 4 + 0x474) = func_0204c878(&w);
+        *(void **)(o + idx * 4 + 0x474) = TextObject_CreateFromParametersThunk(&w);
     } else {
         s = *(S **)(o + idx * 4 + 0x274);
         w.a = s->a;
@@ -37,7 +37,7 @@ void Obj_ReplaceListRowTextById(s32 id, u32 idx, u32 e, s32 flag)
         w.e = e;
         w.h = 0;
         TextObject_DestroyThunk(*(void **)(o + idx * 4 + 0x274));
-        *(void **)(o + idx * 4 + 0x274) = func_0204c878(&w);
+        *(void **)(o + idx * 4 + 0x274) = TextObject_CreateFromParametersThunk(&w);
     }
     Obj_RefreshListGlyphUploads(o);
 }

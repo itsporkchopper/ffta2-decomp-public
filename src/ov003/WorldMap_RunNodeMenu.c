@@ -69,7 +69,7 @@ extern void Obj_SetCurrentById(s32);
 extern void Obj_ClearCurrentById(s32);
 extern u32 Obj_GetChoiceIndexById(s32);
 extern void Obj_CloseAndDestroy(Self *, s32 *, s32);
-extern void func_020cab04(Self *, u32);
+extern void WorldMap_RunScreenFade(Self *, u32);
 extern void func_0201f578(u32, u32);
 extern s32 EventScript_QueueSceneEntry(s32);
 extern void func_020caa84(Self *, s32);
@@ -202,22 +202,22 @@ void WorldMap_RunNodeMenu(Self *self, u32 unused, Fl *p)
     Obj_CloseAndDestroy(self, &h, 0);
     if (r5 != 0) {
         if (a == i) {
-            func_020cab04(self, 0x21);
+            WorldMap_RunScreenFade(self, 0x21);
             func_0201f578(4, 1);
             func_020caa84(self, EventScript_QueueSceneEntry(4));
         }
         if (b == i) {
-            func_020cab04(self, 0x21);
+            WorldMap_RunScreenFade(self, 0x21);
             func_0201f578(4, 2);
             func_020caa84(self, EventScript_QueueSceneEntry(3));
         }
         if (c == i) {
-            func_020cab04(self, 1);
+            WorldMap_RunScreenFade(self, 1);
             func_0201f578(4, 4);
             func_020caa84(self, EventScript_QueueSceneEntry(5));
         }
         if (e == i) {
-            func_020cab04(self, 1);
+            WorldMap_RunScreenFade(self, 1);
             if (z->b0 == 0 && func_020d3a5c() == 0x172) {
                 WorldMap_ResetAuctions();
                 z->b0 = 1;

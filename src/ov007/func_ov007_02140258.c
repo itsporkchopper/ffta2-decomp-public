@@ -22,8 +22,8 @@ extern void UiObj_HideTree(u8 *p);
 extern void UiObj_Destroy(u8 *p);
 extern s32 Stub_ReturnZero(u8 *p, u32 v);
 extern void func_0208f9c4(u32 a);
-extern void func_020d60d0(u32 a);
-extern void func_020d60fc(u32 a);
+extern void Scene3D_SetBackdropDrawingEnabled(u32 a);
+extern void Scene3D_SetWeatherDrawingEnabled(u32 a);
 extern u32 func_02106938(void);
 
 s32 func_ov007_02140258(u8 *p, u32 *m)
@@ -82,8 +82,8 @@ s32 func_ov007_02140258(u8 *p, u32 *m)
     case 5:
         fl->f0 = 1;
         func_0208f9c4(0);
-        func_020d60d0(0);
-        func_020d60fc(0);
+        Scene3D_SetBackdropDrawingEnabled(0);
+        Scene3D_SetWeatherDrawingEnabled(0);
         break;
     case 8: {
         u32 r = func_02106938();
@@ -112,8 +112,8 @@ cond:
     }
     case 4:
         func_0208f9c4(1);
-        func_020d60d0(1);
-        func_020d60fc(1);
+        Scene3D_SetBackdropDrawingEnabled(1);
+        Scene3D_SetWeatherDrawingEnabled(1);
         break;
     case 6:
         fl->f3 = 1;

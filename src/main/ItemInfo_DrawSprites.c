@@ -21,7 +21,7 @@ extern void SubOam_ClearRange(s32 a, s32 b);
 extern s32 MenuGraphics_DrawSubSprites(s32 a, void *p, s32 x, s32 y, s32 e, s32 f, s32 g, s32 h);
 extern void MenuGraphics_DrawSubSpriteRange(void *p, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
 extern void MenuGraphics_QueueSubOam(void);
-extern u32 func_020bc1e8(u32 o);
+extern u32 Unit_HasFixedLoadoutAbilityGroup(u32 o);
 extern u32 ItemAbility_BuildLearningRows(u32 o, u32 h, u32 c, void *out);
 extern u32 ItemInfo_GetAbilityIconIndex(u32 a);
 extern void ItemInfo_UploadAbilityProgressBar(u8 a, u32 b, u16 c);
@@ -52,7 +52,7 @@ void ItemInfo_DrawSprites(u32 refreshOamRange)
         gItemInfoState[0].firstDetailOamIndex = firstOamIndex;
         MenuGraphics_DrawSubSprites(-1, gItemInfoSpriteLoad.spriteLists + 0xd0, v1, (s16)(gItemInfoDetailPanel[0].y + data_02132c14[0x56 / 2]), 1, 0, -1, 0);
         MenuGraphics_DrawSubSprites(-1, gItemInfoSpriteLoad.spriteLists + 0xd0, v1, (s16)(gItemInfoDetailPanel[0].y + data_02132c14[0x58 / 2]), 1, 0, -1, 0);
-        if (func_020bc1e8(gItemInfoState[0].unit) != 0) {
+        if (Unit_HasFixedLoadoutAbilityGroup(gItemInfoState[0].unit) != 0) {
             MenuGraphics_DrawSubSprites(-1, gItemInfoSpriteLoad.spriteLists + 0xd0, v1, (s16)(gItemInfoDetailPanel[0].y + data_02132c14[0x5a / 2]), 1, 0, -1, 0);
             MenuGraphics_DrawSubSprites(-1, gItemInfoSpriteLoad.spriteLists + 0xd8, v1, (s16)(gItemInfoDetailPanel[0].y + data_02132c14[0x5c / 2]), 1, 0, -1, 0);
             MenuGraphics_DrawSubSprites(-1, gItemInfoSpriteLoad.spriteLists + 0xe0, v1, (s16)(gItemInfoDetailPanel[0].y + data_02132c14[0x5e / 2]), 1, 0, -1, 0);

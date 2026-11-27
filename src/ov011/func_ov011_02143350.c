@@ -51,7 +51,7 @@ extern s32 func_0208abf0(void);
 extern void *EventAudio_LoadMidi(s32);
 extern s32 SndPlayer_FinishArchiveLoad(void *);
 extern void SndPlayer_Start(void *, s32);
-extern void func_ov011_02143318(void);
+extern void PartyMenu_StartTaskIfAbsent(void);
 extern s32 func_0208abb8(void);
 extern void func_ov011_021432ac(void);
 extern void ItemIcon_UnloadSlot(s32);
@@ -161,7 +161,7 @@ s32 func_ov011_02143350(void) {
         gMenuUnitListRuntimeHeader.h0 = 0x11;
         break;
     case 17:
-        func_ov011_02143318();
+        PartyMenu_StartTaskIfAbsent();
         gMenuUnitListRuntimeHeader.h0 = 0x12;
         break;
     case 18:

@@ -15,7 +15,7 @@ typedef struct O {
     s32 f384;
 } O;
 extern void Obj_SetFramedWindowTextVisible(O *o, s32 v);
-extern s32 func_0204efb4(void *p);
+extern s32 Obj_StepWindowTextAndChoiceState(void *p);
 extern void Obj_RequestClose(O *o);
 extern void Obj_SetUpdateEnabled(O *o, s32 v);
 extern void Obj_SetDrawEnabled(O *o, s32 v);
@@ -50,7 +50,7 @@ s32 Obj_UpdateFramedWindow(O *o)
         break;
     case 2:
         o->f1a4 = 3;
-        if (func_0204efb4((u8 *)o + 0x274) != 0) {
+        if (Obj_StepWindowTextAndChoiceState((u8 *)o + 0x274) != 0) {
             o->h194 = 0;
             Obj_RequestClose(o);
         }

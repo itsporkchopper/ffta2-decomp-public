@@ -17,7 +17,7 @@ extern void WorldMap_ClampScrollOffset();
 extern void WorldMap_ReleaseListedEffects();
 extern void WorldMap_CreateEffectList();
 extern void WorldMap_UpdateCursorAreaInfo();
-extern void func_020cab04();
+extern void WorldMap_RunScreenFade();
 extern void WorldMap_BuildAreaJumpList();
 extern u32 Pad_GetPressed();
 extern u32 Pad_GetHeld();
@@ -80,7 +80,7 @@ void WorldMap_Main(Obj *obj)
         WorldMap_ReleaseListedEffects();
         WorldMap_CreateEffectList();
         WorldMap_UpdateCursorAreaInfo();
-        func_020cab04(obj, 0);
+        WorldMap_RunScreenFade(obj, 0);
     }
     sp4 = 0;
     r8 = -1;

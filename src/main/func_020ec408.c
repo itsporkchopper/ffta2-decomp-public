@@ -29,7 +29,7 @@ extern u32 EventAudio_GetLoadedSoundEffectPlayer(void);
 extern void SndPlayer_Start(u32, u32);
 extern B *func_020bca7c(void);
 extern void func_020af1cc(void);
-extern s32 func_020af260(void);
+extern s32 MenuGraphics_IsUnitPreviewPresentationInactive(void);
 extern void Task_Kill(void *);
 extern void Heap_FreeById(u32, void *);
 extern void Mem_Free(void *);
@@ -98,7 +98,7 @@ c0:
         func_020af1cc();
         do {
             self->f0c(1);
-        } while (func_020af260() == 0);
+        } while (MenuGraphics_IsUnitPreviewPresentationInactive() == 0);
     }
     w.f4 = 1;
     if (w.fc == 0) {

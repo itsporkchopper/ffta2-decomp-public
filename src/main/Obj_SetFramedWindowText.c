@@ -24,9 +24,9 @@ typedef struct O {
 } O;
 typedef struct A { O *o; I *in; s32 w8; u32 c0 : 1; u32 c1 : 1; u32 c2 : 1; } A;
 extern void func_0204eb18(void *p);
-extern void func_0204d770(O *o, void *sub, s32 a, s32 b, s32 c, s32 d);
-extern void func_0204ccb4(s32 id, s32 v);
-extern void func_02050630(void);
+extern void Obj_BuildWindowTextPage(O *o, void *sub, s32 a, s32 b, s32 c, s32 d);
+extern void TextObject_SetAllGlyphPaletteOffsetsById(s32 id, s32 v);
+extern void Obj_DestroyFramedWindowTextObjects(void);
 extern void func_020506b4(void);
 extern void func_020506fc(void);
 extern void Obj_SetFramedWindowTextVisible(void);
@@ -45,7 +45,7 @@ void Obj_SetFramedWindowText(A *a)
     o->f274 = o;
     o->f198 = in->w8;
     o->fl0 = in->b;
-    o->f338 = func_02050630;
+    o->f338 = Obj_DestroyFramedWindowTextObjects;
     o->f33c = func_020506b4;
     o->f340 = func_020506fc;
     o->f344 = Obj_SetFramedWindowTextVisible;
@@ -55,12 +55,12 @@ void Obj_SetFramedWindowText(A *a)
     o->fl1 = a->c0;
     o->fl2 = a->c1;
     o->fl4 = a->c2;
-    func_0204d770(o, &o->f274, in->w4, in->h2, 1, o->g1);
+    Obj_BuildWindowTextPage(o, &o->f274, in->w4, in->h2, 1, o->g1);
     i = 0;
     goto cond;
 body:
-    if (((L *)o)->ids[i] != -1) func_0204ccb4(((L *)o)->ids[i], o->f26c);
-    if (((L *)o)->ids2[i] != -1) func_0204ccb4(((L *)o)->ids2[i], o->f26c);
+    if (((L *)o)->ids[i] != -1) TextObject_SetAllGlyphPaletteOffsetsById(((L *)o)->ids[i], o->f26c);
+    if (((L *)o)->ids2[i] != -1) TextObject_SetAllGlyphPaletteOffsetsById(((L *)o)->ids2[i], o->f26c);
     i++;
 cond:
     if (i < 10) goto body;

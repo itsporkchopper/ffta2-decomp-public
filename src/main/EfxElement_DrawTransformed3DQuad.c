@@ -25,7 +25,7 @@ extern void MTX_Identity44_(void *);
 extern void MTX_TransApply44(void *, void *, s32, s32, s32);
 extern void MTX_Concat44(M44 *, void *, void *);
 extern void MTX_ScaleApply44(void *, void *, s32, s32, s32);
-extern void func_ov000_01ffcab4(SA *, void *, SB *, u32, SC *, u32, u32, u32, u32, u32, u32, u32);
+extern void Graphics_QueueTexturedFourVertexPrimitive(SA *, void *, SB *, u32, SC *, u32, u32, u32, u32, u32, u32, u32);
 #pragma opt_propagation off
 void EfxElement_DrawTransformed3DQuad(O *o)
 {
@@ -87,5 +87,5 @@ void EfxElement_DrawTransformed3DQuad(O *o)
     MTX_Concat44(&my, &g, &g);
     MTX_Concat44(&mz, &g, &g);
     MTX_ScaleApply44(&g, &g, o->tx, o->ty, o->tz);
-    func_ov000_01ffcab4(&a, &g, &b, col, &c, 0x20, o->f208, 0, 0, 0, 0, 1);
+    Graphics_QueueTexturedFourVertexPrimitive(&a, &g, &b, col, &c, 0x20, o->f208, 0, 0, 0, 0, 1);
 }

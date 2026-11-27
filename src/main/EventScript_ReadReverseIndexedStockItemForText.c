@@ -1,11 +1,11 @@
 #include "types.h"
 
-extern s32 func_020f00f8(void);
+extern s32 Unit_GetReverseIndexedStockItem(void);
 extern void Text_SetPrimaryArgument(void);
 
 s32 EventScript_ReadReverseIndexedStockItemForText(void)
 {
-    s32 r = func_020f00f8();
+    s32 r = Unit_GetReverseIndexedStockItem();
     Text_SetPrimaryArgument();
     return r;
 }

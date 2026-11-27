@@ -7,7 +7,7 @@ typedef struct {
 } A;
 extern u32 Text_GetPrimaryArgument(void);
 extern s32 Text_LoadInlineItemIcon(u16 a, u32 b);
-extern u32 func_02085774(u16 a);
+extern u32 Msg_ContainsChoiceControl(u16 a);
 extern void Msg_CopyRecord(u16 a, void *b);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 Obj_CreateMessageWindow(A *a, void *b);
@@ -35,7 +35,7 @@ u32 Obj_RunDismissibleMessagePrompt(u32 a, s32 b, O *o)
     } else {
         k = 0;
     }
-    w = func_02085774((u16)a);
+    w = Msg_ContainsChoiceControl((u16)a);
     Msg_CopyRecord((u16)a, B);
     MI_CpuFill8(&x, 0, 0x24);
     x.f18 = 0;

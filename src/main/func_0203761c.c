@@ -89,7 +89,7 @@ extern void Map_ResumeAllTextureAnimations(void);
 extern void Map_PauseAllTextureAnimations(void);
 extern u32 EfxCommon_CreateInstance(u32, u32, u32, u32);
 extern void EfxCommon_StartSequence(u32, u32);
-extern s32 func_02026ed0(void);
+extern s32 Efx_GetSceneRuntimeState(void);
 extern void func_02026ec0(s32);
 extern void func_0203a008(u32, u32, u32);
 extern void Graphics_FadeToWhite(s32, s32);
@@ -105,7 +105,7 @@ extern void UnitActor_SetPaletteUpdatesEnabled(void *, u32);
 extern void Map_SetLayerColor(s32 a, s32 b);
 extern void Map_SetLayerColorIntensity(s32 a, s32 b);
 extern void Map_SetLayerColorMode(s32 a, s32 b);
-extern void func_0208ffa4(s32 a, s32 b);
+extern void Map_SetEnvironmentLayerAlpha(s32 a, s32 b);
 extern u16 UnitActor_GetColor(void *);
 extern void *Mem_AllocByCategory(u32, u32);
 extern u32 PaletteHeap_GetMappedAddress(u32 id);
@@ -310,11 +310,11 @@ c6a:
         EfxCommon_StartSequence(EfxCommon_CreateInstance(gEfxCurrentInstance->b8, (u32)gEfxCurrentInstance + 0x10, gEfxCurrentInstance->b1ef, e->f4), e->f8);
         break;
     case 22:
-        if (func_02026ed0() == 1) func_02026ec0(2);
+        if (Efx_GetSceneRuntimeState() == 1) func_02026ec0(2);
         if (data_02128308[0] == 0 && (s8)data_02128308[0x34] == 1) data_02128308[0] = 2;
         break;
     case 21:
-        if (func_02026ed0() == 1) func_02026ec0(2);
+        if (Efx_GetSceneRuntimeState() == 1) func_02026ec0(2);
         if (e->f4 == 0) {
             u8 *g = Battle_GetContext();
             Nd *nd = *(Nd **)(g + 0xc358);
@@ -338,7 +338,7 @@ c21a:
             Map_SetLayerColorIntensity(2, 0x1f);
             Map_SetLayerColorMode(2, 0);
             Map_SetLayerColor(1, 0x7fff);
-            func_0208ffa4(1, 0x1f);
+            Map_SetEnvironmentLayerAlpha(1, 0x1f);
             Map_SetLayerColorIntensity(1, 0x1f);
             Map_SetLayerColorMode(1, 0);
         } else {

@@ -2,7 +2,7 @@
 typedef struct { u8 pad[0xc]; void (*f0c)(s32); } T;
 typedef struct { u8 pad[0xc000 + 0x90c]; T *f90c; } S;
 typedef struct { u8 pad[0x30]; u16 f30; u16 f32; u8 f34; u8 pad2[3]; void *f38; } A;
-extern void func_0206ee28(void *, s32);
+extern void BattleVisual_QueueIndicatorAboveUnit(void *, s32);
 extern void UnitActor_QueueAnimationByUnit(void *, s32, s32, s32, s32);
 extern s32 Battle_GetContext(void);
 extern s32 UnitActor_IsQueueEmptyByUnit(s32, void *);
@@ -31,7 +31,7 @@ void func_02080f38(S *s, A *a)
         case 0x338: v = 0x17; break;
         case 0x348: v = 0x46; break;
         }
-        func_0206ee28(a->f38, v);
+        BattleVisual_QueueIndicatorAboveUnit(a->f38, v);
         return;
     case 0x344: case 0x346: case 0x34a: case 0x34c:
         if (a->f30 == 0x34a) {
@@ -68,7 +68,7 @@ void func_02080f38(S *s, A *a)
         func_02024ad4(r4, Unit_GetProperty(a->f38, 2) & 0xff);
         if (a->f30 == 0x34b) {
             s->f90c->f0c(0x82);
-            func_0206ee28(a->f38, 0x1b);
+            BattleVisual_QueueIndicatorAboveUnit(a->f38, 0x1b);
             s->f90c->f0c(0x82);
             func_0205967c(UnitActor_FindByUnit(Battle_GetContext() + 0x9db8, a->f38), 1);
             Efx_RequestHandleRelease(r4);
@@ -86,10 +86,10 @@ void func_02080f38(S *s, A *a)
             BattleVisual_QueueActionValueIndicatorAndWait(s, a);
             break;
         case 0x343:
-            func_0206ee28(a->f38, 0x13);
+            BattleVisual_QueueIndicatorAboveUnit(a->f38, 0x13);
             break;
         case 0x341:
-            func_0206ee28(a->f38, 0x12);
+            BattleVisual_QueueIndicatorAboveUnit(a->f38, 0x12);
             break;
         case 0x342:
         case 0x345: case 0x346: case 0x347: case 0x348: case 0x349:

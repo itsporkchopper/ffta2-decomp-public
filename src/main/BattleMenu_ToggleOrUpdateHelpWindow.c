@@ -15,7 +15,7 @@ extern s32 HelpWindow_IsClosed(void);
 extern s32 HelpWindow_IsReady(void);
 extern u16 func_020bf400(void *s);
 extern void UiTextPanel_SetNormalBrightnessById(s32 a, s32 b);
-extern void func_020e086c(u32 a);
+extern void UiWindow_SetCurrentTextRequestEnabled(u32 a);
 extern void Sound_PlayMenuEffect(s32 a);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_020e167c(s32 a);
@@ -35,10 +35,10 @@ s32 BattleMenu_ToggleOrUpdateHelpWindow(u8 *s, s32 n)
             v = func_020bf400(s);
             if (v == 0xffff) {
                 UiTextPanel_SetNormalBrightnessById(0x10, 0);
-                func_020e086c(data_02131100);
+                UiWindow_SetCurrentTextRequestEnabled(data_02131100);
                 Sound_PlayMenuEffect(10);
             } else {
-                func_020e086c(0);
+                UiWindow_SetCurrentTextRequestEnabled(0);
                 UiTextPanel_SetNormalBrightnessById(0x10, 1);
                 MI_CpuFill8(&p, 0, 6);
                 p.a = v;
@@ -52,7 +52,7 @@ s32 BattleMenu_ToggleOrUpdateHelpWindow(u8 *s, s32 n)
         }
     } else if (HelpWindow_IsReady() != 0) {
         if (n == 0) {
-            func_020e086c(data_02131100);
+            UiWindow_SetCurrentTextRequestEnabled(data_02131100);
             HelpWindow_RequestClose();
             return 6;
         }

@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 pad[8]; u32 f8; u8 pad2[0x10]; void *f1c; } O;
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern void func_02086e90(void *p);
+extern void Graphics_ConfigureScreenFadeFromDescriptor(void *p);
 extern s32 func_0208a5a4(u32 a);
 #pragma opt_lifetimes off
 #pragma opt_propagation off
@@ -21,7 +21,7 @@ s32 EventScript_OpConfigureAndWaitScreenFade(O *o, u8 *p)
     s.b = b;
     s.c = c;
     s.d = d;
-    func_02086e90(&s);
+    Graphics_ConfigureScreenFadeFromDescriptor(&s);
     if (func_0208a5a4(a) != 0) return 0x10;
     o->f1c = (void *)func_0208a5a4;
     o->f8 = a;

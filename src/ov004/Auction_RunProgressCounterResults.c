@@ -25,7 +25,7 @@ typedef struct {
 } Glob;
 
 extern Glob gAuction;
-extern void func_020e8964(C *, s32);
+extern void Auction_RunScreenFade(C *, s32);
 extern void Pad_ClearPressed(void);
 extern Obj *UiObj_Create(s32, s32, void *, s32);
 extern void UiObj_SetHitTestEnabled(void *, s32);
@@ -58,7 +58,7 @@ void Auction_RunProgressCounterResults(C *a)
     Pr *dst;
     s32 k;
 
-    func_020e8964(a, 0x20);
+    Auction_RunScreenFade(a, 0x20);
     Pad_ClearPressed();
     i = 0;
     z = i;
@@ -168,7 +168,7 @@ loop:
     a->cb(1);
     goto loop;
 done:
-    func_020e8964(a, 1);
+    Auction_RunScreenFade(a, 1);
     UiTextPanel_HideById(0x80);
     UiTextPanel_HideById(0x81);
     UiObj_RequestDestroy(r11);

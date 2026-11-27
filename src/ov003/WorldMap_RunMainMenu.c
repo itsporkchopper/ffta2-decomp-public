@@ -48,7 +48,7 @@ extern s32 Obj_GetStateById(void *);
 extern s32 SaveData_GetByteVariable(s32);
 extern void WorldMap_ReleaseListedEffects(void);
 extern void WorldMap_CreateEffectList(void);
-extern void func_020cab04(void *, s32);
+extern void WorldMap_RunScreenFade(void *, s32);
 extern void Obj_SetCurrentById(void *);
 extern void Obj_ClearCurrentById(void *);
 extern s32 Obj_GetChoiceIndexById(void *);
@@ -113,7 +113,7 @@ s32 WorldMap_RunMainMenu(Self *self)
             WorldMap_ReleaseListedEffects();
             WorldMap_CreateEffectList();
         }
-        func_020cab04(self, 0);
+        WorldMap_RunScreenFade(self, 0);
         gWorldMapMainMenuResumeState = 0;
     }
     Obj_SetCurrentById(h);
@@ -135,13 +135,13 @@ s32 WorldMap_RunMainMenu(Self *self)
     if (r7 != 0) {
         switch (r4) {
         case 0:
-            func_020cab04(self, 1);
+            WorldMap_RunScreenFade(self, 1);
             gWorldMapMainMenuResumeState = 2;
             func_0201f578(4, 6);
             func_020caa84(self, EventScript_QueueSceneEntry(0xa));
             break;
         case 1:
-            func_020cab04(self, 0x21);
+            WorldMap_RunScreenFade(self, 0x21);
             gWorldMapMainMenuResumeState = 2;
             func_0201f578(4, 5);
             func_020caa84(self, EventScript_QueueSceneEntry(6));

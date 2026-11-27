@@ -4,7 +4,7 @@ extern s32 data_02131690[2][2];
 extern void func_020a4aec(s32 n);
 extern s32 UiObj_Create(s32 a, s32 b, void *c, void *d);
 extern void func_020dd464(void);
-extern void func_020ddc10(void);
+extern void UiWindow_HandleUnitFaceTextMessage(void);
 extern void func_020de1e4(void);
 extern void func_020de3a4(void);
 extern void func_020de4e8(void);
@@ -25,7 +25,7 @@ b1:
 b2:
     if (data_02131690[i][j] == 0) {
         t.b = i;
-        data_02131690[i][j] = UiObj_Create(0, 0xa4, func_020ddc10, &t);
+        data_02131690[i][j] = UiObj_Create(0, 0xa4, UiWindow_HandleUnitFaceTextMessage, &t);
     }
     j++;
 c2:

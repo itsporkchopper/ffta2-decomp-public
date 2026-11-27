@@ -48,7 +48,7 @@ extern u8 *func_0203407c(u32, u32);
 extern u32 Graphics_AdvancePolygonId(void);
 extern void Color_MultiplyRgbaBytes(void *, void *, void *);
 extern void func_0203412c(u32, void *, void *);
-extern void func_ov000_01ffcab4(void *, u32, void *, u16, void *, u32, u32, u32, u32, u32, u32, u32);
+extern void Graphics_QueueTexturedFourVertexPrimitive(void *, u32, void *, u16, void *, u32, u32, u32, u32, u32, u32, u32);
 
 #pragma opt_strength_reduction off
 void func_02022914(u32 a, S *s, u32 unused, u32 flag)
@@ -101,5 +101,5 @@ c1:
     } else {
         big.f4 = (col.a * data_0211be7c[5]) >> 4;
     }
-    func_ov000_01ffcab4(&big, s->f38, v, col.r | (col.g << 5) | (col.b << 10), m, r5, s->f44, s->f4c, s->f50, 0, 0, 1);
+    Graphics_QueueTexturedFourVertexPrimitive(&big, s->f38, v, col.r | (col.g << 5) | (col.b << 10), m, r5, s->f44, s->f4c, s->f50, 0, 0, 1);
 }

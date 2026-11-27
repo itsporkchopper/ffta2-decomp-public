@@ -67,7 +67,7 @@ extern void Auction_InitializeBidderDisplaySprites(AuctionMainTaskAccess *);
 extern void Task_Resume(void *);
 extern s32 Auction_CreateTextObject(s32, s32, s32);
 extern void func_ov004_02133fb8(s32);
-extern void func_020e8964(AuctionMainTaskAccess *, s32);
+extern void Auction_RunScreenFade(AuctionMainTaskAccess *, s32);
 extern void Auction_ShowRoundOpeningMessage(AuctionMainTaskAccess *);
 extern void Auction_RunBlinkSpriteMessageSequence(AuctionMainTaskAccess *);
 extern void Auction_RegisterInputHitRects(void);
@@ -194,7 +194,7 @@ top:
     Auction_WriteSelectionStateGlyph();
     Auction_QueueMainTilemaps();
     task->yieldCallback(4);
-    func_020e8964(task, 0);
+    Auction_RunScreenFade(task, 0);
     Auction_ShowRoundOpeningMessage(task);
     Auction_RunBlinkSpriteMessageSequence(task);
     Auction_RegisterInputHitRects();
@@ -360,7 +360,7 @@ w8:
         Auction_BuildBidderOrderWithRandomTies();
         Auction_PresentAndStoreBidderResult(task, 0, orderLimitReached);
         Auction_IncrementSpecialBidderOrderCounter(progressCounters);
-        func_020e8964(task, 1);
+        Auction_RunScreenFade(task, 1);
         REG &= ~0x8000;
     }
     Auction_WaitAndReleaseBidderSpriteContexts(task);
