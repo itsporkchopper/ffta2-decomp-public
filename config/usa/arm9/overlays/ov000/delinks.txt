@@ -11,7 +11,7 @@ src/ov000/Graphics_CompareCommandSortKeysAscending.c:
     complete
     .text       start:0x01ffad30 end:0x01ffad40
 
-src/ov000/func_ov000_01ffad40.c:
+src/ov000/Graphics_SortCommandLists.c:
     complete
     .text       start:0x01ffad40 end:0x01ffada4
 
@@ -63,7 +63,7 @@ src/ov000/Graphics_GetProjectionMatrix.c:
     complete
     .text       start:0x01ffcf98 end:0x01ffd03c
 
-src/ov000/func_ov000_01ffd06c.c:
+src/ov000/Graphics_SetMapRelativeViewMatrix.c:
     complete
     .text       start:0x01ffd06c end:0x01ffd158
 
@@ -83,7 +83,7 @@ src/ov000/Graphics_SubmitAndResetCommands.c:
     complete
     .text       start:0x01ffb390 end:0x01ffb3ec
 
-src/ov000/func_ov000_01ffb3ec.c:
+src/ov000/Graphics_StoreNormalizedViewColumns.c:
     complete
     .text       start:0x01ffb3ec end:0x01ffb4cc
 
@@ -103,7 +103,7 @@ src/ov000/Vec3_AddXYKeepFirstZ.c:
     complete
     .text       start:0x01ffea18 end:0x01ffea44
 
-src/ov000/func_ov000_01ffee54.c:
+src/ov000/Curve_RelocateLinearChannelTables.c:
     complete
     .text       start:0x01ffee54 end:0x01ffee74
 
@@ -139,7 +139,7 @@ src/ov000/Graphics_SetBufferSwapPending.c:
     complete
     .text       start:0x01ffb50c end:0x01ffb51c
 
-src/ov000/func_ov000_01ffb51c.c:
+src/ov000/Graphics_RequestBufferSwap.c:
     complete
     .text       start:0x01ffb51c end:0x01ffb53c
 
@@ -147,15 +147,15 @@ src/ov000/Color_MultiplyRgbaBytes.c:
     complete
     .text       start:0x01ffeb28 end:0x01ffebbc
 
-src/ov000/func_ov000_01ffebbc.c:
+src/ov000/Curve_ApplyIntegerRandomVariation.c:
     complete
     .text       start:0x01ffebbc end:0x01ffec88
 
-src/ov000/func_ov000_01ffec88.c:
+src/ov000/Curve_ApplyIntegerSampledVariation.c:
     complete
     .text       start:0x01ffec88 end:0x01ffed38
 
-src/ov000/func_ov000_01ffed38.c:
+src/ov000/Curve_EvaluateLinearIntegerChannel.c:
     complete
     .text       start:0x01ffed38 end:0x01ffedb4
 
@@ -191,23 +191,23 @@ src/ov000/Vec3_DivideFx32InPlace.c:
     complete
     .text       start:0x01ffe49c end:0x01ffe4d8
 
-src/ov000/func_ov000_01fff9fc.c:
+src/ov000/Curve_RelocateColorTables.c:
     complete
     .text       start:0x01fff9fc end:0x01fffa38
 
-src/ov000/func_ov000_01fffa38.c:
+src/ov000/EfxElementResource_RelocateComponentBlock.c:
     complete
     .text       start:0x01fffa38 end:0x01fffa90
 
-src/ov000/func_ov000_01fffa90.c:
+src/ov000/EfxElementResource_ResolveComponentReferences.c:
     complete
     .text       start:0x01fffa90 end:0x01fffb84
 
-src/ov000/func_ov000_01fffb84.c:
+src/ov000/EfxElementResource_GetComponentTextureData.c:
     complete
     .text       start:0x01fffb84 end:0x01fffd04
 
-src/ov000/func_ov000_01fff668.c:
+src/ov000/Curve_EvaluateColorChannels.c:
     complete
     .text       start:0x01fff668 end:0x01fff9fc
 
@@ -263,23 +263,23 @@ src/ov000/Curve_EvaluateLinearTrack.c:
     complete
     .text       start:0x01ffedb4 end:0x01ffee54
 
-src/ov000/func_ov000_01ffd76c.c:
+src/ov000/Mtx_BuildRotationXYZ.c:
     complete
     .text       start:0x01ffd76c end:0x01ffda68
 
-src/ov000/func_ov000_01ffda68.c:
+src/ov000/Mtx_BuildRotationYXZ.c:
     complete
     .text       start:0x01ffda68 end:0x01ffdd40
 
-src/ov000/func_ov000_01ffdd40.c:
+src/ov000/Mtx_BuildRotationXZY.c:
     complete
     .text       start:0x01ffdd40 end:0x01ffe028
 
-src/ov000/func_ov000_01ffea44.c:
+src/ov000/Vec3_WeightedSumXYZArrayFx32.c:
     complete
     .text       start:0x01ffea44 end:0x01ffeb28
 
-src/ov000/func_ov000_01ffd46c.c:
+src/ov000/Mtx_BuildRotationZYX.c:
     complete
     .text       start:0x01ffd46c end:0x01ffd76c
 
@@ -303,7 +303,7 @@ src/ov000/Graphics_QueueOrthographicTexturedQuadWithRectExclusions.c:
     complete
     .text       start:0x01ffbfac end:0x01ffc3f8
 
-src/ov000/func_ov000_01ffd158.c:
+src/ov000/Graphics_SetProjectionOffsetViewMatrix.c:
     complete
     .text       start:0x01ffd158 end:0x01ffd224
 

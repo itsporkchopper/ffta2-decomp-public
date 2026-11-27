@@ -48,7 +48,7 @@ src/ov007/ClanPub_CalculateAdjustedGrowthStage.c:
     complete
     .text       start:0x021334e8 end:0x02133530
 
-src/ov007/func_ov007_02133480.c:
+src/ov007/ClanPub_GetEvaluationGroupMultiplier.c:
     complete
     .text       start:0x02133480 end:0x021334e8
 
@@ -132,7 +132,7 @@ src/ov007/MenuWidget_GetCompositeStringTable.c:
     complete
     .text       start:0x0213cbf0 end:0x0213cc28
 
-src/ov007/func_ov007_0213d2c4.c:
+src/ov007/MenuWidget_CopyCompositePageSelection.c:
     complete
     .text       start:0x0213d2c4 end:0x0213d2f0
 
@@ -420,7 +420,7 @@ src/ov007/MenuWidget_DrawIconTextListItem.c:
     complete
     .text       start:0x0213a3bc end:0x0213a578
 
-src/ov007/func_ov007_0213c310.c:
+src/ov007/MenuWidget_ResolveCompositeInputAction.c:
     complete
     .text       start:0x0213c310 end:0x0213c4f0
 
@@ -532,7 +532,7 @@ src/ov007/MenuWidget_CreateIndexedMessageHost.c:
     complete
     .text       start:0x02136058 end:0x0213608c
 
-src/ov007/func_ov007_0213608c.c:
+src/ov007/MenuWidget_TryGetIndexedMessageHostResult.c:
     complete
     .text       start:0x0213608c end:0x021360b4
 
@@ -644,7 +644,7 @@ src/ov007/func_ov007_0213db9c.c:
     complete
     .text       start:0x0213db9c end:0x0213dbe4
 
-src/ov007/func_ov007_0213dbe4.c:
+src/ov007/MenuWidget_TryCopyCompositePageSelection.c:
     complete
     .text       start:0x0213dbe4 end:0x0213dc38
 
@@ -664,7 +664,7 @@ src/ov007/func_ov007_02134468.c:
     complete
     .text       start:0x02134468 end:0x021344ac
 
-src/ov007/func_ov007_02134408.c:
+src/ov007/ClanPub_ApplyEntrySlotAssociations.c:
     complete
     .text       start:0x02134408 end:0x02134468
 
@@ -680,11 +680,11 @@ src/ov007/func_ov007_0213451c.c:
     complete
     .text       start:0x0213451c end:0x02134580
 
-src/ov007/func_ov007_02136648.c:
+src/ov007/MenuWidget_GetHalfwordContentSortKey.c:
     complete
     .text       start:0x02136648 end:0x021366f0
 
-src/ov007/func_ov007_021364f8.c:
+src/ov007/MenuWidget_GetByteContentSortKey.c:
     complete
     .text       start:0x021364f8 end:0x02136564
 
@@ -772,7 +772,7 @@ src/ov007/MenuWidget_HandleIndexedMessageHostMessage.c:
     complete
     .text       start:0x02135bf0 end:0x0213602c
 
-src/ov007/func_ov007_02140104.c:
+src/ov007/MenuWidget_GetSelectedIconGridCellCenter.c:
     complete
     .text       start:0x02140104 end:0x0214018c
 
@@ -784,7 +784,7 @@ src/ov007/MenuWidget_SetIconGridInputSuppressed.c:
     complete
     .text       start:0x021401b4 end:0x021401dc
 
-src/ov007/func_ov007_021401dc.c:
+src/ov007/MenuWidget_SetIconGridSelectionIndex.c:
     complete
     .text       start:0x021401dc end:0x02140214
 
@@ -820,7 +820,7 @@ src/ov007/ClanPub_ProcessState.c:
     complete
     .text       start:0x02134b5c end:0x02135158
 
-src/ov007/func_ov007_02140594.c:
+src/ov007/MenuWidget_PopulateEntryGridCell.c:
     complete
     .text       start:0x02140594 end:0x021407ac
 
@@ -860,7 +860,7 @@ src/ov007/MenuWidget_FindEntryGridCellIndex.c:
     complete
     .text       start:0x02141c14 end:0x02141c50
 
-src/ov007/func_ov007_02141c50.c:
+src/ov007/MenuWidget_SelectGridEntryById.c:
     complete
     .text       start:0x02141c50 end:0x02141c90
 
@@ -868,7 +868,7 @@ src/ov007/func_ov007_02141c90.c:
     complete
     .text       start:0x02141c90 end:0x02141ca0
 
-src/ov007/func_ov007_02141ca0.c:
+src/ov007/MenuWidget_CreateEntryGrid.c:
     complete
     .text       start:0x02141ca0 end:0x02141cdc
 
@@ -888,7 +888,7 @@ src/ov007/MenuWidget_DestroyGridObjectWhenClosed.c:
     complete
     .text       start:0x02141e5c end:0x02141e88
 
-src/ov007/func_ov007_02141cf8.c:
+src/ov007/MenuWidget_TryReadEntryGridResult.c:
     complete
     .text       start:0x02141cf8 end:0x02141d40
 
@@ -904,15 +904,15 @@ src/ov007/MenuWidget_GetStoredGridEntryId.c:
     complete
     .text       start:0x021420ac end:0x021420d0
 
-src/ov007/func_ov007_021420d0.c:
+src/ov007/MenuWidget_GetPreviousGridEntryId.c:
     complete
     .text       start:0x021420d0 end:0x02142100
 
-src/ov007/func_ov007_02142100.c:
+src/ov007/MenuWidget_GetNextGridEntryId.c:
     complete
     .text       start:0x02142100 end:0x02142130
 
-src/ov007/func_ov007_02142130.c:
+src/ov007/MenuWidget_TrySelectGridEntryById.c:
     complete
     .text       start:0x02142130 end:0x02142158
 
@@ -920,7 +920,7 @@ src/ov007/MenuWidget_CanProcessEntryGridInput.c:
     complete
     .text       start:0x02142158 end:0x02142180
 
-src/ov007/func_ov007_02142180.c:
+src/ov007/MenuWidget_GetEntryGridDisplayCode.c:
     complete
     .text       start:0x02142180 end:0x021421c8
 
@@ -1004,7 +1004,7 @@ src/ov007/MenuWidget_CreateContentLists.c:
     complete
     .text       start:0x0213bb5c end:0x0213bbec
 
-src/ov007/func_ov007_021366f0.c:
+src/ov007/MenuWidget_SortHalfwordContentList.c:
     complete
     .text       start:0x021366f0 end:0x021367d8
 
@@ -1084,7 +1084,7 @@ src/ov007/MenuWidget_FindListPresetViewIndex.c:
     complete
     .text       start:0x02137cb8 end:0x02137d14
 
-src/ov007/func_ov007_02141b2c.c:
+src/ov007/MenuWidget_FindAdjacentGridEntryByOrder.c:
     complete
     .text       start:0x02141b2c end:0x02141c14
 
@@ -1092,7 +1092,7 @@ src/ov007/MenuWidget_ApplyImageStyle.c:
     complete
     .text       start:0x02136964 end:0x021369cc
 
-src/ov007/func_ov007_02136564.c:
+src/ov007/MenuWidget_SortByteContentList.c:
     complete
     .text       start:0x02136564 end:0x02136648
 
@@ -1112,11 +1112,11 @@ src/ov007/MenuWidget_RefreshContentLists.c:
     complete
     .text       start:0x0213b340 end:0x0213b45c
 
-src/ov007/func_ov007_02137d14.c:
+src/ov007/MenuWidget_BuildPresetListSelectionRecords.c:
     complete
     .text       start:0x02137d14 end:0x02137fc4
 
-src/ov007/func_ov007_02137fc4.c:
+src/ov007/MenuWidget_RebuildAndSortContentLists.c:
     complete
     .text       start:0x02137fc4 end:0x021380c8
 
@@ -1128,7 +1128,7 @@ src/ov007/MenuWidget_ApplyListSelectionState.c:
     complete
     .text       start:0x02138278 end:0x021383fc
 
-src/ov007/func_ov007_0213dca8.c:
+src/ov007/MenuWidget_TryReadContentSelectionResult.c:
     complete
     .text       start:0x0213dca8 end:0x0213dd40
 
