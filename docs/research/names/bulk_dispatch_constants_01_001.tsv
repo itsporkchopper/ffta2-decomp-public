@@ -1,0 +1,20 @@
+func	func_0203bfe8	ScriptBuiltin_QuerySecondarySaveBitEight	keep	Original native ID 0x42 extracts secondary-save first-word bit 8 into VM result 0x208 and separately returns CPU status 2.
+func	func_02068f2c	ScriptBuiltin_Op10AReturnTwo	keep	Original native ID 0x10a points to the complete mov-r0-2/bx-lr body with no VM result store.
+func	func_02069b40	ScriptBuiltin_IsSceneModeNotNine	keep	Native ID 0x139 writes the normalized scene-mode-not-9 predicate to VM result 0x208 and returns 2.
+func	func_02069b64	ScriptBuiltin_IsSceneModeTwo	keep	Native ID 0x124 writes whether the scene-mode byte equals 2 to VM result 0x208 and returns 2.
+func	func_0206a0a4	ScriptBuiltin_Op133ReturnTwo	keep	Original native ID 0x133 returns CPU status 2 without decoding arguments or storing a VM result.
+func	func_0206a0ac	ScriptBuiltin_Op134SetResultZero	keep	Original native ID 0x134 stores zero at VM result 0x208 before returning CPU status 2.
+func	func_0206a0bc	ScriptBuiltin_Op135ReturnTwo	keep	Original native ID 0x135 consists solely of returning CPU status 2 and preserves VM result storage.
+func	func_0206a0c4	ScriptBuiltin_Op136SetResultZero	keep	Original native ID 0x136 stores zero at VM result 0x208 and separately returns CPU status 2.
+func	func_0206a0d4	ScriptBuiltin_Op137ReturnTwo	keep	Original native ID 0x137 maps to a two-instruction return of CPU status 2 without side effects.
+func	func_0206a8ec	ScriptBuiltin_Op155SetResultZero	keep	Original native ID 0x155 clears VM result 0x208 and returns CPU status 2 without executing its unused extern declarations.
+func	func_0206b38c	ScriptBuiltin_Op16BSetResultZero	keep	Original native ID 0x16b clears VM result 0x208 while its physical return is CPU status 2.
+func	func_0206b39c	ScriptBuiltin_Op16CReturnTwo	keep	Original native ID 0x16c returns CPU status 2 without modifying the VM result.
+func	func_0206b450	ScriptBuiltin_IsSceneModeTwelve	keep	Native ID 0x16f writes whether the shared scene-mode byte equals 12 and returns CPU status 2.
+func	func_0206b474	ScriptBuiltin_Op170ReturnTwo	keep	Original native ID 0x170 points to the complete status-2 return with no VM result assignment.
+func	func_0206b6ec	ScriptBuiltin_ResetSceneModeToZero	keep	Native ID 0x17b passes zero to the scene-mode byte setter used by EventScript_OpBeginSceneModeSequence and returns 2.
+func	func_0206c434	ScriptBuiltin_IsSceneModeSixteen	keep	Native ID 0x194 writes the normalized scene-mode-equals-16 predicate to VM result 0x208 and returns 2.
+func	func_0209f82c	EventScript_OpSetSecondarySaveBitFourteen	keep	Original event opcode slot 0xa5 ORs mask 0x4000 into the secondary-save first word and returns the runner's continuation code 0x10.
+func	func_021138c8	EventScript_QueryBattleChoiceSixParameter	keep	Original value-query slot 9 returns the copied battle-choice parameter only for code 0x10000006, returning zero for every other code.
+func	func_02113940	EventScript_QuerySecondarySaveBitEight	keep	Original value-query slot 14 returns secondary-save first-word bit 8 directly as zero or one.
+func	func_02113bf4	EventScript_HasModeSevenUnitListEntries	keep	Original value-query slot 33 returns whether UnitList_CollectUnits mode 7, routed to roster mode 2, produces any entries.

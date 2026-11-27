@@ -1,0 +1,5 @@
+data	data_0211b1d0	gMenuWidgetSavedByteChoiceCodesStorage	keep	The full eight-byte export contains six codes read by both saved-byte choice matching and mapping expansion plus two retained zero suffix bytes.
+data	data_0211b724	gMenuWidgetGridContentChoiceTypeCodesStorage	keep	The full eight-byte allocation holds the seven choice-type codes dispatched and copied by MenuWidget_BuildGridContentChoiceAvailability plus its retained zero suffix.
+data	data_0211be7c	gEfxScenePlaybackGateAndAuxAlphaStorage	keep	The eight-byte export contains the scene playback gate word, two suspension countdown bytes multiplied into sprite alpha, and two retained zero suffix bytes.
+data	data_0211d2ac	gMenuGraphicsLowerSubDisplayTextObjectId	keep	The four-byte ELF export is the standalone s32 written by the original lower-text constructor and read as its object ID, excluding the separate adjacent control word.
+data	data_0211d2bc	gMenuGraphicsUnitStripFirstSlotX	keep	The two-byte ELF export is the signed first strip-slot X definition consumed at index zero, while biased later indices address the separately defined following coordinate array.

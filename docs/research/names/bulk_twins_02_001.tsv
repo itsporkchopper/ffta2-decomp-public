@@ -1,0 +1,2 @@
+func	func_020df94c	UiWindow_IsEntryTitleSequenceAbsent	keep	Original ASM reads gUiWindows slot zero, installed and cleared by the entry-title handler, and scene mode 3 returns this exact null-test callback.
+func	func_020dfa28	UiWindow_IsBattleStartTextSequenceAbsentForSceneMode	keep	Scene mode 5 returns this exact callback testing gUiWindows +0x3c, while the identical named twin serves the separate scene wait routine for the same text sequence.

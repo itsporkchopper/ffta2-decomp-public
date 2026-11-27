@@ -1,0 +1,8 @@
+func	func_020a5354	JobLabel_GetOrCreateTextureCacheEntry	keep	ItemMenu and PartyMenu retain this returned cache entry while a cache miss constructs its job-label-keyed 64-by-48 texture with copied palette and queued pixel data.
+func	func_020cb4d0	SystemData_GetIndexedTwoBitRecord	keep	The getter clamps record index to 0 through 179 in system table twenty and opcode 0x6a3 reads each requested value as a pair of bits within its twenty-byte record.
+func	func_020e39fc	UiWindow_ApplyNumericWindowImageColors	keep	The named numeric-window setter delegates to this eight-image loop which selects descriptor defaults for minus-one color operands and calls UiImage_SetColorIndices.
+func	func_020ec09c	BattleScript_CallUnitDisplacementHook	keep	The displacement resolver invokes this eligibility-gated function-four script call with initiating and displaced units after accepting a displaced destination.
+func	func_020ec144	BattleScript_CallUnitPresentationFallbackHook	keep	The presentation builder reaches this three-word function-five call only when no eligible substantive result cleared its fallback flag and the call-enable input is set.
+func	func_020ec1ac	BattleScript_CallUnitOutcomeHook	keep	The effect action and followup resolvers use this unit-gated function-three hook after selected outcomes and consume its returned script result.
+func	func_020ec228	BattleScript_CallCommandLoopHook	keep	The unit command loop uses this eligibility-gated function-two call whose exact argument format has zero directives and therefore forwards no unit argument.
+func	func_020f2058	ItemMenu_GetItemListingFlag	keep	The getter uses the same clamped saved bit array as ItemMenu_SetItemListingFlag and original instructions return BitArray_Test physical r0 unchanged despite void C.

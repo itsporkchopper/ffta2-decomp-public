@@ -1,0 +1,6 @@
+func	func_0206d970	Battle_SetActorPaletteTintMode	keep	Original instructions forward the requested mode to UnitActorManager_SetPaletteTintMode on the current battle actor manager at context +0x9db8.
+func	func_020f3234	MenuWidget_EntryMatchesSavedByteChoices	keep	Original incoming r0 selects the entry record, whose six choice bits are accepted only when MenuWidget_EvaluateSavedByteChoices returns its matching result of one.
+func	func_020f4518	MenuWidget_ClearEntryGroupMappingsAndResetCountdown	keep	After its existing entry-state and descriptor-type guards, it clears every summarized group member mapping with save operations and invokes the representative-only countdown reset.
+func	func_020f45ac	MenuWidget_ApplyEntryGroupStateFourTransition	keep	It transitions eligible group members to raw state four with mapping and representative save updates, then performs the existing type-three countdown and member reset.
+func	func_020f6028	MenuWidget_IsTypeFourMessageImage	keep	The bounded query tests menu message-image record byte four against four, matching the type-four filter in MenuWidget_CollectFilteredMessageImageIds.
+func	func_02112c40	System_ShowAgbCartridgeCompatibilityMessageOnce	keep	The title and save-menu callers use the compatibility-gated message and fade sequence, which records flag 0x37 after display and skips later calls while that flag is set.

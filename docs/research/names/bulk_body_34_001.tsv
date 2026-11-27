@@ -1,0 +1,8 @@
+func	func_020628dc	UnitActor_SetCachedAnimationLayerItemPaletteOffset	keep	Finds the cached resource-and-animation entry, writes the item byte into the selected layer palette-index offset and sets its palette-upload request mask.
+func	func_0206e1b8	UnitActor_QueuePaletteTintByUnit	keep	Finds the battle actor for the unit and queues the kind-fifteen tint command with the original operands or returns immediately when no actor exists.
+func	func_02096a50	EventScript_NoOpHookForOpcode31	keep	Original opcode slot 0x31 calls this distinct BX-LR hook with two command bytes and minus one before its handler returns continuation code 0x10.
+func	func_02096a54	EventScript_NoOpHookForOpcode32	keep	Original opcode slot 0x32 calls this distinct BX-LR hook with two command bytes before its handler returns continuation code 0x10.
+func	func_020990a4	EventScript_PreparePartyMenuUnit	keep	The preparation builtin invokes this helper to store mode 0x0e and the initial PartyMenu unit without invoking a menu opener.
+func	func_020adc48	MenuGraphics_SetUnitStripScrollingEnabled	keep	Sets the exact unit-strip flag read as the scroll-request gate and reached by both the scrolling builtin and unit-selection setter.
+func	func_020bcb9c	SaveData_ClearTileFlagGridUnlessPreserved	keep	For a zero preserve operand it clears the exact grid-state base and 0x108-byte span containing its eight-byte prefix and 16-by-16 tile bytes.
+func	func_02113b0c	EventScript_GetRecordedUnitAssociation	keep	Reads the saved association for selectors at least 0xc0 with the original index clamp and zero-code guard then returns low selector bits or the full flagged byte.
