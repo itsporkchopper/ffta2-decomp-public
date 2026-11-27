@@ -2,7 +2,7 @@
 extern s32 UnitList_CollectUnits(s32 a, s32 b, u32 *c, s32 d);
 extern u32 Unit_GetProperty(u32 a, u32 b);
 extern u32 Unit_GetBattleSlotProperty(u32 a, u32 b);
-extern void func_02090140(u8 *a, u8 *b);
+extern void Map_GetTileDimensions(u8 *a, u8 *b);
 static inline BOOL bit(u32 o)
 {
     return (Unit_GetProperty(o, 8) & 1) != 0;
@@ -39,7 +39,7 @@ next:
 cond:
     if (i < n) goto body;
     if (cnt == 0) {
-        func_02090140(&pr[1], &pr[0]);
+        Map_GetTileDimensions(&pr[1], &pr[0]);
         *outx = pr[1] >> 1;
         *outy = pr[0] >> 1;
         return 1;

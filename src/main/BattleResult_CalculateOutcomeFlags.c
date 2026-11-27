@@ -9,8 +9,8 @@ typedef struct {
 } E;
 extern void BattleResult_SumTargetValueChanges(E *, s32, s16 *, s16 *);
 extern s32 BitArray_Test(void *, s32);
-extern s32 func_02070534(E *);
-extern s32 func_02070504(E *);
+extern s32 BattleResult_HasUnitFlagAdditionBits(E *);
+extern s32 BattleResult_HasUnitFlagRemovalBits(E *);
 extern s32 func_02048e20(s32);
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
@@ -55,7 +55,7 @@ body:
     if (p->on) r |= 0x20;
     fl = p->flags;
     if ((fl & 0x8000) || (fl & 0x20000) || (fl & 0x10000) || (fl & 0x1000) || (fl & 0x40)) r |= 0x40;
-    if (func_02070534(p)) {
+    if (BattleResult_HasUnitFlagAdditionBits(p)) {
         k = 0;
         goto c1;
 b1:
@@ -69,7 +69,7 @@ c1:
         if (k < 0x49) goto b1;
 d1:;
     }
-    if (t <= 0 && !(r & 0xc0) && func_02070504(p)) {
+    if (t <= 0 && !(r & 0xc0) && BattleResult_HasUnitFlagRemovalBits(p)) {
         k = 0;
         goto c2;
 b2:

@@ -67,299 +67,299 @@ static inline void setg(u32 a, u32 c, u32 b) { data_02128b8c.f0 = a; data_02128b
 
 static inline s32 fxm(s32 a, s32 b) { s64 t = (s64)a * b; return (s32)((t + 0x800) >> 12); }
 
-s32 Efx_DrawTexturedMeshResource(O *o, I *in, P *p3) {
-    W w;
-    s32 k;
-    s32 r5;
-    s32 r6;
-    s32 *pr;
-    s32 *uv;
-    E12 *e;
-    u8 (*c)[4];
-    u32 *q38;
-    u8 (*col)[4];
-    s32 *p30;
-    s32 *p2c;
-    s32 i;
-    u8 s24;
+s32 Efx_DrawTexturedMeshResource(O *meshResource, I *drawParameters, P *elementResource) {
+    W drawWorkspace;
+    s32 loopIndex;
+    s32 vertexReferenceIndex;
+    s32 textureCoordinateWordIndex;
+    s32 *textureCoordinateParameters;
+    s32 *activeTextureCoordinates;
+    E12 *textureDescriptor;
+    u8 (*baseVertexColors)[4];
+    u32 *modulatedVertexColors;
+    u8 (*activeVertexColors)[4];
+    s32 *sourceTextureCoordinates;
+    s32 *transformedTextureCoordinates;
+    s32 componentIndex;
+    u8 polygonId;
     s32 t;
     s32 sum;
-    u8 *buf;
+    u8 *scratchBuffer;
 
-    if (!o->c) return 0;
-    if (in->f1a8 != 0) {
-        if (o->a) {
-            if (Efx_PrepareInterpolatedMeshAttributes(o, in) == 0) return 0;
+    if (!meshResource->c) return 0;
+    if (drawParameters->f1a8 != 0) {
+        if (meshResource->a) {
+            if (Efx_PrepareInterpolatedMeshAttributes(meshResource, drawParameters) == 0) return 0;
         } else {
             return 0;
         }
     } else {
-        if (o->a) {
-            if (Efx_PrepareUnblendedMeshAttributes(o, in) == 0) return 0;
+        if (meshResource->a) {
+            if (Efx_PrepareUnblendedMeshAttributes(meshResource, drawParameters) == 0) return 0;
         } else {
             return 0;
         }
     }
-    { u32 a = o->h16; u32 sz = a * 16; sz += a * 16; sz += o->h14 * 16; sz += o->h18 * 4; sz += o->h18 * 8; sz += o->h18 * 8; sz += o->h18 * 8; buf = RenderScratch_GetBuffer(sz); }
-    c = (u8 (*)[4])(buf + o->h16 * 16 + o->h16 * 16 + o->h14 * 16);
-    p30 = (s32 *)((u8 *)c + o->h18 * 8);
-    q38 = (u32 *)((u8 *)c + o->h18 * 4);
-    p2c = (s32 *)((u8 *)p30 + o->h18 * 8);
-    i = 0;
+    { u32 directionCount = meshResource->h16; u32 scratchByteCount = directionCount * 16; scratchByteCount += directionCount * 16; scratchByteCount += meshResource->h14 * 16; scratchByteCount += meshResource->h18 * 4; scratchByteCount += meshResource->h18 * 8; scratchByteCount += meshResource->h18 * 8; scratchByteCount += meshResource->h18 * 8; scratchBuffer = RenderScratch_GetBuffer(scratchByteCount); }
+    baseVertexColors = (u8 (*)[4])(scratchBuffer + meshResource->h16 * 16 + meshResource->h16 * 16 + meshResource->h14 * 16);
+    sourceTextureCoordinates = (s32 *)((u8 *)baseVertexColors + meshResource->h18 * 8);
+    modulatedVertexColors = (u32 *)((u8 *)baseVertexColors + meshResource->h18 * 4);
+    transformedTextureCoordinates = (s32 *)((u8 *)sourceTextureCoordinates + meshResource->h18 * 8);
+    componentIndex = 0;
     goto cond;
 body:
-    s24 = 0x20;
-    if (in->f1b8_0) s24 = Graphics_AdvancePolygonId();
-    e = &in->e[i];
-    pr = in->pr[i];
-    setg(in->d[i], in->g[i][1], in->g[i][0]);
-    w.s.f0 = 0;
-    w.s.f4 = 0x1f;
-    w.s.fc = e->c8;
-    w.s.f10 = 0;
-    w.s.f14 = e->c9 - 3;
-    w.s.f18 = e->c10 - 3;
-    { s32 off = i * 0xd8; E *pe = (E *)((u8 *)p3 + 0x204); if (((E *)((u8 *)pe + off))->t == 0) w.s.f1c = 3; else if (((E *)((u8 *)pe + off))->t == 1) w.s.f1c = 2; else if (((E *)((u8 *)pe + off))->t == 4) w.s.f1c = 1; else if (((E *)((u8 *)pe + off))->t == 5) w.s.f1c = 0; }
-    w.s.f20 = 0;
-    w.s.f24 = 0;
-    w.s.f28 = e->a;
-    w.s.f2c = e->c8;
-    w.s.f30 = e->b;
-    if (in->f164[i] == 0) {
-        if (in->f168[i]) {
-            Color_ModulateRgbaArray(in->c40, &in->col[i], q38, 1);
-            k = 1;
+    polygonId = 0x20;
+    if (drawParameters->f1b8_0) polygonId = Graphics_AdvancePolygonId();
+    textureDescriptor = &drawParameters->e[componentIndex];
+    textureCoordinateParameters = drawParameters->pr[componentIndex];
+    setg(drawParameters->d[componentIndex], drawParameters->g[componentIndex][1], drawParameters->g[componentIndex][0]);
+    drawWorkspace.s.f0 = 0;
+    drawWorkspace.s.f4 = 0x1f;
+    drawWorkspace.s.fc = textureDescriptor->c8;
+    drawWorkspace.s.f10 = 0;
+    drawWorkspace.s.f14 = textureDescriptor->c9 - 3;
+    drawWorkspace.s.f18 = textureDescriptor->c10 - 3;
+    { s32 componentRecordOffset = componentIndex * 0xd8; E *textureModeRecords = (E *)((u8 *)elementResource + 0x204); if (((E *)((u8 *)textureModeRecords + componentRecordOffset))->t == 0) drawWorkspace.s.f1c = 3; else if (((E *)((u8 *)textureModeRecords + componentRecordOffset))->t == 1) drawWorkspace.s.f1c = 2; else if (((E *)((u8 *)textureModeRecords + componentRecordOffset))->t == 4) drawWorkspace.s.f1c = 1; else if (((E *)((u8 *)textureModeRecords + componentRecordOffset))->t == 5) drawWorkspace.s.f1c = 0; }
+    drawWorkspace.s.f20 = 0;
+    drawWorkspace.s.f24 = 0;
+    drawWorkspace.s.f28 = textureDescriptor->a;
+    drawWorkspace.s.f2c = textureDescriptor->c8;
+    drawWorkspace.s.f30 = textureDescriptor->b;
+    if (drawParameters->f164[componentIndex] == 0) {
+        if (drawParameters->f168[componentIndex]) {
+            Color_ModulateRgbaArray(drawParameters->c40, &drawParameters->col[componentIndex], modulatedVertexColors, 1);
+            loopIndex = 1;
             goto cc;
-        bc: q38[k] = q38[0]; k++;
-        cc: if (k < o->h18) goto bc;
-            col = (u8 (*)[4])q38;
+        bc: modulatedVertexColors[loopIndex] = modulatedVertexColors[0]; loopIndex++;
+        cc: if (loopIndex < meshResource->h18) goto bc;
+            activeVertexColors = (u8 (*)[4])modulatedVertexColors;
         } else {
-            u32 *cp = &in->col[i];
-            if (*cp == 0x10101010) {
-                col = c;
+            u32 *componentColorMultiplier = &drawParameters->col[componentIndex];
+            if (*componentColorMultiplier == 0x10101010) {
+                activeVertexColors = baseVertexColors;
             } else {
-                Color_ModulateRgbaArray(c, cp, q38, o->h18);
-                col = (u8 (*)[4])q38;
+                Color_ModulateRgbaArray(baseVertexColors, componentColorMultiplier, modulatedVertexColors, meshResource->h18);
+                activeVertexColors = (u8 (*)[4])modulatedVertexColors;
             }
         }
     }
-    uv = p30;
-    switch (in->f16c[i]) {
+    activeTextureCoordinates = sourceTextureCoordinates;
+    switch (drawParameters->f16c[componentIndex]) {
     case 0:
         break;
     case 1:
-        Array_CopySwappedPairs32(uv, p2c, o->h1a);
-        uv = p2c;
+        Array_CopySwappedPairs32(activeTextureCoordinates, transformedTextureCoordinates, meshResource->h1a);
+        activeTextureCoordinates = transformedTextureCoordinates;
         break;
     case 2:
-        Efx_TransformScaledUTextureCoordinates(uv, p2c, in->q[i], o->h1a);
-        uv = p2c;
+        Efx_TransformScaledUTextureCoordinates(activeTextureCoordinates, transformedTextureCoordinates, drawParameters->q[componentIndex], meshResource->h1a);
+        activeTextureCoordinates = transformedTextureCoordinates;
         break;
     case 3:
-        Efx_TransformAndSwapScaledUTextureCoordinates(uv, p2c, in->q[i], o->h1a);
-        uv = p2c;
+        Efx_TransformAndSwapScaledUTextureCoordinates(activeTextureCoordinates, transformedTextureCoordinates, drawParameters->q[componentIndex], meshResource->h1a);
+        activeTextureCoordinates = transformedTextureCoordinates;
         break;
     }
-    if (in->f1b1_7) {
-        if (uv == p30) {
-            Efx_ScaleAndBiasTextureCoordinates(uv, p2c, pr, o->h1a);
-            uv = p2c;
+    if (drawParameters->f1b1_7) {
+        if (activeTextureCoordinates == sourceTextureCoordinates) {
+            Efx_ScaleAndBiasTextureCoordinates(activeTextureCoordinates, transformedTextureCoordinates, textureCoordinateParameters, meshResource->h1a);
+            activeTextureCoordinates = transformedTextureCoordinates;
         } else {
-            Efx_ScaleAndBiasTextureCoordinates(uv, uv, pr, o->h1a);
+            Efx_ScaleAndBiasTextureCoordinates(activeTextureCoordinates, activeTextureCoordinates, textureCoordinateParameters, meshResource->h1a);
         }
-        pr[0] = 0x800;
-        pr[1] = 0x800;
-    } else if (in->f1b2_0) {
-        w.tmp[0] = in->f1ac;
-        w.tmp[1] = in->f1ac;
-        if (uv == p30) {
-            Efx_ScaleAndBiasTextureCoordinates(uv, p2c, w.tmp, o->h1a);
-            uv = p2c;
+        textureCoordinateParameters[0] = 0x800;
+        textureCoordinateParameters[1] = 0x800;
+    } else if (drawParameters->f1b2_0) {
+        drawWorkspace.tmp[0] = drawParameters->f1ac;
+        drawWorkspace.tmp[1] = drawParameters->f1ac;
+        if (activeTextureCoordinates == sourceTextureCoordinates) {
+            Efx_ScaleAndBiasTextureCoordinates(activeTextureCoordinates, transformedTextureCoordinates, drawWorkspace.tmp, meshResource->h1a);
+            activeTextureCoordinates = transformedTextureCoordinates;
         } else {
-            Efx_ScaleAndBiasTextureCoordinates(uv, uv, w.tmp, o->h1a);
+            Efx_ScaleAndBiasTextureCoordinates(activeTextureCoordinates, activeTextureCoordinates, drawWorkspace.tmp, meshResource->h1a);
         }
-        pr[0] += 0x800;
-        pr[1] += 0x800;
+        textureCoordinateParameters[0] += 0x800;
+        textureCoordinateParameters[1] += 0x800;
     }
-    { u8 *tp = in->t; tp += i; t = *tp; }
+    { u8 *componentDrawTypeAddress = drawParameters->t; componentDrawTypeAddress += componentIndex; t = *componentDrawTypeAddress; }
     if (t == 5) {
         if (data_02128b8c.f0 != 0) {
-            k = 0;
-            r5 = k;
+            loopIndex = 0;
+            vertexReferenceIndex = loopIndex;
             goto ca1;
-        ba1: r5 += 3; k++;
-        ca1: if (k < ((volatile O *)o)->h10) goto ba1;
-            k = 0;
+        ba1: vertexReferenceIndex += 3; loopIndex++;
+        ca1: if (loopIndex < ((volatile O *)meshResource)->h10) goto ba1;
+            loopIndex = 0;
             goto ca2;
-        ba2: r5 += 4; k++;
-        ca2: if (k < ((volatile O *)o)->h12) goto ba2;
+        ba2: vertexReferenceIndex += 4; loopIndex++;
+        ca2: if (loopIndex < ((volatile O *)meshResource)->h12) goto ba2;
         } else {
-            k = 0;
-            r5 = k;
+            loopIndex = 0;
+            vertexReferenceIndex = loopIndex;
             goto cb1;
-        bb1: r5 += 3; k++;
-        cb1: if (k < ((volatile O *)o)->h10) goto bb1;
-            k = 0;
+        bb1: vertexReferenceIndex += 3; loopIndex++;
+        cb1: if (loopIndex < ((volatile O *)meshResource)->h10) goto bb1;
+            loopIndex = 0;
             goto cb2;
-        bb2: r5 += 4; k++;
-        cb2: if (k < ((volatile O *)o)->h12) goto bb2;
+        bb2: vertexReferenceIndex += 4; loopIndex++;
+        cb2: if (loopIndex < ((volatile O *)meshResource)->h12) goto bb2;
         }
     } else if (t == 1) {
-        sum = (s32)o->f188;
+        sum = (s32)meshResource->f188;
         if (data_02128b8c.f0 != 0) {
-            k = 0;
-            r5 = 0;
-            r6 = 0;
+            loopIndex = 0;
+            vertexReferenceIndex = 0;
+            textureCoordinateWordIndex = 0;
             goto cd1;
-        bd1: sum++; r5 += 3; r6 += 6; k++;
-        cd1: if (k < ((volatile O *)o)->h10) goto bd1;
-            k = 0;
+        bd1: sum++; vertexReferenceIndex += 3; textureCoordinateWordIndex += 6; loopIndex++;
+        cd1: if (loopIndex < ((volatile O *)meshResource)->h10) goto bd1;
+            loopIndex = 0;
             goto cd2;
-        bd2: sum++; r5 += 4; r6 += 8; k++;
-        cd2: if (k < ((volatile O *)o)->h12) goto bd2;
+        bd2: sum++; vertexReferenceIndex += 4; textureCoordinateWordIndex += 8; loopIndex++;
+        cd2: if (loopIndex < ((volatile O *)meshResource)->h12) goto bd2;
         } else {
-            k = 0;
-            r5 = 0;
-            r6 = 0;
+            loopIndex = 0;
+            vertexReferenceIndex = 0;
+            textureCoordinateWordIndex = 0;
             goto cc1;
-        bc1: sum++; r5 += 3; r6 += 6; k++;
-        cc1: if (k < ((volatile O *)o)->h10) goto bc1;
-            k = 0;
+        bc1: sum++; vertexReferenceIndex += 3; textureCoordinateWordIndex += 6; loopIndex++;
+        cc1: if (loopIndex < ((volatile O *)meshResource)->h10) goto bc1;
+            loopIndex = 0;
             goto cc2;
-        bc2: sum++; r5 += 4; r6 += 8; k++;
-        cc2: if (k < ((volatile O *)o)->h12) goto bc2;
+        bc2: sum++; vertexReferenceIndex += 4; textureCoordinateWordIndex += 8; loopIndex++;
+        cc2: if (loopIndex < ((volatile O *)meshResource)->h12) goto bc2;
         }
     } else {
-        pr[0] = fxm(pr[0], 0x29);
-        pr[1] = fxm(pr[1], 0x29);
-        k = 0;
+        textureCoordinateParameters[0] = fxm(textureCoordinateParameters[0], 0x29);
+        textureCoordinateParameters[1] = fxm(textureCoordinateParameters[1], 0x29);
+        loopIndex = 0;
         if (data_02128b8c.f0 != 0) {
-            r5 = k;
-            r6 = k;
+            vertexReferenceIndex = loopIndex;
+            textureCoordinateWordIndex = loopIndex;
             goto ct;
         bt:
-            w.hd8[0] = o->f20[o->f170[r5]].x;
-            w.hd8[1] = o->f20[o->f170[r5]].y;
-            w.hd8[2] = o->f20[o->f170[r5]].z;
-            w.hd8[3] = o->f20[o->f170[r5 + 1]].x;
-            w.hd8[4] = o->f20[o->f170[r5 + 1]].y;
-            w.hd8[5] = o->f20[o->f170[r5 + 1]].z;
-            w.hd8[6] = o->f20[o->f170[r5 + 2]].x;
-            w.hd8[7] = o->f20[o->f170[r5 + 2]].y;
-            w.hd8[8] = o->f20[o->f170[r5 + 2]].z;
+            drawWorkspace.hd8[0] = meshResource->f20[meshResource->f170[vertexReferenceIndex]].x;
+            drawWorkspace.hd8[1] = meshResource->f20[meshResource->f170[vertexReferenceIndex]].y;
+            drawWorkspace.hd8[2] = meshResource->f20[meshResource->f170[vertexReferenceIndex]].z;
+            drawWorkspace.hd8[3] = meshResource->f20[meshResource->f170[vertexReferenceIndex + 1]].x;
+            drawWorkspace.hd8[4] = meshResource->f20[meshResource->f170[vertexReferenceIndex + 1]].y;
+            drawWorkspace.hd8[5] = meshResource->f20[meshResource->f170[vertexReferenceIndex + 1]].z;
+            drawWorkspace.hd8[6] = meshResource->f20[meshResource->f170[vertexReferenceIndex + 2]].x;
+            drawWorkspace.hd8[7] = meshResource->f20[meshResource->f170[vertexReferenceIndex + 2]].y;
+            drawWorkspace.hd8[8] = meshResource->f20[meshResource->f170[vertexReferenceIndex + 2]].z;
             /* Counts may be >=32; mwcc emits ARM register LSL, zero for counts32..255. */
-            w.vb4[0] = (pr[0] + uv[r6]) << e->c9;
-            w.vb4[1] = (pr[1] + uv[r6 + 1]) << e->c10;
-            w.vb4[3] = (pr[0] + uv[r6 + 2]) << e->c9;
-            w.vb4[4] = (pr[1] + uv[r6 + 3]) << e->c10;
-            w.vb4[6] = (pr[0] + uv[r6 + 4]) << e->c9;
-            w.vb4[7] = (pr[1] + uv[r6 + 5]) << e->c10;
-            w.m12c[0] = in->m[0]; w.m12c[1] = in->m[1]; w.m12c[2] = in->m[2];
-            w.m12c[3] = in->m[4]; w.m12c[4] = in->m[5]; w.m12c[5] = in->m[6];
-            w.m12c[6] = in->m[8]; w.m12c[7] = in->m[9]; w.m12c[8] = in->m[10];
-            w.va8[0] = in->m[12]; w.va8[1] = in->m[13]; w.va8[2] = in->m[14];
-            w.s.f4 = col[r5][3];
-            if (w.s.f4 > 1) {
-                if (in->f1b8_1) w.va8[2] = 0x14000;
-                Graphics_QueueMapRelativeTexturedTriangle(&w.s, w.m12c, w.va8, w.hd8,
-                    (u16)(col[r5][0] | (col[r5][1] << 5) | (col[r5][2] << 10)),
-                    w.vb4, s24, in->f1b4);
+            drawWorkspace.vb4[0] = (textureCoordinateParameters[0] + activeTextureCoordinates[textureCoordinateWordIndex]) << textureDescriptor->c9;
+            drawWorkspace.vb4[1] = (textureCoordinateParameters[1] + activeTextureCoordinates[textureCoordinateWordIndex + 1]) << textureDescriptor->c10;
+            drawWorkspace.vb4[3] = (textureCoordinateParameters[0] + activeTextureCoordinates[textureCoordinateWordIndex + 2]) << textureDescriptor->c9;
+            drawWorkspace.vb4[4] = (textureCoordinateParameters[1] + activeTextureCoordinates[textureCoordinateWordIndex + 3]) << textureDescriptor->c10;
+            drawWorkspace.vb4[6] = (textureCoordinateParameters[0] + activeTextureCoordinates[textureCoordinateWordIndex + 4]) << textureDescriptor->c9;
+            drawWorkspace.vb4[7] = (textureCoordinateParameters[1] + activeTextureCoordinates[textureCoordinateWordIndex + 5]) << textureDescriptor->c10;
+            drawWorkspace.m12c[0] = drawParameters->m[0]; drawWorkspace.m12c[1] = drawParameters->m[1]; drawWorkspace.m12c[2] = drawParameters->m[2];
+            drawWorkspace.m12c[3] = drawParameters->m[4]; drawWorkspace.m12c[4] = drawParameters->m[5]; drawWorkspace.m12c[5] = drawParameters->m[6];
+            drawWorkspace.m12c[6] = drawParameters->m[8]; drawWorkspace.m12c[7] = drawParameters->m[9]; drawWorkspace.m12c[8] = drawParameters->m[10];
+            drawWorkspace.va8[0] = drawParameters->m[12]; drawWorkspace.va8[1] = drawParameters->m[13]; drawWorkspace.va8[2] = drawParameters->m[14];
+            drawWorkspace.s.f4 = activeVertexColors[vertexReferenceIndex][3];
+            if (drawWorkspace.s.f4 > 1) {
+                if (drawParameters->f1b8_1) drawWorkspace.va8[2] = 0x14000;
+                Graphics_QueueMapRelativeTexturedTriangle(&drawWorkspace.s, drawWorkspace.m12c, drawWorkspace.va8, drawWorkspace.hd8,
+                    (u16)(activeVertexColors[vertexReferenceIndex][0] | (activeVertexColors[vertexReferenceIndex][1] << 5) | (activeVertexColors[vertexReferenceIndex][2] << 10)),
+                    drawWorkspace.vb4, polygonId, drawParameters->f1b4);
             }
-            r5 += 3;
-            r6 += 6;
-            k++;
+            vertexReferenceIndex += 3;
+            textureCoordinateWordIndex += 6;
+            loopIndex++;
         ct:
-            if (k < o->h10) goto bt;
-            k = 0;
+            if (loopIndex < meshResource->h10) goto bt;
+            loopIndex = 0;
             goto cq;
         bq:
-            w.h90[0] = o->f20[o->f170[r5]].x;
-            w.h90[1] = o->f20[o->f170[r5]].y;
-            w.h90[2] = o->f20[o->f170[r5]].z;
-            w.h90[3] = o->f20[o->f170[r5 + 1]].x;
-            w.h90[4] = o->f20[o->f170[r5 + 1]].y;
-            w.h90[5] = o->f20[o->f170[r5 + 1]].z;
-            w.h90[6] = o->f20[o->f170[r5 + 2]].x;
-            w.h90[7] = o->f20[o->f170[r5 + 2]].y;
-            w.h90[8] = o->f20[o->f170[r5 + 2]].z;
-            { s32 j3 = r5 + 3;
-            w.h90[9] = o->f20[o->f170[j3]].x;
-            w.h90[10] = o->f20[o->f170[j3]].y;
-            w.h90[11] = o->f20[o->f170[j3]].z; }
-            w.v60[0] = (pr[0] + uv[r6]) << e->c9;
-            w.v60[1] = (pr[1] + uv[r6 + 1]) << e->c10;
-            w.v60[3] = (pr[0] + uv[r6 + 2]) << e->c9;
-            w.v60[4] = (pr[1] + uv[r6 + 3]) << e->c10;
-            w.v60[6] = (pr[0] + uv[r6 + 4]) << e->c9;
-            w.v60[7] = (pr[1] + uv[r6 + 5]) << e->c10;
-            w.v60[9] = (pr[0] + uv[r6 + 6]) << e->c9;
-            w.v60[10] = (pr[1] + uv[r6 + 7]) << e->c10;
-            w.mec[0] = in->m[0];
-            w.mec[1] = in->m[1];
-            w.mec[2] = in->m[2];
-            w.mec[3] = 0;
-            w.mec[4] = in->m[4];
-            w.mec[5] = in->m[5];
-            w.mec[6] = in->m[6];
-            w.mec[7] = 0;
-            w.mec[8] = in->m[8];
-            w.mec[9] = in->m[9];
-            w.mec[10] = in->m[10];
-            w.mec[11] = 0;
-            w.mec[12] = in->m[12];
-            w.mec[13] = in->m[13];
-            w.mec[14] = in->m[14];
-            w.mec[15] = 0x1000;
-            w.s.f4 = col[r5][3];
-            if (w.s.f4 > 1) {
-                if (in->f1b8_1) w.mec[14] = 0x14000;
-                Graphics_QueueTexturedFourVertexPrimitive(&w.s, w.mec, w.h90,
-                    (u16)(col[r5][0] | (col[r5][1] << 5) | (col[r5][2] << 10)),
-                    w.v60, s24, in->f1b4, 0, 0, 0, 0, 1);
+            drawWorkspace.h90[0] = meshResource->f20[meshResource->f170[vertexReferenceIndex]].x;
+            drawWorkspace.h90[1] = meshResource->f20[meshResource->f170[vertexReferenceIndex]].y;
+            drawWorkspace.h90[2] = meshResource->f20[meshResource->f170[vertexReferenceIndex]].z;
+            drawWorkspace.h90[3] = meshResource->f20[meshResource->f170[vertexReferenceIndex + 1]].x;
+            drawWorkspace.h90[4] = meshResource->f20[meshResource->f170[vertexReferenceIndex + 1]].y;
+            drawWorkspace.h90[5] = meshResource->f20[meshResource->f170[vertexReferenceIndex + 1]].z;
+            drawWorkspace.h90[6] = meshResource->f20[meshResource->f170[vertexReferenceIndex + 2]].x;
+            drawWorkspace.h90[7] = meshResource->f20[meshResource->f170[vertexReferenceIndex + 2]].y;
+            drawWorkspace.h90[8] = meshResource->f20[meshResource->f170[vertexReferenceIndex + 2]].z;
+            { s32 fourthVertexReferenceIndex = vertexReferenceIndex + 3;
+            drawWorkspace.h90[9] = meshResource->f20[meshResource->f170[fourthVertexReferenceIndex]].x;
+            drawWorkspace.h90[10] = meshResource->f20[meshResource->f170[fourthVertexReferenceIndex]].y;
+            drawWorkspace.h90[11] = meshResource->f20[meshResource->f170[fourthVertexReferenceIndex]].z; }
+            drawWorkspace.v60[0] = (textureCoordinateParameters[0] + activeTextureCoordinates[textureCoordinateWordIndex]) << textureDescriptor->c9;
+            drawWorkspace.v60[1] = (textureCoordinateParameters[1] + activeTextureCoordinates[textureCoordinateWordIndex + 1]) << textureDescriptor->c10;
+            drawWorkspace.v60[3] = (textureCoordinateParameters[0] + activeTextureCoordinates[textureCoordinateWordIndex + 2]) << textureDescriptor->c9;
+            drawWorkspace.v60[4] = (textureCoordinateParameters[1] + activeTextureCoordinates[textureCoordinateWordIndex + 3]) << textureDescriptor->c10;
+            drawWorkspace.v60[6] = (textureCoordinateParameters[0] + activeTextureCoordinates[textureCoordinateWordIndex + 4]) << textureDescriptor->c9;
+            drawWorkspace.v60[7] = (textureCoordinateParameters[1] + activeTextureCoordinates[textureCoordinateWordIndex + 5]) << textureDescriptor->c10;
+            drawWorkspace.v60[9] = (textureCoordinateParameters[0] + activeTextureCoordinates[textureCoordinateWordIndex + 6]) << textureDescriptor->c9;
+            drawWorkspace.v60[10] = (textureCoordinateParameters[1] + activeTextureCoordinates[textureCoordinateWordIndex + 7]) << textureDescriptor->c10;
+            drawWorkspace.mec[0] = drawParameters->m[0];
+            drawWorkspace.mec[1] = drawParameters->m[1];
+            drawWorkspace.mec[2] = drawParameters->m[2];
+            drawWorkspace.mec[3] = 0;
+            drawWorkspace.mec[4] = drawParameters->m[4];
+            drawWorkspace.mec[5] = drawParameters->m[5];
+            drawWorkspace.mec[6] = drawParameters->m[6];
+            drawWorkspace.mec[7] = 0;
+            drawWorkspace.mec[8] = drawParameters->m[8];
+            drawWorkspace.mec[9] = drawParameters->m[9];
+            drawWorkspace.mec[10] = drawParameters->m[10];
+            drawWorkspace.mec[11] = 0;
+            drawWorkspace.mec[12] = drawParameters->m[12];
+            drawWorkspace.mec[13] = drawParameters->m[13];
+            drawWorkspace.mec[14] = drawParameters->m[14];
+            drawWorkspace.mec[15] = 0x1000;
+            drawWorkspace.s.f4 = activeVertexColors[vertexReferenceIndex][3];
+            if (drawWorkspace.s.f4 > 1) {
+                if (drawParameters->f1b8_1) drawWorkspace.mec[14] = 0x14000;
+                Graphics_QueueTexturedFourVertexPrimitive(&drawWorkspace.s, drawWorkspace.mec, drawWorkspace.h90,
+                    (u16)(activeVertexColors[vertexReferenceIndex][0] | (activeVertexColors[vertexReferenceIndex][1] << 5) | (activeVertexColors[vertexReferenceIndex][2] << 10)),
+                    drawWorkspace.v60, polygonId, drawParameters->f1b4, 0, 0, 0, 0, 1);
             }
-            r5 += 4;
-            r6 += 8;
-            k++;
+            vertexReferenceIndex += 4;
+            textureCoordinateWordIndex += 8;
+            loopIndex++;
         cq:
-            if (k < o->h12) goto bq;
+            if (loopIndex < meshResource->h12) goto bq;
         } else {
-            r5 = k;
-            r6 = k;
+            vertexReferenceIndex = loopIndex;
+            textureCoordinateWordIndex = loopIndex;
             goto cs3;
         bs3:
-            t = col[r5][3];
-            sum = col[r5 + 2][3] + (t + col[r5 + 1][3]);
+            t = activeVertexColors[vertexReferenceIndex][3];
+            sum = activeVertexColors[vertexReferenceIndex + 2][3] + (t + activeVertexColors[vertexReferenceIndex + 1][3]);
             if (sum / 3 != 0) {
-                w.s.f4 = t;
-                w.m12c[0] = in->m[0]; w.m12c[1] = in->m[1]; w.m12c[2] = in->m[2];
-                w.m12c[3] = in->m[4]; w.m12c[4] = in->m[5]; w.m12c[5] = in->m[6];
-                w.m12c[6] = in->m[8]; w.m12c[7] = in->m[9]; w.m12c[8] = in->m[10];
+                drawWorkspace.s.f4 = t;
+                drawWorkspace.m12c[0] = drawParameters->m[0]; drawWorkspace.m12c[1] = drawParameters->m[1]; drawWorkspace.m12c[2] = drawParameters->m[2];
+                drawWorkspace.m12c[3] = drawParameters->m[4]; drawWorkspace.m12c[4] = drawParameters->m[5]; drawWorkspace.m12c[5] = drawParameters->m[6];
+                drawWorkspace.m12c[6] = drawParameters->m[8]; drawWorkspace.m12c[7] = drawParameters->m[9]; drawWorkspace.m12c[8] = drawParameters->m[10];
             }
-            r5 += 3;
-            r6 += 6;
-            k++;
+            vertexReferenceIndex += 3;
+            textureCoordinateWordIndex += 6;
+            loopIndex++;
         cs3:
-            if (k < o->h10) goto bs3;
-            k = 0;
+            if (loopIndex < meshResource->h10) goto bs3;
+            loopIndex = 0;
             goto cs4;
         bs4:
-            sum = col[r5][3] + col[r5 + 1][3] + col[r5 + 2][3] + col[r5 + 3][3];
+            sum = activeVertexColors[vertexReferenceIndex][3] + activeVertexColors[vertexReferenceIndex + 1][3] + activeVertexColors[vertexReferenceIndex + 2][3] + activeVertexColors[vertexReferenceIndex + 3][3];
             sum >>= 2;
             if (sum != 0) {
-                w.m12c[0] = in->m[0]; w.m12c[1] = in->m[1]; w.m12c[2] = in->m[2];
-                w.m12c[3] = in->m[4]; w.m12c[4] = in->m[5]; w.m12c[5] = in->m[6];
-                w.m12c[6] = in->m[8]; w.m12c[7] = in->m[9]; w.m12c[8] = in->m[10];
-                w.s.f4 = sum;
+                drawWorkspace.m12c[0] = drawParameters->m[0]; drawWorkspace.m12c[1] = drawParameters->m[1]; drawWorkspace.m12c[2] = drawParameters->m[2];
+                drawWorkspace.m12c[3] = drawParameters->m[4]; drawWorkspace.m12c[4] = drawParameters->m[5]; drawWorkspace.m12c[5] = drawParameters->m[6];
+                drawWorkspace.m12c[6] = drawParameters->m[8]; drawWorkspace.m12c[7] = drawParameters->m[9]; drawWorkspace.m12c[8] = drawParameters->m[10];
+                drawWorkspace.s.f4 = sum;
             }
-            r5 += 4;
-            r6 += 8;
-            k++;
+            vertexReferenceIndex += 4;
+            textureCoordinateWordIndex += 8;
+            loopIndex++;
         cs4:
-            if (k < o->h12) goto bs4;
+            if (loopIndex < meshResource->h12) goto bs4;
         }
     }
-    i++;
+    componentIndex++;
 cond:
-    if (i < in->f1b0) goto body;
+    if (componentIndex < drawParameters->f1b0) goto body;
     return 1;
 }

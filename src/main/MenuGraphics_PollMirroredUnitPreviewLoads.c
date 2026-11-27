@@ -6,7 +6,7 @@ extern struct { u8 pad[0x1c]; u32 f1c; } data_02130da0;
 extern struct { u8 pad[0x18]; u32 f18; } gMenuGraphicsUnitStripObjPaletteResource;
 extern u32 MenuGraphics_BeginUnitResourceRead(u32, u32 *, u32 *, s32);
 extern s32 func_020a5778(u32 *, u32, s32, u32);
-extern void func_020a57e0(u8 *, u32 *, s32, s32);
+extern void MenuGraphics_CopyUnitImageFromReadBuffer(u8 *, u32 *, s32, s32);
 extern void Graphics_Flip4bppTileHorizontally(u8 *);
 extern void MI_CpuCopy8(void *, void *, s32);
 extern s32 TransferQueue_Push(u32, u32, void *, u32);
@@ -36,7 +36,7 @@ body:
             if (e->f10 == 0) {
                 e->f18 = MenuGraphics_BeginUnitResourceRead(e->f4, &e->f10, &e->f14, 0);
             } else if (func_020a5778(&e->f10, b, 0, e->f18) != 0) {
-                func_020a57e0(a, &e->f18, 3, 1);
+                MenuGraphics_CopyUnitImageFromReadBuffer(a, &e->f18, 3, 1);
                 k = 0;
                 goto c1;
             b1:

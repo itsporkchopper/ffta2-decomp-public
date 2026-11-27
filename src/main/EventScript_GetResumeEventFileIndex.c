@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern u16 data_0212ee1c;
+extern u16 gEventScriptResumeEventFileIndex;
 
 u16 EventScript_GetResumeEventFileIndex(void)
 {
-    return data_0212ee1c;
+    return gEventScriptResumeEventFileIndex;
 }

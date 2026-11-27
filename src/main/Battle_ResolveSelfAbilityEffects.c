@@ -36,7 +36,7 @@ extern s32 func_020621f8(u32 e);
 extern s32 Unit_TestFlagSafe(u32 e, s32 n);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 Battle_CalculateAbilityEffectResults(void *self, void *s);
-extern s32 func_02075604(void *self, s32 bit);
+extern s32 BattleResult_HasSelfEffectRecords(void *self, s32 bit);
 extern O *Battle_AppendUnitResultNode(void *x, s32 a, s32 b);
 extern s32 func_0207563c(void *self, s32 bit);
 extern void BattleResult_BuildUnitPresentation(u32 a, void *b, void *c, s32 d, ...);
@@ -86,7 +86,7 @@ R *Battle_ResolveSelfAbilityEffects(void *self_, u32 a1, u32 a2_, P3 *a3, X *a4_
     bit = Battle_CalculateAbilityEffectResults(self, &s);
     if (r8 == 0 && func_020621f8(a4->f38) != 0) ent = 1; else ent = 0;
     if (s2 == 0 && Unit_TestFlagSafe(a4->f38, 2) != 0) s2 = 1; else s2 = 0;
-    if (func_02075604(self, bit) != 0) {
+    if (BattleResult_HasSelfEffectRecords(self, bit) != 0) {
         o = Battle_AppendUnitResultNode(a4, 1, 0);
         o->f10 = a4->f38;
         o->h18 = 0xfffe;

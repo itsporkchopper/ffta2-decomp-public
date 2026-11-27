@@ -1,5 +1,5 @@
 #include "types.h"
-extern void func_02090140(u8 *, u8 *);
+extern void Map_GetTileDimensions(u8 *, u8 *);
 extern u32 Unit_GetProperty(u32, u32);
 extern s32 Battle_CountUnitMatches(u32, u32, u32, u32);
 extern s32 Battle_BuildAdjacentUnitRelationScores(u8 *, u32);
@@ -10,7 +10,7 @@ void Battle_ApplyUnitAdjacencyTileFlags(u32 a)
     struct { u8 b0; u8 b1; u8 buf[0xc0]; } l;
     u8 *e;
     s32 n, i, v, cnt;
-    func_02090140(&l.b1, &l.b0);
+    Map_GetTileDimensions(&l.b1, &l.b0);
     cnt = Battle_CountUnitMatches((u8)(fl(a) ? 2 : 5), 1, 0, 1);
     if (cnt > 1) v = 9; else v = 10;
     n = Battle_BuildAdjacentUnitRelationScores(l.buf, a);

@@ -1,13 +1,13 @@
 #include "types.h"
 typedef struct { u8 p0[0x1a]; u16 f1a; } G;
 extern G *gMapControl;
-extern BOOL func_02090140();
+extern BOOL Map_GetTileDimensions();
 extern void Map_ClearTileHighlightCode();
 void Map_ClearAllTileHighlightCodes(void)
 {
     u8 w, h;
     u32 i, j;
-    if (func_02090140(&w, &h) == 0) return;
+    if (Map_GetTileDimensions(&w, &h) == 0) return;
     j = 0;
     i = 0;
     goto oc;

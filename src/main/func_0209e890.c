@@ -1,9 +1,0 @@
-#include "types.h"
-typedef struct { u32 p0[2]; u32 f8; u32 pc[4]; void *f1c; } S;
-extern s32 EventScript_IsEffectLoadRequestAccepted(void);
-extern s32 Unit_ResolveSelector(u32 a);
-s32 func_0209e890(S *s, u8 *a) {
-    if (EventScript_IsEffectLoadRequestAccepted() == 0) return 0x10;
-    if (a[2] == 0) s->f8 = -1; else s->f8 = Unit_ResolveSelector(a[2]);
-    return 0x22;
-}

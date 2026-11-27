@@ -19,7 +19,7 @@ extern s32 func_02045c74(s32 ptr, s32 b, s32 a);
 extern s32 Battle_CollectCardinalHeightLimitedRayTiles(u8 *out, s32 ptr, s32 a, s32 b, s32 c, s32 d);
 extern s32 Battle_CollectHeightLimitedRayTiles(u8 *out, s32 ptr, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
 extern s32 Battle_CollectFourDirectionalWideRayTiles(u8 *out, s32 ptr, s32 a, s32 b, s32 c, s32 d);
-extern void func_02090140(u8 *a, u8 *b);
+extern void Map_GetTileDimensions(u8 *a, u8 *b);
 extern s32 Unit_GetBattleSlotProperty(s32 a, s32 b);
 extern s32 Unit_GetProperty(s32 a, s32 b);
 extern void Dir_GetDelta(s32 d, s8 *x, s8 *y);
@@ -141,7 +141,7 @@ s32 Battle_BuildAbilityTileList(u8 *out, s32 ptr, u16 pA, u16 pB, u32 flags, u8 
         if (m == 0) {
             return Battle_CollectFourDirectionalWideRayTiles(out, ptr, a5, a6, 0xff, s->b0e << 4);
         }
-        func_02090140(&v39, &v38);
+        Map_GetTileDimensions(&v39, &v38);
         v = Unit_GetBattleSlotProperty(ptr, 0x30) & 0xff;
         switch (v) {
         case 1: v = 0; break;
@@ -236,7 +236,7 @@ s32 Battle_BuildAbilityTileList(u8 *out, s32 ptr, u16 pA, u16 pB, u32 flags, u8 
         if (m == 0) {
             return Battle_CollectFourDirectionalWideRayTiles(out, ptr, a5, a6, s->b0d, s->b0e << 4);
         }
-        func_02090140(&v35, &v34);
+        Map_GetTileDimensions(&v35, &v34);
         t = Unit_GetBattleSlotProperty(ptr, 0x30) & 0xff;
         if (Unit_GetProperty(ptr, 6) == 0x85) t = 2;
         switch (t) {

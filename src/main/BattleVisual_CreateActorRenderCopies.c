@@ -10,7 +10,7 @@ extern void Unit_GetTilePosition(u32 a, u8 *b, u8 *c);
 extern LinkedUnitAccess *func_0207b998(UnitLinkContextAccess *z);
 extern LinkedUnitAccess *func_0207b9a0(UnitLinkContextAccess *z, LinkedUnitAccess *e);
 extern u32 UnitActor_FindByUnit(void *a, u32 b);
-extern void func_0205b654(void *a, u32 b);
+extern void UnitActor_PreloadAnimationsForPairedFade(void *a, u32 b);
 extern RenderCopyNodeAccess *Mem_AllocHeap5Tail(u32 n);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void UnitActor_CopyRenderInstanceByUnit(u32 a, void *b);
@@ -34,7 +34,7 @@ void BattleVisual_CreateActorRenderCopies(BattleVisualCopyListAccess *visualCont
     goto cond;
 body:
     if (link->renderSourceUnit != 0) {
-        func_0205b654(visualContext->battleContext + 0x1b8 + 0x9c00, UnitActor_FindByUnit(visualContext->battleContext + 0x1b8 + 0x9c00, link->unit));
+        UnitActor_PreloadAnimationsForPairedFade(visualContext->battleContext + 0x1b8 + 0x9c00, UnitActor_FindByUnit(visualContext->battleContext + 0x1b8 + 0x9c00, link->unit));
         renderCopyNode = Mem_AllocHeap5Tail(0x74);
         MI_CpuFill8(renderCopyNode, 0, 0x74);
         UnitActor_CopyRenderInstanceByUnit(link->renderSourceUnit, renderCopyNode->renderCopyPrefix);

@@ -16,7 +16,7 @@ extern void Rand_GenerateScaledSignedOffsetPair(Ent *e, s32 *x, s32 *y);
 extern u32 Unit_GetProperty(u32 o, u32 n);
 extern u32 Unit_GetBattleSlotProperty(u32 o, u32 n);
 extern s32 abs(s32 v);
-extern s32 func_020c72a0(u32 *a, s32 n);
+extern s32 Battle_RollScaledAiActionScore(u32 *a, s32 n);
 extern Ent *List_Remove(Ent *h, Ent *e);
 extern Ent *List_Prepend(Ent *h, Ent *e);
 extern void Array_SortRecordsWithWorkspace(void *buf, void *base, u32 sz, u32 n, void *cmp);
@@ -114,8 +114,8 @@ body:
                 if (x40 > 0) r8 = 1; else r8 = -1;
             }
             c = 0;
-            if (e->f18 & 0x40) c = func_020c72a0(a, e->f26);
-            else if (e->f18 & 0x80) c = -func_020c72a0(a, e->f26);
+            if (e->f18 & 0x40) c = Battle_RollScaledAiActionScore(a, e->f26);
+            else if (e->f18 & 0x80) c = -Battle_RollScaledAiActionScore(a, e->f26);
             if (!(e->f20 & 1)) {
                 r7 *= -1;
                 r8 *= -1;

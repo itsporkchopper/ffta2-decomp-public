@@ -1,15 +1,15 @@
 #include "types.h"
 typedef struct { u32 w; u32 x; } W;
 typedef struct { u8 b; u8 p[7]; } B;
-extern const W data_0211b1fc[];
-extern const B data_0211b200[];
+extern const W gMenuWidgetFirstStateFilterMask[];
+extern const B gMenuWidgetStateFilterMappingTail[];
 s32 MenuWidget_StateMatchesFilterMask(u32 a, u32 m)
 {
     u32 i = 0;
     goto cond;
 body:
-    if (a == data_0211b200[i].b) {
-        if (m & data_0211b1fc[i].w) return 1;
+    if (a == gMenuWidgetStateFilterMappingTail[i].b) {
+        if (m & gMenuWidgetFirstStateFilterMask[i].w) return 1;
     }
     i++;
 cond:

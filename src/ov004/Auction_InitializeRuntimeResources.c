@@ -42,7 +42,7 @@ extern void Auction_FinishMainGraphicsLoads(void *self);
 extern void Auction_FinishAuxGraphicsLoad(void *self);
 extern s32 SystemData_PollLoads(void);
 extern void FileEntry_Close(s32 a);
-extern u32 func_020cb688(s32 a);
+extern u32 Auction_GetGroupRecord(s32 a);
 extern u32 Auction_GetBidderData(s32 a);
 extern u32 Auction_GetProgressCounterData(s32 a);
 extern u32 Auction_GetAssignmentCountWeights(s32 a);
@@ -136,7 +136,7 @@ void Auction_InitializeRuntimeResources(u8 *self)
     FileEntry_Close(o5);
     FileEntry_Close(o6);
     FileEntry_Close(o7);
-    W32(0x954) = func_020cb688(0);
+    W32(0x954) = Auction_GetGroupRecord(0);
     W32(0x958) = Auction_GetBidderData(0);
     W32(0x95c) = Auction_GetProgressCounterData(0);
     W32(0x960) = Auction_GetAssignmentCountWeights(0);

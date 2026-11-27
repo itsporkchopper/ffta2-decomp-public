@@ -7,7 +7,7 @@ typedef struct G {
 
 extern G *data_ov006_02136200;
 extern u8 *func_020e89a0(void);
-extern u8 *func_020cb688(void);
+extern u8 *Auction_GetGroupRecord(void);
 extern void WorldMapMini_AddScaledValueSprites(s32, s32, u8 *, s32);
 
 void WorldMapMini_BuildDetailValueSprites(void)
@@ -20,7 +20,7 @@ void WorldMapMini_BuildDetailValueSprites(void)
     goto cond;
 body:
     if (*(s8 *)(base + j + 0x74) != 0) {
-        u8 *q = func_020cb688();
+        u8 *q = Auction_GetGroupRecord();
         WorldMapMini_AddScaledValueSprites(q[0xa], k, q, 0);
         WorldMapMini_AddScaledValueSprites(q[0xb], k, q, 1);
         WorldMapMini_AddScaledValueSprites(q[0xc], k, q, 2);

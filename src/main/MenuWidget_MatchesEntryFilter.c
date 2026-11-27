@@ -24,7 +24,7 @@ extern s32 MenuWidget_BuildEntryGroupSummaryFromRecords(u32 id, S *o);
 extern s32 MenuWidget_HasEntryResultCodeTwoOrThree(F *p);
 extern s32 func_020f2214(F *p);
 extern s32 func_020f2330(F *p);
-extern s32 func_020f513c(u32 id);
+extern s32 MenuWidget_IsEntryFlagSet(u32 id);
 
 #define COUNT() (src != 0 ? MenuWidget_BuildEntryGroupSummaryFromSceneParameters(id, &buf, src) : MenuWidget_BuildEntryGroupSummaryFromRecords(id, &buf))
 
@@ -96,7 +96,7 @@ s32 MenuWidget_MatchesEntryFilter(u32 mask, s32 id, s32 flag, u16 *src)
         if (c->a == 3) {
             if (mask & 0x40000000) {
                 if (c->f3 != 0) {
-                    if (func_020f513c(id) != 0) return 1;
+                    if (MenuWidget_IsEntryFlagSet(id) != 0) return 1;
                 }
             }
             return 0;
@@ -109,7 +109,7 @@ s32 MenuWidget_MatchesEntryFilter(u32 mask, s32 id, s32 flag, u16 *src)
         if (func_020f2214(q) != 0) return 1;
     }
     if (mask & 0x20000000) {
-        if (func_020f513c(id) != 0) return 1;
+        if (MenuWidget_IsEntryFlagSet(id) != 0) return 1;
     }
     if (mask & 0x2100) {
         n = COUNT();

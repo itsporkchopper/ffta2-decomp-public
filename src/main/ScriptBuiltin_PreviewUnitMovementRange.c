@@ -8,7 +8,7 @@ extern void Battle_SetUnitSelectionEnabled(s32 a);
 extern s32 MapCursor_GetMode(void);
 extern void func_020a0798(s32 a);
 extern H *UnitActor_FindByUnit(u8 *a, s32 b);
-extern void func_02090140(u8 *a, u8 *b);
+extern void Map_GetTileDimensions(u8 *a, u8 *b);
 extern void *Battle_AllocateTileSearchRequest(u8 a, u8 b);
 extern void Battle_InitializeTileSearchRequestFromUnit(void *p, s32 x);
 extern void Battle_EnqueueTileSearchRequest(void *p);
@@ -44,7 +44,7 @@ s32 ScriptBuiltin_PreviewUnitMovementRange(void *self)
         h = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, id);
         if (h != 0) {
             if (h->f0c0 == 0) {
-                func_02090140(&x, &y);
+                Map_GetTileDimensions(&x, &y);
                 c = Battle_AllocateTileSearchRequest(x, y);
                 Battle_InitializeTileSearchRequestFromUnit(c, a);
                 Battle_EnqueueTileSearchRequest(c);

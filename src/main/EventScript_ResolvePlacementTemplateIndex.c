@@ -12,7 +12,7 @@ typedef struct {
 
 extern Q *ResourceLoad_GetEntryTemplateData(void);
 extern s32 EventScript_GetEntryDataHeaderValue(s32 a);
-extern s32 func_020967b0(s32 a);
+extern s32 EventScript_IsUnitTypeExcludedFromRandomPlacement(s32 a);
 extern u32 Rand_NextU32(s32 a);
 
 #pragma opt_strength_reduction off
@@ -38,7 +38,7 @@ u32 EventScript_ResolvePlacementTemplateIndex(u32 a)
 body1:
     e = q + i;
     if (e->f1 == 0) {
-        if (func_020967b0(e->b1) == 0) {
+        if (EventScript_IsUnitTypeExcludedFromRandomPlacement(e->b1) == 0) {
             cnt++;
         }
     }
@@ -52,7 +52,7 @@ cond1:
 body2:
     e = q + i;
     if (e->f1 == 0) {
-        if (func_020967b0(e->b1) == 0) {
+        if (EventScript_IsUnitTypeExcludedFromRandomPlacement(e->b1) == 0) {
             if (k == cnt) {
                 a = (u8)i;
                 goto end;
@@ -75,7 +75,7 @@ body3:
     e = q + i;
     if (e->f2 != 0) {
         if (e->f1 == 0) {
-            if (func_020967b0(e->b1) == 0) {
+            if (EventScript_IsUnitTypeExcludedFromRandomPlacement(e->b1) == 0) {
                 cnt++;
             }
         }
@@ -91,7 +91,7 @@ body4:
     e = q + i;
     if (e->f2 != 0) {
         if (e->f1 == 0) {
-            if (func_020967b0(e->b1) == 0) {
+            if (EventScript_IsUnitTypeExcludedFromRandomPlacement(e->b1) == 0) {
                 if (k == cnt) {
                     a = (u8)i;
                     goto end;

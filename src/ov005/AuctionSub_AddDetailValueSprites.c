@@ -3,7 +3,7 @@
 
 extern u8 *gAuctionSub;
 extern u8 *func_020e89a0(void);
-extern u8 *func_020cb688(s32);
+extern u8 *Auction_GetGroupRecord(s32);
 extern void AuctionSub_AddScaledValueSprites(s32, s32, u8 *, s32);
 
 void AuctionSub_AddDetailValueSprites(void)
@@ -18,7 +18,7 @@ void AuctionSub_AddDetailValueSprites(void)
 b1:
     q = q0 + base * 5;
     if (*(s8 *)(q + 0x74 + i) != 0) {
-        u8 *s = func_020cb688(*(s8 *)(q + 0x74 + i));
+        u8 *s = Auction_GetGroupRecord(*(s8 *)(q + 0x74 + i));
         AuctionSub_AddScaledValueSprites(s[0xa], n, s, 0);
         AuctionSub_AddScaledValueSprites(s[0xb], n, s, 1);
         AuctionSub_AddScaledValueSprites(s[0xc], n, s, 2);

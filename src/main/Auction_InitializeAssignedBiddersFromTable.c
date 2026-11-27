@@ -4,7 +4,7 @@
 extern void SystemData_LoadTable(s32 a, s32 b);
 extern s32 SystemData_PollLoads(void);
 extern void CallbackQueue_WaitForVBlanks(s32 a);
-extern u8 *func_020cb688(s32 a);
+extern u8 *Auction_GetGroupRecord(s32 a);
 extern void Auction_SetAssignedBidder(s32 i, u32 v);
 extern void SystemData_FreeTable(s32 a);
 
@@ -19,7 +19,7 @@ void Auction_InitializeAssignedBiddersFromTable(void)
         if (SystemData_PollLoads() != 0) break;
         CallbackQueue_WaitForVBlanks(one);
     }
-    e = func_020cb688(0);
+    e = Auction_GetGroupRecord(0);
     i = 0;
     goto cond;
 body:

@@ -1,5 +1,5 @@
 #include "types.h"
-extern void func_02090140(u8 *w, u8 *h);
+extern void Map_GetTileDimensions(u8 *w, u8 *h);
 extern s32 Battle_CollectThreeParallelRayTiles(u8 *out, s32 a, s32 x, s32 y, s8 tx, s8 ty, s32 e, s32 f, s32 w, s32 h);
 extern s8 gBattleDirectionalSweepFirstXOffset[];
 extern s8 gBattleDirectionalSweepOffsetTail[];
@@ -14,7 +14,7 @@ s32 Battle_CollectFourDirectionalWideRayTiles(u8 *out, s32 a, s32 x, s32 y, s32 
     s32 dy;
     s32 tx;
     s32 ty;
-    func_02090140(&sz[1], &sz[0]);
+    Map_GetTileDimensions(&sz[1], &sz[0]);
     sx = (s8)x;
     n = 0;
     sy = (s8)y;

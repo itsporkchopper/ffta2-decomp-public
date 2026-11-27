@@ -82,7 +82,7 @@ extern WorldMapMiniFileEntryView *FileEntry_OpenAndRead(void *, s32);
 extern s32 FileEntry_GetSize(WorldMapMiniFileEntryView *);
 extern s32 SystemData_PollLoads(void);
 extern void FileEntry_Close(WorldMapMiniFileEntryView *);
-extern s32 func_020cb688(s32);
+extern s32 Auction_GetGroupRecord(s32);
 extern s32 UiTexture_AddPaletteFromMemory(s32, s32, s32);
 extern s32 UiTexture_PollTransfers(s32, s32);
 extern void Mem_Free(s32);
@@ -219,7 +219,7 @@ w4:
     FileEntry_Close(notRuleSelectedFileEntry);
     FileEntry_Close(ruleFileEntry);
     FileEntry_Close(ruleSelectedFileEntry);
-    data_ov006_02136200->firstGroupRecordAddress = func_020cb688(0);
+    data_ov006_02136200->firstGroupRecordAddress = Auction_GetGroupRecord(0);
     data_ov006_02136200->notRuleResourceSlot = UiTexture_AddPaletteFromMemory(miniWorldGraTextureId, data_ov006_02136200->notRuleFileDataAddress, data_ov006_02136200->notRuleFileBytes);
     data_ov006_02136200->notRuleSelectedResourceSlot = UiTexture_AddPaletteFromMemory(miniWorldGraTextureId, data_ov006_02136200->notRuleSelectedFileDataAddress, data_ov006_02136200->notRuleSelectedFileBytes);
     data_ov006_02136200->ruleResourceSlot = UiTexture_AddPaletteFromMemory(miniWorldGraTextureId, data_ov006_02136200->ruleFileDataAddress, data_ov006_02136200->ruleFileBytes);

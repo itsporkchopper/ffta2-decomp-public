@@ -18,7 +18,7 @@ extern AnimationCacheEntryAccess *List_Remove(AnimationCacheEntryAccess *, Anima
 extern AnimationCacheEntryAccess *List_Prepend(AnimationCacheEntryAccess *, AnimationCacheEntryAccess *);
 extern void SpriteAnim_TransferRenderState(u32, SpriteAnimationFlagsAccess *, SpriteAnimationFlagsAccess *);
 extern void UnitActor_ApplyAnimationDirection(void *, AnimationCacheEntryAccess *, u32, u32);
-extern void func_0203ed18(SpriteAnimationFlagsAccess *, u32, u32);
+extern void SpriteAnim_SetLayerPaletteUploadsSuppressed(SpriteAnimationFlagsAccess *, u32, u32);
 
 #pragma opt_lifetimes off
 void UnitActorManager_BindProjectionAnimations(ActorProjectionManagerAccess *manager, void *actor, u32 resourceId, u32 animationId)
@@ -46,7 +46,7 @@ body:
     entry->animation->animationFlags |= 1;
     entry->animation->animationFlags &= ~0x80;
     UnitActor_ApplyAnimationDirection(actor, entry, 0, 0);
-    func_0203ed18(entry->animation, firstLayerIndex, 1);
+    SpriteAnim_SetLayerPaletteUploadsSuppressed(entry->animation, firstLayerIndex, 1);
     manager->projectionAnimationEntries[i] = entry;
     i++;
 cond:

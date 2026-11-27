@@ -10,7 +10,7 @@ extern u32 MenuGraphics_BeginUnitResourceRead(u32, u32 *, u32 *, u32);
 extern s32 func_020a5778(u32 *, u8 *, u32, u32);
 extern u32 MenuGraphics_FindUnitTransferSlot(u32);
 extern void MI_CpuCopy8(void *, void *, u32);
-extern void func_020a57e0(E *, u32 *, u32, u32);
+extern void MenuGraphics_CopyUnitImageFromReadBuffer(E *, u32 *, u32, u32);
 extern void MenuGraphics_QueueUnitResourceTransfers(u32);
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
@@ -51,7 +51,7 @@ s32 MenuGraphics_PollUnitResourcePreload(void)
                     t = MenuGraphics_FindUnitTransferSlot(e->f2e0);
                     MI_CpuCopy8(e->f280, e->f2a0, 0x20);
                     e->f2f0 = 0;
-                    func_020a57e0(e, &e->f2ec, 0, 1);
+                    MenuGraphics_CopyUnitImageFromReadBuffer(e, &e->f2ec, 0, 1);
                     if (t != 0) {
                         MenuGraphics_QueueUnitResourceTransfers(t);
                     }

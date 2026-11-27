@@ -3,7 +3,7 @@ typedef struct { u8 pad[0xc]; void (*f0c)(s32 a); } V;
 extern const char gScriptBuiltinRunEventQueueAndWaitForSceneRequestArgumentFormat[];
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern u8 *Battle_GetContext(void);
-extern void func_02063e84(u8 *p);
+extern void UnitActorManager_ClearUnitFlagRenderModes(u8 *p);
 extern void Battle_DisableCursorHeightWindow(void);
 extern void EventScript_RequestQueueStart(void);
 extern s32 EventScript_IsQueueActive(void);
@@ -20,7 +20,7 @@ s32 ScriptBuiltin_RunEventQueueAndWaitForSceneRequest(void *self)
     case 2:
         break;
     case 3:
-        func_02063e84(Battle_GetContext() + 0x1b8 + 0x9c00);
+        UnitActorManager_ClearUnitFlagRenderModes(Battle_GetContext() + 0x1b8 + 0x9c00);
         f = (*(u32 *)(Battle_GetContext() + 0xc000 + 0x930) & 2) != 0;
         Battle_DisableCursorHeightWindow();
         EventScript_RequestQueueStart();

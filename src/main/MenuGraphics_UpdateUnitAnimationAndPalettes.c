@@ -17,7 +17,7 @@ extern void MenuGraphics_QueueUnitResourceTransfers(void *p);
 extern void TransferQueue_Push(s32 a, u32 b, void *c, u32 d);
 extern u32 MenuGraphics_BeginUnitResourceRead(void *k, void *a, void *b, u32 c);
 extern s32 func_020a5778(void *h, u32 a, u32 b, u32 c);
-extern void func_020a57e0(void *a, void *b, u32 c, u32 d);
+extern void MenuGraphics_CopyUnitImageFromReadBuffer(void *a, void *b, u32 c, u32 d);
 extern s32 func_0206da0c(void *k, u8 *out);
 extern void MI_CpuCopy8(void *d, void *s, u32 n);
 extern void Palette_Desaturate(void *a, void *b, u32 c, u32 d);
@@ -51,8 +51,8 @@ void MenuGraphics_UpdateUnitAnimationAndPalettes(void)
             break;
         case 2:
             if (func_020a5778(&cur->f508, 0, 0, cur->f510) != 0) {
-                func_020a57e0(cur->f8, &cur->f510, 1, 0);
-                func_020a57e0(cur->f8 + 0x280, &cur->f510, 2, 1);
+                MenuGraphics_CopyUnitImageFromReadBuffer(cur->f8, &cur->f510, 1, 0);
+                MenuGraphics_CopyUnitImageFromReadBuffer(cur->f8 + 0x280, &cur->f510, 2, 1);
                 cur->f0 = 3;
             }
             break;

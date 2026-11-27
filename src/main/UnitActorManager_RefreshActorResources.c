@@ -16,7 +16,7 @@ extern void Mem_Free(void *p);
 extern void Battle_CancelTileSearchRequest(void *p);
 extern void SpriteAnim_CompactResourceBuffers(void *p, u32 a);
 extern void UnitActor_PreparePaletteBuffer(void *o, N *n);
-extern void func_02090140(u8 *a, u8 *b);
+extern void Map_GetTileDimensions(u8 *a, u8 *b);
 extern B *Battle_AllocateTileSearchRequest(u32 a, u32 b);
 extern u32 UnitActor_GetUnit(N *n);
 extern void Battle_InitializeTileSearchRequestFromUnit(B *b, u32 a);
@@ -64,7 +64,7 @@ b3:
     if (n->c0 != 0) {
         Mem_Free(n->c0);
         n->c0 = 0;
-        func_02090140(&pr[1], &pr[0]);
+        Map_GetTileDimensions(&pr[1], &pr[0]);
         n->c0 = Battle_AllocateTileSearchRequest(pr[1], pr[0]);
         Battle_InitializeTileSearchRequestFromUnit(n->c0, UnitActor_GetUnit(n));
         n->c0->f12 = Unit_GetBattleSlotProperty(UnitActor_GetUnit(n), 0x2e);

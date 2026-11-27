@@ -16,7 +16,7 @@ extern const u16 gUnitActorGroundEffectFrames6To8[];
 extern const u16 gUnitActorGroundEffectFrames9To11[];
 extern const u16 gUnitActorDefaultGroundEffectFrames[];
 extern u32 UnitActor_GetUnit(O *);
-extern BOOL func_02065efc(u32);
+extern BOOL UnitActor_ShouldSkipGroundEffectsForUnit(u32);
 extern BOOL Map_GetTileInfo(u8 *, u32, u32);
 extern s32 Map_GetSurfaceHeightAtWorldPosition(s32, s32);
 extern void UnitActor_UpdateProjectedPositionAndDepth(O *, s32, s32, s32, u32, s16 *);
@@ -40,7 +40,7 @@ void UnitActor_DrawGroundEffects(u8 *a, O *o)
     u32 fl;
     u32 fl2;
     SB sb;
-    if (func_02065efc(UnitActor_GetUnit(o))) return;
+    if (UnitActor_ShouldSkipGroundEffectsForUnit(UnitActor_GetUnit(o))) return;
     x = o->f30;
     z = o->f34;
     tz = z / 32;

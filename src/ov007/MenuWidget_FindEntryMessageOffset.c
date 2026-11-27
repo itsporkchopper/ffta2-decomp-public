@@ -6,7 +6,7 @@ typedef struct {
 } S;
 extern S *func_020cb288(void);
 extern s32 SystemData_GetTable(u32 a);
-extern u8 *func_020cb1d4(u32 a);
+extern u8 *SystemData_GetWorldMapAreaNodeRange(u32 a);
 
 u8 MenuWidget_FindEntryMessageOffset(void)
 {
@@ -19,7 +19,7 @@ u8 MenuWidget_FindEntryMessageOffset(void)
     goto cond;
 body:
     {
-        u8 *e = func_020cb1d4(i);
+        u8 *e = SystemData_GetWorldMapAreaNodeRange(i);
         u8 v = s->v;
         if (v >= e[1] && v <= e[2]) {
             return i;

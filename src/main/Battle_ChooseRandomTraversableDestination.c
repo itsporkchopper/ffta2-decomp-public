@@ -3,7 +3,7 @@
 #pragma opt_lifetimes off
 extern s32 UnitList_CollectUnits(s32 a, s32 b, void *c, s32 d);
 extern u8 *Mem_AllocHeap6OrHeap5Tail(u32 n);
-extern void func_02090140(u8 *a, u8 *b);
+extern void Map_GetTileDimensions(u8 *a, u8 *b);
 extern void *UnitList_FindAtTileExcept(void *arr, s32 n, s32 x, s32 y, void *o);
 extern s32 Unit_IsTileTraversable(void *o, s32 x, s32 y);
 extern void *Unit_FindAtTile(u32 x, u32 y);
@@ -36,7 +36,7 @@ void Battle_ChooseRandomTraversableDestination(void *o, s32 ax, s32 ay, u8 *outx
 
     cnt = UnitList_CollectUnits(5, 0, tmp, 0xc);
     buf = Mem_AllocHeap6OrHeap5Tail(0x800);
-    func_02090140(&cols, &rows);
+    Map_GetTileDimensions(&cols, &rows);
     n = 0;
     y = 0;
     goto cy;

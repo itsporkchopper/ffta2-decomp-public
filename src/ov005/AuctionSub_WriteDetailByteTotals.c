@@ -2,7 +2,7 @@
 
 extern u8 *gAuctionSub;
 extern u8 *func_020e89a0(void);
-extern u8 *func_020cb688(s32);
+extern u8 *Auction_GetGroupRecord(s32);
 extern void AuctionSub_WriteTwoDigitTiles(void *, s32, s32, s32);
 
 void AuctionSub_WriteDetailByteTotals(void *buf)
@@ -23,7 +23,7 @@ b1:
         u8 *r = q + *(s32 *)(gAuctionSub + 0x3e8) * 5;
         v = *(s8 *)(r + 0x74 + i);
         if (v == 0) goto out;
-        s = func_020cb688(v);
+        s = Auction_GetGroupRecord(v);
         a = a + s[5];
         b = b + s[4];
         c = c + s[3];

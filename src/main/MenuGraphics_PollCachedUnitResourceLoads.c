@@ -5,7 +5,7 @@ extern G *data_0213050c;
 extern s32 func_020a5778(void *, void *, s32, u32);
 extern u32 MenuGraphics_FindUnitTransferSlot(u32);
 extern void MI_CpuCopy8(void *, void *, s32);
-extern void func_020a57e0(void *, void *, s32, s32);
+extern void MenuGraphics_CopyUnitImageFromReadBuffer(void *, void *, s32, s32);
 extern void MenuGraphics_QueueUnitResourceTransfers(u32);
 #pragma opt_strength_reduction off
 s32 MenuGraphics_PollCachedUnitResourceLoads(void)
@@ -26,9 +26,9 @@ body:
             MI_CpuCopy8(a->f280, a->f2a0, 0x20);
             a->b2f0 = 0;
             if (a->fl == 1) {
-                func_020a57e0(a, &a->g, 3, 1);
+                MenuGraphics_CopyUnitImageFromReadBuffer(a, &a->g, 3, 1);
             } else {
-                func_020a57e0(a, &a->g, 0, 1);
+                MenuGraphics_CopyUnitImageFromReadBuffer(a, &a->g, 0, 1);
             }
             if (r != 0) {
                 MenuGraphics_QueueUnitResourceTransfers(r);

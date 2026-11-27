@@ -15,7 +15,7 @@ typedef struct {
     s32 lim;
 } S;
 typedef struct { u8 x, y; } P;
-extern void func_02090140(u8 *w, u8 *h);
+extern void Map_GetTileDimensions(u8 *w, u8 *h);
 extern s32 Map_GetTileInfo(void *out, s32 x, s32 y);
 extern void *Unit_GetBattleSlotProperty(u32 h, s32 k);
 extern s32 Map_GetTileHeightForMovementProfile(void *p, void *buf);
@@ -33,7 +33,7 @@ s32 Battle_CollectFilteredDiamondTiles(P *out, s32 h, s32 range, s32 lim, s16 x,
     s32 r;
     u8 hh;
     s32 k;
-    func_02090140(&ww, &hh);
+    Map_GetTileDimensions(&ww, &hh);
     if (Map_GetTileInfo(buf, x, y) == 0) return cnt;
     if (h != 0) v = Map_GetTileHeightForMovementProfile(Unit_GetBattleSlotProperty(h, 0x45), buf);
     else v = Map_GetTileInfoSurfaceHeight(buf);

@@ -5,7 +5,7 @@ typedef struct { u8 pad[0xa]; u16 fa; } Obj;
 typedef struct { s32 f0; Obj *f4; u32 f8; u32 fc; u32 f10; u32 f14; u32 f18; u32 f1c; u32 f20; u8 pad[4]; } Ent;
 extern Ent gMenuGraphicsFirstUnitPreviewState[];
 extern s32 func_020a5778(u32 *, u8 *, s32, u32);
-extern void func_020a57e0(u8 *, u32 *, s32, s32);
+extern void MenuGraphics_CopyUnitImageFromReadBuffer(u8 *, u32 *, s32, s32);
 extern void Graphics_Flip4bppTileHorizontally(u8 *);
 extern void MI_CpuCopy8(void *, void *, s32);
 extern s32 TransferQueue_Push(u32, u32, void *, u32);
@@ -31,7 +31,7 @@ body:
     if ((e->f4->fa & 0x100) == 0) goto next;
     if (e->f0 == 3) {
         if (func_020a5778(&e->f10, tgt, 0, e->f18) != 0) {
-            func_020a57e0(blk, &e->f18, 3, 1);
+            MenuGraphics_CopyUnitImageFromReadBuffer(blk, &e->f18, 3, 1);
             k = 0;
             goto c1;
         b1:

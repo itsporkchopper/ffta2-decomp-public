@@ -1,5 +1,5 @@
 #include "types.h"
-extern void func_02090140(u8 *w, u8 *h);
+extern void Map_GetTileDimensions(u8 *w, u8 *h);
 extern s32 Map_GetTileInfo(void *buf, s32 x, s32 y);
 extern s32 Unit_GetBattleSlotProperty(s32 a, s32 b);
 extern s32 Map_GetTileHeightForMovementProfile(s32 h, void *buf);
@@ -20,7 +20,7 @@ s32 Battle_CollectDirectionalOffsetTiles(u8 *out, s32 a, s32 x, s32 y, s8 ax, s8
     if (Map_GetTileInfo(cell, x, y) == 0) return 0;
     ang = Map_GetTileHeightForMovementProfile(Unit_GetBattleSlotProperty(a, 0x45), cell);
     tab = gBattleDirectionalTileOffsetTables[Dir_FromDelta((s8)(ax - x), (s8)(ay - y))];
-    func_02090140(&sz[1], &sz[0]);
+    Map_GetTileDimensions(&sz[1], &sz[0]);
     n = 0;
     i = 0;
     goto cond;

@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 x, y; } P;
 extern s32 Map_GetTileInfo(void *out, u8 x, u8 y);
-extern void func_02090140(u8 *w, u8 *h);
+extern void Map_GetTileDimensions(u8 *w, u8 *h);
 extern s32 Map_GetTileHeightForMovementProfile(void *p, void *buf);
 extern s32 Map_GetSurfaceHeightAtWorldPosition(s16 x, s16 y);
 extern s32 abs(s32 x);
@@ -22,7 +22,7 @@ s32 Battle_CollectHeightLimitedRayTiles(P *out, void *handle, u8 x, u8 y, s8 dx,
     s32 ddx;
     s32 y2;
     if (Map_GetTileInfo(L.buf, x, y) == 0) return 0;
-    func_02090140(&L.ww, &L.hh);
+    Map_GetTileDimensions(&L.ww, &L.hh);
     v = Map_GetTileHeightForMovementProfile(handle, L.buf);
     ddx = dx;
     ddy = dy;

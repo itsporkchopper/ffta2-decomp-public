@@ -42,7 +42,7 @@ extern void TextObject_OffsetGlyphXPositionsById(s32 id, s32 i, s32 d);
 extern void TextObject_SetIdArrayPosition(void *ids, s32 n, s32 x, s32 y);
 extern void TextObject_TranslateIdArray(void *ids, s32 n, s32 x, s32 y);
 extern void HitRects_Add(void *handle, void *rect, u32 flag);
-extern void func_0204d6dc(s32 id, s32 v);
+extern void TextObject_SetRevealSoundEnabled(s32 id, s32 v);
 
 typedef struct D {
     s16 x, y;
@@ -436,7 +436,7 @@ finish:
         goto fina_cond;
     fina_body:
         if (i >= 3) return;
-        if (((IdSlot *)(y->p0 + i * 2))->id != -1) func_0204d6dc(((IdSlot *)(y->p0 + i * 2))->id, 0);
+        if (((IdSlot *)(y->p0 + i * 2))->id != -1) TextObject_SetRevealSoundEnabled(((IdSlot *)(y->p0 + i * 2))->id, 0);
         i++;
     fina_cond:
         if (i < i2c + 1) goto fina_body;
@@ -446,7 +446,7 @@ finish:
         goto finb_cond;
     finb_body:
         if (i >= 10) return;
-        if (((IdSlot *)(y->p0 + i * 2))->id != -1) func_0204d6dc(((IdSlot *)(y->p0 + i * 2))->id, 0);
+        if (((IdSlot *)(y->p0 + i * 2))->id != -1) TextObject_SetRevealSoundEnabled(((IdSlot *)(y->p0 + i * 2))->id, 0);
         i++;
     finb_cond:
         if (i < i2c + 1) goto finb_body;

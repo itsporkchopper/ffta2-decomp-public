@@ -4,7 +4,7 @@ typedef struct { u8 pad0[0x3dec]; u8 f3dec[0x10]; u8 pad[0xc000 + 0x90c - 0x3dfc
 typedef struct { u8 pad[0x1c]; u32 f1c; u8 pad2[0xc]; u16 f2c; u8 pad3[0xa]; u8 *unit; } ActionPresentationInputAccess;
 typedef struct { u8 pad[0x14]; u16 scriptId; } ActionScriptResourceAccess;
 typedef struct { u8 equipmentBackupStorage[0xc]; u8 resourceStorage[0xa0]; } ActionPresentationWorkspace;
-extern void func_02040350(void *, s32);
+extern void SpriteAnim_SetUnsortedDrawEnabled(void *, s32);
 extern ActionScriptResourceAccess *SystemData_GetAbilityVisualEntry(u32);
 extern s32 Battle_GetContext(void);
 extern void MI_CpuCopy8(void *, void *, s32);
@@ -31,7 +31,7 @@ void BattleVisual_RunActionPresentation(ActionPresentationContextAccess *battleC
     ActionPresentationWorkspace workspace;
     ActionScriptResourceAccess *visualDefinition;
     s32 queuesEmpty;
-    func_02040350(battleContext->f3dec, 0);
+    SpriteAnim_SetUnsortedDrawEnabled(battleContext->f3dec, 0);
     visualDefinition = SystemData_GetAbilityVisualEntry((u16)actionContext->f1c);
     if (visualDefinition->scriptId != 0) {
         u8 *battleContextBytes = (u8 *)Battle_GetContext();
@@ -85,7 +85,7 @@ void BattleVisual_RunActionPresentation(ActionPresentationContextAccess *battleC
         u8 *battleContextBytes = (u8 *)Battle_GetContext();
         *(s8 *)(battleContextBytes + 0xc93c) = *(s8 *)(battleContextBytes + 0xc93c) - 1;
     }
-    func_02040350(battleContext->f3dec, 1);
+    SpriteAnim_SetUnsortedDrawEnabled(battleContext->f3dec, 1);
     goto c1;
 b1:
     battleContext->task->yield(1);

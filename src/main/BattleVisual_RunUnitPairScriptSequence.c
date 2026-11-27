@@ -11,7 +11,7 @@ extern void UnitActorManager_SetPaletteUpdatesWithRefresh(void *, u32);
 extern u32 BattleVisual_RequestUnitPairEffectResourceMode2(void);
 extern u32 BattleVisual_RequestUnitPairEffectResourceMode3(void);
 extern void func_02024a48(u32, u32);
-extern void func_020249e8(u32, u32);
+extern void BattleVisual_CreateUnitPairEffectInstanceModeThree(u32, u32);
 extern void Efx_WaitForHandleReadyOrAbsent(u32, T *);
 extern void Unit_GetTilePosition(u32, u8 *, u8 *);
 extern s32 Dir_FromDelta(s32, s32);
@@ -44,7 +44,7 @@ extern const u8 gBattleVisualUnitPairScriptEntryArgumentFormat[];
 void BattleVisual_RunUnitPairScriptSequence(u8 *self, T *r9, u32 r8, u32 d, u32 e)
 {
     u32 (*fa)(void) = e ? BattleVisual_RequestUnitPairEffectResourceMode2 : BattleVisual_RequestUnitPairEffectResourceMode3;
-    void (*fb)(u32, u32) = e ? func_02024a48 : func_020249e8;
+    void (*fb)(u32, u32) = e ? func_02024a48 : BattleVisual_CreateUnitPairEffectInstanceModeThree;
     u8 bf, be, bd, bc;
     u32 sz;
     S12 st;

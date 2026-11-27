@@ -1,5 +1,5 @@
 #include "types.h"
-extern void func_02090140(u8 *w, u8 *h);
+extern void Map_GetTileDimensions(u8 *w, u8 *h);
 extern s32 Unit_GetBattleSlotProperty(s32 a, s32 b);
 extern s32 Map_GetTileInfo(void *buf, s32 x, s32 y);
 extern s32 Map_GetTileHeightForMovementProfile(s32 h, void *buf);
@@ -24,7 +24,7 @@ s32 Battle_CollectRayTilesWithinHeightDifference(u8 *out, s32 a, s32 x, s32 y, s
     s32 ldy, ldx;
     s32 q;
     s32 lang;
-    func_02090140(&sz[1], &sz[0]);
+    Map_GetTileDimensions(&sz[1], &sz[0]);
     h = Unit_GetBattleSlotProperty(a, 0x45);
     if (Map_GetTileInfo(cell, (u8)x, (u8)y) == 0) return n;
     lang = ang;

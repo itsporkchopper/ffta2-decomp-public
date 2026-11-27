@@ -20,7 +20,7 @@ extern void Efx_BeginBattlePresentationOverrides(s32);
 extern s32 Scene_SwitchSharedWindowTextureResources(s32);
 extern void GraphicsHeap_IsSharedTextureHeapEmpty(void);
 extern void BattleVisual_EnsureDisplayRuntime(T *);
-extern void func_02063e84(s32);
+extern void UnitActorManager_ClearUnitFlagRenderModes(s32);
 extern void UnitActorManager_SetTileVertexColorUpdatesEnabled(s32, s32);
 extern s32 UnitActor_AreAllQueuesEmpty(s32);
 void BattleVisual_BeginPresentationContext(S *s, u8 flag, T *t)
@@ -90,7 +90,7 @@ w5:
     }
     GraphicsHeap_IsSharedTextureHeapEmpty();
     BattleVisual_EnsureDisplayRuntime(t);
-    func_02063e84((s32)s + 0x9db8);
+    UnitActorManager_ClearUnitFlagRenderModes((s32)s + 0x9db8);
     UnitActorManager_SetTileVertexColorUpdatesEnabled((s32)s + 0x9db8, 0);
     for (;;) {
         if (Battle_GetContext() == 0) {

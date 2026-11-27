@@ -16,7 +16,7 @@ extern u8 data_0212ef60;
 extern void MI_CpuFill8(void *d, s32 v, u32 n);
 extern void Battle_ReleaseCurrentActionList();
 extern void UiWindow_CreateGameOverSequenceIfAbsent();
-extern void func_020dfcf4();
+extern void UiWindow_IsGameOverSequenceAbsent();
 extern s32 EventScript_GetSceneResourceEntryId();
 extern void func_020bc3bc();
 extern void Battle_RenumberUnits();
@@ -36,7 +36,7 @@ extern void UiWindow_IsMessageIndexSelectionWindowAbsent();
 extern s32 EventScript_GetSceneCheckResult();
 extern void Battle_ResetMarkedRosterUnitState();
 extern void UiWindow_CreateBattleClearSequence(L *l);
-extern void func_020dfca4();
+extern void UiWindow_IsBattleClearSequenceAbsent();
 extern void UiWindow_SetEntryUnitGrowthResultsFlowMode(s32 a, s32 b);
 extern void UiWindow_CreateEntryUnitGrowthResultsFlowIfAbsent(s32 a, u8 *b);
 extern void UiWindow_IsEntryUnitGrowthResultsFlowAbsent();
@@ -57,7 +57,7 @@ void *EventScript_BeginSceneModeSequence(u32 c)
     case 15:
         Battle_ReleaseCurrentActionList();
         UiWindow_CreateGameOverSequenceIfAbsent();
-        return (void *)func_020dfcf4;
+        return (void *)UiWindow_IsGameOverSequenceAbsent;
     case 1:
         EventScript_GetSceneResourceEntryId();
         func_020bc3bc();
@@ -110,7 +110,7 @@ void *EventScript_BeginSceneModeSequence(u32 c)
         q = EventScript_GetSceneCheckResult() == 1 ? 0 : (q = 0, 1);
         l.a = q;
         UiWindow_CreateBattleClearSequence(&l);
-        return (void *)func_020dfca4;
+        return (void *)UiWindow_IsBattleClearSequenceAbsent;
     case 10:
         b = func_020bca7c();
         id = 0;

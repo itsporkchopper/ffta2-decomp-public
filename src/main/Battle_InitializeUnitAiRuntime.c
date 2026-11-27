@@ -12,7 +12,7 @@ extern B *Battle_GetContext(void);
 extern void BattleCalc_AcquireRuntime(void *);
 extern s32 BattleCalc_IsRuntimeReady(void *);
 extern R *UnitActor_FindByUnit(void *, s32);
-extern void func_02090140(u8 *, u8 *);
+extern void Map_GetTileDimensions(u8 *, u8 *);
 extern s32 Battle_AllocateTileSearchRequest(s32, s32);
 extern void Battle_InitializeTileSearchRequestFromUnit(s32, s32);
 extern void Battle_EnqueueTileSearchRequest(s32);
@@ -56,7 +56,7 @@ void Battle_InitializeUnitAiRuntime(s32 p0, O *p1, s32 p2)
     BattleCalc_AcquireRuntime((u8 *)Battle_GetContext() + 0xc46c);
     r6 = UnitActor_FindByUnit((u8 *)Battle_GetContext() + 0x1b8 + 0x9c00, p0);
     if (r6->fc0 == 0) {
-        func_02090140(&c1, &c0);
+        Map_GetTileDimensions(&c1, &c0);
         r6->fc0 = Battle_AllocateTileSearchRequest(c1, c0);
         Battle_InitializeTileSearchRequestFromUnit(r6->fc0, p0);
         Battle_EnqueueTileSearchRequest(r6->fc0);
@@ -67,7 +67,7 @@ l0:
         p1->fn(one);
         goto l0;
     }
-    func_02090140(&c3, &c2);
+    Map_GetTileDimensions(&c3, &c2);
     size = (c3 * c2 - 1) * 4 + 0x10;
     t = Mem_AllocHeap5(size + 0x11000);
     data_02131168.q = t;

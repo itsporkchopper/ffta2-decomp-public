@@ -31,7 +31,7 @@ extern s32 func_020e8ab8(s32);
 extern void WorldMapMini_DisableSpriteEntriesByKey(s32);
 extern void WorldMapMini_DestroyDetailTextObjects(void);
 extern void WorldMapMini_BuildDetailValueSprites(void);
-extern u8 *func_020cb688(s32);
+extern u8 *Auction_GetGroupRecord(s32);
 extern void WorldMapMini_WriteTwoDigitTiles(u16 *buf, s32 x, s32 y, s32 n);
 extern s32 func_020e8a70(s32);
 extern u32 WorldMapMini_CreateTileText(u32 a, s32 b, s32 c);
@@ -86,7 +86,7 @@ void WorldMapMini_RebuildDetailContent(s32 mode)
         {
             u8 *groupRecord;
             if (((s8 *)(worldData + data_ov006_02136200->areaGroupIndex * 5 + 0x74))[i] == 0) goto d0;
-            groupRecord = func_020cb688(((s8 *)(worldData + data_ov006_02136200->areaGroupIndex * 5 + 0x74))[i]);
+            groupRecord = Auction_GetGroupRecord(((s8 *)(worldData + data_ov006_02136200->areaGroupIndex * 5 + 0x74))[i]);
             sa = (u16)(sa + groupRecord[5]);
             sb = (u16)(sb + groupRecord[4]);
             sc = (u16)(sc + groupRecord[3]);
