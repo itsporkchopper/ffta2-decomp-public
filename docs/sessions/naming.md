@@ -24,13 +24,12 @@ Run one tools/selftest.sh and check its exit before committing tools.
 Commit tools and docs separately from src. Run one tools/land.sh gate
 without pushing. Keep the verdict rows as the durable evidence.
 
-The first sixty-three landings covered 5130 verified aliases.
-The sixty-fourth adds 4 global names and 120 scoped bindings.
-The Efx reset names identify only the confirmed draw code and value.
-The tree has 9815/10205 global names and 15223 scoped bindings.
+The first sixty-four landings covered 5134 verified aliases.
+The sixty-fifth adds 5 global names and 116 scoped bindings.
+Item-info and Efx draw-control fields have exact widths and retain their original biased accesses.
+The tree has 9820/10210 global names and 15339 scoped bindings.
 Verdict tables are under docs/research/names/. Use rebind.py for scoped maps.
 
-Item-info data is under review in bulk_item_info_view_audit_01/.
-Efx draw-control fields are ready for review in bulk_efx_draw_control_fields_audit_01/.
-Script operations and text-choice state scopes are in bulk_bindings_106/ and bulk_bindings_107/.
+Gradient and palette scopes are in bulk_bindings_108/ and bulk_bindings_109/.
+Entry-header functions and terminal overlay storage have fresh unit packs.
 Run names.py stale before reusing packs.
