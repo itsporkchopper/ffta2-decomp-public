@@ -1,0 +1,63 @@
+field	MenuWidget_HandleListHostMessage|field:Fl.f0|f0	ready	keep	Original message five sets host+0x80 bit zero before disabling map, backdrop and weather drawing.
+field	MenuWidget_HandleListHostMessage|field:Fl.f1|f1	closeRequested	keep	Original message eight tests host+0x80 bit one before hiding the tree and then clears that request bit.
+field	MenuWidget_HandleListHostMessage|field:Fl.f3|f3	closed	keep	Original message six sets host+0x80 bit three before its conditional destruction branch.
+field	MenuWidget_HandleListHostMessage|field:Fl.f4|f4	destroyWhenClosed	keep	Original message six tests host+0x80 bit four before forwarding the host to UiObj_Destroy.
+type	MenuWidget_HandleListHostMessage|type|Fl	MenuWidgetListHostLifecycleFlags	keep	This private four-byte word view retains the original signed lifecycle bits and leaves its unused control bit unchanged.
+field	MenuWidget_HandleListHostMessage|field:Tbl.v|v	descriptorStorage	keep	Original initialization copies all eight halfwords and the configurator reads descriptors at the buffer start and eight bytes later.
+type	MenuWidget_HandleListHostMessage|type|Tbl	MenuWidgetListHostTransitionPair	keep	The declared sixteen-byte stack value matches the complete original transition copy without assigning meanings to packed descriptor members.
+field	MenuWidget_HandleListHostMessage|field:Fe.f0|f0	skipShowTransition	keep	Original option bit zero clears the first descriptor duration and the visibility receiver uses slot zero for showing.
+field	MenuWidget_HandleListHostMessage|field:Fe.f1|f1	skipHideTransition	keep	Original option bit one clears the second descriptor duration and the visibility receiver uses slot one for hiding.
+type	MenuWidget_HandleListHostMessage|type|Fe	MenuWidgetListHostTransitionFlags	keep	The private four-byte option word preserves the two original signed flags copied from the optional creator argument.
+field	MenuWidget_HandleListHostMessage|field:Arg.a|a	layoutResource	keep	Original creator stores its resource address at initialization offset zero and the handler forwards that word to layout construction.
+field	MenuWidget_HandleListHostMessage|field:Arg.b|b	transitionFlags	keep	Original creator copies the two transition flags into this option word and the handler uses them only to zero the corresponding durations.
+type	MenuWidget_HandleListHostMessage|type|Arg	MenuWidgetListHostInitArguments	keep	The eight-byte initializer matches the original resource word and four-byte transition options with no additional payload interpretation.
+field	MenuWidget_HandleListHostMessage|field:Rc.w|w	width	keep	Original LDRH at layout+8 becomes the width argument of UiObj_SetRect.
+field	MenuWidget_HandleListHostMessage|field:Rc.h|h	height	keep	Original LDRH at layout+0xa becomes the stack-passed height argument of UiObj_SetRect.
+type	MenuWidget_HandleListHostMessage|type|Rc	MenuWidgetListHostLayoutRectView	keep	The twelve-byte layout prefix retains four opaque bytes and the original signed position and unsigned dimension halfwords.
+field	MenuWidget_HandleListHostMessage|field:Ob.a|a	x	keep	Original LDRSH at element+0xc stores the list horizontal origin in host+0x8c.
+field	MenuWidget_HandleListHostMessage|field:Ob.b|b	y	keep	Original LDRSH at element+0xe stores the list vertical origin in host+0x8e.
+field	MenuWidget_HandleListHostMessage|field:Ob.c|c	width	keep	Original LDRH at element+0x10 stores the list width in host+0x90.
+field	MenuWidget_HandleListHostMessage|field:Ob.d|d	height	keep	Original LDRH at element+0x12 stores the list height in host+0x92.
+field	MenuWidget_HandleListHostMessage|field:Ob.e|e	listStateAddress	keep	Original element+0x14 supplies the retained list-state address used for row and column dimensions, callback installation and child lookup.
+type	MenuWidget_HandleListHostMessage|type|Ob	MenuWidgetListHostListElementView	keep	The twenty-four-byte element prefix exposes its rectangle halfwords and list-state word while preserving the first twelve bytes.
+type	MenuWidget_HandleListHostMessage|type|Tg	MenuWidgetListHostRenderPrefixView	keep	The private 0x80-byte prefix preserves all four raw words and supports the original host and list-child accesses without assigning the render constant a new policy.
+field	MenuWidget_HandleListHostMessage|field:It.k|k	elementKind	keep	Original extraction reads the three kind bits beginning at word-eight bit nineteen and compares them with image kind two.
+field	MenuWidget_HandleListHostMessage|field:It.b|b	visible	keep	Original image iteration assigns only word-eight bit twenty-two from the shared visibility query and preserves all other controls.
+type	MenuWidget_HandleListHostMessage|type|It	MenuWidgetListHostElementFlagsView	keep	The twelve-byte element prefix exposes only the original kind and visibility fields while its preceding words and lower bits stay opaque.
+param	MenuWidget_HandleListHostMessage|param:UiElements_BuildFromLayout|p	elementStorage	keep	Original builder installs the element table into this storage and the handler supplies host+0x24.
+param	MenuWidget_HandleListHostMessage|param:UiElements_BuildFromLayout|a	layoutResource	keep	Original layout lookup receives this creator-provided resource address without a new ownership or fallback claim.
+param	MenuWidget_HandleListHostMessage|param:UiElements_BuildFromLayout|b	layoutId	keep	Original builder forwards this selector to its resource layout lookup and the host requests layout zero.
+param	MenuWidget_HandleListHostMessage|param:UiElements_BuildFromLayout|c	parentObject	keep	Original builder retains this object argument and forwards it to child-list initialization while the host supplies itself.
+param	MenuWidget_HandleListHostMessage|param:UiElement_FindById|p	elementStorage	keep	The original lookup scans this host-owned element table using its pointer list and count.
+param	MenuWidget_HandleListHostMessage|param:UiElement_FindById|i	elementId	keep	The original lookup compares this value against descriptor first halfwords and the host requests element seven.
+param	MenuWidget_HandleListHostMessage|param:UiList_SetItemDrawCallback|a	listState	keep	Original callback setter writes through this retained list-state address at offset 0xc8 with its existing null guard.
+param	MenuWidget_HandleListHostMessage|param:UiList_SetItemDrawCallback|b	drawCallback	keep	Original setter stores this callback address and the list draw loop consumes physical r0, which the registered stub returns as one despite its local void declaration.
+param	MenuWidget_HandleListHostMessage|param:UiObj_SetRect|p	window	keep	Original rectangle setter writes position and dimensions through this host window pointer.
+param	MenuWidget_HandleListHostMessage|param:UiObj_SetRect|a	x	keep	Original setter stores this coordinate into the X halfword while the handler retains its signed layout load.
+param	MenuWidget_HandleListHostMessage|param:UiObj_SetRect|b	y	keep	Original setter stores this coordinate into the Y halfword while the handler retains its signed layout load.
+param	MenuWidget_HandleListHostMessage|param:UiObj_SetRect|c	width	keep	Original setter stores this width in the host halfword and derives its horizontal half dimension.
+param	MenuWidget_HandleListHostMessage|param:UiObj_SetRect|d	height	keep	Original setter loads this height from the stack halfword and derives its vertical half dimension.
+param	MenuWidget_HandleListHostMessage|param:UiObj_ConfigureTransitions|p	window	keep	Original configurator applies the two visibility-transition descriptors to this host object.
+param	MenuWidget_HandleListHostMessage|param:UiObj_ConfigureTransitions|t	transitionDescriptors	keep	Original configurator consumes the two eight-byte descriptors at this pointer and pointer plus eight.
+param	MenuWidget_HandleListHostMessage|param:UiObj_ShowTree|p	window	keep	Original show receiver starts visibility and show transition on this host and its existing descendants.
+param	MenuWidget_HandleListHostMessage|param:UiElement_ApplyStoredImageListAttributes|a	window	keep	Original attribute wrapper reads the pointer list at +0x28 and count at +0x2c through either the host or its retained child window.
+param	MenuWidget_HandleListHostMessage|param:UiElement_ApplyStoredImageListAttributes|b	attributeMode	keep	Original wrapper forwards this mode unchanged to the image dispatcher whose separate cases select polygon-ID or palette operations.
+param	MenuWidget_HandleListHostMessage|param:UiElement_ApplyStoredImageListAttributes|c	attributeValue	keep	Original wrapper forwards this operand as the mode-dependent attribute value and the host retains its zero argument.
+param	MenuWidget_HandleListHostMessage|param:UiObj_HideTree|p	window	keep	Original update passes this host to hide only after observing the lifecycle close-request bit.
+param	MenuWidget_HandleListHostMessage|param:UiObj_Destroy|p	window	keep	Original close completion passes this host to destruction only when its existing destroy-when-closed bit is set.
+param	MenuWidget_HandleListHostMessage|param:Map_SetLayerDrawingEnabled|a	enabled	keep	Original receiver writes the map drawing bit under its initialization guard and the handler passes zero on open completion and one on hide start.
+param	MenuWidget_HandleListHostMessage|param:Scene3D_SetBackdropDrawingEnabled|a	enabled	keep	Original receiver writes backdrop drawing bit five under its context guard and the handler passes zero on open completion and one on hide start.
+param	MenuWidget_HandleListHostMessage|param:Scene3D_SetWeatherDrawingEnabled|a	enabled	keep	Original receiver writes weather drawing bit six under its context guard and the handler passes zero on open completion and one on hide start.
+param	MenuWidget_HandleListHostMessage|param:MenuWidget_HandleListHostMessage|p	window	keep	The original first argument supplies the allocated list-host object whose layout, retained list state and lifecycle the dispatcher manages.
+param	MenuWidget_HandleListHostMessage|param:MenuWidget_HandleListHostMessage|m	message	keep	The original second argument supplies the message kind and message-one initialization pointer.
+local	MenuWidget_HandleListHostMessage|local:MenuWidget_HandleListHostMessage:line31|fl	lifecycleFlags	keep	The original local views only the signed lifecycle word at host+0x80 throughout initialization and close handling.
+local	MenuWidget_HandleListHostMessage|local:MenuWidget_HandleListHostMessage:line34|a	initializationArgs	keep	The original message-one local addresses the creator resource word and optional transition bits.
+local	MenuWidget_HandleListHostMessage|local:MenuWidget_HandleListHostMessage:line35|rc	layoutRect	keep	The original layout-builder result supplies signed position and unsigned dimensions with its unchecked null-result use retained.
+local	MenuWidget_HandleListHostMessage|local:MenuWidget_HandleListHostMessage:line36|o	listElement	keep	The original element-seven lookup supplies the list-state address and rectangle copied into the host prefix.
+local	MenuWidget_HandleListHostMessage|local:MenuWidget_HandleListHostMessage:line37|t	transitionDescriptors	keep	The original stack carrier receives all sixteen transition bytes and only the two optional duration halfwords are changed.
+local	MenuWidget_HandleListHostMessage|local:MenuWidget_HandleListHostMessage:line38|g	listChildWindow	keep	The original local loads the child window from retained list-state+0x7c and preserves the same raw-prefix and stored-element accesses used on the host.
+local	MenuWidget_HandleListHostMessage|local:MenuWidget_HandleListHostMessage:line39|id	layoutResource	keep	The original local receives only the creator resource address before layout construction.
+local	MenuWidget_HandleListHostMessage|local:MenuWidget_HandleListHostMessage:line89|r	listImagesVisible	keep	The original local receives the shared composite-list visibility result and supplies only image-element visibility assignments.
+local	MenuWidget_HandleListHostMessage|local:MenuWidget_HandleListHostMessage:line90|q	elementStorage	keep	The original local is host+0x24 used for the existing null test while pointer-list and count reads retain their original host-relative offsets.
+local	MenuWidget_HandleListHostMessage|local:MenuWidget_HandleListHostMessage:line91|i	elementIndex	keep	The original unsigned loop index visits the stored element pointer list using the original count word.
+local	MenuWidget_HandleListHostMessage|local:MenuWidget_HandleListHostMessage:line94|it	elementFlags	keep	The original local views each stored element through its kind and visibility controls without reinterpreting other fields.
