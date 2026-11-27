@@ -1,7 +1,7 @@
 ClanPub_BeginEntryResourceLoads kind:function(arm,size=0x34) addr:0x02132fc0
 ClanPub_UpdateSubDisplayTransitionStateTask kind:function(arm,size=0xc) addr:0x02132ff4
 ClanPub_DrawSharedSubDisplayTask kind:function(arm,size=0xc) addr:0x02133000
-func_ov007_0213300c kind:function(arm,size=0x8c) addr:0x0213300c
+ClanPub_GetEntryEvaluationScale kind:function(arm,size=0x8c) addr:0x0213300c
 ClanPub_BuildEntryEvaluationThresholds kind:function(arm,size=0x88) addr:0x02133098
 ClanPub_AreCappedThresholdsMet kind:function(arm,size=0xb4) addr:0x02133120
 func_ov007_021331d4 kind:function(arm,size=0x110) addr:0x021331d4
@@ -11,7 +11,7 @@ ClanPub_ClassifyUnitEvaluationGroupMatch kind:function(arm,size=0x8c) addr:0x021
 ClanPub_GetEvaluationGroupMultiplier kind:function(arm,size=0x68) addr:0x02133480
 ClanPub_CalculateAdjustedGrowthStage kind:function(arm,size=0x48) addr:0x021334e8
 ClanPub_CalculateLeadSlotEvaluationValue kind:function(arm,size=0x4c) addr:0x02133530
-func_ov007_0213357c kind:function(arm,size=0x6c) addr:0x0213357c
+ClanPub_CalculateLeadSlotEvaluationRatio kind:function(arm,size=0x6c) addr:0x0213357c
 ClanPub_GetLeadSlotEvaluationComparisonByte kind:function(arm,size=0x10) addr:0x021335e8
 ClanPub_AreSlotThresholdsMet kind:function(arm,size=0x2c) addr:0x021335f8
 func_ov007_02133624 kind:function(arm,size=0x88) addr:0x02133624
