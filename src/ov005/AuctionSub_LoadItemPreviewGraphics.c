@@ -5,7 +5,7 @@ typedef struct { u8 pad[0xc]; void (*cb)(s32); } O;
 extern u8 *gAuctionSub;
 extern const u8 gItemIconTextureNameStorage[];
 extern u8 *Auction_GetSavedState(void);
-extern s32 func_ov005_021335f8(void);
+extern s32 AuctionSub_GetCurrentAssignmentGroupFlagMaskOne(void);
 extern u8 *Mem_AllocFromHeap(s32, s32, s32, s32);
 extern s32 ItemIcon_StartTextureRead(u8 *, s32);
 extern s32 ItemIcon_PollLoads(void);
@@ -27,7 +27,7 @@ void AuctionSub_LoadItemPreviewGraphics(O *obj)
     u8 *p8 = Auction_GetSavedState();
     u8 *buf;
 
-    if (!func_ov005_021335f8()) return;
+    if (!AuctionSub_GetCurrentAssignmentGroupFlagMaskOne()) return;
     buf = Mem_AllocFromHeap(6, 0x200, 3, 1);
     n = 0;
     i = n;

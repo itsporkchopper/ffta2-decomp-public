@@ -34,7 +34,7 @@ extern void AuctionSub_ApplyDisplayedValueDeduction(C *, u32, s32);
 extern void *AuctionSub_CreateThreeChoiceWindow(s32);
 extern void UiObj_RequestDestroy(void *);
 extern s32 UiObj_TestRegistryAbsence(void *);
-extern s32 func_ov005_021335f8(void);
+extern s32 AuctionSub_GetCurrentAssignmentGroupFlagMaskOne(void);
 
 s32 AuctionSub_RunThreeChoiceWindow(C *c, s32 d, void *h, ...)
 {
@@ -126,7 +126,7 @@ w1:
         if (gAuctionSub->v44 != 0) UiObj_RequestDestroy(gAuctionSub->v44);
     }
     if (gAuctionSub->v3c != 0) UiObj_RequestDestroy(gAuctionSub->v3c);
-    if (func_ov005_021335f8() != 0) {
+    if (AuctionSub_GetCurrentAssignmentGroupFlagMaskOne() != 0) {
         if (gAuctionSub->v40 != 0) UiObj_RequestDestroy(gAuctionSub->v40);
     }
     if (d != 0 || B->f == 0) {
@@ -149,7 +149,7 @@ w1:
         }
         gAuctionSub->v3c = 0;
     }
-    if (func_ov005_021335f8() != 0) {
+    if (AuctionSub_GetCurrentAssignmentGroupFlagMaskOne() != 0) {
         p = gAuctionSub->v40;
         if (p != 0) {
             wl3:

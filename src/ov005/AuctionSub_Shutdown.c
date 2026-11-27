@@ -7,7 +7,7 @@ extern u32 *gUiWindowSharedHelpLayoutResource;
 extern void UiObj_RequestDestroy(void);
 extern s32 UiObj_TestRegistryAbsence(void *);
 extern u8 *Auction_GetSavedState(void);
-extern s32 func_ov005_021335f8(void);
+extern s32 AuctionSub_GetCurrentAssignmentGroupFlagMaskOne(void);
 extern void UiTextPanel_ReleaseGroup(void);
 extern void Task_SetPostCallback(void *, s32);
 extern void SubOam_ClearRange(s32, s32);
@@ -48,7 +48,7 @@ void AuctionSub_Shutdown(C *c, s32 a, s32 b)
         *(void **)(gAuctionSub + 0x3c) = 0;
     }
     Auction_GetSavedState();
-    if (func_ov005_021335f8() != 0 && *(void **)(gAuctionSub + 0x40) != 0) {
+    if (AuctionSub_GetCurrentAssignmentGroupFlagMaskOne() != 0 && *(void **)(gAuctionSub + 0x40) != 0) {
         UiObj_RequestDestroy();
         h = *(void **)(gAuctionSub + 0x40);
         w3:

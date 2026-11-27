@@ -16,7 +16,7 @@ extern s32 AuctionSub_CreatePositionedText(s32, s32, s32);
 extern s32 AuctionSub_CreateTextWithCentering(s32, s32, s32, s32);
 extern void AuctionSub_CopyFirstDetailRowTileBits(void *, s32);
 extern void AuctionSub_FillDetailRowTiles(void *, s32);
-extern s32 func_ov005_021335f8(void);
+extern s32 AuctionSub_GetCurrentAssignmentGroupFlagMaskOne(void);
 extern void AuctionSub_UpdateDetailRowPalettes(s32);
 extern void AuctionSub_Write2x3TilePattern(void *, s32, s32, s32);
 extern void AuctionSub_Write2x2TilePattern(void *, s32, s32, s32, s32);
@@ -104,7 +104,7 @@ void AuctionSub_RebuildDetailDisplay(s32 a, s32 b, s32 c)
     e3:
         if (i < 4) goto d3;
     }
-    w = func_ov005_021335f8();
+    w = AuctionSub_GetCurrentAssignmentGroupFlagMaskOne();
     i = 0;
     if (w == 0) {
         i = 0;

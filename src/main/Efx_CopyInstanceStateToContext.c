@@ -1,27 +1,27 @@
 #include "types.h"
 
-typedef struct Q { u32 a, b, c, d; } Q;
-typedef struct G { u8 b0; u8 pad[3]; Q q; u32 f14, f18, f1c; } G;
-typedef struct O { u8 pad0[3]; u8 b3; u8 pad[0x1b0]; Q q1b4; u8 pad2[0x2e]; u16 lo : 11; u16 fl : 1; } O;
-extern G data_0212876c;
-extern Q gEfxInstanceContextStateSnapshotStorage;
+typedef struct EfxInstanceContextStateWords { u32 a, b, c, d; } EfxInstanceContextStateWords;
+typedef struct EfxInstanceContextPrefixView { u8 b0; u8 pad[3]; EfxInstanceContextStateWords instanceStateSnapshot; u32 rotationOffsetX, rotationOffsetY, rotationOffsetZ; } EfxInstanceContextPrefixView;
+typedef struct EfxInstanceContextSourceView { u8 pad0[3]; u8 b3; u8 pad[0x1b0]; EfxInstanceContextStateWords contextStateSnapshot; u8 pad2[0x2e]; u16 lo : 11; u16 useInstanceRotationOffset : 1; } EfxInstanceContextSourceView;
+extern EfxInstanceContextPrefixView data_0212876c;
+extern EfxInstanceContextStateWords gEfxInstanceContextStateSnapshotStorage;
 extern u8 gEfxInstanceRotationOffsetSnapshot[];
 extern u8 data_02128790[];
-extern u8 data_021287a0[];
-extern void MI_CpuCopy8(void *src, void *dst, u32 n);
+extern u8 gEfxInstanceColorModulationSnapshot[];
+extern void MI_CpuCopy8(void *src, void *dst, u32 byteCount);
 
-void Efx_CopyInstanceStateToContext(O *o)
+void Efx_CopyInstanceStateToContext(EfxInstanceContextSourceView *instance)
 {
-    if (o == 0) return;
-    data_0212876c.b0 = o->b3;
-    gEfxInstanceContextStateSnapshotStorage = o->q1b4;
-    if (o->fl) {
-        data_0212876c.f14 = 0;
-        data_0212876c.f18 = 0;
-        data_0212876c.f1c = 0;
+    if (instance == 0) return;
+    data_0212876c.b0 = instance->b3;
+    gEfxInstanceContextStateSnapshotStorage = instance->contextStateSnapshot;
+    if (instance->useInstanceRotationOffset) {
+        data_0212876c.rotationOffsetX = 0;
+        data_0212876c.rotationOffsetY = 0;
+        data_0212876c.rotationOffsetZ = 0;
     } else {
-        MI_CpuCopy8((u8 *)o + 0x1a4, gEfxInstanceRotationOffsetSnapshot, 0x10);
+        MI_CpuCopy8((u8 *)instance + 0x1a4, gEfxInstanceRotationOffsetSnapshot, 0x10);
     }
-    MI_CpuCopy8((u8 *)o + 0x194, data_02128790, 0x10);
-    MI_CpuCopy8((u8 *)o + 0x1c4, data_021287a0, 4);
+    MI_CpuCopy8((u8 *)instance + 0x194, data_02128790, 0x10);
+    MI_CpuCopy8((u8 *)instance + 0x1c4, gEfxInstanceColorModulationSnapshot, 4);
 }

@@ -14,7 +14,7 @@ extern void AuctionSub_RebuildDetailDisplay(s32, s32, s32);
 extern s32 AuctionSub_PrepareInfoWindowsAndMessage(u8 *, s32, s32);
 extern void AuctionSub_WaitWindowText(O *);
 extern void AuctionSub_WaitKeyOrTouch(O *);
-extern s32 func_ov005_021335f8(void);
+extern s32 AuctionSub_GetCurrentAssignmentGroupFlagMaskOne(void);
 extern void Auction_SetAssignedBidder(s32, u32);
 extern Task *Task_Create(s32, void *, s32, s32);
 extern void AuctionSub_RunRowSpriteSequenceTask(void);
@@ -68,7 +68,7 @@ s32 AuctionSub_RunPendingOutcomeSequence(O *obj, s32 a1, u8 *p8, s32 k)
     AuctionSub_WaitKeyOrTouch(obj);
     p8 = Auction_GetSavedState();
     r11 = 0;
-    if (func_ov005_021335f8()) {
+    if (AuctionSub_GetCurrentAssignmentGroupFlagMaskOne()) {
         i = 0;
         goto c1;
         b1:
@@ -152,7 +152,7 @@ unit_cond:
     i++;
     c3:
     if (i < 5) goto b3;
-    if (func_ov005_021335f8()) {
+    if (AuctionSub_GetCurrentAssignmentGroupFlagMaskOne()) {
         s32 n = 0;
         i = 0;
         goto reward_count_cond;
@@ -261,7 +261,7 @@ bonus_wait_cond:
     case 10: p8[0x9c] |= 0x10; break;
     case 0x11: p8[0x9c] |= 0x20; break;
     }
-    if (func_ov005_021335f8()) {
+    if (AuctionSub_GetCurrentAssignmentGroupFlagMaskOne()) {
         i = 0;
         goto c4;
         b4:

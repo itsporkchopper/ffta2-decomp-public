@@ -25,7 +25,7 @@ typedef struct Ent {
     u8 pad[0x54];
 } Ent;
 typedef struct WorldMapMiniAreaMapStateView {
-    u8 pad0[0x1c]; u32 f1c;
+    u8 pad0[0x1c]; u32 mapLayoutId;
     u8 pad1[0x50 - 0x20];
     u8 notRuleResourceSlot, notRuleSelectedResourceSlot, ruleResourceSlot, ruleSelectedResourceSlot;
     struct { s16 x, y; u16 width, height; } areaRectPrefix[1];
@@ -65,8 +65,8 @@ s32 WorldMapMini_HandleAreaMapMessage(WorldMapMiniAreaMapObjectView *self, u32 *
     case 1: {
         WorldMapMiniLayoutGeometryView *geometry;
         void *areaElementList;
-        s32 n;
-        u32 mapLayoutId = gWorldMapMiniRuntimeState->f1c;
+        s32 areaElementIndex;
+        u32 mapLayoutId = gWorldMapMiniRuntimeState->mapLayoutId;
         if (self == 0) {
             geometry = 0;
         } else {
@@ -75,23 +75,23 @@ s32 WorldMapMini_HandleAreaMapMessage(WorldMapMiniAreaMapObjectView *self, u32 *
         UiObj_SetRect(self, geometry->layoutX, geometry->layoutY, geometry->layoutWidth, geometry->layoutHeight);
         UiObj_SetDrawPriority(self, 0x64);
         areaElementList = UiElement_FindById((u8 *)self + 0x24, 0);
-        n = 0;
+        areaElementIndex = 0;
         goto c1;
     b1:
-        geometry = UiElement_GetFollowingElement(areaElementList, n);
-        n++;
-        *(s16 *)((u8 *)gWorldMapMiniRuntimeState + n * 8 + 0x54) = geometry->elementX;
-        *(s16 *)((u8 *)gWorldMapMiniRuntimeState + n * 8 + 0x56) = geometry->elementY;
-        *(u16 *)((u8 *)gWorldMapMiniRuntimeState + n * 8 + 0x58) = geometry->elementWidth;
-        *(u16 *)((u8 *)gWorldMapMiniRuntimeState + n * 8 + 0x5a) = geometry->elementHeight;
+        geometry = UiElement_GetFollowingElement(areaElementList, areaElementIndex);
+        areaElementIndex++;
+        *(s16 *)((u8 *)gWorldMapMiniRuntimeState + areaElementIndex * 8 + 0x54) = geometry->elementX;
+        *(s16 *)((u8 *)gWorldMapMiniRuntimeState + areaElementIndex * 8 + 0x56) = geometry->elementY;
+        *(u16 *)((u8 *)gWorldMapMiniRuntimeState + areaElementIndex * 8 + 0x58) = geometry->elementWidth;
+        *(u16 *)((u8 *)gWorldMapMiniRuntimeState + areaElementIndex * 8 + 0x5a) = geometry->elementHeight;
     c1:
-        if (n < UiElement_GetAssociatedMatchCount(areaElementList)) goto b1;
+        if (areaElementIndex < UiElement_GetAssociatedMatchCount(areaElementList)) goto b1;
         UiElement_SetVisibleWithChildren(UiElement_FindById((u8 *)self + 0x24, 0x14), 0);
         UiObj_ShowTree(self);
         break;
     }
     case 8: {
-        s32 isAvailable;
+        s32 areaVisible;
         s32 areaId;
         WorldMapMiniAreaElementView *areaElement;
         void *areaElementList;
@@ -101,11 +101,11 @@ s32 WorldMapMini_HandleAreaMapMessage(WorldMapMiniAreaMapObjectView *self, u32 *
         i = 0;
         goto c2;
     b2:
-        isAvailable = func_020cad30(i + 1) != 0 ? 1 : 0;
+        areaVisible = func_020cad30(i + 1) != 0 ? 1 : 0;
         {
             WorldMapMiniAreaElementView *areaElement = (WorldMapMiniAreaElementView *)UiElement_GetFollowingElement(areaElementList, i);
             UiImage_ResetPaletteBank(areaElement);
-            areaElement->visible = isAvailable;
+            areaElement->visible = areaVisible;
         }
         i++;
     c2:
@@ -117,14 +117,14 @@ s32 WorldMapMini_HandleAreaMapMessage(WorldMapMiniAreaMapObjectView *self, u32 *
             {
                 areaId = *(s8 *)((u8 *)worldData + gWorldMapMiniRuntimeState->areaGroupIndex * 5 + 0x74 + i);
                 if (areaId != 0) {
-                    u32 resourceSlot;
+                    u32 paletteBankIndex;
                     areaElement = (WorldMapMiniAreaElementView *)UiElement_GetFollowingElement(areaElementList, areaId - 1);
                     if (func_020e88e8(areaId) == 0x20) {
-                        if (data_021318a6 == areaId) resourceSlot = gWorldMapMiniRuntimeState->ruleSelectedResourceSlot; else resourceSlot = gWorldMapMiniRuntimeState->ruleResourceSlot;
+                        if (data_021318a6 == areaId) paletteBankIndex = gWorldMapMiniRuntimeState->ruleSelectedResourceSlot; else paletteBankIndex = gWorldMapMiniRuntimeState->ruleResourceSlot;
                     } else {
-                        if (data_021318a6 == areaId) resourceSlot = gWorldMapMiniRuntimeState->notRuleSelectedResourceSlot; else resourceSlot = gWorldMapMiniRuntimeState->notRuleResourceSlot;
+                        if (data_021318a6 == areaId) paletteBankIndex = gWorldMapMiniRuntimeState->notRuleSelectedResourceSlot; else paletteBankIndex = gWorldMapMiniRuntimeState->notRuleResourceSlot;
                     }
-                    UiImage_SetPaletteBank(areaElement, resourceSlot);
+                    UiImage_SetPaletteBank(areaElement, paletteBankIndex);
                 }
             }
             i++;
@@ -147,19 +147,19 @@ s32 WorldMapMini_HandleAreaMapMessage(WorldMapMiniAreaMapObjectView *self, u32 *
         c4:
             if (i < 8) goto b4;
         } else {
-            s32 n = 0;
+            s32 groupColorIndex = 0;
             i = 0;
             goto c5;
         b5:
             {
                 WorldMapMiniAreaGroupRecordView *areaGroup = Auction_GetAssignmentGroupData(i);
                 if (areaGroup->b0 != 0) {
-                    WorldMapMini_UpdateAreaElementVisuals(areaGroup->firstAreaId, self, n);
-                    WorldMapMini_UpdateAreaElementVisuals(areaGroup->secondAreaId, self, n);
-                    WorldMapMini_UpdateAreaElementVisuals(areaGroup->thirdAreaId, self, n);
-                    WorldMapMini_UpdateAreaElementVisuals(areaGroup->fourthAreaId, self, n);
-                    WorldMapMini_UpdateAreaElementVisuals(areaGroup->fifthAreaId, self, n);
-                    n++;
+                    WorldMapMini_UpdateAreaElementVisuals(areaGroup->firstAreaId, self, groupColorIndex);
+                    WorldMapMini_UpdateAreaElementVisuals(areaGroup->secondAreaId, self, groupColorIndex);
+                    WorldMapMini_UpdateAreaElementVisuals(areaGroup->thirdAreaId, self, groupColorIndex);
+                    WorldMapMini_UpdateAreaElementVisuals(areaGroup->fourthAreaId, self, groupColorIndex);
+                    WorldMapMini_UpdateAreaElementVisuals(areaGroup->fifthAreaId, self, groupColorIndex);
+                    groupColorIndex++;
                 }
             }
             i++;

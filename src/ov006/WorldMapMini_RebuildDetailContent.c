@@ -32,41 +32,41 @@ extern void WorldMapMini_DisableSpriteEntriesByKey(s32);
 extern void WorldMapMini_DestroyDetailTextObjects(void);
 extern void WorldMapMini_BuildDetailValueSprites(void);
 extern u8 *Auction_GetGroupRecord(s32);
-extern void WorldMapMini_WriteTwoDigitTiles(u16 *buf, s32 x, s32 y, s32 n);
+extern void WorldMapMini_WriteTwoDigitTiles(u16 *tilemap, s32 tileX, s32 tileY, s32 value);
 extern s32 Auction_GetAssignmentGroupFlagMaskOne(s32);
-extern u32 WorldMapMini_CreateTileText(u32 a, s32 b, s32 c);
-extern void WorldMapMini_CopyDetailRowTemplateTiles(u16 *map, s32 row);
-extern void WorldMapMini_FillDetailRowFromTemplateCell(u16 *map, s32 row);
+extern u32 WorldMapMini_CreateTileText(u32 messageId, s32 tileX, s32 tileY);
+extern void WorldMapMini_CopyDetailRowTemplateTiles(u16 *tilemap, s32 detailRowIndex);
+extern void WorldMapMini_FillDetailRowFromTemplateCell(u16 *tilemap, s32 detailRowIndex);
 extern void WorldMapMini_UpdateDetailRowPalettes(void);
 extern s32 func_020e88e8(s32);
-extern void WorldMapMini_Write2x3TilePattern(u16 *map, s32 x, s32 y, s32 kind);
-extern void WorldMapMini_Write2x2TilePattern(u16 *map, s32 x, s32 y, s32 n, u32 pal);
-extern u32 WorldMapMini_CreateTileTextWithCenterFlag(u32 a, s32 x, s32 y, u32 f);
+extern void WorldMapMini_Write2x3TilePattern(u16 *tilemap, s32 tileX, s32 tileY, s32 patternKind);
+extern void WorldMapMini_Write2x2TilePattern(u16 *tilemap, s32 tileX, s32 tileY, s32 patternIndex, u32 paletteBank);
+extern u32 WorldMapMini_CreateTileTextWithCenterFlag(u32 messageId, s32 tileX, s32 tileY, u32 centerFlag);
 extern void MenuGraphics_QueueSubBgTilemap(WorldMapMiniTilemapResourceView *, s32);
 extern void MenuGraphics_QueueSubBgTilemapUpdate(WorldMapMiniTilemapResourceView *, s32);
 
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
 #pragma opt_lifetimes off
-void WorldMapMini_RebuildDetailContent(s32 mode)
+void WorldMapMini_RebuildDetailContent(s32 detailViewMode)
 {
     s32 id;
     s32 v;
-    s32 c;
+    s32 assignmentGroupFlagMaskOne;
     u16 *detailTilemap;
     u8 *worldData;
     s32 i;
-    s32 a;
-    s32 m1;
+    s32 rowTileOffset;
+    s32 clearPatternSelector;
     WorldMapMiniTilemapResourceView *tilemapResource;
-    s32 sv;
+    s32 selectedAreaMappedGroupFlag;
 
     worldData = Auction_GetSavedState();
-    sv = Auction_TestMappedAssignmentGroupFlag(SaveData_GetByteVariable(0x16));
+    selectedAreaMappedGroupFlag = Auction_TestMappedAssignmentGroupFlag(SaveData_GetByteVariable(0x16));
     WorldMapMini_DisableSpriteEntriesByKey(1);
     WorldMapMini_DestroyDetailTextObjects();
     id = (s32)gWorldMapMiniRuntimeState->tilemapResources[0].tilemapData;
-    if (mode == 0) {
+    if (detailViewMode == 0) {
         tilemapResource = &gWorldMapMiniRuntimeState->tilemapResources[1];
     } else {
         WorldMapMini_BuildDetailValueSprites();
@@ -99,7 +99,7 @@ void WorldMapMini_RebuildDetailContent(s32 mode)
         WorldMapMini_WriteTwoDigitTiles(detailTilemap, 0x16, 3, sb);
         WorldMapMini_WriteTwoDigitTiles(detailTilemap, 0x1c, 3, sc);
     }
-    c = Auction_GetAssignmentGroupFlagMaskOne(gWorldMapMiniRuntimeState->areaGroupIndex);
+    assignmentGroupFlagMaskOne = Auction_GetAssignmentGroupFlagMaskOne(gWorldMapMiniRuntimeState->areaGroupIndex);
     {
         u32 textId = WorldMapMini_CreateTileText(0x3e91, 2, 3);
         gWorldMapMiniRuntimeState->detailTextIds[gWorldMapMiniRuntimeState->detailTextCount++] = textId;
@@ -125,7 +125,7 @@ b3:
 c3:
     if (i < 4) goto b3;
     i = 0;
-    if (c == 0) {
+    if (assignmentGroupFlagMaskOne == 0) {
         goto c4;
     b4:
         *(u16 *)((u8 *)detailTilemap + ((i + 0xa2) << 1)) = (i + 0x210) | 0x5000;
@@ -159,47 +159,47 @@ c3:
         if (i < 8) goto b7;
     }
     WorldMapMini_UpdateDetailRowPalettes();
-    m1 = -1;
+    clearPatternSelector = -1;
     i = 0;
     goto c8;
 b8:
     v = ((s8 *)(worldData + gWorldMapMiniRuntimeState->areaGroupIndex * 5 + 0x74))[i];
     if (v == 0) goto d8;
     {
-        s32 k;
+        s32 labelTileX;
         u32 x;
-        u32 r;
-        if (c == 0) {
+        u32 labelMessageId;
+        if (assignmentGroupFlagMaskOne == 0) {
             x = v + 0xfa0;
-            k = 3;
+            labelTileX = 3;
         } else {
             x = ((u16 *)worldData)[v + 0x16] + 0x2af8;
-            k = 5;
+            labelTileX = 5;
         }
-        r = x;
-        a = i * 4;
+        labelMessageId = x;
+        rowTileOffset = i * 4;
         x = (u32)gWorldMapMiniRuntimeState;
-        ((WorldMapMiniDetailStateView *)x)->detailTextIds[((WorldMapMiniDetailStateView *)x)->detailTextCount] = WorldMapMini_CreateTileText(r, k, a + 7);
+        ((WorldMapMiniDetailStateView *)x)->detailTextIds[((WorldMapMiniDetailStateView *)x)->detailTextCount] = WorldMapMini_CreateTileText(labelMessageId, labelTileX, rowTileOffset + 7);
         gWorldMapMiniRuntimeState->detailTextCount++;
     }
     id = func_020e88e8(v);
-    if (id == 0x20 || (c != 0 && Auction_TestMappedAssignmentGroupFlag(v) == 0 && ((WorldMapMiniWorldStateView *)worldData)->b0)) {
+    if (id == 0x20 || (assignmentGroupFlagMaskOne != 0 && Auction_TestMappedAssignmentGroupFlag(v) == 0 && ((WorldMapMiniWorldStateView *)worldData)->b0)) {
         id = 0x32e8;
-        WorldMapMini_Write2x3TilePattern(detailTilemap, 0, a + 7, 0);
+        WorldMapMini_Write2x3TilePattern(detailTilemap, 0, rowTileOffset + 7, 0);
     } else {
         id = id + 0x32c8;
-        WorldMapMini_Write2x3TilePattern(detailTilemap, 0, a + 7, m1);
+        WorldMapMini_Write2x3TilePattern(detailTilemap, 0, rowTileOffset + 7, clearPatternSelector);
     }
-    if (c != 0) {
+    if (assignmentGroupFlagMaskOne != 0) {
         v = i * 4;
         WorldMapMini_Write2x3TilePattern(detailTilemap, 0, v + 7, 0);
         WorldMapMini_Write2x2TilePattern(detailTilemap, 3, v + 7, i, gWorldMapMiniRuntimeState->f5cc[i]);
     }
-    if (mode == 0) {
-        if (((WorldMapMiniWorldStateView *)worldData)->b0 && c != 0) {
-            if (sv == 0) id = 0x3ea2;
+    if (detailViewMode == 0) {
+        if (((WorldMapMiniWorldStateView *)worldData)->b0 && assignmentGroupFlagMaskOne != 0) {
+            if (selectedAreaMappedGroupFlag == 0) id = 0x3ea2;
         }
-        { WorldMapMiniDetailStateView *state = gWorldMapMiniRuntimeState; state->detailTextIds[state->detailTextCount] = WorldMapMini_CreateTileTextWithCenterFlag(id, 0x13, a + 7, 0); }
+        { WorldMapMiniDetailStateView *rowTextState = gWorldMapMiniRuntimeState; rowTextState->detailTextIds[rowTextState->detailTextCount] = WorldMapMini_CreateTileTextWithCenterFlag(id, 0x13, rowTileOffset + 7, 0); }
         gWorldMapMiniRuntimeState->detailTextCount++;
     }
     i++;
@@ -234,7 +234,7 @@ c9:
         break;
     }
     if (id != 0) {
-        { WorldMapMiniDetailStateView *state = gWorldMapMiniRuntimeState; state->detailTextIds[state->detailTextCount] = WorldMapMini_CreateTileTextWithCenterFlag(id, 0, 0, 1); }
+        { WorldMapMiniDetailStateView *headingTextState = gWorldMapMiniRuntimeState; headingTextState->detailTextIds[headingTextState->detailTextCount] = WorldMapMini_CreateTileTextWithCenterFlag(id, 0, 0, 1); }
         gWorldMapMiniRuntimeState->detailTextCount++;
     }
     if (tilemapResource->tilemapByteCount == 0) {

@@ -30,7 +30,7 @@ extern void Color_ModulateRgbaArray(void *a, void *b, void *c, s32 d);
 extern void EfxNode_ProcessActivationSlots(s32 a, void *o);
 extern struct { u8 pad[0xc]; s8 b0c; } *gEfxCurrentCommandContext;
 extern struct { u8 pad[0x34]; u32 f34; } data_0212876c;
-extern u8 data_021287a0[];
+extern u8 gEfxInstanceColorModulationSnapshot[];
 extern u32 *gEfxCurrentNodeContext;
 extern struct { u8 pad[0x10]; u32 f10; } *gEfxCurrentNode;
 
@@ -138,7 +138,7 @@ s32 EfxElement_InitializeCommonState(EfxElementCommonStateView *element, EfxElem
     element->baseScale = node->baseScale;
     if (element->elementResource->inheritNodeColorModulation) element->colorModulationRgba = node->colorModulationRgba; else element->colorModulationRgba = 0x10101010;
     if (data_0212876c.f34 != 0x10101010) {
-        Color_ModulateRgbaArray(&element->colorModulationRgba, data_021287a0, &element->colorModulationRgba, 1);
+        Color_ModulateRgbaArray(&element->colorModulationRgba, gEfxInstanceColorModulationSnapshot, &element->colorModulationRgba, 1);
     }
     element->rotation = element->baseRotation;
     element->scale = element->baseScale;

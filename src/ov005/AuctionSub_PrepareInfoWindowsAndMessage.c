@@ -14,7 +14,7 @@ typedef struct {
 extern u8 *gAuctionSub;
 extern u8 *Auction_GetSavedState(void);
 extern void *UiObj_Create(u32, u32, void *, u32);
-extern s32 func_ov005_021335f8(void);
+extern s32 AuctionSub_GetCurrentAssignmentGroupFlagMaskOne(void);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void Msg_CopyRecord(u16, void *);
 extern void Obj_CreateSideSlidingMessageWindow(void *, void *);
@@ -31,7 +31,7 @@ void AuctionSub_PrepareInfoWindowsAndMessage(s32 unused, s32 a, s32 b)
     if (*(u32 *)(gAuctionSub + 0x3c) == 0) {
         *(void **)(gAuctionSub + 0x3c) = UiObj_Create(0, 0x7c, AuctionSub_HandleChargeAmountWindowMessage, 0);
     }
-    if (func_ov005_021335f8() != 0) {
+    if (AuctionSub_GetCurrentAssignmentGroupFlagMaskOne() != 0) {
         *(void **)(gAuctionSub + 0x40) = UiObj_Create(0, 0x7c, AuctionSub_HandleItemPreviewMessage, 0);
     }
     if (*(u32 *)(gAuctionSub + 0x44) == 0) {

@@ -7,7 +7,7 @@ extern u8 *Auction_GetSavedState(void);
 extern s32 func_020e88e8(s32);
 extern s32 Auction_GetAssignmentGroupIndex(s32);
 extern s32 Auction_GetAssignmentGroupFlagMaskTwo(s32);
-extern s32 func_ov005_021335f8(void);
+extern s32 AuctionSub_GetCurrentAssignmentGroupFlagMaskOne(void);
 
 s32 AuctionSub_SelectInfoMessageId(void)
 {
@@ -33,6 +33,6 @@ b:
 c:
     if (i < 4) goto b;
 e:
-    if (func_ov005_021335f8() != 0) r = 0xabfb;
+    if (AuctionSub_GetCurrentAssignmentGroupFlagMaskOne() != 0) r = 0xabfb;
     return r;
 }

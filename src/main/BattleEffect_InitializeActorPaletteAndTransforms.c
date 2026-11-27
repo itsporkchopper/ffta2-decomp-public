@@ -4,26 +4,26 @@
 #pragma opt_loop_invariants off
 #pragma optimization_level 2
 
-typedef struct { u32 f0; u16 *f4; u16 *f8; u32 fc; u32 f10; } C;
-typedef struct O {
+typedef struct { u32 actor; u16 *sourcePalette; u16 *outputPalette; u32 paletteByteCount; u32 paletteDestinationAddress; } BattleEffectActorPaletteRecord;
+typedef struct BattleEffectActorPaletteResourceView {
     u8 p[0xfc];
-    u8 f_fc;
-    u8 f_fd;
-    u8 b0 : 1;
-    u8 b1 : 1;
-} O;
+    u8 actorSelectionMode;
+    u8 colorApplicationMode;
+    u8 restoreColorAndPaletteOnRelease : 1;
+    u8 colorAndAlphaUpdatesDisabled : 1;
+} BattleEffectActorPaletteResourceView;
 typedef struct {
     u8 p0[4];
-    u8 *f4;
+    u8 *emissionNode;
     u8 p8[8];
-    O *f10;
+    BattleEffectActorPaletteResourceView *elementResource;
     u8 p14[0x208];
-    C e[0x12];
-} S;
+    BattleEffectActorPaletteRecord actorPaletteRecords[0x12];
+} BattleEffectActorPaletteElementView;
 extern u32 gBattleEffectActorPaletteTransfersEnabled;
 extern struct {
     u8 pad[0x1ef];
-    u8 n;
+    u8 targetSlotCount;
 } *gEfxCurrentInstance;
 extern u8 gBattleEffectActorPaletteRefreshRequestStorage[];
 
@@ -40,161 +40,161 @@ extern u32 UnitActor_GetPaletteData(void *, u32, void *);
 extern void *Mem_AllocByCategory(u32, u32);
 extern u32 UnitActor_GetPaletteAddress(u32);
 extern void UnitActor_SetPaletteUpdatesEnabled(u32, u32);
-extern void BattleEffect_UpdateActorPaletteAndTransforms(S *);
+extern void BattleEffect_UpdateActorPaletteAndTransforms(BattleEffectActorPaletteElementView *);
 
-static inline void add(S *s, O *o, u8 *g, u32 idx, u32 h)
+static inline void add(BattleEffectActorPaletteElementView *element, BattleEffectActorPaletteResourceView *effectDefinition, u8 *battleContext, u32 actorPaletteIndex, u32 actor)
 {
-    void *tmp;
-    s->e[idx].f0 = h;
-    UnitActor_SetPivot(h, 0, -8);
-    if (o->f_fd == 1 && o->b1 == 0) {
-        s->e[idx].fc = UnitActor_GetPaletteData(g + 0x1b8 + 0x9c00, h, &tmp);
-        s->e[idx].f8 = Mem_AllocByCategory(s->e[idx].fc, 0);
-        MI_CpuFill8(s->e[idx].f8, 0, s->e[idx].fc);
-        s->e[idx].f10 = UnitActor_GetPaletteAddress(h);
-        if (gBattleEffectActorPaletteTransfersEnabled != 0) UnitActor_SetPaletteUpdatesEnabled(h, 0);
-        s->e[idx].f4 = Mem_AllocByCategory(s->e[idx].fc, 0);
-        MI_CpuCopy8(tmp, s->e[idx].f4, s->e[idx].fc);
+    void *sourcePaletteData;
+    element->actorPaletteRecords[actorPaletteIndex].actor = actor;
+    UnitActor_SetPivot(actor, 0, -8);
+    if (effectDefinition->colorApplicationMode == 1 && effectDefinition->colorAndAlphaUpdatesDisabled == 0) {
+        element->actorPaletteRecords[actorPaletteIndex].paletteByteCount = UnitActor_GetPaletteData(battleContext + 0x1b8 + 0x9c00, actor, &sourcePaletteData);
+        element->actorPaletteRecords[actorPaletteIndex].outputPalette = Mem_AllocByCategory(element->actorPaletteRecords[actorPaletteIndex].paletteByteCount, 0);
+        MI_CpuFill8(element->actorPaletteRecords[actorPaletteIndex].outputPalette, 0, element->actorPaletteRecords[actorPaletteIndex].paletteByteCount);
+        element->actorPaletteRecords[actorPaletteIndex].paletteDestinationAddress = UnitActor_GetPaletteAddress(actor);
+        if (gBattleEffectActorPaletteTransfersEnabled != 0) UnitActor_SetPaletteUpdatesEnabled(actor, 0);
+        element->actorPaletteRecords[actorPaletteIndex].sourcePalette = Mem_AllocByCategory(element->actorPaletteRecords[actorPaletteIndex].paletteByteCount, 0);
+        MI_CpuCopy8(sourcePaletteData, element->actorPaletteRecords[actorPaletteIndex].sourcePalette, element->actorPaletteRecords[actorPaletteIndex].paletteByteCount);
     }
 }
 
-u32 BattleEffect_InitializeActorPaletteAndTransforms(S *s, s32 a, s32 b)
+u32 BattleEffect_InitializeActorPaletteAndTransforms(BattleEffectActorPaletteElementView *element, s32 emissionNode, s32 emissionInputFx12)
 {
     u32 n;
     u32 x;
-    O *o;
-    u8 *g;
-    s32 i;
-    u32 h;
-    u32 h4;
-    u32 x3;
-    u32 x4;
-    u32 z;
-    u32 z7;
-    u32 z8;
+    BattleEffectActorPaletteResourceView *effectDefinition;
+    u8 *battleContext;
+    s32 exclusionIndex;
+    u32 actor;
+    u32 filteredActorCursor;
+    u32 attachmentActor;
+    u32 excludedTargetUnit;
+    u32 excludedPrimaryAttachmentActor;
+    u32 excludedAttachmentActor;
+    u32 excludedIndexedAttachmentActor;
 
-    g = (u8 *)Battle_GetContext();
-    if (EfxElement_InitializeCommonState((u8 *)s, a, b) == 0) return 0;
-    o = s->f10;
-    MI_CpuFill8(s->e, 0, 0x168);
+    battleContext = (u8 *)Battle_GetContext();
+    if (EfxElement_InitializeCommonState((u8 *)element, emissionNode, emissionInputFx12) == 0) return 0;
+    effectDefinition = element->elementResource;
+    MI_CpuFill8(element->actorPaletteRecords, 0, 0x168);
     MI_CpuFill8(gBattleEffectActorPaletteRefreshRequestStorage, 0, 0x14);
-    switch (o->f_fc) {
+    switch (effectDefinition->actorSelectionMode) {
     case 0:
         n = 0;
-        h = *(u32 *)(g + 0xc358);
+        actor = *(u32 *)(battleContext + 0xc358);
         goto c0;
     b0:
-        add(s, o, g, n, h);
-        h = *(u32 *)h;
+        add(element, effectDefinition, battleContext, n, actor);
+        actor = *(u32 *)actor;
         n++;
     c0:
-        if (h == 0) break;
+        if (actor == 0) break;
         goto b0;
     case 1:
-        x = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(Efx_GetAttachmentBattleSlot(*(s8 *)(s->f4 + 0x10b))));
+        x = UnitActor_FindByUnit(battleContext + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(Efx_GetAttachmentBattleSlot(*(s8 *)(element->emissionNode + 0x10b))));
         if (x == 0) break;
-        add(s, o, g, 0, x);
+        add(element, effectDefinition, battleContext, 0, x);
         break;
     case 2:
-        x = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(Efx_GetIndexedAttachmentBattleSlot(*(s8 *)(s->f4 + 0x10b))));
+        x = UnitActor_FindByUnit(battleContext + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(Efx_GetIndexedAttachmentBattleSlot(*(s8 *)(element->emissionNode + 0x10b))));
         if (x == 0) break;
-        add(s, o, g, 0, x);
+        add(element, effectDefinition, battleContext, 0, x);
         break;
     case 3:
-        n = Efx_GetAttachmentBattleSlot(*(s8 *)(s->f4 + 0x10b));
-        x = Efx_GetIndexedAttachmentBattleSlot(*(s8 *)(s->f4 + 0x10b));
+        n = Efx_GetAttachmentBattleSlot(*(s8 *)(element->emissionNode + 0x10b));
+        x = Efx_GetIndexedAttachmentBattleSlot(*(s8 *)(element->emissionNode + 0x10b));
         n = Unit_GetByBattleSlot(n);
         x = Unit_GetByBattleSlot(x);
-        x3 = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, n);
-        h = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, x);
+        attachmentActor = UnitActor_FindByUnit(battleContext + 0x1b8 + 0x9c00, n);
+        actor = UnitActor_FindByUnit(battleContext + 0x1b8 + 0x9c00, x);
         n = 0;
-        if (x3 != 0) {
-            add(s, o, g, 0, x3);
+        if (attachmentActor != 0) {
+            add(element, effectDefinition, battleContext, 0, attachmentActor);
             n++;
         }
-        if (h == 0) break;
-        add(s, o, g, n, h);
+        if (actor == 0) break;
+        add(element, effectDefinition, battleContext, n, actor);
         break;
     case 4:
-        z = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(Efx_GetAttachmentBattleSlot(*(s8 *)(s->f4 + 0x10b))));
-        h4 = *(u32 *)(g + 0xc358);
+        excludedPrimaryAttachmentActor = UnitActor_FindByUnit(battleContext + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(Efx_GetAttachmentBattleSlot(*(s8 *)(element->emissionNode + 0x10b))));
+        filteredActorCursor = *(u32 *)(battleContext + 0xc358);
         n = 0;
         goto c4;
     b4:
-        if (h4 == z) { h4 = *(u32 *)h4; goto c4; }
-        i = 0;
+        if (filteredActorCursor == excludedPrimaryAttachmentActor) { filteredActorCursor = *(u32 *)filteredActorCursor; goto c4; }
+        exclusionIndex = 0;
         goto ci4;
     bi4:
-        x4 = Unit_GetByBattleSlot(Efx_GetIndexedAttachmentBattleSlot(i));
-        if (x4 == 0) {
-            i = gEfxCurrentInstance->n;
+        excludedTargetUnit = Unit_GetByBattleSlot(Efx_GetIndexedAttachmentBattleSlot(exclusionIndex));
+        if (excludedTargetUnit == 0) {
+            exclusionIndex = gEfxCurrentInstance->targetSlotCount;
             goto ei4;
         }
-        if (h4 == UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, x4)) goto ei4;
-        i++;
+        if (filteredActorCursor == UnitActor_FindByUnit(battleContext + 0x1b8 + 0x9c00, excludedTargetUnit)) goto ei4;
+        exclusionIndex++;
     ci4:
-        if (i < gEfxCurrentInstance->n) goto bi4;
+        if (exclusionIndex < gEfxCurrentInstance->targetSlotCount) goto bi4;
     ei4:
-        if (i < gEfxCurrentInstance->n) { h4 = *(u32 *)h4; goto c4; }
-        add(s, o, g, n, h4);
+        if (exclusionIndex < gEfxCurrentInstance->targetSlotCount) { filteredActorCursor = *(u32 *)filteredActorCursor; goto c4; }
+        add(element, effectDefinition, battleContext, n, filteredActorCursor);
         n++;
-        h4 = *(u32 *)h4;
+        filteredActorCursor = *(u32 *)filteredActorCursor;
     c4:
-        if (h4 == 0) break;
+        if (filteredActorCursor == 0) break;
         goto b4;
     case 5:
         n = 0;
         goto c5;
     b5:
-        h = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(Efx_GetIndexedAttachmentBattleSlot(n)));
-        add(s, o, g, n, h);
+        actor = UnitActor_FindByUnit(battleContext + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(Efx_GetIndexedAttachmentBattleSlot(n)));
+        add(element, effectDefinition, battleContext, n, actor);
         n++;
     c5:
-        if (n >= gEfxCurrentInstance->n) break;
+        if (n >= gEfxCurrentInstance->targetSlotCount) break;
         goto b5;
     case 6:
-        x = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(Efx_GetAttachmentBattleSlot(*(s8 *)(s->f4 + 0x10b))));
+        x = UnitActor_FindByUnit(battleContext + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(Efx_GetAttachmentBattleSlot(*(s8 *)(element->emissionNode + 0x10b))));
         if (x != 0) {
-            add(s, o, g, 0, x);
+            add(element, effectDefinition, battleContext, 0, x);
         }
         n = 1;
         goto c6;
     b6:
-        h = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(Efx_GetIndexedAttachmentBattleSlot(n - 1)));
-        add(s, o, g, n, h);
+        actor = UnitActor_FindByUnit(battleContext + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(Efx_GetIndexedAttachmentBattleSlot(n - 1)));
+        add(element, effectDefinition, battleContext, n, actor);
         n++;
     c6:
-        if (n >= gEfxCurrentInstance->n + 1) break;
+        if (n >= gEfxCurrentInstance->targetSlotCount + 1) break;
         goto b6;
     case 7:
-        z7 = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(Efx_GetAttachmentBattleSlot(*(s8 *)(s->f4 + 0x10b))));
-        h = *(u32 *)(g + 0xc358);
+        excludedAttachmentActor = UnitActor_FindByUnit(battleContext + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(Efx_GetAttachmentBattleSlot(*(s8 *)(element->emissionNode + 0x10b))));
+        actor = *(u32 *)(battleContext + 0xc358);
         n = 0;
         goto c7;
     b7:
-        if (h == z7) goto n7;
-        add(s, o, g, n, h);
+        if (actor == excludedAttachmentActor) goto n7;
+        add(element, effectDefinition, battleContext, n, actor);
         n++;
     n7:
-        h = *(u32 *)h;
+        actor = *(u32 *)actor;
     c7:
-        if (h == 0) break;
+        if (actor == 0) break;
         goto b7;
     case 8:
-        z8 = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(Efx_GetIndexedAttachmentBattleSlot(*(s8 *)(s->f4 + 0x10b))));
-        h = *(u32 *)(g + 0xc358);
+        excludedIndexedAttachmentActor = UnitActor_FindByUnit(battleContext + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(Efx_GetIndexedAttachmentBattleSlot(*(s8 *)(element->emissionNode + 0x10b))));
+        actor = *(u32 *)(battleContext + 0xc358);
         n = 0;
         goto c8;
     b8:
-        if (h == z8) goto n8;
-        add(s, o, g, n, h);
+        if (actor == excludedIndexedAttachmentActor) goto n8;
+        add(element, effectDefinition, battleContext, n, actor);
         n++;
     n8:
-        h = *(u32 *)h;
+        actor = *(u32 *)actor;
     c8:
-        if (h != 0) goto b8;
+        if (actor != 0) goto b8;
         break;
     }
-    BattleEffect_UpdateActorPaletteAndTransforms(s);
+    BattleEffect_UpdateActorPaletteAndTransforms(element);
     return 1;
 }

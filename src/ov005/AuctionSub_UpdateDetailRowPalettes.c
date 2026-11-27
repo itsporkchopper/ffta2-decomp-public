@@ -4,7 +4,7 @@
 
 extern u8 *gAuctionSub;
 extern u8 *Auction_GetSavedState(void);
-extern s32 func_ov005_021335f8(void);
+extern s32 AuctionSub_GetCurrentAssignmentGroupFlagMaskOne(void);
 extern s32 Auction_TestMappedAssignmentGroupFlag(s32);
 extern s32 func_020e88e8(s32);
 extern void AuctionSub_SetDetailRowPalette(void *, s32, s32);
@@ -25,7 +25,7 @@ void AuctionSub_UpdateDetailRowPalettes(s32 flag)
     q = Auction_GetSavedState();
     n = 0;
     buf = *(void **)(g + 0xcc);
-    w = func_ov005_021335f8();
+    w = AuctionSub_GetCurrentAssignmentGroupFlagMaskOne();
     i = n;
     goto cond;
 body:

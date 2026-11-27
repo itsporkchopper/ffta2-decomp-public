@@ -42,7 +42,7 @@ extern void UiDsl_InitLoadDescriptor(void *);
 extern u32 UiDsl_SubmitLoadDescriptor(void *);
 extern u32 UiLayout_Load(void *, s32);
 extern u8 *Auction_GetSavedState(void);
-extern s32 func_ov005_021335f8(void);
+extern s32 AuctionSub_GetCurrentAssignmentGroupFlagMaskOne(void);
 extern void AuctionSub_LoadItemPreviewGraphics(void *);
 extern void AuctionSub_RebuildDetailDisplay(s32, s32, s32);
 extern void AuctionSub_QueueBgResourcesAndWait(void *);
@@ -123,7 +123,7 @@ void AuctionSub_Initialize(C *c)
         c->cb(1);
     }
     Auction_GetSavedState();
-    if (func_ov005_021335f8() != 0) {
+    if (AuctionSub_GetCurrentAssignmentGroupFlagMaskOne() != 0) {
         i = 0;
         goto lc;
     lb:

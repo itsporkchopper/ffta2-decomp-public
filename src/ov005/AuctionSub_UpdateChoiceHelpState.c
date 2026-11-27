@@ -9,7 +9,7 @@ extern u8 *gAuctionSub;
 
 extern Q *Auction_GetSavedState(void);
 extern s32 func_020e88e8(s32);
-extern s32 func_ov005_021335f8(void);
+extern s32 AuctionSub_GetCurrentAssignmentGroupFlagMaskOne(void);
 extern void SaveData_GetByteVariable(u32);
 extern s32 Auction_TestMappedAssignmentGroupFlag(void);
 
@@ -44,7 +44,7 @@ s32 AuctionSub_UpdateChoiceHelpState(void)
             gAuctionSubChoiceHelpMessageIds.h6 = 0xac0d;
         }
     }
-    if (func_ov005_021335f8() != 0) {
+    if (AuctionSub_GetCurrentAssignmentGroupFlagMaskOne() != 0) {
         gAuctionSubChoiceHelpMessageIds.h6 = 0xabff;
     }
     if (q->f9c == 0) {

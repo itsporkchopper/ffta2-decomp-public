@@ -13,7 +13,7 @@ typedef struct G {
 
 extern G *gAuctionSub;
 extern u8 *Auction_GetSavedState(void);
-extern s32 func_ov005_021335f8(void);
+extern s32 AuctionSub_GetCurrentAssignmentGroupFlagMaskOne(void);
 extern s32 func_020e88e8(s32);
 extern void AuctionSub_SetDetailRowPalette(void *, s32, s32);
 extern void MenuGraphics_QueueSubBgTilemap(void *, s32);
@@ -35,7 +35,7 @@ void AuctionSub_UpdateDetailRowHighlight(s32 sel, s32 flag)
     d = Auction_GetSavedState();
     n = 0;
     h = g->fcc;
-    r = func_ov005_021335f8();
+    r = AuctionSub_GetCurrentAssignmentGroupFlagMaskOne();
     i = 0;
     goto cond;
 body:

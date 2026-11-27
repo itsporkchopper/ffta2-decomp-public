@@ -11,7 +11,7 @@ typedef struct WorldMapMiniFileEntryView {
 } WorldMapMiniFileEntryView;
 
 typedef struct WorldMapMiniInitStateView {
-    s32 f0, f4, f8, projectionTaskId, f10, f14, systemLayoutId, mapLayoutId;
+    s32 uiUpdateTaskId, uiDrawTaskId, deferredSourceFreeTaskId, projectionTaskId, efxUpdateTaskId, submitFrameCommandsTaskId, systemLayoutId, mapLayoutId;
     s32 baseWindowId, areaMapWindowId, foundation4bitTextureId;
     u8 *cursorEffect;
     s32 notRuleFileDataAddress, notRuleFileBytes, notRuleSelectedFileDataAddress, notRuleSelectedFileBytes, ruleFileDataAddress, ruleFileBytes, ruleSelectedFileDataAddress, ruleSelectedFileBytes;
@@ -22,8 +22,8 @@ typedef struct WorldMapMiniInitStateView {
     s32 areaGroupIndex;
     u8 pad104[0x108 - 0x104];
     s32 miniWorldDataAddress;
-    u16 s10c;
-    u16 s10e;
+    u16 previousSceneId;
+    u16 previousSceneSubmode;
     s32 areaInfoWindowId;
     s32 firstGroupRecordAddress;
     u8 effectSlotStorage[0x248 - 0x118];
@@ -116,7 +116,7 @@ void WorldMapMini_Initialize(WorldMapMiniTaskContext *task)
     s32 selectedAreaId;
     WorldMapMiniFileEntryView *miniWorldFileEntry, *notRuleFileEntry, *notRuleSelectedFileEntry, *ruleFileEntry, *ruleSelectedFileEntry;
     u8 *worldData;
-    s32 x, y;
+    s32 x, cursorCenterY;
     u8 *areaRectStateBase;
     u8 *cursorEffect;
 
@@ -129,27 +129,27 @@ w0:
     gWorldMapMiniRuntimeState->hoverTextId = -1;
     {
         u16 *stateWords = Scene_GetPreviousState();
-        u16 previousStateWord0 = stateWords[0];
-        u16 previousStateWord1 = stateWords[1];
-        u32 xx;
+        u16 previousSceneId = stateWords[0];
+        u16 previousSceneSubmode = stateWords[1];
+        u32 returnSubmodeCandidate;
         stateWords = (u16 *)((u8 *)gWorldMapMiniRuntimeState + 0x100);
-        stateWords[6] = previousStateWord0;
-        stateWords[7] = previousStateWord1;
-        xx = ((u16 *)((u8 *)gWorldMapMiniRuntimeState + 0x100))[7];
-        gWorldMapMiniReturnSceneSubmode = xx;
-        if (xx != 2 && xx != 6) gWorldMapMiniReturnSceneSubmode = 6;
+        stateWords[6] = previousSceneId;
+        stateWords[7] = previousSceneSubmode;
+        returnSubmodeCandidate = ((u16 *)((u8 *)gWorldMapMiniRuntimeState + 0x100))[7];
+        gWorldMapMiniReturnSceneSubmode = returnSubmodeCandidate;
+        if (returnSubmodeCandidate != 2 && returnSubmodeCandidate != 6) gWorldMapMiniReturnSceneSubmode = 6;
     }
     Graphics_ConfigureDisplayLayout(8);
     if (gWorldMapMiniReturnSceneSubmode == 2) Bg_ConfigureSubLayout(3);
     GraphicsHeap_Init(6);
     Scene_InitializeUiResources(6);
     Efx_InitializeSceneRuntime();
-    gWorldMapMiniRuntimeState->f0 = Task_Create(6, Scene_UpdateUiTask, 0, 0xa9);
-    gWorldMapMiniRuntimeState->f4 = Task_Create(6, Scene_DrawUiTask, 0, 0xad);
-    gWorldMapMiniRuntimeState->f8 = Task_Create(6, GraphicsTransferQueue_FreeDeferredSourcesTask, 0, 0xb0);
+    gWorldMapMiniRuntimeState->uiUpdateTaskId = Task_Create(6, Scene_UpdateUiTask, 0, 0xa9);
+    gWorldMapMiniRuntimeState->uiDrawTaskId = Task_Create(6, Scene_DrawUiTask, 0, 0xad);
+    gWorldMapMiniRuntimeState->deferredSourceFreeTaskId = Task_Create(6, GraphicsTransferQueue_FreeDeferredSourcesTask, 0, 0xb0);
     gWorldMapMiniRuntimeState->projectionTaskId = Task_Create(6, Scene3D_SetupProjection, 0, 0xab);
-    gWorldMapMiniRuntimeState->f10 = Task_Create(6, Efx_UpdateFrameTask, 0, 0xa8);
-    gWorldMapMiniRuntimeState->f14 = Task_Create(6, Graphics_SubmitFrameCommandsTask, 0, 0xac);
+    gWorldMapMiniRuntimeState->efxUpdateTaskId = Task_Create(6, Efx_UpdateFrameTask, 0, 0xa8);
+    gWorldMapMiniRuntimeState->submitFrameCommandsTaskId = Task_Create(6, Graphics_SubmitFrameCommandsTask, 0, 0xac);
     switch (gWorldMapMiniReturnSceneSubmode) {
     case 2:
         WorldMapMini_BeginSubBgGraphicsLoad(6);
@@ -161,10 +161,10 @@ w0:
             MenuGraphics_BeginResourceLoad(gWorldMapMiniRuntimeState->subObjSpriteResource, 0x52, 2);
         }
         {
-            u8 *g = (u8 *)gWorldMapMiniRuntimeState + 0x158;
-            MI_CpuFill8(g + 0x400, 0, 0x24);
-            *(s32 *)(g + 0x418) = -1;
-            *(s32 *)(g + 0x41c) = 5;
+            u8 *biasedSubObjPaletteBase = (u8 *)gWorldMapMiniRuntimeState + 0x158;
+            MI_CpuFill8(biasedSubObjPaletteBase + 0x400, 0, 0x24);
+            *(s32 *)(biasedSubObjPaletteBase + 0x418) = -1;
+            *(s32 *)(biasedSubObjPaletteBase + 0x41c) = 5;
             MenuGraphics_BeginResourceLoad((u8 *)gWorldMapMiniRuntimeState + 0x558, 0x51, 2);
         }
     w1:
@@ -264,7 +264,7 @@ w5:
     x = data_021318a6;
     areaRectStateBase = (u8 *)gWorldMapMiniRuntimeState + x * 8;
     x = *(s16 *)(areaRectStateBase + 0x54) + *(s16 *)(areaRectStateBase + 0x58) / 2;
-    y = *(s16 *)(areaRectStateBase + 0x56) + *(s16 *)(areaRectStateBase + 0x5a) / 2;
+    cursorCenterY = *(s16 *)(areaRectStateBase + 0x56) + *(s16 *)(areaRectStateBase + 0x5a) / 2;
     UiTextPanel_AcquireGroup();
     UiTextPanel_SetGroupOffset(2, 0, 0x70);
     UiTextPanel_Show(0, 0x80, 0x23de, 0);
@@ -272,7 +272,7 @@ w5:
     cursorEffect = WorldMapMini_AllocateEffectSlot();
     gWorldMapMiniRuntimeState->cursorEffect = cursorEffect;
     *(s32 *)(cursorEffect + 0x40) = x;
-    *(s32 *)(cursorEffect + 0x44) = y;
+    *(s32 *)(cursorEffect + 0x44) = cursorCenterY;
     *(s32 *)(cursorEffect + 0x38) = 0;
     *(s32 *)(cursorEffect + 4) = EfxCommon_CreateInstanceHandleThunk(4, cursorEffect + 8, cursorEffect + 0x48);
     EfxCommon_StartCachedInstanceSequenceFromByteId(*(s32 *)(cursorEffect + 4), 1);
