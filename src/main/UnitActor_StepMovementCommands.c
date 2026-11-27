@@ -3,25 +3,25 @@
 #pragma opt_strength_reduction off
 
 
-typedef struct E { u8 b0, b1, b2, b3; } E;
+typedef struct UnitActorMovementCommand { u8 direction, opcode, destinationTileX, destinationTileY; } UnitActorMovementCommand;
 
-#define U8(o) (*(u8 *)(b + (o)))
-#define S16(o) (*(s16 *)(b + (o)))
-#define U16(o) (*(u16 *)(b + (o)))
-#define S32(o) (*(s32 *)(b + (o)))
-#define FL(o) (*(float *)(b + (o)))
+#define U8(o) (*(u8 *)(actor + (o)))
+#define S16(o) (*(s16 *)(actor + (o)))
+#define U16(o) (*(u16 *)(actor + (o)))
+#define S32(o) (*(s32 *)(actor + (o)))
+#define FL(o) (*(float *)(actor + (o)))
 
-extern s32 UnitActor_SwitchAnimation(void *a, u8 *b, s32 c, s32 d, s32 e, s32 f, s32 g);
-extern void UnitActor_SetAnimationPaused(u8 *b, s32 x);
+extern s32 UnitActor_SwitchAnimation(void *actorManager, u8 *actor, s32 animationId, s32 direction, s32 e, s32 f, s32 g);
+extern void UnitActor_SetAnimationPaused(u8 *actor, s32 paused);
 extern void Sound_PlayBattleEffect();
-extern void Map_GetTileInfo(void *buf, s32 x, s32 y);
+extern void Map_GetTileInfo(void *tileInfoOut, s32 tileX, s32 tileY);
 extern u8 *Unit_GetBattleSlotProperty(u8 *o, s32 k);
-extern s32 Map_GetTileHeightForMovementProfile(void *a, void *b);
-extern void Math_LerpVec3Fx8(void *out, void *p, void *q, s32 t);
-extern s32 Map_GetMovementSurfaceHeight(s32 x, s32 y, void *p);
+extern s32 Map_GetTileHeightForMovementProfile(void *movementProfile, void *tileInfo);
+extern void Math_LerpVec3Fx8(void *positionOut, void *startPosition, void *endPosition, s32 weightFx8);
+extern s32 Map_GetMovementSurfaceHeight(s32 worldX, s32 worldZ, void *movementProfile);
 extern void SpriteAnim_SetFrame(void *p, s32 x);
 extern float _ffltu(u32 v);
-extern void Curve_EvaluatePointF32(void *out, void *p, s32 n, float t);
+extern void Curve_EvaluatePointF32(void *pointOut, void *controlPoints, s32 controlPointCount, float curveParameter);
 extern void UnitActor_PreloadAnimation(void *a, u8 *b, s32 c, s32 d);
 extern void UnitActor_SetAnimationLooping(u8 *b, s32 x);
 extern u8 *Battle_GetContext(void);
@@ -30,7 +30,7 @@ extern void VEC_Subtract(void *a, void *b, void *c);
 extern s32 FX_DivS32(s32 a, s32 b);
 extern void VEC_Add(void *a, void *b, void *c);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern void *UnitActor_GetUnit(u8 *b);
+extern void *UnitActor_GetUnit(u8 *actor);
 extern s32 Unit_GetMovementTileHeight(void *p, s32 x, s32 y);
 extern void func_0208328c(s32 x);
 extern s32 Unit_UsesDelayedMovementTransitionEffect(void *p);
@@ -43,59 +43,59 @@ extern void EfxPool_StartSequenceThunk(s32 a, s32 b);
 extern s32 Efx_IsHandleSequenceActive(s32 a, s32 b);
 extern s32 UnitActor_GetDirection(u8 *b);
 
-s32 UnitActor_StepMovementCommands(u8 *a, u8 *b)
+s32 UnitActor_StepMovementCommands(u8 *actorManager, u8 *actor)
 {
-    E *cmd;
+    UnitActorMovementCommand *cmd;
     struct {
-        u8 l10;
+        u8 unitSlotIndexPlusOne;
         u8 pad10[3];
-        u32 l14[3];
+        u32 interpolatedStepPositionFx8[3];
         s32 l20;
         s32 l24;
         s32 l28;
         s32 l2c;
         s32 l30;
         s32 l34;
-        float l38[3];
+        float curvePositionXYZF32[3];
         s32 pad44;
-        float f48;
+        float arcDestinationWorldXF32;
         s32 pad4c;
-        float f50;
+        float arcDestinationWorldZF32;
         s32 pad54;
-        u32 l58[3];
-        u32 l64[3];
-        u32 l70[3];
+        u32 arcDestinationTileInfo[3];
+        u32 interpolatedWalkPositionFx8[3];
+        u32 walkDestinationTileInfo[3];
     } L;
-    s32 again;
+    s32 repeatDispatchImmediately;
     s32 i, j, k, v;
     s32 n;
     u8 *p;
-    float fa, fb;
+    float arcControlBaseHeightF32, arcDestinationHeightF32;
     s32 flag;
 
-    cmd = (E *)(*(u8 **)(b + 0x88) + U16(0x80) * 4);
+    cmd = (UnitActorMovementCommand *)(*(u8 **)(actor + 0x88) + U16(0x80) * 4);
 top:
-    again = 0;
-    switch (cmd->b1) {
+    repeatDispatchImmediately = 0;
+    switch (cmd->opcode) {
     case 0:
     case 0x20:
         if (S16(0x84) == 0) {
-            if (UnitActor_SwitchAnimation(a, b, 1, cmd->b0, 0, 0, 0) == 0) return 0;
-            UnitActor_SetAnimationPaused(b, 1);
+            if (UnitActor_SwitchAnimation(actorManager, actor, 1, cmd->direction, 0, 0, 0) == 0) return 0;
+            UnitActor_SetAnimationPaused(actor, 1);
             if (U16(0xda) & 4) Sound_PlayBattleEffect(0x2f);
             S32(0x8c) = S16(0x30) << 8;
             S32(0x90) = S16(0x32) << 8;
             S32(0x94) = S16(0x34) << 8;
-            Map_GetTileInfo(L.l70, cmd->b2, cmd->b3);
-            p = Unit_GetBattleSlotProperty(*(u8 **)(b + 0xc), 0x45);
-            i = cmd->b2 * 32 + 16;
-            j = cmd->b3 * 32 + 16;
+            Map_GetTileInfo(L.walkDestinationTileInfo, cmd->destinationTileX, cmd->destinationTileY);
+            p = Unit_GetBattleSlotProperty(*(u8 **)(actor + 0xc), 0x45);
+            i = cmd->destinationTileX * 32 + 16;
+            j = cmd->destinationTileY * 32 + 16;
             S32(0x98) = i << 8;
-            v = Map_GetTileHeightForMovementProfile(p, L.l70);
+            v = Map_GetTileHeightForMovementProfile(p, L.walkDestinationTileInfo);
             S32(0x9c) = v << 8;
             S32(0xa0) = j << 8;
         }
-        if (cmd->b1 == 0x20) {
+        if (cmd->opcode == 0x20) {
             v = S16(0x82) >> 1;
             if (v <= 0) v = 0;
             S16(0x84) = S16(0x84) + v;
@@ -103,16 +103,16 @@ top:
             S16(0x84) = S16(0x84) + S16(0x82);
         }
         if (S16(0x84) >= 0x20) S16(0x84) = 0x20;
-        p = Unit_GetBattleSlotProperty(*(u8 **)(b + 0xc), 0x45);
-        Math_LerpVec3Fx8(L.l64, b + 0x8c, b + 0x98, S16(0x84) << 3);
-        S16(0x30) = (s32)L.l64[0] >> 8;
-        if (p[1] == 4) v = (s32)L.l64[1] >> 8;
+        p = Unit_GetBattleSlotProperty(*(u8 **)(actor + 0xc), 0x45);
+        Math_LerpVec3Fx8(L.interpolatedWalkPositionFx8, actor + 0x8c, actor + 0x98, S16(0x84) << 3);
+        S16(0x30) = (s32)L.interpolatedWalkPositionFx8[0] >> 8;
+        if (p[1] == 4) v = (s32)L.interpolatedWalkPositionFx8[1] >> 8;
         else v = Map_GetMovementSurfaceHeight(S16(0x30), S16(0x34), p);
         S16(0x32) = v;
-        S16(0x34) = (s32)L.l64[2] >> 8;
+        S16(0x34) = (s32)L.interpolatedWalkPositionFx8[2] >> 8;
         v = S16(0x84) >> 4;
         if (U8(0x86) & 1) v += 2;
-        SpriteAnim_SetFrame(*(u8 **)(*(u8 **)(b + 0x74) + 0x10), v & 3);
+        SpriteAnim_SetFrame(*(u8 **)(*(u8 **)(actor + 0x74) + 0x10), v & 3);
         if (S16(0x84) >= 0x20) U8(0x87) = 0xff;
         break;
     case 1:
@@ -120,59 +120,59 @@ top:
     case 4:
         switch (U8(0x87)) {
         case 0:
-            if (cmd->b1 != 2) {
-                if (UnitActor_SwitchAnimation(a, b, 3, cmd->b0, again, again, again) == 0) return 0;
+            if (cmd->opcode != 2) {
+                if (UnitActor_SwitchAnimation(actorManager, actor, 3, cmd->direction, repeatDispatchImmediately, repeatDispatchImmediately, repeatDispatchImmediately) == 0) return 0;
                 U8(0x87) = 1;
                 S32(0x8c) = 6;
                 break;
             }
-            if (UnitActor_SwitchAnimation(a, b, 1, cmd->b0, again, again, again) == 0) return 0;
+            if (UnitActor_SwitchAnimation(actorManager, actor, 1, cmd->direction, repeatDispatchImmediately, repeatDispatchImmediately, repeatDispatchImmediately) == 0) return 0;
             S32(0x8c) = 0;
-            if (U8(0x86) & 1) SpriteAnim_SetFrame(*(u8 **)(*(u8 **)(b + 0x74) + 0x10), 3);
-            else SpriteAnim_SetFrame(*(u8 **)(*(u8 **)(b + 0x74) + 0x10), 1);
+            if (U8(0x86) & 1) SpriteAnim_SetFrame(*(u8 **)(*(u8 **)(actor + 0x74) + 0x10), 3);
+            else SpriteAnim_SetFrame(*(u8 **)(*(u8 **)(actor + 0x74) + 0x10), 1);
             /* fallthrough */
         case 1:
             if (S32(0x8c) > 0) {
                 S32(0x8c) = S32(0x8c) - 1;
                 break;
             }
-            if (cmd->b1 != 2) {
-                if (UnitActor_SwitchAnimation(a, b, 2, cmd->b0, 0, 0, 0) == 0) return 0;
+            if (cmd->opcode != 2) {
+                if (UnitActor_SwitchAnimation(actorManager, actor, 2, cmd->direction, 0, 0, 0) == 0) return 0;
             }
             U8(0x87) = 2;
-            Map_GetTileInfo(L.l58, cmd->b2, cmd->b3);
-            v = Map_GetTileHeightForMovementProfile(Unit_GetBattleSlotProperty(*(u8 **)(b + 0xc), 0x45), L.l58);
-            fa = _ffltu(v);
+            Map_GetTileInfo(L.arcDestinationTileInfo, cmd->destinationTileX, cmd->destinationTileY);
+            v = Map_GetTileHeightForMovementProfile(Unit_GetBattleSlotProperty(*(u8 **)(actor + 0xc), 0x45), L.arcDestinationTileInfo);
+            arcControlBaseHeightF32 = _ffltu(v);
             FL(0x9c) = 1.0f;
             FL(0xac) = 1.0f;
-            fb = fa;
+            arcDestinationHeightF32 = arcControlBaseHeightF32;
             FL(0xbc) = 1.0f;
             FL(0x90) = (float)S16(0x30);
             FL(0x94) = (float)S16(0x32);
             FL(0x98) = (float)S16(0x34);
-            L.f48 = (float)(cmd->b2 * 32 + 16);
-            L.f50 = (float)(cmd->b3 * 32 + 16);
-            FL(0xa0) = FL(0x90) + (L.f48 - FL(0x90)) / 2.0f;
-            FL(0xa8) = FL(0x98) + (L.f50 - FL(0x98)) / 2.0f;
-            if (FL(0x94) > fa) fa = FL(0x94);
-            if (U8(0x86) & 2) FL(0xa4) = fa;
-            else FL(0xa4) = 16.0f + fa;
-            FL(0xb0) = (float)(cmd->b2 * 32 + 16);
-            FL(0xb8) = (float)(cmd->b3 * 32 + 16);
-            FL(0xb4) = fb;
+            L.arcDestinationWorldXF32 = (float)(cmd->destinationTileX * 32 + 16);
+            L.arcDestinationWorldZF32 = (float)(cmd->destinationTileY * 32 + 16);
+            FL(0xa0) = FL(0x90) + (L.arcDestinationWorldXF32 - FL(0x90)) / 2.0f;
+            FL(0xa8) = FL(0x98) + (L.arcDestinationWorldZF32 - FL(0x98)) / 2.0f;
+            if (FL(0x94) > arcControlBaseHeightF32) arcControlBaseHeightF32 = FL(0x94);
+            if (U8(0x86) & 2) FL(0xa4) = arcControlBaseHeightF32;
+            else FL(0xa4) = 16.0f + arcControlBaseHeightF32;
+            FL(0xb0) = (float)(cmd->destinationTileX * 32 + 16);
+            FL(0xb8) = (float)(cmd->destinationTileY * 32 + 16);
+            FL(0xb4) = arcDestinationHeightF32;
             {
-                float (*q2)[4];
-                float (*q1)[4];
-                float (*q0)[4];
+                float (*controlPointZView)[4];
+                float (*controlPointHeightView)[4];
+                float (*controlPointXView)[4];
                 v = 0;
                 goto lc;
             lb:
-                q0 = (float (*)[4])(b + 0x90);
-                q1 = (float (*)[4])(b + 0x94);
-                q2 = (float (*)[4])(b + 0x98);
-                q0[v][0] = q0[v][0] / 100.0f;
-                q1[v][0] = q1[v][0] / 100.0f;
-                q2[v][0] = q2[v][0] / 100.0f;
+                controlPointXView = (float (*)[4])(actor + 0x90);
+                controlPointHeightView = (float (*)[4])(actor + 0x94);
+                controlPointZView = (float (*)[4])(actor + 0x98);
+                controlPointXView[v][0] = controlPointXView[v][0] / 100.0f;
+                controlPointHeightView[v][0] = controlPointHeightView[v][0] / 100.0f;
+                controlPointZView[v][0] = controlPointZView[v][0] / 100.0f;
                 v++;
             lc:
                 if (v < 3) goto lb;
@@ -182,22 +182,22 @@ top:
         case 2:
             S16(0x84) = S16(0x84) + S16(0x82);
             if (S16(0x84) >= 0x20) S16(0x84) = 0x20;
-            Curve_EvaluatePointF32(L.l38, b + 0x90, 3, _ffltu(S16(0x84) * 3) / 32.0f);
-            S16(0x30) = (s32)(100.0f * L.l38[0]);
-            S16(0x32) = (s32)(100.0f * L.l38[1]);
-            S16(0x34) = (s32)(100.0f * L.l38[2]);
+            Curve_EvaluatePointF32(L.curvePositionXYZF32, actor + 0x90, 3, _ffltu(S16(0x84) * 3) / 32.0f);
+            S16(0x30) = (s32)(100.0f * L.curvePositionXYZF32[0]);
+            S16(0x32) = (s32)(100.0f * L.curvePositionXYZF32[1]);
+            S16(0x34) = (s32)(100.0f * L.curvePositionXYZF32[2]);
             if (S16(0x84) >= 0x20) {
-                if (cmd->b1 != 2) {
+                if (cmd->opcode != 2) {
                     U8(0x87) = 3;
                 } else {
                     U8(0x87) = 4;
                     S32(0x8c) = 0;
-                    again = 1;
+                    repeatDispatchImmediately = 1;
                 }
             }
             break;
         case 3:
-            if (UnitActor_SwitchAnimation(a, b, 3, cmd->b0, again, again, again) == 0) return 0;
+            if (UnitActor_SwitchAnimation(actorManager, actor, 3, cmd->direction, repeatDispatchImmediately, repeatDispatchImmediately, repeatDispatchImmediately) == 0) return 0;
             S32(0x8c) = 6;
             U8(0x87) = 4;
             break;
@@ -210,8 +210,8 @@ top:
     case 0x10:
         switch (U8(0x87)) {
         case 0:
-            if (UnitActor_SwitchAnimation(a, b, 3, cmd->b0, 0, 0, 0) == 0) return 0;
-            UnitActor_PreloadAnimation(a, b, 5, 0);
+            if (UnitActor_SwitchAnimation(actorManager, actor, 3, cmd->direction, 0, 0, 0) == 0) return 0;
+            UnitActor_PreloadAnimation(actorManager, actor, 5, 0);
             U8(0x87) = 1;
             U8(0x94) = 8;
             return 0;
@@ -221,9 +221,9 @@ top:
                 U8(0x94) = U8(0x94) - 1;
                 return 0;
             }
-            if (UnitActor_SwitchAnimation(a, b, 5, cmd->b0, 0, 0, 0) == 0) return 0;
-            UnitActor_SetAnimationLooping(b, 1);
-            UnitActor_SetAnimationPaused(b, 0);
+            if (UnitActor_SwitchAnimation(actorManager, actor, 5, cmd->direction, 0, 0, 0) == 0) return 0;
+            UnitActor_SetAnimationLooping(actor, 1);
+            UnitActor_SetAnimationPaused(actor, 0);
             U8(0x87) = 2;
             S32(0x8c) = S16(0x32) << 12;
             S32(0x90) = 0x3000;
@@ -262,12 +262,12 @@ top:
         kb:
             j++;
         kc:
-            if (cmd[j].b1 != 0xff) goto kb;
+            if (cmd[j].opcode != 0xff) goto kb;
             do {
                 j--;
                 L.l20 = (j * 32 + 16) << 12;
                 flag = 0;
-                L.l24 = UnitActor_CalculateMovementClearanceHeight(a, cmd[j].b2, cmd[j].b3, b) << 12;
+                L.l24 = UnitActor_CalculateMovementClearanceHeight(actorManager, cmd[j].destinationTileX, cmd[j].destinationTileY, actor) << 12;
                 VEC_Subtract(&L.l20, &L.l2c, &L.l20);
                 L.l20 = FX_DivS32(L.l20, j);
                 v = FX_DivS32(L.l24, j);
@@ -275,7 +275,7 @@ top:
                 k = flag;
                 for (;;) {
                     VEC_Add(&L.l2c, &L.l20, &L.l2c);
-                    i = UnitActor_CalculateMovementClearanceHeight(a, cmd[k].b2, cmd[k].b3, b);
+                    i = UnitActor_CalculateMovementClearanceHeight(actorManager, cmd[k].destinationTileX, cmd[k].destinationTileY, actor);
                     if (v < (i << 12)) {
                         flag = 0;
                         v = i << 12;
@@ -290,10 +290,10 @@ top:
             i = v >> 12;
             if (S16(0x32) < i) {
                 U8(0x87) = 5;
-                if (UnitActor_SwitchAnimation(a, b, 5, cmd->b0, 0, 0, 0) == 0) return 0;
-                UnitActor_SetAnimationPaused(b, 0);
+                if (UnitActor_SwitchAnimation(actorManager, actor, 5, cmd->direction, 0, 0, 0) == 0) return 0;
+                UnitActor_SetAnimationPaused(actor, 0);
                 S16(0x84) = S16(0x84) + 1;
-                MI_CpuFill8(b + 0x8c, 0, 0x14);
+                MI_CpuFill8(actor + 0x8c, 0, 0x14);
                 S32(0x8c) = S16(0x32) << 12;
                 S32(0x90) = i << 12;
                 Sound_PlayBattleEffect(0x32);
@@ -311,13 +311,13 @@ top:
         switch (U8(0x87)) {
         case 4:
             if (S32(0x98) == 0) {
-                if (UnitActor_SwitchAnimation(a, b, 5, cmd->b0, 0, 0, 0) == 0) return 0;
-                UnitActor_SetAnimationPaused(b, 1);
+                if (UnitActor_SwitchAnimation(actorManager, actor, 5, cmd->direction, 0, 0, 0) == 0) return 0;
+                UnitActor_SetAnimationPaused(actor, 1);
                 S32(0x9c) = S16(0x30) << 8;
                 S32(0xa0) = S16(0x32) << 8;
                 S32(0xa4) = S16(0x34) << 8;
-                i = cmd->b2 * 32 + 16;
-                j = cmd->b3 * 32 + 16;
+                i = cmd->destinationTileX * 32 + 16;
+                j = cmd->destinationTileY * 32 + 16;
                 S32(0xa8) = i << 8;
                 S32(0xac) = S32(0xa0);
                 S32(0xb0) = j << 8;
@@ -327,31 +327,31 @@ top:
             S32(0x8c) = S32(0x8c) + S32(0x90);
             S32(0x98) = S32(0x98) + S16(0x82);
             if (S32(0x98) >= 0x20) S32(0x98) = 0x20;
-            Math_LerpVec3Fx8(L.l14, b + 0x9c, b + 0xa8, S32(0x98) << 3);
-            S16(0x30) = (s32)L.l14[0] >> 8;
-            j = L.l14[1];
-            S16(0x34) = (s32)L.l14[2] >> 8;
+            Math_LerpVec3Fx8(L.interpolatedStepPositionFx8, actor + 0x9c, actor + 0xa8, S32(0x98) << 3);
+            S16(0x30) = (s32)L.interpolatedStepPositionFx8[0] >> 8;
+            j = L.interpolatedStepPositionFx8[1];
+            S16(0x34) = (s32)L.interpolatedStepPositionFx8[2] >> 8;
             v = S32(0x8c) >> 12;
             i = (s32)(j << 8) >> 16;
             if (v < i) v = i;
             S16(0x32) = v;
             v = S32(0x98) >> 4;
             if (U8(0x86) & 1) v += 2;
-            SpriteAnim_SetFrame(*(u8 **)(*(u8 **)(b + 0x74) + 0x10), v & 3);
+            SpriteAnim_SetFrame(*(u8 **)(*(u8 **)(actor + 0x74) + 0x10), v & 3);
             if (S32(0x98) >= 0x20) {
                 S32(0x98) = 0;
                 S16(0x96) = S16(0x96) + 1;
                 if (S16(0x96) >= S16(0x94)) {
-                    if (cmd->b1 != 0x12) {
+                    if (cmd->opcode != 0x12) {
                         U8(0x87) = 0xff;
                     } else {
                         U8(0x87) = 6;
-                        UnitActor_SetAnimationLooping(b, 1);
-                        UnitActor_SetAnimationPaused(b, 0);
-                        MI_CpuFill8(b + 0x8c, 0, 0x14);
+                        UnitActor_SetAnimationLooping(actor, 1);
+                        UnitActor_SetAnimationPaused(actor, 0);
+                        MI_CpuFill8(actor + 0x8c, 0, 0x14);
                         Sound_PlayBattleEffect(0x32);
                         S32(0x8c) = S16(0x32) << 12;
-                        v = Unit_GetMovementTileHeight(UnitActor_GetUnit(b), cmd->b2, cmd->b3);
+                        v = Unit_GetMovementTileHeight(UnitActor_GetUnit(actor), cmd->destinationTileX, cmd->destinationTileY);
                         S32(0x90) = (v << 12) + 0x18000;
                         if (S32(0x90) >= S32(0x8c)) S32(0x94) = 0x100;
                     }
@@ -382,14 +382,14 @@ top:
                 S16(0x84) = 0;
                 break;
             }
-            if (UnitActor_SwitchAnimation(a, b, 2, cmd->b0, 0, 0, 0) == 0) return 0;
+            if (UnitActor_SwitchAnimation(actorManager, actor, 2, cmd->direction, 0, 0, 0) == 0) return 0;
             U8(0x87) = 7;
             Sound_PlayBattleEffect(0x31);
             break;
         case 7:
             i = S32(0x90);
             j = i >> 12;
-            v = Unit_GetMovementTileHeight(UnitActor_GetUnit(b), cmd->b2, cmd->b3);
+            v = Unit_GetMovementTileHeight(UnitActor_GetUnit(actor), cmd->destinationTileX, cmd->destinationTileY);
             S16(0x32) = j;
             if (v < (i >> 12)) {
                 S32(0x90) = S32(0x90) + S32(0x98);
@@ -397,7 +397,7 @@ top:
                 break;
             }
             S16(0x32) = v;
-            if (UnitActor_SwitchAnimation(a, b, 3, cmd->b0, 0, 0, 0) == 0) return 0;
+            if (UnitActor_SwitchAnimation(actorManager, actor, 3, cmd->direction, 0, 0, 0) == 0) return 0;
             U8(0x87) = 8;
             S32(0x9c) = 8;
             break;
@@ -409,19 +409,19 @@ top:
         break;
     case 0x30:
         if (U8(0x87) == 0) {
-            MI_CpuFill8(b + 0x8c, again, 8);
+            MI_CpuFill8(actor + 0x8c, repeatDispatchImmediately, 8);
             func_0208328c(1);
-            if (Unit_UsesDelayedMovementTransitionEffect(UnitActor_GetUnit(b)) != 0) S32(0x8c) = Efx_RequestDelayedUnitTransitionResource();
+            if (Unit_UsesDelayedMovementTransitionEffect(UnitActor_GetUnit(actor)) != 0) S32(0x8c) = Efx_RequestDelayedUnitTransitionResource();
             else S32(0x8c) = Efx_RequestUnitTransitionResource();
             U8(0x87) = U8(0x87) + 1;
         } else if (U8(0x87) == 1) {
             if (U8(0x90) != 0) break;
             if (Efx_IsHandleReadyOrAbsent(S32(0x8c)) == 0) break;
             U8(0x90) = 1;
-            L.l10 = Unit_GetProperty(UnitActor_GetUnit(b), 2);
+            L.unitSlotIndexPlusOne = Unit_GetProperty(UnitActor_GetUnit(actor), 2);
             U8(0x87) = U8(0x87) + 1;
-            EfxPool_CreateInstanceWithInitialData(S32(0x8c), &L.l10, 1);
-            if (Unit_UsesDelayedMovementTransitionEffect(UnitActor_GetUnit(b)) != 0) {
+            EfxPool_CreateInstanceWithInitialData(S32(0x8c), &L.unitSlotIndexPlusOne, 1);
+            if (Unit_UsesDelayedMovementTransitionEffect(UnitActor_GetUnit(actor)) != 0) {
                 U8(0x93) = 0x32;
                 break;
             }
@@ -445,10 +445,10 @@ top:
         break;
     case 0x31:
         if (U8(0x87) == 0) {
-            Unit_GetProperty(UnitActor_GetUnit(b), 2);
-            S16(0x30) = cmd->b2 * 32 + 16;
-            S16(0x34) = cmd->b3 * 32 + 16;
-            S16(0x32) = Unit_GetMovementTileHeight(UnitActor_GetUnit(b), cmd->b2, cmd->b3);
+            Unit_GetProperty(UnitActor_GetUnit(actor), 2);
+            S16(0x30) = cmd->destinationTileX * 32 + 16;
+            S16(0x34) = cmd->destinationTileY * 32 + 16;
+            S16(0x32) = Unit_GetMovementTileHeight(UnitActor_GetUnit(actor), cmd->destinationTileX, cmd->destinationTileY);
             if (U8(0x93) < 2) {
                 U8(0x93) = U8(0x93) + 1;
                 break;
@@ -462,7 +462,7 @@ top:
         }
         break;
     case 0x32:
-        again = 1;
+        repeatDispatchImmediately = 1;
         U16(0x80) = U16(0x80) + 1;
         cmd++;
         break;
@@ -470,21 +470,21 @@ top:
     case 0x51:
         U8(0x87) = 0xff;
         S16(0x84) = 0;
-        again = 1;
+        repeatDispatchImmediately = 1;
         U16(0x80) = U16(0x80) + 1;
         U8(0x87) = 0;
-        cmd = (E *)(*(u8 **)(b + 0x88) + U16(0x80) * 4);
+        cmd = (UnitActorMovementCommand *)(*(u8 **)(actor + 0x88) + U16(0x80) * 4);
         break;
     case 0xff:
         if (S16(0x84) == 0) {
-            v = UnitActor_GetDirection(b);
-            if (UnitActor_SwitchAnimation(a, b, 1, v, 0, 0, 0) == 0) return 0;
-            UnitActor_SetAnimationPaused(b, 1);
+            v = UnitActor_GetDirection(actor);
+            if (UnitActor_SwitchAnimation(actorManager, actor, 1, v, 0, 0, 0) == 0) return 0;
+            UnitActor_SetAnimationPaused(actor, 1);
             S16(0x84) = S16(0x84) + 1;
         }
         return 1;
     }
-    if (again != 0) goto top;
+    if (repeatDispatchImmediately != 0) goto top;
     if (U8(0x87) >= 0xff) {
         U8(0x86) = U8(0x86) ^ 1;
         S16(0x84) = 0;

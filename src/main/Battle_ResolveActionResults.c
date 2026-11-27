@@ -83,7 +83,7 @@ extern s32 func_020621f8(u32);
 extern s32 Unit_TestFlagSafe(u32, s32);
 extern s32 Battle_CheckReactionAbilityFromUnitFlags(u32, u32, u32, u32, s8, s8, u16, u16 *);
 extern s32 func_020763e4(Rs *, s32);
-extern s32 func_02076354(Rs *, s32);
+extern s32 BattleResult_HasUnitSelfEffectFollowupRequest(Rs *, s32);
 extern s32 func_0207631c(Rs *, s32);
 extern s32 BattleResult_HasFadeOutRequest(Rs *, s32);
 extern s32 BattleResult_HasDropQueryOverride(Rs *, s32);
@@ -510,7 +510,7 @@ b780e8:
         }
     }
 l78690:
-    if (func_02076354(effectResults, r7) != 0) s70 = 1;
+    if (BattleResult_HasUnitSelfEffectFollowupRequest(effectResults, r7) != 0) s70 = 1;
     if (func_0207631c(effectResults, r7) != 0) s6c = 1;
     if (BattleResult_HasFadeOutRequest(effectResults, r7) != 0) fadeOutRequested = 1;
     dropQueryOverrideRequested |= BattleResult_HasDropQueryOverride(effectResults, r7);
@@ -640,7 +640,7 @@ l78744:
         preEffectReactionEligible = Battle_CheckReactionAbilityFromUnitFlags(actionResultNode->actingUnit, r6, sourceTileX, sourceTileY, secondaryTargetTileX, secondaryTargetTileY, abilityId, &q.preEffectReactionAbilityId);
         r7 = Battle_CalculateAbilityEffectResults(effectResults, &secondaryWeaponCalculationInputs);
         sa4 |= func_020763e4(effectResults, r7);
-        if (func_02076354(effectResults, r7) != 0) s70 = 1;
+        if (BattleResult_HasUnitSelfEffectFollowupRequest(effectResults, r7) != 0) s70 = 1;
         if (func_0207631c(effectResults, r7) != 0) s6c = 1;
         if (BattleResult_HasFadeOutRequest(effectResults, r7) != 0) fadeOutRequested = 1;
         if (BattleResult_HasTileDisplacementRequest(effectResults, r7) != 0) {
@@ -791,7 +791,7 @@ l7926c:
             unitResultNode->u.el[0].weaponId = Unit_GetNthWeapon(actionResultNode->actingUnit, 0);
             BattleResult_BuildUnitPresentation(g, unitResultNode->u.el, effectResults, r7, resultAnimationId, emptyResultAnimationId, 0, 0, 0, actionResultNode->actingUnit, 0, 0, 0, p8, 1);
             s70 = 0;
-            if (func_02076354(effectResults, r7) != 0) s70 = 1;
+            if (BattleResult_HasUnitSelfEffectFollowupRequest(effectResults, r7) != 0) s70 = 1;
             if (func_0207631c(effectResults, r7) != 0) s6c = 1;
             if (BattleResult_HasTileDisplacementRequest(effectResults, r7) != 0) {
                 Dir_GetDelta(actionResultNode->facingDirection, &q.reverseDirectionX, &q.reverseDirectionY);

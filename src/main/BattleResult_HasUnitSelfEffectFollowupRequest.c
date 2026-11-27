@@ -1,7 +1,7 @@
 #include "types.h"
 #pragma opt_strength_reduction off
 typedef struct { u32 pad[10]; u32 lo : 6; u32 f : 1; } E;
-s32 func_02076354(E *o, s32 n)
+s32 BattleResult_HasUnitSelfEffectFollowupRequest(E *o, s32 n)
 {
     s32 i = 0;
     goto cond;
