@@ -24,7 +24,7 @@ src/ov012/CharaMake_ResetChoiceListPosition.c:
     complete
     .text       start:0x02133610 end:0x02133638
 
-src/ov012/func_ov012_02132fc0.c:
+src/ov012/Setup_StepPostInitialEventScene.c:
     complete
     .text       start:0x02132fc0 end:0x021331e0
 

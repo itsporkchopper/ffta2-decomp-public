@@ -6682,7 +6682,7 @@ gScriptBuiltinFadeOutAndRemoveUnitArgumentFormat kind:data(any) addr:0x0211c598
 gScriptBuiltinHasUnitActorArgumentFormat kind:data(any) addr:0x0211c5a0
 gScriptBuiltinSelectUnitWindowArgumentFormat kind:data(any) addr:0x0211c5a4
 gScriptBuiltinRequestUnitStripSelectionArgumentFormat kind:data(any) addr:0x0211c5a8
-data_0211c5ac kind:data(any) addr:0x0211c5ac
+gScriptBuiltinHasRecordedNonzeroBattleScriptReturnArgumentFormat kind:data(any) addr:0x0211c5ac
 gScriptBuiltinTryGetEntryPlacementTileArgumentFormat kind:data(any) addr:0x0211c5b0
 gScriptBuiltinSetTileHighlightCodeArgumentFormat kind:data(any) addr:0x0211c5b8
 gScriptBuiltinRunDismissibleMessagePromptArgumentFormat kind:data(any) addr:0x0211c5c0

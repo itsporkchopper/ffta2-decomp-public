@@ -1,4 +1,4 @@
-func_ov012_02132fc0 kind:function(arm,size=0x220) addr:0x02132fc0
+Setup_StepPostInitialEventScene kind:function(arm,size=0x220) addr:0x02132fc0
 CharaMake_GetOrCreateState kind:function(arm,size=0xb4) addr:0x021331e0
 CharaMake_ReleaseState kind:function(arm,size=0x48) addr:0x02133294
 CharaMake_CreateWindows kind:function(arm,size=0x150) addr:0x021332dc
