@@ -1,6 +1,6 @@
 #include "types.h"
-extern s32 data_02131100;
-extern struct { u16 h; u16 p; } data_02131130[];
+extern s32 gBattleMenuCurrentTextRequestEnabled;
+extern struct { u16 h; u16 p; } gBattleMenuFirstRememberedChoiceValue[];
 extern struct { u8 b; u8 p[3]; } data_02131132[];
 extern u32 Msg_GetString(u32 a, s32 b, s32 c);
 extern void Unit_GetTilePosition(u32 a, u8 *b, u8 *c);
@@ -49,7 +49,7 @@ s32 BattleMenu_BuildRootChoiceEntries(S *self, A *a, u8 *b)
     u8 pr0 = 0;
     s32 n = 0;
     s32 r6 = 0;
-    data_02131100 = 0;
+    gBattleMenuCurrentTextRequestEnabled = 0;
     if (self->f80 != 0) {
         s32 r;
         s32 v;
@@ -99,8 +99,8 @@ s32 BattleMenu_BuildRootChoiceEntries(S *self, A *a, u8 *b)
     a->f0 = (n + 3) == 4;
     a->f20 = 2;
     a->f1a = n + 3;
-    if (data_02131130[self->id].h == 0) {
-        data_02131130[self->id].h = 2;
+    if (gBattleMenuFirstRememberedChoiceValue[self->id].h == 0) {
+        gBattleMenuFirstRememberedChoiceValue[self->id].h = 2;
         data_02131132[self->id].b = 0;
     }
     k = 0;
@@ -108,7 +108,7 @@ s32 BattleMenu_BuildRootChoiceEntries(S *self, A *a, u8 *b)
 body:
     if (n + 3 == 4 && k == 0) goto next;
     if (BitArray_Test((u8 *)self + 0x3c4 + 0x400, k) != 0) goto next;
-    data_02131130[self->id].h = *(u16 *)(b + k * 2 + 0x408);
+    gBattleMenuFirstRememberedChoiceValue[self->id].h = *(u16 *)(b + k * 2 + 0x408);
     data_02131132[self->id].b = 0;
     goto done;
 next:

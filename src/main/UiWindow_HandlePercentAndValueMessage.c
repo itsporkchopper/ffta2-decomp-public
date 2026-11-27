@@ -28,7 +28,7 @@ typedef struct Gl {
 } Gl;
 
 extern Gl gUiWindows;
-extern void *data_0212f28c;
+extern void *gUiWindowSharedStatusLayoutResource;
 extern Tbl gUiWindowPercentAndValueTransitions;
 
 extern Rec *UiElements_BuildFromLayout(void *p, void *g, s32 n, Obj *o);
@@ -47,7 +47,7 @@ s32 UiWindow_HandlePercentAndValueMessage(Obj *self, s32 *msg)
 
     switch (*msg) {
     case 1:
-        g = data_0212f28c;
+        g = gUiWindowSharedStatusLayoutResource;
         if (self == 0) {
             r = 0;
         } else {

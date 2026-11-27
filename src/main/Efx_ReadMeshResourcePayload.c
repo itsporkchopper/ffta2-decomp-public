@@ -8,17 +8,17 @@ typedef struct {
     u32 f170, f174, f178, f17c, f180, f184, f188;
     s32 a : 1; s32 b : 1; s32 c : 1; s32 d : 1;
 } Out;
-extern void func_02034d14(Out *);
+extern void Efx_ClearMeshResourcePayload(Out *);
 extern void MI_CpuCopy8(void *, void *, u32);
 extern void *Mem_AllocByCategory(u32, u32);
 extern s32 func_02036aac(s32, s32, s32);
-u8 *func_02034e48(Out *o, u8 *in) {
+u8 *Efx_ReadMeshResourcePayload(Out *o, u8 *in) {
     u8 *p;
     u32 n;
     s32 i;
     s32 f;
 
-    func_02034d14(o);
+    Efx_ClearMeshResourcePayload(o);
     p = in;
     f = p[0];
     o->a = f & 1;

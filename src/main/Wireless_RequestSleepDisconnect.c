@@ -1,6 +1,6 @@
 #include "types.h"
-extern s8 data_02129a68[];
+extern s8 gWirelessOverlayStatusBytes[];
 void Wireless_RequestSleepDisconnect(void)
 {
-    if (data_02129a68[4] == 0) data_02129a68[4] = 1;
+    if (gWirelessOverlayStatusBytes[4] == 0) gWirelessOverlayStatusBytes[4] = 1;
 }

@@ -34,7 +34,7 @@ extern TaskDataAccess *Task_Create(s32, void *, s32, s32);
 extern void UnitActor_RunAnimationSwitchFadeTask(void);
 extern void UnitActor_ApplyPaletteWhiteTint(ActorAnimationSwitchAccess *, s32);
 extern u8 UnitActor_GetDirection(ActorAnimationSwitchAccess *);
-extern void func_02063fd0(ActorAnimationSwitchAccess *, s32);
+extern void UnitActor_SetTextureUploadOnReuseSuppressed(ActorAnimationSwitchAccess *, s32);
 extern s32 UnitActor_SwitchAnimation(void *, ActorAnimationSwitchAccess *, s32, u8, s32, s32, s32);
 extern void UnitActor_ApplyAnimationControlFlags(void *, ActorAnimationSwitchAccess *, s32);
 extern void UnitActor_PreparePaletteBuffer(void *, ActorAnimationSwitchAccess *);
@@ -77,7 +77,7 @@ void UnitActor_RunTintedAnimationSwitchTask(TaskYieldAccess *self)
         context->actor->actorFlags |= 0x100;
     }
     facing = UnitActor_GetDirection(context->actor);
-    func_02063fd0(context->actor, 0);
+    UnitActor_SetTextureUploadOnReuseSuppressed(context->actor, 0);
     context->actor->actorFlags &= ~0x400;
 w1:
     if (UnitActor_SwitchAnimation(context->manager, context->actor, 1, facing, 0, 1, 0) == 0) {

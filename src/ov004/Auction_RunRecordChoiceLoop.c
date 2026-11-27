@@ -6,8 +6,8 @@ typedef struct { u32 pad[3]; void (*fn)(int); } O;
 
 extern s8 data_021318a6;
 extern u16 data_02131cd4;
-extern int data_02131ccc;
-extern int data_02131cc8;
+extern int gAuctionTextToken27Value;
+extern int gAuctionTextToken28Value;
 
 extern int UiObj_Create(int, int, void *, int);
 extern void Pad_ClearPressed(void);
@@ -91,8 +91,8 @@ int Auction_RunRecordChoiceLoop(O *o)
         for (;;) {
             r10 = func_020e89b4(SaveData_GetByteVariable(0x16));
             q = gAuction.p;
-            data_02131ccc = *(s8 *)(q + 0x972) + 1;
-            data_02131cc8 = *(s8 *)(q + 0x973);
+            gAuctionTextToken27Value = *(s8 *)(q + 0x972) + 1;
+            gAuctionTextToken28Value = *(s8 *)(q + 0x973);
             data_02131cd4 = data_021318a6 + 0xfa0;
             hh = *(u16 *)(r5 + data_021318a6 * 2 + 0x2c);
             Text_SetPrimaryArgument(hh);

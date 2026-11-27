@@ -21,13 +21,13 @@ extern N *Efx_FindResourceNodeByKey(K *);
 extern u32 Efx_ReadResourcePayloadByKind(N *, u32);
 extern N *Mem_AllocByCategory(u32, u32);
 extern void func_02034c9c(N *, K *);
-extern u32 func_02034e48(N *, u32);
+extern u32 Efx_ReadMeshResourcePayload(N *, u32);
 extern void Efx_InitializeTextureResourceDescriptor(N *, K *);
 extern u32 Efx_ReadTextureResourcePayload(N *, u32);
 extern void Efx_InitializeSpriteResourceDescriptor(N *, K *);
 extern u32 Efx_ReadSpriteResourcePayload(N *, u32);
 extern void func_02037248(N *, K *);
-extern u32 func_020372e4(N *, u32);
+extern u32 Efx_ReadSpriteSequenceResourcePayload(N *, u32);
 extern void Color_InitializeTransferResourceDescriptor(N *, K *);
 extern u32 Color_ReadTransferResourcePayload(N *, u32);
 extern void Efx_InitializeOamSpriteResourceDescriptor(N *, K *);
@@ -51,7 +51,7 @@ u32 Efx_ReadOrCreateResourcePayload(u32 a0)
     case 0x54:
         n = Mem_AllocByCategory(0x190, 0);
         func_02034c9c(n, &k);
-        a = func_02034e48(n, a);
+        a = Efx_ReadMeshResourcePayload(n, a);
         break;
     case 0x52:
         n = Mem_AllocByCategory(0xc8, 0);
@@ -66,7 +66,7 @@ u32 Efx_ReadOrCreateResourcePayload(u32 a0)
     case 0x51:
         n = Mem_AllocByCategory(0x1c, 0);
         func_02037248(n, &k);
-        a = func_020372e4(n, a);
+        a = Efx_ReadSpriteSequenceResourcePayload(n, a);
         break;
     case 0x5b:
         n = Mem_AllocByCategory(0x24, 0);

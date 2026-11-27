@@ -18,7 +18,7 @@ typedef struct {
 } D510;
 extern D510 data_02130510;
 extern PP data_02130da0;
-extern u8 data_02130bdc[];
+extern u8 gMenuGraphicsStatusTextObjectId[];
 extern SL data_02130be7;
 extern u8 data_02130bbc[];
 extern s16 data_02130ef4[];
@@ -102,7 +102,7 @@ body:
         r4 = UnitActor_GetStatusIconIndex(stripEntry->f25, stripEntry->f0);
         if (i == 4) {
             if (stripEntry->f24 == 0) {
-                if (data_02130510.f6cc != -1) Obj_DestroyById(data_02130bdc);
+                if (data_02130510.f6cc != -1) Obj_DestroyById(gMenuGraphicsStatusTextObjectId);
                 goto L7398;
             }
             if ((stripEntry->f24 == 1 || r6 != 0) && r4 != -1) {
@@ -126,7 +126,7 @@ body:
             if (stripEntry->f24 == 1 || r6 != 0) {
                 if (data_02130510.f6d4 == stripEntry->f25 && data_02130510.f6cc != -1) goto L7398;
                 r4 = (u16)(stripEntry->f25 + 0x2ee0);
-                if (data_02130510.f6cc != -1) Obj_DestroyById(data_02130bdc);
+                if (data_02130510.f6cc != -1) Obj_DestroyById(gMenuGraphicsStatusTextObjectId);
                 MI_CpuFill8(&drawWorkspace.c, 0, 0x28);
                 drawWorkspace.c.f18 = 1;
                 drawWorkspace.c.f10 = 0;
@@ -137,7 +137,7 @@ body:
                 data_02130510.f6cc = Obj_CreateTileText(&drawWorkspace.c);
                 data_02130510.f6d4 = stripEntry->f25;
             } else if (stripEntry->f24 != 1) {
-                if (data_02130510.f6cc != -1) Obj_DestroyById(data_02130bdc);
+                if (data_02130510.f6cc != -1) Obj_DestroyById(gMenuGraphicsStatusTextObjectId);
             }
         } else {
             if (r6 != 0 && r4 != -1) {
@@ -321,7 +321,7 @@ cond:
 after:
     if (drawWorkspace.all != 0) {
         data_02130510.b9 = 1;
-        if (data_02130510.f6cc != -1) Obj_DestroyById(data_02130bdc);
+        if (data_02130510.f6cc != -1) Obj_DestroyById(gMenuGraphicsStatusTextObjectId);
         MenuGraphics_ResetStatusTextCache(0);
     } else {
         data_02130510.b9 = 0;

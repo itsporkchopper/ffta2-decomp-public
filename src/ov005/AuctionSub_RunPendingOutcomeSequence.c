@@ -7,7 +7,7 @@ typedef struct { u8 pad[8]; void *arg; } Task;
 typedef struct { u8 b0 : 1; u8 b1 : 1; u8 b2 : 1; u8 b3 : 1; u8 b4 : 1; u8 b5 : 1; u8 b6 : 1; u8 b7 : 1; } Bits;
 
 extern u8 *gAuctionSub;
-extern s8 data_021318a4;
+extern s8 gAuctionOutcomeSequencePending;
 extern u8 data_021318e0[];
 extern u8 *func_020e89a0(void);
 extern void AuctionSub_RebuildDetailDisplay(s32, s32, s32);
@@ -57,8 +57,8 @@ s32 AuctionSub_RunPendingOutcomeSequence(O *obj, s32 a1, u8 *p8, s32 k)
     u8 *p;
     Task *t;
 
-    if (data_021318a4 == 0) return 0;
-    data_021318a4 = 0;
+    if (gAuctionOutcomeSequencePending == 0) return 0;
+    gAuctionOutcomeSequencePending = 0;
     if (*(s32 *)(gAuctionSub + 0x15c) != 0) {
         *(s32 *)(gAuctionSub + 0x15c) = x10;
         AuctionSub_RebuildDetailDisplay(*(s32 *)(gAuctionSub + 0x15c), 1, x10);

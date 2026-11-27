@@ -1,9 +1,9 @@
 #include "types.h"
 
 extern s32 data_021299c4[];
-extern s32 data_021299bc[];
-extern u8 *data_021299b4[];
-extern u8 *data_021299ac[];
+extern s32 gTextInlineItemIconPaletteOffsets[];
+extern u8 *gTextInlineItemIconTextureBuffers[];
+extern u8 *gTextInlineItemIconPaletteBuffers[];
 extern struct { u32 pad0; u32 pad4; s32 f8; s32 state; u32 f10; } data_02129998;
 extern s32 ItemIcon_GetPaletteData(void);
 extern void ItemIcon_StartPaletteLoad(s32 a);
@@ -26,8 +26,8 @@ s32 Text_LoadInlineItemIcon(u32 a, s32 i)
         } else {
             data_02129998.f8 = 0;
         }
-        data_021299b4[i] = Mem_AllocSigned(3, 0x80);
-        data_02129998.f10 = ItemIcon_StartTextureRead((s32)data_021299b4[i], a);
+        gTextInlineItemIconTextureBuffers[i] = Mem_AllocSigned(3, 0x80);
+        data_02129998.f10 = ItemIcon_StartTextureRead((s32)gTextInlineItemIconTextureBuffers[i], a);
         data_02129998.state = 1;
         break;
     case 1:
@@ -37,22 +37,22 @@ s32 Text_LoadInlineItemIcon(u32 a, s32 i)
         break;
     case 2:
         data_021299c4[i] = Heap_AllocById(1, 0x80);
-        GraphicsTransfer_QueueBuffer(data_021299b4[i], data_021299c4[i], 0x80, 0);
-        data_021299ac[i] = Mem_AllocSigned(3, 0x20);
+        GraphicsTransfer_QueueBuffer(gTextInlineItemIconTextureBuffers[i], data_021299c4[i], 0x80, 0);
+        gTextInlineItemIconPaletteBuffers[i] = Mem_AllocSigned(3, 0x20);
         {
             s32 base = ItemIcon_GetPaletteData();
-            MI_CpuCopy8(base + ((data_02129998.f10 << 5) & ~1), data_021299ac[i], 0x20);
+            MI_CpuCopy8(base + ((data_02129998.f10 << 5) & ~1), gTextInlineItemIconPaletteBuffers[i], 0x20);
         }
         if (a == 0x27b) {
-            *(u16 *)(data_021299ac[i] + 4) = 0x318c;
+            *(u16 *)(gTextInlineItemIconPaletteBuffers[i] + 4) = 0x318c;
         }
-        data_021299bc[i] = Heap_AllocById(9, 0x20);
-        GraphicsTransfer_QueuePaletteBuffer(data_021299ac[i], data_021299bc[i], 0x20, 0);
+        gTextInlineItemIconPaletteOffsets[i] = Heap_AllocById(9, 0x20);
+        GraphicsTransfer_QueuePaletteBuffer(gTextInlineItemIconPaletteBuffers[i], gTextInlineItemIconPaletteOffsets[i], 0x20, 0);
         data_02129998.state = 3;
         break;
     case 3:
-        if (GraphicsTransferQueue_ContainsTransfer((s32)data_021299b4[i], data_021299c4[i]) == 0) {
-            if (GraphicsTransferQueue_ContainsTransfer((s32)data_021299ac[i], data_021299bc[i]) == 0) {
+        if (GraphicsTransferQueue_ContainsTransfer((s32)gTextInlineItemIconTextureBuffers[i], data_021299c4[i]) == 0) {
+            if (GraphicsTransferQueue_ContainsTransfer((s32)gTextInlineItemIconPaletteBuffers[i], gTextInlineItemIconPaletteOffsets[i]) == 0) {
                 data_02129998.state = 4;
             }
         }

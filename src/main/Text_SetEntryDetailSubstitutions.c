@@ -20,7 +20,7 @@ typedef struct {
     u8 f19;
     u8 f1a;
 } P;
-extern s32 data_02131b8c;
+extern s32 gTextEntryDetailSubstitutionValue;
 extern u16 data_02131bb2;
 extern s32 data_02131bac;
 extern u16 data_02131bb0;
@@ -38,7 +38,7 @@ void Text_SetEntryDetailSubstitutions(P *p)
 {
     s32 a;
     s32 b;
-    if (p->f4 != -1) data_02131b8c = p->f4;
+    if (p->f4 != -1) gTextEntryDetailSubstitutionValue = p->f4;
     if (p->f8 >= 1) {
         data_02131bb2 = p->fa + 0x2af8;
         a = p->fc;

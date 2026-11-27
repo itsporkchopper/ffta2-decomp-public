@@ -36,9 +36,9 @@ extern u32 Battle_GetContext(void);
 extern u32 Battle_CalculateAbilityEffectResults(void *buf, T *t);
 extern u32 BattleResult_CalculateOutcomeFlags(void *buf, u32 n, u32 f);
 extern s32 func_020c66d8(void *buf, u32 n);
-extern s32 func_02067138(u32 o);
+extern s32 Unit_HasRecordedZeroHitChance(u32 o);
 extern u16 BattleResult_CalculateAverageHitChance(void *buf, u32 n);
-extern void func_020c6374(A *a, Ent *e, u32 r);
+extern void Battle_ExcludeAiReflectedAbilityTarget(A *a, Ent *e, u32 r);
 extern void Battle_ApplyAiReactionAbilityFlags(A *a, Ent *e, u32 r, void *buf, u32 n);
 extern s32 func_02045748(u32 id);
 extern void Battle_AccumulateAiEvaluationMasks(Ent *e, void *buf, u32 n);
@@ -170,14 +170,14 @@ bnd:
     if (fx == 0) {
         en->f18 = en->f1c;
     } else {
-        en->f18 = BattleResult_CalculateOutcomeFlags(buf, r7, (func_02067138(o) != 0 && r9 != 0) ? 0 : 1);
+        en->f18 = BattleResult_CalculateOutcomeFlags(buf, r7, (Unit_HasRecordedZeroHitChance(o) != 0 && r9 != 0) ? 0 : 1);
     }
     en->f26 = BattleResult_CalculateAverageHitChance(buf, r7);
     if (en->f26 == 0) {
-        if (func_02067138(o) != 0) en->f20 |= 0x100;
+        if (Unit_HasRecordedZeroHitChance(o) != 0) en->f20 |= 0x100;
     }
     if (fx != 0 || r9 == 0) {
-        func_020c6374(a, en, r9);
+        Battle_ExcludeAiReflectedAbilityTarget(a, en, r9);
         Battle_ApplyAiReactionAbilityFlags(a, en, r9, buf, r7);
     }
     if (func_02045748(en->f24) == 0 && en->f18 == 0) en->f20 |= 0x100;

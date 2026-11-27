@@ -1,5 +1,5 @@
 #include "types.h"
-extern u32 data_0211d03c[];
+extern u32 gUiTextureLocalizedResourceNames[];
 extern s32 strcmp(u32, u32);
 u32 UiTexture_UsesLocalizedPath(u32 textureName) {
     s32 i;
@@ -9,7 +9,7 @@ u32 UiTexture_UsesLocalizedPath(u32 textureName) {
     i = 0;
     goto cond;
 body:
-    if (strcmp(data_0211d03c[i], textureName) == 0) {
+    if (strcmp(gUiTextureLocalizedResourceNames[i], textureName) == 0) {
         return 1;
     }
     i++;

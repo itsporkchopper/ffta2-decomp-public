@@ -18,7 +18,7 @@ typedef struct { u8 f0; u8 pad; u8 pad2[4]; u16 f6; } G;
 typedef struct { void *f0; u32 f4; G *f8; } H;
 
 extern H data_02132400;
-extern u8 data_0211b738[];
+extern u8 gMenuWidgetGridContentFlowLoadDescriptors[];
 extern u32 ResourceLoad_Start(void *, u32, void *);
 extern void UiObj_SetRect(S *, s32, s32, u32, u32);
 extern void MenuWidget_SetResourceSource(u32);
@@ -49,7 +49,7 @@ s32 MenuWidget_HandleGridContentFlowMessage(S *self, M *msg)
         self->f98 = 0;
         self->f9c = 0;
         self->fa0 = 0;
-        self->fa4 = ResourceLoad_Start(data_0211b738, 0x17, self);
+        self->fa4 = ResourceLoad_Start(gMenuWidgetGridContentFlowLoadDescriptors, 0x17, self);
         self->f7c = 1;
         UiObj_SetRect(self, 0, 0, 0x100, 0xc0);
         MenuWidget_SetResourceSource(1);

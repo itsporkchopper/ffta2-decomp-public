@@ -19,7 +19,7 @@ extern void UiWindow_PlayNumericAdjustmentSound(void *);
 extern void UiObj_RequestDestroy(void *);
 extern void ResourceLoad_RequestDestroy(void *);
 extern s32 Stub_ReturnZero(void *, s32);
-extern u32 data_0211b12c[2];
+extern u32 gUiWindowNumericLayoutLoadDescriptor[2];
 extern u8 gUiWindowNumericLayoutKeyStorage[];
 extern u32 gUiWindowNumericVariantElementIds[];
 extern u16 gUiWindowNumericTransitionPreset[8];
@@ -36,7 +36,7 @@ typedef struct {
 s32 UiWindow_HandleNumericWindowMessage(O *o, u32 *m) {
     switch (m[0]) {
     case 1: {
-        W2 loc = *(W2 *)data_0211b12c;
+        W2 loc = *(W2 *)gUiWindowNumericLayoutLoadDescriptor;
         *(u32 *)&o->fc4 = 0;
         {
             u32 t = m[1];

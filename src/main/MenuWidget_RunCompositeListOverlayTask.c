@@ -17,8 +17,8 @@ typedef struct {
 typedef struct { u32 f0; u32 f4; G *f8; } H;
 
 extern H data_02132400;
-extern u32 data_0211e7f0;
-extern u8 data_0211e824[];
+extern u32 gMenuWidgetCompositeListOverlaySlotId;
+extern u8 gMenuWidgetCompositeListHelpLayoutKeyStorage[];
 extern u8 data_0211b72c[];
 extern u32 data_0212f280;
 extern s32 EventScript_GetOverlayLoadHandshakeState(void);
@@ -67,8 +67,8 @@ void MenuWidget_RunCompositeListOverlayTask(S *self)
     switch (self->f8) {
     case 0:
         if (EventScript_GetOverlayLoadHandshakeState() != 1) return;
-        Overlay_LoadSlot(data_0211e7f0);
-        data_0212f280 = UiLayout_Load(data_0211e824, 2);
+        Overlay_LoadSlot(gMenuWidgetCompositeListOverlaySlotId);
+        data_0212f280 = UiLayout_Load(gMenuWidgetCompositeListHelpLayoutKeyStorage, 2);
         if (MsgGroup_GetLoadState(0x11) == 0) Msg_LoadGroup(6, 0x11, 1);
         self->f8 = 1;
     case 1:

@@ -2,7 +2,7 @@
 #include "types.h"
 typedef struct { u32 f0; u32 menuMode; } ItemMenuModeAccess;
 extern struct { u32 f0; u32 layoutResource; ItemMenuModeAccess *listState; u32 fc; u32 f10; u32 f14; u32 quantitySelector; } data_02132410;
-extern u8 data_0211e84c[];
+extern u8 gItemMenuQuantitySelectorIconTextureKeyStorage[];
 typedef struct { u8 pad[0xc]; s16 x; s16 y; u16 width; u16 height; } UiElementGeometryAccess;
 typedef struct { u8 pad[4]; s16 x; s16 y; u16 width; u16 height; } UiLayoutBoundsAccess;
 typedef struct {
@@ -59,7 +59,7 @@ s32 ItemMenu_HandleQuantitySelectorEvent(ItemMenuQuantityPanelAccess *panel, s32
         UiObj_SetRect(panel, layout->x, layout->y, layout->width, layout->height);
         UiText_SetMessage(UiElement_FindById(panel->f24, 0x20), (u16)(panel->itemId + 0x2af8), 0);
         iconElement = UiElement_FindById(panel->f24, 0x22);
-        UiImage_SetTexture(iconElement, UiTexture_FindByName(data_0211e84c));
+        UiImage_SetTexture(iconElement, UiTexture_FindByName(gItemMenuQuantitySelectorIconTextureKeyStorage));
         UiImage_SetPaletteIndex(iconElement, ItemIcon_CopyTextureAndGetPaletteIndex(0, panel->itemId));
         UiImage_SetTextureRectIndex(iconElement, message[2] & 0xff);
         HitRects_Init(panel->hitRectStorage);

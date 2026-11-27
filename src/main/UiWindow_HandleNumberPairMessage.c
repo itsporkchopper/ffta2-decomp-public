@@ -29,7 +29,7 @@ typedef struct {
 typedef struct { u32 pad[10]; void *f28; } G1;
 
 extern G1 gUiWindows;
-extern Z *data_0212f28c;
+extern Z *gUiWindowSharedStatusLayoutResource;
 extern const L gUiWindowNumberPairTransitionPreset;
 
 extern Z *UiElements_BuildFromLayout(void *a, Z *b, s32 c, void *d);
@@ -51,7 +51,7 @@ u32 UiWindow_HandleNumberPairMessage(O *o, Msg *m)
         void *p;
         void *q;
         Z *g;
-        g = data_0212f28c;
+        g = gUiWindowSharedStatusLayoutResource;
         if (o == 0) {
             z = 0;
         } else {

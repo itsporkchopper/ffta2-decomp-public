@@ -8,7 +8,7 @@ typedef struct {
     u8 pad[2];
 } E;
 
-extern E data_02128030[4];
+extern E gEfxTrackedSequenceEntries[4];
 
 u32 Efx_ReserveTrackedInstanceSlot(u8 v)
 {
@@ -18,7 +18,7 @@ u32 Efx_ReserveTrackedInstanceSlot(u8 v)
     i = 0;
     goto cond;
 body:
-    e = &data_02128030[i];
+    e = &gEfxTrackedSequenceEntries[i];
     if (e->b4 == 0) {
         e->b4 = 1;
         e->b5 = v;

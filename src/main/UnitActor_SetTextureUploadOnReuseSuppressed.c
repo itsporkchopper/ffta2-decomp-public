@@ -2,7 +2,7 @@
 typedef struct { u8 pad[0x144]; u32 w; } Q;
 typedef struct { u8 pad[0x10]; Q *q; } R;
 typedef struct { u8 pad[0x74]; R *r; u8 pad2[0x7c]; u8 b; } O;
-void func_02063fd0(u8 *o, s32 v)
+void UnitActor_SetTextureUploadOnReuseSuppressed(u8 *o, s32 v)
 {
     O *p = (O *)o;
     p->b &= ~2;

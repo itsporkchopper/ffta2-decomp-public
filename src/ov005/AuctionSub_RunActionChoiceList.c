@@ -8,7 +8,7 @@ typedef struct { u8 pad[0x7c]; void *f7c; } Win;
 typedef struct { u8 pad0; u8 b1; u16 h2; } Ent4;
 
 extern u8 *gAuctionSub;
-extern T4 data_021318ac;
+extern T4 gAuctionFirstBidderSlotValue0;
 
 extern Win *UiObj_Create(u32, u32, void *, u32);
 extern void UiObj_SetHitTestEnabled(void *, u32);
@@ -31,10 +31,10 @@ s32 AuctionSub_RunActionChoiceList(Obj *a)
 
     *(s8 *)(gAuctionSub + 0x3ef) = -1;
     h = UiObj_Create(0, 0x1c4, AuctionSub_HandleActionChoiceListMessage, 0);
-    s0 = data_021318ac.b[0];
-    s1 = data_021318ac.b[1];
-    s2 = data_021318ac.b[2];
-    s3 = data_021318ac.b[3];
+    s0 = gAuctionFirstBidderSlotValue0.b[0];
+    s1 = gAuctionFirstBidderSlotValue0.b[1];
+    s2 = gAuctionFirstBidderSlotValue0.b[2];
+    s3 = gAuctionFirstBidderSlotValue0.b[3];
     for (;;) {
         s32 sel = *(s8 *)(gAuctionSub + 0x3ef);
         if (sel >= 0 && sel <= 3) {
@@ -50,11 +50,11 @@ s32 AuctionSub_RunActionChoiceList(Obj *a)
             if (p->h2 > *(s32 *)(g + 0x158)) {
                 Obj_ShowMessageAndWaitForClose(a, 0xac19, 0x40, z, 0, 0, 0);
             } else {
-                x2 = data_021318ac.b[2];
-                x0 = data_021318ac.b[0];
-                x1 = data_021318ac.b[1];
+                x2 = gAuctionFirstBidderSlotValue0.b[2];
+                x0 = gAuctionFirstBidderSlotValue0.b[0];
+                x1 = gAuctionFirstBidderSlotValue0.b[1];
                 t.b[2] = x2;
-                x3 = data_021318ac.b[3];
+                x3 = gAuctionFirstBidderSlotValue0.b[3];
                 t.b[0] = x0;
                 ((volatile T4 *)&t)->b[1] = x1;
                 ((volatile T4 *)&t)->b[3] = x3;
@@ -65,10 +65,10 @@ s32 AuctionSub_RunActionChoiceList(Obj *a)
                     AuctionSub_ApplyDisplayedValueDeduction(a, p->h2, 0x64);
                     k = *(s8 *)(gAuctionSub + 0x3ef);
                     t.b[k] = t.b[k] + 1;
-                    data_021318ac.b[0] = t.b[0];
-                    data_021318ac.b[1] = t.b[1];
-                    data_021318ac.b[2] = t.b[2];
-                    data_021318ac.b[3] = t.b[3];
+                    gAuctionFirstBidderSlotValue0.b[0] = t.b[0];
+                    gAuctionFirstBidderSlotValue0.b[1] = t.b[1];
+                    gAuctionFirstBidderSlotValue0.b[2] = t.b[2];
+                    gAuctionFirstBidderSlotValue0.b[3] = t.b[3];
                 }
             }
             *(s8 *)(gAuctionSub + 0x3ef) = -1;
@@ -86,10 +86,10 @@ s32 AuctionSub_RunActionChoiceList(Obj *a)
                 res = 0;
                 Obj_ShowMessageAndWaitForClose(a, 0xac1b, 0x40, 0, 0, 0, 0);
                 UiObj_SetHitTestEnabled(h->f7c, 1);
-                data_021318ac.b[0] = s0;
-                data_021318ac.b[1] = s1;
-                data_021318ac.b[2] = s2;
-                data_021318ac.b[3] = s3;
+                gAuctionFirstBidderSlotValue0.b[0] = s0;
+                gAuctionFirstBidderSlotValue0.b[1] = s1;
+                gAuctionFirstBidderSlotValue0.b[2] = s2;
+                gAuctionFirstBidderSlotValue0.b[3] = s3;
                 break;
             }
             UiObj_SetHitTestEnabled(h->f7c, 1);

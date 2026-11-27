@@ -1,6 +1,6 @@
 #include "types.h"
-extern u32 data_02129a88;
+extern u32 gBattleActorResourceRefreshTask;
 BOOL Battle_IsActorResourceRefreshTaskAbsent(void)
 {
-    return data_02129a88 == 0;
+    return gBattleActorResourceRefreshTask == 0;
 }

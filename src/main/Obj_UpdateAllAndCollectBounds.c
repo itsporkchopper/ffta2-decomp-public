@@ -13,7 +13,7 @@ typedef struct { Obj *head; u16 n; } List;
 typedef struct { u8 cnt; u8 pad[3]; List *list; Obj *cur; } G;
 typedef struct { s16 x0, y0, x1, y1; } R;
 extern G gObjManager;
-extern R data_021299f4[];
+extern R gObjBoundsRectangles[];
 extern s32 Obj_UpdateMessageWindow(Obj *o);
 extern s32 Obj_UpdateFramedWindow(Obj *o);
 extern s32 Obj_UpdateListWindow(Obj *o);
@@ -67,7 +67,7 @@ body:
     if (flag != 0 && gObjManager.cnt < 3 && o->st != 5) {
         s32 scale = o->scale;
         s32 n = gObjManager.cnt++;
-        R *r = &data_021299f4[n];
+        R *r = &gObjBoundsRectangles[n];
         s32 x0, x1, y0, y1, hx, hy, p, q;
         s16 cx, cy;
         r->x0 = o->x + dx;

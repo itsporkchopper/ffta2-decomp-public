@@ -31,7 +31,7 @@ typedef struct {
 } G;
 
 extern s32 (data_021299c4[]);
-extern s32 (data_021299bc[]);
+extern s32 (gTextInlineItemIconPaletteOffsets[]);
 extern const u8 (gUiInlineGraphicDrawTextureKeyStorage[]);
 extern const u8 (gUiInlineGraphicRectIndices[]);
 extern const u8 (gUiInlineGraphicPaletteIndexStorage[]);
@@ -81,7 +81,7 @@ void UiInlineGraphic_DrawQuad(UiInlineGraphicDrawParameters *parameters)
     case 11:
         idx = *(volatile s32 *)&drawParameters->graphicId - 10u;
         textureAddress = data_021299c4[idx];
-        paletteAddress = data_021299bc[idx];
+        paletteAddress = gTextInlineItemIconPaletteOffsets[idx];
         textureWidthCode = 1;
         py = 0;
         ph = 0x10;

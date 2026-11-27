@@ -33,7 +33,7 @@ extern void UiWindow_CreateBattleStartTextSequenceIfAbsent(L *l);
 extern void func_020dfa28();
 extern void UiWindow_CreateMessageIndexSelectionWindowIfAbsent(L *l);
 extern void UiWindow_IsMessageIndexSelectionWindowAbsent();
-extern s32 func_0209177c();
+extern s32 EventScript_GetSceneCheckResult();
 extern void Battle_ResetMarkedRosterUnitState();
 extern void UiWindow_CreateBattleClearSequence(L *l);
 extern void func_020dfca4();
@@ -104,10 +104,10 @@ void *EventScript_BeginSceneModeSequence(u32 c)
         return (void *)UiWindow_IsMessageIndexSelectionWindowAbsent;
     case 7:
         Battle_ReleaseCurrentActionList();
-        if (func_0209177c() == 2) {
+        if (EventScript_GetSceneCheckResult() == 2) {
             Battle_ResetMarkedRosterUnitState();
         }
-        q = func_0209177c() == 1 ? 0 : (q = 0, 1);
+        q = EventScript_GetSceneCheckResult() == 1 ? 0 : (q = 0, 1);
         l.a = q;
         UiWindow_CreateBattleClearSequence(&l);
         return (void *)func_020dfca4;
@@ -116,7 +116,7 @@ void *EventScript_BeginSceneModeSequence(u32 c)
         id = 0;
         q = EventScript_GetSceneResourceEntryId();
         Battle_ReleaseCurrentActionList();
-        UiWindow_SetEntryUnitGrowthResultsFlowMode(q, func_0209177c() == 1 ? 1 : 0);
+        UiWindow_SetEntryUnitGrowthResultsFlowMode(q, EventScript_GetSceneCheckResult() == 1 ? 1 : 0);
         UiWindow_CreateEntryUnitGrowthResultsFlowIfAbsent(q, (u8 *)b + 0x13a0);
         return (void *)UiWindow_IsEntryUnitGrowthResultsFlowAbsent;
     case 11:

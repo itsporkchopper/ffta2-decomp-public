@@ -8,7 +8,7 @@ extern struct {
     u8 pad[0x34];
     u8 b34;
 } data_02128308;
-extern u32 data_02128300;
+extern u32 gEfxSceneRuntimeControl;
 extern void Efx_InitInstanceAndResourceState(void);
 extern void func_02030158(void);
 extern void EfxPool_InitializeEntries(void);
@@ -37,7 +37,7 @@ void Efx_InitializeSceneRuntime(void)
     data_02128308.b34 = 0x1f;
     Efx_SetNewSpriteTextureXFlipEnabled(0);
     EfxElement_SetSceneOffsetScale(0x1000);
-    data_02128300 = 0;
+    gEfxSceneRuntimeControl = 0;
     d = (vu16 *)0x4000060;
     *d = (*d & ~0x3000) | 4;
     *(vu16 *)0x4000340 = 0;

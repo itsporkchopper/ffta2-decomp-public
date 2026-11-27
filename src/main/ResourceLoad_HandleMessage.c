@@ -47,7 +47,7 @@ extern void ResourceLoad_Cleanup(void *);
 extern s32 func_020e3a70(void);
 extern u32 data_021316c0[];
 extern u32 gResourceLoadBufferLoadingMask[];
-extern u32 data_0211e0f8[];
+extern u32 gResourceLoadLocalizedTextPathFormats[];
 extern u8 gHelpWindowObjectId[];
 extern u32 gResourceLoadCommonBankReplacementIds[];
 
@@ -222,17 +222,17 @@ s32 ResourceLoad_HandleMessage(ResourceLoadGroupView *groupObject, u32 *messageW
                     switch (x8) {
                     case 3:
                         r5 = gResourceLoadBufferLoadingMask[3];
-                        OS_SPrintf(buf58, data_0211e0f8[3], Language_GetResourceIndex());
+                        OS_SPrintf(buf58, gResourceLoadLocalizedTextPathFormats[3], Language_GetResourceIndex());
                         nm = buf58;
                         break;
                     case 4:
                         r5 = gResourceLoadBufferLoadingMask[4];
-                        OS_SPrintf(buf58, data_0211e0f8[4], Language_GetResourceIndex());
+                        OS_SPrintf(buf58, gResourceLoadLocalizedTextPathFormats[4], Language_GetResourceIndex());
                         nm = buf58;
                         break;
                     case 5:
                         r5 = gResourceLoadBufferLoadingMask[5];
-                        OS_SPrintf(buf58, data_0211e0f8[5], Language_GetResourceIndex());
+                        OS_SPrintf(buf58, gResourceLoadLocalizedTextPathFormats[5], Language_GetResourceIndex());
                         nm = buf58;
                         break;
                     }

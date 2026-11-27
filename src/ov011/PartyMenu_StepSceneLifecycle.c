@@ -12,7 +12,7 @@ typedef struct {
 extern G gMenuUnitListRuntimeHeader;
 extern u8 gBtStatusDslResourceName[];
 extern u8 gHelpDslResourceName[];
-extern void *data_0212f28c;
+extern void *gUiWindowSharedStatusLayoutResource;
 extern void *data_0212f280;
 
 extern void Scene_StartRuntimeTasks(s32);
@@ -111,7 +111,7 @@ s32 PartyMenu_StepSceneLifecycle(void) {
             ItemIcon_StartBankRead(2, g->w1c + 0x10000);
         }
         Scene_EnsureSharedWindowTextures();
-        data_0212f28c = UiLayout_Load(gBtStatusDslResourceName, 2);
+        gUiWindowSharedStatusLayoutResource = UiLayout_Load(gBtStatusDslResourceName, 2);
         data_0212f280 = UiLayout_Load(gHelpDslResourceName, 2);
         MenuSprites_StartContextCreationTask(6);
         gMenuUnitListRuntimeHeader.h0 = 10;

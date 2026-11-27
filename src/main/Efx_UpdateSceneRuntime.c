@@ -8,7 +8,7 @@ typedef struct { s32 x, y, z; } V3;
 typedef struct { u8 pad[0x14]; } Pad14;
 
 extern u32 data_02128768;
-extern u32 data_02128300;
+extern u32 gEfxSceneRuntimeControl;
 extern struct {
     u8 b0;
     u8 pad[0x33];
@@ -26,7 +26,7 @@ extern const s32 gEfxSceneColorTransitionStep;
 typedef struct { u32 n; u32 p[4]; } PN;
 typedef struct { V3 *v; u32 p[4]; } PV;
 typedef struct { u16 *h; u32 p[4]; } PH;
-extern PN data_02128584[];
+extern PN gEfxFirstActorPaletteTransitionByteCount[];
 extern PV data_02128588[];
 extern PV data_0212858c[];
 extern PH data_02128590[];
@@ -191,7 +191,7 @@ void Efx_UpdateSceneRuntime(void)
                     Mem_FreeAny(data_02128590[k].h);
                     data_02128590[k].h = 0;
                 }
-                MI_CpuFill8(&data_02128584[k], 0, 0x14);
+                MI_CpuFill8(&gEfxFirstActorPaletteTransitionByteCount[k], 0, 0x14);
             }
             k++;
         dc:
@@ -239,7 +239,7 @@ void Efx_UpdateSceneRuntime(void)
                     }
                     k++;
                 fc:
-                    if (k < (((volatile u32 *)&data_02128584[oi].n)[0] >> 1)) goto fb;
+                    if (k < (((volatile u32 *)&gEfxFirstActorPaletteTransitionByteCount[oi].n)[0] >> 1)) goto fb;
                     data_02128594[oi].b = 2;
                 } else if (data_02128594[oi].b == 2) {
                     PV *b88; PV *b8c; PH *b90; PV *e88; PV *e8c; PH *e90; PN *b84; PN *e84;
@@ -267,7 +267,7 @@ void Efx_UpdateSceneRuntime(void)
                     }
                     k++;
                 gc:
-                    b84 = data_02128584;
+                    b84 = gEfxFirstActorPaletteTransitionByteCount;
                     e84 = b84 + oi;
                     cnt = e84->n;
                     if (k < (cnt >> 1)) goto gb;
@@ -319,7 +319,7 @@ void Efx_UpdateSceneRuntime(void)
         }
     }
 
-    switch (data_02128300) {
+    switch (gEfxSceneRuntimeControl) {
     case 0:
         return;
     case 1: {
@@ -333,7 +333,7 @@ void Efx_UpdateSceneRuntime(void)
         s8 v = Map_GetEnvironmentLayerAlpha(1);
         v = v + 1;
         if (v > 0x1f) {
-            data_02128300 = 0;
+            gEfxSceneRuntimeControl = 0;
             v = 0x1f;
         }
         Map_SetEnvironmentLayerAlpha(1, (u8)v);

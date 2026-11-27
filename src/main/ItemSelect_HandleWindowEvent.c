@@ -47,8 +47,8 @@ typedef struct {
     u32 f4;
 } A;
 
-extern const u8 data_0211e858[];
-extern const u8 data_0211e864[];
+extern const u8 gItemSelectWindowLayoutLoadKeyStorage[];
+extern const u8 gItemSelectWindowLayoutPayloadKeyStorage[];
 extern const u8 data_021325dc;
 extern char abs_000023de[];
 
@@ -132,7 +132,7 @@ u32 ItemSelect_HandleWindowEvent(O *o, Msg *m)
             rp = &((Sub *)((u8 *)o + 0xc))->recs[F(o, 0x409, u8)];
             rp->a = 1;
             rp->b = 0xff;
-            rp->c = (u32)data_0211e858;
+            rp->c = (u32)gItemSelectWindowLayoutLoadKeyStorage;
         }
         bp = (u8 *)o + 0xc;
         t = (Rec *)(bp + 0x400);
@@ -158,7 +158,7 @@ u32 ItemSelect_HandleWindowEvent(O *o, Msg *m)
     }
     case 7:
         if (F(o, 0x404, u32) == 0) {
-            F(o, 0x404, void *) = ResourceLoad_GetFilePayloadByKey(F(o, 0x450, void *), data_0211e864);
+            F(o, 0x404, void *) = ResourceLoad_GetFilePayloadByKey(F(o, 0x450, void *), gItemSelectWindowLayoutPayloadKeyStorage);
         }
         if (!((F(o, 0x44c, s32) << 30) >> 31)) {
             ItemSelect_BuildCategoryLists((u8 *)o + 0x374, F(o, 0x84, u8), (u8 *)o + 0x10e, (u8 *)o + 0x2a6, (u8 *)o + 0x86);

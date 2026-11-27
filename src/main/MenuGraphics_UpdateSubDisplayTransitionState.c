@@ -24,20 +24,20 @@ extern void MenuGraphics_ReleaseSubObjPalette(void *, s32);
 extern void DC_FlushRange(u32, u32);
 extern void GXS_LoadOBJPltt(u32, u32, u32);
 extern void Mem_FreeThunk(void *a);
-extern struct { u32 pad[4]; u32 f10; u32 f14; u32 f18; } data_02130dec;
-extern char data_02130dc8[];
+extern struct { u32 pad[4]; u32 f10; u32 f14; u32 f18; } gMenuGraphicsUnitStripObjPaletteResource;
+extern char gMenuGraphicsSharedSubObjPaletteResource7[];
 
 void MenuGraphics_UploadSubObjPaletteWithConditionalRelease(void)
 {
     if (data_02130510.f6d6 == 0) {
-        MenuGraphics_ReleaseSubObjPalette(data_02130dc8, 0);
+        MenuGraphics_ReleaseSubObjPalette(gMenuGraphicsSharedSubObjPaletteResource7, 0);
     }
-    data_02130dec.f18 = 0;
-    DC_FlushRange(data_02130dec.f14, data_02130dec.f10);
-    GXS_LoadOBJPltt(data_02130dec.f14, data_02130dec.f18, data_02130dec.f10);
+    gMenuGraphicsUnitStripObjPaletteResource.f18 = 0;
+    DC_FlushRange(gMenuGraphicsUnitStripObjPaletteResource.f14, gMenuGraphicsUnitStripObjPaletteResource.f10);
+    GXS_LoadOBJPltt(gMenuGraphicsUnitStripObjPaletteResource.f14, gMenuGraphicsUnitStripObjPaletteResource.f18, gMenuGraphicsUnitStripObjPaletteResource.f10);
     if (data_02130510.f6d6 != 0) return;
-    Mem_FreeThunk((void *)data_02130dec.f14);
-    data_02130dec.f14 = 0;
+    Mem_FreeThunk((void *)gMenuGraphicsUnitStripObjPaletteResource.f14);
+    gMenuGraphicsUnitStripObjPaletteResource.f14 = 0;
 }
 
 /* .bss block of the TU: 0x02130174 */

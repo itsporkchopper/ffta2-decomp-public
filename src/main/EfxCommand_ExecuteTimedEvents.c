@@ -76,7 +76,7 @@ extern G40 data_02128340;
 typedef u32 Row8[8];
 extern Row8 data_02128344[], data_02128348[], data_0212834c[], data_02128350[];
 extern Row8 data_02128354[], data_02128358[], data_0212835c[], data_02128360[];
-extern u8 data_02128584[], data_02128588[], data_0212858c[], data_02128590[], data_02128594[];
+extern u8 gEfxFirstActorPaletteTransitionByteCount[], data_02128588[], data_0212858c[], data_02128590[], data_02128594[];
 
 extern void EfxNode_ReleaseExceptSerial(s32);
 extern void EfxTransform_ReleaseExceptCurrentAndKey(s32);
@@ -364,12 +364,12 @@ b21b:
                 data_02128354[idx][0] = ((0x1f - cb) << 12) / e->f4;
                 data_0212835c[idx][0] = ((0x1fU - ca) << 12) / e->f4;
                 UnitActor_SetPaletteUpdatesEnabled(nd, 0);
-                *(u32 *)(data_02128584 + idx * 0x14) = UnitActor_GetPaletteData(g + 0x1b8 + 0x9c00, nd, &tmp2);
-                *(void **)(data_02128588 + idx * 0x14) = Mem_AllocByCategory((*(u32 *)(data_02128584 + idx * 0x14) * 0xc) >> 1, 2);
-                *(void **)(data_0212858c + idx * 0x14) = Mem_AllocByCategory((*(u32 *)(data_02128584 + idx * 0x14) * 0xc) >> 1, 2);
-                *(void **)(data_02128590 + idx * 0x14) = Mem_AllocByCategory(*(u32 *)(data_02128584 + idx * 0x14), 2);
+                *(u32 *)(gEfxFirstActorPaletteTransitionByteCount + idx * 0x14) = UnitActor_GetPaletteData(g + 0x1b8 + 0x9c00, nd, &tmp2);
+                *(void **)(data_02128588 + idx * 0x14) = Mem_AllocByCategory((*(u32 *)(gEfxFirstActorPaletteTransitionByteCount + idx * 0x14) * 0xc) >> 1, 2);
+                *(void **)(data_0212858c + idx * 0x14) = Mem_AllocByCategory((*(u32 *)(gEfxFirstActorPaletteTransitionByteCount + idx * 0x14) * 0xc) >> 1, 2);
+                *(void **)(data_02128590 + idx * 0x14) = Mem_AllocByCategory(*(u32 *)(gEfxFirstActorPaletteTransitionByteCount + idx * 0x14), 2);
                 data_02128594[idx * 0x14] = 0;
-                TransferQueue_Push(0x24, *(u32 *)(data_02128590 + idx * 0x14), PaletteHeap_GetMappedAddress(UnitActor_GetPaletteAddress(nd)), *(u32 *)(data_02128584 + idx * 0x14));
+                TransferQueue_Push(0x24, *(u32 *)(data_02128590 + idx * 0x14), PaletteHeap_GetMappedAddress(UnitActor_GetPaletteAddress(nd)), *(u32 *)(gEfxFirstActorPaletteTransitionByteCount + idx * 0x14));
                 cursor = 0;
                 goto c21c;
 b21c:
@@ -384,7 +384,7 @@ b21c:
                     cursor++;
                 }
 c21c:
-                if ((u32)cursor < *(u32 *)(data_02128584 + idx * 0x14) >> 1) goto b21c;
+                if ((u32)cursor < *(u32 *)(gEfxFirstActorPaletteTransitionByteCount + idx * 0x14) >> 1) goto b21c;
                 nd = nd->next;
                 idx = (u8)(idx + 1);
             }

@@ -1,7 +1,7 @@
 #include "types.h"
 #pragma opt_common_subs off
 #pragma opt_loop_invariants off
-extern s32 func_0206708c(u32 a);
+extern s32 Unit_HasRecordedReactionAbilityActivation(u32 a);
 extern u32 Unit_GetProperty(u32 a, u32 b);
 extern s32 func_02048da8(u32);
 extern s32 Battle_CheckReactionAbilityFromUnitFlags(u32 a, u32 b, u32 c, u32 d, s32 e, s32 f, u32 g, void *h);
@@ -20,7 +20,7 @@ void Battle_ApplyAiReactionAbilityFlags(u32 *a, S *s, s32 c, E *d, s32 n)
     u32 j;
     u32 t;
     if (c != 0) {
-        if (func_0206708c(s->f10) == 0) return;
+        if (Unit_HasRecordedReactionAbilityActivation(s->f10) == 0) return;
     }
     if (s->f20 & 8) return;
     v = Unit_GetProperty(s->f10, 0x28);

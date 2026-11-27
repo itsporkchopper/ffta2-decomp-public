@@ -38,7 +38,7 @@ typedef struct {
     u32 w2c;
 } Req;
 
-extern E data_02128030[4];
+extern E gEfxTrackedSequenceEntries[4];
 extern struct {
     u8 pad[0x14];
     u32 w14;
@@ -70,7 +70,7 @@ u32 Efx_CreateRequestedCurrentOrTrackedInstance(M *m)
         goto c0;
 b0:
         {
-            e = &data_02128030[i];
+            e = &gEfxTrackedSequenceEntries[i];
             if (e->b4 == 1) {
                 e->b4 = 2;
                 e->b6 = m->b4;

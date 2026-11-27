@@ -1,6 +1,6 @@
 #include "types.h"
-extern s32 func_020f4e9c();
+extern s32 MenuWidget_ClearMessageImageOrderAndFlag();
 s32 func_020f6068()
 {
-    return func_020f4e9c();
+    return MenuWidget_ClearMessageImageOrderAndFlag();
 }

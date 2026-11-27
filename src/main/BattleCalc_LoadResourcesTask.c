@@ -2,7 +2,7 @@
 typedef struct { u32 a, b; } E;
 typedef struct { E e[5]; u8 pad[0x1c]; u16 f44 : 1; u16 f44b : 1; } Q;
 typedef struct { u8 pad[8]; Q *q; } A;
-extern u32 data_0211c71c[];
+extern u32 gBattleCalcProgramPaths[];
 extern u32 File_ReadAllocated(u32 a, void *b, void *c, s32 d);
 #pragma opt_strength_reduction off
 void BattleCalc_LoadResourcesTask(A *a)
@@ -12,7 +12,7 @@ void BattleCalc_LoadResourcesTask(A *a)
     u32 i = 0;
     goto cond;
 body:
-    q->e[i].b = File_ReadAllocated(data_0211c71c[i], &sp, a, 1);
+    q->e[i].b = File_ReadAllocated(gBattleCalcProgramPaths[i], &sp, a, 1);
     i++;
 cond:
     if (i < 5) goto body;

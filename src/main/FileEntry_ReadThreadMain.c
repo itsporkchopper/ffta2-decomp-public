@@ -13,7 +13,7 @@ typedef struct {
     u32 f1c;
 } Ent;
 
-extern u8 data_0212619c[];
+extern u8 gFileEntryArchiveFile[];
 extern s8 data_02126194;
 extern u8 gFileEntryQueue[];
 extern Ent gFileEntries[];
@@ -49,7 +49,7 @@ body:
         src = e->f1c;
     }
     rem = e->f18;
-    o = data_0212619c;
+    o = gFileEntryArchiveFile;
     FS_SeekFile(o, e->f4 + e->f14, 0);
     for (;;) {
         data_02126194 = 1;

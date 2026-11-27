@@ -12,7 +12,7 @@ extern s32 func_02062228(u32 a, u32 b);
 extern u32 Rand_NextU32(u32 a);
 extern u32 _u32_div_f(u32 a, u32 b);
 extern void Array_SortRecordsWithWorkspace(void *a, void *b, s32 c, s32 d, u32 e);
-extern u32 data_0211aa3c[];
+extern u32 gUnitListBattleUnitSortComparators[];
 static inline BOOL chk(u32 p) { return (Unit_GetProperty(p, 8) & 0x20) != 0; }
 s32 UnitList_BuildFilteredSortedBattleUnits(O *o, u32 fl, u32 mode)
 {
@@ -75,7 +75,7 @@ c1:
     c2:
         if (i < n) goto b2;
         if (mode == 3) o->f24 = _u32_div_f(o->f24, n);
-        Array_SortRecordsWithWorkspace(tmp, buf, 8, n, data_0211aa3c[mode]);
+        Array_SortRecordsWithWorkspace(tmp, buf, 8, n, gUnitListBattleUnitSortComparators[mode]);
         i = 0;
         goto c3;
     b3:

@@ -3,7 +3,7 @@
 typedef struct { u32 a; u32 b; u8 *q; } G;
 typedef struct { u8 pad[0xc]; void (*cb)(s32); } Self;
 extern G gAuction;
-extern u8 data_021318a4;
+extern u8 gAuctionOutcomeSequencePending;
 extern u32 data_0212f280;
 
 extern u8 gAuctionWinSys1TextureNameStorage[], gAuctionWinSys3TextureNameStorage[], gAuctionWinSys2TextureNameStorage[], gAuctionWinMiskTextureNameStorage[];
@@ -91,7 +91,7 @@ void Auction_InitializeRuntimeResources(u8 *self)
     s32 sg;
     s32 r11, r9;
 
-    data_021318a4 = 1;
+    gAuctionOutcomeSequencePending = 1;
     WAIT(FileEntry_AreAllDone());
     FileEntry_SetReadChunkSize(0x40000);
     Graphics_ConfigureDisplayLayout(7);

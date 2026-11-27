@@ -58,7 +58,7 @@ typedef struct {
 } D;
 
 extern D gBattleMenuRetainedChoiceState;
-extern u32 data_02131100;
+extern u32 gBattleMenuCurrentTextRequestEnabled;
 extern s32 Obj_GetSelectedItemById(u32 h);
 extern void Obj_ClearCurrentById(u32 h);
 extern void UiTextPanel_HideById(s32 a);
@@ -114,7 +114,7 @@ void BattleMenu_ProcessChoiceConfirmation(S *s)
             s->f5b4 = 0x31f;
             s->f5b8 = 0;
             UiTextPanel_HideById(0x10);
-            UiWindow_SetCurrentTextRequestEnabled(data_02131100);
+            UiWindow_SetCurrentTextRequestEnabled(gBattleMenuCurrentTextRequestEnabled);
             HelpWindow_RequestClose();
         } else {
             s->w.fA = 0;
@@ -157,7 +157,7 @@ void BattleMenu_ProcessChoiceConfirmation(S *s)
                 s->f5bc = 9;
             }
             UiTextPanel_HideById(0x10);
-            UiWindow_SetCurrentTextRequestEnabled(data_02131100);
+            UiWindow_SetCurrentTextRequestEnabled(gBattleMenuCurrentTextRequestEnabled);
             HelpWindow_RequestClose();
         }
         if (s->w.state != 6) {
@@ -185,7 +185,7 @@ void BattleMenu_ProcessChoiceConfirmation(S *s)
         *(u16 *)&s->f5c0 = *(u16 *)((u8 *)s + 0x5c4 + (a - 10) * 2);
         s->f5bc = 6;
         UiTextPanel_HideById(0x10);
-        UiWindow_SetCurrentTextRequestEnabled(data_02131100);
+        UiWindow_SetCurrentTextRequestEnabled(gBattleMenuCurrentTextRequestEnabled);
         HelpWindow_RequestClose();
         break;
     case 8:
@@ -195,7 +195,7 @@ void BattleMenu_ProcessChoiceConfirmation(S *s)
         *(u8 *)&s->f5c0 = a - 10;
         s->f5bc = 3;
         UiTextPanel_HideById(0x10);
-        UiWindow_SetCurrentTextRequestEnabled(data_02131100);
+        UiWindow_SetCurrentTextRequestEnabled(gBattleMenuCurrentTextRequestEnabled);
         HelpWindow_RequestClose();
         break;
     case 9:
@@ -205,7 +205,7 @@ void BattleMenu_ProcessChoiceConfirmation(S *s)
         s->f5c0 = *(u32 *)((u8 *)s + 0x5c4 + (a - 10) * 4);
         s->f5bc = 7;
         UiTextPanel_HideById(0x10);
-        UiWindow_SetCurrentTextRequestEnabled(data_02131100);
+        UiWindow_SetCurrentTextRequestEnabled(gBattleMenuCurrentTextRequestEnabled);
         UiWindow_RequestDefaultNumericWindowClose();
         HelpWindow_RequestClose();
         break;
@@ -216,7 +216,7 @@ void BattleMenu_ProcessChoiceConfirmation(S *s)
         s->f5b8 = gBattleMenuRetainedChoiceState.b;
         s->f5bc = 2;
         UiTextPanel_HideById(0x10);
-        UiWindow_SetCurrentTextRequestEnabled(data_02131100);
+        UiWindow_SetCurrentTextRequestEnabled(gBattleMenuCurrentTextRequestEnabled);
         HelpWindow_RequestClose();
         break;
     }
@@ -228,7 +228,7 @@ void BattleMenu_ProcessChoiceConfirmation(S *s)
         s->f5c0 = v;
         s->f5bc = 1;
         UiTextPanel_HideById(0x10);
-        UiWindow_SetCurrentTextRequestEnabled(data_02131100);
+        UiWindow_SetCurrentTextRequestEnabled(gBattleMenuCurrentTextRequestEnabled);
         HelpWindow_RequestClose();
         break;
     }
@@ -240,7 +240,7 @@ void BattleMenu_ProcessChoiceConfirmation(S *s)
         s->f5c0 = s->f5b0;
         s->f5bc = 10;
         UiTextPanel_HideById(0x10);
-        UiWindow_SetCurrentTextRequestEnabled(data_02131100);
+        UiWindow_SetCurrentTextRequestEnabled(gBattleMenuCurrentTextRequestEnabled);
         HelpWindow_RequestClose();
         break;
     }

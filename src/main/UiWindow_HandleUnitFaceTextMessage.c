@@ -81,7 +81,7 @@ typedef struct Obj {
     s32 fa0;
 } Obj;
 
-extern void *data_0212f28c;
+extern void *gUiWindowSharedStatusLayoutResource;
 extern Ent gUiWindowUnitFaceTextVariantElementIds[];
 extern const u8 data_0211b064[];
 extern const u8 gUiWindowUnitFaceTextPaletteCycle[];
@@ -141,7 +141,7 @@ s32 UiWindow_HandleUnitFaceTextMessage(Obj *o, s32 *msg)
         o->f80 = 0;
         o->f9c = 0;
         o->fa0 = 0;
-        g = data_0212f28c;
+        g = gUiWindowSharedStatusLayoutResource;
         ent = &gUiWindowUnitFaceTextVariantElementIds[0];
         k = ((volatile Obj *)o)->f85;
         off = k * 0x32;

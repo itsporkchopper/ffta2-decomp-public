@@ -5,7 +5,7 @@ extern s32 Unit_GetProperty(s32, s32);
 extern s32 Unit_TestFlagSafe(s32, s32);
 extern s32 UnitRoster_FindByProperty(s32, u32);
 extern s32 Unit_HasEquippedItem(s32, s32);
-extern s32 func_0209177c(void);
+extern s32 EventScript_GetSceneCheckResult(void);
 extern s32 Battle_CountUnitMatches(u32, s32, s32, s32);
 
 #pragma opt_lifetimes off
@@ -63,7 +63,7 @@ s32 func_021134fc(u32 a, s32 b, s32 c)
         r = Unit_HasEquippedItem(h, bb);
         break;
     case 5:
-        if (func_0209177c() == 1) r = 1;
+        if (EventScript_GetSceneCheckResult() == 1) r = 1;
         break;
     case 6:
         h = (a == 1) ? 2 : 1;

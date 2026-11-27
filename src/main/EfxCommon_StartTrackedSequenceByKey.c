@@ -10,7 +10,7 @@ typedef struct {
     u8 b7;
 } E;
 
-extern E data_02128030[4];
+extern E gEfxTrackedSequenceEntries[4];
 extern s32 Efx_IsSequenceSelectorSupported(u32, u32, u32);
 extern u32 Efx_StartHandleSequence(u32, u32);
 
@@ -23,7 +23,7 @@ u32 EfxCommon_StartTrackedSequenceByKey(u32 a, u32 b)
     i = 0;
     goto cond;
 body:
-    e = &data_02128030[i];
+    e = &gEfxTrackedSequenceEntries[i];
     if (e->b6 == a) {
         t = e->b7 = b;
         if (Efx_IsSequenceSelectorSupported(0, e->w0, t) == 0) {

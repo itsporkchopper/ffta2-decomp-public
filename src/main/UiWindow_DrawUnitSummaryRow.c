@@ -11,7 +11,7 @@ typedef struct Ent {
     u32 f8_27 : 1;
 } Ent;
 
-extern s32 data_02131b8c;
+extern s32 gTextEntryDetailSubstitutionValue;
 
 extern Ent *UiElement_FindById(void *p, s32 n);
 extern void UiText_SetMessage(Ent *e, u32 a, s32 z);
@@ -34,7 +34,7 @@ s32 UiWindow_DrawUnitSummaryRow(Obj *o, void *p, s32 unused, u32 id)
     if (Unit_GetProperty(o->f80, 6) != 0x80 && r != 0xffff) {
         if (id == 5) {
             n = n + 1;
-            data_02131b8c = r;
+            gTextEntryDetailSubstitutionValue = r;
         } else {
             n = (u16)(r + 0x2af8);
         }

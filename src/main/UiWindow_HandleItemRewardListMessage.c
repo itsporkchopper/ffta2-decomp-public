@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 pad[0x24]; u8 b24[0x58]; u8 b7c; u8 pad7d[3]; u16 h80; u16 h82; u8 b84; u8 pad85[11]; u32 f90; u8 f94[0xc]; u32 fa0; u32 fa4; } O;
 typedef struct { u32 id; u32 *p; } M;
-extern u8 data_0211e648[];
+extern u8 gUiWindowItemRewardListLoadDescriptors[];
 extern void MI_CpuFill8(void *a, u32 b, u32 c);
 extern u32 ResourceLoad_Start(void *a, s32 b, void *c);
 extern void ResourceLoad_RequestDestroy(u32 a);
@@ -21,7 +21,7 @@ s32 UiWindow_HandleItemRewardListMessage(O *o, M *m)
         o->f90 = 0;
         MI_CpuFill8(o->f94, 0, 0xc);
         o->b7c = 1;
-        o->fa4 = ResourceLoad_Start(data_0211e648, 4, o);
+        o->fa4 = ResourceLoad_Start(gUiWindowItemRewardListLoadDescriptors, 4, o);
         break;
     case 7:
         UiWindow_SelectAndRequestItemRewards(o);

@@ -46,8 +46,8 @@ typedef struct A {
 } A;
 
 extern G gGraphicsCurrentScreenFadeValues;
-extern T data_0212eb58[];
-extern T data_0212ed98[];
+extern T gGraphicsFirstActorPaletteTransformBufferState[];
+extern T gGraphicsMapPaletteTransformState[];
 extern U data_0212edd8;
 extern u8 data_0212eb54[];
 extern struct { u8 pad[0xb4]; u16 hb4; } data_0212ed3c;
@@ -138,7 +138,7 @@ s32 Graphics_ConfigureScenePaletteTransform(A *a0)
             j0 = 0;
             goto cd1;
         bd1:
-            t0 = &data_0212eb58[j0];
+            t0 = &gGraphicsFirstActorPaletteTransformBufferState[j0];
             FREE5(t0)
             j0++;
         cd1:
@@ -147,7 +147,7 @@ s32 Graphics_ConfigureScenePaletteTransform(A *a0)
             goto cd2;
         bd2:
             if (j0 == 1 && Scene3D_HasWeatherResource() == 0) goto nx2;
-            t = &data_0212ed98[j0];
+            t = &gGraphicsMapPaletteTransformState[j0];
             FREE5(t)
         nx2:
             j0++;
@@ -174,7 +174,7 @@ s32 Graphics_ConfigureScenePaletteTransform(A *a0)
         j0 = 0;
         goto cd3;
     bd3:
-        t = &data_0212eb58[j0];
+        t = &gGraphicsFirstActorPaletteTransformBufferState[j0];
         t->n = UnitActor_GetPaletteData(s + 0x1b8 + 0x9c00, node1, &x);
         t->id = UnitActor_GetPaletteAddress(node1);
         t->pal = Mem_AllocByCategory(t->n, 0);
@@ -185,14 +185,14 @@ s32 Graphics_ConfigureScenePaletteTransform(A *a0)
         j0++;
     cd3:
         if (j0 < gGraphicsCurrentScreenFadeValues.n) goto bd3;
-        t = &data_0212ed98[0];
+        t = &gGraphicsMapPaletteTransformState[0];
         Map_GetPaletteAddressAndSize(&t->id, t);
         TransferQueue_PushPriority(0x24, t->pal = Mem_AllocByCategory(t->n, 0), t->id + 0x6894000, t->n);
         ALLOC4(t)
         if (Scene3D_HasWeatherResource() != 0) {
             sz = 0x40;
             Scene3D_GetWeatherResourceName(buf, &sz);
-            t = &data_0212ed98[1];
+            t = &gGraphicsMapPaletteTransformState[1];
             e = UiTexture_FindByName(buf);
             t->id = UiTexture_GetPaletteAddress(e, 0);
             t->n = *(u16 *)(e + 0x12);
@@ -232,7 +232,7 @@ s32 Graphics_ConfigureScenePaletteTransform(A *a0)
         goto cd6;
     bd6:
         if (node0 == 0) goto ex6;
-        t = &data_0212eb58[j0];
+        t = &gGraphicsFirstActorPaletteTransformBufferState[j0];
         i0 = 0;
         goto cd5;
     bd5:
@@ -266,7 +266,7 @@ s32 Graphics_ConfigureScenePaletteTransform(A *a0)
         goto cd8;
     bd8:
         if (j0 == 1 && Scene3D_HasWeatherResource() == 0) goto nx8;
-        t = &data_0212ed98[j0];
+        t = &gGraphicsMapPaletteTransformState[j0];
         r = 0;
         goto cd7;
     bd7:

@@ -1,8 +1,8 @@
 #include "types.h"
 typedef struct { u8 pad[0x68]; u8 *f68; u8 pad2[0x24]; u8 *f90; } G;
-extern G (data_021322cc);
-extern const u16 (data_0211e776[]);
-extern const u16 (data_0211e778[]);
+extern G (gMenuGraphicsSubBg0TilemapLoadPrefix);
+extern const u16 (gMenuGraphicsFirstSubTilemapSectionStartIndex[]);
+extern const u16 (gMenuGraphicsFirstSubTilemapSectionWidth[]);
 extern const u16 (data_0211e77a[]);
 extern s32 MenuGraphics_GetSavedSubTilemapVariant(void);
 extern s32 func_020d3a5c(void);
@@ -26,8 +26,8 @@ void MenuGraphics_UpdateSubTilemapSectionMasks(void)
     u8 *dst;
     s32 m;
     u8 *a;
-    a = data_021322cc.f68;
-    b = data_021322cc.f90;
+    a = gMenuGraphicsSubBg0TilemapLoadPrefix.f68;
+    b = gMenuGraphicsSubBg0TilemapLoadPrefix.f90;
     if (a == 0 || b == 0) return;
     m = MenuGraphics_GetSavedSubTilemapVariant();
     if (m == 0) return;
@@ -36,9 +36,9 @@ void MenuGraphics_UpdateSubTilemapSectionMasks(void)
     goto c1;
 b1:
     if (i > lim - 1) {
-        tc = (const u8 *)data_0211e776;
+        tc = (const u8 *)gMenuGraphicsFirstSubTilemapSectionStartIndex;
         z1 = 0;
-        tw = (const u8 *)data_0211e778;
+        tw = (const u8 *)gMenuGraphicsFirstSubTilemapSectionWidth;
         off = i * 6;
         dst = (i & 1) == 0 ? a : b;
         j = 0;
@@ -56,7 +56,7 @@ c1:
         if (m != 4) return;
         if (func_020d3a5c() != 0x6e) return;
     }
-    tc = (const u8 *)data_0211e778;
+    tc = (const u8 *)gMenuGraphicsFirstSubTilemapSectionWidth;
     k = (m - 1) / 2;
     if (k & 1) a = b;
     i = 0;
@@ -67,7 +67,7 @@ b3:
     goto c4;
 b4:
     {
-        u16 *q = (u16 *)dst + (T(data_0211e776, k * 6) + i * 32 + j);
+        u16 *q = (u16 *)dst + (T(gMenuGraphicsFirstSubTilemapSectionStartIndex, k * 6) + i * 32 + j);
         *q = (*q & 0xfff) | 0xf000;
         j++;
     }

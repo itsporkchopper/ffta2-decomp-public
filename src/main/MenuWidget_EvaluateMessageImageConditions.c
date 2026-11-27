@@ -23,7 +23,7 @@ extern u32 SaveData_GetByteVariable(void);
 extern u32 SaveData_GetCalendarMonth(void);
 extern u32 SaveData_GetCalendarDayOfMonth(void);
 extern s32 func_020f20c0(s32 *a, s32 n);
-s32 func_020f4b98(u32 id)
+s32 MenuWidget_EvaluateMessageImageConditions(u32 id)
 {
     s32 a[6];
     s32 ok = 0;

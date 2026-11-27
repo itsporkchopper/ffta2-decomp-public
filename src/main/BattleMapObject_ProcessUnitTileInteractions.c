@@ -47,8 +47,8 @@ extern s32 UnitActor_AreAllQueuesEmpty(u8 *);
 extern void UnitActor_RequestStatusIconSelectionRebuild(void);
 extern void UnitActor_RequestStatusIconFadeIn(void);
 extern void *gBattleMapObjectTileInteractionQueryArgumentFormat;
-extern void *data_0211e618;
-extern void *data_0211e624;
+extern void *gBattleMapObjectTileInteractionProgramZeroArgumentFormat;
+extern void *gBattleMapObjectPostInteractionEmptyArgumentFormat;
 static inline s32 z6(u32 p) { return Unit_GetProperty(p, 6) == 0; }
 static inline s32 f20(u32 p) { return (Unit_GetProperty(p, 8) & 0x20) != 0; }
 #define G(o) (*(u32 *)(Battle_GetContext() + 0xc000 + (o)))
@@ -134,7 +134,7 @@ qb:
     w[cnt].b14 = f38;
     w[cnt].s10 = func_02062464(h);
     x = BattleCalc_CallFunction(SYS, 4, 0x4001, &gBattleMapObjectTileInteractionQueryArgumentFormat, h, BattleMapObject_GetTileData(q), 0);
-    y = BattleCalc_CallFunction(SYS, 0, 0x4001, &data_0211e618, h, BattleMapObject_GetTileData(q), x, 0);
+    y = BattleCalc_CallFunction(SYS, 0, 0x4001, &gBattleMapObjectTileInteractionProgramZeroArgumentFormat, h, BattleMapObject_GetTileData(q), x, 0);
     MI_CpuCopy8(Battle_GetContext() + 0x4c0 + 0xc000, w[cnt].f18, 0xc);
     MI_CpuCopy8(Battle_GetContext() + 0xb4 + 0xc400, w[cnt].f24, 0xc);
     w[cnt].s12 = Unit_GetStateAnimationId(h);
@@ -229,7 +229,7 @@ lad0:
     if (f34 != 0) BattleCalc_Release(SYS);
     if (B != 0 && cnt != 0) {
         BattleVisual_EndPresentationContext(Battle_GetContext(), d, f30, f30, 0);
-        ScriptVm_PushArguments(G(0x910), &data_0211e624);
+        ScriptVm_PushArguments(G(0x910), &gBattleMapObjectPostInteractionEmptyArgumentFormat);
         ScriptVm_CallFunction(G(0x910), 3, 1);
         if (f30 != 0) {
             BattleVisual_BeginPresentationContext(Battle_GetContext(), 0, d);

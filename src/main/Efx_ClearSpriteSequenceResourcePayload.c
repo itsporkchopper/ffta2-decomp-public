@@ -8,7 +8,7 @@ typedef struct {
 } N;
 extern void Mem_FreeAny(u32);
 
-void func_02037298(N *n) {
+void Efx_ClearSpriteSequenceResourcePayload(N *n) {
     if (n->fl == 0 && n->p18 != 0) Mem_FreeAny(n->p18);
     n->p18 = 0;
     n->n10 = 0;

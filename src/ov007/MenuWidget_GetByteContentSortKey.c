@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern u32 func_020f5e88(u32 a);
-extern u32 func_020f5f50(u32 a);
+extern u32 MenuWidget_GetMessageImageOrder(u32 a);
 extern u8 *func_020cb308(u32 a);
 extern u8 *func_020cb344(u32 a);
 
@@ -14,7 +14,7 @@ u32 MenuWidget_GetByteContentSortKey(u32 a, u32 b, u32 c)
         if (b == 0) {
             r = func_020f5e88(a);
         } else {
-            r = func_020f5f50(a);
+            r = MenuWidget_GetMessageImageOrder(a);
         }
         if (c == 1) {
             r = 0xff - r;

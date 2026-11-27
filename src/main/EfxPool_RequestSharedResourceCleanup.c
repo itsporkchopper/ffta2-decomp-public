@@ -24,7 +24,7 @@ extern struct {
     u32 *p284;
 } data_02128068;
 extern u8 data_02128308[];
-extern E data_02128584[];
+extern E gEfxFirstActorPaletteTransitionByteCount[];
 extern u8 data_02128340[];
 extern void EfxElement_SetSceneActorCaptureEnabled(u32);
 extern void EfxPool_RequestReleaseThunk(u32);
@@ -56,7 +56,7 @@ void EfxPool_RequestSharedResourceCleanup(void)
     i = 0;
     goto cond;
 body:
-    e = &data_02128584[i];
+    e = &gEfxFirstActorPaletteTransitionByteCount[i];
     if (e->w4 != 0) {
         Mem_FreeAny(e->w4);
         e->w4 = 0;

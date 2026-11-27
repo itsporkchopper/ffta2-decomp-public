@@ -95,10 +95,10 @@ typedef struct {
 } E2;
 
 extern u32 data_021310fc;
-extern E data_02131130[];
+extern E gBattleMenuFirstRememberedChoiceValue[];
 extern E2 data_02131132[];
-extern V4 data_0213110c;
-extern G data_0213111c;
+extern V4 gBattleMenuChoiceResult;
+extern G gBattleMenuChoiceConfiguration;
 extern void BattleMenu_ResetChoiceState(void);
 extern void BattleMenu_CreateCurrentChoiceList(S *s, u32 a);
 extern void UiObj_SendReadyMessage(S *s, s32 a, s32 b);
@@ -173,10 +173,10 @@ s32 BattleMenu_HandleChoiceHostMessage(S *s, u32 *msg)
             BattleMenu_ResetChoiceState();
         }
         if (q->m1 != 0 && q->idx != 11 && q->idx != 12) {
-            data_02131130[q->idx].a = q->m1;
+            gBattleMenuFirstRememberedChoiceValue[q->idx].a = q->m1;
             data_02131132[q->idx].b = q->m2;
         }
-        data_0213110c = s->v5b4;
+        gBattleMenuChoiceResult = s->v5b4;
         BattleMenu_CreateCurrentChoiceList(s, q->b7);
         if (s->f7d4 == 0xff) {
             UiObj_SendReadyMessage(s, 0, 0);
@@ -263,7 +263,7 @@ s32 BattleMenu_HandleChoiceHostMessage(S *s, u32 *msg)
             } else {
                 Sound_PlayMenuEffect(1);
                 BattleMenu_ProcessChoiceConfirmation(s);
-                data_02131130[s->w.state].a = Obj_GetSelectedItemById(s->f84);
+                gBattleMenuFirstRememberedChoiceValue[s->w.state].a = Obj_GetSelectedItemById(s->f84);
                 data_02131132[s->w.state].b = Obj_GetChoiceDisplayRowById(s->f84, Obj_GetChoiceIndexById(s->f84));
                 Obj_RequestCloseById(s->f84);
                 s->w.x15 = 0;
@@ -276,7 +276,7 @@ s32 BattleMenu_HandleChoiceHostMessage(S *s, u32 *msg)
             if (BattleMenu_ProcessChoiceCancelRequest(s) != 0) {
             fe34:
                 Sound_PlayMenuEffect(4);
-                data_02131130[s->w.state].a = 0;
+                gBattleMenuFirstRememberedChoiceValue[s->w.state].a = 0;
                 data_02131132[s->w.state].b = 0;
                 Obj_RequestCloseById(s->f84);
                 s->w.x15 = 0;
@@ -313,10 +313,10 @@ s32 BattleMenu_HandleChoiceHostMessage(S *s, u32 *msg)
             break;
         case 6:
             if (s->w.fA != 0) {
-                data_0213110c = s->v5b4;
+                gBattleMenuChoiceResult = s->v5b4;
             }
-            data_0213111c.m1 = data_02131130[s->w.state].a;
-            data_0213111c.m2 = data_02131132[s->w.state].b;
+            gBattleMenuChoiceConfiguration.m1 = gBattleMenuFirstRememberedChoiceValue[s->w.state].a;
+            gBattleMenuChoiceConfiguration.m2 = data_02131132[s->w.state].b;
             UiObj_RequestDestroy(s);
             if (s != 0) {
                 s->f78 |= 0x80;

@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { u32 f0, f4; u8 *p; s32 fc, f10, f14; u32 f18; s32 f1c; } G;
-extern G data_02129960;
+extern G gGraphicsHBlankEffectState;
 extern const s16 data_02114774[];
 extern u8 data_027e0000[];
 extern s32 DualScreen3D_GetSwapParity(void);
@@ -15,28 +15,28 @@ void Graphics_HandleHBlankEffects(void)
     u32 vc;
     u8 *p;
     vc = *(vu16 *)0x4000006;
-    data_02129960.f1c = data_02129960.f1c + data_02129960.fc;
-    p = data_02129960.p;
+    gGraphicsHBlankEffectState.f1c = gGraphicsHBlankEffectState.f1c + gGraphicsHBlankEffectState.fc;
+    p = gGraphicsHBlankEffectState.p;
     if (p != 0 && (s32)vc < 0xc0) {
         s32 fx = FXC(100.0f * (float)(s32)vc);
-        s32 m = (s32)(((s64)data_02129960.f10 * fx + 0x800) >> 12);
-        s32 ang = (u16)((m >> 12) + (data_02129960.f1c >> 12));
+        s32 m = (s32)(((s64)gGraphicsHBlankEffectState.f10 * fx + 0x800) >> 12);
+        s32 ang = (u16)((m >> 12) + (gGraphicsHBlankEffectState.f1c >> 12));
         s32 sn = data_02114774[(ang >> 4) * 2];
-        s32 r = (s32)((float)(data_02129960.f14 >> 12) * ((float)sn / 4096.0f));
+        s32 r = (s32)((float)(gGraphicsHBlankEffectState.f14 >> 12) * ((float)sn / 4096.0f));
         if (*(u32 *)(p + 0x80) != 0) G3X_SetHOffset(r);
-        if (*(u32 *)(data_02129960.p + 0x84) != 0) *(vu32 *)0x4000014 = r & 0x1ff;
-        if (*(u32 *)(data_02129960.p + 0x88) != 0) *(vu32 *)0x4000018 = r & 0x1ff;
-        if (*(u32 *)(data_02129960.p + 0x8c) != 0) *(vu32 *)0x4000038 = (func_020838c4() << 8) + (r << 8);
+        if (*(u32 *)(gGraphicsHBlankEffectState.p + 0x84) != 0) *(vu32 *)0x4000014 = r & 0x1ff;
+        if (*(u32 *)(gGraphicsHBlankEffectState.p + 0x88) != 0) *(vu32 *)0x4000018 = r & 0x1ff;
+        if (*(u32 *)(gGraphicsHBlankEffectState.p + 0x8c) != 0) *(vu32 *)0x4000038 = (func_020838c4() << 8) + (r << 8);
     }
-    if (data_02129960.f4 != 0 && (s32)vc < 0xc0) {
-        if (data_02129960.f0 != 0 && DualScreen3D_GetSwapParity() == 0) {
-            if (data_02129960.f18 != 0) {
+    if (gGraphicsHBlankEffectState.f4 != 0 && (s32)vc < 0xc0) {
+        if (gGraphicsHBlankEffectState.f0 != 0 && DualScreen3D_GetSwapParity() == 0) {
+            if (gGraphicsHBlankEffectState.f18 != 0) {
                 if ((s32)vc <= 0x40) { SETD(0xf00); } else { SETD(0x1f00); }
             } else {
                 if ((s32)vc >= 0x80) { SETD(0xf00); } else { SETD(0x1f00); }
             }
-        } else if (data_02129960.f0 == 0 && DualScreen3D_GetSwapParity() != 0) {
-            if (data_02129960.f18 != 0) {
+        } else if (gGraphicsHBlankEffectState.f0 == 0 && DualScreen3D_GetSwapParity() != 0) {
+            if (gGraphicsHBlankEffectState.f18 != 0) {
                 if ((s32)vc <= 0x40) { SETD(0xf00); } else { SETD(0x1f00); }
             } else {
                 if ((s32)vc >= 0x80) { SETD(0xf00); } else { SETD(0x1f00); }

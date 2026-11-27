@@ -4,7 +4,7 @@ typedef struct { u8 pad[0xc]; void (*f0c)(s32); } Ctx;
 extern struct { u32 pad[3]; u32 fc; } data_0211d2ac;
 extern u8 gMenuGraphicsUpperLabelTextObjectId, gMenuGraphicsMessageLineTextObjectId;
 extern u8 data_0211d2a0;
-extern u8 data_02130dc8;
+extern u8 gMenuGraphicsSharedSubObjPaletteResource7;
 extern struct { u8 pad[0x864]; u32 f0 : 1; u32 f1 : 1; u32 f2 : 1; u32 f3 : 1; u32 f4 : 1; u32 f5 : 1; u32 f6 : 1; u32 f7 : 1; u32 f8 : 1; } data_02130510;
 extern struct { u32 pad[7]; u32 f1c; } data_02130174x;
 extern u32 data_02130174[];
@@ -189,7 +189,7 @@ c3:
     if (j < 6) goto b3;
     MenuGraphics_RunMirroredUnitPreviewSequence(c);
     MenuGraphics_DestroySubDisplayMessageTextIfValid(&h);
-    MenuGraphics_ReleaseSubObjPalette(&data_02130dc8, 0);
+    MenuGraphics_ReleaseSubObjPalette(&gMenuGraphicsSharedSubObjPaletteResource7, 0);
     MenuGraphics_ReleaseSubBgTilemap(B, 0, 0);
     data_02130510.f8 = 0;
     for (;;) {

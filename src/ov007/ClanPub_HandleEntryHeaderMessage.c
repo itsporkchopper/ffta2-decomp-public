@@ -35,7 +35,7 @@ typedef struct MenuWidgetLayoutRectAccess {
 
 typedef struct MenuWidgetTransitionWords { u16 v[8]; } MenuWidgetTransitionWords;
 
-extern u32 data_0212f28c;
+extern u32 gUiWindowSharedStatusLayoutResource;
 extern u8 gClanPubEntryHeaderResourceLoadDescriptor[];
 extern MenuWidgetTransitionWords gClanPubEntryHeaderTransitions;
 extern u8 gClanPubEntryHeaderResourceName[];
@@ -76,7 +76,7 @@ u32 ClanPub_HandleEntryHeaderMessage(ClanPubEntryHeaderAccess *window, ClanPubEn
         window->layoutResource = *(u32 *)(initArgs + 4);
         window->cacheWasPresent = 0;
         descriptorCount = 1;
-        if (data_0212f28c != 0) {
+        if (gUiWindowSharedStatusLayoutResource != 0) {
             window->cacheWasPresent = 1;
             descriptorCount--;
         }
@@ -98,7 +98,7 @@ u32 ClanPub_HandleEntryHeaderMessage(ClanPubEntryHeaderAccess *window, ClanPubEn
         UiObj_SetDrawPriority(window, 0x65);
         UiObj_ShowTree(window);
         if (window->cacheWasPresent == 0) {
-            data_0212f28c = ResourceLoad_GetFilePayloadByKey(window->resourceLoadGroup, gClanPubEntryHeaderResourceName);
+            gUiWindowSharedStatusLayoutResource = ResourceLoad_GetFilePayloadByKey(window->resourceLoadGroup, gClanPubEntryHeaderResourceName);
         }
         UiWindow_CreateSharedWindows(0);
         UiTextPanel_SetGroupOffset(2, 0, 0x2c);
@@ -121,7 +121,7 @@ u32 ClanPub_HandleEntryHeaderMessage(ClanPubEntryHeaderAccess *window, ClanPubEn
     case 2:
         UiWindow_ReleaseSharedWindows(0);
         if (window->cacheWasPresent == 0) {
-            data_0212f28c = 0;
+            gUiWindowSharedStatusLayoutResource = 0;
         }
         if (window->resourceLoadGroup != 0) {
             ResourceLoad_RequestDestroy(window->resourceLoadGroup);

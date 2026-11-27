@@ -14,8 +14,8 @@ typedef struct { u32 f0; u16 h[8]; s32 a : 1; s32 b : 1; s32 rest : 30; u8 b18; 
 typedef struct { u8 pad[8]; u32 f8; s16 hc; s16 he; u16 h10; u8 pad12[10]; u32 f1c; } X;
 typedef struct { u16 h0, h2, h4, h6, h8, ha; } T;
 extern T gUiWindowEntryResultCounterElementIds[];
-extern u32 (data_02131b8c);
-extern u16 (data_02131b86);
+extern u32 (gTextEntryDetailSubstitutionValue);
+extern u16 (gTextSubstitutionToken17MessageId);
 extern u32 MenuWidget_BuildEntryGroupSummary(u32 a, L *b);
 extern void MenuWidget_GetEntryResultValues(u32 a, void *b, s32 c);
 extern u32 UiWindow_ApplyEntryResultBonus(u32 a, u32 b);
@@ -68,7 +68,7 @@ void UiWindow_ApplyAndDisplayEntryResults(O *o)
     if (o->h9c != 0) {
         E *e0;
         if (!o->fd8_2) o->h9c = UiWindow_ApplyEntryResultBonus(o->h9c, 0);
-        data_02131b8c = o->h9c;
+        gTextEntryDetailSubstitutionValue = o->h9c;
         e0 = o->e;
         off = o->b86 << 2;
         q = &e0[o->b86];
@@ -103,7 +103,7 @@ c1:
     eb = o->e;
     one = 1;
     if (i < o->ba1) goto b1;
-    data_02131b86 = o->h84 + 0x770 + 0x1000;
+    gTextSubstitutionToken17MessageId = o->h84 + 0x770 + 0x1000;
     xx = UiElement_FindById((u8 *)o + 0x24, 0x4a);
     UiText_SetMessage(xx, 0xaff8, 0);
     u = Msg_MeasureMaxLineWidth(0xaff8, xx->f1c);

@@ -9,8 +9,8 @@ extern struct { u8 pad[0x90]; E e[0x18]; } *data_0213050c;
 extern s32 data_02130c04[];
 extern u8 data_02130d78[];
 extern struct { u8 pad[0x18]; void *f18; } data_02130da0;
-extern u8 data_02130dc8[];
-extern struct { u8 pad[0x14]; void *f14; } data_02130dec;
+extern u8 gMenuGraphicsSharedSubObjPaletteResource7[];
+extern struct { u8 pad[0x14]; void *f14; } gMenuGraphicsUnitStripObjPaletteResource;
 extern s16 data_0211d2bc[];
 extern s16 data_0211d2be[];
 extern void MenuGraphics_StartSubDisplayMessageTransition(s32);
@@ -133,10 +133,10 @@ c0:
             Mem_FreeThunk(data_02130da0.f18);
             data_02130da0.f18 = 0;
         }
-        MenuGraphics_ReleaseSubObjPalette(data_02130dc8, 0);
-        if (data_02130dec.f14 != 0) {
-            Mem_FreeThunk(data_02130dec.f14);
-            data_02130dec.f14 = 0;
+        MenuGraphics_ReleaseSubObjPalette(gMenuGraphicsSharedSubObjPaletteResource7, 0);
+        if (gMenuGraphicsUnitStripObjPaletteResource.f14 != 0) {
+            Mem_FreeThunk(gMenuGraphicsUnitStripObjPaletteResource.f14);
+            gMenuGraphicsUnitStripObjPaletteResource.f14 = 0;
         }
         data_02130510.f6d6 = 0;
         list = Battle_GetUnitTable();

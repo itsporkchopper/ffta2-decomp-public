@@ -38,7 +38,7 @@ typedef struct {
 } M;
 
 extern struct { u32 pad[2]; W *f8; } data_02131ce0;
-extern const char data_0211b6e8[];
+extern const char gUiWindowEntryGrowthAndRewardsLoadDescriptors[];
 extern s32 ResourceLoad_GetEntryDataHeader(void);
 extern s32 SystemData_GetTable(s32);
 extern s32 ResourceLoad_Start(const char *, s32, W *);
@@ -69,7 +69,7 @@ s32 UiWindow_HandleEntryGrowthAndItemRewardsMessage(W *self, M *m)
                 r5 = 4;
             }
         }
-        self->f90 = ResourceLoad_Start(data_0211b6e8, r5, self);
+        self->f90 = ResourceLoad_Start(gUiWindowEntryGrowthAndRewardsLoadDescriptors, r5, self);
         UiObj_SetRect(self, 0, 0, 0x100, 0xc0);
         if (EventAudio_IsStreamActive() != 0) {
             AudioStream_FadeVolumePercent(0x1e, 0);

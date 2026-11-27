@@ -1,7 +1,7 @@
 #include "types.h"
 #pragma opt_strength_reduction off
 
-extern u8 data_02128050[];
+extern u8 gEfxFirstAttachmentTileKey[];
 extern u8 data_02128051[];
 extern u8 data_02128052[];
 
@@ -18,7 +18,7 @@ void Efx_GetAttachmentTilePosition(u32 a, u8 *b, u8 *c)
     i = 0;
     goto cond;
 body:
-    if (a == data_02128050[i * 3]) {
+    if (a == gEfxFirstAttachmentTileKey[i * 3]) {
         *b = data_02128051[i * 3];
         *c = data_02128052[i * 3];
         return;

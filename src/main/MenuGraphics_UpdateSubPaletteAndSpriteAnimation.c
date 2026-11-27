@@ -4,7 +4,7 @@ typedef struct { Pr p[10]; } Tab;
 typedef struct { u32 pad0; u16 *f4; u8 pad8[0x2a]; u8 b32; u8 b33; u32 f34; } G;
 typedef struct { u32 pos; s8 dir; } A;
 typedef struct { u32 pad[3]; u8 *f0c; } H;
-extern G data_02132208;
+extern G gMenuGraphicsSubTilemapSceneControl;
 extern A data_0211e770;
 extern H data_02132280;
 extern const Tab gMenuGraphicsAnimatedSubSpriteYPositions;
@@ -25,7 +25,7 @@ void MenuGraphics_UpdateSubPaletteAndSpriteAnimation(void)
     Tab t;
     if ((m & 1) == 0 && m != 4) return;
     if (m == 4 && func_020d3a5c() != 0x6e) return;
-    p = data_02132208.f4;
+    p = gMenuGraphicsSubTilemapSceneControl.f4;
     if (p == 0) return;
     pos = data_0211e770.pos + data_0211e770.dir;
     data_0211e770.pos = pos;
@@ -39,7 +39,7 @@ void MenuGraphics_UpdateSubPaletteAndSpriteAnimation(void)
         }
         idx = (data_0211e770.pos >> 2) << 4;
     } else {
-        c = data_02132208.b32;
+        c = gMenuGraphicsSubTilemapSceneControl.b32;
         if (c < 3) {
             if (pos == 0x18) {
                 data_0211e770.dir = -1;
@@ -47,7 +47,7 @@ void MenuGraphics_UpdateSubPaletteAndSpriteAnimation(void)
             } else if (pos == 0) {
                 data_0211e770.dir = 1;
                 data_0211e770.pos = 2;
-                data_02132208.b32 = c + 1;
+                gMenuGraphicsSubTilemapSceneControl.b32 = c + 1;
             }
         } else if (pos == 0x30) {
             data_0211e770.pos = pos - 1;
@@ -55,9 +55,9 @@ void MenuGraphics_UpdateSubPaletteAndSpriteAnimation(void)
         idx = (data_0211e770.pos / 3) << 4;
     }
     TransferQueue_Push(0x1f, 0x1e0, p + idx, 0x20);
-    if (data_02132208.f34++ <= 0x14) return;
+    if (gMenuGraphicsSubTilemapSceneControl.f34++ <= 0x14) return;
     if (Graphics_IsScreenFadeComplete(2) == 0) return;
-    b33 = data_02132208.b33;
+    b33 = gMenuGraphicsSubTilemapSceneControl.b33;
     if (b33 >= 0x6e) return;
     if (m == 3) return;
     t = gMenuGraphicsAnimatedSubSpriteYPositions;
@@ -66,6 +66,6 @@ void MenuGraphics_UpdateSubPaletteAndSpriteAnimation(void)
         if ((u32)m > 0x14) v = 0xc8;
         MenuGraphics_DrawSubSprites(-1, data_02132280.f0c + (b33 / 2 + 5) * 8, v, ((u8 *)&t)[(m - 1) / 2], 0, 1, -1, 1);
     }
-    data_02132208.b33++;
+    gMenuGraphicsSubTilemapSceneControl.b33++;
     G2x_SetBlendAlpha_(0x4001050, 0, 0x1f, 6, 8);
 }

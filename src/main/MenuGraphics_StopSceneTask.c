@@ -9,23 +9,23 @@ typedef struct {
     s16 f12;
 } E14;
 
-extern s32 data_0213210c;
-extern s32 data_02132110[];
+extern s32 gMenuGraphicsSceneTaskIndex;
+extern s32 gMenuGraphicsSceneTaskDescriptorIndices[];
 extern E14 data_02132164[];
-extern s32 data_02132108;
+extern s32 gMenuGraphicsSceneTaskHandle;
 extern void Task_Kill(s32);
 extern void MenuGraphics_ReleaseSubScreenBgAndObjResources(void);
 
 void MenuGraphics_StopSceneTask(void)
 {
-    s32 i = data_02132110[data_0213210c];
+    s32 i = gMenuGraphicsSceneTaskDescriptorIndices[gMenuGraphicsSceneTaskIndex];
     E14 *e = &data_02132164[i];
-    if (data_02132108 != 0) {
+    if (gMenuGraphicsSceneTaskHandle != 0) {
         if (e->f8 != 0) {
             e->f8();
         }
-        Task_Kill(data_02132108);
-        data_02132108 = 0;
+        Task_Kill(gMenuGraphicsSceneTaskHandle);
+        gMenuGraphicsSceneTaskHandle = 0;
     }
     if (i == 3) {
         MenuGraphics_ReleaseSubScreenBgAndObjResources();

@@ -49,8 +49,8 @@ typedef struct Nd {
 extern G gGraphicsCurrentScreenFadeValues;
 typedef s8 FadeByte;
 extern FadeByte data_0212ee18[];
-extern T data_0212eb58[];
-extern T data_0212ed98[];
+extern T gGraphicsFirstActorPaletteTransformBufferState[];
+extern T gGraphicsMapPaletteTransformState[];
 extern U data_0212edd8;
 extern struct { u8 pad[0xb4]; u16 hb4; } data_0212ed3c;
 
@@ -151,7 +151,7 @@ c0:
     goto c1;
 b1:
     if (node == 0) goto done1;
-    t = &data_0212eb58[i];
+    t = &gGraphicsFirstActorPaletteTransformBufferState[i];
     if (t->b0 == 0 && GraphicsTransferQueue_ContainsTransfer(PaletteHeap_GetMappedAddress(t->id), t->pal) == 0) {
         t->b0 = 1;
         j = 0;
@@ -182,7 +182,7 @@ done1:
     goto cd5;
 bd5:
     if (k == 1 && Scene3D_HasWeatherResource() == 0) goto nx5;
-    t2 = &data_0212ed98[k];
+    t2 = &gGraphicsMapPaletteTransformState[k];
     if (t2->b0 == 0 && GraphicsTransferQueue_ContainsTransfer(PaletteHeap_GetMappedAddress(t2->id), t2->pal) == 0) {
         t2->b0 = 1;
         j = 0;

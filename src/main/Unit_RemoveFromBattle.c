@@ -28,7 +28,7 @@ extern void Unit_ClearBattleRelations(UnitBattleRemovalView *a);
 extern void Unit_ClearAdjacentTileFlagCodes(UnitBattleRemovalView *a);
 extern void BattleSlot_ClearRecord(void *t);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern s32 func_0209177c(void);
+extern s32 EventScript_GetSceneCheckResult(void);
 extern void Unit_ClearRecord(UnitBattleRemovalView *a);
 
 static inline BOOL nzb(u32 v)
@@ -79,7 +79,7 @@ void Unit_RemoveFromBattle(UnitBattleRemovalView *unit)
     }
     if (r6) {
         if (!tm(unit, 0x10)) {
-            if (func_0209177c() == 2) unit->fa &= ~0x800;
+            if (EventScript_GetSceneCheckResult() == 2) unit->fa &= ~0x800;
             if (tm(unit, 0x800)) {
                 r7 = r6 = 1;
                 if (!Unit_TestFlagSafe(unit, 1)) {

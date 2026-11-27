@@ -1,11 +1,11 @@
 #include "types.h"
 typedef struct { u8 p0[0x6cc]; s32 f6cc; } G;
 extern G data_02130510;
-extern u8 data_02130bdc[];
+extern u8 gMenuGraphicsStatusTextObjectId[];
 extern void Obj_DestroyById(void *p);
 extern void MenuGraphics_ResetStatusTextCache(u32 v);
 void MenuGraphics_ClearUnitStripTextObjects(void)
 {
-    if (data_02130510.f6cc != -1) Obj_DestroyById(data_02130bdc);
+    if (data_02130510.f6cc != -1) Obj_DestroyById(gMenuGraphicsStatusTextObjectId);
     MenuGraphics_ResetStatusTextCache(0);
 }

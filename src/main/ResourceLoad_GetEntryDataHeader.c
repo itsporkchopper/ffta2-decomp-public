@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern u32 data_02131448[];
+extern u32 gResourceLoadEntryDataPayloads[];
 
 u32 ResourceLoad_GetEntryDataHeader(void)
 {
-    return data_02131448[0];
+    return gResourceLoadEntryDataPayloads[0];
 }

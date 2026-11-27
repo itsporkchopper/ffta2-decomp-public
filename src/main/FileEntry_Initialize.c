@@ -1,11 +1,11 @@
 #include "types.h"
 
-extern u8 data_021261e4[];
-extern u8 data_0212619c[];
+extern u8 gFileEntryBlockingFile[];
+extern u8 gFileEntryArchiveFile[];
 extern u8 data_02126194;
 extern u32 data_021276fc;
-extern u8 data_02127634[];
-extern u32 data_021276f4;
+extern u8 gFileEntryReadThread[];
+extern u32 gFileEntryReadThreadEnabled;
 extern u8 data_02126e30[];
 
 extern void FS_InitFile(u8 *p);
@@ -16,11 +16,11 @@ extern void OS_CreateThread(u8 *a, void (*f)(void), u32 c, u8 *d, u32 e, u32 g);
 
 void FileEntry_Initialize(void)
 {
-    FS_InitFile(data_021261e4);
-    FS_InitFile(data_0212619c);
+    FS_InitFile(gFileEntryBlockingFile);
+    FS_InitFile(gFileEntryArchiveFile);
     data_02126194 = 0;
     FileEntry_LoadIndicesAndResetSlots();
     data_021276fc = OS_GetLockID();
-    OS_CreateThread(data_02127634, FileEntry_ReadThreadMain, 0, data_02126e30 + 0x804, 0x800, 0x12);
-    data_021276f4 = 1;
+    OS_CreateThread(gFileEntryReadThread, FileEntry_ReadThreadMain, 0, data_02126e30 + 0x804, 0x800, 0x12);
+    gFileEntryReadThreadEnabled = 1;
 }

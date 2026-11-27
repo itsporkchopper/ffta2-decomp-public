@@ -2,7 +2,7 @@
 typedef struct { s32 f0; s32 f4; } P;
 typedef struct { u8 pad[0x38]; s32 f38; P f3c[8]; u8 pad2[8]; } T;
 extern T gUiTextureCache[];
-extern s32 data_0212f31c[];
+extern s32 gUiTextureSharedPixelPoolOffset[];
 extern void MI_CpuFill8(void *, u32, u32);
 void UiTexture_InitCache(void) {
     T *p = gUiTextureCache;
@@ -24,6 +24,6 @@ jcond:
     p++;
 cond:
     if (i < 0x18) goto body;
-    MI_CpuFill8(data_0212f31c, 0, 0x10);
-    data_0212f31c[0] = -1;
+    MI_CpuFill8(gUiTextureSharedPixelPoolOffset, 0, 0x10);
+    gUiTextureSharedPixelPoolOffset[0] = -1;
 }

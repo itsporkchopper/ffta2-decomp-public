@@ -10,7 +10,7 @@ extern s32 SaveMenu_WriteBackupBlocking(void *o, void *h, void *buf, s32 five, s
 extern s32 strcmp(void *a, void *b);
 extern s32 Language_InitializeResourceIndexFromOwnerInfo(void);
 extern void Language_SetResourceIndex(s32 v);
-extern u8 data_0211e874[];
+extern u8 gSaveMenuLanguageRecordSignatureStorage[];
 
 s32 SaveMenu_LoadOrInitializeLanguageRecord(void *h, s32 n)
 {
@@ -21,7 +21,7 @@ s32 SaveMenu_LoadOrInitializeLanguageRecord(void *h, s32 n)
     if (r == 0) {
         v = l.v;
         l.v = 0;
-        if (strcmp(data_0211e874, l.t) == 0 && v >= 0 && v <= 3 && v != 1) {
+        if (strcmp(gSaveMenuLanguageRecordSignatureStorage, l.t) == 0 && v >= 0 && v <= 3 && v != 1) {
             Language_SetResourceIndex(v);
         } else {
             l.v = Language_InitializeResourceIndexFromOwnerInfo();

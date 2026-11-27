@@ -2,7 +2,7 @@
 typedef struct { u8 b0 : 1; } Bit0;
 
 extern u8 *gAuctionSub;
-extern struct { s8 value; } data_021318a4;
+extern struct { s8 value; } gAuctionOutcomeSequencePending;
 
 extern u8 *func_020e89a0(void);
 extern s32 SaveData_GetByteVariable(s32);
@@ -177,7 +177,7 @@ b5:
         if (a == 0) {
             if (w != 0) {
                 icon = 0x3ea2;
-                if (data_021318a4.value != 0 && x8 == 0 && (((Bit0 *)(q + 0x9c))->b0)) goto have;
+                if (gAuctionOutcomeSequencePending.value != 0 && x8 == 0 && (((Bit0 *)(q + 0x9c))->b0)) goto have;
                 if (*(s8 *)(gAuctionSub + i + 0x3d4) != 0 && x8 == 0 && (((Bit0 *)(q + 0x9c))->b0)) goto have;
                 {
                     s32 k = q[v + 0x14];

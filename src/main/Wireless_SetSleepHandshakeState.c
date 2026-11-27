@@ -1,6 +1,6 @@
 #include "types.h"
-extern s8 data_02129a68[];
+extern s8 gWirelessOverlayStatusBytes[];
 void Wireless_SetSleepHandshakeState(s8 v)
 {
-    data_02129a68[4] = v;
+    gWirelessOverlayStatusBytes[4] = v;
 }

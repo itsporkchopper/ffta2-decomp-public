@@ -26,8 +26,8 @@ typedef struct {
     u32 f124;
 } O;
 extern u8 gUiWindowSegmentedSequenceSoundPlayerLoadDescriptor[];
-extern u8 data_0211b5fc[];
-extern u8 data_0211e63c[];
+extern u8 gUiWindowSegmentedTextLayoutLoadDescriptor[];
+extern u8 gUiWindowSegmentedTextLayoutKeyStorage[];
 extern u32 ResourceLoad_Start(void *s, s32 a, void *o);
 extern void UiWindow_OpenSegmentedSequenceMessage(O *o);
 extern void UiWindow_CreateSegmentedPageRequest(O *o, u32 b);
@@ -70,7 +70,7 @@ s32 UiWindow_HandleSegmentedTextSequenceHost(O *o, M *m)
         if (((s32)(o->f9c << 31) >> 31) != 0) {
             o->f124 = ResourceLoad_Start(gUiWindowSegmentedSequenceSoundPlayerLoadDescriptor, 2, o);
         } else if (((s32)(o->f9c << 29) >> 31) != 0) {
-            o->f124 = ResourceLoad_Start(data_0211b5fc, 1, o);
+            o->f124 = ResourceLoad_Start(gUiWindowSegmentedTextLayoutLoadDescriptor, 1, o);
         } else {
             o->f124 = ResourceLoad_Start(0, 0, o);
         }
@@ -80,7 +80,7 @@ s32 UiWindow_HandleSegmentedTextSequenceHost(O *o, M *m)
         UiWindow_OpenSegmentedSequenceMessage(o);
         goto done7;
     old:
-        UiWindow_CreateSegmentedPageRequest(o, ResourceLoad_GetFilePayloadByKey(o->f124, data_0211e63c));
+        UiWindow_CreateSegmentedPageRequest(o, ResourceLoad_GetFilePayloadByKey(o->f124, gUiWindowSegmentedTextLayoutKeyStorage));
     done7:
         UiObj_SetRect(o, 0, 0, 0x100, 0xc0);
         UiObj_ShowTree(o);

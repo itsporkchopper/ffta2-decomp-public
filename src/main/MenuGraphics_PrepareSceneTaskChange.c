@@ -9,10 +9,10 @@ typedef struct {
     s16 f12;
 } E14;
 
-extern s32 data_0213210c;
-extern s32 data_02132110[];
+extern s32 gMenuGraphicsSceneTaskIndex;
+extern s32 gMenuGraphicsSceneTaskDescriptorIndices[];
 extern E14 data_02132164[];
-extern s32 data_02132108;
+extern s32 gMenuGraphicsSceneTaskHandle;
 extern s32 data_02132104;
 extern s32 MenuGraphics_ResolveSceneIndex(s32);
 extern void Task_Kill(s32);
@@ -20,19 +20,19 @@ extern void MenuGraphics_ReleaseSubScreenBgAndObjResources(void);
 
 void MenuGraphics_PrepareSceneTaskChange(s32 a)
 {
-    s32 cur = data_0213210c;
+    s32 cur = gMenuGraphicsSceneTaskIndex;
     s32 nxt = MenuGraphics_ResolveSceneIndex(a);
-    s32 c1 = data_02132110[cur];
+    s32 c1 = gMenuGraphicsSceneTaskDescriptorIndices[cur];
     E14 *e = &data_02132164[c1];
-    s32 c2 = data_02132110[nxt];
-    if (data_02132108 != 0) {
+    s32 c2 = gMenuGraphicsSceneTaskDescriptorIndices[nxt];
+    if (gMenuGraphicsSceneTaskHandle != 0) {
         if (e->f8 != 0) {
             e->f8();
         }
-        Task_Kill(data_02132108);
-        data_02132108 = 0;
+        Task_Kill(gMenuGraphicsSceneTaskHandle);
+        gMenuGraphicsSceneTaskHandle = 0;
     }
-    data_0213210c = nxt;
+    gMenuGraphicsSceneTaskIndex = nxt;
     data_02132104 = 1;
     if (cur == 0xd && nxt == 6) {
         data_02132104 = 0;

@@ -15,7 +15,7 @@ extern u32 data_02131a58[];
 extern C data_02131a30;
 extern u32 data_02131a08[];
 extern u32 data_021319e4[];
-extern u32 data_021319bc[];
+extern u32 gMenuGraphicsSubScreenMenuSpriteResource[];
 /* two 22-entry rows each, 0x2c bytes apart */
 extern u16 data_0213195c[];
 extern u16 data_02131904[];
@@ -58,16 +58,16 @@ void MenuGraphics_LoadSubScreenBgAndObjResources(O *o)
     MI_CpuFill8(data_021319e4, 0, 0x24);
     data_021319e4[6] = m1;
     data_021319e4[7] = 5;
-    MI_CpuFill8(data_021319bc, 0, 0x28);
-    data_021319bc[7] = m1;
-    data_021319bc[8] = 5;
+    MI_CpuFill8(gMenuGraphicsSubScreenMenuSpriteResource, 0, 0x28);
+    gMenuGraphicsSubScreenMenuSpriteResource[7] = m1;
+    gMenuGraphicsSubScreenMenuSpriteResource[8] = 5;
 
     MenuGraphics_BeginResourceLoad(data_02131a7c, 0xb, 2);
     MenuGraphics_BeginResourceLoad(data_02131a58, 0xc, 0);
     MenuGraphics_BeginResourceLoad(&data_02131a30, 0xd, 2);
     MenuGraphics_BeginResourceLoad(data_02131a08, 0xe, 2);
     MenuGraphics_BeginResourceLoad(data_021319e4, 0xf, 2);
-    MenuGraphics_BeginResourceLoad(data_021319bc, 0x10, 0);
+    MenuGraphics_BeginResourceLoad(gMenuGraphicsSubScreenMenuSpriteResource, 0x10, 0);
 
     for (;;) {
         o->f0c(1);
@@ -76,7 +76,7 @@ void MenuGraphics_LoadSubScreenBgAndObjResources(O *o)
         if (MenuGraphics_FinishTilemapLoad(&data_02131a30) == 0) continue;
         if (MenuGraphics_FinishTilemapLoad(data_02131a08) == 0) continue;
         if (MenuGraphics_FinishResourceLoad(data_021319e4) == 0) continue;
-        if (MenuGraphics_FinishSpriteLoad(data_021319bc) == 0) continue;
+        if (MenuGraphics_FinishSpriteLoad(gMenuGraphicsSubScreenMenuSpriteResource) == 0) continue;
         break;
     }
 
@@ -113,6 +113,6 @@ void MenuGraphics_LoadSubScreenBgAndObjResources(O *o)
     MenuGraphics_UploadSubBgTilemap(&data_02131a30, 0);
     MenuGraphics_UploadSubBgTilemap(data_02131a08, 2);
     MenuGraphics_UploadSubObjPalette(data_021319e4);
-    MenuGraphics_UploadSubObjTextures(data_021319bc);
+    MenuGraphics_UploadSubObjTextures(gMenuGraphicsSubScreenMenuSpriteResource);
     MenuGraphics_LoadSubResourcePositions(o, 0, data_02131aa0);
 }

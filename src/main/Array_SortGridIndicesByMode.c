@@ -2,7 +2,7 @@
 extern u16 *Battle_GetAiTargetTileIndexList(void);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void Array_SortRecordsWithWorkspace(void *a, void *b, s32 c, s32 d, u32 e);
-extern u32 data_0211aa50[];
+extern u32 gArrayGridIndexSortComparators[];
 u32 Array_SortGridIndicesByMode(u8 *o, u32 k, u32 nn)
 {
     u32 n = nn;
@@ -27,6 +27,6 @@ u32 Array_SortGridIndicesByMode(u8 *o, u32 k, u32 nn)
     o[0x24] = o[4];
     o[0x25] = o[5];
 sk:
-    Array_SortRecordsWithWorkspace(tmp, t, 2, n, data_0211aa50[k]);
+    Array_SortRecordsWithWorkspace(tmp, t, 2, n, gArrayGridIndexSortComparators[k]);
     return n;
 }

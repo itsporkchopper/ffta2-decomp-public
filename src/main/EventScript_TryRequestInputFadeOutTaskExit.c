@@ -2,7 +2,7 @@
 typedef struct { u8 pad[0xd]; u8 st; } O;
 typedef struct { u8 pad[8]; O *o; } R;
 extern struct { u32 f0; R *f4; u32 f8, fc, f10, f14; } data_0212eff8;
-BOOL func_0209c6b0(void)
+BOOL EventScript_TryRequestInputFadeOutTaskExit(void)
 {
     if (data_0212eff8.f4 != 0) {
         O *o = data_0212eff8.f4->o;

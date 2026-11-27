@@ -5,7 +5,7 @@ extern s32 Unit_GetBattleSlotProperty(s32 a, s32 b);
 extern s32 Map_GetTileHeightForMovementProfile(s32 h, void *buf);
 extern s32 Dir_FromDelta(s32 a, s32 b);
 extern BOOL Battle_TestAndStoreHeightLimitedTile(u8 *out, s32 x, s32 y, s32 w, s32 h, s32 thr, s32 ang);
-extern s8 *data_0211c118[];
+extern s8 *gBattleDirectionalTileOffsetTables[];
 #pragma opt_strength_reduction off
 s32 Battle_CollectDirectionalOffsetTiles(u8 *out, s32 a, s32 x, s32 y, s8 ax, s8 ay, s32 thr) {
     u32 cell[3];
@@ -19,7 +19,7 @@ s32 Battle_CollectDirectionalOffsetTiles(u8 *out, s32 a, s32 x, s32 y, s8 ax, s8
     s8 *p;
     if (Map_GetTileInfo(cell, x, y) == 0) return 0;
     ang = Map_GetTileHeightForMovementProfile(Unit_GetBattleSlotProperty(a, 0x45), cell);
-    tab = data_0211c118[Dir_FromDelta((s8)(ax - x), (s8)(ay - y))];
+    tab = gBattleDirectionalTileOffsetTables[Dir_FromDelta((s8)(ax - x), (s8)(ay - y))];
     func_02090140(&sz[1], &sz[0]);
     n = 0;
     i = 0;

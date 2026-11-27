@@ -11,7 +11,7 @@ typedef struct {
 } S;
 
 extern const char gBattleVisualIndicatorResourcePathFormatStorage[];
-extern const s32 data_0211e448[];
+extern const s32 gBattleVisualIndicatorResourceNames[];
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 Language_GetResourceCode(void);
 extern void OS_SPrintf(char *buf, const char *fmt, s32 a, s32 b);
@@ -36,7 +36,7 @@ s32 BattleVisual_LoadIndicatorDisplayResources(S *s, CB *c)
     i = 0;
     goto cond;
 body:
-    OS_SPrintf(buf, gBattleVisualIndicatorResourcePathFormatStorage, Language_GetResourceCode(), data_0211e448[i]);
+    OS_SPrintf(buf, gBattleVisualIndicatorResourcePathFormatStorage, Language_GetResourceCode(), gBattleVisualIndicatorResourceNames[i]);
     h[i] = File_OpenForRead(buf, &v, c);
     x = Mem_AllocHeap5Tail(v);
     FileEntry_StartRead(h[i], x, v);

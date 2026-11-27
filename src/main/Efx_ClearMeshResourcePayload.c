@@ -6,7 +6,7 @@ typedef struct {
     s32 a : 1; s32 b : 1; s32 c : 1; s32 d : 1;
 } Out;
 extern void Mem_FreeAny();
-void func_02034d14(Out *o) {
+void Efx_ClearMeshResourcePayload(Out *o) {
     if (!o->d) {
         if (o->f20) Mem_FreeAny(o->f20);
         if (o->f24) Mem_FreeAny(o->f24);

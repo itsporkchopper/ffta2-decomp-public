@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { u32 a, b, c, d, e, f, g, h, i; } G;
-extern G data_02129960;
+extern G gGraphicsHBlankEffectState;
 extern void OS_SetIrqFunction(u32 a, void (*f)(void));
 extern void OS_EnableIrqMask(u32 a);
 extern void GX_HBlankIntr(u32 a);
@@ -10,7 +10,7 @@ void Graphics_SetHBlankEffectsEnabled(u32 on)
 {
     vu16 *ime = (vu16 *)0x4000208;
     if (on) {
-        if (data_02129960.i == 0) {
+        if (gGraphicsHBlankEffectState.i == 0) {
             *ime;
             *ime = 0;
             OS_SetIrqFunction(2, Graphics_HandleHBlankEffects);
@@ -19,9 +19,9 @@ void Graphics_SetHBlankEffectsEnabled(u32 on)
             *ime;
             *ime = 1;
         }
-        data_02129960.i++;
+        gGraphicsHBlankEffectState.i++;
     } else {
-        if (--data_02129960.i != 0) return;
+        if (--gGraphicsHBlankEffectState.i != 0) return;
         *ime;
         *ime = 0;
         OS_DisableIrqMask(2);

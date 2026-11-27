@@ -1,12 +1,12 @@
 #include "types.h"
 typedef struct { u32 f0, f4, f8, fc, f10, f14; } G;
-extern G data_021318ec;
+extern G gMenuGraphicsSubScreenMenuControl;
 extern char gMenuGraphicsSubScreenHeadingTextObjectId[], gMenuGraphicsSubScreenVariableMessageTextObjectId[], gMenuGraphicsSubScreenCombinedMessageTextObjectId[], gMenuGraphicsSubScreenEncodedValueTextObjectId[];
 extern void Obj_DestroyById(void *);
 void MenuGraphics_ClearSceneTaskTextObjects(void)
 {
-    data_021318ec.f10 = 1;
-    data_021318ec.fc = 0;
+    gMenuGraphicsSubScreenMenuControl.f10 = 1;
+    gMenuGraphicsSubScreenMenuControl.fc = 0;
     Obj_DestroyById(gMenuGraphicsSubScreenHeadingTextObjectId);
     Obj_DestroyById(gMenuGraphicsSubScreenVariableMessageTextObjectId);
     Obj_DestroyById(gMenuGraphicsSubScreenCombinedMessageTextObjectId);

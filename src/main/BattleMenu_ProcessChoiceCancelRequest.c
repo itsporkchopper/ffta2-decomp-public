@@ -56,8 +56,8 @@ typedef struct {
     u32 c;
 } D;
 
-extern u32 data_02131100;
-extern struct { u16 a; u16 b; u16 c; } data_02131130;
+extern u32 gBattleMenuCurrentTextRequestEnabled;
+extern struct { u16 a; u16 b; u16 c; } gBattleMenuFirstRememberedChoiceValue;
 extern u32 Obj_GetLastChoiceKeyMaskById(u32 h);
 extern void Obj_ClearCurrentById(u32 h);
 extern void MsgGroup_Unload(s32 a);
@@ -94,7 +94,7 @@ s32 BattleMenu_ProcessChoiceCancelRequest(S *s)
             MsgGroup_Unload(0x2f);
             MsgGroup_Unload(0x1e);
             MsgGroup_Unload(0x1f);
-            data_02131100 = 0;
+            gBattleMenuCurrentTextRequestEnabled = 0;
         }
         Obj_ClearCurrentById(s->f84);
         s->w.fA = 1;
@@ -103,7 +103,7 @@ s32 BattleMenu_ProcessChoiceCancelRequest(S *s)
         UiWindow_RequestDefaultNumericWindowClose();
         UiTextPanel_HideById(0x10);
         UiTextPanel_HideById(0x20);
-        UiWindow_SetCurrentTextRequestEnabled(data_02131100);
+        UiWindow_SetCurrentTextRequestEnabled(gBattleMenuCurrentTextRequestEnabled);
         HelpWindow_RequestClose();
         return 1;
     case 1:
@@ -125,7 +125,7 @@ s32 BattleMenu_ProcessChoiceCancelRequest(S *s)
         *(u32 *)&r->a410 = f;
         r->a410.type = 2;
         r->a408 = f;
-        switch (data_02131130.c) {
+        switch (gBattleMenuFirstRememberedChoiceValue.c) {
         case 6: r->a408 = Unit_GetProperty(s->f7c, 10); break;
         case 7: r->a408 = Unit_GetProperty(s->f7c, 11); break;
         case 8: r->a408 = 0x56; break;

@@ -1,15 +1,15 @@
 #include "types.h"
 typedef struct N { struct N *next; struct N *prev; } N;
-extern N *data_0212ef14;
+extern N *gBattleTileSearchQueueAndWorkerStack;
 void Battle_EnqueueTileSearchRequest(N *n)
 {
     N *p;
     N *q;
-    if (data_0212ef14 == 0) {
-        data_0212ef14 = n;
+    if (gBattleTileSearchQueueAndWorkerStack == 0) {
+        gBattleTileSearchQueueAndWorkerStack = n;
         return;
     }
-    p = data_0212ef14;
+    p = gBattleTileSearchQueueAndWorkerStack;
     goto cond;
 body:
     p = q;

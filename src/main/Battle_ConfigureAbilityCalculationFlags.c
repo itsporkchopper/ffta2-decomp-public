@@ -2,7 +2,7 @@
 typedef struct { u8 pad[0xc4b0]; u16 f; } G;
 extern s32 func_0206346c(s32);
 extern s32 Unit_UsesAlternateAbilityCostResource(s32);
-void func_020709c0(G *g, s32 a, s32 b, s32 c, s32 d, u16 e)
+void Battle_ConfigureAbilityCalculationFlags(G *g, s32 a, s32 b, s32 c, s32 d, u16 e)
 {
     g->f &= ~0x3c;
     if (func_0206346c(a) != 0) {

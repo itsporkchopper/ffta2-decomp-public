@@ -20,7 +20,7 @@ typedef struct {
     u32 fc;
     u32 f10;
 } G;
-extern G data_02132208;
+extern G gMenuGraphicsSubTilemapSceneControl;
 
 typedef struct {
     u32 pad : 8;
@@ -28,7 +28,7 @@ typedef struct {
 } R;
 
 typedef struct { u8 b[0x28]; } E;
-extern E data_021322cc[];
+extern E gMenuGraphicsSubBg0TilemapLoadPrefix[];
 
 extern void MenuGraphics_ReleaseSubBgTilemap(void *, s32, s32);
 #pragma opt_strength_reduction off
@@ -41,18 +41,18 @@ void MenuGraphics_ReleaseSubTilemapSceneResources(void)
     i = 0;
     goto cond;
 body:
-    MenuGraphics_ReleaseSubBgTilemap(&data_021322cc[i], i, 1);
+    MenuGraphics_ReleaseSubBgTilemap(&gMenuGraphicsSubBg0TilemapLoadPrefix[i], i, 1);
     i++;
 cond:
     if (i < 4) goto body;
     MenuGraphics_ReleaseSubObjPalette(data_021322a8, 1);
     MenuGraphics_ReleaseSprites(data_02132280, 1);
     ((R *)0x4001000)->f = 0x1f;
-    data_02132208.f10 = 1;
-    data_02132208.fc = 0;
-    data_02132208.f8 = 0;
-    if (data_02132208.f4 != 0) {
+    gMenuGraphicsSubTilemapSceneControl.f10 = 1;
+    gMenuGraphicsSubTilemapSceneControl.fc = 0;
+    gMenuGraphicsSubTilemapSceneControl.f8 = 0;
+    if (gMenuGraphicsSubTilemapSceneControl.f4 != 0) {
         Mem_FreeThunk();
-        data_02132208.f4 = 0;
+        gMenuGraphicsSubTilemapSceneControl.f4 = 0;
     }
 }

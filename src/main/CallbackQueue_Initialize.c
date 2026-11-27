@@ -2,14 +2,14 @@
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
 
-extern s32 data_02125fd0;
+extern s32 gCallbackQueueVBlankCount;
 extern u32 data_02125fd4;
-extern u8 data_02125a3c[];
+extern u8 gCallbackQueueFirstHeadIndex[];
 extern u8 data_02125a40[];
 extern u8 data_02125a44[];
 extern u32 gOsThreadInfo[];
 extern u32 data_02125e4c;
-extern u8 data_02125e50[];
+extern u8 gCallbackQueueFirstWorkerThread[];
 extern u8 data_02125f10[];
 extern u8 data_027e0868[];
 extern u8 data_027e1068[];
@@ -22,12 +22,12 @@ void CallbackQueue_Initialize(u32 a)
 {
     s32 j;
     s32 i;
-    data_02125fd0 = 0;
+    gCallbackQueueVBlankCount = 0;
     data_02125fd4 = 0;
     i = 0;
     goto ocond;
 obody:
-    *(volatile u32 *)(data_02125a3c + i * 0x208) = 0;
+    *(volatile u32 *)(gCallbackQueueFirstHeadIndex + i * 0x208) = 0;
     *(volatile u32 *)(data_02125a40 + i * 0x208) = 0;
     j = 0;
     goto icond;
@@ -42,6 +42,6 @@ ocond:
     OS_InitThread();
     data_02125e4c = gOsThreadInfo[1];
     OS_SetThreadStackWarningOffset(gOsThreadInfo[1], a);
-    OS_CreateThread(data_02125e50, CallbackQueue_ThreadMain, 0, data_027e0868, 0x800, 0x14);
+    OS_CreateThread(gCallbackQueueFirstWorkerThread, CallbackQueue_ThreadMain, 0, data_027e0868, 0x800, 0x14);
     OS_CreateThread(data_02125f10, CallbackQueue_ThreadMain, 1, data_027e1068, 0x800, 0x16);
 }

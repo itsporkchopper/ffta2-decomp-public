@@ -16,8 +16,8 @@ typedef struct L {
 } L;
 
 extern struct { u8 pad[0x2b6]; u8 f2b6; u8 p[5]; s32 f2bc; } gGraphicsCurrentScreenFadeValues;
-extern E data_0212eb58[];
-extern E data_0212ed98[];
+extern E gGraphicsFirstActorPaletteTransformBufferState[];
+extern E gGraphicsMapPaletteTransformState[];
 extern u32 data_0212edd8[];
 extern u8 data_0212eb54[];
 extern u8 *Battle_GetContext(void);
@@ -44,7 +44,7 @@ void Graphics_ReleasePaletteTransformBuffers(void)
     i = 0;
     goto c1;
 b1:
-    e = &data_0212eb58[i];
+    e = &gGraphicsFirstActorPaletteTransformBufferState[i];
     if (e->f4) Mem_FreeAny(e->f4);
     if (e->f14) Mem_FreeAny(e->f14);
     if (e->f8) Mem_FreeAny(e->f8);
@@ -63,7 +63,7 @@ b2:
     if (i == 1) {
         if (Scene3D_HasWeatherResource() == 0) goto n2;
     }
-    e2 = &data_0212ed98[i];
+    e2 = &gGraphicsMapPaletteTransformState[i];
     if (e2->f4) Mem_FreeAny(e2->f4);
     if (e2->f14) Mem_FreeAny(e2->f14);
     if (e2->f8) Mem_FreeAny(e2->f8);

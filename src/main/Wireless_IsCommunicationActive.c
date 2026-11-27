@@ -1,6 +1,6 @@
 #include "types.h"
-extern s8 data_02129a68[];
+extern s8 gWirelessOverlayStatusBytes[];
 s32 Wireless_IsCommunicationActive(void)
 {
-    return data_02129a68[1];
+    return gWirelessOverlayStatusBytes[1];
 }

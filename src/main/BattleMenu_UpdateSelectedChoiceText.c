@@ -12,7 +12,7 @@ typedef struct {
     u32 f31 : 1;
 } S;
 
-extern u32 data_0213110c[4];
+extern u32 gBattleMenuChoiceResult[4];
 extern u16 gBattleMenuRetainedChoiceState;
 extern s32 Obj_GetSelectedItemById(u32 h);
 extern void BattleMenu_SetHelpTextRequest(S *s, s32 a, s32 b);
@@ -22,7 +22,7 @@ void BattleMenu_UpdateSelectedChoiceText(S *s)
 {
     s32 a = Obj_GetSelectedItemById(s->f84);
     if (s->f31 != 0) {
-        data_0213110c[3] = *(u32 *)((u8 *)s + 0x5c4 + (a - 10) * 4);
+        gBattleMenuChoiceResult[3] = *(u32 *)((u8 *)s + 0x5c4 + (a - 10) * 4);
     }
     switch (s->state) {
     case 1:

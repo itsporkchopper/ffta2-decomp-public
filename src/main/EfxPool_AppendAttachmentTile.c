@@ -1,7 +1,7 @@
 #include "types.h"
 #pragma opt_strength_reduction off
 
-extern u8 data_02128050[];
+extern u8 gEfxFirstAttachmentTileKey[];
 
 u32 EfxPool_AppendAttachmentTile(u32 a, u8 b, u8 c)
 {
@@ -13,10 +13,10 @@ u32 EfxPool_AppendAttachmentTile(u32 a, u8 b, u8 c)
     i = 0;
     goto cond;
 body:
-    if (data_02128050[i * 3] == 0) {
-        data_02128050[i * 3] = a;
-        (data_02128050 + 1)[i * 3] = b;
-        (data_02128050 + 2)[i * 3] = c;
+    if (gEfxFirstAttachmentTileKey[i * 3] == 0) {
+        gEfxFirstAttachmentTileKey[i * 3] = a;
+        (gEfxFirstAttachmentTileKey + 1)[i * 3] = b;
+        (gEfxFirstAttachmentTileKey + 2)[i * 3] = c;
         return 1;
     }
     i++;

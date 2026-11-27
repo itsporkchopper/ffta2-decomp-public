@@ -14,7 +14,7 @@ extern void BattleMapObject_TryClearTileData(u32);
 extern u32 Unit_GetProperty(u32, u32);
 extern void BattleMapObject_CreateOrReplaceTileEntry(void *, u32, u32, u32, u32);
 extern R *BattleMapObject_GetTileData(void);
-extern void func_02064028(void *);
+extern void UnitActorManager_ClearTextureUploadOnReuseSuppression(void *);
 static inline BOOL bit(u32 h)
 {
     return (Unit_GetProperty(h, 8) & 1) != 0;
@@ -44,7 +44,7 @@ L2:
     }
     BattleVisual_RunActionPresentation(self, n);
 tail:
-    func_02064028((u8 *)self + 0x1b8 + 0x9c00);
+    UnitActorManager_ClearTextureUploadOnReuseSuppression((u8 *)self + 0x1b8 + 0x9c00);
     n = func_0207b990(list, n);
 cond:
     if (n != 0) goto body;

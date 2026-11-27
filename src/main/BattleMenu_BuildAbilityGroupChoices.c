@@ -1,5 +1,5 @@
 #include "types.h"
-extern s32 data_02131100;
+extern s32 gBattleMenuCurrentTextRequestEnabled;
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void UiWindow_ReplaceAlternatingTextRequest(s32 a, void *b);
 extern void UiWindow_SetCurrentTextRequestEnabled(s32 v);
@@ -52,7 +52,7 @@ s32 BattleMenu_BuildAbilityGroupChoices(S *self, A *a, u8 *b)
     MI_CpuFill8(buf, 0, 12);
     UiWindow_ReplaceAlternatingTextRequest(n, buf);
     UiWindow_SetCurrentTextRequestEnabled(n);
-    data_02131100 = n;
+    gBattleMenuCurrentTextRequestEnabled = n;
     MI_CpuFill8(&w, n, 4);
     w.f24 = 1;
     w.f25 = 0;

@@ -2,10 +2,10 @@
 #include "types.h"
 typedef struct { u8 p[4]; u8 b4; } C;
 extern struct { u32 p; u32 f4; u32 f8; } data_02131b60;
-extern s32 func_020f4d04(u32 id);
+extern s32 MenuWidget_GetMessageImageState(u32 id);
 extern s32 func_020f216c(s32 r, u32 a);
 extern C *func_020cb344(u32 id);
-s32 func_020f4d88(u32 a, u8 *out, s32 max)
+s32 MenuWidget_CollectFilteredMessageImageIds(u32 a, u8 *out, s32 max)
 {
     u32 fl;
     s32 i;
@@ -18,7 +18,7 @@ s32 func_020f4d88(u32 a, u8 *out, s32 max)
     goto cond;
 body:
     {
-        s32 r = func_020f4d04((u16)i);
+        s32 r = MenuWidget_GetMessageImageState((u16)i);
         if (r == 0 || r == 2) {
             if (data_02131b60.f8 != 0) goto next;
         }

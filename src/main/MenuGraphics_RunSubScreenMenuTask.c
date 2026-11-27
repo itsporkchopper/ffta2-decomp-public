@@ -51,7 +51,7 @@ typedef struct {
     u8 *f1c;
 } C;
 
-extern G data_021318ec;
+extern G gMenuGraphicsSubScreenMenuControl;
 extern u8 data_02131b4c[];
 /* Declared sizes matter: mwccarm treats accesses in the upper half of a
    sized object as possibly aliased, which sets the ROM's load/store order. */
@@ -59,7 +59,7 @@ extern s32 gMenuGraphicsSubScreenHeadingTextObjectId[2];
 extern u8 data_021319b4[];
 extern u8 data_02131b0c[];
 extern s16 data_02131aa0[54];
-extern T data_021319bc;
+extern T gMenuGraphicsSubScreenMenuSpriteResource;
 extern C data_02131a30;
 extern u8 gMenuGraphicsSubScreenVariableMessageTextObjectId[];
 extern u8 gMenuGraphicsSubScreenCombinedMessageTextObjectId[];
@@ -124,7 +124,7 @@ void MenuGraphics_RunSubScreenMenuTask(O *o)
     u32 t2;
 
     cnt = (u8)(SV()[0x5e8] + 1);
-    data_021318ec.fc = data_021318ec.f10 = i = 0;
+    gMenuGraphicsSubScreenMenuControl.fc = gMenuGraphicsSubScreenMenuControl.f10 = i = 0;
     goto c1;
 b1:
     data_02131b4c[i] = 0x64;
@@ -135,16 +135,16 @@ c1:
     gMenuGraphicsSubScreenHeadingTextObjectId[3] = -1;
     gMenuGraphicsSubScreenHeadingTextObjectId[2] = -1;
     gMenuGraphicsSubScreenHeadingTextObjectId[1] = -1;
-    data_021318ec.b0 = 0xf1;
+    gMenuGraphicsSubScreenMenuControl.b0 = 0xf1;
     MI_CpuFill8(data_021319b4, 0, 5);
-    if (data_021318ec.f4 != 0) {
-        data_021318ec.f4 = 0;
+    if (gMenuGraphicsSubScreenMenuControl.f4 != 0) {
+        gMenuGraphicsSubScreenMenuControl.f4 = 0;
         Bg_ConfigureSubLayout(2);
         MenuGraphics_ResetSubDisplay();
     }
-    if (data_021318ec.f14 == 0) {
+    if (gMenuGraphicsSubScreenMenuControl.f14 == 0) {
         MenuGraphics_LoadSubScreenBgAndObjResources(o);
-        data_021318ec.f14 = 1;
+        gMenuGraphicsSubScreenMenuControl.f14 = 1;
     }
     MI_CpuFill8(data_02131b0c, 0, 0x3e);
     MI_CpuFill8(&q, 0, 0x28);
@@ -166,9 +166,9 @@ c1:
     wc:
         if (SystemData_GetTable(0xb) == 0) goto wb;
     }
-    data_021318ec.fc = 1;
+    gMenuGraphicsSubScreenMenuControl.fc = 1;
     for (;;) {
-        if (data_021318ec.f10 == 0) {
+        if (gMenuGraphicsSubScreenMenuControl.f10 == 0) {
             SubOam_ClearRange(0, -1);
             w.sbuf[0] = SV()[0x5e4];
             w.sbuf[1] = SV()[0x5e5];
@@ -192,8 +192,8 @@ c1:
                 flag = -1;
             }
             v = w.sbuf[0];
-            MenuGraphics_DrawSubSprites(-1, data_021319bc.f0c + (v / 10 + 2) * 8, P[4], P[8], 0, 0, flag, 0);
-            MenuGraphics_DrawSubSprites(-1, data_021319bc.f0c + (v % 10 + 2) * 8, (s16)(P[4] + P[12]), P[8], 0, 0, flag, 0);
+            MenuGraphics_DrawSubSprites(-1, gMenuGraphicsSubScreenMenuSpriteResource.f0c + (v / 10 + 2) * 8, P[4], P[8], 0, 0, flag, 0);
+            MenuGraphics_DrawSubSprites(-1, gMenuGraphicsSubScreenMenuSpriteResource.f0c + (v % 10 + 2) * 8, (s16)(P[4] + P[12]), P[8], 0, 0, flag, 0);
 
             if (w.sbuf[1] >= 0x63) {
                 w.sbuf[1] = 0x63;
@@ -202,8 +202,8 @@ c1:
                 flag = -1;
             }
             v = w.sbuf[1];
-            MenuGraphics_DrawSubSprites(-1, data_021319bc.f0c + (v / 10 + 2) * 8, P[5], P[9], 0, 0, flag, 0);
-            MenuGraphics_DrawSubSprites(-1, data_021319bc.f0c + (v % 10 + 2) * 8, (s16)(P[5] + P[12]), P[9], 0, 0, flag, 0);
+            MenuGraphics_DrawSubSprites(-1, gMenuGraphicsSubScreenMenuSpriteResource.f0c + (v / 10 + 2) * 8, P[5], P[9], 0, 0, flag, 0);
+            MenuGraphics_DrawSubSprites(-1, gMenuGraphicsSubScreenMenuSpriteResource.f0c + (v % 10 + 2) * 8, (s16)(P[5] + P[12]), P[9], 0, 0, flag, 0);
 
             if (w.sbuf[2] >= 0x63) {
                 w.sbuf[2] = 0x63;
@@ -212,8 +212,8 @@ c1:
                 flag = -1;
             }
             v = w.sbuf[2];
-            MenuGraphics_DrawSubSprites(-1, data_021319bc.f0c + (v / 10 + 2) * 8, P[6], P[10], 0, 0, flag, 0);
-            MenuGraphics_DrawSubSprites(-1, data_021319bc.f0c + (v % 10 + 2) * 8, (s16)(P[6] + P[12]), P[10], 0, 0, flag, 0);
+            MenuGraphics_DrawSubSprites(-1, gMenuGraphicsSubScreenMenuSpriteResource.f0c + (v / 10 + 2) * 8, P[6], P[10], 0, 0, flag, 0);
+            MenuGraphics_DrawSubSprites(-1, gMenuGraphicsSubScreenMenuSpriteResource.f0c + (v % 10 + 2) * 8, (s16)(P[6] + P[12]), P[10], 0, 0, flag, 0);
 
             if (w.sbuf[3] >= 0x63) {
                 w.sbuf[3] = 0x63;
@@ -222,23 +222,23 @@ c1:
                 flag = -1;
             }
             v = w.sbuf[3];
-            MenuGraphics_DrawSubSprites(-1, data_021319bc.f0c + (v / 10 + 2) * 8, P[7], P[11], 0, 0, flag, 0);
-            MenuGraphics_DrawSubSprites(-1, data_021319bc.f0c + (v % 10 + 2) * 8, (s16)(P[7] + P[12]), P[11], 0, 0, flag, 0);
+            MenuGraphics_DrawSubSprites(-1, gMenuGraphicsSubScreenMenuSpriteResource.f0c + (v / 10 + 2) * 8, P[7], P[11], 0, 0, flag, 0);
+            MenuGraphics_DrawSubSprites(-1, gMenuGraphicsSubScreenMenuSpriteResource.f0c + (v % 10 + 2) * 8, (s16)(P[7] + P[12]), P[11], 0, 0, flag, 0);
 
             if (w.sbuf[0] != 0) {
-                MenuGraphics_DrawSubSprites(-1, data_021319bc.f0c + 96, (s16)(P[13] - 0x60 + (w.sbuf[0] * 0x44) / 0x63), P[17], 3, 0, -1, 0);
+                MenuGraphics_DrawSubSprites(-1, gMenuGraphicsSubScreenMenuSpriteResource.f0c + 96, (s16)(P[13] - 0x60 + (w.sbuf[0] * 0x44) / 0x63), P[17], 3, 0, -1, 0);
             }
 
             if ((k = w.sbuf[1]) != 0) {
-                MenuGraphics_DrawSubSprites(-1, data_021319bc.f0c + 104, (s16)(P[14] - 0x60 + (k * 0x44) / 0x63), P[18], 3, 0, -1, 0);
+                MenuGraphics_DrawSubSprites(-1, gMenuGraphicsSubScreenMenuSpriteResource.f0c + 104, (s16)(P[14] - 0x60 + (k * 0x44) / 0x63), P[18], 3, 0, -1, 0);
             }
 
             if ((k = w.sbuf[2]) > 0) {
-                MenuGraphics_DrawSubSprites(-1, data_021319bc.f0c + 112, (s16)(P[15] - 0x60 + (k * 0x44) / 0x63), P[19], 3, 0, -1, 0);
+                MenuGraphics_DrawSubSprites(-1, gMenuGraphicsSubScreenMenuSpriteResource.f0c + 112, (s16)(P[15] - 0x60 + (k * 0x44) / 0x63), P[19], 3, 0, -1, 0);
             }
 
             if (v > 0) {
-                MenuGraphics_DrawSubSprites(-1, data_021319bc.f0c + 120, (s16)(P[16] - 0x60 + (v * 0x44) / 0x63), P[20], 3, 0, -1, 0);
+                MenuGraphics_DrawSubSprites(-1, gMenuGraphicsSubScreenMenuSpriteResource.f0c + 120, (s16)(P[16] - 0x60 + (v * 0x44) / 0x63), P[20], 3, 0, -1, 0);
             }
 
             t1 = *(u16 *)(func_020bd270() + 0x25e0);
@@ -256,7 +256,7 @@ c1:
         b3:
             k = 0;
             if ((u32)i >= nb - m) k = 1;
-            MenuGraphics_DrawSubSprites(-1, data_021319bc.f0c + k * 8, (s16)(P[0] + xo), (s16)(P[1] + yo), 0, 0, -1, 0);
+            MenuGraphics_DrawSubSprites(-1, gMenuGraphicsSubScreenMenuSpriteResource.f0c + k * 8, (s16)(P[0] + xo), (s16)(P[1] + yo), 0, 0, -1, 0);
             if (i == 11) {
                 xo = 0;
                 yo = P[3];
@@ -279,7 +279,7 @@ c1:
             n = SaveData_GetFlaggedEntryCount();
             if ((u32)n >= 0x12c) {
                 n = 0x12c;
-                MenuGraphics_DrawSubSprites(-1, data_021319bc.f0c + 0xd0, 0x8a, 0x60, 0, 0, -1, 0);
+                MenuGraphics_DrawSubSprites(-1, gMenuGraphicsSubScreenMenuSpriteResource.f0c + 0xd0, 0x8a, 0x60, 0, 0, -1, 0);
             }
             MenuGraphics_DrawSubDecimalDigits(n, P[0x4e / 2], P[0x50 / 2], P[0x52 / 2], 3, 0, -1);
             n = SV()[0x5e8];
@@ -302,10 +302,10 @@ c1:
             } else if (n == 0) {
                 if (gMenuGraphicsSubScreenHeadingTextObjectId[3] != -1) Obj_DestroyById(gMenuGraphicsSubScreenVariableMessageTextObjectId);
             }
-            if (data_021318ec.b0 != SaveData_GetCalendarDayIndex()) {
+            if (gMenuGraphicsSubScreenMenuControl.b0 != SaveData_GetCalendarDayIndex()) {
                 n = SaveData_GetCalendarMonth();
                 w.x14 = SaveData_GetCalendarDayOfMonth();
-                data_021318ec.b0 = SaveData_GetCalendarDayIndex();
+                gMenuGraphicsSubScreenMenuControl.b0 = SaveData_GetCalendarDayIndex();
                 MI_CpuFill8(&q, 0, 0x28);
                 q.f18 = 1;
                 q.f10 = 0;
@@ -364,9 +364,9 @@ c1:
                     if (gMenuGraphicsSubScreenHeadingTextObjectId[1] != -1) Obj_DestroyById(gMenuGraphicsSubScreenEncodedValueTextObjectId);
                 }
             }
-            data_021318ec.f8 = (s32)((u32)data_021318ec.f8 + 0x424u);
-            if (data_021318ec.f8 >= 0x100000) data_021318ec.f8 = 0;
-            Bg_SetSubScroll(2, 0, data_021318ec.f8 >> 12);
+            gMenuGraphicsSubScreenMenuControl.f8 = (s32)((u32)gMenuGraphicsSubScreenMenuControl.f8 + 0x424u);
+            if (gMenuGraphicsSubScreenMenuControl.f8 >= 0x100000) gMenuGraphicsSubScreenMenuControl.f8 = 0;
+            Bg_SetSubScroll(2, 0, gMenuGraphicsSubScreenMenuControl.f8 >> 12);
         }
         MenuGraphics_QueueSubOam();
         o->f0c(1);

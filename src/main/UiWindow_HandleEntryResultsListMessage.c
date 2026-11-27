@@ -11,7 +11,7 @@ typedef struct { u32 id; u8 *p; } M;
 typedef struct { u8 pad[4]; s16 h4; s16 h6; u16 h8; u16 ha; } R;
 typedef struct { u8 pad[0x14]; O *f14; } X;
 typedef struct { u16 h0; u16 pad; u32 f4; u32 f8; } I;
-extern u8 data_0211e668[];
+extern u8 gUiWindowEntryResultsListLoadDescriptors[];
 extern void MI_CpuFill8(void *a, u32 b, u32 c);
 extern u32 ResourceLoad_Start(void *a, s32 b, void *c);
 extern void ResourceLoad_RequestDestroy(u32 a);
@@ -62,7 +62,7 @@ s32 UiWindow_HandleEntryResultsListMessage(O *o, M *m)
         o->h82 = 0x3c;
         o->b7c = 1;
         MI_CpuFill8(o->fc4, 0, 0x10);
-        o->fe4 = ResourceLoad_Start(data_0211e668, 2, o);
+        o->fe4 = ResourceLoad_Start(gUiWindowEntryResultsListLoadDescriptors, 2, o);
         break;
     case 7:
         func_020cad60(0);

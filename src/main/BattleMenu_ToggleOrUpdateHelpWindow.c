@@ -9,7 +9,7 @@ typedef struct {
     u8 pad;
 } P;
 
-extern u32 data_02131100;
+extern u32 gBattleMenuCurrentTextRequestEnabled;
 extern s32 UiTextPanel_GetStateById(s32 a);
 extern s32 HelpWindow_IsClosed(void);
 extern s32 HelpWindow_IsReady(void);
@@ -35,7 +35,7 @@ s32 BattleMenu_ToggleOrUpdateHelpWindow(u8 *s, s32 n)
             v = BattleMenu_GetSelectedChoiceHelpMessageId(s);
             if (v == 0xffff) {
                 UiTextPanel_SetNormalBrightnessById(0x10, 0);
-                UiWindow_SetCurrentTextRequestEnabled(data_02131100);
+                UiWindow_SetCurrentTextRequestEnabled(gBattleMenuCurrentTextRequestEnabled);
                 Sound_PlayMenuEffect(10);
             } else {
                 UiWindow_SetCurrentTextRequestEnabled(0);
@@ -52,7 +52,7 @@ s32 BattleMenu_ToggleOrUpdateHelpWindow(u8 *s, s32 n)
         }
     } else if (HelpWindow_IsReady() != 0) {
         if (n == 0) {
-            UiWindow_SetCurrentTextRequestEnabled(data_02131100);
+            UiWindow_SetCurrentTextRequestEnabled(gBattleMenuCurrentTextRequestEnabled);
             HelpWindow_RequestClose();
             return 6;
         }

@@ -1,11 +1,11 @@
 #include "types.h"
 
-extern s32 data_0212eacc;
+extern s32 gMenuGraphicsCharacterStagingBufferReserved;
 
 void MenuGraphics_ReleaseCharacterStagingBuffer(u32 p)
 {
-    if (p != 0x6898000 || data_0212eacc == 0) {
+    if (p != 0x6898000 || gMenuGraphicsCharacterStagingBufferReserved == 0) {
         return;
     }
-    data_0212eacc = 0;
+    gMenuGraphicsCharacterStagingBufferReserved = 0;
 }

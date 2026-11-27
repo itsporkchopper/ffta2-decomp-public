@@ -2,7 +2,7 @@
 
 typedef struct E { u32 fn; u32 fn2; u32 arg; u32 a : 1; u32 q : 2; u32 i : 5; u32 id : 24; } E;
 typedef struct Q { s32 head; s32 pad; E e[32]; } Q;
-extern u8 data_02125a3c[];
+extern u8 gCallbackQueueFirstHeadIndex[];
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32 s);
 
@@ -14,8 +14,8 @@ u32 CallbackQueue_Enqueue(u32 a, u32 b, u32 c, u32 d)
     s32 cnt;
     u32 n;
     u32 s = OS_DisableInterrupts();
-    q = (Q *)(data_02125a3c + b * 0x208);
-    h = *(s32 *)(data_02125a3c + b * 0x208);
+    q = (Q *)(gCallbackQueueFirstHeadIndex + b * 0x208);
+    h = *(s32 *)(gCallbackQueueFirstHeadIndex + b * 0x208);
     cnt = 0;
     goto cond;
 body:

@@ -10,7 +10,7 @@ typedef struct {
 } E14;
 
 extern E14 data_02132164[];
-extern s32 data_02132110[];
+extern s32 gMenuGraphicsSceneTaskDescriptorIndices[];
 extern void MI_CpuFill8(void *, s32, s32);
 extern void MenuGraphics_RunSubScreenMenuTask(void);
 extern void MenuGraphics_ClearSceneTaskTextObjects(void);
@@ -42,18 +42,18 @@ void MenuGraphics_InitializeSceneTaskTables(void)
     z = i = 0;
     goto cond;
 body:
-    data_02132110[i] = z;
+    gMenuGraphicsSceneTaskDescriptorIndices[i] = z;
     i++;
 cond:
     if (i < 0x15) goto body;
-    data_02132110[3] = 7;
-    data_02132110[4] = 3;
-    data_02132110[5] = 5;
-    data_02132110[6] = 3;
-    data_02132110[0xb] = 1;
-    data_02132110[0xd] = 4;
-    data_02132110[0xe] = 3;
-    data_02132110[0xf] = 3;
-    data_02132110[0x10] = 3;
-    data_02132110[0x11] = 3;
+    gMenuGraphicsSceneTaskDescriptorIndices[3] = 7;
+    gMenuGraphicsSceneTaskDescriptorIndices[4] = 3;
+    gMenuGraphicsSceneTaskDescriptorIndices[5] = 5;
+    gMenuGraphicsSceneTaskDescriptorIndices[6] = 3;
+    gMenuGraphicsSceneTaskDescriptorIndices[0xb] = 1;
+    gMenuGraphicsSceneTaskDescriptorIndices[0xd] = 4;
+    gMenuGraphicsSceneTaskDescriptorIndices[0xe] = 3;
+    gMenuGraphicsSceneTaskDescriptorIndices[0xf] = 3;
+    gMenuGraphicsSceneTaskDescriptorIndices[0x10] = 3;
+    gMenuGraphicsSceneTaskDescriptorIndices[0x11] = 3;
 }

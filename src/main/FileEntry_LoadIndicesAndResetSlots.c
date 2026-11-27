@@ -17,10 +17,10 @@ extern struct {
     u32 pad;
     u32 f4;
 } data_02126194;
-extern u8 data_0212619c[];
+extern u8 gFileEntryArchiveFile[];
 extern u8 gFileEntries[];
 extern u8 gFileEntryQueue[];
-extern u32 data_021276f4;
+extern u32 gFileEntryReadThreadEnabled;
 
 extern s32 FileEntry_GetFileSizeByPath(const u8 *p);
 extern E *Mem_AllocFromHeap(u32 a, s32 b, u32 c, s32 d);
@@ -47,7 +47,7 @@ void FileEntry_LoadIndicesAndResetSlots(void)
     data_02126e2c = Mem_AllocFromHeap(0, m, 1, f);
     FileEntry_ReadFileBlocking(gFileEntryEffectTableReadPath, data_02126e2c, n);
     data_02126194.f4 = data_02126e30->a;
-    FS_OpenFile(data_0212619c, gFileEntryPcArchiveOpenPath);
+    FS_OpenFile(gFileEntryArchiveFile, gFileEntryPcArchiveOpenPath);
     i = 0;
     goto c1;
 b1:
@@ -62,5 +62,5 @@ b2:
     i++;
 c2:
     if (i < 0x60) goto b2;
-    data_021276f4 = 0;
+    gFileEntryReadThreadEnabled = 0;
 }

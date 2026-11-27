@@ -1,6 +1,6 @@
 #include "types.h"
-extern u32 data_02132e60;
+extern u32 gSleepEnableAndPauseRequestState;
 void Sleep_SetEnabled(u32 a)
 {
-    data_02132e60 = a;
+    gSleepEnableAndPauseRequestState = a;
 }

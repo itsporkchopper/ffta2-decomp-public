@@ -54,7 +54,7 @@ extern s32 Unit_GetProperty(u32, s32);
 extern void PartyMenu_UnloadStoredMessageGroups(Self *);
 extern void Msg_LoadGroup(s32, s32, s32);
 extern void PartyMenu_ShowMessagePanel(Self *, s32);
-extern u16 data_02131b86;
+extern u16 gTextSubstitutionToken17MessageId;
 
 static inline BOOL chk(u32 r, s32 n, u32 m) {
     return (Unit_GetProperty(r, n) & m) != 0;
@@ -126,7 +126,7 @@ s32 PartyMenu_PollCommandSelectionWindow(Self *self) {
                     self->b613 = self->b613 + 1;
                     self->h614[self->b613] = 0xcb96;
                     v = Unit_GetProperty(*self->p6c, 0x12) + 0x1770;
-                    data_02131b86 = v;
+                    gTextSubstitutionToken17MessageId = v;
                     PartyMenu_UnloadStoredMessageGroups(self);
                     Msg_LoadGroup(8, self->b605 = 6, 1);
                 }

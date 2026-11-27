@@ -8,7 +8,7 @@ typedef struct {
     u16 fl : 1;
     u32 p18;
 } N;
-extern void func_02037298(N *);
+extern void Efx_ClearSpriteSequenceResourcePayload(N *);
 
 void func_02037248(N *n, K *k) {
     n->f0 = 0;
@@ -19,5 +19,5 @@ void func_02037248(N *n, K *k) {
     n->b = k->b;
     n->p18 = 0;
     n->fl = 0;
-    func_02037298(n);
+    Efx_ClearSpriteSequenceResourcePayload(n);
 }

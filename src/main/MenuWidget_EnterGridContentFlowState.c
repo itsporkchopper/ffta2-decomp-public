@@ -42,7 +42,7 @@ typedef struct {
 } S;
 
 extern H data_02132400;
-extern u8 data_0211e7f4[];
+extern u8 gMenuWidgetGridContentItemSelectionLayoutKeyStorage[];
 
 extern void MenuWidget_BuildGridContentChoiceAvailability(void *);
 extern s32 MenuWidget_CreateValueChoiceHost(u8, void *);
@@ -90,7 +90,7 @@ s32 MenuWidget_EnterGridContentFlowState(S *s, u32 st)
             s->f98 = MenuWidget_CreateListSelectionHost(data_02132400.f8->f2, data_02132400.f8->fc, data_02132400.f8->f454);
             break;
         case 1:
-            s->f98 = ItemSelect_CreateWindow(ResourceLoad_GetFilePayloadByKey(s->fa4, data_0211e7f4), 0);
+            s->f98 = ItemSelect_CreateWindow(ResourceLoad_GetFilePayloadByKey(s->fa4, gMenuWidgetGridContentItemSelectionLayoutKeyStorage), 0);
             break;
         case 2:
             { G *g = data_02132400.f8; v = g->f0 == 5 ? 0 : (v = 0, 1); g->f2 = v; }

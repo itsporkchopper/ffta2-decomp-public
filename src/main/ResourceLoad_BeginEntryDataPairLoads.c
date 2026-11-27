@@ -2,7 +2,7 @@
 
 extern u8 gEntryDataRomIndexPath[];
 extern u8 gEntryDataPakPath[];
-extern u32 data_02131448[];
+extern u32 gResourceLoadEntryDataPayloads[];
 extern u32 data_02131450[];
 extern void ResourceLoad_ReleaseEntryDataPair(void);
 extern u32 UiResource_LoadFileByMode(u8 *a, s32 b, s32 c);
@@ -24,7 +24,7 @@ void ResourceLoad_BeginEntryDataPairLoads(u32 a, u32 b)
 body:
     {
         u32 *p = FileEntry_LoadPackedAllocatedByMode(h, nm, i + s, b, 1, 1);
-        data_02131448[i] = p[4];
+        gResourceLoadEntryDataPayloads[i] = p[4];
         data_02131450[i] = (u32)p;
         i++;
     }

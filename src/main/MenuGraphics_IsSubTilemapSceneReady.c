@@ -6,9 +6,9 @@ typedef struct {
     s32 f8;
 } B;
 
-extern B data_02132208;
+extern B gMenuGraphicsSubTilemapSceneControl;
 
 s32 MenuGraphics_IsSubTilemapSceneReady(void)
 {
-    return data_02132208.f8;
+    return gMenuGraphicsSubTilemapSceneControl.f8;
 }

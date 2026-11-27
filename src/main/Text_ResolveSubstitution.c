@@ -9,11 +9,11 @@ extern u8 *Msg_GetString(u32 a, s32 b, s32 c);
 extern void Text_FormatValueToBuffer(void *a, void *b);
 extern void Text_ExpandSubstitutions(void *a, void *b);
 extern u8 data_02131cbc[], data_02131bb2[], data_02131bb0[], data_02131ba6[], data_02131ba4[];
-extern u8 data_02131ba2[], data_02131ba0[], data_02131b86[], data_02131b84[];
+extern u8 data_02131ba2[], data_02131ba0[], gTextSubstitutionToken17MessageId[], data_02131b84[];
 extern u8 data_02131cd6[], data_02131cd4[];
 extern u8 data_02131bac[], data_02131ba8[], data_02131b9c[], data_02131b98[], data_02131b94[];
-extern u8 data_02131b90[], data_02131b8c[], data_02131b88[], data_02131cd8[], data_02131cd0[], data_02131ccc[];
-extern u8 data_02131cc8[], data_02131c90[], gAuctionThresholdLabelMessageId[], gAuctionProgressEventMessageId[], data_02131c7c[];
+extern u8 data_02131b90[], gTextEntryDetailSubstitutionValue[], data_02131b88[], data_02131cd8[], data_02131cd0[], gAuctionTextToken27Value[];
+extern u8 gAuctionTextToken28Value[], data_02131c90[], gAuctionThresholdLabelMessageId[], gAuctionProgressEventMessageId[], data_02131c7c[];
 
 u8 *Text_ResolveSubstitution(u32 id, s32 arg)
 {
@@ -82,13 +82,13 @@ u8 *Text_ResolveSubstitution(u32 id, s32 arg)
         Text_FormatValueToBuffer(data_02131b90, data_02131c7c);
         return data_02131c7c;
     case 12:
-        Text_FormatValueToBuffer(data_02131b8c, data_02131c7c);
+        Text_FormatValueToBuffer(gTextEntryDetailSubstitutionValue, data_02131c7c);
         return data_02131c7c;
     case 37:
         Text_FormatValueToBuffer(data_02131b88, data_02131c7c);
         return data_02131c7c;
     case 17:
-        return Msg_GetString(*(u16 *)data_02131b86, 0, arg);
+        return Msg_GetString(*(u16 *)gTextSubstitutionToken17MessageId, 0, arg);
     case 36:
         return Msg_GetString(*(u16 *)data_02131b84, 0, arg);
     case 13:
@@ -103,10 +103,10 @@ u8 *Text_ResolveSubstitution(u32 id, s32 arg)
         Text_FormatValueToBuffer(data_02131cd0, data_02131c7c);
         return data_02131c7c;
     case 27:
-        Text_FormatValueToBuffer(data_02131ccc, data_02131c7c);
+        Text_FormatValueToBuffer(gAuctionTextToken27Value, data_02131c7c);
         return data_02131c7c;
     case 28:
-        Text_FormatValueToBuffer(data_02131cc8, data_02131c90);
+        Text_FormatValueToBuffer(gAuctionTextToken28Value, data_02131c90);
         return data_02131c90;
     case 32:
         return Msg_GetString((u16)*(u32 *)gAuctionThresholdLabelMessageId, 0, 0);

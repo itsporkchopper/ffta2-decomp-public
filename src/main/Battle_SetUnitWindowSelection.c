@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u32 a; u32 b; } P8;
 typedef struct { u16 h; u16 h2; u32 w4; u8 b8; u8 pad[3]; u32 f; } F;
-extern F data_021298b0[];
+extern F gBattleFirstUnitWindowSelectionDescriptor[];
 extern u8 data_021298ac;
 extern s32 MenuGraphics_GetSelectedUnit(void);
 extern s32 Unit_GetProperty(s32 a, s32 b);
@@ -16,7 +16,7 @@ static inline BOOL chk(s32 d)
 
 void Battle_SetUnitWindowSelection(s32 d, s32 b, s32 idx, u16 *src)
 {
-    F *e = &data_021298b0[idx];
+    F *e = &gBattleFirstUnitWindowSelectionDescriptor[idx];
     u8 t;
     u32 h;
     if (b != 0 && d != 0) {

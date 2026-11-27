@@ -5,7 +5,7 @@ typedef struct {
     u32 f20, f24, f28, f2c; u8 p1[0x170-0x30];
     u32 f170, f174, f178, f17c, f180, f184, f188; u32 f18c;
 } Out;
-extern void func_02034d14();
+extern void Efx_ClearMeshResourcePayload();
 void func_02034c9c(Out *o, In *i) {
     o->f0 = 0; o->f4 = 0; o->f8 = 0;
     o->fc = i->a; o->fe = i->b; o->ff = i->c;
@@ -13,5 +13,5 @@ void func_02034c9c(Out *o, In *i) {
     o->f170 = 0; o->f174 = 0; o->f178 = 0; o->f17c = 0;
     o->f180 = 0; o->f184 = 0; o->f188 = 0;
     o->f18c &= ~8;
-    func_02034d14(o);
+    Efx_ClearMeshResourcePayload(o);
 }

@@ -34,7 +34,7 @@ typedef struct { u8 pad[0xc]; u32 f0c; } O8;
 extern void MI_CpuFill8(void *, u32, u32);
 extern E *Battle_AppendActionResultNode(u32);
 extern void Unit_SetFlag(u32, u32, u32);
-extern void func_020709c0(u8 *, u32, s32, s32, s32, u16);
+extern void Battle_ConfigureAbilityCalculationFlags(u8 *, u32, s32, s32, s32, u16);
 extern u32 Unit_GetBattleSlotProperty(u32, s32);
 extern u32 Unit_GetProperty(u32, u32);
 extern u8 Dir_FromDelta(s32, s32);
@@ -75,8 +75,8 @@ extern s32 func_0207620c(E *, u32);
 extern s32 func_02048c08(u32, u32);
 extern void BattleVisual_TryBuildItemArcBetweenUnits(u32, u32, u32, void *);
 extern u32 Battle_FindPositionOverrideOriginalUnit(void *, u32);
-extern s32 func_020635a4(u32);
-extern s32 func_020634c8(u32);
+extern s32 Unit_CanReflectAbilities(u32);
+extern s32 Unit_IgnoresAbilityReflection(u32);
 extern u32 func_02062df8(u32, u32);
 extern u32 func_02062e9c(u32, u32);
 extern s32 func_020621f8(u32);
@@ -204,7 +204,7 @@ u32 Battle_ResolveActionResults(u32 resultListOwner, u8 *battleContextInput, A *
     if (actionDescriptor->b12) actionResultNode->f2c |= 0x40;
     actionResultNode->f35 = 0;
     if (p7 == 0 && initiatingUnit != 0) Unit_SetFlag(initiatingUnit, 0xe, 0);
-    func_020709c0(g, initiatingUnit, actionDescriptor->b13, p9, p13, (u16)actionDescriptor->fc);
+    Battle_ConfigureAbilityCalculationFlags(g, initiatingUnit, actionDescriptor->b13, p9, p13, (u16)actionDescriptor->fc);
     if (p9 != 0) actionResultNode->f2c |= 1;
     if (p11 != 0) actionResultNode->f2c |= 4;
     actionResultNode->a = *actionDescriptor;
@@ -437,7 +437,7 @@ b780e8:
     }
     positionOverrideOriginalUnit = Battle_FindPositionOverrideOriginalUnit(positionOverrideWorkspace, r6);
     s68 = 0;
-    if (actionDescriptor->b1 == 0 && r5 == 0 && abilityRecord->b7 != 0 && func_020635a4(r6) != 0 && func_020634c8(actionResultNode->f38) == 0) {
+    if (actionDescriptor->b1 == 0 && r5 == 0 && abilityRecord->b7 != 0 && Unit_CanReflectAbilities(r6) != 0 && Unit_IgnoresAbilityReflection(actionResultNode->f38) == 0) {
         s68 = 1;
         s84 = actionResultNode->f38;
     }
@@ -540,7 +540,7 @@ l78744:
         unitResultNode->n = unitResultNode->n + 1;
         goto l7926c;
     }
-    if (r6 != 0 && func_020635a4(r6) == 0) func_02067010(r6);
+    if (r6 != 0 && Unit_CanReflectAbilities(r6) == 0) func_02067010(r6);
     unitResultNode->u.el[0].f6 = Unit_GetNthWeapon(actionResultNode->f38, G8(0xc937));
     BattleResult_BuildUnitPresentation(g, unitResultNode->u.el, res, r7, s8c, s88, 0, 0, p13 ? 0 : actionResultNode->f38, r6, unitResultNode->u.el[0].f6, abilityId, actionDescriptor->kind, p8, 1);
     Battle_AppendResultNotifications(resultListOwner, res, r7, actionResultNode->f38, r6);

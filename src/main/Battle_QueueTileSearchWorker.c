@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { u32 f0 : 1; } F;
-extern s32 data_0212ef14;
+extern s32 gBattleTileSearchQueueAndWorkerStack;
 extern F data_0212ef1c;
 extern s32 CallbackQueue_IsHandlePending();
 extern s32 CallbackQueue_CountPendingEntries();
@@ -11,7 +11,7 @@ void Battle_QueueTileSearchWorker(void)
 {
     volatile s32 t;
     s32 r;
-    if (data_0212ef14 == 0) return;
+    if (gBattleTileSearchQueueAndWorkerStack == 0) return;
     if (data_0212ef1c.f0 != 0) {
         if (CallbackQueue_IsHandlePending(data_0212ef1c) != 0) return;
     }

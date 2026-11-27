@@ -5,7 +5,7 @@ typedef struct { u8 b[4]; } T4;
 typedef struct { u8 pad0; u8 b1; u16 h2; } Ent4;
 
 extern u8 *gAuctionSub;
-extern const u8 data_021318ac[4];
+extern const u8 gAuctionFirstBidderSlotValue0[4];
 
 extern u32 *UiElement_FindById(void *, u32);
 extern void UiText_SetMessage(void *, u32, u32);
@@ -51,10 +51,10 @@ u32 AuctionSub_DrawActionChoiceRow(Obj *o, void *h, u32 unused, s32 idx)
     if (idx >= 0 && idx <= 3) {
         p = (Ent4 *)(Auction_GetActionChoiceData(0) + 4) + idx;
         UiNumber_SetValue(UiElement_FindById(h, 6), 0, p->h2);
-        t[0] = data_021318ac[0];
-        t[1] = data_021318ac[1];
-        t[2] = data_021318ac[2];
-        t[3] = data_021318ac[3];
+        t[0] = gAuctionFirstBidderSlotValue0[0];
+        t[1] = gAuctionFirstBidderSlotValue0[1];
+        t[2] = gAuctionFirstBidderSlotValue0[2];
+        t[3] = gAuctionFirstBidderSlotValue0[3];
         idx = t[idx];
         if (p->h2 > *(s32 *)(gAuctionSub + 0x158) || idx == p->b1) {
             UiElement_FindById(h, 4)[2] |= 0x8000000;

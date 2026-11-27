@@ -8,8 +8,8 @@ extern G gAuction;
 extern s8 data_021318a6;
 extern u16 data_02131cd6;
 extern u8 data_021318e0[];
-extern s32 data_02131cc8;
-extern s32 data_02131ccc;
+extern s32 gAuctionTextToken28Value;
+extern s32 gAuctionTextToken27Value;
 
 extern int func_020e8b6c(void);
 extern u8 *func_020e89a0(void);
@@ -88,8 +88,8 @@ d2:
             }
         }
     }
-    data_02131cc8 = B8(0x973);
-    data_02131ccc = B8(0x972) + 1;
+    gAuctionTextToken28Value = B8(0x973);
+    gAuctionTextToken27Value = B8(0x972) + 1;
     if (b == 0) {
         *(u16 *)(p + i * 12 + 0xa12) = 0x19;
         w = 0x19;

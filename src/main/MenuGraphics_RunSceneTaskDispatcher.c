@@ -5,8 +5,8 @@ typedef struct {
     void (*cb)(s32);
 } Cb;
 
-extern s32 data_0213210c;
-extern s32 data_02132108;
+extern s32 gMenuGraphicsSceneTaskIndex;
+extern s32 gMenuGraphicsSceneTaskHandle;
 extern s32 data_02132104;
 extern void MenuGraphics_LoadLocalizedIndex(Cb *);
 extern void MenuGraphics_InitializeSceneTaskTables(void);
@@ -16,14 +16,14 @@ extern void MenuGraphics_StartSceneTaskAndClearRestartGate(void);
 
 void MenuGraphics_RunSceneTaskDispatcher(Cb *p)
 {
-    data_0213210c = 0;
-    data_02132108 = 0;
+    gMenuGraphicsSceneTaskIndex = 0;
+    gMenuGraphicsSceneTaskHandle = 0;
     data_02132104 = 0;
     MenuGraphics_LoadLocalizedIndex(p);
     MenuGraphics_InitializeSceneTaskTables();
     for (;;) {
         if (data_02132104 != 0) {
-            if (data_0213210c == MenuGraphics_ResolveSceneIndex(Scene_GetCurrentId())) {
+            if (gMenuGraphicsSceneTaskIndex == MenuGraphics_ResolveSceneIndex(Scene_GetCurrentId())) {
                 MenuGraphics_StartSceneTaskAndClearRestartGate();
             }
         }

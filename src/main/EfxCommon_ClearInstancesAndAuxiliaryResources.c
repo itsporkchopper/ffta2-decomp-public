@@ -9,7 +9,7 @@ typedef struct {
 } E;
 
 extern s32 data_0211be7c;
-extern u8 data_02127d04[];
+extern u8 gEfxAuxTilePlaybackHeadAndResource[];
 extern u8 gEfxAuxSharedPlaybackHeadAndResource[];
 extern struct {
     E e[32];
@@ -26,7 +26,7 @@ void EfxCommon_ClearInstancesAndAuxiliaryResources(void)
     E *p;
 
     data_0211be7c = 1;
-    DList_FreeAllNodes(data_02127d04);
+    DList_FreeAllNodes(gEfxAuxTilePlaybackHeadAndResource);
     DList_FreeAllNodes(gEfxAuxSharedPlaybackHeadAndResource);
     i = 0;
     goto cond;

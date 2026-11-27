@@ -2,14 +2,14 @@
 
 typedef struct E { void (*fn)(u32); void (*fn2)(u32); u32 arg; u32 pad; } E;
 typedef struct Q { s32 head; s32 pad; E e[32]; } Q;
-extern Q data_02125a3c[];
+extern Q gCallbackQueueFirstHeadIndex[];
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32 s);
 extern void OS_SleepThread(u32 a);
 
 void CallbackQueue_ThreadMain(s32 idx)
 {
-    Q *q = &data_02125a3c[idx];
+    Q *q = &gCallbackQueueFirstHeadIndex[idx];
     E *e;
     s32 h;
     s32 cnt;

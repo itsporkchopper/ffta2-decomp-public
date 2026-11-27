@@ -24,7 +24,7 @@ extern void Unit_GetTilePosition(s32 o, u8 *x, u8 *y);
 extern Q *Unit_GetProperty(s32 o, s32 k);
 extern s32 UnitActor_FindByUnit(void *a, s32 b);
 extern s32 Unit_GetBattleSlotProperty(s32 o, s32 k);
-extern void func_020709c0(void *pg, s32 o, s32 b, s32 c, s32 d, u16 e);
+extern void Battle_ConfigureAbilityCalculationFlags(void *pg, s32 o, s32 b, s32 c, s32 d, u16 e);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 Battle_CalculateAbilityEffectResults(void *buf, void *p);
 s32 Battle_CalculateAbilityTargetPreview(u8 *pg, u16 k, s32 obj, s32 obj2, s16 *p5, s16 *p6, u8 p7, u8 p8, s32 p9, s32 buf, s32 cnt)
@@ -70,7 +70,7 @@ s32 Battle_CalculateAbilityTargetPreview(u8 *pg, u16 k, s32 obj, s32 obj2, s16 *
     s14 = Unit_GetBattleSlotProperty(obj, 0x2f);
     q->f8 = coords[3];
     q->f9 = coords[2];
-    func_020709c0(pg, obj, p9, 0, 0, k);
+    Battle_ConfigureAbilityCalculationFlags(pg, obj, p9, 0, 0, k);
     sz = (s32)((u32)cnt * 0x2cu);
     MI_CpuFill8((void *)buf, 0, sz);
     t25 = coords[1];
@@ -129,7 +129,7 @@ b3: if (*(u32 *)(buf + i * 0x2c) & 0x100) {
 c3: if (i < n) goto b3;
     q->f8 = s18;
     q->f9 = s14;
-    func_020709c0(pg, obj, p9, 0, 0, k);
+    Battle_ConfigureAbilityCalculationFlags(pg, obj, p9, 0, 0, k);
     MI_CpuFill8((void *)buf, 0, sz);
     u24 = coords[0];
     u25 = coords[1];

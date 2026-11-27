@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern struct { u8 pad[9]; u8 f9; } data_0212ee1e;
-extern u32 data_0212f28c;
+extern u32 gUiWindowSharedStatusLayoutResource;
 extern u32 data_0212f280;
 extern void UiWindow_ReleaseSharedWindows(s32 a);
 extern void UiResource_FreeLoadedData(u32 a);
@@ -14,8 +14,8 @@ void Scene_ReleaseCommonResources(void)
         return;
     }
     UiWindow_ReleaseSharedWindows(0);
-    UiResource_FreeLoadedData(data_0212f28c);
-    data_0212f28c = 0;
+    UiResource_FreeLoadedData(gUiWindowSharedStatusLayoutResource);
+    gUiWindowSharedStatusLayoutResource = 0;
     UiResource_FreeLoadedData(data_0212f280);
     data_0212f280 = 0;
     Scene_ReleaseSharedWindowTextures();

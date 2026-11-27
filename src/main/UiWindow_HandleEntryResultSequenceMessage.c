@@ -17,7 +17,7 @@ typedef struct {
 } M;
 
 extern struct { u32 pad[1]; W *f4; } data_02131ce0;
-extern const char data_0211b660[];
+extern const char gUiWindowEntryResultSequenceLoadDescriptors[];
 extern s32 ResourceLoad_Start(const char *, s32, W *);
 extern void UiObj_SetRect(W *, s32, s32, s32, s32);
 extern void UiObj_ShowTree(W *);
@@ -36,7 +36,7 @@ s32 UiWindow_HandleEntryResultSequenceMessage(W *self, M *m)
         self->fa8 = 0;
         self->fac = 0;
         self->fb0 = 0;
-        self->fb4 = ResourceLoad_Start(data_0211b660, 0x11, self);
+        self->fb4 = ResourceLoad_Start(gUiWindowEntryResultSequenceLoadDescriptors, 0x11, self);
         self->st = 1;
         UiObj_SetRect(self, 0, 0, 0x100, 0xc0);
         data_02131ce0.f4 = self;

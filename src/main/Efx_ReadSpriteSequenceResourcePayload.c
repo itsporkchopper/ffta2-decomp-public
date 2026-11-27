@@ -7,15 +7,15 @@ typedef struct {
     u16 fl : 1;
     E *p18;
 } N;
-extern void func_02037298(N *);
+extern void Efx_ClearSpriteSequenceResourcePayload(N *);
 extern void MI_CpuCopy8(void *, void *, u32);
 extern void *Mem_AllocByCategory(u32, u32);
 
 #pragma opt_strength_reduction off
-u8 *func_020372e4(N *n, u8 *p) {
+u8 *Efx_ReadSpriteSequenceResourcePayload(N *n, u8 *p) {
     u32 sz;
     s32 i;
-    func_02037298(n);
+    Efx_ClearSpriteSequenceResourcePayload(n);
     MI_CpuCopy8(p, &n->n10, 2);
     p += 2;
     sz = n->n10 << 4;

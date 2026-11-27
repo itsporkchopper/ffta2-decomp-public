@@ -9,7 +9,7 @@ extern void Obj_SetCancelKeyMaskById(u32 a, s32 b);
 extern void Obj_SetCurrentById(u32 a);
 extern s32 BitArray_Test(u8 *p, s32 i);
 extern s32 (*const gBattleMenuChoiceBuilders[])(void *self, void *w, u8 *b);
-extern struct { u16 h; u16 p; } data_02131130[];
+extern struct { u16 h; u16 p; } gBattleMenuFirstRememberedChoiceValue[];
 extern struct { u8 b; u8 p[3]; } data_02131132[];
 typedef struct {
     u8 pad0[0x5ac];
@@ -106,7 +106,7 @@ s32 BattleMenu_CreateCurrentChoiceList(u8 *self0, s32 flag)
 b1:
     {
         r6 = ((IdBits *)p)->id;
-        if (*(u16 *)(buf + i * 2 + 0x408) == data_02131130[r6].h) {
+        if (*(u16 *)(buf + i * 2 + 0x408) == gBattleMenuFirstRememberedChoiceValue[r6].h) {
             sel = i & 0xff;
             r7 = data_02131132[r6].b;
             goto d1;

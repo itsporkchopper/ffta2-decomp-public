@@ -2,7 +2,7 @@
 #pragma opt_lifetimes off
 typedef struct { u32 a; u32 b; u8 *q; } GG;
 extern GG gAuction;
-extern u8 data_021318ac[][8];
+extern u8 gAuctionFirstBidderSlotValue0[][8];
 extern u8 data_021318e4[];
 extern s32 func_020e8b6c(void);
 #define EB(i, o) (*((u8 *)(gAuction.q) + (i) * 0x118 + (o)))
@@ -32,10 +32,10 @@ b2:
     EB(i, 0x125) = 4;
     EB(i, 0x127) = data_021318e4[i];
     EB(i, 0x126) = z1;
-    EP(i, 0x114) = &data_021318ac[i][0];
-    EP(i, 0x118) = &data_021318ac[i][1];
-    EP(i, 0x11c) = &data_021318ac[i][2];
-    EP(i, 0x120) = &data_021318ac[i][3];
+    EP(i, 0x114) = &gAuctionFirstBidderSlotValue0[i][0];
+    EP(i, 0x118) = &gAuctionFirstBidderSlotValue0[i][1];
+    EP(i, 0x11c) = &gAuctionFirstBidderSlotValue0[i][2];
+    EP(i, 0x120) = &gAuctionFirstBidderSlotValue0[i][3];
     i++;
 c2:
     if (i < func_020e8b6c()) goto b2;

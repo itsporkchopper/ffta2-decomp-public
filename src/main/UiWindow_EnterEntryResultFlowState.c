@@ -39,9 +39,9 @@ typedef struct {
 } X;
 
 extern const u16 gUiWindowEntryResultInitialTextExcludedEntryIds[];
-extern const char data_0211e678[];
-extern const char data_0211e688[];
-extern const char data_0211e698[];
+extern const char gUiWindowInitialEntryResultsLayoutKeyStorage[];
+extern const char gUiWindowEntryResultGrowthLayoutKeyStorage[];
+extern const char gUiWindowFinalEntryResultsLayoutKeyStorage[];
 extern s32 UiWindow_BuildEntryResultGroupSelection(W *, s32);
 extern void MenuWidget_AdvanceEntryResultPresentationState(u16);
 extern s32 MenuWidget_GetSavedEntryResultCode(u16);
@@ -126,7 +126,7 @@ void UiWindow_EnterEntryResultFlowState(W *self, s32 st)
         break;
     }
     case 5:
-        self->fac = UiWindow_CreateEntryResultsList(self->h98, 0, ResourceLoad_GetFilePayloadByKey(self->fb4, data_0211e678));
+        self->fac = UiWindow_CreateEntryResultsList(self->h98, 0, ResourceLoad_GetFilePayloadByKey(self->fb4, gUiWindowInitialEntryResultsLayoutKeyStorage));
         break;
     case 7:
         self->fa0.b0 = 1;
@@ -151,7 +151,7 @@ void UiWindow_EnterEntryResultFlowState(W *self, s32 st)
         X *x = func_020cb288(h);
         u16 *p = SystemData_GetEntryResourceRecord(h);
         s32 b = x->b5e;
-        s32 s = ResourceLoad_GetFilePayloadByKey(self->fb4, data_0211e688);
+        s32 s = ResourceLoad_GetFilePayloadByKey(self->fb4, gUiWindowEntryResultGrowthLayoutKeyStorage);
         self->fb0 = UiWindow_CreateEntryUnitGrowthResultsWindow(h, *p, 0, b, 1, s);
         break;
     }
@@ -159,7 +159,7 @@ void UiWindow_EnterEntryResultFlowState(W *self, s32 st)
         self->fa8 = UiWindow_CreateSegmentedTextSequenceHost(2, &self->h98, self->f94);
         break;
     case 13:
-        self->fac = UiWindow_CreateEntryResultsList(self->h98, 1, ResourceLoad_GetFilePayloadByKey(self->fb4, data_0211e698));
+        self->fac = UiWindow_CreateEntryResultsList(self->h98, 1, ResourceLoad_GetFilePayloadByKey(self->fb4, gUiWindowFinalEntryResultsLayoutKeyStorage));
         break;
     case 14:
         if (func_020cb288(self->h98)->b2b != 0) {

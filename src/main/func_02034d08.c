@@ -1,4 +1,4 @@
-extern void func_02034d14();
+extern void Efx_ClearMeshResourcePayload();
 void func_02034d08(void *p) {
-    func_02034d14(p);
+    Efx_ClearMeshResourcePayload(p);
 }

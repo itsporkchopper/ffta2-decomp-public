@@ -40,7 +40,7 @@ typedef struct {
     u8 pad7[0x400 - 0x3f7];
     u32 resourceLoadGroup;
 } MenuWidgetIconTextListView;
-extern u32 data_02131b8c;
+extern u32 gTextEntryDetailSubstitutionValue;
 extern MenuWidgetListElementView *UiElement_FindById(void *a, u32 b);
 extern u32 UiList_GetVisibleRowCount(MenuWidgetListChildView *q);
 extern void UiList_SetVisibleRowCount(MenuWidgetListChildView *q, s32 index);
@@ -75,7 +75,7 @@ void MenuWidget_SetupIconTextList(MenuWidgetIconTextListView *window) {
     window->rowCount = 0;
     window->f0 = 0;
     if (window->sourceData->w0 != 0) {
-        data_02131b8c = window->sourceData->w0;
+        gTextEntryDetailSubstitutionValue = window->sourceData->w0;
         row = &window->rows[window->rowCount];
         row->messageId = 0xaffa;
         row->rowKind = 0;

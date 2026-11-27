@@ -1,5 +1,5 @@
 #include "types.h"
-extern u32 data_0211c710[];
+extern u32 gBattleScriptProgramPathTable[];
 extern void File_OpenForRead(u32 a, s32 *b, s32 c);
 extern void FileEntry_Close(void);
 s32 Battle_GetMaxScriptProgramFileSize(s32 a)
@@ -10,7 +10,7 @@ s32 Battle_GetMaxScriptProgramFileSize(s32 a)
     s32 v;
     m = 0;
     i = m;
-    p = data_0211c710;
+    p = gBattleScriptProgramPathTable;
     goto cond;
 body:
     File_OpenForRead(*p, &v, a);

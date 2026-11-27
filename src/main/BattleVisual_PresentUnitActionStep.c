@@ -32,7 +32,7 @@ extern void BattleVisual_QueueIndicatorAboveUnit(u32 a, u32 b);
 extern void BattleVisual_StartItemEffectSequence(UnitActionStepStateAccess *o, u32 a, u32 b, void *it);
 extern ItemEffectSoundsAccess *BattleVisual_FindItemEffectResourceEntry(u32 a, u8 *b);
 extern void Sound_PlayBattleEffect(u32 v);
-extern void func_0206e334(u32 id);
+extern void UnitActor_SyncTextureUploadSuppressionToPaletteModeByUnit(u32 id);
 extern void UnitActor_QueuePaletteOverrideUpdateByUnit(u32 id);
 extern void UnitActor_QueueSoundEffectByUnit(u32 id, u32 a, u32 b);
 extern void UnitActor_QueueDisplacementByUnit(u32 id, s32 a, s32 b, s32 c);
@@ -147,7 +147,7 @@ kbody:
         stepCursor++;
     c0:
         if (entryIndex < 1) goto b0;
-        func_0206e334(unit);
+        UnitActor_SyncTextureUploadSuppressionToPaletteModeByUnit(unit);
         if (stateChangeFlags.p1 != 0) UnitActor_QueuePaletteOverrideUpdateByUnit(unit);
         if (stateChangeFlags.p0 != 0) UnitActor_QueueSoundEffectByUnit(unit, 0x4f, 0x18);
         break;

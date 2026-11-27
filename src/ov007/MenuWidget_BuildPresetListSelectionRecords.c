@@ -14,7 +14,7 @@ extern void func_020f5ec4(u32 c);
 extern u32 MenuWidget_CollectFilteredEntryIdsThunk(u32 a, void *p, u32 r);
 extern void func_020f5508(u32 c);
 extern u32 func_020f5f80(u32 a, void *p, u32 r);
-extern void func_020f5f8c(u32 c);
+extern void MenuWidget_AssignEligibleMessageImageOrder(u32 c);
 extern u32 func_020f6084(void);
 extern void func_020f6074(u32 a);
 extern u8 data_ov007_02142970[];
@@ -112,7 +112,7 @@ c6:
             j = 0;
             goto c7;
 b7:
-            func_020f5f8c(((u8 *)ptr)[j]);
+            MenuWidget_AssignEligibleMessageImageOrder(((u8 *)ptr)[j]);
             j++;
 c7:
             if (j < cnt) goto b7;

@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern u32 data_0213210c;
+extern u32 gMenuGraphicsSceneTaskIndex;
 
 void MenuGraphics_SetSceneTaskIndex(u32 v)
 {
-    data_0213210c = v;
+    gMenuGraphicsSceneTaskIndex = v;
 }

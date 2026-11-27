@@ -3,8 +3,8 @@
 typedef struct { u32 a; u32 b; u8 *p; } G;
 extern G gAuction;
 extern s8 data_021318a6;
-extern s32 data_02131cc8;
-extern s32 data_02131ccc;
+extern s32 gAuctionTextToken28Value;
+extern s32 gAuctionTextToken27Value;
 
 extern void SaveData_GetByteVariable(int);
 extern int func_020e89b4(void);
@@ -27,8 +27,8 @@ void Auction_ShowRoundOpeningMessage(void *a)
     SaveData_GetByteVariable(0x16);
     r = func_020e89b4();
     x = *(s8 *)(gAuction.p + 0x973);
-    data_02131cc8 = x;
-    data_02131ccc = *(s8 *)(gAuction.p + 0x972) + 1;
+    gAuctionTextToken28Value = x;
+    gAuctionTextToken27Value = *(s8 *)(gAuction.p + 0x972) + 1;
     q = func_020e89a0();
     if (func_020e8a70(r)) {
         h = *(u16 *)(q + data_021318a6 * 2 + 0x2c);

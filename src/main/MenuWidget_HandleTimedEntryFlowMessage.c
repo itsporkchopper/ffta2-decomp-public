@@ -3,7 +3,7 @@ typedef struct {
     u8 p0[2]; u8 b2; u8 p3; u16 h4; u8 p6[0x45c - 6]; u32 f45c;
 } Q;
 extern struct { u8 *p; Q *q; } gMenuWidgetTimedEntryFlowState;
-extern const u8 data_0211b3f4[];
+extern const u8 gMenuWidgetTimedEntryFlowLoadDescriptors[];
 extern void ResourceHeap_Shutdown(void);
 extern void ResourceHeap_InitCompactLayout(void);
 extern void ResourceHeap_InitDefaultLayout(void);
@@ -41,7 +41,7 @@ s32 MenuWidget_HandleTimedEntryFlowMessage(u8 *self, u32 *msg)
         *(u32 *)(self + 0xd4) = 0;
         *(u32 *)(self + 0xd8) = 0;
         *(u32 *)(self + 0xdc) = 0;
-        *(u32 *)(self + 0xe0) = ResourceLoad_Start(data_0211b3f4, 0x14, self);
+        *(u32 *)(self + 0xe0) = ResourceLoad_Start(gMenuWidgetTimedEntryFlowLoadDescriptors, 0x14, self);
         self[0x7c] = 1;
         UiObj_SetRect(self, 0, 0, 0x100, 0xc0);
         MenuWidget_SetResourceSource(0);

@@ -4,7 +4,7 @@ typedef struct { u8 pad[0xc]; void (*cb)(s32); } O;
 typedef struct { u8 b0 : 1; u8 b1 : 1; u8 b2 : 1; u8 b3 : 1; u8 b4 : 1; u8 b5 : 1; u8 b6 : 1; u8 b7 : 1; } Bits;
 
 extern u8 *gAuctionSub;
-extern s8 data_021318a4;
+extern s8 gAuctionOutcomeSequencePending;
 extern s8 gAuctionSubInitialBranchEntered;
 extern u8 *func_020e89a0(void);
 extern u16 *Scene_GetPreviousState(void);
@@ -57,7 +57,7 @@ s32 AuctionSub_Main(O *obj)
     w2: if (UiResource_AreLoadsComplete() == 0) { obj->cb(1); goto w2; }
     for (;;) {
         *(s32 *)(gAuctionSub + 0x158) = *(u16 *)(sv + 0x25e0);
-        if (gAuctionSubInitialBranchEntered == 0 && data_021318a4 == 0) {
+        if (gAuctionSubInitialBranchEntered == 0 && gAuctionOutcomeSequencePending == 0) {
             gAuctionSubInitialBranchEntered = 1;
             st = AuctionSub_RunInitialChoiceSequence(obj, st);
         } else {
@@ -83,7 +83,7 @@ s32 AuctionSub_Main(O *obj)
             SaveData_SetFlag(0x711, 1);
             return 3;
         case 4:
-            data_021318a4 = 0;
+            gAuctionOutcomeSequencePending = 0;
             gAuctionSubInitialBranchEntered = 0;
             AuctionSub_Shutdown(obj, 0, 1);
             return 1;

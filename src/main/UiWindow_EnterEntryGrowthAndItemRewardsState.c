@@ -22,8 +22,8 @@ typedef struct {
     s32 f90;
 } W;
 
-extern const char data_0211e6b8[];
-extern const char data_0211e6c8[];
+extern const char gUiWindowEntryGrowthLayoutKeyStorage[];
+extern const char gUiWindowEntryItemRewardsLayoutKeyStorage[];
 extern s32 ResourceLoad_GetFilePayloadByKey(s32, const char *);
 extern u16 *SystemData_GetEntryResourceRecord(u16);
 extern s32 UiWindow_CreateEntryUnitGrowthResultsWindow(u16, s32, s32, s32, s32, s32);
@@ -42,7 +42,7 @@ void UiWindow_EnterEntryGrowthAndItemRewardsState(W *self, s32 st)
     case 2: {
         s32 r4;
         s32 r5 = 0;
-        r4 = ResourceLoad_GetFilePayloadByKey(self->f90, data_0211e6b8);
+        r4 = ResourceLoad_GetFilePayloadByKey(self->f90, gUiWindowEntryGrowthLayoutKeyStorage);
         if (self->fl.b3 != 0) {
             r5 = *SystemData_GetEntryResourceRecord(self->h7e);
         }
@@ -73,7 +73,7 @@ void UiWindow_EnterEntryGrowthAndItemRewardsState(W *self, s32 st)
         break;
     }
     case 4:
-        self->f8c = UiWindow_CreateItemRewardList(ResourceLoad_GetFilePayloadByKey(self->f90, data_0211e6c8));
+        self->f8c = UiWindow_CreateItemRewardList(ResourceLoad_GetFilePayloadByKey(self->f90, gUiWindowEntryItemRewardsLayoutKeyStorage));
         break;
     case 5:
         UiObj_RequestDestroy(self);

@@ -1,5 +1,5 @@
 #include "types.h"
-extern s32 data_02132208;
+extern s32 gMenuGraphicsSubTilemapSceneControl;
 extern u16 data_02132244[];
 extern u8 data_0213221c[];
 extern s32 MenuGraphics_GetSavedSubTilemapVariant(void);
@@ -9,8 +9,8 @@ extern char abs_000001a2[];
 void MenuGraphics_UpdateSubBgPaletteCycle(void)
 {
     if (MenuGraphics_GetSavedSubTilemapVariant() == 0) return;
-    data_02132208--;
-    if (data_02132208 == -1) data_02132208 = 0x59;
-    MI_CpuCopy8(&data_02132244[data_02132208 / 6], data_0213221c, 0x1e);
+    gMenuGraphicsSubTilemapSceneControl--;
+    if (gMenuGraphicsSubTilemapSceneControl == -1) gMenuGraphicsSubTilemapSceneControl = 0x59;
+    MI_CpuCopy8(&data_02132244[gMenuGraphicsSubTilemapSceneControl / 6], data_0213221c, 0x1e);
     TransferQueue_Push(0x1f, 0x1a2, data_0213221c, 0x1e);
 }

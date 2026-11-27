@@ -2,9 +2,9 @@
 
 extern const u8 gTextInlineGraphicsLoadTextureName[];
 extern s32 data_021299c4[];
-extern s32 data_021299bc[];
-extern s32 data_021299b4[];
-extern s32 data_021299ac[];
+extern s32 gTextInlineItemIconPaletteOffsets[];
+extern s32 gTextInlineItemIconTextureBuffers[];
+extern s32 gTextInlineItemIconPaletteBuffers[];
 extern struct { u32 pad; u8 b; } data_02129998;
 extern void UiTexture_GetOrLoad(s32 a, const void *b, s32 c, s32 d);
 
@@ -16,9 +16,9 @@ void Text_InitializeInlineGraphicsState(void)
     goto cond;
 body:
         data_021299c4[i] = -1;
-        data_021299bc[i] = -1;
-        data_021299b4[i] = 0;
-        data_021299ac[i] = 0;
+        gTextInlineItemIconPaletteOffsets[i] = -1;
+        gTextInlineItemIconTextureBuffers[i] = 0;
+        gTextInlineItemIconPaletteBuffers[i] = 0;
     i++;
 cond:
     if (i < 2) goto body;

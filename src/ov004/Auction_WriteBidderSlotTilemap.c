@@ -1,10 +1,10 @@
 #include "types.h"
 #pragma opt_loop_invariants off
 extern u8 *gAuction;
-extern u8 data_021318ac[];
-extern u8 data_021318ad[];
-extern u8 data_021318ae[];
-extern u8 data_021318af[];
+extern u8 gAuctionFirstBidderSlotValue0[];
+extern u8 gAuctionFirstBidderSlotValue1[];
+extern u8 gAuctionFirstBidderSlotValue2[];
+extern u8 gAuctionFirstBidderSlotValue3[];
 extern s32 func_020e8b6c(void);
 extern void Auction_WriteTwoDigitTileNumber(u16 *map, s32 x, s32 y, s32 val, u16 base);
 extern void Auction_WriteTwoColumnTileBlock(u16 *map, s32 x, s32 y, u16 v, u16 w);
@@ -18,10 +18,10 @@ void Auction_WriteBidderSlotTilemap(void) {
     i = 0;
     goto c0;
 b0:
-    Auction_WriteTwoDigitTileNumber(tilemap, 0x12, i * 2 + 10, ((E8 *)data_021318ac)[i].b[0], 0x2d0);
-    Auction_WriteTwoDigitTileNumber(tilemap, 0x15, i * 2 + 10, ((E8 *)data_021318ad)[i].b[0], 0x2d0);
-    Auction_WriteTwoDigitTileNumber(tilemap, 0x18, i * 2 + 10, ((E8 *)data_021318ae)[i].b[0], 0x2d0);
-    Auction_WriteTwoDigitTileNumber(tilemap, 0x1b, i * 2 + 10, ((E8 *)data_021318af)[i].b[0], 0x2d0);
+    Auction_WriteTwoDigitTileNumber(tilemap, 0x12, i * 2 + 10, ((E8 *)gAuctionFirstBidderSlotValue0)[i].b[0], 0x2d0);
+    Auction_WriteTwoDigitTileNumber(tilemap, 0x15, i * 2 + 10, ((E8 *)gAuctionFirstBidderSlotValue1)[i].b[0], 0x2d0);
+    Auction_WriteTwoDigitTileNumber(tilemap, 0x18, i * 2 + 10, ((E8 *)gAuctionFirstBidderSlotValue2)[i].b[0], 0x2d0);
+    Auction_WriteTwoDigitTileNumber(tilemap, 0x1b, i * 2 + 10, ((E8 *)gAuctionFirstBidderSlotValue3)[i].b[0], 0x2d0);
     i++;
 c0:
     if (i < func_020e8b6c()) goto b0;

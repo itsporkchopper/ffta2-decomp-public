@@ -6,7 +6,7 @@ extern struct {
     u8 b18;
     u8 b19;
 } gEfxPoolSharedMagicResourceHandle;
-extern u8 data_02128050[];
+extern u8 gEfxFirstAttachmentTileKey[];
 extern s32 Efx_GetHandleStatus(u32);
 extern void Efx_RequestHandleRelease(u32);
 extern void MI_CpuFill8(void *, u32, u32);
@@ -23,7 +23,7 @@ u32 Efx_RequestCurrentHandleReleaseAndReset(void)
     gEfxPoolSharedMagicResourceHandle.w14 = 0;
     gEfxPoolSharedMagicResourceHandle.b18 = 0;
     gEfxPoolSharedMagicResourceHandle.b19 = 0;
-    MI_CpuFill8(data_02128050, 0, 0x18);
+    MI_CpuFill8(gEfxFirstAttachmentTileKey, 0, 0x18);
     Map_ResumeAllTextureAnimations();
     return 1;
 }
