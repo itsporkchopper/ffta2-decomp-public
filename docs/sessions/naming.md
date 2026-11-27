@@ -24,11 +24,10 @@ Run one tools/selftest.sh and check its exit before committing tools.
 Commit tools and docs separately from src. Run one tools/land.sh gate
 without pushing. Keep the verdict rows as the durable evidence.
 
-The first 127 landings covered 5288 verified aliases.
-Batch 128 adds 2 global data names and 163 scoped bindings.
-The tree has 9971/10278 global names and 24752 scoped bindings.
+The first 128 landings covered 5290 verified aliases.
+Batch 129 adds 221 scoped bindings.
+The tree has 9971/10278 global names and 24973 scoped bindings.
 Verdict tables are under docs/research/names/. Use rebind.py for scoped maps.
 
-Efx type masks occupy separate two- and four-byte spans under pack 153.
 The 14 functions in pack 149 need new original evidence.
 Continue original-code review of named-reader data and check pack freshness.

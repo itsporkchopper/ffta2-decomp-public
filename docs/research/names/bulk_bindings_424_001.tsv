@@ -1,0 +1,26 @@
+field	Battle_CalculateAndTestAbilityTargetOutcome|field:S.a|a	battleContext	keep	The original stores Battle_GetContext output at input offset 0x0 for the effect calculator.
+field	Battle_CalculateAndTestAbilityTargetOutcome|field:S.b|b	sourceUnit	keep	The original stores argument two at input offset 0x4 consumed as the calculation source unit.
+field	Battle_CalculateAndTestAbilityTargetOutcome|field:S.c|c	targetUnit	keep	The original stores argument one at input offset 0x8 consumed as the calculation target unit.
+field	Battle_CalculateAndTestAbilityTargetOutcome|field:S.h0|h0	abilityId	keep	The original writes the ability halfword at 0xc for the calculator ability-record lookup.
+field	Battle_CalculateAndTestAbilityTargetOutcome|field:S.h1|h1	reactionCheckAbilityId	keep	The original writes the ability halfword at 0xe read by the calculator reaction check.
+field	Battle_CalculateAndTestAbilityTargetOutcome|field:S.b0|b0	sourceTileX	keep	The original narrows source property 0x2e into the unsigned X byte at 0x10.
+field	Battle_CalculateAndTestAbilityTargetOutcome|field:S.b1|b1	sourceTileY	keep	The original narrows source property 0x2f into the unsigned Y byte at 0x11.
+field	Battle_CalculateAndTestAbilityTargetOutcome|field:S.b2|b2	targetTileX	keep	The original narrows target property 0x2e into the byte at 0x12 subsequently read with ldrsb.
+field	Battle_CalculateAndTestAbilityTargetOutcome|field:S.b3|b3	targetTileY	keep	The original narrows target property 0x2f into the byte at 0x13 subsequently read with ldrsb.
+field	Battle_CalculateAndTestAbilityTargetOutcome|field:S.w14|w14	effectValueScaleFx12	keep	The original stores 0x1000 at 0x14 for the calculator Fx12 effect-value scaling while retaining this unsigned declaration.
+field	Battle_CalculateAndTestAbilityTargetOutcome|field:S.f0|f0	previewMode	keep	The original sets bit zero of the word at 0x18 consumed as the calculator preview mode.
+field	Battle_CalculateAndTestAbilityTargetOutcome|field:S.f2|f2	selfEffectPass	keep	The calculator uses bit two to select self-effect eligibility and this input clears it.
+field	Battle_CalculateAndTestAbilityTargetOutcome|field:S.f3|f3	allowEligibilityRetry	keep	The calculator tests bit three before retrying failed eligibility outside preview and this input clears it.
+type	Battle_CalculateAndTestAbilityTargetOutcome|type|S	AiTargetOutcomeCalculationInputView	keep	This unchanged 0x1c-byte view retains the original context unit ability coordinate scale and control input layout.
+field	Battle_CalculateAndTestAbilityTargetOutcome|field:L.s|s	calculationInput	keep	The original clears and populates this first 0x1c-byte member before passing its address to the calculator.
+field	Battle_CalculateAndTestAbilityTargetOutcome|field:L.buf|buf	effectResultBuffer	keep	This unchanged 0xb0-byte buffer receives calculator results and is forwarded with their count to the outcome predicate.
+type	Battle_CalculateAndTestAbilityTargetOutcome|type|L	AiTargetOutcomeWorkspaceView	keep	This unchanged 0xcc-byte workspace contains the original input and adjoining effect-result buffer.
+param	Battle_CalculateAndTestAbilityTargetOutcome|param:Battle_CalculateAndTestAbilityTargetOutcome|a	targetUnit	keep	The original routes argument one to the calculation target and its target-coordinate bytes.
+param	Battle_CalculateAndTestAbilityTargetOutcome|param:Battle_CalculateAndTestAbilityTargetOutcome|b	sourceUnit	keep	The original routes argument two to the calculation source and its source-coordinate bytes.
+param	Battle_CalculateAndTestAbilityTargetOutcome|param:Battle_CalculateAndTestAbilityTargetOutcome|c	abilityId	keep	The original stores this halfword argument as both ability identifiers.
+local	Battle_CalculateAndTestAbilityTargetOutcome|local:Battle_CalculateAndTestAbilityTargetOutcome:line21|l	calculationWorkspace	keep	This local retains the original input and result workspace while the final predicate physical return remains unchanged.
+local	Battle_CalculateAndTestAbilityTargetOutcome|local:Battle_CalculateAndTestAbilityTargetOutcome:line22|r7	targetTileY	keep	This wide local receives argument one property 0x2f before its target Y byte store.
+local	Battle_CalculateAndTestAbilityTargetOutcome|local:Battle_CalculateAndTestAbilityTargetOutcome:line22|r6	targetTileX	keep	This wide local receives argument one property 0x2e before its target X byte store.
+local	Battle_CalculateAndTestAbilityTargetOutcome|local:Battle_CalculateAndTestAbilityTargetOutcome:line22|r5	sourceTileY	keep	This wide local receives argument two property 0x2f before its source Y byte store.
+local	Battle_CalculateAndTestAbilityTargetOutcome|local:Battle_CalculateAndTestAbilityTargetOutcome:line22|r4	sourceTileX	keep	This wide local receives argument two property 0x2e before its source X byte store.
+local	Battle_CalculateAndTestAbilityTargetOutcome|local:Battle_CalculateAndTestAbilityTargetOutcome:line22|r	battleContext	keep	This local retains Battle_GetContext output before storing the calculation input context word.
