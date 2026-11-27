@@ -1,8 +1,8 @@
 #include "types.h"
 
-typedef struct { u32 a; u32 b; u8 *q; } G;
-typedef struct { u8 pad[0xc]; void (*cb)(s32); } Self;
-extern G gAuction;
+typedef struct { u32 mainGraphicsRequestsAddress; u32 auxGraphicsRequestsAddress; u8 *stateBuffer; } AuctionRuntimeResourcePointersView;
+typedef struct { u8 pad[0xc]; void (*yieldCallback)(s32); } AuctionResourceLoaderTaskPrefixView;
+extern AuctionRuntimeResourcePointersView gAuction;
 extern u8 gAuctionOutcomeSequencePending;
 extern u32 gUiWindowSharedHelpLayoutResource;
 
@@ -14,18 +14,18 @@ extern u8 gAuctionSsNotRulePalettePath[], gAuctionSsNotRuleSelPalettePath[], gAu
 extern u8 gAuctionGaugePalettePath[], gAuctionScriptEntryEmptyArgFormatStorage[];
 
 extern s32 FileEntry_AreAllDone(void);
-extern void FileEntry_SetReadChunkSize(s32 a);
-extern void Graphics_ConfigureDisplayLayout(s32 a);
-extern void GraphicsHeap_Init(s32 a);
-extern void Scene_InitializeUiResources(s32 a);
+extern void FileEntry_SetReadChunkSize(s32 chunkByteCount);
+extern void Graphics_ConfigureDisplayLayout(s32 layoutMode);
+extern void GraphicsHeap_Init(s32 layoutMode);
+extern void Scene_InitializeUiResources(s32 sceneMode);
 extern void Efx_InitializeSceneRuntime(void);
 extern void MenuGraphics_ResetSubDisplay(void);
-extern void Sound_RequestCommonBanks(s32 a);
-extern s32 Sound_FinishCommonBankLoads(s32 a);
-extern u8 *Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
-extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern u32 SaveData_GetByteVariable(s32 a);
-extern u32 Task_Create(s32 a, void *b, s32 c, s32 d);
+extern void Sound_RequestCommonBanks(s32 bankMask);
+extern s32 Sound_FinishCommonBankLoads(s32 bankMask);
+extern u8 *Mem_AllocFromHeap(s32 heapId, s32 byteCount, s32 c, s32 fromFront);
+extern void MI_CpuFill8(void *destination, s32 fillValue, s32 byteCount);
+extern u32 SaveData_GetByteVariable(s32 variableId);
+extern u32 Task_Create(s32 heapId, void *taskCallback, s32 stackByteCount, s32 taskId);
 extern void Scene_UpdateUiTask(void);
 extern void Scene_DrawUiTask(void);
 extern void GraphicsTransferQueue_FreeDeferredSourcesTask(void);
@@ -34,61 +34,61 @@ extern void Efx_UpdateFrameTask(void);
 extern void UiObj_UpdateRootTreesTask(void);
 extern void UiObj_RenderOrthographicRootTreesTask(void);
 extern void Graphics_SubmitFrameCommandsTask(void);
-extern s32 Auction_StartResourceRead(s32 id, s32 *out, s32 *sz);
-extern void Auction_BeginMainGraphicsLoad(s32 a);
-extern void Auction_BeginAuxGraphicsLoad(s32 a);
+extern s32 Auction_StartResourceRead(s32 resourceIndex, s32 *fileEntryOut, s32 *fileSizeOut);
+extern void Auction_BeginMainGraphicsLoad(s32 heapId);
+extern void Auction_BeginAuxGraphicsLoad(s32 heapId);
 extern void Auction_RequestSharedDataTables(void);
-extern void Auction_FinishMainGraphicsLoads(void *self);
-extern void Auction_FinishAuxGraphicsLoad(void *self);
+extern void Auction_FinishMainGraphicsLoads(void *task);
+extern void Auction_FinishAuxGraphicsLoad(void *task);
 extern s32 SystemData_PollLoads(void);
-extern void FileEntry_Close(s32 a);
-extern u32 Auction_GetGroupRecord(s32 a);
-extern u32 Auction_GetBidderData(s32 a);
-extern u32 Auction_GetProgressCounterData(s32 a);
-extern u32 Auction_GetAssignmentCountWeights(s32 a);
-extern u32 Auction_GetActionChoiceData(s32 a);
-extern u32 Auction_GetAssignmentGroupData(s32 a);
-extern s32 Auction_GetAssignmentGroupIndex(u32 a);
+extern void FileEntry_Close(s32 fileEntryAddress);
+extern u32 Auction_GetGroupRecord(s32 groupRecordIndex);
+extern u32 Auction_GetBidderData(s32 bidderId);
+extern u32 Auction_GetProgressCounterData(s32 counterRecordIndex);
+extern u32 Auction_GetAssignmentCountWeights(s32 assignmentCount);
+extern u32 Auction_GetActionChoiceData(s32 actionChoiceIndex);
+extern u32 Auction_GetAssignmentGroupData(s32 assignmentGroupIndex);
+extern s32 Auction_GetAssignmentGroupIndex(u32 groupOrAssignmentSelector);
 extern s32 Auction_GetSavedState(void);
-extern void Auction_InitializeMessageIds(s32 a);
-extern u32 Auction_CreateTextureFromMemory(s32 p, s32 b, u8 *out, s32 idx);
+extern void Auction_InitializeMessageIds(s32 assignmentGroupIndex);
+extern u32 Auction_CreateTextureFromMemory(s32 textureResourceAddress, s32 b, u8 *paletteSlotOut, s32 textureNameIndex);
 extern s32 UiResource_AreLoadsComplete(void);
-extern s32 Mem_Free(s32 a);
-extern u32 UiTexture_GetOrLoad(s32 a, void *b, s32 c, s32 d);
-extern u32 UiLayout_Load(void *a, s32 b);
-extern void UiDsl_InitLoadDescriptor(void *a);
-extern u32 UiDsl_SubmitLoadDescriptor(void *a);
-extern s32 FileEntry_OpenAndRead(void *a, s32 b);
-extern s32 FileEntry_GetSize(s32 a);
-extern u8 UiTexture_AddPaletteFromMemory(u32 a, s32 b, s32 c);
-extern s32 UiTexture_PollTransfers(u32 a, s32 b);
-extern void Auction_LoadItemIconTileGraphics(void *self, s32 idx);
-extern s32 ScriptVm_GetContextSizeForProgram(s32 a, s32 b);
-extern void ScriptVm_BindProgram(s32 a, s32 b, s32 c, void *d);
-extern void ScriptVm_PrepareEntryCall(s32 a, void *b);
-extern void Task_SetPostCallback(void *self, void *b);
+extern s32 Mem_Free(s32 allocationAddress);
+extern u32 UiTexture_GetOrLoad(s32 loadContext, void *textureName, s32 pixelHeapSelector, s32 reservedPixelByteCount);
+extern u32 UiLayout_Load(void *resourceName, s32 loadMode);
+extern void UiDsl_InitLoadDescriptor(void *descriptor);
+extern u32 UiDsl_SubmitLoadDescriptor(void *descriptor);
+extern s32 FileEntry_OpenAndRead(void *path, s32 heapId);
+extern s32 FileEntry_GetSize(s32 fileEntryAddress);
+extern u8 UiTexture_AddPaletteFromMemory(u32 textureAddress, s32 paletteDataAddress, s32 paletteByteCount);
+extern s32 UiTexture_PollTransfers(u32 textureAddress, s32 b);
+extern void Auction_LoadItemIconTileGraphics(void *task, s32 assignmentGroupIndex);
+extern s32 ScriptVm_GetContextSizeForProgram(s32 programAddress, s32 stackWordCapacity);
+extern void ScriptVm_BindProgram(s32 vmAddress, s32 programAddress, s32 stackWordCapacity, void *nativeCallback);
+extern void ScriptVm_PrepareEntryCall(s32 vmAddress, void *argumentFormat);
+extern void Task_SetPostCallback(void *task, void *postCallback);
 extern void UiTextPanel_AcquireGroup(void);
 extern void Auction_HandleScriptCommand(void);
 extern void Auction_UpdateScriptAndBlinkSprites(void);
 
-#define Q (gAuction.q)
+#define Q (gAuction.stateBuffer)
 #define W32(o) (*(s32 *)(Q + (o)))
-#define WAIT(c) for (;;) { if (c) break; ((Self *)self)->cb(1); }
+#define WAIT(c) for (;;) { if (c) break; ((AuctionResourceLoaderTaskPrefixView *)self)->yieldCallback(1); }
 
 void Auction_InitializeRuntimeResources(u8 *self)
 {
-    struct { u32 a; u32 b; u8 c, d, e, f; } sp;
-    s32 o0, o1, o2, o3, o4_, o5, o6, o7;
+    struct { u32 loadContextAddress; u32 resourceNameAddress; u8 c, d, e, f; } dslLoadDescriptor;
+    s32 o0, o1, scriptProgramFileEntry, o3, o4_, o5, o6, o7;
     s32 sz0, sz1, sz2, sz5, sz3, sz4, sz6;
     u8 st0, st3, st1, st2, st4, st5, st6;
-    s32 v0, v1, v3, v2;
+    s32 chipTextureBuffer, secondChipTextureBuffer, pointSignTextureBuffer, scriptProgramBuffer;
     s32 s0;
-    s32 v4, v5, v6, v7;
-    s32 r5;
-    u8 *r1;
-    s32 idx;
-    s32 n;
-    s32 sg;
+    s32 figureTextureBuffer, v5, v6, v7;
+    s32 assignmentGroupIndex;
+    u8 *groupBiasedSavedState;
+    s32 assignmentAreaIndex;
+    s32 copiedAreaCount;
+    s32 scriptContextByteCount;
     s32 r11, r9;
 
     gAuctionOutcomeSequencePending = 1;
@@ -114,11 +114,11 @@ void Auction_InitializeRuntimeResources(u8 *self)
     W32(0x14) = Task_Create(6, UiObj_UpdateRootTreesTask, 0, 0xa6);
     W32(0x18) = Task_Create(6, UiObj_RenderOrthographicRootTreesTask, 0, 0xaa);
     W32(0x1c) = Task_Create(6, Graphics_SubmitFrameCommandsTask, 0, 0xac);
-    v0 = Auction_StartResourceRead(0, &o0, &sz0);
-    v1 = Auction_StartResourceRead(1, &o1, &sz1);
-    v2 = Auction_StartResourceRead(2, &o2, &sz2);
-    v3 = Auction_StartResourceRead(3, &o3, &sz3);
-    v4 = Auction_StartResourceRead(4, &o4_, &sz4);
+    chipTextureBuffer = Auction_StartResourceRead(0, &o0, &sz0);
+    secondChipTextureBuffer = Auction_StartResourceRead(1, &o1, &sz1);
+    scriptProgramBuffer = Auction_StartResourceRead(2, &scriptProgramFileEntry, &sz2);
+    pointSignTextureBuffer = Auction_StartResourceRead(3, &o3, &sz3);
+    figureTextureBuffer = Auction_StartResourceRead(4, &o4_, &sz4);
     v5 = Auction_StartResourceRead(5, &o5, &sz5);
     v6 = Auction_StartResourceRead(6, &o6, &sz6);
     v7 = Auction_StartResourceRead(7, &o7, &sz6);
@@ -127,10 +127,10 @@ void Auction_InitializeRuntimeResources(u8 *self)
     Auction_RequestSharedDataTables();
     Auction_FinishMainGraphicsLoads(self);
     Auction_FinishAuxGraphicsLoad(self);
-    for (;;) { if (FileEntry_AreAllDone() != 0 && SystemData_PollLoads() != 0) break; ((Self *)self)->cb(1); }
+    for (;;) { if (FileEntry_AreAllDone() != 0 && SystemData_PollLoads() != 0) break; ((AuctionResourceLoaderTaskPrefixView *)self)->yieldCallback(1); }
     FileEntry_Close(o0);
     FileEntry_Close(o1);
-    FileEntry_Close(o2);
+    FileEntry_Close(scriptProgramFileEntry);
     FileEntry_Close(o3);
     FileEntry_Close(o4_);
     FileEntry_Close(o5);
@@ -143,39 +143,39 @@ void Auction_InitializeRuntimeResources(u8 *self)
     W32(0x964) = Auction_GetActionChoiceData(0);
     W32(0x968) = Auction_GetAssignmentGroupData(0);
     r9 = SaveData_GetByteVariable(0x16);
-    r5 = Auction_GetAssignmentGroupIndex(r9);
+    assignmentGroupIndex = Auction_GetAssignmentGroupIndex(r9);
     {
-        s32 t = Auction_GetSavedState();
-        idx = 0;
-        n = 0;
-        r1 = (u8 *)(t + r5 * 5);
+        s32 savedAuctionStateAddress = Auction_GetSavedState();
+        assignmentAreaIndex = 0;
+        copiedAreaCount = 0;
+        groupBiasedSavedState = (u8 *)(savedAuctionStateAddress + assignmentGroupIndex * 5);
     }
     goto lc;
 lb:
-    r9 = *(s8 *)(r1 + idx + 0x74);
+    r9 = *(s8 *)(groupBiasedSavedState + assignmentAreaIndex + 0x74);
     if (r9 == 0) goto ld;
-    *(s8 *)(Q + n + 0xd8c) = r9;
-    *(s8 *)(Q + n + 0xd91) = r9;
-    idx++;
-    n++;
+    *(s8 *)(Q + copiedAreaCount + 0xd8c) = r9;
+    *(s8 *)(Q + copiedAreaCount + 0xd91) = r9;
+    assignmentAreaIndex++;
+    copiedAreaCount++;
 lc:
-    if (idx < 5) goto lb;
+    if (assignmentAreaIndex < 5) goto lb;
 ld:
-    *(s8 *)(Q + n + 0xd8c) = r9;
-    *(s8 *)(Q + n + 0xd91) = r9;
-    Auction_InitializeMessageIds(r5);
-    W32(0x40) = Auction_CreateTextureFromMemory(v0, sz0, &st0, 0);
-    W32(0x44) = Auction_CreateTextureFromMemory(v1, sz1, &st1, 1);
-    W32(0x48) = Auction_CreateTextureFromMemory(v3, sz3, &st2, 2);
-    W32(0x4c) = Auction_CreateTextureFromMemory(v4, sz4, &st3, 3);
+    *(s8 *)(Q + copiedAreaCount + 0xd8c) = r9;
+    *(s8 *)(Q + copiedAreaCount + 0xd91) = r9;
+    Auction_InitializeMessageIds(assignmentGroupIndex);
+    W32(0x40) = Auction_CreateTextureFromMemory(chipTextureBuffer, sz0, &st0, 0);
+    W32(0x44) = Auction_CreateTextureFromMemory(secondChipTextureBuffer, sz1, &st1, 1);
+    W32(0x48) = Auction_CreateTextureFromMemory(pointSignTextureBuffer, sz3, &st2, 2);
+    W32(0x4c) = Auction_CreateTextureFromMemory(figureTextureBuffer, sz4, &st3, 3);
     W32(0x50) = Auction_CreateTextureFromMemory(v5, sz5, &st4, 4);
     W32(0x54) = Auction_CreateTextureFromMemory(v6, sz6, &st5, 5);
     W32(0x58) = Auction_CreateTextureFromMemory(v7, sz6, &st6, 6);
     WAIT(UiResource_AreLoadsComplete());
-    Mem_Free(v0);
-    Mem_Free(v1);
-    Mem_Free(v3);
-    Mem_Free(v4);
+    Mem_Free(chipTextureBuffer);
+    Mem_Free(secondChipTextureBuffer);
+    Mem_Free(pointSignTextureBuffer);
+    Mem_Free(figureTextureBuffer);
     Mem_Free(v5);
     Mem_Free(v6);
     Mem_Free(v7);
@@ -193,13 +193,13 @@ ld:
     UiTexture_GetOrLoad(0, gAuctionIconTextureNameStorage, 3, 0);
     W32(0x24) = UiLayout_Load(gAuctionLayoutName, 1);
     W32(0x28) = UiLayout_Load(gAuctionMiniMapLayoutNameStorage, 1);
-    UiDsl_InitLoadDescriptor(&sp);
-    sp.c = 1;
-    sp.d = 1;
-    sp.e = 3;
-    sp.f = 2;
-    sp.b = (u32)gAuctionSysResourceName;
-    W32(0x2c) = UiDsl_SubmitLoadDescriptor(&sp);
+    UiDsl_InitLoadDescriptor(&dslLoadDescriptor);
+    dslLoadDescriptor.c = 1;
+    dslLoadDescriptor.d = 1;
+    dslLoadDescriptor.e = 3;
+    dslLoadDescriptor.f = 2;
+    dslLoadDescriptor.resourceNameAddress = (u32)gAuctionSysResourceName;
+    W32(0x2c) = UiDsl_SubmitLoadDescriptor(&dslLoadDescriptor);
     gUiWindowSharedHelpLayoutResource = UiLayout_Load(gAuctionHelpLayoutNameStorage, 2);
     WAIT(UiResource_AreLoadsComplete());
     s0 = FileEntry_OpenAndRead(gAuctionSsNotRulePalettePath, 6);
@@ -232,11 +232,11 @@ ld:
     Mem_Free(W32(0x980));
     Mem_Free(W32(0x988));
     Mem_Free(W32(0x990));
-    Auction_LoadItemIconTileGraphics(self, r5);
-    sg = ScriptVm_GetContextSizeForProgram(v2, 0x400);
-    { s32 neg, a; a = sg; neg = sg < 0 ? 0 : (a = sg, 1); if (a < 0) a = -a; W32(0x5c) = (s32)Mem_AllocFromHeap(6, a, 3, neg); }
-    MI_CpuFill8((void *)W32(0x5c), 0, sg);
-    ScriptVm_BindProgram(W32(0x5c), v2, 0x400, Auction_HandleScriptCommand);
+    Auction_LoadItemIconTileGraphics(self, assignmentGroupIndex);
+    scriptContextByteCount = ScriptVm_GetContextSizeForProgram(scriptProgramBuffer, 0x400);
+    { s32 allocateVmFromFront, vmAllocationByteCount; vmAllocationByteCount = scriptContextByteCount; allocateVmFromFront = scriptContextByteCount < 0 ? 0 : (vmAllocationByteCount = scriptContextByteCount, 1); if (vmAllocationByteCount < 0) vmAllocationByteCount = -vmAllocationByteCount; W32(0x5c) = (s32)Mem_AllocFromHeap(6, vmAllocationByteCount, 3, allocateVmFromFront); }
+    MI_CpuFill8((void *)W32(0x5c), 0, scriptContextByteCount);
+    ScriptVm_BindProgram(W32(0x5c), scriptProgramBuffer, 0x400, Auction_HandleScriptCommand);
     ScriptVm_PrepareEntryCall(W32(0x5c), gAuctionScriptEntryEmptyArgFormatStorage);
     Task_SetPostCallback(self, Auction_UpdateScriptAndBlinkSprites);
     UiTextPanel_AcquireGroup();

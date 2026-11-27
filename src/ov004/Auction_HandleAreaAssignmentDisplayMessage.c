@@ -30,7 +30,7 @@ extern int Auction_GetAssignedBidder(int);
 
 
 #pragma opt_strength_reduction off
-int func_ov004_02138288(u8 *obj, int *arg)
+int Auction_HandleAreaAssignmentDisplayMessage(u8 *obj, int *arg)
 {
     int k = *arg;
     switch (k) {

@@ -2,25 +2,25 @@
 
 typedef struct { u32 a; u8 *p; u8 *runtime; } AuctionBidderDisplayGlobalAccess;
 typedef struct { s8 active; u8 pad[3]; s32 xFixed, velocityFixed, delay; } AuctionBidderMotionNodeAccess;
-typedef struct { u32 heads[4]; s8 active; u8 pad11; s8 settledCount; u8 pad13[5]; AuctionBidderMotionNodeAccess motionNodes[16]; } AuctionBidderDisplayEntryAccess;
+typedef struct { u32 slotValueAddresses[4]; s8 active; u8 pad11; s8 settledCount; u8 pad13[5]; AuctionBidderMotionNodeAccess motionNodes[16]; } AuctionBidderDisplayEntryAccess;
 extern AuctionBidderDisplayGlobalAccess (gAuction);
 extern s8 (data_ov004_0213dd80[]);
 extern s8 (data_021318a6[]);
-extern u8 *UiElements_BuildFromLayout(void *a, u32 b, s32 c, void *d);
-extern u8 *UiElement_FindById(void *a, s32 b);
-extern void UiObj_SetRect(void *self, s32 a, s32 b, u32 c, u32 d);
+extern u8 *UiElements_BuildFromLayout(void *elementStorage, u32 layoutResource, s32 layoutId, void *parentObject);
+extern u8 *UiElement_FindById(void *elementStorage, s32 elementId);
+extern void UiObj_SetRect(void *self, s32 x, s32 y, u32 width, u32 height);
 extern void UiObj_ShowTree(void *self);
 extern void UiObj_SaveRenderCounters(void *self);
 extern void UiObj_RestoreRenderCounters(void *self);
 extern s32 Stub_ReturnZero(void *self, s32 a);
-extern void Auction_PlaySound(s32 a);
-extern void Auction_DrawDecimalDigits(u8 *self, s16 x, s32 pal, u32 tile, s32 value, s32 flag);
-extern void Auction_DrawSlotAtlasCell(u8 *self, s32 x, s32 y, u32 p, s32 n);
-extern void func_ov004_021359d8(u8 *self, s32 a, s32 b, s32 c);
-extern void func_ov004_02135a2c(u8 *self, s32 a, s32 b, s32 c);
+extern void Auction_PlaySound(s32 encodedSoundId);
+extern void Auction_DrawDecimalDigits(u8 *self, s16 x, s32 y, u32 depthOffset, s32 value, s32 useAlternateDigitSet);
+extern void Auction_DrawSlotAtlasCell(u8 *self, s32 x, s32 y, u32 depthOffset, s32 atlasCellIndex);
+extern void func_ov004_021359d8(u8 *self, s32 x, s32 y, s32 depthOffset);
+extern void func_ov004_02135a2c(u8 *self, s32 x, s32 y, s32 depthOffset);
 extern void Auction_DrawProgressGauge(u8 *self);
-extern void func_ov004_02138430(int a, int b, u8 *c, int d, int e, int f, int g);
-extern void UiTexture_DrawFullTexture(u32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, u32 h);
+extern void func_ov004_02138430(int horizontalPositionPercent, int rectangleId, u8 *window, int baselineY, int horizontalSpanPixels, int f, int depthOffset);
+extern void UiTexture_DrawFullTexture(u32 texture, s32 x, s32 y, s32 depthOffset, s32 paletteIndex, s32 polygonId, s32 alpha, u32 renderContext);
 
 #define Q (gAuction.runtime)
 #define W32(o) (*(s32 *)(Q + (o)))

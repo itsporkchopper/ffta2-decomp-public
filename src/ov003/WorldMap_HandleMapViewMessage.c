@@ -2,7 +2,7 @@
 #pragma opt_lifetimes off
 #pragma opt_strength_reduction off
 
-typedef struct { s16 x, y; u16 z, w; } AreaElementRectAccess;
+typedef struct { s16 x, y; u16 width, height; } AreaElementRectAccess;
 typedef struct { s16 x, y; } WorldMapPointAccess;
 typedef struct { u8 b0; u8 firstNodeIndex; u8 lastNodeIndex; u8 b3; u8 pad4[4]; } AreaNodeRangeAccess;
 typedef struct { u8 pad0[3]; u8 linkedAreaId; u8 pad4[0x18 - 4]; } AreaNodeLinkAccess;
@@ -18,12 +18,12 @@ typedef struct {
 typedef struct {
     u8 pad0[8];
     u32 lo : 22;
-    u32 fl : 1;
+    u32 enabled : 1;
     u32 hi : 9;
     s16 x;
     s16 y;
-    u16 h10;
-    u16 h12;
+    u16 width;
+    u16 height;
 } MapAreaElementAccess;
 
 typedef struct {
@@ -33,8 +33,8 @@ typedef struct {
     u8 pad20[0x24 - 0x20];
     u8 sub[0x6b - 0x24];
     u8 b6b;
-    s16 h6c;
-    s16 h6e;
+    s16 pivotX;
+    s16 pivotY;
     u32 f70;
 } MapViewWindowAccess;
 
@@ -46,10 +46,10 @@ typedef struct {
     s32 scrollY;
     s32 horizontalScrollExtent;
     s32 verticalScrollExtent;
-    u8 bfc;
-    u8 bfd;
+    u8 cursorAreaPaletteBank;
+    u8 otherAreaPaletteBank;
     u8 bfe;
-    u8 bff;
+    u8 baseElementGroupPaletteBank;
     s16 cursorAreaId;
     s16 viewAreaId;
     u8 pad_104[0x110 - 0x104];
@@ -60,13 +60,13 @@ typedef struct {
     u8 pad144[0x18c - 0x144];
     s32 worldGraLayoutResource;
     u8 pad190[0x83a0 - 0x190];
-    AreaElementRectAccess t83a0[0x15];
+    AreaElementRectAccess areaElementRects[0x15];
     u8 pad_8448[0x8448 - 0x83a0 - 0x15 * 8];
-    s8 sb448[0x15];
+    s8 areaIntensityPulseFlags[0x15];
     u8 pad_845d[0x8460 - 0x8448 - 0x15];
-    s32 f460;
-    s32 f464;
-    s32 f468;
+    s32 areaPulseUpdatePhase;
+    s32 areaPulseIntensityWeight;
+    s32 areaPulseIncreasing;
 } WorldMapViewAccess;
 
 extern WorldMapViewAccess *gWorldMap;
@@ -123,56 +123,56 @@ case1:
         goto c1;
     b1:
         areaElement = UiElement_FindById(&self->sub, gWorldMapAreaElementIds[i]);
-        gWorldMap->t83a0[i].x = areaElement->x;
-        gWorldMap->t83a0[i].y = areaElement->y;
-        gWorldMap->t83a0[i].z = areaElement->h10;
-        gWorldMap->t83a0[i].w = areaElement->h12;
+        gWorldMap->areaElementRects[i].x = areaElement->x;
+        gWorldMap->areaElementRects[i].y = areaElement->y;
+        gWorldMap->areaElementRects[i].width = areaElement->width;
+        gWorldMap->areaElementRects[i].height = areaElement->height;
         i++;
     c1:
         if ((u32)i < 0x15) goto b1;
     goto fin;
 case8:
-    if (gWorldMap->f460 == 0) {
-        if (gWorldMap->f468 == 0) {
-            gWorldMap->f464 -= 1;
-            if (gWorldMap->f464 < 10) {
-                gWorldMap->f464 = 11;
-                gWorldMap->f468 = 1;
+    if (gWorldMap->areaPulseUpdatePhase == 0) {
+        if (gWorldMap->areaPulseIncreasing == 0) {
+            gWorldMap->areaPulseIntensityWeight -= 1;
+            if (gWorldMap->areaPulseIntensityWeight < 10) {
+                gWorldMap->areaPulseIntensityWeight = 11;
+                gWorldMap->areaPulseIncreasing = 1;
             }
         } else {
-            gWorldMap->f464 += 1;
-            if (gWorldMap->f464 > 0x1f) {
-                gWorldMap->f464 = 0x1e;
-                gWorldMap->f468 = 0;
+            gWorldMap->areaPulseIntensityWeight += 1;
+            if (gWorldMap->areaPulseIntensityWeight > 0x1f) {
+                gWorldMap->areaPulseIntensityWeight = 0x1e;
+                gWorldMap->areaPulseIncreasing = 0;
             }
         }
     }
-    gWorldMap->f460 += 1;
-    gWorldMap->f460 = gWorldMap->f460 % 2;
+    gWorldMap->areaPulseUpdatePhase += 1;
+    gWorldMap->areaPulseUpdatePhase = gWorldMap->areaPulseUpdatePhase % 2;
     {
         s32 pointIndex = gWorldMapAreaPointIndices[gWorldMap->viewAreaId];
         WorldMapPointAccess *worldPoints = (WorldMapPointAccess *)(gWorldMap->worldPointData + 8);
-        s32 ty = worldPoints[pointIndex].y;
-        s32 tx = worldPoints[pointIndex].x;
+        s32 viewPivotY = worldPoints[pointIndex].y;
+        s32 viewPivotX = worldPoints[pointIndex].x;
         if (self != 0) {
-            self->h6c = tx;
-            self->h6e = ty;
+            self->pivotX = viewPivotX;
+            self->pivotY = viewPivotY;
         }
     }
     {
-        void *list = UiElement_FindById(&self->sub, 0);
+        void *basePaletteElementGroup = UiElement_FindById(&self->sub, 0);
         i = 0;
         goto c2;
     b2:
-        UiImage_SetPaletteBank(UiElement_GetFollowingElement(list, i), gWorldMap->bff);
+        UiImage_SetPaletteBank(UiElement_GetFollowingElement(basePaletteElementGroup, i), gWorldMap->baseElementGroupPaletteBank);
         i++;
     c2:
-        if (i < UiElement_GetAssociatedMatchCount(list)) goto b2;
+        if (i < UiElement_GetAssociatedMatchCount(basePaletteElementGroup)) goto b2;
     }
     i = 0;
     goto c3;
 b3:
-    gWorldMap->sb448[i] = 0;
+    gWorldMap->areaIntensityPulseFlags[i] = 0;
     i++;
 c3:
     if (i < 0x15) goto b3;
@@ -210,12 +210,12 @@ c4:
     goto c7;
 b7:
     areaElement = UiElement_FindById(&self->sub, gWorldMapAreaElementIds[i]);
-    UiImage_SetPaletteBank(areaElement, (i == r8) ? gWorldMap->bfc : gWorldMap->bfd);
+    UiImage_SetPaletteBank(areaElement, (i == r8) ? gWorldMap->cursorAreaPaletteBank : gWorldMap->otherAreaPaletteBank);
     j = WorldMap_IsAreaEntryEnabled(i);
-    areaElement->fl = j;
+    areaElement->enabled = j;
     if (j != 0) {
-        if (gWorldMap->sb448[i] != 0 && r8 >= 0) {
-            UiElement_SetIntensityWeight(areaElement, gWorldMap->f464 & 0xff);
+        if (gWorldMap->areaIntensityPulseFlags[i] != 0 && r8 >= 0) {
+            UiElement_SetIntensityWeight(areaElement, gWorldMap->areaPulseIntensityWeight & 0xff);
         } else {
             UiElement_SetIntensityWeight(areaElement, 0x1f);
         }

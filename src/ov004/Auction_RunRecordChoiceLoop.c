@@ -40,7 +40,7 @@ extern int UiObj_TestRegistryAbsence(int);
 extern void Auction_DestroyListedUiObjects(void);
 extern void Auction_LoadRecordProgressThresholds(int);
 extern void func_ov004_021381f0(void);
-extern void func_ov004_02138288(void);
+extern void Auction_HandleAreaAssignmentDisplayMessage(void);
 extern void func_ov004_0213864c(void);
 
 #pragma opt_lifetimes off
@@ -58,7 +58,7 @@ int Auction_RunRecordChoiceLoop(O *o)
     data_021318a6 = v;
     *(s32 *)(q + 0x60) = 0;
     h0 = UiObj_Create(0, 0x7c, func_ov004_021381f0, 0);
-    h1 = UiObj_Create(0, 0x7c, func_ov004_02138288, 0);
+    h1 = UiObj_Create(0, 0x7c, Auction_HandleAreaAssignmentDisplayMessage, 0);
     h2 = UiObj_Create(0, 0x7c, func_ov004_0213864c, 0);
     Pad_ClearPressed();
     Touch_ClearFlags();
