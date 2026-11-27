@@ -4312,7 +4312,7 @@ src/main/EfxNode_UpdateAll.c:
     complete
     .text       start:0x0202fdec end:0x0202fe54
 
-src/main/func_0202fe54.c:
+src/main/EfxNode_UpdateFilteredTransformElementsFixedStep.c:
     complete
     .text       start:0x0202fe54 end:0x0202feec
 
@@ -9304,7 +9304,7 @@ src/main/BattleVisual_RequestItemIncrementAndShowDrop.c:
     complete
     .text       start:0x0206cea0 end:0x0206cf80
 
-src/main/func_0206d94c.c:
+src/main/Battle_ReleaseContextCreationGate.c:
     complete
     .text       start:0x0206d94c end:0x0206d970
 
@@ -12432,7 +12432,7 @@ src/main/EventScript_OpMoveMapViewToUnit.c:
     complete
     .text       start:0x0209ce10 end:0x0209ceb0
 
-src/main/func_020978fc.c:
+src/main/MenuGraphics_GetSavedSubTilemapVariant.c:
     complete
     .text       start:0x020978fc end:0x0209790c
 
@@ -12708,7 +12708,7 @@ src/main/EventScript_OpReleaseCommonSceneResources.c:
     complete
     .text       start:0x0209d820 end:0x0209d85c
 
-src/main/func_0209f494.c:
+src/main/EventScript_OpRequestWirelessOverlayCommand.c:
     complete
     .text       start:0x0209f494 end:0x0209f4c8
 
@@ -12816,7 +12816,7 @@ src/main/EventScript_OpSetPendingSceneResourceEntry.c:
     complete
     .text       start:0x0209f5ec end:0x0209f618
 
-src/main/func_0209f6cc.c:
+src/main/EventScript_OpClearFlaggedEntryDayCountdown.c:
     complete
     .text       start:0x0209f6cc end:0x0209f6f8
 
@@ -13092,7 +13092,7 @@ src/main/EventScript_OpUpdateAdjacentSavedTileFlags.c:
     complete
     .text       start:0x0209ef70 end:0x0209efc0
 
-src/main/func_0209efc0.c:
+src/main/EventScript_OpDisableMainScreenFadeOverlay.c:
     complete
     .text       start:0x0209efc0 end:0x0209efd0
 
@@ -13220,7 +13220,7 @@ src/main/GraphicsHeap_GetUsedSizeById.c:
     complete
     .text       start:0x020a1734 end:0x020a1768
 
-src/main/func_0209e200.c:
+src/main/EventScript_OpApplyEntryGroupResult.c:
     complete
     .text       start:0x0209e200 end:0x0209e260
 
@@ -13594,7 +13594,7 @@ src/main/MenuGraphics_FindUnitTransferSlot.c:
     complete
     .text       start:0x020a5b6c end:0x020a5bb4
 
-src/main/func_020ab820.c:
+src/main/MenuGraphics_PollSubTilemapSceneRestart.c:
     complete
     .text       start:0x020ab820 end:0x020ab878
 
@@ -16046,7 +16046,7 @@ src/main/Auction_GetRewardData.c:
     complete
     .text       start:0x020cb818 end:0x020cb850
 
-src/main/func_020cb850.c:
+src/main/SystemData_GetMessageIndexRecord.c:
     complete
     .text       start:0x020cb850 end:0x020cb888
 
@@ -17078,7 +17078,7 @@ src/main/func_020dfa44.c:
     complete
     .text       start:0x020dfa44 end:0x020dfa9c
 
-src/main/func_020dfa9c.c:
+src/main/UiWindow_IsBattleStartTextSequenceAbsent.c:
     complete
     .text       start:0x020dfa9c end:0x020dfab8
 
@@ -17158,7 +17158,7 @@ src/main/UiWindow_IsFiveChoiceWindowAbsent.c:
     complete
     .text       start:0x020dfb68 end:0x020dfb84
 
-src/main/func_020dfb84.c:
+src/main/UiWindow_GetFiveChoiceIndexIfAbsent.c:
     complete
     .text       start:0x020dfb84 end:0x020dfba4
 
@@ -17494,7 +17494,7 @@ src/main/UiWindow_HandleSavedCounterAdjustmentMessage.c:
     complete
     .text       start:0x020dc5e4 end:0x020dc6c4
 
-src/main/func_020d9a68.c:
+src/main/BattleScriptNative_SortOrReplaceUnitList.c:
     complete
     .text       start:0x020d9a68 end:0x020d9b5c
 
@@ -18850,7 +18850,7 @@ src/main/func_020f222c.c:
     complete
     .text       start:0x020f222c end:0x020f2288
 
-src/main/func_020f2288.c:
+src/main/MenuWidget_HasEntryResultCodeTwoOrThree.c:
     complete
     .text       start:0x020f2288 end:0x020f22b0
 
@@ -18982,7 +18982,7 @@ src/main/MenuWidget_UpdateEntryStateForCalendarDay.c:
     complete
     .text       start:0x020f46b4 end:0x020f4838
 
-src/main/func_020f3dbc.c:
+src/main/MenuWidget_ClearEntryMappingsAndApplyGroupSaveOperations.c:
     complete
     .text       start:0x020f3dbc end:0x020f3e1c
 
@@ -19206,11 +19206,11 @@ src/main/ClanPub_ApplyEntrySlotObjectAssociations.c:
     complete
     .text       start:0x020f4124 end:0x020f4178
 
-src/main/func_020f4178.c:
+src/main/MenuWidget_ClearEntryUnitAssignments.c:
     complete
     .text       start:0x020f4178 end:0x020f41ec
 
-src/main/func_020f41ec.c:
+src/main/MenuWidget_ApplyEntryGroupStateSaveOperations.c:
     complete
     .text       start:0x020f41ec end:0x020f4240
 
@@ -19218,7 +19218,7 @@ src/main/MenuWidget_ProcessExpiredEntryGroupCountdown.c:
     complete
     .text       start:0x020f4240 end:0x020f42f0
 
-src/main/func_020f42f0.c:
+src/main/MenuWidget_InitializeEntryMemberEvaluationCountdown.c:
     complete
     .text       start:0x020f42f0 end:0x020f4334
 
@@ -19274,7 +19274,7 @@ src/main/SaveData_UpdateFlaggedEntryCount.c:
     complete
     .text       start:0x020f613c end:0x020f61ec
 
-src/main/func_020f61ec.c:
+src/main/SaveData_GetFlaggedEntryCount.c:
     complete
     .text       start:0x020f61ec end:0x020f6208
 
@@ -19454,7 +19454,7 @@ src/main/func_020f5508.c:
     complete
     .text       start:0x020f5508 end:0x020f5514
 
-src/main/func_020f5514.c:
+src/main/MenuWidget_StartEntryGroupDayCountdownThunk.c:
     complete
     .text       start:0x020f5514 end:0x020f5520
 
@@ -19470,7 +19470,7 @@ src/main/MenuWidget_InitializeEntryGroupCountdownForEvaluation.c:
     complete
     .text       start:0x020f5520 end:0x020f5530
 
-src/main/func_020f5530.c:
+src/main/MenuWidget_ExpireEntryGroupCountdownForEvaluation.c:
     complete
     .text       start:0x020f5530 end:0x020f5574
 
@@ -19974,7 +19974,7 @@ src/main/MenuGraphics_UploadSubBgCharacters.c:
     complete
     .text       start:0x021020b0 end:0x0210219c
 
-src/main/func_020fbf80.c:
+src/main/MenuWidget_MarkRepresentativeEntryGroupFlaggedIfSummaryState2Or3.c:
     complete
     .text       start:0x020fbf80 end:0x020fbfc0
 
@@ -21238,7 +21238,7 @@ src/main/func_02113acc.c:
     complete
     .text       start:0x02113acc end:0x02113ae4
 
-src/main/func_02113ae4.c:
+src/main/EventScript_QuerySavedEntryState.c:
     complete
     .text       start:0x02113ae4 end:0x02113af0
 
@@ -21350,7 +21350,7 @@ src/main/ResourceHeap_ReleaseAllocatedRegion.c:
     complete
     .text       start:0x0211460c end:0x0211465c
 
-src/main/func_02113920.c:
+src/main/EventScript_QueryLastWindowChoiceIndex.c:
     complete
     .text       start:0x02113920 end:0x0211392c
 
@@ -21918,7 +21918,7 @@ src/main/UiResource_LoadFileByMode.c:
     complete
     .text       start:0x020a3f8c end:0x020a4004
 
-src/main/func_0209f178.c:
+src/main/EventScript_OpRestoreSceneAndResumeScript.c:
     complete
     .text       start:0x0209f178 end:0x0209f310
 
@@ -23066,7 +23066,7 @@ src/main/UiWindow_HandleUnitFaceTextMessage.c:
     complete
     .text       start:0x020ddc10 end:0x020de0cc
 
-src/main/func_020f3870.c:
+src/main/MenuWidget_UpdateEntryMappedFlagsAndBytes.c:
     complete
     .text       start:0x020f3870 end:0x020f3a0c
 
