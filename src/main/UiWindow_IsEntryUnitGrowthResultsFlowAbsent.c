@@ -1,10 +1,10 @@
 #include "types.h"
 
-extern struct { u32 pad[2]; u32 f8; } data_02131ce0;
+extern struct { u32 pad[2]; u32 f8; } gUiWindowEntryUnitGrowthResultsFlowMode;
 
 BOOL UiWindow_IsEntryUnitGrowthResultsFlowAbsent(void)
 {
-    switch (data_02131ce0.f8) {
+    switch (gUiWindowEntryUnitGrowthResultsFlowMode.f8) {
     default:
         return 0;
     case 0:

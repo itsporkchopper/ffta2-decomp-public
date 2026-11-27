@@ -17,7 +17,7 @@ typedef struct {
 extern struct {
     E e[32];
     s32 n;
-} data_02127d0c;
+} gEfxCommonFirstHandleKey;
 extern X *gEfxCommonFirstInstanceAndFollowingEntriesStorage[][4];
 
 void EfxCommon_SetDrawingSuppressed(s32 key, s32 on)
@@ -28,7 +28,7 @@ void EfxCommon_SetDrawingSuppressed(s32 key, s32 on)
     i = 0;
     goto cond;
 body:
-    if (key == data_02127d0c.e[i].a) {
+    if (key == gEfxCommonFirstHandleKey.e[i].a) {
         x = gEfxCommonFirstInstanceAndFollowingEntriesStorage[i][0];
         if (on == 0) {
             x->flag = 0;

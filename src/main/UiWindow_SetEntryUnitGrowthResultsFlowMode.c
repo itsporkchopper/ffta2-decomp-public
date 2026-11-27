@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u8 data_02131ce0;
+extern u8 gUiWindowEntryUnitGrowthResultsFlowMode;
 
 void UiWindow_SetEntryUnitGrowthResultsFlowMode(s32 a, s32 b)
 {
@@ -10,5 +10,5 @@ void UiWindow_SetEntryUnitGrowthResultsFlowMode(s32 a, s32 b)
     } else {
         v = 4;
     }
-    data_02131ce0 = v;
+    gUiWindowEntryUnitGrowthResultsFlowMode = v;
 }

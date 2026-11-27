@@ -14,7 +14,7 @@ extern u8 gEfxAuxSharedPlaybackHeadAndResource[];
 extern struct {
     E e[32];
     s32 n;
-} data_02127d0c;
+} gEfxCommonFirstHandleKey;
 
 extern void DList_FreeAllNodes(void *);
 extern void Efx_ReleaseInstancesByType(u32);
@@ -31,13 +31,13 @@ void EfxCommon_ClearInstancesAndAuxiliaryResources(void)
     i = 0;
     goto cond;
 body:
-    p = &data_02127d0c.e[i];
+    p = &gEfxCommonFirstHandleKey.e[i];
     p->a = 0;
     p->b = 0;
     i++;
 cond:
     if (i < 32) goto body;
-    data_02127d0c.n = 0;
+    gEfxCommonFirstHandleKey.n = 0;
     Efx_ReleaseInstancesByType(2);
     EfxCommon_ReleaseAuxiliaryResources();
 }

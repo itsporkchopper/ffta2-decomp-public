@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u32 f0, f4, f8; } G;
 typedef struct { u8 pad[0xc]; void (*f0c)(s32); } T;
-extern G data_02131b50;
+extern G gBattleVisualUnitPresentationTask;
 extern const char gEventAudioTemporaryEffectArchivePathStorage[];
 extern s32 Sound_HasCommonBank(s32);
 extern void Sound_UnloadCommonBanks(s32);
@@ -21,12 +21,12 @@ b1:
     t->f0c(1);
 c1:
     if (SndPlayer_FinishArchiveLoad(h) == 0) goto b1;
-    data_02131b50.f4 = h;
+    gBattleVisualUnitPresentationTask.f4 = h;
     goto c2;
 b2:
     t->f0c(1);
 c2:
-    if (data_02131b50.f4 != 0) goto b2;
+    if (gBattleVisualUnitPresentationTask.f4 != 0) goto b2;
     if (r4 != 0) {
         Sound_RequestCommonBanks(2);
         goto c3;
@@ -35,5 +35,5 @@ b3:
 c3:
         if (Sound_FinishCommonBankLoads(2) == 0) goto b3;
     }
-    data_02131b50.f8 = 0;
+    gBattleVisualUnitPresentationTask.f8 = 0;
 }

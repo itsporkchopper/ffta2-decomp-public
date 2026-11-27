@@ -18,7 +18,7 @@ typedef struct L {
 extern struct { u8 pad[0x2b6]; u8 f2b6; u8 p[5]; s32 f2bc; } gGraphicsCurrentScreenFadeValues;
 extern E gGraphicsFirstActorPaletteTransformBufferState[];
 extern E gGraphicsMapPaletteTransformState[];
-extern u32 data_0212edd8[];
+extern u32 gGraphicsBackdropPaletteTransformBuffers[];
 extern u8 gGraphicsPaletteTransformElapsedSteps[];
 extern u8 *Battle_GetContext(void);
 extern s32 Graphics_IsPaletteTransformComplete(void);
@@ -73,7 +73,7 @@ n2:
     i++;
 c2:
     if (i < 2) goto b2;
-    w = data_0212edd8;
+    w = gGraphicsBackdropPaletteTransformBuffers;
     if (w[0]) Mem_FreeAny(w[0]);
     if (w[1]) Mem_FreeAny(w[1]);
     if (w[2]) Mem_FreeAny(w[2]);

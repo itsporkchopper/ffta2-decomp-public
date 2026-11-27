@@ -16,7 +16,7 @@ typedef struct {
     s32 code;
 } M;
 
-extern struct { u32 pad[1]; W *f4; } data_02131ce0;
+extern struct { u32 pad[1]; W *f4; } gUiWindowEntryUnitGrowthResultsFlowMode;
 extern const char gUiWindowEntryResultSequenceLoadDescriptors[];
 extern s32 ResourceLoad_Start(const char *, s32, W *);
 extern void UiObj_SetRect(W *, s32, s32, s32, s32);
@@ -39,7 +39,7 @@ s32 UiWindow_HandleEntryResultSequenceMessage(W *self, M *m)
         self->fb4 = ResourceLoad_Start(gUiWindowEntryResultSequenceLoadDescriptors, 0x11, self);
         self->st = 1;
         UiObj_SetRect(self, 0, 0, 0x100, 0xc0);
-        data_02131ce0.f4 = self;
+        gUiWindowEntryUnitGrowthResultsFlowMode.f4 = self;
         break;
     case 7:
         if (self->st == 1) {
@@ -64,7 +64,7 @@ s32 UiWindow_HandleEntryResultSequenceMessage(W *self, M *m)
         break;
     }
     case 2:
-        data_02131ce0.f4 = 0;
+        gUiWindowEntryUnitGrowthResultsFlowMode.f4 = 0;
         break;
     default:
         return Stub_ReturnZero(self, 0);

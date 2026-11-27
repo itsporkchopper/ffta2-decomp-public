@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 p[0x6b8]; u32 f6b8; } G;
 extern G data_02130510;
-extern u8 data_02130bbc[];
+extern u8 gMenuGraphicsUnitPropertyIconStates[];
 typedef struct { u8 f0, f1, f2, f3, f4; u8 p[0xd]; u8 f12; } O;
 extern void *Unit_GetProperty(u32 a, u32 b);
 extern void MI_CpuCopy8(void *s, void *d, u32 n);
@@ -19,7 +19,7 @@ void MenuGraphics_RebuildUnitPropertyIconStates(u32 a, s32 b)
     if (a == 0) return;
     if (b == 0 && a == data_02130510.f6b8) return;
     data_02130510.f6b8 = a;
-    MI_CpuCopy8(Unit_GetProperty(a, 0x13), data_02130bbc, 9);
+    MI_CpuCopy8(Unit_GetProperty(a, 0x13), gMenuGraphicsUnitPropertyIconStates, 9);
     q = Unit_GetProperty(a, 0x25);
     i = 0;
     goto c1;
@@ -51,7 +51,7 @@ c2:
     goto c3;
 b3:
     if (buf[i] == 1) {
-        if (data_02130bbc[i] <= 1) data_02130bbc[i] = 2;
+        if (gMenuGraphicsUnitPropertyIconStates[i] <= 1) gMenuGraphicsUnitPropertyIconStates[i] = 2;
     }
     i++;
 c3:

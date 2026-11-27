@@ -9,7 +9,7 @@ typedef struct {
 extern struct {
     E e[32];
     s32 n;
-} data_02127d0c;
+} gEfxCommonFirstHandleKey;
 extern u32 Efx_StartInstanceSequence(u32, u32);
 BOOL EfxCommon_StartCachedInstanceSequence(u32 a, u32 b)
 {
@@ -20,8 +20,8 @@ BOOL EfxCommon_StartCachedInstanceSequence(u32 a, u32 b)
     i = 0;
     goto cond;
 body:
-    if (a == data_02127d0c.e[i].a) {
-        h = data_02127d0c.e[i].b;
+    if (a == gEfxCommonFirstHandleKey.e[i].a) {
+        h = gEfxCommonFirstHandleKey.e[i].b;
         if (h == 0) return 0;
         return Efx_StartInstanceSequence(h, b) != 0;
     }

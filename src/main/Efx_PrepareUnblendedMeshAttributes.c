@@ -17,8 +17,8 @@ typedef struct {
     V12 v80; s32 pad;
     M64 m90;
 } L;
-extern u8 data_02128c9c[];
-extern V16 data_02128d4c;
+extern u8 gEfxMeshFacingReferenceMatrix[];
+extern V16 gEfxMeshFacingReferencePosition;
 extern u8 *RenderScratch_GetBuffer(u32);
 extern void Mtx_SetCurrent(void *);
 extern void Mtx_TransformPoint(void *, void *);
@@ -41,18 +41,18 @@ s32 Efx_PrepareUnblendedMeshAttributes(O *o, I *in) {
         l.v80.x = 0;
         l.v80.y = 0x1000;
         l.v80.z = 0;
-        Mtx_SetCurrent(data_02128c9c);
+        Mtx_SetCurrent(gEfxMeshFacingReferenceMatrix);
         l.v70 = in->v30;
         Mtx_TransformPoint(&l.v70, &l.v70);
-        l.v60 = data_02128d4c;
+        l.v60 = gEfxMeshFacingReferencePosition;
         Vec3_SubtractInPlace(&l.v60, &l.v70);
         Mtx_BuildBasisFromZDirection(&l.m90, &l.v60, &l.v80);
         break;
     case 5:
-        Mtx_SetCurrent(data_02128c9c);
+        Mtx_SetCurrent(gEfxMeshFacingReferenceMatrix);
         l.v10 = in->v30;
         Mtx_TransformPoint(&l.v10, &l.v10);
-        l.v0 = data_02128d4c;
+        l.v0 = gEfxMeshFacingReferencePosition;
         Vec3_SubtractInPlace(&l.v0, &l.v10);
         l.v0.w[1] = FX_Atan2Idx(l.v0.w[0], l.v0.w[2]);
         MTX_Identity44_(&l.m20);

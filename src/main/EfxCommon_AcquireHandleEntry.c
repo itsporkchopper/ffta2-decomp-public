@@ -11,7 +11,7 @@ typedef struct {
 extern struct {
     E e[32];
     s32 n;
-} data_02127d0c;
+} gEfxCommonFirstHandleKey;
 extern E data_02127efc;
 extern void Efx_ReleaseInstance(s32);
 
@@ -23,7 +23,7 @@ E *EfxCommon_AcquireHandleEntry(u32 unused)
     i = 0;
     goto cond;
 body:
-    if (data_02127d0c.e[i].a == 0) {
+    if (gEfxCommonFirstHandleKey.e[i].a == 0) {
         goto done;
     }
     i++;
@@ -31,13 +31,13 @@ cond:
     if (i < 32) goto body;
 done:
     if (i != 32) {
-        return &data_02127d0c.e[i];
+        return &gEfxCommonFirstHandleKey.e[i];
     }
-    Efx_ReleaseInstance(data_02127d0c.e[0].b);
+    Efx_ReleaseInstance(gEfxCommonFirstHandleKey.e[0].b);
     j = 0;
     goto cond2;
 body2:
-    data_02127d0c.e[j++] = data_02127d0c.e[j];
+    gEfxCommonFirstHandleKey.e[j++] = gEfxCommonFirstHandleKey.e[j];
 cond2:
     if (j < 31) goto body2;
     return &data_02127efc;

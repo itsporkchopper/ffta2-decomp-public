@@ -4,7 +4,7 @@ typedef struct {
     u8 p3[0x6bc - 0x1c4]; s32 f6bc; u8 f6c0; u8 f6c1; u8 p4[2]; s32 f6c4; s32 f6c8; s32 f6cc; s32 f6d0; u8 f6d4; u8 p5; u8 f6d6;
 } G;
 extern G data_02130510;
-extern u8 data_02130bbc[];
+extern u8 gMenuGraphicsUnitPropertyIconStates[];
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 #pragma opt_strength_reduction off
 void MenuGraphics_InitializeUnitStripState(void)
@@ -20,7 +20,7 @@ void MenuGraphics_InitializeUnitStripState(void)
     i = 0;
     goto cond;
 body:
-    data_02130bbc[i] = 1;
+    gMenuGraphicsUnitPropertyIconStates[i] = 1;
     i++;
 cond:
     if (i < 9) goto body;

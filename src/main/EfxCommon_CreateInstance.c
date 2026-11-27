@@ -40,7 +40,7 @@ typedef struct {
 extern struct {
     u8 handleEntryStorage[0x200];
     s32 handleCounter;
-} data_02127d0c;
+} gEfxCommonFirstHandleKey;
 
 extern void Mem_SetAllocMode(u32);
 extern void Mem_ResetAllocMode(void);
@@ -63,8 +63,8 @@ u32 EfxCommon_CreateInstance(u8 a, void *src, u32 size, u8 d)
     MI_CpuFill8(&prototype, 0, 0x22c);
     prototype.typeIndex = 2;
     prototype.b1 = 1;
-    data_02127d0c.handleCounter = data_02127d0c.handleCounter + 1;
-    prototype.handle = (data_02127d0c.handleCounter & 0x0fffffff) | 0x20000000;
+    gEfxCommonFirstHandleKey.handleCounter = gEfxCommonFirstHandleKey.handleCounter + 1;
+    prototype.handle = (gEfxCommonFirstHandleKey.handleCounter & 0x0fffffff) | 0x20000000;
     groupQuery.typeIndex = 2;
     for (;;) {
         groupQuery.resourceId = 0;

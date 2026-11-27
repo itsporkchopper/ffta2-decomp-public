@@ -37,7 +37,7 @@ typedef struct {
     P *p;
 } M;
 
-extern struct { u32 pad[2]; W *f8; } data_02131ce0;
+extern struct { u32 pad[2]; W *f8; } gUiWindowEntryUnitGrowthResultsFlowMode;
 extern const char gUiWindowEntryGrowthAndRewardsLoadDescriptors[];
 extern s32 ResourceLoad_GetEntryDataHeader(void);
 extern s32 SystemData_GetTable(s32);
@@ -75,7 +75,7 @@ s32 UiWindow_HandleEntryGrowthAndItemRewardsMessage(W *self, M *m)
             AudioStream_FadeVolumePercent(0x1e, 0);
             *(u32 *)&self->fl |= 2;
         }
-        data_02131ce0.f8 = self;
+        gUiWindowEntryUnitGrowthResultsFlowMode.f8 = self;
         break;
     }
     case 7:
@@ -98,7 +98,7 @@ s32 UiWindow_HandleEntryGrowthAndItemRewardsMessage(W *self, M *m)
             ResourceLoad_RequestDestroy(self->f90);
             self->f90 = 0;
         }
-        data_02131ce0.f8 = 0;
+        gUiWindowEntryUnitGrowthResultsFlowMode.f8 = 0;
         break;
     default:
         return Stub_ReturnZero(self, 0);

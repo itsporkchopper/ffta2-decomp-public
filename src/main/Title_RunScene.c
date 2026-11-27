@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern char abs_0000000a[];
-extern struct { s8 f0; s8 f1; } data_02132e50;
+extern struct { s8 f0; s8 f1; } gTitleInitialEffectsSkipped;
 extern void SoftReset_SetInhibit(s32);
 extern void Overlay_LoadSlot(s32);
 extern s32 Title_Main(u8 *);
@@ -32,7 +32,7 @@ void Title_RunScene(u8 *o)
     Rand_Init();
     switch (s) {
     case 0:
-        r = Setup_RunInitialEventSequence(o, data_02132e50.f1);
+        r = Setup_RunInitialEventSequence(o, gTitleInitialEffectsSkipped.f1);
         if (System_GetAgbCartridgeCompatibilityFlag() != 0) {
             SaveData_SetFlag(0x37, 1);
             SaveData_SetFlag(0x74a, 1);

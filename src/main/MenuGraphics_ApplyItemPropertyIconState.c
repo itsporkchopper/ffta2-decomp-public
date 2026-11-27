@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 a, b, c, d; } T4;
 extern T4 gMenuGraphicsItemPropertyIconPriorities;
-extern u8 data_02130bbc[];
+extern u8 gMenuGraphicsUnitPropertyIconStates[];
 void MenuGraphics_ApplyItemPropertyIconState(u8 *o)
 {
     s32 v = o[0x12] - 1;
@@ -11,8 +11,8 @@ void MenuGraphics_ApplyItemPropertyIconState(u8 *o)
     T4 t = gMenuGraphicsItemPropertyIconPriorities;
     if (idx == 4) return;
     val = *(u8 *)(idx + (u32)&t);
-    if (data_02130bbc[n] >= val) {
-        if (data_02130bbc[n] != 1 || val != 0) return;
+    if (gMenuGraphicsUnitPropertyIconStates[n] >= val) {
+        if (gMenuGraphicsUnitPropertyIconStates[n] != 1 || val != 0) return;
     }
-    data_02130bbc[n] = val;
+    gMenuGraphicsUnitPropertyIconStates[n] = val;
 }

@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern u8 data_02132e50;
+extern u8 gTitleInitialEffectsSkipped;
 
 void Title_SkipInitialEffects(void)
 {
-    data_02132e50 = 1;
+    gTitleInitialEffectsSkipped = 1;
 }

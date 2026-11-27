@@ -48,7 +48,7 @@ typedef struct A {
 extern G gGraphicsCurrentScreenFadeValues;
 extern T gGraphicsFirstActorPaletteTransformBufferState[];
 extern T gGraphicsMapPaletteTransformState[];
-extern U data_0212edd8;
+extern U gGraphicsBackdropPaletteTransformBuffers;
 extern u8 gGraphicsPaletteTransformElapsedSteps[];
 extern struct { u8 pad[0xb4]; u16 hb4; } data_0212ed3c;
 
@@ -153,7 +153,7 @@ s32 Graphics_ConfigureScenePaletteTransform(A *a0)
             j0++;
         cd2:
             if (j0 < 2) goto bd2;
-            t = (T *)&data_0212edd8;
+            t = (T *)&gGraphicsBackdropPaletteTransformBuffers;
             if (((U *)t)->pal != 0) Mem_FreeAny(((U *)t)->pal);
             if (((U *)t)->r != 0) Mem_FreeAny(((U *)t)->r);
             if (((U *)t)->g != 0) Mem_FreeAny(((U *)t)->g);
@@ -199,7 +199,7 @@ s32 Graphics_ConfigureScenePaletteTransform(A *a0)
             TransferQueue_PushPriority(0x24, t->pal = Mem_AllocByCategory(t->n, 0), t->id + 0x6894000, t->n);
             ALLOC4(t)
         }
-        un = &data_0212edd8;
+        un = &gGraphicsBackdropPaletteTransformBuffers;
         un->out = Scene3D_GetBackdropGradientColors(&un->n);
         un->pal = Mem_AllocByCategory(un->n * 2, 0);
         MI_CpuCopy8(un->out, un->pal, un->n * 2);
@@ -295,7 +295,7 @@ s32 Graphics_ConfigureScenePaletteTransform(A *a0)
         j0++;
     cd8:
         if (j0 < 2) goto bd8;
-        t0 = (T *)&data_0212edd8;
+        t0 = (T *)&gGraphicsBackdropPaletteTransformBuffers;
         j0 = 0;
         goto cd9;
     bd9:

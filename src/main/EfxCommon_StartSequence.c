@@ -10,7 +10,7 @@ typedef struct {
 extern struct {
     E e[32];
     s32 n;
-} data_02127d0c;
+} gEfxCommonFirstHandleKey;
 extern u32 gEfxCommonFirstInstanceAndFollowingEntriesStorage[][4];
 
 extern void Mem_SetAllocMode(u32);
@@ -32,7 +32,7 @@ u32 EfxCommon_StartSequence(s32 key, s32 n)
     i = 0;
     goto cond;
 body:
-    if (key == data_02127d0c.e[i].a) {
+    if (key == gEfxCommonFirstHandleKey.e[i].a) {
         x = gEfxCommonFirstInstanceAndFollowingEntriesStorage[i][0];
         if (x == 0) {
             return 0;

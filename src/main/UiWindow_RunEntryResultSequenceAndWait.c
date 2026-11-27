@@ -5,7 +5,7 @@ typedef struct {
     void (*cb)(s32);
 } Cb;
 
-extern struct { u32 pad[1]; u32 f4; } data_02131ce0;
+extern struct { u32 pad[1]; u32 f4; } gUiWindowEntryUnitGrowthResultsFlowMode;
 extern BOOL UiWindow_PreparePendingEntryResults(void);
 extern void UiWindow_HandleEntryResultSequenceMessage(void);
 extern void UiObj_Create(s32, s32, void *, s32);
@@ -20,7 +20,7 @@ BOOL UiWindow_RunEntryResultSequenceAndWait(Cb *p)
     }
     UiObj_Create(0, 0xb8, UiWindow_HandleEntryResultSequenceMessage, 0);
 w:
-    if (data_02131ce0.f4 != 0) {
+    if (gUiWindowEntryUnitGrowthResultsFlowMode.f4 != 0) {
         p->cb(1);
         goto w;
     }

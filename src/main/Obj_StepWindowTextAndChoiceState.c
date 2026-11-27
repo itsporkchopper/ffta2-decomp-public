@@ -21,7 +21,7 @@ struct M {
     u32 b0 : 1; u32 b1 : 1; u32 b2 : 1; u32 b3 : 1; u32 b4 : 1;
 };
 
-extern struct { u8 a; u8 pad; u16 b; } data_021299e0;
+extern struct { u8 a; u8 pad; u16 b; } gObjTimedTextPauseEntryIndex;
 extern u32 Pad_GetPressed(void);
 extern void Pad_GetRepeat(void);
 extern u32 Touch_GetFlags(void);
@@ -88,7 +88,7 @@ s32 Obj_StepWindowTextAndChoiceState(M *pp)
                 p->timer = e->f4;
                 e->f4 = 0;
                 Obj_SetTimedTextPauseFlag(ow, 1);
-                data_021299e0.a = i;
+                gObjTimedTextPauseEntryIndex.a = i;
                 goto done;
             }
             break;
@@ -169,7 +169,7 @@ s32 Obj_StepWindowTextAndChoiceState(M *pp)
         p->timer = -1;
         p->state = 1;
         Obj_SetTimedTextPauseFlag(ow, 0);
-        p->ent[data_021299e0.a].f4 = 0;
+        p->ent[gObjTimedTextPauseEntryIndex.a].f4 = 0;
         break;
     case 8:
     s8:

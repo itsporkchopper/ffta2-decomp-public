@@ -51,7 +51,7 @@ typedef s8 FadeByte;
 extern FadeByte gGraphicsPreviousScreenFadeLevelsStorage[];
 extern T gGraphicsFirstActorPaletteTransformBufferState[];
 extern T gGraphicsMapPaletteTransformState[];
-extern U data_0212edd8;
+extern U gGraphicsBackdropPaletteTransformBuffers;
 extern struct { u8 pad[0xb4]; u16 hb4; } data_0212ed3c;
 
 extern u8 *Battle_GetContext(void);
@@ -207,7 +207,7 @@ nx5:
     k++;
 cd5:
     if (k < 2) goto bd5;
-    u = &data_0212edd8;
+    u = &gGraphicsBackdropPaletteTransformBuffers;
     i = 0;
     goto cd6;
 bd6:

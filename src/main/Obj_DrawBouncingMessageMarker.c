@@ -19,7 +19,7 @@ static inline void G3_End(void) { REG(0x4000504) = 0; }
 
 
 extern u8 gObjBouncingMessageMarkerTextureNameStorage[];
-extern struct { u16 a; u16 b; } data_021299e0;
+extern struct { u16 a; u16 b; } gObjTimedTextPauseEntryIndex;
 extern const s16 gFxSinCosFirstQuadrantView[8192];
 extern u8 *UiTexture_FindByName(void *p);
 extern u16 *UiTexture_GetRect(u8 *p, s32 n);
@@ -72,8 +72,8 @@ void Obj_DrawBouncingMessageMarker(O *o, s32 a1, s32 a2)
     if (a1 != 0) off = 0x40;
     if (a2 == 1 || a2 == 3) c = 0x14;
     else c = (u8)(c + off);
-    data_021299e0.b += 0x7d0;
-    ang = data_021299e0.b;
+    gObjTimedTextPauseEntryIndex.b += 0x7d0;
+    ang = gObjTimedTextPauseEntryIndex.b;
     sn = gFxSinCosFirstQuadrantView[(ang >> 4) * 2];
     v = (s32)(((s64)(sn + 0x1000) * 0x1800 + 0x800) >> 12);
     tx = c + (o->f10 + ((s32)o->f14 - off - 0x14) / 2) - (z >> 13);

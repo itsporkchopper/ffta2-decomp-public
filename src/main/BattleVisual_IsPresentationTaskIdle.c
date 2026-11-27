@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u32 f0, f4, f8; } G;
-extern G data_02131b50;
+extern G gBattleVisualUnitPresentationTask;
 BOOL BattleVisual_IsPresentationTaskIdle(void)
 {
-    return data_02131b50.f0 == 0;
+    return gBattleVisualUnitPresentationTask.f0 == 0;
 }

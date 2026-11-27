@@ -11,7 +11,7 @@ typedef struct {
 extern struct {
     E e[32];
     s32 n;
-} data_02127d0c;
+} gEfxCommonFirstHandleKey;
 extern s32 gEfxCommonFirstInstanceAndFollowingEntriesStorage[][4];
 
 void EfxCommon_UnregisterInstance(s32 key)
@@ -22,17 +22,17 @@ void EfxCommon_UnregisterInstance(s32 key)
     i = 0;
     goto cond;
 body:
-    if (data_02127d0c.e[i].a == 0) {
+    if (gEfxCommonFirstHandleKey.e[i].a == 0) {
         return;
     }
     q = gEfxCommonFirstInstanceAndFollowingEntriesStorage[i];
     if (*q == key) {
         goto cond2;
     body2:
-        data_02127d0c.e[i++] = data_02127d0c.e[i];
+        gEfxCommonFirstHandleKey.e[i++] = gEfxCommonFirstHandleKey.e[i];
     cond2:
         if (i < 31) goto body2;
-        data_02127d0c.e[31].a = 0;
+        gEfxCommonFirstHandleKey.e[31].a = 0;
         return;
     }
     i++;

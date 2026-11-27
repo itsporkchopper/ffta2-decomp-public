@@ -11,7 +11,7 @@ typedef struct {
 extern struct {
     E e[32];
     s32 n;
-} data_02127d0c;
+} gEfxCommonFirstHandleKey;
 
 E *EfxCommon_FindHandleEntry(s32 key)
 {
@@ -21,9 +21,9 @@ E *EfxCommon_FindHandleEntry(s32 key)
     i = 0;
     goto cond;
 body:
-    v = data_02127d0c.e[i].a;
+    v = gEfxCommonFirstHandleKey.e[i].a;
     if (key == v) {
-        return &data_02127d0c.e[i];
+        return &gEfxCommonFirstHandleKey.e[i];
     }
     if (v == 0) {
         goto end;

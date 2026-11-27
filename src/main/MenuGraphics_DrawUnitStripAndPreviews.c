@@ -20,7 +20,7 @@ extern MenuGraphicsUnitStripRenderStateView data_02130510;
 extern PP data_02130da0;
 extern u8 gMenuGraphicsStatusTextObjectId[];
 extern MenuGraphicsUnitStripMarkerStatePrefix gMenuGraphicsUnitStripMarkerState;
-extern u8 data_02130bbc[];
+extern u8 gMenuGraphicsUnitPropertyIconStates[];
 extern s16 data_02130ef4[];
 extern struct { u8 pad[0xc2]; u16 hc2; } data_02130b10;
 extern u8 gMenuGraphicsUnitStripFormattedValueTextBuffer[];
@@ -241,7 +241,7 @@ L7754:
         goto c78c4;
     b77a0:
         indicatorSpriteGroup = FC + ((r6 + 0x26) << 3);
-        switch (data_02130bbc[r6]) {
+        switch (gMenuGraphicsUnitPropertyIconStates[r6]) {
         case 0:
             MenuGraphics_DrawSubSpriteGroup(indicatorSpriteGroup, (s16)(data_02130ef4[0] + data_02130ef4[8] * drawWorkspace.propertyIconCounts[0]), data_02130ef4[1], -1, 2, -1);
             drawWorkspace.propertyIconCounts[0]++;

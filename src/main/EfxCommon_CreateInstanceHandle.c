@@ -23,7 +23,7 @@ typedef struct { u8 b0; u8 b1; u8 p[2]; u32 w4; u8 rest[0x224]; } S2;
 extern struct {
     u8 pad[0x200];
     u32 n;
-} data_02127d0c;
+} gEfxCommonFirstHandleKey;
 extern void MI_CpuFill8(void *, u32, u32);
 extern u32 Efx_FindResourceGroup(void *);
 extern R *Efx_CreateInstance(void *);
@@ -40,7 +40,7 @@ u32 EfxCommon_CreateInstanceHandle(u32 a, u32 b, u32 c)
     MI_CpuFill8(&s2, 0, 0x22c);
     s2.b0 = 2;
     s2.b1 = 1;
-    s2.w4 = (++data_02127d0c.n & 0x0fffffff) | 0x20000000;
+    s2.w4 = (++gEfxCommonFirstHandleKey.n & 0x0fffffff) | 0x20000000;
     s1.b0 = 2;
     for (;;) {
         s1.h4 = 0;
