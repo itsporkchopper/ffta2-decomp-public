@@ -4368,11 +4368,11 @@ src/main/EfxNodeResource_RelocateKind3Tables.c:
     complete
     .text       start:0x02030104 end:0x02030158
 
-src/main/func_02030158.c:
+src/main/Efx_ResetDrawControlCodeAndValueThunk.c:
     complete
     .text       start:0x02030158 end:0x02030164
 
-src/main/func_02030164.c:
+src/main/Efx_ResetDrawControlCodeAndValue.c:
     complete
     .text       start:0x02030164 end:0x02030180
 

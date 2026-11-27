@@ -1351,8 +1351,8 @@ EfxNodeResource_RelocateKind8Tables kind:function(arm,size=0x88) addr:0x02030020
 EfxNodeResource_RelocateKind1Tables kind:function(arm,size=0x14) addr:0x020300a8
 EfxNodeResource_RelocateKind7Tables kind:function(arm,size=0x48) addr:0x020300bc
 EfxNodeResource_RelocateKind3Tables kind:function(arm,size=0x54) addr:0x02030104
-func_02030158 kind:function(arm,size=0xc) addr:0x02030158
-func_02030164 kind:function(arm,size=0x1c) addr:0x02030164
+Efx_ResetDrawControlCodeAndValueThunk kind:function(arm,size=0xc) addr:0x02030158
+Efx_ResetDrawControlCodeAndValue kind:function(arm,size=0x1c) addr:0x02030164
 Efx_NoopSceneRuntimeCleanupHook kind:function(arm,size=0x4) addr:0x02030180
 Graphics_SetAndCachePostTransform kind:function(arm,size=0x30) addr:0x02030184
 Efx_GetTextureDimensionExponent kind:function(arm,size=0x60) addr:0x020301b4
@@ -8154,7 +8154,8 @@ data_021318b1 kind:bss addr:0x021318b1
 data_021318b2 kind:bss addr:0x021318b2
 data_021318b3 kind:bss addr:0x021318b3
 gAuctionBidderResultFlags kind:bss addr:0x021318e0
-data_021318e4 kind:bss addr:0x021318e4
+gAuctionFirstBidderId kind:bss addr:0x021318e4
+data_021318e5 kind:bss addr:0x021318e5
 gMenuGraphicsSubScreenMenuControl kind:bss addr:0x021318ec
 gMenuGraphicsSubScreenVariant0TilemapRow0 kind:bss addr:0x02131904
 gMenuGraphicsSubScreenVariant0TilemapRow1 kind:bss addr:0x02131930
@@ -8213,7 +8214,8 @@ gAuctionTextToken27Value kind:bss addr:0x02131ccc
 gTextSubstitutionToken16Value kind:bss addr:0x02131cd0
 gTextSubstitutionToken15MessageId kind:bss addr:0x02131cd4
 gTextSubstitutionToken13MessageId kind:bss addr:0x02131cd6
-data_02131cd8 kind:bss addr:0x02131cd8
+gAuctionChargeAmountArgument kind:bss addr:0x02131cd8
+data_02131cdc kind:bss addr:0x02131cdc
 gUiWindowEntryUnitGrowthResultsFlowMode kind:bss addr:0x02131ce0
 data_02131ce1 kind:bss addr:0x02131ce1
 gUiWindowEntryResultSequenceObject kind:bss addr:0x02131ce4
