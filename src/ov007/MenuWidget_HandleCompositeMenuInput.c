@@ -24,7 +24,7 @@ extern u32 Touch_GetPos(u8 *, u8 *);
 extern s32 HitRects_FindAt(void *, u32, u32, u32);
 extern void Touch_SuppressRelease(void);
 extern void func_0210691c(u32);
-extern u32 func_ov007_0213c310(void *, u32);
+extern u32 MenuWidget_ResolveCompositeInputAction(void *, u32);
 extern void MenuWidget_CreateCompositeChoiceWindow(void *, u32);
 extern u32 MenuWidget_GetCompositePageView(u32, u32);
 extern void MenuWidget_SetContentListView(void *, u32);
@@ -81,7 +81,7 @@ void MenuWidget_HandleCompositeMenuInput(O *o)
         if (t) {
             func_0210691c(0);
         }
-        res = func_ov007_0213c310(o, t != 0);
+        res = MenuWidget_ResolveCompositeInputAction(o, t != 0);
     }
     switch (res) {
     case 0x11:

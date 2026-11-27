@@ -2,7 +2,7 @@
 
 typedef struct { u32 a; u32 b; u32 c; void (*cb)(u32); } CB;
 
-extern void func_0210cc84(void *p);
+extern void ItemSelect_RequestCloseTree(void *p);
 extern u32 ItemSelect_IsClosed(void *p);
 extern void ItemSelect_DestroyWindow(void *p);
 
@@ -11,7 +11,7 @@ u32 Shop_CloseItemSelector(CB *p, void *h)
     if (h == 0) {
         return 0;
     }
-    func_0210cc84(h);
+    ItemSelect_RequestCloseTree(h);
     goto c;
 b:
     p->cb(1);

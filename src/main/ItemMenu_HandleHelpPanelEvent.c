@@ -25,7 +25,7 @@ extern UiLayoutBoundsAccess *UiElements_BuildFromLayout(void *, u32, u32, void *
 extern void UiObj_SetRect(ItemMenuHelpPanelAccess *, s32, s32, u32, u32);
 extern void UiObj_ConfigureTransitions(ItemMenuHelpPanelAccess *, UiTransitionConfigCopy *);
 extern s32 Heap_AllocById(u32, u32);
-extern void func_02107854(u32, u32);
+extern void ItemMenu_ShowHelpNumericWindow(u32, u32);
 extern void UiWindow_ShowComparisonNumber(u32, u32);
 extern void UiTextPanel_SetGroupOffset(u32, u32, u32);
 extern void UiTextPanel_Show(u32, u32, s32, u32);
@@ -58,7 +58,7 @@ s32 ItemMenu_HandleHelpPanelEvent(ItemMenuHelpPanelAccess *self, UiObjectMessage
         if (self->helpTextStorage == -1) self->helpTextStorage = Heap_AllocById(1, 0x3200);
         if (data_02132410.listState != 0) {
             if (data_02132410.listState->menuMode != 2) {
-                func_02107854(0, -0x4a);
+                ItemMenu_ShowHelpNumericWindow(0, -0x4a);
             } else {
                 UiWindow_ShowComparisonNumber(0, -0x4a);
             }

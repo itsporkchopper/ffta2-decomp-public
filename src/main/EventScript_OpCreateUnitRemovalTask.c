@@ -1,3 +1,3 @@
 #include "types.h"
-extern void func_0209ac04(void);
-s32 EventScript_OpCreateUnitRemovalTask(void) { func_0209ac04(); return 0x13; }
+extern void EventScript_CreateUnitRemovalTask(void);
+s32 EventScript_OpCreateUnitRemovalTask(void) { EventScript_CreateUnitRemovalTask(); return 0x13; }

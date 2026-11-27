@@ -5,7 +5,7 @@
 typedef struct { u8 type; u8 rowOffset; u16 itemCount; u16 visibleBaseIndex; u16 selectedIndex; u8 *payload; } MenuWidgetListSelectionRecord;
 typedef struct { u8 recordCount; u8 pad; u16 buf[0x201]; MenuWidgetListSelectionRecord records[3]; } MenuWidgetListSelectionRecordsAccess;
 
-extern void func_ov007_02137fc4(void *p, u16 *a);
+extern void MenuWidget_RebuildAndSortContentLists(void *p, u16 *a);
 extern void func_020b1834(void *p);
 extern u8 gMenuWidgetListPresetVisibleRowCountBase[];
 
@@ -60,7 +60,7 @@ c2:
         if (recordIndex < recordsBeforeRefresh->recordCount) goto b2;
         break;
     }
-    func_ov007_02137fc4(window, selectedValues);
+    MenuWidget_RebuildAndSortContentLists(window, selectedValues);
     recordIndex = 0;
     goto c3;
 b3:

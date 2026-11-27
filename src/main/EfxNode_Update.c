@@ -60,7 +60,7 @@ extern void Mtx_SetCurrent(void *);
 extern void Mtx_TransformPoint(void *, void *);
 extern void Vec3_SubtractInPlace(void *, void *);
 extern float _fflt(s32);
-extern s32 func_ov000_01ffed38(void *, s32);
+extern s32 Curve_EvaluateLinearIntegerChannel(void *, s32);
 extern void EfxNode_EmitElement(void *, s32, s32);
 
 typedef struct { u8 pad[0x264]; u8 a0 : 2; u8 a2 : 2; u8 a4 : 2; u8 a6 : 2; } Rb;
@@ -143,9 +143,9 @@ after:
     }
     if (node->sourceElement != 0) { u32 fl; fl = node->activeHead == 0 ? 0 : (fl = 0, 1); return fl; }
     base = node->accumulator;
-    if (func_ov000_01ffed38((u8 *)node->nodeResource + 0x10, increment) > (base - node->emissionCheckAccumulator) >> 12) return 1;
+    if (Curve_EvaluateLinearIntegerChannel((u8 *)node->nodeResource + 0x10, increment) > (base - node->emissionCheckAccumulator) >> 12) return 1;
     node->emissionCheckAccumulator = base;
-    base = func_ov000_01ffed38(node->nodeResource, increment);
+    base = Curve_EvaluateLinearIntegerChannel(node->nodeResource, increment);
     j = 0;
     z = 0;
     goto c2;

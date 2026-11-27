@@ -6,7 +6,7 @@ extern void WorldMap_Main(void *w);
 extern void WorldMap_RunScreenFade(void *w, s32 n);
 extern void WorldMap_Exit(void *w, s32 n);
 extern void Overlay_UnloadCurrent(void);
-extern void func_020f65b8(void);
+extern void Auction_ReleaseSharedDataTables(void);
 extern void Scene_RequestChangeAndYieldForever(void *w, s32 n);
 void WorldMap_RunScene(void *w)
 {
@@ -16,6 +16,6 @@ void WorldMap_RunScene(void *w)
     WorldMap_RunScreenFade(w, 1);
     WorldMap_Exit(w, 9);
     Overlay_UnloadCurrent();
-    func_020f65b8();
+    Auction_ReleaseSharedDataTables();
     Scene_RequestChangeAndYieldForever(w, 9);
 }

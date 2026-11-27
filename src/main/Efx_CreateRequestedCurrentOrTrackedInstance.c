@@ -51,7 +51,7 @@ extern struct {
 } data_0211bedc;
 extern void Map_PauseAllTextureAnimations(void);
 extern u32 EfxCommon_CreateInstance(u32, void *, u32, u32);
-extern void func_020217f8(u32, u8, u8);
+extern void EfxCommon_SetSequenceArguments(u32, u8, u8);
 extern u32 Efx_GetHandleStatus(u32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern u32 EfxPool_CreateInstance(Req *);
@@ -85,7 +85,7 @@ c1:
                     e->w0 = EfxCommon_CreateInstance(m->b1, buf, m->b5, e->b5);
                 } else if (m->b0 == 2) {
                     e->w0 = EfxCommon_CreateInstance(m->b1, 0, 0, e->b5);
-                    func_020217f8(e->w0, m->b5, m->data[0]);
+                    EfxCommon_SetSequenceArguments(e->w0, m->b5, m->data[0]);
                 }
                 return 1;
             }
@@ -130,7 +130,7 @@ c2:
         switch (data_0211bedc.w80) {
         case 0:
             data_02128014[0].w14 = EfxCommon_CreateInstance(m->b1, 0, 0, data_02128014[0].w14);
-            func_020217f8(data_02128014[0].w14, m->b5, m->data[0]);
+            EfxCommon_SetSequenceArguments(data_02128014[0].w14, m->b5, m->data[0]);
             return 1;
         case 1:
         case 3:

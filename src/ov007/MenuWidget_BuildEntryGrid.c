@@ -3,7 +3,7 @@
 typedef struct MenuWidgetEntryGridCell { u16 entryId; u8 neighborMask; u8 lo : 4; u8 b4 : 1; u8 b5 : 1; u8 b6 : 1; } MenuWidgetEntryGridCell;
 
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern void func_ov007_02140594(u8 *p, u32 id);
+extern void MenuWidget_PopulateEntryGridCell(u8 *p, u32 id);
 extern s32 func_020f5e4c(u32 id);
 extern u8 gMenuWidgetGridNeighborFirstDeltaX[];
 extern u8 gMenuWidgetGridNeighborOffsetSuffix[];
@@ -42,7 +42,7 @@ c1:
     scanIndex = 0;
     goto c2;
 b2:
-    func_ov007_02140594(grid, (u16)scanIndex);
+    MenuWidget_PopulateEntryGridCell(grid, (u16)scanIndex);
     scanIndex++;
 c2:
     if (scanIndex < 0x200) goto b2;

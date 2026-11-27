@@ -32,12 +32,12 @@ typedef struct {
     s32 f1 : 1;
 } PartyMenuEquipmentReplacementAccess;
 
-extern void func_ov011_02140f58(void *, u8, s32);
+extern void PartyMenu_ReleaseChangedEquipmentItem(void *, u8, s32);
 extern void *Unit_GetProperty(PartyMenuEquipmentUnitAccess *, s32);
 extern void MI_CpuCopy8(void *, void *, s32);
 extern u32 Unit_ClearEquipmentForReplacement(PartyMenuEquipmentUnitAccess *, u8, u16, s32);
 extern void Unit_SetEquipmentSlot(PartyMenuEquipmentUnitAccess *, u8, u16, s32);
-extern void func_ov011_02140f20(void *, u16);
+extern void PartyMenu_RetainReplacementEquipmentItem(void *, u16);
 extern void ItemMenu_SetEquipmentListInputEnabled(s32);
 extern void ItemInfo_RequestUnitTransition(PartyMenuEquipmentUnitAccess *, s32);
 
@@ -49,7 +49,7 @@ void PartyMenu_ApplyEquipmentReplacement(PartyMenuEquipmentReplacementAccess *se
     u16 previousEquipmentSlots[5];
 
     unit = self->context->selectedEntry->unit;
-    func_ov011_02140f58(self->context->selectedEntry, (u8)self->equipmentSlotIndex, 1);
+    PartyMenu_ReleaseChangedEquipmentItem(self->context->selectedEntry, (u8)self->equipmentSlotIndex, 1);
     MI_CpuCopy8(Unit_GetProperty(unit, 0x25), previousEquipmentSlots, 10);
     changedSlotMask = Unit_ClearEquipmentForReplacement(unit, (u8)self->equipmentSlotIndex, (u16)self->replacementItemId, 0);
     if (changedSlotMask != 0) {
@@ -59,7 +59,7 @@ body:
         if (i != self->equipmentSlotIndex && (changedSlotMask & (1 << i))) {
             equipmentItemId = unit->equipmentSlots[i];
             unit->equipmentSlots[i] = previousEquipmentSlots[i];
-            func_ov011_02140f58(self->context->selectedEntry, (u8)i, 1);
+            PartyMenu_ReleaseChangedEquipmentItem(self->context->selectedEntry, (u8)i, 1);
             unit->equipmentSlots[i] = equipmentItemId;
         }
         i++;
@@ -68,7 +68,7 @@ cond:
     }
     equipmentItemId = self->replacementItemId;
     Unit_SetEquipmentSlot(unit, (u8)self->equipmentSlotIndex, equipmentItemId, 0);
-    func_ov011_02140f20(self->context->selectedEntry, equipmentItemId);
+    PartyMenu_RetainReplacementEquipmentItem(self->context->selectedEntry, equipmentItemId);
     self->context->selectedEntry->changedSlotMask |= (u16)changedSlotMask;
     ItemMenu_SetEquipmentListInputEnabled(0);
     self->phase = 5;

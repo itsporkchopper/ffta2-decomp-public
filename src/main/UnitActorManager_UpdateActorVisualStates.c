@@ -15,7 +15,7 @@ extern s32 func_02065fcc(void *n);
 extern void UnitActor_GetTilePosition(void *n, u8 *a, u8 *b);
 extern s32 func_02065d80(void *t);
 extern void func_020662ac(u8 *s, u32 a, u32 b, u32 c, u32 d);
-extern void func_0206606c(void *n, u32 x);
+extern void UnitActor_UpdateSinglePieceDrawMode(void *n, u32 x);
 extern void UnitActor_QueueCurrentAnimation(void *s, void *n);
 
 typedef struct ActorVisualStateAccess {
@@ -164,9 +164,9 @@ body:
                 i = 1;
             }
             if (actor->actorFlags & 4) {
-                func_0206606c(actor, 1);
+                UnitActor_UpdateSinglePieceDrawMode(actor, 1);
             } else {
-                func_0206606c(actor, 0);
+                UnitActor_UpdateSinglePieceDrawMode(actor, 0);
             }
         }
         if (i != 0 && (actor->actorFlags & 0x100)) {

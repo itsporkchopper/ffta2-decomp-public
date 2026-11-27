@@ -2,7 +2,7 @@
 extern void UiWindow_ResetRequestState(void *);
 extern void MI_CpuFill8(void *, s32, s32);
 extern void *ResourceLoad_Start(void *, s32, void *);
-extern void func_020e2e28(void *);
+extern void UiWindow_InitializeResourceRequestDisplay(void *);
 extern void Task_Kill(void *);
 extern void UiObj_HideTree(void *);
 extern void Text_ReleaseLineList(void *);
@@ -70,7 +70,7 @@ s32 func_020e3088(O *o, u32 *m) {
     case 8:
         if (o->a8.f7) {
             if (o->a8.f8) {
-                func_020e2e28(o);
+                UiWindow_InitializeResourceRequestDisplay(o);
                 o->a8.f7 = 0;
             }
             break;

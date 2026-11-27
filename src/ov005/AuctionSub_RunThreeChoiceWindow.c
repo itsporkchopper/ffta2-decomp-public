@@ -29,7 +29,7 @@ extern void AuctionSub_WaitKeyOrTouch(C *);
 extern void AuctionSub_ClearBidderResultFlags(void);
 extern void AuctionSub_WaitMessageState(C *, s32);
 extern void func_0205448c(void *, s32);
-extern s32 func_02053d0c(void *);
+extern s32 Obj_GetWindowChoiceIndexById(void *);
 extern void AuctionSub_ApplyDisplayedValueDeduction(C *, u32, s32);
 extern void *AuctionSub_CreateThreeChoiceWindow(s32);
 extern void UiObj_RequestDestroy(void *);
@@ -89,7 +89,7 @@ w1:
             s = Obj_GetStateById(gAuctionSub->h);
             if (s == 7) {
                 s32 t = Obj_GetChoiceIndexById(gAuctionSub->h);
-                if (t == func_02053d0c(gAuctionSub->h)) r4 = 0;
+                if (t == Obj_GetWindowChoiceIndexById(gAuctionSub->h)) r4 = 0;
                 else r4 = 1;
                 break;
             }

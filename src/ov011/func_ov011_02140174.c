@@ -34,7 +34,7 @@ typedef struct {
 
 extern G *gPartyMenu;
 
-extern s32 func_02047b10(void);
+extern s32 Battle_AreUnitTextPanelsInactive(void);
 extern s32 UiTextPanel_AreAllRegisteredSlotsUnused(void);
 extern G *PartyMenu_CreateContext(Self *);
 extern void PartyMenu_EnsureSharedWindowTextAllocation(void);
@@ -45,7 +45,7 @@ extern void ItemIcon_StartPaletteLoad(s32);
 extern void ItemIcon_StartBankLoad(s32, s32);
 extern s32 ItemIcon_PollLoads(void);
 extern s32 ItemInfo_IsMenuTransitionIdle(void);
-extern void func_ov011_0213fc90(G *);
+extern void PartyMenu_BeginUiResourceLoads(G *);
 extern s32 UiResource_AreLoadsComplete(void);
 extern void PartyMenu_CreateChildWindows(G *);
 extern void func_ov011_0213fd48(G *, s32);
@@ -75,7 +75,7 @@ void func_ov011_02140174(Self *self) {
     s32 r;
     switch (self->st) {
     case 3:
-        if (func_02047b10() != 0) {
+        if (Battle_AreUnitTextPanelsInactive() != 0) {
             if (UiTextPanel_AreAllRegisteredSlotsUnused() != 0) {
                 g = PartyMenu_CreateContext(self);
                 PartyMenu_EnsureSharedWindowTextAllocation();
@@ -101,7 +101,7 @@ void func_ov011_02140174(Self *self) {
         }
         break;
     case 5:
-        func_ov011_0213fc90(g);
+        PartyMenu_BeginUiResourceLoads(g);
         self->st = 6;
         break;
     case 6:

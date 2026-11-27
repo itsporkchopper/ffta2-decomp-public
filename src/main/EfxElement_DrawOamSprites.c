@@ -68,8 +68,8 @@ extern void Map_GetViewPosition(s16 *a, s16 *b);
 extern void G2x_SetBlendAlpha_(u32 a, s32 b, s32 c, s32 d, s32 e);
 extern u32 Oam_PackShapeAndSize(u32 a, u32 b);
 extern u32 Oam_PackTransformFlags(u32 a, u32 b, u32 c, u32 d);
-extern void func_02041934(Oam *o);
-extern void func_02041994(s32 *m);
+extern void Oam_AppendEffectEntry(Oam *o);
+extern void Oam_SetEffectAffineParameters(s32 *m);
 extern s32 FX_Div(s32 a, s32 b);
 
 #pragma opt_strength_reduction off
@@ -205,7 +205,7 @@ body:
                 break;
             }
             oam.b = fe | (fd << 12);
-            func_02041934(&oam);
+            Oam_AppendEffectEntry(&oam);
             ang = o->ff8;
             idx = ((u16)ang) >> 4;
             k = idx * 2;
@@ -215,7 +215,7 @@ body:
             m[1] = FX_Div(sn, o->f100);
             m[2] = FX_Div(-sn, o->f104);
             m[3] = FX_Div(cs, o->f104);
-            func_02041994(m);
+            Oam_SetEffectAffineParameters(m);
         }
     }
 next:

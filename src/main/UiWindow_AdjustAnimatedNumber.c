@@ -1,6 +1,6 @@
 #include "types.h"
 extern u32 UiWindow_ReadNumericWindowSourceValue(u8 *);
-extern void func_020e3494(u8 *);
+extern void UiWindow_PlayNumericAdjustmentSound(u8 *);
 extern void LineStepper_InitYMajor(void *, u32, u32, u32, u32);
 void UiWindow_AdjustAnimatedNumber(u8 *o, s32 d, s32 e) {
     s32 f = 0;
@@ -12,7 +12,7 @@ void UiWindow_AdjustAnimatedNumber(u8 *o, s32 d, s32 e) {
     if (cur >= lim && d > 0) f = 1;
     else if (cur == 0 && d < 0) f = 1;
     if (f) {
-        if (e == 0) func_020e3494(o);
+        if (e == 0) UiWindow_PlayNumericAdjustmentSound(o);
         return;
     }
     t = cur + d;

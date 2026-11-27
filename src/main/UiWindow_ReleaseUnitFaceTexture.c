@@ -19,7 +19,7 @@ typedef struct {
 } G;
 
 extern G gUiWindows;
-extern void func_020dd2a0(E *e);
+extern void UiWindow_ReleaseUnusedFaceTexture(E *e);
 
 #pragma opt_strength_reduction off
 void UiWindow_ReleaseUnitFaceTexture(u32 id)
@@ -40,5 +40,5 @@ c:
     if (i < 2) goto b;
 d:
     e->b4 = e->b4 - 1;
-    func_020dd2a0(e);
+    UiWindow_ReleaseUnusedFaceTexture(e);
 }

@@ -61,7 +61,7 @@ extern void Inventory_MoveEntryToEntryPosition(void *, void *);
 extern void PartyMenu_BuildBankedItemRows(void *);
 extern void PartyMenu_UpdateVisibleBankItemIcons(void *);
 extern void func_020b1834(void *);
-extern s32 func_020efb70(void *, u32);
+extern s32 Unit_GetEquipmentSlotAbilityLossMask(void *, u32);
 typedef struct { u32 f0 : 1; u32 f1 : 1; u32 f2 : 1; } Gf;
 extern Gf *func_020a0c74(void);
 extern void PartyMenu_BeginLinkedWindowHide(void *);
@@ -136,7 +136,7 @@ s32 PartyMenu_ProcessBankedItemSelection(Obj *o, Msg *m)
             PartyMenu_BeginLinkedWindowHide(o);
             return 0;
         }
-        if (func_020efb70(r0, st->b2) != 0) {
+        if (Unit_GetEquipmentSlotAbilityLossMask(r0, st->b2) != 0) {
             if (o->sub != 0) {
                 o->sub->ba = 0xb;
             }

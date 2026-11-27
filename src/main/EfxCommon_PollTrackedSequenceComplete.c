@@ -12,7 +12,7 @@ typedef struct {
 extern E data_02128030[4];
 extern s32 Efx_GetHandleStatus(u32);
 extern s32 Efx_IsHandleSequenceActive(u32, u32);
-extern u32 func_020263d8(u32);
+extern u32 EfxCommon_TryReleaseTrackedSequenceByKey(u32);
 
 u32 EfxCommon_PollTrackedSequenceComplete(u32 a)
 {
@@ -25,7 +25,7 @@ body:
     e = &data_02128030[i];
     if (e->b6 == a) {
         if (Efx_GetHandleStatus(e->w0) == 5) {
-            func_020263d8(a);
+            EfxCommon_TryReleaseTrackedSequenceByKey(a);
             return 1;
         }
         return Efx_IsHandleSequenceActive(e->w0, e->b7) == 0;

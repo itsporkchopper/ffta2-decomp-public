@@ -2,7 +2,7 @@
 typedef struct { s32 f[8]; u16 h20; } G;
 extern G gEventResources;
 extern u32 func_02093e18();
-extern u16 *func_020d3bb0();
+extern u16 *EventScript_GetSavedResourceSelection();
 extern s32 EventScript_LoadResources();
 s32 EventScript_LoadResourcesFromSavedSelection(s32 m)
 {
@@ -14,7 +14,7 @@ s32 EventScript_LoadResourcesFromSavedSelection(s32 m)
     id = gEventResources.h20;
     b = 0;
     if (id == 0 || id == 0xffff) goto skip;
-    p = func_020d3bb0();
+    p = EventScript_GetSavedResourceSelection();
     switch (m) {
     case 0:
         if (p[2] != 0) a = p[2];

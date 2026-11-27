@@ -1,8 +1,8 @@
 #include "types.h"
 typedef struct { u32 w[4]; } V16;
 extern void Curve_EvaluateVector(void *out, void *in, s32 s);
-extern s32 func_ov000_01ffed38(void *in, s32 s);
-extern s32 func_ov000_01fff668(void *in, s32 s);
+extern s32 Curve_EvaluateLinearIntegerChannel(void *in, s32 s);
+extern s32 Curve_EvaluateColorChannels(void *in, s32 s);
 extern void Vec3_AddTo(void *a, void *b);
 extern void Vec3_MultiplyComponentsFx32InPlace(void *a, void *b);
 extern void Color_MultiplyRgbaBytes(void *a, void *b, void *c);
@@ -37,17 +37,17 @@ void func_020337e8(u8 *o)
         *(V16 *)(o + 0x238) = t28;
         Vec3_AddTo(o + 0x238, o + 0x40);
     }
-    *(s32 *)(o + 0x24c) = func_ov000_01ffed38(q + 0xfc, *(s32 *)(o + 0x28));
+    *(s32 *)(o + 0x24c) = Curve_EvaluateLinearIntegerChannel(q + 0xfc, *(s32 *)(o + 0x28));
     x = *(s32 *)(o + 0x28) - *(u16 *)(o + 0x254);
     if (x < 0) x = 0;
-    c = func_ov000_01fff668(q + 0x50, x);
+    c = Curve_EvaluateColorChannels(q + 0x50, x);
     *(s32 *)(o + 0x248) = c;
     dead = c;
     if (*(s32 *)(o + 0x1d0) != 0x10101010) {
         Color_MultiplyRgbaBytes(o + 0x248, o + 0x248, o + 0x1d0);
     }
     if (((Q *)q)->f49_a != 0) {
-        c = func_ov000_01ffed38(q + 0x30, *(s32 *)(o + 0x28));
+        c = Curve_EvaluateLinearIntegerChannel(q + 0x30, *(s32 *)(o + 0x28));
         if (c != 100) {
             o[0x24b] = (o[0x24b] * c) / 100;
         }

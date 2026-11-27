@@ -16,7 +16,7 @@ extern s32 MenuGraphics_AppendUnitResourceLoad(u32 a);
 extern void func_02082154(u8 *o, s32 a, C *c);
 extern u32 func_02082ea4(void);
 extern void Efx_WaitForHandleReadyOrAbsent(u32 a, C *c);
-extern void func_02082eb0(u32 a);
+extern void EfxPool_CreateInstanceFromHandleThunk(u32 a);
 extern void EfxPool_StartSequenceWithUnitPropertyByte(u32 a, u32 b);
 extern s32 func_02082ee4(u32 a);
 extern void func_02082ef0(u32 a);
@@ -63,7 +63,7 @@ c4:
     func_02082154(o, 0, c);
     r4 = func_02082ea4();
     Efx_WaitForHandleReadyOrAbsent(r4, c);
-    func_02082eb0(r4);
+    EfxPool_CreateInstanceFromHandleThunk(r4);
     EfxPool_StartSequenceWithUnitPropertyByte(r4, r5);
     c->cb(8);
     UnitActor_SetVisibleByUnit(r5, 1);

@@ -54,7 +54,7 @@ extern u32 Touch_GetFlags(void);
 extern s32 UiTextPanel_GetTouchStateById(s32);
 extern s32 ItemInfo_GetDetailTransitionState(void);
 extern s32 UiObj_SendControlEvent(void *, s32, s32);
-extern s32 func_020efb70(void *, u8);
+extern s32 Unit_GetEquipmentSlotAbilityLossMask(void *, u8);
 extern s32 PartyMenu_CreateMessageWindow(s32, void *, s32, s32, s32);
 extern s32 PartyMenu_PollWindowInput(void *, void *, s32, u32);
 extern void Sound_PlayMenuEffect(s32);
@@ -68,7 +68,7 @@ extern s32 ItemInfo_RequestUnitTransition(void *, s32);
 extern void ItemInfo_SetComparisonItem(u16);
 extern s32 MenuTransition_IsIdle(void);
 extern void UiObj_HideTree(void *);
-extern s32 func_0210aaf0(void);
+extern s32 ItemMenu_PollEquipmentCostAnimation(void);
 extern void ItemInfo_ShowEquipment(s32);
 extern s32 ItemInfo_RequestItemTransition(u16, s32, s32);
 extern s32 Stub_ReturnZero(void *, s32);
@@ -138,7 +138,7 @@ s32 PartyMenu_HandleEquipmentMessage(PartyMenuEquipmentWindowAccess *self, u32 *
                 self->f2 = 1;
                 break;
             case 7:
-                if (func_020efb70(self->context->selectedEntryRecord->unit, self->w90) != 0) {
+                if (Unit_GetEquipmentSlotAbilityLossMask(self->context->selectedEntryRecord->unit, self->w90) != 0) {
                     self->messageWindowId = PartyMenu_CreateMessageWindow(0xcb2a, &self->choiceMode, 1, 1, 0);
                     Sound_PlayMenuEffect(0xb);
                     ItemMenu_SetEquipmentListInputEnabled(0);
@@ -201,7 +201,7 @@ s32 PartyMenu_HandleEquipmentMessage(PartyMenuEquipmentWindowAccess *self, u32 *
             }
             break;
         case 5:
-            if (func_0210aaf0() != 0) {
+            if (ItemMenu_PollEquipmentCostAnimation() != 0) {
                 if (self->phaseDelayCounter > 0) {
                     self->phaseDelayCounter--;
                 } else {

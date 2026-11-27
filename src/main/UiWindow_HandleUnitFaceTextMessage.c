@@ -103,11 +103,11 @@ extern s32 UiWindow_AcquireUnitFaceTexture(s32 a, s32 *out);
 extern s32 func_020dd344(s32 h);
 extern void UiText_SetMessage(void *p, u32 a, s32 z);
 extern s32 Msg_MeasureMaxLineWidth(s32 a, s32 b);
-extern void func_020b048c(void *p, u8 f);
+extern void UiText_SetAlignment(void *p, u8 f);
 extern s32 func_020bc2f8(s32 h);
 extern void UiImage_SetPaletteIndex(void *p, s32 v);
 extern s32 Stub_ReturnZero(Obj *o, s32 a);
-extern void func_020dd5b8();
+extern void UiWindow_DrawUnitFaceTexture();
 
 s32 UiWindow_HandleUnitFaceTextMessage(Obj *o, s32 *msg)
 {
@@ -163,7 +163,7 @@ s32 UiWindow_HandleUnitFaceTextMessage(Obj *o, s32 *msg)
         o->f94 = dm->f2;
         o->f96 = dm->f6;
         p2 = UiElement_FindById(o->f24, ent->h2);
-        UiElement_SetDrawCallback(p2, func_020dd5b8, o, (o->f85 == 0 ? 2 : 3) & 0xff);
+        UiElement_SetDrawCallback(p2, UiWindow_DrawUnitFaceTexture, o, (o->f85 == 0 ? 2 : 3) & 0xff);
         UiElement_SetVisibleWithChildren(UiElement_FindById(o->f24, ent->h4), 0);
         p2 = UiElement_FindById(o->f24, ent->h6);
         p2->f8 |= 0x40000000;
@@ -215,7 +215,7 @@ s32 UiWindow_HandleUnitFaceTextMessage(Obj *o, s32 *msg)
                             if (Msg_MeasureMaxLineWidth(o->f86, 0) > q->f10) b = 1;
                             break;
                         }
-                        func_020b048c(q, b != 0);
+                        UiText_SetAlignment(q, b != 0);
                     }
                 } else {
                     o->f98_6 = 0;

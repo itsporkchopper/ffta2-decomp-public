@@ -20,7 +20,7 @@ extern AnimationCacheEntryAccess *List_FindByKey(AnimationCacheEntryAccess *, u3
 extern AnimationCacheEntryAccess *List_Remove(AnimationCacheEntryAccess *, AnimationCacheEntryAccess *);
 extern AnimationCacheEntryAccess *List_Prepend(AnimationCacheEntryAccess *, AnimationCacheEntryAccess *);
 extern BOOL SpriteAnim_AreResourcesReady(SpriteAnimationAccess *);
-extern void func_0203f2f8(SpriteAnimationAccess *, u32);
+extern void SpriteAnim_SetSecondaryLayerPaletteLoadingEnabled(SpriteAnimationAccess *, u32);
 extern void SpriteAnim_SetPaused(SpriteAnimationAccess *, u32);
 extern void SpriteAnim_TransferRenderState(u32, SpriteAnimationAccess *, SpriteAnimationAccess *);
 extern void SpriteAnim_AddToActiveList(u32, SpriteAnimationAccess *);
@@ -35,7 +35,7 @@ extern AnimationCacheEntryAccess *UnitActorManager_AcquireAnimationCacheEntry(Ac
 extern void UnitActor_RefreshAnimationPaletteOffset(ActorAnimationAccess *);
 extern u32 Unit_GetProperty(void *, u32);
 extern void UnitActor_UpdateAnimationPaletteOffset(ActorAnimationAccess *, AnimationCacheEntryAccess *);
-extern SpriteAnimationAccess *func_02058190(ActorManagerAccess *, u32);
+extern SpriteAnimationAccess *UnitActorManager_FindSharedAnimationByKey(ActorManagerAccess *, u32);
 extern SpriteAnimationAccess *SpriteAnim_Create(u32, u32, u32, u32, u32);
 
 static inline BOOL bit20(ActorAnimationAccess *actor) { return (Unit_GetProperty(UnitActor_GetUnit(actor), 8) & 0x20) != 0; }
@@ -81,7 +81,7 @@ lbody:
     } else {
         entry->animation->animationFlags &= ~0x40000000;
     }
-    func_0203f2f8(entry->animation, p8);
+    SpriteAnim_SetSecondaryLayerPaletteLoadingEnabled(entry->animation, p8);
     if (preloadMode == 0 && entry == actor->animationEntry) {
         UnitActorManager_SetAnimationFrame(manager, actor, 0);
         UnitActor_SetPaletteUpdatesEnabled(actor, paletteUpdatesEnabled);
@@ -135,17 +135,17 @@ lcond:
     UnitActor_RefreshAnimationPaletteOffset(actor);
     if (!bit20(actor)) {
         entry->animation = SpriteAnim_Create(manager->spriteManager, resourceId, animationId, b == 0, p5);
-        func_0203f2f8(entry->animation, p8);
+        SpriteAnim_SetSecondaryLayerPaletteLoadingEnabled(entry->animation, p8);
         SpriteAnim_SetPaused(entry->animation, 1);
     } else {
-        animation = func_02058190(manager, animationId | (resourceId << 16));
+        animation = UnitActorManager_FindSharedAnimationByKey(manager, animationId | (resourceId << 16));
         entry->animation = animation;
         if (animation != 0) {
             registerAnimation = 0;
             animation->referenceCount++;
         } else {
             entry->animation = SpriteAnim_Create(manager->spriteManager, resourceId, animationId, b == 0, p5);
-            func_0203f2f8(entry->animation, p8);
+            SpriteAnim_SetSecondaryLayerPaletteLoadingEnabled(entry->animation, p8);
             SpriteAnim_SetPaused(entry->animation, 1);
             entry->animation->animationFlags |= 0x100000;
         }

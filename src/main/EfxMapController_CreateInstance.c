@@ -13,7 +13,7 @@ extern G gEfxMapController;
 extern s32 EfxMapController_GetStatus(void);
 extern s32 EfxMap_CreateInstance(u32, u32, u32, u32);
 extern void Map_SetRectangleCutoutsEnabled(u32);
-extern s32 func_02090f08(void);
+extern s32 Map_HasActiveRectangleCutouts(void);
 extern s32 Map_GetRectangleCutoutCount(void);
 extern u32 Mem_AllocSigned(u32, u32);
 extern void MI_CpuFill8(u32, u32, u32);
@@ -30,7 +30,7 @@ s32 EfxMapController_CreateInstance(void)
         r = EfxMap_CreateInstance(0, 0, 0, gEfxMapController.b);
     }
     Map_SetRectangleCutoutsEnabled(1);
-    if (func_02090f08() != 0 && Map_GetRectangleCutoutCount() != 0) {
+    if (Map_HasActiveRectangleCutouts() != 0 && Map_GetRectangleCutoutCount() != 0) {
         gEfxMapController.e = Mem_AllocSigned(3, Map_GetRectangleCutoutCount() << 3);
         MI_CpuFill8(gEfxMapController.e, 0, Map_GetRectangleCutoutCount() << 3);
     }

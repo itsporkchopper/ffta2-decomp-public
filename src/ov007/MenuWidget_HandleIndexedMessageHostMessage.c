@@ -40,7 +40,7 @@ extern void UiObj_ShowTree(MenuWidgetIndexedMessageHostAccess *a);
 extern void UiWindow_DestroyRequest(u32 a);
 extern u32 MenuWidget_SubmitMessageIndexRequest(MenuWidgetIndexedMessageHostAccess *a, u32 b, u32 c);
 extern u32 MenuWidget_CreateIndexedMessageRequest(MenuWidgetIndexedMessageHostAccess *a, u32 b, u32 c);
-extern s32 func_020e5490(u32 a);
+extern s32 UiWindow_IsRequestReadyToAdvance(u32 a);
 extern void UiSequence_RequestAdvance(u32 a);
 extern void UiTextPanel_HideById(u32 a);
 extern u32 UiWindow_PollAndDestroyCompletedRequest(u32 a);
@@ -116,12 +116,12 @@ u32 MenuWidget_HandleIndexedMessageHostMessage(MenuWidgetIndexedMessageHostAcces
         if (!window->b0) {
             u32 t = 1;
             if (window->indexWindow != 0) {
-                if (func_020e5490(window->indexWindow) == 0) {
+                if (UiWindow_IsRequestReadyToAdvance(window->indexWindow) == 0) {
                     t = 0;
                 }
             }
             if (window->messageWindow != 0) {
-                if (func_020e5490(window->messageWindow) == 0) {
+                if (UiWindow_IsRequestReadyToAdvance(window->messageWindow) == 0) {
                     t = 0;
                 }
             }

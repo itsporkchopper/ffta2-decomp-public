@@ -30,7 +30,7 @@ extern void Msg_CopyRecord(u16 a, AuctionExitChoiceMessageRecord *u);
 extern u8 *func_020e89a0(void);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern u32 Obj_CreateMessageWindow(AuctionExitChoiceWindowConfig *t, AuctionExitChoiceMessageRecord *u);
-extern s32 func_02053d0c(u32 h);
+extern s32 Obj_GetWindowChoiceIndexById(u32 h);
 extern void Obj_SetChoiceDisabledWithTextColorById(u32 h, s32 a, s32 b);
 extern void Obj_SetScreenOverlayAlphaById(u32 h, s32 v);
 extern void Graphics_FadeToBlack(s32, s32);
@@ -72,7 +72,7 @@ s32 Auction_ShowRoundExitChoiceMessage(AuctionExitChoiceTaskAccess *task, s32 me
     windowConfig.f = 0x7fff;
     windowId = Obj_CreateMessageWindow(&windowConfig, &messageRecord);
     if (!choiceFlags->b4) {
-        Obj_SetChoiceDisabledWithTextColorById(windowId, func_02053d0c(windowId), 1);
+        Obj_SetChoiceDisabledWithTextColorById(windowId, Obj_GetWindowChoiceIndexById(windowId), 1);
     }
     Obj_SetScreenOverlayAlphaById(windowId, 0x1f);
     Graphics_FadeToBlack(2, 0);
@@ -88,7 +88,7 @@ w1:
 w2:
     if (Obj_GetStateById(windowId) == 7) {
         k = Obj_GetChoiceIndexById(windowId);
-        if (k == func_02053d0c(windowId)) referenceChoiceMatched = 1;
+        if (k == Obj_GetWindowChoiceIndexById(windowId)) referenceChoiceMatched = 1;
     } else if (Obj_GetStateById(windowId) != 9) {
         task->yieldCallback(k);
         goto w2;

@@ -1,6 +1,6 @@
 #include "types.h"
 extern s32 Efx_BeginCurrentResourceLoad(u32 a, u32 b, u32 c);
-extern void func_020915f0(u32 a);
+extern void EventScript_SetEffectLoadRequestAccepted(u32 a);
 extern void EventScript_SetSelectionCount(u32 a);
 extern void EventScript_ClearSelectionValues(void);
 extern s32 Efx_IsCurrentResourceReady(void);
@@ -8,7 +8,7 @@ extern s32 func_0208890c(void);
 extern void Scene_ReleaseSharedWindowTextures(void);
 s32 EventScript_OpLoadCurrentEffectResource(u8 *self, u8 *p) {
     u32 b = (Efx_BeginCurrentResourceLoad(p[2], (u16)(p[3] | (p[4] << 8)), p[5]) != 0) ? 1 : 0;
-    func_020915f0((u8)b);
+    EventScript_SetEffectLoadRequestAccepted((u8)b);
     EventScript_SetSelectionCount(0);
     EventScript_ClearSelectionValues();
     if (Efx_IsCurrentResourceReady() != 0) return 0x10;

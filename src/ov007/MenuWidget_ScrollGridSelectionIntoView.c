@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_ov007_02140104(u32 o, s16 *out);
+extern void MenuWidget_GetSelectedIconGridCellCenter(u32 o, s16 *out);
 extern void MenuWidget_GetIconGridCellSize(u32 o, s16 *out);
 extern s32 FX_Sqrt(s32 v);
 extern void LineStepper_Init(u8 *p, s32 a, s32 b, s32 c, s32 d);
@@ -20,7 +20,7 @@ u16 MenuWidget_ScrollGridSelectionIntoView(u8 *p, u32 a, u32 b)
     s32 flag;
     u32 len;
     s32 rr;
-    func_ov007_02140104(*(u32 *)(p + 0x720), pt);
+    MenuWidget_GetSelectedIconGridCellCenter(*(u32 *)(p + 0x720), pt);
     cx = *(s16 *)(p + 0x6d8);
     cy = *(s16 *)(p + 0x6ee);
     xl = 0x2f - cx;

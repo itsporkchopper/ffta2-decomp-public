@@ -25,7 +25,7 @@ extern void Mtx_TransformPoint(V4 *a, V4 *b);
 extern void MI_CpuCopy8(void *a, void *b, u32 n);
 extern s32 EfxNode_GetSourceTransformId(S *s);
 extern void MTX_Identity44_(void *a);
-extern s32 func_ov000_01ffed38(void *a, s32 t);
+extern s32 Curve_EvaluateLinearIntegerChannel(void *a, s32 t);
 extern void Color_ModulateRgbaArray(void *a, void *b, void *c, s32 d);
 extern void EfxNode_ProcessActivationSlots(s32 a, void *o);
 extern struct { u8 pad[0xc]; s8 b0c; } *gEfxCurrentCommandContext;
@@ -127,7 +127,7 @@ s32 EfxElement_InitializeCommonState(O *element, S *node, s32 t)
         break;
     }
     element->previousPosition = element->currentPosition;
-    element->f30 = func_ov000_01ffed38(nodeResource->sub, t);
+    element->f30 = Curve_EvaluateLinearIntegerChannel(nodeResource->sub, t);
     element->f34 = node->fe0;
     element->f38 = node->fe4;
     element->f3c = node->fe8;

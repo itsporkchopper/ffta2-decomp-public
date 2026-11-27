@@ -5,7 +5,7 @@ typedef struct { u8 p[0x38]; struct { u8 p[0x28]; s16 h28; } *f38; } T;
 extern E *BattleVisual_CreateDisplayInstance(void *, u8, u32, u32, u32);
 extern T *Graphics_FindDisplayInstanceNode(S *, u32);
 extern s32 Graphics_SetDisplayInstanceNumber(S *, u32, u32, u32);
-extern s32 func_020e8d74(T *);
+extern s32 Graphics_CountDisplayNodeSiblings(T *);
 #pragma opt_propagation off
 E *BattleVisual_CreateNumericDisplayInstance(u8 *g, u32 b, u32 c, u8 d)
 {
@@ -23,7 +23,7 @@ E *BattleVisual_CreateNumericDisplayInstance(u8 *g, u32 b, u32 c, u8 d)
     t = Graphics_FindDisplayInstanceNode(e->f10, k);
     r = Graphics_SetDisplayInstanceNumber(e->f10, k, b, 0);
     e->f10->f18 = 0x1b;
-    r = func_020e8d74(t) - r;
+    r = Graphics_CountDisplayNodeSiblings(t) - r;
     e->f28 = d;
     t->f38->h28 = (-(r << 3)) >> 1;
     return e;

@@ -9,7 +9,7 @@ extern s32 func_02061d90();
 extern s32 func_020428e0();
 extern s32 abs();
 extern s32 func_02092834();
-extern s32 func_02042ae0();
+extern s32 Map_GetTileSurfaceConnectionFlags();
 extern s32 func_02092820();
 extern void Map_GetTileInfo(void *, u8, u8);
 static inline BOOL is2(S *s) { return ((volatile S *)s)->b1 == 2; }
@@ -49,7 +49,7 @@ BOOL func_020928bc(B *a, B *b, s32 c, s32 d, s32 x, s32 y, S *s, u32 fl)
         sb = func_020428e0(s, b);
         if (abs(dx) <= 1 && abs(dy) <= 1) {
             if (func_02092834(s, sb, sa) != 0) goto one;
-            m = func_02042ae0(a, b, (s8)dx, (s8)dy);
+            m = Map_GetTileSurfaceConnectionFlags(a, b, (s8)dx, (s8)dy);
             if ((m & ~0xc000) == 0) return 0;
             if (!is2(s)) goto one;
             q1 = (m & ~0x8000) != 0 ? 1 : 0;

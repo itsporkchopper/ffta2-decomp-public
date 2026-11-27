@@ -38,7 +38,7 @@ typedef struct {
     u32 fl;
 } Self;
 
-extern s32 func_ov011_02135680(Self *);
+extern s32 PartyMenu_CanOpenEquipmentSelection(Self *);
 extern void PartyMenu_BeginLinkedWindowHide(Self *);
 extern void HelpWindow_RequestClose(void);
 extern void UiWindow_HideSharedMessageWindow(s32);
@@ -47,7 +47,7 @@ extern void Text_SetPrimaryArgument(void *);
 extern void *PartyMenu_GetSelectedEntry(Self *);
 extern u32 ItemMenu_CountEquipmentCandidates(void *, s32);
 extern void UiWindow_RequestDefaultNumericWindowClose(void);
-extern void func_0210aa58(void);
+extern void UiWindow_RequestComparisonNumberClose(void);
 
 s32 PartyMenu_ProcessEquipmentSlotSelection(Self *self, u32 *msg) {
     s32 idx = msg[2];
@@ -62,7 +62,7 @@ s32 PartyMenu_ProcessEquipmentSlotSelection(Self *self, u32 *msg) {
             self->h212 = 0xcba0;
             return -1;
         }
-        if (func_ov011_02135680(self) == 0) {
+        if (PartyMenu_CanOpenEquipmentSelection(self) == 0) {
             return 1;
         }
         if (self->o != 0) {
@@ -113,7 +113,7 @@ s32 PartyMenu_ProcessEquipmentSlotSelection(Self *self, u32 *msg) {
         self->fl &= ~0x200;
         HelpWindow_RequestClose();
         UiWindow_RequestDefaultNumericWindowClose();
-        func_0210aa58();
+        UiWindow_RequestComparisonNumberClose();
         PartyMenu_BeginLinkedWindowHide(self);
         UiWindow_HideSharedMessageWindow(0);
         return 0;

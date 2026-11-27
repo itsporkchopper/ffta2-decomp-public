@@ -110,7 +110,7 @@ extern u16 UnitActor_GetColor(void *);
 extern void *Mem_AllocByCategory(u32, u32);
 extern u32 PaletteHeap_GetMappedAddress(u32 id);
 extern u16 Map_GetLayerColor(s32 a);
-extern u8 func_0208ffd0(s32 a);
+extern u8 Map_GetEnvironmentLayerAlpha(s32 a);
 extern s32 func_02029d7c(s32);
 extern s32 Unit_GetByBattleSlot(s32);
 extern u8 *UnitActor_FindByUnit(u8 *, u32);
@@ -419,7 +419,7 @@ c21b:
                 u8 cr = c & 0x1f;
                 u8 cg = (c & 0x3e0) >> 5;
                 u8 cb = (c & 0x7c00) >> 10;
-                u8 ca = func_0208ffd0(1);
+                u8 ca = Map_GetEnvironmentLayerAlpha(1);
                 data_02128340.f3c0 = cr << 12;
                 data_02128340.f3e0 = cg << 12;
                 data_02128340.f400 = cb << 12;

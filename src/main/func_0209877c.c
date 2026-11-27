@@ -6,7 +6,7 @@ extern s32 Battle_FindUnitAtTile(s32, s32);
 extern s32 Unit_TestFlagSafe(s32, s32);
 extern s32 func_020b5060(s32);
 extern s32 Unit_IsOnTileWithFlags(s32, s32);
-extern s32 func_02063668(s32, s32);
+extern s32 Unit_AreCurrentFlagsAllowedForAbilityThunk(s32, s32);
 extern s32 func_020455fc(s32, s32, s32, s32, s32, s32, s32);
 
 typedef struct { u8 y, x; } XY;
@@ -45,7 +45,7 @@ s32 func_0209877c(s32 a, s32 b)
     }
     if (fl != 0) fl = 1; else fl = 0;
     if (!zero6(t) && Unit_TestFlagSafe(t, 3) != 0 && func_020b5060(t) != 0 && fl == 0
-        && Unit_IsOnTileWithFlags(t, 2) == 0 && func_02063668(t, 0x34d) != 0) {
+        && Unit_IsOnTileWithFlags(t, 2) == 0 && Unit_AreCurrentFlagsAllowedForAbilityThunk(t, 0x34d) != 0) {
         if (func_020455fc(a, 0, 0x31f, p.x, p.y, (s8)x, (s8)y) != 0) return 1;
     }
     return 0;

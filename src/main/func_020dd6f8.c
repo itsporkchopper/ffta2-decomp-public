@@ -54,7 +54,7 @@ extern u32 Unit_GetProperty(s32 h, s32 i);
 extern P *UiElement_FindById(void *p, s32 v);
 extern void UiImage_SetPaletteIndex(P *p, s32 v);
 extern void UiImage_SetTextureRectIndex(P *p, s32 v);
-extern void func_020b0458(P *p, u8 v);
+extern void UiText_SetPaletteIndex(P *p, u8 v);
 extern void UiNumber_UpdateDigitImages(P *p, s32 a, s32 b, s32 c, s32 d);
 extern u32 BattleSlot_GetProperty(u32 h, s32 v);
 extern u16 *UiTexture_GetRect(u32 a, u8 b);
@@ -67,7 +67,7 @@ static inline BOOL fl(s32 h, u32 m)
 #pragma opt_lifetimes off
 static inline void set458(P *p, O *o)
 {
-    func_020b0458(p, o->a0 != 0 ? 0xd : 0);
+    UiText_SetPaletteIndex(p, o->a0 != 0 ? 0xd : 0);
 }
 
 #pragma opt_lifetimes off

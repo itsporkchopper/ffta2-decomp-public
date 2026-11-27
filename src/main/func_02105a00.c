@@ -81,16 +81,16 @@ extern u8 data_0211b7f0[];
 extern s32 func_0210509c(s32, void *);
 extern void MenuWidget_SetVariantSelector(s32);
 extern s32 UiWindow_DestroyChoiceHostIfClosed(s32);
-extern s32 func_ov007_0213dca8(s32, void *);
+extern s32 MenuWidget_TryReadContentSelectionResult(s32, void *);
 extern void MenuWidget_CopyListSelectionSnapshot(s32, void *);
 extern s32 ItemSelect_TryConsumeResult(s32, void *);
-extern s32 func_ov007_0213608c(s32, void *);
+extern s32 MenuWidget_TryGetIndexedMessageHostResult(s32, void *);
 extern s32 MenuWidget_DestroyIfClosed(s32);
 extern s32 ItemSelect_PollAndDestroyClosedWindow(s32);
 extern s32 MenuWidget_DestroyObjectWhenClosed(s32);
 extern s32 func_ov007_0213db68(s32);
 extern void func_ov007_0213db9c(s32, s32);
-extern void func_ov007_0213dbe4(s32, void *);
+extern void MenuWidget_TryCopyCompositePageSelection(s32, void *);
 extern void MenuWidget_RequestGridObjectTreeClose(s32);
 extern void Graphics_RequestScreenFade(s32, s32, s32, s32);
 extern s32 func_ov007_0213da58(s32);
@@ -100,11 +100,11 @@ extern void Sound_PlayMenuEffect(s32);
 extern s32 func_02105844(S *);
 extern s32 func_ov007_02141cdc(s32);
 extern void func_ov007_02141a3c(s32, s32);
-extern s32 func_ov007_02141cf8(s32, void *);
+extern s32 MenuWidget_TryReadEntryGridResult(s32, void *);
 extern void MenuWidget_CopyGridSelectionAndScroll(s32, void *);
 extern s32 MenuWidget_CanProcessEntryGridInput(s32);
 extern u32 MenuWidget_ReadGridEntryCycleInput(S *);
-extern void func_ov007_02142130(s32, u32);
+extern void MenuWidget_TrySelectGridEntryById(s32, u32);
 extern s32 MenuWidget_DestroyGridObjectWhenClosed(s32);
 extern s32 Graphics_IsLastRequestedScreenFadeComplete(void);
 
@@ -166,7 +166,7 @@ s32 func_02105a00(S *s)
     case 7:
         switch (data_02132400.f8->f1) {
         case 0:
-            if (func_ov007_0213dca8(s->f98, &t7) == 0) break;
+            if (MenuWidget_TryReadContentSelectionResult(s->f98, &t7) == 0) break;
             data_02132400.f8->f4 = t7.a;
             data_02132400.f8->f3 = t7.b;
             data_02132400.f8->f6 = t7.c;
@@ -184,7 +184,7 @@ s32 func_02105a00(S *s)
             }
             return 8;
         case 2:
-            if (func_ov007_0213608c(s->f98, &q14) == 0) break;
+            if (MenuWidget_TryGetIndexedMessageHostResult(s->f98, &q14) == 0) break;
             return 8;
         case 3:
         case 4:
@@ -239,11 +239,11 @@ s32 func_02105a00(S *s)
                 s->b1 = 0;
                 break;
             }
-            if (func_ov007_0213dca8(s->f9c, &t10) != 0) {
+            if (MenuWidget_TryReadContentSelectionResult(s->f9c, &t10) != 0) {
                 data_02132400.f8->f4 = t10.a;
                 data_02132400.f8->f3 = t10.b;
                 data_02132400.f8->f6 = t10.c;
-                func_ov007_0213dbe4(s->f9c, (u8 *)data_02132400.f8 + 0x458);
+                MenuWidget_TryCopyCompositePageSelection(s->f9c, (u8 *)data_02132400.f8 + 0x458);
                 if (t10.a == 5) {
                     data_02132400.f8->f45c = (s32)((u8 *)data_02132400.f8 + 0x458);
                     s->f7d = 1;
@@ -256,7 +256,7 @@ s32 func_02105a00(S *s)
             if (func_ov007_0213da58(s->f9c) == 0) break;
             r4 = MenuWidget_StepCompositeListSelection(s);
             if (r4 == -1) break;
-            func_ov007_0213dbe4(s->f9c, &buf);
+            MenuWidget_TryCopyCompositePageSelection(s->f9c, &buf);
             func_ov007_0213db9c(s->f9c, 0);
             r4 = (u16)r4;
             MenuWidget_ReconfigureCompositeMenu(s->f9c, data_02132400.f8->f3, r4, &buf);
@@ -309,7 +309,7 @@ s32 func_02105a00(S *s)
         func_ov007_02141a3c(s->fa0, 0);
         return 0x12;
     case 14:
-        if (func_ov007_02141cf8(s->fa0, &t14) != 0) {
+        if (MenuWidget_TryReadEntryGridResult(s->fa0, &t14) != 0) {
             data_02132400.f8->f4 = t14.a;
             data_02132400.f8->f3 = t14.b;
             data_02132400.f8->f6 = t14.c;
@@ -324,15 +324,15 @@ s32 func_02105a00(S *s)
         if (MenuWidget_CanProcessEntryGridInput(s->fa0) == 0) break;
         r4 = MenuWidget_ReadGridEntryCycleInput(s);
         if (r4 == 0xffff) break;
-        func_ov007_02142130(s->fa0, r4);
+        MenuWidget_TrySelectGridEntryById(s->fa0, r4);
         Sound_PlayMenuEffect(8);
         break;
     case 16:
-        func_ov007_02141cf8(s->fa0, &x8);
+        MenuWidget_TryReadEntryGridResult(s->fa0, &x8);
         if (*(u8 *)&x8 == 3) break;
         return 0x12;
     case 17:
-        func_ov007_02141cf8(s->fa0, &x4);
+        MenuWidget_TryReadEntryGridResult(s->fa0, &x4);
         if (*(u8 *)&x4 == 5) break;
         return 0xe;
     case 15:

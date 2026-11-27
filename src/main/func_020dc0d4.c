@@ -51,7 +51,7 @@ extern void UiObj_SetRect(void *o, u16 a, u16 b, s32 c, u16 d);
 extern void UiObj_ShowTree(void *o);
 extern void UiObj_RequestDestroy(void *o);
 extern u32 Stub_ReturnZero(void *o, s32 v);
-extern void func_020daf58(void *o, void *p);
+extern void UiWindow_CreateChildRequestSequenceHost(void *o, void *p);
 extern u32 UiWindow_CalculateConsecutiveMessageWidth(u16 a, s32 b);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 
@@ -84,7 +84,7 @@ u32 func_020dc0d4(O *o, Msg *m)
         s.y[s.n].a = 2;
         s.y[s.n].b = 0;
         s.n++;
-        func_020daf58(o, &s);
+        UiWindow_CreateChildRequestSequenceHost(o, &s);
         UiObj_ShowTree(o);
         break;
     }

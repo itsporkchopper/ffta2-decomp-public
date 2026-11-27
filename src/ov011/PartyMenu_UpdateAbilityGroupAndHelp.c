@@ -29,7 +29,7 @@ typedef struct {
 extern void ItemInfo_SetAbilityCategory(u32);
 extern void UiTextPanel_SetNormalBrightnessById(s32, s32);
 extern s32 HelpWindow_IsClosed(void);
-extern void func_ov011_0213dcd8(Big *, s32, u32, s32, s32);
+extern void PartyMenu_ProcessHelpWindowRequest(Big *, s32, u32, s32, s32);
 
 void PartyMenu_UpdateAbilityGroupAndHelp(Self *self, Msg *msg) {
     u32 c = (u16)(u16)self->p218[msg->w8].id;
@@ -44,5 +44,5 @@ void PartyMenu_UpdateAbilityGroupAndHelp(Self *self, Msg *msg) {
             five = 1;
         }
     }
-    func_ov011_0213dcd8(self->p84, 0x11, c, five, 0);
+    PartyMenu_ProcessHelpWindowRequest(self->p84, 0x11, c, five, 0);
 }

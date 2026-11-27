@@ -10,14 +10,14 @@ typedef struct {
     u32 f20;
 } S;
 
-extern void func_02040c18(S *s);
+extern void Color_ReleaseTransferResourcePayload(S *s);
 extern void Color_AllocateAndQueueTransferBuffer(S *s);
 extern void MI_CpuCopy8(u8 *src, void *dst, u32 n);
 extern u32 Mem_AllocByCategory(u32 n, u32 b);
 
 u8 *Color_ReadTransferResourcePayload(S *s, u8 *p)
 {
-    func_02040c18(s);
+    Color_ReleaseTransferResourcePayload(s);
     MI_CpuCopy8(p, &s->f10, 2);
     MI_CpuCopy8(p + 2, &s->f12, 1);
     MI_CpuCopy8(p + 3, &s->f14, 4);

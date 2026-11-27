@@ -6,7 +6,7 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern G *Battle_GetContext(void);
 extern u32 Unit_GetBattleSlotProperty(s32, s32);
 extern s32 func_020faea8(void *, u32, u32, s32);
-extern void func_020fb4c4(void *, s32, u32, u32, void *);
+extern void BattleMapObject_ProcessUnitTileInteractions(void *, s32, u32, u32, void *);
 s32 func_0206c388(S *s)
 {
     s32 a;
@@ -19,7 +19,7 @@ s32 func_0206c388(S *s)
         G *g;
         s->f208 = 1;
         g = Battle_GetContext();
-        func_020fb4c4(g->f728, a, x, y, Battle_GetContext()->vt);
+        BattleMapObject_ProcessUnitTileInteractions(g->f728, a, x, y, Battle_GetContext()->vt);
     }
     return 2;
 }

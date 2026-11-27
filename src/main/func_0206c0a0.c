@@ -1,7 +1,7 @@
 #include "types.h"
 extern const char data_0211c698[];
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
-extern void func_020441e0(s32, u8 *, u8 *);
+extern void Battle_GetEntrySlotFormationPosition(s32, u8 *, u8 *);
 s32 func_0206c0a0(void *s)
 {
     u8 pr[2];
@@ -9,7 +9,7 @@ s32 func_0206c0a0(void *s)
     u32 *a10;
     s32 a8;
     ScriptVm_ReadArguments(s, data_0211c698, &a8, &ac, &a10);
-    func_020441e0(a8, &pr[1], &pr[0]);
+    Battle_GetEntrySlotFormationPosition(a8, &pr[1], &pr[0]);
     *ac = pr[1];
     *a10 = pr[0];
     return 2;

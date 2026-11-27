@@ -4,7 +4,7 @@ typedef struct M { struct M *next; u32 f4; u32 f8; s32 fc; u8 f10, f11; u16 f12;
 typedef struct N { struct N *next; u8 p[8]; s32 fc; u32 f10; float f14; float f18; float f1c; } N;
 typedef struct { u8 p[0x20]; s16 f20, f22, f24; u8 p26[0xa]; u8 f30; } E;
 typedef struct { u8 p[0x6ac]; N *f6ac; M *f6b0; M *f6b4; u8 p2[0x26]; s16 h6de; } G;
-extern u32 func_020ee598(G *);
+extern u32 BattleVisual_FindUnusedDisplayInstanceSlot(G *);
 extern void *BattleVisual_FindActiveNumericDisplayByKey(G *, u32);
 extern void *func_020eeaa0(G *, u32);
 extern void BattleVisual_CalculateDisplayOverlapOffset(G *, void *, u32, s16 *);
@@ -31,7 +31,7 @@ void BattleVisual_ProcessIndicatorQueues(G *g)
     one = 1;
     goto c0;
 b0:
-    if (func_020ee598(g) != 0) {
+    if (BattleVisual_FindUnusedDisplayInstanceSlot(g) != 0) {
         if (BattleVisual_FindActiveNumericDisplayByKey(g, m->f16) == 0) {
             BattleVisual_CalculateDisplayOverlapOffset(g, &m->f18, m->f16, po);
             e = BattleVisual_CreateNumericDisplayInstance(g, m->f12, (m->f10 == 1) ? one : zero, m->f11);

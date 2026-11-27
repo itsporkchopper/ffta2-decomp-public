@@ -5,7 +5,7 @@ extern s32 Battle_GetContext(void);
 typedef struct { u8 pad[0xc]; void (*f0c)(s32); } T;
 extern const char data_0211c630[];
 extern void func_020ebef4(void *, s32);
-extern s32 func_020ebf50(void *);
+extern s32 BattleScript_IsRuntimeTaskAbsent(void *);
 extern s32 func_020ec018(void *, s32, s32);
 extern void BattleScript_ReleaseRuntime(void *);
 s32 func_0206b0bc(S *s)
@@ -19,7 +19,7 @@ s32 func_0206b0bc(S *s)
 b:
     (*(T **)(Battle_GetContext() + 0xc90c))->f0c(1);
 c:
-    if (func_020ebf50(buf) == 0) goto b;
+    if (BattleScript_IsRuntimeTaskAbsent(buf) == 0) goto b;
     r = func_020ec018(buf, a, *(u16 *)(Battle_GetContext() + 0xc93e));
     BattleScript_ReleaseRuntime(buf);
     if (r != 0) {

@@ -54,7 +54,7 @@ extern void Obj_SetDrawEnabled(O *o, s32 v);
 extern void Obj_ProcessListInput(O *o);
 extern void TextObject_SetAllGlyphPaletteOffsetsById(s32 a, s32 b);
 extern void TextObject_SetVisibleById(s32 a, s32 b);
-extern void func_0204cd38(T *t, s32 v);
+extern void TextObject_SetAllGlyphPaletteOffsets(T *t, s32 v);
 
 #pragma opt_lifetimes off
 #pragma opt_common_subs off
@@ -188,10 +188,10 @@ b1:
             sel = (i == o->b68e) ? 9 : 0;
         }
         ((Rows274 *)o)->row[i]->c124 = col;
-        func_0204cd38(((Rows274 *)o)->row[i], sel);
+        TextObject_SetAllGlyphPaletteOffsets(((Rows274 *)o)->row[i], sel);
         if (((Rows474 *)o)->row[i] != 0) {
             ((Rows474 *)o)->row[i]->c124 = col;
-            func_0204cd38(((Rows474 *)o)->row[i], sel);
+            TextObject_SetAllGlyphPaletteOffsets(((Rows474 *)o)->row[i], sel);
         }
     }
     i++;

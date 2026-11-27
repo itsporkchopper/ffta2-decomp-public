@@ -5,7 +5,7 @@ extern G *Battle_GetContext(void);
 extern void ClanPub_CopySlotEvaluationCodes(s32 *, u8 *, s32);
 extern s32 UnitActor_AreAllQueuesEmpty(u8 *);
 extern void UnitActor_ApplyPreviewAnimationByUnit(s32, u32, s32);
-extern void func_0206e544(s32, u32, s32, s32);
+extern void UnitActor_ConfigureWorkingEntryAnimationByUnit(s32, u32, s32, s32);
 void Battle_ApplyWorkingEntryAnimations(s32 a, s32 flag)
 {
     u8 buf[8];
@@ -32,7 +32,7 @@ c2: if (Battle_GetContext() == 0) r = 1; else r = UnitActor_AreAllQueuesEmpty(Ba
     goto c4;
 b4: if (p[i] != 0) {
         if (i == 0) UnitActor_ApplyPreviewAnimationByUnit(p[i], bp[i], a);
-        else func_0206e544(p[i], bp[i], 0, a);
+        else UnitActor_ConfigureWorkingEntryAnimationByUnit(p[i], bp[i], 0, a);
     }
     i++;
 c4: if (i < 6) goto b4;

@@ -7,7 +7,7 @@ extern u8 *gWorldMap;
 extern T *UiElements_BuildFromLayout(void *a, u32 b, u32 c, void *d);
 extern void UiObj_SetRect(void *a, s32 b, s32 c, u32 d, u32 e);
 extern B *UiElement_FindById(void *a, u32 b);
-extern void func_020b0458(void *a, u32 b);
+extern void UiText_SetPaletteIndex(void *a, u32 b);
 extern void UiElement_SetVisibleWithChildren(void *a, u32 b);
 extern void UiElement_SetDrawCallback(void *a, void *fn, void *c, u32 d);
 extern void WorldMap_DrawNodeImage(void);
@@ -28,10 +28,10 @@ u32 WorldMap_HandleNodeInfoPanelMessage(u8 *a, u32 *b)
             t = UiElements_BuildFromLayout(a + 0x24, f, 0x11, a);
         }
         UiObj_SetRect(a, t->a, t->b, t->c, t->d);
-        func_020b0458(UiElement_FindById(a + 0x24, 0xb), 0xa);
-        func_020b0458(UiElement_FindById(a + 0x24, 0xe), 0xa);
-        func_020b0458(UiElement_FindById(a + 0x24, 0xf), 0xa);
-        func_020b0458(UiElement_FindById(a + 0x24, 0x10), 0xa);
+        UiText_SetPaletteIndex(UiElement_FindById(a + 0x24, 0xb), 0xa);
+        UiText_SetPaletteIndex(UiElement_FindById(a + 0x24, 0xe), 0xa);
+        UiText_SetPaletteIndex(UiElement_FindById(a + 0x24, 0xf), 0xa);
+        UiText_SetPaletteIndex(UiElement_FindById(a + 0x24, 0x10), 0xa);
         *(s32 *)(gWorldMap + 0x846c) = ((V *)UiElement_FindById(a + 0x24, 0xd))->v;
         UiElement_SetDrawCallback(UiElement_FindById(a + 0x24, 6), (void *)WorldMap_DrawNodeImage, a, 0);
         break;

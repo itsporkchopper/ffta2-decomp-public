@@ -46,7 +46,7 @@ extern void EfxElement_SetOamSpriteDrawingSuppressed(u32 a);
 extern void BattleEffect_SetActorPaletteTransfersSuppressed(u32 a);
 extern void *Task_Create(u32 a, void *f, u32 b, u32 c);
 extern void Task_Pause(TaskYieldAccess *v);
-extern ActionVisualDefinitionAccess *func_020cb14c(u32 a);
+extern ActionVisualDefinitionAccess *SystemData_GetAbilityVisualEntry(u32 a);
 extern s32 func_02065ee0(u32 a);
 extern void EfxPool_ApplyDirectionFlags(u32 *out, u32 a);
 extern u32 Unit_GetProperty(u32 a, u32 b);
@@ -224,7 +224,7 @@ void BattleVisual_RunActionAnimationEffects(ActionPresentationContextAccess *bat
     }
     unitSteps.unitSlots = unitSlots;
     fl70 = 0;
-    visualDefinition = func_020cb14c(abilityId);
+    visualDefinition = SystemData_GetAbilityVisualEntry(abilityId);
     if (visualDefinition->p16_3) fl70 |= 1;
     if (func_02065ee0(actionContext->unit) != 0) EfxPool_ApplyDirectionFlags(&fl70, 2);
     else EfxPool_ApplyDirectionFlags(&fl70, actionContext->b34);

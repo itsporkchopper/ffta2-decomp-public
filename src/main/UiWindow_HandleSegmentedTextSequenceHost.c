@@ -29,13 +29,13 @@ extern u8 data_0211b5f4[];
 extern u8 data_0211b5fc[];
 extern u8 data_0211e63c[];
 extern u32 ResourceLoad_Start(void *s, s32 a, void *o);
-extern void func_020fd1ec(O *o);
+extern void UiWindow_OpenSegmentedSequenceMessage(O *o);
 extern void func_020fd074(O *o, u32 b);
 extern u32 ResourceLoad_GetFilePayloadByKey(u32 a, void *b);
 extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
 extern void UiObj_ShowTree(void *o);
 extern s32 Stub_ReturnZero(void *o, s32 a);
-extern s32 func_020e5490(u32 a);
+extern s32 UiWindow_IsRequestReadyToAdvance(u32 a);
 extern s32 func_020fd3bc(O *o);
 extern s32 UiWindow_AdvanceSegmentedTextPage(O *o);
 extern void UiSequence_RequestAdvance(u32 a);
@@ -77,7 +77,7 @@ s32 UiWindow_HandleSegmentedTextSequenceHost(O *o, M *m)
         break;
     case 7:
         if (o->b92 != 4) { if (o->b92 != 5) { if (o->b92 != 6) goto old; } }
-        func_020fd1ec(o);
+        UiWindow_OpenSegmentedSequenceMessage(o);
         goto done7;
     old:
         func_020fd074(o, ResourceLoad_GetFilePayloadByKey(o->f124, data_0211e63c));
@@ -91,7 +91,7 @@ s32 UiWindow_HandleSegmentedTextSequenceHost(O *o, M *m)
     case 8:
         switch (o->b7c) {
         case 3:
-            if (func_020e5490(o->f120) != 0) o->b7c = 4;
+            if (UiWindow_IsRequestReadyToAdvance(o->f120) != 0) o->b7c = 4;
             break;
         case 4:
             if (func_020fd3bc(o) != 0) {

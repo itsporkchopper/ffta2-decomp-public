@@ -16,7 +16,7 @@ extern void UiObj_SetRect(O *o, s32 a, s32 b, u32 c, u32 d);
 extern void UiObj_ConfigureTransitions(O *o, L *l);
 extern u32 UiElement_FindById(void *a, u32 b);
 extern void UiObj_ShowTree(O *o);
-extern void func_02107854(u32 a, s32 b);
+extern void ItemMenu_ShowHelpNumericWindow(u32 a, s32 b);
 extern u32 Stub_ReturnZero(O *o, u32 a);
 extern void Shop_UpdateSellItemHelpText(O *o);
 
@@ -46,7 +46,7 @@ u32 Shop_HandleSellItemHelpMessage(O *o, u32 *msg)
         break;
     }
     case 5:
-        func_02107854(0, -0x3d);
+        ItemMenu_ShowHelpNumericWindow(0, -0x3d);
         break;
     case 8:
         Shop_UpdateSellItemHelpText(o);

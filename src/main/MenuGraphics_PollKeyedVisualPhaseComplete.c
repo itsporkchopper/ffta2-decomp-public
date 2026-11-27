@@ -2,7 +2,7 @@
 
 typedef struct N { u32 f0; struct N *next; u32 f8; u32 key; u32 f10; u32 f14; s32 f18; u8 pad[0x9c]; u8 f0b : 1; u8 f1b : 1; } N;
 extern struct { u32 pad[2]; N *head; } data_021316e0;
-extern s32 func_020e712c(void *n);
+extern s32 MenuGraphics_AreKeyedVisualPhaseCurvesComplete(void *n);
 extern void MenuGraphics_RequestKeyedVisualRemoval(void *n);
 
 BOOL MenuGraphics_PollKeyedVisualPhaseComplete(u32 a)
@@ -12,7 +12,7 @@ BOOL MenuGraphics_PollKeyedVisualPhaseComplete(u32 a)
 body:
     if (a == n->key) {
         if (n->f1b == 0) return 0;
-        if (func_020e712c(n) != 0) {
+        if (MenuGraphics_AreKeyedVisualPhaseCurvesComplete(n) != 0) {
         switch (n->f18) {
         case 0:
             n->f18 = 1;

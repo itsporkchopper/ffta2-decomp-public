@@ -47,8 +47,8 @@ typedef struct {
 
 extern H data_02132400;
 
-extern s32 func_ov007_0213dca8(s32, T *);
-extern void func_ov007_0213dbe4(s32, void *);
+extern s32 MenuWidget_TryReadContentSelectionResult(s32, T *);
+extern void MenuWidget_TryCopyCompositePageSelection(s32, void *);
 extern void MenuWidget_RequestGridObjectTreeClose(s32);
 extern void Graphics_RequestScreenFade(s32, s32, s32, s32);
 extern s32 MenuWidget_CanProcessEntryGridInput(s32);
@@ -56,9 +56,9 @@ extern s32 func_ov007_0213db68(s32);
 extern void func_ov007_0213db9c(s32, s32);
 extern s32 func_ov007_0213da58(s32);
 extern u32 MenuWidget_ReadGridEntryCycleInput(S *);
-extern s32 func_ov007_02142180(s32, u32);
+extern s32 MenuWidget_GetEntryGridDisplayCode(s32, u32);
 extern void MenuWidget_ReconfigureCompositeMenu(s32, s32, u32, void *);
-extern void func_ov007_02142130(s32, u32);
+extern void MenuWidget_TrySelectGridEntryById(s32, u32);
 extern void Sound_PlayMenuEffect(s32);
 
 s32 func_02105844(S *s)
@@ -67,11 +67,11 @@ s32 func_02105844(S *s)
     u16 buf;
     u32 r6;
     s32 r5;
-    if (func_ov007_0213dca8(s->f9c, &t) != 0) {
+    if (MenuWidget_TryReadContentSelectionResult(s->f9c, &t) != 0) {
         data_02132400.f8->f4 = t.a;
         data_02132400.f8->f3 = t.b;
         data_02132400.f8->f6 = t.c;
-        func_ov007_0213dbe4(s->f9c, (u8 *)data_02132400.f8 + 0x458);
+        MenuWidget_TryCopyCompositePageSelection(s->f9c, (u8 *)data_02132400.f8 + 0x458);
         if (t.a == 5) {
             data_02132400.f8->f45c = (s32)((u8 *)data_02132400.f8 + 0x458);
             MenuWidget_RequestGridObjectTreeClose(s->fa0);
@@ -91,12 +91,12 @@ s32 func_02105844(S *s)
         if (func_ov007_0213da58(s->f9c) == 0) return 0;
         r6 = MenuWidget_ReadGridEntryCycleInput(s);
         if (r6 == 0xffff) return 0;
-        func_ov007_0213dbe4(s->f9c, &buf);
-        r5 = func_ov007_02142180(s->fa0, r6);
+        MenuWidget_TryCopyCompositePageSelection(s->f9c, &buf);
+        r5 = MenuWidget_GetEntryGridDisplayCode(s->fa0, r6);
         func_ov007_0213db9c(s->f9c, 0);
         MenuWidget_ReconfigureCompositeMenu(s->f9c, r5, r6, &buf);
         s->b1 = 1;
-        func_ov007_02142130(s->fa0, r6);
+        MenuWidget_TrySelectGridEntryById(s->fa0, r6);
         Sound_PlayMenuEffect(8);
     }
     return 0;

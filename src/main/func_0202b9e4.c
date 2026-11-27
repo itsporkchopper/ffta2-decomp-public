@@ -1,17 +1,17 @@
 #include "types.h"
 
 extern void *EfxElementResource_RelocateBaseChannels(void *p, s32 a);
-extern void func_ov000_01fff9fc(void *p, s32 a);
+extern void Curve_RelocateColorTables(void *p, s32 a);
 extern void Curve_RelocateVectorTables(void *p, s32 a);
 extern void Curve_RelocateChannelTables(void *p, s32 a);
-extern void func_ov000_01fffa38(void *p, s32 a);
+extern void EfxElementResource_RelocateComponentBlock(void *p, s32 a);
 
 #pragma opt_strength_reduction off
 void *func_0202b9e4(u8 *p, s32 a)
 {
     s32 i;
     EfxElementResource_RelocateBaseChannels(p, a);
-    func_ov000_01fff9fc(p + 0x50, a);
+    Curve_RelocateColorTables(p + 0x50, a);
     i = 0;
     goto cond;
 body:
@@ -21,7 +21,7 @@ body:
         Curve_RelocateChannelTables(p + 0xfc + i * 0x10, a);
         Curve_RelocateVectorTables(p + 0x11c + k, a);
         Curve_RelocateVectorTables(p + 0x184 + k, a);
-        func_ov000_01fffa38(p + 0x1ec + i * 0xd8, a);
+        EfxElementResource_RelocateComponentBlock(p + 0x1ec + i * 0xd8, a);
     }
     i++;
 cond:

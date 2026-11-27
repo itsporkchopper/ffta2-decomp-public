@@ -30,7 +30,7 @@ extern void Curve_EvaluateVector(V4 *, void *, u32);
 extern void Vec3_AddTo(void *, void *);
 extern void Mtx_SetCurrent(u32);
 extern void Mtx_TransformPoint(void *, void *);
-extern s32 func_ov000_01ffed38(void *, u32);
+extern s32 Curve_EvaluateLinearIntegerChannel(void *, u32);
 extern void EfxNode_ProcessActivationSlots(u32, void *);
 void func_020f0338(T *a)
 {
@@ -74,10 +74,10 @@ b2: if (i * g[0x2b9] >= 0x80) {
     }
     i++;
 c2: if (i < g[0x2b8]) goto b2;
-    a->f20c = func_ov000_01ffed38(g + 0xc8, a->f28);
+    a->f20c = Curve_EvaluateLinearIntegerChannel(g + 0xc8, a->f28);
     i = 0;
     goto c3;
-b3: a->d[i] = func_ov000_01ffed38(g + 0xd8 + i * 16, a->f28) << 5;
+b3: a->d[i] = Curve_EvaluateLinearIntegerChannel(g + 0xd8 + i * 16, a->f28) << 5;
     i++;
 c3: if (i < 3) goto b3;
     EfxNode_ProcessActivationSlots(2, a);

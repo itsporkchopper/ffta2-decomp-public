@@ -49,8 +49,8 @@ extern void Msg_CopyRecord(u16, void *);
 extern void *func_02054034(void *, void *);
 extern s32 Obj_GetStateById(void *);
 extern void EventScript_ReleaseChoiceFaceTexture(void);
-extern void func_ov011_02140548(void *);
-extern s32 func_ov011_02140660(void *);
+extern void PartyMenu_RemoveSelectedUnitEntryAndClearRecord(void *);
+extern s32 PartyMenu_RestoreUnitGridAfterRecordAction(void *);
 extern void *PartyMenu_CreateMessageWindow(s32, s32, s32, s32, s32);
 extern s32 PartyMenu_PollWindowInput(void *, s32, s32, s32);
 extern s32 func_ov011_0213ff04(void *);
@@ -160,14 +160,14 @@ s32 PartyMenu_HandleUnitRecordActionMessage(PartyMenuRecordActionWindowAccess *s
             }
             break;
         case 6:
-            func_ov011_02140548(self->context);
+            PartyMenu_RemoveSelectedUnitEntryAndClearRecord(self->context);
             if (self->actionRequestCode == 0xc) {
                 self->fl.repeatRosterCopy = 1;
             }
             self->phase = 7;
             break;
         case 7:
-            if (func_ov011_02140660(self->context) != 0) {
+            if (PartyMenu_RestoreUnitGridAfterRecordAction(self->context) != 0) {
                 if (self->h90 != 0) {
                     self->phase = 8;
                 } else {

@@ -22,7 +22,7 @@ typedef struct {
 
 extern void *PartyMenu_GetSelectedEntry(Self *);
 extern void Sound_PlayMenuEffect(s32);
-extern s32 func_020efb70(void *, s32);
+extern s32 Unit_GetEquipmentSlotAbilityLossMask(void *, s32);
 extern s32 PartyMenu_ApplyEquipmentSlotRemoval(Self *, u32 *);
 
 s32 PartyMenu_ProcessEquipmentSlotRemovalRequest(Self *self, u32 *msg) {
@@ -34,7 +34,7 @@ s32 PartyMenu_ProcessEquipmentSlotRemovalRequest(Self *self, u32 *msg) {
     if (e->h8c == 0) {
         Sound_PlayMenuEffect(0xa);
     } else {
-        if (func_020efb70(obj, (u8)msg[2]) != 0) {
+        if (Unit_GetEquipmentSlotAbilityLossMask(obj, (u8)msg[2]) != 0) {
             self->h212 = 0xcb2a;
             return 1;
         }

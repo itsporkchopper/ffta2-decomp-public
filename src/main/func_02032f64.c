@@ -75,10 +75,10 @@ typedef struct {
 } T;
 extern void EfxElement_InitColorModulation(void *o, void *x, u8 *out);
 extern void Color_MultiplyRgbaBytes(void *a, void *b, void *c);
-extern s32 func_ov000_01fff668(void *p, s32 n);
+extern s32 Curve_EvaluateColorChannels(void *p, s32 n);
 extern s32 Curve_EvaluateChannel(void *p, s32 n);
-extern s32 func_ov000_01ffed38(void *p, s32 n);
-extern u8 *func_ov000_01fffb84(void *a, void *b, void *c, s32 d);
+extern s32 Curve_EvaluateLinearIntegerChannel(void *p, s32 n);
+extern u8 *EfxElementResource_GetComponentTextureData(void *a, void *b, void *c, s32 d);
 extern s32 func_02035660(S *s, T *t, Q *q);
 extern GG data_02128b8c;
 
@@ -148,10 +148,10 @@ body:
         }
         case 2:
         case 4:
-            if (func_ov000_01fffb84(q->e[i].f0, &t.f68[j], 0, F(s32, 0x28)) == 0) goto next;
+            if (EfxElementResource_GetComponentTextureData(q->e[i].f0, &t.f68[j], 0, F(s32, 0x28)) == 0) goto next;
             break;
         case 3: {
-            u8 *r = func_ov000_01fffb84(q->e[i].f0, &t.f68[j], &t.a_110[j], F(s32, 0x28));
+            u8 *r = EfxElementResource_GetComponentTextureData(q->e[i].f0, &t.f68[j], &t.a_110[j], F(s32, 0x28));
             if (r == 0) goto next;
             t.a_16c[j] |= 2;
             *(s64 *)&t.a_178[j] = *(s64 *)(r + 0x64);
@@ -167,7 +167,7 @@ body:
         t.a_150[j] = q->e[i].f94;
         t.a_fc[j] = head[i].h0;
         t.a_168[j] = head[i].h7;
-        rr = func_ov000_01fff668(q->e[i].f34, F(s32, 0x28));
+        rr = Curve_EvaluateColorChannels(q->e[i].f34, F(s32, 0x28));
         t.a_100[j] = rr;
         dead = rr;
         t.f48[j].a = Curve_EvaluateChannel(q->e[i].f0, F(s32, 0x28));
@@ -212,7 +212,7 @@ nonpositive:
 flagged:
     t.f1ac = 0;
 finish:
-    n = func_ov000_01ffed38(q->f30, F(s32, 0x28));
+    n = Curve_EvaluateLinearIntegerChannel(q->f30, F(s32, 0x28));
     {
     s64 v = n;
     u32 b = q->f49;

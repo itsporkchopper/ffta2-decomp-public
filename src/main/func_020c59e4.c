@@ -10,9 +10,9 @@ extern s32 Unit_GetBattleSlotProperty(u32 a, u32 b);
 extern u8 *Battle_GetContext(void);
 extern u8 *UnitActor_FindByUnit(u8 *p, u32 a);
 extern s32 func_02044294(u8 x, u8 y);
-extern s32 func_020c9674(S *s, u32 id);
+extern s32 Battle_FindFirstAiActionCandidateByAbility(S *s, u32 id);
 extern Ent *Battle_GetAiActionCandidateByIndex(S *s, s32 k);
-extern s32 func_020c968c(S *s, s32 k, u32 id);
+extern s32 Battle_FindNextAiActionCandidateByAbility(S *s, s32 k, u32 id);
 extern s32 func_020c5758(S *s, u8 *list, u32 idx, u32 b, u32 c, u32 d, u32 e);
 extern void func_020c5850(S *s, s8 *buf, u32 c, u32 d, u8 *list, s32 count);
 extern W *func_020c0d74(S *s);
@@ -81,7 +81,7 @@ s32 func_020c59e4(S *s, u32 id, s32 flag, s32 x)
         s32 k;
         u32 o;
         s32 ux;
-        k = func_020c9674(s, id);
+        k = Battle_FindFirstAiActionCandidateByAbility(s, id);
         goto kc;
     kb:
         ent = Battle_GetAiActionCandidateByIndex(s, k);
@@ -94,7 +94,7 @@ s32 func_020c59e4(S *s, u32 id, s32 flag, s32 x)
             c = func_020c5758(s, base, 0x200, ent->f10, id, ux & 0xff, uy & 0xff);
             func_020c5850(s, buf, ent->f10, id, base, c);
         }
-        k = func_020c968c(s, k, id);
+        k = Battle_FindNextAiActionCandidateByAbility(s, k, id);
     kc:
         if (k >= 0) goto kb;
     }

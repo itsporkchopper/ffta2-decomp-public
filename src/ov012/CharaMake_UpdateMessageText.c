@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern u8 *UiElement_FindById(u8 *, s32);
-extern void func_020b0458(u8 *, s32);
+extern void UiText_SetPaletteIndex(u8 *, s32);
 extern u32 Msg_GetString(u32, s32, s32);
 extern u32 Text_GetNextSegment(u32);
 extern void UiText_SetString(u8 *, u32, s32);
@@ -17,9 +17,9 @@ void CharaMake_UpdateMessageText(u8 *self) {
     *(u32 *)(firstSegmentElement + 8) &= ~0x400000;
     secondSegmentElement = UiElement_FindById(messageWindow + 0x24, 0xe);
     *(u32 *)(secondSegmentElement + 8) &= ~0x400000;
-    func_020b0458(singleTextElement, 8);
-    func_020b0458(firstSegmentElement, 8);
-    func_020b0458(secondSegmentElement, 8);
+    UiText_SetPaletteIndex(singleTextElement, 8);
+    UiText_SetPaletteIndex(firstSegmentElement, 8);
+    UiText_SetPaletteIndex(secondSegmentElement, 8);
     secondSegment = 0;
     if (((u16 *)(self + 0x1c))[self[0x27]] == 0xffff) return;
     messageText = Msg_GetString(((u16 *)(self + 0x1c))[self[0x27]], 0, 0);

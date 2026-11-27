@@ -5,14 +5,14 @@ extern D34 data_0212f034;
 extern const V3 gScene3DProjectionLookAtTarget;
 extern const V3 gScene3DProjectionLookAtUp;
 extern s32 Scene_GetCurrentId(void);
-extern void func_ov000_01ffd158(s32 a, s32 b, u32 c, void *d);
+extern void Graphics_SetProjectionOffsetViewMatrix(s32 a, s32 b, u32 c, void *d);
 extern s32 DualScreen3D_IsEnabled(void);
 extern s32 DualScreen3D_GetSwapParity(void);
 extern s32 Graphics_GetProjectionMatrixStorage(void);
 extern void G3i_OrthoW_(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i);
 extern void G3i_LookAt_(void *a, void *b, void *c, s32 d, void *e);
 extern void DualScreen3D_DrawRenderStateQuad(void);
-extern void func_ov000_01ffb3ec(void *p);
+extern void Graphics_StoreNormalizedViewColumns(void *p);
 extern void Efx_DrawSceneInstances(void);
 extern void ObjBounds_Reset(void);
 void Scene3D_SetupProjection(void) {
@@ -25,7 +25,7 @@ void Scene3D_SetupProjection(void) {
     switch (Scene_GetCurrentId()) {
     case 2:
     case 3:
-        func_ov000_01ffd158(data_0212f034.a, data_0212f034.b, data_0212f034.h, big);
+        Graphics_SetProjectionOffsetViewMatrix(data_0212f034.a, data_0212f034.b, data_0212f034.h, big);
         if (DualScreen3D_IsEnabled() != 0) {
             if (DualScreen3D_GetSwapParity() != 0) {
                 G3i_OrthoW_(0xc00, -0xc00, 0x1000, -0x1000, 0, 0x80000, 0x1000, 1, Graphics_GetProjectionMatrixStorage());
@@ -57,7 +57,7 @@ void Scene3D_SetupProjection(void) {
     default:
         break;
     }
-    func_ov000_01ffb3ec(big);
+    Graphics_StoreNormalizedViewColumns(big);
     Efx_DrawSceneInstances();
     *(vu32 *)0x4000448 = 1;
     ObjBounds_Reset();

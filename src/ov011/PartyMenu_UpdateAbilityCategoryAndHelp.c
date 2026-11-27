@@ -35,7 +35,7 @@ typedef struct {
 extern void ItemInfo_SetAbilityCategory(u16);
 extern void UiTextPanel_SetNormalBrightnessById(s32, s32);
 extern s32 HelpWindow_IsClosed(void);
-extern s32 func_ov011_0213dcd8(void *, u16, s32, s32, s32);
+extern s32 PartyMenu_ProcessHelpWindowRequest(void *, u16, s32, s32, s32);
 
 s32 PartyMenu_UpdateAbilityCategoryAndHelp(PartyMenuAbilityCategoryWindowAccess *self, u32 *msg) {
     s32 rowIndex;
@@ -69,5 +69,5 @@ s32 PartyMenu_UpdateAbilityCategoryAndHelp(PartyMenuAbilityCategoryWindowAccess 
             helpRequestGate = 1;
         }
     }
-    return func_ov011_0213dcd8(self->context, abilityCategory, 0, helpRequestGate, 0);
+    return PartyMenu_ProcessHelpWindowRequest(self->context, abilityCategory, 0, helpRequestGate, 0);
 }

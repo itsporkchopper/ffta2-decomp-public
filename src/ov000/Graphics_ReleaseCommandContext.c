@@ -15,7 +15,7 @@ typedef struct {
 } Ctx;
 extern Ctx *gGraphicsCommandContext;
 extern void Mem_FreeThunk(void *);
-extern void func_02041884(void);
+extern void Oam_ReleaseEffectStagingThunk(void);
 
 void Graphics_ReleaseCommandContext(void) {
     if (gGraphicsCommandContext != NULL) {
@@ -30,5 +30,5 @@ void Graphics_ReleaseCommandContext(void) {
         }
         Mem_FreeThunk(gGraphicsCommandContext);
     }
-    func_02041884();
+    Oam_ReleaseEffectStagingThunk();
 }

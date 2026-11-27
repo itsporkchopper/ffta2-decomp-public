@@ -5,8 +5,8 @@ typedef struct { s32 a; s32 b; } E;
 extern void FileEntry_PollFourLoadRecords(E *);
 extern s32 FileEntry_HasFreeSlot(void);
 extern s32 FileEntry_OpenPacked(s32, s32, s32, s32);
-extern s32 func_02020060(s32);
-extern void func_02020068(s32, s32);
+extern s32 FileEntry_GetPackedReadScratchSize(s32);
+extern void FileEntry_SetPackedReadScratchBuffer(s32, s32);
 extern s32 FileEntry_GetSize(s32);
 extern s32 Mem_AllocFromHeap(s32, s32, s32, s32);
 extern void FileEntry_StartRead(s32, s32, s32);
@@ -31,10 +31,10 @@ found:
     if (i == 4) return 0;
     p->b = 0;
     p->a = FileEntry_OpenPacked(x, y, z, 1);
-    w = func_02020060(x);
+    w = FileEntry_GetPackedReadScratchSize(x);
     if (w != 0) {
         p->b = Mem_AllocFromHeap(6, w >= 0 ? w : -w, 5, 1);
-        func_02020068(p->a, p->b);
+        FileEntry_SetPackedReadScratchBuffer(p->a, p->b);
     }
     y = FileEntry_GetSize(p->a);
     switch (kind) {

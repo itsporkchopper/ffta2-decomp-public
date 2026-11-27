@@ -36,7 +36,7 @@ extern s32 EventScript_IsQueueActive(void);
 extern void Sound_UnloadCommonBanks(s32);
 extern void Sound_RequestCommonBanks(s32);
 extern s32 Sound_FinishCommonBankLoads(s32);
-extern void func_020da8f4(void);
+extern void Setup_FinishInitialEventSequence(void);
 
 void Setup_SequenceStep(O *o) {
     switch (o->state) {
@@ -98,7 +98,7 @@ void Setup_SequenceStep(O *o) {
         if (Sound_FinishCommonBankLoads(5) == 0) break;
         if (FileEntry_AreAllDone() == 0) break;
         FileEntry_SetReadChunkSize(0x800);
-        func_020da8f4();
+        Setup_FinishInitialEventSequence();
         o->state = 8;
         break;
     }

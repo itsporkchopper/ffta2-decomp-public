@@ -3,7 +3,7 @@ typedef struct { u8 a; u8 b; u8 pad[2]; s32 v; } E;
 typedef struct { u8 a, b; } Pr;
 extern void *__alloca(u32 n);
 extern s32 Rand_NextU32(s32 a);
-extern s32 func_020459ec(E *a, E *b);
+extern s32 Dir_CompareShuffleKeys(E *a, E *b);
 extern void Array_SortRecordsWithWorkspace(void *buf, void *base, s32 size, s32 n, s32 (*cmp)(E *, E *));
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
@@ -20,7 +20,7 @@ b1:
     i++;
 c1:
     if (i < n) goto b1;
-    Array_SortRecordsWithWorkspace(work, tmp, 8, n, func_020459ec);
+    Array_SortRecordsWithWorkspace(work, tmp, 8, n, Dir_CompareShuffleKeys);
     i = 0;
     goto c2;
 b2:

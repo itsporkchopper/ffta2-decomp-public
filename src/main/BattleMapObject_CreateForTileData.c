@@ -2,14 +2,14 @@
 typedef struct { u32 a : 4; u32 b : 4; u32 c : 4; u32 d : 4; u32 e : 1; u32 f : 1; u32 g : 1; u32 h : 3; } W;
 typedef struct { u32 f0, f4, f8, fc, f10; } E;
 typedef struct { u8 p[0x1e0]; void *f1e0; } O;
-extern E *func_020fa794(void *);
+extern E *BattleMapObject_FindUnusedEntrySlot(void *);
 extern void MI_CpuFill8(void *, u32, u32);
 extern u32 func_020fad24(u32);
 extern void BattleMapObject_SetAuxPlaybackEnabled(E *, u32, u32);
 extern void *List_Prepend(void *, E *);
 E *BattleMapObject_CreateForTileData(O *o, u32 k)
 {
-    E *e = func_020fa794(o);
+    E *e = BattleMapObject_FindUnusedEntrySlot(o);
     if (e == 0) return 0;
     MI_CpuFill8(e, 0, 0x14);
     e->fc = k;

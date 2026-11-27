@@ -2,14 +2,14 @@
 #pragma opt_strength_reduction off
 #include "types.h"
 typedef struct { u8 p0[0x10]; u8 *f10; u8 *f14; u32 *f18; u16 f1c; u8 f1e; u8 f1f; u32 f20; } O;
-extern void func_02033e90();
+extern void Efx_ReleaseSpriteResourcePayload();
 extern void MI_CpuCopy8();
 extern u8 *Mem_AllocByCategory();
 extern u32 func_02036aac();
 u8 *Efx_ReadSpriteResourcePayload(O *o, u8 *in) {
     u8 *src;
     s32 i, n, j;
-    func_02033e90(o);
+    Efx_ReleaseSpriteResourcePayload(o);
     MI_CpuCopy8(in, &o->f1c, 2);
     o->f1e = ((s8 *)in)[2];
     o->f1f = ((s8 *)in)[3];

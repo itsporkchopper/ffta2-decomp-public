@@ -14,7 +14,7 @@ extern void MI_CpuFill8(void *, u32, u32);
 extern void MI_CpuCopy8(void *, void *, u32);
 extern s32 Unit_GetProperty(void *, s32);
 extern s32 Unit_HasLearnedAbility(void *, s32);
-extern u16 func_ov011_0214107c(void *, u16 *, s32, s32, s32);
+extern u16 PartyMenu_SelectRankedEquipmentCandidate(void *, u16 *, s32, s32, s32);
 
 #pragma opt_lifetimes off
 s32 PartyMenu_BuildEquipmentSet(PartyMenuEquipmentContextAccess *self, u16 *outEquipment) {
@@ -32,11 +32,11 @@ s32 PartyMenu_BuildEquipmentSet(PartyMenuEquipmentContextAccess *self, u16 *outE
     if (savedEquipmentAbilityId != 0) {
         if (Unit_HasLearnedAbility(unit, savedEquipmentAbilityId) == 0) unit->equipmentAbilityId = 0;
     }
-    equipmentItems[0] = func_ov011_0214107c(unit, equipmentItems, 0, 2, 0);
-    if (equipmentItems[0] != 0) equipmentItems[1] = func_ov011_0214107c(unit, equipmentItems, 0, 2, 1);
-    if (equipmentItems[1] == 0) equipmentItems[1] = func_ov011_0214107c(unit, equipmentItems, 5, 5, 1);
-    equipmentItems[2] = func_ov011_0214107c(unit, equipmentItems, 3, 3, 2);
-    equipmentItems[3] = func_ov011_0214107c(unit, equipmentItems, 4, 4, 3);
+    equipmentItems[0] = PartyMenu_SelectRankedEquipmentCandidate(unit, equipmentItems, 0, 2, 0);
+    if (equipmentItems[0] != 0) equipmentItems[1] = PartyMenu_SelectRankedEquipmentCandidate(unit, equipmentItems, 0, 2, 1);
+    if (equipmentItems[1] == 0) equipmentItems[1] = PartyMenu_SelectRankedEquipmentCandidate(unit, equipmentItems, 5, 5, 1);
+    equipmentItems[2] = PartyMenu_SelectRankedEquipmentCandidate(unit, equipmentItems, 3, 3, 2);
+    equipmentItems[3] = PartyMenu_SelectRankedEquipmentCandidate(unit, equipmentItems, 4, 4, 3);
     k = 0; i = k;
     goto c1;
 b1:

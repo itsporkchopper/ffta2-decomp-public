@@ -21,7 +21,7 @@ extern u32 ScriptVm_GetContextSizeForProgram(u32, u32);
 extern u8 *Mem_AllocHeap5(u32);
 extern void ScriptVm_BindProgram(void *, u32, u32, void *);
 extern Task *Task_Create(u32, void *, u32, u32);
-extern void func_02082afc(void);
+extern void BattleScript_RunActionProgramTask(void);
 extern void BattleScript_DispatchNative(void);
 extern void ScriptVm_PrepareEntryCall(void *, const void *, u32, u32, s32);
 extern void Task_Pause(T *);
@@ -80,7 +80,7 @@ void func_02082b24(u8 *self, T *r9, u32 r8, u32 d, u32 e)
     buf = Mem_AllocHeap5(sz);
     MI_CpuFill8(buf, 0, sz);
     ScriptVm_BindProgram(buf, r7, 0x800, BattleScript_DispatchNative);
-    task = Task_Create(5, func_02082afc, 0x1000, 0xa9);
+    task = Task_Create(5, BattleScript_RunActionProgramTask, 0x1000, 0xa9);
     task->f8 = &st;
     st.f4 = (u32)&w;
     w.f0 = (u32)task;

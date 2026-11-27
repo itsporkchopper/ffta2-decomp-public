@@ -1,15 +1,15 @@
 #include "types.h"
 
-extern void func_020bcdbc(u8);
-extern void func_02023118(u8);
+extern void EfxAux_ClearSavedPlaybackRecordByKey(u8);
+extern void EfxAux_RemoveTilePositionedPlaybackNodeByKey(u8);
 
 void EfxAux_ReleaseSavedPlaybackNodes(s32 a)
 {
     s32 i = 0;
     goto cond;
 body:
-    if (a == 0) func_020bcdbc(i);
-    func_02023118(i);
+    if (a == 0) EfxAux_ClearSavedPlaybackRecordByKey(i);
+    EfxAux_RemoveTilePositionedPlaybackNodeByKey(i);
     i++;
 cond:
     if (i < 10) goto body;

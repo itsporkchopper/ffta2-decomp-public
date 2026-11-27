@@ -24,7 +24,7 @@ extern s32 Curve_EvaluateChannel(u8 *a, s32 b);
 extern void Curve_EvaluateVector(V4 *o, u8 *a, s32 b);
 extern void Vec3_MultiplyIntegerInPlace(V4 *a, s32 b);
 extern void Vec3_AddTo(V4 *a, V4 *b);
-extern s32 func_ov000_01fff668(u8 *a, s32 b);
+extern s32 Curve_EvaluateColorChannels(u8 *a, s32 b);
 extern void EfxNode_EvaluateEmissionState(O *o, s32 a, S *s);
 extern void EfxNode_ApplySourceElementState(O *o, S *s);
 extern void EfxElement_InitializeByKind(Nd *n, O *o, s32 t);
@@ -92,7 +92,7 @@ void EfxNode_EmitElement(O *node, s32 emissionInput, S *sourceElement)
     }
     Curve_EvaluateVector(&a04, nodeResource->p1a8, wholeEmissionInput);
     node->vcc = a04;
-    rr = func_ov000_01fff668(nodeResource->p1dc, wholeEmissionInput);
+    rr = Curve_EvaluateColorChannels(nodeResource->p1dc, wholeEmissionInput);
     a0 = rr;
     node->fdc = rr;
     if (sourceElement != 0) EfxNode_ApplySourceElementState(node, sourceElement);

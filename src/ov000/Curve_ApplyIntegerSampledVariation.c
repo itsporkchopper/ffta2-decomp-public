@@ -1,0 +1,42 @@
+#include "types.h"
+typedef struct {
+    u8 pad[0xe];
+    u16 lo : 4;
+    u16 mode : 4;
+    u16 rest : 8;
+} Obj;
+extern s32 func_ov000_01ffe35c(s32);
+
+s32 Curve_ApplyIntegerSampledVariation(Obj *o, s32 base, s32 limit, s32 k)
+{
+    s32 d;
+    if (limit != 0) {
+        switch (o->mode) {
+        case 0:
+            return base;
+        case 1:
+            return base + k;
+        case 2:
+            return base - k;
+        case 3:
+            return base + k * 2 - limit;
+        case 4:
+            return base * (k + 1);
+        case 5:
+        L5:
+            d = limit - base;
+            if (d == 0) {
+                return base;
+            }
+            return base + func_ov000_01ffe35c(d);
+        }
+    } else {
+        switch (o->mode) {
+        case 4:
+            return base;
+        case 5:
+            goto L5;
+        }
+    }
+    return base;
+}

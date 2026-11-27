@@ -4,7 +4,7 @@ typedef struct N { struct N *next; u8 p0[0xc]; u32 f10; u32 f14; u8 p1[4]; u8 ty
 extern void Obj_RunDismissibleMessagePrompt(u32 a, u32 b, O *o);
 extern void Text_SetPrimaryArgument(u32 a);
 extern void UiWindow_CreateUnitSummary(u32 a, u32 b);
-extern s32 func_020e0ff4(void);
+extern s32 UiWindow_IsUnitSummaryAbsent(void);
 extern u32 Unit_GetBattleSlotProperty(u32 a, u32 b);
 extern void Map_ProjectTileSurfacePositionUnadjustedDepth(s16 *a, s16 *b, s16 *c, u32 d, u32 e);
 extern void Battle_StartFourPointCameraMove(s32 a, s32 b, u32 c);
@@ -36,7 +36,7 @@ body:
         i = 1;
         goto c2;
     l2: o->f(i);
-    c2: if (func_020e0ff4() == 0) goto l2;
+    c2: if (UiWindow_IsUnitSummaryAbsent() == 0) goto l2;
         break;
     }
     case 3: {
@@ -46,7 +46,7 @@ body:
         i = 1;
         goto c3;
     l3: o->f(i);
-    c3: if (func_020e0ff4() == 0) goto l3;
+    c3: if (UiWindow_IsUnitSummaryAbsent() == 0) goto l3;
         break;
     }
     case 5:

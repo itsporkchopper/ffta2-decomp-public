@@ -15,7 +15,7 @@ extern void func_020c9f0c(u8 *s);
 extern u8 *func_020c9ef4(u8 *s);
 extern void List_RemoveAllAndUpdateHead(u8 *s);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern s32 func_020c9e0c(u32 a, u8 *b, s32 c, s32 d, s32 e, u16 *f);
+extern s32 Battle_BuildUnitAiAbilityEvaluationRecords(u32 a, u8 *b, s32 c, s32 d, s32 e, u16 *f);
 extern u32 Unit_GetBattleSlotProperty(u32 id, u32 k);
 extern s32 Battle_BuildFilteredAiAbilityList(u8 *s, s32 a);
 extern s32 Unit_TestFlag(u32 a, s32 b);
@@ -99,7 +99,7 @@ b4:
     r8 = &rec[i];
     List_RemoveAllAndUpdateHead(func_020c9ef4(self));
     MI_CpuFill8(func_020ca0dc((u32)self), 0, 0x6c08);
-    *(u16 *)(func_020c9ef4(self) + 6) = func_020c9e0c(tab[i].f0, func_020c9ef4(self) + 8, 0x20, 1, 0, &hh);
+    *(u16 *)(func_020c9ef4(self) + 6) = Battle_BuildUnitAiAbilityEvaluationRecords(tab[i].f0, func_020c9ef4(self) + 8, 0x20, 1, 0, &hh);
     *(u32 *)self = tab[i].f0;
     self[4] = Unit_GetBattleSlotProperty(tab[i].f0, 0x2e);
     self[5] = Unit_GetBattleSlotProperty(tab[i].f0, 0x2f);

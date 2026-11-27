@@ -13,7 +13,7 @@ extern u32 data_02131100;
 extern s32 UiTextPanel_GetStateById(s32 a);
 extern s32 HelpWindow_IsClosed(void);
 extern s32 HelpWindow_IsReady(void);
-extern u16 func_020bf400(void *s);
+extern u16 BattleMenu_GetSelectedChoiceHelpMessageId(void *s);
 extern void UiTextPanel_SetNormalBrightnessById(s32 a, s32 b);
 extern void UiWindow_SetCurrentTextRequestEnabled(u32 a);
 extern void Sound_PlayMenuEffect(s32 a);
@@ -32,7 +32,7 @@ s32 BattleMenu_ToggleOrUpdateHelpWindow(u8 *s, s32 n)
     }
     if (HelpWindow_IsClosed() != 0) {
         if (n == 0) {
-            v = func_020bf400(s);
+            v = BattleMenu_GetSelectedChoiceHelpMessageId(s);
             if (v == 0xffff) {
                 UiTextPanel_SetNormalBrightnessById(0x10, 0);
                 UiWindow_SetCurrentTextRequestEnabled(data_02131100);
@@ -56,7 +56,7 @@ s32 BattleMenu_ToggleOrUpdateHelpWindow(u8 *s, s32 n)
             HelpWindow_RequestClose();
             return 6;
         }
-        v = func_020bf400(s);
+        v = BattleMenu_GetSelectedChoiceHelpMessageId(s);
         if (*(u16 *)(s + 0x7d8) != v && v != 0xffff) {
             MI_CpuFill8(&p, 0, 6);
             p.b = 0xff;

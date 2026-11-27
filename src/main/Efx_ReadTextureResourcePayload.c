@@ -18,7 +18,7 @@ typedef struct {
 } G;
 
 extern G *gEfxCurrentResourceGroup;
-extern void func_02036d10(N *);
+extern void Efx_ReleaseTextureResourcePayload(N *);
 extern void MI_CpuCopy8(void *, void *, u32);
 extern u32 Mem_AllocByCategory(u32, u32);
 extern u32 Mem_GetLargestAllocatableSize(u32);
@@ -30,7 +30,7 @@ u8 *Efx_ReadTextureResourcePayload(N *n, s8 *p0) {
     s8 *p;
     u32 sz;
     s32 t;
-    func_02036d10(n);
+    Efx_ReleaseTextureResourcePayload(n);
     t = *p0;
     p = p0 + 1;
     n->a0 = t;

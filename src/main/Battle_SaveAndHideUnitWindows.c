@@ -9,7 +9,7 @@ extern void func_02047808(u8 *, s32);
 extern s32 func_0204782c(s32);
 extern void Battle_SetUnitWindowSelection(s32, s32, s32, s32);
 extern void func_0206d6d8(void);
-extern s32 func_02047b10(void);
+extern s32 Battle_AreUnitTextPanelsInactive(void);
 void Battle_SaveAndHideUnitWindows(Vt *vt, u8 *b, u8 *c, u8 *d, s32 *s0, s32 *s1)
 {
     UiTextPanel_HideGroup(0);
@@ -33,7 +33,7 @@ c1:
 b2:
     vt->f(1);
 c2:
-    if (func_02047b10() == 0) goto b2;
+    if (Battle_AreUnitTextPanelsInactive() == 0) goto b2;
     goto c3;
 b3:
     vt->f(1);

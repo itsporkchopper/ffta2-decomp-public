@@ -40,7 +40,7 @@ extern void func_0208bcf4(void *, u32);
 extern s32 Scene3D_InitializeEnvironmentContext(void *, u32, void *);
 extern s32 Scene3D_IsEnvironmentReadyToActivate(void);
 extern void func_0208bef0(void *, void *);
-extern void func_0208b22c(void *);
+extern void Map_FindInitialCursorTile(void *);
 extern void Scene3D_ActivateEnvironmentIfReady(void);
 
 static inline void fr(void *p) { if (p) Mem_Free(p); }
@@ -223,7 +223,7 @@ s32 Map_StepResourceLoadState(void)
         break;
     case 15:
         func_0208bef0((u8 *)gMapControl.p + 0x10, gMapControl.p->ff4);
-        func_0208b22c((u8 *)gMapControl.p + 7);
+        Map_FindInitialCursorTile((u8 *)gMapControl.p + 7);
         if (gMapControl.p->fl.b5 != 0) Scene3D_ActivateEnvironmentIfReady();
         r4 = 1;
         gMapControl.p->f0 = 0x10;

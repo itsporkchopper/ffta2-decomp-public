@@ -9,7 +9,7 @@ extern s32 EventScript_GetSelectedMapId(void);
 extern void Map_RequestLoad(s32 a, T *t);
 extern void EventScript_FreeStateBuffer(void);
 extern void EventScript_AllocateStateBuffer(void);
-extern s32 func_0209182c(void);
+extern s32 EventScript_GetStateBuffer(void);
 extern void EfxMapController_InitializeLoad(s32 a, s32 b);
 
 void EventScript_RequestSelectedMapAndEfxLoad(void)
@@ -28,5 +28,5 @@ void EventScript_RequestSelectedMapAndEfxLoad(void)
     }
     EventScript_FreeStateBuffer();
     EventScript_AllocateStateBuffer();
-    EfxMapController_InitializeLoad(s->b1, func_0209182c());
+    EfxMapController_InitializeLoad(s->b1, EventScript_GetStateBuffer());
 }

@@ -65,7 +65,7 @@ extern PartyMenuUnitTypeChoiceMetadataAccess *func_020cb494(s32);
 extern s32 UnitData_GetProperty(s32, s32, s32);
 extern void *Msg_GetString(u16, s32, s32);
 extern s32 Unit_SummarizeAbilityGroupLearning(PartyMenuUnitTypeAccess *, u8, void *);
-extern s32 func_ov011_0213bc9c(PartyMenuUnitTypeAccess *);
+extern s32 PartyMenu_MeetsCurrentUnitTypeLearningRequirements(PartyMenuUnitTypeAccess *);
 extern s32 SaveData_GetFlag(void);
 extern s32 func_020ef63c(s32, s32, s32, s32, void *, s32, s32);
 extern s32 Unit_CalculateDerivedProperty(PartyMenuUnitTypeAccess *, s32, s32);
@@ -158,7 +158,7 @@ s32 PartyMenu_BuildUnitTypeRows(PartyMenuUnitTypeWindowAccess *self) {
             }
         }
         if (row->f9) {
-            row->f12 = func_ov011_0213bc9c(unit);
+            row->f12 = PartyMenu_MeetsCurrentUnitTypeLearningRequirements(unit);
             row->f13 = func_020ef63c(b, choiceMetadata->unitTypeId, p14, p10, equipmentBytes, 0, -1) != 0;
         }
         if (!row->f14) {

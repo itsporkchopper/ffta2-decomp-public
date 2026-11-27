@@ -47,7 +47,7 @@ typedef struct { u8 *a; u16 b; } T;
 
 extern u16 BattleVisual_GetEffectiveAbilityId(S *s);
 extern u16 func_0207c0d0(S *s);
-extern R *func_020cb14c(u32 id);
+extern R *SystemData_GetAbilityVisualEntry(u32 id);
 extern void AbilityEntry_GetData(u32 id);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u8 *UnitActor_FindByUnit(void *g, u32 h);
@@ -111,7 +111,7 @@ u32 BattleVisual_PrepareAndPlayActionAnimations(G *a0, S *s, O *o)
     l.flag = 0;
     id = BattleVisual_GetEffectiveAbilityId(s);
     if (s->h2c & 0x10) id = s->h36;
-    r = func_020cb14c(id);
+    r = SystemData_GetAbilityVisualEntry(id);
     MI_CpuFill8(o, 0, 0xa0);
     *(u32 *)o->fc = 0;
     t = 0;

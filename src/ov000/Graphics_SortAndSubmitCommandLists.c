@@ -14,7 +14,7 @@ typedef struct {
     u32 nb;
 } Ctx;
 extern Ctx *gGraphicsCommandContext;
-extern void func_ov000_01ffad40(void);
+extern void Graphics_SortCommandLists(void);
 extern void DC_FlushRange(u32, u32);
 extern void MI_SendGXCommand(s32, u32, u32);
 
@@ -32,7 +32,7 @@ void Graphics_SortAndSubmitCommandLists(void)
     g[5] = z;
     g[0] = 2;
     g[5] = z;
-    func_ov000_01ffad40();
+    Graphics_SortCommandLists();
     i = 0;
     goto c1;
 b1:

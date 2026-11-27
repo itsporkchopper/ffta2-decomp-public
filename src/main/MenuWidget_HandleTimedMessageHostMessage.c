@@ -49,7 +49,7 @@ extern void *UiWindow_CreateLoadedMessageRequest(void *);
 extern void UiObj_SetRect(O *, s32, s32, s32, s32);
 extern void UiObj_ShowTree(O *);
 extern void UiWindow_OpenRequest(void *);
-extern s32 func_020e5490(void *);
+extern s32 UiWindow_IsRequestReadyToAdvance(void *);
 extern s32 UiWindow_IsRequestComplete(void *);
 extern void UiObj_HideTree(O *);
 extern u32 Pad_GetPressed(void);
@@ -100,7 +100,7 @@ s32 MenuWidget_HandleTimedMessageHostMessage(O *o, Msg *m)
         break;
     case 8:
         if (!o->f80_0) {
-            if (func_020e5490(o->f9c) != 0) o->f80_0 = 1;
+            if (UiWindow_IsRequestReadyToAdvance(o->f9c) != 0) o->f80_0 = 1;
         }
         if (o->f80_3) break;
         if (o->f80_1) {

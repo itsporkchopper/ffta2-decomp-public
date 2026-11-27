@@ -1,10 +1,10 @@
 #include "types.h"
 
-extern void func_0208a5e4(void);
+extern void Graphics_UpdateFadesAndPaletteTransformsThunk(void);
 extern void SaveData_UpdatePlayTime(void);
 
 void func_0201f1e4(void)
 {
-    func_0208a5e4();
+    Graphics_UpdateFadesAndPaletteTransformsThunk();
     SaveData_UpdatePlayTime();
 }

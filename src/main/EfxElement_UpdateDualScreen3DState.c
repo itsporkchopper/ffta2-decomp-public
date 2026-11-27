@@ -9,9 +9,9 @@ extern void Vec3_AddTo(void *, void *);
 extern void Vec3_MultiplyComponentsFx32InPlace(void *, void *);
 extern void Mtx_SetCurrent(void);
 extern void Mtx_TransformPoint(void *, void *);
-extern u32 func_ov000_01fff668(void *, s32);
+extern u32 Curve_EvaluateColorChannels(void *, s32);
 extern void Color_MultiplyRgbaBytes(void *, void *, void *);
-extern s32 func_ov000_01ffed38(void *, s32);
+extern s32 Curve_EvaluateLinearIntegerChannel(void *, s32);
 extern void G3X_SetClearColor(u32, s32, s32, s32, s32);
 extern void DualScreen3D_SetTransform(V12, V12, V12);
 extern void DualScreen3D_SetSortDepthOffset(s32);
@@ -45,17 +45,17 @@ void EfxElement_UpdateDualScreen3DState(u8 *s)
     d = Curve_EvaluateVector(c + 0xc8, *(s32 *)(s + 0x28));
     *(V16 *)(s + 0x100) = d;
     if (((T *)c)->f49_2) Vec3_MultiplyComponentsFx32InPlace(s + 0x100, s + 0xe0);
-    r1 = func_ov000_01fff668(c + 0x50, *(s32 *)(s + 0x28));
+    r1 = Curve_EvaluateColorChannels(c + 0x50, *(s32 *)(s + 0x28));
     *(u32 *)(s + 0x1d4) = r1;
     d18 = r1;
     if (*(u32 *)(s + 0x1d0) != 0x10101010) {
         Color_MultiplyRgbaBytes(s + 0x1d4, s + 0x1d4, s + 0x1d0);
     }
-    *(s32 *)(s + 0x208) = func_ov000_01ffed38(c + 0xfc, *(s32 *)(s + 0x28));
-    *(s32 *)(s + 0x20c) = func_ov000_01ffed38(c + 0x140, *(s32 *)(s + 0x28));
-    *(s32 *)(s + 0x210) = func_ov000_01ffed38(c + 0x150, *(s32 *)(s + 0x28));
+    *(s32 *)(s + 0x208) = Curve_EvaluateLinearIntegerChannel(c + 0xfc, *(s32 *)(s + 0x28));
+    *(s32 *)(s + 0x20c) = Curve_EvaluateLinearIntegerChannel(c + 0x140, *(s32 *)(s + 0x28));
+    *(s32 *)(s + 0x210) = Curve_EvaluateLinearIntegerChannel(c + 0x150, *(s32 *)(s + 0x28));
     if (!((F1 *)(c + 0x1a4))->b0) {
-        r2 = func_ov000_01fff668(c + 0x160, *(s32 *)(s + 0x28));
+        r2 = Curve_EvaluateColorChannels(c + 0x160, *(s32 *)(s + 0x28));
         w1c = r2;
         d14 = r2;
         G3X_SetClearColor((u16)(((u8 *)&w1c)[0] | (((u8 *)&w1c)[1] << 5) | (((u8 *)&w1c)[2] << 10)), 0x1f, 0x7fff, 0x3f, 0);

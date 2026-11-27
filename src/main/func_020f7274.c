@@ -37,13 +37,13 @@ extern char abs_0000b00a[];
 extern char abs_0000b05f[];
 extern char abs_0000aff1[];
 extern void MI_CpuFill8(void *, u32, u32);
-extern void *func_020f6b74(s32, void *);
+extern void *MenuWidget_CreateTimedMessageHost(s32, void *);
 extern void func_020f7164(O *);
 extern void MenuWidget_SetNestedListHitTestEnabled(void *, s32);
 extern void *MenuWidget_CreateMessageRequestHost(u32);
-extern void *func_020f7054(u32, void *, void *);
+extern void *MenuWidget_CreatePackedChoiceHost(u32, void *, void *);
 extern s32 MenuWidget_GetPackedChoiceCodeByType(void *, u32);
-extern void func_020f677c(void *);
+extern void MenuWidget_RequestMessageHostClose(void *);
 extern void MenuWidget_Dismiss(void *);
 extern void *MenuWidget_CreateListSelectionHost(u32, void *, u32);
 extern void MenuWidget_CloseTree(void *);
@@ -71,7 +71,7 @@ s32 func_020f7274(O *o, u32 st)
     case 2:
         MI_CpuFill8(&sa, 0, 8);
         sa.fl1 = 1;
-        o->fc8 = func_020f6b74(0, &sa);
+        o->fc8 = MenuWidget_CreateTimedMessageHost(0, &sa);
         func_020f7164(o);
         break;
     case 19: {
@@ -89,7 +89,7 @@ s32 func_020f7274(O *o, u32 st)
         break;
     }
     case 3:
-        o->fcc = func_020f7054(data_02131b7c[0].p->b0, o->b88 - 0, o->fc8);
+        o->fcc = MenuWidget_CreatePackedChoiceHost(data_02131b7c[0].p->b0, o->b88 - 0, o->fc8);
         break;
     case 4: {
         s32 r;
@@ -99,15 +99,15 @@ s32 func_020f7274(O *o, u32 st)
         sb.fl0 = 1;
         sb.fl1 = 1;
         sb.a = r;
-        o->fc8 = func_020f6b74(2, &sb);
+        o->fc8 = MenuWidget_CreateTimedMessageHost(2, &sb);
         break;
     }
     case 5:
-        o->fcc = func_020f7054(data_02131b7c[0].p->b0, o->b88, o->fc8);
+        o->fcc = MenuWidget_CreatePackedChoiceHost(data_02131b7c[0].p->b0, o->b88, o->fc8);
         break;
     case 7:
-        func_020f677c(o->fcc);
-        func_020f677c(o->fc8);
+        MenuWidget_RequestMessageHostClose(o->fcc);
+        MenuWidget_RequestMessageHostClose(o->fc8);
         break;
     case 8:
         if (o->fd0 != 0) MenuWidget_Dismiss(o->fd0);
@@ -165,20 +165,20 @@ s32 func_020f7274(O *o, u32 st)
             o->b7e = 2;
             r5 = 0x12;
         }
-        o->fc8 = func_020f6b74(r5, 0);
+        o->fc8 = MenuWidget_CreateTimedMessageHost(r5, 0);
         break;
     }
     case 18:
-        func_020f677c(o->fc8);
+        MenuWidget_RequestMessageHostClose(o->fc8);
         break;
     case 21:
-        func_020f677c(o->fcc);
+        MenuWidget_RequestMessageHostClose(o->fcc);
         UiWindow_RequestDefaultNumericWindowClose();
         MenuWidget_SetTimedMessageHostMessageId(o->fc8, (u32)abs_0000aff1);
         MenuWidget_SetTimedMessageHostPreset(o->fc8, 1);
         break;
     case 22:
-        func_020f677c(o->fc8);
+        MenuWidget_RequestMessageHostClose(o->fc8);
         Sound_PlayMenuEffect(5);
         break;
     case 24:

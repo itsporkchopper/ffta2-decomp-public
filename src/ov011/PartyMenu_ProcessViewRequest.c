@@ -27,7 +27,7 @@ extern void func_020a0798(s32);
 extern void MapCursor_SetSuspended(s32);
 extern s32 func_0208ac10(void);
 extern void Sound_PlayMenuEffect(s32);
-extern s32 func_ov011_0213dcd8(PartyMenuViewContextAccess *, s32, s32, s32, s32);
+extern s32 PartyMenu_ProcessHelpWindowRequest(PartyMenuViewContextAccess *, s32, s32, s32, s32);
 extern s32 Obj_GetStateById(s32);
 extern void Obj_RequestOpenById(s32);
 extern void Obj_SetCurrentById(s32);
@@ -58,7 +58,7 @@ s32 PartyMenu_ProcessViewRequest(PartyMenuViewContextAccess *self) {
             self->requestedViewCode = 0x14;
             return 0xf;
         }
-        func_ov011_0213dcd8(self, 1, 0, 1, 1);
+        PartyMenu_ProcessHelpWindowRequest(self, 1, 0, 1, 1);
         if (self->menuObjectId != -1) {
             if (Obj_GetStateById(self->menuObjectId) == 5) {
                 Obj_RequestOpenById(self->menuObjectId);

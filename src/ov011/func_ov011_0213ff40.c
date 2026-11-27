@@ -24,7 +24,7 @@ extern void ItemIcon_StartPaletteLoad(s32);
 extern void ItemIcon_StartBankLoad(s32, s32);
 extern s32 ItemIcon_PollLoads(void);
 extern s32 ItemInfo_IsMenuTransitionIdle(void);
-extern void func_ov011_0213fc90(G *);
+extern void PartyMenu_BeginUiResourceLoads(G *);
 extern s32 UiResource_AreLoadsComplete(void);
 extern void PartyMenu_CreateChildWindows(G *);
 extern void PartyMenu_UnloadStoredMessageGroups(G *);
@@ -59,7 +59,7 @@ void func_ov011_0213ff40(Self *self) {
         }
         break;
     case 5:
-        func_ov011_0213fc90(g);
+        PartyMenu_BeginUiResourceLoads(g);
         self->st = 6;
         break;
     case 6:

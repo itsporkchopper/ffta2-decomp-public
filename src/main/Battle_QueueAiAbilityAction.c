@@ -12,7 +12,7 @@ extern s32 func_020c3980(O *o, u32 id);
 extern s32 Unit_CalculateAbilityCost(u32 u, u32 id);
 extern u8 *Battle_GetContext(void);
 extern T *func_02082a50(u8 *g);
-extern void func_02082a30(u8 *g, T *t);
+extern void Battle_AppendActionCommand(u8 *g, T *t);
 extern s32 func_020470d0(u32 id);
 extern s32 func_02045f50(u8 *p, u32 u, s32 r, u32 id, s32 a, s32 b, s32 c, s32 d, s32 e);
 extern void Dir_ShufflePositions(u8 *p, s32 v);
@@ -41,7 +41,7 @@ s32 Battle_QueueAiAbilityAction(O *o, u32 id, u32 x, u32 y)
     }
     t = func_02082a50(Battle_GetContext());
     t->b1b |= 1;
-    func_02082a30(Battle_GetContext(), t);
+    Battle_AppendActionCommand(Battle_GetContext(), t);
     t->f10 = 0x80000000;
     t->h16 = id;
     t->h14 = lo;

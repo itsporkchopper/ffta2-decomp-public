@@ -45,7 +45,7 @@ extern H data_02132400;
 extern u8 data_0211e7f4[];
 
 extern void func_02104ba0(void *);
-extern s32 func_02105064(u8, void *);
+extern s32 MenuWidget_CreateValueChoiceHost(u8, void *);
 extern void func_02104d24(s32);
 extern void MenuWidget_Dismiss(s32);
 extern s32 MenuWidget_CreateListSelectionHost(u8, void *, s32);
@@ -53,12 +53,12 @@ extern s32 ResourceLoad_GetFilePayloadByKey(s32, void *);
 extern s32 ItemSelect_CreateWindow(s32, s32);
 extern s32 MenuWidget_CreateIndexedMessageHost(u8);
 extern void MenuWidget_CloseTree(s32);
-extern void func_0210cc84(s32);
+extern void ItemSelect_RequestCloseTree(s32);
 extern void MenuWidget_RequestIndexedMessageHostClose(s32);
 extern void MI_CpuFill8(void *, s32, s32);
 extern s32 func_021050fc(S *);
 extern s32 MenuWidget_CreateCompositeMenu(u8, u16, void *, s32);
-extern s32 func_ov007_02141ca0(void *, s32);
+extern s32 MenuWidget_CreateEntryGrid(void *, s32);
 extern void MenuWidget_SetVariantSelector(s32);
 extern void MenuWidget_RequestGridDetailsHidden(s32, s32);
 extern void MenuWidget_RequestGridObjectTreeClose(s32);
@@ -75,7 +75,7 @@ s32 func_02105460(S *s, u32 st)
     case 2:
     case 3:
         func_02104ba0(&s->pad84);
-        s->f94 = func_02105064(data_02132400.f8->f0, &s->pad84);
+        s->f94 = MenuWidget_CreateValueChoiceHost(data_02132400.f8->f0, &s->pad84);
         break;
     case 5:
         func_02104d24(s->f94);
@@ -107,7 +107,7 @@ s32 func_02105460(S *s, u32 st)
             MenuWidget_CloseTree(s->f98);
             break;
         case 1:
-            func_0210cc84(s->f98);
+            ItemSelect_RequestCloseTree(s->f98);
             break;
         case 2:
             MenuWidget_RequestIndexedMessageHostClose(s->f98);
@@ -157,13 +157,13 @@ s32 func_02105460(S *s, u32 st)
         }
         break;
     case 12:
-        s->fa0 = func_ov007_02141ca0(0, data_02132400.f8->f468);
+        s->fa0 = MenuWidget_CreateEntryGrid(0, data_02132400.f8->f468);
         break;
     case 13:
         MI_CpuFill8(&b13, 0, 4);
         b13.b0 = 1;
         MenuWidget_SetVariantSelector(1);
-        s->fa0 = func_ov007_02141ca0(&b13, data_02132400.f8->f468);
+        s->fa0 = MenuWidget_CreateEntryGrid(&b13, data_02132400.f8->f468);
         break;
     case 16:
         MenuWidget_RequestGridDetailsHidden(s->fa0, 1);

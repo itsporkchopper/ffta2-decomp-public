@@ -65,7 +65,7 @@ extern s32 EfxElement_InitializeCommonState(void *o);
 extern void MI_CpuFill8(void *p, s32 v, u32 n);
 extern u16 Map_GetLayerColor(s32 a);
 extern u8 Map_GetLayerColorIntensity(s32 a);
-extern u8 func_0208ffd0(s32 a);
+extern u8 Map_GetEnvironmentLayerAlpha(s32 a);
 extern void EfxElement_ApplySceneColorAndTransforms(void *o);
 extern u32 Util_ZeroToOne(u32 a);
 extern u32 Unit_GetByBattleSlot(u32 a);
@@ -92,7 +92,7 @@ BOOL EfxElement_InitializeSceneColorAndTransforms(O *o)
         o->h220 = Map_GetLayerColor(2);
         o->f223 = Map_GetLayerColorIntensity(2);
         o->h224 = Map_GetLayerColor(1);
-        o->f226 = func_0208ffd0(1);
+        o->f226 = Map_GetEnvironmentLayerAlpha(1);
         o->f227 = Map_GetLayerColorIntensity(1);
     }
     EfxElement_ApplySceneColorAndTransforms(o);

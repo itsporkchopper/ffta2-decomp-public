@@ -7,7 +7,7 @@ extern void func_020477b8(u32 a);
 extern void func_0206d5e0();
 extern s32 Battle_RunUnitMovementSelection(u8 *p, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, u32 g);
 extern void Unit_GetTilePosition(s32 a, u8 *b, u8 *c);
-extern void func_020fb4c4(u8 *p, s32 a, s32 b, s32 c, u32 d);
+extern void BattleMapObject_ProcessUnitTileInteractions(u8 *p, s32 a, s32 b, s32 c, u32 d);
 extern void func_02057958(u8 *p, s32 a);
 extern void func_0206764c(u32 a);
 s32 func_020692bc(S *self)
@@ -23,7 +23,7 @@ s32 func_020692bc(S *self)
     if (self->f208 != 0) {
         Unit_GetTilePosition(a, &x, &y);
         g = Battle_GetContext();
-        func_020fb4c4(g + 0x328 + 0xc400, a, x, y, *(u32 *)(Battle_GetContext() + 0xc000 + 0x90c));
+        BattleMapObject_ProcessUnitTileInteractions(g + 0x328 + 0xc400, a, x, y, *(u32 *)(Battle_GetContext() + 0xc000 + 0x90c));
         func_0206d5e0();
         func_02057958(Battle_GetContext() + 0x1b8 + 0x9c00, 0x1e);
         func_0206764c(*(u32 *)(Battle_GetContext() + 0xc000 + 0x90c));

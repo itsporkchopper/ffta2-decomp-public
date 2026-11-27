@@ -25,9 +25,9 @@ extern Cr *Scene3D_GetEnvironmentLayerColor(u32);
 extern void Map_GetViewPosition(s16 *, s16 *);
 extern s32 Map_GetViewScale(void);
 extern void Map_GetViewBounds(s16 *);
-extern void func_ov000_01ffd06c(s32, s32, s32, s32);
+extern void Graphics_SetMapRelativeViewMatrix(s32, s32, s32, s32);
 extern s32 _s32_div_f(s32, s32);
-extern s32 func_02090f08(void);
+extern s32 Map_HasActiveRectangleCutouts(void);
 extern void *func_02090f8c(void);
 extern s32 Map_GetRectangleCutoutCount(void);
 extern u16 Color_ModulateBgr555WithRgba(Cr *, u32);
@@ -120,7 +120,7 @@ void Scene3D_DrawBackdropGradient(S *s)
         limx = _s32_div_f(0x101000, sc);
         limy = _s32_div_f(0xc1000, sc);
     }
-    func_ov000_01ffd06c(r4->h0, r4->h2, r4->h4, 0);
+    Graphics_SetMapRelativeViewMatrix(r4->h0, r4->h2, r4->h4, 0);
     W(0x4000440, 3);
     W(0x4000454, 0);
     W(0x4000440, 2);
@@ -142,7 +142,7 @@ ob:
         if (yb <= sy) goto nx;
         if (ya >= sy + limy) goto nx;
     }
-    if (func_02090f08() == 0) {
+    if (Map_HasActiveRectangleCutouts() == 0) {
         W(0x4000500, 1);
         col = Color_ModulateBgr555WithRgba(cr, s->h5a[i]);
         yal = (u32)(u16)(s16)ya << 16;

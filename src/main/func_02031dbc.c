@@ -43,15 +43,15 @@ typedef struct {
 extern G *gEfxCurrentInstance;
 extern s16 data_02114774[8192];
 
-extern W4 func_ov000_01fff668(void *, s32);
+extern W4 Curve_EvaluateColorChannels(void *, s32);
 extern void Color_MultiplyRgbaBytes(void *, void *, void *);
 extern void EfxElement_InitColorModulation(void *, void *, void *);
 extern void MI_CpuFill8(void *, u32, u32);
-extern s32 func_02090f08(void);
+extern s32 Map_HasActiveRectangleCutouts(void);
 extern s32 func_02023f9c(void);
 extern P4 *ObjBounds_GetRectangles(void *);
 extern P4 *func_020573d0(void);
-extern u8 *func_ov000_01fffb84(void *, void *, void *, s32);
+extern u8 *EfxElementResource_GetComponentTextureData(void *, void *, void *, s32);
 extern void Curve_EvaluateVector(V16 *, void *, s32);
 extern s32 DualScreen3D_IsEnabled(void);
 extern s32 FX_Div(s32, s32);
@@ -104,7 +104,7 @@ void func_02031dbc(u8 *self0)
     c = *(u8 **)(self + 0x10);
     time = *(s32 *)(self + 0x28);
     b20 = c[0x3ac];
-    c1 = func_ov000_01fff668(c + 0x50, time);
+    c1 = Curve_EvaluateColorChannels(c + 0x50, time);
     color = &c1;
     if (*(u32 *)(self + 0x1d0) != 0x10101010) {
         Color_MultiplyRgbaBytes(color, color, self + 0x1d0);
@@ -117,7 +117,7 @@ void func_02031dbc(u8 *self0)
     if (c1.b[3] == 0) return;
     MI_CpuFill8(&l.t168, 0, 0x34);
     MI_CpuFill8(l.t108, 0, 0x30);
-    if (func_02090f08() != 0 && func_02023f9c() != 0) {
+    if (Map_HasActiveRectangleCutouts() != 0 && func_02023f9c() != 0) {
         flag = 1;
     } else {
         flag = 0;
@@ -161,7 +161,7 @@ body:
         return;
     case 2: {
         u32 fmt;
-        r = func_ov000_01fffb84(c + 0x1ec + off, &l.v1ac, 0, *(s32 *)(self + 0x28));
+        r = EfxElementResource_GetComponentTextureData(c + 0x1ec + off, &l.v1ac, 0, *(s32 *)(self + 0x28));
         if (r == 0) goto next;
         l.t168.w0 = 0;
         fmt = l.v1ac.b[0];
@@ -201,7 +201,7 @@ body:
     }
     case 3: {
         u32 fmt;
-        r = func_ov000_01fffb84(c + 0x1ec + off, &l.v1ac, l.t19c + 0, *(s32 *)(self + 0x28));
+        r = EfxElementResource_GetComponentTextureData(c + 0x1ec + off, &l.v1ac, l.t19c + 0, *(s32 *)(self + 0x28));
         if (r == 0) goto next;
         l.t168.w0 = 0;
         fmt = l.v1ac.b[0];
@@ -323,7 +323,7 @@ b3:
 c3:
     if (j < n28) goto b3;
 after:
-    c2 = func_ov000_01fff668(c + 0x220 + off, *(s32 *)(self + 0x28));
+    c2 = Curve_EvaluateColorChannels(c + 0x220 + off, *(s32 *)(self + 0x28));
     color = &c2;
     if (c1.w != 0x10101010) {
         Color_MultiplyRgbaBytes(color, color, &c1);

@@ -2,7 +2,7 @@
 typedef struct { u8 p0[0x1a]; u16 f1a; } G;
 extern G *gMapControl;
 extern BOOL func_02090140();
-extern void func_02090630();
+extern void Map_ClearTileHighlightCode();
 void func_02090640(void)
 {
     u8 w, h;
@@ -15,7 +15,7 @@ ob:
     i = 0;
     goto ic;
 ib:
-    func_02090630(i, j);
+    Map_ClearTileHighlightCode(i, j);
     i = (u8)(i + 1);
 ic:
     if (i < w) goto ib;

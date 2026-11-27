@@ -35,7 +35,7 @@ typedef struct R {
 } R;
 
 extern void UnitActor_GetTilePosition(T *t, u8 *x, u8 *y);
-extern void func_02047b70(s32 a, s32 b, s32 c, s32 d, s8 *e, s8 *f);
+extern void UnitActor_CalculateAvoidanceOffsetDirection(s32 a, s32 b, s32 c, s32 d, s8 *e, s8 *f);
 extern s32 abs(s32 v);
 
 s32 func_02060588(u8 *self, R *r, s32 res, T *t)
@@ -66,7 +66,7 @@ body:
         UnitActor_GetTilePosition(t, &xy[1], &xy[0]);
         if (cur->b2 == xy[1] && cur->b3 == xy[0]) {
             if (!(t->flags & 0x20)) {
-                func_02047b70(cur->b0, nxt->b0, prv->b2, prv->b3, &t->dx, &t->dy);
+                UnitActor_CalculateAvoidanceOffsetDirection(cur->b0, nxt->b0, prv->b2, prv->b3, &t->dx, &t->dy);
                 t->flags |= 0x20;
                 t->sx = t->s30;
                 t->sy = t->s34;

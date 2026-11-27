@@ -3,7 +3,7 @@
 typedef struct N { struct N *n0; } N;
 typedef struct { u8 pad[0x2000]; u8 pad2[0x5a0]; N *f5a0; } W;
 
-extern BOOL func_02057e00(W *);
+extern BOOL UnitActorManager_ShouldPreferRecycledAnimationCacheEntry(W *);
 extern N *UnitActorManager_FindFreeAnimationCacheEntry(W *);
 extern N *UnitActor_RecycleAnimationCacheEntry(W *, N *);
 
@@ -11,7 +11,7 @@ N *UnitActorManager_AcquireAnimationCacheEntry(W *w, N *a)
 {
     N *r = 0;
     N *p;
-    if (!func_02057e00(w) || a == 0) {
+    if (!UnitActorManager_ShouldPreferRecycledAnimationCacheEntry(w) || a == 0) {
         r = UnitActorManager_FindFreeAnimationCacheEntry(w);
     }
     if (a == 0) return r;

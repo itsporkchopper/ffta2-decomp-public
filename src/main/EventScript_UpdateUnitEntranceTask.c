@@ -8,8 +8,8 @@ typedef struct {
 } O;
 typedef struct { u32 pad; u32 pad2; O *o; } S;
 extern s32 func_020984d8(s32 a);
-extern u8 *func_0209648c(u32 a, u32 b, u32 c, u32 d, u32 e);
-extern void func_02097628(u32 a, u32 b);
+extern u8 *Unit_FindOrCreateFromEventTemplate(u32 a, u32 b, u32 c, u32 d, u32 e);
+extern void Unit_AssignUnusedSelector(u32 a, u32 b);
 extern u32 Unit_GetProperty(u8 *h, u32 a);
 extern s32 func_020941b8(void);
 extern u32 Map_GetTileHeight(u32 a, u32 b);
@@ -56,8 +56,8 @@ void EventScript_UpdateUnitEntranceTask(S *s)
             o->fd = 14;
             return;
         }
-        h = func_0209648c(o->f45, 0x40, o->f46, o->f47, o->f48);
-        if (o->f44 != 0) func_02097628(o->f44, (Unit_GetProperty(h, 2) + 0x7f) & 0xff);
+        h = Unit_FindOrCreateFromEventTemplate(o->f45, 0x40, o->f46, o->f47, o->f48);
+        if (o->f44 != 0) Unit_AssignUnusedSelector(o->f44, (Unit_GetProperty(h, 2) + 0x7f) & 0xff);
         o->f8 = h;
         o->fd = 1;
         break;

@@ -7,7 +7,7 @@ typedef struct { u8 pad[8]; s32 f8; u32 pad2[3]; u32 pad3 : 2; u32 f20_2 : 1; u3
 typedef struct { u8 pad[8]; u32 f8; u32 fc; u8 pad2[0x10]; u32 pad3 : 2; u32 b2 : 1; u32 rest : 29; } Y;
 extern G gUiWindows;
 extern void UiSequence_TryAdvanceWindowRequest(void *);
-extern s32 func_020de348(void *);
+extern s32 UiWindow_CanReopenTextRequest(void *);
 extern u8 *UiWindow_GetTextRequestDescriptor(void *);
 extern void UiWindow_ReplaceTextRequestMessage(void *, u32);
 extern void UiWindow_OpenRequest(void *);
@@ -52,7 +52,7 @@ void UiWindow_ReplaceAlternatingTextRequest(u32 a, M *m)
     }
     p->idx = (p->idx == 0);
     h = p->h[p->idx];
-    if (func_020de348(h) == 0) {
+    if (UiWindow_CanReopenTextRequest(h) == 0) {
         UiSequence_TryAdvanceWindowRequest(h);
         p->idx = 0xff;
         return;

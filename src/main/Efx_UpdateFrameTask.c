@@ -1,5 +1,5 @@
 #include "types.h"
-extern void func_020264fc(void);
+extern void Efx_UpdateSceneRuntime(void);
 void Efx_UpdateFrameTask(void) {
-    func_020264fc();
+    Efx_UpdateSceneRuntime();
 }

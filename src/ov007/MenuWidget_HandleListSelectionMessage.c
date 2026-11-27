@@ -52,7 +52,7 @@ extern u32 func_020f872c(u32 a);
 extern u32 func_021064cc(u32 a);
 extern u32 MenuWidget_FindListPresetViewIndex(u32 a, u32 b);
 extern u32 MenuWidget_GetListPresetViewCount(u32 a);
-extern void func_ov007_02137fc4(A *a, u32 b);
+extern void MenuWidget_RebuildAndSortContentLists(A *a, u32 b);
 extern void MenuWidget_ApplyListSelectionState(A *a);
 extern void UiObj_SetRect(A *a, s32 b, s32 c, u32 d, u32 e);
 extern void UiObj_ShowTree(A *a);
@@ -128,7 +128,7 @@ u32 MenuWidget_HandleListSelectionMessage(A *a, u32 *m)
         }
         a->f85 = MenuWidget_FindListPresetViewIndex(a->mode, r);
         a->f86 = MenuWidget_GetListPresetViewCount(a->mode);
-        func_ov007_02137fc4(a, 0);
+        MenuWidget_RebuildAndSortContentLists(a, 0);
         MenuWidget_ApplyListSelectionState(a);
         UiObj_SetRect(a, 0, 0, 0x100, 0xc0);
         UiObj_ShowTree(a);

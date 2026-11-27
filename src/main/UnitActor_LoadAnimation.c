@@ -11,7 +11,7 @@ extern void UnitActor_SetPaletteUpdatesEnabled(ActorAnimationAccess *, u32);
 extern void *UnitActor_GetUnit(ActorAnimationAccess *);
 extern u32 func_02065d80(void *);
 extern u32 func_02065d94(void *);
-extern void func_0206606c(ActorAnimationAccess *, u32);
+extern void UnitActor_UpdateSinglePieceDrawMode(ActorAnimationAccess *, u32);
 extern void UnitActor_SetFogEnabled(ActorAnimationAccess *, u32);
 
 u32 UnitActor_LoadAnimation(void *manager, ActorAnimationAccess *actor, u32 animationId, u32 b, u32 c, u32 d)
@@ -26,7 +26,7 @@ u32 UnitActor_LoadAnimation(void *manager, ActorAnimationAccess *actor, u32 anim
             actor->animationEntry->animation->animationFlags |= 0x80000;
         }
     }
-    func_0206606c(actor, (actor->actorFlags & 4) != 0);
+    UnitActor_UpdateSinglePieceDrawMode(actor, (actor->actorFlags & 4) != 0);
     UnitActor_SetFogEnabled(actor, (actor->actorFlags & 0x10) != 0);
     return loadResult;
 }

@@ -11,7 +11,7 @@ typedef struct {
     s32 f1fc;
 } O;
 extern u32 gFogDensityTable[];
-extern u32 func_ov000_01fff668(void *p, u32 v);
+extern u32 Curve_EvaluateColorChannels(void *p, u32 v);
 extern s32 Curve_EvaluateChannel(void *p, u32 v);
 extern void G3X_SetFogTable(void *p);
 extern void Map_SetLayerFogEnabled(s32 a, s32 b);
@@ -33,7 +33,7 @@ void Fog_UpdateParameters(O *o)
     s32 x;
     u16 rgb;
 
-    col = func_ov000_01fff668((u8 *)r + 0x50, o->f28);
+    col = Curve_EvaluateColorChannels((u8 *)r + 0x50, o->f28);
     *(u32 *)&o->c = col;
     sv = col;
     o->c.r <<= 1;

@@ -17,9 +17,9 @@ extern void func_020925ec(void *p);
 extern void func_020407b0(void *p, u32 a);
 extern void UnitActor_PreparePaletteBuffer(void *o, N *n);
 extern void func_02090140(u8 *a, u8 *b);
-extern B *func_02092664(u32 a, u32 b);
+extern B *Battle_AllocateTileSearchRequest(u32 a, u32 b);
 extern u32 UnitActor_GetUnit(N *n);
-extern void func_020926cc(B *b, u32 a);
+extern void Battle_InitializeTileSearchRequestFromUnit(B *b, u32 a);
 extern u32 Unit_GetBattleSlotProperty(u32 a, u32 b);
 extern void Battle_EnqueueTileSearchRequest(B *b);
 #pragma opt_lifetimes off
@@ -65,8 +65,8 @@ b3:
         Mem_Free(n->c0);
         n->c0 = 0;
         func_02090140(&pr[1], &pr[0]);
-        n->c0 = func_02092664(pr[1], pr[0]);
-        func_020926cc(n->c0, UnitActor_GetUnit(n));
+        n->c0 = Battle_AllocateTileSearchRequest(pr[1], pr[0]);
+        Battle_InitializeTileSearchRequestFromUnit(n->c0, UnitActor_GetUnit(n));
         n->c0->f12 = Unit_GetBattleSlotProperty(UnitActor_GetUnit(n), 0x2e);
         n->c0->f13 = Unit_GetBattleSlotProperty(UnitActor_GetUnit(n), 0x2f);
         Battle_EnqueueTileSearchRequest(n->c0);

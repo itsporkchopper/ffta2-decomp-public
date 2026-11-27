@@ -19,7 +19,7 @@ extern s32 PartyMenu_PollSelectionWindowState(Self *);
 extern s32 PartyMenu_BeginSelectionWindowExit(Self *);
 extern s32 PartyMenu_ApplySelectedUnitSort(Self *);
 extern s32 func_ov011_02133a04(Self *);
-extern s32 func_ov011_02133a44(Self *);
+extern s32 PartyMenu_PollUnitGridReorder(Self *);
 extern s32 Obj_IsCurrentById(s32);
 extern void Obj_SetCurrentById(s32);
 extern s32 EventScript_IsMapViewMoveDone(void);
@@ -87,7 +87,7 @@ s32 func_ov011_02133aa8(Self *self, u32 *msg) {
             }
             break;
         case 5:
-            self->st = func_ov011_02133a44(self);
+            self->st = PartyMenu_PollUnitGridReorder(self);
             break;
         case 9:
             self->h84 = PartyMenu_CreateMessageWindow(0xcb76, &self->w59c, 0, 1, 0);

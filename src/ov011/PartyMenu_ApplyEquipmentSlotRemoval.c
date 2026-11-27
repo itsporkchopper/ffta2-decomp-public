@@ -31,7 +31,7 @@ extern Obj *PartyMenu_GetSelectedEntry(Self *);
 extern void *Unit_GetProperty(void *, s32);
 extern void MI_CpuCopy8(void *, void *, s32);
 extern void Unit_ClearEquipmentSlot(void *, s32, s32);
-extern void func_ov011_02140f58(void *, s32, s32);
+extern void PartyMenu_ReleaseChangedEquipmentItem(void *, s32, s32);
 extern void PartyMenu_DispatchWindowCallback(Self *, u32 *);
 extern void Sound_PlayMenuHenseiEffect(s32);
 
@@ -52,7 +52,7 @@ body:
             u16 old = obj->h44[i];
             if (old != v) {
                 obj->h44[i] = v;
-                func_ov011_02140f58(self->q->p6c, (u8)i, 1);
+                PartyMenu_ReleaseChangedEquipmentItem(self->q->p6c, (u8)i, 1);
                 self->q->p6c->h66 |= (u16)(1 << i);
                 obj->h44[i] = old;
             }

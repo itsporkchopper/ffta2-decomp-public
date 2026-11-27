@@ -8,7 +8,7 @@ typedef struct { void *effectHandle; u8 pad[4]; u16 soundId; } ItemEffectSoundAc
 
 extern u32 Battle_GetUnitBySlotIndex(u32 v);
 extern void BattleVisual_GetEffectiveAbilityId(ItemEffectActionAccess *q);
-extern ItemEffectGateAccess *func_020cb14c(void);
+extern ItemEffectGateAccess *SystemData_GetAbilityVisualEntry(void);
 extern void Unit_GetTilePosition(u32 a, u8 *b, u8 *c);
 extern ItemEffectSoundAccess *BattleVisual_FindItemEffectResourceEntry(u32 a, u8 *b);
 extern void func_020d6c9c(u32 v);
@@ -26,7 +26,7 @@ void BattleVisual_StartItemEffectSequence(ItemEffectStateAccess *visualState, u3
     ItemEffectSoundAccess *itemEffectEntry;
     unit = Battle_GetUnitBySlotIndex(unitSlot);
     BattleVisual_GetEffectiveAbilityId(visualState->actionContext);
-    visualDefinition = func_020cb14c();
+    visualDefinition = SystemData_GetAbilityVisualEntry();
     x9 = visualState->actionContext->f10;
     x8 = visualState->actionContext->f11;
     Unit_GetTilePosition(unit, &x9, &x8);

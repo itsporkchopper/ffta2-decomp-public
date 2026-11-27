@@ -13,7 +13,7 @@ extern void func_02022e8c(s32);
 extern void func_0206d6d8(void);
 extern void Battle_SetUnitWindowSelection(s32, s32, s32, s32);
 extern s32 UiWindow_GetSharedMessageWindowState(s32);
-extern s32 func_020e0934(void);
+extern s32 UiWindow_GetFixedPointValueState(void);
 extern s32 FileEntry_AreAllDone(void);
 extern s32 UiWindow_AreSharedFaceTextureSlotsEmpty(void);
 extern void func_02027f10(s32);
@@ -64,8 +64,8 @@ e2:
         goto w1;
     }
     for (;;) {
-        if (func_020e0934() == 6) break;
-        if (func_020e0934() == 0) break;
+        if (UiWindow_GetFixedPointValueState() == 6) break;
+        if (UiWindow_GetFixedPointValueState() == 0) break;
         t->f0c(1);
     }
     goto c3;

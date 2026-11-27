@@ -20,7 +20,7 @@ extern u32 UnitActorManager_ResolveProjectionAnimationId(u32, u32);
 extern N *List_FindByKey(N *, u32);
 extern N *UnitActorManager_AcquireAnimationCacheEntry(W *, N *);
 extern I *SpriteAnim_Create(u32, u32, u32, u32, u32);
-extern void func_0203f2f8(I *, u32);
+extern void SpriteAnim_SetSecondaryLayerPaletteLoadingEnabled(I *, u32);
 extern void SpriteAnim_SetPaused(I *, u32);
 extern void SpriteAnim_AddToActiveList(u32, I *);
 extern N *List_Prepend(N *, N *);
@@ -62,7 +62,7 @@ body:
         }
         n = buf[i];
         n->p10 = SpriteAnim_Create(w->f5a4, tab[i], r6, a3 == 0, a4);
-        func_0203f2f8(n->p10, a5);
+        SpriteAnim_SetSecondaryLayerPaletteLoadingEnabled(n->p10, a5);
         SpriteAnim_SetPaused(n->p10, 1);
         n->fc = r6 | (tab[i] << 16);
         SpriteAnim_AddToActiveList(w->f5a4, n->p10);

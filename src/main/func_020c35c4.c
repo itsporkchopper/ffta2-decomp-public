@@ -7,7 +7,7 @@ extern void func_020c2a00();
 extern void func_020c27ec();
 extern void func_020c31d8(G *g, u32 a);
 extern H *func_020c9ef4(G *g);
-extern s32 func_020c9e0c(u32 a, void *b, s32 c, s32 d, s32 e, void *f);
+extern s32 Battle_BuildUnitAiAbilityEvaluationRecords(u32 a, void *b, s32 c, s32 d, s32 e, void *f);
 extern s32 func_020c9d98(void *a, s32 b, s32 c);
 extern void func_020c3300(G *g);
 extern void func_020c3554(G *g);
@@ -26,7 +26,7 @@ void func_020c35c4(void)
     func_020c31d8(g, 0);
     fl = (g->f11008 & 2) != 0;
     h = func_020c9ef4(g);
-    h->cnt = func_020c9e0c(g->f0, (u8 *)func_020c9ef4(g) + 8, 0x20, 0, fl, g->f78);
+    h->cnt = Battle_BuildUnitAiAbilityEvaluationRecords(g->f0, (u8 *)func_020c9ef4(g) + 8, 0x20, 0, fl, g->f78);
     func_020c9ef4(g)->cnt = func_020c9d98((u8 *)func_020c9ef4(g) + 8, func_020c9ef4(g)->cnt, func_020c9ef4(g)->cnt);
     func_020c3300(g);
     func_020c3554(g);

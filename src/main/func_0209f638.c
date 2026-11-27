@@ -2,7 +2,7 @@
 extern u32 SaveData_GetByteVariable(u32 a);
 extern u8 *Battle_FindUnitAtTile(u32 a, u32 b);
 extern s32 Unit_GetProperty(u8 *p, s32 a);
-extern void func_02097628(s32 a, u32 b);
+extern void Unit_AssignUnusedSelector(s32 a, u32 b);
 s32 func_0209f638(u8 *self, u8 *cmd) {
     u32 a = cmd[3];
     u32 b = cmd[4];
@@ -11,7 +11,7 @@ s32 func_0209f638(u8 *self, u8 *cmd) {
     if (b >= 0xc4) b = SaveData_GetByteVariable(b);
     p = Battle_FindUnitAtTile(a, b);
     if (p != 0) {
-        func_02097628(cmd[2], (u8)(Unit_GetProperty(p, 2) + 0x7f));
+        Unit_AssignUnusedSelector(cmd[2], (u8)(Unit_GetProperty(p, 2) + 0x7f));
     }
     return 0x10;
 }

@@ -8,8 +8,8 @@ extern void BattleVisual_CalculateDisplayOverlapOffset(G *, u16 *, u32, s16 *);
 extern E *BattleVisual_CreateDisplayInstance(G *, u32, u32, u32, u32);
 extern u8 *List_FindByKey(u32, u32);
 extern T *Graphics_FindDisplayInstanceNode(S *, u32);
-extern void func_020ee96c();
-extern void func_020ee974();
+extern void BattleVisual_GetDisplayTextureAddress();
+extern void BattleVisual_GetSharedResourceTextureAddress();
 typedef struct { u16 a, b; } Pt;
 typedef struct { u16 a, b, c; } Pt3;
 BOOL BattleVisual_CreatePositionedResourceDisplay(G *g, u32 v, u16 *p, u32 c)
@@ -49,20 +49,20 @@ BOOL BattleVisual_CreatePositionedResourceDisplay(G *g, u32 v, u16 *p, u32 c)
     e->f10->f1c = (u32)g;
     switch (t) {
     case 4:
-        Graphics_FindDisplayInstanceNode(e->f10, 2)->f18 = func_020ee96c;
+        Graphics_FindDisplayInstanceNode(e->f10, 2)->f18 = BattleVisual_GetDisplayTextureAddress;
         break;
     case 7:
-        Graphics_FindDisplayInstanceNode(e->f10, 2)->f18 = func_020ee96c;
+        Graphics_FindDisplayInstanceNode(e->f10, 2)->f18 = BattleVisual_GetDisplayTextureAddress;
         break;
     case 2:
-        Graphics_FindDisplayInstanceNode(e->f10, 4)->f18 = func_020ee974;
-        Graphics_FindDisplayInstanceNode(e->f10, 8)->f18 = func_020ee96c;
-        Graphics_FindDisplayInstanceNode(e->f10, 12)->f18 = func_020ee96c;
+        Graphics_FindDisplayInstanceNode(e->f10, 4)->f18 = BattleVisual_GetSharedResourceTextureAddress;
+        Graphics_FindDisplayInstanceNode(e->f10, 8)->f18 = BattleVisual_GetDisplayTextureAddress;
+        Graphics_FindDisplayInstanceNode(e->f10, 12)->f18 = BattleVisual_GetDisplayTextureAddress;
         break;
     case 3:
-        Graphics_FindDisplayInstanceNode(e->f10, 4)->f18 = func_020ee974;
-        Graphics_FindDisplayInstanceNode(e->f10, 8)->f18 = func_020ee96c;
-        Graphics_FindDisplayInstanceNode(e->f10, 12)->f18 = func_020ee96c;
+        Graphics_FindDisplayInstanceNode(e->f10, 4)->f18 = BattleVisual_GetSharedResourceTextureAddress;
+        Graphics_FindDisplayInstanceNode(e->f10, 8)->f18 = BattleVisual_GetDisplayTextureAddress;
+        Graphics_FindDisplayInstanceNode(e->f10, 12)->f18 = BattleVisual_GetDisplayTextureAddress;
         break;
     }
     e->f10->f18 = 0x1b;

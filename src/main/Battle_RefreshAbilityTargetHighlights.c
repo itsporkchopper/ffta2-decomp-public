@@ -7,7 +7,7 @@ extern s32 func_020c37a8(s32 a);
 extern s32 func_020470d0(s32 a);
 extern s32 func_02045f50(void *buf, s32 a, s32 b, s32 c, s32 d, u8 e, u8 f, s8 g, s8 h);
 extern void *Mem_AllocHeap5(s32 n);
-extern s32 func_02066f5c(s32 a);
+extern s32 Battle_GetUnitTileHighlightCode(s32 a);
 extern void Map_SetTileHighlightCode(u32 a, u32 b, u32 c);
 extern void func_02072368(void *buf, s32 n, s32 a, s32 b, void *g);
 extern void Mem_Free(void *p);
@@ -45,7 +45,7 @@ s32 Battle_RefreshAbilityTargetHighlights(u8 *g0, s32 a0, s32 b0, s32 c0, u8 e, 
     i = 0;
     goto cond;
 body:
-    Map_SetTileHighlightCode(buf[i * 2], buf[i * 2 + 1], func_02066f5c(a) & 0xff);
+    Map_SetTileHighlightCode(buf[i * 2], buf[i * 2 + 1], Battle_GetUnitTileHighlightCode(a) & 0xff);
     i++;
 cond:
     if (i < n) goto body;

@@ -27,7 +27,7 @@ extern void MapCursor_SetTilePosition(s32 a, s32 b);
 extern void func_020a0798(s32 a);
 extern P *UnitActor_FindByUnit(s32 a, s32 b);
 extern s32 Battle_IsTileSearchRequestQueued(Q *q);
-extern s32 func_02066f5c(s32 a);
+extern s32 Battle_GetUnitTileHighlightCode(s32 a);
 extern void Battle_HighlightTileSearchResults(Q *q, s32 a, s32 b);
 extern void Battle_MoveCameraToUnitAndWait(s32 a, s32 b, s32 c, C *d);
 extern s32 func_020c37a8(s32 a);
@@ -86,7 +86,7 @@ w1:
         goto w1;
     }
     t34 = Unit_GetBattleSlotProperty(b, 0x34);
-    Battle_HighlightTileSearchResults(p->c0, (u8)func_02066f5c(b), (u16)t34);
+    Battle_HighlightTileSearchResults(p->c0, (u8)Battle_GetUnitTileHighlightCode(b), (u16)t34);
     Battle_MoveCameraToUnitAndWait(a, b, p5, cb);
     if (func_020c37a8(b) != 0) {
         s = *(S **)(Battle_GetContext() + 0xc92c);
@@ -146,7 +146,7 @@ c2:
         } else {
             MI_CpuFill8(w.buf, 0, 0x80);
             func_02090640();
-            Map_SetTileHighlightCode(w.x13, w.y12, (u8)func_02066f5c(b));
+            Map_SetTileHighlightCode(w.x13, w.y12, (u8)Battle_GetUnitTileHighlightCode(b));
             func_02090550(1);
             func_020a0798(0);
             func_020479fc(0, 1);

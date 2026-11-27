@@ -32,7 +32,7 @@ typedef struct {
 } O;
 extern s32 data_0211dbec;
 extern G *gEfxCurrentInstance;
-extern u32 func_ov000_01fff668(void *p, u32 v);
+extern u32 Curve_EvaluateColorChannels(void *p, u32 v);
 extern void Curve_EvaluateVector(V4 *out, void *p, u32 v);
 extern void Graphics_SetToonTableEntry(s32 a, s32 b);
 extern void Map_SetLayerColor(s32 a, s32 b);
@@ -61,7 +61,7 @@ void EfxElement_ApplySceneColorAndTransforms(O *o)
 
     r = o->f10;
     if (r->ff0 == 0) {
-        col = func_ov000_01fff668((u8 *)r + 0x50, o->f28);
+        col = Curve_EvaluateColorChannels((u8 *)r + 0x50, o->f28);
         *(u32 *)o->c = col;
         sv = col;
         o->c[0] <<= 1;

@@ -35,7 +35,7 @@ extern void Graphics_SetCurrentTransformMatrix(void *);
 extern void Vec3_SubtractInPlace(void *, void *);
 extern void Mtx_BuildBasisFromZDirection(void *, void *, void *);
 extern void Mtx_RotateY(void *, u32);
-extern void func_ov000_01ffea44(void *, void *, void *, s32, s32, s32);
+extern void Vec3_WeightedSumXYZArrayFx32(void *, void *, void *, s32, s32, s32);
 extern void MTX_Identity44_(void *);
 extern s32 FX_Atan2Idx();
 extern void MTX_Concat44(void *, void *, void *);
@@ -85,7 +85,7 @@ s32 func_02035388(O *o, I *in) {
         break;
     }
     MTX_Concat44(in, &data_02128e9c, &data_02128e9c);
-    func_ov000_01ffea44(b, (void *)o->f20, (void *)p->f20, iw, w, o->h14);
+    Vec3_WeightedSumXYZArrayFx32(b, (void *)o->f20, (void *)p->f20, iw, w, o->h14);
     Graphics_SetCurrentTransformMatrix(&data_02128e9c);
     data_02128e9c = l.sv;
     if (in->b4) {

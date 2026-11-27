@@ -3,7 +3,7 @@
 extern void Map_BuildLayerRenderState(void *, void *);
 extern void Map_ConfigureTextureImageParameters(void *, void *, s32);
 extern void Map_SetGeometryPaletteSource(void *, void *, u32);
-extern void func_0208c858(void *, void *, void *, void *, void *);
+extern void Map_SubmitLayerQuad(void *, void *, void *, void *, void *);
 extern BOOL Map_IntersectsViewportRectangle(void *, void *);
 
 typedef struct { s16 a, b, c, d; } Rect;
@@ -162,7 +162,7 @@ inner_body:
             X_.f2c = q;
             if (q > mx) mx = q;
             op->f4 = (e->f38_1 % 4) + 1;
-            func_0208c858(&A_, &P_, &X_, X_.y, op);
+            Map_SubmitLayerQuad(&A_, &P_, &X_, X_.y, op);
         }
     }
     j++;

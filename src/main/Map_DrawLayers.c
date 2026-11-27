@@ -18,7 +18,7 @@ typedef struct {
 } G;
 extern G *gMapControl;
 extern s32 Map_IsLoaded(void);
-extern void func_ov000_01ffd06c(s32, s32, s32, s32);
+extern void Graphics_SetMapRelativeViewMatrix(s32, s32, s32, s32);
 extern void func_ov000_01ffd05c(s32);
 extern s32 Map_DrawBatchedLayerQuads(void *);
 extern s32 Map_DrawLayerQuadsIndividually(void *);
@@ -32,7 +32,7 @@ void Map_DrawLayers(void)
     vu16 *d;
     if (Map_IsLoaded() == 0) return;
     if (gMapControl->fl.b0 == 0) return;
-    func_ov000_01ffd06c(gMapControl->f24, gMapControl->f26, gMapControl->f34, 0);
+    Graphics_SetMapRelativeViewMatrix(gMapControl->f24, gMapControl->f26, gMapControl->f34, 0);
     g = (vu32 *)0x4000440;
     g[0] = 3;
     g[5] = 0;

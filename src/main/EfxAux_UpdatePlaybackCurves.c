@@ -24,9 +24,9 @@ typedef struct {
     u8 f40_0 : 1;
 } Obj;
 
-extern u32 func_ov000_01fff668(void *, u32);
+extern u32 Curve_EvaluateColorChannels(void *, u32);
 extern V16 Curve_EvaluateVector(void *, u32);
-extern u32 func_ov000_01ffed38(void *, u32);
+extern u32 Curve_EvaluateLinearIntegerChannel(void *, u32);
 extern void Mtx_BuildFromRotation(void *, void *, u32);
 extern void MTX_ScaleApply44(void *, void *, u32, u32, u32);
 
@@ -50,10 +50,10 @@ b1:
     idx = o->f4[i];
     if (idx != -1) {
         u32 v, x;
-        v = func_ov000_01fff668(o->f0 + i * 0x44, o->f28);
+        v = Curve_EvaluateColorChannels(o->f0 + i * 0x44, o->f28);
         *(u32 *)&d = v;
         *(u32 *)&c = v;
-        v = func_ov000_01fff668(o->f14 + idx * 0x44, o->f28);
+        v = Curve_EvaluateColorChannels(o->f14 + idx * 0x44, o->f28);
         *(u32 *)&o->f2c[i] = v;
         *(u32 *)&w = v;
         x = (u8)((c.b[0] * o->f2c[i].b[0]) >> 4);
@@ -75,7 +75,7 @@ b2:
     o->f30[i] = t;
     t2 = Curve_EvaluateVector(o->fc + i * 0x34, o->f28);
     o->f34[i] = t2;
-    o->f38[i] = func_ov000_01ffed38(o->f10 + i * 16, o->f28);
+    o->f38[i] = Curve_EvaluateLinearIntegerChannel(o->f10 + i * 16, o->f28);
     Mtx_BuildFromRotation(o->f30 + i, o->f3c + i * 64, 4);
     {
         V16 *p = o->f34 + i;

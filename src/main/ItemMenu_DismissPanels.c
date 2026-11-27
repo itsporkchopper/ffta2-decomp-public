@@ -4,7 +4,7 @@ extern struct { u32 f0; u32 f4_unused; G8 *listState; } data_02132410;
 typedef struct { u8 pad[0xc]; void (*yieldCallback)(s32); } C;
 extern void UiWindow_RequestDefaultNumericWindowClose(void);
 extern s32 UiWindow_GetDefaultNumericWindowState(void);
-extern void func_0210aa58(void);
+extern void UiWindow_RequestComparisonNumberClose(void);
 extern s32 ItemMenu_IsEquipmentCostWindowClosed(void);
 extern void UiObj_RequestDestroy(void *p);
 extern void UiObj_HideTree(void *p);
@@ -21,7 +21,7 @@ void ItemMenu_DismissPanels(s32 playSound, s32 destroyPanels, C *task, void *cat
             c1:
             if (UiWindow_GetDefaultNumericWindowState() != 6) goto b1;
         } else {
-            func_0210aa58();
+            UiWindow_RequestComparisonNumberClose();
             goto c2;
             b2:
             task->yieldCallback(1);

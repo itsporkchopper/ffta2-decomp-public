@@ -15,7 +15,7 @@ extern void LineStepper_StepYMajor(void *);
 extern u8 *func_020bd270(void);
 extern void func_020bd2fc(s32);
 extern void func_020bd290(s32);
-extern void func_020e3494(void *);
+extern void UiWindow_PlayNumericAdjustmentSound(void *);
 extern void UiObj_RequestDestroy(void *);
 extern void ResourceLoad_RequestDestroy(void *);
 extern s32 Stub_ReturnZero(void *, s32);
@@ -140,7 +140,7 @@ s32 UiWindow_HandleNumericWindowMessage(O *o, u32 *m) {
                     break;
                 }
                 UiWindow_RefreshDisplayedNumericValue(o);
-                if (o->fbc <= 0) func_020e3494(o);
+                if (o->fbc <= 0) UiWindow_PlayNumericAdjustmentSound(o);
             } else {
                 switch (o->f84) {
                 case 0: cur = *(u32 *)(func_020bd270() + 0x25dc); break;

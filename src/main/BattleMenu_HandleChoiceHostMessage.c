@@ -100,7 +100,7 @@ extern E2 data_02131132[];
 extern V4 data_0213110c;
 extern G data_0213111c;
 extern void BattleMenu_ResetChoiceState(void);
-extern void func_020be910(S *s, u32 a);
+extern void BattleMenu_CreateCurrentChoiceList(S *s, u32 a);
 extern void UiObj_SendReadyMessage(S *s, s32 a, s32 b);
 extern void UiObj_SetRect(S *s, s32 a, s32 b, s32 c, s32 d);
 extern void UiObj_ShowTree(S *s);
@@ -129,11 +129,11 @@ extern void UiTextPanel_SetNormalBrightnessById(s32 a, s32 b);
 extern u32 Pad_GetPressed(void);
 extern void Sound_PlayMenuEffect(s32 a);
 extern void BattleMenu_UpdateSelectedChoiceText(S *s);
-extern u32 func_020bf400(S *s);
+extern u32 BattleMenu_GetSelectedChoiceHelpMessageId(S *s);
 extern u32 BattleMenu_ToggleOrUpdateHelpWindow(S *s, s32 a);
 extern s32 func_020bf380(S *s);
 extern s32 BattleMenu_ProcessChoiceCancelRequest(S *s);
-extern void func_020bebe0(S *s);
+extern void BattleMenu_ProcessChoiceConfirmation(S *s);
 extern void func_020919bc(s32 a);
 extern s32 func_020919a4(void);
 
@@ -177,7 +177,7 @@ s32 BattleMenu_HandleChoiceHostMessage(S *s, u32 *msg)
             data_02131132[q->idx].b = q->m2;
         }
         data_0213110c = s->v5b4;
-        func_020be910(s, q->b7);
+        BattleMenu_CreateCurrentChoiceList(s, q->b7);
         if (s->f7d4 == 0xff) {
             UiObj_SendReadyMessage(s, 0, 0);
         }
@@ -197,7 +197,7 @@ s32 BattleMenu_HandleChoiceHostMessage(S *s, u32 *msg)
             BattleMenu_UpdateSelectedChoiceText(s);
             if (UiTextPanel_GetStateById(0x10) == 4) {
                 s32 f;
-                f = func_020bf400(s) == 0xffff ? 0 : (f = 0, 1);
+                f = BattleMenu_GetSelectedChoiceHelpMessageId(s) == 0xffff ? 0 : (f = 0, 1);
                 UiTextPanel_SetNormalBrightnessById(0x10, f);
             }
         case 0x8003:
@@ -262,7 +262,7 @@ s32 BattleMenu_HandleChoiceHostMessage(S *s, u32 *msg)
                 Sound_PlayMenuEffect(10);
             } else {
                 Sound_PlayMenuEffect(1);
-                func_020bebe0(s);
+                BattleMenu_ProcessChoiceConfirmation(s);
                 data_02131130[s->w.state].a = Obj_GetSelectedItemById(s->f84);
                 data_02131132[s->w.state].b = Obj_GetChoiceDisplayRowById(s->f84, Obj_GetChoiceIndexById(s->f84));
                 Obj_RequestCloseById(s->f84);

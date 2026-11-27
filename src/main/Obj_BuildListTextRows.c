@@ -10,7 +10,7 @@ extern s32 Text_GetFormattedValueWidth(s32 a);
 extern void *Heap_AllocById(s32 a, s32 b);
 extern s32 _s32_div_f(s32 a, s32 b);
 extern void *TextObject_CreateFromParametersThunk(void *d);
-extern s32 func_02051760(void *h);
+extern s32 TextObject_CountActiveGlyphSlots(void *h);
 extern void Obj_RefreshListGlyphUploads(void *s);
 
 typedef struct {
@@ -182,7 +182,7 @@ b2:
         }
         d.f4 = -300;
         s->a[i] = TextObject_CreateFromParametersThunk(&d);
-        tmp = func_02051760(s->a[i]);
+        tmp = TextObject_CountActiveGlyphSlots(s->a[i]);
         if (maxa < tmp) maxa = tmp;
         if (c->q[i] != 0) {
             d.fc = c->q[i];
@@ -203,7 +203,7 @@ b2:
             }
             s->b[i] = TextObject_CreateFromParametersThunk(&d);
             s->fl[i] |= 2;
-            tmp = func_02051760(s->b[i]);
+            tmp = TextObject_CountActiveGlyphSlots(s->b[i]);
             if (maxb < tmp) maxb = tmp;
         }
         *(u16 *)((u8 *)s + 0x69c + i * 2) = c->h[i];

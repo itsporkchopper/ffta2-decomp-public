@@ -45,7 +45,7 @@ extern void UiResource_FreeLoadedData(s32);
 extern void UiTexture_ReleaseAll(void);
 extern void UiResource_ReleaseAllLoadRequests(void);
 extern void func_020b1950(void);
-extern void func_020f65b8(void);
+extern void Auction_ReleaseSharedDataTables(void);
 extern void Mem_Free(s32);
 extern void GraphicsHeap_Shutdown(void);
 
@@ -112,7 +112,7 @@ cond:
     UiTexture_ReleaseAll();
     UiResource_ReleaseAllLoadRequests();
     func_020b1950();
-    func_020f65b8();
+    Auction_ReleaseSharedDataTables();
     if (data_ov006_02136200->characterRegionBackup != 0) Mem_Free(data_ov006_02136200->characterRegionBackup);
     if (data_ov006_02136200->characterPrefixBackup != 0) Mem_Free(data_ov006_02136200->characterPrefixBackup);
     if (data_ov006_02136200->nextCharacterPrefixBackup != 0) Mem_Free(data_ov006_02136200->nextCharacterPrefixBackup);

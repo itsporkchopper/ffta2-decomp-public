@@ -20,8 +20,8 @@ extern s32 Mem_AllocHeap5Tail(u32 sz);
 extern void FileEntry_StartRead(s32 a, s32 b, u32 c);
 extern s32 FileEntry_PollAndCloseArray(s32 *a, s32 n);
 extern s32 Heap_AllocById(s32 a, s32 b);
-extern void func_020e8b7c(D *a, s32 b);
-extern void func_020e8ba8(D *a, s32 b);
+extern void Graphics_QueueDisplayTextureUpload(D *a, s32 b);
+extern void Graphics_QueueDisplayPaletteUpload(D *a, s32 b);
 extern s32 BattleVisual_AcquireDisplayResource(S *s, s32 b);
 
 s32 func_020ee3ac(S *s, CB *c)
@@ -50,12 +50,12 @@ cond:
     }
     v = s->f6d0->h2 << 4;
     s->f6e0 = Heap_AllocById(8, v);
-    func_020e8b7c(s->f6d0, s->f6e0);
+    Graphics_QueueDisplayTextureUpload(s->f6d0, s->f6e0);
     v = s->f6d0->h6 << 4;
     s->f6e4 = Heap_AllocById(9, v);
-    func_020e8ba8(s->f6d0, s->f6e4);
+    Graphics_QueueDisplayPaletteUpload(s->f6d0, s->f6e4);
     v = s->f6d4->h6 << 4;
     s->f6e8 = Heap_AllocById(9, v);
-    func_020e8ba8(s->f6d4, s->f6e8);
+    Graphics_QueueDisplayPaletteUpload(s->f6d4, s->f6e8);
     return BattleVisual_AcquireDisplayResource(s, 0x54);
 }

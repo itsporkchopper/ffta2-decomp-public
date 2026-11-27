@@ -13,7 +13,7 @@ typedef struct {
 extern s32 func_020cbab8(void);
 extern Q *func_020cbac8(void);
 extern s32 func_02096a58(s32 a);
-extern s32 func_0209648c(u32 i, u32 b, u32 c, u32 d, u32 e);
+extern s32 Unit_FindOrCreateFromEventTemplate(u32 i, u32 b, u32 c, u32 d, u32 e);
 extern void BattleMapObject_CreateFromPackedEntryTable(s32 p);
 
 #pragma opt_common_subs off
@@ -41,7 +41,7 @@ body:
     } else {
         if (q->f3 == 0) goto next;
     }
-    func_0209648c((u8)i, a, q->b0a, q->b0b, q->b0c);
+    Unit_FindOrCreateFromEventTemplate((u8)i, a, q->b0a, q->b0b, q->b0c);
     fl = 1;
 next:
     i++;

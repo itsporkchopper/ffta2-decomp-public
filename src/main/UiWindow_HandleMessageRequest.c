@@ -72,7 +72,7 @@ extern void Obj_RequestCloseById(s32 h);
 extern void Obj_DestroyById(s32 *h);
 extern s32 Touch_GetFlags(void);
 extern void UiWindow_SetRequestMessageId(O *o, u16 v);
-extern s32 func_020e5490(O *o);
+extern s32 UiWindow_IsRequestReadyToAdvance(O *o);
 extern u32 Pad_GetPressed(void);
 extern s32 Touch_GetPos(u8 *a, u8 *b);
 extern void UiSequence_RequestAdvance(O *o);
@@ -178,7 +178,7 @@ s32 UiWindow_HandleMessageRequest(O *o, M *m)
     case 12:
         if (!o->fe0_2) {
             if (o->fae != 0) {
-                if (func_020e5490(o) != 0) {
+                if (UiWindow_IsRequestReadyToAdvance(o) != 0) {
                     if (o->fb2 >= o->fb0) {
                         v = Pad_GetPressed();
                         if (Touch_GetFlags() & 2) {

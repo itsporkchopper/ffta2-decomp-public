@@ -48,7 +48,7 @@ extern void UiObj_SetRect(O *, s32, s32, s32, s32);
 extern void UiObj_ShowTree(O *);
 extern void UiWindow_OpenRequest(void *);
 extern void UiWindow_SetRequestChoiceEnabled(void *, u32, u32);
-extern s32 func_020e5490(void *);
+extern s32 UiWindow_IsRequestReadyToAdvance(void *);
 extern s32 UiWindow_IsRequestComplete(void *);
 extern void UiObj_HideTree(O *);
 extern void MenuWidget_SetTimedMessageHostMessageId(void *, u32);
@@ -112,7 +112,7 @@ s32 MenuWidget_HandlePackedChoiceHostMessage(O *o, Msg *m)
     }
     case 8:
         if (!o->f80_0) {
-            if (func_020e5490(o->f8c) != 0) o->f80_0 = 1;
+            if (UiWindow_IsRequestReadyToAdvance(o->f8c) != 0) o->f80_0 = 1;
         }
         if (o->f80_1) {
             if (UiWindow_IsRequestComplete(o->f8c) != 0) {

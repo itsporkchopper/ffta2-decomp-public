@@ -10,7 +10,7 @@ typedef struct O {
 } O;
 
 extern void func_02060ec4(O *o, s32 n);
-extern s32 func_02060ee4(O *o);
+extern s32 Battle_IsUnitOrderEntryReady(O *o);
 extern void func_02061098(O *o, s32 f);
 
 void Battle_AdvanceUnitOrderUntilReady(O *o, s32 n, s32 f)
@@ -19,7 +19,7 @@ void Battle_AdvanceUnitOrderUntilReady(O *o, s32 n, s32 f)
 
     for (;;) {
         func_02060ec4(o, n);
-        if (func_02060ee4(o) != 0) {
+        if (Battle_IsUnitOrderEntryReady(o) != 0) {
             if (o->ba != 0) {
                 o->ba = 0;
                 return;
@@ -31,7 +31,7 @@ void Battle_AdvanceUnitOrderUntilReady(O *o, s32 n, s32 f)
         i = 1;
         goto c1;
 b1:
-        if (func_02060ee4(&o[i]) != 0) {
+        if (Battle_IsUnitOrderEntryReady(&o[i]) != 0) {
             k = 0;
             goto e1;
         }

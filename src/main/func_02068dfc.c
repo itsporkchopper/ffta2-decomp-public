@@ -5,8 +5,8 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern u8 *Battle_GetContext(void);
 extern H *UnitActor_FindByUnit(u8 *a, s32 b);
 extern void func_02090140(u8 *a, u8 *b);
-extern void *func_02092664(u8 a, u8 b);
-extern void func_020926cc(void *p, s32 x);
+extern void *Battle_AllocateTileSearchRequest(u8 a, u8 b);
+extern void Battle_InitializeTileSearchRequestFromUnit(void *p, s32 x);
 extern u8 Unit_GetBattleSlotProperty(s32 a, s32 b);
 extern void Battle_EnqueueTileSearchRequest(void *p);
 s32 func_02068dfc(void *self)
@@ -19,8 +19,8 @@ s32 func_02068dfc(void *self)
     if (h != 0) {
         if (h->f0c0 != 0) return 2;
         func_02090140(&a, &b);
-        h->f0c0 = func_02092664(a, b);
-        func_020926cc(h->f0c0, x);
+        h->f0c0 = Battle_AllocateTileSearchRequest(a, b);
+        Battle_InitializeTileSearchRequestFromUnit(h->f0c0, x);
         ((u8 *)h->f0c0)[0x12] = Unit_GetBattleSlotProperty(x, 0x2e);
         ((u8 *)h->f0c0)[0x13] = Unit_GetBattleSlotProperty(x, 0x2f);
         Battle_EnqueueTileSearchRequest(h->f0c0);

@@ -13,8 +13,8 @@ extern void BattleCalc_AcquireRuntime(void *);
 extern s32 BattleCalc_IsRuntimeReady(void *);
 extern R *UnitActor_FindByUnit(void *, s32);
 extern void func_02090140(u8 *, u8 *);
-extern s32 func_02092664(s32, s32);
-extern void func_020926cc(s32, s32);
+extern s32 Battle_AllocateTileSearchRequest(s32, s32);
+extern void Battle_InitializeTileSearchRequestFromUnit(s32, s32);
 extern void Battle_EnqueueTileSearchRequest(s32);
 extern s32 Battle_IsTileSearchRequestQueued(s32);
 extern T *Mem_AllocHeap5(s32);
@@ -32,7 +32,7 @@ extern s32 FileEntry_LoadFormattedBlocking(O *, const char *, s32, void *);
 extern s32 ScriptVm_GetContextSizeForProgram(s32, s32);
 extern s32 Mem_AllocHeap6OrHeap5Tail(s32);
 extern s32 Mem_AllocFromHeap(s32, s32, s32, s32);
-extern void func_02082a98(void *);
+extern void Battle_ResetActionCommands(void *);
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 static inline s32 chk(s32 p)
@@ -57,8 +57,8 @@ void Battle_InitializeUnitAiRuntime(s32 p0, O *p1, s32 p2)
     r6 = UnitActor_FindByUnit((u8 *)Battle_GetContext() + 0x1b8 + 0x9c00, p0);
     if (r6->fc0 == 0) {
         func_02090140(&c1, &c0);
-        r6->fc0 = func_02092664(c1, c0);
-        func_020926cc(r6->fc0, p0);
+        r6->fc0 = Battle_AllocateTileSearchRequest(c1, c0);
+        Battle_InitializeTileSearchRequestFromUnit(r6->fc0, p0);
         Battle_EnqueueTileSearchRequest(r6->fc0);
     }
     one = 1;
@@ -145,7 +145,7 @@ c4:
     if (BattleCalc_IsRuntimeReady((u8 *)Battle_GetContext() + 0xc46c) == 0) goto l4;
     t->f1c = Mem_AllocFromHeap(0xc, 0x1700, 4, 0);
     MI_CpuFill8((void *)t->f1c, 0xff, 0x1700);
-    func_02082a98(Battle_GetContext());
+    Battle_ResetActionCommands(Battle_GetContext());
     data_02131168.q = 0;
     data_02131168.p = t;
 }

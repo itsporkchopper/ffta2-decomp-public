@@ -136,7 +136,7 @@ extern void PartyMenu_UpdateVisibleBankItemIcons(PartyMenuBankedWindowAccess *);
 extern void UiList_SetScrollAndSelection(void *, u32, u32, u32);
 extern void func_020b1834(void *);
 extern void PartyMenu_BeginLinkedWindowHide(PartyMenuBankedWindowAccess *);
-extern s32 func_ov011_02139be0(PartyMenuBankedWindowAccess *);
+extern s32 PartyMenu_IsLastNonemptyBankSelected(PartyMenuBankedWindowAccess *);
 extern s32 PartyMenu_AdvanceBankSelection(PartyMenuBankedWindowAccess *);
 extern s32 func_ov011_02139c00(PartyMenuBankedWindowAccess *);
 extern s32 func_ov011_02139d20(PartyMenuBankedWindowAccess *);
@@ -370,7 +370,7 @@ s32 PartyMenu_HandleBankedListMessage(PartyMenuBankedWindowAccess *window, Msg *
             } else {
                 if (listState->h6 == z - 1) {
                     if (window->repeatInputBits & 0x10) {
-                        if (func_ov011_02139be0(window) == 0) {
+                        if (PartyMenu_IsLastNonemptyBankSelected(window) == 0) {
                             z = PartyMenu_AdvanceBankSelection(window);
                         } else if (window->pressedInputBits & 0x10) {
                             z = PartyMenu_AdvanceBankSelection(window);

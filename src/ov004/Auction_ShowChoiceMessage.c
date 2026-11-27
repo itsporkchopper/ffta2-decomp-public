@@ -16,7 +16,7 @@ extern int Obj_CreateMessageWindow(C *, void *);
 extern void Obj_RequestOpenById(int);
 extern int Obj_GetStateById(int);
 extern int Obj_GetChoiceIndexById(int);
-extern int func_02053d0c(int);
+extern int Obj_GetWindowChoiceIndexById(int);
 extern void Obj_CloseAndDestroy(O *, int *, int);
 
 int Auction_ShowChoiceMessage(O *task, u32 id, u32 val)
@@ -48,7 +48,7 @@ int Auction_ShowChoiceMessage(O *task, u32 id, u32 val)
         task->yieldCallback(1);
     }
     r = Obj_GetChoiceIndexById(windowId);
-    r = (r != func_02053d0c(windowId)) ? 1 : 0;
+    r = (r != Obj_GetWindowChoiceIndexById(windowId)) ? 1 : 0;
     Obj_CloseAndDestroy(task, &windowId, 1);
     return r;
 }

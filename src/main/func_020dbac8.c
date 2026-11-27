@@ -42,7 +42,7 @@ extern s32 SaveData_GetFlag(s32);
 extern s32 ResourceLoad_Start(const char *, s32, O *);
 extern void UiObj_SetRect(O *, s32, s32, s32, s32);
 extern s32 func_021069fc(void *, s32);
-extern s32 func_020daf58(O *, S *);
+extern s32 UiWindow_CreateChildRequestSequenceHost(O *, S *);
 extern void UiObj_ShowTree(O *);
 extern void ResourceLoad_RequestDestroy(s32);
 extern void UiObj_RequestDestroy(O *);
@@ -100,7 +100,7 @@ s32 func_020dbac8(O *o, Msg *m)
             s.y[s.n].a = 2;
             s.y[s.n].b = 0;
             s.n++;
-            o->fcc = func_020daf58(o, &s);
+            o->fcc = UiWindow_CreateChildRequestSequenceHost(o, &s);
             o->st = 1;
             o->st2 = 1;
             UiObj_ShowTree(o);

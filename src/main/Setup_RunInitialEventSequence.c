@@ -13,7 +13,7 @@ extern void ResourceLoad_ReleaseEntryDataPair(void);
 extern void SystemData_FreeTable(s32);
 extern void Setup_StartInitialEventScript(void);
 extern s32 EventScript_IsQueueActive(void);
-extern void func_020da8f4(void);
+extern void Setup_FinishInitialEventSequence(void);
 
 s32 Setup_RunInitialEventSequence(T *t, s32 b)
 {
@@ -43,6 +43,6 @@ b3:
     t->f0c(1);
 c3:
     if (EventScript_IsQueueActive() != 0) goto b3;
-    func_020da8f4();
+    Setup_FinishInitialEventSequence();
     return 7;
 }

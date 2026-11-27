@@ -38,7 +38,7 @@ extern struct {
 extern s32 Battle_GetContext(void);
 extern C *BattleEffect_FindActorPaletteRecord(S *, u32);
 extern void MI_CpuCopy8(void *, void *, u32);
-extern u32 func_ov000_01fff668(void *, u32);
+extern u32 Curve_EvaluateColorChannels(void *, u32);
 extern void Curve_EvaluateVector(void *, void *, u32);
 extern s32 func_02029d7c(s32);
 extern s32 func_02029dd8(s32);
@@ -98,7 +98,7 @@ void BattleEffect_UpdateActorPaletteAndTransforms(S *s)
         }
     }
     if (o->b1 == 0) {
-        v = func_ov000_01fff668((u8 *)o + 0xb8, s->f28);
+        v = Curve_EvaluateColorChannels((u8 *)o + 0xb8, s->f28);
         *(u32 *)&s->b218 = v;
         dead = v;
         s->b218 = s->b218 << 1;

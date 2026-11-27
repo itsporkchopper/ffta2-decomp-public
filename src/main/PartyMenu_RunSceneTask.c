@@ -11,8 +11,8 @@ extern void func_0208abe0(void);
 extern void Overlay_LoadById(s32, s32);
 extern void Overlay_UnloadById(s32);
 extern u16 *Scene_GetPreviousState(void);
-extern s32 func_020918d4(void);
-extern void func_020918e4(s32);
+extern s32 EventScript_GetOriginSceneSelector(void);
+extern void EventScript_SetOriginSceneSelector(s32);
 extern void func_02091984(s32);
 extern s32 EventScript_QueueSceneEntry(s32);
 extern void EventScript_PopQueuedScript(void);
@@ -45,9 +45,9 @@ void PartyMenu_RunSceneTask(T *t)
         p = Scene_GetPreviousState();
         r = *p;
         t->f8 = 2;
-        if (func_020918d4() == 10) {
+        if (EventScript_GetOriginSceneSelector() == 10) {
             r = 4;
-            func_020918e4(0);
+            EventScript_SetOriginSceneSelector(0);
         } else if (r == 2) {
             switch (p[1]) {
             case 3:

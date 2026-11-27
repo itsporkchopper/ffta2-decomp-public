@@ -10,20 +10,20 @@ typedef struct {
 } S;
 
 extern void EfxElementResource_RelocateBaseChannels(S *s, u32 a);
-extern void func_ov000_01fff9fc(u8 *p, u32 a);
+extern void Curve_RelocateColorTables(u8 *p, u32 a);
 extern void Curve_RelocateVectorTables(u8 *p, u32 a);
-extern void func_ov000_01ffee54(u8 *p, u32 a);
+extern void Curve_RelocateLinearChannelTables(u8 *p, u32 a);
 extern u32 func_02036aac(u32 a, u32 b, u32 c);
 
 u8 *EfxElementResource_RelocateOamSpriteChannels(S *s, u32 a)
 {
     EfxElementResource_RelocateBaseChannels(s, a);
-    func_ov000_01fff9fc((u8 *)s + 0x50, a);
+    Curve_RelocateColorTables((u8 *)s + 0x50, a);
     Curve_RelocateVectorTables((u8 *)s + 0x94, a);
     Curve_RelocateVectorTables((u8 *)s + 0xc8, a);
     Curve_RelocateVectorTables((u8 *)s + 0xfc, a);
-    func_ov000_01ffee54((u8 *)s + 0x130, a);
-    func_ov000_01ffee54((u8 *)s + 0x140, a);
+    Curve_RelocateLinearChannelTables((u8 *)s + 0x130, a);
+    Curve_RelocateLinearChannelTables((u8 *)s + 0x140, a);
     s->f154 = func_02036aac(0, 0x5b, s->f150);
     s->f158 = func_02036aac(0, 0x5c, s->f151);
     return (u8 *)s + 0x15c;

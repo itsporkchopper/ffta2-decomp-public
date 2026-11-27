@@ -13,7 +13,7 @@ extern u32 Obj_CreateMessageWindow(S *s, T2 *t);
 extern void Obj_RequestOpenById(void);
 extern u32 Obj_GetStateById(u32 h);
 extern u32 Obj_GetChoiceIndexById(u32 h);
-extern u32 func_02053d0c(u32 h);
+extern u32 Obj_GetWindowChoiceIndexById(u32 h);
 extern void Obj_CloseAndDestroy(T *t, u32 *h, u32 f);
 
 BOOL Obj_RunMessagePromptAndCompareChoice(T *t, u32 a, s32 b, s32 c, u32 d, u32 e)
@@ -45,7 +45,7 @@ BOOL Obj_RunMessagePromptAndCompareChoice(T *t, u32 a, s32 b, s32 c, u32 d, u32 
     for (;;) {
         if (Obj_GetStateById(h) == 7) {
             r = Obj_GetChoiceIndexById(h);
-            if (r == func_02053d0c(h)) r = 0; else r = 1;
+            if (r == Obj_GetWindowChoiceIndexById(h)) r = 0; else r = 1;
             break;
         }
         if (Obj_GetStateById(h) == 9) {

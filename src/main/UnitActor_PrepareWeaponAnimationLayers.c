@@ -2,7 +2,7 @@
 typedef struct { u8 pad[4]; u16 h4; } A;
 typedef struct { u8 pad[0x20]; u32 lo : 21; u32 f : 1; } B;
 typedef struct { u8 pad[0xc]; void (*cb)(s32); } V;
-extern A *func_020cb14c(u32 h);
+extern A *SystemData_GetAbilityVisualEntry(u32 h);
 extern B *AbilityData_GetRecord(u32 h);
 extern u32 UnitActor_ResolveActionAnimation(u8 *o, s32 op, u32 id, u8 mode, u16 *a, u16 *b);
 extern u8 *UnitActor_GetUnit(u8 *o);
@@ -19,7 +19,7 @@ u32 UnitActor_PrepareWeaponAnimationLayers(u32 a, u8 *o, u32 id, u16 k, u16 h, u
     u16 b4;
     u32 r;
     s32 op;
-    op = func_020cb14c(h)->h4;
+    op = SystemData_GetAbilityVisualEntry(h)->h4;
     if (op == 0xffff) {
         if (AbilityData_GetRecord(h)->f && flag != 0) op = 0xfffd;
     }

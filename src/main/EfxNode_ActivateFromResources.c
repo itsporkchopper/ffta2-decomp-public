@@ -13,7 +13,7 @@ extern L *EfxNode_Find(s32 a, s32 b, s32 c);
 extern L *EfxNode_Create(void);
 extern s32 EfxNode_Initialize(L *l, P5 *p, u8 *q, s32 a, s32 b, s32 c, s32 d, s32 e);
 extern void EfxNode_AddTransformKeyReference(s32 a, s32 b);
-extern s32 func_ov000_01ffed38(P5 *p, s32 n);
+extern s32 Curve_EvaluateLinearIntegerChannel(P5 *p, s32 n);
 extern void EfxNode_EmitElement(L *l, s32 t, s32 s);
 
 u32 EfxNode_ActivateFromResources(s32 idx, s32 elementResourceId, s32 r2, s32 r3, s32 compoundKey, s32 s1, s32 sourceObject)
@@ -38,7 +38,7 @@ u32 EfxNode_ActivateFromResources(s32 idx, s32 elementResourceId, s32 r2, s32 r3
     }
     node->f104 = sourceObject;
     node->f10a = gEfxCurrentCommandContext->b;
-    activationCount = func_ov000_01ffed38(nodeResource, r3 >> 12);
+    activationCount = Curve_EvaluateLinearIntegerChannel(nodeResource, r3 >> 12);
     i = 0;
     goto c;
 b:

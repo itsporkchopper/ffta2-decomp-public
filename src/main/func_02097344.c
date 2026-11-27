@@ -2,8 +2,8 @@
 
 typedef void (*F2)(s32, s32);
 typedef void (*F3)(s32, s32, s32);
-extern void func_020bcc50(s32, s32);
-extern void func_020bcc68(s32, s32);
+extern void SaveData_SetTileFlagHighBit(s32, s32);
+extern void SaveData_ClearTileFlagHighBit(s32, s32);
 extern void func_020bcc80(s32, s32, s32);
 extern void func_020bccb0(s32, s32);
 extern void SaveData_SetTileFlagCode(s32, s32, s32);
@@ -32,11 +32,11 @@ void func_02097344(s32 a, s32 b, s32 c, u32 x0, u32 y0, u32 x1, u32 y1)
     switch (a) {
     case 0:
         if (b != 0) {
-            f2 = func_020bcc50;
+            f2 = SaveData_SetTileFlagHighBit;
             flag = 1;
         } else {
             flag = 1;
-            f2 = func_020bcc68;
+            f2 = SaveData_ClearTileFlagHighBit;
         }
         break;
     case 1:

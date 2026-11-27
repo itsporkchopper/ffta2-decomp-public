@@ -12,7 +12,7 @@ typedef struct {
     u32 f20;
 } S;
 
-extern void func_02040c18(S *s);
+extern void Color_ReleaseTransferResourcePayload(S *s);
 
 void Color_InitializeTransferResourceDescriptor(S *s, S *src)
 {
@@ -25,5 +25,5 @@ void Color_InitializeTransferResourceDescriptor(S *s, S *src)
     s->f18 = 0;
     s->f1c = -1;
     s->f20 = 0;
-    func_02040c18(s);
+    Color_ReleaseTransferResourcePayload(s);
 }

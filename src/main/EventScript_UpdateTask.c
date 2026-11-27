@@ -40,7 +40,7 @@ extern void MapCursor_SetSuspended(s32);
 extern void MapCursor_GetTilePosition(s16 *, s32, s16 *);
 extern void EventScript_SetSavedCursorTilePosition(u8, u8);
 extern void Map_GetViewPosition(s16 *, s16 *);
-extern void func_02091a4c(s16, s16);
+extern void EventScript_SetSavedMapViewPosition(s16, s16);
 extern void func_02096050(void);
 extern void func_0208580c(s32);
 extern void func_0209c6ec(void);
@@ -179,7 +179,7 @@ void EventScript_UpdateTask(A *a)
             MapCursor_GetTilePosition(&s6, 0, &s4);
             EventScript_SetSavedCursorTilePosition(s6, s4);
             Map_GetViewPosition(&s2, &s0);
-            func_02091a4c(s2, s0);
+            EventScript_SetSavedMapViewPosition(s2, s0);
             func_02096050();
             func_0208580c(0);
             if (t->f4 == -1) return;

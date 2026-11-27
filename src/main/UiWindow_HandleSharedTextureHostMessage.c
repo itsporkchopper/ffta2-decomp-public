@@ -40,7 +40,7 @@ extern void UiObj_SetRect(void *o, u16 a, u16 b, s32 c, u16 d);
 extern void UiObj_ShowTree(void *o);
 extern s32 UiTexture_IsLoadRequestInactive(u32 h);
 extern void UiTexture_ReleaseIfPresent(u32 h);
-extern void func_020dd2a0(E *e);
+extern void UiWindow_ReleaseUnusedFaceTexture(E *e);
 extern u32 Stub_ReturnZero(void *o, s32 v);
 
 #pragma opt_strength_reduction off
@@ -81,7 +81,7 @@ u32 UiWindow_HandleSharedTextureHostMessage(S2 *o, Msg *m)
                     e->flag = 0;
                 }
             }
-            func_020dd2a0(e);
+            UiWindow_ReleaseUnusedFaceTexture(e);
         }
         i++;
     c2:

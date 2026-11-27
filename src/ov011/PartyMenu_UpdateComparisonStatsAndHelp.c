@@ -52,7 +52,7 @@ typedef struct {
 extern void MI_CpuFill8(void *, s32, s32);
 extern void ItemInfo_SetComparisonStats(void *);
 extern s32 HelpWindow_IsClosed(void);
-extern void func_ov011_0213dcd8(Big *, s32, void *, s32, s32);
+extern void PartyMenu_ProcessHelpWindowRequest(Big *, s32, void *, s32, s32);
 
 void PartyMenu_UpdateComparisonStatsAndHelp(Self *self, Msg *msg) {
     Cur *o = self->o;
@@ -80,5 +80,5 @@ void PartyMenu_UpdateComparisonStatsAndHelp(Self *self, Msg *msg) {
             five = 1;
         }
     }
-    func_ov011_0213dcd8(self->p84, 6, it, five, 0);
+    PartyMenu_ProcessHelpWindowRequest(self->p84, 6, it, five, 0);
 }

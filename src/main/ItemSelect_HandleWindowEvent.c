@@ -66,7 +66,7 @@ extern void *ItemSelect_CreateHelpPanel(u32 a, s32 b);
 extern void UiTextPanel_SetGroupOffset(s32 a, s32 b, s32 c);
 extern void UiTextPanel_Show(s32 a, s32 b, s32 c, s32 d);
 extern void UiTextPanel_HideById(s32 a);
-extern void func_0210cc84(void *p);
+extern void ItemSelect_RequestCloseTree(void *p);
 extern void *ItemSelect_PollAndDestroyClosed(void *p);
 extern s32 ItemSelect_IsReady(void *p);
 extern void UiObj_HideTree(void *o);
@@ -187,9 +187,9 @@ u32 ItemSelect_HandleWindowEvent(O *o, Msg *m)
     }
     case 8:
         if (o->f80_1) {
-            if (F(o, 0x3f8, void *) != 0) func_0210cc84(F(o, 0x3f8, void *));
-            if (F(o, 0x3fc, void *) != 0) func_0210cc84(F(o, 0x3fc, void *));
-            if (F(o, 0x400, void *) != 0) func_0210cc84(F(o, 0x400, void *));
+            if (F(o, 0x3f8, void *) != 0) ItemSelect_RequestCloseTree(F(o, 0x3f8, void *));
+            if (F(o, 0x3fc, void *) != 0) ItemSelect_RequestCloseTree(F(o, 0x3fc, void *));
+            if (F(o, 0x400, void *) != 0) ItemSelect_RequestCloseTree(F(o, 0x400, void *));
             UiTextPanel_HideById(F(o, 0x408, u8));
             o->f80_1 = 0;
             F(o, 0x44c, u32) &= ~1;

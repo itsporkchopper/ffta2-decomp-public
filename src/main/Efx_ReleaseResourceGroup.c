@@ -8,7 +8,7 @@ extern void *gEfxCurrentSequenceResourceTable;
 extern void *gEfxCurrentTransformResourceTableSlot;
 extern void *gEfxCurrentNodeResourceTableSlot;
 extern void *gEfxCurrentElementResourceTableSlot;
-extern void func_02036774(void);
+extern void Efx_ReleaseAllResourceNodesThunk(void);
 extern void EfxSequenceResource_ClearTable(void);
 extern void EfxTransformResource_ReleaseTable(void);
 extern void EfxNodeResource_ReleaseTable(void);
@@ -29,7 +29,7 @@ void Efx_ReleaseResourceGroup(A *group)
     }
     gEfxCurrentResourceGroup = group;
     data_02128f1c = (u8 *)group + 0x10;
-    func_02036774();
+    Efx_ReleaseAllResourceNodesThunk();
     gEfxCurrentSequenceResourceTable = (u8 *)group + 0x1c;
     EfxSequenceResource_ClearTable();
     gEfxCurrentTransformResourceTableSlot = (u8 *)group + 0x220;

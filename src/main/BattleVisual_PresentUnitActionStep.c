@@ -20,7 +20,7 @@ extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern UnitVisualLinkAccess *BattleVisual_FindUnitLink(UnitStepActionAccess *f, u32 id, s32 n);
 extern UnitVisualLinkAccess *func_0207b9a8(UnitStepActionAccess *f);
 extern u32 BattleVisual_GetEffectiveAbilityId(UnitStepActionAccess *f);
-extern ItemEffectGateAccess *func_020cb14c(u32 v);
+extern ItemEffectGateAccess *SystemData_GetAbilityVisualEntry(u32 v);
 extern u32 Unit_GetProperty(u32 a, u32 b);
 extern void BattleVisual_CreateTrackedUnitEffect(UnitActionStepStateAccess *o, u32 id);
 extern s32 func_0207dac8(void *it, s32 n);
@@ -89,7 +89,7 @@ s32 BattleVisual_PresentUnitActionStep(UnitActionStepStateAccess *visualState, u
     abilityId = BattleVisual_GetEffectiveAbilityId(visualState->actionContext);
     if (visualState->actionContext->unit == unitLink->unit) visualState->f28 |= 0x10;
     if (!(unitLink->stepCount > visualState->stepIndex)) goto after;
-    visualDefinition = func_020cb14c(abilityId);
+    visualDefinition = SystemData_GetAbilityVisualEntry(abilityId);
     if (visualState->actionContext->unit != 0) referenceUnitSlot = Unit_GetProperty(visualState->actionContext->unit, 2) & 0xff;
     unitSlot = Unit_GetProperty(unit, 2);
     stepCursor = &unitLink->steps[visualState->stepIndex];

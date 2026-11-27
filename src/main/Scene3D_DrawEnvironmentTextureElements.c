@@ -37,10 +37,10 @@ typedef struct { s16 s[8]; u16 c[4]; s32 w[8]; } Q;
 extern R *Scene3D_GetEnvironmentLayer(u32);
 extern Cr *Scene3D_GetEnvironmentLayerColor(u32);
 extern void Map_GetViewPosition(s16 *, s16 *);
-extern void func_ov000_01ffd06c(s32, s32, s32, s32);
+extern void Graphics_SetMapRelativeViewMatrix(s32, s32, s32, s32);
 extern u32 UiTexture_GetPaletteAddress(Pt *, s32);
 extern Sp *UiTexture_GetRect(Pt *, u32);
-extern s32 func_02090f08(void);
+extern s32 Map_HasActiveRectangleCutouts(void);
 extern void *func_02090f8c(void);
 extern s32 Map_GetRectangleCutoutCount(void);
 extern u32 Color_ModulateBgr555WithRgba(Cr *, u32);
@@ -96,7 +96,7 @@ void Scene3D_DrawEnvironmentTextureElements(S *s)
         return;
     }
     Map_GetViewPosition(&sx, &sy);
-    func_ov000_01ffd06c(r9->h0, r9->h2, r9->h4, 0);
+    Graphics_SetMapRelativeViewMatrix(r9->h0, r9->h2, r9->h4, 0);
     W(0x4000440, 3);
     W(0x4000454, 0);
     W(0x4000440, 2);
@@ -173,7 +173,7 @@ ib:
     if (r9->f8 != 0) {
         col = (u16)(r11->c0 | (r11->c1 << 5) | (r11->c2 << 10));
     }
-    if (func_02090f08() == 0) {
+    if (Map_HasActiveRectangleCutouts() == 0) {
         j = 0;
         G3_Translate(e->h4 + ox, e->h6 + oy, ec->h2);
         G3_Scale(sc, sc2, kk);

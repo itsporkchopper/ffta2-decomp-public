@@ -41,8 +41,8 @@ extern void Vec3_AddTo(void *a, void *b);
 extern void Vec3_MultiplyComponentsFx32InPlace(void *a, void *b);
 extern void Mtx_SetCurrent(u32 a);
 extern void Mtx_TransformPoint(void *a, void *b);
-extern s32 func_ov000_01ffed38(void *a, s32 n);
-extern u32 func_ov000_01fff668(void *a, s32 n);
+extern s32 Curve_EvaluateLinearIntegerChannel(void *a, s32 n);
+extern u32 Curve_EvaluateColorChannels(void *a, s32 n);
 extern void Color_MultiplyRgbaBytes(void *a, void *b, void *c);
 extern void Color_ModulateBgr555AndQueueTransfer(u8 *a, void *b);
 extern void EfxNode_ProcessActivationSlots(s32 a, void *b, u32 c);
@@ -73,7 +73,7 @@ void EfxElement_UpdateOamSpriteCurves(S *o)
         Vec3_MultiplyComponentsFx32InPlace(ob + 0x100, ob + 0xe0);
     }
     {
-        s32 x = func_ov000_01ffed38((u8 *)p + 0x130, *(s32 *)(ob + 0x28));
+        s32 x = Curve_EvaluateLinearIntegerChannel((u8 *)p + 0x130, *(s32 *)(ob + 0x28));
         *(s32 *)(ob + 0x210) = x;
         if (x < 0) {
             *(s32 *)(ob + 0x210) = 0;
@@ -82,7 +82,7 @@ void EfxElement_UpdateOamSpriteCurves(S *o)
         }
     }
     {
-        s32 x = func_ov000_01ffed38((u8 *)p + 0x140, *(s32 *)(ob + 0x28));
+        s32 x = Curve_EvaluateLinearIntegerChannel((u8 *)p + 0x140, *(s32 *)(ob + 0x28));
         *(s32 *)(ob + 0x214) = x;
         if (x < 0) {
             *(s32 *)(ob + 0x214) = 0;
@@ -91,7 +91,7 @@ void EfxElement_UpdateOamSpriteCurves(S *o)
         }
     }
     {
-        u32 r = func_ov000_01fff668((u8 *)p + 0x50, *(s32 *)(ob + 0x28));
+        u32 r = Curve_EvaluateColorChannels((u8 *)p + 0x50, *(s32 *)(ob + 0x28));
         u32 k;
         *(u32 *)(ob + 0x1d4) = r;
         k = *(u32 *)(ob + 0x1d0);

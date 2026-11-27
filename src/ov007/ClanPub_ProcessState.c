@@ -45,7 +45,7 @@ extern BOOL SaveData_GetFlag(u32 a);
 extern void SaveData_SetFlag(u32 a, u32 b);
 extern BOOL func_ov007_02133fdc(ClanPubStateAccess *a);
 extern void func_ov007_0213413c(ClanPubStateAccess *a, u32 b);
-extern BOOL func_ov007_0213dca8(u32 a, ClanPubWidgetEventAccess *b);
+extern BOOL MenuWidget_TryReadContentSelectionResult(u32 a, ClanPubWidgetEventAccess *b);
 extern void ClanPub_HandleUnitScrollInput(ClanPubStateAccess *a);
 extern void MenuWidget_SetInteractionEnabled(u32 a, u32 b);
 extern void func_ov007_02134040(ClanPubStateAccess *a);
@@ -107,7 +107,7 @@ u32 ClanPub_ProcessState(ClanPubStateAccess *window)
             break;
         }
         func_ov007_0213413c(window, 1);
-        if (func_ov007_0213dca8(window->f2c8, &event) == 0) {
+        if (MenuWidget_TryReadContentSelectionResult(window->f2c8, &event) == 0) {
             ClanPub_HandleUnitScrollInput(window);
             break;
         }

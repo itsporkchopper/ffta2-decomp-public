@@ -10,7 +10,7 @@ extern void G3X_SetClearColor(s32, s32, s32, s32, s32);
 extern u8 *Battle_GetContext(void);
 extern u32 Unit_GetByBattleSlot(u32);
 extern void UnitActor_SetAlpha(void *, u32);
-extern u32 func_0208ffd0(s32);
+extern u32 Map_GetEnvironmentLayerAlpha(s32);
 extern void Map_SetEnvironmentLayerAlpha(s32, u32);
 extern void Map_GetViewPosition(s16 *, s16 *);
 extern void Map_FitViewToMapBounds(s32);
@@ -48,8 +48,8 @@ extern void Map_SetViewPosition(s32, s32);
 extern void GX_SetBankForSubOBJ(s32);
 extern void func_020a1ac0(void);
 extern void Scene_ResumeRuntimeTaskSubset(s32);
-extern void func_0206f724(void);
-extern s32 func_0206f714(void);
+extern void Battle_StartActorAuxiliaryGraphicsLoad(void);
+extern s32 Battle_AreActorAuxiliaryGraphicsLoaded(void);
 extern void func_020ab928(void);
 extern s32 func_020abb44(void);
 extern void Map_RequestTexturePaletteReload(void);
@@ -111,7 +111,7 @@ void DualScreen3D_RunEffectTask(S *self)
         p = (N *)p->next;
     lc:
         if (p != 0) goto lb;
-        n = func_0208ffd0(1);
+        n = Map_GetEnvironmentLayerAlpha(1);
         if (n > 1) {
             Map_SetEnvironmentLayerAlpha(1, (u8)(n - 1));
             flag2 = 0;
@@ -198,9 +198,9 @@ void DualScreen3D_RunEffectTask(S *self)
     func_020a1ac0();
     GraphicsTransfer_SetImmediateMode(1);
     Scene_ResumeRuntimeTaskSubset(2);
-    func_0206f724();
+    Battle_StartActorAuxiliaryGraphicsLoad();
     Scene_ResumeRuntimeTaskSubset(3);
-    UNTIL(func_0206f714());
+    UNTIL(Battle_AreActorAuxiliaryGraphicsLoaded());
     func_020ab928();
     UNTIL(func_020abb44());
     Map_RequestTexturePaletteReload();

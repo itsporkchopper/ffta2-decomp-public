@@ -9,7 +9,7 @@ extern void EfxElement_ReleaseThunk(void *o, void *x);
 extern u16 FX_Atan2Idx(s32 a, s32 b);
 extern void EfxElement_InitColorModulation(void *o, void *a, void *b);
 extern void Color_MultiplyRgbaBytes(void *a, void *b, void *c);
-extern s32 func_ov000_01ffed38(void *a, s32 b);
+extern s32 Curve_EvaluateLinearIntegerChannel(void *a, s32 b);
 extern s32 func_02034164(void *a, void *b, s32 c);
 extern u8 *func_02037498(void *a, void *b);
 
@@ -108,7 +108,7 @@ void func_02033a34(O *o, void *arg)
     w.s.b4 = o->b256;
     w.s.b5 = o->b257;
     w.s.f42 = q->f48;
-    c = func_ov000_01ffed38((u8 *)q + 0x30, o->f28);
+    c = Curve_EvaluateLinearIntegerChannel((u8 *)q + 0x30, o->f28);
     y = c >> 31;
     data_02128b8c.f0 = q->f49a;
     data_02128b8c.f8 = c;

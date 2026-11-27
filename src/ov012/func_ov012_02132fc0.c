@@ -14,7 +14,7 @@ extern void EventScript_CreateQueueTask(s32);
 extern void func_02093a8c(s32, s32, s32);
 extern void func_02093e0c(s32);
 extern void EventScript_Enqueue(s32);
-extern void func_020917bc(s32);
+extern void EventScript_SetDefaultOriginSceneId(s32);
 extern void Scene_SetSubmode(s32);
 extern void EventScript_LoadResourcesFromSavedSelection(s32);
 extern void EventScript_RequestQueueStart(void);
@@ -64,7 +64,7 @@ void func_ov012_02132fc0(u32 *self) {
         func_02093a8c(0xffff, 0, 0);
         func_02093e0c(0x2a);
         EventScript_Enqueue(0);
-        func_020917bc(7);
+        EventScript_SetDefaultOriginSceneId(7);
         Scene_SetSubmode(0);
         EventScript_LoadResourcesFromSavedSelection(0);
         EventScript_RequestQueueStart();

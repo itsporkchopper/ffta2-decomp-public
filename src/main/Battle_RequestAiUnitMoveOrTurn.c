@@ -8,11 +8,11 @@ extern u8 *Battle_GetContext(void);
 extern void *UnitActor_FindByUnit(void *, void *);
 extern u32 Unit_GetBattleSlotProperty(void *, s32);
 extern void *Battle_GetDirectionTowardFilteredUnitOrRandom(void *);
-extern void func_020c3940(void *, void *);
+extern void Battle_QueueAiUnitTurn(void *, void *);
 extern u32 BattleSlot_GetProperty(u32, s32);
 extern u32 func_020c09ec(T *, u32, u32, u32);
 extern E *func_02082a50(u8 *);
-extern void func_02082a30(u8 *, E *);
+extern void Battle_AppendActionCommand(u8 *, E *);
 
 #pragma opt_lifetimes off
 u32 Battle_RequestAiUnitMoveOrTurn(void **o, u32 x, u32 y)
@@ -28,7 +28,7 @@ u32 Battle_RequestAiUnitMoveOrTurn(void **o, u32 x, u32 y)
     a = Unit_GetBattleSlotProperty(*o, 0x2e) & 0xff;
     b = Unit_GetBattleSlotProperty(*o, 0x2f) & 0xff;
     if (a == x && b == y) {
-        func_020c3940(o, Battle_GetDirectionTowardFilteredUnitOrRandom(o));
+        Battle_QueueAiUnitTurn(o, Battle_GetDirectionTowardFilteredUnitOrRandom(o));
         return 1;
     }
     if (((T *)t)->fc0 == 0) {
@@ -38,7 +38,7 @@ u32 Battle_RequestAiUnitMoveOrTurn(void **o, u32 x, u32 y)
         if (id != 0) {
             e = func_02082a50(Battle_GetContext());
             e->f1b |= 1;
-            func_02082a30(Battle_GetContext(), e);
+            Battle_AppendActionCommand(Battle_GetContext(), e);
             e->f10 = 0x40000000;
             e->f18 = x;
             e->f19 = y;

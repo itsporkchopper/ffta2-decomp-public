@@ -1,11 +1,11 @@
 #include "types.h"
 
 extern void *EfxElementResource_RelocateBaseChannels(void *p, s32 a);
-extern void func_ov000_01fff9fc(void *p, s32 a);
+extern void Curve_RelocateColorTables(void *p, s32 a);
 extern void Curve_RelocateVectorTables(void *p, s32 a);
 extern void Curve_RelocateChannelTables(void *p, s32 a);
-extern void func_ov000_01ffee54(void *p, s32 a);
-extern void func_ov000_01fffa38(void *p, s32 a);
+extern void Curve_RelocateLinearChannelTables(void *p, s32 a);
+extern void EfxElementResource_RelocateComponentBlock(void *p, s32 a);
 extern void *func_02036aac(s32 a, s32 b, s32 c);
 
 typedef struct { u8 b[0xd8]; } ED8;
@@ -23,16 +23,16 @@ void *EfxElementResource_RelocateAndResolveReferences(P *elementResource, s32 re
     u8 *referenceSelectors;
     s32 i;
     EfxElementResource_RelocateBaseChannels(elementResource, relocationDelta);
-    func_ov000_01fff9fc((u8 *)elementResource + 0x50, relocationDelta);
+    Curve_RelocateColorTables((u8 *)elementResource + 0x50, relocationDelta);
     Curve_RelocateVectorTables((u8 *)elementResource + 0x94, relocationDelta);
     Curve_RelocateVectorTables((u8 *)elementResource + 0xc8, relocationDelta);
     Curve_RelocateVectorTables((u8 *)elementResource + 0xfc, relocationDelta);
     Curve_RelocateChannelTables((u8 *)elementResource + 0x130, relocationDelta);
-    func_ov000_01ffee54((u8 *)elementResource + 0x140, relocationDelta);
+    Curve_RelocateLinearChannelTables((u8 *)elementResource + 0x140, relocationDelta);
     i = 0;
     goto c1;
 b1:
-    func_ov000_01fffa38(&elementResource->componentBlocks[i], relocationDelta);
+    EfxElementResource_RelocateComponentBlock(&elementResource->componentBlocks[i], relocationDelta);
     i++;
 c1:
     if (i < 4) goto b1;

@@ -45,11 +45,11 @@ extern u32 func_ov007_0213e65c(void *, u32);
 extern void UiWindow_RequestDefaultNumericWindowClose(void);
 extern u32 func_020f67f8(u32);
 extern u32 MenuWidget_IsReady(u32);
-extern u32 func_ov007_0213dca8(u32, void *);
+extern u32 MenuWidget_TryReadContentSelectionResult(u32, void *);
 extern void MenuWidget_CopyListSelectionSnapshot(u32, void *);
 extern u32 func_ov007_0213db68(u32);
 extern void func_ov007_0213db9c(u32, s32);
-extern void func_ov007_0213dbe4(u32, void *);
+extern void MenuWidget_TryCopyCompositePageSelection(u32, void *);
 extern u32 func_ov007_0213da58(u32);
 extern s32 func_020f77b4(void *);
 extern void MenuWidget_ReconfigureCompositeMenu(u32, u32, u32, void *);
@@ -152,7 +152,7 @@ s32 func_020f795c(Sx *self)
             self->b82 = 2;
             return 0x13;
         }
-        if (func_ov007_0213dca8(*(u32 *)((u8 *)self + 0xd0), &l.tc) == 0) break;
+        if (MenuWidget_TryReadContentSelectionResult(*(u32 *)((u8 *)self + 0xd0), &l.tc) == 0) break;
         data_02131b7c.q->b3 = l.tc.a;
         data_02131b7c.q->b2 = l.tc.b;
         data_02131b7c.q->h4 = l.tc.h;
@@ -185,12 +185,12 @@ s32 func_020f795c(Sx *self)
             break;
         } else {
             u32 r4;
-            if (func_ov007_0213dca8(*(u32 *)((u8 *)self + 0xd4), &l.t8) != 0) {
+            if (MenuWidget_TryReadContentSelectionResult(*(u32 *)((u8 *)self + 0xd4), &l.t8) != 0) {
                 data_02131b7c.q->b3 = l.t8.a;
                 r4 = 0;
                 data_02131b7c.q->b2 = l.t8.b;
                 data_02131b7c.q->h4 = l.t8.h;
-                func_ov007_0213dbe4(*(u32 *)((u8 *)self + 0xd4), (u8 *)data_02131b7c.q + 0x458);
+                MenuWidget_TryCopyCompositePageSelection(*(u32 *)((u8 *)self + 0xd4), (u8 *)data_02131b7c.q + 0x458);
                 if (data_02131b7c.q->b3 == 5) {
                     data_02131b7c.q->f45c = (u32)data_02131b7c.q + 0x458;
                     r4 = 1;
@@ -207,7 +207,7 @@ s32 func_020f795c(Sx *self)
                 if (func_ov007_0213da58(*(u32 *)((u8 *)self + 0xd4)) == 0) break;
                 v = func_020f77b4(self);
                 if (v == -1) break;
-                func_ov007_0213dbe4(*(u32 *)((u8 *)self + 0xd4), &l.h4);
+                MenuWidget_TryCopyCompositePageSelection(*(u32 *)((u8 *)self + 0xd4), &l.h4);
                 func_ov007_0213db9c(*(u32 *)((u8 *)self + 0xd4), 0);
                 v = (u16)v;
                 MenuWidget_ReconfigureCompositeMenu(*(u32 *)((u8 *)self + 0xd4), data_02131b7c.q->b2, v, &l.h4);

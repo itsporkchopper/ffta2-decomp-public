@@ -20,7 +20,7 @@ extern void Msg_CopyRecord(u16, void *);
 extern void MI_CpuFill8(void *, int, int);
 extern int Obj_CreateMessageWindow(C *, void *);
 extern void Obj_RequestOpenById(int);
-extern int func_02053d0c(int);
+extern int Obj_GetWindowChoiceIndexById(int);
 extern int Obj_GetChoiceIndexById(int);
 extern void Obj_SetChoiceDisabledWithTextColorById(int, int, int);
 extern int Obj_GetStateById(int);
@@ -73,12 +73,12 @@ int Auction_ShowChoiceMessageWithDescription(O *task, u32 id, int val)
     windowConfig.w2 = 1;
     choiceWindowId = Obj_CreateMessageWindow(&windowConfig, messageRecord);
     Obj_RequestOpenById(choiceWindowId);
-    markedChoiceIndex = func_02053d0c(choiceWindowId);
+    markedChoiceIndex = Obj_GetWindowChoiceIndexById(choiceWindowId);
     previousChoiceIndex = Obj_GetChoiceIndexById(choiceWindowId);
     if (!q->f4) {
         Obj_SetChoiceDisabledWithTextColorById(choiceWindowId, (markedChoiceIndex ^ 1) & 0xff, 1);
     }
-    Msg_CopyRecord(descriptionMessageIds[func_02053d0c(choiceWindowId)], messageRecord);
+    Msg_CopyRecord(descriptionMessageIds[Obj_GetWindowChoiceIndexById(choiceWindowId)], messageRecord);
     MI_CpuFill8(&windowConfig, 0, 0x24);
     windowConfig.w7 = 1;
     windowConfig.w2 = 1;

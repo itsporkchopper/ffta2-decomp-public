@@ -49,8 +49,8 @@ extern u32 func_020af8a4();
 extern void func_020af834(u32 v);
 extern u32 func_020afa64();
 extern void func_020af900(u32 v);
-extern void func_020e62b4(u32 h, u32 v);
-extern void func_020e62e0(u32 h, void *p);
+extern void UiWindow_SetResourceRequestPaused(u32 h, u32 v);
+extern void UiWindow_SetResourceRequestLoopRange(u32 h, void *p);
 extern void SndPlayer_Start(void *p, u32 v);
 extern void SndPlayer_FadeVolume(u32 a, u32 b, u32 c);
 extern const u32 data_0211b188[];
@@ -228,19 +228,19 @@ top:
         break;
     case 17:
     case 18:
-        if (o->tab[e->p] != 0) func_020e62b4(o->tab[e->p], type == 0x11);
+        if (o->tab[e->p] != 0) UiWindow_SetResourceRequestPaused(o->tab[e->p], type == 0x11);
         r6 = 1;
         break;
     case 19: {
         u32 *p = (u32 *)e->p;
         if (p != 0) {
-            if (o->tab[p[0]] != 0) func_020e62e0(o->tab[p[0]], p + 1);
+            if (o->tab[p[0]] != 0) UiWindow_SetResourceRequestLoopRange(o->tab[p[0]], p + 1);
         }
         r6 = 1;
         break;
     }
     case 20:
-        if (o->tab[e->p] != 0) func_020e62e0(o->tab[e->p], 0);
+        if (o->tab[e->p] != 0) UiWindow_SetResourceRequestLoopRange(o->tab[e->p], 0);
         r6 = 1;
         break;
     case 21:

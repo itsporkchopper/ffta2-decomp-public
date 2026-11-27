@@ -9,7 +9,7 @@ typedef struct {
     u8 pad2[0xb0 - 0xa4];
     u32 b0, b4, b8, bc;
 } N;
-extern void func_02036d10(N *);
+extern void Efx_ReleaseTextureResourcePayload(N *);
 
 void Efx_InitializeTextureResourceDescriptor(N *n, K *k) {
     n->f0 = 0;
@@ -23,5 +23,5 @@ void Efx_InitializeTextureResourceDescriptor(N *n, K *k) {
     n->b4 = 0;
     n->bc = -1;
     n->fl &= ~1;
-    func_02036d10(n);
+    Efx_ReleaseTextureResourcePayload(n);
 }

@@ -1,6 +1,6 @@
 #include "types.h"
 extern u32 EventScript_GetSelectionCount(void);
-extern s32 func_02091608(void);
+extern s32 EventScript_IsEffectLoadRequestAccepted(void);
 extern void MI_CpuFill8(void *d, u32 v, u32 n);
 extern u32 EventScript_GetSelectionValue(u32 a);
 extern u32 Unit_ResolveSelector(u32 a);
@@ -21,7 +21,7 @@ s32 EventScript_OpCreateSelectedEfxInstance(u8 *self, u8 *p) {
     u32 n;
     u32 t;
     n = EventScript_GetSelectionCount();
-    if (func_02091608() == 0) return 0x10;
+    if (EventScript_IsEffectLoadRequestAccepted() == 0) return 0x10;
     MI_CpuFill8(buf, 0, 0x12);
     t = p[2] & 0xf;
     if (t == 4) {

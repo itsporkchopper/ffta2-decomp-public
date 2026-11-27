@@ -5,13 +5,13 @@ typedef struct S { u8 pad0[0xc]; E *nodeResource; u8 pad1[0x40 - 0x10]; s32 loca
 typedef struct O { u8 pad[0x6c]; s32 emissionPositionX, emissionPositionY, emissionPositionZ, pad78, positionDeltaX, positionDeltaY, positionDeltaZ; u8 pad2[0xec - 0x88]; E *nodeResource; } O;
 
 extern void func_0202c22c(O *o, s32 t);
-extern void func_0202c3f4(O *o, s32 t);
-extern void func_0202c714(O *o, s32 t);
-extern void func_0202ca30(O *o, s32 t);
-extern void func_0202ced4(O *o, s32 t);
+extern void EfxNode_EvaluatePlanarRadialEmission(O *o, s32 t);
+extern void EfxNode_EvaluateSpatialRadialEmission(O *o, s32 t);
+extern void EfxNode_EvaluateBoxEmission(O *o, s32 t);
+extern void EfxNode_EvaluateCylindricalEmission(O *o, s32 t);
 extern void func_0202d250(O *o, s32 t);
-extern void func_0202d574(O *o, s32 t);
-extern void func_0202d890(O *o, s32 t);
+extern void EfxNode_EvaluateDiscreteRadialEmission(O *o, s32 t);
+extern void EfxNode_EvaluatePointTableEmission(O *o, s32 t);
 
 void EfxNode_EvaluateEmissionState(O *node, s32 evaluationInput, S *sourceElement)
 {
@@ -26,13 +26,13 @@ void EfxNode_EvaluateEmissionState(O *node, s32 evaluationInput, S *sourceElemen
         node->positionDeltaZ = 0;
         break;
     case 1: func_0202c22c(node, evaluationInput); break;
-    case 2: func_0202c3f4(node, evaluationInput); break;
-    case 3: func_0202c714(node, evaluationInput); break;
-    case 4: func_0202ca30(node, evaluationInput); break;
-    case 5: func_0202ced4(node, evaluationInput); break;
+    case 2: EfxNode_EvaluatePlanarRadialEmission(node, evaluationInput); break;
+    case 3: EfxNode_EvaluateSpatialRadialEmission(node, evaluationInput); break;
+    case 4: EfxNode_EvaluateBoxEmission(node, evaluationInput); break;
+    case 5: EfxNode_EvaluateCylindricalEmission(node, evaluationInput); break;
     case 6: func_0202d250(node, evaluationInput); break;
-    case 7: func_0202d574(node, evaluationInput); break;
-    case 8: func_0202d890(node, evaluationInput); break;
+    case 7: EfxNode_EvaluateDiscreteRadialEmission(node, evaluationInput); break;
+    case 8: EfxNode_EvaluatePointTableEmission(node, evaluationInput); break;
     }
     if (sourceElement == 0) return;
     switch (node->nodeResource->k2) {

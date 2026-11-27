@@ -30,7 +30,7 @@ extern void *PartyMenu_GetSelectedEntry(Self *);
 extern void ItemInfo_SetComparisonItem(u16);
 extern void UiTextPanel_SetNormalBrightnessById(s32, s32);
 extern s32 HelpWindow_IsClosed(void);
-extern s32 func_ov011_0213dcd8(void *, u16, s32, s32, s32);
+extern s32 PartyMenu_ProcessHelpWindowRequest(void *, u16, s32, s32, s32);
 
 s32 PartyMenu_UpdateComparisonItemAndHelp(Self *self, u32 *msg) {
     E *e;
@@ -54,5 +54,5 @@ s32 PartyMenu_UpdateComparisonItemAndHelp(Self *self, u32 *msg) {
             flag = 1;
         }
     }
-    return func_ov011_0213dcd8(self->q, e->h8e, 0, flag, 0);
+    return PartyMenu_ProcessHelpWindowRequest(self->q, e->h8e, 0, flag, 0);
 }

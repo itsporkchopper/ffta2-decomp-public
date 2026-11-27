@@ -65,7 +65,7 @@ extern void UiWindow_FinalizeLoadedMessageRequest(O *o);
 extern void Obj_RequestCloseIfNeeded(s32 h);
 extern void Obj_RequestCloseById(s32 h);
 extern void Obj_DestroyById(s32 *h);
-extern s32 func_020e5490(O *o);
+extern s32 UiWindow_IsRequestReadyToAdvance(O *o);
 extern u32 Pad_GetPressed(void);
 extern void UiSequence_RequestAdvance(O *o);
 
@@ -151,7 +151,7 @@ s32 UiWindow_HandleLoadedMessageRequest(O *o, M *m)
         break;
     case 12:
         if (o->fb6 != 0) {
-            if (func_020e5490(o) != 0) {
+            if (UiWindow_IsRequestReadyToAdvance(o) != 0) {
                 if (o->fba >= o->fb8) {
                     if (o->fb6 & Pad_GetPressed()) {
                         UiSequence_RequestAdvance(o);

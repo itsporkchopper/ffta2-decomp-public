@@ -14,7 +14,7 @@ extern u32 *func_020bca7c(void);
 extern u8 *Battle_GetContext(void);
 extern void func_020bcea8(u32 a);
 extern void Map_GetViewPosition(s16 *a, s16 *b);
-extern void func_02091a4c(s32 a, s32 b);
+extern void EventScript_SetSavedMapViewPosition(s32 a, s32 b);
 extern void func_02096050(void);
 extern s32 EventAudio_IsStreamActive(void);
 extern void AudioStream_FadeVolumePercent(u32 a, u32 b);
@@ -53,7 +53,7 @@ s32 SaveMenu_RunSceneSaveSequence(T *t)
     *p |= 0x200;
     func_020bcea8(*(u32 *)(Battle_GetContext() + 0xc918));
     Map_GetViewPosition(&pr[1], &pr[0]);
-    func_02091a4c(pr[1], pr[0]);
+    EventScript_SetSavedMapViewPosition(pr[1], pr[0]);
     func_02096050();
     if (EventAudio_IsStreamActive() != 0) {
         AudioStream_FadeVolumePercent(0x20, 0);

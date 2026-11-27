@@ -34,7 +34,7 @@ typedef struct {
 } P;
 
 extern s32 Map_GetTileInfo(void *, u32, u32);
-extern s32 func_02042ae0(P *, P *, s8, s8);
+extern s32 Map_GetTileSurfaceConnectionFlags(P *, P *, s8, s8);
 
 static inline s32 is2(P *p)
 {
@@ -64,5 +64,5 @@ s32 Map_AreWorldPositionsSurfaceConnected(s32 a, s32 b, s32 c, s32 d, P *p)
             q1.b1 -= 1;
         }
     }
-    return (func_02042ae0(&q1, &q0, dx, dy) & ~0xc000) != 0;
+    return (Map_GetTileSurfaceConnectionFlags(&q1, &q0, dx, dy) & ~0xc000) != 0;
 }

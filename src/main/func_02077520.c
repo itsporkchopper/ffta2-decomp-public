@@ -127,7 +127,7 @@ extern s32 func_02047104(u16);
 extern s32 func_020984d8(s32);
 extern u8 Battle_GetDirectionToFilteredUnitCentroid(s32, u32, u32);
 extern s32 func_020967dc(s32);
-extern s32 func_0209648c(u32, u32, u32, u32, s32);
+extern s32 Unit_FindOrCreateFromEventTemplate(u32, u32, u32, u32, s32);
 extern void func_02066b14(s32);
 extern s32 MenuGraphics_AppendUnitResourceLoad(s32);
 extern void UnitActor_SetVisibleByUnit(s32, s32);
@@ -861,7 +861,7 @@ c79aa0:
             dirv = Battle_GetDirectionToFilteredUnitCentroid(flg(a3, 1) == 0, sc4[0], sc4[1]);
             hv = func_020967dc(0x7f);
             if (hv != 0xff) {
-                hv = func_0209648c((u8)hv, 0x80, sc4[0], sc4[1], dirv);
+                hv = Unit_FindOrCreateFromEventTemplate((u8)hv, 0x80, sc4[0], sc4[1], dirv);
                 func_02066b14(hv);
                 MenuGraphics_AppendUnitResourceLoad(hv);
                 UnitActor_SetVisibleByUnit(hv, 1);

@@ -9,8 +9,8 @@ typedef struct {
 extern u16 Pad_GetPressed(void);
 extern u16 Pad_GetRepeat(void);
 extern void MenuWidget_MapTouchHitToPadInput(s32, u16 *, u16 *, s32);
-extern u32 func_ov007_021420d0(s32);
-extern u32 func_ov007_02142100(s32);
+extern u32 MenuWidget_GetPreviousGridEntryId(s32);
+extern u32 MenuWidget_GetNextGridEntryId(s32);
 extern u32 MenuWidget_GetStoredGridEntryId(s32);
 extern u32 MenuWidget_GetCurrentGridCellEntryId(s32);
 extern u32 func_020f5e4c(u32);
@@ -30,10 +30,10 @@ u32 MenuWidget_ReadGridEntryCycleInput(S *s)
     r4 = r7;
     MenuWidget_MapTouchHitToPadInput(s->f9c, &a[1], &a[0], 0x100);
     if (a[0] & 0x200) {
-        r5 = func_ov007_021420d0(s->fa0);
+        r5 = MenuWidget_GetPreviousGridEntryId(s->fa0);
         r7 = 1;
     } else if (a[0] & 0x100) {
-        r5 = func_ov007_02142100(s->fa0);
+        r5 = MenuWidget_GetNextGridEntryId(s->fa0);
     } else {
         return 0xffff;
     }
