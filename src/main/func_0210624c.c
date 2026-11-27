@@ -23,7 +23,7 @@ extern u32 ResourceLoad_Start(void *, u32, void *);
 extern void UiObj_SetRect(S *, s32, s32, u32, u32);
 extern void MenuWidget_SetResourceSource(u32);
 extern void func_ov007_0213d7ac(u32);
-extern void func_0210cc20(u32);
+extern void ItemSelect_SetSelectionConfirmationSuppressed(u32);
 extern void func_020f54d0(void);
 extern void UiObj_ShowTree(S *);
 extern s32 func_020f5268(u32);
@@ -54,7 +54,7 @@ s32 func_0210624c(S *self, M *msg)
         UiObj_SetRect(self, 0, 0, 0x100, 0xc0);
         MenuWidget_SetResourceSource(1);
         func_ov007_0213d7ac(0);
-        func_0210cc20(1);
+        ItemSelect_SetSelectionConfirmationSuppressed(1);
         data_02132400.f0 = self;
         break;
     case 7:

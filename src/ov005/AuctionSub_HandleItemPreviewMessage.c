@@ -14,7 +14,7 @@ extern void UiText_SetMessage(void *, u16, u32);
 extern void UiObj_SetRect(void *, s32, s32, u32, u32);
 extern void UiObj_ConfigureTransitions(void *, void *);
 extern void UiObj_ShowTree(void *);
-extern void func_020b0c04(void *, u32);
+extern void UiImage_SetTexture(void *, u32);
 extern void UiImage_QueueTextureUpload(void *, u32, void *, u32);
 extern void UiImage_SetPaletteIndex(void *, u32);
 extern s32 Stub_ReturnZero(void *, u32);
@@ -43,7 +43,7 @@ s32 AuctionSub_HandleItemPreviewMessage(Obj *o, s32 *msg)
         UiObj_ConfigureTransitions(o, &t);
         UiObj_ShowTree(o);
         w = UiElement_FindById(o->sub24, 2);
-        func_020b0c04(w, *(u32 *)(gAuctionSub + 0x3fc));
+        UiImage_SetTexture(w, *(u32 *)(gAuctionSub + 0x3fc));
         UiImage_QueueTextureUpload(w, 0, gAuctionSub + 0x400, 0x80);
         UiImage_SetPaletteIndex(w, *(u32 *)(gAuctionSub + 0x480));
     } else {

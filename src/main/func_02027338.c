@@ -35,7 +35,7 @@ extern void *data_02128b80;
 extern void G3_MultMtx43(void *p);
 extern void MTX_Scale43_(void *p, s32 a, s32 b, s32 c);
 extern void Efx_CopyInstanceStateToContext(O *o);
-extern void func_020391f4(void);
+extern void EfxNode_DrawAllThunk(void);
 
 u32 func_02027338(s32 idx)
 {
@@ -75,7 +75,7 @@ glob:
     gEfxCurrentInstance = n;
     data_02128b80 = (u8 *)n + 0x88;
     Efx_CopyInstanceStateToContext(n);
-    func_020391f4();
+    EfxNode_DrawAllThunk();
 next:
     n = nx;
     r->b = 1;

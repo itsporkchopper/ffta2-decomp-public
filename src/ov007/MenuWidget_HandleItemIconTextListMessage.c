@@ -17,7 +17,7 @@ extern BOOL MenuWidget_DrawItemIconTextListItem(u8 *p, u8 *base, u32 unused, s32
 extern u32 ResourceLoad_Start(u8 *a, u32 b, u8 *c);
 extern u32 func_020e524c(u32 a);
 extern void ResourceLoad_RequestDestroy(u32 a);
-extern void func_020b0c04(u8 *e, u32 a);
+extern void UiImage_SetTexture(u8 *e, u32 a);
 extern void UiObj_SetRect(u8 *p, s32 a, s32 b, u32 c, u32 d);
 extern void UiObj_ConfigureTransitions(u8 *p, MenuWidgetTransitionWords *t);
 extern void UiObj_ShowTree(u8 *p);
@@ -62,7 +62,7 @@ s32 MenuWidget_HandleItemIconTextListMessage(u8 *window, u32 *message)
         } else {
             childWindow = 0;
         }
-        func_020b0c04(UiElement_FindById((u8 *)(childWindow + 0x24), 3), loadedResource);
+        UiImage_SetTexture(UiElement_FindById((u8 *)(childWindow + 0x24), 3), loadedResource);
         transitionWords = gMenuWidgetItemIconTextListTransitions;
         UiObj_ConfigureTransitions(window, &transitionWords);
         UiObj_ShowTree(window);

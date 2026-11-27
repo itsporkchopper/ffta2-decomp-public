@@ -12,13 +12,13 @@ typedef struct {
     u8 f4d;
 } S;
 
-extern S data_ov008_02139b60;
-extern u8 data_ov008_02139b84[];
-extern u8 data_ov008_02139b88[];
-extern u8 data_ov008_02139b8c[];
-extern u8 data_ov008_02139b90[];
+extern S gShopRecipePreviewSelection;
+extern u8 gShopPreviewIngredientSlot0TextObjectId[];
+extern u8 gShopPreviewIngredientSlot1TextObjectId[];
+extern u8 gShopPreviewIngredientSlot2TextObjectId[];
+extern u8 gShopPreviewResultTextObjectId[];
 extern u8 data_ov008_02139ba0[];
-extern s16 data_ov008_02139c6c[];
+extern s16 gShopPreviewGroupLabelRightX[];
 
 extern void Shop_SetPreviewIngredientSlot(s32 v);
 extern void Shop_QueueSubBgIconFallback(u32 v);
@@ -29,7 +29,7 @@ extern void MenuText_UpdateCachedMessage(void *a, u32 b, s32 c, s32 d, u32 e, vo
 
 void Shop_BeginSubDisplayPreviewTransition(u32 mode)
 {
-#define s (&data_ov008_02139b60)
+#define s (&gShopRecipePreviewSelection)
     if (s->f10 == mode) {
         return;
     }
@@ -39,11 +39,11 @@ void Shop_BeginSubDisplayPreviewTransition(u32 mode)
         s->f0 = 0;
         s->f2 = 0;
         s->f4 = 0;
-        Obj_DestroyById(data_ov008_02139b84);
+        Obj_DestroyById(gShopPreviewIngredientSlot0TextObjectId);
         s->f3a = 0;
-        Obj_DestroyById(data_ov008_02139b88);
+        Obj_DestroyById(gShopPreviewIngredientSlot1TextObjectId);
         s->f3c = 0;
-        Obj_DestroyById(data_ov008_02139b8c);
+        Obj_DestroyById(gShopPreviewIngredientSlot2TextObjectId);
         s->f3e = 0;
         Shop_QueueSubBgIconFallback(0);
         Shop_QueueSubBgIconFallback(1);
@@ -58,7 +58,7 @@ void Shop_BeginSubDisplayPreviewTransition(u32 mode)
         s->f48 = 0x30;
         s->f4a = -8;
         Bg_SetSubScroll(3, 0, -s->f48);
-        MenuText_UpdateCachedMessage(data_ov008_02139b90, (u16)(s->f6 + 0x5dc0), data_ov008_02139c6c[0xb], data_ov008_02139c6c[0xc], 3, data_ov008_02139ba0, 0);
+        MenuText_UpdateCachedMessage(gShopPreviewResultTextObjectId, (u16)(s->f6 + 0x5dc0), gShopPreviewGroupLabelRightX[0xb], gShopPreviewGroupLabelRightX[0xc], 3, data_ov008_02139ba0, 0);
         Shop_QueueSubObjItemIcon(0);
     }
 }

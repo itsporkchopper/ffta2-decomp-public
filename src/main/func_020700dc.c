@@ -7,7 +7,7 @@ extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void ScriptVm_BindProgram(u32 a, s32 b, s32 c, s32 d);
 extern u32 *Task_Create(s32 a, void *b, s32 c, s32 d);
 extern void func_020ebef4(void *a, s32 b);
-extern void func_02070074(void);
+extern void BattleCalc_LoadResourcesTask(void);
 void func_020700dc(Q *q)
 {
     void *r5;
@@ -19,7 +19,7 @@ void func_020700dc(Q *q)
         MI_CpuFill8((void *)q->f38, 0, (s32)r5);
         *(Q **)(q->f38 + 0x2d0) = q;
         ScriptVm_BindProgram(q->f38, 0, 0x100, 0);
-        Task_Create(0xc, func_02070074, 0x400, 0xa9)[2] = (u32)q;
+        Task_Create(0xc, BattleCalc_LoadResourcesTask, 0x400, 0xa9)[2] = (u32)q;
     }
     func_020ebef4((u8 *)q + 0x28, 0);
 }

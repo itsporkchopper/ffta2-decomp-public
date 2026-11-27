@@ -1,14 +1,14 @@
 #include "types.h"
 
 extern struct { u8 pad[0xa]; u8 fa; u8 fb; } data_0212ee1e;
-extern s32 func_020894c8(void);
-extern void func_020894b8(s32);
+extern s32 EventScript_GetSceneTransitionState(void);
+extern void EventScript_SetSceneTransitionState(s32);
 extern s32 Map_IsInitialized(void);
 extern void func_02088a54(void);
 extern s32 func_02088ac0(void);
 extern void func_02088b00(void);
 extern s32 FileEntry_AreAllDone(void);
-extern void func_02020070(s32);
+extern void FileEntry_SetReadChunkSize(s32);
 extern void func_02088b30(void);
 extern s32 func_0208f268(void);
 extern s32 func_020917ec(void);
@@ -35,32 +35,32 @@ extern s32 Sound_FinishCommonBankLoads(s32);
 s32 func_02088b58(void)
 {
     s32 a, b, h;
-    switch (func_020894c8()) {
+    switch (EventScript_GetSceneTransitionState()) {
     case 1:
         if (Map_IsInitialized() != 0) {
             func_02088a54();
-            func_020894b8(2);
+            EventScript_SetSceneTransitionState(2);
         }
         break;
     case 2:
         if (func_02088ac0() != 0) {
             func_02088b00();
-            func_020894b8(3);
+            EventScript_SetSceneTransitionState(3);
         }
         break;
     case 3:
         if (FileEntry_AreAllDone() != 0) {
-            func_02020070(0x800);
-            func_020894b8(0);
+            FileEntry_SetReadChunkSize(0x800);
+            EventScript_SetSceneTransitionState(0);
         }
         break;
     case 4:
         func_02088b30();
-        func_020894b8(5);
+        EventScript_SetSceneTransitionState(5);
         break;
     case 5:
         if (func_0208f268() != 0) {
-            func_020894b8(0);
+            EventScript_SetSceneTransitionState(0);
         }
         break;
     case 7:
@@ -73,9 +73,9 @@ s32 func_02088b58(void)
                 SystemData_LoadTable(11, 11 - 0xc);
                 data_0212ee1e.fa = 1;
             }
-            func_020894b8(8);
+            EventScript_SetSceneTransitionState(8);
         } else {
-            func_020894b8(6);
+            EventScript_SetSceneTransitionState(6);
         }
         break;
     case 8:
@@ -95,27 +95,27 @@ s32 func_02088b58(void)
                 SystemData_FreeTable(11);
                 data_0212ee1e.fa = 0;
             }
-            func_020894b8(6);
+            EventScript_SetSceneTransitionState(6);
         }
         break;
     case 6:
         if (FileEntry_AreAllDone() != 0) {
             if (func_0206f084() != 0) {
-                func_02020070(0x800);
+                FileEntry_SetReadChunkSize(0x800);
                 func_020891c4();
                 func_0206f810();
                 MapCursor_DisableGlobal();
                 Map_ReleaseContext();
                 Sound_UnloadCommonBanks(10);
                 Sound_RequestCommonBanks(4);
-                func_020894b8(0xb);
+                EventScript_SetSceneTransitionState(0xb);
             }
         }
         break;
     case 11:
         if (Map_IsContextMissing() != 0) {
             if (Sound_FinishCommonBankLoads(4) != 0) {
-                func_020894b8(0xc);
+                EventScript_SetSceneTransitionState(0xc);
                 return 3;
             }
         }

@@ -10,7 +10,7 @@ extern struct {
     u8 pad[0x7d];
     s8 b7d;
 } data_0211bedc;
-extern u32 func_0202532c(u32);
+extern u32 EfxPool_RequestReleaseThunk(u32);
 
 BOOL func_02024ea0(void)
 {
@@ -23,7 +23,7 @@ BOOL func_02024ea0(void)
         v = data_0211bedc.b7d - 4;
         if (v <= 0) {
             data_0211bedc.b7d = 0;
-            func_0202532c(data_02128014.w8);
+            EfxPool_RequestReleaseThunk(data_02128014.w8);
             data_02128014.w8 = 0;
             data_02128014.wc = 0;
             return 1;

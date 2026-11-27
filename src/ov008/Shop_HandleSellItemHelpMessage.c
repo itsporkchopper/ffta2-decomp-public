@@ -10,7 +10,7 @@ typedef struct {
     u32 o90;
 } O;
 extern L gShopSellItemHelpTransitions;
-extern u32 func_02107120(void);
+extern u32 ItemMenu_GetSharedLayoutResource(void);
 extern R *UiElements_BuildFromLayout(void *a, u32 b, u32 c, void *d);
 extern void UiObj_SetRect(O *o, s32 a, s32 b, u32 c, u32 d);
 extern void UiObj_ConfigureTransitions(O *o, L *l);
@@ -34,7 +34,7 @@ u32 Shop_HandleSellItemHelpMessage(O *o, u32 *msg)
     case 1: {
         R *r;
         L l;
-        u32 t = func_02107120();
+        u32 t = ItemMenu_GetSharedLayoutResource();
         r = getr(o, t);
         UiObj_SetRect(o, r->a, r->b, r->c, r->d);
         l = gShopSellItemHelpTransitions;

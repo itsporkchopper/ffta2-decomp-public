@@ -11,11 +11,11 @@ typedef struct W {
 } W;
 
 extern F *UiElement_FindById(void *, u32);
-extern F *func_020afe8c(void *, s32);
+extern F *UiElement_GetFollowingElement(void *, s32);
 extern s32 func_020e89b4(s32);
 extern s32 func_020e8a70(s32);
 extern s32 func_020e88e8(s32);
-extern u32 func_020b0b98(void *);
+extern u32 UiImage_GetDescriptorTextureRectIndex(void *);
 extern void UiImage_SetTextureRectIndex(void *, u32);
 extern W *func_020e89a0(void);
 extern s32 func_020cad30(s32);
@@ -32,10 +32,10 @@ void WorldMapMini_UpdateAreaIndicatorVisuals(s32 id, u8 *obj)
     }
     x = func_020e8a70(func_020e89b4(id));
     y = func_020e88e8(id);
-    t = func_020afe8c(UiElement_FindById(obj + 0x24, 0x14), id - 1);
+    t = UiElement_GetFollowingElement(UiElement_FindById(obj + 0x24, 0x14), id - 1);
     if (y == 0x20 || x != 0) {
         t->flags |= 0x400000;
-        UiImage_SetTextureRectIndex(t, func_020b0b98(t));
+        UiImage_SetTextureRectIndex(t, UiImage_GetDescriptorTextureRectIndex(t));
     }
     w = func_020e89a0();
     if (func_020cad30(id) == 0) {

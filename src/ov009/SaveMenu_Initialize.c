@@ -31,20 +31,20 @@ extern u32 data_0212f280;
 
 extern void SoftReset_SetInhibit(s32 a);
 extern s32 FileEntry_AreAllDone(void);
-extern void func_02020070(s32 a);
+extern void FileEntry_SetReadChunkSize(s32 a);
 extern void *Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern PreviousSceneState *Scene_GetPreviousState(void);
-extern void func_0210cec4(s32 a);
+extern void SaveMenu_SetMode(s32 a);
 extern void func_020210b4(s32 a);
 extern void GraphicsHeap_Init(s32 a);
 extern void MenuGraphics_ResetSubDisplay(void);
 extern void func_020838e4(s32 a);
 extern u32 Task_Create(s32 a, void *f, s32 b, s32 c);
 extern void func_02083fd0(void);
-extern void func_020840a0(void);
+extern void Scene_DrawUiTask(void);
 extern void func_ov000_01ffb4f0(void);
-extern void func_0208f96c(void);
+extern void Graphics_SubmitFrameCommandsTask(void);
 extern u32 UiTexture_GetOrLoad(s32 a, void *p, s32 b, s32 c);
 extern void UiDsl_InitLoadDescriptor(void *p);
 extern u32 UiDsl_SubmitLoadDescriptor(void *p);
@@ -72,7 +72,7 @@ u32 SaveMenu_Initialize(TaskContextAccess *taskContext)
         if (FileEntry_AreAllDone()) break;
         taskContext->cb(one);
     }
-    func_02020070(0x40000);
+    FileEntry_SetReadChunkSize(0x40000);
     gSaveMenuSlotIoBuffer = Mem_AllocFromHeap(6, 0x3408, 3, 1);
     gSaveMenuRewriteSourceBuffer = Mem_AllocFromHeap(6, 0x3408, 3, 1);
     gSaveMenu = Mem_AllocFromHeap(6, 0x264, 3, 1);
@@ -80,7 +80,7 @@ u32 SaveMenu_Initialize(TaskContextAccess *taskContext)
     data_ov009_02134e60 = 9;
     previousSceneState = *Scene_GetPreviousState();
     if (previousSceneState.a == 2 || previousSceneState.a == 10) {
-        func_0210cec4(2);
+        SaveMenu_SetMode(2);
         data_ov009_02134e60 = 9;
     }
     if (previousSceneState.a == 4) {
@@ -91,9 +91,9 @@ u32 SaveMenu_Initialize(TaskContextAccess *taskContext)
     MenuGraphics_ResetSubDisplay();
     func_020838e4(8);
     gSaveMenu->w8 = Task_Create(6, func_02083fd0, 0, 0xa9);
-    gSaveMenu->wc = Task_Create(6, func_020840a0, 0, 0xad);
+    gSaveMenu->wc = Task_Create(6, Scene_DrawUiTask, 0, 0xad);
     gSaveMenu->w10 = Task_Create(6, func_ov000_01ffb4f0, 0, 0xb0);
-    gSaveMenu->w14 = Task_Create(6, func_0208f96c, 0, 0xac);
+    gSaveMenu->w14 = Task_Create(6, Graphics_SubmitFrameCommandsTask, 0, 0xac);
     UiTexture_GetOrLoad(0, gSaveMenuWinSys1TextureName, 2, 0);
     UiTexture_GetOrLoad(0, gSaveMenuWinMiskTextureName, 2, 0);
     UiTexture_GetOrLoad(0, gSaveMenuComFigureTextureName, 2, 0);
@@ -125,7 +125,7 @@ u32 SaveMenu_Initialize(TaskContextAccess *taskContext)
         if (FileEntry_AreAllDone()) break;
         taskContext->cb(one);
     }
-    func_02020070(0x800);
+    FileEntry_SetReadChunkSize(0x800);
     func_0201f698(1);
     backupProbeResult = func_0210cf9c(gSaveMenuBackupLockId);
     if (backupProbeResult < 0) {

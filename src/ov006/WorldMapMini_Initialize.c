@@ -49,7 +49,7 @@ extern u8 gWorldMapMiniWorldMiniPath[], gWorldMapMiniSsNotRulePalettePath[], gWo
 extern u8 gWorldMapMiniSsRulePalettePath[], gWorldMapMiniSsRuleSelPalettePath[];
 
 extern s32 FileEntry_AreAllDone(void);
-extern void func_02020070(s32);
+extern void FileEntry_SetReadChunkSize(s32);
 extern void *Mem_AllocFromHeap(s32, s32, s32, s32);
 extern void MI_CpuFill8(void *, s32, s32);
 extern u16 *Scene_GetPreviousState(void);
@@ -60,11 +60,11 @@ extern void func_020838e4(s32);
 extern void func_02026454(void);
 extern s32 Task_Create(s32, void *, s32, s32);
 extern void func_02083fd0(void);
-extern void func_020840a0(void);
+extern void Scene_DrawUiTask(void);
 extern void func_ov000_01ffb4f0(void);
 extern void Scene3D_SetupProjection(void);
-extern void func_020a0820(void);
-extern void func_0208f96c(void);
+extern void Efx_UpdateFrameTask(void);
+extern void Graphics_SubmitFrameCommandsTask(void);
 extern void WorldMapMini_BeginSubBgGraphicsLoad(s32);
 extern void MenuGraphics_BeginResourceLoad(void *, s32, s32);
 extern s32 MenuGraphics_FinishSpriteLoad(void *);
@@ -122,7 +122,7 @@ void WorldMapMini_Initialize(WorldMapMiniTaskContext *task)
 
 w0:
     if (FileEntry_AreAllDone() == 0) { task->yieldCallback(1); goto w0; }
-    func_02020070(0x40000);
+    FileEntry_SetReadChunkSize(0x40000);
     data_ov006_02136200 = Mem_AllocFromHeap(6, 0x5d8, 3, 1);
     MI_CpuFill8(data_ov006_02136200, 0, 0x5d8);
     data_ov006_02136200->f248 = -1;
@@ -145,11 +145,11 @@ w0:
     func_020838e4(6);
     func_02026454();
     data_ov006_02136200->f0 = Task_Create(6, func_02083fd0, 0, 0xa9);
-    data_ov006_02136200->f4 = Task_Create(6, func_020840a0, 0, 0xad);
+    data_ov006_02136200->f4 = Task_Create(6, Scene_DrawUiTask, 0, 0xad);
     data_ov006_02136200->f8 = Task_Create(6, func_ov000_01ffb4f0, 0, 0xb0);
     data_ov006_02136200->projectionTaskId = Task_Create(6, Scene3D_SetupProjection, 0, 0xab);
-    data_ov006_02136200->f10 = Task_Create(6, func_020a0820, 0, 0xa8);
-    data_ov006_02136200->f14 = Task_Create(6, func_0208f96c, 0, 0xac);
+    data_ov006_02136200->f10 = Task_Create(6, Efx_UpdateFrameTask, 0, 0xa8);
+    data_ov006_02136200->f14 = Task_Create(6, Graphics_SubmitFrameCommandsTask, 0, 0xac);
     switch (data_ov006_02136100) {
     case 2:
         WorldMapMini_BeginSubBgGraphicsLoad(6);
@@ -278,6 +278,6 @@ w5:
     func_020d0f0c(*(s32 *)(cursorEffect + 4), 1);
 w6:
     if (FileEntry_AreAllDone() == 0) { task->yieldCallback(1); goto w6; }
-    func_02020070(0x800);
+    FileEntry_SetReadChunkSize(0x800);
     func_020e8964(task, 0);
 }

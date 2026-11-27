@@ -51,7 +51,7 @@ extern void UiList_ConfigureGrid(void *, s32, s16, s32);
 extern void func_020b3be0(void *, s32, s32, s32);
 extern u32 Msg_GetString(u16, s32, s32);
 extern void UiText_SetString(void *, u32, s32);
-extern u8 func_020b0b98(void *);
+extern u8 UiImage_GetDescriptorTextureRectIndex(void *);
 extern void UiImage_SetTextureRectIndex(void *, u8);
 extern void UiImage_SetPaletteIndex(void *, u8);
 extern s32 func_020e0ea0(s32);
@@ -116,7 +116,7 @@ s32 PartyMenu_PrepareAbilityListWindow(PartyMenuAbilityWindowAccess *self) {
     useAlternateElements != 0 ? (element = UiElement_FindById(self->x24, 0x15)) : (element = UiElement_FindById(self->x24, 0x10));
     UiText_SetString(element, Msg_GetString(headingMessageId, 0, 0), 0);
     useAlternateElements != 0 ? (element = UiElement_FindById(self->x24, 0x14)) : (element = UiElement_FindById(self->x24, 0xf));
-    textureRectIndex = func_020b0b98(element);
+    textureRectIndex = UiImage_GetDescriptorTextureRectIndex(element);
     switch (self->abilityListMode) {
     case 0x63:
         textureRectIndex = (textureRectIndex + 1) & 0xff;

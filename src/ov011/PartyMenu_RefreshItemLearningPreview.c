@@ -81,7 +81,7 @@ extern u32 _u32_div_f(u32, u32);
 extern void MI_CpuFill8(void *, s32, s32);
 extern void JobLabel_CopyTexture(void *, u32);
 extern void UiList_ConfigureGrid(void *, s32, s16, s32);
-extern void func_020b0c04(void *, void *);
+extern void UiImage_SetTexture(void *, void *);
 extern void UiImage_QueueTextureUpload(void *, s32, void *, s32);
 extern void UiImage_SetPaletteIndex(void *, u32);
 extern void UiText_SetString(void *, u32, s32);
@@ -166,7 +166,7 @@ cond:
     if (i < n) goto body;
     UiList_ConfigureGrid(self->rec, self->rec->h9e, n, 0);
     p = UiElement_FindById(self->x24, 0x13);
-    func_020b0c04(p, self->in->w80);
+    UiImage_SetTexture(p, self->in->w80);
     UiImage_QueueTextureUpload(p, 0, tab, 0x80);
     UiImage_SetPaletteIndex(p, ((Tab *)tab)->b80);
     UiText_SetString(UiElement_FindById(self->x24, 0x14), *(u32 *)(tab + 0x6a0), 0);

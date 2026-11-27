@@ -3,7 +3,7 @@
 extern void OS_DisableMainExArena(void);
 extern void OS_Init(void);
 extern void OS_SetIrqStackWarningOffset(u32 a);
-extern void func_0201eeb4(void);
+extern void Mem_InitializeDefaultHeaps(void);
 extern void OS_InitTick(void);
 extern void OS_InitAlarm(void);
 extern void OS_InitVAlarm(void);
@@ -28,7 +28,7 @@ void System_InitCoreServices(void)
     OS_DisableMainExArena();
     OS_Init();
     OS_SetIrqStackWarningOffset(0x40);
-    func_0201eeb4();
+    Mem_InitializeDefaultHeaps();
     OS_InitTick();
     OS_InitAlarm();
     OS_InitVAlarm();

@@ -32,7 +32,7 @@ extern void UiElement_SetVisibleWithChildren(void *w, u32 v);
 extern void UiNumber_SetValue(void *w, u32 a, u32 v);
 extern void UiText_SetMessage(void *w, u32 s, u32 z);
 extern void UiText_SetString(void *w, void *p, u32 z);
-extern s32 func_020845d8(void);
+extern s32 Text_GetEncodedGlyphLimit(void);
 
 u32 SaveMenu_UpdateSlotRow(u32 a, void *rowElements, u32 c, u32 idx)
 {
@@ -142,7 +142,7 @@ u32 SaveMenu_UpdateSlotRow(u32 a, void *rowElements, u32 c, u32 idx)
         textBytes = summary->textBytes;
         goto cond;
     body:
-        if (textBytes[i] >= func_020845d8()) {
+        if (textBytes[i] >= Text_GetEncodedGlyphLimit()) {
             textBytes[i] = 2;
         }
         i++;

@@ -25,7 +25,7 @@ extern void Efx_WaitForHandleReadyOrAbsent(void *, Vt *);
 extern void func_02024918(void *);
 extern u32 Unit_GetProperty(s32, s32);
 extern void func_0208158c(s32, void *, u32, Vt *);
-extern void func_020249c8(void *);
+extern void Efx_RequestHandleReleaseThunk(void *);
 extern u32 UnitType_FindAbilityEntryIndex(s32, s32);
 extern void func_0206c760(s32, s32, u32, s32);
 extern void func_02063574(s32);
@@ -91,7 +91,7 @@ s32 func_0206cf80(u8 *a0, Vt *vt, s32 p2, s32 p3, s32 p4, u16 p5, s32 p6, s32 p7
         if (p9 != 0 || func_02063524(p2) != 0 || !c400(p2)) {
             func_0208158c(p2, (void *)r5, r7, Battle_GetContext()->vt);
         }
-        if (r5 != 0) func_020249c8((void *)r5);
+        if (r5 != 0) Efx_RequestHandleReleaseThunk((void *)r5);
         if (p9 != 0 || func_02063524(p2) != 0) {
             func_0206c760(p2, 0x3b, (u16)UnitType_FindAbilityEntryIndex(0x3b, 3), 3);
             if (func_02063524(p2) != 0) func_02063574(p2);

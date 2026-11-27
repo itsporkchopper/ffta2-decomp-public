@@ -26,7 +26,7 @@ extern s32 UnitActor_IsQueueEmptyByUnit(s32, void *);
 extern s32 DropItemRenderer_IsLoadFinished(void *);
 extern void Unit_GetTilePosition(void *, void *, void *);
 extern s32 DropItemRenderer_SpawnBounceAtTile(void *, s32, s32);
-extern void func_020249c8(s32);
+extern void Efx_RequestHandleReleaseThunk(s32);
 extern s32 DropItemRenderer_HasInstances(void *);
 extern void DropItemRenderer_Destroy(void *);
 static inline BOOL hasf(void *p) { return (Unit_GetProperty(p, 8) & 0x400) != 0; }
@@ -107,7 +107,7 @@ adv:
     n = func_0207b9a0(list, n);
 next:
     if (n != 0) goto top;
-    func_020249c8(k);
+    Efx_RequestHandleReleaseThunk(k);
     goto c5;
 b5:
     s->f90c->f0c(1);

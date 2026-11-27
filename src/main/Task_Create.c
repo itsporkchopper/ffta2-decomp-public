@@ -9,7 +9,7 @@ typedef struct T {
 extern T *gTaskListHead;
 extern T *gCurrentTask;
 extern T *Mem_AllocFromHeap(u32 a, s32 b, u32 c, s32 d);
-extern void func_0201db2c(void);
+extern void Task_NoopCallback(void);
 extern void func_0201de40(void *p);
 
 #pragma opt_propagation off
@@ -29,7 +29,7 @@ T *Task_Create(u32 a, u32 fn, s32 stk, s16 id)
         if (sz < 0) sz = -sz;
         t = Mem_AllocFromHeap(a, sz, 1, fl);
         t->type = 0;
-        t->fc = (u32)func_0201db2c;
+        t->fc = (u32)Task_NoopCallback;
         t->f10 = fn;
     } else {
         sz = (stk + 0x77) & ~0x1f;

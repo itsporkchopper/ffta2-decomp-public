@@ -7,7 +7,7 @@ typedef struct {
 
 extern s32 FileEntry_AreAllDone(void);
 extern s32 EventAudio_IsStreamActive(void);
-extern void func_02020070(u32);
+extern void FileEntry_SetReadChunkSize(u32);
 extern void MenuUnitList_InitializeRuntime(void);
 extern s32 func_020885bc(void);
 extern void func_ov011_02142e84(void);
@@ -19,9 +19,9 @@ void func_ov011_02143858(Self *self) {
     case 3:
         if (FileEntry_AreAllDone() == 0) return;
         if (EventAudio_IsStreamActive() == 0) {
-            func_02020070(0x40000);
+            FileEntry_SetReadChunkSize(0x40000);
         } else {
-            func_02020070(0x1000);
+            FileEntry_SetReadChunkSize(0x1000);
         }
         MenuUnitList_InitializeRuntime();
         self->w8 = 5;

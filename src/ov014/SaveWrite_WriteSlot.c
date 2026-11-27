@@ -20,7 +20,7 @@ typedef struct {
 typedef struct { u8 p[0xc]; void (*cb)(s32); } Self;
 
 extern s32 func_0210cf9c(s32 a);
-extern s32 func_0210cee4(void);
+extern s32 SaveMenu_GetRememberedSlotIndex(void);
 extern s32 func_0210d52c(void *self, void *p, s32 a);
 extern s32 func_0210d550(void *p);
 extern s32 func_0210d59c(Q *q, s32 *out);
@@ -35,7 +35,7 @@ extern void func_0210d6f4(void *p, void *q);
 extern s32 func_0210d770(void *self, s32 a, void *b, s32 c);
 extern s32 func_0210d828(void *self, Q *q, s32 a, s32 b);
 extern void Obj_CloseAndDestroy(void *self, s32 *h, s32 v);
-extern void func_0210ceb4(s32 a);
+extern void SaveMenu_SetOperationStatus(s32 a);
 
 #pragma opt_propagation off
 s32 SaveWrite_WriteSlot(void *self, u8 *p, s32 arg)
@@ -52,7 +52,7 @@ s32 SaveWrite_WriteSlot(void *self, u8 *p, s32 arg)
     s32 r11;
 
     if (func_0210cf9c(arg) < 0) return 1;
-    r4 = func_0210cee4();
+    r4 = SaveMenu_GetRememberedSlotIndex();
     if (func_0210d52c(self, p, arg) == 1) return 1;
     idx = func_0210d550(p);
     q = &((Q *)p)[idx];
@@ -88,7 +88,7 @@ s32 SaveWrite_WriteSlot(void *self, u8 *p, s32 arg)
         return 1;
     }
     Obj_CloseAndDestroy(self, &h, 0);
-    func_0210ceb4(0);
+    SaveMenu_SetOperationStatus(0);
     return 0;
 }
 #pragma opt_propagation reset

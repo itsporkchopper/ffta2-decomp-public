@@ -24,7 +24,7 @@ extern BOOL func_02058200(u32);
 extern s32 Unit_ResolveSpriteResource(u32, u32);
 extern BOOL UnitActor_IsFogEnabled(O *);
 extern void SpriteFrame_DrawTransformed(void *, s32, s32, s32, s16, s32, s32, u32, s8, s32, u8, s32, s16 *, u16, s16, u16, s32);
-extern s32 func_0203c30c(s32, s32, s32, s32, s16, s32, s8, s32, u8, s32, s32);
+extern s32 SpriteFrame_DrawUnrotated(s32, s32, s32, s32, s16, s32, s8, s32, u8, s32, s32);
 extern BOOL func_02040740(u32);
 extern u8 func_02065d80(u32);
 typedef struct { u8 pad[4]; u32 f4; u8 b0, b1; u8 pad2[2]; } SB;
@@ -170,7 +170,7 @@ void func_02065780(u8 *a, O *o)
             }
             t = r3;
             if (r6 >= 0) r6 = 0;
-            func_0203c30c(r9, r7, (s16)(o->fc8 + s34), o->fca, (s16)(c + r6), r8, zz, sel, t, r11, (u32)&o->fce);
+            SpriteFrame_DrawUnrotated(r9, r7, (s16)(o->fc8 + s34), o->fca, (s16)(c + r6), r8, zz, sel, t, r11, (u32)&o->fce);
         }
     }
 }

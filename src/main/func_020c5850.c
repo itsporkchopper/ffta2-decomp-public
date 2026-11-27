@@ -7,7 +7,7 @@ typedef struct { u8 pad[0x20]; u32 f20; } O;
 extern s32 Unit_GetBattleSlotProperty(u32 a, u32 b);
 extern O *func_020c0dd0(S *s, u32 a, u32 b);
 extern s32 func_020c0e98(S *s, u32 a, u32 b);
-extern s32 func_020c56fc(S *s, s8 *buf, u32 x, u32 y);
+extern s32 Array_ReadSignedByteGridCell(S *s, s8 *buf, u32 x, u32 y);
 extern s32 abs(s32 v);
 extern void func_020c5714(S *s, s8 *buf, u32 x, u32 y, s32 v, u32 add);
 
@@ -37,7 +37,7 @@ void func_020c5850(S *s, s8 *buf, u32 c, u32 d, Pr *list, s32 count)
 body:
     if (list[k].x >= s->w) goto next;
     if (list[k].y >= s->h) goto next;
-    if (func_020c56fc(s, buf, list[k].x, list[k].y) < 0) goto next;
+    if (Array_ReadSignedByteGridCell(s, buf, list[k].x, list[k].y) < 0) goto next;
     {
         flag = 1;
         if (o->f20 & 0x10) {

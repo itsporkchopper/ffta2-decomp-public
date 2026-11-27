@@ -23,7 +23,7 @@ typedef struct {
 extern const u16 gShopSellCategoryPanelTransitions[8];
 extern u8 *gShop[];
 
-extern u32 func_02107120(void);
+extern u32 ItemMenu_GetSharedLayoutResource(void);
 extern R *UiElements_BuildFromLayout(void *a, u32 b, u32 c, void *d);
 extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
 extern void *UiElement_FindById(void *a, u32 b);
@@ -46,7 +46,7 @@ u32 Shop_HandleSellCategoryPanelMessage(M *m, u32 *p)
     case 1: {
         R *r;
         T16 t;
-        u32 q = func_02107120();
+        u32 q = ItemMenu_GetSharedLayoutResource();
         if (m == 0) {
             r = 0;
         } else {

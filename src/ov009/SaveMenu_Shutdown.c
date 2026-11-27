@@ -28,7 +28,7 @@ extern void func_0201f698(s32 a);
 extern void UiObj_RequestDestroy(void *a);
 extern s32 UiObj_TestRegistryAbsence(void *a);
 extern void func_020e0f6c(void);
-extern s32 func_0210cea4(void);
+extern s32 SaveMenu_GetOperationStatus(void);
 extern void func_02112c40(void *a, s32 b);
 extern void Task_Kill(void *a);
 extern void func_02083d20(void);
@@ -65,7 +65,7 @@ void SaveMenu_Shutdown(TaskContextAccess *taskContext)
         taskContext->cb(one);
     }
     func_020e0f6c();
-    if (func_0210cea4() == 2) {
+    if (SaveMenu_GetOperationStatus() == 2) {
         func_02112c40(taskContext, 1);
     }
     one = 1;
@@ -89,7 +89,7 @@ void SaveMenu_Shutdown(TaskContextAccess *taskContext)
     Mem_Free(gSaveMenuRewriteSourceBuffer);
     Mem_Free(gSaveMenu);
     GraphicsHeap_Shutdown();
-    if (func_0210cea4() == 2) {
+    if (SaveMenu_GetOperationStatus() == 2) {
         func_020cab94();
     }
     SoftReset_ClearInhibit(1);

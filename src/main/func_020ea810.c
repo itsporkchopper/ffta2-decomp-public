@@ -17,14 +17,14 @@ typedef struct {
 extern u32 func_020ea7fc(u32 n);
 extern void MI_CpuFill8(void *p, s32 v, u32 n);
 extern u32 *Task_Create(void *a, void *b, s32 c, s32 d);
-extern void func_020ea7c8(void *);
+extern void Text_DrawLineListTask(void *);
 
 void func_020ea810(T *t, u32 n, void *h)
 {
     u32 i;
     MI_CpuFill8(t, 0, func_020ea7fc(n));
     t->f4 = n;
-    t->f8 = Task_Create(h, func_020ea7c8, 0, 0xb9);
+    t->f8 = Task_Create(h, Text_DrawLineListTask, 0, 0xb9);
     t->f8[2] = (u32)t;
     i = 0;
     goto cond;

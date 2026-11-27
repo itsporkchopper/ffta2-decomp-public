@@ -16,7 +16,7 @@ extern void Obj_RequestCloseById(u32 h);
 extern u32 Pad_GetPressed(void);
 extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *a, u8 *b);
-extern void func_020ca4ac(void);
+extern void Touch_ClearFlags(void);
 extern void Obj_CloseAndDestroy(T *t, u32 *h, u32 f);
 
 void func_0201e698(T *t, u32 a, u32 b, u32 c, s32 d, u32 e, u32 f)
@@ -63,7 +63,7 @@ void func_0201e698(T *t, u32 a, u32 b, u32 c, s32 d, u32 e, u32 f)
             u32 r9 = Touch_GetFlags();
             if (Touch_GetPos(&b1, &b0) != 0 && (r9 & 2)) {
                 r10 = 1;
-                func_020ca4ac();
+                Touch_ClearFlags();
             }
             if ((r10 & 3) != 0) break;
             t->f0c(1);

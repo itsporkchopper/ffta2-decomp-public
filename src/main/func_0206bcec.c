@@ -4,7 +4,7 @@ typedef struct { u8 pad[0x3dd0]; s32 f3dd0; u8 pad2[0x9db8 - 0x3dd4]; u8 f9db8[0
 extern G *Battle_GetContext(void);
 extern void ClanPub_CopySlotEvaluationCodes(s32 *, u8 *, s32);
 extern s32 UnitActor_AreAllQueuesEmpty(u8 *);
-extern void func_0206e654(s32, u32, s32);
+extern void UnitActor_ApplyPreviewAnimationByUnit(s32, u32, s32);
 extern void func_0206e544(s32, u32, s32, s32);
 void func_0206bcec(s32 a, s32 flag)
 {
@@ -31,7 +31,7 @@ c2: if (Battle_GetContext() == 0) r = 1; else r = UnitActor_AreAllQueuesEmpty(Ba
     i = 0;
     goto c4;
 b4: if (p[i] != 0) {
-        if (i == 0) func_0206e654(p[i], bp[i], a);
+        if (i == 0) UnitActor_ApplyPreviewAnimationByUnit(p[i], bp[i], a);
         else func_0206e544(p[i], bp[i], 0, a);
     }
     i++;

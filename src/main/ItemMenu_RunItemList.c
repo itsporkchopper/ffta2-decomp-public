@@ -104,12 +104,12 @@ extern s32 Inventory_GetOwnedCount(s32);
 extern s32 func_0210a3d0(u32);
 extern void func_020b3be0(void *, s32, s32, s32);
 extern s32 func_0210aa3c(void);
-extern void func_0210a3b0(s32);
+extern void ItemMenu_SetEquipmentListState(s32);
 extern void UiObj_SetHitTestEnabled();
 extern s32 func_0210a5f8(s32);
 extern void ItemMenu_DismissPanels(s32, s32, void *, void *, void *, void *, void *);
 extern void Sound_PlayMenuEffect(s32);
-extern s32 func_0210a3c0(void);
+extern s32 ItemMenu_GetEquipmentListState(void);
 extern u32 Pad_GetPressed(void);
 extern u32 Pad_GetRepeat(void);
 extern u32 Touch_GetFlags(void);
@@ -298,7 +298,7 @@ c_outer:
     r4 = 1;
     WAITC(r4, func_0210aa3c() == 0)
 L_929c:
-    if (data_02132410.listState->menuMode == 2) func_0210a3b0(2);
+    if (data_02132410.listState->menuMode == 2) ItemMenu_SetEquipmentListState(2);
 L_92b8:
     if (data_02132410.listState->menuMode != 2) goto L_9524;
     if (listPanel->listWidget != 0) {
@@ -311,12 +311,12 @@ L_92b8:
     switch (func_0210a5f8(0)) {
     case 2:
         task->yieldCallback(1);
-        func_0210a3b0(3);
+        ItemMenu_SetEquipmentListState(3);
         goto L_9524;
     case 3:
         if (data_0211e82c.observedSelectionIndex != data_02132410.listState->selectedIndex) {
             data_0211e82c.observedSelectionIndex = data_02132410.listState->selectedIndex;
-            func_0210a3b0(0xa);
+            ItemMenu_SetEquipmentListState(0xa);
         }
         if (data_02132410.f14 != 0) goto L_9524;
         task->yieldCallback(1);
@@ -325,11 +325,11 @@ L_92b8:
     case 8:
     case 9:
     case 10:
-        func_0210a3b0(3);
+        ItemMenu_SetEquipmentListState(3);
         task->yieldCallback(1);
         goto L_92b8;
     case 4:
-        func_0210a3b0(5);
+        ItemMenu_SetEquipmentListState(5);
         if (data_0211e82c.savedCategoryIndex == 9) {
             ItemMenu_DismissPanels(1, 1, task, categoryPanel, listPanel, helpPanel, linkedPanel);
             data_0211e82c.observedSelectionIndex = 0xff;
@@ -340,22 +340,22 @@ L_92b8:
         r4 = 1;
     L_942c:
         if (categoryPanel->f84.closeEventReceived != 0 && listPanel->f84.closeEventReceived != 0 && helpPanel->f84.closeEventReceived != 0) {
-            func_0210a3b0(6);
+            ItemMenu_SetEquipmentListState(6);
             task->yieldCallback(1);
-            func_0210a3b0(0);
+            ItemMenu_SetEquipmentListState(0);
         } else {
             task->yieldCallback(r4);
             goto L_942c;
         }
         r4 = 1;
-        WAITC(r4, func_0210a3c0() != 1)
+        WAITC(r4, ItemMenu_GetEquipmentListState() != 1)
         UiObj_ShowTree(categoryPanel);
         UiObj_ShowTree(listPanel);
         UiObj_ShowTree(helpPanel);
         r4 = 1;
     L_94c8:
         if (categoryPanel->f84.openEventReceived != 0 && listPanel->f84.openEventReceived != 0 && helpPanel->f84.openEventReceived != 0) {
-            func_0210a3b0(2);
+            ItemMenu_SetEquipmentListState(2);
             goto L_92b8;
         }
         task->yieldCallback(r4);
@@ -431,7 +431,7 @@ L_9524:
             } else if (data_02132410.listState->menuMode == 2) {
                 ItemMenuListStateAccess *listState = data_02132410.listState;
                 if (listState->rows[listState->categoryIndex][listState->selectedIndex] & 1) {
-                    func_0210a3b0(8);
+                    ItemMenu_SetEquipmentListState(8);
                     goto L_a148;
                 }
             }
@@ -471,7 +471,7 @@ L_9524:
                 ItemMenu_DismissPanels(0, 1, task, categoryPanel, listPanel, helpPanel, linkedPanel);
                 goto L_a158;
             }
-            func_0210a3b0(9);
+            ItemMenu_SetEquipmentListState(9);
             goto L_a148;
         }
         if (r10 != -1) {
@@ -622,7 +622,7 @@ L_9524:
                 quantityDelta = -listPanel->quantity;
                 priceDelta = sellPrice * -quantityDelta;
             } else if (data_02132410.listState->menuMode == 2) {
-                func_0210a3b0(7);
+                ItemMenu_SetEquipmentListState(7);
                 goto L_a148;
             }
             func_020e63cc(priceDelta);
@@ -735,9 +735,9 @@ L_a15c:
         else MenuTransition_Start(6, task);
         ItemMenu_FreeAbilityPreviewContext();
     } else {
-        func_0210a3b0(6);
+        ItemMenu_SetEquipmentListState(6);
         task->yieldCallback(1);
-        func_0210a3b0(0);
+        ItemMenu_SetEquipmentListState(0);
     }
     if (loadedItemTable == 0) return;
     SystemData_FreeTable(0xc);

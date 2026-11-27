@@ -2,7 +2,7 @@
 
 extern struct { u8 pad[0x28]; void *a[4]; } *gEfxCurrentInstance;
 extern void Efx_ClearSequenceContexts(void);
-extern void func_0202532c(void *);
+extern void EfxPool_RequestReleaseThunk(void *);
 
 void Efx_ClearSequencesAndRequestHandleRelease(void)
 {
@@ -14,7 +14,7 @@ void Efx_ClearSequencesAndRequestHandleRelease(void)
     goto cond;
 body:
     if (gEfxCurrentInstance->a[i] != 0) {
-        func_0202532c(gEfxCurrentInstance->a[i]);
+        EfxPool_RequestReleaseThunk(gEfxCurrentInstance->a[i]);
         gEfxCurrentInstance->a[i] = (void *)z;
     }
     i++;

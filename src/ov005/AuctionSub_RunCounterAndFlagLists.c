@@ -15,7 +15,7 @@ extern void UiObj_SetHitTestEnabled(void *, s32);
 extern void UiObj_SetVisible(void *, s32);
 extern u32 Pad_GetPressed(void);
 extern s32 UiTextPanel_GetTouchStateById(s32);
-extern void func_020ca4ac(void);
+extern void Touch_ClearFlags(void);
 extern void Sound_PlayMenuEffect(s32);
 extern void UiTextPanel_SetNormalBrightnessById(s32, s32);
 extern void Pad_ClearPressed(void);
@@ -45,7 +45,7 @@ void AuctionSub_RunCounterAndFlagLists(AuctionSubTaskView *task)
             inputBits = Pad_GetPressed();
             if (UiTextPanel_GetTouchStateById(0x80) == 3) {
                 inputBits = 0x400;
-                func_020ca4ac();
+                Touch_ClearFlags();
                 task->yieldCallback(1);
             }
             if (inputBits & 0x400) {
@@ -60,7 +60,7 @@ void AuctionSub_RunCounterAndFlagLists(AuctionSubTaskView *task)
                     inputBits = Pad_GetPressed();
                     if (gAuctionSub->flagListExitRequested != 0) {
                         inputBits = 2;
-                        func_020ca4ac();
+                        Touch_ClearFlags();
                         task->yieldCallback(1);
                     }
                     if (inputBits & 2) {

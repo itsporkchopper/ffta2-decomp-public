@@ -77,10 +77,10 @@ extern void UiObj_RequestDestroy(void *p);
 extern void Shop_BeginSubDisplayPreviewTransition(u32 a);
 extern u32 Shop_IsPreviewScrollStopped(void);
 extern void Shop_BuildRecipeIngredientChoices(void);
-extern void func_0210cc20(u32 a);
+extern void ItemSelect_SetSelectionConfirmationSuppressed(u32 a);
 extern void func_0210ce48(void *p, u32 a);
 extern void func_0210ce64(void *p, u32 a);
-extern u32 func_02107120(void);
+extern u32 ItemMenu_GetSharedLayoutResource(void);
 extern void *ItemSelect_CreateWindow(u32 a, void *p);
 extern void Shop_UpdateRecipeIngredientSelectability(void *p);
 extern void func_0210cd6c(void *p, u32 a);
@@ -235,7 +235,7 @@ c5:
     gShop->selectedChoiceIndex = 0;
     gShop->selectedIngredientSlot = 0;
     Shop_BuildRecipeIngredientChoices();
-    func_0210cc20(0);
+    ItemSelect_SetSelectionConfirmationSuppressed(0);
     MI_CpuFill8(buf, 0, 0x88);
     i = 0;
     goto c6;
@@ -251,7 +251,7 @@ c6:
     if (i < 8) goto b6;
     *(u16 *)buf = gShop->ingredientGroupCodes[0];
     *(u16 *)(buf + 2) = 0;
-    a = ItemSelect_CreateWindow(func_02107120(), buf);
+    a = ItemSelect_CreateWindow(ItemMenu_GetSharedLayoutResource(), buf);
     Shop_UpdateRecipeIngredientSelectability(a);
     func_0210cd6c(a, 0);
     if (selectionTextWindow == 0) {

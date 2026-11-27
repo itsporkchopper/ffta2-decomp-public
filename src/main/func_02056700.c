@@ -4,7 +4,7 @@ typedef struct { s16 a; s16 b; u32 c; u32 d; u32 e; u8 pad[0x140]; u8 f150; u8 p
 typedef struct { u8 p0[0xa]; s16 a; s16 b; u8 p1[2]; u32 c; u8 p2[8]; u32 d; u8 f20 : 1; } S;
 extern u8 *Obj_FindById(s32 id);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern void func_0204c8cc(void *p);
+extern void TextObject_DestroyThunk(void *p);
 extern void *func_0204c878(W *w);
 extern void func_02051684(u8 *o);
 void func_02056700(s32 id, u32 idx, u32 e, s32 flag)
@@ -27,7 +27,7 @@ void func_02056700(s32 id, u32 idx, u32 e, s32 flag)
         w.e = e;
         w.g = s->f20;
         w.h = 0;
-        func_0204c8cc(*(void **)(o + idx * 4 + 0x474));
+        TextObject_DestroyThunk(*(void **)(o + idx * 4 + 0x474));
         *(void **)(o + idx * 4 + 0x474) = func_0204c878(&w);
     } else {
         s = *(S **)(o + idx * 4 + 0x274);
@@ -36,7 +36,7 @@ void func_02056700(s32 id, u32 idx, u32 e, s32 flag)
         w.c = s->c;
         w.e = e;
         w.h = 0;
-        func_0204c8cc(*(void **)(o + idx * 4 + 0x274));
+        TextObject_DestroyThunk(*(void **)(o + idx * 4 + 0x274));
         *(void **)(o + idx * 4 + 0x274) = func_0204c878(&w);
     }
     func_02051684(o);

@@ -5,20 +5,20 @@ extern G data_0212ee2c;
 extern s32 Scene_GetCurrentId(void);
 extern void *Task_Create(s32, void *, s32, s32);
 extern void func_02057614(void);
-extern void func_0206fa3c(void);
-extern void func_0206fc34(void);
+extern void Battle_RunScriptTask(void);
+extern void Battle_DrawTask(void);
 extern void func_020925dc(void);
-extern void func_0208f8f0(void);
-extern void func_0208f950(void);
-extern void func_0208f96c(void);
-extern void func_0208f984(void);
-extern void func_0208f990(void);
+extern void Map_UpdateTask(void);
+extern void Map_SetupProjectionTask(void);
+extern void Graphics_SubmitFrameCommandsTask(void);
+extern void Map_DrawTask(void);
+extern void Map_DrawScreenLayersTask(void);
 extern void func_02083fd0(void);
-extern void func_020840a0(void);
+extern void Scene_DrawUiTask(void);
 extern void func_ov000_01ffb4f0(void);
-extern void func_020a0820(void);
+extern void Efx_UpdateFrameTask(void);
 extern void Scene3D_SetupProjection(void);
-extern void func_020f64fc(void);
+extern void AuctionSub_RunOverlayTask(void);
 extern void func_02106c94(void);
 extern void func_020f87d0(void);
 extern void func_02106558(void);
@@ -32,26 +32,26 @@ void func_02088ebc(s32 m)
     s32 r = Scene_GetCurrentId();
     if (r == 2) {
         g->p[0] = Task_Create(6, func_02057614, 0, 0xaa);
-        g->p[1] = Task_Create(6, func_0206fa3c, 0x2000, 0xa8);
-        g->p[2] = Task_Create(6, func_0206fc34, 0, 0xb5);
+        g->p[1] = Task_Create(6, Battle_RunScriptTask, 0x2000, 0xa8);
+        g->p[2] = Task_Create(6, Battle_DrawTask, 0, 0xb5);
         g->p[3] = Task_Create(6, func_020925dc, 0, 0xab);
     }
     if (r != 7 && r != 10) {
-        g->p[4] = Task_Create(6, func_0208f8f0, 0, 0xa6);
-        g->p[5] = Task_Create(6, func_0208f950, 0, 0xb2);
-        g->p[6] = Task_Create(6, func_0208f96c, 0, 0xb8);
-        g->p[7] = Task_Create(6, func_0208f984, 0, 0xb4);
-        g->p[8] = Task_Create(6, func_0208f990, 0, 0xb3);
+        g->p[4] = Task_Create(6, Map_UpdateTask, 0, 0xa6);
+        g->p[5] = Task_Create(6, Map_SetupProjectionTask, 0, 0xb2);
+        g->p[6] = Task_Create(6, Graphics_SubmitFrameCommandsTask, 0, 0xb8);
+        g->p[7] = Task_Create(6, Map_DrawTask, 0, 0xb4);
+        g->p[8] = Task_Create(6, Map_DrawScreenLayersTask, 0, 0xb3);
     }
     g->p[9] = Task_Create(0, func_02083fd0, 0, 0xaf);
-    g->p[10] = Task_Create(0, func_020840a0, 0, 0xb9);
+    g->p[10] = Task_Create(0, Scene_DrawUiTask, 0, 0xb9);
     g->p[11] = Task_Create(6, func_ov000_01ffb4f0, 0, 0xbb);
-    g->p[12] = Task_Create(4, func_020a0820, 0, 0xad);
+    g->p[12] = Task_Create(4, Efx_UpdateFrameTask, 0, 0xad);
     g->p[13] = Task_Create(4, Scene3D_SetupProjection, 0, 0xb7);
     if (r == 7 || r == 10) return;
     switch (m) {
     case 2:
-        g->p[14] = Task_Create(6, func_020f64fc, 0x1000, 0xb0);
+        g->p[14] = Task_Create(6, AuctionSub_RunOverlayTask, 0x1000, 0xb0);
         return;
     case 3:
         g->p[14] = Task_Create(6, func_02106c94, 0x1000, 0xb0);

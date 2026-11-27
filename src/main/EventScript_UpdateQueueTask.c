@@ -22,8 +22,8 @@ extern void EventScript_RequestQueueStart();
 extern void func_020894f8(s32);
 extern void EventScript_ClearQueue();
 extern void func_02093b84(s32);
-extern void func_020894d8(u32);
-extern void func_020894b8(s32);
+extern void EventScript_SetPendingSceneRequest(u32);
+extern void EventScript_SetSceneTransitionState(s32);
 extern s32 func_020917ec();
 
 void EventScript_UpdateQueueTask(S *s)
@@ -97,18 +97,18 @@ void EventScript_UpdateQueueTask(S *s)
         } else {
             switch (r5) {
             case 2:
-                func_020894d8(r5);
+                EventScript_SetPendingSceneRequest(r5);
                 MapCursor_SetSuspended(0);
                 if (func_020917ec() != 0) {
                     MapCursor_SetSuspended(1);
-                    func_020894b8(7);
-                    func_020894d8((u16)(r5 | 0x8000));
+                    EventScript_SetSceneTransitionState(7);
+                    EventScript_SetPendingSceneRequest((u16)(r5 | 0x8000));
                 }
                 break;
             case 3: case 4: case 5: case 6: case 8: case 9: case 10:
                 MapCursor_SetSuspended(1);
-                func_020894b8(6);
-                func_020894d8(r5);
+                EventScript_SetSceneTransitionState(6);
+                EventScript_SetPendingSceneRequest(r5);
                 break;
             default:
                 break;

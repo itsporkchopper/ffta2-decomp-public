@@ -13,8 +13,8 @@ typedef struct {
     u8 flag0 : 1;
 } S;
 
-extern S data_ov008_02139b60;
-extern u8 data_ov008_02139b90[];
+extern S gShopRecipePreviewSelection;
+extern u8 gShopPreviewResultTextObjectId[];
 extern u8 *gShop;
 
 extern void Bg_SetSubScroll(u32 a, u32 b, s32 c);
@@ -22,31 +22,31 @@ extern void Obj_DestroyById(void *p);
 
 void Shop_UpdateSubDisplayPreviewScroll(void)
 {
-    if (data_ov008_02139b60.f4a != 0) {
-        data_ov008_02139b60.flag0 = 1;
+    if (gShopRecipePreviewSelection.f4a != 0) {
+        gShopRecipePreviewSelection.flag0 = 1;
     }
-    data_ov008_02139b60.f48 = data_ov008_02139b60.f48 + data_ov008_02139b60.f4a;
-    Bg_SetSubScroll(3, 0, -data_ov008_02139b60.f48);
-    if (data_ov008_02139b60.f48 < 0) {
-        data_ov008_02139b60.f48 = 0;
-        data_ov008_02139b60.f4a = 0;
-        Bg_SetSubScroll(3, 0, -data_ov008_02139b60.f48);
-    } else if (data_ov008_02139b60.f48 > 0x30) {
-        data_ov008_02139b60.f48 = 0x30;
-        data_ov008_02139b60.f4a = 0;
-        data_ov008_02139b60.f10 = 0;
-        Bg_SetSubScroll(3, 0, -data_ov008_02139b60.f48);
-        Obj_DestroyById(data_ov008_02139b90);
-        data_ov008_02139b60.f40 = 0;
-        data_ov008_02139b60.f8 = 0;
-        data_ov008_02139b60.f13 = 0;
+    gShopRecipePreviewSelection.f48 = gShopRecipePreviewSelection.f48 + gShopRecipePreviewSelection.f4a;
+    Bg_SetSubScroll(3, 0, -gShopRecipePreviewSelection.f48);
+    if (gShopRecipePreviewSelection.f48 < 0) {
+        gShopRecipePreviewSelection.f48 = 0;
+        gShopRecipePreviewSelection.f4a = 0;
+        Bg_SetSubScroll(3, 0, -gShopRecipePreviewSelection.f48);
+    } else if (gShopRecipePreviewSelection.f48 > 0x30) {
+        gShopRecipePreviewSelection.f48 = 0x30;
+        gShopRecipePreviewSelection.f4a = 0;
+        gShopRecipePreviewSelection.f10 = 0;
+        Bg_SetSubScroll(3, 0, -gShopRecipePreviewSelection.f48);
+        Obj_DestroyById(gShopPreviewResultTextObjectId);
+        gShopRecipePreviewSelection.f40 = 0;
+        gShopRecipePreviewSelection.f8 = 0;
+        gShopRecipePreviewSelection.f13 = 0;
         *(u16 *)(gShop + 0x18ba) = 0;
     }
-    data_ov008_02139b60.f15++;
-    if (data_ov008_02139b60.f15 % 12 == 0) {
-        data_ov008_02139b60.flag0 = 1;
-        if (data_ov008_02139b60.f15 >= 0x24) {
-            data_ov008_02139b60.f15 = 0;
+    gShopRecipePreviewSelection.f15++;
+    if (gShopRecipePreviewSelection.f15 % 12 == 0) {
+        gShopRecipePreviewSelection.flag0 = 1;
+        if (gShopRecipePreviewSelection.f15 >= 0x24) {
+            gShopRecipePreviewSelection.f15 = 0;
         }
     }
 }

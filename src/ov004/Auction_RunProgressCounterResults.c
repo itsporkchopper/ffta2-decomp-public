@@ -38,7 +38,7 @@ extern void UiObj_SetVisible(Obj *, s32);
 extern void Sound_PlayMenuEffect(s32);
 extern void UiTextPanel_SetNormalBrightnessById(s32, s32);
 extern s32 Pad_GetPressed(void);
-extern void func_020ca4ac(void);
+extern void Touch_ClearFlags(void);
 extern s32 UiTextPanel_GetTouchStateById(s32);
 extern void UiTextPanel_HideById(s32);
 extern void UiObj_RequestDestroy(Obj *);
@@ -112,7 +112,7 @@ loop:
             k = Pad_GetPressed();
             if (*(s8 *)(gAuction.g + 0xd63) != 0) {
                 k = 2;
-                func_020ca4ac();
+                Touch_ClearFlags();
                 a->cb(1);
             }
             if (k & 2) {
@@ -133,7 +133,7 @@ loop:
     if (flag2 != 0) {
         if (UiTextPanel_GetTouchStateById(0x80) == 3) {
             k = 0x400;
-            func_020ca4ac();
+            Touch_ClearFlags();
             a->cb(1);
         }
     }
@@ -149,7 +149,7 @@ loop:
             k = Pad_GetPressed();
             if (*(s8 *)(gAuction.g + 0xd63) != 0) {
                 k = 2;
-                func_020ca4ac();
+                Touch_ClearFlags();
                 a->cb(1);
             }
             if (k & 2) {

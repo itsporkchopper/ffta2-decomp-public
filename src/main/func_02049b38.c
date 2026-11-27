@@ -5,7 +5,7 @@ typedef struct {
     s16 f10; s16 f12; u32 f14; u32 f18; u32 f1c;
     u32 b0 : 1; u32 b1 : 2; u32 b3 : 1; u32 b4 : 1; u32 b5 : 1;
 } A;
-extern u32 func_02091a8c(void);
+extern u32 Text_GetPrimaryArgument(void);
 extern s32 func_0204bb00(u16 a, u32 b);
 extern u32 func_02085774(u16 a);
 extern void Msg_CopyRecord(u16 a, void *b);
@@ -30,7 +30,7 @@ u32 func_02049b38(u32 a, s32 b, O *o)
     if (a == 0x9098 || a == 0x90ce || a == 0x90e7) {
         goto c1;
     l1: o->f(1);
-    c1: if (func_0204bb00((u16)func_02091a8c(), 0) == 0) goto l1;
+    c1: if (func_0204bb00((u16)Text_GetPrimaryArgument(), 0) == 0) goto l1;
         k = 1;
     } else {
         k = 0;

@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_02039ce4(void *);
+extern void EfxSequence_NoopCommandCleanup(void *);
 extern void func_0203a24c(void *);
 extern void Mem_FreeAny(void *);
 
@@ -9,7 +9,7 @@ void EfxSequence_ClearCommands(void **o)
     s32 i;
     void *q;
     s32 z;
-    func_02039ce4(o);
+    EfxSequence_NoopCommandCleanup(o);
     i = 0;
     z = i;
     goto cond;

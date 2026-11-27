@@ -18,7 +18,7 @@ extern int func_020e89b4(int);
 extern int func_020e8a70(int);
 extern u32 Rand_NextU32(int);
 extern void Text_SetPrimaryArgument(int);
-extern void func_02091b20(int);
+extern void Text_SetSecondaryArgument(int);
 extern void Auction_PlaySound(u16);
 extern int Auction_LoadItemIconAndGetBankIndex(void *, int);
 extern void Auction_ShowMessageAndWaitForClose(void *, int, int);
@@ -67,7 +67,7 @@ d2:
     q = func_020e89a0();
     h = *(u16 *)(q + data_021318a6 * 2 + 0x2c);
     Text_SetPrimaryArgument(h);
-    func_02091b20(1);
+    Text_SetSecondaryArgument(1);
     r = Auction_LoadItemIconAndGetBankIndex(a, h);
     if (b) {
         p = P; v = *(u16 *)(p + 0x8d9e);

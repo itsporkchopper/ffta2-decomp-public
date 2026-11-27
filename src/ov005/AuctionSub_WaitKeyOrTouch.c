@@ -6,20 +6,20 @@ extern u32 Pad_GetPressed(void);
 extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *, u8 *);
 extern s32 HitRects_HasOtherHitAt(s32, u8, u8);
-extern void func_020ca4ac(void);
+extern void Touch_ClearFlags(void);
 
 void AuctionSub_WaitKeyOrTouch(C *c)
 {
     u8 x, y;
     u32 r;
     Pad_ClearPressed();
-    func_020ca4ac();
+    Touch_ClearFlags();
     for (;;) {
         r = Pad_GetPressed();
         if (Touch_GetFlags() & 2) {
             if (Touch_GetPos(&x, &y) != 0) {
                 if (HitRects_HasOtherHitAt(0, x, y) == 0) {
-                    func_020ca4ac();
+                    Touch_ClearFlags();
                     r = 1;
                 }
             }

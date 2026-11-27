@@ -5,7 +5,7 @@ extern void OS_SetIrqFunction(u32 a, void (*f)(void));
 extern void OS_EnableIrqMask(u32 a);
 extern void GX_HBlankIntr(u32 a);
 extern void OS_DisableIrqMask(u32 a);
-extern void func_0204a418(void);
+extern void Graphics_HandleHBlankEffects(void);
 void func_0204a874(u32 on)
 {
     vu16 *ime = (vu16 *)0x4000208;
@@ -13,7 +13,7 @@ void func_0204a874(u32 on)
         if (data_02129960.i == 0) {
             *ime;
             *ime = 0;
-            OS_SetIrqFunction(2, func_0204a418);
+            OS_SetIrqFunction(2, Graphics_HandleHBlankEffects);
             OS_EnableIrqMask(2);
             GX_HBlankIntr(1);
             *ime;

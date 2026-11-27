@@ -9,7 +9,7 @@ extern void func_0208ac20(s32);
 extern void UnitRoster_GetArray(void);
 extern void func_0208abe0(void);
 extern void func_02041e44(s32, s32);
-extern void func_02041e74(s32);
+extern void Overlay_UnloadById(s32);
 extern u16 *Scene_GetPreviousState(void);
 extern s32 func_020918d4(void);
 extern void func_020918e4(s32);
@@ -68,7 +68,7 @@ void func_0208a94c(T *t)
                 break;
             }
         }
-        func_02041e74((s32)abs_0000000b);
+        Overlay_UnloadById((s32)abs_0000000b);
         func_0208ac20(0);
         Scene_RequestChange(r);
         return;

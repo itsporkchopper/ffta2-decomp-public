@@ -5,9 +5,9 @@ typedef struct {
     s16 f4a;
 } S;
 
-extern S data_ov008_02139b60;
+extern S gShopRecipePreviewSelection;
 
 u32 Shop_IsPreviewScrollStopped(void)
 {
-    return data_ov008_02139b60.f4a == 0;
+    return gShopRecipePreviewSelection.f4a == 0;
 }

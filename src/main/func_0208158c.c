@@ -12,7 +12,7 @@ extern s32 UnitActor_IsQueueEmptyByUnit(s32, void *);
 extern s32 Unit_GetDataProperty(void *, s32);
 extern void Sound_PlayBattleEffect(s32);
 extern s32 func_02021c5c(s32);
-extern s32 func_02021c94(s32);
+extern s32 Stub_ReturnOne(s32);
 extern void Efx_RequestHandleRelease(s32);
 extern void UnitActor_SetVisibleByUnit(void *, s32);
 extern void UnitActor_QueueStateAnimationByUnit(s32, void *, s32);
@@ -44,7 +44,7 @@ c1:
         k = 1;
         do {
             t->f0c(k);
-        } while (func_02021c94(h) == 0);
+        } while (Stub_ReturnOne(h) == 0);
         t->f0c(0x1e);
         Efx_RequestHandleRelease(h);
         UnitActor_SetVisibleByUnit(p, 0);

@@ -20,13 +20,13 @@ typedef struct {
 } S;
 
 extern G gShop;
-extern S data_ov008_02139b60;
+extern S gShopRecipePreviewSelection;
 extern u32 gShopSubDisplayBgPaletteLoad[];
 extern u32 gShopSubDisplayBgCharacterLoad[];
 extern u32 gShopSubDisplayBgTilemapLoad[];
 extern u32 gShopSubDisplayObjPaletteLoad[];
 extern u32 gShopSubDisplaySpriteLoad[];
-extern u8 data_ov008_02139c6c[];
+extern u8 gShopPreviewGroupLabelRightX[];
 
 extern void MenuGraphics_ResetSubDisplay(void);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
@@ -84,7 +84,7 @@ void Shop_RunSubDisplayPreviewTask(P *p)
         p->cb(1);
     }
     t = Mem_AllocByCategory(0x80, 0);
-    data_ov008_02139b60.f44 = t;
+    gShopRecipePreviewSelection.f44 = t;
     MI_CpuCopy8(gShopSubDisplaySpriteLoad[6] + 0x380, t, 0x80);
     MenuGraphics_UploadSubBgPalette(gShopSubDisplayBgPaletteLoad);
     MenuGraphics_UploadSubBgCharacters(gShopSubDisplayBgCharacterLoad, 0);
@@ -92,13 +92,13 @@ void Shop_RunSubDisplayPreviewTask(P *p)
     MenuGraphics_UploadSubObjPalette(gShopSubDisplayObjPaletteLoad);
     MenuGraphics_UploadSubObjTextures(gShopSubDisplaySpriteLoad);
     Shop_AllocateSubBgIconSlots();
-    MenuGraphics_LoadSubResourcePositions(p, 2, data_ov008_02139c6c);
+    MenuGraphics_LoadSubResourcePositions(p, 2, gShopPreviewGroupLabelRightX);
     gShop.fc = 1;
     goto cond;
 body:
     Shop_UpdateSubDisplayPreviewScroll();
-    if (data_ov008_02139b60.flag0 == 1) {
-        data_ov008_02139b60.flag0 = 0;
+    if (gShopRecipePreviewSelection.flag0 == 1) {
+        gShopRecipePreviewSelection.flag0 = 0;
         Shop_DrawSubDisplayPreviewSprites();
         Shop_UpdatePreviewIngredientGroupLabels();
     }

@@ -5,7 +5,7 @@ typedef struct { s32 f0, f4, f8, fc; } G;
 typedef struct { u8 pad[0x214]; s32 f214, f218; } D;
 extern G data_02128b8c;
 extern D *gEfxCurrentInstance;
-extern void func_02033e2c(void *o, void *x);
+extern void EfxElement_ReleaseThunk(void *o, void *x);
 extern u16 FX_Atan2Idx(s32 a, s32 b);
 extern void func_02031bf8(void *o, void *a, void *b);
 extern void func_ov000_01ffeb28(void *a, void *b, void *c);
@@ -134,11 +134,11 @@ void func_02033a34(O *o, void *arg)
         if (((Qf *)q)->f3) return;
         if (!((Qf *)q)->f2) return;
         if (c != 0) return;
-        func_02033e2c(o, arg);
+        EfxElement_ReleaseThunk(o, arg);
     } else {
         u8 *r = func_02037498(q->f138, (u8 *)o + 0x259);
         if (r == 0) {
-            func_02033e2c(o, arg);
+            EfxElement_ReleaseThunk(o, arg);
             return;
         }
         w.s.f40 = *(s16 *)(r + 0xa);

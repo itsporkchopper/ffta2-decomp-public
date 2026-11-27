@@ -7,7 +7,7 @@ extern void func_02063e84(u8 *p);
 extern void func_0206d6d8(void);
 extern void EventScript_RequestQueueStart(void);
 extern s32 EventScript_IsQueueActive(void);
-extern s32 func_020894e8(void);
+extern s32 EventScript_GetPendingSceneRequest(void);
 extern void func_0206d6bc(void);
 s32 func_02069674(void *self)
 {
@@ -32,7 +32,7 @@ s32 func_02069674(void *self)
         }
         t = 1;
     w2:
-        if (func_020894e8() != 2) {
+        if (EventScript_GetPendingSceneRequest() != 2) {
             ((V *)*(u32 *)(Battle_GetContext() + 0xc000 + 0x90c))->f0c(t);
             goto w2;
         }

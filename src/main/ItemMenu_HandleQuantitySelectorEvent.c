@@ -22,7 +22,7 @@ extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
 extern UiElementGeometryAccess *UiElement_FindById(void *a, s32 id);
 extern void UiText_SetMessage(void *a, u32 b, s32 c);
 extern void *UiTexture_FindByName(void *a);
-extern void func_020b0c04(void *a, void *b);
+extern void UiImage_SetTexture(void *a, void *b);
 extern u32 ItemIcon_CopyTextureAndGetPaletteIndex(void *a, u32 b);
 extern void UiImage_SetPaletteIndex(void *a, u32 b);
 extern void UiImage_SetTextureRectIndex(void *a, u32 b);
@@ -59,7 +59,7 @@ s32 ItemMenu_HandleQuantitySelectorEvent(ItemMenuQuantityPanelAccess *panel, s32
         UiObj_SetRect(panel, layout->x, layout->y, layout->width, layout->height);
         UiText_SetMessage(UiElement_FindById(panel->f24, 0x20), (u16)(panel->itemId + 0x2af8), 0);
         iconElement = UiElement_FindById(panel->f24, 0x22);
-        func_020b0c04(iconElement, UiTexture_FindByName(data_0211e84c));
+        UiImage_SetTexture(iconElement, UiTexture_FindByName(data_0211e84c));
         UiImage_SetPaletteIndex(iconElement, ItemIcon_CopyTextureAndGetPaletteIndex(0, panel->itemId));
         UiImage_SetTextureRectIndex(iconElement, message[2] & 0xff);
         HitRects_Init(panel->hitRectStorage);

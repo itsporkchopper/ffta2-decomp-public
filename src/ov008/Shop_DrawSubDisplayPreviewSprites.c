@@ -30,11 +30,11 @@ typedef struct {
     u8 blinkPhase;
 } ShopPreviewGlobalAccess;
 
-extern ShopRecipePreviewAccess (data_ov008_02139b60);
+extern ShopRecipePreviewAccess (gShopRecipePreviewSelection);
 extern ShopPreviewGlobalAccess (gShop);
 extern u32 (gShopSubDisplaySpriteLoad[10]);
-extern s16 (data_ov008_02139c6c[]);
-extern u8 (data_ov008_02139b6a[]);
+extern s16 (gShopPreviewGroupLabelRightX[]);
+extern u8 (gShopPreviewIngredientDisplayCodes[]);
 extern u8 (data_ov008_02139b6d[]);
 
 
@@ -47,8 +47,8 @@ extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 Shop_GetRecipeSlotIndicatorGroup(u32 a, u8 b);
 
 #define TAB ((ShopPreviewSpriteListAccess *)gShopSubDisplaySpriteLoad[3])
-#define C data_ov008_02139c6c
-#define B data_ov008_02139b60
+#define C gShopPreviewGroupLabelRightX
+#define B gShopRecipePreviewSelection
 #define G40 gShop
 
 #pragma optimization_level 2
@@ -72,7 +72,7 @@ void Shop_DrawSubDisplayPreviewSprites(void)
     goto c1;
 b1:
     selectedSpriteIndexOffset = 0;
-    MenuGraphics_DrawSubSprites(-1, &TAB[data_ov008_02139b6a[i] + 0x20], C[4], (s16)(C[6] * i + C[5]), 3, 0, -1, 0);
+    MenuGraphics_DrawSubSprites(-1, &TAB[gShopPreviewIngredientDisplayCodes[i] + 0x20], C[4], (s16)(C[6] * i + C[5]), 3, 0, -1, 0);
     if (i == B.selectedIngredientSlot) {
         selectedSpriteIndexOffset = 3;
     }

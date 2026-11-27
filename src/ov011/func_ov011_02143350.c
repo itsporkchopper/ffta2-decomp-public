@@ -22,7 +22,7 @@ extern void MapCursor_SetSuspended(s32);
 extern void MapCursor_SetWrapEnabled(s32);
 extern s32 func_0208ac10(void);
 extern void func_0208fa14(s32);
-extern void func_0208f0f0(s32);
+extern void Map_RequestDefaultLoad(s32);
 extern s32 Map_IsLoaded(void);
 extern void func_02090234(s32, s32, s32);
 extern void func_0208fb68(s32, s32);
@@ -87,7 +87,7 @@ s32 func_ov011_02143350(void) {
             MapCursor_SetWrapEnabled(1);
             if (func_0208ac10() == 1) v = 0x1772;
             func_0208fa14(1);
-            func_0208f0f0(v);
+            Map_RequestDefaultLoad(v);
         }
         gMenuUnitListRuntimeHeader.h0 = 5;
         break;

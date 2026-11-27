@@ -32,7 +32,7 @@ extern s32 HitRects_FindAt(void *a, u32 b, u32 c, u32 d);
 extern s32 HitRects_HasOtherHitAt(void *a, u32 b, u32 c);
 extern void Sound_PlayMenuEffect(s32 a);
 extern s32 UiTextPanel_GetTouchStateById(s32 a);
-extern void func_0210ceb4(s32 a);
+extern void SaveMenu_SetOperationStatus(s32 a);
 extern void HitRects_Unregister(void *a);
 
 #pragma opt_propagation off
@@ -99,7 +99,7 @@ s32 SaveMenu_SelectSlot(TaskContextAccess *taskContext, s32 mode, s32 sel)
         if (keys & 2) {
             sel = -1;
             Sound_PlayMenuEffect(4);
-            func_0210ceb4(3);
+            SaveMenu_SetOperationStatus(3);
             break;
         }
         taskContext->cb(1);

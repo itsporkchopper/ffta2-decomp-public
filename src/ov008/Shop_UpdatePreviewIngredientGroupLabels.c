@@ -5,12 +5,12 @@ typedef struct {
     u8 f11;
 } S;
 
-extern S data_ov008_02139b60;
-extern u8 data_ov008_02139b6a[];
-extern u16 data_ov008_02139b94[];
-extern u32 data_ov008_02139b78[];
-extern s16 data_ov008_02139c6c[];
-extern s16 data_ov008_02139c6e[];
+extern S gShopRecipePreviewSelection;
+extern u8 gShopPreviewIngredientDisplayCodes[];
+extern u16 gShopPreviewTextMessageIdCache[];
+extern u32 gShopPreviewGroupLabelObjectIds[];
+extern s16 gShopPreviewGroupLabelRightX[];
+extern s16 gShopPreviewIngredientLayoutParams[];
 
 extern s32 func_02085498(u32 id, u32 b);
 extern void MenuText_UpdateCachedMessage(void *a, u32 b, s32 c, s32 d, u32 e, void *f, u32 g);
@@ -26,18 +26,18 @@ void Shop_UpdatePreviewIngredientGroupLabels(void)
     i = 0;
     goto c1;
 b1:
-    id = (u16)(data_ov008_02139b6a[i] + 0x4687);
+    id = (u16)(gShopPreviewIngredientDisplayCodes[i] + 0x4687);
     r = func_02085498(id, 0);
-    r = (s16)(data_ov008_02139c6c[0] - r);
-    MenuText_UpdateCachedMessage(&data_ov008_02139b78[i], id, r, data_ov008_02139c6e[i], 1, &data_ov008_02139b94[i], 0);
+    r = (s16)(gShopPreviewGroupLabelRightX[0] - r);
+    MenuText_UpdateCachedMessage(&gShopPreviewGroupLabelObjectIds[i], id, r, gShopPreviewIngredientLayoutParams[i], 1, &gShopPreviewTextMessageIdCache[i], 0);
     i++;
 c1:
-    if (i < (r = data_ov008_02139b60.f11)) goto b1;
+    if (i < (r = gShopRecipePreviewSelection.f11)) goto b1;
     i = r;
     goto c2;
 b2:
-    Obj_DestroyById(&data_ov008_02139b78[i]);
-    data_ov008_02139b94[i] = 0;
+    Obj_DestroyById(&gShopPreviewGroupLabelObjectIds[i]);
+    gShopPreviewTextMessageIdCache[i] = 0;
     i++;
 c2:
     if (i < 3) goto b2;

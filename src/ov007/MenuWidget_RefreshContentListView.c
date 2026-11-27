@@ -34,7 +34,7 @@ extern void MenuWidget_HideUnitPreviewsIfDisabled(void *a, u32 b);
 extern void HitRects_Unregister(void *a);
 extern void HitRects_Init(void *a);
 extern MenuWidgetElementRectAccess *UiElement_FindById(void *a, u32 b);
-extern MenuWidgetElementRectAccess *func_020afe8c(void *a, u32 b);
+extern MenuWidgetElementRectAccess *UiElement_GetFollowingElement(void *a, u32 b);
 extern void HitRects_Add(void *a, void *b, u32 c);
 extern void UiList_AddScrollbarHitRects(void *a, void *b);
 extern void HitRects_Register(void *a);
@@ -64,7 +64,7 @@ void MenuWidget_RefreshContentListView(MenuWidgetContentViewAccess *window) {
     HitRects_Unregister((u8 *)window + 0x8c);
     HitRects_Init((u8 *)window + 0x8c);
     if (window->f84 == 0) {
-        elementRect = func_020afe8c(UiElement_FindById((u8 *)window + 0x24, 0xa), 8);
+        elementRect = UiElement_GetFollowingElement(UiElement_FindById((u8 *)window + 0x24, 0xa), 8);
         hitRect[0] = window->originX + elementRect->x;
         hitRect[1] = window->originY + elementRect->y;
         hitRect[2] = window->originX + elementRect->x + elementRect->width;

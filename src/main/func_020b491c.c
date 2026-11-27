@@ -18,8 +18,8 @@ typedef struct O {
 } O;
 
 extern void UiElement_SetVisibleWithChildren(void *p, u32 f);
-extern O *func_020afe8c(void *p, s32 a);
-extern u32 func_020b0b98(O *o);
+extern O *UiElement_GetFollowingElement(void *p, s32 a);
+extern u32 UiImage_GetDescriptorTextureRectIndex(O *o);
 extern void UiImage_SetTextureRectIndex(O *o, u32 v);
 
 static inline s32 pos(W *w)
@@ -44,8 +44,8 @@ void func_020b491c(W *w, s32 unused, s32 k)
     q = lr + 0x24;
     s = q != 0 ? **(void ***)(lr + 0x28) : 0;
     UiElement_SetVisibleWithChildren(s, v);
-    o = func_020afe8c(s, 3);
-    v = func_020b0b98(o);
+    o = UiElement_GetFollowingElement(s, 3);
+    v = UiImage_GetDescriptorTextureRectIndex(o);
     if (k == pos(w)) {
         v = (u8)(v + 1);
     }

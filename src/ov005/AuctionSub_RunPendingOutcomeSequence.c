@@ -31,7 +31,7 @@ extern s32 SndPlayer_FinishArchiveLoad(s32);
 extern void SndPlayer_Start(s32, s32);
 extern void AuctionSub_SetWindowText(s32, s32);
 extern void Text_SetPrimaryArgument(s32);
-extern void func_02091b20(s32);
+extern void Text_SetSecondaryArgument(s32);
 extern s32 func_0204bb00(u16, s32);
 extern void Inventory_AdjustQuantity(u16, s32);
 extern void func_0201e698(O *, s32, s32, s32, s32, s32, s32);
@@ -176,7 +176,7 @@ reward_body:
             if (data_021318e0[i] != 0) {
                     h = *(u16 *)(p8 + ((s8 (*)[5])(p8 + 0x74))[*(s32 *)(gAuctionSub + 0x3e8)][i] * 2 + 0x2c);
                     Text_SetPrimaryArgument(h);
-                    func_02091b20(1);
+                    Text_SetSecondaryArgument(1);
                     goto reward_wait_cond;
 reward_wait_body:
                     obj->cb(1);

@@ -33,7 +33,7 @@ extern u32 AbilityProgress_GetDisplayValue(u32 a);
 extern u32 UnitRoster_EvaluateEquipmentLearningProgress(u32 a, u32 b);
 extern void UiElement_SetVisibleWithChildren(void *a, u8 b);
 extern u32 func_020fc330(u32 a, u32 b);
-extern void func_020e655c(void *a, u32 b);
+extern void UiElement_SetImageListPaletteIndex(void *a, u32 b);
 extern void MI_CpuFill8(void *a, u32 b, u32 c);
 extern void func_020ebd08(void *a);
 #pragma opt_strength_reduction off
@@ -140,7 +140,7 @@ b2:
     x = UiElement_FindById((u8 *)o + 0x24, t->h0);
     UiElement_SetVisibleWithChildren(x, flag);
     if (flag != 0) UiNumber_SetValue(x, 0, o->hb2[i2]);
-    func_020e655c(x, mode);
+    UiElement_SetImageListPaletteIndex(x, mode);
     UiElement_SetVisibleWithChildren(UiElement_FindById((u8 *)o + 0x24, t->h2), flag);
     if (o->hb2[i2] > 0) {
         xx = UiElement_FindById((u8 *)o + 0x24, t->h6);

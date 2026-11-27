@@ -6,7 +6,7 @@ typedef struct {
 extern s32 gArenaBackingHeapIds[];
 
 extern E *Mem_GetHeapEntry(u32 n);
-extern u32 func_0204d764(void);
+extern u32 Mem_GetMainHeapBase(void);
 extern u32 OS_GetArenaLo(u32 a);
 extern u32 OS_GetArenaHi(u32 a);
 extern u32 OS_InitAlloc(u32 a, u32 b, u32 c, u32 d);
@@ -27,7 +27,7 @@ void Mem_InitializeArenaHeap(u32 a, u32 b, s32 c, u32 d)
     }
     e->b = 0;
     if (a == 0) {
-        u32 r = func_0204d764();
+        u32 r = Mem_GetMainHeapBase();
         tab[a] = 0;
         e->a = r + d;
     } else {

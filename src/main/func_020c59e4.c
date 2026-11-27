@@ -18,7 +18,7 @@ extern void func_020c5850(S *s, s8 *buf, u32 c, u32 d, u8 *list, s32 count);
 extern W *func_020c0d74(S *s);
 extern s32 _s32_div_f(s32 a, s32 b);
 extern u8 *func_020c2910(S *s, u8 x, u8 y);
-extern s32 func_020c56fc(S *s, s8 *buf, u8 x, u8 y);
+extern s32 Array_ReadSignedByteGridCell(S *s, s8 *buf, u8 x, u8 y);
 extern u32 func_020c41a4(S *s, s32 i, u8 *r, u8 *q);
 extern s32 func_020c0300(u32 a, u32 b, u32 x, u32 y);
 extern s32 func_020c09ec(u8 *q, s32 x, s32 y, u32 n);
@@ -114,7 +114,7 @@ s32 func_020c59e4(S *s, u32 id, s32 flag, s32 x)
             if (wd > x && s->h > y) {
                 w->arr[w->cnt++] = ij;
                 e2 = func_020c2910(s, x, y);
-                e2[2] = func_020c56fc(s, buf, x, y);
+                e2[2] = Array_ReadSignedByteGridCell(s, buf, x, y);
             }
         }
         ij++;
@@ -131,7 +131,7 @@ s32 func_020c59e4(S *s, u32 id, s32 flag, s32 x)
     jb:
         func_020c41a4(s, ij, &b2d, &b2c);
         cnt2 = func_020c5758(s, base, 0x200, s->f0, id, b2d, b2c);
-        t = func_020c56fc(s, buf, b2d, b2c);
+        t = Array_ReadSignedByteGridCell(s, buf, b2d, b2c);
         m = 0;
         goto mc;
     mb:

@@ -25,7 +25,7 @@ extern u32 Pad_GetRepeat();
 extern u32 Touch_GetFlags();
 extern u32 Touch_GetPos();
 extern u32 WorldMap_IsMenuButtonTouched();
-extern void func_020ca4ac();
+extern void Touch_ClearFlags();
 extern u32 WorldMap_AddTouchDirectionKeys();
 extern void WorldMap_HandleCursorInput();
 extern void WorldMap_UpdateCursorArea();
@@ -107,7 +107,7 @@ top:
                         r9 = 0x400;
                     } else if (r8 == ST->cur) {
                         r9 = 1;
-                        func_020ca4ac();
+                        Touch_ClearFlags();
                     }
                 } else if (r0 & 1) {
                     r5 = WorldMap_AddTouchDirectionKeys(r5);

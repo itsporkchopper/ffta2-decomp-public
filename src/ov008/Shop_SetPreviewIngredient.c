@@ -26,14 +26,14 @@ typedef struct {
     E e[10];
 } R;
 
-extern S data_ov008_02139b60;
-extern u32 data_ov008_02139b78[];
-extern u16 data_ov008_02139b94[];
-extern s16 data_ov008_02139c6c[];
+extern S gShopRecipePreviewSelection;
+extern u32 gShopPreviewGroupLabelObjectIds[];
+extern u16 gShopPreviewTextMessageIdCache[];
+extern s16 gShopPreviewGroupLabelRightX[];
 extern s16 data_ov008_02139c7c[];
 extern u8 *gShop;
 extern u8 data_ov008_02139b6d[];
-extern u8 data_ov008_02139b90[];
+extern u8 gShopPreviewResultTextObjectId[];
 extern u8 data_ov008_02139ba0[];
 
 extern R *Shop_GetRecipeGroupData(u32 v);
@@ -73,9 +73,9 @@ void Shop_SetPreviewIngredient(u32 a0, u32 a1)
     u16 ids[10];
     u16 buf[3];
 
-    r = Shop_GetRecipeGroupData(data_ov008_02139b60.f6);
-    idx = data_ov008_02139b60.f12;
-    id = data_ov008_02139b60.h[idx];
+    r = Shop_GetRecipeGroupData(gShopRecipePreviewSelection.f6);
+    idx = gShopRecipePreviewSelection.f12;
+    id = gShopRecipePreviewSelection.h[idx];
     if (a1 == 0) {
         if (id != 0) {
             Sound_PlayMenuHenseiEffect(1);
@@ -90,10 +90,10 @@ void Shop_SetPreviewIngredient(u32 a0, u32 a1)
         }
         func_0210cdcc(a0, a1, 1);
     }
-    data_ov008_02139b60.flag0 = 1;
-    MenuText_UpdateCachedMessage(&data_ov008_02139b78[idx + 3], (u16)(a1 + 0x2af8), data_ov008_02139c6c[7], data_ov008_02139c7c[idx], 1, &data_ov008_02139b94[idx + 3], 0);
+    gShopRecipePreviewSelection.flag0 = 1;
+    MenuText_UpdateCachedMessage(&gShopPreviewGroupLabelObjectIds[idx + 3], (u16)(a1 + 0x2af8), gShopPreviewGroupLabelRightX[7], data_ov008_02139c7c[idx], 1, &gShopPreviewTextMessageIdCache[idx + 3], 0);
     Shop_QueueSubBgItemIcon(idx, a1);
-    data_ov008_02139b60.h[idx] = a1;
+    gShopRecipePreviewSelection.h[idx] = a1;
     MI_CpuFill8(vals, 0, 0x28);
     MI_CpuFill8(ids, 0, 0x14);
     MI_CpuFill8(cnt, 0, 0xa);
@@ -108,10 +108,10 @@ void Shop_SetPreviewIngredient(u32 a0, u32 a1)
     FILL(8)
     FILL(9)
     ((volatile u8 *)data_ov008_02139b6d)[idx] = 0;
-    ((volatile S *)&data_ov008_02139b60)->f8 = 0;
-    *(u16 *)(gShop + 0x18ba) = data_ov008_02139b60.f13 = 0;
-    data_ov008_02139b60.flag1 = 0;
-    data_ov008_02139b60.f14 = 0;
+    ((volatile S *)&gShopRecipePreviewSelection)->f8 = 0;
+    *(u16 *)(gShop + 0x18ba) = gShopRecipePreviewSelection.f13 = 0;
+    gShopRecipePreviewSelection.flag1 = 0;
+    gShopRecipePreviewSelection.f14 = 0;
     i = 0;
     goto cond;
 body:
@@ -119,29 +119,29 @@ body:
         if (vals[i] == 0) goto next;
         if (func_020f2058(ids[i]) != 0) goto next;
         Shop_SortRecipeIngredientIds(buf, vals[i]);
-        if (buf[idx] == data_ov008_02139b60.h[idx]) {
+        if (buf[idx] == gShopRecipePreviewSelection.h[idx]) {
             data_ov008_02139b6d[idx] |= 1 << (cnt[i] - 1);
         }
         j = 0;
         goto jc;
     jb:
-        if (buf[j] != 0 && buf[j] != data_ov008_02139b60.h[j]) goto jd;
+        if (buf[j] != 0 && buf[j] != gShopRecipePreviewSelection.h[j]) goto jd;
         j++;
     jc:
         if (j < 3) goto jb;
     jd:
         if (j < 3) {
-            if (data_ov008_02139b60.h[0] == 0 && data_ov008_02139b60.h[1] == 0 && data_ov008_02139b60.h[2] == 0) goto next;
-            if (data_ov008_02139b60.h[0] != 0 && data_ov008_02139b60.h[0] != buf[0]) goto next;
-            if (data_ov008_02139b60.h[1] != 0 && data_ov008_02139b60.h[1] != buf[1]) goto next;
-            if (data_ov008_02139b60.h[2] != 0 && data_ov008_02139b60.h[2] != buf[2]) goto next;
-            data_ov008_02139b60.flag1 = 1;
-            data_ov008_02139b60.f14 |= 1 << (cnt[i] - 1);
+            if (gShopRecipePreviewSelection.h[0] == 0 && gShopRecipePreviewSelection.h[1] == 0 && gShopRecipePreviewSelection.h[2] == 0) goto next;
+            if (gShopRecipePreviewSelection.h[0] != 0 && gShopRecipePreviewSelection.h[0] != buf[0]) goto next;
+            if (gShopRecipePreviewSelection.h[1] != 0 && gShopRecipePreviewSelection.h[1] != buf[1]) goto next;
+            if (gShopRecipePreviewSelection.h[2] != 0 && gShopRecipePreviewSelection.h[2] != buf[2]) goto next;
+            gShopRecipePreviewSelection.flag1 = 1;
+            gShopRecipePreviewSelection.f14 |= 1 << (cnt[i] - 1);
         } else {
-            data_ov008_02139b60.flag1 = 1;
-            data_ov008_02139b60.f14 = 1 << (cnt[i] - 1);
-            data_ov008_02139b60.f8 = ids[i];
-            data_ov008_02139b60.f13 = cnt[i];
+            gShopRecipePreviewSelection.flag1 = 1;
+            gShopRecipePreviewSelection.f14 = 1 << (cnt[i] - 1);
+            gShopRecipePreviewSelection.f8 = ids[i];
+            gShopRecipePreviewSelection.f13 = cnt[i];
             *(u16 *)(gShop + 0x18ba) = ids[i];
             Sound_PlayMenuExtEffect(0x1b);
         }
@@ -150,14 +150,14 @@ next:
     i++;
 cond:
     if (i < 10) goto body;
-    if (data_ov008_02139b60.f8 == 0) {
-        v = (u16)(data_ov008_02139b60.f6 + 0x5dc0);
-    } else if (Inventory_GetOwnedCount(data_ov008_02139b60.f8) == 0) {
+    if (gShopRecipePreviewSelection.f8 == 0) {
+        v = (u16)(gShopRecipePreviewSelection.f6 + 0x5dc0);
+    } else if (Inventory_GetOwnedCount(gShopRecipePreviewSelection.f8) == 0) {
         v = 0x4662;
     } else {
-        v = (u16)(data_ov008_02139b60.f8 + 0x2af8);
+        v = (u16)(gShopRecipePreviewSelection.f8 + 0x2af8);
     }
-    MenuText_UpdateCachedMessage(data_ov008_02139b90, v, data_ov008_02139c6c[0xb], data_ov008_02139c6c[0xc], 3, data_ov008_02139ba0, 0);
-    Shop_QueueSubObjItemIcon(data_ov008_02139b60.f8);
+    MenuText_UpdateCachedMessage(gShopPreviewResultTextObjectId, v, gShopPreviewGroupLabelRightX[0xb], gShopPreviewGroupLabelRightX[0xc], 3, data_ov008_02139ba0, 0);
+    Shop_QueueSubObjItemIcon(gShopRecipePreviewSelection.f8);
 }
 #pragma opt_strength_reduction reset

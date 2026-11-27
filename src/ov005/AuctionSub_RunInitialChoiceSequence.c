@@ -11,7 +11,7 @@ extern u32 Pad_GetPressed(void);
 extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *, u8 *);
 extern s32 HitRects_HasOtherHitAt(s32, u8, u8);
-extern void func_020ca4ac(void);
+extern void Touch_ClearFlags(void);
 extern void *AuctionSub_CreateThreeChoiceWindow(s32);
 extern s32 AuctionSub_RunThreeChoiceWindow(C *, s32, void *);
 
@@ -34,7 +34,7 @@ w1:
             if (Touch_GetPos(&x, &y) != 0) {
                 if (HitRects_HasOtherHitAt(0, x, y) == 0) {
                     r = 1;
-                    func_020ca4ac();
+                    Touch_ClearFlags();
                 }
             }
         }

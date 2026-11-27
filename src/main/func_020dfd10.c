@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern s32 gUiWindows[];
-extern void func_020dcfa0(void);
+extern void UiWindow_HandleNumberPairMessage(void);
 extern void UiObj_Create(s32 a, s32 b, void *c, void *d);
 
 void func_020dfd10(s32 a, s32 b)
@@ -11,5 +11,5 @@ void func_020dfd10(s32 a, s32 b)
     if (gUiWindows[10] != 0) return;
     t.b = a;
     t.c = b;
-    UiObj_Create(0, 0x80, func_020dcfa0, &t);
+    UiObj_Create(0, 0x80, UiWindow_HandleNumberPairMessage, &t);
 }

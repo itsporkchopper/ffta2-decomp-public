@@ -13,7 +13,7 @@ typedef struct {
     u32 y;
 } W;
 
-extern s32 func_0210b2c0();
+extern s32 ItemSelect_HandleCategoryPanelMessage();
 extern s32 UiObj_Create(s32 a, s32 b, void *fn, void *c);
 
 s32 ItemSelect_CreateCategoryPanel(u8 a, u32 categoryTable, u32 layoutHandle)
@@ -24,5 +24,5 @@ s32 ItemSelect_CreateCategoryPanel(u8 a, u32 categoryTable, u32 layoutHandle)
     initArgs.s.categoryTable = categoryTable;
     initArgs.s.layoutHandle = layoutHandle;
     initArgs.arguments = &initArgs.s;
-    return UiObj_Create(0, 0x1d4, func_0210b2c0, &initArgs.x);
+    return UiObj_Create(0, 0x1d4, ItemSelect_HandleCategoryPanelMessage, &initArgs.x);
 }

@@ -54,7 +54,7 @@ extern void func_020b18c4(void *, s8);
 extern void UiText_SetString(P *, void *, s32);
 extern s32 UiColor_Get(s32);
 extern void func_020b0460(P *, s32);
-extern void func_020b0c04(P *, void *);
+extern void UiImage_SetTexture(P *, void *);
 extern void UiImage_QueueTextureUpload(P *, s32, void *, s32);
 extern void UiImage_SetPaletteIndex(P *, u8);
 
@@ -103,7 +103,7 @@ s32 func_ov011_02135960(Self *self, void *x, s32 a, s32 idx) {
     p = UiElement_FindById(x, 7);
     p->f22 = e->h8c != 0;
     if (e->f84) {
-        func_020b0c04(p, self->q->p80);
+        UiImage_SetTexture(p, self->q->p80);
         UiImage_QueueTextureUpload(p, 0, e, 0x80);
         e->f84 = 0;
     }

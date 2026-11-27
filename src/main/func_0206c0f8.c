@@ -18,7 +18,7 @@ extern u32 func_02024904(void);
 extern void func_02024918(u32);
 extern void Efx_WaitForHandleReadyOrAbsent(u32, Vt *);
 extern void func_0208158c(u32, u32, u32, Vt *);
-extern void func_020249c8(u32);
+extern void Efx_RequestHandleReleaseThunk(u32);
 extern void func_020611b8(void *, s32, s32, s32, u32 *, s32, s32);
 extern s32 func_020adbe4(void);
 extern void func_020ad2dc(u32 *, s32, s32);
@@ -58,7 +58,7 @@ s32 func_0206c0f8(void *s)
     func_02024918(r5);
     r6 = Unit_TestFlagSafe(id, 2) != 0;
     func_0208158c(id, r5, r6, Battle_GetContext()->vt);
-    func_020249c8(r5);
+    Efx_RequestHandleReleaseThunk(r5);
     if (Unit_TestFlagSafe(id, 2) == 0) {
         func_020611b8((u8 *)Battle_GetContext() + 0x380 + 0xc000, 0, 0x18, 0, &id, 1, 0x32);
         if (func_020adbe4() != 0) {

@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern s32 func_0210ced4(void);
+extern s32 SaveMenu_GetMode(void);
 extern s32 func_0210ce84(void);
 extern s32 SaveData_GetFlag(s32);
 extern void func_0208a55c(s32, s32, s32);
@@ -11,7 +11,7 @@ extern void SaveData_SetFlag(s32, s32);
 
 void func_02112c40(u8 *o, s32 cb)
 {
-    if (func_0210ced4() == 3) return;
+    if (SaveMenu_GetMode() == 3) return;
     if (func_0210ce84() == 0) return;
     if (SaveData_GetFlag(0x37) != 0) return;
     (*(void (**)(s32))(o + 0xc))(4);

@@ -12,7 +12,7 @@ extern u8 gTitleWinTitleTextureName[];
 extern u8 gTitleWinMiskTextureName[];
 
 extern s32 FileEntry_AreAllDone(void);
-extern void func_02020070(u32 a);
+extern void FileEntry_SetReadChunkSize(u32 a);
 extern u8 *Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_0208a55c(s32 a, s32 b, s32 c);
@@ -27,11 +27,11 @@ extern void func_020838e4(s32 a);
 extern void func_02026454(void);
 extern u32 Task_Create(s32 a, void *b, s32 c, s32 d);
 extern void func_02083fd0(void);
-extern void func_020840a0(void);
+extern void Scene_DrawUiTask(void);
 extern void func_ov000_01ffb4f0(void);
 extern void Scene3D_SetupProjection(void);
-extern void func_020a0820(void);
-extern void func_0208f96c(void);
+extern void Efx_UpdateFrameTask(void);
+extern void Graphics_SubmitFrameCommandsTask(void);
 extern void UiDsl_InitLoadDescriptor(void *a);
 extern u32 UiDsl_SubmitLoadDescriptor(void *a);
 extern u32 UiTexture_GetOrLoad(s32 a, void *b, s32 c, s32 d);
@@ -68,7 +68,7 @@ void Title_Initialize(u8 *self)
     u8 *contextBytes;
 
     WAIT(FileEntry_AreAllDone());
-    func_02020070(0x40000);
+    FileEntry_SetReadChunkSize(0x40000);
     Q = Mem_AllocFromHeap(6, 0x144, 3, 1);
     MI_CpuFill8(Q, 0, 0x144);
     func_0208a55c(1, 0, 0);
@@ -98,11 +98,11 @@ void Title_Initialize(u8 *self)
     func_020838e4(9);
     func_02026454();
     W32(0) = Task_Create(6, func_02083fd0, 0, 0xa9);
-    W32(4) = Task_Create(6, func_020840a0, 0, 0xad);
+    W32(4) = Task_Create(6, Scene_DrawUiTask, 0, 0xad);
     W32(8) = Task_Create(6, func_ov000_01ffb4f0, 0, 0xb0);
     W32(0xc) = Task_Create(6, Scene3D_SetupProjection, 0, 0xab);
-    W32(0x10) = Task_Create(6, func_020a0820, 0, 0xa8);
-    W32(0x14) = Task_Create(6, func_0208f96c, 0, 0xac);
+    W32(0x10) = Task_Create(6, Efx_UpdateFrameTask, 0, 0xa8);
+    W32(0x14) = Task_Create(6, Graphics_SubmitFrameCommandsTask, 0, 0xac);
     UiDsl_InitLoadDescriptor(&loadDescriptor);
     loadDescriptor.resourceName = gTitleDslResourceName;
     loadDescriptor.c = 1;
@@ -158,5 +158,5 @@ void Title_Initialize(u8 *self)
     UiObj_SetVisible(W32(0x28), 0);
     UiObj_SetVisible(W32(0x2c), 0);
     WAIT(FileEntry_AreAllDone());
-    func_02020070(0x800);
+    FileEntry_SetReadChunkSize(0x800);
 }

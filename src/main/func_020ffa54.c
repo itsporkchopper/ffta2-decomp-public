@@ -24,7 +24,7 @@ extern R *UiElements_BuildFromLayout(void *a, u32 b, s32 c, void *d);
 extern X *UiElement_FindById(void *a, s32 b);
 extern void UiList_SetItemDrawCallback(void *a, void *b);
 extern void func_020ff364(void);
-extern void func_020b0c04(void *a, u32 b);
+extern void UiImage_SetTexture(void *a, u32 b);
 extern void func_020f516c(u32 a);
 extern void func_020f613c(void);
 extern void func_020f5950(u32 a);
@@ -80,7 +80,7 @@ s32 func_020ffa54(O *o, M *m)
         } else {
             w = 0;
         }
-        func_020b0c04(UiElement_FindById((u8 *)w + 0x24, 3), v);
+        UiImage_SetTexture(UiElement_FindById((u8 *)w + 0x24, 3), v);
         if (o->fd8_2) func_020f516c(o->h84);
         func_020f613c();
         func_020f5950(o->h84);

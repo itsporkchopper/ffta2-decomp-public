@@ -69,7 +69,7 @@ extern void func_02072690(u32, E *);
 extern s32 abs(s32);
 extern s32 func_020764f0(u32, void *);
 extern s32 func_02076560(u32, s32, void *);
-extern u32 func_0205d618(s32);
+extern u32 Battle_GetUnitTableEntry(s32);
 extern s32 Unit_FootprintContainsTile(u32, u32, u8, u8, u8);
 extern s32 func_0207620c(E *, u32);
 extern s32 func_02048c08(u32, u32);
@@ -410,7 +410,7 @@ b77ff8:
 b780e8:
     r5 = 0;
     if (s84 == 0) {
-        r6 = func_0205d618(sb4);
+        r6 = Battle_GetUnitTableEntry(sb4);
         if (flg(r6, 0x20)) goto n79a58;
         if (r6 == e->f38 && p13 == 0 && !d->b11 && func_02045c74(e->f38, (u16)d->fc, e->f2e) == 0
              && scc->b1 == 0 && p10 == 0 && !d->b8 && !d->b15) goto n79a58;

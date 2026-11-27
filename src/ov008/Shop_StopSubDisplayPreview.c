@@ -12,13 +12,13 @@ typedef struct {
 } H;
 
 extern G gShop;
-extern H data_ov008_02139b60;
+extern H gShopRecipePreviewSelection;
 extern u8 gShopSubDisplayBgPaletteLoad[];
 extern u8 gShopSubDisplayBgCharacterLoad[];
 extern u8 gShopSubDisplayBgTilemapLoad[];
 extern u8 gShopSubDisplayObjPaletteLoad[];
 extern u8 gShopSubDisplaySpriteLoad[];
-extern u32 data_ov008_02139b78[];
+extern u32 gShopPreviewGroupLabelObjectIds[];
 
 extern void MenuGraphics_ReleaseSubBgPalette(void *p, u32 a);
 extern void MenuGraphics_ReleaseSubBgCharacters(void *p, u32 a, u32 b);
@@ -40,12 +40,12 @@ void Shop_StopSubDisplayPreview(void)
     MenuGraphics_ReleaseSubBgTilemap(gShopSubDisplayBgTilemapLoad, 0, 1);
     MenuGraphics_ReleaseSubObjPalette(gShopSubDisplayObjPaletteLoad, 1);
     MenuGraphics_ReleaseSprites(gShopSubDisplaySpriteLoad, 1);
-    Mem_FreeAny(data_ov008_02139b60.f44);
+    Mem_FreeAny(gShopRecipePreviewSelection.f44);
     Shop_ReleaseSubBgIconSlots();
     i = 0;
     goto c;
 b:
-    Obj_DestroyById(&data_ov008_02139b78[i]);
+    Obj_DestroyById(&gShopPreviewGroupLabelObjectIds[i]);
     i++;
 c:
     if (i < 7) goto b;

@@ -14,7 +14,7 @@ extern u8 gAuctionSsNotRulePalettePath[], gAuctionSsNotRuleSelPalettePath[], gAu
 extern u8 gAuctionGaugePalettePath[], gAuctionScriptEntryEmptyArgFormatStorage[];
 
 extern s32 FileEntry_AreAllDone(void);
-extern void func_02020070(s32 a);
+extern void FileEntry_SetReadChunkSize(s32 a);
 extern void func_020210b4(s32 a);
 extern void GraphicsHeap_Init(s32 a);
 extern void func_020838e4(s32 a);
@@ -27,13 +27,13 @@ extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern u32 SaveData_GetByteVariable(s32 a);
 extern u32 Task_Create(s32 a, void *b, s32 c, s32 d);
 extern void func_02083fd0(void);
-extern void func_020840a0(void);
+extern void Scene_DrawUiTask(void);
 extern void func_ov000_01ffb4f0(void);
 extern void Scene3D_SetupProjection(void);
-extern void func_020a0820(void);
-extern void func_020a4c54(void);
-extern void func_020a4c64(void);
-extern void func_0208f96c(void);
+extern void Efx_UpdateFrameTask(void);
+extern void UiObj_UpdateRootTreesTask(void);
+extern void UiObj_RenderOrthographicRootTreesTask(void);
+extern void Graphics_SubmitFrameCommandsTask(void);
 extern s32 Auction_StartResourceRead(s32 id, s32 *out, s32 *sz);
 extern void Auction_BeginMainGraphicsLoad(s32 a);
 extern void Auction_BeginAuxGraphicsLoad(s32 a);
@@ -93,7 +93,7 @@ void Auction_InitializeRuntimeResources(u8 *self)
 
     data_021318a4 = 1;
     WAIT(FileEntry_AreAllDone());
-    func_02020070(0x40000);
+    FileEntry_SetReadChunkSize(0x40000);
     func_020210b4(7);
     GraphicsHeap_Init(5);
     func_020838e4(5);
@@ -105,15 +105,15 @@ void Auction_InitializeRuntimeResources(u8 *self)
     MI_CpuFill8(Q, 0, 0x8ef4);
     W32(0xc8) = SaveData_GetByteVariable(0x16);
     W32(0) = Task_Create(6, func_02083fd0, 0, 0xa9);
-    W32(4) = Task_Create(6, func_020840a0, 0, 0xad);
+    W32(4) = Task_Create(6, Scene_DrawUiTask, 0, 0xad);
     W32(8) = Task_Create(6, func_ov000_01ffb4f0, 0, 0xb0);
     W32(0xc) = Task_Create(6, Scene3D_SetupProjection, 0, 0xab);
     W32(0xd5c) = W32(0xc);
-    W32(0x10) = Task_Create(6, func_020a0820, 0, 0xa8);
+    W32(0x10) = Task_Create(6, Efx_UpdateFrameTask, 0, 0xa8);
     W32(0xd58) = W32(0x10);
-    W32(0x14) = Task_Create(6, func_020a4c54, 0, 0xa6);
-    W32(0x18) = Task_Create(6, func_020a4c64, 0, 0xaa);
-    W32(0x1c) = Task_Create(6, func_0208f96c, 0, 0xac);
+    W32(0x14) = Task_Create(6, UiObj_UpdateRootTreesTask, 0, 0xa6);
+    W32(0x18) = Task_Create(6, UiObj_RenderOrthographicRootTreesTask, 0, 0xaa);
+    W32(0x1c) = Task_Create(6, Graphics_SubmitFrameCommandsTask, 0, 0xac);
     v0 = Auction_StartResourceRead(0, &o0, &sz0);
     v1 = Auction_StartResourceRead(1, &o1, &sz1);
     v2 = Auction_StartResourceRead(2, &o2, &sz2);
@@ -241,5 +241,5 @@ ld:
     Task_SetPostCallback(self, Auction_UpdateScriptAndBlinkSprites);
     func_020e0f28();
     WAIT(FileEntry_AreAllDone());
-    func_02020070(0x800);
+    FileEntry_SetReadChunkSize(0x800);
 }

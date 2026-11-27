@@ -48,8 +48,8 @@ extern u8 *gSaveMenuSlotIoBuffer;
 extern u8 gSaveMenuBackupLockId[];
 
 extern void func_0201e698(C *, u32, u32, u32, u32, u32, u32);
-extern s32 func_0210cee4(void);
-extern s32 func_0210ced4(void);
+extern s32 SaveMenu_GetRememberedSlotIndex(void);
+extern s32 SaveMenu_GetMode(void);
 extern s32 SaveMenu_SelectSlot(C *c, s32 a, s32 b);
 extern s32 func_0201e554(void *, u32, u32, u32, u32, u32);
 extern s32 func_0210d52c(C *c, void *buf, void *p);
@@ -69,8 +69,8 @@ extern s32 func_0210d770(C *c, s32 k, void *p, void *q);
 extern void SaveMenu_HandleWriteError(C *c, u32 *p, s32 k);
 extern void Obj_CloseAndDestroy(C *c, void *p, u32 a);
 extern void SaveMenu_ShowMessageAndWait(C *c, u32 a);
-extern void func_0210cef4(s8 a);
-extern void func_0210ceb4(s32 a);
+extern void SaveMenu_SetRememberedSlotIndex(s8 a);
+extern void SaveMenu_SetOperationStatus(s32 a);
 
 u32 SaveMenu_RewriteSlotWithFlags(C *c)
 {
@@ -86,9 +86,9 @@ u32 SaveMenu_RewriteSlotWithFlags(C *c)
     u8 *saved;
 
     func_0201e698(c, 0xcb94, 0x40, 1, 0, 0, 0);
-    idx = func_0210cee4();
+    idx = SaveMenu_GetRememberedSlotIndex();
     for (;;) {
-        idx = SaveMenu_SelectSlot(c, func_0210ced4(), idx);
+        idx = SaveMenu_SelectSlot(c, SaveMenu_GetMode(), idx);
         if (idx < 0) {
             if (func_0201e554(c, 0xcb95, 0x40, 0, 0, 0) == 0) {
                 c->cb(8);
@@ -161,8 +161,8 @@ u32 SaveMenu_RewriteSlotWithFlags(C *c)
         Obj_CloseAndDestroy(c, &local10, 0);
         Text_SetPrimaryArgument(idx + 1);
         SaveMenu_ShowMessageAndWait(c, 0xcb86);
-        func_0210cef4(idx);
-        func_0210ceb4(0);
+        SaveMenu_SetRememberedSlotIndex(idx);
+        SaveMenu_SetOperationStatus(0);
         return 0;
     }
 }

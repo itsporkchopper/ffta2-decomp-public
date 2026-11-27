@@ -33,7 +33,7 @@ extern u8 gMenuWidgetEntryGroup1DisplayPreset[];
 extern u8 data_ov007_02142692[];
 extern u32 func_020e524c(u32 a);
 extern MenuWidgetElementFlagAccess *UiElement_FindById(void *a, u32 b);
-extern void func_020b0c04(void *a, u32 b);
+extern void UiImage_SetTexture(void *a, u32 b);
 extern void UiText_Clear(void *a);
 extern void MenuWidget_UpdateEntryGroupDisplay(void *a, u32 b, void *c, void *d, u32 e);
 
@@ -59,7 +59,7 @@ void MenuWidget_UpdateEntryGroupDisplays(MenuWidgetEntryGroupDisplayAccess *wind
 B1:
     displayStorage.items[itemIndex].a = window->entryGroups->group0Items[itemIndex].a;
     displayStorage.items[itemIndex].b = window->entryGroups->group0Items[itemIndex].b;
-    func_020b0c04(UiElement_FindById((u8 *)window + 0x24, *(u16 *)(data_ov007_0214263a + itemIndex * 10)), loadedResource);
+    UiImage_SetTexture(UiElement_FindById((u8 *)window + 0x24, *(u16 *)(data_ov007_0214263a + itemIndex * 10)), loadedResource);
     itemIndex++;
 C1:
     if (itemIndex < displayStorage.itemCount) goto B1;

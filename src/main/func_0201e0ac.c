@@ -15,7 +15,7 @@ extern u8 data_027e0868[];
 extern u8 data_027e1068[];
 extern void OS_InitThread(void);
 extern void OS_SetThreadStackWarningOffset(u32 a, u32 b);
-extern void func_0201def8(s32 i);
+extern void CallbackQueue_ThreadMain(s32 i);
 extern void OS_CreateThread(void *t, void *fn, u32 arg, void *stk, u32 size, u32 prio);
 
 void func_0201e0ac(u32 a)
@@ -42,6 +42,6 @@ ocond:
     OS_InitThread();
     data_02125e4c = gOsThreadInfo[1];
     OS_SetThreadStackWarningOffset(gOsThreadInfo[1], a);
-    OS_CreateThread(data_02125e50, func_0201def8, 0, data_027e0868, 0x800, 0x14);
-    OS_CreateThread(data_02125f10, func_0201def8, 1, data_027e1068, 0x800, 0x16);
+    OS_CreateThread(data_02125e50, CallbackQueue_ThreadMain, 0, data_027e0868, 0x800, 0x14);
+    OS_CreateThread(data_02125f10, CallbackQueue_ThreadMain, 1, data_027e1068, 0x800, 0x16);
 }

@@ -11,7 +11,7 @@ extern int func_020e89b4(void);
 extern u8 *func_020e89a0(void);
 extern int func_020e8a70(int);
 extern void Text_SetPrimaryArgument(int);
-extern void func_02091b20(int);
+extern void Text_SetSecondaryArgument(int);
 extern int Auction_LoadItemIconAndGetBankIndex(void *, int);
 extern void Auction_ShowMessageAndWaitForInput(void *, int);
 extern void Auction_ReleaseItemIcon(int);
@@ -33,7 +33,7 @@ void Auction_ShowRoundOpeningMessage(void *a)
     if (func_020e8a70(r)) {
         h = *(u16 *)(q + data_021318a6 * 2 + 0x2c);
         Text_SetPrimaryArgument(h);
-        func_02091b20(1);
+        Text_SetSecondaryArgument(1);
         r = Auction_LoadItemIconAndGetBankIndex(a, h);
         Auction_ShowMessageAndWaitForInput(a, 0xabf7);
         Auction_ReleaseItemIcon(r);

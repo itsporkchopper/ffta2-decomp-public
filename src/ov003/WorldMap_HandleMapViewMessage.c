@@ -76,9 +76,9 @@ extern const s8 gWorldMapAreaElementIds[];
 extern LayoutBoundsAccess *UiElements_BuildFromLayout(void *, s32, s32, void *);
 extern void UiObj_SetRect(MapViewWindowAccess *, s32, s32, u32, u32);
 extern MapAreaElementAccess *UiElement_FindById(void *, s32);
-extern void *func_020afe8c(void *, s32);
-extern s32 func_020afe10(void *);
-extern void func_020b0b68(void *, u32);
+extern void *UiElement_GetFollowingElement(void *, s32);
+extern s32 UiElement_GetAssociatedMatchCount(void *);
+extern void UiImage_SetPaletteBank(void *, u32);
 extern void func_020b0bd0(void *, u32);
 extern s32 func_ov003_0213380c(s32);
 extern s32 func_020918b4(void);
@@ -164,10 +164,10 @@ case8:
         i = 0;
         goto c2;
     b2:
-        func_020b0b68(func_020afe8c(list, i), gWorldMap->bff);
+        UiImage_SetPaletteBank(UiElement_GetFollowingElement(list, i), gWorldMap->bff);
         i++;
     c2:
-        if (i < func_020afe10(list)) goto b2;
+        if (i < UiElement_GetAssociatedMatchCount(list)) goto b2;
     }
     i = 0;
     goto c3;
@@ -210,7 +210,7 @@ c4:
     goto c7;
 b7:
     areaElement = UiElement_FindById(&self->sub, gWorldMapAreaElementIds[i]);
-    func_020b0b68(areaElement, (i == r8) ? gWorldMap->bfc : gWorldMap->bfd);
+    UiImage_SetPaletteBank(areaElement, (i == r8) ? gWorldMap->bfc : gWorldMap->bfd);
     j = func_020cad30(i);
     areaElement->fl = j;
     if (j != 0) {

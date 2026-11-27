@@ -3,7 +3,7 @@
 typedef struct { u8 pad[8]; s32 state; } O;
 
 extern s32 FileEntry_AreAllDone(void);
-extern void func_02020070(s32);
+extern void FileEntry_SetReadChunkSize(s32);
 extern void func_020210b4(s32);
 extern void SystemData_LoadInitialTables(void);
 extern void EventScript_BeginArchiveIndexLoads(void);
@@ -44,7 +44,7 @@ void Setup_SequenceStep(O *o) {
         break;
     case 1:
         if (FileEntry_AreAllDone() == 0) break;
-        func_02020070(0x40000);
+        FileEntry_SetReadChunkSize(0x40000);
         func_020210b4(0);
         SystemData_LoadInitialTables();
         EventScript_BeginArchiveIndexLoads();
@@ -97,7 +97,7 @@ void Setup_SequenceStep(O *o) {
     case 6:
         if (Sound_FinishCommonBankLoads(5) == 0) break;
         if (FileEntry_AreAllDone() == 0) break;
-        func_02020070(0x800);
+        FileEntry_SetReadChunkSize(0x800);
         func_020da8f4();
         o->state = 8;
         break;

@@ -9,7 +9,7 @@ extern void func_020bcf10(void);
 extern W *SaveData_GetMetadata(void);
 extern void func_02089458(u16 a);
 extern void func_0208947c(u8 a, u8 b, u8 c, u8 d);
-extern void func_020894b8(s16 a);
+extern void EventScript_SetSceneTransitionState(s16 a);
 s32 func_0209c930(void *self, u32 c0)
 {
     T *t;
@@ -51,6 +51,6 @@ s32 func_0209c930(void *self, u32 c0)
     }
     func_02089458(id);
     func_0208947c(c, lo, hi, w);
-    func_020894b8(1);
+    EventScript_SetSceneTransitionState(1);
     return 0x1a;
 }

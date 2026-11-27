@@ -45,7 +45,7 @@ extern u32 UiColor_Get(u32);
 extern void func_020b0460(void *, u32);
 extern void UiNumber_SetValue(void *, u32, s32);
 extern void func_020afc1c(void *, u32);
-extern void func_020b0c04(void *, u32);
+extern void UiImage_SetTexture(void *, u32);
 extern void UiImage_QueueTextureUpload(void *, u32, void *, u32);
 extern void UiImage_SetPaletteIndex(void *, u32);
 
@@ -85,7 +85,7 @@ s32 func_ov011_021399fc(Obj *o, void *h, u32 a2, u32 idx)
     }
     st = (St *)&st->ents[idx - v];
     if (((Ent *)st)->f84) {
-        func_020b0c04(w, *(u32 *)(o->f84 + 0x80));
+        UiImage_SetTexture(w, *(u32 *)(o->f84 + 0x80));
         UiImage_QueueTextureUpload(w, 0, st, 0x80);
         ((Ent *)st)->f84 = 0;
     }

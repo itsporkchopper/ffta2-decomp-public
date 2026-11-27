@@ -12,7 +12,7 @@ typedef struct { u8 pad[4]; s16 h4; s16 h6; u16 h8; u16 ha; } Q;
 typedef struct { u16 h[8]; } T;
 
 extern const T gShopRecipeGroupHelpTransitions;
-extern u32 func_02107120(void);
+extern u32 ItemMenu_GetSharedLayoutResource(void);
 extern Q *UiElements_BuildFromLayout(void *a, u32 b, u32 c, void *d);
 extern void UiObj_SetRect(S *s, s32 a, s32 b, u32 c, u32 d);
 extern void UiObj_ConfigureTransitions(S *s, T *t);
@@ -29,7 +29,7 @@ u32 Shop_HandleRecipeGroupHelpMessage(S *s, u32 *m)
 
     switch (*m) {
     case 1:
-        r = func_02107120();
+        r = ItemMenu_GetSharedLayoutResource();
         if (s == 0) {
             q = 0;
         } else {

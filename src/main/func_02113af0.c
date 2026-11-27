@@ -1,6 +1,6 @@
 #include "types.h"
-extern s32 func_02091b50();
+extern s32 EventAudio_GetCurrentMidiId();
 s32 func_02113af0()
 {
-    return func_02091b50();
+    return EventAudio_GetCurrentMidiId();
 }

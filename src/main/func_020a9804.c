@@ -2,7 +2,7 @@
 extern struct { s32 f0; u32 pad; s32 f8; s32 fc; u32 p2[8]; s32 f30; } data_0211d2ac;
 extern struct { u16 h0; u16 h2; u32 f4; u32 f8; u32 fc; u32 f10; u32 f14; } data_02130174;
 extern s32 func_02087e78(s32);
-extern void func_020880d8(s32, s32);
+extern void Graphics_FadeToBlack(s32, s32);
 extern s32 func_02086dfc(s32);
 extern void func_02101304(void);
 extern void Bg_ConfigureSubLayout(s32);
@@ -15,7 +15,7 @@ u8 func_020a9804(s32 a)
     if (a == 0) {
         if (data_0211d2ac.f30 != 0) {
             if (func_02087e78(2) <= 0) {
-                func_020880d8(2, 0x1e);
+                Graphics_FadeToBlack(2, 0x1e);
             }
             data_0211d2ac.f30 = 0;
         }

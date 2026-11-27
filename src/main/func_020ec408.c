@@ -20,12 +20,12 @@ extern u32 Heap_AllocById(u32, u32);
 extern Obj *Mem_AllocHeap5(u32);
 extern void func_020e9060(Obj *, Tbl *, Tbl *, u32, u32);
 extern Tk *Task_Create(u32, void *, u32, u32);
-extern void func_020ec2ac(void);
+extern void EventAudio_RunDelayedSoundEffectTask(void);
 extern void func_020ec38c(void);
 extern u32 func_02024c3c(void);
-extern void func_020ec2a0(u32, T *);
+extern void Efx_ForwardHandleReadyWait(u32, T *);
 extern void func_02024c50(u32);
-extern u32 func_020ec9a0(void);
+extern u32 EventAudio_GetLoadedSoundEffectPlayer(void);
 extern void SndPlayer_Start(u32, u32);
 extern B *func_020bca7c(void);
 extern void func_020af1cc(void);
@@ -84,15 +84,15 @@ c0:
         func_020e9060(r5, r6, r7, v1, v2);
         w.f0 = r5;
         r5->f18 = 0x1b;
-        r4 = Task_Create(5, func_020ec2ac, 0x1400, 0xa9);
+        r4 = Task_Create(5, EventAudio_RunDelayedSoundEffectTask, 0x1400, 0xa9);
         t2 = Task_Create(5, func_020ec38c, 0, 0xb5);
         r4->f8 = &w;
         t2->f8 = &w;
     }
     r11 = func_02024c3c();
-    func_020ec2a0(r11, self);
+    Efx_ForwardHandleReadyWait(r11, self);
     func_02024c50(r11);
-    SndPlayer_Start(func_020ec9a0(), 0);
+    SndPlayer_Start(EventAudio_GetLoadedSoundEffectPlayer(), 0);
     r8 = func_020bca7c()->f == 0;
     if (r8) {
         func_020af1cc();

@@ -22,7 +22,7 @@ extern s32 func_0210d770(T *t, s32 i, u8 *a, u32 *p);
 extern s32 func_020898bc(T *t, s32 i, u8 *a, u32 *p);
 extern s32 func_0210d828(T *t, R *r, s32 i, u32 *p);
 extern void Obj_CloseAndDestroy(T *t, u32 *h, u32 f);
-extern void func_0210ceb4(s32);
+extern void SaveMenu_SetOperationStatus(s32);
 
 #pragma opt_lifetimes off
 s32 func_020898e8(T *t, u32 *p)
@@ -87,6 +87,6 @@ s32 func_020898e8(T *t, u32 *p)
         }
     }
     Obj_CloseAndDestroy(t, &h, 0);
-    func_0210ceb4(0);
+    SaveMenu_SetOperationStatus(0);
     return 0;
 }

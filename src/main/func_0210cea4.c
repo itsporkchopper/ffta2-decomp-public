@@ -1,9 +1,0 @@
-#include "types.h"
-
-typedef struct { s8 a, b, c, d, e; } G;
-extern G data_021325e4;
-
-s32 func_0210cea4(void)
-{
-    return data_021325e4.c;
-}

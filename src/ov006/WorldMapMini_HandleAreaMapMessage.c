@@ -44,14 +44,14 @@ extern WorldMapMiniLayoutGeometryView *UiElements_BuildFromLayout(void *, u32, s
 extern void UiObj_SetRect(WorldMapMiniAreaMapObjectView *, s32, s32, u32, u32);
 extern void UiObj_SetDrawPriority(WorldMapMiniAreaMapObjectView *, s32);
 extern void *UiElement_FindById(void *, s32);
-extern s32 func_020afe10(void *);
-extern WorldMapMiniLayoutGeometryView *func_020afe8c(void *, s32);
+extern s32 UiElement_GetAssociatedMatchCount(void *);
+extern WorldMapMiniLayoutGeometryView *UiElement_GetFollowingElement(void *, s32);
 extern void UiElement_SetVisibleWithChildren(void *, s32);
 extern void UiObj_ShowTree(WorldMapMiniAreaMapObjectView *);
 extern s32 func_020cad30(s32);
-extern void func_020b0b70(void *);
+extern void UiImage_ResetPaletteBank(void *);
 extern s32 func_020e88e8(s32);
-extern void func_020b0b68(void *, u32);
+extern void UiImage_SetPaletteBank(void *, u32);
 extern WorldMapMiniAreaGroupRecordView *func_020cb7a8(s32);
 extern void WorldMapMini_UpdateAreaIndicatorVisuals(s32, WorldMapMiniAreaMapObjectView *);
 extern void WorldMapMini_UpdateAreaElementVisuals(s32, WorldMapMiniAreaMapObjectView *, s32);
@@ -78,14 +78,14 @@ s32 WorldMapMini_HandleAreaMapMessage(WorldMapMiniAreaMapObjectView *self, u32 *
         n = 0;
         goto c1;
     b1:
-        geometry = func_020afe8c(areaElementList, n);
+        geometry = UiElement_GetFollowingElement(areaElementList, n);
         n++;
         *(s16 *)((u8 *)data_ov006_02136200 + n * 8 + 0x54) = geometry->elementX;
         *(s16 *)((u8 *)data_ov006_02136200 + n * 8 + 0x56) = geometry->elementY;
         *(u16 *)((u8 *)data_ov006_02136200 + n * 8 + 0x58) = geometry->elementWidth;
         *(u16 *)((u8 *)data_ov006_02136200 + n * 8 + 0x5a) = geometry->elementHeight;
     c1:
-        if (n < func_020afe10(areaElementList)) goto b1;
+        if (n < UiElement_GetAssociatedMatchCount(areaElementList)) goto b1;
         UiElement_SetVisibleWithChildren(UiElement_FindById((u8 *)self + 0x24, 0x14), 0);
         UiObj_ShowTree(self);
         break;
@@ -103,13 +103,13 @@ s32 WorldMapMini_HandleAreaMapMessage(WorldMapMiniAreaMapObjectView *self, u32 *
     b2:
         isAvailable = func_020cad30(i + 1) != 0 ? 1 : 0;
         {
-            WorldMapMiniAreaElementView *areaElement = (WorldMapMiniAreaElementView *)func_020afe8c(areaElementList, i);
-            func_020b0b70(areaElement);
+            WorldMapMiniAreaElementView *areaElement = (WorldMapMiniAreaElementView *)UiElement_GetFollowingElement(areaElementList, i);
+            UiImage_ResetPaletteBank(areaElement);
             areaElement->visible = isAvailable;
         }
         i++;
     c2:
-        if (i < func_020afe10(areaElementList)) goto b2;
+        if (i < UiElement_GetAssociatedMatchCount(areaElementList)) goto b2;
         if (data_ov006_02136100 == 2) {
             i = 0;
             goto c3;
@@ -118,13 +118,13 @@ s32 WorldMapMini_HandleAreaMapMessage(WorldMapMiniAreaMapObjectView *self, u32 *
                 areaId = *(s8 *)((u8 *)worldData + data_ov006_02136200->areaGroupIndex * 5 + 0x74 + i);
                 if (areaId != 0) {
                     u32 resourceSlot;
-                    areaElement = (WorldMapMiniAreaElementView *)func_020afe8c(areaElementList, areaId - 1);
+                    areaElement = (WorldMapMiniAreaElementView *)UiElement_GetFollowingElement(areaElementList, areaId - 1);
                     if (func_020e88e8(areaId) == 0x20) {
                         if (data_021318a6 == areaId) resourceSlot = data_ov006_02136200->ruleSelectedResourceSlot; else resourceSlot = data_ov006_02136200->ruleResourceSlot;
                     } else {
                         if (data_021318a6 == areaId) resourceSlot = data_ov006_02136200->notRuleSelectedResourceSlot; else resourceSlot = data_ov006_02136200->notRuleResourceSlot;
                     }
-                    func_020b0b68(areaElement, resourceSlot);
+                    UiImage_SetPaletteBank(areaElement, resourceSlot);
                 }
             }
             i++;

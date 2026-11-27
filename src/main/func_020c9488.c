@@ -8,7 +8,7 @@ typedef struct { u8 p0[8]; u8 b8; u8 b9; u8 pad[0x1a - 0xa]; u8 pad2[0x24 - 0x1a
 extern void Array_SortRecordsWithWorkspace(void *, void *, s32, s32, void *);
 extern void func_020c41a4(void *, s32, u8 *, u8 *);
 extern s32 func_020c610c(void *, s32, s32, u8 *, u8 *);
-extern s32 func_020c9378();
+extern s32 Array_CompareGridIndicesByManhattanDistance();
 
 s32 func_020c9488(A *a, u8 b, u8 c, u32 *d, u32 *e)
 {
@@ -33,7 +33,7 @@ xcond:
     y++;
 ycond:
     if (y < a->b9) goto ybody;
-    Array_SortRecordsWithWorkspace(buf, s, 2, s->cnt, func_020c9378);
+    Array_SortRecordsWithWorkspace(buf, s, 2, s->cnt, Array_CompareGridIndicesByManhattanDistance);
     k = 0;
     goto kcond;
 kbody:

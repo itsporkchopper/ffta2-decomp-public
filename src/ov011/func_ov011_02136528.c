@@ -26,7 +26,7 @@ extern Obj *UiElement_FindById(void *, s32);
 extern void UiText_SetString(void *, u32, s32);
 extern s32 UiColor_Get(s32);
 extern void func_020b0460(void *, s32);
-extern u32 func_020b0b98(void *);
+extern u32 UiImage_GetDescriptorTextureRectIndex(void *);
 extern void UiImage_SetTextureRectIndex(void *, u32);
 extern void UiImage_SetPaletteIndex(void *, s32);
 
@@ -50,7 +50,7 @@ s32 func_ov011_02136528(Self *self, void *a, s32 b, s32 c) {
         func_020b0460(o, UiColor_Get(0));
     }
     o = UiElement_FindById(a, 0xa);
-    v = func_020b0b98(o);
+    v = UiImage_GetDescriptorTextureRectIndex(o);
     switch (e->h8e) {
     case 0x63:
         v = (v + 1) & 0xff;

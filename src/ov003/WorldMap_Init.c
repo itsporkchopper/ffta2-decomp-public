@@ -90,7 +90,7 @@ extern u8 gWorldMapWolrdBack2PalettePath[], gWorldMapWorldMiniPath[], gWorldMapW
 extern u8 gWorldMapAirLine2TexturePath[], gWorldMapAirLine1TexturePath[], gWorldMapAirLineTextureKey[];
 
 extern s32 FileEntry_AreAllDone(void);
-extern void func_02020070(s32);
+extern void FileEntry_SetReadChunkSize(s32);
 extern void func_020210b4(s32);
 extern void GraphicsHeap_Init(s32);
 extern void func_020838e4(s32);
@@ -99,13 +99,13 @@ extern void *Mem_AllocFromHeap(s32, s32, s32, s32);
 extern void MI_CpuFill8(void *, s32, s32);
 extern s32 Task_Create(s32, void *, s32, s32);
 extern void func_02083fd0(void);
-extern void func_020840a0(void);
+extern void Scene_DrawUiTask(void);
 extern void func_ov000_01ffb4f0(void);
 extern void Scene3D_SetupProjection(void);
-extern void func_020a0820(void);
-extern void func_020a4c54(void);
-extern void func_020a4c64(void);
-extern void func_0208f96c(void);
+extern void Efx_UpdateFrameTask(void);
+extern void UiObj_UpdateRootTreesTask(void);
+extern void UiObj_RenderOrthographicRootTreesTask(void);
+extern void Graphics_SubmitFrameCommandsTask(void);
 extern void EventScript_CreateQueueTask(s32);
 extern s32 UiTexture_GetOrLoad(s32, void *, s32, s32);
 extern s32 UiLayout_Load(void *, s32);
@@ -168,7 +168,7 @@ void WorldMap_Init(TaskCallbackAccess *self)
     TextureCreateDescriptorAccess textureDescriptor;
 
     WAIT(FileEntry_AreAllDone());
-    func_02020070(0x40000);
+    FileEntry_SetReadChunkSize(0x40000);
     func_020210b4(3);
     GraphicsHeap_Init(4);
     func_020838e4(4);
@@ -181,13 +181,13 @@ void WorldMap_Init(TaskCallbackAccess *self)
     gWorldMap->b8393 = 0;
     gWorldMap->f8398 = -1;
     gWorldMap->f190 = Task_Create(6, func_02083fd0, 0, 0xa8);
-    gWorldMap->f194 = Task_Create(6, func_020840a0, 0, 0xac);
+    gWorldMap->f194 = Task_Create(6, Scene_DrawUiTask, 0, 0xac);
     gWorldMap->f198 = Task_Create(6, func_ov000_01ffb4f0, 0, 0xae);
     gWorldMap->f19c = Task_Create(6, Scene3D_SetupProjection, 0, 0xaa);
-    gWorldMap->f1a0 = Task_Create(6, func_020a0820, 0, 0xa7);
-    gWorldMap->f1a4 = Task_Create(6, func_020a4c54, 0, 0xa6);
-    gWorldMap->f1a8 = Task_Create(6, func_020a4c64, 0, 0xa9);
-    gWorldMap->f1ac = Task_Create(6, func_0208f96c, 0, 0xab);
+    gWorldMap->f1a0 = Task_Create(6, Efx_UpdateFrameTask, 0, 0xa7);
+    gWorldMap->f1a4 = Task_Create(6, UiObj_UpdateRootTreesTask, 0, 0xa6);
+    gWorldMap->f1a8 = Task_Create(6, UiObj_RenderOrthographicRootTreesTask, 0, 0xa9);
+    gWorldMap->f1ac = Task_Create(6, Graphics_SubmitFrameCommandsTask, 0, 0xab);
     EventScript_CreateQueueTask(0x82);
     textureName = gWorldMapWinSys1TextureName;
     UiTexture_GetOrLoad(0, textureName, 2, 0);
@@ -383,5 +383,5 @@ void WorldMap_Init(TaskCallbackAccess *self)
         SndPlayer_Start(gWorldMap->f8470, 0);
     }
     WAIT(FileEntry_AreAllDone());
-    func_02020070(0x800);
+    FileEntry_SetReadChunkSize(0x800);
 }

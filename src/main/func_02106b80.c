@@ -9,7 +9,7 @@ extern void ResourceHeap_Shutdown(void);
 extern void ResourceHeap_InitCompactLayout(void);
 extern void UiDsl_InitLoadDescriptor(void *);
 extern void UiDsl_SubmitLoadDescriptor(void *);
-extern void func_02107130(void);
+extern void ItemMenu_SetSharedLayoutResource(void);
 extern u32 UiLayout_Load(void *, u32);
 extern void ItemIcon_StartBankLoad(s32, s32);
 extern void ItemIcon_StartPaletteLoad(s32);
@@ -32,7 +32,7 @@ void func_02106b80(S *a, s32 b)
     l.f8 = 2;
     l.f9 = 3;
     UiDsl_SubmitLoadDescriptor(&l);
-    func_02107130();
+    ItemMenu_SetSharedLayoutResource();
     if (b == 0) {
         data_0212f280 = UiLayout_Load(data_0211e844, 2);
     }

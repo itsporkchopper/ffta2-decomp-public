@@ -12,7 +12,7 @@ typedef struct {
 typedef struct { u32 f0; u32 f4; G *listState; } H;
 
 extern H data_02132410;
-extern void func_0210a3b0(s32);
+extern void ItemMenu_SetEquipmentListState(s32);
 extern u16 Pad_GetPressed(void);
 extern void Sound_PlayMenuEffect(s32);
 
@@ -29,7 +29,7 @@ void ItemMenu_MoveCategorySelection(s32 movePrevious, s32 tabIndex)
     currentTabIndex = 0;
     enabledCount = 0;
     selectionChanged = 1;
-    if (data_02132410.listState->mode == 2) func_0210a3b0(10);
+    if (data_02132410.listState->mode == 2) ItemMenu_SetEquipmentListState(10);
     i = 0;
     goto cond;
 body:

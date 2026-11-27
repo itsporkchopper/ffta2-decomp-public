@@ -92,8 +92,8 @@ extern void EfxCommon_StartSequence(u32, u32);
 extern s32 func_02026ed0(void);
 extern void func_02026ec0(s32);
 extern void func_0203a008(u32, u32, u32);
-extern void func_02088108(s32, s32);
-extern void func_020880d8(s32, s32);
+extern void Graphics_FadeToWhite(s32, s32);
+extern void Graphics_FadeToBlack(s32, s32);
 extern void EfxAudio_ReleaseArchive(void *, void *, s32);
 extern u8 *Battle_GetContext(void);
 extern void UnitActor_SetColor(void *a, s32 b);
@@ -536,10 +536,10 @@ c2b:
         break;
     }
     case 28:
-        func_02088108(3, (u16)e->f4);
+        Graphics_FadeToWhite(3, (u16)e->f4);
         break;
     case 29:
-        func_020880d8(3, (u16)e->f4);
+        Graphics_FadeToBlack(3, (u16)e->f4);
         break;
     }
 next:

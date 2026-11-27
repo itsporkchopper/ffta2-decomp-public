@@ -38,7 +38,7 @@ extern void MI_CpuCopy8(void *, void *, s32);
 extern u32 Unit_ClearEquipmentForReplacement(PartyMenuEquipmentUnitAccess *, u8, u16, s32);
 extern void Unit_SetEquipmentSlot(PartyMenuEquipmentUnitAccess *, u8, u16, s32);
 extern void func_ov011_02140f20(void *, u16);
-extern void func_0210a748(s32);
+extern void ItemMenu_SetEquipmentListInputEnabled(s32);
 extern void ItemInfo_RequestUnitTransition(PartyMenuEquipmentUnitAccess *, s32);
 
 void PartyMenu_ApplyEquipmentReplacement(PartyMenuEquipmentReplacementAccess *self) {
@@ -70,7 +70,7 @@ cond:
     Unit_SetEquipmentSlot(unit, (u8)self->equipmentSlotIndex, equipmentItemId, 0);
     func_ov011_02140f20(self->context->selectedEntry, equipmentItemId);
     self->context->selectedEntry->changedSlotMask |= (u16)changedSlotMask;
-    func_0210a748(0);
+    ItemMenu_SetEquipmentListInputEnabled(0);
     self->phase = 5;
     self->delayCounter = 0x20;
     if (self->f1) {

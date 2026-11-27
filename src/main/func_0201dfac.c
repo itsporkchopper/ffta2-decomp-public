@@ -10,7 +10,7 @@ extern u8 gCallbackQueueThread0Stack[];
 extern void OS_DestroyThread(void *t);
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32 s);
-extern void func_0201def8(s32 i);
+extern void CallbackQueue_ThreadMain(s32 i);
 extern void OS_CreateThread(void *t, void *fn, u32 arg, void *stk, u32 size, u32 prio);
 
 void func_0201dfac(Hd s0)
@@ -35,5 +35,5 @@ void func_0201dfac(Hd s0)
         q->head = (h + 1) % 32;
     }
     OS_RestoreInterrupts(s);
-    OS_CreateThread(data_02125e50 + off, func_0201def8, qi, gCallbackQueueThread0Stack + (qi << 11) + 0x800, 0x800, qi + 0x14);
+    OS_CreateThread(data_02125e50 + off, CallbackQueue_ThreadMain, qi, gCallbackQueueThread0Stack + (qi << 11) + 0x800, 0x800, qi + 0x14);
 }

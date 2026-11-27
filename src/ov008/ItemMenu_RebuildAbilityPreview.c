@@ -89,7 +89,7 @@ extern void UiElements_RebuildTextBuffers();
 extern s32 UiTextPanel_GetStateById();
 extern void UiTextPanel_Show();
 extern u8 *UiElement_FindById();
-extern void func_020b0c04();
+extern void UiImage_SetTexture();
 extern void UiImage_QueueTextureUpload();
 extern void UiImage_SetPaletteIndex();
 extern void UiText_SetString();
@@ -148,7 +148,7 @@ cond:
         UiTextPanel_Show(0, 0x48, 0x233b, 0);
     }
     d = (D *)UiElement_FindById(o->f24, 0x13);
-    func_020b0c04(d, o->f84);
+    UiImage_SetTexture(d, o->f84);
     UiImage_QueueTextureUpload(d, 0, a, 0x80);
     UiImage_SetPaletteIndex(d, a->f80);
     d = (D *)UiElement_FindById(o->f24, 0x14);

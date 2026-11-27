@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_0204c8cc(void *p);
+extern void TextObject_DestroyThunk(void *p);
 extern void TextObject_DestroyById(s32 v);
 
 typedef struct {
@@ -22,7 +22,7 @@ void func_02051ca0(S *a)
     goto c1;
 b1:
     if (s->a[i] == 0) goto e1;
-    func_0204c8cc(s->a[i]);
+    TextObject_DestroyThunk(s->a[i]);
     s->a[i] = (void *)z;
     i++;
 c1:
@@ -32,7 +32,7 @@ e1:
     z = i;
     goto c2;
 b2:
-    func_0204c8cc(s->b[i]);
+    TextObject_DestroyThunk(s->b[i]);
     s->b[i] = (void *)z;
     i++;
 c2:

@@ -11,7 +11,7 @@ extern int data_02131cc8;
 
 extern int UiObj_Create(int, int, void *, int);
 extern void Pad_ClearPressed(void);
-extern void func_020ca4ac(void);
+extern void Touch_ClearFlags(void);
 extern void Auction_InitializeBidderSlots(void);
 extern void Auction_WriteBidderSlotTilemap(void);
 extern void func_ov004_02133fb8(int);
@@ -26,7 +26,7 @@ extern u32 SaveData_GetByteVariable(u32);
 extern u32 func_020e89b4(u32);
 extern int func_020e8a70(int);
 extern void Text_SetPrimaryArgument(int);
-extern void func_02091b20(int);
+extern void Text_SetSecondaryArgument(int);
 extern int Auction_LoadItemIconAndGetBankIndex(O *, int);
 extern int Auction_ShowChoiceMessageWithDescription(O *, int, int);
 extern void Auction_ReleaseItemIcon(int);
@@ -61,7 +61,7 @@ int Auction_RunRecordChoiceLoop(O *o)
     h1 = UiObj_Create(0, 0x7c, func_ov004_02138288, 0);
     h2 = UiObj_Create(0, 0x7c, func_ov004_0213864c, 0);
     Pad_ClearPressed();
-    func_020ca4ac();
+    Touch_ClearFlags();
     Auction_InitializeBidderSlots();
     gAuction.p[0x971] = 1;
     for (;;) {
@@ -96,7 +96,7 @@ int Auction_RunRecordChoiceLoop(O *o)
             data_02131cd4 = data_021318a6 + 0xfa0;
             hh = *(u16 *)(r5 + data_021318a6 * 2 + 0x2c);
             Text_SetPrimaryArgument(hh);
-            func_02091b20(1);
+            Text_SetSecondaryArgument(1);
             r4 = Auction_LoadItemIconAndGetBankIndex(o, hh);
             { int t2 = r10; r10 = 0xac22; if (func_020e8a70(t2) != 0) r10 = 0xac23; }
             r10 = Auction_ShowChoiceMessageWithDescription(o, r10, 0x10);

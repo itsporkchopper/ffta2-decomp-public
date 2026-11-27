@@ -54,7 +54,7 @@ extern void func_0206eb8c(u32);
 extern s32 func_0206da64(u32);
 extern void func_0206d9d4(u32);
 extern void Task_Kill(u32);
-extern s32 func_020894c8(void);
+extern s32 EventScript_GetSceneTransitionState(void);
 extern s32 func_020907c0(u32);
 extern s32 SystemData_PollLoads(void);
 extern s32 func_02088a04(void);
@@ -69,7 +69,7 @@ extern u32 func_02091750(void);
 extern s32 func_020575b8(void);
 extern void func_02091a7c(void);
 extern s32 FileEntry_AreAllDone(void);
-extern void func_02020070(u32);
+extern void FileEntry_SetReadChunkSize(u32);
 
 void EventScript_UpdateTask(A *a)
 {
@@ -235,7 +235,7 @@ void EventScript_UpdateTask(A *a)
         t->fd = 1;
         return;
     case 26:
-        if (func_020894c8() == 0) t->fd = 1;
+        if (EventScript_GetSceneTransitionState() == 0) t->fd = 1;
         return;
     case 27:
         if (func_020907c0(t->fc) != 0) t->fd = 1;
@@ -312,7 +312,7 @@ void EventScript_UpdateTask(A *a)
         return;
     case 44:
         if (FileEntry_AreAllDone() == 0) return;
-        func_02020070(t->f8);
+        FileEntry_SetReadChunkSize(t->f8);
         t->fd = 1;
         return;
     }

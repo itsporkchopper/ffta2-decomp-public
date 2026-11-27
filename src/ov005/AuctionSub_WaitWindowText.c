@@ -9,7 +9,7 @@ extern s32 Obj_GetMessageTextStateById(void *);
 extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *, u8 *);
 extern s32 HitRects_HasOtherHitAt(s32, u8, u8);
-extern void func_020ca4ac(void);
+extern void Touch_ClearFlags(void);
 extern void Obj_FindById(void *);
 extern void func_0204ff50(void);
 
@@ -27,7 +27,7 @@ void AuctionSub_WaitWindowText(C *c)
         if (Touch_GetFlags() & 2) {
             if (Touch_GetPos(&x, &y) != 0) {
                 if (HitRects_HasOtherHitAt(0, x, y) == 0) {
-                    func_020ca4ac();
+                    Touch_ClearFlags();
                     r = 1;
                 }
             }

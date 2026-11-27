@@ -3,10 +3,10 @@ typedef struct { u8 pad[8]; u32 f8; u8 pad2[1]; u8 fd; u8 pad3[2]; u16 f10; u8 f
 typedef struct { u8 pad[8]; O *o; } R;
 typedef struct { s16 *p; } Q;
 extern R *EventScript_CreateTask(u32 a, void *b, s32 c, u32 *d);
-extern void func_0209a114(void);
+extern void EventScript_UpdateMessageWindowTask(void);
 R *func_0209a068(u32 *a, u8 *b)
 {
-    R *r = EventScript_CreateTask(0x1c, func_0209a114, *(s16 *)a[1], a);
+    R *r = EventScript_CreateTask(0x1c, EventScript_UpdateMessageWindowTask, *(s16 *)a[1], a);
     O *o = r->o;
     o->fd = 0;
     o->f10 = b[2] | (b[3] << 8);

@@ -15,7 +15,7 @@ typedef struct {
     u32 y;
 } W;
 
-extern s32 func_0210ba24();
+extern s32 ItemSelect_HandleListPanelMessage();
 extern s32 UiObj_Create(s32 a, s32 b, void *fn, void *c);
 
 s32 ItemSelect_CreateListPanel(u8 a, u32 contents, u32 layoutHandle, u32 parentSelector, u32 resourceOwner)
@@ -28,5 +28,5 @@ s32 ItemSelect_CreateListPanel(u8 a, u32 contents, u32 layoutHandle, u32 parentS
     initArgs.s.parentSelector = parentSelector;
     initArgs.s.resourceOwner = resourceOwner;
     initArgs.arguments = &initArgs.s;
-    return UiObj_Create(0, 0x1f0, func_0210ba24, &initArgs.x);
+    return UiObj_Create(0, 0x1f0, ItemSelect_HandleListPanelMessage, &initArgs.x);
 }

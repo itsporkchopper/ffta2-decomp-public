@@ -90,7 +90,7 @@ extern u16 Pad_GetRepeat(void);
 extern u16 Touch_GetFlags(void);
 extern s32 WorldMap_HitTestSelectedNode(void);
 extern s32 WorldMap_IsMenuButtonTouched(void);
-extern void func_020ca4ac(void);
+extern void Touch_ClearFlags(void);
 extern u16 WorldMap_AddAreaMapTouchDirectionKeys(u32);
 extern void WorldMap_RunMenu(Self *);
 extern s32 WorldMap_UpdateAreaCursor(u32, u16, u16 *, s32, s32 *, s32);
@@ -242,7 +242,7 @@ c2:
                     fl = 0x400;
                 } else if (cur == gWorldMap->h106) {
                     fl = 1;
-                    func_020ca4ac();
+                    Touch_ClearFlags();
                 }
             } else if (k & 1) {
                 keys = WorldMap_AddAreaMapTouchDirectionKeys(keys);

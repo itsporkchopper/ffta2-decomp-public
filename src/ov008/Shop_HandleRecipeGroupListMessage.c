@@ -35,7 +35,7 @@ extern const ShopRecipeGroupTransitionConfig gShopRecipeGroupListTransitions;
 extern void Shop_DrawRecipeGroupRow(void);
 
 extern void func_020b18dc(void *a, u32 b);
-extern u32 func_02107120(void);
+extern u32 ItemMenu_GetSharedLayoutResource(void);
 extern ShopRecipeLayoutRectAccess *UiElements_BuildFromLayout(void *a, u32 b, u32 c, void *d);
 extern void UiObj_SetRect(ShopRecipeGroupWindowAccess *s, s32 a, s32 b, u32 c, u32 d);
 extern u32 *UiElement_FindById(void *a, u32 b);
@@ -76,7 +76,7 @@ u32 Shop_HandleRecipeGroupListMessage(ShopRecipeGroupWindowAccess *window, u32 *
         if (window != 0) {
             func_020b18dc(window->x, 0x1e);
         }
-        layoutHandle = func_02107120();
+        layoutHandle = ItemMenu_GetSharedLayoutResource();
         if (window == 0) {
             layoutRecord = 0;
         } else {

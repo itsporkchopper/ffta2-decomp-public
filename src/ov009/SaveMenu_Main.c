@@ -10,14 +10,14 @@ typedef struct {
 extern SaveMenuAudioAccess *gSaveMenu;
 extern s8 data_ov009_02134e60;
 
-extern void func_0210ceb4(s32 a);
+extern void SaveMenu_SetOperationStatus(s32 a);
 extern void SaveMenu_Initialize(TaskContextAccess *c);
 extern void SaveMenu_LoadSlotSummaries(TaskContextAccess *c, s32 *out);
 extern void SndPlayer_FadeVolume(s32 a, s32 b, s32 c);
 extern void SndPlayer_Start(s32 a, s32 b);
 extern void func_0208a55c(s32 a, s32 b, s32 c);
 extern s32 func_0208a5bc(void);
-extern s32 func_0210ced4(void);
+extern s32 SaveMenu_GetMode(void);
 extern u32 SaveMenu_LoadSlot(TaskContextAccess *c);
 extern u32 SaveMenu_WriteSlot(TaskContextAccess *c);
 extern u32 SaveMenu_RewriteSlotWithFlags(TaskContextAccess *c);
@@ -31,7 +31,7 @@ s8 SaveMenu_Main(TaskContextAccess *taskContext)
     s32 summaryResult;
     s32 r;
 
-    func_0210ceb4(0);
+    SaveMenu_SetOperationStatus(0);
     SaveMenu_Initialize(taskContext);
     SaveMenu_LoadSlotSummaries(taskContext, &summaryResult);
     SndPlayer_FadeVolume(gSaveMenu->audioHandle, 1, 0x64);
@@ -43,7 +43,7 @@ s8 SaveMenu_Main(TaskContextAccess *taskContext)
     }
     switch (summaryResult) {
     case 0:
-        switch (func_0210ced4()) {
+        switch (SaveMenu_GetMode()) {
         case 0:
         case 3:
             SaveMenu_LoadSlot(taskContext);
@@ -65,7 +65,7 @@ s8 SaveMenu_Main(TaskContextAccess *taskContext)
         if (r != 0 && r != 2) {
             func_0210dd04(taskContext, r == 0x400 ? 0x90a7 : 0x90ab);
         }
-        if (func_0210ced4() == 1) {
+        if (SaveMenu_GetMode() == 1) {
             SaveMenu_WriteSlot(taskContext);
         }
         break;

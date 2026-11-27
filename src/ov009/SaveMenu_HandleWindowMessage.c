@@ -20,7 +20,7 @@ extern SaveMenuLayoutAccess *gSaveMenu;
 extern void *UiElements_BuildFromLayout(void *p, u32 a, u32 b, void *o);
 extern ListElementAccess *UiElement_FindById(void *p, u32 i);
 extern void UiList_InitHitRects(void *a, void *b, u32 c, u32 d);
-extern u32 func_0210ced4(void);
+extern u32 SaveMenu_GetMode(void);
 extern void SaveMenu_SetLeadingImageColorIndices(void *a);
 extern void UiText_SetMessage(void *w, u16 s, u32 z);
 extern void UiList_SetItemDrawCallback(void *p, void *f);
@@ -48,7 +48,7 @@ u32 SaveMenu_HandleWindowMessage(A *windowObject, u32 *message)
         windowObject->p7c = UiElement_FindById(windowObject->o24, 0x10)->listController;
         UiList_InitHitRects(windowObject->p7c, windowObject->o80, 0x38, 0);
         w = UiElement_FindById(windowObject->o24, 0xe);
-        switch (func_0210ced4()) {
+        switch (SaveMenu_GetMode()) {
         case 0:
         case 3:
             headerMessageId = 0xcb8d;

@@ -3,7 +3,7 @@
 extern s32 Scene_GetCurrentId(void);
 extern s32 Scene_GetSubmode(void);
 extern s32 func_02087e78(s32);
-extern void func_020880d8(s32, s32);
+extern void Graphics_FadeToBlack(s32, s32);
 extern s32 func_02086dfc(s32);
 extern void func_020af508(void *);
 extern void func_020af5f4(void *);
@@ -38,7 +38,7 @@ s32 func_020ab6e8(void)
     }
     if (data_0211d2ac.f48 != 0) {
         if (func_02087e78(2) <= 0) {
-            func_020880d8(2, 0x1e);
+            Graphics_FadeToBlack(2, 0x1e);
         }
         data_0211d2ac.f48 = 0;
     }

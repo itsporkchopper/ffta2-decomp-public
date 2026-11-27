@@ -22,10 +22,10 @@ extern int Stub_ReturnZero(u8 *, int);
 extern u8 *UiElement_FindById(u8 *, int);
 extern void UiElement_SetVisibleWithChildren(u8 *, int);
 extern int func_020cad30(int);
-extern F *func_020afe8c(u8 *, int);
-extern int func_020afe10(u8 *);
-extern void func_020b0b70(F *);
-extern void func_020b0b68(F *, int);
+extern F *UiElement_GetFollowingElement(u8 *, int);
+extern int UiElement_GetAssociatedMatchCount(u8 *);
+extern void UiImage_ResetPaletteBank(F *);
+extern void UiImage_SetPaletteBank(F *, int);
 extern int func_020e88e8(int);
 
 
@@ -56,13 +56,13 @@ int func_ov004_02138288(u8 *obj, int *arg)
 b1:
         flag = func_020cad30(i + 1) != 0 ? 1 : 0;
         {
-            F *q = func_020afe8c(rv, i);
-            func_020b0b70(q);
+            F *q = UiElement_GetFollowingElement(rv, i);
+            UiImage_ResetPaletteBank(q);
             q->f = flag;
         }
         i++;
 c1:
-        if (i < func_020afe10(rv)) goto b1;
+        if (i < UiElement_GetAssociatedMatchCount(rv)) goto b1;
         i = 0;
         goto c2;
 b2:
@@ -70,7 +70,7 @@ b2:
             s8 *qq = gAuction.d->c;
             int c = qq[i];
             if (c != 0) {
-                F *q = func_020afe8c(rv, c - 1);
+                F *q = UiElement_GetFollowingElement(rv, c - 1);
                 int v;
                 if (func_020e88e8(c) == 0x20) {
                     if (data_021318a6 == c) v = gAuction.d->v[3];
@@ -79,7 +79,7 @@ b2:
                     if (data_021318a6 == c) v = gAuction.d->v[1];
                     else v = gAuction.d->v[0];
                 }
-                func_020b0b68(q, v);
+                UiImage_SetPaletteBank(q, v);
             }
         }
         i++;

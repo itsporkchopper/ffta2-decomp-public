@@ -27,7 +27,7 @@ extern void *List_Append(void *, void *);
 extern void Inventory_AdjustQuantity(u32, u32);
 extern s32 DropItemRenderer_IsLoadFinished(void *);
 extern s32 DropItemRenderer_SpawnBounceAtTile(void *, u32, u32);
-extern void func_020249c8(u32);
+extern void Efx_RequestHandleReleaseThunk(u32);
 extern s32 DropItemRenderer_HasInstances(void *);
 extern void DropItemRenderer_Destroy(void *);
 #pragma opt_strength_reduction off
@@ -103,7 +103,7 @@ next:
     i++;
 cond:
     if (i < count) goto body;
-    func_020249c8(ctx);
+    Efx_RequestHandleReleaseThunk(ctx);
     goto w3c;
 w3b:
     d->fc(1);

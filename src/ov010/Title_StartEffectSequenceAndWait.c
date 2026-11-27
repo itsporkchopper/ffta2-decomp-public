@@ -12,7 +12,7 @@ typedef struct {
 
 extern TitleEffectMatrixAccess *gTitle;
 extern s32 func_020d0f98(u8 a, void *b, u32 c);
-extern void func_020d0f7c(s32 a, u8 b);
+extern void EfxCommon_TryStartSequence(s32 a, u8 b);
 extern void MTX_Identity43_(void *);
 extern void MTX_TransApply43(void *, void *, s32, s32, s32);
 extern void MTX_ScaleApply43(void *, void *, s32, s32, s32);
@@ -21,7 +21,7 @@ extern s32 Efx_IsHandleSequenceActive(s32 a, u32 b);
 s32 Title_StartEffectSequenceAndWait(TitleSceneCallbackAccess *scene, u32 handleSelector, u32 sequenceIndex, s32 countdown)
 {
     s32 effectHandle = func_020d0f98(handleSelector, gTitle->mat, 0);
-    func_020d0f7c(effectHandle, sequenceIndex);
+    EfxCommon_TryStartSequence(effectHandle, sequenceIndex);
     for (;;) {
         MTX_Identity43_(gTitle->mat);
         MTX_TransApply43(gTitle->mat, gTitle->mat, 0, 0, -100);

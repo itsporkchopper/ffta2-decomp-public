@@ -2,7 +2,7 @@
 
 extern u8 *SaveData_GetMainBlock(void);
 extern u8 *SaveData_GetMetadata(void);
-extern s32 func_020845d8(void);
+extern s32 Text_GetEncodedGlyphLimit(void);
 
 #pragma opt_lifetimes off
 #pragma opt_propagation off
@@ -14,7 +14,7 @@ void SaveMenu_SanitizeMetadataByteArrays(void)
 
     SaveData_GetMainBlock();
     metadataBytes = SaveData_GetMetadata() + 0x18;
-    byteLimit = func_020845d8();
+    byteLimit = Text_GetEncodedGlyphLimit();
     i = 0;
     goto c1;
 b1:

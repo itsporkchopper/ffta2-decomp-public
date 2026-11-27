@@ -52,7 +52,7 @@ extern ShopSellGlobalAccess gShop;
 extern ShopSellListTransitionConfig gShopSellItemListTransitions;
 extern u8 data_0211e1ec[];
 
-extern u32 func_02107120(void);
+extern u32 ItemMenu_GetSharedLayoutResource(void);
 extern ShopSellLayoutRectAccess *UiElements_BuildFromLayout(void *, u32, u32, void *);
 extern void UiObj_SetRect(void *, s32, s32, u32, u32);
 extern u8 *UiElement_FindById(void *, u32);
@@ -61,7 +61,7 @@ extern u32 UiList_GetVisibleRowCount(void *);
 extern void *Mem_AllocByCategory(u32, u32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern u32 func_020a5278(void *, u32, u32);
-extern void func_020b0c04(u32, u32);
+extern void UiImage_SetTexture(u32, u32);
 extern void UiList_InitHitRects(void *, void *, u32, u32);
 extern void UiObj_ConfigureTransitions(void *, void *);
 extern void UiObj_ShowTree(void *);
@@ -105,7 +105,7 @@ s32 Shop_HandleSellItemListMessage(ShopSellListWindowAccess *window, u32 *messag
         u8 *rowWindow;
         u32 k;
         ShopSellListTransitionConfig transitions;
-        u32 layoutHandle = func_02107120();
+        u32 layoutHandle = ItemMenu_GetSharedLayoutResource();
         if (window == 0) {
             layoutRecord = 0;
         } else {
@@ -150,7 +150,7 @@ s32 Shop_HandleSellItemListMessage(ShopSellListWindowAccess *window, u32 *messag
     c1:
         if (rowIndex < window->visibleRowCount) goto b1;
         window->rowIconTexture = func_020a5278(data_0211e1ec, window->visibleRowCount, 3);
-        func_020b0c04(window->iconImage, window->rowIconTexture);
+        UiImage_SetTexture(window->iconImage, window->rowIconTexture);
         UiList_InitHitRects(window->list, window->subd0, 0xffff, 0);
         if (window->list != 0) {
             *(u8 *)(window->list + 0xbf) = 0x4a;

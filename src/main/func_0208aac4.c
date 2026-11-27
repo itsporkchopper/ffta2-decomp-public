@@ -5,7 +5,7 @@ typedef struct { u8 pad[8]; s32 f8; } T;
 extern E9C data_0212ee9c;
 extern char abs_0000000b[];
 extern void func_02041e44(s32, s32);
-extern void func_02041e74(s32);
+extern void Overlay_UnloadById(s32);
 extern void Task_Kill(T *);
 extern void func_02089438(s32);
 extern void func_ov011_0213ff40(T *);
@@ -22,7 +22,7 @@ void func_0208aac4(T *t)
         t->f8 = 1;
         Task_Kill(t);
         func_02089438(0);
-        func_02041e74((s32)abs_0000000b);
+        Overlay_UnloadById((s32)abs_0000000b);
         return;
     default:
         if (data_0212ee9c.b0 == 7) {

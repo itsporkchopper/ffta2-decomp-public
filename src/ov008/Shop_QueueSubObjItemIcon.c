@@ -11,7 +11,7 @@ typedef struct {
     u8 *f1c;
 } H;
 
-extern S data_ov008_02139b60;
+extern S gShopRecipePreviewSelection;
 extern H gShopSubDisplaySpriteLoad;
 extern u32 ItemIcon_CopyTextureAndGetPaletteIndex(void *buf, u32 a);
 extern void *Mem_AllocByCategory(u32 a, u32 b);
@@ -24,11 +24,11 @@ void Shop_QueueSubObjItemIcon(u32 a)
     u8 buf[0x80];
     void *p;
     if (a == 0) {
-        data_ov008_02139b60.f4c = 11;
-        TransferQueue_Push(0x23, gShopSubDisplaySpriteLoad.f1c + 0x380, data_ov008_02139b60.f44, 0x80);
+        gShopRecipePreviewSelection.f4c = 11;
+        TransferQueue_Push(0x23, gShopSubDisplaySpriteLoad.f1c + 0x380, gShopRecipePreviewSelection.f44, 0x80);
         return;
     }
-    data_ov008_02139b60.f4c = ItemIcon_CopyTextureAndGetPaletteIndex(buf, a) + 13;
+    gShopRecipePreviewSelection.f4c = ItemIcon_CopyTextureAndGetPaletteIndex(buf, a) + 13;
     p = Mem_AllocByCategory(0x80, 0);
     func_02085c0c(p, buf, 0, 3, 16, 16, 0);
     TransferQueue_PushAndFree(0x23, gShopSubDisplaySpriteLoad.f1c + 0x380, p, 0x80);

@@ -33,7 +33,7 @@ extern u32 Obj_CreateMessageWindow(AuctionExitChoiceWindowConfig *t, AuctionExit
 extern s32 func_02053d0c(u32 h);
 extern void func_02053e70(u32 h, s32 a, s32 b);
 extern void Obj_SetScreenOverlayAlphaById(u32 h, s32 v);
-extern void func_020880d8(s32, s32);
+extern void Graphics_FadeToBlack(s32, s32);
 extern void func_020880bc(s32, s32);
 extern void Obj_RequestOpenById(u32 h);
 extern s32 Obj_GetStateById(u32 h);
@@ -75,7 +75,7 @@ s32 Auction_ShowRoundExitChoiceMessage(AuctionExitChoiceTaskAccess *task, s32 me
         func_02053e70(windowId, func_02053d0c(windowId), 1);
     }
     Obj_SetScreenOverlayAlphaById(windowId, 0x1f);
-    func_020880d8(2, 0);
+    Graphics_FadeToBlack(2, 0);
     Obj_RequestOpenById(windowId);
     k = 1;
 w1:

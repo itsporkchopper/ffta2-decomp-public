@@ -41,7 +41,7 @@ extern void UiList_SetItemDrawCallback(MenuWidgetListChildView *q, void *cb);
 extern void Map_GetViewPosition(void *a, void *b);
 extern u8 MenuWidget_CollectEntryPreviews(u32 a, void *b, u32 c);
 extern void MI_CpuFill8(void *a, u32 b, u32 c);
-extern u32 func_020e5260(u32 a, u32 b);
+extern u32 ResourceLoad_FindUnitByKey(u32 a, u32 b);
 extern u32 UnitActor_GetRenderInstanceByUnit(u32 a);
 extern void func_02040720(u32 a, u32 b);
 extern u32 MenuWidget_DrawUnitPreviewListRow(void);
@@ -74,7 +74,7 @@ void MenuWidget_SetupUnitPreviewList(MenuWidgetUnitPreviewListView *window) {
     goto cond;
 body:
     if ((unitResourceKey = window->previewEntries[previewIndex].unitResourceKey) != 0) {
-        r = func_020e5260(window->resourceLoadGroup, unitResourceKey);
+        r = ResourceLoad_FindUnitByKey(window->resourceLoadGroup, unitResourceKey);
         window->runtimeUnits[previewIndex] = r;
         if (r != 0) {
             r = UnitActor_GetRenderInstanceByUnit(r);

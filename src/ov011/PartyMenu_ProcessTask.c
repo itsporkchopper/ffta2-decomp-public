@@ -70,7 +70,7 @@ extern void func_ov011_0213eaa8(PartyMenuTaskContextAccess *);
 extern void func_ov011_0213fc90(PartyMenuTaskContextAccess *);
 extern s32 UiResource_AreLoadsComplete(void);
 extern s32 FileEntry_AreAllDone(void);
-extern void func_02020070(s32);
+extern void FileEntry_SetReadChunkSize(s32);
 extern void func_ov011_0213ca74(PartyMenuTaskContextAccess *);
 extern void func_ov011_0213fd48(PartyMenuTaskContextAccess *, s32);
 extern s32 EventScript_IsMapViewMoveDone(void);
@@ -200,7 +200,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
     case 6:
         if (UiResource_AreLoadsComplete() == 0) return;
         if (FileEntry_AreAllDone() == 0) return;
-        func_02020070(0x800);
+        FileEntry_SetReadChunkSize(0x800);
         func_ov011_0213ca74(context);
         context->b604 = 2;
         context->fl.b10 = 1;

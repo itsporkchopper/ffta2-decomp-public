@@ -89,7 +89,7 @@ extern u32 func_02062964(void *g, u8 *h, u32 a, u32 b, u32 c, s32 *d, Vt *v);
 extern void UnitActor_QueueAnimationByUnit(u32 a, u32 b, u32 c, u8 d, u32 e);
 extern void UnitActor_QueueAnimationWaitByUnit(u32 h);
 extern void *Task_Create(u32 a, void *cb, u32 b, u32 c);
-extern void func_0207c684(void *v);
+extern void BattleVisual_PlayActorAnimationSoundsTask(void *v);
 extern void *func_020da5ec(Vt *v, u32 a);
 extern void ScriptVm_PushArguments(void *o, const void *f, u32 a, u32 b);
 extern s32 ScriptVm_CallFunction(void *o, u32 a, u32 b);
@@ -227,7 +227,7 @@ cA: if (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, s->f3
                 UnitActor_QueueAnimationWaitByUnit(s->f38);
                 st = Battle_GetContext();
                 *(s8 *)(st + 0xc000 + 0x93c) = *(s8 *)(st + 0xc900 + 0x3c) + 1;
-                th = Task_Create(0xc, func_0207c684, 0x400, 0xa9);
+                th = Task_Create(0xc, BattleVisual_PlayActorAnimationSoundsTask, 0x400, 0xa9);
                 ((T **)th)[2] = &l.tt;
                 l.tt.a = r9;
                 t = th;

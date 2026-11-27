@@ -12,7 +12,7 @@ typedef struct {
 extern G gEfxMapController;
 extern s32 EfxMapController_GetStatus(void);
 extern void Task_Create(u32, void *, u32, u32);
-extern void func_02023e54(void);
+extern void EfxMapController_LoadAndStartSequenceTask(void);
 extern u32 EfxMap_StartSequence(u32, u32);
 
 u32 func_02023ec8(u32 cmd)
@@ -22,7 +22,7 @@ u32 func_02023ec8(u32 cmd)
     }
     if (gEfxMapController.b != 0) {
         if (EfxMapController_GetStatus() == 0) {
-            Task_Create(4, func_02023e54, 0x800, 0xad);
+            Task_Create(4, EfxMapController_LoadAndStartSequenceTask, 0x800, 0xad);
             return 1;
         }
         if (cmd != 10) {

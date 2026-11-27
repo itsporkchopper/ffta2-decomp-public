@@ -78,7 +78,7 @@ extern void Auction_PlayRoundStartSoundTask(void);
 extern void Auction_PlayRoundEndSoundTask(void);
 extern void Auction_ProcessBidderStateAndCountdownTask(void);
 extern s32 func_020d0f6c(s32, s32, s32);
-extern void func_020d0f7c(s32, s32);
+extern void EfxCommon_TryStartSequence(s32, s32);
 extern s32 Efx_GetHandleStatus(s32);
 extern void Task_Kill(void *);
 extern void Auction_PlaySound(s32);
@@ -89,7 +89,7 @@ extern u32 Pad_GetHeld(void);
 extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *, u8 *);
 extern s32 HitRects_FindAt(void *, s32, s32, s32);
-extern void func_020ca4ac(void);
+extern void Touch_ClearFlags(void);
 extern void Auction_HandleBidderSlotInput(u32, u32);
 extern void Auction_ProcessBidderSlotSelections(void *);
 extern void Auction_UpdateRankMatchedBidderRequests(s32, void *);
@@ -206,7 +206,7 @@ top:
     }
     soundTask = Task_Create(6, Auction_PlayRoundStartSoundTask, 0x400, task->taskOrderId);
     sequenceEffectHandle = func_020d0f6c(6, 0, 0);
-    func_020d0f7c(sequenceEffectHandle, 1);
+    EfxCommon_TryStartSequence(sequenceEffectHandle, 1);
 w3:
     if (Efx_GetHandleStatus(sequenceEffectHandle) == 0) {
         sequenceEffectHandle = 0;
@@ -247,7 +247,7 @@ loop:
             case 4:
                 if (touchFlags & 4) {
                     touchKeyMask = 8;
-                    func_020ca4ac();
+                    Touch_ClearFlags();
                 }
                 break;
             }
@@ -267,7 +267,7 @@ loop:
             Auction_QueueMainTilemaps();
             DD->n = DD->n + 1;
             DD->rankEffectHandle = func_020d0f6c(1, 0, 0);
-            func_020d0f7c(DD->rankEffectHandle, 1);
+            EfxCommon_TryStartSequence(DD->rankEffectHandle, 1);
             Auction_PlaySound(0x8018);
             Auction_UpdateBidderAnimationRequests();
 w4:
@@ -344,7 +344,7 @@ c7:
         task->yieldCallback(0x18);
         soundTask = Task_Create(6, Auction_PlayRoundEndSoundTask, 0x400, task->taskOrderId);
         sequenceEffectHandle = func_020d0f6c(7, 0, 0);
-        func_020d0f7c(sequenceEffectHandle, 1);
+        EfxCommon_TryStartSequence(sequenceEffectHandle, 1);
 w8:
         if (Efx_GetHandleStatus(sequenceEffectHandle) == 0) {
             sequenceEffectHandle = 0;

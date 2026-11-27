@@ -10,7 +10,7 @@ typedef struct {
 } G;
 
 extern G gEfxMapController;
-extern void func_020237f0(void);
+extern void EfxMap_RequestReleaseThunk(void);
 extern void func_02114560(void);
 extern void func_02090ed0(u32);
 extern void Mem_FreeThunk(u32);
@@ -20,7 +20,7 @@ void func_02023d50(void)
     if (gEfxMapController.a == 0 || gEfxMapController.b == 0) {
         return;
     }
-    func_020237f0();
+    EfxMap_RequestReleaseThunk();
     func_02114560();
     gEfxMapController.b = 0;
     gEfxMapController.c = 0;

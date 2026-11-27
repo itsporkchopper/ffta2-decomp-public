@@ -3,11 +3,11 @@
 typedef struct { u8 pad[0x48]; s32 f48; } G;
 extern G data_0212ee2c;
 extern s32 Task_Create(s32, void *, s32, s32);
-extern void func_02089578(void);
+extern void SaveWrite_RunOverlayTask(void);
 
 void func_0208a2ec(void)
 {
     G *g = &data_0212ee2c;
     if (g->f48 != 0) return;
-    g->f48 = Task_Create(5, func_02089578, 0x4000, 0xb0);
+    g->f48 = Task_Create(5, SaveWrite_RunOverlayTask, 0x4000, 0xb0);
 }

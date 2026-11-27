@@ -34,8 +34,8 @@ extern s32 func_0210d52c(C *c, void *buf, void *p);
 extern s32 func_0210d550(void *buf);
 extern s32 func_0210d59c(void *e, s32 *out);
 extern s32 func_0210d674(void *e, s32 a);
-extern void func_0210cef4(s32 a);
-extern s32 func_0210cee4(void);
+extern void SaveMenu_SetRememberedSlotIndex(s32 a);
+extern s32 SaveMenu_GetRememberedSlotIndex(void);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 
 #pragma opt_strength_reduction off
@@ -70,7 +70,7 @@ c1:
         if (local == 3) {
             *out = 3;
         }
-        func_0210cef4(0);
+        SaveMenu_SetRememberedSlotIndex(0);
         gSaveMenu->w20 = 0;
         gSaveMenu->w1c = 1;
         return;
@@ -95,7 +95,7 @@ c1:
         g->ent[1].d = e->s[b].d;
         ((u8 *)g)[0x229] = 0;
     }
-    if (func_0210cee4() < 0) {
+    if (SaveMenu_GetRememberedSlotIndex() < 0) {
         s32 v = e->b0a;
         if (v >= 2) v = 0;
         if (v == 0) {
@@ -104,8 +104,8 @@ c1:
         if (v == 1) {
             if (b < 0) v = 0;
         }
-        func_0210cef4(v);
+        SaveMenu_SetRememberedSlotIndex(v);
     }
     gSaveMenu->w1c = 1;
-    gSaveMenu->w20 = func_0210cee4();
+    gSaveMenu->w20 = SaveMenu_GetRememberedSlotIndex();
 }

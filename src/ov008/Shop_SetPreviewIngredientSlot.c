@@ -7,10 +7,10 @@ typedef struct {
     u8 flag0 : 1;
 } S;
 
-extern S data_ov008_02139b60;
+extern S gShopRecipePreviewSelection;
 
 void Shop_SetPreviewIngredientSlot(u8 v)
 {
-    data_ov008_02139b60.f12 = v;
-    data_ov008_02139b60.flag0 = 1;
+    gShopRecipePreviewSelection.f12 = v;
+    gShopRecipePreviewSelection.flag0 = 1;
 }

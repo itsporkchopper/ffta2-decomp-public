@@ -3,7 +3,7 @@ typedef struct { u8 pad[0x24]; u8 b24[0x5c]; u8 b80; u8 pad81; u16 h82; u8 pad84
 extern const u16 data_0211b63a[];
 extern void *UiElement_FindById(void *a, s32 b);
 extern void UiElement_SetVisibleWithChildren(void *a, u8 b);
-extern void func_020b0c04(void *a, void *b);
+extern void UiImage_SetTexture(void *a, void *b);
 extern u32 ItemIcon_CopyTextureAndGetPaletteIndex(void *a, u32 b);
 extern void UiImage_QueueTextureUpload(void *a, u32 b, void *c, s32 d);
 extern void UiImage_SetPaletteIndex(void *a, u32 b);
@@ -22,7 +22,7 @@ body:
 cond:
     if (i < 3) goto body;
     q = UiElement_FindById(o->b24, 3);
-    func_020b0c04(q, p);
+    UiImage_SetTexture(q, p);
     r = ItemIcon_CopyTextureAndGetPaletteIndex(o->b90, o->h82) & 0xff;
     UiImage_QueueTextureUpload(q, o->b80, o->b90, 0x80);
     UiImage_SetPaletteIndex(q, r);

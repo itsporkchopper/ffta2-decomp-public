@@ -26,7 +26,7 @@ extern void MenuGraphics_QueueSubBgTilemap(u32 *, u32);
 extern void MenuGraphics_QueueSubObjPalette(u32 *);
 extern s32 MenuGraphics_PollTilemapTransfer(u32 *);
 extern s32 MenuGraphics_PollPaletteTransfer(u32 *);
-extern u32 func_020ec9a0(void);
+extern u32 EventAudio_GetLoadedSoundEffectPlayer(void);
 extern void SndPlayer_Start(u32, u32);
 extern void func_020af750(void *);
 extern void func_020af508(void *);
@@ -113,7 +113,7 @@ cond2:
         p = (vu16 *)0x400100a;
         *p = (*p & ~3) | 2;
     }
-    SndPlayer_Start(func_020ec9a0(), 1);
+    SndPlayer_Start(EventAudio_GetLoadedSoundEffectPlayer(), 1);
 loop:
     r4 -= r5;
     r5 = r5 + 0x82 + 0x600;
