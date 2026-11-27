@@ -1,0 +1,7 @@
+param	Obj_ResetWindowTextState|param:MI_CpuFill8|p	destination	keep	Original byte fills clear the control-entry and choice-state regions through this destination pointer.
+param	Obj_ResetWindowTextState|param:MI_CpuFill8|v	fillValue	keep	Both original fills pass zero as this fill-value argument while preserving its declared int width.
+param	Obj_ResetWindowTextState|param:MI_CpuFill8|n	byteCount	keep	The original calls pass byte counts 0x80 and 0x20 for the two cleared regions.
+param	Obj_ResetWindowTextState|param:Obj_ResetWindowTextState|p	textState	keep	The original resets the embedded text-state fields and frees its nonnull remaining-text allocation at offset eight.
+local	Obj_ResetWindowTextState|local:Obj_ResetWindowTextState:line6|i	choiceTextObjectIndex	keep	This byte-narrowed index writes four minus-one choice text-object ID halfwords beginning at state+0xac.
+local	Obj_ResetWindowTextState|local:Obj_ResetWindowTextState:line7|z	zeroValue	keep	This zero local initializes the state words and control count and forms the original timer minus-one sentinel.
+local	Obj_ResetWindowTextState|local:Obj_ResetWindowTextState:line28|w	textControlBits	keep	This pointer addresses the text-control word at state+0xdc whose low four bits are updated while higher bits remain unchanged.

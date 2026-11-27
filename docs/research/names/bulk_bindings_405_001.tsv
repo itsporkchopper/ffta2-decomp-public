@@ -1,0 +1,42 @@
+type	Obj_CreateSideSlidingMessageWindow|type|Rect	SideSlidingWindowTextureRect	keep	This eight-byte private record supplies four unsigned halfword texture coordinates and dimensions to the original piece setup.
+field	Obj_CreateSideSlidingMessageWindow|field:Tab.b6|b6	textureFormat	keep	The texture byte at +6 is copied to the frame texture-format word packed by Obj_DrawWindowFrame.
+field	Obj_CreateSideSlidingMessageWindow|field:Tab.b10|b10	textureWidthSizeCode	keep	The texture byte at +0x10 is copied to the frame texture-width size code used by the original renderer.
+field	Obj_CreateSideSlidingMessageWindow|field:Tab.b11|b11	textureHeightSizeCode	keep	The texture byte at +0x11 is copied to the frame texture-height size code used by the original renderer.
+field	Obj_CreateSideSlidingMessageWindow|field:Tab.f38|f38	textureAddress	keep	The texture word at +0x38 becomes the frame texture address shifted into the original hardware texture operand.
+type	Obj_CreateSideSlidingMessageWindow|type|Tab	SideSlidingWindowTexturePrefixView	keep	This unchanged 0x3c-byte texture prefix exposes only the original format, size codes and texture address.
+type	Obj_CreateSideSlidingMessageWindow|type|Ent	SideSlidingWindowFramePiece	keep	This unchanged 0x28-byte frame record contains its byte geometry and eight Fx12 texture coordinates while preserving the raw byte member.
+field	Obj_CreateSideSlidingMessageWindow|field:Obj.e|e	framePieces	keep	The original constructor initializes two records at 0x28 stride and the renderer consumes the same frame geometry and UV layout.
+field	Obj_CreateSideSlidingMessageWindow|field:Obj.f180|f180	frameTextureFormat	keep	This frame word receives the texture-format byte used in the original texture-image format bits.
+field	Obj_CreateSideSlidingMessageWindow|field:Obj.f184|f184	frameTextureWidthSizeCode	keep	This frame word receives the texture-width size-code byte packed by the renderer.
+field	Obj_CreateSideSlidingMessageWindow|field:Obj.f188|f188	frameTextureHeightSizeCode	keep	This frame word receives the texture-height size-code byte packed by the renderer.
+field	Obj_CreateSideSlidingMessageWindow|field:Obj.f18c|f18c	frameTextureAddress	keep	This frame word receives the texture address and the renderer retains its original shift by three.
+field	Obj_CreateSideSlidingMessageWindow|field:Obj.f190|f190	framePaletteAddress	keep	This frame word receives UiTexture_GetPaletteAddress output and is converted to the hardware palette-base operand.
+field	Obj_CreateSideSlidingMessageWindow|field:Obj.x194|x194	transitionDelayTicks	keep	The constructor clears this signed halfword and the updater decrements it before opening or closing horizontal movement.
+field	Obj_CreateSideSlidingMessageWindow|field:Obj.f1a0|f1a0	messageWindowState	keep	The open and close helpers assign this lifecycle state and the updater dispatches its opening, active and closing branches.
+field	Obj_CreateSideSlidingMessageWindow|field:Obj.f1a4|f1a4	windowStatusCode	keep	The updater publishes this status word and Obj_GetStateById returns the same member at +0x1a4.
+field	Obj_CreateSideSlidingMessageWindow|field:Obj.f1a8|f1a8	frameScaleFx12	keep	The constructor sets this word to 0x1000 and the renderer uses it as the Fx12 frame geometry scale.
+field	Obj_CreateSideSlidingMessageWindow|field:Obj.b1:line29|b1	updateEnabled	keep	The exact owner-control bit one is set here and checked by Obj_UpdateMessageWindow before its lifecycle work.
+field	Obj_CreateSideSlidingMessageWindow|field:Obj.b2:line29|b2	drawEnabled	keep	The exact owner-control bit two is set here and checked by Obj_DrawWindowFrame before drawing.
+field	Obj_CreateSideSlidingMessageWindow|field:Obj.b3:line29|b3	timedTextPauseActive	keep	The original pause setter writes this owner bit and the text stepper sets and clears it around timed control pauses.
+field	Obj_CreateSideSlidingMessageWindow|field:Obj.b4|b4	isCurrent	keep	The original current-object setter clears this bit on the previous owner and sets it on the newly selected owner.
+field	Obj_CreateSideSlidingMessageWindow|field:Obj.b5|b5	openSoundSuppressed	keep	This owner bit receives creation bit one and Obj_RequestOpen skips the opening sound when it is set.
+field	Obj_CreateSideSlidingMessageWindow|field:Obj.b6|b6	closeSoundSuppressed	keep	This owner bit receives creation bit two and Obj_RequestClose skips its sound when it is set.
+field	Obj_CreateSideSlidingMessageWindow|field:Obj.fl270|fl270	windowControlBits	keep	This owner control word contains the individually verified update, draw, current and sound bits while its remaining members stay raw.
+field	Obj_CreateSideSlidingMessageWindow|field:Obj.b0:line31|b0	ownsRemainingTextBuffer	keep	The original text setter copies input ownership here and the page builder tests this bit before copying or freeing remaining text.
+field	Obj_CreateSideSlidingMessageWindow|field:Obj.b1:line31|b1	textAdvanceInputSuppressed	keep	This embedded text bit receives creation bit zero and the stepper suppresses synthesized advancement when it is set.
+field	Obj_CreateSideSlidingMessageWindow|field:Obj.b2:line31|b2	choiceCancellationDisabled	keep	The text setup sets this bit and the original choice branch checks it before accepting cancellation.
+field	Obj_CreateSideSlidingMessageWindow|field:Obj.b3:line31|b3	cancelButtonAdvancesText	keep	This embedded text bit receives creation bit three and the stepper lets the cancel button request text advancement when it is set.
+field	Obj_CreateSideSlidingMessageWindow|field:Obj.fl350|fl350	textControlBits	keep	This original embedded text-control word retains the ownership and input-control bit positions consumed by the text setup and stepper.
+field	Obj_CreateSideSlidingMessageWindow|field:Obj.x354|x354	lineTextObjectIds	keep	The original initializes three signed IDs to minus one and the message-text destructor destroys and clears those same three slots.
+field	Obj_CreateSideSlidingMessageWindow|field:Obj.f35c|f35c	placementMode	keep	The original mode selects left or right entry and top or bottom placement and is reused by the horizontal slide updater.
+field	Obj_CreateSideSlidingMessageWindow|field:Obj.f360|f360	faceTextureEnabled	keep	This word controls face-width reservation and the original draw routine calls EventScript_DrawChoiceFaceTexture only when it is nonzero.
+type	Obj_CreateSideSlidingMessageWindow|type|Obj	SideSlidingMessageWindowConstructorPrefixView	keep	This unchanged private owner view ends at 0x364 inside the original 0x368-byte allocation with the later control word unexposed.
+field	Obj_CreateSideSlidingMessageWindow|field:Par.fc|fc	revealDelayMode	keep	This input word becomes the third text-setup argument and is stored as the original reveal-delay mode at owner+0x290.
+field	Obj_CreateSideSlidingMessageWindow|field:Par.b0|b0	textAdvanceInputSuppressed	keep	This creation bit is copied into embedded text-control bit one and suppresses synthesized text-advance input there.
+field	Obj_CreateSideSlidingMessageWindow|field:Par.b1|b1	openSoundSuppressed	keep	This creation bit is copied into owner-control bit five which suppresses the original opening sound.
+field	Obj_CreateSideSlidingMessageWindow|field:Par.b2|b2	closeSoundSuppressed	keep	This creation bit is copied into owner-control bit six which suppresses the original closing sound.
+field	Obj_CreateSideSlidingMessageWindow|field:Par.b3|b3	cancelButtonAdvancesText	keep	This creation bit is copied into embedded text-control bit three which permits cancel-button text advancement.
+field	Obj_CreateSideSlidingMessageWindow|field:Par.f14|f14	creationControlBits	keep	This input control word supplies the separately mapped sound and text-input controls while retaining its other bits.
+type	Obj_CreateSideSlidingMessageWindow|type|Par	SideSlidingMessageWindowParameters	keep	This unchanged 24-byte input view contains the original placement, face enable, reveal mode, requested width and creation controls.
+field	Obj_CreateSideSlidingMessageWindow|field:G.cnt|cnt	nextObjectId	keep	The original loads this list-header word into the new object ID and increments it after list insertion.
+field	Obj_CreateSideSlidingMessageWindow|field:G.list|list	objectList	keep	This manager field supplies the list passed to DList_Append and the header that carries the next object ID.

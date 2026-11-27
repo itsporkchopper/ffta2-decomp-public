@@ -1,0 +1,50 @@
+type	Obj_BuildWindowTextPage|type|Y	WindowPageBuildStateView	keep	The private declaration covers page cursors, signed remaining length and controls while leaving its overlapping choice-ID tail and ownership bit layout unchanged.
+param	Obj_BuildWindowTextPage|param:Text_IsControlCode|c	encodedValue	keep	Text_IsControlCode tests the supplied encoded value against the 0xc0 prefix mask.
+param	Obj_BuildWindowTextPage|param:Text_ControlCodeEquals|c	encodedValue	keep	Text_ControlCodeEquals passes this encoded value to Text_GetControlCode before comparison.
+param	Obj_BuildWindowTextPage|param:Text_ControlCodeEquals|k	controlCode	keep	Text_ControlCodeEquals compares this second operand with the decoded control identifier.
+param	Obj_BuildWindowTextPage|param:Text_GetControlCode|c	encodedValue	keep	Text_GetControlCode masks this encoded value to five bits only after its control-prefix test.
+param	Obj_BuildWindowTextPage|param:Text_GetControlArgument|p	encodedToken	keep	Text_GetControlArgument returns byte1 from this token pointer.
+param	Obj_BuildWindowTextPage|param:Text_ResolveSubstitution|v	substitutionId	keep	Text_ResolveSubstitution switches on this identifier and returns the selected encoded text while its existing second-argument ABI remains unchanged.
+param	Obj_BuildWindowTextPage|param:Text_GetLineLength|s	encodedText	keep	Text_GetLineLength scans this encoded source and skips control arguments until zero or the line/page markers.
+param	Obj_BuildWindowTextPage|param:HitRects_InitIndexedStorage|v	storageIndex	keep	HitRects_InitIndexedStorage selects its storage base by this index times 0x144.
+param	Obj_BuildWindowTextPage|param:FX_ModS32|a	dividend	keep	FX_ModS32 writes this first operand to the division numerator register before reading the remainder.
+param	Obj_BuildWindowTextPage|param:FX_ModS32|b	divisor	keep	FX_ModS32 writes this second operand to the division denominator register before reading the remainder.
+param	Obj_BuildWindowTextPage|param:MI_CpuFill8|p	destination	keep	The original row setup passes its parameter-block address as the byte-fill destination.
+param	Obj_BuildWindowTextPage|param:MI_CpuFill8|v	fillValue	keep	The original byte-fill call supplies zero in this value operand.
+param	Obj_BuildWindowTextPage|param:MI_CpuFill8|n	byteCount	keep	The original byte-fill call supplies 0x160 as this byte count.
+param	Obj_BuildWindowTextPage|param:MI_CpuCopy8|src	source	keep	Original MI_CpuCopy8 calls place palette data, delay bytes or remaining source text in the first source operand.
+param	Obj_BuildWindowTextPage|param:MI_CpuCopy8|dst	destination	keep	Original MI_CpuCopy8 calls place row arrays or the allocated remaining buffer in the second destination operand.
+param	Obj_BuildWindowTextPage|param:MI_CpuCopy8|n	byteCount	keep	Original copy calls use this third operand for the byte count while preserving signed-halfword remaining-length loads.
+param	Obj_BuildWindowTextPage|param:Mem_AllocSigned|size	signedSize	keep	Mem_AllocSigned uses this size sign to select allocation direction and its magnitude for the allocation.
+param	Obj_BuildWindowTextPage|param:Mem_FreeThunk|p	allocation	keep	Original 0208610c branches to Mem_Free without changing the allocation pointer in r0.
+param	Obj_BuildWindowTextPage|param:Text_GetLineWidth|p	encodedText	keep	Text_GetLineWidth scans this encoded text and returns a byte-narrowed sum of token advances.
+param	Obj_BuildWindowTextPage|param:Text_Copy|a	destination	keep	Text_Copy writes encoded bytes and the terminating zero to this first pointer.
+param	Obj_BuildWindowTextPage|param:Text_Copy|b	source	keep	Text_Copy reads encoded bytes and preserves control arguments from this second pointer.
+param	Obj_BuildWindowTextPage|param:TextObject_CreateWithGlyphUpload|p	textParameters	keep	Original 0204c7f0 forwards r0 to TextObject_CreateFromParameters and retains it for the glyph-upload operand at +0x148.
+param	Obj_BuildWindowTextPage|param:TextObject_CreateWithLinearGlyphUpload|p	textParameters	keep	Original 0204c840 forwards r0 to TextObject_CreateFromParameters and retains it for the linear glyph-upload operand at +0x148.
+param	Obj_BuildWindowTextPage|param:TextObject_SetAllGlyphPaletteOffsetsById|v	paletteOffset	keep	The matched setter assigns this value to the five-bit palette offset of successive occupied glyph entries.
+param	Obj_BuildWindowTextPage|param:TextObject_OffsetGlyphXPositionsById|i	firstGlyphIndex	keep	The matched offset setter begins its glyph-entry scan at this supplied index with no added bounds check.
+param	Obj_BuildWindowTextPage|param:TextObject_OffsetGlyphXPositionsById|d	offsetPixels	keep	The matched offset setter adds this displacement to selected glyph X bytes with the original narrowing.
+param	Obj_BuildWindowTextPage|param:TextObject_SetIdArrayPosition|n	textObjectCount	keep	TextObject_SetIdArrayPosition uses this count to bound its signed-ID array scan.
+param	Obj_BuildWindowTextPage|param:TextObject_SetIdArrayPosition|x	positionX	keep	TextObject_SetIdArrayPosition stores this X coordinate before applying the existing alignment adjustment.
+param	Obj_BuildWindowTextPage|param:TextObject_SetIdArrayPosition|y	positionY	keep	TextObject_SetIdArrayPosition stores this Y coordinate into each matched signed-halfword position.
+param	Obj_BuildWindowTextPage|param:TextObject_TranslateIdArray|n	textObjectCount	keep	TextObject_TranslateIdArray uses this count to bound its signed-ID array scan.
+param	Obj_BuildWindowTextPage|param:TextObject_TranslateIdArray|x	deltaX	keep	TextObject_TranslateIdArray adds this horizontal delta to matched signed-halfword X positions.
+param	Obj_BuildWindowTextPage|param:TextObject_TranslateIdArray|y	deltaY	keep	TextObject_TranslateIdArray adds this vertical delta to matched signed-halfword Y positions.
+param	Obj_BuildWindowTextPage|param:HitRects_Add|handle	hitRects	keep	Original HitRects_Add uses this storage pointer for its count and appended twenty-byte rectangle record.
+param	Obj_BuildWindowTextPage|param:HitRects_Add|rect	bounds	keep	Original HitRects_Add loads four signed bounds from this pointer before screen clipping.
+param	Obj_BuildWindowTextPage|param:HitRects_Add|flag	hitFlags	keep	Original HitRects_Add stores this third operand as the appended rectangle flag word.
+param	Obj_BuildWindowTextPage|param:TextObject_SetRevealSoundEnabled|v	enabled	keep	TextObject_SetRevealSoundEnabled sets or clears object flag8 according to whether this value is nonzero.
+field	Obj_BuildWindowTextPage|field:WindowTextRowParameters.x|x	positionX	keep	TextObject_CreateFromParameters copies this signed halfword into the text object X coordinate read by the glyph renderer.
+field	Obj_BuildWindowTextPage|field:WindowTextRowParameters.y|y	positionY	keep	TextObject_CreateFromParameters copies this signed halfword into the text object Y coordinate read by the glyph renderer.
+field	Obj_BuildWindowTextPage|field:WindowTextRowParameters.z|z	positionZ	keep	TextObject_CreateFromParameters copies this word into the text object Z coordinate read by the glyph renderer.
+field	Obj_BuildWindowTextPage|field:WindowTextRowParameters.dflt|dflt	alpha	keep	The constructor copies this byte to object+0x126 and TextObject_DrawGlyphQuads shifts it into the hardware polygon-alpha bits.
+field	Obj_BuildWindowTextPage|field:WindowTextRowParameters.b0|b0	visible	keep	The constructor copies this bit into object+0x20 bit0 which gates glyph drawing while the builder retains its original one-then-zero writes.
+type	Obj_BuildWindowTextPage|type|Q	WindowPageChoiceHitRectS32	keep	The private rectangle declaration contains exactly four signed words passed as the sixteen-byte bounds input to HitRects_Add.
+field	Obj_BuildWindowTextPage|field:Q.x0|x0	left	keep	The builder places row X in this first signed bound and HitRects_Add clamps negative left values to zero.
+field	Obj_BuildWindowTextPage|field:Q.y0|y0	top	keep	The builder places row Y in this second signed bound and HitRects_Add clamps negative top values to zero.
+field	Obj_BuildWindowTextPage|field:Q.x1|x1	right	keep	The builder computes row X plus available width in this third signed bound before right-edge clipping.
+field	Obj_BuildWindowTextPage|field:Q.y1|y1	bottom	keep	The builder computes row Y plus16 in this fourth signed bound before bottom-edge clipping.
+local	Obj_BuildWindowTextPage|local:Obj_BuildWindowTextPage:line86|c0	choiceControlCount	keep	Original cases7 and8 increment this byte-wrapped counter and the message row cutoff compares against its value plus3.
+local	Obj_BuildWindowTextPage|local:Obj_BuildWindowTextPage:line382|offset	consumedSourceByteCount	keep	At exact line382 this branch-local value is sourceText to textCursor+2 distance before remaining-length subtraction and signed-halfword storage.
+local	Obj_BuildWindowTextPage|local:Obj_BuildWindowTextPage:line411|offset	consumedSourceByteCount	keep	At exact line411 this separate branch-local value is sourceText to textCursor distance before remaining-length subtraction and signed-halfword storage.
