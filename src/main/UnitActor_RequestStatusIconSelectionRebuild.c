@@ -1,9 +1,9 @@
 #include "types.h"
 
 typedef struct G { u8 pad[0x1b2]; u8 flag : 1; } G;
-extern G data_021316ec;
+extern G gUnitActorFirstStatusIconEntryActive;
 
 void UnitActor_RequestStatusIconSelectionRebuild(void)
 {
-    data_021316ec.flag = 1;
+    gUnitActorFirstStatusIconEntryActive.flag = 1;
 }

@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 pad[0x1b0]; u8 b1b0; } G;
-extern G data_021316ec;
+extern G gUnitActorFirstStatusIconEntryActive;
 void UnitActor_RequestStatusIconFadeIn(void)
 {
-    data_021316ec.b1b0 = 2;
+    gUnitActorFirstStatusIconEntryActive.b1b0 = 2;
 }

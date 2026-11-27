@@ -1,6 +1,6 @@
 #pragma opt_strength_reduction off
 #include "types.h"
-extern u8 data_021316ec[];
+extern u8 gUnitActorFirstStatusIconEntryActive[];
 extern u8 gUnitActorFirstStatusIconUnit[];
 extern u32 Unit_GetProperty(u32 o, u32 m);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
@@ -18,8 +18,8 @@ BOOL UnitActor_RemoveStatusIconEntryByUnit(u32 d)
     i = 0;
     goto cond;
 body:
-    if (data_021316ec[i * 0x24] == 1 && (q = (u32 *)(gUnitActorFirstStatusIconUnit + i * 0x24), *q == d)) {
-        MI_CpuFill8(data_021316ec + i * 0x24, 0, 0x24);
+    if (gUnitActorFirstStatusIconEntryActive[i * 0x24] == 1 && (q = (u32 *)(gUnitActorFirstStatusIconUnit + i * 0x24), *q == d)) {
+        MI_CpuFill8(gUnitActorFirstStatusIconEntryActive + i * 0x24, 0, 0x24);
         return 1;
     }
     i++;

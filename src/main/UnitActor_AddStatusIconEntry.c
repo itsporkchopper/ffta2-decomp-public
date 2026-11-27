@@ -2,7 +2,7 @@
 #pragma opt_common_subs off
 #pragma opt_propagation off
 #include "types.h"
-extern u8 data_021316ec[];
+extern u8 gUnitActorFirstStatusIconEntryActive[];
 extern u8 gUnitActorFirstStatusIconUnit[];
 extern u32 Unit_GetProperty(u32 o, u32 m);
 extern void *Battle_GetContext(void);
@@ -20,12 +20,12 @@ BOOL UnitActor_AddStatusIconEntry(u32 d)
     i = 0;
     goto cond;
 body:
-    if (data_021316ec[i * 0x24] == 0) {
+    if (gUnitActorFirstStatusIconEntryActive[i * 0x24] == 0) {
         u8 *b;
         u32 off;
         Battle_GetContext();
         off = i * 0x24;
-        b = data_021316ec;
+        b = gUnitActorFirstStatusIconEntryActive;
         MI_CpuFill8(b + off, 0, 0x24);
         *(u32 *)(gUnitActorFirstStatusIconUnit + off) = d;
         b[off] = 1;

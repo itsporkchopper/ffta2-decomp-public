@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { s16 transitionOffsetX; s16 transitionOffsetY; u32 bg1TilePairSourceAddress; u32 unitArchiveIndexBufferAddress; u8 *sharedSubResourcesEnabled; u32 unitPreviewSequenceComplete; u32 subDisplayState; u32 pad18; u32 unitResourcePreloadComplete; u8 pad20[0x28]; u32 lowerTextWaitCount; s32 cornerBlendDelayCount; } MenuGraphicsSubDisplayTransitionStateView;
-typedef struct { s32 lowerTextObjectId; s32 f4; s32 upperLabelTextObjectId; u8 pad[0x30]; s32 drawPreSwapSpriteGroups; s32 cornerBlendAlphaFx12; s32 cornerBlendAlphaStepFx12; } MenuGraphicsSubDisplayTextTransitionView;
+typedef struct { s32 lowerTextObjectId; s32 lowerTextTransitionUsesResourceReset; s32 upperLabelTextObjectId; u8 pad[0x30]; s32 drawPreSwapSpriteGroups; s32 cornerBlendAlphaFx12; s32 cornerBlendAlphaStepFx12; } MenuGraphicsSubDisplayTextTransitionView;
 typedef struct { u8 *pad[3]; u8 *spriteGroups; } MenuGraphicsSubObjSpriteGroupsPrefix;
 typedef struct { s32 state; u8 pad4[0x18]; s32 bg2ImageByteOffset; s32 overlayYFx12; u32 pad24[1]; } MenuGraphicsUnitPreviewTransitionView;
 typedef struct { u32 pad[0x1b8 / 4]; s32 f1b8; u32 pad2; s32 f1c0; } X0;
@@ -16,7 +16,7 @@ typedef struct { u8 pad6[6]; s16 affineParameter; } MenuGraphicsSubOamAffinePara
 extern struct {
     MenuGraphicsUnitStripAffineEntryView stripEntries[9]; u32 pad1b0[2]; s32 primarySpriteScaleFx12; u32 pad1bc; s32 secondarySpriteScaleFx12; u8 pad1c4[0x6c0 - 0x1c4];
     u8 selectedOrderPosition; u8 pad1[0x15]; u8 stripDisplayMode; u8 pad2[0x76e - 0x6d7]; u8 previewCount; u8 pad3[0x864 - 0x76f];
-    u32 b0 : 1; u32 b1 : 2; u32 b3 : 1; u32 b4 : 1; u32 b5 : 2; u32 b7 : 1; u32 b8 : 1; u32 b9 : 1;
+    u32 b0 : 1; u32 b1 : 2; u32 b3 : 1; u32 stripScrollingEnabled : 1; u32 b5 : 2; u32 b7 : 1; u32 b8 : 1; u32 stripSpriteGroupsAbsent : 1;
 } data_02130510;
 extern void SubOam_ClearRange(s32, s32);
 extern void MenuGraphics_QueueSubOam(void);
@@ -107,7 +107,7 @@ void MenuGraphics_DrawAndAdvanceSubDisplayTransitions(void)
                     drawWorkspace.previousLowerTextObjectId = gMenuGraphicsLowerSubDisplayTextObjectId.lowerTextObjectId;
                     MenuGraphics_CreateLowerSubDisplayText(1, lowerTextMessageId);
                     MenuGraphics_DestroyLowerSubDisplayTextIfValid((s32 *)&drawWorkspace.previousLowerTextObjectId);
-                    if (gMenuGraphicsLowerSubDisplayTextObjectId.f4 == 0) {
+                    if (gMenuGraphicsLowerSubDisplayTextObjectId.lowerTextTransitionUsesResourceReset == 0) {
                         gMenuGraphicsSubDisplayTransitionOffsetX.subDisplayState = 5;
                         gMenuGraphicsSubDisplayTransitionOffsetX.transitionOffsetY = -0x1e;
                         gMenuGraphicsSubDisplayTransitionOffsetX.lowerTextWaitCount = 0;
@@ -140,12 +140,12 @@ void MenuGraphics_DrawAndAdvanceSubDisplayTransitions(void)
                 }
             }
         }
-        if (gMenuGraphicsLowerSubDisplayTextObjectId.f4 == 0) {
+        if (gMenuGraphicsLowerSubDisplayTextObjectId.lowerTextTransitionUsesResourceReset == 0) {
             MenuGraphics_DrawSubSpriteGroup(gMenuGraphicsSharedSubObjResource8LoadPrefix.spriteGroups + 0x18, 0x80, 0x60, -1, 3, -1);
         }
         MenuGraphics_DrawSubSpriteGroup(gMenuGraphicsSharedSubObjResource8LoadPrefix.spriteGroups + 0x28, 0xec, 0x40, -1, 1, -1);
         MenuGraphics_DrawSubSpriteGroup(gMenuGraphicsSharedSubObjResource8LoadPrefix.spriteGroups, 0x80, 0x60, -1, 1, -1);
-        if (gMenuGraphicsLowerSubDisplayTextObjectId.f4 == 0) {
+        if (gMenuGraphicsLowerSubDisplayTextObjectId.lowerTextTransitionUsesResourceReset == 0) {
             MenuGraphics_DrawSubSpriteGroup(gMenuGraphicsSharedSubObjResource8LoadPrefix.spriteGroups + 8, 0x80, 0x60, -1, 3, -1);
         }
         MenuGraphics_DrawSubSpriteGroup(gMenuGraphicsSharedSubObjResource8LoadPrefix.spriteGroups + 0x10, (s16)(gMenuGraphicsSubDisplayTransitionOffsetX.transitionOffsetX + 0x80), 0x60, -1, 3, -1);
@@ -235,7 +235,7 @@ void MenuGraphics_DrawAndAdvanceSubDisplayTransitions(void)
         }
         break;
     case 7:
-        if (data_02130510.b3 * data_02130510.b4 != 0) {
+        if (data_02130510.b3 * data_02130510.stripScrollingEnabled != 0) {
             if (data_02130510.stripDisplayMode != 0) {
                 { u8 *leftNavigationSpriteGroup = gMenuGraphicsSharedSubObjResource5LoadPrefix.spriteGroups + 0x178; MenuGraphics_DrawSubSpriteGroup(leftNavigationSpriteGroup, 0x60, 0xa9, -1, 1, -1); }
                 { u8 *rightNavigationSpriteGroup = gMenuGraphicsSharedSubObjResource5LoadPrefix.spriteGroups + 0x180; MenuGraphics_DrawSubSpriteGroup(rightNavigationSpriteGroup, 0x90, 0xa9, -1, 1, -1); }
@@ -252,7 +252,7 @@ void MenuGraphics_DrawAndAdvanceSubDisplayTransitions(void)
             MenuGraphics_DrawSubSpriteGroup(gMenuGraphicsSharedSubObjResource5LoadPrefix.spriteGroups + 0x68, 0xec, 0x40, -1, 3, -1);
         }
         MenuGraphics_DrawUnitStripAndPreviews();
-        if (data_02130510.b0 == 1 && data_02130510.b9 == 0) {
+        if (data_02130510.b0 == 1 && data_02130510.stripSpriteGroupsAbsent == 0) {
             MenuGraphics_QueueSubBg1TilePairUpdateFromBuffers();
         } else {
             MenuGraphics_QueueSubBg1TilePairUpdate();
