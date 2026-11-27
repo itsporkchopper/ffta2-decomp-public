@@ -32,7 +32,7 @@ src/ov011/PartyMenu_PollSelectionWindowState.c:
     complete
     .text       start:0x0213384c end:0x021339a0
 
-src/ov011/func_ov011_021339a0.c:
+src/ov011/PartyMenu_BeginSelectionWindowExit.c:
     complete
     .text       start:0x021339a0 end:0x021339c4
 
@@ -192,7 +192,7 @@ src/ov011/func_ov011_02138254.c:
     complete
     .text       start:0x02138254 end:0x021383ac
 
-src/ov011/func_ov011_02139660.c:
+src/ov011/PartyMenu_SelectItemValidationMessageId.c:
     complete
     .text       start:0x02139660 end:0x02139740
 
@@ -260,7 +260,7 @@ src/ov011/func_ov011_0213518c.c:
     complete
     .text       start:0x0213518c end:0x021352b4
 
-src/ov011/func_ov011_02138e4c.c:
+src/ov011/PartyMenu_CountNonemptyBanks.c:
     complete
     .text       start:0x02138e4c end:0x02138e8c
 
@@ -272,7 +272,7 @@ src/ov011/PartyMenu_ClearAbilityGroupLabel.c:
     complete
     .text       start:0x0213b58c end:0x0213b5b8
 
-src/ov011/func_ov011_02138e8c.c:
+src/ov011/PartyMenu_FindLastNonemptyBank.c:
     complete
     .text       start:0x02138e8c end:0x02138ecc
 
@@ -504,7 +504,7 @@ src/ov011/PartyMenu_AreStoredMessageGroupsLoaded.c:
     complete
     .text       start:0x0213dc90 end:0x0213dcd8
 
-src/ov011/func_ov011_0213dad0.c:
+src/ov011/PartyMenu_LoadViewMessageGroups.c:
     complete
     .text       start:0x0213dad0 end:0x0213dc54
 
@@ -532,7 +532,7 @@ src/ov011/MenuSpritePalette_PollTintTask.c:
     complete
     .text       start:0x02141014 end:0x0214104c
 
-src/ov011/func_ov011_0214104c.c:
+src/ov011/Unit_CountEquippedItemCopies.c:
     complete
     .text       start:0x0214104c end:0x0214107c
 
@@ -584,7 +584,7 @@ src/ov011/func_ov011_0213ff04.c:
     complete
     .text       start:0x0213ff04 end:0x0213ff40
 
-src/ov011/func_ov011_0213e7fc.c:
+src/ov011/PartyMenu_SelectUnitEntry.c:
     complete
     .text       start:0x0213e7fc end:0x0213e868
 
@@ -768,7 +768,7 @@ src/ov011/func_ov011_02140d24.c:
     complete
     .text       start:0x02140d24 end:0x02140d58
 
-src/ov011/func_ov011_02140d58.c:
+src/ov011/PartyMenu_RenumberUnitEntries.c:
     complete
     .text       start:0x02140d58 end:0x02140d90
 
