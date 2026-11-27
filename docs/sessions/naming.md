@@ -23,12 +23,12 @@ Run one tools/selftest.sh and check its exit before committing tools.
 Commit tools and docs separately from src. Run one tools/land.sh gate
 without pushing. Keep the verdict rows as the durable evidence.
 
-The first eleven bulk landings covered 1563 verified aliases. The
-twelfth adds 178 functions across three main packs, including 53 earlier
-low-confidence rows with newly named references. The tree has
-6422/9968 global names and 11755 scoped bindings. The verdict tables
-are under docs/research/names/.
+The first twelve bulk landings covered 1741 verified aliases. The
+thirteenth adds 218 functions across two main and three overlay packs.
+The tree has 6640/9968 global names and 11755 scoped bindings. The
+verdict tables are under docs/research/names/.
 
-The active proposal wave includes 230 main functions in bulk_body_12/
-and 71 overlay functions in bulk_body_12_overlays/. Check stale status
-before reusing packs.
+The active wave is bulk_body_13/, with 279 earlier low rows whose named
+references increased. Check stale status before reusing packs.
+The five initialized data candidates in OV006/010/015 already have
+recorded holds for incomplete evidence across their linked extents.

@@ -1,0 +1,82 @@
+func	func_02091a4c	EventScript_SetSavedMapViewPosition	keep	The setter stores both signed map-view coordinates into save metadata, and the save and event-task callers pass Map_GetViewPosition outputs.
+func	func_02092664	Battle_AllocateTileSearchRequest	keep	The allocator sizes six-byte tile records from the supplied dimensions and initializes the request header used by Battle_EnqueueTileSearchRequest.
+func	func_020926cc	Battle_InitializeTileSearchRequestFromUnit	keep	The initializer copies unit search properties and tile coordinates, resets the tile records and applies the unit-dependent request flag.
+func	func_02093bfc	EventScript_GetIndexedProgramData	keep	EventScript_RunIndexedProgramUntilYield consumes this returned resource pointer as both the program-offset table and self-relative program base.
+func	func_0209648c	Unit_FindOrCreateFromEventTemplate	keep	The helper builds an indexed event-template configuration, bounds generated growth and creates or finds the unit before applying template learning.
+func	func_02097628	Unit_AssignUnusedSelector	keep	The helper verifies that the requested selector is unused and writes it only to a resolved unit satisfying the original property guards.
+func	func_0209789c	EventScript_PollTrackedCommonEfxSequence	keep	The event-script callback forwards the argument as an eight-bit sequence index to EfxCommon_PollTrackedSequenceComplete.
+func	func_02099068	EventScript_IsDefaultNumericWindowReady	keep	The default numeric-window wait predicate tests state four, matching the displayed state of its numeric-window handler.
+func	func_02099080	EventScript_IsDefaultNumericWindowClosed	keep	The closure predicate tests state six, including the numeric state getter result when the default window is absent.
+func	func_02099098	EventScript_PollDefaultNumberAnimation	keep	The original literal-load and BX thunk forwards the animation-complete return unchanged despite its void-C declaration.
+func	func_0209ac04	EventScript_CreateUnitRemovalTask	keep	The task creator resolves the unit selector and initializes the removal task context, retaining both current-direction sentinel cases.
+func	func_0209c25c	EventScript_StartOpcodeSaveWriteTask	keep	The opcode wrapper forwards EventScript_StartSaveWriteOverlayTask and returns its result unchanged.
+func	func_0209c268	EventScript_PollOpcodeSaveWriteTask	keep	The opcode wait callback forwards EventScript_IsSaveTaskIdle without changing its result.
+func	func_0209e7d8	EventScript_OpUpdateSavedTileFlagRectangle	keep	The opcode decodes a rectangle and flag operation for the inclusive saved-tile updater, which normalizes its two corners.
+func	func_0209f030	EventScript_OpLoadUnitAnimationBindingsAndWait	keep	The opcode resolves the unit, requests current-direction animation bindings and stores the unit for the actor-queue wait state.
+func	func_020af1cc	MenuGraphics_StartUnitPreviewPresentation	keep	The starter clears preview data and status text, sets presentation flags and creates MenuGraphics_RunUnitPreviewPresentationTask.
+func	func_020b0458	UiText_SetPaletteIndex	keep	The setter writes the byte forwarded as the glyph palette index by UiText_DrawElement.
+func	func_020b048c	UiText_SetAlignment	keep	The setter writes the two bits that UiText_DrawElement uses for right and centered line alignment.
+func	func_020bcc50	SaveData_SetTileFlagHighBit	keep	The wrapper ORs mask 0x80 into the saved tile flags at the supplied coordinates.
+func	func_020bcc68	SaveData_ClearTileFlagHighBit	keep	The wrapper clears mask 0x80 from the saved tile flags at the supplied coordinates.
+func	func_020bcdbc	EfxAux_ClearSavedPlaybackRecordByKey	keep	The helper clears the first matching eight-byte saved playback record and is called by EfxAux_ReleaseSavedPlaybackNodes.
+func	func_020be910	BattleMenu_CreateCurrentChoiceList	keep	The builder invokes the current battle choice-category builder, restores remembered selection and configures disabled rows, cancel input and the active list.
+func	func_020bebe0	BattleMenu_ProcessChoiceConfirmation	keep	The confirmation processor turns the selected battle-menu row into a nested choice request or completed action result and updates its help and text panels.
+func	func_020bf400	BattleMenu_GetSelectedChoiceHelpMessageId	keep	The getter maps the selected row and battle-menu category to its help message ID while retaining the invalid-ID fallback.
+func	func_020c3940	Battle_QueueAiUnitTurn	keep	The AI turn helper appends an active battle command with the supplied direction and command code zero, as used by Battle_RequestAiUnitMoveOrTurn.
+func	func_020c42c4	Battle_QueryAiGridCell	keep	The AI grid query returns the selected stored byte or the second-minus-first difference with zero for unsupported selectors.
+func	func_020c9674	Battle_FindFirstAiActionCandidateByAbility	keep	The wrapper searches AI action candidates from index zero with the unit filter disabled and the supplied ability filter.
+func	func_020c968c	Battle_FindNextAiActionCandidateByAbility	keep	The wrapper resumes the AI ability-filtered action-candidate search after the supplied index.
+func	func_020c9e0c	Battle_BuildUnitAiAbilityEvaluationRecords	keep	The builder generates usable-ability AI evaluations and appends item-ability evaluations only when the returned flag requests them.
+func	func_020cb14c	SystemData_GetAbilityVisualEntry	keep	The table-five getter returns the clamped 24-byte ability record whose named action-presentation consumers read animation and effect settings.
+func	func_020cb50c	SystemData_GetReactionAbilityFlagConstraints	keep	The getter clamps reaction ability IDs and returns the flag-constraint record consumed by Unit_AreFlagsAllowedForAbility, preserving its original biased index.
+func	func_020cb5d4	SystemData_GetUnitStockItemRecord	keep	The clamped table-24 getter returns the four-item record read by Unit_GetStockRecordItemAtIndex.
+func	func_020d3b50	EventScript_SetSavedResourceSelection	keep	The setter copies four saved resource-selection halfwords, substitutes the original zero-ID sentinel or clears the block for null input.
+func	func_020d3bb0	EventScript_GetSavedResourceSelection	keep	The getter returns the saved selection block consumed by EventScript_LoadResourcesFromSavedSelection.
+func	func_020da8f4	Setup_FinishInitialEventSequence	keep	Setup_RunInitialEventSequence uses this helper to release event resources, destroy the queue task, reset submode and resume play time.
+func	func_020daf58	UiWindow_CreateChildRequestSequenceHost	keep	The constructor creates the host object with UiWindow_HandleChildRequestSequenceMessage and forwards the two request-sequence arguments.
+func	func_020dd2a0	UiWindow_ReleaseUnusedFaceTexture	keep	The release helper frees and clears a face texture only when its slot has neither references nor a pending-load flag.
+func	func_020dd5b8	UiWindow_DrawUnitFaceTexture	keep	The draw helper skips missing or pending face textures, sets the channel-dependent rectangle flag and forwards the original draw operands.
+func	func_020de348	UiWindow_CanReopenTextRequest	keep	The reopening predicate accepts only a nonnull text request with lifecycle code zero, one or six before replacement and reopening.
+func	func_020dfd94	UiWindow_GetNumberPairLifecycleCode	keep	The number-pair query maps its shared object states to lifecycle codes one, three, four and five and returns zero when absent.
+func	func_020e0934	UiWindow_GetFixedPointValueState	keep	The getter returns the state byte from the fixed-point-value shared-window slot or zero when absent.
+func	func_020e0ff4	UiWindow_IsUnitSummaryAbsent	keep	The predicate tests the shared slot populated by UiWindow_CreateUnitSummary for a null object.
+func	func_020e2d98	UiWindow_DrawResourceRequestTask	keep	The resource-request draw task honors suppression and draws the initialized display instance with map-relative translation and playback time.
+func	func_020e2e28	UiWindow_InitializeResourceRequestDisplay	keep	The initializer allocates resource display storage, attaches optional message lines and starts the draw task before marking the request initialized.
+func	func_020e3494	UiWindow_PlayNumericAdjustmentSound	keep	The helper plays menu effect 0x15 on the numeric-adjustment completion paths.
+func	func_020e5490	UiWindow_IsRequestReadyToAdvance	keep	The predicate tests request state two, which message and host handlers use to enable input or advance processing.
+func	func_020e55a0	UiWindow_SetRequestTextEnabled	keep	The setter records inverse text enablement and propagates changed suppression to a valid live object ID.
+func	func_020e62b4	UiWindow_SetResourceRequestPaused	keep	The setter changes the resource-request pause bit tested before its playback-time update, retaining the request-type guard.
+func	func_020e62e0	UiWindow_SetResourceRequestLoopRange	keep	The setter copies the two resource-request loop bounds and enables looping or disables looping for null input.
+func	func_020e7118	MenuGraphics_ClearKeyedVisualState	keep	The helper clears the entire 0xbc-byte state allocated immediately beforehand by MenuGraphics_CreateKeyedVisualTask.
+func	func_020e712c	MenuGraphics_AreKeyedVisualPhaseCurvesComplete	keep	The predicate requires the active phase position to reach the final key of each of its three visual curves.
+func	func_020e8b7c	Graphics_QueueDisplayTextureUpload	keep	The original instructions preserve the incoming destination in r1 while submitting texture transfer kind zero and return the payload address.
+func	func_020e8ba8	Graphics_QueueDisplayPaletteUpload	keep	The original instructions preserve the incoming destination in r1 while submitting palette transfer kind one and return the payload address.
+func	func_020e8c10	Graphics_CalculateDisplayTextureBytes	keep	The calculator sums resource rectangle areas and applies the texture-format quarter, half or full byte factor.
+func	func_020e8cdc	Graphics_GetDisplayResourceNodeArray	keep	The getter computes the display resource node-array base from its stored halfword offset.
+func	func_020e8d14	Graphics_FindDisplayTreeNode	keep	The recursive search checks each display node ID and its child subtree before advancing to the next sibling.
+func	func_020e8d74	Graphics_CountDisplayNodeSiblings	keep	The helper counts the supplied display node and its following siblings, returning zero for a null chain.
+func	func_020ea1f8	Graphics_DrawDisplayNodeTextureRects	keep	The display traversal callback emits textured quads for each resource rectangle using the evaluated transform, palette, texture, color and opacity.
+func	func_020ebf50	BattleScript_IsRuntimeTaskAbsent	keep	The predicate tests the runtime task pointer killed by BattleScript_ReleaseRuntime and awaited by BattleCalc_IsRuntimeReady.
+func	func_020ee2d4	BattleVisual_FindUnusedDisplayResourceSlot	keep	The helper finds the first of three display-resource slots with a nonpositive reference count.
+func	func_020ee598	BattleVisual_FindUnusedDisplayInstanceSlot	fix	The helper finds an unoccupied display-instance slot and resets its auxiliary handle but does not mark the slot occupied.
+func	func_020ee5d8	BattleVisual_PrependActiveDisplay	keep	The original instructions preserve the second entry operand while prepending it to the active-display list and storing the returned head.
+func	func_020ee69c	BattleVisual_MakeDisplayOverlapRect	keep	The helper constructs the eight-by-eight overlap rectangle centered on the supplied signed point.
+func	func_020ee96c	BattleVisual_GetDisplayTextureAddress	keep	The texture callback returns the display texture address populated by BattleVisual_CreatePositionedResourceDisplay.
+func	func_020ee974	BattleVisual_GetSharedResourceTextureAddress	keep	The alternate texture callback returns the texture address of shared display resource key 0x54 from the owning visual context.
+func	func_020ef350	BattleVisual_IsActiveDisplayListEmpty	keep	The predicate reports whether the active display-list head is null.
+func	func_020efb70	Unit_GetEquipmentSlotAbilityLossMask	keep	The helper identifies selected unlearned reaction or passive abilities supplied by one equipment slot and excludes abilities supplied by another slot.
+func	func_020f0518	EfxElement_DrawRibbonSegments	keep	The renderer constructs width-varying solid or textured quads along sampled points with evaluated color and UV coordinates.
+func	func_020f65b8	Auction_ReleaseSharedDataTables	keep	The release helper frees the shared auction tables used by AuctionSub and WorldMapMini, without claiming ownership of other system tables.
+func	func_020f677c	MenuWidget_RequestMessageHostClose	keep	The host close request advances its active message request and sets closing flags while preserving its already-closing guards.
+func	func_020f6b74	MenuWidget_CreateTimedMessageHost	keep	The constructor creates the timed-message host with its matching handler and supplied selector and parameter record.
+func	func_020f7054	MenuWidget_CreatePackedChoiceHost	keep	The constructor creates the packed-choice host with its matching handler and supplied selector, choice data and linked host.
+func	func_020fa794	BattleMapObject_FindUnusedEntrySlot	keep	The slot finder returns the first zero-reference entry among the 24 map-object records initialized by BattleMapObject_CreateForTileData.
+func	func_020faa2c	BattleMapObject_CompareGroupEntryIndices	keep	The comparator orders the map-object group-entry three-bit indices in ascending order with equality returning zero.
+func	func_020fb4c4	BattleMapObject_ProcessUnitTileInteractions	keep	The processor evaluates map objects at the requested unit tiles, applies and presents their results, consumes entries and performs follow-up scripts and actor waits.
+func	func_020fd1ec	UiWindow_OpenSegmentedSequenceMessage	keep	The segmented-sequence helper selects and opens its current message request and resets its host page and input counters.
+func	func_02102a1c	MenuGraphics_GetSubOamCursor	keep	The getter returns the sub-OAM cursor consumed and advanced by the named sub-OAM entry helpers.
+func	func_02105064	MenuWidget_CreateValueChoiceHost	keep	The constructor creates the value-choice host with its matching handler and parameter record while retaining its void-C ABI.
+func	func_02107854	ItemMenu_ShowHelpNumericWindow	keep	The helper opens numeric-window kind zero at the help caller coordinates with the original placement mode.
+func	func_0210aa58	UiWindow_RequestComparisonNumberClose	keep	The wrapper requests closure of comparison numeric-window kind three.
+func	func_0210aaf0	ItemMenu_PollEquipmentCostAnimation	keep	The original MOV and BX thunk queries numeric-window animation completion for kind three while preserving its physical return and void-C declaration.
+func	func_0210cc84	ItemSelect_RequestCloseTree	keep	The item-selector close request recursively closes its three children and sets the original closing flags without bypassing existing close guards.

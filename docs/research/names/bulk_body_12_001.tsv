@@ -1,0 +1,69 @@
+func	func_02020060	FileEntry_GetPackedReadScratchSize	keep	Returns the packed-index header word used to allocate the compressed-read scratch buffer.
+func	func_02020068	FileEntry_SetPackedReadScratchBuffer	keep	Stores the file-entry scratch pointer consumed as the compressed input by FileEntry_ReadThreadMain.
+func	func_020217f8	EfxCommon_SetSequenceArguments	keep	Writes the two instance bytes forwarded as arguments by Efx_StartInstanceSequence.
+func	func_02023118	EfxAux_RemoveTilePositionedPlaybackNodeByKey	keep	Removes the keyed tile-positioned playback node and releases shared playback buffers when its list becomes empty.
+func	func_020263d8	EfxCommon_TryReleaseTrackedSequenceByKey	keep	Releases and clears the matching tracked sequence only for statuses zero, three or five, returning success when absent.
+func	func_020264fc	Efx_UpdateSceneRuntime	keep	Updates effect loading and instances together with actor palette, color, alpha and environment-layer transitions.
+func	func_02026f94	Efx_ReleaseAllResourcesAndInstancesThunk	keep	Forwards directly to Efx_ReleaseAllResourcesAndInstances.
+func	func_0202c3f4	EfxNode_EvaluatePlanarRadialEmission	keep	Transforms a radius vector with local Y zero and computes the associated emission position and delta.
+func	func_0202c714	EfxNode_EvaluateSpatialRadialEmission	keep	Randomizes Y and Z rotation around a radius vector before applying the emitter transform and velocity calculation.
+func	func_0202ca30	EfxNode_EvaluateBoxEmission	keep	Selects box interior, face or corner coordinates under the original modes before transforming emission state.
+func	func_0202ced4	EfxNode_EvaluateCylindricalEmission	keep	Combines radial placement with the selected vertical distribution and transforms the emission position and delta.
+func	func_0202d574	EfxNode_EvaluateDiscreteRadialEmission	keep	Selects a wrapped radial position index randomly or sequentially and evaluates its transformed emission state.
+func	func_0202d890	EfxNode_EvaluatePointTableEmission	keep	Selects resource-table points under the original policy and calculates their transformed emission state.
+func	func_02033e90	Efx_ReleaseSpriteResourcePayload	keep	Conditionally releases owned sprite payload allocations and clears the corresponding pointers and metadata.
+func	func_02036774	Efx_ReleaseAllResourceNodesThunk	keep	Forwards directly to Efx_ReleaseAllResourceNodes.
+func	func_02036d10	Efx_ReleaseTextureResourcePayload	keep	Conditionally frees texture and palette allocations and graphics ranges before clearing payload bookkeeping.
+func	func_0203ed08	SpriteAnim_CollectFirstLayerEvents	keep	Returns SpriteAnim_CollectLayerEvents with layer index zero.
+func	func_0203f2f8	SpriteAnim_SetSecondaryLayerPaletteLoadingEnabled	keep	Toggles the palette-upload flag which SpriteAnim_Update forces independently for the first layer.
+func	func_02040c18	Color_ReleaseTransferResourcePayload	keep	Frees both color payload buffers and its heap-five transfer range and clears their bookkeeping.
+func	func_02041884	Oam_ReleaseEffectStagingThunk	keep	Forwards directly to Oam_ReleaseEffectStaging.
+func	func_02041934	Oam_AppendEffectEntry	keep	Appends one eight-byte effect OAM entry under the existing capacity guard and marks staging dirty.
+func	func_02041994	Oam_SetEffectAffineParameters	keep	Writes four shifted affine coefficients into the current effect OAM staging buffer and returns its affine index.
+func	func_02042ae0	Map_GetTileSurfaceConnectionFlags	keep	Compares tile surface heights and directions to return connection bits while preserving the original high flags.
+func	func_020441e0	Battle_GetEntrySlotFormationPosition	keep	Maps working-entry slot indices to the coordinates passed to Unit_PlaceInBattle.
+func	func_020459ec	Dir_CompareShuffleKeys	keep	Compares the signed random-key fields used by Dir_ShufflePositions in ascending order.
+func	func_02047b10	Battle_AreUnitTextPanelsInactive	keep	Requires each of the three group-zero unit text panels to have state zero or six.
+func	func_02047b70	UnitActor_CalculateAvoidanceOffsetDirection	keep	Chooses the perpendicular actor avoidance offset used by the movement collision path, including terrain-based reversal.
+func	func_02047f5c	BattleVisual_UpdateDirectionCursorBlink	keep	Advances the counter and toggles the two-frame byte consumed by BattleVisual_DrawDirectionCursor.
+func	func_0204cd38	TextObject_SetAllGlyphPaletteOffsets	keep	Sets each active glyph entry's palette-offset field until the sentinel.
+func	func_02051760	TextObject_CountActiveGlyphSlots	keep	Counts flagged glyph slots across the fixed scan used to size list text glyph buffers.
+func	func_02053d0c	Obj_GetWindowChoiceIndexById	keep	Finds the object and returns its choice-index byte for types zero or one, otherwise zero.
+func	func_02057e00	UnitActorManager_ShouldPreferRecycledAnimationCacheEntry	keep	Tests the recycling-policy bit and heap-six allocation threshold to choose the cache recycling preference.
+func	func_02058190	UnitActorManager_FindSharedAnimationByKey	keep	Searches both actor animation caches by key and returns only animations carrying the shared flag.
+func	func_02058fbc	UnitActor_PreloadAnimationBindingsInCurrentDirection	keep	Loads animation bindings with preload enabled and the actor's current direction.
+func	func_02060ee4	Battle_IsUnitOrderEntryReady	keep	Tests the unit-order readiness flags or signed gauge threshold of one hundred.
+func	func_02063668	Unit_AreCurrentFlagsAllowedForAbilityThunk	keep	Forwards to Unit_AreCurrentFlagsAllowedForAbility without changing the underdeclared ABI.
+func	func_0206606c	UnitActor_UpdateSinglePieceDrawMode	keep	Updates the animation flag that SpriteAnimLayer_Draw uses to restrict rendering to one piece.
+func	func_02066f54	UnitActor_SetPositionCallback	keep	Stores the actor position callback used by UnitActor_SetPositionCallbackByUnit.
+func	func_02066f5c	Battle_GetUnitTileHighlightCode	keep	Returns tile-highlight code two or one from the tested unit property flag.
+func	func_02068f4c	ScriptBuiltin_MoveUnitAlongTileSearchPath	keep	Reads script movement operands, waits for tile search and runs the unit along the resulting path with camera tracking.
+func	func_0206b89c	ScriptBuiltin_BeginUnitStripExitBlocking	keep	Yields until MenuGraphics_BeginUnitStripExit accepts the operation and returns the builtin completion value.
+func	func_0206d69c	Battle_SetAllMapObjectAuxPlaybackEnabled	keep	Passes the enable operand to BattleMapObject_SetAllAuxPlaybackEnabled on the battle collection.
+func	func_0206e544	UnitActor_ConfigureWorkingEntryAnimationByUnit	keep	Resolves the unit actor and configures working-entry animation selection, looping and optional cache pruning.
+func	func_0206f714	Battle_AreActorAuxiliaryGraphicsLoaded	keep	Returns the completion word set by Battle_LoadActorAuxiliaryGraphicsTask.
+func	func_0206f724	Battle_StartActorAuxiliaryGraphicsLoad	keep	Clears the completion word and starts Battle_LoadActorAuxiliaryGraphicsTask.
+func	func_02082a30	Battle_AppendActionCommand	keep	Appends the physically forwarded node to the battle action-command list used by AI movement and ability callers.
+func	func_02082a98	Battle_ResetActionCommands	keep	Clears action-command storage and resets its list head.
+func	func_02082afc	BattleScript_RunActionProgramTask	keep	Runs BattleScript_RunActionProgram from task arguments and sets their completion word afterward.
+func	func_02082eb0	EfxPool_CreateInstanceFromHandleThunk	keep	Returns EfxPool_CreateInstanceFromHandle while preserving its undeclared forwarded operands.
+func	func_020880bc		drop	The original callee ignores the supplied black starting operand and fades from current brightness to zero.
+func	func_020880f0		drop	The original callee ignores the supplied white starting operand and fades from current brightness to zero.
+func	func_0208a5e4	Graphics_UpdateFadesAndPaletteTransformsThunk	keep	Forwards directly to Graphics_UpdateFadesAndPaletteTransforms.
+func	func_0208b22c	Map_FindInitialCursorTile	keep	Searches tiles diagonally for an accepted location and writes the initial cursor coordinates used during map loading.
+func	func_0208c3f0	Map_FindTextureAnimationById	keep	Finds the matching texture-animation resource ID or returns null under the original guards.
+func	func_0208c858	Map_SubmitLayerQuad	keep	Submits the layer quad's vertices and colors with optional texture through the selected direct or queued path.
+func	func_0208fb68	Map_SetQuadGroupVisible	keep	Sets the quad-group hidden mask inversely to visibility and marks rendering state dirty.
+func	func_0208ffd0	Map_GetEnvironmentLayerAlpha	keep	Returns the environment-layer alpha, with fixed opaque alpha for layer zero and initialization guards.
+func	func_020904b4	Map_SetCursorTileDrawEnabled	keep	Sets the initialized-map flag controlling tile-geometry drawing at the cursor coordinates.
+func	func_02090630	Map_ClearTileHighlightCode	keep	Calls Map_SetTileHighlightCode with code zero.
+func	func_02090a4c	Map_GetPaletteAddressAndSize	keep	Writes the loaded map palette address and byte count to optional outputs and reports whether the map is loaded.
+func	func_02090f08	Map_HasActiveRectangleCutouts	keep	Requires a loaded map, enabled rectangle cutouts and a nonempty cutout table.
+func	func_020915f0	EventScript_SetEffectLoadRequestAccepted	keep	Stores the request-acceptance byte produced by EventScript_OpLoadCurrentEffectResource.
+func	func_02091608	EventScript_IsEffectLoadRequestAccepted	keep	Returns the stored effect-load acceptance byte or zero when the manager is absent.
+func	func_02091684	EventScript_SetSelectionValue	keep	Writes the indexed selection byte after clamping indices to the final array entry.
+func	func_020917ac	EventScript_GetDefaultOriginSceneId	keep	Returns the fallback scene ID selected by EventScript_OpSetOriginScene for its default selector.
+func	func_020917bc	EventScript_SetDefaultOriginSceneId	keep	Stores the fallback origin scene ID configured by EventScript_StartQueuedModeScript.
+func	func_0209182c	EventScript_GetStateBuffer	keep	Returns the buffer allocated and released by the event-script state-buffer helpers.
+func	func_020918d4	EventScript_GetOriginSceneSelector	keep	Returns the original scene-selector byte stored separately from the resolved origin scene ID.
+func	func_020918e4	EventScript_SetOriginSceneSelector	keep	Stores the original scene selector passed independently of the resolved ID by EventScript_OpSetOriginScene.
