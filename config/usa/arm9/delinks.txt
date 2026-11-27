@@ -11596,7 +11596,7 @@ src/main/Battle_EnqueueTileSearchRequest.c:
     complete
     .text       start:0x0209277c end:0x020927b4
 
-src/main/func_02091b70.c:
+src/main/EventScript_IsEntryResultRosterFallbackRequested.c:
     complete
     .text       start:0x02091b70 end:0x02091b88
 
@@ -11608,7 +11608,7 @@ src/main/EventScript_SetSavedCursorTilePosition.c:
     complete
     .text       start:0x02091a04 end:0x02091a18
 
-src/main/func_02091b88.c:
+src/main/EventScript_SetEntryResultRosterFallbackRequested.c:
     complete
     .text       start:0x02091b88 end:0x02091ba8
 
@@ -12592,7 +12592,7 @@ src/main/func_0209f9e4.c:
     complete
     .text       start:0x0209f9e4 end:0x0209f9ec
 
-src/main/func_0209f9ec.c:
+src/main/EventScript_OpStartOrRequestInputFadeOutTaskExit.c:
     complete
     .text       start:0x0209f9ec end:0x0209fa30
 
@@ -14578,7 +14578,7 @@ src/main/func_020b51d4.c:
     complete
     .text       start:0x020b51d4 end:0x020b5254
 
-src/main/func_020b5254.c:
+src/main/Unit_UsesAlternateAbilityCostResource.c:
     complete
     .text       start:0x020b5254 end:0x020b5278
 
@@ -16062,7 +16062,7 @@ src/main/CharaMake_GetChoiceResultData.c:
     complete
     .text       start:0x020cb8f8 end:0x020cb930
 
-src/main/func_020cb930.c:
+src/main/MenuWidget_GetItemRewardSelectionRecord.c:
     complete
     .text       start:0x020cb930 end:0x020cb968
 
@@ -16134,7 +16134,7 @@ src/main/Map_QueueBackgroundReadByName.c:
     complete
     .text       start:0x020d3d48 end:0x020d3d74
 
-src/main/func_020cad14.c:
+src/main/WorldMap_EnableAreaEntry.c:
     complete
     .text       start:0x020cad14 end:0x020cad30
 
@@ -16162,7 +16162,7 @@ src/main/func_020cad54.c:
     complete
     .text       start:0x020cad54 end:0x020cad60
 
-src/main/func_020d0f00.c:
+src/main/EfxCommon_CreateInstanceHandleThunk.c:
     complete
     .text       start:0x020d0f00 end:0x020d0f0c
 
@@ -17646,7 +17646,7 @@ src/main/UiWindow_AdvanceChildSequenceWaitCommand.c:
     complete
     .text       start:0x020daf88 end:0x020dafbc
 
-src/main/func_020dafbc.c:
+src/main/UiWindow_SetChildChoiceRequestCurrentSuppressed.c:
     complete
     .text       start:0x020dafbc end:0x020daff4
 
@@ -17818,7 +17818,7 @@ src/main/ResourceLoad_GetSoundPlayerByKey.c:
     complete
     .text       start:0x020e5238 end:0x020e524c
 
-src/main/func_020e524c.c:
+src/main/ResourceLoad_GetItemIconTexture.c:
     complete
     .text       start:0x020e524c end:0x020e5260
 
@@ -18178,7 +18178,7 @@ src/main/UiElement_ApplyStoredImageListAttributes.c:
     complete
     .text       start:0x020e6524 end:0x020e6550
 
-src/main/func_020e6550.c:
+src/main/UiElement_ApplyReferencedImageListAttributesThunk.c:
     complete
     .text       start:0x020e6550 end:0x020e655c
 
@@ -19346,11 +19346,11 @@ src/main/func_020f63dc.c:
     complete
     .text       start:0x020f63dc end:0x020f6458
 
-src/main/func_020f6458.c:
+src/main/MenuWidget_GetItemRewardCount.c:
     complete
     .text       start:0x020f6458 end:0x020f6468
 
-src/main/func_020f6468.c:
+src/main/MenuWidget_AdjustItemRewardCount.c:
     complete
     .text       start:0x020f6468 end:0x020f649c
 
@@ -19782,11 +19782,11 @@ src/main/UiWindow_CreateItemRewardRow.c:
     complete
     .text       start:0x020fec7c end:0x020fecbc
 
-src/main/func_020fecbc.c:
+src/main/UiWindow_IsItemRewardRowLoadComplete.c:
     complete
     .text       start:0x020fecbc end:0x020fecd0
 
-src/main/func_020fecd0.c:
+src/main/UiWindow_RequestItemRewardRowHide.c:
     complete
     .text       start:0x020fecd0 end:0x020fecf0
 
