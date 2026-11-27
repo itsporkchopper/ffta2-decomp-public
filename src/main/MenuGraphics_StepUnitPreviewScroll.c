@@ -3,7 +3,7 @@ typedef struct { s8 b[11]; } T;
 extern T gMenuGraphicsUnitPreviewScrollOffsetTable;
 typedef struct { u8 pad[0x76e]; u8 f76e; u8 f76f; } G;
 extern G data_02130510;
-extern struct { s32 w; u8 pad[0x24]; } data_02130ca0[];
+extern struct { s32 w; u8 pad[0x24]; } gMenuGraphicsUnitPreviewArrayTailStorage[];
 extern void Bg_SetSubScroll(s32, s32, s32);
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
@@ -26,7 +26,7 @@ s32 MenuGraphics_StepUnitPreviewScroll(void) {
         i = 0;
         goto c1;
     b1:
-        data_02130ca0[i].w = 0x4a000 - prev;
+        gMenuGraphicsUnitPreviewArrayTailStorage[i].w = 0x4a000 - prev;
         i++;
     c1:
         if (i < ((volatile G *)&data_02130510)->f76e) goto b1;
@@ -38,7 +38,7 @@ s32 MenuGraphics_StepUnitPreviewScroll(void) {
     i = 0;
     goto c2;
 b2:
-    data_02130ca0[i].w = 0x4a000;
+    gMenuGraphicsUnitPreviewArrayTailStorage[i].w = 0x4a000;
     i++;
 c2:
     if (i < ((volatile G *)&data_02130510)->f76e) goto b2;
