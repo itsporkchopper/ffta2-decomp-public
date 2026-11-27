@@ -11,16 +11,16 @@ typedef struct {
     s32 f44;
 } G;
 
-extern struct { u8 pad[4]; u16 f4; } gItemInfoState;
+extern struct { u8 pad[4]; u16 itemId; } gItemInfoState;
 extern struct {
     u8 pad0[0x14];
-    s32 f14;
-    s32 f18;
-    s32 f1c;
+    s32 bg0TilemapByteCount;
+    s32 bg0TilemapDataAddress;
+    s32 bg0ScreenByteOffset;
     u8 pad1[0x1c];
-    s32 f3c;
-    s32 f40;
-    s32 f44;
+    s32 bg2TilemapByteCount;
+    s32 bg2TilemapDataAddress;
+    s32 bg2ScreenByteOffset;
 } gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad;
 extern const u8 gJobLabelIdsByAtlasIndexStorage[];
 extern u16 *ItemData_GetRecord(u32);
@@ -39,98 +39,98 @@ extern void TransferQueue_PushAndFree(s32, s32, void *, s32);
 #pragma opt_loop_invariants off
 void ItemInfo_UpdateUnitTypeEquipmentPermissionTilemaps(void)
 {
-    u8 *B;
-    u8 *pp[2];
-    u32 i;
-    u8 *arr2;
-    u32 t;
-    u32 id, ch;
-    u32 w;
-    s32 m;
-    u16 hd;
-    u8 *q;
-    u32 q0, q4;
-    s32 sel;
-    u32 o0, o1;
-    s32 ok;
-    u32 v;
-    u32 j;
+    u8 *bg2TilemapBuffer;
+    u8 *permissionTilemapBuffers[2];
+    u32 labelAtlasIndex;
+    u8 *unavailableTilemapBuffer;
+    u32 jobLabelId;
+    u32 id, unitTypeId;
+    u32 requirementRecordIndex;
+    s32 blockRowByteOffset;
+    u16 itemEquipmentPermissionIndex;
+    u8 *requirementRecord;
+    u32 requiredSaveFlagId, requiredTemplateId;
+    s32 tilemapIndex;
+    u32 upperRowByteOffset, lowerRowByteOffset;
+    s32 requirementsMet;
+    u32 equipmentPermissionValue;
+    u32 tileColumnIndex;
 
-    hd = *ItemData_GetRecord(gItemInfoState.f4);
-    pp[0] = Mem_AllocByCategory(gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad.f14, 0);
-    MI_CpuCopy8(gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad.f18, pp[0], gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad.f14);
-    B = Mem_AllocByCategory(gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad.f3c, 0);
-    pp[1] = B;
-    MI_CpuCopy8(gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad.f40, B, gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad.f3c);
-    i = 0;
+    itemEquipmentPermissionIndex = *ItemData_GetRecord(gItemInfoState.itemId);
+    permissionTilemapBuffers[0] = Mem_AllocByCategory(gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad.bg0TilemapByteCount, 0);
+    MI_CpuCopy8(gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad.bg0TilemapDataAddress, permissionTilemapBuffers[0], gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad.bg0TilemapByteCount);
+    bg2TilemapBuffer = Mem_AllocByCategory(gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad.bg2TilemapByteCount, 0);
+    permissionTilemapBuffers[1] = bg2TilemapBuffer;
+    MI_CpuCopy8(gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad.bg2TilemapDataAddress, bg2TilemapBuffer, gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad.bg2TilemapByteCount);
+    labelAtlasIndex = 0;
     goto cond;
 body:
     {
-        ch = *JobLabel_GetUnitTypes(t);
-        w = UnitData_GetProperty(0, ch, 0x87) & 0xff;
-        q = SystemData_GetUnitTypeRequirementRecord(w);
-        q0 = *(u16 *)q;
-        q = SystemData_GetUnitTypeRequirementRecord(w);
-        q4 = q[4];
-        if (((s32)i >> 2) & 1) {
-            m = ((s32)i >> 3) * 0xc0;
-            o0 = m + (((u32)i << 29) >> 25) + 0x40;
-            sel = 1;
+        unitTypeId = *JobLabel_GetUnitTypes(jobLabelId);
+        requirementRecordIndex = UnitData_GetProperty(0, unitTypeId, 0x87) & 0xff;
+        requirementRecord = SystemData_GetUnitTypeRequirementRecord(requirementRecordIndex);
+        requiredSaveFlagId = *(u16 *)requirementRecord;
+        requirementRecord = SystemData_GetUnitTypeRequirementRecord(requirementRecordIndex);
+        requiredTemplateId = requirementRecord[4];
+        if (((s32)labelAtlasIndex >> 2) & 1) {
+            blockRowByteOffset = ((s32)labelAtlasIndex >> 3) * 0xc0;
+            upperRowByteOffset = blockRowByteOffset + (((u32)labelAtlasIndex << 29) >> 25) + 0x40;
+            tilemapIndex = 1;
         } else {
-            m = ((s32)i >> 3) * 0xc0;
-            o0 = m + (((u32)i << 29) >> 25);
-            sel = 0;
+            blockRowByteOffset = ((s32)labelAtlasIndex >> 3) * 0xc0;
+            upperRowByteOffset = blockRowByteOffset + (((u32)labelAtlasIndex << 29) >> 25);
+            tilemapIndex = 0;
         }
-        o1 = o0 + 0x40;
-        if (ch == 0x91) {
-            ok = UnitRoster_FindByProperty(4, 7) != 0;
+        lowerRowByteOffset = upperRowByteOffset + 0x40;
+        if (unitTypeId == 0x91) {
+            requirementsMet = UnitRoster_FindByProperty(4, 7) != 0;
         } else {
-            if (q0 != 0) {
-                if (SaveData_GetFlag(q0) == 0) goto zero;
+            if (requiredSaveFlagId != 0) {
+                if (SaveData_GetFlag(requiredSaveFlagId) == 0) goto zero;
             }
-            if (q4 != 0) {
-                if (UnitRoster_FindByProperty(4, q4) == 0) goto zero;
+            if (requiredTemplateId != 0) {
+                if (UnitRoster_FindByProperty(4, requiredTemplateId) == 0) goto zero;
             }
-            ok = 1;
+            requirementsMet = 1;
             goto done;
 zero:
-            ok = 0;
+            requirementsMet = 0;
 done:;
         }
-        if (ok != 0) {
-            v = UnitData_GetProperty(0, ch, hd + 0x8f);
-            if (gItemInfoState.f4 == 0) v = 0;
-            j = 0;
+        if (requirementsMet != 0) {
+            equipmentPermissionValue = UnitData_GetProperty(0, unitTypeId, itemEquipmentPermissionIndex + 0x8f);
+            if (gItemInfoState.itemId == 0) equipmentPermissionValue = 0;
+            tileColumnIndex = 0;
             goto c1;
 b1:
             {
-                u32 index0, index1;
-                u16 cell;
-                index0 = o0 + j * 2;
-                cell = *(u16 *)&pp[sel][index0];
-                index1 = o1 + j * 2;
-                j++;
-                *(u16 *)&pp[sel][index0] = (cell & 0xfff) | ((3 - v) << 12);
-                *(u16 *)&pp[sel][index1] = (*(u16 *)&pp[sel][index1] & 0xfff) | ((3 - v) << 12);
+                u32 upperCellByteOffset, lowerCellByteOffset;
+                u16 sourceTilemapEntry;
+                upperCellByteOffset = upperRowByteOffset + tileColumnIndex * 2;
+                sourceTilemapEntry = *(u16 *)&permissionTilemapBuffers[tilemapIndex][upperCellByteOffset];
+                lowerCellByteOffset = lowerRowByteOffset + tileColumnIndex * 2;
+                tileColumnIndex++;
+                *(u16 *)&permissionTilemapBuffers[tilemapIndex][upperCellByteOffset] = (sourceTilemapEntry & 0xfff) | ((3 - equipmentPermissionValue) << 12);
+                *(u16 *)&permissionTilemapBuffers[tilemapIndex][lowerCellByteOffset] = (*(u16 *)&permissionTilemapBuffers[tilemapIndex][lowerCellByteOffset] & 0xfff) | ((3 - equipmentPermissionValue) << 12);
             }
 c1:
-            if ((s32)j < 8) goto b1;
+            if ((s32)tileColumnIndex < 8) goto b1;
         } else {
-            arr2 = pp[sel];
-            j = 0;
+            unavailableTilemapBuffer = permissionTilemapBuffers[tilemapIndex];
+            tileColumnIndex = 0;
             goto c2;
 b2:
-            *(u16 *)&arr2[o0 + j * 2] = (0x3c0 + j + sel * 8) | 0x3000;
-            *(u16 *)&arr2[o1 + j * 2] = (0x3e0 + j + sel * 8) | 0x3000;
-            j++;
+            *(u16 *)&unavailableTilemapBuffer[upperRowByteOffset + tileColumnIndex * 2] = (0x3c0 + tileColumnIndex + tilemapIndex * 8) | 0x3000;
+            *(u16 *)&unavailableTilemapBuffer[lowerRowByteOffset + tileColumnIndex * 2] = (0x3e0 + tileColumnIndex + tilemapIndex * 8) | 0x3000;
+            tileColumnIndex++;
 c2:
-            if ((s32)j < 8) goto b2;
+            if ((s32)tileColumnIndex < 8) goto b2;
         }
     }
-    i++;
+    labelAtlasIndex++;
 cond:
-    t = gJobLabelIdsByAtlasIndexStorage[i];
-    if (t != 0) goto body;
-    TransferQueue_PushAndFree(0x18, gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad.f1c, pp[0], gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad.f14);
-    TransferQueue_PushAndFree(0x1a, gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad.f44, B, gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad.f3c);
+    jobLabelId = gJobLabelIdsByAtlasIndexStorage[labelAtlasIndex];
+    if (jobLabelId != 0) goto body;
+    TransferQueue_PushAndFree(0x18, gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad.bg0ScreenByteOffset, permissionTilemapBuffers[0], gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad.bg0TilemapByteCount);
+    TransferQueue_PushAndFree(0x1a, gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad.bg2ScreenByteOffset, bg2TilemapBuffer, gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad.bg2TilemapByteCount);
 }

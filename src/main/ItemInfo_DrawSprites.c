@@ -15,7 +15,7 @@ extern SpriteListPointerAccess gItemInfoSpriteLoad;
 extern s16 gItemInfoViewLayoutPrefix[];
 extern s8 gItemInfoRememberedDetailView[];
 extern s16 gItemInfoItemDetailLayoutPrefix[];
-extern s16 data_02132c8a[];
+extern s16 gItemInfoDetailAbilityIconAndProgressLayout[];
 
 extern void SubOam_ClearRange(s32 firstOamIndex, s32 lastOamIndex);
 extern s32 MenuGraphics_DrawSubSprites(s32 startOamIndex, void *spriteList, s32 x, s32 y, s32 priority, s32 f, s32 paletteOverride, s32 h);
@@ -137,7 +137,7 @@ void ItemInfo_DrawSprites(u32 refreshOamRange)
                     }
                 }
             }
-            MenuGraphics_DrawSubSprites(-1, gItemInfoSpriteLoad.spriteLists + (abilityIconIndex + 0x19) * 8, (s16)(gItemInfoDetailPanel[0].x + gItemInfoViewLayoutPrefix[0x74 / 2]), (s16)(gItemInfoDetailPanel[0].y + data_02132c8a[abilityRowIndex]), 1, 0, -1, 0);
+            MenuGraphics_DrawSubSprites(-1, gItemInfoSpriteLoad.spriteLists + (abilityIconIndex + 0x19) * 8, (s16)(gItemInfoDetailPanel[0].x + gItemInfoViewLayoutPrefix[0x74 / 2]), (s16)(gItemInfoDetailPanel[0].y + gItemInfoDetailAbilityIconAndProgressLayout[abilityRowIndex]), 1, 0, -1, 0);
         }
         abilityRowIndex++;
     c3:

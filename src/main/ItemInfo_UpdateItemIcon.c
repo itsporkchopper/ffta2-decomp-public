@@ -1,12 +1,12 @@
 #include "types.h"
 
 extern u32 gItemInfoIconCharOffsets[];
-extern void ItemInfo_ClearItemIcon(u32 idx, u32 a);
-extern u32 ItemIcon_CopyTextureAndGetPaletteIndex(void *buf);
-extern void *Mem_AllocByCategory(u32 a, u32 b);
-extern void Graphics_ConvertIndexedImageToTiles(void *a, void *b, u32 c, u32 d, u32 e, u32 f, u32 g);
-extern void SubBgChar_QueueTransfer(u32 a, void *b, u32 c, u32 d, u32 e);
-extern void TransferQueue_PushAndFree(u32 a, u32 b, void *c, u32 d);
+extern void ItemInfo_ClearItemIcon(u32 iconSlot, u32 bgIndex);
+extern u32 ItemIcon_CopyTextureAndGetPaletteIndex(void *iconTextureOut);
+extern void *Mem_AllocByCategory(u32 signedSize, u32 allocationCategory);
+extern void Graphics_ConvertIndexedImageToTiles(void *destinationTiles, void *sourcePixels, u32 destinationFormat, u32 sourceFormat, u32 widthPixels, u32 heightPixels, u32 paletteGroup);
+extern void SubBgChar_QueueTransfer(u32 bgIndex, void *sourceData, u32 destinationOffset, u32 byteCount, u32 releaseSource);
+extern void TransferQueue_PushAndFree(u32 transferKind, u32 destinationOffset, void *sourceData, u32 byteCount);
 
 void ItemInfo_UpdateItemIcon(u32 iconSlot, u32 itemId, u32 bgIndex)
 {

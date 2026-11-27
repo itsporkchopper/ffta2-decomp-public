@@ -9,7 +9,7 @@ extern struct { u8 pad[0xc]; SpriteListEntryAccess *spriteLists; } gItemInfoSpri
 extern u32 gItemInfoDetailTextHandles[];
 extern u16 gItemInfoDetailCachedMessageIds[];
 extern s16 gItemInfoItemProgressYsAndAbilityIconX[];
-extern s16 data_02132cc6[];
+extern s16 gItemInfoItemAbilityIconYPositions[];
 extern s16 gItemInfoItemLearningTextYsAndProgressX[];
 typedef struct { u8 progressPointerBytes[4]; u16 abilityId; u8 p6; u8 b7; u8 hasProgressPointer; u8 jobLabelId; u8 learningLimit; u8 packedProgress; } ItemAbilityLearningRowAccess;
 
@@ -99,7 +99,7 @@ body1:
             ItemInfo_UploadJobLabel((u8)learningRowIndex, learningRow->jobLabelId);
             ItemInfo_DrawNumber(0, (s16)AbilityProgress_GetDisplayValue(learningRow->learningLimit), 3, C(0xa8), gItemInfoItemProgressYsAndAbilityIconX[learningRowIndex], C(0xc), 0, 0, -1, 2, 0);
         }
-        MenuGraphics_DrawSubSprites(-1, gItemInfoSpriteLoad.spriteLists + (abilityIconIndex + 0x19), C(0xb0), data_02132cc6[learningRowIndex], 2, 0, -1, 0);
+        MenuGraphics_DrawSubSprites(-1, gItemInfoSpriteLoad.spriteLists + (abilityIconIndex + 0x19), C(0xb0), gItemInfoItemAbilityIconYPositions[learningRowIndex], 2, 0, -1, 0);
     }
     learningRowIndex++;
 cond1:
