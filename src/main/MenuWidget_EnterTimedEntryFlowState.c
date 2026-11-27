@@ -31,7 +31,7 @@ typedef struct {
     void *fd4;
     void *fd8;
 } O;
-extern struct { u32 pad; T *p; } data_02131b7c[];
+extern struct { u32 pad; T *p; } gMenuWidgetTimedEntryFlowState[];
 extern u8 data_0211b3ec[][3];
 extern char abs_0000b00a[];
 extern char abs_0000b05f[];
@@ -89,12 +89,12 @@ s32 MenuWidget_EnterTimedEntryFlowState(O *o, u32 st)
         break;
     }
     case 3:
-        o->fcc = MenuWidget_CreatePackedChoiceHost(data_02131b7c[0].p->b0, o->b88 - 0, o->fc8);
+        o->fcc = MenuWidget_CreatePackedChoiceHost(gMenuWidgetTimedEntryFlowState[0].p->b0, o->b88 - 0, o->fc8);
         break;
     case 4: {
         s32 r;
         MenuWidget_InitializeHostChoiceSelection(o);
-        r = MenuWidget_GetPackedChoiceCodeByType(o->b88, data_02131b7c[0].p->b0);
+        r = MenuWidget_GetPackedChoiceCodeByType(o->b88, gMenuWidgetTimedEntryFlowState[0].p->b0);
         MI_CpuFill8(&sb, 0, 8);
         sb.fl0 = 1;
         sb.fl1 = 1;
@@ -103,7 +103,7 @@ s32 MenuWidget_EnterTimedEntryFlowState(O *o, u32 st)
         break;
     }
     case 5:
-        o->fcc = MenuWidget_CreatePackedChoiceHost(data_02131b7c[0].p->b0, o->b88, o->fc8);
+        o->fcc = MenuWidget_CreatePackedChoiceHost(gMenuWidgetTimedEntryFlowState[0].p->b0, o->b88, o->fc8);
         break;
     case 7:
         MenuWidget_RequestMessageHostClose(o->fcc);
@@ -111,7 +111,7 @@ s32 MenuWidget_EnterTimedEntryFlowState(O *o, u32 st)
         break;
     case 8:
         if (o->fd0 != 0) MenuWidget_Dismiss(o->fd0);
-        o->fd0 = MenuWidget_CreateListSelectionHost(data_02131b7c[0].p->b1, (u8 *)data_02131b7c[0].p + 0xc, *(u32 *)((u8 *)data_02131b7c[0].p + 0x454));
+        o->fd0 = MenuWidget_CreateListSelectionHost(gMenuWidgetTimedEntryFlowState[0].p->b1, (u8 *)gMenuWidgetTimedEntryFlowState[0].p + 0xc, *(u32 *)((u8 *)gMenuWidgetTimedEntryFlowState[0].p + 0x454));
         break;
     case 10:
         MenuWidget_CloseTree(o->fd0);
@@ -120,7 +120,7 @@ s32 MenuWidget_EnterTimedEntryFlowState(O *o, u32 st)
         if (o->fd4 != 0) MenuWidget_Dismiss(o->fd4);
         MI_CpuFill8(&sc, 0, 4);
         o->f84_3 = MenuWidget_CanStepHostListSelection(o);
-        p = data_02131b7c[0].p;
+        p = gMenuWidgetTimedEntryFlowState[0].p;
         sc.fl0 = o->f84_3;
         o->fd4 = MenuWidget_CreateCompositeMenu(p->b2, p->h4, &sc, p->f45c);
         break;
@@ -131,9 +131,9 @@ s32 MenuWidget_EnterTimedEntryFlowState(O *o, u32 st)
         s32 r4;
         u32 r5;
         r4 = 1;
-        o->b80 = MenuWidget_BuildEntryGroupDisplayData(data_02131b7c[0].p->h4, o->b88 + 0x20 - 0 , 0);
-        if (data_02131b7c[0].p->b3 == 4) r4 = 0;
-        if (r4 != 0 && o->b80 != 0) MenuWidget_BuildEntryGroupDisplayData(data_02131b7c[0].p->h4, (u8 *)o + 0xa8, 1);
+        o->b80 = MenuWidget_BuildEntryGroupDisplayData(gMenuWidgetTimedEntryFlowState[0].p->h4, o->b88 + 0x20 - 0 , 0);
+        if (gMenuWidgetTimedEntryFlowState[0].p->b3 == 4) r4 = 0;
+        if (r4 != 0 && o->b80 != 0) MenuWidget_BuildEntryGroupDisplayData(gMenuWidgetTimedEntryFlowState[0].p->h4, (u8 *)o + 0xa8, 1);
         Text_SetEntryDetailSubstitutions((u8 *)o + 0xa8);
         if (r4 != 0) {
             switch (o->b80) {

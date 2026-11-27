@@ -31,7 +31,7 @@ extern void EfxNode_ProcessActivationSlots(s32 a, void *o);
 extern struct { u8 pad[0xc]; s8 b0c; } *gEfxCurrentCommandContext;
 extern struct { u8 pad[0x34]; u32 f34; } data_0212876c;
 extern u8 data_021287a0[];
-extern u32 *data_02128b80;
+extern u32 *gEfxCurrentNodeContext;
 extern struct { u8 pad[0x10]; u32 f10; } *gEfxCurrentNode;
 
 s32 EfxElement_InitializeCommonState(O *element, S *node, s32 t)
@@ -159,7 +159,7 @@ cond:
     element->f120 = 0;
     element->f124 = 0x1000;
     element->f128 = 0;
-    element->initialContextCounter = *data_02128b80;
+    element->initialContextCounter = *gEfxCurrentNodeContext;
     element->f1d8 = element->f34;
     element->f1e0 = element->f3c;
     element->f1dc = element->f38;

@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { void *f0; } O;
-extern const char data_0211e318[];
+extern const char gBattleScriptUnitFunctionArgumentsFormat[];
 extern u32 Unit_GetProperty(u32, u32);
 extern void ScriptVm_PushArguments(void *, const char *, u32, u32);
 extern s32 ScriptVm_CallFunction(void *, u32, u32);
@@ -10,6 +10,6 @@ s32 BattleScript_CallFunctionWithUnitArguments(O *o, u32 id, u32 b)
 {
     if (c6(id)) return 0;
     if (c8(id, 0x20)) return 0;
-    ScriptVm_PushArguments(o->f0, data_0211e318, id, b);
+    ScriptVm_PushArguments(o->f0, gBattleScriptUnitFunctionArgumentsFormat, id, b);
     return ScriptVm_CallFunction(o->f0, 1, 1);
 }

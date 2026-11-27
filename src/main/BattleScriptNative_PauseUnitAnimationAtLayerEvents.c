@@ -1,7 +1,7 @@
 #include "types.h"
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern u8 *Battle_GetContext(void);
-extern const char data_0211dd00[];
+extern const char gBattleScriptNativePauseUnitAnimationAtLayerEventsArgumentFormat[];
 extern void *UnitActor_FindByUnit(void *, s32);
 extern void UnitActor_QueueAnimationByUnit(s32, u32, u32, u32, u32);
 extern s32 UnitActor_IsQueueEmptyByUnit(void *, s32);
@@ -21,7 +21,7 @@ s32 BattleScriptNative_PauseUnitAnimationAtLayerEvents(S *s)
     s32 j;
     s32 n;
     w = s->f2d0;
-    ScriptVm_ReadArguments(s, data_0211dd00, &a, &b, &c, &d, &e);
+    ScriptVm_ReadArguments(s, gBattleScriptNativePauseUnitAnimationAtLayerEventsArgumentFormat, &a, &b, &c, &d, &e);
     o = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a);
     if (b != 0xff) UnitActor_QueueAnimationByUnit(a, (u16)b, c & 0xff, 0, 0);
 w0:

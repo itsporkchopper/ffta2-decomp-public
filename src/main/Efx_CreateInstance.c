@@ -5,7 +5,7 @@ extern B *gEfxInstancesByType[4];
 extern void *gEfxCurrentInstance;
 extern void *gEfxCurrentTransformList;
 extern void *gEfxCurrentSequenceSlots;
-extern void *data_02128b80;
+extern void *gEfxCurrentNodeContext;
 extern B *Mem_AllocTailByCategory(u32 size, u32 z);
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 extern void EfxTransform_InitList(void);
@@ -35,7 +35,7 @@ B *Efx_CreateInstance(B *prototype)
     EfxTransform_InitList();
     gEfxCurrentSequenceSlots = (u8 *)instance + 0x40;
     Efx_InitSequenceContexts();
-    data_02128b80 = (u8 *)instance + 0x88;
+    gEfxCurrentNodeContext = (u8 *)instance + 0x88;
     EfxNode_InitContext();
     instance->f214 = 0;
     return instance;

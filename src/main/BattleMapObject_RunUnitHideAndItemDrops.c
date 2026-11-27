@@ -20,7 +20,7 @@ extern s32 func_02063524(u32);
 extern void BattleVisual_RunUnitHideOrEffectSequence(u32, u32, u32, DD *);
 extern u8 *Battle_GetContext(void);
 extern u32 BattleCalc_CallFunction(void *, u32, u32, void *, u32);
-extern void *data_0211e60c;
+extern void *gBattleMapObjectUnitDropQueryArgumentFormat;
 extern void *Mem_AllocHeap5(u32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void *List_Append(void *, void *);
@@ -79,7 +79,7 @@ body:
     if (r5 != 0 || F14 != 0) goto next;
     if (func_02063524(F0) != 0) goto next;
     {
-        u16 id = BattleCalc_CallFunction(Battle_GetContext() + 0x6c + 0xc400, 4, 0x4007, &data_0211e60c, F0);
+        u16 id = BattleCalc_CallFunction(Battle_GetContext() + 0x6c + 0xc400, 4, 0x4007, &gBattleMapObjectUnitDropQueryArgumentFormat, F0);
         N *n;
         if (id == 0) goto next;
         n = Mem_AllocHeap5(0x20);

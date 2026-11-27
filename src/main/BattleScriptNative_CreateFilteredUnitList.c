@@ -1,6 +1,6 @@
 #include "types.h"
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
-extern const char data_0211ddf8[];
+extern const char gBattleScriptNativeCreateFilteredUnitListArgumentFormat[];
 extern s32 BattleScript_CollectFilteredUnits(void *, s32);
 extern void *Mem_AllocHeap5(u32);
 extern void MI_CpuFill8(void *, s32, u32);
@@ -12,7 +12,7 @@ s32 BattleScriptNative_CreateFilteredUnitList(S *vm)
     s32 filterMask;
     u32 listBytes;
     context = (T *)vm->context;
-    ScriptVm_ReadArguments(vm, data_0211ddf8, &filterMask);
+    ScriptVm_ReadArguments(vm, gBattleScriptNativeCreateFilteredUnitListArgumentFormat, &filterMask);
     vm->result = BattleScript_CollectFilteredUnits(0, filterMask);
     context->unitCount = vm->result;
     listBytes = vm->result << 2;

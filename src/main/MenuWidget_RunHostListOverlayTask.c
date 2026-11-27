@@ -2,9 +2,9 @@
 typedef struct {
     u8 p0[4]; u16 h4; u8 p6[0x434 - 6]; u8 b434; u8 b435; u8 p436[0x678 - 0x436]; u32 f678;
 } Q;
-extern struct { u32 p; Q *q; } data_02131b7c;
-extern u32 data_0211e48c;
-extern u8 data_0211e4a8[];
+extern struct { u32 p; Q *q; } gMenuWidgetTimedEntryFlowState;
+extern u32 gMenuWidgetHostListOverlaySlotId;
+extern u8 gMenuWidgetHostListHelpLayoutKeyStorage[];
 extern u32 data_0212f280;
 extern const u8 gMenuWidgetHostListInitialStateTemplate[];
 extern s32 EventScript_GetOverlayLoadHandshakeState(void);
@@ -50,8 +50,8 @@ void MenuWidget_RunHostListOverlayTask(u32 *self)
     switch (self[2]) {
     case 0:
         if (EventScript_GetOverlayLoadHandshakeState() != 1) return;
-        Overlay_LoadSlot(data_0211e48c);
-        data_0212f280 = UiLayout_Load(data_0211e4a8, 2);
+        Overlay_LoadSlot(gMenuWidgetHostListOverlaySlotId);
+        data_0212f280 = UiLayout_Load(gMenuWidgetHostListHelpLayoutKeyStorage, 2);
         if (MsgGroup_GetLoadState(0x11) == 0) Msg_LoadGroup(6, 0x11, 1);
         self[2] = 1;
     case 1:
@@ -59,13 +59,13 @@ void MenuWidget_RunHostListOverlayTask(u32 *self)
         if (UiResource_AreLoadsComplete() == 0) return;
         UiTextPanel_AcquireGroup();
         UiTextPanel_SetGroupOffset(2, 0, 0xad);
-        if (data_02131b7c.q != 0) {
+        if (gMenuWidgetTimedEntryFlowState.q != 0) {
             self[2] = 6;
             return;
         }
-        data_02131b7c.q = Mem_AllocFromHeap(0, 0x67c, 5, 1);
-        MI_CpuFill8(data_02131b7c.q, 0, 0x67c);
-        MI_CpuCopy8(gMenuWidgetHostListInitialStateTemplate, data_02131b7c.q, 0xc);
+        gMenuWidgetTimedEntryFlowState.q = Mem_AllocFromHeap(0, 0x67c, 5, 1);
+        MI_CpuFill8(gMenuWidgetTimedEntryFlowState.q, 0, 0x67c);
+        MI_CpuCopy8(gMenuWidgetHostListInitialStateTemplate, gMenuWidgetTimedEntryFlowState.q, 0xc);
         func_020f5f40(0);
         func_020f6074(0);
         EventScript_SetOverlayLoadHandshakeState(2);
@@ -87,9 +87,9 @@ void MenuWidget_RunHostListOverlayTask(u32 *self)
 
             func_020f5f40(0);
             func_020f6074(0);
-            if (data_02131b7c.q != 0) {
-                if (data_02131b7c.q != 0) Mem_Free(data_02131b7c.q);
-                data_02131b7c.q = 0;
+            if (gMenuWidgetTimedEntryFlowState.q != 0) {
+                if (gMenuWidgetTimedEntryFlowState.q != 0) Mem_Free(gMenuWidgetTimedEntryFlowState.q);
+                gMenuWidgetTimedEntryFlowState.q = 0;
             }
             UiTextPanel_ReleaseGroup();
             UiResource_FreeLoadedData(data_0212f280);
@@ -102,8 +102,8 @@ void MenuWidget_RunHostListOverlayTask(u32 *self)
             self[2] = 10;
             break;
         case 1: {
-            u8 *t = func_020cb288(data_02131b7c.q->h4);
-            data_02131b7c.q->b435 = t[0x2d];
+            u8 *t = func_020cb288(gMenuWidgetTimedEntryFlowState.q->h4);
+            gMenuWidgetTimedEntryFlowState.q->b435 = t[0x2d];
             self[2] = 5;
             r5 = 8;
             break;
@@ -114,14 +114,14 @@ void MenuWidget_RunHostListOverlayTask(u32 *self)
         return;
     case 5:
         if (MenuGraphics_BeginSharedSubDisplaySetup() == 0) return;
-        rr = data_02131b7c.q->b435 + 0x8b;
+        rr = gMenuWidgetTimedEntryFlowState.q->b435 + 0x8b;
         rr += 0x4200;
         MenuGraphics_StartSubDisplayMessageTransition((u16)rr);
         self[2] = 7;
         return;
     case 6:
         if (MenuGraphics_BeginSharedSubDisplaySetup() == 0) return;
-        rr = data_02131b7c.q->b435 + 0x8b;
+        rr = gMenuWidgetTimedEntryFlowState.q->b435 + 0x8b;
         rr += 0x4200;
         MenuGraphics_StartSubDisplayMessageTransition((u16)rr);
         EventScript_SetOverlayLoadHandshakeState(2);
@@ -129,18 +129,18 @@ void MenuWidget_RunHostListOverlayTask(u32 *self)
     case 7:
         if (MenuGraphics_PollSharedResourceFadeIn() == 0) return;
         if (EventScript_IsQueueActive() != 0) return;
-        ClanPub_Create(data_02131b7c.q->h4, data_02131b7c.q->f678);
+        ClanPub_Create(gMenuWidgetTimedEntryFlowState.q->h4, gMenuWidgetTimedEntryFlowState.q->f678);
         self[2] = 8;
     case 8:
-        data_02131b7c.q->b434 = ClanPub_GetCloseStatus();
-        if (data_02131b7c.q->b434 == 0) return;
-        ClanPub_CopySnapshot((u8 *)data_02131b7c.q + 0x460);
+        gMenuWidgetTimedEntryFlowState.q->b434 = ClanPub_GetCloseStatus();
+        if (gMenuWidgetTimedEntryFlowState.q->b434 == 0) return;
+        ClanPub_CopySnapshot((u8 *)gMenuWidgetTimedEntryFlowState.q + 0x460);
         ClanPub_DestroyIfClosed();
         self[2] = 9;
     case 9:
         if (MenuGraphics_FinishSubDisplayShutdownAndStartSceneTask() == 0) return;
-        if (data_02131b7c.q->b434 == 2) {
-            data_02131b7c.q->f678 = (u32)data_02131b7c.q + 0x460;
+        if (gMenuWidgetTimedEntryFlowState.q->b434 == 2) {
+            gMenuWidgetTimedEntryFlowState.q->f678 = (u32)gMenuWidgetTimedEntryFlowState.q + 0x460;
             UiTextPanel_ReleaseGroup();
             UiResource_FreeLoadedData(data_0212f280);
             data_0212f280 = 0;
@@ -150,7 +150,7 @@ void MenuWidget_RunHostListOverlayTask(u32 *self)
             self[2] = 10;
             r5 = 10;
         } else {
-            data_02131b7c.q->f678 = 0;
+            gMenuWidgetTimedEntryFlowState.q->f678 = 0;
             self[2] = 3;
             r5 = 9;
         }

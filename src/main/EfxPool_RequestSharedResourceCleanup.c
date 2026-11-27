@@ -17,7 +17,7 @@ typedef struct {
     u32 w10;
 } E;
 
-extern A data_02128014;
+extern A gEfxPoolSharedMagicResourceHandle;
 extern u8 gEfxPoolResourceHeapOverrideIds[];
 extern struct {
     u8 pad[0x284];
@@ -37,16 +37,16 @@ void EfxPool_RequestSharedResourceCleanup(void)
     E *e;
     s32 i;
 
-    if (data_02128014.w10 != 0) {
+    if (gEfxPoolSharedMagicResourceHandle.w10 != 0) {
         return;
     }
-    data_02128014.w10 = 1;
-    if (data_02128014.w8 != 0) {
+    gEfxPoolSharedMagicResourceHandle.w10 = 1;
+    if (gEfxPoolSharedMagicResourceHandle.w8 != 0) {
         EfxElement_SetSceneActorCaptureEnabled(1);
         gEfxPoolResourceHeapOverrideIds[0x7d] = 0;
-        EfxPool_RequestReleaseThunk(data_02128014.w8);
-        data_02128014.w8 = 0;
-        data_02128014.wc = 0;
+        EfxPool_RequestReleaseThunk(gEfxPoolSharedMagicResourceHandle.w8);
+        gEfxPoolSharedMagicResourceHandle.w8 = 0;
+        gEfxPoolSharedMagicResourceHandle.wc = 0;
     }
     if (data_02128068.p284 != 0) {
         EfxPool_RequestReleaseThunk(*data_02128068.p284);

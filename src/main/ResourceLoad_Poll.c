@@ -18,7 +18,7 @@ extern void ItemIcon_UnloadSlot(s32);
 extern void UiObj_CallHandler(u32, void *);
 extern u8 gResourceLoadReadyMessageTemplate[];
 extern u8 gItemIconTextureNameStorage[];
-extern u32 data_021316b4[];
+extern u32 gResourceLoadBufferLoadingMask[];
 
 typedef struct { u32 messageId, payload, c; } UiReadyMessage;
 typedef struct { u8 type; u8 state; u8 b2; u8 g0 : 1; u8 g1 : 1; u8 g2 : 6; u32 f4; u32 f8; u32 fc; } ResourceLoadEntry;
@@ -81,7 +81,7 @@ body1:
                 entry->state = 0;
                 break;
             case 6:
-                if ((data_021316b4[0] & (1 << (u16)entry->f4)) == 0) entry->state = 0;
+                if ((gResourceLoadBufferLoadingMask[0] & (1 << (u16)entry->f4)) == 0) entry->state = 0;
                 break;
             case 9:
                 if (Sound_FinishCommonBankLoads(entry->f4) != 0) entry->state = 0;
@@ -113,7 +113,7 @@ body1:
                     FileEntry_Close(entry->fc);
                     entry->fc = 0;
                     entry->state = 3;
-                    if (idx < 3) data_021316b4[0] &= ~(1 << idx);
+                    if (idx < 3) gResourceLoadBufferLoadingMask[0] &= ~(1 << idx);
                 }
                 break;
             case 7:

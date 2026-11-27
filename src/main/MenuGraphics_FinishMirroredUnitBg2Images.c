@@ -3,7 +3,7 @@
 
 typedef struct { u8 pad[0xa]; u16 fa; } Obj;
 typedef struct { s32 f0; Obj *f4; u32 f8; u32 fc; u32 f10; u32 f14; u32 f18; u32 f1c; u32 f20; u8 pad[4]; } Ent;
-extern Ent data_02130c80[];
+extern Ent gMenuGraphicsFirstUnitPreviewState[];
 extern s32 func_020a5778(u32 *, u8 *, s32, u32);
 extern void func_020a57e0(u8 *, u32 *, s32, s32);
 extern void Graphics_Flip4bppTileHorizontally(u8 *);
@@ -24,7 +24,7 @@ s32 MenuGraphics_FinishMirroredUnitBg2Images(u8 *a, u8 *b) {
     i = 0;
     goto cond;
 body:
-    e = &data_02130c80[i];
+    e = &gMenuGraphicsFirstUnitPreviewState[i];
     blk = a + i * 0x280;
     tgt = b + i * 0x20;
     if (e->f4 == 0) goto next;

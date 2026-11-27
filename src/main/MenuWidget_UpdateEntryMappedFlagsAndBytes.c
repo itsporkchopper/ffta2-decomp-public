@@ -7,8 +7,8 @@ extern u8 *SaveData_GetMainBlock(void);
 extern s32 SystemData_GetTable(u32 v);
 extern R *func_020f21b8(u32 id);
 extern T *func_020cb288(u32 id);
-extern u32 func_020f3764(u32 v, u16 *out);
-extern u32 func_020f37a8(u32 id, s32 f);
+extern u32 MenuWidget_ExpandEntryMappingSelector(u32 v, u16 *out);
+extern u32 MenuWidget_FindFirstEntryMappedToValue(u32 id, s32 f);
 extern void SaveData_SetByteVariable(u16 a, u32 b);
 extern void SaveData_SetFlag(u16 a, u32 b);
 #pragma opt_loop_invariants off
@@ -40,14 +40,14 @@ void MenuWidget_UpdateEntryMappedFlagsAndBytes(u32 id, u32 val, s32 flag)
     } else {
         r->b3 = 0;
     }
-    cnt = func_020f3764(val, buf);
+    cnt = MenuWidget_ExpandEntryMappingSelector(val, buf);
     k = 0;
     goto c0;
 b0:
     x = buf[k];
     a = x + 0xe4;
     b = x + 0x58d;
-    m = func_020f37a8(x, 1);
+    m = MenuWidget_FindFirstEntryMappedToValue(x, 1);
     if (flag != 0) {
         if (id < m) {
             SaveData_SetByteVariable(a, func_020cb288(id)->b20);

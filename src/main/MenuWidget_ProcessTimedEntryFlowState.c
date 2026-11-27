@@ -31,7 +31,7 @@ typedef struct {
 } Sx;
 typedef struct { u32 b0 : 1; u32 rest : 31; } Fb;
 typedef struct { u32 f0, f4, f8, fc; u16 h10, h12; u32 f14, f18, f1c; Fb f20; u16 h24, p26; u32 f28; u16 h2c, p2e; u32 f30; } W;
-extern struct { u32 p; Q *q; } data_02131b7c;
+extern struct { u32 p; Q *q; } gMenuWidgetTimedEntryFlowState;
 extern u32 MenuWidget_ReadTimedMessageHostResult(u32, void *);
 extern u32 SaveData_GetFlag(s32);
 extern void SaveData_SetFlag(s32, s32);
@@ -78,7 +78,7 @@ s32 MenuWidget_ProcessTimedEntryFlowState(Sx *self)
     case 2: {
         if (MenuWidget_ReadTimedMessageHostResult(*(u32 *)((u8 *)self + 0xc8), &l.h6) == 0) break;
         if (SaveData_GetFlag(0x7a4) == 0 && func_ov007_0213e6b4(3) != 0) {
-            data_02131b7c.q->b0 = 3;
+            gMenuWidgetTimedEntryFlowState.q->b0 = 3;
             SaveData_SetFlag(0x7a4, 1);
             self->b82 = 1;
             return 0x13;
@@ -108,30 +108,30 @@ s32 MenuWidget_ProcessTimedEntryFlowState(Sx *self)
         return 6;
     case 6: {
         if (MenuWidget_TryReadPackedChoiceHostResult(*(u32 *)((u8 *)self + 0xcc), &l.t10) == 0) break;
-        data_02131b7c.q->b0 = l.t10.b;
-        data_02131b7c.q->b1 = MenuWidget_FindPackedChoiceType((u8 *)self + 0x88, data_02131b7c.q->b0);
+        gMenuWidgetTimedEntryFlowState.q->b0 = l.t10.b;
+        gMenuWidgetTimedEntryFlowState.q->b1 = MenuWidget_FindPackedChoiceType((u8 *)self + 0x88, gMenuWidgetTimedEntryFlowState.q->b0);
         switch (l.t10.a) {
         case 1:
-            data_02131b7c.q->h4 = l.t10.h;
-            if (data_02131b7c.q->h4 != 0xffff) {
-                switch (data_02131b7c.q->b1) {
+            gMenuWidgetTimedEntryFlowState.q->h4 = l.t10.h;
+            if (gMenuWidgetTimedEntryFlowState.q->h4 != 0xffff) {
+                switch (gMenuWidgetTimedEntryFlowState.q->b1) {
                 case 0:
-                    data_02131b7c.q->b2 = 0;
+                    gMenuWidgetTimedEntryFlowState.q->b2 = 0;
                     break;
                 case 1:
                 case 2:
                 case 3:
-                    data_02131b7c.q->b2 = 4;
+                    gMenuWidgetTimedEntryFlowState.q->b2 = 4;
                     break;
                 case 4:
-                    data_02131b7c.q->b2 = 7;
+                    gMenuWidgetTimedEntryFlowState.q->b2 = 7;
                     break;
                 }
             }
             UiWindow_RequestDefaultNumericWindowClose();
             return 7;
         case 2:
-            data_02131b7c.q->b0 = 6;
+            gMenuWidgetTimedEntryFlowState.q->b0 = 6;
             return 0x15;
         }
         break;
@@ -140,35 +140,35 @@ s32 MenuWidget_ProcessTimedEntryFlowState(Sx *self)
         *(u32 *)((u8 *)self + 0xcc) = MenuWidget_DestroyTimedMessageHostIfClosed(*(u32 *)((u8 *)self + 0xcc));
         *(u32 *)((u8 *)self + 0xc8) = MenuWidget_DestroyTimedMessageHostIfClosed(*(u32 *)((u8 *)self + 0xc8));
         if (*(u32 *)((u8 *)self + 0xcc) == 0 && *(u32 *)((u8 *)self + 0xc8) == 0) {
-            return data_02131b7c.q->h4 != 0xffff ? 0xb : 8;
+            return gMenuWidgetTimedEntryFlowState.q->h4 != 0xffff ? 0xb : 8;
         }
         break;
     case 8:
         return 9;
     case 9: {
-        if (data_02131b7c.q->b0 == 3 && SaveData_GetFlag(0x4b) == 0 && MenuWidget_IsReady(*(u32 *)((u8 *)self + 0xd0)) != 0) {
+        if (gMenuWidgetTimedEntryFlowState.q->b0 == 3 && SaveData_GetFlag(0x4b) == 0 && MenuWidget_IsReady(*(u32 *)((u8 *)self + 0xd0)) != 0) {
             MenuWidget_SetInteractionEnabled(*(u32 *)((u8 *)self + 0xd0), 0);
             SaveData_SetFlag(0x4b, 1);
             self->b82 = 2;
             return 0x13;
         }
         if (MenuWidget_TryReadContentSelectionResult(*(u32 *)((u8 *)self + 0xd0), &l.tc) == 0) break;
-        data_02131b7c.q->b3 = l.tc.a;
-        data_02131b7c.q->b2 = l.tc.b;
-        data_02131b7c.q->h4 = l.tc.h;
-        MenuWidget_CopyListSelectionSnapshot(*(u32 *)((u8 *)self + 0xd0), (u8 *)data_02131b7c.q + 0x436);
-        if (data_02131b7c.q->b3 == 1) {
-            data_02131b7c.q->f454 = (u8 *)data_02131b7c.q + 0x436;
+        gMenuWidgetTimedEntryFlowState.q->b3 = l.tc.a;
+        gMenuWidgetTimedEntryFlowState.q->b2 = l.tc.b;
+        gMenuWidgetTimedEntryFlowState.q->h4 = l.tc.h;
+        MenuWidget_CopyListSelectionSnapshot(*(u32 *)((u8 *)self + 0xd0), (u8 *)gMenuWidgetTimedEntryFlowState.q + 0x436);
+        if (gMenuWidgetTimedEntryFlowState.q->b3 == 1) {
+            gMenuWidgetTimedEntryFlowState.q->f454 = (u8 *)gMenuWidgetTimedEntryFlowState.q + 0x436;
         } else {
-            data_02131b7c.q->f454 = 0;
-            if (data_02131b7c.q->b0 == 3) UiWindow_RequestDefaultNumericWindowClose();
+            gMenuWidgetTimedEntryFlowState.q->f454 = 0;
+            if (gMenuWidgetTimedEntryFlowState.q->b0 == 3) UiWindow_RequestDefaultNumericWindowClose();
         }
         return 0xa;
     }
     case 10:
         *(u32 *)((u8 *)self + 0xd0) = MenuWidget_DestroyIfClosed(*(u32 *)((u8 *)self + 0xd0));
         if (*(u32 *)((u8 *)self + 0xd0) != 0) break;
-        switch (data_02131b7c.q->b3) {
+        switch (gMenuWidgetTimedEntryFlowState.q->b3) {
         case 1:
             return 0xb;
         case 2:
@@ -186,17 +186,17 @@ s32 MenuWidget_ProcessTimedEntryFlowState(Sx *self)
         } else {
             u32 r4;
             if (MenuWidget_TryReadContentSelectionResult(*(u32 *)((u8 *)self + 0xd4), &l.t8) != 0) {
-                data_02131b7c.q->b3 = l.t8.a;
+                gMenuWidgetTimedEntryFlowState.q->b3 = l.t8.a;
                 r4 = 0;
-                data_02131b7c.q->b2 = l.t8.b;
-                data_02131b7c.q->h4 = l.t8.h;
-                MenuWidget_TryCopyCompositePageSelection(*(u32 *)((u8 *)self + 0xd4), (u8 *)data_02131b7c.q + 0x458);
-                if (data_02131b7c.q->b3 == 5) {
-                    data_02131b7c.q->f45c = (u32)data_02131b7c.q + 0x458;
+                gMenuWidgetTimedEntryFlowState.q->b2 = l.t8.b;
+                gMenuWidgetTimedEntryFlowState.q->h4 = l.t8.h;
+                MenuWidget_TryCopyCompositePageSelection(*(u32 *)((u8 *)self + 0xd4), (u8 *)gMenuWidgetTimedEntryFlowState.q + 0x458);
+                if (gMenuWidgetTimedEntryFlowState.q->b3 == 5) {
+                    gMenuWidgetTimedEntryFlowState.q->f45c = (u32)gMenuWidgetTimedEntryFlowState.q + 0x458;
                     r4 = 1;
                 } else {
-                    data_02131b7c.q->f45c = r4;
-                    if (data_02131b7c.q->b3 != 4 && data_02131b7c.q->b0 == 3) {
+                    gMenuWidgetTimedEntryFlowState.q->f45c = r4;
+                    if (gMenuWidgetTimedEntryFlowState.q->b3 != 4 && gMenuWidgetTimedEntryFlowState.q->b0 == 3) {
                         if (func_ov007_0213e6b4(3) == 0) r4 = 1;
                     }
                 }
@@ -210,12 +210,12 @@ s32 MenuWidget_ProcessTimedEntryFlowState(Sx *self)
                 MenuWidget_TryCopyCompositePageSelection(*(u32 *)((u8 *)self + 0xd4), &l.h4);
                 MenuWidget_SetCompositeInputEnabled(*(u32 *)((u8 *)self + 0xd4), 0);
                 v = (u16)v;
-                MenuWidget_ReconfigureCompositeMenu(*(u32 *)((u8 *)self + 0xd4), data_02131b7c.q->b2, v, &l.h4);
+                MenuWidget_ReconfigureCompositeMenu(*(u32 *)((u8 *)self + 0xd4), gMenuWidgetTimedEntryFlowState.q->b2, v, &l.h4);
                 self->f84.b4 = 1;
                 {
-                    Pe *p = (Pe *)data_02131b7c.q->f454;
+                    Pe *p = (Pe *)gMenuWidgetTimedEntryFlowState.q->f454;
                     if (p != 0) {
-                        R *e = &data_02131b7c.q->r[data_02131b7c.q->b0d];
+                        R *e = &gMenuWidgetTimedEntryFlowState.q->r[gMenuWidgetTimedEntryFlowState.q->b0d];
                         Ent *d = (Ent *)((u8 *)p + 6 + p->cnt * 8);
                         d->b = e->h4;
                         d->c = v;
@@ -229,7 +229,7 @@ s32 MenuWidget_ProcessTimedEntryFlowState(Sx *self)
     case 13:
         *(u32 *)((u8 *)self + 0xd4) = MenuWidget_DestroyIfClosed(*(u32 *)((u8 *)self + 0xd4));
         if (*(u32 *)((u8 *)self + 0xd4) != 0) break;
-        switch (data_02131b7c.q->b3) {
+        switch (gMenuWidgetTimedEntryFlowState.q->b3) {
         case 1:
         case 3:
         case 4:
@@ -238,8 +238,8 @@ s32 MenuWidget_ProcessTimedEntryFlowState(Sx *self)
             self->b81 = 1;
             return 0x18;
         case 2:
-            if (func_ov007_0213e6b4(data_02131b7c.q->b0) != 0) return 8;
-            data_02131b7c.q->f454 = 0;
+            if (func_ov007_0213e6b4(gMenuWidgetTimedEntryFlowState.q->b0) != 0) return 8;
+            gMenuWidgetTimedEntryFlowState.q->f454 = 0;
             return 4;
         }
         break;
@@ -316,12 +316,12 @@ s32 MenuWidget_ProcessTimedEntryFlowState(Sx *self)
             UiWindow_DestroyRequest(*(u32 *)((u8 *)self + 0xdc));
             *(u32 *)((u8 *)self + 0xdc) = 0;
         }
-        if (data_02131b7c.q->b0 == 3) {
+        if (gMenuWidgetTimedEntryFlowState.q->b0 == 3) {
             if (self->b7e != 1) return 4;
         }
-        if (func_ov007_0213e6b4(data_02131b7c.q->b0) == 0) {
+        if (func_ov007_0213e6b4(gMenuWidgetTimedEntryFlowState.q->b0) == 0) {
             if (self->f84.b2 != 0) return 0x17;
-            data_02131b7c.q->f454 = 0;
+            gMenuWidgetTimedEntryFlowState.q->f454 = 0;
             return 4;
         }
         return 8;
@@ -353,12 +353,12 @@ s32 MenuWidget_ProcessTimedEntryFlowState(Sx *self)
             UiWindow_OpenRequest();
             return 0x11;
         }
-        if (data_02131b7c.q->b0 == 3) {
+        if (gMenuWidgetTimedEntryFlowState.q->b0 == 3) {
             if (self->b7e != 1) return 4;
         }
-        if (func_ov007_0213e6b4(data_02131b7c.q->b0) == 0) {
+        if (func_ov007_0213e6b4(gMenuWidgetTimedEntryFlowState.q->b0) == 0) {
             if (self->f84.b2 != 0) return 0x17;
-            data_02131b7c.q->f454 = 0;
+            gMenuWidgetTimedEntryFlowState.q->f454 = 0;
             return 4;
         }
         return 8;

@@ -1,6 +1,6 @@
 #include "types.h"
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
-extern const char data_0211de64[];
+extern const char gBattleScriptNativeSetUnitActorAnimationStepModeArgumentFormat[];
 extern u8 *Battle_GetContext(void);
 extern s32 UnitActor_FindByUnit(u8 *, s32);
 extern void UnitActorManager_SetDoubleAnimationStepEnabled(u8 *, s32, s32);
@@ -9,7 +9,7 @@ s32 BattleScriptNative_SetUnitActorAnimationStepMode(void *s)
 {
     s32 a, b;
     s32 e;
-    ScriptVm_ReadArguments(s, data_0211de64, &a, &b);
+    ScriptVm_ReadArguments(s, gBattleScriptNativeSetUnitActorAnimationStepModeArgumentFormat, &a, &b);
     e = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a);
     if (e != 0) {
         UnitActorManager_SetDoubleAnimationStepEnabled(Battle_GetContext() + 0x1b8 + 0x9c00, e, 0);

@@ -94,24 +94,24 @@ extern void Obj_SetListWindowTextVisible(O *o, s32 v);
 #define QH(q) ((q) ? (q)->h : 0)
 #define QX(q) ((q) ? (q)->x : 0)
 #define QY(q) ((q) ? (q)->y : 0)
-s32 Obj_CreateListWindow(A *a, u8 *b)
+s32 Obj_CreateListWindow(A *config, u8 *listData)
 {
     s32 i;
     s32 j;
-    s32 x;
-    s32 y;
+    s32 frameColumn;
+    s32 textureTopFixed;
     O *o;
-    Q *p20[9];
-    Q *p14[3];
-    Q *pc[2];
-    R *r;
+    Q *frameTextureRects[9];
+    Q *threePieceOverlayRects[3];
+    Q *twoPieceOverlayRects[2];
+    R *frameTexture;
     o = UiTexture_FindByName(gObjListWindowThreePieceOverlayLoadTextureNameStorage);
     i = (s32)UiTexture_FindByName(gObjListWindowTwoPieceOverlayLoadTextureNameStorage);
-    p14[0] = UiTexture_GetRect(o, 0);
-    p14[1] = UiTexture_GetRect(o, 1);
-    p14[2] = UiTexture_GetRect(o, 2);
-    pc[0] = UiTexture_GetRect((void *)i, 6);
-    pc[1] = UiTexture_GetRect((void *)i, 7);
+    threePieceOverlayRects[0] = UiTexture_GetRect(o, 0);
+    threePieceOverlayRects[1] = UiTexture_GetRect(o, 1);
+    threePieceOverlayRects[2] = UiTexture_GetRect(o, 2);
+    twoPieceOverlayRects[0] = UiTexture_GetRect((void *)i, 6);
+    twoPieceOverlayRects[1] = UiTexture_GetRect((void *)i, 7);
     o = Mem_AllocSigned(3, 0x908);
     MI_CpuFill8(o, 0, 0x908);
     o->h674 = -1;
@@ -120,17 +120,17 @@ s32 Obj_CreateListWindow(A *a, u8 *b)
     o->f828 = (s32)Pad_GetRepeat;
     o->h82c = 1;
     o->h82e = 2;
-    { s32 mode = a->f10;
-    o->f684 = mode;
-    r = Obj_GetListFrameTextureRects(p20, mode); }
-    o->b907 = a->f48b4 & 1;
-    o->f67c = a->f0;
-    o->f678 = a->f4;
-    o->f680 = a->f8;
+    { s32 frameTextureMode = config->f10;
+    o->f684 = frameTextureMode;
+    frameTexture = Obj_GetListFrameTextureRects(frameTextureRects, frameTextureMode); }
+    o->b907 = config->f48b4 & 1;
+    o->f67c = config->f0;
+    o->f678 = config->f4;
+    o->f680 = config->f8;
     {
-        u8 t = a->b1a;
-        o->b68d = t;
-        o->f81c = (s32)Mem_AllocSigned(3, (t + 2) << 3);
+        u8 configuredVisibleRows = config->b1a;
+        o->b68d = configuredVisibleRows;
+        o->f81c = (s32)Mem_AllocSigned(3, (configuredVisibleRows + 2) << 3);
     }
     i = 0;
     goto cx;
@@ -140,41 +140,41 @@ bx:
 cx:
     if (i < (o->b68d + 2) * 2) goto bx;
     {
-        u32 t = *b;
-        if (a->b1b >= t) a->b1b = t - 1;
+        u32 choiceCount = *listData;
+        if (config->b1b >= choiceCount) config->b1b = choiceCount - 1;
     }
-    o->b68e = a->b1b;
-    if (a->b1c > 0 && a->b1c < a->b1a) {
-        o->b68f = a->b1c;
+    o->b68e = config->b1b;
+    if (config->b1c > 0 && config->b1c < config->b1a) {
+        o->b68f = config->b1c;
     } else {
-        u32 w = o->b68d;
-        u32 x = o->b68e;
-        if (x < w) {
-            o->b68f = x;
+        u32 visibleRowCount = o->b68d;
+        u32 selectedChoiceIndex = o->b68e;
+        if (selectedChoiceIndex < visibleRowCount) {
+            o->b68f = selectedChoiceIndex;
         } else {
-            s32 d = *b - x;
-            if (d < (s32)w) o->b68f = w - d;
+            s32 choicesFromSelection = *listData - selectedChoiceIndex;
+            if (choicesFromSelection < (s32)visibleRowCount) o->b68f = visibleRowCount - choicesFromSelection;
             else o->b68f = 0;
         }
     }
     o->f690 = 0;
     o->f1a4 = 0;
     o->fl.b4 = 0;
-    if (a->f40) o->f824 = a->f40;
-    if (a->f44) o->f828 = a->f44;
-    if (a->f3c) o->f820 = a->f3c;
+    if (config->f40) o->f824 = config->f40;
+    if (config->f44) o->f828 = config->f44;
+    if (config->f3c) o->f820 = config->f3c;
     Obj_InitBaseState(o);
     {
-        s32 c = Obj_ConfigureListWindowTitleGraphics(o, a);
+        s32 titleMinimumWidth = Obj_ConfigureListWindowTitleGraphics(o, config);
         o->f8 = gObjManager.list->id;
         o->fc = 2;
-        Obj_CalculateListWindowWidth(o, a, b, c);
+        Obj_CalculateListWindowWidth(o, config, listData, titleMinimumWidth);
     }
-    Obj_ConfigureListWindowHeightAndPlacement(o, a);
+    Obj_ConfigureListWindowHeightAndPlacement(o, config);
     LB(1, i) {
         o->e[i].b0 = 1;
-        o->e[i].b3 = QW(p20[i]);
-        o->e[i].b4 = QH(p20[i]);
+        o->e[i].b3 = QW(frameTextureRects[i]);
+        o->e[i].b4 = QH(frameTextureRects[i]);
     } LE(1, i, i++, i < 9)
     LB(2, i) {
         if (i != 4) {
@@ -183,61 +183,61 @@ cx:
         }
     } LE(2, i, i += 2, i < 9)
     {
-        s32 t3, d;
-        t3 = (s16)(o->w14 - o->e[0].b5 * 2);
-        if (t3 < 0) t3 = 0;
-        d = (s16)(o->b16 - (o->e[0].b6 + o->e[6].b6));
-        if (d < 0) {
+        s32 frameInnerWidth, frameInnerHeight;
+        frameInnerWidth = (s16)(o->w14 - o->e[0].b5 * 2);
+        if (frameInnerWidth < 0) frameInnerWidth = 0;
+        frameInnerHeight = (s16)(o->b16 - (o->e[0].b6 + o->e[6].b6));
+        if (frameInnerHeight < 0) {
             o->e[0].b6 = o->b16 - o->e[6].b6;
             o->e[2].b6 = o->e[0].b6;
-            d = 0;
+            frameInnerHeight = 0;
         }
-        o->e[4].b5 = t3;
-        o->e[4].b6 = d;
-        o->e[1].b5 = t3;
+        o->e[4].b5 = frameInnerWidth;
+        o->e[4].b6 = frameInnerHeight;
+        o->e[1].b5 = frameInnerWidth;
         o->e[1].b6 = o->e[0].b6;
         o->e[3].b5 = o->e[0].b5;
-        o->e[3].b6 = d;
+        o->e[3].b6 = frameInnerHeight;
         o->e[5].b5 = o->e[2].b5;
-        o->e[5].b6 = d;
-        o->e[7].b5 = t3;
+        o->e[5].b6 = frameInnerHeight;
+        o->e[7].b5 = frameInnerWidth;
         o->e[7].b6 = o->e[6].b6;
     }
     if (o->f67c == 1) {
         LB(3, i) {
-            o->e[i + 3].b6 -= (p14[i] == 0 ? 0 : p14[i]->h);
+            o->e[i + 3].b6 -= (threePieceOverlayRects[i] == 0 ? 0 : threePieceOverlayRects[i]->h);
         } LE(3, i, i++, i < 3)
         LB(4, i) {
-            o->f[i].b3 = QW(p14[i]);
-            o->f[i].b4 = QH(p14[i]);
+            o->f[i].b3 = QW(threePieceOverlayRects[i]);
+            o->f[i].b4 = QH(threePieceOverlayRects[i]);
             o->f[i].b5 = o->e[i].b5;
             o->f[i].b6 = o->f[i].b4;
         } LE(4, i, i++, i < 3)
     }
     if (o->f67c == 2) {
         LB(5, i) {
-            o->g[i].b3 = QW(pc[i]);
-            o->g[i].b6 = o->g[i].b4 = QH(pc[i]);
+            o->g[i].b3 = QW(twoPieceOverlayRects[i]);
+            o->g[i].b6 = o->g[i].b4 = QH(twoPieceOverlayRects[i]);
         } LE(5, i, i++, i < 2)
         o->g[0].b5 = o->g[0].b3;
         o->g[1].b5 = o->w14 - o->g[0].b3;
     }
     LB(6, j) {
-        x = 0;
+        frameColumn = 0;
         goto cj;
 bj:
-        if (x == 0) o->e[x + j * 3].b1 = 0;
-        else o->e[x + j * 3].b1 = o->e[x - 1 + j * 3].b1 + o->e[x - 1 + j * 3].b5;
-        if (j == 0) o->e[x + j * 3].b2 = 0;
-        else o->e[x + j * 3].b2 = o->e[x + (j - 1) * 3].b2 + o->e[x + (j - 1) * 3].b6;
-        x++;
+        if (frameColumn == 0) o->e[frameColumn + j * 3].b1 = 0;
+        else o->e[frameColumn + j * 3].b1 = o->e[frameColumn - 1 + j * 3].b1 + o->e[frameColumn - 1 + j * 3].b5;
+        if (j == 0) o->e[frameColumn + j * 3].b2 = 0;
+        else o->e[frameColumn + j * 3].b2 = o->e[frameColumn + (j - 1) * 3].b2 + o->e[frameColumn + (j - 1) * 3].b6;
+        frameColumn++;
 cj:
-        if (x < 3) goto bj;
+        if (frameColumn < 3) goto bj;
     } LE(6, j, j++, j < 3)
     if (o->f67c == 1) {
         LB(7, i) {
-            o->e[i + 3].b2 += (p14[i] == 0 ? 0 : p14[i]->h);
-            o->e[i + 6].b2 += (p14[i] == 0 ? 0 : p14[i]->h);
+            o->e[i + 3].b2 += (threePieceOverlayRects[i] == 0 ? 0 : threePieceOverlayRects[i]->h);
+            o->e[i + 6].b2 += (threePieceOverlayRects[i] == 0 ? 0 : threePieceOverlayRects[i]->h);
         } LE(7, i, i++, i < 3)
         LB(8, i) {
             if (i == 0) o->f[0].b1 = 0;
@@ -252,57 +252,57 @@ cj:
         o->g[1].b2 = 1;
     }
     LB(9, i) {
-        s32 x;
-        Q *q = p20[i];
-        s32 w, h;
-        x = QX(q) << 12;
-        y = QY(q) << 12;
-        w = o->e[i].b3;
-        h = o->e[i].b4;
-        o->e[i].w8 = x;
-        o->e[i].w18 = y;
-        o->e[i].wc = x;
-        o->e[i].w1c = y + (h << 12);
-        o->e[i].w10 = x + (w << 12);
-        o->e[i].w20 = y + (h << 12);
-        o->e[i].w14 = x + (w << 12);
-        o->e[i].w24 = y;
+        s32 frameTextureLeftFixed;
+        Q *frameTextureRect = frameTextureRects[i];
+        s32 frameTextureWidth, frameTextureHeight;
+        frameTextureLeftFixed = QX(frameTextureRect) << 12;
+        textureTopFixed = QY(frameTextureRect) << 12;
+        frameTextureWidth = o->e[i].b3;
+        frameTextureHeight = o->e[i].b4;
+        o->e[i].w8 = frameTextureLeftFixed;
+        o->e[i].w18 = textureTopFixed;
+        o->e[i].wc = frameTextureLeftFixed;
+        o->e[i].w1c = textureTopFixed + (frameTextureHeight << 12);
+        o->e[i].w10 = frameTextureLeftFixed + (frameTextureWidth << 12);
+        o->e[i].w20 = textureTopFixed + (frameTextureHeight << 12);
+        o->e[i].w14 = frameTextureLeftFixed + (frameTextureWidth << 12);
+        o->e[i].w24 = textureTopFixed;
     } LE(9, i, i++, i < 9)
     LB(10, i) {
-        s32 x;
-        Q *q = p14[i];
-        s32 w, h;
-        x = QX(q) << 12;
-        y = QY(q) << 12;
-        w = o->f[i].b3;
-        h = o->f[i].b4;
-        o->f[i].w8 = x;
-        o->f[i].w18 = y;
-        o->f[i].wc = x;
-        o->f[i].w1c = y + (h << 12);
-        o->f[i].w10 = x + (w << 12);
-        o->f[i].w20 = y + (h << 12);
-        o->f[i].w14 = x + (w << 12);
-        o->f[i].w24 = y;
+        s32 threePieceTextureLeftFixed;
+        Q *threePieceTextureRect = threePieceOverlayRects[i];
+        s32 threePieceTextureWidth, threePieceTextureHeight;
+        threePieceTextureLeftFixed = QX(threePieceTextureRect) << 12;
+        textureTopFixed = QY(threePieceTextureRect) << 12;
+        threePieceTextureWidth = o->f[i].b3;
+        threePieceTextureHeight = o->f[i].b4;
+        o->f[i].w8 = threePieceTextureLeftFixed;
+        o->f[i].w18 = textureTopFixed;
+        o->f[i].wc = threePieceTextureLeftFixed;
+        o->f[i].w1c = textureTopFixed + (threePieceTextureHeight << 12);
+        o->f[i].w10 = threePieceTextureLeftFixed + (threePieceTextureWidth << 12);
+        o->f[i].w20 = textureTopFixed + (threePieceTextureHeight << 12);
+        o->f[i].w14 = threePieceTextureLeftFixed + (threePieceTextureWidth << 12);
+        o->f[i].w24 = textureTopFixed;
     } LE(10, i, i++, i < 3)
     LB(11, i) {
-        s32 x;
-        Q *q = pc[i];
-        s32 w, h;
-        x = QX(q) << 12;
-        y = QY(q) << 12;
-        w = o->g[i].b3;
-        h = o->g[i].b4;
-        o->g[i].w8 = x;
-        o->g[i].w18 = y;
-        o->g[i].wc = x;
-        o->g[i].w1c = y + (h << 12);
-        o->g[i].w10 = x + (w << 12);
-        o->g[i].w20 = y + (h << 12);
-        o->g[i].w14 = x + (w << 12);
-        o->g[i].w24 = y;
+        s32 twoPieceTextureLeftFixed;
+        Q *twoPieceTextureRect = twoPieceOverlayRects[i];
+        s32 twoPieceTextureWidth, twoPieceTextureHeight;
+        twoPieceTextureLeftFixed = QX(twoPieceTextureRect) << 12;
+        textureTopFixed = QY(twoPieceTextureRect) << 12;
+        twoPieceTextureWidth = o->g[i].b3;
+        twoPieceTextureHeight = o->g[i].b4;
+        o->g[i].w8 = twoPieceTextureLeftFixed;
+        o->g[i].w18 = textureTopFixed;
+        o->g[i].wc = twoPieceTextureLeftFixed;
+        o->g[i].w1c = textureTopFixed + (twoPieceTextureHeight << 12);
+        o->g[i].w10 = twoPieceTextureLeftFixed + (twoPieceTextureWidth << 12);
+        o->g[i].w20 = textureTopFixed + (twoPieceTextureHeight << 12);
+        o->g[i].w14 = twoPieceTextureLeftFixed + (twoPieceTextureWidth << 12);
+        o->g[i].w24 = textureTopFixed;
     } LE(11, i, i++, i < 2)
-    if (a->f10 == 0 && a->f8 == 2) {
+    if (config->f10 == 0 && config->f8 == 2) {
         LB(12, j) { Obj_FlipListFramePieceHorizontal(o, j); } LE(12, j, j++, j < 9)
         LB(13, i) {
             s32 *w = (s32 *)((u8 *)o + i * 4);
@@ -320,14 +320,14 @@ cj:
         Obj_FlipListFramePieceVertical(o, 7);
         Obj_FlipListFramePieceVertical(o, 8);
     }
-    o->f180 = r->b6;
-    o->f184 = r->b10;
-    o->f188 = r->b11;
-    o->f18c = r->f38;
+    o->f180 = frameTexture->b6;
+    o->f184 = frameTexture->b10;
+    o->f188 = frameTexture->b11;
+    o->f18c = frameTexture->f38;
     {
-        s32 k = Obj_GetWindowPaletteIndex();
-        s32 w = r->h12;
-        o->f190 = k * w + UiTexture_GetPaletteAddress(r, 0);
+        s32 paletteIndex = Obj_GetWindowPaletteIndex();
+        s32 paletteBankStride = frameTexture->h12;
+        o->f190 = paletteIndex * paletteBankStride + UiTexture_GetPaletteAddress(frameTexture, 0);
     }
     Obj_SetUpdateEnabled(o, 0);
     Obj_SetDrawEnabled(o, 0);
@@ -335,10 +335,10 @@ cj:
     o->f1a0 = 0;
     if (o->f680 == 3) o->f1a8 = 0;
     else o->f1a8 = 0x1000;
-    o->fl.b9 = a->f48b2;
-    o->fl.b10 = a->f48b3;
-    o->fl.b5 = a->f48b0;
-    o->fl.b6 = a->f48b1;
+    o->fl.b9 = config->f48b2;
+    o->fl.b10 = config->f48b3;
+    o->fl.b5 = config->f48b0;
+    o->fl.b6 = config->f48b1;
     LB(14, i) {
         o->a[i] = 0;
         o->b[i] = 0;
@@ -355,18 +355,18 @@ cj:
         o->b699 = o->b16 - 0x11;
     }
     gObjManager.list->id++;
-    Obj_BuildListTextRows(o, b, a->f2c);
-    if (o->f67c == 2 && a->f34 != 0) {
-        W w;
-        MI_CpuFill8(&w, 0, 0x160);
-        w.g = 1;
-        w.f150 = 0x1f;
-        w.f152 = 0x7fff;
-        w.e = a->f34;
-        w.g = 1;
-        w.a = o->x10 + 0xf;
-        w.b = o->x12 + 1;
-        o->h674 = TextObject_CreateWithGlyphUpload(&w);
+    Obj_BuildListTextRows(o, listData, config->f2c);
+    if (o->f67c == 2 && config->f34 != 0) {
+        W extraTextParameters;
+        MI_CpuFill8(&extraTextParameters, 0, 0x160);
+        extraTextParameters.g = 1;
+        extraTextParameters.f150 = 0x1f;
+        extraTextParameters.f152 = 0x7fff;
+        extraTextParameters.e = config->f34;
+        extraTextParameters.g = 1;
+        extraTextParameters.a = o->x10 + 0xf;
+        extraTextParameters.b = o->x12 + 1;
+        o->h674 = TextObject_CreateWithGlyphUpload(&extraTextParameters);
     }
     Obj_SetListWindowTextVisible(o, 0);
     return o->f8;

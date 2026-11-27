@@ -2,12 +2,12 @@
 
 typedef struct L { struct L *prev; struct L *next; u8 pad[8]; s32 compoundKey; } L;
 typedef struct G { L *f0; L *head; L *tail; } G;
-extern G *data_02128b80;
+extern G *gEfxCurrentNodeContext;
 extern void EfxNode_Release(L *l);
 
 void EfxNode_ReleaseBySerial(s32 serial)
 {
-    L *node = data_02128b80->head;
+    L *node = gEfxCurrentNodeContext->head;
     L *nextNode;
     goto c;
 b:

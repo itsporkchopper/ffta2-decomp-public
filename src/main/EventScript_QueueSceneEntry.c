@@ -1,7 +1,7 @@
 #include "types.h"
 extern void Scene_SetSubmode();
 extern void EventScript_ResetAndSelectSceneResources();
-extern void func_02093e0c();
+extern void EventScript_SetSavedEventFileIndexThunk();
 extern void EventScript_Enqueue();
 s32 EventScript_QueueSceneEntry(s32 a)
 {
@@ -15,9 +15,9 @@ s32 EventScript_QueueSceneEntry(s32 a)
     n = a - 1;
     EventScript_ResetAndSelectSceneResources(0xffff, 0, 0);
     if (a == 12) {
-        func_02093e0c(0x2b);
+        EventScript_SetSavedEventFileIndexThunk(0x2b);
     } else {
-        func_02093e0c((u16)(n + 0x20));
+        EventScript_SetSavedEventFileIndexThunk((u16)(n + 0x20));
     }
     EventScript_Enqueue(0);
     if (a == 12) {

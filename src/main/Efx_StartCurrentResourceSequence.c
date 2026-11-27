@@ -5,7 +5,7 @@ extern struct {
     u32 w14;
     u8 b18;
     u8 b19;
-} data_02128014;
+} gEfxPoolSharedMagicResourceHandle;
 extern struct {
     u8 pad[0x80];
     u32 w80;
@@ -15,9 +15,9 @@ extern u32 Efx_StartHandleSequence(u32, u32);
 
 u32 Efx_StartCurrentResourceSequence(u32 x)
 {
-    if (Efx_IsSequenceSelectorSupported(gEfxPoolResourceHeapOverrideIds.w80, data_02128014.w14, x) == 0) {
+    if (Efx_IsSequenceSelectorSupported(gEfxPoolResourceHeapOverrideIds.w80, gEfxPoolSharedMagicResourceHandle.w14, x) == 0) {
         return 0;
     }
-    data_02128014.b19 = x;
-    return Efx_StartHandleSequence(data_02128014.w14, x);
+    gEfxPoolSharedMagicResourceHandle.b19 = x;
+    return Efx_StartHandleSequence(gEfxPoolSharedMagicResourceHandle.w14, x);
 }

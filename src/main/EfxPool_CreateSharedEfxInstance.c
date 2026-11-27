@@ -7,7 +7,7 @@ typedef struct {
     u32 w2c;
 } Req;
 
-extern u32 data_02128014[];
+extern u32 gEfxPoolSharedMagicResourceHandle[];
 extern u8 gEfxPoolResourceHeapOverrideIds[];
 extern u8 data_0211bf59[];
 extern void MI_CpuFill8(void *, u32, u32);
@@ -18,11 +18,11 @@ void EfxPool_CreateSharedEfxInstance(void)
 {
     Req q;
 
-    if (data_02128014[2] == 0) {
+    if (gEfxPoolSharedMagicResourceHandle[2] == 0) {
         return;
     }
     MI_CpuFill8(&q, 0, 0x30);
-    q.w0c = data_02128014[2];
+    q.w0c = gEfxPoolSharedMagicResourceHandle[2];
     gEfxPoolResourceHeapOverrideIds[0x7d] = 0x1f;
     q.w2c = (u32)data_0211bf59;
     EfxPool_CreateInstance(&q);

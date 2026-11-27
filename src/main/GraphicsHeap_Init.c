@@ -11,7 +11,7 @@ extern E gGraphicsHeapIds[];
 extern E gSubBgCharacterHeaps[];
 extern u8 data_0212f25c[];
 extern u8 gHeapEntryPools[];
-extern N *data_0212f048[2];
+extern N *gGraphicsHeapRuntimeState[2];
 extern const u32 data_0211a934[4];
 extern const u32 data_0211a944[4];
 extern const u32 data_0211a954[4];
@@ -54,24 +54,24 @@ c0:
         break;
     case 2:
     case 3:
-        data_0212f048[0] = Mem_AllocHeap6(0x14);
-        MI_CpuFill8(data_0212f048[0], 0, 0x14);
+        gGraphicsHeapRuntimeState[0] = Mem_AllocHeap6(0x14);
+        MI_CpuFill8(gGraphicsHeapRuntimeState[0], 0, 0x14);
         TextureHeap_ResetDescriptor();
-        data_0212f048[0]->baseAddress = 0x2e000;
-        data_0212f048[0]->sizeBytes = 0x12000;
+        gGraphicsHeapRuntimeState[0]->baseAddress = 0x2e000;
+        gGraphicsHeapRuntimeState[0]->sizeBytes = 0x12000;
         freeRegion = Pool_AllocEntryThunk(gHeapEntryPools, 6, 0x14);
-        freeRegion->startAddress = data_0212f048[0]->baseAddress;
-        freeRegion->sizeBytes = data_0212f048[0]->sizeBytes;
-        DList_Append(freeRegion, (u8 *)data_0212f048[0] + 8);
-        data_0212f048[1] = Mem_AllocHeap6(0x14);
-        MI_CpuFill8(data_0212f048[1], 0, 0x14);
+        freeRegion->startAddress = gGraphicsHeapRuntimeState[0]->baseAddress;
+        freeRegion->sizeBytes = gGraphicsHeapRuntimeState[0]->sizeBytes;
+        DList_Append(freeRegion, (u8 *)gGraphicsHeapRuntimeState[0] + 8);
+        gGraphicsHeapRuntimeState[1] = Mem_AllocHeap6(0x14);
+        MI_CpuFill8(gGraphicsHeapRuntimeState[1], 0, 0x14);
         PaletteHeap_ResetDescriptor();
-        data_0212f048[1]->baseAddress = 0;
-        data_0212f048[1]->sizeBytes = 0x800;
+        gGraphicsHeapRuntimeState[1]->baseAddress = 0;
+        gGraphicsHeapRuntimeState[1]->sizeBytes = 0x800;
         freeRegion = Pool_AllocEntryThunk(gHeapEntryPools, 6, 0x14);
-        freeRegion->startAddress = data_0212f048[1]->baseAddress;
-        freeRegion->sizeBytes = data_0212f048[1]->sizeBytes;
-        DList_Append(freeRegion, (u8 *)data_0212f048[1] + 8);
+        freeRegion->startAddress = gGraphicsHeapRuntimeState[1]->baseAddress;
+        freeRegion->sizeBytes = gGraphicsHeapRuntimeState[1]->sizeBytes;
+        DList_Append(freeRegion, (u8 *)gGraphicsHeapRuntimeState[1] + 8);
         {
             A baseOffsets = {0, 0, 0, 0};
             A heapSizes;

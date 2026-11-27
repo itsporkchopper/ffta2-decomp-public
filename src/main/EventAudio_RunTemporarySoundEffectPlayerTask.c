@@ -2,7 +2,7 @@
 typedef struct { u32 f0, f4, f8; } G;
 typedef struct { u8 pad[0xc]; void (*f0c)(s32); } T;
 extern G data_02131b50;
-extern const char data_0211e380[];
+extern const char gEventAudioTemporaryEffectArchivePathStorage[];
 extern s32 Sound_HasCommonBank(s32);
 extern void Sound_UnloadCommonBanks(s32);
 extern void Sound_RequestCommonBanks(s32);
@@ -15,7 +15,7 @@ void EventAudio_RunTemporarySoundEffectPlayerTask(T *t)
     s32 r4 = Sound_HasCommonBank(2);
     u32 h;
     if (r4 != 0) Sound_UnloadCommonBanks(2);
-    h = SndPlayer_LoadPackedArchive(EventAudio_GetSoundEffectArchiveIndex(), data_0211e380, 0x29, 1);
+    h = SndPlayer_LoadPackedArchive(EventAudio_GetSoundEffectArchiveIndex(), gEventAudioTemporaryEffectArchivePathStorage, 0x29, 1);
     goto c1;
 b1:
     t->f0c(1);

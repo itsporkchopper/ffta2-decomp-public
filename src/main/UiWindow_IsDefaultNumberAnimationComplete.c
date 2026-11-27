@@ -3,10 +3,10 @@ typedef struct {
     u8 pad[0xbc];
     s32 fbc;
 } O;
-extern O *data_021316b4[];
+extern O *gResourceLoadBufferLoadingMask[];
 BOOL UiWindow_IsDefaultNumberAnimationComplete(void)
 {
-    O *o = data_021316b4[1];
+    O *o = gResourceLoadBufferLoadingMask[1];
     if (o == 0) {
         return 1;
     }

@@ -11,7 +11,7 @@ extern void EventScript_ResetSceneLocalVariablesAndFlags(void);
 extern s32 SystemData_GetEntryResourceRecord(u32);
 extern s32 func_020cb288(u32);
 extern void EventScript_ResetAndSelectSceneResources(u32, s32, s32);
-extern void func_02093e0c(s32);
+extern void EventScript_SetSavedEventFileIndexThunk(s32);
 extern s32 EventScript_LoadResourcesFromSavedSelection(s32);
 extern s32 EventScript_GetSceneActionMode(void);
 s32 EventScript_ProcessSceneAction(s32 a)
@@ -48,11 +48,11 @@ L1:
         EventScript_ResetSceneLocalVariablesAndFlags();
         r4 = SystemData_GetEntryResourceRecord(r5);
         EventScript_ResetAndSelectSceneResources(r5, r4, func_020cb288(r5));
-        func_02093e0c(0x60);
+        EventScript_SetSavedEventFileIndexThunk(0x60);
         if (EventScript_LoadResourcesFromSavedSelection(1) == 0) return 0;
         EventScript_RunIndexedProgramUntilYield(a);
         if (EventScript_GetQueueCount() != 0) r4 = 1; else r4 = 0;
-        if (EventScript_GetSceneActionMode() == 2) func_02093e0c(0x61);
+        if (EventScript_GetSceneActionMode() == 2) EventScript_SetSavedEventFileIndexThunk(0x61);
     }
 end:
     return r4;

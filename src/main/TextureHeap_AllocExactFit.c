@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u32 pad[2]; u32 f8, fc; } N;
 typedef struct { u32 pad[2]; u32 startAddress, sizeBytes; } R;
-extern N *data_0212f048;
+extern N *gGraphicsHeapRuntimeState;
 extern u8 gHeapEntryPools[];
 extern N *Heap_FindExactFreeRegion(N *, u32);
 extern R *Pool_AllocEntryThunk(void *, u32, u32);
@@ -9,7 +9,7 @@ extern void DList_Append(R *, void *);
 extern void DList_Remove(N *, void *);
 extern void Pool_FreeEntry(void *, N *);
 u32 TextureHeap_AllocExactFit(u32 sizeBytes) {
-    N *heap = data_0212f048;
+    N *heap = gGraphicsHeapRuntimeState;
     N *freeRegion = Heap_FindExactFreeRegion(heap, sizeBytes);
     R *allocatedRegion;
     if (freeRegion != 0) {

@@ -1,6 +1,6 @@
 #include "types.h"
-extern u8 *data_021316b4[];
+extern u8 *gResourceLoadBufferLoadingMask[];
 BOOL UiWindow_IsDefaultNumericWindowPresent(void)
 {
-    return data_021316b4[1] != 0;
+    return gResourceLoadBufferLoadingMask[1] != 0;
 }

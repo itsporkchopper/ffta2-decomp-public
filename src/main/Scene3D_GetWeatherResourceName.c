@@ -6,7 +6,7 @@ typedef struct {
     u8 f44;
 } G;
 extern G *data_021315e4;
-extern const char data_0211dbdc[];
+extern const char gScene3DWeatherResourceNameFormatStorage[];
 extern s32 Scene3D_HasMapEnvironmentContext(void);
 extern void OS_SPrintf(char *buf, const char *fmt, u32 v);
 extern u32 strlen(const char *s);
@@ -28,7 +28,7 @@ BOOL Scene3D_GetWeatherResourceName(char *out, u32 *n)
     if (n == 0) {
         return 0;
     }
-    OS_SPrintf(buf, data_0211dbdc, data_021315e4->f38);
+    OS_SPrintf(buf, gScene3DWeatherResourceNameFormatStorage, data_021315e4->f38);
     len = strlen(buf) + 1;
     if (out != 0) {
         if (*n < len) {

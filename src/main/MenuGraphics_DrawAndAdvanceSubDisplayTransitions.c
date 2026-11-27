@@ -10,7 +10,7 @@ extern u8 data_021301cc[];
 extern P data_02130d78;
 extern P data_02130da0;
 extern D data_0211d2ac;
-extern E28 data_02130c80[];
+extern E28 gMenuGraphicsFirstUnitPreviewState[];
 typedef struct { u8 pad0[0x20]; s32 f20; u8 f24; u8 pad25[0xb]; } E30;
 typedef struct { u8 pad6[6]; s16 h; } Q8;
 extern struct {
@@ -221,7 +221,7 @@ void MenuGraphics_DrawAndAdvanceSubDisplayTransitions(void)
             i = 0;
             goto c6;
         b6:
-            e = &data_02130c80[i];
+            e = &gMenuGraphicsFirstUnitPreviewState[i];
             o = i * 0x28;
             if (*(s32 *)((u8 *)e) == 6) {
                 o += 0x1c;

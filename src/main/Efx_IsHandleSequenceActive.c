@@ -21,7 +21,7 @@ extern void *gEfxCurrentNodeResourceTableSlot;
 extern void *gEfxCurrentElementResourceTableSlot;
 extern void *gEfxCurrentTransformList;
 extern void *gEfxCurrentSequenceSlots;
-extern void *data_02128b80;
+extern void *gEfxCurrentNodeContext;
 extern O *Efx_FindInstance(O *k);
 extern void Efx_CopyInstanceStateToContext(O *o);
 extern u32 EfxSequence_IsTagActive(T *t, u32 b);
@@ -47,7 +47,7 @@ u32 Efx_IsHandleSequenceActive(u32 handle, u32 selector)
     gEfxCurrentResourceGroup = resourceGroup;
     gEfxCurrentTransformList = (u8 *)instance + 0x38;
     gEfxCurrentSequenceSlots = (u8 *)instance + 0x40;
-    data_02128b80 = (u8 *)instance + 0x88;
+    gEfxCurrentNodeContext = (u8 *)instance + 0x88;
     gEfxCurrentInstance = instance;
     Efx_CopyInstanceStateToContext(instance);
     return EfxSequence_IsTagActive(sequenceContext, selector & 0xff);

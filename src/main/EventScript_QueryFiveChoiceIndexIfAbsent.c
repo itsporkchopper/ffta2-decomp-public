@@ -1,6 +1,6 @@
 #include "types.h"
 extern s32 UiWindow_GetFiveChoiceIndexIfAbsent();
-s32 func_02113aa4()
+s32 EventScript_QueryFiveChoiceIndexIfAbsent()
 {
     return UiWindow_GetFiveChoiceIndexIfAbsent();
 }

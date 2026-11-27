@@ -11,7 +11,7 @@ typedef struct {
 } Obj2;
 
 extern struct { u8 pad[5]; u8 n5; } data_0211be7c;
-extern struct { u32 p0; Obj2 *p4; } data_02127cfc;
+extern struct { u32 p0; Obj2 *p4; } gEfxAuxSharedPlaybackHeadAndResource;
 extern void EfxAux_FreePlaybackBuffers(Obj2 *);
 
 void EfxAux_RunSharedPlaybackBufferSuspensionTask(Obj *o)
@@ -23,7 +23,7 @@ b:
 c:
     data_0211be7c.n5--;
     if (data_0211be7c.n5 != 0) goto b;
-    EfxAux_FreePlaybackBuffers(data_02127cfc.p4);
-    data_02127cfc.p4->f40_0 = 1;
+    EfxAux_FreePlaybackBuffers(gEfxAuxSharedPlaybackHeadAndResource.p4);
+    gEfxAuxSharedPlaybackHeadAndResource.p4->f40_0 = 1;
     data_0211be7c.n5 = 0x10;
 }

@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u32 f0; u32 f4; u32 f8; u32 fc; u32 f10; u32 f14; u32 f18; u32 f1c; u32 f20; u8 pad[4]; } Ent;
 typedef struct { u8 pad[0xa]; u16 fa; } Obj;
-extern Ent data_02130c80[];
+extern Ent gMenuGraphicsFirstUnitPreviewState[];
 extern struct { u8 pad[0x76e]; u8 f76e; } data_02130510;
 extern u32 Unit_GetProperty(Obj *, s32);
 extern u32 MenuGraphics_BeginUnitResourceRead(u32, u32 *, u32 *, s32);
@@ -22,7 +22,7 @@ void MenuGraphics_BeginUnitBg2ImageLoad(Obj *a) {
     goto cond;
 body:
     {
-        Ent *e = &data_02130c80[i];
+        Ent *e = &gMenuGraphicsFirstUnitPreviewState[i];
         if (e->f0 != 0) goto next;
         e->f4 = (u32)a;
         e->f0 = 3;

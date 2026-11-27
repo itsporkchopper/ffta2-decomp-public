@@ -19,7 +19,7 @@ typedef struct {
 typedef struct { void *sequences[16]; s32 f40; s32 f44; } H;
 extern G *gEfxCurrentInstance;
 extern H *gEfxCurrentSequenceSlots;
-extern struct { u32 f0; u32 f4; } *data_02128b80;
+extern struct { u32 f0; u32 f4; } *gEfxCurrentNodeContext;
 extern void EfxSequence_ReleaseCommandsExceptSerial(void *, s32);
 extern void EfxSequence_ReleaseCommandBySerial(void *, s32);
 extern s32 _s32_div_f(s32, s32);
@@ -94,6 +94,6 @@ b3:
 c3:
     if (i < 16) goto b3;
     gEfxCurrentSequenceSlots->f40 = gEfxCurrentSequenceSlots->f44 >> 12;
-    if (data_02128b80->f4 != 0) hasWork = 1;
+    if (gEfxCurrentNodeContext->f4 != 0) hasWork = 1;
     return hasWork != 0;
 }

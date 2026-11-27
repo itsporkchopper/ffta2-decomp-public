@@ -54,7 +54,7 @@ extern u8 *gEfxCurrentNodeResourceTableSlot;
 extern u8 *gEfxCurrentElementResourceTableSlot;
 extern u8 *gEfxCurrentTransformList;
 extern u8 *gEfxCurrentSequenceSlots;
-extern u8 *data_02128b80;
+extern u8 *gEfxCurrentNodeContext;
 extern void Efx_CopyInstanceStateToContext(P *);
 extern void EfxTransform_UpdateAll(u32);
 extern void EfxNode_UpdateFilteredTransformElementsFixedStep(void);
@@ -102,7 +102,7 @@ body:
     gEfxCurrentResourceGroup = q;
     gEfxCurrentTransformList = (u8 *)p + 0x38;
     gEfxCurrentSequenceSlots = (u8 *)p + 0x40;
-    data_02128b80 = (u8 *)p + 0x88;
+    gEfxCurrentNodeContext = (u8 *)p + 0x88;
     gEfxCurrentInstance = p;
     Efx_CopyInstanceStateToContext(p);
     switch (p->b1ed) {

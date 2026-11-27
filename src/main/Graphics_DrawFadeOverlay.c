@@ -12,7 +12,7 @@ typedef struct {
     u32 b0 : 1;
 } G;
 
-extern G data_0212eb3c;
+extern G gGraphicsCurrentScreenFadeValues;
 extern void MTX_Identity44_(void *m);
 extern s32 Graphics_AdvancePolygonId(void);
 extern s32 Graphics_GetProjectionMatrixStorage(void);
@@ -27,10 +27,10 @@ void Graphics_DrawFadeOverlay(s32 arg)
     u32 vol;
     s32 t;
 
-    if (data_0212eb3c.b0 != 1) {
+    if (gGraphicsCurrentScreenFadeValues.b0 != 1) {
         return;
     }
-    t = (data_0212eb3c.f0 << 1) >> 12;
+    t = (gGraphicsCurrentScreenFadeValues.f0 << 1) >> 12;
     if (t < 0) {
         t = -t;
     }
@@ -55,7 +55,7 @@ void Graphics_DrawFadeOverlay(s32 arg)
     v[9] = 0x100;
     v[10] = 0;
     v[11] = -0x4650;
-    if (data_0212eb3c.f0 >= 0) {
+    if (gGraphicsCurrentScreenFadeValues.f0 >= 0) {
         c = 0x7fff;
     }
     Graphics_QueueSolidFourVertexPrimitive(&p, m, v, c, Graphics_AdvancePolygonId(), 0, Graphics_GetProjectionMatrixStorage(), arg, 1);

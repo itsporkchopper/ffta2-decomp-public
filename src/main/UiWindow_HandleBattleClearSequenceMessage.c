@@ -30,7 +30,7 @@ typedef struct {
 typedef struct { u32 pad[12]; void *f30; } G1;
 
 extern G1 gUiWindows;
-extern const u8 data_0211e080[];
+extern const u8 gUiWindowBattleClearLoadKeyStorage[];
 
 extern void UiWindow_ResetRequestState(void *o);
 extern void MI_CpuCopy8(void *src, void *dst, s32 n);
@@ -55,7 +55,7 @@ u32 UiWindow_HandleBattleClearSequenceMessage(O *o, Msg *m)
         MI_CpuCopy8(m->f4, &o->fb4, 8);
         o->t.b0 = 1;
         o->t.b1 = 0xff;
-        o->t.f4 = data_0211e080;
+        o->t.f4 = gUiWindowBattleClearLoadKeyStorage;
         {
             u32 v;
             if (o->fb4 == 0) v = 0x31; else v = 0x32;

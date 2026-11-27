@@ -1,8 +1,8 @@
 #include "types.h"
-extern u8 *data_02131b7c;
+extern u8 *gMenuWidgetTimedEntryFlowState;
 extern void UiObj_RequestDestroy(u8 *);
 void MenuWidget_RequestTimedEntryFlowDestroy(void)
 {
-    if (data_02131b7c == 0) return;
-    UiObj_RequestDestroy(data_02131b7c);
+    if (gMenuWidgetTimedEntryFlowState == 0) return;
+    UiObj_RequestDestroy(gMenuWidgetTimedEntryFlowState);
 }

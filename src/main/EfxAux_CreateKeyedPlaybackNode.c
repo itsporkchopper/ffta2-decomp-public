@@ -6,7 +6,7 @@ typedef struct Node {
     u8 f8;
 } Node;
 
-extern struct { Node *p0; u32 p4; } data_02127cfc;
+extern struct { Node *p0; u32 p4; } gEfxAuxSharedPlaybackHeadAndResource;
 extern u8 data_02127cf8[];
 extern void EfxAux_AllocPlaybackBuffers(u32);
 extern Node *Mem_AllocByCategory(u32, u32);
@@ -17,9 +17,9 @@ Node *EfxAux_CreateKeyedPlaybackNode(u8 key)
     Node *n;
     Node *m;
 
-    n = data_02127cfc.p0;
+    n = gEfxAuxSharedPlaybackHeadAndResource.p0;
     if (n == 0) {
-        EfxAux_AllocPlaybackBuffers(data_02127cfc.p4);
+        EfxAux_AllocPlaybackBuffers(gEfxAuxSharedPlaybackHeadAndResource.p4);
     } else {
         goto c;
     b:

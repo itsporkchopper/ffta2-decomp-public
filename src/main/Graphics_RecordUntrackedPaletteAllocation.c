@@ -2,7 +2,7 @@
 #pragma opt_common_subs off
 #pragma opt_loop_invariants off
 
-extern struct { u8 pad[0x2b6]; u8 f2b6; u8 p[5]; s32 f2bc; } data_0212eb3c;
+extern struct { u8 pad[0x2b6]; u8 f2b6; u8 p[5]; s32 f2bc; } gGraphicsCurrentScreenFadeValues;
 extern struct { s32 k; u8 pad[28]; } data_0212eb70[];
 
 #pragma opt_strength_reduction off
@@ -17,6 +17,6 @@ body:
     }
     i++;
 cond:
-    if (i < data_0212eb3c.f2b6) goto body;
-    data_0212eb3c.f2bc = key;
+    if (i < gGraphicsCurrentScreenFadeValues.f2b6) goto body;
+    gGraphicsCurrentScreenFadeValues.f2bc = key;
 }

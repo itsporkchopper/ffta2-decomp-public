@@ -66,7 +66,7 @@ typedef struct {
 } G;
 extern O *gEfxCurrentSequenceContext;
 extern G *gEfxCurrentInstance;
-extern struct { u32 f0; u32 f4; } *data_02128b80;
+extern struct { u32 f0; u32 f4; } *gEfxCurrentNodeContext;
 extern s32 EfxCommand_AdvancePlayback(void *, s32, s32);
 extern s32 EfxNode_RequestTransformKeyRelease(s32, s32);
 extern void EfxTransform_ReleaseByKeyAndContext(s32, s32);
@@ -184,7 +184,7 @@ b3:
     i++;
 c3:
     if (i < 0x18) goto b3;
-    if (data_02128b80->f4 != 0) goto finish;
+    if (gEfxCurrentNodeContext->f4 != 0) goto finish;
     {
         S *descriptor = sequence->descriptor;
         if (descriptor->f8 != 0) {

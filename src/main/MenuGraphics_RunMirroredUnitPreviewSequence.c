@@ -5,7 +5,7 @@ typedef struct { s32 f0; u8 pad[0x24]; } Ent;
 typedef struct { u32 pad : 13; u32 m : 3; u32 rest : 16; u8 p4[0x3c]; u16 w40; u16 p42; u16 w44; u16 p46; u16 w48 : 6; u16 q48 : 10; u16 w4a : 6; u16 q4a : 10; } Dc;
 typedef struct { u16 v : 6; } W6;
 typedef struct { u16 p : 2; } P2;
-extern Ent data_02130c80[];
+extern Ent gMenuGraphicsFirstUnitPreviewState[];
 extern struct { u8 pad[0x76f]; u8 f76f; } data_02130510;
 extern struct { u8 pad[0x10]; u32 f10; } data_02130174;
 extern B *func_020bca7c(void);
@@ -66,8 +66,8 @@ top:
     i = 0;
     goto cf;
 bf:
-    if (data_02130c80[i].f0 == 5) {
-        data_02130c80[i].f0 = 6;
+    if (gMenuGraphicsFirstUnitPreviewState[i].f0 == 5) {
+        gMenuGraphicsFirstUnitPreviewState[i].f0 = 6;
         if (first != 0) {
             SndPlayer_Start(EventAudio_GetLoadedSoundEffectPlayer(), 2);
             first = 0;

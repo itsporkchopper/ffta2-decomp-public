@@ -5,7 +5,7 @@ typedef struct { u32 pad[2]; u32 freeRegions, allocatedRegions; } N;
 extern E gHeaps[];
 extern E gSubBgCharacterHeaps[];
 extern u8 gHeapEntryPools[];
-extern N *data_0212f048[2];
+extern N *gGraphicsHeapRuntimeState[2];
 extern void DList_FreeAllToPool(void *, void *);
 extern void Mem_FreeThunk(void *);
 extern void GraphicsHeap_FreeEntryPools(void);
@@ -28,17 +28,17 @@ b2:
     i++;
 c2:
     if (i < 4) goto b2;
-    if (data_0212f048[0] != 0) {
-        DList_FreeAllToPool(&data_0212f048[0]->freeRegions, gHeapEntryPools);
-        DList_FreeAllToPool(&data_0212f048[0]->allocatedRegions, gHeapEntryPools);
-        Mem_FreeThunk(data_0212f048[0]);
-        data_0212f048[0] = 0;
+    if (gGraphicsHeapRuntimeState[0] != 0) {
+        DList_FreeAllToPool(&gGraphicsHeapRuntimeState[0]->freeRegions, gHeapEntryPools);
+        DList_FreeAllToPool(&gGraphicsHeapRuntimeState[0]->allocatedRegions, gHeapEntryPools);
+        Mem_FreeThunk(gGraphicsHeapRuntimeState[0]);
+        gGraphicsHeapRuntimeState[0] = 0;
     }
-    if (data_0212f048[1] != 0) {
-        DList_FreeAllToPool(&data_0212f048[1]->freeRegions, gHeapEntryPools);
-        DList_FreeAllToPool(&data_0212f048[1]->allocatedRegions, gHeapEntryPools);
-        Mem_FreeThunk(data_0212f048[1]);
-        data_0212f048[1] = 0;
+    if (gGraphicsHeapRuntimeState[1] != 0) {
+        DList_FreeAllToPool(&gGraphicsHeapRuntimeState[1]->freeRegions, gHeapEntryPools);
+        DList_FreeAllToPool(&gGraphicsHeapRuntimeState[1]->allocatedRegions, gHeapEntryPools);
+        Mem_FreeThunk(gGraphicsHeapRuntimeState[1]);
+        gGraphicsHeapRuntimeState[1] = 0;
     }
     GraphicsHeap_FreeEntryPools();
 }

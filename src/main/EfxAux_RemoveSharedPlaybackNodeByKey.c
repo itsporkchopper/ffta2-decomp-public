@@ -7,7 +7,7 @@ typedef struct Node {
     u16 fc;
 } Node;
 
-extern struct { u32 p0; u32 p4; Node *p8; u32 pc; } data_02127cfc;
+extern struct { u32 p0; u32 p4; Node *p8; u32 pc; } gEfxAuxSharedPlaybackHeadAndResource;
 extern u8 data_02127d04[];
 extern void DList_Remove(Node *, u8 *);
 extern void Mem_FreeAny(Node *);
@@ -18,7 +18,7 @@ void EfxAux_RemoveSharedPlaybackNodeByKey(u32 key)
     Node *n;
     Node *nx;
 
-    n = data_02127cfc.p8;
+    n = gEfxAuxSharedPlaybackHeadAndResource.p8;
     goto c;
 b:
     nx = n->next;
@@ -31,6 +31,6 @@ b:
 c:
     if (n != 0) goto b;
 e:
-    if (data_02127cfc.p8 != 0) return;
+    if (gEfxAuxSharedPlaybackHeadAndResource.p8 != 0) return;
     EfxAux_ReleaseTilePlaybackListAndBuffers();
 }

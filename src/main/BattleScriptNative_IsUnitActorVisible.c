@@ -3,14 +3,14 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern u8 *Battle_GetContext(void);
 extern void *UnitActor_FindByUnit(void *, s32);
 typedef struct { u8 pad[0x208]; u32 result; } S;
-extern const char data_0211dc38[];
+extern const char gBattleScriptNativeIsUnitActorVisibleArgumentFormat[];
 extern u32 UnitActor_IsVisible(void *);
 s32 BattleScriptNative_IsUnitActorVisible(S *vm)
 {
     s32 unit;
     void *actor;
     u32 visible;
-    ScriptVm_ReadArguments(vm, data_0211dc38, &unit);
+    ScriptVm_ReadArguments(vm, gBattleScriptNativeIsUnitActorVisibleArgumentFormat, &unit);
     actor = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, unit);
     if (actor == 0) visible = 0; else visible = UnitActor_IsVisible(actor);
     vm->result = visible;

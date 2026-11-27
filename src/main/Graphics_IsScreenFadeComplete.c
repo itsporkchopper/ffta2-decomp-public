@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern struct { u8 pad[0x10]; s32 f10; s32 f14; } data_0212eb3c;
+extern struct { u8 pad[0x10]; s32 f10; s32 f14; } gGraphicsCurrentScreenFadeValues;
 extern s32 data_0212eb4c[];
 
 s32 Graphics_IsScreenFadeComplete(s32 a)
@@ -10,7 +10,7 @@ s32 Graphics_IsScreenFadeComplete(s32 a)
     case 2:
         return data_0212eb4c[a - 1] == 0;
     case 3:
-        return data_0212eb3c.f10 == 0 && data_0212eb3c.f14 == 0;
+        return gGraphicsCurrentScreenFadeValues.f10 == 0 && gGraphicsCurrentScreenFadeValues.f14 == 0;
     default:
         return 1;
     }

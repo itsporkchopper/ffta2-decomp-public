@@ -20,7 +20,7 @@ extern void UiObj_RequestDestroy(void *);
 extern void ResourceLoad_RequestDestroy(void *);
 extern s32 Stub_ReturnZero(void *, s32);
 extern u32 data_0211b12c[2];
-extern u8 data_0211e1e8[];
+extern u8 gUiWindowNumericLayoutKeyStorage[];
 extern u32 gUiWindowNumericVariantElementIds[];
 extern u16 gUiWindowNumericTransitionPreset[8];
 
@@ -57,7 +57,7 @@ s32 UiWindow_HandleNumericWindowMessage(O *o, u32 *m) {
         s32 k, i;
         s16 a, b, c, d;
         B bb;
-        r = ResourceLoad_GetFilePayloadByKey(o->fc8, data_0211e1e8);
+        r = ResourceLoad_GetFilePayloadByKey(o->fc8, gUiWindowNumericLayoutKeyStorage);
         if (o == 0) p = 0;
         else p = UiElements_BuildFromLayout((u8 *)o + 0x24, r, 6, o);
         switch (o->f7c) {

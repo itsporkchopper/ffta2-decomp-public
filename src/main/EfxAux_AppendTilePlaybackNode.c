@@ -10,7 +10,7 @@ typedef struct {
     s32 f18;
 } Node;
 
-extern struct { u32 p0; u32 p4; Node *p8; u32 pc; } data_02127cfc;
+extern struct { u32 p0; u32 p4; Node *p8; u32 pc; } gEfxAuxSharedPlaybackHeadAndResource;
 extern u8 data_02127d04[];
 extern void EfxAux_AllocPlaybackBuffers(u32);
 extern Node *Mem_AllocByCategory(u32, u32);
@@ -25,7 +25,7 @@ s32 EfxAux_AppendTilePlaybackNode(u32 a, u32 b, u32 c)
     Node *n;
     s16 x, y, z;
 
-    if (data_02127cfc.p8 == 0) EfxAux_AllocPlaybackBuffers(data_02127cfc.pc);
+    if (gEfxAuxSharedPlaybackHeadAndResource.p8 == 0) EfxAux_AllocPlaybackBuffers(gEfxAuxSharedPlaybackHeadAndResource.pc);
     n = Mem_AllocByCategory(0x1c, 2);
     n->f8 = a;
     n->fc = (c | (b << 8)) + 1;

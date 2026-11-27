@@ -5,7 +5,7 @@ typedef struct L {
     u8 pad3[0x10b - 0xf8]; s8 contextIndex;
 } L;
 typedef struct G { L *f0; L *head; L *tail; } G;
-extern G *data_02128b80;
+extern G *gEfxCurrentNodeContext;
 extern void EfxNode_ReleaseElements(L *l);
 extern void Mem_FreeAny(void *p);
 extern u32 EfxNode_RemoveTransformKeyReference(s32 id, s32 b);
@@ -13,7 +13,7 @@ extern void EfxTransform_ReleaseByKeyAndContext(s32 id, s32 b);
 
 void EfxNode_Release(L *node)
 {
-    G *context = data_02128b80;
+    G *context = gEfxCurrentNodeContext;
     L *previousNode = node->prev;
     L *nextNode;
     if (previousNode != 0) previousNode->next = node->next;

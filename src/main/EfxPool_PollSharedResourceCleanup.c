@@ -6,7 +6,7 @@ extern struct {
     u32 w8;
     u32 wc;
     u32 w10;
-} data_02128014;
+} gEfxPoolSharedMagicResourceHandle;
 extern struct {
     u8 pad[0x290];
     u8 b290;
@@ -16,10 +16,10 @@ extern s32 EfxAudio_IsArchiveReleaseFinished(void);
 
 BOOL EfxPool_PollSharedResourceCleanup(void)
 {
-    if (data_02128014.w10 == 0) {
+    if (gEfxPoolSharedMagicResourceHandle.w10 == 0) {
         return 1;
     }
-    data_02128014.w10 = 0;
+    gEfxPoolSharedMagicResourceHandle.w10 = 0;
     EfxPool_RequestSharedResourceCleanup();
     if (data_02128068.b290 != 0) {
         return 0;
@@ -27,6 +27,6 @@ BOOL EfxPool_PollSharedResourceCleanup(void)
     if (EfxAudio_IsArchiveReleaseFinished() == 0) {
         return 0;
     }
-    data_02128014.w10 = 0;
+    gEfxPoolSharedMagicResourceHandle.w10 = 0;
     return 1;
 }

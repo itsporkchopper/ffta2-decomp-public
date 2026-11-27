@@ -46,7 +46,7 @@ typedef struct Nd {
     struct Nd *next;
 } Nd;
 
-extern G data_0212eb3c;
+extern G gGraphicsCurrentScreenFadeValues;
 typedef s8 FadeByte;
 extern FadeByte data_0212ee18[];
 extern T data_0212eb58[];
@@ -68,9 +68,9 @@ extern s32 Scene3D_HasWeatherResource(void);
     vg = (u8)((p & 0x3e0) >> 5); \
     vr = p & 0x1f; \
     Color_ConvertLumaChromaToBgr555(Color_CalculateLumaFx32(vr, vg, vb), -11563, 0x1bbb, &cr, &cg, &cb); \
-    (t)->r[j] = (((cr - vr) << 12) * data_0212eb3c.sc / data_0212ed3c.hb4) / 100; \
-    (t)->g[j] = (((cg - vg) << 12) * data_0212eb3c.sc / data_0212ed3c.hb4) / 100; \
-    (t)->b[j] = (((cb - vb) << 12) * data_0212eb3c.sc / data_0212ed3c.hb4) / 100; \
+    (t)->r[j] = (((cr - vr) << 12) * gGraphicsCurrentScreenFadeValues.sc / data_0212ed3c.hb4) / 100; \
+    (t)->g[j] = (((cg - vg) << 12) * gGraphicsCurrentScreenFadeValues.sc / data_0212ed3c.hb4) / 100; \
+    (t)->b[j] = (((cb - vb) << 12) * gGraphicsCurrentScreenFadeValues.sc / data_0212ed3c.hb4) / 100; \
 }
 /* Each channel's extract (xr, xg, xb) and delta (dr, dg, db) is read once, so
  * expression propagation folds both into the sum, delta first. Summing into the
@@ -83,9 +83,9 @@ extern s32 Scene3D_HasWeatherResource(void);
     xr = p & 0x1f; \
     xg = (p & 0x3e0) >> 5; \
     xb = (p & 0x7c00) >> 10; \
-    dr = (data_0212eb3c.cnt * (t)->r[jj]) >> 12; \
-    dg = (data_0212eb3c.cnt * (t)->g[jj]) >> 12; \
-    db = (data_0212eb3c.cnt * (t)->b[jj]) >> 12; \
+    dr = (gGraphicsCurrentScreenFadeValues.cnt * (t)->r[jj]) >> 12; \
+    dg = (gGraphicsCurrentScreenFadeValues.cnt * (t)->g[jj]) >> 12; \
+    db = (gGraphicsCurrentScreenFadeValues.cnt * (t)->b[jj]) >> 12; \
     r8 = dr + xr; \
     g8 = dg + xg; \
     b8 = db + xb; \
@@ -119,33 +119,33 @@ void Graphics_UpdateFadesAndPaletteTransforms(void)
     i = 0;
     goto c0;
 b0:
-    if (data_0212eb3c.step[i] != 0) {
-        data_0212eb3c.cur[i] = data_0212eb3c.cur[i] + data_0212eb3c.step[i];
-        if ((data_0212eb3c.step[i] > 0 && data_0212eb3c.cur[i] >= data_0212eb3c.tgt[i])
-            || (data_0212eb3c.step[i] < 0 && data_0212eb3c.cur[i] <= data_0212eb3c.tgt[i])) {
-            data_0212eb3c.cur[i] = data_0212eb3c.tgt[i];
-            data_0212eb3c.step[i] = 0;
+    if (gGraphicsCurrentScreenFadeValues.step[i] != 0) {
+        gGraphicsCurrentScreenFadeValues.cur[i] = gGraphicsCurrentScreenFadeValues.cur[i] + gGraphicsCurrentScreenFadeValues.step[i];
+        if ((gGraphicsCurrentScreenFadeValues.step[i] > 0 && gGraphicsCurrentScreenFadeValues.cur[i] >= gGraphicsCurrentScreenFadeValues.tgt[i])
+            || (gGraphicsCurrentScreenFadeValues.step[i] < 0 && gGraphicsCurrentScreenFadeValues.cur[i] <= gGraphicsCurrentScreenFadeValues.tgt[i])) {
+            gGraphicsCurrentScreenFadeValues.cur[i] = gGraphicsCurrentScreenFadeValues.tgt[i];
+            gGraphicsCurrentScreenFadeValues.step[i] = 0;
         }
     }
-    if (data_0212ee18[i] != (data_0212eb3c.cur[i] >> 12)) {
-        data_0212ee18[i] = data_0212eb3c.cur[i] >> 12;
-        if (i == 0 && data_0212eb3c.f2d0 == 0) {
-            data_0212eb3c.f2c0 = 1;
-            data_0212eb3c.f2c4 = data_0212ee18[0];
+    if (data_0212ee18[i] != (gGraphicsCurrentScreenFadeValues.cur[i] >> 12)) {
+        data_0212ee18[i] = gGraphicsCurrentScreenFadeValues.cur[i] >> 12;
+        if (i == 0 && gGraphicsCurrentScreenFadeValues.f2d0 == 0) {
+            gGraphicsCurrentScreenFadeValues.f2c0 = 1;
+            gGraphicsCurrentScreenFadeValues.f2c4 = data_0212ee18[0];
         } else if (i == 1) {
-            data_0212eb3c.f2c8 = 1;
-            data_0212eb3c.f2cc = data_0212ee18[1];
+            gGraphicsCurrentScreenFadeValues.f2c8 = 1;
+            gGraphicsCurrentScreenFadeValues.f2cc = data_0212ee18[1];
         }
     }
     i++;
 c0:
     if (i < 2) goto b0;
 
-    if (data_0212eb3c.cnt >= data_0212ed3c.hb4) {
+    if (gGraphicsCurrentScreenFadeValues.cnt >= data_0212ed3c.hb4) {
         return;
     }
     node = *(Nd **)(Battle_GetContext() + 0xc358);
-    *(volatile u32 *)&data_0212eb3c.cnt = data_0212eb3c.cnt + 1;
+    *(volatile u32 *)&gGraphicsCurrentScreenFadeValues.cnt = gGraphicsCurrentScreenFadeValues.cnt + 1;
     if (node == 0) goto done1;
     i = 0;
     goto c1;
@@ -176,7 +176,7 @@ skip1:
     node = node->next;
     i++;
 c1:
-    if (i < data_0212eb3c.n) goto b1;
+    if (i < gGraphicsCurrentScreenFadeValues.n) goto b1;
 done1:
     k = 0;
     goto cd5;

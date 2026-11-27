@@ -1,5 +1,5 @@
 #include "types.h"
-extern u32 data_021316b4[];
+extern u32 gResourceLoadBufferLoadingMask[];
 void UiWindow_RegisterNumericWindow(s32 a, u32 b) {
-    if (a == 3) data_021316b4[2] = b; else data_021316b4[1] = b;
+    if (a == 3) gResourceLoadBufferLoadingMask[2] = b; else gResourceLoadBufferLoadingMask[1] = b;
 }

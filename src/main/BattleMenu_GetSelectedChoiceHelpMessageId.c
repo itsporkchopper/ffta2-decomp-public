@@ -17,7 +17,7 @@ typedef struct {
     u32 b30 : 2;
 } S;
 
-extern u16 data_02131104;
+extern u16 gBattleMenuRetainedChoiceState;
 extern s32 Obj_GetSelectedItemById(u32 h);
 extern u32 Unit_GetProperty(u32 a, u32 b);
 
@@ -62,7 +62,7 @@ u16 BattleMenu_GetSelectedChoiceHelpMessageId(S *s)
     case 8:
     case 9:
     case 11:
-        return data_02131104 + 0x7918;
+        return gBattleMenuRetainedChoiceState + 0x7918;
     }
     return 0xffff;
 }

@@ -1,7 +1,7 @@
 #include "types.h"
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern u8 *Battle_GetContext(void);
-extern const char data_0211ddd0[];
+extern const char gBattleScriptNativeWaitUnitActorAnimationArgumentFormat[];
 extern void UnitActor_QueueAnimationWaitByUnit(s32);
 extern s32 UnitActor_IsQueueEmptyByUnit(void *, s32);
 typedef struct { struct { u8 pad[0xc]; void (*f)(s32); } *vt; } W;
@@ -10,7 +10,7 @@ s32 BattleScriptNative_WaitUnitActorAnimation(S *s)
 {
     s32 a;
     W *w = s->f2d0;
-    ScriptVm_ReadArguments(s, data_0211ddd0, &a);
+    ScriptVm_ReadArguments(s, gBattleScriptNativeWaitUnitActorAnimationArgumentFormat, &a);
     UnitActor_QueueAnimationWaitByUnit(a);
     goto cond;
 body:

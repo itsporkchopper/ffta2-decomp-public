@@ -46,10 +46,10 @@ typedef struct T {
 } T;
 
 extern void *data_021316e0;
-extern char data_0211e26c[];
-extern char data_0211e288[];
-extern char data_0211e298[];
-extern char data_0211e2a8[];
+extern char gMenuGraphicsKeyedVisualArchivePathStorage[];
+extern char gMenuGraphicsKeyedVisualPaletteTextureKeyStorage[];
+extern char gMenuGraphicsKeyedVisualDrawTextureKeyStorage[];
+extern char gMenuGraphicsPairedKeyVisualDrawTextureKeyStorage[];
 extern char data_021316e8[];
 
 extern u32 FileEntry_OpenPacked(void *, void *, s32, s32);
@@ -109,7 +109,7 @@ void MenuGraphics_RunKeyedVisualTask(A *a)
     void *pp;
 
     void *g = data_021316e0;
-    char *nm = data_0211e26c;
+    char *nm = gMenuGraphicsKeyedVisualArchivePathStorage;
     switch (a->f8->f10) {
     case 0:
         hs[0] = FileEntry_OpenPacked(g, nm, 0, 1);
@@ -188,7 +188,7 @@ c3:
     if (i < 3) goto b3;
     a->f8->b8_1 = 1;
     if (Graphics_HasScenePaletteTransform() != 0 && a->f8->b8_0 == 0) {
-        P *pe = UiTexture_FindByName(data_0211e288);
+        P *pe = UiTexture_FindByName(gMenuGraphicsKeyedVisualPaletteTextureKeyStorage);
         pal = UiTexture_GetPaletteAddress(pe, 0);
         n = *(u16 *)((u8 *)pe + 0x12);
         buf = Mem_AllocSigned(5, n);
@@ -227,8 +227,8 @@ bl:
             u32 w38;
             T *t;
             u32 v;
-            if (a->f8->b8_0 == 0) t = UiTexture_FindByName(data_0211e298);
-            else t = UiTexture_FindByName(data_0211e2a8);
+            if (a->f8->b8_0 == 0) t = UiTexture_FindByName(gMenuGraphicsKeyedVisualDrawTextureKeyStorage);
+            else t = UiTexture_FindByName(gMenuGraphicsPairedKeyVisualDrawTextureKeyStorage);
             b10 = t->b10;
             b6 = t->b6;
             b11 = t->b11;

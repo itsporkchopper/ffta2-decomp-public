@@ -44,7 +44,7 @@ extern struct {
     u32 w14;
     u8 b18;
     u8 b19;
-} data_02128014[];
+} gEfxPoolSharedMagicResourceHandle[];
 extern struct {
     u8 pad[0x80];
     u32 w80;
@@ -95,15 +95,15 @@ c0:
         if (i < 4) goto b0;
         return 0;
     }
-    if (data_02128014[0].w14 == 0) {
+    if (gEfxPoolSharedMagicResourceHandle[0].w14 == 0) {
         return 0;
     }
     if (gEfxPoolResourceHeapOverrideIds.w80 != 0) {
-        if (Efx_GetHandleStatus(data_02128014[0].w14) != 2) {
+        if (Efx_GetHandleStatus(gEfxPoolSharedMagicResourceHandle[0].w14) != 2) {
             return 0;
         }
     }
-    data_02128014[0].b18 = m->b2;
+    gEfxPoolSharedMagicResourceHandle[0].b18 = m->b2;
     if (m->b0 == 1) {
         i = 0;
         goto c2;
@@ -114,7 +114,7 @@ c2:
         if (i < m->b5) goto b2;
         switch (gEfxPoolResourceHeapOverrideIds.w80) {
         case 0:
-            data_02128014[0].w14 = EfxCommon_CreateInstance(m->b1, buf, m->b5, data_02128014[0].w14);
+            gEfxPoolSharedMagicResourceHandle[0].w14 = EfxCommon_CreateInstance(m->b1, buf, m->b5, gEfxPoolSharedMagicResourceHandle[0].w14);
             return 1;
         case 1:
         case 3:
@@ -122,15 +122,15 @@ c2:
             q2.b0 = m->b1;
             q2.w4 = (u32)buf;
             q2.w8 = m->b5;
-            q2.h = data_02128014[0].w14;
+            q2.h = gEfxPoolSharedMagicResourceHandle[0].w14;
             EfxPool_CreateInstance(&q2);
             return 1;
         }
     } else if (m->b0 == 2) {
         switch (gEfxPoolResourceHeapOverrideIds.w80) {
         case 0:
-            data_02128014[0].w14 = EfxCommon_CreateInstance(m->b1, 0, 0, data_02128014[0].w14);
-            EfxCommon_SetSequenceArguments(data_02128014[0].w14, m->b5, m->data[0]);
+            gEfxPoolSharedMagicResourceHandle[0].w14 = EfxCommon_CreateInstance(m->b1, 0, 0, gEfxPoolSharedMagicResourceHandle[0].w14);
+            EfxCommon_SetSequenceArguments(gEfxPoolSharedMagicResourceHandle[0].w14, m->b5, m->data[0]);
             return 1;
         case 1:
         case 3:
@@ -138,7 +138,7 @@ c2:
             q1.b0 = m->b1;
             q1.b20 = m->b5;
             q1.b21 = m->data[0];
-            q1.h = data_02128014[0].w14;
+            q1.h = gEfxPoolSharedMagicResourceHandle[0].w14;
             EfxPool_CreateInstance(&q1);
             return 1;
         }

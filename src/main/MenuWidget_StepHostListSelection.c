@@ -10,7 +10,7 @@ typedef struct {
     u8 pad88[0x4c];
     void *fd4;
 } O;
-extern struct { u32 pad; u8 *p; } data_02131b7c;
+extern struct { u32 pad; u8 *p; } gMenuWidgetTimedEntryFlowState;
 extern u32 Pad_GetPressed(void);
 extern u32 Pad_GetRepeat(void);
 extern s32 MenuWidget_GetListPresetVisibleRowCount(s32);
@@ -27,8 +27,8 @@ s32 MenuWidget_StepHostListSelection(O *o)
     a = Pad_GetPressed();
     b = Pad_GetRepeat();
     if (!o->f84_3) return -1;
-    r = &((R *)(data_02131b7c.p + 0x410))[data_02131b7c.p[0xd]];
-    cnt = MenuWidget_GetListPresetVisibleRowCount(data_02131b7c.p[1]);
+    r = &((R *)(gMenuWidgetTimedEntryFlowState.p + 0x410))[gMenuWidgetTimedEntryFlowState.p[0xd]];
+    cnt = MenuWidget_GetListPresetVisibleRowCount(gMenuWidgetTimedEntryFlowState.p[1]);
     MenuWidget_MapTouchHitToPadInput(o->fd4, &a, &b, 0x100);
     if (b & 0x200) {
         if (r->h6 == 0) {
@@ -58,7 +58,7 @@ s32 MenuWidget_StepHostListSelection(O *o)
         return -1;
     }
     idx = r->h6;
-    t = data_02131b7c.p[1];
+    t = gMenuWidgetTimedEntryFlowState.p[1];
     switch (t) {
     case 0:
     case 4:

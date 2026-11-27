@@ -14,7 +14,7 @@ typedef struct {
     u8 pad22[0x30 - 0x22];
 } Req;
 
-extern u32 data_02128014;
+extern u32 gEfxPoolSharedMagicResourceHandle;
 extern u32 data_02128018;
 extern void MI_CpuFill8(void *, u32, u32);
 extern void EfxPool_CreateInstance(Req *);
@@ -24,7 +24,7 @@ void EfxPool_CreateTileInstanceFromSharedHandle(u8 a, u8 b, u32 c, u32 d)
     Req q;
 
     MI_CpuFill8(&q, 0, 0x30);
-    q.wc = data_02128014;
+    q.wc = gEfxPoolSharedMagicResourceHandle;
     q.b20 = a;
     q.b21 = b;
     q.w10 = c;

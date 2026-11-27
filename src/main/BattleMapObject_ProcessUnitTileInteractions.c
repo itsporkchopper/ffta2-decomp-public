@@ -46,7 +46,7 @@ extern void UnitActor_QueueStateAnimationByUnit(u8 *, u32, u32);
 extern s32 UnitActor_AreAllQueuesEmpty(u8 *);
 extern void UnitActor_RequestStatusIconSelectionRebuild(void);
 extern void UnitActor_RequestStatusIconFadeIn(void);
-extern void *data_0211e610;
+extern void *gBattleMapObjectTileInteractionQueryArgumentFormat;
 extern void *data_0211e618;
 extern void *data_0211e624;
 static inline s32 z6(u32 p) { return Unit_GetProperty(p, 6) == 0; }
@@ -133,7 +133,7 @@ qb:
     f38 = f38 | func_020634ec(h);
     w[cnt].b14 = f38;
     w[cnt].s10 = func_02062464(h);
-    x = BattleCalc_CallFunction(SYS, 4, 0x4001, &data_0211e610, h, BattleMapObject_GetTileData(q), 0);
+    x = BattleCalc_CallFunction(SYS, 4, 0x4001, &gBattleMapObjectTileInteractionQueryArgumentFormat, h, BattleMapObject_GetTileData(q), 0);
     y = BattleCalc_CallFunction(SYS, 0, 0x4001, &data_0211e618, h, BattleMapObject_GetTileData(q), x, 0);
     MI_CpuCopy8(Battle_GetContext() + 0x4c0 + 0xc000, w[cnt].f18, 0xc);
     MI_CpuCopy8(Battle_GetContext() + 0xb4 + 0xc400, w[cnt].f24, 0xc);

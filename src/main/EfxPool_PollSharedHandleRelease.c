@@ -1,16 +1,16 @@
 #include "types.h"
 
-extern u32 data_02128014;
+extern u32 gEfxPoolSharedMagicResourceHandle;
 extern s32 Efx_GetHandleStatus(u32);
 
 BOOL EfxPool_PollSharedHandleRelease(void)
 {
-    if (data_02128014 == 0) {
+    if (gEfxPoolSharedMagicResourceHandle == 0) {
         return 1;
     }
-    if (Efx_GetHandleStatus(data_02128014) != 5) {
+    if (Efx_GetHandleStatus(gEfxPoolSharedMagicResourceHandle) != 5) {
         return 0;
     }
-    data_02128014 = 0;
+    gEfxPoolSharedMagicResourceHandle = 0;
     return 1;
 }

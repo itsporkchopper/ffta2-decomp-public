@@ -1,5 +1,5 @@
 #include "types.h"
-extern struct { u32 pad[1]; u32 f4; } data_02131104;
+extern struct { u32 pad[1]; u32 f4; } gBattleMenuRetainedChoiceState;
 extern u32 Msg_GetString(u32 a, s32 b, s32 c);
 extern u32 Unit_GetProperty(u32 a, s32 b);
 extern u8 *func_020bd270(void);
@@ -77,7 +77,7 @@ body:
 cond:
     if (j < 4) goto body;
     a->f0 = 2;
-    a->f34 = Msg_GetString((u16)(data_02131104.f4 + 0x3b8 + 0x800), 0, 0);
+    a->f34 = Msg_GetString((u16)(gBattleMenuRetainedChoiceState.f4 + 0x3b8 + 0x800), 0, 0);
     a->f20 = 0;
     a->f1a = i > 5 ? 5 : i;
     MI_CpuFill8(&buf, 0, 0x10);

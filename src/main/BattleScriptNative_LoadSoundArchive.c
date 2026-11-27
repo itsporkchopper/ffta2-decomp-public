@@ -1,6 +1,6 @@
 #include "types.h"
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
-extern const char data_0211de28[];
+extern const char gBattleScriptNativeLoadSoundArchiveArgumentFormat[];
 extern s32 SndPlayer_LoadArchiveAuto(s32);
 extern s32 SndPlayer_FinishArchiveLoad(s32);
 typedef struct V { u8 pad[0xc]; void (*f)(s32); } V;
@@ -8,7 +8,7 @@ s32 BattleScriptNative_LoadSoundArchive(u8 *s)
 {
     V **t = *(V ***)(s + 0x2d0);
     s32 a, r;
-    ScriptVm_ReadArguments(s, data_0211de28, &a);
+    ScriptVm_ReadArguments(s, gBattleScriptNativeLoadSoundArchiveArgumentFormat, &a);
     r = SndPlayer_LoadArchiveAuto(a);
     goto c;
 b:

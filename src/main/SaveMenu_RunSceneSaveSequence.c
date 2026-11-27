@@ -9,7 +9,7 @@ extern s32 Obj_RunMessageChoicePrompt(T *t, u32 a);
 extern s32 func_0210cf04(void);
 extern s32 FileEntry_AreAllDone(void);
 extern s32 func_0206f084(void);
-extern void func_02093e0c(u32 a);
+extern void EventScript_SetSavedEventFileIndexThunk(u32 a);
 extern u32 *func_020bca7c(void);
 extern u8 *Battle_GetContext(void);
 extern void SaveData_UpdateSavedBattleSlotIndexForUnit(u32 a);
@@ -48,7 +48,7 @@ s32 SaveMenu_RunSceneSaveSequence(T *t)
         if (FileEntry_AreAllDone() != 0 && func_0206f084() != 0) break;
         t->f0c(1);
     }
-    func_02093e0c(0x28);
+    EventScript_SetSavedEventFileIndexThunk(0x28);
     p = func_020bca7c();
     *p |= 0x200;
     SaveData_UpdateSavedBattleSlotIndexForUnit(*(u32 *)(Battle_GetContext() + 0xc918));
@@ -75,11 +75,11 @@ s32 SaveMenu_RunSceneSaveSequence(T *t)
     *p &= ~0x200;
     if (r == 0) {
         EventScript_ReleaseResourcesAndResetSelection(0);
-        func_02093e0c(0x28);
+        EventScript_SetSavedEventFileIndexThunk(0x28);
         EventScript_LoadResourcesFromSavedSelection(0);
         EventScript_Enqueue(2);
     } else {
-        func_02093e0c(r4);
+        EventScript_SetSavedEventFileIndexThunk(r4);
         t->f0c(1);
         EventAudio_PlayStream(SaveData_GetSceneLoadParameters()->f0f, 0x64);
     }

@@ -16,7 +16,7 @@ typedef struct {
     u8 f90[8];
 } S;
 
-extern const char data_0211dba4[];
+extern const char gScene3DWeatherTextureNameFormatStorage[];
 extern s32 Map_PollPendingFileLoadsComplete(void);
 extern void OS_SPrintf(u8 *, const char *, u32);
 extern void *UiTexture_CreateFromTextureData(void *, u8 *, s32);
@@ -32,7 +32,7 @@ u32 Scene3D_PollWeatherAndBackdropLoads(S *s)
 
     if (s->fl.f0) {
         if (Map_PollPendingFileLoadsComplete() != 0) {
-            OS_SPrintf(buf, data_0211dba4, s->f38);
+            OS_SPrintf(buf, gScene3DWeatherTextureNameFormatStorage, s->f38);
             s->p70 = UiTexture_CreateFromTextureData(s->p6c, buf, 4);
             s->fl.f0 = 0;
             s->fl.f1 = 1;

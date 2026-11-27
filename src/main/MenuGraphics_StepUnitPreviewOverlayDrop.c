@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { s32 f0; u8 pad[0x1c]; s32 f20; u8 pad2[4]; } Ent;
-extern Ent data_02130c80[];
+extern Ent gMenuGraphicsFirstUnitPreviewState[];
 #pragma opt_strength_reduction off
 s32 MenuGraphics_StepUnitPreviewOverlayDrop(void) {
     s32 r = 1;
@@ -9,7 +9,7 @@ s32 MenuGraphics_StepUnitPreviewOverlayDrop(void) {
     goto cond;
 body:
     {
-        Ent *e = &data_02130c80[i];
+        Ent *e = &gMenuGraphicsFirstUnitPreviewState[i];
         if (e->f0 == 6) {
             e->f20 += 0x3000;
             if (e->f20 < 0x4a000) {

@@ -67,7 +67,7 @@ extern void UiWindow_CreateSharedWindows(s32);
 extern s32 func_02098e98(void);
 extern u32 EventScript_GetEffectSignaledUnit(void);
 extern s32 Wireless_GetOverlayResult(void);
-extern void func_02091a7c(void);
+extern void EventScript_SetWirelessOverlayResult(void);
 extern s32 FileEntry_AreAllDone(void);
 extern void FileEntry_SetReadChunkSize(u32);
 
@@ -307,7 +307,7 @@ void EventScript_UpdateTask(A *a)
         return;
     case 43:
         if (Wireless_GetOverlayResult() == 0) return;
-        func_02091a7c();
+        EventScript_SetWirelessOverlayResult();
         t->fd = 1;
         return;
     case 44:

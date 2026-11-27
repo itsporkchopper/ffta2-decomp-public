@@ -1,6 +1,6 @@
 #include "types.h"
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
-extern const char data_0211de7c[];
+extern const char gBattleScriptNativeCreatePooledEfxForUnitArgumentFormat[];
 extern s32 Efx_RequestUnitTransitionResource(void);
 extern s32 func_020248a0(void);
 extern void Efx_WaitForHandleReadyOrAbsent(s32, s32);
@@ -12,7 +12,7 @@ s32 BattleScriptNative_CreatePooledEfxForUnit(S *s)
     s32 *t = s->f2d0;
     s32 a, b;
     u8 v;
-    ScriptVm_ReadArguments(s, data_0211de7c, &a, &b);
+    ScriptVm_ReadArguments(s, gBattleScriptNativeCreatePooledEfxForUnitArgumentFormat, &a, &b);
     if (a == 0) s->f208 = Efx_RequestUnitTransitionResource(); else s->f208 = func_020248a0();
     Efx_WaitForHandleReadyOrAbsent(s->f208, *t);
     v = Unit_GetProperty(b, 2);

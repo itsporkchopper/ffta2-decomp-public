@@ -8,7 +8,7 @@ typedef struct {
     u8 pad88[0x40];
     void *fc8;
 } O;
-extern struct { u32 pad; T *p; } data_02131b7c;
+extern struct { u32 pad; T *p; } gMenuWidgetTimedEntryFlowState;
 extern s32 MenuWidget_AdvanceTimedMessageHostPage(void *);
 extern void MenuWidget_StartEntryGroupDayCountdownThunk(u32, u32);
 extern void func_020f5624(u32);
@@ -21,7 +21,7 @@ s32 MenuWidget_AdvanceTimedMessageAndApplyActions(O *o)
     u32 r = 0;
     T *p;
     if (MenuWidget_AdvanceTimedMessageHostPage(o->fc8) == 0) return r;
-    p = data_02131b7c.p;
+    p = gMenuWidgetTimedEntryFlowState.p;
     switch (p->b3) {
     case 3:
         if (o->b80 == 0) MenuWidget_StartEntryGroupDayCountdownThunk(p->h4, r);
@@ -33,7 +33,7 @@ s32 MenuWidget_AdvanceTimedMessageAndApplyActions(O *o)
         break;
     }
     if (flag()) {
-        if (data_02131b7c.p->b0 == 1) {
+        if (gMenuWidgetTimedEntryFlowState.p->b0 == 1) {
             if (func_ov007_0213e6b4() == 0) {
                 o->f84 |= 4;
                 r = 1;

@@ -2,12 +2,12 @@
 
 typedef struct L { struct L *prev; struct L *next; } L;
 typedef struct G { L *f0; L *head; L *tail; } G;
-extern G *data_02128b80;
+extern G *gEfxCurrentNodeContext;
 extern void EfxNode_Release(L *l);
 
 void EfxNode_ReleaseAll(void)
 {
-    L *node = data_02128b80->head;
+    L *node = gEfxCurrentNodeContext->head;
     L *nextNode;
     goto c;
 b:
@@ -16,7 +16,7 @@ b:
     node = nextNode;
 c:
     if (node != 0) goto b;
-    data_02128b80->head = 0;
-    data_02128b80->tail = 0;
-    data_02128b80->f0 = 0;
+    gEfxCurrentNodeContext->head = 0;
+    gEfxCurrentNodeContext->tail = 0;
+    gEfxCurrentNodeContext->f0 = 0;
 }

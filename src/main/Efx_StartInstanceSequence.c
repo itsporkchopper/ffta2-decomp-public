@@ -27,7 +27,7 @@ extern void *gEfxCurrentNodeResourceTableSlot;
 extern void *gEfxCurrentElementResourceTableSlot;
 extern void *gEfxCurrentTransformList;
 extern T **gEfxCurrentSequenceSlots;
-extern void *data_02128b80;
+extern void *gEfxCurrentNodeContext;
 extern u32 data_021289cc;
 extern void Efx_CopyInstanceStateToContext(O *o);
 extern void Efx_AttachSequenceResource(u32 v);
@@ -48,7 +48,7 @@ u32 Efx_StartInstanceSequence(O *instance, u32 selector)
     gEfxCurrentResourceGroup = resourceGroup;
     gEfxCurrentTransformList = (u8 *)instance + 0x38;
     gEfxCurrentSequenceSlots = (T **)((u8 *)instance + 0x40);
-    data_02128b80 = (u8 *)instance + 0x88;
+    gEfxCurrentNodeContext = (u8 *)instance + 0x88;
     gEfxCurrentInstance = instance;
     Efx_CopyInstanceStateToContext(instance);
     sequenceContext = instance->sequenceContext;

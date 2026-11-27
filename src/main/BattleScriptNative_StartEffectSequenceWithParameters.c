@@ -1,6 +1,6 @@
 #include "types.h"
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
-extern const char data_0211dce8[];
+extern const char gBattleScriptNativeStartEffectSequenceWithParametersArgumentFormat[];
 extern void MI_CpuFill8(void *, s32, u32);
 extern u8 Unit_GetProperty(void *, s32);
 extern void EfxPool_StartSequenceWithParameters(void *);
@@ -13,7 +13,7 @@ s32 BattleScriptNative_StartEffectSequenceWithParameters(S *s)
     s32 c, d;
     T t;
     W *w = s->f2d0;
-    ScriptVm_ReadArguments(s, data_0211dce8, &a, &b, &c, &d);
+    ScriptVm_ReadArguments(s, gBattleScriptNativeStartEffectSequenceWithParametersArgumentFormat, &a, &b, &c, &d);
     MI_CpuFill8(&t, 0, 12);
     t.f0 = w->f110;
     t.b4 = a;

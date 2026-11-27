@@ -1,7 +1,7 @@
 #include "types.h"
 extern u8 data_0211b1d0[];
 #pragma opt_strength_reduction off
-u32 func_020f3764(u32 v, u16 *out)
+u32 MenuWidget_ExpandEntryMappingSelector(u32 v, u16 *out)
 {
     s32 i;
     if (v == 0xfe) {

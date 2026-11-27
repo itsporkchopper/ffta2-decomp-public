@@ -4,7 +4,7 @@ typedef struct B { u8 pad[0x38]; } B;
 extern void *gEfxCurrentInstance;
 extern void *gEfxCurrentTransformList;
 extern void *gEfxCurrentSequenceSlots;
-extern void *data_02128b80;
+extern void *gEfxCurrentNodeContext;
 extern void Efx_ReleaseCurrentTransforms(void);
 extern void Efx_ClearCurrentSequenceContexts(void);
 extern void Efx_ReleaseCurrentNodes(void);
@@ -18,7 +18,7 @@ void Efx_DestroyInstance(B *instance)
     Efx_ReleaseCurrentTransforms();
     gEfxCurrentSequenceSlots = (u8 *)instance + 0x40;
     Efx_ClearCurrentSequenceContexts();
-    data_02128b80 = (u8 *)instance + 0x88;
+    gEfxCurrentNodeContext = (u8 *)instance + 0x88;
     Efx_ReleaseCurrentNodes();
     Mem_FreeAny(instance);
 }

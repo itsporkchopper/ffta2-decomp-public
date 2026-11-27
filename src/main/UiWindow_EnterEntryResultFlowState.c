@@ -50,7 +50,7 @@ extern s32 UiWindow_SelectEntryResultUnit(u32, s32);
 extern s32 UiWindow_CreateSegmentedTextSequenceHost(s32, u16 *, s32);
 extern s32 ResourceLoad_GetFilePayloadByKey(s32, const char *);
 extern s32 UiWindow_CreateEntryResultsList(u16, s32, s32);
-extern void func_020f5574(u16);
+extern void MenuWidget_ApplyEntryGroupStateSaveOperationsThunk(u16);
 extern X *func_020cb288(u16);
 extern u16 *SystemData_GetEntryResourceRecord(u16);
 extern s32 UiWindow_CreateEntryUnitGrowthResultsWindow(u16, s32, s32, s32, s32, s32);
@@ -133,7 +133,7 @@ void UiWindow_EnterEntryResultFlowState(W *self, s32 st)
         self->f94 = 0;
         *(u32 *)&self->fl &= ~8;
         if (UiWindow_BuildEntryResultGroupSelection(self, 1) != 0) {
-            func_020f5574(self->h98);
+            MenuWidget_ApplyEntryGroupStateSaveOperationsThunk(self->h98);
         }
         break;
     case 8:

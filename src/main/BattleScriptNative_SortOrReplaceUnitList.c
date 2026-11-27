@@ -1,6 +1,6 @@
 #include "types.h"
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
-extern const char data_0211ddfc[];
+extern const char gBattleScriptNativeSortOrReplaceUnitListArgumentFormat[];
 extern void MI_CpuFill8(void *, s32, u32);
 extern void BattleScript_GetUnitListMeanProjectedPosition(u32 *, s32, s32 *, s32 *);
 extern void MATH_QSort(u32 *, s32, s32, void *, s32);
@@ -16,7 +16,7 @@ s32 BattleScriptNative_SortOrReplaceUnitList(S *s)
     u32 buf[12];
     s32 mode, x, y;
     t = (T *)s->f2d0;
-    ScriptVm_ReadArguments(s, data_0211ddfc, &mode);
+    ScriptVm_ReadArguments(s, gBattleScriptNativeSortOrReplaceUnitListArgumentFormat, &mode);
     MI_CpuFill8(buf, 0, 0x30);
     switch (mode) {
     case 0:

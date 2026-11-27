@@ -2,11 +2,11 @@
 
 typedef struct E { s32 id; s8 contextIndex; u8 releasePending : 1; u8 pad : 7; s16 cnt; } E;
 typedef struct G { s32 f0, f4, f8; E referenceRecords[0x20]; } G;
-extern G *data_02128b80;
+extern G *gEfxCurrentNodeContext;
 
 u32 EfxNode_RemoveTransformKeyReference(s32 id, s32 contextIndex)
 {
-    E *referenceRecord = data_02128b80->referenceRecords;
+    E *referenceRecord = gEfxCurrentNodeContext->referenceRecords;
     s32 i = 0;
     E *nextRecord;
     goto c;

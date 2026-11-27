@@ -1,6 +1,6 @@
 #include "types.h"
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
-extern const char data_0211de04[];
+extern const char gBattleScriptNativeMoveCameraToUnitListArgumentFormat[];
 extern void BattleScript_GetUnitListMeanProjectedPosition(void *, s32, s32 *, s32 *);
 extern void Battle_StartThreePointCameraMove(s32, s32, s32);
 extern void Battle_StartFourPointCameraMove(s32, s32, s32);
@@ -9,7 +9,7 @@ s32 BattleScriptNative_MoveCameraToUnitList(u8 *vm)
 {
     T *context = *(T **)(vm + 0x2d0);
     s32 stepCount, curveMode, meanProjectedX, meanProjectedY;
-    ScriptVm_ReadArguments(vm, data_0211de04, &stepCount, &curveMode);
+    ScriptVm_ReadArguments(vm, gBattleScriptNativeMoveCameraToUnitListArgumentFormat, &stepCount, &curveMode);
     BattleScript_GetUnitListMeanProjectedPosition(context->units, context->unitCount, &meanProjectedX, &meanProjectedY);
     switch (curveMode) {
     case 0: Battle_StartThreePointCameraMove(meanProjectedX - 0x80, meanProjectedY - 0x78, stepCount); break;

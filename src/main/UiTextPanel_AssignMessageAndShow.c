@@ -16,7 +16,7 @@ typedef struct Obj {
     s32 f88_20 : 1;
 } Obj;
 
-extern const u8 data_0211e0d0[];
+extern const u8 gUiTextPanelSpecialMessageStringStorage[];
 
 extern void *UiElement_FindById(void *p, s32 n);
 extern void UiText_SetString(void *p, const void *t, s32 z);
@@ -38,7 +38,7 @@ s32 UiTextPanel_AssignMessageAndShow(Obj *o, s32 a1, u8 a2, u32 a3)
     if (a3 == 0x23dd) o->f88_20 = 1;
     h = UiElement_FindById(o->f24, 2);
     if ((u16)(a3 + 0x22 + 0xdc00) <= 1) {
-        UiText_SetString(h, data_0211e0d0, 0);
+        UiText_SetString(h, gUiTextPanelSpecialMessageStringStorage, 0);
     } else {
         UiText_SetMessage(h, a3, 0);
     }

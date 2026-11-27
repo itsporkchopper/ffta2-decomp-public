@@ -12,7 +12,7 @@ extern void Scene_StartRuntimeTasks(s32);
 extern void EventScript_SetPendingSceneResourceEntryId(s32);
 extern void EventScript_CreateQueueTask(s32);
 extern void EventScript_ResetAndSelectSceneResources(s32, s32, s32);
-extern void func_02093e0c(s32);
+extern void EventScript_SetSavedEventFileIndexThunk(s32);
 extern void EventScript_Enqueue(s32);
 extern void EventScript_SetDefaultOriginSceneId(s32);
 extern void Scene_SetSubmode(s32);
@@ -62,7 +62,7 @@ void func_ov012_02132fc0(u32 *self) {
         EventScript_SetPendingSceneResourceEntryId(0xffff);
         EventScript_CreateQueueTask(0x82);
         EventScript_ResetAndSelectSceneResources(0xffff, 0, 0);
-        func_02093e0c(0x2a);
+        EventScript_SetSavedEventFileIndexThunk(0x2a);
         EventScript_Enqueue(0);
         EventScript_SetDefaultOriginSceneId(7);
         Scene_SetSubmode(0);
@@ -94,7 +94,7 @@ void func_ov012_02132fc0(u32 *self) {
         b = func_020cb288(1);
         MenuWidget_StartEntryGroupDayCountdownThunk(1, 1);
         EventScript_ResetAndSelectSceneResources(1, a, b);
-        func_02093e0c(0x67);
+        EventScript_SetSavedEventFileIndexThunk(0x67);
         EventScript_Enqueue(0);
         SystemData_FreeTable(10);
         SystemData_FreeTable(11);

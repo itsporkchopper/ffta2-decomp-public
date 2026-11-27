@@ -45,7 +45,7 @@ typedef struct A {
     u16 h6;
 } A;
 
-extern G data_0212eb3c;
+extern G gGraphicsCurrentScreenFadeValues;
 extern T data_0212eb58[];
 extern T data_0212ed98[];
 extern U data_0212edd8;
@@ -134,7 +134,7 @@ s32 Graphics_ConfigureScenePaletteTransform(A *a0)
     }
     switch (a->mode) {
     case 1:
-        if (data_0212eb3c.b7 == 1) {
+        if (gGraphicsCurrentScreenFadeValues.b7 == 1) {
             j0 = 0;
             goto cd1;
         bd1:
@@ -142,7 +142,7 @@ s32 Graphics_ConfigureScenePaletteTransform(A *a0)
             FREE5(t0)
             j0++;
         cd1:
-            if (j0 < data_0212eb3c.n) goto bd1;
+            if (j0 < gGraphicsCurrentScreenFadeValues.n) goto bd1;
             j0 = 0;
             goto cd2;
         bd2:
@@ -159,14 +159,14 @@ s32 Graphics_ConfigureScenePaletteTransform(A *a0)
             if (((U *)t)->g != 0) Mem_FreeAny(((U *)t)->g);
             if (((U *)t)->b != 0) Mem_FreeAny(((U *)t)->b);
             MI_CpuFill8(data_0212eb54, 0, 0x2a8);
-            data_0212eb3c.f2bc = -1;
+            gGraphicsCurrentScreenFadeValues.f2bc = -1;
         }
         s = Battle_GetContext();
         node1 = *(Nd **)(s + 0xc358);
-        data_0212eb3c.n = 0;
+        gGraphicsCurrentScreenFadeValues.n = 0;
         goto wc;
     wb:
-        data_0212eb3c.n++;
+        gGraphicsCurrentScreenFadeValues.n++;
         node1 = node1->next;
     wc:
         if (node1 != 0) goto wb;
@@ -184,7 +184,7 @@ s32 Graphics_ConfigureScenePaletteTransform(A *a0)
         node1 = node1->next;
         j0++;
     cd3:
-        if (j0 < data_0212eb3c.n) goto bd3;
+        if (j0 < gGraphicsCurrentScreenFadeValues.n) goto bd3;
         t = &data_0212ed98[0];
         Map_GetPaletteAddressAndSize(&t->id, t);
         TransferQueue_PushPriority(0x24, t->pal = Mem_AllocByCategory(t->n, 0), t->id + 0x6894000, t->n);
@@ -224,7 +224,7 @@ s32 Graphics_ConfigureScenePaletteTransform(A *a0)
         if (j0 < un->n) goto bd4;
         break;
     case 0:
-        if (data_0212eb3c.b7 == 0) {
+        if (gGraphicsCurrentScreenFadeValues.b7 == 0) {
             return 0;
         }
         node0 = *(Nd **)(Battle_GetContext() + 0xc358);
@@ -260,7 +260,7 @@ s32 Graphics_ConfigureScenePaletteTransform(A *a0)
         node0 = node0->next;
         j0++;
     cd6:
-        if (j0 < data_0212eb3c.n) goto bd6;
+        if (j0 < gGraphicsCurrentScreenFadeValues.n) goto bd6;
     ex6:
         j0 = 0;
         goto cd8;
@@ -324,9 +324,9 @@ s32 Graphics_ConfigureScenePaletteTransform(A *a0)
     default:
         return 0;
     }
-    data_0212eb3c.b7 = 1;
+    gGraphicsCurrentScreenFadeValues.b7 = 1;
     data_0212ed3c.hb4 = a->h6 + 1;
-    data_0212eb3c.sc = a->vol;
-    data_0212eb3c.cnt = 0;
+    gGraphicsCurrentScreenFadeValues.sc = a->vol;
+    gGraphicsCurrentScreenFadeValues.cnt = 0;
     return 1;
 }

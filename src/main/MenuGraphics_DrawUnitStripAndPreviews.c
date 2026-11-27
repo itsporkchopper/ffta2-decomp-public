@@ -25,7 +25,7 @@ extern s16 data_02130ef4[];
 extern struct { u8 pad[0xc2]; u16 hc2; } data_02130b10;
 extern u8 data_02130f0c[];
 extern u8 data_021306d0[];
-extern E28 data_02130c80[];
+extern E28 gMenuGraphicsFirstUnitPreviewState[];
 extern P8 *MenuGraphics_FindUnitSpriteGroup(void *);
 extern u32 ClanPub_HasValueInOtherEntries(u32);
 extern s32 MenuGraphics_IsUnitStripEntryFlagSet(u32);
@@ -463,8 +463,8 @@ after:
     goto c84dc;
 b8480:
     previewByteOffset = i * 0x28;
-    if (*(s32 *)((u8 *)data_02130c80 + previewByteOffset) >= 2 && *(s32 *)((u8 *)data_02130c80 + previewByteOffset) <= 4) {
-        MenuGraphics_DrawSubSpriteGroup(FC + 0x68, (s16)(previewByteOffset + 0x1c), (((E28 *)((u8 *)data_02130c80 + previewByteOffset))->f8 << 4) >> 16, 0, 0, -1);
+    if (*(s32 *)((u8 *)gMenuGraphicsFirstUnitPreviewState + previewByteOffset) >= 2 && *(s32 *)((u8 *)gMenuGraphicsFirstUnitPreviewState + previewByteOffset) <= 4) {
+        MenuGraphics_DrawSubSpriteGroup(FC + 0x68, (s16)(previewByteOffset + 0x1c), (((E28 *)((u8 *)gMenuGraphicsFirstUnitPreviewState + previewByteOffset))->f8 << 4) >> 16, 0, 0, -1);
         goto L84e4;
     }
     i++;
@@ -475,8 +475,8 @@ L84e4:
     goto c854c;
 b8504:
     previewByteOffset = i * 0x28;
-    if (*(s32 *)((u8 *)data_02130c80 + previewByteOffset) == 6) {
-        MenuGraphics_DrawSubSpriteGroup(FC + 0x238, (s16)(previewByteOffset + 0x1c), (((E28 *)((u8 *)data_02130c80 + previewByteOffset))->f20 << 4) >> 16, -1, 2, -1);
+    if (*(s32 *)((u8 *)gMenuGraphicsFirstUnitPreviewState + previewByteOffset) == 6) {
+        MenuGraphics_DrawSubSpriteGroup(FC + 0x238, (s16)(previewByteOffset + 0x1c), (((E28 *)((u8 *)gMenuGraphicsFirstUnitPreviewState + previewByteOffset))->f20 << 4) >> 16, -1, 2, -1);
     }
     i++;
 c854c:

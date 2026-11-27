@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 pad[0x14]; u16 worldX, worldHeight, worldZ; } L;
 typedef struct { u8 pad[0x70]; L *positionSource; } O;
-extern const char data_0211dbf4[];
+extern const char gBattleScriptNativeGetUnitActorEffectiveWorldPositionArgumentFormat[];
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern u8 *Battle_GetContext(void);
 extern O *UnitActor_FindByUnit(void *, s32);
@@ -13,7 +13,7 @@ s32 BattleScriptNative_GetUnitActorEffectiveWorldPosition(void *vm)
     s16 worldPosition[3];
     O *actor;
     L *positionSource;
-    ScriptVm_ReadArguments(vm, data_0211dbf4, &unit, &worldXOut, &worldHeightOut, &worldZOut);
+    ScriptVm_ReadArguments(vm, gBattleScriptNativeGetUnitActorEffectiveWorldPositionArgumentFormat, &unit, &worldXOut, &worldHeightOut, &worldZOut);
     actor = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, unit);
     positionSource = actor->positionSource;
     if (positionSource == 0) {

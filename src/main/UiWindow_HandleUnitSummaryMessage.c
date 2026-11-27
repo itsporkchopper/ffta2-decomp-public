@@ -25,7 +25,7 @@ typedef struct O {
 
 extern s32 gUiWindows[];
 extern const char data_0211b0dc[];
-extern const char data_0211e0e0[];
+extern const char gUiWindowUnitSummaryLayoutKeyStorage[];
 extern const S16 gUiWindowUnitSummaryTransitionPreset;
 
 extern s32 ResourceLoad_Start(const char *a, s32 b, void *c);
@@ -77,7 +77,7 @@ s32 UiWindow_HandleUnitSummaryMessage(O *self, M *m)
         self->f8c = ResourceLoad_Start(data_0211b0dc, 5, self);
         break;
     case 7:
-        h = ResourceLoad_GetFilePayloadByKey(self->f8c, data_0211e0e0);
+        h = ResourceLoad_GetFilePayloadByKey(self->f8c, gUiWindowUnitSummaryLayoutKeyStorage);
         if (self == 0) q = 0;
         else q = UiElements_BuildFromLayout((u8 *)self + 0x24, h, 0xa, self);
         self->f88 = *(O **)(UiElement_FindById((u8 *)self + 0x24, 0x16) + 0x14);

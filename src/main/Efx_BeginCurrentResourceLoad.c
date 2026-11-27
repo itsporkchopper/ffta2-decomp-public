@@ -5,7 +5,7 @@ extern struct {
     u32 w14;
     u8 b18;
     u8 b19;
-} data_02128014;
+} gEfxPoolSharedMagicResourceHandle;
 extern struct {
     u8 pad[0x80];
     u32 w80;
@@ -17,7 +17,7 @@ extern void MI_CpuFill8(void *, u32, u32);
 
 u32 Efx_BeginCurrentResourceLoad(u32 kind, u16 a1, u32 a2)
 {
-    if (data_02128014.w14 != 0) {
+    if (gEfxPoolSharedMagicResourceHandle.w14 != 0) {
         return 0;
     }
     switch (kind) {
@@ -26,14 +26,14 @@ u32 Efx_BeginCurrentResourceLoad(u32 kind, u16 a1, u32 a2)
         return Efx_ReserveTrackedInstanceSlot(a1);
     case 1:
     case 3:
-        data_02128014.w14 = EfxPool_CreateLoadRequest(kind, a1, a2);
+        gEfxPoolSharedMagicResourceHandle.w14 = EfxPool_CreateLoadRequest(kind, a1, a2);
         break;
     default:
         return 0;
     }
-    data_02128014.b18 = 0;
+    gEfxPoolSharedMagicResourceHandle.b18 = 0;
     gEfxPoolResourceHeapOverrideIds.w80 = kind;
-    data_02128014.b19 = 0;
+    gEfxPoolSharedMagicResourceHandle.b19 = 0;
     MI_CpuFill8(data_02128050, 0, 0x18);
     return 1;
 }

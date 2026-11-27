@@ -2,13 +2,13 @@
 
 typedef struct L { struct L *prev; struct L *next; } L;
 typedef struct G { s32 f0; L *head; L *tail; } G;
-extern G *data_02128b80;
+extern G *gEfxCurrentNodeContext;
 extern L *gEfxCurrentNode;
 extern void EfxNode_DrawElements(L *l);
 
 void EfxNode_DrawAll(void)
 {
-    L *node = data_02128b80->head;
+    L *node = gEfxCurrentNodeContext->head;
     L *nextNode;
     goto c;
 b:

@@ -11,14 +11,14 @@ typedef struct N {
 extern u32 abs(u32 a);
 extern void OS_SPrintf(char *buf, const char *fmt, u32 v);
 extern s32 strlen(char *buf);
-extern const char data_0211e2d0[];
+extern const char gGraphicsDisplayInstanceNumberFormatStorage[];
 extern N *Graphics_FindDisplayInstanceNode(u32 a, u32 b);
 s32 Graphics_SetDisplayInstanceNumber(u32 a, u32 b, u32 c, u32 fl)
 {
     char buf[0x20];
     s32 len, i, n;
     N *p;
-    OS_SPrintf(buf, data_0211e2d0, abs(c));
+    OS_SPrintf(buf, gGraphicsDisplayInstanceNumberFormatStorage, abs(c));
     len = strlen(buf);
     p = Graphics_FindDisplayInstanceNode(a, b);
     n = 0;

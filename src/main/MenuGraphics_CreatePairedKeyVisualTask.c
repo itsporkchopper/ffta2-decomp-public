@@ -5,13 +5,13 @@ extern struct { u32 pad[2]; N *head; } data_021316e0;
 extern s32 UiTexture_FindByName(void *p);
 extern void MenuGraphics_CreateKeyedVisualTask(u32 a, u32 b, u32 c, u32 d);
 extern void MenuGraphics_RequestKeyedVisualRemoval(void *n);
-extern u8 data_0211e2c4;
+extern u8 gMenuGraphicsPairedKeyVisualAvailabilityTextureKeyStorage;
 
 u32 MenuGraphics_CreatePairedKeyVisualTask(u32 a, u32 b, u32 c)
 {
     N *n;
     u32 k = b | (a << 16);
-    if (UiTexture_FindByName(&data_0211e2c4) == 0) return 0;
+    if (UiTexture_FindByName(&gMenuGraphicsPairedKeyVisualAvailabilityTextureKeyStorage) == 0) return 0;
     n = data_021316e0.head;
     goto cond;
 body:

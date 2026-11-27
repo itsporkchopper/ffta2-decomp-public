@@ -232,21 +232,21 @@ extern const char gScriptBuiltinAbilityRecordFlag13QueryArgumentFormat[];
 extern const char gScriptBuiltinAbilityRecordFlag14QueryArgumentFormat[];
 extern const char gScriptBuiltinAbilityRecordFlag15QueryArgumentFormat[];
 extern const char gScriptBuiltinAbilityRecordFlag16QueryArgumentFormat[];
-extern const char data_0211db24[];
-extern const char data_0211db28[];
-extern const char data_0211db2c[];
-extern const char data_0211db30[];
-extern const char data_0211db38[];
-extern const char data_0211db40[];
-extern const char data_0211db44[];
-extern const char data_0211db48[];
-extern const char data_0211db4c[];
-extern const char data_0211db50[];
-extern const char data_0211db58[];
-extern const char data_0211db5c[];
-extern const char data_0211db64[];
-extern const char data_0211db68[];
-extern const char data_0211db70[];
+extern const char gScriptBuiltinAbilityRecordQueryOperation2593ArgumentFormat[];
+extern const char gScriptBuiltinAbilityRecordQueryOperation2594ArgumentFormat[];
+extern const char gScriptBuiltinAbilityRecordQueryOperation2595ArgumentFormat[];
+extern const char gScriptBuiltinAbilityRecordQueryOperation2596ArgumentFormat[];
+extern const char gScriptBuiltinAbilityRecordQueryOperation2597ArgumentFormat[];
+extern const char gScriptBuiltinAbilityRecordQueryOperation2598ArgumentFormat[];
+extern const char gScriptBuiltinAbilityRecordQueryOperation2599ArgumentFormat[];
+extern const char gScriptBuiltinGetInventoryOwnedCountArgumentFormat[];
+extern const char gScriptBuiltinGameDataOperation2817ArgumentFormat[];
+extern const char gScriptBuiltinStockRecordItemQueryOperation2818ArgumentFormat[];
+extern const char gScriptBuiltinGetRandomStockRecordItemArgumentFormat[];
+extern const char gScriptBuiltinStockRecordItemQueryOperation2825ArgumentFormat[];
+extern const char gScriptBuiltinGetReverseIndexedStockItemArgumentFormat[];
+extern const char gScriptBuiltinAdjustInventoryQuantityArgumentFormat[];
+extern const char gScriptBuiltinAdjustBoundedIntCounterArgumentFormat[];
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 Map_GetTileHeightForMovementProfile();
 extern s32 Map_GetMovementSurfaceHeight();
@@ -1524,24 +1524,24 @@ s32 ScriptBuiltin_DispatchGameDataOperations(S *s, u32 op)
         return 2;
     }
     case 0xa21: {
-        ScriptVm_ReadArguments(s, data_0211db24, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinAbilityRecordQueryOperation2593ArgumentFormat, &G.l_d0);
         s->f208 = ((BF_u32_17_1 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x20))->v;
         return 2;
     }
     case 0xa22: {
-        ScriptVm_ReadArguments(s, data_0211db28, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinAbilityRecordQueryOperation2594ArgumentFormat, &G.l_d0);
         s->f208 = ((BF_u32_18_1 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x20))->v;
         return 2;
     }
     case 0xa23: {
-        ScriptVm_ReadArguments(s, data_0211db2c, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinAbilityRecordQueryOperation2595ArgumentFormat, &G.l_d0);
         s->f208 = ((BF_u32_19_1 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x20))->v;
         return 2;
     }
     case 0xa24: {
         s32 l_28;
         s32 l_24;
-        ScriptVm_ReadArguments(s, data_0211db30, &l_28, &l_24);
+        ScriptVm_ReadArguments(s, gScriptBuiltinAbilityRecordQueryOperation2596ArgumentFormat, &l_28, &l_24);
         switch (l_24) {
         case 0: s->f208 = *(u8 *)((u8 *)AbilityData_GetRecord(l_28) + 0x24); break;
         case 1: s->f208 = *(u8 *)((u8 *)AbilityData_GetRecord(l_28) + 0x26); break;
@@ -1554,7 +1554,7 @@ s32 ScriptBuiltin_DispatchGameDataOperations(S *s, u32 op)
     case 0xa25: {
         s32 l_20;
         s32 l_1c;
-        ScriptVm_ReadArguments(s, data_0211db38, &l_20, &l_1c);
+        ScriptVm_ReadArguments(s, gScriptBuiltinAbilityRecordQueryOperation2597ArgumentFormat, &l_20, &l_1c);
         switch (l_1c) {
         case 0: s->f208 = *(u8 *)((u8 *)AbilityData_GetRecord(l_20) + 0x25); break;
         case 1: s->f208 = *(u8 *)((u8 *)AbilityData_GetRecord(l_20) + 0x27); break;
@@ -1565,23 +1565,23 @@ s32 ScriptBuiltin_DispatchGameDataOperations(S *s, u32 op)
         return 2;
     }
     case 0xa26: {
-        ScriptVm_ReadArguments(s, data_0211db40, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinAbilityRecordQueryOperation2598ArgumentFormat, &G.l_d0);
         s->f208 = *(u8 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x30);
         return 2;
     }
     case 0xa27: {
-        ScriptVm_ReadArguments(s, data_0211db44, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinAbilityRecordQueryOperation2599ArgumentFormat, &G.l_d0);
         s->f208 = ((BF_u32_28_1 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x20))->v;
         return 2;
     }
     case 0xb00: {
-        ScriptVm_ReadArguments(s, data_0211db48, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinGetInventoryOwnedCountArgumentFormat, &G.l_d0);
         s->f208 = Inventory_GetOwnedCount(((u32)(G.l_d0 << 16) >> 16));
         return 2;
     }
     case 0xb01: {
         s32 v;
-        ScriptVm_ReadArguments(s, data_0211db4c, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinGameDataOperation2817ArgumentFormat, &G.l_d0);
         v = 0;
         if ((u8)G.l_d0 >= 0x3d) {
             if ((u8)G.l_d0 <= 0x50) v = 1;
@@ -1591,34 +1591,34 @@ s32 ScriptBuiltin_DispatchGameDataOperations(S *s, u32 op)
     }
     case 0xb02: {
         s32 l_18;
-        ScriptVm_ReadArguments(s, data_0211db50, &G.l_d0, &l_18);
+        ScriptVm_ReadArguments(s, gScriptBuiltinStockRecordItemQueryOperation2818ArgumentFormat, &G.l_d0, &l_18);
         s->f208 = Unit_GetStockRecordItemAtIndex(G.l_d0, l_18);
         return 2;
     }
     case 0xb03: {
-        ScriptVm_ReadArguments(s, data_0211db58, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinGetRandomStockRecordItemArgumentFormat, &G.l_d0);
         s->f208 = Unit_GetRandomItemFromStockRecord(G.l_d0);
         return 2;
     }
     case 0xb09: {
-        ScriptVm_ReadArguments(s, data_0211db5c, &G.l_d0, &G.l_cc);
+        ScriptVm_ReadArguments(s, gScriptBuiltinStockRecordItemQueryOperation2825ArgumentFormat, &G.l_d0, &G.l_cc);
         s->f208 = Unit_GetStockRecordItemAtIndex(G.l_d0, G.l_cc);
         return 2;
     }
     case 0xb04: {
-        ScriptVm_ReadArguments(s, data_0211db64, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinGetReverseIndexedStockItemArgumentFormat, &G.l_d0);
         s->f208 = Unit_GetReverseIndexedStockItem(G.l_d0);
         return 2;
     }
     case 0xb05: {
         s32 l_14;
         s32 l_10;
-        ScriptVm_ReadArguments(s, data_0211db68, &l_14, &l_10);
+        ScriptVm_ReadArguments(s, gScriptBuiltinAdjustInventoryQuantityArgumentFormat, &l_14, &l_10);
         Inventory_AdjustQuantity(l_14, l_10);
         return 2;
     }
     case 0xb06: {
-        ScriptVm_ReadArguments(s, data_0211db70, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinAdjustBoundedIntCounterArgumentFormat, &G.l_d0);
         SaveData_AdjustBoundedIntCounter(G.l_d0);
         return 2;
     }

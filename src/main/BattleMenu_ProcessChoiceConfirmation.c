@@ -57,7 +57,7 @@ typedef struct {
     u32 c;
 } D;
 
-extern D data_02131104;
+extern D gBattleMenuRetainedChoiceState;
 extern u32 data_02131100;
 extern s32 Obj_GetSelectedItemById(u32 h);
 extern void Obj_ClearCurrentById(u32 h);
@@ -161,11 +161,11 @@ void BattleMenu_ProcessChoiceConfirmation(S *s)
             HelpWindow_RequestClose();
         }
         if (s->w.state != 6) {
-            data_02131104.a = t->a;
-            data_02131104.b = t->b;
+            gBattleMenuRetainedChoiceState.a = t->a;
+            gBattleMenuRetainedChoiceState.b = t->b;
         }
         if (s->w.state == 2) {
-            data_02131104.c = t->a;
+            gBattleMenuRetainedChoiceState.c = t->a;
         }
         break;
     }
@@ -180,8 +180,8 @@ void BattleMenu_ProcessChoiceConfirmation(S *s)
         break;
     case 4:
         s->w.fA = 1;
-        s->f5b4 = data_02131104.a;
-        s->f5b8 = data_02131104.b;
+        s->f5b4 = gBattleMenuRetainedChoiceState.a;
+        s->f5b8 = gBattleMenuRetainedChoiceState.b;
         *(u16 *)&s->f5c0 = *(u16 *)((u8 *)s + 0x5c4 + (a - 10) * 2);
         s->f5bc = 6;
         UiTextPanel_HideById(0x10);
@@ -190,8 +190,8 @@ void BattleMenu_ProcessChoiceConfirmation(S *s)
         break;
     case 8:
         s->w.fA = 1;
-        s->f5b4 = data_02131104.a;
-        s->f5b8 = data_02131104.b;
+        s->f5b4 = gBattleMenuRetainedChoiceState.a;
+        s->f5b8 = gBattleMenuRetainedChoiceState.b;
         *(u8 *)&s->f5c0 = a - 10;
         s->f5bc = 3;
         UiTextPanel_HideById(0x10);
@@ -200,8 +200,8 @@ void BattleMenu_ProcessChoiceConfirmation(S *s)
         break;
     case 9:
         s->w.fA = 1;
-        s->f5b4 = data_02131104.a;
-        s->f5b8 = data_02131104.b;
+        s->f5b4 = gBattleMenuRetainedChoiceState.a;
+        s->f5b8 = gBattleMenuRetainedChoiceState.b;
         s->f5c0 = *(u32 *)((u8 *)s + 0x5c4 + (a - 10) * 4);
         s->f5bc = 7;
         UiTextPanel_HideById(0x10);
@@ -213,7 +213,7 @@ void BattleMenu_ProcessChoiceConfirmation(S *s)
         T *e = &s->t[a - 10];
         s->w.fA = 1;
         s->f5b4 = e->a;
-        s->f5b8 = data_02131104.b;
+        s->f5b8 = gBattleMenuRetainedChoiceState.b;
         s->f5bc = 2;
         UiTextPanel_HideById(0x10);
         UiWindow_SetCurrentTextRequestEnabled(data_02131100);
@@ -223,8 +223,8 @@ void BattleMenu_ProcessChoiceConfirmation(S *s)
     case 11: {
         u32 v = *(u32 *)((u8 *)s + 0x5c4 + (a - 10) * 4);
         s->w.fA = 1;
-        s->f5b4 = data_02131104.a;
-        s->f5b8 = data_02131104.b;
+        s->f5b4 = gBattleMenuRetainedChoiceState.a;
+        s->f5b8 = gBattleMenuRetainedChoiceState.b;
         s->f5c0 = v;
         s->f5bc = 1;
         UiTextPanel_HideById(0x10);

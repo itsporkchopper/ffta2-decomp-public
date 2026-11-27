@@ -10,7 +10,7 @@ typedef struct {
     u8 pad3[0x1d8 - 0x1b0 - 0x10 + 0x10]; s32 f1d8, f1dc, f1e0; u16 transformResourceId; u8 pad4[0x1ec - 0x1e6];
     u8 *sourceElement; void *sourceNodeKey; u16 sourceNodeResourceId; u16 h1f6;
 } Q;
-extern u32 *data_02128b80;
+extern u32 *gEfxCurrentNodeContext;
 extern void EfxNode_ProcessActivationSlots(s32 a, void *o);
 extern void EfxElement_Release(void *o, void *x);
 extern s32 FX_ModS32(s32 a, u32 b);
@@ -31,7 +31,7 @@ s32 EfxElement_UpdateCommonState(Q *element, X *node, s32 dt)
     u8 *transform;
     V4 s;
     P *elementResource;
-    if (element->initialContextCounter == *data_02128b80) return 0;
+    if (element->initialContextCounter == *gEfxCurrentNodeContext) return 0;
     element->accumulator += dt;
     if (element->accumulator & 0x80000000) {
         element->accumulator = dt;

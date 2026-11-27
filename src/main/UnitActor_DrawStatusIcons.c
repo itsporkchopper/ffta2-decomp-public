@@ -38,7 +38,7 @@ typedef struct {
     s8 b1b1;
 } G;
 extern G data_021316ec;
-extern char data_0211e260[];
+extern char gUnitActorStatusIconTextureKeyStorage[];
 extern T *UiTexture_FindByName(char *k);
 extern s32 UiTexture_GetPaletteAddress(T *t, s32 i);
 extern Q *UiTexture_GetRect(T *t, s32 i);
@@ -95,7 +95,7 @@ void UnitActor_DrawStatusIcons(void)
     u32 w;
     u32 hh;
     u16 B;
-    t = UiTexture_FindByName(data_0211e260);
+    t = UiTexture_FindByName(gUnitActorStatusIconTextureKeyStorage);
     p6 = t->b6;
     a = t->b10;
     b = t->b11;

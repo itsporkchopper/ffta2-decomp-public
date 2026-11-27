@@ -10,7 +10,7 @@ typedef struct {
 
 extern s32 data_0211be7c;
 extern u8 data_02127d04[];
-extern u8 data_02127cfc[];
+extern u8 gEfxAuxSharedPlaybackHeadAndResource[];
 extern struct {
     E e[32];
     s32 n;
@@ -36,7 +36,7 @@ void EfxCommon_InitForScene(void)
 
     data_0211be7c = 1;
     DList_FreeAllNodes(data_02127d04);
-    DList_FreeAllNodes(data_02127cfc);
+    DList_FreeAllNodes(gEfxAuxSharedPlaybackHeadAndResource);
     i = 0;
     goto cond;
 body:

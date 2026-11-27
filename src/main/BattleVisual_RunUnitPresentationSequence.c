@@ -5,7 +5,7 @@ typedef struct { Obj *f0; u32 f4, f8, fc, f10, f14, f18; } W;
 typedef struct { u8 pad[8]; u32 f8; void (*f0c)(s32); } T;
 typedef struct { u8 pad[8]; void *f8; } Tk;
 typedef struct { u32 pad : 8; u32 f : 1; } B;
-extern const char data_0211e338[], data_0211e35c[];
+extern const char gBattleVisualUnitPresentationNodeResourcePathFormatStorage[], gBattleVisualUnitPresentationImageResourcePathFormatStorage[];
 extern void MI_CpuFill8(void *, u32, u32);
 extern u8 *Battle_GetContext(void);
 extern void BattleVisual_BeginPresentationContext(u8 *, u32, T *);
@@ -70,9 +70,9 @@ c0:
         r4 = 0;
         t2 = 0;
     } else {
-        OS_SPrintf(buf, (u8 *)data_0211e338, Language_GetResourceCode());
+        OS_SPrintf(buf, (u8 *)gBattleVisualUnitPresentationNodeResourcePathFormatStorage, Language_GetResourceCode());
         r6 = File_ReadAllocated(buf, &sz1, self, 1);
-        OS_SPrintf(buf, (u8 *)data_0211e35c, Language_GetResourceCode());
+        OS_SPrintf(buf, (u8 *)gBattleVisualUnitPresentationImageResourcePathFormatStorage, Language_GetResourceCode());
         r7 = File_ReadAllocated(buf, &sz2, self, 1);
         w.f18 = r6->f4;
         r4 = (Tk *)Graphics_CalculateDisplayPaletteBufferSize(r6, r7);

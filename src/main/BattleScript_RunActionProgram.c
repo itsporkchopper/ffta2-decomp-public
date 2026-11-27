@@ -15,7 +15,7 @@ typedef struct {
 typedef struct { u8 pad[0x2d0]; S *f2d0; s32 f2d4; } O;
 
 extern s32 data_02131634;
-extern const char data_0211dee0[];
+extern const char gBattleScriptActionProgramEntryArgumentFormat[];
 extern O *BattleScript_LoadProgramAndCreateVm(T *, s32);
 extern void strcpy(char *, s32);
 extern void ScriptVm_Destroy(O *);
@@ -70,7 +70,7 @@ w2:
     }
     if (flag == 0 && st == 2) {
         q = self->f8;
-        ScriptVm_PrepareEntryCall(o, data_0211dee0, q->f38, q->b34, Battle_CountActionUnitEntries(q));
+        ScriptVm_PrepareEntryCall(o, gBattleScriptActionProgramEntryArgumentFormat, q->f38, q->b34, Battle_CountActionUnitEntries(q));
     }
     st = ScriptVm_ResumeAfterDelay(o);
     if (st != 0) {

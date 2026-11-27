@@ -5,7 +5,7 @@ extern void EventScript_ClearQueue(void);
 extern void EventScript_ReleaseResourcesAndResetSelection(s32);
 extern void func_02093e18(void);
 extern void func_02089568(void);
-extern void func_02093e0c(s32);
+extern void EventScript_SetSavedEventFileIndexThunk(s32);
 extern void EventScript_LoadResourcesFromSavedSelection(s32);
 extern void EventScript_Enqueue(s32);
 extern void EventScript_RequestQueueStart(void);
@@ -19,7 +19,7 @@ void EventScript_RestartQueueFromSavedSelection(void)
     EventScript_ReleaseResourcesAndResetSelection(0);
     func_02093e18();
     func_02089568();
-    func_02093e0c(0x29);
+    EventScript_SetSavedEventFileIndexThunk(0x29);
     EventScript_LoadResourcesFromSavedSelection(0);
     EventScript_Enqueue(1);
     EventScript_RequestQueueStart();

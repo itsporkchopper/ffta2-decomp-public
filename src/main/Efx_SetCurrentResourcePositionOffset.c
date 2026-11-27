@@ -30,7 +30,7 @@ extern G data_02128068;
 extern struct {
     u8 pad[0x14];
     u32 w14;
-} data_02128014;
+} gEfxPoolSharedMagicResourceHandle;
 extern struct {
     u8 pad[0x80];
     u32 w80;
@@ -54,7 +54,7 @@ static inline N *find(u32 w)
 void Efx_SetCurrentResourcePositionOffset(s16 a, s16 b, s16 c)
 {
     N *n;
-    u32 h = data_02128014.w14;
+    u32 h = gEfxPoolSharedMagicResourceHandle.w14;
 
     if (h == 0) {
         return;

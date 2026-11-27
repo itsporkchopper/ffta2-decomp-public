@@ -15,7 +15,7 @@ typedef struct L {
     struct L *next;
 } L;
 
-extern struct { u8 pad[0x2b6]; u8 f2b6; u8 p[5]; s32 f2bc; } data_0212eb3c;
+extern struct { u8 pad[0x2b6]; u8 f2b6; u8 p[5]; s32 f2bc; } gGraphicsCurrentScreenFadeValues;
 extern E data_0212eb58[];
 extern E data_0212ed98[];
 extern u32 data_0212edd8[];
@@ -56,7 +56,7 @@ b1:
     }
     i++;
 c1:
-    if (i < data_0212eb3c.f2b6) goto b1;
+    if (i < gGraphicsCurrentScreenFadeValues.f2b6) goto b1;
     i = 0;
     goto c2;
 b2:
@@ -79,5 +79,5 @@ c2:
     if (w[2]) Mem_FreeAny(w[2]);
     if (w[3]) Mem_FreeAny(w[3]);
     MI_CpuFill8(data_0212eb54, 0, 0x2a8);
-    data_0212eb3c.f2bc = -1;
+    gGraphicsCurrentScreenFadeValues.f2bc = -1;
 }

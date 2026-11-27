@@ -2,7 +2,7 @@
 typedef struct {
     u8 p0[2]; u8 b2; u8 p3; u16 h4; u8 p6[0x45c - 6]; u32 f45c;
 } Q;
-extern struct { u8 *p; Q *q; } data_02131b7c;
+extern struct { u8 *p; Q *q; } gMenuWidgetTimedEntryFlowState;
 extern const u8 data_0211b3f4[];
 extern void ResourceHeap_Shutdown(void);
 extern void ResourceHeap_InitCompactLayout(void);
@@ -47,19 +47,19 @@ s32 MenuWidget_HandleTimedEntryFlowMessage(u8 *self, u32 *msg)
         MenuWidget_SetResourceSource(0);
         MenuWidget_SetVariantSelector(0);
         MenuWidget_SetEntryFlowMode(1);
-        data_02131b7c.p = self;
+        gMenuWidgetTimedEntryFlowState.p = self;
         break;
     case 7:
-        if (data_02131b7c.q->h4 == 0) MenuWidget_RefreshAllEntryConditionStates();
+        if (gMenuWidgetTimedEntryFlowState.q->h4 == 0) MenuWidget_RefreshAllEntryConditionStates();
         UiObj_ShowTree(self);
         break;
     case 5:
         r5 = 2;
         if (chk39()) {
             r5 = 4;
-        } else if (data_02131b7c.q->h4 != 0) {
-            if (func_020f5268(data_02131b7c.q->h4) != 0) {
-                Q *q = data_02131b7c.q;
+        } else if (gMenuWidgetTimedEntryFlowState.q->h4 != 0) {
+            if (func_020f5268(gMenuWidgetTimedEntryFlowState.q->h4) != 0) {
+                Q *q = gMenuWidgetTimedEntryFlowState.q;
                 t = q->b2;
                 if (t != 1 && t != 2) {
                     if (t == 4) r5 = 8;
@@ -96,7 +96,7 @@ s32 MenuWidget_HandleTimedEntryFlowMessage(u8 *self, u32 *msg)
             *(u32 *)(self + 0xd4) = 0;
         }
         ResourceLoad_RequestDestroy(*(u32 *)(self + 0xe0));
-        data_02131b7c.p = 0;
+        gMenuWidgetTimedEntryFlowState.p = 0;
         ResourceHeap_Shutdown();
         ResourceHeap_InitDefaultLayout();
         break;

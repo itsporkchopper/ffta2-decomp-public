@@ -46,7 +46,7 @@ extern void ResourceLoad_Poll(void *);
 extern void ResourceLoad_Cleanup(void *);
 extern s32 func_020e3a70(void);
 extern u32 data_021316c0[];
-extern u32 data_021316b4[];
+extern u32 gResourceLoadBufferLoadingMask[];
 extern u32 data_0211e0f8[];
 extern u8 gHelpWindowObjectId[];
 extern u32 gResourceLoadCommonBankReplacementIds[];
@@ -208,10 +208,10 @@ s32 ResourceLoad_HandleMessage(ResourceLoadGroupView *groupObject, u32 *messageW
                         if (n == 0xff) n = 6;
                         data_021316c0[x8] = Mem_AllocFromHeap(n, x9 >= 0 ? x9 : -x9, 5, 1);
                         FileEntry_StartRead(q->fc, data_021316c0[x8], x9);
-                        data_021316b4[0] |= 1 << x8;
+                        gResourceLoadBufferLoadingMask[0] |= 1 << x8;
                         q->state = 2;
                     } else {
-                        if (data_021316b4[0] & (1 << x8)) q->state = 1;
+                        if (gResourceLoadBufferLoadingMask[0] & (1 << x8)) q->state = 1;
                         else q->state = 0;
                     }
                 } else {
@@ -221,17 +221,17 @@ s32 ResourceLoad_HandleMessage(ResourceLoadGroupView *groupObject, u32 *messageW
                     r5 = 0;
                     switch (x8) {
                     case 3:
-                        r5 = data_021316b4[3];
+                        r5 = gResourceLoadBufferLoadingMask[3];
                         OS_SPrintf(buf58, data_0211e0f8[3], Language_GetResourceIndex());
                         nm = buf58;
                         break;
                     case 4:
-                        r5 = data_021316b4[4];
+                        r5 = gResourceLoadBufferLoadingMask[4];
                         OS_SPrintf(buf58, data_0211e0f8[4], Language_GetResourceIndex());
                         nm = buf58;
                         break;
                     case 5:
-                        r5 = data_021316b4[5];
+                        r5 = gResourceLoadBufferLoadingMask[5];
                         OS_SPrintf(buf58, data_0211e0f8[5], Language_GetResourceIndex());
                         nm = buf58;
                         break;

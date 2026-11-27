@@ -1,13 +1,13 @@
 #include "types.h"
 typedef struct { u32 baseAddress, sizeBytes, freeRegions, allocatedRegions; } N;
 typedef struct { u32 pad[2]; u32 startAddress, sizeBytes; } R;
-extern struct { N *textureHeap; N *paletteHeap; } data_0212f048;
+extern struct { N *textureHeap; N *paletteHeap; } gGraphicsHeapRuntimeState;
 extern u8 gHeapEntryPools[];
 extern void DList_FreeAllToPool(void *, void *);
 extern R *Pool_AllocEntryThunk(void *, u32, u32);
 extern void DList_Append(R *, void *);
 void PaletteHeap_FreeAll(void) {
-    N *heap = data_0212f048.paletteHeap;
+    N *heap = gGraphicsHeapRuntimeState.paletteHeap;
     R *freeRegion;
     DList_FreeAllToPool(&heap->freeRegions, gHeapEntryPools);
     DList_FreeAllToPool(&heap->allocatedRegions, gHeapEntryPools);

@@ -31,7 +31,7 @@ extern void *gEfxCurrentNodeResourceTableSlot;
 extern void *gEfxCurrentElementResourceTableSlot;
 extern void *gEfxCurrentTransformList;
 extern void *gEfxCurrentSequenceSlots;
-extern void *data_02128b80;
+extern void *gEfxCurrentNodeContext;
 extern void G3_MultMtx43(void *p);
 extern void MTX_Scale43_(void *p, s32 a, s32 b, s32 c);
 extern void Efx_CopyInstanceStateToContext(O *o);
@@ -73,7 +73,7 @@ glob:
     gEfxCurrentElementResourceTableSlot = p + 0x228;
     gEfxCurrentSequenceSlots = (u8 *)n + 0x40;
     gEfxCurrentInstance = n;
-    data_02128b80 = (u8 *)n + 0x88;
+    gEfxCurrentNodeContext = (u8 *)n + 0x88;
     Efx_CopyInstanceStateToContext(n);
     EfxNode_DrawAllThunk();
 next:

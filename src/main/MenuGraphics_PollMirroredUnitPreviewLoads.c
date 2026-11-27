@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { s32 f0; u32 f4; u32 f8; u32 fc; u32 f10; u32 f14; u32 f18; u32 f1c; u32 f20; u8 pad[4]; } Ent;
 typedef struct { u32 f0; u32 f4; u32 f8; u32 fc; } P;
-extern Ent data_02130c80[];
+extern Ent gMenuGraphicsFirstUnitPreviewState[];
 extern struct { u8 pad[0x1c]; u32 f1c; } data_02130da0;
 extern struct { u8 pad[0x18]; u32 f18; } data_02130dec;
 extern u32 MenuGraphics_BeginUnitResourceRead(u32, u32 *, u32 *, s32);
@@ -27,7 +27,7 @@ s32 MenuGraphics_PollMirroredUnitPreviewLoads(u8 *a, u32 b) {
     goto cond;
 body:
     {
-        e = &data_02130c80[i];
+        e = &gMenuGraphicsFirstUnitPreviewState[i];
         if (e->f0 == 2) {
             r = 0;
             goto next;
@@ -70,9 +70,9 @@ body:
             if (GraphicsTransferQueue_ContainsTransfer(b, (i + 2) << 5) != 0) goto next;
             e->f0 = 5;
             if (i >= 5) goto next;
-            if (data_02130c80[(u32)(i + 1)].f0 != 1) goto next;
-            data_02130c80[(u32)(i + 1)].f0 = 2;
-            p.f4 = ((Ent *)((u8 *)data_02130c80 + 4))[(u32)(i + 1)].f0;
+            if (gMenuGraphicsFirstUnitPreviewState[(u32)(i + 1)].f0 != 1) goto next;
+            gMenuGraphicsFirstUnitPreviewState[(u32)(i + 1)].f0 = 2;
+            p.f4 = ((Ent *)((u8 *)gMenuGraphicsFirstUnitPreviewState + 4))[(u32)(i + 1)].f0;
             p.f8 = data_02130da0.f1c + 0x1680;
             p.fc = data_02130dec.f18 + 0xa0;
             MenuGraphics_QueueUnitResourceTransfers(&p);

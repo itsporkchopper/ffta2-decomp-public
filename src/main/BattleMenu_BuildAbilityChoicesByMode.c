@@ -1,5 +1,5 @@
 #include "types.h"
-extern struct { u32 pad[1]; u32 f4; } data_02131104;
+extern struct { u32 pad[1]; u32 f4; } gBattleMenuRetainedChoiceState;
 extern u32 Msg_GetString(u32 a, s32 b, s32 c);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 Unit_TestFlagSafe(u32 a, s32 b);
@@ -87,7 +87,7 @@ s32 BattleMenu_BuildAbilityChoicesByMode(S *self, A *a, u8 *b, s32 mode)
         w.b2 = 1;
         self->lo = Unit_BuildFilteredLoadoutAbilityRows(0x40, base, self->f7c, &w);
         a->f0 = 2;
-        a->f34 = Msg_GetString((u16)(data_02131104.f4 + 0x3b8 + 0x800), 0, 0);
+        a->f34 = Msg_GetString((u16)(gBattleMenuRetainedChoiceState.f4 + 0x3b8 + 0x800), 0, 0);
         break;
     case 0:
         w.b0 = self->f5b0;
@@ -99,7 +99,7 @@ s32 BattleMenu_BuildAbilityChoicesByMode(S *self, A *a, u8 *b, s32 mode)
         w.b2 = 0;
         self->lo = Unit_BuildFilteredLoadoutAbilityRows(0x40, base, self->f7c, &w);
         a->f0 = 2;
-        a->f34 = Msg_GetString((u16)(data_02131104.f4 + 0x3b8 + 0x800), 0, 0);
+        a->f34 = Msg_GetString((u16)(gBattleMenuRetainedChoiceState.f4 + 0x3b8 + 0x800), 0, 0);
         break;
     }
     if (Unit_UsesAlternateAbilityCostResource(self->f7c) != 0) {

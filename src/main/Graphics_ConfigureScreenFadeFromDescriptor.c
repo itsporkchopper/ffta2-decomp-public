@@ -21,7 +21,7 @@ typedef struct A {
     u8 fc;
 } A;
 
-extern G data_0212eb3c;
+extern G gGraphicsCurrentScreenFadeValues;
 extern s32 Graphics_CalculateFadeStep(s32 a, s32 b);
 
 s32 Graphics_ConfigureScreenFadeFromDescriptor(A *a)
@@ -32,21 +32,21 @@ s32 Graphics_ConfigureScreenFadeFromDescriptor(A *a)
     }
     a->vol = v;
     if (a->flags & 1) {
-        if (data_0212eb3c.b1 == 0) {
+        if (gGraphicsCurrentScreenFadeValues.b1 == 0) {
             switch (a->mode) {
             case 1:
             case 2:
-                data_0212eb3c.f8 = ((a->vol - 100) << 16) / 100;
+                gGraphicsCurrentScreenFadeValues.f8 = ((a->vol - 100) << 16) / 100;
                 break;
             case 3:
             case 4:
-                data_0212eb3c.f8 = (a->vol << 16) / 100;
+                gGraphicsCurrentScreenFadeValues.f8 = (a->vol << 16) / 100;
                 break;
             }
-            data_0212eb3c.f10 = Graphics_CalculateFadeStep(1, a->fa);
-            data_0212eb3c.b0 = a->fc;
+            gGraphicsCurrentScreenFadeValues.f10 = Graphics_CalculateFadeStep(1, a->fa);
+            gGraphicsCurrentScreenFadeValues.b0 = a->fc;
             if (a->mode == 1 || a->mode == 4) {
-                if (data_0212eb3c.f10 < 0) {
+                if (gGraphicsCurrentScreenFadeValues.f10 < 0) {
                     goto n1;
                 }
             }
@@ -54,24 +54,24 @@ s32 Graphics_ConfigureScreenFadeFromDescriptor(A *a)
 n1:
             ;
         } else {
-            data_0212eb3c.b1 = 0;
+            gGraphicsCurrentScreenFadeValues.b1 = 0;
         }
     }
     if (a->flags & 2) {
-        if (data_0212eb3c.b2 == 0) {
+        if (gGraphicsCurrentScreenFadeValues.b2 == 0) {
             switch (a->mode) {
             case 1:
             case 2:
-                data_0212eb3c.fc = ((a->vol - 100) << 16) / 100;
+                gGraphicsCurrentScreenFadeValues.fc = ((a->vol - 100) << 16) / 100;
                 break;
             case 3:
             case 4:
-                data_0212eb3c.fc = (a->vol << 16) / 100;
+                gGraphicsCurrentScreenFadeValues.fc = (a->vol << 16) / 100;
                 break;
             }
-            data_0212eb3c.f14 = Graphics_CalculateFadeStep(2, a->fa);
+            gGraphicsCurrentScreenFadeValues.f14 = Graphics_CalculateFadeStep(2, a->fa);
             if (a->mode == 1 || a->mode == 4) {
-                if (data_0212eb3c.f14 < 0) {
+                if (gGraphicsCurrentScreenFadeValues.f14 < 0) {
                     goto n2;
                 }
             }
@@ -79,7 +79,7 @@ n1:
 n2:
             ;
         } else {
-            data_0212eb3c.b2 = 0;
+            gGraphicsCurrentScreenFadeValues.b2 = 0;
         }
     }
     return 1;
