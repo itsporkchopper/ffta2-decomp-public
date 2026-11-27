@@ -328,7 +328,7 @@ src/ov007/MenuWidget_StartCellOverlayMove.c:
     complete
     .text       start:0x0213ebe4 end:0x0213eca0
 
-src/ov007/func_ov007_0213eca0.c:
+src/ov007/MenuWidget_SetCellOverlayOrigin.c:
     complete
     .text       start:0x0213eca0 end:0x0213ecbc
 
@@ -368,7 +368,7 @@ src/ov007/MenuWidget_HandleScrollIndicatorMessage.c:
     complete
     .text       start:0x0213ee54 end:0x0213ef98
 
-src/ov007/func_ov007_0213ef98.c:
+src/ov007/MenuWidget_CreateScrollIndicator.c:
     complete
     .text       start:0x0213ef98 end:0x0213efcc
 
@@ -508,15 +508,15 @@ src/ov007/MenuWidget_CreateItemIconTextList.c:
     complete
     .text       start:0x0213f7c8 end:0x0213f800
 
-src/ov007/func_ov007_0213f800.c:
+src/ov007/MenuWidget_GetIconGridCellSize.c:
     complete
     .text       start:0x0213f800 end:0x0213f820
 
-src/ov007/func_ov007_0213f820.c:
+src/ov007/MenuWidget_GetIconGridCellRectangle.c:
     complete
     .text       start:0x0213f820 end:0x0213f8b4
 
-src/ov007/func_ov007_0213f8b4.c:
+src/ov007/MenuWidget_SetMaskedIconListScrollOffset.c:
     complete
     .text       start:0x0213f8b4 end:0x0213f8f0
 
@@ -536,7 +536,7 @@ src/ov007/func_ov007_0213608c.c:
     complete
     .text       start:0x0213608c end:0x021360b4
 
-src/ov007/func_ov007_021360b4.c:
+src/ov007/MenuWidget_RequestIndexedMessageHostClose.c:
     complete
     .text       start:0x021360b4 end:0x02136124
 
@@ -780,7 +780,7 @@ src/ov007/func_ov007_0214018c.c:
     complete
     .text       start:0x0214018c end:0x021401b4
 
-src/ov007/func_ov007_021401b4.c:
+src/ov007/MenuWidget_SetIconGridInputSuppressed.c:
     complete
     .text       start:0x021401b4 end:0x021401dc
 
@@ -788,7 +788,7 @@ src/ov007/func_ov007_021401dc.c:
     complete
     .text       start:0x021401dc end:0x02140214
 
-src/ov007/func_ov007_02140214.c:
+src/ov007/MenuWidget_SetListHostScrollOffset.c:
     complete
     .text       start:0x02140214 end:0x02140250
 
@@ -796,7 +796,7 @@ src/ov007/MenuWidget_NoOpListRowDraw.c:
     complete
     .text       start:0x02140250 end:0x02140258
 
-src/ov007/func_ov007_021400ac.c:
+src/ov007/MenuWidget_GetMaskedIconGridBounds.c:
     complete
     .text       start:0x021400ac end:0x02140104
 
@@ -828,7 +828,7 @@ src/ov007/func_ov007_02141a3c.c:
     complete
     .text       start:0x02141a3c end:0x02141a60
 
-src/ov007/func_ov007_02141a60.c:
+src/ov007/MenuWidget_ReadEntryGridResult.c:
     complete
     .text       start:0x02141a60 end:0x02141b2c
 
@@ -932,7 +932,7 @@ src/ov007/MenuWidget_RequestGridDetailsHidden.c:
     complete
     .text       start:0x02141e88 end:0x02142070
 
-src/ov007/func_ov007_02141138.c:
+src/ov007/MenuWidget_DestroyCompletedGridEntryMessageRequest.c:
     complete
     .text       start:0x02141138 end:0x0214116c
 
