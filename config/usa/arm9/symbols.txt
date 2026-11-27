@@ -8319,10 +8319,15 @@ gItemInfoDetailCachedMessageIds kind:bss addr:0x02132c00
 gItemInfoViewLayoutPrefix kind:bss addr:0x02132c14
 gItemInfoItemDetailLayoutPrefix kind:bss addr:0x02132c76
 gItemInfoDetailAbilityTextYsAndIconX kind:bss addr:0x02132c82
-data_02132c8a kind:bss addr:0x02132c8a
+gItemInfoDetailAbilityIconAndProgressLayout kind:bss addr:0x02132c8a
+data_02132c9a kind:bss addr:0x02132c9a
+gItemInfoAbilityPageTextPositions kind:bss addr:0x02132c9c
+data_02132caa kind:bss addr:0x02132caa
+gItemInfoGroupIconAndItemTextPositions kind:bss addr:0x02132cac
 gItemInfoItemLearningTextYsAndProgressX kind:bss addr:0x02132cb6
 gItemInfoItemProgressYsAndAbilityIconX kind:bss addr:0x02132cbe
-data_02132cc6 kind:bss addr:0x02132cc6
+gItemInfoItemAbilityIconYPositions kind:bss addr:0x02132cc6
+data_02132ccc kind:bss addr:0x02132ccc
 gItemInfoIconClearTransferBuffer kind:bss addr:0x02132cd0
 gItemInfoAbilityProgressBarTemplate kind:bss addr:0x02132d50
 gTitleInitialEffectsSkipped kind:bss addr:0x02132e50
