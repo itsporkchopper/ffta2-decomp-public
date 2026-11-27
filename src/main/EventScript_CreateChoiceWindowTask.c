@@ -8,7 +8,7 @@ typedef struct { u8 pad[4]; s16 **f4; } A;
 extern S *EventScript_CreateTask(s32, s32, s32, void *);
 extern void EventScript_UpdateChoiceWindowTask(void);
 extern s32 UnitData_GetProperty(u8, u8, s32);
-extern void func_02099e50(s32, s32);
+extern void EventScript_EnsureChoiceFaceTexture(s32, s32);
 extern P *Unit_ResolveSelector(u8);
 extern s32 Unit_GetProperty(void *, s32);
 extern void func_020bc948(void);
@@ -41,7 +41,7 @@ S *EventScript_CreateChoiceWindowTask(A *a, u8 *b, s32 c)
             if (r == 0) t->f13 = 0;
         }
         if (t->f13 != 0) {
-            func_02099e50(r, (t->f12 & 1) != 0);
+            EventScript_EnsureChoiceFaceTexture(r, (t->f12 & 1) != 0);
         }
     } else {
         P *p;
@@ -84,7 +84,7 @@ S *EventScript_CreateChoiceWindowTask(A *a, u8 *b, s32 c)
             if (Unit_GetDataProperty(p, fl ? 0x50 : 0x4f) == 0) t->f13 = 0;
         }
         if (t->f13 != 0) {
-            func_02099e50(Unit_GetDataProperty(p, fl ? 0x50 : 0x4f), (t->f12 & 1) != 0);
+            EventScript_EnsureChoiceFaceTexture(Unit_GetDataProperty(p, fl ? 0x50 : 0x4f), (t->f12 & 1) != 0);
         }
     }
     return s;

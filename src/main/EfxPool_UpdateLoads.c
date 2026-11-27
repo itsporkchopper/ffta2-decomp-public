@@ -37,7 +37,7 @@ extern D data_02127f28;
 extern s32 Efx_PollLoadRequest(u32);
 extern u32 Efx_GetLoadSize(u32);
 extern s32 GraphicsTransferQueue_HasNoPendingTransfersOrFrees(void);
-extern s32 func_02023fac(N *);
+extern s32 EfxPool_PollSoundArchiveLoads(N *);
 extern void EfxPool_BeginResourceLoad(N *);
 extern void EfxPool_ImportLoadedResource(N *);
 extern u32 EfxPool_TryCompleteLoadCancellation(N *);
@@ -75,7 +75,7 @@ body:
             break;
         case 8:
             if (GraphicsTransferQueue_HasNoPendingTransfersOrFrees() != 0) {
-                if (func_02023fac(n) != 0) {
+                if (EfxPool_PollSoundArchiveLoads(n) != 0) {
                     n->lo16 = 5;
                     data_02128068.b290 = 0;
                 }

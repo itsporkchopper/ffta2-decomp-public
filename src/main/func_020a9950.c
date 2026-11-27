@@ -4,7 +4,7 @@ typedef struct { u16 h0; u16 h2; u8 a : 1; u8 b : 1; u8 c : 1; } ZZ;
 extern ZZ data_021301ec;
 extern struct { u8 pad[0x14]; u32 f14; } data_02130174;
 extern struct { u8 pad[0x1b0]; s32 f1b0; } data_02130510;
-extern s32 func_020a9804(s32);
+extern s32 MenuGraphics_PrepareSubDisplayForMenu(s32);
 extern void func_020adf88(void);
 extern void func_020a9670(void);
 extern s32 func_020aa05c(void);
@@ -32,7 +32,7 @@ void func_020a9950(T *s)
     u32 p, q;
 goto c1;
 b1: s->cb(1);
-c1: if (func_020a9804(1) == 0) goto b1;
+c1: if (MenuGraphics_PrepareSubDisplayForMenu(1) == 0) goto b1;
     data_02130174.f14 = 0xc;
     if (data_021301ec.b == 1) {
         *(u8 *)((u8 *)&data_02130510 + 0x76d) = 1;

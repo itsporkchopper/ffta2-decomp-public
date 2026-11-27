@@ -15,7 +15,7 @@ extern void EventScript_ReleaseChoiceFaceTexture(void);
 extern void EventScript_StartQueuedModeScript(s32);
 extern void Unit_ResolveSelector(s32);
 extern u32 func_020a48b0(void);
-extern void func_02099e50(u32, s32);
+extern void EventScript_EnsureChoiceFaceTexture(u32, s32);
 extern s32 UiResource_AreLoadsComplete(void);
 extern void Overlay_UnloadCurrent(void);
 
@@ -41,7 +41,7 @@ w2:
     w3:
         if (EventScript_IsQueueActive() != 0) { s->fc(t); goto w3; }
         Unit_ResolveSelector(0x1a);
-        func_02099e50(func_020a48b0(), 1);
+        EventScript_EnsureChoiceFaceTexture(func_020a48b0(), 1);
         t = 1;
     w4:
         if (UiResource_AreLoadsComplete() == 0) { s->fc(t); goto w4; }

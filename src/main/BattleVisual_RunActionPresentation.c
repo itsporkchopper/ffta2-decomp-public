@@ -16,7 +16,7 @@ extern void func_02080f38(ActionPresentationContextAccess *, ActionPresentationI
 extern s32 func_0207c448(ActionPresentationInputAccess *);
 extern void BattleVisual_RunActionAnimationEffects(ActionPresentationContextAccess *, ActionPresentationInputAccess *, void *);
 extern s32 UnitActor_AreAllQueuesEmpty(s32);
-extern void func_0207c410(void *);
+extern void BattleVisual_RequestItemEffectHandleReleases(void *);
 extern void BattleVisual_QueueAnimationAndWaitForQueues(ActionPresentationContextAccess *, ActionPresentationInputAccess *);
 extern void Battle_ClearArrowFrameAndInstances(void);
 extern s32 BattleVisual_IsActiveDisplayListEmptyOrAbsent(void);
@@ -60,7 +60,7 @@ void BattleVisual_RunActionPresentation(ActionPresentationContextAccess *battleC
             queuesEmpty = UnitActor_AreAllQueuesEmpty(Battle_GetContext() + 0x9db8);
         }
     } while (queuesEmpty == 0);
-    func_0207c410(&workspace.resourceStorage[0xc]);
+    BattleVisual_RequestItemEffectHandleReleases(&workspace.resourceStorage[0xc]);
     BattleVisual_QueueAnimationAndWaitForQueues(battleContext, actionContext);
     Battle_ClearArrowFrameAndInstances();
     do {

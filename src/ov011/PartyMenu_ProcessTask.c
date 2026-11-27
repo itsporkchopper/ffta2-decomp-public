@@ -141,17 +141,17 @@ extern void func_ov011_021429cc(PartyMenuEntryAccess *);
 extern void MapCursor_GetTilePosition(s16 *, s32, s16 *);
 extern void *PartyMenu_FindEntryAtTile(PartyMenuTaskContextAccess *, s32, s32);
 extern s32 Unit_GetProperty(void *, s32);
-extern void func_02024cac(void);
+extern void EfxPool_RequestSharedMagicResource(void);
 extern void MenuUnitSprite_CreateAnimationFromEntry(PartyMenuEntryAccess *, s32);
-extern s32 func_02024ccc(void);
+extern s32 EfxPool_IsSharedHandleReady(void);
 extern s32 PartyMenu_IsSpriteResourceQueueEmpty(void);
 extern s32 MenuSpritePalette_CopyBuffer(void);
 extern s32 Task_Create(s32, void *, s32, s32);
 extern void MenuSpritePalette_PollTintTask(void);
 extern void func_ov011_02140fc4(void);
-extern void func_02024cf0(s32, s32, void *, PartyMenuTaskContextAccess *);
+extern void EfxPool_CreateTileInstanceFromSharedHandle(s32, s32, void *, PartyMenuTaskContextAccess *);
 extern void Sound_PlayMenuHenseiEffect(s32);
-extern s32 func_02024d5c(void);
+extern s32 EfxPool_PollSharedHandleRelease(void);
 extern void ItemInfo_RequestRefresh(void);
 extern s32 func_020a2840(s32);
 extern void func_020a2824(void);
@@ -605,21 +605,21 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
         task->state = 0x28;
         return;
     case 40:
-        func_02024cac();
+        EfxPool_RequestSharedMagicResource();
         MenuUnitSprite_CreateAnimationFromEntry(context->selectedEntryRecord, context->b60d);
         task->state = 0x29;
         return;
     case 41:
-        if (func_02024ccc() == 0) return;
+        if (EfxPool_IsSharedHandleReady() == 0) return;
         if (PartyMenu_IsSpriteResourceQueueEmpty() == 0) return;
         if (MenuSpritePalette_CopyBuffer() == 0) return;
         context->auxiliaryTask = Task_Create(5, MenuSpritePalette_PollTintTask, 0, 0xa9);
-        func_02024cf0(context->selectedEntryRecord->tileX, context->selectedEntryRecord->tileY, func_ov011_02140fc4, context);
+        EfxPool_CreateTileInstanceFromSharedHandle(context->selectedEntryRecord->tileX, context->selectedEntryRecord->tileY, func_ov011_02140fc4, context);
         Sound_PlayMenuHenseiEffect(4);
         task->state = 0x2a;
         return;
     case 42:
-        if (func_02024d5c() == 0) return;
+        if (EfxPool_PollSharedHandleRelease() == 0) return;
         if (context->auxiliaryTask == 0) task->state = 0x2b;
         return;
     case 43:

@@ -5,7 +5,7 @@ typedef struct { Obj *head; u16 n; } List;
 typedef struct { u32 f0; List *list; Obj *cur; } G;
 extern G gObjManager;
 extern void func_0204f944(Obj *o);
-extern void func_0204fffc(Obj *o);
+extern void Obj_DrawFramedWindow(Obj *o);
 extern void Obj_DrawListWindow(Obj *o);
 void func_020532e8(void)
 {
@@ -14,7 +14,7 @@ void func_020532e8(void)
 body:
     switch (o->type) {
     case 0: func_0204f944(o); break;
-    case 1: func_0204fffc(o); break;
+    case 1: Obj_DrawFramedWindow(o); break;
     case 2: Obj_DrawListWindow(o); break;
     case 3: break;
     }

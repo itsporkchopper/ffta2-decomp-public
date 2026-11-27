@@ -40,7 +40,7 @@ extern void UiWindow_StartTextRequest(O *o);
 extern void UiWindow_StartChoiceRequest(O *o);
 extern void UiWindow_OpenQueuedMessageRequest(O *o);
 extern void UiWindow_OpenLoadedMessageRequest(O *o);
-extern void func_020e3048(O *o);
+extern void UiWindow_ShowRequestTree(O *o);
 extern R *UiElements_BuildFromLayout(void *p, u32 a, u32 b, O *o);
 extern M *UiElement_FindById(void *p, u32 i);
 extern void UiImage_SetRelativePolygonId(M *m, u32 v);
@@ -72,7 +72,7 @@ void UiWindow_OpenRequest(O *o)
         UiWindow_OpenLoadedMessageRequest(o);
         return;
     case 4:
-        func_020e3048(o);
+        UiWindow_ShowRequestTree(o);
         return;
     }
     o->f84 = o->f1c;

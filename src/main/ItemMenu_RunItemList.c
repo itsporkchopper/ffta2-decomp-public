@@ -87,7 +87,7 @@ extern void *UiObj_Create(void *, s32, void *, s32);
 extern void ItemMenu_HandleCategoryPanelEvent();
 extern void ItemMenu_HandleItemListEvent();
 extern ItemMenuLinkedPanelAccess *ItemMenu_CreateHelpPanel(void);
-extern ItemMenuLinkedPanelAccess *func_02108430(void);
+extern ItemMenuLinkedPanelAccess *ItemMenu_CreateItemListMessageHost(void);
 extern void UiObj_ShowTree(void *);
 extern s32 ItemMenu_BuildItemList(u16 *, s32);
 extern void ItemMenu_SetItemCategory(void *, s32, s32);
@@ -106,7 +106,7 @@ extern void UiList_SetScrollAndSelection(void *, s32, s32, s32);
 extern s32 func_0210aa3c(void);
 extern void ItemMenu_SetEquipmentListState(s32);
 extern void UiObj_SetHitTestEnabled();
-extern s32 func_0210a5f8(s32);
+extern s32 ItemMenu_ReadEquipmentListResult(s32);
 extern void ItemMenu_DismissPanels(s32, s32, void *, void *, void *, void *, void *);
 extern void Sound_PlayMenuEffect(s32);
 extern s32 ItemMenu_GetEquipmentListState(void);
@@ -190,7 +190,7 @@ void ItemMenu_RunItemList(ItemMenuYieldAccess *task)
     categoryPanel = UiObj_Create(0, 0x21c, ItemMenu_HandleCategoryPanelEvent, 0);
     listPanel = UiObj_Create(0, 0x210, ItemMenu_HandleItemListEvent, 0);
     helpPanel = ItemMenu_CreateHelpPanel();
-    linkedPanel = func_02108430();
+    linkedPanel = ItemMenu_CreateItemListMessageHost();
     categoryPanel->nextPanel = listPanel;
     listPanel->previousPanel = categoryPanel;
     listPanel->nextPanel = helpPanel;
@@ -308,7 +308,7 @@ L_92b8:
             UiObj_SetHitTestEnabled(listPanel->listWidget, 0);
         }
     }
-    switch (func_0210a5f8(0)) {
+    switch (ItemMenu_ReadEquipmentListResult(0)) {
     case 2:
         task->yieldCallback(1);
         ItemMenu_SetEquipmentListState(3);

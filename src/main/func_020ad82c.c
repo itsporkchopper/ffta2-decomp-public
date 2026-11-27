@@ -7,7 +7,7 @@ extern Slot data_02130510[];
 extern u32 func_020a5524(u32, u32 *, u32 *, s32);
 extern s32 func_020a5970(u32);
 extern void MenuGraphics_ResetUnitResourceSlot(void);
-extern void func_020a6c08(void *);
+extern void MenuGraphics_RebuildUnitStatusIconSelection(void *);
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
@@ -38,7 +38,7 @@ body2:
     {
         Slot *s = &data_02130510[i];
     if (s->f0 == a) {
-        func_020a6c08(&s->f4[0xc]);
+        MenuGraphics_RebuildUnitStatusIconSelection(&s->f4[0xc]);
         return;
     }
     }

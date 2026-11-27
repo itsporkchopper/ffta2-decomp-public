@@ -15,7 +15,7 @@ typedef struct { u8 pad[0xc]; u32 f0c; } G;
 extern C *gEfxCurrentCommandContext;
 extern C **gEfxCurrentSequenceContext;
 extern G *gEfxCurrentInstance;
-extern s32 func_0203882c(E *, C *);
+extern s32 EfxCommand_ExecuteScheduledEntry(E *, C *);
 
 #pragma opt_lifetimes off
 #pragma opt_propagation off
@@ -44,7 +44,7 @@ b1:
     if (e->f1 != 2) goto n1;
     if (e->fc + 1 < (c->f8 >> 12)) goto n1;
     if (e->f8 > (c->f8 >> 12)) { mv = 1; goto n1; }
-    if (func_0203882c(e, c) == 0) fl = 1;
+    if (EfxCommand_ExecuteScheduledEntry(e, c) == 0) fl = 1;
     mv = 1;
     if (gEfxCurrentSequenceContext[idx] == 0) return 0;
 n1:
@@ -67,7 +67,7 @@ b2:
     }
     if (e->f1 != 1) goto n2;
     if (e->f8 <= c->f6) goto n2;
-    func_0203882c(e, c);
+    EfxCommand_ExecuteScheduledEntry(e, c);
     mv = 1;
 n2:
     i++;

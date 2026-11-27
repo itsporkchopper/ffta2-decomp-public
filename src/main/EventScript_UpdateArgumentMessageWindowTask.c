@@ -13,7 +13,7 @@ extern void Text_SetPrimaryArgument(u32 a);
 extern void Text_SetSecondaryArgument(u32 a);
 extern u32 EventScript_GetResult();
 extern s32 Text_LoadInlineItemIcon(u32 a, u32 b);
-extern void func_0204bce8(u32 a);
+extern void Text_ReleaseInlineItemIconResources(u32 a);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 EventScript_GetMessageData(void);
 extern u32 func_02093c1c(void);
@@ -107,7 +107,7 @@ void EventScript_UpdateArgumentMessageWindowTask(S *s)
         }
         break;
     case 4:
-        func_0204bce8(0);
+        Text_ReleaseInlineItemIconResources(0);
         EventScript_FinalizeTaskContext(s);
         break;
     }

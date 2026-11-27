@@ -59,7 +59,7 @@ extern void Task_Kill(void *);
 extern void EventScript_DestroyQueueTask(void);
 extern void WorldMap_DestroyAreaLabel(void);
 extern void func_02026e88(void);
-extern void func_02083d20(void);
+extern void Scene_ReleaseUiResources(void);
 extern void UiResource_FreeLoadedData(void *);
 extern void UiTexture_ReleaseAll(void);
 extern void UiResource_ReleaseAllLoadRequests(void);
@@ -115,7 +115,7 @@ void WorldMap_Exit(Self *self)
     WorldMap_DestroyAreaLabel();
     gWorldMap->b8393 = 0;
     func_02026e88();
-    func_02083d20();
+    Scene_ReleaseUiResources();
     UiResource_FreeLoadedData(gWorldMap->f18c);
     UiResource_FreeLoadedData(data_0212f280);
     data_0212f280 = 0;

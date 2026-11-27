@@ -1,7 +1,7 @@
 #include "types.h"
 extern s32 data_02131100;
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern void func_020e06e4(s32 a, void *b);
+extern void UiWindow_ReplaceAlternatingTextRequest(s32 a, void *b);
 extern void func_020e086c(s32 v);
 extern s32 MsgGroup_GetLoadState(s32 a);
 extern void Msg_LoadGroup(s32 a, s32 b, s32 c);
@@ -50,7 +50,7 @@ s32 BattleMenu_BuildAbilityGroupChoices(S *self, A *a, u8 *b)
     u32 v;
     s32 n = 0;
     MI_CpuFill8(buf, 0, 12);
-    func_020e06e4(n, buf);
+    UiWindow_ReplaceAlternatingTextRequest(n, buf);
     func_020e086c(n);
     data_02131100 = n;
     MI_CpuFill8(&w, n, 4);

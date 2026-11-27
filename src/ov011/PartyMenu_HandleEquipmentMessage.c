@@ -45,7 +45,7 @@ typedef struct {
 extern s32 ItemInfo_GetDetailView(void);
 extern void ItemMenu_SetEquipmentListInputEnabled(s32);
 extern void ItemMenu_RequestEquipmentList(void *, u8);
-extern s32 func_0210a5f8(void *);
+extern s32 ItemMenu_ReadEquipmentListResult(void *);
 extern void ItemInfo_ShowItemComparison(u16);
 extern s32 ItemMenu_GetEquipmentListInputEnabled(void);
 extern s32 func_0210ac14(void);
@@ -94,7 +94,7 @@ s32 PartyMenu_HandleEquipmentMessage(PartyMenuEquipmentWindowAccess *self, u32 *
         ItemMenu_SetEquipmentListInputEnabled(0);
         ItemMenu_RequestEquipmentList(unit, self->w90);
         self->f1 = self->context->b11;
-        func_0210a5f8(&self->w88);
+        ItemMenu_ReadEquipmentListResult(&self->w88);
         if (detailView != 2) {
             ItemInfo_ShowItemComparison(self->selectedItemId);
         }
@@ -103,7 +103,7 @@ s32 PartyMenu_HandleEquipmentMessage(PartyMenuEquipmentWindowAccess *self, u32 *
     case 12:
         if (ItemMenu_GetEquipmentListInputEnabled() != 0) {
             if (self->phase == 1) {
-                if (func_0210a5f8(0) == 3) {
+                if (ItemMenu_ReadEquipmentListResult(0) == 3) {
                     if (func_0210ac14() == 0) {
                         u32 pressedInputBits = Pad_GetPressed();
                         if (Touch_GetFlags() & 2) {
@@ -128,7 +128,7 @@ s32 PartyMenu_HandleEquipmentMessage(PartyMenuEquipmentWindowAccess *self, u32 *
     case 8:
         switch (self->phase) {
         case 1:
-            switch (func_0210a5f8(&self->w88)) {
+            switch (ItemMenu_ReadEquipmentListResult(&self->w88)) {
             case 2:
                 ItemMenu_SetEquipmentListInputEnabled(1);
                 break;
@@ -233,7 +233,7 @@ s32 PartyMenu_HandleEquipmentMessage(PartyMenuEquipmentWindowAccess *self, u32 *
                     self->f0 = 1;
                 }
             } else {
-                func_0210a5f8(&self->w88);
+                ItemMenu_ReadEquipmentListResult(&self->w88);
                 if (ItemInfo_RequestItemTransition(self->selectedItemId, 0, 0) != 0) {
                     self->f1 = 1;
                     self->f0 = 1;

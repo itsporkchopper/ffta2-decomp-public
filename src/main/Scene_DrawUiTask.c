@@ -12,7 +12,7 @@ extern s32 Scene_GetSubmode(void);
 extern void UiObj_RenderMatchingRootTrees();
 extern void func_020532e8(void);
 extern void TextObject_DrawListWithInlineGraphics(void);
-extern void func_02087eb8();
+extern void Graphics_DrawFadeOverlay();
 extern void func_020ab68c(void);
 extern void UnitActor_DrawStatusIcons(void);
 void Scene_DrawUiTask(void)
@@ -38,13 +38,13 @@ void Scene_DrawUiTask(void)
         TextObject_DrawListWithInlineGraphics();
         break;
     case 3:
-        func_02087eb8(d);
+        Graphics_DrawFadeOverlay(d);
         UiObj_RenderMatchingRootTrees(0);
         func_020532e8();
         TextObject_DrawListWithInlineGraphics();
         break;
     case 2:
-        func_02087eb8(d);
+        Graphics_DrawFadeOverlay(d);
         UiObj_RenderMatchingRootTrees(0);
         func_020532e8();
         TextObject_DrawListWithInlineGraphics();
@@ -63,7 +63,7 @@ void Scene_DrawUiTask(void)
         TextObject_DrawListWithInlineGraphics();
         break;
     case 9:
-        func_02087eb8(d);
+        Graphics_DrawFadeOverlay(d);
         UiObj_RenderMatchingRootTrees(0);
         func_020532e8();
         TextObject_DrawListWithInlineGraphics();

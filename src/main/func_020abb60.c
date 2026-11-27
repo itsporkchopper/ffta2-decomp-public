@@ -28,7 +28,7 @@ extern void Battle_CopyCachedUnitOrder(void *, s32, s32);
 extern s32 FX_DivS32(s32, s32);
 extern s32 Unit_GetProperty(s32, s32);
 extern s32 func_020a5da0(s32);
-extern void func_020a6c08(void *, s32);
+extern void MenuGraphics_RebuildUnitStatusIconSelection(void *, s32);
 extern void func_020adb38(void);
 extern void func_020adbf4(s32);
 #pragma opt_strength_reduction off
@@ -221,7 +221,7 @@ b4:
     d5:
         ;
     }
-    func_020a6c08(e->sub, e->id);
+    MenuGraphics_RebuildUnitStatusIconSelection(e->sub, e->id);
 n4:
     i++;
 c4:

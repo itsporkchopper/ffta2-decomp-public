@@ -4,9 +4,9 @@ extern struct { u8 pad[0xa]; u8 fa; u8 fb; } data_0212ee1e;
 extern s32 EventScript_GetSceneTransitionState(void);
 extern void EventScript_SetSceneTransitionState(s32);
 extern s32 Map_IsInitialized(void);
-extern void func_02088a54(void);
+extern void EventScript_RequestSelectedMapAndEfxLoad(void);
 extern s32 Scene_IsMapAndRequiredEfxReady(void);
-extern void func_02088b00(void);
+extern void EventScript_InitializeLoadedMapAndEfx(void);
 extern s32 FileEntry_AreAllDone(void);
 extern void FileEntry_SetReadChunkSize(s32);
 extern void EventScript_BeginMapUnload(void);
@@ -38,13 +38,13 @@ s32 EventScript_ProcessSceneTransition(void)
     switch (EventScript_GetSceneTransitionState()) {
     case 1:
         if (Map_IsInitialized() != 0) {
-            func_02088a54();
+            EventScript_RequestSelectedMapAndEfxLoad();
             EventScript_SetSceneTransitionState(2);
         }
         break;
     case 2:
         if (Scene_IsMapAndRequiredEfxReady() != 0) {
-            func_02088b00();
+            EventScript_InitializeLoadedMapAndEfx();
             EventScript_SetSceneTransitionState(3);
         }
         break;

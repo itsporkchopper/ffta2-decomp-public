@@ -63,7 +63,7 @@ extern void func_02075690(u32, Rs *, s32, u32, u32);
 extern void Mem_Free(void *);
 extern u16 func_02077008(void);
 extern s32 func_02048ca8(u16);
-extern u32 func_020fbe20(u8 *, u32, u32, u32);
+extern u32 BattleMapObject_SelectTileItemAndRequestInventoryIncrement(u8 *, u32, u32, u32);
 extern void func_02082f30(u8 *, void *, u32, u8 *, s32, u32);
 extern void func_02072690(u32, E *);
 extern s32 abs(s32);
@@ -381,7 +381,7 @@ u32 func_02077520(u32 p0, u8 *g0, A *d0, u32 a3, u8 p4, u8 p5, u16 p6, s32 p7, v
     if (func_02048ca8((u16)e->a.fc) != 0) {
         MI_CpuFill8(res3b4, 0, 0xb0);
         func_020770c4(g, d, e, p13, p7);
-        res3b4[0].f8 = func_020fbe20(g + 0xc728, d->x, d->y, e->f38);
+        res3b4[0].f8 = BattleMapObject_SelectTileItemAndRequestInventoryIncrement(g + 0xc728, d->x, d->y, e->f38);
         res3b4[0].f0 = 0x40;
         func_02075690(p0, res3b4, 1, e->f38, 0);
         e->f35 = 0xa;

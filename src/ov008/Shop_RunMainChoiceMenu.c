@@ -13,7 +13,7 @@ extern void (*gShopMainChoiceCallbacks[])(S *s);
 
 extern void *Unit_ResolveSelector(u32 a);
 extern u32 func_020a48b0(void *object);
-extern void func_02099e50(u32 a, u32 b);
+extern void EventScript_EnsureChoiceFaceTexture(u32 a, u32 b);
 extern u32 UiResource_AreLoadsComplete(void);
 extern u32 func_0210a5a8(void);
 extern void func_0210a5e4(void);
@@ -47,7 +47,7 @@ u32 Shop_RunMainChoiceMenu(S *s)
     idx = 0;
     fl1 = idx;
     prev = 5;
-    func_02099e50(func_020a48b0(Unit_ResolveSelector(0x1a)), 1);
+    EventScript_EnsureChoiceFaceTexture(func_020a48b0(Unit_ResolveSelector(0x1a)), 1);
 w0:
     if (UiResource_AreLoadsComplete() == 0) {
         s->cb(1);

@@ -53,7 +53,7 @@ extern void func_020f5b00(u32 a, void *b);
 extern void MenuWidget_SetResourceSource(u32 a);
 extern void MenuWidget_SetVariantSelector(u32 a);
 extern void MapCursor_EnsureUpdateAndDrawTasks(void);
-extern void func_020893c0(void);
+extern void MapCursor_StopUpdateAndDrawTasks(void);
 extern u32 Task_Create(u32 a, void *b, u32 c, u32 d);
 extern void Task_Kill(u32 a);
 extern void func_ov007_02132ff4(void);
@@ -142,7 +142,7 @@ u32 ClanPub_HandleMessage(ClanPubWindowAccess *window, ClanPubMessageAccess *mes
             window->b0 = 0;
         }
         ResourceLoad_RequestDestroy(window->resourceLoadHandle);
-        func_020893c0();
+        MapCursor_StopUpdateAndDrawTasks();
         if (window->f2d8 != 0) {
             Task_Kill(window->f2d8);
             window->f2d8 = 0;

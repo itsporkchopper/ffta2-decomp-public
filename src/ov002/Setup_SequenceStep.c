@@ -20,18 +20,18 @@ extern void func_02093e24(void);
 extern void UiResourceBatch_InitPool(void);
 extern void UiResource_ClearLoadRequests(void);
 extern void UiTexture_InitCache(void);
-extern void func_020da8a0(void);
+extern void Setup_InitializeRuntimeDefaults(void);
 extern s32 SystemData_PollLoads(void);
 extern void EventScript_FinishArchiveIndexLoads(void);
 extern void UiResource_FinalizeMenuColorAndIconTableLoads(void);
-extern void func_020a4890(void);
+extern void UiResource_FinishFaceArchiveIndexLoad(void);
 extern void SystemData_LoadTable(s32, s32);
 extern void ResourceLoad_BeginEntryDataPairLoads(s32, s32);
 extern s32 ResourceLoad_PollEntryDataPairLoads(void);
 extern void func_020966f0(s32);
 extern void ResourceLoad_ReleaseEntryDataPair(void);
 extern void SystemData_FreeTable(s32);
-extern void func_020da8c4(void);
+extern void Setup_StartInitialEventScript(void);
 extern s32 EventScript_IsQueueActive(void);
 extern void Sound_UnloadCommonBanks(s32);
 extern void Sound_RequestCommonBanks(s32);
@@ -61,7 +61,7 @@ void Setup_SequenceStep(O *o) {
         UiResourceBatch_InitPool();
         UiResource_ClearLoadRequests();
         UiTexture_InitCache();
-        func_020da8a0();
+        Setup_InitializeRuntimeDefaults();
         o->state = 2;
         break;
     case 2:
@@ -69,7 +69,7 @@ void Setup_SequenceStep(O *o) {
         if (SystemData_PollLoads() == 0) break;
         EventScript_FinishArchiveIndexLoads();
         UiResource_FinalizeMenuColorAndIconTableLoads();
-        func_020a4890();
+        UiResource_FinishFaceArchiveIndexLoad();
         SystemData_LoadTable(3, -1);
         SystemData_LoadTable(2, -1);
         o->state = 3;
@@ -85,7 +85,7 @@ void Setup_SequenceStep(O *o) {
         ResourceLoad_ReleaseEntryDataPair();
         SystemData_FreeTable(2);
         SystemData_FreeTable(3);
-        func_020da8c4();
+        Setup_StartInitialEventScript();
         o->state = 5;
         break;
     case 5:

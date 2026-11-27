@@ -47,7 +47,7 @@ extern void func_020f5b0c(u16);
 extern s32 func_020f5904(u16);
 extern s32 func_020fbfc0(u16);
 extern s32 func_020fbe50(u32, s32);
-extern s32 func_020fd7cc(s32, u16 *, s32);
+extern s32 UiWindow_CreateSegmentedTextSequenceHost(s32, u16 *, s32);
 extern s32 func_020e51f0(s32, const char *);
 extern s32 func_020ffdcc(u16, s32, s32);
 extern void func_020f5574(u16);
@@ -122,7 +122,7 @@ void func_020fff5c(W *self, s32 st)
             self->fa8 = 0;
             break;
         }
-        self->fa8 = func_020fd7cc(v, &self->h98, r2);
+        self->fa8 = UiWindow_CreateSegmentedTextSequenceHost(v, &self->h98, r2);
         break;
     }
     case 5:
@@ -137,14 +137,14 @@ void func_020fff5c(W *self, s32 st)
         }
         break;
     case 8:
-        self->fa8 = func_020fd7cc(4, &self->h98, 0);
+        self->fa8 = UiWindow_CreateSegmentedTextSequenceHost(4, &self->h98, 0);
         self->cnt = 10;
         break;
     case 9:
         self->h9a = self->arr[self->b7e];
         self->b9c = func_020f5904(self->h9a);
         self->f94 = func_020fbe50(self->h9a, 1);
-        self->fa8 = func_020fd7cc(1, &self->h98, self->f94);
+        self->fa8 = UiWindow_CreateSegmentedTextSequenceHost(1, &self->h98, self->f94);
         break;
     case 10: {
         u16 h = self->arr[self->b7e];
@@ -156,7 +156,7 @@ void func_020fff5c(W *self, s32 st)
         break;
     }
     case 12:
-        self->fa8 = func_020fd7cc(2, &self->h98, self->f94);
+        self->fa8 = UiWindow_CreateSegmentedTextSequenceHost(2, &self->h98, self->f94);
         break;
     case 13:
         self->fac = func_020ffdcc(self->h98, 1, func_020e51f0(self->fb4, data_0211e698));
@@ -168,13 +168,13 @@ void func_020fff5c(W *self, s32 st)
         }
         break;
     case 15:
-        self->fa8 = func_020fd7cc(6, &self->h98, 0);
+        self->fa8 = UiWindow_CreateSegmentedTextSequenceHost(6, &self->h98, 0);
         break;
     case 17:
         self->b7f = func_020f52dc(0x200, &self->h98, 1);
         break;
     case 18:
-        self->fa8 = func_020fd7cc(5, &self->h98, 0);
+        self->fa8 = UiWindow_CreateSegmentedTextSequenceHost(5, &self->h98, 0);
         func_020f5970(self->h98);
         break;
     case 20:

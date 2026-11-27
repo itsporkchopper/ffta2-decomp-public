@@ -15,7 +15,7 @@ extern void GX_SetGraphicsMode(s32, s32, s32);
 extern void GX_SetBankForLCDC(s32);
 extern s32 DualScreen3D_IsEffectActive(void);
 extern s32 func_02086dfc(s32);
-extern void func_0204a3cc(s32, s32, s32);
+extern void Graphics_ConfigureDualScreenHBlankLayerSplit(s32, s32, s32);
 
 void DualScreen3D_SwapOnVBlank(void)
 {
@@ -60,10 +60,10 @@ void DualScreen3D_SwapOnVBlank(void)
     }
     gDualScreen3D.f14++;
     switch (gDualScreen3D.f10) {
-    case 0: func_0204a3cc(0, 0, 0); return;
-    case 1: func_0204a3cc(1, 0, 1); return;
-    case 2: func_0204a3cc(1, 0, 0); return;
-    case 3: func_0204a3cc(1, 1, 1); return;
-    case 4: func_0204a3cc(1, 1, 0); return;
+    case 0: Graphics_ConfigureDualScreenHBlankLayerSplit(0, 0, 0); return;
+    case 1: Graphics_ConfigureDualScreenHBlankLayerSplit(1, 0, 1); return;
+    case 2: Graphics_ConfigureDualScreenHBlankLayerSplit(1, 0, 0); return;
+    case 3: Graphics_ConfigureDualScreenHBlankLayerSplit(1, 1, 1); return;
+    case 4: Graphics_ConfigureDualScreenHBlankLayerSplit(1, 1, 0); return;
     }
 }

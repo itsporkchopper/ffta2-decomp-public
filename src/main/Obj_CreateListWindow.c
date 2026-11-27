@@ -73,7 +73,7 @@ extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 Pad_GetHeld(void);
 extern s32 Pad_GetPressed(void);
 extern s32 Pad_GetRepeat(void);
-extern R *func_02055550(Q **o, s32 mode);
+extern R *Obj_GetListFrameTextureRects(Q **o, s32 mode);
 extern void Obj_InitBaseState(O *o);
 extern s32 func_0205575c(O *o, A *a);
 extern void func_02055088(O *o, A *a, u8 *b, s32 c);
@@ -122,7 +122,7 @@ s32 Obj_CreateListWindow(A *a, u8 *b)
     o->h82e = 2;
     { s32 mode = a->f10;
     o->f684 = mode;
-    r = func_02055550(p20, mode); }
+    r = Obj_GetListFrameTextureRects(p20, mode); }
     o->b907 = a->f48b4 & 1;
     o->f67c = a->f0;
     o->f678 = a->f4;

@@ -128,7 +128,7 @@ extern s32 UiTextPanel_GetTouchStateById(s32 a);
 extern void UiTextPanel_SetNormalBrightnessById(s32 a, s32 b);
 extern u32 Pad_GetPressed(void);
 extern void Sound_PlayMenuEffect(s32 a);
-extern void func_020bf788(S *s);
+extern void BattleMenu_UpdateSelectedChoiceText(S *s);
 extern u32 func_020bf400(S *s);
 extern u32 BattleMenu_ToggleOrUpdateHelpWindow(S *s, s32 a);
 extern s32 func_020bf380(S *s);
@@ -194,7 +194,7 @@ s32 func_020bf890(S *s, u32 *msg)
     case 13:
         switch (msg[1]) {
         case 0x8000:
-            func_020bf788(s);
+            BattleMenu_UpdateSelectedChoiceText(s);
             if (UiTextPanel_GetStateById(0x10) == 4) {
                 s32 f;
                 f = func_020bf400(s) == 0xffff ? 0 : (f = 0, 1);
@@ -234,7 +234,7 @@ s32 func_020bf890(S *s, u32 *msg)
             if ((Pad_GetPressed() & 0x800) || UiTextPanel_GetTouchStateById(0x10) == 3) {
                 u32 st;
                 Sound_PlayMenuEffect(8);
-                func_020bf788(s);
+                BattleMenu_UpdateSelectedChoiceText(s);
                 UiObj_SendControlEvent(s, 0x8003, Obj_GetSelectedItemById(s->f84));
                 st = s->w2.st;
                 if (st == 6) {
@@ -292,7 +292,7 @@ s32 func_020bf890(S *s, u32 *msg)
             if (func_020919a4() != 0) {
                 if (HelpWindow_IsClosed() != 0) {
                     u32 st;
-                    func_020bf788(s);
+                    BattleMenu_UpdateSelectedChoiceText(s);
                     UiObj_SendControlEvent(s, 0x8003, Obj_GetSelectedItemById(s->f84));
                     st = s->w2.st;
                     if (st == 6) {

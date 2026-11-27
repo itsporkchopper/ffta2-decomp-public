@@ -12,7 +12,7 @@ extern s32 Text_IsControlCode(u32 c);
 extern u32 Text_GetControlArgument(u8 *p);
 extern u32 Text_GetControlCode(u32 c);
 extern s32 EventMessage_GetTokenAdvance(u8 *p, s32 v);
-extern void func_020845a0(s32 v);
+extern void Text_QueueFontPaletteEntryUpload(s32 v);
 extern u32 SubBgChar_AllocTiles(s32 a, s32 b);
 extern void TransferQueue_PushAndFree(s32 a, s32 b, void *c, s32 d);
 extern void TransferQueue_Push(s32 a, s32 b, void *c, s32 d);
@@ -182,7 +182,7 @@ c7:
 c6:
         if (r4 < o[0x371]) goto b6;
     }
-    func_020845a0(*(s32 *)(o + 0x384));
+    Text_QueueFontPaletteEntryUpload(*(s32 *)(o + 0x384));
     switch (*(u32 *)(o + 0x388)) {
     case 0: sp18 = 0x18; break;
     case 1: sp18 = 0x19; break;

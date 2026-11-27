@@ -1,11 +1,11 @@
 #include "types.h"
 
-extern s32 func_020f00d4(void);
+extern s32 Unit_GetRandomItemFromStockRecord(void);
 extern void Text_SetPrimaryArgument(void);
 
 s32 EventScript_ReadRandomStockItemForText(void)
 {
-    s32 r = func_020f00d4();
+    s32 r = Unit_GetRandomItemFromStockRecord();
     Text_SetPrimaryArgument();
     return r;
 }

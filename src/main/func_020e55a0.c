@@ -3,7 +3,7 @@
 typedef struct S { u8 pad[0xa8]; u32 pad2 : 9; s32 f : 1; } S;
 
 extern s32 UiWindow_GetRequestObjectId(S *o);
-extern void func_020539dc(s32 a, u32 b);
+extern void Obj_SetTextSuppressedById(s32 a, u32 b);
 
 void func_020e55a0(S *o, s32 flag)
 {
@@ -15,5 +15,5 @@ void func_020e55a0(S *o, s32 flag)
     o->f = r4;
     r = UiWindow_GetRequestObjectId(o);
     if (r == -1) return;
-    func_020539dc(r, r4);
+    Obj_SetTextSuppressedById(r, r4);
 }

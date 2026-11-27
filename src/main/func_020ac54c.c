@@ -17,7 +17,7 @@ extern void func_020a5e60(s32);
 extern void func_020a5dec(void *);
 extern s32 Unit_GetProperty(s32, s32);
 extern s32 FX_DivS32(s32, s32);
-extern void func_020a6c08(void *, s32);
+extern void MenuGraphics_RebuildUnitStatusIconSelection(void *, s32);
 extern void func_020ac4c8(s32);
 #pragma opt_strength_reduction off
 s32 func_020ac54c(void) {
@@ -61,7 +61,7 @@ b2:
     e->f4 = i == 0 ? data_0211d2ac.f18 : data_0211d2be[i];
     e->fa = i == 0 ? data_0211d2ac.f10 : data_0211d2bc[i];
     e->fc = FX_DivS32(e->fa - e->f4, 10);
-    func_020a6c08(e->sub, e->id);
+    MenuGraphics_RebuildUnitStatusIconSelection(e->sub, e->id);
     i++;
 c2:
     if (i < 9) goto b2;

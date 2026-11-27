@@ -3,9 +3,9 @@ typedef struct { u32 f0, f4, p8, pc, f10, f14, f18, f1c; } S;
 typedef struct { u32 f0, f4; u32 p8; u32 fc; S *f10; u32 f14, f18; float f1c; s16 f20, f22, f24; u8 p26[3]; u8 f29, p2a[6]; u8 f30; } E;
 typedef struct { u8 p[0x18]; void *f18; } T;
 typedef struct { u8 p[0x6b8]; u32 f6b8; u8 p2[0x2c]; u32 f6e8; } G;
-extern BOOL func_020ee310(G *, u32);
-extern void func_020ee6c8(G *, u16 *, u32, s16 *);
-extern E *func_020ee7b8(G *, u32, u32, u32, u32);
+extern BOOL BattleVisual_AcquireDisplayResource(G *, u32);
+extern void BattleVisual_CalculateDisplayOverlapOffset(G *, u16 *, u32, s16 *);
+extern E *BattleVisual_CreateDisplayInstance(G *, u32, u32, u32, u32);
 extern u8 *List_FindByKey(u32, u32);
 extern T *func_020e8d64(S *, u32);
 extern void func_020ee96c();
@@ -34,9 +34,9 @@ BOOL func_020eeae0(G *g, u32 v, u16 *p, u32 c)
             return 0;
         }
     }
-    if (func_020ee310(g, id) == 0) return 0;
-    func_020ee6c8(g, p, c, off);
-    e = func_020ee7b8(g, v, 0, t, 6);
+    if (BattleVisual_AcquireDisplayResource(g, id) == 0) return 0;
+    BattleVisual_CalculateDisplayOverlapOffset(g, p, c, off);
+    e = BattleVisual_CreateDisplayInstance(g, v, 0, t, 6);
     if (e == 0) return 0;
     e->f30 = c;
     *(Pt *)&e->f20 = *(Pt *)p;

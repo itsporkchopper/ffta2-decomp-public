@@ -33,7 +33,7 @@ extern void func_0208c564(void *, void *);
 extern s32 Map_StepViewScaleInterpolation(void *);
 extern void Mem_Free(void *);
 extern void Scene3D_ReleaseEnvironmentResources(void);
-extern void func_020d5d08(void);
+extern void Scene3D_UpdateWeatherAndBackdropState(void);
 extern void Map_ResetViewAndRenderState(void);
 extern void Map_ReleaseContext(void);
 
@@ -83,5 +83,5 @@ void Map_ProcessRuntimeState(void)
         if (gMapControl->fl.b1 != 0) Map_ReleaseContext();
         break;
     }
-    if (gMapControl->fl.b5 != 0) func_020d5d08();
+    if (gMapControl->fl.b5 != 0) Scene3D_UpdateWeatherAndBackdropState();
 }

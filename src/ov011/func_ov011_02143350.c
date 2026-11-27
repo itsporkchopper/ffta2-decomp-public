@@ -31,7 +31,7 @@ extern s32 ResourceHeap_Alloc(s32, s32);
 extern void Sound_RequestCommonBanks(s32);
 extern void ItemIcon_StartPaletteLoad(s32);
 extern void ItemIcon_StartBankRead(s32, s32);
-extern void func_020887f8(void);
+extern void Scene_EnsureSharedWindowTextures(void);
 extern void *UiLayout_Load(void *, s32);
 extern void MenuSprites_StartContextCreationTask(s32);
 extern s32 Scene_FinishSharedWindowTextureRebinding(void);
@@ -110,7 +110,7 @@ s32 func_ov011_02143350(void) {
         if (func_0208ac10() != 5) {
             ItemIcon_StartBankRead(2, g->w1c + 0x10000);
         }
-        func_020887f8();
+        Scene_EnsureSharedWindowTextures();
         data_0212f28c = UiLayout_Load(gBtStatusDslResourceName, 2);
         data_0212f280 = UiLayout_Load(gHelpDslResourceName, 2);
         MenuSprites_StartContextCreationTask(6);

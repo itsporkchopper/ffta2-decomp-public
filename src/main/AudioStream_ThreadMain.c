@@ -7,7 +7,7 @@ extern s8 gAudioStreamPauseState;
 extern void AudioStream_RefillBuffer(s32 a);
 extern void AudioStream_ProcessPause(void);
 extern void AudioStream_UpdateVolumeFade(void);
-extern void func_0201e204(void);
+extern void CallbackQueue_YieldToInitializingThread(void);
 
 void AudioStream_ThreadMain(void)
 {
@@ -22,6 +22,6 @@ void AudioStream_ThreadMain(void)
             }
         }
         AudioStream_UpdateVolumeFade();
-        func_0201e204();
+        CallbackQueue_YieldToInitializingThread();
     }
 }

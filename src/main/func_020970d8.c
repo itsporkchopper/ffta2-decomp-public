@@ -19,7 +19,7 @@ extern void UnitActor_SetAlphaByUnit(void *, s32);
 extern void UnitActor_SetAlphaFactorByUnit(void *, s32);
 extern void UnitActor_LockAlphaFactorByUnit(void *);
 extern B *func_020ba37c(s32);
-extern void func_020fa8f4(u8 *, void *);
+extern void BattleMapObject_CreateForTileData(u8 *, void *);
 extern void func_020972e0(void);
 
 static inline BOOL t20(void *o) { return (Unit_GetProperty(o, 8) & 0x20) != 0; }
@@ -83,7 +83,7 @@ body2:
         B *b = func_020ba37c(i);
         if (b != 0) {
             b->f17 = b->f18;
-            func_020fa8f4(Battle_GetContext() + 0x328 + 0xc400, b);
+            BattleMapObject_CreateForTileData(Battle_GetContext() + 0x328 + 0xc400, b);
         }
     }
     i++;

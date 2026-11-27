@@ -1,6 +1,6 @@
 #include "types.h"
-extern void func_02084560();
+extern void Text_ReleaseFontPaletteAllocation();
 void func_020843fc()
 {
-    func_02084560();
+    Text_ReleaseFontPaletteAllocation();
 }

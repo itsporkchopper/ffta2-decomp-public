@@ -6,7 +6,7 @@ extern Nd *List_Remove(Nd *l, Nd *n);
 extern Nd *List_FindByKey(Nd *l, void *k);
 extern void SpriteAnim_Release(u32 a, void *b);
 extern void Mem_Free(void *p);
-extern void func_020e7010(void *p);
+extern void UnitActor_RemoveStatusIconEntryByUnit(void *p);
 extern void UnitActor_ReleasePaletteBuffer(void *o);
 extern void Task_Kill(u32 p);
 extern void func_020925ec(u32 p);
@@ -42,7 +42,7 @@ void UnitActor_Release(u8 *a, u8 *o)
         *(u32 *)(a + 0x25b0) = 0;
         *(u32 *)(a + 0x25a8) = 0;
     }
-    func_020e7010(UnitActor_GetUnit(o));
+    UnitActor_RemoveStatusIconEntryByUnit(UnitActor_GetUnit(o));
     UnitActor_ReleasePaletteBuffer(o);
     *(Nd **)(a + 0x25a0) = List_Remove(*(Nd **)(a + 0x25a0), (Nd *)o);
     n = *(Nd **)(o + 0x78);

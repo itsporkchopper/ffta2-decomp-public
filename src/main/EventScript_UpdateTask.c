@@ -59,7 +59,7 @@ extern s32 func_020907c0(u32);
 extern s32 SystemData_PollLoads(void);
 extern s32 func_02088a04(void);
 extern s32 EventScript_PollSceneResourceLoads(void);
-extern void func_020887f8(void);
+extern void Scene_EnsureSharedWindowTextures(void);
 extern s32 Scene_FinishSharedWindowTextureRebinding(void);
 extern u32 UiLayout_Load(const char *, s32);
 extern s32 UiResource_AreLoadsComplete(void);
@@ -251,7 +251,7 @@ void EventScript_UpdateTask(A *a)
             return;
         case 1:
             if (EventScript_PollSceneResourceLoads() == 0) return;
-            func_020887f8();
+            Scene_EnsureSharedWindowTextures();
             t->fc = 2;
             return;
         case 2:
@@ -275,7 +275,7 @@ void EventScript_UpdateTask(A *a)
         case 1:
             if (SystemData_PollLoads() == 0) return;
             if (Sound_FinishCommonBankLoads(2) == 0) return;
-            func_020887f8();
+            Scene_EnsureSharedWindowTextures();
             t->fc = 2;
             return;
         case 2:

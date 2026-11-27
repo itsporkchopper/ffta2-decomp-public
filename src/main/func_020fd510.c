@@ -37,7 +37,7 @@ extern void UiObj_ShowTree(void *o);
 extern s32 Stub_ReturnZero(void *o, s32 a);
 extern s32 func_020e5490(u32 a);
 extern s32 func_020fd3bc(O *o);
-extern s32 func_020fd318(O *o);
+extern s32 UiWindow_AdvanceSegmentedTextPage(O *o);
 extern void UiSequence_RequestAdvance(u32 a);
 extern s32 UiWindow_IsRequestComplete(u32 a);
 extern void UiWindow_DestroyRequest(u32 a);
@@ -95,7 +95,7 @@ s32 func_020fd510(O *o, M *m)
             break;
         case 4:
             if (func_020fd3bc(o) != 0) {
-                if (func_020fd318(o) == 0) {
+                if (UiWindow_AdvanceSegmentedTextPage(o) == 0) {
                     UiSequence_RequestAdvance(o->f120);
                     o->b7c = 5;
                 }

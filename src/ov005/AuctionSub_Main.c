@@ -20,7 +20,7 @@ extern void func_020917dc(s32);
 extern s32 EventScript_IsQueueActive(void);
 extern void Unit_ResolveSelector(s32);
 extern s32 func_020a48b0(void);
-extern void func_02099e50(s32, s32);
+extern void EventScript_EnsureChoiceFaceTexture(s32, s32);
 extern s32 UiResource_AreLoadsComplete(void);
 extern s32 AuctionSub_RunInitialChoiceSequence(O *, s32);
 extern s32 AuctionSub_RunFollowupChoiceSequence(O *, s32);
@@ -53,7 +53,7 @@ s32 AuctionSub_Main(O *obj)
     func_020917dc(2);
     w1: if (EventScript_IsQueueActive() != 0) { obj->cb(1); goto w1; }
     Unit_ResolveSelector(0x1b);
-    func_02099e50(func_020a48b0(), 1);
+    EventScript_EnsureChoiceFaceTexture(func_020a48b0(), 1);
     w2: if (UiResource_AreLoadsComplete() == 0) { obj->cb(1); goto w2; }
     for (;;) {
         *(s32 *)(gAuctionSub + 0x158) = *(u16 *)(sv + 0x25e0);

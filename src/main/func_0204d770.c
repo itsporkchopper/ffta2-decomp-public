@@ -36,7 +36,7 @@ extern void Mem_FreeThunk(void *p);
 extern s32 Text_GetLineWidth(void *p, s32 v);
 extern void Text_Copy(void *a, void *b);
 extern s32 TextObject_CreateWithGlyphUpload(void *p);
-extern s32 func_0204c840(void *p);
+extern s32 TextObject_CreateWithLinearGlyphUpload(void *p);
 extern void func_0204ccb4(s32 id, s32 v);
 extern void func_0204ca68(s32 id, s32 i, s32 d);
 extern void TextObject_SetIdArrayPosition(void *ids, s32 n, s32 x, s32 y);
@@ -311,7 +311,7 @@ inner_exit:
             }
             desc.z = -100;
             if (((U32(x, 0x270) << 19) >> 31) != 0) {
-                id3c = func_0204c840(&desc);
+                id3c = TextObject_CreateWithLinearGlyphUpload(&desc);
             } else {
                 id3c = TextObject_CreateWithGlyphUpload(&desc);
             }

@@ -8,7 +8,7 @@ extern MenuUnitLifecycleAccess gMenuUnitListRuntimeHeader;
 extern void MI_CpuFill8(void *, s32, s32);
 extern void Graphics_ConfigureDisplayLayout(s32);
 extern void GraphicsHeap_Init(s32);
-extern void func_020838e4(s32);
+extern void Scene_InitializeUiResources(s32);
 extern void Msg_LoadGroup(s32, s32, s32);
 extern s32 func_0208ac10(void);
 extern void func_02088410(s32);
@@ -19,7 +19,7 @@ void MenuUnitList_InitializeRuntime(void) {
     gMenuUnitListRuntimeHeader.lifecycleState = 1;
     Graphics_ConfigureDisplayLayout(2);
     GraphicsHeap_Init(3);
-    func_020838e4(3);
+    Scene_InitializeUiResources(3);
     Msg_LoadGroup(5, 0x34, 0);
     if (func_0208ac10() == 5) {
         Msg_LoadGroup(5, 0x32, 0);

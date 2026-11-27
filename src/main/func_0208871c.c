@@ -9,7 +9,7 @@ extern void func_021013d4(s32 a);
 extern void Graphics_ConfigureDisplayLayout(s32 a);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void GraphicsHeap_Init(s32 a);
-extern void func_020838e4(s32 a);
+extern void Scene_InitializeUiResources(s32 a);
 extern void func_02088410(s32 a);
 extern void func_0208a358(void);
 extern void func_02088680(void);
@@ -23,7 +23,7 @@ void func_0208871c(void)
     Graphics_ConfigureDisplayLayout(1);
     MI_CpuFill8(data_0212ee1e, 0, 0xc);
     GraphicsHeap_Init(2);
-    func_020838e4(2);
+    Scene_InitializeUiResources(2);
     func_02088410(2);
     if (((B *)func_020bca7c())->f) {
         func_0208a358();

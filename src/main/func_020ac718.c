@@ -16,7 +16,7 @@ extern void func_020a5e60(s32);
 extern void func_020a5dec(void *);
 extern s32 Unit_GetProperty(s32, s32);
 extern s32 FX_DivS32(s32, s32);
-extern void func_020a6c08(void *, s32);
+extern void MenuGraphics_RebuildUnitStatusIconSelection(void *, s32);
 extern float _fflt(s32);
 extern float _fmul(float, float);
 extern s32 _ffix(float);
@@ -203,7 +203,7 @@ s32 func_020ac718(s32 mode) {
         } else {
             e->fc = FX_DivS32(e->fa - e->f4, 10);
         }
-        func_020a6c08(e->sub, e->id);
+        MenuGraphics_RebuildUnitStatusIconSelection(e->sub, e->id);
         i++;
     c7:
         if (i < 9) goto b7;
@@ -248,7 +248,7 @@ s32 func_020ac718(s32 mode) {
         } else {
             e->fc = FX_DivS32(e->fa - e->f4, 10);
         }
-        func_020a6c08(e->sub, e->id);
+        MenuGraphics_RebuildUnitStatusIconSelection(e->sub, e->id);
         i++;
     c9:
         if (i < 9) goto b9;

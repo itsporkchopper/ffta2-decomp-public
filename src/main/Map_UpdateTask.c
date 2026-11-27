@@ -4,7 +4,7 @@ typedef struct { u32 p[2]; s32 f8; } S;
 extern G *gMapControl;
 extern void Map_InitContext(void);
 extern void Map_ProcessRuntimeState(void);
-extern void func_020d5d08(void);
+extern void Scene3D_UpdateWeatherAndBackdropState(void);
 void Map_UpdateTask(S *s)
 {
     switch (s->f8) {
@@ -16,7 +16,7 @@ void Map_UpdateTask(S *s)
         Map_ProcessRuntimeState();
         if (gMapControl == 0) return;
         if (((gMapControl->f0c << 26) >> 31) == 0) return;
-        func_020d5d08();
+        Scene3D_UpdateWeatherAndBackdropState();
         break;
     }
 }

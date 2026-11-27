@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern void UiWindow_QueueTextMessageId(u8 *o, u32 v);
-extern void func_020538bc(s32 h);
+extern void Obj_ClearFramedWindowTextById(s32 h);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void Msg_GetString(u32 a, void *b, void *c);
 extern void func_02053884(s32 h, void *p);
@@ -17,7 +17,7 @@ void UiWindow_ReplaceTextRequestMessage(u8 *o, u16 v)
         return;
     }
     if (o[0xd0] != 1) return;
-    func_020538bc(*(s32 *)(o + 0xf4));
+    Obj_ClearFramedWindowTextById(*(s32 *)(o + 0xf4));
     MI_CpuFill8(buf, 0, 0x510);
     buf[0] = 1;
     *(u16 *)(o + 0xd2) = v;

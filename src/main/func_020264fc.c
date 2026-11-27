@@ -41,7 +41,7 @@ extern void Mem_ResetAllocMode(void);
 extern void EfxPool_UpdateLoads(void);
 extern s32 func_02021c4c(void);
 extern void Efx_UpdateInstancesByType(u32);
-extern void func_020228ac(void);
+extern void EfxAux_UpdateSharedPlaybackCurves(void);
 extern void UnitActor_LockAlphaFactorByUnit(u32);
 extern void UnitActor_UnlockAlphaFactorByUnit(u32);
 extern void Battle_SetActorManagerAlphaFactor(s32);
@@ -90,7 +90,7 @@ void func_020264fc(void)
         func_02036c8c(0);
         Mem_SetAllocMode(6);
         Efx_UpdateInstancesByType(2);
-        func_020228ac();
+        EfxAux_UpdateSharedPlaybackCurves();
         func_02036c9c();
         Mem_ResetAllocMode();
     }

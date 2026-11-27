@@ -16,15 +16,15 @@ typedef struct {
     s32 f360;
 } O;
 extern void Obj_DrawWindowFrame(O *o, int n);
-extern void func_0204ebe0(Q *o, int n);
+extern void Obj_DrawChoiceIndicators(Q *o, int n);
 extern void Obj_DrawBouncingMessageMarker(O *o, s32 a, s32 b);
-extern void func_02099ec0(s32 a, s32 b, int c);
+extern void EventScript_DrawChoiceFaceTexture(s32 a, s32 b, int c);
 void func_0204f944(O *o)
 {
     s32 x;
     Q *q = &o->q;
     Obj_DrawWindowFrame(o, 0x2bc);
-    if (o->f288 == 7) func_0204ebe0(q = &o->q, 0x1f4);
+    if (o->f288 == 7) Obj_DrawChoiceIndicators(q = &o->q, 0x1f4);
     if (o->f284 == 1 && o->f288 == 2 && q->b0 == 0)
         Obj_DrawBouncingMessageMarker(o, o->f360, o->f35c);
     if (o->f360 == 0) return;
@@ -38,5 +38,5 @@ void func_0204f944(O *o)
         x = (s16)(o->h10 + o->h14);
         break;
     }
-    func_02099ec0(x, (s16)(o->h12 + o->b16 - 6), 0x258);
+    EventScript_DrawChoiceFaceTexture(x, (s16)(o->h12 + o->b16 - 6), 0x258);
 }

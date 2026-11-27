@@ -7,7 +7,7 @@ extern void *func_020bca7c(void);
 extern void EventScript_ReleaseResourcesAndResetSelection(s32 a);
 extern void Scene_StopRuntimeTasks(void);
 extern void func_02026e88(void);
-extern void func_02083d20(void);
+extern void Scene_ReleaseUiResources(void);
 extern void ResourceLoad_ReleaseEntryDataPair(void);
 extern void func_02088618(void);
 extern void GraphicsHeap_Shutdown(void);
@@ -27,7 +27,7 @@ void func_020887b0(void)
     }
     Scene_StopRuntimeTasks();
     func_02026e88();
-    func_02083d20();
+    Scene_ReleaseUiResources();
     ResourceLoad_ReleaseEntryDataPair();
     func_02088618();
     GraphicsHeap_Shutdown();

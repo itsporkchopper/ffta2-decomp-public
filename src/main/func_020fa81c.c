@@ -5,7 +5,7 @@ typedef struct { u8 p[0x10]; s16 f10; } O;
 extern W *BattleMapObject_GetTileData(void *);
 extern u32 func_020fa7c8(u8);
 extern s16 func_02022ca0(u32, u8, u8);
-extern void func_02022db0(s16);
+extern void EfxAux_RemoveSharedPlaybackNodeByKey(s16);
 void func_020fa81c(O *o, u32 on, u32 set)
 {
     if (on != 0) {
@@ -16,7 +16,7 @@ void func_020fa81c(O *o, u32 on, u32 set)
             o->f10 = func_02022ca0(x, p->a, q->b);
         }
     } else if (o->f10 != 0) {
-        func_02022db0(o->f10);
+        EfxAux_RemoveSharedPlaybackNodeByKey(o->f10);
         o->f10 = 0;
     }
     if (set != 0) {

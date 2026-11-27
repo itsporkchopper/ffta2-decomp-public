@@ -42,7 +42,7 @@ extern s32 UnitActor_IsQueueEmptyByUnit(u8 *a, s32 b);
 extern s32 func_020607ac(s32 a, O *b);
 extern s32 Map_GetSurfaceHeightAtWorldPosition(s32 a, s32 b);
 extern void Map_ProjectWorldPositionVector(s16 *out, s16 *in);
-extern void func_02043f70(s32 *p, V3 *a, V3 *b, s32 c, s32 d);
+extern void Quaternion_InitializeLookAtInterpolation(s32 *p, V3 *a, V3 *b, s32 c, s32 d);
 extern void VEC_Subtract(s32 *a, s32 *b, s32 *c);
 extern s32 VEC_Mag(s32 *a);
 extern s32 func_02043fe4(s32 *p, s32 a);
@@ -94,7 +94,7 @@ void func_0206087c(s32 a, O *b, u8 *c, s32 d, E *e)
                 w.v24.x = w.s8 << 12;
                 w.v24.y = w.s6 << 12;
                 st = 1;
-                func_02043f70(w.p, &w.v30, &w.v24, 0x14, 0x400);
+                Quaternion_InitializeLookAtInterpolation(w.p, &w.v30, &w.v24, 0x14, 0x400);
             }
         } else {
             w.p[4] = w.s10 << 12;

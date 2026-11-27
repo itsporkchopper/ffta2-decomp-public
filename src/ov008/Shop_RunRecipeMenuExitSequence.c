@@ -12,7 +12,7 @@ extern void EventScript_StartQueuedModeScript(u32 a);
 extern u32 EventScript_IsQueueActive(void);
 extern void Unit_ResolveSelector(u32 a);
 extern u32 func_020a48b0(void);
-extern void func_02099e50(u32 a, u32 b);
+extern void EventScript_EnsureChoiceFaceTexture(u32 a, u32 b);
 extern u32 UiResource_AreLoadsComplete(void);
 
 void Shop_RunRecipeMenuExitSequence(CB *p)
@@ -37,7 +37,7 @@ w1:
         goto w1;
     }
     Unit_ResolveSelector(0x1a);
-    func_02099e50(func_020a48b0(), 1);
+    EventScript_EnsureChoiceFaceTexture(func_020a48b0(), 1);
     for (;;) {
         if (UiResource_AreLoadsComplete() != 0) {
             return;

@@ -5,7 +5,7 @@ typedef struct T { u8 pad[0xc]; void (*f0c)(u32); } T;
 extern void SoftReset_SetInhibit(s32);
 extern void func_0201f698(s32);
 extern void SaveData_PausePlayTime(void);
-extern s32 func_020898e8(T *t, u32 *h);
+extern s32 SaveMenu_WriteSlotTwoSave(T *t, u32 *h);
 extern void func_0210da34(u32 *h);
 extern void SaveData_ResumePlayTime(void);
 extern void SoftReset_ClearInhibit(s32);
@@ -19,7 +19,7 @@ s32 func_02089b4c(T *t)
     SoftReset_SetInhibit(1);
     func_0201f698(1);
     SaveData_PausePlayTime();
-    r = func_020898e8(t, &h);
+    r = SaveMenu_WriteSlotTwoSave(t, &h);
     func_0210da34(&h);
     SaveData_ResumePlayTime();
     func_0201f698(0);

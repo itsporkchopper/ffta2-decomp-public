@@ -17,7 +17,7 @@ extern void Pad_Update(void);
 extern void GX_VBlankIntr(u32 a);
 extern void SndPlayer_InitSystem(void);
 extern void Touch_Init(void);
-extern void func_0208668c(void);
+extern void Graphics_InitializeFadeState(void);
 extern void func_02113d2c(void);
 extern void func_02113e64(void);
 extern u32 GXi_DmaId;
@@ -48,7 +48,7 @@ void System_InitCoreServices(void)
     Touch_Init();
     data_02125a24[0] = 0;
     data_02125a24[1] = 0;
-    func_0208668c();
+    Graphics_InitializeFadeState();
     func_02113d2c();
     func_02113e64();
 }

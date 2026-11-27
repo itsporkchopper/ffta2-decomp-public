@@ -24,9 +24,9 @@ extern void MenuGraphics_ResetSubDisplay(void);
 extern void func_02101304(void);
 extern void func_0210137c(void);
 extern void Bg_ConfigureSubLayout(s32);
-extern void func_020ab9d0(void);
+extern void MenuTransition_StartUnitView(void);
 extern void MenuTransition_RestoreMenuAfterUnitView(void);
-extern void func_020aba4c(void);
+extern void MenuTransition_StartItemView(void);
 extern void MenuTransition_RestoreMenuAfterItemView(void);
 extern void MenuTransition_RestoreMenuAfterItemInfoResourcesRelease(void);
 extern s32 func_020abb44(void);
@@ -65,7 +65,7 @@ c3:
     MenuGraphics_ResetSubDisplay();
     switch (mode) {
     case 0:
-        func_020ab9d0();
+        MenuTransition_StartUnitView();
         WAIT_Z(ItemInfo_IsReady);
         break;
     case 1:
@@ -73,7 +73,7 @@ c3:
         WAIT_Z(func_020abb44);
         break;
     case 2:
-        func_020aba4c();
+        MenuTransition_StartItemView();
         WAIT_Z(ItemInfo_IsReady);
         break;
     case 3:

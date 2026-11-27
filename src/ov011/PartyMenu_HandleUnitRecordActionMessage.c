@@ -40,7 +40,7 @@ extern s32 func_020e02d4(s32);
 extern s32 MsgGroup_GetLoadState(u32);
 extern void Msg_LoadGroup(u32, u32, s32);
 extern void *func_020a48b0(void *);
-extern void func_02099e50(void *, s32);
+extern void EventScript_EnsureChoiceFaceTexture(void *, s32);
 extern s32 UiResource_AreLoadsComplete(void);
 extern void MI_CpuFill8(void *, s32, s32);
 extern s32 Unit_GetDataProperty(void *, s32);
@@ -122,7 +122,7 @@ s32 PartyMenu_HandleUnitRecordActionMessage(PartyMenuRecordActionWindowAccess *s
                 Msg_LoadGroup(self->a88, self->messageGroupId, 1);
                 self->fl.messageLoadRequested = 1;
             }
-            func_02099e50(func_020a48b0(*((PartyMenuRecordActionContextAccess *)self->context)->selectedEntry), 0);
+            EventScript_EnsureChoiceFaceTexture(func_020a48b0(*((PartyMenuRecordActionContextAccess *)self->context)->selectedEntry), 0);
             self->phase = 3;
             break;
         case 3:

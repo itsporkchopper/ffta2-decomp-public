@@ -14,7 +14,7 @@ extern void MenuGraphics_ReleaseSubBgPalette(void *a, s32 b);
 extern void MenuGraphics_ReleaseSubBgCharacters(void *a, s32 b, s32 c);
 extern void MenuGraphics_ReleaseSubBgTilemap(void *a, s32 b, s32 c);
 extern void func_02026e88(void);
-extern void func_02083d20(void);
+extern void Scene_ReleaseUiResources(void);
 extern void UiResource_FreeLoadedData(u32 a);
 extern void UiTexture_ReleaseAll(void);
 extern void UiResource_ReleaseAllLoadRequests(void);
@@ -55,7 +55,7 @@ cond:
     MenuGraphics_ReleaseSubBgTilemap(Q + 0x9c, 0, 1);
     MenuGraphics_ReleaseSubBgTilemap(Q + 0xc4, 2, 1);
     func_02026e88();
-    func_02083d20();
+    Scene_ReleaseUiResources();
     UiResource_FreeLoadedData(W32(0x18));
     UiTexture_ReleaseAll();
     UiResource_ReleaseAllLoadRequests();

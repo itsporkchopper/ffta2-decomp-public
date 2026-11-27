@@ -21,7 +21,7 @@ extern void Mem_FreeThunk(void *);
 extern void MenuGraphics_UploadSubObjPalette(void *);
 extern s32 MenuGraphics_FinishSpriteLoad(void *);
 extern void MenuGraphics_UploadSubObjTextures(void *);
-extern s32 func_020a929c(void);
+extern s32 MenuGraphics_PollSubResourcePositionLoad(void);
 s32 MenuGraphics_FinishAndUploadSharedResources(void)
 {
     s32 r = 1;
@@ -80,6 +80,6 @@ s32 MenuGraphics_FinishAndUploadSharedResources(void)
             if (MenuGraphics_FinishSpriteLoad(data_02130d78) == 0) r = 0;
         }
     }
-    if (func_020a929c() == 0) r = 0;
+    if (MenuGraphics_PollSubResourcePositionLoad() == 0) r = 0;
     return r;
 }

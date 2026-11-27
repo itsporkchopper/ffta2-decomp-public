@@ -6,7 +6,7 @@ extern void EfxElementResource_RelocateAndResolveReferences(void *p, s32 a);
 extern void func_0202b9e4(void *p, s32 a);
 extern void func_02040e5c(void *p, s32 a);
 extern void func_020e7e90(void *p, s32 a);
-extern void func_0204a390(void *p, s32 a);
+extern void EfxElementResource_RelocateHBlankWaveCurves(void *p, s32 a);
 extern void func_020d0fa4(void *p, s32 a);
 extern void func_020d643c(void *p, s32 a);
 extern void func_020d6cbc(void *p, s32 a);
@@ -22,7 +22,7 @@ void func_0202bac0(u8 *p, s32 a)
     case 0xa2: func_0202b9e4(p, a); break;
     case 13: func_02040e5c(p, a); break;
     case 14: func_020e7e90(p, a); break;
-    case 0xd2: func_0204a390(p, a); break;
+    case 0xd2: EfxElementResource_RelocateHBlankWaveCurves(p, a); break;
     case 0xd4: func_020d0fa4(p, a); break;
     case 0xd5: func_020d643c(p, a); break;
     case 0xd6: func_020d6cbc(p, a); break;

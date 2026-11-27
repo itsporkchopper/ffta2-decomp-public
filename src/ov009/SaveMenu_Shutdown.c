@@ -31,7 +31,7 @@ extern void UiTextPanel_ReleaseGroup(void);
 extern s32 SaveMenu_GetOperationStatus(void);
 extern void func_02112c40(void *a, s32 b);
 extern void Task_Kill(void *a);
-extern void func_02083d20(void);
+extern void Scene_ReleaseUiResources(void);
 extern void UiResource_FreeLoadedData(u32 a);
 extern void UiTexture_ReleaseAll(void);
 extern void UiResource_ReleaseAllLoadRequests(void);
@@ -78,7 +78,7 @@ void SaveMenu_Shutdown(TaskContextAccess *taskContext)
     Task_Kill(gSaveMenu->wc);
     Task_Kill(gSaveMenu->w10);
     Task_Kill(gSaveMenu->w14);
-    func_02083d20();
+    Scene_ReleaseUiResources();
     UiResource_FreeLoadedData(gSaveMenu->layoutHandle);
     UiResource_FreeLoadedData(data_0212f280);
     data_0212f280 = 0;

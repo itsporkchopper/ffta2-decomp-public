@@ -2,7 +2,7 @@
 typedef struct { u32 f0, f4, p8, pc, f10, f14, f18; } S;
 typedef struct { u32 f0, f4; u32 p8; u32 fc; S *f10; u32 f14, f18; float f1c; u8 p20[8]; u8 f28; u8 p29[7]; s32 f2c; } E;
 typedef struct { u8 p[0x38]; struct { u8 p[0x28]; s16 h28; } *f38; } T;
-extern E *func_020ee7b8(void *, u8, u32, u32, u32);
+extern E *BattleVisual_CreateDisplayInstance(void *, u8, u32, u32, u32);
 extern T *func_020e8d64(S *, u32);
 extern s32 func_020e90f4(S *, u32, u32, u32);
 extern s32 func_020e8d74(T *);
@@ -16,7 +16,7 @@ E *func_020ee894(u8 *g, u32 b, u32 c, u8 d)
     o = c;
     if (o) o = c;
     switch (o) { default: z = 0; break; case 0: z = 1; }
-    e = func_020ee7b8(g, c != 0, d, z, 5);
+    e = BattleVisual_CreateDisplayInstance(g, c != 0, d, z, 5);
     if (e == 0) return 0;
     e->f10->f10 = *(u32 *)(g + 0x6e0);
     e->f10->f14 = *(u32 *)(g + 0x6e4);

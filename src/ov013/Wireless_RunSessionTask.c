@@ -45,7 +45,7 @@ extern s32 Touch_GetFlags(void);
 extern s32 UiTextPanel_GetTouchStateById(s32 a);
 extern void UiTextPanel_SetNormalBrightnessById(s32 a, s32 b);
 extern s32 func_020574cc(void);
-extern void func_020539bc(s32 a, s32 b);
+extern void Obj_SetTextVisibilityById(s32 a, s32 b);
 extern void UiObj_SetVisible(s32 a, s32 b);
 extern s32 Wireless_BeginParentOrScanAttempt(s32 a);
 extern s32 Wireless_PollParentConnection(s32 a);
@@ -143,7 +143,7 @@ c0:
             gWirelessMessageToggleStorage = (gWirelessMessageToggleStorage + 1) & 1;
             gWirelessMessageToggleCounter = 0;
         }
-        func_020539bc(h, (u8)gWirelessMessageToggleStorage);
+        Obj_SetTextVisibilityById(h, (u8)gWirelessMessageToggleStorage);
         if (WH_GetSystemState() == 3) {
             self->cb(1);
             goto next;

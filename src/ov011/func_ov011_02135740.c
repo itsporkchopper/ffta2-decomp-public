@@ -45,7 +45,7 @@ extern void func_020e02b8(s32);
 extern void *Unit_GetProperty(u32 *, s32);
 extern void Text_SetPrimaryArgument(void *);
 extern void *PartyMenu_GetSelectedEntry(Self *);
-extern u32 func_0210a768(void *, s32);
+extern u32 ItemMenu_CountEquipmentCandidates(void *, s32);
 extern void func_020e639c(void);
 extern void func_0210aa58(void);
 
@@ -105,7 +105,7 @@ s32 func_ov011_02135740(Self *self, u32 *msg) {
             }
             return 1;
         }
-        if (func_0210a768(PartyMenu_GetSelectedEntry(self), (u8)idx) < 1) {
+        if (ItemMenu_CountEquipmentCandidates(PartyMenu_GetSelectedEntry(self), (u8)idx) < 1) {
             return 1;
         }
         self->q->w5f8 = 0;

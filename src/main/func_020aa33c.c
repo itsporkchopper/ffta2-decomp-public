@@ -61,7 +61,7 @@ s32 data_0211d2b4 = -1;     /* +0x08 */
 s32 data_0211d2b8 = -1;     /* +0x0c */
 s16 data_0211d2bc = -16;    /* +0x10 */
 s16 data_0211d2be[15] = { 17, 47, 77, 128, 179, 209, 239, 269, 299, 299, 299, 299, 299, 299, 299 };
-static s32 d30 = 1;         /* +0x30 (func_020a9804 only) */
+static s32 d30 = 1;         /* +0x30 (MenuGraphics_PrepareSubDisplayForMenu only) */
 static s32 d34 = 1;         /* +0x34 (func_020a9fd4 only) */
 
 extern s32 func_02057344(s32 a);

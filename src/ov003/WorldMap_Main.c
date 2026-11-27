@@ -10,7 +10,7 @@ extern void func_020cac64();
 extern void SaveData_SetFlag();
 extern u32 func_020918b4();
 extern void WorldMap_PrepareShipLineTravel();
-extern void func_0201dd60();
+extern void Task_ReplaceFunctionAndRestart();
 extern void WorldMap_ShipLineTravelTask();
 extern void WorldMap_ClampScrollOffsetToCursor();
 extern void WorldMap_ClampScrollOffset();
@@ -71,7 +71,7 @@ void WorldMap_Main(Obj *obj)
     }
     if (func_020918b4()) {
         WorldMap_PrepareShipLineTravel();
-        func_0201dd60(obj, WorldMap_ShipLineTravelTask);
+        Task_ReplaceFunctionAndRestart(obj, WorldMap_ShipLineTravelTask);
     }
     r7 = SaveData_GetByteVariable(0x14);
     if (r7 == 0 && gWorldMapMainMenuResumeState == 0 && data_0213143d == 0) {

@@ -25,7 +25,7 @@ typedef struct {
 
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void Msg_GetString(u16 a, u32 *b, void *c);
-extern s32 func_02054ea4(void *a, void *b);
+extern s32 Obj_CreateAutoSizedTextWindow(void *a, void *b);
 extern void Obj_RequestOpenById(void);
 extern void UiObj_ShowTree(void *o);
 
@@ -44,7 +44,7 @@ cond:
     if (i < o->fd0) {
         goto body;
     }
-    o->ff4 = func_02054ea4(o->pac, &s);
+    o->ff4 = Obj_CreateAutoSizedTextWindow(o->pac, &s);
     Obj_RequestOpenById();
     o->fa3 = 1;
     o->fa4 = 0;

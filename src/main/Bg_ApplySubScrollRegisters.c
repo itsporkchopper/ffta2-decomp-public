@@ -3,14 +3,14 @@
 extern u8 gSubBgScrollEnabled[];
 extern u32 gSubBgScrollX[];
 extern u32 gSubBgScrollY[];
-extern void func_02086da0(void);
+extern void Graphics_FlushPendingScreenBrightness(void);
 
 #pragma opt_strength_reduction off
 void Bg_ApplySubScrollRegisters(void)
 {
     s32 i;
 
-    func_02086da0();
+    Graphics_FlushPendingScreenBrightness();
     i = 0;
     goto cond;
 body:

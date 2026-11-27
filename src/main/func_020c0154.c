@@ -4,7 +4,7 @@ extern void func_020e086c(s32 a);
 extern void UiWindow_AdvanceCurrentTextRequest(void);
 extern u16 *AbilityData_GetRecord(s32 a);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern void func_020e06e4(s32 a, void *b);
+extern void UiWindow_ReplaceAlternatingTextRequest(s32 a, void *b);
 extern u32 *func_020a0c74(void);
 extern void UiWindow_ReplaceCurrentTextRequestMessage(u32 a);
 
@@ -22,7 +22,7 @@ void func_020c0154(s32 unused, s32 n, s32 flag)
     p = AbilityData_GetRecord(n);
     if (flag != 0) {
         MI_CpuFill8(buf, 0, 12);
-        func_020e06e4(0, buf);
+        UiWindow_ReplaceAlternatingTextRequest(0, buf);
         func_020e086c(1);
     }
     UiWindow_ReplaceCurrentTextRequestMessage((((*func_020a0c74() << 27) >> 31) != 0) ? *p : (u16)(n + 0x3b8 + 0x800));

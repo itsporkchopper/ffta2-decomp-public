@@ -109,10 +109,10 @@ extern void Sound_PlayMenuExtEffect(u32 a);
 extern void Obj_TranslateById(u32 h, u32 a, u32 b);
 extern void func_02053e10(u32 h, u32 a);
 extern ShopItemHelpWindowAccess *ItemMenu_CreateHelpPanel(void);
-extern ShopLinkedHelpWindowAccess *func_02108430(void);
+extern ShopLinkedHelpWindowAccess *ItemMenu_CreateItemListMessageHost(void);
 extern void UiObj_ShowTree(void *p);
 extern u32 MenuTransition_IsIdle(void);
-extern void func_0204bce8(u32 a);
+extern void Text_ReleaseInlineItemIconResources(u32 a);
 extern u32 Touch_GetFlags(void);
 extern u32 Pad_GetPressed(void);
 extern u32 UiTextPanel_GetTouchStateById(u32 a);
@@ -421,7 +421,7 @@ c11:
         helpWindow = ItemMenu_CreateHelpPanel();
         ((ShopItemHelpWindowAccess *)helpWindow)->f84_0 = 1;
         ((ShopItemHelpWindowAccess *)helpWindow)->itemId = gShop->pendingItemId;
-        linkedHelpWindow = func_02108430();
+        linkedHelpWindow = ItemMenu_CreateItemListMessageHost();
         *(u32 *)((u8 *)helpWindow + 0x80) = (u32)linkedHelpWindow;
         linkedHelpWindow->peerWindow = (u32)helpWindow;
         UiObj_ShowTree(helpWindow);
@@ -433,7 +433,7 @@ c12:
         func_02053e10(itemMessageWindowId, 0);
         for (;;) {
             if (Obj_GetStateById(itemMessageWindowId) == 5) {
-                func_0204bce8(0);
+                Text_ReleaseInlineItemIconResources(0);
                 Obj_DestroyById(&itemMessageWindowId);
                 UiObj_RequestDestroy(helpWindow);
                 UiObj_RequestDestroy(linkedHelpWindow);

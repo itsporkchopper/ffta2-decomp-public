@@ -81,7 +81,7 @@ extern u16 Map_ClassifyTileHeightDifference(u32 a, u32 b, u32 c, u32 d);
 extern u32 UnitActor_PrepareWeaponAnimationLayers(void *g, u8 *h, u32 a, u16 b, u16 c, u8 d, s32 e, Vt *v);
 extern void ResourceHeap_EnsureAllocatedRegion(void);
 extern s32 func_0207c448(S *s);
-extern void func_0207c194(S *s, void *l);
+extern void BattleVisual_RequestActionItemEffectResources(S *s, void *l);
 extern s32 BattleVisual_AreEffectHandlesReadyOrAbsent(void *l);
 extern void func_0207c250(S *s, void *l);
 extern void UnitActor_QueueTurnByUnit(u32 h, u32 a, u32 n);
@@ -181,7 +181,7 @@ afterstr:
         if (r->f16) {
             ResourceHeap_EnsureAllocatedRegion();
             if (r->h4 == 0xffff || r->h4 == 0xfffd) {
-                if (func_0207c448(s) != 0) func_0207c194(s, o->fc);
+                if (func_0207c448(s) != 0) BattleVisual_RequestActionItemEffectResources(s, o->fc);
             }
             do { a0->vt->wait(1); } while (BattleVisual_AreEffectHandlesReadyOrAbsent(o->fc) == 0);
         }

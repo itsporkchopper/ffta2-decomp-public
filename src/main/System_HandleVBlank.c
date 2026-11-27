@@ -3,7 +3,7 @@
 extern u32 data_02125fd4;
 extern u8 data_027e0000[];
 extern void GraphicsTransferQueue_ProcessVBlank(void);
-extern void func_02057564(void);
+extern void Wireless_TryBuildSendPacket(void);
 extern void Bg_ApplySubScrollRegisters(void);
 extern void DualScreen3D_SwapOnVBlank(void);
 extern void func_0201e1b8(void);
@@ -16,7 +16,7 @@ void System_HandleVBlank(void)
     }
     if (data_02125fd4 != 0) {
         data_02125fd4 = 0;
-        func_02057564();
+        Wireless_TryBuildSendPacket();
     }
     Bg_ApplySubScrollRegisters();
     DualScreen3D_SwapOnVBlank();

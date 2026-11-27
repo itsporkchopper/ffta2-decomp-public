@@ -7,7 +7,7 @@ extern s32 EfxElement_InitializeOamSprites(u8 *p, s32 a, s32 b);
 extern s32 EfxElement_InitializeBg3(u8 *p, s32 a, s32 b);
 extern s32 EfxElement_InitializeHBlankEffect(u8 *p, s32 a, s32 b);
 extern s32 func_020d1020(u8 *p, s32 a, s32 b);
-extern s32 func_020d6478(u8 *p, s32 a, s32 b);
+extern s32 EfxElement_InitializeSceneColorAndTransforms(u8 *p, s32 a, s32 b);
 extern s32 Fog_InitializeEffectState(u8 *p, s32 a, s32 b);
 extern s32 func_020f0214(u8 *p, s32 a, s32 b);
 extern s32 EfxElement_InitializeDualScreen3D(u8 *p, s32 a, s32 b);
@@ -22,7 +22,7 @@ s32 EfxElement_InitializeByKind(u8 *element, s32 nodeContext, s32 b)
     case 0xe: return EfxElement_InitializeBg3(element, nodeContext, b);
     case 0xd2: return EfxElement_InitializeHBlankEffect(element, nodeContext, b);
     case 0xd4: return func_020d1020(element, nodeContext, b);
-    case 0xd5: return func_020d6478(element, nodeContext, b);
+    case 0xd5: return EfxElement_InitializeSceneColorAndTransforms(element, nodeContext, b);
     case 0xd6: return Fog_InitializeEffectState(element, nodeContext, b);
     case 1: case 3: case 4: case 6: case 7: case 8: case 9: case 10: case 11: case 12: break;
     case 0xf: return func_020f0214(element, nodeContext, b);

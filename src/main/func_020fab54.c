@@ -9,7 +9,7 @@ extern W *BattleMapObject_UnlinkEntry(void *, E *);
 extern void BattleMapObject_TryClearTileData(W *);
 extern void func_020faa60(u32);
 extern W *func_020ba2c8(void);
-extern E *func_020fa8f4(void *, W *);
+extern E *BattleMapObject_CreateForTileData(void *, W *);
 E *func_020fab54(void *o, u32 v, u32 a, u32 b, u32 flag)
 {
     u8 n1, n2, x;
@@ -49,7 +49,7 @@ E *func_020fab54(void *o, u32 v, u32 a, u32 b, u32 flag)
     w->f = 0;
     w->g = 0;
     w->k = 0;
-    r = func_020fa8f4(o, w);
+    r = BattleMapObject_CreateForTileData(o, w);
     if (flag != 0) {
         func_020faa60(2);
     } else {

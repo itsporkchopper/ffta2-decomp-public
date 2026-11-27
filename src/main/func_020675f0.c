@@ -2,7 +2,7 @@
 extern u8 *Battle_GetContext(void);
 extern s32 func_020620c4(u32);
 extern void func_02061488(void *, u32);
-extern void func_020ad5d4(u32);
+extern void MenuGraphics_RecenterUnitOrderStrip(u32);
 void func_020675f0(s32 a)
 {
     if (func_020620c4(*(u32 *)(Battle_GetContext() + 0xc918)) == 0) {
@@ -11,5 +11,5 @@ void func_020675f0(s32 a)
     }
     func_02061488(Battle_GetContext() + 0x9db8, 0);
     if (a == 0) return;
-    func_020ad5d4(0);
+    MenuGraphics_RecenterUnitOrderStrip(0);
 }

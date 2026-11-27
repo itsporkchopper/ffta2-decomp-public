@@ -1,0 +1,28 @@
+#include "types.h"
+
+typedef struct { u8 pad[0x60]; s32 f60; } G;
+extern G data_0212ee2c;
+extern const char data_0211cb44[];
+extern const char data_0211cb54[];
+extern s32 Scene_GetSubmode(void);
+extern void UiWindow_UpdateSharedImageTextureBindings(s32 a);
+extern void UiTexture_ReleaseSharedPixelPool(void);
+extern void UiTexture_FindByName(const char *s);
+extern void UiTexture_Release(void);
+extern void HelpWindow_ReleaseResourceAllocation(void);
+
+void Scene_ReleaseSharedWindowTextures(void)
+{
+    G *g = &data_0212ee2c;
+    if (Scene_GetSubmode() == 8 || g->f60 == 0) {
+        return;
+    }
+    UiWindow_UpdateSharedImageTextureBindings(0);
+    UiTexture_ReleaseSharedPixelPool();
+    UiTexture_FindByName(data_0211cb44);
+    UiTexture_Release();
+    UiTexture_FindByName(data_0211cb54);
+    UiTexture_Release();
+    HelpWindow_ReleaseResourceAllocation();
+    g->f60 = 0;
+}

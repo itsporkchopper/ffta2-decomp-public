@@ -6,7 +6,7 @@ extern void *Battle_CalculateUnitGrowthAverage(s32 k);
 extern void *Unit_GetStockRecordCodeForGrowthAverage(void *p);
 extern u32 func_020f0078(void *p, s32 k);
 extern s32 func_020f1c18(u32 v, void *c);
-extern u32 func_020f1cc8(s32 n, void *out, void *c);
+extern u32 Inventory_BuildAvailableItemList(s32 n, void *out, void *c);
 
 static inline BOOL c1(void *unit)
 {
@@ -57,5 +57,5 @@ u8 Unit_BuildAvailableItemList(void *unit, s32 itemCapacity, u16 *out, void *c)
     done:
         return cnt;
     }
-    return func_020f1cc8(itemCapacity, out, c);
+    return Inventory_BuildAvailableItemList(itemCapacity, out, c);
 }

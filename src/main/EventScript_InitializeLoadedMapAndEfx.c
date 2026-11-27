@@ -1,0 +1,20 @@
+#include "types.h"
+
+typedef struct { u8 b0; u8 b1; u8 b2; u8 b3; } S;
+
+extern S *func_020894a8(void);
+extern void EfxMapController_CreateInstance(void);
+extern void EfxMapController_RequestSequence(s32 a);
+extern void func_0206ef78(void);
+extern void MapCursor_InitForCurrentMap(void);
+
+void EventScript_InitializeLoadedMapAndEfx(void)
+{
+    S *s = func_020894a8();
+    if (s->b1 != 0) {
+        EfxMapController_CreateInstance();
+        EfxMapController_RequestSequence(s->b3);
+    }
+    func_0206ef78();
+    MapCursor_InitForCurrentMap();
+}

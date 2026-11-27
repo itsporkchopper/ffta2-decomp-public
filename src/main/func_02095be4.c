@@ -16,7 +16,7 @@ typedef struct { u8 pad[0x24]; E e[8]; } S;
 
 extern W *func_020ba2c8(void);
 extern u8 *Battle_GetContext(void);
-extern void func_020fa8f4(u8 *a, W *w);
+extern void BattleMapObject_CreateForTileData(u8 *a, W *w);
 
 static inline void blk(E *e)
 {
@@ -28,7 +28,7 @@ static inline void blk(E *e)
     w->b4 = e->c;
     w->b24 = e->d;
     w->b12 = 0;
-    func_020fa8f4(Battle_GetContext() + 0x328 + 0xc400, w);
+    BattleMapObject_CreateForTileData(Battle_GetContext() + 0x328 + 0xc400, w);
 }
 
 void func_02095be4(S *s)

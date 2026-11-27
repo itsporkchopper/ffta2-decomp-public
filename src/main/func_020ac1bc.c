@@ -10,7 +10,7 @@ extern void func_020a5e60(s32);
 extern void func_020a5dec(void *);
 extern s32 Unit_GetProperty(s32, s32);
 extern s32 FX_DivS32(s32, s32);
-extern void func_020a6c08(void *, s32);
+extern void MenuGraphics_RebuildUnitStatusIconSelection(void *, s32);
 extern void func_020a6bd4(void);
 #pragma opt_lifetimes off
 s32 func_020ac1bc(s32 a, s32 *buf, s32 c) {
@@ -63,7 +63,7 @@ s32 func_020ac1bc(s32 a, s32 *buf, s32 c) {
         e->f4 = *(s16 *)((u8 *)data_0211d2bc + (i + 1) * 2);
         e->fa = data_0211d2bc[i];
         e->fc = (c * FX_DivS32(e->fa - e->f4, 5)) >> 12;
-        func_020a6c08(e->sub, e->id);
+        MenuGraphics_RebuildUnitStatusIconSelection(e->sub, e->id);
         i++;
     c6:
         if (i < 9) goto b6;
@@ -89,7 +89,7 @@ s32 func_020ac1bc(s32 a, s32 *buf, s32 c) {
     sk:
         e->fa = data_0211d2bc[i];
         e->fc = (c * FX_DivS32(e->fa - e->f4, 5)) >> 12;
-        func_020a6c08(e->sub, e->id);
+        MenuGraphics_RebuildUnitStatusIconSelection(e->sub, e->id);
         i++;
     c5:
         if (i < 9) goto b5;

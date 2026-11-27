@@ -5,7 +5,7 @@ extern s32 func_0208ac10(void);
 extern void func_0208580c(s32);
 extern void Scene_StopRuntimeTasks(void);
 extern void func_02026e88(void);
-extern void func_02083d20(void);
+extern void Scene_ReleaseUiResources(void);
 extern void func_02088618(void);
 extern void SystemData_FreeTable(s32);
 extern void MsgGroup_Unload(s32);
@@ -23,7 +23,7 @@ void func_ov011_02142edc(void) {
     }
     Scene_StopRuntimeTasks();
     func_02026e88();
-    func_02083d20();
+    Scene_ReleaseUiResources();
     func_02088618();
     if (func_0208ac10() == 5) {
         SystemData_FreeTable(0xc);

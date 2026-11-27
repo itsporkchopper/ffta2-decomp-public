@@ -44,7 +44,7 @@ extern void func_020a5e60(u32);
 extern void func_020a5dec(void *);
 extern u32 Unit_GetProperty(u32, s32);
 extern s32 FX_DivS32(s32, s32);
-extern void func_020a6c08(void *, u32);
+extern void MenuGraphics_RebuildUnitStatusIconSelection(void *, u32);
 extern void MI_CpuFill8(void *, s32, s32);
 extern void MenuGraphics_ReleaseStateWhenReadsComplete(void);
 extern void MenuGraphics_InitializeState(void);
@@ -291,7 +291,7 @@ c3g:
                 e->fc = FX_DivS32(e->fa - e->f4, 10);
             }
             e->b2c = 0;
-            func_020a6c08(e->f10, e->key);
+            MenuGraphics_RebuildUnitStatusIconSelection(e->f10, e->key);
         }
         i3++;
 c3f:

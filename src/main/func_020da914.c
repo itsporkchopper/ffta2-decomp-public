@@ -2,7 +2,7 @@
 
 typedef struct { u8 pad[0xc]; void (*f0c)(s32); } T;
 extern void func_0208338c(void);
-extern void func_020da8a0(void);
+extern void Setup_InitializeRuntimeDefaults(void);
 extern void SaveData_SetByteVariable(s32, s32);
 extern void ResourceLoad_BeginEntryDataPairLoads(s32, s32);
 extern s32 ResourceLoad_PollEntryDataPairLoads(void);
@@ -11,14 +11,14 @@ extern s32 SystemData_PollLoads(void);
 extern void func_020966f0(s32);
 extern void ResourceLoad_ReleaseEntryDataPair(void);
 extern void SystemData_FreeTable(s32);
-extern void func_020da8c4(void);
+extern void Setup_StartInitialEventScript(void);
 extern s32 EventScript_IsQueueActive(void);
 extern void func_020da8f4(void);
 
 s32 func_020da914(T *t, s32 b)
 {
     func_0208338c();
-    func_020da8a0();
+    Setup_InitializeRuntimeDefaults();
     SaveData_SetByteVariable(4, (u8)b);
     ResourceLoad_BeginEntryDataPairLoads(0, 7);
     goto c1;
@@ -37,7 +37,7 @@ c2:
     ResourceLoad_ReleaseEntryDataPair();
     SystemData_FreeTable(2);
     SystemData_FreeTable(3);
-    func_020da8c4();
+    Setup_StartInitialEventScript();
     goto c3;
 b3:
     t->f0c(1);

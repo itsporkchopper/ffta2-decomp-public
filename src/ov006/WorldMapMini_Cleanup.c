@@ -40,7 +40,7 @@ extern void WorldMapMini_ReleaseSubPalettesAndCharacters(s32);
 extern void WorldMapMini_ReleaseSubBgTilemaps(s32);
 extern void WorldMapMini_ReleaseSubBg0Tilemap(s32);
 extern void func_02026e88(void);
-extern void func_02083d20(void);
+extern void Scene_ReleaseUiResources(void);
 extern void UiResource_FreeLoadedData(s32);
 extern void UiTexture_ReleaseAll(void);
 extern void UiResource_ReleaseAllLoadRequests(void);
@@ -104,7 +104,7 @@ cond:
         break;
     }
     func_02026e88();
-    func_02083d20();
+    Scene_ReleaseUiResources();
     UiResource_FreeLoadedData(data_0212f280);
     data_0212f280 = 0;
     UiResource_FreeLoadedData(data_ov006_02136200->systemLayoutId);

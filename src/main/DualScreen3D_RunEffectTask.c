@@ -19,10 +19,10 @@ extern s32 Map_IsFittedViewMoving(void);
 extern s32 func_02086dfc(s32);
 extern s32 AudioStream_GetVolumePercent(void);
 extern void AudioStream_FadeVolumePercent(s32, s32);
-extern void func_02089214(s32);
+extern void Scene_PauseRuntimeTaskSubset(s32);
 extern void func_020ab8f0(void);
 extern void GX_SetBankForLCDC(s32);
-extern void func_020f8c7c(S *);
+extern void DualScreen3D_LoadEfxAudioArchive(S *);
 extern u32 GraphicsHeap_ResolveVramAddress(s32, s32);
 extern void MI_CpuCopy8(u32, u32, s32);
 extern void GX_SetBankForTex(s32);
@@ -47,7 +47,7 @@ extern void Map_ClearViewFitAndResetScale(void);
 extern void Map_SetViewPosition(s32, s32);
 extern void GX_SetBankForSubOBJ(s32);
 extern void func_020a1ac0(void);
-extern void func_02089308(s32);
+extern void Scene_ResumeRuntimeTaskSubset(s32);
 extern void func_0206f724(void);
 extern s32 func_0206f714(void);
 extern void func_020ab928(void);
@@ -57,7 +57,7 @@ extern s32 Map_IsTexturePaletteReloadPending(void);
 extern s32 Map_IsLoaded(void);
 extern s32 DualScreen3D_FinishCommonBankLoads(void);
 extern void func_020880f0(s32, s32);
-extern s32 func_020f8d00(void);
+extern s32 DualScreen3D_StepTimedSequenceCallback(void);
 
 #define WAIT(n) (self->w)(n)
 #define UNTIL(c) goto CAT(e, __LINE__); CAT(b, __LINE__): WAIT(1); CAT(e, __LINE__): if ((c) == 0) goto CAT(b, __LINE__);
@@ -127,14 +127,14 @@ void DualScreen3D_RunEffectTask(S *self)
     UNTIL(func_02086dfc(3));
     v = AudioStream_GetVolumePercent();
     AudioStream_FadeVolumePercent(0x78, v / 4);
-    func_02089214(0);
+    Scene_PauseRuntimeTaskSubset(0);
     func_020ab8f0();
     WAIT(1);
     GX_SetBankForLCDC(4);
     *(vu32 *)0x4000064 = 0x81320010;
-    func_020f8c7c(self);
+    DualScreen3D_LoadEfxAudioArchive(self);
     WAIT(1);
-    func_02089214(1);
+    Scene_PauseRuntimeTaskSubset(1);
     WAIT(1);
     GX_SetBankForLCDC(0xf);
     MI_CpuCopy8(GraphicsHeap_ResolveVramAddress(0xb, 0x54000), 0x6858000, 0x4000);
@@ -197,9 +197,9 @@ void DualScreen3D_RunEffectTask(S *self)
     GX_SetBankForSubOBJ(0x100);
     func_020a1ac0();
     GraphicsTransfer_SetImmediateMode(1);
-    func_02089308(2);
+    Scene_ResumeRuntimeTaskSubset(2);
     func_0206f724();
-    func_02089308(3);
+    Scene_ResumeRuntimeTaskSubset(3);
     UNTIL(func_0206f714());
     func_020ab928();
     UNTIL(func_020abb44());
@@ -219,6 +219,6 @@ lc2:
     GraphicsTransfer_SetImmediateMode(0);
     func_020880f0(3, 0x3c);
     UNTIL(func_02086dfc(3));
-    WHILE(func_020f8d00());
+    WHILE(DualScreen3D_StepTimedSequenceCallback());
     gDualScreen3DEffectStatus = 5;
 }

@@ -5,7 +5,7 @@ typedef struct { u8 pad[0x48]; s32 f48; } R;
 extern R *func_0208a404(void *);
 extern s32 func_02089ea8(void *, s32);
 extern void func_02089df4(void *);
-extern s32 func_02089bcc(void *);
+extern s32 SaveMenu_RunSceneSaveSequence(void *);
 extern Q *func_020bcb88(void);
 extern s32 func_02089d88(void *);
 extern s32 func_02089dac(void *);
@@ -32,7 +32,7 @@ body:
         func_02089df4(a);
         break;
     case 1:
-        if (func_02089bcc(a) == 0) go = z2;
+        if (SaveMenu_RunSceneSaveSequence(a) == 0) go = z2;
         break;
     case 2:
         if (func_020bcb88()->f11 != 0) {

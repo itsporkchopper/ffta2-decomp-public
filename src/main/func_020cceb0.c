@@ -259,7 +259,7 @@ extern s32 func_0205d8b0();
 extern s32 func_0205d8d0();
 extern s32 func_0205d8f0();
 extern s32 Unit_GetNthWeapon();
-extern s32 func_02061ec0();
+extern s32 Unit_ClearBattleRelations();
 extern s32 func_02062f24();
 extern s32 func_02063eac();
 extern s32 func_02066b14();
@@ -288,7 +288,7 @@ extern s32 func_020cb4d0();
 extern s32 func_020cb59c();
 extern s32 func_020cce30();
 extern s32 func_020f0078();
-extern s32 func_020f00d4();
+extern s32 Unit_GetRandomItemFromStockRecord();
 extern s32 func_020f00f8();
 extern s32 Inventory_AdjustQuantity(u16, s8);
 extern s32 Inventory_GetOwnedCount();
@@ -1085,7 +1085,7 @@ s32 func_020cceb0(S *s, u32 op)
     case 0x6a7: {
         if (s->f2d8 != 0) *(s32 *)0 = 1;
         ScriptVm_ReadArguments(s, data_0211d9dc, &G.l_d8);
-        s->f208 = func_02061ec0(G.l_d8);
+        s->f208 = Unit_ClearBattleRelations(G.l_d8);
         return 2;
     }
     case 0x6a8: {
@@ -1597,7 +1597,7 @@ s32 func_020cceb0(S *s, u32 op)
     }
     case 0xb03: {
         ScriptVm_ReadArguments(s, data_0211db58, &G.l_d0);
-        s->f208 = func_020f00d4(G.l_d0);
+        s->f208 = Unit_GetRandomItemFromStockRecord(G.l_d0);
         return 2;
     }
     case 0xb09: {

@@ -4,7 +4,7 @@ extern u32 UnitActor_GetUnit(O *);
 extern u32 Unit_TestFlag(u32, u32);
 extern void func_0205967c(O *, u32);
 extern void UnitActor_SetVisible(O *, u32);
-extern u32 func_02063e38(u32);
+extern u32 UnitActor_GetUnitFlagRenderMode(u32);
 void UnitActor_ApplyUnitStateRenderFlags(O *o)
 {
     u32 r4 = UnitActor_GetUnit(o);
@@ -22,7 +22,7 @@ void UnitActor_ApplyUnitStateRenderFlags(O *o)
     } else {
         o->f &= ~0x100;
     }
-    r = func_02063e38(r4);
+    r = UnitActor_GetUnitFlagRenderMode(r4);
     if (r == 1) goto one;
     if (r == 2) o->f |= 0x1000;
     return;

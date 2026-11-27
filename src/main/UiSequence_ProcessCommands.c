@@ -30,7 +30,7 @@ typedef struct A11 { u32 a; u32 b; O *o; } A11;
 typedef struct C15 { u8 b0; u8 pad1; u16 h2; } C15;
 typedef struct C23 { u32 w0; u16 h4; u16 h6; } C23;
 
-extern u32 func_020e1a00(O *o, u32 p);
+extern u32 UiSequence_StepPositionAndOpacity(O *o, u32 p);
 extern u32 UiSequence_StepOpacityFadeIn(O *o, u32 p);
 extern u32 UiSequence_StepOpacityFadeOut(O *o, u32 p);
 extern u32 Pad_GetPressed();
@@ -85,7 +85,7 @@ top:
             o->fa4 = 0;
             o->b3 = 1;
         }
-        r6 = func_020e1a00(o, p);
+        r6 = UiSequence_StepPositionAndOpacity(o, p);
         break;
     }
     case 2:

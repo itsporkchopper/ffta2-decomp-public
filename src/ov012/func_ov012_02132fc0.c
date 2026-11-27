@@ -2,12 +2,12 @@
 
 extern void Graphics_ConfigureDisplayLayout(s32);
 extern void GraphicsHeap_Init(s32);
-extern void func_020838e4(s32);
+extern void Scene_InitializeUiResources(s32);
 extern void SystemData_LoadTable(s32, s32);
 extern void Msg_LoadGroup(s32, s32, s32);
 extern void func_02088410(s32);
 extern s32 Scene_PollSharedResourceLoads(void);
-extern void func_02026454(void);
+extern void Efx_InitializeSceneRuntime(void);
 extern void Scene_StartRuntimeTasks(s32);
 extern void func_02091b40(s32);
 extern void EventScript_CreateQueueTask(s32);
@@ -31,7 +31,7 @@ extern void SystemData_FreeTable(s32);
 extern void Scene_StopRuntimeTasks(void);
 extern void MsgGroup_Unload(s32);
 extern void func_02026e88(void);
-extern void func_02083d20(void);
+extern void Scene_ReleaseUiResources(void);
 extern void UiTexture_ReleaseAll(void);
 extern void UiResource_ReleaseAllLoadRequests(void);
 extern void func_020b1950(void);
@@ -46,7 +46,7 @@ void func_ov012_02132fc0(u32 *self) {
     case 3:
         Graphics_ConfigureDisplayLayout(9);
         GraphicsHeap_Init(7);
-        func_020838e4(7);
+        Scene_InitializeUiResources(7);
         SystemData_LoadTable(0x2c, -1);
         Msg_LoadGroup(8, 0x30, 1);
         func_02088410(7);
@@ -54,7 +54,7 @@ void func_ov012_02132fc0(u32 *self) {
         break;
     case 4:
         if (Scene_PollSharedResourceLoads() == 0) return;
-        func_02026454();
+        Efx_InitializeSceneRuntime();
         Scene_StartRuntimeTasks(0);
         self[2] = 5;
         break;
@@ -106,7 +106,7 @@ void func_ov012_02132fc0(u32 *self) {
         MsgGroup_Unload(0x30);
         SystemData_FreeTable(0x2c);
         func_02026e88();
-        func_02083d20();
+        Scene_ReleaseUiResources();
         UiTexture_ReleaseAll();
         UiResource_ReleaseAllLoadRequests();
         func_020b1950();

@@ -7,7 +7,7 @@ typedef struct { u8 p[0x6ac]; N *f6ac; M *f6b0; M *f6b4; u8 p2[0x26]; s16 h6de; 
 extern u32 func_020ee598(G *);
 extern void *func_020eea60(G *, u32);
 extern void *func_020eeaa0(G *, u32);
-extern void func_020ee6c8(G *, void *, u32, s16 *);
+extern void BattleVisual_CalculateDisplayOverlapOffset(G *, void *, u32, s16 *);
 extern E *func_020ee894(G *, u32, u32, u32);
 extern BOOL func_020eeae0(G *, u32, void *, u32);
 extern M *List_Remove(M *, M *);
@@ -33,7 +33,7 @@ void func_020ef014(G *g)
 b0:
     if (func_020ee598(g) != 0) {
         if (func_020eea60(g, m->f16) == 0) {
-            func_020ee6c8(g, &m->f18, m->f16, po);
+            BattleVisual_CalculateDisplayOverlapOffset(g, &m->f18, m->f16, po);
             e = func_020ee894(g, m->f12, (m->f10 == 1) ? one : zero, m->f11);
             if (e != 0) {
                 e->f30 = m->f16;

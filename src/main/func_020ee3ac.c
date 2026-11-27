@@ -22,7 +22,7 @@ extern s32 FileEntry_PollAndCloseArray(s32 *a, s32 n);
 extern s32 Heap_AllocById(s32 a, s32 b);
 extern void func_020e8b7c(D *a, s32 b);
 extern void func_020e8ba8(D *a, s32 b);
-extern s32 func_020ee310(S *s, s32 b);
+extern s32 BattleVisual_AcquireDisplayResource(S *s, s32 b);
 
 s32 func_020ee3ac(S *s, CB *c)
 {
@@ -57,5 +57,5 @@ cond:
     v = s->f6d4->h6 << 4;
     s->f6e8 = Heap_AllocById(9, v);
     func_020e8ba8(s->f6d4, s->f6e8);
-    return func_020ee310(s, 0x54);
+    return BattleVisual_AcquireDisplayResource(s, 0x54);
 }

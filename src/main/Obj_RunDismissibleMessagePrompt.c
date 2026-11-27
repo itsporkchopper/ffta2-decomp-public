@@ -19,7 +19,7 @@ extern void Obj_DestroyById(u32 *h);
 extern void Obj_RequestCloseById(u32 h);
 extern u32 Pad_GetPressed(void);
 extern u32 Touch_GetFlags(void);
-extern void func_0204bce8(u32 a);
+extern void Text_ReleaseInlineItemIconResources(u32 a);
 u32 Obj_RunDismissibleMessagePrompt(u32 a, s32 b, O *o)
 {
     u8 B[0x10];
@@ -76,6 +76,6 @@ u32 Obj_RunDismissibleMessagePrompt(u32 a, s32 b, O *o)
     o->f(1);
     Obj_DestroyById(&h);
     o->f(1);
-    if (k != 0) func_0204bce8(0);
+    if (k != 0) Text_ReleaseInlineItemIconResources(0);
     return r;
 }
