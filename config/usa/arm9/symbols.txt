@@ -7863,10 +7863,12 @@ gMapCursorSnapshotTileY kind:bss addr:0x021298d2
 gMapCursorSnapshotTileX kind:bss addr:0x021298d3
 gMapCursorPreviousTileY kind:bss addr:0x021298d4
 gMapCursorPreviousTileXStorage kind:bss addr:0x021298d5
-data_021298dc kind:bss addr:0x021298dc
+gEfxFirstLoadRequestInUse kind:bss addr:0x021298dc
 gEfxFirstLoadRequestSize kind:bss addr:0x021298e0
 gEfxFirstLoadRequestBuffer kind:bss addr:0x021298e4
-data_021298e8 kind:bss addr:0x021298e8
+gEfxFirstLoadRequestFileEntry kind:bss addr:0x021298e8
+gEfxLaterLoadRequestRecords kind:bss addr:0x021298ec
+data_0212995c kind:bss addr:0x0212995c
 gGraphicsHBlankEffectState kind:bss addr:0x02129960
 gEfxHBlankIdentityMatrixStorage kind:bss addr:0x02129984
 gTextInlineGraphicsAndWindowResumeStorage kind:bss addr:0x02129998
@@ -8097,7 +8099,8 @@ gBattleMenuChoiceConfiguration kind:bss addr:0x0213111c
 gBattleMenuFirstRememberedChoiceValue kind:bss addr:0x02131130
 gBattleMenuFirstRememberedChoiceDisplayRow kind:bss addr:0x02131132
 data_02131133 kind:bss addr:0x02131133
-data_02131168 kind:bss addr:0x02131168
+gBattleCurrentUnitAiRuntime kind:bss addr:0x02131168
+gBattleInitializingUnitAiRuntime kind:bss addr:0x0213116c
 gBattleUnitAiScriptWorkerQueueHandleStorage kind:bss addr:0x02131170
 gHitRectRegistry kind:bss addr:0x02131178
 gHitRectsIndexedStorage kind:bss addr:0x02131198
