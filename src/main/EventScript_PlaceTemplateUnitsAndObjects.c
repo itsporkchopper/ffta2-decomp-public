@@ -11,7 +11,7 @@ typedef struct {
 } Q;
 
 extern s32 ResourceLoad_GetEntryDataHeader(void);
-extern Q *func_020cbac8(void);
+extern Q *ResourceLoad_GetEntryTemplateData(void);
 extern s32 EventScript_GetEntryDataHeaderValue(s32 a);
 extern s32 Unit_FindOrCreateFromEventTemplate(u32 i, u32 b, u32 c, u32 d, u32 e);
 extern void BattleMapObject_CreateFromPackedEntryTable(s32 p);
@@ -27,7 +27,7 @@ s32 EventScript_PlaceTemplateUnitsAndObjects(u32 a)
     s32 fl;
 
     p = ResourceLoad_GetEntryDataHeader();
-    q = func_020cbac8();
+    q = ResourceLoad_GetEntryTemplateData();
     fl = 0;
     if (p == 0 || q == 0) {
         return 0;

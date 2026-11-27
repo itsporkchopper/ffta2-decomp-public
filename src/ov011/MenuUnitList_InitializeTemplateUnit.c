@@ -17,7 +17,7 @@ typedef struct {
 } MenuUnitCreationConfigAccess;
 
 extern u8 gMenuConstructedUnit[];
-extern MenuUnitTemplateBoundsAccess *func_020cbac8(void);
+extern MenuUnitTemplateBoundsAccess *ResourceLoad_GetEntryTemplateData(void);
 extern void MI_CpuFill8(void *, s32, s32);
 extern s32 func_02091aac(void);
 extern void Unit_BuildPlacementConfigFromEventTemplate(void *, void *);
@@ -29,7 +29,7 @@ extern void Unit_LearnTemplateAbilities(void *, void *);
 void MenuUnitList_InitializeTemplateUnit(void) {
     MenuUnitCreationConfigAccess creationConfig;
     MenuUnitCreationConfigAccess *config;
-    MenuUnitTemplateBoundsAccess *templateEntries = func_020cbac8();
+    MenuUnitTemplateBoundsAccess *templateEntries = ResourceLoad_GetEntryTemplateData();
     MenuUnitTemplateBoundsAccess *templateEntry;
     u8 *constructedUnit = gMenuConstructedUnit;
     config = &creationConfig;

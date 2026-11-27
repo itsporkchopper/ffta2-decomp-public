@@ -29,7 +29,7 @@ typedef struct Gl {
 
 extern Gl gUiWindows;
 extern void *data_0212f28c;
-extern Tbl data_0211b084;
+extern Tbl gUiWindowPercentAndValueTransitions;
 
 extern Rec *UiElements_BuildFromLayout(void *p, void *g, s32 n, Obj *o);
 extern Rec *UiElement_FindById(void *p, s32 n);
@@ -60,7 +60,7 @@ s32 UiWindow_HandlePercentAndValueMessage(Obj *self, s32 *msg)
         b = UiElement_FindById(self->f24, 0xb);
         self->f80 = b->fc - a->fc;
         UiObj_SetRect(self, r->f4, r->f6, r->f8, r->fa);
-        t = data_0211b084;
+        t = gUiWindowPercentAndValueTransitions;
         UiObj_ConfigureTransitions(self, &t);
         break;
     case 3:

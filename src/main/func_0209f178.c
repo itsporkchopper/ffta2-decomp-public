@@ -29,7 +29,7 @@ extern void EventScript_Enqueue(s32 a);
 extern u32 *EventScript_GetScriptOffsets(void);
 extern s32 EventScript_PeekQueuedScript(void);
 extern s32 func_020918f4(void);
-extern void func_0209194c(s32 a);
+extern void EventScript_SetSceneResumeFlag(s32 a);
 extern void func_020894f8(s32 a);
 extern void MapCursor_SetSuspended(s32 a);
 s32 func_0209f178(S *self, u8 *cmd) {
@@ -78,7 +78,7 @@ s32 func_0209f178(S *self, u8 *cmd) {
         self->f10 = func_020918f4();
         p = func_020bca7c();
         *p &= ~0x200;
-        func_0209194c(1);
+        EventScript_SetSceneResumeFlag(1);
         func_020894f8(2);
         MapCursor_SetSuspended(0);
         return 0x23;

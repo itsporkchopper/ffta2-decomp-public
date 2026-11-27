@@ -46,8 +46,8 @@ extern void UiObj_SetRect(W *, s32, s32, s32, s32);
 extern s32 EventAudio_IsStreamActive(void);
 extern void AudioStream_FadeVolumePercent(s32, s32);
 extern void UiObj_ShowTree(W *);
-extern void func_0210086c(W *, s32);
-extern s32 func_0210099c(W *);
+extern void UiWindow_EnterEntryGrowthAndItemRewardsState(W *, s32);
+extern s32 UiWindow_ProcessEntryGrowthAndItemRewardsState(W *);
 extern void ResourceLoad_RequestDestroy(s32);
 extern s32 Stub_ReturnZero(W *, s32);
 
@@ -83,13 +83,13 @@ s32 UiWindow_HandleEntryGrowthAndItemRewardsMessage(W *self, M *m)
         break;
     case 5:
         ((FlU *)&self->fl)->b0 = 1;
-        func_0210086c(self, 1);
+        UiWindow_EnterEntryGrowthAndItemRewardsState(self, 1);
         break;
     case 8:
         if (self->fl.b0 != 0) {
-            s32 r = func_0210099c(self);
+            s32 r = UiWindow_ProcessEntryGrowthAndItemRewardsState(self);
             if (r != 0) {
-                func_0210086c(self, r);
+                UiWindow_EnterEntryGrowthAndItemRewardsState(self, r);
             }
         }
         break;

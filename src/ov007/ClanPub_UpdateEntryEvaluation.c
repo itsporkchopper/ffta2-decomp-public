@@ -11,7 +11,7 @@ typedef struct ClanPubEntrySlotAccess {
 
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void ClanPub_BuildEntrySlotEvaluations(u8 *r, u32 id, u32 *ptrs, u32 cnt);
-extern u8 *func_020cbac8(void);
+extern u8 *ResourceLoad_GetEntryTemplateData(void);
 extern u8 *ResourceLoad_GetEntryDataHeader(void);
 extern void ClanPub_BuildEntryEvaluationSummary(u8 *out, u32 id, u8 *ent, u8 *arr, u32 cnt);
 
@@ -41,7 +41,7 @@ void ClanPub_UpdateEntryEvaluation(u8 *windowBytes, s32 entryIndex)
     if (entry->nonzeroSlotCount == 0) {
         return;
     }
-    t = func_020cbac8();
+    t = ResourceLoad_GetEntryTemplateData();
     q = ResourceLoad_GetEntryDataHeader();
     ClanPub_BuildEntryEvaluationSummary(windowBytes + entryByteOffset, entry->entryId, evaluation, t, q != 0 ? q[1] : 0);
 }

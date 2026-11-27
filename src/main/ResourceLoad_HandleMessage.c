@@ -48,7 +48,7 @@ extern s32 func_020e3a70(void);
 extern u32 data_021316c0[];
 extern u32 data_021316b4[];
 extern u32 data_0211e0f8[];
-extern u8 data_0211e0f4[];
+extern u8 gHelpWindowObjectId[];
 extern u32 gResourceLoadCommonBankReplacementIds[];
 
 typedef struct { u8 type; u8 b1; u8 b2; u8 b3; u32 f4; } ResourceLoadDescriptor;
@@ -201,7 +201,7 @@ s32 ResourceLoad_HandleMessage(ResourceLoadGroupView *groupObject, u32 *messageW
                 x8 = (u16)descriptor->f4;
                 if ((u32)x8 < 3) {
                     if (data_021316c0[x8] == 0) {
-                        OS_SPrintf(buf98, *(u32 *)(data_0211e0f4 + 4 + x8 * 4), Language_GetResourceIndex());
+                        OS_SPrintf(buf98, *(u32 *)(gHelpWindowObjectId + 4 + x8 * 4), Language_GetResourceIndex());
                         q->fc = FileEntry_Open(buf98);
                         x9 = FileEntry_GetSize(q->fc);
                         n = descriptor->b1;

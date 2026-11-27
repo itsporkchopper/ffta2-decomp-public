@@ -3,7 +3,7 @@ typedef struct { u8 p[6]; s16 cnt; } H;
 typedef struct { u32 f0; u8 p4[6]; u16 ha; u8 pc[0xc]; u32 f18; u32 f1c; u8 *f20; u8 p24[0x54]; u8 f78[4]; u16 h7c; u8 p7e[0x10f8a]; u32 f11008; } G;
 extern G *data_02131168;
 extern u8 gBattleUnitAiScriptEntryArgumentFormat[];
-extern void func_020c2a00();
+extern void Battle_DispatchUnitAiGameDataNative();
 extern void Battle_DispatchAiVmNative();
 extern void Battle_AccumulateAiUnitInfluenceGrid(G *g, u32 a);
 extern H *Battle_GetCurrentAiAbilityList(G *g);
@@ -31,7 +31,7 @@ void Battle_InitializeAndRunUnitAiScript(void)
     Battle_MarkDistantRedundantAiAbilities(g);
     Battle_MarkExcessAiAbilityCandidates(g);
     g->h7c = Unit_GetProperty(g->f0, 0x1f);
-    *(void **)(*(u8 **)(Battle_GetContext() + 0xc494) + 0x21c) = func_020c2a00;
+    *(void **)(*(u8 **)(Battle_GetContext() + 0xc494) + 0x21c) = Battle_DispatchUnitAiGameDataNative;
     MI_CpuFill8(g->f20, 0, 0x2dc);
     ScriptVm_BindProgram(g->f20, g->f18, 0x1000, Battle_DispatchAiVmNative);
     ScriptVm_PrepareEntryCall(g->f20, gBattleUnitAiScriptEntryArgumentFormat, g->f0, g->f11008);

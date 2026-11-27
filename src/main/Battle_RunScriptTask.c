@@ -1,7 +1,7 @@
 #include "types.h"
 extern u8 *Battle_GetContext(void);
 extern void Battle_ResetUnitAiRuntimeState(void);
-extern void func_0209247c(void);
+extern void Battle_InitializeTileSearchQueueAndBuffer(void);
 extern void Battle_CreateContext(void *m);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 ScriptVm_ResumeAfterDelay(void *h);
@@ -28,7 +28,7 @@ void Battle_RunScriptTask(M *m)
     s32 r7;
     void *r4;
     Battle_ResetUnitAiRuntimeState();
-    func_0209247c();
+    Battle_InitializeTileSearchQueueAndBuffer();
     Battle_CreateContext(m);
     MI_CpuFill8(buf, 0, 0x218);
     for (;;) {

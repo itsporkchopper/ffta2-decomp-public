@@ -19,7 +19,7 @@ extern void *ResourceLoad_Start(const void *a, s32 b, void *c);
 extern void ResourceLoad_RequestDestroy(void *p);
 extern void UiWindow_ResetRequestState(void *o);
 extern void UiSequence_ProcessCommands(void *o);
-extern void func_020dcd3c(void *o);
+extern void UiWindow_BuildGameOverSequence(void *o);
 extern u32 Stub_ReturnZero(void *o, s32 v);
 
 u32 UiWindow_HandleGameOverSequenceMessage(O *o, Msg *m)
@@ -32,7 +32,7 @@ u32 UiWindow_HandleGameOverSequenceMessage(O *o, Msg *m)
         gUiWindows.f2c = o;
         break;
     case 7:
-        func_020dcd3c(o);
+        UiWindow_BuildGameOverSequence(o);
         o->bac = 1;
         break;
     case 8:

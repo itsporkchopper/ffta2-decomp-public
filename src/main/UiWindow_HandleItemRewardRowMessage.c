@@ -5,12 +5,12 @@ typedef struct { u8 pad[4]; s16 h4; s16 h6; u16 h8; u16 ha; } R;
 typedef struct { u16 a, b; } Pt;
 typedef struct { Pt p[4]; } T;
 typedef struct { u8 b0; u8 b1; u16 h2; u32 f4; u32 f8; } I;
-extern T data_0211b640;
+extern T gUiWindowItemRewardRowTransitions;
 extern u32 ItemIcon_GetBankIndex(u32 a);
 extern u32 ResourceLoad_Start(void *a, s32 b, void *c);
 extern void ResourceLoad_RequestDestroy(u32 a);
 extern R *UiElements_BuildFromLayout(void *a, u32 b, s32 c, void *d);
-extern void func_020fe9d8(void *o, u32 a);
+extern void UiWindow_PopulateItemRewardRow(void *o, u32 a);
 extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
 extern void UiObj_ConfigureTransitions(void *o, void *t);
 extern void UiObj_ShowTree(void *o);
@@ -46,14 +46,14 @@ s32 UiWindow_HandleItemRewardRowMessage(O *o, M *m)
         } else {
             r = UiElements_BuildFromLayout(o->b24, k, 6, o);
         }
-        func_020fe9d8(o, o->f84);
+        UiWindow_PopulateItemRewardRow(o, o->f84);
         if (o->f8c != 0) {
             ResourceLoad_RequestDestroy(o->f8c);
             o->f8c = 0;
         }
         o->b7c = 3;
         UiObj_SetRect(o, r->h4, (s16)(r->h6 + r->ha * o->b80), r->h8, r->ha);
-        t = data_0211b640;
+        t = gUiWindowItemRewardRowTransitions;
         UiObj_ConfigureTransitions(o, &t);
         UiObj_ShowTree(o);
         break;

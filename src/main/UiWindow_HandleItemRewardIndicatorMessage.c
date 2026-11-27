@@ -5,14 +5,14 @@ typedef struct { u8 pad[4]; s16 h4; s16 h6; u16 h8; u16 ha; } R;
 typedef struct { s16 pad[6]; s16 hc; s16 he; } W;
 typedef struct { u16 a, b; } Pt;
 typedef struct { Pt p[4]; } T;
-extern T data_0211b62a;
+extern T gUiWindowItemRewardIndicatorTransitions;
 extern R *UiElements_BuildFromLayout(void *a, u32 b, s32 c, void *d);
 extern W *UiElement_FindById(void *a, s32 b);
 extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
 extern void UiObj_ConfigureTransitions(void *o, void *t);
 extern void UiObj_ShowTree(void *o);
 extern void func_020e6550(void *a, s32 b, s32 c);
-extern void func_020fe700(void *o);
+extern void UiWindow_AnimateItemRewardIndicator(void *o);
 extern void Stub_ReturnZero(void *o, s32 a);
 s32 UiWindow_HandleItemRewardIndicatorMessage(O *o, M *m)
 {
@@ -37,7 +37,7 @@ s32 UiWindow_HandleItemRewardIndicatorMessage(O *o, M *m)
         o->b84 = 0;
         o->b85 = 0;
         UiObj_SetRect(o, r->h4, r->h6, r->h8, r->ha);
-        t = data_0211b62a;
+        t = gUiWindowItemRewardIndicatorTransitions;
         UiObj_ConfigureTransitions(o, &t);
         UiObj_ShowTree(o);
         break;
@@ -45,7 +45,7 @@ s32 UiWindow_HandleItemRewardIndicatorMessage(O *o, M *m)
         o->b7c = 4;
         break;
     case 8:
-        func_020fe700(o);
+        UiWindow_AnimateItemRewardIndicator(o);
         break;
     case 10:
         func_020e6550(UiElement_FindById(o->b24, 0), 0, 0);

@@ -1,13 +1,13 @@
 #include "types.h"
 typedef struct { u8 b0; u8 b1; u8 b2; } E;
-extern const u32 data_0211b1d8[];
+extern const u32 gMenuWidgetEntryStateOrderFilterMasks[];
 extern s16 data_0211e482[];
 extern s32 MenuWidget_MatchesEntryFilter(u32 mask, u16 id, s32 flag, void *src);
 extern E *func_020f21b8(u16 id);
 void MenuWidget_CompactSavedEntryStateOrders(u32 idx)
 {
     E *e;
-    unsigned long mask = data_0211b1d8[idx];
+    unsigned long mask = gMenuWidgetEntryStateOrderFilterMasks[idx];
     s32 z;
     s32 mn;
     s32 i;

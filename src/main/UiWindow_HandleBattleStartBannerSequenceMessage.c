@@ -3,14 +3,14 @@
 typedef struct { u8 pad[0xac]; u8 st; u8 pad2[3]; s32 fb0; } O;
 typedef struct { s32 f0; s32 f4; } Msg;
 extern struct { u8 pad[0x40]; O *f40; } gUiWindows;
-extern const char data_0211aff0[];
+extern const char gUiWindowBattleStartBannerSequenceLoadDescriptor[];
 extern void UiWindow_ResetRequestState(O *);
 extern void MI_CpuCopy8(s32, void *, s32);
 extern s32 ResourceLoad_Start(const char *, s32, O *);
-extern void func_020db1ac(O *);
+extern void UiWindow_BuildBattleStartBannerSequence(O *);
 extern s32 UiSequence_ProcessCommands(O *);
 extern void ResourceLoad_RequestDestroy(s32);
-extern s32 func_020e50ec(s32);
+extern s32 ResourceLoad_ReleaseAndRestoreDisplacedCommonBanks(s32);
 extern void UiObj_RequestDestroy(O *);
 extern s32 Stub_ReturnZero(O *, s32);
 
@@ -21,12 +21,12 @@ s32 UiWindow_HandleBattleStartBannerSequenceMessage(O *self, Msg *m)
         UiWindow_ResetRequestState(self);
         MI_CpuCopy8(m->f4, (u8 *)self + 0xb4, 8);
         self->st = 0;
-        self->fb0 = ResourceLoad_Start(data_0211aff0, 1, self);
+        self->fb0 = ResourceLoad_Start(gUiWindowBattleStartBannerSequenceLoadDescriptor, 1, self);
         gUiWindows.f40 = self;
         break;
     case 7:
         if (self->st == 0) {
-            func_020db1ac(self);
+            UiWindow_BuildBattleStartBannerSequence(self);
             self->st = 1;
         } else {
             if (self->fb0 != 0) {
@@ -41,7 +41,7 @@ s32 UiWindow_HandleBattleStartBannerSequenceMessage(O *self, Msg *m)
         if (self->st == 1) {
             if (UiSequence_ProcessCommands(self) != 0) {
                 if (self->fb0 != 0) {
-                    self->fb0 = func_020e50ec(self->fb0);
+                    self->fb0 = ResourceLoad_ReleaseAndRestoreDisplacedCommonBanks(self->fb0);
                 }
                 if (self->fb0 != 0) {
                     self->st = 2;

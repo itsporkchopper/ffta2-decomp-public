@@ -29,7 +29,7 @@ typedef struct {
     u32 f6 : 1;
 } Self;
 
-extern u32 func_0208abd0(void);
+extern u32 PartyMenu_GetInitialSelectedUnit(void);
 extern u32 UnitList_CollectUnits(u32, u32, u32 *, u32);
 extern void *Mem_AllocFromHeap(s32, s32, s32, s32);
 extern void MI_CpuFill8(void *, s32, s32);
@@ -74,7 +74,7 @@ void PartyMenu_BuildGroupedUnitEntries(Self *self) {
     s32 flag;
     Item *p;
 
-    cur = func_0208abd0();
+    cur = PartyMenu_GetInitialSelectedUnit();
     self->f4 = 1;
     self->f5 = 1;
     self->f6 = 1;

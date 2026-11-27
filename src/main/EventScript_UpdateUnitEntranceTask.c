@@ -35,7 +35,7 @@ extern void *Battle_GetContext(void);
 extern s32 UnitActor_IsQueueEmptyByUnit(void *a, u32 b);
 extern void EventScript_SyncUnitActorDirectionAndPlacement(u8 *h);
 extern s32 SaveData_GetFlag(u32 a);
-extern void func_02066b14(u8 *h);
+extern void Battle_SetUnitReadinessToOneHundred(u8 *h);
 extern u32 SaveData_GetByteVariable(u32 a);
 extern void func_020c9a5c(u8 *h, u32 a, u32 b);
 extern s32 MenuGraphics_AppendUnitResourceLoad(u8 *h);
@@ -167,7 +167,7 @@ void EventScript_UpdateUnitEntranceTask(S *s)
         EventScript_SyncUnitActorDirectionAndPlacement(h);
         t = (Unit_GetProperty(h, 8) & 0x40) ? f : 0;
         if (t != 0) f = 0;
-        if (f != 0 && SaveData_GetFlag(0x620) == 0) func_02066b14(h);
+        if (f != 0 && SaveData_GetFlag(0x620) == 0) Battle_SetUnitReadinessToOneHundred(h);
         g = 1;
         t = (Unit_GetProperty(h, 8) & 1) ? g : 0;
         if (t == 0) {

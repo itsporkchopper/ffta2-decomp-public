@@ -18,7 +18,7 @@ extern void UiElement_SetVisibleWithChildren(MenuWidgetPanelElementVisibilityAcc
 extern void UiNumber_SetValue(MenuWidgetPanelElementVisibilityAccess *o, u32 a, u32 b);
 extern u32 MenuWidget_GetSavedEntryState(u32 a);
 extern u32 MenuWidget_GetSavedEntryDisplayValue(u32 a);
-extern u32 func_020f5054(u32 a);
+extern u32 MenuWidget_GetEntryInitialDayCountdown(u32 a);
 extern u32 MenuWidget_GetEntryRequiredAmount(u32 a, u32 b);
 extern u32 SaveData_GetFlag(u32 a);
 extern void UiNumber_UpdateDigitImages(MenuWidgetPanelElementVisibilityAccess *o, u32 a, u32 b, u32 c, u32 d);
@@ -81,7 +81,7 @@ c2:
                 }
                 UiElement_SetVisibleWithChildren(G(0x40), 0);
             } else {
-                displayedValue = (u8)func_020f5054(*(u16 *)(window + 0x86));
+                displayedValue = (u8)MenuWidget_GetEntryInitialDayCountdown(*(u16 *)(window + 0x86));
                 UiNumber_SetValue(G(0x4d), 0, displayedValue);
                 UiElement_SetVisibleWithChildren(G(0x38), 0);
             }

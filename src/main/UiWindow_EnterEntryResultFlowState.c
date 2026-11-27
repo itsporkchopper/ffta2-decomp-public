@@ -38,7 +38,7 @@ typedef struct {
     u8 b5e;
 } X;
 
-extern const u16 data_0211b65e[];
+extern const u16 gUiWindowEntryResultInitialTextExcludedEntryIds[];
 extern const char data_0211e678[];
 extern const char data_0211e688[];
 extern const char data_0211e698[];
@@ -46,7 +46,7 @@ extern s32 UiWindow_BuildEntryResultGroupSelection(W *, s32);
 extern void MenuWidget_AdvanceEntryResultPresentationState(u16);
 extern s32 MenuWidget_GetSavedEntryResultCode(u16);
 extern s32 UiWindow_SelectGroupedResultEntry(u16);
-extern s32 func_020fbe50(u32, s32);
+extern s32 UiWindow_SelectEntryResultUnit(u32, s32);
 extern s32 UiWindow_CreateSegmentedTextSequenceHost(s32, u16 *, s32);
 extern s32 ResourceLoad_GetFilePayloadByKey(s32, const char *);
 extern s32 UiWindow_CreateEntryResultsList(u16, s32, s32);
@@ -93,7 +93,7 @@ void UiWindow_EnterEntryResultFlowState(W *self, s32 st)
         } else {
             t = self->h9a;
         }
-        r2 = func_020fbe50(t, 0);
+        r2 = UiWindow_SelectEntryResultUnit(t, 0);
         if (self->fl.b0 == 0) goto z3;
         if (self->fl.b2 == 0) goto nz3;
     z3:
@@ -113,7 +113,7 @@ void UiWindow_EnterEntryResultFlowState(W *self, s32 st)
         i = 0;
         goto c3;
     b3:
-        if (self->h9a == data_0211b65e[i]) goto d3;
+        if (self->h9a == gUiWindowEntryResultInitialTextExcludedEntryIds[i]) goto d3;
         i++;
     c3:
         if (i < 1) goto b3;
@@ -143,7 +143,7 @@ void UiWindow_EnterEntryResultFlowState(W *self, s32 st)
     case 9:
         self->h9a = self->arr[self->b7e];
         self->b9c = MenuWidget_GetSavedEntryResultCode(self->h9a);
-        self->f94 = func_020fbe50(self->h9a, 1);
+        self->f94 = UiWindow_SelectEntryResultUnit(self->h9a, 1);
         self->fa8 = UiWindow_CreateSegmentedTextSequenceHost(1, &self->h98, self->f94);
         break;
     case 10: {

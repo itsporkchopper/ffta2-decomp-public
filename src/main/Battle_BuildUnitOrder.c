@@ -14,7 +14,7 @@ extern s32 Battle_BuildUnitOrderRecords(O *o, s32 a, s32 b, s32 c);
 extern void Battle_AdvanceUnitOrderUntilReady(O *o, s32 n, s32 f);
 extern void Battle_ConsumeUnitOrderReadiness(O *o, s32 c);
 extern void Unit_SetFlagCounter(u32 id, s32 a, s32 b);
-extern void func_02066b2c(u32 id);
+extern void Battle_ClearUnitReadiness(u32 id);
 
 void Battle_BuildUnitOrder(s32 *out, s32 iters, s32 nout, s32 flag, s32 p5, s32 p6, s32 p7)
 {
@@ -55,7 +55,7 @@ body2:
     }
     if (buf[0].b8 != 0) {
         buf[0].h4 = 0;
-        if (flag != 0) func_02066b2c(buf[0].id);
+        if (flag != 0) Battle_ClearUnitReadiness(buf[0].id);
     } else {
         c = 0x32;
         out[i] = buf[0].id;

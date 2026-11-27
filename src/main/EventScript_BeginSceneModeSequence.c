@@ -15,27 +15,27 @@ typedef struct { s32 a; s32 b; } L;
 extern u8 data_0212ef60;
 extern void MI_CpuFill8(void *d, s32 v, u32 n);
 extern void Battle_ReleaseCurrentActionList();
-extern void func_020dfcc0();
+extern void UiWindow_CreateGameOverSequenceIfAbsent();
 extern void func_020dfcf4();
 extern s32 EventScript_GetSceneResourceEntryId();
 extern void func_020bc3bc();
 extern void Battle_RenumberUnits();
 extern B *func_020bca7c(void);
 extern void SaveData_SetByteVariable(u32 a, s32 b);
-extern void func_020dfc04(L *l);
+extern void UiWindow_CreateTimedBattleStartSequenceIfAbsent(L *l);
 extern void func_020dfc38();
-extern void func_020df8fc(L *l);
+extern void UiWindow_CreateEntryTitleSequenceIfAbsent(L *l);
 extern void func_020df94c();
-extern void func_020df968(L *l);
+extern void UiWindow_CreateBattleStartBannerSequenceIfAbsent(L *l);
 extern void func_020df9b8();
 extern s32 EventScript_GetEntryDataHeaderValue(s32 a);
-extern void func_020df9d4(L *l);
+extern void UiWindow_CreateBattleStartTextSequenceIfAbsent(L *l);
 extern void func_020dfa28();
 extern void UiWindow_CreateMessageIndexSelectionWindowIfAbsent(L *l);
 extern void UiWindow_IsMessageIndexSelectionWindowAbsent();
 extern s32 func_0209177c();
 extern void Battle_ResetMarkedRosterUnitState();
-extern void func_020dfc54(L *l);
+extern void UiWindow_CreateBattleClearSequence(L *l);
 extern void func_020dfca4();
 extern void UiWindow_SetEntryUnitGrowthResultsFlowMode(s32 a, s32 b);
 extern void UiWindow_CreateEntryUnitGrowthResultsFlowIfAbsent(s32 a, u8 *b);
@@ -56,7 +56,7 @@ void *EventScript_BeginSceneModeSequence(u32 c)
     switch (c) {
     case 15:
         Battle_ReleaseCurrentActionList();
-        func_020dfcc0();
+        UiWindow_CreateGameOverSequenceIfAbsent();
         return (void *)func_020dfcf4;
     case 1:
         EventScript_GetSceneResourceEntryId();
@@ -74,18 +74,18 @@ void *EventScript_BeginSceneModeSequence(u32 c)
         }
         return 0;
     case 8:
-        func_020dfc04(&l);
+        UiWindow_CreateTimedBattleStartSequenceIfAbsent(&l);
         return (void *)func_020dfc38;
     case 3:
         l.b = EventScript_GetSceneResourceEntryId();
-        func_020df8fc(&l);
+        UiWindow_CreateEntryTitleSequenceIfAbsent(&l);
         return (void *)func_020df94c;
     case 4:
         if (func_020bca7c()->f9 != 0) {
             if (func_020bca7c()->f11 == 0) return 0;
         }
         func_020bca7c()->f11 = 1;
-        func_020df968(&l);
+        UiWindow_CreateBattleStartBannerSequenceIfAbsent(&l);
         return (void *)func_020df9b8;
     case 5:
         if (func_020bca7c()->f9 != 0) {
@@ -93,7 +93,7 @@ void *EventScript_BeginSceneModeSequence(u32 c)
         }
         func_020bca7c()->f12 = 1;
         l.a = EventScript_GetEntryDataHeaderValue(3);
-        func_020df9d4(&l);
+        UiWindow_CreateBattleStartTextSequenceIfAbsent(&l);
         return (void *)func_020dfa28;
     case 6:
         if (func_020bca7c()->f9 != 0) {
@@ -109,7 +109,7 @@ void *EventScript_BeginSceneModeSequence(u32 c)
         }
         q = func_0209177c() == 1 ? 0 : (q = 0, 1);
         l.a = q;
-        func_020dfc54(&l);
+        UiWindow_CreateBattleClearSequence(&l);
         return (void *)func_020dfca4;
     case 10:
         b = func_020bca7c();

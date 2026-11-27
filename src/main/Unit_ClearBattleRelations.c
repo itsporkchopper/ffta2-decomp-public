@@ -2,13 +2,13 @@
 
 extern u8 *BattleSlot_GetArray(void);
 extern s32 Unit_ClearReciprocalFlagRelation(s32 a);
-extern void func_0205d8f0(s32 a, s32 b);
+extern void Unit_SetSecondBattleRelationPartner(s32 a, s32 b);
 extern void Unit_SetFlag(s32 a, s32 b, s32 c);
-extern void func_0205d878(s32 a, s32 b);
+extern void Unit_SetFirstBattleRelationPartner(s32 a, s32 b);
 extern s32 BattleSlot_GetProperty(u8 *p, s32 b);
 extern s32 Unit_GetProperty(s32 a, s32 b);
-extern s32 func_0205d8d0(s32 a);
-extern s32 func_0205d8b0(s32 a);
+extern s32 Unit_GetSecondBattleRelationPartner(s32 a);
+extern s32 Unit_GetFirstBattleRelationPartner(s32 a);
 
 static inline s32 isz(s32 id)
 {
@@ -32,9 +32,9 @@ s32 Unit_ClearBattleRelations(s32 a)
 
     p = BattleSlot_GetArray();
     res = Unit_ClearReciprocalFlagRelation(a);
-    func_0205d8f0(a, 0);
+    Unit_SetSecondBattleRelationPartner(a, 0);
     Unit_SetFlag(a, 0x3b, 0);
-    func_0205d878(a, 0);
+    Unit_SetFirstBattleRelationPartner(a, 0);
     Unit_SetFlag(a, 0x35, 0);
     i = 0;
     goto cond;
@@ -48,14 +48,14 @@ body:
         if (chk(o, 0x1000)) flag = 1;
     }
     if (flag != 0) goto next;
-    flag = func_0205d8d0(o);
+    flag = Unit_GetSecondBattleRelationPartner(o);
     if (flag == a) {
-        func_0205d8f0(o, 0);
+        Unit_SetSecondBattleRelationPartner(o, 0);
         Unit_SetFlag(o, 0x3b, 0);
     }
-    flag = func_0205d8b0(o);
+    flag = Unit_GetFirstBattleRelationPartner(o);
     if (flag == a) {
-        func_0205d878(o, 0);
+        Unit_SetFirstBattleRelationPartner(o, 0);
         Unit_SetFlag(o, 0x35, 0);
     }
 next:

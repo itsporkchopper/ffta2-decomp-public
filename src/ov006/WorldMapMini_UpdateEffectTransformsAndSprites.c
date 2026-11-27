@@ -17,7 +17,7 @@ typedef struct G {
 } G;
 
 extern G *data_ov006_02136200;
-extern void func_020d0f1c(s32, s32);
+extern void EfxCommon_SetHandlePlaybackAndDrawingEnabled(s32, s32);
 extern void MTX_Identity43_(void *);
 extern void MTX_TransApply43(void *, void *, s32, s32, s32);
 extern void MTX_ScaleApply43(void *, void *, s32, s32, s32);
@@ -34,7 +34,7 @@ body:
     {
         E *e = &data_ov006_02136200->e[i];
         if (e->used != 0) {
-            func_020d0f1c(e->f4, e->f3c);
+            EfxCommon_SetHandlePlaybackAndDrawingEnabled(e->f4, e->f3c);
             MTX_Identity43_(e->f8);
             MTX_TransApply43(e->f8, e->f8, (e->f40 << 12) / 100, ((-e->f44) << 12) / 100, -e->f38);
             MTX_ScaleApply43(e->f8, e->f8, 0x1000, 0x1000, 0x1000);

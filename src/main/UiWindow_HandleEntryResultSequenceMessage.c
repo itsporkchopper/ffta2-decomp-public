@@ -24,7 +24,7 @@ extern void UiObj_ShowTree(W *);
 extern void UiObj_RequestDestroy(W *);
 extern void ResourceLoad_RequestDestroy(s32);
 extern void UiWindow_EnterEntryResultFlowState(W *, s32);
-extern s32 func_02100300(W *);
+extern s32 UiWindow_ProcessEntryResultFlowState(W *);
 extern s32 Stub_ReturnZero(W *, s32);
 
 s32 UiWindow_HandleEntryResultSequenceMessage(W *self, M *m)
@@ -57,7 +57,7 @@ s32 UiWindow_HandleEntryResultSequenceMessage(W *self, M *m)
         UiWindow_EnterEntryResultFlowState(self, 2);
         break;
     case 8: {
-        s32 r = func_02100300(self);
+        s32 r = UiWindow_ProcessEntryResultFlowState(self);
         if (r != 0) {
             UiWindow_EnterEntryResultFlowState(self, r);
         }

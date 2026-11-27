@@ -16,7 +16,7 @@ extern void Unit_ResetSavedBattleSlotDirectionStorage(void);
 extern void func_020bd1e0(void);
 extern void Map_ResetSavedAnimationStates(void);
 extern void *func_020bca7c(void);
-extern void func_020bd24c(s32 a);
+extern void SaveData_SetSelectedMessageIndex(s32 a);
 extern void func_02091b88(s32 a);
 extern void func_020bc948(void);
 
@@ -31,7 +31,7 @@ void EventScript_ResetSavedSceneRuntimeState(void)
     ((P *)func_020bca7c())->b12 = 0;
     ((P *)func_020bca7c())->b13 = 0;
     ((P *)func_020bca7c())->b14 = 0;
-    func_020bd24c(0);
+    SaveData_SetSelectedMessageIndex(0);
     ((Q *)func_020bca7c())->f14cc = 0;
     ((Q *)func_020bca7c())->f14ce = 0;
     func_02091b88(0);

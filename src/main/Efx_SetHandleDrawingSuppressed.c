@@ -1,16 +1,16 @@
 #include "types.h"
 
-extern void func_02025a98(u32 h, u32 b);
-extern void func_02021bfc(u32 h, u32 b);
+extern void EfxPool_SetDrawingSuppressed(u32 h, u32 b);
+extern void EfxCommon_SetDrawingSuppressed(u32 h, u32 b);
 
 void Efx_SetHandleDrawingSuppressed(u32 h, u32 b)
 {
     switch ((h >> 28) & 0xf) {
     case 1:
-        func_02025a98(h, b);
+        EfxPool_SetDrawingSuppressed(h, b);
         break;
     case 2:
-        func_02021bfc(h, b);
+        EfxCommon_SetDrawingSuppressed(h, b);
         break;
     }
 }

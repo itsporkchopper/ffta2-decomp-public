@@ -13,7 +13,7 @@ typedef struct {
 } Q;
 typedef struct { u8 pad[0x35]; u8 b35; } S;
 
-extern void func_02040e48(void);
+extern void Color_RequestZeroAddressAllocationFallback(void);
 extern Q *func_0207b998(S *s);
 extern Q *func_0207b9a0(S *s, Q *q);
 extern void *BattleVisual_FindItemEffectResourceEntry(u32 id, L *l);
@@ -26,7 +26,7 @@ void BattleVisual_RequestActionItemEffectResources(S *s, L *l)
     Q *q;
     u32 t = s->b35;
     if (t != 1 && t != 8 && t != 9) goto go;
-    func_02040e48();
+    Color_RequestZeroAddressAllocationFallback();
 go:
     q = func_0207b998(s);
     goto qcond;

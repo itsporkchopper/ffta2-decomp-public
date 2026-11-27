@@ -1,5 +1,5 @@
 #include "types.h"
-extern BOOL func_0205cac4(void *o);
+extern BOOL Unit_IsDisplacementBlocked(void *o);
 extern s32 Unit_IsTileTraversable(void *o, s32 x, s32 y);
 extern void *Battle_FindUnitCoveringTile(u32 x, u32 y, s32 c);
 extern u32 Unit_GetBattleSlotProperty(void *o, s32 k);
@@ -13,7 +13,7 @@ BOOL Unit_CanBeDisplacedToTile(void *o, s32 x0, s32 y0, s32 x1, s32 y1)
     s16 bx;
     s16 by;
     u32 v;
-    if (func_0205cac4(o)) return 0;
+    if (Unit_IsDisplacementBlocked(o)) return 0;
     if (x1 < 0 || y1 < 0) return 0;
     if (Unit_IsTileTraversable(o, x1, y1) == 0) return 0;
     {

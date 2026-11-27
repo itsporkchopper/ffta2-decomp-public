@@ -47,7 +47,7 @@ extern s32 MenuSprites_HasContext(void);
 extern void MenuUnitList_BuildEntries(s32);
 extern s32 MenuUnitList_ProcessSpriteCreationBatch(void);
 extern s32 MenuSprites_IsResourceLoadQueueEmpty(void);
-extern s32 func_0208abf0(void);
+extern s32 PartyMenu_IsSceneMusicEnabled(void);
 extern void *EventAudio_LoadMidi(s32);
 extern s32 SndPlayer_FinishArchiveLoad(void *);
 extern void SndPlayer_Start(void *, s32);
@@ -146,7 +146,7 @@ s32 PartyMenu_StepSceneLifecycle(void) {
         if (MenuSprites_IsResourceLoadQueueEmpty() == 0) break;
         if (MenuUnitList_ProcessSpriteCreationBatch() != 0) {
             gMenuUnitListRuntimeHeader.h0 = 0xe;
-        } else if (func_0208abf0() == 0) {
+        } else if (PartyMenu_IsSceneMusicEnabled() == 0) {
             gMenuUnitListRuntimeHeader.h0 = 0x11;
         } else {
             void *t = EventAudio_LoadMidi(0x27);

@@ -64,7 +64,7 @@ extern s32 SaveMenu_ProbeBackupCapacity(u16 *);
 extern u32 Language_GetResourceIndex(void);
 extern s32 SaveMenu_WriteBackupBlocking(u32, u16 *, u8 *, u32, u32);
 extern void OS_ReleaseLockID(u32);
-extern void func_021129b8(s32);
+extern void Title_SetInitialEventChoiceIndex(s32);
 extern void Obj_ShowMessageAndWaitForClose(TitleSceneCallbackAccess *a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g);
 extern s32 Obj_RunMessagePromptAndCompareChoice(TitleSceneCallbackAccess *a, u32 b, u32 c, u32 d, u32 e, u32 f);
 extern s32 Title_CheckLinkedSavePayloads(TitleSceneCallbackAccess *a, u16 *b);
@@ -468,7 +468,7 @@ fin:
                 SaveData_ResumePlayTime();
                 func_0201f698(0);
             } else if (sel == 0) {
-                func_021129b8(gTitle->binaryChoiceIndex);
+                Title_SetInitialEventChoiceIndex(gTitle->binaryChoiceIndex);
                 if (gTitle->binaryChoiceIndex == 1) {
                     Graphics_RequestScreenFadeFromFlags(0x20, 0xf, 0);
                     one = 1;

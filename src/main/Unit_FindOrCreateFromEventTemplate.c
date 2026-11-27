@@ -21,7 +21,7 @@ typedef struct {
 } Q;
 typedef struct { u8 pad[0x1a]; u8 b1a; } T;
 
-extern Q *func_020cbac8(void);
+extern Q *ResourceLoad_GetEntryTemplateData(void);
 extern void MI_CpuFill8(void *d, s32 v, u32 n);
 extern void Unit_BuildPlacementConfigFromEventTemplate(L *l, Q *q);
 extern s32 UnitData_GetProperty(s32 a, s32 b, s32 c);
@@ -53,7 +53,7 @@ s32 Unit_FindOrCreateFromEventTemplate(s32 a, u32 b, u32 c, u32 d, u8 e)
     u32 h;
     T *t;
 
-    base = func_020cbac8();
+    base = ResourceLoad_GetEntryTemplateData();
     fl = 0;
     if (base == 0) {
         return fl;

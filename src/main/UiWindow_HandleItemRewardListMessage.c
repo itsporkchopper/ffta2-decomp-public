@@ -5,8 +5,8 @@ extern u8 data_0211e648[];
 extern void MI_CpuFill8(void *a, u32 b, u32 c);
 extern u32 ResourceLoad_Start(void *a, s32 b, void *c);
 extern void ResourceLoad_RequestDestroy(u32 a);
-extern void func_020fecf0(O *o);
-extern void func_020fee04(O *o);
+extern void UiWindow_SelectAndRequestItemRewards(O *o);
+extern void UiWindow_UpdateItemRewardList(O *o);
 extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
 extern void UiObj_ShowTree(void *o);
 extern void Stub_ReturnZero(void *o, s32 a);
@@ -24,7 +24,7 @@ s32 UiWindow_HandleItemRewardListMessage(O *o, M *m)
         o->fa4 = ResourceLoad_Start(data_0211e648, 4, o);
         break;
     case 7:
-        func_020fecf0(o);
+        UiWindow_SelectAndRequestItemRewards(o);
         UiObj_SetRect(o, 0, 0, 0x100, 0xc0);
         UiObj_ShowTree(o);
         break;
@@ -32,7 +32,7 @@ s32 UiWindow_HandleItemRewardListMessage(O *o, M *m)
         o->b7c = 3;
         break;
     case 8:
-        func_020fee04(o);
+        UiWindow_UpdateItemRewardList(o);
         break;
     case 6:
         o->b7c = 6;

@@ -98,7 +98,7 @@ extern u32 Obj_GetStateById(u32 h);
 extern void Obj_DestroyById(u32 *h);
 extern void SaveData_SetFlag(u32 a, u32 b);
 extern void MenuTransition_SetCompletionHold(u32 a);
-extern void func_02101bb0(u32 a);
+extern void MenuTransition_SetBlackFadeEnabled(u32 a);
 extern void ItemInfo_SetItem(u32 a);
 extern void ItemMenu_SetItemListingFlag(u32 a, u32 b);
 extern void func_0210a534(u32 a, u32 b);
@@ -392,7 +392,7 @@ c9:
         Shop_RequestWindowDestroyAndWait(&selectionTextWindow, task);
         a = (void *)Shop_CloseItemSelector(task, a);
         MenuTransition_SetCompletionHold(1);
-        func_02101bb0(i);
+        MenuTransition_SetBlackFadeEnabled(i);
         ItemInfo_SetItem(gShop->pendingItemId);
         MenuTransition_Start(0xc, (ShopRecipeTaskAccess *)i);
         task->yieldCallback(0x3c);

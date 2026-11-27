@@ -71,7 +71,7 @@ extern u32 func_ov007_0213451c(ClanPubStateAccess *a);
 extern void func_ov007_021340a4(ClanPubStateAccess *a);
 extern u32 ClanPub_CreatePresetContentLists(u32 a, u32 b);
 extern void Sound_PlayMenuEffect(u32 a);
-extern u32 func_020f5054(u32 a);
+extern u32 MenuWidget_GetEntryInitialDayCountdown(u32 a);
 extern BOOL func_ov007_02133fdc(ClanPubStateAccess *a);
 extern BOOL func_020f5230(u32 a);
 extern u32 UiWindow_CreateMessageRequest(ClanPubMessageRequestStorage *q);
@@ -150,7 +150,7 @@ u32 ClanPub_SetState(ClanPubStateAccess *window, u32 state)
         case 1:
             if (window->b6 != 0) {
                 requestStorage.messageId = 0xafff;
-                data_02131b88 = func_020f5054(window->entryId);
+                data_02131b88 = MenuWidget_GetEntryInitialDayCountdown(window->entryId);
             } else if (func_ov007_02133fdc(window) == 0) {
                 requestStorage.messageId = 0xb002;
             } else {

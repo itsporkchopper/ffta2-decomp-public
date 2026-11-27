@@ -31,7 +31,7 @@ typedef struct {
 typedef struct { s32 f0; s32 f4; s32 f8; } Msg;
 
 extern struct { u8 pad[0x38]; O *f38; } gUiWindows;
-extern const char data_0211b010[];
+extern const char gUiWindowMessageIndexSelectionLoadDescriptors[];
 extern const u8 data_0211b114[];
 extern const u16 data_0211b030[];
 extern char abs_000007cd[];
@@ -46,19 +46,19 @@ extern s32 UiWindow_CreateChildRequestSequenceHost(O *, S *);
 extern void UiObj_ShowTree(O *);
 extern void ResourceLoad_RequestDestroy(s32);
 extern void UiObj_RequestDestroy(O *);
-extern void func_020db9a0(O *);
+extern void UiWindow_UpdateMessageIndexSelectionSequence(O *);
 extern void MI_CpuFill8(void *, s32, s32);
 extern u8 UiWindow_CalculateConsecutiveMessageWidth(u32, s32);
 extern s32 func_02106a38(s32);
 extern s32 EventScript_GetSceneResourceEntryId(void);
 extern void SaveData_SetByteVariable(s32, s32);
-extern void func_020bd24c(s32);
-extern void func_020f5e20(s32);
+extern void SaveData_SetSelectedMessageIndex(s32);
+extern void MenuWidget_SetEntryResultBonusSelector(s32);
 extern void Sound_PlayMenuExtEffect(s32);
 extern s32 MenuGraphics_PollLowerSubDisplayTextTransition(void);
 extern void MenuGraphics_StartLowerSubDisplayTextTransition(u16);
-extern void func_020daf88(void);
-extern void func_020db8b8(O *, s32, s32);
+extern void UiWindow_AdvanceChildSequenceWaitCommand(void);
+extern void UiWindow_OpenMessageIndexSelectionPrompt(O *, s32, s32);
 extern s32 Stub_ReturnZero(O *, s32);
 
 s32 UiWindow_HandleMessageIndexSelectionMessage(O *o, Msg *m)
@@ -76,7 +76,7 @@ s32 UiWindow_HandleMessageIndexSelectionMessage(O *o, Msg *m)
         if (SaveData_GetFlag((s32)abs_000007cd) != 0) {
             ((B1 *)&o->fc8)->f = 1;
         }
-        o->fd4 = ResourceLoad_Start(data_0211b010, 4, o);
+        o->fd4 = ResourceLoad_Start(gUiWindowMessageIndexSelectionLoadDescriptors, 4, o);
         UiObj_SetRect(o, 0, 0, 0x100, 0xc0);
         gUiWindows.f38 = o;
         break;
@@ -116,7 +116,7 @@ s32 UiWindow_HandleMessageIndexSelectionMessage(O *o, Msg *m)
         break;
     case 8:
         if (o->st2 == 1) {
-            func_020db9a0(o);
+            UiWindow_UpdateMessageIndexSelectionSequence(o);
         }
         break;
     case 0x12:
@@ -225,13 +225,13 @@ s32 UiWindow_HandleMessageIndexSelectionMessage(O *o, Msg *m)
             if (o->b7e == 0) break;
             if (m->f4 == 0) {
                 SaveData_SetByteVariable((s32)abs_00000171, o->b7e);
-                func_020bd24c(o->b7e);
-                func_020f5e20(o->b7e);
+                SaveData_SetSelectedMessageIndex(o->b7e);
+                MenuWidget_SetEntryResultBonusSelector(o->b7e);
                 Sound_PlayMenuExtEffect(0x13);
                 if (MenuGraphics_PollLowerSubDisplayTextTransition() == 0) {
                     MenuGraphics_StartLowerSubDisplayTextTransition(o->b7e + 0x3a98);
                 }
-                func_020daf88();
+                UiWindow_AdvanceChildSequenceWaitCommand();
             } else {
                 o->b7e = 0;
             }
@@ -243,7 +243,7 @@ s32 UiWindow_HandleMessageIndexSelectionMessage(O *o, Msg *m)
             } else {
                 o->b7e = o->b80[m->f4];
             }
-            func_020db8b8(o, o->b7e, fl);
+            UiWindow_OpenMessageIndexSelectionPrompt(o, o->b7e, fl);
             o->st = 2;
             return 0;
         }

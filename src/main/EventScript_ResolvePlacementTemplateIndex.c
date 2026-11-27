@@ -10,7 +10,7 @@ typedef struct {
     u8 pad3b[0x3c - 0x3b];
 } Q;
 
-extern Q *func_020cbac8(void);
+extern Q *ResourceLoad_GetEntryTemplateData(void);
 extern s32 EventScript_GetEntryDataHeaderValue(s32 a);
 extern s32 func_020967b0(s32 a);
 extern u32 Rand_NextU32(s32 a);
@@ -26,7 +26,7 @@ u32 EventScript_ResolvePlacementTemplateIndex(u32 a)
     u32 cnt;
     Q *e;
 
-    q = func_020cbac8();
+    q = ResourceLoad_GetEntryTemplateData();
     n = EventScript_GetEntryDataHeaderValue(2);
     if (a == 0x7f) goto c7f;
     if (a != 0x80) goto end;

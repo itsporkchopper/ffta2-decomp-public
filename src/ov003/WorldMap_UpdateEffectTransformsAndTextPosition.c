@@ -33,7 +33,7 @@ typedef struct G {
 
 extern G *gWorldMap;
 extern void EfxCommon_StartCachedInstanceSequenceFromByteId(s32, s32);
-extern void func_020d0f1c(s32, s32);
+extern void EfxCommon_SetHandlePlaybackAndDrawingEnabled(s32, s32);
 extern void MTX_Identity43_(void *);
 extern void MTX_TransApply43(void *, void *, s32, s32, s32);
 extern void MTX_ScaleApply43(void *, void *, s32, s32, s32);
@@ -69,7 +69,7 @@ void WorldMap_UpdateEffectTransformsAndTextPosition(void)
 body:
     slot = (Slot *)((u8 *)gWorldMap + 0x2e0 + slotIndex * 0x58);
     if (slot->active == 0) goto next;
-    func_020d0f1c(slot->effectHandle, slot->f50);
+    EfxCommon_SetHandlePlaybackAndDrawingEnabled(slot->effectHandle, slot->f50);
     MTX_Identity43_((u8 *)slot + 0x14);
     switch (slot->h2) {
     case 0: {

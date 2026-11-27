@@ -1,0 +1,110 @@
+#include "types.h"
+
+typedef struct { u32 f0; u32 f4; u8 b8; u8 pad9; u16 ha; u16 hc; u8 pade[0xe]; void *f1c; } Ar;
+typedef struct { u8 b0; void *f4; s32 f8; u16 hc; u8 be; u8 bf; void *f10; } E;
+typedef struct {
+    s32 f0; s32 f4; s32 f8; s32 fc; s16 h10; s16 h12; u8 b14; u8 b15; u8 pad16[2];
+    s32 f18; s32 f1c; u32 f20; u16 h24; u8 pad26[2]; void *o28; u8 pad2c[8];
+} P;
+typedef struct {
+    u8 pad0[0xb0];
+    s32 fb0;
+    u8 pad1[4];
+    s32 fb8;
+    u8 pad2[0xc4];
+    E e;
+    E e2;
+    P p;
+    Ar ar;
+    s32 f1fc;
+    s32 f200;
+    s32 f204;
+    u8 b208;
+    u8 pad3;
+    u16 h20a;
+} O;
+typedef struct { u32 f0; u32 f4; u32 f8; u32 fc; u32 f10; u32 f14; u32 f18; u32 f1c; } D;
+extern D data_0211dee8;
+extern void MI_CpuFill8(void *, s32, s32);
+extern void UiSequence_SetCommandBuffer(O *, void *, s32);
+extern void UiSequence_AppendCommand(O *, s32, s32);
+extern void UiObj_SetRect(O *, s32, s32, s32, s32);
+extern void UiObj_ShowTree(O *);
+extern void UiWindow_CreateAndOpenResourceRequestDisplay(void);
+extern void UiWindow_CreateAndOpenMessageRequest(void);
+
+void UiWindow_BuildBattleStartTextSequence(O *o)
+{
+    E *e;
+    Ar *a = &o->ar;
+    P *p;
+    MI_CpuFill8(a, 0, 0x20);
+    a->f0 = data_0211dee8.f18;
+    a->f4 = data_0211dee8.f1c;
+    a->b8 = 1;
+    a->b8 = 1;
+    a->ha = (u32)o->fb8 + 0x36b0u;
+    a->hc = 9;
+    a->f1c = o;
+    o->e.b0 = 0;
+    e = &o->e;
+    e->f4 = UiWindow_CreateAndOpenResourceRequestDisplay;
+    e->f8 = 0;
+    e->hc = 0;
+    e->be = 0x20;
+    e->bf = 0;
+    e->f10 = a;
+    o->f1fc = 0;
+    o->f200 = 0x3f000000;
+    o->f204 = 0x3f800000;
+    MI_CpuFill8(&o->p, 0, 0x34);
+    o->p.o28 = o;
+    p = &o->p;
+    o->p.h24 = (u32)o->fb8 + 0xa410u;
+    MI_CpuFill8(p, 0, 0x24);
+    p->f0 = 1;
+    p->f4 = 0;
+    p->f8 = 0;
+    p->fc = 0;
+    p->f18 = 0;
+    p->f1c = 1;
+    p->f20 |= 8;
+    p->h10 = 0x7fff;
+    p->h12 = 0x7fff;
+    p->f4 = 0;
+    p->f8 = 1;
+    p->f0 = 2;
+    p->b14 = 0xc8;
+    p->b15 = 0x38;
+    p->h12 = 0x6e;
+    o->e2.b0 = 1;
+    e = &o->e2;
+    e->f4 = UiWindow_CreateAndOpenMessageRequest;
+    e->f8 = 0;
+    e->hc = 0;
+    e->be = 0xff;
+    e->bf = 1;
+    e->f10 = &o->p;
+    o->b208 = 1;
+    o->h20a = (u32)o->fb8 + 0x36b0u;
+    UiSequence_SetCommandBuffer(o, (u8 *)o + 0xc0, 0x18);
+    UiSequence_AppendCommand(o, 0xb, (s32)&o->e);
+    UiSequence_AppendCommand(o, 0xe, 0x30000);
+    UiSequence_AppendCommand(o, 5, 0);
+    UiSequence_AppendCommand(o, 0x16, 0x20011);
+    UiSequence_AppendCommand(o, 0x13, (s32)&o->f1fc);
+    UiSequence_AppendCommand(o, 5, 0x1e);
+    UiSequence_AppendCommand(o, 0xb, (s32)&o->e2);
+    UiSequence_AppendCommand(o, 5, 0x1e);
+    UiSequence_AppendCommand(o, 6, 3);
+    UiSequence_AppendCommand(o, 0xc, 1);
+    UiSequence_AppendCommand(o, 0xd, 1);
+    UiSequence_AppendCommand(o, 0x14, 0);
+    UiSequence_AppendCommand(o, 0xd, 0);
+    if (o->fb0 == 0) {
+        UiSequence_AppendCommand(o, 0xf, (s32)&o->b208);
+        UiSequence_AppendCommand(o, 0x10, 1);
+    }
+    UiObj_SetRect(o, 0, 0, 0x100, 0xc0);
+    UiObj_ShowTree(o);
+}

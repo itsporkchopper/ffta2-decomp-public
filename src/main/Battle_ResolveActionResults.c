@@ -128,7 +128,7 @@ extern s32 Battle_HasUnitPlacementCapacity(s32);
 extern u8 Battle_GetDirectionToFilteredUnitCentroid(s32, u32, u32);
 extern s32 EventScript_ResolvePlacementTemplateIndex(s32);
 extern s32 Unit_FindOrCreateFromEventTemplate(u32, u32, u32, u32, s32);
-extern void func_02066b14(s32);
+extern void Battle_SetUnitReadinessToOneHundred(s32);
 extern s32 MenuGraphics_AppendUnitResourceLoad(s32);
 extern void UnitActor_SetVisibleByUnit(s32, s32);
 extern void UnitActor_SetAlphaByUnit(s32, s32);
@@ -862,7 +862,7 @@ c79aa0:
             hv = EventScript_ResolvePlacementTemplateIndex(0x7f);
             if (hv != 0xff) {
                 hv = Unit_FindOrCreateFromEventTemplate((u8)hv, 0x80, sc4[0], sc4[1], dirv);
-                func_02066b14(hv);
+                Battle_SetUnitReadinessToOneHundred(hv);
                 MenuGraphics_AppendUnitResourceLoad(hv);
                 UnitActor_SetVisibleByUnit(hv, 1);
                 UnitActor_SetAlphaByUnit(hv, 0);

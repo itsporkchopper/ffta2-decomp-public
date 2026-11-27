@@ -1,12 +1,12 @@
 #include "types.h"
 extern void func_020894f8(u32);
 extern void Battle_RenumberUnits(void);
-extern void func_02091904(u32);
+extern void EventScript_SetResumeCommandOffset(u32);
 extern u32 EventScript_PeekQueuedScript(void);
-extern void func_02091924(u32);
-extern void func_0209194c(u32);
+extern void EventScript_SetResumeQueuedScriptId(u32);
+extern void EventScript_SetSceneResumeFlag(u32);
 extern void MapCursor_SetSuspended(u32);
-extern void func_0209c728(void);
+extern void EventScript_RequestInputFadeOutResourceCleanup(void);
 extern void func_02089508(void);
 extern u32 EventScript_BeginSceneModeSequence(void);
 s32 EventScript_OpBeginSceneModeSequence(u32 *o, u8 *p)
@@ -14,14 +14,14 @@ s32 EventScript_OpBeginSceneModeSequence(u32 *o, u8 *p)
     func_020894f8(p[2]);
     if (p[2] == 2) {
         Battle_RenumberUnits();
-        func_02091904(o[4]);
-        func_02091924((u16)EventScript_PeekQueuedScript());
-        func_0209194c(0);
+        EventScript_SetResumeCommandOffset(o[4]);
+        EventScript_SetResumeQueuedScriptId((u16)EventScript_PeekQueuedScript());
+        EventScript_SetSceneResumeFlag(0);
         MapCursor_SetSuspended(0);
         return 0x23;
     }
     if (p[2] == 0x10) {
-        func_0209c728();
+        EventScript_RequestInputFadeOutResourceCleanup();
         return 0x24;
     }
     func_02089508();

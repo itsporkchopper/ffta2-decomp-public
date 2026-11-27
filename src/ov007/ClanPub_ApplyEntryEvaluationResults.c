@@ -1,9 +1,9 @@
 #pragma opt_lifetimes off
 #include "types.h"
 
-extern void func_020f5520(u32 a);
+extern void MenuWidget_InitializeEntryGroupCountdownForEvaluation(u32 a);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern void func_020f506c(u32 id, void *buf, u32 v);
+extern void MenuWidget_StoreEntryEvaluationSummary(u32 id, void *buf, u32 v);
 extern void func_020f5530(u32 id, u32 v);
 
 typedef struct {
@@ -17,7 +17,7 @@ void ClanPub_ApplyEntryEvaluationResults(u8 *p)
     s32 i;
     B buf;
     u8 *q;
-    func_020f5520(*(u16 *)(p + 0x80));
+    MenuWidget_InitializeEntryGroupCountdownForEvaluation(*(u16 *)(p + 0x80));
     i = 0;
     goto c1;
 b1:
@@ -25,7 +25,7 @@ b1:
     MI_CpuFill8(&buf, 0, 1);
     buf.a = q[3];
     buf.b = q[5];
-    func_020f506c(*(u16 *)q, &buf, p[i * 0x7c + 0x144]);
+    MenuWidget_StoreEntryEvaluationSummary(*(u16 *)q, &buf, p[i * 0x7c + 0x144]);
     i++;
 c1:
     if (i < p[0x82]) goto b1;

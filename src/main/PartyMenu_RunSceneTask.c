@@ -4,7 +4,7 @@ extern char abs_0000000b[];
 typedef struct { u8 b0; u8 pad[3]; s32 f4; } E9C;
 typedef struct { u8 pad[8]; s32 f8; } T;
 extern E9C data_0212ee9c;
-extern void func_0208ac00(s32);
+extern void PartyMenu_SetSceneMusicEnabled(s32);
 extern void func_0208ac20(s32);
 extern void UnitRoster_GetArray(void);
 extern void PartyMenu_SetInitialSelectedUnit(void);
@@ -27,7 +27,7 @@ void PartyMenu_RunSceneTask(T *t)
 
     switch (t->f8) {
     case 0:
-        func_0208ac00(1);
+        PartyMenu_SetSceneMusicEnabled(1);
         if (data_0212ee9c.b0 == 3 || data_0212ee9c.b0 == 7) {
             func_0208ac20(0);
         }
@@ -36,7 +36,7 @@ void PartyMenu_RunSceneTask(T *t)
             PartyMenu_SetInitialSelectedUnit();
         }
         if ((u8)(data_0212ee9c.b0 + 0xfc) <= 1) {
-            func_0208ac00(0);
+            PartyMenu_SetSceneMusicEnabled(0);
         }
         t->f8 = 3;
         Overlay_LoadById((s32)abs_0000000b, 1);

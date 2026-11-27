@@ -95,7 +95,7 @@ extern void UiTextPanel_SetGroupOffset(s32, s32, s32);
 extern void Graphics_RequestScreenFadeFromFlags(s32, s32, s32);
 extern void UiWindow_HideSharedMessageWindow(s32);
 extern s32 Graphics_IsLastRequestedScreenFadeComplete(void);
-extern s32 func_0208a5d4(void);
+extern s32 Graphics_GetLastRequestedFadeMode(void);
 extern s32 PartyMenu_PollCommandSelectionWindow(PartyMenuTaskContextAccess *);
 extern s32 PartyMenu_OpenActionMessageWindow(PartyMenuTaskContextAccess *);
 extern s32 PartyMenu_PollChoiceTaskState(PartyMenuTaskContextAccess *);
@@ -278,7 +278,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
         return;
     case 30:
         if (Graphics_IsLastRequestedScreenFadeComplete() == 0) return;
-        if (func_0208a5d4() == 0 && context->menuObjectId != -1) Obj_SetCurrentById(context->menuObjectId);
+        if (Graphics_GetLastRequestedFadeMode() == 0 && context->menuObjectId != -1) Obj_SetCurrentById(context->menuObjectId);
         task->state = context->resumeTaskState;
         return;
     case 31:

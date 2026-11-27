@@ -27,7 +27,7 @@ extern u32 Unit_GetProperty(u32 o, u32 n);
 extern u32 Unit_GetBattleSlotProperty(u32 o, u32 n);
 extern u32 func_02062228(u32 e, u32 o);
 extern u32 Rand_NextU32(u32 a);
-extern u32 func_0205d8d0(u32 o);
+extern u32 Unit_GetSecondBattleRelationPartner(u32 o);
 extern Ent *Battle_FindAiAbilityUnitRecordInList(L *l, u32 id, u32 o);
 extern s32 List_ContainsNode(Ent *h, Ent *e);
 extern Ent *List_Prepend(Ent *h, Ent *e);
@@ -116,7 +116,7 @@ bk:
     if ((b & 2) && r9 != 0) r4 = 1;
     if (b & 1) { if (r9 == 0) r4 = 1; }
     if (b & 0x10) { if (fl(o, 8, 4)) r4 = 0; }
-    if (b & 0x20) { u32 q = func_0205d8d0(a->f0); if (q != o) r4 = 0; }
+    if (b & 0x20) { u32 q = Unit_GetSecondBattleRelationPartner(a->f0); if (q != o) r4 = 0; }
     if (r4 == 0) goto nk;
     nd = h->head;
     goto cnd;
