@@ -44,7 +44,7 @@ extern void Battle_AppendResultNotifications(u32 a, void *self, s32 bit, u32 e, 
 extern s32 BattleResult_HasFadeOutRequest(void *self, s32 bit);
 extern SelfEffectStateChangeRecordPrefix *Battle_ReserveStateChangeOrTileInteractionRecord(u32 a);
 extern u32 BattleResult_HasUnitSelfEffectFollowupRequest(void *self, s32 bit);
-extern u32 func_0207631c(void *self, s32 bit);
+extern u32 BattleResult_HasEquipmentRecoveryUse(void *self, s32 bit);
 
 #pragma opt_lifetimes off
 SelfEffectStateChangeRecordPrefix *Battle_ResolveSelfAbilityEffects(void *effectResultBuffer, u32 resultListOwner, u32 battleContextInput, P3 *actionDescriptor, SelfEffectActionResultPrefix *actionResultNodeInput, u8 sourceTileX, u8 sourceTileY, u8 targetTileX, u8 targetTileY, u32 previewMode, u32 a10, u32 stateChangeAndFollowupContext)
@@ -104,7 +104,7 @@ SelfEffectStateChangeRecordPrefix *Battle_ResolveSelfAbilityEffects(void *effect
             else if (s2 != 0) stateChangeRecord->stateChangeKind = 1;
             else stateChangeRecord->stateChangeKind = 0;
             stateChangeRecord->q0 = (u16)BattleResult_HasUnitSelfEffectFollowupRequest(effectResults, effectResultCount);
-            stateChangeRecord->q1 = (u16)func_0207631c(effectResults, effectResultCount);
+            stateChangeRecord->q1 = (u16)BattleResult_HasEquipmentRecoveryUse(effectResults, effectResultCount);
             stateChangeRecord->q2 = 1;
         }
     }

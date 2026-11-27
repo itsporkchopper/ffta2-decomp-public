@@ -1,83 +1,83 @@
 #pragma optimization_level 3
 #include "types.h"
 
-typedef struct O {
+typedef struct EfxPoolInstanceReleasePrefixView {
     u8 pad[0x1ef];
-    u8 b1ef;
+    u8 attachmentCount;
     u8 pad2;
     u8 b1f1;
     u8 pad3[2];
-    u8 b1f4;
-} O;
+    u8 releaseDeferralCallsRemaining;
+} EfxPoolInstanceReleasePrefixView;
 
-struct A;
+struct EfxPoolReleaseResourceGroup;
 
-typedef struct N {
-    u32 w0;
-    struct A *w4;
-    O *o;
+typedef struct EfxPoolReleaseEntryView {
+    u32 handle;
+    struct EfxPoolReleaseResourceGroup *resourceGroup;
+    EfxPoolInstanceReleasePrefixView *instance;
     u32 pad[2];
-    u16 h14;
+    u16 resourceId;
     u8 b16;
     u8 b17;
-    struct N *next;
-    struct N *prev;
+    struct EfxPoolReleaseEntryView *next;
+    struct EfxPoolReleaseEntryView *prev;
     u32 pad2[2];
-} N;
+} EfxPoolReleaseEntryView;
 
 typedef struct {
-    N t[16];
-    N *first;
-    N *last;
-    N *free;
-} G;
+    EfxPoolReleaseEntryView entries[16];
+    EfxPoolReleaseEntryView *activeHead;
+    EfxPoolReleaseEntryView *activeTail;
+    EfxPoolReleaseEntryView *freeHead;
+} EfxPoolReleaseStatePrefixView;
 
-extern G gEfxPoolEntryAndLoadStatePrefix;
-extern void Efx_ReleaseResourceGroup(struct A *);
+extern EfxPoolReleaseStatePrefixView gEfxPoolEntryAndLoadStatePrefix;
+extern void Efx_ReleaseResourceGroup(struct EfxPoolReleaseResourceGroup *);
 
-u32 EfxPool_TryReleaseInstance(O *o)
+u32 EfxPool_TryReleaseInstance(EfxPoolInstanceReleasePrefixView *instance)
 {
-    N *n;
-    N *nx;
+    EfxPoolReleaseEntryView *entry;
+    EfxPoolReleaseEntryView *nextEntry;
 
-    if (o->b1f4 != 0) {
-        o->b1f4 = o->b1f4 - 1;
+    if (instance->releaseDeferralCallsRemaining != 0) {
+        instance->releaseDeferralCallsRemaining = instance->releaseDeferralCallsRemaining - 1;
         return 0;
     }
-    n = gEfxPoolEntryAndLoadStatePrefix.first;
+    entry = gEfxPoolEntryAndLoadStatePrefix.activeHead;
     goto cond;
 body:
-    nx = n->next;
-    if (n->o == o) {
-        if (o->b1f1 != o->b1ef) {
+    nextEntry = entry->next;
+    if (entry->instance == instance) {
+        if (instance->b1f1 != instance->attachmentCount) {
             goto lc;
 lb:
-            o->b1f1++;
+            instance->b1f1++;
 lc:
-            if (o->b1f1 != o->b1ef) goto lb;
+            if (instance->b1f1 != instance->attachmentCount) goto lb;
         }
-        Efx_ReleaseResourceGroup(n->w4);
-        if (n->prev != 0) {
-            n->prev->next = n->next;
+        Efx_ReleaseResourceGroup(entry->resourceGroup);
+        if (entry->prev != 0) {
+            entry->prev->next = entry->next;
         } else {
-            gEfxPoolEntryAndLoadStatePrefix.first = n->next;
+            gEfxPoolEntryAndLoadStatePrefix.activeHead = entry->next;
         }
-        if (n->next != 0) {
-            n->next->prev = n->prev;
+        if (entry->next != 0) {
+            entry->next->prev = entry->prev;
         } else {
-            gEfxPoolEntryAndLoadStatePrefix.last = n->prev;
+            gEfxPoolEntryAndLoadStatePrefix.activeTail = entry->prev;
         }
-        n->prev = 0;
-        n->next = gEfxPoolEntryAndLoadStatePrefix.free;
-        if (gEfxPoolEntryAndLoadStatePrefix.free != 0) {
-            gEfxPoolEntryAndLoadStatePrefix.free->prev = n;
+        entry->prev = 0;
+        entry->next = gEfxPoolEntryAndLoadStatePrefix.freeHead;
+        if (gEfxPoolEntryAndLoadStatePrefix.freeHead != 0) {
+            gEfxPoolEntryAndLoadStatePrefix.freeHead->prev = entry;
         }
-        n->w0 &= 0xf000003f;
-        n->o = 0;
-        gEfxPoolEntryAndLoadStatePrefix.free = n;
+        entry->handle &= 0xf000003f;
+        entry->instance = 0;
+        gEfxPoolEntryAndLoadStatePrefix.freeHead = entry;
     }
-    n = nx;
+    entry = nextEntry;
 cond:
-    if (n != 0) goto body;
+    if (entry != 0) goto body;
     return 1;
 }

@@ -1,70 +1,70 @@
 #include "types.h"
 
-typedef struct H {
-    u32 idx : 6;
+typedef struct EfxResourceOffsetHandleBits {
+    u32 slotIndex : 6;
     u32 mid : 22;
     u32 f : 4;
-} H;
+} EfxResourceOffsetHandleBits;
 
-typedef struct P {
+typedef struct EfxResourceOffsetInstanceAccessView {
     u8 pad[0x21e];
-    s16 h21e;
-    s16 h220;
-    s16 h222;
+    s16 resourceOffsetWorldX;
+    s16 resourceOffsetWorldHeight;
+    s16 resourceOffsetWorldZ;
     u8 pad224[4];
     u32 w228;
-} P;
+} EfxResourceOffsetInstanceAccessView;
 
-typedef struct N {
-    u32 w0;
+typedef struct EfxResourceOffsetPoolEntryView {
+    u32 handle;
     u32 w4;
-    P *w8;
+    EfxResourceOffsetInstanceAccessView *instance;
     u32 pad[7];
-} N;
+} EfxResourceOffsetPoolEntryView;
 
 typedef struct {
-    N t[16];
-} G;
+    EfxResourceOffsetPoolEntryView entries[16];
+} EfxResourceOffsetPoolEntriesView;
 
-extern G gEfxPoolEntryAndLoadStatePrefix;
+extern EfxResourceOffsetPoolEntriesView gEfxPoolEntryAndLoadStatePrefix;
 extern struct {
     u8 pad[0x14];
-    u32 w14;
+    u32 currentResourceHandle;
 } gEfxPoolSharedMagicResourceHandle;
 extern struct {
     u8 pad[0x80];
-    u32 w80;
+    u32 currentResourceKind;
 } gEfxPoolResourceHeapOverrideIds;
 
-static inline N *find(u32 w)
+static inline EfxResourceOffsetPoolEntryView *find(u32 handle)
 {
-    N *n;
-    H *h = (H *)&w;
-    if (h->idx >= 16) {
-        n = 0;
+    EfxResourceOffsetPoolEntryView *entry;
+    EfxResourceOffsetHandleBits *handleBits = (EfxResourceOffsetHandleBits *)&handle;
+    if (handleBits->slotIndex >= 16) {
+        entry = 0;
     } else {
-        n = &gEfxPoolEntryAndLoadStatePrefix.t[h->idx];
-        if (n->w0 != w) {
-            n = 0;
+        entry = &gEfxPoolEntryAndLoadStatePrefix.entries[handleBits->slotIndex];
+        if (entry->handle != handle) {
+            entry = 0;
         }
     }
-    return n;
+    return entry;
 }
 
-void Efx_SetCurrentResourcePositionOffset(s16 a, s16 b, s16 c)
+void Efx_SetCurrentResourcePositionOffset(s16 worldOffsetX, s16 worldOffsetHeight, s16 worldOffsetZ)
 {
-    N *n;
-    u32 h = gEfxPoolSharedMagicResourceHandle.w14;
+    EfxResourceOffsetPoolEntryView *entry;
+    u32 currentResourceHandle = gEfxPoolSharedMagicResourceHandle.currentResourceHandle;
 
-    if (h == 0) {
+    if (currentResourceHandle == 0) {
         return;
     }
-    if (gEfxPoolResourceHeapOverrideIds.w80 != 1 && gEfxPoolResourceHeapOverrideIds.w80 != 3) {
+    if (gEfxPoolResourceHeapOverrideIds.currentResourceKind != 1 && gEfxPoolResourceHeapOverrideIds.currentResourceKind != 3) {
         return;
     }
-    n = find(h);
-    n->w8->w228 |= 8;
-    n->w8->h21e = a;
-    n->w8->h220 = b;
-    n->w8->h222 = c;
+    entry = find(currentResourceHandle);
+    entry->instance->w228 |= 8;
+    entry->instance->resourceOffsetWorldX = worldOffsetX;
+    entry->instance->resourceOffsetWorldHeight = worldOffsetHeight;
+    entry->instance->resourceOffsetWorldZ = worldOffsetZ;
 }

@@ -35,7 +35,7 @@ extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 Battle_GetContext(void);
 extern u32 Battle_CalculateAbilityEffectResults(void *buf, T *t);
 extern u32 BattleResult_CalculateOutcomeFlags(void *buf, u32 n, u32 f);
-extern s32 func_020c66d8(void *buf, u32 n);
+extern s32 BattleResult_HasDispelOperationOutcome(void *buf, u32 n);
 extern s32 Unit_HasRecordedZeroHitChance(u32 o);
 extern u16 BattleResult_CalculateAverageHitChance(void *buf, u32 n);
 extern void Battle_ExcludeAiReflectedAbilityTarget(A *a, Ent *e, u32 r);
@@ -166,7 +166,7 @@ bnd:
         goto inc;
     }
     actionCandidate->baselineOutcomeFlags = BattleResult_CalculateOutcomeFlags(effectResults, effectResultCount, 1);
-    sv = func_020c66d8(effectResults, effectResultCount);
+    sv = BattleResult_HasDispelOperationOutcome(effectResults, effectResultCount);
     if (fx == 0) {
         actionCandidate->evaluatedOutcomeFlags = actionCandidate->baselineOutcomeFlags;
     } else {

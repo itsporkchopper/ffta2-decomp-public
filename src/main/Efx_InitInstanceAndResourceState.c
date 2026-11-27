@@ -4,7 +4,7 @@
 
 typedef struct {
     u32 w0[10];
-    u16 h28;
+    u16 fullUpdateTypeMask;
     u16 h2a;
     u16 h2c;
     u16 h2e;
@@ -18,9 +18,9 @@ typedef struct {
     u8 pad3f[0x12];
     u16 h52;
     u16 h54;
-} G;
+} EfxInstanceResourceInitializationView;
 
-extern G gEfxResourceGroupsByType;
+extern EfxInstanceResourceInitializationView gEfxResourceGroupsByType;
 extern u32 gEfxInstancesByType[];
 extern u32 data_02128a00[];
 extern void MI_CpuFill8(void *, u32, u32);
@@ -38,7 +38,7 @@ b1:
     i++;
 c1:
     if (i < 4) goto b1;
-    gEfxResourceGroupsByType.h28 = 0xf;
+    gEfxResourceGroupsByType.fullUpdateTypeMask = 0xf;
     gEfxResourceGroupsByType.h2a = 0xf;
     gEfxResourceGroupsByType.h2c = 0xf;
     gEfxResourceGroupsByType.h2e = 0;

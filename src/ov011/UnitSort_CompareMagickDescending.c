@@ -3,12 +3,12 @@
 extern s32 Unit_CalculateDerivedProperty(s32, s32, s32);
 extern s32 UnitSort_CompareAssignedNumbers(s32 *, s32 *);
 
-s32 UnitSort_CompareMagickDescending(s32 *a, s32 *b) {
-    s32 x = *b;
-    s32 q = Unit_CalculateDerivedProperty(*a, 0, 0x23);
-    s32 d = Unit_CalculateDerivedProperty(x, 0, 0x23) - q;
-    if (d != 0) {
-        return d;
+s32 UnitSort_CompareMagickDescending(s32 *leftUnitEntry, s32 *rightUnitEntry) {
+    s32 rightUnit = *rightUnitEntry;
+    s32 leftMagick = Unit_CalculateDerivedProperty(*leftUnitEntry, 0, 0x23);
+    s32 magickDifference = Unit_CalculateDerivedProperty(rightUnit, 0, 0x23) - leftMagick;
+    if (magickDifference != 0) {
+        return magickDifference;
     }
-    return UnitSort_CompareAssignedNumbers(a, b);
+    return UnitSort_CompareAssignedNumbers(leftUnitEntry, rightUnitEntry);
 }

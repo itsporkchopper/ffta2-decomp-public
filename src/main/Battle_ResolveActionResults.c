@@ -84,7 +84,7 @@ extern s32 Unit_TestFlagSafe(u32, s32);
 extern s32 Battle_CheckReactionAbilityFromUnitFlags(u32, u32, u32, u32, s8, s8, u16, u16 *);
 extern s32 BattleResult_HasValueDoublingRollOutcome(Rs *, s32);
 extern s32 BattleResult_HasUnitSelfEffectFollowupRequest(Rs *, s32);
-extern s32 func_0207631c(Rs *, s32);
+extern s32 BattleResult_HasEquipmentRecoveryUse(Rs *, s32);
 extern s32 BattleResult_HasFadeOutRequest(Rs *, s32);
 extern s32 BattleResult_HasDropQueryOverride(Rs *, s32);
 extern s32 BattleResult_HasTileDisplacementRequest(Rs *, s32);
@@ -511,7 +511,7 @@ b780e8:
     }
 l78690:
     if (BattleResult_HasUnitSelfEffectFollowupRequest(effectResults, r7) != 0) s70 = 1;
-    if (func_0207631c(effectResults, r7) != 0) s6c = 1;
+    if (BattleResult_HasEquipmentRecoveryUse(effectResults, r7) != 0) s6c = 1;
     if (BattleResult_HasFadeOutRequest(effectResults, r7) != 0) fadeOutRequested = 1;
     dropQueryOverrideRequested |= BattleResult_HasDropQueryOverride(effectResults, r7);
     tileDisplacementRequested = actionDescriptor->b9;
@@ -641,7 +641,7 @@ l78744:
         r7 = Battle_CalculateAbilityEffectResults(effectResults, &secondaryWeaponCalculationInputs);
         sa4 |= BattleResult_HasValueDoublingRollOutcome(effectResults, r7);
         if (BattleResult_HasUnitSelfEffectFollowupRequest(effectResults, r7) != 0) s70 = 1;
-        if (func_0207631c(effectResults, r7) != 0) s6c = 1;
+        if (BattleResult_HasEquipmentRecoveryUse(effectResults, r7) != 0) s6c = 1;
         if (BattleResult_HasFadeOutRequest(effectResults, r7) != 0) fadeOutRequested = 1;
         if (BattleResult_HasTileDisplacementRequest(effectResults, r7) != 0) {
             tileDisplacementRequested = 1;
@@ -792,7 +792,7 @@ l7926c:
             BattleResult_BuildUnitPresentation(g, unitResultNode->u.el, effectResults, r7, resultAnimationId, emptyResultAnimationId, 0, 0, 0, actionResultNode->actingUnit, 0, 0, 0, p8, 1);
             s70 = 0;
             if (BattleResult_HasUnitSelfEffectFollowupRequest(effectResults, r7) != 0) s70 = 1;
-            if (func_0207631c(effectResults, r7) != 0) s6c = 1;
+            if (BattleResult_HasEquipmentRecoveryUse(effectResults, r7) != 0) s6c = 1;
             if (BattleResult_HasTileDisplacementRequest(effectResults, r7) != 0) {
                 Dir_GetDelta(actionResultNode->facingDirection, &q.reverseDirectionX, &q.reverseDirectionY);
                 q.reverseDirectionX *= -1;

@@ -1,75 +1,75 @@
 #include "types.h"
 
-typedef struct H {
-    u32 idx : 6;
+typedef struct EfxSequenceSupportHandleBitsView {
+    u32 slotIndex : 6;
     u32 mid : 22;
     u32 f : 4;
-} H;
+} EfxSequenceSupportHandleBitsView;
 
-typedef struct N {
-    u32 w0;
-    u32 w4;
-    struct P *w8;
+typedef struct EfxSequenceSupportPoolEntryView {
+    u32 handle;
+    u32 resourceGroupAddress;
+    struct EfxSequenceSupportInstanceView *instance;
     u32 pad[7];
-} N;
+} EfxSequenceSupportPoolEntryView;
 
 typedef struct {
-    N t[16];
-} G;
+    EfxSequenceSupportPoolEntryView entries[16];
+} EfxSequenceSupportPoolEntryTableView;
 
-typedef struct S {
+typedef struct EfxSequenceSelectorLimitPrefixView {
     u8 pad[0x16];
     u8 lo : 4;
-    u8 hi : 4;
-} S;
+    u8 sequenceSelectorLimit : 4;
+} EfxSequenceSelectorLimitPrefixView;
 
-typedef struct P {
+typedef struct EfxSequenceSupportInstanceView {
     u8 pad0[0x1d0];
-    struct T *t;
+    struct EfxSequenceSupportResourceGroupView *resourceGroup;
     u8 pad1d4[0x1c];
-    u8 b1f0;
-} P;
+    u8 sequenceResourceIndex;
+} EfxSequenceSupportInstanceView;
 
-typedef struct T {
+typedef struct EfxSequenceSupportResourceGroupView {
     u8 pad[0x20];
-    S *s[1];
-} T;
+    EfxSequenceSelectorLimitPrefixView *sequenceResources[1];
+} EfxSequenceSupportResourceGroupView;
 
 typedef struct {
     u32 pad[2];
-    P *p;
-} R;
+    EfxSequenceSupportInstanceView *instance;
+} EfxSequenceSupportCommonEntryView;
 
-extern G gEfxPoolEntryAndLoadStatePrefix;
-extern R *EfxCommon_FindHandleEntry(u32);
+extern EfxSequenceSupportPoolEntryTableView gEfxPoolEntryAndLoadStatePrefix;
+extern EfxSequenceSupportCommonEntryView *EfxCommon_FindHandleEntry(u32);
 
-static inline N *find(u32 w)
+static inline EfxSequenceSupportPoolEntryView *find(u32 handle)
 {
-    N *n;
-    H *h = (H *)&w;
-    if (h->idx >= 16) {
-        n = 0;
+    EfxSequenceSupportPoolEntryView *poolEntry;
+    EfxSequenceSupportHandleBitsView *handleBits = (EfxSequenceSupportHandleBitsView *)&handle;
+    if (handleBits->slotIndex >= 16) {
+        poolEntry = 0;
     } else {
-        n = &gEfxPoolEntryAndLoadStatePrefix.t[h->idx];
-        if (n->w0 != w) {
-            n = 0;
+        poolEntry = &gEfxPoolEntryAndLoadStatePrefix.entries[handleBits->slotIndex];
+        if (poolEntry->handle != handle) {
+            poolEntry = 0;
         }
     }
-    return n;
+    return poolEntry;
 }
 
-u32 Efx_IsSequenceSelectorSupported(s32 kind, u32 h, u32 lim)
+u32 Efx_IsSequenceSelectorSupported(s32 lookupKind, u32 effectHandle, u32 sequenceSelector)
 {
-    P *p;
+    EfxSequenceSupportInstanceView *instance;
 
-    switch (kind) {
+    switch (lookupKind) {
     case 0:
-        p = EfxCommon_FindHandleEntry(h)->p;
+        instance = EfxCommon_FindHandleEntry(effectHandle)->instance;
         break;
     case 1:
     case 3:
-        p = find(h)->w8;
+        instance = find(effectHandle)->instance;
         break;
     }
-    return lim <= p->t->s[p->b1f0]->hi;
+    return sequenceSelector <= instance->resourceGroup->sequenceResources[instance->sequenceResourceIndex]->sequenceSelectorLimit;
 }

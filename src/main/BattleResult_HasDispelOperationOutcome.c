@@ -1,7 +1,7 @@
 #include "types.h"
 
 #pragma opt_strength_reduction off
-u32 func_020c66d8(u8 *a, s32 n)
+u32 BattleResult_HasDispelOperationOutcome(u8 *a, s32 n)
 {
     s32 i = 0;
     goto cond;
