@@ -1,0 +1,2 @@
+data	data_0211b53c	gUiWindowSegmentedPageVariantOneRecordPrefix	keep	The variant-bit-one page readers use stride-30 descriptors over the exact 88-byte owner containing two records and 28 bytes of a third while retaining unchecked indexing and the original final halfword read at neighboring data_0211b594.
+data	data_0211b5e2	gUiWindowSegmentedTextTransitionPreset	keep	Conditional on cut 0x0211b5f2, the original handler copies exactly eight halfwords into two eight-byte UiObj transition descriptors while the remaining two bytes stay anonymous.

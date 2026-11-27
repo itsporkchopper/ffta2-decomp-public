@@ -1,0 +1,35 @@
+field	EfxElement_DrawOamSprites|field:It.fa|fa	colorMode	keep	The original renderer loads this byte from part +0xa and shifts it left by thirteen into OAM attribute zero without masking it.
+field	EfxElement_DrawOamSprites|field:It.fb|fb	shapeCode	keep	Oam_PackShapeAndSize shifts this part byte left by fourteen into attribute zero shape bits.
+field	EfxElement_DrawOamSprites|field:It.fc|fc	sizeCode	keep	Oam_PackShapeAndSize shifts this part byte left by thirty into the packed attribute-one size bits.
+field	EfxElement_DrawOamSprites|field:It.fd|fd	paletteBank	keep	The original renderer shifts this byte left by twelve before ORing it into the attribute-two halfword.
+field	EfxElement_DrawOamSprites|field:It.fe|fe	attribute2Base	keep	The original halfword load from part +0xe supplies attribute-two base bits before the palette-bank OR and halfword store.
+type	EfxElement_DrawOamSprites|type|It	EfxOamSpritePartView	keep	The original part address uses a sixteen-byte stride and this view retains the position and attribute bytes without classifying its raw flags.
+field	EfxElement_DrawOamSprites|field:T.f0|f0	partCount	keep	The original frame byte bounds the part loop and is compared with four for the special scale-correction branch.
+field	EfxElement_DrawOamSprites|field:T.f4|f4	parts	keep	The renderer indexes this pointer by partIndex times sixteen to obtain each part record.
+type	EfxElement_DrawOamSprites|type|T	EfxOamSpriteFrameView	keep	The initializer selects these eight-byte frame records and the renderer reads only their count byte and part pointer.
+field	EfxElement_DrawOamSprites|field:Q.f14|f14	frames	keep	The original initializer and curve updater add the frame index times eight to this resource pointer and the renderer uses it for a null-frame fallback.
+type	EfxElement_DrawOamSprites|type|Q	EfxOamSpriteResourceView	keep	This unchanged resource prefix view exposes only the frame pointer at +0x14 and leaves all preceding storage opaque.
+field	EfxElement_DrawOamSprites|field:P.f150|f150	paletteResourceKey	keep	The original relocator resolves this byte through Efx_FindResourceNodeByKeyParts with kind 0x5b for the palette-transfer resource.
+field	EfxElement_DrawOamSprites|field:P.f151|f151	oamSpriteResourceKey	keep	The original relocator resolves this byte through Efx_FindResourceNodeByKeyParts with kind 0x5c for the OAM sprite resource.
+field	EfxElement_DrawOamSprites|field:P.f158|f158	oamSpriteResource	keep	The relocator writes the resolved kind-0x5c resource here and the initializer and updater read its frame table.
+type	EfxElement_DrawOamSprites|type|P	EfxOamElementResourceView	keep	The partial element-resource view exposes only the two resource-key bytes and resolved OAM resource pointer while retaining skipped storage.
+field	EfxElement_DrawOamSprites|field:S.f0|f0	elementKind	keep	The common initializer copies resource elementKind into this byte and the original draw function rejects zero before reading resources.
+field	EfxElement_DrawOamSprites|field:S.f8|f8	transformMatrixAddress	keep	The common initializer stores a resolved transform address here and the curve updater passes it to Mtx_SetCurrent before transforming the draw position.
+field	EfxElement_DrawOamSprites|field:S.f10|f10	resourceParameters	keep	The common initializer stores the element resource pointer here and the OAM paths use it for curves resource keys and frame selection.
+field	EfxElement_DrawOamSprites|field:S.ff8|ff8	rotationZIndex	keep	The OAM curve updater writes the common rotation vector at +0xf0 and the renderer narrows its Z word at +0xf8 to the sine-cosine angle index.
+field	EfxElement_DrawOamSprites|field:S.f100|f100	scaleXFx12	keep	The original renderer uses this scale-vector X word for horizontal part correction and the cosine and sine affine divisions.
+field	EfxElement_DrawOamSprites|field:S.f104|f104	scaleYFx12	keep	The original renderer uses this scale-vector Y word for vertical part correction and the negated-sine and cosine affine divisions.
+field	EfxElement_DrawOamSprites|field:S.f1f8|f1f8	drawPositionXFx12	keep	The curve updater writes the optionally transformed position X here and the original renderer multiplies it by 100 then divides by 4096 before halfword narrowing.
+field	EfxElement_DrawOamSprites|field:S.f1fc|f1fc	drawPositionYFx12	keep	The curve updater writes the optionally transformed position Y here and the original renderer negates it then multiplies by 100 and divides by 4096.
+field	EfxElement_DrawOamSprites|field:S.f208|f208	spriteFrame	keep	The initializer and curve updater select an eight-byte frame descriptor here and the original renderer uses the resource first frame only when it is null.
+field	EfxElement_DrawOamSprites|field:S.f210|f210	blendCoefficientA	keep	The original curve updater clamps this word to zero through sixteen and the renderer passes it in r3 as the first G2x_SetBlendAlpha_ coefficient.
+field	EfxElement_DrawOamSprites|field:S.f214|f214	blendCoefficientB	keep	The original curve updater clamps this word to zero through sixteen and the renderer passes it on the stack as the second G2x_SetBlendAlpha_ coefficient.
+type	EfxElement_DrawOamSprites|type|S	EfxOamElementDrawView	keep	The partial runtime view exposes the exact common transform rotation scale and OAM draw fields without claiming meanings for its skipped storage.
+field	EfxElement_DrawOamSprites|field:Oam.a|a	attributes01	keep	The original renderer packs attributes zero and one into this word before passing the entry to Oam_AppendEffectEntry.
+field	EfxElement_DrawOamSprites|field:Oam.b|b	attribute2	keep	The original renderer stores only the attribute-two halfword here while the entry copier retains the original trailing bytes.
+type	EfxElement_DrawOamSprites|type|Oam	EfxOamAttributeEntryView	keep	This unchanged padded entry view declares the packed attribute word and attribute-two halfword while preserving the uninitialized trailing bytes copied by the receiver.
+local	EfxElement_DrawOamSprites|local:EfxElement_DrawOamSprites:line79|m	inverseScaleRotationMatrixFx12	keep	The four original FX_Div results form the inverse-scale rotation matrix and Oam_SetEffectAffineParameters shifts each word right by four into affine halfwords.
+local	EfxElement_DrawOamSprites|local:EfxElement_DrawOamSprites:line81|tx	viewX	keep	Map_GetViewPosition writes this signed X halfword before its original negation and narrowing into the OAM view offset.
+local	EfxElement_DrawOamSprites|local:EfxElement_DrawOamSprites:line81|ty	viewY	keep	Map_GetViewPosition writes this signed Y halfword before its original negation and narrowing into the OAM view offset.
+local	EfxElement_DrawOamSprites|local:EfxElement_DrawOamSprites:line84|t	spriteFrame	keep	The local selects the current frame or resource first-frame fallback and supplies the original part count and pointer.
+local	EfxElement_DrawOamSprites|local:EfxElement_DrawOamSprites:line87|i	partIndex	keep	The original signed loop index selects sixteen-byte part records and the four-part scale-correction cases before advancing to the count byte.

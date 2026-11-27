@@ -1,0 +1,1 @@
+func	func_0209f91c	EventScript_OpSetUnitAiProgramOverride	keep	Original eight-byte event-script table slot 0xaa resolves command byte two and gates on unit property six then resets the override if either signed byte at offsets three or four is negative or forwards both bytes to the setter and returns 0x10 on every path.

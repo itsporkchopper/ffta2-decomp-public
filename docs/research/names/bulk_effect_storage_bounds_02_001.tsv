@@ -1,0 +1,1 @@
+data	data_02127f0c	gEfxCommonHandleGenerationCounter	keep	Conditional on cut 0x02127f10, both original creators increment the four-byte counter through gEfxCommonFirstHandleKey +0x200 for low-28-bit handle generation and both lifecycle functions reset it while the preceding 32-entry table ends at 0x02127f0c and the remaining four bytes stay anonymous.
