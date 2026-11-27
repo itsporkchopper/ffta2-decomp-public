@@ -32,6 +32,14 @@ typedef struct {
     u16 f0;
 } Nest;
 u32 Sample_Nest(Nest *p) { return p->child->f0 + p->f0; }
+static u32 v2;
+u32 Sample_Early(void) { return v2; }
+extern u32 v2;
+static u32 v2 = 4;
+u32 Sample_Read(void) { extern u32 v2; return v2; }
+u32 Sample_Shadow(void) { static u32 v2 = 9; return v2; }
+u32 Sample_Cache(void) { static u32 cached; return ++cached; }
+u32 exportedCount;
 """
 
 
@@ -122,6 +130,32 @@ class RebindTest(unittest.TestCase):
         self.assertIn("u32 count = q->f4;\n        r += count + HEAD(a);", text)
         both = self.proposed(("local", "t", "value"))
         self.assertEqual(both.count("value"), 4)
+
+    def test_file_static_rename_follows_redeclarations_and_leaves_shadow(self):
+        text = self.proposed(("static", "v2", "transitionOffset"))
+        self.assertIn("static u32 transitionOffset;", text)
+        self.assertIn("Sample_Early(void) { return transitionOffset; }", text)
+        self.assertIn("extern u32 transitionOffset;\nstatic u32 transitionOffset = 4;", text)
+        self.assertIn("Sample_Read(void) { extern u32 transitionOffset; return transitionOffset; }", text)
+        self.assertIn("Sample_Shadow(void) { static u32 v2 = 9; return v2; }", text)
+
+    def test_file_static_selector_rejects_public_and_function_local_definitions(self):
+        for old in ("exportedCount", "cached"):
+            with self.subTest(old=old):
+                _, edits, errors = self.run_rows(("static", old, "count"))
+                self.assertEqual(edits, {})
+                self.assertIn("no such binding", errors[0])
+
+    def test_file_static_selector_rejects_redeclaration_in_header(self):
+        (self.root / "include/private.h").write_text("static unsigned value;\n")
+        path = self.root / "private.c"
+        source = '#include "private.h"\nstatic unsigned value = 3;\n'
+        path.write_text(source)
+        model = rebind.FileModel(path, source, self.root)
+        row = rebind.Row("Sample_Run", "static", "value", "counter", 0)
+        edits, errors = rebind.plan_file(model, [row])
+        self.assertEqual(edits, {})
+        self.assertIn("a declaration is not spelled in this file", errors[0])
 
     def test_type_rename_is_whole_file(self):
         text = self.proposed(("typedef:file", "T", "Actor"))

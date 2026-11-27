@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Rename parameters, locals, fields, private types and macros inside
-source files, and prove that nothing but the names changed.
+"""Rename parameters, locals, file-scope statics, fields, private types and
+macros inside source files, and prove that only the names changed.
 
     rebind.py decls FUNC            the bindings of FUNC's file, one per line,
                                     in the scope spelling a map uses
@@ -12,7 +12,7 @@ source files, and prove that nothing but the names changed.
     options: --no-compile  skip the match.py check (apply refuses with it)
              --root DIR    the checkout to read and write (default: this one)
 
-Symbols (functions, globals) are renamed with rename.py, not here.
+Linker-visible functions and globals are renamed with rename.py.
 
 MAP is tab-separated: function_symbol, scope, old, new, then anything
 (evidence). A header row and `#` comments are skipped. The file edited is
@@ -20,6 +20,8 @@ the function's own source. Scopes:
     param[:OWNER]            a parameter of OWNER (default: the row's function)
     local[:OWNER][:lineN]    a local variable; every local of that name in
                              OWNER unless lineN gives its declaration line
+    static                   a file-scope static variable, including its
+                             redeclarations spelled in the same file
     field:TYPE.OLD           a field of struct/union TYPE (tag or typedef
                              name; nested unnamed records belong to TYPE);
                              field:TYPE means the same, and TYPE
@@ -38,7 +40,7 @@ that has since been renamed is followed through tools/renames.txt.
 Anything else is reported as unsupported.
 
 How a file is checked, in order; all of it is exact:
-1. clang parses the file; param, local, field and enum rows are resolved
+1. clang parses the file; param, local, static, field and enum rows are resolved
    to declarations, and each use is found through the declaration it
    refers to, so a same-named binding elsewhere is left alone. A use that
    is spelled inside a macro body outside the file, or a token-pasted one,
@@ -137,7 +139,7 @@ def parse_scope(scope: str, func: str, old: str):
         if len(rest) == 1 and m and m.group(2) in (None, old):
             return kind, None, line, m.group(1)
         return None, None, None, None
-    if kind in ("enum", "type", "macro") and (kind == "type" or not rest):
+    if kind in ("static", "enum", "type", "macro") and (kind == "type" or not rest):
         return kind, None, None, None
     return None, None, None, None
 
@@ -195,6 +197,7 @@ class FileModel:
         self.tree = clang_ast(path, root)
         self.decls = []          # dicts: id kind name offset line function records type
         self.uses = {}           # declaration id -> [location dict]
+        self.previous_vars = {}  # variable declaration id -> previous declaration id
         self.typedef_of = {}     # record id -> typedef name
         self.globals = {}        # global variable -> (type words, unnamed record id)
         self.macros = set(re.findall(r"^[ \t]*#[ \t]*define[ \t]+([A-Za-z_][A-Za-z0-9_]*)", text, re.M))
@@ -227,6 +230,8 @@ class FileModel:
             function = n.get("name")
         if kind == "RecordDecl":
             records = records + [n]
+        if kind == "VarDecl":
+            self.previous_vars[n["id"]] = n.get("previousDecl")
         if kind in VAR_KINDS | TYPE_KINDS and n.get("name"):
             off = self.own_offset(n.get("loc", {}), n["name"])
             if off is not None:
@@ -236,6 +241,7 @@ class FileModel:
                 self.decls.append(dict(id=n["id"], kind=kind, name=n["name"], offset=off,
                                        line=self.text.count("\n", 0, off) + 1, function=function,
                                        records=names, record_ids=[r["id"] for r in records],
+                                       storage=n.get("storageClass"),
                                        type=(n.get("type") or {}).get("qualType", "")))
         ref = n.get("referencedDecl")
         if isinstance(ref, dict) and "id" in ref:
@@ -254,11 +260,18 @@ class FileModel:
     def named(self, name):
         return [d for d in self.decls if d["name"] == name]
 
+    def first_var_decl(self, decl_id):
+        while self.previous_vars.get(decl_id):
+            decl_id = self.previous_vars[decl_id]
+        return decl_id
+
     def scope_of(self, d) -> str:
         if d["kind"] == "ParmVarDecl":
             return f"param:{d['function']}"
         if d["kind"] == "VarDecl":
-            return f"local:{d['function']}:line{d['line']}" if d["function"] else "global"
+            if d["function"]:
+                return f"local:{d['function']}:line{d['line']}"
+            return "static" if d["storage"] == "static" else "global"
         if d["kind"] == "FieldDecl":
             fields = [candidate for candidate in self.named(d["name"]) if candidate["kind"] == "FieldDecl"]
             if not d["records"] and len(fields) == 1:
@@ -325,11 +338,19 @@ def plan_file(model: FileModel, rows: list[Row]) -> tuple[dict[int, tuple[str, s
                     if m.group() == row.old:
                         put(m.start(), row)
             continue
-        want = {"param": "ParmVarDecl", "local": "VarDecl", "field": "FieldDecl",
-                "enum": "EnumConstantDecl"}[row.kind]
+        want = {"param": "ParmVarDecl", "local": "VarDecl", "static": "VarDecl",
+                "field": "FieldDecl", "enum": "EnumConstantDecl"}[row.kind]
         targets = [d for d in named if d["kind"] == want]
         if row.kind in ("param", "local"):
             targets = [d for d in targets if d["function"] in (row.owner, current_name(row.owner))]
+        if row.kind == "static":
+            roots = {model.first_var_decl(d["id"]) for d in targets if model.scope_of(d) == "static"}
+            declarations = {decl_id for decl_id in model.previous_vars
+                            if model.first_var_decl(decl_id) in roots}
+            targets = [d for d in targets if d["id"] in declarations]
+            if len(targets) != len(declarations):
+                errors.append(f"{row}: a declaration is not spelled in this file")
+                continue
         owner = row.owner
         if row.kind == "field" and row.record:
             fields = targets
@@ -535,10 +556,14 @@ def cmd_decls(func: str, root: Path) -> int:
     path = source_for(func, root)
     model = FileModel(path, path.read_text(), root)
     print(f"# {path.relative_to(root)}: function_symbol, scope, old, type")
+    file_statics = set()
     for d in sorted(model.decls, key=lambda d: d["offset"]):
-        if d["kind"] == "VarDecl" and not d["function"]:
+        scope = model.scope_of(d)
+        if scope == "global" or (scope == "static" and d["name"] in file_statics):
             continue
-        print(f"{func}\t{model.scope_of(d)}\t{d['name']}\t{d['type']}")
+        if scope == "static":
+            file_statics.add(d["name"])
+        print(f"{func}\t{scope}\t{d['name']}\t{d['type']}")
     for m in sorted(model.macros):
         print(f"{func}\tmacro\t{m}\t")
     return 0
