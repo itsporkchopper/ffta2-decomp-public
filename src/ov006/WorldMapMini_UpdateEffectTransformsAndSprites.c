@@ -16,7 +16,7 @@ typedef struct G {
     E e[4];
 } G;
 
-extern G *data_ov006_02136200;
+extern G *gWorldMapMiniRuntimeState;
 extern void EfxCommon_SetHandlePlaybackAndDrawingEnabled(s32, s32);
 extern void MTX_Identity43_(void *);
 extern void MTX_TransApply43(void *, void *, s32, s32, s32);
@@ -27,12 +27,12 @@ extern void WorldMapMini_DrawSprites(void);
 void WorldMapMini_UpdateEffectTransformsAndSprites(void)
 {
     s32 i;
-    if (data_ov006_02136200 == 0) return;
+    if (gWorldMapMiniRuntimeState == 0) return;
     i = 0;
     goto cond;
 body:
     {
-        E *e = &data_ov006_02136200->e[i];
+        E *e = &gWorldMapMiniRuntimeState->e[i];
         if (e->used != 0) {
             EfxCommon_SetHandlePlaybackAndDrawingEnabled(e->f4, e->f3c);
             MTX_Identity43_(e->f8);

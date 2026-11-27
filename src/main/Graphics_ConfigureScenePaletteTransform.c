@@ -5,52 +5,52 @@
 
 typedef struct G {
     u8 pad0[0x18];
-    u32 cnt;
+    u32 elapsedTransformSteps;
     u8 pad1[0x2b6 - 0x1c];
-    u8 n;
-    u8 b7;
-    u8 sc;
+    u8 actorPaletteCount;
+    u8 paletteBuffersInitialized;
+    u8 transformPercent;
     u8 pad2[0x2bc - 0x2b9];
     s32 f2bc;
 } G;
 
-typedef struct T {
-    u32 n;
-    u16 *pal;
-    s32 *r;
-    s32 *g;
-    s32 *b;
-    u16 *out;
-    u32 id;
-    u32 b0 : 1;
-} T;
+typedef struct ScenePaletteTransformEntry {
+    u32 paletteByteCount;
+    u16 *baseColors;
+    s32 *redStepsFx12;
+    s32 *greenStepsFx12;
+    s32 *blueStepsFx12;
+    u16 *outputColors;
+    u32 paletteAddressOffset;
+    u32 componentStepsInitialized : 1;
+} ScenePaletteTransformEntry;
 
-typedef struct U {
-    u16 *pal;
-    s32 *r;
-    s32 *g;
-    s32 *b;
-    u16 *out;
-    u8 n;
-} U;
+typedef struct BackdropPaletteTransformView {
+    u16 *baseColors;
+    s32 *redStepsFx12;
+    s32 *greenStepsFx12;
+    s32 *blueStepsFx12;
+    u16 *outputColors;
+    u8 colorCount;
+} BackdropPaletteTransformView;
 
-typedef struct Nd {
-    struct Nd *next;
-} Nd;
+typedef struct UnitActorListLinkView {
+    struct UnitActorListLinkView *next;
+} UnitActorListLinkView;
 
-typedef struct A {
+typedef struct ScenePaletteTransformParameters {
     u32 mode;
-    u8 vol;
+    u8 transformPercent;
     u8 p5;
-    u16 h6;
-} A;
+    u16 stepCountMinusOne;
+} ScenePaletteTransformParameters;
 
 extern G gGraphicsCurrentScreenFadeValues;
-extern T gGraphicsFirstActorPaletteTransformBufferState[];
-extern T gGraphicsMapPaletteTransformState[];
-extern U gGraphicsBackdropPaletteTransformBuffers;
+extern ScenePaletteTransformEntry gGraphicsFirstActorPaletteTransformBufferState[];
+extern ScenePaletteTransformEntry gGraphicsMapPaletteTransformState[];
+extern BackdropPaletteTransformView gGraphicsBackdropPaletteTransformBuffers;
 extern u8 gGraphicsPaletteTransformElapsedSteps[];
-extern struct { u8 pad[0xb4]; u16 hb4; } data_0212ed3c;
+extern struct { u8 pad[0xb4]; u16 transformStepCount; } data_0212ed3c;
 
 extern u8 *Battle_GetContext(void);
 extern void Mem_FreeAny(void *p);
@@ -73,68 +73,68 @@ extern u16 *Scene3D_GetBackdropGradientColors(void *a);
 
 
 #define FREE5(t) { \
-    if ((t)->pal != 0) Mem_FreeAny((t)->pal); \
-    if ((t)->out != 0) Mem_FreeAny((t)->out); \
-    if ((t)->r != 0) Mem_FreeAny((t)->r); \
-    if ((t)->g != 0) Mem_FreeAny((t)->g); \
-    if ((t)->b != 0) Mem_FreeAny((t)->b); \
+    if ((t)->baseColors != 0) Mem_FreeAny((t)->baseColors); \
+    if ((t)->outputColors != 0) Mem_FreeAny((t)->outputColors); \
+    if ((t)->redStepsFx12 != 0) Mem_FreeAny((t)->redStepsFx12); \
+    if ((t)->greenStepsFx12 != 0) Mem_FreeAny((t)->greenStepsFx12); \
+    if ((t)->blueStepsFx12 != 0) Mem_FreeAny((t)->blueStepsFx12); \
 }
 #define ALLOC4(t) { \
-    (t)->out = Mem_AllocByCategory((t)->n, 0); \
-    (t)->r = Mem_AllocByCategory(((t)->n >> 1) << 2, 0); \
-    (t)->g = Mem_AllocByCategory(((t)->n >> 1) << 2, 0); \
-    (t)->b = Mem_AllocByCategory(((t)->n >> 1) << 2, 0); \
+    (t)->outputColors = Mem_AllocByCategory((t)->paletteByteCount, 0); \
+    (t)->redStepsFx12 = Mem_AllocByCategory(((t)->paletteByteCount >> 1) << 2, 0); \
+    (t)->greenStepsFx12 = Mem_AllocByCategory(((t)->paletteByteCount >> 1) << 2, 0); \
+    (t)->blueStepsFx12 = Mem_AllocByCategory(((t)->paletteByteCount >> 1) << 2, 0); \
 }
 
 /* Locals are deliberately shared across unrelated roles (one counter j0 for every
  * outer loop, one T pointer t, reused channel/clamp temps): under opt_lifetimes off
  * this sharing reproduces the original register allocation. */
-s32 Graphics_ConfigureScenePaletteTransform(A *a0)
+s32 Graphics_ConfigureScenePaletteTransform(ScenePaletteTransformParameters *parametersInput)
 {
-    u8 b;
-    T *t0;
-    s32 n1;
-    s32 j;
+    u8 clampedActorGreen;
+    ScenePaletteTransformEntry *t0;
+    s32 backdropBaseColor;
+    s32 backdropBaseRed;
     s32 r;
     u8 y2;
-    u32 x;
-    u8 r0;
-    Nd *node0;
-    u32 bb9;
-    s32 m;
-    U *un;
-    u8 *s;
+    u32 actorPaletteDataAddress;
+    u8 redComponentValue;
+    UnitActorListLinkView *actorRebaseNode;
+    u32 clampedBackdropRed;
+    s32 basePaletteColor;
+    BackdropPaletteTransformView *backdropTransform;
+    u8 *battleContext;
     u8 b2;
     u32 x1;
-    A *a;
-    u8 cr;
-    u8 buf[0x40];
-    u8 cg;
-    T *t;
+    ScenePaletteTransformParameters *parameters;
+    u8 transformedRed;
+    u8 weatherResourceName[0x40];
+    u8 transformedGreen;
+    ScenePaletteTransformEntry *t;
     s32 i0;
-    s32 w;
+    s32 baseGreen;
     s32 j0;
-    u32 x2;
-    u32 rr9;
-    u16 p2;
-    u8 *e;
-    u32 q;
-    u32 sz;
-    u8 cb;
-    u8 xr;
-    Nd *node1;
+    u32 clampedActorBlue;
+    u32 clampedBackdropBlue;
+    u16 baseBlue;
+    u8 *weatherTexture;
+    u32 clampedBackdropGreen;
+    u32 weatherNameBufferSize;
+    u8 transformedBlue;
+    u8 clampedActorRed;
+    UnitActorListLinkView *actorSetupNode;
 
-    a = a0;
+    parameters = parametersInput;
     {
-        u32 v = a->vol;
-        if (v > 100) {
-            v = 100;
+        u32 clampedTransformPercent = parameters->transformPercent;
+        if (clampedTransformPercent > 100) {
+            clampedTransformPercent = 100;
         }
-        a->vol = v;
+        parameters->transformPercent = clampedTransformPercent;
     }
-    switch (a->mode) {
+    switch (parameters->mode) {
     case 1:
-        if (gGraphicsCurrentScreenFadeValues.b7 == 1) {
+        if (gGraphicsCurrentScreenFadeValues.paletteBuffersInitialized == 1) {
             j0 = 0;
             goto cd1;
         bd1:
@@ -142,7 +142,7 @@ s32 Graphics_ConfigureScenePaletteTransform(A *a0)
             FREE5(t0)
             j0++;
         cd1:
-            if (j0 < gGraphicsCurrentScreenFadeValues.n) goto bd1;
+            if (j0 < gGraphicsCurrentScreenFadeValues.actorPaletteCount) goto bd1;
             j0 = 0;
             goto cd2;
         bd2:
@@ -153,114 +153,114 @@ s32 Graphics_ConfigureScenePaletteTransform(A *a0)
             j0++;
         cd2:
             if (j0 < 2) goto bd2;
-            t = (T *)&gGraphicsBackdropPaletteTransformBuffers;
-            if (((U *)t)->pal != 0) Mem_FreeAny(((U *)t)->pal);
-            if (((U *)t)->r != 0) Mem_FreeAny(((U *)t)->r);
-            if (((U *)t)->g != 0) Mem_FreeAny(((U *)t)->g);
-            if (((U *)t)->b != 0) Mem_FreeAny(((U *)t)->b);
+            t = (ScenePaletteTransformEntry *)&gGraphicsBackdropPaletteTransformBuffers;
+            if (((BackdropPaletteTransformView *)t)->baseColors != 0) Mem_FreeAny(((BackdropPaletteTransformView *)t)->baseColors);
+            if (((BackdropPaletteTransformView *)t)->redStepsFx12 != 0) Mem_FreeAny(((BackdropPaletteTransformView *)t)->redStepsFx12);
+            if (((BackdropPaletteTransformView *)t)->greenStepsFx12 != 0) Mem_FreeAny(((BackdropPaletteTransformView *)t)->greenStepsFx12);
+            if (((BackdropPaletteTransformView *)t)->blueStepsFx12 != 0) Mem_FreeAny(((BackdropPaletteTransformView *)t)->blueStepsFx12);
             MI_CpuFill8(gGraphicsPaletteTransformElapsedSteps, 0, 0x2a8);
             gGraphicsCurrentScreenFadeValues.f2bc = -1;
         }
-        s = Battle_GetContext();
-        node1 = *(Nd **)(s + 0xc358);
-        gGraphicsCurrentScreenFadeValues.n = 0;
+        battleContext = Battle_GetContext();
+        actorSetupNode = *(UnitActorListLinkView **)(battleContext + 0xc358);
+        gGraphicsCurrentScreenFadeValues.actorPaletteCount = 0;
         goto wc;
     wb:
-        gGraphicsCurrentScreenFadeValues.n++;
-        node1 = node1->next;
+        gGraphicsCurrentScreenFadeValues.actorPaletteCount++;
+        actorSetupNode = actorSetupNode->next;
     wc:
-        if (node1 != 0) goto wb;
-        node1 = *(Nd **)(s + 0xc358);
+        if (actorSetupNode != 0) goto wb;
+        actorSetupNode = *(UnitActorListLinkView **)(battleContext + 0xc358);
         j0 = 0;
         goto cd3;
     bd3:
         t = &gGraphicsFirstActorPaletteTransformBufferState[j0];
-        t->n = UnitActor_GetPaletteData(s + 0x1b8 + 0x9c00, node1, &x);
-        t->id = UnitActor_GetPaletteAddress(node1);
-        t->pal = Mem_AllocByCategory(t->n, 0);
-        TransferQueue_PushPriority(0x24, t->pal, PaletteHeap_GetMappedAddress(t->id), t->n);
+        t->paletteByteCount = UnitActor_GetPaletteData(battleContext + 0x1b8 + 0x9c00, actorSetupNode, &actorPaletteDataAddress);
+        t->paletteAddressOffset = UnitActor_GetPaletteAddress(actorSetupNode);
+        t->baseColors = Mem_AllocByCategory(t->paletteByteCount, 0);
+        TransferQueue_PushPriority(0x24, t->baseColors, PaletteHeap_GetMappedAddress(t->paletteAddressOffset), t->paletteByteCount);
         ALLOC4(t)
-        UnitActor_SetPaletteUpdatesEnabled(node1, 0);
-        node1 = node1->next;
+        UnitActor_SetPaletteUpdatesEnabled(actorSetupNode, 0);
+        actorSetupNode = actorSetupNode->next;
         j0++;
     cd3:
-        if (j0 < gGraphicsCurrentScreenFadeValues.n) goto bd3;
+        if (j0 < gGraphicsCurrentScreenFadeValues.actorPaletteCount) goto bd3;
         t = &gGraphicsMapPaletteTransformState[0];
-        Map_GetPaletteAddressAndSize(&t->id, t);
-        TransferQueue_PushPriority(0x24, t->pal = Mem_AllocByCategory(t->n, 0), t->id + 0x6894000, t->n);
+        Map_GetPaletteAddressAndSize(&t->paletteAddressOffset, t);
+        TransferQueue_PushPriority(0x24, t->baseColors = Mem_AllocByCategory(t->paletteByteCount, 0), t->paletteAddressOffset + 0x6894000, t->paletteByteCount);
         ALLOC4(t)
         if (Scene3D_HasWeatherResource() != 0) {
-            sz = 0x40;
-            Scene3D_GetWeatherResourceName(buf, &sz);
+            weatherNameBufferSize = 0x40;
+            Scene3D_GetWeatherResourceName(weatherResourceName, &weatherNameBufferSize);
             t = &gGraphicsMapPaletteTransformState[1];
-            e = UiTexture_FindByName(buf);
-            t->id = UiTexture_GetPaletteAddress(e, 0);
-            t->n = *(u16 *)(e + 0x12);
-            TransferQueue_PushPriority(0x24, t->pal = Mem_AllocByCategory(t->n, 0), t->id + 0x6894000, t->n);
+            weatherTexture = UiTexture_FindByName(weatherResourceName);
+            t->paletteAddressOffset = UiTexture_GetPaletteAddress(weatherTexture, 0);
+            t->paletteByteCount = *(u16 *)(weatherTexture + 0x12);
+            TransferQueue_PushPriority(0x24, t->baseColors = Mem_AllocByCategory(t->paletteByteCount, 0), t->paletteAddressOffset + 0x6894000, t->paletteByteCount);
             ALLOC4(t)
         }
-        un = &gGraphicsBackdropPaletteTransformBuffers;
-        un->out = Scene3D_GetBackdropGradientColors(&un->n);
-        un->pal = Mem_AllocByCategory(un->n * 2, 0);
-        MI_CpuCopy8(un->out, un->pal, un->n * 2);
-        un->r = Mem_AllocByCategory(un->n * 4, 0);
-        un->g = Mem_AllocByCategory(un->n * 4, 0);
-        un->b = Mem_AllocByCategory(un->n * 4, 0);
+        backdropTransform = &gGraphicsBackdropPaletteTransformBuffers;
+        backdropTransform->outputColors = Scene3D_GetBackdropGradientColors(&backdropTransform->colorCount);
+        backdropTransform->baseColors = Mem_AllocByCategory(backdropTransform->colorCount * 2, 0);
+        MI_CpuCopy8(backdropTransform->outputColors, backdropTransform->baseColors, backdropTransform->colorCount * 2);
+        backdropTransform->redStepsFx12 = Mem_AllocByCategory(backdropTransform->colorCount * 4, 0);
+        backdropTransform->greenStepsFx12 = Mem_AllocByCategory(backdropTransform->colorCount * 4, 0);
+        backdropTransform->blueStepsFx12 = Mem_AllocByCategory(backdropTransform->colorCount * 4, 0);
         j0 = 0;
         goto cd4;
     bd4:
         {
-        i0 = un->pal[j0];
-        j = i0 & 0x1f;
+        i0 = backdropTransform->baseColors[j0];
+        backdropBaseRed = i0 & 0x1f;
         y2 = (u8)((i0 & 0x3e0) >> 5);
         r = (u8)((i0 & 0x7c00) >> 10);
-        Color_ConvertLumaChromaToBgr555(Color_CalculateLumaFx32(j, y2, r), -11563, 0x1bbb, &cr, &cg, &cb);
-        un->r[j0] = ((((s32)cr - (s32)j) * 4096) * a->vol / (a->h6 + 1)) / 100;
-        un->g[j0] = ((((s32)cg - (s32)y2) * 4096) * a->vol / (a->h6 + 1)) / 100;
-        un->b[j0] = ((((s32)cb - (s32)r) * 4096) * a->vol / (a->h6 + 1)) / 100;
+        Color_ConvertLumaChromaToBgr555(Color_CalculateLumaFx32(backdropBaseRed, y2, r), -11563, 0x1bbb, &transformedRed, &transformedGreen, &transformedBlue);
+        backdropTransform->redStepsFx12[j0] = ((((s32)transformedRed - (s32)backdropBaseRed) * 4096) * parameters->transformPercent / (parameters->stepCountMinusOne + 1)) / 100;
+        backdropTransform->greenStepsFx12[j0] = ((((s32)transformedGreen - (s32)y2) * 4096) * parameters->transformPercent / (parameters->stepCountMinusOne + 1)) / 100;
+        backdropTransform->blueStepsFx12[j0] = ((((s32)transformedBlue - (s32)r) * 4096) * parameters->transformPercent / (parameters->stepCountMinusOne + 1)) / 100;
         }
         j0++;
     cd4:
-        if (j0 < un->n) goto bd4;
+        if (j0 < backdropTransform->colorCount) goto bd4;
         break;
     case 0:
-        if (gGraphicsCurrentScreenFadeValues.b7 == 0) {
+        if (gGraphicsCurrentScreenFadeValues.paletteBuffersInitialized == 0) {
             return 0;
         }
-        node0 = *(Nd **)(Battle_GetContext() + 0xc358);
+        actorRebaseNode = *(UnitActorListLinkView **)(Battle_GetContext() + 0xc358);
         j0 = 0;
         goto cd6;
     bd6:
-        if (node0 == 0) goto ex6;
+        if (actorRebaseNode == 0) goto ex6;
         t = &gGraphicsFirstActorPaletteTransformBufferState[j0];
         i0 = 0;
         goto cd5;
     bd5:
         {
-        m = t->pal[i0];
-        x1 = data_0212ed3c.hb4;
-        r0 = m & 0x1f;
-        w = (u8)((m & 0x3e0) >> 5);
-        p2 = (u8)((m & 0x7c00) >> 10);
-        cr = r0 + ((s32)((u32)x1 * (u32)t->r[i0]) >> 12);
-        cg = w + ((s32)((u32)x1 * (u32)t->g[i0]) >> 12);
-        cb = p2 + ((s32)((u32)x1 * (u32)t->b[i0]) >> 12);
-        t->r[i0] = ((((s32)r0 - (s32)cr) * 4096) * (100 - a->vol) / (a->h6 + 1)) / 100;
-        t->g[i0] = ((((s32)w - (s32)cg) * 4096) * (100 - a->vol) / (a->h6 + 1)) / 100;
-        t->b[i0] = ((((s32)p2 - (s32)cb) * 4096) * (100 - a->vol) / (a->h6 + 1)) / 100;
-        { x2 = cb; b = cg; xr = cr;
-        if (xr > 0x1f) xr = 0x1f;
-        if (b > 0x1f) b = 0x1f;
-        if (x2 > 0x1f) x2 = 0x1f;
-        t->pal[i0] = xr | (b << 5) | (x2 << 10); }
+        basePaletteColor = t->baseColors[i0];
+        x1 = data_0212ed3c.transformStepCount;
+        redComponentValue = basePaletteColor & 0x1f;
+        baseGreen = (u8)((basePaletteColor & 0x3e0) >> 5);
+        baseBlue = (u8)((basePaletteColor & 0x7c00) >> 10);
+        transformedRed = redComponentValue + ((s32)((u32)x1 * (u32)t->redStepsFx12[i0]) >> 12);
+        transformedGreen = baseGreen + ((s32)((u32)x1 * (u32)t->greenStepsFx12[i0]) >> 12);
+        transformedBlue = baseBlue + ((s32)((u32)x1 * (u32)t->blueStepsFx12[i0]) >> 12);
+        t->redStepsFx12[i0] = ((((s32)redComponentValue - (s32)transformedRed) * 4096) * (100 - parameters->transformPercent) / (parameters->stepCountMinusOne + 1)) / 100;
+        t->greenStepsFx12[i0] = ((((s32)baseGreen - (s32)transformedGreen) * 4096) * (100 - parameters->transformPercent) / (parameters->stepCountMinusOne + 1)) / 100;
+        t->blueStepsFx12[i0] = ((((s32)baseBlue - (s32)transformedBlue) * 4096) * (100 - parameters->transformPercent) / (parameters->stepCountMinusOne + 1)) / 100;
+        { clampedActorBlue = transformedBlue; clampedActorGreen = transformedGreen; clampedActorRed = transformedRed;
+        if (clampedActorRed > 0x1f) clampedActorRed = 0x1f;
+        if (clampedActorGreen > 0x1f) clampedActorGreen = 0x1f;
+        if (clampedActorBlue > 0x1f) clampedActorBlue = 0x1f;
+        t->baseColors[i0] = clampedActorRed | (clampedActorGreen << 5) | (clampedActorBlue << 10); }
         }
         i0++;
     cd5:
-        if ((u32)i0 < t->n / 2) goto bd5;
-        node0 = node0->next;
+        if ((u32)i0 < t->paletteByteCount / 2) goto bd5;
+        actorRebaseNode = actorRebaseNode->next;
         j0++;
     cd6:
-        if (j0 < gGraphicsCurrentScreenFadeValues.n) goto bd6;
+        if (j0 < gGraphicsCurrentScreenFadeValues.actorPaletteCount) goto bd6;
     ex6:
         j0 = 0;
         goto cd8;
@@ -271,62 +271,62 @@ s32 Graphics_ConfigureScenePaletteTransform(A *a0)
         goto cd7;
     bd7:
         {
-        m = t->pal[r];
-        x1 = data_0212ed3c.hb4;
-        y2 = m & 0x1f;
-        w = (u8)((m & 0x3e0) >> 5);
-        p2 = (u8)((m & 0x7c00) >> 10);
-        cr = y2 + ((s32)((u32)x1 * (u32)t->r[r]) >> 12);
-        cg = w + ((s32)((u32)x1 * (u32)t->g[r]) >> 12);
-        cb = p2 + ((s32)((u32)x1 * (u32)t->b[r]) >> 12);
-        t->r[r] = ((((s32)y2 - (s32)cr) * 4096) * (100 - a->vol) / (a->h6 + 1)) / 100;
-        t->g[r] = ((((s32)w - (s32)cg) * 4096) * (100 - a->vol) / (a->h6 + 1)) / 100;
-        t->b[r] = ((((s32)p2 - (s32)cb) * 4096) * (100 - a->vol) / (a->h6 + 1)) / 100;
-        { x1 = cb; b2 = cg; r0 = cr;
-        if (r0 > 0x1f) r0 = 0x1f;
+        basePaletteColor = t->baseColors[r];
+        x1 = data_0212ed3c.transformStepCount;
+        y2 = basePaletteColor & 0x1f;
+        baseGreen = (u8)((basePaletteColor & 0x3e0) >> 5);
+        baseBlue = (u8)((basePaletteColor & 0x7c00) >> 10);
+        transformedRed = y2 + ((s32)((u32)x1 * (u32)t->redStepsFx12[r]) >> 12);
+        transformedGreen = baseGreen + ((s32)((u32)x1 * (u32)t->greenStepsFx12[r]) >> 12);
+        transformedBlue = baseBlue + ((s32)((u32)x1 * (u32)t->blueStepsFx12[r]) >> 12);
+        t->redStepsFx12[r] = ((((s32)y2 - (s32)transformedRed) * 4096) * (100 - parameters->transformPercent) / (parameters->stepCountMinusOne + 1)) / 100;
+        t->greenStepsFx12[r] = ((((s32)baseGreen - (s32)transformedGreen) * 4096) * (100 - parameters->transformPercent) / (parameters->stepCountMinusOne + 1)) / 100;
+        t->blueStepsFx12[r] = ((((s32)baseBlue - (s32)transformedBlue) * 4096) * (100 - parameters->transformPercent) / (parameters->stepCountMinusOne + 1)) / 100;
+        { x1 = transformedBlue; b2 = transformedGreen; redComponentValue = transformedRed;
+        if (redComponentValue > 0x1f) redComponentValue = 0x1f;
         if (b2 > 0x1f) b2 = 0x1f;
         if (x1 > 0x1f) x1 = 0x1f;
-        t->pal[r] = r0 | (b2 << 5) | (x1 << 10); }
+        t->baseColors[r] = redComponentValue | (b2 << 5) | (x1 << 10); }
         }
         r++;
     cd7:
-        if ((u32)r < t->n / 2) goto bd7;
+        if ((u32)r < t->paletteByteCount / 2) goto bd7;
     nx8:
         j0++;
     cd8:
         if (j0 < 2) goto bd8;
-        t0 = (T *)&gGraphicsBackdropPaletteTransformBuffers;
+        t0 = (ScenePaletteTransformEntry *)&gGraphicsBackdropPaletteTransformBuffers;
         j0 = 0;
         goto cd9;
     bd9:
         {
-        n1 = ((U *)t0)->pal[j0];
-        b2 = n1 & 0x1f;
-        x1 = data_0212ed3c.hb4;
-        w = (u8)((n1 & 0x3e0) >> 5);
-        p2 = (u8)((n1 & 0x7c00) >> 10);
-        cr = b2 + ((s32)((u32)x1 * (u32)((U *)t0)->r[j0]) >> 12);
-        cg = w + ((s32)((u32)x1 * (u32)((U *)t0)->g[j0]) >> 12);
-        cb = p2 + ((s32)((u32)x1 * (u32)((U *)t0)->b[j0]) >> 12);
-        ((U *)t0)->r[j0] = ((((s32)b2 - (s32)cr) * 4096) * (100 - a->vol) / (a->h6 + 1)) / 100;
-        ((U *)t0)->g[j0] = ((((s32)w - (s32)cg) * 4096) * (100 - a->vol) / (a->h6 + 1)) / 100;
-        ((U *)t0)->b[j0] = ((((s32)p2 - (s32)cb) * 4096) * (100 - a->vol) / (a->h6 + 1)) / 100;
-        { rr9 = cb; q = cg; bb9 = cr;
-        if (bb9 > 0x1f) bb9 = 0x1f;
-        if (q > 0x1f) q = 0x1f;
-        if (rr9 > 0x1f) rr9 = 0x1f;
-        ((U *)t0)->pal[j0] = bb9 | (q << 5) | (rr9 << 10); }
+        backdropBaseColor = ((BackdropPaletteTransformView *)t0)->baseColors[j0];
+        b2 = backdropBaseColor & 0x1f;
+        x1 = data_0212ed3c.transformStepCount;
+        baseGreen = (u8)((backdropBaseColor & 0x3e0) >> 5);
+        baseBlue = (u8)((backdropBaseColor & 0x7c00) >> 10);
+        transformedRed = b2 + ((s32)((u32)x1 * (u32)((BackdropPaletteTransformView *)t0)->redStepsFx12[j0]) >> 12);
+        transformedGreen = baseGreen + ((s32)((u32)x1 * (u32)((BackdropPaletteTransformView *)t0)->greenStepsFx12[j0]) >> 12);
+        transformedBlue = baseBlue + ((s32)((u32)x1 * (u32)((BackdropPaletteTransformView *)t0)->blueStepsFx12[j0]) >> 12);
+        ((BackdropPaletteTransformView *)t0)->redStepsFx12[j0] = ((((s32)b2 - (s32)transformedRed) * 4096) * (100 - parameters->transformPercent) / (parameters->stepCountMinusOne + 1)) / 100;
+        ((BackdropPaletteTransformView *)t0)->greenStepsFx12[j0] = ((((s32)baseGreen - (s32)transformedGreen) * 4096) * (100 - parameters->transformPercent) / (parameters->stepCountMinusOne + 1)) / 100;
+        ((BackdropPaletteTransformView *)t0)->blueStepsFx12[j0] = ((((s32)baseBlue - (s32)transformedBlue) * 4096) * (100 - parameters->transformPercent) / (parameters->stepCountMinusOne + 1)) / 100;
+        { clampedBackdropBlue = transformedBlue; clampedBackdropGreen = transformedGreen; clampedBackdropRed = transformedRed;
+        if (clampedBackdropRed > 0x1f) clampedBackdropRed = 0x1f;
+        if (clampedBackdropGreen > 0x1f) clampedBackdropGreen = 0x1f;
+        if (clampedBackdropBlue > 0x1f) clampedBackdropBlue = 0x1f;
+        ((BackdropPaletteTransformView *)t0)->baseColors[j0] = clampedBackdropRed | (clampedBackdropGreen << 5) | (clampedBackdropBlue << 10); }
         }
         j0++;
     cd9:
-        if (j0 < ((U *)t0)->n) goto bd9;
+        if (j0 < ((BackdropPaletteTransformView *)t0)->colorCount) goto bd9;
         break;
     default:
         return 0;
     }
-    gGraphicsCurrentScreenFadeValues.b7 = 1;
-    data_0212ed3c.hb4 = a->h6 + 1;
-    gGraphicsCurrentScreenFadeValues.sc = a->vol;
-    gGraphicsCurrentScreenFadeValues.cnt = 0;
+    gGraphicsCurrentScreenFadeValues.paletteBuffersInitialized = 1;
+    data_0212ed3c.transformStepCount = parameters->stepCountMinusOne + 1;
+    gGraphicsCurrentScreenFadeValues.transformPercent = parameters->transformPercent;
+    gGraphicsCurrentScreenFadeValues.elapsedTransformSteps = 0;
     return 1;
 }

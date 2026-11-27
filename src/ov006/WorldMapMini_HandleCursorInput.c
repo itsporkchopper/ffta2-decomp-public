@@ -26,7 +26,7 @@ typedef struct G {
     S4 *f444;
 } G;
 
-extern G *data_ov006_02136200;
+extern G *gWorldMapMiniRuntimeState;
 extern volatile s8 data_021318a6;
 extern u8 *Auction_GetSavedState(void);
 extern u16 Pad_GetHeld(void);
@@ -38,7 +38,7 @@ extern s32 WorldMapMini_GetAreaAt(s32, s32);
 
 void WorldMapMini_HandleCursorInput(void)
 {
-    P *pp = data_ov006_02136200->f2c;
+    P *pp = gWorldMapMiniRuntimeState->f2c;
     u8 *p = Auction_GetSavedState();
     u16 fl = Pad_GetHeld();
     s32 t;
@@ -83,11 +83,11 @@ void WorldMapMini_HandleCursorInput(void)
     if (pp->x < 8) pp->x = 8;
     if (pp->y < 0x14) pp->y = 0x14;
     if (pp->y > 0x78) pp->y = 0x78;
-    data_ov006_02136200->f24c = 0;
+    gWorldMapMiniRuntimeState->f24c = 0;
     t = WorldMapMini_GetAreaAt(pp->x, pp->y);
     if (t <= 0) return;
     if (func_020cad30(t) == 0) return;
-    gg = data_ov006_02136200;
+    gg = gWorldMapMiniRuntimeState;
     q = gg->f444;
     if (q != 0) {
         j = 0;
@@ -108,18 +108,18 @@ void WorldMapMini_HandleCursorInput(void)
         data_021318a6 = t;
         {
             s32 v = data_021318a6;
-            data_ov006_02136200->f24c = v;
-            if (data_ov006_02136200->f258 == v) return;
-            data_ov006_02136200->f258 = v;
-            data_ov006_02136200->f104 = 0;
+            gWorldMapMiniRuntimeState->f24c = v;
+            if (gWorldMapMiniRuntimeState->f258 == v) return;
+            gWorldMapMiniRuntimeState->f258 = v;
+            gWorldMapMiniRuntimeState->f104 = 0;
         }
     } else {
         s32 v;
         data_021318a6 = t;
         v = data_021318a6;
         gg->f24c = v;
-        if (data_ov006_02136200->f258 == v) return;
-        data_ov006_02136200->f258 = v;
-        data_ov006_02136200->f104 = 0;
+        if (gWorldMapMiniRuntimeState->f258 == v) return;
+        gWorldMapMiniRuntimeState->f258 = v;
+        gWorldMapMiniRuntimeState->f104 = 0;
     }
 }

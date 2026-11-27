@@ -4,7 +4,7 @@ typedef struct G {
     u8 pad[0x264];
 } G;
 
-extern G *data_ov006_02136200;
+extern G *gWorldMapMiniRuntimeState;
 
 #pragma opt_strength_reduction off
 void WorldMapMini_DisableSpriteEntriesByKey(s32 id)
@@ -14,9 +14,9 @@ void WorldMapMini_DisableSpriteEntriesByKey(s32 id)
 body:
     {
         s32 off = i * 10;
-        u8 *p = i * 10 + (u8 *)data_ov006_02136200;
+        u8 *p = i * 10 + (u8 *)gWorldMapMiniRuntimeState;
         i++;
-        if (id == *(s16 *)((u8 *)data_ov006_02136200 + off + 0x26c)) {
+        if (id == *(s16 *)((u8 *)gWorldMapMiniRuntimeState + off + 0x26c)) {
             *(s8 *)(p + 0x264) = 0;
         }
     }

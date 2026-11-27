@@ -15,11 +15,11 @@ typedef struct G {
     M *f108;
 } G;
 
-extern G *data_ov006_02136200;
+extern G *gWorldMapMiniRuntimeState;
 
 u8 WorldMapMini_GetAreaAt(s32 x, s32 y)
 {
-    M *m = data_ov006_02136200->f108;
+    M *m = gWorldMapMiniRuntimeState->f108;
     u8 *t;
     s32 v;
     if (x < 0) return 0;

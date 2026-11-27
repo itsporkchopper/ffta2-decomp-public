@@ -22,7 +22,7 @@ typedef struct G {
     u32 f5d4;
 } G;
 
-extern G *data_ov006_02136200;
+extern G *gWorldMapMiniRuntimeState;
 extern s8 data_021318a6;
 extern R *UiElements_BuildFromLayout(void *, u32, u32, void *);
 extern void UiObj_SetRect(void *, s32, s32, u32, u32);
@@ -44,7 +44,7 @@ s32 WorldMapMini_HandleAreaInfoWindowMessage(u8 *a, u32 *b)
     case 1: {
         R *r;
         F *f;
-        u32 g = data_ov006_02136200->f1c;
+        u32 g = gWorldMapMiniRuntimeState->f1c;
         if (a == 0) {
             r = 0;
         } else {
@@ -74,10 +74,10 @@ s32 WorldMapMini_HandleAreaInfoWindowMessage(u8 *a, u32 *b)
             v = y + 0x32c8;
         }
         UiText_SetMessage(UiElement_FindById(a + 0x24, 1), (u16)v, 0);
-        g2 = data_ov006_02136200;
+        g2 = gWorldMapMiniRuntimeState;
         if (g2->f5d0 != 0) {
             g2->f5d0 = 0;
-            Msg_GetString((u16)data_ov006_02136200->f5d4, tmp, 0);
+            Msg_GetString((u16)gWorldMapMiniRuntimeState->f5d4, tmp, 0);
             UiText_SetString(UiElement_FindById(a + 0x24, 4), tmp[0], 0);
             p = UiElement_FindById(a + 0x24, 5);
             if (tmp[0] != 0) {

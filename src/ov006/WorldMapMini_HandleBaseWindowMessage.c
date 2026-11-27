@@ -13,7 +13,7 @@ typedef struct G {
     u32 f1c;
 } G;
 
-extern G *data_ov006_02136200;
+extern G *gWorldMapMiniRuntimeState;
 extern R *UiElements_BuildFromLayout(void *, u32, u32, void *);
 extern void UiObj_SetRect(void *, s32, s32, u32, u32);
 extern void UiObj_ShowTree(void *);
@@ -23,7 +23,7 @@ s32 WorldMapMini_HandleBaseWindowMessage(u8 *a, u32 *b)
 {
     if (*b == 1) {
         R *r;
-        u32 f = data_ov006_02136200->f1c;
+        u32 f = gWorldMapMiniRuntimeState->f1c;
         if (a == 0) {
             r = 0;
         } else {

@@ -3,11 +3,11 @@ typedef struct { u8 pad[0x208]; s32 f208; } S;
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 Battle_GetContext(void);
 extern const char data_0211c5c8[];
-extern s32 func_02096e94(s32);
+extern s32 EventScript_SelectSceneUnitNameSourceCode(s32);
 s32 func_0206a338(S *s)
 {
     s32 a;
     ScriptVm_ReadArguments(s, data_0211c5c8, &a);
-    s->f208 = func_02096e94((u8)a);
+    s->f208 = EventScript_SelectSceneUnitNameSourceCode((u8)a);
     return 2;
 }

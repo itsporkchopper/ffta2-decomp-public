@@ -23,7 +23,7 @@ typedef struct W {
     u8 f9c : 1;
 } W;
 
-extern G *data_ov006_02136200;
+extern G *gWorldMapMiniRuntimeState;
 extern s8 data_021318a6;
 extern B5 gWorldMapMiniAreaElementColorSelectors;
 extern F *UiElement_FindById(void *, u32);
@@ -60,15 +60,15 @@ void WorldMapMini_UpdateAreaElementVisuals(s32 id, u8 *obj, u32 k)
     y = func_020e88e8(id);
     if (y == 0x20 || x != 0) {
         if (data_021318a6 == id) {
-            c = data_ov006_02136200->b53;
+            c = gWorldMapMiniRuntimeState->b53;
         } else {
-            c = data_ov006_02136200->b52;
+            c = gWorldMapMiniRuntimeState->b52;
         }
     } else {
         if (data_021318a6 == id) {
-            c = data_ov006_02136200->b51;
+            c = gWorldMapMiniRuntimeState->b51;
         } else {
-            c = data_ov006_02136200->b50;
+            c = gWorldMapMiniRuntimeState->b50;
         }
     }
     UiElement_SetColor(t, buf.b[k]);

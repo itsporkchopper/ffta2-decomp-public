@@ -1,27 +1,27 @@
 #include "types.h"
 
 typedef struct { s32 f0 : 1; s32 f1 : 1; s32 f2 : 1; s32 f3 : 1; s32 f4 : 1; } Fl;
-typedef struct { s16 h0, h2; u16 h4; u8 b6; u8 b7; u32 f8; } R;
-typedef struct { u8 c0, c1, c2; } Cr;
+typedef struct { s16 viewOffsetX, viewOffsetY; u16 viewAngle; u8 alpha; u8 b7; u32 colorMode; } EnvironmentLayerPrefix;
+typedef struct { u8 red, green, blue; } LayerColorRgbPrefix;
 typedef struct {
     u8 p0[0x10];
-    s16 h10, h12, h14, h16;
+    s16 minimumX, minimumY, maximumX, maximumY;
     u8 p18[0x28];
     Fl fl;
     u8 p44[4];
-    u8 f48;
+    u8 gradientStopCount;
     u8 p49;
-    u16 h4a[8];
+    u16 gradientStopPositionsFx12[8];
     u8 p5a[0];
-    u16 h5a[8];
+    u16 gradientStopColorsBgr555[8];
     u8 p6a[0x16];
-    u32 f80;
-    u32 f84;
-} S;
-typedef struct { s16 s[8]; u16 c[4]; s32 w[8]; } Q;
+    u32 weatherCommandDataAddress;
+    u32 backdropCommandDataAddress;
+} BackdropGradientContextPrefix;
+typedef struct { s16 vertexCoordinates[8]; u16 vertexColors[4]; s32 w[8]; } ColoredQuadWorkRecord;
 
-extern R *Scene3D_GetEnvironmentLayer(u32);
-extern Cr *Scene3D_GetEnvironmentLayerColor(u32);
+extern EnvironmentLayerPrefix *Scene3D_GetEnvironmentLayer(u32);
+extern LayerColorRgbPrefix *Scene3D_GetEnvironmentLayerColor(u32);
 extern void Map_GetViewPosition(s16 *, s16 *);
 extern s32 Map_GetViewScale(void);
 extern void Map_GetViewBounds(s16 *);
@@ -30,8 +30,8 @@ extern s32 _s32_div_f(s32, s32);
 extern s32 Map_HasActiveRectangleCutouts(void);
 extern void *Map_GetActiveRectangleCutouts(void);
 extern s32 Map_GetRectangleCutoutCount(void);
-extern u16 Color_ModulateBgr555WithRgba(Cr *, u32);
-extern Q *Graphics_SubtractRectsFromColorQuad(Q *, void *, s32, Q *);
+extern u16 Color_ModulateBgr555WithRgba(LayerColorRgbPrefix *, u32);
+extern ColoredQuadWorkRecord *Graphics_SubtractRectsFromColorQuad(ColoredQuadWorkRecord *, void *, s32, ColoredQuadWorkRecord *);
 
 #define W(a, v) (*(vu32 *)(a) = (v))
 #define PK(v) ((u32)(u16)((s32)((v) << 8) >> 16) << 16)
@@ -40,268 +40,268 @@ extern Q *Graphics_SubtractRectsFromColorQuad(Q *, void *, s32, Q *);
 #pragma opt_loop_invariants off
 #pragma opt_common_subs off
 #pragma opt_propagation off
-void Scene3D_DrawBackdropGradient(S *s)
+void Scene3D_DrawBackdropGradient(BackdropGradientContextPrefix *environmentContext)
 {
-    s16 rc[4];
-    Q *oe;
-    Q out[20];
-    s16 sx;
-    s16 sy;
-    R *r4;
-    void *rc2;
+    s16 mapBounds[4];
+    ColoredQuadWorkRecord *clippedQuadsEnd;
+    ColoredQuadWorkRecord clippedQuads[20];
+    s16 viewX;
+    s16 viewY;
+    EnvironmentLayerPrefix *backdropLayer;
+    void *cutoutRectangles;
     s32 alpha;
-    s32 j;
-    s32 sc;
-    s32 wd;
-    s32 i;
-    s32 n;
-    s32 ya;
-    s32 yb;
+    s32 vertexIndex;
+    s32 adjustedViewScaleFx12;
+    s32 gradientHeight;
+    s32 gradientSegmentIndex;
+    s32 gradientStopCount;
+    s32 segmentTopY;
+    s32 segmentBottomY;
     u32 ybl;
-    Q q;
+    ColoredQuadWorkRecord gradientQuad;
     s32 limx;
-    u16 c3;
+    u16 segmentTopColor;
     s32 limy;
-    u32 xl;
+    u32 leftXBits;
     u32 yal;
-    s16 xx;
-    u16 col;
-    u32 xrl;
-    u32 w0;
-    u32 w1;
-    s16 xr;
-    u32 w2;
-    u32 w3;
-    Cr *cr;
-    Q *o;
+    s16 leftX;
+    u16 vertexColor;
+    u32 rightXBits;
+    u32 topLeftVertexXY;
+    u32 bottomLeftVertexXY;
+    s16 rightX;
+    u32 bottomRightVertexXY;
+    u32 topRightVertexXY;
+    LayerColorRgbPrefix *layerColor;
+    ColoredQuadWorkRecord *clippedQuad;
 
-    if (s->f84 == 0) {
+    if (environmentContext->backdropCommandDataAddress == 0) {
         return;
     }
-    r4 = Scene3D_GetEnvironmentLayer(2);
-    if (r4 == 0) {
+    backdropLayer = Scene3D_GetEnvironmentLayer(2);
+    if (backdropLayer == 0) {
         return;
     }
-    if (r4->b6 <= 1) {
+    if (backdropLayer->alpha <= 1) {
         return;
     }
     alpha = 0x1f;
-    if (r4->b6 != 0x1f) {
-        alpha = (0x1f * r4->b6) / 31;
+    if (backdropLayer->alpha != 0x1f) {
+        alpha = (0x1f * backdropLayer->alpha) / 31;
         if (alpha <= 0) {
             return;
         }
     }
     limx = 0x100;
     limy = 0xc0;
-    sc = Map_GetViewScale();
-    if (sc > 0 && sc < 0x1000) {
-        s32 m;
+    adjustedViewScaleFx12 = Map_GetViewScale();
+    if (adjustedViewScaleFx12 > 0 && adjustedViewScaleFx12 < 0x1000) {
+        s32 horizontalFitScaleFx12;
         s32 a;
-        s32 b;
-        Map_GetViewBounds(rc);
-        a = (sc * (rc[2] - rc[0])) / 4096;
-        m = 0x1000;
+        s32 scaledMapHeight;
+        Map_GetViewBounds(mapBounds);
+        a = (adjustedViewScaleFx12 * (mapBounds[2] - mapBounds[0])) / 4096;
+        horizontalFitScaleFx12 = 0x1000;
         if (a < 0x100) {
-            m = (s32)((u32)a << 12) / 0x100;
+            horizontalFitScaleFx12 = (s32)((u32)a << 12) / 0x100;
         }
-        b = (sc * (rc[3] - rc[1])) / 4096;
+        scaledMapHeight = (adjustedViewScaleFx12 * (mapBounds[3] - mapBounds[1])) / 4096;
         a = 0x1000;
-        if (b < 0xc0) {
-            limx = (s32)((u32)b << 12);
+        if (scaledMapHeight < 0xc0) {
+            limx = (s32)((u32)scaledMapHeight << 12);
             a = limx / 0xc0;
         }
-        if (m < a) {
-            a = (s32)((u32)sc * (u32)m);
+        if (horizontalFitScaleFx12 < a) {
+            a = (s32)((u32)adjustedViewScaleFx12 * (u32)horizontalFitScaleFx12);
         } else {
-            a = (s32)((u32)sc * (u32)a);
+            a = (s32)((u32)adjustedViewScaleFx12 * (u32)a);
         }
-        sc = a / 4096;
-        limx = _s32_div_f(0x101000, sc);
-        limy = _s32_div_f(0xc1000, sc);
+        adjustedViewScaleFx12 = a / 4096;
+        limx = _s32_div_f(0x101000, adjustedViewScaleFx12);
+        limy = _s32_div_f(0xc1000, adjustedViewScaleFx12);
     }
-    Graphics_SetMapRelativeViewMatrix(r4->h0, r4->h2, r4->h4, 0);
+    Graphics_SetMapRelativeViewMatrix(backdropLayer->viewOffsetX, backdropLayer->viewOffsetY, backdropLayer->viewAngle, 0);
     W(0x4000440, 3);
     W(0x4000454, 0);
     W(0x4000440, 2);
     W(0x4000444, 0);
     W(0x40004a8, 0x20000000);
-    W(0x40004a4, ((s->fl.f4 ? 0x8000 : 0) | ((r4->f8 * 16) | 0xc0)) | (alpha << 16));
-    Map_GetViewPosition(&sx, &sy);
-    xx = sx;
-    xr = (s16)(xx + limx);
-    wd = s->h16 - s->h12;
-    cr = Scene3D_GetEnvironmentLayerColor(2);
-    i = 0;
+    W(0x40004a4, ((environmentContext->fl.f4 ? 0x8000 : 0) | ((backdropLayer->colorMode * 16) | 0xc0)) | (alpha << 16));
+    Map_GetViewPosition(&viewX, &viewY);
+    leftX = viewX;
+    rightX = (s16)(leftX + limx);
+    gradientHeight = environmentContext->maximumY - environmentContext->minimumY;
+    layerColor = Scene3D_GetEnvironmentLayerColor(2);
+    gradientSegmentIndex = 0;
     goto oc;
 ob:
-    ya = (s32)((u32)wd * s->h4a[i]) >> 12;
-    ya = s->h12 + ya;
-    yb = s->h12 + ((s32)((u32)wd * s->h4a[i + 1]) >> 12);
-    if (i != 0 && i != n - 2) {
-        if (yb <= sy) goto nx;
-        if (ya >= sy + limy) goto nx;
+    segmentTopY = (s32)((u32)gradientHeight * environmentContext->gradientStopPositionsFx12[gradientSegmentIndex]) >> 12;
+    segmentTopY = environmentContext->minimumY + segmentTopY;
+    segmentBottomY = environmentContext->minimumY + ((s32)((u32)gradientHeight * environmentContext->gradientStopPositionsFx12[gradientSegmentIndex + 1]) >> 12);
+    if (gradientSegmentIndex != 0 && gradientSegmentIndex != gradientStopCount - 2) {
+        if (segmentBottomY <= viewY) goto nx;
+        if (segmentTopY >= viewY + limy) goto nx;
     }
     if (Map_HasActiveRectangleCutouts() == 0) {
         W(0x4000500, 1);
-        col = Color_ModulateBgr555WithRgba(cr, s->h5a[i]);
-        yal = (u32)(u16)(s16)ya << 16;
-        xl = (u16)xx;
-        w0 = yal | xl;
-        W(0x4000480, col);
-        W(0x400048c, w0);
+        vertexColor = Color_ModulateBgr555WithRgba(layerColor, environmentContext->gradientStopColorsBgr555[gradientSegmentIndex]);
+        yal = (u32)(u16)(s16)segmentTopY << 16;
+        leftXBits = (u16)leftX;
+        topLeftVertexXY = yal | leftXBits;
+        W(0x4000480, vertexColor);
+        W(0x400048c, topLeftVertexXY);
         W(0x400048c, 0);
-        col = Color_ModulateBgr555WithRgba(cr, s->h5a[i + 1]);
-        W(0x4000480, col);
-        ybl = (u32)(u16)(s16)yb << 16;
-        w1 = ybl | xl;
-        W(0x400048c, w1);
+        vertexColor = Color_ModulateBgr555WithRgba(layerColor, environmentContext->gradientStopColorsBgr555[gradientSegmentIndex + 1]);
+        W(0x4000480, vertexColor);
+        ybl = (u32)(u16)(s16)segmentBottomY << 16;
+        bottomLeftVertexXY = ybl | leftXBits;
+        W(0x400048c, bottomLeftVertexXY);
         W(0x400048c, 0);
-        col = Color_ModulateBgr555WithRgba(cr, s->h5a[i + 1]);
-        W(0x4000480, col);
-        xrl = (u16)xr;
-        w2 = ybl | xrl;
-        W(0x400048c, w2);
+        vertexColor = Color_ModulateBgr555WithRgba(layerColor, environmentContext->gradientStopColorsBgr555[gradientSegmentIndex + 1]);
+        W(0x4000480, vertexColor);
+        rightXBits = (u16)rightX;
+        bottomRightVertexXY = ybl | rightXBits;
+        W(0x400048c, bottomRightVertexXY);
         W(0x400048c, 0);
-        col = Color_ModulateBgr555WithRgba(cr, s->h5a[i]);
-        W(0x4000480, col);
-        w3 = yal | xrl;
-        W(0x400048c, w3);
+        vertexColor = Color_ModulateBgr555WithRgba(layerColor, environmentContext->gradientStopColorsBgr555[gradientSegmentIndex]);
+        W(0x4000480, vertexColor);
+        topRightVertexXY = yal | rightXBits;
+        W(0x400048c, topRightVertexXY);
         W(0x400048c, 0);
-        if (i == 0 && ya > sy) {
-            yal = (u16)sy;
-            W(0x400048c, (yal << 16) | (u16)xx);
+        if (gradientSegmentIndex == 0 && segmentTopY > viewY) {
+            yal = (u16)viewY;
+            W(0x400048c, (yal << 16) | (u16)leftX);
             W(0x400048c, 0);
-            W(0x400048c, w0);
+            W(0x400048c, topLeftVertexXY);
             W(0x400048c, 0);
-            W(0x400048c, w3);
+            W(0x400048c, topRightVertexXY);
             W(0x400048c, 0);
-            W(0x400048c, (yal << 16) | (u16)xr);
+            W(0x400048c, (yal << 16) | (u16)rightX);
             W(0x400048c, 0);
         }
-        if (i == s->f48 - 2 && yb < sy + limy) {
-            col = Color_ModulateBgr555WithRgba(cr, s->h5a[i + 1]);
-            W(0x4000480, col);
-            W(0x400048c, w1);
+        if (gradientSegmentIndex == environmentContext->gradientStopCount - 2 && segmentBottomY < viewY + limy) {
+            vertexColor = Color_ModulateBgr555WithRgba(layerColor, environmentContext->gradientStopColorsBgr555[gradientSegmentIndex + 1]);
+            W(0x4000480, vertexColor);
+            W(0x400048c, bottomLeftVertexXY);
             W(0x400048c, 0);
-            ybl = (u16)(s16)(sy + limy);
+            ybl = (u16)(s16)(viewY + limy);
             {
-                u32 l = (u16)xx;
-                u32 h = ybl << 16;
-                W(0x400048c, l | h);
+                u32 bottomFillLeftXBits = (u16)leftX;
+                u32 bottomFillYBits = ybl << 16;
+                W(0x400048c, bottomFillLeftXBits | bottomFillYBits);
                 W(0x400048c, 0);
-                W(0x400048c, (u16)xr | h);
+                W(0x400048c, (u16)rightX | bottomFillYBits);
             }
             W(0x400048c, 0);
-            W(0x400048c, w2);
+            W(0x400048c, bottomRightVertexXY);
             W(0x400048c, 0);
         }
         W(0x4000504, 0);
         goto nx;
     }
-    col = Color_ModulateBgr555WithRgba(cr, s->h5a[i]);
-    q.c[0] = col;
-    q.s[0] = xx;
-    q.s[4] = ya;
-    col = Color_ModulateBgr555WithRgba(cr, s->h5a[i + 1]);
-    q.c[1] = col;
-    q.s[1] = xx;
-    q.s[5] = yb;
-    col = Color_ModulateBgr555WithRgba(cr, s->h5a[i + 1]);
-    q.c[2] = col;
-    q.s[2] = xr;
-    q.s[6] = yb;
-    col = Color_ModulateBgr555WithRgba(cr, s->h5a[i]);
-    q.c[3] = col;
-    q.s[3] = xr;
-    q.s[7] = ya;
-    c3 = col;
-    o = out;
-    rc2 = Map_GetActiveRectangleCutouts();
-    oe = Graphics_SubtractRectsFromColorQuad(&q, rc2, Map_GetRectangleCutoutCount(), out);
+    vertexColor = Color_ModulateBgr555WithRgba(layerColor, environmentContext->gradientStopColorsBgr555[gradientSegmentIndex]);
+    gradientQuad.vertexColors[0] = vertexColor;
+    gradientQuad.vertexCoordinates[0] = leftX;
+    gradientQuad.vertexCoordinates[4] = segmentTopY;
+    vertexColor = Color_ModulateBgr555WithRgba(layerColor, environmentContext->gradientStopColorsBgr555[gradientSegmentIndex + 1]);
+    gradientQuad.vertexColors[1] = vertexColor;
+    gradientQuad.vertexCoordinates[1] = leftX;
+    gradientQuad.vertexCoordinates[5] = segmentBottomY;
+    vertexColor = Color_ModulateBgr555WithRgba(layerColor, environmentContext->gradientStopColorsBgr555[gradientSegmentIndex + 1]);
+    gradientQuad.vertexColors[2] = vertexColor;
+    gradientQuad.vertexCoordinates[2] = rightX;
+    gradientQuad.vertexCoordinates[6] = segmentBottomY;
+    vertexColor = Color_ModulateBgr555WithRgba(layerColor, environmentContext->gradientStopColorsBgr555[gradientSegmentIndex]);
+    gradientQuad.vertexColors[3] = vertexColor;
+    gradientQuad.vertexCoordinates[3] = rightX;
+    gradientQuad.vertexCoordinates[7] = segmentTopY;
+    segmentTopColor = vertexColor;
+    clippedQuad = clippedQuads;
+    cutoutRectangles = Map_GetActiveRectangleCutouts();
+    clippedQuadsEnd = Graphics_SubtractRectsFromColorQuad(&gradientQuad, cutoutRectangles, Map_GetRectangleCutoutCount(), clippedQuads);
     W(0x4000500, 1);
-    if (oe != out) {
+    if (clippedQuadsEnd != clippedQuads) {
         do {
-            j = 0;
+            vertexIndex = 0;
             goto emit_check1;
     emit_body1:
-                W(0x4000480, o->c[j]);
-                W(0x400048c, (u16)o->s[j] | ((u32)(u16)o->s[4 + j] << 16));
+                W(0x4000480, clippedQuad->vertexColors[vertexIndex]);
+                W(0x400048c, (u16)clippedQuad->vertexCoordinates[vertexIndex] | ((u32)(u16)clippedQuad->vertexCoordinates[4 + vertexIndex] << 16));
                 W(0x400048c, 0);
-                j++;
+                vertexIndex++;
     emit_check1:
-            if (j < 4) goto emit_body1;
-            o++;
-        } while (o != oe);
+            if (vertexIndex < 4) goto emit_body1;
+            clippedQuad++;
+        } while (clippedQuad != clippedQuadsEnd);
     }
-    if (i == 0 && ya > sy) {
-        q.c[0] = c3;
-        q.s[0] = xx;
-        q.s[4] = sy;
-        q.c[1] = c3;
-        q.s[1] = xx;
-        q.s[5] = ya;
-        q.c[2] = c3;
-        q.s[2] = xr;
-        q.s[6] = ya;
-        q.c[3] = c3;
-        q.s[3] = xr;
-        q.s[7] = sy;
-        o = out;
-        rc2 = Map_GetActiveRectangleCutouts();
-        oe = Graphics_SubtractRectsFromColorQuad(&q, rc2, Map_GetRectangleCutoutCount(), out);
-        if (oe != out) {
+    if (gradientSegmentIndex == 0 && segmentTopY > viewY) {
+        gradientQuad.vertexColors[0] = segmentTopColor;
+        gradientQuad.vertexCoordinates[0] = leftX;
+        gradientQuad.vertexCoordinates[4] = viewY;
+        gradientQuad.vertexColors[1] = segmentTopColor;
+        gradientQuad.vertexCoordinates[1] = leftX;
+        gradientQuad.vertexCoordinates[5] = segmentTopY;
+        gradientQuad.vertexColors[2] = segmentTopColor;
+        gradientQuad.vertexCoordinates[2] = rightX;
+        gradientQuad.vertexCoordinates[6] = segmentTopY;
+        gradientQuad.vertexColors[3] = segmentTopColor;
+        gradientQuad.vertexCoordinates[3] = rightX;
+        gradientQuad.vertexCoordinates[7] = viewY;
+        clippedQuad = clippedQuads;
+        cutoutRectangles = Map_GetActiveRectangleCutouts();
+        clippedQuadsEnd = Graphics_SubtractRectsFromColorQuad(&gradientQuad, cutoutRectangles, Map_GetRectangleCutoutCount(), clippedQuads);
+        if (clippedQuadsEnd != clippedQuads) {
             do {
-                j = 0;
+                vertexIndex = 0;
                 goto emit_check2;
     emit_body2:
-                    W(0x4000480, o->c[j]);
-                    W(0x400048c, (u16)o->s[j] | ((u32)(u16)o->s[4 + j] << 16));
+                    W(0x4000480, clippedQuad->vertexColors[vertexIndex]);
+                    W(0x400048c, (u16)clippedQuad->vertexCoordinates[vertexIndex] | ((u32)(u16)clippedQuad->vertexCoordinates[4 + vertexIndex] << 16));
                     W(0x400048c, 0);
-                    j++;
+                    vertexIndex++;
     emit_check2:
-                if (j < 4) goto emit_body2;
-                o++;
-            } while (o != oe);
+                if (vertexIndex < 4) goto emit_body2;
+                clippedQuad++;
+            } while (clippedQuad != clippedQuadsEnd);
         }
     }
-    if (i == s->f48 - 2 && yb < sy + limy) {
-        col = Color_ModulateBgr555WithRgba(cr, s->h5a[i + 1]);
-        q.c[0] = col;
-        q.s[0] = xx;
-        q.s[4] = yb;
-        q.c[1] = col;
-        q.s[1] = xx;
-        q.s[5] = sy + limy;
-        q.c[2] = col;
-        q.s[2] = xr;
-        q.s[6] = sy + limy;
-        q.c[3] = col;
-        q.s[3] = xr;
-        q.s[7] = yb;
-        o = out;
-        rc2 = Map_GetActiveRectangleCutouts();
-        oe = Graphics_SubtractRectsFromColorQuad(&q, rc2, Map_GetRectangleCutoutCount(), out);
-        if (oe != out) {
+    if (gradientSegmentIndex == environmentContext->gradientStopCount - 2 && segmentBottomY < viewY + limy) {
+        vertexColor = Color_ModulateBgr555WithRgba(layerColor, environmentContext->gradientStopColorsBgr555[gradientSegmentIndex + 1]);
+        gradientQuad.vertexColors[0] = vertexColor;
+        gradientQuad.vertexCoordinates[0] = leftX;
+        gradientQuad.vertexCoordinates[4] = segmentBottomY;
+        gradientQuad.vertexColors[1] = vertexColor;
+        gradientQuad.vertexCoordinates[1] = leftX;
+        gradientQuad.vertexCoordinates[5] = viewY + limy;
+        gradientQuad.vertexColors[2] = vertexColor;
+        gradientQuad.vertexCoordinates[2] = rightX;
+        gradientQuad.vertexCoordinates[6] = viewY + limy;
+        gradientQuad.vertexColors[3] = vertexColor;
+        gradientQuad.vertexCoordinates[3] = rightX;
+        gradientQuad.vertexCoordinates[7] = segmentBottomY;
+        clippedQuad = clippedQuads;
+        cutoutRectangles = Map_GetActiveRectangleCutouts();
+        clippedQuadsEnd = Graphics_SubtractRectsFromColorQuad(&gradientQuad, cutoutRectangles, Map_GetRectangleCutoutCount(), clippedQuads);
+        if (clippedQuadsEnd != clippedQuads) {
             do {
-                j = 0;
+                vertexIndex = 0;
                 goto emit_check3;
     emit_body3:
-                    W(0x4000480, o->c[j]);
-                    W(0x400048c, (u16)o->s[j] | ((u32)(u16)o->s[4 + j] << 16));
+                    W(0x4000480, clippedQuad->vertexColors[vertexIndex]);
+                    W(0x400048c, (u16)clippedQuad->vertexCoordinates[vertexIndex] | ((u32)(u16)clippedQuad->vertexCoordinates[4 + vertexIndex] << 16));
                     W(0x400048c, 0);
-                    j++;
+                    vertexIndex++;
     emit_check3:
-                if (j < 4) goto emit_body3;
-                o++;
-            } while (o != oe);
+                if (vertexIndex < 4) goto emit_body3;
+                clippedQuad++;
+            } while (clippedQuad != clippedQuadsEnd);
         }
     }
     W(0x4000504, 0);
 nx:
-    i++;
+    gradientSegmentIndex++;
 oc:
-    n = s->f48;
-    if (i < n - 1) goto ob;
+    gradientStopCount = environmentContext->gradientStopCount;
+    if (gradientSegmentIndex < gradientStopCount - 1) goto ob;
     W(0x4000448, 1);
 }

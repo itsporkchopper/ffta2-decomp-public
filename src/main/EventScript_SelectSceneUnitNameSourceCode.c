@@ -7,7 +7,7 @@ extern char abs_00009094[];
 extern char abs_00009095[];
 extern S *SaveData_GetSceneLoadParameters(void);
 
-s32 func_02096e94(s32 a)
+s32 EventScript_SelectSceneUnitNameSourceCode(s32 a)
 {
     S *s = SaveData_GetSceneLoadParameters();
     if (s->b0 != 0) {

@@ -5,7 +5,7 @@ typedef struct G {
     s32 f100;
 } G;
 
-extern G *data_ov006_02136200;
+extern G *gWorldMapMiniRuntimeState;
 extern u8 *Auction_GetSavedState(void);
 extern u8 *Auction_GetGroupRecord(void);
 extern void WorldMapMini_AddScaledValueSprites(s32, s32, u8 *, s32);
@@ -13,7 +13,7 @@ extern void WorldMapMini_AddScaledValueSprites(s32, s32, u8 *, s32);
 void WorldMapMini_BuildDetailValueSprites(void)
 {
     u8 *w = Auction_GetSavedState();
-    u8 *base = w + data_ov006_02136200->f100 * 5;
+    u8 *base = w + gWorldMapMiniRuntimeState->f100 * 5;
     s32 j;
     s32 k;
     j = k = 0;

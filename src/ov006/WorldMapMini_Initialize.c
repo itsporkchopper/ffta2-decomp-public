@@ -38,7 +38,7 @@ typedef struct WorldMapMiniInitStateView {
 } WorldMapMiniInitStateView;
 
 typedef struct Z { u8 pad[0xc]; u16 a; u16 b; } Z;
-extern WorldMapMiniInitStateView *data_ov006_02136200;
+extern WorldMapMiniInitStateView *gWorldMapMiniRuntimeState;
 extern u16 data_ov006_02136100;
 extern s8 data_021318a6;
 extern s32 gUiWindowSharedHelpLayoutResource;
@@ -123,19 +123,19 @@ void WorldMapMini_Initialize(WorldMapMiniTaskContext *task)
 w0:
     if (FileEntry_AreAllDone() == 0) { task->yieldCallback(1); goto w0; }
     FileEntry_SetReadChunkSize(0x40000);
-    data_ov006_02136200 = Mem_AllocFromHeap(6, 0x5d8, 3, 1);
-    MI_CpuFill8(data_ov006_02136200, 0, 0x5d8);
-    data_ov006_02136200->f248 = -1;
-    data_ov006_02136200->hoverTextId = -1;
+    gWorldMapMiniRuntimeState = Mem_AllocFromHeap(6, 0x5d8, 3, 1);
+    MI_CpuFill8(gWorldMapMiniRuntimeState, 0, 0x5d8);
+    gWorldMapMiniRuntimeState->f248 = -1;
+    gWorldMapMiniRuntimeState->hoverTextId = -1;
     {
         u16 *stateWords = Scene_GetPreviousState();
         u16 previousStateWord0 = stateWords[0];
         u16 previousStateWord1 = stateWords[1];
         u32 xx;
-        stateWords = (u16 *)((u8 *)data_ov006_02136200 + 0x100);
+        stateWords = (u16 *)((u8 *)gWorldMapMiniRuntimeState + 0x100);
         stateWords[6] = previousStateWord0;
         stateWords[7] = previousStateWord1;
-        xx = ((u16 *)((u8 *)data_ov006_02136200 + 0x100))[7];
+        xx = ((u16 *)((u8 *)gWorldMapMiniRuntimeState + 0x100))[7];
         data_ov006_02136100 = xx;
         if (xx != 2 && xx != 6) data_ov006_02136100 = 6;
     }
@@ -144,40 +144,40 @@ w0:
     GraphicsHeap_Init(6);
     Scene_InitializeUiResources(6);
     Efx_InitializeSceneRuntime();
-    data_ov006_02136200->f0 = Task_Create(6, Scene_UpdateUiTask, 0, 0xa9);
-    data_ov006_02136200->f4 = Task_Create(6, Scene_DrawUiTask, 0, 0xad);
-    data_ov006_02136200->f8 = Task_Create(6, GraphicsTransferQueue_FreeDeferredSourcesTask, 0, 0xb0);
-    data_ov006_02136200->projectionTaskId = Task_Create(6, Scene3D_SetupProjection, 0, 0xab);
-    data_ov006_02136200->f10 = Task_Create(6, Efx_UpdateFrameTask, 0, 0xa8);
-    data_ov006_02136200->f14 = Task_Create(6, Graphics_SubmitFrameCommandsTask, 0, 0xac);
+    gWorldMapMiniRuntimeState->f0 = Task_Create(6, Scene_UpdateUiTask, 0, 0xa9);
+    gWorldMapMiniRuntimeState->f4 = Task_Create(6, Scene_DrawUiTask, 0, 0xad);
+    gWorldMapMiniRuntimeState->f8 = Task_Create(6, GraphicsTransferQueue_FreeDeferredSourcesTask, 0, 0xb0);
+    gWorldMapMiniRuntimeState->projectionTaskId = Task_Create(6, Scene3D_SetupProjection, 0, 0xab);
+    gWorldMapMiniRuntimeState->f10 = Task_Create(6, Efx_UpdateFrameTask, 0, 0xa8);
+    gWorldMapMiniRuntimeState->f14 = Task_Create(6, Graphics_SubmitFrameCommandsTask, 0, 0xac);
     switch (data_ov006_02136100) {
     case 2:
         WorldMapMini_BeginSubBgGraphicsLoad(6);
         {
-            WorldMapMiniInitStateView *state = data_ov006_02136200;
+            WorldMapMiniInitStateView *state = gWorldMapMiniRuntimeState;
             MI_CpuFill8(state->subObjSpriteResource, 0, 0x28);
             *(s32 *)(state->subObjSpriteResource + 0x1c) = -1;
             *(s32 *)(state->subObjSpriteResource + 0x20) = 5;
-            MenuGraphics_BeginResourceLoad(data_ov006_02136200->subObjSpriteResource, 0x52, 2);
+            MenuGraphics_BeginResourceLoad(gWorldMapMiniRuntimeState->subObjSpriteResource, 0x52, 2);
         }
         {
-            u8 *g = (u8 *)data_ov006_02136200 + 0x158;
+            u8 *g = (u8 *)gWorldMapMiniRuntimeState + 0x158;
             MI_CpuFill8(g + 0x400, 0, 0x24);
             *(s32 *)(g + 0x418) = -1;
             *(s32 *)(g + 0x41c) = 5;
-            MenuGraphics_BeginResourceLoad((u8 *)data_ov006_02136200 + 0x558, 0x51, 2);
+            MenuGraphics_BeginResourceLoad((u8 *)gWorldMapMiniRuntimeState + 0x558, 0x51, 2);
         }
     w1:
-        if (MenuGraphics_FinishSpriteLoad(data_ov006_02136200->subObjSpriteResource) == 0
-            || MenuGraphics_FinishResourceLoad((u8 *)data_ov006_02136200 + 0x558) == 0) {
+        if (MenuGraphics_FinishSpriteLoad(gWorldMapMiniRuntimeState->subObjSpriteResource) == 0
+            || MenuGraphics_FinishResourceLoad((u8 *)gWorldMapMiniRuntimeState + 0x558) == 0) {
             task->yieldCallback(1);
             goto w1;
         }
-        MenuGraphics_QueueSubObjTextures(data_ov006_02136200->subObjSpriteResource);
-        MenuGraphics_QueueSubObjPalette((u8 *)data_ov006_02136200 + 0x558);
+        MenuGraphics_QueueSubObjTextures(gWorldMapMiniRuntimeState->subObjSpriteResource);
+        MenuGraphics_QueueSubObjPalette((u8 *)gWorldMapMiniRuntimeState + 0x558);
     w2:
-        if (MenuGraphics_PollSpriteTextureTransfer(data_ov006_02136200->subObjSpriteResource) == 0
-            || MenuGraphics_PollPaletteTransfer((u8 *)data_ov006_02136200 + 0x558) == 0) {
+        if (MenuGraphics_PollSpriteTextureTransfer(gWorldMapMiniRuntimeState->subObjSpriteResource) == 0
+            || MenuGraphics_PollPaletteTransfer((u8 *)gWorldMapMiniRuntimeState + 0x558) == 0) {
             task->yieldCallback(1);
             goto w2;
         }
@@ -190,28 +190,28 @@ w0:
     UiTexture_GetOrLoad(0, gWorldMapMiniMiniWorldBackTextureName, 1, 0);
     miniWorldGraTextureId = UiTexture_GetOrLoad(0, gWorldMapMiniMiniWorldGraTextureName, 1, 0);
     UiTexture_GetOrLoad(0, gWorldMapMiniComFigureTextureName, 1, 0);
-    data_ov006_02136200->foundation4bitTextureId = UiTexture_GetOrLoad(0, gWorldMapMiniAucFoundation4bitTextureName, 3, 0);
+    gWorldMapMiniRuntimeState->foundation4bitTextureId = UiTexture_GetOrLoad(0, gWorldMapMiniAucFoundation4bitTextureName, 3, 0);
     UiTexture_GetOrLoad(0, gWorldMapMiniAucFoundationTextureName, 3, 0);
     UiTexture_GetOrLoad(0, gWorldMapMiniComSignalTextureName, 2, 0);
-    data_ov006_02136200->systemLayoutId = UiLayout_Load(gWorldMapMiniAucSysLayoutName, 1);
-    data_ov006_02136200->mapLayoutId = UiLayout_Load(gWorldMapMiniMiniMapLayoutName, 1);
+    gWorldMapMiniRuntimeState->systemLayoutId = UiLayout_Load(gWorldMapMiniAucSysLayoutName, 1);
+    gWorldMapMiniRuntimeState->mapLayoutId = UiLayout_Load(gWorldMapMiniMiniMapLayoutName, 1);
     gUiWindowSharedHelpLayoutResource = UiLayout_Load(gWorldMapMiniHelpLayoutName, 2);
 w3:
     if (UiResource_AreLoadsComplete() == 0) { task->yieldCallback(1); goto w3; }
     miniWorldFileEntry = FileEntry_OpenAndRead(gWorldMapMiniWorldMiniPath, 6);
-    data_ov006_02136200->miniWorldDataAddress = miniWorldFileEntry->dataAddress;
+    gWorldMapMiniRuntimeState->miniWorldDataAddress = miniWorldFileEntry->dataAddress;
     notRuleFileEntry = FileEntry_OpenAndRead(gWorldMapMiniSsNotRulePalettePath, 6);
     notRuleSelectedFileEntry = FileEntry_OpenAndRead(gWorldMapMiniSsNotRuleSelPalettePath, 6);
     ruleFileEntry = FileEntry_OpenAndRead(gWorldMapMiniSsRulePalettePath, 6);
     ruleSelectedFileEntry = FileEntry_OpenAndRead(gWorldMapMiniSsRuleSelPalettePath, 6);
-    data_ov006_02136200->notRuleFileDataAddress = notRuleFileEntry->dataAddress;
-    data_ov006_02136200->notRuleFileBytes = FileEntry_GetSize(notRuleFileEntry);
-    data_ov006_02136200->notRuleSelectedFileDataAddress = notRuleSelectedFileEntry->dataAddress;
-    data_ov006_02136200->notRuleSelectedFileBytes = FileEntry_GetSize(notRuleSelectedFileEntry);
-    data_ov006_02136200->ruleFileDataAddress = ruleFileEntry->dataAddress;
-    data_ov006_02136200->ruleFileBytes = FileEntry_GetSize(ruleFileEntry);
-    data_ov006_02136200->ruleSelectedFileDataAddress = ruleSelectedFileEntry->dataAddress;
-    data_ov006_02136200->ruleSelectedFileBytes = FileEntry_GetSize(ruleSelectedFileEntry);
+    gWorldMapMiniRuntimeState->notRuleFileDataAddress = notRuleFileEntry->dataAddress;
+    gWorldMapMiniRuntimeState->notRuleFileBytes = FileEntry_GetSize(notRuleFileEntry);
+    gWorldMapMiniRuntimeState->notRuleSelectedFileDataAddress = notRuleSelectedFileEntry->dataAddress;
+    gWorldMapMiniRuntimeState->notRuleSelectedFileBytes = FileEntry_GetSize(notRuleSelectedFileEntry);
+    gWorldMapMiniRuntimeState->ruleFileDataAddress = ruleFileEntry->dataAddress;
+    gWorldMapMiniRuntimeState->ruleFileBytes = FileEntry_GetSize(ruleFileEntry);
+    gWorldMapMiniRuntimeState->ruleSelectedFileDataAddress = ruleSelectedFileEntry->dataAddress;
+    gWorldMapMiniRuntimeState->ruleSelectedFileBytes = FileEntry_GetSize(ruleSelectedFileEntry);
 w4:
     if (FileEntry_AreAllDone() == 0 || SystemData_PollLoads() == 0) { task->yieldCallback(1); goto w4; }
     FileEntry_Close(miniWorldFileEntry);
@@ -219,50 +219,50 @@ w4:
     FileEntry_Close(notRuleSelectedFileEntry);
     FileEntry_Close(ruleFileEntry);
     FileEntry_Close(ruleSelectedFileEntry);
-    data_ov006_02136200->firstGroupRecordAddress = Auction_GetGroupRecord(0);
-    data_ov006_02136200->notRuleResourceSlot = UiTexture_AddPaletteFromMemory(miniWorldGraTextureId, data_ov006_02136200->notRuleFileDataAddress, data_ov006_02136200->notRuleFileBytes);
-    data_ov006_02136200->notRuleSelectedResourceSlot = UiTexture_AddPaletteFromMemory(miniWorldGraTextureId, data_ov006_02136200->notRuleSelectedFileDataAddress, data_ov006_02136200->notRuleSelectedFileBytes);
-    data_ov006_02136200->ruleResourceSlot = UiTexture_AddPaletteFromMemory(miniWorldGraTextureId, data_ov006_02136200->ruleFileDataAddress, data_ov006_02136200->ruleFileBytes);
-    data_ov006_02136200->ruleSelectedResourceSlot = UiTexture_AddPaletteFromMemory(miniWorldGraTextureId, data_ov006_02136200->ruleSelectedFileDataAddress, data_ov006_02136200->ruleSelectedFileBytes);
+    gWorldMapMiniRuntimeState->firstGroupRecordAddress = Auction_GetGroupRecord(0);
+    gWorldMapMiniRuntimeState->notRuleResourceSlot = UiTexture_AddPaletteFromMemory(miniWorldGraTextureId, gWorldMapMiniRuntimeState->notRuleFileDataAddress, gWorldMapMiniRuntimeState->notRuleFileBytes);
+    gWorldMapMiniRuntimeState->notRuleSelectedResourceSlot = UiTexture_AddPaletteFromMemory(miniWorldGraTextureId, gWorldMapMiniRuntimeState->notRuleSelectedFileDataAddress, gWorldMapMiniRuntimeState->notRuleSelectedFileBytes);
+    gWorldMapMiniRuntimeState->ruleResourceSlot = UiTexture_AddPaletteFromMemory(miniWorldGraTextureId, gWorldMapMiniRuntimeState->ruleFileDataAddress, gWorldMapMiniRuntimeState->ruleFileBytes);
+    gWorldMapMiniRuntimeState->ruleSelectedResourceSlot = UiTexture_AddPaletteFromMemory(miniWorldGraTextureId, gWorldMapMiniRuntimeState->ruleSelectedFileDataAddress, gWorldMapMiniRuntimeState->ruleSelectedFileBytes);
 w5:
     if (UiTexture_PollTransfers(miniWorldGraTextureId, 0) == 0) { task->yieldCallback(1); goto w5; }
-    Mem_Free(data_ov006_02136200->notRuleFileDataAddress);
-    Mem_Free(data_ov006_02136200->notRuleSelectedFileDataAddress);
-    Mem_Free(data_ov006_02136200->ruleFileDataAddress);
-    Mem_Free(data_ov006_02136200->ruleSelectedFileDataAddress);
+    Mem_Free(gWorldMapMiniRuntimeState->notRuleFileDataAddress);
+    Mem_Free(gWorldMapMiniRuntimeState->notRuleSelectedFileDataAddress);
+    Mem_Free(gWorldMapMiniRuntimeState->ruleFileDataAddress);
+    Mem_Free(gWorldMapMiniRuntimeState->ruleSelectedFileDataAddress);
     selectedAreaId = SaveData_GetByteVariable(0x16);
     worldData = Auction_GetSavedState();
     if (data_ov006_02136100 == 2) {
-        data_ov006_02136200->characterRegionBackup = Mem_AllocFromHeap(6, 0x1000, 3, 1);
-        data_ov006_02136200->characterPrefixBackup = Mem_AllocFromHeap(6, 0x400, 3, 1);
-        data_ov006_02136200->nextCharacterPrefixBackup = Mem_AllocFromHeap(6, 0x400, 3, 1);
-        memcpy(data_ov006_02136200->characterRegionBackup, data_ov006_02136200->subBgCharacterData + 0x6000, 0x1000);
-        memcpy(data_ov006_02136200->characterPrefixBackup, data_ov006_02136200->subBgCharacterData + 0x6000, 0x400);
-        memcpy(data_ov006_02136200->nextCharacterPrefixBackup, data_ov006_02136200->subBgCharacterData + 0x7000, 0x400);
-        data_ov006_02136200->areaGroupIndex = Auction_GetAssignmentGroupIndex(selectedAreaId);
-        data_021318a6 = ((s8 *)(worldData + data_ov006_02136200->areaGroupIndex * 5))[0x74];
+        gWorldMapMiniRuntimeState->characterRegionBackup = Mem_AllocFromHeap(6, 0x1000, 3, 1);
+        gWorldMapMiniRuntimeState->characterPrefixBackup = Mem_AllocFromHeap(6, 0x400, 3, 1);
+        gWorldMapMiniRuntimeState->nextCharacterPrefixBackup = Mem_AllocFromHeap(6, 0x400, 3, 1);
+        memcpy(gWorldMapMiniRuntimeState->characterRegionBackup, gWorldMapMiniRuntimeState->subBgCharacterData + 0x6000, 0x1000);
+        memcpy(gWorldMapMiniRuntimeState->characterPrefixBackup, gWorldMapMiniRuntimeState->subBgCharacterData + 0x6000, 0x400);
+        memcpy(gWorldMapMiniRuntimeState->nextCharacterPrefixBackup, gWorldMapMiniRuntimeState->subBgCharacterData + 0x7000, 0x400);
+        gWorldMapMiniRuntimeState->areaGroupIndex = Auction_GetAssignmentGroupIndex(selectedAreaId);
+        data_021318a6 = ((s8 *)(worldData + gWorldMapMiniRuntimeState->areaGroupIndex * 5))[0x74];
     } else {
         if (selectedAreaId == 0x14) selectedAreaId = 2;
         data_021318a6 = selectedAreaId;
     }
-    data_ov006_02136200->hoverAreaId = 0;
-    data_ov006_02136200->cachedHoverAreaId = -1;
-    data_ov006_02136200->cachedInfoAreaId = -1;
-    data_ov006_02136200->lastInputAreaId = -1;
-    data_ov006_02136200->hoverSoundPrimed = 0;
-    data_ov006_02136200->baseWindowId = UiObj_Create(0, 0x7c, WorldMapMini_HandleBaseWindowMessage, 0);
-    data_ov006_02136200->areaMapWindowId = UiObj_Create(0, 0x7c, WorldMapMini_HandleAreaMapMessage, 0);
-    data_ov006_02136200->areaInfoWindowId = UiObj_Create(0, 0x7c, WorldMapMini_HandleAreaInfoWindowMessage, 0);
+    gWorldMapMiniRuntimeState->hoverAreaId = 0;
+    gWorldMapMiniRuntimeState->cachedHoverAreaId = -1;
+    gWorldMapMiniRuntimeState->cachedInfoAreaId = -1;
+    gWorldMapMiniRuntimeState->lastInputAreaId = -1;
+    gWorldMapMiniRuntimeState->hoverSoundPrimed = 0;
+    gWorldMapMiniRuntimeState->baseWindowId = UiObj_Create(0, 0x7c, WorldMapMini_HandleBaseWindowMessage, 0);
+    gWorldMapMiniRuntimeState->areaMapWindowId = UiObj_Create(0, 0x7c, WorldMapMini_HandleAreaMapMessage, 0);
+    gWorldMapMiniRuntimeState->areaInfoWindowId = UiObj_Create(0, 0x7c, WorldMapMini_HandleAreaInfoWindowMessage, 0);
     if (data_ov006_02136100 == 2) {
         WorldMapMini_LoadDetailItemIconTiles(task);
-        WorldMapMini_RebuildDetailContent(data_ov006_02136200->f260);
+        WorldMapMini_RebuildDetailContent(gWorldMapMiniRuntimeState->f260);
         WorldMapMini_QueueSubBgGraphicsAndWait(task);
-        *(s32 *)((u8 *)data_ov006_02136200 + 0x444) = WorldMapMini_CreateSpriteEntry(0, 0xb, 0x40, 0, 0);
+        *(s32 *)((u8 *)gWorldMapMiniRuntimeState + 0x444) = WorldMapMini_CreateSpriteEntry(0, 0xb, 0x40, 0, 0);
     }
     Task_SetPostCallback(task, WorldMapMini_UpdateEffectTransformsAndSprites);
     task->yieldCallback(2);
     x = data_021318a6;
-    areaRectStateBase = (u8 *)data_ov006_02136200 + x * 8;
+    areaRectStateBase = (u8 *)gWorldMapMiniRuntimeState + x * 8;
     x = *(s16 *)(areaRectStateBase + 0x54) + *(s16 *)(areaRectStateBase + 0x58) / 2;
     y = *(s16 *)(areaRectStateBase + 0x56) + *(s16 *)(areaRectStateBase + 0x5a) / 2;
     UiTextPanel_AcquireGroup();
@@ -270,7 +270,7 @@ w5:
     UiTextPanel_Show(0, 0x80, 0x23de, 0);
     WorldMapMini_UpdateAreaText(0);
     cursorEffect = WorldMapMini_AllocateEffectSlot();
-    data_ov006_02136200->cursorEffect = cursorEffect;
+    gWorldMapMiniRuntimeState->cursorEffect = cursorEffect;
     *(s32 *)(cursorEffect + 0x40) = x;
     *(s32 *)(cursorEffect + 0x44) = y;
     *(s32 *)(cursorEffect + 0x38) = 0;

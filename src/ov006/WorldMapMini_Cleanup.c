@@ -21,7 +21,7 @@ typedef struct WorldMapMiniCleanupStateView {
     s32 characterRegionBackup, characterPrefixBackup, nextCharacterPrefixBackup;
 } WorldMapMiniCleanupStateView;
 
-extern WorldMapMiniCleanupStateView *data_ov006_02136200;
+extern WorldMapMiniCleanupStateView *gWorldMapMiniRuntimeState;
 extern u16 data_ov006_02136100;
 extern s32 gUiWindowSharedHelpLayoutResource;
 extern void Auction_RunScreenFade(WorldMapMiniTaskContext *, s32);
@@ -59,24 +59,24 @@ void WorldMapMini_Cleanup(WorldMapMiniTaskContext *task)
     i = 0;
     goto cond;
 body:
-    if (*(s32 *)(data_ov006_02136200->effectSlots[0] + i * 0x4c) != 0) {
-        Efx_RequestHandleRelease(*(s32 *)(data_ov006_02136200->effectSlots[0] + i * 0x4c + 4));
-        *(s32 *)(data_ov006_02136200->effectSlots[0] + i * 0x4c) = 0;
+    if (*(s32 *)(gWorldMapMiniRuntimeState->effectSlots[0] + i * 0x4c) != 0) {
+        Efx_RequestHandleRelease(*(s32 *)(gWorldMapMiniRuntimeState->effectSlots[0] + i * 0x4c + 4));
+        *(s32 *)(gWorldMapMiniRuntimeState->effectSlots[0] + i * 0x4c) = 0;
     }
     i++;
 cond:
     if (i < 4) goto body;
-    if (data_ov006_02136200->hoverTextId != -1) TextObject_DestroyById(data_ov006_02136200->hoverTextId);
-    UiObj_RequestDestroy(data_ov006_02136200->baseWindowId);
-    UiObj_RequestDestroy(data_ov006_02136200->areaMapWindowId);
-    UiObj_RequestDestroy(data_ov006_02136200->areaInfoWindowId);
-    windowId = data_ov006_02136200->baseWindowId;
+    if (gWorldMapMiniRuntimeState->hoverTextId != -1) TextObject_DestroyById(gWorldMapMiniRuntimeState->hoverTextId);
+    UiObj_RequestDestroy(gWorldMapMiniRuntimeState->baseWindowId);
+    UiObj_RequestDestroy(gWorldMapMiniRuntimeState->areaMapWindowId);
+    UiObj_RequestDestroy(gWorldMapMiniRuntimeState->areaInfoWindowId);
+    windowId = gWorldMapMiniRuntimeState->baseWindowId;
   w0:
     if (UiObj_TestRegistryAbsence(windowId) == 0) { task->yieldCallback(1); goto w0; }
-    windowId = data_ov006_02136200->areaMapWindowId;
+    windowId = gWorldMapMiniRuntimeState->areaMapWindowId;
   w1:
     if (UiObj_TestRegistryAbsence(windowId) == 0) { task->yieldCallback(1); goto w1; }
-    windowId = data_ov006_02136200->areaInfoWindowId;
+    windowId = gWorldMapMiniRuntimeState->areaInfoWindowId;
   w2:
     if (UiObj_TestRegistryAbsence(windowId) == 0) { task->yieldCallback(1); goto w2; }
     task->yieldCallback(2);
@@ -85,17 +85,17 @@ cond:
   w3:
     if (UiObj_TestRegistryAbsence(windowId) == 0) { task->yieldCallback(1); goto w3; }
     Task_SetPostCallback(task, 0);
-    Task_Kill(data_ov006_02136200->f0);
-    Task_Kill(data_ov006_02136200->f4);
-    Task_Kill(data_ov006_02136200->f8);
-    Task_Kill(data_ov006_02136200->projectionTaskId);
-    Task_Kill(data_ov006_02136200->f10);
-    Task_Kill(data_ov006_02136200->f14);
+    Task_Kill(gWorldMapMiniRuntimeState->f0);
+    Task_Kill(gWorldMapMiniRuntimeState->f4);
+    Task_Kill(gWorldMapMiniRuntimeState->f8);
+    Task_Kill(gWorldMapMiniRuntimeState->projectionTaskId);
+    Task_Kill(gWorldMapMiniRuntimeState->f10);
+    Task_Kill(gWorldMapMiniRuntimeState->f14);
     switch (data_ov006_02136100) {
     case 2:
         SubOam_ClearRange(0, -1);
         MenuGraphics_QueueSubOam();
-        MenuGraphics_ReleaseSprites(data_ov006_02136200->f530, 1);
+        MenuGraphics_ReleaseSprites(gWorldMapMiniRuntimeState->f530, 1);
         WorldMapMini_ReleaseSubPalettesAndCharacters(0);
         WorldMapMini_ReleaseSubBgTilemaps(0);
         WorldMapMini_ReleaseSubBg0Tilemap(0);
@@ -107,18 +107,18 @@ cond:
     Scene_ReleaseUiResources();
     UiResource_FreeLoadedData(gUiWindowSharedHelpLayoutResource);
     gUiWindowSharedHelpLayoutResource = 0;
-    UiResource_FreeLoadedData(data_ov006_02136200->systemLayoutId);
-    UiResource_FreeLoadedData(data_ov006_02136200->mapLayoutId);
+    UiResource_FreeLoadedData(gWorldMapMiniRuntimeState->systemLayoutId);
+    UiResource_FreeLoadedData(gWorldMapMiniRuntimeState->mapLayoutId);
     UiTexture_ReleaseAll();
     UiResource_ReleaseAllLoadRequests();
     func_020b1950();
     Auction_ReleaseSharedDataTables();
-    if (data_ov006_02136200->characterRegionBackup != 0) Mem_Free(data_ov006_02136200->characterRegionBackup);
-    if (data_ov006_02136200->characterPrefixBackup != 0) Mem_Free(data_ov006_02136200->characterPrefixBackup);
-    if (data_ov006_02136200->nextCharacterPrefixBackup != 0) Mem_Free(data_ov006_02136200->nextCharacterPrefixBackup);
-    Mem_Free(data_ov006_02136200->miniWorldDataAddress);
-    Mem_Free((s32)data_ov006_02136200);
-    data_ov006_02136200 = 0;
+    if (gWorldMapMiniRuntimeState->characterRegionBackup != 0) Mem_Free(gWorldMapMiniRuntimeState->characterRegionBackup);
+    if (gWorldMapMiniRuntimeState->characterPrefixBackup != 0) Mem_Free(gWorldMapMiniRuntimeState->characterPrefixBackup);
+    if (gWorldMapMiniRuntimeState->nextCharacterPrefixBackup != 0) Mem_Free(gWorldMapMiniRuntimeState->nextCharacterPrefixBackup);
+    Mem_Free(gWorldMapMiniRuntimeState->miniWorldDataAddress);
+    Mem_Free((s32)gWorldMapMiniRuntimeState);
+    gWorldMapMiniRuntimeState = 0;
     GraphicsHeap_Shutdown();
 }
 #pragma opt_strength_reduction reset

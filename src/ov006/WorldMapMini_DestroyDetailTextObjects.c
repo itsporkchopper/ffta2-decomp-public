@@ -6,7 +6,7 @@ typedef struct G {
     s32 f5bc;
 } G;
 
-extern G *data_ov006_02136200;
+extern G *gWorldMapMiniRuntimeState;
 extern void Obj_DestroyById(void *);
 
 #pragma opt_strength_reduction off
@@ -19,7 +19,7 @@ body:
     Obj_DestroyById(&g->f57c[i]);
     i++;
 cond:
-    g = data_ov006_02136200;
+    g = gWorldMapMiniRuntimeState;
     if (i < g->f5bc) goto body;
     g->f5bc = 0;
 }

@@ -36,7 +36,7 @@ typedef struct WorldMapMiniAreaMapObjectView {
     u8 pad[0x24];
 } WorldMapMiniAreaMapObjectView;
 
-extern WorldMapMiniAreaMapStateView *data_ov006_02136200;
+extern WorldMapMiniAreaMapStateView *gWorldMapMiniRuntimeState;
 extern u16 data_ov006_02136100;
 extern s8 data_021318a6;
 extern WorldMapMiniAreaGroupSourceView *Auction_GetSavedState(void);
@@ -66,7 +66,7 @@ s32 WorldMapMini_HandleAreaMapMessage(WorldMapMiniAreaMapObjectView *self, u32 *
         WorldMapMiniLayoutGeometryView *geometry;
         void *areaElementList;
         s32 n;
-        u32 mapLayoutId = data_ov006_02136200->f1c;
+        u32 mapLayoutId = gWorldMapMiniRuntimeState->f1c;
         if (self == 0) {
             geometry = 0;
         } else {
@@ -80,10 +80,10 @@ s32 WorldMapMini_HandleAreaMapMessage(WorldMapMiniAreaMapObjectView *self, u32 *
     b1:
         geometry = UiElement_GetFollowingElement(areaElementList, n);
         n++;
-        *(s16 *)((u8 *)data_ov006_02136200 + n * 8 + 0x54) = geometry->elementX;
-        *(s16 *)((u8 *)data_ov006_02136200 + n * 8 + 0x56) = geometry->elementY;
-        *(u16 *)((u8 *)data_ov006_02136200 + n * 8 + 0x58) = geometry->elementWidth;
-        *(u16 *)((u8 *)data_ov006_02136200 + n * 8 + 0x5a) = geometry->elementHeight;
+        *(s16 *)((u8 *)gWorldMapMiniRuntimeState + n * 8 + 0x54) = geometry->elementX;
+        *(s16 *)((u8 *)gWorldMapMiniRuntimeState + n * 8 + 0x56) = geometry->elementY;
+        *(u16 *)((u8 *)gWorldMapMiniRuntimeState + n * 8 + 0x58) = geometry->elementWidth;
+        *(u16 *)((u8 *)gWorldMapMiniRuntimeState + n * 8 + 0x5a) = geometry->elementHeight;
     c1:
         if (n < UiElement_GetAssociatedMatchCount(areaElementList)) goto b1;
         UiElement_SetVisibleWithChildren(UiElement_FindById((u8 *)self + 0x24, 0x14), 0);
@@ -115,14 +115,14 @@ s32 WorldMapMini_HandleAreaMapMessage(WorldMapMiniAreaMapObjectView *self, u32 *
             goto c3;
         b3:
             {
-                areaId = *(s8 *)((u8 *)worldData + data_ov006_02136200->areaGroupIndex * 5 + 0x74 + i);
+                areaId = *(s8 *)((u8 *)worldData + gWorldMapMiniRuntimeState->areaGroupIndex * 5 + 0x74 + i);
                 if (areaId != 0) {
                     u32 resourceSlot;
                     areaElement = (WorldMapMiniAreaElementView *)UiElement_GetFollowingElement(areaElementList, areaId - 1);
                     if (func_020e88e8(areaId) == 0x20) {
-                        if (data_021318a6 == areaId) resourceSlot = data_ov006_02136200->ruleSelectedResourceSlot; else resourceSlot = data_ov006_02136200->ruleResourceSlot;
+                        if (data_021318a6 == areaId) resourceSlot = gWorldMapMiniRuntimeState->ruleSelectedResourceSlot; else resourceSlot = gWorldMapMiniRuntimeState->ruleResourceSlot;
                     } else {
-                        if (data_021318a6 == areaId) resourceSlot = data_ov006_02136200->notRuleSelectedResourceSlot; else resourceSlot = data_ov006_02136200->notRuleResourceSlot;
+                        if (data_021318a6 == areaId) resourceSlot = gWorldMapMiniRuntimeState->notRuleSelectedResourceSlot; else resourceSlot = gWorldMapMiniRuntimeState->notRuleResourceSlot;
                     }
                     UiImage_SetPaletteBank(areaElement, resourceSlot);
                 }

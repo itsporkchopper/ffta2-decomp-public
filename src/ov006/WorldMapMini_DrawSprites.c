@@ -23,7 +23,7 @@ typedef struct G {
     S8 *f53c;
 } G;
 
-extern G *data_ov006_02136200;
+extern G *gWorldMapMiniRuntimeState;
 extern void SubOam_ClearRange(s32, s32);
 extern void MenuGraphics_DrawSubSprites(s32, S8 *, s32, s32, u32, u32, s32, u32);
 extern void MenuGraphics_QueueSubOam(void);
@@ -32,14 +32,14 @@ extern void MenuGraphics_QueueSubOam(void);
 void WorldMapMini_DrawSprites(void)
 {
     s32 i;
-    if (data_ov006_02136200->f444 == 0) {
+    if (gWorldMapMiniRuntimeState->f444 == 0) {
         return;
     }
     SubOam_ClearRange(0, -1);
     i = 0;
     goto cond;
 body: {
-        G *g = data_ov006_02136200;
+        G *g = gWorldMapMiniRuntimeState;
         E *e = &g->e[i];
         if (e->used != 0) {
             MenuGraphics_DrawSubSprites(-1, g->f53c + e->h6, e->h2, e->h4, e->b1, 0, -1, 0);

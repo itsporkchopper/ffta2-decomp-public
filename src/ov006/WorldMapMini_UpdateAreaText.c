@@ -24,7 +24,7 @@ typedef struct G {
     s32 f5d0, f5d4;
 } G;
 
-extern G *data_ov006_02136200;
+extern G *gWorldMapMiniRuntimeState;
 extern s8 data_021318a6;
 extern void Sound_PlayMenuEffect(s32);
 extern void TextObject_DestroyById(s32);
@@ -44,19 +44,19 @@ void WorldMapMini_UpdateAreaText(s32 a)
     s32 w;
     s32 r4;
     s32 base;
-    g = data_ov006_02136200;
+    g = gWorldMapMiniRuntimeState;
     if (g->f24c != g->f250) {
         g->f250 = g->f24c;
-        if (data_ov006_02136200->f24c != 0) {
-            if (a != 0 && data_ov006_02136200->f25c != 0) {
+        if (gWorldMapMiniRuntimeState->f24c != 0) {
+            if (a != 0 && gWorldMapMiniRuntimeState->f25c != 0) {
                 Sound_PlayMenuEffect(8);
             }
-            data_ov006_02136200->f25c = 1;
-            if (data_ov006_02136200->hfc != -1) {
-                TextObject_DestroyById(data_ov006_02136200->hfc);
+            gWorldMapMiniRuntimeState->f25c = 1;
+            if (gWorldMapMiniRuntimeState->hfc != -1) {
+                TextObject_DestroyById(gWorldMapMiniRuntimeState->hfc);
             }
-            Text_InitMessageInput((u16)(s16)(data_ov006_02136200->f24c + 0xfa0), &b);
-            g = data_ov006_02136200;
+            Text_InitMessageInput((u16)(s16)(gWorldMapMiniRuntimeState->f24c + 0xfa0), &b);
+            g = gWorldMapMiniRuntimeState;
             t = &g->tab[g->f24c];
             b.f154 = 1;
             w = Text_GetLineWidth(b.fc, b.f148);
@@ -75,11 +75,11 @@ void WorldMapMini_UpdateAreaText(s32 a)
             } else if (b.h2 > 0xb0) {
                 b.h2 = 0xb0;
             }
-            data_ov006_02136200->hfc = TextObject_CreateWithGlyphUpload(&b);
+            gWorldMapMiniRuntimeState->hfc = TextObject_CreateWithGlyphUpload(&b);
         } else {
-            if (data_ov006_02136200->hfc != -1) {
-                TextObject_DestroyById(data_ov006_02136200->hfc);
-                data_ov006_02136200->hfc = -1;
+            if (gWorldMapMiniRuntimeState->hfc != -1) {
+                TextObject_DestroyById(gWorldMapMiniRuntimeState->hfc);
+                gWorldMapMiniRuntimeState->hfc = -1;
             }
         }
     }
@@ -87,14 +87,14 @@ void WorldMapMini_UpdateAreaText(s32 a)
     r4 = func_020e88e8(data_021318a6);
     if (Auction_GetAssignmentGroupFlagMaskOne(Auction_GetAssignmentGroupIndex(data_021318a6)) != 0) r4 = 0x20;
     base = r4 + 0x2f0 + 0xd000;
-    g = data_ov006_02136200;
+    g = gWorldMapMiniRuntimeState;
     if (g->f248 == -1) {
         g->f5d4 = base;
-        data_ov006_02136200->f5d0 = 1;
-        data_ov006_02136200->f248 = 0;
+        gWorldMapMiniRuntimeState->f5d0 = 1;
+        gWorldMapMiniRuntimeState->f248 = 0;
     } else if (g->f254 != data_021318a6) {
         g->f5d4 = base;
-        data_ov006_02136200->f5d0 = 1;
+        gWorldMapMiniRuntimeState->f5d0 = 1;
     }
-    data_ov006_02136200->f254 = data_021318a6;
+    gWorldMapMiniRuntimeState->f254 = data_021318a6;
 }
