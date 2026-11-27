@@ -1,0 +1,2 @@
+func	func_02030158	Efx_ResetDrawControlCodeAndValueThunk	keep	The original ldr-ip/bx-ip tail thunk called by scene initialization forwards only to the code-and-two-word-value reset while retaining the +4 word and separate +0x350 interpolation pointer.
+func	func_02030164	Efx_ResetDrawControlCodeAndValue	keep	The original word stores clear only shared offsets 0, 8 and 12 used for the raw mesh/sprite draw code and two-word value without claiming a draw policy or resetting +4 or +0x350.
