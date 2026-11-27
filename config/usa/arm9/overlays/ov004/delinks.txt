@@ -292,7 +292,7 @@ src/ov004/Auction_DestroyListedUiObjects.c:
     complete
     .text       start:0x02138768 end:0x021387ac
 
-src/ov004/func_ov004_02133d98.c:
+src/ov004/Auction_ReplaceRecordOrItemTextObject.c:
     complete
     .text       start:0x02133d98 end:0x02133e24
 

@@ -44,7 +44,7 @@ src/ov011/PartyMenu_PollUnitGridReorder.c:
     complete
     .text       start:0x02133a44 end:0x02133aa8
 
-src/ov011/func_ov011_02133aa8.c:
+src/ov011/PartyMenu_HandleUnitSortAndReorderMessage.c:
     complete
     .text       start:0x02133aa8 end:0x02133d0c
 
@@ -580,7 +580,7 @@ src/ov011/PartyMenu_FindEntryAtTile.c:
     complete
     .text       start:0x0213e7b4 end:0x0213e7fc
 
-src/ov011/func_ov011_0213ff04.c:
+src/ov011/PartyMenu_TryShowUnitMessageWindow.c:
     complete
     .text       start:0x0213ff04 end:0x0213ff40
 
@@ -664,7 +664,7 @@ src/ov011/PartyMenu_UpdateUnitTypeRow.c:
     complete
     .text       start:0x0213c674 end:0x0213c79c
 
-src/ov011/func_ov011_02140174.c:
+src/ov011/PartyMenu_StepUnitMenuOverlay.c:
     complete
     .text       start:0x02140174 end:0x02140548
 
@@ -772,7 +772,7 @@ src/ov011/PartyMenu_RenumberUnitEntries.c:
     complete
     .text       start:0x02140d58 end:0x02140d90
 
-src/ov011/func_ov011_02143858.c:
+src/ov011/PartyMenu_StepSceneOverlay.c:
     complete
     .text       start:0x02143858 end:0x02143900
 
@@ -852,7 +852,7 @@ src/ov011/MenuSpritePalette_CopyBuffer.c:
     complete
     .text       start:0x02142c84 end:0x02142d54
 
-src/ov011/func_ov011_0213ff40.c:
+src/ov011/PartyMenu_StepItemMenuOverlay.c:
     complete
     .text       start:0x0213ff40 end:0x02140174
 

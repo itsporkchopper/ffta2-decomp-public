@@ -168,7 +168,7 @@ src/ov007/MenuWidget_DrawStringListRow.c:
     complete
     .text       start:0x0213a280 end:0x0213a310
 
-src/ov007/func_ov007_0213e530.c:
+src/ov007/MenuWidget_BuildPackedChoiceAvailabilityList.c:
     complete
     .text       start:0x0213e530 end:0x0213e584
 
@@ -200,7 +200,7 @@ src/ov007/func_ov007_0213357c.c:
     complete
     .text       start:0x0213357c end:0x021335e8
 
-src/ov007/func_ov007_021335e8.c:
+src/ov007/ClanPub_GetLeadSlotEvaluationComparisonByte.c:
     complete
     .text       start:0x021335e8 end:0x021335f8
 
@@ -224,7 +224,7 @@ src/ov007/func_ov007_02133624.c:
     complete
     .text       start:0x02133624 end:0x021336ac
 
-src/ov007/func_ov007_021336ac.c:
+src/ov007/ClanPub_GetMemberSlotEvaluationComparisonByte.c:
     complete
     .text       start:0x021336ac end:0x021336bc
 
@@ -480,7 +480,7 @@ src/ov007/ClanPub_GetAdjustedRosterCount.c:
     complete
     .text       start:0x02133f74 end:0x02133fdc
 
-src/ov007/func_ov007_02133fdc.c:
+src/ov007/ClanPub_AreEntryLeadSlotsPopulatedWithStateExclusions.c:
     complete
     .text       start:0x02133fdc end:0x02134040
 
@@ -676,7 +676,7 @@ src/ov007/ClanPub_SuspendMapCursor.c:
     complete
     .text       start:0x0213450c end:0x0213451c
 
-src/ov007/func_ov007_0213451c.c:
+src/ov007/ClanPub_FindEntryIndexWithoutLeadSlotWithStateExclusions.c:
     complete
     .text       start:0x0213451c end:0x02134580
 
@@ -804,7 +804,7 @@ src/ov007/MenuWidget_CreateMaskedIconList.c:
     complete
     .text       start:0x02140004 end:0x021400ac
 
-src/ov007/func_ov007_02140504.c:
+src/ov007/MenuWidget_CreateListHost.c:
     complete
     .text       start:0x02140504 end:0x02140594
 
