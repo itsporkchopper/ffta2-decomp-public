@@ -1,0 +1,39 @@
+func	func_0201dd60	Task_ReplaceFunctionAndRestart	keep	Replaces the task entry and resets execution state, rebuilding the saved context for stack-backed tasks and yielding when restarting the current task.
+func	func_0201e204	CallbackQueue_YieldToInitializingThread	keep	Yields to the exact gOsThreadInfo thread pointer captured by the callback-queue initializer.
+func	func_020228ac	EfxAux_UpdateSharedPlaybackCurves	keep	Updates both shared playback-node and buffer pairs with EfxAux_UpdatePlaybackCurves.
+func	func_02022db0	EfxAux_RemoveSharedPlaybackNodeByKey	keep	Removes and frees the first matching key and releases the shared playback buffers when the list becomes empty.
+func	func_02023fac	EfxPool_PollSoundArchiveLoads	keep	Walks pooled descriptors and polls eligible sound archives while retaining both name-selected exclusions.
+func	func_02024cac	EfxPool_RequestSharedMagicResource	keep	Requests the fixed magic resource and saves the shared handle used by the paired pool helpers.
+func	func_02024ccc	EfxPool_IsSharedHandleReady	keep	Tests the shared handle for the same ready status used by the pool and ready-handle predicates.
+func	func_02024cf0	EfxPool_CreateTileInstanceFromSharedHandle	keep	Builds the pooled request from the shared handle and supplied bytes that the downstream interpreter uses as tile coordinates.
+func	func_02024d5c	EfxPool_PollSharedHandleRelease	keep	Returns success for an absent handle or release-complete status and clears only the latter handle.
+func	func_02026454	Efx_InitializeSceneRuntime	keep	Initializes effect instances, pool, common/map/audio state and scene graphics controls then restores allocation mode.
+func	func_0203882c	EfxCommand_ExecuteScheduledEntry	keep	Dispatches scheduled kinds zero and one to node activation and kind two to the command interpreter.
+func	func_0203b910	ScriptBuiltin_DiscardArgument	keep	The original format has one integer conversion whose decoded result is unused before completion code two.
+func	func_0203b92c	ScriptBuiltin_DiscardTwoArguments	keep	The original format has two integer conversions whose results are unused, retaining the existing raw VM guard.
+func	func_0203bc5c	ScriptBuiltin_DiscardFiveArguments	keep	The original format has five integer conversions whose results are unused, retaining the existing raw VM guard.
+func	func_0203bcb0	ScriptBuiltin_DiscardFourArgumentsAndReturnZero	keep	Decodes four unused integer arguments then writes zero to the VM result and returns completion code two.
+func	func_0203c064	ScriptBuiltin_DiscardArgumentAndReturnZero	keep	Decodes one unused integer argument then writes zero to the VM result and returns completion code two.
+func	func_02040f58	EfxElement_UpdateOamSprites	keep	Updates common state then OAM sprite transforms and palette curves for the same kind drawn by EfxElement_DrawOamSprites.
+func	func_02043f70	Quaternion_InitializeLookAtInterpolation	keep	Copies target and position, builds the initial look-at quaternion and saves parameters consumed by the paired interpolation update.
+func	func_02048f1c	Unit_GetFlagSpriteResourceOverride	keep	Returns the first nonzero active-flag sprite resource override consumed by both sprite-resource resolution paths.
+func	func_0204a390	EfxElementResource_RelocateHBlankWaveCurves	keep	Relocates the base channels and three extra tables evaluated by the HBlank-wave updater.
+func	func_0204a3cc	Graphics_ConfigureDualScreenHBlankLayerSplit	keep	Configures the enable, parity and split fields consumed by the dual-screen HBlank layer-switch branch.
+func	func_0204a7b8	EfxElement_UpdateHBlankWave	keep	Runs common state processing then updates the phase, frequency and amplitude inputs used by Graphics_HandleHBlankEffects.
+func	func_0204bce8	Text_ReleaseInlineItemIconResources	keep	Releases the exact texture, palette and CPU buffers populated by Text_LoadInlineItemIcon and conditionally unloads its shared slot.
+func	func_0204c840	TextObject_CreateWithLinearGlyphUpload	keep	Creates the text object, builds the linear-buffer glyph upload, records its handle and ownership bit and returns the object ID.
+func	func_0204ebe0	Obj_DrawChoiceIndicators	keep	Draws selected and unselected quads beside choice text while applying choice-dependent text styling.
+func	func_0204fffc	Obj_DrawFramedWindow	keep	Draws the framed window and conditionally its choice indicators under the original mode and state gates.
+func	func_02050438	Obj_SetFramedWindowTextLines	keep	Creates and positions primary and secondary framed-window text lines and applies their stored text attribute.
+func	func_02053350	Obj_UpdateAllAndCollectBounds	keep	Updates managed objects by type, handles destruction and collects at most three scaled bounds.
+func	func_020538bc	Obj_ClearFramedWindowTextById	keep	Requires framed-window type one before destroying and invalidating both text-line ID arrays.
+func	func_020539bc	Obj_SetTextVisibilityById	keep	Looks up the object and dispatches the supplied visibility value to the type-specific setters of the glyph draw flag.
+func	func_020539dc	Obj_SetTextSuppressedById	fix	Nonzero input hides text and clears its draw-enable bit while zero shows text and sets it, with framed-window flags preserved.
+func	func_02054ea4	Obj_CreateAutoSizedTextWindow	keep	Measures encoded line widths, creates a framed window from the maximum width and line count and installs the supplied text lines.
+func	func_02055550	Obj_GetListFrameTextureRects	keep	Selects the list-window frame texture and fills nine rectangle pointers, retaining the repeated pieces in mode two.
+func	func_02057564	Wireless_TryBuildSendPacket	keep	Invokes Wireless_BuildSendPacket only while the shared gate byte is nonzero.
+func	func_02058e9c	UnitActorManager_UpdateProjectionCopies	keep	Copies actor transform and render fields into five projection records, applies their fixed offsets and synchronizes animation palette addresses.
+func	func_02061ec0	Unit_ClearBattleRelations	keep	Clears paired unit relation fields and flags and removes matching references from other eligible battle units.
+func	func_02063e38	UnitActor_GetUnitFlagRenderMode	keep	Returns the first active-flag render selector which UnitActor_ApplyUnitStateRenderFlags maps into actor rendering bits.
+func	func_0206a3ac	ScriptBuiltin_HideNumberPair	keep	Calls UiWindow_HideNumberPair and returns builtin dispatch code two.
+func	func_0206b64c	ScriptBuiltin_CountUnitsForCurrentFilter	keep	Counts the current configured unit collection using raw mode three or seven with a null output list and stores the count in the VM result.

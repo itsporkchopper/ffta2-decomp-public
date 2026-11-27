@@ -1,0 +1,42 @@
+func	func_0207c194	BattleVisual_RequestActionItemEffectResources	keep	Walks action records, requests missing item-effect resources and increments the tracked resource count only for successful requests.
+func	func_0207c410	BattleVisual_RequestItemEffectHandleReleases	keep	Requests handle release for every tracked item-effect resource before invoking the existing final helper.
+func	func_0207d508	BattleVisual_QueueUnitFlagIndicators	keep	Scans the flag bit array and queues indicators at the first or second unit according to the two existing special flag IDs.
+func	func_02082ebc	EfxPool_StartSequenceWithUnitPropertyByte	keep	Passes the byte-narrowed unit property 2 to EfxPool_StartSequenceWithInitialByte.
+func	func_020838e4	Scene_InitializeUiResources	keep	Initializes text/object lists and font palette selection, then loads scene/submode-specific message groups and UI services.
+func	func_02083d20	Scene_ReleaseUiResources	keep	Releases the font allocation and object/text lists and unloads the groups selected by the existing scene/submode guards.
+func	func_02084398	Text_SelectFontPaletteForScene	keep	Selects one of the three primary font palette modes according to the scene and current submode.
+func	func_02084560	Text_ReleaseFontPaletteAllocation	keep	Frees the tracked heap-nine font palette allocation when its handle differs from the minus-one sentinel.
+func	func_020845a0	Text_QueueFontPaletteEntryUpload	keep	Queues an eight-byte font palette entry using the indexed byte offset and the working palette buffer.
+func	func_02084738	Text_SelectAndUploadPrimaryFontPalette	keep	Copies the selected primary palette into working storage and invokes Text_UploadFontPalettes.
+func	func_0208668c	Graphics_InitializeFadeState	keep	Clears the shared fade/palette-transform state and sets the tracked allocation handle to minus one.
+func	func_020866b4	Graphics_UpdateFadesAndPaletteTransforms	keep	Advances both fade values, stages changed brightness and interpolates and queues the tracked palette transformations.
+func	func_02086da0	Graphics_FlushPendingScreenBrightness	keep	Applies each pending screen brightness through Graphics_SetScreenBlendBrightness and clears its pending flag.
+func	func_02087eb8	Graphics_DrawFadeOverlay	keep	Draws a full-screen black or white quad with alpha derived from the current fade value under the overlay-enable guard.
+func	func_02087fbc	Graphics_ConfigureMainScreenFade	keep	Builds the main-screen fade request with the supplied mode, percentage and step parameter and enables its overlay flag.
+func	func_020887f8	Scene_EnsureSharedWindowTextures	keep	Loads the paired shared window textures and ensures help allocation only when the submode and initialization guards allow it.
+func	func_02088864	Scene_ReleaseSharedWindowTextures	keep	Clears shared window image bindings and releases the paired textures, pixel pool and help allocation under the existing guards.
+func	func_02088a54	EventScript_RequestSelectedMapAndEfxLoad	keep	Requests the selected map and conditionally recreates event state and starts the map-effect load in EventScript_ProcessSceneTransition.
+func	func_02088b00	EventScript_InitializeLoadedMapAndEfx	keep	Creates the selected map-effect instance and sequence when present, resets visual state and initializes the map cursor after loading.
+func	func_02089214	Scene_PauseRuntimeTaskSubset	keep	Pauses the explicit stored runtime-task subset selected by raw mode zero or one.
+func	func_02089308	Scene_ResumeRuntimeTaskSubset	keep	Resumes the stored task set for mode three or the first stored task for mode two.
+func	func_020893c0	MapCursor_StopUpdateAndDrawTasks	keep	Kills and clears exactly the two task slots populated by MapCursor_EnsureUpdateAndDrawTasks.
+func	func_020898e8	SaveMenu_WriteSlotTwoSave	keep	Builds and writes the main and secondary save blocks for raw slot 2 and updates its directory metadata with the existing error exits.
+func	func_02089bcc	SaveMenu_RunSceneSaveSequence	keep	Runs save confirmation and processing with audio drain, then reloads event-scene resources or restores the previous stream.
+func	func_02099e50	EventScript_EnsureChoiceFaceTexture	keep	Caches UiTexture_RequestFaceById output for the shared choice-window face and conditionally sets its descriptor flag.
+func	func_02099ec0	EventScript_DrawChoiceFaceTexture	keep	Draws the cached choice-window face through UiTexture_DrawPairedRectList when present.
+func	func_0209d72c	EventScript_OpLoadCommonSceneResources	keep	Invokes the guarded common-bank/system-table loader and returns the existing submode-dependent event opcode status.
+func	func_0209d780	EventScript_OpBeginEntryDataPairLoads	keep	Resolves the command resource key, begins mode-seven entry-data pair loads and installs their polling continuation.
+func	func_0209ec2c	EventScript_OpLoadSubTilemaps	keep	Starts the task that loads sub tilemaps and installs MenuGraphics_IsSubTilemapLoadComplete as the event continuation.
+func	func_020a4890	UiResource_FinishFaceArchiveIndexLoad	keep	Replaces the face archive-index FileEntry with its loaded payload pointer and closes the original entry.
+func	func_020a6c08	MenuGraphics_RebuildUnitStatusIconSelection	keep	Clears the icon-selection count for a missing unit or delegates status-icon rebuilding with the current-unit mode.
+func	func_020a929c	MenuGraphics_PollSubResourcePositionLoad	keep	Polls the pending FileEntry, copies its fourth section to shared sub-resource position storage and clears the load.
+func	func_020a968c	MenuGraphics_ReleaseSharedSubResources	keep	Releases the shared sub-background/object resources and extra tiles/buffer, then clears position loading.
+func	func_020a9804	MenuGraphics_PrepareSubDisplayForMenu	keep	Optionally waits for the sub-screen fade, resets menu display/layout state and allocates the initial menu resource storage.
+func	func_020ab944	MenuTransition_BackupMenuAndReleaseGraphics	keep	Releases shared menu graphics, copies the menu state to backup memory and frees its resource-heap allocation.
+func	func_020ab9d0	MenuTransition_StartUnitView	keep	Backs up and releases the menu graphics before invoking ItemInfo_StartUnitViewTask.
+func	func_020aba4c	MenuTransition_StartItemView	keep	Backs up and releases the menu graphics before invoking ItemInfo_StartItemViewTask.
+func	func_020ad5d4	MenuGraphics_RecenterUnitOrderStrip	keep	Rebuilds a nine-unit cached-order slice around the requested unit and refreshes its strip positions and status-icon selections.
+func	func_020be8b4	BattleMenu_BuildAlternateUnitAbilityChoices	keep	Temporarily uses the alternate unit to build mode-two filtered loadout abilities, copies its resource values and restores the original unit.
+func	func_020bf788	BattleMenu_UpdateSelectedChoiceText	keep	Resolves the selected choice and updates the corresponding ability or fixed-message text and numeric argument where required.
+func	func_020c1410	ScriptBuiltin_BuildFilteredSortedBattleUnits	keep	Reads two script arguments, builds filtered sorted battle units for the active AI context and stores the result in the VM.
+func	func_020c3f30	Battle_BuildFilteredAiAbilityList	keep	Rebuilds the AI working ability list, removes entries failing the existing raw-mode and record-bit filters and stores its count.

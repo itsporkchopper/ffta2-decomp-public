@@ -1,0 +1,39 @@
+func	func_020d1e5c	BattleEffect_UpdateActorColorAndTransforms	keep	Updates common element state and conditionally applies actor palette, color and transform updates, returning the common result.
+func	func_020d4934	Scene3D_UpdateBackgroundScaleOscillation	keep	Advances two wrapping sine phases whose interpolated factors multiply the background quad scales in the renderer.
+func	func_020d5d08	Scene3D_UpdateWeatherAndBackdropState	keep	Queues and polls the weather and backdrop resources and updates flagged background animation records in the active state.
+func	func_020d6478	EfxElement_InitializeSceneColorAndTransforms	keep	Initializes common state, saves layer colors, applies scene transforms and conditionally captures the eligible actor targets.
+func	func_020d66b8	EfxElement_UpdateSceneColorAndTransforms	keep	Updates common state and conditionally applies the scene color and transform curves while preserving the common return value.
+func	func_020d66dc	EfxElement_ApplySceneColorAndTransforms	keep	Evaluates color and transform curves and applies flag-selected map, toon, view, actor and cursor changes.
+func	func_020d7a54	BattleScriptNative_LoadUnitActorAnimationBindings	keep	Decodes three operands and forwards them to the unit animation-binding loader, preserving its u16 narrowing.
+func	func_020d8570	BattleScriptNative_StartCounterTask	keep	Under the VM-state guard, resets the shared counter and creates the task whose complete body increments it.
+func	func_020d9dc8	BattleScriptNative_StartMappedEfxWithUnitInitialData	fix	Decodes units and a selector, extracts their property-two bytes and starts the mapped sequence with one byte of initial data.
+func	func_020da014	BattleScriptNative_GetUnitMovementSurfaceHeight	keep	Writes the movement-surface height for decoded coordinates and the unit movement property to the VM result.
+func	func_020da8a0	Setup_InitializeRuntimeDefaults	keep	Initializes RNG, metadata text, assigned bidder records, saved default flags and item defaults through the setup chain.
+func	func_020da8c4	Setup_StartInitialEventScript	keep	Creates the initial event queue task, queues scene-entry mode one, loads selected resources and requests execution.
+func	func_020e06e4	UiWindow_ReplaceAlternatingTextRequest	keep	Advances the previous request, alternates shared slots, configures and replaces the text descriptor and opens the selected request.
+func	func_020e1058	HelpWindow_DestroyObjectAndTask	keep	Destroys the help object, kills and clears its task, clears the request bytes and restores the initial state flag.
+func	func_020e1940	HelpWindow_ReleaseResourceAllocation	keep	Frees the help allocation through the scene-selected heap, invalidates its handle and resets its resource binding.
+func	func_020e1a00	UiSequence_StepPositionAndOpacity	keep	Advances the sequence counter and applies flagged eased positions and opacity matching the named fade helpers.
+func	func_020e3048	UiWindow_ShowRequestTree	keep	Marks or starts the deferred request, clears its hidden bit and shows its object tree.
+func	func_020e6694	UnitActor_ResetStatusIconState	keep	Clears the shared status-icon entries and timing state and sets the rebuild flag.
+func	func_020e66c4	UnitActor_UpdateStatusIconState	keep	Updates shared status-icon opacity and entry timers and rebuilds occupied selections when requested outside dual-screen mode.
+func	func_020e7010	UnitActor_RemoveStatusIconEntryByUnit	keep	After the unit flag guard, finds its occupied status-icon entry and clears that complete record.
+func	func_020e7fe4	EfxElement_UpdateBg3	keep	Updates common element state and conditionally evaluates the BG3 transforms, blending, palette modulation and activation slots.
+func	func_020ec9f8	BattleVisual_GetArrowDirectionFromVector	keep	Rounds the vector atan2 angle and maps it through the arrow-direction table used by the arrow-loading wrappers.
+func	func_020ed700	BattleVisual_BuildArrowCurveBetweenUnits	keep	Reads both unit tiles and forwards them to the curve workspace builder used by the unit-arrow task.
+func	func_020ee310	BattleVisual_AcquireDisplayResource	keep	Increments a matching display resource reference or allocates its resource copy and prepends the new keyed record.
+func	func_020ee6c8	BattleVisual_CalculateDisplayOverlapOffset	keep	Unions matching active-display rectangles and produces a negative vertical offset only when the supplied point is inside.
+func	func_020ee7b8	BattleVisual_CreateDisplayInstance	keep	Allocates a display record and resource-pair animation workspace, initializes its timing and prepends it to the active list.
+func	func_020ef364	BattleVisual_DrawActiveDisplays	keep	Traverses active displays, installs their screen-position translation in the matrix and draws each animation.
+func	func_020f00d4	Unit_GetRandomItemFromStockRecord	keep	Uses the low two RNG bits to select one of four item IDs from the stock record used by the unit item-list path.
+func	func_020f1cc8	Inventory_BuildAvailableItemList	keep	Builds a capacity-bounded item list from records with quantity exceeding reservations and passing selector and item predicates.
+func	func_020f8c7c	DualScreen3D_LoadEfxAudioArchive	fix	Unloads common sound banks and loads the audio archive selected by the current dual-screen effect identifier.
+func	func_020f8d00	DualScreen3D_StepTimedSequenceCallback	keep	Invokes the registered sequence callback every fifteen counter steps and returns completion after its final entry.
+func	func_020fa8f4	BattleMapObject_CreateForTileData	keep	Allocates and clears a map-object entry, stores its tile-data key, initializes it and prepends it to the object list.
+func	func_020fbe20	BattleMapObject_SelectTileItemAndRequestInventoryIncrement	keep	Finds the map object at the supplied tile and forwards it to the item-selection and inventory-increment request helper.
+func	func_020fd044	UiWindow_CreateSegmentedTextRequest	keep	Creates the request handler that builds layout elements, loads optional resources and installs the segmented-text variant.
+func	func_020fd318	UiWindow_AdvanceSegmentedTextPage	keep	Advances the page index, updates segmented text and timing and performs the optional final-page audio and state changes.
+func	func_020fd7cc	UiWindow_CreateSegmentedTextSequenceHost	keep	Creates the host handler that loads resources, advances segmented-text pages and destroys the completed request.
+func	func_02108430	ItemMenu_CreateItemListMessageHost	keep	Creates the item-list host handler whose open and close messages show and hide the dedicated item-list text panel.
+func	func_0210a5f8	ItemMenu_ReadEquipmentListResult	keep	Returns equipment-list state and optionally copies the selected item and saved value with the original owned-count flag update.
+func	func_0210a768	ItemMenu_CountEquipmentCandidates	keep	Builds seven item categories and counts successful equipment-candidate tests while storing the selected unit and equipment slot.
