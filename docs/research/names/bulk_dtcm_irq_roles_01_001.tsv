@@ -1,0 +1,2 @@
+data	data_027e0000	gOsIrqHandlerTable	keep	Required data(word[22]) metadata gives the full 88-byte IRQ handler table used by indexed dispatch and OS_SetIrqFunction while preserving DTCM-base arithmetic and all twenty-two original word relocations.
+data	data_027e0021	gCrtArm9DtcmMpuRegionConfigValueAlias	keep	Required data(byte[0]) metadata retains this zero-byte alias at value 0x027e0021 for the CP15 MPU region literal without owning storage or splitting the overlapping IRQ pointer word.

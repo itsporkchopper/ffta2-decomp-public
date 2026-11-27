@@ -1,0 +1,5 @@
+func	func_0206a308	ScriptBuiltin_SetResultZeroOpcode143	keep	The original 0x143 dispatch slot calls the zero-return backend, stores r0 at VM+0x208 and returns runner status two.
+func	func_0206a320	ScriptBuiltin_SetResultOneOpcode144	keep	The original 0x144 dispatch slot calls the one-return backend, stores r0 at VM+0x208 and returns runner status two.
+func	func_02093c1c	EventScript_GetSecondaryResourceSection	keep	The getter returns the resource-header second-section pointer or minus-one sentinel from gEventResources+0x18 without claiming a format for the ignored message-reader argument.
+func	func_02096e84	ScriptBuiltin_ReturnZeroForOpcode143	keep	The complete original returns r0 zero to the 0x143 result-store wrapper and provides no broader predicate contract.
+func	func_02096e8c	ScriptBuiltin_ReturnOneForOpcode144	keep	The complete original returns r0 one to the 0x144 result-store wrapper and provides no broader predicate contract.

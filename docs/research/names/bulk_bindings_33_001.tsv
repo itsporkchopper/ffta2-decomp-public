@@ -1,0 +1,40 @@
+param	Battle_QueueAiAbilityAction|param:Battle_QueueAiAbilityAction|o	aiContext	keep	The AI-script wrapper passes the shared context whose unit handle, source coordinates and remaining cost budget this routine uses.
+param	Battle_QueueAiAbilityAction|param:Battle_QueueAiAbilityAction|id	abilityId	keep	The wrapper narrows this argument to u16 and the body uses it for listed-value lookup, cost, targeting and the queued ability halfword.
+param	Battle_QueueAiAbilityAction|param:Battle_QueueAiAbilityAction|x	targetTileX	keep	This argument supplies selected target X to the tile builder and is narrowed into the queued target byte.
+param	Battle_QueueAiAbilityAction|param:Battle_QueueAiAbilityAction|y	targetTileY	keep	This argument supplies selected target Y to the tile builder and is narrowed into the queued target byte.
+local	Battle_QueueAiAbilityAction|local:Battle_QueueAiAbilityAction:line32|lo	listedAbilityValue	keep	The listed-ability lookup returns this value from its matching record and the original stores its low halfword at command+0x14.
+local	Battle_QueueAiAbilityAction|local:Battle_QueueAiAbilityAction:line32|v	abilityCost	keep	This signed Unit_CalculateAbilityCost result is subtracted from the context budget when nonzero.
+local	Battle_QueueAiAbilityAction|local:Battle_QueueAiAbilityAction:line33|t	queuedCommand	keep	The free-command lookup supplies this record marked occupied, appended and populated without a new null check.
+local	Battle_QueueAiAbilityAction|local:Battle_QueueAiAbilityAction:line34|p	targetTileCandidates	keep	This scratch pointer receives mode-zero target XY pairs that are shuffled before their first pair replaces the command target.
+local	Battle_QueueAiAbilityAction|local:Battle_QueueAiAbilityAction:line38|s	remainingBudgetAfterCost	keep	The original performs signed budget-minus-cost subtraction, clamps a negative result to zero and stores the low halfword.
+local	Battle_QueueAiAbilityAction|local:Battle_QueueAiAbilityAction:line53|w	sourceTileY	keep	This u32 local is loaded from the source-Y byte and forwarded both directly and sign-extended from s8 to the tile builder.
+local	Battle_QueueAiAbilityAction|local:Battle_QueueAiAbilityAction:line54|hx	sourceTileX	keep	This u32 local is loaded from the source-X byte and forwarded both directly and sign-extended from s8 to the tile builder.
+local	Battle_QueueAiAbilityAction|local:Battle_QueueAiAbilityAction:line55|rr	targetTileCount	keep	The mode-zero tile-list count gates shuffling and selecting its first target pair.
+local	Battle_QueueAiAbilityAction|local:Battle_QueueAiAbilityAction:line74|cnt	affectedTileCount	keep	The mode-one tile-list count bounds the affected-tile scan.
+local	Battle_QueueAiAbilityAction|local:Battle_QueueAiAbilityAction:line75|sx	savedTileX	keep	This word saves battle-slot property 0x2e masked to one byte before restoring slot X after queued movement substitutions.
+local	Battle_QueueAiAbilityAction|local:Battle_QueueAiAbilityAction:line76|sy	savedTileY	keep	This word saves battle-slot property 0x2f masked to one byte before restoring slot Y after queued movement substitutions.
+local	Battle_QueueAiAbilityAction|local:Battle_QueueAiAbilityAction:line77|pp	affectedTiles	keep	This scratch pointer holds mode-one affected XY pairs read at two-byte strides for Unit_FindAtTile.
+local	Battle_QueueAiAbilityAction|local:Battle_QueueAiAbilityAction:line78|i	affectedTileIndex	keep	This signed loop index selects successive affected XY pairs and stops at the returned count or a failed flag check.
+local	Battle_QueueAiAbilityAction|local:Battle_QueueAiAbilityAction:line79|fl	candidateFlagCheckPassed	keep	This true-initialized sentinel becomes false on a matching-ability candidate missing mask 0x4 and otherwise permits kind two.
+local	Battle_QueueAiAbilityAction|local:Battle_QueueAiAbilityAction:line80|k	candidateIndex	keep	This signed candidate index is checked for nonnegativity before candidate retrieval and advances through matching-unit candidates.
+local	Battle_QueueAiAbilityAction|local:Battle_QueueAiAbilityAction:line81|q	battleSlot	keep	Unit_GetProperty with selector one returns this slot pointer whose coordinate bytes eight and nine are temporarily substituted and restored.
+local	Battle_QueueAiAbilityAction|local:Battle_QueueAiAbilityAction:line82|nb	targetUnit	keep	Unit_FindAtTile supplies this unit handle used to search candidates for the current affected tile.
+local	Battle_QueueAiAbilityAction|local:Battle_QueueAiAbilityAction:line83|r	weaponId	keep	Unit_GetNthWeapon with index zero supplies this weapon argument to the mode-one tile builder.
+local	Battle_QueueAiAbilityAction|local:Battle_QueueAiAbilityAction:line84|n	queuedCommandCursor	keep	This cursor follows command links and applies coordinates only from records with selection result 0x40000000.
+local	Battle_QueueAiAbilityAction|local:Battle_QueueAiAbilityAction:line85|e	actionCandidate	keep	The indexed candidate lookup supplies this record whose ability halfword and raw flag mask 0x4 are tested.
+field	Battle_QueueAiAbilityAction|field:T.f10|f10	selectionResult	keep	The command word at offset 0x10 is set to 0x80000000 and is switched on and returned by Battle_SelectUnitCommand.
+field	Battle_QueueAiAbilityAction|field:T.h14|h14	listedAbilityValue	keep	The command halfword at offset 0x14 receives the generic listed value that Battle_SelectUnitCommand copies into its selection record.
+field	Battle_QueueAiAbilityAction|field:T.h16|h16	abilityId	keep	The command halfword at offset 0x16 receives the requested ability ID and selects the ability record and selected ability.
+field	Battle_QueueAiAbilityAction|field:T.b18|b18	targetTileX	keep	The command byte at offset 0x18 receives the requested X or the first shuffled placement X with existing narrowing.
+field	Battle_QueueAiAbilityAction|field:T.b19|b19	targetTileY	keep	The command byte at offset 0x19 receives the requested Y or the first shuffled placement Y with existing narrowing.
+field	Battle_QueueAiAbilityAction|field:T.f1c|f1c	selectionArgument	keep	This full argument word is cleared before a random stock-item result may replace its low halfword and the selection consumer copies the full word.
+field	Battle_QueueAiAbilityAction|field:T.b20|b20	selectionKind	keep	This byte starts from ability-record kind and retains the existing overrides to literal nine or two before selection consumption.
+field	Battle_QueueAiAbilityAction|field:E.f20|f20	candidateFlags	keep	This complete candidate word is tested with mask 0x4 without naming the unresolved policy of that bit.
+field	Battle_QueueAiAbilityAction|field:E.h24|h24	abilityId	keep	This candidate halfword is compared with the requested ability while scanning candidates for affected units.
+field	Battle_QueueAiAbilityAction|field:O.u|u	actingUnit	keep	This context word supplies the acting unit handle to cost, weapon, stock-item and battle-slot operations.
+field	Battle_QueueAiAbilityAction|field:O.b4|b4	sourceTileX	keep	This context byte supplies source X to the mode-zero tile builder in unsigned and sign-extended forms.
+field	Battle_QueueAiAbilityAction|field:O.b5|b5	sourceTileY	keep	This context byte supplies source Y to the mode-zero tile builder in unsigned and sign-extended forms.
+field	Battle_QueueAiAbilityAction|field:O.h7c|h7c	remainingCostBudget	keep	AI initialization seeds this halfword from property 0x1f and ability filtering and signed clamped cost subtraction consume it.
+field	Battle_QueueAiAbilityAction|field:LN.f10|f10	selectionResult	keep	This complete queued-command word is compared with literal 0x40000000 before using the movement coordinates.
+field	Battle_QueueAiAbilityAction|field:LN.b18|b18	targetTileX	keep	This byte from queued movement commands temporarily replaces the acting slot X coordinate.
+field	Battle_QueueAiAbilityAction|field:LN.b19|b19	targetTileY	keep	This byte from queued movement commands temporarily replaces the acting slot Y coordinate.
