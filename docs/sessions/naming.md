@@ -24,11 +24,11 @@ Run one tools/selftest.sh and check its exit before committing tools.
 Commit tools and docs separately from src. Run one tools/land.sh gate
 without pushing. Keep the verdict rows as the durable evidence.
 
-The first 117 landings covered 5280 verified aliases.
-Batch 118 adds 1 global data name and 130 scoped bindings.
-The tree has 9962/10274 global names and 23307 scoped bindings.
+The first 118 landings covered 5281 verified aliases.
+Batch 119 adds 1 global function name and 142 scoped bindings.
+The tree has 9963/10274 global names and 23449 scoped bindings.
 Verdict tables are under docs/research/names/. Use rebind.py for scoped maps.
 
-Auction callback research is in bulk_ov004_auction_caller_roles_141/.
-The bidder-list count verdict is in bulk_main_auction_bidder_list_count_140/.
+Unit-template and footprint scopes are in bulk_bindings_377/ through 379/.
+Recheck the two-byte Auction data owner after its last caller lands.
 Run names.py stale before reusing packs.
