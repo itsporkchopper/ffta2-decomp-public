@@ -24,11 +24,11 @@ Run one tools/selftest.sh and check its exit before committing tools.
 Commit tools and docs separately from src. Run one tools/land.sh gate
 without pushing. Keep the verdict rows as the durable evidence.
 
-The first seventy landings covered 5147 verified aliases.
-The seventy-first adds 3 AI argument formats and 123 scoped bindings.
-The tree has 9831/10213 global names and 16110 scoped bindings.
+The first seventy-one landings covered 5150 verified aliases.
+The seventy-second adds the queued self-effect predicate and 144 scoped bindings.
+The tree has 9832/10213 global names and 16254 scoped bindings.
 Verdict tables are under docs/research/names/. Use rebind.py for scoped maps.
 
-Merged-tile, actor movement and self-ability scopes are in bulk_bindings_124/ through bulk_bindings_126/.
-Queued-state predicates are in bulk_queued_state_result_predicates_01/.
+Ground effects, options and timed-entry scopes are in bulk_bindings_127/ through bulk_bindings_129/.
+Exact save-menu storage proposals use bulk_save_menu_storage_bounds_01/.
 Run names.py stale before reusing packs.

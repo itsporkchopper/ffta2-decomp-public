@@ -1,0 +1,52 @@
+field	Battle_ResolveSelfAbilityEffects|field:X.f1c|f1c	abilityId	keep	The action result contains the copied ability word here and the original narrows it into both calculation ability halfwords.
+field	Battle_ResolveSelfAbilityEffects|field:X.h2c|h2c	actionResultFlags	keep	The original halfword update sets action-result bit three while preserving the other existing bits.
+field	Battle_ResolveSelfAbilityEffects|field:X.f34|f34	facingDirection	keep	The action resolver writes direction here and the original copies its low nibble into the unit-result facing field.
+field	Battle_ResolveSelfAbilityEffects|field:X.f38|f38	actingUnit	keep	This action-result word supplies the acting unit to both calculation unit slots and the emitted result records.
+field	Battle_ResolveSelfAbilityEffects|field:R.f10|f10	unit	keep	This state-change word receives the acting unit and the queued consumer uses it for unit queries and result construction.
+field	Battle_ResolveSelfAbilityEffects|field:R.h14|h14	stateChangeKind	keep	This halfword retains raw state-change kinds two one and zero with the original fade-first selection order.
+field	Battle_ResolveSelfAbilityEffects|field:L.a|a	battleContext	keep	The original stores the caller battle context in this input word for the calculation receiver.
+field	Battle_ResolveSelfAbilityEffects|field:L.b|b	sourceUnit	keep	This input word supplies the acting unit as the source of the self-effect calculation.
+field	Battle_ResolveSelfAbilityEffects|field:L.c|c	targetUnit	keep	This input word supplies the same acting unit in the calculation target slot.
+field	Battle_ResolveSelfAbilityEffects|field:L.h0|h0	abilityId	keep	This halfword supplies the narrowed ability ID used to fetch the ability record.
+field	Battle_ResolveSelfAbilityEffects|field:L.h1|h1	reactionCheckAbilityId	keep	This halfword supplies the ability ID slot used by reaction checks without changing self-pass bypasses.
+field	Battle_ResolveSelfAbilityEffects|field:L.b0|b0	sourceTileX	keep	This byte supplies source tile X to the calculation receiver.
+field	Battle_ResolveSelfAbilityEffects|field:L.b1|b1	sourceTileY	keep	This byte supplies source tile Y to the calculation receiver.
+field	Battle_ResolveSelfAbilityEffects|field:L.b2|b2	targetTileX	keep	This byte supplies target tile X with its unchanged bits interpreted through the receiver signed-byte view.
+field	Battle_ResolveSelfAbilityEffects|field:L.b3|b3	targetTileY	keep	This byte supplies target tile Y with its unchanged bits interpreted through the receiver signed-byte view.
+field	Battle_ResolveSelfAbilityEffects|field:L.k|k	effectValueScaleFx12	keep	The receiver multiplies effect values by this Fx12 word which this routine initializes to 0x1000.
+field	Battle_ResolveSelfAbilityEffects|field:L.f0|f0	previewMode	keep	The receiver reads this low flag bit as preview mode and the original retains only the argument low bit.
+field	Battle_ResolveSelfAbilityEffects|field:L.f2|f2	selfEffectPass	keep	The calculation receiver uses this bit to select self-effect eligibility entries and exclude ordinary entries.
+field	Battle_ResolveSelfAbilityEffects|field:O.f10|f10	unit	keep	This unit-result word receives the acting unit passed as the presented unit to the presentation builder.
+field	Battle_ResolveSelfAbilityEffects|field:O.h18|h18	stateAnimationId	keep	This halfword is the shared state-animation field and this routine retains its original 0xfffe sentinel.
+field	Battle_ResolveSelfAbilityEffects|field:O.b1a|b1a	presentationCount	keep	This low nibble is set to one after the single self-effect presentation is constructed.
+field	Battle_ResolveSelfAbilityEffects|field:O.b1b_lo|b1b_lo	facingDirection	keep	This low nibble receives the action-result facing direction while preserving adjacent packed bits.
+type	Battle_ResolveSelfAbilityEffects|type|X	SelfEffectActionResultPrefix	keep	This 0x3c-byte action-result prefix exposes ability direction and acting unit while retaining the unclassified earlier bytes.
+type	Battle_ResolveSelfAbilityEffects|type|R	SelfEffectStateChangeRecordPrefix	keep	This 0x18-byte state-change prefix retains opaque leading bytes and the original packed flags.
+type	Battle_ResolveSelfAbilityEffects|type|L	SelfAbilityEffectCalculationInput	keep	This complete 0x1c-byte input matches the calculation layout and supplies the acting unit in both unit slots.
+type	Battle_ResolveSelfAbilityEffects|type|O	SelfEffectUnitResultPrefix	keep	This 0x1c-byte unit-result prefix retains its layout while the presentation still resides at offset 0x60 in the larger allocated node.
+param	Battle_ResolveSelfAbilityEffects|param:Battle_ResolveSelfAbilityEffects|self_	effectResultBuffer	keep	The caller supplies effect-result storage used as calculation output and subsequent record-query input.
+param	Battle_ResolveSelfAbilityEffects|param:Battle_ResolveSelfAbilityEffects|a1	resultListOwner	keep	This argument supplies the owner through which Battle_AppendResultNotifications appends its notification records.
+param	Battle_ResolveSelfAbilityEffects|param:Battle_ResolveSelfAbilityEffects|a2_	battleContextInput	keep	This argument preserves the caller battle context for calculation and presentation construction.
+param	Battle_ResolveSelfAbilityEffects|param:Battle_ResolveSelfAbilityEffects|a3	actionDescriptor	keep	The caller passes its action descriptor and this routine reads only bit eight of its second halfword.
+param	Battle_ResolveSelfAbilityEffects|param:Battle_ResolveSelfAbilityEffects|a4_	actionResultNodeInput	keep	This argument supplies the action-result node whose unit ability direction and self-result list are used here.
+param	Battle_ResolveSelfAbilityEffects|param:Battle_ResolveSelfAbilityEffects|a5	sourceTileX	keep	This byte argument is stored in the calculation source tile X slot.
+param	Battle_ResolveSelfAbilityEffects|param:Battle_ResolveSelfAbilityEffects|a6	sourceTileY	keep	This byte argument is stored in the calculation source tile Y slot.
+param	Battle_ResolveSelfAbilityEffects|param:Battle_ResolveSelfAbilityEffects|a7	targetTileX	keep	This byte argument is stored unchanged in the target tile X slot read as signed by the receiver.
+param	Battle_ResolveSelfAbilityEffects|param:Battle_ResolveSelfAbilityEffects|a8	targetTileY	keep	This byte argument is stored unchanged in the target tile Y slot read as signed by the receiver.
+param	Battle_ResolveSelfAbilityEffects|param:Battle_ResolveSelfAbilityEffects|a9	previewMode	keep	Only this argument low bit is retained in the calculation preview-mode flag.
+param	Battle_ResolveSelfAbilityEffects|param:Battle_ResolveSelfAbilityEffects|a11	stateChangeAndFollowupContext	keep	This context supplies the state-change record pool and the presentation followup lookup used by the actual caller.
+local	Battle_ResolveSelfAbilityEffects|local:Battle_ResolveSelfAbilityEffects:line52|s	calculationInputs	keep	This complete local input block is cleared and populated before the calculation call.
+local	Battle_ResolveSelfAbilityEffects|local:Battle_ResolveSelfAbilityEffects:line53|a2	battleContext	keep	This local preserves the caller battle context for the input block and presentation builder.
+local	Battle_ResolveSelfAbilityEffects|local:Battle_ResolveSelfAbilityEffects:line54|self	effectResults	keep	This local preserves the calculation output buffer for result scans and presentation construction.
+local	Battle_ResolveSelfAbilityEffects|local:Battle_ResolveSelfAbilityEffects:line55|a4	actionResultNode	keep	This local preserves the action-result node for its unit ability direction result-list and flag accesses.
+local	Battle_ResolveSelfAbilityEffects|local:Battle_ResolveSelfAbilityEffects:line57|ret	stateChangeRecord	keep	This nullable local receives the state-change record reserved after a new unit-state condition or fade request.
+local	Battle_ResolveSelfAbilityEffects|local:Battle_ResolveSelfAbilityEffects:line58|h	abilityId	keep	This halfword explicitly narrows the action ability word before both calculation ability stores.
+local	Battle_ResolveSelfAbilityEffects|local:Battle_ResolveSelfAbilityEffects:line59|rv0	fadeOutRequested	keep	This local receives the fade-out predicate and selects raw state-change kind two when nonzero.
+local	Battle_ResolveSelfAbilityEffects|local:Battle_ResolveSelfAbilityEffects:line62|o	unitResultNode	keep	This local receives the full allocated unit-result node before initializing its prefix and presentation at offset 0x60.
+local	Battle_ResolveSelfAbilityEffects|local:Battle_ResolveSelfAbilityEffects:line63|bit	effectResultCount	keep	The calculation return value bounds all subsequent effect-record scans and presentation construction.
+param	Battle_ResolveSelfAbilityEffects|param:Battle_CalculateAbilityEffectResults|self	effectResultBuffer	keep	The receiver uses this first argument as the output base for its 0x2c-byte effect records.
+param	Battle_ResolveSelfAbilityEffects|param:Battle_CalculateAbilityEffectResults|s	calculationInputs	keep	The receiver reads the exact 0x1c-byte unit ability coordinate scale and flag input through this pointer.
+param	Battle_ResolveSelfAbilityEffects|param:BattleResult_BuildUnitPresentation|a	battleContext	keep	The presentation receiver uses this argument as its battle context for fallback and calculation calls.
+param	Battle_ResolveSelfAbilityEffects|param:BattleResult_BuildUnitPresentation|b	presentationOut	keep	The presentation receiver fills the output record at this pointer which here is unit-result node plus 0x60.
+param	Battle_ResolveSelfAbilityEffects|param:BattleResult_BuildUnitPresentation|c	effectResults	keep	The presentation receiver scans 0x2c-byte effect records through this input pointer.
+param	Battle_ResolveSelfAbilityEffects|param:BattleResult_BuildUnitPresentation|d	effectResultCount	keep	The presentation receiver uses this signed count to bound its effect-record scan.

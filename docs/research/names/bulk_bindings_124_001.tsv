@@ -1,0 +1,48 @@
+field	Map_EmitMergedTileQuads|field:Cell.v|v	baseDepth	keep	This signed depth must match across merged cells and supplies vertex Z before the original depth bias.
+field	Map_EmitMergedTileQuads|field:Cell.f0|f0	largerDepthBias	keep	This low flag bit selects depth addition 0x68 instead of 0x48 and participates in merge compatibility.
+field	Map_EmitMergedTileQuads|field:Cell.f1|f1	emitted	keep	This bit marks covered partial cells and later passes skip cells whose bit is set.
+type	Map_EmitMergedTileQuads|type|Cell	MapTileMergeCell	keep	The four-byte cell retains signed depth two merge-state bits and unclassified remaining flag bits.
+field	Map_EmitMergedTileQuads|field:S.f4|f4	textureU	keep	Both geometry initializers store the texture rectangle U origin here for normal or reversed texture endpoints.
+field	Map_EmitMergedTileQuads|field:S.f6|f6	textureV	keep	Both geometry initializers store the texture rectangle V origin here and band offsets advance it with geometry Y.
+field	Map_EmitMergedTileQuads|field:S.f8|f8	vertexColor	keep	The original writes this unsigned halfword directly to the geometry color register.
+field	Map_EmitMergedTileQuads|field:S.fb|fb	bandCount	keep	The initializers select two three or four eight-unit vertical bands while each band contains two horizontal halves.
+field	Map_EmitMergedTileQuads|field:S.w|w	flipTextureU	keep	This bit reverses the U construction with the original endpoint offsets while leaving vertex geometry unchanged.
+field	Map_EmitMergedTileQuads|field:S.c|c	cells	keep	The four-by-two array has eight-byte vertical-band strides and separate left and right four-byte cells.
+type	Map_EmitMergedTileQuads|type|S	MapTileMergeBlock	keep	The exact 48-byte block retains its origins color raw controls and four-by-two cell array.
+type	Map_EmitMergedTileQuads|type|Q	MapTileMergeVertex	keep	The twelve-byte vertex contains five signed coordinate halfwords and an unclassified final halfword copied unchanged.
+field	Map_EmitMergedTileQuads|field:FW.f0|f0	largerDepthBias	keep	This two-byte view exposes the depth-bias bit used through the original strided flag addresses.
+field	Map_EmitMergedTileQuads|field:FW.f1|f1	emitted	keep	This two-byte view tests and sets the covered-cell bit during partial passes.
+type	Map_EmitMergedTileQuads|type|FW	MapTileMergeCellFlags	keep	The two-byte flag view retains only the original two named bits without classifying the other bits.
+param	Map_EmitMergedTileQuads|param:initq|q	vertexOut	keep	The initializer writes five coordinate halfwords through this pointer without initializing the final vertex halfword.
+param	Map_EmitMergedTileQuads|param:initq|u	textureU	keep	The initializer stores this signed U halfword before the later left-twelve texture conversion.
+param	Map_EmitMergedTileQuads|param:initq|v	textureV	keep	The initializer stores this signed V halfword before the later left-twelve texture conversion.
+param	Map_EmitMergedTileQuads|param:initqw|q	vertexOut	keep	The mirrored initializer writes position and texture halfwords through this pointer while retaining the unclassified final halfword.
+param	Map_EmitMergedTileQuads|param:initqw|s	mergeBlock	keep	The mirrored initializer reads the band count from this block to compute merged height.
+param	Map_EmitMergedTileQuads|param:initqw|base	textureUBase	keep	The mirrored initializer adds 0x1e to this signed U base with the original halfword stores retained.
+param	Map_EmitMergedTileQuads|param:initqw|v	textureV	keep	The mirrored initializer stores this signed V coordinate unchanged.
+param	Map_EmitMergedTileQuads|param:G3_Color|c	vertexColor	keep	The inline helper writes this word directly to the G3 color register.
+param	Map_EmitMergedTileQuads|param:G3_Begin|p	primitiveType	keep	The inline helper writes this word to primitive begin and the caller supplies quad value one.
+param	Map_EmitMergedTileQuads|param:G3_TexCoord|s	textureSFx12	keep	The helper shifts this signed S value right eight and packs its narrowed halfword into the low texture-coordinate bits.
+param	Map_EmitMergedTileQuads|param:G3_TexCoord|t	textureTFx12	keep	The helper shifts this signed T value right eight and packs its narrowed halfword into the high texture-coordinate bits.
+param	Map_EmitMergedTileQuads|param:Map_EmitMergedTileQuads|sp0	mergeBlockIn	keep	Both named callers pass the initialized merge block in physical r1 while the original ignores r0 and r2.
+local	Map_EmitMergedTileQuads|local:initqw:line41|u	mirroredTextureU	keep	This local retains U base plus 0x1e before the original signed and unsigned halfword stores.
+local	Map_EmitMergedTileQuads|local:initqw:line42|hh	mergedHeightShifted16	keep	This local holds band count shifted left nineteen for the original arithmetic shift right sixteen.
+local	Map_EmitMergedTileQuads|local:Map_EmitMergedTileQuads:line64|q	quadVertices	keep	Every COPYMOD expansion captures this same four-vertex array and copies all twelve bytes per vertex.
+local	Map_EmitMergedTileQuads|local:Map_EmitMergedTileQuads:line65|total	totalCellCount	keep	This byte narrows twice the band count for comparison with the covered-cell byte.
+local	Map_EmitMergedTileQuads|local:Map_EmitMergedTileQuads:line66|state	mergePass	keep	This signed local selects the six original whole-block half-block paired-band and individual-cell merge passes.
+local	Map_EmitMergedTileQuads|local:Map_EmitMergedTileQuads:line67|col	bandIndex	keep	This byte indexes the vertical band dimension and generates its eight-unit Y offset.
+local	Map_EmitMergedTileQuads|local:Map_EmitMergedTileQuads:line69|s	mergeBlock	keep	This local retains the input merge block throughout cell matching marking and geometry emission.
+local	Map_EmitMergedTileQuads|local:Map_EmitMergedTileQuads:line70|cv	baseDepth	keep	This signed halfword retains the candidate cell depth for compatibility and subsequent biased vertex emission.
+local	Map_EmitMergedTileQuads|local:Map_EmitMergedTileQuads:line71|h	mergedHeightShifted16	keep	This word holds band count shifted nineteen before COPYMOD derives eight vertical units per band.
+local	Map_EmitMergedTileQuads|local:Map_EmitMergedTileQuads:line72|fw	halfFlagsBase	keep	This pointer selects either horizontal half flag base before the original eight-byte-stride updates.
+local	Map_EmitMergedTileQuads|local:Map_EmitMergedTileQuads:line72|fp	cellFlags	keep	This pointer addresses the current cell flag word for compatibility tests and covered-bit updates.
+local	Map_EmitMergedTileQuads|local:Map_EmitMergedTileQuads:line72|fp2	rightHalfFlags	keep	This pointer addresses the right-half flag word while the paired-band pass tests and marks both halves.
+local	Map_EmitMergedTileQuads|local:Map_EmitMergedTileQuads:line73|r1	matchingCellCount	keep	This carrier counts matching cells with the original byte narrowing before count comparison.
+local	Map_EmitMergedTileQuads|local:Map_EmitMergedTileQuads:line74|em	emitQuad	keep	This local enables emission only when the current pass has constructed a quad.
+local	Map_EmitMergedTileQuads|local:Map_EmitMergedTileQuads:line76|c8	bandYOffset	keep	This word equals the band index shifted three and advances both vertex Y and texture V.
+local	Map_EmitMergedTileQuads|local:Map_EmitMergedTileQuads:line77|cnt	coveredCellCount	keep	This byte counts cells covered by emitted quads with the original narrowing at every increment.
+local	Map_EmitMergedTileQuads|local:Map_EmitMergedTileQuads:line78|row	halfIndex	keep	This byte indexes the two horizontal halves during the complete-block compatibility scan.
+local	Map_EmitMergedTileQuads|local:Map_EmitMergedTileQuads:line261|zz	biasedDepth	keep	This signed halfword narrows vertex depth plus the selected bias and supplies all four vertex Z values.
+local	Map_EmitMergedTileQuads|local:Map_EmitMergedTileQuads:line262|i	vertexIndex	keep	This local visits the four twelve-byte vertices for texture and position emission.
+local	Map_EmitMergedTileQuads|local:Map_EmitMergedTileQuads:line270|u	textureUValue	keep	This signed word receives the vertex U halfword before the original left-twelve texture conversion.
+local	Map_EmitMergedTileQuads|local:Map_EmitMergedTileQuads:line270|v	textureVValue	keep	This signed word receives the vertex V halfword before the original left-twelve texture conversion.
