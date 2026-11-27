@@ -1,0 +1,7 @@
+func	func_0206a2a8	ScriptBuiltin_GetEntryPlacementTileCount	keep	Original opcode 0x13f stores the nullable twelve-pair placement-header sentinel count in VM result 0x208 and returns status two.
+func	func_0206b694	ScriptBuiltin_GetSceneResumeFlag	keep	Original opcode 0x177 stores the scene-resume getter signed zero-or-minus-one result unchanged after the restore opcode producer sets that flag.
+func	func_0206b740	ScriptBuiltin_IsUnitSelectionIdle	keep	Original opcode 0x17d stores the idle receiver result while preserving its first strip-state-one test and distinct second strip-state-zero call.
+func	func_0206b7e4	ScriptBuiltin_GetClanPubSelectedEntryIndicatorCount	keep	The original 0x17f call relocation explicitly selects overlay seven and stores the selected entry indicator-count byte or absent-window fallback six in the VM result.
+func	func_020a0c74	SaveData_GetMenuOptionFlags	keep	The original returns metadata plus four and the options menu reads and writes bits zero one two and four while the clearing helper preserves every other bit.
+func	func_020b1950	Scene_NoopUiCleanup	keep	The complete original is only bx lr and named scene cleanup and shutdown callers invoke it after UI texture and load-request release without consuming a return value.
+func	func_02113acc	EventScript_QueryPartyMenuRosterCopyComplete	keep	The original value-query table binds this wrapper which normalizes the signed roster-copy-complete bit after the template-menu clear and completed roster-copy producer.

@@ -1,0 +1,71 @@
+field	Battle_CalculateAbilityTargetPreview|field:P.f0|f0	battleContext	keep	Original input offset zero carries the battle context used by both effect-calculator calls.
+field	Battle_CalculateAbilityTargetPreview|field:P.f4|f4	sourceUnit	keep	Original input offset four carries the source unit through both calculation passes.
+field	Battle_CalculateAbilityTargetPreview|field:P.f8|f8	targetUnit	keep	Original input offset eight carries the selected target unit through both passes.
+field	Battle_CalculateAbilityTargetPreview|field:P.fc|fc	abilityId	keep	The halfword at input offset 0x0c drives ability-record selection in the calculator.
+field	Battle_CalculateAbilityTargetPreview|field:P.fe|fe	reactionCheckAbilityId	keep	The separate halfword at input offset 0x0e is forwarded to Battle_CheckReactionAbilityFromUnitFlags.
+field	Battle_CalculateAbilityTargetPreview|field:P.f10|f10	sourceTileX	keep	Both passes store source tile X in input byte 0x10 read by the effect calculator.
+field	Battle_CalculateAbilityTargetPreview|field:P.f11|f11	sourceTileY	keep	Both passes store source tile Y in input byte 0x11 read by the effect calculator.
+field	Battle_CalculateAbilityTargetPreview|field:P.f12|f12	targetTileX	keep	Both passes store target X in byte 0x12 while the receiver retains its signed-byte interpretation.
+field	Battle_CalculateAbilityTargetPreview|field:P.f13|f13	targetTileY	keep	Both passes store target Y in byte 0x13 while the receiver retains its signed-byte interpretation.
+field	Battle_CalculateAbilityTargetPreview|field:P.f14|f14	effectValueScaleFx12	keep	Original calculator multiplication and fixed-point shifts consume this signed word initialized to 0x1000.
+field	Battle_CalculateAbilityTargetPreview|field:P.a|a	previewMode	keep	Original input control bit zero selects preview behavior and both passes set it.
+field	Battle_CalculateAbilityTargetPreview|field:P.c|c	selfEffectPass	keep	The receiver uses input bit two to select source-unit self effects and both preview records clear it.
+type	Battle_CalculateAbilityTargetPreview|type|P	AbilityTargetPreviewCalculationInputs	keep	The ARM32 0x1c-byte calculation-input record preserves its pointers, halfword IDs, byte coordinates, scale word and untouched controls.
+field	Battle_CalculateAbilityTargetPreview|field:F28.b12|b12	negatePreviewValue	keep	The original metadata bit 0x1000 selects signed-halfword negation of the displayed preview value.
+type	Battle_CalculateAbilityTargetPreview|type|F28	AbilityTargetPreviewEffectMetadataView	keep	This four-byte preview metadata view names the negation test while preserving all other declared bits.
+field	Battle_CalculateAbilityTargetPreview|field:E.f0|f0	outcomeFlags	keep	This complete result word contains operation outcome masks accumulated and tested by the original preview scan.
+field	Battle_CalculateAbilityTargetPreview|field:E.f4|f4	hitChancePercent	keep	The calculator writes hit chance at result offset four and the first pass compares it against the signed-halfword display output.
+field	Battle_CalculateAbilityTargetPreview|field:E.f8|f8	effectValue	keep	The first pass takes the signed result value at offset eight and narrows it into the displayed value output.
+field	Battle_CalculateAbilityTargetPreview|field:E.f28|f28	metadata	keep	This complete metadata word at result offset 0x28 retains the raw marker and negation bits.
+type	Battle_CalculateAbilityTargetPreview|type|E	AbilityTargetPreviewEffectResultView	keep	This 0x2c-byte result view preserves the outcome, chance, value, unclassified middle span and final metadata word.
+field	Battle_CalculateAbilityTargetPreview|field:Q.f8|f8	tileX	keep	The original source-slot X byte at offset eight is overwritten with the resolved source coordinate and restored before pass two.
+field	Battle_CalculateAbilityTargetPreview|field:Q.f9|f9	tileY	keep	The original source-slot Y byte at offset nine is overwritten with the resolved source coordinate and restored before pass two.
+type	Battle_CalculateAbilityTargetPreview|type|Q	AbilityTargetPreviewSourceSlotPositionView	keep	This ten-byte source-slot prefix view exposes only the two position bytes after its unchanged eight-byte leading span.
+param	Battle_CalculateAbilityTargetPreview|param:Unit_GetTilePosition|o	unit	keep	The receiver resolves this unit to actor or stored battle-slot coordinates.
+param	Battle_CalculateAbilityTargetPreview|param:Unit_GetTilePosition|x	tileXOut	keep	The receiver stores the unit tile X coordinate through this byte pointer.
+param	Battle_CalculateAbilityTargetPreview|param:Unit_GetTilePosition|y	tileYOut	keep	The receiver stores the unit tile Y coordinate through this byte pointer.
+param	Battle_CalculateAbilityTargetPreview|param:Unit_GetProperty|o	unit	keep	The receiver reads the requested property of this unit.
+param	Battle_CalculateAbilityTargetPreview|param:Unit_GetProperty|k	propertyId	keep	This selector requests unit property one to obtain the source battle slot.
+param	Battle_CalculateAbilityTargetPreview|param:UnitActor_FindByUnit|a	actorManager	keep	Original actor lookup reads the key-list head at this manager offset 0x25a0.
+param	Battle_CalculateAbilityTargetPreview|param:UnitActor_FindByUnit|b	unit	keep	Original actor lookup preserves this unit key in r1 through its tail jump to List_FindByKey.
+param	Battle_CalculateAbilityTargetPreview|param:Unit_GetBattleSlotProperty|o	unit	keep	The receiver resolves this unit battle slot before reading a slot property.
+param	Battle_CalculateAbilityTargetPreview|param:Unit_GetBattleSlotProperty|k	propertyId	keep	These calls use the property selector for source-slot X and Y reads.
+param	Battle_CalculateAbilityTargetPreview|param:Battle_ConfigureAbilityCalculationFlags|pg	battleContext	keep	The original receiver updates the calculation-control halfword at battle context offset 0xc4b0.
+param	Battle_CalculateAbilityTargetPreview|param:Battle_ConfigureAbilityCalculationFlags|o	actingUnit	keep	The flag configurator uses this acting unit for its fixed-cost and alternate-resource checks.
+param	Battle_CalculateAbilityTargetPreview|param:Battle_ConfigureAbilityCalculationFlags|e	abilityId	keep	The receiver compares this ability halfword with 0x31f when configuring its fixed-cost flag.
+param	Battle_CalculateAbilityTargetPreview|param:Battle_CalculateAbilityEffectResults|buf	effectResultsOut	keep	The calculator writes successive 0x2c-byte records to this result-buffer pointer without a capacity argument.
+param	Battle_CalculateAbilityTargetPreview|param:Battle_CalculateAbilityEffectResults|p	calculationInputs	keep	The calculator consumes its context, units, ability IDs, coordinates, scale and control bits from this input pointer.
+param	Battle_CalculateAbilityTargetPreview|param:Battle_CalculateAbilityTargetPreview|pg	battleContext	keep	The caller supplies the battle context used for the target actor lookup and both effect-calculator inputs.
+param	Battle_CalculateAbilityTargetPreview|param:Battle_CalculateAbilityTargetPreview|k	abilityId	keep	This ability halfword controls the early 0x15f sentinel path and both calculation records.
+param	Battle_CalculateAbilityTargetPreview|param:Battle_CalculateAbilityTargetPreview|obj	actingUnit	keep	This acting unit supplies the source coordinates and battle-slot position that is temporarily replaced.
+param	Battle_CalculateAbilityTargetPreview|param:Battle_CalculateAbilityTargetPreview|obj2	targetUnit	keep	This selected target unit is used for actor lookup and both effect-calculation inputs.
+param	Battle_CalculateAbilityTargetPreview|param:Battle_CalculateAbilityTargetPreview|p5	previewPercentOut	keep	The first pass writes the displayed chance or 0xff sentinel through this signed-halfword pointer.
+param	Battle_CalculateAbilityTargetPreview|param:Battle_CalculateAbilityTargetPreview|p6	previewValueOut	keep	The first pass writes the narrowed effect value or 0x2710 and 0x2711 display sentinels through this halfword pointer.
+param	Battle_CalculateAbilityTargetPreview|param:Battle_CalculateAbilityTargetPreview|p7	fallbackTargetTileX	keep	This byte supplies target tile X only when the selected target actor is absent.
+param	Battle_CalculateAbilityTargetPreview|param:Battle_CalculateAbilityTargetPreview|p8	fallbackTargetTileY	keep	This byte supplies target tile Y only when the selected target actor is absent.
+param	Battle_CalculateAbilityTargetPreview|param:Battle_CalculateAbilityTargetPreview|p9	footprintModeActive	keep	The confirmation caller passes footprintTargetMode nonzero here and the original forwards it to flags and tests it for the first-pass control bit.
+param	Battle_CalculateAbilityTargetPreview|param:Battle_CalculateAbilityTargetPreview|buf	effectResultBufferAddress	keep	This unchanged signed-word carrier addresses the caller buffer cleared and overwritten by both effect calculations.
+param	Battle_CalculateAbilityTargetPreview|param:Battle_CalculateAbilityTargetPreview|cnt	effectResultClearCount	keep	The original multiplies this count by 0x2c only for buffer clears and never passes it as calculator capacity.
+local	Battle_CalculateAbilityTargetPreview|local:Battle_CalculateAbilityTargetPreview:line32|coords	targetAndSourceTileBytes	keep	Original byte indices preserve target Y, target X, source Y and source X in that order.
+local	Battle_CalculateAbilityTargetPreview|local:Battle_CalculateAbilityTargetPreview:line33|m	firstPassInputs	keep	This cleared 0x1c-byte input configures the first pass whose results supply the displayed percent and value.
+local	Battle_CalculateAbilityTargetPreview|local:Battle_CalculateAbilityTargetPreview:line34|i	effectResultIndex	keep	This index scans first-pass records and later visits each second-pass record for the raw marker update.
+local	Battle_CalculateAbilityTargetPreview|local:Battle_CalculateAbilityTargetPreview:line35|u25	secondPassTargetTileX	keep	This byte copies the original target X coordinate into second-pass input byte 0x12.
+local	Battle_CalculateAbilityTargetPreview|local:Battle_CalculateAbilityTargetPreview:line36|t25	firstPassTargetTileX	keep	This signed-byte local copies target X bits into first-pass input byte 0x12 without changing their representation.
+local	Battle_CalculateAbilityTargetPreview|local:Battle_CalculateAbilityTargetPreview:line37|acc	scannedOutcomeFlags	keep	The original accumulates outcome words only until the first record with mask 0x0c triggers its early scan exit.
+local	Battle_CalculateAbilityTargetPreview|local:Battle_CalculateAbilityTargetPreview:line38|n	effectResultCount	keep	This local holds each calculator result count and the original returns its second-pass value.
+local	Battle_CalculateAbilityTargetPreview|local:Battle_CalculateAbilityTargetPreview:line39|off	effectResultByteOffset	keep	The original computes this byte offset as the first-pass result index multiplied by 0x2c.
+local	Battle_CalculateAbilityTargetPreview|local:Battle_CalculateAbilityTargetPreview:line40|u24	secondPassTargetTileY	keep	This byte copies the original target Y coordinate into second-pass input byte 0x13.
+local	Battle_CalculateAbilityTargetPreview|local:Battle_CalculateAbilityTargetPreview:line41|v	hitChanceCandidate	keep	This signed result word is compared against the signed-halfword percent output before a narrowing store.
+local	Battle_CalculateAbilityTargetPreview|local:Battle_CalculateAbilityTargetPreview:line42|e	firstPassResult	keep	This pointer addresses the first-pass result whose outcome and metadata determine the displayed value.
+local	Battle_CalculateAbilityTargetPreview|local:Battle_CalculateAbilityTargetPreview:line43|q	sourceBattleSlot	keep	Unit property one supplies this source battle-slot pointer for the temporary coordinate replacement and restoration.
+local	Battle_CalculateAbilityTargetPreview|local:Battle_CalculateAbilityTargetPreview:line44|t24	firstPassTargetTileY	keep	This byte carries target Y into the first-pass calculation record.
+local	Battle_CalculateAbilityTargetPreview|local:Battle_CalculateAbilityTargetPreview:line45|t27	firstPassSourceTileX	keep	This byte carries source X into the first-pass calculation record.
+local	Battle_CalculateAbilityTargetPreview|local:Battle_CalculateAbilityTargetPreview:line46|u27	secondPassSourceTileX	keep	This byte carries source X into the second-pass calculation record.
+local	Battle_CalculateAbilityTargetPreview|local:Battle_CalculateAbilityTargetPreview:line47|m2	secondPassInputs	keep	This cleared input configures the second calculation after source-slot restoration and replaces the returned result records.
+local	Battle_CalculateAbilityTargetPreview|local:Battle_CalculateAbilityTargetPreview:line49|s18	savedSourceTileX	keep	This byte saves source-slot X before the actor-coordinate substitution and restores it before the second pass.
+local	Battle_CalculateAbilityTargetPreview|local:Battle_CalculateAbilityTargetPreview:line50|s14	savedSourceTileY	keep	This byte saves source-slot Y before the actor-coordinate substitution and restores it before the second pass.
+local	Battle_CalculateAbilityTargetPreview|local:Battle_CalculateAbilityTargetPreview:line51|t26	firstPassSourceTileY	keep	This byte carries source Y into the first-pass calculation record.
+local	Battle_CalculateAbilityTargetPreview|local:Battle_CalculateAbilityTargetPreview:line52|u26	secondPassSourceTileY	keep	This byte carries source Y into the second-pass calculation record.
+local	Battle_CalculateAbilityTargetPreview|local:Battle_CalculateAbilityTargetPreview:line53|sz	effectResultClearBytes	keep	The original wrapped count-times-0x2c product is retained as a signed word for both clears.
+local	Battle_CalculateAbilityTargetPreview|local:Battle_CalculateAbilityTargetPreview:line115|old	previewValueBeforeNegation	keep	This signed halfword captures the already narrowed display value before the original smulbb negation.
+local	Battle_CalculateAbilityTargetPreview|local:Battle_CalculateAbilityTargetPreview:line115|neg	previewValueNegationMultiplier	keep	This signed-halfword multiplier is minus one for the original smulbb preview-value negation.

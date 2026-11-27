@@ -1,0 +1,45 @@
+param	Battle_CollectUnitFootprintTargetTiles|param:UnitList_CollectUnits|a	listMode	keep	The unit collector dispatches on this mode and the caller supplies mode five.
+param	Battle_CollectUnitFootprintTargetTiles|param:UnitList_CollectUnits|c	unitsOut	keep	The unit collector clears and fills this unit-pointer output array using its original count behavior.
+param	Battle_CollectUnitFootprintTargetTiles|param:UnitList_CollectUnits|d	capacity	keep	This requested array capacity is forwarded to the chosen collection receiver without changing its original post-store limit test.
+param	Battle_CollectUnitFootprintTargetTiles|param:Unit_GetBattleSlotProperty|a	unit	keep	The receiver resolves this unit to its battle-slot record before reading a property.
+param	Battle_CollectUnitFootprintTargetTiles|param:Unit_GetBattleSlotProperty|b	propertyId	keep	The receiver forwards this selector for movement context and tile-coordinate properties.
+param	Battle_CollectUnitFootprintTargetTiles|param:Unit_TestFlagSafe|a	unit	keep	The flag receiver resolves this unit flag storage before testing a bit.
+param	Battle_CollectUnitFootprintTargetTiles|param:Unit_TestFlagSafe|b	flagIndex	keep	This index is passed to BitArray_Test when the unit flag storage is nonzero.
+param	Battle_CollectUnitFootprintTargetTiles|param:func_02062228|a	firstUnit	keep	The original reads property eight of this first unit for its unchanged bit-zero inequality test.
+param	Battle_CollectUnitFootprintTargetTiles|param:func_02062228|b	secondUnit	keep	The original reads property eight of this second unit for its unchanged bit-zero inequality test.
+param	Battle_CollectUnitFootprintTargetTiles|param:Unit_GetFootprintTiles|buf	tilePairsOut	keep	The footprint receiver writes X and Y bytes through this optional output pointer.
+param	Battle_CollectUnitFootprintTargetTiles|param:Unit_GetFootprintTiles|t	unit	keep	The receiver uses this unit to select its footprint geometry.
+param	Battle_CollectUnitFootprintTargetTiles|param:Unit_GetFootprintTiles|a	originTileX	keep	The receiver adds footprint offsets to this X origin or resolves stored X for the 0xff sentinel.
+param	Battle_CollectUnitFootprintTargetTiles|param:Unit_GetFootprintTiles|b	originTileY	keep	The receiver adds footprint offsets to this Y origin or resolves stored Y for the 0xff sentinel.
+param	Battle_CollectUnitFootprintTargetTiles|param:Battle_AreTilesWithinOneStepAndHeightLimit|a	movementSurfaceContext	keep	The original forwards this pointer-valued movement context as Map_GetMovementSurfaceHeight argument three.
+param	Battle_CollectUnitFootprintTargetTiles|param:Battle_AreTilesWithinOneStepAndHeightLimit|x	sourceTileX	keep	The receiver uses this source X coordinate for the distance test and world-center height sampling.
+param	Battle_CollectUnitFootprintTargetTiles|param:Battle_AreTilesWithinOneStepAndHeightLimit|y	sourceTileY	keep	The receiver uses this source Y coordinate for the distance test and world-center height sampling.
+param	Battle_CollectUnitFootprintTargetTiles|param:Battle_AreTilesWithinOneStepAndHeightLimit|bx	targetTileX	keep	The receiver uses this target X coordinate for the distance test and target surface sampling.
+param	Battle_CollectUnitFootprintTargetTiles|param:Battle_AreTilesWithinOneStepAndHeightLimit|by	targetTileY	keep	The original receiver consumes the low byte of target Y for distance and surface-height sampling.
+param	Battle_CollectUnitFootprintTargetTiles|param:Dir_CompareDeltaDirections|a	firstDeltaPair	keep	The comparator resolves the direction of this signed-byte X and Y pair.
+param	Battle_CollectUnitFootprintTargetTiles|param:Dir_CompareDeltaDirections|b	secondDeltaPair	keep	The comparator resolves this second signed-byte pair and compares its direction with the first.
+param	Battle_CollectUnitFootprintTargetTiles|param:MATH_QSort|n	elementCount	keep	The sorter uses this element count and the caller supplies the collected tile count.
+param	Battle_CollectUnitFootprintTargetTiles|param:MATH_QSort|cmp	comparator	keep	The original sorter invokes this pointer with two element addresses and receives the delta-direction comparator here.
+param	Battle_CollectUnitFootprintTargetTiles|param:MATH_QSort|z	workBuffer	keep	The original uses this argument as its range-stack pointer or allocates stack space when zero.
+param	Battle_CollectUnitFootprintTargetTiles|param:Battle_CollectUnitFootprintTargetTiles|out	tilePairsOut	keep	This optional output receives coordinate byte pairs while a null pointer still counts matching tiles.
+param	Battle_CollectUnitFootprintTargetTiles|param:Battle_CollectUnitFootprintTargetTiles|ptr	sourceUnit	keep	This source unit supplies the movement context and the first operand of the raw relation comparison.
+param	Battle_CollectUnitFootprintTargetTiles|param:Battle_CollectUnitFootprintTargetTiles|x	sourceTileX	keep	This source X coordinate anchors the matching tests and relative-coordinate conversion.
+param	Battle_CollectUnitFootprintTargetTiles|param:Battle_CollectUnitFootprintTargetTiles|y	sourceTileY	keep	This source Y coordinate anchors the matching tests and relative-coordinate conversion.
+param	Battle_CollectUnitFootprintTargetTiles|param:Battle_CollectUnitFootprintTargetTiles|mode	footprintTargetMode	keep	This mode controls source inclusion and relation filtering plus the unchanged special mode-two ordering.
+local	Battle_CollectUnitFootprintTargetTiles|local:Battle_CollectUnitFootprintTargetTiles:line16|arr	candidateUnits	keep	The mode-five unit collector writes the twelve-word candidate array.
+local	Battle_CollectUnitFootprintTargetTiles|local:Battle_CollectUnitFootprintTargetTiles:line17|buf	footprintTilePairs	keep	The footprint receiver writes up to nine coordinate pairs into this eighteen-byte buffer.
+local	Battle_CollectUnitFootprintTargetTiles|local:Battle_CollectUnitFootprintTargetTiles:line19|o1	outputYByteBase	keep	This pointer is output plus one and addresses Y bytes at stride two during both coordinate conversions.
+local	Battle_CollectUnitFootprintTargetTiles|local:Battle_CollectUnitFootprintTargetTiles:line20|c0	swapDeltaXByte	keep	This byte saves the selected relative X component before the unchecked mode-two swap.
+local	Battle_CollectUnitFootprintTargetTiles|local:Battle_CollectUnitFootprintTargetTiles:line20|c1	swapDeltaYByte	keep	This byte saves the selected relative Y component before the unchecked mode-two swap.
+local	Battle_CollectUnitFootprintTargetTiles|local:Battle_CollectUnitFootprintTargetTiles:line20|d0	firstDeltaXByte	keep	This byte saves the first relative X component for the selected swap pair.
+local	Battle_CollectUnitFootprintTargetTiles|local:Battle_CollectUnitFootprintTargetTiles:line20|d1	firstDeltaYByte	keep	This byte saves the first relative Y component for the selected swap pair.
+local	Battle_CollectUnitFootprintTargetTiles|local:Battle_CollectUnitFootprintTargetTiles:line21|a1	candidateTileX	keep	The candidate slot X property supplies this byte-valued origin for footprint expansion.
+local	Battle_CollectUnitFootprintTargetTiles|local:Battle_CollectUnitFootprintTargetTiles:line21|a2	candidateTileY	keep	The candidate slot Y property supplies this byte-valued origin for footprint expansion.
+local	Battle_CollectUnitFootprintTargetTiles|local:Battle_CollectUnitFootprintTargetTiles:line22|n	candidateUnitCount	keep	The collected unit count bounds traversal of the candidate array.
+local	Battle_CollectUnitFootprintTargetTiles|local:Battle_CollectUnitFootprintTargetTiles:line22|count	targetTileCount	keep	This returned count includes an optional source tile and one matching footprint tile per accepted candidate.
+local	Battle_CollectUnitFootprintTargetTiles|local:Battle_CollectUnitFootprintTargetTiles:line22|idx	candidateUnitIndex	keep	This signed index selects the next candidate unit.
+local	Battle_CollectUnitFootprintTargetTiles|local:Battle_CollectUnitFootprintTargetTiles:line22|found	matchingFootprintTileFound	fix	This flag records a footprint tile passing the distance-at-most-one and height-difference test without asserting traversability.
+local	Battle_CollectUnitFootprintTargetTiles|local:Battle_CollectUnitFootprintTargetTiles:line22|t	candidateUnit	keep	This candidate unit is checked for the raw flag and relation before footprint expansion.
+local	Battle_CollectUnitFootprintTargetTiles|local:Battle_CollectUnitFootprintTargetTiles:line22|m	footprintTileCount	keep	The footprint receiver returns this count for the candidate footprint scan.
+local	Battle_CollectUnitFootprintTargetTiles|local:Battle_CollectUnitFootprintTargetTiles:line22|j	footprintTileIndex	keep	This signed index selects each coordinate pair in the candidate footprint buffer.
+local	Battle_CollectUnitFootprintTargetTiles|local:Battle_CollectUnitFootprintTargetTiles:line23|q	tilePairCursor	keep	This pointer selects a candidate footprint pair and later an output pair in the unchanged unchecked swap.
