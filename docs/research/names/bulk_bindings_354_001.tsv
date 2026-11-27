@@ -1,0 +1,33 @@
+field	Scene3D_SetupProjection|field:V3.a|a	x	keep	The original look-at receiver uses this first vector word as X without requiring a common coordinate unit.
+field	Scene3D_SetupProjection|field:V3.b|b	y	keep	The original look-at receiver uses this second vector word as Y without requiring a common coordinate unit.
+field	Scene3D_SetupProjection|field:V3.c|c	z	keep	The original look-at receiver uses this third vector word as Z without requiring a common coordinate unit.
+type	Scene3D_SetupProjection|type|V3	Scene3DProjectionVector3	keep	The twelve-byte vector carrier matches the original three-word eye, target and up records.
+field	Scene3D_SetupProjection|field:D34.h|h	rollAngleIndex	keep	The original roll setter stores this halfword and the view receiver uses its low sixteen bits shifted right four for trigonometric lookup.
+field	Scene3D_SetupProjection|field:D34.a|a	offsetX	keep	The original offset setter stores this signed word and the view receiver subtracts its left shift by five from eye and target X.
+field	Scene3D_SetupProjection|field:D34.b|b	offsetY	keep	The original offset setter stores this signed word and the view receiver subtracts its left shift by five from eye and target Y.
+type	Scene3D_SetupProjection|type|D34	Scene3DProjectionRollOffsetView	keep	This twelve-byte roll and offset view retains the original padding halfword between roll and the two signed offsets.
+param	Scene3D_SetupProjection|param:Graphics_SetProjectionOffsetViewMatrix|a	offsetX	keep	The original first argument is subtracted after a left shift by five from both eye and target X.
+param	Scene3D_SetupProjection|param:Graphics_SetProjectionOffsetViewMatrix|b	offsetY	keep	The original second argument is subtracted after a left shift by five from both eye and target Y.
+param	Scene3D_SetupProjection|param:Graphics_SetProjectionOffsetViewMatrix|c	rollAngleIndex	keep	The original third argument is narrowed to sixteen bits before selecting the up-vector sine and negated cosine.
+param	Scene3D_SetupProjection|param:Graphics_SetProjectionOffsetViewMatrix|d	viewMatrixOut	keep	The original fourth argument supplies the twelve-word view-matrix output passed to the look-at wrapper.
+param	Scene3D_SetupProjection|param:G3i_OrthoW_|a	topPlane	keep	The original matrix constructor uses this first plane with bottom to form the Y reciprocal and translation.
+param	Scene3D_SetupProjection|param:G3i_OrthoW_|b	bottomPlane	keep	The original matrix constructor subtracts this plane from top and uses their sum for Y translation.
+param	Scene3D_SetupProjection|param:G3i_OrthoW_|c	leftPlane	keep	The original matrix constructor subtracts this plane from right and uses their sum for X translation.
+param	Scene3D_SetupProjection|param:G3i_OrthoW_|d	rightPlane	keep	The original matrix constructor uses this plane with left for the X reciprocal and translation.
+param	Scene3D_SetupProjection|param:G3i_OrthoW_|e	nearPlane	keep	The first stacked plane supplies near in the original near-minus-far reciprocal and depth translation.
+param	Scene3D_SetupProjection|param:G3i_OrthoW_|f	farPlane	keep	The second stacked plane supplies far in the original depth reciprocal and translation.
+param	Scene3D_SetupProjection|param:G3i_OrthoW_|g	wScale	keep	The third stacked argument supplies matrix word fifteen and scales reciprocal terms when unequal to 0x1000.
+param	Scene3D_SetupProjection|param:G3i_OrthoW_|h	loadToGeometry	keep	The fourth stacked argument gates projection matrix-mode selection and the original matrix upload.
+param	Scene3D_SetupProjection|param:G3i_OrthoW_|i	projectionMatrixOut	keep	The fifth stacked argument is the original output-matrix address while its signed word declaration remains unchanged.
+param	Scene3D_SetupProjection|param:G3i_LookAt_|a	eyePosition	keep	The first look-at argument supplies the position subtracted against the target to construct the view direction.
+param	Scene3D_SetupProjection|param:G3i_LookAt_|b	upVector	keep	The second look-at argument is crossed with the normalized eye-to-target direction as the up vector.
+param	Scene3D_SetupProjection|param:G3i_LookAt_|c	targetPosition	keep	The third look-at argument supplies the target subtracted from the eye position.
+param	Scene3D_SetupProjection|param:G3i_LookAt_|d	loadToGeometry	keep	The fourth look-at argument gates position-vector matrix-mode selection and the 4-by-3 matrix upload.
+param	Scene3D_SetupProjection|param:G3i_LookAt_|e	viewMatrixOut	keep	The stacked look-at argument supplies the twelve-word matrix written by the original matrix constructor.
+param	Scene3D_SetupProjection|param:Graphics_StoreNormalizedViewColumns|p	viewMatrix	keep	The original receiver reads and normalizes the first three matrix columns without adding initialization on the default scene path.
+local	Scene3D_SetupProjection|local:Scene3D_SetupProjection:line19|big	viewMatrix43	keep	The twelve-word local receives the original view matrix on handled scene paths and remains uninitialized on the default path.
+local	Scene3D_SetupProjection|local:Scene3D_SetupProjection:line20|z	eyePosition	keep	The original zeros this entire three-word record before passing it as the eye position.
+local	Scene3D_SetupProjection|local:Scene3D_SetupProjection:line21|v20	targetPosition	keep	The original copies the named look-at target into this record and passes it in the target argument register.
+local	Scene3D_SetupProjection|local:Scene3D_SetupProjection:line22|v14	upVector	keep	The original copies the named look-at up vector into this record and passes it in the up-vector argument register.
+local	Scene3D_SetupProjection|local:Scene3D_SetupProjection:line23|g	matrixCommandRegisters	keep	The volatile pointer addresses the original matrix-mode register and scale command port without changing their raw scale values.
+local	Scene3D_SetupProjection|local:Scene3D_SetupProjection:line48|p	eyePositionWords	keep	The local aliases the three eye-position words for the original explicit zero stores.

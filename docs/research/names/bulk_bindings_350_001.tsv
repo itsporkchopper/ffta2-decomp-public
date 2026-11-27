@@ -1,0 +1,5 @@
+field	Scene3D_DrawBackdropGradient|field:Fl.f0|f0	weatherTextureReadPending	keep	The original command handler sets this context bit after requesting weather texture data and the poller clears it after the file-read wait.
+field	Scene3D_DrawBackdropGradient|field:Fl.f1|f1	weatherTextureUploadPending	keep	The original texture constructor queues uploads and request state two polls their transfers before request release lets this context wait bit clear.
+type	Scene3D_DrawBackdropGradient|type|Fl	Scene3DBackdropEnvironmentFlags	keep	This four-byte context flag view retains original signed bits for texture lifecycle and the independent backdrop polygon attribute.
+field	Scene3D_DrawBackdropGradient|field:BackdropGradientContextPrefix.fl|fl	environmentFlags	keep	The original context word supplies the backdrop polygon attribute while its other texture lifecycle and raw control bits remain unchanged.
+local	Scene3D_DrawBackdropGradient|local:Scene3D_DrawBackdropGradient:line64|limy	viewCoverageHeight	keep	This original local is 0xc0 or 0xc1000 divided by adjusted view scale and bounds vertical rejection and bottom-fill coverage.

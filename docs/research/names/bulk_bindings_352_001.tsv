@@ -1,0 +1,16 @@
+field	Scene3D_PollWeatherAndBackdropLoads|field:Fl.f0|f0	weatherTextureReadPending	keep	The original bit waits for pending map reads before texture creation and also pauses the command stream after a texture-read request.
+field	Scene3D_PollWeatherAndBackdropLoads|field:Fl.f1|f1	weatherTextureRequestPending	keep	The original bit waits for UI request inactivity before freeing source storage while the receiver retains null and missing-request inactivity paths.
+type	Scene3D_PollWeatherAndBackdropLoads|type|Fl	Scene3DEnvironmentTextureLoadFlags	keep	This four-byte signed-bitfield view exposes only the original file-read and UI-request waiting bits.
+field	Scene3D_PollWeatherAndBackdropLoads|field:S.f38|f38	weatherTextureResourceId	keep	The original byte is passed as the weather texture-name format argument after the file-read wait.
+field	Scene3D_PollWeatherAndBackdropLoads|field:S.fl|fl	textureLoadFlags	keep	The original context word tracks texture read and request-wait phases while other bits remain unclassified.
+field	Scene3D_PollWeatherAndBackdropLoads|field:S.p6c|p6c	weatherTextureDataBuffer	keep	The original pointer supplies texture creation input and is freed and cleared only after the request inactivity query succeeds.
+field	Scene3D_PollWeatherAndBackdropLoads|field:S.p70|p70	weatherTexture	keep	The original stores the texture constructor result here and passes the same pointer to the request inactivity query.
+field	Scene3D_PollWeatherAndBackdropLoads|field:S.f80|f80	weatherCommandDataAddress	keep	This nonzero word supplies weather command data alongside the separate reader at context offset 0x88.
+field	Scene3D_PollWeatherAndBackdropLoads|field:S.f84|f84	backdropCommandDataAddress	keep	This nonzero word supplies backdrop command data alongside the separate reader at context offset 0x90.
+field	Scene3D_PollWeatherAndBackdropLoads|field:S.f88|f88	weatherCommandReader	keep	The original eight-byte reader stores the weather buffer pointer and byte cursor initialized and advanced by the command helpers.
+field	Scene3D_PollWeatherAndBackdropLoads|field:S.f90|f90	backdropCommandReader	keep	The original eight-byte reader independently stores the backdrop buffer pointer and byte cursor.
+type	Scene3D_PollWeatherAndBackdropLoads|type|S	Scene3DWeatherBackdropLoadContextView	keep	The 0x98-byte view preserves the original texture pointers and separate readers with every opaque interval unchanged.
+param	Scene3D_PollWeatherAndBackdropLoads|param:Scene3D_PollWeatherAndBackdropLoads|s	environmentContext	keep	The incoming context supplies texture load control, source and texture pointers and both command readers.
+local	Scene3D_PollWeatherAndBackdropLoads|local:Scene3D_PollWeatherAndBackdropLoads:line29|a	weatherCommandsComplete	keep	This result remains true for absent weather command data or receives the weather stream completion result.
+local	Scene3D_PollWeatherAndBackdropLoads|local:Scene3D_PollWeatherAndBackdropLoads:line30|b	backdropCommandsComplete	keep	This result remains true for absent backdrop command data or receives the backdrop stream completion result.
+local	Scene3D_PollWeatherAndBackdropLoads|local:Scene3D_PollWeatherAndBackdropLoads:line31|buf	textureNameBuffer	keep	The original 0x40-byte stack buffer receives the formatted texture name before texture-cache creation.
