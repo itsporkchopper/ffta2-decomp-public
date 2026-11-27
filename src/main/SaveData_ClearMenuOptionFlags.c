@@ -1,9 +1,9 @@
 #include "types.h"
-extern u32 *func_020a0c74(void);
+extern u32 *SaveData_GetMenuOptionFlags(void);
 void SaveData_ClearMenuOptionFlags(void) {
-    func_020a0c74();
-    *func_020a0c74() &= ~1;
-    *func_020a0c74() &= ~2;
-    *func_020a0c74() &= ~4;
-    *func_020a0c74() &= ~0x10;
+    SaveData_GetMenuOptionFlags();
+    *SaveData_GetMenuOptionFlags() &= ~1;
+    *SaveData_GetMenuOptionFlags() &= ~2;
+    *SaveData_GetMenuOptionFlags() &= ~4;
+    *SaveData_GetMenuOptionFlags() &= ~0x10;
 }

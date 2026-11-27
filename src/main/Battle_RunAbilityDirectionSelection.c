@@ -19,7 +19,7 @@ extern void UiTextPanel_Show(u32 a, u32 b, u32 c, u32 d);
 extern u32 Dir_FromDelta(s32 a, s32 b);
 extern u32 Pad_GetPressed(void);
 extern u32 Battle_ApplyDirectionTouchInput(u32 fallbackInputMask, u8 *unitActor, u8 *requestedDirectionOut, u8 *touchAnchorDirectionInOut);
-extern u32 *func_020a0c74(void);
+extern u32 *SaveData_GetMenuOptionFlags(void);
 extern void Sound_PlayMenuEffect(u32 a);
 extern void UnitActor_QueueTurnByUnit(u32 a, u32 b, u32 c);
 extern void UiTextPanel_HideGroup(u32 a);
@@ -114,7 +114,7 @@ u32 Battle_RunAbilityDirectionSelection(u32 targetSelectionOut, u8 *battleContex
                 r6 = touchInputMask;
                 goto norm;
             }
-            if (((Fl *)func_020a0c74())->b0 == 0) {
+            if (((Fl *)SaveData_GetMenuOptionFlags())->b0 == 0) {
 norm:
                 if (r6 & 0x20) requestedDirection = 1;
                 else if (r6 & 0x10) requestedDirection = 2;

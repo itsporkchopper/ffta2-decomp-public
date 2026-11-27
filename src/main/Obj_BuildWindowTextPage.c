@@ -28,7 +28,7 @@ extern u8 *Text_ResolveSubstitution(u32 v, s32 *out);
 extern u32 Text_GetLineLength(u8 *s);
 extern s32 HitRects_InitIndexedStorage(s32 v);
 extern s32 FX_ModS32(s32 a, s32 b);
-extern u32 *func_020a0c74(void);
+extern u32 *SaveData_GetMenuOptionFlags(void);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void MI_CpuCopy8(void *src, void *dst, s32 n);
 extern void *Mem_AllocSigned(s32 heap, s32 size);
@@ -146,7 +146,7 @@ inner_body:
             rowPaletteOffsets[rowByteCount] = currentPaletteOffset;
             switch (pageState->revealDelayMode) {
             case 0:
-                if ((((*func_020a0c74()) << 30) >> 31) == 1) rowRevealDelays[rowByteCount] = 2;
+                if ((((*SaveData_GetMenuOptionFlags()) << 30) >> 31) == 1) rowRevealDelays[rowByteCount] = 2;
                 else rowRevealDelays[rowByteCount] = 0;
                 break;
             case 1:
@@ -212,7 +212,7 @@ plain:
     rowPaletteOffsets[rowByteCount] = currentPaletteOffset;
     switch (pageState->revealDelayMode) {
     case 0:
-        if ((((*func_020a0c74()) << 30) >> 31) == 1) rowRevealDelays[rowByteCount] = 2;
+        if ((((*SaveData_GetMenuOptionFlags()) << 30) >> 31) == 1) rowRevealDelays[rowByteCount] = 2;
         else rowRevealDelays[rowByteCount] = 0;
         break;
     case 1:
@@ -225,7 +225,7 @@ plain:
         rowPaletteOffsets[rowByteCount] = currentPaletteOffset;
         switch (pageState->revealDelayMode) {
         case 0:
-            if ((((*func_020a0c74()) << 30) >> 31) == 1) rowRevealDelays[rowByteCount] = 2;
+            if ((((*SaveData_GetMenuOptionFlags()) << 30) >> 31) == 1) rowRevealDelays[rowByteCount] = 2;
             else rowRevealDelays[rowByteCount] = 0;
             break;
         case 1:

@@ -22,7 +22,7 @@ extern void Scene_ReleaseUiResources(void);
 extern void UiResource_FreeLoadedData(u32);
 extern void UiTexture_ReleaseAll(void);
 extern void UiResource_ReleaseAllLoadRequests(void);
-extern void func_020b1950(void);
+extern void Scene_NoopUiCleanup(void);
 extern void ScriptVm_Destroy(void);
 extern void Mem_Free();
 extern void GraphicsHeap_Shutdown(void);
@@ -54,7 +54,7 @@ void Auction_ReleaseRuntimeResources(u32 *arg)
     gUiWindowSharedHelpLayoutResource = 0;
     UiTexture_ReleaseAll();
     UiResource_ReleaseAllLoadRequests();
-    func_020b1950();
+    Scene_NoopUiCleanup();
     if (gAuction.s->p[0x17] != 0) {
         ScriptVm_Destroy();
         Mem_Free();

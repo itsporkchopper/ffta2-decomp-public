@@ -80,7 +80,7 @@ extern const OptionsMenuMessageTable gSystemOptionsMenuMessageTableStorage;
 extern s32 Msg_MeasureMaxLineWidth(u32, s32);
 extern s32 Msg_GetString(u32, s32, s32);
 extern s32 Text_CountExpandedUnits(s32);
-extern F *func_020a0c74(void);
+extern F *SaveData_GetMenuOptionFlags(void);
 extern void MI_CpuFill8(void *, s32, s32);
 extern s32 Obj_CreateListWindow(void *, void *);
 extern void Obj_RequestOpenById(s32 id);
@@ -147,10 +147,10 @@ body1:
 cond1:
     if (optionIndex < 4) goto body1;
     mA = mA + mB + 0x28;
-    menuWorkspace.optionValues[0] = func_020a0c74()->b0;
-    menuWorkspace.optionValues[1] = func_020a0c74()->b1;
-    menuWorkspace.optionValues[2] = func_020a0c74()->b2;
-    menuWorkspace.optionValues[3] = func_020a0c74()->b4;
+    menuWorkspace.optionValues[0] = SaveData_GetMenuOptionFlags()->b0;
+    menuWorkspace.optionValues[1] = SaveData_GetMenuOptionFlags()->b1;
+    menuWorkspace.optionValues[2] = SaveData_GetMenuOptionFlags()->b2;
+    menuWorkspace.optionValues[3] = SaveData_GetMenuOptionFlags()->b4;
     menuWorkspace.helpMessageIds[0] = 0x90b7;
     menuWorkspace.helpMessageIds[1] = 0x90b8;
     menuWorkspace.helpMessageIds[2] = 0x90ba;
@@ -248,10 +248,10 @@ skip:
         (*(void (**)(s32))(taskContext + 0xc))(1);
     }
     UiTextPanel_HideById(1);
-    func_020a0c74()->b0 = menuWorkspace.optionValues[0];
-    func_020a0c74()->b1 = menuWorkspace.optionValues[1];
-    func_020a0c74()->b2 = menuWorkspace.optionValues[2];
-    func_020a0c74()->b4 = menuWorkspace.optionValues[3];
+    SaveData_GetMenuOptionFlags()->b0 = menuWorkspace.optionValues[0];
+    SaveData_GetMenuOptionFlags()->b1 = menuWorkspace.optionValues[1];
+    SaveData_GetMenuOptionFlags()->b2 = menuWorkspace.optionValues[2];
+    SaveData_GetMenuOptionFlags()->b4 = menuWorkspace.optionValues[3];
     for (;;) {
         if (Obj_GetStateById(menuWorkspace.optionsWindowId) == 5) {
             Obj_DestroyById(&menuWorkspace.optionsWindowId);

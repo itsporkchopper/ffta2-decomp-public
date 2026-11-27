@@ -5,7 +5,7 @@ extern struct { u32 f0; u32 f4_unused; G8 *listState; u32 selectedUnit; u8 equip
 typedef struct { u16 itemId; u8 b2; s8 quantity; } R;
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 ItemMenu_IsItemListed(u16 a, s32 b);
-extern u32 *func_020a0c74(void);
+extern u32 *SaveData_GetMenuOptionFlags(void);
 extern void Unit_CheckEquipmentCandidate(u32 a, void *b, u32 c, void *d);
 extern u32 Inventory_CountOwnedEntries(void);
 extern R *Inventory_GetOwnedEntryByOrdinal(u32 i);
@@ -24,7 +24,7 @@ s32 ItemMenu_BuildItemList(u16 *itemIds, u32 categoryIndex)
 
     MI_CpuFill8(itemIds, 0, 0x200);
     if (gItemMenuControlStateStorage.listState == 0 || (mode = gItemMenuControlStateStorage.listState->mode) == 2) {
-        u32 *r = func_020a0c74();
+        u32 *r = SaveData_GetMenuOptionFlags();
         i = 0;
         if (((r[0] << 29) >> 31) == 0) {
             goto c1;

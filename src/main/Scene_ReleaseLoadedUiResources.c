@@ -6,7 +6,7 @@ extern s32 Scene_GetSubmode(void);
 extern void Text_ReleaseInlineItemIconResources(s32 a);
 extern void UiTexture_ReleaseAll(void);
 extern void UiResource_ReleaseAllLoadRequests(void);
-extern void func_020b1950(void);
+extern void Scene_NoopUiCleanup(void);
 
 void Scene_ReleaseLoadedUiResources(void)
 {
@@ -23,5 +23,5 @@ void Scene_ReleaseLoadedUiResources(void)
     }
     UiTexture_ReleaseAll();
     UiResource_ReleaseAllLoadRequests();
-    func_020b1950();
+    Scene_NoopUiCleanup();
 }

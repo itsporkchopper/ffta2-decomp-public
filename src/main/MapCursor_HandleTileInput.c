@@ -2,7 +2,7 @@
 #pragma opt_loop_invariants off
 #pragma opt_lifetimes off
 typedef struct { u32 b0 : 1; } BF;
-extern BF *func_020a0c74(void);
+extern BF *SaveData_GetMenuOptionFlags(void);
 extern s32 Touch_GetPos(u8 *a, u8 *b);
 extern s32 HitRects_HasOtherHitAt(s32 a, u32 b, u32 c);
 extern void MapCursor_GetScreenPosition(s16 *x, s16 *y);
@@ -42,7 +42,7 @@ void MapCursor_HandleTileInput(u8 *cursor, u16 repeatKeys, u16 pressedKeys, s32 
     cursorBytes = cursor;
 
     fromTouch = 0;
-    bit = func_020a0c74()->b0;
+    bit = SaveData_GetMenuOptionFlags()->b0;
     tileX = (s8)cursorBytes[6];
     tileY = (s8)cursorBytes[8];
     minx = cursorBytes[0x12];

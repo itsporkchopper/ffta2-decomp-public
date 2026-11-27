@@ -116,7 +116,7 @@ extern s32 Unit_GetByBattleSlot(s32);
 extern u8 *UnitActor_FindByUnit(u8 *, u32);
 extern void UnitActor_GetEffectiveTilePosition(u8 *h, u8 *a, u8 *b);
 extern void Map_ProjectTileSurfacePosition(s16 *a, s16 *b, s16 *c, u32 tx, u32 ty);
-extern s32 func_02029dd8(s32);
+extern s32 Efx_GetIndexedAttachmentBattleSlot(s32);
 extern void MapCursor_GetTilePosition(s16 *a, s16 *b, s16 *c);
 extern void UnitActor_GetEffectAttachmentPosition(s32 a, s16 *v);
 extern void Battle_StartFourPointCameraMove(s32 a, s32 b, s32 c);
@@ -456,7 +456,7 @@ c21b:
             goto show;
         }
         case 2: {
-            u8 *h = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(func_02029dd8(gEfxCurrentCommandContext->attachmentIndex)));
+            u8 *h = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(Efx_GetIndexedAttachmentBattleSlot(gEfxCurrentCommandContext->attachmentIndex)));
             if (h == 0) break;
             UnitActor_GetEffectiveTilePosition(h, (u8 *)&tileX, (u8 *)&tileY);
             Map_ProjectTileSurfacePosition(&cameraFocusX, &cameraFocusY, &s46, (u8)tileX, (u8)tileY);
@@ -473,7 +473,7 @@ c21b:
             goto c2b;
 b2b:
             {
-                s32 hh = Unit_GetByBattleSlot(func_02029dd8(cursor));
+                s32 hh = Unit_GetByBattleSlot(Efx_GetIndexedAttachmentBattleSlot(cursor));
                 u8 *h;
                 if (hh == 0) goto n2b;
                 h = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, hh);

@@ -1,121 +1,121 @@
 #include "types.h"
 extern s32 abs(s32 a);
-extern s32 UnitList_CollectUnits(s32 a, s32 b, s32 *c, s32 d);
-extern s32 Unit_GetBattleSlotProperty(s32 a, s32 b);
-extern s32 Unit_TestFlagSafe(s32 a, s32 b);
-extern s32 func_02062228(s32 a, s32 b);
-extern s32 Unit_GetFootprintTiles(u8 *buf, s32 t, s32 a, s32 b);
-extern s32 Battle_AreTilesWithinOneStepAndHeightLimit(s32 a, s32 x, s32 y, s32 bx, s32 by);
-extern s32 Dir_CompareDeltaDirections(s8 *a, s8 *b);
-extern void MATH_QSort(u8 *base, s32 n, s32 size, void *cmp, s32 z);
+extern s32 UnitList_CollectUnits(s32 listMode, s32 b, s32 *unitsOut, s32 capacity);
+extern s32 Unit_GetBattleSlotProperty(s32 unit, s32 propertyId);
+extern s32 Unit_TestFlagSafe(s32 unit, s32 flagIndex);
+extern s32 func_02062228(s32 firstUnit, s32 secondUnit);
+extern s32 Unit_GetFootprintTiles(u8 *tilePairsOut, s32 unit, s32 originTileX, s32 originTileY);
+extern s32 Battle_AreTilesWithinOneStepAndHeightLimit(s32 movementSurfaceContext, s32 sourceTileX, s32 sourceTileY, s32 targetTileX, s32 targetTileY);
+extern s32 Dir_CompareDeltaDirections(s8 *firstDeltaPair, s8 *secondDeltaPair);
+extern void MATH_QSort(u8 *base, s32 elementCount, s32 size, void *comparator, s32 workBuffer);
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 #pragma opt_propagation off
-s32 Battle_CollectUnitFootprintTargetTiles(u8 *out, s32 ptr, s32 x, s32 y, u16 mode)
+s32 Battle_CollectUnitFootprintTargetTiles(u8 *tilePairsOut, s32 sourceUnit, s32 sourceTileX, s32 sourceTileY, u16 footprintTargetMode)
 {
-    s32 arr[12];
-    u8 buf[18];
+    s32 candidateUnits[12];
+    u8 footprintTilePairs[18];
     volatile u8 tmp1, tmp0;
-    u8 *o1;
-    u8 c0, c1, d0, d1;
-    s32 a1, a2;
-    s32 n, count, flag, idx, found, r8, t, m, j, i, k;
-    u8 *q;
-    n = UnitList_CollectUnits(5, 0, arr, 12);
-    flag = count = 0;
-    switch (mode) {
+    u8 *outputYByteBase;
+    u8 swapDeltaXByte, swapDeltaYByte, firstDeltaXByte, firstDeltaYByte;
+    s32 candidateTileX, candidateTileY;
+    s32 candidateUnitCount, targetTileCount, flag, candidateUnitIndex, matchingFootprintTileFound, r8, candidateUnit, footprintTileCount, footprintTileIndex, i, k;
+    u8 *tilePairCursor;
+    candidateUnitCount = UnitList_CollectUnits(5, 0, candidateUnits, 12);
+    flag = targetTileCount = 0;
+    switch (footprintTargetMode) {
     case 5: case 6: case 7: case 8: case 9: case 10:
-        if (out != 0) {
-            out[0] = x;
-            out[1] = y;
+        if (tilePairsOut != 0) {
+            tilePairsOut[0] = sourceTileX;
+            tilePairsOut[1] = sourceTileY;
         }
-        count++;
+        targetTileCount++;
         flag = 1;
     case 1: case 2: case 3: case 4:
-        r8 = Unit_GetBattleSlotProperty(ptr, 0x45);
-        idx = 0;
+        r8 = Unit_GetBattleSlotProperty(sourceUnit, 0x45);
+        candidateUnitIndex = 0;
         goto c1;
     b1:
-        t = arr[idx];
-        if (Unit_TestFlagSafe(t, 2) != 0) goto n1;
+        candidateUnit = candidateUnits[candidateUnitIndex];
+        if (Unit_TestFlagSafe(candidateUnit, 2) != 0) goto n1;
         if (flag != 0) {
-            if (func_02062228(ptr, t) != 0) goto n1;
+            if (func_02062228(sourceUnit, candidateUnit) != 0) goto n1;
         } else {
-            if (func_02062228(ptr, t) == 0) goto n1;
+            if (func_02062228(sourceUnit, candidateUnit) == 0) goto n1;
         }
-        a1 = Unit_GetBattleSlotProperty(t, 0x2e) & 0xff;
-        a2 = Unit_GetBattleSlotProperty(t, 0x2f) & 0xff;
-        found = 0;
-        m = Unit_GetFootprintTiles(buf, t, a1, a2);
-        j = 0;
+        candidateTileX = Unit_GetBattleSlotProperty(candidateUnit, 0x2e) & 0xff;
+        candidateTileY = Unit_GetBattleSlotProperty(candidateUnit, 0x2f) & 0xff;
+        matchingFootprintTileFound = 0;
+        footprintTileCount = Unit_GetFootprintTiles(footprintTilePairs, candidateUnit, candidateTileX, candidateTileY);
+        footprintTileIndex = 0;
         goto c2;
     b2:
-        q = &buf[j * 2];
-        if (Battle_AreTilesWithinOneStepAndHeightLimit(r8, x, y, q[0], q[1]) != 0) {
-            found = 1;
+        tilePairCursor = &footprintTilePairs[footprintTileIndex * 2];
+        if (Battle_AreTilesWithinOneStepAndHeightLimit(r8, sourceTileX, sourceTileY, tilePairCursor[0], tilePairCursor[1]) != 0) {
+            matchingFootprintTileFound = 1;
             goto e2;
         }
-        j++;
+        footprintTileIndex++;
     c2:
-        if (j < m) goto b2;
+        if (footprintTileIndex < footprintTileCount) goto b2;
     e2:
-        if (found == 0) goto n1;
-        if (out != 0) {
-            out[count * 2] = q[0];
-            out[count * 2 + 1] = q[1];
+        if (matchingFootprintTileFound == 0) goto n1;
+        if (tilePairsOut != 0) {
+            tilePairsOut[targetTileCount * 2] = tilePairCursor[0];
+            tilePairsOut[targetTileCount * 2 + 1] = tilePairCursor[1];
         }
-        count++;
+        targetTileCount++;
     n1:
-        idx++;
+        candidateUnitIndex++;
     c1:
-        if (idx < n) goto b1;
+        if (candidateUnitIndex < candidateUnitCount) goto b1;
     }
-    if (out != 0 && count != 0) {
+    if (tilePairsOut != 0 && targetTileCount != 0) {
         r8 = 0;
         goto c3;
     b3:
-        o1 = out + 1;
-        out[r8 * 2] -= x;
-        o1[r8 * 2] -= y;
+        outputYByteBase = tilePairsOut + 1;
+        tilePairsOut[r8 * 2] -= sourceTileX;
+        outputYByteBase[r8 * 2] -= sourceTileY;
         r8++;
     c3:
-        if (r8 < count) goto b3;
-        if (mode == 2) {
+        if (r8 < targetTileCount) goto b3;
+        if (footprintTargetMode == 2) {
             r8 = 1;
             goto c4;
         b4:
-            if (abs(((s8 *)out)[0] + ((s8 *)out)[r8 * 2]) + abs(((s8 *)out)[1] + ((s8 *)(out + r8 * 2))[1]) == 0) {
+            if (abs(((s8 *)tilePairsOut)[0] + ((s8 *)tilePairsOut)[r8 * 2]) + abs(((s8 *)tilePairsOut)[1] + ((s8 *)(tilePairsOut + r8 * 2))[1]) == 0) {
                 r8 = (r8 == 1) ? 2 : 1;
-                q = &out[r8 * 2];
-                c0 = q[0];
-                c1 = q[1];
-                d0 = out[0];
-                d1 = out[1];
-                tmp0 = c0;
-                tmp1 = c1;
-                out[r8 * 2] = d0;
-                q[1] = d1;
-                out[0] = c0;
-                out[1] = c1;
+                tilePairCursor = &tilePairsOut[r8 * 2];
+                swapDeltaXByte = tilePairCursor[0];
+                swapDeltaYByte = tilePairCursor[1];
+                firstDeltaXByte = tilePairsOut[0];
+                firstDeltaYByte = tilePairsOut[1];
+                tmp0 = swapDeltaXByte;
+                tmp1 = swapDeltaYByte;
+                tilePairsOut[r8 * 2] = firstDeltaXByte;
+                tilePairCursor[1] = firstDeltaYByte;
+                tilePairsOut[0] = swapDeltaXByte;
+                tilePairsOut[1] = swapDeltaYByte;
                 goto e4;
             }
             r8++;
         c4:
-            if (r8 < count) goto b4;
+            if (r8 < targetTileCount) goto b4;
             r8 = r8;
         e4:;
         } else {
-            MATH_QSort(out, count, 2, Dir_CompareDeltaDirections, 0);
+            MATH_QSort(tilePairsOut, targetTileCount, 2, Dir_CompareDeltaDirections, 0);
         }
         r8 = 0;
         goto c5;
     b5:
-        o1 = out + 1;
-        out[r8 * 2] += x;
-        o1[r8 * 2] += y;
+        outputYByteBase = tilePairsOut + 1;
+        tilePairsOut[r8 * 2] += sourceTileX;
+        outputYByteBase[r8 * 2] += sourceTileY;
         r8++;
     c5:
-        if (r8 < count) goto b5;
+        if (r8 < targetTileCount) goto b5;
     }
-    return count;
+    return targetTileCount;
 }

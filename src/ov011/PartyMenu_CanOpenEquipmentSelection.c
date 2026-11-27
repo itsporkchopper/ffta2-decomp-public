@@ -16,7 +16,7 @@ typedef struct {
 } Self;
 
 extern s32 Inventory_HasOwnedEquipment(void);
-extern G *func_020a0c74(void);
+extern G *SaveData_GetMenuOptionFlags(void);
 extern void *PartyMenu_GetSelectedEntry(Self *);
 extern s32 Inventory_CountOwnedEquipmentEntries(void);
 extern s32 Inventory_CountOwnedCategorySevenEntries(void);
@@ -32,7 +32,7 @@ s32 PartyMenu_CanOpenEquipmentSelection(Self *self) {
     if (Inventory_HasOwnedEquipment() == 0) {
         return 0;
     }
-    if (!func_020a0c74()->f2) {
+    if (!SaveData_GetMenuOptionFlags()->f2) {
         return 1;
     }
     obj = PartyMenu_GetSelectedEntry(self);

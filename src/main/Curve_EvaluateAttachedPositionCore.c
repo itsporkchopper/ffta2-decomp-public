@@ -20,7 +20,7 @@ extern s32 DualScreen3D_IsEnabled(void);
 extern void Map_GetViewPosition(s16 *a, s16 *b);
 extern M *DualScreen3D_GetRenderState(void);
 extern s32 Efx_GetAttachmentBattleSlot(s32 a);
-extern s32 func_02029dd8(s32 a);
+extern s32 Efx_GetIndexedAttachmentBattleSlot(s32 a);
 extern s32 Unit_GetByBattleSlot(s32 a);
 extern s32 Battle_GetContext(void);
 extern double _dflt(s32 a);
@@ -224,7 +224,7 @@ s32 Curve_EvaluateAttachedPositionCore(A *descriptor, S *transform, M *cachedAtt
         }
         TAIL;
     case 2: {
-        s32 secondaryAttachmentSlot = func_02029dd8(contextIndex);
+        s32 secondaryAttachmentSlot = Efx_GetIndexedAttachmentBattleSlot(contextIndex);
         if (secondaryAttachmentSlot == -1) goto L_bd8;
         attachmentUnit = Unit_GetByBattleSlot(secondaryAttachmentSlot);
         goto L_5a8;
@@ -242,7 +242,7 @@ s32 Curve_EvaluateAttachedPositionCore(A *descriptor, S *transform, M *cachedAtt
             goto L3c;
         L3b:
             {
-                u8 *scannedAttachmentActor = UnitActor_FindByUnit((u8 *)(base + 0x9c00), Unit_GetByBattleSlot(func_02029dd8(attachmentEntryIndex)));
+                u8 *scannedAttachmentActor = UnitActor_FindByUnit((u8 *)(base + 0x9c00), Unit_GetByBattleSlot(Efx_GetIndexedAttachmentBattleSlot(attachmentEntryIndex)));
                 if (scannedAttachmentActor != 0) {
                     u8 scannedAttachmentTileX, scannedAttachmentTileY;
                     UnitActor_GetEffectiveTilePosition(scannedAttachmentActor, &scannedAttachmentTileX, &scannedAttachmentTileY);

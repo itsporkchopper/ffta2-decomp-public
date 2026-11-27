@@ -41,7 +41,7 @@ extern void MI_CpuCopy8(void *, void *, u32);
 extern u32 Curve_EvaluateColorChannels(void *, u32);
 extern void Curve_EvaluateVector(void *, void *, u32);
 extern s32 Efx_GetAttachmentBattleSlot(s32);
-extern s32 func_02029dd8(s32);
+extern s32 Efx_GetIndexedAttachmentBattleSlot(s32);
 extern s32 Unit_GetByBattleSlot(s32);
 extern u32 UnitActor_FindByUnit(void *, u32);
 extern void BattleEffect_ApplyActorColorRotationAndScale(O *, S *, u32, s32);
@@ -140,13 +140,13 @@ void BattleEffect_UpdateActorPaletteAndTransforms(S *element)
             BattleEffect_ApplyActorColorRotationAndScale(effectDefinition, element, attachmentActor, actorColorBgr555);
             return;
         case 2:
-            selectedTargetActor = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(func_02029dd8(*(s8 *)(element->emissionNode + 0x10b))));
+            selectedTargetActor = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(Efx_GetIndexedAttachmentBattleSlot(*(s8 *)(element->emissionNode + 0x10b))));
             if (selectedTargetActor == 0) return;
             BattleEffect_ApplyActorColorRotationAndScale(effectDefinition, element, selectedTargetActor, actorColorBgr555);
             return;
         case 3:
             xa_3 = Efx_GetAttachmentBattleSlot(*(s8 *)(element->emissionNode + 0x10b));
-            ya = func_02029dd8(*(s8 *)(element->emissionNode + 0x10b));
+            ya = Efx_GetIndexedAttachmentBattleSlot(*(s8 *)(element->emissionNode + 0x10b));
             xa_3 = Unit_GetByBattleSlot(xa_3);
             ya = Unit_GetByBattleSlot(ya);
             xa_3 = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, xa_3);
@@ -169,7 +169,7 @@ void BattleEffect_UpdateActorPaletteAndTransforms(S *element)
             ic = 0;
             goto ci4;
         bi4:
-            excludedTargetUnit = Unit_GetByBattleSlot(func_02029dd8(ic));
+            excludedTargetUnit = Unit_GetByBattleSlot(Efx_GetIndexedAttachmentBattleSlot(ic));
             if (excludedTargetUnit == 0) {
                 ic = (*(struct { u8 pad[0x1ef]; u8 n; } **)pn)->n;
                 goto ei4;
@@ -192,7 +192,7 @@ void BattleEffect_UpdateActorPaletteAndTransforms(S *element)
             colorTargetIndex = 0;
             goto c5;
         b5:
-            targetActor = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(func_02029dd8(colorTargetIndex)));
+            targetActor = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(Efx_GetIndexedAttachmentBattleSlot(colorTargetIndex)));
             if (targetActor == 0) return;
             BattleEffect_ApplyActorColorRotationAndScale(effectDefinition, element, targetActor, actorColorBgr555);
             colorTargetIndex++;
@@ -206,7 +206,7 @@ void BattleEffect_UpdateActorPaletteAndTransforms(S *element)
             combinedColorTargetIndex = 0;
             goto c6;
         b6:
-            combinedActor = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(func_02029dd8(combinedColorTargetIndex)));
+            combinedActor = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(Efx_GetIndexedAttachmentBattleSlot(combinedColorTargetIndex)));
             if (combinedActor == 0) return;
             BattleEffect_ApplyActorColorRotationAndScale(effectDefinition, element, combinedActor, actorColorBgr555);
             combinedColorTargetIndex++;
@@ -225,7 +225,7 @@ void BattleEffect_UpdateActorPaletteAndTransforms(S *element)
             if (otherThanAttachmentActorCursor != 0) goto b7;
             return;
         case 8:
-            z8 = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(func_02029dd8(*(s8 *)(element->emissionNode + 0x10b))));
+            z8 = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(Efx_GetIndexedAttachmentBattleSlot(*(s8 *)(element->emissionNode + 0x10b))));
             otherThanTargetActorCursor = *(u32 *)(g + 0xc358);
             goto c8;
         b8:
@@ -261,7 +261,7 @@ void BattleEffect_UpdateActorPaletteAndTransforms(S *element)
         BattleEffect_ApplyPaletteOffsetsAndActorTransforms(effectDefinition, element, paletteRecord, redOffset, greenOffset, blueOffset);
         return;
     case 2:
-        xb = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(func_02029dd8(*(s8 *)(element->emissionNode + 0x10b))));
+        xb = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(Efx_GetIndexedAttachmentBattleSlot(*(s8 *)(element->emissionNode + 0x10b))));
         if (xb == 0) return;
         paletteRecord = BattleEffect_FindActorPaletteRecord(element, xb);
         if (paletteRecord == 0) return;
@@ -269,7 +269,7 @@ void BattleEffect_UpdateActorPaletteAndTransforms(S *element)
         return;
     case 3:
         xb = Efx_GetAttachmentBattleSlot(*(s8 *)(element->emissionNode + 0x10b));
-        yb = func_02029dd8(*(s8 *)(element->emissionNode + 0x10b));
+        yb = Efx_GetIndexedAttachmentBattleSlot(*(s8 *)(element->emissionNode + 0x10b));
         xb = Unit_GetByBattleSlot(xb);
         yb = Unit_GetByBattleSlot(yb);
         xb = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, xb);
@@ -295,7 +295,7 @@ void BattleEffect_UpdateActorPaletteAndTransforms(S *element)
         paletteExclusionIndex = 0;
         goto e4ic;
     e4ib:
-        paletteTargetUnit = Unit_GetByBattleSlot(func_02029dd8(paletteExclusionIndex));
+        paletteTargetUnit = Unit_GetByBattleSlot(Efx_GetIndexedAttachmentBattleSlot(paletteExclusionIndex));
         if (xb == UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, paletteTargetUnit)) goto e4ie;
         paletteExclusionIndex++;
     e4ic:
@@ -316,7 +316,7 @@ void BattleEffect_UpdateActorPaletteAndTransforms(S *element)
         paletteTargetIndex = 0;
         goto e5c;
     e5b:
-        xb = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(func_02029dd8(paletteTargetIndex)));
+        xb = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(Efx_GetIndexedAttachmentBattleSlot(paletteTargetIndex)));
         if (xb == 0) return;
         paletteRecord = BattleEffect_FindActorPaletteRecord(element, xb);
         if (paletteRecord == 0) return;
@@ -334,7 +334,7 @@ void BattleEffect_UpdateActorPaletteAndTransforms(S *element)
         paletteCombinedTargetIndex = 0;
         goto e6c;
     e6b:
-        xb = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(func_02029dd8(paletteCombinedTargetIndex)));
+        xb = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(Efx_GetIndexedAttachmentBattleSlot(paletteCombinedTargetIndex)));
         if (xb == 0) return;
         paletteRecord = BattleEffect_FindActorPaletteRecord(element, xb);
         if (paletteRecord == 0) return;
@@ -359,7 +359,7 @@ void BattleEffect_UpdateActorPaletteAndTransforms(S *element)
         if (xb != 0) goto e7b;
         return;
     case 8:
-        excludedPaletteActor = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(func_02029dd8(*(s8 *)(element->emissionNode + 0x10b))));
+        excludedPaletteActor = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(Efx_GetIndexedAttachmentBattleSlot(*(s8 *)(element->emissionNode + 0x10b))));
         xb = *(u32 *)(g + 0xc358);
         g = (u8 *)excludedPaletteActor;
         goto e8c;

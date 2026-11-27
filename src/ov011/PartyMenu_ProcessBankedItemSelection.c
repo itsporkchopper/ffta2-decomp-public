@@ -63,7 +63,7 @@ extern void PartyMenu_UpdateVisibleBankItemIcons(void *);
 extern void UiElements_ClearTextUploadMarks(void *);
 extern s32 Unit_GetEquipmentSlotAbilityLossMask(void *, u32);
 typedef struct { u32 f0 : 1; u32 f1 : 1; u32 f2 : 1; } Gf;
-extern Gf *func_020a0c74(void);
+extern Gf *SaveData_GetMenuOptionFlags(void);
 extern void PartyMenu_BeginLinkedWindowHide(void *);
 extern void PartyMenu_EquipSelectedBankedItem(void *, void *);
 extern u32 PartyMenu_SelectItemValidationMessageId(u32, u32);
@@ -147,7 +147,7 @@ s32 PartyMenu_ProcessBankedItemSelection(Obj *o, Msg *m)
         return 0;
     }
     o->h212 = 0xffff;
-    if (func_020a0c74()->f2 == 0) {
+    if (SaveData_GetMenuOptionFlags()->f2 == 0) {
         o->h212 = PartyMenu_SelectItemValidationMessageId(e->c, *e->a);
         if (o->sub != 0) {
             o->sub->ba = 0xb;

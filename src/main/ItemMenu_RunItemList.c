@@ -98,7 +98,7 @@ extern void ItemMenu_LoadAbilityPreviewResources(void);
 extern s32 UiWindow_GetDefaultNumericWindowState(void);
 extern s32 ItemMenu_PollAbilityPreviewLoads(void);
 extern u16 *Unit_GetProperty(void *, s32);
-extern void *func_020a0c74(void);
+extern void *SaveData_GetMenuOptionFlags(void);
 extern void Unit_CheckEquipmentCandidate(void *, void *, s32, void *);
 extern s32 Inventory_GetOwnedCount(s32);
 extern s32 ItemMenu_GetItemCategory(u32);
@@ -226,7 +226,7 @@ void ItemMenu_RunItemList(ItemMenuYieldAccess *task)
         goto L_929c;
     }
     equippedItemId = Unit_GetProperty(gItemMenuControlStateStorage.unit, 0x25)[gItemMenuControlStateStorage.equipmentSlot];
-    if (((ItemMenuCategoryGateAccess *)func_020a0c74())->b2 == 1) {
+    if (((ItemMenuCategoryGateAccess *)SaveData_GetMenuOptionFlags())->b2 == 1) {
         r4 = 0;
         goto c_fill;
     b_fill:

@@ -63,7 +63,7 @@ extern void Scene_ReleaseUiResources(void);
 extern void UiResource_FreeLoadedData(void *);
 extern void UiTexture_ReleaseAll(void);
 extern void UiResource_ReleaseAllLoadRequests(void);
-extern void func_020b1950(void);
+extern void Scene_NoopUiCleanup(void);
 extern void SystemData_FreeTable(s32);
 extern void WorldMap_FadeOutAndUnloadMusic(Self *, s32);
 extern void GraphicsHeap_Shutdown(void);
@@ -121,7 +121,7 @@ void WorldMap_Exit(Self *self)
     gUiWindowSharedHelpLayoutResource = 0;
     UiTexture_ReleaseAll();
     UiResource_ReleaseAllLoadRequests();
-    func_020b1950();
+    Scene_NoopUiCleanup();
     SystemData_FreeTable(8);
     SystemData_FreeTable(9);
     SystemData_FreeTable(0xb);

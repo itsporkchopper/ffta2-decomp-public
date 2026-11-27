@@ -4,7 +4,7 @@ extern G *gEfxCurrentInstance;
 extern struct { u8 pad[0x1e8]; s32 n; } data_0212876c;
 extern s32 data_02128854[];
 extern s32 Util_ZeroToOne(s32 a);
-s32 func_02029dd8(s32 i)
+s32 Efx_GetIndexedAttachmentBattleSlot(s32 i)
 {
     s32 r;
     if (gEfxCurrentInstance->c == 0) {

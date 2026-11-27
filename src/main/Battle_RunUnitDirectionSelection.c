@@ -23,7 +23,7 @@ extern u8 Battle_GetPreferredUnitFacingDirection(u32, u32, u32);
 extern void Battle_RemoveFirstActionCommand(u8 *);
 extern u32 Pad_GetPressed(void);
 extern u32 Battle_ApplyDirectionTouchInput(u32, DirectionSelectionActorView *, u8 *, u8 *);
-extern void *func_020a0c74(void);
+extern void *SaveData_GetMenuOptionFlags(void);
 extern void Sound_PlayMenuEffect(u32);
 extern void UnitActor_QueueTurnByUnit(u32, u32, u32);
 extern void UnitActor_QueueStateAnimationByUnit(u8 *, u32, u32);
@@ -88,7 +88,7 @@ u32 Battle_RunUnitDirectionSelection(u32 actorManager, DirectionSelectionActorVi
             if (!(effectiveInputMask & 0xf0)) touchInputMask = Battle_ApplyDirectionTouchInput(0, unitActor, &directionSelectionWorkspace.requestedDirection, &directionSelectionWorkspace.touchAnchorDirection);
             if (touchInputMask != 0) { effectiveInputMask = touchInputMask; goto dpad; }
         }
-        if (!((Fl *)func_020a0c74())->f0) {
+        if (!((Fl *)SaveData_GetMenuOptionFlags())->f0) {
 dpad:
             if (effectiveInputMask & 0x20) directionSelectionWorkspace.requestedDirection = 1;
             else if (effectiveInputMask & 0x10) directionSelectionWorkspace.requestedDirection = 2;

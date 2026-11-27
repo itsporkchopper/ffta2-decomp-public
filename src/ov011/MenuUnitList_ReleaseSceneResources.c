@@ -11,7 +11,7 @@ extern void SystemData_FreeTable(s32);
 extern void MsgGroup_Unload(s32);
 extern void UiTexture_ReleaseAll(void);
 extern void UiResource_ReleaseAllLoadRequests(void);
-extern void func_020b1950(void);
+extern void Scene_NoopUiCleanup(void);
 extern void GraphicsHeap_Shutdown(void);
 
 void MenuUnitList_ReleaseSceneResources(void) {
@@ -34,6 +34,6 @@ void MenuUnitList_ReleaseSceneResources(void) {
     MsgGroup_Unload(0x34);
     UiTexture_ReleaseAll();
     UiResource_ReleaseAllLoadRequests();
-    func_020b1950();
+    Scene_NoopUiCleanup();
     GraphicsHeap_Shutdown();
 }

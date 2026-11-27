@@ -3,7 +3,7 @@ typedef struct { u8 pad[0x208]; s32 f208; } S;
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 Battle_GetContext(void);
 extern s32 ResourceLoad_GetEntryPlacementTileCount(void);
-s32 func_0206a2a8(S *s)
+s32 ScriptBuiltin_GetEntryPlacementTileCount(S *s)
 {
     s->f208 = ResourceLoad_GetEntryPlacementTileCount();
     return 2;

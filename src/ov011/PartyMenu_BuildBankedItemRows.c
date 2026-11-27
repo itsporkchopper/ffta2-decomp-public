@@ -61,7 +61,7 @@ typedef struct {
     u32 b2 : 1;
 } Flags;
 
-extern Flags *func_020a0c74(void);
+extern Flags *SaveData_GetMenuOptionFlags(void);
 extern u32 Msg_GetString(u16, s32, s32);
 extern u16 *Unit_GetProperty(void *, s32);
 extern void UiList_SetScrollAndSelection(void *, s32, s32, s32);
@@ -116,7 +116,7 @@ b3:
     }
     if (t->b3 == 0) {
         z = Unit_CheckEquipmentCandidate(o, p, t->b2, &flag);
-        if (func_020a0c74()->b2 == 1 && flag == 0) {
+        if (SaveData_GetMenuOptionFlags()->b2 == 1 && flag == 0) {
             goto next3;
         }
     }

@@ -35,7 +35,7 @@ extern void Scene_ReleaseUiResources(void);
 extern void UiResource_FreeLoadedData(u32 a);
 extern void UiTexture_ReleaseAll(void);
 extern void UiResource_ReleaseAllLoadRequests(void);
-extern void func_020b1950(void);
+extern void Scene_NoopUiCleanup(void);
 extern void Mem_Free(void *a);
 extern void GraphicsHeap_Shutdown(void);
 extern void WorldMap_ResetMenuSelectionsAndResumeStates(void);
@@ -84,7 +84,7 @@ void SaveMenu_Shutdown(TaskContextAccess *taskContext)
     gUiWindowSharedHelpLayoutResource = 0;
     UiTexture_ReleaseAll();
     UiResource_ReleaseAllLoadRequests();
-    func_020b1950();
+    Scene_NoopUiCleanup();
     Mem_Free(gSaveMenuSlotIoBuffer);
     Mem_Free(gSaveMenuRewriteSourceBuffer);
     Mem_Free(gSaveMenu);

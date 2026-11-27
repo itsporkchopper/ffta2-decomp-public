@@ -44,7 +44,7 @@ extern void Scene_ReleaseUiResources(void);
 extern void UiResource_FreeLoadedData(s32);
 extern void UiTexture_ReleaseAll(void);
 extern void UiResource_ReleaseAllLoadRequests(void);
-extern void func_020b1950(void);
+extern void Scene_NoopUiCleanup(void);
 extern void Auction_ReleaseSharedDataTables(void);
 extern void Mem_Free(s32);
 extern void GraphicsHeap_Shutdown(void);
@@ -111,7 +111,7 @@ cond:
     UiResource_FreeLoadedData(gWorldMapMiniRuntimeState->mapLayoutId);
     UiTexture_ReleaseAll();
     UiResource_ReleaseAllLoadRequests();
-    func_020b1950();
+    Scene_NoopUiCleanup();
     Auction_ReleaseSharedDataTables();
     if (gWorldMapMiniRuntimeState->characterRegionBackup != 0) Mem_Free(gWorldMapMiniRuntimeState->characterRegionBackup);
     if (gWorldMapMiniRuntimeState->characterPrefixBackup != 0) Mem_Free(gWorldMapMiniRuntimeState->characterPrefixBackup);

@@ -26,7 +26,7 @@ extern void Efx_ReleaseSceneRuntimeResources(void);
 extern void Scene_ReleaseUiResources(void);
 extern void UiTexture_ReleaseAll(void);
 extern void UiResource_ReleaseAllLoadRequests(void);
-extern void func_020b1950(void);
+extern void Scene_NoopUiCleanup(void);
 extern void GraphicsHeap_Shutdown(void);
 
 void StaffRoll_StateStep(StaffRollTaskAccess *self)
@@ -72,7 +72,7 @@ void StaffRoll_StateStep(StaffRollTaskAccess *self)
         Scene_ReleaseUiResources();
         UiTexture_ReleaseAll();
         UiResource_ReleaseAllLoadRequests();
-        func_020b1950();
+        Scene_NoopUiCleanup();
         GraphicsHeap_Shutdown();
         self->state = 1;
         break;

@@ -1,74 +1,74 @@
 #include "types.h"
-typedef struct { u8 pad[0x20]; u32 f20; } R;
-extern u32 *Battle_GetCurrentAiActionList(u32 a);
-extern R *Battle_FindAiAbilityUnitRecordInList(u32 *l, s32 a, s32 b);
-extern s32 Battle_BuildAiAbilityTargetPositionCandidates(u8 *o, s32 a, s32 b, s32 c);
-extern void Battle_SortAiPositionCandidates(u8 *o, s32 a, s32 b);
-extern u8 *Battle_GetAiPositionCandidate(u8 *o, s32 i);
-extern s32 Ability_SkipsTargetTileOccupantRequirement(s32 a);
-extern s32 Unit_FootprintContainsTile(u32 a, u32 b, u32 c, u32 d, u32 e);
-extern u32 Unit_FindAtTile(u32 a, u32 b);
-extern u32 Unit_GetBattleSlotProperty(u32 id, u32 k);
-extern s32 Battle_FindUnitReachableDestinationTowardTile(u8 *o, u32 a, u32 b, u8 *c, u8 *d);
-s32 Battle_SelectAiAbilityTargetPosition(u8 *self, s32 a, s32 b, s32 c, s32 d, u8 *e, u8 *f, u8 *g, u8 *h)
+typedef struct { u8 pad[0x20]; u32 candidateFlags; } AiActionCandidateFlagsView;
+extern u32 *Battle_GetCurrentAiActionList(u32 aiRuntime);
+extern AiActionCandidateFlagsView *Battle_FindAiAbilityUnitRecordInList(u32 *actionList, s32 abilityId, s32 targetUnitId);
+extern s32 Battle_BuildAiAbilityTargetPositionCandidates(u8 *aiRuntime, s32 abilityId, s32 targetUnitId, s32 movementSearchLimit);
+extern void Battle_SortAiPositionCandidates(u8 *aiRuntime, s32 primarySortMode, s32 secondarySortMode);
+extern u8 *Battle_GetAiPositionCandidate(u8 *aiRuntime, s32 candidateIndex);
+extern s32 Ability_SkipsTargetTileOccupantRequirement(s32 abilityId);
+extern s32 Unit_FootprintContainsTile(u32 unitId, u32 originTileX, u32 originTileY, u32 tileX, u32 tileY);
+extern u32 Unit_FindAtTile(u32 tileX, u32 tileY);
+extern u32 Unit_GetBattleSlotProperty(u32 unitId, u32 propertyId);
+extern s32 Battle_FindUnitReachableDestinationTowardTile(u8 *aiRuntime, u32 targetTileX, u32 targetTileY, u8 *destinationXOut, u8 *destinationYOut);
+s32 Battle_SelectAiAbilityTargetPosition(u8 *aiRuntime, s32 abilityId, s32 targetUnitId, s32 primarySortMode, s32 secondarySortMode, u8 *targetTileOut, u8 *originTileOut, u8 *currentOriginTile, u8 *fallbackDestinationTile)
 {
-    s32 n;
-    u32 q;
-    s32 i;
-    u8 *p;
-    R *r;
-    u8 t0, t1;
-    if (h == 0 || (h != 0 && *h != 0xff)) {
-        r = Battle_FindAiAbilityUnitRecordInList(Battle_GetCurrentAiActionList((u32)self), a, b);
-        if (r == 0) return -1;
-        if (r->f20 & 0x40) return -1;
+    s32 positionCandidateCount;
+    u32 targetTileUnit;
+    s32 positionCandidateIndex;
+    u8 *positionCandidate;
+    AiActionCandidateFlagsView *actionCandidate;
+    u8 reachableDestinationX, reachableDestinationY;
+    if (fallbackDestinationTile == 0 || (fallbackDestinationTile != 0 && *fallbackDestinationTile != 0xff)) {
+        actionCandidate = Battle_FindAiAbilityUnitRecordInList(Battle_GetCurrentAiActionList((u32)aiRuntime), abilityId, targetUnitId);
+        if (actionCandidate == 0) return -1;
+        if (actionCandidate->candidateFlags & 0x40) return -1;
     }
-    n = Battle_BuildAiAbilityTargetPositionCandidates(self, a, b, (s16)(f != 0 ? 0xff : 0));
-    if (n <= 0) return -1;
-    Battle_SortAiPositionCandidates(self, c, d);
-    i = 0;
+    positionCandidateCount = Battle_BuildAiAbilityTargetPositionCandidates(aiRuntime, abilityId, targetUnitId, (s16)(originTileOut != 0 ? 0xff : 0));
+    if (positionCandidateCount <= 0) return -1;
+    Battle_SortAiPositionCandidates(aiRuntime, primarySortMode, secondarySortMode);
+    positionCandidateIndex = 0;
     goto cd;
 bd:
-    p = Battle_GetAiPositionCandidate(self, i);
-    if (Ability_SkipsTargetTileOccupantRequirement(a) != 0) goto L1;
-    if (Unit_FootprintContainsTile(*(u32 *)self, p[0], p[1], p[2], p[3]) != 0) goto L1;
-    q = Unit_FindAtTile(p[2], p[3]);
-    if (q == 0 || q == *(u32 *)self) goto nx;
-    if (Unit_FootprintContainsTile(q, Unit_GetBattleSlotProperty(q, 0x2e) & 0xff, Unit_GetBattleSlotProperty(q, 0x2f) & 0xff, p[2], p[3]) == 0) goto nx;
+    positionCandidate = Battle_GetAiPositionCandidate(aiRuntime, positionCandidateIndex);
+    if (Ability_SkipsTargetTileOccupantRequirement(abilityId) != 0) goto L1;
+    if (Unit_FootprintContainsTile(*(u32 *)aiRuntime, positionCandidate[0], positionCandidate[1], positionCandidate[2], positionCandidate[3]) != 0) goto L1;
+    targetTileUnit = Unit_FindAtTile(positionCandidate[2], positionCandidate[3]);
+    if (targetTileUnit == 0 || targetTileUnit == *(u32 *)aiRuntime) goto nx;
+    if (Unit_FootprintContainsTile(targetTileUnit, Unit_GetBattleSlotProperty(targetTileUnit, 0x2e) & 0xff, Unit_GetBattleSlotProperty(targetTileUnit, 0x2f) & 0xff, positionCandidate[2], positionCandidate[3]) == 0) goto nx;
 L1:
-    if (g[0] == p[0] && g[1] == p[1]) {
-        if (e == 0) goto nx;
-        if ((*(u32 *)(self + 0x11008) & 1) == 0) goto nx;
-        e[0] = p[2];
-        e[1] = p[3];
+    if (currentOriginTile[0] == positionCandidate[0] && currentOriginTile[1] == positionCandidate[1]) {
+        if (targetTileOut == 0) goto nx;
+        if ((*(u32 *)(aiRuntime + 0x11008) & 1) == 0) goto nx;
+        targetTileOut[0] = positionCandidate[2];
+        targetTileOut[1] = positionCandidate[3];
         return 2;
     }
-    if (Battle_FindUnitReachableDestinationTowardTile(self, p[0], p[1], &t0, &t1) == 0) goto nx;
-    if (p[0] != t0 || p[1] != t1) {
-        if (h[0] == 0xff) {
-            h[0] = t0;
-            h[1] = t1;
+    if (Battle_FindUnitReachableDestinationTowardTile(aiRuntime, positionCandidate[0], positionCandidate[1], &reachableDestinationX, &reachableDestinationY) == 0) goto nx;
+    if (positionCandidate[0] != reachableDestinationX || positionCandidate[1] != reachableDestinationY) {
+        if (fallbackDestinationTile[0] == 0xff) {
+            fallbackDestinationTile[0] = reachableDestinationX;
+            fallbackDestinationTile[1] = reachableDestinationY;
         }
-        if (e == 0 || (*(u32 *)(self + 0x11008) & 1) == 0) return -2;
+        if (targetTileOut == 0 || (*(u32 *)(aiRuntime + 0x11008) & 1) == 0) return -2;
         goto nx;
     }
-    if (f != 0 && e != 0 && (*(u32 *)(self + 0x11008) & 1) && (*(u32 *)(self + 0x11008) & 2)) {
-        f[0] = p[0];
-        f[1] = p[1];
-        e[0] = p[2];
-        e[1] = p[3];
+    if (originTileOut != 0 && targetTileOut != 0 && (*(u32 *)(aiRuntime + 0x11008) & 1) && (*(u32 *)(aiRuntime + 0x11008) & 2)) {
+        originTileOut[0] = positionCandidate[0];
+        originTileOut[1] = positionCandidate[1];
+        targetTileOut[0] = positionCandidate[2];
+        targetTileOut[1] = positionCandidate[3];
         return 1;
     }
-    if (f != 0 && (*(u32 *)(self + 0x11008) & 2)) {
-        if (h[0] == 0xff) {
-            h[0] = t0;
-            h[1] = t1;
+    if (originTileOut != 0 && (*(u32 *)(aiRuntime + 0x11008) & 2)) {
+        if (fallbackDestinationTile[0] == 0xff) {
+            fallbackDestinationTile[0] = reachableDestinationX;
+            fallbackDestinationTile[1] = reachableDestinationY;
         }
     }
-    if (e == 0 || (*(u32 *)(self + 0x11008) & 1) == 0) return -2;
+    if (targetTileOut == 0 || (*(u32 *)(aiRuntime + 0x11008) & 1) == 0) return -2;
 nx:
-    i++;
+    positionCandidateIndex++;
 cd:
-    if (i < n) goto bd;
+    if (positionCandidateIndex < positionCandidateCount) goto bd;
     return -1;
 }

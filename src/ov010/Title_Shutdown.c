@@ -18,7 +18,7 @@ extern void Scene_ReleaseUiResources(void);
 extern void UiResource_FreeLoadedData(u32 a);
 extern void UiTexture_ReleaseAll(void);
 extern void UiResource_ReleaseAllLoadRequests(void);
-extern void func_020b1950(void);
+extern void Scene_NoopUiCleanup(void);
 extern void SndPlayer_FadeVolume(u32 a, s32 b, s32 c);
 extern void SndPlayer_UnloadArchive(u32 a);
 extern void Mem_Free(void *a);
@@ -59,7 +59,7 @@ cond:
     UiResource_FreeLoadedData(W32(0x18));
     UiTexture_ReleaseAll();
     UiResource_ReleaseAllLoadRequests();
-    func_020b1950();
+    Scene_NoopUiCleanup();
     SndPlayer_FadeVolume(W32(0x10c), 2, 0);
     ((Self *)self)->cb(2);
     SndPlayer_UnloadArchive(W32(0x10c));

@@ -46,7 +46,7 @@ extern BattleEffectScenePaletteTransitionPrefixView gEfxScenePaletteTransitionCo
 extern BattleEffectTargetSlotCountView *gEfxCurrentInstance;
 extern u8 *Battle_GetContext(void);
 extern s32 Efx_GetAttachmentBattleSlot(s32);
-extern s32 func_02029dd8(s32);
+extern s32 Efx_GetIndexedAttachmentBattleSlot(s32);
 extern s32 Unit_GetByBattleSlot(s32);
 extern void *UnitActor_FindByUnit(u8 *, s32);
 extern BattleEffectActorPaletteRecord *BattleEffect_FindActorPaletteRecord(BattleEffectActorPaletteElementView *, void *);
@@ -145,7 +145,7 @@ void BattleEffect_RestoreActorsAndReleasePaletteBuffers(BattleEffectActorPalette
         BLK_TAIL(e, effectDefinition)
         goto fin;
     case 2:
-        selectedActor = OBJ(func_02029dd8, (s8)SEL(element));
+        selectedActor = OBJ(Efx_GetIndexedAttachmentBattleSlot, (s8)SEL(element));
         if (selectedActor == 0) goto fin;
         e = BattleEffect_FindActorPaletteRecord(element, selectedActor);
         if (e == 0) goto fin;
@@ -158,7 +158,7 @@ void BattleEffect_RestoreActorsAndReleasePaletteBuffers(BattleEffectActorPalette
     case 3:
         {
             s32 a = Efx_GetAttachmentBattleSlot((s8)SEL(element));
-            s32 b = func_02029dd8((s8)SEL(element));
+            s32 b = Efx_GetIndexedAttachmentBattleSlot((s8)SEL(element));
             a = Unit_GetByBattleSlot(a);
             b = Unit_GetByBattleSlot(b);
             t = UnitActor_FindByUnit(battleContext + 0x1b8 + 0x9c00, a);
@@ -195,7 +195,7 @@ void BattleEffect_RestoreActorsAndReleasePaletteBuffers(BattleEffectActorPalette
         goto cj;
     bj:
         {
-            s32 excludedTargetUnit = Unit_GetByBattleSlot(func_02029dd8(i));
+            s32 excludedTargetUnit = Unit_GetByBattleSlot(Efx_GetIndexedAttachmentBattleSlot(i));
             if (excludedTargetUnit == 0) {
                 i = gEfxCurrentInstance->targetSlotCount;
                 goto xj;
@@ -227,7 +227,7 @@ void BattleEffect_RestoreActorsAndReleasePaletteBuffers(BattleEffectActorPalette
         i = 0;
         goto c5;
     b5:
-        selectedActor = OBJ(func_02029dd8, i);
+        selectedActor = OBJ(Efx_GetIndexedAttachmentBattleSlot, i);
         if (selectedActor == 0) goto fin;
         e = BattleEffect_FindActorPaletteRecord(element, selectedActor);
         if (e == 0) goto fin;
@@ -254,7 +254,7 @@ void BattleEffect_RestoreActorsAndReleasePaletteBuffers(BattleEffectActorPalette
         i = 0;
         goto c6;
     b6:
-        selectedActor = OBJ(func_02029dd8, i);
+        selectedActor = OBJ(Efx_GetIndexedAttachmentBattleSlot, i);
         if (selectedActor == 0) goto fin;
         e = BattleEffect_FindActorPaletteRecord(element, selectedActor);
         if (e == 0) goto fin;
@@ -290,7 +290,7 @@ void BattleEffect_RestoreActorsAndReleasePaletteBuffers(BattleEffectActorPalette
         d = 0;
         goto fin;
     case 8:
-        t = OBJ(func_02029dd8, (s8)SEL(element));
+        t = OBJ(Efx_GetIndexedAttachmentBattleSlot, (s8)SEL(element));
         it = *(BattleEffectActorLinkView **)(battleContext + 0xc000 + 0x358);
         i = 0;
         goto c8;
