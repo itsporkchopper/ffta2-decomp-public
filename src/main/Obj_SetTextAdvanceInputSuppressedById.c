@@ -1,18 +1,18 @@
 #include "types.h"
-typedef struct Obj Obj;
-typedef struct { Obj *head; u16 n; } List;
-typedef struct { u32 f0; List *list; Obj *cur; } G;
+typedef struct TextAdvanceSuppressionWindowPrefixView TextAdvanceSuppressionWindowPrefixView;
+typedef struct { TextAdvanceSuppressionWindowPrefixView *head; u16 n; } List;
+typedef struct { u32 f0; List *list; TextAdvanceSuppressionWindowPrefixView *cur; } G;
 extern G gObjManager;
-extern Obj *Obj_FindById(s32 id);
+extern TextAdvanceSuppressionWindowPrefixView *Obj_FindById(s32 objectId);
 
-struct Obj { u8 pad0[0xc]; s32 type; u8 pad[0x350 - 0x10]; u32 : 1; u32 b1 : 1; };
-void Obj_SetTextAdvanceInputSuppressedById(s32 id, u32 v)
+struct TextAdvanceSuppressionWindowPrefixView { u8 pad0[0xc]; s32 objectKind; u8 pad[0x350 - 0x10]; u32 : 1; u32 textAdvanceInputSuppressed : 1; };
+void Obj_SetTextAdvanceInputSuppressedById(s32 objectId, u32 suppressionBitValue)
 {
-    Obj *o = Obj_FindById(id);
-    if (o == 0) return;
-    switch (o->type) {
-    case 0: o->b1 = v; break;
-    case 1: o->b1 = v; break;
+    TextAdvanceSuppressionWindowPrefixView *window = Obj_FindById(objectId);
+    if (window == 0) return;
+    switch (window->objectKind) {
+    case 0: window->textAdvanceInputSuppressed = suppressionBitValue; break;
+    case 1: window->textAdvanceInputSuppressed = suppressionBitValue; break;
     case 2: break;
     }
 }

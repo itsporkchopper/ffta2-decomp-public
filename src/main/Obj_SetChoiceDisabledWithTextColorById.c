@@ -1,49 +1,49 @@
 #include "types.h"
-typedef struct Obj Obj;
-typedef struct { Obj *head; u16 n; } List;
-typedef struct { u32 f0; List *list; Obj *cur; } G;
+typedef struct ChoiceTextColorObjectPrefixView ChoiceTextColorObjectPrefixView;
+typedef struct { ChoiceTextColorObjectPrefixView *head; u16 n; } List;
+typedef struct { u32 f0; List *list; ChoiceTextColorObjectPrefixView *cur; } G;
 extern G gObjManager;
-extern Obj *Obj_FindById(s32 id);
-typedef struct { u32 b : 1; } F;
-typedef struct { u8 n; u8 pad[7]; s16 h[4]; F fl[4]; } T;
-struct Obj { u8 pad0[0xc]; s32 type; u8 pad[0x318 - 0x10]; T t; };
-extern void TextObject_SetColorById(s32 a, s32 b);
-extern void Obj_DisableChoiceById(s32 id, u32 a);
-extern void Obj_EnableChoiceById(s32 id, u32 a);
-void Obj_SetChoiceDisabledWithTextColorById(s32 id, u32 i, s32 on)
+extern ChoiceTextColorObjectPrefixView *Obj_FindById(s32 objectId);
+typedef struct { u32 confirmationDisabled : 1; } ChoiceTextColorConfirmationFlagView;
+typedef struct { u8 choiceCount; u8 pad[7]; s16 choiceTextObjectIds[4]; ChoiceTextColorConfirmationFlagView choiceFlags[4]; } ChoiceTextColorStateView;
+struct ChoiceTextColorObjectPrefixView { u8 pad0[0xc]; s32 objectKind; u8 pad[0x318 - 0x10]; ChoiceTextColorStateView choiceState; };
+extern void TextObject_SetColorById(s32 textObjectId, s32 colorBgr555);
+extern void Obj_DisableChoiceById(s32 objectId, u32 choiceIndex);
+extern void Obj_EnableChoiceById(s32 objectId, u32 choiceIndex);
+void Obj_SetChoiceDisabledWithTextColorById(s32 objectId, u32 choiceIndex, s32 disabled)
 {
-    Obj *o = Obj_FindById(id);
-    T *t;
-    u32 n;
-    if (o == 0) return;
-    switch (o->type) {
+    ChoiceTextColorObjectPrefixView *object = Obj_FindById(objectId);
+    ChoiceTextColorStateView *choiceState;
+    u32 choiceCount;
+    if (object == 0) return;
+    switch (object->objectKind) {
     case 0:
-        n = o->t.n;
-        t = &o->t;
-        if (i >= n) return;
-        if (on != 0) {
-            t->fl[i].b = 1;
-            TextObject_SetColorById(t->h[i], 0x4210);
+        choiceCount = object->choiceState.choiceCount;
+        choiceState = &object->choiceState;
+        if (choiceIndex >= choiceCount) return;
+        if (disabled != 0) {
+            choiceState->choiceFlags[choiceIndex].confirmationDisabled = 1;
+            TextObject_SetColorById(choiceState->choiceTextObjectIds[choiceIndex], 0x4210);
         } else {
-            t->fl[i].b = 0;
-            TextObject_SetColorById(t->h[i], 0x7fff);
+            choiceState->choiceFlags[choiceIndex].confirmationDisabled = 0;
+            TextObject_SetColorById(choiceState->choiceTextObjectIds[choiceIndex], 0x7fff);
         }
         break;
     case 1:
-        n = o->t.n;
-        t = &o->t;
-        if (i >= n) return;
-        if (on != 0) {
-            t->fl[i].b = 1;
-            TextObject_SetColorById(t->h[i], 0x4210);
+        choiceCount = object->choiceState.choiceCount;
+        choiceState = &object->choiceState;
+        if (choiceIndex >= choiceCount) return;
+        if (disabled != 0) {
+            choiceState->choiceFlags[choiceIndex].confirmationDisabled = 1;
+            TextObject_SetColorById(choiceState->choiceTextObjectIds[choiceIndex], 0x4210);
         } else {
-            t->fl[i].b = 0;
-            TextObject_SetColorById(t->h[i], 0x7fff);
+            choiceState->choiceFlags[choiceIndex].confirmationDisabled = 0;
+            TextObject_SetColorById(choiceState->choiceTextObjectIds[choiceIndex], 0x7fff);
         }
         break;
     case 2:
-        if (on != 0) Obj_DisableChoiceById(id, i);
-        else Obj_EnableChoiceById(id, i);
+        if (disabled != 0) Obj_DisableChoiceById(objectId, choiceIndex);
+        else Obj_EnableChoiceById(objectId, choiceIndex);
         break;
     }
 }
