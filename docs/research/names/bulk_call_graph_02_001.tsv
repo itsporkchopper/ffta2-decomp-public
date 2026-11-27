@@ -1,0 +1,28 @@
+func	func_02048b08	ItemData_UsesDelayedMovementTransitionEffect	keep	Original instructions forward the item ID and test record byte0x12 against0x44, selecting the equipment-dependent delayed movement-transition path.
+func	func_02059668	UnitActor_IsHideMarked	keep	Tests actor flag0x4000 set with visibility suppression and cleared by the marked-actor restoration paths, independently of current visibility.
+func	func_0205b930	UnitActorManager_QueueMarkedActorFadeIns	keep	Walks the actor list and restores eligible hide-marked actors by clearing their marker, showing them at alpha zero and queuing sixteen-step fade-ins.
+func	func_0205f404	Unit_UsesDelayedMovementTransitionEffect	keep	Scans all five equipped item IDs for the predicate that chooses the alternate transition request and fifty-update sequence-start delay.
+func	func_0206a8fc	ScriptBuiltin_QueryMovementTileInteractionStatus	keep	Reads two VM operands and writes the recorded interaction Boolean for mode0 or one for modes1/2 while leaving other modes unchanged.
+func	func_0206d61c	Battle_HasMovementTileInteractionResult	keep	Tests battle-context mask4 whose setter receives the tile-interaction processor returned r0 immediately after successful movement selection.
+func	func_020917fc	EventScript_SetTransitionResourceEntryId	keep	Stores the halfword whose getter supplies the transition entry countdown and resource-selection calls before script enqueueing.
+func	func_0209181c	EventScript_SetTransitionQueuedScriptId	keep	Stores the byte whose getter result is forwarded unchanged to EventScript_Enqueue in the original scene-transition instructions.
+func	func_02091abc	EventScript_SetMenuUnitTemplateIndex	keep	Stores the word read by the template initializer to index ResourceLoad_GetEntryTemplateData before constructing its menu unit.
+func	func_02091ae4	EventScript_SetPartyMenuRosterCopyComplete	keep	Writes the state bit cleared for template-unit setup and set after PartyMenu_CopySelectedUnitToRoster copies, registers and numbers the unit.
+func	func_020976e0	EventScript_TestTileRectangleOccupancy	keep	Normalizes inclusive rectangle endpoints and checks the supplied nonempty unit position or searches each tile when the unit is empty, retaining byte wrapping.
+func	func_0209e27c	EventScript_OpSetTransitionEntryAndQueuedScript	keep	Decodes command bytes2/3 as the transition entry halfword and byte4 as the queued script ID, then returns0x10.
+func	func_0209e96c	EventScript_OpSetTileFlagGridPrefixByte	keep	Passes command bytes2/3 to the saved tile-grid prefix-byte setter and returns interpreter status0x10.
+func	func_0209f3a0	EventScript_OpPrepareTemplateUnitMenu	keep	Sets the template index from command byte3, clears the roster-copy bit and sets menu mode1 without entering the scene itself.
+func	func_020bcd4c	SaveData_SetTileFlagGridPrefixByte	keep	Writes one byte at index masked with7 within the saved grid prefix, while the cell-grid helpers access storage beginning at+8.
+func	func_020cb308	SystemData_GetMenuTextContentRecord	keep	Returns the clamped twelve-byte table13 record used by the plain indexed-message condition, save-update and sort-key paths.
+func	func_020f4960	MenuWidget_GetTextContentOrderStorage	keep	Bounds the content ID below128 and returns its saved order byte at main-save+0x3290 used by text-content preset sorting.
+func	func_020f4988	MenuWidget_EvaluateTextContentConditions	keep	Evaluates the table13 threshold and optional saved-variable comparison, preserving failed0, satisfied1 and unconfigured2 results.
+func	func_020f49fc	MenuWidget_GetTextContentState	keep	Classifies each text-content ID from its saved flag, order and conditions into the raw states consumed by the list filter.
+func	func_020f4a6c	MenuWidget_CollectFilteredTextContentIds	keep	Scans128 content IDs through the state-mask and list gate, optionally writing byte IDs and stopping at the requested nonzero maximum.
+func	func_020f4af8	MenuWidget_AssignEligibleTextContentOrder	keep	For state2 or the original default path, finds the maximum saved order and assigns the next value with saturation at255.
+func	func_020f5e88	MenuWidget_GetTextContentOrder	keep	Original instructions preserve the incoming content ID for the order-storage getter and return its byte to the content sort-key caller.
+func	func_020f5ec4	MenuWidget_AssignEligibleTextContentOrderIfListGateClear	keep	Forwards the content ID to eligible-order assignment only when the text-content list gate is clear during preset construction.
+func	func_020f5ee4	MenuWidget_ApplyTextContentSaveUpdates	keep	For an in-range unflagged content ID, sets its saved flag and optionally writes the descriptor-provided byte-variable value.
+func	func_020f649c	MenuWidget_ClearItemRewardCount	keep	Clears saved byte variable14, the same counter returned by GetItemRewardCount and clamped to0..3 by AdjustItemRewardCount.
+func	func_020faf54	BattleMapObject_PassesUnitInteractionFilter	keep	Combines the movement-profile, unit-state and two support-property exclusions shared by footprint detection and actual tile-interaction processing.
+func	func_021137d4	EventScript_QueryUnitInTileRectangle	keep	Resolves a nonempty selected unit, expands packed coordinates and saved-variable references, and returns the normalized rectangle position test.
+func	func_021139d0	EventScript_QueryAnyUnitInTileRectangle	keep	Expands both packed coordinate pairs and saved-variable references, then preserves the original returned r0 from the null-unit rectangle occupancy call.

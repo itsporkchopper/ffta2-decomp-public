@@ -1,0 +1,4 @@
+func	func_02098dec	EventScript_SetOrClearEntryMapping	keep	Original instructions preserve the entry ID and mapping operand, ignore ID zero and dispatch0xff to guarded clearing or other values to guarded setting.
+func	func_020d3bd0	EventScript_SetSavedEventFileIndex	keep	Stores the incoming halfword at saved event-state+2, whose getter supplies the packed event-file index to EventScript_LoadResources.
+func	func_020f5a10	MenuWidget_FindFirstEntryMappedToValueIncludingOverrides	keep	Calls the shared mapping search with flag1 to admit descriptor overrides while retaining its saved-state exclusions and first-match sentinel behavior.
+func	func_020f5a20	MenuWidget_FindNodeInfoMessageEntry	keep	Returns the first mapped entry only in saved state3 and when it equals the first default-mapped match used by WorldMap_UpdateNodeInfoPanel for its info message.

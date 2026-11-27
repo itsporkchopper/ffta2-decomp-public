@@ -1,0 +1,45 @@
+data	data_02130eac	gMenuGraphicsSharedSubBg0CharacterResource	keep	The shared loader clears all36 bytes, loads resource1 and uploads/releases the resulting character record through sub BG0 helpers.
+data	data_02130ed0	gMenuGraphicsSharedSubBgPaletteResource	keep	The shared loader clears all36 bytes, loads resource0 and uploads/releases the resulting sub BG palette record.
+data	data_021310fc	gBattleMenuChoiceHost	keep	The choice-host handler stores its object pointer on creation and clears the full word on destruction while the creator rejects an existing host.
+data	data_02131450	gResourceLoadEntryDataFileHandles	keep	The paired entry-data loader, poller and cleanup manage exactly two file handles covering both words of this eight-byte owner.
+data	data_02131634	gBattleScriptCounterTaskState	keep	The eight-byte owner contains the counter-task handle and counter, both initialized and used by the action-program and counter-task paths.
+data	data_021316a4	gHelpWindowTaskHandle	keep	Help-window initialization clears the full word and both close paths kill the stored task and reset it to zero.
+data	data_021316e8	gMenuGraphicsKeyedVisualListHead	keep	The keyed-visual creator appends its state through this four-byte head and the task removes and frees through the same head.
+data	data_021318e0	gAuctionBidderResultFlags	keep	The full four-byte owner is cleared as four bidder flags, updated by auction-result presentation and read by the outcome sequence.
+data	data_02131904	gMenuGraphicsSubScreenVariant0TilemapRow0	keep	The loader remaps all22 entries of variant0 row0 and the variant selector copies the exact44-byte owner.
+data	data_02131930	gMenuGraphicsSubScreenVariant0TilemapRow1	keep	The loader populates variant0 row1 through the first-row base+0x2c and the selector copies its full44 bytes.
+data	data_0213195c	gMenuGraphicsSubScreenVariant1TilemapRow0	keep	The loader remaps all22 entries of variant1 row0 with the alternate offset and the selector copies the exact44-byte owner.
+data	data_02131988	gMenuGraphicsSubScreenVariant1TilemapRow1	keep	The loader populates variant1 row1 through the first-row base+0x2c and the selector copies its full44 bytes.
+data	data_021319e4	gMenuGraphicsSubScreenMenuObjPaletteResource	keep	The sub-screen loader clears all36 bytes, loads resource15 and uploads/releases the record through sub OBJ palette helpers.
+data	data_02131a08	gMenuGraphicsSubScreenMenuBg2TilemapResource	keep	The sub-screen loader clears all40 bytes, loads resource14 and uploads/releases its tilemap through sub BG2.
+data	data_02131a30	gMenuGraphicsSubScreenMenuBg0TilemapResource	keep	The sub-screen loader clears all40 bytes, loads resource13 and uses its tilemap for row templates and sub BG0 upload.
+data	data_02131a58	gMenuGraphicsSubScreenMenuBg0CharacterResource	keep	The sub-screen loader clears all36 bytes, loads resource12 and uploads/releases its character payload through sub BG0.
+data	data_02131a7c	gMenuGraphicsSubScreenMenuBgPaletteResource	keep	The sub-screen loader clears all36 bytes, loads resource11 and uploads/releases the sub BG palette record.
+data	data_02131b6c	gMenuWidgetDeferredCountdownEntryIds	keep	The association producer appends halfword entry IDs and deferred processing consumes the queue to initialize countdowns without claiming a new capacity guard.
+data	data_02131b78	gMenuWidgetEntryOrderCompactionPending	keep	The state-transition producer marks all four ordering-group bytes and deferred processing compacts and clears each flagged group.
+data	data_02131b88	gTextSubstitutionToken37Value	keep	Both menu producers write the complete word that Text_ResolveSubstitution formats for token37.
+data	data_02131b90	gTextSubstitutionToken44Value	keep	The detail producer writes this complete numeric word and Text_ResolveSubstitution formats it for token44.
+data	data_02131b94	gTextSubstitutionToken42Value	keep	The detail producer writes this complete numeric word and Text_ResolveSubstitution formats it for token42.
+data	data_02131b98	gTextSubstitutionToken11Value	keep	The detail producer writes this complete numeric word and Text_ResolveSubstitution formats it for token11.
+data	data_02131b9c	gTextSubstitutionToken9Value	keep	The detail producer writes this complete numeric word and Text_ResolveSubstitution formats it for token9.
+data	data_02131ba0	gTextSubstitutionToken43MessageId	keep	The detail producer stores a message ID in this exact halfword and substitution token43 passes it to Msg_GetString.
+data	data_02131ba2	gTextSubstitutionToken41MessageId	keep	The detail producer stores a message ID in this exact halfword and substitution token41 passes it to Msg_GetString.
+data	data_02131ba4	gTextSubstitutionToken10MessageId	keep	The detail producer stores a message ID in this exact halfword and substitution token10 passes it to Msg_GetString.
+data	data_02131ba6	gTextSubstitutionToken8MessageId	keep	The detail producer stores a message ID in this exact halfword and substitution token8 passes it to Msg_GetString.
+data	data_02131ba8	gTextSubstitutionToken7Value	keep	The detail producer stores its second inventory-count calculation in the full signed word formatted by substitution token7.
+data	data_02131bac	gTextSubstitutionToken5Value	keep	The detail producer stores its first inventory-count calculation in the full signed word formatted by substitution token5.
+data	data_02131bb0	gTextSubstitutionToken6MessageId	keep	The detail producer writes the second item message ID into this exact halfword read by substitution token6.
+data	data_02131bd4	gDualScreen3DSequenceRequestState	keep	The request setter clears all24 bytes and installs the sequence pointer/count/callback/argument consumed alongside both timing counters.
+data	data_02131cd4	gTextSubstitutionToken15MessageId	keep	The auction record-choice loop stores the selected-record message ID in this full halfword resolved by substitution token15.
+data	data_02131cd6	gTextSubstitutionToken13MessageId	keep	The auction result presenter writes the outcome message ID in this full halfword resolved by substitution token13.
+data	data_02132104	gMenuGraphicsSceneTaskRestartPending	keep	The scene-change preparer sets or suppresses the full restart word and the dispatcher tests it before the starter clears it.
+data	data_02132240	gMenuGraphicsSubTilemapLoadComplete	keep	The load starter clears the full word, the worker sets it after all queued tilemap transfers complete and the getter returns it.
+data	data_02132244	gMenuGraphicsSubBgPaletteCycleColors	keep	The scene task initializes all fifteen halfword colors and the original palette-cycle reads shifted windows that continue into the separate duplicate owner.
+data	data_02132280	gMenuGraphicsSubTilemapSceneSpriteResource	keep	The scene task clears all40 bytes, loads resource36 and uploads its sprite record whose lists feed animation before cleanup.
+data	data_021322a8	gMenuGraphicsSubTilemapSceneObjPaletteResource	keep	The scene task clears all36 bytes, loads resource35 and uploads/releases its palette through sub OBJ helpers.
+data	data_0213231c	gMenuGraphicsSubTilemapSceneBg2TilemapResource	keep	Both tilemap loaders initialize and finish the whole40-byte resource33 record and submit it to sub BG2.
+data	data_02132344	gMenuGraphicsSubTilemapSceneBg3TilemapResource	keep	Both tilemap loaders initialize and finish the whole40-byte resource34 record and submit it to sub BG3.
+data	data_0213236c	gMenuGraphicsSubTilemapSceneBg2CharacterResource	keep	The scene task clears the complete36-byte resource20 character record and transfers its payload directly to sub BG2 before cleanup.
+data	data_02132390	gMenuGraphicsSubTilemapSceneBg0CharacterResource	keep	The scene task clears the complete36-byte resource19 character record and transfers its payload directly to sub BG0 before cleanup.
+data	data_02132f6c	gResourceHeapExternalRegionFreeList	keep	The external-region initializer appends its initial free region through this exact heap+0x30 pointer and cleanup empties the same head.
+data	data_02132f80	gResourceHeapAllocatedRegionFreeList	keep	The backing-allocation initializer appends its free region through this exact heap+0x44 pointer and release empties the same head.
