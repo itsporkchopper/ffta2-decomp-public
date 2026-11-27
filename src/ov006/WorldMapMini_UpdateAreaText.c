@@ -30,7 +30,7 @@ extern void Sound_PlayMenuEffect(s32);
 extern void TextObject_DestroyById(s32);
 extern void Text_InitMessageInput(u32, void *);
 extern s32 Text_GetLineWidth(u32, u32);
-extern s16 func_0204c7f0(void *);
+extern s16 TextObject_CreateWithGlyphUpload(void *);
 extern void *func_020e89a0(void);
 extern s32 func_020e88e8(s32);
 extern s32 func_020e89b4(s32);
@@ -75,7 +75,7 @@ void WorldMapMini_UpdateAreaText(s32 a)
             } else if (b.h2 > 0xb0) {
                 b.h2 = 0xb0;
             }
-            data_ov006_02136200->hfc = func_0204c7f0(&b);
+            data_ov006_02136200->hfc = TextObject_CreateWithGlyphUpload(&b);
         } else {
             if (data_ov006_02136200->hfc != -1) {
                 TextObject_DestroyById(data_ov006_02136200->hfc);

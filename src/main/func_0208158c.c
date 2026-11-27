@@ -16,7 +16,7 @@ extern s32 Stub_ReturnOne(s32);
 extern void Efx_RequestHandleRelease(s32);
 extern void UnitActor_SetVisibleByUnit(void *, s32);
 extern void UnitActor_QueueStateAnimationByUnit(s32, void *, s32);
-extern void func_02024948(s32, s32);
+extern void EfxPool_StartSequenceWithInitialByte(s32, s32);
 extern s32 func_020249b8(s32);
 void func_0208158c(void *p, s32 q, u32 flags, T *t)
 {
@@ -64,7 +64,7 @@ b3:
 c3:
         if (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x9db8, p) == 0) goto b3;
         Sound_PlayBattleEffect(Unit_GetDataProperty(p, 0x7d));
-        func_02024948(q, k);
+        EfxPool_StartSequenceWithInitialByte(q, k);
         k = 1;
         goto c4;
 b4:

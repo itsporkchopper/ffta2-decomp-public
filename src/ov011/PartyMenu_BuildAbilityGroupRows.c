@@ -61,7 +61,7 @@ extern PartyMenuAbilityGroupEligibilityAccess *AbilityGroup_GetData(s32);
 extern void AbilityGroup_CopyUnitMask(void *, void *);
 extern s32 BitArray_Test(void *, s32);
 extern void UiList_ConfigureGrid(PartyMenuAbilityGroupGridAccess *, s16, s32, s32);
-extern void func_020b3be0(PartyMenuAbilityGroupGridAccess *, s32, s32, s32);
+extern void UiList_SetScrollAndSelection(PartyMenuAbilityGroupGridAccess *, s32, s32, s32);
 extern void UiTextPanel_SetNormalBrightnessById(s32, s32);
 extern s32 ItemInfo_GetDetailView(void);
 extern void ItemInfo_ShowAbilityCategory(u32);
@@ -219,7 +219,7 @@ body2:
 cond2:
     if (i < cnt) goto body2;
 done2:
-    func_020b3be0(self->listChild, 0, self->initialRowIndex, 0);
+    UiList_SetScrollAndSelection(self->listChild, 0, self->initialRowIndex, 0);
     if (self->initialRowIndex == 0) {
         UiTextPanel_SetNormalBrightnessById(0x24, 0);
     }

@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void func_020416c8(void);
+extern void Oam_ReleaseEffectStaging(void);
 
 void func_02041884(void)
 {
-    func_020416c8();
+    Oam_ReleaseEffectStaging();
 }

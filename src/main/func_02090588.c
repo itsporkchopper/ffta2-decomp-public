@@ -4,13 +4,13 @@ typedef struct { u8 p0[0x1a]; u16 f1a; } G;
 typedef struct { u8 n : 4; } E;
 extern G *gMapControl;
 extern s32 Map_IsLoaded();
-extern E *func_0208b158();
+extern E *Map_GetTileByteGridCell();
 void func_02090588(s32 a, s32 b, u8 c)
 {
     E *e;
     s32 n;
     if (Map_IsLoaded() == 0) return;
-    e = func_0208b158((u8 *)gMapControl + 0x10, a, b);
+    e = Map_GetTileByteGridCell((u8 *)gMapControl + 0x10, a, b);
     if (e == 0) return;
     n = e->n;
     if (n == c) return;

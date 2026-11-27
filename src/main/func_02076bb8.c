@@ -8,8 +8,8 @@ extern s32 func_0205cb4c(u32 id, s32 a, s32 b, s32 c, s32 d);
 extern s32 func_020ec09c(void *p, u32 e, u32 id);
 extern u8 *Unit_GetProperty(u32 id, u32 k);
 extern s32 BattleSlot_GetProperty(void *p, u32 k);
-extern s32 func_020429d8(s16 a, s16 b, s16 c, s16 d, u32 e);
-extern s32 func_02042924(s16 a, s16 b, u32 c);
+extern s32 Map_AreWorldPositionsSurfaceConnected(s16 a, s16 b, s16 c, s16 d, u32 e);
+extern s32 Map_GetMovementSurfaceHeight(s16 a, s16 b, u32 c);
 extern s32 abs(s32 a);
 extern u32 Map_GetMaskedTileFlags(u32 a, u32 b);
 extern s16 BattleCalc_CallFunction(void *p, u32 a, u32 b, const void *c, u32 d, u32 e, u32 f);
@@ -118,9 +118,9 @@ s32 func_02076bb8(u8 *g, s32 x, s32 y, u16 d, u32 e, u32 id, Ent *ent, u32 a8, u
         bx = (s16)((nx << 5) + 0x10);
         by = (s16)((ny << 5) + 0x10);
         cy = (s16)((w << 5) + 0x10);
-        if (func_020429d8(ax, cy, bx, by, f24) == 0) {
-            r4 = func_02042924(bx, by, f24);
-            r4 = abs(r4 - func_02042924(ax, cy, f24));
+        if (Map_AreWorldPositionsSurfaceConnected(ax, cy, bx, by, f24) == 0) {
+            r4 = Map_GetMovementSurfaceHeight(bx, by, f24);
+            r4 = abs(r4 - Map_GetMovementSurfaceHeight(ax, cy, f24));
             flag = (Map_GetMaskedTileFlags(ux, uy) & 2) ? 1 : 0;
             ent->h14e = BattleCalc_CallFunction(g + 0x6c + 0xc400, 4, 0x4000, data_0211c8dc, id, r4 / 16, flag);
             if (ent->h14e != 0) {

@@ -17,7 +17,7 @@ typedef struct {
 } O;
 extern void Obj_DrawWindowFrame(O *o, int n);
 extern void func_0204ebe0(Q *o, int n);
-extern void func_0204f6c0(O *o, s32 a, s32 b);
+extern void Obj_DrawBouncingMessageMarker(O *o, s32 a, s32 b);
 extern void func_02099ec0(s32 a, s32 b, int c);
 void func_0204f944(O *o)
 {
@@ -26,7 +26,7 @@ void func_0204f944(O *o)
     Obj_DrawWindowFrame(o, 0x2bc);
     if (o->f288 == 7) func_0204ebe0(q = &o->q, 0x1f4);
     if (o->f284 == 1 && o->f288 == 2 && q->b0 == 0)
-        func_0204f6c0(o, o->f360, o->f35c);
+        Obj_DrawBouncingMessageMarker(o, o->f360, o->f35c);
     if (o->f360 == 0) return;
     switch (o->f35c) {
     case 0:

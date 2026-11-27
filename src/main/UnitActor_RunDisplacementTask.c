@@ -13,8 +13,8 @@ extern void UnitActor_QueueAnimation(void *a, void *n, u32 c, u32 d, u32 e, u32 
 extern void UnitActor_QueueAnimationWait(void *a, void *n, s32 f);
 extern void UnitActor_SetAnimationPaused(void *o, s32 v);
 extern void UnitActor_SetVisible(void *o, s32 v);
-extern s32 func_020429d8(s16 a, s16 b, s16 c, s16 d, void *t);
-extern s32 func_02042924(s32 x, s32 y, void *t);
+extern s32 Map_AreWorldPositionsSurfaceConnected(s16 a, s16 b, s16 c, s16 d, void *t);
+extern s32 Map_GetMovementSurfaceHeight(s32 x, s32 y, void *t);
 extern void VEC_Subtract(FxVector3 *a, FxVector3 *b, FxVector3 *out);
 extern void VEC_MultAdd(s32 t, FxVector3 *dir, FxVector3 *base, FxVector3 *out);
 extern s32 FX_Div(s32 a, s32 b);
@@ -70,7 +70,7 @@ void UnitActor_RunDisplacementTask(TaskYieldAccess *task)
     ry = (s16)(context->y * 32 + 16);
     bx = (s16)(startTileX * 32 + 16);
     bz = (s16)(startTileY * 32 + 16);
-    r7 = func_020429d8(bx, bz, rx, ry, (void *)t);
+    r7 = Map_AreWorldPositionsSurfaceConnected(bx, bz, rx, ry, (void *)t);
     cur.x = bx << 12;
     cur.z = bz << 12;
     dst.x = rx << 12;
@@ -84,7 +84,7 @@ lb:
     VEC_MultAdd(r8, &dir, &cur, &pos);
     context->actor->x = pos.x >> 12;
     context->actor->y = pos.z >> 12;
-    r6 = func_02042924(context->actor->x, context->actor->y, (void *)t);
+    r6 = Map_GetMovementSurfaceHeight(context->actor->x, context->actor->y, (void *)t);
     if (r7 != 0 || r6 > context->actor->z) context->actor->z = r6;
     task->yield(1);
     r8 += 0x333;
@@ -139,7 +139,7 @@ l2:
         task->yield(r4);
         goto l2;
     }
-    context->actor->z = func_02042924(context->actor->x, context->actor->y, (void *)t);
+    context->actor->z = Map_GetMovementSurfaceHeight(context->actor->x, context->actor->y, (void *)t);
     r4 = context->m;
     if (r4 == 0 && context->callback == 0) goto ac00;
     if (context->callback == 0) BattleVisual_QueueUnitValueIndicator(UnitActor_GetUnit(context->actor), r4, 0, 0);
@@ -194,7 +194,7 @@ w3:
     if (UnitActor_IsWaitingForTask(context->actor) == 0) { task->yield(r4); goto w3; }
 end:
     if (context->callback != 0) context->callback(UnitActor_GetUnit(context->actor), context->callbackContext, task);
-    context->actor->z = func_02042924(context->actor->x, context->actor->y, (void *)t);
+    context->actor->z = Map_GetMovementSurfaceHeight(context->actor->x, context->actor->y, (void *)t);
     if (context->m < 0) {
         UnitActor_SetVisible(context->actor, 0);
         func_0206edd0(0xe, h, Unit_GetProperty(UnitActor_GetUnit(context->actor), 2) & 0xff);

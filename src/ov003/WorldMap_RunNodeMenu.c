@@ -58,7 +58,7 @@ extern u16 func_020d3a5c(void);
 extern u8 SaveData_GetByteVariable(u32);
 extern u8 *func_020cb7a8(s32);
 extern s32 func_020cad30(u32);
-extern s32 func_02055ab0(W *, u8 *);
+extern s32 Obj_CreateListWindow(W *, u8 *);
 extern void Obj_DisableChoiceById(s32, u32);
 extern s32 func_0201d61c(void);
 extern void Obj_GetRectById(s32, R8 *);
@@ -71,13 +71,13 @@ extern u32 Obj_GetChoiceIndexById(s32);
 extern void Obj_CloseAndDestroy(Self *, s32 *, s32);
 extern void func_020cab04(Self *, u32);
 extern void func_0201f578(u32, u32);
-extern s32 func_02093c6c(s32);
+extern s32 EventScript_QueueSceneEntry(s32);
 extern void func_020caa84(Self *, s32);
 extern void WorldMap_ResetAuctions(void);
 extern void WorldMap_RefreshAuctionLineup(u32);
 extern void EventScript_PopQueuedScript(void);
 extern void EventScript_Enqueue(s16);
-extern s32 func_02093acc(s32);
+extern s32 EventScript_LoadResourcesFromSavedSelection(s32);
 extern u32 WorldMap_ProcessPendingActions(Self *, s32, s32);
 extern void WorldMap_UpdateAuctionState(Self *);
 
@@ -175,7 +175,7 @@ void WorldMap_RunNodeMenu(Self *self, u32 unused, Fl *p)
     }
     w.b1b = 0;
     buf[0] = w.cnt;
-    h = func_02055ab0(&w, buf);
+    h = Obj_CreateListWindow(&w, buf);
     if (func_020d3a5c() < 0x5a && k >= 0) Obj_DisableChoiceById(h, k & 0xff);
     if (func_0201d61c() != 0 && k >= 0) Obj_DisableChoiceById(h, k & 0xff);
     Obj_GetRectById(h, &rr);
@@ -204,17 +204,17 @@ void WorldMap_RunNodeMenu(Self *self, u32 unused, Fl *p)
         if (a == i) {
             func_020cab04(self, 0x21);
             func_0201f578(4, 1);
-            func_020caa84(self, func_02093c6c(4));
+            func_020caa84(self, EventScript_QueueSceneEntry(4));
         }
         if (b == i) {
             func_020cab04(self, 0x21);
             func_0201f578(4, 2);
-            func_020caa84(self, func_02093c6c(3));
+            func_020caa84(self, EventScript_QueueSceneEntry(3));
         }
         if (c == i) {
             func_020cab04(self, 1);
             func_0201f578(4, 4);
-            func_020caa84(self, func_02093c6c(5));
+            func_020caa84(self, EventScript_QueueSceneEntry(5));
         }
         if (e == i) {
             func_020cab04(self, 1);
@@ -225,13 +225,13 @@ void WorldMap_RunNodeMenu(Self *self, u32 unused, Fl *p)
             }
             WorldMap_RefreshAuctionLineup(SaveData_GetByteVariable(0x16));
             func_0201f578(4, 3);
-            func_020caa84(self, func_02093c6c(2));
+            func_020caa84(self, EventScript_QueueSceneEntry(2));
         }
         if (d == i) {
-            func_02093c6c(0xd);
+            EventScript_QueueSceneEntry(0xd);
             EventScript_PopQueuedScript();
             EventScript_Enqueue(2);
-            func_02093acc(1);
+            EventScript_LoadResourcesFromSavedSelection(1);
             WorldMap_ProcessPendingActions(self, 0xd, 1);
             WorldMap_UpdateAuctionState(self);
         }

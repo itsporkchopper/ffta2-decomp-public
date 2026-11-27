@@ -97,7 +97,7 @@ extern void MenuWidget_SetUnitPreviewVisibility(void *, u32);
 extern void UiObj_HideTree(void *);
 extern void UiElement_UpdateImagePolygonIds(void *);
 extern void MenuWidget_HandleListFocusInput(void *);
-extern void func_020b3be0(void *, u32, u32, u32);
+extern void UiList_SetScrollAndSelection(void *, u32, u32, u32);
 extern void HitRects_Unregister(void *);
 extern void MenuWidget_CloseTree(void *);
 extern void Sound_PlayMenuEffect(u32);
@@ -295,7 +295,7 @@ u32 MenuWidget_HandleContentListsMessage(MenuWidgetContentListsAccess *window, M
                     } else {
                         linearIndex = listValues[0x9e / 2] * (listValues[0xa6 / 2] + listValues[0xa4 / 2]) + (listValues[0xa8 / 2] + listValues[0xa2 / 2]);
                     }
-                    func_020b3be0(listValues, 0, linearIndex, 1);
+                    UiList_SetScrollAndSelection(listValues, 0, linearIndex, 1);
                     if (window->previewListState != 0) {
                         window->previewListState[0xb9] = 8;
                     }

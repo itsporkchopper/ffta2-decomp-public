@@ -16,7 +16,7 @@ extern s16 data_0211d2be[];
 extern void func_020af770(s32);
 extern s32 func_020af7e0(void);
 extern s32 func_020af8a4(void);
-extern void func_020a8748(void);
+extern void MenuGraphics_InitializeState(void);
 extern s32 func_020990c0(void);
 extern s32 UnitList_CollectUnits(s32, s32, void *, s32);
 extern s32 func_020a5524(s32, void *, void *, s32);
@@ -68,16 +68,16 @@ s32 func_020abb60(s32 mode) {
         return 0;
     case 6:
         if (data_02130174.f1c != 0) {
-            func_020a8748();
+            MenuGraphics_InitializeState();
             data_02130174.f1c = 0;
         }
         break;
     case 12:
-        func_020a8748();
+        MenuGraphics_InitializeState();
         ofs = 0;
         break;
     case 13:
-        func_020a8748();
+        MenuGraphics_InitializeState();
         break;
     default:
         return 1;

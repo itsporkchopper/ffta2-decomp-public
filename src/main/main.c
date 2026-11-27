@@ -4,7 +4,7 @@ extern void System_InitCoreServices(void);
 extern void func_02040630(u32);
 extern void Task_ResetListPointers(void);
 extern void func_0201e0ac(u32);
-extern void func_02041e44(void *, u32);
+extern void Overlay_LoadById(void *, u32);
 extern void OS_SetIrqFunction(u32, void *);
 extern void AudioStream_Init(void);
 extern void func_0201f5bc(void);
@@ -28,7 +28,7 @@ void main(void) {
     func_02040630(0);
     Task_ResetListPointers();
     func_0201e0ac(0x100);
-    func_02041e44((void *)abs_00000000, 1);
+    Overlay_LoadById((void *)abs_00000000, 1);
     OS_SetIrqFunction(1, System_HandleVBlank);
     AudioStream_Init();
     func_0201f5bc();

@@ -6,7 +6,7 @@ extern struct { u8 pad[0x76d]; u8 f76d; } data_02130510;
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void Msg_GetString(u32 a, u32 *b, u32 *c);
 extern u32 Obj_CreateTileText(S *s);
-extern void func_02098690(u32 *t);
+extern void EventScript_ReadSelectedMessageRecord(u32 *t);
 void func_020af650(u32 a, u32 b)
 {
     S s;
@@ -25,7 +25,7 @@ void func_020af650(u32 a, u32 b)
         Msg_GetString(b, &s.f8, &s.f14);
     } else {
         t[1] = 0;
-        func_02098690(t);
+        EventScript_ReadSelectedMessageRecord(t);
         if (t[1] == 0) {
             Msg_GetString(0xbb8, &s.f8, &s.f14);
         } else {

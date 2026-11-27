@@ -2,7 +2,7 @@
 typedef struct { u8 *p; u8 f4; } G;
 extern G gBattleControl;
 extern u8 *Battle_GetContext(void);
-extern void func_020c2e84(void);
+extern void Battle_ReleaseUnitAiRuntime(void);
 extern void Mem_Free(void *p);
 extern void SpriteFrame_FreeRuntimeAndClear(void);
 extern void func_0207270c(u32 a);
@@ -12,13 +12,13 @@ extern void SpriteAnim_FreeManager(void *p);
 extern void SpriteResource_FreeCache(void *p);
 extern void func_020924d0(void);
 extern void BattleCalc_Release(void *p);
-extern void func_0206ef60(void);
+extern void Battle_ClearMapObjects(void);
 extern void func_0206ed84(void);
 extern void Battle_ClearArrowFrameAndInstances(void);
 #define F(o) (*(u32 *)(gBattleControl.p + (o)))
 void Battle_DestroyContext(void)
 {
-    func_020c2e84();
+    Battle_ReleaseUnitAiRuntime();
     if (gBattleControl.p != 0) {
         if (F(0xc940) != 0) {
             Mem_Free((void *)*(u32 *)(Battle_GetContext() + 0xc940));
@@ -38,7 +38,7 @@ void Battle_DestroyContext(void)
         SpriteResource_FreeCache(gBattleControl.p);
         func_020924d0();
         BattleCalc_Release(gBattleControl.p + 0xc46c);
-        func_0206ef60();
+        Battle_ClearMapObjects();
         func_0206ed84();
         Battle_ClearArrowFrameAndInstances();
         Mem_Free(gBattleControl.p);

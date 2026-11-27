@@ -9,10 +9,10 @@ typedef struct {
     Fl f40;
 } G;
 extern G *data_021315e4;
-extern s32 func_020d3d18(void);
+extern s32 Scene3D_HasMapEnvironmentContext(void);
 void func_020d6224(s32 w, u8 v)
 {
-    if (func_020d3d18() == 0) {
+    if (Scene3D_HasMapEnvironmentContext() == 0) {
         return;
     }
     switch (w) {

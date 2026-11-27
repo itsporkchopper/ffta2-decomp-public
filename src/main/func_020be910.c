@@ -3,7 +3,7 @@ extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 UiTextPanel_GetStateById(s32 a);
 extern void UiTextPanel_Show(s32 a, s32 b, s32 c, s32 d);
 extern void UiTextPanel_SetNormalBrightnessById(s32 a, s32 b);
-extern u32 func_02055ab0(void *p, u8 *q);
+extern u32 Obj_CreateListWindow(void *p, u8 *q);
 extern void Obj_DisableChoiceById(u32 a, s32 b);
 extern void Obj_SetCancelKeyMaskById(u32 a, s32 b);
 extern void Obj_SetCurrentById(u32 a);
@@ -120,7 +120,7 @@ d1:
     i = 0x48;
     l.b1c = r7;
     l.b38 = i;
-    *(u32 *)(p + 0x84) = func_02055ab0(&l, buf);
+    *(u32 *)(p + 0x84) = Obj_CreateListWindow(&l, buf);
     i = 0;
     goto c2;
 b2:

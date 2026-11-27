@@ -5,7 +5,7 @@ extern G *data_0213050c;
 extern struct { u8 pad[0xc0]; u32 fc0; } data_02130510;
 extern u32 func_020a5524(u32, u32 *, u32 *, s32);
 extern s32 func_020a5970(u32);
-extern void func_020a5828(void);
+extern void MenuGraphics_ResetUnitResourceSlot(void);
 extern void func_020ada44(void);
 extern void func_020a6ce8(u32, s32);
 #pragma opt_strength_reduction off
@@ -20,7 +20,7 @@ body:
         if (b->key != 0 && b->f2e4 == 0 && b->f2ec == 0) {
             b->f2ec = func_020a5524(b->key, &b->f2e4, &b->f2e8, 0);
             if (func_020a5970(b->key) != 0) {
-                func_020a5828();
+                MenuGraphics_ResetUnitResourceSlot();
             }
         }
     }

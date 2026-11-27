@@ -13,7 +13,7 @@ extern void UiResource_BeginFaceArchiveIndexLoad(void);
 extern void Text_InitFontResources(void);
 extern void func_0206f2b8(void);
 extern void Map_LoadControlFilesBlocking(void);
-extern void func_0208492c(void);
+extern void Msg_InitializeGroupsAndArchiveIndices(void);
 extern void MenuGraphics_LoadIconAnimationIndex(void);
 extern void EventScript_InitResourceState(void);
 extern void func_02093e24(void);
@@ -29,7 +29,7 @@ extern void SystemData_LoadTable(s32, s32);
 extern void ResourceLoad_BeginEntryDataPairLoads(s32, s32);
 extern s32 ResourceLoad_PollEntryDataPairLoads(void);
 extern void func_020966f0(s32);
-extern void func_020cba08(void);
+extern void ResourceLoad_ReleaseEntryDataPair(void);
 extern void SystemData_FreeTable(s32);
 extern void func_020da8c4(void);
 extern s32 EventScript_IsQueueActive(void);
@@ -54,7 +54,7 @@ void Setup_SequenceStep(O *o) {
         Text_InitFontResources();
         func_0206f2b8();
         Map_LoadControlFilesBlocking();
-        func_0208492c();
+        Msg_InitializeGroupsAndArchiveIndices();
         MenuGraphics_LoadIconAnimationIndex();
         EventScript_InitResourceState();
         func_02093e24();
@@ -82,7 +82,7 @@ void Setup_SequenceStep(O *o) {
     case 4:
         if (ResourceLoad_PollEntryDataPairLoads() == 0) break;
         func_020966f0(1);
-        func_020cba08();
+        ResourceLoad_ReleaseEntryDataPair();
         SystemData_FreeTable(2);
         SystemData_FreeTable(3);
         func_020da8c4();

@@ -25,15 +25,15 @@ extern u32 func_020e51f0(u32 a, void *b);
 extern void UiTextPanel_SetGroupOffset(u32 a, u32 b, s32 c);
 extern void UiTextPanel_Show(u32 a, u32 b, u32 c, u32 d);
 extern void func_ov007_02141d7c(void *s);
-extern void func_ov007_021401b4(void *o, u32 v);
-extern void *func_ov007_0213ef98(u32 a);
+extern void MenuWidget_SetIconGridInputSuppressed(void *o, u32 v);
+extern void *MenuWidget_CreateScrollIndicator(u32 a);
 extern void *MenuWidget_CreateItemIconTextList(u32 a, u32 b);
 extern void *MenuWidget_CreateTextPanelHost(u32 a, u32 b, u32 c);
 extern void *MenuWidget_CreateOscillatingCellOverlay(u32 a);
 extern void *MenuWidget_CreateCellOverlay(u32 a);
 extern void MenuWidget_StartGridCellOverlayMove(void *s, s32 a, u32 b);
 extern void MenuWidget_SetOscillatingCellOverlayOrigin(void *o, s32 a, s32 b);
-extern void func_ov007_0213eca0(void *o, s32 a, s32 b);
+extern void MenuWidget_SetCellOverlayOrigin(void *o, s32 a, s32 b);
 
 void MenuWidget_RequestGridDetailsHidden(S *s, s32 flag)
 {
@@ -51,7 +51,7 @@ void MenuWidget_RequestGridDetailsHidden(S *s, s32 flag)
         if (s->c[2] != 0) func_ov007_02141d7c(s->c[2]);
         if (s->c[3] != 0) func_ov007_02141d7c(s->c[3]);
         if (s->c[4] != 0) func_ov007_02141d7c(s->c[4]);
-        func_ov007_021401b4(s->o720, 1);
+        MenuWidget_SetIconGridInputSuppressed(s->o720, 1);
         s->b84 = 0;
         s->g1 = 1;
     } else {
@@ -61,7 +61,7 @@ void MenuWidget_RequestGridDetailsHidden(S *s, s32 flag)
         UiTextPanel_SetGroupOffset(0, 0, -0x36);
         UiTextPanel_SetGroupOffset(2, 0, 0xad);
         UiTextPanel_Show(0, 0x71, 0x23de, 1);
-        s->c[0] = func_ov007_0213ef98(r);
+        s->c[0] = MenuWidget_CreateScrollIndicator(r);
         s->c[1] = MenuWidget_CreateItemIconTextList(s->h86, r);
         s->c[2] = MenuWidget_CreateTextPanelHost(0x233b, s->h86 != 0xffff, r);
         s->c[3] = MenuWidget_CreateOscillatingCellOverlay(r);
@@ -70,7 +70,7 @@ void MenuWidget_RequestGridDetailsHidden(S *s, s32 flag)
         x = (s16)-*(s16 *)((u8 *)s + 0x706);
         y = (s16)-*(s16 *)((u8 *)s + 0x708);
         MenuWidget_SetOscillatingCellOverlayOrigin(s->c[3], x, y);
-        func_ov007_0213eca0(s->c[4], x, y);
+        MenuWidget_SetCellOverlayOrigin(s->c[4], x, y);
         s->g2 = 0;
         s->g3 = 1;
     }

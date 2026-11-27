@@ -64,7 +64,7 @@ typedef struct {
 extern Flags *func_020a0c74(void);
 extern u32 Msg_GetString(u16, s32, s32);
 extern u16 *Unit_GetProperty(void *, s32);
-extern void func_020b3be0(void *, s32, s32, s32);
+extern void UiList_SetScrollAndSelection(void *, s32, s32, s32);
 
 #pragma opt_lifetimes off
 #pragma opt_strength_reduction off
@@ -170,7 +170,7 @@ b5:
             Map *m;
             t->cur = j;
             self->w214 = i;
-            func_020b3be0(self->map, 0, i, 0);
+            UiList_SetScrollAndSelection(self->map, 0, i, 0);
             m = self->map;
             if (m != 0) {
                 w = m->h9e * m->ha6 + (m->ha8 + m->ha2);

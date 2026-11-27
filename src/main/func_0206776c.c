@@ -25,7 +25,7 @@ extern void BattleCalc_AcquireRuntime(void *);
 extern s32 func_020701f8(void *);
 extern void BattleCalc_Release(void *);
 extern u32 func_020751f8(void *a, u8 *b, u32 c, u32 d, void *e, void *f, u32 g, u32 h);
-extern void func_020e0834(void);
+extern void UiWindow_AdvanceCurrentTextRequest(void);
 extern void MsgGroup_Unload(s32 a);
 extern void UnitActor_CopyDirectionAndPlacementToBattleSlot(u32);
 extern s32 func_02098118(s32);
@@ -239,7 +239,7 @@ top:
         MI_CpuFill8(&w[0], 0, 0x10);
         r4 = A;
         r4 = func_020751f8(&en[0], Battle_GetContext(), r4, 0, &w[0], &t74, 1, r4);
-        func_020e0834();
+        UiWindow_AdvanceCurrentTextRequest();
         MsgGroup_Unload(0x2f);
         MsgGroup_Unload(0x1e);
         MsgGroup_Unload(0x1f);
@@ -365,7 +365,7 @@ f230:
     }
     if (st != 0) {
         func_020c0154(0, 0, 1);
-        func_020e0834();
+        UiWindow_AdvanceCurrentTextRequest();
         MsgGroup_Unload(0x2f);
         MsgGroup_Unload(0x1e);
         MsgGroup_Unload(0x1f);

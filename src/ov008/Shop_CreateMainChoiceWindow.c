@@ -31,7 +31,7 @@ typedef struct {
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 SaveData_GetFlag(u32 a);
 extern u32 Msg_GetString(u32 a, u32 b, void *c);
-extern u32 func_02055ab0(void *b, void *a);
+extern u32 Obj_CreateListWindow(void *b, void *a);
 extern void Obj_DisableChoiceById(u32 a, u32 b);
 extern void Obj_RequestOpenById(u32 a);
 
@@ -67,7 +67,7 @@ void Shop_CreateMainChoiceWindow(u32 *out, u32 arg)
         a.w[3] = Msg_GetString(0x5e2e, 0, a.x);
         a.w[4] = Msg_GetString(0x5e2f, 0, a.x);
     }
-    *out = func_02055ab0(&b, &a);
+    *out = Obj_CreateListWindow(&b, &a);
     if (SaveData_GetFlag(0x4c) == 1 && SaveData_GetFlag(0x30) == 0) {
         Obj_DisableChoiceById(*out, 0);
         Obj_DisableChoiceById(*out, 1);

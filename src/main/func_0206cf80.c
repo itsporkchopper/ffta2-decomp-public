@@ -13,8 +13,8 @@ extern s32 UnitActor_IsQueueEmptyByUnit(void *, s32);
 extern s32 BattleVisual_ApplyUnitStateChangeEffects(void *, s32, s32, s32, s32, s32, s32, s32, u16, s32, s32, L *);
 extern void UnitActor_QueueAnimationWaitByUnit(s32);
 extern void BattleVisual_QueueUnitValueIndicator(s32, s32, s32, s32);
-extern void func_02064058(void *, s32, s32);
-extern s32 func_0206ef30(void);
+extern void UnitActor_QueueStateAnimationWithFlagsClearedByUnit(void *, s32, s32);
+extern s32 BattleVisual_IsActiveDisplayListEmptyOrAbsent(void);
 extern void func_0206ed84(void);
 extern s32 func_020621f8(s32);
 extern s32 Unit_TestFlagSafe(s32, s32);
@@ -66,9 +66,9 @@ s32 func_0206cf80(u8 *a0, Vt *vt, s32 p2, s32 p3, s32 p4, u16 p5, s32 p6, s32 p7
     if (BattleVisual_ApplyUnitStateChangeEffects(a0, p2, p2, p7, p8, r7, p4, r7, p5, 1, r7, &loc) != 0) UnitActor_QueueAnimationWaitByUnit(p2);
     BattleVisual_QueueUnitValueIndicator(p2, p3, 0, p6);
     UnitActor_QueueAnimationWaitByUnit(p2);
-    func_02064058((u8 *)Battle_GetContext() + 0x1b8 + 0x9c00, p2, 1);
+    UnitActor_QueueStateAnimationWithFlagsClearedByUnit((u8 *)Battle_GetContext() + 0x1b8 + 0x9c00, p2, 1);
     for (;;) {
-        if (UnitActor_IsQueueEmptyByUnit((u8 *)Battle_GetContext() + 0x1b8 + 0x9c00, p2) != 0 && func_0206ef30() != 0) break;
+        if (UnitActor_IsQueueEmptyByUnit((u8 *)Battle_GetContext() + 0x1b8 + 0x9c00, p2) != 0 && BattleVisual_IsActiveDisplayListEmptyOrAbsent() != 0) break;
         vt->f(1);
     }
     func_0206ed84();

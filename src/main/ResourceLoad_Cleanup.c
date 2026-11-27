@@ -4,13 +4,13 @@ extern void ResourceLoad_RequestDestroy(u32);
 extern void UiTexture_Release(u32);
 extern void MsgGroup_Unload(u32);
 extern void SystemData_FreeTable(u32);
-extern void func_02099e94(void);
+extern void EventScript_ReleaseChoiceFaceTexture(void);
 extern void Mem_Free(u32);
 extern void SndPlayer_UnloadArchive(u32);
 extern void Sound_UnloadCommonBanks(u32);
 extern void ItemIcon_UnloadSlot(u32);
 extern void UnitActor_ReleaseAndRemoveUnit(u32);
-extern void func_020cba08(void);
+extern void ResourceLoad_ReleaseEntryDataPair(void);
 extern u32 data_021316c0[];
 
 typedef struct { u8 type; u8 state; u8 b2; u8 b3; u32 f4; u32 f8; u32 fc; } ResourceLoadEntry;
@@ -56,7 +56,7 @@ body:
             SystemData_FreeTable(entry->f4);
             break;
         case 5:
-            func_02099e94();
+            EventScript_ReleaseChoiceFaceTexture();
             break;
         case 6: {
             u32 k = (u16)entry->f4;
@@ -94,7 +94,7 @@ body:
             UnitActor_ReleaseAndRemoveUnit(entry->f8);
             break;
         case 13:
-            func_020cba08();
+            ResourceLoad_ReleaseEntryDataPair();
             break;
         default:
             break;

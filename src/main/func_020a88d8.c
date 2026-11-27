@@ -38,7 +38,7 @@ extern void func_020a6bd4(void);
 extern void func_020a6b64(s32);
 extern u32 func_020a5970(u32);
 extern u32 func_020a5bb4(u32);
-extern void func_020a5828(u32);
+extern void MenuGraphics_ResetUnitResourceSlot(u32);
 extern s32 Array_ContainsPointer(u32, void *, s32);
 extern void func_020a5e60(u32);
 extern void func_020a5dec(void *);
@@ -47,7 +47,7 @@ extern s32 FX_DivS32(s32, s32);
 extern void func_020a6c08(void *, u32);
 extern void MI_CpuFill8(void *, s32, s32);
 extern void MenuGraphics_ReleaseStateWhenReadsComplete(void);
-extern void func_020a8748(void);
+extern void MenuGraphics_InitializeState(void);
 extern void func_020adfb0(u32, s32);
 extern s32 Task_Create(s32, void *, s32, s32);
 extern void func_020aea28(void);
@@ -248,7 +248,7 @@ b3d:
             if (x->fl[i3].f2 == 0) a->f2e0 = 0;
         }
         a->b2f2 |= 4;
-        if (k != 0) func_020a5828(k);
+        if (k != 0) MenuGraphics_ResetUnitResourceSlot(k);
         i3++;
 c3d:
         if (i3 < x->b1) goto b3d;
@@ -330,7 +330,7 @@ c4:
             data_02130174.f14 = 6;
             MI_CpuFill8(&data_02130510, 0, 0x1b0);
             MenuGraphics_ReleaseStateWhenReadsComplete();
-            func_020a8748();
+            MenuGraphics_InitializeState();
         }
         func_020a6bd4();
         return;

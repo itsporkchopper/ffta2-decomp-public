@@ -18,9 +18,9 @@ extern s32 func_020ac110(void);
 extern s32 func_020ac100(void);
 extern void Bg_SetSubScroll(s32, s32, s32);
 extern void UnitList_CollectUnits(s32, s32, void *, s32);
-extern void func_020ae200(u32);
+extern void MenuGraphics_BeginUnitBg2ImageLoad(u32);
 extern u32 Mem_AllocSigned(s32, s32);
-extern s32 func_020ae6a0(u32, u32);
+extern s32 MenuGraphics_FinishMirroredUnitBg2Images(u32, u32);
 extern void Mem_FreeThunk(u32);
 extern void func_020880bc(s32, s32);
 extern s32 func_02086dfc(s32);
@@ -73,7 +73,7 @@ c7: if (data_02130510.f1b0 != 1) goto b7;
         i = 0;
         goto ci;
 bi:
-        if (buf[i] != 0) func_020ae200(buf[i]);
+        if (buf[i] != 0) MenuGraphics_BeginUnitBg2ImageLoad(buf[i]);
         i++;
 ci:
         if (i < 6) goto bi;
@@ -81,7 +81,7 @@ ci:
         q = Mem_AllocSigned(5, 0xc0);
 goto c8;
 b8: s->cb(1);
-c8: if (func_020ae6a0(p, q) == 0) goto b8;
+c8: if (MenuGraphics_FinishMirroredUnitBg2Images(p, q) == 0) goto b8;
         Mem_FreeThunk(p);
         Mem_FreeThunk(q);
     }

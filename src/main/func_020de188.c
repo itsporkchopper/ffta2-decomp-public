@@ -15,7 +15,7 @@ typedef struct Obj {
 
 extern void UiObj_SetVisible(Obj *o, s32 a);
 extern void UiObj_HideTree(Obj *o);
-extern void func_020dd6b4(Obj *o);
+extern void UiWindow_ClearFaceAndText(Obj *o);
 
 void func_020de188(Obj *o, s32 flag)
 {
@@ -25,7 +25,7 @@ void func_020de188(Obj *o, s32 flag)
     if (flag != 0) {
         UiObj_SetVisible(o, 0);
         UiObj_HideTree(o);
-        func_020dd6b4(o);
+        UiWindow_ClearFaceAndText(o);
         o->f98_7 = 1;
         return;
     }

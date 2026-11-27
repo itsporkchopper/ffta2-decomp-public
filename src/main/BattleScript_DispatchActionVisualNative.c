@@ -38,7 +38,7 @@ extern s32 ScriptVm_ReadArguments();
 extern u8 *Battle_GetContext(void);
 extern void BattleVisual_PresentUnitActionStep(UnitActionStepStateAccess *a, u32 b, u32 c, u32 d);
 extern u32 Unit_GetProperty(u32 a, u32 b);
-extern u32 func_0207eb6c(ActionScriptVmAccess *s, ActionUnitAccess *w);
+extern u32 BattleVisual_FindActionUnitAtTileNative(ActionScriptVmAccess *s, ActionUnitAccess *w);
 extern u32 BattleVisual_IsItemEffectSequenceWaitComplete(u32 a);
 extern u32 func_0207b998(ActionUnitAccess *w);
 extern UnitStepItemAccess *func_0207b9f0(ActionFlagAccess *a, u32 b);
@@ -48,7 +48,7 @@ extern s32 func_02048b24(u32 a);
 extern s32 func_02048b88(u32 a);
 extern s32 func_02048b50(u32 a);
 extern s32 func_02048a3c(u32 a);
-extern void func_02024750(u32 a, u32 b, u32 c, u8 *d, u32 e, u32 f);
+extern void EfxPool_StartMappedSequenceWithInitialData(u32 a, u32 b, u32 c, u8 *d, u32 e, u32 f);
 extern void UnitActor_QueueAnimationByUnit(u32 a, u32 b, u32 c, u32 d, u32 e);
 extern s32 UnitActor_IsQueueEmptyByUnit(u8 *a, u32 b);
 extern s32 BattleScript_DispatchNative(ActionScriptVmAccess *s, u32 m);
@@ -106,7 +106,7 @@ s32 BattleScript_DispatchActionVisualNative(ActionScriptVmAccess *self, u32 msg)
         return 2;
     }
     L72d:;
-        self->nativeResult = func_0207eb6c(self, visualOwner->actionContext);
+        self->nativeResult = BattleVisual_FindActionUnitAtTileNative(self, visualOwner->actionContext);
         if (self->nativeResult != 0) return 2;
         goto Ldef;
     L773:; {
@@ -143,7 +143,7 @@ s32 BattleScript_DispatchActionVisualNative(ActionScriptVmAccess *self, u32 msg)
             {
                 u8 unitSlotA = Unit_GetProperty(b, 2);
                 u8 unitSlotB = Unit_GetProperty(a, 2);
-                func_02024750(itemEffectEntry[0], c, unitSlotA, &unitSlotB, 1, 0);
+                EfxPool_StartMappedSequenceWithInitialData(itemEffectEntry[0], c, unitSlotA, &unitSlotB, 1, 0);
             }
         }
         return 2;

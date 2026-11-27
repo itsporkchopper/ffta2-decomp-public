@@ -28,7 +28,7 @@ typedef struct {
 
 extern s32 func_0205d368(void *buf, u32 id, u32 a, u32 b);
 extern Pt *func_020fae00(void *p, u8 x, u8 y);
-extern Pt *func_020fae50(Pt *p, u8 x, u8 y);
+extern Pt *BattleMapObject_FindNextEntryAtTile(Pt *p, u8 x, u8 y);
 extern u32 *BattleMapObject_GetTileData(Pt *p);
 extern Ob *func_0207b898(u32 a);
 extern Un *func_0207b8dc(Ob *q, u32 a, u32 b);
@@ -116,7 +116,7 @@ body2:
             func_020766e8(n->id, t1, 0, r7, v34, 0, 0, C);
         }
     }
-    p = func_020fae50(p, x, y);
+    p = BattleMapObject_FindNextEntryAtTile(p, x, y);
 cond2:
     if (p != 0) goto body2;
     i++;

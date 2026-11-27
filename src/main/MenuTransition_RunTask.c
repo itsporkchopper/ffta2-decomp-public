@@ -28,7 +28,7 @@ extern void func_020ab9d0(void);
 extern void MenuTransition_RestoreMenuAfterUnitView(void);
 extern void func_020aba4c(void);
 extern void MenuTransition_RestoreMenuAfterItemView(void);
-extern void func_020abad0(void);
+extern void MenuTransition_RestoreMenuAfterItemInfoResourcesRelease(void);
 extern s32 func_020abb44(void);
 extern s32 func_020ebcf8(void);
 extern void ItemInfo_StartItemViewTask(void);
@@ -81,7 +81,7 @@ c3:
         WAIT_Z(func_020abb44);
         break;
     case 4:
-        func_020abad0();
+        MenuTransition_RestoreMenuAfterItemInfoResourcesRelease();
         WAIT_Z(func_020abb44);
         break;
     case 5:

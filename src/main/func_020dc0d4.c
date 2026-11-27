@@ -52,7 +52,7 @@ extern void UiObj_ShowTree(void *o);
 extern void UiObj_RequestDestroy(void *o);
 extern u32 Stub_ReturnZero(void *o, s32 v);
 extern void func_020daf58(void *o, void *p);
-extern u32 func_020daa00(u16 a, s32 b);
+extern u32 UiWindow_CalculateConsecutiveMessageWidth(u16 a, s32 b);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 
 #pragma opt_propagation off
@@ -144,7 +144,7 @@ u32 func_020dc0d4(O *o, Msg *m)
             p->f8 = 1;
             p->f4 = 2;
             p->f0 = 0;
-            r = func_020daa00((u16)(o->h7e + 0x42bf), 5);
+            r = UiWindow_CalculateConsecutiveMessageWidth((u16)(o->h7e + 0x42bf), 5);
             { u32 b = r & 0xff; p->b14 = r; if (b < 0xfc) p->b14 = 0xfc; }
             p->b15 = 0x38;
             p->h12 = -8;

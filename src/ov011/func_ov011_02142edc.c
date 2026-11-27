@@ -3,7 +3,7 @@
 extern u16 *Scene_GetPreviousState(void);
 extern s32 func_0208ac10(void);
 extern void func_0208580c(s32);
-extern void func_02089188(void);
+extern void Scene_StopRuntimeTasks(void);
 extern void func_02026e88(void);
 extern void func_02083d20(void);
 extern void func_02088618(void);
@@ -21,7 +21,7 @@ void func_ov011_02142edc(void) {
             func_0208580c(0);
         }
     }
-    func_02089188();
+    Scene_StopRuntimeTasks();
     func_02026e88();
     func_02083d20();
     func_02088618();

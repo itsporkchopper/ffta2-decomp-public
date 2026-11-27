@@ -31,7 +31,7 @@ extern u32 Touch_GetFlags(void);
 extern u32 Touch_GetPos(u8 *a, u8 *b);
 extern s32 HitRects_FindFilteredIndexAt(void *a, u32 b, u32 c, u32 d);
 extern s32 HitRects_FindAt(void *a, u32 b, u32 c, u32 d);
-extern void func_020b3be0(void *a, u32 b, u32 c, u32 d);
+extern void UiList_SetScrollAndSelection(void *a, u32 b, u32 c, u32 d);
 extern void Sound_PlayMenuEffect(u32 a);
 
 void MenuWidget_HandleListScrollInput(S *a) {
@@ -135,7 +135,7 @@ void MenuWidget_HandleListScrollInput(S *a) {
         }
     }
     if (changed) {
-        func_020b3be0(a->p3e4, r9, r9, 0);
+        UiList_SetScrollAndSelection(a->p3e4, r9, r9, 0);
         Sound_PlayMenuEffect(8);
     }
 }

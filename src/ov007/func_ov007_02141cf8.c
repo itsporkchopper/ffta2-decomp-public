@@ -1,13 +1,13 @@
 #include "types.h"
 
-extern u32 func_ov007_02141a60(void *s, void *out);
+extern u32 MenuWidget_ReadEntryGridResult(void *s, void *out);
 
 u32 func_ov007_02141cf8(u8 *s, void *out)
 {
     if (s == 0) return 0;
     switch (s[0x7c]) {
     case 10:
-        return func_ov007_02141a60(s, out);
+        return MenuWidget_ReadEntryGridResult(s, out);
     case 11:
     case 12:
     case 13:

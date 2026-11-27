@@ -6,7 +6,7 @@ extern void func_020aecb4(void);
 extern void func_020a6bd4(void);
 extern void func_020a6b64(u32);
 extern void func_020a9190(void);
-extern void func_020a90f8(u32);
+extern void MenuGraphics_UpdateTwoDigitTileIndices(u32);
 void func_020af1cc(void)
 {
     data_02130510.f8 = 1;
@@ -19,7 +19,7 @@ void func_020af1cc(void)
     func_020a6b64(0);
     data_02130510.f2 = 0;
     func_020a9190();
-    func_020a90f8(1);
+    MenuGraphics_UpdateTwoDigitTileIndices(1);
     data_02130510.f0 = 0;
     data_02130510.f3 = 0;
 }

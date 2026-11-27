@@ -54,7 +54,7 @@ extern s32 ItemSelect_CreateWindow(s32, s32);
 extern s32 MenuWidget_CreateIndexedMessageHost(u8);
 extern void MenuWidget_CloseTree(s32);
 extern void func_0210cc84(s32);
-extern void func_ov007_021360b4(s32);
+extern void MenuWidget_RequestIndexedMessageHostClose(s32);
 extern void MI_CpuFill8(void *, s32, s32);
 extern s32 func_021050fc(S *);
 extern s32 MenuWidget_CreateCompositeMenu(u8, u16, void *, s32);
@@ -110,7 +110,7 @@ s32 func_02105460(S *s, u32 st)
             func_0210cc84(s->f98);
             break;
         case 2:
-            func_ov007_021360b4(s->f98);
+            MenuWidget_RequestIndexedMessageHostClose(s->f98);
             break;
         case 3:
         case 4:

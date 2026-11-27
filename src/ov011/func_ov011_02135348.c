@@ -67,7 +67,7 @@ extern s32 func_ov011_021346bc(Self *, s32);
 extern P *UiElement_FindById(void *, s32);
 extern void func_020b3990(void *, s32);
 extern s32 func_ov011_02134e98(Self *);
-extern void func_020b3be0(void *, s32, s32, s32);
+extern void UiList_SetScrollAndSelection(void *, s32, s32, s32);
 extern s32 ItemInfo_GetDetailView(void);
 extern void ItemInfo_ShowItemComparison(u16);
 extern void ItemInfo_SetComparisonItem(u16);
@@ -151,7 +151,7 @@ s32 func_ov011_02135348(Self *self) {
         self->w204 = 0;
     }
     self->w214 = self->w204;
-    func_020b3be0(self->o, 0, self->w214, 0);
+    UiList_SetScrollAndSelection(self->o, 0, self->w214, 0);
     {
         O *o = self->o;
         if (o == 0) {

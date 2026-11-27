@@ -10,7 +10,7 @@ extern void Msg_CopyRecord(u32 a, void *b);
 extern u32 func_02054034(void *a, void *b);
 extern s32 Obj_GetStateById(u32 a);
 extern void MsgGroup_Unload(u32 a);
-extern void func_02099e94(void);
+extern void EventScript_ReleaseChoiceFaceTexture(void);
 extern void EventScript_FinalizeTaskContext(R *r);
 extern void Task_Kill(R *r);
 void func_0209c0ec(R *r)
@@ -52,7 +52,7 @@ void func_0209c0ec(R *r)
         }
         return;
     case 3:
-        func_02099e94();
+        EventScript_ReleaseChoiceFaceTexture();
         EventScript_FinalizeTaskContext(r);
         Task_Kill(r);
         data_0212eff8.fc = 0;

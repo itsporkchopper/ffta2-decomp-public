@@ -11,8 +11,8 @@ typedef struct {
     void *fa0;
 } O;
 
-extern void func_020dd2e4(void *h);
-extern void *func_020dd178(u32 id, u32 *out);
+extern void UiWindow_ReleaseUnitFaceTexture(void *h);
+extern void *UiWindow_AcquireUnitFaceTexture(u32 id, u32 *out);
 
 s32 func_020dd648(O *o)
 {
@@ -26,9 +26,9 @@ s32 func_020dd648(O *o)
     h = o->fa0;
     id = o->f80;
     if (h != 0) {
-        func_020dd2e4(h);
+        UiWindow_ReleaseUnitFaceTexture(h);
     }
-    o->fa0 = func_020dd178(id, &out);
+    o->fa0 = UiWindow_AcquireUnitFaceTexture(id, &out);
     o->f9c = 0;
     if (o->fa0 == 0) {
         if (out != 0) {

@@ -20,7 +20,7 @@ extern void MI_CpuFill8();
 extern void func_020e167c();
 extern void HelpWindow_CreateFromRequest();
 extern void HelpWindow_RequestClose();
-extern void func_020e1708();
+extern void HelpWindow_UpdateFromRequest();
 
 u32 ItemMenu_UpdateAbilityPreviewHelp(O *o, u32 m, s32 a, s32 b)
 {
@@ -53,7 +53,7 @@ u32 ItemMenu_UpdateAbilityPreviewHelp(O *o, u32 m, s32 a, s32 b)
         p.b3 = -16;
         p.id = id;
         p.flag0 = 1;
-        func_020e1708(&p);
+        HelpWindow_UpdateFromRequest(&p);
         o->f1d4 = id;
     }
     return 3;

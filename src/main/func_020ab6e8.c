@@ -15,7 +15,7 @@ extern u32 SubOam_GetBuffer(void);
 extern void DC_FlushRange(u32, u32);
 extern void GXS_LoadOAM(u32, u32, u32);
 extern s32 func_020a978c(void);
-extern void func_020a6f78(void);
+extern void MenuGraphics_ReleaseCachedResourceCopies(void);
 extern void func_020a6ba0(void);
 typedef struct { u32 pad0; s32 f4; u32 pad[3]; s32 f14; u32 pad2[4]; s32 f28; } GA;
 extern GA data_02130174;
@@ -56,7 +56,7 @@ s32 func_020ab6e8(void)
     DC_FlushRange(SubOam_GetBuffer(), 0x400);
     GXS_LoadOAM(SubOam_GetBuffer(), 0, 0x400);
     if (func_020a978c() == 0) return 0;
-    func_020a6f78();
+    MenuGraphics_ReleaseCachedResourceCopies();
     func_020a6ba0();
     {
     GA *pa;

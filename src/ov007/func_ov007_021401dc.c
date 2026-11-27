@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_020b3be0(u32 a, u32 b, s32 c, u32 d);
+extern void UiList_SetScrollAndSelection(u32 a, u32 b, s32 c, u32 d);
 
 void func_ov007_021401dc(u8 *o, s32 c)
 {
@@ -15,5 +15,5 @@ void func_ov007_021401dc(u8 *o, s32 c)
     if (c < 0 || c >= 0x190) {
         return;
     }
-    func_020b3be0(p, 0, c, 0);
+    UiList_SetScrollAndSelection(p, 0, c, 0);
 }

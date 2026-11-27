@@ -39,7 +39,7 @@ typedef struct O {
 extern void UiWindow_StartTextRequest(O *o);
 extern void UiWindow_StartChoiceRequest(O *o);
 extern void UiWindow_OpenQueuedMessageRequest(O *o);
-extern void func_020e29b4(O *o);
+extern void UiWindow_OpenLoadedMessageRequest(O *o);
 extern void func_020e3048(O *o);
 extern R *UiElements_BuildFromLayout(void *p, u32 a, u32 b, O *o);
 extern M *UiElement_FindById(void *p, u32 i);
@@ -69,7 +69,7 @@ void UiWindow_OpenRequest(O *o)
         UiWindow_OpenQueuedMessageRequest(o);
         return;
     case 3:
-        func_020e29b4(o);
+        UiWindow_OpenLoadedMessageRequest(o);
         return;
     case 4:
         func_020e3048(o);

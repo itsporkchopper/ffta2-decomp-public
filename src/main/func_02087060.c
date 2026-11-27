@@ -66,7 +66,7 @@ extern u32 UnitActor_GetPaletteAddress(void *node);
 extern void UnitActor_SetPaletteUpdatesEnabled(void *node, u32 z);
 extern void TransferQueue_PushPriority(u32 a, void *b, u32 c, u32 d);
 extern void func_02090a4c(void *a, void *b);
-extern void func_020d6364(void *a, void *b);
+extern void Scene3D_GetWeatherResourceName(void *a, void *b);
 extern u8 *UiTexture_FindByName(void *a);
 extern u32 UiTexture_GetPaletteAddress(void *a, u32 b);
 extern u16 *func_020d62c4(void *a);
@@ -191,7 +191,7 @@ s32 func_02087060(A *a0)
         ALLOC4(t)
         if (func_020d6320() != 0) {
             sz = 0x40;
-            func_020d6364(buf, &sz);
+            Scene3D_GetWeatherResourceName(buf, &sz);
             t = &data_0212ed98[1];
             e = UiTexture_FindByName(buf);
             t->id = UiTexture_GetPaletteAddress(e, 0);

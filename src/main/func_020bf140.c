@@ -62,7 +62,7 @@ extern u32 Obj_GetLastChoiceKeyMaskById(u32 h);
 extern void Obj_ClearCurrentById(u32 h);
 extern void MsgGroup_Unload(s32 a);
 extern void Sound_PlayMenuEffect(s32 a);
-extern void func_020e0834(void);
+extern void UiWindow_AdvanceCurrentTextRequest(void);
 extern void UiTextPanel_HideById(s32 a);
 extern void func_020e086c(u32 a);
 extern void HelpWindow_RequestClose(void);
@@ -113,7 +113,7 @@ s32 func_020bf140(S *s)
         r->a410.type = s->w.state - 1;
         r->a408 = f;
         if (s->w.state == 1) {
-            func_020e0834();
+            UiWindow_AdvanceCurrentTextRequest();
         }
         break;
     case 3:

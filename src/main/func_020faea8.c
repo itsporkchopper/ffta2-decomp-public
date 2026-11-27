@@ -3,7 +3,7 @@ typedef struct { u8 p[0x12]; u8 f12; } Q;
 extern s32 func_020faf54(void *);
 extern s32 func_0205d368(u8 *, void *, void *, void *);
 extern Q *func_020fae00(void *, u32, u32);
-extern Q *func_020fae50(void *, u32, u32);
+extern Q *BattleMapObject_FindNextEntryAtTile(void *, u32, u32);
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
 s32 func_020faea8(void *o, void *a, void *b, void *c)
@@ -25,7 +25,7 @@ body:
     goto test;
 inner:
     if (q->f12 == 0) return 1;
-    q = func_020fae50(q, p[i * 2], p1[i * 2]);
+    q = BattleMapObject_FindNextEntryAtTile(q, p[i * 2], p1[i * 2]);
 test:
     if (q != 0) goto inner;
     i++;

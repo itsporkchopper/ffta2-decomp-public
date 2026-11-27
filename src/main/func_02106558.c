@@ -44,7 +44,7 @@ extern void UiResource_FreeLoadedData(u32);
 extern void MsgGroup_Unload(u32);
 extern void Overlay_UnloadCurrent(void);
 extern void func_02088120(u32, u32);
-extern void func_02093d0c(u32);
+extern void EventScript_StartQueuedModeScript(u32);
 extern s32 func_020a9904(void);
 extern void func_020af770(u32);
 extern s32 func_020a9fd4(void);
@@ -124,7 +124,7 @@ void func_02106558(S *self)
             Overlay_UnloadCurrent();
             func_02088120(2, 1);
         }
-        func_02093d0c(r5);
+        EventScript_StartQueuedModeScript(r5);
         return;
     case 5:
         if (func_020a9904() == 0) return;
@@ -164,7 +164,7 @@ void func_02106558(S *self)
             self->f8 = v;
             v = 9;
         }
-        func_02093d0c(v);
+        EventScript_StartQueuedModeScript(v);
         return;
     case 10:
         return;

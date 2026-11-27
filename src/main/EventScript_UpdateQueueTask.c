@@ -21,7 +21,7 @@ extern s32 func_020d3b40();
 extern void EventScript_RequestQueueStart();
 extern void func_020894f8(s32);
 extern void EventScript_ClearQueue();
-extern void func_02093b84(s32);
+extern void EventScript_ReleaseResourcesAndResetSelection(s32);
 extern void EventScript_SetPendingSceneRequest(u32);
 extern void EventScript_SetSceneTransitionState(s32);
 extern s32 func_020917ec();
@@ -93,7 +93,7 @@ void EventScript_UpdateQueueTask(S *s)
     }
     if (r6 != 0) {
         if (Scene_GetCurrentId() == 4) {
-            if (func_020d3b40() == 4) func_02093b84(1);
+            if (func_020d3b40() == 4) EventScript_ReleaseResourcesAndResetSelection(1);
         } else {
             switch (r5) {
             case 2:

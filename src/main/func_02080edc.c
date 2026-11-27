@@ -5,14 +5,14 @@ typedef struct { u8 pad[0x38]; void *f38; } A;
 typedef struct { u8 pad[0x6e]; s16 f6e; } B;
 extern B *func_0207b998(A *);
 extern void BattleVisual_QueueUnitValueIndicator(void *, s32, s32, s32);
-extern s32 func_0206ef30(void);
+extern s32 BattleVisual_IsActiveDisplayListEmptyOrAbsent(void);
 void func_02080edc(S *s, A *a)
 {
     B *b = func_0207b998(a);
     if (b == 0) return;
     BattleVisual_QueueUnitValueIndicator(a->f38, b->f6e, 0, 1);
     for (;;) {
-        if (func_0206ef30() != 0) return;
+        if (BattleVisual_IsActiveDisplayListEmptyOrAbsent() != 0) return;
         s->f90c->f0c(1);
     }
 }

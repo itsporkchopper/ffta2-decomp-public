@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern void func_ov007_02140104(u32 o, s16 *out);
-extern void func_ov007_0213f800(u32 o, s16 *out);
+extern void MenuWidget_GetIconGridCellSize(u32 o, s16 *out);
 extern s32 FX_Sqrt(s32 v);
 extern void LineStepper_Init(u8 *p, s32 a, s32 b, s32 c, s32 d);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
@@ -70,7 +70,7 @@ u16 MenuWidget_ScrollGridSelectionIntoView(u8 *p, u32 a, u32 b)
                 dy = -dy;
             }
             len = FX_Sqrt((dx * dx + dy * dy) << 12) / 4096;
-            func_ov007_0213f800(*(u32 *)(p + 0x720), sz);
+            MenuWidget_GetIconGridCellSize(*(u32 *)(p + 0x720), sz);
             rr = FX_Sqrt((sz[0] * (sz[0] * 2)) << 12) / 4096;
             p[0x85] = 0;
             r6 = 4;

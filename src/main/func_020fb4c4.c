@@ -7,7 +7,7 @@ extern u32 *Battle_GetUnitTable(void);
 extern u32 Unit_GetProperty(u32, u32);
 extern u32 Unit_GetBattleSlotProperty(u32, u32);
 extern u32 func_020fae00(u32, u32, u32);
-extern u32 func_020fae50(u32, u32, u32);
+extern u32 BattleMapObject_FindNextEntryAtTile(u32, u32, u32);
 extern s32 func_020faf54(u32);
 extern void func_020e7098(void);
 extern u8 *Battle_GetContext(void);
@@ -21,7 +21,7 @@ extern void MI_CpuCopy8(void *, void *, u32);
 extern u32 func_020623ec(u32);
 extern void func_020fb060(E *, u32, u32, DD *);
 extern void *BattleMapObject_UnlinkEntry(u32, u32);
-extern void func_020ba308(void *);
+extern void BattleMapObject_TryClearTileData(void *);
 extern void func_020faa60(u32);
 extern s32 Unit_TestFlagSafe(u32, u32);
 extern s32 func_020621f8(u32);
@@ -117,7 +117,7 @@ jb:
     q = func_020fae00(A, u1, u2);
     goto qc;
 qb:
-    nxt = func_020fae50(q, u1, u2);
+    nxt = BattleMapObject_FindNextEntryAtTile(q, u1, u2);
     if (func_020faf54(h) == 0) goto qn;
     if (f3c == 0) {
         func_020e7098();
@@ -165,7 +165,7 @@ jc:
     goto c3;
 b3:
     func_020fb060(&w[i], u1, u2, d);
-    func_020ba308(BattleMapObject_UnlinkEntry(A, w[i].q));
+    BattleMapObject_TryClearTileData(BattleMapObject_UnlinkEntry(A, w[i].q));
     func_020faa60(2);
     func_020faa60(1);
     if (Unit_TestFlagSafe(w[i].h, 2) != 0) goto set;

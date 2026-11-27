@@ -2,7 +2,7 @@
 typedef struct { u32 a : 4; u32 b : 4; } W;
 extern void *func_020fadf0(void *);
 extern W *BattleMapObject_GetTileData(void *);
-extern void *func_020fae50(void *, u32, u32);
+extern void *BattleMapObject_FindNextEntryAtTile(void *, u32, u32);
 void *func_020fae00(void *o, u32 a, u32 b)
 {
     void *p = func_020fadf0(o);
@@ -10,5 +10,5 @@ void *func_020fae00(void *o, u32 a, u32 b)
     if (p == 0) return 0;
     w = BattleMapObject_GetTileData(p);
     if (a == w->a && b == w->b) return p;
-    return func_020fae50(p, a, b);
+    return BattleMapObject_FindNextEntryAtTile(p, a, b);
 }

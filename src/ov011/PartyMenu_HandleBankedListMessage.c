@@ -133,7 +133,7 @@ extern void Sound_PlayMenuEffect(u32);
 extern void Sound_PlayMenuHenseiEffect(u32);
 extern void func_ov011_02138abc(PartyMenuBankedWindowAccess *);
 extern void PartyMenu_UpdateVisibleBankItemIcons(PartyMenuBankedWindowAccess *);
-extern void func_020b3be0(void *, u32, u32, u32);
+extern void UiList_SetScrollAndSelection(void *, u32, u32, u32);
 extern void func_020b1834(void *);
 extern void PartyMenu_BeginLinkedWindowHide(PartyMenuBankedWindowAccess *);
 extern s32 func_ov011_02139be0(PartyMenuBankedWindowAccess *);
@@ -344,7 +344,7 @@ s32 PartyMenu_HandleBankedListMessage(PartyMenuBankedWindowAccess *window, Msg *
                 selectedRow->f1 = 0;
                 listState->fl.f16 = 0;
                 func_ov011_02138abc(window);
-                func_020b3be0(window->listChild, listState->fl.lo, listState->fl.mid, 0);
+                UiList_SetScrollAndSelection(window->listChild, listState->fl.lo, listState->fl.mid, 0);
                 PartyMenu_UpdateVisibleBankItemIcons(window);
                 if (window->listChild != 0 && window->listChild->f7c != 0) {
                     func_020b1834(window->listChild->f7c + 0x24);

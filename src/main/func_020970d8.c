@@ -14,7 +14,7 @@ extern u32 Unit_GetProperty(void *, s32);
 extern s32 Unit_TestFlagSafe(void *, s32);
 extern u8 *Battle_GetContext(void);
 extern void UnitActor_GetOrCreateDefault(u8 *, void *);
-extern void func_0209703c(void *, s32, s32);
+extern void EventScript_SetUnitTilePositionAndSyncActor(void *, s32, s32);
 extern void UnitActor_SetAlphaByUnit(void *, s32);
 extern void UnitActor_SetAlphaFactorByUnit(void *, s32);
 extern void UnitActor_LockAlphaFactorByUnit(void *);
@@ -65,7 +65,7 @@ body:
         if (fl != 0) goto next;
         if (Unit_TestFlagSafe(r9, 1) != 0) goto next;
         UnitActor_GetOrCreateDefault(Battle_GetContext() + 0x1b8 + 0x9c00, r9);
-        func_0209703c(r9, p->b8, p->b9);
+        EventScript_SetUnitTilePositionAndSyncActor(r9, p->b8, p->b9);
         bits = (u32)BattleSlot_GetProperty(p, 0x3a);
         if (bits & 1) UnitActor_SetAlphaByUnit(r9, 0);
         if (bits & 2) UnitActor_SetAlphaFactorByUnit(r9, 0);

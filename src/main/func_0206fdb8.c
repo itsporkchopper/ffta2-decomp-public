@@ -14,9 +14,9 @@ extern void func_020479fc(u32 a, s32 b);
 extern void func_0206d6bc(void);
 extern s32 func_020c37a8(s32 a);
 extern void Battle_SetUnitSelectionEnabled(s32 a);
-extern void func_020c2aac(s32 a, M *m, u32 f);
+extern void Battle_InitializeUnitAiRuntime(s32 a, M *m, u32 f);
 extern s32 func_020c2fc0(void);
-extern void func_020c2e84(void);
+extern void Battle_ReleaseUnitAiRuntime(void);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_020c00ec(void *p);
 extern void func_020c0064(void *p);
@@ -42,12 +42,12 @@ u32 func_0206fdb8(u8 *a, s32 b, u32 c, L *d, E *e)
             if (c & 1) f |= 1;
             if (c & 2) f |= 2;
             f |= 4;
-            func_020c2aac(b, *(M **)(a + 0xc90c), f);
+            Battle_InitializeUnitAiRuntime(b, *(M **)(a + 0xc90c), f);
             for (;;) {
                 if (func_020c2fc0() == 0) break;
                 (*(M **)(a + 0xc90c))->cb(1);
             }
-            func_020c2e84();
+            Battle_ReleaseUnitAiRuntime();
         }
         q = *(Q **)(a + 0xc92c);
         if (q != 0) {

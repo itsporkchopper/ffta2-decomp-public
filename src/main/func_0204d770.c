@@ -26,7 +26,7 @@ extern s32 Text_GetControlCode(s32 c);
 extern u8 Text_GetControlArgument(u8 *p);
 extern u8 *Text_ResolveSubstitution(u32 v, s32 *out);
 extern u32 Text_GetLineLength(u8 *s);
-extern s32 func_020ca6e0(s32 v);
+extern s32 HitRects_InitIndexedStorage(s32 v);
 extern s32 FX_ModS32(s32 a, s32 b);
 extern u32 *func_020a0c74(void);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
@@ -35,7 +35,7 @@ extern void *Mem_AllocSigned(s32 heap, s32 size);
 extern void Mem_FreeThunk(void *p);
 extern s32 Text_GetLineWidth(void *p, s32 v);
 extern void Text_Copy(void *a, void *b);
-extern s32 func_0204c7f0(void *p);
+extern s32 TextObject_CreateWithGlyphUpload(void *p);
 extern s32 func_0204c840(void *p);
 extern void func_0204ccb4(s32 id, s32 v);
 extern void func_0204ca68(s32 id, s32 i, s32 d);
@@ -119,7 +119,7 @@ inner_body:
         break;
     case 5: v6 = r7; break;
     case 7:
-        U32(x, 0x19c) = func_020ca6e0(1);
+        U32(x, 0x19c) = HitRects_InitIndexedStorage(1);
         U8(y, 0xa4) = (r7 >> 4) + 2;
         U8(y, 0xa5) = FX_ModS32(r7, 0x10);
         f20 = 1;
@@ -290,7 +290,7 @@ inner_exit:
             }
             desc.y = S16(x, 0x12) + 7 + (i2c << 4);
             desc.z = -500;
-            id3c = func_0204c7f0(&desc);
+            id3c = TextObject_CreateWithGlyphUpload(&desc);
             ((IdSlot *)(y->p0 + i2c * 2))->id = id3c;
             func_0204ccb4(id3c, 8);
             break;
@@ -313,7 +313,7 @@ inner_exit:
             if (((U32(x, 0x270) << 19) >> 31) != 0) {
                 id3c = func_0204c840(&desc);
             } else {
-                id3c = func_0204c7f0(&desc);
+                id3c = TextObject_CreateWithGlyphUpload(&desc);
             }
             ((IdSlot *)(y->p0 + i2c * 2))->id = id3c;
             break;

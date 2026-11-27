@@ -7,7 +7,7 @@
     .extern gShop
     .extern UiList_ConfigureGrid
     .extern UiList_GetVisibleRowCount
-    .extern func_020b3be0
+    .extern UiList_SetScrollAndSelection
     .extern Shop_GetRecipeGroupData
     .extern ItemRecipe_GetData
     .extern SaveData_GetFlag
@@ -437,7 +437,7 @@ Shop_BuildRecipeGroupList:
     ldrb r1, [r2, #0x716]
     ldrb r2, [r2, #0x715]
     mov r3, #0x0
-    bl func_020b3be0
+    bl UiList_SetScrollAndSelection
     ldr r0, [sp, #0x4]
     ldr r0, [r0, #0x80]
     bl Shop_RequestRecipeGroupHelpRefresh

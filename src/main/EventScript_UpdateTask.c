@@ -60,7 +60,7 @@ extern s32 SystemData_PollLoads(void);
 extern s32 func_02088a04(void);
 extern s32 EventScript_PollSceneResourceLoads(void);
 extern void func_020887f8(void);
-extern s32 func_020888c0(void);
+extern s32 Scene_FinishSharedWindowTextureRebinding(void);
 extern u32 UiLayout_Load(const char *, s32);
 extern s32 UiResource_AreLoadsComplete(void);
 extern void func_020dfe44(s32);
@@ -255,7 +255,7 @@ void EventScript_UpdateTask(A *a)
             t->fc = 2;
             return;
         case 2:
-            if (func_020888c0() == 0) return;
+            if (Scene_FinishSharedWindowTextureRebinding() == 0) return;
             if (data_0212f28c == 0) data_0212f28c = UiLayout_Load(data_0211ce74, 2);
             if (data_0212f280 == 0) data_0212f280 = UiLayout_Load(data_0211ce80, 2);
             t->fc = 3;
@@ -279,7 +279,7 @@ void EventScript_UpdateTask(A *a)
             t->fc = 2;
             return;
         case 2:
-            if (func_020888c0() == 0) return;
+            if (Scene_FinishSharedWindowTextureRebinding() == 0) return;
             if (data_0212f28c == 0) data_0212f28c = UiLayout_Load(data_0211ce88, 2);
             if (data_0212f280 == 0) data_0212f280 = UiLayout_Load(data_0211ce94, 2);
             t->fc = 3;

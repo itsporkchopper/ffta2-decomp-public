@@ -2,7 +2,7 @@
 extern void MsgGroup_PollAllPendingLoads(void);
 extern s32 Scene_GetCurrentId(void);
 extern s32 Scene_GetSubmode(void);
-extern void func_020a4c2c();
+extern void UiObj_UpdateRootTrees();
 extern void func_02053350(void);
 extern void TextObject_UpdateListRevealTimers(void);
 extern void func_020aa33c(void);
@@ -12,17 +12,17 @@ void func_02083fd0(void)
     MsgGroup_PollAllPendingLoads();
     switch (Scene_GetCurrentId()) {
     default:
-        func_020a4c2c(0);
+        UiObj_UpdateRootTrees(0);
         func_02053350();
         TextObject_UpdateListRevealTimers();
         break;
     case 3:
-        func_020a4c2c(0);
+        UiObj_UpdateRootTrees(0);
         func_02053350();
         TextObject_UpdateListRevealTimers();
         break;
     case 2:
-        func_020a4c2c(0);
+        UiObj_UpdateRootTrees(0);
         func_02053350();
         TextObject_UpdateListRevealTimers();
         switch (Scene_GetSubmode()) {
@@ -35,7 +35,7 @@ void func_02083fd0(void)
         }
         break;
     case 4: case 5: case 6: case 7: case 8: case 9: case 10:
-        func_020a4c2c(0);
+        UiObj_UpdateRootTrees(0);
         func_02053350();
         TextObject_UpdateListRevealTimers();
         break;

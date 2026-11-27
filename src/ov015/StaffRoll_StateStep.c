@@ -21,7 +21,7 @@ extern s32 StaffRoll_IsWindowDone(void);
 extern void SndPlayer_UnloadArchive(void *a);
 extern void Sound_RequestCommonBanks(s32 a);
 extern s32 Sound_FinishCommonBankLoads(s32 a);
-extern void func_02089188(void);
+extern void Scene_StopRuntimeTasks(void);
 extern void func_02026e88(void);
 extern void func_02083d20(void);
 extern void UiTexture_ReleaseAll(void);
@@ -67,7 +67,7 @@ void StaffRoll_StateStep(StaffRollTaskAccess *self)
         break;
     case 8:
         if (Sound_FinishCommonBankLoads(5) == 0) return;
-        func_02089188();
+        Scene_StopRuntimeTasks();
         func_02026e88();
         func_02083d20();
         UiTexture_ReleaseAll();

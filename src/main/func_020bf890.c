@@ -130,7 +130,7 @@ extern u32 Pad_GetPressed(void);
 extern void Sound_PlayMenuEffect(s32 a);
 extern void func_020bf788(S *s);
 extern u32 func_020bf400(S *s);
-extern u32 func_020bf5e8(S *s, s32 a);
+extern u32 BattleMenu_ToggleOrUpdateHelpWindow(S *s, s32 a);
 extern s32 func_020bf380(S *s);
 extern s32 func_020bf140(S *s);
 extern void func_020bebe0(S *s);
@@ -205,7 +205,7 @@ s32 func_020bf890(S *s, u32 *msg)
         default:
             goto end;
         }
-        s->w2.st = func_020bf5e8(s, msg[1] == 0x8000);
+        s->w2.st = BattleMenu_ToggleOrUpdateHelpWindow(s, msg[1] == 0x8000);
         if (s->w2.st != 0) {
             if (Obj_IsCurrentById(s->f84) != 0) {
                 Obj_ClearCurrentById(s->f84);

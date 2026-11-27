@@ -9,7 +9,7 @@ extern void EventScript_CreateQueueTask(s32);
 extern void EventScript_SetSceneTransitionState(s32);
 extern s32 Scene_PollSharedResourceLoads(void);
 extern void func_02088798(void);
-extern s32 func_02088b58(void);
+extern s32 EventScript_ProcessSceneTransition(void);
 extern s32 func_020ab6e8(void);
 extern void func_020887b0(void);
 extern void EventScript_DestroyQueueTask(void);
@@ -38,7 +38,7 @@ void EventScript_RunScene(S *s)
         s->state = 2;
         return;
     case 2:
-        s->state = func_02088b58();
+        s->state = EventScript_ProcessSceneTransition();
         return;
     case 3:
         if (func_020ab6e8() != 0) s->state = 4;

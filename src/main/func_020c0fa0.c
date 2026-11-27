@@ -4,7 +4,7 @@ typedef struct { u32 pad[8]; u32 b0 : 1; u32 b1 : 1; } P;
 extern P *AbilityData_GetRecord(u32 a);
 extern u32 Battle_GetContext(void);
 extern u32 UnitActor_FindByUnit(u32 a, u32 b);
-extern u32 func_020c0c70(u32 self, u32 a, u32 b, u32 c, u32 e);
+extern u32 Battle_FindFilteredUnitAtFootprintTile(u32 self, u32 a, u32 b, u32 c, u32 e);
 extern O *func_020c0dd0(u32 *s, u32 a, u32 b);
 extern s32 func_020c0df0(u32 *s, u32 a, u32 b, O *o);
 extern s32 func_020c0b90(u32 *s, u32 a, u8 *p, u32 n);
@@ -39,7 +39,7 @@ s32 func_020c0fa0(u32 *s, u8 *a, s32 n, u16 d3, u8 e0, u8 f0, u32 g0)
     goto cond;
 body:
     {
-        t = func_020c0c70(g, a[i * 2], a[i * 2 + 1], e, f);
+        t = Battle_FindFilteredUnitAtFootprintTile(g, a[i * 2], a[i * 2 + 1], e, f);
         if (t == 0) goto next;
         o = func_020c0dd0(s, d3, t);
         if (o == 0) goto next;

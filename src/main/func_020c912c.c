@@ -6,8 +6,8 @@ extern u32 Unit_GetBattleSlotProperty(u32 id, u32 k);
 extern s32 func_0205cc84(u32 a, s32 b, s32 c);
 extern u8 *func_020c2910(u8 *s, s32 a, s32 b);
 extern s32 abs(s32 v);
-extern void func_020c4200(u8 *s, s32 k, u32 n);
-extern void func_020c41a4(u8 *s, s32 i, u8 *r, u8 *q);
+extern void Array_SortGridIndicesByMode(u8 *s, s32 k, u32 n);
+extern void Array_GetSortedGridCoordinates(u8 *s, s32 i, u8 *r, u8 *q);
 extern s32 func_020c61e4(u8 *s, s32 a, s32 b);
 extern s32 func_020c610c(u8 *s, s32 a, s32 b, u8 *c, u8 *d);
 s32 func_020c912c(u8 *self, u32 id, u8 *out)
@@ -54,13 +54,13 @@ cx:
 cy:
     if (y < self[9]) goto by;
     if (*(u16 *)(base + 0x800) == 0) return 0;
-    func_020c4200(self, 7, 0);
+    Array_SortGridIndicesByMode(self, 7, 0);
     x = 0xff;
     y = x;
     yy = 0;
     goto cd;
 bd:
-    func_020c41a4(self, yy, &pr[1], &pr[0]);
+    Array_GetSortedGridCoordinates(self, yy, &pr[1], &pr[0]);
     r = func_020c61e4(self, pr[1], pr[0]);
     switch (r) {
     case 2:

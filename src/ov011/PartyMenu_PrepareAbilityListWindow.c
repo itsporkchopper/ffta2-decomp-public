@@ -48,7 +48,7 @@ extern void PartyMenu_BuildAbilityGroupChoices(PartyMenuAbilityWindowAccess *);
 extern u8 PartyMenu_GetAbilityGroupSelector(PartyMenuAbilityWindowAccess *);
 extern u32 PartyMenu_BuildAbilityRows(PartyMenuAbilityWindowAccess *, u8, u16 *, u32 *);
 extern void UiList_ConfigureGrid(void *, s32, s16, s32);
-extern void func_020b3be0(void *, s32, s32, s32);
+extern void UiList_SetScrollAndSelection(void *, s32, s32, s32);
 extern u32 Msg_GetString(u16, s32, s32);
 extern void UiText_SetString(void *, u32, s32);
 extern u8 UiImage_GetDescriptorTextureRectIndex(void *);
@@ -105,7 +105,7 @@ s32 PartyMenu_PrepareAbilityListWindow(PartyMenuAbilityWindowAccess *self) {
     n = PartyMenu_BuildAbilityRows(self, PartyMenu_GetAbilityGroupSelector(self), &headingMessageId, &self->selectionIndex);
     UiList_ConfigureGrid(self->listChild, *(s16 *)((u8 *)self->listChild + 0x9e), (u16)n, 0);
     if (self->context->viewCode == 0x10) {
-        func_020b3be0(self->listChild, 0, self->selectionIndex, 0);
+        UiList_SetScrollAndSelection(self->listChild, 0, self->selectionIndex, 0);
     }
     useAlternateElements = 0;
     paletteIndex = useAlternateElements;

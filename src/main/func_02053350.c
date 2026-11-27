@@ -16,7 +16,7 @@ extern G gObjManager;
 extern R data_021299f4[];
 extern s32 func_0204fa24(Obj *o);
 extern s32 Obj_UpdateFramedWindow(Obj *o);
-extern s32 func_02050fd8(Obj *o);
+extern s32 Obj_UpdateListWindow(Obj *o);
 extern void Obj_DestroyById(s32 *p);
 void func_02053350(void)
 {
@@ -55,7 +55,7 @@ body:
         dx = -2;
         dy = -1;
         flag = 1;
-        if (func_02050fd8(o) != 0) {
+        if (Obj_UpdateListWindow(o) != 0) {
             Obj_DestroyById((s32 *)((u8 *)o + 8));
             flag = 0;
         }

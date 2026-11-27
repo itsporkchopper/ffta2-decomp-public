@@ -21,7 +21,7 @@ extern s32 Efx_IsHandleFinishedOrAbsent(u32);
 extern u8 *Battle_GetContext(void);
 extern s32 UnitActor_AreAllQueuesEmpty(void *);
 extern s32 UnitActor_IsQueueEmptyByUnit(void *, u32);
-extern s32 func_0206ef30(void);
+extern s32 BattleVisual_IsActiveDisplayListEmptyOrAbsent(void);
 void func_020fb060(A *a, u32 b, u32 c, D *d)
 {
     u8 loc;
@@ -54,5 +54,5 @@ loop:
 loop2:
     d->fc(1);
     if (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a->f0) == 0) goto loop2;
-    if (func_0206ef30() == 0) goto loop2;
+    if (BattleVisual_IsActiveDisplayListEmptyOrAbsent() == 0) goto loop2;
 }

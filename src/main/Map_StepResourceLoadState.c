@@ -37,7 +37,7 @@ extern void OS_SPrintf(void *, void *, ...);
 extern s32 GraphicsTransferQueue_ContainsTransfer(s32, s32);
 extern void Mem_Free(void *);
 extern void func_0208bcf4(void *, u32);
-extern s32 func_020d5aa8(void *, u32, void *);
+extern s32 Scene3D_InitializeEnvironmentContext(void *, u32, void *);
 extern s32 func_020d5c7c(void);
 extern void func_0208bef0(void *, void *);
 extern void func_0208b22c(void *);
@@ -210,7 +210,7 @@ s32 Map_StepResourceLoadState(void)
         gMapControl.p->f0 = 13;
         break;
     case 13:
-        gMapControl.p->fl.b5 = func_020d5aa8(gMapControl.p->f110, gMapControl.p->f104, &gMapControl.p->f4) & 1;
+        gMapControl.p->fl.b5 = Scene3D_InitializeEnvironmentContext(gMapControl.p->f110, gMapControl.p->f104, &gMapControl.p->f4) & 1;
         if (gMapControl.p->fl.b5 != 0) gMapControl.p->f0 = 14;
         else gMapControl.p->f0 = 15;
         break;

@@ -21,7 +21,7 @@ extern G gShop;
 extern u32 Shop_CollectSellCategoryItems(void *out, s32 sel);
 extern void ItemMenu_SortItemIds(void *a, u32 b);
 extern void UiList_ConfigureGrid(u8 *o, s32 a, u32 b, u32 c);
-extern void func_020b3be0(u8 *o, u32 a, u32 b, u32 c);
+extern void UiList_SetScrollAndSelection(u8 *o, u32 a, u32 b, u32 c);
 extern void Shop_RequestSellItemHelpRefresh(u32 a);
 
 void Shop_SetSellCategory(O *o, s32 sel)
@@ -37,6 +37,6 @@ void Shop_SetSellCategory(O *o, s32 sel)
     }
     v = gShop.p->f1a8[sel];
     UiList_ConfigureGrid(o->f88, *(s16 *)(o->f88 + 0x9e), gShop.p->f19c, 0);
-    func_020b3be0(o->f88, v, gShop.p->f19d, 0);
+    UiList_SetScrollAndSelection(o->f88, v, gShop.p->f19d, 0);
     Shop_RequestSellItemHelpRefresh(o->f80);
 }

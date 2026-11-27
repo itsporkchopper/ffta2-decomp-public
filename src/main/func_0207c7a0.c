@@ -66,8 +66,8 @@ extern s32 func_02048c08(u32 a, u32 b);
 extern s32 func_02048c64(u32 a, u32 b);
 extern Q *func_0207b998(S *s);
 extern void Unit_GetTilePosition(u32 h, u8 *a, u8 *b);
-extern void func_0206db7c(u32 a, u32 b, u32 c, u32 d, u32 e, Vt *v);
-extern void func_0206db0c(u32 a, u32 b, u32 c, u32 d, u32 e, Vt *v);
+extern void Battle_LoadArrowFrameFromTilePositions(u32 a, u32 b, u32 c, u32 d, u32 e, Vt *v);
+extern void Battle_LoadArrowFrameFromWorldPositions(u32 a, u32 b, u32 c, u32 d, u32 e, Vt *v);
 extern float _fmul(float a, float b);
 extern s32 _ffix(float a);
 extern void *File_ReadAllocated(void *a, void *b, Vt *v, u32 z);
@@ -77,7 +77,7 @@ extern const u8 gBattleMburstScriptPath[];
 extern const u8 gBattleSpaScriptPathFmt[];
 extern const u8 data_0211c930[];
 extern void BattleScript_DispatchNative(void);
-extern u16 func_02048f74(u32 a, u32 b, u32 c, u32 d);
+extern u16 Map_ClassifyTileHeightDifference(u32 a, u32 b, u32 c, u32 d);
 extern u32 UnitActor_PrepareWeaponAnimationLayers(void *g, u8 *h, u32 a, u16 b, u16 c, u8 d, s32 e, Vt *v);
 extern void ResourceHeap_EnsureAllocatedRegion(void);
 extern s32 func_0207c448(S *s);
@@ -136,16 +136,16 @@ u32 func_0207c7a0(G *a0, S *s, O *o)
         Q *q = func_0207b998(s);
         if (q == 0) {
             Unit_GetTilePosition(s->f38, &l.pb[3], &l.pb[2]);
-            func_0206db7c(l.pb[3], l.pb[2], s->b10, s->b11, 0, a0->vt);
+            Battle_LoadArrowFrameFromTilePositions(l.pb[3], l.pb[2], s->b10, s->b11, 0, a0->vt);
         } else {
             s32 v0 = _ffix(_fmul(100.0f, q->f1c));
             s32 v1 = _ffix(_fmul(100.0f, q->f24));
             s32 v2 = _ffix(_fmul(100.0f, q->f3c));
             s32 v3 = _ffix(_fmul(100.0f, q->f44));
-            func_0206db0c((s16)v0, (s16)v1, (s16)v2, (s16)v3, 0, a0->vt);
+            Battle_LoadArrowFrameFromWorldPositions((s16)v0, (s16)v1, (s16)v2, (s16)v3, 0, a0->vt);
         }
     } else if (func_02048c64(s->h2e, id) != 0) {
-        func_0206db7c(0, 0, 0, 0, 1, a0->vt);
+        Battle_LoadArrowFrameFromTilePositions(0, 0, 0, 0, 1, a0->vt);
     }
     if (s->b35 != 7 && s->b35 != 8) goto notgame;
     o->f8 = ScriptVm_Create(File_ReadAllocated((void *)gBattleMburstScriptPath, &l.x, a0->vt, 1), 0x800, BattleScript_DispatchNative);
@@ -165,7 +165,7 @@ afterstr:
         u16 r9;
         Q *q;
         Unit_GetTilePosition(s->f38, &l.pb[1], &l.pb[0]);
-        o->h6 = func_02048f74(l.pb[1], l.pb[0], s->b10, s->b11);
+        o->h6 = Map_ClassifyTileHeightDifference(l.pb[1], l.pb[0], s->b10, s->b11);
         r9 = 0;
         q = func_0207b998(s);
         if (q != 0) {

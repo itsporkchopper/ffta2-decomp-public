@@ -72,7 +72,7 @@ extern s32 Unit_CalculateDerivedProperty(PartyMenuUnitTypeAccess *, s32, s32);
 extern s32 func_020b5110(PartyMenuUnitTypeAccess *);
 extern void func_ov011_0213bc34(PartyMenuUnitTypeWindowAccess *, s32);
 extern void UiList_ConfigureGrid(PartyMenuUnitTypeListAccess *, s16, s32, s32);
-extern void func_020b3be0(PartyMenuUnitTypeListAccess *, s32, s32, s32);
+extern void UiList_SetScrollAndSelection(PartyMenuUnitTypeListAccess *, s32, s32, s32);
 
 #pragma opt_lifetimes off
 #pragma opt_propagation off
@@ -245,6 +245,6 @@ body2:
 cond2:
     if (i < cnt) goto body2;
 done2:
-    func_020b3be0(self->listChild, 0, self->selectionIndex, 1);
+    UiList_SetScrollAndSelection(self->listChild, 0, self->selectionIndex, 1);
     return 0;
 }

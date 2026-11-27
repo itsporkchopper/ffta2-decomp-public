@@ -9,7 +9,7 @@ typedef struct {
     u32 f158;
 } S;
 
-extern void func_0202ba84(S *s, u32 a);
+extern void EfxElementResource_RelocateBaseChannels(S *s, u32 a);
 extern void func_ov000_01fff9fc(u8 *p, u32 a);
 extern void Curve_RelocateVectorTables(u8 *p, u32 a);
 extern void func_ov000_01ffee54(u8 *p, u32 a);
@@ -17,7 +17,7 @@ extern u32 func_02036aac(u32 a, u32 b, u32 c);
 
 u8 *func_02040e5c(S *s, u32 a)
 {
-    func_0202ba84(s, a);
+    EfxElementResource_RelocateBaseChannels(s, a);
     func_ov000_01fff9fc((u8 *)s + 0x50, a);
     Curve_RelocateVectorTables((u8 *)s + 0x94, a);
     Curve_RelocateVectorTables((u8 *)s + 0xc8, a);

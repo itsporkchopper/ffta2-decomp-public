@@ -6,7 +6,7 @@ typedef struct { u16 tbl[0x400]; u16 cnt; } S;
 typedef struct { u8 p0[8]; u8 b8; u8 b9; u8 pad[0x1a - 0xa]; u8 pad2[0x24 - 0x1a]; u8 b24; u8 b25; u8 pad3[0x74 - 0x26]; s32 f74; u8 pad4[8]; S s[1]; } A;
 
 extern void Array_SortRecordsWithWorkspace(void *, void *, s32, s32, void *);
-extern void func_020c41a4(void *, s32, u8 *, u8 *);
+extern void Array_GetSortedGridCoordinates(void *, s32, u8 *, u8 *);
 extern s32 func_020c610c(void *, s32, s32, u8 *, u8 *);
 extern s32 Array_CompareGridIndicesByManhattanDistance();
 
@@ -37,7 +37,7 @@ ycond:
     k = 0;
     goto kcond;
 kbody:
-    func_020c41a4(a, k, &o[1], &o[0]);
+    Array_GetSortedGridCoordinates(a, k, &o[1], &o[0]);
     if (func_020c610c(a, o[1], o[0], &o[3], &o[2]) != 0) {
         *d = o[3];
         *e = o[2];

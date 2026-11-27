@@ -34,7 +34,7 @@ extern void MI_CpuFill8(void *, s32, s32);
 extern u32 Msg_GetString(u16, s32, s32);
 extern s32 UiTextPanel_GetMinimumGroupY(void);
 extern s32 func_0208ac10(void);
-extern void *func_02055ab0(void *, void *);
+extern void *Obj_CreateListWindow(void *, void *);
 extern void PartyMenu_UpdateTextPanel(void *);
 
 void PartyMenu_CreateViewChoiceWindow(u8 *self) {
@@ -119,5 +119,5 @@ c2:
 done:
     choiceRows->cnt = n;
     selectionInput.u1a = choiceRows->cnt;
-    func_02055ab0(&selectionInput, choiceRows);
+    Obj_CreateListWindow(&selectionInput, choiceRows);
 }

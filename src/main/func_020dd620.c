@@ -6,14 +6,14 @@ typedef struct {
     void *fa0;
 } O;
 
-extern void func_020dd2e4(void *h);
+extern void UiWindow_ReleaseUnitFaceTexture(void *h);
 
 void func_020dd620(O *o)
 {
     if (o == 0 || o->fa0 == 0) {
         return;
     }
-    func_020dd2e4(o->fa0);
+    UiWindow_ReleaseUnitFaceTexture(o->fa0);
     o->fa0 = 0;
     o->f9c = 0;
 }

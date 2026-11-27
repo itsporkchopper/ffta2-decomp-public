@@ -13,7 +13,7 @@ extern void MenuWidget_DrawMaskedIconListItem();
 extern Rc *UiElements_BuildFromLayout(u8 *p, u32 a, u32 b, u8 *c);
 extern Ob *UiElement_FindById(u8 *p, u32 i);
 extern void UiList_SetItemDrawCallback(u32 a, void *b);
-extern void func_020b3be0(u32 a, u32 b, u32 c, u32 d);
+extern void UiList_SetScrollAndSelection(u32 a, u32 b, u32 c, u32 d);
 extern void UiObj_SetRect(u8 *p, s32 a, s32 b, u32 c, u32 d);
 extern void UiObj_ConfigureTransitions(u8 *p, Tbl *t);
 extern void UiObj_ShowTree(u8 *p);
@@ -45,7 +45,7 @@ s32 MenuWidget_HandleMaskedIconListMessage(u8 *p, s32 *m)
         o = UiElement_FindById(p + 0x24, 0);
         *(u32 *)(p + 0x88) = o->e;
         UiList_SetItemDrawCallback(*(u32 *)(p + 0x88), MenuWidget_DrawMaskedIconListItem);
-        func_020b3be0(*(u32 *)(p + 0x88), 0, a->b, 0);
+        UiList_SetScrollAndSelection(*(u32 *)(p + 0x88), 0, a->b, 0);
         *(s16 *)(p + 0x8c) = o->a;
         *(s16 *)(p + 0x8e) = o->b;
         *(u16 *)(p + 0x90) = o->c;

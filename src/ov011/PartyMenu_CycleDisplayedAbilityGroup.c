@@ -27,7 +27,7 @@ extern void *UiElement_FindById(void *, s32);
 extern u32 Msg_GetString(u16, s32, s32);
 extern void UiText_SetString(void *, u32, s32);
 extern void UiList_ConfigureGrid(void *, s32, s16, s32);
-extern void func_020b3be0(void *, s32, s32, s32);
+extern void UiList_SetScrollAndSelection(void *, s32, s32, s32);
 
 void PartyMenu_CycleDisplayedAbilityGroup(Self *self) {
     Tab *tab = self->tab;
@@ -53,6 +53,6 @@ void PartyMenu_CycleDisplayedAbilityGroup(Self *self) {
     o = UiElement_FindById(self->x24, 0x15);
     UiText_SetString(o, Msg_GetString(out, 0, 0), 0);
     UiList_ConfigureGrid(self->rec, self->rec->h9e, (u16)n, 0);
-    func_020b3be0(self->rec, 0, 0, 1);
+    UiList_SetScrollAndSelection(self->rec, 0, 0, 1);
     Sound_PlayMenuEffect(8);
 }

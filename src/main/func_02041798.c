@@ -16,22 +16,22 @@ typedef struct {
 } G;
 
 extern G *data_02128fac;
-extern void func_020416c8(void);
+extern void Oam_ReleaseEffectStaging(void);
 extern u32 Mem_AllocSigned(s32 a, u32 b);
-extern void func_02041744(s32 a);
+extern void Oam_ClearEffectBuffer(s32 a);
 extern void func_02041770(void);
 
 void func_02041798(u8 a, u8 b)
 {
-    func_020416c8();
+    Oam_ReleaseEffectStaging();
     data_02128fac = (G *)Mem_AllocSigned(4, 0x1c);
     data_02128fac->f0 = a;
     data_02128fac->fd = b;
     data_02128fac->fe = 0;
     data_02128fac->f4 = Mem_AllocSigned(4, data_02128fac->fd << 3);
-    func_02041744(0);
+    Oam_ClearEffectBuffer(0);
     data_02128fac->f8 = Mem_AllocSigned(4, data_02128fac->fd << 3);
-    func_02041744(1);
+    Oam_ClearEffectBuffer(1);
     data_02128fac->fc = 0;
     data_02128fac->f14 = data_02128fac->fd >> 2;
     data_02128fac->f10 = Mem_AllocSigned(4, data_02128fac->f14 << 2);

@@ -102,7 +102,7 @@ extern void *func_020a0c74(void);
 extern void Unit_CheckEquipmentCandidate(void *, void *, s32, void *);
 extern s32 Inventory_GetOwnedCount(s32);
 extern s32 ItemMenu_GetItemCategory(u32);
-extern void func_020b3be0(void *, s32, s32, s32);
+extern void UiList_SetScrollAndSelection(void *, s32, s32, s32);
 extern s32 func_0210aa3c(void);
 extern void ItemMenu_SetEquipmentListState(s32);
 extern void UiObj_SetHitTestEnabled();
@@ -293,7 +293,7 @@ c_outer:
             data_02132410.listState->savedSelection[data_0211e82c.savedCategoryIndex] = selectedIndex;
         }
         data_02132410.listState->savedScroll[data_0211e82c.savedCategoryIndex] = data_02132410.savedFirstVisibleIndex;
-        func_020b3be0(listPanel->listWidget, data_02132410.savedFirstVisibleIndex, data_02132410.savedSelectedIndex, 0);
+        UiList_SetScrollAndSelection(listPanel->listWidget, data_02132410.savedFirstVisibleIndex, data_02132410.savedSelectedIndex, 0);
     }
     r4 = 1;
     WAITC(r4, func_0210aa3c() == 0)

@@ -25,11 +25,11 @@ extern u32 func_02034e48(N *, u32);
 extern void func_02036cb0(N *, K *);
 extern u32 Efx_ReadTextureResourcePayload(N *, u32);
 extern void func_02033e38(N *, K *);
-extern u32 func_02033f08(N *, u32);
+extern u32 Efx_ReadSpriteResourcePayload(N *, u32);
 extern void func_02037248(N *, K *);
 extern u32 func_020372e4(N *, u32);
 extern void func_02040bc8(N *, K *);
-extern u32 func_02040c88(N *, u32);
+extern u32 Color_ReadTransferResourcePayload(N *, u32);
 extern void func_02041a18(N *, K *);
 extern u32 func_02041af8(N *, u32);
 extern void func_020e84c4(N *, K *);
@@ -61,7 +61,7 @@ u32 func_02036784(u32 a0)
     case 0x50:
         n = Mem_AllocByCategory(0x28, 0);
         func_02033e38(n, &k);
-        a = func_02033f08(n, a);
+        a = Efx_ReadSpriteResourcePayload(n, a);
         break;
     case 0x51:
         n = Mem_AllocByCategory(0x1c, 0);
@@ -71,7 +71,7 @@ u32 func_02036784(u32 a0)
     case 0x5b:
         n = Mem_AllocByCategory(0x24, 0);
         func_02040bc8(n, &k);
-        a = func_02040c88(n, a);
+        a = Color_ReadTransferResourcePayload(n, a);
         break;
     case 0x5c:
         n = Mem_AllocByCategory(0x24, 0);

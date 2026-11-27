@@ -39,8 +39,8 @@ extern u32 Pad_GetPressed(void);
 extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *a, u8 *b);
 extern void SndPlayer_FadeVolume(void *a, u32 b, u32 c);
-extern u32 func_020fd808(O *o);
-extern void func_020fdb9c(O *o, u32 a);
+extern u32 UiObj_RefreshPrimaryImageListPolygonIds(O *o);
+extern void UiObj_RefreshImageListPolygonIds(O *o, u32 a);
 extern void ResourceLoad_RequestDestroy(u32 a);
 extern s32 Stub_ReturnZero(void *o, s32 a);
 s32 func_020fe260(O *o, M *m)
@@ -177,11 +177,11 @@ s32 func_020fe260(O *o, M *m)
         break;
     case 10:
         a = 0;
-        if (o->f90 != 0) a = func_020fd808(o->f90);
+        if (o->f90 != 0) a = UiObj_RefreshPrimaryImageListPolygonIds(o->f90);
         b = 0;
         goto c4;
     b4:
-        if (o->f94[b] != 0) func_020fdb9c(o->f94[b], a);
+        if (o->f94[b] != 0) UiObj_RefreshImageListPolygonIds(o->f94[b], a);
         b++;
     c4:
         if (b < o->b86) goto b4;

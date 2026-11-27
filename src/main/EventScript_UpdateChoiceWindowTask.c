@@ -10,7 +10,7 @@ extern void EventMessage_ReadRecord(u32 a, u32 b, u32 c, void *d);
 extern u32 func_02054034(void *a, void *b);
 extern s32 Obj_GetStateById(u32 a);
 extern void Obj_GetChoiceIndexById(u32 a);
-extern void func_02099e94(void);
+extern void EventScript_ReleaseChoiceFaceTexture(void);
 extern void EventScript_FinalizeTaskContext(S *s);
 void EventScript_UpdateChoiceWindowTask(S *s)
 {
@@ -42,7 +42,7 @@ void EventScript_UpdateChoiceWindowTask(S *s)
         }
         break;
     case 4:
-        func_02099e94();
+        EventScript_ReleaseChoiceFaceTexture();
         EventScript_FinalizeTaskContext(s);
         break;
     }

@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern s32 func_02026360(u8);
+extern s32 EfxCommon_PollTrackedSequenceComplete(u8);
 
 s32 func_0209789c(u32 a)
 {
-    return func_02026360(a);
+    return EfxCommon_PollTrackedSequenceComplete(a);
 }

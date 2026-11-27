@@ -5,7 +5,7 @@ extern void Overlay_LoadSlot(s32);
 extern s32 AuctionSub_Main(O *);
 extern void Overlay_UnloadCurrent(void);
 extern s32 func_020917cc(void);
-extern void func_02093d0c(s32);
+extern void EventScript_StartQueuedModeScript(s32);
 void AuctionSub_RunOverlayTask(O *o)
 {
     s32 t = 1;
@@ -17,7 +17,7 @@ w:
     Overlay_LoadSlot((s32)abs_00000005);
     t = AuctionSub_Main(o);
     Overlay_UnloadCurrent();
-    func_02093d0c(t);
+    EventScript_StartQueuedModeScript(t);
     t = 1;
     for (;;) {
         o->cb(t);

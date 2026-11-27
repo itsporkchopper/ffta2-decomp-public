@@ -85,7 +85,7 @@ extern NameEntryLayoutRectView *UiElements_BuildFromLayout(void *, u32, u32, voi
 extern void UiObj_SetRect(NameEntryKeyboardWindowView *, s32, s32, u32, u32);
 extern u8 *UiElement_FindById(void *, u32);
 extern void UiList_SetItemDrawCallback(NameEntryKeyboardListView *, void *);
-extern void func_020b3be0(NameEntryKeyboardListView *, u32, u32, u32);
+extern void UiList_SetScrollAndSelection(NameEntryKeyboardListView *, u32, u32, u32);
 extern u8 UiList_GetVisibleRowCount(NameEntryKeyboardListView *);
 extern u8 UiList_GetVisibleColumnCount(NameEntryKeyboardListView *);
 extern void NameEntry_SetKeyboardGridLayout(NameEntryKeyboardWindowView *, u32);
@@ -129,7 +129,7 @@ s32 NameEntry_HandleKeyboardWindowMessage(NameEntryKeyboardWindowView *window, N
         UiObj_SetRect(window, layoutRect->x, layoutRect->y, layoutRect->width, layoutRect->height);
         window->child = (NameEntryKeyboardListView *)((u32 *)UiElement_FindById(window->sub, 0))[5];
         UiList_SetItemDrawCallback(window->child, NameEntry_PrepareKeyboardCell);
-        func_020b3be0(window->child, 0, 0, 0);
+        UiList_SetScrollAndSelection(window->child, 0, 0, 0);
         if (window->child != 0) window->child->c4 |= 0x40;
         window->listOriginX = window->x + window->child->x;
         window->listOriginY = window->y + window->child->y;

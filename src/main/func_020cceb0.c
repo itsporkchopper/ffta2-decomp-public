@@ -249,7 +249,7 @@ extern const char data_0211db68[];
 extern const char data_0211db70[];
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 func_020428e0();
-extern s32 func_02042924();
+extern s32 Map_GetMovementSurfaceHeight();
 extern s32 func_02048e20();
 extern s32 func_0205cac4();
 extern s32 func_0205cc84(s32, s8, s8);
@@ -1114,7 +1114,7 @@ s32 func_020cceb0(S *s, u32 op)
         o = Unit_GetBattleSlotProperty(G.l_d8, 0x45);
         x = (Unit_GetBattleSlotProperty(G.l_d8, 0x2e) << 5) + 0x10;
         y = (Unit_GetBattleSlotProperty(G.l_d8, 0x2f) << 5) + 0x10;
-        r = func_02042924((s16)x, (s16)y, o);
+        r = Map_GetMovementSurfaceHeight((s16)x, (s16)y, o);
         if (r < (l_4c << 4)) s->f208 = -1;
         else if (r > (l_4c << 4)) s->f208 = 1;
         else s->f208 = 0;

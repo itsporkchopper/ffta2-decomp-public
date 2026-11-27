@@ -26,7 +26,7 @@ extern u8 *gAuctionSub;
 extern u8 *func_020e89a0(void);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void Msg_GetString(u32, void *, void *);
-extern void *func_02055ab0(void *, void *);
+extern void *Obj_CreateListWindow(void *, void *);
 extern s32 AuctionSub_UpdateChoiceHelpState(void);
 extern s32 SaveData_GetFlag(u32);
 extern void Obj_DisableChoiceById(void *, u32);
@@ -65,7 +65,7 @@ void *AuctionSub_CreateThreeChoiceWindow(u32 a)
     Msg_GetString(0x3e86, &z->arr[s.b1a], (u8 *)z->arr + 0x400);
     s.b1a++;
     z->cnt = s.b1a;
-    h = func_02055ab0(&s, z);
+    h = Obj_CreateListWindow(&s, z);
     r = AuctionSub_UpdateChoiceHelpState();
     if (SaveData_GetFlag(0x4a) == 0) {
         Obj_DisableChoiceById(h, 1);

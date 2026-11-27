@@ -12,7 +12,7 @@ extern void func_020adc24(void);
 extern void func_020ada80(void);
 extern void Bg_SetSubScroll(s32, s32, s32);
 extern void MI_CpuFill8(void *, u32, u32);
-extern void func_02098690(u32 *);
+extern void EventScript_ReadSelectedMessageRecord(u32 *);
 extern void Msg_GetString(u32, u32 *, u32 *);
 extern u32 Obj_CreateTileText(S *);
 extern u32 G2S_GetBG0CharPtr(void);
@@ -68,7 +68,7 @@ void func_020aecb4(Ctx *c)
     A.f2 = 0;
     A.f4 = 0;
     A.f6 = 0;
-    func_02098690(t1);
+    EventScript_ReadSelectedMessageRecord(t1);
     if (t1[1] == 0) {
         Msg_GetString(0xbb8, &A.f8, &A.f14);
     } else {
@@ -147,7 +147,7 @@ after:
     D.f2 = 0;
     D.f4 = 0;
     D.f6 = 0;
-    func_02098690(t2);
+    EventScript_ReadSelectedMessageRecord(t2);
     if (t2[1] == 0) {
         Msg_GetString(0xbb8, &D.f8, &D.f14);
     } else {

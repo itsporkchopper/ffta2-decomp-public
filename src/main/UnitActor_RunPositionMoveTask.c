@@ -9,8 +9,8 @@ extern s32 VEC_Distance(FxVector3 *a, FxVector3 *b);
 extern void VEC_Subtract(FxVector3 *a, FxVector3 *b, FxVector3 *out);
 extern void VEC_Normalize(FxVector3 *a, FxVector3 *out);
 extern void VEC_MultAdd(s32 t, FxVector3 *dir, FxVector3 *base, FxVector3 *out);
-extern s32 func_02042924(s32 x, s32 y, u32 t);
-extern s32 func_020429d8(s32 a, s32 b, s32 c, s32 d, u32 t);
+extern s32 Map_GetMovementSurfaceHeight(s32 x, s32 y, u32 t);
+extern s32 Map_AreWorldPositionsSurfaceConnected(s32 a, s32 b, s32 c, s32 d, u32 t);
 extern BOOL Vector_TestEndpointDiameterDiskXZ(FxVector3 *a, FxVector3 *b, FxVector3 *c);
 extern s32 Vector_GetRemainingDistancePhaseXZ(s32 ang, FxVector3 *a, FxVector3 *b);
 extern s32 FX_Div(s32 a, s32 b);
@@ -66,7 +66,7 @@ void UnitActor_RunPositionMoveTask(TaskYieldAccess *task)
         if (progress > 0x1000) progress = 0x1000;
         VEC_MultAdd(progress, &work.displacement, &work.startPosition, &work.currentPosition);
         context->actor->x = work.currentPosition.x >> 12;
-        context->actor->z = func_02042924(context->actor->x, context->actor->y, t);
+        context->actor->z = Map_GetMovementSurfaceHeight(context->actor->x, context->actor->y, t);
         context->actor->y = work.currentPosition.z >> 12;
         if (heightCurveActive == 0) {
             VEC_MultAdd(0x10000, &work.unitDirection, &work.currentPosition, &work.lookAheadPosition);
@@ -75,11 +75,11 @@ void UnitActor_RunPositionMoveTask(TaskYieldAccess *task)
             if (previousDistancePhase != distancePhase) idx = (idx + 1) & 3;
             sampleX = work.lookAheadPosition.x >> 12;
             sampleZ = work.lookAheadPosition.z >> 12;
-            func_02042924((s16)sampleX, (s16)sampleZ, t);
+            Map_GetMovementSurfaceHeight((s16)sampleX, (s16)sampleZ, t);
             switch (context->mode) {
             case 1:
                 actor = context->actor;
-                if (func_020429d8((s16)sampleX, (s16)sampleZ, actor->x, actor->y, t) == 0) {
+                if (Map_AreWorldPositionsSurfaceConnected((s16)sampleX, (s16)sampleZ, actor->x, actor->y, t) == 0) {
                     s32 xs;
                     VEC_MultAdd(0x20000, &work.unitDirection, &work.currentPosition, &work.lookAheadPosition);
                     if (Vector_TestEndpointDiameterDiskXZ(&work.startPosition, &work.destination, &work.lookAheadPosition) == 0) work.lookAheadPosition = work.destination;
@@ -94,7 +94,7 @@ void UnitActor_RunPositionMoveTask(TaskYieldAccess *task)
                     work.p[2] = (float)context->actor->z / 100.0f;
                     xs = work.lookAheadPosition.x;
                     work.p[8] = (float)xs / 4096.0f / 100.0f;
-                    work.p[9] = (float)func_02042924((xs << 4) >> 16, (work.lookAheadPosition.z << 4) >> 16, t) / 100.0f;
+                    work.p[9] = (float)Map_GetMovementSurfaceHeight((xs << 4) >> 16, (work.lookAheadPosition.z << 4) >> 16, t) / 100.0f;
                     work.p[10] = (float)work.lookAheadPosition.z / 4096.0f / 100.0f;
                     work.p[4] = (work.p[8] - work.p[0]) / 2.0f;
                     work.p[6] = (work.p[10] - work.p[2]) / 2.0f;
@@ -106,7 +106,7 @@ void UnitActor_RunPositionMoveTask(TaskYieldAccess *task)
                 break;
             case 2:
                 actor = context->actor;
-                if (func_020429d8((s16)sampleX, (s16)sampleZ, actor->x, actor->y, t) == 0) {
+                if (Map_AreWorldPositionsSurfaceConnected((s16)sampleX, (s16)sampleZ, actor->x, actor->y, t) == 0) {
                     s32 xs;
                     VEC_MultAdd(0x20000, &work.unitDirection, &work.currentPosition, &work.lookAheadPosition);
                     if (Vector_TestEndpointDiameterDiskXZ(&work.startPosition, &work.destination, &work.lookAheadPosition) == 0) work.lookAheadPosition = work.destination;
@@ -121,7 +121,7 @@ void UnitActor_RunPositionMoveTask(TaskYieldAccess *task)
                     work.p[2] = (float)context->actor->z / 100.0f;
                     xs = work.lookAheadPosition.x;
                     work.p[4] = (float)xs / 4096.0f / 100.0f;
-                    work.p[5] = (float)func_02042924((xs << 4) >> 16, (work.lookAheadPosition.z << 4) >> 16, t) / 100.0f;
+                    work.p[5] = (float)Map_GetMovementSurfaceHeight((xs << 4) >> 16, (work.lookAheadPosition.z << 4) >> 16, t) / 100.0f;
                     work.p[6] = (float)work.lookAheadPosition.z / 4096.0f / 100.0f;
                     if (previousDistancePhase == distancePhase) idx++;
                     if ((idx & 1) == 0) idx++;

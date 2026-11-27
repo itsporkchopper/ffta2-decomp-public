@@ -77,7 +77,7 @@ extern void SndPlayer_FadeVolume(s32, s32, s32);
 extern void Auction_PlayRoundStartSoundTask(void);
 extern void Auction_PlayRoundEndSoundTask(void);
 extern void Auction_ProcessBidderStateAndCountdownTask(void);
-extern s32 func_020d0f6c(s32, s32, s32);
+extern s32 EfxCommon_CreateInstanceHandleFromByteId(s32, s32, s32);
 extern void EfxCommon_TryStartSequence(s32, s32);
 extern s32 Efx_GetHandleStatus(s32);
 extern void Task_Kill(void *);
@@ -205,7 +205,7 @@ top:
         task->yieldCallback(0x3c);
     }
     soundTask = Task_Create(6, Auction_PlayRoundStartSoundTask, 0x400, task->taskOrderId);
-    sequenceEffectHandle = func_020d0f6c(6, 0, 0);
+    sequenceEffectHandle = EfxCommon_CreateInstanceHandleFromByteId(6, 0, 0);
     EfxCommon_TryStartSequence(sequenceEffectHandle, 1);
 w3:
     if (Efx_GetHandleStatus(sequenceEffectHandle) == 0) {
@@ -266,7 +266,7 @@ loop:
             Auction_WriteBidderSlotTilemap();
             Auction_QueueMainTilemaps();
             DD->n = DD->n + 1;
-            DD->rankEffectHandle = func_020d0f6c(1, 0, 0);
+            DD->rankEffectHandle = EfxCommon_CreateInstanceHandleFromByteId(1, 0, 0);
             EfxCommon_TryStartSequence(DD->rankEffectHandle, 1);
             Auction_PlaySound(0x8018);
             Auction_UpdateBidderAnimationRequests();
@@ -343,7 +343,7 @@ c7:
         Auction_PlaySound(0x801d);
         task->yieldCallback(0x18);
         soundTask = Task_Create(6, Auction_PlayRoundEndSoundTask, 0x400, task->taskOrderId);
-        sequenceEffectHandle = func_020d0f6c(7, 0, 0);
+        sequenceEffectHandle = EfxCommon_CreateInstanceHandleFromByteId(7, 0, 0);
         EfxCommon_TryStartSequence(sequenceEffectHandle, 1);
 w8:
         if (Efx_GetHandleStatus(sequenceEffectHandle) == 0) {

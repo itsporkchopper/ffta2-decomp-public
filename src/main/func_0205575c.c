@@ -45,8 +45,8 @@ typedef struct {
     u8 b28;
 } C;
 
-extern Tab *func_02085850(s32);
-extern Rect *func_0208582c(s32);
+extern Tab *UiTexture_FindWindowTitle(s32);
+extern Rect *UiTexture_GetWindowTitleRect(s32);
 extern s32 func_02053f8c(void);
 extern s32 UiTexture_GetPaletteAddress(Tab *, s32);
 
@@ -79,8 +79,8 @@ s32 func_0205575c(O *o, C *c)
     ret = 0;
     if (o->f1b0 != 0) {
         s = (Sub *)((u8 *)o + 0x1b0);
-        t = func_02085850(o->f1b0);
-        r = func_0208582c(o->f1b0);
+        t = UiTexture_FindWindowTitle(o->f1b0);
+        r = UiTexture_GetWindowTitleRect(o->f1b0);
         x = (r ? r->x : 0) << 12;
         y = (r ? r->y : 0) << 12;
         w = (r ? r->w : 0) << 12;
@@ -123,8 +123,8 @@ s32 func_0205575c(O *o, C *c)
     }
     if (o->f20c != 0) {
         s2 = (Sub *)((u8 *)o + 0x20c);
-        t2 = func_02085850(o->f20c);
-        r2 = func_0208582c(o->f20c);
+        t2 = UiTexture_FindWindowTitle(o->f20c);
+        r2 = UiTexture_GetWindowTitleRect(o->f20c);
         x2 = (r2 ? r2->x : 0) << 12;
         y2 = (r2 ? r2->y : 0) << 12;
         w2 = (r2 ? r2->w : 0) << 12;

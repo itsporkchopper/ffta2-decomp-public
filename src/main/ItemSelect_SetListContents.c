@@ -16,7 +16,7 @@ typedef struct {
 extern void UiList_ConfigureGrid(void *p, s32 a, s32 b, s32 c);
 extern s32 UiList_GetVisibleRowCount(void *p);
 extern void MI_CpuCopy8(void *a, void *b, s32 n);
-extern void func_020b3be0(void *p, s32 a, s32 b, s32 c);
+extern void UiList_SetScrollAndSelection(void *p, s32 a, s32 b, s32 c);
 
 void ItemSelect_SetListContents(O *listPanel, M *contents)
 {
@@ -45,5 +45,5 @@ void ItemSelect_SetListContents(O *listPanel, M *contents)
         contents->selectedIndex = 0;
     }
     MI_CpuCopy8(contents, (u8 *)listPanel + 0x88, 0x10);
-    func_020b3be0(listPanel->listWidget, contents->firstVisibleIndex, contents->selectedIndex, 0);
+    UiList_SetScrollAndSelection(listPanel->listWidget, contents->firstVisibleIndex, contents->selectedIndex, 0);
 }

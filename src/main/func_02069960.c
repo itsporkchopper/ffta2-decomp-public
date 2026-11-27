@@ -9,9 +9,9 @@ extern s32 func_020c37a8(s32 a);
 extern void Task_WaitForInputOrTimeout(u32 a, s32 b, s32 c, s32 d, s32 e);
 extern void func_020479fc(s32 a, s32 b);
 extern void Sound_PlayMenuEffect(s32 a);
-extern void func_020c2aac(s32 a, u32 b, s32 c);
+extern void Battle_InitializeUnitAiRuntime(s32 a, u32 b, s32 c);
 extern s32 func_020c2fc0(void);
-extern void func_020c2e84(void);
+extern void Battle_ReleaseUnitAiRuntime(void);
 extern u8 *UnitActor_FindByUnit(u8 *a, s32 b);
 extern s32 func_020650c8(u8 *a, u8 *h, s32 b, s32 c, s32 d, u32 e);
 extern void UnitActor_QueueStateAnimationByUnit(u8 *p, s32 a, s32 b);
@@ -38,14 +38,14 @@ s32 func_02069960(S *self)
     if (func_020c37a8(a) != 0) {
         if (d != 0) func_020479fc(a, 1);
         if (*(u32 *)(Battle_GetContext() + 0xc000 + 0x92c) == 0) {
-            func_020c2aac(a, *(u32 *)(Battle_GetContext() + 0xc000 + 0x90c), 4);
+            Battle_InitializeUnitAiRuntime(a, *(u32 *)(Battle_GetContext() + 0xc000 + 0x90c), 4);
             t = 1;
         w:
             if (func_020c2fc0() != 0) {
                 ((V *)*(u32 *)(Battle_GetContext() + 0xc000 + 0x90c))->f0c(t);
                 goto w;
             }
-            func_020c2e84();
+            Battle_ReleaseUnitAiRuntime();
         }
     }
     h = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a);

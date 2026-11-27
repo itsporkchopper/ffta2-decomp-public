@@ -22,7 +22,7 @@ extern u8 gMenuWidgetListPresetVisibleRowCountBase[];
 extern void func_020b3990(MenuWidgetListColumnCountAccess *w, u32 v);
 extern void UiList_ConfigureGrid(MenuWidgetListColumnCountAccess *w, s32 a, s32 b, s32 c);
 extern void UiList_SetVisibleRowCount(MenuWidgetListColumnCountAccess *w, s32 v);
-extern void func_020b3be0(MenuWidgetListColumnCountAccess *w, u32 a, u32 b, u32 c);
+extern void UiList_SetScrollAndSelection(MenuWidgetListColumnCountAccess *w, u32 a, u32 b, u32 c);
 
 void MenuWidget_ConfigureListRecordGrid(MenuWidgetListOwnerAccess *window, MenuWidgetListRecordPositionAccess *record, u32 flag)
 {
@@ -54,5 +54,5 @@ void MenuWidget_ConfigureListRecordGrid(MenuWidgetListOwnerAccess *window, MenuW
         selectedIndex = (u16)(record->valueCount - 1);
     }
     record->selectedValueIndex = selectedIndex;
-    func_020b3be0(window->listState, record->visibleColumnBaseIndex, record->selectedValueIndex, 0);
+    UiList_SetScrollAndSelection(window->listState, record->visibleColumnBaseIndex, record->selectedValueIndex, 0);
 }

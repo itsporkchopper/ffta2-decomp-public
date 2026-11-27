@@ -42,7 +42,7 @@ extern u32 Touch_GetPos(u8 *a, u8 *b);
 extern s32 HitRects_FindAt(void *a, u32 b, u32 c, u32 d);
 extern u32 HitRects_HasOtherHitAt(void *a, u32 b, u32 c);
 extern void UiObj_SendControlEvent(void *a, u32 b, u32 c);
-extern void func_020b3be0(void *a, u32 b, u32 c, u32 d);
+extern void UiList_SetScrollAndSelection(void *a, u32 b, u32 c, u32 d);
 extern void MenuWidget_SetAttachedTextRowVisibility(void *a, u32 b);
 extern void Sound_PlayMenuEffect(u32 a);
 extern void UiList_HandleInput(void *a, u32 b, u32 c, u32 d, u32 e);
@@ -108,7 +108,7 @@ void MenuWidget_HandleListFocusInput(S *a) {
         L164:
             if (r7) {
                 a->f4 = 0;
-                func_020b3be0(a->p3f0, 0, r2, 1);
+                UiList_SetScrollAndSelection(a->p3f0, 0, r2, 1);
             }
         } else {
             if (r6 != 0 && Touch_GetPos(&x5, &x4) != 0) {

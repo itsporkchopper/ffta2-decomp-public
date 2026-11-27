@@ -72,7 +72,7 @@ extern s32 Array_ContainsS16(u8 *buf, u32 r6, u32 n);
 extern Nd *BattleVisual_FindItemEffectResourceEntry(u32 a, u32 *b);
 extern u32 ItemData_GetRecord(u32 a);
 extern u32 func_0207c314(u32 a);
-extern void func_02024750(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f);
+extern void EfxPool_StartMappedSequenceWithInitialData(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f);
 extern s32 func_0207d880(ActionInputAccess *w);
 extern s32 BattleVisual_IsItemEffectSequenceWaitComplete(u32 *a);
 extern s32 func_0206ec5c(u32 a);
@@ -345,7 +345,7 @@ void BattleVisual_RunActionAnimationEffects(ActionPresentationContextAccess *bat
                     if (actionContext->b35 == 1 || visualDefinition->h4 == 0xfffd) {
                         if (*(u16 *)ItemData_GetRecord(unitStepState.itemId) != 6 && fL == 0) sp08 = 1;
                     }
-                    func_02024750(itemEffectEntry->f0, func_0207c314((u8)resources->h6), actionUnitSlot, 0, 0, sp08);
+                    EfxPool_StartMappedSequenceWithInitialData(itemEffectEntry->f0, func_0207c314((u8)resources->h6), actionUnitSlot, 0, 0, sp08);
                 }
                 if (func_02048c64(unitStepState.itemId, abilityId) != 0 && itemEffectEntry != 0 && actionContext->v12 == 0) Sound_PlayBattleEffect(*(u16 *)((u8 *)itemEffectEntry + 8));
             }

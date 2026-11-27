@@ -19,7 +19,7 @@ extern W *func_020c0d74(S *s);
 extern s32 _s32_div_f(s32 a, s32 b);
 extern u8 *func_020c2910(S *s, u8 x, u8 y);
 extern s32 Array_ReadSignedByteGridCell(S *s, s8 *buf, u8 x, u8 y);
-extern u32 func_020c41a4(S *s, s32 i, u8 *r, u8 *q);
+extern u32 Array_GetSortedGridCoordinates(S *s, s32 i, u8 *r, u8 *q);
 extern s32 func_020c0300(u32 a, u32 b, u32 x, u32 y);
 extern s32 func_020c09ec(u8 *q, s32 x, s32 y, u32 n);
 extern s32 func_020c0fa0(void *s, u8 *base, u32 n, u32 b, u32 x, u32 y, u32 z);
@@ -129,7 +129,7 @@ s32 func_020c59e4(S *s, u32 id, s32 flag, s32 x)
         ij = 0;
         goto jc;
     jb:
-        func_020c41a4(s, ij, &b2d, &b2c);
+        Array_GetSortedGridCoordinates(s, ij, &b2d, &b2c);
         cnt2 = func_020c5758(s, base, 0x200, s->f0, id, b2d, b2c);
         t = Array_ReadSignedByteGridCell(s, buf, b2d, b2c);
         m = 0;

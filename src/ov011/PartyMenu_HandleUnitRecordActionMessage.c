@@ -48,7 +48,7 @@ extern u32 Rand_NextU32(s32);
 extern void Msg_CopyRecord(u16, void *);
 extern void *func_02054034(void *, void *);
 extern s32 Obj_GetStateById(void *);
-extern void func_02099e94(void);
+extern void EventScript_ReleaseChoiceFaceTexture(void);
 extern void func_ov011_02140548(void *);
 extern s32 func_ov011_02140660(void *);
 extern void *PartyMenu_CreateMessageWindow(s32, s32, s32, s32, s32);
@@ -152,7 +152,7 @@ s32 PartyMenu_HandleUnitRecordActionMessage(PartyMenuRecordActionWindowAccess *s
         case 5:
             switch (Obj_GetStateById(self->messageObjectId)) {
             case 6:
-                func_02099e94();
+                EventScript_ReleaseChoiceFaceTexture();
                 self->phase = 6;
                 break;
             case 7:

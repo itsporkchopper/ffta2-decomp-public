@@ -26,7 +26,7 @@ extern void UiWindow_SetPercentAndValue(u8 a, s16 b);
 extern s32 func_020c37a8(s32 a);
 extern void func_02072e3c(u8 *g, s32 n, s32 obj, u16 r4v, s32 p5, u8 A, u8 B, u8 C, u8 D, s32 E, s32 F, s32 G, void *arr, s32 an);
 extern s32 func_020e02d4(s32 a);
-extern s32 func_020ca6e0(s32 a);
+extern s32 HitRects_InitIndexedStorage(s32 a);
 extern void HitRects_Add(s32 h, s32 *r, s32 n);
 extern void HitRects_Register(s32 h);
 extern s32 UiWindow_GetPercentValueBounds(s32 *r);
@@ -153,7 +153,7 @@ s32 func_020733c8(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, u8 p6, u8 p7, s32 p8, 
     do {
         (*(Hd *)(g + 0xc000 + 0x0)).p->f(1);
     } while (func_020e02d4(0) != 4);
-    h3c = func_020ca6e0(0);
+    h3c = HitRects_InitIndexedStorage(0);
     if (func_020c37a8(p11) != 0) {
         s78[0] = 0;
         s78[1] = 0;

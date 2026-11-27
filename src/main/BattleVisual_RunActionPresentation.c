@@ -19,7 +19,7 @@ extern s32 UnitActor_AreAllQueuesEmpty(s32);
 extern void func_0207c410(void *);
 extern void BattleVisual_QueueAnimationAndWaitForQueues(ActionPresentationContextAccess *, ActionPresentationInputAccess *);
 extern void Battle_ClearArrowFrameAndInstances(void);
-extern s32 func_0206ef30(void);
+extern s32 BattleVisual_IsActiveDisplayListEmptyOrAbsent(void);
 extern void func_0206ed84(void);
 extern void BattleVisual_PruneActorAnimationCaches(void);
 extern void func_020832e8(void);
@@ -74,7 +74,7 @@ void BattleVisual_RunActionPresentation(ActionPresentationContextAccess *battleC
         }
     } while (queuesEmpty == 0);
     for (;;) {
-        if (func_0206ef30() != 0) break;
+        if (BattleVisual_IsActiveDisplayListEmptyOrAbsent() != 0) break;
         battleContext->task->yield(1);
     }
     func_0206ed84();

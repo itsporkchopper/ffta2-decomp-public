@@ -1,9 +1,9 @@
 #include "types.h"
 extern u8 *data_021315e4;
-extern s32 func_020d3d18(void);
+extern s32 Scene3D_HasMapEnvironmentContext(void);
 u8 *func_020d4b58(u32 k)
 {
-    if (func_020d3d18() == 0) {
+    if (Scene3D_HasMapEnvironmentContext() == 0) {
         return 0;
     }
     switch (k) {

@@ -13,12 +13,12 @@ extern void func_020919dc(u8 *a, u8 *b);
 extern void MapCursor_SetTilePosition(s32 a, s32 b);
 extern void func_02091a18(s16 *a, s16 *b);
 extern void Map_SetViewPosition(s32 a, s32 b);
-extern void func_02093b84(s32 a);
+extern void EventScript_ReleaseResourcesAndResetSelection(s32 a);
 extern void func_02089558(void);
 extern void func_02093e0c(void);
 extern void func_02089518(void);
 extern void func_02093bdc(void);
-extern void func_02093acc(s32 a);
+extern void EventScript_LoadResourcesFromSavedSelection(s32 a);
 extern u32 *func_020bca7c(void);
 extern void func_020bce78(void);
 extern void func_0206f000(void);
@@ -49,12 +49,12 @@ s32 func_0209f178(S *self, u8 *cmd) {
         MapCursor_SetTilePosition(b[1], b[0]);
         func_02091a18(&c[1], &c[0]);
         Map_SetViewPosition(c[1], c[0]);
-        func_02093b84(0);
+        EventScript_ReleaseResourcesAndResetSelection(0);
         func_02089558();
         func_02093e0c();
         func_02089518();
         func_02093bdc();
-        func_02093acc(0);
+        EventScript_LoadResourcesFromSavedSelection(0);
         break;
     }
     case 1: {

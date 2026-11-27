@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void *func_0202ba84(void *p, s32 a);
+extern void *EfxElementResource_RelocateBaseChannels(void *p, s32 a);
 extern void func_ov000_01fff9fc(void *p, s32 a);
 extern void Curve_RelocateVectorTables(void *p, s32 a);
 extern void Curve_RelocateChannelTables(void *p, s32 a);
@@ -10,7 +10,7 @@ extern void func_ov000_01fffa38(void *p, s32 a);
 void *func_0202b9e4(u8 *p, s32 a)
 {
     s32 i;
-    func_0202ba84(p, a);
+    EfxElementResource_RelocateBaseChannels(p, a);
     func_ov000_01fff9fc(p + 0x50, a);
     i = 0;
     goto cond;

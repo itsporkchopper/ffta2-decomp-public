@@ -40,7 +40,7 @@ extern u32 UnitActor_GetPaletteData(void *, u32, void *);
 extern void *Mem_AllocByCategory(u32, u32);
 extern u32 UnitActor_GetPaletteAddress(u32);
 extern void UnitActor_SetPaletteUpdatesEnabled(u32, u32);
-extern void func_020d1e80(S *);
+extern void BattleEffect_UpdateActorPaletteAndTransforms(S *);
 
 static inline void add(S *s, O *o, u8 *g, u32 idx, u32 h)
 {
@@ -195,6 +195,6 @@ u32 func_020d1020(S *s, s32 a, s32 b)
         if (h != 0) goto b8;
         break;
     }
-    func_020d1e80(s);
+    BattleEffect_UpdateActorPaletteAndTransforms(s);
     return 1;
 }

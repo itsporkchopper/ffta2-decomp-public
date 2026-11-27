@@ -62,7 +62,7 @@ extern void ClanPub_UpdateEntries(ClanPubWindowAccess *a);
 extern void ClanPub_SetState(ClanPubWindowAccess *a, u32 b);
 extern u32 ClanPub_ProcessState(ClanPubWindowAccess *a);
 extern s32 func_020acea4(u32 a);
-extern void func_020cba08(void);
+extern void ResourceLoad_ReleaseEntryDataPair(void);
 
 u32 ClanPub_HandleMessage(ClanPubWindowAccess *window, ClanPubMessageAccess *message)
 {
@@ -138,7 +138,7 @@ u32 ClanPub_HandleMessage(ClanPubWindowAccess *window, ClanPubMessageAccess *mes
         break;
     case 2:
         if (window->b0) {
-            func_020cba08();
+            ResourceLoad_ReleaseEntryDataPair();
             window->b0 = 0;
         }
         ResourceLoad_RequestDestroy(window->resourceLoadHandle);

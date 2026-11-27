@@ -13,7 +13,7 @@ extern void Unit_GetTilePosition(u32 a, u8 *b, u8 *c);
 extern ItemEffectSoundAccess *BattleVisual_FindItemEffectResourceEntry(u32 a, u8 *b);
 extern void func_020d6c9c(u32 v);
 extern s32 func_02048b6c(u32 v);
-extern void func_02024750(void *a, s32 b, u32 c, void *d, u32 e, u32 f);
+extern void EfxPool_StartMappedSequenceWithInitialData(void *a, s32 b, u32 c, void *d, u32 e, u32 f);
 extern s32 func_0207d4b4(u32 v);
 extern void Sound_PlayBattleEffect(u32 v);
 extern s32 func_02048b24(u32 v);
@@ -35,7 +35,7 @@ void BattleVisual_StartItemEffectSequence(ItemEffectStateAccess *visualState, u3
     if (visualDefinition->f16_4 == 0) return;
     if (step->f4 & 0x2000) func_020d6c9c(0x4000);
     else func_020d6c9c(0x1000);
-    func_02024750(itemEffectEntry->effectHandle, func_02048b6c(visualState->itemId) != 0 ? 6 : 4, referenceUnitSlot, &unitSlot, 1, 0);
+    EfxPool_StartMappedSequenceWithInitialData(itemEffectEntry->effectHandle, func_02048b6c(visualState->itemId) != 0 ? 6 : 4, referenceUnitSlot, &unitSlot, 1, 0);
     if (visualState->actionContext->f12_3 != 0) return;
     if (func_0207d4b4(visualState->itemId) == 0) {
         Sound_PlayBattleEffect(itemEffectEntry->soundId);

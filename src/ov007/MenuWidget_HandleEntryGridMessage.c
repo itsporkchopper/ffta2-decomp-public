@@ -48,21 +48,21 @@ extern void UiTextPanel_SetGroupOffset(s32 a, s32 b, s32 c);
 extern void UiTextPanel_Show(u32 a, u32 b, u32 c, u32 d);
 extern u32 MenuWidget_CreateItemIconTextList(u32 a, u32 b);
 extern u32 MenuWidget_CreateTextPanelHost(u32 a, u32 b, u32 c);
-extern u32 func_ov007_0213ef98(u32 a);
+extern u32 MenuWidget_CreateScrollIndicator(u32 a);
 extern u32 MenuWidget_CreateOscillatingCellOverlay(u32 a);
 extern u32 MenuWidget_CreateCellOverlay(u32 a);
 extern void MenuWidget_SetOscillatingCellOverlayVisibility(u32 a, u32 b);
 extern void MenuWidget_SetCellOverlayVisibility(u32 a, u32 b);
 extern void MenuWidget_StartGridCellOverlayMove(P *p, s32 a, u32 b);
-extern void func_ov007_021400ac(u32 o, s16 *out);
+extern void MenuWidget_GetMaskedIconGridBounds(u32 o, s16 *out);
 extern void MenuWidget_ScrollGridSelectionIntoView(P *p, u32 a, u32 b);
 extern void MenuWidget_ApplyGridScrollOffset(P *p, s32 a, s32 b);
-extern void func_ov007_02141138(P *p);
+extern void MenuWidget_DestroyCompletedGridEntryMessageRequest(P *p);
 extern u32 MenuWidget_DestroyGridChildWhenClosed(u32 o);
 extern void func_ov007_02141a3c(P *p, u32 a);
 extern void MenuWidget_StepGridScroll(P *p);
 extern BOOL func_ov007_02141cdc(u32 o);
-extern void func_ov007_021401b4(u32 o, u32 v);
+extern void MenuWidget_SetIconGridInputSuppressed(u32 o, u32 v);
 extern void UiTextPanel_HideById(u32 a);
 extern void func_ov007_02141d7c(u32 o);
 extern BOOL MenuWidget_CanProcessGridInput(P *p);
@@ -140,14 +140,14 @@ u32 MenuWidget_HandleEntryGridMessage(P *p, M *m)
             UiTextPanel_Show(0, 0x71, 0x23de, 1);
             p->obj[1] = MenuWidget_CreateItemIconTextList(p->f86, r4);
             p->obj[2] = MenuWidget_CreateTextPanelHost(0x233b, p->f86 != 0xffff, r4);
-            p->obj[0] = func_ov007_0213ef98(r4);
+            p->obj[0] = MenuWidget_CreateScrollIndicator(r4);
             p->obj[3] = MenuWidget_CreateOscillatingCellOverlay(r4);
             MenuWidget_SetOscillatingCellOverlayVisibility(p->obj[3], 0);
             p->obj[4] = MenuWidget_CreateCellOverlay(r4);
             MenuWidget_SetCellOverlayVisibility(p->obj[4], 0);
             MenuWidget_StartGridCellOverlayMove(p, p->f704, 0);
         }
-        func_ov007_021400ac(p->obj[5], rc);
+        MenuWidget_GetMaskedIconGridBounds(p->obj[5], rc);
         *(s16 *)((u8 *)p + 0x6d0) = rc[0];
         *(s16 *)((u8 *)p + 0x6d4) = rc[2] - 0x100;
         *(s16 *)((u8 *)p + 0x6d2) = rc[1];
@@ -168,7 +168,7 @@ u32 MenuWidget_HandleEntryGridMessage(P *p, M *m)
     }
     case 8:
         if (p->f728 != 0) {
-            func_ov007_02141138(p);
+            MenuWidget_DestroyCompletedGridEntryMessageRequest(p);
         }
         if (p->f72c.b4 == 0) {
             if (p->f72c.b1) {
@@ -239,7 +239,7 @@ u32 MenuWidget_HandleEntryGridMessage(P *p, M *m)
                 }
                 if (r4 != 0) {
                     if (p->obj[5] != 0) {
-                        func_ov007_021401b4(p->obj[5], 0);
+                        MenuWidget_SetIconGridInputSuppressed(p->obj[5], 0);
                     }
                     p->f72c.b3 = 0;
                 }
@@ -263,7 +263,7 @@ c1:
             p->f80.b0 = ok;
             if (p->f80.b0 != 0) {
                 if (p->f72c.b4 != 0 && p->obj[5] != 0) {
-                    func_ov007_021401b4(p->obj[5], 1);
+                    MenuWidget_SetIconGridInputSuppressed(p->obj[5], 1);
                 }
                 if (p->obj[3] != 0) {
                     MenuWidget_SetOscillatingCellOverlayVisibility(p->obj[3], 1);

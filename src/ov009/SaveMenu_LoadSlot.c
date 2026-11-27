@@ -41,7 +41,7 @@ extern void func_0210dd04(C *c, u32 a);
 extern void *SaveData_GetMainBlock(void);
 extern void MI_CpuCopy8(void *dst, void *src, u32 n);
 extern void SaveMenu_SanitizeMetadataByteArrays(void);
-extern s32 func_02093c6c(s32 a);
+extern s32 EventScript_QueueSceneEntry(s32 a);
 extern void Obj_CloseAndDestroy(C *c, void *p, u32 a);
 extern void SaveMenu_ShowMessageAndWait(C *c, u32 a);
 extern void SaveMenu_SetRememberedSlotIndex(s8 a);
@@ -103,7 +103,7 @@ u32 SaveMenu_LoadSlot(C *c)
         c->cb(0x1e);
         data_ov009_02134e60 = e->s[x].b[0x52];
         if (SaveMenu_GetMode() == 3) {
-            data_ov009_02134e60 = func_02093c6c(7);
+            data_ov009_02134e60 = EventScript_QueueSceneEntry(7);
         }
         Obj_CloseAndDestroy(c, &local, 0);
         gSaveMenu->w2c = 0;

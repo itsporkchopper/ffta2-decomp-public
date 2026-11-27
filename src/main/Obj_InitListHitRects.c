@@ -19,7 +19,7 @@ typedef struct O {
     s16 h904;
     u8 b906;
 } O;
-extern s32 func_020ca6e0(s32 v);
+extern s32 HitRects_InitIndexedStorage(s32 v);
 extern void TextObject_GetArrayPosition(void *p, s32 a, s32 b, s32 c, s16 *out);
 extern void HitRects_Add(s32 h, s32 *r, s32 n);
 extern void HitRects_Register(s32 h);
@@ -34,7 +34,7 @@ void Obj_InitListHitRects(O *o)
     s32 x0;
     o->f1a0 = 4;
     o->f1a4 = 2;
-    o->f19c = func_020ca6e0(0);
+    o->f19c = HitRects_InitIndexedStorage(0);
     if (o->f19c != 0) {
         s32 w = o->w14;
         x0 = o->x;

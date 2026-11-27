@@ -19,7 +19,7 @@ extern C *func_020c2910(O *o, u32 x, u32 y);
 extern s32 func_02045f50(u8 *p, u32 u, u16 r, u32 b, s32 f, s32 a, s32 c, s8 d, s32 e);
 extern s32 func_020c09ec(u32 q, u32 x, u32 y, s32 z);
 extern s32 func_02046ec4(u32 b);
-extern u32 func_020c0c70(u32 u, u32 x, u32 y, u32 bx, u32 by);
+extern u32 Battle_FindFilteredUnitAtFootprintTile(u32 u, u32 x, u32 y, u32 bx, u32 by);
 extern s32 Unit_FootprintIntersectsTileList(u8 *p, s32 n, u32 a);
 extern s32 func_020c0fa0(O *o, u8 *p, s32 n, u32 b, u32 x, u32 y, s32 z);
 extern s32 func_020c0d8c(O *o, u32 w);
@@ -111,7 +111,7 @@ ci:
             u32 c;
             s32 k;
             u32 w;
-            c = func_020c0c70(o->u, ax, ay2, o->b4, o->b5);
+            c = Battle_FindFilteredUnitAtFootprintTile(o->u, ax, ay2, o->b4, o->b5);
             if (c == 0) goto nj;
             if (rr->f1 == 0 && c == o->u) goto nj;
             if (Unit_FootprintIntersectsTileList(p7, cnt3, a) == 0) goto nj;

@@ -26,7 +26,7 @@ extern u32 Unit_GetNthWeapon(u32, u32);
 extern u32 Unit_GetProperty(u32, u32);
 extern u32 BitArray_Test(u32, u32);
 extern u32 SaveData_GetByteVariable(u32);
-extern u32 func_020635ec(u32, u32);
+extern u32 Unit_AreFlagsAllowedForAbility(u32, u32);
 extern Obj *AbilityData_GetRecord(u32);
 extern u32 func_020621f8(u32);
 extern u32 Unit_CalculateAbilityCost(u32, u32);
@@ -37,7 +37,7 @@ extern u32 func_02048b6c(u32);
 extern u32 func_02048bb4(u32);
 extern u32 func_02048c08(u32, u32);
 extern u32 func_02048b50(u32);
-extern void func_02063ce0(u32, u32, u8 *, u8 *, u8 *, u8 *);
+extern void Unit_GetNearestFootprintTiles(u32, u32, u8 *, u8 *, u8 *, u8 *);
 extern u32 func_020455fc(u32, u32, u32, u32, u32, s32, s32);
 u32 func_020636dc(u32 a, u32 b, u32 c, u8 d, s8 e, s8 f, u16 g, u16 *h, u32 i)
 {
@@ -67,7 +67,7 @@ u32 func_020636dc(u32 a, u32 b, u32 c, u8 d, s8 e, s8 f, u16 g, u16 *h, u32 i)
         *h = 0x33d;
     }
     if (BitArray_Test(i, 1) != 0) return 0;
-    if (func_020635ec(i, *h) == 0) return 0;
+    if (Unit_AreFlagsAllowedForAbility(i, *h) == 0) return 0;
     o = AbilityData_GetRecord(g);
     if (o->b6 != 0) return 0;
     l.z0 = c;
@@ -127,7 +127,7 @@ u32 func_020636dc(u32 a, u32 b, u32 c, u8 d, s8 e, s8 f, u16 g, u16 *h, u32 i)
         if (o->b18 != 0) return 0;
         if (func_02048bb4(v14) != 0) v14 = 0;
         if (c != 0xff) {
-            func_02063ce0(a, b, &l.z0, &l.y0, &l.x0, &l.w0);
+            Unit_GetNearestFootprintTiles(a, b, &l.z0, &l.y0, &l.x0, &l.w0);
             if (func_020455fc(b, v14, 0x31f, l.w0, l.w1, l.x0, l.x1) == 0) return 0;
         }
         break;

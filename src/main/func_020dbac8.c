@@ -48,7 +48,7 @@ extern void ResourceLoad_RequestDestroy(s32);
 extern void UiObj_RequestDestroy(O *);
 extern void func_020db9a0(O *);
 extern void MI_CpuFill8(void *, s32, s32);
-extern u8 func_020daa00(u32, s32);
+extern u8 UiWindow_CalculateConsecutiveMessageWidth(u32, s32);
 extern s32 func_02106a38(s32);
 extern s32 func_02093bb8(void);
 extern void SaveData_SetByteVariable(s32, s32);
@@ -182,7 +182,7 @@ s32 func_020dbac8(O *o, Msg *m)
             p->f8 = 1;
             p->f4 = 2;
             p->f0 = 0;
-            p->b14 = func_020daa00(0xa7f8, 0x41);
+            p->b14 = UiWindow_CalculateConsecutiveMessageWidth(0xa7f8, 0x41);
             if (p->b14 < 0xfc) p->b14 = 0xfc;
             p->b15 = 0x38;
             p->h12 = -4;

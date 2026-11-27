@@ -6,7 +6,7 @@ extern void MenuWidget_SetupIconTextList(void *);
 extern void MenuWidget_SetupUnitPreviewList(void *);
 extern void MenuWidget_SetContentListView(void *, u32);
 extern u8 ItemIcon_CopyTextureAndGetPaletteIndex(u8 *, u32);
-extern void func_020b3be0(u32, u32, u32, u32);
+extern void UiList_SetScrollAndSelection(u32, u32, u32, u32);
 
 typedef struct {
     u8 pad0[5];
@@ -78,12 +78,12 @@ void MenuWidget_RefreshContentLists(MenuWidgetContentListsAccess *window)
         if (iconIndex < window->secondaryIconSourceData[8]) goto b2;
     }
     MenuWidget_SetContentListView(window, window->f87);
-    func_020b3be0(window->stringListState, window->f1d7, window->f1d7, 0);
+    UiList_SetScrollAndSelection(window->stringListState, window->f1d7, window->f1d7, 0);
     if (window->f86 != 0 && window->f86 != 7) {
         u32 previewIndex = window->f30a;
         if (previewIndex == 0xff) {
             previewIndex = 0;
         }
-        func_020b3be0(window->previewListState, 0, previewIndex, 0);
+        UiList_SetScrollAndSelection(window->previewListState, 0, previewIndex, 0);
     }
 }

@@ -31,7 +31,7 @@ extern void UiSequence_AppendCommand(O *, s32, s32);
 extern void UiObj_SetRect(O *, s32, s32, s32, s32);
 extern void UiObj_ShowTree(O *);
 extern void func_020daa9c(void);
-extern void func_020daa80(void);
+extern void UiWindow_CreateAndOpenMessageRequest(void);
 
 void func_020db480(O *o)
 {
@@ -79,7 +79,7 @@ void func_020db480(O *o)
     p->h12 = 0x6e;
     o->e2.b0 = 1;
     e = &o->e2;
-    e->f4 = func_020daa80;
+    e->f4 = UiWindow_CreateAndOpenMessageRequest;
     e->f8 = 0;
     e->hc = 0;
     e->be = 0xff;

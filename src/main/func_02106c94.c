@@ -11,8 +11,8 @@ extern s32 EventScript_IsQueueActive(void);
 extern s32 Shop_RunMainChoiceMenu(S *);
 extern void func_0210a300(S *);
 extern s32 SaveData_GetFlag(s32);
-extern void func_02099e94(void);
-extern void func_02093d0c(s32);
+extern void EventScript_ReleaseChoiceFaceTexture(void);
+extern void EventScript_StartQueuedModeScript(s32);
 extern void Unit_ResolveSelector(s32);
 extern u32 func_020a48b0(void);
 extern void func_02099e50(u32, s32);
@@ -35,8 +35,8 @@ w2:
     if (Shop_RunMainChoiceMenu(s) != 0) func_0210a300(s);
     ItemMenu_ReleaseListResources(s, 0);
     if (SaveData_GetFlag(0x4c) == 0) {
-        func_02099e94();
-        func_02093d0c(7);
+        EventScript_ReleaseChoiceFaceTexture();
+        EventScript_StartQueuedModeScript(7);
         t = 1;
     w3:
         if (EventScript_IsQueueActive() != 0) { s->fc(t); goto w3; }
@@ -50,7 +50,7 @@ w2:
         ItemMenu_ReleaseListResources(s, 0);
     }
     Overlay_UnloadCurrent();
-    func_02093d0c(1);
+    EventScript_StartQueuedModeScript(1);
     t = 1;
     for (;;) s->fc(t);
 }

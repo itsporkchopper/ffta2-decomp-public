@@ -7,7 +7,7 @@ extern u32 UnitActor_GetUnit(S *s);
 extern s32 Unit_TestFlag(u32 o, u32 n);
 extern u32 Battle_GetContext(void);
 extern u32 func_020fae00(u32 a, u32 b, u32 c);
-extern u32 func_020fae50(u32 a, u32 b, u32 c);
+extern u32 BattleMapObject_FindNextEntryAtTile(u32 a, u32 b, u32 c);
 extern Q *BattleMapObject_GetTileData(u32 a);
 extern u32 Unit_GetProperty(u32 a, u32 b);
 extern u32 Unit_GetBattleSlotProperty(u32 a, u32 b);
@@ -41,7 +41,7 @@ s32 func_020c09ec(S *s, u32 b, u32 c, u32 d)
             }
             if (q->b17) return 0;
         }
-        p = func_020fae50(p, x, y);
+        p = BattleMapObject_FindNextEntryAtTile(p, x, y);
     cond:
         if (p != 0) goto body;
     }

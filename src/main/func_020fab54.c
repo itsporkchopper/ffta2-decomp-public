@@ -6,7 +6,7 @@ extern void func_020fa95c(u8 *, u8 *, u8 *);
 extern W *func_020fa9d8(u32);
 extern E *BattleMapObject_FindEntryByKey(void *, W *);
 extern W *BattleMapObject_UnlinkEntry(void *, E *);
-extern void func_020ba308(W *);
+extern void BattleMapObject_TryClearTileData(W *);
 extern void func_020faa60(u32);
 extern W *func_020ba2c8(void);
 extern E *func_020fa8f4(void *, W *);
@@ -23,14 +23,14 @@ E *func_020fab54(void *o, u32 v, u32 a, u32 b, u32 flag)
         if (n2 >= 8) {
             e = func_020fa9d8(2);
             BattleMapObject_UnlinkEntry(o, BattleMapObject_FindEntryByKey(o, e));
-            func_020ba308(e);
+            BattleMapObject_TryClearTileData(e);
             func_020faa60(2);
         }
     } else {
         if (n1 >= 8) {
             e = func_020fa9d8(1);
             BattleMapObject_UnlinkEntry(o, BattleMapObject_FindEntryByKey(o, e));
-            func_020ba308(e);
+            BattleMapObject_TryClearTileData(e);
             func_020faa60(1);
         }
     }

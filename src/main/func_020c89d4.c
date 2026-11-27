@@ -16,8 +16,8 @@ extern s32 func_020c89b4(void *a, void *b);
 extern u8 *Battle_GetContext(void);
 extern u8 *UnitActor_FindByUnit(u8 *p, u32 id);
 extern u32 Unit_GetBattleSlotProperty(u32 id, u32 k);
-extern s32 func_020c4200(u8 *s, s32 k, u32 n);
-extern void func_020c41a4(u8 *s, s32 i, u8 *r, u8 *q);
+extern s32 Array_SortGridIndicesByMode(u8 *s, s32 k, u32 n);
+extern void Array_GetSortedGridCoordinates(u8 *s, s32 i, u8 *r, u8 *q);
 extern s32 func_02044308(u32 a, u32 b);
 extern u32 Unit_FindAtTile(u32 a, u32 b);
 extern s32 func_020fae00(u8 *p, u32 a, u32 b);
@@ -80,12 +80,12 @@ cn:
     Array_SortRecordsWithWorkspace(tmp, arr, 4, cnt, func_020c89b4);
     h = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, *(u32 *)self);
     lm = Unit_GetBattleSlotProperty(*(u32 *)self, 0x34);
-    total = func_020c4200(self, b, 1);
+    total = Array_SortGridIndicesByMode(self, b, 1);
     tab = self + 8 + 0x10000;
     m = 0;
     goto cm;
 bm:
-    func_020c41a4(self, m, &x, &y);
+    Array_GetSortedGridCoordinates(self, m, &x, &y);
     if (func_02044308(x, y) == 0) goto nm;
     q = Unit_FindAtTile(x, y);
     if (s0 != 0) {
@@ -121,12 +121,12 @@ cj:
         func_020c60fc(self);
         goto nk;
     }
-    func_020c4200(self, c, 0);
+    Array_SortGridIndicesByMode(self, c, 0);
     j = 0;
     w += 0x800;
     goto cj2;
 bj2:
-    func_020c41a4(self, j, &px, &py);
+    Array_GetSortedGridCoordinates(self, j, &px, &py);
     if (func_020c09ec(h, px, py, (u16)lm) != 0) {
         if (s1 != 0 && (*(u32 *)(self + 0x11008) & 2)) {
             s1[0] = px;

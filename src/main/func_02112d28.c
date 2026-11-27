@@ -82,7 +82,7 @@ extern s32 Msg_GetString(u32, s32, s32);
 extern s32 Text_CountExpandedUnits(s32);
 extern F *func_020a0c74(void);
 extern void MI_CpuFill8(void *, s32, s32);
-extern s32 func_02055ab0(void *, void *);
+extern s32 Obj_CreateListWindow(void *, void *);
 extern void Obj_RequestOpenById(s32 id);
 extern void Obj_SetCurrentById(s32);
 extern void Msg_CopyRecord(u32, void *);
@@ -194,7 +194,7 @@ body2:
     i = i + 1;
 cond2:
     if (i < w.s1.n) goto body2;
-    w.h1 = func_02055ab0(&w.s2, &w.s1);
+    w.h1 = Obj_CreateListWindow(&w.s2, &w.s1);
     Obj_RequestOpenById(w.h1);
     Obj_SetCurrentById(w.h1);
     Msg_CopyRecord(w.ids[w.fl[0]], w.buf);

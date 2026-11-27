@@ -6,7 +6,7 @@
 typedef struct { u32 f0; u32 f4; u8 pad[0x514 - 8]; u32 f514; u8 f518; u8 pad2[3]; u32 f51c; } S;
 typedef struct { u8 pad[0x4774]; u32 cnt; S s[3]; } G;
 extern G *data_0213050c;
-extern void func_020a5828(void *p);
+extern void MenuGraphics_ResetUnitResourceSlot(void *p);
 S *func_020a58b4(s32 unused, s32 best)
 {
     s32 i;
@@ -29,6 +29,6 @@ b2:
     i++;
 c2:
     if (i < 3) goto b2;
-    func_020a5828(&data_0213050c->s[best]);
+    MenuGraphics_ResetUnitResourceSlot(&data_0213050c->s[best]);
     return &data_0213050c->s[best];
 }

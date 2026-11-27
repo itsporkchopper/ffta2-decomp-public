@@ -26,7 +26,7 @@ extern void *UiElement_FindById(void *a, u32 b);
 extern void UiElement_SetVisibleWithChildren(void *a, u8 b);
 extern void UiList_SetVisibleRowCount(void *a, u32 b);
 extern void UiList_ConfigureGrid(void *a, s32 b, u32 c, u32 d);
-extern void func_020b3be0(void *a, u32 b, u32 c, u32 d);
+extern void UiList_SetScrollAndSelection(void *a, u32 b, u32 c, u32 d);
 extern void MenuWidget_NoopContentViewUpdate(void *a, u32 b);
 extern void MenuWidget_UpdateEntryGroupDisplays(void *a, u32 b);
 extern void MenuWidget_UpdateEntryDetailMessages(void *a, u32 b);
@@ -90,7 +90,7 @@ cond:
                 break;
             }
             UiList_ConfigureGrid(viewList, viewList->columnCount, itemCount, 0);
-            func_020b3be0(viewList, 0, 0, 0);
+            UiList_SetScrollAndSelection(viewList, 0, 0, 0);
         }
     }
     UiElement_SetVisibleWithChildren(UiElement_FindById((u8 *)window + 0x24, 0x36), 0);

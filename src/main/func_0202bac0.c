@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_0202ba84(void *p, s32 a);
+extern void EfxElementResource_RelocateBaseChannels(void *p, s32 a);
 extern void func_0202befc(void *p, s32 a);
 extern void EfxElementResource_RelocateAndResolveReferences(void *p, s32 a);
 extern void func_0202b9e4(void *p, s32 a);
@@ -16,7 +16,7 @@ extern void func_020fa234(void *p, s32 a);
 void func_0202bac0(u8 *p, s32 a)
 {
     switch (p[0x44]) {
-    case 0: func_0202ba84(p, a); break;
+    case 0: EfxElementResource_RelocateBaseChannels(p, a); break;
     case 2: func_0202befc(p, a); break;
     case 5: EfxElementResource_RelocateAndResolveReferences(p, a); break;
     case 0xa2: func_0202b9e4(p, a); break;

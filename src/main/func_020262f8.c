@@ -11,7 +11,7 @@ typedef struct {
 } E;
 
 extern E data_02128030[4];
-extern s32 func_02025b48(u32, u32, u32);
+extern s32 Efx_IsSequenceSelectorSupported(u32, u32, u32);
 extern u32 Efx_StartHandleSequence(u32, u32);
 
 u32 func_020262f8(u32 a, u32 b)
@@ -26,7 +26,7 @@ body:
     e = &data_02128030[i];
     if (e->b6 == a) {
         t = e->b7 = b;
-        if (func_02025b48(0, e->w0, t) == 0) {
+        if (Efx_IsSequenceSelectorSupported(0, e->w0, t) == 0) {
             return 0;
         }
         return Efx_StartHandleSequence(e->w0, e->b7);

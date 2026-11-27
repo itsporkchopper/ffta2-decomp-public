@@ -26,7 +26,7 @@ extern void Overlay_UnloadCurrent(void);
 extern void func_02088120(s32, s32);
 extern u8 *func_020cb288(u32);
 extern void func_020f86dc(void);
-extern void func_02093d0c(s32);
+extern void EventScript_StartQueuedModeScript(s32);
 extern s32 func_020a9904(void);
 extern void func_020af770(u32);
 extern void func_020917dc(s32);
@@ -110,7 +110,7 @@ void func_020f87d0(u32 *self)
         }
         }
         func_020f86dc();
-        func_02093d0c(r5);
+        EventScript_StartQueuedModeScript(r5);
         return;
     case 5:
         if (func_020a9904() == 0) return;
@@ -154,7 +154,7 @@ void func_020f87d0(u32 *self)
             self[2] = 3;
             r5 = 9;
         }
-        func_02093d0c(r5);
+        EventScript_StartQueuedModeScript(r5);
         return;
     case 10:
         break;

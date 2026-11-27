@@ -12,7 +12,7 @@ extern u32 UnitActorManager_FindActorCoveringTile(void *a, u32 b, u32 c);
 extern u32 Unit_GetProperty(void *o, u32 k);
 extern s32 func_020621f8(void *a);
 extern s32 func_02062228(void *a, void *b);
-extern s32 func_020429d8(s16 a, s16 b, s16 c, s16 d, void *r);
+extern s32 Map_AreWorldPositionsSurfaceConnected(s16 a, s16 b, s16 c, s16 d, void *r);
 extern void func_0205da50(void *s, void *buf);
 
 typedef struct {
@@ -110,7 +110,7 @@ body:
             }
         } else if (r8 != 0) {
             p[1] = 0x11;
-        } else if (func_020429d8(x * 32 + 0x10, y * 32 + 0x10, p[2] * 32 + 0x10, p[3] * 32 + 0x10, rec) != 0) {
+        } else if (Map_AreWorldPositionsSurfaceConnected(x * 32 + 0x10, y * 32 + 0x10, p[2] * 32 + 0x10, p[3] * 32 + 0x10, rec) != 0) {
             p[1] = 0;
         } else if (abs((sp10 - sp14) / 16) <= 1) {
             p[1] = 2;

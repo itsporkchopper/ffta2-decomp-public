@@ -31,7 +31,7 @@ extern void MATH_QSort(void *base, u32 n, u32 size, void *cmp, void *buf);
 extern void Mem_FreeThunk(void *p);
 extern void UiList_ConfigureGrid(void *a, s32 b, u32 c, u32 d);
 extern s32 UiList_GetVisibleRowCount(void *a);
-extern void func_020b3be0(void *a, u32 b, u32 c, u32 d);
+extern void UiList_SetScrollAndSelection(void *a, u32 b, u32 c, u32 d);
 extern void Shop_RequestRecipeGroupHelpRefresh(u32 a);
 extern s32 Shop_CompareRecipeGroupsForDisplay(void *a, void *b);
 
@@ -200,6 +200,6 @@ d4:
     if (G[0x1716] > G[0x1714] - UiList_GetVisibleRowCount(s->x88)) {
         G[0x1716] = G[0x1714] - UiList_GetVisibleRowCount(s->x88);
     }
-    func_020b3be0(s->x88, G[0x1716], G[0x1715], 0);
+    UiList_SetScrollAndSelection(s->x88, G[0x1716], G[0x1715], 0);
     Shop_RequestRecipeGroupHelpRefresh(s->w80);
 }

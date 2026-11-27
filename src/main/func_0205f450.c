@@ -18,7 +18,7 @@ extern void Map_GetTileInfo(void *buf, s32 x, s32 y);
 extern u8 *Unit_GetBattleSlotProperty(u8 *o, s32 k);
 extern s32 func_020428e0(void *a, void *b);
 extern void Math_LerpVec3Fx8(void *out, void *p, void *q, s32 t);
-extern s32 func_02042924(s32 x, s32 y, void *p);
+extern s32 Map_GetMovementSurfaceHeight(s32 x, s32 y, void *p);
 extern void SpriteAnim_SetFrame(void *p, s32 x);
 extern float _ffltu(u32 v);
 extern void Curve_EvaluatePointF32(void *out, void *p, s32 n, float t);
@@ -107,7 +107,7 @@ top:
         Math_LerpVec3Fx8(L.l64, b + 0x8c, b + 0x98, S16(0x84) << 3);
         S16(0x30) = (s32)L.l64[0] >> 8;
         if (p[1] == 4) v = (s32)L.l64[1] >> 8;
-        else v = func_02042924(S16(0x30), S16(0x34), p);
+        else v = Map_GetMovementSurfaceHeight(S16(0x30), S16(0x34), p);
         S16(0x32) = v;
         S16(0x34) = (s32)L.l64[2] >> 8;
         v = S16(0x84) >> 4;

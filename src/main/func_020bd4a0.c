@@ -4,7 +4,7 @@ extern void func_020e086c(s32 v);
 extern s32 HelpWindow_IsCreated(void);
 extern u16 *AbilityData_GetRecord(s32 v);
 extern u32 *func_020a0c74(void);
-extern void func_020e08a0(u32 v);
+extern void UiWindow_ReplaceCurrentTextRequestMessage(u32 v);
 static inline s32 z(s32 v) { switch (v) { default: return 0; case 0: return 1; } }
 void func_020bd4a0(s32 unused, s32 a, s32 b)
 {
@@ -16,10 +16,10 @@ void func_020bd4a0(s32 unused, s32 a, s32 b)
         data_02131100 = 1;
         p = AbilityData_GetRecord(b);
         func_020e086c(z(HelpWindow_IsCreated()));
-        func_020e08a0(((*func_020a0c74() << 27) >> 31) != 0 ? *p : (u16)(b + 0x3b8 + 0x800));
+        UiWindow_ReplaceCurrentTextRequestMessage(((*func_020a0c74() << 27) >> 31) != 0 ? *p : (u16)(b + 0x3b8 + 0x800));
     } else {
         data_02131100 = 1;
         func_020e086c(z(HelpWindow_IsCreated()));
-        func_020e08a0((u16)b);
+        UiWindow_ReplaceCurrentTextRequestMessage((u16)b);
     }
 }

@@ -39,7 +39,7 @@ extern s32 func_ov011_021346bc(Self *, s32);
 extern s32 func_ov011_02135ba8(Self *);
 extern s32 func_0208ac10(void);
 extern P *UiElement_FindById(void *, s32);
-extern void func_020b3be0(void *, s32, s32, s32);
+extern void UiList_SetScrollAndSelection(void *, s32, s32, s32);
 extern s32 ItemInfo_GetDetailView(void);
 extern void ItemInfo_ShowAbilityCategory(u16);
 extern void ItemInfo_SetAbilityCategory(u16);
@@ -76,7 +76,7 @@ s32 func_ov011_02135e6c(Self *self) {
     }
 done:
     self->w214 = self->w204;
-    func_020b3be0(self->o, 0, self->w214, 0);
+    UiList_SetScrollAndSelection(self->o, 0, self->w214, 0);
     r = ItemInfo_GetDetailView();
     if (self->o == 0) {
         t = 0;

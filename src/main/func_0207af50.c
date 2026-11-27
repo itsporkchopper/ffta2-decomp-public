@@ -74,7 +74,7 @@ extern s32 Unit_GetBattleSlotProperty(s32, s32);
 extern s32 func_02063d78(s32, s32, s32, s32, s32, s32, u32, void *);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void func_02063674(s32, u32);
-extern void func_02063ce0(s32, s32, void *, void *, void *, void *);
+extern void Unit_GetNearestFootprintTiles(s32, s32, void *, void *, void *, void *);
 extern u32 Unit_GetNthWeapon(s32, s32);
 extern s32 func_02048bb4(u32);
 extern void func_020670a8(s32);
@@ -135,7 +135,7 @@ body:
         L.r.w0c = 0x31f;
         L.q78[0] = c;
         L.q78[1] = d;
-        func_02063ce0(n->f10, n->f14, L.q7a, L.q78, L.p76, L.p74);
+        Unit_GetNearestFootprintTiles(n->f10, n->f14, L.q7a, L.q78, L.p76, L.p74);
         L.r.b0 = L.p74[0];
         L.r.b1 = L.p74[1];
         if (func_02048bb4(Unit_GetNthWeapon(n->f10, 0)) != 0) L.r.flags.raw |= 0x1000;

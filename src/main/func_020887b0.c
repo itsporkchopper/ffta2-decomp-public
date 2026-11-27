@@ -4,11 +4,11 @@ typedef struct { u32 pad : 9; s32 f : 1; } B;
 
 extern s32 func_020917ec(void);
 extern void *func_020bca7c(void);
-extern void func_02093b84(s32 a);
-extern void func_02089188(void);
+extern void EventScript_ReleaseResourcesAndResetSelection(s32 a);
+extern void Scene_StopRuntimeTasks(void);
 extern void func_02026e88(void);
 extern void func_02083d20(void);
-extern void func_020cba08(void);
+extern void ResourceLoad_ReleaseEntryDataPair(void);
 extern void func_02088618(void);
 extern void GraphicsHeap_Shutdown(void);
 
@@ -23,12 +23,12 @@ void func_020887b0(void)
         case 0:
             v = 1;
         }
-        func_02093b84(v);
+        EventScript_ReleaseResourcesAndResetSelection(v);
     }
-    func_02089188();
+    Scene_StopRuntimeTasks();
     func_02026e88();
     func_02083d20();
-    func_020cba08();
+    ResourceLoad_ReleaseEntryDataPair();
     func_02088618();
     GraphicsHeap_Shutdown();
 }

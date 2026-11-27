@@ -15,7 +15,7 @@ extern void UiWindow_SetSegmentedTextVariant(O *o, u32 a, u32 b);
 extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
 extern void UiObj_ConfigureTransitions(void *o, void *t);
 extern void UiObj_SetVisible(void *o, s32 a);
-extern void func_020fcdd0(O *o);
+extern void UiObj_InstallPairedRectListDrawCallback(O *o);
 extern void Sound_PlayMenuExtEffect(s32 a);
 extern void UiObj_ShowTree(O *o);
 extern void UiObj_HideTree(O *o);
@@ -56,7 +56,7 @@ s32 func_020fce0c(O *o, M *m)
         o->fa8 |= 0x80;
         break;
     case 7:
-        func_020fcdd0(o);
+        UiObj_InstallPairedRectListDrawCallback(o);
         o->fa8 |= 0x100;
         break;
     case 5:

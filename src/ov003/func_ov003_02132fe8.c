@@ -38,7 +38,7 @@ extern s8 data_0213143f;
 
 extern void MI_CpuFill8(void *, u32, u32);
 extern void Msg_GetString(u32, void *, void *);
-extern void *func_02055ab0(void *, void *);
+extern void *Obj_CreateListWindow(void *, void *);
 extern s32 func_0201d61c(void);
 extern s32 func_0201d62c(void);
 extern void *Obj_FindItemIndexById(void *, u32);
@@ -90,7 +90,7 @@ s32 func_ov003_02132fe8(Self *self)
     s.b1a = 3;
     s.b1b = data_0213143f;
     z->cnt = s.b1a;
-    h = func_02055ab0(&s, z);
+    h = Obj_CreateListWindow(&s, z);
     if (func_0201d61c() != 0) {
         Obj_DisableChoiceById(h, Obj_FindItemIndexById(h, 0x2345));
     }

@@ -9,7 +9,7 @@ extern s32 ResourceLoad_PollEntryDataPairLoads(void);
 extern void SystemData_LoadTable(s32, s32);
 extern s32 SystemData_PollLoads(void);
 extern void func_020966f0(s32);
-extern void func_020cba08(void);
+extern void ResourceLoad_ReleaseEntryDataPair(void);
 extern void SystemData_FreeTable(s32);
 extern void func_020da8c4(void);
 extern s32 EventScript_IsQueueActive(void);
@@ -34,7 +34,7 @@ b2:
 c2:
     if (SystemData_PollLoads() == 0) goto b2;
     func_020966f0(1);
-    func_020cba08();
+    ResourceLoad_ReleaseEntryDataPair();
     SystemData_FreeTable(2);
     SystemData_FreeTable(3);
     func_020da8c4();

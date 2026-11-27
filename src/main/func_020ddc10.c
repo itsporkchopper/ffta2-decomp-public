@@ -97,9 +97,9 @@ extern void UiText_Clear(void *p);
 extern void UiObj_SetRect(Obj *o, s32 a, s32 b, s32 c, s32 d);
 extern void UiObj_ConfigureTransitions(Obj *o, const void *t);
 extern void func_020dd6f8(Obj *o);
-extern void func_020dd6b4(Obj *o);
-extern void func_020dd2e4(s32 h);
-extern s32 func_020dd178(s32 a, s32 *out);
+extern void UiWindow_ClearFaceAndText(Obj *o);
+extern void UiWindow_ReleaseUnitFaceTexture(s32 h);
+extern s32 UiWindow_AcquireUnitFaceTexture(s32 a, s32 *out);
 extern s32 func_020dd344(s32 h);
 extern void UiText_SetMessage(void *p, u32 a, s32 z);
 extern s32 Msg_MeasureMaxLineWidth(s32 a, s32 b);
@@ -184,10 +184,10 @@ s32 func_020ddc10(Obj *o, s32 *msg)
         ent = (Ent *)((u8 *)data_0211af78 + o->f85 * 0x32);
         if (o->f9c != 0) {
             if (o->fa0 != 0) {
-                func_020dd2e4(o->fa0);
+                UiWindow_ReleaseUnitFaceTexture(o->fa0);
                 o->fa0 = 0;
             }
-            o->fa0 = func_020dd178(o->f9c, &loc);
+            o->fa0 = UiWindow_AcquireUnitFaceTexture(o->f9c, &loc);
             if (o->fa0 != 0 || loc == 0) o->f9c = 0;
         } else {
             if (o->f98_6 != 0) {
@@ -255,13 +255,13 @@ s32 func_020ddc10(Obj *o, s32 *msg)
         o->f84 = 5;
         break;
     case 6:
-        func_020dd6b4(o);
+        UiWindow_ClearFaceAndText(o);
         o->f98_7 = 1;
         o->f84 = 6;
         break;
     case 2:
         o->f98_6 = 0;
-        func_020dd6b4(o);
+        UiWindow_ClearFaceAndText(o);
         break;
     default:
         return Stub_ReturnZero(o, 0);

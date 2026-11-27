@@ -33,7 +33,7 @@ extern void SndPlayer_Start(u32 a, u32 b);
 extern u32 EventScript_QueueUnitStateAnimation(u8 *h, u32 a);
 extern void *Battle_GetContext(void);
 extern s32 UnitActor_IsQueueEmptyByUnit(void *a, u32 b);
-extern void func_02094ab8(u8 *h);
+extern void EventScript_SyncUnitActorDirectionAndPlacement(u8 *h);
 extern s32 SaveData_GetFlag(u32 a);
 extern void func_02066b14(u8 *h);
 extern u32 SaveData_GetByteVariable(u32 a);
@@ -164,7 +164,7 @@ void func_0209b344(S *s)
     case 12:
         h = o->f8;
         f = 1;
-        func_02094ab8(h);
+        EventScript_SyncUnitActorDirectionAndPlacement(h);
         t = (Unit_GetProperty(h, 8) & 0x40) ? f : 0;
         if (t != 0) f = 0;
         if (f != 0 && SaveData_GetFlag(0x620) == 0) func_02066b14(h);

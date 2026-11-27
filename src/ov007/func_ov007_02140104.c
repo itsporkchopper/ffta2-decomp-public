@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_ov007_0213f820(u8 *o, s32 idx, s16 *out);
+extern void MenuWidget_GetIconGridCellRectangle(u8 *o, s32 idx, s16 *out);
 
 void func_ov007_02140104(u8 *o, s16 *out)
 {
@@ -14,7 +14,7 @@ void func_ov007_02140104(u8 *o, s16 *out)
         } else {
             idx = *(s16 *)(p + 0x9e) * (*(s16 *)(p + 0xa6) + *(s16 *)(p + 0xa4)) + (*(s16 *)(p + 0xa8) + *(s16 *)(p + 0xa2));
         }
-        func_ov007_0213f820(o, idx, t);
+        MenuWidget_GetIconGridCellRectangle(o, idx, t);
         out[0] = t[0] + *(s16 *)(o + 0x90) / 2;
         out[1] = t[1] + *(s16 *)(o + 0x92) / 2;
     }

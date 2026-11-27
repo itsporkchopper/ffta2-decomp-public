@@ -1,8 +1,8 @@
 #include "types.h"
 
 extern s32 func_020ba37c();
-extern void func_0206d63c(void);
-extern void func_020ba308(s32 a);
+extern void BattleMapObject_UnlinkByTileData(void);
+extern void BattleMapObject_TryClearTileData(s32 a);
 
 void func_02096030(void)
 {
@@ -11,6 +11,6 @@ void func_02096030(void)
     if (r == 0) {
         return;
     }
-    func_0206d63c();
-    func_020ba308(r);
+    BattleMapObject_UnlinkByTileData();
+    BattleMapObject_TryClearTileData(r);
 }

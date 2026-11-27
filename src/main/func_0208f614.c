@@ -22,8 +22,8 @@ extern void func_ov000_01ffd06c(s32, s32, s32, s32);
 extern void func_ov000_01ffd05c(s32);
 extern s32 func_0208cafc(void *);
 extern s32 func_0208ce30(void *);
-extern void func_0208dfec(void *, void *);
-extern void func_0208e49c(void *, void *);
+extern void Map_DrawVisibleTileGeometry(void *, void *);
+extern void Map_DrawTileGeometry(void *, void *);
 
 void func_0208f614(void)
 {
@@ -67,7 +67,7 @@ void func_0208f614(void)
         g[11] = 0;
         g[11] = n;
         n++;
-        func_0208dfec((u8 *)gMapControl + 0x10, gMapControl->ff4);
+        Map_DrawVisibleTileGeometry((u8 *)gMapControl + 0x10, gMapControl->ff4);
         *(vu32 *)0x4000448 = 1;
     }
     if (gMapControl->fl.b2 != 0) {
@@ -79,7 +79,7 @@ void func_0208f614(void)
         g[11] = 0;
         g[11] = 0;
         g[11] = n;
-        func_0208e49c((u8 *)gMapControl + 7, gMapControl->ff4);
+        Map_DrawTileGeometry((u8 *)gMapControl + 7, gMapControl->ff4);
         *(vu32 *)0x4000448 = 1;
     }
     gMapControl->fl.b7 = 0;

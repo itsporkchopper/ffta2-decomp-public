@@ -33,7 +33,7 @@ typedef struct {
 extern void MI_CpuFill8(void *, s32, s32);
 extern u32 Msg_GetString(u16, s32, s32);
 extern s32 UiTextPanel_GetMinimumGroupY(void);
-extern void *func_02055ab0(void *, void *);
+extern void *Obj_CreateListWindow(void *, void *);
 extern void Obj_RequestOpenById(void);
 extern void Obj_SetCurrentById(void *);
 
@@ -77,7 +77,7 @@ l2:
 c2:
     if (id < n) goto l2;
 done:
-    *(void **)(self + 0x80) = func_02055ab0(&selectionInput, choiceRows);
+    *(void **)(self + 0x80) = Obj_CreateListWindow(&selectionInput, choiceRows);
     Obj_RequestOpenById();
     Obj_SetCurrentById(*(void **)(self + 0x80));
     return 1;

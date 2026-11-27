@@ -17,7 +17,7 @@ extern void MenuGraphics_ReleaseSprites(void *, s32);
 extern void AuctionSub_ReleasePaletteAndCharacterResources(s32);
 extern void AuctionSub_ReleaseBgTilemaps(s32);
 extern void AuctionSub_ReleaseSubBg0Tilemap(s32);
-extern void func_02099e94(void);
+extern void EventScript_ReleaseChoiceFaceTexture(void);
 extern void UiTexture_Release(void);
 extern void MenuGraphics_ResetSubDisplay(void);
 extern void func_020ebd50(s32);
@@ -72,7 +72,7 @@ void AuctionSub_Shutdown(C *c, s32 a, s32 b)
     AuctionSub_ReleasePaletteAndCharacterResources(a);
     AuctionSub_ReleaseBgTilemaps(a);
     AuctionSub_ReleaseSubBg0Tilemap(a);
-    func_02099e94();
+    EventScript_ReleaseChoiceFaceTexture();
     if (*(s32 *)(gAuctionSub + 0x3fc) != 0) UiTexture_Release();
     if (b == 0) {
         MenuGraphics_ResetSubDisplay();

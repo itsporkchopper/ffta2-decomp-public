@@ -18,7 +18,7 @@ extern struct { u32 f0; u32 f4_unused; Q *listState; } data_02132410;
 extern s32 ItemMenu_BuildItemList(u16 *out, s32 type);
 extern void UiList_ConfigureGrid(W *w, s32 a, u32 b, u32 c);
 extern u32 UiList_GetVisibleRowCount(W *w);
-extern void func_020b3be0(W *w, s32 a, u32 b, u32 c);
+extern void UiList_SetScrollAndSelection(W *w, s32 a, u32 b, u32 c);
 extern void ItemInfo_SetItem(u32 a);
 
 void ItemMenu_SetItemCategory(O *listPanel, s32 categoryIndex, s32 restoreSelection)
@@ -49,7 +49,7 @@ void ItemMenu_SetItemCategory(O *listPanel, s32 categoryIndex, s32 restoreSelect
         data_02132410.listState->selectedIndex = itemCount - 1;
         data_02132410.listState->savedSelection[categoryIndex] = data_02132410.listState->selectedIndex;
     }
-    func_020b3be0(listPanel->listWidget, firstVisibleIndex, data_02132410.listState->selectedIndex, 0);
+    UiList_SetScrollAndSelection(listPanel->listWidget, firstVisibleIndex, data_02132410.listState->selectedIndex, 0);
     data_02132410.listState->selectedItem = &data_02132410.listState->itemStorage[data_02132410.listState->selectedIndex];
     if (data_02132410.listState->mode != 2) {
         ItemInfo_SetItem(*data_02132410.listState->selectedItem);

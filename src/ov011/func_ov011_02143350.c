@@ -34,7 +34,7 @@ extern void ItemIcon_StartBankRead(s32, s32);
 extern void func_020887f8(void);
 extern void *UiLayout_Load(void *, s32);
 extern void MenuSprites_StartContextCreationTask(s32);
-extern s32 func_020888c0(void);
+extern s32 Scene_FinishSharedWindowTextureRebinding(void);
 extern s32 ItemIcon_PollLoads(void);
 extern s32 Sound_FinishCommonBankLoads(s32);
 extern s32 ItemInfo_IsTaskActive(void);
@@ -42,7 +42,7 @@ extern void func_020dfe44(s32);
 extern void ResourceLoad_BeginEntryDataPairLoads(s32, s32);
 extern s32 ResourceLoad_PollEntryDataPairLoads(void);
 extern void MenuUnitList_InitializeTemplateUnit(void);
-extern void func_020cba08(void);
+extern void ResourceLoad_ReleaseEntryDataPair(void);
 extern s32 MenuSprites_HasContext(void);
 extern void MenuUnitList_BuildEntries(s32);
 extern s32 MenuUnitList_ProcessSpriteCreationBatch(void);
@@ -62,7 +62,7 @@ extern void SndPlayer_FadeVolume(void *, s32, s32);
 extern void SndPlayer_UnloadArchive(void *);
 extern s32 FileEntry_AreAllDone(void);
 extern void MenuSprites_StartContextDestructionTask(void);
-extern void func_020891c4(void);
+extern void Scene_PauseBattleRuntimeTasks(void);
 extern void MapCursor_DisableGlobal(void);
 extern void Map_ReleaseContext(void);
 extern void Sound_UnloadCommonBanks(s32);
@@ -118,7 +118,7 @@ s32 func_ov011_02143350(void) {
         break;
     case 10:
         a = 0xd;
-        b = func_020888c0();
+        b = Scene_FinishSharedWindowTextureRebinding();
         c = ItemIcon_PollLoads();
         if (Sound_FinishCommonBankLoads(8) == 0 || b == 0) break;
         if (ItemInfo_IsTaskActive() == 0 || c == 0) break;
@@ -133,7 +133,7 @@ s32 func_ov011_02143350(void) {
     case 12:
         if (ResourceLoad_PollEntryDataPairLoads() == 0) break;
         MenuUnitList_InitializeTemplateUnit();
-        func_020cba08();
+        ResourceLoad_ReleaseEntryDataPair();
         gMenuUnitListRuntimeHeader.h0 = 0xd;
         break;
     case 13:
@@ -206,7 +206,7 @@ s32 func_ov011_02143350(void) {
     case 8:
         if (FileEntry_AreAllDone() == 0) break;
         MenuSprites_StartContextDestructionTask();
-        func_020891c4();
+        Scene_PauseBattleRuntimeTasks();
         MapCursor_DisableGlobal();
         Map_ReleaseContext();
         Sound_UnloadCommonBanks(8);

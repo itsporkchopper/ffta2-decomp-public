@@ -1,9 +1,9 @@
 #include "types.h"
 extern u32 Unit_GetBattleSlotProperty(u32 id, u32 k);
-extern u32 func_020c4200(void *o, s32 k, u32 n);
+extern u32 Array_SortGridIndicesByMode(void *o, s32 k, u32 n);
 extern u8 *Battle_GetContext(void);
 extern u8 *UnitActor_FindByUnit(u8 *p, u32 id);
-extern u32 func_020c41a4(void *o, s32 i, u8 *r, u8 *q);
+extern u32 Array_GetSortedGridCoordinates(void *o, s32 i, u8 *r, u8 *q);
 extern u32 func_020c09ec(u8 *h, u32 a, u32 b, u32 c);
 extern u32 func_020c610c(void *o, u32 a, u32 b, u8 *c, u8 *d);
 s32 func_020c7d1c(u32 *o, s32 k, s32 lim, u8 *out)
@@ -17,7 +17,7 @@ s32 func_020c7d1c(u32 *o, s32 k, s32 lim, u8 *out)
     u8 a, b, c, d;
     x0 = Unit_GetBattleSlotProperty(o[0], 0x2e) & 0xff;
     y0 = Unit_GetBattleSlotProperty(o[0], 0x2f) & 0xff;
-    n = func_020c4200(o, k, 1);
+    n = Array_SortGridIndicesByMode(o, k, 1);
     lm = Unit_GetBattleSlotProperty(o[0], 0x34) & 0xff;
     if (lim < 0) lm = 0xff;
     else if ((s32)lm > lim) lm = lim & 0xff;
@@ -26,7 +26,7 @@ s32 func_020c7d1c(u32 *o, s32 k, s32 lim, u8 *out)
     i = 0;
     goto cd;
 bd:
-    if (func_020c41a4(o, i, &a, &b) == 0) goto nx;
+    if (Array_GetSortedGridCoordinates(o, i, &a, &b) == 0) goto nx;
     if (lim >= 0) {
         if (func_020c09ec(h, a, b, lm) == 0) goto nx;
         if (x0 == a && y0 == b) return 0;

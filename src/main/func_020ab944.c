@@ -7,7 +7,7 @@ extern void func_020a6bd4(void);
 extern void SubOam_ClearRange(s32, s32);
 extern void MenuGraphics_QueueSubOam(void);
 extern void func_020a968c(void);
-extern void func_020a6f78(void);
+extern void MenuGraphics_ReleaseCachedResourceCopies(void);
 extern void *Mem_AllocSigned(s32, s32);
 extern void MI_CpuCopy8(void *, void *, s32);
 extern void ResourceHeap_Free(s32, void *);
@@ -19,7 +19,7 @@ void func_020ab944(void) {
     SubOam_ClearRange(0, -1);
     MenuGraphics_QueueSubOam();
     func_020a968c();
-    func_020a6f78();
+    MenuGraphics_ReleaseCachedResourceCopies();
     data_02130174.f50 = Mem_AllocSigned(5, 0x579c);
     MI_CpuCopy8(data_0213050c, data_02130174.f50, 0x579c);
     ResourceHeap_Free(4, data_0213050c);

@@ -3,7 +3,7 @@
 typedef struct N { u32 f0; struct N *next; u32 f8; u32 key; } N;
 extern struct { u32 pad[2]; N *head; } data_021316e0;
 extern s32 UiTexture_FindByName(void *p);
-extern void func_020e7ba0(u32 a, u32 b, u32 c, u32 d);
+extern void MenuGraphics_CreateKeyedVisualTask(u32 a, u32 b, u32 c, u32 d);
 extern u8 data_0211e2b4;
 
 void func_020e7c30(u32 a, u32 b)
@@ -17,5 +17,5 @@ body:
     n = n->next;
 cond:
     if (n != 0) goto body;
-    func_020e7ba0(a, 0, 0, b);
+    MenuGraphics_CreateKeyedVisualTask(a, 0, 0, b);
 }

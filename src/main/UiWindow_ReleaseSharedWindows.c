@@ -2,7 +2,7 @@
 
 extern s32 data_02131690[2][2];
 extern s32 gUiWindows[];
-extern void func_020a4b40(void);
+extern void UiTexture_ReleaseSharedPixelPool(void);
 extern void UiObj_Destroy(s32 p);
 extern void UiTextPanel_ReleaseGroup(void);
 
@@ -10,7 +10,7 @@ void UiWindow_ReleaseSharedWindows(void)
 {
     s32 i, j, z;
 
-    func_020a4b40();
+    UiTexture_ReleaseSharedPixelPool();
     i = z = 0;
     goto c1;
 b1:

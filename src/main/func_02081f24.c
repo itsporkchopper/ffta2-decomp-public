@@ -25,11 +25,11 @@ extern s32 Efx_IsHandleFinishedOrAbsent(s32);
 extern s32 Battle_GetContext(void);
 extern s32 UnitActor_AreAllQueuesEmpty(s32);
 extern s32 UnitActor_IsQueueEmptyByUnit(s32, void *);
-extern s32 func_0206ef30(void);
+extern s32 BattleVisual_IsActiveDisplayListEmptyOrAbsent(void);
 extern s32 func_0205d368(void *, void *, s32, s32);
 extern s32 func_020fae00(void *, s32, s32);
 extern void BattleMapObject_UnlinkEntry(void *, s32);
-extern void func_020ba308(void);
+extern void BattleMapObject_TryClearTileData(void);
 extern void BattleVisual_ApplyUnitVisualStateSequence(void);
 void func_02081f24(u8 *s, void *list, T *t)
 {
@@ -78,7 +78,7 @@ l1:
 l2:
     t->f0c(1);
     if (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x9db8, n->f10) == 0) goto l2;
-    if (func_0206ef30() == 0) goto l2;
+    if (BattleVisual_IsActiveDisplayListEmptyOrAbsent() == 0) goto l2;
     n = func_0207b9a0(list, n);
 c0:
     if (n != 0) goto b0;
@@ -94,7 +94,7 @@ b2:
     goto c3;
 b3:
     BattleMapObject_UnlinkEntry(s + 0x328 + 0xc400, r);
-    func_020ba308();
+    BattleMapObject_TryClearTileData();
     r = func_020fae00(s + 0x328 + 0xc400, p0[k * 2], p1[k * 2]);
 c3:
     if (r != 0) goto b3;

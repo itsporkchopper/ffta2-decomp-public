@@ -8,10 +8,10 @@ typedef struct {
     u8 f5a[1];
 } G;
 extern G *data_021315e4;
-extern s32 func_020d3d18(void);
+extern s32 Scene3D_HasMapEnvironmentContext(void);
 u8 *func_020d62c4(u8 *out)
 {
-    if (func_020d3d18() == 0) {
+    if (Scene3D_HasMapEnvironmentContext() == 0) {
         return 0;
     }
     if (data_021315e4->f44 != 5) {

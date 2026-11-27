@@ -3,8 +3,8 @@ extern BOOL func_0205cac4(void *o);
 extern s32 func_0205cc84(void *o, s32 x, s32 y);
 extern void *Battle_FindUnitCoveringTile(u32 x, u32 y, s32 c);
 extern u32 Unit_GetBattleSlotProperty(void *o, s32 k);
-extern s32 func_020429d8(s16 a, s16 b, s16 c, s16 d, u32 e);
-extern s32 func_02042924(s16 a, s16 b, u32 c);
+extern s32 Map_AreWorldPositionsSurfaceConnected(s16 a, s16 b, s16 c, s16 d, u32 e);
+extern s32 Map_GetMovementSurfaceHeight(s16 a, s16 b, u32 c);
 
 BOOL func_0205cb4c(void *o, s32 x0, s32 y0, s32 x1, s32 y1)
 {
@@ -25,6 +25,6 @@ BOOL func_0205cb4c(void *o, s32 x0, s32 y0, s32 x1, s32 y1)
     bx = x1 * 32 + 0x10;
     by = y1 * 32 + 0x10;
     v = Unit_GetBattleSlotProperty(o, 0x45);
-    if (func_020429d8(ax, ay, bx, by, v) == 1) return 1;
-    return func_02042924(ax, ay, v) >= func_02042924(bx, by, v);
+    if (Map_AreWorldPositionsSurfaceConnected(ax, ay, bx, by, v) == 1) return 1;
+    return Map_GetMovementSurfaceHeight(ax, ay, v) >= Map_GetMovementSurfaceHeight(bx, by, v);
 }

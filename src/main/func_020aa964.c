@@ -23,7 +23,7 @@ extern void MenuGraphics_QueueSubOam(void);
 extern void MTX_Scale22_(s32 *, u32, u32);
 extern u8 *SubOam_GetBuffer(void);
 extern void MenuGraphics_DrawSubSpriteGroup(u8 *, u32, u32, s32, u32, s32);
-extern void func_020a68ec(u8 *, u32, u32, s32, u32);
+extern void MenuGraphics_DrawFourCornerSprites(u8 *, u32, u32, s32, u32);
 extern void Bg_SetSubScroll(s32, s32, s32);
 extern s32 func_02057330(s32);
 extern s32 func_02057344(s32);
@@ -35,7 +35,7 @@ extern void DC_FlushRange(u8 *, u32);
 extern void GXS_LoadOAM(u8 *, u32, u32);
 extern void func_020aa18c(void);
 extern void MenuGraphics_ReleaseStateWhenReadsComplete(void);
-extern void func_020a8748(void);
+extern void MenuGraphics_InitializeState(void);
 extern void MenuGraphics_UploadStagedSubBgTilemap(void);
 extern void func_020af528(void);
 extern void MenuGraphics_UploadRetainedSubObjPixels(void);
@@ -132,7 +132,7 @@ void func_020aa964(void)
                         GXS_LoadOAM(SubOam_GetBuffer(), 0, 0x400);
                         func_020aa18c();
                         MenuGraphics_ReleaseStateWhenReadsComplete();
-                        func_020a8748();
+                        MenuGraphics_InitializeState();
                         data_02130174.f14 = 6;
                         data_02130174.f48 = 0;
                         break;
@@ -201,7 +201,7 @@ void func_020aa964(void)
                         GXS_LoadOAM(SubOam_GetBuffer(), 0, 0x400);
                     }
                     MenuGraphics_UploadRetainedSubObjPalette();
-                    func_020a8748();
+                    MenuGraphics_InitializeState();
                     data_02130174.f14 = 6;
                     data_02130174.f4c = 0;
                     data_0211d2ac.f40 = 0x1000;
@@ -211,7 +211,7 @@ void func_020aa964(void)
                 }
             }
         }
-        func_020a68ec(data_02130d78.fc + 0x20, 0x60, (s16)(data_02130174.f2 + 0x7c), 3, (data_0211d2ac.f40 >> 12) & 0xff);
+        MenuGraphics_DrawFourCornerSprites(data_02130d78.fc + 0x20, 0x60, (s16)(data_02130174.f2 + 0x7c), 3, (data_0211d2ac.f40 >> 12) & 0xff);
         if (data_0211d2ac.f3c == 0 && data_0211d2ac.f8 != -1) {
             MenuGraphics_DrawSubSpriteGroup(data_02130d78.fc + 0x28, 0xec, 0x40, -1, 1, -1);
         }

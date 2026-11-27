@@ -20,11 +20,11 @@ typedef struct { u8 pad[0xc]; s8 contextIndex; } C;
 
 extern C *gEfxCurrentCommandContext;
 extern void EfxTransform_ReleaseByKeyAndContext(s32, s32);
-extern void func_0204a83c();
+extern void EfxElement_ReleaseHBlankEffect();
 extern void func_020d29d4(Q *);
 extern void func_020d6b50(Q *);
 extern void Fog_CleanupEffectState(Q *);
-extern void func_02041560(Q *);
+extern void EfxElement_ReleaseOamHBlankState(Q *);
 extern void EfxElement_QueueMainBg3TilemapClear(Q *);
 extern void EfxElement_Reset3DRenderState(Q *);
 
@@ -35,7 +35,7 @@ void EfxElement_Release(Q *element, R *node)
     }
     switch (element->kind) {
     case 0xd2:
-        func_0204a83c();
+        EfxElement_ReleaseHBlankEffect();
         break;
     case 0xd4:
         func_020d29d4(element);
@@ -47,7 +47,7 @@ void EfxElement_Release(Q *element, R *node)
         Fog_CleanupEffectState(element);
         break;
     case 0xd:
-        func_02041560(element);
+        EfxElement_ReleaseOamHBlankState(element);
         break;
     case 0xe:
         EfxElement_QueueMainBg3TilemapClear(element);

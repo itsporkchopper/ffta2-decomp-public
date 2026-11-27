@@ -16,19 +16,19 @@ extern void func_02093e0c(s32);
 extern void EventScript_Enqueue(s32);
 extern void func_020917bc(s32);
 extern void Scene_SetSubmode(s32);
-extern void func_02093acc(s32);
+extern void EventScript_LoadResourcesFromSavedSelection(s32);
 extern void EventScript_RequestQueueStart(void);
 extern s32 func_020917cc(void);
 extern void func_020917dc(s32);
 extern s32 EventScript_IsQueueActive(void);
-extern void func_02093b84(s32);
+extern void EventScript_ReleaseResourcesAndResetSelection(s32);
 extern void EventScript_DestroyQueueTask(void);
 extern s32 SystemData_PollLoads(void);
 extern s32 func_020cb248(s32);
 extern s32 func_020cb288(s32);
 extern void func_020f5514(s32, s32);
 extern void SystemData_FreeTable(s32);
-extern void func_02089188(void);
+extern void Scene_StopRuntimeTasks(void);
 extern void MsgGroup_Unload(s32);
 extern void func_02026e88(void);
 extern void func_02083d20(void);
@@ -66,7 +66,7 @@ void func_ov012_02132fc0(u32 *self) {
         EventScript_Enqueue(0);
         func_020917bc(7);
         Scene_SetSubmode(0);
-        func_02093acc(0);
+        EventScript_LoadResourcesFromSavedSelection(0);
         EventScript_RequestQueueStart();
         self[2] = 6;
         break;
@@ -81,7 +81,7 @@ void func_ov012_02132fc0(u32 *self) {
         if (EventScript_IsQueueActive() == 0) self[2] = 9;
         break;
     case 9:
-        func_02093b84(1);
+        EventScript_ReleaseResourcesAndResetSelection(1);
         EventScript_DestroyQueueTask();
         SystemData_LoadTable(10, -1);
         SystemData_LoadTable(11, -1);
@@ -102,7 +102,7 @@ void func_ov012_02132fc0(u32 *self) {
         break;
     }
     case 11:
-        func_02089188();
+        Scene_StopRuntimeTasks();
         MsgGroup_Unload(0x30);
         SystemData_FreeTable(0x2c);
         func_02026e88();

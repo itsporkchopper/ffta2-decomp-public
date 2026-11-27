@@ -49,7 +49,7 @@ extern void EfxElement_InitColorModulation(void *, void *, void *);
 extern void MI_CpuFill8(void *, u32, u32);
 extern s32 func_02090f08(void);
 extern s32 func_02023f9c(void);
-extern P4 *func_020573b0(void *);
+extern P4 *ObjBounds_GetRectangles(void *);
 extern P4 *func_020573d0(void);
 extern u8 *func_ov000_01fffb84(void *, void *, void *, s32);
 extern void Curve_EvaluateVector(V16 *, void *, s32);
@@ -129,7 +129,7 @@ body:
         if (b20 - 2 <= 1) {
             flag = 0;
         } else {
-            p = func_020573b0(&n28);
+            p = ObjBounds_GetRectangles(&n28);
             q = func_020573d0();
             j = 0;
             goto c1;

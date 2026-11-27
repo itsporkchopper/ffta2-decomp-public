@@ -1,11 +1,11 @@
 #include "types.h"
-extern u8 *func_0202ba84(u8 *, u32);
+extern u8 *EfxElementResource_RelocateBaseChannels(u8 *, u32);
 extern void func_ov000_01fff9fc(void *, u32);
 extern void Curve_RelocateVectorTables(void *, u32);
 extern void func_ov000_01ffee54(void *, u32);
 u8 *func_020fa234(u8 *o, u32 a)
 {
-    func_0202ba84(o, a);
+    EfxElementResource_RelocateBaseChannels(o, a);
     func_ov000_01fff9fc(o + 0x50, a);
     Curve_RelocateVectorTables(o + 0x94, a);
     Curve_RelocateVectorTables(o + 0xc8, a);

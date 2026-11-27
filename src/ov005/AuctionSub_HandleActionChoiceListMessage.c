@@ -17,7 +17,7 @@ extern void UiList_SetItemDrawCallback(void *, void *);
 extern void UiList_ConfigureGrid(void *, s32, u32, u32);
 extern void UiObj_SetRect(void *, s32, s32, u32, u32);
 extern void UiText_SetMessage(void *, u32, u32);
-extern void func_020b3be0(void *, u32, u32, u32);
+extern void UiList_SetScrollAndSelection(void *, u32, u32, u32);
 extern void UiObj_ConfigureTransitions(void *, void *);
 extern void UiList_InitHitRects(void *, void *, u32, u32);
 extern void UiObj_ShowTree(void *);
@@ -70,7 +70,7 @@ s32 AuctionSub_HandleActionChoiceListMessage(Obj *o, s32 *msg)
         UiList_ConfigureGrid(o->f7c, *(s16 *)(o->f7c + 0x9e), 6, 0);
         UiObj_SetRect(o, p->s4, p->s6, p->h8, p->ha);
         UiText_SetMessage(UiElement_FindById(&o->pad[0x24], 0x19), 0x3e89, 0);
-        func_020b3be0(o->f7c, 0, 4, 1);
+        UiList_SetScrollAndSelection(o->f7c, 0, 4, 1);
         t = gAuctionSubActionChoiceTransitionStorage;
         UiObj_ConfigureTransitions(o, &t);
         UiList_InitHitRects(o->f7c, o->sub80, 0xffff, 0);
@@ -132,7 +132,7 @@ s32 AuctionSub_HandleActionChoiceListMessage(Obj *o, s32 *msg)
             break;
         }
         case 0x8002:
-            func_020b3be0(o->f7c, 0, 4, 1);
+            UiList_SetScrollAndSelection(o->f7c, 0, 4, 1);
             break;
         }
         goto L_ret;

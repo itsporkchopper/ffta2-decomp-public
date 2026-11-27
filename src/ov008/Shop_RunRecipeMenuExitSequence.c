@@ -7,8 +7,8 @@ extern u32 SaveData_GetFlag(u32 a);
 extern void SaveData_SetFlag(u32 a, u32 b);
 extern void Obj_RequestCloseById(s32 a);
 extern u32 Obj_GetStateById(s32 a);
-extern void func_02099e94(void);
-extern void func_02093d0c(u32 a);
+extern void EventScript_ReleaseChoiceFaceTexture(void);
+extern void EventScript_StartQueuedModeScript(u32 a);
 extern u32 EventScript_IsQueueActive(void);
 extern void Unit_ResolveSelector(u32 a);
 extern u32 func_020a48b0(void);
@@ -29,8 +29,8 @@ void Shop_RunRecipeMenuExitSequence(CB *p)
         }
         p->cb(1);
     }
-    func_02099e94();
-    func_02093d0c(6);
+    EventScript_ReleaseChoiceFaceTexture();
+    EventScript_StartQueuedModeScript(6);
 w1:
     if (EventScript_IsQueueActive() != 0) {
         p->cb(1);

@@ -12,7 +12,7 @@ extern s32 func_020cb248(u32);
 extern s32 func_020cb288(u32);
 extern void func_02093a8c(u32, s32, s32);
 extern void func_02093e0c(s32);
-extern s32 func_02093acc(s32);
+extern s32 EventScript_LoadResourcesFromSavedSelection(s32);
 extern s32 func_020d3b40(void);
 s32 func_02091de4(s32 a)
 {
@@ -49,7 +49,7 @@ L1:
         r4 = func_020cb248(r5);
         func_02093a8c(r5, r4, func_020cb288(r5));
         func_02093e0c(0x60);
-        if (func_02093acc(1) == 0) return 0;
+        if (EventScript_LoadResourcesFromSavedSelection(1) == 0) return 0;
         EventScript_RunIndexedProgramUntilYield(a);
         if (EventScript_GetQueueCount() != 0) r4 = 1; else r4 = 0;
         if (func_020d3b40() == 2) func_02093e0c(0x61);

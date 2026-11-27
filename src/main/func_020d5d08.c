@@ -23,11 +23,11 @@ typedef struct {
 extern G *data_021315e4;
 extern const char gWeatherBinFileNameFmt[];
 extern const char gBackdropBinFileNameFmt[];
-extern s32 func_020d3d18(void);
+extern s32 Scene3D_HasMapEnvironmentContext(void);
 extern void OS_SPrintf(u8 *, const char *);
 extern void *Map_QueueBackgroundReadByName(u8 *);
 extern s32 Map_PollPendingFileLoadsComplete(void);
-extern s32 func_020d4a44(G *);
+extern s32 Scene3D_PollWeatherAndBackdropLoads(G *);
 extern void func_020d3e28(G *);
 extern u8 *func_020d4b58(u32);
 extern void func_020d47f8(G *, Ee *);
@@ -43,7 +43,7 @@ void func_020d5d08(void)
     Ee *e;
     u8 *q;
 
-    if (func_020d3d18() == 0) {
+    if (Scene3D_HasMapEnvironmentContext() == 0) {
         return;
     }
     g = data_021315e4;
@@ -87,7 +87,7 @@ void func_020d5d08(void)
         data_021315e4->f44 = 3;
         break;
     case 3:
-        if (func_020d4a44(g) == 0) {
+        if (Scene3D_PollWeatherAndBackdropLoads(g) == 0) {
             return;
         }
         func_020d3e28(data_021315e4);

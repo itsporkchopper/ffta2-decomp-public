@@ -5,7 +5,7 @@ extern const s8 gWorldMapAreaPointIndices[];
 extern s32 func_020918b4(void);
 extern s32 func_020cad30(s32 a);
 extern void Text_InitMessageInput(u16 a, void *b);
-extern u16 func_0204c7f0(void *a);
+extern u16 TextObject_CreateWithGlyphUpload(void *a);
 
 #pragma opt_propagation off
 void WorldMap_CreateCursorAreaLabel(void)
@@ -32,7 +32,7 @@ void WorldMap_CreateCursorAreaLabel(void)
     *(s16 *)(labelInput + 0) = 0;
     *(s16 *)(labelInput + 2) = 0;
     *(s32 *)(labelInput + 0x154) = 1;
-    *(u16 *)(gWorldMap + 0x837c) = func_0204c7f0(labelInput);
+    *(u16 *)(gWorldMap + 0x837c) = TextObject_CreateWithGlyphUpload(labelInput);
     *(s32 *)(gWorldMap + 0x8380) = *(s16 *)(pointBytes + pointByteOffset);
     *(s32 *)(gWorldMap + 0x8384) = areaPoint[1];
 }

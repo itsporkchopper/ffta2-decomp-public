@@ -2,7 +2,7 @@
 
 typedef struct { u8 pad[0x87]; u8 rowCount; u8 columnCount; u8 pad2[3]; s32 focusedRow; s32 focusedColumn; s32 focusedCellIndex; s32 f98; u32 listWindow; } NameEntryKeyboardFocusAccess;
 
-extern void func_020b3be0(u32, s32, s32, s32);
+extern void UiList_SetScrollAndSelection(u32, s32, s32, s32);
 
 void NameEntry_SetKeyboardFocus(NameEntryKeyboardFocusAccess *keyboard, s32 row, s32 column) {
     if (row == -1 || column == -1) {
@@ -18,5 +18,5 @@ void NameEntry_SetKeyboardFocus(NameEntryKeyboardFocusAccess *keyboard, s32 row,
     keyboard->focusedRow = row;
     keyboard->focusedColumn = column;
     keyboard->focusedCellIndex = row * keyboard->columnCount + column;
-    func_020b3be0(keyboard->listWindow, 0, keyboard->focusedCellIndex, 0);
+    UiList_SetScrollAndSelection(keyboard->listWindow, 0, keyboard->focusedCellIndex, 0);
 }

@@ -13,7 +13,7 @@ extern void func_020838e4(s32 a);
 extern void func_02088410(s32 a);
 extern void func_0208a358(void);
 extern void func_02088680(void);
-extern void func_02093acc(s32 a);
+extern void EventScript_LoadResourcesFromSavedSelection(s32 a);
 
 void func_0208871c(void)
 {
@@ -30,5 +30,5 @@ void func_0208871c(void)
     } else {
         func_02088680();
     }
-    func_02093acc(0);
+    EventScript_LoadResourcesFromSavedSelection(0);
 }

@@ -1,3 +1,3 @@
 #include "types.h"
-extern void func_0206364c();
-void func_02063668() { func_0206364c(); }
+extern void Unit_AreCurrentFlagsAllowedForAbility();
+void func_02063668() { Unit_AreCurrentFlagsAllowedForAbility(); }

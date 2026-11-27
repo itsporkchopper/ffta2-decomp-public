@@ -6,7 +6,7 @@ typedef struct Q { u8 pad[2]; u8 m; u8 kind : 4; u8 b4 : 1; u8 b5 : 1; u8 b6 : 1
 
 extern u32 gMenuWidgetMaskedIconListElementIds[];
 extern Ent *UiElement_FindById(u8 *p, u32 n);
-extern void func_ov007_0213f820(u8 *p, u32 v, s16 *o);
+extern void MenuWidget_GetIconGridCellRectangle(u8 *p, u32 v, s16 *o);
 extern void UiImage_SetTextureRectIndex(Ent *e, u32 a);
 extern void UiImage_SetPaletteIndex(Ent *e, u32 a);
 
@@ -22,7 +22,7 @@ BOOL MenuWidget_DrawMaskedIconListItem(u8 *p, u8 *base, u32 unused, u32 idx)
     volatile u32 b;
     Ent *e;
 
-    func_ov007_0213f820(p, idx, r);
+    MenuWidget_GetIconGridCellRectangle(p, idx, r);
     if (r[0] > *(s16 *)(p + 0x98)) {
         in = 0;
     } else if (r[2] < *(s16 *)(p + 0x94)) {

@@ -42,7 +42,7 @@ typedef struct {
 
 extern void PartyMenu_LayoutBankTabs(void *, s32, s32);
 extern void UiList_ConfigureGrid(void *, s32, s32, s32);
-extern void func_020b3be0(void *, s32, s32, s32);
+extern void UiList_SetScrollAndSelection(void *, s32, s32, s32);
 extern void PartyMenu_UpdateVisibleBankItemIcons(Self *);
 
 void PartyMenu_RefreshCurrentBankView(Self *self) {
@@ -52,6 +52,6 @@ void PartyMenu_RefreshCurrentBankView(Self *self) {
     PartyMenu_LayoutBankTabs(self->w1d0, t->cur, 0);
     m = self->map;
     UiList_ConfigureGrid(m, m->h9e, e->cnt, 0);
-    func_020b3be0(self->map, e->h994, e->h996, 1);
+    UiList_SetScrollAndSelection(self->map, e->h994, e->h996, 1);
     PartyMenu_UpdateVisibleBankItemIcons(self);
 }

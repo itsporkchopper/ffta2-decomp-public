@@ -25,7 +25,7 @@ extern s32 func_020ae860(void);
 extern s32 func_020ae8c0(void);
 extern u32 EventAudio_GetLoadedSoundEffectPlayer(void);
 extern void SndPlayer_Start(u32, s32);
-extern void func_020ec9b0(void);
+extern void EventAudio_UnloadTemporarySoundEffectArchive(void);
 extern s32 func_020ec9dc(void);
 #pragma opt_strength_reduction off
 void func_020aea28(Cb *cb) {
@@ -96,7 +96,7 @@ c3:
     ((volatile Dc *)0x4001000)->m = 0;
     cb->f(0x3c);
     if (func_020bca7c()->f) {
-        func_020ec9b0();
+        EventAudio_UnloadTemporarySoundEffectArchive();
         goto c4;
 b4:
     cb->f(1);

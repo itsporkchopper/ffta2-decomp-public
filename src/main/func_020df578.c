@@ -51,7 +51,7 @@ extern s32 HitRects_FindAt(void *p, s32 a, s32 b, s32 c);
 extern s32 UiTextPanel_GetTouchStateById(s32 n);
 extern void UiObj_RequestDestroy(O *o);
 extern void func_020b1834(void *p);
-extern void func_020df524(O *o);
+extern void UiWindow_RefreshUnitSummaryImageAttributes(O *o);
 extern void HitRects_Unregister(void *p);
 extern void UiTextPanel_HideGroup(s32 n);
 extern void ResourceLoad_RequestDestroy(s32 h);
@@ -135,7 +135,7 @@ s32 func_020df578(O *self, M *m)
         }
         break;
     case 10:
-        func_020df524(self);
+        UiWindow_RefreshUnitSummaryImageAttributes(self);
         break;
     case 4:
         HitRects_Unregister(self->f90);

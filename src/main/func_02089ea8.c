@@ -20,7 +20,7 @@ extern F *func_020bca7c(void);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 UiTextPanel_GetMinimumGroupY(s32);
 extern u32 Msg_GetString(u32 a, u32 b, u32 c);
-extern u32 func_02055ab0(B *b, A *a);
+extern u32 Obj_CreateListWindow(B *b, A *a);
 extern void Obj_SetCurrentById(u32 h);
 extern void Obj_RequestOpenById(u32 h);
 extern void Obj_DisableChoiceById(u32 h, u32 f);
@@ -85,7 +85,7 @@ body:
 cond:
     if (i < a.b0) goto body;
 out:
-    h = func_02055ab0(&bb, &a);
+    h = Obj_CreateListWindow(&bb, &a);
     Obj_SetCurrentById(h);
     Obj_RequestOpenById(h);
     if (func_020bca7c()->f == 0) Obj_DisableChoiceById(h, 0);

@@ -36,7 +36,7 @@ extern void Mem_Free(void *);
 extern void func_02024c9c(u32);
 extern void Efx_WaitForHandleFinishedOrAbsent(u32, T *);
 extern void func_020af280(void);
-extern void func_020ec9b0(void);
+extern void EventAudio_UnloadTemporarySoundEffectArchive(void);
 extern s32 func_020ec9dc(void);
 extern void func_020ec72c(u32);
 extern void func_02082388(u8 *, T *, u32, u32, u32);
@@ -118,7 +118,7 @@ c0:
     func_02024c9c(r11);
     Efx_WaitForHandleFinishedOrAbsent(r11, self);
     if (r8 != 0) func_020af280();
-    func_020ec9b0();
+    EventAudio_UnloadTemporarySoundEffectArchive();
     goto c3;
 b3:
     self->f0c(1);

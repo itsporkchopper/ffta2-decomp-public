@@ -47,7 +47,7 @@ extern void func_020766b0(P *p);
 extern void func_0207af50(O *a, G *g, u8 p6, u8 p7, s32 p8, void *buf);
 extern void func_0207aac0(G *g, O *a, void *buf);
 extern void func_0207ad14(O *a, G *g, void *buf);
-extern void func_0207bac4(O *a);
+extern void BattleVisual_LearnAbilitiesAndAppendNotifications(O *a);
 extern void Mem_Free(void *p);
 extern s32 func_0207ba38(void *a, void *b);
 extern D gBattleControl;
@@ -152,7 +152,7 @@ c6:
         func_0207aac0(g, a, buf);
         func_0207ad14(a, g, buf);
     }
-    func_0207bac4(a);
+    BattleVisual_LearnAbilitiesAndAppendNotifications(a);
     Mem_Free(buf);
     return 1;
 }

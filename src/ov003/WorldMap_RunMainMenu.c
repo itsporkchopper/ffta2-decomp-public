@@ -38,7 +38,7 @@ extern s8 gWorldMapMainMenuResumeState;
 
 extern void MI_CpuFill8(void *, u32, u32);
 extern void Msg_GetString(u32, void *, void *);
-extern void *func_02055ab0(void *, void *);
+extern void *Obj_CreateListWindow(void *, void *);
 extern s32 func_0201d61c(void);
 extern u32 func_020d3a5c(void);
 extern void *Obj_FindItemIndexById(void *, u32);
@@ -55,7 +55,7 @@ extern s32 Obj_GetChoiceIndexById(void *);
 extern s32 Obj_GetSelectedItemById(void *);
 extern void Obj_CloseAndDestroy(void *, void *, s32);
 extern void func_0201f578(s32, s32);
-extern s32 func_02093c6c(s32);
+extern s32 EventScript_QueueSceneEntry(s32);
 extern void func_020caa84(void *, s32);
 
 s32 WorldMap_RunMainMenu(Self *self)
@@ -93,7 +93,7 @@ s32 WorldMap_RunMainMenu(Self *self)
     Msg_GetString(0x2344, (u8 *)z->arr + 8, (u8 *)z->arr + 0x400);
     s.b1a = 3;
     z->cnt = s.b1a;
-    h = func_02055ab0(&s, z);
+    h = Obj_CreateListWindow(&s, z);
     if (func_0201d61c() != 0) {
         Obj_DisableChoiceById(h, Obj_FindItemIndexById(h, 1));
     }
@@ -138,13 +138,13 @@ s32 WorldMap_RunMainMenu(Self *self)
             func_020cab04(self, 1);
             gWorldMapMainMenuResumeState = 2;
             func_0201f578(4, 6);
-            func_020caa84(self, func_02093c6c(0xa));
+            func_020caa84(self, EventScript_QueueSceneEntry(0xa));
             break;
         case 1:
             func_020cab04(self, 0x21);
             gWorldMapMainMenuResumeState = 2;
             func_0201f578(4, 5);
-            func_020caa84(self, func_02093c6c(6));
+            func_020caa84(self, EventScript_QueueSceneEntry(6));
             break;
         case 2:
             gWorldMapMainMenuResumeState = 1;

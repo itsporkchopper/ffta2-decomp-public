@@ -75,7 +75,7 @@ extern void func_020af5f4(void *a);
 extern void func_020af528(void);
 extern void func_020af614(void);
 extern void func_020a88d8(void);
-extern void func_020a90f8(s32 a);
+extern void MenuGraphics_UpdateTwoDigitTileIndices(s32 a);
 extern void func_020a6ce8(s32 a, s32 b);
 extern s32 Msg_LoadGroup(s32 a, s32 b, s32 c);
 extern s32 MsgGroup_GetLoadState(s32 a);
@@ -95,8 +95,8 @@ extern void *Mem_AllocSigned(s32 a, s32 b);
 extern void func_020adf88(void);
 extern void Bg_SetSubScroll(s32 a, s32 b, s32 c);
 extern s32 UnitList_CollectUnits(s32 a, s32 b, u32 *c, s32 d);
-extern void func_020ae200(u32 a);
-extern s32 func_020ae6a0(void *a, void *b);
+extern void MenuGraphics_BeginUnitBg2ImageLoad(u32 a);
+extern s32 MenuGraphics_FinishMirroredUnitBg2Images(void *a, void *b);
 extern void func_020aa964(void);
 
 #pragma opt_strength_reduction off
@@ -170,7 +170,7 @@ void func_020aa33c(void)
         return;
     case 7:
         func_020a88d8();
-        func_020a90f8(0);
+        MenuGraphics_UpdateTwoDigitTileIndices(0);
         func_020a6ce8(data_02130510.e[4].f0, 0);
         return;
     case 10:
@@ -263,19 +263,19 @@ void func_020aa33c(void)
                 i = 0;
                 goto c3;
             b3:
-                if (arr[i] != 0) func_020ae200(arr[i]);
+                if (arr[i] != 0) MenuGraphics_BeginUnitBg2ImageLoad(arr[i]);
                 i++;
             c3:
                 if (i < 6) goto b3;
             }
-            if (func_020ae6a0(v40, v44) == 0) return;
+            if (MenuGraphics_FinishMirroredUnitBg2Images(v40, v44) == 0) return;
             Mem_FreeThunk(v40);
             v40 = 0;
             Mem_FreeThunk(v44);
             v44 = 0;
         }
         state = 7;
-        func_020a90f8(1);
+        MenuGraphics_UpdateTwoDigitTileIndices(1);
         func_020aa964();
         v34 = 0;
         d38 = 1;

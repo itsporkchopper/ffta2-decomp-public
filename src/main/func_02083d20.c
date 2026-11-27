@@ -3,7 +3,7 @@ extern s32 Scene_GetCurrentId(void);
 extern s32 Scene_GetSubmode(void);
 extern void func_020843fc(void);
 extern void Obj_ReleaseListStorage(void);
-extern void func_0204bef4(void);
+extern void TextObject_ReleaseListsAndInlineTexture(void);
 extern void func_020e1058(void);
 extern s32 func_0208581c(void);
 extern void func_0208580c();
@@ -13,7 +13,7 @@ void func_02083d20(void)
     s32 r4 = Scene_GetCurrentId();
     func_020843fc();
     Obj_ReleaseListStorage();
-    func_0204bef4();
+    TextObject_ReleaseListsAndInlineTexture();
     switch (r4) {
     case 9:
         MsgGroup_Unload(0x34);

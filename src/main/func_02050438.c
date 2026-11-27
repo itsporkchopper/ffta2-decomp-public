@@ -40,7 +40,7 @@ typedef struct I {
 extern void func_0204eb18(void *p);
 extern void MI_CpuFill8(void *, u32, u32);
 extern s32 Text_GetLineWidth(s32 v, s32 z);
-extern s16 func_0204c7f0(S *s);
+extern s16 TextObject_CreateWithGlyphUpload(S *s);
 extern void func_0204ccb4(s32 id, s32 v);
 
 #pragma opt_strength_reduction off
@@ -76,11 +76,11 @@ body1:
         s.y = o->y + 13 + i * 16;
     }
     s.f4 = -100;
-    o->ids[i] = func_0204c7f0(&s);
+    o->ids[i] = TextObject_CreateWithGlyphUpload(&s);
     if (in->b[i] != 0) {
         s.fc = in->b[i];
         s.x = o->x + 8;
-        o->ids2[i] = func_0204c7f0(&s);
+        o->ids2[i] = TextObject_CreateWithGlyphUpload(&s);
     }
     i++;
 cond1:

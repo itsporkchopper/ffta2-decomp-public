@@ -6,7 +6,7 @@ extern const char data_0211cb44[];
 extern const char data_0211cb54[];
 extern s32 Scene_GetSubmode(void);
 extern void UiWindow_UpdateSharedImageTextureBindings(s32 a);
-extern void func_020a4b40(void);
+extern void UiTexture_ReleaseSharedPixelPool(void);
 extern void UiTexture_FindByName(const char *s);
 extern void UiTexture_Release(void);
 extern void func_020e1940(void);
@@ -18,7 +18,7 @@ void func_02088864(void)
         return;
     }
     UiWindow_UpdateSharedImageTextureBindings(0);
-    func_020a4b40();
+    UiTexture_ReleaseSharedPixelPool();
     UiTexture_FindByName(data_0211cb44);
     UiTexture_Release();
     UiTexture_FindByName(data_0211cb54);

@@ -1,7 +1,7 @@
 #include "types.h"
-extern u32 func_020e4ed4(u8 *o, u32 type, u32 key);
+extern u32 ResourceLoad_GetPayloadByTypeAndKey(u8 *o, u32 type, u32 key);
 
 u32 ResourceLoad_GetStringTable(u8 *o, u32 k)
 {
-    return func_020e4ed4(o, 6, k);
+    return ResourceLoad_GetPayloadByTypeAndKey(o, 6, k);
 }

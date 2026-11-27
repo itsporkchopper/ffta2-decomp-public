@@ -1,9 +1,0 @@
-#include "types.h"
-extern u8 *Battle_GetContext(void);
-extern s32 func_020ef350(u8 *a);
-
-s32 func_0206ef30(void)
-{
-    if (*(u8 **)(Battle_GetContext() + 0xc000 + 0x924) == 0) return 1;
-    return func_020ef350(*(u8 **)(Battle_GetContext() + 0xc000 + 0x924));
-}

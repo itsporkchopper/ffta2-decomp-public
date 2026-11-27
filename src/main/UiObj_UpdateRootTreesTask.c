@@ -1,6 +1,6 @@
 #include "types.h"
-extern void func_020a4c2c(u32 a);
+extern void UiObj_UpdateRootTrees(u32 a);
 void UiObj_UpdateRootTreesTask(void)
 {
-    func_020a4c2c(1);
+    UiObj_UpdateRootTrees(1);
 }

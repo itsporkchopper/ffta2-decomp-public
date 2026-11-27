@@ -22,7 +22,7 @@ extern s32 func_0208ac10(void);
 extern void func_020b18e4(void *, s32);
 extern void func_020b18dc(void *, s32);
 extern void UiElements_RebuildTextBuffers(void *);
-extern void func_020b3be0(void *, s32, u32, s32);
+extern void UiList_SetScrollAndSelection(void *, s32, u32, s32);
 extern void UiObj_SetHitTestEnabled(void *, s32);
 
 void PartyMenu_RefreshConfiguredListWindow(Self *self) {
@@ -53,7 +53,7 @@ void PartyMenu_RefreshConfiguredListWindow(Self *self) {
                 UiElements_RebuildTextBuffers(p->x24);
             }
         }
-        func_020b3be0(self->o, 0, self->w214, 1);
+        UiList_SetScrollAndSelection(self->o, 0, self->w214, 1);
         UiObj_SetHitTestEnabled(self->o, 0);
     }
     self->b1fc = 6;

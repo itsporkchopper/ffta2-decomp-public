@@ -1,12 +1,12 @@
 #include "types.h"
 
 extern void func_020e086c(s32 a);
-extern void func_020e0834(void);
+extern void UiWindow_AdvanceCurrentTextRequest(void);
 extern u16 *AbilityData_GetRecord(s32 a);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_020e06e4(s32 a, void *b);
 extern u32 *func_020a0c74(void);
-extern void func_020e08a0(u32 a);
+extern void UiWindow_ReplaceCurrentTextRequestMessage(u32 a);
 
 void func_020c0154(s32 unused, s32 n, s32 flag)
 {
@@ -14,7 +14,7 @@ void func_020c0154(s32 unused, s32 n, s32 flag)
     u16 *p;
     if (flag != 0) {
         func_020e086c(0);
-        func_020e0834();
+        UiWindow_AdvanceCurrentTextRequest();
     }
     if (n == 0) return;
     if (n < 1) return;
@@ -25,5 +25,5 @@ void func_020c0154(s32 unused, s32 n, s32 flag)
         func_020e06e4(0, buf);
         func_020e086c(1);
     }
-    func_020e08a0((((*func_020a0c74() << 27) >> 31) != 0) ? *p : (u16)(n + 0x3b8 + 0x800));
+    UiWindow_ReplaceCurrentTextRequestMessage((((*func_020a0c74() << 27) >> 31) != 0) ? *p : (u16)(n + 0x3b8 + 0x800));
 }

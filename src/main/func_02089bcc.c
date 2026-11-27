@@ -23,8 +23,8 @@ extern void AudioStream_RequestDrain(void);
 extern s32 AudioStream_IsDrainComplete(void);
 extern void AudioStream_Stop(void);
 extern s32 func_02089b4c(T *t);
-extern void func_02093b84(u32 a);
-extern void func_02093acc(u32 a);
+extern void EventScript_ReleaseResourcesAndResetSelection(u32 a);
+extern void EventScript_LoadResourcesFromSavedSelection(u32 a);
 extern void EventScript_Enqueue(u32 a);
 extern P *func_020bcb88(void);
 extern void EventAudio_PlayStream(u32 a, u32 b);
@@ -74,9 +74,9 @@ s32 func_02089bcc(T *t)
     p = func_020bca7c();
     *p &= ~0x200;
     if (r == 0) {
-        func_02093b84(0);
+        EventScript_ReleaseResourcesAndResetSelection(0);
         func_02093e0c(0x28);
-        func_02093acc(0);
+        EventScript_LoadResourcesFromSavedSelection(0);
         EventScript_Enqueue(2);
     } else {
         func_02093e0c(r4);

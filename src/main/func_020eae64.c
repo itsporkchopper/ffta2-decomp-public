@@ -69,7 +69,7 @@ extern u8 *func_020bd270(void);
 extern void MI_CpuFill8(void *p, s32 v, u32 n);
 extern void Bg_ConfigureSubLayout(s32 a);
 extern void MenuGraphics_ResetSubDisplay(void);
-extern void func_020eaafc(void *o);
+extern void MenuGraphics_LoadSubScreenBgAndObjResources(void *o);
 extern s32 func_020d3a5c(void);
 extern s32 Text_ResolveSubstitution(s32 a, s32 b);
 extern void Text_Copy(void *a, s32 b);
@@ -143,7 +143,7 @@ c1:
         MenuGraphics_ResetSubDisplay();
     }
     if (data_021318ec.f14 == 0) {
-        func_020eaafc(o);
+        MenuGraphics_LoadSubScreenBgAndObjResources(o);
         data_021318ec.f14 = 1;
     }
     MI_CpuFill8(data_02131b0c, 0, 0x3e);
