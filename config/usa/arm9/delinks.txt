@@ -4504,11 +4504,11 @@ src/main/EfxTransform_EvaluatePathControlPointWithAngle.c:
     complete
     .text       start:0x020284b8 end:0x020285c4
 
-src/main/func_02034e48.c:
+src/main/Efx_ReadMeshResourcePayload.c:
     complete
     .text       start:0x02034e48 end:0x020351ec
 
-src/main/func_02034d14.c:
+src/main/Efx_ClearMeshResourcePayload.c:
     complete
     .text       start:0x02034d14 end:0x02034e48
 
@@ -4524,7 +4524,7 @@ src/main/Array_CopySwappedPairs32.c:
     complete
     .text       start:0x02036564 end:0x02036590
 
-src/main/func_020387e8.c:
+src/main/EfxCommand_GetEntryBody.c:
     complete
     .text       start:0x020387e8 end:0x020387f0
 
@@ -4684,7 +4684,7 @@ src/main/func_0203728c.c:
     complete
     .text       start:0x0203728c end:0x02037298
 
-src/main/func_02037298.c:
+src/main/Efx_ClearSpriteSequenceResourcePayload.c:
     complete
     .text       start:0x02037298 end:0x020372e4
 
@@ -5912,7 +5912,7 @@ src/main/func_020456c8.c:
     complete
     .text       start:0x020456c8 end:0x020456ec
 
-src/main/func_020456ec.c:
+src/main/Ability_IsReflectable.c:
     complete
     .text       start:0x020456ec end:0x0204570c
 
@@ -7872,7 +7872,7 @@ src/main/func_020634a4.c:
     complete
     .text       start:0x020634a4 end:0x020634c8
 
-src/main/func_020634c8.c:
+src/main/Unit_IgnoresAbilityReflection.c:
     complete
     .text       start:0x020634c8 end:0x020634ec
 
@@ -7908,7 +7908,7 @@ src/main/func_02063574.c:
     complete
     .text       start:0x02063574 end:0x020635a4
 
-src/main/func_020635a4.c:
+src/main/Unit_CanReflectAbilities.c:
     complete
     .text       start:0x020635a4 end:0x020635d0
 
@@ -7992,11 +7992,11 @@ src/main/Battle_ClearCollectedUnitFlagFourteen.c:
     complete
     .text       start:0x02063eac end:0x02063f04
 
-src/main/func_02063fd0.c:
+src/main/UnitActor_SetTextureUploadOnReuseSuppressed.c:
     complete
     .text       start:0x02063fd0 end:0x02064028
 
-src/main/func_02064028.c:
+src/main/UnitActorManager_ClearTextureUploadOnReuseSuppression.c:
     complete
     .text       start:0x02064028 end:0x02064058
 
@@ -8376,11 +8376,11 @@ src/main/func_02066ff4.c:
     complete
     .text       start:0x02066ff4 end:0x02067010
 
-src/main/func_02067050.c:
+src/main/Unit_HasRecordedAbilityReflection.c:
     complete
     .text       start:0x02067050 end:0x0206706c
 
-src/main/func_0206708c.c:
+src/main/Unit_HasRecordedReactionAbilityActivation.c:
     complete
     .text       start:0x0206708c end:0x020670a8
 
@@ -8392,7 +8392,7 @@ src/main/func_020670e4.c:
     complete
     .text       start:0x020670e4 end:0x02067100
 
-src/main/func_02067138.c:
+src/main/Unit_HasRecordedZeroHitChance.c:
     complete
     .text       start:0x02067138 end:0x02067154
 
@@ -8956,7 +8956,7 @@ src/main/UnitActor_SetPaletteDesaturationEnabledByUnit.c:
     complete
     .text       start:0x0206e2f0 end:0x0206e334
 
-src/main/func_0206e334.c:
+src/main/UnitActor_SyncTextureUploadSuppressionToPaletteModeByUnit.c:
     complete
     .text       start:0x0206e334 end:0x0206e37c
 
@@ -9360,7 +9360,7 @@ src/main/func_02070abc.c:
     complete
     .text       start:0x02070abc end:0x02070acc
 
-src/main/func_020709c0.c:
+src/main/Battle_ConfigureAbilityCalculationFlags.c:
     complete
     .text       start:0x020709c0 end:0x02070a7c
 
@@ -11388,7 +11388,7 @@ src/main/EventScript_GetSelectionValue.c:
     complete
     .text       start:0x020916a8 end:0x020916d0
 
-src/main/func_0209177c.c:
+src/main/EventScript_GetSceneCheckResult.c:
     complete
     .text       start:0x0209177c end:0x0209178c
 
@@ -12392,7 +12392,7 @@ src/main/EventScript_StartInputFadeOutTask.c:
     complete
     .text       start:0x0209c65c end:0x0209c6b0
 
-src/main/func_0209c6b0.c:
+src/main/EventScript_TryRequestInputFadeOutTaskExit.c:
     complete
     .text       start:0x0209c6b0 end:0x0209c6ec
 
@@ -12604,7 +12604,7 @@ src/main/EventScript_QueueUnitAnimationWait.c:
     complete
     .text       start:0x0209faa4 end:0x0209fac8
 
-src/main/func_0209fac8.c:
+src/main/EventScript_OpSetEntryResultRosterFallbackRequested.c:
     complete
     .text       start:0x0209fac8 end:0x0209fae8
 
@@ -15710,7 +15710,7 @@ src/main/Battle_ClassifyUnitAiTileReachability.c:
     complete
     .text       start:0x020c61e4 end:0x020c629c
 
-src/main/func_020c6374.c:
+src/main/Battle_ExcludeAiReflectedAbilityTarget.c:
     complete
     .text       start:0x020c6374 end:0x020c63ec
 
@@ -19070,15 +19070,15 @@ src/main/func_020f4960.c:
     complete
     .text       start:0x020f4960 end:0x020f4988
 
-src/main/func_020f4b70.c:
+src/main/MenuWidget_GetMessageImageOrderStorage.c:
     complete
     .text       start:0x020f4b70 end:0x020f4b98
 
-src/main/func_020f4b98.c:
+src/main/MenuWidget_EvaluateMessageImageConditions.c:
     complete
     .text       start:0x020f4b98 end:0x020f4d04
 
-src/main/func_020f4d04.c:
+src/main/MenuWidget_GetMessageImageState.c:
     complete
     .text       start:0x020f4d04 end:0x020f4d88
 
@@ -19126,7 +19126,7 @@ src/main/func_020f5f40.c:
     complete
     .text       start:0x020f5f40 end:0x020f5f50
 
-src/main/func_020f5f50.c:
+src/main/MenuWidget_GetMessageImageOrder.c:
     complete
     .text       start:0x020f5f50 end:0x020f5f60
 
@@ -19138,7 +19138,7 @@ src/main/func_020f5f80.c:
     complete
     .text       start:0x020f5f80 end:0x020f5f8c
 
-src/main/func_020f5f8c.c:
+src/main/MenuWidget_AssignEligibleMessageImageOrder.c:
     complete
     .text       start:0x020f5f8c end:0x020f5fc0
 
@@ -19430,11 +19430,11 @@ src/main/func_020f5268.c:
     complete
     .text       start:0x020f5268 end:0x020f52bc
 
-src/main/func_020f4e38.c:
+src/main/MenuWidget_AssignMessageImageOrderIfAbsent.c:
     complete
     .text       start:0x020f4e38 end:0x020f4e9c
 
-src/main/func_020f4e9c.c:
+src/main/MenuWidget_ClearMessageImageOrderAndFlag.c:
     complete
     .text       start:0x020f4e9c end:0x020f4f08
 
@@ -23158,7 +23158,7 @@ src/main/DualScreen3D_LoadAudioArchive.c:
     complete
     .text       start:0x020f9bec end:0x020f9c7c
 
-src/main/func_020372e4.c:
+src/main/Efx_ReadSpriteSequenceResourcePayload.c:
     complete
     .text       start:0x020372e4 end:0x020373a4
 
@@ -23612,7 +23612,7 @@ src/main/UnitActor_QueueTurnByUnit.c:
     complete
     .text       start:0x0206e8f8 end:0x0206eb8c
 
-src/main/func_020f4d88.c:
+src/main/MenuWidget_CollectFilteredMessageImageIds.c:
     complete
     .text       start:0x020f4d88 end:0x020f4e38
 
