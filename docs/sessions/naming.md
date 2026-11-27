@@ -24,12 +24,12 @@ Run one tools/selftest.sh and check its exit before committing tools.
 Commit tools and docs separately from src. Run one tools/land.sh gate
 without pushing. Keep the verdict rows as the durable evidence.
 
-The first 109 landings covered 5268 verified aliases.
-Batch 110 adds 142 scoped bindings.
-The tree has 9949/10274 global names and 22154 scoped bindings.
+The first 110 landings covered 5268 verified aliases.
+Batch 111 adds 123 scoped bindings.
+The tree has 9949/10274 global names and 22277 scoped bindings.
 Verdict tables are under docs/research/names/. Use rebind.py for scoped maps.
 
-Orthographic, OAM and element-state scopes are in bulk_bindings_335/ through 337/.
-The effect-context copy scope 332 found no additional supported names.
+Sequence, scene runtime and resource parser scopes are in bulk_bindings_338/ through 340/.
+The effect-context first-byte owner remains under investigation only if new original evidence appears.
 The latest data verdicts are in bulk_ov007_packed_choice_keys_132/.
 Run names.py stale before reusing packs.
