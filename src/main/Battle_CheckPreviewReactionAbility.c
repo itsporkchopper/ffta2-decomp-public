@@ -2,8 +2,8 @@
 extern s32 Battle_CheckReactionAbilityFromUnitFlags(s32 a, s32 b, u8 c, u8 d, s8 e, s8 f, u16 g, u16 *h);
 extern u32 BattleResult_GetOutcomeFlags(void *arr, s32 n);
 extern s32 Ability_UsesCurrentUnitFlagsForReactionCheck(u32 a);
-extern s32 func_02048d08(u32 a);
-extern s32 func_02048d88(u32 a);
+extern s32 Ability_RequiresFirstValueChannelReactionPreviewGate(u32 a);
+extern s32 Ability_UsesDualPositiveValueReaction(u32 a);
 extern u32 Unit_GetProperty(s32 a, s32 b);
 extern void MI_CpuCopy8(u32 src, void *dst, s32 n);
 extern s32 Battle_CheckReactionAbilityWithFlagSet(s32 a, s32 b, u8 c, u8 d, s8 e, s8 f, u16 g, u16 *h, u32 *buf);
@@ -83,9 +83,9 @@ c3:         if (i < n) goto b3;
         }
     }
     if (r != 0) {
-        if (func_02048d08(*p) != 0 || func_02048d88(*p) != 0) {
+        if (Ability_RequiresFirstValueChannelReactionPreviewGate(*p) != 0 || Ability_UsesDualPositiveValueReaction(*p) != 0) {
             if ((fl & 7) != 1 || (fl & 0x100) == 0) r = 0;
-            if (func_02048d88(*p) != 0 && (fl & 0x40)) r = 1;
+            if (Ability_UsesDualPositiveValueReaction(*p) != 0 && (fl & 0x40)) r = 1;
         }
     }
     return r;

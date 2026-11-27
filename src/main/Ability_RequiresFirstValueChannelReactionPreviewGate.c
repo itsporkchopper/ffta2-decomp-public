@@ -1,5 +1,5 @@
 #include "types.h"
-BOOL func_02048d08(u32 a)
+BOOL Ability_RequiresFirstValueChannelReactionPreviewGate(u32 a)
 {
     switch (a) {
     case 0x336: case 0x337: case 0x338:
