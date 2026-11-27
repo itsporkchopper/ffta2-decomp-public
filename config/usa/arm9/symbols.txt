@@ -7936,7 +7936,8 @@ gGraphicsFirstActorPaletteTransformAddress kind:bss addr:0x0212eb70
 gGraphicsFirstActorPaletteTransformReadyFlagStorage kind:bss addr:0x0212eb74
 gGraphicsActorPaletteTransformRecordsOneThroughFourteen kind:bss addr:0x0212eb78
 gGraphicsActorFifteenPaletteTransformByteCount kind:bss addr:0x0212ed38
-data_0212ed3c kind:bss addr:0x0212ed3c
+gGraphicsActorFifteenPaletteTransformRecordTail kind:bss addr:0x0212ed3c
+data_0212ed58 kind:bss addr:0x0212ed58
 gGraphicsMapPaletteTransformState kind:bss addr:0x0212ed98
 gGraphicsWeatherPaletteTransformState kind:bss addr:0x0212edb8
 gGraphicsBackdropPaletteTransformBuffers kind:bss addr:0x0212edd8
