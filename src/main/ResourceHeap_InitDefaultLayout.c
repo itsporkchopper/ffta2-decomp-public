@@ -8,7 +8,7 @@ extern E gResourceHeaps[];
 extern E gResourceHeapSizes[];
 extern u32 gResourceHeapEntryPools[];
 extern char gResourceHeap4BaseAndSize[];
-extern char data_02132f94[];
+extern char gResourceHeap4FreeList[];
 extern u32 data_0211e8d0;
 extern s32 Mem_AllocSigned(s32 a, u32 b);
 extern void ResourceHeap_InitEntryPool(s32 a);
@@ -53,7 +53,7 @@ cond1:
         freeRegion = Pool_AllocEntryThunk(gResourceHeapEntryPools, 3, 0x14);
         freeRegion->f8 = gResourceHeaps[4].f0;
         freeRegion->fc = gResourceHeaps[4].f4;
-        DList_Append(freeRegion, data_02132f94);
+        DList_Append(freeRegion, gResourceHeap4FreeList);
         data_0211e8d0 = 0;
     }
     i = 0;
