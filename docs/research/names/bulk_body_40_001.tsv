@@ -1,0 +1,18 @@
+func	func_02046ec4	Ability_UsesDiamondTargetingExceptAdjacentCase	keep	Original forwarding selects the ability record and accepts target mode zero only when the adjacent-diamond special predicate is false.
+func	func_02046f7c	Ability_SkipsTargetTileOccupantRequirement	keep	The complete flag-or-target-mode predicate bypasses the occupant lookup in Battle_SelectAiAbilityTargetPosition while retaining the remaining target checks.
+func	func_020470b4	Ability_UsesTargetModeEighteen	keep	Original forwarding reaches AbilityData_GetRecord and tests target-mode byte 0x0b for exactly 0x12.
+func	func_02048b88	ItemData_IsTypeNineteenOrTwenty	keep	Original forwarding reaches ItemData_GetRecord and tests the type halfword for exactly 0x13 or 0x14 without assigning an item taxonomy.
+func	func_02048c08	Battle_UsesItemArcTargetResolution	keep	The exact item-type and visual-record gates control arrow-frame preparation and the arc-derived target replacement in Battle_ResolveActionResults.
+func	func_02054034	Obj_CreateSideSlidingMessageWindow	keep	This allocates and registers a kind-zero message window outside either horizontal edge and Obj_UpdateMessageWindow implements its requested side-sliding opening.
+func	func_02065f28	Unit_IsTypeRange9DToA2	keep	This returns true only for Unit_GetProperty selector 6 values 0x9d through 0xa2 with no broader unit-category claim.
+func	func_0206f084	Battle_IsRuntimeIdleOrSpriteRequestsPending	keep	Original branches return true immediately for a pending sprite request or otherwise when the signed shared runtime-use byte is zero.
+func	func_0206f124	Battle_IsActorPaletteEffectWaitGateClear	keep	This zero-tests gBattleControl word 8 as the exact wait predicate installed after actor palette-effect changes without claiming a wider runtime-completion condition.
+func	func_02096050	BattleMapObject_SnapshotTileAuxPlaybackOverrides	keep	The original bit operations copy active tile bit 17 into bit 18 and EventScript_RestoreBattleUnitsAndMapObjects copies bit 18 back into bit 17 before recreation.
+func	func_020bd3a0	SaveData_AdjustByteCounterZero	keep	SaveData_AdjustSelectedByteCounter selector zero reaches this exact byte wrapper which forwards the signed delta and preserves the bounded-adjustment result.
+func	func_020bd3c0	SaveData_AdjustByteCounterOne	keep	SaveData_AdjustSelectedByteCounter selector one reaches this exact byte wrapper which forwards the signed delta and preserves the bounded-adjustment result.
+func	func_020bd3e0	SaveData_AdjustByteCounterTwo	keep	SaveData_AdjustSelectedByteCounter selector two reaches this exact byte wrapper which forwards the signed delta and preserves the bounded-adjustment result.
+func	func_020bd400	SaveData_AdjustByteCounterThree	keep	SaveData_AdjustSelectedByteCounter selector three reaches this exact byte wrapper which forwards the signed delta and preserves the bounded-adjustment result.
+func	func_020f1b68	Inventory_CountOwnedCategorySevenEntries	keep	The original signed quantity load counts positive nonzero-ID entries in the nineteen-record bank whose item range ItemMenu_GetItemCategory maps to category seven.
+func	func_020f5268	MenuWidget_GroupHasEntryInStatesSevenEightOrTwelve	keep	This scans the actual group-summary member IDs through a bounds-checked predicate accepting only saved states 7 8 and 12.
+func	func_020f5950	MenuWidget_ApplyEntryStateFourteenTransition	keep	Original instructions preserve the supplied entry ID across its preliminary lookup then pass state 14 and a null parameter record to MenuWidget_TransitionEntryState.
+func	func_020f62d4	MenuWidget_RecountStateFilteredAssignedUnits	keep	This rebuilds the cached count from 24 roster records with nonzero type no mask 0x20 and a nonzero assigned-entry ID whose saved state is 7 8 or 12.

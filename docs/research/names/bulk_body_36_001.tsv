@@ -1,0 +1,24 @@
+func	func_02037604	EfxCommand_ArmNextMultiTargetSignalOverride	keep	Arms a byte override that EfxCommand_ExecuteTimedEvents consumes and clears at the next eligible nonfinal multi-target signal callback.
+func	func_020457a8	Ability_HasEffectOperation2C	keep	Original instructions forward incoming r0 to AbilityData_GetRecord and test all four effect-operation bytes for literal 0x2c.
+func	func_020457f4	Ability_HasEffectOperation3D	keep	Original instructions forward incoming r0 to AbilityData_GetRecord and test all four effect-operation bytes for literal 0x3d.
+func	func_02045840	Ability_HasEffectOperation0C	keep	Original instructions forward incoming r0 to AbilityData_GetRecord and test all four effect-operation bytes for literal 0x0c.
+func	func_02047104	Ability_HasEffectOperation0F	keep	Original instructions test the four ability effect-operation bytes for 0x0f, as consumed by the named result and AI callers.
+func	func_02047518	Ability_HasEffectType2A	keep	Original instructions test the four descriptor type bytes at 0x10/0x14/0x18/0x1c for literal 0x2a without assigning that type a gameplay identity.
+func	func_02061d90	Unit_IsStateFlagOneClear	keep	The helper returns whether Unit_TestFlagSafe at flag index one is zero through the complete func_020621f8 receiver.
+func	func_02062df8	Unit_GetAbilityResultAnimationId	keep	The selected visual-entry animation at 0x0e, including suppression and override paths, supplies the normal-result animation argument of BattleResult_BuildUnitPresentation.
+func	func_02062e9c	Unit_GetAbilityEmptyResultAnimationId	keep	The selected visual-entry animation at 0x0c or suppressed 0xff supplies the presentation builder's no-qualifying-result fallback animation argument.
+func	func_02065ea8	Unit_IsType89	keep	The complete predicate compares the unit-type byte returned by Unit_GetProperty selector six with literal 0x89.
+func	func_02065ec4	Unit_IsType8A	keep	The complete predicate compares the unit-type byte returned by Unit_GetProperty selector six with literal 0x8a.
+func	func_02066834	Battle_GetTileForSavedSelector	keep	The helper maps saved selectors one through four to the fixed tile-coordinate pairs used by Battle_ApplySavedSelectorTileCodeTwelve and rejects other values.
+func	func_020669e4	Battle_CompareCommandLoopUnitPriority	keep	The comparator sorts command-loop-eligible units first and then property 0x0e descending before Battle_SelectHighestPriorityCommandLoopUnit selects the first entry.
+func	func_0206ec5c	UnitActor_IsBelowFlaggedTileSurfaceByUnit	keep	The wrapper finds the supplied unit's actor and returns its flagged-surface height predicate, returning zero if no actor exists.
+func	func_0207f220	BattleVisual_BuildFlaggedActionUnitMask	keep	The helper traverses the action-unit chain and packs node byte 0x1b mask 0x40 into ordinal bits passed to the named effect-request builder.
+func	func_0208a3c8	EventScript_TryChangeSceneModeFourteenToNine	keep	The complete scene-mode getter/setter chain changes only mode fourteen to nine and returns whether that conditional change occurred.
+func	func_020bd200	SaveData_SetRecordedUnitAssociation	keep	The setter clamps the index to seventeen and stores the packed association byte produced by Unit_RecordSavedSelectorAssociationFromBattleSlot.
+func	func_020bd228	SaveData_GetRecordedUnitAssociation	keep	The getter clamps the index to seventeen and reads the same saved byte array decoded by EventScript_GetRecordedUnitAssociation.
+func	func_020cabb4	WorldMap_ResetMenuResumeStates	keep	The two byte stores clear the existing main-menu resume state and secondary-menu routing state while retaining the other WorldMap menu bytes.
+func	func_020f3f64	MenuWidget_ApplyEntryStateOneTransition	keep	The helper requests entry state one and for descriptor type three calls MenuWidget_StartEntryGroupDayCountdown with control argument zero.
+func	func_020f60b0	MenuWidget_ClearStateFourEntryResultFlag	keep	The helper clears main-save bit thirteen at 0x3390, which the state-four transition raises and the entry-result sequence clears after its wait.
+func	func_020f6208	MenuWidget_RecountTypeOneAndTwoStateFilteredEntries	keep	The helper caches the count of type-one or type-two descriptors whose saved records satisfy the inspected state predicate, scanning 512 entries only when table 0x0b exists.
+func	func_020f6290	MenuWidget_GetTypeOneAndTwoStateFilteredEntryCount	keep	The getter lazily recounts the type-one/type-two state-filtered entries for cache sentinel -1 and returns zero only if that sentinel persists.
+func	func_020f638c	MenuWidget_GetStateFilteredAssignedUnitCount	keep	The getter lazily counts eligible nonempty roster units assigned to entries passing the 7/8/12-state predicate and maps a remaining -1 sentinel to zero.

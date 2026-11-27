@@ -1,0 +1,12 @@
+func	func_0202d250	EfxNode_EvaluateRandomAngleRadialEmission	keep	Emission dispatcher kind 6 reaches this evaluator, which randomizes two rotation angles and radial distance before transforming emission position and position delta.
+func	func_020301b4	Efx_GetTextureDimensionExponent	keep	The original table begins with powers of two from 1 through 1024 and the texture-upload caller uses the first-fitting index for width and height, with fallback 11.
+func	func_0207d880	BattleVisual_FirstUnitResultHasMultiplePresentationSteps	keep	Original instructions forward the action pointer to its first-result accessor and test the presentation-count nibble above one, selecting presentation step one in the named caller.
+func	func_02089534	EventScript_SetSavedSceneResourceEntryId	keep	The setter narrows to u16 and writes the same secondary-save upper halfword returned by EventScript_GetSavedSceneResourceEntryId.
+func	func_0209c6ec	EventScript_TryMarkInputFadeOutTaskExitReady	keep	The helper sets an existing input-fade task to state 4, which the exit requester alone promotes to destruction state 5.
+func	func_020ab928	MenuGraphics_RequestPostDualScreenRestoration	keep	The dual-screen effect calls this state-9 request and progress-cursor reset before waiting for the menu restoration state machine.
+func	func_020abb44	MenuGraphics_IsSubDisplayStateSeven	keep	The complete predicate tests only subdisplay state 7 and is polled by the dual-screen and menu-transition tasks.
+func	func_020bd1bc	Unit_GetSavedBattleSlotDirection	keep	The getter clamps indices to seventeen and reads the exact saved direction-byte array written by Unit_SetSavedBattleSlotDirection and used by the facing opcode.
+func	func_020c2fc0	Battle_IsUnitAiScriptWorkerPending	keep	The predicate requires a runtime and absence of its worker-completion bit, matching the named completion writer and command-selection wait loops.
+func	func_020e8a94	Auction_GetAssignmentGroupFlagMaskTwo	keep	The assignment-code group lookup feeds this saved-group-byte mask-2 read, which returns raw zero or two and rejects negative indices.
+func	func_020f591c	MenuWidget_SetSavedEntryResultCode	keep	Original instructions preserve entry ID in r0 through the record lookup and update only the same three-bit field returned by MenuWidget_GetSavedEntryResultCode.
+func	func_0210ac14	ItemMenu_IsQuantitySelectionActive	keep	The predicate accepts interaction states 2, 3 and 4, which the complete item-list loop uses for active quantity input and its opening and closing transitions.

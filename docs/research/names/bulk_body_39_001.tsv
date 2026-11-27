@@ -1,0 +1,13 @@
+func	func_020248a0	Efx_RequestDelayedUnitTransitionResource	keep	The original tail call passes resource 0x18f and selector 2 unchanged to Efx_RequestMagicResource and the delayed movement-transition path stores its physical r0 handle.
+func	func_020387f0	EfxCommand_GetEntryBodyByKind	keep	The original kind dispatch calls the three entry-body getters for kinds 0 through 2 and immediately returns their physical r0 results without altering the unmatched-kind behavior.
+func	func_02040720	SpriteInstance_SetDepthScalingEnabled	keep	This inversely stores instance byte 0x3f bit 0 which SpriteAnim_Draw uses to gate depth scaling and the corresponding depth-offset override.
+func	func_02041770	Oam_ClearEffectAuxiliaryBuffer	keep	This clears the complete auxiliary allocation using exactly the f14 times four size established by Oam_InitializeEffectStaging and reused after each buffer swap.
+func	func_02045548	Ability_UsesTargetModeFour	keep	Original instructions forward the incoming ability ID to AbilityData_GetRecord and return whether target-mode byte 0x0b equals 4.
+func	func_02045c24	Battle_ShouldDuplicateWeaponActionCommands	keep	Its weapon-type and ability-0x31f guards plus unit flag 0x32 control the command-loop branch that copies every selected action command and doubles the command count.
+func	func_02045c74	Battle_HasWeaponAttackAreaExpansion	keep	Its weapon-type and ability-0x31f guards plus unit flag 0x33 select a radius-one diamond effect area in Battle_BuildAbilityTileList.
+func	func_02045cc4	Ability_UsesAdjacentDiamondTargeting	keep	This tests target mode 0 with radius 1 and footprint inclusion disabled which Battle_BuildAbilityTileList redirects into adjacent weapon-style diamond targeting.
+func	func_02045cfc	Ability_GetDiamondAreaRadiusAndCenterPolicy	keep	This decodes ability byte 0x0d into the output diamond radius and returned inclusion policy passed directly to Battle_CollectFilteredDiamondTiles.
+func	func_02045d94	Battle_CalculateAiAbilityRangeEstimate	keep	Battle_BuildAiAbilityEvaluationRecords stores this target-mode-dependent range estimate in byte 0x18 while the original weapon branch deliberately returns a boolean instead of its arithmetic sum.
+func	func_02048b24	ItemData_IsTypeFifteenOrSixteen	keep	The original incoming item ID reaches ItemData_GetRecord and the resulting type halfword is tested for exactly 0x0f or 0x10.
+func	func_02048b50	ItemData_IsTypeTwentyFour	keep	The original incoming item ID reaches ItemData_GetRecord and the resulting type halfword is tested for exactly 0x18.
+func	func_02048b6c	ItemData_IsTypeSeventeen	keep	The original incoming item ID reaches ItemData_GetRecord and the resulting type halfword is tested for exactly 0x11.

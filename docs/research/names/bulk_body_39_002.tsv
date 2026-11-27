@@ -1,0 +1,5 @@
+func	func_02065ee0	Unit_IsType85	keep	The complete predicate compares the established unit-type property six with literal 0x85 without assigning an unsupported type identity.
+func	func_0207c0d0	BattleVisual_GetStoredAbilityId	keep	Returns the stored action ability word at 0x1c narrowed to u16, matching the nonoverride field in BattleVisual_GetEffectiveAbilityId and the animation-preparation callers.
+func	func_0208580c	Scene_SetSharedUiMessageUnloadGate	keep	Writes the exact shared word returned by Scene_GetSharedUiMessageUnloadGate that Scene_ReleaseUiResources tests before unloading its shared message groups.
+func	func_0209171c	EventScript_GetNormalSpriteAnimationStepOverride	keep	Returns manager byte 0x499 or zero when absent, and SpriteAnim_Update uses nonzero to bypass alternate-frame skipping and disable its extra layer-update pass.
+func	func_020917ec	EventScript_GetTransitionResourceEntryId	keep	Reads the exact u16 written by EventScript_SetTransitionResourceEntryId and supplied by EventScript_ProcessSceneTransition to SystemData_GetEntryResourceRecord and scene-resource selection.

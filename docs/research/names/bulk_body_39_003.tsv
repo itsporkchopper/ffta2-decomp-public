@@ -1,0 +1,11 @@
+func	func_0209790c	Battle_MarkEligibleUnitsForEntryPlacement	keep	The guarded 18-slot scan sets unit mask 0x800 consumed and cleared by Battle_PlaceFlaggedRosterUnitsAtEntryTiles.
+func	func_02098e98	EventScript_IsSubDisplaySetupComplete	keep	The original tail branch forwards the completion-bit getter set at the end of MenuGraphics_RunSubDisplaySetupTask to EventScript_UpdateTask.
+func	func_020b51d4	Unit_HasItemClassPermissionOverride	keep	Unit_CheckEquipment passes this guarded unit-metadata predicate as the class-permission replacement for items carrying byte-0x25 mask 0x20.
+func	func_020bc250	Unit_GetEquippedItemAbilityGroupMask	keep	The five equipped item records contribute bits for group values 0x45 through 0x51 used by BattleMenu_BuildAbilityGroupChoices.
+func	func_020d99a8	BattleScript_CollectUnitsExcludingFlagOne	keep	The mode-five collection clears unit-mask-one entries and sorts nulls last while preserving the returned span through the first null slot.
+func	func_020df9b8	UiWindow_IsBattleStartBannerSequenceAbsent	keep	This tests the slot-16 pointer installed and cleared by UiWindow_HandleBattleStartBannerSequenceMessage.
+func	func_020dfa44	UiWindow_CreateBattleStartTextSequenceModeOneIfAbsent	keep	The slot-15 guarded constructor supplies literal mode one to the battle-start text handler with the existing default-input fallback.
+func	func_020dfc38	UiWindow_IsTimedBattleStartSequenceAbsent	keep	This tests the slot-13 pointer installed and cleared by UiWindow_HandleTimedBattleStartSequenceMessage.
+func	func_020f5508	MenuWidget_StartEntryCountdownThunk	keep	The original tail branch forwards the entry ID to the state-one helper that enters state two and initializes the descriptor-derived countdown byte.
+func	func_02100c54	UiWindow_PreparePendingEntryResults	keep	UiWindow_RunEntryResultSequenceAndWait uses this boolean wrapper around the side-effectful pending entry-result flag preparation.
+func	func_02100c70	UiWindow_PreparePendingEntryResultFlags	keep	This consumes pending entry-group countdown work and updates its count before returning two saved result bits and conditionally refreshing entry conditions.
