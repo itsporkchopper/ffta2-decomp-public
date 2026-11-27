@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { u8 pad[0x12]; s16 f12; } T;
-extern const char data_0211c544[];
+extern const char gScriptBuiltinSubtractUnitReadinessArgumentFormatStorage[];
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern T *Unit_GetProperty(s32 a, s32 b);
 extern u8 *Battle_GetContext(void);
@@ -9,7 +9,7 @@ s32 ScriptBuiltin_SubtractUnitReadiness(void *self)
 {
     s32 a, b;
     T *t;
-    ScriptVm_ReadArguments(self, data_0211c544, &a, &b);
+    ScriptVm_ReadArguments(self, gScriptBuiltinSubtractUnitReadinessArgumentFormatStorage, &a, &b);
     if (!z(a)) {
         t = Unit_GetProperty(a, 1);
         t->f12 = t->f12 - b;

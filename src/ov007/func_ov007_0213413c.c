@@ -11,7 +11,7 @@ typedef struct Sx {
 } Sx;
 
 extern u32 func_020adc78(void);
-extern void func_020adc48(u32 a);
+extern void MenuGraphics_SetUnitStripScrollingEnabled(u32 a);
 
 void func_ov007_0213413c(Sx *a, u32 x)
 {
@@ -19,6 +19,6 @@ void func_ov007_0213413c(Sx *a, u32 x)
         return;
     }
     if (x != func_020adc78()) {
-        func_020adc48(x);
+        MenuGraphics_SetUnitStripScrollingEnabled(x);
     }
 }

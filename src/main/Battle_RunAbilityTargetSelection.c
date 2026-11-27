@@ -3,9 +3,9 @@
 extern void Map_SetTileHighlightDrawingEnabled(u32 a);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 Battle_RunAbilityDirectionSelection(u32 a, u8 *b, u32 c, void *d, u32 f, u32 g, u32 h);
-extern u32 func_020454e0(u32 a);
-extern u32 func_0204556c(u32 a);
-extern u32 func_020470d0(u32 a);
+extern u32 Ability_PrefersDirectionTargetSelection(u32 a);
+extern u32 Ability_PrefersActorCenteredTargetSelection(u32 a);
+extern u32 Ability_HasOperation0FWithTargetModeNineteen(u32 a);
 extern u32 func_020470b4(u32 a);
 extern u32 func_020c37a8(u32 a);
 extern u8 *UnitActor_FindByUnit(u8 *a, u32 b);
@@ -43,9 +43,9 @@ u32 Battle_RunAbilityTargetSelection(O *a, u8 *b, u32 c, u32 d, S16 *e, u32 f, u
         buf.a = 0x31f;
         buf.b = 0;
         r = Battle_RunAbilityDirectionSelection((u32)a, b, c, &buf, f, 1, h);
-    } else if (d == 0 && func_020454e0((u16)e->w[0]) != 0) {
+    } else if (d == 0 && Ability_PrefersDirectionTargetSelection((u16)e->w[0]) != 0) {
         r = Battle_RunAbilityDirectionSelection((u32)a, b, c, e, f, 0, h);
-    } else if (d != 0 || func_0204556c((u16)e->w[0]) != 0 || (func_020470d0((u16)e->w[0]) != 0 && func_020c37a8(c) != 0) || func_020470b4((u16)e->w[0]) != 0) {
+    } else if (d != 0 || Ability_PrefersActorCenteredTargetSelection((u16)e->w[0]) != 0 || (Ability_HasOperation0FWithTargetModeNineteen((u16)e->w[0]) != 0 && func_020c37a8(c) != 0) || func_020470b4((u16)e->w[0]) != 0) {
         s16 sx;
         s16 sy;
         p = UnitActor_FindByUnit(b + 0x1b8 + 0x9c00, c);
@@ -53,7 +53,7 @@ u32 Battle_RunAbilityTargetSelection(O *a, u8 *b, u32 c, u32 d, S16 *e, u32 f, u
         sy = *(s16 *)(p + 0x34);
         v1 = (s8)(sx / 32);
         v2 = (s8)(sy / 32);
-        if (func_020470d0((u16)e->w[0]) != 0 && func_020c37a8(h) != 0) {
+        if (Ability_HasOperation0FWithTargetModeNineteen((u16)e->w[0]) != 0 && func_020c37a8(h) != 0) {
             u8 *q = (u8 *)((W *)(b + 0xc000))->w92c;
             v1 = (s8)q[0x18];
             v2 = (s8)q[0x19];

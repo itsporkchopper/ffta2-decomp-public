@@ -101,7 +101,7 @@ extern void MenuTransition_SetCompletionHold(u32 a);
 extern void MenuTransition_SetBlackFadeEnabled(u32 a);
 extern void ItemInfo_SetItem(u32 a);
 extern void ItemMenu_SetItemListingFlag(u32 a, u32 b);
-extern void func_0210a534(u32 a, u32 b);
+extern void ItemMenu_SetEquipmentRowIndicatorFlag(u32 a, u32 b);
 extern void Shop_RequestSelectedIngredientDecrements(void);
 extern u32 Text_LoadInlineItemIcon(u32 a, u32 b);
 extern void Text_SetPrimaryArgument(u32 a);
@@ -398,7 +398,7 @@ c9:
         task->yieldCallback(0x3c);
         MenuTransition_SetCompletionHold(i);
         ItemMenu_SetItemListingFlag(gShop->pendingItemId, 1);
-        func_0210a534(gShop->pendingItemId, 1);
+        ItemMenu_SetEquipmentRowIndicatorFlag(gShop->pendingItemId, 1);
         Shop_RequestSelectedIngredientDecrements();
         if (gShop->pendingItemId == 0xe5 || gShop->pendingItemId == 0xe3) {
             SaveData_SetFlag(0x2b, 1);

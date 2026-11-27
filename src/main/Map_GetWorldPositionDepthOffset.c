@@ -10,7 +10,7 @@ extern s32 Map_IsTileDataReady(void);
 extern void Map_ProjectWorldPositionVector(void *, void *);
 extern void Map_WorldToTilePositionVector(void *, void *);
 extern void Map_TileToWorldPositionVector(void *, void *);
-extern s32 func_0208b290(s32, u32, u32, u32, u8 *);
+extern s32 Map_CalculateFlaggedNeighborDepthOffset(s32, u32, u32, u32, u8 *);
 
 s16 Map_GetWorldPositionDepthOffset(s16 *p)
 {
@@ -32,16 +32,16 @@ s16 Map_GetWorldPositionDepthOffset(s16 *p)
     Map_ProjectWorldPositionVector(l.q, p);
     Map_WorldToTilePositionVector(l.cell, p);
     Map_TileToWorldPositionVector(l.pt, l.cell);
-    r4 = func_0208b290(l.q[2], l.cell[0], l.cell[2], 3, &l.f);
+    r4 = Map_CalculateFlaggedNeighborDepthOffset(l.q[2], l.cell[0], l.cell[2], 3, &l.f);
     switch (l.f) { case 1: fl1 = 1; break; case 2: fl2 = 1; }
 
     r5 = 0;
     l.e = 0;
     if (p[0] - l.pt[0] > 8) {
-        r5 = func_0208b290(l.q[2], (u8)(l.cell[0] + 1), l.cell[2], 3, &l.e);
+        r5 = Map_CalculateFlaggedNeighborDepthOffset(l.q[2], (u8)(l.cell[0] + 1), l.cell[2], 3, &l.e);
         r9 = 1;
     } else if (p[0] - l.pt[0] < r5 - 8) {
-        r5 = func_0208b290(l.q[2], (u8)(l.cell[0] - 1), l.cell[2], 3, &l.e);
+        r5 = Map_CalculateFlaggedNeighborDepthOffset(l.q[2], (u8)(l.cell[0] - 1), l.cell[2], 3, &l.e);
         r8 = 1;
     }
     switch (l.e) { case 1: fl1 = 1; break; case 2: fl2 = 1; }
@@ -49,10 +49,10 @@ s16 Map_GetWorldPositionDepthOffset(s16 *p)
     r6 = 0;
     l.d = 0;
     if (p[2] - l.pt[2] > 8) {
-        r6 = func_0208b290(l.q[2], l.cell[0], (u8)(l.cell[2] + 1), 3, &l.d);
+        r6 = Map_CalculateFlaggedNeighborDepthOffset(l.q[2], l.cell[0], (u8)(l.cell[2] + 1), 3, &l.d);
         r7 = 1;
     } else if (p[2] - l.pt[2] < r6 - 8) {
-        r6 = func_0208b290(l.q[2], l.cell[0], (u8)(l.cell[2] - 1), 3, &l.d);
+        r6 = Map_CalculateFlaggedNeighborDepthOffset(l.q[2], l.cell[0], (u8)(l.cell[2] - 1), 3, &l.d);
         r10 = 1;
     }
     switch (l.d) { case 1: fl1 = 1; break; case 2: fl2 = 1; }
@@ -61,13 +61,13 @@ s16 Map_GetWorldPositionDepthOffset(s16 *p)
     l.c = 0;
     if ((r7 != 0 || r10 != 0) && (r9 != 0 || r8 != 0)) {
         if (r7 != 0 && r8 != 0) {
-            d = func_0208b290(l.q[2], (u8)(l.cell[0] - 1), (u8)(l.cell[2] + 1), 3, &l.c);
+            d = Map_CalculateFlaggedNeighborDepthOffset(l.q[2], (u8)(l.cell[0] - 1), (u8)(l.cell[2] + 1), 3, &l.c);
         } else if (r8 != 0 && r10 != 0) {
-            d = func_0208b290(l.q[2], (u8)(l.cell[0] - 1), (u8)(l.cell[2] - 1), 3, &l.c);
+            d = Map_CalculateFlaggedNeighborDepthOffset(l.q[2], (u8)(l.cell[0] - 1), (u8)(l.cell[2] - 1), 3, &l.c);
         } else if (r10 != 0 && r9 != 0) {
-            d = func_0208b290(l.q[2], (u8)(l.cell[0] + 1), (u8)(l.cell[2] - 1), 3, &l.c);
+            d = Map_CalculateFlaggedNeighborDepthOffset(l.q[2], (u8)(l.cell[0] + 1), (u8)(l.cell[2] - 1), 3, &l.c);
         } else if (r9 != 0 && r7 != 0) {
-            d = func_0208b290(l.q[2], (u8)(l.cell[0] + 1), (u8)(l.cell[2] + 1), 3, &l.c);
+            d = Map_CalculateFlaggedNeighborDepthOffset(l.q[2], (u8)(l.cell[0] + 1), (u8)(l.cell[2] + 1), 3, &l.c);
         }
         switch (l.c) { case 1: fl1 = 1; break; case 2: fl2 = 1; }
     }

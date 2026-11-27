@@ -29,7 +29,7 @@ extern void UnitActorManager_SetAnimationFrame(ActorManagerAccess *, ActorAnimat
 extern void UnitActor_SetPaletteUpdatesEnabled(ActorAnimationAccess *, u32);
 extern void UnitActor_PollPaletteReady(ActorManagerAccess *, ActorAnimationAccess *);
 extern void UnitActor_ApplyAnimationDirection(ActorAnimationAccess *, AnimationCacheEntryAccess *, u32, u32);
-extern void func_02058248(ActorAnimationAccess *, AnimationCacheEntryAccess *, u32);
+extern void UnitActor_UpdateAnimationLayerResourceSuppression(ActorAnimationAccess *, AnimationCacheEntryAccess *, u32);
 extern void UnitActorManager_BindProjectionAnimations(ActorManagerAccess *, ActorAnimationAccess *, u32, u32);
 extern AnimationCacheEntryAccess *UnitActorManager_AcquireAnimationCacheEntry(ActorManagerAccess *, ActorAnimationAccess *);
 extern void UnitActor_RefreshAnimationPaletteOffset(ActorAnimationAccess *);
@@ -123,7 +123,7 @@ l790:
         UnitActorManager_SetAnimationFrame(manager, actor, 0);
     }
 l8c4:
-    func_02058248(actor, entry, (u16)animationId);
+    UnitActor_UpdateAnimationLayerResourceSuppression(actor, entry, (u16)animationId);
     if (entryReady != 0 && preloadMode == 0) UnitActorManager_BindProjectionAnimations(manager, actor, resourceId, animationId);
     return entryReady;
 lnext:
@@ -182,6 +182,6 @@ lcond:
     }
     if (SpriteAnim_HasDirectionBankLayers(entry->animation, direction) == 0) direction = 0;
     UnitActor_ApplyAnimationDirection(actor, entry, direction, 0);
-    func_02058248(actor, entry, (u16)animationId);
+    UnitActor_UpdateAnimationLayerResourceSuppression(actor, entry, (u16)animationId);
     return 0;
 }

@@ -15,7 +15,7 @@ extern s32 Battle_CheckReactionAbilityFromUnitFlags(u32 a, u32 b, u32 c, u32 d, 
 extern s32 Unit_TestFlagSafe(u32 w, u32 v);
 extern s32 Unit_TestFlag(u32 o, s32 k);
 extern void Unit_SetFlag(u32 a, u32 b, u32 c);
-extern s32 func_02047068(u32 a);
+extern s32 Ability_HasBeyondUnitRelocationOperation(u32 a);
 extern u32 BattleCalc_CallFunction(void *q, s32 n, s32 x, const void *tab, ...);
 extern void Unit_RecordZeroHitChance(u32 a);
 extern void func_020670a8(u32 a);
@@ -31,7 +31,7 @@ extern s32 BattleScript_CallEntryFunctionWithArguments(void *p, u32 a, u32 b, u3
 extern s32 func_02062228(u32 a, u32 b);
 extern u32 BattleResult_GetOutcomeFlags(void *a, s32 n);
 extern void func_02066fd4(u32 a);
-extern s32 func_020ec1ac(void *o, u32 id);
+extern s32 BattleScript_CallUnitOutcomeHook(void *o, u32 id);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 
 extern const char gBattleEffectEligibilityArgumentFormat[];
@@ -217,10 +217,10 @@ lbody:
         r8 = (E *)(a + r7);
         r8->f28 &= ~0x10;
     }
-    if (func_02047068(b->id) != 0) Unit_SetFlag(r6, 0xe, 0);
+    if (Ability_HasBeyondUnitRelocationOperation(b->id) != 0) Unit_SetFlag(r6, 0xe, 0);
     v78 = BattleCalc_CallFunction(b->g + 0x6c + 0xc400, 2, r10, gBattleEffectEligibilityArgumentFormat, b->o1, r6, b->id, r5);
     if (r5 != 0) {
-        if (func_02047068(b->id) != 0) Unit_SetFlag(r6, 0xe, v58);
+        if (Ability_HasBeyondUnitRelocationOperation(b->id) != 0) Unit_SetFlag(r6, 0xe, v58);
     }
     if (r10 == 0x12 || r10 == 0x14 || r10 - 0x16 <= 1) {
         if (v18 != 0) v78 = 1;
@@ -382,7 +382,7 @@ lok:
     if (r4 == 0xa7) r8->f28 |= 0x20;
     if (r4 == 0xa9) {
         r8->f28 |= 0x200;
-    } else if (v58 != 0 && r5 == 0 && func_02047068(b->id) != 0) {
+    } else if (v58 != 0 && r5 == 0 && Ability_HasBeyondUnitRelocationOperation(b->id) != 0) {
         v58 = 0;
         BitArray_Set(b->g + 0xb4 + 0xc400, 0xe, 1);
         r8->f0 |= 0x10;
@@ -458,7 +458,7 @@ lcond:
     if (i < 4) goto lbody;
 lexit:
     if (r5 == 0 && v74 != 0) {
-        if (func_020ec1ac(b->g + 0x94 + 0xc400, r6) != 0) G32(0xc930) |= 8;
+        if (BattleScript_CallUnitOutcomeHook(b->g + 0x94 + 0xc400, r6) != 0) G32(0xc930) |= 8;
     }
     if (r5 == 0 && b->fl.f2 == 0) {
         BattleCalc_CallFunction(b->g + 0x6c + 0xc400, 0, 0x4006, gBattleEffectCompletionHookArgumentFormat, b->o1, r6, b->id);

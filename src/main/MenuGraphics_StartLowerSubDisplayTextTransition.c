@@ -1,6 +1,6 @@
 #include "types.h"
 extern u32 data_02130174[];
-extern u32 data_0211d2ac[];
+extern u32 gMenuGraphicsLowerSubDisplayTextObjectId[];
 extern struct { u32 pad[3]; u8 *fc; } data_02130d78;
 extern void Bg_SetSubScroll(s32, s32, s32);
 extern void MenuGraphics_CreateLowerSubDisplayText(s32, u32);
@@ -23,10 +23,10 @@ void MenuGraphics_StartLowerSubDisplayTextTransition(u32 a)
     s32 r7;
     vu16 *vc;
     if (data_02130174[5] != 6) {
-        data_0211d2ac[1] = 0;
+        gMenuGraphicsLowerSubDisplayTextObjectId[1] = 0;
         r5 = 4;
     } else {
-        data_0211d2ac[1] = 1;
+        gMenuGraphicsLowerSubDisplayTextObjectId[1] = 1;
         r5 = 4;
     }
     data_02130174[5] = r5;
@@ -35,7 +35,7 @@ void MenuGraphics_StartLowerSubDisplayTextTransition(u32 a)
     ((s16 *)data_02130174)[1] = 0;
     MenuGraphics_CreateLowerSubDisplayText(2, a);
     data_02130174[8] = 1;
-    if (data_0211d2ac[1] == 0) {
+    if (gMenuGraphicsLowerSubDisplayTextObjectId[1] == 0) {
         return;
     }
     vc = (vu16 *)0x4000006;

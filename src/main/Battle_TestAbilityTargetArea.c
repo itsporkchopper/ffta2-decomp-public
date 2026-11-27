@@ -22,7 +22,7 @@ extern s32 func_0209877c(s32, s32);
 extern s32 UnitActor_GetUnit(s32);
 extern s32 Battle_GetAbilityTargetResultClass(s32, s32, s32, s32);
 extern s32 func_02045c74(s32, s32, s32);
-extern s32 func_020454e0(s32);
+extern s32 Ability_PrefersDirectionTargetSelection(s32);
 extern s32 func_02046f7c(s32);
 extern s32 UnitList_CollectUnitsWithUnsetTilePosition(u32 *, s32);
 extern s32 func_02047518(s32);
@@ -122,7 +122,7 @@ lc:
     }
     if (j == 0) {
         if (s30 == 0) {
-            if (func_020454e0(d) == 0) r7 = 0;
+            if (Ability_PrefersDirectionTargetSelection(d) == 0) r7 = 0;
             else r7 = s38;
             goto end;
         }

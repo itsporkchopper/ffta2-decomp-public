@@ -3,7 +3,7 @@
 extern u8 *SaveData_GetMetadata(void);
 extern u32 SaveData_GetByteVariable(u32 a);
 extern u32 SaveData_GetFlag(u32 a);
-extern u32 func_020bad14(void);
+extern u32 UnitRoster_GetSaveSummaryGrowthStage(void);
 extern u32 UnitRoster_CountUnits(void);
 extern u32 SaveData_GetFlaggedEntryCount(void);
 
@@ -17,7 +17,7 @@ void SaveMenu_BuildSlotSummary(u8 *d, u8 n)
     s = SaveData_GetMetadata();
     v = SaveData_GetByteVariable(4);
     if (SaveData_GetFlag(0xe) != 0) v = (u16)(v | 0x8000);
-    d[0x1f] = func_020bad14();
+    d[0x1f] = UnitRoster_GetSaveSummaryGrowthStage();
     *(Pt *)(d + 0x20) = *(Pt *)(s + 0x48);
     *(u32 *)d = UnitRoster_CountUnits();
     *(u32 *)(d + 4) = SaveData_GetFlaggedEntryCount();

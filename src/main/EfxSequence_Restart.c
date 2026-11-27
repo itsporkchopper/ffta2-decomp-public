@@ -30,7 +30,7 @@ extern struct { u8 pad[0x1ef]; u8 f1ef; u8 pad2[0xc]; s32 f1fc; } *gEfxCurrentIn
 extern void func_0203a24c(void *);
 extern void Mem_FreeAny(void *);
 extern void EfxSequence_StartUntaggedCommand(O *, void *, s32);
-extern s32 func_02029e7c(s32);
+extern s32 Efx_GetInitialOrExternalInputValue(s32);
 
 #pragma opt_lifetimes off
 #pragma opt_propagation off
@@ -77,7 +77,7 @@ c2:
     if (o->f60->pad26 != 0) return;
     if (o->f60->f9 == 0) return;
     for (;;) {
-        if (func_02029e7c(o->f6d) != -1) {
+        if (Efx_GetInitialOrExternalInputValue(o->f6d) != -1) {
             S *s = o->f60;
             EfxSequence_StartUntaggedCommand(o, s->p[s->f9], o->f6d);
             o->f6d++;

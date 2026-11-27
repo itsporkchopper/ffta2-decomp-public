@@ -12,7 +12,7 @@ extern u32 func_020f5e98(u32 a);
 extern u32 MenuWidget_HasEntryMatchingFilter(u32 a);
 extern u32 MenuWidget_CollectFilteredEntryIdsThunk(u32 a, void *b, u32 c);
 extern u32 MenuWidget_CollectFilteredMessageImageIdsThunk(u32 a, void *b, u32 c);
-extern u32 func_020f6028(u32 a);
+extern u32 MenuWidget_IsTypeFourMessageImage(u32 a);
 extern u32 MenuWidget_IsMessageImageFlagSet(u32 a);
 
 u32 func_ov007_0213d4f4(u8 t, R *r)
@@ -75,7 +75,7 @@ u32 func_ov007_0213d4f4(u8 t, R *r)
         p = buf + 2;
         goto c1;
     b1:
-        if (func_020f6028(p[j]) != 0) {
+        if (MenuWidget_IsTypeFourMessageImage(p[j]) != 0) {
             r->code = 0xafe2;
             r->ok = 1;
             goto e1;

@@ -5,7 +5,7 @@ extern void Dir_GetDelta(s32 a, s8 *x, s8 *y);
 extern s32 Dir_FromDelta(s32 a, s32 b);
 extern void Battle_RestoreTemporaryUnitPositions(void *p);
 extern s32 Unit_CanBeDisplacedToTile(u32 id, s32 a, s32 b, s32 c, s32 d);
-extern s32 func_020ec09c(void *p, u32 e, u32 id);
+extern s32 BattleScript_CallUnitDisplacementHook(void *p, u32 e, u32 id);
 extern u8 *Unit_GetProperty(u32 id, u32 k);
 extern s32 BattleSlot_GetProperty(void *p, u32 k);
 extern s32 Map_AreWorldPositionsSurfaceConnected(s16 a, s16 b, s16 c, s16 d, u32 e);
@@ -21,7 +21,7 @@ extern u32 func_02063524(u32 id);
 extern void func_02063574(u32 id);
 extern void Battle_QueueUnitTileInteractions(void *g, u32 a, u32 id);
 extern s32 BattleScript_CallEntryFunctionWithArguments(void *p, u32 e, u32 id, u32 d, u32 a, u32 b, u32 c, s32 f);
-extern void func_0208317c(void *p);
+extern void Battle_ApplySwappedSavedUnitPositions(void *p);
 extern const u8 gBattleHeightChangeValueQueryArgumentFormat[];
 extern const u8 gBattleHeightChangeApplyValueArgumentFormat[];
 
@@ -108,7 +108,7 @@ s32 Battle_TryDisplaceUnitAndApplyHeightChangeEffects(u8 *g, s32 x, s32 y, u16 d
         ent->b174 = ux;
         ent->b175 = uy;
         ent->e[k].fl |= 0x400;
-        if (func_020ec09c(g + 0x94 + 0xc400, e, id) != 0) {
+        if (BattleScript_CallUnitDisplacementHook(g + 0x94 + 0xc400, e, id) != 0) {
             *(u32 *)(g + 0xc930) |= 8;
         }
         t6 = Unit_GetProperty(id, 1);
@@ -161,6 +161,6 @@ s32 Battle_TryDisplaceUnitAndApplyHeightChangeEffects(u8 *g, s32 x, s32 y, u16 d
             *(u32 *)(g + 0xc930) |= 8;
         }
     }
-    func_0208317c(a13);
+    Battle_ApplySwappedSavedUnitPositions(a13);
     return result;
 }

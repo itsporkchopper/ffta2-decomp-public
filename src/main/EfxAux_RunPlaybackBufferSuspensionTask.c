@@ -10,20 +10,20 @@ typedef struct {
     u8 f40_0 : 1;
 } Obj2;
 
-extern struct { u8 pad[4]; u8 n4; } data_0211be7c;
+extern struct { u8 pad[4]; u8 n4; } gEfxScenePlaybackGateAndAuxAlphaStorage;
 extern struct { u32 p0; u32 p4; u32 p8; Obj2 *pc; } gEfxAuxSharedPlaybackHeadAndResource;
 extern void EfxAux_FreePlaybackBuffers(Obj2 *);
 
 void EfxAux_RunPlaybackBufferSuspensionTask(Obj *o)
 {
-    data_0211be7c.n4 = 0x10;
+    gEfxScenePlaybackGateAndAuxAlphaStorage.n4 = 0x10;
     goto c;
 b:
     o->fn(1);
 c:
-    data_0211be7c.n4--;
-    if (data_0211be7c.n4 != 0) goto b;
+    gEfxScenePlaybackGateAndAuxAlphaStorage.n4--;
+    if (gEfxScenePlaybackGateAndAuxAlphaStorage.n4 != 0) goto b;
     EfxAux_FreePlaybackBuffers(gEfxAuxSharedPlaybackHeadAndResource.pc);
     gEfxAuxSharedPlaybackHeadAndResource.pc->f40_0 = 1;
-    data_0211be7c.n4 = 0x10;
+    gEfxScenePlaybackGateAndAuxAlphaStorage.n4 = 0x10;
 }

@@ -15,7 +15,7 @@ extern s32 Battle_CollectAbilityTargetUnits(u32 *out, u8 *g, s32 obj, void *cmp,
 extern void UnitActor_SetPalettePulseEnabledForUnitArray(u32 *a, s32 n, s32 v);
 extern void Battle_SetUnitWindowSelection(s32 a, s32 b, s32 c, void *d);
 extern s32 AbilityData_GetRecord(u32 a);
-extern s32 func_02047068(u16 a);
+extern s32 Ability_HasBeyondUnitRelocationOperation(u16 a);
 extern void MapCursor_SetModeForAbility(s32 a, u16 b, s32 c);
 extern void MapCursor_GetTilePosition(s16 *a, s16 *b, s16 *c);
 extern s32 UnitList_FindIndexAtTile(u32 *a, s32 n, u32 x, u32 y);
@@ -125,7 +125,7 @@ s32 Battle_RunAbilityTargetConfirmation(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, 
     s70.b2 = 2;
     Battle_SetUnitWindowSelection(obj, 0, 0, &s70);
     AbilityData_GetRecord(wp->f0);
-    if (ok == 0 || func_02047068(wp->f0) != 0) {
+    if (ok == 0 || Ability_HasBeyondUnitRelocationOperation(wp->f0) != 0) {
         MapCursor_SetModeForAbility(p11, wp->f0, 0);
     } else {
         MapCursor_GetTilePosition(&s6a, &s68, &s66);
@@ -139,7 +139,7 @@ s32 Battle_RunAbilityTargetConfirmation(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, 
     }
     if (p9 == 0 && cnt44 > 0) {
         t40 = Battle_CalculateAbilityTargetPreview(g, wp->f0, obj, arr138[i9], &s64, &s62, p6, p7, p10 != 0, buf88, 4);
-        if (func_02047068(wp->f0) == 0) {
+        if (Ability_HasBeyondUnitRelocationOperation(wp->f0) == 0) {
             UiWindow_SetPercentAndValue(s64, s62);
         }
     }
@@ -198,7 +198,7 @@ s32 Battle_RunAbilityTargetConfirmation(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, 
                 }
             }
         }
-        if (cnt44 > 1 && func_02047068(wp->f0) == 0) {
+        if (cnt44 > 1 && Ability_HasBeyondUnitRelocationOperation(wp->f0) == 0) {
             if (r10 & 0x110) {
                 i9 = (s32)((u32)i9 + 1);
                 if (i9 >= cnt44) i9 = 0;
@@ -209,7 +209,7 @@ s32 Battle_RunAbilityTargetConfirmation(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, 
                 Battle_UpdateAbilityTargetWindowAndCursor(g, obj, arr138[i9], wp->f0, flag30, (u8)(P->h30 / 32), (u8)(P->h34 / 32), p6, p7, p9, b, a, buf88, t40);
                 }
                 Sound_PlayMenuEffect(6);
-                if (func_02047068(wp->f0) == 0) {
+                if (Ability_HasBeyondUnitRelocationOperation(wp->f0) == 0) {
                     UiWindow_SetPercentAndValue(s60, s5e);
                 }
             } else if (r10 & 0x220) {
@@ -222,7 +222,7 @@ s32 Battle_RunAbilityTargetConfirmation(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, 
                 Battle_UpdateAbilityTargetWindowAndCursor(g, obj, arr138[i9], wp->f0, flag30, (u8)(P->h30 / 32), (u8)(P->h34 / 32), p6, p7, p9, b, a, buf88, t40);
                 }
                 Sound_PlayMenuEffect(6);
-                if (func_02047068(wp->f0) == 0) {
+                if (Ability_HasBeyondUnitRelocationOperation(wp->f0) == 0) {
                     UiWindow_SetPercentAndValue(s60, s5e);
                 }
             }

@@ -13,7 +13,7 @@
     .extern SaveData_GetFlag
     .extern func_020d3a5c
     .extern Inventory_FindEntry
-    .extern func_020f2058
+    .extern ItemMenu_GetItemListingFlag
     .extern Shop_RequestRecipeGroupHelpRefresh
     .extern Shop_CompareRecipeGroupsForDisplay
     .global Shop_BuildRecipeGroupList
@@ -255,7 +255,7 @@ Shop_BuildRecipeGroupList:
 .L_021345fc:
     mov r0, r5, lsl #1
     ldrh r0, [r9, r0]
-    bl func_020f2058
+    bl ItemMenu_GetItemListingFlag
     cmp r0, #0x0
     addne r1, r6, r5, lsl #2
     movne r0, #0x3

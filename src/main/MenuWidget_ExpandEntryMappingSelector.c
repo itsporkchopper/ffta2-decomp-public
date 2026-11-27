@@ -1,5 +1,5 @@
 #include "types.h"
-extern u8 data_0211b1d0[];
+extern u8 gMenuWidgetSavedByteChoiceCodesStorage[];
 #pragma opt_strength_reduction off
 u32 MenuWidget_ExpandEntryMappingSelector(u32 v, u16 *out)
 {
@@ -8,7 +8,7 @@ u32 MenuWidget_ExpandEntryMappingSelector(u32 v, u16 *out)
         i = 0;
         goto c;
 b:
-        out[i] = data_0211b1d0[i];
+        out[i] = gMenuWidgetSavedByteChoiceCodesStorage[i];
         i++;
 c:
         if (i < 6) goto b;

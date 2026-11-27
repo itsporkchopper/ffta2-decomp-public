@@ -1,8 +1,8 @@
 #include "types.h"
-extern u32 func_02113b0c(u32 a, s32 b);
+extern u32 EventScript_GetRecordedUnitAssociation(u32 a, s32 b);
 s32 EventScript_QueryRecordedUnitAssociationFlag(u32 a, u32 b)
 {
-    u32 r = func_02113b0c(a & 0xff, 1);
+    u32 r = EventScript_GetRecordedUnitAssociation(a & 0xff, 1);
     switch (b) {
     case 0:
         if (r & 0x20) return 1;

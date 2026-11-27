@@ -3,11 +3,11 @@ typedef struct { u8 pad[0x280]; u8 f280[0x20]; u8 f2a0[0x40]; u32 f2e0; u32 f2e4
 typedef struct { u8 pad[0x90]; E e[0x18]; } W;
 extern W *data_0213050c;
 extern u32 data_02130174[];
-extern u32 data_0211d2ac[];
+extern u32 gMenuGraphicsLowerSubDisplayTextObjectId[];
 extern void MenuGraphics_InitializeState(void);
 extern s32 UnitList_CollectUnits(u32, u32, u32 *, u32);
 extern u32 MenuGraphics_BeginUnitResourceRead(u32, u32 *, u32 *, u32);
-extern s32 func_020a5778(u32 *, u8 *, u32, u32);
+extern s32 MenuGraphics_PollUnitResourceRead(u32 *, u8 *, u32, u32);
 extern u32 MenuGraphics_FindUnitTransferSlot(u32);
 extern void MI_CpuCopy8(void *, void *, u32);
 extern void MenuGraphics_CopyUnitImageFromReadBuffer(E *, u32 *, u32, u32);
@@ -25,8 +25,8 @@ s32 MenuGraphics_PollUnitResourcePreload(void)
     if (data_02130174[5] != 6) {
         return 0;
     }
-    if (data_0211d2ac[0x15] != 0) {
-        data_0211d2ac[0x15] = 0;
+    if (gMenuGraphicsLowerSubDisplayTextObjectId[0x15] != 0) {
+        gMenuGraphicsLowerSubDisplayTextObjectId[0x15] = 0;
         MenuGraphics_InitializeState();
         n = UnitList_CollectUnits(8, 0, buf, 6);
         i = 0;
@@ -47,7 +47,7 @@ s32 MenuGraphics_PollUnitResourcePreload(void)
             u32 t;
             e = &data_0213050c->e[i];
             if (e->f2e4 != 0) {
-                if (func_020a5778(&e->f2e4, e->f280, 0, e->f2ec) != 0) {
+                if (MenuGraphics_PollUnitResourceRead(&e->f2e4, e->f280, 0, e->f2ec) != 0) {
                     t = MenuGraphics_FindUnitTransferSlot(e->f2e0);
                     MI_CpuCopy8(e->f280, e->f2a0, 0x20);
                     e->f2f0 = 0;
@@ -65,7 +65,7 @@ s32 MenuGraphics_PollUnitResourcePreload(void)
         if (i < 0x18) goto b2;
     }
     if (ok != 0) {
-        data_0211d2ac[0x15] = 1;
+        gMenuGraphicsLowerSubDisplayTextObjectId[0x15] = 1;
         data_02130174[5] = 7;
         data_02130174[7] = 1;
     }

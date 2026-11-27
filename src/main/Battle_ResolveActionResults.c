@@ -51,7 +51,7 @@ extern u32 Battle_GetPreviousActionResultNode(u32, E *);
 extern s32 Battle_CountActionUnitEntries(u32);
 extern u8 *Mem_AllocHeap5(s32);
 extern Item *Battle_GetActionUnitEntryByIndex(u32, s32);
-extern s32 func_02047068(u16);
+extern s32 Ability_HasBeyondUnitRelocationOperation(u16);
 extern void Dir_ShufflePositions(u8 *, s32);
 extern s32 Battle_FindEligibleAbilityTargetTile(u32, u8 *, u8 *, s32, u8 *, u16);
 extern s32 Ability_UsesRandomUnitTargetSelection(u16);
@@ -61,8 +61,8 @@ extern s32 Battle_ApplyAbilityResourceCost(u8 *, A *, E *, s32, s32);
 extern s32 Battle_CalculateAbilityEffectResults(Rs *, L *);
 extern void Battle_AppendResultNotifications(u32, Rs *, s32, u32, u32);
 extern void Mem_Free(void *);
-extern u16 func_02077008(void);
-extern s32 func_02048ca8(u16);
+extern u16 Battle_SelectRandomReplacementAbilityId(void);
+extern s32 Ability_UsesTileItemCollectionEffect(u16);
 extern u32 BattleMapObject_SelectTileItemAndRequestInventoryIncrement(u8 *, u32, u32, u32);
 extern void Battle_ApplyTemporaryUnitPositionOverrides(u8 *, void *, u32, u8 *, s32, u32);
 extern void Battle_ReleaseActionResultNode(u32, E *);
@@ -110,7 +110,7 @@ extern R *Battle_ResolveSelfAbilityEffects(Rs *, u32, u8 *, A *, E *, u8, u8, u8
 extern s32 BattleResult_HasNonemptyUnitPresentations(R *);
 extern s32 Battle_TryDisplaceUnitAndApplyHeightChangeEffects(u8 *, u8, u8, u32, u32, u32, R *, void *, s32, u32, s32, s32, void *);
 extern void Battle_AppendUnitStateChangeRecord(u32, s32, s32, s32, s32, s32, s32, void *);
-extern s32 func_02048da8(u16);
+extern s32 Ability_UsesCurrentUnitFlagsForReactionCheck(u16);
 extern s32 func_02072d30(u16);
 extern s32 BattleResult_SumPresentationValueChanges(R *, s16 *);
 extern s32 Unit_TestFlag(u32, s32);
@@ -134,7 +134,7 @@ extern void UnitActor_SetVisibleByUnit(s32, s32);
 extern void UnitActor_SetAlphaByUnit(s32, s32);
 extern s32 func_02047518(u16);
 extern s32 UnitList_CollectUnitsWithUnsetTilePosition(u32 *, s32);
-extern s32 func_020474c0(u16);
+extern s32 Ability_UsesUnitCenteredPlacementTiles(u16);
 extern void Map_GetTileDimensions(u8 *, u8 *);
 extern s32 Battle_CollectUnitCenteredDiamondTiles(u32, u8 *);
 extern s32 Battle_SelectUnitsForFreeTiles(u32 *, s32, u8 *, s32);
@@ -144,7 +144,7 @@ extern u32 UnitActor_GetOrCreateDefault(u8 *, u32);
 extern void UnitActor_SetAlpha(u32, u32);
 extern s32 UnitActor_IsQueueEmptyByUnit(u8 *, u32);
 extern u8 *Battle_GetContext(void);
-extern s32 func_020ec1ac(u8 *, u32);
+extern s32 BattleScript_CallUnitOutcomeHook(u8 *, u32);
 extern s32 func_02048e08(u16);
 extern void Battle_RestoreTemporaryUnitPositions(void *);
 extern void Battle_MoveDisplacementMarksToFinalUnitResults(E *);
@@ -298,7 +298,7 @@ u32 Battle_ResolveActionResults(u32 resultListOwner, u8 *battleContextInput, A *
     } else {
         Battle_BuildAbilityTileList(targetTiles, actionResultNode->f38, actionResultNode->f2e, (u16)actionDescriptor->fc, (actionDescriptor->b11 ? 0x20 : 0) | 1, sourceTileX, sourceTileY, (s8)actionResultNode->a.x, (s8)actionResultNode->a.y);
     }
-    if (func_02047068((u16)actionDescriptor->fc) != 0) {
+    if (Ability_HasBeyondUnitRelocationOperation((u16)actionDescriptor->fc) != 0) {
         Dir_ShufflePositions(targetTiles, targetTileCount);
         targetTileCount = Battle_FindEligibleAbilityTargetTile(actionResultNode->f38, targetTiles, targetTiles, targetTileCount, g, (u16)actionDescriptor->fc);
     }
@@ -374,11 +374,11 @@ u32 Battle_ResolveActionResults(u32 resultListOwner, u8 *battleContextInput, A *
         return 0;
     }
     if (actionResultNode->a.fc == 0x15f) {
-        actionResultNode->f36 = func_02077008();
+        actionResultNode->f36 = Battle_SelectRandomReplacementAbilityId();
         actionResultNode->f2c |= 0x10;
         abilityId = actionResultNode->f36;
     }
-    if (func_02048ca8((u16)actionResultNode->a.fc) != 0) {
+    if (Ability_UsesTileItemCollectionEffect((u16)actionResultNode->a.fc) != 0) {
         MI_CpuFill8(res3b4, 0, 0xb0);
         Battle_ApplyAbilityResourceCost(g, actionDescriptor, actionResultNode, p13, p7);
         res3b4[0].f8 = BattleMapObject_SelectTileItemAndRequestInventoryIncrement(g + 0xc728, actionDescriptor->x, actionDescriptor->y, actionResultNode->f38);
@@ -675,7 +675,7 @@ l78744:
 l7926c:
     if (positionOverrideOriginalUnit == 0 && p9 == 0 && r6 != 0) {
         r7 = Battle_CheckReactionAbilityFromUnitFlags(actionResultNode->f38, r6, sourceTileX, sourceTileY, (s8)targetUnitTileX, (s8)targetUnitTileY, abilityId, &q.q13e);
-        if (func_02048da8(q.q13e) != 0) {
+        if (Ability_UsesCurrentUnitFlagsForReactionCheck(q.q13e) != 0) {
             if (!(s94 != 0 && r7 != 0)) r7 = 0;
         }
         if (p13 != 0) {
@@ -812,7 +812,7 @@ l7926c:
         }
     n79a14:
         if (s58 != 0 && p7 == 0) {
-            if (func_020ec1ac(g + 0x94 + 0xc400, r6) != 0) {
+            if (BattleScript_CallUnitOutcomeHook(g + 0x94 + 0xc400, r6) != 0) {
                 G32(0xc930) |= 8;
             }
         }
@@ -887,7 +887,7 @@ l79d44:
                 s54 = 1;
             } else {
                 s54 = UnitList_CollectUnitsWithUnsetTilePosition(placementUnits, 0xc);
-                if (func_020474c0(abilityId) != 0) {
+                if (Ability_UsesUnitCenteredPlacementTiles(abilityId) != 0) {
                     Mem_Free(targetTiles);
                     Map_GetTileDimensions(&q.q135, &q.q134);
                     targetTiles = Mem_AllocHeap5(Battle_CollectUnitCenteredDiamondTiles(actionResultNode->f38, 0) << 1);

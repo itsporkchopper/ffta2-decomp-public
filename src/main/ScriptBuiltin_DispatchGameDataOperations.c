@@ -271,7 +271,7 @@ extern s32 func_0208a3fc();
 extern s32 BitArray_Test();
 extern s32 BitArray_Set();
 extern s32 Map_GetTileInfo();
-extern s32 func_02094860();
+extern s32 Unit_RecordSavedSelectorAssociationFromBattleSlot();
 extern s32 Battle_HasUnitPlacementCapacity();
 extern s32 Unit_GetProperty();
 extern s32 func_020b51d4();
@@ -284,7 +284,7 @@ extern s32 func_020bca7c();
 extern s32 SaveData_AdjustBoundedIntCounter();
 extern s32 AbilityData_GetRecord();
 extern s32 ItemData_GetRecord();
-extern s32 func_020cb4d0();
+extern s32 SystemData_GetIndexedTwoBitRecord();
 extern s32 SystemData_GetUnitFlagRecord();
 extern s32 ScriptBuiltin_WriteEntryPlacementTileOutputs();
 extern s32 Unit_GetStockRecordItemAtIndex();
@@ -993,7 +993,7 @@ s32 ScriptBuiltin_DispatchGameDataOperations(S *s, u32 op)
     }
     case 0x698: {
         ScriptVm_ReadArguments(s, gScriptBuiltinGameDataOperation1688ArgumentFormat, &G.l_d8, &G.l_d4);
-        func_02094860(Unit_GetProperty(G.l_d8, 1), (Unit_GetProperty(G.l_d4, 2) & 0xff));
+        Unit_RecordSavedSelectorAssociationFromBattleSlot(Unit_GetProperty(G.l_d8, 1), (Unit_GetProperty(G.l_d4, 2) & 0xff));
         return 2;
     }
     case 0x6a0: {
@@ -1041,7 +1041,7 @@ s32 ScriptBuiltin_DispatchGameDataOperations(S *s, u32 op)
         s32 o;
         ScriptVm_ReadArguments(s, gScriptBuiltinQueryIndexedTwoBitRecordArgumentFormat, &l_60, &l_5c);
         l_5c = l_5c << 1;
-        o = func_020cb4d0(l_60);
+        o = SystemData_GetIndexedTwoBitRecord(l_60);
         s->f208 = 0;
         if (BitArray_Test(o, l_5c) != 0) s->f208 |= 1;
         if (BitArray_Test(o, l_5c + 1) != 0) s->f208 |= 2;

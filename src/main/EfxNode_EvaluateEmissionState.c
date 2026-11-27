@@ -4,7 +4,7 @@ typedef struct E { u8 pad[0x222]; u8 k; u8 k2; u8 pad2[0x226 - 0x224]; u16 h; } 
 typedef struct S { u8 pad0[0xc]; E *nodeResource; u8 pad1[0x40 - 0x10]; s32 localPositionX, localPositionY, localPositionZ; u8 pad2[0x50 - 0x4c]; s32 currentPositionX, currentPositionY, currentPositionZ; } S;
 typedef struct O { u8 pad[0x6c]; s32 emissionPositionX, emissionPositionY, emissionPositionZ, pad78, positionDeltaX, positionDeltaY, positionDeltaZ; u8 pad2[0xec - 0x88]; E *nodeResource; } O;
 
-extern void func_0202c22c(O *o, s32 t);
+extern void EfxNode_EvaluateSingleDirectionEmission(O *o, s32 t);
 extern void EfxNode_EvaluatePlanarRadialEmission(O *o, s32 t);
 extern void EfxNode_EvaluateSpatialRadialEmission(O *o, s32 t);
 extern void EfxNode_EvaluateBoxEmission(O *o, s32 t);
@@ -25,7 +25,7 @@ void EfxNode_EvaluateEmissionState(O *node, s32 evaluationInput, S *sourceElemen
         node->positionDeltaY = 0;
         node->positionDeltaZ = 0;
         break;
-    case 1: func_0202c22c(node, evaluationInput); break;
+    case 1: EfxNode_EvaluateSingleDirectionEmission(node, evaluationInput); break;
     case 2: EfxNode_EvaluatePlanarRadialEmission(node, evaluationInput); break;
     case 3: EfxNode_EvaluateSpatialRadialEmission(node, evaluationInput); break;
     case 4: EfxNode_EvaluateBoxEmission(node, evaluationInput); break;

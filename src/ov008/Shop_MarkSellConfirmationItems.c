@@ -6,7 +6,7 @@ typedef struct {
 } P;
 typedef struct { u32 a; P *p; } G;
 extern G gShop;
-extern u32 func_020f2058(u32 i);
+extern u32 ItemMenu_GetItemListingFlag(u32 i);
 extern u16 *ItemRecipe_GetData(u32 i);
 
 static inline void setb(u8 *b, u32 id)
@@ -22,7 +22,7 @@ void Shop_MarkSellConfirmationItems(void)
     i = 0;
     goto cond;
 body:
-    if (func_020f2058(i) == 0) {
+    if (ItemMenu_GetItemListingFlag(i) == 0) {
         r = ItemRecipe_GetData(i);
         if (r[0] != 0) setb(gShop.p->bits, r[0]);
         if (r[1] != 0) setb(gShop.p->bits, r[1]);

@@ -3,7 +3,7 @@ typedef struct { u8 pad[0xc]; void (*f)(s32); } Vt;
 typedef struct { u8 pad[0xc90c]; Vt *vt; u8 pad3[0x30]; u8 *f940; } G;
 typedef struct { u8 pad[0x208]; s32 f208; } S;
 extern G *Battle_GetContext(void);
-extern const char data_0211c670[];
+extern const char gScriptBuiltinWaitForClanPubEntrySelectionAndCopySlotsArgumentFormatStorage[];
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern void func_ov007_02135680(void);
 extern s32 ClanPub_CanReadEntrySelectionResult(void);
@@ -13,7 +13,7 @@ extern void ClanPub_CopyWorkingEntrySlots(u8 *, s32);
 s32 ScriptBuiltin_WaitForClanPubEntrySelectionAndCopySlots(S *s)
 {
     s32 a;
-    ScriptVm_ReadArguments(s, data_0211c670, &a);
+    ScriptVm_ReadArguments(s, gScriptBuiltinWaitForClanPubEntrySelectionAndCopySlotsArgumentFormatStorage, &a);
     if (a != 0) func_ov007_02135680();
     for (;;) {
         Battle_GetContext()->vt->f(1);

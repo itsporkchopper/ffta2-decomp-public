@@ -2,7 +2,7 @@
 typedef struct { u32 f0; s16 f4; u8 p6[4]; s16 fa; s16 fc; u8 pe[2]; u8 f10[0x1d]; u8 fl : 1; u8 pad[2]; } Slot;
 extern struct { u8 pad[0xc]; s32 fc; u8 pad2[4]; s32 f14; } data_02130174;
 extern struct { Slot s[9]; s32 f1b0; u8 pad[0x6c0 - 0x1b4]; u8 f6c0; u8 pad2[0x15]; u8 f6d6; } data_02130510;
-extern s16 data_0211d2bc[];
+extern s16 gMenuGraphicsUnitStripFirstSlotX[];
 extern void MI_CpuFill8(void *, s32, s32);
 extern s32 Battle_FindCachedUnitOrderIndex(s32, s32);
 extern void Battle_CopyCachedUnitOrder(void *, s32, s32);
@@ -55,8 +55,8 @@ b2:
         p->f0 = buf[i];
     }
     data_02130510.s[i].fl = (Unit_GetProperty(buf[i], 8) & 1) != 0;
-    data_02130510.s[i].fa = data_02130510.s[i].f4 = data_0211d2bc[i];
-    data_02130510.s[i].fc = FX_DivS32(data_0211d2bc[i] - data_02130510.s[i].f4, 10);
+    data_02130510.s[i].fa = data_02130510.s[i].f4 = gMenuGraphicsUnitStripFirstSlotX[i];
+    data_02130510.s[i].fc = FX_DivS32(gMenuGraphicsUnitStripFirstSlotX[i] - data_02130510.s[i].f4, 10);
     MenuGraphics_RebuildUnitStatusIconSelection(data_02130510.s[i].f10, data_02130510.s[i].f0);
     i++;
 c2:

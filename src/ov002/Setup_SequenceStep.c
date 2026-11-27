@@ -16,7 +16,7 @@ extern void Map_LoadControlFilesBlocking(void);
 extern void Msg_InitializeGroupsAndArchiveIndices(void);
 extern void MenuGraphics_LoadIconAnimationIndex(void);
 extern void EventScript_InitResourceState(void);
-extern void func_02093e24(void);
+extern void EventScript_InitializeTaskIndexRecords(void);
 extern void UiResourceBatch_InitPool(void);
 extern void UiResource_ClearLoadRequests(void);
 extern void UiTexture_InitCache(void);
@@ -57,7 +57,7 @@ void Setup_SequenceStep(O *o) {
         Msg_InitializeGroupsAndArchiveIndices();
         MenuGraphics_LoadIconAnimationIndex();
         EventScript_InitResourceState();
-        func_02093e24();
+        EventScript_InitializeTaskIndexRecords();
         UiResourceBatch_InitPool();
         UiResource_ClearLoadRequests();
         UiTexture_InitCache();

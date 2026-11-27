@@ -47,7 +47,7 @@ extern void Shop_QueueSubBgItemIcon(u32 a, u32 b);
 extern void Shop_SortRecipeIngredientIds(u16 *out, u16 *v);
 extern void Shop_QueueSubObjItemIcon(u32 v);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern u32 func_020f2058(u32 v);
+extern u32 ItemMenu_GetItemListingFlag(u32 v);
 extern u32 Inventory_GetOwnedCount(u32 v);
 
 #define FILL(k) \
@@ -117,7 +117,7 @@ void Shop_SetPreviewIngredient(u32 a0, u32 a1)
 body:
     {
         if (vals[i] == 0) goto next;
-        if (func_020f2058(ids[i]) != 0) goto next;
+        if (ItemMenu_GetItemListingFlag(ids[i]) != 0) goto next;
         Shop_SortRecipeIngredientIds(buf, vals[i]);
         if (buf[idx] == gShopRecipePreviewSelection.h[idx]) {
             data_ov008_02139b6d[idx] |= 1 << (cnt[i] - 1);

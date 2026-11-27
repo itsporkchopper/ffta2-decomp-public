@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u16 f0; u16 f2; u16 f4; u8 f6; u8 f7; u32 f8; u8 fc; u8 fd; u8 fe[2]; u32 f10; u32 f14; u32 f18; u16 f1c; u8 pad[0x28 - 0x1e]; } S;
 typedef struct { u8 pad[0xc]; void (*f0c)(s32); } Ctx;
-extern struct { u32 pad[3]; u32 fc; } data_0211d2ac;
+extern struct { u32 pad[3]; u32 fc; } gMenuGraphicsLowerSubDisplayTextObjectId;
 extern u8 gMenuGraphicsUpperLabelTextObjectId, gMenuGraphicsMessageLineTextObjectId;
 extern u8 data_0211d2a0;
 extern u8 gMenuGraphicsSharedSubObjPaletteResource7;
@@ -159,7 +159,7 @@ after:
     D.f10 = 5;
     D.f18 = 1;
     D.f1c = 0;
-    data_0211d2ac.fc = Obj_CreateTileText(&D);
+    gMenuGraphicsLowerSubDisplayTextObjectId.fc = Obj_CreateTileText(&D);
     c->f0c(1);
     r4 = G2S_GetBG2ScrPtr();
     MI_CpuCopy8(r4, G2S_GetBG0ScrPtr(), 0x800);

@@ -12,7 +12,7 @@ extern u32 BattleResult_GetOutcomeFlags(void *a, s32 n);
 typedef struct { u8 pad[0x20]; u32 b0 : 2; u32 b2 : 1; } CB;
 extern CB *AbilityData_GetRecord(u32 a);
 extern s32 Unit_GetDataProperty(u32 id, u32 k);
-extern s32 func_020ec144(void *p, u32 a, u32 id, u32 b);
+extern s32 BattleScript_CallUnitPresentationFallbackHook(void *p, u32 a, u32 id, u32 b);
 extern const u8 gBattleResultFirstValueChannelOperationArgumentFormat[];
 extern const u8 gBattleResultSecondValueChannelOperationArgumentFormat[];
 
@@ -187,7 +187,7 @@ done:
     out->ha = a6;
     if (flagB != 0) out->ha = 0x17;
     if (a15 != 0) {
-        if (func_020ec144(g + 0x94 + 0xc400, a9, id, a12) != 0) {
+        if (BattleScript_CallUnitPresentationFallbackHook(g + 0x94 + 0xc400, a9, id, a12) != 0) {
             *(u32 *)(g + 0xc930) |= 8;
         }
     }

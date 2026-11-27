@@ -3,7 +3,7 @@
 #pragma opt_loop_invariants off
 extern s32 Unit_HasRecordedReactionAbilityActivation(u32 a);
 extern u32 Unit_GetProperty(u32 a, u32 b);
-extern s32 func_02048da8(u32);
+extern s32 Ability_UsesCurrentUnitFlagsForReactionCheck(u32);
 extern s32 Battle_CheckReactionAbilityFromUnitFlags(u32 a, u32 b, u32 c, u32 d, s32 e, s32 f, u32 g, void *h);
 extern s32 Battle_CheckReactionAbilityWithFlagSet(u32 a, u32 b, u32 c, u32 d, s32 e, s32 f, u32 g, void *h, void *i);
 extern void MI_CpuCopy8(u32 a, void *b, u32 n);
@@ -34,7 +34,7 @@ void Battle_ApplyAiReactionAbilityFlags(u32 *a, S *s, s32 c, E *d, s32 n)
     default:
         break;
     }
-    if (func_02048da8(t) != 0) {
+    if (Ability_UsesCurrentUnitFlagsForReactionCheck(t) != 0) {
         if (Battle_CheckReactionAbilityFromUnitFlags(a[0], s->f10, 0xff, 0xff, -1, -1, s->f24, &v) == 0) return;
     } else {
         MI_CpuCopy8(Unit_GetProperty(s->f10, 0x27), buf, 0xc);

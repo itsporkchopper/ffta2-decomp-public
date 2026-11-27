@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 type; } T;
 extern T *func_020cb288(u32 id);
-extern s32 func_020f3234(u32 id);
+extern s32 MenuWidget_EntryMatchesSavedByteChoices(u32 id);
 extern void MenuWidget_GetEntryResultValues(u32 id, void *buf, s32 n);
 extern s32 MenuWidget_HasEntryResultValues(void *buf);
 u32 MenuWidget_AppendEntryPassingAdditionalFilters(u32 id, u32 flags, u16 *list, u32 n)
@@ -13,7 +13,7 @@ u32 MenuWidget_AppendEntryPassingAdditionalFilters(u32 id, u32 flags, u16 *list,
         t = func_020cb288(id);
         ok = 0;
         if (flags & 0x1000000) {
-            if (func_020f3234(id) != 0) ok = 1;
+            if (MenuWidget_EntryMatchesSavedByteChoices(id) != 0) ok = 1;
         }
         if (flags & 0x2000000) {
             if (t->type == 1) ok = 1;

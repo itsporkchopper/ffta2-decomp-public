@@ -1,5 +1,5 @@
 #include "types.h"
-extern s32 func_02047068(s32 a);
+extern s32 Ability_HasBeyondUnitRelocationOperation(s32 a);
 extern void Battle_SetUnitWindowSelection(s32 a, s32 b, s32 c, void *d);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 UnitActor_FindByUnit(void *a, s32 b);
@@ -14,7 +14,7 @@ void Battle_UpdateAbilityTargetWindowAndCursor(u8 *g, s32 n, s32 obj, s32 r4v, u
     L l;
     s32 t;
     s32 v;
-    if (obj == 0 || func_02047068(r4v) != 0) {
+    if (obj == 0 || Ability_HasBeyondUnitRelocationOperation(r4v) != 0) {
         Battle_SetUnitWindowSelection(0, 0, 1, 0);
         return;
     }

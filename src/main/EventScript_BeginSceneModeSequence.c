@@ -25,12 +25,12 @@ extern void SaveData_SetByteVariable(u32 a, s32 b);
 extern void UiWindow_CreateTimedBattleStartSequenceIfAbsent(L *l);
 extern void func_020dfc38();
 extern void UiWindow_CreateEntryTitleSequenceIfAbsent(L *l);
-extern void func_020df94c();
+extern void UiWindow_IsEntryTitleSequenceAbsent();
 extern void UiWindow_CreateBattleStartBannerSequenceIfAbsent(L *l);
 extern void func_020df9b8();
 extern s32 EventScript_GetEntryDataHeaderValue(s32 a);
 extern void UiWindow_CreateBattleStartTextSequenceIfAbsent(L *l);
-extern void func_020dfa28();
+extern void UiWindow_IsBattleStartTextSequenceAbsentForSceneMode();
 extern void UiWindow_CreateMessageIndexSelectionWindowIfAbsent(L *l);
 extern void UiWindow_IsMessageIndexSelectionWindowAbsent();
 extern s32 EventScript_GetSceneCheckResult();
@@ -79,7 +79,7 @@ void *EventScript_BeginSceneModeSequence(u32 c)
     case 3:
         l.b = EventScript_GetSceneResourceEntryId();
         UiWindow_CreateEntryTitleSequenceIfAbsent(&l);
-        return (void *)func_020df94c;
+        return (void *)UiWindow_IsEntryTitleSequenceAbsent;
     case 4:
         if (func_020bca7c()->f9 != 0) {
             if (func_020bca7c()->f11 == 0) return 0;
@@ -94,7 +94,7 @@ void *EventScript_BeginSceneModeSequence(u32 c)
         func_020bca7c()->f12 = 1;
         l.a = EventScript_GetEntryDataHeaderValue(3);
         UiWindow_CreateBattleStartTextSequenceIfAbsent(&l);
-        return (void *)func_020dfa28;
+        return (void *)UiWindow_IsBattleStartTextSequenceAbsentForSceneMode;
     case 6:
         if (func_020bca7c()->f9 != 0) {
             if (func_020bca7c()->f13 == 0) return 0;

@@ -9,9 +9,9 @@ typedef struct { u8 p[0x20]; R r; } Q;
 typedef struct { u32 u; u8 p[6]; u16 ha; u8 pc[0x70]; u16 h7c; } O;
 extern L *Battle_GetCurrentAiAbilityList(O *o);
 extern void List_RemoveAllAndUpdateHead(L *l);
-extern void func_020c9f64(u32 a, L *l, u32 b);
+extern void Battle_PrependMatchingLoadoutAiAbilityEntries(u32 a, L *l, u32 b);
 extern void func_020ca010(L *l);
-extern void func_020ca080(L *l);
+extern void Battle_PrependUnmarkedAiAbilityEntries(L *l);
 extern void List_RemoveAndUpdateHead(L *l, N *n);
 extern s32 func_02045728(u32 a);
 extern s32 func_02045748(u32 a);
@@ -29,11 +29,11 @@ s32 Battle_BuildFilteredAiAbilityList(O *o, u32 fl)
     l = Battle_GetCurrentAiAbilityList(o);
     List_RemoveAllAndUpdateHead(l);
     if (hi & 0x100) {
-        func_020c9f64(o->u, l, o->h7c);
+        Battle_PrependMatchingLoadoutAiAbilityEntries(o->u, l, o->h7c);
     } else if (hi & 0x400) {
         func_020ca010(l);
     } else {
-        func_020ca080(l);
+        Battle_PrependUnmarkedAiAbilityEntries(l);
     }
     n = l->head;
     goto cond;

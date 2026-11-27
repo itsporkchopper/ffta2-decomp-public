@@ -8,7 +8,7 @@ typedef struct {
     s32 pad2;
 } E;
 
-extern s32 data_0211be7c;
+extern s32 gEfxScenePlaybackGateAndAuxAlphaStorage;
 extern u8 gEfxAuxTilePlaybackHeadAndResource[];
 extern u8 gEfxAuxSharedPlaybackHeadAndResource[];
 extern struct {
@@ -25,7 +25,7 @@ void EfxCommon_ClearInstancesAndAuxiliaryResources(void)
     s32 i;
     E *p;
 
-    data_0211be7c = 1;
+    gEfxScenePlaybackGateAndAuxAlphaStorage = 1;
     DList_FreeAllNodes(gEfxAuxTilePlaybackHeadAndResource);
     DList_FreeAllNodes(gEfxAuxSharedPlaybackHeadAndResource);
     i = 0;

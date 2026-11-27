@@ -73,7 +73,7 @@ extern void EfxTransform_ReleaseByKeyAndContext(s32, s32);
 extern void func_0203a24c(void *);
 extern void Mem_FreeAny(void *);
 extern void EfxSequence_StartUntaggedCommand(O *, void *, s32);
-extern s32 func_02029e7c(s32);
+extern s32 Efx_GetInitialOrExternalInputValue(s32);
 
 #pragma opt_propagation off
 #pragma opt_lifetimes off
@@ -209,7 +209,7 @@ b4c:
     }
     if (sequence->descriptor->f9 == 0) goto finish;
     for (;;) {
-        if (func_02029e7c(sequence->f6d) != -1) {
+        if (Efx_GetInitialOrExternalInputValue(sequence->f6d) != -1) {
             s32 idx = sequence->f6d;
             s32 nxt = idx + 1;
             G *g = gEfxCurrentInstance;

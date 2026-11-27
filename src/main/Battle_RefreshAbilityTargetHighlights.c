@@ -4,7 +4,7 @@ extern void Map_ClearAllTileHighlightCodes(void);
 extern void UnitActor_ResetLinkedListColors(void *a);
 extern s32 Ability_UsesMapObjectPlacementTargeting(s32 a);
 extern s32 func_020c37a8(s32 a);
-extern s32 func_020470d0(s32 a);
+extern s32 Ability_HasOperation0FWithTargetModeNineteen(s32 a);
 extern s32 Battle_BuildAbilityTileList(void *buf, s32 a, s32 b, s32 c, s32 d, u8 e, u8 f, s8 g, s8 h);
 extern void *Mem_AllocHeap5(s32 n);
 extern s32 Battle_GetUnitTileHighlightCode(s32 a);
@@ -34,7 +34,7 @@ s32 Battle_RefreshAbilityTargetHighlights(u8 *g0, s32 a0, s32 b0, s32 c0, u8 e, 
     }
     if (info[0xb] == 5) return 1;
     if (info[0xb] == 0x12) return 1;
-    if (func_020470d0(c) != 0) {
+    if (Ability_HasOperation0FWithTargetModeNineteen(c) != 0) {
         if (func_020c37a8(a) != 0) return 1;
     }
     dd = d;

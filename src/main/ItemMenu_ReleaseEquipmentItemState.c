@@ -2,7 +2,7 @@
 
 extern u8 gItemMenuEquipmentItemState[];
 extern void ItemMenu_SetItemListingFlag(u32 a, s32 b);
-extern void func_0210a534(u32 a, s32 b);
+extern void ItemMenu_SetEquipmentRowIndicatorFlag(u32 a, s32 b);
 
 void ItemMenu_ReleaseEquipmentItemState(u32 a)
 {
@@ -14,7 +14,7 @@ void ItemMenu_ReleaseEquipmentItemState(u32 a)
         gItemMenuEquipmentItemState[a] &= ~0x40;
     }
     if (gItemMenuEquipmentItemState[a] & 0x80) {
-        func_0210a534(a, 1);
+        ItemMenu_SetEquipmentRowIndicatorFlag(a, 1);
         gItemMenuEquipmentItemState[a] &= ~0x80;
     }
 }

@@ -57,7 +57,7 @@ extern void UnitActor_RequestStatusIconFadeIn(void);
 extern void MenuGraphics_ResetUnitAnimationAndRefreshStripTransfers(void);
 extern s32 func_020634ec(s32);
 extern s32 BattleCalc_CallFunction();
-extern s32 func_02062464(s32);
+extern s32 Unit_GetDisplacementAnimationId(s32);
 extern s32 abs(s32);
 extern void BattleVisual_RunUnitStateChangeSequence(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void MenuGraphics_EnableUnitAnimationAdvance(void);
@@ -205,7 +205,7 @@ B:
         if (r9 != 0) {
             r10 = 0x18;
         } else {
-            r10 = func_02062464(a);
+            r10 = Unit_GetDisplacementAnimationId(a);
         }
         MI_CpuFill8((void *)(Battle_GetContext() + 0x4c0 + 0xc000), 0, 0xc);
         MI_CpuFill8((void *)(Battle_GetContext() + 0xb4 + 0xc400), 0, 0xc);

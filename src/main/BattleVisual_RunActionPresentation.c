@@ -11,9 +11,9 @@ extern void MI_CpuCopy8(void *, void *, s32);
 extern void Unit_ClearEquippedWeapons(void *);
 extern void MI_CpuFill8(void *, s32, s32);
 extern void BattleVisual_PrepareAndPlayActionAnimations(ActionPresentationContextAccess *, ActionPresentationInputAccess *, void *);
-extern s32 func_0207c5c4(ActionPresentationInputAccess *);
+extern s32 BattleVisual_UsesReactionAbilityPresentation(ActionPresentationInputAccess *);
 extern void BattleVisual_RunReactionAbilityPresentation(ActionPresentationContextAccess *, ActionPresentationInputAccess *);
-extern s32 func_0207c448(ActionPresentationInputAccess *);
+extern s32 BattleVisual_UsesActionAnimationEffects(ActionPresentationInputAccess *);
 extern void BattleVisual_RunActionAnimationEffects(ActionPresentationContextAccess *, ActionPresentationInputAccess *, void *);
 extern s32 UnitActor_AreAllQueuesEmpty(s32);
 extern void BattleVisual_RequestItemEffectHandleReleases(void *);
@@ -45,9 +45,9 @@ void BattleVisual_RunActionPresentation(ActionPresentationContextAccess *battleC
     }
     MI_CpuFill8(&workspace.resourceStorage, 0, 0xa0);
     BattleVisual_PrepareAndPlayActionAnimations(battleContext, actionContext, &workspace.resourceStorage);
-    if (func_0207c5c4(actionContext) != 0) {
+    if (BattleVisual_UsesReactionAbilityPresentation(actionContext) != 0) {
         BattleVisual_RunReactionAbilityPresentation(battleContext, actionContext);
-    } else if (func_0207c448(actionContext) != 0) {
+    } else if (BattleVisual_UsesActionAnimationEffects(actionContext) != 0) {
         BattleVisual_RunActionAnimationEffects(battleContext, actionContext, &workspace.resourceStorage);
     }
     do {

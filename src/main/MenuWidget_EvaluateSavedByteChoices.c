@@ -1,7 +1,7 @@
 #include "types.h"
 #pragma opt_strength_reduction off
 extern u32 SaveData_GetByteVariable(u32 v);
-extern const u8 data_0211b1d0[];
+extern const u8 gMenuWidgetSavedByteChoiceCodesStorage[];
 s32 MenuWidget_EvaluateSavedByteChoices(u32 *tab, s32 cnt)
 {
     s32 i;
@@ -13,7 +13,7 @@ s32 MenuWidget_EvaluateSavedByteChoices(u32 *tab, s32 cnt)
     goto cond;
 body:
     if (tab[i] != 0) {
-        if (r == data_0211b1d0[i]) return 1;
+        if (r == gMenuWidgetSavedByteChoiceCodesStorage[i]) return 1;
         f = 1;
     }
     i++;

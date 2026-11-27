@@ -3,7 +3,7 @@ typedef struct { u16 a, b, c, d; } T;
 extern s32 ItemMenu_GetItemCategory(void);
 extern u32 func_020d3a5c(void);
 extern T *SystemData_GetShopItemEntry(u32 id);
-extern s32 func_020f2058(u32 id);
+extern s32 ItemMenu_GetItemListingFlag(u32 id);
 s32 ItemMenu_IsItemListed(u16 itemId, s32 categoryIndex)
 {
     u32 v;
@@ -23,5 +23,5 @@ s32 ItemMenu_IsItemListed(u16 itemId, s32 categoryIndex)
         }
         return 0;
     }
-    return func_020f2058(itemId);
+    return ItemMenu_GetItemListingFlag(itemId);
 }

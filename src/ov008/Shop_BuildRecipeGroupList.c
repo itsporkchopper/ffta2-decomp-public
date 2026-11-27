@@ -25,7 +25,7 @@ extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern R *Shop_GetRecipeGroupData(u32 a);
 extern u32 SaveData_GetFlag(u32 a);
 extern Q *ItemRecipe_GetData(u32 a);
-extern u32 func_020f2058(u32 a);
+extern u32 ItemMenu_GetItemListingFlag(u32 a);
 extern void *Mem_AllocSigned(u32 a, u32 b);
 extern void MATH_QSort(void *base, u32 n, u32 size, void *cmp, void *buf);
 extern void Mem_FreeThunk(void *p);
@@ -137,7 +137,7 @@ b2:
     }
     ent->k[j] = 2;
 t2:
-    if (func_020f2058(arr[j]) != 0) {
+    if (ItemMenu_GetItemListingFlag(arr[j]) != 0) {
         ent->k[j] = 3;
     }
 n2:

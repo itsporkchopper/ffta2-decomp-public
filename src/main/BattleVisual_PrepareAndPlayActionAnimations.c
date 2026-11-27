@@ -61,7 +61,7 @@ extern void UnitActor_SetVisible(u8 *h, u32 z);
 extern void UnitActor_SetAnimationPaused(u8 *h, u32 z);
 extern void BattleVisual_PlayFlaggedUnitEffects(S *s, Vt *v);
 extern void BattleVisual_PlayAnimationAndUnitEffect(u32 a, u32 b, u32 c, Vt *v);
-extern s32 func_0207c5c4(S *s);
+extern s32 BattleVisual_UsesReactionAbilityPresentation(S *s);
 extern s32 func_02048c08(u32 a, u32 b);
 extern s32 func_02048c64(u32 a, u32 b);
 extern Q *func_0207b998(S *s);
@@ -80,7 +80,7 @@ extern void BattleScript_DispatchNative(void);
 extern u16 Map_ClassifyTileHeightDifference(u32 a, u32 b, u32 c, u32 d);
 extern u32 UnitActor_PrepareWeaponAnimationLayers(void *g, u8 *h, u32 a, u16 b, u16 c, u8 d, s32 e, Vt *v);
 extern void ResourceHeap_EnsureAllocatedRegion(void);
-extern s32 func_0207c448(S *s);
+extern s32 BattleVisual_UsesActionAnimationEffects(S *s);
 extern void BattleVisual_RequestActionItemEffectResources(S *s, void *l);
 extern s32 BattleVisual_AreEffectHandlesReadyOrAbsent(void *l);
 extern void BattleVisual_CreateItemEffectInstances(S *s, void *l);
@@ -131,7 +131,7 @@ u32 BattleVisual_PrepareAndPlayActionAnimations(G *a0, S *s, O *o)
     }
     BattleVisual_PlayFlaggedUnitEffects(s, a0->vt);
     if (s->h2c & 4) BattleVisual_PlayAnimationAndUnitEffect(s->f38, 3, s->b34, a0->vt);
-    if (func_0207c5c4(s) != 0) goto end;
+    if (BattleVisual_UsesReactionAbilityPresentation(s) != 0) goto end;
     if (func_02048c08(s->h2e, id) != 0) {
         Q *q = func_0207b998(s);
         if (q == 0) {
@@ -181,7 +181,7 @@ afterstr:
         if (r->f16) {
             ResourceHeap_EnsureAllocatedRegion();
             if (r->h4 == 0xffff || r->h4 == 0xfffd) {
-                if (func_0207c448(s) != 0) BattleVisual_RequestActionItemEffectResources(s, o->fc);
+                if (BattleVisual_UsesActionAnimationEffects(s) != 0) BattleVisual_RequestActionItemEffectResources(s, o->fc);
             }
             do { a0->vt->wait(1); } while (BattleVisual_AreEffectHandlesReadyOrAbsent(o->fc) == 0);
         }
@@ -236,10 +236,10 @@ cA: if (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, s->f3
         }
     }
     if (s->b35 != 7 && s->b35 != 8 && r->h14 != 0) {
-        if (func_0207c448(s) != 0) o->f8 = BattleScript_LoadProgramAndCreateVm(a0->vt, r->h14);
+        if (BattleVisual_UsesActionAnimationEffects(s) != 0) o->f8 = BattleScript_LoadProgramAndCreateVm(a0->vt, r->h14);
     }
     o->f0 = 0;
-    if (r->h0 != 0 && func_0207c448(s) != 0) {
+    if (r->h0 != 0 && BattleVisual_UsesActionAnimationEffects(s) != 0) {
         Obj *ob = o->f8;
         u32 r5 = r->b2;
         if (ob != 0) {

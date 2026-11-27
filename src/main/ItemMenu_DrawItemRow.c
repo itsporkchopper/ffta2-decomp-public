@@ -51,7 +51,7 @@ extern u32 UiList_GetVisibleRowCount(W *w);
 extern void *ItemIcon_CopyTextureAndGetPaletteIndex(s32 a, u32 id);
 extern void UiImage_SetPaletteIndex(void *o, void *p);
 extern E *ItemData_GetRecord(u32 id);
-extern s32 func_0210a4d8(u32 id);
+extern s32 ItemMenu_GetEquipmentRowIndicatorFlag(u32 id);
 
 typedef struct { u8 itemFlags[256]; } Row;
 static inline s32 inr(u32 id) { if (id != 0 && id < 0x19c) return 1; return 0; }
@@ -132,7 +132,7 @@ s32 ItemMenu_DrawItemRow(O *listPanel, s32 x, s32 y, u32 itemIndex)
     } else {
         UiElement_SetVisibleWithChildren(listPanel->f1e0, 0);
     }
-    if (data_02132410.listState->mode != 1 && func_0210a4d8(itemId) != 0) {
+    if (data_02132410.listState->mode != 1 && ItemMenu_GetEquipmentRowIndicatorFlag(itemId) != 0) {
         listPanel->f1fc->f8.b22 = 1;
     } else {
         listPanel->f1fc->f8.b22 = 0;

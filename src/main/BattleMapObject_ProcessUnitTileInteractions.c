@@ -14,7 +14,7 @@ extern u8 *Battle_GetContext(void);
 extern void BattleCalc_AcquireRuntime(void *);
 extern s32 BattleCalc_IsRuntimeReady(void *);
 extern u32 func_020634ec(u32);
-extern u32 func_02062464(u32);
+extern u32 Unit_GetDisplacementAnimationId(u32);
 extern u32 BattleMapObject_GetTileData(u32);
 extern u32 BattleCalc_CallFunction(void *, s32, u32, const void *, ...);
 extern void MI_CpuCopy8(void *, void *, u32);
@@ -132,7 +132,7 @@ qb:
     }
     f38 = f38 | func_020634ec(h);
     w[cnt].b14 = f38;
-    w[cnt].s10 = func_02062464(h);
+    w[cnt].s10 = Unit_GetDisplacementAnimationId(h);
     x = BattleCalc_CallFunction(SYS, 4, 0x4001, &gBattleMapObjectTileInteractionQueryArgumentFormat, h, BattleMapObject_GetTileData(q), 0);
     y = BattleCalc_CallFunction(SYS, 0, 0x4001, &gBattleMapObjectTileInteractionProgramZeroArgumentFormat, h, BattleMapObject_GetTileData(q), x, 0);
     MI_CpuCopy8(Battle_GetContext() + 0x4c0 + 0xc000, w[cnt].f18, 0xc);

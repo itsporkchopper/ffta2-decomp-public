@@ -22,7 +22,7 @@ typedef struct { u16 h[8]; } Tab;
 extern const u8 gUiWindowUnitGrowthResultTransitionPreset[];
 extern P *UiElements_BuildFromLayout(void *a, u32 b, s32 c, void *d);
 extern E *UiElement_FindById(void *p, u32 id);
-extern void func_020fd948(O *o);
+extern void UiWindow_ApplyAndDisplayUnitGrowthResults(O *o);
 extern void UiObj_UpdatePulsingImageOpacity(O *o);
 extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
 extern void UiObj_ConfigureTransitions(void *o, void *t);
@@ -54,7 +54,7 @@ s32 UiWindow_HandleUnitGrowthResultMessage(O *o, M *m)
         else p = UiElements_BuildFromLayout((u8 *)o + 0x24, id, 4, o);
         e = UiElement_FindById((u8 *)o + 0x24, 0x3e);
         e->f8 |= 0x40000000;
-        func_020fd948(o);
+        UiWindow_ApplyAndDisplayUnitGrowthResults(o);
         o->b7c = 3;
         UiObj_SetRect(o, p->h4, p->h6, p->h8, p->ha);
         tab = *(Tab *)gUiWindowUnitGrowthResultTransitionPreset;

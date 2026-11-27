@@ -8,11 +8,11 @@ typedef struct { u8 p0[0xc]; u32 f0c; u32 f10; u32 f14; u8 b18; u8 b19; u8 p1[2]
 
 extern s32 func_0204570c(u32);
 extern s32 func_02045748(u32);
-extern s32 func_020458a8(u32);
+extern s32 Ability_HasEffectOperation9F(u32);
 extern s32 Ability_UsesMapObjectPlacementTargeting(u32);
-extern s32 func_02045764(u32);
+extern s32 Ability_HasEffectOperation2COr3DOr0C(u32);
 extern s32 func_02047104(u32);
-extern s32 func_020470d0(u32);
+extern s32 Ability_HasOperation0FWithTargetModeNineteen(u32);
 extern s32 Battle_BuildAbilityTileList(s32, s32, s32, u32, s32, s32, s32, s32, s32);
 extern s32 func_0204588c(u32);
 extern s32 func_02046e6c(u32);
@@ -33,11 +33,11 @@ s32 Battle_BuildAiAbilityEvaluationRecords(E *out, s32 max, void *x, u16 t, T *t
 body:
     if (func_0204570c(tab[i].id) != 0) fl |= 1;
     if (func_02045748(tab[i].id) != 0) fl |= 2;
-    if (func_020458a8(tab[i].id) != 0) fl |= 4;
+    if (Ability_HasEffectOperation9F(tab[i].id) != 0) fl |= 4;
     if (Ability_UsesMapObjectPlacementTargeting(tab[i].id) != 0) fl |= 0x20;
-    if (func_02045764(tab[i].id) != 0) fl |= 0x100;
+    if (Ability_HasEffectOperation2COr3DOr0C(tab[i].id) != 0) fl |= 0x100;
     if (func_02047104(tab[i].id) != 0) {
-        if (func_020470d0(tab[i].id) != 0) {
+        if (Ability_HasOperation0FWithTargetModeNineteen(tab[i].id) != 0) {
             if (Battle_BuildAbilityTileList(0, 0, 0, tab[i].id, 0, 0, 0, 0, 0) <= 0) goto next;
         }
         fl |= 0x10;
@@ -55,7 +55,7 @@ body:
     if (v > 0xff) v = 0xff;
     if (v < 0) v = 0;
     *((u8 *)out + o + 0x18) = v;
-    if (func_02045764(tab[i].id) != 0) *((u8 *)out + o + 0x19) = 1;
+    if (Ability_HasEffectOperation2COr3DOr0C(tab[i].id) != 0) *((u8 *)out + o + 0x19) = 1;
     n++;
 next:
     i++;

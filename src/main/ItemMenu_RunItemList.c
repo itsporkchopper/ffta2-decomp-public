@@ -142,7 +142,7 @@ extern void ItemMenu_SetItemListingFlag(u32, s32);
 extern void UiWindow_AdjustDefaultAnimatedNumber(s32);
 extern s32 UiWindow_IsDefaultNumberAnimationComplete(void);
 extern void Inventory_AdjustQuantity(u32, s32);
-extern void func_0210a534(u32, s32);
+extern void ItemMenu_SetEquipmentRowIndicatorFlag(u32, s32);
 extern s32 func_020bd270(void);
 extern void ItemMenu_SetQuantity(u8);
 extern void Sound_PlayMenuExtEffect(s32);
@@ -630,7 +630,7 @@ L_9524:
             WAITC(r4, UiWindow_IsDefaultNumberAnimationComplete() == 0)
             Inventory_AdjustQuantity(*data_02132410.listState->selectedItem, (s8)quantityDelta);
             ItemMenu_SetItemCategory(listPanel, (u8)data_02132410.listState->categoryIndex, 0);
-            if (r5 != 0) func_0210a534(r10, 0);
+            if (r5 != 0) ItemMenu_SetEquipmentRowIndicatorFlag(r10, 0);
             goto L_a148;
         }
         if (r5 & 2) {

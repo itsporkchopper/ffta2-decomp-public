@@ -69,7 +69,7 @@ extern void Obj_ShowMessageAndWaitForClose(TitleSceneCallbackAccess *a, u32 b, u
 extern s32 Obj_RunMessagePromptAndCompareChoice(TitleSceneCallbackAccess *a, u32 b, u32 c, u32 d, u32 e, u32 f);
 extern s32 Title_CheckLinkedSavePayloads(TitleSceneCallbackAccess *a, u16 *b);
 extern void SaveMenu_ReleaseWorkBufferAndBackupLock(u16 *);
-extern void func_02112c40(TitleSceneCallbackAccess *a, u32 b);
+extern void System_ShowAgbCartridgeCompatibilityMessageOnce(TitleSceneCallbackAccess *a, u32 b);
 extern void Title_Shutdown(TitleSceneCallbackAccess *a);
 extern void Title_AdvanceTimeoutCounter(void);
 
@@ -510,7 +510,7 @@ fin:
     } while (done == 0);
     Task_SetPreCallback(scene, 0);
     if (sel == 0) {
-        func_02112c40(scene, 0x1e);
+        System_ShowAgbCartridgeCompatibilityMessageOnce(scene, 0x1e);
     }
     Title_Shutdown(scene);
     return sel;

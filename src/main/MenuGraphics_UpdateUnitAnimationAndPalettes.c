@@ -16,9 +16,9 @@ extern s32 Unit_TestFlagSafe(void *o, u32 b);
 extern void MenuGraphics_QueueUnitResourceTransfers(void *p);
 extern void TransferQueue_Push(s32 a, u32 b, void *c, u32 d);
 extern u32 MenuGraphics_BeginUnitResourceRead(void *k, void *a, void *b, u32 c);
-extern s32 func_020a5778(void *h, u32 a, u32 b, u32 c);
+extern s32 MenuGraphics_PollUnitResourceRead(void *h, u32 a, u32 b, u32 c);
 extern void MenuGraphics_CopyUnitImageFromReadBuffer(void *a, void *b, u32 c, u32 d);
-extern s32 func_0206da0c(void *k, u8 *out);
+extern s32 UnitActor_GetPaletteEffectModeAndPreviewIntensityByUnit(void *k, u8 *out);
 extern void MI_CpuCopy8(void *d, void *s, u32 n);
 extern void Palette_Desaturate(void *a, void *b, u32 c, u32 d);
 extern void Palette_TintByGrayLevelToRgb31G10B0(void *a, void *b, u32 c, u32 d);
@@ -50,7 +50,7 @@ void MenuGraphics_UpdateUnitAnimationAndPalettes(void)
             cur->f0 = 2;
             break;
         case 2:
-            if (func_020a5778(&cur->f508, 0, 0, cur->f510) != 0) {
+            if (MenuGraphics_PollUnitResourceRead(&cur->f508, 0, 0, cur->f510) != 0) {
                 MenuGraphics_CopyUnitImageFromReadBuffer(cur->f8, &cur->f510, 1, 0);
                 MenuGraphics_CopyUnitImageFromReadBuffer(cur->f8 + 0x280, &cur->f510, 2, 1);
                 cur->f0 = 3;
@@ -109,7 +109,7 @@ b1:
         if (b->key == 0) goto nx;
         e = MenuGraphics_FindUnitTransferSlot(b->key);
         if (e == 0 || e->fc == 0) goto nx;
-        nv = func_0206da0c(b->key, &sp0) & 0xff;
+        nv = UnitActor_GetPaletteEffectModeAndPreviewIntensityByUnit(b->key, &sp0) & 0xff;
         if (nv != b->f2f0) {
             b->f2f1 = sp0;
             if (sp0 == 0 || nv == 0) {

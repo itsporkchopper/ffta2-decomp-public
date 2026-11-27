@@ -6,7 +6,7 @@ typedef struct { u8 type, flag, th; } E;
 extern const E data_0211b1e8[];
 extern R *func_020f21b8(u32 id);
 extern T *func_020cb288(u32 id);
-extern BOOL func_020f3234(u32 id);
+extern BOOL MenuWidget_EntryMatchesSavedByteChoices(u32 id);
 extern s32 SaveData_GetFlag(u16 id);
 u32 func_020f32c0(u32 id)
 {
@@ -18,7 +18,7 @@ u32 func_020f32c0(u32 id)
     t = func_020cb288(id);
     if (t->type != 1 && t->type != 2) return 8;
     if (r->st != 1 && r->st != 2) goto r8;
-    if (func_020f3234(id) != 0) goto ok;
+    if (MenuWidget_EntryMatchesSavedByteChoices(id) != 0) goto ok;
     return 8;
 r8:
     return 8;

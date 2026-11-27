@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { u16 f0; u16 f2; u16 f4; u8 f6; u8 f7; u32 f8; u8 fc; u8 fd; u8 fe[2]; u32 f10; u32 f14; u32 f18; u16 f1c; u8 pad[0x28 - 0x1e]; } S;
-extern struct { u32 pad[3]; u32 fc; } data_0211d2ac;
+extern struct { u32 pad[3]; u32 fc; } gMenuGraphicsLowerSubDisplayTextObjectId;
 extern s32 data_02130174[];
 extern struct { u8 pad[0x76d]; u8 f76d; } data_02130510;
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
@@ -41,5 +41,5 @@ void MenuGraphics_CreateSubDisplayMessageText(u32 a, u32 b)
         s.f10 = 1;
     }
     s.f18 = a;
-    data_0211d2ac.fc = Obj_CreateTileText(&s);
+    gMenuGraphicsLowerSubDisplayTextObjectId.fc = Obj_CreateTileText(&s);
 }

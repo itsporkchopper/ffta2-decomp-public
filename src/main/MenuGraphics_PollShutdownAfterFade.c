@@ -20,7 +20,7 @@ extern void MenuGraphics_ClearUnitStripTextObjects(void);
 typedef struct { u32 pad0; s32 f4; u32 pad[3]; s32 f14; u32 pad2[4]; s32 f28; } GA;
 extern GA data_02130174;
 typedef struct { u32 pad[18]; s32 f48; } GC;
-extern GC data_0211d2ac;
+extern GC gMenuGraphicsLowerSubDisplayTextObjectId;
 extern char gMenuGraphicsUpperLabelTextObjectId[];
 extern char gMenuGraphicsMessageLineTextObjectId[];
 typedef struct { u8 pad[0x1b0]; u32 f1b0; } GB;
@@ -36,11 +36,11 @@ s32 MenuGraphics_PollShutdownAfterFade(void)
             }
         }
     }
-    if (data_0211d2ac.f48 != 0) {
+    if (gMenuGraphicsLowerSubDisplayTextObjectId.f48 != 0) {
         if (Graphics_GetScreenBlendBrightness(2) <= 0) {
             Graphics_FadeToBlack(2, 0x1e);
         }
-        data_0211d2ac.f48 = 0;
+        gMenuGraphicsLowerSubDisplayTextObjectId.f48 = 0;
     }
     if (Graphics_IsScreenFadeComplete(2) == 0) return 0;
     MenuGraphics_DestroyUpperSubDisplayTextIfValid(gMenuGraphicsUpperLabelTextObjectId);
@@ -67,7 +67,7 @@ s32 MenuGraphics_PollShutdownAfterFade(void)
     z = 0;
     pa = &data_02130174;
     pb = &data_02130510;
-    pc = &data_0211d2ac;
+    pc = &gMenuGraphicsLowerSubDisplayTextObjectId;
     one = 1;
     pa->f14 = z;
     pb->f1b0 = z;

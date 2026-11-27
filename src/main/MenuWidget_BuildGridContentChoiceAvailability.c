@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u8 data_0211b724[];
+extern u8 gMenuWidgetGridContentChoiceTypeCodesStorage[];
 
 extern s32 MenuWidget_HasEntryMatchingFilter(s32);
 extern s32 func_ov007_02141c90(void);
@@ -43,7 +43,7 @@ body:
     n = l->n;
     out = e[n];
     out[0] = 0;
-    t = data_0211b724[i];
+    t = gMenuWidgetGridContentChoiceTypeCodesStorage[i];
     switch (t) {
     case 0:
         if (MenuWidget_HasEntryMatchingFilter(0x2100) != 0) {

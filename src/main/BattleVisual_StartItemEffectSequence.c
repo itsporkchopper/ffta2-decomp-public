@@ -14,7 +14,7 @@ extern ItemEffectSoundAccess *BattleVisual_FindItemEffectResourceEntry(u32 a, u8
 extern void EfxElement_SetSceneOffsetScale(u32 v);
 extern s32 func_02048b6c(u32 v);
 extern void EfxPool_StartMappedSequenceWithInitialData(void *a, s32 b, u32 c, void *d, u32 e, u32 f);
-extern s32 func_0207d4b4(u32 v);
+extern s32 BattleVisual_ShouldOverrideItemEffectSound(u32 v);
 extern void Sound_PlayBattleEffect(u32 v);
 extern s32 func_02048b24(u32 v);
 extern s32 func_02048b50(u32 v);
@@ -37,7 +37,7 @@ void BattleVisual_StartItemEffectSequence(ItemEffectStateAccess *visualState, u3
     else EfxElement_SetSceneOffsetScale(0x1000);
     EfxPool_StartMappedSequenceWithInitialData(itemEffectEntry->effectHandle, func_02048b6c(visualState->itemId) != 0 ? 6 : 4, referenceUnitSlot, &unitSlot, 1, 0);
     if (visualState->actionContext->f12_3 != 0) return;
-    if (func_0207d4b4(visualState->itemId) == 0) {
+    if (BattleVisual_ShouldOverrideItemEffectSound(visualState->itemId) == 0) {
         Sound_PlayBattleEffect(itemEffectEntry->soundId);
         return;
     }

@@ -45,7 +45,7 @@ extern void UiWindow_SetAbilityTextRequest(s32 unused, s32 n, s32 flag);
 extern void Mem_Free(void *a);
 extern void Battle_CancelTileSearchRequest(void);
 extern u8 *func_020bca7c();
-extern u32 func_02066ab0(void);
+extern u32 Battle_SelectHighestPriorityCommandLoopUnit(void);
 extern void Battle_ClearUnitAdjacencyTileFlags(void);
 extern void UnitActor_RequestStatusIconFadeOut(void);
 extern s32 UnitActor_IsStatusIconFadeComplete(void);
@@ -59,7 +59,7 @@ extern void UnitActorManager_AdjustUnitOrderReadinessCost(u8 *p, s32 a);
 extern u32 Unit_GetNthWeapon(u32 a, u32 b);
 extern s32 func_02045c74(s32 a, s32 b, s32 c);
 extern s32 func_02045c24(s32 a, s32 b, s32 c);
-extern u32 func_020ec228(void *o, u32 id);
+extern u32 BattleScript_CallCommandLoopHook(void *o, u32 id);
 extern void Unit_SetFlag(u32 a, u32 b, u32 c);
 extern void Battle_ResolveActionSequence(u32, void *, void *, s32, s32, s32, s32, s32);
 extern void UnitActor_GetRenderPositionByUnit(u32 a, s16 *b);
@@ -461,7 +461,7 @@ cp2c:
         }
         if (chk(A)) {
             Hh *h;
-            A = func_02066ab0();
+            A = Battle_SelectHighestPriorityCommandLoopUnit();
             h = (Hh *)UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, A);
             v1c = (u8)(*(s16 *)((u8 *)h + 0x30) / 32);
             v18 = (u8)(*(s16 *)((u8 *)h + 0x34) / 32);
@@ -470,7 +470,7 @@ cp2c:
             en[0].fl.f3 = (u8)r5;
         }
         if (r5 != 0 && r5 < 0xc) {
-            if (func_020ec228(Battle_GetContext() + 0x94 + 0xc400, A) != 0) F(u32, 0xc930) |= 8;
+            if (BattleScript_CallCommandLoopHook(Battle_GetContext() + 0x94 + 0xc400, A) != 0) F(u32, 0xc930) |= 8;
         }
         if (r5 != 0) en[0].fl.a13 = 1;
         if (w[0].b8 != 0) F(u32, 0xc4ec) = w[0].fc;

@@ -19,7 +19,7 @@ extern T510 data_02130510;
    base + offset, with function-scope statics), and they must be defined after
    MenuGraphics_UploadSubObjPaletteWithConditionalRelease to land at the ROM's offsets. This file owns .bss
    0x02130174-0x021301bc and .data 0x0211d2ac-0x0211d2e8; other functions of
-   the unit reach them through data_02130174 and data_0211d2ac. */
+   the unit reach them through data_02130174 and gMenuGraphicsLowerSubDisplayTextObjectId. */
 extern void MenuGraphics_ReleaseSubObjPalette(void *, s32);
 extern void DC_FlushRange(u32, u32);
 extern void GXS_LoadOBJPltt(u32, u32, u32);
@@ -55,11 +55,11 @@ static s32 b24 = 0;
 static s32 b28 = 0;
 static u32 v2c = 0;         /* +0x2c */
 /* .data block of the TU: 0x0211d2ac */
-s32 data_0211d2ac = -1;     /* +0x00 */
+s32 gMenuGraphicsLowerSubDisplayTextObjectId = -1;     /* +0x00 */
 static s32 d04 = 1;
 s32 gMenuGraphicsUpperLabelTextObjectId = -1;     /* +0x08 */
 s32 gMenuGraphicsMessageLineTextObjectId = -1;     /* +0x0c */
-s16 data_0211d2bc = -16;    /* +0x10 */
+s16 gMenuGraphicsUnitStripFirstSlotX = -16;    /* +0x10 */
 s16 data_0211d2be[15] = { 17, 47, 77, 128, 179, 209, 239, 269, 299, 299, 299, 299, 299, 299, 299 };
 static s32 d30 = 1;         /* +0x30 (MenuGraphics_PrepareSubDisplayForMenu only) */
 static s32 d34 = 1;         /* +0x34 (MenuGraphics_PollSharedResourceFadeIn only) */
@@ -116,7 +116,7 @@ void MenuGraphics_UpdateSubDisplayTransitionState(void)
     static s32 v3c = 0;
     static void *v40 = 0;
     static void *v44 = 0;
-    static s32 d38 = 1;     /* data_0211d2ac + 0x38: used by this function only */
+    static s32 d38 = 1;     /* gMenuGraphicsLowerSubDisplayTextObjectId + 0x38: used by this function only */
 
     if (data_02130510.b6 == 1 && data_02130510.b8 == 0 && state != 9) return;
     if (state == 10) return;
@@ -227,9 +227,9 @@ void MenuGraphics_UpdateSubDisplayTransitionState(void)
                 MenuGraphics_DestroySubDisplayMessageTextIfValid((u32 *)&gMenuGraphicsMessageLineTextObjectId);
                 MenuGraphics_CreateSubDisplayMessageText(1, 0);
             }
-            if (data_0211d2ac != -1) {
-                r4 = Obj_GetTileTextMessageId(data_0211d2ac);
-                MenuGraphics_DestroyLowerSubDisplayTextIfValid(&data_0211d2ac);
+            if (gMenuGraphicsLowerSubDisplayTextObjectId != -1) {
+                r4 = Obj_GetTileTextMessageId(gMenuGraphicsLowerSubDisplayTextObjectId);
+                MenuGraphics_DestroyLowerSubDisplayTextIfValid(&gMenuGraphicsLowerSubDisplayTextObjectId);
                 MenuGraphics_CreateLowerSubDisplayText(1, r4);
             }
             if (v38 != 0) {

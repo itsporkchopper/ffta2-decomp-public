@@ -1,7 +1,7 @@
 #include "types.h"
 extern s32 Battle_CheckReactionAbilityFromUnitFlags(s32 a, s32 b, u8 c, u8 d, s8 e, s8 f, u16 g, u16 *h);
 extern u32 BattleResult_GetOutcomeFlags(void *arr, s32 n);
-extern s32 func_02048da8(u32 a);
+extern s32 Ability_UsesCurrentUnitFlagsForReactionCheck(u32 a);
 extern s32 func_02048d08(u32 a);
 extern s32 func_02048d88(u32 a);
 extern u32 Unit_GetProperty(s32 a, s32 b);
@@ -39,7 +39,7 @@ s32 Battle_CheckPreviewReactionAbility(E *arr, s32 n, s32 p2, s32 p3, u8 a, u8 b
     x3 = a3;
     r = Battle_CheckReactionAbilityFromUnitFlags(x2, x3, a, b, c, d, e, p);
     fl = BattleResult_GetOutcomeFlags(arr, n);
-    if (func_02048da8(*p) == 0) {
+    if (Ability_UsesCurrentUnitFlagsForReactionCheck(*p) == 0) {
         MI_CpuCopy8(Unit_GetProperty(a3, 0x27), buf, 12);
         i = 0;
         goto c1;

@@ -9,7 +9,7 @@ extern u32 Unit_GetBattleSlotProperty(u32 a, u32 b);
 extern void Map_ProjectTileSurfacePositionUnadjustedDepth(s16 *a, s16 *b, s16 *c, u32 d, u32 e);
 extern void Battle_StartFourPointCameraMove(s32 a, s32 b, u32 c);
 extern s32 Battle_GetCameraMoveState(void);
-extern void func_02049578(u32 a, O *o);
+extern void BattleVisual_RunUnitCommonEffectAnimationSequence(u32 a, O *o);
 extern u8 *Battle_GetContext(void);
 extern void UnitActor_QueueStateAnimationByUnit(u8 *p, u32 a, u32 b);
 extern s32 UnitActor_IsQueueEmptyByUnit(u8 *p, u32 a);
@@ -70,7 +70,7 @@ body:
         goto c8;
     l8: o->f(i);
     c8: if (Battle_GetCameraMoveState() != 0) goto l8;
-        func_02049578(n->f10, o);
+        BattleVisual_RunUnitCommonEffectAnimationSequence(n->f10, o);
         Text_SetPrimaryArgument(*(u16 *)((u8 *)n + 0x14));
         Obj_RunDismissibleMessagePrompt(0x90e6, 5, o);
         UnitActor_QueueStateAnimationByUnit(Battle_GetContext() + 0x9db8, n->f10, 0);

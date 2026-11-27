@@ -1,6 +1,6 @@
 #include "types.h"
-extern s32 func_020f4518();
+extern s32 MenuWidget_ClearEntryGroupMappingsAndResetCountdown();
 s32 MenuWidget_ClearEntryGroupMappingsAndResetCountdownThunk()
 {
-    return func_020f4518();
+    return MenuWidget_ClearEntryGroupMappingsAndResetCountdown();
 }

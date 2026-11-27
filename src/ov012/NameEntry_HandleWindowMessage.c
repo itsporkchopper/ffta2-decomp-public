@@ -43,7 +43,7 @@ extern u8 gNameEntryResourceLoadDescriptors[];
 extern u8 gNameEntryResourceLookupName[];
 
 extern void *ResourceLoad_Start(void *, u32, void *);
-extern void func_020847bc(void);
+extern void Text_SelectFontPaletteOneWithWindowOverride(void);
 extern void UiObj_SetRect(void *, s32, s32, u32, u32);
 extern void UiObj_ShowTree(void);
 extern void *ResourceLoad_GetFilePayloadByKey(void *, void *);
@@ -69,8 +69,8 @@ extern void NameEntry_DispatchInputCommand(O *, u32);
 extern s32 NameEntry_NavigateInputFocus(O *, u32, u32, u32, u32);
 extern void UiObj_Destroy(void *);
 extern void ResourceLoad_RequestDestroy(void *);
-extern void func_020847dc(void);
-extern void func_020847fc(void);
+extern void Text_SelectFontPaletteTwoAndClearWindowOverride(void);
+extern void Text_SelectFontPaletteZeroAndClearWindowOverride(void);
 extern s32 Stub_ReturnZero(O *, u32);
 
 #pragma opt_strength_reduction off
@@ -101,7 +101,7 @@ s32 NameEntry_HandleWindowMessage(O *o, u32 *m)
         o->f8c = 0;
         o->f90 = 5;
         o->f200 = ResourceLoad_Start(gNameEntryResourceLoadDescriptors, 8, o);
-        func_020847bc();
+        Text_SelectFontPaletteOneWithWindowOverride();
         UiObj_SetRect(o, 0, 0, 0x100, 0xc0);
         break;
     case 7:
@@ -254,8 +254,8 @@ s32 NameEntry_HandleWindowMessage(O *o, u32 *m)
         }
         break;
     case 2:
-        if (o->f85 == 0) func_020847dc();
-        else func_020847fc();
+        if (o->f85 == 0) Text_SelectFontPaletteTwoAndClearWindowOverride();
+        else Text_SelectFontPaletteZeroAndClearWindowOverride();
         gNameEntryWindow = 0;
         break;
     default:

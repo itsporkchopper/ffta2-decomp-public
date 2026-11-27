@@ -5,8 +5,8 @@ extern u32 UnitActor_ResolveAnimationResource(ActorCacheAccess *o, u32 x, BOOL f
 extern AnimationCacheNodeAccess *List_FindByKey(AnimationCacheNodeAccess *l, u32 k);
 extern AnimationCacheNodeAccess *List_Remove(AnimationCacheNodeAccess *l, AnimationCacheNodeAccess *n);
 extern AnimationCacheNodeAccess *List_Prepend(AnimationCacheNodeAccess *l, AnimationCacheNodeAccess *n);
-extern void func_0205d178(void *a, ActorCacheAccess *o);
-extern void func_0205d0d4(void *a, ActorCacheAccess *o);
+extern void UnitActor_TryReleaseAnimationCacheForNonzeroMode(void *a, ActorCacheAccess *o);
+extern void UnitActor_TryReleaseAnimationCacheForModeZero(void *a, ActorCacheAccess *o);
 
 s32 UnitActor_PruneAnimationCaches(void *manager, ActorCacheAccess *actor, u32 animationId)
 {
@@ -17,13 +17,13 @@ s32 UnitActor_PruneAnimationCaches(void *manager, ActorCacheAccess *actor, u32 a
     entry = List_FindByKey(actor->f7c, animationId);
     if (entry != 0) {
         actor->f7c = List_Remove(actor->f7c, entry);
-        func_0205d178(manager, actor);
+        UnitActor_TryReleaseAnimationCacheForNonzeroMode(manager, actor);
         actor->f7c = List_Prepend(actor->f7c, entry);
     } else {
         entry = List_FindByKey(actor->f78, animationId | (resourceId << 16));
         if (entry != 0) {
             actor->f78 = List_Remove(actor->f78, entry);
-            func_0205d0d4(manager, actor);
+            UnitActor_TryReleaseAnimationCacheForModeZero(manager, actor);
             actor->f78 = List_Prepend(actor->f78, entry);
         }
     }

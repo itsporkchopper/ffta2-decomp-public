@@ -45,8 +45,8 @@ extern P *func_0207b9a0(P *p, P *q);
 extern void MATH_QSort(void *a, u32 b, u32 c, void *cb, u32 d);
 extern void Battle_MoveDisplacementMarksToFinalUnitResults(P *p);
 extern void Battle_ResolveQueuedFollowupActions(O *a, G *g, u8 p6, u8 p7, s32 p8, void *buf);
-extern void func_0207aac0(G *g, O *a, void *buf);
-extern void func_0207ad14(O *a, G *g, void *buf);
+extern void Battle_ResolveQueuedStateChangeResultsAndDrops(G *g, O *a, void *buf);
+extern void Battle_ResolveQueuedUnitSelfEffects(O *a, G *g, void *buf);
 extern void BattleVisual_LearnAbilitiesAndAppendNotifications(O *a);
 extern void Mem_Free(void *p);
 extern s32 Battle_CompareResultStepsByPreferredItem(void *a, void *b);
@@ -149,8 +149,8 @@ c6:
     Battle_ResolveQueuedFollowupActions(a, g, p6, p7, p8, buf);
     ((u32 *)g)[0xc930 / 4] &= ~0x40000000;
     if (p8 == 0) {
-        func_0207aac0(g, a, buf);
-        func_0207ad14(a, g, buf);
+        Battle_ResolveQueuedStateChangeResultsAndDrops(g, a, buf);
+        Battle_ResolveQueuedUnitSelfEffects(a, g, buf);
     }
     BattleVisual_LearnAbilitiesAndAppendNotifications(a);
     Mem_Free(buf);

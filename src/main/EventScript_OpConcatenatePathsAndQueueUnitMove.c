@@ -1,5 +1,5 @@
 #include "types.h"
-extern void func_0206d970(u32 a);
+extern void Battle_SetActorPaletteTintMode(u32 a);
 extern void EventPath_Concatenate(u8 a, u8 b, u8 c);
 extern s32 EventScript_QueueUnitMoveFromPath(u8 *a, u32 b, u8 c, s8 d, s32 e, s32 f, s32 g);
 #pragma opt_common_subs off
@@ -21,7 +21,7 @@ s32 EventScript_OpConcatenatePathsAndQueueUnitMove(u8 *self, u8 *p) {
     hi = h2;
     c = 0x10;
     if (lo == hi) c = lo;
-    func_0206d970(1);
+    Battle_SetActorPaletteTintMode(1);
     if (lo < hi) {
         EventPath_Concatenate(c, lo, (s8)(lo + 1));
         lo += 2;

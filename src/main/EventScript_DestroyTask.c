@@ -5,7 +5,7 @@ typedef struct { H *f0; } G;
 typedef struct { u8 pad[0x14]; u32 f14; s32 f : 1; } O2;
 extern G *gEventScriptManagerControl;
 extern void func_02093ea0(u8);
-extern void func_02093e70(u8);
+extern void EventScript_ClearTaskIndexRecord(u8);
 extern void Mem_Free();
 extern void Task_Kill();
 void EventScript_DestroyTask(H *h)
@@ -14,7 +14,7 @@ void EventScript_DestroyTask(H *h)
     if (h == (H *)-1) return;
     o = (O2 *)h->o;
     func_02093ea0(((u8 *)o)[0xf]);
-    func_02093e70(((u8 *)o)[0xf]);
+    EventScript_ClearTaskIndexRecord(((u8 *)o)[0xf]);
     if (o->f != 0) {
         Mem_Free(o->f14);
         o->f = 0;

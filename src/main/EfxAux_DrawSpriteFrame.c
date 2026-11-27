@@ -43,7 +43,7 @@ typedef struct {
     u32 f50;
 } S;
 
-extern u8 data_0211be7c[];
+extern u8 gEfxScenePlaybackGateAndAuxAlphaStorage[];
 extern u8 *Efx_GetSpriteFrameByIndex(u32, u32);
 extern u32 Graphics_AdvancePolygonId(void);
 extern void Color_MultiplyRgbaBytes(void *, void *, void *);
@@ -97,9 +97,9 @@ c1:
     m[3].a = *(u32 *)(p + 0x58) << info.x;
     m[3].b = *(u32 *)(p + 0x5c) << info.y;
     if (flag != 0) {
-        big.f4 = (col.a * data_0211be7c[4]) >> 4;
+        big.f4 = (col.a * gEfxScenePlaybackGateAndAuxAlphaStorage[4]) >> 4;
     } else {
-        big.f4 = (col.a * data_0211be7c[5]) >> 4;
+        big.f4 = (col.a * gEfxScenePlaybackGateAndAuxAlphaStorage[5]) >> 4;
     }
     Graphics_QueueTexturedFourVertexPrimitive(&big, s->f38, v, col.r | (col.g << 5) | (col.b << 10), m, r5, s->f44, s->f4c, s->f50, 0, 0, 1);
 }

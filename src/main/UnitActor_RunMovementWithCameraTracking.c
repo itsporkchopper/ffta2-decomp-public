@@ -45,7 +45,7 @@ extern void Map_ProjectWorldPositionVector(s16 *out, s16 *in);
 extern void Quaternion_InitializeLookAtInterpolation(s32 *p, V3 *a, V3 *b, s32 c, s32 d);
 extern void VEC_Subtract(s32 *a, s32 *b, s32 *c);
 extern s32 VEC_Mag(s32 *a);
-extern s32 func_02043fe4(s32 *p, s32 a);
+extern s32 Quaternion_StepLookAtMovementFx32(s32 *p, s32 a);
 extern void Map_SetViewPosition(s32 a, s32 b);
 
 void UnitActor_RunMovementWithCameraTracking(s32 a, O *b, u8 *c, s32 d, E *e)
@@ -105,7 +105,7 @@ void UnitActor_RunMovementWithCameraTracking(s32 a, O *b, u8 *c, s32 d, E *e)
             if (r7 == 0) w.p[11] = VEC_Mag(w.buf18) / 16;
             else w.p[11] = VEC_Mag(w.buf18) / 8;
             if (w.p[11] >= 0x4000) w.p[11] = 0x4000;
-            r6 = func_02043fe4(w.p, 0x2000);
+            r6 = Quaternion_StepLookAtMovementFx32(w.p, 0x2000);
             w.s8 = w.p[7] >> 12;
             w.s6 = w.p[8] >> 12;
             if ((w.p[7] & 0xfff) >= 0x800) w.s8++;

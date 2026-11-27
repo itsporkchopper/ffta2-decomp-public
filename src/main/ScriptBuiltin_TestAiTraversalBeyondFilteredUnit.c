@@ -2,7 +2,7 @@
 typedef struct { u8 pad[0x208]; s32 f208; } S;
 extern void **data_02131168;
 extern s32 UnitList_CollectUnits(s32, s32, s32 *, s32);
-extern s32 func_02062140(s32);
+extern s32 Unit_IsEligibleForCommandLoopSelection(s32);
 extern s32 Unit_GetBattleSlotProperty(s32, s32);
 extern s32 Unit_IsTileOutsidePositiveYDirection(void *, s32, s32);
 extern s32 Battle_FindTraversableTileBeyondUnit(void *, s32, u8 *, u8 *);
@@ -18,7 +18,7 @@ s32 ScriptBuiltin_TestAiTraversalBeyondFilteredUnit(S *s)
     goto cond;
     body:
     {
-        if (func_02062140(buf[i]) == 0) goto next;
+        if (Unit_IsEligibleForCommandLoopSelection(buf[i]) == 0) goto next;
         a = Unit_GetBattleSlotProperty(buf[i], 0x2e);
         b = Unit_GetBattleSlotProperty(buf[i], 0x2f);
         if (Unit_IsTileOutsidePositiveYDirection(*g, (u8)a, (u8)b) == 0) goto next;

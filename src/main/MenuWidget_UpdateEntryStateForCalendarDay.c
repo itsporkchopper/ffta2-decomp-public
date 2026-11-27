@@ -9,7 +9,7 @@ extern u32 SaveData_GetCalendarMonth(void);
 extern u32 SaveData_GetCalendarDayOfMonth(void);
 extern void MenuWidget_ApplyEntryDayCountdown(u32 id, u32 v);
 extern void MenuWidget_BuildEntryGroupSummaryFromRecords(u32 id, void *o);
-extern void func_020f45ac(u32 id);
+extern void MenuWidget_ApplyEntryGroupStateFourTransition(u32 id);
 extern void MenuWidget_ProcessExpiredEntryGroupCountdown(u32 id, u32 v);
 extern void func_020f3f64(u32 id);
 void MenuWidget_UpdateEntryStateForCalendarDay(u32 id)
@@ -45,7 +45,7 @@ void MenuWidget_UpdateEntryStateForCalendarDay(u32 id)
         MenuWidget_BuildEntryGroupSummaryFromRecords(id, buf);
         c = func_020cb288(buf[1]);
         if (c->b10 == 0) return;
-        func_020f45ac(id);
+        MenuWidget_ApplyEntryGroupStateFourTransition(id);
         return;
     case 7:
         MenuWidget_ProcessExpiredEntryGroupCountdown(id, 0);

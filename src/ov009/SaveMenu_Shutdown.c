@@ -29,7 +29,7 @@ extern void UiObj_RequestDestroy(void *a);
 extern s32 UiObj_TestRegistryAbsence(void *a);
 extern void UiTextPanel_ReleaseGroup(void);
 extern s32 SaveMenu_GetOperationStatus(void);
-extern void func_02112c40(void *a, s32 b);
+extern void System_ShowAgbCartridgeCompatibilityMessageOnce(void *a, s32 b);
 extern void Task_Kill(void *a);
 extern void Scene_ReleaseUiResources(void);
 extern void UiResource_FreeLoadedData(u32 a);
@@ -66,7 +66,7 @@ void SaveMenu_Shutdown(TaskContextAccess *taskContext)
     }
     UiTextPanel_ReleaseGroup();
     if (SaveMenu_GetOperationStatus() == 2) {
-        func_02112c40(taskContext, 1);
+        System_ShowAgbCartridgeCompatibilityMessageOnce(taskContext, 1);
     }
     one = 1;
     registryTarget = 0;

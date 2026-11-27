@@ -1,0 +1,11 @@
+#include "types.h"
+
+extern s32 gUiWindows;
+
+s32 UiWindow_IsEntryTitleSequenceAbsent(void)
+{
+    switch (gUiWindows) {
+    default: return 0;
+    case 0: return 1;
+    }
+}

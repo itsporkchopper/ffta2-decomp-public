@@ -13,7 +13,7 @@ extern s32 Unit_CalculateAbilityCost(u32 u, u32 id);
 extern u8 *Battle_GetContext(void);
 extern T *Battle_FindFreeActionCommand(u8 *g);
 extern void Battle_AppendActionCommand(u8 *g, T *t);
-extern s32 func_020470d0(u32 id);
+extern s32 Ability_HasOperation0FWithTargetModeNineteen(u32 id);
 extern s32 Battle_BuildAbilityTileList(u8 *p, u32 u, s32 r, u32 id, s32 a, s32 b, s32 c, s32 d, s32 e);
 extern void Dir_ShufflePositions(u8 *p, s32 v);
 extern R *AbilityData_GetRecord(u32 id);
@@ -49,7 +49,7 @@ s32 Battle_QueueAiAbilityAction(O *o, u32 id, u32 x, u32 y)
     t->b19 = y;
     t->f1c = 0;
     t->b20 = 0;
-    if (func_020470d0(id) != 0) {
+    if (Ability_HasOperation0FWithTargetModeNineteen(id) != 0) {
         u32 w = o->b5;
         u32 hx = o->b4;
         s32 rr;

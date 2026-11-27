@@ -23,7 +23,7 @@ extern u32 BattleVisual_GetEffectiveAbilityId(UnitStepActionAccess *f);
 extern ItemEffectGateAccess *SystemData_GetAbilityVisualEntry(u32 v);
 extern u32 Unit_GetProperty(u32 a, u32 b);
 extern void BattleVisual_CreateTrackedUnitEffect(UnitActionStepStateAccess *o, u32 id);
-extern s32 func_0207dac8(void *it, s32 n);
+extern s32 BattleVisual_ShouldPresentMotionPhaseFirst(void *it, s32 n);
 extern void BattleVisual_QueueUnitValueIndicators(u32 a, void *b, u32 c);
 extern s32 BattleVisual_ApplyUnitVisualStateRecord(u32 a, u32 b, u32 c, void *d, u32 e, void *f, u32 g, u32 h);
 extern s32 func_02046fd8(u32 v);
@@ -43,7 +43,7 @@ extern void BattleVisual_QueueUnitActionAnimation(u32 a, u32 b, u32 c, u32 d, u3
 extern void UnitActor_QueueAnimationWaitByUnit(u32 id);
 extern void BattleVisual_QueueActorRenderCopyTransition(UnitActionStepStateAccess *o, u32 a, u32 b, u32 c, u32 d, u32 e);
 extern void UnitActor_QueueAnimationByUnit(u32 id, u32 a, u32 b, u32 c, u32 d);
-extern s32 func_0207da14(UnitVisualLinkAccess *e);
+extern s32 BattleVisual_HasScaleChangeSteps(UnitVisualLinkAccess *e);
 extern void UnitActor_QueueAnimationPreloadByUnit(u32 id, s32 b);
 extern s32 func_0207da88(UnitVisualLinkAccess *e);
 extern void EfxCommon_CreateSingleTargetInstance(u32 v);
@@ -105,7 +105,7 @@ s32 BattleVisual_PresentUnitActionStep(UnitActionStepStateAccess *visualState, u
         goto kcond;
     }
     {
-        s32 rv = func_0207dac8(stepCursor, 1);
+        s32 rv = BattleVisual_ShouldPresentMotionPhaseFirst(stepCursor, 1);
         k = 0;
         lastPhaseIndex = 1;
         if (rv != 0 && rv == 1) {
@@ -201,7 +201,7 @@ tail:
         u32 nextUnit = Battle_GetUnitBySlotIndex(nextUnitSlot);
         UnitVisualLinkAccess *nextLink = BattleVisual_FindUnitLink(visualState->actionContext, nextUnit, startIndex + 1);
         if (nextLink == 0) return -1;
-        if (func_0207da14(nextLink) == 0) {
+        if (BattleVisual_HasScaleChangeSteps(nextLink) == 0) {
             switch (nextLink->steps[0].animationId < 0xff) { default: UnitActor_QueueAnimationPreloadByUnit(nextUnit, nextLink->steps[0].animationId); case 0: break; }
         }
         if ((visualState->f28 << 24) >> 31) {

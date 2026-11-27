@@ -3,7 +3,7 @@ typedef struct { s32 id; s16 f4; s16 f6; u16 f8; s16 fa; s16 fc; u8 pad[2]; u8 s
 typedef struct { Ent e[9]; s32 f1b0; s32 f1b4; s32 f1b8; s32 f1bc; s32 f1c0; s32 f1c4; u8 pad[0x6c0 - 0x1c8]; u8 f6c0; u8 pad2[0x15]; u8 f6d6; u8 pad3[0x95]; u8 f76c; } G5;
 extern struct { u8 pad[0xc]; s32 fc; u8 pad2[4]; s32 f14; } data_02130174;
 extern G5 data_02130510;
-extern s16 data_0211d2bc[];
+extern s16 gMenuGraphicsUnitStripFirstSlotX[];
 extern void MenuGraphics_ResetUnitAnimationAndRefreshStripTransfers(void);
 extern s32 Array_ContainsPointer(s32, void *, s32);
 extern void MenuGraphics_ReleaseUnitTransferSlot(s32);
@@ -60,8 +60,8 @@ s32 MenuGraphics_ShiftUnitStripEntries(s32 a, s32 *buf, s32 c) {
         e = &data_02130510.e[i];
         e->id = buf[i];
         e->b2d = (Unit_GetProperty(e->id, 8) & 1) != 0;
-        e->f4 = *(s16 *)((u8 *)data_0211d2bc + (i + 1) * 2);
-        e->fa = data_0211d2bc[i];
+        e->f4 = *(s16 *)((u8 *)gMenuGraphicsUnitStripFirstSlotX + (i + 1) * 2);
+        e->fa = gMenuGraphicsUnitStripFirstSlotX[i];
         e->fc = (c * FX_DivS32(e->fa - e->f4, 5)) >> 12;
         MenuGraphics_RebuildUnitStatusIconSelection(e->sub, e->id);
         i++;
@@ -85,9 +85,9 @@ s32 MenuGraphics_ShiftUnitStripEntries(s32 a, s32 *buf, s32 c) {
         e->id = buf[i];
         e->b2d = (Unit_GetProperty(e->id, 8) & 1) != 0;
         if (i == 0) goto sk;
-        e->f4 = *(s16 *)((u8 *)data_0211d2bc + (i - 1) * 2);
+        e->f4 = *(s16 *)((u8 *)gMenuGraphicsUnitStripFirstSlotX + (i - 1) * 2);
     sk:
-        e->fa = data_0211d2bc[i];
+        e->fa = gMenuGraphicsUnitStripFirstSlotX[i];
         e->fc = (c * FX_DivS32(e->fa - e->f4, 5)) >> 12;
         MenuGraphics_RebuildUnitStatusIconSelection(e->sub, e->id);
         i++;

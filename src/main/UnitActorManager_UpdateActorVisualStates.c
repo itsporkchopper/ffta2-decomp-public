@@ -11,7 +11,7 @@ extern u32 Unit_GetStateAnimationId(u32 o);
 extern u32 Unit_GetBattleSlotProperty(u32 o, s32 k);
 extern s32 UnitActor_SwitchAnimation(void *s, void *n, u32 c, u32 d, u32 e, u32 f, u32 g);
 extern s32 Map_IsTexturePaletteReloadPending(void);
-extern s32 func_02065fcc(void *n);
+extern s32 UnitActor_IsBelowFlaggedTileSurface(void *n);
 extern void UnitActor_GetTilePosition(void *n, u8 *a, u8 *b);
 extern s32 func_02065d80(void *t);
 extern void UnitActorManager_QueueFrameSequenceAtTile(u8 *s, u32 a, u32 b, u32 c, u32 d);
@@ -144,7 +144,7 @@ body:
             }
         }
         if (Map_IsTexturePaletteReloadPending() == 0) {
-            if (func_02065fcc(actor) != 0) {
+            if (UnitActor_IsBelowFlaggedTileSurface(actor) != 0) {
                 if (!(actor->actorFlags & 4)) {
                     actor->actorFlags |= 4;
                     UnitActor_GetTilePosition(actor, &a, &b);

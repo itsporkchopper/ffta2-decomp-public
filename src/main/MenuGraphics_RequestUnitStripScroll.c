@@ -4,7 +4,7 @@ typedef struct { Ent e[9]; s32 f1b0; s32 f1b4; s32 f1b8; s32 f1bc; s32 f1c0; s32
 extern struct { u8 pad[0xc]; s32 fc; u8 pad2[4]; s32 f14; u8 pad3[0x3c]; s32 f54; } data_02130174;
 extern G5 data_02130510;
 extern s32 data_02130c04[];
-extern s16 data_0211d2bc[];
+extern s16 gMenuGraphicsUnitStripFirstSlotX[];
 extern s16 data_0213051c[];
 extern void MI_CpuFill8(void *, s32, s32);
 extern s32 MenuGraphics_RequestUnitSelection(s32);
@@ -196,8 +196,8 @@ s32 MenuGraphics_RequestUnitStripScroll(s32 mode) {
         e = &data_02130510.e[i];
         e->id = b[i];
         e->b2d = (Unit_GetProperty(e->id, 8) & 1) != 0;
-        e->f4 = *(s16 *)((u8 *)data_0211d2bc + (i + 1) * 2);
-        e->fa = data_0211d2bc[i];
+        e->f4 = *(s16 *)((u8 *)gMenuGraphicsUnitStripFirstSlotX + (i + 1) * 2);
+        e->fa = gMenuGraphicsUnitStripFirstSlotX[i];
         if ((u8)(i + 253) <= 1) {
             e->fc = FX_DivS32((e->fa - e->f4) << 1, 10);
         } else {
@@ -240,9 +240,9 @@ s32 MenuGraphics_RequestUnitStripScroll(s32 mode) {
         e->id = b[i];
         e->b2d = (Unit_GetProperty(e->id, 8) & 1) != 0;
         if (i == 0) goto sk;
-        e->f4 = *(s16 *)((u8 *)data_0211d2bc + (i - 1) * 2);
+        e->f4 = *(s16 *)((u8 *)gMenuGraphicsUnitStripFirstSlotX + (i - 1) * 2);
     sk:
-        e->fa = data_0211d2bc[i];
+        e->fa = gMenuGraphicsUnitStripFirstSlotX[i];
         if ((u8)(i + 252) <= 1) {
             e->fc = FX_DivS32((e->fa - e->f4) << 1, 10);
         } else {

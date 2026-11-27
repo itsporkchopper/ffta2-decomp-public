@@ -17,7 +17,7 @@ typedef struct {
     u8 b25_6 : 2;
 } R;
 extern void MI_CpuFill8(void *, u32, u32);
-extern void func_020ef514(u32, u32, void *);
+extern void Unit_BuildEquipmentClassPermissionBits(u32, u32, void *);
 extern R *ItemData_GetRecord(u32);
 extern u32 BitArray_Test(void *, u32);
 u32 Unit_CheckEquipmentForTemplateAndType(u32 a, u32 b, u32 c, u32 d, u16 *e, u32 m, s8 sidx)
@@ -74,7 +74,7 @@ b2:
 c2:
         if (i < 5) goto b2;
     }
-    func_020ef514(a, b, out);
+    Unit_BuildEquipmentClassPermissionBits(a, b, out);
     i = 0;
     goto c4;
 b4:

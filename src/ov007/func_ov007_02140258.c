@@ -21,7 +21,7 @@ extern void UiElement_ApplyStoredImageListAttributes(void *a, u32 b, u32 c);
 extern void UiObj_HideTree(u8 *p);
 extern void UiObj_Destroy(u8 *p);
 extern s32 Stub_ReturnZero(u8 *p, u32 v);
-extern void func_0208f9c4(u32 a);
+extern void Map_SetLayerDrawingEnabled(u32 a);
 extern void Scene3D_SetBackdropDrawingEnabled(u32 a);
 extern void Scene3D_SetWeatherDrawingEnabled(u32 a);
 extern u32 MenuWidget_AreCompositeListElementsVisible(void);
@@ -81,7 +81,7 @@ s32 func_ov007_02140258(u8 *p, u32 *m)
     }
     case 5:
         fl->f0 = 1;
-        func_0208f9c4(0);
+        Map_SetLayerDrawingEnabled(0);
         Scene3D_SetBackdropDrawingEnabled(0);
         Scene3D_SetWeatherDrawingEnabled(0);
         break;
@@ -111,7 +111,7 @@ cond:
         break;
     }
     case 4:
-        func_0208f9c4(1);
+        Map_SetLayerDrawingEnabled(1);
         Scene3D_SetBackdropDrawingEnabled(1);
         Scene3D_SetWeatherDrawingEnabled(1);
         break;

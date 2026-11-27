@@ -21,7 +21,7 @@ extern u8 gMenuSpritesSupplementalDslName[];
 extern void UiDsl_InitLoadDescriptor(void *);
 extern u32 UiDsl_SubmitLoadDescriptor(void *);
 extern u32 ItemIcon_CreateTextureStrip(void *, s32, s32);
-extern u32 func_020a5354(s32);
+extern u32 JobLabel_GetOrCreateTextureCacheEntry(s32);
 extern s32 func_0208ac10(void);
 
 void PartyMenu_BeginUiResourceLoads(Self *self) {
@@ -32,7 +32,7 @@ void PartyMenu_BeginUiResourceLoads(Self *self) {
     s.d = 3;
     self->w78 = UiDsl_SubmitLoadDescriptor(&s);
     self->w80 = ItemIcon_CreateTextureStrip(gMenuItemIconTextureCacheName, 8, 3);
-    self->w84 = func_020a5354(3);
+    self->w84 = JobLabel_GetOrCreateTextureCacheEntry(3);
     if (func_0208ac10() == 0 || func_0208ac10() == 4 || func_0208ac10() == 7) {
         s.b = (u32)gMenuSpritesSupplementalDslName;
         s.c = 2;

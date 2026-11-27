@@ -89,7 +89,7 @@ extern s32 abs(s32);
 extern void *Mem_AllocHeap5Tail(u32);
 extern u32 List_Append(u32, void *);
 extern void SaveData_AdjustBoundedIntCounter(u32);
-extern s32 func_020ec1ac(void *, s32);
+extern s32 BattleScript_CallUnitOutcomeHook(void *, s32);
 
 void Battle_ResolveQueuedFollowupActions(u8 *a, u8 *b, u8 c, u8 d, s32 e, F *f)
 {
@@ -299,7 +299,7 @@ body:
     }
     }
     if (flag != 0) {
-        if (func_020ec1ac(b + 0x94 + 0xc400, n->f10) != 0) {
+        if (BattleScript_CallUnitOutcomeHook(b + 0x94 + 0xc400, n->f10) != 0) {
             *(u32 *)(b + 0x930 + 0xc000) |= 8;
         }
     }

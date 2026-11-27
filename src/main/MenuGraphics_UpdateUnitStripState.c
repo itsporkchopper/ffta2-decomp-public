@@ -23,7 +23,7 @@ extern u8 (gMenuGraphicsFirstQueuedUnitStripShiftMode[]);
 extern u8 (gMenuGraphicsFirstQueuedUnitStripShiftUnits[]);
 extern u8 (gMenuGraphicsFirstQueuedUnitStripShiftStepCount[]);
 extern u8 (data_02130769[]);
-extern s16 (data_0211d2bc[]);
+extern s16 (gMenuGraphicsUnitStripFirstSlotX[]);
 extern struct { u8 pad[0x10]; s32 f10; s32 f14; u8 pad2[0x58 - 0x18]; } data_02130174;
 extern s32 MenuGraphics_PollCachedUnitResourceLoads(void);
 extern s32 FileEntry_IsDone(u32);
@@ -283,8 +283,8 @@ c3g:
             if (j < x->b1) goto b3g;
             e->key = x->n34[i3];
             e->f2d = (Unit_GetProperty(e->key, 8) & 1) != 0;
-            e->f4 = data_0211d2bc[i3 + kk];
-            e->fa = data_0211d2bc[i3];
+            e->f4 = gMenuGraphicsUnitStripFirstSlotX[i3 + kk];
+            e->fa = gMenuGraphicsUnitStripFirstSlotX[i3];
             if (i3 == 4) {
                 e->fc = FX_DivS32((e->fa - e->f4) * 2, 10);
             } else {

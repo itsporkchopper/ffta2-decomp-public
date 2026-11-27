@@ -7,7 +7,7 @@ extern void UnitActor_GetTilePosition(void *o, u8 *a, u8 *b);
 extern s32 Dir_FromDelta(s32 a, s32 b);
 extern s32 UnitActor_GetDirection(void *o);
 extern s32 UnitActor_GetRelativeDirectionAnimationFlags(s32 a, s32 b);
-extern s32 func_02062464(void *o);
+extern s32 Unit_GetDisplacementAnimationId(void *o);
 extern s32 Unit_GetStateAnimationId(void *o);
 extern void UnitActor_QueueAnimation(void *a, void *n, u32 c, u32 d, u32 e, u32 f, u32 g);
 extern void UnitActor_QueueAnimationWait(void *a, void *n, s32 f);
@@ -64,7 +64,7 @@ void UnitActor_RunDisplacementTask(TaskYieldAccess *task)
     UnitActor_GetTilePosition(context->actor, &startTileX, &startTileY);
     r4 = Dir_FromDelta((s8)(context->x - startTileX), (s8)(context->y - startTileY));
     r7 = UnitActor_GetRelativeDirectionAnimationFlags(r4, UnitActor_GetDirection(context->actor));
-    r4 = func_02062464(UnitActor_GetUnit(context->actor));
+    r4 = Unit_GetDisplacementAnimationId(UnitActor_GetUnit(context->actor));
     UnitActor_QueueAnimation(context->manager, context->actor, r4, UnitActor_GetDirection(context->actor), (r7 | 0x82) & 0xff, 0, 1);
     rx = (s16)(context->x * 32 + 16);
     ry = (s16)(context->y * 32 + 16);
