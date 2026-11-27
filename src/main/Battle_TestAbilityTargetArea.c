@@ -1,17 +1,17 @@
 #include "types.h"
-typedef struct { u8 x, y; } Pt;
+typedef struct { u8 tileX, tileY; } AbilityTargetTilePair;
 typedef struct { u32 b0 : 1; u32 b1 : 1; } F20;
 typedef struct { u32 pad : 17; u32 b17 : 1; } B17;
-typedef struct { u8 pad[0xb]; u8 b0b; u8 pad2[3]; u8 b0f; u8 b10; u8 pad3[0xf]; F20 f20; } Rec;
-typedef struct { u8 pad[0xc90c]; struct { u8 pad[0xc]; void (*f)(s32); } *p; } Hd;
+typedef struct { u8 pad[0xb]; u8 areaKind; u8 pad2[3]; u8 abilityKind; u8 firstEffectEligibilityFunctionIndex; u8 pad3[0xf]; F20 f20; } AbilityTargetAreaValidationRecordView;
+typedef struct { u8 pad[0xc90c]; struct { u8 pad[0xc]; void (*yieldCallback)(s32); } *taskContext; } BattleTargetAreaTaskContextView;
 extern s32 MapCursor_GetMode(void);
 extern void MapCursor_SetMode(s32);
 extern s32 Ability_UsesContiguousTargetDisplacement(s32);
 extern void ScriptVm_ClearGlobals(s32, s32);
-extern Rec *AbilityData_GetRecord(s32);
-extern s32 Battle_BuildAbilityTileList(Pt *, s32, u16, u16, s32, u8, u8, s8, s8);
+extern AbilityTargetAreaValidationRecordView *AbilityData_GetRecord(s32);
+extern s32 Battle_BuildAbilityTileList(AbilityTargetTilePair *, s32, u16, u16, s32, u8, u8, s8, s8);
 extern s32 Ability_UsesTargetModeEighteen(s32);
-extern Pt *Mem_AllocHeap5(s32);
+extern AbilityTargetTilePair *Mem_AllocHeap5(s32);
 extern s32 UnitActorManager_FindActorCoveringTile(s32, s32, s32);
 extern void *BattleMapObject_FindFirstEntryAtTile(s32, s32, s32);
 extern u32 *BattleMapObject_GetTileData(void *);
@@ -26,149 +26,149 @@ extern s32 Ability_PrefersDirectionTargetSelection(s32);
 extern s32 Ability_SkipsTargetTileOccupantRequirement(s32);
 extern s32 UnitList_CollectUnitsWithUnsetTilePosition(u32 *, s32);
 extern s32 Ability_HasEffectType2A(s32);
-extern s32 Battle_SelectUnitsForFreeTiles(u32 *, s32, Pt *, s32);
+extern s32 Battle_SelectUnitsForFreeTiles(u32 *, s32, AbilityTargetTilePair *, s32);
 extern void Mem_Free(void *);
 #pragma opt_lifetimes off
 #pragma opt_propagation off
-s32 Battle_TestAbilityTargetArea(s32 a, s32 b, u16 c, u16 d, u8 e, u8 f, u8 g, u8 h, s32 i, s32 j, s32 k, u32 *out)
+s32 Battle_TestAbilityTargetArea(s32 battleContext, s32 actingUnit, u16 weaponId, u16 abilityId, u8 sourceTileX, u8 sourceTileY, u8 targetTileX, u8 targetTileY, s32 tileListFlags, s32 j, s32 useAdjacentTargetCheck, u32 *targetTileHasNoActorOut)
 {
-    u32 tabB[12];
-    u32 tabA[12];
-    s32 n;
-    s32 s38;
-    s32 s34;
-    s32 s30;
-    s32 s2c;
-    s32 mode;
-    u32 s24;
-    Rec *rec;
-    Pt *buf;
-    s32 ent;
+    u32 unsetPositionUnitsForEmptyTarget[12];
+    u32 unsetPositionUnitCandidates[12];
+    s32 targetTileCount;
+    s32 anyTargetAllowed;
+    s32 selectedTargetActorAllowed;
+    s32 selectedTileInArea;
+    s32 sourceTileActorAllowed;
+    s32 savedCursorMode;
+    u32 checksSinceYield;
+    AbilityTargetAreaValidationRecordView *abilityRecord;
+    AbilityTargetTilePair *targetTiles;
+    s32 targetActor;
     s32 idx;
-    s32 r7;
+    s32 targetCheckResult;
     s32 r11;
-    s32 cnt;
-    s8 sh;
-    s8 sg;
-    mode = MapCursor_GetMode();
-    if (Ability_UsesContiguousTargetDisplacement(d) != 0) return 1;
-    *(volatile u32 *)out = 0;
-    ScriptVm_ClearGlobals(*(s32 *)(a + 0xc000u + 0x4a4), 0x10);
-    rec = AbilityData_GetRecord(d);
-    sh = (s8)h;
-    sg = (s8)g;
-    idx = i;
-    n = Battle_BuildAbilityTileList(0, b, c, d, idx, e, f, sg, sh);
-    if (n == 0) return 0;
-    if (Ability_UsesTargetModeEighteen(d) != 0) return 1;
-    buf = Mem_AllocHeap5(n * 2u);
-    Battle_BuildAbilityTileList(buf, b, c, d, idx, e, f, sg, sh);
-    s34 = 0;
-    s38 = 0;
-    s30 = 0;
-    s2c = 0;
+    s32 unitCandidateCount;
+    s8 signedTargetTileY;
+    s8 signedTargetTileX;
+    savedCursorMode = MapCursor_GetMode();
+    if (Ability_UsesContiguousTargetDisplacement(abilityId) != 0) return 1;
+    *(volatile u32 *)targetTileHasNoActorOut = 0;
+    ScriptVm_ClearGlobals(*(s32 *)(battleContext + 0xc000u + 0x4a4), 0x10);
+    abilityRecord = AbilityData_GetRecord(abilityId);
+    signedTargetTileY = (s8)targetTileY;
+    signedTargetTileX = (s8)targetTileX;
+    idx = tileListFlags;
+    targetTileCount = Battle_BuildAbilityTileList(0, actingUnit, weaponId, abilityId, idx, sourceTileX, sourceTileY, signedTargetTileX, signedTargetTileY);
+    if (targetTileCount == 0) return 0;
+    if (Ability_UsesTargetModeEighteen(abilityId) != 0) return 1;
+    targetTiles = Mem_AllocHeap5(targetTileCount * 2u);
+    Battle_BuildAbilityTileList(targetTiles, actingUnit, weaponId, abilityId, idx, sourceTileX, sourceTileY, signedTargetTileX, signedTargetTileY);
+    selectedTargetActorAllowed = 0;
+    anyTargetAllowed = 0;
+    selectedTileInArea = 0;
+    sourceTileActorAllowed = 0;
     r11 = 0;
-    if (mode == 1 || mode == 4) MapCursor_SetMode(4);
-    else MapCursor_SetMode(s34);
+    if (savedCursorMode == 1 || savedCursorMode == 4) MapCursor_SetMode(4);
+    else MapCursor_SetMode(selectedTargetActorAllowed);
     idx = 0;
-    s24 = idx;
+    checksSinceYield = idx;
     goto lc;
 lb:
     {
-        ent = UnitActorManager_FindActorCoveringTile(a + 0x9db8, buf[idx].x, buf[idx].y);
+        targetActor = UnitActorManager_FindActorCoveringTile(battleContext + 0x9db8, targetTiles[idx].tileX, targetTiles[idx].tileY);
         {
-            void *p = BattleMapObject_FindFirstEntryAtTile(a + 0xc728, buf[idx].x, buf[idx].y);
-            if (p != 0) {
-                u32 *q = BattleMapObject_GetTileData(p);
-                BOOL bb = (Unit_GetProperty(b, 8) & 1) != 0;
-                if (!bb) r11 |= BattleMapObject_IsTileAuxPlaybackAllowed(q);
-                else r11 |= ((B17 *)q)->b17;
+            void *tileObjectEntry = BattleMapObject_FindFirstEntryAtTile(battleContext + 0xc728, targetTiles[idx].tileX, targetTiles[idx].tileY);
+            if (tileObjectEntry != 0) {
+                u32 *tileObjectData = BattleMapObject_GetTileData(tileObjectEntry);
+                BOOL bb = (Unit_GetProperty(actingUnit, 8) & 1) != 0;
+                if (!bb) r11 |= BattleMapObject_IsTileAuxPlaybackAllowed(tileObjectData);
+                else r11 |= ((B17 *)tileObjectData)->b17;
             }
         }
-        if (g == buf[idx].x && h == buf[idx].y) {
-            s30 = 1;
-            if (ent == 0) *out = 1;
+        if (targetTileX == targetTiles[idx].tileX && targetTileY == targetTiles[idx].tileY) {
+            selectedTileInArea = 1;
+            if (targetActor == 0) *targetTileHasNoActorOut = 1;
         }
-        r7 = 0;
-        if (k != 0) {
-            if (Unit_IsAdjacentTypeRange5CTo61TargetAllowed(b, Dir_FromDelta((s8)(buf[idx].x - (u32)e), (s8)(buf[idx].y - (u32)f))) != 0) r7 = 1;
-        } else if (i == 1 || (g == buf[idx].x && h == buf[idx].y)) {
-            s32 t;
-            if (ent == 0) t = 0;
-            else t = UnitActor_GetUnit(ent);
-            r7 = Battle_GetAbilityTargetResultClass(a, d, b, t);
-            s24 = (u8)(s24 + 1);
-            if (s24 >= 8) {
-                (*((Hd *)a)->p->f)(1);
-                s24 = 0;
+        targetCheckResult = 0;
+        if (useAdjacentTargetCheck != 0) {
+            if (Unit_IsAdjacentTypeRange5CTo61TargetAllowed(actingUnit, Dir_FromDelta((s8)(targetTiles[idx].tileX - (u32)sourceTileX), (s8)(targetTiles[idx].tileY - (u32)sourceTileY))) != 0) targetCheckResult = 1;
+        } else if (tileListFlags == 1 || (targetTileX == targetTiles[idx].tileX && targetTileY == targetTiles[idx].tileY)) {
+            s32 targetUnit;
+            if (targetActor == 0) targetUnit = 0;
+            else targetUnit = UnitActor_GetUnit(targetActor);
+            targetCheckResult = Battle_GetAbilityTargetResultClass(battleContext, abilityId, actingUnit, targetUnit);
+            checksSinceYield = (u8)(checksSinceYield + 1);
+            if (checksSinceYield >= 8) {
+                (*((BattleTargetAreaTaskContextView *)battleContext)->taskContext->yieldCallback)(1);
+                checksSinceYield = 0;
             }
         }
-        if (r7 != 0) {
-            s38 = 1;
-            if (g == buf[idx].x && h == buf[idx].y) {
-                if (ent != 0) s34 = 1;
+        if (targetCheckResult != 0) {
+            anyTargetAllowed = 1;
+            if (targetTileX == targetTiles[idx].tileX && targetTileY == targetTiles[idx].tileY) {
+                if (targetActor != 0) selectedTargetActorAllowed = 1;
             }
-            if (e == buf[idx].x && f == buf[idx].y) {
-                if (ent != 0) s2c = 1;
+            if (sourceTileX == targetTiles[idx].tileX && sourceTileY == targetTiles[idx].tileY) {
+                if (targetActor != 0) sourceTileActorAllowed = 1;
             }
         }
     }
     idx++;
 lc:
-    if (idx < n) goto lb;
-    if (s2c != 0 && rec->f20.b1 == 0) {
-        if (d != 0x31f) { r7 = 0; goto end; }
-        if (Battle_HasWeaponAttackAreaExpansion(b, d, c) == 0) { r7 = 0; goto end; }
+    if (idx < targetTileCount) goto lb;
+    if (sourceTileActorAllowed != 0 && abilityRecord->f20.b1 == 0) {
+        if (abilityId != 0x31f) { targetCheckResult = 0; goto end; }
+        if (Battle_HasWeaponAttackAreaExpansion(actingUnit, abilityId, weaponId) == 0) { targetCheckResult = 0; goto end; }
     }
     if (j == 0) {
-        if (s30 == 0) {
-            if (Ability_PrefersDirectionTargetSelection(d) == 0) r7 = 0;
-            else r7 = s38;
+        if (selectedTileInArea == 0) {
+            if (Ability_PrefersDirectionTargetSelection(abilityId) == 0) targetCheckResult = 0;
+            else targetCheckResult = anyTargetAllowed;
             goto end;
         }
-        if (rec->b10 == 2) { r7 = 1; goto end; }
-        if (Ability_SkipsTargetTileOccupantRequirement(d) != 0 || Battle_HasWeaponAttackAreaExpansion(b, d, c) != 0) {
-            if (rec->b10 != 8) { r7 = 1; goto end; }
+        if (abilityRecord->firstEffectEligibilityFunctionIndex == 2) { targetCheckResult = 1; goto end; }
+        if (Ability_SkipsTargetTileOccupantRequirement(abilityId) != 0 || Battle_HasWeaponAttackAreaExpansion(actingUnit, abilityId, weaponId) != 0) {
+            if (abilityRecord->firstEffectEligibilityFunctionIndex != 8) { targetCheckResult = 1; goto end; }
         }
-        r7 = (s34 != 0);
-        if (rec->b10 == 8 && r7 == 0) {
-            if (rec->b0f == 1) {
-                if (UnitList_CollectUnitsWithUnsetTilePosition(tabB, 0xc) == 0) goto end;
-                r7 = (*out != 0);
+        targetCheckResult = (selectedTargetActorAllowed != 0);
+        if (abilityRecord->firstEffectEligibilityFunctionIndex == 8 && targetCheckResult == 0) {
+            if (abilityRecord->abilityKind == 1) {
+                if (UnitList_CollectUnitsWithUnsetTilePosition(unsetPositionUnitsForEmptyTarget, 0xc) == 0) goto end;
+                targetCheckResult = (*targetTileHasNoActorOut != 0);
             } else {
-                r7 = (*out != 0);
+                targetCheckResult = (*targetTileHasNoActorOut != 0);
             }
         }
         goto end;
     }
-    if (Ability_HasEffectType2A(d) != 0 && s38 == 0) {
-        cnt = UnitList_CollectUnitsWithUnsetTilePosition(tabA, 0xc);
-        if (rec->b0b != 5) cnt = Battle_SelectUnitsForFreeTiles(tabA, cnt, buf, n);
-        if (cnt != 0) {
-            r7 = 0;
-            idx = r7;
+    if (Ability_HasEffectType2A(abilityId) != 0 && anyTargetAllowed == 0) {
+        unitCandidateCount = UnitList_CollectUnitsWithUnsetTilePosition(unsetPositionUnitCandidates, 0xc);
+        if (abilityRecord->areaKind != 5) unitCandidateCount = Battle_SelectUnitsForFreeTiles(unsetPositionUnitCandidates, unitCandidateCount, targetTiles, targetTileCount);
+        if (unitCandidateCount != 0) {
+            targetCheckResult = 0;
+            idx = targetCheckResult;
             goto c2;
         b2:
-            r7 = Battle_GetAbilityTargetResultClass(a, d, b, tabA[idx]);
-            if (r7 != 0) goto end;
+            targetCheckResult = Battle_GetAbilityTargetResultClass(battleContext, abilityId, actingUnit, unsetPositionUnitCandidates[idx]);
+            if (targetCheckResult != 0) goto end;
             idx++;
         c2:
-            if (idx < cnt) goto b2;
+            if (idx < unitCandidateCount) goto b2;
             idx = 0;
             goto end;
         }
     }
-    if (rec->b10 == 2) {
-        r7 = (r11 != 0);
-    } else if (rec->b10 == 8) {
-        r7 = (s38 != 0);
-    } else if (Ability_SkipsTargetTileOccupantRequirement(d) != 0 || Battle_HasWeaponAttackAreaExpansion(b, d, c) != 0) {
-        r7 = (s38 != 0);
+    if (abilityRecord->firstEffectEligibilityFunctionIndex == 2) {
+        targetCheckResult = (r11 != 0);
+    } else if (abilityRecord->firstEffectEligibilityFunctionIndex == 8) {
+        targetCheckResult = (anyTargetAllowed != 0);
+    } else if (Ability_SkipsTargetTileOccupantRequirement(abilityId) != 0 || Battle_HasWeaponAttackAreaExpansion(actingUnit, abilityId, weaponId) != 0) {
+        targetCheckResult = (anyTargetAllowed != 0);
     } else {
-        r7 = (s34 != 0);
+        targetCheckResult = (selectedTargetActorAllowed != 0);
     }
 end:
-    MapCursor_SetMode(mode);
-    Mem_Free(buf);
-    return r7 != 0;
+    MapCursor_SetMode(savedCursorMode);
+    Mem_Free(targetTiles);
+    return targetCheckResult != 0;
 }

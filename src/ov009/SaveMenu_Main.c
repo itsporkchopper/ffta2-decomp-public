@@ -8,7 +8,7 @@ typedef struct {
 } SaveMenuAudioAccess;
 
 extern SaveMenuAudioAccess *gSaveMenu;
-extern s8 data_ov009_02134e60;
+extern s8 gSaveMenuReturnSceneId;
 
 extern void SaveMenu_SetOperationStatus(s32 a);
 extern void SaveMenu_Initialize(TaskContextAccess *c);
@@ -71,5 +71,5 @@ s8 SaveMenu_Main(TaskContextAccess *taskContext)
         break;
     }
     SaveMenu_Shutdown(taskContext);
-    return data_ov009_02134e60;
+    return gSaveMenuReturnSceneId;
 }

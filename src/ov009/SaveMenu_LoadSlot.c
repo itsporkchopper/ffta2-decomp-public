@@ -22,7 +22,7 @@ typedef struct {
 extern G *gSaveMenu;
 extern void *gSaveMenuSlotIoBuffer;
 extern u8 gSaveMenuBackupLockId[];
-extern s8 data_ov009_02134e60;
+extern s8 gSaveMenuReturnSceneId;
 
 extern s32 SaveMenu_GetRememberedSlotIndex(void);
 extern s32 SaveMenu_GetMode(void);
@@ -101,9 +101,9 @@ u32 SaveMenu_LoadSlot(C *c)
         MI_CpuCopy8((u8 *)gSaveMenuSlotIoBuffer + 8, SaveData_GetMainBlock(), 0x3400);
         SaveMenu_SanitizeMetadataByteArrays();
         c->cb(0x1e);
-        data_ov009_02134e60 = e->s[x].b[0x52];
+        gSaveMenuReturnSceneId = e->s[x].b[0x52];
         if (SaveMenu_GetMode() == 3) {
-            data_ov009_02134e60 = EventScript_QueueSceneEntry(7);
+            gSaveMenuReturnSceneId = EventScript_QueueSceneEntry(7);
         }
         Obj_CloseAndDestroy(c, &local, 0);
         gSaveMenu->w2c = 0;

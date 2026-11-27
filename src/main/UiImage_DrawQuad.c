@@ -4,8 +4,8 @@ typedef struct {
     u8 pad0[6];
     u8 textureFormat;
     u8 pad7[9];
-    u8 b10;
-    u8 b11;
+    u8 textureWidthCode;
+    u8 textureHeightCode;
 } UiTextureRenderAccess;
 
 typedef struct {
@@ -21,7 +21,7 @@ typedef struct {
     UiImageDrawDescriptorAccess *descriptor;
     u8 pad4[4];
     u32 lo : 28;
-    u32 f28 : 1;
+    u32 colorZeroOpaque : 1;
     u32 widthOverride : 1;
     u32 hi : 2;
     u16 x;
@@ -39,7 +39,7 @@ typedef struct {
 typedef struct {
     u8 pad0[0x32];
     s16 yOffset;
-    s32 f34;
+    s32 drawDepth;
     u8 pad38[6];
     u8 opacity;
     u8 intensity;
@@ -64,11 +64,11 @@ typedef struct {
     u16 y3;
 } UiQuadVertices;
 
-extern UiTextureRectAccess *UiTexture_GetRect(UiTextureRenderAccess *a, u32 b);
-extern u32 UiImage_GetTextureAddress(UiImageDrawAccess *o);
-extern u32 UiImage_GetPaletteAddress(UiImageDrawAccess *o);
-extern u16 UiColor_Get(s32 a);
-extern u16 UiColor_ModulateRgb15(u16 a, u8 b, u16 c);
+extern UiTextureRectAccess *UiTexture_GetRect(UiTextureRenderAccess *texture, u32 rectIndex);
+extern u32 UiImage_GetTextureAddress(UiImageDrawAccess *image);
+extern u32 UiImage_GetPaletteAddress(UiImageDrawAccess *image);
+extern u16 UiColor_Get(s32 colorIndex);
+extern u16 UiColor_ModulateRgb15(u16 baseColor, u8 intensity, u16 tintColor);
 
 static inline void Tr(s32 x, s32 y, s32 z)
 {
@@ -82,8 +82,8 @@ void UiImage_DrawQuad(UiImageDrawAccess *image, UiQuadRenderContextAccess *rende
     u8 intensity = renderContext->intensity;
     UiImageDrawDescriptorAccess *descriptor = image->descriptor;
     UiTextureRenderAccess *texture = image->texture;
-    u16 c1, c2, c3;
-    u16 col;
+    u16 vertex3Color, vertex1Color, vertex0Color;
+    u16 vertex2Color;
     u16 tintColor;
 
     vertices->y1 = image->height;
@@ -109,14 +109,14 @@ void UiImage_DrawQuad(UiImageDrawAccess *image, UiQuadRenderContextAccess *rende
         vertices->u3 = vertices->u2;
         vertices->v3 = vertices->v0;
         if (descriptor->b13 & 1) {
-            s32 t0 = vertices->u3;
-            s32 t1 = vertices->u0;
-            vertices->u0 = t0 - 0x800;
-            vertices->u3 = t1 - 0x800;
-            t0 = vertices->u2;
-            t1 = vertices->u1;
-            vertices->u1 = t0 - 0x800;
-            vertices->u2 = t1 - 0x800;
+            s32 rightTextureUFx12 = vertices->u3;
+            s32 leftTextureUFx12 = vertices->u0;
+            vertices->u0 = rightTextureUFx12 - 0x800;
+            vertices->u3 = leftTextureUFx12 - 0x800;
+            rightTextureUFx12 = vertices->u2;
+            leftTextureUFx12 = vertices->u1;
+            vertices->u1 = rightTextureUFx12 - 0x800;
+            vertices->u2 = leftTextureUFx12 - 0x800;
         }
         if (descriptor->b13 & 2) {
             s32 t0 = vertices->v1;
@@ -130,15 +130,15 @@ void UiImage_DrawQuad(UiImageDrawAccess *image, UiQuadRenderContextAccess *rende
         }
         {
             u32 textureAddress = UiImage_GetTextureAddress(image);
-            u32 fl;
-            switch (image->f28) {
+            u32 colorZeroTransparent;
+            switch (image->colorZeroOpaque) {
             default:
-                fl = 0;
+                colorZeroTransparent = 0;
                 break;
             case 0:
-                fl = 1;
+                colorZeroTransparent = 1;
             }
-            *(vu32 *)0x040004a8 = (textureAddress >> 3) | (texture->textureFormat << 26) | (texture->b10 << 20) | (texture->b11 << 23) | (fl << 29);
+            *(vu32 *)0x040004a8 = (textureAddress >> 3) | (texture->textureFormat << 26) | (texture->textureWidthCode << 20) | (texture->textureHeightCode << 23) | (colorZeroTransparent << 29);
         }
         {
             u32 textureFormat = texture->textureFormat;
@@ -158,43 +158,43 @@ void UiImage_DrawQuad(UiImageDrawAccess *image, UiQuadRenderContextAccess *rende
     *(vu32 *)0x040004a4 = (renderContext->opacity << 16) | ((image->polygonId << 24) | 0xc0);
     *(vu32 *)0x04000440 = 1;
     *(vu32 *)0x04000444 = 0;
-    Tr((s16)image->x, renderContext->yOffset + (s16)image->y, -renderContext->f34);
+    Tr((s16)image->x, renderContext->yOffset + (s16)image->y, -renderContext->drawDepth);
     *(vu32 *)0x0400046c = 0x1000;
     *(vu32 *)0x0400046c = 0x1000;
     *(vu32 *)0x0400046c = 0x1000;
     tintColor = image->tintColor;
-    c1 = UiColor_ModulateRgb15(UiColor_Get(((u8 *)image)[0x18]), intensity, tintColor);
+    vertex3Color = UiColor_ModulateRgb15(UiColor_Get(((u8 *)image)[0x18]), intensity, tintColor);
     switch (((u8 *)image)[0x20]) {
     case 0:
     default:
-        col = c1;
-        c2 = c1;
-        c3 = c1;
+        vertex2Color = vertex3Color;
+        vertex1Color = vertex3Color;
+        vertex0Color = vertex3Color;
         break;
     case 1:
-        c3 = c1;
-        c2 = col = UiColor_ModulateRgb15(UiColor_Get(((u8 *)image)[0x19]), intensity, tintColor);
+        vertex0Color = vertex3Color;
+        vertex1Color = vertex2Color = UiColor_ModulateRgb15(UiColor_Get(((u8 *)image)[0x19]), intensity, tintColor);
         break;
     case 2:
-        c2 = c1;
-        c3 = c1;
-        c1 = col = UiColor_ModulateRgb15(UiColor_Get(((u8 *)image)[0x19]), intensity, tintColor);
+        vertex1Color = vertex3Color;
+        vertex0Color = vertex3Color;
+        vertex3Color = vertex2Color = UiColor_ModulateRgb15(UiColor_Get(((u8 *)image)[0x19]), intensity, tintColor);
         break;
     }
     *(vu32 *)0x04000500 = 1;
-    *(vu32 *)0x04000480 = c3;
+    *(vu32 *)0x04000480 = vertex0Color;
     *(vu32 *)0x04000488 = (u16)(s16)(vertices->u0 >> 8) | ((u16)(s16)(vertices->v0 >> 8) << 16);
     *(vu32 *)0x0400048c = vertices->x0 | (vertices->y0 << 16);
     *(vu32 *)0x0400048c = 0;
-    *(vu32 *)0x04000480 = c2;
+    *(vu32 *)0x04000480 = vertex1Color;
     *(vu32 *)0x04000488 = (u16)(s16)(vertices->u1 >> 8) | ((u16)(s16)(vertices->v1 >> 8) << 16);
     *(vu32 *)0x0400048c = vertices->x1 | (vertices->y1 << 16);
     *(vu32 *)0x0400048c = 0;
-    *(vu32 *)0x04000480 = col;
+    *(vu32 *)0x04000480 = vertex2Color;
     *(vu32 *)0x04000488 = (u16)(s16)(vertices->u2 >> 8) | ((u16)(s16)(vertices->v2 >> 8) << 16);
     *(vu32 *)0x0400048c = vertices->x2 | (vertices->y2 << 16);
     *(vu32 *)0x0400048c = 0;
-    *(vu32 *)0x04000480 = c1;
+    *(vu32 *)0x04000480 = vertex3Color;
     *(vu32 *)0x04000488 = (u16)(s16)(vertices->u3 >> 8) | ((u16)(s16)(vertices->v3 >> 8) << 16);
     *(vu32 *)0x0400048c = vertices->x3 | (vertices->y3 << 16);
     *(vu32 *)0x0400048c = 0;

@@ -18,7 +18,7 @@ typedef struct {
 extern SaveMenuLifecycleAccess *gSaveMenu;
 extern void *gSaveMenuSlotIoBuffer;
 extern void *gSaveMenuRewriteSourceBuffer;
-extern u8 data_ov009_02134e60;
+extern u8 gSaveMenuReturnSceneId;
 extern u8 gSaveMenuBackupLockId[];
 extern u8 gSaveMenuWinSys1TextureName[];
 extern u8 gSaveMenuWinMiskTextureName[];
@@ -77,14 +77,14 @@ u32 SaveMenu_Initialize(TaskContextAccess *taskContext)
     gSaveMenuRewriteSourceBuffer = Mem_AllocFromHeap(6, 0x3408, 3, 1);
     gSaveMenu = Mem_AllocFromHeap(6, 0x264, 3, 1);
     MI_CpuFill8(gSaveMenu, 0, 0x264);
-    data_ov009_02134e60 = 9;
+    gSaveMenuReturnSceneId = 9;
     previousSceneState = *Scene_GetPreviousState();
     if (previousSceneState.a == 2 || previousSceneState.a == 10) {
         SaveMenu_SetMode(2);
-        data_ov009_02134e60 = 9;
+        gSaveMenuReturnSceneId = 9;
     }
     if (previousSceneState.a == 4) {
-        data_ov009_02134e60 = 4;
+        gSaveMenuReturnSceneId = 4;
     }
     Graphics_ConfigureDisplayLayout(4);
     GraphicsHeap_Init(8);
