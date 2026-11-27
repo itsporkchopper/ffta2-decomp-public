@@ -7802,6 +7802,7 @@ data_0212878c kind:bss addr:0x0212878c
 data_02128790 kind:bss addr:0x02128790
 gEfxInstanceColorModulationSnapshot kind:bss addr:0x021287a0
 data_021287a4 kind:bss addr:0x021287a4
+gEfxExternalAttachmentBattleSlotInput kind:bss addr:0x02128850
 data_02128854 kind:bss addr:0x02128854
 gEfxResourceCommandInputTransformMatrix kind:bss addr:0x0212896c
 data_021289ac kind:bss addr:0x021289ac
@@ -8019,6 +8020,13 @@ gUiTextureCache kind:bss addr:0x0212f50c
 gMenuGraphicsSubDisplayTransitionOffsetX kind:bss addr:0x02130174
 data_021301bc kind:bss addr:0x021301bc
 data_021301cc kind:bss addr:0x021301cc
+gMenuGraphicsSubOamBaseAffinePa kind:bss addr:0x021301d2
+data_021301d4 kind:bss addr:0x021301d4
+gMenuGraphicsSubOamBaseAffinePb kind:bss addr:0x021301da
+data_021301dc kind:bss addr:0x021301dc
+gMenuGraphicsSubOamBaseAffinePc kind:bss addr:0x021301e2
+data_021301e4 kind:bss addr:0x021301e4
+gMenuGraphicsSubOamBaseAffinePd kind:bss addr:0x021301ea
 gMenuGraphicsSubDisplaySetupStateStorage kind:bss addr:0x021301ec
 gMenuGraphicsSubResourcePositionLoadState kind:bss addr:0x021301f4
 gMenuGraphicsBufferCopyCacheEntries kind:bss addr:0x021301fc
