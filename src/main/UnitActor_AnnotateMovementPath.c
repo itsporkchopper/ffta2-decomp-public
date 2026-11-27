@@ -1,148 +1,148 @@
 #include "types.h"
 #pragma opt_lifetimes off
 
-extern u32 Unit_GetBattleSlotProperty(u32 o, s32 k);
+extern u32 Unit_GetBattleSlotProperty(u32 unit, s32 propertyId);
 extern void *UnitActor_GetUnit();
-extern void Map_GetTileInfo(void *v, u32 a, u32 b);
-extern s32 Map_GetTileHeightForMovementProfile(void *r, void *v);
-extern u32 Unit_GetDataProperty(void *o, u32 k);
-extern s32 abs(s32 a);
+extern void Map_GetTileInfo(void *tileInfoOut, u32 tileX, u32 tileY);
+extern s32 Map_GetTileHeightForMovementProfile(void *movementProfile, void *tileInfo);
+extern u32 Unit_GetDataProperty(void *unit, u32 propertyId);
+extern s32 abs(s32 value);
 extern void *Battle_GetContext(void);
-extern u32 UnitActorManager_FindActorCoveringTile(void *a, u32 b, u32 c);
-extern u32 Unit_GetProperty(void *o, u32 k);
-extern s32 func_020621f8(void *a);
-extern s32 func_02062228(void *a, void *b);
-extern s32 Map_AreWorldPositionsSurfaceConnected(s16 a, s16 b, s16 c, s16 d, void *r);
-extern void UnitActor_ConvertPathToAirborneCommands(void *s, void *buf);
+extern u32 UnitActorManager_FindActorCoveringTile(void *actorManager, u32 tileX, u32 tileY);
+extern u32 Unit_GetProperty(void *unit, u32 propertyId);
+extern s32 func_020621f8(void *unit);
+extern s32 func_02062228(void *firstUnit, void *secondUnit);
+extern s32 Map_AreWorldPositionsSurfaceConnected(s16 sourceWorldX, s16 sourceWorldZ, s16 destinationWorldX, s16 destinationWorldZ, void *movementProfile);
+extern void UnitActor_ConvertPathToAirborneCommands(void *s, void *movementCommands);
 
 typedef struct {
-    u32 a, b, c;
-} V;
+    u32 a, tileFlags, c;
+} MovementPathTileInfoWords;
 
 typedef struct {
     u8 pad[0xc];
-    u32 fc;
-} O;
+    u32 unit;
+} MovementPathActorUnitPrefixView;
 
-static inline BOOL bit20(void *t)
+static inline BOOL bit20(void *unit)
 {
-    return (Unit_GetProperty(t, 8) & 0x20) != 0;
+    return (Unit_GetProperty(unit, 8) & 0x20) != 0;
 }
 
-void UnitActor_AnnotateMovementPath(O *self, u8 *buf, s32 x, s32 y, s32 flag)
+void UnitActor_AnnotateMovementPath(MovementPathActorUnitPrefixView *actor, u8 *movementCommands, s32 currentTileX, s32 currentTileY, s32 useUnitDataMovementMode)
 {
-    u8 *p;
-    s32 r5, r6;
-    u32 r7;
-    s32 r8;
-    u8 *rec;
-    V nxt, cur;
-    u32 sp18;
-    s32 sp14, sp10, sp0c;
-    u8 b2, b3;
+    u8 *movementCommand;
+    s32 deltaTileX, deltaTileY;
+    u32 movementMode;
+    s32 convertToAirborneCommands;
+    u8 *movementProfile;
+    MovementPathTileInfoWords destinationTileInfo, currentTileInfo;
+    u32 lastDirection;
+    s32 currentMovementHeight, destinationMovementHeight, nonAdjacentStep;
+    u8 destinationTileX, destinationTileY;
 
-    rec = (u8 *)Unit_GetBattleSlotProperty(self->fc, 0x45);
-    sp18 = (u8)Unit_GetBattleSlotProperty((u32)UnitActor_GetUnit(self), 0x30);
-    Map_GetTileInfo(&cur, x, y);
-    sp14 = Map_GetTileHeightForMovementProfile(rec, &cur);
-    r8 = 0;
-    r7 = rec[0];
-    if (flag != 0) {
-        r7 = Unit_GetDataProperty(UnitActor_GetUnit(self), 0x5b);
+    movementProfile = (u8 *)Unit_GetBattleSlotProperty(actor->unit, 0x45);
+    lastDirection = (u8)Unit_GetBattleSlotProperty((u32)UnitActor_GetUnit(actor), 0x30);
+    Map_GetTileInfo(&currentTileInfo, currentTileX, currentTileY);
+    currentMovementHeight = Map_GetTileHeightForMovementProfile(movementProfile, &currentTileInfo);
+    convertToAirborneCommands = 0;
+    movementMode = movementProfile[0];
+    if (useUnitDataMovementMode != 0) {
+        movementMode = Unit_GetDataProperty(UnitActor_GetUnit(actor), 0x5b);
     }
-    p = buf;
+    movementCommand = movementCommands;
     goto cond;
 body:
-    b2 = p[2];
-    b3 = p[3];
-    sp0c = 0;
-    r5 = (s8)(b2 - x);
-    r6 = (s8)(b3 - y);
-    Map_GetTileInfo(&nxt, b2, b3);
-    sp10 = Map_GetTileHeightForMovementProfile(rec, &nxt);
-    if (r5 == 0 && r6 == 0 && r7 != 3) {
-        p[1] = (p == buf) ? 0x50 : 0x51;
-        p[0] = sp18;
+    destinationTileX = movementCommand[2];
+    destinationTileY = movementCommand[3];
+    nonAdjacentStep = 0;
+    deltaTileX = (s8)(destinationTileX - currentTileX);
+    deltaTileY = (s8)(destinationTileY - currentTileY);
+    Map_GetTileInfo(&destinationTileInfo, destinationTileX, destinationTileY);
+    destinationMovementHeight = Map_GetTileHeightForMovementProfile(movementProfile, &destinationTileInfo);
+    if (deltaTileX == 0 && deltaTileY == 0 && movementMode != 3) {
+        movementCommand[1] = (movementCommand == movementCommands) ? 0x50 : 0x51;
+        movementCommand[0] = lastDirection;
         goto L54;
     }
-    if (abs(r5) > 1 || abs(r6) > 1) {
-        sp0c = 1;
+    if (abs(deltaTileX) > 1 || abs(deltaTileY) > 1) {
+        nonAdjacentStep = 1;
     }
-    if (r5 < 0) {
-        p[0] = 1;
-    } else if (r5 > 0) {
-        p[0] = 2;
-    } else if (r6 < 0) {
-        p[0] = 3;
-    } else if (r6 > 0) {
-        p[0] = 0;
+    if (deltaTileX < 0) {
+        movementCommand[0] = 1;
+    } else if (deltaTileX > 0) {
+        movementCommand[0] = 2;
+    } else if (deltaTileY < 0) {
+        movementCommand[0] = 3;
+    } else if (deltaTileY > 0) {
+        movementCommand[0] = 0;
     }
-    sp18 = p[0];
-    switch (r7) {
+    lastDirection = movementCommand[0];
+    switch (movementMode) {
     case 2:
-        if (r8 == 0) {
-            if (UnitActorManager_FindActorCoveringTile((u8 *)Battle_GetContext() + 0x1b8 + 0x9c00, x, y) != 0) {
-                void *r5v = UnitActor_GetUnit();
-                if (bit20(r5v) || (func_020621f8(r5v) == 0 && func_02062228(UnitActor_GetUnit(self), r5v) != 0)) {
-                    p[1] = 2;
-                    r8 = 1;
+        if (convertToAirborneCommands == 0) {
+            if (UnitActorManager_FindActorCoveringTile((u8 *)Battle_GetContext() + 0x1b8 + 0x9c00, currentTileX, currentTileY) != 0) {
+                void *coveringUnit = UnitActor_GetUnit();
+                if (bit20(coveringUnit) || (func_020621f8(coveringUnit) == 0 && func_02062228(UnitActor_GetUnit(actor), coveringUnit) != 0)) {
+                    movementCommand[1] = 2;
+                    convertToAirborneCommands = 1;
                 }
             }
-            if (rec[1] == 4) {
-                if (nxt.b & 0x20000005) r8 = 1;
+            if (movementProfile[1] == 4) {
+                if (destinationTileInfo.tileFlags & 0x20000005) convertToAirborneCommands = 1;
             } else {
-                if (nxt.b & 0x20000215) r8 = 1;
+                if (destinationTileInfo.tileFlags & 0x20000215) convertToAirborneCommands = 1;
             }
         }
     case 0:
     case 1:
-        if (rec[1] == 4) {
-            p[1] = sp0c ? 0x20 : 0;
-            if (r7 == 2) {
-                if (abs(sp10 - sp14) > 0x20) r8 = 1;
+        if (movementProfile[1] == 4) {
+            movementCommand[1] = nonAdjacentStep ? 0x20 : 0;
+            if (movementMode == 2) {
+                if (abs(destinationMovementHeight - currentMovementHeight) > 0x20) convertToAirborneCommands = 1;
             }
-        } else if (sp0c != 0) {
-            if (r7 != 2) {
-                p[1] = 1;
+        } else if (nonAdjacentStep != 0) {
+            if (movementMode != 2) {
+                movementCommand[1] = 1;
             } else {
-                p[1] = 0x10;
-                r8 = 1;
+                movementCommand[1] = 0x10;
+                convertToAirborneCommands = 1;
             }
-        } else if (r8 != 0) {
-            p[1] = 0x11;
-        } else if (Map_AreWorldPositionsSurfaceConnected(x * 32 + 0x10, y * 32 + 0x10, p[2] * 32 + 0x10, p[3] * 32 + 0x10, rec) != 0) {
-            p[1] = 0;
-        } else if (abs((sp10 - sp14) / 16) <= 1) {
-            p[1] = 2;
-        } else if (r7 != 2) {
-            p[1] = 4;
+        } else if (convertToAirborneCommands != 0) {
+            movementCommand[1] = 0x11;
+        } else if (Map_AreWorldPositionsSurfaceConnected(currentTileX * 32 + 0x10, currentTileY * 32 + 0x10, movementCommand[2] * 32 + 0x10, movementCommand[3] * 32 + 0x10, movementProfile) != 0) {
+            movementCommand[1] = 0;
+        } else if (abs((destinationMovementHeight - currentMovementHeight) / 16) <= 1) {
+            movementCommand[1] = 2;
+        } else if (movementMode != 2) {
+            movementCommand[1] = 4;
         } else {
-            p[1] = 0x10;
-            r8 = 1;
+            movementCommand[1] = 0x10;
+            convertToAirborneCommands = 1;
         }
         break;
     case 3:
-        if (p == buf) {
-            p[1] = 0x30;
-        } else if (p[5] == 0xff) {
-            p[1] = 0x31;
+        if (movementCommand == movementCommands) {
+            movementCommand[1] = 0x30;
+        } else if (movementCommand[5] == 0xff) {
+            movementCommand[1] = 0x31;
         } else {
-            p[1] = 0x32;
+            movementCommand[1] = 0x32;
         }
         break;
     default:
         return;
     }
 L54:
-    sp14 = sp10;
-    x = p[2];
-    y = p[3];
-    cur = nxt;
-    p += 4;
+    currentMovementHeight = destinationMovementHeight;
+    currentTileX = movementCommand[2];
+    currentTileY = movementCommand[3];
+    currentTileInfo = destinationTileInfo;
+    movementCommand += 4;
 cond:
-    if (p[1] != 0xff) goto body;
-    p[0] = sp18;
-    if (r8 != 0) {
-        UnitActor_ConvertPathToAirborneCommands(self, buf);
+    if (movementCommand[1] != 0xff) goto body;
+    movementCommand[0] = lastDirection;
+    if (convertToAirborneCommands != 0) {
+        UnitActor_ConvertPathToAirborneCommands(actor, movementCommands);
     }
 }
