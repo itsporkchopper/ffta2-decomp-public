@@ -16150,7 +16150,7 @@ src/main/EfxCommon_LoadAuctionResources.c:
     complete
     .text       start:0x020d0f5c end:0x020d0f6c
 
-src/main/func_020cad48.c:
+src/main/WorldMap_StartMusicChangeThunk.c:
     complete
     .text       start:0x020cad48 end:0x020cad54
 
@@ -16158,7 +16158,7 @@ src/main/EfxCommon_LoadTitleResources.c:
     complete
     .text       start:0x020d0f88 end:0x020d0f98
 
-src/main/func_020cad54.c:
+src/main/WorldMap_IsMusicChangeCompleteThunk.c:
     complete
     .text       start:0x020cad54 end:0x020cad60
 
@@ -16166,7 +16166,7 @@ src/main/EfxCommon_CreateInstanceHandleThunk.c:
     complete
     .text       start:0x020d0f00 end:0x020d0f0c
 
-src/main/func_020cad60.c:
+src/main/WorldMap_SetAreaTextureVisibleThunk.c:
     complete
     .text       start:0x020cad60 end:0x020cad6c
 
@@ -21558,7 +21558,7 @@ src/main/Efx_RequestUnitPresentationResource.c:
     complete
     .text       start:0x02024c3c end:0x02024c50
 
-src/main/func_020c03d0.c:
+src/main/UnitSort_CompareAsEqualForMeanPrimaryResourceMode.c:
     complete
     .text       start:0x020c03d0 end:0x020c0430
 
