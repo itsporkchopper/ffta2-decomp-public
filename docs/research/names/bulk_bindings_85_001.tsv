@@ -1,0 +1,28 @@
+type	UiWindow_HandleChoiceRequest|type|O	UiChoiceRequestStateView	keep	The original state view retains common sequence storage while exposing host, copied list parameters and the signed child-window handle.
+type	UiWindow_HandleChoiceRequest|type|D	UiChoiceRequestParametersView	keep	The original 0x54-byte initialization view supplies a complete 0x4c-byte parameter copy plus the count, panel byte and callback host without changing any gaps.
+type	UiWindow_HandleChoiceRequest|type|M	UiChoiceRequestMessage	keep	The two-word message view dispatches lifecycle events and supplies the original initialization pointer.
+type	UiWindow_HandleChoiceRequest|type|Req	UiChoiceRequestCallback	keep	The original twelve-byte callback view carries command and index words plus active-result flags while the initial callback leaves its third word unwritten.
+field	UiWindow_HandleChoiceRequest|field:O.f7c|f7c	callbackHostAddress	keep	The word receives the initialization host address and supplies the original selection and result UiObj_CallHandler targets.
+field	UiWindow_HandleChoiceRequest|field:O.f80|f80	requestKind	keep	The original 0x81 byte selects UiWindow_StartChoiceRequest through the common request opener.
+field	UiWindow_HandleChoiceRequest|field:O.fa3|fa3	requestState	keep	The byte selects opening, active and closing paths while the original finalizer stores completed value 0x80.
+field	UiWindow_HandleChoiceRequest|field:O.fa8_1|fa8_1	advanceRequested	keep	UiSequence_RequestAdvance sets this bit and the original signed one-bit test begins closing the active choice request.
+field	UiWindow_HandleChoiceRequest|field:O.fa8_5|fa8_5	showTransitionComplete	keep	The original show-slot completion message five sets this signed bit before opening accepts child state two or three.
+field	UiWindow_HandleChoiceRequest|field:O.pac|pac	listWindowParameters	keep	The complete 0x4c-byte copy is passed to Obj_CreateListWindow with its original packed flags, raw fields and constructor mutations retained.
+field	UiWindow_HandleChoiceRequest|field:O.ff8|ff8	choiceCount	keep	The halfword supplies the original row-text collection and disabled-choice loops with no new bounds on their count.
+field	UiWindow_HandleChoiceRequest|field:O.ffa|ffa	lastChoiceIndex	keep	The halfword begins with the supplied initial selection byte and receives changed getter results after the original full-word comparison.
+field	UiWindow_HandleChoiceRequest|field:O.ffc|ffc	cancelTextPanelId	keep	The byte selects the optional text panel whose touch-state result three synthesizes child state nine only under the original list-state and touch gates.
+field	UiWindow_HandleChoiceRequest|field:O.f100|f100	listWindowId	keep	The signed word identifies the list window for state, choice and close operations while preserving the minus-one absent sentinel.
+field	UiWindow_HandleChoiceRequest|field:D.f1b|f1b	initialChoiceIndex	keep	The initialization byte is copied both within the list parameters and into the saved selection halfword without adding another clamp.
+field	UiWindow_HandleChoiceRequest|field:D.f4c|f4c	choiceCount	keep	The initialization halfword supplies the original count used for host row-text and disabled-flag requests.
+field	UiWindow_HandleChoiceRequest|field:D.f4e|f4e	cancelTextPanelId	keep	The initialization byte supplies the optional cancellation panel ID passed to the original qualified touch-state lookup.
+field	UiWindow_HandleChoiceRequest|field:D.f50|f50	callbackHostAddress	keep	The initialization word becomes the actual callback object address used for selection and result notifications.
+field	UiWindow_HandleChoiceRequest|field:M.d|d	initializationParameters	keep	The pointer is read by initialization case one for the original list-parameter copy and count, panel and host reads.
+field	UiWindow_HandleChoiceRequest|field:Req.a|a	choiceIndex	keep	The callback word carries the supplied initial index or full getter result while only the separate saved index is narrowed to a halfword.
+field	UiWindow_HandleChoiceRequest|field:Req.b|b	resultFlags	keep	The active callback flags word is cleared before selection handling and receives bit zero for state eight while the initial callback word stays unwritten.
+local	UiWindow_HandleChoiceRequest|local:UiWindow_HandleChoiceRequest:line67|p	initialChoiceCallback	keep	The exact stack record sends initial command 0xf and the saved choice index without initializing its third word.
+local	UiWindow_HandleChoiceRequest|local:UiWindow_HandleChoiceRequest:line68|q	choiceCallback	keep	The exact stack record sends changed-selection and result callbacks while retaining the original state-eight result bit.
+local	UiWindow_HandleChoiceRequest|local:UiWindow_HandleChoiceRequest:line69|d	requestParameters	keep	The exact local receives the initialization pointer supplying the 0x4c-byte copy and subsequent request metadata.
+local	UiWindow_HandleChoiceRequest|local:UiWindow_HandleChoiceRequest:line70|r	effectiveWindowState	keep	The local holds queried list states or the original touch-synthesized state nine before command 0x10 or 0x11 routing.
+local	UiWindow_HandleChoiceRequest|local:UiWindow_HandleChoiceRequest:line71|h	selectedChoiceIndex	keep	The signed local holds the choice getter result copied as a full callback word before comparison with and narrowing to the saved halfword.
+param	UiWindow_HandleChoiceRequest|param:UiWindow_HandleChoiceRequest|o	request	keep	The parameter supplies the original choice-request host, shared sequence state and list-window lifetime.
+param	UiWindow_HandleChoiceRequest|param:UiWindow_HandleChoiceRequest|m	message	keep	The parameter supplies the original lifecycle command and initialization pointer without changing handler ABI or unchecked dispatch behavior.

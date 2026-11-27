@@ -24,13 +24,12 @@ Run one tools/selftest.sh and check its exit before committing tools.
 Commit tools and docs separately from src. Run one tools/land.sh gate
 without pushing. Keep the verdict rows as the durable evidence.
 
-The first fifty-five landings covered 5077 verified aliases.
-The fifty-sixth adds 9 global names and 108 scoped bindings.
-Exact boundaries identify the font resource header fields.
-The tree has 9767/10162 global names and 14303 scoped bindings.
+The first fifty-six landings covered 5086 verified aliases.
+The fifty-seventh adds 4 global names and 114 scoped bindings.
+Exact boundaries identify the selected fields in the two unit-window records.
+The tree has 9771/10167 global names and 14417 scoped bindings.
 Verdict tables are under docs/research/names/. Use rebind.py for scoped maps.
 
-Next UI scopes are in bulk_bindings_83/ through bulk_bindings_86/.
-Projected unit-window fields are in bulk_unit_window_bounds_01/.
-The four SDK-class functions need stronger original producer or identity evidence.
+Next UI scopes are in bulk_bindings_87/ through bulk_bindings_92/.
+The next data candidates are in bulk_sub_screen_storage_bounds_01/.
 Run names.py stale before reusing packs.
