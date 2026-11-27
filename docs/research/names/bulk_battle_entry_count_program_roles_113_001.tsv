@@ -1,0 +1,2 @@
+func	func_0206a178	ScriptBuiltin_GetEntryUnitPlacementLimit	keep	Original native0x13a stores the backend value at VM+0x208 and returns status two while the decoded control program uses it for the unit-placement ceiling and number-pair limit with its separate zero handling preserved.
+func	func_02096d40	Battle_GetEntryUnitPlacementLimit	keep	Original backend reads entry-header byte three and conditionally subtracts filtered template units without reducing zero or one while the decoded placement and number-window consumers establish the returned limit role.

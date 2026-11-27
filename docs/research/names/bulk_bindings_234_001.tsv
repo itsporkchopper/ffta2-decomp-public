@@ -1,0 +1,32 @@
+field	EfxNode_ActivateFromResources|field:T.p|p	resourcePointers	keep	The original dereferences each table-slot pointer before indexing the node or element resource array with four-byte entries.
+type	EfxNode_ActivateFromResources|type|T	EfxActivationResourceTableSlotView	keep	This one-pointer view exposes only the array address used by the two original resource-table-slot globals.
+type	EfxNode_ActivateFromResources|type|P5	EfxActivationNodeResourceCapacityView	keep	This partial node-resource view exposes the original capacity halfword at +0x252 without classifying its opaque prefix.
+field	EfxNode_ActivateFromResources|field:L.f104|f104	sourceElementAddress	keep	The original stores the final stacked address at node+0x104 and initialization and update interpret it as the source element while retaining the signed carrier.
+field	EfxNode_ActivateFromResources|field:L.f10a|f10a	sequenceTag	keep	The original copies command+0xd to node+0x10a and EfxNode_HasSequenceTag compares this exact node byte.
+type	EfxNode_ActivateFromResources|type|L	EfxNodeActivationAccessView	keep	This partial node view exposes the source-element address, sequence tag and signed context while retaining its unknown return byte and gaps.
+field	EfxNode_ActivateFromResources|field:K.b|b	sequenceTag	keep	The original sequence-start path stores its selector tag at command+0xd and activation copies that byte to the node tag.
+type	EfxNode_ActivateFromResources|type|K	EfxCommandSequenceTagPrefixView	keep	This prefix exposes only the original command tag byte at +0xd without assigning meaning to its preceding bytes.
+param	EfxNode_ActivateFromResources|param:EfxNode_Find|a	compoundKey	keep	The original lookup compares its first argument with the complete compound key at node+0x10.
+param	EfxNode_ActivateFromResources|param:EfxNode_Find|b	commandEntryId	keep	The original lookup compares its second argument with the command-entry byte at node+0xe.
+param	EfxNode_ActivateFromResources|param:EfxNode_Find|c	nodeResourceId	keep	The original lookup compares its third argument with the node-resource identity byte at node+0xf.
+param	EfxNode_ActivateFromResources|param:EfxNode_Initialize|l	node	keep	The original initializer resets and populates the node supplied through physical r0.
+param	EfxNode_ActivateFromResources|param:EfxNode_Initialize|p	nodeResource	keep	The original initializer stores this resource pointer at node+0xec and reads its capacity, resource identity and controls.
+param	EfxNode_ActivateFromResources|param:EfxNode_Initialize|q	elementResource	keep	The original initializer stores this element resource at node+0xf0 and dispatches its kind to select the element-pool layout.
+param	EfxNode_ActivateFromResources|param:EfxNode_Initialize|a	emissionLifetimeTicks	keep	The original initializer stores physical r3 at node+0x1c and the updater tests that lifetime shifted left twelve against the accumulator.
+param	EfxNode_ActivateFromResources|param:EfxNode_Initialize|b	initialAccumulatorFx12	keep	The original first stacked initializer argument is stored unchanged as the node accumulator at +0x20.
+param	EfxNode_ActivateFromResources|param:EfxNode_Initialize|c	compoundKey	keep	The original second stacked initializer argument becomes the complete node compound key at +0x10.
+param	EfxNode_ActivateFromResources|param:EfxNode_Initialize|d	commandEntryId	keep	The original third stacked initializer argument is narrowed by STRB into the command-entry identity at node+0xe.
+param	EfxNode_ActivateFromResources|param:EfxNode_Initialize|e	sourceElementAddress	keep	The original final stacked initializer argument becomes node+0x104 and a nonzero source supplies its emitting-node signed context byte.
+param	EfxNode_ActivateFromResources|param:EfxNode_AddTransformKeyReference|a	compoundKey	keep	The original receiver matches this complete key in a reference record or stores it in the first unused record.
+param	EfxNode_ActivateFromResources|param:EfxNode_AddTransformKeyReference|b	contextIndex	keep	The original receiver compares the signed record byte with this context and narrows it with STRB when creating the reference.
+param	EfxNode_ActivateFromResources|param:Curve_EvaluateLinearIntegerChannel|p	integerChannel	keep	The original call evaluates the node resource first integer channel to obtain the immediate emission-loop bound.
+param	EfxNode_ActivateFromResources|param:Curve_EvaluateLinearIntegerChannel|n	evaluationIndex	keep	The original call supplies the activation input arithmetic-shifted right twelve as the signed integer-channel evaluation index.
+param	EfxNode_ActivateFromResources|param:EfxNode_EmitElement|l	node	keep	The original emission receiver reads and updates resource, free-list and active-list state through this node pointer.
+param	EfxNode_ActivateFromResources|param:EfxNode_EmitElement|t	emissionInputFx12	keep	The original emission receiver arithmetic-shifts this Fx12 input by twelve before curve evaluation.
+param	EfxNode_ActivateFromResources|param:EfxNode_EmitElement|s	sourceElementAddress	keep	The original emission receiver interprets a nonzero address as a source element for position and inherited state.
+param	EfxNode_ActivateFromResources|param:EfxNode_ActivateFromResources|idx	nodeResourceId	keep	The original uses this ID to index the node-resource array and forwards the same ID to node lookup.
+param	EfxNode_ActivateFromResources|param:EfxNode_ActivateFromResources|r2	emissionLifetimeTicks	keep	The original preserves incoming r2 as the initializer lifetime while scheduled callers supply the tick difference or zero.
+param	EfxNode_ActivateFromResources|param:EfxNode_ActivateFromResources|r3	activationInputFx12	keep	The original preserves incoming r3 for initial accumulator state and immediate emission count and element emission.
+param	EfxNode_ActivateFromResources|param:EfxNode_ActivateFromResources|s1	commandEntryId	keep	The original forwards this command-entry identity to lookup and initialization whose store narrows it to a byte.
+param	EfxNode_ActivateFromResources|param:EfxNode_ActivateFromResources|sourceObject	sourceElementAddress	keep	The original slot-activation caller passes its element address here and activation stores and forwards the unchanged signed address carrier.
+local	EfxNode_ActivateFromResources|local:EfxNode_ActivateFromResources:line24|i	emissionIndex	keep	The original signed loop index starts at zero and emits while below the sampled count without an added clamp.

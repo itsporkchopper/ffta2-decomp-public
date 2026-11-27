@@ -1,0 +1,2 @@
+data	data_0211c610	gScriptBuiltinRecordUnitTurnStartArgumentFormat	keep	Original sole literal in ScriptBuiltin_RecordUnitTurnStart passes this exact four-byte owner to the ITCM decoder which consumes one integer directive and terminates before the retained final alignment byte.
+data	data_0211c63c	gScriptBuiltinGetReplacementStockRecordIdArgumentFormat	keep	Original sole literal in ScriptBuiltin_GetReplacementStockRecordId passes this exact four-byte owner to the ITCM decoder which consumes one integer directive and terminates before the retained final alignment byte.
