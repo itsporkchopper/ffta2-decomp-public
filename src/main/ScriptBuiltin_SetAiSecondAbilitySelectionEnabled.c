@@ -4,7 +4,7 @@ typedef struct { u16 pad0[5]; u16 pad : 2; u16 f4 : 1; } X;
 extern const char data_0211d41c[];
 extern G *data_02131168;
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
-s32 func_020c1b9c(void *s)
+s32 ScriptBuiltin_SetAiSecondAbilitySelectionEnabled(void *s)
 {
     s32 a;
     ScriptVm_ReadArguments(s, data_0211d41c, &a);

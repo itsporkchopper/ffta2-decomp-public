@@ -1,7 +1,7 @@
 #include "types.h"
 extern struct { u32 f0; u8 pad[0x44]; u32 f48; } gNnsSoundCaptureThreadCreatedFlag;
 typedef struct G { u32 f0; u32 f4; u8 pad[0x18]; u32 f20; u32 f24; s32 f28; s32 f2c; } G;
-extern G data_021247bc;
+extern G gNnsSoundCaptureActive;
 extern u8 data_0212477c[];
 extern void SND_StopTimer(u32 a, u32 b, u32 c, u32 d);
 extern u32 SND_GetCurrentCommandTag(void);
@@ -14,7 +14,7 @@ extern void NNS_SndFreeAlarm(s32 a);
 extern void SND_SetOutputSelector(u32 a, u32 b, u32 c, u32 d);
 void NNSi_SndCaptureStop(void)
 {
-    G *g = &data_021247bc;
+    G *g = &gNnsSoundCaptureActive;
     BOOL f;
     u32 r;
     if (gNnsSoundCaptureThreadCreatedFlag.f48 == 0) return;

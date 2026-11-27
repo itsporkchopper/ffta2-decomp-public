@@ -1,38 +1,38 @@
 #include "types.h"
 
 typedef struct { s32 f0 : 1; s32 f1 : 1; s32 f2 : 1; s32 f3 : 1; } Fl;
-typedef struct { u8 id; u8 p1; s16 h2; s16 h4, h6, h8, ha; } Ec;
-typedef struct { Fl fl; s16 h4, h6, h8, ha; u8 pad[0x3c]; s16 h48, h4a; } Er;
+typedef struct { u8 id; u8 p1; s16 depth; s16 minimumX, minimumY, maximumX, maximumY; } Ec;
+typedef struct { Fl fl; s16 motionDeltaX, motionDeltaY, motionStepSpan, scaleXAdjustmentFx12; u8 pad[0x3c]; s16 oscillatingScaleXFx12, oscillatingScaleYFx12; } Er;
 typedef struct {
-    u8 id; u8 b1; u8 b2; u8 f3 : 5; u8 m3 : 3;
-    s16 h4, h6;
-    s16 v[4][2];
-    u16 h18, h1a;
-    u16 k[4];
-    s16 h24, h26;
-    Er *p28;
+    u8 id; u8 boundsGroupId; u8 textureRectIndex; u8 alpha : 5; u8 m3 : 3;
+    s16 xPosition, yPosition;
+    s16 vertexXY[4][2];
+    u16 textureWidthPixels, textureHeightPixels;
+    u16 vertexColors[4];
+    s16 scaleXFx12, scaleYFx12;
+    Er *motionState;
 } Ee;
-typedef struct { s16 h0, h2; u16 h4; u8 b6; u8 b7; u32 f8; } R;
-typedef struct { u8 c0, c1, c2; } Cr;
-typedef struct { u16 h0, h2; } Sp;
-typedef struct { u8 pad[6]; u8 b6; u8 p7[9]; u8 b10, b11; u8 p12[0x26]; u32 f38; } Pt;
+typedef struct { s16 viewOffsetX, viewOffsetY; u16 viewAngle; u8 alpha; u8 b7; u32 colorMode; } R;
+typedef struct { u8 red, green, blue; } Cr;
+typedef struct { u16 textureX, textureY; } Sp;
+typedef struct { u8 pad[6]; u8 textureFormat; u8 p7[9]; u8 textureWidthSizeCode, textureHeightSizeCode; u8 p12[0x26]; u32 textureAddress; } Pt;
 typedef struct {
     u8 p0[0xc];
-    s16 hc, he;
+    s16 parallaxOffsetX, parallaxOffsetY;
     u8 p10[0x2a];
-    u8 f3a;
+    u8 elementCount;
     u8 p3b[3];
-    u8 f3e;
+    u8 boundsGroupCount;
     u8 p3f;
     Fl fl;
     u8 p44[0x2c];
-    Pt *p70;
-    Ee *p74;
+    Pt *texture;
+    Ee *elements;
     u8 p78[4];
-    Ec *p7c;
-    u32 f80;
+    Ec *boundsGroups;
+    u32 weatherCommandDataAddress;
 } S;
-typedef struct { s16 s[8]; u16 c[4]; s32 w[8]; } Q;
+typedef struct { s16 vertexCoordinates[8]; u16 vertexColors[4]; s32 textureCoordinatesFx12[8]; } Q;
 
 extern R *Scene3D_GetEnvironmentLayer(u32);
 extern Cr *Scene3D_GetEnvironmentLayerColor(u32);
@@ -65,7 +65,7 @@ void Scene3D_DrawEnvironmentTextureElements(S *environmentContext)
     u32 one;
     u32 kk;
     signed long vertexIndex;
-    vu32 *b;
+    vu32 *geometryRegisterBase;
     s32 effectiveAlpha;
     s32 textureSCoordinates[4];
     s32 textureTCoordinates[4];
@@ -85,18 +85,18 @@ void Scene3D_DrawEnvironmentTextureElements(S *environmentContext)
     Ee *element;
     s16 viewX, viewY;
 
-    if (environmentContext->f80 == 0 || environmentContext->p70 == 0) {
+    if (environmentContext->weatherCommandDataAddress == 0 || environmentContext->texture == 0) {
         return;
     }
     environmentLayer = Scene3D_GetEnvironmentLayer(1);
     if (environmentLayer == 0) {
         return;
     }
-    if (environmentLayer->b6 <= 1) {
+    if (environmentLayer->alpha <= 1) {
         return;
     }
     Map_GetViewPosition(&viewX, &viewY);
-    Graphics_SetMapRelativeViewMatrix(environmentLayer->h0, environmentLayer->h2, environmentLayer->h4, 0);
+    Graphics_SetMapRelativeViewMatrix(environmentLayer->viewOffsetX, environmentLayer->viewOffsetY, environmentLayer->viewAngle, 0);
     W(0x4000440, 3);
     W(0x4000454, 0);
     W(0x4000440, 2);
@@ -104,10 +104,10 @@ void Scene3D_DrawEnvironmentTextureElements(S *environmentContext)
     W(0x400046c, 0x1000);
     W(0x400046c, 0x1000);
     W(0x400046c, 0x40000);
-    G3_TexImageParam(environmentContext->p70->b6, 1, environmentContext->p70->b10, environmentContext->p70->b11, 0, 0, 1, environmentContext->p70->f38);
+    G3_TexImageParam(environmentContext->texture->textureFormat, 1, environmentContext->texture->textureWidthSizeCode, environmentContext->texture->textureHeightSizeCode, 0, 0, 1, environmentContext->texture->textureAddress);
     {
-        u32 textureFormat = environmentContext->p70->b6;
-        u32 paletteAddress = UiTexture_GetPaletteAddress(environmentContext->p70, 0);
+        u32 textureFormat = environmentContext->texture->textureFormat;
+        u32 paletteAddress = UiTexture_GetPaletteAddress(environmentContext->texture, 0);
         W(0x40004ac, paletteAddress >> (4 - (textureFormat == 2)));
     }
     if (environmentContext->fl.f3) {
@@ -116,102 +116,102 @@ void Scene3D_DrawEnvironmentTextureElements(S *environmentContext)
         flag = 0;
     }
     layerColor = Scene3D_GetEnvironmentLayerColor(1);
-    boundsGroup = environmentContext->p7c;
+    boundsGroup = environmentContext->boundsGroups;
     boundsGroupIndex = 0;
     goto oc;
 ob:
-    offsetScalePercent = boundsGroup->h2;
+    offsetScalePercent = boundsGroup->depth;
     if (offsetScalePercent <= 1) {
         offsetScalePercent = 0;
     }
     offsetScalePercent = 100 - offsetScalePercent;
-    elementOffsetX = (environmentContext->hc * offsetScalePercent) / 100;
-    elementOffsetY = (environmentContext->he * offsetScalePercent) / 100;
-    element = environmentContext->p74;
-    b = (vu32 *)0x4000480;
+    elementOffsetX = (environmentContext->parallaxOffsetX * offsetScalePercent) / 100;
+    elementOffsetY = (environmentContext->parallaxOffsetY * offsetScalePercent) / 100;
+    element = environmentContext->elements;
+    geometryRegisterBase = (vu32 *)0x4000480;
     one = 1;
     kk = 0x1000;
     elementIndex = 0;
     goto ic;
 ib:
-    if (element->b1 != boundsGroup->id) goto nx;
-    textureRect = UiTexture_GetRect(environmentContext->p70, element->b2);
+    if (element->boundsGroupId != boundsGroup->id) goto nx;
+    textureRect = UiTexture_GetRect(environmentContext->texture, element->textureRectIndex);
     if (textureRect == 0) goto nx;
-    effectiveAlpha = element->f3;
-    if (environmentLayer->b6 != 0x1f) {
-        effectiveAlpha = (effectiveAlpha * environmentLayer->b6) / 31;
+    effectiveAlpha = element->alpha;
+    if (environmentLayer->alpha != 0x1f) {
+        effectiveAlpha = (effectiveAlpha * environmentLayer->alpha) / 31;
         if (effectiveAlpha <= 0) goto nx;
     }
     W(0x4000444, 0);
-    b[9] = ((flag | (environmentLayer->f8 << 4 | 0xc0)) | ((element->b1 % 4 + 0x17) << 24) | (effectiveAlpha << 16));
+    geometryRegisterBase[9] = ((flag | (environmentLayer->colorMode << 4 | 0xc0)) | ((element->boundsGroupId % 4 + 0x17) << 24) | (effectiveAlpha << 16));
     {
-        s32 textureStartS = textureRect != 0 ? textureRect->h0 : 0;
+        s32 textureStartS = textureRect != 0 ? textureRect->textureX : 0;
         s32 textureStartT;
         textureStartS = textureStartS << 12;
         textureSCoordinates[0] = textureStartS;
         textureSCoordinates[1] = textureStartS;
-        textureSCoordinates[2] = textureStartS + (element->h18 << 12);
+        textureSCoordinates[2] = textureStartS + (element->textureWidthPixels << 12);
         textureSCoordinates[3] = textureSCoordinates[2];
-        textureStartT = (textureRect != 0 ? textureRect->h2 : 0) << 12;
+        textureStartT = (textureRect != 0 ? textureRect->textureY : 0) << 12;
         textureTCoordinates[0] = textureStartT;
         textureTCoordinates[3] = textureStartT;
-        textureTCoordinates[1] = textureStartT + (element->h1a << 12);
-        scaleX = element->h24;
-        scaleY = element->h26;
+        textureTCoordinates[1] = textureStartT + (element->textureHeightPixels << 12);
+        scaleX = element->scaleXFx12;
+        scaleY = element->scaleYFx12;
         textureTCoordinates[2] = textureTCoordinates[1];
     }
-    if (element->p28 != 0) {
-        Er *r = element->p28;
-        if (r->fl.f1) {
-            scaleX = (scaleX * r->h48) >> 12;
-            scaleY = (scaleY * r->h4a) >> 12;
+    if (element->motionState != 0) {
+        Er *motionState = element->motionState;
+        if (motionState->fl.f1) {
+            scaleX = (scaleX * motionState->oscillatingScaleXFx12) >> 12;
+            scaleY = (scaleY * motionState->oscillatingScaleYFx12) >> 12;
         }
-        if (r->fl.f0 != 0 && scaleX != 0x1000) {
-            scaleX = (s16)(scaleX + r->ha);
+        if (motionState->fl.f0 != 0 && scaleX != 0x1000) {
+            scaleX = (s16)(scaleX + motionState->scaleXAdjustmentFx12);
         }
     }
-    if (environmentLayer->f8 != 0) {
-        vertexColor = (u16)(layerColor->c0 | (layerColor->c1 << 5) | (layerColor->c2 << 10));
+    if (environmentLayer->colorMode != 0) {
+        vertexColor = (u16)(layerColor->red | (layerColor->green << 5) | (layerColor->blue << 10));
     }
     if (Map_HasActiveRectangleCutouts() == 0) {
         vertexIndex = 0;
-        G3_Translate(element->h4 + elementOffsetX, element->h6 + elementOffsetY, boundsGroup->h2);
+        G3_Translate(element->xPosition + elementOffsetX, element->yPosition + elementOffsetY, boundsGroup->depth);
         G3_Scale(scaleX, scaleY, kk);
-        b[0x20] = 1;
+        geometryRegisterBase[0x20] = 1;
         goto vc;
     vb:
-        if (environmentLayer->f8 == 0) {
-            vertexColor = Color_ModulateBgr555WithRgba(layerColor, element->k[vertexIndex]);
+        if (environmentLayer->colorMode == 0) {
+            vertexColor = Color_ModulateBgr555WithRgba(layerColor, element->vertexColors[vertexIndex]);
         }
-        b[0] = vertexColor;
-        b[2] = (u32)(u16)(s16)(textureSCoordinates[vertexIndex] >> 8) | ((u32)(u16)(s16)(textureTCoordinates[vertexIndex] >> 8) << 16);
-        b[3] = (u16)element->v[vertexIndex][0] | ((u32)(u16)element->v[vertexIndex][1] << 16);
-        b[3] = 0;
+        geometryRegisterBase[0] = vertexColor;
+        geometryRegisterBase[2] = (u32)(u16)(s16)(textureSCoordinates[vertexIndex] >> 8) | ((u32)(u16)(s16)(textureTCoordinates[vertexIndex] >> 8) << 16);
+        geometryRegisterBase[3] = (u16)element->vertexXY[vertexIndex][0] | ((u32)(u16)element->vertexXY[vertexIndex][1] << 16);
+        geometryRegisterBase[3] = 0;
         vertexIndex++;
     vc:
         if (vertexIndex < 4) goto vb;
-        b[0x21] = 0;
+        geometryRegisterBase[0x21] = 0;
         goto pop;
     }
     vertexIndex = 0;
-    G3_Translate(0, 0, boundsGroup->h2);
+    G3_Translate(0, 0, boundsGroup->depth);
     goto sc_;
 sb:
-    sourceQuad.s[vertexIndex] = elementOffsetX + (element->h4 + (scaleX * element->v[vertexIndex][0]) / 4096);
-    sourceQuad.s[4 + vertexIndex] = elementOffsetY + (element->h6 + (scaleY * element->v[vertexIndex][1]) / 4096);
+    sourceQuad.vertexCoordinates[vertexIndex] = elementOffsetX + (element->xPosition + (scaleX * element->vertexXY[vertexIndex][0]) / 4096);
+    sourceQuad.vertexCoordinates[4 + vertexIndex] = elementOffsetY + (element->yPosition + (scaleY * element->vertexXY[vertexIndex][1]) / 4096);
     if (vertexIndex == 0) {
-        if (sourceQuad.s[vertexIndex] >= viewX + 0x100) goto sdone;
-        if (sourceQuad.s[4 + vertexIndex] >= viewY + 0xc0) goto sdone;
+        if (sourceQuad.vertexCoordinates[vertexIndex] >= viewX + 0x100) goto sdone;
+        if (sourceQuad.vertexCoordinates[4 + vertexIndex] >= viewY + 0xc0) goto sdone;
     } else if (vertexIndex == 2) {
-        if (sourceQuad.s[vertexIndex] <= viewX) goto sdone;
-        if (sourceQuad.s[4 + vertexIndex] <= viewY) goto sdone;
+        if (sourceQuad.vertexCoordinates[vertexIndex] <= viewX) goto sdone;
+        if (sourceQuad.vertexCoordinates[4 + vertexIndex] <= viewY) goto sdone;
     }
-    if (environmentLayer->f8 == 0) {
-        vertexColor = Color_ModulateBgr555WithRgba(layerColor, element->k[vertexIndex]);
+    if (environmentLayer->colorMode == 0) {
+        vertexColor = Color_ModulateBgr555WithRgba(layerColor, element->vertexColors[vertexIndex]);
     }
-    sourceQuad.c[vertexIndex] = vertexColor;
-    sourceQuad.w[vertexIndex] = textureSCoordinates[vertexIndex];
-    sourceQuad.w[4 + vertexIndex] = textureTCoordinates[vertexIndex];
+    sourceQuad.vertexColors[vertexIndex] = vertexColor;
+    sourceQuad.textureCoordinatesFx12[vertexIndex] = textureSCoordinates[vertexIndex];
+    sourceQuad.textureCoordinatesFx12[4 + vertexIndex] = textureTCoordinates[vertexIndex];
     vertexIndex++;
 sc_:
     z = 0;
@@ -225,21 +225,21 @@ sdone:
         rectangleCutoutCount = Map_GetRectangleCutoutCount();
         clippedQuadsEnd = Graphics_SubtractRectsFromTexturedColorQuad(&sourceQuad, rectangleCutouts, rectangleCutoutCount, clippedQuad);
         if (clippedQuadsEnd != clippedQuad) {
-            b[0x20] = 1;
+            geometryRegisterBase[0x20] = 1;
             do {
                 vertexIndex = 0;
                 goto ec_;
             eb_:
-                b[0] = clippedQuad->c[vertexIndex];
-                b[2] = (u32)(u16)(s16)(clippedQuad->w[vertexIndex] >> 8) | ((u32)(u16)(s16)(clippedQuad->w[4 + vertexIndex] >> 8) << 16);
-                b[3] = (u16)clippedQuad->s[vertexIndex] | ((u32)(u16)clippedQuad->s[4 + vertexIndex] << 16);
-                b[3] = z;
+                geometryRegisterBase[0] = clippedQuad->vertexColors[vertexIndex];
+                geometryRegisterBase[2] = (u32)(u16)(s16)(clippedQuad->textureCoordinatesFx12[vertexIndex] >> 8) | ((u32)(u16)(s16)(clippedQuad->textureCoordinatesFx12[4 + vertexIndex] >> 8) << 16);
+                geometryRegisterBase[3] = (u16)clippedQuad->vertexCoordinates[vertexIndex] | ((u32)(u16)clippedQuad->vertexCoordinates[4 + vertexIndex] << 16);
+                geometryRegisterBase[3] = z;
                 vertexIndex++;
             ec_:
                 if (vertexIndex < 4) goto eb_;
                 clippedQuad++;
             } while (clippedQuad != clippedQuadsEnd);
-            b[0x21] = 0;
+            geometryRegisterBase[0x21] = 0;
         }
     }
 pop:
@@ -248,10 +248,10 @@ nx:
     elementIndex++;
     element++;
 ic:
-    if (elementIndex < environmentContext->f3a) goto ib;
+    if (elementIndex < environmentContext->elementCount) goto ib;
     boundsGroupIndex++;
     boundsGroup++;
 oc:
-    if (boundsGroupIndex < environmentContext->f3e) goto ob;
+    if (boundsGroupIndex < environmentContext->boundsGroupCount) goto ob;
     W(0x4000448, 1);
 }
