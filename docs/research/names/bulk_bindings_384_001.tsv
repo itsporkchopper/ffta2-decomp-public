@@ -1,0 +1,42 @@
+field	Unit_BuildAbilityRows|field:AbilityListQueryView.b26|b26	buildRAbilityRows	keep	The original tests this signed one-bit field before tail-dispatching to the R row builder and retains its priority over the P bit.
+field	Unit_BuildAbilityRows|field:AbilityListQueryView.b27|b27	buildPAbilityRows	keep	The original tests this signed one-bit field for the P row builder only after the R dispatch bit is clear.
+field	Unit_BuildAbilityRows|field:AbilityListRowView.f0|f0	hasBaseCost	keep	The original stores base-cost-byte nonzero in this bit and the usable-row filter gates its resource-budget comparison with it.
+field	Unit_BuildAbilityRows|field:AbilityListRowView.f2|f2	showCostOrItemCount	keep	The original sets this bit for item-count or calculated-cost values and the battle menu uses it to display the row numeric value.
+field	Unit_BuildAbilityRows|field:AbilityListRowView.f4|f4	disabled	keep	The original combines learning and requirement failures into this bit which usable-row filtering and battle-menu disabling consume.
+field	Unit_BuildAbilityRows|field:AbilityRecordView.b22|b22	usesItemCount	keep	The original tests this record bit to obtain the row value through the item-count receiver rather than the cost path.
+param	Unit_BuildAbilityRows|param:MI_CpuFill8|p	destination	keep	The original passes the nonnull ordinary output buffer as the byte-fill destination.
+param	Unit_BuildAbilityRows|param:MI_CpuFill8|v	fillValue	keep	The original supplies zero as the ordinary-row byte-fill value.
+param	Unit_BuildAbilityRows|param:MI_CpuFill8|n	byteCount	keep	The original passes positive row capacity times eight as the byte-clear count without changing its signed-capacity guard.
+param	Unit_BuildAbilityRows|param:Unit_GetProperty|w	unit	keep	The original passes this unit to its type and raw-flag property checks.
+param	Unit_BuildAbilityRows|param:Unit_GetProperty|k	propertyId	keep	The original supplies property selectors six or eight through this signed getter argument.
+param	Unit_BuildAbilityRows|param:Unit_BuildRAbilityRows|n	clearRowCount	keep	The original R receiver uses this value only for clearing eight bytes per row and never bounds its accepted-row writes with it.
+param	Unit_BuildAbilityRows|param:Unit_BuildRAbilityRows|out	outputRows	keep	The original R receiver writes accepted eight-byte rows through this pointer without adding a null-output guard.
+param	Unit_BuildAbilityRows|param:Unit_BuildRAbilityRows|w	unit	keep	The original R receiver queries this unit equipped R ability and forwards the unit to its learning filter.
+param	Unit_BuildAbilityRows|param:Unit_BuildRAbilityRows|f	query	keep	The original R receiver reads this query and forwards the same pointer to its learning filter.
+param	Unit_BuildAbilityRows|param:Unit_BuildPAbilityRows|n	clearRowCount	keep	The original P receiver uses this value only for clearing eight bytes per row and never bounds its accepted-row writes with it.
+param	Unit_BuildAbilityRows|param:Unit_BuildPAbilityRows|out	outputRows	keep	The original P receiver writes accepted eight-byte rows through this pointer without adding a null-output guard.
+param	Unit_BuildAbilityRows|param:Unit_BuildPAbilityRows|w	unit	keep	The original P receiver queries this unit equipped P ability and forwards the unit to its learning filter.
+param	Unit_BuildAbilityRows|param:Unit_BuildPAbilityRows|f	query	keep	The original P receiver reads this query and forwards the same pointer to its learning filter.
+param	Unit_BuildAbilityRows|param:AbilityEntry_GetData|i	entryIndex	keep	The original passes its inclusive group-entry index to the receiver that selects a twelve-byte table entry.
+param	Unit_BuildAbilityRows|param:AbilityData_GetRecord|id	abilityId	keep	The original passes the entry ability ID to the receiver that selects a 52-byte ability record.
+param	Unit_BuildAbilityRows|param:Unit_TestAbilityRowInclusion|w	unit	keep	The inclusion receiver tests this unit and forwards it into the learning-filter path.
+param	Unit_BuildAbilityRows|param:Unit_TestAbilityRowInclusion|id	abilityId	keep	The inclusion receiver tests this ability ID for zero and its ordinary range before record lookup or learning filtering.
+param	Unit_BuildAbilityRows|param:Unit_TestAbilityRowInclusion|a	abilityEntryIndex	keep	The original third argument is the current ability-entry index forwarded to the learning-progress pointer lookup.
+param	Unit_BuildAbilityRows|param:Unit_TestAbilityRowInclusion|f	query	keep	The inclusion receiver reads this query and forwards it unchanged into the learning filter.
+param	Unit_BuildAbilityRows|param:Unit_TestAbilityRowInclusion|out	rowDisabledOut	keep	The original supplies the disabled temporary address and the learning filter can set it for unavailable or unlearned progress states.
+param	Unit_BuildAbilityRows|param:Unit_CheckAbilityEquipmentRequirement|w	unit	keep	The equipment receiver scans this unit five equipped-item halfwords while preserving the unused extra prototype arguments.
+param	Unit_BuildAbilityRows|param:Unit_CheckAbilityEquipmentRequirement|v	equipmentRequirement	keep	The original passes the ability equipment-requirement halfword for the receiver exact-ID and equipment-mask checks.
+param	Unit_BuildAbilityRows|param:Unit_CheckAbilityCondition|w	unit	keep	The original passes this unit into the condition receiver tile, type and raw-flag checks.
+param	Unit_BuildAbilityRows|param:Unit_CheckAbilityCondition|k	conditionCode	keep	The original second argument is the ability condition byte and the other raw mode arguments remain unchanged.
+param	Unit_BuildAbilityRows|param:Unit_TestFlagSafe|w	unit	keep	The original passes this unit into the guarded flag lookup for its additional restriction.
+param	Unit_BuildAbilityRows|param:Unit_TestFlagSafe|v	flagId	keep	The original supplies raw unit flag ID three here without classifying that flag.
+param	Unit_BuildAbilityRows|param:Unit_GetAbilityItemCount|w	unit	keep	The item-count receiver uses this unit to choose availability or owned-count behavior while preserving the unused extra mode argument.
+param	Unit_BuildAbilityRows|param:Unit_GetAbilityItemCount|id	abilityId	keep	The item-count receiver converts this ability ID to the corresponding inventory item before its availability or count query.
+param	Unit_BuildAbilityRows|param:Unit_CalculateAbilityCost|w	unit	keep	The cost receiver uses this unit equipment and flags when modifying the ability base cost.
+param	Unit_BuildAbilityRows|param:Unit_CalculateAbilityCost|id	abilityId	keep	The cost receiver looks up this ability ID for its base-cost byte.
+param	Unit_BuildAbilityRows|param:Unit_BuildAbilityRows|out	outputRows	keep	The ordinary path optionally clears and writes eight-byte rows here while retaining count-only behavior and the original R/P dispatch contracts.
+local	Unit_BuildAbilityRows|local:Unit_BuildAbilityRows:line82|cnt	rowCount	keep	The original accepted-row count narrows each increment to sixteen bits and retains the ordinary-path capacity comparison.
+local	Unit_BuildAbilityRows|local:Unit_BuildAbilityRows:line83|i	entryIndex	keep	The original signed loop index covers the group first entry through its inclusive last entry and is stored in each row.
+local	Unit_BuildAbilityRows|local:Unit_BuildAbilityRows:line87|b1c	rowDisabled	keep	The original initializes this temporary to zero and merges learning and requirement failures before storing its low bit as row disabled.
+local	Unit_BuildAbilityRows|local:Unit_BuildAbilityRows:line87|b14	costOrItemCount	keep	The original retains the item availability/count or calculated cost in this byte carrier before the row value store.
+local	Unit_BuildAbilityRows|local:Unit_BuildAbilityRows:line87|b10	showCostOrItemCount	keep	The original sets this temporary for item-count and nonzero-base-cost paths before copying its low bit into the row value-display flag.

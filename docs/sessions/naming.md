@@ -24,11 +24,11 @@ Run one tools/selftest.sh and check its exit before committing tools.
 Commit tools and docs separately from src. Run one tools/land.sh gate
 without pushing. Keep the verdict rows as the durable evidence.
 
-The first 119 landings covered 5282 verified aliases.
-Batch 120 adds 2 global names and 132 scoped bindings.
-The tree has 9965/10275 global names and 23581 scoped bindings.
+The first 120 landings covered 5284 verified aliases.
+Batch 121 adds 126 scoped bindings.
+The tree has 9965/10275 global names and 23707 scoped bindings.
 Verdict tables are under docs/research/names/. Use rebind.py for scoped maps.
 
-Movement avoidance, event battle state and ability scopes are in bulk_bindings_382/ through 384/.
-The selected-area byte and footprint predicate verdicts are in packs 142 and 143.
+Replacement, command and actor visual scopes are in bulk_bindings_386/ through 389/.
+Original flag tests with unresolved policy stay in pack 144.
 Run names.py stale before reusing packs.
