@@ -35,7 +35,7 @@ extern MenuWidgetLayoutRectAccess *UiElements_BuildFromLayout(void *a, u32 b, u3
 extern MenuWidgetVisibilityElementAccess *UiElement_FindById(void *a, u32 b);
 extern void UiElement_SetVisibleWithChildren(MenuWidgetVisibilityElementAccess *o, u8 a);
 extern u32 Graphics_AdvancePolygonId(void);
-extern void func_020e6550(MenuWidgetVisibilityElementAccess *o, u32 a, u32 b);
+extern void UiElement_ApplyReferencedImageListAttributesThunk(MenuWidgetVisibilityElementAccess *o, u32 a, u32 b);
 extern void MenuWidget_SetContentPanelVariant(MenuWidgetContentPanelAccess *a, u32 b, u32 c);
 extern void MenuWidget_RefreshEntryContentPanel(MenuWidgetContentPanelAccess *a);
 extern void UiObj_SetRect(MenuWidgetContentPanelAccess *a, s32 b, s32 c, u32 d, u32 e);
@@ -97,7 +97,7 @@ bdy:
             }
             UiElement_SetVisibleWithChildren(element, visible);
             if (visible != 0 && data_ov007_02142970[0] != 2) {
-                func_020e6550(element, 2, Graphics_AdvancePolygonId());
+                UiElement_ApplyReferencedImageListAttributesThunk(element, 2, Graphics_AdvancePolygonId());
             }
         }
         elementIndex++;

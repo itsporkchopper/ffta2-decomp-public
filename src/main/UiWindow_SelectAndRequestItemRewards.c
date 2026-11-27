@@ -1,13 +1,13 @@
 #include "types.h"
 typedef struct { u8 pad[0x85]; u8 b85; u16 h86[3]; } O;
-extern const u16 data_0211b650[];
-extern const u16 data_0211b658[];
+extern const u16 gUiWindowItemRewardSelectionThresholds[];
+extern const u16 gUiWindowItemRewardCounterVariableIds[];
 extern u32 func_020d3a5c(void);
-extern u32 func_020f6458(void);
+extern u32 MenuWidget_GetItemRewardCount(void);
 extern u32 SaveData_GetByteVariable(u32 a);
 extern void SaveData_SetByteVariable(u32 a, u8 b);
 extern u32 Rand_NextU32(u32 a);
-extern u16 *func_020cb930(u32 a);
+extern u16 *MenuWidget_GetItemRewardSelectionRecord(u32 a);
 extern void Inventory_AdjustQuantity(u32 a, u32 b);
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
@@ -24,26 +24,26 @@ void UiWindow_SelectAndRequestItemRewards(O *o)
     i = 0;
     goto c1;
 b1:
-    if (func_020d3a5c() <= data_0211b650[i]) goto e1;
+    if (func_020d3a5c() <= gUiWindowItemRewardSelectionThresholds[i]) goto e1;
     i++;
 c1:
     if (i < 4) goto b1;
 e1:
     n = ((i + 1) * 10) & 0xff;
-    w = func_020f6458();
+    w = MenuWidget_GetItemRewardCount();
     o->b85 = w;
     if ((w & 0xff) > 3) o->b85 = 3;
     i = 0;
     goto c2;
 b2:
-    id = data_0211b658[i];
+    id = gUiWindowItemRewardCounterVariableIds[i];
     v = SaveData_GetByteVariable(id);
     if ((s32)v >= (s32)n) {
         v = (Rand_NextU32(0) >> 16) % n;
     } else {
         SaveData_SetByteVariable(id, v + 1);
     }
-    p = func_020cb930(v);
+    p = MenuWidget_GetItemRewardSelectionRecord(v);
     switch (i) {
     case 0: x = p[0]; break;
     case 1: x = p[1]; break;

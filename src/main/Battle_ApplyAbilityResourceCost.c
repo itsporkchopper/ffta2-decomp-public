@@ -7,7 +7,7 @@ typedef struct { u8 pad[0x38]; Ent *f38; } B;
 extern s32 Unit_GetProperty(Ent *e, s32 b);
 extern s32 SaveData_GetByteVariable(s32 v);
 extern s32 Unit_CalculateAbilityCost(Ent *e, u32 v);
-extern s32 func_020b5254(Ent *e);
+extern s32 Unit_UsesAlternateAbilityCostResource(Ent *e);
 extern void BattleCalc_CallFunction(void *q, s32 n, s32 x, const char *fmt, ...);
 extern const char gBattleAbilityResourceCostArgumentFormat[];
 
@@ -25,7 +25,7 @@ s32 Battle_ApplyAbilityResourceCost(u8 *self, A *a, B *b, s32 c, s32 d)
     } else if (c == 0 && a->y == 0 && a->fl && b->f38) {
         s32 n = Unit_CalculateAbilityCost(b->f38, (u16)a->fc);
         if (n != 0) {
-            if (func_020b5254(b->f38) != 0) {
+            if (Unit_UsesAlternateAbilityCostResource(b->f38) != 0) {
                 if (b->f38->f34 - n <= 0) return -1;
                 BattleCalc_CallFunction(self + 0x6c + 0xc400, 0, 0x4002, gBattleAbilityResourceCostArgumentFormat, b->f38, n, d);
             } else {

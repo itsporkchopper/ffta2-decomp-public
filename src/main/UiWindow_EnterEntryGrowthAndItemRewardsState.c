@@ -28,8 +28,8 @@ extern s32 ResourceLoad_GetFilePayloadByKey(s32, const char *);
 extern u16 *SystemData_GetEntryResourceRecord(u16);
 extern s32 UiWindow_CreateEntryUnitGrowthResultsWindow(u16, s32, s32, s32, s32, s32);
 extern u32 *func_020bca7c(void);
-extern void func_020f6468(s32);
-extern s32 func_020f6458(void);
+extern void MenuWidget_AdjustItemRewardCount(s32);
+extern s32 MenuWidget_GetItemRewardCount(void);
 extern s32 UiWindow_CreateItemRewardList(s32);
 extern void UiObj_RequestDestroy(W *);
 
@@ -64,8 +64,8 @@ void UiWindow_EnterEntryGrowthAndItemRewardsState(W *self, s32 st)
         if (r4 == 0) {
             break;
         }
-        func_020f6468(1);
-        if (func_020f6458() == 0) {
+        MenuWidget_AdjustItemRewardCount(1);
+        if (MenuWidget_GetItemRewardCount() == 0) {
             break;
         }
         *(u32 *)&self->fl |= 0x10;

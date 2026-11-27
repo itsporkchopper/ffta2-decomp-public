@@ -72,7 +72,7 @@ extern s32 ItemSelect_DrawItemListRow();
 extern Z *UiElements_BuildFromLayout(void *a, void *b, s32 c, void *d);
 extern E *UiElement_FindById(void *p, u32 id);
 extern void UiList_SetItemDrawCallback(void *p, void *fn);
-extern s32 func_020e524c(u32 v);
+extern s32 ResourceLoad_GetItemIconTexture(u32 v);
 extern void UiImage_SetTexture(void *p, s32 v);
 extern void *Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
 extern void Mem_Free(void *p);
@@ -117,7 +117,7 @@ u32 ItemSelect_HandleListPanelMessage(O *o, Msg *m)
         if (o->f1e8 != 0) o->f1e8->bbf = bv;
         *(u32 *)((u8 *)o + 0x80) = 0;
         UiElement_FindById(o->f24, 0x2a)->f8 &= ~0x400000;
-        r7 = func_020e524c(a->f10);
+        r7 = ResourceLoad_GetItemIconTexture(a->f10);
         UiImage_SetTexture(UiElement_FindById((u8 *)(o->f1e8 ? o->f1e8->f7c : 0) + 0x24, 0x10), r7);
         o->f1e4 = Mem_AllocFromHeap(5, 0x400, 5, 0);
         UiObj_SetRect(o, z->h4, z->h6, z->h8, z->ha);

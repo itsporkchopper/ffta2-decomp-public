@@ -5,7 +5,7 @@ typedef struct { s32 f0; Q *f4; } G;
 extern G gUiWindows;
 extern void UiWindow_SetRequestObjectCurrent(s32, s32);
 
-void func_020dafbc(s32 a)
+void UiWindow_SetChildChoiceRequestCurrentSuppressed(s32 a)
 {
     Q *q = gUiWindows.f4;
     s32 v;

@@ -30,7 +30,7 @@ extern u32 Unit_AreFlagsAllowedForAbility(u32, u32);
 extern Obj *AbilityData_GetRecord(u32);
 extern u32 func_020621f8(u32);
 extern u32 Unit_CalculateAbilityCost(u32, u32);
-extern u32 func_020b5254(u32);
+extern u32 Unit_UsesAlternateAbilityCostResource(u32);
 extern u32 func_02048b24(u32);
 extern u32 func_02048b88(u32);
 extern u32 func_02048b6c(u32);
@@ -86,7 +86,7 @@ u32 Battle_CheckReactionAbilityWithFlagSet(u32 a, u32 b, u32 c, u8 d, s8 e, s8 f
         if (o->b12 == 0) return 0;
         {
             u32 q = Unit_CalculateAbilityCost(b, g);
-            if (func_020b5254(b) != 0) {
+            if (Unit_UsesAlternateAbilityCostResource(b) != 0) {
                 if (!(Unit_GetProperty(b, 0x1d) > q)) return 0;
             } else {
                 if (Unit_GetProperty(b, 0x1f) < q) return 0;

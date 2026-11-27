@@ -1,7 +1,7 @@
 #include "types.h"
 extern s32 SaveData_GetByteVariable(s32);
 extern void SaveData_SetByteVariable(s32, u32);
-void func_020f6468(s32 d)
+void MenuWidget_AdjustItemRewardCount(s32 d)
 {
     s32 v = SaveData_GetByteVariable(0xe);
     v += d;

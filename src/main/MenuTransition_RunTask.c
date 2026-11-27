@@ -6,7 +6,7 @@ typedef struct {
     void (*cb)(s32);
 } Cb;
 
-extern s32 data_0211e718;
+extern s32 gMenuTransitionBlackFadeEnabled;
 extern struct { u32 f0; u32 f4; u32 f8; u32 fc; } gMenuGraphicsControl;
 
 #define XC2(a, b) a##b
@@ -52,7 +52,7 @@ b0:
 c0:
     if (Graphics_IsScreenFadeComplete(2) == 0) goto b0;
     if (Graphics_GetScreenBlendBrightness(2) != 0) goto b0;
-    if (data_0211e718 != 0) {
+    if (gMenuTransitionBlackFadeEnabled != 0) {
         Graphics_FadeToBlack(2, 0xa);
     } else {
         Graphics_FadeToWhite(2, 0xa);
@@ -189,11 +189,11 @@ b1:
     p->cb(1);
 e1:
     if (gMenuGraphicsControl.fc != 0) goto b1;
-    if (data_0211e718 != 0) {
+    if (gMenuTransitionBlackFadeEnabled != 0) {
         func_020880bc(2, 0xa);
     } else {
         func_020880f0(2, 0xa);
-        data_0211e718 = 1;
+        gMenuTransitionBlackFadeEnabled = 1;
     }
     goto e2;
 b2:

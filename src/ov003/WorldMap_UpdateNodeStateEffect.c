@@ -45,7 +45,7 @@ extern s32 SaveData_GetByteVariable(u16 a);
 extern s32 SaveData_GetFlag(u16 a);
 extern void SaveData_SetFlag(u16 a, s32 b);
 extern void SaveData_SetByteVariable(u16 a, s32 b);
-extern s32 func_020d0f00(u8 a, void *b, void *c);
+extern s32 EfxCommon_CreateInstanceHandleThunk(u8 a, void *b, void *c);
 extern void EfxCommon_StartCachedInstanceSequenceFromByteId(s32 a, s32 b);
 extern void Efx_RequestHandleRelease(s32 a);
 extern void WorldMap_PlaySound(s32 a);
@@ -92,7 +92,7 @@ void WorldMap_UpdateNodeStateEffect(s32 a, s32 i, s32 c, s32 *f1, s32 *f2)
             case 1:
                 Efx_RequestHandleRelease(h);
                 e->f14 = 9;
-                v = func_020d0f00(9, &e->o->f14[0], &e->o->f4c);
+                v = EfxCommon_CreateInstanceHandleThunk(9, &e->o->f14[0], &e->o->f4c);
                 e->o->h = v;
                 EfxCommon_StartCachedInstanceSequenceFromByteId(v, 3);
                 e->f1e = 2;
@@ -166,7 +166,7 @@ void WorldMap_UpdateNodeStateEffect(s32 a, s32 i, s32 c, s32 *f1, s32 *f2)
                 break;
             }
             o->f4c = 0x1f;
-            o->h = func_020d0f00(r, &o->f14[0], &o->f4c);
+            o->h = EfxCommon_CreateInstanceHandleThunk(r, &o->f14[0], &o->f4c);
             {
                 s32 s;
                 if (SaveData_GetFlag(a + 0x58d) != 0) {

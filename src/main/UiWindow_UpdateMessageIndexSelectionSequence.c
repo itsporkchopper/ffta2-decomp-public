@@ -14,7 +14,7 @@ typedef struct {
 extern struct { s32 f0; s32 f4; } gUiWindows;
 extern s32 UiWindow_IsRequestComplete(void);
 extern void UiWindow_DestroyRequest(s32);
-extern void func_020dafbc(s32);
+extern void UiWindow_SetChildChoiceRequestCurrentSuppressed(s32);
 extern s32 MenuGraphics_PollLowerSubDisplayTextTransition(void);
 extern s32 ResourceLoad_ReleaseAndRestoreDisplacedCommonBanks(s32);
 extern void UiObj_RequestDestroy(O *);
@@ -32,7 +32,7 @@ void UiWindow_UpdateMessageIndexSelectionSequence(O *o)
         o->fd0 = 0;
         if (o->b7e == 0) {
             o->st = 1;
-            func_020dafbc(0);
+            UiWindow_SetChildChoiceRequestCurrentSuppressed(0);
             return;
         }
         o->fc4 = 0x3c;

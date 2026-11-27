@@ -11,7 +11,7 @@ extern W *UiElement_FindById(void *a, s32 b);
 extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
 extern void UiObj_ConfigureTransitions(void *o, void *t);
 extern void UiObj_ShowTree(void *o);
-extern void func_020e6550(void *a, s32 b, s32 c);
+extern void UiElement_ApplyReferencedImageListAttributesThunk(void *a, s32 b, s32 c);
 extern void UiWindow_AnimateItemRewardIndicator(void *o);
 extern void Stub_ReturnZero(void *o, s32 a);
 s32 UiWindow_HandleItemRewardIndicatorMessage(O *o, M *m)
@@ -48,7 +48,7 @@ s32 UiWindow_HandleItemRewardIndicatorMessage(O *o, M *m)
         UiWindow_AnimateItemRewardIndicator(o);
         break;
     case 10:
-        func_020e6550(UiElement_FindById(o->b24, 0), 0, 0);
+        UiElement_ApplyReferencedImageListAttributesThunk(UiElement_FindById(o->b24, 0), 0, 0);
         break;
     case 6:
         o->b7c = 6;

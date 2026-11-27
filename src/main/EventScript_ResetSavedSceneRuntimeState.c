@@ -17,7 +17,7 @@ extern void func_020bd1e0(void);
 extern void Map_ResetSavedAnimationStates(void);
 extern void *func_020bca7c(void);
 extern void SaveData_SetSelectedMessageIndex(s32 a);
-extern void func_02091b88(s32 a);
+extern void EventScript_SetEntryResultRosterFallbackRequested(s32 a);
 extern void func_020bc948(void);
 
 void EventScript_ResetSavedSceneRuntimeState(void)
@@ -34,6 +34,6 @@ void EventScript_ResetSavedSceneRuntimeState(void)
     SaveData_SetSelectedMessageIndex(0);
     ((Q *)func_020bca7c())->f14cc = 0;
     ((Q *)func_020bca7c())->f14ce = 0;
-    func_02091b88(0);
+    EventScript_SetEntryResultRosterFallbackRequested(0);
     func_020bc948();
 }

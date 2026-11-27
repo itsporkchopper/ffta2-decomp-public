@@ -2,13 +2,13 @@
 typedef struct S S;
 struct S { u8 pad0[0x7c]; u8 b7c; u8 pad7d[3]; u16 h80; u16 h82; u8 b84; u8 b85; u16 h86[3]; u8 pad8c[4]; S *f90; S *f94[3]; u32 fa0; u32 fa4; };
 extern u32 ResourceLoad_GetSoundPlayerByKey(u32 a, s32 b);
-extern u32 func_020e524c(u32 a);
+extern u32 ResourceLoad_GetItemIconTexture(u32 a);
 extern void SndPlayer_Start(u32 a, s32 b);
 extern void SndPlayer_FadeVolume(u32 a, s32 b, s32 c);
 extern S *UiWindow_CreateItemRewardIndicator(u32 a);
-extern s32 func_020fecbc(S *a);
+extern s32 UiWindow_IsItemRewardRowLoadComplete(S *a);
 extern S *UiWindow_CreateItemRewardRow(u8 a, u16 b, u32 c, u32 d);
-extern void func_020fecd0(S *a, u32 b);
+extern void UiWindow_RequestItemRewardRowHide(S *a, u32 b);
 extern S *UiObj_DestroyIfClosed(S *a);
 extern void UiObj_HideTree(S *a);
 extern u32 Pad_GetPressed(void);
@@ -45,9 +45,9 @@ void UiWindow_UpdateItemRewardList(S *o)
             return;
         }
         if (o->b84 != 0) {
-            if (func_020fecbc(o->f94[o->b84 - 1]) == 0) return;
+            if (UiWindow_IsItemRewardRowLoadComplete(o->f94[o->b84 - 1]) == 0) return;
         }
-        r4 = func_020e524c(o->fa4);
+        r4 = ResourceLoad_GetItemIconTexture(o->fa4);
         o->f94[o->b84] = UiWindow_CreateItemRewardRow(o->b84, o->h86[o->b84], r4, o->fa0);
         o->b84++;
         if (o->b84 != o->b85) {
@@ -82,7 +82,7 @@ void UiWindow_UpdateItemRewardList(S *o)
         r6 = 0;
         goto c2;
     b2:
-        func_020fecd0(o->f94[i], r6);
+        UiWindow_RequestItemRewardRowHide(o->f94[i], r6);
         i++;
     c2:
         if (i < o->b85) goto b2;

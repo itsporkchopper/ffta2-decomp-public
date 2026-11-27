@@ -16,7 +16,7 @@ extern void MI_CpuFill8(void *a, u32 b, u32 c);
 extern u32 ResourceLoad_Start(void *a, s32 b, void *c);
 extern void ResourceLoad_RequestDestroy(u32 a);
 extern u32 ResourceLoad_GetSoundPlayerByKey(u32 a, s32 b);
-extern u32 func_020e524c(u32 a);
+extern u32 ResourceLoad_GetItemIconTexture(u32 a);
 extern void SndPlayer_Start(u32 a, s32 b);
 extern void SndPlayer_FadeVolume(u32 a, s32 b, s32 c);
 extern void func_020cad60(s32 a);
@@ -74,7 +74,7 @@ s32 UiWindow_HandleEntryResultsListMessage(O *o, M *m)
         }
         o->fd4 = UiElement_FindById((u8 *)o + 0x24, 0x48)->f14;
         UiList_SetItemDrawCallback(o->fd4, UiWindow_DrawEntryResultsListRow);
-        v = func_020e524c(o->fe4);
+        v = ResourceLoad_GetItemIconTexture(o->fe4);
         if (o->fd4 != 0) {
             w = *(u32 *)((u8 *)o->fd4 + 0x7c);
         } else {

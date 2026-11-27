@@ -135,103 +135,103 @@ extern const char gScriptBuiltinUnitBattleSlotProperty51WriteArgumentFormat[];
 extern const char gScriptBuiltinUnitBattleSlotProperty68UnitWriteArgumentFormat[];
 extern const char gScriptBuiltinUnitBattleSlotProperty53WriteArgumentFormat[];
 extern const char gScriptBuiltinUnitProperty39IndexedWriteArgumentFormat[];
-extern const char data_0211d948[];
-extern const char data_0211d950[];
-extern const char data_0211d958[];
-extern const char data_0211d960[];
-extern const char data_0211d968[];
-extern const char data_0211d970[];
-extern const char data_0211d978[];
-extern const char data_0211d980[];
-extern const char data_0211d988[];
-extern const char data_0211d990[];
-extern const char data_0211d998[];
-extern const char data_0211d9a0[];
-extern const char data_0211d9a4[];
-extern const char data_0211d9b4[];
-extern const char data_0211d9b8[];
-extern const char data_0211d9c0[];
-extern const char data_0211d9c4[];
-extern const char data_0211d9c8[];
-extern const char data_0211d9d0[];
-extern const char data_0211d9d4[];
-extern const char data_0211d9d8[];
-extern const char data_0211d9dc[];
-extern const char data_0211d9e0[];
-extern const char data_0211d9e4[];
-extern const char data_0211d9e8[];
-extern const char data_0211d9ec[];
-extern const char data_0211d9f4[];
-extern const char data_0211d9fc[];
-extern const char data_0211da00[];
-extern const char data_0211da04[];
-extern const char data_0211da08[];
-extern const char data_0211da0c[];
-extern const char data_0211da10[];
-extern const char data_0211da14[];
-extern const char data_0211da18[];
-extern const char data_0211da1c[];
-extern const char data_0211da20[];
-extern const char data_0211da24[];
-extern const char data_0211da28[];
-extern const char data_0211da2c[];
-extern const char data_0211da30[];
-extern const char data_0211da34[];
-extern const char data_0211da38[];
-extern const char data_0211da3c[];
-extern const char data_0211da40[];
-extern const char data_0211da44[];
-extern const char data_0211da48[];
-extern const char data_0211da4c[];
-extern const char data_0211da50[];
-extern const char data_0211da54[];
-extern const char data_0211da58[];
-extern const char data_0211da5c[];
-extern const char data_0211da60[];
-extern const char data_0211da64[];
-extern const char data_0211da68[];
-extern const char data_0211da6c[];
-extern const char data_0211da70[];
-extern const char data_0211da74[];
-extern const char data_0211da78[];
-extern const char data_0211da7c[];
-extern const char data_0211da80[];
-extern const char data_0211da84[];
-extern const char data_0211da88[];
-extern const char data_0211da8c[];
-extern const char data_0211da90[];
-extern const char data_0211da94[];
-extern const char data_0211da98[];
-extern const char data_0211da9c[];
-extern const char data_0211daa0[];
-extern const char data_0211daa4[];
-extern const char data_0211daa8[];
-extern const char data_0211daac[];
-extern const char data_0211dab0[];
-extern const char data_0211dab4[];
-extern const char data_0211dab8[];
-extern const char data_0211dabc[];
-extern const char data_0211dac0[];
-extern const char data_0211dac8[];
-extern const char data_0211dad0[];
-extern const char data_0211dad8[];
-extern const char data_0211dae0[];
-extern const char data_0211dae4[];
-extern const char data_0211dae8[];
-extern const char data_0211daec[];
-extern const char data_0211daf0[];
-extern const char data_0211daf4[];
-extern const char data_0211daf8[];
-extern const char data_0211dafc[];
-extern const char data_0211db00[];
-extern const char data_0211db04[];
-extern const char data_0211db08[];
-extern const char data_0211db0c[];
-extern const char data_0211db10[];
-extern const char data_0211db14[];
-extern const char data_0211db18[];
-extern const char data_0211db1c[];
-extern const char data_0211db20[];
+extern const char gScriptBuiltinUnitBattleSlotProperty56WriteArgumentFormat[];
+extern const char gScriptBuiltinUnitBattleSlotProperty57WriteArgumentFormat[];
+extern const char gScriptBuiltinUnitBattleSlotProperty65IndexedByteWriteArgumentFormat[];
+extern const char gScriptBuiltinUnitBattleSlotProperty64IndexedWriteArgumentFormat[];
+extern const char gScriptBuiltinUnitBattleSlotProperty59WriteArgumentFormat[];
+extern const char gScriptBuiltinSetFirstBattleRelationPartnerArgumentFormat[];
+extern const char gScriptBuiltinSetSecondBattleRelationPartnerArgumentFormat[];
+extern const char gScriptBuiltinUnitBattleSlotProperty60WriteArgumentFormat[];
+extern const char gScriptBuiltinUnitBattleSlotProperty61WriteArgumentFormat[];
+extern const char gScriptBuiltinUnitBattleSlotProperty62WriteArgumentFormat[];
+extern const char gScriptBuiltinGameDataOperation1688ArgumentFormat[];
+extern const char gScriptBuiltinCountActorsByUnitFlagMaskArgumentFormat[];
+extern const char gScriptBuiltinTileToUnitWorldPositionArgumentFormat[];
+extern const char gScriptBuiltinGetUnitContextSelectedWeaponArgumentFormat[];
+extern const char gScriptBuiltinQueryIndexedTwoBitRecordArgumentFormat[];
+extern const char gScriptBuiltinUnitFlagRecordHighBitQueryArgumentFormat[];
+extern const char gScriptBuiltinGameDataOperation1700ArgumentFormat[];
+extern const char gScriptBuiltinUnequipFirstMatchingUnitItemArgumentFormat[];
+extern const char gScriptBuiltinFindReciprocalFlagRelationPartnerArgumentFormat[];
+extern const char gScriptBuiltinSetUnitReadinessToOneHundredArgumentFormat[];
+extern const char gScriptBuiltinClearUnitReadinessArgumentFormat[];
+extern const char gScriptBuiltinClearUnitBattleRelationsArgumentFormat[];
+extern const char gScriptBuiltinGameDataOperation1704ArgumentFormat[];
+extern const char gScriptBuiltinHasCollectedUnitWithinOneTileArgumentFormat[];
+extern const char gScriptBuiltinUnitTileFlagsMask18QueryArgumentFormat[];
+extern const char gScriptBuiltinCompareUnitSurfaceHeightArgumentFormat[];
+extern const char gScriptBuiltinIsUnitTileTraversableArgumentFormat[];
+extern const char gScriptBuiltinItemRecordQueryOperation2304ArgumentFormat[];
+extern const char gScriptBuiltinGetItemSortKeyArgumentFormat[];
+extern const char gScriptBuiltinItemRecordQueryOperation2306ArgumentFormat[];
+extern const char gScriptBuiltinItemRecordQueryOperation2307ArgumentFormat[];
+extern const char gScriptBuiltinItemRecordQueryOperation2308ArgumentFormat[];
+extern const char gScriptBuiltinItemRecordQueryOperation2309ArgumentFormat[];
+extern const char gScriptBuiltinItemRecordQueryOperation2310ArgumentFormat[];
+extern const char gScriptBuiltinItemRecordQueryOperation2311ArgumentFormat[];
+extern const char gScriptBuiltinItemRecordQueryOperation2312ArgumentFormat[];
+extern const char gScriptBuiltinItemRecordQueryOperation2313ArgumentFormat[];
+extern const char gScriptBuiltinItemRecordQueryOperation2314ArgumentFormat[];
+extern const char gScriptBuiltinItemRecordQueryOperation2315ArgumentFormat[];
+extern const char gScriptBuiltinItemRecordQueryOperation2316ArgumentFormat[];
+extern const char gScriptBuiltinItemRecordQueryOperation2317ArgumentFormat[];
+extern const char gScriptBuiltinItemRecordQueryOperation2318ArgumentFormat[];
+extern const char gScriptBuiltinItemRecordQueryOperation2319ArgumentFormat[];
+extern const char gScriptBuiltinItemRecordQueryOperation2320ArgumentFormat[];
+extern const char gScriptBuiltinItemRecordQueryOperation2321ArgumentFormat[];
+extern const char gScriptBuiltinItemRecordQueryOperation2322ArgumentFormat[];
+extern const char gScriptBuiltinItemRecordQueryOperation2323ArgumentFormat[];
+extern const char gScriptBuiltinItemRecordQueryOperation2324ArgumentFormat[];
+extern const char gScriptBuiltinItemRecordQueryOperation2325ArgumentFormat[];
+extern const char gScriptBuiltinItemRecordQueryOperation2326ArgumentFormat[];
+extern const char gScriptBuiltinItemRecordQueryOperation2327ArgumentFormat[];
+extern const char gScriptBuiltinItemRecordQueryOperation2328ArgumentFormat[];
+extern const char gScriptBuiltinItemRecordQueryOperation2329ArgumentFormat[];
+extern const char gScriptBuiltinItemRecordQueryOperation2330ArgumentFormat[];
+extern const char gScriptBuiltinItemRecordQueryOperation2331ArgumentFormat[];
+extern const char gScriptBuiltinItemRecordQueryOperation2332ArgumentFormat[];
+extern const char gScriptBuiltinItemRecordQueryOperation2333ArgumentFormat[];
+extern const char gScriptBuiltinItemRecordQueryOperation2334ArgumentFormat[];
+extern const char gScriptBuiltinItemRecordQueryOperation2335ArgumentFormat[];
+extern const char gScriptBuiltinItemRecordQueryOperation2336ArgumentFormat[];
+extern const char gScriptBuiltinItemRecordQueryOperation2337ArgumentFormat[];
+extern const char gScriptBuiltinItemRecordQueryOperation2338ArgumentFormat[];
+extern const char gScriptBuiltinItemRecordQueryOperation2339ArgumentFormat[];
+extern const char gScriptBuiltinItemRecordQueryOperation2340ArgumentFormat[];
+extern const char gScriptBuiltinAbilityRecordQueryOperation2560ArgumentFormat[];
+extern const char gScriptBuiltinAbilityRecordQueryOperation2561ArgumentFormat[];
+extern const char gScriptBuiltinAbilityRecordQueryOperation2562ArgumentFormat[];
+extern const char gScriptBuiltinAbilityRecordQueryOperation2563ArgumentFormat[];
+extern const char gScriptBuiltinAbilityRecordQueryOperation2564ArgumentFormat[];
+extern const char gScriptBuiltinAbilityRecordQueryOperation2565ArgumentFormat[];
+extern const char gScriptBuiltinAbilityRecordQueryOperation2566ArgumentFormat[];
+extern const char gScriptBuiltinAbilityRecordQueryOperation2567ArgumentFormat[];
+extern const char gScriptBuiltinAbilityRecordQueryOperation2568ArgumentFormat[];
+extern const char gScriptBuiltinAbilityRecordQueryOperation2569ArgumentFormat[];
+extern const char gScriptBuiltinAbilityRecordByte14QueryArgumentFormat[];
+extern const char gScriptBuiltinAbilityRecordByte15QueryArgumentFormat[];
+extern const char gScriptBuiltinAbilityRecordIndexedByte16QueryArgumentFormat[];
+extern const char gScriptBuiltinAbilityRecordIndexedByte17QueryArgumentFormat[];
+extern const char gScriptBuiltinAbilityRecordIndexedByte18QueryArgumentFormat[];
+extern const char gScriptBuiltinAbilityRecordIndexedByte19QueryArgumentFormat[];
+extern const char gScriptBuiltinAbilityRecordFlag0QueryArgumentFormat[];
+extern const char gScriptBuiltinAbilityRecordFlag1QueryArgumentFormat[];
+extern const char gScriptBuiltinAbilityRecordFlag2QueryArgumentFormat[];
+extern const char gScriptBuiltinAbilityRecordFlag3QueryArgumentFormat[];
+extern const char gScriptBuiltinAbilityRecordFlag4QueryArgumentFormat[];
+extern const char gScriptBuiltinAbilityRecordFlag5QueryArgumentFormat[];
+extern const char gScriptBuiltinAbilityRecordFlag6QueryArgumentFormat[];
+extern const char gScriptBuiltinAbilityRecordFlag7QueryArgumentFormat[];
+extern const char gScriptBuiltinAbilityRecordFlag8QueryArgumentFormat[];
+extern const char gScriptBuiltinAbilityRecordFlag9QueryArgumentFormat[];
+extern const char gScriptBuiltinAbilityRecordFlag10QueryArgumentFormat[];
+extern const char gScriptBuiltinAbilityRecordFlag11QueryArgumentFormat[];
+extern const char gScriptBuiltinAbilityRecordFlag12QueryArgumentFormat[];
+extern const char gScriptBuiltinAbilityRecordFlag13QueryArgumentFormat[];
+extern const char gScriptBuiltinAbilityRecordFlag14QueryArgumentFormat[];
+extern const char gScriptBuiltinAbilityRecordFlag15QueryArgumentFormat[];
+extern const char gScriptBuiltinAbilityRecordFlag16QueryArgumentFormat[];
 extern const char data_0211db24[];
 extern const char data_0211db28[];
 extern const char data_0211db2c[];
@@ -932,18 +932,18 @@ s32 ScriptBuiltin_DispatchGameDataOperations(S *s, u32 op)
         return 2;
     }
     case 0x68a: {
-        ScriptVm_ReadArguments(s, data_0211d948, &G.l_d8, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinUnitBattleSlotProperty56WriteArgumentFormat, &G.l_d8, &G.l_d0);
         *(s32 *)((u8 *)Unit_GetProperty(G.l_d8, 1) + 0x14) = G.l_d0;
         return 2;
     }
     case 0x68b: {
-        ScriptVm_ReadArguments(s, data_0211d950, &G.l_d8, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinUnitBattleSlotProperty57WriteArgumentFormat, &G.l_d8, &G.l_d0);
         *(u16 *)((u8 *)Unit_GetProperty(G.l_d8, 1) + 0x18) = G.l_d0;
         return 2;
     }
     case 0x68f: {
         s32 l_84;
-        ScriptVm_ReadArguments(s, data_0211d958, &G.l_d8, &G.l_d0, &l_84);
+        ScriptVm_ReadArguments(s, gScriptBuiltinUnitBattleSlotProperty65IndexedByteWriteArgumentFormat, &G.l_d8, &G.l_d0, &l_84);
         if (!hz(G.l_d8, 6)) {
             if (!hf(G.l_d8, 0x20)) {
                 ((u8 *)G.l_d0)[Unit_GetBattleSlotProperty(G.l_d8, 0x41)] = l_84;
@@ -955,51 +955,51 @@ s32 ScriptBuiltin_DispatchGameDataOperations(S *s, u32 op)
         s32 l_80;
         s32 l_7c;
         if (s->f2d8 != 0) *(s32 *)0 = 1;
-        ScriptVm_ReadArguments(s, data_0211d960, &G.l_d8, &l_80, &l_7c);
+        ScriptVm_ReadArguments(s, gScriptBuiltinUnitBattleSlotProperty64IndexedWriteArgumentFormat, &G.l_d8, &l_80, &l_7c);
         ((u8 *)Unit_GetBattleSlotProperty(G.l_d8, 64))[l_80] = l_7c;
         return 2;
     }
     case 0x692: {
-        ScriptVm_ReadArguments(s, data_0211d968, &G.l_d8, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinUnitBattleSlotProperty59WriteArgumentFormat, &G.l_d8, &G.l_d0);
         *(u8 *)((u8 *)Unit_GetProperty(G.l_d8, 1) + 0x1c) = G.l_d0;
         return 2;
     }
     case 0x693: {
         if (s->f2d8 != 0) *(s32 *)0 = 1;
-        ScriptVm_ReadArguments(s, data_0211d970, &G.l_d8, &G.l_d4);
+        ScriptVm_ReadArguments(s, gScriptBuiltinSetFirstBattleRelationPartnerArgumentFormat, &G.l_d8, &G.l_d4);
         Unit_SetFirstBattleRelationPartner(G.l_d8, G.l_d4);
         return 2;
     }
     case 0x694: {
         if (s->f2d8 != 0) *(s32 *)0 = 1;
-        ScriptVm_ReadArguments(s, data_0211d978, &G.l_d8, &G.l_d4);
+        ScriptVm_ReadArguments(s, gScriptBuiltinSetSecondBattleRelationPartnerArgumentFormat, &G.l_d8, &G.l_d4);
         Unit_SetSecondBattleRelationPartner(G.l_d8, G.l_d4);
         return 2;
     }
     case 0x695: {
-        ScriptVm_ReadArguments(s, data_0211d980, &G.l_d8, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinUnitBattleSlotProperty60WriteArgumentFormat, &G.l_d8, &G.l_d0);
         *(u8 *)((u8 *)Unit_GetProperty(G.l_d8, 1) + 0x1e) = G.l_d0;
         return 2;
     }
     case 0x696: {
-        ScriptVm_ReadArguments(s, data_0211d988, &G.l_d8, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinUnitBattleSlotProperty61WriteArgumentFormat, &G.l_d8, &G.l_d0);
         *(u8 *)((u8 *)Unit_GetProperty(G.l_d8, 1) + 0x1f) = G.l_d0;
         return 2;
     }
     case 0x697: {
-        ScriptVm_ReadArguments(s, data_0211d990, &G.l_d8, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinUnitBattleSlotProperty62WriteArgumentFormat, &G.l_d8, &G.l_d0);
         *(u8 *)((u8 *)Unit_GetProperty(G.l_d8, 1) + 0x20) = G.l_d0;
         return 2;
     }
     case 0x698: {
-        ScriptVm_ReadArguments(s, data_0211d998, &G.l_d8, &G.l_d4);
+        ScriptVm_ReadArguments(s, gScriptBuiltinGameDataOperation1688ArgumentFormat, &G.l_d8, &G.l_d4);
         func_02094860(Unit_GetProperty(G.l_d8, 1), (Unit_GetProperty(G.l_d4, 2) & 0xff));
         return 2;
     }
     case 0x6a0: {
         s32 l_78;
         s32 *p;
-        ScriptVm_ReadArguments(s, data_0211d9a0, &l_78);
+        ScriptVm_ReadArguments(s, gScriptBuiltinCountActorsByUnitFlagMaskArgumentFormat, &l_78);
         s->f208 = 0;
         p = *(s32 **)(Battle_GetContext() + 0xc000 + 0x358);
         goto cond;
@@ -1023,7 +1023,7 @@ s32 ScriptBuiltin_DispatchGameDataOperations(S *s, u32 op)
         s32 l_6c;
         s32 l_68;
         s32 l_64;
-        ScriptVm_ReadArguments(s, data_0211d9a4, &G.l_d8, &l_74, &l_70, &l_6c, &l_68, &l_64);
+        ScriptVm_ReadArguments(s, gScriptBuiltinTileToUnitWorldPositionArgumentFormat, &G.l_d8, &l_74, &l_70, &l_6c, &l_68, &l_64);
         Map_GetTileInfo(G.bufx, (u8)l_74, (u8)l_70);
         *(s32 *)l_68 = Map_GetTileHeightForMovementProfile(Unit_GetBattleSlotProperty(G.l_d8, 0x45), G.bufx);
         *(s32 *)l_6c = (l_74 << 5) + 0x10;
@@ -1031,7 +1031,7 @@ s32 ScriptBuiltin_DispatchGameDataOperations(S *s, u32 op)
         return 2;
     }
     case 0x6a2: {
-        ScriptVm_ReadArguments(s, data_0211d9b4, &G.l_d8);
+        ScriptVm_ReadArguments(s, gScriptBuiltinGetUnitContextSelectedWeaponArgumentFormat, &G.l_d8);
         s->f208 = Unit_GetNthWeapon(G.l_d8, *(u8 *)((u8 *)(Battle_GetContext() + 0xc000) + 0x937));
         return 2;
     }
@@ -1039,7 +1039,7 @@ s32 ScriptBuiltin_DispatchGameDataOperations(S *s, u32 op)
         s32 l_60;
         s32 l_5c;
         s32 o;
-        ScriptVm_ReadArguments(s, data_0211d9b8, &l_60, &l_5c);
+        ScriptVm_ReadArguments(s, gScriptBuiltinQueryIndexedTwoBitRecordArgumentFormat, &l_60, &l_5c);
         l_5c = l_5c << 1;
         o = func_020cb4d0(l_60);
         s->f208 = 0;
@@ -1049,58 +1049,58 @@ s32 ScriptBuiltin_DispatchGameDataOperations(S *s, u32 op)
     }
     case 0x6b4: {
         s32 l_58;
-        ScriptVm_ReadArguments(s, data_0211d9c0, &l_58);
+        ScriptVm_ReadArguments(s, gScriptBuiltinUnitFlagRecordHighBitQueryArgumentFormat, &l_58);
         s->f208 = ((*(u8 *)((u8 *)SystemData_GetUnitFlagRecord(l_58) + 0x6) & 0x80) != 0);
         return 2;
     }
     case 0x6a4: {
         s32 l_54;
-        ScriptVm_ReadArguments(s, data_0211d9c4, &l_54);
+        ScriptVm_ReadArguments(s, gScriptBuiltinGameDataOperation1700ArgumentFormat, &l_54);
         s->f208 = *(u8 *)((u8 *)SystemData_GetUnitFlagRecord(l_54) + 0x7);
         return 2;
     }
     case 0x6a5: {
         s32 l_50;
-        ScriptVm_ReadArguments(s, data_0211d9c8, &G.l_d8, &l_50);
+        ScriptVm_ReadArguments(s, gScriptBuiltinUnequipFirstMatchingUnitItemArgumentFormat, &G.l_d8, &l_50);
         Unit_UnequipFirstMatchingItem(G.l_d8, ((u32)(l_50 << 16) >> 16));
         return 2;
     }
     case 0x6a6: {
-        ScriptVm_ReadArguments(s, data_0211d9d0, &G.l_d8);
+        ScriptVm_ReadArguments(s, gScriptBuiltinFindReciprocalFlagRelationPartnerArgumentFormat, &G.l_d8);
         s->f208 = Unit_FindReciprocalFlagRelationPartner(G.l_d8);
         return 2;
     }
     case 0x68c: {
         if (s->f2d8 != 0) *(s32 *)0 = 1;
-        ScriptVm_ReadArguments(s, data_0211d9d4, &G.l_d8);
+        ScriptVm_ReadArguments(s, gScriptBuiltinSetUnitReadinessToOneHundredArgumentFormat, &G.l_d8);
         Battle_SetUnitReadinessToOneHundred(G.l_d8);
         return 2;
     }
     case 0x68d: {
         if (s->f2d8 != 0) *(s32 *)0 = 1;
-        ScriptVm_ReadArguments(s, data_0211d9d8, &G.l_d8);
+        ScriptVm_ReadArguments(s, gScriptBuiltinClearUnitReadinessArgumentFormat, &G.l_d8);
         Battle_ClearUnitReadiness(G.l_d8);
         return 2;
     }
     case 0x6a7: {
         if (s->f2d8 != 0) *(s32 *)0 = 1;
-        ScriptVm_ReadArguments(s, data_0211d9dc, &G.l_d8);
+        ScriptVm_ReadArguments(s, gScriptBuiltinClearUnitBattleRelationsArgumentFormat, &G.l_d8);
         s->f208 = Unit_ClearBattleRelations(G.l_d8);
         return 2;
     }
     case 0x6a8: {
-        ScriptVm_ReadArguments(s, data_0211d9e0, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinGameDataOperation1704ArgumentFormat, &G.l_d0);
         s->f208 = func_02048e20(G.l_d0);
         return 2;
     }
     case 0x6a9: {
-        ScriptVm_ReadArguments(s, data_0211d9e4, &G.l_d8);
+        ScriptVm_ReadArguments(s, gScriptBuiltinHasCollectedUnitWithinOneTileArgumentFormat, &G.l_d8);
         s->f208 = Battle_HasCollectedUnitWithinOneTile(G.l_d8);
         return 2;
     }
     case 0x6aa: {
         s32 a, b;
-        ScriptVm_ReadArguments(s, data_0211d9e8, &G.l_d8);
+        ScriptVm_ReadArguments(s, gScriptBuiltinUnitTileFlagsMask18QueryArgumentFormat, &G.l_d8);
         a = Unit_GetBattleSlotProperty(G.l_d8, 0x2e) & 0xff;
         b = Unit_GetBattleSlotProperty(G.l_d8, 0x2f) & 0xff;
         if (Map_GetTileInfo(G.bufw, a, b) == 0) s->f208 = 0;
@@ -1110,7 +1110,7 @@ s32 ScriptBuiltin_DispatchGameDataOperations(S *s, u32 op)
     case 0x6ab: {
         s32 l_4c;
         s32 o, x, y, r;
-        ScriptVm_ReadArguments(s, data_0211d9ec, &G.l_d8, &l_4c);
+        ScriptVm_ReadArguments(s, gScriptBuiltinCompareUnitSurfaceHeightArgumentFormat, &G.l_d8, &l_4c);
         o = Unit_GetBattleSlotProperty(G.l_d8, 0x45);
         x = (Unit_GetBattleSlotProperty(G.l_d8, 0x2e) << 5) + 0x10;
         y = (Unit_GetBattleSlotProperty(G.l_d8, 0x2f) << 5) + 0x10;
@@ -1141,259 +1141,259 @@ s32 ScriptBuiltin_DispatchGameDataOperations(S *s, u32 op)
         return 2;
     }
     case 0x6b1: {
-        ScriptVm_ReadArguments(s, data_0211d9f4, &G.l_d8, &G.l_cc, &G.l_c8);
+        ScriptVm_ReadArguments(s, gScriptBuiltinIsUnitTileTraversableArgumentFormat, &G.l_d8, &G.l_cc, &G.l_c8);
         s->f208 = Unit_IsTileTraversable(G.l_d8, (u8)G.l_cc, (u8)G.l_c8);
         return 2;
     }
     case 0x900: {
-        ScriptVm_ReadArguments(s, data_0211d9fc, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinItemRecordQueryOperation2304ArgumentFormat, &G.l_d0);
         s->f208 = *(u16 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x0);
         return 2;
     }
     case 0x901: {
-        ScriptVm_ReadArguments(s, data_0211da00, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinGetItemSortKeyArgumentFormat, &G.l_d0);
         s->f208 = *(u16 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x2);
         return 2;
     }
     case 0x902: {
-        ScriptVm_ReadArguments(s, data_0211da04, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinItemRecordQueryOperation2306ArgumentFormat, &G.l_d0);
         s->f208 = *(u8 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x4);
         return 2;
     }
     case 0x903: {
-        ScriptVm_ReadArguments(s, data_0211da08, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinItemRecordQueryOperation2307ArgumentFormat, &G.l_d0);
         s->f208 = *(u8 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x5);
         return 2;
     }
     case 0x904: {
-        ScriptVm_ReadArguments(s, data_0211da0c, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinItemRecordQueryOperation2308ArgumentFormat, &G.l_d0);
         s->f208 = *(u8 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x6);
         return 2;
     }
     case 0x905: {
-        ScriptVm_ReadArguments(s, data_0211da10, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinItemRecordQueryOperation2309ArgumentFormat, &G.l_d0);
         s->f208 = *(u8 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x7);
         return 2;
     }
     case 0x906: {
-        ScriptVm_ReadArguments(s, data_0211da14, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinItemRecordQueryOperation2310ArgumentFormat, &G.l_d0);
         s->f208 = *(u16 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x8);
         return 2;
     }
     case 0x907: {
-        ScriptVm_ReadArguments(s, data_0211da18, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinItemRecordQueryOperation2311ArgumentFormat, &G.l_d0);
         s->f208 = *(u16 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0xa);
         return 2;
     }
     case 0x908: {
-        ScriptVm_ReadArguments(s, data_0211da1c, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinItemRecordQueryOperation2312ArgumentFormat, &G.l_d0);
         s->f208 = *(u8 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0xc);
         return 2;
     }
     case 0x909: {
-        ScriptVm_ReadArguments(s, data_0211da20, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinItemRecordQueryOperation2313ArgumentFormat, &G.l_d0);
         s->f208 = *(u8 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0xd);
         return 2;
     }
     case 0x90a: {
-        ScriptVm_ReadArguments(s, data_0211da24, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinItemRecordQueryOperation2314ArgumentFormat, &G.l_d0);
         s->f208 = *(u16 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0xe);
         return 2;
     }
     case 0x90b: {
-        ScriptVm_ReadArguments(s, data_0211da28, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinItemRecordQueryOperation2315ArgumentFormat, &G.l_d0);
         s->f208 = *(u16 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x10);
         return 2;
     }
     case 0x90c: {
-        ScriptVm_ReadArguments(s, data_0211da2c, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinItemRecordQueryOperation2316ArgumentFormat, &G.l_d0);
         s->f208 = *(u8 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x12);
         return 2;
     }
     case 0x90d: {
-        ScriptVm_ReadArguments(s, data_0211da30, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinItemRecordQueryOperation2317ArgumentFormat, &G.l_d0);
         s->f208 = *(u8 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x13);
         return 2;
     }
     case 0x90e: {
-        ScriptVm_ReadArguments(s, data_0211da34, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinItemRecordQueryOperation2318ArgumentFormat, &G.l_d0);
         s->f208 = *(u8 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x14);
         return 2;
     }
     case 0x90f: {
-        ScriptVm_ReadArguments(s, data_0211da38, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinItemRecordQueryOperation2319ArgumentFormat, &G.l_d0);
         s->f208 = *(u8 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x15);
         return 2;
     }
     case 0x910: {
-        ScriptVm_ReadArguments(s, data_0211da3c, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinItemRecordQueryOperation2320ArgumentFormat, &G.l_d0);
         s->f208 = *(u8 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x16);
         return 2;
     }
     case 0x911: {
-        ScriptVm_ReadArguments(s, data_0211da40, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinItemRecordQueryOperation2321ArgumentFormat, &G.l_d0);
         s->f208 = *(u8 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x17);
         return 2;
     }
     case 0x912: {
-        ScriptVm_ReadArguments(s, data_0211da44, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinItemRecordQueryOperation2322ArgumentFormat, &G.l_d0);
         s->f208 = *(u8 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x18);
         return 2;
     }
     case 0x913: {
-        ScriptVm_ReadArguments(s, data_0211da48, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinItemRecordQueryOperation2323ArgumentFormat, &G.l_d0);
         s->f208 = *(u8 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x19);
         return 2;
     }
     case 0x914: {
-        ScriptVm_ReadArguments(s, data_0211da4c, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinItemRecordQueryOperation2324ArgumentFormat, &G.l_d0);
         s->f208 = *(u8 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x1a);
         return 2;
     }
     case 0x915: {
-        ScriptVm_ReadArguments(s, data_0211da50, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinItemRecordQueryOperation2325ArgumentFormat, &G.l_d0);
         s->f208 = *(u16 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x1e);
         return 2;
     }
     case 0x916: {
-        ScriptVm_ReadArguments(s, data_0211da54, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinItemRecordQueryOperation2326ArgumentFormat, &G.l_d0);
         s->f208 = *(u16 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x20);
         return 2;
     }
     case 0x917: {
-        ScriptVm_ReadArguments(s, data_0211da58, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinItemRecordQueryOperation2327ArgumentFormat, &G.l_d0);
         s->f208 = *(u16 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x22);
         return 2;
     }
     case 0x918: {
-        ScriptVm_ReadArguments(s, data_0211da5c, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinItemRecordQueryOperation2328ArgumentFormat, &G.l_d0);
         s->f208 = ((BF_u8_0_1 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x24))->v;
         return 2;
     }
     case 0x919: {
-        ScriptVm_ReadArguments(s, data_0211da60, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinItemRecordQueryOperation2329ArgumentFormat, &G.l_d0);
         s->f208 = ((BF_u8_1_1 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x24))->v;
         return 2;
     }
     case 0x91a: {
-        ScriptVm_ReadArguments(s, data_0211da64, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinItemRecordQueryOperation2330ArgumentFormat, &G.l_d0);
         s->f208 = ((BF_u8_2_1 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x24))->v;
         return 2;
     }
     case 0x91b: {
-        ScriptVm_ReadArguments(s, data_0211da68, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinItemRecordQueryOperation2331ArgumentFormat, &G.l_d0);
         s->f208 = ((BF_u8_3_1 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x24))->v;
         return 2;
     }
     case 0x91c: {
-        ScriptVm_ReadArguments(s, data_0211da6c, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinItemRecordQueryOperation2332ArgumentFormat, &G.l_d0);
         s->f208 = ((BF_u8_4_1 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x24))->v;
         return 2;
     }
     case 0x91d: {
-        ScriptVm_ReadArguments(s, data_0211da70, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinItemRecordQueryOperation2333ArgumentFormat, &G.l_d0);
         s->f208 = ((BF_u8_5_1 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x24))->v;
         return 2;
     }
     case 0x91e: {
-        ScriptVm_ReadArguments(s, data_0211da74, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinItemRecordQueryOperation2334ArgumentFormat, &G.l_d0);
         s->f208 = ((BF_u8_6_1 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x24))->v;
         return 2;
     }
     case 0x91f: {
-        ScriptVm_ReadArguments(s, data_0211da78, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinItemRecordQueryOperation2335ArgumentFormat, &G.l_d0);
         s->f208 = ((BF_u8_7_1 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x24))->v;
         return 2;
     }
     case 0x920: {
-        ScriptVm_ReadArguments(s, data_0211da7c, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinItemRecordQueryOperation2336ArgumentFormat, &G.l_d0);
         s->f208 = ((BF_u8_0_1 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x25))->v;
         return 2;
     }
     case 0x921: {
-        ScriptVm_ReadArguments(s, data_0211da80, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinItemRecordQueryOperation2337ArgumentFormat, &G.l_d0);
         s->f208 = ((BF_u8_1_1 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x25))->v;
         return 2;
     }
     case 0x922: {
-        ScriptVm_ReadArguments(s, data_0211da84, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinItemRecordQueryOperation2338ArgumentFormat, &G.l_d0);
         s->f208 = ((BF_u8_2_1 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x25))->v;
         return 2;
     }
     case 0x923: {
-        ScriptVm_ReadArguments(s, data_0211da88, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinItemRecordQueryOperation2339ArgumentFormat, &G.l_d0);
         s->f208 = ((BF_u8_3_1 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x25))->v;
         return 2;
     }
     case 0x924: {
-        ScriptVm_ReadArguments(s, data_0211da8c, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinItemRecordQueryOperation2340ArgumentFormat, &G.l_d0);
         s->f208 = ((BF_u8_4_1 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x25))->v;
         return 2;
     }
     case 0xa00: {
-        ScriptVm_ReadArguments(s, data_0211da90, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinAbilityRecordQueryOperation2560ArgumentFormat, &G.l_d0);
         s->f208 = *(u16 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x0);
         return 2;
     }
     case 0xa01: {
-        ScriptVm_ReadArguments(s, data_0211da94, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinAbilityRecordQueryOperation2561ArgumentFormat, &G.l_d0);
         s->f208 = *(u8 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x2);
         return 2;
     }
     case 0xa02: {
-        ScriptVm_ReadArguments(s, data_0211da98, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinAbilityRecordQueryOperation2562ArgumentFormat, &G.l_d0);
         s->f208 = *(u8 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x3);
         return 2;
     }
     case 0xa03: {
-        ScriptVm_ReadArguments(s, data_0211da9c, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinAbilityRecordQueryOperation2563ArgumentFormat, &G.l_d0);
         s->f208 = *(u8 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x4);
         return 2;
     }
     case 0xa04: {
-        ScriptVm_ReadArguments(s, data_0211daa0, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinAbilityRecordQueryOperation2564ArgumentFormat, &G.l_d0);
         s->f208 = *(u16 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x6);
         return 2;
     }
     case 0xa05: {
-        ScriptVm_ReadArguments(s, data_0211daa4, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinAbilityRecordQueryOperation2565ArgumentFormat, &G.l_d0);
         s->f208 = *(u16 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x8);
         return 2;
     }
     case 0xa06: {
-        ScriptVm_ReadArguments(s, data_0211daa8, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinAbilityRecordQueryOperation2566ArgumentFormat, &G.l_d0);
         s->f208 = *(u8 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0xa);
         return 2;
     }
     case 0xa07: {
-        ScriptVm_ReadArguments(s, data_0211daac, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinAbilityRecordQueryOperation2567ArgumentFormat, &G.l_d0);
         s->f208 = *(u8 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0xb);
         return 2;
     }
     case 0xa08: {
-        ScriptVm_ReadArguments(s, data_0211dab0, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinAbilityRecordQueryOperation2568ArgumentFormat, &G.l_d0);
         s->f208 = *(u8 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0xc);
         return 2;
     }
     case 0xa09: {
-        ScriptVm_ReadArguments(s, data_0211dab4, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinAbilityRecordQueryOperation2569ArgumentFormat, &G.l_d0);
         s->f208 = *(u8 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0xd);
         return 2;
     }
     case 0xa0a: {
-        ScriptVm_ReadArguments(s, data_0211dab8, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinAbilityRecordByte14QueryArgumentFormat, &G.l_d0);
         s->f208 = *(u8 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0xe);
         return 2;
     }
     case 0xa0b: {
-        ScriptVm_ReadArguments(s, data_0211dabc, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinAbilityRecordByte15QueryArgumentFormat, &G.l_d0);
         s->f208 = *(u8 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0xf);
         return 2;
     }
     case 0xa0c: {
         s32 l_48;
         s32 l_44;
-        ScriptVm_ReadArguments(s, data_0211dac0, &l_48, &l_44);
+        ScriptVm_ReadArguments(s, gScriptBuiltinAbilityRecordIndexedByte16QueryArgumentFormat, &l_48, &l_44);
         switch (l_44) {
         case 0: s->f208 = *(u8 *)((u8 *)AbilityData_GetRecord(l_48) + 0x10); break;
         case 1: s->f208 = *(u8 *)((u8 *)AbilityData_GetRecord(l_48) + 0x14); break;
@@ -1405,7 +1405,7 @@ s32 ScriptBuiltin_DispatchGameDataOperations(S *s, u32 op)
     case 0xa0d: {
         s32 l_40;
         s32 l_3c;
-        ScriptVm_ReadArguments(s, data_0211dac8, &l_40, &l_3c);
+        ScriptVm_ReadArguments(s, gScriptBuiltinAbilityRecordIndexedByte17QueryArgumentFormat, &l_40, &l_3c);
         switch (l_3c) {
         case 0: s->f208 = *(u8 *)((u8 *)AbilityData_GetRecord(l_40) + 0x11); break;
         case 1: s->f208 = *(u8 *)((u8 *)AbilityData_GetRecord(l_40) + 0x15); break;
@@ -1417,7 +1417,7 @@ s32 ScriptBuiltin_DispatchGameDataOperations(S *s, u32 op)
     case 0xa0e: {
         s32 l_38;
         s32 l_34;
-        ScriptVm_ReadArguments(s, data_0211dad0, &l_38, &l_34);
+        ScriptVm_ReadArguments(s, gScriptBuiltinAbilityRecordIndexedByte18QueryArgumentFormat, &l_38, &l_34);
         switch (l_34) {
         case 0: s->f208 = *(u8 *)((u8 *)AbilityData_GetRecord(l_38) + 0x12); break;
         case 1: s->f208 = *(u8 *)((u8 *)AbilityData_GetRecord(l_38) + 0x16); break;
@@ -1429,7 +1429,7 @@ s32 ScriptBuiltin_DispatchGameDataOperations(S *s, u32 op)
     case 0xa0f: {
         s32 l_30;
         s32 l_2c;
-        ScriptVm_ReadArguments(s, data_0211dad8, &l_30, &l_2c);
+        ScriptVm_ReadArguments(s, gScriptBuiltinAbilityRecordIndexedByte19QueryArgumentFormat, &l_30, &l_2c);
         switch (l_2c) {
         case 0: s->f208 = *(u8 *)((u8 *)AbilityData_GetRecord(l_30) + 0x13); break;
         case 1: s->f208 = *(u8 *)((u8 *)AbilityData_GetRecord(l_30) + 0x17); break;
@@ -1439,87 +1439,87 @@ s32 ScriptBuiltin_DispatchGameDataOperations(S *s, u32 op)
         return 2;
     }
     case 0xa10: {
-        ScriptVm_ReadArguments(s, data_0211dae0, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinAbilityRecordFlag0QueryArgumentFormat, &G.l_d0);
         s->f208 = ((BF_u32_0_1 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x20))->v;
         return 2;
     }
     case 0xa11: {
-        ScriptVm_ReadArguments(s, data_0211dae4, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinAbilityRecordFlag1QueryArgumentFormat, &G.l_d0);
         s->f208 = ((BF_u32_1_1 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x20))->v;
         return 2;
     }
     case 0xa12: {
-        ScriptVm_ReadArguments(s, data_0211dae8, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinAbilityRecordFlag2QueryArgumentFormat, &G.l_d0);
         s->f208 = ((BF_u32_2_1 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x20))->v;
         return 2;
     }
     case 0xa13: {
-        ScriptVm_ReadArguments(s, data_0211daec, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinAbilityRecordFlag3QueryArgumentFormat, &G.l_d0);
         s->f208 = ((BF_u32_3_1 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x20))->v;
         return 2;
     }
     case 0xa14: {
-        ScriptVm_ReadArguments(s, data_0211daf0, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinAbilityRecordFlag4QueryArgumentFormat, &G.l_d0);
         s->f208 = ((BF_u32_4_1 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x20))->v;
         return 2;
     }
     case 0xa15: {
-        ScriptVm_ReadArguments(s, data_0211daf4, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinAbilityRecordFlag5QueryArgumentFormat, &G.l_d0);
         s->f208 = ((BF_u32_5_1 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x20))->v;
         return 2;
     }
     case 0xa16: {
-        ScriptVm_ReadArguments(s, data_0211daf8, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinAbilityRecordFlag6QueryArgumentFormat, &G.l_d0);
         s->f208 = ((BF_u32_6_1 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x20))->v;
         return 2;
     }
     case 0xa17: {
-        ScriptVm_ReadArguments(s, data_0211dafc, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinAbilityRecordFlag7QueryArgumentFormat, &G.l_d0);
         s->f208 = ((BF_u32_7_1 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x20))->v;
         return 2;
     }
     case 0xa18: {
-        ScriptVm_ReadArguments(s, data_0211db00, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinAbilityRecordFlag8QueryArgumentFormat, &G.l_d0);
         s->f208 = ((BF_u32_8_1 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x20))->v;
         return 2;
     }
     case 0xa19: {
-        ScriptVm_ReadArguments(s, data_0211db04, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinAbilityRecordFlag9QueryArgumentFormat, &G.l_d0);
         s->f208 = ((BF_u32_9_1 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x20))->v;
         return 2;
     }
     case 0xa1a: {
-        ScriptVm_ReadArguments(s, data_0211db08, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinAbilityRecordFlag10QueryArgumentFormat, &G.l_d0);
         s->f208 = ((BF_u32_10_1 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x20))->v;
         return 2;
     }
     case 0xa1b: {
-        ScriptVm_ReadArguments(s, data_0211db0c, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinAbilityRecordFlag11QueryArgumentFormat, &G.l_d0);
         s->f208 = ((BF_u32_11_1 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x20))->v;
         return 2;
     }
     case 0xa1c: {
-        ScriptVm_ReadArguments(s, data_0211db10, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinAbilityRecordFlag12QueryArgumentFormat, &G.l_d0);
         s->f208 = ((BF_u32_12_1 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x20))->v;
         return 2;
     }
     case 0xa1d: {
-        ScriptVm_ReadArguments(s, data_0211db14, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinAbilityRecordFlag13QueryArgumentFormat, &G.l_d0);
         s->f208 = ((BF_u32_13_1 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x20))->v;
         return 2;
     }
     case 0xa1e: {
-        ScriptVm_ReadArguments(s, data_0211db18, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinAbilityRecordFlag14QueryArgumentFormat, &G.l_d0);
         s->f208 = ((BF_u32_14_1 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x20))->v;
         return 2;
     }
     case 0xa1f: {
-        ScriptVm_ReadArguments(s, data_0211db1c, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinAbilityRecordFlag15QueryArgumentFormat, &G.l_d0);
         s->f208 = ((BF_u32_15_1 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x20))->v;
         return 2;
     }
     case 0xa20: {
-        ScriptVm_ReadArguments(s, data_0211db20, &G.l_d0);
+        ScriptVm_ReadArguments(s, gScriptBuiltinAbilityRecordFlag16QueryArgumentFormat, &G.l_d0);
         s->f208 = ((BF_u32_16_1 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x20))->v;
         return 2;
     }

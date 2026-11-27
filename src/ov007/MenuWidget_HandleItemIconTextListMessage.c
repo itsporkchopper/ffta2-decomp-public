@@ -15,7 +15,7 @@ extern void Mem_Free(u32 a);
 extern void MenuWidget_PopulateItemIconTextList(u8 *p, u32 id);
 extern BOOL MenuWidget_DrawItemIconTextListItem(u8 *p, u8 *base, u32 unused, s32 idx);
 extern u32 ResourceLoad_Start(u8 *a, u32 b, u8 *c);
-extern u32 func_020e524c(u32 a);
+extern u32 ResourceLoad_GetItemIconTexture(u32 a);
 extern void ResourceLoad_RequestDestroy(u32 a);
 extern void UiImage_SetTexture(u8 *e, u32 a);
 extern void UiObj_SetRect(u8 *p, s32 a, s32 b, u32 c, u32 d);
@@ -53,7 +53,7 @@ s32 MenuWidget_HandleItemIconTextListMessage(u8 *window, u32 *message)
         break;
     }
     case 7: {
-        u32 loadedResource = func_020e524c(*(u32 *)(window + 0xb0));
+        u32 loadedResource = ResourceLoad_GetItemIconTexture(*(u32 *)(window + 0xb0));
         u8 *rowListState = *(u8 **)(window + 0xac);
         u32 childWindow;
         MenuWidgetTransitionWords transitionWords;

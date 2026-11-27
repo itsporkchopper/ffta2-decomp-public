@@ -31,7 +31,7 @@ extern u8 data_ov007_0214263a[];
 extern u8 gMenuWidgetEntryGroup0DisplayHeader[];
 extern u8 gMenuWidgetEntryGroup1DisplayPreset[];
 extern u8 data_ov007_02142692[];
-extern u32 func_020e524c(u32 a);
+extern u32 ResourceLoad_GetItemIconTexture(u32 a);
 extern MenuWidgetElementFlagAccess *UiElement_FindById(void *a, u32 b);
 extern void UiImage_SetTexture(void *a, u32 b);
 extern void UiText_Clear(void *a);
@@ -52,7 +52,7 @@ void MenuWidget_UpdateEntryGroupDisplays(MenuWidgetEntryGroupDisplayAccess *wind
     if (window->entryGroups == 0) {
         return;
     }
-    loadedResource = func_020e524c(window->resourceLoadGroup);
+    loadedResource = ResourceLoad_GetItemIconTexture(window->resourceLoadGroup);
     displayStorage.itemCount = window->entryGroups->group0Count;
     itemIndex = 0;
     goto C1;

@@ -15,7 +15,7 @@ extern void Text_SetPrimaryArgument(s32);
 extern s32 UiWindow_CreateMessageRequest(L *);
 extern void UiWindow_OpenRequest(void);
 extern void Sound_PlayMenuEffect(s32);
-extern void func_020dafbc(s32);
+extern void UiWindow_SetChildChoiceRequestCurrentSuppressed(s32);
 
 void UiWindow_OpenMessageIndexSelectionPrompt(O *o, s32 a, s32 flag)
 {
@@ -45,5 +45,5 @@ void UiWindow_OpenMessageIndexSelectionPrompt(O *o, s32 a, s32 flag)
     o->fd0 = UiWindow_CreateMessageRequest(&l);
     UiWindow_OpenRequest();
     Sound_PlayMenuEffect(1);
-    func_020dafbc(1);
+    UiWindow_SetChildChoiceRequestCurrentSuppressed(1);
 }

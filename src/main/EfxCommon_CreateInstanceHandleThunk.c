@@ -1,6 +1,6 @@
 #include "types.h"
 extern u32 EfxCommon_CreateInstanceHandle(u32, u32, u32);
-u32 func_020d0f00(u32 a, u32 b, u32 c)
+u32 EfxCommon_CreateInstanceHandleThunk(u32 a, u32 b, u32 c)
 {
     return EfxCommon_CreateInstanceHandle(a, b, c);
 }

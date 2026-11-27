@@ -46,7 +46,7 @@ extern u32 UiList_GetVisibleRowCount(MenuWidgetListChildView *q);
 extern void UiList_SetVisibleRowCount(MenuWidgetListChildView *q, s32 index);
 extern void func_020b18dc(void *a, u32 b);
 extern void UiList_SetItemDrawCallback(MenuWidgetListChildView *q, void *cb);
-extern u32 func_020e524c(u32 a);
+extern u32 ResourceLoad_GetItemIconTexture(u32 a);
 extern void UiImage_SetTexture(void *a, u32 b);
 extern u32 MenuWidget_DrawIconTextListItem(void);
 
@@ -69,7 +69,7 @@ void MenuWidget_SetupIconTextList(MenuWidgetIconTextListView *window) {
     if (window->f84 != 0) {
         return;
     }
-    s = (MenuWidgetIconTextSourceView *)func_020e524c(window->resourceLoadGroup);
+    s = (MenuWidgetIconTextSourceView *)ResourceLoad_GetItemIconTexture(window->resourceLoadGroup);
     childWindow = window->listState ? window->listState->childWindow : 0;
     UiImage_SetTexture(UiElement_FindById(childWindow + 0x24, 3), (u32)s);
     window->rowCount = 0;

@@ -110,7 +110,7 @@ extern s32 SaveData_GetByteVariable(u16 a);
 extern s32 SaveData_GetFlag(u16 a);
 extern void SaveData_SetFlag(u16 a, s32 b);
 extern void SaveData_SetByteVariable(u16 a, s32 b);
-extern s32 func_020d0f00(u8 a, void *b, void *c);
+extern s32 EfxCommon_CreateInstanceHandleThunk(u8 a, void *b, void *c);
 extern void EfxCommon_StartCachedInstanceSequenceFromByteId(s32 a, s32 b);
 extern WorldMapEffectSlotAccess *WorldMap_AllocateEffectSlot(void);
 extern void WorldMap_BlitNodeImages(void *obj, void *dst, u32 w, s32 start, s32 end, void *buf);
@@ -221,7 +221,7 @@ void WorldMap_LoadAreaMap(YieldCallbackAccess *yieldContext)
     effectSlot->positionY = k;
     effectSlot->f4c = k;
     effectSlot->depth = 0x15fd8;
-    effectSlot->effectHandle = func_020d0f00(1, &effectSlot->transformMatrix[0], &effectSlot->f4c);
+    effectSlot->effectHandle = EfxCommon_CreateInstanceHandleThunk(1, &effectSlot->transformMatrix[0], &effectSlot->f4c);
     EfxCommon_StartCachedInstanceSequenceFromByteId(effectSlot->effectHandle, 1);
     areaFileWords = GP(s32 *, 0xdc);
     nodeCount = areaFileWords[0];
@@ -289,7 +289,7 @@ node_create:
             effectSlot->verticalOffset = 0;
             effectSlot->depth = 0x163c0;
             effectSlot->f4c = 0;
-            effectSlot->effectHandle = func_020d0f00(effectChoice, &effectSlot->transformMatrix[0], &effectSlot->f4c);
+            effectSlot->effectHandle = EfxCommon_CreateInstanceHandleThunk(effectChoice, &effectSlot->transformMatrix[0], &effectSlot->f4c);
             EfxCommon_StartCachedInstanceSequenceFromByteId(effectSlot->effectHandle, 1);
             k++;
             GP(AreaNodeRuntimeAccess *, 0x8360)[j].s0 = 1;
@@ -337,7 +337,7 @@ node_create:
         case 2: slotEffectChoice = 0x17; break;
         case 3: slotEffectChoice = 0x18; break;
         }
-        effectSlot->effectHandle = func_020d0f00(slotEffectChoice, &effectSlot->transformMatrix[0], &effectSlot->f4c);
+        effectSlot->effectHandle = EfxCommon_CreateInstanceHandleThunk(slotEffectChoice, &effectSlot->transformMatrix[0], &effectSlot->f4c);
     }
     EfxCommon_StartCachedInstanceSequenceFromByteId(effectSlot->effectHandle, 1);
     depthSortEntries = alloc(nodeCount * 8);

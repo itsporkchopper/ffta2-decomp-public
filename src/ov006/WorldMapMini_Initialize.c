@@ -105,7 +105,7 @@ extern void UiTextPanel_SetGroupOffset(s32, s32, s32);
 extern void UiTextPanel_Show(s32, s32, s32, s32);
 extern void WorldMapMini_UpdateAreaText(s32);
 extern u8 *WorldMapMini_AllocateEffectSlot(void);
-extern s32 func_020d0f00(s32, void *, void *);
+extern s32 EfxCommon_CreateInstanceHandleThunk(s32, void *, void *);
 extern void EfxCommon_StartCachedInstanceSequenceFromByteId(s32, s32);
 extern void Auction_RunScreenFade(WorldMapMiniTaskContext *, s32);
 
@@ -274,7 +274,7 @@ w5:
     *(s32 *)(cursorEffect + 0x40) = x;
     *(s32 *)(cursorEffect + 0x44) = y;
     *(s32 *)(cursorEffect + 0x38) = 0;
-    *(s32 *)(cursorEffect + 4) = func_020d0f00(4, cursorEffect + 8, cursorEffect + 0x48);
+    *(s32 *)(cursorEffect + 4) = EfxCommon_CreateInstanceHandleThunk(4, cursorEffect + 8, cursorEffect + 0x48);
     EfxCommon_StartCachedInstanceSequenceFromByteId(*(s32 *)(cursorEffect + 4), 1);
 w6:
     if (FileEntry_AreAllDone() == 0) { task->yieldCallback(1); goto w6; }

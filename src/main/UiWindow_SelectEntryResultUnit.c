@@ -1,6 +1,6 @@
 #include "types.h"
-extern s32 func_02091b70(void);
-extern void func_02091b88(s32);
+extern s32 EventScript_IsEntryResultRosterFallbackRequested(void);
+extern void EventScript_SetEntryResultRosterFallbackRequested(s32);
 extern s32 UnitList_CollectUnits(u32, u32, void *, u32);
 extern u8 *UnitRoster_GetArray(void);
 extern u32 Unit_GetProperty(void *, u32);
@@ -15,9 +15,9 @@ void *UiWindow_SelectEntryResultUnit(s32 a0, s32 b)
     s32 r5 = -1;
     u8 *r6 = 0;
     if (b == 0) {
-        if (func_02091b70() != 0) {
+        if (EventScript_IsEntryResultRosterFallbackRequested() != 0) {
             r5 = 0;
-            func_02091b88(r5);
+            EventScript_SetEntryResultRosterFallbackRequested(r5);
         }
     }
     if (r5 == -1) {

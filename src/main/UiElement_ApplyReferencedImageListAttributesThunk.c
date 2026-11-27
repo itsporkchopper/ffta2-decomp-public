@@ -1,6 +1,6 @@
 #include "types.h"
 extern u32 UiElement_ApplyReferencedImageListAttributes();
-u32 func_020e6550()
+u32 UiElement_ApplyReferencedImageListAttributesThunk()
 {
     return UiElement_ApplyReferencedImageListAttributes();
 }

@@ -22,7 +22,7 @@ typedef struct {
 
 extern u32 Unit_GetProperty(void *w, s32 k);
 extern s32 Unit_TestFlagSafe(void *w, u32 v);
-extern s32 func_020b5254(void *w);
+extern s32 Unit_UsesAlternateAbilityCostResource(void *w);
 extern u32 BattleSlot_GetProperty(u32 a, s32 k);
 
 u32 Unit_FilterUsableAbilityRows(s32 rowCount, AbilityListRowView *inputRows, AbilityListRowView *out, void *unit, u16 resourceBudget, void *unused)
@@ -37,7 +37,7 @@ u32 Unit_FilterUsableAbilityRows(s32 rowCount, AbilityListRowView *inputRows, Ab
     flag = 0;
     cnt = 0;
 
-    if (func_020b5254(unit) != 0) {
+    if (Unit_UsesAlternateAbilityCostResource(unit) != 0) {
         resourceBudget = Unit_GetProperty(unit, 0x1d);
         flag = 1;
     }

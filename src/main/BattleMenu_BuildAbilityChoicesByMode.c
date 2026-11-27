@@ -5,7 +5,7 @@ extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 Unit_TestFlagSafe(u32 a, s32 b);
 extern u32 Unit_BuildFilteredLoadoutAbilityRows(s32 a, u8 *b, u32 c, void *w);
 extern u32 Unit_BuildAbilityRows(s32 a, u8 *b, u32 c, void *w);
-extern s32 func_020b5254(u32 a);
+extern s32 Unit_UsesAlternateAbilityCostResource(u32 a);
 extern u32 BattleSlot_GetProperty(u32 a, s32 b);
 extern s32 SaveData_GetFlag(s32 a);
 extern void BitArray_Set(u8 *p, s32 i, s32 v);
@@ -102,7 +102,7 @@ s32 BattleMenu_BuildAbilityChoicesByMode(S *self, A *a, u8 *b, s32 mode)
         a->f34 = Msg_GetString((u16)(data_02131104.f4 + 0x3b8 + 0x800), 0, 0);
         break;
     }
-    if (func_020b5254(self->f7c) != 0) {
+    if (Unit_UsesAlternateAbilityCostResource(self->f7c) != 0) {
         r5 = self->h7dc;
         flag = 1;
     }
