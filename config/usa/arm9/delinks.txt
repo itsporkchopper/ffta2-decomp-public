@@ -8740,7 +8740,7 @@ src/main/func_0206b694.c:
     complete
     .text       start:0x0206b694 end:0x0206b6ac
 
-src/main/func_0206b6ac.c:
+src/main/ScriptBuiltin_HasPendingCurrentUnitSet.c:
     complete
     .text       start:0x0206b6ac end:0x0206b6c4
 
@@ -8748,7 +8748,7 @@ src/main/ScriptBuiltin_OpenPartyMenuForUnit.c:
     complete
     .text       start:0x0206b250 end:0x0206b2b4
 
-src/main/func_0206b6c4.c:
+src/main/ScriptBuiltin_ClearPendingCurrentUnitSet.c:
     complete
     .text       start:0x0206b6c4 end:0x0206b6d4
 

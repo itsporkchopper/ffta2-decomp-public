@@ -2626,8 +2626,8 @@ ScriptBuiltin_PreparePartyMenuUnitAndYieldForever kind:function(arm,size=0x6c) a
 ScriptBuiltin_CountUnitsForCurrentFilter kind:function(arm,size=0x28) addr:0x0206b64c
 ScriptBuiltin_RefreshUnitStatusIconSelection kind:function(arm,size=0x20) addr:0x0206b674
 func_0206b694 kind:function(arm,size=0x18) addr:0x0206b694
-func_0206b6ac kind:function(arm,size=0x18) addr:0x0206b6ac
-func_0206b6c4 kind:function(arm,size=0x10) addr:0x0206b6c4
+ScriptBuiltin_HasPendingCurrentUnitSet kind:function(arm,size=0x18) addr:0x0206b6ac
+ScriptBuiltin_ClearPendingCurrentUnitSet kind:function(arm,size=0x10) addr:0x0206b6c4
 ScriptBuiltin_ApplySavedSelectorTileCodeTwelve kind:function(arm,size=0x18) addr:0x0206b6d4
 ScriptBuiltin_ResetSceneModeToZero kind:function(arm,size=0x14) addr:0x0206b6ec
 ScriptBuiltin_ApplyClanPubEntrySlotAssociations kind:function(arm,size=0x40) addr:0x0206b700
@@ -7944,7 +7944,7 @@ gUiTextureSharedPixelPoolOffset kind:bss addr:0x0212f31c
 gUiTextureSharedPixelPoolSlotsAndCount kind:bss addr:0x0212f320
 gUiResourceLoadRequests kind:bss addr:0x0212f32c
 gUiTextureCache kind:bss addr:0x0212f50c
-data_02130174 kind:bss addr:0x02130174
+gMenuGraphicsSubDisplayTransitionOffsetX kind:bss addr:0x02130174
 data_021301bc kind:bss addr:0x021301bc
 data_021301cc kind:bss addr:0x021301cc
 gMenuGraphicsSubDisplaySetupStateStorage kind:bss addr:0x021301ec
