@@ -1,0 +1,1 @@
+data	data_ov007_021421c8	gClanPubEntryEvaluationScaleOverrideTableStorage	keep	The released OV007 32-byte owner contains ten three-byte scale-override rows selected by byte modulo ten and original columns 0/1/2 with two unclassified suffix bytes retained while the second qualified base carrier reads the separate six-byte allocation at +0xb4..+0xb9.

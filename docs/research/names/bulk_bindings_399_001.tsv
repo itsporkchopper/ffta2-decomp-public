@@ -1,0 +1,19 @@
+field	Obj_CreateMessageWindow|field:Obj.fl350|fl350	textControlBits	keep	Original 02054da8 updates owner word 0x350 and the text receiver treats that same word as the embedded state's mixed control bits.
+field	Obj_CreateMessageWindow|field:Obj.f384|f384	showTextOnOpenMode	keep	The constructor clears owner+0x384 and the original framed updater reveals text on opening only when that word equals one.
+type	Obj_CreateMessageWindow|type|Obj	MessageWindowConstructorOwnerPrefixView	keep	The declared owner view ends at 0x388 while the original framed constructor allocates and clears the larger 0x390-byte window.
+field	Obj_CreateMessageWindow|field:Par.f1c|f1c	revealDelayMode	keep	Original 02054da8 forwards parameter+0x1c through setup+8 and receiver 020502c0 stores it as the reveal-delay mode at owner+0x290.
+field	Obj_CreateMessageWindow|field:Par.f20|f20	creationControlBits	keep	The parameter word at 0x20 supplies independently remapped creation controls while its shared bit member meanings remain unchanged.
+type	Obj_CreateMessageWindow|type|Par	MessageWindowCreationParameterPrefixView	keep	The declaration covers exactly the 36-byte creation-parameter prefix through the control word and leaves earlier inputs opaque.
+field	Obj_CreateMessageWindow|field:Loc.o|o	window	keep	The original first stack word holds the created window and the text receiver loads it as its owner pointer.
+field	Obj_CreateMessageWindow|field:Loc.q|q	textInput	keep	The original second stack word holds the text-input pointer whose halfword byte count and word text address feed Obj_BuildWindowTextPage.
+field	Obj_CreateMessageWindow|field:Loc.f8|f8	revealDelayMode	keep	The original setup word at offset eight is copied directly to the window's reveal-delay mode at 0x290.
+field	Obj_CreateMessageWindow|field:Loc.fl|fl	textSetupControlBits	keep	The setup word receives creation bits three four and ten in positions zero through two before the receiver remaps them to owner control bits.
+type	Obj_CreateMessageWindow|type|Loc	MessageWindowTextSetupView	keep	The unchanged 16-byte local view holds window and text-input pointers plus reveal mode and a partially initialized control word.
+param	Obj_CreateMessageWindow|param:Obj_CreateFramedWindow|p	windowParameters	keep	The original incoming creation-parameter pointer is forwarded unchanged as the framed constructor's first argument.
+param	Obj_CreateMessageWindow|param:Obj_CreateFramedWindow|a	contentWidthPixels	keep	The original second constructor argument is the unsigned text-input width byte or zero and its receiver uses it in pixel-width sizing.
+param	Obj_CreateMessageWindow|param:Obj_CreateFramedWindow|b	contentLineCount	keep	The original third constructor argument is the text-input line-count byte or zero and its receiver multiplies it by sixteen for height sizing.
+param	Obj_CreateMessageWindow|param:Obj_SetFramedWindowText|l	textSetup	keep	The original call passes the address of the 16-byte stack setup record consumed by Obj_SetFramedWindowText.
+param	Obj_CreateMessageWindow|param:Obj_CreateMessageWindow|p	windowParameters	keep	The original first input is forwarded to Obj_CreateFramedWindow and then supplies the reveal mode and creation-control word.
+param	Obj_CreateMessageWindow|param:Obj_CreateMessageWindow|q	textInput	keep	The optional second input provides width and line-count bytes and is forwarded unchanged to the framed text receiver.
+local	Obj_CreateMessageWindow|local:Obj_CreateMessageWindow:line12|o	window	keep	The original constructor result remains in r4 for text setup and control writes before returning its object ID at offset eight.
+local	Obj_CreateMessageWindow|local:Obj_CreateMessageWindow:line13|l	textSetup	keep	The original 16-byte stack local forwards the window text input reveal mode and three selected control bits without clearing its other bits.

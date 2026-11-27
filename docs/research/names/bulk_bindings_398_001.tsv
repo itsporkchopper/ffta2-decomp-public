@@ -1,0 +1,22 @@
+field	Obj_StepWindowTextAndChoiceState|field:WindowTextChoiceOwnerPrefix.b1|b1	updateEnabled	keep	The original update setter assigns bit one of the owner control word at +0x270 while retaining all other bits.
+field	Obj_StepWindowTextAndChoiceState|field:WindowTextChoiceOwnerPrefix.b2|b2	drawEnabled	keep	The original draw setter assigns bit two of the owner control word at +0x270 while retaining all other bits.
+field	Obj_StepWindowTextAndChoiceState|field:WindowTextChoiceOwnerPrefix.b3|b3	timedTextPauseActive	keep	Control type six sets this exact owner flag and state five clears it when the original pause timer expires.
+field	Obj_StepWindowTextAndChoiceState|field:WindowTextChoiceOwnerPrefix.b9|b9	choiceConfirmSoundSuppressed	keep	The original bit gates valid and disabled choice sounds and retains the valid-choice branch coupled close-sound latch write.
+field	Obj_StepWindowTextAndChoiceState|field:WindowTextChoiceOwnerPrefix.b10|b10	choiceCancelSoundSuppressed	keep	The original bit gates cancellation sound and retains the type-one branch coupled close-sound latch write.
+field	Obj_StepWindowTextAndChoiceState|field|a	pausedControlEntryIndex	keep	The original stores the paused control-entry index as a byte and later reloads that byte to clear the selected entry halfword argument.
+param	Obj_StepWindowTextAndChoiceState|param:Touch_GetPos|x	xOut	keep	The first output pointer receives the narrowed touch X coordinate while the receiver retains its original unavailable-data paths.
+param	Obj_StepWindowTextAndChoiceState|param:Touch_GetPos|y	yOut	keep	The second output pointer receives the narrowed touch Y coordinate while the receiver retains its original unavailable-data paths.
+param	Obj_StepWindowTextAndChoiceState|param:HitRects_HasOtherHitAt|a	excludedHitRects	keep	The receiver skips this rectangle-set pointer when scanning the other registered enabled sets.
+param	Obj_StepWindowTextAndChoiceState|param:HitRects_HasOtherHitAt|x	xPosition	keep	The receiver forwards this X coordinate to the inclusive hit-rectangle bounds test.
+param	Obj_StepWindowTextAndChoiceState|param:HitRects_HasOtherHitAt|y	yPosition	keep	The receiver forwards this Y coordinate to the inclusive hit-rectangle bounds test.
+param	Obj_StepWindowTextAndChoiceState|param:HitRects_FindAt|h	hitRects	keep	This argument supplies the rectangle set whose enabled byte and signed count govern the original scan.
+param	Obj_StepWindowTextAndChoiceState|param:HitRects_FindAt|x	xPosition	keep	This coordinate is compared with the original inclusive left and right bounds.
+param	Obj_StepWindowTextAndChoiceState|param:HitRects_FindAt|y	yPosition	keep	This coordinate is compared with the original inclusive top and bottom bounds.
+param	Obj_StepWindowTextAndChoiceState|param:HitRects_FindAt|z	flagMask	keep	The original receiver requires a nonzero intersection of this mask with the candidate rectangle flags.
+param	Obj_StepWindowTextAndChoiceState|param:Sound_PlayMenuEffect|n	sequenceId	keep	The receiver forwards this argument as the sequence ID to SndPlayer_Start for the menu sound player.
+param	Obj_StepWindowTextAndChoiceState|param:Obj_SetCurrentById|n	objectId	keep	The receiver resolves this identifier with Obj_FindById before changing the current-object flag.
+param	Obj_StepWindowTextAndChoiceState|param:HitRects_Register|h	hitRects	keep	The receiver inserts this nonnull rectangle-set pointer only if it is not already registered and a registry slot is available.
+param	Obj_StepWindowTextAndChoiceState|param:HitRects_Unregister|h	hitRects	keep	The receiver removes this rectangle-set pointer and retains the original null path that clears all registry entries.
+param	Obj_StepWindowTextAndChoiceState|param:Obj_SetTimedTextPauseFlag|o	window	keep	The original first argument is the owner whose timed-text-pause control bit at +0x270 is assigned.
+param	Obj_StepWindowTextAndChoiceState|param:Obj_SetTimedTextPauseFlag|v	paused	keep	The original setter assigns this value to the one-bit pause flag with the existing low-bit narrowing.
+param	Obj_StepWindowTextAndChoiceState|param:Text_SetWindowResumeRequest|v	resumeRequest	keep	The receiver stores this request word unchanged and the original state-eight resume branch clears it with zero.

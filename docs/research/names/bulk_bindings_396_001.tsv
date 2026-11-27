@@ -1,0 +1,13 @@
+field	Obj_UpdateMessageWindow|field:O.f10|f10	windowX	keep	Original 0204fa24 reads and writes object offset 0x10 as a signed horizontal coordinate while stepping it by 24 toward the selected screen edge.
+field	Obj_UpdateMessageWindow|field:O.f14|f14	windowWidthPixels	keep	Original 0204fa24 reads the unsigned width halfword at 0x14 for the right edge and fully hidden horizontal bounds, matching the side-sliding constructor.
+field	Obj_UpdateMessageWindow|field:O.f194|f194	transitionDelayTicks	keep	Original 0204fa24 decrements this signed halfword once per active transition update and clears it before the automatic close request.
+field	Obj_UpdateMessageWindow|field:O.f1a0|f1a0	messageWindowState	keep	Original 0204fa24 dispatches on offset 0x1a0 and the original request helpers write its opening-one and closing-three states.
+field	Obj_UpdateMessageWindow|field:O.f1a4|f1a4	windowStatusCode	keep	Original 0204fa24 records lifecycle status at offset 0x1a4, which Obj_GetStateById returns to its callers.
+field	Obj_UpdateMessageWindow|field:O.b1|b1	updateEnabled	keep	Original Obj_SetUpdateEnabled writes object-control bit one and original 0204fa24 returns immediately when that bit is clear.
+field	Obj_UpdateMessageWindow|field:O.f35c|f35c	placementMode	keep	The side-sliding constructor copies its placement mode to offset 0x35c and original 0204fa24 uses pairs zero or two and one or three for the two horizontal directions.
+type	Obj_UpdateMessageWindow|type|O	MessageWindowUpdateView	keep	This unchanged 0x368-byte view preserves the original signed X and delay fields, unsigned width, lifecycle words and raw suffix bit.
+param	Obj_UpdateMessageWindow|param:Obj_StepWindowTextAndChoiceState|p	textAndChoiceState	keep	Original 0204fa24 passes the embedded controller at object plus 0x274 to the original text-and-choice stepper.
+param	Obj_UpdateMessageWindow|param:Obj_RequestClose|o	window	keep	The original close receiver writes this window's closing state and unregisters its retained hit-rectangle pointer.
+param	Obj_UpdateMessageWindow|param:Obj_SetMessageWindowTextVisible|o	window	keep	The visibility receiver reads this window's draw-enabled bit and traverses exactly three signed text-object IDs.
+param	Obj_UpdateMessageWindow|param:Obj_SetMessageWindowTextVisible|n	visible	keep	The visibility receiver forwards this value while retaining its special value-one guard and minus-one text-object ID skips.
+param	Obj_UpdateMessageWindow|param:Obj_UpdateMessageWindow|o	window	keep	Original 0204fa24 steps this window's horizontal transition and embedded controller and returns one only on the original close-completion paths.

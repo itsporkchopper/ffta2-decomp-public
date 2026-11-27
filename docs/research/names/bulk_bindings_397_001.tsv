@@ -1,0 +1,17 @@
+type	Obj_UpdateFramedWindow|type|O	FramedWindowLifecyclePrefixView	keep	This private prefix ends at 0x388 after the text-show mode while all unknown gaps and control bits retain their declared layout.
+field	Obj_UpdateFramedWindow|field:O.h194|h194	transitionCountdown	keep	The original stores the decremented signed halfword before testing its narrowed value and waits only while that value remains positive.
+field	Obj_UpdateFramedWindow|field:O.f1a0|f1a0	windowLifecycleState	keep	The original switch selects lifecycle states from this word and the open and close request helpers write states one and three.
+field	Obj_UpdateFramedWindow|field:O.f1a4|f1a4	windowStatus	keep	The original writes observable status codes here and Obj_GetStateById returns the same word at offset 0x1a4.
+field	Obj_UpdateFramedWindow|field:O.f1a8|f1a8	transitionScaleFx12	keep	This word is stepped toward full scale 0x1000 or zero and Obj_DrawWindowFrame uses the same member for Fx12 frame geometry scaling.
+field	Obj_UpdateFramedWindow|field:O.b1|b1	updateEnabled	keep	The original setter writes this bit and the update routine exits immediately when it is clear.
+field	Obj_UpdateFramedWindow|field:O.f380|f380	transitionMode	keep	The constructor stores the requested transition mode here and the original switch distinguishes immediate mode zero from scaling mode one.
+field	Obj_UpdateFramedWindow|field:O.f384|f384	showTextOnOpenMode	keep	Original opening paths show text only for value one and the auto-sized text and message constructors store one and zero respectively.
+param	Obj_UpdateFramedWindow|param:Obj_SetFramedWindowTextVisible|o	window	keep	The first argument supplies the framed window whose ten signed text-object IDs are traversed by the visibility receiver.
+param	Obj_UpdateFramedWindow|param:Obj_SetFramedWindowTextVisible|v	visible	keep	The second argument is forwarded as text-object visibility with the original draw-enabled guard applying only to value one.
+param	Obj_UpdateFramedWindow|param:Obj_StepWindowTextAndChoiceState|p	textState	keep	The original passes window+0x274 as the embedded controller read by the text-and-choice stepper.
+param	Obj_UpdateFramedWindow|param:Obj_RequestClose|o	window	keep	The receiver sets this window lifecycle state to closing before its original sound and hit-rectangle cleanup.
+param	Obj_UpdateFramedWindow|param:Obj_SetUpdateEnabled|o	object	keep	The first argument identifies the object whose control word at offset 0x270 is updated.
+param	Obj_UpdateFramedWindow|param:Obj_SetUpdateEnabled|v	enabled	keep	The original update setter stores the low bit of this argument in control bit one without changing the declared signed width.
+param	Obj_UpdateFramedWindow|param:Obj_SetDrawEnabled|o	object	keep	The first argument identifies the object whose draw-control bit at offset 0x270 is updated.
+param	Obj_UpdateFramedWindow|param:Obj_SetDrawEnabled|v	enabled	keep	The original draw setter stores the low bit of this argument in control bit two and closing passes zero.
+param	Obj_UpdateFramedWindow|param:Obj_UpdateFramedWindow|o	window	keep	This input supplies the framed window lifecycle, text controller and scale state while the original function retains its always-zero return.

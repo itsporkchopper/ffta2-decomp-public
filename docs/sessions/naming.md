@@ -24,11 +24,11 @@ Run one tools/selftest.sh and check its exit before committing tools.
 Commit tools and docs separately from src. Run one tools/land.sh gate
 without pushing. Keep the verdict rows as the durable evidence.
 
-The first 122 landings covered 5284 verified aliases.
-Batch 123 adds 2 global function names and 132 scoped bindings.
-The tree has 9967/10275 global names and 23962 scoped bindings.
+The first 123 landings covered 5286 verified aliases.
+Batch 124 adds 1 global function names,
+1 global data names and 98 scoped bindings.
+The tree has 9969/10275 global names and 24060 scoped bindings.
 Verdict tables are under docs/research/names/. Use rebind.py for scoped maps.
 
-ClanPub threshold scope is in bulk_bindings_393/.
-Review the OV007 evaluation scale table after its getter has landed.
+Triage the 14 fresh functions in bulk_main_remaining_fresh_body_149/.
 Run names.py stale before reusing packs.

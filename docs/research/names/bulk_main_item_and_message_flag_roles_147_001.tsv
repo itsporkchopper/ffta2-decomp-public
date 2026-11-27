@@ -1,0 +1,1 @@
+func	func_02053e10	Obj_SetTextAdvanceInputSuppressedById	keep	The original kind0/1 setter writes only object offset0x350 bit1 from the value low bit, and the object-plus0x274 stepper reads that same bit at0xdc to suppress text-advance input while retaining choice input and automatic timing.
