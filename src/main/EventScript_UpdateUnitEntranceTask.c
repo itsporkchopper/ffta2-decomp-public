@@ -37,7 +37,7 @@ extern void EventScript_SyncUnitActorDirectionAndPlacement(u8 *h);
 extern s32 SaveData_GetFlag(u32 a);
 extern void Battle_SetUnitReadinessToOneHundred(u8 *h);
 extern u32 SaveData_GetByteVariable(u32 a);
-extern void func_020c9a5c(u8 *h, u32 a, u32 b);
+extern void Battle_SetUnitAiProgramOverride(u8 *h, u32 a, u32 b);
 extern s32 MenuGraphics_AppendUnitResourceLoad(u8 *h);
 extern void Unit_AssignNumber(u8 *h);
 extern s32 MenuGraphics_GetUnitStripState(void);
@@ -178,7 +178,7 @@ void EventScript_UpdateUnitEntranceTask(S *s)
             u32 sv = *(u16 *)(p + 0x18);
             u32 x1 = SaveData_GetByteVariable(0x174);
             u32 x2 = SaveData_GetByteVariable(0x175);
-            func_020c9a5c(h, x1, x2);
+            Battle_SetUnitAiProgramOverride(h, x1, x2);
             *(u16 *)(p + 0x18) = sv;
         }
         if (f != 0 && MenuGraphics_GetUnitStripState() == 1) {

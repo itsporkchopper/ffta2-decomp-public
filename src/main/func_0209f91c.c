@@ -1,8 +1,8 @@
 #include "types.h"
 extern u8 *Unit_ResolveSelector(s32 a);
 extern u8 *Unit_GetProperty(u8 *p, s32 a);
-extern void func_020c9ac4(u8 *p);
-extern void func_020c9a5c(u8 *p, u32 a, u32 b);
+extern void Battle_ResetUnitAiProgramOverride(u8 *p);
+extern void Battle_SetUnitAiProgramOverride(u8 *p, u32 a, u32 b);
 static inline s32 isz(u8 *p) { return Unit_GetProperty(p, 6) == 0; }
 s32 func_0209f91c(u8 *self, u8 *cmd) {
     u8 *p = Unit_ResolveSelector(cmd[2]);
@@ -12,9 +12,9 @@ s32 func_0209f91c(u8 *self, u8 *cmd) {
         return 0x10;
     }
     if (a < 0 || b < 0) {
-        func_020c9ac4(p);
+        Battle_ResetUnitAiProgramOverride(p);
     } else {
-        func_020c9a5c(p, a & 0xff, b & 0xff);
+        Battle_SetUnitAiProgramOverride(p, a & 0xff, b & 0xff);
     }
     return 0x10;
 }

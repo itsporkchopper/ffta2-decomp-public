@@ -9,7 +9,7 @@ static inline BOOL z(void *a)
     return Unit_GetProperty(a, 6) == 0;
 }
 
-void func_020c9a5c(void *a, u8 b, u8 c)
+void Battle_SetUnitAiProgramOverride(void *a, u8 b, u8 c)
 {
     P *p;
     if (a == 0) return;

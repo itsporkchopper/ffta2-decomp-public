@@ -28,7 +28,7 @@ typedef struct {
     u8 flag : 1;
     u8 rem : 7;
 } M;
-extern G data_02128068;
+extern G gEfxPoolEntryAndLoadStatePrefix;
 extern void EfxCommand_ArmNextMultiTargetSignalOverride(u8);
 extern BOOL EfxPool_StartSequence(u32, s32);
 static inline N *find(u32 w)
@@ -37,7 +37,7 @@ static inline N *find(u32 w)
     H *h = (H *)&w;
     if (h->idx >= 16) n = 0;
     else {
-        n = &data_02128068.t[h->idx];
+        n = &gEfxPoolEntryAndLoadStatePrefix.t[h->idx];
         if (n->w0 != w) n = 0;
     }
     return n;

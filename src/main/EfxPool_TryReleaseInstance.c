@@ -32,7 +32,7 @@ typedef struct {
     N *free;
 } G;
 
-extern G data_02128068;
+extern G gEfxPoolEntryAndLoadStatePrefix;
 extern void Efx_ReleaseResourceGroup(struct A *);
 
 u32 EfxPool_TryReleaseInstance(O *o)
@@ -44,7 +44,7 @@ u32 EfxPool_TryReleaseInstance(O *o)
         o->b1f4 = o->b1f4 - 1;
         return 0;
     }
-    n = data_02128068.first;
+    n = gEfxPoolEntryAndLoadStatePrefix.first;
     goto cond;
 body:
     nx = n->next;
@@ -60,21 +60,21 @@ lc:
         if (n->prev != 0) {
             n->prev->next = n->next;
         } else {
-            data_02128068.first = n->next;
+            gEfxPoolEntryAndLoadStatePrefix.first = n->next;
         }
         if (n->next != 0) {
             n->next->prev = n->prev;
         } else {
-            data_02128068.last = n->prev;
+            gEfxPoolEntryAndLoadStatePrefix.last = n->prev;
         }
         n->prev = 0;
-        n->next = data_02128068.free;
-        if (data_02128068.free != 0) {
-            data_02128068.free->prev = n;
+        n->next = gEfxPoolEntryAndLoadStatePrefix.free;
+        if (gEfxPoolEntryAndLoadStatePrefix.free != 0) {
+            gEfxPoolEntryAndLoadStatePrefix.free->prev = n;
         }
         n->w0 &= 0xf000003f;
         n->o = 0;
-        data_02128068.free = n;
+        gEfxPoolEntryAndLoadStatePrefix.free = n;
     }
     n = nx;
 cond:

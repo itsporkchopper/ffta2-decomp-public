@@ -18,7 +18,7 @@ extern void EfxElementResource_Copy(void *p, s32 n);
 extern void Efx_ReadOrCreateResourcePayload(void *p);
 extern void Efx_IgnoreResourceCommand(void *p);
 extern void EfxTransform_SetSharedAttachmentOffset(s32 a, s32 b, s32 c);
-extern u8 data_0212896c[];
+extern u8 gEfxResourceCommandInputTransformMatrix[];
 typedef struct { u16 id; u16 commandId; u32 v; u8 payload[4]; } EfxResourceCommandPrefix;
 void Efx_ParseResourceCommand(EfxResourceCommandPrefix *chunk, s32 chunkBytes)
 {
@@ -30,7 +30,7 @@ void Efx_ParseResourceCommand(EfxResourceCommandPrefix *chunk, s32 chunkBytes)
     case 0x401:
         MI_CpuCopy8(chunk->payload, metadataBuffer, 0x40);
         Graphics_SetAndCachePostTransform(metadataBuffer);
-        MI_CpuCopy8(metadataBuffer, data_0212896c, 0x40);
+        MI_CpuCopy8(metadataBuffer, gEfxResourceCommandInputTransformMatrix, 0x40);
         break;
     case 0x500: EfxSequenceResource_ClearTable(chunk); break;
     case 0x510: EfxTransformResource_ClearTable(chunk); break;

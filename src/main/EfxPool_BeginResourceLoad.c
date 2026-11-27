@@ -20,14 +20,14 @@ typedef struct N {
 extern struct {
     u8 pad[0x290];
     u8 b290;
-} data_02128068;
+} gEfxPoolEntryAndLoadStatePrefix;
 extern u32 Efx_GetResourceFileSize(u32, u32);
 extern u32 Efx_AcquireLoadRequest(void);
 extern s32 Efx_StartLoadRequest(u32, u32, u32, u32);
 
 u32 EfxPool_BeginResourceLoad(N *n)
 {
-    if (data_02128068.b290 != 0) {
+    if (gEfxPoolEntryAndLoadStatePrefix.b290 != 0) {
         n->b16 = 1;
         return 1;
     }
@@ -37,6 +37,6 @@ u32 EfxPool_BeginResourceLoad(N *n)
         n->b20 = 1;
     }
     n->b16 = 2;
-    data_02128068.b290 = 1;
+    gEfxPoolEntryAndLoadStatePrefix.b290 = 1;
     return 1;
 }

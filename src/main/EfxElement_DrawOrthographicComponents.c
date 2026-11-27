@@ -8,31 +8,31 @@ typedef struct { s32 x, y, z; } V3;
 typedef struct { s32 x, y, z, w; } V16;
 typedef struct { s32 m[9]; } M33;
 typedef union { u32 w; u8 b[4]; } W4;
-typedef struct { s16 a, b, c, d; } P4;
+typedef struct { s16 x0, y0, x1, y1; } EfxOrthographicExclusionRect;
 typedef struct {
-    u32 w0;
+    u32 polygonMode;
     u8 b4[4];
     u32 w8;
-    u32 wc, w10, w14, w18, w1c, w20, w24, w28, w2c, w30;
-} T168;
+    u32 textureFormat, w10, textureWidthCode, textureHeightCode, w1c, w20, w24, textureBaseByteOffset, paletteFormat, paletteBaseByteOffset;
+} EfxOrthographicMaterialView;
 typedef struct {
-    s32 x, y;
+    s32 textureByteOffset, paletteByteOffset;
     u8 b[4];
-} T1ac;
+} EfxOrthographicTextureDescriptorView;
 typedef struct {
-    V3 t3c[4];
-    V3 t6c[4];
-    M33 m9c;
-    M33 mc0;
-    M33 me4;
-    V3 t108[4];
-    V3 p138;
-    M33 m144;
-    T168 t168;
+    V3 rotatedTextureCoordinateVectors[4];
+    V3 textureCoordinateWorkVectors[4];
+    M33 componentRotationMatrix;
+    M33 inverseTextureRotationMatrix;
+    M33 textureRotationMatrix;
+    V3 quadTextureCoordinateTriples[4];
+    V3 quadTranslation;
+    M33 quadTransformMatrix;
+    EfxOrthographicMaterialView material;
     u8 t19c[0x10];
-    T1ac v1ac;
-    V16 v1b8;
-} L;
+    EfxOrthographicTextureDescriptorView textureDescriptor;
+    V16 curveVectorValues;
+} EfxOrthographicDrawWorkspace;
 typedef struct {
     u8 pad[0x228];
     u32 lo : 5;
@@ -49,8 +49,8 @@ extern void EfxElement_InitColorModulation(void *, void *, void *);
 extern void MI_CpuFill8(void *, u32, u32);
 extern s32 Map_HasActiveRectangleCutouts(void);
 extern s32 EfxMapController_GetRectangleCutoutBuffer(void);
-extern P4 *ObjBounds_GetRectangles(void *);
-extern P4 *ObjBounds_GetCenteredRectangleBuffer(void);
+extern EfxOrthographicExclusionRect *ObjBounds_GetRectangles(void *);
+extern EfxOrthographicExclusionRect *ObjBounds_GetCenteredRectangleBuffer(void);
 extern u8 *EfxElementResource_GetComponentTextureData(void *, void *, void *, s32);
 extern void Curve_EvaluateVector(V16 *, void *, s32);
 extern s32 DualScreen3D_IsEnabled(void);
@@ -74,25 +74,25 @@ static inline s32 AngIdx(u16 a) { return a >> 4; }
 
 void EfxElement_DrawOrthographicComponents(u8 *self0)
 {
-    L l;
-    W4 c1;
-    W4 c2;
-    u8 n28;
-    u32 col24;
-    u32 b20;
-    s32 flag;
-    s32 off;
+    EfxOrthographicDrawWorkspace l;
+    W4 baseColorModulation;
+    W4 workingColorChannels;
+    u8 exclusionRectCount;
+    u32 vertexColorRgb555;
+    u32 projectionLayerIndex;
+    s32 useRectangleExclusions;
+    s32 componentRecordByteOffset;
     u8 *self = self0;
-    P4 *p;
-    u8 *c;
+    EfxOrthographicExclusionRect *p;
+    u8 *componentResourceData;
     s32 j;
-    P4 *q;
-    s32 o34;
-    s32 i;
+    EfxOrthographicExclusionRect *q;
+    s32 componentVectorCurveByteOffset;
+    s32 componentIndex;
     u8 *r;
     s32 ang;
-    s32 idx;
-    s32 time;
+    s32 angleTableIndex;
+    s32 curveTime;
     W4 *color;
     s32 vx;
     s32 vy;
@@ -101,325 +101,325 @@ void EfxElement_DrawOrthographicComponents(u8 *self0)
     s32 pp;
 
     if (self[0] == 0) return;
-    c = *(u8 **)(self + 0x10);
-    time = *(s32 *)(self + 0x28);
-    b20 = c[0x3ac];
-    c1 = Curve_EvaluateColorChannels(c + 0x50, time);
-    color = &c1;
+    componentResourceData = *(u8 **)(self + 0x10);
+    curveTime = *(s32 *)(self + 0x28);
+    projectionLayerIndex = componentResourceData[0x3ac];
+    baseColorModulation = Curve_EvaluateColorChannels(componentResourceData + 0x50, curveTime);
+    color = &baseColorModulation;
     if (*(u32 *)(self + 0x1d0) != 0x10101010) {
         Color_MultiplyRgbaBytes(color, color, self + 0x1d0);
     }
-    if (c1.b[3] == 0) return;
-    EfxElement_InitColorModulation(self, self + 0x50, &c2);
-    if (c2.w != 0x10101010) {
-        Color_MultiplyRgbaBytes(&c1, &c1, &c2);
+    if (baseColorModulation.b[3] == 0) return;
+    EfxElement_InitColorModulation(self, self + 0x50, &workingColorChannels);
+    if (workingColorChannels.w != 0x10101010) {
+        Color_MultiplyRgbaBytes(&baseColorModulation, &baseColorModulation, &workingColorChannels);
     }
-    if (c1.b[3] == 0) return;
-    MI_CpuFill8(&l.t168, 0, 0x34);
-    MI_CpuFill8(l.t108, 0, 0x30);
+    if (baseColorModulation.b[3] == 0) return;
+    MI_CpuFill8(&l.material, 0, 0x34);
+    MI_CpuFill8(l.quadTextureCoordinateTriples, 0, 0x30);
     if (Map_HasActiveRectangleCutouts() != 0 && EfxMapController_GetRectangleCutoutBuffer() != 0) {
-        flag = 1;
+        useRectangleExclusions = 1;
     } else {
-        flag = 0;
+        useRectangleExclusions = 0;
     }
-    i = 0;
+    componentIndex = 0;
     goto cond;
 body:
-    if (flag != 0) {
-        if (b20 - 2 <= 1) {
-            flag = 0;
+    if (useRectangleExclusions != 0) {
+        if (projectionLayerIndex - 2 <= 1) {
+            useRectangleExclusions = 0;
         } else {
-            p = ObjBounds_GetRectangles(&n28);
+            p = ObjBounds_GetRectangles(&exclusionRectCount);
             q = ObjBounds_GetCenteredRectangleBuffer();
             j = 0;
             goto c1;
         b1:
             {
-                s32 a = p[j].a;
-                P4 *to = &q[j];
-                P4 *from = &p[j];
-                q[j].a = a - 0x80;
-                to->b = from->b - 0x60;
-                to->c = from->c - 0x80;
-                to->d = from->d - 0x60;
+                s32 a = p[j].x0;
+                EfxOrthographicExclusionRect *to = &q[j];
+                EfxOrthographicExclusionRect *from = &p[j];
+                q[j].x0 = a - 0x80;
+                to->y0 = from->y0 - 0x60;
+                to->x1 = from->x1 - 0x80;
+                to->y1 = from->y1 - 0x60;
             }
             j++;
         c1:
-            if (j < n28) goto b1;
-            if (n28 == 0) flag = 0;
+            if (j < exclusionRectCount) goto b1;
+            if (exclusionRectCount == 0) useRectangleExclusions = 0;
         }
     }
-    off = i * 0xd8;
-    switch ((c + off)[0x274]) {
+    componentRecordByteOffset = componentIndex * 0xd8;
+    switch ((componentResourceData + componentRecordByteOffset)[0x274]) {
     case 0:
         goto next;
     case 5:
-        l.t168.w0 = 0;
-        l.t168.wc = 0;
+        l.material.polygonMode = 0;
+        l.material.textureFormat = 0;
         break;
     case 1:
         return;
     case 2: {
         u32 fmt;
-        r = EfxElementResource_GetComponentTextureData(c + 0x1ec + off, &l.v1ac, 0, *(s32 *)(self + 0x28));
+        r = EfxElementResource_GetComponentTextureData(componentResourceData + 0x1ec + componentRecordByteOffset, &l.textureDescriptor, 0, *(s32 *)(self + 0x28));
         if (r == 0) goto next;
-        l.t168.w0 = 0;
-        fmt = l.v1ac.b[0];
-        l.t168.wc = fmt;
-        l.t168.w10 = 0;
-        l.t168.w14 = l.v1ac.b[1] - 3;
-        l.t168.w18 = l.v1ac.b[2] - 3;
+        l.material.polygonMode = 0;
+        fmt = l.textureDescriptor.b[0];
+        l.material.textureFormat = fmt;
+        l.material.w10 = 0;
+        l.material.textureWidthCode = l.textureDescriptor.b[1] - 3;
+        l.material.textureHeightCode = l.textureDescriptor.b[2] - 3;
         {
-            s32 sel = *(s32 *)((s32)c + 0x2a0 + off);
-            if (sel == 0) l.t168.w1c = 3;
-            else if (sel == 1) l.t168.w1c = 2;
-            else if (sel == 4) l.t168.w1c = 1;
-            else if (sel == 5) l.t168.w1c = 0;
+            s32 sel = *(s32 *)((s32)componentResourceData + 0x2a0 + componentRecordByteOffset);
+            if (sel == 0) l.material.w1c = 3;
+            else if (sel == 1) l.material.w1c = 2;
+            else if (sel == 4) l.material.w1c = 1;
+            else if (sel == 5) l.material.w1c = 0;
         }
         {
             u32 a;
             u32 b;
-            l.t168.w20 = 0;
-            l.t168.w24 = 0;
-            l.t168.w28 = l.v1ac.x;
-            l.t168.w2c = fmt;
-            l.t168.w30 = l.v1ac.y;
-            a = l.v1ac.b[2] + 12;
+            l.material.w20 = 0;
+            l.material.w24 = 0;
+            l.material.textureBaseByteOffset = l.textureDescriptor.textureByteOffset;
+            l.material.paletteFormat = fmt;
+            l.material.paletteBaseByteOffset = l.textureDescriptor.paletteByteOffset;
+            a = l.textureDescriptor.b[2] + 12;
             a = 1 << a;
-            b = l.v1ac.b[1] + 12;
+            b = l.textureDescriptor.b[1] + 12;
             b = 1 << b;
-            l.t108[0].x = 0;
-            l.t108[0].y = 0;
-            l.t108[1].x = 0;
-            l.t108[1].y = a;
-            l.t108[2].x = b;
-            l.t108[2].y = a;
-            l.t108[3].x = b;
-            l.t108[3].y = 0;
+            l.quadTextureCoordinateTriples[0].x = 0;
+            l.quadTextureCoordinateTriples[0].y = 0;
+            l.quadTextureCoordinateTriples[1].x = 0;
+            l.quadTextureCoordinateTriples[1].y = a;
+            l.quadTextureCoordinateTriples[2].x = b;
+            l.quadTextureCoordinateTriples[2].y = a;
+            l.quadTextureCoordinateTriples[3].x = b;
+            l.quadTextureCoordinateTriples[3].y = 0;
         }
         break;
     }
     case 3: {
         u32 fmt;
-        r = EfxElementResource_GetComponentTextureData(c + 0x1ec + off, &l.v1ac, l.t19c + 0, *(s32 *)(self + 0x28));
+        r = EfxElementResource_GetComponentTextureData(componentResourceData + 0x1ec + componentRecordByteOffset, &l.textureDescriptor, l.t19c + 0, *(s32 *)(self + 0x28));
         if (r == 0) goto next;
-        l.t168.w0 = 0;
-        fmt = l.v1ac.b[0];
-        l.t168.wc = fmt;
-        l.t168.w10 = 0;
-        l.t168.w14 = l.v1ac.b[1] - 3;
-        l.t168.w18 = l.v1ac.b[2] - 3;
+        l.material.polygonMode = 0;
+        fmt = l.textureDescriptor.b[0];
+        l.material.textureFormat = fmt;
+        l.material.w10 = 0;
+        l.material.textureWidthCode = l.textureDescriptor.b[1] - 3;
+        l.material.textureHeightCode = l.textureDescriptor.b[2] - 3;
         {
-            s32 sel = *(s32 *)((s32)c + 0x2a0 + off);
-            if (sel == 0) l.t168.w1c = 3;
-            else if (sel == 1) l.t168.w1c = 2;
-            else if (sel == 4) l.t168.w1c = 1;
-            else if (sel == 5) l.t168.w1c = 0;
+            s32 sel = *(s32 *)((s32)componentResourceData + 0x2a0 + componentRecordByteOffset);
+            if (sel == 0) l.material.w1c = 3;
+            else if (sel == 1) l.material.w1c = 2;
+            else if (sel == 4) l.material.w1c = 1;
+            else if (sel == 5) l.material.w1c = 0;
         }
         {
             s32 a;
             s32 b;
-            l.t168.w20 = 0;
-            l.t168.w24 = 0;
-            l.t168.w28 = l.v1ac.x;
-            l.t168.w2c = fmt;
-            l.t168.w30 = l.v1ac.y;
-            a = l.v1ac.b[1] + 12;
+            l.material.w20 = 0;
+            l.material.w24 = 0;
+            l.material.textureBaseByteOffset = l.textureDescriptor.textureByteOffset;
+            l.material.paletteFormat = fmt;
+            l.material.paletteBaseByteOffset = l.textureDescriptor.paletteByteOffset;
+            a = l.textureDescriptor.b[1] + 12;
             a = 1 << a;
-            l.t108[0].x = fxm(*(s32 *)(r + 0x40), a);
-            b = l.v1ac.b[2] + 12;
+            l.quadTextureCoordinateTriples[0].x = fxm(*(s32 *)(r + 0x40), a);
+            b = l.textureDescriptor.b[2] + 12;
             b = 1 << b;
-            l.t108[0].y = fxm(*(s32 *)(r + 0x44), b);
-            l.t108[1].x = fxm(*(s32 *)(r + 0x48), a);
-            l.t108[1].y = fxm(*(s32 *)(r + 0x4c), b);
-            l.t108[2].x = fxm(*(s32 *)(r + 0x50), a);
-            l.t108[2].y = fxm(*(s32 *)(r + 0x54), b);
-            l.t108[3].x = fxm(*(s32 *)(r + 0x58), a);
-            l.t108[3].y = fxm(*(s32 *)(r + 0x5c), b);
+            l.quadTextureCoordinateTriples[0].y = fxm(*(s32 *)(r + 0x44), b);
+            l.quadTextureCoordinateTriples[1].x = fxm(*(s32 *)(r + 0x48), a);
+            l.quadTextureCoordinateTriples[1].y = fxm(*(s32 *)(r + 0x4c), b);
+            l.quadTextureCoordinateTriples[2].x = fxm(*(s32 *)(r + 0x50), a);
+            l.quadTextureCoordinateTriples[2].y = fxm(*(s32 *)(r + 0x54), b);
+            l.quadTextureCoordinateTriples[3].x = fxm(*(s32 *)(r + 0x58), a);
+            l.quadTextureCoordinateTriples[3].y = fxm(*(s32 *)(r + 0x5c), b);
         }
         break;
     }
     case 4:
         break;
     }
-    o34 = i * 0x34;
-    Curve_EvaluateVector(&l.v1b8, c + 0x94 + o34, *(s32 *)(self + 0x28));
+    componentVectorCurveByteOffset = componentIndex * 0x34;
+    Curve_EvaluateVector(&l.curveVectorValues, componentResourceData + 0x94 + componentVectorCurveByteOffset, *(s32 *)(self + 0x28));
     if (DualScreen3D_IsEnabled() != 0) {
-        l.p138.x = l.v1b8.x >> 8;
-        l.p138.y = l.v1b8.y >> 8;
+        l.quadTranslation.x = l.curveVectorValues.x >> 8;
+        l.quadTranslation.y = l.curveVectorValues.y >> 8;
     } else {
-        l.p138.x = FX_Div(l.v1b8.x, 0xa000);
-        l.p138.y = FX_Div(l.v1b8.y, 0xa000);
+        l.quadTranslation.x = FX_Div(l.curveVectorValues.x, 0xa000);
+        l.quadTranslation.y = FX_Div(l.curveVectorValues.y, 0xa000);
     }
-    l.p138.z = l.v1b8.z;
-    if (flag != 0) {
+    l.quadTranslation.z = l.curveVectorValues.z;
+    if (useRectangleExclusions != 0) {
         j = 0;
         goto c2;
     b2:
         {
-            P4 *to = &q[j];
-            q[j].a = q[j].a - (l.p138.x >> 4);
-            to->b = to->b + (l.p138.y >> 4);
-            to->c = to->c - (l.p138.x >> 4);
-            to->d = to->d + (l.p138.y >> 4);
+            EfxOrthographicExclusionRect *to = &q[j];
+            q[j].x0 = q[j].x0 - (l.quadTranslation.x >> 4);
+            to->y0 = to->y0 + (l.quadTranslation.y >> 4);
+            to->x1 = to->x1 - (l.quadTranslation.x >> 4);
+            to->y1 = to->y1 + (l.quadTranslation.y >> 4);
         }
         j++;
     c2:
-        if (j < n28) goto b2;
+        if (j < exclusionRectCount) goto b2;
     }
-    if (flag != 0) goto flagset;
+    if (useRectangleExclusions != 0) goto flagset;
     if (gEfxCurrentInstance != 0 && (gEfxCurrentInstance->b5 == 1 || gEfxCurrentInstance->b6 == 1)) {
-        ang = Curve_EvaluateChannel(c + 0xfc + i * 16, *(s32 *)(self + 0x28));
-        l.v1b8.z = ang;
+        ang = Curve_EvaluateChannel(componentResourceData + 0xfc + componentIndex * 16, *(s32 *)(self + 0x28));
+        l.curveVectorValues.z = ang;
         if (gEfxCurrentInstance->b5 == 1 && gEfxCurrentInstance->b6 == 1) {
-            idx = AngIdx(ang);
-            cs = CosIdx(idx); sn = SinIdx(idx); MTX_RotZ33_(&l.m9c, sn, cs);
-            Curve_EvaluateVector(&l.v1b8, c + 0x11c + o34, *(s32 *)(self + 0x28));
-            MTX_Scale33_(&l.m144, (s32)(0u - (u32)l.v1b8.x), (s32)(0u - (u32)l.v1b8.y), l.v1b8.z);
+            angleTableIndex = AngIdx(ang);
+            cs = CosIdx(angleTableIndex); sn = SinIdx(angleTableIndex); MTX_RotZ33_(&l.componentRotationMatrix, sn, cs);
+            Curve_EvaluateVector(&l.curveVectorValues, componentResourceData + 0x11c + componentVectorCurveByteOffset, *(s32 *)(self + 0x28));
+            MTX_Scale33_(&l.quadTransformMatrix, (s32)(0u - (u32)l.curveVectorValues.x), (s32)(0u - (u32)l.curveVectorValues.y), l.curveVectorValues.z);
         } else if (gEfxCurrentInstance->b5 == 1) {
-            ang = (s32)(0u - (u32)l.v1b8.z);
-            idx = AngIdx(ang);
-            l.v1b8.z = ang;
-            cs = CosIdx(idx); sn = SinIdx(idx); MTX_RotZ33_(&l.m9c, sn, cs);
-            Curve_EvaluateVector(&l.v1b8, c + 0x11c + o34, *(s32 *)(self + 0x28));
-            MTX_Scale33_(&l.m144, (s32)(0u - (u32)l.v1b8.x), l.v1b8.y, l.v1b8.z);
+            ang = (s32)(0u - (u32)l.curveVectorValues.z);
+            angleTableIndex = AngIdx(ang);
+            l.curveVectorValues.z = ang;
+            cs = CosIdx(angleTableIndex); sn = SinIdx(angleTableIndex); MTX_RotZ33_(&l.componentRotationMatrix, sn, cs);
+            Curve_EvaluateVector(&l.curveVectorValues, componentResourceData + 0x11c + componentVectorCurveByteOffset, *(s32 *)(self + 0x28));
+            MTX_Scale33_(&l.quadTransformMatrix, (s32)(0u - (u32)l.curveVectorValues.x), l.curveVectorValues.y, l.curveVectorValues.z);
         } else if (gEfxCurrentInstance->b6 == 1) {
-            ang = (s32)(0u - (u32)l.v1b8.z);
-            idx = AngIdx(ang);
-            l.v1b8.z = ang;
-            cs = CosIdx(idx); sn = SinIdx(idx); MTX_RotZ33_(&l.m9c, sn, cs);
-            Curve_EvaluateVector(&l.v1b8, c + 0x11c + o34, *(s32 *)(self + 0x28));
-            MTX_Scale33_(&l.m144, l.v1b8.x, (s32)(0u - (u32)l.v1b8.y), l.v1b8.z);
+            ang = (s32)(0u - (u32)l.curveVectorValues.z);
+            angleTableIndex = AngIdx(ang);
+            l.curveVectorValues.z = ang;
+            cs = CosIdx(angleTableIndex); sn = SinIdx(angleTableIndex); MTX_RotZ33_(&l.componentRotationMatrix, sn, cs);
+            Curve_EvaluateVector(&l.curveVectorValues, componentResourceData + 0x11c + componentVectorCurveByteOffset, *(s32 *)(self + 0x28));
+            MTX_Scale33_(&l.quadTransformMatrix, l.curveVectorValues.x, (s32)(0u - (u32)l.curveVectorValues.y), l.curveVectorValues.z);
         }
-        MTX_Concat33(&l.m144, &l.m9c, &l.m144);
+        MTX_Concat33(&l.quadTransformMatrix, &l.componentRotationMatrix, &l.quadTransformMatrix);
     } else {
-        ang = Curve_EvaluateChannel(c + 0xfc + i * 16, *(s32 *)(self + 0x28));
-        idx = AngIdx(ang);
-        l.v1b8.z = ang;
-        cs = CosIdx(idx); sn = SinIdx(idx); MTX_RotZ33_(&l.m144, sn, cs);
-        Curve_EvaluateVector(&l.v1b8, c + 0x11c + o34, *(s32 *)(self + 0x28));
-        MTX_ScaleApply33(&l.m144, &l.m144, l.v1b8.x, l.v1b8.y, l.v1b8.z);
+        ang = Curve_EvaluateChannel(componentResourceData + 0xfc + componentIndex * 16, *(s32 *)(self + 0x28));
+        angleTableIndex = AngIdx(ang);
+        l.curveVectorValues.z = ang;
+        cs = CosIdx(angleTableIndex); sn = SinIdx(angleTableIndex); MTX_RotZ33_(&l.quadTransformMatrix, sn, cs);
+        Curve_EvaluateVector(&l.curveVectorValues, componentResourceData + 0x11c + componentVectorCurveByteOffset, *(s32 *)(self + 0x28));
+        MTX_ScaleApply33(&l.quadTransformMatrix, &l.quadTransformMatrix, l.curveVectorValues.x, l.curveVectorValues.y, l.curveVectorValues.z);
     }
     goto after;
 flagset:
-    Curve_EvaluateVector(&l.v1b8, c + 0x11c + o34, *(s32 *)(self + 0x28));
-    MTX_Scale33_(&l.m144, l.v1b8.x, l.v1b8.y, l.v1b8.z);
+    Curve_EvaluateVector(&l.curveVectorValues, componentResourceData + 0x11c + componentVectorCurveByteOffset, *(s32 *)(self + 0x28));
+    MTX_Scale33_(&l.quadTransformMatrix, l.curveVectorValues.x, l.curveVectorValues.y, l.curveVectorValues.z);
     if (gEfxCurrentInstance != 0 && gEfxCurrentInstance->b5 == 1) {
-        MTX_ScaleApply33(&l.m144, &l.m144, -0x1000, 0x1000, 0x1000);
+        MTX_ScaleApply33(&l.quadTransformMatrix, &l.quadTransformMatrix, -0x1000, 0x1000, 0x1000);
     }
     j = 0;
     goto c3;
 b3:
     p = &q[j];
-    if (l.v1b8.x != 0) {
-        p->a = FX_Div((s32)((u32)(s32)p->a << 12), l.v1b8.x) >> 12;
-        p->c = FX_Div((s32)((u32)(s32)p->c << 12), l.v1b8.x) >> 12;
+    if (l.curveVectorValues.x != 0) {
+        p->x0 = FX_Div((s32)((u32)(s32)p->x0 << 12), l.curveVectorValues.x) >> 12;
+        p->x1 = FX_Div((s32)((u32)(s32)p->x1 << 12), l.curveVectorValues.x) >> 12;
     }
-    if (l.v1b8.y != 0) {
-        p->b = FX_Div((s32)((u32)(s32)p->b << 12), l.v1b8.y) >> 12;
-        p->d = FX_Div((s32)((u32)(s32)p->d << 12), l.v1b8.y) >> 12;
+    if (l.curveVectorValues.y != 0) {
+        p->y0 = FX_Div((s32)((u32)(s32)p->y0 << 12), l.curveVectorValues.y) >> 12;
+        p->y1 = FX_Div((s32)((u32)(s32)p->y1 << 12), l.curveVectorValues.y) >> 12;
     }
     j++;
 c3:
-    if (j < n28) goto b3;
+    if (j < exclusionRectCount) goto b3;
 after:
-    c2 = Curve_EvaluateColorChannels(c + 0x220 + off, *(s32 *)(self + 0x28));
-    color = &c2;
-    if (c1.w != 0x10101010) {
-        Color_MultiplyRgbaBytes(color, color, &c1);
+    workingColorChannels = Curve_EvaluateColorChannels(componentResourceData + 0x220 + componentRecordByteOffset, *(s32 *)(self + 0x28));
+    color = &workingColorChannels;
+    if (baseColorModulation.w != 0x10101010) {
+        Color_MultiplyRgbaBytes(color, color, &baseColorModulation);
     }
-    col24 = (u16)(c2.b[0] | (c2.b[1] << 5) | (c2.b[2] << 10));
-    if (c2.b[3] == 0) return;
-    l.t168.b4[0] = c2.b[3];
-    if (flag != 0) {
-        { s32 tm = *(s32 *)(self + 0x28); s32 a = Curve_EvaluateChannel(c + 0xfc + i * 16, tm); ang = a; }
-        idx = (u16)((u16)ang * (u32)-1);
-        idx = AngIdx(idx);
-        cs = CosIdx(idx); sn = SinIdx(idx); MTX_RotZ33_(&l.me4, sn, cs);
-        MTX_Inverse33(&l.me4, &l.mc0);
-        { s32 tm = *(s32 *)(self + 0x28); Curve_EvaluateVector(&l.v1b8, c + 0x184 + o34, tm); }
-        VEC_Subtract(&l.t108[1], &l.t108[0], &l.t6c[0]);
-        VEC_Subtract(&l.t108[3], &l.t108[0], &l.t6c[1]);
-        vx = l.v1b8.x;
-        l.t6c[0].x = fxm(l.t6c[0].x, vx);
-        vy = l.v1b8.y;
-        l.t6c[0].y = fxm(l.t6c[0].y, vy);
-        l.t6c[1].x = fxm(l.t6c[1].x, vx);
-        pp = fxm(l.t6c[1].y, vy);
-        l.t6c[1].y = pp;
-        VEC_Add(&l.t108[0], &l.t6c[0], &l.t108[1]);
-        VEC_Add(&l.t108[1], &l.t6c[1], &l.t108[2]);
-        VEC_Add(&l.t108[0], &l.t6c[1], &l.t108[3]);
+    vertexColorRgb555 = (u16)(workingColorChannels.b[0] | (workingColorChannels.b[1] << 5) | (workingColorChannels.b[2] << 10));
+    if (workingColorChannels.b[3] == 0) return;
+    l.material.b4[0] = workingColorChannels.b[3];
+    if (useRectangleExclusions != 0) {
+        { s32 tm = *(s32 *)(self + 0x28); s32 a = Curve_EvaluateChannel(componentResourceData + 0xfc + componentIndex * 16, tm); ang = a; }
+        angleTableIndex = (u16)((u16)ang * (u32)-1);
+        angleTableIndex = AngIdx(angleTableIndex);
+        cs = CosIdx(angleTableIndex); sn = SinIdx(angleTableIndex); MTX_RotZ33_(&l.textureRotationMatrix, sn, cs);
+        MTX_Inverse33(&l.textureRotationMatrix, &l.inverseTextureRotationMatrix);
+        { s32 tm = *(s32 *)(self + 0x28); Curve_EvaluateVector(&l.curveVectorValues, componentResourceData + 0x184 + componentVectorCurveByteOffset, tm); }
+        VEC_Subtract(&l.quadTextureCoordinateTriples[1], &l.quadTextureCoordinateTriples[0], &l.textureCoordinateWorkVectors[0]);
+        VEC_Subtract(&l.quadTextureCoordinateTriples[3], &l.quadTextureCoordinateTriples[0], &l.textureCoordinateWorkVectors[1]);
+        vx = l.curveVectorValues.x;
+        l.textureCoordinateWorkVectors[0].x = fxm(l.textureCoordinateWorkVectors[0].x, vx);
+        vy = l.curveVectorValues.y;
+        l.textureCoordinateWorkVectors[0].y = fxm(l.textureCoordinateWorkVectors[0].y, vy);
+        l.textureCoordinateWorkVectors[1].x = fxm(l.textureCoordinateWorkVectors[1].x, vx);
+        pp = fxm(l.textureCoordinateWorkVectors[1].y, vy);
+        l.textureCoordinateWorkVectors[1].y = pp;
+        VEC_Add(&l.quadTextureCoordinateTriples[0], &l.textureCoordinateWorkVectors[0], &l.quadTextureCoordinateTriples[1]);
+        VEC_Add(&l.quadTextureCoordinateTriples[1], &l.textureCoordinateWorkVectors[1], &l.quadTextureCoordinateTriples[2]);
+        VEC_Add(&l.quadTextureCoordinateTriples[0], &l.textureCoordinateWorkVectors[1], &l.quadTextureCoordinateTriples[3]);
         if (ang != 0) {
             V3 *pa;
             V3 *pb;
-            VEC_Subtract(&l.t108[0], &l.t108[2], &l.t6c[0]);
-            l.t6c[0].x = l.t6c[0].x >> 1;
-            l.t6c[0].y = l.t6c[0].y >> 1;
-            VEC_Subtract(&l.t108[1], &l.t108[3], &l.t6c[1]);
-            l.t6c[1].x = l.t6c[1].x >> 1;
-            l.t6c[1].y = l.t6c[1].y >> 1;
-            VEC_Subtract(&l.t108[2], &l.t108[0], &l.t6c[2]);
-            l.t6c[2].x = l.t6c[2].x >> 1;
-            l.t6c[2].y = l.t6c[2].y >> 1;
-            VEC_Subtract(&l.t108[3], &l.t108[1], &l.t6c[3]);
-            l.t6c[3].x = l.t6c[3].x >> 1;
-            l.t6c[3].y = l.t6c[3].y >> 1;
+            VEC_Subtract(&l.quadTextureCoordinateTriples[0], &l.quadTextureCoordinateTriples[2], &l.textureCoordinateWorkVectors[0]);
+            l.textureCoordinateWorkVectors[0].x = l.textureCoordinateWorkVectors[0].x >> 1;
+            l.textureCoordinateWorkVectors[0].y = l.textureCoordinateWorkVectors[0].y >> 1;
+            VEC_Subtract(&l.quadTextureCoordinateTriples[1], &l.quadTextureCoordinateTriples[3], &l.textureCoordinateWorkVectors[1]);
+            l.textureCoordinateWorkVectors[1].x = l.textureCoordinateWorkVectors[1].x >> 1;
+            l.textureCoordinateWorkVectors[1].y = l.textureCoordinateWorkVectors[1].y >> 1;
+            VEC_Subtract(&l.quadTextureCoordinateTriples[2], &l.quadTextureCoordinateTriples[0], &l.textureCoordinateWorkVectors[2]);
+            l.textureCoordinateWorkVectors[2].x = l.textureCoordinateWorkVectors[2].x >> 1;
+            l.textureCoordinateWorkVectors[2].y = l.textureCoordinateWorkVectors[2].y >> 1;
+            VEC_Subtract(&l.quadTextureCoordinateTriples[3], &l.quadTextureCoordinateTriples[1], &l.textureCoordinateWorkVectors[3]);
+            l.textureCoordinateWorkVectors[3].x = l.textureCoordinateWorkVectors[3].x >> 1;
+            l.textureCoordinateWorkVectors[3].y = l.textureCoordinateWorkVectors[3].y >> 1;
             j = 0;
-            pa = l.t6c;
-            pb = l.t3c;
+            pa = l.textureCoordinateWorkVectors;
+            pb = l.rotatedTextureCoordinateVectors;
             goto c4;
         b4:
-            MTX_MultVec33(&pa[j], &l.me4, &pb[j]);
+            MTX_MultVec33(&pa[j], &l.textureRotationMatrix, &pb[j]);
             VEC_Subtract(&pa[j], &pb[j], &pa[j]);
-            MTX_MultVec33(&pa[j], &l.mc0, &pa[j]);
-            VEC_Add(&l.t108[j], &pa[j], &l.t108[j]);
+            MTX_MultVec33(&pa[j], &l.inverseTextureRotationMatrix, &pa[j]);
+            VEC_Add(&l.quadTextureCoordinateTriples[j], &pa[j], &l.quadTextureCoordinateTriples[j]);
             j++;
         c4:
             if (j < 4) goto b4;
         }
     } else {
-        Curve_EvaluateVector(&l.v1b8, c + 0x184 + o34, *(s32 *)(self + 0x28));
-        vy = l.v1b8.y;
-        l.t108[1].y = fxm(l.t108[1].y, vy);
-        vx = l.v1b8.x;
-        l.t108[2].x = fxm(l.t108[2].x, vx);
-        l.t108[2].y = fxm(l.t108[2].y, vy);
-        l.t108[3].x = fxm(l.t108[3].x, vx);
+        Curve_EvaluateVector(&l.curveVectorValues, componentResourceData + 0x184 + componentVectorCurveByteOffset, *(s32 *)(self + 0x28));
+        vy = l.curveVectorValues.y;
+        l.quadTextureCoordinateTriples[1].y = fxm(l.quadTextureCoordinateTriples[1].y, vy);
+        vx = l.curveVectorValues.x;
+        l.quadTextureCoordinateTriples[2].x = fxm(l.quadTextureCoordinateTriples[2].x, vx);
+        l.quadTextureCoordinateTriples[2].y = fxm(l.quadTextureCoordinateTriples[2].y, vy);
+        l.quadTextureCoordinateTriples[3].x = fxm(l.quadTextureCoordinateTriples[3].x, vx);
     }
     {
-        float fa = 0.01f * (float)(1 << l.v1ac.b[1]);
-        float fb = 0.01f * (float)(1 << l.v1ac.b[2]);
+        float fa = 0.01f * (float)(1 << l.textureDescriptor.b[1]);
+        float fb = 0.01f * (float)(1 << l.textureDescriptor.b[2]);
         float v;
         s32 xs;
         s32 xx;
-        Curve_EvaluateVector(&l.v1b8, c + 0x1ec + off, *(s32 *)(self + 0x28));
-        xx = l.v1b8.x;
+        Curve_EvaluateVector(&l.curveVectorValues, componentResourceData + 0x1ec + componentRecordByteOffset, *(s32 *)(self + 0x28));
+        xx = l.curveVectorValues.x;
         if (fa > 0.0f) v = 0.5f + 4096.0f * fa;
         else v = 4096.0f * fa - 0.5f;
-        l.v1b8.x = fxm(xx, (s32)v);
-        xs = l.v1b8.y;
+        l.curveVectorValues.x = fxm(xx, (s32)v);
+        xs = l.curveVectorValues.y;
         if (fb > 0.0f) v = 0.5f + 4096.0f * fb;
         else v = 4096.0f * fb - 0.5f;
-        l.v1b8.y = fxm(xs, (s32)v);
-        xs = l.v1b8.x = (s32)((u32)l.v1b8.x + (u32)*(s32 *)(self + 0x24c + i * 8));
-        ang = l.v1b8.y = (s32)((u32)l.v1b8.y + (u32)*(s32 *)(self + 0x250 + i * 8));
+        l.curveVectorValues.y = fxm(xs, (s32)v);
+        xs = l.curveVectorValues.x = (s32)((u32)l.curveVectorValues.x + (u32)*(s32 *)(self + 0x24c + componentIndex * 8));
+        ang = l.curveVectorValues.y = (s32)((u32)l.curveVectorValues.y + (u32)*(s32 *)(self + 0x250 + componentIndex * 8));
         j = 0;
         goto c5;
     b5:
-        l.t108[j].x = (s32)((u32)l.t108[j].x - (u32)xs);
-        l.t108[j].y += (u32)ang;
+        l.quadTextureCoordinateTriples[j].x = (s32)((u32)l.quadTextureCoordinateTriples[j].x - (u32)xs);
+        l.quadTextureCoordinateTriples[j].y += (u32)ang;
         j++;
     c5:
         if (j < 4) goto b5;
     }
-    if (flag == 0) {
-        Graphics_QueueOrthographicTexturedQuad(&l.t168, &l.m144, &l.p138, 0x1000, 0x1000, col24, l.t108, b20);
+    if (useRectangleExclusions == 0) {
+        Graphics_QueueOrthographicTexturedQuad(&l.material, &l.quadTransformMatrix, &l.quadTranslation, 0x1000, 0x1000, vertexColorRgb555, l.quadTextureCoordinateTriples, projectionLayerIndex);
     } else {
-        Graphics_QueueOrthographicTexturedQuadWithRectExclusions(&l.t168, &l.m144, &l.p138, 0x1000, 0x1000, col24, l.t108, b20, q, n28);
+        Graphics_QueueOrthographicTexturedQuadWithRectExclusions(&l.material, &l.quadTransformMatrix, &l.quadTranslation, 0x1000, 0x1000, vertexColorRgb555, l.quadTextureCoordinateTriples, projectionLayerIndex, q, exclusionRectCount);
     }
 next:
-    i++;
+    componentIndex++;
 cond:
-    if (i < 2) goto body;
+    if (componentIndex < 2) goto body;
 }

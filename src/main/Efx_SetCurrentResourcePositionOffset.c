@@ -26,7 +26,7 @@ typedef struct {
     N t[16];
 } G;
 
-extern G data_02128068;
+extern G gEfxPoolEntryAndLoadStatePrefix;
 extern struct {
     u8 pad[0x14];
     u32 w14;
@@ -43,7 +43,7 @@ static inline N *find(u32 w)
     if (h->idx >= 16) {
         n = 0;
     } else {
-        n = &data_02128068.t[h->idx];
+        n = &gEfxPoolEntryAndLoadStatePrefix.t[h->idx];
         if (n->w0 != w) {
             n = 0;
         }

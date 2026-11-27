@@ -30,7 +30,7 @@ extern EfxPaletteByteCountStrideView gEfxFirstActorPaletteTransitionByteCount[];
 extern EfxPaletteVectorPointerStrideView gEfxFirstActorPaletteTransitionSteps[];
 extern EfxPaletteVectorPointerStrideView gEfxFirstActorPaletteTransitionValues[];
 extern EfxPaletteBufferPointerStrideView gEfxFirstActorPaletteTransitionBuffer[];
-extern struct { u8 paletteTransferPhase; u8 p[0x13]; } data_02128594[];
+extern struct { u8 paletteTransferPhase; u8 p[0x13]; } gEfxFirstActorPaletteTransitionState[];
 typedef struct { s32 v; u32 p[7]; } E32;
 
 extern void Efx_SetTextureResourceHeapId(u32);
@@ -217,11 +217,11 @@ void Efx_UpdateSceneRuntime(void)
                 UnitActor_SetAlpha(transitionActor, (alphaValueFx12 >> 12) & 0xff);
             }
             if (gEfxScenePaletteTransitionControlStorage.actorPaletteTransfersEnabled == 1) {
-                if (data_02128594[actorTransitionIndex].paletteTransferPhase == 0) {
+                if (gEfxFirstActorPaletteTransitionState[actorTransitionIndex].paletteTransferPhase == 0) {
                     if (GraphicsTransferQueue_ContainsTransfer(PaletteHeap_GetMappedAddress(UnitActor_GetPaletteAddress(transitionActor)), (u32)gEfxFirstActorPaletteTransitionBuffer[actorTransitionIndex].paletteColors) == 0) {
-                        data_02128594[actorTransitionIndex].paletteTransferPhase = 1;
+                        gEfxFirstActorPaletteTransitionState[actorTransitionIndex].paletteTransferPhase = 1;
                     }
-                } else if (data_02128594[actorTransitionIndex].paletteTransferPhase == 1) {
+                } else if (gEfxFirstActorPaletteTransitionState[actorTransitionIndex].paletteTransferPhase == 1) {
                     k = 0;
                     goto fc;
                 fb:
@@ -240,8 +240,8 @@ void Efx_UpdateSceneRuntime(void)
                     k++;
                 fc:
                     if (k < (((volatile u32 *)&gEfxFirstActorPaletteTransitionByteCount[actorTransitionIndex].paletteByteCount)[0] >> 1)) goto fb;
-                    data_02128594[actorTransitionIndex].paletteTransferPhase = 2;
-                } else if (data_02128594[actorTransitionIndex].paletteTransferPhase == 2) {
+                    gEfxFirstActorPaletteTransitionState[actorTransitionIndex].paletteTransferPhase = 2;
+                } else if (gEfxFirstActorPaletteTransitionState[actorTransitionIndex].paletteTransferPhase == 2) {
                     EfxPaletteVectorPointerStrideView *b88; EfxPaletteVectorPointerStrideView *b8c; EfxPaletteBufferPointerStrideView *b90; EfxPaletteVectorPointerStrideView *e88; EfxPaletteVectorPointerStrideView *e8c; EfxPaletteBufferPointerStrideView *e90; EfxPaletteByteCountStrideView *b84; EfxPaletteByteCountStrideView *e84;
                     k = 0;
                     goto gc;

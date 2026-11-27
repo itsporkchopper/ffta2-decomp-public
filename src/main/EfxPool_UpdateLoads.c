@@ -32,7 +32,7 @@ typedef struct {
     u8 be4;
 } D;
 
-extern G data_02128068;
+extern G gEfxPoolEntryAndLoadStatePrefix;
 extern D data_02127f28;
 extern s32 Efx_PollLoadRequest(u32);
 extern u32 Efx_GetLoadSize(u32);
@@ -47,14 +47,14 @@ void EfxPool_UpdateLoads(void)
     N *n;
     N *next;
 
-    n = data_02128068.first;
+    n = gEfxPoolEntryAndLoadStatePrefix.first;
     goto cond;
 body:
     {
         next = n->next;
         switch (n->lo16) {
         case 1:
-            if (data_02127f28.be4 == 0 && data_02128068.b290 == 0) {
+            if (data_02127f28.be4 == 0 && gEfxPoolEntryAndLoadStatePrefix.b290 == 0) {
                 EfxPool_BeginResourceLoad(n);
             }
             break;
@@ -77,7 +77,7 @@ body:
             if (GraphicsTransferQueue_HasNoPendingTransfersOrFrees() != 0) {
                 if (EfxPool_PollSoundArchiveLoads(n) != 0) {
                     n->lo16 = 5;
-                    data_02128068.b290 = 0;
+                    gEfxPoolEntryAndLoadStatePrefix.b290 = 0;
                 }
             }
             break;

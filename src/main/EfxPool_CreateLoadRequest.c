@@ -27,7 +27,7 @@ typedef struct {
     u8 b291;
 } G;
 
-extern G data_02128068;
+extern G gEfxPoolEntryAndLoadStatePrefix;
 extern u16 gEfxPoolResourceHeapOverrideIds[];
 extern s32 EfxPool_BeginResourceLoad(N *);
 extern void ResourceHeap_EnsureAllocatedRegion(void);
@@ -39,23 +39,23 @@ u32 EfxPool_CreateLoadRequest(u32 a0, u16 a1, u32 a2)
     s32 i;
     u32 v;
 
-    n = data_02128068.free;
+    n = gEfxPoolEntryAndLoadStatePrefix.free;
     if (n != 0) {
         nx = n->next;
-        data_02128068.free = nx;
+        gEfxPoolEntryAndLoadStatePrefix.free = nx;
         if (nx != 0) {
             nx->prev = 0;
         }
-        n->prev = data_02128068.last;
-        if (data_02128068.last != 0) {
-            data_02128068.last->next = n;
+        n->prev = gEfxPoolEntryAndLoadStatePrefix.last;
+        if (gEfxPoolEntryAndLoadStatePrefix.last != 0) {
+            gEfxPoolEntryAndLoadStatePrefix.last->next = n;
         } else {
-            data_02128068.first = n;
+            gEfxPoolEntryAndLoadStatePrefix.first = n;
         }
-        data_02128068.last = n;
+        gEfxPoolEntryAndLoadStatePrefix.last = n;
         n->next = 0;
-        v = data_02128068.cnt + 1;
-        data_02128068.cnt = v;
+        v = gEfxPoolEntryAndLoadStatePrefix.cnt + 1;
+        gEfxPoolEntryAndLoadStatePrefix.cnt = v;
         n->mid = v;
         n->h14 = a1;
         n->w4 = 0;

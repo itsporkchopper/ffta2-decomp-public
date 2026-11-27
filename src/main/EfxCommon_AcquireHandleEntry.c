@@ -12,7 +12,7 @@ extern struct {
     E e[32];
     s32 n;
 } gEfxCommonFirstHandleKey;
-extern E data_02127efc;
+extern E gEfxCommonLastHandleEntryStorage;
 extern void Efx_ReleaseInstance(s32);
 
 E *EfxCommon_AcquireHandleEntry(u32 unused)
@@ -40,5 +40,5 @@ body2:
     gEfxCommonFirstHandleKey.e[j++] = gEfxCommonFirstHandleKey.e[j];
 cond2:
     if (j < 31) goto body2;
-    return &data_02127efc;
+    return &gEfxCommonLastHandleEntryStorage;
 }

@@ -76,7 +76,7 @@ extern EfxScenePaletteTransitionControlView gEfxScenePaletteTransitionControlSto
 typedef u32 Row8[8];
 extern Row8 gEfxFirstActorRedTransitionStep[], gEfxFirstActorRedTransitionValue[], gEfxFirstActorGreenTransitionStep[], gEfxFirstActorGreenTransitionValue[];
 extern Row8 gEfxFirstActorBlueTransitionStep[], gEfxFirstActorBlueTransitionValue[], gEfxFirstActorAlphaTransitionStep[], gEfxFirstActorAlphaTransitionValue[];
-extern u8 gEfxFirstActorPaletteTransitionByteCount[], gEfxFirstActorPaletteTransitionSteps[], gEfxFirstActorPaletteTransitionValues[], gEfxFirstActorPaletteTransitionBuffer[], data_02128594[];
+extern u8 gEfxFirstActorPaletteTransitionByteCount[], gEfxFirstActorPaletteTransitionSteps[], gEfxFirstActorPaletteTransitionValues[], gEfxFirstActorPaletteTransitionBuffer[], gEfxFirstActorPaletteTransitionState[];
 
 extern void EfxNode_ReleaseExceptSerial(s32);
 extern void EfxTransform_ReleaseExceptCurrentAndKey(s32);
@@ -368,7 +368,7 @@ b21b:
                 *(void **)(gEfxFirstActorPaletteTransitionSteps + paletteActorIndex * 0x14) = Mem_AllocByCategory((*(u32 *)(gEfxFirstActorPaletteTransitionByteCount + paletteActorIndex * 0x14) * 0xc) >> 1, 2);
                 *(void **)(gEfxFirstActorPaletteTransitionValues + paletteActorIndex * 0x14) = Mem_AllocByCategory((*(u32 *)(gEfxFirstActorPaletteTransitionByteCount + paletteActorIndex * 0x14) * 0xc) >> 1, 2);
                 *(void **)(gEfxFirstActorPaletteTransitionBuffer + paletteActorIndex * 0x14) = Mem_AllocByCategory(*(u32 *)(gEfxFirstActorPaletteTransitionByteCount + paletteActorIndex * 0x14), 2);
-                data_02128594[paletteActorIndex * 0x14] = 0;
+                gEfxFirstActorPaletteTransitionState[paletteActorIndex * 0x14] = 0;
                 TransferQueue_Push(0x24, *(u32 *)(gEfxFirstActorPaletteTransitionBuffer + paletteActorIndex * 0x14), PaletteHeap_GetMappedAddress(UnitActor_GetPaletteAddress(paletteActor)), *(u32 *)(gEfxFirstActorPaletteTransitionByteCount + paletteActorIndex * 0x14));
                 cursor = 0;
                 goto c21c;

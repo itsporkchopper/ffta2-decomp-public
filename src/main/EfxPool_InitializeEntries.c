@@ -21,7 +21,7 @@ typedef struct {
     u8 b291;
 } G;
 
-extern G data_02128068;
+extern G gEfxPoolEntryAndLoadStatePrefix;
 extern void MI_CpuFill8(void *, u32, u32);
 extern void Efx_ReleaseInstancesByType(u32);
 
@@ -33,28 +33,28 @@ void EfxPool_InitializeEntries(void)
 
     goto cond;
 body:
-    e = &data_02128068.t[i];
+    e = &gEfxPoolEntryAndLoadStatePrefix.t[i];
     MI_CpuFill8(e, 0, 0x28);
     e->f = 1;
     e->idx = i;
     if (i == 0) {
         e->prev = 0;
     } else {
-        e->prev = &data_02128068.t[i - 1];
+        e->prev = &gEfxPoolEntryAndLoadStatePrefix.t[i - 1];
     }
     if (i == 15) {
         e->next = 0;
     } else {
-        e->next = &data_02128068.t[i + 1];
+        e->next = &gEfxPoolEntryAndLoadStatePrefix.t[i + 1];
     }
     i++;
 cond:
     if (i < 16) goto body;
-    data_02128068.cnt = 0;
-    data_02128068.b290 = 0;
-    data_02128068.first = 0;
-    data_02128068.last = 0;
-    data_02128068.free = &data_02128068.t[0];
+    gEfxPoolEntryAndLoadStatePrefix.cnt = 0;
+    gEfxPoolEntryAndLoadStatePrefix.b290 = 0;
+    gEfxPoolEntryAndLoadStatePrefix.first = 0;
+    gEfxPoolEntryAndLoadStatePrefix.last = 0;
+    gEfxPoolEntryAndLoadStatePrefix.free = &gEfxPoolEntryAndLoadStatePrefix.t[0];
     Efx_ReleaseInstancesByType(1);
-    data_02128068.b291 = 0;
+    gEfxPoolEntryAndLoadStatePrefix.b291 = 0;
 }

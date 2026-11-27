@@ -10,7 +10,7 @@ extern struct {
 extern struct {
     u8 pad[0x290];
     u8 b290;
-} data_02128068;
+} gEfxPoolEntryAndLoadStatePrefix;
 extern void EfxPool_RequestSharedResourceCleanup(void);
 extern s32 EfxAudio_IsArchiveReleaseFinished(void);
 
@@ -21,7 +21,7 @@ BOOL EfxPool_PollSharedResourceCleanup(void)
     }
     gEfxPoolSharedMagicResourceHandle.w10 = 0;
     EfxPool_RequestSharedResourceCleanup();
-    if (data_02128068.b290 != 0) {
+    if (gEfxPoolEntryAndLoadStatePrefix.b290 != 0) {
         return 0;
     }
     if (EfxAudio_IsArchiveReleaseFinished() == 0) {

@@ -22,7 +22,7 @@ extern u8 gEfxPoolResourceHeapOverrideIds[];
 extern struct {
     u8 pad[0x284];
     u32 *p284;
-} data_02128068;
+} gEfxPoolEntryAndLoadStatePrefix;
 extern u8 gEfxSceneActorAlphaTransitionPhaseStorage[];
 extern E gEfxFirstActorPaletteTransitionByteCount[];
 extern u8 gEfxScenePaletteTransitionControlStorage[];
@@ -48,8 +48,8 @@ void EfxPool_RequestSharedResourceCleanup(void)
         gEfxPoolSharedMagicResourceHandle.w8 = 0;
         gEfxPoolSharedMagicResourceHandle.wc = 0;
     }
-    if (data_02128068.p284 != 0) {
-        EfxPool_RequestReleaseThunk(*data_02128068.p284);
+    if (gEfxPoolEntryAndLoadStatePrefix.p284 != 0) {
+        EfxPool_RequestReleaseThunk(*gEfxPoolEntryAndLoadStatePrefix.p284);
     }
     EfxAudio_RequestArchiveReleaseAll();
     MI_CpuFill8(gEfxSceneActorAlphaTransitionPhaseStorage, 0, 0x38);
