@@ -7804,7 +7804,10 @@ data_02128790 kind:bss addr:0x02128790
 gEfxInstanceColorModulationSnapshot kind:bss addr:0x021287a0
 data_021287a4 kind:bss addr:0x021287a4
 gEfxExternalAttachmentBattleSlotInput kind:bss addr:0x02128850
-data_02128854 kind:bss addr:0x02128854
+gEfxFirstExternalInputValue kind:bss addr:0x02128854
+data_02128858 kind:bss addr:0x02128858
+gEfxExternalInputValueCount kind:bss addr:0x02128954
+data_02128958 kind:bss addr:0x02128958
 gEfxResourceCommandInputTransformMatrix kind:bss addr:0x0212896c
 data_021289ac kind:bss addr:0x021289ac
 gEfxSequenceAndPresentationControlStorage kind:bss addr:0x021289cc
