@@ -17,8 +17,8 @@ extern u32 Unit_TestFlagSafe(u32 id, u32 k);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void MI_CpuCopy8(void *d, void *s, u32 n);
 extern void Unit_SetFlag(u32 id, u32 a, u32 b);
-extern u32 func_02063524(u32 id);
-extern void func_02063574(u32 id);
+extern u32 Unit_CanTriggerEquipmentRecovery(u32 id);
+extern void Unit_RecordEquipmentRecoveryUse(u32 id);
 extern void Battle_QueueUnitTileInteractions(void *g, u32 a, u32 id);
 extern s32 BattleScript_CallEntryFunctionWithArguments(void *p, u32 e, u32 id, u32 d, u32 a, u32 b, u32 c, s32 f);
 extern void Battle_ApplySwappedSavedUnitPositions(void *p);
@@ -142,8 +142,8 @@ s32 Battle_TryDisplaceUnitAndApplyHeightChangeEffects(u8 *g, s32 x, s32 y, u16 d
                 if (nz(flag)) {
                     if (v1c != 0) {
                         Unit_SetFlag(id, 5, 0);
-                    } else if (func_02063524(id) != 0) {
-                        func_02063574(id);
+                    } else if (Unit_CanTriggerEquipmentRecovery(id) != 0) {
+                        Unit_RecordEquipmentRecoveryUse(id);
                         v1c = 1;
                     }
                     result = v1c;

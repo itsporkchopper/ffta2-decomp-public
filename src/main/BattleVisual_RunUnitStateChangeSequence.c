@@ -18,7 +18,7 @@ extern s32 BattleVisual_IsActiveDisplayListEmptyOrAbsent(void);
 extern void BattleVisual_ReleaseDisplayRuntime(void);
 extern s32 func_020621f8(s32);
 extern s32 Unit_TestFlagSafe(s32, s32);
-extern s32 func_02063524(s32);
+extern s32 Unit_CanTriggerEquipmentRecovery(s32);
 extern void BattleVisual_BeginPresentationContext(void *, s32, Vt *);
 extern void *Efx_RequestUnitHideSequenceResource(void);
 extern void Efx_WaitForHandleReadyOrAbsent(void *, Vt *);
@@ -28,7 +28,7 @@ extern void BattleVisual_RunUnitHideOrEffectSequence(s32, void *, u32, Vt *);
 extern void Efx_RequestHandleReleaseThunk(void *);
 extern u32 UnitType_FindAbilityEntryIndex(s32, s32);
 extern void Battle_ExecuteAndPresentUnitAbility(s32, s32, u32, s32);
-extern void func_02063574(s32);
+extern void Unit_RecordEquipmentRecoveryUse(s32);
 extern u32 BattleCalc_CallFunction(void *, s32, s32, const char *, s32);
 extern void BattleCalc_Release(void *);
 extern void BattleVisual_RequestItemIncrementAndShowDrop(u32, s32, s32, Vt *);
@@ -79,7 +79,7 @@ s32 BattleVisual_RunUnitStateChangeSequence(u8 *a0, Vt *vt, s32 p2, s32 p3, s32 
     if (func_020621f8(p2) != 0 || Unit_TestFlagSafe(p2, 2) != 0) {
         r6 = 0;
         if (Unit_TestFlagSafe(p2, 2) != 0) r7 = 1; else r7 = r6;
-        if (p9 != 0 || func_02063524(p2) != 0) r7 |= 0x80;
+        if (p9 != 0 || Unit_CanTriggerEquipmentRecovery(p2) != 0) r7 |= 0x80;
         BattleVisual_BeginPresentationContext(a0, 0, vt);
         r5 = 0;
         if ((r7 & 0x7f) == 1) {
@@ -88,13 +88,13 @@ s32 BattleVisual_RunUnitStateChangeSequence(u8 *a0, Vt *vt, s32 p2, s32 p3, s32 
             Efx_WaitForHandleReadyOrAbsent(h, Battle_GetContext()->vt);
             EfxPool_CreateInstanceFromHandle(h);
         }
-        if (p9 != 0 || func_02063524(p2) != 0 || !c400(p2)) {
+        if (p9 != 0 || Unit_CanTriggerEquipmentRecovery(p2) != 0 || !c400(p2)) {
             BattleVisual_RunUnitHideOrEffectSequence(p2, (void *)r5, r7, Battle_GetContext()->vt);
         }
         if (r5 != 0) Efx_RequestHandleReleaseThunk((void *)r5);
-        if (p9 != 0 || func_02063524(p2) != 0) {
+        if (p9 != 0 || Unit_CanTriggerEquipmentRecovery(p2) != 0) {
             Battle_ExecuteAndPresentUnitAbility(p2, 0x3b, (u16)UnitType_FindAbilityEntryIndex(0x3b, 3), 3);
-            if (func_02063524(p2) != 0) func_02063574(p2);
+            if (Unit_CanTriggerEquipmentRecovery(p2) != 0) Unit_RecordEquipmentRecoveryUse(p2);
         } else {
             if (!c400(p2) && c1(p2) && Unit_TestFlagSafe(p2, 2) == 0) {
                 r6 = (u16)BattleCalc_CallFunction(a0 + 0x6c + 0xc400, 4, 0x4007, gBattleUnitStateChangeDropQueryArgumentFormat, p2);

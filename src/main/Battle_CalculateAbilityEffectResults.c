@@ -24,8 +24,8 @@ extern void Unit_RecordReactionAbilityActivation(u32 a);
 extern void func_0205d62c(void *a, u32 b);
 extern void BitArray_Set(void *p, s32 i, s32 v);
 extern u32 Unit_IsFlagFiveSet(u32 o);
-extern s32 func_02063524(u32 o);
-extern void func_02063574(u32 o);
+extern s32 Unit_CanTriggerEquipmentRecovery(u32 o);
+extern void Unit_RecordEquipmentRecoveryUse(u32 o);
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 extern s32 BattleScript_CallEntryFunctionWithArguments(void *p, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g);
 extern s32 func_02062228(u32 a, u32 b);
@@ -403,7 +403,7 @@ lok:
     if (effectResult->f0 != 0) v18 = 0;
     if (previewMode == 0 && v30 == 0) {
         if (v34 == 0) {
-            if (func_02063524(effectTargetUnit) == 0) goto l18ac;
+            if (Unit_CanTriggerEquipmentRecovery(effectTargetUnit) == 0) goto l18ac;
             if (v68 != 0) goto l18ac;
         }
         if (Unit_TestFlag(effectTargetUnit, 1) != 0) {
@@ -411,8 +411,8 @@ lok:
             if (((t28 << 25) >> 31) == 0) {
                 effectResult->effectIndexAndFlags = t28 | 0x40;
                 if (v34 == 0) {
-                    if (func_02063524(effectTargetUnit) != 0) {
-                        func_02063574(effectTargetUnit);
+                    if (Unit_CanTriggerEquipmentRecovery(effectTargetUnit) != 0) {
+                        Unit_RecordEquipmentRecoveryUse(effectTargetUnit);
                         effectResult->effectIndexAndFlags |= 0x80;
                     }
                 }

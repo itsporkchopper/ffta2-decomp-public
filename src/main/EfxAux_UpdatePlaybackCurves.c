@@ -1,88 +1,88 @@
 #include "types.h"
 
-typedef struct { u8 b[4]; } Col;
-typedef struct { u32 a, b, c, d; } V16;
+typedef struct { u8 rgba[4]; } EfxAuxPlaybackRgbaBytes;
+typedef struct { u32 x, y, z, d; } EfxAuxPlaybackVectorCarrier;
 
 typedef struct {
-    u8 *f0;
-    s8 *f4;
-    u8 *f8;
-    u8 *fc;
-    u8 *f10;
-    u8 *f14;
+    u8 *entryColorCurves;
+    s8 *playbackIndicesByColorEntry;
+    u8 *playbackRotationCurves;
+    u8 *playbackScaleCurves;
+    u8 *playbackDepthSortCurves;
+    u8 *playbackColorCurves;
     u8 pad18[0x24 - 0x18];
-    u8 f24;
-    u8 f25;
+    u8 colorEntryCount;
+    u8 playbackEntryCount;
     u8 pad26[2];
-    u32 f28;
-    Col *f2c;
-    V16 *f30;
-    V16 *f34;
-    u32 *f38;
-    u8 *f3c;
+    u32 evaluationIndex;
+    EfxAuxPlaybackRgbaBytes *modulatedColors;
+    EfxAuxPlaybackVectorCarrier *playbackRotations;
+    EfxAuxPlaybackVectorCarrier *playbackScales;
+    u32 *playbackDepthSortOffsets;
+    u8 *playbackTransformMatrices;
     u8 pad40a[0x40 - 0x40];
-    u8 f40_0 : 1;
-} Obj;
+    u8 playbackBuffersSuspended : 1;
+} EfxAuxPlaybackCurveStateView;
 
 extern u32 Curve_EvaluateColorChannels(void *, u32);
-extern V16 Curve_EvaluateVector(void *, u32);
+extern EfxAuxPlaybackVectorCarrier Curve_EvaluateVector(void *, u32);
 extern u32 Curve_EvaluateLinearIntegerChannel(void *, u32);
 extern void Mtx_BuildFromRotation(void *, void *, u32);
 extern void MTX_ScaleApply44(void *, void *, u32, u32, u32);
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
-void EfxAux_UpdatePlaybackCurves(void *a, Obj *o)
+void EfxAux_UpdatePlaybackCurves(void *playbackListHead, EfxAuxPlaybackCurveStateView *playbackState)
 {
     s32 i;
-    s32 idx;
-    Col c;
-    Col d;
-    Col w;
-    V16 t;
-    V16 t2;
+    s32 playbackIndex;
+    EfxAuxPlaybackRgbaBytes entryColorSample;
+    EfxAuxPlaybackRgbaBytes entryColorSampleCopy;
+    EfxAuxPlaybackRgbaBytes playbackColorSampleCopy;
+    EfxAuxPlaybackVectorCarrier rotationSample;
+    EfxAuxPlaybackVectorCarrier scaleSample;
 
-    if (a == 0 || o == 0) return;
-    if (o->f40_0 == 1) return;
+    if (playbackListHead == 0 || playbackState == 0) return;
+    if (playbackState->playbackBuffersSuspended == 1) return;
     i = 0;
     goto c1;
 b1:
-    idx = o->f4[i];
-    if (idx != -1) {
-        u32 v, x;
-        v = Curve_EvaluateColorChannels(o->f0 + i * 0x44, o->f28);
-        *(u32 *)&d = v;
-        *(u32 *)&c = v;
-        v = Curve_EvaluateColorChannels(o->f14 + idx * 0x44, o->f28);
-        *(u32 *)&o->f2c[i] = v;
-        *(u32 *)&w = v;
-        x = (u8)((c.b[0] * o->f2c[i].b[0]) >> 4);
-        if (x > 0x1f) o->f2c[i].b[0] = 0x1f; else o->f2c[i].b[0] = x;
-        x = (u8)((c.b[1] * o->f2c[i].b[1]) >> 4);
-        if (x > 0x1f) o->f2c[i].b[1] = 0x1f; else o->f2c[i].b[1] = x;
-        x = (u8)((c.b[2] * o->f2c[i].b[2]) >> 4);
-        if (x > 0x1f) o->f2c[i].b[2] = 0x1f; else o->f2c[i].b[2] = x;
-        x = (u8)((c.b[3] * o->f2c[i].b[3]) >> 4);
-        if (x > 0x1f) o->f2c[i].b[3] = 0x1f; else o->f2c[i].b[3] = x;
+    playbackIndex = playbackState->playbackIndicesByColorEntry[i];
+    if (playbackIndex != -1) {
+        u32 packedColorSample, modulatedComponent;
+        packedColorSample = Curve_EvaluateColorChannels(playbackState->entryColorCurves + i * 0x44, playbackState->evaluationIndex);
+        *(u32 *)&entryColorSampleCopy = packedColorSample;
+        *(u32 *)&entryColorSample = packedColorSample;
+        packedColorSample = Curve_EvaluateColorChannels(playbackState->playbackColorCurves + playbackIndex * 0x44, playbackState->evaluationIndex);
+        *(u32 *)&playbackState->modulatedColors[i] = packedColorSample;
+        *(u32 *)&playbackColorSampleCopy = packedColorSample;
+        modulatedComponent = (u8)((entryColorSample.rgba[0] * playbackState->modulatedColors[i].rgba[0]) >> 4);
+        if (modulatedComponent > 0x1f) playbackState->modulatedColors[i].rgba[0] = 0x1f; else playbackState->modulatedColors[i].rgba[0] = modulatedComponent;
+        modulatedComponent = (u8)((entryColorSample.rgba[1] * playbackState->modulatedColors[i].rgba[1]) >> 4);
+        if (modulatedComponent > 0x1f) playbackState->modulatedColors[i].rgba[1] = 0x1f; else playbackState->modulatedColors[i].rgba[1] = modulatedComponent;
+        modulatedComponent = (u8)((entryColorSample.rgba[2] * playbackState->modulatedColors[i].rgba[2]) >> 4);
+        if (modulatedComponent > 0x1f) playbackState->modulatedColors[i].rgba[2] = 0x1f; else playbackState->modulatedColors[i].rgba[2] = modulatedComponent;
+        modulatedComponent = (u8)((entryColorSample.rgba[3] * playbackState->modulatedColors[i].rgba[3]) >> 4);
+        if (modulatedComponent > 0x1f) playbackState->modulatedColors[i].rgba[3] = 0x1f; else playbackState->modulatedColors[i].rgba[3] = modulatedComponent;
     }
     i++;
 c1:
-    if (i < o->f24) goto b1;
+    if (i < playbackState->colorEntryCount) goto b1;
     i = 0;
     goto c2;
 b2:
-    t = Curve_EvaluateVector(o->f8 + i * 0x34, o->f28);
-    o->f30[i] = t;
-    t2 = Curve_EvaluateVector(o->fc + i * 0x34, o->f28);
-    o->f34[i] = t2;
-    o->f38[i] = Curve_EvaluateLinearIntegerChannel(o->f10 + i * 16, o->f28);
-    Mtx_BuildFromRotation(o->f30 + i, o->f3c + i * 64, 4);
+    rotationSample = Curve_EvaluateVector(playbackState->playbackRotationCurves + i * 0x34, playbackState->evaluationIndex);
+    playbackState->playbackRotations[i] = rotationSample;
+    scaleSample = Curve_EvaluateVector(playbackState->playbackScaleCurves + i * 0x34, playbackState->evaluationIndex);
+    playbackState->playbackScales[i] = scaleSample;
+    playbackState->playbackDepthSortOffsets[i] = Curve_EvaluateLinearIntegerChannel(playbackState->playbackDepthSortCurves + i * 16, playbackState->evaluationIndex);
+    Mtx_BuildFromRotation(playbackState->playbackRotations + i, playbackState->playbackTransformMatrices + i * 64, 4);
     {
-        V16 *p = o->f34 + i;
-        MTX_ScaleApply44(o->f3c + i * 64, o->f3c + i * 64, p->a, p->b, p->c);
+        EfxAuxPlaybackVectorCarrier *scaleVector = playbackState->playbackScales + i;
+        MTX_ScaleApply44(playbackState->playbackTransformMatrices + i * 64, playbackState->playbackTransformMatrices + i * 64, scaleVector->x, scaleVector->y, scaleVector->z);
     }
     i++;
 c2:
-    if (i < o->f25) goto b2;
-    o->f28 += 2;
+    if (i < playbackState->playbackEntryCount) goto b2;
+    playbackState->evaluationIndex += 2;
 }

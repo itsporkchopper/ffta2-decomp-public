@@ -25,7 +25,7 @@ extern void BattleMapObject_TryClearTileData(void *);
 extern void BattleMapObject_ReindexGroupEntries(u32);
 extern s32 Unit_TestFlagSafe(u32, u32);
 extern s32 func_020621f8(u32);
-extern s32 func_02063524(u32);
+extern s32 Unit_CanTriggerEquipmentRecovery(u32);
 extern void BattleCalc_Release(void *);
 extern void UnitActor_CopyDirectionAndPlacementToBattleSlot(u32);
 extern void Obj_RunDismissibleMessagePrompt(u32, s32, BattleMapObjectWaitContextView *);
@@ -35,7 +35,7 @@ extern u32 UnitType_FindAbilityEntryIndex(u32, u32);
 extern void Battle_CreateAndResolveUnitAbilityActionList(u32, u32, u32, u32);
 extern void BattleVisual_RunActionListPresentations(u8 *, u32);
 extern void Battle_ReleaseActionList(u32);
-extern void func_02063574(u32);
+extern void Unit_RecordEquipmentRecoveryUse(u32);
 extern void BattleVisual_RunMessageAndUnitSummaryList(u32, BattleMapObjectWaitContextView *);
 extern u32 List_Remove(u32, u32);
 extern void Mem_Free(u32);
@@ -188,7 +188,7 @@ c3:
         deferredHidePending = BattleMapObject_RunUnitHideAndItemDrops(interactionRecords, interactionCount, 1, waitContext, &notificationHead);
     }
     if (f38 != 0) goto l9a4;
-    if (func_02063524(requestedUnit) == 0) goto lad0;
+    if (Unit_CanTriggerEquipmentRecovery(requestedUnit) == 0) goto lad0;
 l9a4:
     if (calculationRuntimeNeedsRelease == 0) {
         BattleCalc_AcquireRuntime(SYS);
@@ -201,13 +201,13 @@ l9a4:
 b4:
     if (func_020621f8(interactionRecords[scanIndex].unit) == 0) goto n4;
     if (interactionRecords[scanIndex].b14 != 0) goto do4;
-    if (func_02063524(interactionRecords[scanIndex].unit) == 0) goto n4;
+    if (Unit_CanTriggerEquipmentRecovery(interactionRecords[scanIndex].unit) == 0) goto n4;
 do4:
     Battle_CreateAndResolveUnitAbilityActionList(interactionRecords[scanIndex].unit, 0x3b, (u16)UnitType_FindAbilityEntryIndex(0x3b, 3), 3);
     BattleVisual_RunActionListPresentations(Battle_GetContext(), G(0x91c));
     Battle_ReleaseActionList(G(0x91c));
     G(0x91c) = 0;
-    if (interactionRecords[scanIndex].b14 == 0) func_02063574(interactionRecords[scanIndex].unit);
+    if (interactionRecords[scanIndex].b14 == 0) Unit_RecordEquipmentRecoveryUse(interactionRecords[scanIndex].unit);
 n4:
     scanIndex++;
 c4:

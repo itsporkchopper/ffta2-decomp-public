@@ -16,7 +16,7 @@ extern s32 Unit_TestFlagSafe(u32, u32);
 extern s32 func_020621f8(u32);
 extern void Unit_GetTilePosition(u32, u8 *, u8 *);
 extern u32 Unit_GetProperty(u32, u32);
-extern s32 func_02063524(u32);
+extern s32 Unit_CanTriggerEquipmentRecovery(u32);
 extern void BattleVisual_RunUnitHideOrEffectSequence(u32, u32, u32, DD *);
 extern u8 *Battle_GetContext(void);
 extern u32 BattleCalc_CallFunction(void *, u32, u32, void *, u32);
@@ -72,12 +72,12 @@ body:
     if (*pf != 0) goto next;
     r6 = 1;
     if (F14 == 0) {
-        if (func_02063524(F0) == 0) r6 = 0;
+        if (Unit_CanTriggerEquipmentRecovery(F0) == 0) r6 = 0;
     }
     BattleVisual_RunUnitHideOrEffectSequence(ents[(u32)i].f0, ctx, (r5 ? 1 : 0) | (r6 ? 0x80 : 0), d);
     if (chk(ents[(u32)i].f0, 1) == 0) goto next;
     if (r5 != 0 || F14 != 0) goto next;
-    if (func_02063524(F0) != 0) goto next;
+    if (Unit_CanTriggerEquipmentRecovery(F0) != 0) goto next;
     {
         u16 id = BattleCalc_CallFunction(Battle_GetContext() + 0x6c + 0xc400, 4, 0x4007, &gBattleMapObjectUnitDropQueryArgumentFormat, F0);
         N *n;

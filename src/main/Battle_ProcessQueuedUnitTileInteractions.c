@@ -38,7 +38,7 @@ extern u32 Unit_GetBattleSlotProperty(u32 id, u32 k);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void MI_CpuCopy8(void *d, void *s, u32 n);
 extern u32 Unit_IsFlagFiveSet(u32 id);
-extern u32 func_02063524(u32 id);
+extern u32 Unit_CanTriggerEquipmentRecovery(u32 id);
 extern s32 BattleCalc_CallFunction(void *q, s32 n, s32 x, const void *tab, ...);
 extern u32 Unit_GetAbilityResultAnimationId(u32 id, u32 k);
 extern u32 Unit_GetAbilityEmptyResultAnimationId(u32 id, u32 k);
@@ -93,7 +93,7 @@ body2:
         r8->f1b = (u8)Unit_GetBattleSlotProperty(n->id, 0x30);
         r8->h18 = (u8)((*BattleMapObject_GetTileData(p) << 20) >> 28);
         r7 = Unit_IsFlagFiveSet(n->id);
-        v34 = func_02063524(n->id);
+        v34 = Unit_CanTriggerEquipmentRecovery(n->id);
         if (r7 != 0) v34 = 0;
         l.s74 = BattleCalc_CallFunction(B + 0x6c + 0xc400, 4, 0x4001, gBattleTileInteractionValueQueryArgumentFormat, n->id, BattleMapObject_GetTileData(p), 0);
         l.s6c = BattleCalc_CallFunction(B + 0x6c + 0xc400, 0, 0x4001, gBattleTileInteractionApplyOperationArgumentFormat, n->id, BattleMapObject_GetTileData(p), l.s74, 0);

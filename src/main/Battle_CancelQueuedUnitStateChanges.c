@@ -9,7 +9,7 @@ typedef struct E {
     u16 act : 1;
 } E;
 
-extern void func_02063508(s32);
+extern void Unit_ResetEquipmentRecoveryUse(s32);
 
 void Battle_CancelQueuedUnitStateChanges(u8 *a, s32 key)
 {
@@ -19,7 +19,7 @@ void Battle_CancelQueuedUnitStateChanges(u8 *a, s32 key)
 body:
     n = e->next;
     if (e->f10 == key && e->on) {
-        if (e->act) func_02063508(e->f10);
+        if (e->act) Unit_ResetEquipmentRecoveryUse(e->f10);
         e->act = 0;
         e->on = 0;
         e->f14 = 0;

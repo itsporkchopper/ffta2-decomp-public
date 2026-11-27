@@ -2,79 +2,79 @@
 #pragma opt_strength_reduction off
 #include "types.h"
 
-typedef struct { u32 idx : 6; u32 mid : 22; u32 f : 4; } H;
-typedef struct S {
+typedef struct { u32 slotIndex : 6; u32 mid : 22; u32 f : 4; } EfxPoolSequenceStartHandleView;
+typedef struct EfxPoolSequenceStartInstanceView {
     u8 pad0[0x10];
     u8 b10[0x1df];
-    u8 n1ef;
+    u8 initialDataByteCount;
     u8 pad1f0[0x2c];
-    u8 b21c, b21d;
+    u8 cameraFocusTileX, cameraFocusTileY;
     u8 pad21e[0xa];
     u32 f228;
-} S;
-typedef struct N {
-    u32 w0, w4;
-    S *w8;
+} EfxPoolSequenceStartInstanceView;
+typedef struct EfxPoolSequenceStartEntryView {
+    u32 handle, w4;
+    EfxPoolSequenceStartInstanceView *instance;
     u32 pad[2];
     u16 h14;
     u8 b16, b17;
-    struct N *next, *prev;
+    struct EfxPoolSequenceStartEntryView *next, *prev;
     u32 pad2[2];
-} N;
-typedef struct { N t[16]; N *first, *last, *free; } G;
+} EfxPoolSequenceStartEntryView;
+typedef struct { EfxPoolSequenceStartEntryView entries[16]; EfxPoolSequenceStartEntryView *first, *last, *free; } EfxPoolSequenceStartPoolView;
 typedef struct {
-    u32 h;
-    u8 b4, b5, b6, b7;
-    u8 flag : 1;
+    u32 handle;
+    u8 sequenceSelector, primaryAttachmentSlotCode, cameraFocusTileX, cameraFocusTileY;
+    u8 reorderPrimaryAttachment : 1;
     u8 rem : 7;
-} M;
-extern G gEfxPoolEntryAndLoadStatePrefix;
+} EfxPoolSequenceStartRequestView;
+extern EfxPoolSequenceStartPoolView gEfxPoolEntryAndLoadStatePrefix;
 extern void EfxCommand_ArmNextMultiTargetSignalOverride(u8);
 extern BOOL EfxPool_StartSequence(u32, s32);
-static inline N *find(u32 w)
+static inline EfxPoolSequenceStartEntryView *find(u32 handle)
 {
-    N *n;
-    H *h = (H *)&w;
-    if (h->idx >= 16) n = 0;
+    EfxPoolSequenceStartEntryView *entry;
+    EfxPoolSequenceStartHandleView *handleBits = (EfxPoolSequenceStartHandleView *)&handle;
+    if (handleBits->slotIndex >= 16) entry = 0;
     else {
-        n = &gEfxPoolEntryAndLoadStatePrefix.t[h->idx];
-        if (n->w0 != w) n = 0;
+        entry = &gEfxPoolEntryAndLoadStatePrefix.entries[handleBits->slotIndex];
+        if (entry->handle != handle) entry = 0;
     }
-    return n;
+    return entry;
 }
-BOOL EfxPool_StartSequenceWithParameters(M *m)
+BOOL EfxPool_StartSequenceWithParameters(EfxPoolSequenceStartRequestView *request)
 {
-    N *n;
-    S *p;
-    s32 i;
-    u8 old, next;
-    n = find(m->h);
-    if (n == 0) return 0;
-    p = n->w8;
-    if (p == 0) return 0;
-    if (m->flag == 1) {
-        p->f228 &= ~0x100;
-        old = p->b10[0];
-        p->b10[0] = m->b5;
-        next = p->b10[1];
-        i = 1;
+    EfxPoolSequenceStartEntryView *entry;
+    EfxPoolSequenceStartInstanceView *instance;
+    s32 attachmentIndex;
+    u8 previousPrimaryAttachmentSlotCode, nextSignalOverrideSlotCode;
+    entry = find(request->handle);
+    if (entry == 0) return 0;
+    instance = entry->instance;
+    if (instance == 0) return 0;
+    if (request->reorderPrimaryAttachment == 1) {
+        instance->f228 &= ~0x100;
+        previousPrimaryAttachmentSlotCode = instance->b10[0];
+        instance->b10[0] = request->primaryAttachmentSlotCode;
+        nextSignalOverrideSlotCode = instance->b10[1];
+        attachmentIndex = 1;
         goto cond;
     body:
-        if (m->b5 == p->b10[i]) {
-            p->b10[i] = old;
-            if (i == p->n1ef - 1) next = 0;
-            else next = p->b10[i + 1];
+        if (request->primaryAttachmentSlotCode == instance->b10[attachmentIndex]) {
+            instance->b10[attachmentIndex] = previousPrimaryAttachmentSlotCode;
+            if (attachmentIndex == instance->initialDataByteCount - 1) nextSignalOverrideSlotCode = 0;
+            else nextSignalOverrideSlotCode = instance->b10[attachmentIndex + 1];
             goto done;
         }
-        i++;
+        attachmentIndex++;
     cond:
-        if (i < p->n1ef) goto body;
+        if (attachmentIndex < instance->initialDataByteCount) goto body;
     done:
-        EfxCommand_ArmNextMultiTargetSignalOverride(next);
+        EfxCommand_ArmNextMultiTargetSignalOverride(nextSignalOverrideSlotCode);
     } else {
-        p->f228 |= 0x100;
+        instance->f228 |= 0x100;
     }
-    p->b21c = m->b6;
-    p->b21d = m->b7;
-    return EfxPool_StartSequence(m->h, m->b4);
+    instance->cameraFocusTileX = request->cameraFocusTileX;
+    instance->cameraFocusTileY = request->cameraFocusTileY;
+    return EfxPool_StartSequence(request->handle, request->sequenceSelector);
 }
