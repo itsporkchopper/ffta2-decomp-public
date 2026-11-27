@@ -1,13 +1,13 @@
 #include "types.h"
 
-typedef struct { s32 f0 : 1; s32 f1 : 1; s32 f2 : 1; s32 f3 : 1; s32 f4 : 1; } Fl;
+typedef struct { s32 weatherTextureReadPending : 1; s32 weatherTextureUploadPending : 1; s32 f2 : 1; s32 f3 : 1; s32 f4 : 1; } Scene3DBackdropEnvironmentFlags;
 typedef struct { s16 viewOffsetX, viewOffsetY; u16 viewAngle; u8 alpha; u8 b7; u32 colorMode; } EnvironmentLayerPrefix;
 typedef struct { u8 red, green, blue; } LayerColorRgbPrefix;
 typedef struct {
     u8 p0[0x10];
     s16 minimumX, minimumY, maximumX, maximumY;
     u8 p18[0x28];
-    Fl fl;
+    Scene3DBackdropEnvironmentFlags environmentFlags;
     u8 p44[4];
     u8 gradientStopCount;
     u8 p49;
@@ -61,7 +61,7 @@ void Scene3D_DrawBackdropGradient(BackdropGradientContextPrefix *environmentCont
     ColoredQuadWorkRecord gradientQuad;
     s32 limx;
     u16 segmentTopColor;
-    s32 limy;
+    s32 viewCoverageHeight;
     u32 leftXBits;
     u32 yal;
     s16 leftX;
@@ -93,7 +93,7 @@ void Scene3D_DrawBackdropGradient(BackdropGradientContextPrefix *environmentCont
         }
     }
     limx = 0x100;
-    limy = 0xc0;
+    viewCoverageHeight = 0xc0;
     adjustedViewScaleFx12 = Map_GetViewScale();
     if (adjustedViewScaleFx12 > 0 && adjustedViewScaleFx12 < 0x1000) {
         s32 horizontalFitScaleFx12;
@@ -118,7 +118,7 @@ void Scene3D_DrawBackdropGradient(BackdropGradientContextPrefix *environmentCont
         }
         adjustedViewScaleFx12 = a / 4096;
         limx = _s32_div_f(0x101000, adjustedViewScaleFx12);
-        limy = _s32_div_f(0xc1000, adjustedViewScaleFx12);
+        viewCoverageHeight = _s32_div_f(0xc1000, adjustedViewScaleFx12);
     }
     Graphics_SetMapRelativeViewMatrix(backdropLayer->viewOffsetX, backdropLayer->viewOffsetY, backdropLayer->viewAngle, 0);
     W(0x4000440, 3);
@@ -126,7 +126,7 @@ void Scene3D_DrawBackdropGradient(BackdropGradientContextPrefix *environmentCont
     W(0x4000440, 2);
     W(0x4000444, 0);
     W(0x40004a8, 0x20000000);
-    W(0x40004a4, ((environmentContext->fl.f4 ? 0x8000 : 0) | ((backdropLayer->colorMode * 16) | 0xc0)) | (alpha << 16));
+    W(0x40004a4, ((environmentContext->environmentFlags.f4 ? 0x8000 : 0) | ((backdropLayer->colorMode * 16) | 0xc0)) | (alpha << 16));
     Map_GetViewPosition(&viewX, &viewY);
     leftX = viewX;
     rightX = (s16)(leftX + limx);
@@ -140,7 +140,7 @@ ob:
     segmentBottomY = environmentContext->minimumY + ((s32)((u32)gradientHeight * environmentContext->gradientStopPositionsFx12[gradientSegmentIndex + 1]) >> 12);
     if (gradientSegmentIndex != 0 && gradientSegmentIndex != gradientStopCount - 2) {
         if (segmentBottomY <= viewY) goto nx;
-        if (segmentTopY >= viewY + limy) goto nx;
+        if (segmentTopY >= viewY + viewCoverageHeight) goto nx;
     }
     if (Map_HasActiveRectangleCutouts() == 0) {
         W(0x4000500, 1);
@@ -179,12 +179,12 @@ ob:
             W(0x400048c, (yal << 16) | (u16)rightX);
             W(0x400048c, 0);
         }
-        if (gradientSegmentIndex == environmentContext->gradientStopCount - 2 && segmentBottomY < viewY + limy) {
+        if (gradientSegmentIndex == environmentContext->gradientStopCount - 2 && segmentBottomY < viewY + viewCoverageHeight) {
             vertexColor = Color_ModulateBgr555WithRgba(layerColor, environmentContext->gradientStopColorsBgr555[gradientSegmentIndex + 1]);
             W(0x4000480, vertexColor);
             W(0x400048c, bottomLeftVertexXY);
             W(0x400048c, 0);
-            ybl = (u16)(s16)(viewY + limy);
+            ybl = (u16)(s16)(viewY + viewCoverageHeight);
             {
                 u32 bottomFillLeftXBits = (u16)leftX;
                 u32 bottomFillYBits = ybl << 16;
@@ -265,17 +265,17 @@ ob:
             } while (clippedQuad != clippedQuadsEnd);
         }
     }
-    if (gradientSegmentIndex == environmentContext->gradientStopCount - 2 && segmentBottomY < viewY + limy) {
+    if (gradientSegmentIndex == environmentContext->gradientStopCount - 2 && segmentBottomY < viewY + viewCoverageHeight) {
         vertexColor = Color_ModulateBgr555WithRgba(layerColor, environmentContext->gradientStopColorsBgr555[gradientSegmentIndex + 1]);
         gradientQuad.vertexColors[0] = vertexColor;
         gradientQuad.vertexCoordinates[0] = leftX;
         gradientQuad.vertexCoordinates[4] = segmentBottomY;
         gradientQuad.vertexColors[1] = vertexColor;
         gradientQuad.vertexCoordinates[1] = leftX;
-        gradientQuad.vertexCoordinates[5] = viewY + limy;
+        gradientQuad.vertexCoordinates[5] = viewY + viewCoverageHeight;
         gradientQuad.vertexColors[2] = vertexColor;
         gradientQuad.vertexCoordinates[2] = rightX;
-        gradientQuad.vertexCoordinates[6] = viewY + limy;
+        gradientQuad.vertexCoordinates[6] = viewY + viewCoverageHeight;
         gradientQuad.vertexColors[3] = vertexColor;
         gradientQuad.vertexCoordinates[3] = rightX;
         gradientQuad.vertexCoordinates[7] = segmentBottomY;
