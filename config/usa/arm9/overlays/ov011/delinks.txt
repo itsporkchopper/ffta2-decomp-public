@@ -208,7 +208,7 @@ src/ov011/PartyMenu_PreviewEquipmentItem.c:
     complete
     .text       start:0x0213855c end:0x021385e8
 
-src/ov011/func_ov011_0213af3c.c:
+src/ov011/PartyMenu_CompareAbilityGroupRows.c:
     complete
     .text       start:0x0213af3c end:0x0213af98
 
@@ -404,7 +404,7 @@ src/ov011/func_ov011_021394a0.c:
     complete
     .text       start:0x021394a0 end:0x021395ac
 
-src/ov011/func_ov011_02137674.c:
+src/ov011/PartyMenu_CompareAbilityGroupChoices.c:
     complete
     .text       start:0x02137674 end:0x021376b0
 
@@ -732,7 +732,7 @@ src/ov011/PartyMenu_AreItemInfoTextTransfersComplete.c:
     complete
     .text       start:0x02141574 end:0x0214158c
 
-src/ov011/func_ov011_0214278c.c:
+src/ov011/PartyMenu_RunTask.c:
     complete
     .text       start:0x0214278c end:0x021427d4
 
@@ -744,7 +744,7 @@ src/ov011/PartyMenu_CreateContext.c:
     complete
     .text       start:0x0213f0b8 end:0x0213f154
 
-src/ov011/func_ov011_021408f8.c:
+src/ov011/PartyMenu_IsMapViewMoveDone.c:
     complete
     .text       start:0x021408f8 end:0x02140904
 

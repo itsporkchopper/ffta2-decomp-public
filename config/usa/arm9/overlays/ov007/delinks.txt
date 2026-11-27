@@ -792,7 +792,7 @@ src/ov007/func_ov007_02140214.c:
     complete
     .text       start:0x02140214 end:0x02140250
 
-src/ov007/func_ov007_02140250.c:
+src/ov007/MenuWidget_NoOpListRowDraw.c:
     complete
     .text       start:0x02140250 end:0x02140258
 

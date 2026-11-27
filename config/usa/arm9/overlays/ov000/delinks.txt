@@ -3,11 +3,11 @@
     .ctor       start:0x01fffd84 end:0x01fffd84 kind:rodata align:4
     .bss        start:0x01fffda0 end:0x01fffda0 kind:bss align:32
 
-src/ov000/func_ov000_01ffad20.c:
+src/ov000/Graphics_CompareCommandSortKeysDescending.c:
     complete
     .text       start:0x01ffad20 end:0x01ffad30
 
-src/ov000/func_ov000_01ffad30.c:
+src/ov000/Graphics_CompareCommandSortKeysAscending.c:
     complete
     .text       start:0x01ffad30 end:0x01ffad40
 
@@ -19,11 +19,11 @@ src/ov000/Graphics_AdvancePolygonId.c:
     complete
     .text       start:0x01ffcf68 end:0x01ffcf98
 
-src/ov000/func_ov000_01ffd03c.c:
+src/ov000/Graphics_GetDepthScaledViewMatrix.c:
     complete
     .text       start:0x01ffd03c end:0x01ffd048
 
-src/ov000/func_ov000_01ffd048.c:
+src/ov000/Graphics_SetToonTableEntry.c:
     complete
     .text       start:0x01ffd048 end:0x01ffd05c
 
@@ -115,11 +115,11 @@ src/ov000/Curve_RelocateVectorTables.c:
     complete
     .text       start:0x01fff638 end:0x01fff668
 
-src/ov000/func_ov000_01ffb4cc.c:
+src/ov000/Graphics_GetNormalizedFirstColumn.c:
     complete
     .text       start:0x01ffb4cc end:0x01ffb4d8
 
-src/ov000/func_ov000_01ffb4d8.c:
+src/ov000/Graphics_GetNormalizedSecondColumn.c:
     complete
     .text       start:0x01ffb4d8 end:0x01ffb4e4
 
@@ -127,15 +127,15 @@ src/ov000/Graphics_GetNormalizedThirdColumn.c:
     complete
     .text       start:0x01ffb4e4 end:0x01ffb4f0
 
-src/ov000/func_ov000_01ffb4f0.c:
+src/ov000/GraphicsTransferQueue_FreeDeferredSourcesTask.c:
     complete
     .text       start:0x01ffb4f0 end:0x01ffb4fc
 
-src/ov000/func_ov000_01ffb4fc.c:
+src/ov000/Graphics_GetBufferSwapPending.c:
     complete
     .text       start:0x01ffb4fc end:0x01ffb50c
 
-src/ov000/func_ov000_01ffb50c.c:
+src/ov000/Graphics_SetBufferSwapPending.c:
     complete
     .text       start:0x01ffb50c end:0x01ffb51c
 
