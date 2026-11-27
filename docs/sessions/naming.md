@@ -24,12 +24,11 @@ Run one tools/selftest.sh and check its exit before committing tools.
 Commit tools and docs separately from src. Run one tools/land.sh gate
 without pushing. Keep the verdict rows as the durable evidence.
 
-The first sixty-eight landings covered 5145 verified aliases.
-The sixty-ninth adds 1 global names and 140 scoped bindings.
-The scene-unit name builtin preserves its VM result and native status.
-The tree has 9827/10213 global names and 15843 scoped bindings.
+The first sixty-nine landings covered 5146 verified aliases.
+The seventieth adds the scene-unit argument format and 144 scoped bindings.
+The tree has 9828/10213 global names and 15987 scoped bindings.
 Verdict tables are under docs/research/names/. Use rebind.py for scoped maps.
 
-Unit entrance, sprite drawing and direction selection are in bulk_bindings_118/ through bulk_bindings_120/.
-The scene-unit builtin argument format is in bulk_scene_unit_name_code_format_01/.
+Palette cleanup, list drawing and ability tile scopes are in bulk_bindings_121/ through bulk_bindings_123/.
+The three AI argument formats are in bulk_ai_flag_argument_formats_01/.
 Run names.py stale before reusing packs.

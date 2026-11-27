@@ -1,0 +1,47 @@
+field	SpriteAnimLayer_Draw|field:SpritePieceRect.w|w	width	keep	The signed width supplies texture width-code selection rectangle width and texture-address advance.
+field	SpriteAnimLayer_Draw|field:SpritePieceRect.h|h	height	keep	The signed height supplies texture height-code selection rectangle height and texture-address advance.
+field	SpriteAnimLayer_Draw|field:SpritePieceTableView.e|e	pieces	keep	The original indexes eight-byte piece records after the signed count without imposing a new array bound.
+field	SpriteAnimLayer_Draw|field:SpriteDrawDescriptorView.f64|f64	polygonMode	keep	The OV000 renderer shifts this word into polygon mode bits starting at bit four.
+field	SpriteAnimLayer_Draw|field:SpriteDrawDescriptorView.f6c|f6c	fogEnabled	keep	The renderer combines this word with the forced-fog override before setting polygon fog bit fifteen.
+field	SpriteAnimLayer_Draw|field:SpriteDrawDescriptorView.f74|f74	textureCoordinateGenerationMode	keep	The renderer shifts this word into texture-coordinate generation bits thirty and thirty-one.
+field	SpriteAnimLayer_Draw|field:SpriteDrawDescriptorView.f80|f80	textureRepeatAxes	keep	The renderer shifts this word into texture repeat bits sixteen and seventeen.
+field	SpriteAnimLayer_Draw|field:SpriteDrawDescriptorView.f84|f84	textureFlipAxes	keep	The renderer shifts this word into texture flip bits eighteen and nineteen after the original later-piece update.
+field	SpriteAnimLayer_Draw|field:SpriteDrawDescriptorView.f88|f88	colorZeroTransparent	keep	The renderer shifts this word into transparency bit twenty-nine while retaining the unsupported-kind initialization path.
+field	SpriteAnimLayer_Draw|field:SpriteDrawDescriptorView.f90|f90	paletteFormat	keep	The renderer compares this word with two to select the palette-address shift while retaining the uninitialized-format path.
+type	SpriteAnimLayer_Draw|type|V3	SpriteProjectedPositionS16	keep	The six-byte record contains the signed projected XYZ halfwords copied by the caller and read by the draw path.
+param	SpriteAnimLayer_Draw|param:SpriteAnimLayer_Draw|scx	scaleX	keep	The caller passes instance X scale and the original writes it to the first G3 scale operand.
+param	SpriteAnimLayer_Draw|param:SpriteAnimLayer_Draw|scy	scaleY	keep	The caller passes instance Y scale and the original writes it to the second G3 scale operand.
+param	SpriteAnimLayer_Draw|param:SpriteAnimLayer_Draw|rot	rotationAngle	keep	The original mirrors this unsigned angle with sixteen-bit wrap before indexing sine and cosine.
+param	SpriteAnimLayer_Draw|param:SpriteAnimLayer_Draw|scz	scaleZ	keep	The caller selects this Z scale and the original writes it to the third G3 scale operand.
+param	SpriteAnimLayer_Draw|param:G3_PopMtx|n	matrixPopCount	keep	The inline helper writes this signed word unchanged to the matrix-pop register.
+param	SpriteAnimLayer_Draw|param:G3_RotZ|a	sineFx12	keep	The rotation helper writes this sine value and its negation into the off-diagonal matrix entries.
+param	SpriteAnimLayer_Draw|param:G3_RotZ|b	cosineFx12	keep	The rotation helper writes this cosine value into the two planar diagonal matrix entries.
+param	SpriteAnimLayer_Draw|param:Texture_GetWidthCodeThunk|a	textureWidth	keep	The original tail thunk preserves the signed piece width in physical r0 for Texture_GetWidthCode.
+param	SpriteAnimLayer_Draw|param:Texture_GetHeightCodeThunk|a	textureHeight	keep	The original tail thunk preserves the signed piece height in physical r0 for Texture_GetHeightCode.
+param	SpriteAnimLayer_Draw|param:Graphics_QueueTexturedQuadWithMatrix43|d	material	keep	The qualified OV000 receiver reads the exact 52-byte material for polygon texture and palette packing.
+param	SpriteAnimLayer_Draw|param:Graphics_QueueTexturedQuadWithMatrix43|a	transformMatrix43	keep	The receiver conditionally forwards this matrix pointer to G3_MultMtx43 and zero retains the current matrix.
+param	SpriteAnimLayer_Draw|param:Graphics_QueueTexturedQuadWithMatrix43|pts	vertexPositions	keep	The receiver reads twelve halfwords through this pointer to pack four XYZ vertices.
+param	SpriteAnimLayer_Draw|param:Graphics_QueueTexturedQuadWithMatrix43|col	vertexColors	keep	The receiver reads only the first halfword from this color array for its uniformly colored quad.
+param	SpriteAnimLayer_Draw|param:Graphics_QueueTexturedQuadWithMatrix43|v	textureCoordinatesFx12	keep	The receiver packs Fx12 U and V words at twelve-byte strides and ignores each third word.
+param	SpriteAnimLayer_Draw|param:Graphics_QueueTexturedQuadWithMatrix43|h	polygonId	keep	The receiver packs this argument into polygon-ID bits and resolves 0x20 through Graphics_AdvancePolygonId.
+local	SpriteAnimLayer_Draw|local:SpriteAnimLayer_Draw:line35|sx	layerOffsetX	keep	The signed command X offset undergoes the original negations and swap before translation from projected X.
+local	SpriteAnimLayer_Draw|local:SpriteAnimLayer_Draw:line36|sy	layerOffsetY	keep	The signed command Y offset undergoes the original negations and swap before translation from projected Y plus eight.
+local	SpriteAnimLayer_Draw|local:SpriteAnimLayer_Draw:line38|ang	adjustedRotation	keep	This local retains the angle after the original sixteen-bit mirrored-rotation adjustments.
+local	SpriteAnimLayer_Draw|local:SpriteAnimLayer_Draw:line39|tx	mirroredPivotX	keep	This local holds pivot X after optional horizontal negation for the paired pivot translations.
+local	SpriteAnimLayer_Draw|local:SpriteAnimLayer_Draw:line40|z	pieceVertexZ	keep	This signed halfword supplies all vertex Z values after projected-depth addition or per-piece replacement.
+local	SpriteAnimLayer_Draw|local:SpriteAnimLayer_Draw:line45|ty	mirroredPivotY	keep	This local holds pivot Y after optional vertical negation for the paired pivot translations.
+local	SpriteAnimLayer_Draw|local:SpriteAnimLayer_Draw:line48|i	sineCosineTableIndex	keep	This index selects adjacent sine and cosine halfwords using twice the adjusted angle shifted right four.
+local	SpriteAnimLayer_Draw|local:SpriteAnimLayer_Draw:line50|w	textureUEndFx12	keep	This word holds width shifted twelve with one texel subtracted for the flipped U endpoint.
+local	SpriteAnimLayer_Draw|local:SpriteAnimLayer_Draw:line51|h	textureVEndFx12	keep	This word holds height shifted twelve with one texel subtracted for the flipped V endpoint.
+local	SpriteAnimLayer_Draw|local:SpriteAnimLayer_Draw:line52|xo	pieceLeft	keep	This word holds original or mirrored piece X used to form the left vertex X values.
+local	SpriteAnimLayer_Draw|local:SpriteAnimLayer_Draw:line53|yo	pieceTop	keep	This word holds original or mirrored piece Y used to form the top vertex Y values.
+local	SpriteAnimLayer_Draw|local:SpriteAnimLayer_Draw:line96|tmp	savedLayerOffsetX	keep	This temporary preserves the adjusted X offset while the original swap replaces X with Y.
+local	SpriteAnimLayer_Draw|local:SpriteAnimLayer_Draw:line188|ix	pieceDepthIndex	keep	This index applies the horizontal-flip depth permutation and defaults to zero for unsupported piece indices without checking the depth array.
+local	SpriteAnimLayer_Draw|local:SpriteAnimLayer_Draw:line209|x1	rightVertexX	keep	This signed halfword narrows left plus width and supplies both right vertex X values.
+local	SpriteAnimLayer_Draw|local:SpriteAnimLayer_Draw:line210|y1	bottomVertexY	keep	This signed halfword narrows top plus height and supplies both bottom vertex Y values.
+local	SpriteAnimLayer_Draw|local:SpriteAnimLayer_Draw:line211|x0	leftVertexX	keep	This signed halfword narrows the left coordinate and supplies both left vertex X values.
+local	SpriteAnimLayer_Draw|local:SpriteAnimLayer_Draw:line212|y0	topVertexY	keep	This signed halfword narrows the top coordinate and supplies both top vertex Y values.
+local	SpriteAnimLayer_Draw|local:SpriteAnimLayer_Draw:line69|c	grayscaleRed	keep	This local retains the low-five-bit grayscale value and original clamp for the red component.
+local	SpriteAnimLayer_Draw|local:SpriteAnimLayer_Draw:line70|c1	grayscaleGreen	keep	This separately clamped grayscale copy supplies color bits five through nine.
+local	SpriteAnimLayer_Draw|local:SpriteAnimLayer_Draw:line70|c2	grayscaleBlue	keep	This separately clamped grayscale copy supplies color bits ten through fourteen.
+local	SpriteAnimLayer_Draw|local:SpriteAnimLayer_Draw:line80|cc	inputVertexColor	keep	This halfword retains the volatile input color read before copying it unchanged to all four color slots.

@@ -1,0 +1,1 @@
+data	data_0211c5c8	gScriptBuiltinGetSceneUnitNameSourceCodeArgumentFormat	keep	The sole original wrapper passes this four-byte object to the decoder as one integer argument descriptor followed by a terminator and alignment zero, ending before the unchanged next object.
