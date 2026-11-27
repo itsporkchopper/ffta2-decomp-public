@@ -1,0 +1,45 @@
+type	Obj_ShowMessageAndWaitForClose|type|T	MessageWindowTaskCallbackView	keep	The declared prefix exposes only the task callback at offset 0x0c used by each original yield call.
+field	Obj_ShowMessageAndWaitForClose|field:T.f0c|f0c	yieldCallback	keep	The original invokes this member with the initial count or one and Task_Create installs the resume-context yield entry at this offset.
+field	Obj_ShowMessageAndWaitForClose|field:S.f0|f0	sizeMode	keep	The constructor receives one here and derives framed-window dimensions from the message content.
+field	Obj_ShowMessageAndWaitForClose|field:S.f4|f4	verticalAnchorMode	keep	The zero word selects direct signed Y placement rather than the constructor bottom-relative modes.
+field	Obj_ShowMessageAndWaitForClose|field:S.f8|f8	transitionMode	keep	The supplied mode one selects the framed-window scale transition initialized by the constructor.
+field	Obj_ShowMessageAndWaitForClose|field:S.fc|fc	frameStyle	keep	The zero operand selects the constructor standard frame texture route.
+field	Obj_ShowMessageAndWaitForClose|field:S.h10|h10	xPlacementOperand	keep	The halfword value 0x7fff is interpreted by the constructor as the horizontal-centering sentinel.
+field	Obj_ShowMessageAndWaitForClose|field:S.h12|h12	yPlacementOperand	keep	The caller word is narrowed to this halfword and the constructor reads it as signed Y placement or the centering sentinel.
+field	Obj_ShowMessageAndWaitForClose|field:S.f18|f18	titleSelector	keep	The constructor resolves this optional selector to the shared title texture rectangle.
+field	Obj_ShowMessageAndWaitForClose|field:S.f1c|f1c	revealDelayMode	keep	The message constructor forwards this word into text setup and the page builder uses its reveal-delay mode cases.
+field	Obj_ShowMessageAndWaitForClose|field:S.b3|b3	textAdvanceInputSuppressed	keep	This bit reaches text-control bit one which suppresses text-advance input requests.
+field	Obj_ShowMessageAndWaitForClose|field:S.b5|b5	nonChoicePageAdvanceEnabled	fix	This bit gates non-choice page advancement but encoded modes one and two can still require input.
+field	Obj_ShowMessageAndWaitForClose|field:S.b6|b6	backgroundQuadEnabled	keep	This bit reaches window-control bit eight which guards the background quad in Obj_DrawWindowFrame.
+type	Obj_ShowMessageAndWaitForClose|type|S	MessageWindowCreationParameters	keep	The complete 0x24-byte creation view supplies message-window geometry and controls while retaining its mixed dimension word and raw bits.
+type	Obj_ShowMessageAndWaitForClose|type|T2	CopiedMessageRecordView	keep	This sixteen-byte local view carries Msg_CopyRecord output without asserting that all its bytes are initialized.
+field	Obj_ShowMessageAndWaitForClose|field:T2.w|w	messageRecordWords	keep	The four declared words carry the descriptor bytes and pointer through to the constructor without changing the partial-init behavior.
+param	Obj_ShowMessageAndWaitForClose|param:Msg_CopyRecord|a	messageId	keep	The original narrows this argument to sixteen bits before Msg_CopyRecord resolves the message group and index.
+param	Obj_ShowMessageAndWaitForClose|param:Msg_CopyRecord|o	recordOut	keep	The receiver writes descriptor fields and its ownership bit through this output pointer with early-return paths preserved.
+param	Obj_ShowMessageAndWaitForClose|param:MI_CpuFill8|p	destination	keep	The original byte fill writes into the stack creation record through this argument.
+param	Obj_ShowMessageAndWaitForClose|param:MI_CpuFill8|v	fillByte	keep	The original passes zero as the byte-fill value.
+param	Obj_ShowMessageAndWaitForClose|param:MI_CpuFill8|n	byteCount	keep	The original passes 0x24 as the byte count of the creation-record fill.
+param	Obj_ShowMessageAndWaitForClose|param:Obj_CreateMessageWindow|s	parameters	keep	The constructor reads geometry and packed text controls from this creation-record pointer.
+param	Obj_ShowMessageAndWaitForClose|param:Obj_CreateMessageWindow|t	messageRecord	keep	The constructor reads message dimensions and forwards this descriptor to framed-window text setup.
+param	Obj_ShowMessageAndWaitForClose|param:Obj_GetStateById|h	windowId	keep	The state lookup uses this object ID while the original caller waits for window state two.
+param	Obj_ShowMessageAndWaitForClose|param:Obj_RequestCloseById|h	windowId	keep	The close receiver resolves this object ID before requesting the window close.
+param	Obj_ShowMessageAndWaitForClose|param:Touch_GetPos|a	xOut	keep	Touch_GetPos writes its first coordinate as a byte through this output pointer.
+param	Obj_ShowMessageAndWaitForClose|param:Touch_GetPos|b	yOut	keep	Touch_GetPos writes its second coordinate as a byte through this output pointer.
+param	Obj_ShowMessageAndWaitForClose|param:Obj_CloseAndDestroy|t	task	keep	The helper invokes this task callback with one while polling for closed state five.
+param	Obj_ShowMessageAndWaitForClose|param:Obj_CloseAndDestroy|h	windowIdInOut	keep	The helper polls the pointed ID and passes the same pointer to destruction for ID writeback.
+param	Obj_ShowMessageAndWaitForClose|param:Obj_CloseAndDestroy|f	skipCloseRequest	keep	The helper requests closure only when this argument is zero and this caller supplies one.
+param	Obj_ShowMessageAndWaitForClose|param:Obj_ShowMessageAndWaitForClose|t	task	keep	This callback-prefix pointer supplies the positive initial yield and polling yields.
+param	Obj_ShowMessageAndWaitForClose|param:Obj_ShowMessageAndWaitForClose|a	messageId	keep	The original low sixteen bits identify the message record copied before window construction.
+param	Obj_ShowMessageAndWaitForClose|param:Obj_ShowMessageAndWaitForClose|b	yPlacementOperand	keep	The original stores this operand into the Y halfword while retaining signed constructor interpretation and the sentinel.
+param	Obj_ShowMessageAndWaitForClose|param:Obj_ShowMessageAndWaitForClose|c	backgroundQuadEnabled	keep	The original copies only this argument low bit into the background-quad enable bit.
+param	Obj_ShowMessageAndWaitForClose|param:Obj_ShowMessageAndWaitForClose|d	initialDelayTicks	keep	The original passes positive values to the yield callback and Task_RunAll decrements the returned count once per eligible scheduler pass.
+param	Obj_ShowMessageAndWaitForClose|param:Obj_ShowMessageAndWaitForClose|e	titleSelector	keep	The original nonzero operand replaces the title selector before the constructor title rectangle lookup.
+param	Obj_ShowMessageAndWaitForClose|param:Obj_ShowMessageAndWaitForClose|f	textControllerAdvanceFlags	fix	Only bit zero enables text-controller input and its non-choice advance gate while bypassing this wrapper separate manual wait.
+local	Obj_ShowMessageAndWaitForClose|local:Obj_ShowMessageAndWaitForClose:line24|t2	messageRecord	keep	This local receives the message descriptor whose partially initialized representation is passed to the constructor.
+local	Obj_ShowMessageAndWaitForClose|local:Obj_ShowMessageAndWaitForClose:line25|s	windowParameters	keep	This local is cleared for 0x24 bytes before its geometry and text-control fields are assigned.
+local	Obj_ShowMessageAndWaitForClose|local:Obj_ShowMessageAndWaitForClose:line26|h	windowId	keep	This local retains the created object ID for state polling and destruction writeback with the original physical open-call forwarding unchanged.
+local	Obj_ShowMessageAndWaitForClose|local:Obj_ShowMessageAndWaitForClose:line27|b1	touchX	keep	The original passes this byte to the X output of Touch_GetPos and never consumes the stored coordinate afterward.
+local	Obj_ShowMessageAndWaitForClose|local:Obj_ShowMessageAndWaitForClose:line28|b0	touchY	keep	The original passes this byte to the Y output of Touch_GetPos and never consumes the stored coordinate afterward.
+local	Obj_ShowMessageAndWaitForClose|local:Obj_ShowMessageAndWaitForClose:line29|q	textControllerAdvanceRequested	fix	This value retains flag bit zero and selects text-controller advancement rather than guaranteeing automatic page advancement.
+local	Obj_ShowMessageAndWaitForClose|local:Obj_ShowMessageAndWaitForClose:line62|r10	effectivePressedButtons	keep	This local receives pressed buttons and is replaced by one after a qualifying touch before the original mask-three test.
+local	Obj_ShowMessageAndWaitForClose|local:Obj_ShowMessageAndWaitForClose:line63|r9	touchFlags	keep	This local retains Touch_GetFlags output whose bit one gates successful touch-position input.

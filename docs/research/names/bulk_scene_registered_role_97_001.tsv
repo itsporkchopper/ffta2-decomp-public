@@ -1,0 +1,1 @@
+func	func_021132ac	Setup_RunPostInitialEventSceneTask	keep	Original Scene_InitTasks registers this wrapper at slot seven reached by Setup_RunInitialEventSequence through Title_RunScene, and its explicit OV012 load selects the original r0-preserving handoff before unloading and requesting scene two without naming either saved script.

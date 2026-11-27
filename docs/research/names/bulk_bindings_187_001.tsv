@@ -1,0 +1,43 @@
+field	Obj_RunDismissibleMessagePrompt|field:O.f|f	yieldCallback	keep	The original invokes this offset-twelve callback with one during icon loading, open/input/close waits and cleanup sequencing.
+type	Obj_RunDismissibleMessagePrompt|type|O	MessagePromptYieldContextView	keep	This exact prefix view exposes only the yielding callback used by the prompt and retains its preceding twelve bytes unchanged.
+field	Obj_RunDismissibleMessagePrompt|field:A.f0|f0	sizeMode	keep	The constructor receives one in this word and uses that size mode to derive window dimensions from message dimensions.
+field	Obj_RunDismissibleMessagePrompt|field:A.f4|f4	verticalAnchorMode	keep	This zero word reaches the constructor's vertical-anchor switch for signed Y placement.
+field	Obj_RunDismissibleMessagePrompt|field:A.f8|f8	transitionMode	keep	This word receives one and becomes the framed-window scale-transition mode consumed by the updater.
+field	Obj_RunDismissibleMessagePrompt|field:A.fc|fc	frameStyle	keep	The cleared word reaches the framed-window frame-style selector and keeps the standard frame texture path.
+field	Obj_RunDismissibleMessagePrompt|field:A.f10|f10	xPlacementOperand	keep	This signed halfword receives 0x7fff and the constructor recognizes that sentinel as horizontal centering.
+field	Obj_RunDismissibleMessagePrompt|field:A.f12|f12	yPlacementOperand	keep	This signed halfword receives 0x40 and the constructor uses it with the unchanged vertical-anchor selector.
+field	Obj_RunDismissibleMessagePrompt|field:A.f18|f18	titleSelector	keep	The cleared word is the constructor title selector tested before title rectangle setup.
+field	Obj_RunDismissibleMessagePrompt|field:A.f1c|f1c	revealDelayMode	keep	The message constructor forwards this word set to one into the page builder's existing reveal-delay mode.
+field	Obj_RunDismissibleMessagePrompt|field:A.b0|b0	openSoundSuppressed	keep	This bit is set from the signed cue-selector comparison and reaches the window bit that Obj_RequestOpen tests before its default sound.
+field	Obj_RunDismissibleMessagePrompt|field:A.b3|b3	textAdvanceInputSuppressed	keep	This bit becomes page-control bit one and the controller clears its advance request when that bit is set.
+field	Obj_RunDismissibleMessagePrompt|field:A.b4|b4	choiceCancellationDisabled	keep	This cleared bit becomes page-control bit two and the choice controller tests it before accepting cancellation.
+field	Obj_RunDismissibleMessagePrompt|field:A.b5|b5	nonChoicePageAdvanceEnabled	keep	This bit becomes window offset 0x38c bit zero which the controller tests on its framed-window page-advance path after the active-choice branch.
+type	Obj_RunDismissibleMessagePrompt|type|A	MessagePromptWindowParametersView	keep	The exact 0x24-byte private record keeps the original constructor words, signed placement halfwords and packed raw control region.
+param	Obj_RunDismissibleMessagePrompt|param:Text_LoadInlineItemIcon|a	itemId	keep	The original narrows Text_GetPrimaryArgument to sixteen bits before this item-identifier operand reaches ItemIcon_StartTextureRead.
+param	Obj_RunDismissibleMessagePrompt|param:Text_LoadInlineItemIcon|b	iconSlotIndex	keep	The loader uses this slot index for its texture and palette storage arrays and the prompt supplies zero.
+param	Obj_RunDismissibleMessagePrompt|param:Msg_ContainsChoiceControl|a	messageId	keep	The original low-halfword message ID selects the encoded stream scanned for control code seven.
+param	Obj_RunDismissibleMessagePrompt|param:Msg_CopyRecord|a	messageId	keep	The original narrows the full message identifier to sixteen bits before the record receiver resolves its group and index.
+param	Obj_RunDismissibleMessagePrompt|param:Msg_CopyRecord|b	messageRecordOut	keep	The receiver writes its descriptor through this output pointer while its early-return paths may initialize only the ownership bit.
+param	Obj_RunDismissibleMessagePrompt|param:MI_CpuFill8|p	destination	keep	The original fill destination is the stack creation-parameter record.
+param	Obj_RunDismissibleMessagePrompt|param:MI_CpuFill8|v	fillByte	keep	The original byte-fill value is zero before the record's specific fields and controls are set.
+param	Obj_RunDismissibleMessagePrompt|param:MI_CpuFill8|n	byteCount	keep	The original fill count is 0x24 bytes covering the declared creation-parameter record.
+param	Obj_RunDismissibleMessagePrompt|param:Obj_CreateMessageWindow|a	windowParameters	keep	The message constructor forwards these parameters to framed-window construction and text-control setup.
+param	Obj_RunDismissibleMessagePrompt|param:Obj_CreateMessageWindow|b	messageRecord	keep	The message constructor reads the descriptor's leading dimensions and forwards its text fields to framed-window setup.
+param	Obj_RunDismissibleMessagePrompt|param:Obj_RequestOpenById|h	windowId	keep	The original created ID reaches a receiver that enables the window and requests its opening.
+param	Obj_RunDismissibleMessagePrompt|param:Obj_GetStateById|h	windowId	keep	The original ID is looked up for state polling while the receiver preserves its missing-object return of six.
+param	Obj_RunDismissibleMessagePrompt|param:Sound_PlayMenuCue|a	cueSelector	keep	This selector is forwarded unchanged to the menu cue switch whose unsupported and negative bit patterns retain their existing no-case behavior.
+param	Obj_RunDismissibleMessagePrompt|param:Obj_GetChoiceIndexById|h	windowId	keep	The confirmed-choice branch queries the selected choice using this window ID.
+param	Obj_RunDismissibleMessagePrompt|param:Obj_DestroyById|h	windowIdAddress	keep	The destroy receiver receives the address of this local ID and writes minus one after the original destruction path.
+param	Obj_RunDismissibleMessagePrompt|param:Obj_RequestCloseById|h	windowId	keep	The direct input-dismissal branch passes this window ID to the close-request receiver.
+param	Obj_RunDismissibleMessagePrompt|param:Text_ReleaseInlineItemIconResources|a	iconSlotIndex	keep	The cleanup receiver indexes the original inline-icon resource arrays with this slot and the prompt releases slot zero only after successful loading.
+param	Obj_RunDismissibleMessagePrompt|param:Obj_RunDismissibleMessagePrompt|a	messageId	keep	The original compares the full word against its three special message IDs before narrowing it for choice inspection and record copying.
+param	Obj_RunDismissibleMessagePrompt|param:Obj_RunDismissibleMessagePrompt|b	menuCueSelector	keep	The original signed selector determines default-open-sound suppression and is passed unchanged to Sound_PlayMenuCue.
+param	Obj_RunDismissibleMessagePrompt|param:Obj_RunDismissibleMessagePrompt|o	yieldContext	keep	The caller context is used only for its offset-twelve callback during prompt waits and cleanup sequencing.
+local	Obj_RunDismissibleMessagePrompt|local:Obj_RunDismissibleMessagePrompt:line25|B	messageRecord	keep	This sixteen-byte local carries the copied message descriptor without adding an initialization guarantee on receiver early returns.
+local	Obj_RunDismissibleMessagePrompt|local:Obj_RunDismissibleMessagePrompt:line26|x	windowParameters	keep	This local is cleared and populated with the constructor placement, transition, frame, text and sound-control operands.
+local	Obj_RunDismissibleMessagePrompt|local:Obj_RunDismissibleMessagePrompt:line27|h	windowId	keep	This local retains the window ID through opening, choice/state polling, closing and destruction by address.
+local	Obj_RunDismissibleMessagePrompt|local:Obj_RunDismissibleMessagePrompt:line28|r	promptResult	keep	This local returns the choice index for state seven, 0xfe for state nine or 0xff for direct dismissal.
+local	Obj_RunDismissibleMessagePrompt|local:Obj_RunDismissibleMessagePrompt:line29|k	inlineItemIconLoaded	keep	The original sets this flag after the special-message inline-icon loader succeeds and tests it before releasing slot zero.
+local	Obj_RunDismissibleMessagePrompt|local:Obj_RunDismissibleMessagePrompt:line29|w	containsChoiceControl	keep	This local stores the code-seven predicate and disables the direct button/touch dismissal path when that predicate is nonzero.
+local	Obj_RunDismissibleMessagePrompt|local:Obj_RunDismissibleMessagePrompt:line29|s	windowState	keep	This local stores the observed window state used to distinguish confirmed choice, cancellation and direct dismissal.
+local	Obj_RunDismissibleMessagePrompt|local:Obj_RunDismissibleMessagePrompt:line29|t	dismissButtons	keep	This local holds pressed buttons or touch-release replacement one before the original low-two-bit dismissal test.

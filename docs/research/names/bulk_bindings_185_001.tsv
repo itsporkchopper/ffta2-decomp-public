@@ -1,0 +1,34 @@
+field	Obj_SetFramedWindowTextLines|field:S.x|x	positionX	keep	The original signed halfword receives the window X plus an inset or signed centering result and the constructor copies it to text-object X.
+field	Obj_SetFramedWindowTextLines|field:S.y|y	positionY	keep	The original signed halfword receives window Y plus the title-dependent inset and line index times sixteen before text-object Y storage.
+field	Obj_SetFramedWindowTextLines|field:S.f4|f4	positionZ	keep	The original stores minus one hundred in this word and the constructor copies it to the rendered Z coordinate.
+field	Obj_SetFramedWindowTextLines|field:S.f8|f8	revealDelay	keep	This word is zeroed and copied to the text-object reveal countdown checked before glyph drawing.
+field	Obj_SetFramedWindowTextLines|field:S.fc|fc	encodedText	keep	The original supplies primary or secondary encoded text through this word while the cleared formatting bit keeps the constructor on its encoded-stream path.
+field	Obj_SetFramedWindowTextLines|field:S.f14c|f14c	visibilityOwner	keep	The constructor stores this window pointer at text-object offset 0x120 and the reveal-list updater tests the owner's control bits before updating timers.
+field	Obj_SetFramedWindowTextLines|field:S.f150|f150	alpha	keep	The original byte value thirty-one reaches the text-object byte shifted into the polygon-alpha operand.
+field	Obj_SetFramedWindowTextLines|field:S.h152|h152	vertexColor	keep	The original signed-halfword declaration retains 0x7fff and the constructor and renderer preserve the underlying color halfword bits.
+field	Obj_SetFramedWindowTextLines|field:S.b0|b0	visible	keep	The original sets then clears this bit and the constructor copies its final value into the visibility flag tested by text drawing.
+type	Obj_SetFramedWindowTextLines|type|S	FramedLineTextParametersView	keep	The private 0x160-byte parameter view preserves its exact positions, text carrier, renderer operands, bit and unclassified gaps.
+field	Obj_SetFramedWindowTextLines|field:O.x|x	windowOriginX	keep	The original signed window X loads feed both primary placement branches and the secondary line's unchanged eight-pixel inset.
+field	Obj_SetFramedWindowTextLines|field:O.y|y	windowOriginY	keep	The original signed window Y loads feed the title-dependent inset and sixteen-pixel line spacing.
+field	Obj_SetFramedWindowTextLines|field:O.w14|w14	windowWidthPixels	keep	The original unsigned width halfword is converted into a signed remaining-width result before truncating division by two.
+field	Obj_SetFramedWindowTextLines|field:O.f1b0|f1b0	primaryTitleSelector	keep	The title selector word chooses the original four-pixel or thirteen-pixel Y inset and the title initializer uses the same window field.
+field	Obj_SetFramedWindowTextLines|field:O.f26c|f26c	glyphPaletteOffset	keep	The original word reaches the glyph-palette setter for non-sentinel IDs in both arrays and the receiver preserves five-bit narrowing.
+field	Obj_SetFramedWindowTextLines|field:O.fl1|fl1	centerPrimaryText	keep	Window-control bit seven selects signed primary-line centering while the secondary branch always uses window X plus eight.
+field	Obj_SetFramedWindowTextLines|field:O.ids|ids	primaryTextObjectIds	keep	The original primary IDs are halfword-stored into this ten-element signed array and later sign-extended for palette and destruction scans.
+field	Obj_SetFramedWindowTextLines|field:O.ids2|ids2	secondaryTextObjectIds	keep	The original optional secondary IDs are halfword-stored into this ten-element signed array and later sign-extended for palette and destruction scans.
+type	Obj_SetFramedWindowTextLines|type|O	FramedWindowTextLinesView	keep	This sparse private window view retains exact coordinate and control widths and both ten-halfword arrays without asserting a checked line capacity.
+field	Obj_SetFramedWindowTextLines|field:I.n|n	textLineCount	keep	The original byte load controls the creation loop without clamping it to either the 128 input words or ten output ID slots.
+field	Obj_SetFramedWindowTextLines|field:I.a|a	primaryTextLines	keep	The original reads each primary encoded-line word from this 128-entry input array for width measurement and text construction.
+field	Obj_SetFramedWindowTextLines|field:I.b|b	secondaryTextLines	keep	The original reads a nonzero secondary encoded-line word from this 128-entry input array and creates it at the left inset.
+type	Obj_SetFramedWindowTextLines|type|I	FramedWindowTextLinesInputView	keep	This input view retains its byte count, both 128-word arrays and the unchanged unclassified trailing word.
+param	Obj_SetFramedWindowTextLines|param:Obj_ResetWindowTextState|p	textState	keep	The original passes window plus 0x274 to the reset receiver that clears text controls and releases existing remaining-text storage.
+param	Obj_SetFramedWindowTextLines|param:Text_GetLineWidth|v	encodedText	keep	The width receiver walks this primary encoded-line pointer and accumulates glyph advances until its existing line terminators.
+param	Obj_SetFramedWindowTextLines|param:TextObject_CreateWithGlyphUpload|s	textParameters	keep	The original passes its stack text descriptor through the glyph-upload constructor while retaining this prototype's signed-halfword result.
+param	Obj_SetFramedWindowTextLines|param:TextObject_SetAllGlyphPaletteOffsetsById|id	textObjectId	keep	The palette receiver compares this operand to signed text-list IDs and preserves its immediate minus-one return.
+param	Obj_SetFramedWindowTextLines|param:TextObject_SetAllGlyphPaletteOffsetsById|v	glyphPaletteOffset	keep	The palette receiver narrows this operand into each occupied glyph slot's five-bit palette offset.
+param	Obj_SetFramedWindowTextLines|param:Obj_SetFramedWindowTextLines|o	framedWindow	keep	The original first argument provides placement and controls and receives primary and secondary text-object ID halfwords.
+param	Obj_SetFramedWindowTextLines|param:Obj_SetFramedWindowTextLines|in	textLines	keep	The original second argument supplies the unchecked byte line count and both encoded-line arrays plus the still-raw forwarded word.
+local	Obj_SetFramedWindowTextLines|local:Obj_SetFramedWindowTextLines:line50|s	textParameters	keep	This stack descriptor is cleared to 0x160 bytes for each primary line and reused for the optional secondary line.
+local	Obj_SetFramedWindowTextLines|local:Obj_SetFramedWindowTextLines:line51|i	textLineIndex	keep	This signed index drives unchecked creation and then resets for the separate fixed ten-slot palette loop.
+local	Obj_SetFramedWindowTextLines|local:Obj_SetFramedWindowTextLines:line69|r	textWidthPixels	keep	This signed block local receives the primary encoded-line width before the centering subtraction.
+local	Obj_SetFramedWindowTextLines|local:Obj_SetFramedWindowTextLines:line70|d	remainingWidthPixels	keep	This signed block local holds window width minus measured text width before the original truncating division and halfword position store.
