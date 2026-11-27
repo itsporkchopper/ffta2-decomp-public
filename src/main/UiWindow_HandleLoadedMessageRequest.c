@@ -2,55 +2,55 @@
 
 typedef struct {
     u8 p0[0x7c];
-    u32 f7c;
-    u8 f80;
+    u32 requestOwnerAddress;
+    u8 requestKind;
     u8 p1[0x22];
-    u8 fa3;
+    u8 requestPhase;
     s32 fa4;
     u32 fa8_0 : 1;
-    s32 fa8_1 : 1;
+    s32 advanceRequested : 1;
     u32 fa8_2 : 3;
-    s32 fa8_5 : 1;
+    s32 openingStatePollingEnabled : 1;
     u32 fa8_6 : 1;
-    s32 fa8_7 : 1;
-    s32 fa8_8 : 1;
+    s32 openPending : 1;
+    s32 resourcesReady : 1;
     u32 fa8_r : 23;
-    u32 fac;
-    u32 fb0;
-    u16 fb4;
-    u16 fb6;
-    u16 fb8;
-    u16 fba;
-    u8 fbc[8];
-    u8 fc4[8];
-    s32 fcc;
+    u32 borrowedTextAddress;
+    u32 borrowedTextMessageGroup;
+    u16 messageId;
+    u16 advanceButtonMask;
+    u16 advanceInputDelayTicks;
+    u16 advanceInputElapsedTicks;
+    u8 faceTextureLoadParameters[8];
+    u8 messageWindowPlacementPrefix[8];
+    s32 faceTextureEnabled;
     u8 pd0[12];
-    s32 fdc;
-    s32 fe0;
+    s32 messageWindowId;
+    s32 resourceLoadRequest;
 } O;
 
 typedef struct {
-    u8 p0[0x18];
-    u32 f18;
-    u32 f1c;
-    u16 f20;
-    u16 f22;
-    u16 f24;
+    u8 messageWindowParameters[0x18];
+    u32 borrowedTextAddress;
+    u32 borrowedTextMessageGroup;
+    u16 messageId;
+    u16 advanceButtonMask;
+    u16 advanceInputDelayTicks;
     u8 p1[2];
-    void *f28;
-    u32 f2c;
+    void *faceTextureLoadParametersAddress;
+    u32 requestOwnerAddress;
 } D;
 
 typedef struct {
     u32 cmd;
-    D *d;
+    D *initialization;
 } M;
 
 typedef struct {
-    u8 a;
+    u8 resourceKind;
     u8 b;
     u8 pad[2];
-    void *p;
+    void *faceTextureLoadParametersAddress;
 } R;
 
 extern void UiWindow_ResetRequestState(O *o);
@@ -69,105 +69,105 @@ extern s32 UiWindow_IsRequestReadyToAdvance(O *o);
 extern u32 Pad_GetPressed(void);
 extern void UiSequence_RequestAdvance(O *o);
 
-s32 UiWindow_HandleLoadedMessageRequest(O *o, M *m)
+s32 UiWindow_HandleLoadedMessageRequest(O *request, M *message)
 {
-    R r;
-    D *d;
-    s32 s;
-    switch (m->cmd) {
+    R loadDescriptor;
+    D *initialization;
+    s32 messageWindowState;
+    switch (message->cmd) {
     case 1:
-        d = m->d;
-        UiWindow_ResetRequestState(o);
-        o->fac = 0;
-        o->fb4 = 0xffff;
-        MI_CpuCopy8(d, o->fc4, 0x18);
-        o->fdc = -1;
-        o->f80 = 0x83;
-        o->f7c = d->f2c;
-        o->fb6 = d->f22;
-        o->fb8 = d->f24;
-        o->fba = 0;
-        o->fa8_6 = 1;
-        if (o->fcc != 0) {
-            MI_CpuCopy8(d->f28, o->fbc, 8);
-            r.a = 5;
-            r.b = 0xff;
-            r.p = o->fbc;
-            o->fe0 = ResourceLoad_Start(&r, 1, o);
+        initialization = message->initialization;
+        UiWindow_ResetRequestState(request);
+        request->borrowedTextAddress = 0;
+        request->messageId = 0xffff;
+        MI_CpuCopy8(initialization, request->messageWindowPlacementPrefix, 0x18);
+        request->messageWindowId = -1;
+        request->requestKind = 0x83;
+        request->requestOwnerAddress = initialization->requestOwnerAddress;
+        request->advanceButtonMask = initialization->advanceButtonMask;
+        request->advanceInputDelayTicks = initialization->advanceInputDelayTicks;
+        request->advanceInputElapsedTicks = 0;
+        request->fa8_6 = 1;
+        if (request->faceTextureEnabled != 0) {
+            MI_CpuCopy8(initialization->faceTextureLoadParametersAddress, request->faceTextureLoadParameters, 8);
+            loadDescriptor.resourceKind = 5;
+            loadDescriptor.b = 0xff;
+            loadDescriptor.faceTextureLoadParametersAddress = request->faceTextureLoadParameters;
+            request->resourceLoadRequest = ResourceLoad_Start(&loadDescriptor, 1, request);
         } else {
-            o->fe0 = 0;
-            o->fa8_8 = 1;
+            request->resourceLoadRequest = 0;
+            request->resourcesReady = 1;
         }
-        if (d->f18 != 0) {
-            UiWindow_SetLoadedRequestBorrowedText(o, d->f18, d->f1c);
+        if (initialization->borrowedTextAddress != 0) {
+            UiWindow_SetLoadedRequestBorrowedText(request, initialization->borrowedTextAddress, initialization->borrowedTextMessageGroup);
         } else {
-            UiWindow_SetLoadedRequestMessageId(o, d->f20);
+            UiWindow_SetLoadedRequestMessageId(request, initialization->messageId);
         }
         break;
     case 7:
-        o->fa8_8 = 1;
+        request->resourcesReady = 1;
         break;
     case 5:
-        o->fa8_5 = 1;
+        request->openingStatePollingEnabled = 1;
         break;
     case 8:
-        if (o->fa8_7) {
-            if (!o->fa8_8) {
+        if (request->openPending) {
+            if (!request->resourcesReady) {
                 break;
             }
-            UiWindow_StartLoadedMessageRequest(o);
-            o->fa8_7 = 0;
+            UiWindow_StartLoadedMessageRequest(request);
+            request->openPending = 0;
         }
-        switch (o->fa3) {
+        switch (request->requestPhase) {
         case 1:
-            if (o->fa8_5) {
-                s = Obj_GetStateById(o->fdc);
-                if (s != 2 && s != 3) {
+            if (request->openingStatePollingEnabled) {
+                messageWindowState = Obj_GetStateById(request->messageWindowId);
+                if (messageWindowState != 2 && messageWindowState != 3) {
                     goto e1;
                 }
-                o->fa3 = 2;
+                request->requestPhase = 2;
             e1:;
             }
             break;
         case 2:
-            if (o->fba < o->fb8) {
-                o->fba++;
+            if (request->advanceInputElapsedTicks < request->advanceInputDelayTicks) {
+                request->advanceInputElapsedTicks++;
             }
-            if (o->fa8_1) {
-                UiWindow_BeginLoadedMessageRequestClose(o);
+            if (request->advanceRequested) {
+                UiWindow_BeginLoadedMessageRequestClose(request);
             }
             break;
         case 3:
-            if (o->fdc != -1) {
-                s = Obj_GetStateById(o->fdc);
-                if (s != 5 && s != 6) {
+            if (request->messageWindowId != -1) {
+                messageWindowState = Obj_GetStateById(request->messageWindowId);
+                if (messageWindowState != 5 && messageWindowState != 6) {
                     goto e2;
                 }
-                UiWindow_FinalizeLoadedMessageRequest(o);
+                UiWindow_FinalizeLoadedMessageRequest(request);
             e2:;
             }
             break;
         }
         break;
     case 12:
-        if (o->fb6 != 0) {
-            if (UiWindow_IsRequestReadyToAdvance(o) != 0) {
-                if (o->fba >= o->fb8) {
-                    if (o->fb6 & Pad_GetPressed()) {
-                        UiSequence_RequestAdvance(o);
+        if (request->advanceButtonMask != 0) {
+            if (UiWindow_IsRequestReadyToAdvance(request) != 0) {
+                if (request->advanceInputElapsedTicks >= request->advanceInputDelayTicks) {
+                    if (request->advanceButtonMask & Pad_GetPressed()) {
+                        UiSequence_RequestAdvance(request);
                     }
                 }
             }
         }
         break;
     case 6:
-        Obj_RequestCloseIfNeeded(o->fdc);
+        Obj_RequestCloseIfNeeded(request->messageWindowId);
         break;
     case 2:
-        if (o->fdc != -1) {
-            Obj_RequestCloseById(o->fdc);
-            Obj_DestroyById(&o->fdc);
-            o->fdc = -1;
+        if (request->messageWindowId != -1) {
+            Obj_RequestCloseById(request->messageWindowId);
+            Obj_DestroyById(&request->messageWindowId);
+            request->messageWindowId = -1;
         }
         break;
     }

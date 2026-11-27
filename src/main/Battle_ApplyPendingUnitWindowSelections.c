@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u32 f; u8 pad[12]; } F;
 typedef struct { u8 a; u8 pad[15]; } E;
-extern F data_021298bc[];
+extern F gBattleFirstUnitWindowSelectionFlags[];
 extern E gBattleFirstUnitWindowSelectedSlotIndex[];
 extern F gBattleFirstUnitWindowSelectionDescriptor[];
 extern u8 gBattlePendingUnitWindowSelectionStorage;
@@ -14,9 +14,9 @@ void Battle_ApplyPendingUnitWindowSelections(void)
     s32 i = 0;
     goto cond;
 body:
-    if (data_021298bc[i].f & 1) {
+    if (gBattleFirstUnitWindowSelectionFlags[i].f & 1) {
         if (UiWindow_TryShowUnitMessageWindow(i, Battle_GetUnitBySlotIndex(gBattleFirstUnitWindowSelectedSlotIndex[i].a), &gBattleFirstUnitWindowSelectionDescriptor[i]) != 0) {
-            data_021298bc[i].f &= ~1;
+            gBattleFirstUnitWindowSelectionFlags[i].f &= ~1;
         }
     }
     i++;
