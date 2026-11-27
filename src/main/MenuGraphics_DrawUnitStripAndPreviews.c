@@ -17,7 +17,7 @@ typedef struct {
     u32 b0 : 1; u32 statusDisplayEnabled : 1; u32 unitDetailsEnabled : 1; u32 b3 : 1; u32 b4 : 1; u32 b5 : 1; u32 b6 : 1; u32 b7 : 1; u32 b8 : 1; u32 stripSpriteGroupsAbsent : 1; u32 b10 : 1; u32 b11 : 1;
 } MenuGraphicsUnitStripRenderStateView;
 extern MenuGraphicsUnitStripRenderStateView data_02130510;
-extern PP data_02130da0;
+extern PP gMenuGraphicsSharedSubObjResource5LoadPrefix;
 extern u8 gMenuGraphicsStatusTextObjectId[];
 extern MenuGraphicsUnitStripMarkerStatePrefix gMenuGraphicsUnitStripMarkerState;
 extern u8 gMenuGraphicsUnitPropertyIconStates[];
@@ -59,7 +59,7 @@ extern E12 *MenuGraphics_FindCachedBufferCopyById(u32);
 #pragma opt_lifetimes off
 #pragma opt_propagation off
 #define XP(idx) ((s16)((((idx) << 3) + 0x7c) - ((data_02130510.selectedOrderPosition - 1) << 3)))
-#define FC (data_02130da0.spriteGroups)
+#define FC (gMenuGraphicsSharedSubObjResource5LoadPrefix.spriteGroups)
 void MenuGraphics_DrawUnitStripAndPreviews(void)
 {
     MenuGraphicsUnitStripRenderStateView *unitStripState;

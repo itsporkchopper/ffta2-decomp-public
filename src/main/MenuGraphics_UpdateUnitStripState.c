@@ -22,7 +22,7 @@ extern u8 (data_0213073c[]);
 extern u8 (gMenuGraphicsFirstQueuedUnitStripShiftMode[]);
 extern u8 (gMenuGraphicsFirstQueuedUnitStripShiftUnits[]);
 extern u8 (gMenuGraphicsFirstQueuedUnitStripShiftStepCount[]);
-extern u8 (data_02130769[]);
+extern u8 (gMenuGraphicsFirstQueuedUnitStripShiftStepIndex[]);
 extern s16 (gMenuGraphicsUnitStripFirstSlotX[]);
 extern struct { u8 pad[0x10]; s32 f10; s32 f14; u8 pad2[0x58 - 0x18]; } data_02130174;
 extern s32 MenuGraphics_PollCachedUnitResourceLoads(void);
@@ -125,7 +125,7 @@ b1b:
             u8 shiftStepCount = gMenuGraphicsFirstQueuedUnitStripShiftStepCount[i0 * 0x30];
             s32 shiftWeight;
             u32 shiftWeightFx12;
-            shiftStepIndex = data_02130769[i0 * 0x30];
+            shiftStepIndex = gMenuGraphicsFirstQueuedUnitStripShiftStepIndex[i0 * 0x30];
             if (shiftStepIndex < shiftStepCount / 2) shiftWeight = shiftStepIndex + 1; else shiftWeight = shiftStepCount - shiftStepIndex;
             if (shiftStepIndex == shiftStepCount - 1) {
                 data_02130510.f6bc = 1;

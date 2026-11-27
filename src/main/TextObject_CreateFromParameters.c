@@ -4,46 +4,46 @@
 #pragma opt_common_subs off
 #pragma opt_loop_invariants off
 
-typedef struct { u16 cnt : 10; u16 mid : 5; u16 flag : 1; } EF;
+typedef struct { u16 revealCountdown : 10; u16 paletteOffset : 5; u16 occupied : 1; } EF;
 
 typedef struct {
-    u8 b0;
+    u8 xOffset;
     u8 pad1;
-    u16 cnt : 10;
-    u16 mid : 5;
-    u16 flag : 1;
+    u16 revealCountdown : 10;
+    u16 paletteOffset : 5;
+    u16 occupied : 1;
 } Ent;
 
 typedef struct {
-    u32 w0;
-    u8 b4;
-    u8 b5;
-    u8 f6 : 1;
+    u32 inlineGraphicId;
+    u8 xOffset;
+    u8 yOffset;
+    u8 occupied : 1;
     u8 pad7;
 } E8;
 
 typedef struct N {
     u8 pad0[8];
     s16 f8;
-    s16 fa;
-    s16 fc;
+    s16 positionX;
+    s16 positionY;
     u8 padE[2];
-    s32 f10;
+    s32 positionZ;
     s32 f14;
     u8 pad18[4];
-    s32 f1c;
+    s32 revealDelay;
     u8 f20_0 : 1;
     u8 pad21[3];
     Ent e[0x3e];
     u8 *f11c;
     s32 f120;
-    u16 f124;
+    u16 vertexColor;
     u8 f126;
     u8 f127;
     E8 e8[4];
     s32 f148_0 : 3;
     u32 f148_3 : 1;
-    u32 f148_4 : 1;
+    u32 ownsTextBuffer : 1;
     u32 f148_5 : 1;
     u32 f148_6 : 1;
     u8 pad14c[0x158 - 0x14c];
@@ -109,180 +109,180 @@ extern s32 Text_FormatEncodedValue(u8 *dst, P *p);
 extern u8 Text_GetLineWidth(u8 *h, s32 unused);
 extern void DList_Append(N *n, L *l);
 
-N *TextObject_CreateFromParameters(A *a)
+N *TextObject_CreateFromParameters(A *parameters)
 {
-    u32 len2;
-    u8 *h;
-    u8 buf1[0x3e];
-    u8 buf2[0x3e];
-    P pp;
+    u32 formattedLineLength;
+    u8 *numericValueCarrier;
+    u8 expandedLineBuffer[0x3e];
+    u8 formattedLineBuffer[0x3e];
+    P formatArguments;
     u32 v5;
-    u32 len;
-    u16 acc = 0;
-    u8 cnt = 0;
-    N *n;
-    s32 t;
-    u8 *str;
-    u32 k;
-    s8 sh = 0;
+    u32 sourceLineLength;
+    u16 cumulativeRevealDelay = 0;
+    u8 emittedGlyphCount = 0;
+    N *textObject;
+    s32 controlCode;
+    u8 *substitutionText;
+    u32 textByteIndex;
+    s8 xAdjustment = 0;
     E8 *q;
-    u32 cap;
-    u32 prev;
-    s32 m;
+    u32 substitutionLineLength;
+    u32 previousFormattedGlyphIndex;
+    s32 previousExpandedGlyphIndex;
 
-    if (a->b15c_3 == 1) {
-        n = Mem_AllocSigned(a->f158, 0x158);
+    if (parameters->b15c_3 == 1) {
+        textObject = Mem_AllocSigned(parameters->f158, 0x158);
     } else {
-        n = Mem_AllocSigned(3, 0x158);
+        textObject = Mem_AllocSigned(3, 0x158);
     }
-    MI_CpuFill8(n, 0, 0x158);
-    MI_CpuFill8((u8 *)n + 8, 0, 0x1c);
-    n->f14 = -1;
-    n->f148_3 = 1;
-    n->f20_0 = a->b15c_0;
-    n->fa = a->f0;
-    n->fc = a->f2;
-    n->f10 = a->f4;
-    n->f1c = a->f8;
-    n->f11c = (u8 *)a->fc;
-    n->f148_4 = a->b15c_1;
-    n->f148_5 = a->b15c_2;
-    n->f148_6 = a->b15c_4;
-    if (n->f148_5 == 0) {
-        k = 0;
-        len = Text_GetLineLength(a->fc);
+    MI_CpuFill8(textObject, 0, 0x158);
+    MI_CpuFill8((u8 *)textObject + 8, 0, 0x1c);
+    textObject->f14 = -1;
+    textObject->f148_3 = 1;
+    textObject->f20_0 = parameters->b15c_0;
+    textObject->positionX = parameters->f0;
+    textObject->positionY = parameters->f2;
+    textObject->positionZ = parameters->f4;
+    textObject->revealDelay = parameters->f8;
+    textObject->f11c = (u8 *)parameters->fc;
+    textObject->ownsTextBuffer = parameters->b15c_1;
+    textObject->f148_5 = parameters->b15c_2;
+    textObject->f148_6 = parameters->b15c_4;
+    if (textObject->f148_5 == 0) {
+        textByteIndex = 0;
+        sourceLineLength = Text_GetLineLength(parameters->fc);
         goto lc;
 lb:
-        if (Text_IsControlCode(a->fc[k]) != 0) {
-            v5 = Text_GetControlArgument(a->fc + k);
-            t = Text_GetControlCode(a->fc[k]);
-            switch (t - 10) {
+        if (Text_IsControlCode(parameters->fc[textByteIndex]) != 0) {
+            v5 = Text_GetControlArgument(parameters->fc + textByteIndex);
+            controlCode = Text_GetControlCode(parameters->fc[textByteIndex]);
+            switch (controlCode - 10) {
             case 0:
-                str = Text_ResolveSubstitution(v5, 0);
-                cap = Text_GetLineLength(str);
-                if (str != 0) {
+                substitutionText = Text_ResolveSubstitution(v5, 0);
+                substitutionLineLength = Text_GetLineLength(substitutionText);
+                if (substitutionText != 0) {
                     v5 = 0;
                     goto l10c;
 l10b:
-                    buf1[cnt] = str[v5];
-                    if (cnt == 0) {
-                        n->e[cnt].b0 = sh;
-                        sh = 0;
+                    expandedLineBuffer[emittedGlyphCount] = substitutionText[v5];
+                    if (emittedGlyphCount == 0) {
+                        textObject->e[emittedGlyphCount].xOffset = xAdjustment;
+                        xAdjustment = 0;
                     } else {
-                        m = cnt - 1;
-                        { u32 tt = EventMessage_GetTokenAdvance(buf1 + m, 0) & 0xff; n->e[cnt].b0 = tt + n->e[m].b0; }
+                        previousExpandedGlyphIndex = emittedGlyphCount - 1;
+                        { u32 substitutionPlacementGlyphAdvance = EventMessage_GetTokenAdvance(expandedLineBuffer + previousExpandedGlyphIndex, 0) & 0xff; textObject->e[emittedGlyphCount].xOffset = substitutionPlacementGlyphAdvance + textObject->e[previousExpandedGlyphIndex].xOffset; }
                     }
-                    acc = acc + a->b108[k];
-                    n->e[cnt].cnt = acc;
-                    n->e[cnt].mid = (u16)a->f10[k];
+                    cumulativeRevealDelay = cumulativeRevealDelay + parameters->b108[textByteIndex];
+                    textObject->e[emittedGlyphCount].revealCountdown = cumulativeRevealDelay;
+                    textObject->e[emittedGlyphCount].paletteOffset = (u16)parameters->f10[textByteIndex];
                     v5++;
-                    n->e[cnt].flag = 1;
-                    cnt = cnt + 1;
+                    textObject->e[emittedGlyphCount].occupied = 1;
+                    emittedGlyphCount = emittedGlyphCount + 1;
 l10c:
-                    if (v5 < cap) goto l10b;
+                    if (v5 < substitutionLineLength) goto l10b;
                 }
                 break;
             case 1:
-                q = TextObject_AllocInlineGraphicSlot(n);
+                q = TextObject_AllocInlineGraphicSlot(textObject);
                 if (q != 0) {
-                    q->w0 = v5;
-                    if (cnt == 0) {
-                        q->b4 = sh;
-                        sh = 0;
+                    q->inlineGraphicId = v5;
+                    if (emittedGlyphCount == 0) {
+                        q->xOffset = xAdjustment;
+                        xAdjustment = 0;
                     } else {
-                        v5 = cnt - 1;
-                        { u32 tt = EventMessage_GetTokenAdvance(buf1 + v5, 0) & 0xff; q->b4 = sh + (n->e[v5].b0 + tt); }
+                        v5 = emittedGlyphCount - 1;
+                        { u32 inlineGraphicPlacementGlyphAdvance = EventMessage_GetTokenAdvance(expandedLineBuffer + v5, 0) & 0xff; q->xOffset = xAdjustment + (textObject->e[v5].xOffset + inlineGraphicPlacementGlyphAdvance); }
                     }
-                    q->b5 = 0;
-                    sh = sh + Text_GetInlineGraphicWidth(q->w0);
+                    q->yOffset = 0;
+                    xAdjustment = xAdjustment + Text_GetInlineGraphicWidth(q->inlineGraphicId);
                 }
                 break;
             case 2:
-                sh = sh - v5;
+                xAdjustment = xAdjustment - v5;
                 break;
             case 3:
-                sh = sh + v5;
+                xAdjustment = xAdjustment + v5;
                 break;
             case 5:
-                if (v5 == 0) sh = sh + 6;
+                if (v5 == 0) xAdjustment = xAdjustment + 6;
                 break;
             default:
                 break;
             }
-            k++;
+            textByteIndex++;
         } else {
-            buf1[cnt] = a->fc[k];
-            if (cnt != 0) {
-                q = (E8 *)(cnt - 1);
-                { u32 tt = EventMessage_GetTokenAdvance(buf1 + (s32)q, 0) & 0xff; n->e[cnt].b0 = sh + (n->e[(s32)q].b0 + tt); }
+            expandedLineBuffer[emittedGlyphCount] = parameters->fc[textByteIndex];
+            if (emittedGlyphCount != 0) {
+                q = (E8 *)(emittedGlyphCount - 1);
+                { u32 literalPlacementGlyphAdvance = EventMessage_GetTokenAdvance(expandedLineBuffer + (s32)q, 0) & 0xff; textObject->e[emittedGlyphCount].xOffset = xAdjustment + (textObject->e[(s32)q].xOffset + literalPlacementGlyphAdvance); }
             } else {
-                n->e[cnt].b0 = sh;
+                textObject->e[emittedGlyphCount].xOffset = xAdjustment;
             }
             {
-                u32 off = (u32)cnt * 4;
-                EF *base = (EF *)((u8 *)n + 0x26);
-                acc = acc + a->b108[k];
-                ((EF *)((u8 *)base + off))->cnt = acc;
-                ((EF *)((u8 *)base + off))->mid = (u16)a->f10[k];
-                ((EF *)((u8 *)base + off))->flag = 1;
-                cnt = cnt + 1;
-                sh = 0;
+                u32 glyphSlotByteOffset = (u32)emittedGlyphCount * 4;
+                EF *glyphPackedFields = (EF *)((u8 *)textObject + 0x26);
+                cumulativeRevealDelay = cumulativeRevealDelay + parameters->b108[textByteIndex];
+                ((EF *)((u8 *)glyphPackedFields + glyphSlotByteOffset))->revealCountdown = cumulativeRevealDelay;
+                ((EF *)((u8 *)glyphPackedFields + glyphSlotByteOffset))->paletteOffset = (u16)parameters->f10[textByteIndex];
+                ((EF *)((u8 *)glyphPackedFields + glyphSlotByteOffset))->occupied = 1;
+                emittedGlyphCount = emittedGlyphCount + 1;
+                xAdjustment = 0;
             }
         }
-        k++;
+        textByteIndex++;
 lc:
-        if (k < len) goto lb;
-        buf1[cnt] = 0;
-        if (Text_AreFirstLinesEqual(buf1, n->f11c) == 0) {
-            if (n->f148_4 != 0) {
-                Mem_FreeThunk(n->f11c);
+        if (textByteIndex < sourceLineLength) goto lb;
+        expandedLineBuffer[emittedGlyphCount] = 0;
+        if (Text_AreFirstLinesEqual(expandedLineBuffer, textObject->f11c) == 0) {
+            if (textObject->ownsTextBuffer != 0) {
+                Mem_FreeThunk(textObject->f11c);
             }
-            n->f11c = (u8 *)Mem_AllocSigned(3, Text_GetSizeWithTerminator(buf1));
-            n->f148_4 = 1;
-            Text_Copy(n->f11c, buf1);
+            textObject->f11c = (u8 *)Mem_AllocSigned(3, Text_GetSizeWithTerminator(expandedLineBuffer));
+            textObject->ownsTextBuffer = 1;
+            Text_Copy(textObject->f11c, expandedLineBuffer);
         }
     } else {
-        MI_CpuFill8(&pp, 0, 0x18);
-        pp.type = 2;
-        h = n->f11c;
-        pp.f8 = &h;
-        Text_FormatEncodedValue(buf2, &pp);
-        len2 = Text_GetLineLength(buf2);
-        n->f11c = (u8 *)Mem_AllocSigned(3, len2 + 1);
-        n->f148_4 = 1;
-        Text_Copy(n->f11c, buf2);
-        k = 0;
+        MI_CpuFill8(&formatArguments, 0, 0x18);
+        formatArguments.type = 2;
+        numericValueCarrier = textObject->f11c;
+        formatArguments.f8 = &numericValueCarrier;
+        Text_FormatEncodedValue(formattedLineBuffer, &formatArguments);
+        formattedLineLength = Text_GetLineLength(formattedLineBuffer);
+        textObject->f11c = (u8 *)Mem_AllocSigned(3, formattedLineLength + 1);
+        textObject->ownsTextBuffer = 1;
+        Text_Copy(textObject->f11c, formattedLineBuffer);
+        textByteIndex = 0;
         goto ld;
 le:
-        n->e[k].flag = 1;
-        if (k == 0) {
-            n->e[k].b0 = 0;
+        textObject->e[textByteIndex].occupied = 1;
+        if (textByteIndex == 0) {
+            textObject->e[textByteIndex].xOffset = 0;
         } else {
-            prev = k - 1;
-            { s32 tt = EventMessage_GetTokenAdvance(n->f11c + prev, 0); n->e[k].b0 = tt + n->e[prev].b0; }
+            previousFormattedGlyphIndex = textByteIndex - 1;
+            { s32 formattedPlacementGlyphAdvance = EventMessage_GetTokenAdvance(textObject->f11c + previousFormattedGlyphIndex, 0); textObject->e[textByteIndex].xOffset = formattedPlacementGlyphAdvance + textObject->e[previousFormattedGlyphIndex].xOffset; }
         }
-        k++;
+        textByteIndex++;
 ld:
-        if (k < len2) goto le;
+        if (textByteIndex < formattedLineLength) goto le;
     }
-    n->f8 = gTextObjectLists.sa;
-    n->f120 = a->f14c;
-    n->f126 = a->b150;
-    n->f124 = a->h152;
-    n->f127 = Text_GetLineWidth(n->f11c, 0);
-    n->f148_0 = a->f154;
-    switch (n->f148_0) {
+    textObject->f8 = gTextObjectLists.sa;
+    textObject->f120 = parameters->f14c;
+    textObject->f126 = parameters->b150;
+    textObject->vertexColor = parameters->h152;
+    textObject->f127 = Text_GetLineWidth(textObject->f11c, 0);
+    textObject->f148_0 = parameters->f154;
+    switch (textObject->f148_0) {
     case 0:
         break;
     case 1:
-        n->fa = n->fa - n->f127 / 2;
+        textObject->positionX = textObject->positionX - textObject->f127 / 2;
         break;
     case 2:
-        n->fa = n->fa - n->f127;
+        textObject->positionX = textObject->positionX - textObject->f127;
         break;
     }
-    DList_Append(n, &gTextObjectLists);
+    DList_Append(textObject, &gTextObjectLists);
     gTextObjectLists.c8++;
     gTextObjectLists.sa++;
-    return n;
+    return textObject;
 }

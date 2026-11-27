@@ -2,7 +2,7 @@
 typedef struct { u32 f0; u32 f4; u32 f8; u8 pad[0x10]; u32 f1c; u32 f20; u8 pad2[4]; } Ent;
 typedef struct { u32 f0; u32 f4; u32 f8; u32 fc; } P;
 extern Ent gMenuGraphicsFirstUnitPreviewState[];
-extern struct { u8 pad[0x1c]; u32 f1c; } data_02130da0;
+extern struct { u8 pad[0x1c]; u32 f1c; } gMenuGraphicsSharedSubObjResource5LoadPrefix;
 extern struct { u8 pad[0x18]; u32 f18; } gMenuGraphicsUnitStripObjPaletteResource;
 extern struct { u8 pad[0x76e]; u8 f76e; } data_02130510;
 extern u32 Unit_GetProperty(u32, s32);
@@ -32,7 +32,7 @@ body:
         e->f4 = a;
         if (i == 0 || b != 0) {
             p.f4 = a;
-            p.f8 = data_02130da0.f1c + 0x1680;
+            p.f8 = gMenuGraphicsSharedSubObjResource5LoadPrefix.f1c + 0x1680;
             p.fc = gMenuGraphicsUnitStripObjPaletteResource.f18 + 0xa0;
             MenuGraphics_QueueUnitResourceTransfers(&p);
             e->f0 = 2;

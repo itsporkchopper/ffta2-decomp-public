@@ -10,8 +10,8 @@ extern S28 gMenuGraphicsSharedSubBg0TilemapResource6;
 extern S24 gMenuGraphicsSubDigitCharacterResource;
 extern S24 gMenuGraphicsUnitStripObjPaletteResource;
 extern S24 gMenuGraphicsSharedSubObjPaletteResource7;
-extern S28 data_02130da0;
-extern S28 data_02130d78;
+extern S28 gMenuGraphicsSharedSubObjResource5LoadPrefix;
+extern S28 gMenuGraphicsSharedSubObjResource8LoadPrefix;
 extern struct { u32 pad[5]; s32 f14; } data_02130174;
 extern struct { u8 pad[0x76d]; u8 f76d; } data_02130510;
 extern void MI_CpuFill8(void *, s32, s32);
@@ -46,16 +46,16 @@ void MenuGraphics_BeginSharedSubResourceLoads(void)
     gMenuGraphicsSharedSubObjPaletteResource7.f1c = 5;
     gMenuGraphicsSharedSubObjPaletteResource7.f20 |= 1;
     gMenuGraphicsSharedSubObjPaletteResource7.f1c = 5;
-    MI_CpuFill8(&data_02130da0, 0, 0x28);
-    data_02130da0.f1c = -1;
-    data_02130da0.f20 = 5;
-    if (data_02130174.f14 != 0xd) data_02130da0.f24 |= 1;
-    data_02130da0.f20 = 5;
-    MI_CpuFill8(&data_02130d78, 0, 0x28);
-    data_02130d78.f1c = -1;
-    data_02130d78.f20 = 5;
-    data_02130d78.f24 |= 1;
-    data_02130d78.f20 = 5;
+    MI_CpuFill8(&gMenuGraphicsSharedSubObjResource5LoadPrefix, 0, 0x28);
+    gMenuGraphicsSharedSubObjResource5LoadPrefix.f1c = -1;
+    gMenuGraphicsSharedSubObjResource5LoadPrefix.f20 = 5;
+    if (data_02130174.f14 != 0xd) gMenuGraphicsSharedSubObjResource5LoadPrefix.f24 |= 1;
+    gMenuGraphicsSharedSubObjResource5LoadPrefix.f20 = 5;
+    MI_CpuFill8(&gMenuGraphicsSharedSubObjResource8LoadPrefix, 0, 0x28);
+    gMenuGraphicsSharedSubObjResource8LoadPrefix.f1c = -1;
+    gMenuGraphicsSharedSubObjResource8LoadPrefix.f20 = 5;
+    gMenuGraphicsSharedSubObjResource8LoadPrefix.f24 |= 1;
+    gMenuGraphicsSharedSubObjResource8LoadPrefix.f20 = 5;
     MenuGraphics_BeginResourceLoad(&gMenuGraphicsSharedSubBgPaletteResource, 0, 2);
     MenuGraphics_BeginResourceLoad(&gMenuGraphicsSharedSubBg0CharacterResource, 1, 2);
     if (data_02130510.f76d == 0) {
@@ -76,9 +76,9 @@ void MenuGraphics_BeginSharedSubResourceLoads(void)
     if (data_02130174.f14 != 0xd) {
         MenuGraphics_BeginResourceLoad(&gMenuGraphicsSharedSubObjPaletteResource7, 7, 2);
     }
-    MenuGraphics_BeginResourceLoad(&data_02130da0, 5, 2);
+    MenuGraphics_BeginResourceLoad(&gMenuGraphicsSharedSubObjResource5LoadPrefix, 5, 2);
     if (data_02130174.f14 != 0xd) {
-        MenuGraphics_BeginResourceLoad(&data_02130d78, 8, 2);
+        MenuGraphics_BeginResourceLoad(&gMenuGraphicsSharedSubObjResource8LoadPrefix, 8, 2);
     }
     MenuGraphics_BeginSubResourcePositionLoad();
 }

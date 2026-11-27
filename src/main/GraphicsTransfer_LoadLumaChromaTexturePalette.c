@@ -3,7 +3,7 @@
 typedef struct { s32 k; u8 pad[28]; } E;
 
 extern struct { u8 pad[0x2b6]; u8 f2b6; u8 f2b7; } gGraphicsCurrentScreenFadeValues;
-extern E data_0212eb70[];
+extern E gGraphicsFirstActorPaletteTransformAddress[];
 extern u16 gGraphicsLumaChromaPaletteUploadStorage[];
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern s32 Color_CalculateLumaFx32(s32 a, s32 b, s32 c);
@@ -31,7 +31,7 @@ void GraphicsTransfer_LoadLumaChromaTexturePalette(u16 *src, u32 dst, u32 n)
     i = 0;
     goto c1;
 b1:
-    if (dst == data_0212eb70[i].k) {
+    if (dst == gGraphicsFirstActorPaletteTransformAddress[i].k) {
         return;
     }
     i++;

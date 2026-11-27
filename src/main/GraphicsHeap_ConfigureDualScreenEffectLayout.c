@@ -5,7 +5,7 @@ extern E gHeaps[];
 extern u8 gHeapEntryPools[];
 extern u8 gGraphicsHeapDescriptors2Through10[];
 extern u8 gGraphicsSharedTextureHeapRange[];
-extern u8 data_0212f208[];
+extern u8 gGraphicsHeapDescriptors11Through14[];
 extern u8 gGraphicsSharedTextureHeapListsAndId[];
 extern void Heap_ResetFreeRegions(void *, void *, u32);
 extern R *Pool_AllocEntryThunk(void *, u32, u32);
@@ -15,7 +15,7 @@ void GraphicsHeap_ConfigureDualScreenEffectLayout(void) {
     R *r;
     Heap_ResetFreeRegions(gGraphicsHeapDescriptors2Through10, gHeapEntryPools, 4);
     Heap_ResetFreeRegions(gGraphicsSharedTextureHeapRange, gHeapEntryPools, 4);
-    Heap_ResetFreeRegions(data_0212f208, gHeapEntryPools, 3);
+    Heap_ResetFreeRegions(gGraphicsHeapDescriptors11Through14, gHeapEntryPools, 3);
     GraphicsHeap_ResetById(1);
     gHeaps[1].a = 0x18000;
     gHeaps[1].b = 0x28000;

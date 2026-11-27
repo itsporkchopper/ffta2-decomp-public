@@ -5,7 +5,7 @@ extern struct { u8 pad[0xc]; s32 fc; u8 pad2[4]; s32 f14; u8 pad3[0x3c]; s32 f54
 extern G5 data_02130510;
 extern s32 data_02130c04[];
 extern s16 gMenuGraphicsUnitStripFirstSlotX[];
-extern s16 data_0213051c[];
+extern s16 gMenuGraphicsFirstStripSlotXStep[];
 extern void MI_CpuFill8(void *, s32, s32);
 extern s32 MenuGraphics_RequestUnitSelection(s32);
 extern void Sound_PlayMenuEffect(s32);
@@ -217,7 +217,7 @@ s32 MenuGraphics_RequestUnitStripScroll(s32 mode) {
             goto c8;
         b8:
             { s32 xx = i * 0x30;
-            u8 *q = (u8 *)data_0213051c;
+            u8 *q = (u8 *)gMenuGraphicsFirstStripSlotXStep;
             *(s16 *)(q + xx) = _ffix(_fmul(_fflt(*(s16 *)(q + xx)), 2.0f)); }
             i++;
         c8:
@@ -262,7 +262,7 @@ s32 MenuGraphics_RequestUnitStripScroll(s32 mode) {
             goto c10;
         b10:
             { s32 xx = i * 0x30;
-            u8 *q = (u8 *)data_0213051c;
+            u8 *q = (u8 *)gMenuGraphicsFirstStripSlotXStep;
             *(s16 *)(q + xx) = _ffix(_fmul(_fflt(*(s16 *)(q + xx)), 2.0f)); }
             i++;
         c10:

@@ -8,7 +8,7 @@ typedef struct T {
 } T;
 extern T *gTaskListHead;
 extern T *gCurrentTask;
-extern s32 func_0201de84(void *a, void *b);
+extern s32 Task_SwitchResumeContext(void *a, void *b);
 extern void Mem_Free(T *t);
 
 #pragma opt_lifetimes off
@@ -36,7 +36,7 @@ b1:
         if (t->f4c > 0) break;
         gCurrentTask = t;
         if (t->f44 != 0) t->f44(t);
-        t->f4c = func_0201de84(buf, t->ctx);
+        t->f4c = Task_SwitchResumeContext(buf, t->ctx);
         if (t->f4c <= 0) t->st = 1;
         if (t->f48 != 0) t->f48(t);
         break;

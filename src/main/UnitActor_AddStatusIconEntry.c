@@ -3,7 +3,7 @@
 #pragma opt_propagation off
 #include "types.h"
 extern u8 data_021316ec[];
-extern u8 data_021316f0[];
+extern u8 gUnitActorFirstStatusIconUnit[];
 extern u32 Unit_GetProperty(u32 o, u32 m);
 extern void *Battle_GetContext(void);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
@@ -27,7 +27,7 @@ body:
         off = i * 0x24;
         b = data_021316ec;
         MI_CpuFill8(b + off, 0, 0x24);
-        *(u32 *)(data_021316f0 + off) = d;
+        *(u32 *)(gUnitActorFirstStatusIconUnit + off) = d;
         b[off] = 1;
         return 1;
     }

@@ -7,8 +7,8 @@ extern struct { u8 pad[0xc]; s32 fc; u8 pad2[4]; s32 f14; u8 pad3[4]; s32 f1c; }
 extern G5 data_02130510;
 extern struct { u8 pad[0x90]; E e[0x18]; } *data_0213050c;
 extern s32 data_02130c04[];
-extern u8 data_02130d78[];
-extern struct { u8 pad[0x18]; void *f18; } data_02130da0;
+extern u8 gMenuGraphicsSharedSubObjResource8LoadPrefix[];
+extern struct { u8 pad[0x18]; void *f18; } gMenuGraphicsSharedSubObjResource5LoadPrefix;
 extern u8 gMenuGraphicsSharedSubObjPaletteResource7[];
 extern struct { u8 pad[0x14]; void *f14; } gMenuGraphicsUnitStripObjPaletteResource;
 extern s16 gMenuGraphicsUnitStripFirstSlotX[];
@@ -128,10 +128,10 @@ c0:
         break;
     case 1:
         ofs = 0x80;
-        MenuGraphics_ReleaseSprites(data_02130d78, 0);
-        if (data_02130da0.f18 != 0) {
-            Mem_FreeThunk(data_02130da0.f18);
-            data_02130da0.f18 = 0;
+        MenuGraphics_ReleaseSprites(gMenuGraphicsSharedSubObjResource8LoadPrefix, 0);
+        if (gMenuGraphicsSharedSubObjResource5LoadPrefix.f18 != 0) {
+            Mem_FreeThunk(gMenuGraphicsSharedSubObjResource5LoadPrefix.f18);
+            gMenuGraphicsSharedSubObjResource5LoadPrefix.f18 = 0;
         }
         MenuGraphics_ReleaseSubObjPalette(gMenuGraphicsSharedSubObjPaletteResource7, 0);
         if (gMenuGraphicsUnitStripObjPaletteResource.f14 != 0) {

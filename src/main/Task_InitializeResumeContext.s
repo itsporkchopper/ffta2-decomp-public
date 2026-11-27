@@ -2,9 +2,9 @@
     .text
     .global Task_InitializeResumeContext
     .type Task_InitializeResumeContext, @function
-    .global func_0201de78
-    .global func_0201de84
-    .global func_0201deb4
+    .global Task_ReturnToSchedulerForRestart
+    .global Task_SwitchResumeContext
+    .global Thread_CallOnStackWithArgumentArray
     .arm
 Task_InitializeResumeContext:
     ldr r12, .L_0201deec
@@ -22,11 +22,11 @@ Task_InitializeResumeContext:
     ldr r12, [pc, #0x80]
     mov r0, #0x0
     b .L_0201dea8
-func_0201de78:
+Task_ReturnToSchedulerForRestart:
     ldr r12, [pc, #0x74]
     mov r0, #0x1
     b .L_0201dea8
-func_0201de84:
+Task_SwitchResumeContext:
     ldr r12, [pc, #0x68]
     str r0, [r12]
     str r1, [r12, #0x4]
@@ -40,7 +40,7 @@ func_0201de84:
     ldr r1, [r12]
     ldmia r1!, {r4-r11, sp, lr}
     mov pc, lr
-func_0201deb4:
+Thread_CallOnStackWithArgumentArray:
     mov r12, r0
     str lr, [r1, #-0x4]
     str sp, [r1, #-0x8]

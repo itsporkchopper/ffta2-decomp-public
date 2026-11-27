@@ -7,7 +7,7 @@ typedef struct T {
 } T;
 extern T *gCurrentTask;
 extern void Task_InitializeResumeContext(void *p);
-extern void func_0201de78(void);
+extern void Task_ReturnToSchedulerForRestart(void);
 
 void Task_ReplaceFunctionAndRestart(T *t, u32 fn)
 {
@@ -30,6 +30,6 @@ void Task_ReplaceFunctionAndRestart(T *t, u32 fn)
     t->f8 = 0;
     t->pause = 0;
     if (gCurrentTask == t) {
-        func_0201de78();
+        Task_ReturnToSchedulerForRestart();
     }
 }

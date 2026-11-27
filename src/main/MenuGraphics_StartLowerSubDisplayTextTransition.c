@@ -1,7 +1,7 @@
 #include "types.h"
 extern u32 data_02130174[];
 extern u32 gMenuGraphicsLowerSubDisplayTextObjectId[];
-extern struct { u32 pad[3]; u8 *fc; } data_02130d78;
+extern struct { u32 pad[3]; u8 *fc; } gMenuGraphicsSharedSubObjResource8LoadPrefix;
 extern void Bg_SetSubScroll(s32, s32, s32);
 extern void MenuGraphics_CreateLowerSubDisplayText(s32, u32);
 extern void MenuGraphics_UploadSubObjPixels(void);
@@ -54,7 +54,7 @@ w:
     *(s16 *)(SubOam_GetBuffer() + 0x8e) = r6;
     *(s16 *)(SubOam_GetBuffer() + 0x96) = r5;
     *(s16 *)(SubOam_GetBuffer() + 0x9e) = r4;
-    MenuGraphics_DrawSubSpriteGroup(data_02130d78.fc + 0x28, 0xec, 0x40, -1, 1, -1);
+    MenuGraphics_DrawSubSpriteGroup(gMenuGraphicsSharedSubObjResource8LoadPrefix.fc + 0x28, 0xec, 0x40, -1, 1, -1);
     DC_FlushRange(SubOam_GetBuffer(), 0x400);
     GXS_LoadOAM(SubOam_GetBuffer(), 0, 0x400);
 }

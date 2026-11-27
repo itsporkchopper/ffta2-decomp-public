@@ -75,7 +75,7 @@ extern G76 data_0212876c;
 extern G40 gEfxScenePaletteTransitionControlStorage;
 typedef u32 Row8[8];
 extern Row8 gEfxFirstActorRedTransitionStep[], gEfxFirstActorRedTransitionValue[], gEfxFirstActorGreenTransitionStep[], gEfxFirstActorGreenTransitionValue[];
-extern Row8 gEfxFirstActorBlueTransitionStep[], gEfxFirstActorBlueTransitionValue[], gEfxFirstActorAlphaTransitionStep[], data_02128360[];
+extern Row8 gEfxFirstActorBlueTransitionStep[], gEfxFirstActorBlueTransitionValue[], gEfxFirstActorAlphaTransitionStep[], gEfxFirstActorAlphaTransitionValue[];
 extern u8 gEfxFirstActorPaletteTransitionByteCount[], gEfxFirstActorPaletteTransitionSteps[], gEfxFirstActorPaletteTransitionValues[], gEfxFirstActorPaletteTransitionBuffer[], data_02128594[];
 
 extern void EfxNode_ReleaseExceptSerial(s32);
@@ -358,7 +358,7 @@ b21b:
                 gEfxFirstActorRedTransitionValue[paletteActorIndex][0] = cr << 12;
                 gEfxFirstActorGreenTransitionValue[paletteActorIndex][0] = cg << 12;
                 gEfxFirstActorBlueTransitionValue[paletteActorIndex][0] = cb << 12;
-                data_02128360[paletteActorIndex][0] = ca << 12;
+                gEfxFirstActorAlphaTransitionValue[paletteActorIndex][0] = ca << 12;
                 gEfxFirstActorRedTransitionStep[paletteActorIndex][0] = ((0x1f - cr) << 12) / event->f4;
                 gEfxFirstActorGreenTransitionStep[paletteActorIndex][0] = ((0x1f - cg) << 12) / event->f4;
                 gEfxFirstActorBlueTransitionStep[paletteActorIndex][0] = ((0x1f - cb) << 12) / event->f4;

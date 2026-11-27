@@ -6,16 +6,16 @@ extern void Map_SetGeometryPaletteSource(void *, void *, u32);
 extern void Map_SubmitLayerQuad(void *, void *, void *, void *, void *);
 extern BOOL Map_IntersectsViewportRectangle(void *, void *);
 
-typedef struct { s16 a, b, c, d; } Rect;
+typedef struct { s16 left, top, right, bottom; } Rect;
 typedef struct { u8 p[12]; } E12;
 typedef struct { u8 hdr[0x10]; E12 e[1]; } TB;
 typedef struct { u8 hdr[0x10]; u32 e[1]; } TC;
-typedef struct { u8 b0; u8 p1[3]; u32 f4, f8, fc; } Opt;
+typedef struct { u8 alpha; u8 p1[3]; u32 polygonId, polygonMode, polygonMiscFlags; } Opt;
 typedef struct { s32 f0; u8 p4[0xc]; s32 f10; u8 p14[0x1c]; u32 f30; } P;
 typedef struct { s16 x, y, z; } T6;
 typedef struct { s32 x, y, z; } T12;
-typedef struct { T6 h[4]; u16 g[4]; T12 v[4]; } A;
-typedef struct { u8 p0[0x24]; u8 y[8]; s32 f2c; u16 f30; u16 f32; } X;
+typedef struct { T6 vertexPositions[4]; u16 vertexColors[4]; T12 textureCoordinates[4]; } MapLayerQuadVertexData;
+typedef struct { u8 p0[0x24]; u8 translationXY[8]; s32 translationZ; u16 packedVertexColor; u16 f32; } MapLayerQuadRenderStateView;
 typedef struct { s16 a, b; u8 p[2]; s16 c, d; s16 e; } Q;
 typedef struct {
     s16 c0, c2, c4;
@@ -58,119 +58,119 @@ typedef struct {
     u8 *fdc;
 } O;
 
-s32 Map_DrawLayerQuadsIndividually(O *a)
+s32 Map_DrawLayerQuadsIndividually(O *layer)
 {
-    A A_;
-    P P_;
-    X X_;
-    Opt opt;
-    Rect rect;
-    TB *tabB;
-    TC *tabC;
-    u8 *base;
+    MapLayerQuadVertexData quadVertexData;
+    P texturedDrawState;
+    MapLayerQuadRenderStateView layerRenderState;
+    Opt quadSubmissionOptions;
+    Rect quadBounds;
+    TB *textureTable;
+    TC *paletteTable;
+    u8 *quadTableData;
     u16 *g;
-    Ent *e;
-    s16 r7;
-    u16 n;
-    s32 j, mx;
-    s32 m;
-    T12 *vp;
-    T6 *hp;
-    T12 *s;
-    Opt *op;
-    P *pp;
-    s32 i;
+    Ent *quadRecord;
+    s16 vertexZ;
+    u16 packedVertexColor;
+    s32 quadIndexInGroup, maximumVisibleTranslationZ;
+    s32 vertexIndex;
+    T12 *textureCoordinate;
+    T6 *vertexPosition;
+    T12 *sourceVertexData;
+    Opt *submissionOptions;
+    P *drawState;
+    s32 quadGroupIndex;
 
-    base = a->fd0;
-    tabB = (TB *)a->fd8;
-    tabC = (TC *)a->fdc;
-    mx = 0;
-    if (base == 0 || tabB == 0 || tabC == 0) return 0;
-    op = &opt;
-    pp = &P_;
-    opt.b0 = 0x1f;
-    opt.f4 = 1;
-    opt.f8 = a->fac;
-    opt.fc = a->flag ? 0x8000 : 0;
-    Map_BuildLayerRenderState(&X_, a);
-    i = 0;
-    *(u32 *)((u8 *)&P_ + 0x10) = 1;
-    *(u32 *)((u8 *)&P_ + 0x1c) = i;
-    *(u32 *)((u8 *)&P_ + 0x20) = i;
-    P_.f0 = a->fac;
-    n = X_.f30;
-    e = (Ent *)(base + 0xc + a->f16 * 0x3c);
+    quadTableData = layer->fd0;
+    textureTable = (TB *)layer->fd8;
+    paletteTable = (TC *)layer->fdc;
+    maximumVisibleTranslationZ = 0;
+    if (quadTableData == 0 || textureTable == 0 || paletteTable == 0) return 0;
+    submissionOptions = &quadSubmissionOptions;
+    drawState = &texturedDrawState;
+    quadSubmissionOptions.alpha = 0x1f;
+    quadSubmissionOptions.polygonId = 1;
+    quadSubmissionOptions.polygonMode = layer->fac;
+    quadSubmissionOptions.polygonMiscFlags = layer->flag ? 0x8000 : 0;
+    Map_BuildLayerRenderState(&layerRenderState, layer);
+    quadGroupIndex = 0;
+    *(u32 *)((u8 *)&texturedDrawState + 0x10) = 1;
+    *(u32 *)((u8 *)&texturedDrawState + 0x1c) = quadGroupIndex;
+    *(u32 *)((u8 *)&texturedDrawState + 0x20) = quadGroupIndex;
+    texturedDrawState.f0 = layer->fac;
+    packedVertexColor = layerRenderState.packedVertexColor;
+    quadRecord = (Ent *)(quadTableData + 0xc + layer->f16 * 0x3c);
     goto outer_cond;
 outer_body:
-    Map_ConfigureTextureImageParameters(pp, &tabB->e[e->f32], *(s32 *)((u8 *)a + 0xb4));
-    Map_SetGeometryPaletteSource(pp, &tabC->e[e->f33], a->fc0);
-    j = 0;
+    Map_ConfigureTextureImageParameters(drawState, &textureTable->e[quadRecord->f32], *(s32 *)((u8 *)layer + 0xb4));
+    Map_SetGeometryPaletteSource(drawState, &paletteTable->e[quadRecord->f33], layer->fc0);
+    quadIndexInGroup = 0;
     goto inner_cond;
 inner_body:
     {
-        BOOL vis;
-        u8 k = e->f36;
-        if (a->fc6[k / 8] & (1 << (k % 8))) {
-            vis = 0;
+        BOOL quadVisible;
+        u8 visibilityBitIndex = quadRecord->f36;
+        if (layer->fc6[visibilityBitIndex / 8] & (1 << (visibilityBitIndex % 8))) {
+            quadVisible = 0;
             goto done;
         }
-        if (a->f14 != 0 || a->f10 < 0x1000) {
-            vis = 1;
+        if (layer->f14 != 0 || layer->f10 < 0x1000) {
+            quadVisible = 1;
             goto done;
         }
-        rect.a = e->f0;
-        rect.b = e->f2;
-        rect.c = e->f18;
-        rect.d = e->f1a;
-        if (a->f14 != 0) goto one;
-        if (Map_IntersectsViewportRectangle(a, &rect) == 0) {
-            vis = 0;
+        quadBounds.left = quadRecord->f0;
+        quadBounds.top = quadRecord->f2;
+        quadBounds.right = quadRecord->f18;
+        quadBounds.bottom = quadRecord->f1a;
+        if (layer->f14 != 0) goto one;
+        if (Map_IntersectsViewportRectangle(layer, &quadBounds) == 0) {
+            quadVisible = 0;
             goto done;
         }
     one:
-        vis = 1;
+        quadVisible = 1;
     done:
-        if (vis) {
-            s32 q;
-            s = (T12 *)e;
-            hp = A_.h;
-            vp = A_.v;
-            opt.b0 = e->f34;
-            switch (e->f35) {
-            case 0: r7 = e->f4 + 0x68; break;
-            case 1: r7 = e->f4 + 0x48; break;
-            case 2: r7 = 0x890; break;
-            case 3: r7 = 0x20; break;
+        if (quadVisible) {
+            s32 quadTranslationZ;
+            sourceVertexData = (T12 *)quadRecord;
+            vertexPosition = quadVertexData.vertexPositions;
+            textureCoordinate = quadVertexData.textureCoordinates;
+            quadSubmissionOptions.alpha = quadRecord->f34;
+            switch (quadRecord->f35) {
+            case 0: vertexZ = quadRecord->f4 + 0x68; break;
+            case 1: vertexZ = quadRecord->f4 + 0x48; break;
+            case 2: vertexZ = 0x890; break;
+            case 3: vertexZ = 0x20; break;
             }
-            m = 0;
+            vertexIndex = 0;
             goto mcond;
         mbody:
-            ((u16 *)((u8 *)&A_ + 0x18))[m] = n;
-            vp->x = ((s16 *)s)[3] * 4096;
-            vp->y = ((s16 *)s)[4] * 4096;
-            vp->z = 0x1000;
-            hp->x = ((s16 *)s)[0];
-            hp->y = ((s16 *)s)[1];
-            hp->z = r7;
-            m++;
-            vp++;
-            hp++;
-            s++;
+            ((u16 *)((u8 *)&quadVertexData + 0x18))[vertexIndex] = packedVertexColor;
+            textureCoordinate->x = ((s16 *)sourceVertexData)[3] * 4096;
+            textureCoordinate->y = ((s16 *)sourceVertexData)[4] * 4096;
+            textureCoordinate->z = 0x1000;
+            vertexPosition->x = ((s16 *)sourceVertexData)[0];
+            vertexPosition->y = ((s16 *)sourceVertexData)[1];
+            vertexPosition->z = vertexZ;
+            vertexIndex++;
+            textureCoordinate++;
+            vertexPosition++;
+            sourceVertexData++;
         mcond:
-            if (m < 4) goto mbody;
-            q = e->f37;
-            X_.f2c = q;
-            if (q > mx) mx = q;
-            op->f4 = (e->f38_1 % 4) + 1;
-            Map_SubmitLayerQuad(&A_, &P_, &X_, X_.y, op);
+            if (vertexIndex < 4) goto mbody;
+            quadTranslationZ = quadRecord->f37;
+            layerRenderState.translationZ = quadTranslationZ;
+            if (quadTranslationZ > maximumVisibleTranslationZ) maximumVisibleTranslationZ = quadTranslationZ;
+            submissionOptions->polygonId = (quadRecord->f38_1 % 4) + 1;
+            Map_SubmitLayerQuad(&quadVertexData, &texturedDrawState, &layerRenderState, layerRenderState.translationXY, submissionOptions);
         }
     }
-    j++;
-    e++;
+    quadIndexInGroup++;
+    quadRecord++;
 inner_cond:
-    if (j < a->cnt[i]) goto inner_body;
-    i++;
+    if (quadIndexInGroup < layer->cnt[quadGroupIndex]) goto inner_body;
+    quadGroupIndex++;
 outer_cond:
-    if (i < a->f2c) goto outer_body;
-    return mx;
+    if (quadGroupIndex < layer->f2c) goto outer_body;
+    return maximumVisibleTranslationZ;
 }

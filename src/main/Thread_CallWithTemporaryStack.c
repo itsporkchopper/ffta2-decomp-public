@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_0201deb4(void *fn, u8 *sp, u32 *args);
+extern void Thread_CallOnStackWithArgumentArray(void *fn, u8 *sp, u32 *args);
 
 void Thread_CallWithTemporaryStack(void *fn, u32 *base, u32 size, u32 a, u32 b, u32 c, u32 d)
 {
@@ -12,5 +12,5 @@ void Thread_CallWithTemporaryStack(void *fn, u32 *base, u32 size, u32 a, u32 b, 
     args[1] = b;
     args[2] = c;
     args[3] = d;
-    func_0201deb4(fn, sp, args);
+    Thread_CallOnStackWithArgumentArray(fn, sp, args);
 }

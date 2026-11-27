@@ -4,7 +4,7 @@ extern struct { u32 pad[3]; u32 fc; u32 f10; s32 f14; } data_02130174;
 extern u8 gMenuGraphicsSharedSubBgPaletteResource[], gMenuGraphicsSharedSubBg0CharacterResource[], gMenuGraphicsSharedSubBg0TilemapResource6[], gMenuGraphicsSharedSubBg0TilemapResource[];
 extern S24 gMenuGraphicsTilemapTemplateLoadState;
 extern S24 gMenuGraphicsSubDigitCharacterResource;
-extern u8 gMenuGraphicsSharedSubObjPaletteResource7[], gMenuGraphicsUnitStripObjPaletteResource[], data_02130d78[], data_02130da0[];
+extern u8 gMenuGraphicsSharedSubObjPaletteResource7[], gMenuGraphicsUnitStripObjPaletteResource[], gMenuGraphicsSharedSubObjResource8LoadPrefix[], gMenuGraphicsSharedSubObjResource5LoadPrefix[];
 extern u8 gMenuGraphicsUpperSubDisplayTextTilemapBackup[], gMenuGraphicsLowerSubDisplayTextTilemapBackup[];
 extern s32 MenuGraphics_FinishResourceLoad(void *);
 extern void MenuGraphics_UploadSubBgPalette(void *);
@@ -70,14 +70,14 @@ s32 MenuGraphics_FinishAndUploadSharedResources(void)
         }
     }
     if (data_02130174.f14 != 0xc && data_02130174.f14 != 0xd) {
-        if (MenuGraphics_FinishSpriteLoad(data_02130d78) == 0) r = 0;
-        else MenuGraphics_UploadSubObjTextures(data_02130d78);
-        if (MenuGraphics_FinishSpriteLoad(data_02130da0) == 0) r = 0;
+        if (MenuGraphics_FinishSpriteLoad(gMenuGraphicsSharedSubObjResource8LoadPrefix) == 0) r = 0;
+        else MenuGraphics_UploadSubObjTextures(gMenuGraphicsSharedSubObjResource8LoadPrefix);
+        if (MenuGraphics_FinishSpriteLoad(gMenuGraphicsSharedSubObjResource5LoadPrefix) == 0) r = 0;
     } else {
-        if (MenuGraphics_FinishSpriteLoad(data_02130da0) == 0) r = 0;
-        else MenuGraphics_UploadSubObjTextures(data_02130da0);
+        if (MenuGraphics_FinishSpriteLoad(gMenuGraphicsSharedSubObjResource5LoadPrefix) == 0) r = 0;
+        else MenuGraphics_UploadSubObjTextures(gMenuGraphicsSharedSubObjResource5LoadPrefix);
         if (data_02130174.f14 == 0xc) {
-            if (MenuGraphics_FinishSpriteLoad(data_02130d78) == 0) r = 0;
+            if (MenuGraphics_FinishSpriteLoad(gMenuGraphicsSharedSubObjResource8LoadPrefix) == 0) r = 0;
         }
     }
     if (MenuGraphics_PollSubResourcePositionLoad() == 0) r = 0;
