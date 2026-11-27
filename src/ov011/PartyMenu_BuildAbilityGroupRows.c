@@ -49,7 +49,7 @@ typedef struct {
 } PartyMenuAbilityGroupWindowAccess;
 
 extern void *PartyMenu_GetSelectedEntry(PartyMenuAbilityGroupWindowAccess *);
-extern s32 func_ov011_021346bc(PartyMenuAbilityGroupWindowAccess *, s32);
+extern s32 PartyMenu_EnsureAndClearWindowStorage(PartyMenuAbilityGroupWindowAccess *, s32);
 extern void PartyMenu_ShowListMessagePanel(PartyMenuAbilityGroupWindowAccess *, s32);
 extern void PartyMenu_ShowAbilityListMessagePanel(PartyMenuAbilityGroupWindowAccess *);
 extern void PartyMenu_SortAbilityGroupRows(PartyMenuAbilityGroupRowAccess *, s32);
@@ -96,7 +96,7 @@ s32 PartyMenu_BuildAbilityGroupRows(PartyMenuAbilityGroupWindowAccess *self) {
         s16 rowCapacity = 0x20;
         s16 rowStride = 0xc;
         self->rowCapacity = rowCapacity;
-        func_ov011_021346bc(self, rowCapacity * rowStride);
+        PartyMenu_EnsureAndClearWindowStorage(self, rowCapacity * rowStride);
     }
     PartyMenu_ShowListMessagePanel(self, 1);
     PartyMenu_ShowAbilityListMessagePanel(self);

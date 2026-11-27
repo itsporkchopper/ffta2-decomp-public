@@ -1,0 +1,11 @@
+#include "types.h"
+typedef struct { u32 p0[2]; u32 f8; u32 pc[4]; void *f1c; } S;
+extern void Graphics_ConfigureMainScreenFade(u32 a, u32 b, u32 c);
+extern s32 func_0208a5a4(u32 a);
+s32 EventScript_OpConfigureMainScreenFadeAndWait(S *s, u8 *a) {
+    Graphics_ConfigureMainScreenFade(a[2], a[4], a[3]);
+    if (func_0208a5a4(1) != 0) return 0x10;
+    s->f1c = func_0208a5a4;
+    s->f8 = 1;
+    return 0x16;
+}

@@ -1,12 +1,12 @@
 #include "types.h"
-extern s32 func_0205d368(u8 *buf, u32 a, u32 b, u32 c);
+extern s32 Unit_GetFootprintTiles(u8 *buf, u32 a, u32 b, u32 c);
 #pragma opt_strength_reduction off
 s32 Unit_FootprintContainsTile(u32 unit, u32 originX, u8 originY, u8 tileX, u8 tileY)
 {
     u8 footprintTiles[20];
     u8 *footprintYBytes;
     u8 *footprintXBytes;
-    s32 tileCount = func_0205d368(footprintTiles, unit, originX, originY);
+    s32 tileCount = Unit_GetFootprintTiles(footprintTiles, unit, originX, originY);
     s32 i = 0;
     footprintYBytes = footprintTiles + 1;
     footprintXBytes = footprintTiles;

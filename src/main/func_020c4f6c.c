@@ -8,7 +8,7 @@ typedef struct { u8 pad[0x38]; u32 f38; u8 pad2[8]; } Res;
 extern s32 Unit_GetBattleSlotProperty(u32 a, u32 b);
 extern u8 *Battle_GetContext(void);
 extern u8 *UnitActor_FindByUnit(u8 *p, u32 a);
-extern s32 func_0205d368(u8 *buf, u32 a, u32 b, u32 c);
+extern s32 Unit_GetFootprintTiles(u8 *buf, u32 a, u32 b, u32 c);
 extern u32 Unit_GetNthWeapon(u32 a, u32 b);
 extern s32 func_02045f50(u8 *buf, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, s32 g, s32 h);
 extern s32 func_020c0300(u32 a, u32 b, u32 x, u32 y);
@@ -54,7 +54,7 @@ s32 func_020c4f6c(S *s, u32 a, u32 c, s32 flag)
     q = UnitActor_FindByUnit(Battle_GetContext() + 0x9db8, s->f0);
     x = Unit_GetBattleSlotProperty(c, 0x2e);
     y = Unit_GetBattleSlotProperty(c, 0x2f);
-    cnt = func_0205d368((u8 *)buf, c, x & 0xff, y & 0xff);
+    cnt = Unit_GetFootprintTiles((u8 *)buf, c, x & 0xff, y & 0xff);
     id = Unit_GetNthWeapon(s->f0, 0);
     bb = (u8 *)s + 0x10808;
     base1 = (u8 *)s + 0x10008;

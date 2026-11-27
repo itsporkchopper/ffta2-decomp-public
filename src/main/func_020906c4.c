@@ -4,7 +4,7 @@ typedef struct { S *s; u8 p4, f5, f6, p7; u16 f8, fa; u32 fc_0 : 1; } H;
 typedef struct { u8 p0[0xf0]; u32 ff0; } G;
 extern G *gMapControl;
 extern H *func_0208c3f0();
-extern void func_0208c50c();
+extern void Map_ApplyTextureAnimationFrame();
 BOOL func_020906c4(s32 a, s32 b, s32 c)
 {
     H *h = func_0208c3f0(a);
@@ -23,6 +23,6 @@ BOOL func_020906c4(s32 a, s32 b, s32 c)
     h->fc_0 = 0;
     h->fa = 0;
     h->f8 = h->s->f2;
-    func_0208c50c(h, h->f5, gMapControl->ff0);
+    Map_ApplyTextureAnimationFrame(h, h->f5, gMapControl->ff0);
     return 1;
 }

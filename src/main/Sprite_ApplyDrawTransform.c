@@ -4,7 +4,7 @@ extern const s16 data_02114774[];
 extern void G3_RotZ(s32 a, s32 b, s32 c);
 extern s32 G3X_GetClipMtx(void *p);
 extern void MTX_Copy44To43_(void *p, s32 q);
-extern void func_0203c118(void);
+extern void Graphics_GetProjectionMatrixStorage(void);
 extern void G3_LoadMtx44(void);
 void Sprite_ApplyDrawTransform(s32 transformOut, s32 screenX, s32 screenY, s32 drawZ, s32 scaleX, s32 scaleY, u32 flags, u16 rotation)
 {
@@ -35,7 +35,7 @@ void Sprite_ApplyDrawTransform(s32 transformOut, s32 screenX, s32 screenY, s32 d
     MTX_Copy44To43_(clipMatrix, transformOut);
     *(vu32 *)0x4000448 = 1;
     *(vu32 *)0x4000440 = 0;
-    func_0203c118();
+    Graphics_GetProjectionMatrixStorage();
     G3_LoadMtx44();
     *(vu32 *)0x4000440 = 2;
 }

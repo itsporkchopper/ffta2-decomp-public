@@ -35,7 +35,7 @@ typedef struct {
 typedef struct { s16 s[8]; u16 c[4]; s32 w[8]; } Q;
 
 extern R *Scene3D_GetEnvironmentLayer(u32);
-extern Cr *func_020d4bb0(u32);
+extern Cr *Scene3D_GetEnvironmentLayerColor(u32);
 extern void Map_GetViewPosition(s16 *, s16 *);
 extern void func_ov000_01ffd06c(s32, s32, s32, s32);
 extern u32 UiTexture_GetPaletteAddress(Pt *, s32);
@@ -115,7 +115,7 @@ void func_020d4be0(S *s)
     } else {
         flag = 0;
     }
-    r11 = func_020d4bb0(1);
+    r11 = Scene3D_GetEnvironmentLayerColor(1);
     ec = s->p7c;
     idx = 0;
     goto oc;

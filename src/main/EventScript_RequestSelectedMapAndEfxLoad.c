@@ -3,7 +3,7 @@
 typedef struct { u8 b0; u8 b1; u8 b2; u8 b3; } S;
 typedef struct { u8 a, b, c; } T;
 
-extern S *func_020894a8(void);
+extern S *EventScript_GetSceneLoadParameters(void);
 extern void func_020a0798(s32 a);
 extern s32 func_0208946c(void);
 extern void Map_RequestLoad(s32 a, T *t);
@@ -17,7 +17,7 @@ void EventScript_RequestSelectedMapAndEfxLoad(void)
     S *s;
     T t;
 
-    s = func_020894a8();
+    s = EventScript_GetSceneLoadParameters();
     func_020a0798(0);
     t.a = s->b0;
     t.b = s->b1;

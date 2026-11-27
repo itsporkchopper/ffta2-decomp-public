@@ -64,14 +64,14 @@ typedef struct {
 extern void *ResourceLoad_GetPayloadByIndex(void *h, s32 i);
 extern void *Heap_AllocById(s32 a, s32 b);
 extern s32 func_020e8e90(void *a, void *b);
-extern s32 func_020e8ea4(void *a, void *b);
+extern s32 Graphics_CalculateDisplayInstanceStorageSize(void *a, void *b);
 extern s32 Text_GetLineListBufferSize(s32 n);
 extern void *Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void Text_InitLineList(void *a, s32 n, s32 c);
-extern void func_020e9060(void *a, void *b, void *c, void *d, void *e);
+extern void Graphics_InitializeDisplayInstance(void *a, void *b, void *c, void *d, void *e);
 extern void func_020ea920(void *a, void *b);
-extern void *func_020e8d64(void *a, s32 b);
+extern void *Graphics_FindDisplayInstanceNode(void *a, s32 b);
 extern void EventScript_ReadSelectedMessageRecord(Buf *b);
 extern void Text_SetLineListEntry(void *a, void *b, u32 c, u32 d, s32 e, s32 f);
 extern void Text_SetLineListEntryFromMessage(void *a, void *b, s32 c, s32 d);
@@ -97,7 +97,7 @@ void func_020e2e28(O *o)
     r7 = func_020e8e90(r4, r5);
     r7 += r5->f6 << 4;
     o->fb0 = Heap_AllocById(9, r7);
-    r7 = func_020e8ea4(r4, r5);
+    r7 = Graphics_CalculateDisplayInstanceStorageSize(r4, r5);
     if (r7 & 3) {
         r7 += 4 - (r7 & 3);
     }
@@ -115,14 +115,14 @@ void func_020e2e28(O *o)
         o->fe0 = (u8 *)o->fdc + r7;
         Text_InitLineList(o->fe0, o->fb4, 3);
     }
-    func_020e9060(o->fdc, r4, r5, o->fac, o->fb0);
+    Graphics_InitializeDisplayInstance(o->fdc, r4, r5, o->fac, o->fb0);
     if (f) {
         func_020ea920(o->fdc, o->fe0);
         i = 0;
         goto cond;
     body:
         if (o->e[i].id != 0xffff) {
-            r8 = func_020e8d64(o->fdc, o->e[i].sub);
+            r8 = Graphics_FindDisplayInstanceNode(o->fdc, o->e[i].sub);
             if (r8 != 0) {
                 if (o->e[i].id == 0xfffe) {
                     EventScript_ReadSelectedMessageRecord(&buf);

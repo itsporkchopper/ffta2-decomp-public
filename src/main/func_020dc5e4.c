@@ -23,7 +23,7 @@ extern void UiObj_RequestDestroy(void *o);
 extern u32 Stub_ReturnZero(void *o, s32 v);
 extern s32 func_020bd420(u32 v);
 extern void *func_020cb2cc(u32 v);
-extern void func_020dc4f0(void *p, u32 i);
+extern void UiWindow_ApplySavedCounterAdjustment(void *p, u32 i);
 
 u32 func_020dc5e4(O *o, Msg *m)
 {
@@ -39,7 +39,7 @@ u32 func_020dc5e4(O *o, Msg *m)
             u8 i = 0;
             goto cond;
         body:
-            func_020dc4f0(p, i);
+            UiWindow_ApplySavedCounterAdjustment(p, i);
             i++;
         cond:
             if (i < 4) goto body;

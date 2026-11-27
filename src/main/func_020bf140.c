@@ -66,7 +66,7 @@ extern void UiWindow_AdvanceCurrentTextRequest(void);
 extern void UiTextPanel_HideById(s32 a);
 extern void func_020e086c(u32 a);
 extern void HelpWindow_RequestClose(void);
-extern void func_020e639c(void);
+extern void UiWindow_RequestDefaultNumericWindowClose(void);
 extern u32 Unit_GetProperty(u32 a, u32 b);
 
 s32 func_020bf140(S *s)
@@ -100,7 +100,7 @@ s32 func_020bf140(S *s)
         s->w.fA = 1;
         s->f5b8 = 0;
         s->f5b4 = (Obj_GetLastChoiceKeyMaskById(s->f84) & 0x100) ? 0x10000002 : 0x10000001;
-        func_020e639c();
+        UiWindow_RequestDefaultNumericWindowClose();
         UiTextPanel_HideById(0x10);
         UiTextPanel_HideById(0x20);
         func_020e086c(data_02131100);
@@ -131,7 +131,7 @@ s32 func_020bf140(S *s)
         case 8: r->a408 = 0x56; break;
         case 9: r->a408 = 0x58; break;
         }
-        func_020e639c();
+        UiWindow_RequestDefaultNumericWindowClose();
         break;
     }
     s->w.fA = 0;

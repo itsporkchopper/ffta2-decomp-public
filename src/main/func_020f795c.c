@@ -42,7 +42,7 @@ extern void MenuWidget_SetInteractionEnabled(u32, s32);
 extern u32 func_020f6d08(u32);
 extern u32 func_020f7090(u32, void *);
 extern u32 func_ov007_0213e65c(void *, u32);
-extern void func_020e639c(void);
+extern void UiWindow_RequestDefaultNumericWindowClose(void);
 extern u32 func_020f67f8(u32);
 extern u32 MenuWidget_IsReady(u32);
 extern u32 func_ov007_0213dca8(u32, void *);
@@ -54,17 +54,17 @@ extern u32 func_ov007_0213da58(u32);
 extern s32 func_020f77b4(void *);
 extern void MenuWidget_ReconfigureCompositeMenu(u32, u32, u32, void *);
 extern void Sound_PlayMenuEffect(s32);
-extern void func_020e63cc(s32);
+extern void UiWindow_AdjustDefaultAnimatedNumber(s32);
 extern void Inventory_AdjustQuantity(u32, s32);
 extern u32 func_020f76e4(void *);
-extern u32 func_020e6448(void);
+extern u32 UiWindow_IsDefaultNumberAnimationComplete(void);
 extern u32 UiWindow_IsRequestComplete(u32);
 extern void UiWindow_DestroyRequest(u32);
 extern void MI_CpuFill8(void *, s32, s32);
 extern u32 UiWindow_CreateMessageRequest(void *);
 extern void UiWindow_OpenRequest(void);
-extern s32 func_020e649c(void);
-extern u32 func_0208a5bc(void);
+extern s32 UiWindow_GetDefaultNumericWindowState(void);
+extern u32 Graphics_IsLastRequestedScreenFadeComplete(void);
 
 typedef struct { u16 h0, h2, h4, h6; T4 t8, tc, t10; W w; } L;
 
@@ -128,7 +128,7 @@ s32 func_020f795c(Sx *self)
                     break;
                 }
             }
-            func_020e639c();
+            UiWindow_RequestDefaultNumericWindowClose();
             return 7;
         case 2:
             data_02131b7c.q->b0 = 6;
@@ -161,7 +161,7 @@ s32 func_020f795c(Sx *self)
             data_02131b7c.q->f454 = (u8 *)data_02131b7c.q + 0x436;
         } else {
             data_02131b7c.q->f454 = 0;
-            if (data_02131b7c.q->b0 == 3) func_020e639c();
+            if (data_02131b7c.q->b0 == 3) UiWindow_RequestDefaultNumericWindowClose();
         }
         return 0xa;
     }
@@ -200,7 +200,7 @@ s32 func_020f795c(Sx *self)
                         if (func_ov007_0213e6b4(3) == 0) r4 = 1;
                     }
                 }
-                if (r4 != 0) func_020e639c();
+                if (r4 != 0) UiWindow_RequestDefaultNumericWindowClose();
                 return 0xd;
             } else {
                 s32 v;
@@ -255,7 +255,7 @@ s32 func_020f795c(Sx *self)
         switch (v2) {
         case 4:
             if (self->f84.b0 == 0) {
-                func_020e63cc(-self->fac);
+                UiWindow_AdjustDefaultAnimatedNumber(-self->fac);
                 self->f84.b0 = 1;
             }
             break;
@@ -297,7 +297,7 @@ s32 func_020f795c(Sx *self)
     }
     case 16:
         if (self->b7f == 4) {
-            if (func_020e6448() == 0) break;
+            if (UiWindow_IsDefaultNumberAnimationComplete() == 0) break;
         }
         if (self->b7f == 5) {
             if (UiWindow_IsRequestComplete(*(u32 *)((u8 *)self + 0xdc)) == 0) break;
@@ -365,7 +365,7 @@ s32 func_020f795c(Sx *self)
     case 21: {
         *(u32 *)((u8 *)self + 0xcc) = func_020f67f8(*(u32 *)((u8 *)self + 0xcc));
         if (*(u32 *)((u8 *)self + 0xcc) != 0) break;
-        if (func_020e649c() != 6) break;
+        if (UiWindow_GetDefaultNumericWindowState() != 6) break;
         if (func_020f6c08(*(u32 *)((u8 *)self + 0xc8), &l.h0) == 0) break;
         return 0x16;
     }
@@ -376,10 +376,10 @@ s32 func_020f795c(Sx *self)
     case 23:
     case 24:
         if (self->f84.b5 != 0) {
-            if (func_0208a5bc() == 0) break;
+            if (Graphics_IsLastRequestedScreenFadeComplete() == 0) break;
             self->f84.b5 = 0;
         }
-        if (func_020e649c() == 6) return 0x19;
+        if (UiWindow_GetDefaultNumericWindowState() == 6) return 0x19;
         break;
     }
     return 0;

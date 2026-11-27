@@ -28,7 +28,7 @@ typedef struct { u8 pad[0xc]; void (*cb)(s32); } C;
 extern void Msg_CopyRecord(u16 a, U *u);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern u32 Obj_CreateMessageWindow(T *t, U *u);
-extern void func_02054f48(u32 h, s32 v);
+extern void Obj_SetWindowFrameColorPreset(u32 h, s32 v);
 extern void Obj_RequestOpenById(u32 h);
 extern s32 Obj_GetStateById(u32 h);
 extern u32 Pad_GetPressed(void);
@@ -59,7 +59,7 @@ void Auction_ShowMessageAndWaitForInput(C *self, s32 id)
     t.a = 1;
     t.c = 1;
     h = Obj_CreateMessageWindow(&t, &u);
-    func_02054f48(h, 0);
+    Obj_SetWindowFrameColorPreset(h, 0);
     Obj_RequestOpenById(h);
     {
         s32 k = 1;

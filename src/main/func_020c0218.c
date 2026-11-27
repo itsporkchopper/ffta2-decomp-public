@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void func_0208a324(void);
+extern void EventScript_IsSaveTaskIdle(void);
 
 void func_020c0218(void)
 {
-    func_0208a324();
+    EventScript_IsSaveTaskIdle();
 }

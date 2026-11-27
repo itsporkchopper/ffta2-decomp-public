@@ -38,7 +38,7 @@ extern void func_020880bc(s32, s32);
 extern void Obj_RequestOpenById(u32 h);
 extern s32 Obj_GetStateById(u32 h);
 extern s32 Obj_GetChoiceIndexById(u32 h);
-extern void func_0208a55c(s32, s32, s32);
+extern void Graphics_RequestScreenFadeFromFlags(s32, s32, s32);
 extern void Obj_CloseAndDestroy(void *self, u32 *h, s32 v);
 
 static inline void set_en(void)
@@ -95,7 +95,7 @@ w2:
     }
     k = 0;
     if (referenceChoiceMatched != 0) {
-        func_0208a55c(1, 0, 0);
+        Graphics_RequestScreenFadeFromFlags(1, 0, 0);
         task->yieldCallback(1);
     } else {
         set_en();

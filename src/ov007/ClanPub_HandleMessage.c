@@ -61,7 +61,7 @@ extern void func_ov007_02133000(void);
 extern void ClanPub_UpdateEntries(ClanPubWindowAccess *a);
 extern void ClanPub_SetState(ClanPubWindowAccess *a, u32 b);
 extern u32 ClanPub_ProcessState(ClanPubWindowAccess *a);
-extern s32 func_020acea4(u32 a);
+extern s32 MenuGraphics_RequestUnitSelection(u32 a);
 extern void ResourceLoad_ReleaseEntryDataPair(void);
 
 u32 ClanPub_HandleMessage(ClanPubWindowAccess *window, ClanPubMessageAccess *message)
@@ -117,7 +117,7 @@ u32 ClanPub_HandleMessage(ClanPubWindowAccess *window, ClanPubMessageAccess *mes
     case 8: {
         u32 nextState;
         if (window->b3) {
-            if (func_020acea4(window->f2bc) != 0) {
+            if (MenuGraphics_RequestUnitSelection(window->f2bc) != 0) {
                 window->b3 = 0;
             }
         }

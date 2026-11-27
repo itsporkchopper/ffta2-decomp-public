@@ -80,7 +80,7 @@ typedef struct C {
 
 extern const volatile s16 data_02114774[];
 extern double fmod(double, double);
-extern K *func_020e8ce8(S4 *, u32);
+extern K *Graphics_GetDisplayResourceNode(S4 *, u32);
 extern P0 *func_020e8cb4(P0 *, u32);
 extern void MTX_Identity43_(M *);
 extern void MTX_Scale43_(M *, s32, s32, s32);
@@ -157,7 +157,7 @@ void func_020e91e8(Self *self, M *mat, N *node, s32 id, float t, s16 lv, void (*
     }
     if (k0->f0.f23) {
         mx = 0;
-        for (r4 = k0; ; r4 = func_020e8ce8(self->f4, r4->h34)) {
+        for (r4 = k0; ; r4 = Graphics_GetDisplayResourceNode(self->f4, r4->h34)) {
             if (r4 == 0) break;
             r5 = r4;
             for (;;) {
@@ -171,7 +171,7 @@ void func_020e91e8(Self *self, M *mat, N *node, s32 id, float t, s16 lv, void (*
                     if (!(mx >= r4->f28)) mx = r4->f28;
                     break;
                 }
-                r5 = func_020e8ce8(self->f4, r5->h38);
+                r5 = Graphics_GetDisplayResourceNode(self->f4, r5->h38);
             }
         }
         if (0.0f == mx) {
@@ -180,8 +180,8 @@ void func_020e91e8(Self *self, M *mat, N *node, s32 id, float t, s16 lv, void (*
             tt = (float)fmod((double)tt, (double)mx);
         }
     }
-    for (r4 = node->k, r6 = 0; r4 != 0; r4 = func_020e8ce8(self->f4, r4->h34)) {
-    for (r5 = r4; ; r5 = func_020e8ce8(self->f4, r5->h38)) {
+    for (r4 = node->k, r6 = 0; r4 != 0; r4 = Graphics_GetDisplayResourceNode(self->f4, r4->h34)) {
+    for (r5 = r4; ; r5 = Graphics_GetDisplayResourceNode(self->f4, r5->h38)) {
         if (r5 == 0) {
             r5 = r4;
             break;

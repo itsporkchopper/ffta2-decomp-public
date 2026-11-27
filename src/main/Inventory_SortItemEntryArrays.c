@@ -1,12 +1,12 @@
 #include "types.h"
 typedef struct { u16 id; u16 b; } E;
-extern E *func_020f1234(u32 a, s32 *n);
+extern E *Inventory_GetEntryArrayForItem(u32 a, s32 *n);
 extern void Array_SortRecordsWithWorkspace(void *tmp, void *base, u32 size, s32 n, void *cmp);
 extern s32 func_020f1d94();
 #pragma opt_strength_reduction off
 #pragma opt_loop_invariants off
 #define BLK(A) \
-    p = func_020f1234(A, &n); \
+    p = Inventory_GetEntryArrayForItem(A, &n); \
     i = 0; \
     goto XCAT(cond, __LINE__); \
     XCAT(body, __LINE__): \

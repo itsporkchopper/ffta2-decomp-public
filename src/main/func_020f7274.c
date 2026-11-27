@@ -50,8 +50,8 @@ extern void MenuWidget_CloseTree(void *);
 extern s32 func_020f71e4(O *);
 extern void *MenuWidget_CreateCompositeMenu(u32, u32, void *, u32);
 extern s32 MenuWidget_BuildEntryGroupDisplayData(u32, void *, s32);
-extern void func_020f65f8(void *);
-extern void func_020e639c(void);
+extern void Text_SetEntryDetailSubstitutions(void *);
+extern void UiWindow_RequestDefaultNumericWindowClose(void);
 extern void func_020f6cc0(void *, u32);
 extern void func_020f6824(void *, s32);
 extern void Sound_PlayMenuEffect(s32);
@@ -134,7 +134,7 @@ s32 func_020f7274(O *o, u32 st)
         o->b80 = MenuWidget_BuildEntryGroupDisplayData(data_02131b7c[0].p->h4, o->b88 + 0x20 - 0 , 0);
         if (data_02131b7c[0].p->b3 == 4) r4 = 0;
         if (r4 != 0 && o->b80 != 0) MenuWidget_BuildEntryGroupDisplayData(data_02131b7c[0].p->h4, (u8 *)o + 0xa8, 1);
-        func_020f65f8((u8 *)o + 0xa8);
+        Text_SetEntryDetailSubstitutions((u8 *)o + 0xa8);
         if (r4 != 0) {
             switch (o->b80) {
             case 0:
@@ -173,7 +173,7 @@ s32 func_020f7274(O *o, u32 st)
         break;
     case 21:
         func_020f677c(o->fcc);
-        func_020e639c();
+        UiWindow_RequestDefaultNumericWindowClose();
         func_020f6cc0(o->fc8, (u32)abs_0000aff1);
         func_020f6824(o->fc8, 1);
         break;

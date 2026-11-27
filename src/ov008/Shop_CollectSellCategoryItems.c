@@ -8,7 +8,7 @@ typedef struct {
 
 extern u32 func_020f1a04(void);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern E *func_020f1a50(u32 i);
+extern E *Inventory_GetOwnedEntryByOrdinal(u32 i);
 extern u32 Shop_IsItemInSellCategory(u32 v, s32 sel);
 
 u32 Shop_CollectSellCategoryItems(u16 *out, s32 sel)
@@ -24,7 +24,7 @@ u32 Shop_CollectSellCategoryItems(u16 *out, s32 sel)
     i = n;
     goto cond;
 body:
-    e = func_020f1a50(i);
+    e = Inventory_GetOwnedEntryByOrdinal(i);
     if (e->n > 0 && Shop_IsItemInSellCategory(e->id, sel) != 0) {
         out[n] = e->id;
         n++;

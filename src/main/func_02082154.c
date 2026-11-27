@@ -12,7 +12,7 @@ extern s32 func_0206f124(void);
 extern void func_02022e8c(s32);
 extern void func_0206d6d8(void);
 extern void Battle_SetUnitWindowSelection(s32, s32, s32, s32);
-extern s32 func_020e02d4(s32);
+extern s32 UiWindow_GetSharedMessageWindowState(s32);
 extern s32 func_020e0934(void);
 extern s32 FileEntry_AreAllDone(void);
 extern s32 func_020e032c(void);
@@ -49,8 +49,8 @@ w1:
     i = 0;
     goto c2;
 b2:
-    if (func_020e02d4(i) == 6) goto n2;
-    if (func_020e02d4(i) != 0) {
+    if (UiWindow_GetSharedMessageWindowState(i) == 6) goto n2;
+    if (UiWindow_GetSharedMessageWindowState(i) != 0) {
         ok = 0;
         goto e2;
     }

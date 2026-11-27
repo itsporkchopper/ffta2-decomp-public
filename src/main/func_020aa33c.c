@@ -62,7 +62,7 @@ s32 data_0211d2b8 = -1;     /* +0x0c */
 s16 data_0211d2bc = -16;    /* +0x10 */
 s16 data_0211d2be[15] = { 17, 47, 77, 128, 179, 209, 239, 269, 299, 299, 299, 299, 299, 299, 299 };
 static s32 d30 = 1;         /* +0x30 (MenuGraphics_PrepareSubDisplayForMenu only) */
-static s32 d34 = 1;         /* +0x34 (func_020a9fd4 only) */
+static s32 d34 = 1;         /* +0x34 (MenuGraphics_PollSharedResourceFadeIn only) */
 
 extern s32 func_02057344(s32 a);
 extern s32 func_02057330(s32 a);
@@ -83,12 +83,12 @@ extern void MsgGroup_Unload(s32 a);
 extern void GX_SetBankForLCDC(s32 a);
 extern void GX_SetBankForSubBG(s32 a);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern void func_020a934c(void);
+extern void MenuGraphics_BeginSharedSubResourceLoads(void);
 extern s32 func_020aa05c(void);
 extern void MenuGraphics_UploadStagedSubBgTilemap(void);
 extern void func_020aa18c(void);
 extern void MenuGraphics_UploadSubObjPaletteWithConditionalRelease(void);
-extern void *func_020a5b6c(void *a);
+extern void *MenuGraphics_FindUnitTransferSlot(void *a);
 extern void MenuGraphics_QueueUnitResourceTransfers(void *);
 extern s32 MenuGraphics_AreUnitResourceTransfersInactive(void *);
 extern void *Mem_AllocSigned(s32 a, s32 b);
@@ -199,7 +199,7 @@ void func_020aa33c(void)
                 GX_SetBankForLCDC(4);
                 MI_CpuFill8((void *)0x6840000, 0, 0x20000);
                 GX_SetBankForSubBG(4);
-                func_020a934c();
+                MenuGraphics_BeginSharedSubResourceLoads();
                 return;
             }
         }
@@ -214,7 +214,7 @@ void func_020aa33c(void)
             i = 0;
             goto c1;
         b1:
-            if ((entry = func_020a5b6c((void *)data_02130510.e[i].f0)) != 0) MenuGraphics_QueueUnitResourceTransfers(entry);
+            if ((entry = MenuGraphics_FindUnitTransferSlot((void *)data_02130510.e[i].f0)) != 0) MenuGraphics_QueueUnitResourceTransfers(entry);
             i++;
         c1:
             if (i < 9) goto b1;
@@ -245,7 +245,7 @@ void func_020aa33c(void)
         i = 0;
         goto c2;
     b2:
-        if ((entry = func_020a5b6c((void *)data_02130510.e[i].f0)) != 0) {
+        if ((entry = MenuGraphics_FindUnitTransferSlot((void *)data_02130510.e[i].f0)) != 0) {
             if (MenuGraphics_AreUnitResourceTransfersInactive(entry) == 0) goto d2;
         }
         i++;

@@ -15,8 +15,8 @@ extern void SaveMenu_Initialize(TaskContextAccess *c);
 extern void SaveMenu_LoadSlotSummaries(TaskContextAccess *c, s32 *out);
 extern void SndPlayer_FadeVolume(s32 a, s32 b, s32 c);
 extern void SndPlayer_Start(s32 a, s32 b);
-extern void func_0208a55c(s32 a, s32 b, s32 c);
-extern s32 func_0208a5bc(void);
+extern void Graphics_RequestScreenFadeFromFlags(s32 a, s32 b, s32 c);
+extern s32 Graphics_IsLastRequestedScreenFadeComplete(void);
 extern s32 SaveMenu_GetMode(void);
 extern u32 SaveMenu_LoadSlot(TaskContextAccess *c);
 extern u32 SaveMenu_WriteSlot(TaskContextAccess *c);
@@ -36,9 +36,9 @@ s8 SaveMenu_Main(TaskContextAccess *taskContext)
     SaveMenu_LoadSlotSummaries(taskContext, &summaryResult);
     SndPlayer_FadeVolume(gSaveMenu->audioHandle, 1, 0x64);
     SndPlayer_Start(gSaveMenu->audioHandle, 0);
-    func_0208a55c(0x20, 0x1e, 0);
+    Graphics_RequestScreenFadeFromFlags(0x20, 0x1e, 0);
     for (;;) {
-        if (func_0208a5bc() != 0) break;
+        if (Graphics_IsLastRequestedScreenFadeComplete() != 0) break;
         taskContext->cb(1);
     }
     switch (summaryResult) {

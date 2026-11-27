@@ -24,8 +24,8 @@ extern int func_020e8b6c(void);
 extern int Task_Create(int, void *, int, int);
 extern void func_ov004_02133fb8(int);
 extern void Auction_QueueMainTilemaps(void);
-extern void func_0208a55c(int, int, int);
-extern int func_0208a5bc(void);
+extern void Graphics_RequestScreenFadeFromFlags(int, int, int);
+extern int Graphics_IsLastRequestedScreenFadeComplete(void);
 extern void Auction_ResetBidderCountTransferState(int);
 extern void Auction_RunBidderStepSequence(O *, int);
 extern void Auction_BuildBidderOrderWithRandomTies(void);
@@ -64,14 +64,14 @@ void func_ov004_02138cfc(O *o, u32 id, int val)
     func_ov004_02133fb8(1);
     Auction_QueueMainTilemaps();
     o->fn(4);
-    func_0208a55c(0, 0x10, 0);
+    Graphics_RequestScreenFadeFromFlags(0, 0x10, 0);
     Obj_RequestOpenById(h);
     for (;;) {
         if (Obj_GetStateById(h) == 2) break;
         o->fn(1);
     }
     for (;;) {
-        if (func_0208a5bc() != 0) break;
+        if (Graphics_IsLastRequestedScreenFadeComplete() != 0) break;
         o->fn(1);
     }
     Auction_ResetBidderCountTransferState(0);

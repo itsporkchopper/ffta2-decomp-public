@@ -14,7 +14,7 @@ extern void func_020479fc(u32 a, u32 b);
 extern void MI_CpuFill8(void *a, u32 b, u32 c);
 extern u32 func_020c37a8(u32 a);
 extern void BattleMenu_CreateChoiceHost(void *a);
-extern void func_0206fd30(void *a, void *b, u32 c);
+extern void Battle_RunUnitCommandSelection(void *a, void *b, u32 c);
 extern void func_02082ac4(u8 *a);
 extern void *Mem_AllocHeap5(u32 a);
 extern s32 Unit_BuildUsableAbilityRows(u32 a, void *b, u32 c);
@@ -67,7 +67,7 @@ cond:
         MI_CpuFill8(&buf, 0, 0x10);
         if (func_020c37a8(c) == 0) {
             BattleMenu_CreateChoiceHost(&s);
-            func_0206fd30(&s, &buf, *(u32 *)(b + 0xc000 + 0x90c));
+            Battle_RunUnitCommandSelection(&s, &buf, *(u32 *)(b + 0xc000 + 0x90c));
             if (!nz(buf.a)) {
                 MapCursor_SetModeForAbility(c, (u16)*d, tk);
                 Battle_SetUnitSelectionEnabled(1);

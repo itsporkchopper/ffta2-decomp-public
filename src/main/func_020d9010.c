@@ -3,7 +3,7 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern const char data_0211dd40[];
 typedef struct { u8 pad[8]; void *f8; } W;
 typedef struct { u8 pad[0x208]; u32 f208; u8 pad2[0xc4]; W *f2d0; } S;
-extern void *func_0207b9f0(void *, s32);
+extern void *Battle_GetActionUnitEntryByIndex(void *, s32);
 extern u32 func_0207ba74(void *);
 s32 func_020d9010(S *s)
 {
@@ -11,7 +11,7 @@ s32 func_020d9010(S *s)
     void *p;
     W *w = s->f2d0;
     ScriptVm_ReadArguments(s, data_0211dd40, &a);
-    p = func_0207b9f0(w->f8, a);
+    p = Battle_GetActionUnitEntryByIndex(w->f8, a);
     if (p == 0) s->f208 = 0; else s->f208 = func_0207ba74(p);
     return 2;
 }

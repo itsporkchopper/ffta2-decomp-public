@@ -10,7 +10,7 @@ extern struct { u8 pad[0x76f]; u8 f76f; } data_02130510;
 extern struct { u8 pad[0x10]; u32 f10; } data_02130174;
 extern B *func_020bca7c(void);
 extern void EventAudio_StartTemporarySoundEffectPlayerTask(void);
-extern s32 func_020ec984(void);
+extern s32 EventAudio_IsTemporarySoundEffectPlayerLoaded(void);
 extern u32 G2S_GetBG0CharPtr(void);
 extern u32 G2S_GetBG3CharPtr(void);
 extern u32 G2S_GetBG0ScrPtr(void);
@@ -26,7 +26,7 @@ extern s32 MenuGraphics_StepUnitPreviewScroll(void);
 extern u32 EventAudio_GetLoadedSoundEffectPlayer(void);
 extern void SndPlayer_Start(u32, s32);
 extern void EventAudio_UnloadTemporarySoundEffectArchive(void);
-extern s32 func_020ec9dc(void);
+extern s32 EventAudio_IsTemporarySoundEffectPlayerTaskIdle(void);
 #pragma opt_strength_reduction off
 void func_020aea28(Cb *cb) {
     u32 t;
@@ -41,7 +41,7 @@ void func_020aea28(Cb *cb) {
 b1:
     cb->f(1);
 c1:
-    if (func_020ec984() == 0) goto b1;
+    if (EventAudio_IsTemporarySoundEffectPlayerLoaded() == 0) goto b1;
     }
     ((volatile P2 *)0x400100e)->p = 3;
     t = G2S_GetBG0CharPtr();
@@ -101,7 +101,7 @@ c3:
 b4:
     cb->f(1);
 c4:
-    if (func_020ec9dc() == 0) goto b4;
+    if (EventAudio_IsTemporarySoundEffectPlayerTaskIdle() == 0) goto b4;
     }
     data_02130174.f10 = 1;
 }

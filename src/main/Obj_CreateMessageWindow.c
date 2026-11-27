@@ -5,7 +5,7 @@ typedef struct { u8 pad[0x1c]; s32 f1c; Bits f20; } Par;
 typedef struct { Obj *o; u8 *q; s32 f8; Bits fl; } Loc;
 
 extern Obj *Obj_CreateFramedWindow(Par *p, s32 a, s32 b);
-extern void func_020502c0(Loc *l);
+extern void Obj_SetFramedWindowText(Loc *l);
 
 s32 Obj_CreateMessageWindow(Par *p, u8 *q)
 {
@@ -21,7 +21,7 @@ s32 Obj_CreateMessageWindow(Par *p, u8 *q)
         l.fl.b0 = p->f20.b3;
         l.fl.b1 = p->f20.b4;
         l.fl.b2 = p->f20.b10;
-        func_020502c0(&l);
+        Obj_SetFramedWindowText(&l);
     }
     o->fl350.b3 = p->f20.b8;
     o->fl350.b4 = p->f20.b10;

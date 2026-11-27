@@ -43,7 +43,7 @@ typedef struct {
 extern u8 *PartyMenu_GetSelectedEntry(PartyMenuAbilityWindowAccess *);
 extern s32 func_0208ac10(void);
 extern PartyMenuAbilityElementAccess *UiElement_FindById(void *, s32);
-extern void func_ov011_021346bc(PartyMenuAbilityWindowAccess *, s32);
+extern void PartyMenu_EnsureAndClearWindowStorage(PartyMenuAbilityWindowAccess *, s32);
 extern void PartyMenu_BuildAbilityGroupChoices(PartyMenuAbilityWindowAccess *);
 extern u8 PartyMenu_GetAbilityGroupSelector(PartyMenuAbilityWindowAccess *);
 extern u32 PartyMenu_BuildAbilityRows(PartyMenuAbilityWindowAccess *, u8, u16 *, u32 *);
@@ -99,7 +99,7 @@ s32 PartyMenu_PrepareAbilityListWindow(PartyMenuAbilityWindowAccess *self) {
     fl &= ~0x400;
     fl |= 0x200000;
     *(u32 *)((u8 *)self + 0x21c) = fl;
-    func_ov011_021346bc(self, 0x384);
+    PartyMenu_EnsureAndClearWindowStorage(self, 0x384);
     PartyMenu_BuildAbilityGroupChoices(self);
     self->selectionIndex = 0;
     n = PartyMenu_BuildAbilityRows(self, PartyMenu_GetAbilityGroupSelector(self), &headingMessageId, &self->selectionIndex);

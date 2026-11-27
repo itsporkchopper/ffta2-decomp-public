@@ -11,11 +11,11 @@ extern H *UnitActor_FindByUnit(u8 *a, s32 b);
 extern void func_02090140(u8 *a, u8 *b);
 extern void *func_02092664(u8 a, u8 b);
 extern void func_020926cc(void *p, s32 x);
-extern void func_0209277c(void *p);
-extern s32 func_020927b4(void *p);
+extern void Battle_EnqueueTileSearchRequest(void *p);
+extern s32 Battle_IsTileSearchRequestQueued(void *p);
 extern s32 Unit_GetBattleSlotProperty(s32 a, s32 b);
 extern s32 func_02066f5c(s32 a);
-extern void func_02093240(void *p, s32 a, s32 b);
+extern void Battle_HighlightTileSearchResults(void *p, s32 a, s32 b);
 extern void func_020607ec(u8 *p, s32 a);
 extern s32 Pad_GetHeld(void);
 extern void func_0205e128(u8 *p, s32 a);
@@ -47,18 +47,18 @@ s32 func_02069778(void *self)
                 func_02090140(&x, &y);
                 c = func_02092664(x, y);
                 func_020926cc(c, a);
-                func_0209277c(c);
+                Battle_EnqueueTileSearchRequest(c);
             }
             t = 1;
             p = 0;
         w:
-            if (func_020927b4(p) != 0) {
+            if (Battle_IsTileSearchRequestQueued(p) != 0) {
                 ((V *)*(u32 *)(Battle_GetContext() + 0xc000 + 0x90c))->f0c(t);
                 goto w;
             }
             if (c != 0) p = c; else p = h->f0c0;
             t = Unit_GetBattleSlotProperty(a, 0x34);
-            func_02093240(p, (u8)func_02066f5c(a), (u16)t);
+            Battle_HighlightTileSearchResults(p, (u8)func_02066f5c(a), (u16)t);
         }
     }
     func_020607ec(Battle_GetContext() + 0x1b8 + 0x9c00, 4);

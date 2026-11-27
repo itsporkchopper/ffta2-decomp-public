@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u32 pad : 19; u32 f : 1; } W;
 extern u8 *func_020bca7c(void);
-extern W *func_020bce48(s32 i);
+extern W *Map_GetSavedAnimationStateByIndex(s32 i);
 extern void MI_CpuFill8(void *, u32, u32);
 void func_020bcf10(void) {
     s32 i;
@@ -9,7 +9,7 @@ void func_020bcf10(void) {
     i = 0;
     goto cond;
 body:
-    func_020bce48(i)->f = 1;
+    Map_GetSavedAnimationStateByIndex(i)->f = 1;
     i++;
 cond:
     if (i < 0x40) goto body;

@@ -41,12 +41,12 @@ typedef struct {
 extern s32 func_ov011_02135680(Self *);
 extern void PartyMenu_BeginLinkedWindowHide(Self *);
 extern void HelpWindow_RequestClose(void);
-extern void func_020e02b8(s32);
+extern void UiWindow_HideSharedMessageWindow(s32);
 extern void *Unit_GetProperty(u32 *, s32);
 extern void Text_SetPrimaryArgument(void *);
 extern void *PartyMenu_GetSelectedEntry(Self *);
 extern u32 ItemMenu_CountEquipmentCandidates(void *, s32);
-extern void func_020e639c(void);
+extern void UiWindow_RequestDefaultNumericWindowClose(void);
 extern void func_0210aa58(void);
 
 s32 func_ov011_02135740(Self *self, u32 *msg) {
@@ -73,7 +73,7 @@ s32 func_ov011_02135740(Self *self, u32 *msg) {
         self->fl &= ~0x200;
         HelpWindow_RequestClose();
         PartyMenu_BeginLinkedWindowHide(self);
-        func_020e02b8(0);
+        UiWindow_HideSharedMessageWindow(0);
         return 0;
     case 2:
         if (e->h8c == 0) {
@@ -84,7 +84,7 @@ s32 func_ov011_02135740(Self *self, u32 *msg) {
         self->q->h600 = 0xd;
         self->fl &= ~0x400;
         PartyMenu_BeginLinkedWindowHide(self);
-        func_020e02b8(0);
+        UiWindow_HideSharedMessageWindow(0);
         return 0;
     case 0x14:
         if (self->o != 0) {
@@ -112,10 +112,10 @@ s32 func_ov011_02135740(Self *self, u32 *msg) {
         self->q->h600 = 0x15;
         self->fl &= ~0x200;
         HelpWindow_RequestClose();
-        func_020e639c();
+        UiWindow_RequestDefaultNumericWindowClose();
         func_0210aa58();
         PartyMenu_BeginLinkedWindowHide(self);
-        func_020e02b8(0);
+        UiWindow_HideSharedMessageWindow(0);
         return 0;
     }
     return 1;

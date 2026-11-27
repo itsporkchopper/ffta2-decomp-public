@@ -13,7 +13,7 @@ extern E14 data_02132164[];
 extern s32 data_02132110[];
 extern void MI_CpuFill8(void *, s32, s32);
 extern void func_020eae64(void);
-extern void func_020ebc14(void);
+extern void MenuGraphics_ClearSceneTaskTextObjects(void);
 extern void func_021042f0(void);
 extern void func_0210486c(void);
 extern void ItemInfo_RunUnitViewTask(void);
@@ -26,7 +26,7 @@ void MenuGraphics_InitializeSceneTaskTables(void)
     MI_CpuFill8(data_02132164, 0, 0xa0);
     data_02132164[3].f0 = 3;
     data_02132164[3].f4 = func_020eae64;
-    data_02132164[3].f8 = func_020ebc14;
+    data_02132164[3].f8 = MenuGraphics_ClearSceneTaskTextObjects;
     data_02132164[3].fc = 0x1000;
     data_02132164[3].f10 = 0xaf;
     data_02132164[1].f0 = 3;

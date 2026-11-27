@@ -6,8 +6,8 @@ extern u8 data_021298ac;
 extern s32 MenuGraphics_GetSelectedUnit(void);
 extern s32 Unit_GetProperty(s32 a, s32 b);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern void func_020e02b8(s32 a);
-extern void func_02047850(void);
+extern void UiWindow_HideSharedMessageWindow(s32 a);
+extern void Battle_ApplyPendingUnitWindowSelections(void);
 
 static inline BOOL chk(s32 d)
 {
@@ -28,14 +28,14 @@ void Battle_SetUnitWindowSelection(s32 d, s32 b, s32 idx, u16 *src)
     if (d == 0 || chk(d)) {
         data_021298ac = 0;
         MI_CpuFill8(e, 0, 0x10);
-        func_020e02b8(idx);
+        UiWindow_HideSharedMessageWindow(idx);
         return;
     }
     t = Unit_GetProperty(d, 2);
     if (t == e->b8) {
         h = src == 0 ? 0 : *src;
         if (e->h == h) {
-            func_02047850();
+            Battle_ApplyPendingUnitWindowSelections();
             return;
         }
     }
@@ -46,5 +46,5 @@ void Battle_SetUnitWindowSelection(s32 d, s32 b, s32 idx, u16 *src)
     } else {
         MI_CpuFill8(e, 0, 8);
     }
-    func_02047850();
+    Battle_ApplyPendingUnitWindowSelections();
 }

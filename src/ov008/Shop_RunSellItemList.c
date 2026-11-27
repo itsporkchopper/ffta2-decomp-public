@@ -48,7 +48,7 @@ extern u32 Shop_CollectSellCategoryItems(void *, u8);
 extern void Shop_SetSellCategory(void *, u32);
 extern void Shop_MarkSellConfirmationItems(void);
 extern void Shop_SelectSellCategory(u32, s32);
-extern u32 func_020e649c(void);
+extern u32 UiWindow_GetDefaultNumericWindowState(void);
 extern u32 Pad_GetPressed(void);
 extern u32 Pad_GetRepeat(void);
 extern u32 Touch_GetFlags(void);
@@ -73,11 +73,11 @@ extern u32 ItemMenu_PollQuantitySelectorClosed(void);
 extern u32 UiTextPanel_GetTouchStateById(u32);
 extern u32 ItemMenu_GetQuantityTouchRegion(void);
 extern void ItemMenu_RequestQuantitySelectorClose(void);
-extern void func_020e63cc(s32);
-extern u32 func_020e6448(void);
+extern void UiWindow_AdjustDefaultAnimatedNumber(s32);
+extern u32 UiWindow_IsDefaultNumberAnimationComplete(void);
 extern void Inventory_AdjustQuantity(u32, s32);
 extern void ItemMenu_SetQuantity(u32);
-extern void func_020e639c(void);
+extern void UiWindow_RequestDefaultNumericWindowClose(void);
 extern u32 UiObj_TestRegistryAbsence(void *);
 extern void Shop_HandleSellCategoryPanelMessage(void);
 extern void Shop_HandleSellItemListMessage(void);
@@ -147,7 +147,7 @@ lc0:
 lb1:
     o->cb(k);
 lc1:
-    if (func_020e649c() != 4) goto lb1;
+    if (UiWindow_GetDefaultNumericWindowState() != 4) goto lb1;
     for (;;) {
         m = Pad_GetPressed();
         n = Pad_GetRepeat();
@@ -264,13 +264,13 @@ lc1:
                 ItemMenu_RequestQuantitySelectorClose();
                 d = -gShop.p->f19f;
                 Sound_PlayMenuEffect(1);
-                func_020e63cc(cnt * -d);
+                UiWindow_AdjustDefaultAnimatedNumber(cnt * -d);
                 m = 1;
                 goto lc3;
             lb3:
                 o->cb(m);
             lc3:
-                if (func_020e6448() == 0) goto lb3;
+                if (UiWindow_IsDefaultNumberAnimationComplete() == 0) goto lb3;
                 Inventory_AdjustQuantity(v, (s8)d);
                 Shop_SetSellCategory(b, gShop.p->f19e);
             } else if (m & 2) {
@@ -339,13 +339,13 @@ lc1:
         o->cb(1);
     }
 done:
-    func_020e639c();
+    UiWindow_RequestDefaultNumericWindowClose();
     k = 1;
     goto lc4;
 lb4:
     o->cb(k);
 lc4:
-    if (func_020e649c() != 6) goto lb4;
+    if (UiWindow_GetDefaultNumericWindowState() != 6) goto lb4;
     k = 1;
 lw5:
     if (UiObj_TestRegistryAbsence(a) == 0 || UiObj_TestRegistryAbsence(b) == 0 || UiObj_TestRegistryAbsence(c) == 0) {

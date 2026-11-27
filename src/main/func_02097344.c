@@ -6,7 +6,7 @@ extern void func_020bcc50(s32, s32);
 extern void func_020bcc68(s32, s32);
 extern void func_020bcc80(s32, s32, s32);
 extern void func_020bccb0(s32, s32);
-extern void func_020bccc8(s32, s32, s32);
+extern void SaveData_SetTileFlagCode(s32, s32, s32);
 extern void func_020bcd00(s32, s32);
 extern void func_020972e0(void);
 
@@ -48,7 +48,7 @@ void func_02097344(s32 a, s32 b, s32 c, u32 x0, u32 y0, u32 x1, u32 y1)
         break;
     case 2:
         if (b != 0) {
-            f3 = func_020bccc8;
+            f3 = SaveData_SetTileFlagCode;
         } else {
             f2 = func_020bcd00;
         }

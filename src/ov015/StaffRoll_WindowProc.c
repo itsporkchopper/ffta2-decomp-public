@@ -24,7 +24,7 @@ extern u8 gStaffRollTextureNameFormat[];
 
 extern void UiObj_SetRect(StaffRollWindowAccess *self, s32 a, s32 b, s32 c, s32 d);
 extern void SndPlayer_Start(u32 a, s32 b);
-extern void func_0208a55c(s32 a, s32 b, s32 c);
+extern void Graphics_RequestScreenFadeFromFlags(s32 a, s32 b, s32 c);
 extern void UiObj_ShowTree(StaffRollWindowAccess *self);
 extern void OS_SPrintf(void *buf, void *fmt, s32 n);
 extern void UiTexture_Release(u32 a);
@@ -45,7 +45,7 @@ s32 StaffRoll_WindowProc(StaffRollWindowAccess *self, StaffRollMessageAccess *ms
         self->pageTexture = msg->initialTexture;
         UiObj_SetRect(self, 0, 0, 0x100, 0xc0);
         SndPlayer_Start(gStaffRoll.soundPlayer, 0);
-        func_0208a55c(0x20, 0x3c, 0);
+        Graphics_RequestScreenFadeFromFlags(0x20, 0x3c, 0);
         self->drawRampValue = 0;
         self->phase = 0;
         self->sequenceIndex = 0;
@@ -108,7 +108,7 @@ s32 StaffRoll_WindowProc(StaffRollWindowAccess *self, StaffRollMessageAccess *ms
             UiTexture_Release(self->pageTexture);
             self->phaseCountdown = 0x3c;
             SndPlayer_FadeVolume(gStaffRoll.soundPlayer, 0x3c, 0);
-            func_0208a55c(0x21, 0x3c, 0);
+            Graphics_RequestScreenFadeFromFlags(0x21, 0x3c, 0);
             self->phase = 7;
             break;
         case 7:

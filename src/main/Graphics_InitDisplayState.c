@@ -4,7 +4,7 @@ extern void Graphics_ConfigureDisplayLayout(u32 a);
 extern void G3X_Init(void);
 extern void G3X_SetFog(u32 a, u32 b, u32 c, u32 d);
 extern void G3X_SetClearColor(u32 a, u32 b, u32 c, u32 d, u32 e);
-extern u32 func_0203c118(void);
+extern u32 Graphics_GetProjectionMatrixStorage(void);
 extern void G3i_PerspectiveW_(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32 h);
 
 void Graphics_InitDisplayState(void)
@@ -20,6 +20,6 @@ void Graphics_InitDisplayState(void)
     *(vu32 *)0x04000540 = 2;
     G3X_SetClearColor(0, 0x1f, 0x7fff, 0x3f, 0);
     *(vu32 *)0x04000580 = 0xbfff0000;
-    G3i_PerspectiveW_(0x800, 0xddb, 0x1555, 0x1000, 0x190000, 0x1000, 1, func_0203c118());
+    G3i_PerspectiveW_(0x800, 0xddb, 0x1555, 0x1000, 0x190000, 0x1000, 1, Graphics_GetProjectionMatrixStorage());
     *(vu32 *)0x0400044c = 0;
 }

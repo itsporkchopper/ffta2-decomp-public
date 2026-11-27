@@ -10,7 +10,7 @@ extern char abs_00000103[];
 extern u32 Unit_GetProperty(void *o, u32 b);
 extern s32 Unit_TestFlagSafe(void *o, u32 b);
 extern s32 Unit_GetDataProperty(void *o, u32 b);
-extern u32 func_020a5bb4(void *o);
+extern u32 MenuGraphics_FindUnitResourceBufferIndex(void *o);
 extern void FileEntry_Close(void *p);
 extern void *FileEntry_OpenPacked(void *a, void *b, s32 c, s32 d);
 extern u32 FileEntry_GetSize(void);
@@ -47,9 +47,9 @@ s32 func_020a5524(void *o, void **hp, s32 *szp, s32 a3)
         }
     }
     if (Unit_TestFlagSafe(o, 3) != 0) {
-        data_0213050c->b[func_020a5bb4(o)].f2f2 = 1;
+        data_0213050c->b[MenuGraphics_FindUnitResourceBufferIndex(o)].f2f2 = 1;
     } else {
-        data_0213050c->b[func_020a5bb4(o)].f2f2 = 0;
+        data_0213050c->b[MenuGraphics_FindUnitResourceBufferIndex(o)].f2f2 = 0;
     }
     if (*hp != 0) {
         FileEntry_Close(*hp);

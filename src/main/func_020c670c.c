@@ -34,7 +34,7 @@ extern Ent *List_Prepend(Ent *h, Ent *e);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 Battle_GetContext(void);
 extern u32 func_02070acc(void *buf, T *t);
-extern u32 func_02070784(void *buf, u32 n, u32 f);
+extern u32 BattleResult_CalculateOutcomeFlags(void *buf, u32 n, u32 f);
 extern s32 func_020c66d8(void *buf, u32 n);
 extern s32 func_02067138(u32 o);
 extern u16 func_02070630(void *buf, u32 n);
@@ -165,12 +165,12 @@ bnd:
         en->f18 = 0;
         goto inc;
     }
-    en->f1c = func_02070784(buf, r7, 1);
+    en->f1c = BattleResult_CalculateOutcomeFlags(buf, r7, 1);
     sv = func_020c66d8(buf, r7);
     if (fx == 0) {
         en->f18 = en->f1c;
     } else {
-        en->f18 = func_02070784(buf, r7, (func_02067138(o) != 0 && r9 != 0) ? 0 : 1);
+        en->f18 = BattleResult_CalculateOutcomeFlags(buf, r7, (func_02067138(o) != 0 && r9 != 0) ? 0 : 1);
     }
     en->f26 = func_02070630(buf, r7);
     if (en->f26 == 0) {

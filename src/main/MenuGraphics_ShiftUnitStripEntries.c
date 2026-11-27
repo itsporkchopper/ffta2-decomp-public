@@ -4,10 +4,10 @@ typedef struct { Ent e[9]; s32 f1b0; s32 f1b4; s32 f1b8; s32 f1bc; s32 f1c0; s32
 extern struct { u8 pad[0xc]; s32 fc; u8 pad2[4]; s32 f14; } data_02130174;
 extern G5 data_02130510;
 extern s16 data_0211d2bc[];
-extern void func_020ada80(void);
+extern void MenuGraphics_ResetUnitAnimationAndRefreshStripTransfers(void);
 extern s32 Array_ContainsPointer(s32, void *, s32);
-extern void func_020a5e60(s32);
-extern void func_020a5dec(void *);
+extern void MenuGraphics_ReleaseUnitTransferSlot(s32);
+extern void MenuGraphics_EnsureUnitStripTransfers(void *);
 extern s32 Unit_GetProperty(s32, s32);
 extern s32 FX_DivS32(s32, s32);
 extern void MenuGraphics_RebuildUnitStatusIconSelection(void *, s32);
@@ -47,13 +47,13 @@ s32 MenuGraphics_ShiftUnitStripEntries(s32 a, s32 *buf, s32 c) {
         }
         break;
     }
-    func_020ada80();
+    MenuGraphics_ResetUnitAnimationAndRefreshStripTransfers();
     switch (a) {
     case 6:
         if (Array_ContainsPointer(data_02130510.e[0].id, buf, 9) == 0) {
-            func_020a5e60(data_02130510.e[0].id);
+            MenuGraphics_ReleaseUnitTransferSlot(data_02130510.e[0].id);
         }
-        func_020a5dec(buf);
+        MenuGraphics_EnsureUnitStripTransfers(buf);
         i = 0;
         goto c6;
     b6:
@@ -75,9 +75,9 @@ s32 MenuGraphics_ShiftUnitStripEntries(s32 a, s32 *buf, s32 c) {
         break;
     case 5:
         if (Array_ContainsPointer(data_02130510.e[8].id, buf, 9) == 0) {
-            func_020a5e60(data_02130510.e[8].id);
+            MenuGraphics_ReleaseUnitTransferSlot(data_02130510.e[8].id);
         }
-        func_020a5dec(buf);
+        MenuGraphics_EnsureUnitStripTransfers(buf);
         i = 0;
         goto c5;
     b5:

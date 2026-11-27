@@ -6,7 +6,7 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern u8 *Battle_GetContext(void);
 extern H *UnitActor_FindByUnit(u8 *a, s32 b);
 extern s32 func_02068dfc(void *self, s32 x);
-extern s32 func_020927b4(void *p);
+extern s32 Battle_IsTileSearchRequestQueued(void *p);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_02093394(void *h, void *buf, s32 a, s32 b);
 extern s32 Unit_GetBattleSlotProperty(s32 a, s32 b);
@@ -26,7 +26,7 @@ s32 func_02068f4c(void *self)
             func_02068dfc(self, 0x108);
             t = 1;
         w:
-            if (func_020927b4(h->f0c0) != 0) {
+            if (Battle_IsTileSearchRequestQueued(h->f0c0) != 0) {
                 ((V *)*(u32 *)(Battle_GetContext() + 0xc000 + 0x90c))->f0c(t);
                 goto w;
             }

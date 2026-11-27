@@ -12,7 +12,7 @@ extern s32 func_020faf54(u32);
 extern void func_020e7098(void);
 extern u8 *Battle_GetContext(void);
 extern void BattleCalc_AcquireRuntime(void *);
-extern s32 func_020701f8(void *);
+extern s32 BattleCalc_IsRuntimeReady(void *);
 extern u32 func_020634ec(u32);
 extern u32 func_02062464(u32);
 extern u32 BattleMapObject_GetTileData(u32);
@@ -125,7 +125,7 @@ qb:
             BattleCalc_AcquireRuntime(SYS);
             do {
                 d->fc(1);
-            } while (func_020701f8(SYS) == 0);
+            } while (BattleCalc_IsRuntimeReady(SYS) == 0);
             f34 = 1;
         }
         f3c = 1;
@@ -182,7 +182,7 @@ c3:
             BattleCalc_AcquireRuntime(SYS);
             do {
                 d->fc(1);
-            } while (func_020701f8(SYS) == 0);
+            } while (BattleCalc_IsRuntimeReady(SYS) == 0);
             f34 = 1;
         }
         f30 = func_020fb1b0(w, cnt, 1, d, &head);
@@ -194,7 +194,7 @@ l9a4:
         BattleCalc_AcquireRuntime(SYS);
         do {
             d->fc(1);
-        } while (func_020701f8(SYS) == 0);
+        } while (BattleCalc_IsRuntimeReady(SYS) == 0);
     }
     i = 0;
     goto c4;

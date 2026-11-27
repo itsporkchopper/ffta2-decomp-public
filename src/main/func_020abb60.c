@@ -29,7 +29,7 @@ extern s32 FX_DivS32(s32, s32);
 extern s32 Unit_GetProperty(s32, s32);
 extern s32 func_020a5da0(s32);
 extern void MenuGraphics_RebuildUnitStatusIconSelection(void *, s32);
-extern void func_020adb38(void);
+extern void MenuGraphics_EnableUnitAnimationAdvance(void);
 extern void func_020adbf4(s32);
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
@@ -231,7 +231,7 @@ c4:
     data_02130510.f1bc = 0x500;
     data_02130510.f1c0 = 0x2000;
     data_02130510.f1c4 = 0x200;
-    func_020adb38();
+    MenuGraphics_EnableUnitAnimationAdvance();
     switch (mode) {
     case 0:
     case 2:

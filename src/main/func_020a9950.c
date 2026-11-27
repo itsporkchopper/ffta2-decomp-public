@@ -6,7 +6,7 @@ extern struct { u8 pad[0x14]; u32 f14; } data_02130174;
 extern struct { u8 pad[0x1b0]; s32 f1b0; } data_02130510;
 extern s32 MenuGraphics_PrepareSubDisplayForMenu(s32);
 extern void MenuGraphics_ClearUnitPreviewEntries(void);
-extern void func_020a9670(void);
+extern void MenuGraphics_EnableAndLoadSharedSubResources(void);
 extern s32 func_020aa05c(void);
 extern void func_020af770(s32);
 extern s32 Msg_LoadGroup(s32, s32, s32);
@@ -23,7 +23,7 @@ extern u32 Mem_AllocSigned(s32, s32);
 extern s32 MenuGraphics_FinishMirroredUnitBg2Images(u32, u32);
 extern void Mem_FreeThunk(u32);
 extern void func_020880bc(s32, s32);
-extern s32 func_02086dfc(s32);
+extern s32 Graphics_IsScreenFadeComplete(s32);
 void func_020a9950(T *s)
 {
     u32 buf[6];
@@ -38,7 +38,7 @@ c1: if (MenuGraphics_PrepareSubDisplayForMenu(1) == 0) goto b1;
         *(u8 *)((u8 *)&data_02130510 + 0x76d) = 1;
         MenuGraphics_ClearUnitPreviewEntries();
     }
-    func_020a9670();
+    MenuGraphics_EnableAndLoadSharedSubResources();
 goto c2;
 b2: s->cb(1);
 c2: if (func_020aa05c() == 0) goto b2;
@@ -86,6 +86,6 @@ c8: if (MenuGraphics_FinishMirroredUnitBg2Images(p, q) == 0) goto b8;
         Mem_FreeThunk(q);
     }
     func_020880bc(2, 0x1e);
-    if (func_02086dfc(2) == 0) s->cb(1);
+    if (Graphics_IsScreenFadeComplete(2) == 0) s->cb(1);
     data_021301ec.a = 1;
 }

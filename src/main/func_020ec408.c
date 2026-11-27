@@ -10,15 +10,15 @@ extern void MI_CpuFill8(void *, u32, u32);
 extern u8 *Battle_GetContext(void);
 extern void func_02082154(u8 *, u32, T *);
 extern void EventAudio_StartTemporarySoundEffectPlayerTask(void);
-extern s32 func_020ec984(void);
+extern s32 EventAudio_IsTemporarySoundEffectPlayerLoaded(void);
 extern u8 *Language_GetResourceCode(void);
 extern void OS_SPrintf(char *, const u8 *, ...);
 extern Tbl *File_ReadAllocated(char *, u32 *, T *, u32);
 extern u32 func_020e8e90(Tbl *, Tbl *);
-extern u32 func_020e8ea4(Tbl *, Tbl *);
+extern u32 Graphics_CalculateDisplayInstanceStorageSize(Tbl *, Tbl *);
 extern u32 Heap_AllocById(u32, u32);
 extern Obj *Mem_AllocHeap5(u32);
-extern void func_020e9060(Obj *, Tbl *, Tbl *, u32, u32);
+extern void Graphics_InitializeDisplayInstance(Obj *, Tbl *, Tbl *, u32, u32);
 extern Tk *Task_Create(u32, void *, u32, u32);
 extern void EventAudio_RunDelayedSoundEffectTask(void);
 extern void func_020ec38c(void);
@@ -37,7 +37,7 @@ extern void func_02024c9c(u32);
 extern void Efx_WaitForHandleFinishedOrAbsent(u32, T *);
 extern void func_020af280(void);
 extern void EventAudio_UnloadTemporarySoundEffectArchive(void);
-extern s32 func_020ec9dc(void);
+extern s32 EventAudio_IsTemporarySoundEffectPlayerTaskIdle(void);
 extern void func_020ec72c(u32);
 extern void func_02082388(u8 *, T *, u32, u32, u32);
 extern void Obj_RunMessagePromptUntilClosed(u32, s32, u32, T *);
@@ -64,7 +64,7 @@ void func_020ec408(T *self)
 b0:
     self->f0c(1);
 c0:
-    if (func_020ec984() == 0) goto b0;
+    if (EventAudio_IsTemporarySoundEffectPlayerLoaded() == 0) goto b0;
     r5 = 0;
     if (w.fc != 0) {
         r4 = 0;
@@ -78,10 +78,10 @@ c0:
         r4 = (Tk *)func_020e8e90(r6, r7);
         v1 = Heap_AllocById(1, ((u16 *)r7)[1] << 4);
         v2 = Heap_AllocById(9, (u32)r4 + (((u16 *)r7)[3] << 4));
-        r4 = (Tk *)func_020e8ea4(r6, r7);
+        r4 = (Tk *)Graphics_CalculateDisplayInstanceStorageSize(r6, r7);
         r5 = Mem_AllocHeap5((u32)r4);
         MI_CpuFill8(r5, 0, (u32)r4);
-        func_020e9060(r5, r6, r7, v1, v2);
+        Graphics_InitializeDisplayInstance(r5, r6, r7, v1, v2);
         w.f0 = r5;
         r5->f18 = 0x1b;
         r4 = Task_Create(5, EventAudio_RunDelayedSoundEffectTask, 0x1400, 0xa9);
@@ -123,7 +123,7 @@ c0:
 b3:
     self->f0c(1);
 c3:
-    if (func_020ec9dc() == 0) goto b3;
+    if (EventAudio_IsTemporarySoundEffectPlayerTaskIdle() == 0) goto b3;
     func_020ec72c(1);
     func_02082388(Battle_GetContext(), self, w.f10, 0, 0);
     Obj_RunMessagePromptUntilClosed(0x90d1, -1, 1, self);

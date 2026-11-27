@@ -5,7 +5,7 @@ typedef struct {
 } O;
 extern s32 func_0204efb4(void *p);
 extern void Obj_RequestClose(void *o);
-extern void func_0204feb4(void *o, int n);
+extern void Obj_SetMessageWindowTextVisible(void *o, int n);
 s32 Obj_UpdateMessageWindow(O *o)
 {
     if (o->b1 == 0) return 0;
@@ -48,7 +48,7 @@ s32 Obj_UpdateMessageWindow(O *o)
         o->f1a4 = 4;
         o->f194--;
         if (o->f194 > 0) break;
-        func_0204feb4(o, 0);
+        Obj_SetMessageWindowTextVisible(o, 0);
         switch (o->f35c) {
         case 0:
         case 2:

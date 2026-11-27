@@ -30,7 +30,7 @@ extern s32 MenuGraphics_FinishSpriteLoad(void *p);
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 extern s32 SaveData_GetByteVariable(s32 a);
 extern u8 *SaveData_GetMainBlock(void);
-extern void func_020eaaa8(void *o, s32 f);
+extern void MenuGraphics_ApplySubBgTilemapVariant(void *o, s32 f);
 extern void MenuGraphics_UploadSubBgPalette(void *p);
 extern void MenuGraphics_UploadSubBgCharacters(void *p, s32 a);
 extern void MenuGraphics_UploadSubBgTilemap(void *p, s32 a);
@@ -105,7 +105,7 @@ void MenuGraphics_LoadSubScreenBgAndObjResources(O *o)
         } else {
             f = 0;
         }
-        func_020eaaa8(data_02131a30.f18, f);
+        MenuGraphics_ApplySubBgTilemapVariant(data_02131a30.f18, f);
     }
 
     MenuGraphics_UploadSubBgPalette(data_02131a7c);

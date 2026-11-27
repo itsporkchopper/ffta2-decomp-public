@@ -6,7 +6,7 @@ typedef u8 P2[2];
 
 extern K *AbilityData_GetRecord(s32);
 extern void *Unit_GetNthWeapon(void *, s32);
-extern s32 func_0205d368(void *, s32, s32, s32);
+extern s32 Unit_GetFootprintTiles(void *, s32, s32, s32);
 extern s32 func_020c5758(A *, void *, s32, s32, s32, s32, s32);
 extern u32 Unit_GetBattleSlotProperty(void *, s32);
 extern u8 *Battle_GetContext(void);
@@ -33,7 +33,7 @@ s32 func_020ca254(A *a, s32 b, s32 c, s32 d, s32 e)
     p = (P2 *)((u8 *)a + 8 + 0x10000);
     t = Unit_GetNthWeapon(a->p, 0);
     if (((k->f20 << 30) >> 31) != 0) {
-        n = func_0205d368(p, b, c, d);
+        n = Unit_GetFootprintTiles(p, b, c, d);
     } else {
         n = func_020c5758(a, p, 0x200, b, e, c, d);
     }

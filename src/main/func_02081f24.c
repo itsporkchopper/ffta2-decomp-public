@@ -26,7 +26,7 @@ extern s32 Battle_GetContext(void);
 extern s32 UnitActor_AreAllQueuesEmpty(s32);
 extern s32 UnitActor_IsQueueEmptyByUnit(s32, void *);
 extern s32 BattleVisual_IsActiveDisplayListEmptyOrAbsent(void);
-extern s32 func_0205d368(void *, void *, s32, s32);
+extern s32 Unit_GetFootprintTiles(void *, void *, s32, s32);
 extern s32 BattleMapObject_FindFirstEntryAtTile(void *, s32, s32);
 extern void BattleMapObject_UnlinkEntry(void *, s32);
 extern void BattleMapObject_TryClearTileData(void);
@@ -85,7 +85,7 @@ c0:
     n = func_0207b998(list);
     goto c1;
 b1:
-    cnt = func_0205d368(w.pr, n->f10, 0xff, 0xff);
+    cnt = Unit_GetFootprintTiles(w.pr, n->f10, 0xff, 0xff);
     p0 = w.pr; p1 = w.pr + 1;
     k = z;
     goto c2;

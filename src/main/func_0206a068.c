@@ -2,11 +2,11 @@
 typedef struct { u8 pad[0x208]; s32 f208; } S;
 extern const char data_0211c5a8[];
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
-extern s32 func_020acea4(void);
+extern s32 MenuGraphics_RequestUnitSelection(void);
 s32 func_0206a068(S *self)
 {
     s32 a;
     ScriptVm_ReadArguments(self, data_0211c5a8, &a);
-    if (a != 0) self->f208 = func_020acea4();
+    if (a != 0) self->f208 = MenuGraphics_RequestUnitSelection();
     return 2;
 }

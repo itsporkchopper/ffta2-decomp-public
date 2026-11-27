@@ -287,7 +287,7 @@ extern s32 ItemData_GetRecord();
 extern s32 func_020cb4d0();
 extern s32 func_020cb59c();
 extern s32 func_020cce30();
-extern s32 func_020f0078();
+extern s32 Unit_GetStockRecordItemAtIndex();
 extern s32 Unit_GetRandomItemFromStockRecord();
 extern s32 func_020f00f8();
 extern s32 Inventory_AdjustQuantity(u16, s8);
@@ -1592,7 +1592,7 @@ s32 func_020cceb0(S *s, u32 op)
     case 0xb02: {
         s32 l_18;
         ScriptVm_ReadArguments(s, data_0211db50, &G.l_d0, &l_18);
-        s->f208 = func_020f0078(G.l_d0, l_18);
+        s->f208 = Unit_GetStockRecordItemAtIndex(G.l_d0, l_18);
         return 2;
     }
     case 0xb03: {
@@ -1602,7 +1602,7 @@ s32 func_020cceb0(S *s, u32 op)
     }
     case 0xb09: {
         ScriptVm_ReadArguments(s, data_0211db5c, &G.l_d0, &G.l_cc);
-        s->f208 = func_020f0078(G.l_d0, G.l_cc);
+        s->f208 = Unit_GetStockRecordItemAtIndex(G.l_d0, G.l_cc);
         return 2;
     }
     case 0xb04: {

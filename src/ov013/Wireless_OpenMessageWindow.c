@@ -16,7 +16,7 @@ extern u8 gWirelessMessageToggleCounter;
 extern void Msg_CopyRecord(u16 a, void *b);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 Obj_CreateMessageWindow(S *a, void *b);
-extern void func_02054f48(s32 a, s32 b);
+extern void Obj_SetWindowFrameColorPreset(s32 a, s32 b);
 extern void Obj_RequestOpenById(s32 a);
 extern s32 Obj_GetStateById(s32 a);
 
@@ -39,7 +39,7 @@ s.f4 = 0;
 s.f0 = 1;
 s.f8 = 1;
     h = Obj_CreateMessageWindow(&s, buf);
-    func_02054f48(h, 0);
+    Obj_SetWindowFrameColorPreset(h, 0);
     Obj_RequestOpenById(h);
     for (;;) {
         if (Obj_GetStateById(h) == 2) break;

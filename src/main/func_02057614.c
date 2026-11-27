@@ -14,7 +14,7 @@ typedef struct {
 extern G *Battle_GetContext(void);
 extern s32 Battle_GetCameraMoveState(void);
 extern s32 CameraCurve_Update(void *p);
-extern void func_02047850(void);
+extern void Battle_ApplyPendingUnitWindowSelections(void);
 extern s32 MapCursor_GetMode(void);
 extern void MapCursor_GetTilePosition(s16 *a, s16 *b, s16 *c);
 extern void Map_GetTileSurfaceWorldPosition(s16 *a, s16 *b, s16 *c, s32 d, s32 e);
@@ -22,7 +22,7 @@ extern s32 func_020e0934(void);
 extern void UiWindow_ShowFixedPointValue(s32 v);
 extern void UiWindow_SetFixedPointValue(s32 v);
 extern void func_020575c8(void *p);
-extern void func_020440a0(void);
+extern void MapCursor_UpdatePositionSnapshot(void);
 extern void func_02047f5c(u32 v);
 extern void SpriteResource_PurgeUnusedGraphics(void *p);
 extern void SpriteResource_UpdateLoads(void *p);
@@ -48,7 +48,7 @@ void func_02057614(void)
     if (Battle_GetCameraMoveState() != 0) {
         if (CameraCurve_Update(PTR(0xc594)) != 0) Battle_GetContext()->f936 = 0;
     }
-    func_02047850();
+    Battle_ApplyPendingUnitWindowSelections();
     if (Battle_GetContext()->f930 & 2) {
         if (MapCursor_GetMode() != 0) {
             MapCursor_GetTilePosition(&x8, &x6, &x4);
@@ -68,7 +68,7 @@ void func_02057614(void)
         }
     }
     if (*((u8 *)Battle_GetContext() + 0xc464) == 1) func_020575c8(PTR(0x9db8));
-    func_020440a0();
+    MapCursor_UpdatePositionSnapshot();
     if (U32(0xc920) != 0) func_02047f5c(U32(0xc920));
     SpriteResource_PurgeUnusedGraphics(Battle_GetContext());
     SpriteResource_UpdateLoads(Battle_GetContext());

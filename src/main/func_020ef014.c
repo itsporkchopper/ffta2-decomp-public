@@ -5,11 +5,11 @@ typedef struct N { struct N *next; u8 p[8]; s32 fc; u32 f10; float f14; float f1
 typedef struct { u8 p[0x20]; s16 f20, f22, f24; u8 p26[0xa]; u8 f30; } E;
 typedef struct { u8 p[0x6ac]; N *f6ac; M *f6b0; M *f6b4; u8 p2[0x26]; s16 h6de; } G;
 extern u32 func_020ee598(G *);
-extern void *func_020eea60(G *, u32);
+extern void *BattleVisual_FindActiveNumericDisplayByKey(G *, u32);
 extern void *func_020eeaa0(G *, u32);
 extern void BattleVisual_CalculateDisplayOverlapOffset(G *, void *, u32, s16 *);
-extern E *func_020ee894(G *, u32, u32, u32);
-extern BOOL func_020eeae0(G *, u32, void *, u32);
+extern E *BattleVisual_CreateNumericDisplayInstance(G *, u32, u32, u32);
+extern BOOL BattleVisual_CreatePositionedResourceDisplay(G *, u32, void *, u32);
 extern M *List_Remove(M *, M *);
 typedef struct { u16 a, b; } Pt;
 void func_020ef014(G *g)
@@ -32,9 +32,9 @@ void func_020ef014(G *g)
     goto c0;
 b0:
     if (func_020ee598(g) != 0) {
-        if (func_020eea60(g, m->f16) == 0) {
+        if (BattleVisual_FindActiveNumericDisplayByKey(g, m->f16) == 0) {
             BattleVisual_CalculateDisplayOverlapOffset(g, &m->f18, m->f16, po);
-            e = func_020ee894(g, m->f12, (m->f10 == 1) ? one : zero, m->f11);
+            e = BattleVisual_CreateNumericDisplayInstance(g, m->f12, (m->f10 == 1) ? one : zero, m->f11);
             if (e != 0) {
                 e->f30 = m->f16;
                 *(Pt *)&e->f20 = *(Pt *)&m->f18;
@@ -61,7 +61,7 @@ b1:
             m->f14 = m->f14 - 1;
         } else if ((m->fc >= 2 && g->h6de > 0)) {
         } else if (func_020eeaa0(g, m->f16) != 0) {
-        } else if (func_020eeae0(g, m->f10, &m->f18, m->f16) != 0) {
+        } else if (BattleVisual_CreatePositionedResourceDisplay(g, m->f10, &m->f18, m->f16) != 0) {
             m->f8 = zero;
             g->f6b4 = List_Remove(g->f6b4, m);
             if (m->fc >= 2) {

@@ -41,7 +41,7 @@ extern u32 Unit_GetProperty(u32 a, u32 b);
 extern u32 BattleVisual_FindActionUnitAtTileNative(ActionScriptVmAccess *s, ActionUnitAccess *w);
 extern u32 BattleVisual_IsItemEffectSequenceWaitComplete(u32 a);
 extern u32 func_0207b998(ActionUnitAccess *w);
-extern UnitStepItemAccess *func_0207b9f0(ActionFlagAccess *a, u32 b);
+extern UnitStepItemAccess *Battle_GetActionUnitEntryByIndex(ActionFlagAccess *a, u32 b);
 extern u32 *BattleVisual_FindItemEffectResourceEntry(u32 a, u32 b);
 extern s32 func_02048b6c(u32 a);
 extern s32 func_02048b24(u32 a);
@@ -184,7 +184,7 @@ s32 BattleScript_DispatchActionVisualNative(ActionScriptVmAccess *self, u32 msg)
         s32 linkIndex, stepIndex;
         UnitStepItemAccess *unitLink;
         ScriptVm_ReadArguments(self, data_0211c958, &linkIndex, &stepIndex);
-        unitLink = func_0207b9f0(scriptContext->actionContext, linkIndex);
+        unitLink = Battle_GetActionUnitEntryByIndex(scriptContext->actionContext, linkIndex);
         if (unitLink == 0) {
             self->nativeResult = 0;
         } else {

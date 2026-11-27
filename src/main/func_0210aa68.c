@@ -19,9 +19,9 @@ typedef struct {
 
 extern G data_02132410;
 
-extern s32 func_020e64b8(s32 a);
+extern s32 UiWindow_GetNumericWindowStateByKind(s32 a);
 
 BOOL func_0210aa68(void)
 {
-    return func_020e64b8(3) == 6;
+    return UiWindow_GetNumericWindowStateByKind(3) == 6;
 }

@@ -6,7 +6,7 @@ typedef struct { u8 pad[0xc]; void (*f0c)(s32); } T;
 extern s32 MapCursor_GetMode(void);
 extern void func_020a0798(s32);
 extern void func_020ec7f0(s32);
-extern s32 func_020ec85c(void);
+extern s32 BattleVisual_IsPresentationTaskIdle(void);
 s32 func_0206a120(S *s)
 {
     s32 r = MapCursor_GetMode();
@@ -16,7 +16,7 @@ s32 func_0206a120(S *s)
 b:
     (*(T **)(Battle_GetContext() + 0xc90c))->f0c(1);
 c:
-    if (func_020ec85c() == 0) goto b;
+    if (BattleVisual_IsPresentationTaskIdle() == 0) goto b;
     func_020a0798(r);
     return 2;
 }

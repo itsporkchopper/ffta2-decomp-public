@@ -39,7 +39,7 @@ extern u32 Touch_GetFlags(void);
 extern s32 UiTextPanel_GetTouchStateById(s32);
 extern void Sound_PlayMenuEffect(s32);
 extern void HelpWindow_RequestClose(void);
-extern void func_020e02b8(s32);
+extern void UiWindow_HideSharedMessageWindow(s32);
 extern void UiTextPanel_HideById(s32);
 extern void MapCursor_SetSuspended(s32);
 extern void Obj_RequestCloseById(s32);
@@ -87,7 +87,7 @@ s32 PartyMenu_PollCommandSelectionWindow(Self *self) {
                             self->w5f8 = -1;
                             self->w5fc = -1;
                             HelpWindow_RequestClose();
-                            func_020e02b8(0);
+                            UiWindow_HideSharedMessageWindow(0);
                             UiTextPanel_HideById(0x26);
                             UiTextPanel_HideById(0x23);
                             MapCursor_SetSuspended(1);

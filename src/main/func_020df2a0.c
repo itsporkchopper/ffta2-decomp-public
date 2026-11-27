@@ -12,7 +12,7 @@ extern const u8 data_0211b124[];
 extern const u8 data_0211b120[];
 
 extern s32 func_020bc680(s32 a, s32 b);
-extern s32 func_020f0078(s32 a, s32 b);
+extern s32 Unit_GetStockRecordItemAtIndex(s32 a, s32 b);
 extern s32 Unit_GetProperty(s32 a, s32 b);
 extern s32 BattleSlot_GetProperty(s32 a, s32 b);
 
@@ -23,7 +23,7 @@ s32 func_020df2a0(Obj *o, u32 idx, s32 *out)
     s32 x;
 
     r = func_020bc680(o->f80, data_0211b124[idx]);
-    h = func_020f0078(r, o->f85);
+    h = Unit_GetStockRecordItemAtIndex(r, o->f85);
     x = Unit_GetProperty(o->f80, 1);
     *out = 0;
     switch (idx) {

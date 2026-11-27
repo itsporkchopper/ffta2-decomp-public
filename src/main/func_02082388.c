@@ -26,7 +26,7 @@ extern s32 func_0206f124(void);
 extern void Battle_SetActorManagerAlphaFactor(s32);
 extern void UnitActorManager_SetPaletteUpdatesEnabled(s32, s32);
 extern s32 func_020adbe4(void);
-extern void func_020ad788(void);
+extern void MenuGraphics_ReloadCachedUnitResources(void);
 void func_02082388(S *s, T *t, s32 a, s32 b, s32 e)
 {
     s32 v;
@@ -85,5 +85,5 @@ c3:
     Battle_SetActorManagerAlphaFactor(0x1f);
     UnitActorManager_SetPaletteUpdatesEnabled((s32)s + 0x9db8, 1);
     if (func_020adbe4() == 0) return;
-    func_020ad788();
+    MenuGraphics_ReloadCachedUnitResources();
 }

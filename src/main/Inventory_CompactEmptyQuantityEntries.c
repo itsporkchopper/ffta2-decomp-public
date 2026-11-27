@@ -3,7 +3,7 @@
 #pragma opt_strength_reduction off
 #include "types.h"
 typedef struct { u16 id; s8 b2; s8 b3; } E;
-extern E *func_020f1234(u32, s32 *);
+extern E *Inventory_GetEntryArrayForItem(u32, s32 *);
 extern void MI_CpuCopy8(void *, void *, u32);
 extern void MI_CpuFill8(void *, u32, u32);
 void Inventory_CompactEmptyQuantityEntries(u32 a)
@@ -14,7 +14,7 @@ void Inventory_CompactEmptyQuantityEntries(u32 a)
     E *q;
     s32 z;
     s32 cnt;
-    p = func_020f1234(a, &n);
+    p = Inventory_GetEntryArrayForItem(a, &n);
     cnt = 0;
     q = p;
     i = 0;

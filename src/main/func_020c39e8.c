@@ -25,8 +25,8 @@ extern u8 *Unit_GetProperty(u32 u, s32 v);
 extern s32 Unit_GetBattleSlotProperty(u32 u, s32 v);
 extern s32 Unit_FindAtTile(u32 a, u32 b);
 extern s32 func_020c965c(O *o, s32 n);
-extern E *func_020c96a4(O *o, s32 k);
-extern s32 func_020c9648(O *o, s32 k, s32 n);
+extern E *Battle_GetAiActionCandidateByIndex(O *o, s32 k);
+extern s32 Battle_FindNextAiActionCandidateForUnit(O *o, s32 k, s32 n);
 s32 func_020c39e8(O *o, u32 id, u32 x, u32 y)
 {
     s32 lo, v;
@@ -108,11 +108,11 @@ s32 func_020c39e8(O *o, u32 id, u32 x, u32 y)
         k = func_020c965c(o, nb);
         goto c2;
     b2:
-        e = func_020c96a4(o, k);
+        e = Battle_GetAiActionCandidateByIndex(o, k);
         if (e->h24 == id) {
             if ((e->f20 & 4) == 0) { fl = 0; goto n1; }
         }
-        k = func_020c9648(o, k, nb);
+        k = Battle_FindNextAiActionCandidateForUnit(o, k, nb);
     c2:
         if (k >= 0) goto b2;
     n1:

@@ -12,7 +12,7 @@ extern void MenuGraphics_LoadLocalizedIndex(Cb *);
 extern void MenuGraphics_InitializeSceneTaskTables(void);
 extern s32 Scene_GetCurrentId(void);
 extern s32 MenuGraphics_ResolveSceneIndex(s32);
-extern void func_021010a0(void);
+extern void MenuGraphics_StartSceneTaskAndClearRestartGate(void);
 
 void func_021011b8(Cb *p)
 {
@@ -24,7 +24,7 @@ void func_021011b8(Cb *p)
     for (;;) {
         if (data_02132104 != 0) {
             if (data_0213210c == MenuGraphics_ResolveSceneIndex(Scene_GetCurrentId())) {
-                func_021010a0();
+                MenuGraphics_StartSceneTaskAndClearRestartGate();
             }
         }
         p->cb(1);

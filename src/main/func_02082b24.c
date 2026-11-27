@@ -31,7 +31,7 @@ extern s32 UnitActor_AreAllQueuesEmpty(void *);
 extern void Efx_WaitForHandleFinishedOrAbsent(u32, T *);
 extern u32 UnitActor_FindByUnit(void *, u32);
 extern void UnitActor_Release(void *, u32);
-extern void func_020611b8(void *, u32, u32, u32, u32 *, u32, u32);
+extern void Battle_BuildUnitOrder(void *, u32, u32, u32, u32 *, u32, u32);
 extern s32 func_020adbe4(void);
 extern void func_020ad2dc(u32 *, u32, u32);
 extern void Unit_RemoveFromBattle(u32);
@@ -116,7 +116,7 @@ c3:
     if (*(u32 *)(Battle_GetContext() + 0x3000 + 0xdd0) != 0) goto b3;
     if (d != 0) {
         UnitActor_Release(self + 0x1b8 + 0x9c00, UnitActor_FindByUnit(self + 0x1b8 + 0x9c00, d));
-        func_020611b8(self + 0x380 + 0xc000, 0, 0x18, 0, &d, 1, *(u16 *)(self + 0xc400 + 0x66));
+        Battle_BuildUnitOrder(self + 0x380 + 0xc000, 0, 0x18, 0, &d, 1, *(u16 *)(self + 0xc400 + 0x66));
         if (func_020adbe4() != 0) {
             func_020ad2dc(&d, 1, 1);
             do {

@@ -7,13 +7,13 @@ extern s32 data_02130c04[];
 extern s16 data_0211d2bc[];
 extern s16 data_0213051c[];
 extern void MI_CpuFill8(void *, s32, s32);
-extern s32 func_020acea4(s32);
+extern s32 MenuGraphics_RequestUnitSelection(s32);
 extern void Sound_PlayMenuEffect(s32);
 extern void Battle_CopyCachedUnitOrder(void *, s32, s32);
-extern void func_020ada80(void);
+extern void MenuGraphics_ResetUnitAnimationAndRefreshStripTransfers(void);
 extern s32 Array_ContainsPointer(s32, void *, s32);
-extern void func_020a5e60(s32);
-extern void func_020a5dec(void *);
+extern void MenuGraphics_ReleaseUnitTransferSlot(s32);
+extern void MenuGraphics_EnsureUnitStripTransfers(void *);
 extern s32 Unit_GetProperty(s32, s32);
 extern s32 FX_DivS32(s32, s32);
 extern void MenuGraphics_RebuildUnitStatusIconSelection(void *, s32);
@@ -52,7 +52,7 @@ s32 func_020ac718(s32 mode) {
         if (data_02130510.f6d6 != 0) {
             n = data_02130510.f76c;
             if (n <= 6 && data_02130510.f6c0 == n) {
-                func_020acea4(data_02130510.f6f4);
+                MenuGraphics_RequestUnitSelection(data_02130510.f6f4);
                 if (data_02130510.f76c == 1) {
                     Sound_PlayMenuEffect(8);
                 }
@@ -116,7 +116,7 @@ s32 func_020ac718(s32 mode) {
         if (data_02130510.f6d6 != 0) {
             n = data_02130510.f76c;
             if (n <= 6 && data_02130510.f6c0 == 1) {
-                func_020acea4(data_02130c04[n - 1]);
+                MenuGraphics_RequestUnitSelection(data_02130c04[n - 1]);
                 if (data_02130510.f76c == 1) {
                     Sound_PlayMenuEffect(8);
                 }
@@ -179,7 +179,7 @@ s32 func_020ac718(s32 mode) {
         }
         break;
     }
-    func_020ada80();
+    MenuGraphics_ResetUnitAnimationAndRefreshStripTransfers();
     data_02130174.f54 = b[4];
     switch (mode) {
     case 0:
@@ -187,9 +187,9 @@ s32 func_020ac718(s32 mode) {
     case 2:
     case 4:
         if (Array_ContainsPointer(data_02130510.e[0].id, b, 9) == 0) {
-            func_020a5e60(data_02130510.e[0].id);
+            MenuGraphics_ReleaseUnitTransferSlot(data_02130510.e[0].id);
         }
-        func_020a5dec(b);
+        MenuGraphics_EnsureUnitStripTransfers(b);
         i = 0;
         goto c7;
     b7:
@@ -230,9 +230,9 @@ s32 func_020ac718(s32 mode) {
     case 1:
     case 3:
         if (Array_ContainsPointer(data_02130510.e[8].id, b, 9) == 0) {
-            func_020a5e60(data_02130510.e[8].id);
+            MenuGraphics_ReleaseUnitTransferSlot(data_02130510.e[8].id);
         }
-        func_020a5dec(b);
+        MenuGraphics_EnsureUnitStripTransfers(b);
         i = 0;
         goto c9;
     b9:

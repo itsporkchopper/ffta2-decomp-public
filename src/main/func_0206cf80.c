@@ -32,14 +32,14 @@ extern void func_02063574(s32);
 extern u32 BattleCalc_CallFunction(void *, s32, s32, const char *, s32);
 extern void BattleCalc_Release(void *);
 extern void BattleVisual_RequestItemIncrementAndShowDrop(u32, s32, s32, Vt *);
-extern void func_020611b8(void *, s32, s32, s32, s32 *, s32, s32);
+extern void Battle_BuildUnitOrder(void *, s32, s32, s32, s32 *, s32, s32);
 extern s32 func_020adbe4(void);
 extern void func_020ad2dc(s32 *, s32, s32);
 extern void *UnitActor_FindByUnit(void *, s32);
 extern void UnitActor_Release(void *, void *);
 extern void func_0205d69c(s32);
 extern void func_02082388(void *, Vt *, s32, s32, s32);
-extern void func_020ad788(void);
+extern void MenuGraphics_ReloadCachedUnitResources(void);
 extern void UnitActor_QueueStateAnimationByUnit(void *, s32, s32);
 extern void func_02062034(void);
 static inline BOOL c400(s32 p) { return (Unit_GetProperty(p, 8) & 0x400) != 0; }
@@ -102,7 +102,7 @@ s32 func_0206cf80(u8 *a0, Vt *vt, s32 p2, s32 p3, s32 p4, u16 p5, s32 p6, s32 p7
             BattleCalc_Release((u8 *)Battle_GetContext() + 0x6c + 0xc400);
             if (r6 != 0) BattleVisual_RequestItemIncrementAndShowDrop(r6, q[1], q[0], vt);
             if (Unit_TestFlagSafe(p2, 2) == 0 && !c400(p2)) {
-                func_020611b8((u8 *)Battle_GetContext() + 0x380 + 0xc000, 0, 0x18, 0, &p2, 1, 0x32);
+                Battle_BuildUnitOrder((u8 *)Battle_GetContext() + 0x380 + 0xc000, 0, 0x18, 0, &p2, 1, 0x32);
                 if (func_020adbe4() != 0) {
                     func_020ad2dc(&p2, 1, 1);
                     do {
@@ -122,7 +122,7 @@ s32 func_0206cf80(u8 *a0, Vt *vt, s32 p2, s32 p3, s32 p4, u16 p5, s32 p6, s32 p7
     } else {
         BattleCalc_Release((u8 *)Battle_GetContext() + 0x6c + 0xc400);
     }
-    if (func_020adbe4() != 0) func_020ad788();
+    if (func_020adbe4() != 0) MenuGraphics_ReloadCachedUnitResources();
     if (r4 != 0) UnitActor_QueueStateAnimationByUnit((u8 *)Battle_GetContext() + 0x1b8 + 0x9c00, p2, 0);
     goto cond;
 body:

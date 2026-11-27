@@ -4,7 +4,7 @@ extern s32 UnitList_CollectUnits(s32 a, s32 b, s32 *c, s32 d);
 extern s32 Unit_GetBattleSlotProperty(s32 a, s32 b);
 extern s32 Unit_TestFlagSafe(s32 a, s32 b);
 extern s32 func_02062228(s32 a, s32 b);
-extern s32 func_0205d368(u8 *buf, s32 t, s32 a, s32 b);
+extern s32 Unit_GetFootprintTiles(u8 *buf, s32 t, s32 a, s32 b);
 extern s32 func_02046a84(s32 a, s32 x, s32 y, s32 bx, s32 by);
 extern s32 Dir_CompareDeltaDirections(s8 *a, s8 *b);
 extern void MATH_QSort(u8 *base, s32 n, s32 size, void *cmp, s32 z);
@@ -46,7 +46,7 @@ s32 func_02046b68(u8 *out, s32 ptr, s32 x, s32 y, u16 mode)
         a1 = Unit_GetBattleSlotProperty(t, 0x2e) & 0xff;
         a2 = Unit_GetBattleSlotProperty(t, 0x2f) & 0xff;
         found = 0;
-        m = func_0205d368(buf, t, a1, a2);
+        m = Unit_GetFootprintTiles(buf, t, a1, a2);
         j = 0;
         goto c2;
     b2:

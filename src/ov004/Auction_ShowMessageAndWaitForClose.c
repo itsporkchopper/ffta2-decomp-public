@@ -28,7 +28,7 @@ typedef struct {
 extern void Msg_CopyRecord(u16 a, U *u);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern u32 Obj_CreateMessageWindow(T *t, U *u);
-extern void func_02054f48(u32 h, s32 v);
+extern void Obj_SetWindowFrameColorPreset(u32 h, s32 v);
 extern void Obj_RequestOpenById(u32 h);
 extern void Obj_CloseAndDestroy(void *self, u32 *h, s32 v);
 #pragma opt_propagation off
@@ -61,7 +61,7 @@ void Auction_ShowMessageAndWaitForClose(void *self, s32 id, s32 c)
     t.c = k;
     t.f5 = 1;
     h = Obj_CreateMessageWindow(&t, &u);
-    func_02054f48(h, 0);
+    Obj_SetWindowFrameColorPreset(h, 0);
     Obj_RequestOpenById(h);
     Obj_CloseAndDestroy(self, &h, k);
 }

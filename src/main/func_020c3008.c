@@ -1,8 +1,0 @@
-#include "types.h"
-extern struct { u8 p[0x1c]; u32 f; } *data_02131168;
-extern void func_020c35c4();
-extern void func_0201de00(void *fn, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f);
-void func_020c3008(u32 a)
-{
-    func_0201de00(func_020c35c4, data_02131168->f, 0x1700, a, 0, 0, 0);
-}

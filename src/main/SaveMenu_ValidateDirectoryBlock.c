@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern void func_0210cf6c(s32 a);
-extern u32 func_0210cf7c(void);
+extern u32 SaveMenu_NextEncodingByte(void);
 extern u32 SaveMenu_CalculateBlockChecksum(void *p, u32 n);
 
 #pragma opt_strength_reduction off
@@ -15,7 +15,7 @@ BOOL SaveMenu_ValidateDirectoryBlock(u8 *p, s32 *err)
     i = 0;
     goto c1;
 b1:
-    if (*(u8 *)(p + i + 0xc) != func_0210cf7c()) {
+    if (*(u8 *)(p + i + 0xc) != SaveMenu_NextEncodingByte()) {
         if (err != 0) *err = 1;
         return 0;
     }

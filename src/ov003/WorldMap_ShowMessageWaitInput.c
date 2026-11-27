@@ -24,7 +24,7 @@ typedef struct {
 extern void Msg_CopyRecord(u16 a, void *b);
 extern void MI_CpuFill8(void *a, u32 b, u32 c);
 extern u32 Obj_CreateMessageWindow(Cfg *a, void *b);
-extern void func_02054f48(u32 a, u32 b);
+extern void Obj_SetWindowFrameColorPreset(u32 a, u32 b);
 extern void Obj_RequestOpenById(u32 a);
 extern s32 Obj_GetStateById(u32 a);
 extern u32 Pad_GetPressed(void);
@@ -58,7 +58,7 @@ void WorldMap_ShowMessageWaitInput(Obj *obj, u32 a, s16 b)
     cfg.f0 = 1;
     cfg.f8 = 1;
     h = Obj_CreateMessageWindow(&cfg, buf);
-    func_02054f48(h, 0);
+    Obj_SetWindowFrameColorPreset(h, 0);
     Obj_RequestOpenById(h);
     k = 1;
     for (;;) {

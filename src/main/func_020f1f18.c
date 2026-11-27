@@ -3,7 +3,7 @@
 #pragma opt_loop_invariants off
 #include "types.h"
 typedef struct { u16 a, b; } E;
-extern E *func_020f1234(u32 id, s32 *n);
+extern E *Inventory_GetEntryArrayForItem(u32 id, s32 *n);
 void func_020f1f18(E *a, E *b)
 {
     E s;
@@ -14,7 +14,7 @@ void func_020f1f18(E *a, E *b)
     s32 i2;
     E *p;
     if (a == 0 || b == 0) return;
-    p = func_020f1234(a->a, &n);
+    p = Inventory_GetEntryArrayForItem(a->a, &n);
     i1 = -1;
     i2 = i1;
     q = p;

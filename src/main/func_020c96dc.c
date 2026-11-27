@@ -13,8 +13,8 @@ typedef struct N {
 typedef struct { u8 pad[4]; u8 b4; u8 b5; } A;
 
 extern s32 func_020c965c(A *, s32);
-extern N *func_020c96a4(A *, s32);
-extern s32 func_020c9648(A *, s32, s32);
+extern N *Battle_GetAiActionCandidateByIndex(A *, s32);
+extern s32 Battle_FindNextAiActionCandidateForUnit(A *, s32, s32);
 extern s32 func_020c8240(A *, u32, s32, s32, s32, s32, u8 *, u8 *, u8 *);
 
 #pragma opt_propagation off
@@ -41,7 +41,7 @@ s32 func_020c96dc(A *a, s32 b, s32 c, u32 *d, s32 pe, u8 *f, s32 pg, s32 ph)
     le = pe;
     goto cond;
 body:
-    n = func_020c96a4(a, idx);
+    n = Battle_GetAiActionCandidateByIndex(a, idx);
     if (n->f14 <= 0) goto after;
     if ((n->f20 & 0x108) != 0) goto next;
     fl = n->f18;
@@ -71,7 +71,7 @@ body:
         return r;
     }
 next:
-    idx = func_020c9648(a, idx, b);
+    idx = Battle_FindNextAiActionCandidateForUnit(a, idx, b);
 cond:
     if (idx >= 0) goto body;
 after:

@@ -50,7 +50,7 @@ extern s32 func_02045f50(void *, u32, u32, u32, u32, s32, s32, s32, s32);
 extern u32 func_0207b988(u32, E *);
 extern s32 func_0207b9b8(u32);
 extern u8 *Mem_AllocHeap5(s32);
-extern Item *func_0207b9f0(u32, s32);
+extern Item *Battle_GetActionUnitEntryByIndex(u32, s32);
 extern s32 func_02047068(u16);
 extern void Dir_ShufflePositions(u8 *, s32);
 extern s32 func_0207702c(u32, u8 *, u8 *, s32, u8 *, u16);
@@ -120,7 +120,7 @@ extern void Dir_GetDelta(u32, u8 *, u8 *);
 extern u8 *Mem_AllocHeap5Tail(u32);
 extern u32 List_Append(u32, void *);
 extern s32 func_020470b4(u16);
-extern u32 func_02045908(u8 *);
+extern u32 Dir_FindConfiguredPositionGroup(u8 *);
 extern u32 func_020458f4(u32);
 extern void SaveData_SetFlag(u32, s32);
 extern s32 func_02047104(u16);
@@ -129,7 +129,7 @@ extern u8 Battle_GetDirectionToFilteredUnitCentroid(s32, u32, u32);
 extern s32 func_020967dc(s32);
 extern s32 func_0209648c(u32, u32, u32, u32, s32);
 extern void func_02066b14(s32);
-extern s32 func_020ac130(s32);
+extern s32 MenuGraphics_AppendUnitResourceLoad(s32);
 extern void UnitActor_SetVisibleByUnit(s32, s32);
 extern void UnitActor_SetAlphaByUnit(s32, s32);
 extern s32 func_02047518(u16);
@@ -286,7 +286,7 @@ u32 func_02077520(u32 p0, u8 *g0, A *d0, u32 a3, u8 p4, u8 p5, u16 p6, s32 p7, v
         goto c77b14;
     b77ad4:
         {
-            Item *it = func_0207b9f0(s44, i);
+            Item *it = Battle_GetActionUnitEntryByIndex(s44, i);
             ((Pt *)sc8)[i].x = Unit_GetBattleSlotProperty(it->f10, 0x2e);
             ((Pt *)sc8)[i].y = Unit_GetBattleSlotProperty(it->f10, 0x2f);
         }
@@ -840,7 +840,7 @@ c79aa0:
         r->n = r->n + 1;
         r->u.tail.f174 = sc4[0];
         r->u.tail.f175 = sc4[1];
-        SaveData_SetFlag((u16)func_020458f4(func_02045908(sc4)), 1);
+        SaveData_SetFlag((u16)func_020458f4(Dir_FindConfiguredPositionGroup(sc4)), 1);
         k3++;
         sc4 = sc4 + 2;
     c79b6c:
@@ -863,7 +863,7 @@ c79aa0:
             if (hv != 0xff) {
                 hv = func_0209648c((u8)hv, 0x80, sc4[0], sc4[1], dirv);
                 func_02066b14(hv);
-                func_020ac130(hv);
+                MenuGraphics_AppendUnitResourceLoad(hv);
                 UnitActor_SetVisibleByUnit(hv, 1);
                 UnitActor_SetAlphaByUnit(hv, 0);
                 r = func_0207b8dc(e, 0, 0);

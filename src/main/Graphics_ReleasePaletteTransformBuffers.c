@@ -21,7 +21,7 @@ extern E data_0212ed98[];
 extern u32 data_0212edd8[];
 extern u8 data_0212eb54[];
 extern u8 *Battle_GetContext(void);
-extern s32 func_02087b14(void);
+extern s32 Graphics_IsPaletteTransformComplete(void);
 extern void Mem_FreeAny(u32 a);
 extern void UnitActor_SetPaletteUpdatesEnabled(L *l, s32 a);
 extern s32 Scene3D_HasWeatherResource(void);
@@ -38,7 +38,7 @@ void Graphics_ReleasePaletteTransformBuffers(void)
     u32 *w;
 
     l = *(L **)(Battle_GetContext() + 0xc358);
-    if (func_02087b14() == 0) {
+    if (Graphics_IsPaletteTransformComplete() == 0) {
         return;
     }
     i = 0;

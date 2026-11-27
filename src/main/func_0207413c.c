@@ -6,7 +6,7 @@ extern void MapCursor_SetModeForAbility(u32 a, u32 b, u32 c);
 extern void Battle_SetUnitSelectionEnabled(u32 a);
 extern u32 Unit_GetNthWeapon(u32 a, u32 b);
 extern s32 Battle_RefreshAbilityTargetHighlights(u8 *a, s32 b, s32 c, s32 d, u8 e, u8 f, s8 g, s8 h, s32 i);
-extern void func_0206fd30(void *a, void *b, u32 c);
+extern void Battle_RunUnitCommandSelection(void *a, void *b, u32 c);
 extern void func_020479fc(u32 a, u32 b);
 extern u32 func_02073f44(u32 a, u8 *b, u32 c, u32 d, void *e, u8 f, u8 g, u32 h, u32 i, u16 j, u32 k);
 
@@ -46,7 +46,7 @@ u32 func_0207413c(O *out, u8 *b, u32 c, P *d, u32 *e, S *src, u8 f, u8 g, u32 h)
         s.lo = 0xb;
         s.m = f;
         s.hi = g;
-        func_0206fd30(&s, buf, *(u32 *)(b + 0xc000 + 0x90c));
+        Battle_RunUnitCommandSelection(&s, buf, *(u32 *)(b + 0xc000 + 0x90c));
         Battle_SetUnitSelectionEnabled(flag);
         out->c = buf[3];
         out->a = f;

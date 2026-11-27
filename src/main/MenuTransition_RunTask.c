@@ -14,15 +14,15 @@ extern struct { u32 f0; u32 f4; u32 f8; u32 fc; } gMenuGraphicsControl;
 #define WAIT_Z(f) goto XC(c, __LINE__); XC(b, __LINE__): p->cb(1); XC(c, __LINE__): if (f() == 0) goto XC(b, __LINE__)
 #define WAIT_NZ(f) goto XC(c, __LINE__); XC(b, __LINE__): p->cb(1); XC(c, __LINE__): if (f() != 0) goto XC(b, __LINE__)
 
-extern s32 func_02086dfc(s32);
+extern s32 Graphics_IsScreenFadeComplete(s32);
 extern s32 func_02087e78(s32);
 extern void Graphics_FadeToBlack(s32, s32);
 extern void Graphics_FadeToWhite(s32, s32);
 extern void func_020880bc(s32, s32);
 extern void func_020880f0(s32, s32);
 extern void MenuGraphics_ResetSubDisplay(void);
-extern void func_02101304(void);
-extern void func_0210137c(void);
+extern void MenuGraphics_StopSceneTask(void);
+extern void MenuGraphics_StartSceneTask(void);
 extern void Bg_ConfigureSubLayout(s32);
 extern void MenuTransition_StartUnitView(void);
 extern void MenuTransition_RestoreMenuAfterUnitView(void);
@@ -50,7 +50,7 @@ void MenuTransition_RunTask(Cb *p)
 b0:
     p->cb(1);
 c0:
-    if (func_02086dfc(2) == 0) goto b0;
+    if (Graphics_IsScreenFadeComplete(2) == 0) goto b0;
     if (func_02087e78(2) != 0) goto b0;
     if (data_0211e718 != 0) {
         Graphics_FadeToBlack(2, 0xa);
@@ -61,7 +61,7 @@ c0:
 b3:
     p->cb(1);
 c3:
-    if (func_02086dfc(2) == 0) goto b3;
+    if (Graphics_IsScreenFadeComplete(2) == 0) goto b3;
     MenuGraphics_ResetSubDisplay();
     switch (mode) {
     case 0:
@@ -85,14 +85,14 @@ c3:
         WAIT_Z(func_020abb44);
         break;
     case 5:
-        func_02101304();
+        MenuGraphics_StopSceneTask();
         ItemInfo_StartItemViewTask();
         WAIT_Z(ItemInfo_IsReady);
         break;
     case 6:
         ItemInfo_StopItemView();
         Bg_ConfigureSubLayout(2);
-        func_0210137c();
+        MenuGraphics_StartSceneTask();
         WAIT_Z(func_020ebcf8);
         break;
     case 7:
@@ -116,11 +116,11 @@ c3:
         WAIT_NZ(ItemInfo_IsTaskActive);
         p->cb(1);
         Bg_ConfigureSubLayout(2);
-        func_0210137c();
+        MenuGraphics_StartSceneTask();
         WAIT_Z(func_020ebcf8);
         break;
     case 10:
-        func_02101304();
+        MenuGraphics_StopSceneTask();
         Bg_ConfigureSubLayout(4);
         Shop_OpenSelectedPreview();
         WAIT_Z(Shop_IsPreviewReady);
@@ -128,7 +128,7 @@ c3:
     case 11:
         Shop_StopSubDisplayPreview();
         Bg_ConfigureSubLayout(2);
-        func_0210137c();
+        MenuGraphics_StartSceneTask();
         WAIT_Z(func_020ebcf8);
         break;
     case 12:
@@ -199,6 +199,6 @@ e1:
 b2:
     p->cb(1);
 e2:
-    if (func_02086dfc(2) == 0) goto b2;
+    if (Graphics_IsScreenFadeComplete(2) == 0) goto b2;
     gMenuGraphicsControl.f8 = 0;
 }

@@ -5,7 +5,7 @@ extern s32 Battle_GetContext(void);
 extern const char data_0211c64c[];
 extern void Unit_GetTilePosition(s32, u8 *, u8 *);
 extern void Map_GetCursorTile(u8 *, u8 *);
-extern void func_020e02b8(s32);
+extern void UiWindow_HideSharedMessageWindow(s32);
 extern void Battle_SetUnitSelectionEnabled(s32);
 extern void func_020a0798(s32);
 extern void func_0208ab40(s32, s32);
@@ -16,7 +16,7 @@ s32 func_0206b250(S *s)
     ScriptVm_ReadArguments(s, data_0211c64c, &a);
     Unit_GetTilePosition(a, &b1, &b0);
     Map_GetCursorTile(&b1, &b0);
-    func_020e02b8(0);
+    UiWindow_HideSharedMessageWindow(0);
     Battle_SetUnitSelectionEnabled(0);
     func_020a0798(4);
     func_0208ab40(a, 1);

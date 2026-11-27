@@ -32,7 +32,7 @@ extern s32 Obj_GetStateById(s32);
 extern void Obj_RequestOpenById(s32);
 extern void Obj_SetCurrentById(s32);
 extern void PartyMenu_UpdateTextPanel(PartyMenuViewContextAccess *);
-extern s32 func_020e02d4(s32);
+extern s32 UiWindow_GetSharedMessageWindowState(s32);
 extern s32 PartyMenu_CreateViewChoiceWindow(PartyMenuViewContextAccess *);
 extern void PartyMenu_UpdateChoiceAvailability(PartyMenuViewContextAccess *);
 extern void *PartyMenu_GetSlotObject(PartyMenuViewContextAccess *, s32);
@@ -67,7 +67,7 @@ s32 PartyMenu_ProcessViewRequest(PartyMenuViewContextAccess *self) {
                     PartyMenu_UpdateTextPanel(self);
                 }
             }
-            if (func_020e02d4(0) == 0) {
+            if (UiWindow_GetSharedMessageWindowState(0) == 0) {
                 return 0x11;
             }
             return 0xb;

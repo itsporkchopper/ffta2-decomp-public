@@ -30,7 +30,7 @@ extern s32 func_020f1aac(void);
 extern s32 func_020f1b68(void);
 extern void UiWindow_GetOrCreateNumericWindow(u32 z, Q *q);
 extern u32 Obj_GetStateById(u32 h);
-extern void func_020e639c(void);
+extern void UiWindow_RequestDefaultNumericWindowClose(void);
 extern void Obj_RequestCloseById(u32 h);
 extern s32 Obj_GetSelectedItemById(u32 h);
 extern void Obj_DestroyById(u32 *h);
@@ -101,13 +101,13 @@ out:
     for (;;) {
         switch (Obj_GetStateById(h)) {
         case 7:
-            func_020e639c();
+            UiWindow_RequestDefaultNumericWindowClose();
             Obj_RequestCloseById(h);
             r = Obj_GetSelectedItemById(h);
             break;
         case 9:
             r = -1;
-            func_020e639c();
+            UiWindow_RequestDefaultNumericWindowClose();
             Obj_RequestCloseById(h);
             break;
         case 5:

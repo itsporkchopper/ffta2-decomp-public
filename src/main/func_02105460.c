@@ -61,7 +61,7 @@ extern s32 MenuWidget_CreateCompositeMenu(u8, u16, void *, s32);
 extern s32 func_ov007_02141ca0(void *, s32);
 extern void MenuWidget_SetVariantSelector(s32);
 extern void MenuWidget_RequestGridDetailsHidden(s32, s32);
-extern void func_ov007_02141d7c(s32);
+extern void MenuWidget_RequestGridObjectTreeClose(s32);
 extern void Graphics_RequestScreenFade(s32, s32, s32, s32);
 
 s32 func_02105460(S *s, u32 st)
@@ -172,7 +172,7 @@ s32 func_02105460(S *s, u32 st)
         MenuWidget_RequestGridDetailsHidden(s->fa0, 0);
         break;
     case 15:
-        func_ov007_02141d7c(s->fa0);
+        MenuWidget_RequestGridObjectTreeClose(s->fa0);
         break;
     case 21:
         if (s->b0 != 0) {

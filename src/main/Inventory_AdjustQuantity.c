@@ -2,7 +2,7 @@
 #pragma opt_loop_invariants off
 #pragma opt_lifetimes off
 typedef struct { u16 id; s8 equippedCount; s8 ownedCount; } InventoryEntry;
-extern InventoryEntry *func_020f1234(u32, s32 *);
+extern InventoryEntry *Inventory_GetEntryArrayForItem(u32, s32 *);
 extern void Inventory_CompactEmptyQuantityEntries(u32);
 s32 Inventory_AdjustQuantity(u32 itemId, s32 quantityDelta)
 {
@@ -16,7 +16,7 @@ s32 Inventory_AdjustQuantity(u32 itemId, s32 quantityDelta)
     if (quantityDelta == 0) return r;
     if (itemId > 0x27a) itemId = 0x27a;
     if (itemId == 0) return 0;
-    groupEntries = func_020f1234(itemId, &entryCount);
+    groupEntries = Inventory_GetEntryArrayForItem(itemId, &entryCount);
     if (groupEntries == 0) return 0;
     entry = groupEntries;
     i = 0;

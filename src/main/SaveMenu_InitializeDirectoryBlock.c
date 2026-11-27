@@ -2,7 +2,7 @@
 
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void func_0210cf6c(s32 a);
-extern u32 func_0210cf7c(void);
+extern u32 SaveMenu_NextEncodingByte(void);
 
 typedef struct { u32 f0; u8 f4; u8 f5; s8 f6; s8 f7; u8 pad[0x24]; } E;
 
@@ -36,7 +36,7 @@ c:
     i = 0;
     goto c2;
 b2:
-    p[i + 0xc] = func_0210cf7c();
+    p[i + 0xc] = SaveMenu_NextEncodingByte();
     i++;
 c2:
     if (i < 0x20) goto b2;

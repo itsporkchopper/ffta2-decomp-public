@@ -15,7 +15,7 @@ extern s32 FileEntry_AreAllDone(void);
 extern void FileEntry_SetReadChunkSize(u32 a);
 extern u8 *Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern void func_0208a55c(s32 a, s32 b, s32 c);
+extern void Graphics_RequestScreenFadeFromFlags(s32 a, s32 b, s32 c);
 extern void Title_ProbeSaveAvailability(void *self, s32 *a, s32 *b);
 extern s32 func_0201d61c(void);
 extern s32 func_0201d62c(void);
@@ -71,7 +71,7 @@ void Title_Initialize(u8 *self)
     FileEntry_SetReadChunkSize(0x40000);
     Q = Mem_AllocFromHeap(6, 0x144, 3, 1);
     MI_CpuFill8(Q, 0, 0x144);
-    func_0208a55c(1, 0, 0);
+    Graphics_RequestScreenFadeFromFlags(1, 0, 0);
     Title_ProbeSaveAvailability(self, &linkedProbeResult, &directoryProbeResult);
     W32(0xf8) = linkedProbeResult;
     W32(0xfc) = directoryProbeResult;

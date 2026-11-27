@@ -88,7 +88,7 @@ extern void G3_LoadMtx43(u32);
 extern u32 G3X_GetPositionTestResult(void *, void *);
 extern u32 G3X_GetClipMtx(void *);
 extern void Graphics_AppendCommandRecord(void *, u32, u32);
-extern u32 func_0203c118(void);
+extern u32 Graphics_GetProjectionMatrixStorage(void);
 
 void func_ov000_01ffc76c(Src *p, u32 a1, u16 *a2, u32 a3, u32 a5, u32 a6, u32 a9, u32 a10, u32 a11)
 {
@@ -160,6 +160,6 @@ void func_ov000_01ffc76c(Src *p, u32 a1, u16 *a2, u32 a3, u32 a5, u32 a6, u32 a9
     *(vu32 *)0x4000448 = 1;
     if (flag == 0) return;
     *(vu32 *)0x4000440 = 0;
-    G3_LoadMtx44(func_0203c118());
+    G3_LoadMtx44(Graphics_GetProjectionMatrixStorage());
     *(vu32 *)0x4000440 = 2;
 }

@@ -64,7 +64,7 @@ extern void MenuWidget_StepGridScroll(P *p);
 extern BOOL func_ov007_02141cdc(u32 o);
 extern void MenuWidget_SetIconGridInputSuppressed(u32 o, u32 v);
 extern void UiTextPanel_HideById(u32 a);
-extern void func_ov007_02141d7c(u32 o);
+extern void MenuWidget_RequestGridObjectTreeClose(u32 o);
 extern BOOL MenuWidget_CanProcessGridInput(P *p);
 extern u32 Pad_GetPressed(void);
 extern u32 Touch_GetFlags(void);
@@ -282,7 +282,7 @@ c1:
             goto c2;
 b2:
             if (p->obj[i] != 0) {
-                func_ov007_02141d7c(p->obj[i]);
+                MenuWidget_RequestGridObjectTreeClose(p->obj[i]);
             }
             i++;
 c2:

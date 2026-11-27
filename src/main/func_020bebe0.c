@@ -64,7 +64,7 @@ extern void Obj_ClearCurrentById(u32 h);
 extern void UiTextPanel_HideById(s32 a);
 extern void func_020e086c(u32 a);
 extern void HelpWindow_RequestClose(void);
-extern void func_020e639c(void);
+extern void UiWindow_RequestDefaultNumericWindowClose(void);
 extern void MsgGroup_Unload(s32 a);
 extern u32 Unit_GetProperty(u32 a, u32 b);
 extern u8 *AbilityData_GetRecord(u32 a);
@@ -206,7 +206,7 @@ void func_020bebe0(S *s)
         s->f5bc = 7;
         UiTextPanel_HideById(0x10);
         func_020e086c(data_02131100);
-        func_020e639c();
+        UiWindow_RequestDefaultNumericWindowClose();
         HelpWindow_RequestClose();
         break;
     case 7: {

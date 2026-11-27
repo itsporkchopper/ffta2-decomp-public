@@ -34,7 +34,7 @@ extern void func_020a67a4(void *, s32, s32, s32);
 extern void MenuGraphics_DrawSubSpriteGroup(u8 *, s32, s32, s32, u8, s8);
 extern s32 func_020e6d78(void *);
 extern s32 UnitActor_GetStatusIconIndex(u32, u32);
-extern u8 func_020e6f28(u32);
+extern u8 UnitActor_GetStatusIconPaletteIndex(u32);
 extern u32 func_020e6d14(void *);
 extern void Obj_DestroyById(void *);
 extern s32 FX_ModS32(s32, s32);
@@ -108,7 +108,7 @@ body:
             if ((e->f24 == 1 || r6 != 0) && r4 != -1) {
                 r9 = (s8)(i + 8);
                 if (e->f24 == 1) r9 = -1;
-                MenuGraphics_DrawSubSpriteGroup(FC + ((r4 + 0xf) << 3), 0x14, 0x68, r9, 2, func_020e6f28(r4));
+                MenuGraphics_DrawSubSpriteGroup(FC + ((r4 + 0xf) << 3), 0x14, 0x68, r9, 2, UnitActor_GetStatusIconPaletteIndex(r4));
             }
             r9 = func_020e6d14(e->f10);
             r4 = FX_ModS32(r9, 10);
@@ -141,7 +141,7 @@ body:
             }
         } else {
             if (r6 != 0 && r4 != -1) {
-                MenuGraphics_DrawSubSpriteGroup(FC + ((r4 + 0xf) << 3), (s16)(e->h4 - 8), (s16)(e->f26 + 0x86), (s8)(i + 8), 1, func_020e6f28(r4));
+                MenuGraphics_DrawSubSpriteGroup(FC + ((r4 + 0xf) << 3), (s16)(e->h4 - 8), (s16)(e->f26 + 0x86), (s8)(i + 8), 1, UnitActor_GetStatusIconPaletteIndex(r4));
             }
         }
     }

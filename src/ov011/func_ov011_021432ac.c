@@ -14,7 +14,7 @@ typedef struct {
 } G;
 
 extern G gMenuUnitListRuntimeHeader;
-extern void func_ov011_021429fc(Ent *);
+extern void MenuUnitSprite_ReleaseEntryAnimation(Ent *);
 extern void Mem_Free(void *);
 
 void func_ov011_021432ac(void) {
@@ -23,7 +23,7 @@ void func_ov011_021432ac(void) {
     s32 i = 0;
     goto cond;
 body:
-    func_ov011_021429fc(e);
+    MenuUnitSprite_ReleaseEntryAnimation(e);
     i++;
     e++;
 cond:

@@ -30,7 +30,7 @@ extern void EventScript_StartQueuedModeScript(s32);
 extern s32 func_020a9904(void);
 extern void func_020af770(u32);
 extern void func_020917dc(s32);
-extern s32 func_020a9fd4(void);
+extern s32 MenuGraphics_PollSharedResourceFadeIn(void);
 extern void ClanPub_Create(u32, u32);
 extern u8 ClanPub_GetCloseStatus(void);
 extern void ClanPub_CopySnapshot(u8 *);
@@ -127,7 +127,7 @@ void func_020f87d0(u32 *self)
         func_020917dc(2);
         self[2] = 7;
     case 7:
-        if (func_020a9fd4() == 0) return;
+        if (MenuGraphics_PollSharedResourceFadeIn() == 0) return;
         if (EventScript_IsQueueActive() != 0) return;
         ClanPub_Create(data_02131b7c.q->h4, data_02131b7c.q->f678);
         self[2] = 8;

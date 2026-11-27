@@ -9,7 +9,7 @@ extern void GXx_SetMasterBrightness_(s32 a, s32 b);
 extern void func_020894f8(s32 a);
 extern void Battle_StartWorkerPauseTask(void);
 extern void EfxPool_RequestSharedResourceCleanup(void);
-extern BOOL func_0209c640(void);
+extern BOOL EventMessage_IsSegmentedTextPanelTaskAbsent(void);
 extern s32 func_0206fa20(void);
 extern s32 EfxPool_PollSharedResourceCleanup(void);
 extern void EventScript_FinalizeTaskContext(R *r);
@@ -47,7 +47,7 @@ void func_0209c73c(R *r)
         o->st = 3;
         return;
     case 3:
-        if (func_0209c640() == 0) return;
+        if (EventMessage_IsSegmentedTextPanelTaskAbsent() == 0) return;
         if (func_0206fa20() == 0) return;
         if (EfxPool_PollSharedResourceCleanup() == 0) return;
         func_020894f8(0);

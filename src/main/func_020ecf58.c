@@ -10,7 +10,7 @@ extern u8 *Battle_GetContext(void);
 extern s32 UnitActor_FindUnitAtTile(void *a, s32 x, s32 z);
 extern s32 func_02063414(s32 a, s32 b);
 extern u32 Unit_GetBattleSlotProperty(s32 w, s32 id);
-extern s32 func_0205d368(u8 *buf, s32 w, u32 a, u32 b);
+extern s32 Unit_GetFootprintTiles(u8 *buf, s32 w, u32 a, u32 b);
 extern s32 func_02065d94(s32 w);
 extern s32 func_02065fb4(s32 w);
 extern u32 Unit_GetProperty(s32 w, s32 id);
@@ -83,7 +83,7 @@ loop:
         u32 q1, q2;
         q1 = Unit_GetBattleSlotProperty(w, 0x2e);
         q2 = Unit_GetBattleSlotProperty(w, 0x2f);
-        n = func_0205d368(buf, w, q1 & 0xff, q2 & 0xff);
+        n = Unit_GetFootprintTiles(buf, w, q1 & 0xff, q2 & 0xff);
     }
     if (func_02065d94(w) != 0) {
         bound = 0x80000;

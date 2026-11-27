@@ -14,7 +14,7 @@ extern void GXS_SetGraphicsMode(s32);
 extern void GX_SetGraphicsMode(s32, s32, s32);
 extern void GX_SetBankForLCDC(s32);
 extern s32 DualScreen3D_IsEffectActive(void);
-extern s32 func_02086dfc(s32);
+extern s32 Graphics_IsScreenFadeComplete(s32);
 extern void Graphics_ConfigureDualScreenHBlankLayerSplit(s32, s32, s32);
 
 void DualScreen3D_SwapOnVBlank(void)
@@ -35,7 +35,7 @@ void DualScreen3D_SwapOnVBlank(void)
             s->d = (s->d & ~0x1f00) | 0x400;
             s->c = (s->c & 0x43) | 0x84 | 0x4000;
         }
-        if (DualScreen3D_IsEffectActive() != 0 && func_02086dfc(3) != 0) {
+        if (DualScreen3D_IsEffectActive() != 0 && Graphics_IsScreenFadeComplete(3) != 0) {
             GX_SetGraphicsMode(0xe, 5, 1);
         } else {
             GX_SetGraphicsMode(1, 5, 1);
@@ -50,7 +50,7 @@ void DualScreen3D_SwapOnVBlank(void)
             Sub *s = (Sub *)0x4001000;
             s->d = (s->d & ~0x1f00) | 0x1000;
         }
-        if (DualScreen3D_IsEffectActive() != 0 && func_02086dfc(3) != 0) {
+        if (DualScreen3D_IsEffectActive() != 0 && Graphics_IsScreenFadeComplete(3) != 0) {
             GX_SetGraphicsMode(0xa, 5, 1);
         } else {
             GX_SetGraphicsMode(1, 5, 1);

@@ -65,7 +65,7 @@ extern s32 func_020efb70(void *, u32);
 typedef struct { u32 f0 : 1; u32 f1 : 1; u32 f2 : 1; } Gf;
 extern Gf *func_020a0c74(void);
 extern void PartyMenu_BeginLinkedWindowHide(void *);
-extern void func_ov011_021394a0(void *, void *);
+extern void PartyMenu_EquipSelectedBankedItem(void *, void *);
 extern u32 PartyMenu_SelectItemValidationMessageId(u32, u32);
 
 s32 func_ov011_02139740(Obj *o, Msg *m)
@@ -143,7 +143,7 @@ s32 func_ov011_02139740(Obj *o, Msg *m)
             o->h212 = 0xcb2a;
             return 2;
         }
-        func_ov011_021394a0(o, m);
+        PartyMenu_EquipSelectedBankedItem(o, m);
         return 0;
     }
     o->h212 = 0xffff;

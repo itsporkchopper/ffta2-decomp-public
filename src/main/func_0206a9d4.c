@@ -22,7 +22,7 @@ extern const char data_0211c61c[];
 extern const char data_0211c620[];
 extern const char data_0211c624[];
 extern void BattleCalc_AcquireRuntime(s32);
-extern s32 func_020701f8(s32);
+extern s32 BattleCalc_IsRuntimeReady(s32);
 extern void BattleCalc_Release(s32);
 extern void Sound_PlayBattleEffect(s32);
 extern s32 Unit_GetDirection(s32);
@@ -32,7 +32,7 @@ extern s32 UnitActor_IsQueueEmptyByUnit(s32, s32);
 extern void Unit_SetFlag(s32, s32, s32);
 extern s32 Unit_GetProperty(s32, s32);
 extern s32 func_020adbe4(void);
-extern void func_020ad788(void);
+extern void MenuGraphics_ReloadCachedUnitResources(void);
 extern void UnitActor_QueueStateAnimationByUnit(s32, s32, s32);
 extern s32 Unit_GetNthWeapon(s32, s32);
 extern s32 func_020621f8(s32);
@@ -54,13 +54,13 @@ extern void BattleSlot_UpdateDerivedProperties(void);
 extern void func_0206d530(void);
 extern void func_020e70fc(void);
 extern void func_020e70ac(void);
-extern void func_020ada80(void);
+extern void MenuGraphics_ResetUnitAnimationAndRefreshStripTransfers(void);
 extern s32 func_020634ec(s32);
 extern s32 BattleCalc_CallFunction();
 extern s32 func_02062464(s32);
 extern s32 abs(s32);
 extern void func_0206cf80(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void func_020adb38(void);
+extern void MenuGraphics_EnableUnitAnimationAdvance(void);
 extern s32 UnitType_FindAbilityEntryIndex(s32, s32);
 extern void func_0206c760(s32, s32, s32, s32);
 extern s32 UnitActor_AreAllQueuesEmpty(s32);
@@ -82,7 +82,7 @@ s32 func_0206a9d4(void *self)
     done = 0;
     BattleCalc_AcquireRuntime(Battle_GetContext() + 0x6c + 0xc400);
     for (;;) {
-        if (func_020701f8(Battle_GetContext() + 0x6c + 0xc400) != 0) break;
+        if (BattleCalc_IsRuntimeReady(Battle_GetContext() + 0x6c + 0xc400) != 0) break;
         (*(T **)(Battle_GetContext() + 0xc90c))->f0c(1);
     }
     if (cmd > 12) goto A;
@@ -120,7 +120,7 @@ B:
         Unit_SetFlag(a, 2, 0);
         *(s16 *)(a + 0x34) = Unit_GetProperty(a, 0x1e);
         if (func_020adbe4() != 0) {
-            func_020ad788();
+            MenuGraphics_ReloadCachedUnitResources();
         }
         UnitActor_QueueStateAnimationByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a, 0);
         goto c2;
@@ -189,7 +189,7 @@ B:
     }
     L6: {
         s32 r4, r7, r9, r10, r11, q6, q5, q4;
-        func_020ada80();
+        MenuGraphics_ResetUnitAnimationAndRefreshStripTransfers();
         func_020e7098();
         done = func_020634ec(a);
         if (cmd == 0xc) {
@@ -218,7 +218,7 @@ B:
                       q4 + 0x4c0 + 0xc000, Battle_GetContext() + 0xb4 + 0xc400, done);
         func_020e70fc();
         func_020e70ac();
-        func_020adb38();
+        MenuGraphics_EnableUnitAnimationAdvance();
         goto Lend;
     }
     L15:

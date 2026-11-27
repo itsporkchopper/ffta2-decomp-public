@@ -14,7 +14,7 @@ typedef struct {
     s8 cnt;
 } Self;
 
-extern void func_ov011_021429fc(P *);
+extern void MenuUnitSprite_ReleaseEntryAnimation(P *);
 extern void PartyMenu_SelectUnitEntry(Self *, P *);
 extern void Unit_ClearEquipmentSlots(void *);
 extern void Unit_ClearRecord(void *);
@@ -31,7 +31,7 @@ void func_ov011_02140548(Self *self) {
 b1:
     if (p->w0 == self->arr[i]->w0) {
         r4 = i;
-        func_ov011_021429fc(p);
+        MenuUnitSprite_ReleaseEntryAnimation(p);
         self->p6c->w0 = 0;
         self->arr[i] = 0;
         goto d1;

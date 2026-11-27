@@ -2,15 +2,15 @@
 
 typedef struct { u8 pad[7]; u8 f7; } E;
 
-extern s32 func_020c4b88(E *a, E *b);
-extern s32 func_020c4b6c(E *a, E *b);
+extern s32 Battle_CompareAiTileCandidatesByPrimaryMode(E *a, E *b);
+extern s32 Battle_CompareAiTileCandidatesBySecondaryMode(E *a, E *b);
 
 s32 func_020c4ba4(E *a, E *b)
 {
     u32 aa, bb;
-    s32 r = func_020c4b88(a, b);
+    s32 r = Battle_CompareAiTileCandidatesByPrimaryMode(a, b);
     if (r == 0) {
-        r = func_020c4b6c(a, b);
+        r = Battle_CompareAiTileCandidatesBySecondaryMode(a, b);
     }
     if (r != 0) {
         return r;

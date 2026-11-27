@@ -35,7 +35,7 @@ typedef struct {
     St *st;
 } Obj;
 
-extern void func_ov011_021346bc(void *, u32);
+extern void PartyMenu_EnsureAndClearWindowStorage(void *, u32);
 extern u32 Heap_AllocById(u32, u32);
 extern u32 *UiElement_FindById(void *, u32);
 extern s32 func_0208ac10(void);
@@ -51,7 +51,7 @@ s32 func_ov011_0213ad00(Obj *o)
     s32 v;
     u16 *a;
 
-    func_ov011_021346bc(o, 0x54);
+    PartyMenu_EnsureAndClearWindowStorage(o, 0x54);
     st = o->st;
     st->w50 = Heap_AllocById(1, 0x3200);
     st->p[0] = UiElement_FindById(o->f24, 0xa);

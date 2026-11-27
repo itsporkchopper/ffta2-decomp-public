@@ -9,7 +9,7 @@ extern struct { u8 pad[0x864]; u32 f0 : 1; u32 f1 : 1; u32 f2 : 1; u32 f3 : 1; u
 extern struct { u32 pad[7]; u32 f1c; } data_02130174x;
 extern u32 data_02130174[];
 extern void func_020adc24(void);
-extern void func_020ada80(void);
+extern void MenuGraphics_ResetUnitAnimationAndRefreshStripTransfers(void);
 extern void Bg_SetSubScroll(s32, s32, s32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void EventScript_ReadSelectedMessageRecord(u32 *);
@@ -58,7 +58,7 @@ void func_020aecb4(Ctx *c)
     r4 = 0xc0000;
     r5 = 0x1800;
     func_020adc24();
-    func_020ada80();
+    MenuGraphics_ResetUnitAnimationAndRefreshStripTransfers();
     Bg_SetSubScroll(3, r6, 0xc0);
     MI_CpuFill8(&A, r6, 0x28);
     A.f18 = 1;

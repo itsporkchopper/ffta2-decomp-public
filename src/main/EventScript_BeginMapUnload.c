@@ -2,14 +2,14 @@
 
 typedef struct { u8 b0; u8 b1; } S;
 
-extern S *func_020894a8(void);
+extern S *EventScript_GetSceneLoadParameters(void);
 extern void Map_RequestUnload(void);
 extern void EfxMapController_ReleaseResources(void);
 extern void EventScript_FreeStateBuffer(void);
 
 void EventScript_BeginMapUnload(void)
 {
-    S *s = func_020894a8();
+    S *s = EventScript_GetSceneLoadParameters();
     Map_RequestUnload();
     if (s->b1 == 0) {
         return;

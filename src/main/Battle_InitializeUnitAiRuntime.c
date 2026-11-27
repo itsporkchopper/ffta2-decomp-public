@@ -10,13 +10,13 @@ extern P data_02131168;
 extern const char data_0211d4cc[];
 extern B *Battle_GetContext(void);
 extern void BattleCalc_AcquireRuntime(void *);
-extern s32 func_020701f8(void *);
+extern s32 BattleCalc_IsRuntimeReady(void *);
 extern R *UnitActor_FindByUnit(void *, s32);
 extern void func_02090140(u8 *, u8 *);
 extern s32 func_02092664(s32, s32);
 extern void func_020926cc(s32, s32);
-extern void func_0209277c(s32);
-extern s32 func_020927b4(s32);
+extern void Battle_EnqueueTileSearchRequest(s32);
+extern s32 Battle_IsTileSearchRequestQueued(s32);
 extern T *Mem_AllocHeap5(s32);
 extern void MI_CpuFill8(void *, s32, s32);
 extern s32 Unit_GetBattleSlotProperty(s32, s32);
@@ -59,11 +59,11 @@ void Battle_InitializeUnitAiRuntime(s32 p0, O *p1, s32 p2)
         func_02090140(&c1, &c0);
         r6->fc0 = func_02092664(c1, c0);
         func_020926cc(r6->fc0, p0);
-        func_0209277c(r6->fc0);
+        Battle_EnqueueTileSearchRequest(r6->fc0);
     }
     one = 1;
 l0:
-    if (func_020927b4(r6->fc0) != 0) {
+    if (Battle_IsTileSearchRequestQueued(r6->fc0) != 0) {
         p1->fn(one);
         goto l0;
     }
@@ -142,7 +142,7 @@ c1:
 l4:
     p1->fn(1);
 c4:
-    if (func_020701f8((u8 *)Battle_GetContext() + 0xc46c) == 0) goto l4;
+    if (BattleCalc_IsRuntimeReady((u8 *)Battle_GetContext() + 0xc46c) == 0) goto l4;
     t->f1c = Mem_AllocFromHeap(0xc, 0x1700, 4, 0);
     MI_CpuFill8((void *)t->f1c, 0xff, 0x1700);
     func_02082a98(Battle_GetContext());

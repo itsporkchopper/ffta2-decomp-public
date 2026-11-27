@@ -18,7 +18,7 @@ extern s32 MenuGraphics_FinishResourceLoad(void *o);
 extern s32 MenuGraphics_FinishCharacterLoad(void *o);
 extern s32 MenuGraphics_FinishTilemapLoad(void *o);
 extern s32 MenuGraphics_FinishSpriteLoad(void *o);
-extern void func_0210414c(void);
+extern void MenuGraphics_UpdateSubTilemapSectionMasks(void);
 extern void MenuGraphics_UploadSubBgPalette(void *o);
 extern void *Mem_AllocSigned(s32 a, s32 b);
 extern void MenuGraphics_ReleaseSubBgPalette(void *o, s32 a);
@@ -116,7 +116,7 @@ top:
         w->wait(1);
         goto top;
     }
-    func_0210414c();
+    MenuGraphics_UpdateSubTilemapSectionMasks();
     MI_CpuCopy8(U(data_021323d8, 0x14) + 0x1a2, data_02132244, 0x1e);
     MI_CpuCopy8(U(data_021323d8, 0x14) + 0x1a2, data_02132262, 0x1e);
     MenuGraphics_UploadSubBgPalette(data_021323d8);

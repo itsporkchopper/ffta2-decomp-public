@@ -25,23 +25,23 @@ extern u8 (data_02130768[]);
 extern u8 (data_02130769[]);
 extern s16 (data_0211d2bc[]);
 extern struct { u8 pad[0x10]; s32 f10; s32 f14; u8 pad2[0x58 - 0x18]; } data_02130174;
-extern s32 func_020a87e8(void);
+extern s32 MenuGraphics_PollCachedUnitResourceLoads(void);
 extern s32 FileEntry_IsDone(u32);
 extern void FileEntry_Close(u32);
 extern void Mem_FreeThunk(u32);
 extern void Sound_PlayMenuEffect(s32);
 extern void MenuGraphics_ShiftUnitStripEntries(u32, void *, s32);
-extern void func_020a5eb8(void);
-extern void func_020adb38(void);
+extern void MenuGraphics_UpdateUnitAnimationAndPalettes(void);
+extern void MenuGraphics_EnableUnitAnimationAdvance(void);
 extern void func_020a5a88(void);
 extern void MenuGraphics_ClearStatusTextObject(void);
 extern void func_020a6b64(s32);
-extern u32 func_020a5970(u32);
-extern u32 func_020a5bb4(u32);
+extern u32 MenuGraphics_FindUnitResourceSlot(u32);
+extern u32 MenuGraphics_FindUnitResourceBufferIndex(u32);
 extern void MenuGraphics_ResetUnitResourceSlot(u32);
 extern s32 Array_ContainsPointer(u32, void *, s32);
-extern void func_020a5e60(u32);
-extern void func_020a5dec(void *);
+extern void MenuGraphics_ReleaseUnitTransferSlot(u32);
+extern void MenuGraphics_EnsureUnitStripTransfers(void *);
 extern u32 Unit_GetProperty(u32, s32);
 extern s32 FX_DivS32(s32, s32);
 extern void MenuGraphics_RebuildUnitStatusIconSelection(void *, u32);
@@ -78,7 +78,7 @@ void func_020a88d8(void)
     u8 found5;
     E *e;
 //ENDDECL
-    if (func_020a87e8() == 0) return;
+    if (MenuGraphics_PollCachedUnitResourceLoads() == 0) return;
     i0 = 0;
     goto cq;
 bq:
@@ -150,7 +150,7 @@ c1b:
             data_02130510.fb3 = 1;
         }
         data_02130510.f1b8 = 0x2000;
-        func_020a5eb8();
+        MenuGraphics_UpdateUnitAnimationAndPalettes();
         data_02130510.fb11 = 0;
         return;
     case 2:
@@ -187,7 +187,7 @@ c2:
         if (res != 0) {
             data_02130510.f6bc = 1;
             data_02130510.f1b0 = 1;
-            func_020adb38();
+            MenuGraphics_EnableUnitAnimationAdvance();
             func_020a5a88();
             goto L1;
         }
@@ -242,8 +242,8 @@ c3c:
         goto c3d;
 b3d:
         h = x->ids[i3];
-        k = func_020a5970(h);
-        a = &data_0213050c->a[func_020a5bb4(h)];
+        k = MenuGraphics_FindUnitResourceSlot(h);
+        a = &data_0213050c->a[MenuGraphics_FindUnitResourceBufferIndex(h)];
         if (x->fl[i3].f0 == 1 || x->fl[i3].f1 == 1) {
             if (x->fl[i3].f2 == 0) a->f2e0 = 0;
         }
@@ -256,12 +256,12 @@ c3d:
         goto c3e;
 b3e:
         if (Array_ContainsPointer(data_02130510.e[i3].key, x->n34, 9) == 0) {
-            func_020a5e60(data_02130510.e[i3].key);
+            MenuGraphics_ReleaseUnitTransferSlot(data_02130510.e[i3].key);
         }
         i3++;
 c3e:
         if (i3 < 9) goto b3e;
-        func_020a5dec(x->n34);
+        MenuGraphics_EnsureUnitStripTransfers(x->n34);
         kk = 0;
         i3 = 0;
         goto c3f;

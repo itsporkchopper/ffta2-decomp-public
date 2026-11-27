@@ -12,7 +12,7 @@ extern u8 *UiWindow_GetTextRequestDescriptor(void *);
 extern void UiWindow_ReplaceTextRequestMessage(void *, u32);
 extern void UiWindow_OpenRequest(void *);
 extern void *UiWindow_GetRequestObjectId(void *);
-extern void func_02054f48(void *, s32);
+extern void Obj_SetWindowFrameColorPreset(void *, s32);
 
 void UiWindow_ReplaceAlternatingTextRequest(u32 a, M *m)
 {
@@ -64,6 +64,6 @@ void UiWindow_ReplaceAlternatingTextRequest(u32 a, M *m)
     UiWindow_ReplaceTextRequestMessage(h, a);
     UiWindow_OpenRequest(h);
     if (m->b0 == 0) {
-        func_02054f48(UiWindow_GetRequestObjectId(h), 0);
+        Obj_SetWindowFrameColorPreset(UiWindow_GetRequestObjectId(h), 0);
     }
 }

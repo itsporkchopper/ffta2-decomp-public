@@ -5,7 +5,7 @@ extern P *AbilityData_GetRecord(u32 a);
 extern u32 Battle_GetContext(void);
 extern u32 UnitActor_FindByUnit(u32 a, u32 b);
 extern u32 Battle_FindFilteredUnitAtFootprintTile(u32 self, u32 a, u32 b, u32 c, u32 e);
-extern O *func_020c0dd0(u32 *s, u32 a, u32 b);
+extern O *Battle_FindAiAbilityUnitRecord(u32 *s, u32 a, u32 b);
 extern s32 func_020c0df0(u32 *s, u32 a, u32 b, O *o);
 extern s32 func_020c0b90(u32 *s, u32 a, u8 *p, u32 n);
 extern s32 func_02062228(u32 a, u32 b);
@@ -41,7 +41,7 @@ body:
     {
         t = Battle_FindFilteredUnitAtFootprintTile(g, a[i * 2], a[i * 2 + 1], e, f);
         if (t == 0) goto next;
-        o = func_020c0dd0(s, d3, t);
+        o = Battle_FindAiAbilityUnitRecord(s, d3, t);
         if (o == 0) goto next;
         if (o->f20 & 0x200) goto next;
         if (o->f20 & 8) return 0;

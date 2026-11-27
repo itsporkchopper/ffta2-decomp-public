@@ -97,7 +97,7 @@ extern s32 func_020ef500(s32 a);
 extern s32 func_020ef4c8(s32 a, s32 b);
 extern void Text_FormatEncodedValue(void *a, void *b);
 extern s32 G2S_GetBG0ScrPtr(void);
-extern void func_020eaaa8(void *o, s32 f);
+extern void MenuGraphics_ApplySubBgTilemapVariant(void *o, s32 f);
 extern void Bg_SetSubScroll(s32 a, s32 b, s32 c);
 extern void MenuGraphics_QueueSubOam(void);
 
@@ -359,7 +359,7 @@ c1:
                         if (h != -1) Obj_DestroyById(data_0211e2d8);
                     }
                     data_0211e2d4[1] = Obj_CreateTileText(&q);
-                    func_020eaaa8(data_02131a30.f1c + G2S_GetBG0ScrPtr(), v);
+                    MenuGraphics_ApplySubBgTilemapVariant(data_02131a30.f1c + G2S_GetBG0ScrPtr(), v);
                 } else {
                     if (data_0211e2d4[1] != -1) Obj_DestroyById(data_0211e2d8);
                 }

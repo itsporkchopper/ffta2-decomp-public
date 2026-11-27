@@ -32,7 +32,7 @@ typedef struct P {
 typedef struct T { u8 b[16]; } T;
 
 extern T data_0211b064[];
-extern P *func_020de0cc(void);
+extern P *UiWindow_FindActiveSharedMessageWindow(void);
 extern P *func_020de134(s32 a);
 extern void func_020de188(P *p, s32 a);
 extern s32 Unit_GetProperty(s32 o, s32 n);
@@ -59,7 +59,7 @@ s32 func_020e007c(s32 a, s32 b, Opt *c)
     volatile void *q = 0;
 
     if (b == 0) return 0;
-    p = func_020de0cc();
+    p = UiWindow_FindActiveSharedMessageWindow();
     if (c == 0 || (h = c->h0) == 0) h = (u16)Unit_GetProperty(b, 9);
     if (c) f2 = c->f2; else f2 = 0;
     if (c) f3 = c->f3; else f3 = 0;

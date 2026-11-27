@@ -17,7 +17,7 @@ extern void EfxNode_ProcessClearCommand(void *p);
 extern void EfxElementResource_Copy(void *p, s32 n);
 extern void Efx_ReadOrCreateResourcePayload(void *p);
 extern void Efx_IgnoreResourceCommand(void *p);
-extern void func_02029cf8(s32 a, s32 b, s32 c);
+extern void EfxTransform_SetSharedAttachmentOffset(s32 a, s32 b, s32 c);
 extern u8 data_0212896c[];
 typedef struct { u16 id; u16 commandId; u32 v; u8 payload[4]; } EfxResourceCommandPrefix;
 void Efx_ParseResourceCommand(EfxResourceCommandPrefix *chunk, s32 chunkBytes)
@@ -56,7 +56,7 @@ void Efx_ParseResourceCommand(EfxResourceCommandPrefix *chunk, s32 chunkBytes)
         MI_CpuCopy8(chunk->payload + 1, &c, 4);
         MI_CpuCopy8(chunk->payload + 5, &d, 4);
         MI_CpuCopy8(chunk->payload + 9, &e, 4);
-        if (a == 0) func_02029cf8(0, (s8)c, (s8)d);
+        if (a == 0) EfxTransform_SetSharedAttachmentOffset(0, (s8)c, (s8)d);
         break;
     }
 }

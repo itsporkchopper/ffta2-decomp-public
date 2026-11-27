@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void func_020e6448(void);
+extern void UiWindow_IsDefaultNumberAnimationComplete(void);
 
 void func_02099098(void)
 {
-    func_020e6448();
+    UiWindow_IsDefaultNumberAnimationComplete();
 }

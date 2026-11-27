@@ -6,7 +6,7 @@ extern u32 Rand_NextU32(u32 a, void *b, u32 c);
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 extern u32 SaveMenu_CalculateBlockChecksum(void *p, u32 n);
 extern void func_0210cf6c(s32 a);
-extern u32 func_0210cf7c(void);
+extern u32 SaveMenu_NextEncodingByte(void);
 
 void func_0210d6f4(u8 *p, void *src)
 {
@@ -23,7 +23,7 @@ void func_0210d6f4(u8 *p, void *src)
     i = 0;
     goto c;
 b:
-    q[i] = q[i] + func_0210cf7c();
+    q[i] = q[i] + SaveMenu_NextEncodingByte();
     i++;
 c:
     if (i < 0x3400) goto b;

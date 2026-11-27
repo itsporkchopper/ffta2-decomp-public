@@ -6,7 +6,7 @@ extern s8 Rand_NextU32(u32);
 extern void MI_CpuCopy8(u32 a, u8 *b, u32 n);
 extern u32 SaveMenu_CalculateBlockChecksum(S *s, u32 n);
 extern void func_0210cf6c(s32 v);
-extern u8 func_0210cf7c(void);
+extern u8 SaveMenu_NextEncodingByte(void);
 
 void SaveMenu_BuildEncodedSecondaryBlock(S *s, u32 src)
 {
@@ -22,7 +22,7 @@ void SaveMenu_BuildEncodedSecondaryBlock(S *s, u32 src)
     i = 0;
     goto cond;
 body:
-    d[i] = d[i] + func_0210cf7c();
+    d[i] = d[i] + SaveMenu_NextEncodingByte();
     i++;
 cond:
     if (i < 0x1600) goto body;

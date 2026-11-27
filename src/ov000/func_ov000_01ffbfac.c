@@ -86,7 +86,7 @@ extern u32 Graphics_AdvancePolygonId(void);
 extern void G3_LoadMtx44(void *);
 extern void G3_LoadMtx43(void *);
 extern void G3_MultTransMtx33(u32, Qd *);
-extern void *func_0203c118(void);
+extern void *Graphics_GetProjectionMatrixStorage(void);
 extern u32 G3X_GetClipMtx(void *);
 extern void MI_Copy64B(void *, void *);
 extern void Graphics_AppendTypedCommandRecord(void *, u32, u32, u32);
@@ -124,7 +124,7 @@ void func_ov000_01ffbfac(Src *p, u32 a1, Qd *q, s32 hw, s16 hh, u16 w1, Uv *uv, 
     do { } while (G3X_GetClipMtx((u8 *)r4 + 0x14) != 0);
     *(vu32 *)0x4000448 = 1;
     *(vu32 *)0x4000440 = 0;
-    G3_LoadMtx44(func_0203c118());
+    G3_LoadMtx44(Graphics_GetProjectionMatrixStorage());
     *(vu32 *)0x4000440 = 2;
     x = hw >> 5;
     nx = -x;

@@ -5,7 +5,7 @@ extern void MI_CpuFill8(void *, u32, u32);
 extern s32 Unit_GetBattleSlotProperty(u32, u32);
 extern s32 Unit_TestFlagSafe(u32, u32);
 extern BOOL func_02063414(u32, u32);
-extern s32 func_0205d368(u8 *, u32, u32, u32);
+extern s32 Unit_GetFootprintTiles(u8 *, u32, u32, u32);
 extern BOOL func_02062228(u32, u32);
 extern void Dir_GetDelta(u32, s8 *, s8 *);
 extern BOOL Unit_FootprintContainsTile(u32, u32, u8, u8, u8);
@@ -44,7 +44,7 @@ ibody:
     if (!func_02063414(o, e)) goto inext;
     x = (u8)Unit_GetBattleSlotProperty(e, 0x2e);
     y = (u8)Unit_GetBattleSlotProperty(e, 0x2f);
-    cntj = func_0205d368(pair, e, x, y);
+    cntj = Unit_GetFootprintTiles(pair, e, x, y);
     flag = func_02062228(o, e);
     j = 0;
     goto jcond;

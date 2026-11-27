@@ -20,7 +20,7 @@ extern u8 *Unit_GetProperty(s32, s32);
 extern s32 Unit_GetBattleSlotProperty(s32, s32);
 extern u8 Dir_FromDelta(s8, s8);
 extern void BattleCalc_AcquireRuntime(void *);
-extern s32 func_020701f8(void *);
+extern s32 BattleCalc_IsRuntimeReady(void *);
 extern void BattleCalc_Release(void *);
 extern u32 func_0207b874(void);
 extern void func_0207bbfc(u32, void *, void *, s32, s32, s32, s32, s32);
@@ -50,7 +50,7 @@ s32 func_0206c458(void *s)
     h[0xa] = Dir_FromDelta((s8)x, (s8)y);
     BattleCalc_AcquireRuntime((u8 *)Battle_GetContext() + 0xc46c);
     for (;;) {
-        if (func_020701f8((u8 *)Battle_GetContext() + 0xc46c) != 0) break;
+        if (BattleCalc_IsRuntimeReady((u8 *)Battle_GetContext() + 0xc46c) != 0) break;
         Battle_GetContext()->vt->f(1);
     }
     {

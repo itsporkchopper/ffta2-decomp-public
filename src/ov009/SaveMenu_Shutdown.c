@@ -20,8 +20,8 @@ extern void *gSaveMenuRewriteSourceBuffer;
 extern u32 data_0212f280;
 
 extern void SndPlayer_FadeVolume(void *a, s32 b, s32 c);
-extern void func_0208a55c(s32 a, s32 b, s32 c);
-extern s32 func_0208a5bc(void);
+extern void Graphics_RequestScreenFadeFromFlags(s32 a, s32 b, s32 c);
+extern s32 Graphics_IsLastRequestedScreenFadeComplete(void);
 extern void SndPlayer_UnloadArchive(void *a);
 extern void OS_ReleaseLockID(u32 a);
 extern void func_0201f698(s32 a);
@@ -47,10 +47,10 @@ void SaveMenu_Shutdown(TaskContextAccess *taskContext)
     void *registryTarget;
 
     SndPlayer_FadeVolume(gSaveMenu->audioHandle, 0x1e, 0);
-    func_0208a55c(1, 0x1e, 0);
+    Graphics_RequestScreenFadeFromFlags(1, 0x1e, 0);
     one = 1;
     for (;;) {
-        if (func_0208a5bc()) break;
+        if (Graphics_IsLastRequestedScreenFadeComplete()) break;
         taskContext->cb(one);
     }
     SndPlayer_UnloadArchive(gSaveMenu->audioHandle);

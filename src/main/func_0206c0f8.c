@@ -11,7 +11,7 @@ extern u32 Unit_GetProperty(u32, s32);
 extern s32 Unit_TestFlagSafe(u32, s32);
 extern G *Battle_GetContext(void);
 extern void BattleCalc_AcquireRuntime(void *);
-extern s32 func_020701f8(void *);
+extern s32 BattleCalc_IsRuntimeReady(void *);
 extern u32 BattleCalc_CallFunction(void *, s32, s32, const char *, u32);
 extern void BattleCalc_Release(void *);
 extern u32 func_02024904(void);
@@ -19,7 +19,7 @@ extern void EfxPool_CreateInstanceFromHandle(u32);
 extern void Efx_WaitForHandleReadyOrAbsent(u32, Vt *);
 extern void func_0208158c(u32, u32, u32, Vt *);
 extern void Efx_RequestHandleReleaseThunk(u32);
-extern void func_020611b8(void *, s32, s32, s32, u32 *, s32, s32);
+extern void Battle_BuildUnitOrder(void *, s32, s32, s32, u32 *, s32, s32);
 extern s32 func_020adbe4(void);
 extern void func_020ad2dc(u32 *, s32, s32);
 extern void *UnitActor_FindByUnit(void *, u32);
@@ -47,7 +47,7 @@ s32 func_0206c0f8(void *s)
         BattleCalc_AcquireRuntime((u8 *)Battle_GetContext() + 0x6c + 0xc400);
         r4 = 1;
         for (;;) {
-            if (func_020701f8((u8 *)Battle_GetContext() + 0x6c + 0xc400) != 0) break;
+            if (BattleCalc_IsRuntimeReady((u8 *)Battle_GetContext() + 0x6c + 0xc400) != 0) break;
             Battle_GetContext()->vt->f(r4);
         }
         r4 = (u16)BattleCalc_CallFunction((u8 *)Battle_GetContext() + 0x6c + 0xc400, 4, 0x4007, data_0211c6a4, id);
@@ -60,7 +60,7 @@ s32 func_0206c0f8(void *s)
     func_0208158c(id, r5, r6, Battle_GetContext()->vt);
     Efx_RequestHandleReleaseThunk(r5);
     if (Unit_TestFlagSafe(id, 2) == 0) {
-        func_020611b8((u8 *)Battle_GetContext() + 0x380 + 0xc000, 0, 0x18, 0, &id, 1, 0x32);
+        Battle_BuildUnitOrder((u8 *)Battle_GetContext() + 0x380 + 0xc000, 0, 0x18, 0, &id, 1, 0x32);
         if (func_020adbe4() != 0) {
             func_020ad2dc(&id, 1, 1);
             r5 = 1;

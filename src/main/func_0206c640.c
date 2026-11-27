@@ -5,7 +5,7 @@ extern const char data_0211c6c4[];
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern G *Battle_GetContext(void);
 extern void EventMessage_StartSegmentedTextPanelTask(u32);
-extern s32 func_0209c640(void);
+extern s32 EventMessage_IsSegmentedTextPanelTaskAbsent(void);
 s32 func_0206c640(void *s)
 {
     s32 a;
@@ -15,6 +15,6 @@ s32 func_0206c640(void *s)
 body:
     Battle_GetContext()->vt->f(1);
 cond:
-    if (func_0209c640() == 0) goto body;
+    if (EventMessage_IsSegmentedTextPanelTaskAbsent() == 0) goto body;
     return 2;
 }

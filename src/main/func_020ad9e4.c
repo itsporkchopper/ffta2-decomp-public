@@ -2,13 +2,13 @@
 typedef struct { u8 pad[0x2e0]; u32 key; u32 f2e4; u8 pad2[0x2f4 - 0x2e8]; } B;
 typedef struct { u8 e[0x90]; B b[0x18]; } G;
 extern G *data_0213050c;
-extern s32 func_020a87e8(void);
+extern s32 MenuGraphics_PollCachedUnitResourceLoads(void);
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 s32 func_020ad9e4(void) {
     s32 i;
-    if (func_020a87e8() == 0) return 0;
+    if (MenuGraphics_PollCachedUnitResourceLoads() == 0) return 0;
     i = 0;
     goto cond;
 body:

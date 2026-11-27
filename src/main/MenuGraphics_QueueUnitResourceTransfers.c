@@ -3,13 +3,13 @@ extern u8 *data_0213050c;
 typedef struct { u8 pad[0x14]; s32 f14; } H;
 extern H data_02130174;
 typedef struct { u32 f0; void *k; u32 f8; u32 fc; } S;
-extern u32 func_020a5bb4(void *k);
+extern u32 MenuGraphics_FindUnitResourceBufferIndex(void *k);
 extern void TransferQueue_Push(s32 a, u32 b, void *c, u32 d);
 extern s32 GraphicsTransferQueue_ContainsTransfer(void *a, u32 b);
 
 void MenuGraphics_QueueUnitResourceTransfers(S *s)
 {
-    u32 off = func_020a5bb4(s->k) * 0x2f4;
+    u32 off = MenuGraphics_FindUnitResourceBufferIndex(s->k) * 0x2f4;
     u8 *g = data_0213050c;
     u8 *p = g + 0x330;
     u8 *q = g + 0x90;

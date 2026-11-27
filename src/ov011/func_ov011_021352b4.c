@@ -23,7 +23,7 @@ typedef struct {
 extern void *PartyMenu_GetSelectedEntry(Self *);
 extern void Sound_PlayMenuEffect(s32);
 extern s32 func_020efb70(void *, s32);
-extern s32 func_ov011_02135068(Self *, u32 *);
+extern s32 PartyMenu_ApplyEquipmentSlotRemoval(Self *, u32 *);
 
 s32 func_ov011_021352b4(Self *self, u32 *msg) {
     E *e = &self->e218[msg[2]];
@@ -38,7 +38,7 @@ s32 func_ov011_021352b4(Self *self, u32 *msg) {
             self->h212 = 0xcb2a;
             return 1;
         }
-        func_ov011_02135068(self, msg);
+        PartyMenu_ApplyEquipmentSlotRemoval(self, msg);
     }
     return 0;
 }

@@ -11,9 +11,9 @@ typedef struct {
     u16 h66;
 } P;
 
-extern void func_0210a8b8(u32);
+extern void ItemMenu_ReleaseEquipmentItemState(u32);
 extern s32 ItemMenu_GetBuyPrice(u32);
-extern void func_0210ab00(s32);
+extern void ItemMenu_ApplyEquipmentCostAdjustment(s32);
 
 void func_ov011_02140f58(P *p, s32 idx, s32 flag) {
     Q *q = p->q;
@@ -26,9 +26,9 @@ void func_ov011_02140f58(P *p, s32 idx, s32 flag) {
     }
     h = q->h44[idx];
     if (h >= 1 && h <= 0x19b) {
-        func_0210a8b8(h);
+        ItemMenu_ReleaseEquipmentItemState(h);
         if (flag != 0) {
-            func_0210ab00(-ItemMenu_GetBuyPrice(h));
+            ItemMenu_ApplyEquipmentCostAdjustment(-ItemMenu_GetBuyPrice(h));
         }
     }
 }

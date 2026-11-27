@@ -20,7 +20,7 @@ extern void Battle_ReleaseUnitAiRuntime(void);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_020c00ec(void *p);
 extern void BattleMenu_CreateChoiceHost(void *p);
-extern u32 func_0206fd30(E *e, L *d, M *m);
+extern u32 Battle_RunUnitCommandSelection(E *e, L *d, M *m);
 u32 Battle_SelectUnitCommand(u8 *a, s32 b, u32 c, L *d, E *e)
 {
     H *h = UnitActor_FindByUnit(a + 0x9db8, b);
@@ -73,7 +73,7 @@ u32 Battle_SelectUnitCommand(u8 *a, s32 b, u32 c, L *d, E *e)
         Battle_SetUnitSelectionEnabled((c & 8) != 0);
         *(u32 *)(Battle_GetContext() + 0xc930) &= ~1;
         BattleMenu_CreateChoiceHost(e);
-        switch (func_0206fd30(e, d, *(M **)(a + 0xc90c)) - 0x10000001) {
+        switch (Battle_RunUnitCommandSelection(e, d, *(M **)(a + 0xc90c)) - 0x10000001) {
         case 4:
             func_020479fc(0, 0);
             return d->f4 | 0x8000000;

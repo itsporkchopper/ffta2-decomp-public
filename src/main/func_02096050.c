@@ -6,7 +6,7 @@ typedef struct {
     u32 b18 : 1;
 } W;
 
-extern W *func_020ba37c(s32 i);
+extern W *BattleMapObject_GetActiveTileDataByIndex(s32 i);
 
 void func_02096050(void)
 {
@@ -16,7 +16,7 @@ void func_02096050(void)
     i = 0;
     goto cond;
 body:
-    w = func_020ba37c(i);
+    w = BattleMapObject_GetActiveTileDataByIndex(i);
     if (w != 0) {
         w->b18 = w->b17;
     }

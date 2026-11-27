@@ -17,12 +17,12 @@ extern s32 func_020620c4(void *);
 extern s32 func_020ad8fc(void *);
 extern s32 func_02065f28(void *);
 extern void func_02098bf8(void *);
-extern void func_020ad82c(void *);
+extern void MenuGraphics_RefreshUnitResourceAndStatusIcons(void *);
 extern s32 func_020adbe4(void);
 extern void func_020ad95c(void *, s32);
 extern s32 func_020ad9e4(void);
 extern void UnitSelection_WaitUntilIdle(T *);
-extern void func_020611b8(void *, s32, s32, s32, void *, s32, s32);
+extern void Battle_BuildUnitOrder(void *, s32, s32, s32, void *, s32, s32);
 extern void func_020ad2dc(void *, s32, s32);
 extern void func_0205d69c(void *);
 extern void Unit_RemoveFromBattle(void *);
@@ -83,7 +83,7 @@ cond:
 jb1:
     if (func_02065f28(p[j]) != 0) {
         func_02098bf8(p[j]);
-        func_020ad82c(p[j]);
+        MenuGraphics_RefreshUnitResourceAndStatusIcons(p[j]);
         flag = 1;
     }
     j++;
@@ -97,7 +97,7 @@ jc1:
         } while (func_020ad9e4() == 0);
     }
     UnitSelection_WaitUntilIdle(t);
-    func_020611b8((u8 *)s + 0x2400 + 0x1c8, 0, 0x18, 0, p, i, *(u16 *)((u8 *)s + 0x2600 + 0xae));
+    Battle_BuildUnitOrder((u8 *)s + 0x2400 + 0x1c8, 0, 0x18, 0, p, i, *(u16 *)((u8 *)s + 0x2600 + 0xae));
     if (func_020adbe4() != 0 && i != 0) {
         func_020ad2dc(p, i & 0xff, 1);
         do {

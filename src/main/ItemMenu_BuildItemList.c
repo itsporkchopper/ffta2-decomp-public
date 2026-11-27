@@ -8,7 +8,7 @@ extern s32 ItemMenu_IsItemListed(u16 a, s32 b);
 extern u32 *func_020a0c74(void);
 extern void Unit_CheckEquipmentCandidate(u32 a, void *b, u32 c, void *d);
 extern u32 func_020f1a04(void);
-extern R *func_020f1a50(u32 i);
+extern R *Inventory_GetOwnedEntryByOrdinal(u32 i);
 extern s32 ItemMenu_GetItemCategory(u16 id);
 extern void Array_SortRecordsWithWorkspace(void *a, void *b, s32 c, s32 d, void *e);
 extern s32 func_021084e8(u16 *a, u16 *b);
@@ -67,7 +67,7 @@ s32 ItemMenu_BuildItemList(u16 *itemIds, u32 categoryIndex)
         goto c4;
         b4:
         {
-            R *inventoryEntry = func_020f1a50(i);
+            R *inventoryEntry = Inventory_GetOwnedEntryByOrdinal(i);
             if (inventoryEntry->quantity > 0 && categoryIndex == ItemMenu_GetItemCategory(inventoryEntry->itemId)) {
                 { itemIds[itemCount] = inventoryEntry->itemId; itemCount = (u8)(itemCount + 1); }
             }

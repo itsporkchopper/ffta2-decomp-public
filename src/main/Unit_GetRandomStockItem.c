@@ -3,7 +3,7 @@
 extern u32 Unit_GetProperty(void *w, s32 k);
 extern void *Battle_CalculateUnitGrowthAverage(s32 k);
 extern void *Unit_GetStockRecordCodeForGrowthAverage(void *p);
-extern u32 func_020f0078(void *p, s32 k);
+extern u32 Unit_GetStockRecordItemAtIndex(void *p, s32 k);
 extern u32 Rand_NextU32(s32 k);
 
 static inline BOOL c1(void *unit)
@@ -37,7 +37,7 @@ u16 Unit_GetRandomStockItem(void *unit)
     stockItemBuffer = stockItems;
     goto cond;
 body:
-    stockItemBuffer[k] = func_020f0078(stockRecordCode, k);
+    stockItemBuffer[k] = Unit_GetStockRecordItemAtIndex(stockRecordCode, k);
     k++;
 cond:
     if (k < 4) goto body;

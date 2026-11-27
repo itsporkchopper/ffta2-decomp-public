@@ -11,7 +11,7 @@ extern s32 UiResource_AreLoadsComplete(void);
 extern void EventMessage_CreateSegmentedTextPanel(O *o);
 extern void func_02024e08(void);
 extern void EventMessage_RequestSegmentedTextPanelDestroy(O *o);
-extern void func_02024e78(void);
+extern void EfxPool_RequestSharedEfxFadeOut(void);
 extern s32 EventMessage_PollSegmentedTextPanelAbsent(O *o);
 extern s32 func_02024ea0(void);
 extern void UiResource_FreeLoadedData(u32 a);
@@ -45,7 +45,7 @@ void func_0209c510(R *r)
         }
         o->st = 3;
         EventMessage_RequestSegmentedTextPanelDestroy(o);
-        func_02024e78();
+        EfxPool_RequestSharedEfxFadeOut();
         return;
     case 3:
         if (EventMessage_PollSegmentedTextPanelAbsent(o) == 0) return;

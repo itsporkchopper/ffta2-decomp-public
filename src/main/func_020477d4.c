@@ -1,6 +1,6 @@
 #include "types.h"
-extern void func_020acfdc(void);
+extern void MenuGraphics_RequestFirstCachedOrderUnit(void);
 void func_020477d4(void)
 {
-    func_020acfdc();
+    MenuGraphics_RequestFirstCachedOrderUnit();
 }

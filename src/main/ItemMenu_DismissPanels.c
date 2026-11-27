@@ -2,8 +2,8 @@
 typedef struct { u32 f0; u32 mode; } G8;
 extern struct { u32 f0; u32 f4_unused; G8 *listState; } data_02132410;
 typedef struct { u8 pad[0xc]; void (*yieldCallback)(s32); } C;
-extern void func_020e639c(void);
-extern s32 func_020e649c(void);
+extern void UiWindow_RequestDefaultNumericWindowClose(void);
+extern s32 UiWindow_GetDefaultNumericWindowState(void);
 extern void func_0210aa58(void);
 extern s32 func_0210aa68(void);
 extern void UiObj_RequestDestroy(void *p);
@@ -14,12 +14,12 @@ void ItemMenu_DismissPanels(s32 playSound, s32 destroyPanels, C *task, void *cat
 {
     if (data_02132410.listState != 0) {
         if (data_02132410.listState->mode != 2) {
-            func_020e639c();
+            UiWindow_RequestDefaultNumericWindowClose();
             goto c1;
             b1:
             task->yieldCallback(1);
             c1:
-            if (func_020e649c() != 6) goto b1;
+            if (UiWindow_GetDefaultNumericWindowState() != 6) goto b1;
         } else {
             func_0210aa58();
             goto c2;

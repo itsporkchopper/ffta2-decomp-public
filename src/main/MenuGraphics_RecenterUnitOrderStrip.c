@@ -7,12 +7,12 @@ extern void MI_CpuFill8(void *, s32, s32);
 extern s32 Battle_FindCachedUnitOrderIndex(s32, s32);
 extern void Battle_CopyCachedUnitOrder(void *, s32, s32);
 extern s32 Array_ContainsPointer(u32, void *, s32);
-extern void func_020a5e60(u32);
-extern void func_020a5dec(void *);
+extern void MenuGraphics_ReleaseUnitTransferSlot(u32);
+extern void MenuGraphics_EnsureUnitStripTransfers(void *);
 extern u32 Unit_GetProperty(u32, s32);
 extern s32 FX_DivS32(s32, s32);
 extern void MenuGraphics_RebuildUnitStatusIconSelection(void *, u32);
-extern void func_020ac4c8(s32);
+extern void MenuGraphics_BeginUnitStripRecenter(s32);
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
 #pragma opt_lifetimes off
@@ -41,12 +41,12 @@ s32 MenuGraphics_RecenterUnitOrderStrip(s32 a) {
     goto c1;
 b1:
     if (Array_ContainsPointer(data_02130510.s[i].f0, buf, 9) == 0) {
-        func_020a5e60(data_02130510.s[i].f0);
+        MenuGraphics_ReleaseUnitTransferSlot(data_02130510.s[i].f0);
     }
     i++;
 c1:
     if (i < 9) goto b1;
-    func_020a5dec(buf);
+    MenuGraphics_EnsureUnitStripTransfers(buf);
     i = 0;
     goto c2;
 b2:
@@ -61,6 +61,6 @@ b2:
     i++;
 c2:
     if (i < 9) goto b2;
-    func_020ac4c8(1);
+    MenuGraphics_BeginUnitStripRecenter(1);
     return 1;
 }

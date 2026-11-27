@@ -26,9 +26,9 @@ extern s32 Unit_GetBattleSlotProperty(s32 a, s32 b);
 extern void MapCursor_SetTilePosition(s32 a, s32 b);
 extern void func_020a0798(s32 a);
 extern P *UnitActor_FindByUnit(s32 a, s32 b);
-extern s32 func_020927b4(Q *q);
+extern s32 Battle_IsTileSearchRequestQueued(Q *q);
 extern s32 func_02066f5c(s32 a);
-extern void func_02093240(Q *q, s32 a, s32 b);
+extern void Battle_HighlightTileSearchResults(Q *q, s32 a, s32 b);
 extern void Battle_MoveCameraToUnitAndWait(s32 a, s32 b, s32 c, C *d);
 extern s32 func_020c37a8(s32 a);
 extern u8 *Battle_GetContext(void);
@@ -81,12 +81,12 @@ s32 func_020616cc(s32 a, s32 b, s32 c, s32 d, s32 p5, s32 p6, s32 p7, C *cb)
     func_020a0798(4);
     p = UnitActor_FindByUnit(a, b);
 w1:
-    if (func_020927b4(p->c0) != 0) {
+    if (Battle_IsTileSearchRequestQueued(p->c0) != 0) {
         cb->fn(1);
         goto w1;
     }
     t34 = Unit_GetBattleSlotProperty(b, 0x34);
-    func_02093240(p->c0, (u8)func_02066f5c(b), (u16)t34);
+    Battle_HighlightTileSearchResults(p->c0, (u8)func_02066f5c(b), (u16)t34);
     Battle_MoveCameraToUnitAndWait(a, b, p5, cb);
     if (func_020c37a8(b) != 0) {
         s = *(S **)(Battle_GetContext() + 0xc92c);

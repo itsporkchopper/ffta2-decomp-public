@@ -16,7 +16,7 @@ extern void MI_CpuFill8(void *, s32, s32);
 extern s32 func_020978fc(void);
 extern void MenuGraphics_BeginResourceLoad(void *, s32, s32);
 extern s32 MenuGraphics_FinishTilemapLoad(void *);
-extern void func_0210414c(void);
+extern void MenuGraphics_UpdateSubTilemapSectionMasks(void);
 extern void MenuGraphics_QueueSubBgTilemap(void *, s32);
 extern s32 MenuGraphics_PollTilemapTransfer(void *);
 
@@ -55,7 +55,7 @@ w1:
         w->cb(1);
         goto w1;
     }
-    func_0210414c();
+    MenuGraphics_UpdateSubTilemapSectionMasks();
     MenuGraphics_QueueSubBgTilemap(data_021322cc, 0);
     MenuGraphics_QueueSubBgTilemap(data_0213231c, 2);
     MenuGraphics_QueueSubBgTilemap(data_02132344, 3);

@@ -3,7 +3,7 @@
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern u32 func_020fad24(u32 *);
 extern void func_020fbcf8(u8 *);
-extern void func_020fbd34(u8 *);
+extern void BattleMapObject_RefreshAuxPlayback(u8 *);
 extern u8 *Battle_GetContext(void);
 extern s32 ScriptVm_DispatchBuiltin(void *, u32);
 extern const char data_0211d55c[];
@@ -76,7 +76,7 @@ s32 BattleMapObject_DispatchScriptBuiltin(Self *self, u32 id)
         func_020fbcf8(Battle_GetContext() + 0xc728);
         return 2;
     case 7:
-        func_020fbd34(Battle_GetContext() + 0xc728);
+        BattleMapObject_RefreshAuxPlayback(Battle_GetContext() + 0xc728);
         return 2;
     default:
         return ScriptVm_DispatchBuiltin(self, id);

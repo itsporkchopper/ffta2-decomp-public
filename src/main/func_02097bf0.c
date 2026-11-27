@@ -3,7 +3,7 @@
 extern u32 Unit_GetProperty(void *, s32);
 extern u32 BattleSlot_GetProperty(void *, s32);
 extern s32 func_020455fc(void *, s32, s32, s32, s32, s32, s32);
-extern void func_020bccc8(s32, s32, s32);
+extern void SaveData_SetTileFlagCode(s32, s32, s32);
 
 static inline BOOL z6(void *o) { return Unit_GetProperty(o, 6) == 0; }
 static inline BOOL t20(void *o) { return (Unit_GetProperty(o, 8) & 0x20) != 0; }
@@ -33,18 +33,18 @@ void func_02097bf0(void *a)
     sx = (s8)x;
     m = x - 1;
     if (func_020455fc(a, 0, 0x31f, (u8)m, y, sx, sy) != 0) {
-        func_020bccc8(0xf, (u8)m, y);
+        SaveData_SetTileFlagCode(0xf, (u8)m, y);
     }
     m = x + 1;
     if (func_020455fc(a, 0, 0x31f, (u8)m, y, sx, sy) != 0) {
-        func_020bccc8(0xf, (u8)m, y);
+        SaveData_SetTileFlagCode(0xf, (u8)m, y);
     }
     m = y - 1;
     if (func_020455fc(a, 0, 0x31f, x, (u8)m, sx, sy) != 0) {
-        func_020bccc8(0xf, x, (u8)m);
+        SaveData_SetTileFlagCode(0xf, x, (u8)m);
     }
     m = y + 1;
     if (func_020455fc(a, 0, 0x31f, x, (u8)m, sx, sy) != 0) {
-        func_020bccc8(0xf, x, (u8)m);
+        SaveData_SetTileFlagCode(0xf, x, (u8)m);
     }
 }

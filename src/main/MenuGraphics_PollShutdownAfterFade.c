@@ -4,7 +4,7 @@ extern s32 Scene_GetCurrentId(void);
 extern s32 Scene_GetSubmode(void);
 extern s32 func_02087e78(s32);
 extern void Graphics_FadeToBlack(s32, s32);
-extern s32 func_02086dfc(s32);
+extern s32 Graphics_IsScreenFadeComplete(s32);
 extern void func_020af508(void *);
 extern void func_020af5f4(void *);
 extern void func_020af750(void *);
@@ -42,7 +42,7 @@ s32 MenuGraphics_PollShutdownAfterFade(void)
         }
         data_0211d2ac.f48 = 0;
     }
-    if (func_02086dfc(2) == 0) return 0;
+    if (Graphics_IsScreenFadeComplete(2) == 0) return 0;
     func_020af508(data_0211d2b4);
     func_020af5f4(data_0211d2b4 - 8);
     func_020af750(data_0211d2b8);

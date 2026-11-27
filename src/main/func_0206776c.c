@@ -22,7 +22,7 @@ extern void SaveData_SetByteVariable(u32 a, u32 b);
 extern s32 Obj_RunDismissibleMessagePrompt(u32 a, s32 b, u32 c);
 extern void func_02082b24(u8 *self, u32 r9, u32 r8, u32 d, u32 e);
 extern void BattleCalc_AcquireRuntime(void *);
-extern s32 func_020701f8(void *);
+extern s32 BattleCalc_IsRuntimeReady(void *);
 extern void BattleCalc_Release(void *);
 extern u32 func_020751f8(void *a, u8 *b, u32 c, u32 d, void *e, void *f, u32 g, u32 h);
 extern void UiWindow_AdvanceCurrentTextRequest(void);
@@ -52,7 +52,7 @@ extern s32 func_020e70c0(void);
 extern void ScriptVm_PushArguments(void *, const char *, ...);
 extern s32 ScriptVm_CallFunction(void *, u32, u32);
 extern u32 func_0207b874(void);
-extern void func_020ada80(void);
+extern void MenuGraphics_ResetUnitAnimationAndRefreshStripTransfers(void);
 extern void ScriptVm_ClearGlobals(s32, s32);
 extern void func_0208328c(s32);
 extern void func_02057958(u8 *p, s32 a);
@@ -235,7 +235,7 @@ top:
     case 14:
         BattleCalc_AcquireRuntime(Battle_GetContext() + 0x6c + 0xc400);
         r4 = 1;
-        WAITWHILE(func_020701f8(Battle_GetContext() + 0x6c + 0xc400) == 0)
+        WAITWHILE(BattleCalc_IsRuntimeReady(Battle_GetContext() + 0x6c + 0xc400) == 0)
         MI_CpuFill8(&w[0], 0, 0x10);
         r4 = A;
         r4 = func_020751f8(&en[0], Battle_GetContext(), r4, 0, &w[0], &t74, 1, r4);
@@ -285,7 +285,7 @@ e78:
     r8 = 0;
     r4 = 1;
     for (;;) {
-        if (func_020701f8(Battle_GetContext() + 0x6c + 0xc400) != 0) break;
+        if (BattleCalc_IsRuntimeReady(Battle_GetContext() + 0x6c + 0xc400) != 0) break;
         WAIT(r4);
         r8++;
     }
@@ -391,7 +391,7 @@ wcond:
 wend:
         BattleCalc_AcquireRuntime(Battle_GetContext() + 0x6c + 0xc400);
         r4 = 1;
-        WAITWHILE(func_020701f8(Battle_GetContext() + 0x6c + 0xc400) == 0)
+        WAITWHILE(BattleCalc_IsRuntimeReady(Battle_GetContext() + 0x6c + 0xc400) == 0)
         if (!chk(A)) {
             Hh *h = (Hh *)UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, A);
             UnitActor_CopyDirectionAndPlacementToBattleSlot(A);
@@ -429,7 +429,7 @@ wend:
         ScriptVm_CallFunction((void *)F(u32, 0xc910), 2, 1);
         r4 = (u32)Battle_GetContext();
         *(u32 *)((u8 *)r4 + 0xc91c) = func_0207b874();
-        func_020ada80();
+        MenuGraphics_ResetUnitAnimationAndRefreshStripTransfers();
         ScriptVm_ClearGlobals(F(s32, 0xc4a4), 0x10);
         func_0208328c(1);
         func_02057958(Battle_GetContext() + 0x1b8 + 0x9c00, 0x14);

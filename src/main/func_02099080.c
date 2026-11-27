@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern s32 func_020e649c(void);
+extern s32 UiWindow_GetDefaultNumericWindowState(void);
 
 BOOL func_02099080(void)
 {
-    return func_020e649c() == 6;
+    return UiWindow_GetDefaultNumericWindowState() == 6;
 }

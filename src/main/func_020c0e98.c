@@ -1,5 +1,5 @@
 #include "types.h"
-extern u32 func_020c0dd0(u32 *s, u32 a, u32 b);
+extern u32 Battle_FindAiAbilityUnitRecord(u32 *s, u32 a, u32 b);
 extern u32 AbilityData_GetRecord(u32 a);
 extern s32 func_020c0df0(u32 *s, u32 a, u32 b, u32 o);
 extern s32 func_02062228(u32 a, u32 b);
@@ -10,7 +10,7 @@ s32 func_020c0e98(u32 *s, u32 a, u32 b)
     O *t;
     P *r;
     s32 fl;
-    t = (O *)func_020c0dd0(s, b, a);
+    t = (O *)Battle_FindAiAbilityUnitRecord(s, b, a);
     if (t == 0) return 0;
     if (t->f20 & 0x200) return -2;
     if (t->f20 & 8) return 0;

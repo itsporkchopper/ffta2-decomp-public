@@ -20,7 +20,7 @@ typedef struct {
     St *st;
 } Obj;
 
-extern void func_ov011_021346bc(void *, u32);
+extern void PartyMenu_EnsureAndClearWindowStorage(void *, u32);
 extern void HitRects_Init(void *);
 extern u32 *UiElement_FindById(void *, u32);
 extern void PartyMenu_LayoutBankTabs(void *, s32, u32);
@@ -33,7 +33,7 @@ s32 func_ov011_0213a7f4(Obj *o)
     St2 *st2;
     s32 i;
 
-    func_ov011_021346bc(o, 0x184);
+    PartyMenu_EnsureAndClearWindowStorage(o, 0x184);
     st = o->st;
     HitRects_Init((u8 *)st + 0x40);
     q = st->q;

@@ -3,7 +3,7 @@ typedef struct { u8 pad[0xc]; void (*f0c)(s32 a); } V;
 extern const char data_0211c57c[];
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern u8 *Battle_GetContext(void);
-extern s32 func_020ad488(void);
+extern s32 MenuGraphics_BeginUnitStripExit(void);
 extern s32 func_020ac100(void);
 extern void UnitSelection_WaitUntilIdle(u32 a);
 extern void func_020894f8(s32 a);
@@ -15,7 +15,7 @@ s32 func_02069b88(void *self)
     t = 1;
     if (a == 0) {
     w:
-        if (func_020ad488() == 0) {
+        if (MenuGraphics_BeginUnitStripExit() == 0) {
             ((V *)*(u32 *)(Battle_GetContext() + 0xc000 + 0x90c))->f0c(t);
             goto w;
         }

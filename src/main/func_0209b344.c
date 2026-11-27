@@ -38,7 +38,7 @@ extern s32 SaveData_GetFlag(u32 a);
 extern void func_02066b14(u8 *h);
 extern u32 SaveData_GetByteVariable(u32 a);
 extern void func_020c9a5c(u8 *h, u32 a, u32 b);
-extern s32 func_020ac130(u8 *h);
+extern s32 MenuGraphics_AppendUnitResourceLoad(u8 *h);
 extern void Unit_AssignNumber(u8 *h);
 extern s32 func_020adbe4(void);
 extern void EventScript_FinalizeTaskContext(S *s);
@@ -189,7 +189,7 @@ void func_0209b344(S *s)
         break;
     case 13:
         h = o->f8;
-        if (func_020ac130(h) == 0) return;
+        if (MenuGraphics_AppendUnitResourceLoad(h) == 0) return;
         Unit_AssignNumber(h);
         o->fd = 14;
         break;

@@ -6,7 +6,7 @@ extern void SaveData_SetByteVariable(s32 a, s32 b);
 extern void SystemData_LoadTable(s32 a, s32 b);
 extern s32 SystemData_PollLoads(void);
 extern void SystemData_FreeTable(s32 a);
-extern void func_0201e21c(s32 a);
+extern void CallbackQueue_WaitForVBlanks(s32 a);
 extern E *func_020cb20c(s32 a);
 extern void SaveData_SetFlag(u32 a, s32 b);
 void func_020cabcc(void)
@@ -18,7 +18,7 @@ void func_020cabcc(void)
     SystemData_LoadTable(9, -1);
 w:
     if (SystemData_PollLoads() == 0) {
-        func_0201e21c(1);
+        CallbackQueue_WaitForVBlanks(1);
         goto w;
     }
     e = func_020cb20c(0);

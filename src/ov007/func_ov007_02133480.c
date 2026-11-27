@@ -1,11 +1,11 @@
 #include "types.h"
 
-extern u32 func_ov007_021333f4(u32 a, u32 id);
+extern u32 ClanPub_ClassifyUnitEvaluationGroupMatch(u32 a, u32 id);
 
 u32 func_ov007_02133480(u32 a, u32 id, s32 flag)
 {
     u32 r = 0;
-    switch (func_ov007_021333f4(a, id)) {
+    switch (ClanPub_ClassifyUnitEvaluationGroupMatch(a, id)) {
     case 0:
         r = 0x3f800000;
         break;

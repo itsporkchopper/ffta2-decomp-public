@@ -1,5 +1,5 @@
-extern void func_02036a84(void);
+extern void Efx_ReleaseAllResourceNodes(void);
 
 void func_02036774(void) {
-    func_02036a84();
+    Efx_ReleaseAllResourceNodes();
 }

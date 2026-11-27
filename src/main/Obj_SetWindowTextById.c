@@ -8,8 +8,8 @@ struct Obj {
 };
 typedef struct { Obj *o; s32 a; s32 f; u32 x : 1; u32 y : 1; u32 z : 1; } S;
 extern Obj *Obj_FindById(s32 id);
-extern void func_0204fcb8(Obj *o, s32 a, s32 f);
-extern void func_020502c0(S *s);
+extern void Obj_SetMessageWindowText(Obj *o, s32 a, s32 f);
+extern void Obj_SetFramedWindowText(S *s);
 void Obj_SetWindowTextById(s32 id, s32 a)
 {
     S s;
@@ -17,7 +17,7 @@ void Obj_SetWindowTextById(s32 id, s32 a)
     if (o == 0) return;
     switch (o->type) {
     case 0:
-        func_0204fcb8(o, a, o->f290);
+        Obj_SetMessageWindowText(o, a, o->f290);
         break;
     case 1:
         s.o = o;
@@ -26,7 +26,7 @@ void Obj_SetWindowTextById(s32 id, s32 a)
         s.x = o->b1;
         s.y = o->b2;
         s.z = o->b4;
-        func_020502c0(&s);
+        Obj_SetFramedWindowText(&s);
         break;
     }
 }

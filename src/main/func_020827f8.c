@@ -17,11 +17,11 @@ extern void Unit_SetBattleDirectionIfAllowed(u32, s32);
 extern void func_020826a0(S *, void *);
 extern void func_02064b60(void);
 extern void func_02082388(S *, T *, u32, u32, u32);
-extern void func_020fbd34(void *);
+extern void BattleMapObject_RefreshAuxPlayback(void *);
 extern void func_0205b930(void *);
 extern s32 func_0209becc(u32, u32);
 extern void func_0209c0c0(u32, u32);
-extern s32 func_0209c0d0(void);
+extern s32 EventMessage_IsUnitMessageTaskAbsent(void);
 extern void func_02049724(u32, T *);
 void func_020827f8(S *s, A *a, u32 c, u32 d)
 {
@@ -55,7 +55,7 @@ c2:
     func_020826a0(s, a);
     func_02064b60();
     func_02082388(s, s->f90c, c, d, 0);
-    func_020fbd34((u8 *)s + 0x328 + 0xc400);
+    BattleMapObject_RefreshAuxPlayback((u8 *)s + 0x328 + 0xc400);
     func_0205b930((u8 *)s + 0x1b8 + 0x9c00);
     q = func_0207b980(a);
     if (q != 0) {
@@ -67,7 +67,7 @@ c2:
 b3:
                 ((S *)Battle_GetContext())->f90c->f0c(1);
 c3:
-                if (func_0209c0d0() == 0) goto b3;
+                if (EventMessage_IsUnitMessageTaskAbsent() == 0) goto b3;
             }
         }
     }

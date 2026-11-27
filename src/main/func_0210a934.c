@@ -19,7 +19,7 @@ typedef struct {
 
 extern G data_02132410;
 
-extern s32 func_020e64b8(s32 a);
+extern s32 UiWindow_GetNumericWindowStateByKind(s32 a);
 extern u8 *func_020bd270(void);
 extern void func_020e64f4(s32 a, s32 b, s32 c, s32 d);
 
@@ -28,7 +28,7 @@ void func_0210a934(u8 *self)
     s32 r;
     u32 lim;
     for (;;) {
-        r = func_020e64b8(3);
+        r = UiWindow_GetNumericWindowStateByKind(3);
         if (r != 0 && r != 1) break;
         (*(void (**)(s32))(self + 0xc))(1);
     }

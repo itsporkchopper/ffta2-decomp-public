@@ -34,9 +34,9 @@ extern void func_ov011_02140d24(void *);
 extern void func_020a0798(s32);
 extern void MapCursor_SetSuspended(s32);
 extern void func_ov011_0213fd48(void *, s32);
-extern void func_020e02b8(s32);
+extern void UiWindow_HideSharedMessageWindow(s32);
 extern s32 EventScript_IsMapViewMoveDone(void);
-extern s32 func_020e02d4(s32);
+extern s32 UiWindow_GetSharedMessageWindowState(s32);
 extern s32 MsgGroup_GetLoadState(u32);
 extern void Msg_LoadGroup(u32, u32, s32);
 extern void *func_020a48b0(void *);
@@ -107,12 +107,12 @@ s32 PartyMenu_HandleUnitRecordActionMessage(PartyMenuRecordActionWindowAccess *s
             func_020a0798(0);
             MapCursor_SetSuspended(1);
             func_ov011_0213fd48(self->context, 0);
-            func_020e02b8(0);
+            UiWindow_HideSharedMessageWindow(0);
             self->phase = 1;
             break;
         case 1:
             if (EventScript_IsMapViewMoveDone() != 0) {
-                if (func_020e02d4(0) == 0) {
+                if (UiWindow_GetSharedMessageWindowState(0) == 0) {
                     self->phase = 2;
                 }
             }

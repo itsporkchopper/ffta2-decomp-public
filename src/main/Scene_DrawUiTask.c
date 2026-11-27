@@ -3,7 +3,7 @@
 typedef struct { u32 a, b, c; } V3;
 extern V3 data_0211a220;
 extern V3 data_0211a22c;
-extern u32 func_0203c118(void);
+extern u32 Graphics_GetProjectionMatrixStorage(void);
 extern void G3i_OrthoW_();
 extern void G3i_LookAt_();
 extern void Graphics_DrawFullscreenOverlay(void);
@@ -13,7 +13,7 @@ extern void UiObj_RenderMatchingRootTrees();
 extern void Obj_DrawAll(void);
 extern void TextObject_DrawListWithInlineGraphics(void);
 extern void Graphics_DrawFadeOverlay();
-extern void func_020ab68c(void);
+extern void MenuGraphics_DrawSharedSubDisplay(void);
 extern void UnitActor_DrawStatusIcons(void);
 void Scene_DrawUiTask(void)
 {
@@ -22,7 +22,7 @@ void Scene_DrawUiTask(void)
     V3 b;
     V3 a;
     V3 *q;
-    G3i_OrthoW_(0, 0xc0, 0, 0x100, 0, 0x80000, 0x1000, 1, func_0203c118());
+    G3i_OrthoW_(0, 0xc0, 0, 0x100, 0, 0x80000, 0x1000, 1, Graphics_GetProjectionMatrixStorage());
     q = &c;
     b = data_0211a220;
     q->a = 0;
@@ -50,7 +50,7 @@ void Scene_DrawUiTask(void)
         TextObject_DrawListWithInlineGraphics();
         switch (Scene_GetSubmode()) {
         case 0:
-            func_020ab68c();
+            MenuGraphics_DrawSharedSubDisplay();
             UnitActor_DrawStatusIcons();
             break;
         case 1: case 2: case 3: case 4: case 5: case 6: case 7: case 8:

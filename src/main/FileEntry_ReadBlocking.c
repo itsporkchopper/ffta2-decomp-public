@@ -15,7 +15,7 @@ typedef struct {
 } Ent;
 
 extern void FileEntry_Enqueue(Ent *e);
-extern void func_0201e21c(u32 a);
+extern void CallbackQueue_WaitForVBlanks(u32 a);
 extern u32 FileEntry_IsDone(Ent *e);
 
 void FileEntry_ReadBlocking(Ent *e, u32 a, u32 b)
@@ -26,6 +26,6 @@ void FileEntry_ReadBlocking(Ent *e, u32 a, u32 b)
     e->state = 2;
     FileEntry_Enqueue(e);
     do {
-        func_0201e21c(1);
+        CallbackQueue_WaitForVBlanks(1);
     } while (FileEntry_IsDone(e) != 1);
 }

@@ -53,7 +53,7 @@ typedef struct {
 extern void *PartyMenu_GetSelectedEntry(Self *);
 extern s32 func_020f1aac(void);
 extern s32 func_020f1b68(void);
-extern u16 *func_020f1a50(s32);
+extern u16 *Inventory_GetOwnedEntryByOrdinal(s32);
 extern s32 ItemMenu_GetItemCategory(u32);
 extern u32 Unit_CheckEquipmentCandidate(void *, void *, u32, u32 *);
 typedef struct {
@@ -99,7 +99,7 @@ c1:
     j = 0;
     goto c2;
 b2:
-    p = func_020f1a50(j);
+    p = Inventory_GetOwnedEntryByOrdinal(j);
     e = &t->e[0];
     i = 0;
     goto c3;

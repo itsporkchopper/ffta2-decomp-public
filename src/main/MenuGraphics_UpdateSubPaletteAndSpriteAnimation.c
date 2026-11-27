@@ -11,7 +11,7 @@ extern const Tab data_0211b710;
 extern s32 func_020978fc(void);
 extern s32 func_020d3a5c(void);
 extern void TransferQueue_Push(s32 a, s32 b, void *c, s32 d);
-extern s32 func_02086dfc(s32 a);
+extern s32 Graphics_IsScreenFadeComplete(s32 a);
 extern void MenuGraphics_DrawSubSprites(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h);
 extern void G2x_SetBlendAlpha_(u32 a, s32 b, s32 c, s32 d, s32 e);
 void MenuGraphics_UpdateSubPaletteAndSpriteAnimation(void)
@@ -56,7 +56,7 @@ void MenuGraphics_UpdateSubPaletteAndSpriteAnimation(void)
     }
     TransferQueue_Push(0x1f, 0x1e0, p + idx, 0x20);
     if (data_02132208.f34++ <= 0x14) return;
-    if (func_02086dfc(2) == 0) return;
+    if (Graphics_IsScreenFadeComplete(2) == 0) return;
     b33 = data_02132208.b33;
     if (b33 >= 0x6e) return;
     if (m == 3) return;

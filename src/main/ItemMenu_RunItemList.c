@@ -95,7 +95,7 @@ extern void ItemInfo_SetItem(u32);
 extern void MenuTransition_Start(s32, void *);
 extern void ItemMenu_EnsureAbilityPreviewContext(void);
 extern void ItemMenu_LoadAbilityPreviewResources(void);
-extern s32 func_020e649c(void);
+extern s32 UiWindow_GetDefaultNumericWindowState(void);
 extern s32 ItemMenu_PollAbilityPreviewLoads(void);
 extern u16 *Unit_GetProperty(void *, s32);
 extern void *func_020a0c74(void);
@@ -139,8 +139,8 @@ extern s32 ItemMenu_GetSellPrice(u32);
 extern s32 ItemMenu_GetQuantityTouchRegion(void);
 extern void ItemMenu_RequestQuantitySelectorClose(void);
 extern void func_020f2088(u32, s32);
-extern void func_020e63cc(s32);
-extern s32 func_020e6448(void);
+extern void UiWindow_AdjustDefaultAnimatedNumber(s32);
+extern s32 UiWindow_IsDefaultNumberAnimationComplete(void);
 extern void Inventory_AdjustQuantity(u32, s32);
 extern void func_0210a534(u32, s32);
 extern s32 func_020bd270(void);
@@ -220,7 +220,7 @@ void ItemMenu_RunItemList(ItemMenuYieldAccess *task)
         ItemMenu_EnsureAbilityPreviewContext();
         ItemMenu_LoadAbilityPreviewResources();
         r4 = 1;
-        WAITC(r4, func_020e649c() != 4)
+        WAITC(r4, UiWindow_GetDefaultNumericWindowState() != 4)
         r4 = 1;
         WAITC(r4, ItemMenu_PollAbilityPreviewLoads() == 0)
         goto L_929c;
@@ -625,9 +625,9 @@ L_9524:
                 ItemMenu_SetEquipmentListState(7);
                 goto L_a148;
             }
-            func_020e63cc(priceDelta);
+            UiWindow_AdjustDefaultAnimatedNumber(priceDelta);
             r4 = 1;
-            WAITC(r4, func_020e6448() == 0)
+            WAITC(r4, UiWindow_IsDefaultNumberAnimationComplete() == 0)
             Inventory_AdjustQuantity(*data_02132410.listState->selectedItem, (s8)quantityDelta);
             ItemMenu_SetItemCategory(listPanel, (u8)data_02132410.listState->categoryIndex, 0);
             if (r5 != 0) func_0210a534(r10, 0);

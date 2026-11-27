@@ -19,9 +19,9 @@ typedef struct {
 
 extern G data_02132410;
 
-extern void func_020e63b4(s32 a);
+extern void UiWindow_RequestNumericWindowCloseByKind(s32 a);
 
 void func_0210aa58(void)
 {
-    func_020e63b4(3);
+    UiWindow_RequestNumericWindowCloseByKind(3);
 }

@@ -1,6 +1,6 @@
 #include "types.h"
-extern u8 *func_020894a8(void);
+extern u8 *EventScript_GetSceneLoadParameters(void);
 u32 func_02113a94(void)
 {
-    return *func_020894a8();
+    return *EventScript_GetSceneLoadParameters();
 }

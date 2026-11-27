@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 p[0x12]; u8 f12; } Q;
 extern s32 func_020faf54(void *);
-extern s32 func_0205d368(u8 *, void *, void *, void *);
+extern s32 Unit_GetFootprintTiles(u8 *, void *, void *, void *);
 extern Q *BattleMapObject_FindFirstEntryAtTile(void *, u32, u32);
 extern Q *BattleMapObject_FindNextEntryAtTile(void *, u32, u32);
 #pragma opt_strength_reduction off
@@ -15,7 +15,7 @@ s32 func_020faea8(void *o, void *a, void *b, void *c)
     s32 i;
     Q *q;
     if (func_020faf54(c) == 0) return 0;
-    n = func_0205d368(buf, c, a, b);
+    n = Unit_GetFootprintTiles(buf, c, a, b);
     i = 0;
     p = buf;
     p1 = buf + 1;

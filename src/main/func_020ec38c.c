@@ -5,7 +5,7 @@ typedef struct { u8 pad[8]; O *f8; } Tk;
 extern void Map_GetViewPosition(s16 *, s16 *);
 extern void MTX_Identity43_(B *);
 extern void MTX_Scale43_(B *, s32, s32, s32);
-extern void func_020ea930(void *, B *, u32, u32, u32, u32);
+extern void Graphics_DrawDisplayInstance(void *, B *, u32, u32, u32, u32);
 void func_020ec38c(Tk *t)
 {
     O *o = t->f8;
@@ -16,5 +16,5 @@ void func_020ec38c(Tk *t)
     MTX_Scale43_(&b, 0x1000, 0x1000, 0x80000);
     b.f24 = y + 0x80;
     b.f28 = x + 0x60;
-    func_020ea930(o->f0, &b, 0, o->f14, 1, 0x7f800);
+    Graphics_DrawDisplayInstance(o->f0, &b, 0, o->f14, 1, 0x7f800);
 }

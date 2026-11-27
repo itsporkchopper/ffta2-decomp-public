@@ -14,7 +14,7 @@ typedef struct Sx {
 } Sx;
 
 extern Ent7c *ClanPub_GetSelectedEntry(Sx *a);
-extern BOOL func_020acea4(u32 a);
+extern BOOL MenuGraphics_RequestUnitSelection(u32 a);
 
 void func_ov007_02134040(Sx *a)
 {
@@ -25,7 +25,7 @@ void func_ov007_02134040(Sx *a)
     }
     if (p->w8 != 0) {
         a->f2bc = p->w8;
-        if (func_020acea4(p->w8) == 0) {
+        if (MenuGraphics_RequestUnitSelection(p->w8) == 0) {
             a->b3 = 1;
         }
     } else {

@@ -24,7 +24,7 @@ typedef struct {
 extern void Map_GetViewPosition(s16 *a, s16 *b);
 extern void MTX_Identity43_(S *s);
 extern void MTX_Scale43_(S *s, s32 a, s32 b, s32 c);
-extern void func_020ea930(u32 a, S *s, s32 b, u32 c, s32 d, s32 e);
+extern void Graphics_DrawDisplayInstance(u32 a, S *s, s32 b, u32 c, s32 d, s32 e);
 
 void func_020e2d98(O *o)
 {
@@ -40,5 +40,5 @@ void func_020e2d98(O *o)
     MTX_Scale43_(&s, 0x1000, 0x1000, 0x80000);
     s.x = y + 0x80;
     s.y = x + 0x60;
-    func_020ea930(i->f28, &s, 0, i->f18, 1, 0x7f800);
+    Graphics_DrawDisplayInstance(i->f28, &s, 0, i->f18, 1, 0x7f800);
 }

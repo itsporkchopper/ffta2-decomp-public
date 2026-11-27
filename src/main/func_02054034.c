@@ -55,7 +55,7 @@ extern void MI_CpuFill8(void *, s32, s32);
 extern void Obj_InitBaseState(Obj *);
 extern void Obj_RequestOpen(Obj *);
 extern void DList_Append(Obj *, void *);
-extern void func_0204fcb8(Obj *, u8 *, s32);
+extern void Obj_SetMessageWindowText(Obj *, u8 *, s32);
 extern s32 UiTexture_GetPaletteAddress(Tab *, s32);
 
 s32 func_02054034(Par *p0, u8 *q0)
@@ -192,7 +192,7 @@ c3:
     if (i < 3) goto b3;
     DList_Append(o, gObjManager.list);
     gObjManager.list->cnt++;
-    func_0204fcb8(o, q, p->fc);
+    Obj_SetMessageWindowText(o, q, p->fc);
     o->fl350.b1 = p->f14.b0;
     o->fl350.b3 = p->f14.b3;
     return o->id;

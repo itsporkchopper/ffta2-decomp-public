@@ -3,8 +3,8 @@ extern struct { s32 f0; u32 pad; s32 f8; s32 fc; u32 p2[8]; s32 f30; } data_0211
 extern struct { u16 h0; u16 h2; u32 f4; u32 f8; u32 fc; u32 f10; u32 f14; } data_02130174;
 extern s32 func_02087e78(s32);
 extern void Graphics_FadeToBlack(s32, s32);
-extern s32 func_02086dfc(s32);
-extern void func_02101304(void);
+extern s32 Graphics_IsScreenFadeComplete(s32);
+extern void MenuGraphics_StopSceneTask(void);
 extern void Bg_ConfigureSubLayout(s32);
 extern void MenuGraphics_ResetSubDisplay(void);
 extern void MenuGraphics_InitializeUnitStripState(void);
@@ -19,8 +19,8 @@ u8 MenuGraphics_PrepareSubDisplayForMenu(s32 a)
             }
             data_0211d2ac.f30 = 0;
         }
-        if (func_02086dfc(2) == 0) return 0;
-        func_02101304();
+        if (Graphics_IsScreenFadeComplete(2) == 0) return 0;
+        MenuGraphics_StopSceneTask();
     } else {
         data_0211d2ac.f30 = 0;
     }

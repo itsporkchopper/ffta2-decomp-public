@@ -49,7 +49,7 @@ extern H data_02132400;
 
 extern s32 func_ov007_0213dca8(s32, T *);
 extern void func_ov007_0213dbe4(s32, void *);
-extern void func_ov007_02141d7c(s32);
+extern void MenuWidget_RequestGridObjectTreeClose(s32);
 extern void Graphics_RequestScreenFade(s32, s32, s32, s32);
 extern s32 MenuWidget_CanProcessEntryGridInput(s32);
 extern s32 func_ov007_0213db68(s32);
@@ -74,7 +74,7 @@ s32 func_02105844(S *s)
         func_ov007_0213dbe4(s->f9c, (u8 *)data_02132400.f8 + 0x458);
         if (t.a == 5) {
             data_02132400.f8->f45c = (s32)((u8 *)data_02132400.f8 + 0x458);
-            func_ov007_02141d7c(s->fa0);
+            MenuWidget_RequestGridObjectTreeClose(s->fa0);
             s->f7d = 1;
             Graphics_RequestScreenFade(1, 3, 0x10, 0);
         } else {

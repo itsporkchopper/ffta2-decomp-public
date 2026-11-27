@@ -92,9 +92,9 @@ extern void func_0210a9d0(s32);
 extern void func_0210a9e0(s32, s32);
 extern void func_020e6328(s32);
 extern void UiTextPanel_SetGroupOffset(s32, s32, s32);
-extern void func_0208a55c(s32, s32, s32);
-extern void func_020e02b8(s32);
-extern s32 func_0208a5bc(void);
+extern void Graphics_RequestScreenFadeFromFlags(s32, s32, s32);
+extern void UiWindow_HideSharedMessageWindow(s32);
+extern s32 Graphics_IsLastRequestedScreenFadeComplete(void);
 extern s32 func_0208a5d4(void);
 extern s32 PartyMenu_PollCommandSelectionWindow(PartyMenuTaskContextAccess *);
 extern s32 PartyMenu_OpenActionMessageWindow(PartyMenuTaskContextAccess *);
@@ -132,10 +132,10 @@ extern s32 HitRects_HasOtherHitAt(s32, s32, s32);
 extern void MapCursor_GetScreenPosition(s16 *, s16 *);
 extern s32 UiTextPanel_GetTouchStateById(s32);
 extern s32 func_0210aa84(void);
-extern void func_020e639c(void);
+extern void UiWindow_RequestDefaultNumericWindowClose(void);
 extern void func_0210aa58(void);
 extern void func_ov011_02140ee4(PartyMenuTaskContextAccess *);
-extern s32 func_020e02d4(s32);
+extern s32 UiWindow_GetSharedMessageWindowState(s32);
 extern s32 PartyMenu_HandleUnitCycleInput(PartyMenuTaskContextAccess *, u32, s32);
 extern void func_ov011_021429cc(PartyMenuEntryAccess *);
 extern void MapCursor_GetTilePosition(s16 *, s32, s16 *);
@@ -155,10 +155,10 @@ extern s32 EfxPool_PollSharedHandleRelease(void);
 extern void ItemInfo_RequestRefresh(void);
 extern s32 Scene_SwitchSharedWindowTextureResources(s32);
 extern void func_020a2824(void);
-extern void func_020e63cc(s32);
-extern void func_0210aac8(s32);
+extern void UiWindow_AdjustDefaultAnimatedNumber(s32);
+extern void ItemMenu_AnimateEquipmentCostAdjustment(s32);
 extern void PartyMenu_ReconcileEquipmentCounts(PartyMenuTaskContextAccess *);
-extern s32 func_020e6448(void);
+extern s32 UiWindow_IsDefaultNumberAnimationComplete(void);
 extern s32 func_0210aaf0(void);
 
 static inline s32 in_box(s32 px, s32 py, s32 l, s32 t, s32 w, s32 h) {
@@ -268,16 +268,16 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
             UiTextPanel_SetGroupOffset(0, 0, -32);
             PartyMenu_ShowMessagePanel(context, 0);
         }
-        func_0208a55c(0x30, 0x10, 0);
+        Graphics_RequestScreenFadeFromFlags(0x30, 0x10, 0);
         task->state = 0x1e;
         return;
     case 29:
-        func_020e02b8(0);
-        func_0208a55c(0x31, 0x10, 0);
+        UiWindow_HideSharedMessageWindow(0);
+        Graphics_RequestScreenFadeFromFlags(0x31, 0x10, 0);
         task->state = 0x1e;
         return;
     case 30:
-        if (func_0208a5bc() == 0) return;
+        if (Graphics_IsLastRequestedScreenFadeComplete() == 0) return;
         if (func_0208a5d4() == 0 && context->menuObjectId != -1) Obj_SetCurrentById(context->menuObjectId);
         task->state = context->resumeTaskState;
         return;
@@ -497,7 +497,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
                 context->viewArgument0 = -1;
                 context->viewArgument1 = -1;
                 context->viewArgument2 = -1;
-                func_020e02b8(0);
+                UiWindow_HideSharedMessageWindow(0);
                 UiTextPanel_HideById(0x23);
                 UiTextPanel_HideById(0x26);
                 func_020a0798(4);
@@ -519,7 +519,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
                     return;
                 }
                 UiTextPanel_HideById(0x26);
-                func_020e639c();
+                UiWindow_RequestDefaultNumericWindowClose();
                 func_0210aa58();
                 func_ov011_02140ee4(context);
                 task->state = 0x1f;
@@ -529,7 +529,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
             return;
         }
         if (pressedInputBits & 1) {
-            x = func_020e02d4(0);
+            x = UiWindow_GetSharedMessageWindowState(0);
             if (x == 0 || (u32)(x - 3) <= 1) {
                 context->fl.b2 = 0;
                 if (x == 0) context->fl.b2 = 1;
@@ -555,7 +555,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
             }
         }
         if (tileEntry != 0) return;
-        func_020e02b8(0);
+        UiWindow_HideSharedMessageWindow(0);
         return;
     case 54:
         if (context->fl.b2 != 0) {
@@ -586,12 +586,12 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
         MapCursor_SetSuspended(1);
         context->b604 = 0;
         func_ov011_0213fd48(context, 0);
-        func_020e02b8(0);
+        UiWindow_HideSharedMessageWindow(0);
         task->state = 0x26;
         return;
     case 38:
         if (EventScript_IsMapViewMoveDone() == 0) return;
-        if (func_020e02d4(0) != 0) return;
+        if (UiWindow_GetSharedMessageWindowState(0) != 0) return;
         Obj_DestroyById(&context->menuObjectId);
         PartyMenu_TeardownWindowSlots(context);
         task->state = 0x27;
@@ -647,14 +647,14 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
         task->state = 7;
         return;
     case 47:
-        func_020e63cc(-func_0210aa84());
-        func_0210aac8(-func_0210aa84());
+        UiWindow_AdjustDefaultAnimatedNumber(-func_0210aa84());
+        ItemMenu_AnimateEquipmentCostAdjustment(-func_0210aa84());
         PartyMenu_ReconcileEquipmentCounts(context);
         context->transitionDelayCounter = 0x20;
         task->state = 0x31;
         return;
     case 49: {
-        s32 u = func_020e6448();
+        s32 u = UiWindow_IsDefaultNumberAnimationComplete();
         s32 w = func_0210aaf0();
         if (u == 0 || w == 0) return;
         if (context->transitionDelayCounter > 0) {
@@ -662,7 +662,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
             return;
         }
         UiTextPanel_HideById(0x26);
-        func_020e639c();
+        UiWindow_RequestDefaultNumericWindowClose();
         func_0210aa58();
         task->state = 0x1f;
         return;
@@ -670,7 +670,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
     case 48:
         func_ov011_02140ee4(context);
         UiTextPanel_HideById(0x26);
-        func_020e639c();
+        UiWindow_RequestDefaultNumericWindowClose();
         func_0210aa58();
         task->state = 0x1f;
         break;

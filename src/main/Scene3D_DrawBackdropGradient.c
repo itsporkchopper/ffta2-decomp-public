@@ -21,7 +21,7 @@ typedef struct {
 typedef struct { s16 s[8]; u16 c[4]; s32 w[8]; } Q;
 
 extern R *Scene3D_GetEnvironmentLayer(u32);
-extern Cr *func_020d4bb0(u32);
+extern Cr *Scene3D_GetEnvironmentLayerColor(u32);
 extern void Map_GetViewPosition(s16 *, s16 *);
 extern s32 Map_GetViewScale(void);
 extern void Map_GetViewBounds(s16 *);
@@ -131,7 +131,7 @@ void Scene3D_DrawBackdropGradient(S *s)
     xx = sx;
     xr = (s16)(xx + limx);
     wd = s->h16 - s->h12;
-    cr = func_020d4bb0(2);
+    cr = Scene3D_GetEnvironmentLayerColor(2);
     i = 0;
     goto oc;
 ob:

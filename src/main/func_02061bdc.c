@@ -7,8 +7,8 @@ typedef struct Q {
 
 extern u32 Pad_GetPressed(void);
 extern u32 Pad_GetRepeat(void);
-extern s32 func_02044108(void);
-extern void func_02044158(u8 *x, u8 *y);
+extern s32 MapCursor_HasPositionSnapshotChanged(void);
+extern void MapCursor_GetPositionSnapshot(u8 *x, u8 *y);
 extern Q *UnitActorManager_FindActorCoveringTile(s32 a, s32 x, s32 y);
 extern void func_020479fc(s32 a, s32 b);
 extern s32 MenuGraphics_GetSelectedUnit(void);
@@ -32,8 +32,8 @@ s32 func_02061bdc(s32 a, s32 b, s32 c, s32 unused, s32 d)
     k2 = Pad_GetRepeat();
     if (d != 0) k1 = (u16)(k1 | 0x100);
     if (((k1 | k2) & 0x300) == 0) {
-        if (func_02044108() != 0) {
-            func_02044158(&xy[1], &xy[0]);
+        if (MapCursor_HasPositionSnapshotChanged() != 0) {
+            MapCursor_GetPositionSnapshot(&xy[1], &xy[0]);
             p = UnitActorManager_FindActorCoveringTile(a, xy[1], xy[0]);
             if (p != 0) r = p->fc;
             else r = 0;

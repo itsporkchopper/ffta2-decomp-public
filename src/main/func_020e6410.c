@@ -4,11 +4,11 @@ typedef struct {
     s32 f84;
     s32 f88;
 } O;
-extern O *func_020e33d8(s32 a);
+extern O *UiWindow_FindNumericWindowByKind(s32 a);
 extern void func_020bd2fc(s32 a);
 void func_020e6410(s32 a, s32 d)
 {
-    O *o = func_020e33d8(a);
+    O *o = UiWindow_FindNumericWindowByKind(a);
     if (o == 0) {
         return;
     }

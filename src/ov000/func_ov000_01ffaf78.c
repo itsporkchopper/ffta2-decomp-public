@@ -42,7 +42,7 @@ extern void MI_CpuFill8(void *, s32, s32);
 extern void Oam_InitializeEffectStaging(s32, s32);
 extern void G3i_OrthoW_(u32, s32, s32, s32, u32, u32, u32, u32, void *);
 extern void G3i_LookAt_(void *, void *, void *, s32, void *);
-extern void *func_0203c0f8(void);
+extern void *Graphics_GetProjectionMatrixIfInitialized(void);
 extern void G3_LoadMtx44(void *);
 extern void MTX_ScaleApply43(void *, void *, s32, s32, s32);
 
@@ -81,7 +81,7 @@ void func_ov000_01ffaf78(void)
     G3i_OrthoW_(0x1200, 0x600, -0x800, 0x800, 0, 0x80000, 0x1000, 1, &gGraphicsOffsetQuadProjectionMatrix[0]);
     G3i_OrthoW_(-0x60, 0x60, -0x80, 0x80, 0, 0x80000, 0x1000, 1, &gGraphicsClippedQuadProjectionMatrix[0]);
     *(vu32 *)0x4000440 = 0;
-    G3_LoadMtx44(func_0203c0f8());
+    G3_LoadMtx44(Graphics_GetProjectionMatrixIfInitialized());
     a1 = data_ov000_01fffd04;
     p = &z1;
     p->a = 0;
@@ -94,7 +94,7 @@ void func_ov000_01ffaf78(void)
     *(vu32 *)0x4000448 = 1;
     G3i_OrthoW_(0xc00, -0xc00, -0x1000, 0x1000, 0, 0x80000, 0x1000, 1, &gGraphicsDefaultProjectionMatrix[0]);
     *(vu32 *)0x4000440 = 0;
-    G3_LoadMtx44(func_0203c0f8());
+    G3_LoadMtx44(Graphics_GetProjectionMatrixIfInitialized());
     a2 = data_ov000_01fffd1c;
     p = &z2;
     p->a = 0;

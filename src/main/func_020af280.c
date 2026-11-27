@@ -1,12 +1,12 @@
 #include "types.h"
 extern struct { u8 pad[0x860]; u32 f860; u32 f0 : 1; u32 f1 : 1; u32 f2 : 1; u32 f3 : 1; u32 f4 : 1; u32 f5 : 1; u32 f6 : 1; u32 f7 : 1; u32 f8 : 1; } data_02130510;
 extern struct { u32 pad[5]; u32 f14; u32 pad2; u32 f1c; } data_02130174;
-extern void func_020adb38(void);
+extern void MenuGraphics_EnableUnitAnimationAdvance(void);
 extern void func_020adbf4(u32);
 extern void Task_Kill(u32);
 void func_020af280(void)
 {
-    func_020adb38();
+    MenuGraphics_EnableUnitAnimationAdvance();
     func_020adbf4(0x14);
     data_02130510.f7 = 0;
     data_02130510.f0 = 1;

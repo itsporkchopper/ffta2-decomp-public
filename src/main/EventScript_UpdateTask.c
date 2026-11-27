@@ -55,7 +55,7 @@ extern s32 func_0206da64(u32);
 extern void func_0206d9d4(u32);
 extern void Task_Kill(u32);
 extern s32 EventScript_GetSceneTransitionState(void);
-extern s32 func_020907c0(u32);
+extern s32 Map_IsTextureAnimationDoneOrMissing(u32);
 extern s32 SystemData_PollLoads(void);
 extern s32 func_02088a04(void);
 extern s32 EventScript_PollSceneResourceLoads(void);
@@ -63,7 +63,7 @@ extern void Scene_EnsureSharedWindowTextures(void);
 extern s32 Scene_FinishSharedWindowTextureRebinding(void);
 extern u32 UiLayout_Load(const char *, s32);
 extern s32 UiResource_AreLoadsComplete(void);
-extern void func_020dfe44(s32);
+extern void UiWindow_CreateSharedWindows(s32);
 extern s32 func_02098e98(void);
 extern u32 func_02091750(void);
 extern s32 func_020575b8(void);
@@ -238,7 +238,7 @@ void EventScript_UpdateTask(A *a)
         if (EventScript_GetSceneTransitionState() == 0) t->fd = 1;
         return;
     case 27:
-        if (func_020907c0(t->fc) != 0) t->fd = 1;
+        if (Map_IsTextureAnimationDoneOrMissing(t->fc) != 0) t->fd = 1;
         return;
     case 32:
         if (SystemData_PollLoads() == 0) return;
@@ -262,7 +262,7 @@ void EventScript_UpdateTask(A *a)
             return;
         case 3:
             if (UiResource_AreLoadsComplete() == 0) return;
-            func_020dfe44(0);
+            UiWindow_CreateSharedWindows(0);
             t->fd = 1;
             return;
         }
@@ -286,7 +286,7 @@ void EventScript_UpdateTask(A *a)
             return;
         case 3:
             if (UiResource_AreLoadsComplete() == 0) return;
-            func_020dfe44(0);
+            UiWindow_CreateSharedWindows(0);
             t->fd = 1;
             return;
         }

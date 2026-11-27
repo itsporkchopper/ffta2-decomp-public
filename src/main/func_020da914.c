@@ -1,7 +1,7 @@
 #include "types.h"
 
 typedef struct { u8 pad[0xc]; void (*f0c)(s32); } T;
-extern void func_0208338c(void);
+extern void SaveData_ResetBlocksAndInitializeCounters(void);
 extern void Setup_InitializeRuntimeDefaults(void);
 extern void SaveData_SetByteVariable(s32, s32);
 extern void ResourceLoad_BeginEntryDataPairLoads(s32, s32);
@@ -17,7 +17,7 @@ extern void func_020da8f4(void);
 
 s32 func_020da914(T *t, s32 b)
 {
-    func_0208338c();
+    SaveData_ResetBlocksAndInitializeCounters();
     Setup_InitializeRuntimeDefaults();
     SaveData_SetByteVariable(4, (u8)b);
     ResourceLoad_BeginEntryDataPairLoads(0, 7);

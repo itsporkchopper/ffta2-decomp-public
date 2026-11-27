@@ -4,11 +4,11 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 
 extern const char data_0211d49c[];
 extern void *data_02131168;
-extern s32 func_020c98f4(void *, s32, s32);
+extern s32 Battle_PromoteAiActionCandidatesForUnit(void *, s32, s32);
 s32 func_020c25b4(S *s)
 {
     s32 a, b;
     ScriptVm_ReadArguments(s, data_0211d49c, &a, &b);
-    s->f208 = func_020c98f4(data_02131168, a, b);
+    s->f208 = Battle_PromoteAiActionCandidatesForUnit(data_02131168, a, b);
     return 2;
 }

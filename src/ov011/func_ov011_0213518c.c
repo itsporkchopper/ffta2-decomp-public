@@ -34,7 +34,7 @@ extern void func_ov011_02140e7c(void *, s32);
 extern void PartyMenu_ApplyBuiltEquipmentSet(Q *);
 extern void ItemInfo_RequestRefresh(void);
 extern void Sound_PlayMenuHenseiEffect(s32);
-extern void func_ov011_02135068(Self *, void *);
+extern void PartyMenu_ApplyEquipmentSlotRemoval(Self *, void *);
 
 s32 func_ov011_0213518c(Self *self, s32 a) {
     u32 msg[3];
@@ -77,6 +77,6 @@ s32 func_ov011_0213518c(Self *self, s32 a) {
         }
         msg[2] = t;
     }
-    func_ov011_02135068(self, msg);
+    PartyMenu_ApplyEquipmentSlotRemoval(self, msg);
     return 0;
 }

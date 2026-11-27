@@ -105,7 +105,7 @@ extern void *PartyMenu_GetSelectedEntry(PartyMenuBankedWindowAccess *);
 extern void func_021121a0(void);
 extern void ItemInfo_RequestUnitTransition(void *, u32);
 extern void func_02111714(void *);
-extern void func_020e639c(void);
+extern void UiWindow_RequestDefaultNumericWindowClose(void);
 extern void func_0211218c(void);
 extern void ItemInfo_ClearStatComparison(void);
 extern void UiTextPanel_SetGroupOffset(u32, u32, u32);
@@ -193,7 +193,7 @@ s32 PartyMenu_HandleBankedListMessage(PartyMenuBankedWindowAccess *window, Msg *
                 func_02111714(PartyMenu_GetSelectedEntry(window));
             }
         } else if (listState->b3 == 2) {
-            func_020e639c();
+            UiWindow_RequestDefaultNumericWindowClose();
             if (!window->f12 && !window->f17) {
                 if (window->context->requestedViewCode != 0xd) {
                     func_0211218c();

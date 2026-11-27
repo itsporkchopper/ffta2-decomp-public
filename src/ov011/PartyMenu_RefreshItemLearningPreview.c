@@ -69,7 +69,7 @@ typedef struct {
 
 extern s32 func_0208ac10(void);
 extern void UiTextPanel_SetGroupOffset(s32, s32, s32);
-extern void func_ov011_021346bc(Self *, s32);
+extern void PartyMenu_EnsureAndClearWindowStorage(Self *, s32);
 extern Obj *UiElement_FindById(void *, s32);
 extern void func_ov011_02134aec(Self *);
 extern void UiTextPanel_SetPaletteFlashEnabledById(s32, s32);
@@ -104,7 +104,7 @@ s32 PartyMenu_RefreshItemLearningPreview(Self *self) {
     if (func_0208ac10() == 5) {
         UiTextPanel_SetGroupOffset(0, 0, 0);
     }
-    func_ov011_021346bc(self, 0x6f4);
+    PartyMenu_EnsureAndClearWindowStorage(self, 0x6f4);
     if (func_0208ac10() == 3 || func_0208ac10() == 6) {
         UiElement_FindById(self->x24, 0x22)->w8 |= 0x40000000;
     }

@@ -61,7 +61,7 @@ extern BOOL func_02047768(void);
 extern void MenuWidget_SetListHitTestEnabled(u32 a, u32 b);
 extern u32 MenuWidget_CreateMessageRequestHost(u32 a);
 extern BOOL func_02089508(void);
-extern BOOL func_0208a5bc(void);
+extern BOOL Graphics_IsLastRequestedScreenFadeComplete(void);
 extern void UiObj_HideTree(ClanPubStateAccess *a);
 
 u32 ClanPub_ProcessState(ClanPubStateAccess *window)
@@ -283,7 +283,7 @@ end12:
         window->f2c0 = MenuWidget_DestroyIfClosed(window->f2c0);
         window->f2c8 = MenuWidget_DestroyIfClosed(window->f2c8);
         window->f2c4 = MenuWidget_DestroyIfClosed(window->f2c4);
-        if (func_0208a5bc() == 0) {
+        if (Graphics_IsLastRequestedScreenFadeComplete() == 0) {
             break;
         }
         if (window->f2c0 == 0 && window->f2c8 == 0 && window->f2c4 == 0) {

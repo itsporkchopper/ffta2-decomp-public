@@ -5,7 +5,7 @@ extern u8 data_0212ef60;
 extern s32 MenuGraphics_PollUnitResourcePreload(void);
 extern R *func_020bca7c(void);
 extern void func_020ec800(s32 a, s32 b);
-extern s32 func_020ec85c(void);
+extern s32 BattleVisual_IsPresentationTaskIdle(void);
 
 s32 func_020957ec(void)
 {
@@ -21,7 +21,7 @@ s32 func_020957ec(void)
         }
         break;
     case 1:
-        if (func_020ec85c() != 0) {
+        if (BattleVisual_IsPresentationTaskIdle() != 0) {
             data_0212ef60 = 2;
             return 1;
         }

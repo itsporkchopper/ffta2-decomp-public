@@ -26,7 +26,7 @@ typedef struct {
     u32 pad94;
 } L;
 
-extern s32 func_0205d368(void *buf, u32 id, u32 a, u32 b);
+extern s32 Unit_GetFootprintTiles(void *buf, u32 id, u32 a, u32 b);
 extern Pt *BattleMapObject_FindFirstEntryAtTile(void *p, u8 x, u8 y);
 extern Pt *BattleMapObject_FindNextEntryAtTile(Pt *p, u8 x, u8 y);
 extern u32 *BattleMapObject_GetTileData(Pt *p);
@@ -70,7 +70,7 @@ void func_0207680c(u32 A, u8 *B, Cx *C)
     if (n == 0) return;
     goto cond0;
 body0:
-    cnt = func_0205d368(buf, n->id, 0xff, 0xff);
+    cnt = Unit_GetFootprintTiles(buf, n->id, 0xff, 0xff);
     i = 0;
     goto cond1;
 body1:

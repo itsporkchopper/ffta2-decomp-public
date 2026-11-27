@@ -18,7 +18,7 @@ extern void EventScript_SetUnitTilePositionAndSyncActor(void *, s32, s32);
 extern void UnitActor_SetAlphaByUnit(void *, s32);
 extern void UnitActor_SetAlphaFactorByUnit(void *, s32);
 extern void UnitActor_LockAlphaFactorByUnit(void *);
-extern B *func_020ba37c(s32);
+extern B *BattleMapObject_GetActiveTileDataByIndex(s32);
 extern void BattleMapObject_CreateForTileData(u8 *, void *);
 extern void func_020972e0(void);
 
@@ -80,7 +80,7 @@ cond:
     goto cond2;
 body2:
     {
-        B *b = func_020ba37c(i);
+        B *b = BattleMapObject_GetActiveTileDataByIndex(i);
         if (b != 0) {
             b->f17 = b->f18;
             BattleMapObject_CreateForTileData(Battle_GetContext() + 0x328 + 0xc400, b);

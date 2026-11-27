@@ -8,7 +8,7 @@ extern void func_02090140(u8 *a, u8 *b);
 extern void *func_02092664(u8 a, u8 b);
 extern void func_020926cc(void *p, s32 x);
 extern u8 Unit_GetBattleSlotProperty(s32 a, s32 b);
-extern void func_0209277c(void *p);
+extern void Battle_EnqueueTileSearchRequest(void *p);
 s32 func_02068dfc(void *self)
 {
     s32 x;
@@ -23,7 +23,7 @@ s32 func_02068dfc(void *self)
         func_020926cc(h->f0c0, x);
         ((u8 *)h->f0c0)[0x12] = Unit_GetBattleSlotProperty(x, 0x2e);
         ((u8 *)h->f0c0)[0x13] = Unit_GetBattleSlotProperty(x, 0x2f);
-        func_0209277c(h->f0c0);
+        Battle_EnqueueTileSearchRequest(h->f0c0);
     }
     return 2;
 }

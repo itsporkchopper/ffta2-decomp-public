@@ -14,7 +14,7 @@ typedef struct O {
     s32 f380;
     s32 f384;
 } O;
-extern void func_02050748(O *o, s32 v);
+extern void Obj_SetFramedWindowTextVisible(O *o, s32 v);
 extern s32 func_0204efb4(void *p);
 extern void Obj_RequestClose(O *o);
 extern void Obj_SetUpdateEnabled(O *o, s32 v);
@@ -35,7 +35,7 @@ s32 Obj_UpdateFramedWindow(O *o)
         case 0:
             o->f1a0 = 2;
             o->f1a4 = 2;
-            if (o->f384 == 1) func_02050748(o, 1);
+            if (o->f384 == 1) Obj_SetFramedWindowTextVisible(o, 1);
             break;
         case 1:
             if (o->f1a8 >= 0x1000) break;
@@ -44,7 +44,7 @@ s32 Obj_UpdateFramedWindow(O *o)
             o->f1a8 = 0x1000;
             o->f1a0 = 2;
             o->f1a4 = 2;
-            if (o->f384 == 1) func_02050748(o, 1);
+            if (o->f384 == 1) Obj_SetFramedWindowTextVisible(o, 1);
             break;
         }
         break;
@@ -59,7 +59,7 @@ s32 Obj_UpdateFramedWindow(O *o)
         o->f1a4 = 4;
         o->h194 -= 1;
         if (o->h194 > 0) break;
-        func_02050748(o, 0);
+        Obj_SetFramedWindowTextVisible(o, 0);
         switch (o->f380) {
         case 0:
             Obj_SetUpdateEnabled(o, 0);

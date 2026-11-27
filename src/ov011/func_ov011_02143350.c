@@ -38,7 +38,7 @@ extern s32 Scene_FinishSharedWindowTextureRebinding(void);
 extern s32 ItemIcon_PollLoads(void);
 extern s32 Sound_FinishCommonBankLoads(s32);
 extern s32 ItemInfo_IsTaskActive(void);
-extern void func_020dfe44(s32);
+extern void UiWindow_CreateSharedWindows(s32);
 extern void ResourceLoad_BeginEntryDataPairLoads(s32, s32);
 extern s32 ResourceLoad_PollEntryDataPairLoads(void);
 extern void MenuUnitList_InitializeTemplateUnit(void);
@@ -122,7 +122,7 @@ s32 func_ov011_02143350(void) {
         c = ItemIcon_PollLoads();
         if (Sound_FinishCommonBankLoads(8) == 0 || b == 0) break;
         if (ItemInfo_IsTaskActive() == 0 || c == 0) break;
-        func_020dfe44(0);
+        UiWindow_CreateSharedWindows(0);
         if (func_0208ac10() == 1) a = 0xb;
         gMenuUnitListRuntimeHeader.h0 = a;
         break;

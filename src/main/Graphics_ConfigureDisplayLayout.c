@@ -19,7 +19,7 @@ typedef struct {
 #define BCA(n) ((volatile BC *)(0x04000008 + (n) * 2))
 #define BCB(n) ((volatile BC *)(0x04001008 + (n) * 2))
 
-extern void func_0201e21c(u32);
+extern void CallbackQueue_WaitForVBlanks(u32);
 extern void Graphics_DisableVramBankMappings(void);
 extern void GX_DisableBankForLCDC(void);
 extern void GX_SetBankForTex(u32);
@@ -36,7 +36,7 @@ extern void Bg_ConfigureSubLayout(u32);
 
 void Graphics_ConfigureDisplayLayout(u32 a)
 {
-    func_0201e21c(1);
+    CallbackQueue_WaitForVBlanks(1);
     Graphics_DisableVramBankMappings();
     switch (a) {
     case 0:

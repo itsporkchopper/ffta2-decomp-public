@@ -86,7 +86,7 @@ extern BOOL DualScreen3D_GetSwapParity(void);
 extern void G3_LoadMtx44(void *);
 extern void G3_LoadMtx43(void *);
 extern void G3_MultTransMtx33(u32, Q *);
-extern void *func_0203c118(void);
+extern void *Graphics_GetProjectionMatrixStorage(void);
 extern u32 G3X_GetClipMtx(void *);
 extern void Graphics_AppendTypedCommandRecord(void *, u32, u32, u32);
 
@@ -138,7 +138,7 @@ void func_ov000_01ffbbf8(Src *p, u32 a1, Q *q, s32 v, s16 w0, u16 w1, s32 *a4, u
     do { } while (G3X_GetClipMtx((u8 *)r4 + 0x14) != 0);
     *(vu32 *)0x4000448 = 1;
     *(vu32 *)0x4000440 = 0;
-    G3_LoadMtx44(func_0203c118());
+    G3_LoadMtx44(Graphics_GetProjectionMatrixStorage());
     *(vu32 *)0x4000440 = 2;
     *(vu32 *)0x4000448 = 1;
 }

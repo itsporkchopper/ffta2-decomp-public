@@ -63,10 +63,10 @@ extern void func_020e6328(s32);
 extern void UiTextPanel_SetGroupOffset(s32, s32, s32);
 extern void func_ov011_02134aec(Self *);
 extern void PartyMenu_ShowMessagePanelForView(Self *, s32, s32);
-extern s32 func_ov011_021346bc(Self *, s32);
+extern s32 PartyMenu_EnsureAndClearWindowStorage(Self *, s32);
 extern P *UiElement_FindById(void *, s32);
 extern void func_020b3990(void *, s32);
-extern s32 func_ov011_02134e98(Self *);
+extern s32 PartyMenu_BuildEquipmentSlotRows(Self *);
 extern void UiList_SetScrollAndSelection(void *, s32, s32, s32);
 extern s32 ItemInfo_GetDetailView(void);
 extern void ItemInfo_ShowItemComparison(u16);
@@ -88,7 +88,7 @@ s32 PartyMenu_PrepareEquipmentComparisonList(Self *self) {
     func_ov011_02134aec(self);
     PartyMenu_ShowMessagePanelForView(self, 3, 0x23c0);
     PartyMenu_ShowMessagePanelForView(self, 0x14, 0x23c0);
-    func_ov011_021346bc(self, 0x378);
+    PartyMenu_EnsureAndClearWindowStorage(self, 0x378);
     if (func_0208ac10() == 3 || func_0208ac10() == 6) {
         P *p = UiElement_FindById((u8 *)self + 0x24, 0xe);
         p->w8 |= 0x40000000;
@@ -146,7 +146,7 @@ s32 PartyMenu_PrepareEquipmentComparisonList(Self *self) {
         self->h22 = self->p80->ha;
         func_020b3990(self->o, 5);
     }
-    func_ov011_02134e98(self);
+    PartyMenu_BuildEquipmentSlotRows(self);
     if (self->w204 < 0) {
         self->w204 = 0;
     }

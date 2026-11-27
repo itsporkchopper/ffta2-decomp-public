@@ -67,7 +67,7 @@ extern s32 PartyMenu_PollUnitCycleInput(PartyMenuListContextAccess *, u16);
 extern s32 func_ov011_0213ff04(u8 *);
 extern s32 PartyMenu_PollWindowInput(s32 *, u8 *, u8, u32);
 extern u8 *PartyMenu_GetSelectedEntry(PartyMenuListWindowAccess *);
-extern s32 func_020e02d4(s32);
+extern s32 UiWindow_GetSharedMessageWindowState(s32);
 extern void HitRects_Register(void *);
 extern void HitRects_Unregister(void *);
 extern void UiTextPanel_HideById(s32);
@@ -85,7 +85,7 @@ extern s32 HelpWindow_IsReady(void);
 extern s32 HelpWindow_IsClosed(void);
 extern void UiObj_SetHitTestEnabled(PartyMenuListChildAccess *, s32);
 extern void MapCursor_SetSuspended(s32);
-extern void func_020e02b8(s32);
+extern void UiWindow_HideSharedMessageWindow(s32);
 extern s32 Stub_ReturnZero(PartyMenuListWindowAccess *, s32);
 
 s32 PartyMenu_HandleListMessage(PartyMenuListWindowAccess *self, u32 *msg) {
@@ -95,7 +95,7 @@ s32 PartyMenu_HandleListMessage(PartyMenuListWindowAccess *self, u32 *msg) {
         break;
     case 3:
         PartyMenu_RefreshConfiguredListWindow(self);
-        if (func_020e02d4(0) == 0) {
+        if (UiWindow_GetSharedMessageWindowState(0) == 0) {
             self->f8 = 1;
         }
         break;
@@ -190,7 +190,7 @@ s32 PartyMenu_HandleListMessage(PartyMenuListWindowAccess *self, u32 *msg) {
                 MapCursor_SetSuspended(0);
                 self->f15 = 0;
                 PartyMenu_BeginLinkedWindowHide(self);
-                func_020e02b8(0);
+                UiWindow_HideSharedMessageWindow(0);
             }
         }
         break;

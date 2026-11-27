@@ -1,11 +1,11 @@
 #include "types.h"
 #pragma opt_loop_invariants off
 typedef struct { u16 id; u8 pad; s8 n; } E;
-extern E *func_020f1234(u32 a, s32 *n);
+extern E *Inventory_GetEntryArrayForItem(u32 a, s32 *n);
 E *func_020f1afc(s32 k)
 {
     s32 n;
-    E *p = func_020f1234(0, &n);
+    E *p = Inventory_GetEntryArrayForItem(0, &n);
     s32 i;
     s32 c;
     i = c = 0;

@@ -71,7 +71,7 @@ typedef struct {
     s32 f17 : 1;
 } Self;
 
-extern void func_ov011_021346bc(Self *, s32);
+extern void PartyMenu_EnsureAndClearWindowStorage(Self *, s32);
 extern Obj *UiElement_FindById(void *, s32);
 extern void PartyMenu_BuildBankedItemRows(Self *);
 extern void UiList_ConfigureGrid(void *, s32, s16, s32);
@@ -81,7 +81,7 @@ extern void ItemInfo_SetComparisonItem(u32);
 extern void ItemInfo_ShowItemComparison(u32);
 extern void func_021116f4(u32);
 extern void PartyMenu_ShowListMessagePanel(Self *, s32);
-extern void func_ov011_02134bec(Self *);
+extern void PartyMenu_ShowBankedItemMessagePanel(Self *);
 
 s32 func_ov011_02139078(Self *self) {
     Tab *t;
@@ -91,7 +91,7 @@ s32 func_ov011_02139078(Self *self) {
     u16 *p;
     u32 v;
     u16 h;
-    func_ov011_021346bc(self, 0x510c);
+    PartyMenu_EnsureAndClearWindowStorage(self, 0x510c);
     t = self->tab;
     t->h6 = -1;
     h = self->rec->h5ec;
@@ -155,7 +155,7 @@ s32 func_ov011_02139078(Self *self) {
     self->rec->f12 = 0;
     PartyMenu_ShowListMessagePanel(self, 0);
     if (!self->f17) {
-        func_ov011_02134bec(self);
+        PartyMenu_ShowBankedItemMessagePanel(self);
     }
     return 0;
 }

@@ -14,7 +14,7 @@ extern void func_020f5514(u32, u32);
 extern void func_020f5624(u32);
 extern s32 SaveData_GetFlag(s32);
 extern s32 func_ov007_0213e6b4();
-extern void func_020e639c(void);
+extern void UiWindow_RequestDefaultNumericWindowClose(void);
 static inline s32 flag(void) { return SaveData_GetFlag(0x39) != 0; }
 s32 func_020f76e4(O *o)
 {
@@ -40,6 +40,6 @@ s32 func_020f76e4(O *o)
             }
         }
     }
-    if (r != 0) func_020e639c();
+    if (r != 0) UiWindow_RequestDefaultNumericWindowClose();
     return 1;
 }

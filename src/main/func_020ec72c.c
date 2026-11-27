@@ -6,7 +6,7 @@ extern void func_020f649c(void);
 extern void func_020f5e20(u32);
 extern void SaveData_SetByteVariable(u32, u32);
 extern s32 SaveData_GetByteVariable(u32);
-extern void func_020fbd34(void *);
+extern void BattleMapObject_RefreshAuxPlayback(void *);
 static inline BOOL fl(void) { return (*(volatile u32 *)(Battle_GetContext() + 0xc000 + 0x930) & 8) != 0; }
 void func_020ec72c(u8 a)
 {
@@ -19,5 +19,5 @@ void func_020ec72c(u8 a)
     v = SaveData_GetByteVariable(0x192) + 1;
     if (v > 0x64) v = 0x64;
     SaveData_SetByteVariable(0x192, (u8)v);
-    func_020fbd34(Battle_GetContext() + 0xc400 + 0x328);
+    BattleMapObject_RefreshAuxPlayback(Battle_GetContext() + 0xc400 + 0x328);
 }

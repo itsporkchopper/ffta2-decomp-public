@@ -16,7 +16,7 @@ extern void Map_GetViewPosition(s16 *, s16 *);
 extern void Map_FitViewToMapBounds(s32);
 extern void Graphics_FadeToBlack(s32, s32);
 extern s32 Map_IsFittedViewMoving(void);
-extern s32 func_02086dfc(s32);
+extern s32 Graphics_IsScreenFadeComplete(s32);
 extern s32 AudioStream_GetVolumePercent(void);
 extern void AudioStream_FadeVolumePercent(s32, s32);
 extern void Scene_PauseRuntimeTaskSubset(s32);
@@ -124,7 +124,7 @@ void DualScreen3D_RunEffectTask(S *self)
     WAIT(0x32);
     Graphics_FadeToBlack(3, 0x3c);
     WHILE(Map_IsFittedViewMoving());
-    UNTIL(func_02086dfc(3));
+    UNTIL(Graphics_IsScreenFadeComplete(3));
     v = AudioStream_GetVolumePercent();
     AudioStream_FadeVolumePercent(0x78, v / 4);
     Scene_PauseRuntimeTaskSubset(0);
@@ -218,7 +218,7 @@ lc2:
     func_0208ffa4(1, 0x1f);
     GraphicsTransfer_SetImmediateMode(0);
     func_020880f0(3, 0x3c);
-    UNTIL(func_02086dfc(3));
+    UNTIL(Graphics_IsScreenFadeComplete(3));
     WHILE(DualScreen3D_StepTimedSequenceCallback());
     gDualScreen3DEffectStatus = 5;
 }

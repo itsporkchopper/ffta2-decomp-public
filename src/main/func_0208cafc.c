@@ -4,7 +4,7 @@
 #pragma opt_common_subs off
 
 extern void Map_BuildLayerRenderState(void *, void *);
-extern void func_0208c6f4(void *, void *, s32);
+extern void Map_ConfigureTextureImageParameters(void *, void *, s32);
 extern void func_0208c7f4(void *, void *, u32);
 extern BOOL Map_IntersectsViewportRectangle(void *, void *);
 
@@ -85,7 +85,7 @@ s32 func_0208cafc(O *a)
     *(vu32 *)0x400046c = 0x1000;
     *(vu32 *)0x400046c = 0x80000;
     e = (Ent *)((u8 *)e + 0xc);
-    func_0208c6f4((void *)prev, &tabB->e[e->f32], *(s32 *)((u8 *)a + 0xb4));
+    Map_ConfigureTextureImageParameters((void *)prev, &tabB->e[e->f32], *(s32 *)((u8 *)a + 0xb4));
     func_0208c7f4(0, &tabC->e[e->f33], a->fc0);
     i = 0;
     goto outer_cond;

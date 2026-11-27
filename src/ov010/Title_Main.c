@@ -35,8 +35,8 @@ extern void NNS_SndSetMasterVolume(u32);
 extern void GXx_SetMasterBrightness_(u32, u32);
 extern void Task_SetPreCallback(TitleSceneCallbackAccess *a, void *f);
 extern void Title_SkipInitialEffects(void);
-extern void func_0208a55c(u32, u32, u32);
-extern s32 func_0208a5bc(void);
+extern void Graphics_RequestScreenFadeFromFlags(u32, u32, u32);
+extern s32 Graphics_IsLastRequestedScreenFadeComplete(void);
 extern s32 func_0201e4f8(void);
 extern void func_0210dd04(TitleSceneCallbackAccess *a, u32 b);
 extern s32 func_02112988(void);
@@ -110,10 +110,10 @@ s32 Title_Main(TitleSceneCallbackAccess *scene)
         Title_SkipInitialEffects();
     }
     do {
-        func_0208a55c(0x20, 0x1e, 0);
+        Graphics_RequestScreenFadeFromFlags(0x20, 0x1e, 0);
         one = 1;
         for (;;) {
-            if (func_0208a5bc() != 0) break;
+            if (Graphics_IsLastRequestedScreenFadeComplete() != 0) break;
             scene->callback(one);
         }
         r = func_0201e4f8();
@@ -134,7 +134,7 @@ s32 Title_Main(TitleSceneCallbackAccess *scene)
         gTitle->w104 = 0;
         gTitle->w108 = 0;
         UiObj_SetVisible(gTitle->imageGroupWindow, 1);
-        func_0208a55c(0x10, 0x1e, 0);
+        Graphics_RequestScreenFadeFromFlags(0x10, 0x1e, 0);
         i = 0;
         one = 1;
         goto l1c;
@@ -413,10 +413,10 @@ ep2:
 fin:
         HitRects_Unregister(0);
         SndPlayer_FadeVolume(gTitle->soundPlayer, 0x1e, 0);
-        func_0208a55c(1, 0x1e, 0);
+        Graphics_RequestScreenFadeFromFlags(1, 0x1e, 0);
         one = 1;
         for (;;) {
-            if (func_0208a5bc() != 0) break;
+            if (Graphics_IsLastRequestedScreenFadeComplete() != 0) break;
             scene->callback(one);
         }
         Efx_RequestHandleRelease(effectHandle);
@@ -448,19 +448,19 @@ fin:
                     OS_ReleaseLockID(w.buf36);
                     w.buf36 = 0;
                     if (r != 0) {
-                        func_0208a55c(0x20, 0xf, 0);
+                        Graphics_RequestScreenFadeFromFlags(0x20, 0xf, 0);
                         one = 1;
                         for (;;) {
-                            if (func_0208a5bc() != 0) break;
+                            if (Graphics_IsLastRequestedScreenFadeComplete() != 0) break;
                             scene->callback(one);
                         }
                         func_0210dd04(scene, 0x90a7);
                     }
                 } else {
-                    func_0208a55c(0x20, 0xf, 0);
+                    Graphics_RequestScreenFadeFromFlags(0x20, 0xf, 0);
                     one = 1;
                     for (;;) {
-                        if (func_0208a5bc() != 0) break;
+                        if (Graphics_IsLastRequestedScreenFadeComplete() != 0) break;
                         scene->callback(one);
                     }
                     func_0210dd04(scene, 0x90ab);
@@ -470,25 +470,25 @@ fin:
             } else if (sel == 0) {
                 func_021129b8(gTitle->binaryChoiceIndex);
                 if (gTitle->binaryChoiceIndex == 1) {
-                    func_0208a55c(0x20, 0xf, 0);
+                    Graphics_RequestScreenFadeFromFlags(0x20, 0xf, 0);
                     one = 1;
                     for (;;) {
-                        if (func_0208a5bc() != 0) break;
+                        if (Graphics_IsLastRequestedScreenFadeComplete() != 0) break;
                         scene->callback(one);
                     }
                     Obj_ShowMessageAndWaitForClose(scene, 0xcba5, 0x20, 0, 0, 0, 0);
-                    func_0208a55c(0x21, 0xf, 0);
+                    Graphics_RequestScreenFadeFromFlags(0x21, 0xf, 0);
                     one = 1;
                     for (;;) {
-                        if (func_0208a5bc() != 0) break;
+                        if (Graphics_IsLastRequestedScreenFadeComplete() != 0) break;
                         scene->callback(one);
                     }
                 }
             } else if (sel == 2) {
-                func_0208a55c(0x20, 0xf, 0);
+                Graphics_RequestScreenFadeFromFlags(0x20, 0xf, 0);
                 one = 1;
                 for (;;) {
-                    if (func_0208a5bc() != 0) break;
+                    if (Graphics_IsLastRequestedScreenFadeComplete() != 0) break;
                     scene->callback(one);
                 }
                 Sound_PlayMenuEffect(0xb);
@@ -499,10 +499,10 @@ fin:
                     func_0210dd04(scene, 0x90ab);
                 }
                 func_0210da34(&w.buf38);
-                func_0208a55c(0x21, 0xf, 0);
+                Graphics_RequestScreenFadeFromFlags(0x21, 0xf, 0);
                 one = 1;
                 for (;;) {
-                    if (func_0208a5bc() != 0) break;
+                    if (Graphics_IsLastRequestedScreenFadeComplete() != 0) break;
                     scene->callback(one);
                 }
             }

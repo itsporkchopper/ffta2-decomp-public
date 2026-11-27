@@ -7,13 +7,13 @@ typedef struct { u8 pad[0x20]; u32 f20; } O;
 extern s32 Unit_GetBattleSlotProperty(u32 a, u32 b);
 extern u8 *Battle_GetContext(void);
 extern u8 *UnitActor_FindByUnit(u8 *p, u32 a);
-extern s32 func_0205d368(u8 *buf, u32 a, u32 b, u32 c);
+extern s32 Unit_GetFootprintTiles(u8 *buf, u32 a, u32 b, u32 c);
 extern u32 Unit_GetNthWeapon(u32 a, u32 b);
 extern s32 func_02045f50(u8 *buf, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, s32 g, s32 h);
 extern s32 func_020c0300(u32 a, u32 b, u32 x, u32 y);
 extern s32 func_020c09ec(u8 *q, u32 x, u32 y, u32 n);
 extern s32 Unit_FootprintIntersectsTileList(u8 *p, s32 n, u32 a);
-extern O *func_020c0dd0(S *s, u32 a, u32 b);
+extern O *Battle_FindAiAbilityUnitRecord(S *s, u32 a, u32 b);
 extern s32 func_020c0df0(S *s, u32 a, u32 b, O *o);
 extern s32 func_020c0fa0(void *s, u8 *base, s32 n, u32 b, u32 x, u32 y, u32 z);
 extern u8 *func_020c2910(S *s, u32 x, u32 y);
@@ -50,7 +50,7 @@ s32 func_020c52a0(S *s, u32 a, u32 c, s32 flag)
     Pr *p2;
     u8 *q;
 
-    o = func_020c0dd0(s, a, c);
+    o = Battle_FindAiAbilityUnitRecord(s, a, c);
     if (o == 0) {
         return 0;
     }
@@ -70,7 +70,7 @@ s32 func_020c52a0(S *s, u32 a, u32 c, s32 flag)
     q = UnitActor_FindByUnit(Battle_GetContext() + 0x9db8, s->f0);
     x = Unit_GetBattleSlotProperty(c, 0x2e);
     y = Unit_GetBattleSlotProperty(c, 0x2f);
-    cnt = func_0205d368((u8 *)buf, c, x & 0xff, y & 0xff);
+    cnt = Unit_GetFootprintTiles((u8 *)buf, c, x & 0xff, y & 0xff);
     base0 = (u8 *)s + 8;
     base1 = base0 + 0x10000;
     base2 = base0 + 0x10800;

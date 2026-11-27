@@ -4,7 +4,7 @@ typedef struct { u32 f0; u8 pad[0x510 - 4]; u32 f510; u8 pad2[0x520 - 0x514]; } 
 extern struct { u8 pad[0x4774]; u32 cnt; S s[3]; } *data_0213050c;
 extern struct { u8 pad[0x14]; s32 f14; } data_02130174;
 extern struct { u8 pad[0x1b0]; s32 f1b0; } data_02130510;
-extern u32 *func_020a5970(u32);
+extern u32 *MenuGraphics_FindUnitResourceSlot(u32);
 extern s32 func_020a5778(void *, s32, s32, u32);
 extern void Mem_FreeThunk(u32);
 extern void MI_CpuFill8(void *, s32, s32);
@@ -16,7 +16,7 @@ s32 func_020ade84(u32 a) {
     if (data_0213050c == 0) return 0;
     if (data_02130174.f14 == 10) return 0;
     if (data_02130510.f1b0 != 1) return 0;
-    q = func_020a5970(a);
+    q = MenuGraphics_FindUnitResourceSlot(a);
     if (q != 0) {
         if (*q != 2 && *q != 1) goto cont;
         return 0;

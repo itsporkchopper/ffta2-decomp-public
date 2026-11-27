@@ -49,7 +49,7 @@ extern UiRenderContextAccess gUiRenderScratchContext;
 extern void G3_MultMtx43(void *m);
 extern s32 G3X_GetClipMtx(void *buf);
 extern void MTX_Copy44To43_(void *src, void *dst);
-extern void func_0203c118(void);
+extern void Graphics_GetProjectionMatrixStorage(void);
 extern void G3_LoadMtx44(void);
 extern void UiObj_GetTransitionRenderParameters(UiObjectRenderAccess *o, UiTransitionRenderParameters *out);
 extern s32 UiObj_CallHandler(UiObjectRenderAccess *o, UiObjectMessageAccess *v);
@@ -103,7 +103,7 @@ UiRenderContextAccess *UiObj_RenderWithContext(UiObjectRenderAccess *object, UiR
     MTX_Copy44To43_(clipMatrix, &gUiRenderScratchContext);
     *(vu32 *)0x4000448 = 1;
     *(vu32 *)0x4000440 = 0;
-    func_0203c118();
+    Graphics_GetProjectionMatrixStorage();
     G3_LoadMtx44();
     *(vu32 *)0x4000440 = 2;
     object->renderContext = &gUiRenderScratchContext;

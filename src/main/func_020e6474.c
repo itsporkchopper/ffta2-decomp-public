@@ -3,10 +3,10 @@ typedef struct {
     u8 pad[0xbc];
     s32 fbc;
 } O;
-extern O *func_020e33d8(s32 a);
+extern O *UiWindow_FindNumericWindowByKind(s32 a);
 BOOL func_020e6474(s32 a)
 {
-    O *o = func_020e33d8(a);
+    O *o = UiWindow_FindNumericWindowByKind(a);
     if (o == 0) {
         return 1;
     }

@@ -12,7 +12,7 @@ extern u32 func_02098554(u32 a, u32 b, u32 c, s32 d);
 extern void UnitActor_GetOrCreateDefault(u8 *g, u32 a);
 extern void UnitActor_SetVisibleByUnit(u32 a, s32 b);
 extern s32 func_020adbe4(void);
-extern s32 func_020ac130(u32 a);
+extern s32 MenuGraphics_AppendUnitResourceLoad(u32 a);
 extern void func_02082154(u8 *o, s32 a, C *c);
 extern u32 func_02082ea4(void);
 extern void Efx_WaitForHandleReadyOrAbsent(u32 a, C *c);
@@ -59,7 +59,7 @@ c3:
 b4:
     c->cb(1);
 c4:
-    if (func_020ac130(r5) == 0) goto b4;
+    if (MenuGraphics_AppendUnitResourceLoad(r5) == 0) goto b4;
     func_02082154(o, 0, c);
     r4 = func_02082ea4();
     Efx_WaitForHandleReadyOrAbsent(r4, c);

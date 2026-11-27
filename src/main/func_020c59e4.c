@@ -11,7 +11,7 @@ extern u8 *Battle_GetContext(void);
 extern u8 *UnitActor_FindByUnit(u8 *p, u32 a);
 extern s32 func_02044294(u8 x, u8 y);
 extern s32 func_020c9674(S *s, u32 id);
-extern Ent *func_020c96a4(S *s, s32 k);
+extern Ent *Battle_GetAiActionCandidateByIndex(S *s, s32 k);
 extern s32 func_020c968c(S *s, s32 k, u32 id);
 extern s32 func_020c5758(S *s, u8 *list, u32 idx, u32 b, u32 c, u32 d, u32 e);
 extern void func_020c5850(S *s, s8 *buf, u32 c, u32 d, u8 *list, s32 count);
@@ -84,7 +84,7 @@ s32 func_020c59e4(S *s, u32 id, s32 flag, s32 x)
         k = func_020c9674(s, id);
         goto kc;
     kb:
-        ent = func_020c96a4(s, k);
+        ent = Battle_GetAiActionCandidateByIndex(s, k);
         o = ent->f10;
         if (o != s->f0) {
             s32 uy;

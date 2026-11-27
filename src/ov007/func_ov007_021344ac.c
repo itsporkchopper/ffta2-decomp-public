@@ -29,7 +29,7 @@ typedef struct Sx {
 extern E *ClanPub_GetSelectedEntry(Sx *a);
 extern void func_020f5618(u32 id);
 extern void ResourceLoad_ReleaseEntryDataPair(void);
-extern u32 func_ov007_02132fc0(u32 id);
+extern u32 ClanPub_BeginEntryResourceLoads(u32 id);
 extern void MapCursor_SetSuspended(u32 a);
 
 void func_ov007_021344ac(Sx *a)
@@ -40,6 +40,6 @@ void func_ov007_021344ac(Sx *a)
         ResourceLoad_ReleaseEntryDataPair();
         a->b0 = 0;
     }
-    a->b0 = func_ov007_02132fc0(e->id);
+    a->b0 = ClanPub_BeginEntryResourceLoads(e->id);
     MapCursor_SetSuspended(0);
 }

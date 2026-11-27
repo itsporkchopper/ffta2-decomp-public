@@ -15,7 +15,7 @@ extern void Graphics_EnableDisplays(void);
 extern void G3X_Reset(void);
 extern void Pad_Update(void);
 extern void Touch_Update(void);
-extern void func_02113d8c(void);
+extern void Sleep_ProcessPendingRequest(void);
 extern void Task_RunAll(u32, u32);
 extern void SoftReset_Update(void);
 extern void func_0201e25c(u32);
@@ -40,7 +40,7 @@ void main(void) {
         G3X_Reset();
         Pad_Update();
         Touch_Update();
-        func_02113d8c();
+        Sleep_ProcessPendingRequest();
         Task_RunAll(0, 0);
         SoftReset_Update();
         gFrameCounter++;
