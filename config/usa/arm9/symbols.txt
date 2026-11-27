@@ -8317,11 +8317,11 @@ gItemInfoDetailTextHandleSlot8 kind:bss addr:0x02132bf8
 gItemInfoDetailTextHandleSlot9 kind:bss addr:0x02132bfc
 gItemInfoDetailCachedMessageIds kind:bss addr:0x02132c00
 gItemInfoViewLayoutPrefix kind:bss addr:0x02132c14
-data_02132c76 kind:bss addr:0x02132c76
-data_02132c82 kind:bss addr:0x02132c82
+gItemInfoItemDetailLayoutPrefix kind:bss addr:0x02132c76
+gItemInfoDetailAbilityTextYsAndIconX kind:bss addr:0x02132c82
 data_02132c8a kind:bss addr:0x02132c8a
-data_02132cb6 kind:bss addr:0x02132cb6
-data_02132cbe kind:bss addr:0x02132cbe
+gItemInfoItemLearningTextYsAndProgressX kind:bss addr:0x02132cb6
+gItemInfoItemProgressYsAndAbilityIconX kind:bss addr:0x02132cbe
 data_02132cc6 kind:bss addr:0x02132cc6
 gItemInfoIconClearTransferBuffer kind:bss addr:0x02132cd0
 gItemInfoAbilityProgressBarTemplate kind:bss addr:0x02132d50
