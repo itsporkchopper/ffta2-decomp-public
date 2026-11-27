@@ -7823,7 +7823,12 @@ gBattlePendingUnitWindowSelectionStorage kind:bss addr:0x021298ac
 gBattleFirstUnitWindowSelectionDescriptor kind:bss addr:0x021298b0
 gBattleFirstUnitWindowSelectedSlotIndex kind:bss addr:0x021298b8
 data_021298b9 kind:bss addr:0x021298b9
-data_021298bc kind:bss addr:0x021298bc
+gBattleFirstUnitWindowSelectionFlags kind:bss addr:0x021298bc
+gBattleSecondUnitWindowSelectionDescriptor kind:bss addr:0x021298c0
+gBattleSecondUnitWindowSelectedSlotIndex kind:bss addr:0x021298c8
+data_021298c9 kind:bss addr:0x021298c9
+gBattleSecondUnitWindowSelectionFlags kind:bss addr:0x021298cc
+data_021298d0 kind:bss addr:0x021298d0
 gMapCursorSnapshotTileY kind:bss addr:0x021298d2
 gMapCursorSnapshotTileX kind:bss addr:0x021298d3
 gMapCursorPreviousTileY kind:bss addr:0x021298d4
