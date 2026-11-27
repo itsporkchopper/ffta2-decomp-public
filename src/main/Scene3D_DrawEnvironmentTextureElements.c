@@ -1,21 +1,21 @@
 #include "types.h"
 
 typedef struct { s32 f0 : 1; s32 f1 : 1; s32 f2 : 1; s32 f3 : 1; } Fl;
-typedef struct { u8 id; u8 p1; s16 depth; s16 minimumX, minimumY, maximumX, maximumY; } Ec;
-typedef struct { Fl fl; s16 motionDeltaX, motionDeltaY, motionStepSpan, scaleXAdjustmentFx12; u8 pad[0x3c]; s16 oscillatingScaleXFx12, oscillatingScaleYFx12; } Er;
+typedef struct { u8 boundsGroupId; u8 p1; s16 depth; s16 minimumX, minimumY, maximumX, maximumY; } Scene3DEnvironmentBoundsGroupView;
+typedef struct { Fl motionFlags; s16 motionDeltaX, motionDeltaY, motionStepSpan, scaleXAdjustmentFx12; u8 pad[0x3c]; s16 oscillatingScaleXFx12, oscillatingScaleYFx12; } Scene3DTextureElementMotionView;
 typedef struct {
-    u8 id; u8 boundsGroupId; u8 textureRectIndex; u8 alpha : 5; u8 m3 : 3;
+    u8 elementId; u8 boundsGroupId; u8 textureRectIndex; u8 alpha : 5; u8 vertexOriginMode : 3;
     s16 xPosition, yPosition;
     s16 vertexXY[4][2];
     u16 textureWidthPixels, textureHeightPixels;
     u16 vertexColors[4];
     s16 scaleXFx12, scaleYFx12;
-    Er *motionState;
-} Ee;
-typedef struct { s16 viewOffsetX, viewOffsetY; u16 viewAngle; u8 alpha; u8 b7; u32 colorMode; } R;
-typedef struct { u8 red, green, blue; } Cr;
-typedef struct { u16 textureX, textureY; } Sp;
-typedef struct { u8 pad[6]; u8 textureFormat; u8 p7[9]; u8 textureWidthSizeCode, textureHeightSizeCode; u8 p12[0x26]; u32 textureAddress; } Pt;
+    Scene3DTextureElementMotionView *motionState;
+} Scene3DEnvironmentTextureElementView;
+typedef struct { s16 viewOffsetX, viewOffsetY; u16 viewAngle; u8 alpha; u8 b7; u32 colorMode; } Scene3DTextureEnvironmentLayerView;
+typedef struct { u8 red, green, blue; } Scene3DTextureLayerRgbView;
+typedef struct { u16 textureX, textureY; } Scene3DTextureRectOriginView;
+typedef struct { u8 pad[6]; u8 textureFormat; u8 p7[9]; u8 textureWidthSizeCode, textureHeightSizeCode; u8 p12[0x26]; u32 textureAddress; } Scene3DEnvironmentTextureAccessView;
 typedef struct {
     u8 p0[0xc];
     s16 parallaxOffsetX, parallaxOffsetY;
@@ -24,65 +24,65 @@ typedef struct {
     u8 p3b[3];
     u8 boundsGroupCount;
     u8 p3f;
-    Fl fl;
+    Fl environmentFlags;
     u8 p44[0x2c];
-    Pt *texture;
-    Ee *elements;
+    Scene3DEnvironmentTextureAccessView *texture;
+    Scene3DEnvironmentTextureElementView *elements;
     u8 p78[4];
-    Ec *boundsGroups;
+    Scene3DEnvironmentBoundsGroupView *boundsGroups;
     u32 weatherCommandDataAddress;
-} S;
-typedef struct { s16 vertexCoordinates[8]; u16 vertexColors[4]; s32 textureCoordinatesFx12[8]; } Q;
+} Scene3DTextureEnvironmentAccessView;
+typedef struct { s16 vertexCoordinates[8]; u16 vertexColors[4]; s32 textureCoordinatesFx12[8]; } Scene3DTexturedColorQuad;
 
-extern R *Scene3D_GetEnvironmentLayer(u32);
-extern Cr *Scene3D_GetEnvironmentLayerColor(u32);
+extern Scene3DTextureEnvironmentLayerView *Scene3D_GetEnvironmentLayer(u32);
+extern Scene3DTextureLayerRgbView *Scene3D_GetEnvironmentLayerColor(u32);
 extern void Map_GetViewPosition(s16 *, s16 *);
 extern void Graphics_SetMapRelativeViewMatrix(s32, s32, s32, s32);
-extern u32 UiTexture_GetPaletteAddress(Pt *, s32);
-extern Sp *UiTexture_GetRect(Pt *, u32);
+extern u32 UiTexture_GetPaletteAddress(Scene3DEnvironmentTextureAccessView *, s32);
+extern Scene3DTextureRectOriginView *UiTexture_GetRect(Scene3DEnvironmentTextureAccessView *, u32);
 extern s32 Map_HasActiveRectangleCutouts(void);
 extern void *Map_GetActiveRectangleCutouts(void);
 extern s32 Map_GetRectangleCutoutCount(void);
-extern u32 Color_ModulateBgr555WithRgba(Cr *, u32);
-extern Q *Graphics_SubtractRectsFromTexturedColorQuad(Q *, void *, s32, Q *);
+extern u32 Color_ModulateBgr555WithRgba(Scene3DTextureLayerRgbView *, u32);
+extern Scene3DTexturedColorQuad *Graphics_SubtractRectsFromTexturedColorQuad(Scene3DTexturedColorQuad *, void *, s32, Scene3DTexturedColorQuad *);
 
 #define W(a, v) (*(vu32 *)(a) = (v))
 
-static inline void G3_TexImageParam(u32 fmt, u32 gen, u32 s, u32 t, u32 rep, u32 flip, u32 pl0, u32 addr)
-{ W(0x40004a8, (addr >> 3) | (fmt << 26) | (gen << 30) | (s << 20) | (t << 23) | (rep << 16) | (flip << 18) | (pl0 << 29)); }
-static inline void G3_Translate(s32 x, s32 y, s32 z) { W(0x4000470, x); W(0x4000470, y); W(0x4000470, z); }
-static inline void G3_Scale(s32 x, s32 y, s32 z) { W(0x400046c, x); W(0x400046c, y); W(0x400046c, z); }
+static inline void G3_TexImageParam(u32 textureFormat, u32 textureCoordinateGeneration, u32 sSizeCode, u32 tSizeCode, u32 repeatMode, u32 flipMode, u32 paletteZeroTransparent, u32 textureByteAddress)
+{ W(0x40004a8, (textureByteAddress >> 3) | (textureFormat << 26) | (textureCoordinateGeneration << 30) | (sSizeCode << 20) | (tSizeCode << 23) | (repeatMode << 16) | (flipMode << 18) | (paletteZeroTransparent << 29)); }
+static inline void G3_Translate(s32 xFx12, s32 yFx12, s32 zFx12) { W(0x4000470, xFx12); W(0x4000470, yFx12); W(0x4000470, zFx12); }
+static inline void G3_Scale(s32 xFx12, s32 yFx12, s32 zFx12) { W(0x400046c, xFx12); W(0x400046c, yFx12); W(0x400046c, zFx12); }
 #pragma opt_loop_invariants off
 #pragma opt_common_subs off
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 #pragma opt_propagation off
-void Scene3D_DrawEnvironmentTextureElements(S *environmentContext)
+void Scene3D_DrawEnvironmentTextureElements(Scene3DTextureEnvironmentAccessView *environmentContext)
 {
     u32 vertexColor;
-    Q *clippedQuad;
-    u32 z;
-    u32 one;
-    u32 kk;
+    Scene3DTexturedColorQuad *clippedQuad;
+    u32 vertexZWord;
+    u32 matrixPopCount;
+    u32 unitScaleFx12;
     signed long vertexIndex;
     vu32 *geometryRegisterBase;
     s32 effectiveAlpha;
     s32 textureSCoordinates[4];
     s32 textureTCoordinates[4];
-    Q clippedQuads[20];
-    R *environmentLayer;
-    Cr *layerColor;
+    Scene3DTexturedColorQuad clippedQuads[20];
+    Scene3DTextureEnvironmentLayerView *environmentLayer;
+    Scene3DTextureLayerRgbView *layerColor;
     s32 elementIndex;
-    Q sourceQuad;
-    s32 flag;
-    Sp *textureRect;
-    Q *clippedQuadsEnd;
+    Scene3DTexturedColorQuad sourceQuad;
+    s32 polygonAttributeBits;
+    Scene3DTextureRectOriginView *textureRect;
+    Scene3DTexturedColorQuad *clippedQuadsEnd;
     s32 boundsGroupIndex;
-    Ec *boundsGroup;
+    Scene3DEnvironmentBoundsGroupView *boundsGroup;
     s16 scaleX, scaleY;
     s32 offsetScalePercent;
     s32 elementOffsetX, elementOffsetY;
-    Ee *element;
+    Scene3DEnvironmentTextureElementView *element;
     s16 viewX, viewY;
 
     if (environmentContext->weatherCommandDataAddress == 0 || environmentContext->texture == 0) {
@@ -110,10 +110,10 @@ void Scene3D_DrawEnvironmentTextureElements(S *environmentContext)
         u32 paletteAddress = UiTexture_GetPaletteAddress(environmentContext->texture, 0);
         W(0x40004ac, paletteAddress >> (4 - (textureFormat == 2)));
     }
-    if (environmentContext->fl.f3) {
-        flag = 0x8000;
+    if (environmentContext->environmentFlags.f3) {
+        polygonAttributeBits = 0x8000;
     } else {
-        flag = 0;
+        polygonAttributeBits = 0;
     }
     layerColor = Scene3D_GetEnvironmentLayerColor(1);
     boundsGroup = environmentContext->boundsGroups;
@@ -129,12 +129,12 @@ ob:
     elementOffsetY = (environmentContext->parallaxOffsetY * offsetScalePercent) / 100;
     element = environmentContext->elements;
     geometryRegisterBase = (vu32 *)0x4000480;
-    one = 1;
-    kk = 0x1000;
+    matrixPopCount = 1;
+    unitScaleFx12 = 0x1000;
     elementIndex = 0;
     goto ic;
 ib:
-    if (element->boundsGroupId != boundsGroup->id) goto nx;
+    if (element->boundsGroupId != boundsGroup->boundsGroupId) goto nx;
     textureRect = UiTexture_GetRect(environmentContext->texture, element->textureRectIndex);
     if (textureRect == 0) goto nx;
     effectiveAlpha = element->alpha;
@@ -143,7 +143,7 @@ ib:
         if (effectiveAlpha <= 0) goto nx;
     }
     W(0x4000444, 0);
-    geometryRegisterBase[9] = ((flag | (environmentLayer->colorMode << 4 | 0xc0)) | ((element->boundsGroupId % 4 + 0x17) << 24) | (effectiveAlpha << 16));
+    geometryRegisterBase[9] = ((polygonAttributeBits | (environmentLayer->colorMode << 4 | 0xc0)) | ((element->boundsGroupId % 4 + 0x17) << 24) | (effectiveAlpha << 16));
     {
         s32 textureStartS = textureRect != 0 ? textureRect->textureX : 0;
         s32 textureStartT;
@@ -161,12 +161,12 @@ ib:
         textureTCoordinates[2] = textureTCoordinates[1];
     }
     if (element->motionState != 0) {
-        Er *motionState = element->motionState;
-        if (motionState->fl.f1) {
+        Scene3DTextureElementMotionView *motionState = element->motionState;
+        if (motionState->motionFlags.f1) {
             scaleX = (scaleX * motionState->oscillatingScaleXFx12) >> 12;
             scaleY = (scaleY * motionState->oscillatingScaleYFx12) >> 12;
         }
-        if (motionState->fl.f0 != 0 && scaleX != 0x1000) {
+        if (motionState->motionFlags.f0 != 0 && scaleX != 0x1000) {
             scaleX = (s16)(scaleX + motionState->scaleXAdjustmentFx12);
         }
     }
@@ -176,7 +176,7 @@ ib:
     if (Map_HasActiveRectangleCutouts() == 0) {
         vertexIndex = 0;
         G3_Translate(element->xPosition + elementOffsetX, element->yPosition + elementOffsetY, boundsGroup->depth);
-        G3_Scale(scaleX, scaleY, kk);
+        G3_Scale(scaleX, scaleY, unitScaleFx12);
         geometryRegisterBase[0x20] = 1;
         goto vc;
     vb:
@@ -214,7 +214,7 @@ sb:
     sourceQuad.textureCoordinatesFx12[4 + vertexIndex] = textureTCoordinates[vertexIndex];
     vertexIndex++;
 sc_:
-    z = 0;
+    vertexZWord = 0;
     if (vertexIndex < 4) goto sb;
 sdone:
     if (vertexIndex == 4) {
@@ -233,7 +233,7 @@ sdone:
                 geometryRegisterBase[0] = clippedQuad->vertexColors[vertexIndex];
                 geometryRegisterBase[2] = (u32)(u16)(s16)(clippedQuad->textureCoordinatesFx12[vertexIndex] >> 8) | ((u32)(u16)(s16)(clippedQuad->textureCoordinatesFx12[4 + vertexIndex] >> 8) << 16);
                 geometryRegisterBase[3] = (u16)clippedQuad->vertexCoordinates[vertexIndex] | ((u32)(u16)clippedQuad->vertexCoordinates[4 + vertexIndex] << 16);
-                geometryRegisterBase[3] = z;
+                geometryRegisterBase[3] = vertexZWord;
                 vertexIndex++;
             ec_:
                 if (vertexIndex < 4) goto eb_;
@@ -243,7 +243,7 @@ sdone:
         }
     }
 pop:
-    W(0x4000448, one);
+    W(0x4000448, matrixPopCount);
 nx:
     elementIndex++;
     element++;
