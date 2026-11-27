@@ -1,0 +1,12 @@
+field	EfxNode_Update|field:P.a|a	x	keep	The first signed word at node plus 0x11c receives the X difference and feeds the emission direction basis.
+field	EfxNode_Update|field:P.b|b	y	keep	The second signed word at node plus 0x120 receives the Y difference and feeds the emission direction basis.
+type	EfxNode_Update|type|P	EfxNodeEmissionDirectionXYView	keep	The eight-byte view exposes only direction X and Y while retaining the separate Z word and original partial copies.
+type	EfxNode_Update|type|V16	EfxNodeUpdateVectorWords	keep	This sixteen-byte sample and scratch carrier retains the unclassified fourth word and the original two-word scratch initialization.
+field	EfxNode_Update|field:EfxNodeTransformResourceAccessView.pad0|pad0	emissionCountCurve	keep	The original evaluates the sixteen-byte channel at resource offset zero as the signed emission-loop count without clamping.
+field	EfxNode_Update|field:EfxNodeTransformResourceAccessView.pad10|pad10	emissionIntervalTicksCurve	keep	The original evaluates the channel at resource offset 0x10 against elapsed accumulator ticks before updating the emission-check accumulator.
+field	EfxNode_Update|field:EfxNodeUpdateAccessView.ff4|ff4	elementPoolStorageAddress	keep	The initializer stores the contiguous allocated element-pool base at node offset 0xf4 while this view retains its word carrier.
+field	EfxNode_Update|field:EfxNodeUpdateAccessView.f10c|f10c	previousEmissionPositionSample	keep	The initial path copies the full sampled vector here and later updates subtract it and refresh only its first two words.
+field	EfxNode_Update|field:EfxNodeUpdateAccessView.f11c|f11c	emissionDirectionXY	keep	The original stores X and Y differences in this eight-byte field and passes its address to the emission basis builders.
+field	EfxNode_Update|field:EfxNodeUpdateAccessView.f124|f124	emissionDirectionZ	keep	The enclosing direction vector supplies Z to the basis builders and source-element subtraction while this updater refreshes only X and Y.
+field	EfxNode_Update|field:EfxNodeResourceFlagAccessView.a0|a0	activeInsertionMode	keep	The low two resource bits select random tail insertion for mode two and otherwise preserve the head-insertion path.
+local	EfxNode_Update|local:EfxNode_Update:line108|transform	attachmentTransformMatrix	keep	The original resolves this keyed attachment transform for modes two, five or seven and loads its leading matrix before transforming the position sample.

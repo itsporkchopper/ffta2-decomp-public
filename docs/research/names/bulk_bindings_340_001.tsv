@@ -1,0 +1,20 @@
+field	Efx_ParseResource|field:EfxResourceGroupBlockView.type|type	resourceGroupTypeIndex	keep	The leading byte indexes the resource-group table and the original parser enables bound blocks for types zero and two.
+param	Efx_ParseResource|param:Mem_AllocByCategory|n	signedByteCount	keep	The allocator receives the computed block size as a signed count and preserves its allocation-direction interpretation.
+param	Efx_ParseResource|param:Mem_AllocByCategory|i	allocationCategory	keep	The second allocator argument indexes the category-to-heap table before allocation dispatch.
+param	Efx_ParseResource|param:Efx_ParseResourceChunk|p	chunkHeader	keep	The caller passes chunk plus four and the receiver reads the class halfword and relocation-base word from that header.
+param	Efx_ParseResource|param:Efx_ParseResourceChunk|n	chunkByteCount	keep	The caller subtracts four from the stored chunk length and the receiver forwards the resulting byte count with the header.
+param	Efx_ParseResource|param:MI_CpuCopy8|n	byteCount	keep	The copy calls pass block lengths truncated toward zero to multiples of sixteen without additional bounds checks.
+param	Efx_ParseResource|param:MI_CpuFill8|v	fillValue	keep	The descriptor expansion passes zero as the byte-fill value using the original argument width.
+param	Efx_ParseResource|param:MI_CpuFill8|n	byteCount	keep	The fill count is 0x7c minus the source chunk length with the original unchecked arithmetic.
+param	Efx_ParseResource|param:EfxNodeResource_Bind|a	packedRecord	keep	The node binder reads the ID and signed kind from the packed prefix and binds the payload four bytes later.
+param	Efx_ParseResource|param:EfxNodeResource_Bind|n	payloadByteCount	keep	The node binder returns the packed-record address plus four plus this payload byte count.
+param	Efx_ParseResource|param:EfxElementResource_Bind|a	packedRecord	keep	The element binder reads the ID and signed kind prefix before relocating the following payload.
+param	Efx_ParseResource|param:EfxElementResource_Bind|n	payloadByteCount	keep	The element binder adds this count after the four-byte prefix when forming its return address.
+param	Efx_ParseResource|param:EfxTransformResource_Bind|a	packedRecord	keep	The transform binder reads the low-byte resource index and signed kind from the packed prefix before the payload.
+param	Efx_ParseResource|param:EfxTransformResource_Bind|n	payloadByteCount	keep	The transform binder adds this count to the packed-record address plus four after relocation.
+param	Efx_ParseResource|param:EfxSequenceResource_BindDescriptor|a	packedDescriptor	keep	The sequence binder reads the packed selector and binds the descriptor beginning four bytes after this address.
+param	Efx_ParseResource|param:EfxSequenceResource_BindCommandDescriptor|a	packedCommandDescriptor	keep	The command-descriptor binder reads the sequence and command selector bytes before the descriptor at offset four.
+param	Efx_ParseResource|param:EfxSequenceResource_BindCommandDescriptor|n	sourceByteCount	keep	The command-descriptor binder returns the source address plus this count while the parser separately advances its expanded destination stride.
+param	Efx_ParseResource|param:EfxSequenceResource_BindCommandEntry|a	packedCommandEntry	keep	The command-entry binder reads three selector bytes before shifting the body and publishing the entry pointer.
+param	Efx_ParseResource|param:EfxSequenceResource_BindCommandEntry|n	sourceByteCount	keep	The command-entry binder copies this count minus 0xc bytes and returns the source address plus the same unchecked count.
+local	Efx_ParseResource|local:Efx_ParseResource:line37|group	resourceGroup	keep	The local captures the current resource group for type, borrowing-control and packed-block accesses with the original reassignment timing.

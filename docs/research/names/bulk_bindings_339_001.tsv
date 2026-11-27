@@ -1,0 +1,31 @@
+field	Efx_UpdateSceneRuntime|field:E32.v|v	componentFx12	keep	The original first-word projection supplies actor color steps or values at a 0x20 stride with a twelve-bit output shift.
+type	Efx_UpdateSceneRuntime|type|E32	EfxActorColorComponentStrideView	keep	This declared thirty-two-byte view exposes one original actor color component word and retains seven intervening raw words.
+local	Efx_UpdateSceneRuntime|local:Efx_UpdateSceneRuntime:line161|r6	restorePaletteByteCount	keep	The original palette getter result is forwarded unchanged as the restore transfer byte count.
+local	Efx_UpdateSceneRuntime|local:Efx_UpdateSceneRuntime:line245|b88	paletteStepRecords	keep	This original base supplies per-actor RGB step-vector pointers at twenty-byte intervals.
+local	Efx_UpdateSceneRuntime|local:Efx_UpdateSceneRuntime:line245|b8c	paletteValueRecords	keep	This original base supplies per-actor RGB current-value pointers at twenty-byte intervals.
+local	Efx_UpdateSceneRuntime|local:Efx_UpdateSceneRuntime:line245|b90	paletteBufferRecords	keep	This original base supplies per-actor packed palette pointers at twenty-byte intervals.
+local	Efx_UpdateSceneRuntime|local:Efx_UpdateSceneRuntime:line245|e88	actorPaletteStepRecord	keep	This original selected actor record supplies the RGB step-vector pointer used by the interpolation multiply-adds.
+local	Efx_UpdateSceneRuntime|local:Efx_UpdateSceneRuntime:line245|e8c	actorPaletteValueRecord	keep	This original selected actor record supplies the RGB current-value pointer read and updated before packing.
+local	Efx_UpdateSceneRuntime|local:Efx_UpdateSceneRuntime:line245|e90	actorPaletteBufferRecord	keep	This original selected actor record supplies the packed palette pointer receiving interpolated halfword colors.
+local	Efx_UpdateSceneRuntime|local:Efx_UpdateSceneRuntime:line245|b84	paletteByteCountRecords	keep	This original base supplies twenty-byte records whose first word is the palette byte count.
+local	Efx_UpdateSceneRuntime|local:Efx_UpdateSceneRuntime:line245|e84	actorPaletteByteCountRecord	keep	This original selected byte count is halved for color iteration and retained whole for transfer size.
+local	Efx_UpdateSceneRuntime|local:Efx_UpdateSceneRuntime:line250|dt	transitionStep	keep	This original local loads the transition multiplier applied to the per-color RGB increments.
+local	Efx_UpdateSceneRuntime|local:Efx_UpdateSceneRuntime:line250|py	previousGreenFx12	keep	This original local preserves the current green word before adding its scaled step.
+local	Efx_UpdateSceneRuntime|local:Efx_UpdateSceneRuntime:line250|x	updatedRedFx12	keep	This original red multiply-add result is stored as Fx12 before five-bit color extraction.
+local	Efx_UpdateSceneRuntime|local:Efx_UpdateSceneRuntime:line250|y	updatedGreenFx12	keep	This original green multiply-add result uses the saved current value and is stored as Fx12 before packing.
+local	Efx_UpdateSceneRuntime|local:Efx_UpdateSceneRuntime:line250|z	updatedBlueFx12	keep	This original blue multiply-add result is stored as Fx12 before five-bit color extraction.
+local	Efx_UpdateSceneRuntime|local:Efx_UpdateSceneRuntime:line250|kk	paletteRgbVectorByteOffset	fix	The original k times twelve addresses RGB step and current-value vectors while packed palette halfwords use a separate k times two offset.
+local	Efx_UpdateSceneRuntime|local:Efx_UpdateSceneRuntime:line285|dt	transitionStep	keep	This separate original local supplies the transition multiplier for the layer-zero RGB interpolation.
+local	Efx_UpdateSceneRuntime|local:Efx_UpdateSceneRuntime:line286|a	layerRedFx12	keep	This original layer-zero red result uses array indices zero and one before its twelve-bit shift and five-bit extraction.
+local	Efx_UpdateSceneRuntime|local:Efx_UpdateSceneRuntime:line287|b	layerGreenFx12	keep	This original layer-zero green result uses indices eight and nine before its twelve-bit shift and five-bit extraction.
+local	Efx_UpdateSceneRuntime|local:Efx_UpdateSceneRuntime:line288|c	layerBlueFx12	keep	This original layer-zero blue result uses indices sixteen and seventeen before its twelve-bit shift and five-bit extraction.
+local	Efx_UpdateSceneRuntime|local:Efx_UpdateSceneRuntime:line295|dt	transitionStep	keep	This separate original local supplies the transition multiplier for the layer-two RGB interpolation.
+local	Efx_UpdateSceneRuntime|local:Efx_UpdateSceneRuntime:line296|a	layerRedFx12	keep	This original layer-two red result uses indices two and three and is stored before shifted color extraction.
+local	Efx_UpdateSceneRuntime|local:Efx_UpdateSceneRuntime:line297|b	layerGreenFx12	keep	This original layer-two green result uses indices ten and eleven and is stored before shifted color extraction.
+local	Efx_UpdateSceneRuntime|local:Efx_UpdateSceneRuntime:line298|c	layerBlueFx12	keep	This original layer-two blue result uses indices eighteen and nineteen and is stored before shifted color extraction.
+local	Efx_UpdateSceneRuntime|local:Efx_UpdateSceneRuntime:line305|dt	transitionStep	keep	This separate original local supplies the transition multiplier for the layer-one RGB interpolation.
+local	Efx_UpdateSceneRuntime|local:Efx_UpdateSceneRuntime:line306|a	layerRedFx12	keep	This original layer-one red result uses indices four and five and is stored before environment color submission.
+local	Efx_UpdateSceneRuntime|local:Efx_UpdateSceneRuntime:line307|b	layerGreenFx12	keep	This original layer-one green result uses indices twelve and thirteen and is stored before environment color submission.
+local	Efx_UpdateSceneRuntime|local:Efx_UpdateSceneRuntime:line308|c	layerBlueFx12	keep	This original layer-one blue result uses indices twenty and twenty-one and is stored before environment color submission.
+local	Efx_UpdateSceneRuntime|local:Efx_UpdateSceneRuntime:line326|v	environmentAlpha	keep	This original layer-one alpha is sign-extended and byte-narrowed after decrement before its lower clamp and unsigned-byte submission.
+local	Efx_UpdateSceneRuntime|local:Efx_UpdateSceneRuntime:line333|v	environmentAlpha	keep	This original layer-one alpha is sign-extended and byte-narrowed after increment before its upper clamp and unsigned-byte submission.

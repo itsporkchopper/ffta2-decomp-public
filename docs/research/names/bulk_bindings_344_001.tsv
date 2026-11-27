@@ -1,0 +1,1 @@
+local	Efx_InitInstanceAndResourceState|local:Efx_InitInstanceAndResourceState:line30|i	clearWordIndex	keep	The original reuses this index for zero-word stores into two four-entry tables and then a separate two-word region with unchanged loop bounds.
