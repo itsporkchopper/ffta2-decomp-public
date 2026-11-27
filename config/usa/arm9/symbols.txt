@@ -1433,7 +1433,7 @@ Efx_ClearSpriteSequenceResourcePayload kind:function(arm,size=0x4c) addr:0x02037
 Efx_ReadSpriteSequenceResourcePayload kind:function(arm,size=0xc0) addr:0x020372e4
 Efx_GetSpriteSequenceEntryAtTime kind:function(arm,size=0xf4) addr:0x020373a4
 Efx_GetSpriteSequenceEntryForPlaybackState kind:function(arm,size=0x144) addr:0x02037498
-func_020375dc kind:function(arm,size=0x28) addr:0x020375dc
+EfxCommand_GetKindTwoEntryBody kind:function(arm,size=0x28) addr:0x020375dc
 EfxCommand_ArmNextMultiTargetSignalOverride kind:function(arm,size=0x18) addr:0x02037604
 EfxCommand_ExecuteTimedEvents kind:function(arm,size=0x1080) addr:0x0203761c
 EfxAudio_PlaySoundEvent kind:function(arm,size=0x14c) addr:0x0203869c
@@ -1463,7 +1463,7 @@ Efx_SelectSequenceResource kind:function(arm,size=0xc0) addr:0x02038eac
 Efx_ClearSequencesAndRequestHandleRelease kind:function(arm,size=0x50) addr:0x02038f6c
 Efx_UpdateSequenceContexts kind:function(arm,size=0x238) addr:0x02038fbc
 EfxNode_DrawAllThunk kind:function(arm,size=0xc) addr:0x020391f4
-func_02039200 kind:function(arm,size=0x14) addr:0x02039200
+EfxCommand_GetKindOneEntryBody kind:function(arm,size=0x14) addr:0x02039200
 EfxCommand_ActivateScheduledNode kind:function(arm,size=0xe8) addr:0x02039214
 EfxSequenceResource_InitDescriptor kind:function(arm,size=0xac) addr:0x020392fc
 EfxSequenceResource_ClearCommands kind:function(arm,size=0x4c) addr:0x020393a8
@@ -1742,7 +1742,7 @@ Quaternion_StepLookAtMovementFx32 kind:function(arm,size=0xbc) addr:0x02043fe4
 MapCursor_UpdatePositionSnapshot kind:function(arm,size=0x68) addr:0x020440a0
 MapCursor_HasPositionSnapshotChanged kind:function(arm,size=0x50) addr:0x02044108
 MapCursor_GetPositionSnapshot kind:function(arm,size=0x24) addr:0x02044158
-func_0204417c kind:function(arm,size=0x64) addr:0x0204417c
+Battle_FindEntrySlotByFormationPosition kind:function(arm,size=0x64) addr:0x0204417c
 Battle_GetEntrySlotFormationPosition kind:function(arm,size=0x90) addr:0x020441e0
 Battle_IsTileInfoAllowedForCollection kind:function(arm,size=0x24) addr:0x02044270
 Battle_IsTileAllowedForCollection kind:function(arm,size=0x48) addr:0x02044294
@@ -1802,9 +1802,9 @@ Ability_UsesDiamondTargetingExceptAdjacentCase kind:function(arm,size=0x38) addr
 func_02046efc kind:function(arm,size=0x20) addr:0x02046efc
 func_02046f1c kind:function(arm,size=0x20) addr:0x02046f1c
 func_02046f3c kind:function(arm,size=0x20) addr:0x02046f3c
-func_02046f5c kind:function(arm,size=0x20) addr:0x02046f5c
+Ability_UsesNegatedTargetValueForAiSelfEvaluation kind:function(arm,size=0x20) addr:0x02046f5c
 Ability_SkipsTargetTileOccupantRequirement kind:function(arm,size=0x5c) addr:0x02046f7c
-func_02046fd8 kind:function(arm,size=0x90) addr:0x02046fd8
+Ability_HasSelfEffectOperation0EWithZeroArgument kind:function(arm,size=0x90) addr:0x02046fd8
 Ability_HasBeyondUnitRelocationOperation kind:function(arm,size=0x4c) addr:0x02047068
 Ability_UsesTargetModeEighteen kind:function(arm,size=0x1c) addr:0x020470b4
 Ability_HasOperation0FWithTargetModeNineteen kind:function(arm,size=0x34) addr:0x020470d0
@@ -1868,7 +1868,7 @@ Ability_UsesRandomUnitTargetSelection kind:function(arm,size=0x14) addr:0x02048c
 func_02048d08 kind:function(arm,size=0x80) addr:0x02048d08
 func_02048d88 kind:function(arm,size=0x20) addr:0x02048d88
 Ability_UsesCurrentUnitFlagsForReactionCheck kind:function(arm,size=0x60) addr:0x02048da8
-func_02048e08 kind:function(arm,size=0x18) addr:0x02048e08
+Ability_UsesContiguousTargetDisplacement kind:function(arm,size=0x18) addr:0x02048e08
 func_02048e20 kind:function(arm,size=0x1c) addr:0x02048e20
 Unit_IsFlagDrivenAnimationId kind:function(arm,size=0x60) addr:0x02048e3c
 Unit_GetFirstFlagAnimationId kind:function(arm,size=0x80) addr:0x02048e9c
@@ -2177,7 +2177,7 @@ UnitActor_SetAnimationLayerPaused kind:function(arm,size=0x1c) addr:0x02059248
 UnitActor_SetAnimationPaused kind:function(arm,size=0x1c) addr:0x02059264
 UnitActor_GetAnimationId kind:function(arm,size=0x1c) addr:0x02059280
 func_0205929c kind:function(arm,size=0x74) addr:0x0205929c
-func_02059310 kind:function(arm,size=0x3c) addr:0x02059310
+UnitActor_SetAlternateFrameAnimationStepEnabled kind:function(arm,size=0x3c) addr:0x02059310
 func_0205934c kind:function(arm,size=0x2c) addr:0x0205934c
 UnitActorManager_SetProjectionDoubleStepEnabled kind:function(arm,size=0x74) addr:0x02059378
 UnitActor_SetDoubleAnimationStepEnabled kind:function(arm,size=0x3c) addr:0x020593ec
@@ -2491,7 +2491,7 @@ Battle_GetFilteredUnitTileCentroid kind:function(arm,size=0x134) addr:0x02066c00
 Battle_GetDirectionToFilteredUnitCentroid kind:function(arm,size=0x60) addr:0x02066d34
 UnitList_ComparePresence kind:function(arm,size=0x34) addr:0x02066d94
 UnitList_CollectUnitsWithUnsetTilePosition kind:function(arm,size=0xdc) addr:0x02066dc8
-func_02066ea4 kind:function(arm,size=0xc) addr:0x02066ea4
+SaveData_ClearRecordedUnitAssociationStorageThunk kind:function(arm,size=0xc) addr:0x02066ea4
 Unit_CloneRecord kind:function(arm,size=0x58) addr:0x02066eb0
 UnitActor_CreateForClonedUnit kind:function(arm,size=0x4c) addr:0x02066f08
 UnitActor_SetPositionCallback kind:function(arm,size=0x8) addr:0x02066f54
@@ -2808,8 +2808,8 @@ BattleResult_SumTargetValueChanges kind:function(arm,size=0xcc) addr:0x020706b8
 BattleResult_CalculateOutcomeFlags kind:function(arm,size=0x22c) addr:0x02070784
 BattleResult_GetOutcomeFlags kind:function(arm,size=0x10) addr:0x020709b0
 Battle_ConfigureAbilityCalculationFlags kind:function(arm,size=0xbc) addr:0x020709c0
-func_02070a7c kind:function(arm,size=0x40) addr:0x02070a7c
-func_02070abc kind:function(arm,size=0x10) addr:0x02070abc
+BattleResult_AreOutcomeFlagsAllowedForAiTarget kind:function(arm,size=0x40) addr:0x02070a7c
+BattleResult_IsAiTargetOutcomeAllowed kind:function(arm,size=0x10) addr:0x02070abc
 Battle_CalculateAbilityEffectResults kind:function(arm,size=0x10e8) addr:0x02070acc
 func_02071bb4 kind:function(arm,size=0x34) addr:0x02071bb4
 BattleResult_HasSecondaryPresentationPhase kind:function(arm,size=0x34) addr:0x02071be8
@@ -2827,7 +2827,7 @@ Battle_CollectAbilityTargetUnits kind:function(arm,size=0x24c) addr:0x02072804
 UnitActor_SetPalettePulseEnabledForUnitArray kind:function(arm,size=0x34) addr:0x02072a50
 UnitList_FindIndexAtTile kind:function(arm,size=0x6c) addr:0x02072a84
 Battle_CheckPreviewReactionAbility kind:function(arm,size=0x240) addr:0x02072af0
-func_02072d30 kind:function(arm,size=0x30) addr:0x02072d30
+Ability_IsAllowedForFallbackReaction kind:function(arm,size=0x30) addr:0x02072d30
 Battle_CheckFallbackPreviewReactionAbility kind:function(arm,size=0xdc) addr:0x02072d60
 Battle_UpdateAbilityTargetWindowAndCursor kind:function(arm,size=0x1c0) addr:0x02072e3c
 Battle_CalculateAbilityTargetPreview kind:function(arm,size=0x3cc) addr:0x02072ffc
@@ -2844,7 +2844,7 @@ Battle_ReserveUnitFollowupActionRecord kind:function(arm,size=0x18) addr:0x02075
 Battle_FindNextFollowupActionForSameUnit kind:function(arm,size=0x30) addr:0x020755ac
 Battle_FindUnitFollowupAction kind:function(arm,size=0x28) addr:0x020755dc
 BattleResult_HasSelfEffectRecords kind:function(arm,size=0x38) addr:0x02075604
-func_0207563c kind:function(arm,size=0x54) addr:0x0207563c
+BattleResult_ShouldUseSelfEffectAnimationNineteen kind:function(arm,size=0x54) addr:0x0207563c
 Battle_AppendResultNotifications kind:function(arm,size=0x214) addr:0x02075690
 func_020758a4 kind:function(arm,size=0x34) addr:0x020758a4
 BattleResult_BuildUnitPresentation kind:function(arm,size=0x668) addr:0x020758d8
@@ -2860,7 +2860,7 @@ func_0207631c kind:function(arm,size=0x38) addr:0x0207631c
 func_02076354 kind:function(arm,size=0x38) addr:0x02076354
 func_0207638c kind:function(arm,size=0x38) addr:0x0207638c
 func_020763c4 kind:function(arm,size=0x10) addr:0x020763c4
-func_020763d4 kind:function(arm,size=0x10) addr:0x020763d4
+BattleResult_HasFadeOutRequest kind:function(arm,size=0x10) addr:0x020763d4
 func_020763e4 kind:function(arm,size=0x10) addr:0x020763e4
 func_020763f4 kind:function(arm,size=0x10) addr:0x020763f4
 Battle_ResolveResultNodeIterationUnit kind:function(arm,size=0xec) addr:0x02076404
@@ -2876,7 +2876,7 @@ Battle_SelectRandomReplacementAbilityId kind:function(arm,size=0x24) addr:0x0207
 Battle_FindEligibleAbilityTargetTile kind:function(arm,size=0x98) addr:0x0207702c
 Battle_ApplyAbilityResourceCost kind:function(arm,size=0x13c) addr:0x020770c4
 Battle_ResolveSelfAbilityEffects kind:function(arm,size=0x2ec) addr:0x02077200
-func_020774ec kind:function(arm,size=0x34) addr:0x020774ec
+BattleResult_HasDropQueryOverride kind:function(arm,size=0x34) addr:0x020774ec
 Battle_ResolveActionResults kind:function(arm,size=0x2d08) addr:0x02077520
 Battle_ApplyUnitResultTileDisplacement kind:function(arm,size=0x17c) addr:0x0207a228
 Battle_DeferSuccessorsOfMarkedUnitResults kind:function(arm,size=0xa0) addr:0x0207a3a4
@@ -2899,7 +2899,7 @@ func_0207b990 kind:function(arm,size=0x8) addr:0x0207b990
 func_0207b998 kind:function(arm,size=0x8) addr:0x0207b998
 func_0207b9a0 kind:function(arm,size=0x8) addr:0x0207b9a0
 Battle_GetFallbackActionUnitList kind:function(arm,size=0x8) addr:0x0207b9a8
-func_0207b9b0 kind:function(arm,size=0x8) addr:0x0207b9b0
+Battle_GetAlternateActionUnitList kind:function(arm,size=0x8) addr:0x0207b9b0
 Battle_CountActionUnitEntries kind:function(arm,size=0x38) addr:0x0207b9b8
 Battle_GetActionUnitEntryByIndex kind:function(arm,size=0x48) addr:0x0207b9f0
 Battle_CompareResultStepsByPreferredItem kind:function(arm,size=0x3c) addr:0x0207ba38
@@ -2911,7 +2911,7 @@ BattleVisual_GetStoredAbilityId kind:function(arm,size=0x10) addr:0x0207c0d0
 BattleVisual_RequestItemEffectResource kind:function(arm,size=0x70) addr:0x0207c0e0
 BattleVisual_FindItemEffectResourceEntry kind:function(arm,size=0x44) addr:0x0207c150
 BattleVisual_RequestActionItemEffectResources kind:function(arm,size=0xb4) addr:0x0207c194
-func_0207c248 kind:function(arm,size=0x8) addr:0x0207c248
+BattleVisual_ItemEffectNoOpCallback kind:function(arm,size=0x8) addr:0x0207c248
 BattleVisual_CreateItemEffectInstances kind:function(arm,size=0x80) addr:0x0207c250
 BattleVisual_AreEffectHandlesReadyOrAbsent kind:function(arm,size=0x44) addr:0x0207c2d0
 BattleVisual_SelectItemEffectSequenceIndex kind:function(arm,size=0x2c) addr:0x0207c314
@@ -2941,7 +2941,7 @@ BattleVisual_FirstUnitResultHasMultiplePresentationSteps kind:function(arm,size=
 BattleVisual_ApplyUnitVisualStateRecord kind:function(arm,size=0x60) addr:0x0207d8b0
 BattleVisual_QueueUnitValueIndicators kind:function(arm,size=0x104) addr:0x0207d910
 BattleVisual_HasScaleChangeSteps kind:function(arm,size=0x74) addr:0x0207da14
-func_0207da88 kind:function(arm,size=0x40) addr:0x0207da88
+BattleVisual_HasCommonTargetEffectRequests kind:function(arm,size=0x40) addr:0x0207da88
 BattleVisual_ShouldPresentMotionPhaseFirst kind:function(arm,size=0x5c) addr:0x0207dac8
 BattleVisual_ApplyDisplacementStepVisuals kind:function(arm,size=0x68) addr:0x0207db24
 BattleVisual_PresentUnitActionStep kind:function(arm,size=0x6e4) addr:0x0207db8c
@@ -3181,7 +3181,7 @@ SaveMenu_WriteSlotTwoSave kind:function(arm,size=0x264) addr:0x020898e8
 SaveMenu_WriteSlotTwoWithResultMessage kind:function(arm,size=0x80) addr:0x02089b4c
 SaveMenu_RunSceneSaveSequence kind:function(arm,size=0x1bc) addr:0x02089bcc
 Scene_RunQueuedActionConfirmation kind:function(arm,size=0x24) addr:0x02089d88
-func_02089dac kind:function(arm,size=0x48) addr:0x02089dac
+Scene_RunActionFourteenConfirmation kind:function(arm,size=0x48) addr:0x02089dac
 Scene_RunBattleStartTextSequenceAndWait kind:function(arm,size=0x78) addr:0x02089df4
 Scene_RunPartyMenuAndWait kind:function(arm,size=0x3c) addr:0x02089e6c
 Obj_RunSceneMenuChoiceList kind:function(arm,size=0x318) addr:0x02089ea8
@@ -3194,10 +3194,10 @@ EventScript_IsQueueCountNonzero kind:function(arm,size=0x18) addr:0x0208a340
 EventScript_ResetResourcesAndQueueProgramZero kind:function(arm,size=0x20) addr:0x0208a358
 EventScript_RestartQueueFromSavedSelection kind:function(arm,size=0x50) addr:0x0208a378
 EventScript_TryChangeSceneModeFourteenToNine kind:function(arm,size=0x24) addr:0x0208a3c8
-func_0208a3ec kind:function(arm,size=0x4) addr:0x0208a3ec
+EventScript_NoOpNameEntryCompletionCallback kind:function(arm,size=0x4) addr:0x0208a3ec
 func_0208a3f0 kind:function(arm,size=0x4) addr:0x0208a3f0
-func_0208a3f4 kind:function(arm,size=0x8) addr:0x0208a3f4
-func_0208a3fc kind:function(arm,size=0x8) addr:0x0208a3fc
+ScriptBuiltin_GameDataQueryB07ReturnZero kind:function(arm,size=0x8) addr:0x0208a3f4
+ScriptBuiltin_ReturnZeroForGameDataOperation2824 kind:function(arm,size=0x8) addr:0x0208a3fc
 Scene_GetRuntimeTaskTable kind:function(arm,size=0xc) addr:0x0208a404
 Graphics_SetScreenBlendBrightness kind:function(arm,size=0x8c) addr:0x0208a410
 Graphics_RequestScreenFade kind:function(arm,size=0xc0) addr:0x0208a49c
@@ -3394,7 +3394,7 @@ EventScript_FreeStateBuffer kind:function(arm,size=0x2c) addr:0x02091868
 EventScript_GetResult kind:function(arm,size=0x10) addr:0x02091894
 EventScript_SetResult kind:function(arm,size=0x10) addr:0x020918a4
 func_020918b4 kind:function(arm,size=0x10) addr:0x020918b4
-func_020918c4 kind:function(arm,size=0x10) addr:0x020918c4
+EventScript_SetWorldMapShipLineTravelMode kind:function(arm,size=0x10) addr:0x020918c4
 EventScript_GetOriginSceneSelector kind:function(arm,size=0x10) addr:0x020918d4
 EventScript_SetOriginSceneSelector kind:function(arm,size=0x10) addr:0x020918e4
 EventScript_GetResumeCommandOffset kind:function(arm,size=0x10) addr:0x020918f4
@@ -3499,7 +3499,7 @@ EventScript_SetSavedEventFileIndexThunk kind:function(arm,size=0xc) addr:0x02093
 EventScript_GetSavedEventFileIndexThunk kind:function(arm,size=0xc) addr:0x02093e18
 EventScript_InitializeTaskIndexRecords kind:function(arm,size=0x4c) addr:0x02093e24
 EventScript_ClearTaskIndexRecord kind:function(arm,size=0x30) addr:0x02093e70
-func_02093ea0 kind:function(arm,size=0x4) addr:0x02093ea0
+EventScript_NoopTaskIndexCleanup kind:function(arm,size=0x4) addr:0x02093ea0
 Unit_FindOrCreateAndPlaceFromConfig kind:function(arm,size=0x2bc) addr:0x02093ea4
 Unit_ResolveSelector kind:function(arm,size=0x58) addr:0x02094160
 Battle_AreResourceAndActorQueuesEmpty kind:function(arm,size=0x54) addr:0x020941b8
@@ -3579,7 +3579,7 @@ EventScript_PlaceUnitFromCompactCommand kind:function(arm,size=0xe0) addr:0x0209
 func_02097ecc kind:function(arm,size=0xa8) addr:0x02097ecc
 func_02097f74 kind:function(arm,size=0xbc) addr:0x02097f74
 Unit_ClearAdjacentTileFlagCodes kind:function(arm,size=0xe8) addr:0x02098030
-func_02098118 kind:function(arm,size=0x390) addr:0x02098118
+Unit_FindAdjacentGeneratedReplacementTarget kind:function(arm,size=0x390) addr:0x02098118
 Unit_CommitPendingSaveFlag kind:function(arm,size=0x30) addr:0x020984a8
 Battle_HasUnitPlacementCapacity kind:function(arm,size=0x7c) addr:0x020984d8
 Unit_CreateGeneratedReplacementAtTile kind:function(arm,size=0x13c) addr:0x02098554
@@ -3903,7 +3903,7 @@ TextureHeap_Alloc kind:function(arm,size=0xa0) addr:0x020a23b8
 TextureHeap_AllocExactFit kind:function(arm,size=0xa0) addr:0x020a2458
 TextureHeap_Free kind:function(arm,size=0x74) addr:0x020a24f8
 TextureHeap_FreeAll kind:function(arm,size=0x58) addr:0x020a256c
-func_020a25c4 kind:function(arm,size=0x4) addr:0x020a25c4
+ItemIconRenderer_NoopPaletteAllocationFailure kind:function(arm,size=0x4) addr:0x020a25c4
 PaletteHeap_ResetDescriptor kind:function(arm,size=0x20) addr:0x020a25c8
 PaletteHeap_Alloc kind:function(arm,size=0xa8) addr:0x020a25e8
 PaletteHeap_AllocExactFit kind:function(arm,size=0xa8) addr:0x020a2690
@@ -4074,7 +4074,7 @@ MenuGraphics_PrepareSharedSubDisplayResources kind:function(arm,size=0x24) addr:
 MenuGraphics_BeginSharedSubDisplaySetup kind:function(arm,size=0x4c) addr:0x020a9904
 MenuGraphics_RunSubDisplaySetupTask kind:function(arm,size=0x2f8) addr:0x020a9950
 MenuGraphics_StartSubDisplaySetupTask kind:function(arm,size=0x80) addr:0x020a9c48
-func_020a9cc8 kind:function(arm,size=0x24) addr:0x020a9cc8
+MenuGraphics_IsSubDisplaySetupTaskComplete kind:function(arm,size=0x24) addr:0x020a9cc8
 MenuGraphics_FinishAndUploadSharedResources kind:function(arm,size=0x2e8) addr:0x020a9cec
 MenuGraphics_PollSharedResourceFadeIn kind:function(arm,size=0x88) addr:0x020a9fd4
 MenuGraphics_FinishAndUploadSharedResourcesThunk kind:function(arm,size=0xc) addr:0x020aa05c
@@ -4149,7 +4149,7 @@ MenuGraphics_RunUnitPreviewPresentationTask kind:function(arm,size=0x518) addr:0
 MenuGraphics_StartUnitPreviewPresentation kind:function(arm,size=0x94) addr:0x020af1cc
 MenuGraphics_IsUnitPreviewPresentationInactive kind:function(arm,size=0x20) addr:0x020af260
 MenuGraphics_ResetUnitStripAndStopTask kind:function(arm,size=0x64) addr:0x020af280
-func_020af2e4 kind:function(arm,size=0x4) addr:0x020af2e4
+EventScript_NoopUnitPreloadStart kind:function(arm,size=0x4) addr:0x020af2e4
 MenuGraphics_PollUnitResourcePreload kind:function(arm,size=0x190) addr:0x020af2e8
 MenuGraphics_CreateUpperSubDisplayText kind:function(arm,size=0x90) addr:0x020af478
 MenuGraphics_DestroyUpperSubDisplayTextIfValid kind:function(arm,size=0x20) addr:0x020af508
@@ -4311,8 +4311,8 @@ UiResourceBatch_EndSubmission kind:function(arm,size=0x24) addr:0x020b4d90
 UiResourceBatch_RequestTexture kind:function(arm,size=0x34) addr:0x020b4db4
 UiResourceBatch_RequestDsl kind:function(arm,size=0x30) addr:0x020b4de8
 Unit_GetProperty kind:function(arm,size=0x248) addr:0x020b4e18
-func_020b5060 kind:function(arm,size=0x6c) addr:0x020b5060
-func_020b50cc kind:function(arm,size=0x44) addr:0x020b50cc
+Unit_IsTypeRange5CTo61 kind:function(arm,size=0x6c) addr:0x020b5060
+Unit_IsType34 kind:function(arm,size=0x44) addr:0x020b50cc
 func_020b5110 kind:function(arm,size=0x6c) addr:0x020b5110
 Unit_IsOnTileWithFlags kind:function(arm,size=0x58) addr:0x020b517c
 Unit_HasItemClassPermissionOverride kind:function(arm,size=0x80) addr:0x020b51d4
@@ -4415,7 +4415,7 @@ UnitType_GetNameString kind:function(arm,size=0x2c) addr:0x020badd4
 UnitRoster_FindByProperty kind:function(arm,size=0x78) addr:0x020bae00
 Unit_HasLearnedAbility kind:function(arm,size=0x298) addr:0x020bae78
 UnitRoster_HasLearnedAbility kind:function(arm,size=0x48) addr:0x020bb110
-func_020bb158 kind:function(arm,size=0xf4) addr:0x020bb158
+UnitRoster_CollectEligibleEntryAssignedUnits kind:function(arm,size=0xf4) addr:0x020bb158
 func_020bb24c kind:function(arm,size=0x9c) addr:0x020bb24c
 func_020bb2e8 kind:function(arm,size=0x44) addr:0x020bb2e8
 func_020bb32c kind:function(arm,size=0xb8) addr:0x020bb32c
@@ -4423,7 +4423,7 @@ Battle_CollectUnitsByPredicate kind:function(arm,size=0xfc) addr:0x020bb3e4
 Unit_CompareAssignedNumbers kind:function(arm,size=0x2c) addr:0x020bb4e0
 UnitRoster_CollectUnits kind:function(arm,size=0x208) addr:0x020bb50c
 func_020bb714 kind:function(arm,size=0x1b8) addr:0x020bb714
-func_020bb8cc kind:function(arm,size=0x114) addr:0x020bb8cc
+UnitList_CollectUnitsInSavedIndexByteList kind:function(arm,size=0x114) addr:0x020bb8cc
 UnitList_CollectUnits kind:function(arm,size=0x120) addr:0x020bb9e0
 Unit_ResolveAbilityProgressIndex kind:function(arm,size=0x2e8) addr:0x020bbb00
 Unit_GetAbilityProgressPointer kind:function(arm,size=0x124) addr:0x020bbde8
@@ -4477,7 +4477,7 @@ Unit_AppendIndexToSavedByteList kind:function(arm,size=0xa8) addr:0x020bd0cc
 Unit_ResetSavedBattleSlotDirectionStorage kind:function(arm,size=0x20) addr:0x020bd174
 Unit_SetSavedBattleSlotDirection kind:function(arm,size=0x28) addr:0x020bd194
 Unit_GetSavedBattleSlotDirection kind:function(arm,size=0x24) addr:0x020bd1bc
-func_020bd1e0 kind:function(arm,size=0x20) addr:0x020bd1e0
+SaveData_ClearRecordedUnitAssociationStorage kind:function(arm,size=0x20) addr:0x020bd1e0
 SaveData_SetRecordedUnitAssociation kind:function(arm,size=0x28) addr:0x020bd200
 SaveData_GetRecordedUnitAssociation kind:function(arm,size=0x24) addr:0x020bd228
 SaveData_SetSelectedMessageIndex kind:function(arm,size=0x14) addr:0x020bd24c
@@ -4800,7 +4800,7 @@ SaveData_GetFlag kind:function(arm,size=0x28) addr:0x020d0bf8
 SaveData_SetFlag kind:function(arm,size=0x30) addr:0x020d0c20
 SaveData_GetByteVariable kind:function(arm,size=0x28) addr:0x020d0c50
 SaveData_SetByteVariable kind:function(arm,size=0x2c) addr:0x020d0c78
-func_020d0ca4 kind:function(arm,size=0x4) addr:0x020d0ca4
+System_NoopApplicationServiceInitialization kind:function(arm,size=0x4) addr:0x020d0ca4
 EfxCommon_LoadResourceBundle kind:function(arm,size=0x7c) addr:0x020d0ca8
 EfxCommon_CreateInstanceHandle kind:function(arm,size=0x154) addr:0x020d0d24
 EfxCommon_StartCachedInstanceSequence kind:function(arm,size=0x78) addr:0x020d0e78
@@ -5022,7 +5022,7 @@ BattleScriptNative_ReadConfiguredPositionAndFlag kind:function(arm,size=0x5c) ad
 BattleScriptNative_FindConfiguredPositionGroup kind:function(arm,size=0x48) addr:0x020da434
 BattleScriptNative_SetMapQuadGroupVisibleAndSaveState kind:function(arm,size=0x38) addr:0x020da47c
 BattleScriptNative_FindUnitActorAtTile kind:function(arm,size=0x50) addr:0x020da4b4
-func_020da504 kind:function(arm,size=0x10) addr:0x020da504
+SpriteInstance_ForceProjectedDepthTo3968 kind:function(arm,size=0x10) addr:0x020da504
 BattleScriptNative_SetUnitActorFixedProjectionDepthEnabled kind:function(arm,size=0x5c) addr:0x020da514
 BattleScriptNative_SetUnitActorDepthOffset kind:function(arm,size=0x48) addr:0x020da570
 BattleScript_DispatchNative kind:function(arm,size=0x34) addr:0x020da5b8
@@ -5221,7 +5221,7 @@ UiWindow_HandleNumericWindowMessage kind:function(arm,size=0x478) addr:0x020e34a
 UiWindow_RequestNumericWindowClose kind:function(arm,size=0x1c) addr:0x020e391c
 UiWindow_AdjustAnimatedNumber kind:function(arm,size=0xc4) addr:0x020e3938
 UiWindow_ApplyNumericWindowImageColors kind:function(arm,size=0x74) addr:0x020e39fc
-func_020e3a70 kind:function(arm,size=0x8) addr:0x020e3a70
+ResourceLoad_SkipActorPositionUpdateCallback kind:function(arm,size=0x8) addr:0x020e3a70
 ResourceLoad_Poll kind:function(arm,size=0x474) addr:0x020e3a78
 ResourceLoad_Cleanup kind:function(arm,size=0x1d0) addr:0x020e3eec
 ResourceLoad_HandleMessage kind:function(arm,size=0xadc) addr:0x020e40bc
@@ -5252,7 +5252,7 @@ UiWindow_SetRequestTextEnabled kind:function(arm,size=0x58) addr:0x020e55a0
 UiSequence_ProcessCommands kind:function(arm,size=0x680) addr:0x020e55f8
 UiSequence_GetCurrentCommandType kind:function(arm,size=0x40) addr:0x020e5c78
 UiSequence_AdvanceCommand kind:function(arm,size=0x5c) addr:0x020e5cb8
-func_020e5d14 kind:function(arm,size=0x8) addr:0x020e5d14
+UiWindow_SetLayoutId kind:function(arm,size=0x8) addr:0x020e5d14
 UiSequence_SetCommands kind:function(arm,size=0xc) addr:0x020e5d1c
 UiSequence_SetCommandBuffer kind:function(arm,size=0x14) addr:0x020e5d28
 UiSequence_AppendCommand kind:function(arm,size=0x2c) addr:0x020e5d3c
@@ -5343,7 +5343,7 @@ func_020e89a0 kind:function(arm,size=0x14) addr:0x020e89a0
 func_020e89b4 kind:function(arm,size=0xbc) addr:0x020e89b4
 func_020e8a70 kind:function(arm,size=0x24) addr:0x020e8a70
 Auction_GetAssignmentGroupFlagMaskTwo kind:function(arm,size=0x24) addr:0x020e8a94
-func_020e8ab8 kind:function(arm,size=0xb4) addr:0x020e8ab8
+Auction_TestMappedAssignmentGroupFlag kind:function(arm,size=0xb4) addr:0x020e8ab8
 func_020e8b6c kind:function(arm,size=0x10) addr:0x020e8b6c
 Graphics_QueueDisplayTextureUpload kind:function(arm,size=0x2c) addr:0x020e8b7c
 Graphics_QueueDisplayPaletteUpload kind:function(arm,size=0x2c) addr:0x020e8ba8
@@ -5385,7 +5385,7 @@ MenuGraphics_IsSubScreenMenuTaskReady kind:function(arm,size=0x10) addr:0x020ebc
 MenuGraphics_SetEntryResultCounterChanges kind:function(arm,size=0x34) addr:0x020ebd08
 MenuGraphics_ClearEntryResultCounterChangesPending kind:function(arm,size=0x14) addr:0x020ebd3c
 MenuGraphics_SetSubScreenLayoutResetPending kind:function(arm,size=0x10) addr:0x020ebd50
-func_020ebd60 kind:function(arm,size=0x5c) addr:0x020ebd60
+BattleScript_DispatchRuntimeGameDataOperations kind:function(arm,size=0x5c) addr:0x020ebd60
 BattleScript_LoadLowScriptBlocking kind:function(arm,size=0xa4) addr:0x020ebdbc
 BattleScript_CreateVmContextWithAllocator kind:function(arm,size=0x4c) addr:0x020ebe60
 BattleScript_LoadRuntimeTask kind:function(arm,size=0x48) addr:0x020ebeac
@@ -5453,7 +5453,7 @@ BattleVisual_FindActiveDisplayNodeByKey kind:function(arm,size=0x44) addr:0x020e
 BattleVisual_FindActiveDisplayByKey kind:function(arm,size=0x10) addr:0x020ee9d4
 BattleVisual_FindNextActiveDisplayByKey kind:function(arm,size=0x14) addr:0x020ee9e4
 BattleVisual_IsNumericDisplayNode kind:function(arm,size=0x24) addr:0x020ee9f8
-func_020eea1c kind:function(arm,size=0x44) addr:0x020eea1c
+BattleVisual_IsNegativeKindDisplayNode kind:function(arm,size=0x44) addr:0x020eea1c
 BattleVisual_FindActiveNumericDisplayByKey kind:function(arm,size=0x40) addr:0x020eea60
 func_020eeaa0 kind:function(arm,size=0x40) addr:0x020eeaa0
 BattleVisual_CreatePositionedResourceDisplay kind:function(arm,size=0x344) addr:0x020eeae0
@@ -5478,7 +5478,7 @@ Unit_CheckInventoryEquipmentCandidate kind:function(arm,size=0xbc) addr:0x020efa
 Unit_CheckEquipmentCandidate kind:function(arm,size=0x90) addr:0x020efae0
 Unit_GetEquipmentSlotAbilityLossMask kind:function(arm,size=0x278) addr:0x020efb70
 ItemAbility_BuildLearningRows kind:function(arm,size=0x244) addr:0x020efde8
-func_020f002c kind:function(arm,size=0x4c) addr:0x020f002c
+ItemData_IsCategoryOneExceptTypeTwentySix kind:function(arm,size=0x4c) addr:0x020f002c
 Unit_GetStockRecordItemAtIndex kind:function(arm,size=0x5c) addr:0x020f0078
 Unit_GetRandomItemFromStockRecord kind:function(arm,size=0x24) addr:0x020f00d4
 Unit_GetReverseIndexedStockItem kind:function(arm,size=0x24) addr:0x020f00f8
@@ -5500,7 +5500,7 @@ Inventory_DecrementEquippedCount kind:function(arm,size=0x48) addr:0x020f15c4
 Unit_ClearEquipmentSlots kind:function(arm,size=0x38) addr:0x020f160c
 Unit_UnequipFirstMatchingItem kind:function(arm,size=0x5c) addr:0x020f1644
 Unit_ClearEquipmentSlot kind:function(arm,size=0x16c) addr:0x020f16a0
-func_020f180c kind:function(arm,size=0x44) addr:0x020f180c
+ItemData_IsCategoryOneTypeTwentySix kind:function(arm,size=0x44) addr:0x020f180c
 Unit_ClearEquipmentForReplacement kind:function(arm,size=0x160) addr:0x020f1850
 Unit_SetEquipmentSlot kind:function(arm,size=0x54) addr:0x020f19b0
 Inventory_CountOwnedEntries kind:function(arm,size=0x4c) addr:0x020f1a04
@@ -5526,7 +5526,7 @@ func_020f222c kind:function(arm,size=0x5c) addr:0x020f222c
 MenuWidget_HasEntryResultCodeTwoOrThree kind:function(arm,size=0x28) addr:0x020f2288
 func_020f22b0 kind:function(arm,size=0x64) addr:0x020f22b0
 MenuWidget_IsEntryStateFour kind:function(arm,size=0x1c) addr:0x020f2314
-func_020f2330 kind:function(arm,size=0x24) addr:0x020f2330
+MenuWidget_IsEntryRecordInStatesSevenEightOrTwelve kind:function(arm,size=0x24) addr:0x020f2330
 MenuWidget_AggregateEntryGroupState kind:function(arm,size=0x124) addr:0x020f2354
 MenuWidget_BuildEntryGroupSummaryFromRecords kind:function(arm,size=0x13c) addr:0x020f2478
 MenuWidget_BuildEntryGroupSummaryFromSceneParameters kind:function(arm,size=0xec) addr:0x020f25b4
@@ -5539,7 +5539,7 @@ MenuWidget_TransitionEntryState kind:function(arm,size=0x264) addr:0x020f2ec0
 MenuWidget_ClassifyEntryPrerequisites kind:function(arm,size=0x110) addr:0x020f3124
 MenuWidget_EntryMatchesSavedByteChoices kind:function(arm,size=0x8c) addr:0x020f3234
 MenuWidget_ClassifyEntryListingPriority kind:function(arm,size=0x10c) addr:0x020f32c0
-func_020f33cc kind:function(arm,size=0xc4) addr:0x020f33cc
+MenuWidget_CalculateEntryListingPriorityCutoff kind:function(arm,size=0xc4) addr:0x020f33cc
 MenuWidget_AppendEntryPassingAdditionalFilters kind:function(arm,size=0xbc) addr:0x020f3490
 MenuWidget_CollectFilteredEntryIds kind:function(arm,size=0x218) addr:0x020f354c
 MenuWidget_ExpandEntryMappingSelector kind:function(arm,size=0x44) addr:0x020f3764
@@ -5554,7 +5554,7 @@ MenuWidget_StartEntryGroupDayCountdown kind:function(arm,size=0xe8) addr:0x020f3
 MenuWidget_ApplyEntryStateOneTransition kind:function(arm,size=0x3c) addr:0x020f3f64
 MenuWidget_ResolveEntryDayCountdown kind:function(arm,size=0xa4) addr:0x020f3fa0
 MenuWidget_ApplyEntryDayCountdown kind:function(arm,size=0x84) addr:0x020f4044
-func_020f40c8 kind:function(arm,size=0x5c) addr:0x020f40c8
+MenuWidget_StartEntryCountdown kind:function(arm,size=0x5c) addr:0x020f40c8
 ClanPub_ApplyEntrySlotObjectAssociations kind:function(arm,size=0x54) addr:0x020f4124
 MenuWidget_ClearEntryUnitAssignments kind:function(arm,size=0x74) addr:0x020f4178
 MenuWidget_ApplyEntryGroupStateSaveOperations kind:function(arm,size=0x54) addr:0x020f41ec
@@ -5584,13 +5584,13 @@ MenuWidget_GetEntryRequiredAmount kind:function(arm,size=0xf8) addr:0x020f4f40
 MenuWidget_GetEntryGroupRepresentativeId kind:function(arm,size=0x1c) addr:0x020f5038
 MenuWidget_GetEntryInitialDayCountdown kind:function(arm,size=0x18) addr:0x020f5054
 MenuWidget_StoreEntryEvaluationSummary kind:function(arm,size=0x50) addr:0x020f506c
-func_020f50bc kind:function(arm,size=0x64) addr:0x020f50bc
-func_020f5120 kind:function(arm,size=0x1c) addr:0x020f5120
+MenuWidget_ReadEntryPreviewSummaryByte kind:function(arm,size=0x64) addr:0x020f50bc
+MenuWidget_HasNonzeroEntryResultCode kind:function(arm,size=0x1c) addr:0x020f5120
 MenuWidget_IsEntryFlagSet kind:function(arm,size=0x30) addr:0x020f513c
 MenuWidget_MarkRepresentativeEntryGroupFlagged kind:function(arm,size=0x8c) addr:0x020f516c
 MenuWidget_HasAlternateEntryGridMessage kind:function(arm,size=0x38) addr:0x020f51f8
 func_020f5230 kind:function(arm,size=0x1c) addr:0x020f5230
-func_020f524c kind:function(arm,size=0x1c) addr:0x020f524c
+MenuWidget_IsEntryInStatesSevenEightOrTwelve kind:function(arm,size=0x1c) addr:0x020f524c
 MenuWidget_GroupHasEntryInStatesSevenEightOrTwelve kind:function(arm,size=0x54) addr:0x020f5268
 MenuWidget_HasEntryMatchingFilter kind:function(arm,size=0x20) addr:0x020f52bc
 MenuWidget_CollectFilteredEntryIdsThunk kind:function(arm,size=0xc) addr:0x020f52dc
@@ -5640,12 +5640,12 @@ MenuWidget_AssignMessageImageOrderIfAbsentAndSetFlag kind:function(arm,size=0x18
 MenuWidget_ClearMessageImageOrderAndFlagThunk kind:function(arm,size=0xc) addr:0x020f6068
 MenuWidget_SetMessageImageListBuiltFlag kind:function(arm,size=0x10) addr:0x020f6074
 MenuWidget_GetMessageImageListBuiltFlag kind:function(arm,size=0x10) addr:0x020f6084
-func_020f6094 kind:function(arm,size=0x1c) addr:0x020f6094
+MenuWidget_GetStateFourEntryResultFlag kind:function(arm,size=0x1c) addr:0x020f6094
 MenuWidget_ClearStateFourEntryResultFlag kind:function(arm,size=0x1c) addr:0x020f60b0
-func_020f60cc kind:function(arm,size=0x1c) addr:0x020f60cc
-func_020f60e8 kind:function(arm,size=0x1c) addr:0x020f60e8
+MenuWidget_GetEntryGroupResultProcessingPendingFlag kind:function(arm,size=0x1c) addr:0x020f60cc
+MenuWidget_ClearEntryGroupResultProcessingPendingFlag kind:function(arm,size=0x1c) addr:0x020f60e8
 func_020f6104 kind:function(arm,size=0x1c) addr:0x020f6104
-func_020f6120 kind:function(arm,size=0x1c) addr:0x020f6120
+MenuWidget_ClearPendingEntryResultValuesFlag kind:function(arm,size=0x1c) addr:0x020f6120
 SaveData_UpdateFlaggedEntryCount kind:function(arm,size=0xb0) addr:0x020f613c
 SaveData_GetFlaggedEntryCount kind:function(arm,size=0x1c) addr:0x020f61ec
 MenuWidget_RecountTypeOneAndTwoStateFilteredEntries kind:function(arm,size=0x88) addr:0x020f6208
@@ -5939,7 +5939,7 @@ MenuWidget_IsMessageIndexFlagEnabled kind:function(arm,size=0x48) addr:0x0210695
 MenuWidget_CollectFlagEnabledMessageIndices kind:function(arm,size=0x60) addr:0x0210699c
 MenuWidget_CollectFlagEnabledMessageIndicesOrDefault kind:function(arm,size=0x1c) addr:0x021069fc
 MenuWidget_HasFlagEnabledMessageIndex kind:function(arm,size=0x20) addr:0x02106a18
-func_02106a38 kind:function(arm,size=0x28) addr:0x02106a38
+MenuWidget_HasMessageIndexSelectionRestriction kind:function(arm,size=0x28) addr:0x02106a38
 MenuWidget_CollectFlaggedMessageIndices kind:function(arm,size=0x80) addr:0x02106a60
 ItemMenu_ReleaseListResources kind:function(arm,size=0xa0) addr:0x02106ae0
 ItemMenu_LoadListResources kind:function(arm,size=0x114) addr:0x02106b80
@@ -6392,7 +6392,7 @@ gBattleVisualArrowDirectionByAngleSector kind:data(any) addr:0x0211b198
 gBattleScriptSecondaryNativeDispatchEntries kind:data(any) addr:0x0211b1a8
 gMenuWidgetSavedByteChoiceCodesStorage kind:data(any) addr:0x0211b1d0
 gMenuWidgetEntryStateOrderFilterMasks kind:data(any) addr:0x0211b1d8
-data_0211b1e8 kind:data(any) addr:0x0211b1e8
+gMenuWidgetEntryListingPriorityRuleStorage kind:data(any) addr:0x0211b1e8
 gMenuWidgetFirstStateFilterMask kind:data(any) addr:0x0211b1fc
 gMenuWidgetStateFilterMappingTail kind:data(any) addr:0x0211b200
 gMenuWidgetFirstEntryStateFilterMask kind:data(any) addr:0x0211b214
@@ -6403,7 +6403,7 @@ gMenuWidgetTimedMessageResultCodes kind:data(any) addr:0x0211b3c2
 data_0211b3ec kind:data(any) addr:0x0211b3ec
 gMenuWidgetTimedEntryFlowLoadDescriptors kind:data(any) addr:0x0211b3f4
 gUiWindowEntryResultCounterElementIds kind:data(any) addr:0x0211b494
-data_0211b4c4 kind:data(any) addr:0x0211b4c4
+gUiWindowSegmentedPageVariantZeroRecordPrefix kind:data(any) addr:0x0211b4c4
 data_0211b53c kind:data(any) addr:0x0211b53c
 data_0211b594 kind:data(any) addr:0x0211b594
 data_0211b5e2 kind:data(any) addr:0x0211b5e2
@@ -6562,7 +6562,7 @@ gScriptBuiltinReadSavedByteArgumentFormat kind:data(any) addr:0x0211c054
 gScriptBuiltinWriteSavedByteArgumentFormat kind:data(any) addr:0x0211c058
 gScriptBuiltinFunctionTaskEnableArgumentFormat kind:data(any) addr:0x0211c060
 gScriptBuiltinGetUnitEventTemplatePropertyArgumentFormat kind:data(any) addr:0x0211c068
-data_0211c070 kind:data(any) addr:0x0211c070
+gScriptBuiltinSetSecondarySaveBitEightArgumentFormatStorage kind:data(any) addr:0x0211c070
 gScriptBuiltinDiscardArgumentAndReturnZeroFormat kind:data(any) addr:0x0211c074
 gUnitCgRomIndexPath kind:data(any) addr:0x0211c078
 gUnitSstRomIndexPath kind:data(any) addr:0x0211c098
@@ -6609,7 +6609,7 @@ gUiScrollbarTextureKeyStorage kind:data(any) addr:0x0211c39c
 gObjListWindowThreePieceOverlayDrawTextureNameStorage kind:data(any) addr:0x0211c3a8
 gObjListWindowTwoPieceOverlayDrawTextureNameStorage kind:data(any) addr:0x0211c3b4
 gObjChoiceIndicatorTextureNameStorage kind:data(any) addr:0x0211c3c0
-data_0211c3cc kind:data(any) addr:0x0211c3cc
+gObjSideSlidingMessageWindowTextureKeyStorage kind:data(any) addr:0x0211c3cc
 gObjStandardFramedWindowTextureNameStorage kind:data(any) addr:0x0211c3d8
 gObjFullWidthFramedWindowTextureNameStorage kind:data(any) addr:0x0211c3e4
 gObjFirstWindowFramePresetRed kind:data(any) addr:0x0211c3f0
@@ -6708,7 +6708,7 @@ gScriptBuiltinWaitForClanPubEntrySelectionAndCopySlotsArgumentFormatStorage kind
 gScriptBuiltinGetWorkingEntrySlotArgumentFormat kind:data(any) addr:0x0211c674
 gScriptBuiltinReplaceWorkingEntrySlotArgumentFormat kind:data(any) addr:0x0211c678
 gScriptBuiltinApplyWorkingEntryAnimationsArgumentFormat kind:data(any) addr:0x0211c680
-data_0211c684 kind:data(any) addr:0x0211c684
+gScriptBuiltinGetEntrySlotFromFormationPositionArgumentFormatStorage kind:data(any) addr:0x0211c684
 data_0211c68c kind:data(any) addr:0x0211c68c
 gScriptBuiltinRunMessagePromptUntilClosedArgumentFormat kind:data(any) addr:0x0211c690
 gScriptBuiltinGetEntrySlotFormationPositionArgumentFormat kind:data(any) addr:0x0211c698
@@ -6771,7 +6771,7 @@ gBattleScriptActionVisualFlagNineArgumentFormat kind:data(any) addr:0x0211c964
 gBattleCrideOffScriptPath kind:data(any) addr:0x0211c968
 gBattleCrideScriptPath kind:data(any) addr:0x0211c984
 gBattleVisualUnitPairScriptEntryArgumentFormat kind:data(any) addr:0x0211c9a0
-data_0211c9a8 kind:data(any) addr:0x0211c9a8
+gTextPaletteAndSharedMessageUnloadStateStorage kind:data(any) addr:0x0211c9a8
 gFontUseMojiTablePath kind:data(any) addr:0x0211c9b4
 gFontUseMojiImagePath kind:data(any) addr:0x0211c9d0
 gFontWidthTablePath kind:data(any) addr:0x0211c9ec
@@ -6796,7 +6796,7 @@ gSceneBattleStatusTextureLoadNameStorage kind:data(any) addr:0x0211cb30
 gSceneWindowGaugeTextureReleaseNameStorage kind:data(any) addr:0x0211cb44
 gSceneBattleStatusTextureReleaseNameStorage kind:data(any) addr:0x0211cb54
 gGraphicsLastRequestedFadeScreen kind:data(any) addr:0x0211cb68
-data_0211cb6c kind:data(any) addr:0x0211cb6c
+gPartyMenuSceneMusicEnabledStorage kind:data(any) addr:0x0211cb6c
 gMapResourceLayerQuadSectionTagStorage kind:data(any) addr:0x0211cb70
 gMapResourcePanelSectionTagStorage kind:data(any) addr:0x0211cb78
 gMapResourceTextureSectionTagStorage kind:data(any) addr:0x0211cb80
@@ -7319,7 +7319,7 @@ gBattleScriptNativeHasMatchingActionUnitOrMissingEntryArgumentFormatStorage kind
 data_0211dd40 kind:data(any) addr:0x0211dd40
 gBattleScriptNativeDiscardArgumentArgumentFormat kind:data(any) addr:0x0211dd44
 gBattleScriptNativeQueueUnitActorCommand0BArgumentFormat kind:data(any) addr:0x0211dd48
-data_0211dd50 kind:data(any) addr:0x0211dd50
+gBattleScriptNativeProjectWorldPositionAndDiscardArgumentFormatStorage kind:data(any) addr:0x0211dd50
 gBattleScriptSetUnitActorAnimationLayerVisibleArgumentFormat kind:data(any) addr:0x0211dd58
 gBattleScriptQueueUnitActorStateAnimationWithModeArgumentFormat kind:data(any) addr:0x0211dd64
 gBattleScriptNativeQueueActorStateAnimationTransitionsArgumentFormat kind:data(any) addr:0x0211dd6c
@@ -7355,7 +7355,7 @@ gBattleScriptNativeStartSoundSequenceArgumentFormat kind:data(any) addr:0x0211de
 gBattleScriptNativeFadeSoundPlayerVolumeArgumentFormat kind:data(any) addr:0x0211de34
 gBattleScriptNativeUnloadSoundArchiveArgumentFormat kind:data(any) addr:0x0211de3c
 data_0211de40 kind:data(any) addr:0x0211de40
-data_0211de44 kind:data(any) addr:0x0211de44
+gBattleScriptNativeGetActionUnitResultTileCoordinatesArgumentFormatStorage kind:data(any) addr:0x0211de44
 data_0211de4c kind:data(any) addr:0x0211de4c
 gBattleScriptNativeGetUnitMovementSurfaceHeightArgumentFormat kind:data(any) addr:0x0211de50
 gBattleScriptNativeIsCurrentEffectSequenceActiveArgumentFormat kind:data(any) addr:0x0211de58
@@ -7371,7 +7371,7 @@ gBattleScriptNativeReadConfiguredPositionAndFlagArgumentFormat kind:data(any) ad
 gBattleScriptNativeFindConfiguredPositionGroupArgumentFormat kind:data(any) addr:0x0211de9c
 gBattleScriptNativeSetMapQuadGroupVisibleAndSaveStateArgumentFormat kind:data(any) addr:0x0211dea4
 gBattleScriptNativeFindUnitActorAtTileArgumentFormat kind:data(any) addr:0x0211deac
-data_0211deb4 kind:data(any) addr:0x0211deb4
+gBattleScriptNativeSetUnitActorFixedProjectionDepthEnabledArgumentFormatStorage kind:data(any) addr:0x0211deb4
 gBattleScriptNativeSetUnitActorDepthOffsetArgumentFormat kind:data(any) addr:0x0211debc
 gBattleAbtScriptPathFmt kind:data(any) addr:0x0211dec4
 gBattleScriptActionProgramEntryArgumentFormat kind:data(any) addr:0x0211dee0
@@ -7444,7 +7444,7 @@ gBattleVisualTypeZeroNumericNodeResourceName kind:data(any) addr:0x0211e428
 gBattleVisualIndicatorNodeResourceName7 kind:data(any) addr:0x0211e438
 gBattleVisualIndicatorResourceNames kind:data(any) addr:0x0211e448
 gBattleVisualIndicatorResourcePathFormatStorage kind:data(any) addr:0x0211e468
-data_0211e47c kind:data(any) addr:0x0211e47c
+gMenuWidgetEntryResultCountersAndLastEntryId kind:data(any) addr:0x0211e47c
 data_0211e482 kind:data(any) addr:0x0211e482
 gMenuWidgetHostListOverlaySlotId kind:data(any) addr:0x0211e48c
 gMenuWidgetTimedEntryFlowLayoutLoadKeyStorage kind:data(any) addr:0x0211e490
@@ -7492,7 +7492,7 @@ gItemMenuHelpLayoutLoadKeyStorage kind:data(any) addr:0x0211e844
 gItemMenuQuantitySelectorIconTextureKeyStorage kind:data(any) addr:0x0211e84c
 gItemSelectWindowLayoutLoadKeyStorage kind:data(any) addr:0x0211e858
 gItemSelectWindowLayoutPayloadKeyStorage kind:data(any) addr:0x0211e864
-data_0211e870 kind:data(any) addr:0x0211e870
+gSaveMenuRememberedSlotIndexStorage kind:data(any) addr:0x0211e870
 gSaveMenuLanguageRecordSignatureStorage kind:data(any) addr:0x0211e874
 data_0211e87c kind:data(any) addr:0x0211e87c
 gItemInfoFirstUnitLabelObjectId kind:data(any) addr:0x0211e880
@@ -7633,7 +7633,7 @@ gCallbackQueueFirstWorkerThread kind:bss addr:0x02125e50
 gCallbackQueueSecondWorkerThread kind:bss addr:0x02125f10
 gCallbackQueueVBlankCount kind:bss addr:0x02125fd0
 data_02125fd4 kind:bss addr:0x02125fd4
-data_02125fdc kind:bss addr:0x02125fdc
+gSystemBackupInitializationResultStorage kind:bss addr:0x02125fdc
 gPad kind:bss addr:0x02125fe4
 gFrameCounter kind:bss addr:0x02126000
 gRngState kind:bss addr:0x02126004
@@ -7769,7 +7769,7 @@ data_02128f48 kind:bss addr:0x02128f48
 gGraphicsProjectionMatrixInitialized kind:bss addr:0x02128f4c
 data_02128f50 kind:bss addr:0x02128f50
 data_02128f94 kind:bss addr:0x02128f94
-data_02128fa4 kind:bss addr:0x02128fa4
+gColorZeroAddressAllocationFallbackRequestStorage kind:bss addr:0x02128fa4
 data_02128fac kind:bss addr:0x02128fac
 gSndSequencePlayerCursor kind:bss addr:0x02128fb4
 gSndSequencePlayerOwners kind:bss addr:0x02128fb8
@@ -7831,7 +7831,7 @@ data_0212ee18 kind:bss addr:0x0212ee18
 gEventScriptResumeEventFileIndex kind:bss addr:0x0212ee1c
 data_0212ee1e kind:bss addr:0x0212ee1e
 data_0212ee2c kind:bss addr:0x0212ee2c
-data_0212ee94 kind:bss addr:0x0212ee94
+gGraphicsLastRequestedFadeModeStorage kind:bss addr:0x0212ee94
 data_0212ee9c kind:bss addr:0x0212ee9c
 gMapControl kind:bss addr:0x0212eea8
 gMapPaletteArchiveIndex kind:bss addr:0x0212eeb4
@@ -7965,7 +7965,7 @@ gBattleScriptSortCenterY kind:bss addr:0x0213163c
 gBattleScriptSortCenterX kind:bss addr:0x0213163e
 data_02131640 kind:bss addr:0x02131640
 gUiWindows kind:bss addr:0x02131644
-data_02131688 kind:bss addr:0x02131688
+gUiWindowDefaultSequenceArguments kind:bss addr:0x02131688
 data_02131690 kind:bss addr:0x02131690
 gHelpWindowTaskHandle kind:bss addr:0x021316a4
 data_021316a8 kind:bss addr:0x021316a8
@@ -8069,7 +8069,7 @@ data_021323d8 kind:bss addr:0x021323d8
 data_02132400 kind:bss addr:0x02132400
 data_02132410 kind:bss addr:0x02132410
 gItemMenuEquipmentItemState kind:bss addr:0x02132440
-data_021325dc kind:bss addr:0x021325dc
+gItemSelectSelectionConfirmationSuppressedStorage kind:bss addr:0x021325dc
 data_021325e4 kind:bss addr:0x021325e4
 data_021325f0 kind:bss addr:0x021325f0
 gItemInfoState kind:bss addr:0x02132634
