@@ -1,0 +1,2 @@
+func	func_02111458	ItemInfo_RequestUnitViewTransition	keep	The qualified OV011 caller supplies its selected unit and the original requests mode zero before unconditionally storing that unit while the dispatcher backs up the menu and starts unit view.
+func	func_0211147c	ItemInfo_RequestMenuRestoreAfterUnitView	keep	The original tail-forwards mode one with a null task and the qualified OV011 exit path waits for the dispatcher to stop unit view restore menu storage and finish the transition.

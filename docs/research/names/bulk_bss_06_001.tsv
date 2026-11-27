@@ -1,0 +1,1 @@
+data	data_02121660	gCrtAutoloadSectionTable	keep	BuildInfo bounds this exact 24-byte owner from 0x02121660 to exclusive end 0x02121678 and Crt_LoadAutoloadSections consumes two destination, copy-length and zero-fill-length triples without including the following owner.
