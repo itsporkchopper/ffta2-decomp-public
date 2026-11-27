@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { u32 f0; u16 arr[8]; s32 b0 : 1; s32 fl : 1; u32 f18; } L;
-extern s32 func_020f5b00(void *, L *);
+extern s32 MenuWidget_BuildEntryGroupSummary(void *, L *);
 extern u32 func_020f63cc(void);
 extern s32 UnitList_CollectUnits(u32, u32, void *, u32);
 #pragma opt_strength_reduction off
@@ -12,7 +12,7 @@ u32 func_020fbfc0(void *a)
     u8 buf[0x18];
     s32 n;
     s32 i;
-    n = func_020f5b00(a, &l);
+    n = MenuWidget_BuildEntryGroupSummary(a, &l);
     if (l.fl == 0) return 0xffff;
     {
         u32 k = func_020f63cc();

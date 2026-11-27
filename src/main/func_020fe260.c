@@ -31,7 +31,7 @@ extern void UiObj_ShowTree(void *o);
 extern void *ResourceLoad_GetSoundPlayerByKey(u32 a, u32 b);
 extern void SndPlayer_Start(void *a, u32 b);
 extern O *func_020fd914(u32 a);
-extern void func_020fdfdc(O *o);
+extern void UiWindow_CreateEntryUnitGrowthResults(O *o);
 extern void func_020f5618(u32 a);
 extern O *UiObj_DestroyIfClosed(O *o);
 extern void UiObj_HideTree(void *o);
@@ -102,7 +102,7 @@ s32 func_020fe260(O *o, M *m)
     case 3:
         SndPlayer_Start(ResourceLoad_GetSoundPlayerByKey(o->fb0, o->b87), 0);
         o->f90 = func_020fd914(o->fac);
-        func_020fdfdc(o);
+        UiWindow_CreateEntryUnitGrowthResults(o);
         o->b7c = 3;
         break;
     case 5:

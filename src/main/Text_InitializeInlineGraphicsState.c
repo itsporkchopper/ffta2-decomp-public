@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern const u8 data_0211c370[];
+extern const u8 gTextInlineGraphicsLoadTextureName[];
 extern s32 data_021299c4[];
 extern s32 data_021299bc[];
 extern s32 data_021299b4[];
@@ -11,7 +11,7 @@ extern void UiTexture_GetOrLoad(s32 a, const void *b, s32 c, s32 d);
 void Text_InitializeInlineGraphicsState(void)
 {
     s32 i;
-    UiTexture_GetOrLoad(0, data_0211c370, 2, 0);
+    UiTexture_GetOrLoad(0, gTextInlineGraphicsLoadTextureName, 2, 0);
     i = 0;
     goto cond;
 body:

@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 pad[0xc0]; void *f0c0; } H;
 typedef struct { u8 pad[0xc]; void (*f0c)(s32 a); } V;
-extern const char data_0211c510[];
+extern const char gScriptBuiltinMoveUnitAlongTileSearchPathArgumentFormat[];
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern u8 *Battle_GetContext(void);
 extern H *UnitActor_FindByUnit(u8 *a, s32 b);
@@ -19,7 +19,7 @@ s32 ScriptBuiltin_MoveUnitAlongTileSearchPath(void *self)
     H *h;
     s32 t;
     u8 *g;
-    ScriptVm_ReadArguments(self, data_0211c510, &a, &b, &c, &d);
+    ScriptVm_ReadArguments(self, gScriptBuiltinMoveUnitAlongTileSearchPathArgumentFormat, &a, &b, &c, &d);
     h = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a);
     if (h != 0) {
         if (h->f0c0 == 0) {

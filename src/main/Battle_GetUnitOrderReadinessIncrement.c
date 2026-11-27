@@ -6,7 +6,7 @@ typedef struct O {
     u8 b6, b7, b8, b9, ba;
 } O;
 
-extern s32 func_02060b98(u32 id);
+extern s32 Unit_GetBaseReadinessIncrement(u32 id);
 extern s32 Unit_TestFlag(u32 id, s32 b);
 extern s32 Unit_GetProperty(u32 id, s32 b);
 extern s32 SaveData_GetByteVariable(s32 a);
@@ -22,7 +22,7 @@ s32 Battle_GetUnitOrderReadinessIncrement(O *o)
     u32 id;
     s32 y, x, w;
 
-    r4 = func_02060b98(o->id);
+    r4 = Unit_GetBaseReadinessIncrement(o->id);
     r5 = 0;
     if (o->b6 != 0) r5++;
     if (o->b7 != 0) r5--;

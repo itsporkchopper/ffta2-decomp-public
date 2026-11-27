@@ -34,7 +34,7 @@ extern void UnitActorManager_UpdateActorVisualStates(void *p);
 extern void BattleVisual_UpdateActiveDisplaysAndIndicatorQueues(u32 v);
 extern void SpriteAnim_UpdateAll(void *p);
 extern void UnitActorManager_StepFrameSequences(void *p);
-extern const u8 data_0211c434[], data_0211c438[], data_0211c43c[];
+extern const u8 gBattleRuntimeCurrentUnitQueryArgumentFormat[], gBattleRuntimeFallbackUnitQueryArgumentFormat[], gBattleRuntimeUnitSelectionChangeArgumentFormat[];
 
 #define F(off) (*(s16 *)((u8 *)Battle_GetContext() + (off)))
 #define U32(off) (*(u32 *)((u8 *)Battle_GetContext() + (off)))
@@ -74,9 +74,9 @@ void Battle_UpdateRuntimeTask(void)
     SpriteResource_UpdateLoads(Battle_GetContext());
     UnitActorManager_ProcessCommandQueues(PTR(0x9db8));
     if (Battle_GetContext()->f930 & 1) {
-        ScriptVm_PushArguments(Battle_GetContext()->f910, data_0211c434);
+        ScriptVm_PushArguments(Battle_GetContext()->f910, gBattleRuntimeCurrentUnitQueryArgumentFormat);
         r4 = ScriptVm_CallFunction(Battle_GetContext()->f910, 4, 1);
-        ScriptVm_PushArguments(Battle_GetContext()->f910, data_0211c438);
+        ScriptVm_PushArguments(Battle_GetContext()->f910, gBattleRuntimeFallbackUnitQueryArgumentFormat);
         r6 = ScriptVm_CallFunction(Battle_GetContext()->f910, 6, 1);
         r7 = (Battle_GetContext()->f930 & 0x10) ? 1 : 0;
         {
@@ -88,7 +88,7 @@ void Battle_UpdateRuntimeTask(void)
             g->f930 &= ~0x10;
         }
         if (r5 != r4) {
-            ScriptVm_PushArguments(Battle_GetContext()->f910, data_0211c43c, r5);
+            ScriptVm_PushArguments(Battle_GetContext()->f910, gBattleRuntimeUnitSelectionChangeArgumentFormat, r5);
             ScriptVm_CallFunction(Battle_GetContext()->f910, 5, 1);
         }
     }

@@ -56,7 +56,7 @@ extern void func_020bd24c(s32);
 extern void func_020f5e20(s32);
 extern void Sound_PlayMenuExtEffect(s32);
 extern s32 func_020afa64(void);
-extern void func_020af900(u16);
+extern void MenuGraphics_StartLowerSubDisplayTextTransition(u16);
 extern void func_020daf88(void);
 extern void func_020db8b8(O *, s32, s32);
 extern s32 Stub_ReturnZero(O *, s32);
@@ -229,7 +229,7 @@ s32 func_020dbac8(O *o, Msg *m)
                 func_020f5e20(o->b7e);
                 Sound_PlayMenuExtEffect(0x13);
                 if (func_020afa64() == 0) {
-                    func_020af900(o->b7e + 0x3a98);
+                    MenuGraphics_StartLowerSubDisplayTextTransition(o->b7e + 0x3a98);
                 }
                 func_020daf88();
             } else {

@@ -40,18 +40,18 @@ extern void Battle_RequestFirstCachedOrderUnitPreviewAndWait(u32 a);
 extern void Battle_EnableCursorHeightWindow(void);
 extern void Battle_DisableCursorHeightWindow(void);
 extern s32 func_020c37a8(u32 a);
-extern void func_02067668(u32 p);
+extern void Battle_LoadCommandMessageGroupAndWait(u32 p);
 extern void UiWindow_SetAbilityTextRequest(s32 unused, s32 n, s32 flag);
 extern void Mem_Free(void *a);
-extern void func_020925ec(void);
+extern void Battle_CancelTileSearchRequest(void);
 extern u8 *func_020bca7c();
 extern u32 func_02066ab0(void);
 extern void Battle_ClearUnitAdjacencyTileFlags(void);
 extern void UnitActor_RequestStatusIconFadeOut(void);
-extern s32 func_020e70c0(void);
+extern s32 UnitActor_IsStatusIconFadeComplete(void);
 extern void ScriptVm_PushArguments(void *, const char *, ...);
 extern s32 ScriptVm_CallFunction(void *, u32, u32);
-extern u32 func_0207b874(void);
+extern u32 Battle_CreateActionList(void);
 extern void MenuGraphics_ResetUnitAnimationAndRefreshStripTransfers(void);
 extern void ScriptVm_ClearGlobals(s32, s32);
 extern void func_0208328c(s32);
@@ -68,15 +68,15 @@ extern s32 Battle_GetCameraMoveState(void);
 extern s32 MenuGraphics_GetSelectedUnit(void);
 extern s32 MenuGraphics_PollUnitResourceSlotCleanup(u32 a);
 extern void BattleVisual_PresentActionListAndUnitMessages(void *, u32, s32, s32);
-extern void func_020676d4(void);
+extern void Battle_RunPostActionScriptAndEffects(void);
 extern void UnitActorManager_QueueStateAnimationTransitions(void *, s32, s32);
 extern s32 func_020620c4(u32);
 extern void UnitActor_RequestStatusIconSelectionRebuild(void);
 extern void UnitActor_RequestStatusIconFadeIn(void);
 extern s32 UnitActor_AreAllQueuesEmpty(u8 *);
-extern void func_0207270c(u32);
-extern const char data_0211c4cc[];
-extern const char data_0211c4d4[];
+extern void Battle_ReleaseActionList(u32);
+extern const char gScriptBuiltinRunUnitCommandLoopArgumentFormat[];
+extern const char gBattleUnitCommandLoopEmptyArgumentFormat[];
 
 typedef struct { u32 f0, f4; u8 b8; u8 p9[3]; u32 fc; } W;
 typedef struct { u32 f0, f4, f8; u16 h0c, h0e; u32 lo : 6; u32 b6 : 1; } T;
@@ -131,7 +131,7 @@ s32 ScriptBuiltin_RunUnitCommandLoop(u8 *self)
     s32 r10;
     s32 r11;
     MI_CpuFill8(en, 0, 0xa8);
-    ScriptVm_ReadArguments(self, data_0211c4cc, &A, &B, &C);
+    ScriptVm_ReadArguments(self, gScriptBuiltinRunUnitCommandLoopArgumentFormat, &A, &B, &C);
     A0 = A;
     MI_CpuFill8(&t74, 0, 0x14);
     t74.b6 = 1;
@@ -297,7 +297,7 @@ e78:
         goto l82c8;
     }
     Battle_EnableCursorHeightWindow();
-    if (func_020c37a8(A) != 0) func_02067668(F(u32, 0xc90c));
+    if (func_020c37a8(A) != 0) Battle_LoadCommandMessageGroupAndWait(F(u32, 0xc90c));
     for (;;) {
         fl20 = 0;
         r6 = (u32)&en[r7];
@@ -397,7 +397,7 @@ wend:
             UnitActor_CopyDirectionAndPlacementToBattleSlot(A);
             UnitActor_CopyDirectionAndPlacementToBattleSlot(A0);
             if (h != 0 && *(u32 *)((u8 *)h + 0xc0) != 0) {
-                func_020925ec();
+                Battle_CancelTileSearchRequest();
                 Mem_Free((void *)*(u32 *)((u8 *)h + 0xc0));
                 *(u32 *)((u8 *)h + 0xc0) = 0;
             }
@@ -424,11 +424,11 @@ wend:
         WAIT(1);
         Battle_RequestFirstCachedOrderUnitPreviewAndWait(F(u32, 0xc90c));
         r4 = 1;
-        WAITWHILE(func_020e70c0() == 0)
-        ScriptVm_PushArguments((void *)F(u32, 0xc910), data_0211c4d4);
+        WAITWHILE(UnitActor_IsStatusIconFadeComplete() == 0)
+        ScriptVm_PushArguments((void *)F(u32, 0xc910), gBattleUnitCommandLoopEmptyArgumentFormat);
         ScriptVm_CallFunction((void *)F(u32, 0xc910), 2, 1);
         r4 = (u32)Battle_GetContext();
-        *(u32 *)((u8 *)r4 + 0xc91c) = func_0207b874();
+        *(u32 *)((u8 *)r4 + 0xc91c) = Battle_CreateActionList();
         MenuGraphics_ResetUnitAnimationAndRefreshStripTransfers();
         ScriptVm_ClearGlobals(F(s32, 0xc4a4), 0x10);
         func_0208328c(1);
@@ -502,7 +502,7 @@ fe:
     if (st == 0) goto top;
     r4 = (u32)Battle_GetContext();
     BattleVisual_PresentActionListAndUnitMessages((void *)r4, F(u32, 0xc91c), 0, 1);
-    func_020676d4();
+    Battle_RunPostActionScriptAndEffects();
     UnitActorManager_QueueStateAnimationTransitions(Battle_GetContext() + 0x1b8 + 0x9c00, 0, 0);
     if (func_020620c4(A0) == 0) {
         F(u32, 0xc918) = 0;
@@ -525,7 +525,7 @@ fe:
         WAIT(r4);
     }
 fin:
-    if (F(u32, 0xc91c) != 0) func_0207270c(F(u32, 0xc91c));
+    if (F(u32, 0xc91c) != 0) Battle_ReleaseActionList(F(u32, 0xc91c));
     F(u32, 0xc91c) = 0;
     F(u32, 0xc930) &= ~0x60000000;
     return 2;

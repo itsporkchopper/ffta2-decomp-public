@@ -21,8 +21,8 @@ extern Obj *Mem_AllocHeap5(u32);
 extern void Graphics_InitializeDisplayInstance(Obj *, Tbl *, Tbl *, u32, u32);
 extern Tk *Task_Create(u32, void *, u32, u32);
 extern void EventAudio_RunDelayedSoundEffectTask(void);
-extern void func_020ec38c(void);
-extern u32 func_02024c3c(void);
+extern void BattleVisual_DrawUnitPresentationTask(void);
+extern u32 Efx_RequestUnitPresentationResource(void);
 extern void Efx_ForwardHandleReadyWait(u32, T *);
 extern void EfxPool_CreateInstanceAndStartSequence(u32);
 extern u32 EventAudio_GetLoadedSoundEffectPlayer(void);
@@ -33,7 +33,7 @@ extern s32 MenuGraphics_IsUnitPreviewPresentationInactive(void);
 extern void Task_Kill(void *);
 extern void Heap_FreeById(u32, void *);
 extern void Mem_Free(void *);
-extern void func_02024c9c(u32);
+extern void EfxPool_StartUnitPresentationClosingSequence(u32);
 extern void Efx_WaitForHandleFinishedOrAbsent(u32, T *);
 extern void MenuGraphics_ResetUnitStripAndStopTask(void);
 extern void EventAudio_UnloadTemporarySoundEffectArchive(void);
@@ -85,11 +85,11 @@ c0:
         w.f0 = r5;
         r5->f18 = 0x1b;
         r4 = Task_Create(5, EventAudio_RunDelayedSoundEffectTask, 0x1400, 0xa9);
-        t2 = Task_Create(5, func_020ec38c, 0, 0xb5);
+        t2 = Task_Create(5, BattleVisual_DrawUnitPresentationTask, 0, 0xb5);
         r4->f8 = &w;
         t2->f8 = &w;
     }
-    r11 = func_02024c3c();
+    r11 = Efx_RequestUnitPresentationResource();
     Efx_ForwardHandleReadyWait(r11, self);
     EfxPool_CreateInstanceAndStartSequence(r11);
     SndPlayer_Start(EventAudio_GetLoadedSoundEffectPlayer(), 0);
@@ -115,7 +115,7 @@ c0:
         Mem_Free(r7);
     }
     if (r5 != 0) Mem_Free(r5);
-    func_02024c9c(r11);
+    EfxPool_StartUnitPresentationClosingSequence(r11);
     Efx_WaitForHandleFinishedOrAbsent(r11, self);
     if (r8 != 0) MenuGraphics_ResetUnitStripAndStopTask();
     EventAudio_UnloadTemporarySoundEffectArchive();

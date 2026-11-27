@@ -21,7 +21,7 @@ typedef struct { u8 pad[0xc]; s8 contextIndex; } C;
 extern C *gEfxCurrentCommandContext;
 extern void EfxTransform_ReleaseByKeyAndContext(s32, s32);
 extern void EfxElement_ReleaseHBlankEffect();
-extern void func_020d29d4(Q *);
+extern void BattleEffect_RestoreActorsAndReleasePaletteBuffers(Q *);
 extern void EfxElement_RestoreSceneColorAndTransforms(Q *);
 extern void Fog_CleanupEffectState(Q *);
 extern void EfxElement_ReleaseOamHBlankState(Q *);
@@ -38,7 +38,7 @@ void EfxElement_Release(Q *element, R *node)
         EfxElement_ReleaseHBlankEffect();
         break;
     case 0xd4:
-        func_020d29d4(element);
+        BattleEffect_RestoreActorsAndReleasePaletteBuffers(element);
         break;
     case 0xd5:
         EfxElement_RestoreSceneColorAndTransforms(element);

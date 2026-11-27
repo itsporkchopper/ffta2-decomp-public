@@ -8,7 +8,7 @@ extern u8 *func_020bd270(void);
 extern A *func_020cb2cc(u32 a);
 extern B *ItemData_GetRecord(u32 a);
 extern C *SystemData_GetShopItemEntry(u32 a);
-extern BOOL func_0210ac3c(void);
+extern BOOL ItemMenu_IsAuctionPriceAdjustmentActive(void);
 
 u32 ItemMenu_GetBuyPrice(u32 itemId)
 {
@@ -16,7 +16,7 @@ u32 ItemMenu_GetBuyPrice(u32 itemId)
     A *pricingRecord = func_020cb2cc(*(u8 *)(func_020bd270() + 0x2000 + 0x5e8));
     if (pricingRecord == 0) priceScale = 1.0f;
     else priceScale = (float)(100 - pricingRecord->b) / 100.0f;
-    priceScale *= (func_0210ac3c() != 0) ? 0.8f : 1.0f;
+    priceScale *= (ItemMenu_IsAuctionPriceAdjustmentActive() != 0) ? 0.8f : 1.0f;
     {
         s32 inRange;
         if (itemId != 0 && itemId < 0x19c) inRange = 1; else inRange = 0;

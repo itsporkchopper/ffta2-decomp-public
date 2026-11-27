@@ -59,9 +59,9 @@ extern void MenuWidget_ScrollGridSelectionIntoView(P *p, u32 a, u32 b);
 extern void MenuWidget_ApplyGridScrollOffset(P *p, s32 a, s32 b);
 extern void MenuWidget_DestroyCompletedGridEntryMessageRequest(P *p);
 extern u32 MenuWidget_DestroyGridChildWhenClosed(u32 o);
-extern void func_ov007_02141a3c(P *p, u32 a);
+extern void MenuWidget_SetEntryGridMaskedIconsVisible(P *p, u32 a);
 extern void MenuWidget_StepGridScroll(P *p);
-extern BOOL func_ov007_02141cdc(u32 o);
+extern BOOL MenuWidget_IsGridObjectReady(u32 o);
 extern void MenuWidget_SetIconGridInputSuppressed(u32 o, u32 v);
 extern void UiTextPanel_HideById(u32 a);
 extern void MenuWidget_RequestGridObjectTreeClose(u32 o);
@@ -202,7 +202,7 @@ u32 MenuWidget_HandleEntryGridMessage(P *p, M *m)
                         break;
                     }
                 }
-                func_ov007_02141a3c(p, 0);
+                MenuWidget_SetEntryGridMaskedIconsVisible(p, 0);
                 p->f72c.b2 = 1;
                 p->f72c.b1 = 0;
                 break;
@@ -211,29 +211,29 @@ u32 MenuWidget_HandleEntryGridMessage(P *p, M *m)
                 break;
             } else if (p->f72c.b3) {
                 r4 = 1;
-                func_ov007_02141a3c(p, r4);
+                MenuWidget_SetEntryGridMaskedIconsVisible(p, r4);
                 if (p->obj[0] != 0) {
-                    if (func_ov007_02141cdc(p->obj[0]) == 0) {
+                    if (MenuWidget_IsGridObjectReady(p->obj[0]) == 0) {
                         r4 = 0;
                     }
                 }
                 if (p->obj[1] != 0) {
-                    if (func_ov007_02141cdc(p->obj[1]) == 0) {
+                    if (MenuWidget_IsGridObjectReady(p->obj[1]) == 0) {
                         r4 = 0;
                     }
                 }
                 if (p->obj[2] != 0) {
-                    if (func_ov007_02141cdc(p->obj[2]) == 0) {
+                    if (MenuWidget_IsGridObjectReady(p->obj[2]) == 0) {
                         r4 = 0;
                     }
                 }
                 if (p->obj[3] != 0) {
-                    if (func_ov007_02141cdc(p->obj[3]) == 0) {
+                    if (MenuWidget_IsGridObjectReady(p->obj[3]) == 0) {
                         r4 = 0;
                     }
                 }
                 if (p->obj[4] != 0) {
-                    if (func_ov007_02141cdc(p->obj[4]) == 0) {
+                    if (MenuWidget_IsGridObjectReady(p->obj[4]) == 0) {
                         r4 = 0;
                     }
                 }
@@ -253,7 +253,7 @@ u32 MenuWidget_HandleEntryGridMessage(P *p, M *m)
             goto c1;
 b1:
             if (p->obj[i] != 0) {
-                if (func_ov007_02141cdc(p->obj[i]) == 0) {
+                if (MenuWidget_IsGridObjectReady(p->obj[i]) == 0) {
                     ok = z;
                 }
             }

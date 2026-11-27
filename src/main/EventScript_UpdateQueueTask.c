@@ -17,7 +17,7 @@ extern s32 func_0208a3c8();
 extern void EventScript_RestartQueueFromSavedSelection();
 extern s32 EventScript_GetQueueCount();
 extern s32 Scene_GetCurrentId();
-extern s32 func_020d3b40();
+extern s32 EventScript_GetSceneActionMode();
 extern void EventScript_RequestQueueStart();
 extern void func_020894f8(s32);
 extern void EventScript_ClearQueue();
@@ -69,7 +69,7 @@ void EventScript_UpdateQueueTask(S *s)
     }
     if (EventScript_GetQueueCount() != 0) {
         if (Scene_GetCurrentId() == 4) {
-            if (func_020d3b40() != 4) {
+            if (EventScript_GetSceneActionMode() != 4) {
                 r6 = 1;
             } else {
                 EventScript_RequestQueueStart();
@@ -93,7 +93,7 @@ void EventScript_UpdateQueueTask(S *s)
     }
     if (r6 != 0) {
         if (Scene_GetCurrentId() == 4) {
-            if (func_020d3b40() == 4) EventScript_ReleaseResourcesAndResetSelection(1);
+            if (EventScript_GetSceneActionMode() == 4) EventScript_ReleaseResourcesAndResetSelection(1);
         } else {
             switch (r5) {
             case 2:

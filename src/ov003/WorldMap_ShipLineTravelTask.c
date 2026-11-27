@@ -23,7 +23,7 @@ extern void WorldMap_ClampScrollOffsetToCursorX(void);
 extern void WorldMap_ClampScrollOffset(void);
 extern void WorldMap_RunScreenFade(Self *, s32);
 extern void WorldMap_PlaySound(s32 x);
-extern void func_020cac64(s32 a);
+extern void SaveData_AdvanceCalendarDays(s32 a);
 extern void WorldMap_UpdateAuctionState(Self *);
 extern void func_0201f578(s32, s32);
 extern s32 EventScript_QueueSceneEntry(s32);
@@ -113,7 +113,7 @@ body:
 cond:
     if (k < lastPointIndex * 0x1e0) goto body;
     self->fn(0x78);
-    func_020cac64(1);
+    SaveData_AdvanceCalendarDays(1);
     WorldMap_UpdateAuctionState(self);
     WorldMap_RunScreenFade(self, 1);
     func_0201f578(4, 4);

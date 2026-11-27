@@ -10,8 +10,8 @@ extern void Obj_DrawWindowFrame(void *o, s32 a);
 extern void UiScrollbar_InitDrawInfo(void *a, void *o);
 extern void UiScrollbar_Draw(void *a);
 extern s32 Obj_GetWindowPaletteIndex();
-extern const u8 data_0211c3a8[];
-extern const u8 data_0211c3b4[];
+extern const u8 gObjListWindowThreePieceOverlayDrawTextureNameStorage[];
+extern const u8 gObjListWindowTwoPieceOverlayDrawTextureNameStorage[];
 
 typedef struct {
     s32 w0;
@@ -87,7 +87,7 @@ void Obj_DrawListWindow(u8 *o)
         u32 t11;
         s32 i;
         vu32 *q;
-        tx = UiTexture_FindByName(data_0211c3a8);
+        tx = UiTexture_FindByName(gObjListWindowThreePieceOverlayDrawTextureNameStorage);
         t6 = tx[6]; t10 = tx[0x10]; t38 = *(u32 *)(tx + 0x38); t11 = tx[0x11];
         ang = UiTexture_GetPaletteAddress(tx, 0);
         R(0x40004a8) = TEXP(t6, t38, t10, t11);
@@ -117,7 +117,7 @@ c1:
         u32 t12;
         s32 i;
         vu32 *q;
-        tx = UiTexture_FindByName(data_0211c3b4);
+        tx = UiTexture_FindByName(gObjListWindowTwoPieceOverlayDrawTextureNameStorage);
         t6 = tx[6]; t10 = tx[0x10]; t38 = *(u32 *)(tx + 0x38); t11 = tx[0x11]; t12 = *(u16 *)(tx + 0x12);
         ang = UiTexture_GetPaletteAddress(tx, 0);
         ang += t12;

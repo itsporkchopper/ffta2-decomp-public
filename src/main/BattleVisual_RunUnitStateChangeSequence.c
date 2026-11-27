@@ -37,7 +37,7 @@ extern s32 func_020adbe4(void);
 extern void MenuGraphics_StartUnitStripUnitListTransition(s32 *, s32, s32);
 extern void *UnitActor_FindByUnit(void *, s32);
 extern void UnitActor_Release(void *, void *);
-extern void func_0205d69c(s32);
+extern void Unit_FinalizeBattleRemoval(s32);
 extern void BattleVisual_EndPresentationContext(void *, Vt *, s32, s32, s32);
 extern void MenuGraphics_ReloadCachedUnitResources(void);
 extern void UnitActor_QueueStateAnimationByUnit(void *, s32, s32);
@@ -114,7 +114,7 @@ s32 BattleVisual_RunUnitStateChangeSequence(u8 *a0, Vt *vt, s32 p2, s32 p3, s32 
                     void *h = UnitActor_FindByUnit((u8 *)Battle_GetContext() + 0x1b8 + 0x9c00, p2);
                     UnitActor_Release((u8 *)g + 0x1b8 + 0x9c00, h);
                 }
-                func_0205d69c(p2);
+                Unit_FinalizeBattleRemoval(p2);
                 r4 = 0;
             }
         }

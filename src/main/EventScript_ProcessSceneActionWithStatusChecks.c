@@ -4,7 +4,7 @@ extern s32 EventScript_ProcessSceneAction(s32);
 extern s32 EventScript_ApplySceneUnitCountAndFlagChecks(s32);
 extern Q *SaveData_GetSceneLoadParameters(void);
 extern s32 func_0209177c(void);
-extern void func_02091f30(void);
+extern void EventScript_ClearQueueAndProcessSceneAction(void);
 s32 EventScript_ProcessSceneActionWithStatusChecks(s32 a)
 {
     s32 r;
@@ -19,7 +19,7 @@ s32 EventScript_ProcessSceneActionWithStatusChecks(s32 a)
     if (r != 0x10) goto fail;
     q = SaveData_GetSceneLoadParameters();
     if (func_0209177c() == 2 && q->f11 != 0) {
-        func_02091f30();
+        EventScript_ClearQueueAndProcessSceneAction();
         return 1;
     }
     return EventScript_ProcessSceneAction(5);

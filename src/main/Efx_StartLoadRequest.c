@@ -5,8 +5,8 @@ typedef struct { char c[15]; } S15;
 typedef struct { char a, b; } P2;
 typedef struct { P2 p[10]; } S20;
 extern E data_021298dc[];
-extern const char data_0211c23c[], data_0211c24c[], data_0211c258[], data_0211c26c[];
-extern const char data_0211c278[], data_0211c288[], data_0211c294[], data_0211c2ac[];
+extern const char gEfxEventLoadPathPrefixStorage[], gEfxEventLoadFileNameFormatStorage[], gEfxMapCommonLoadPathPrefixStorage[], gEfxMapCommonLoadFileNameFormatStorage[];
+extern const char gEfxMagicLoadPathPrefixStorage[], gEfxMagicLoadFileNameFormatStorage[], gEfxTitleLoopLoadPathFormatStorage[], gEfxTitleLoopLoadFileNameFormatStorage[];
 extern void sprintf(char *d, const char *f, u32 a);
 extern void strcat(char *d, const char *s);
 extern u32 Language_GetResourceCode(void);
@@ -23,24 +23,24 @@ BOOL Efx_StartLoadRequest(u32 resourceKind, u32 resourceId, u32 sizeBytes, u32 r
     request->buffer = Mem_AllocSigned(5, sizeBytes);
     switch (resourceKind) {
     case 1:
-        *(S15 *)path = *(S15 *)data_0211c23c;
-        sprintf(pathSuffix, data_0211c24c, resourceId);
+        *(S15 *)path = *(S15 *)gEfxEventLoadPathPrefixStorage;
+        sprintf(pathSuffix, gEfxEventLoadFileNameFormatStorage, resourceId);
         strcat(path, pathSuffix);
         break;
     case 2:
-        { S20 *q = (S20 *)path; *q = *(S20 *)data_0211c258; }
-        sprintf(pathSuffix, data_0211c26c, resourceId);
+        { S20 *q = (S20 *)path; *q = *(S20 *)gEfxMapCommonLoadPathPrefixStorage; }
+        sprintf(pathSuffix, gEfxMapCommonLoadFileNameFormatStorage, resourceId);
         strcat(path, pathSuffix);
         break;
     case 3:
     case 5:
-        *(S15 *)path = *(S15 *)data_0211c278;
-        sprintf(pathSuffix, data_0211c288, resourceId);
+        *(S15 *)path = *(S15 *)gEfxMagicLoadPathPrefixStorage;
+        sprintf(pathSuffix, gEfxMagicLoadFileNameFormatStorage, resourceId);
         strcat(path, pathSuffix);
         break;
     case 8:
-        OS_SPrintf(path, data_0211c294, Language_GetResourceCode());
-        sprintf(pathSuffix, data_0211c2ac, resourceId);
+        OS_SPrintf(path, gEfxTitleLoopLoadPathFormatStorage, Language_GetResourceCode());
+        sprintf(pathSuffix, gEfxTitleLoopLoadFileNameFormatStorage, resourceId);
         strcat(path, pathSuffix);
         break;
     case 0: case 4: case 6: case 7:

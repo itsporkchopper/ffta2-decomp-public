@@ -42,7 +42,7 @@ extern void MTX_Concat44(void *, void *, void *);
 extern void Color_ModulateRgbaArray(void *, void *, void *, s32);
 extern void Color_InterpolateRgbaArray(void *, void *, void *, s32, s32);
 extern void Array_InterpolateWordPairs(void *, void *, void *, s32, s32);
-extern void func_02036690(void *, void *, void *, s32, s32);
+extern void Efx_PrepareInterpolatedMeshDirections(void *, void *, void *, s32, s32);
 extern void MI_CpuCopy8(void *, void *, u32);
 
 s32 Efx_PrepareInterpolatedMeshAttributes(O *o, I *in) {
@@ -102,7 +102,7 @@ s32 Efx_PrepareInterpolatedMeshAttributes(O *o, I *in) {
     if (in->b6) {
         MI_CpuCopy8((void *)o->f24, a, o->h16 << 4);
     } else {
-        func_02036690((void *)o->f24, (void *)p->f24, a, o->h16, iw);
+        Efx_PrepareInterpolatedMeshDirections((void *)o->f24, (void *)p->f24, a, o->h16, iw);
     }
     return 1;
 }

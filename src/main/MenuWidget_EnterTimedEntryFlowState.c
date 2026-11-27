@@ -38,7 +38,7 @@ extern char abs_0000b05f[];
 extern char abs_0000aff1[];
 extern void MI_CpuFill8(void *, u32, u32);
 extern void *MenuWidget_CreateTimedMessageHost(s32, void *);
-extern void func_020f7164(O *);
+extern void MenuWidget_InitializeHostChoiceSelection(O *);
 extern void MenuWidget_SetNestedListHitTestEnabled(void *, s32);
 extern void *MenuWidget_CreateMessageRequestHost(u32);
 extern void *MenuWidget_CreatePackedChoiceHost(u32, void *, void *);
@@ -47,7 +47,7 @@ extern void MenuWidget_RequestMessageHostClose(void *);
 extern void MenuWidget_Dismiss(void *);
 extern void *MenuWidget_CreateListSelectionHost(u32, void *, u32);
 extern void MenuWidget_CloseTree(void *);
-extern s32 func_020f71e4(O *);
+extern s32 MenuWidget_CanStepHostListSelection(O *);
 extern void *MenuWidget_CreateCompositeMenu(u32, u32, void *, u32);
 extern s32 MenuWidget_BuildEntryGroupDisplayData(u32, void *, s32);
 extern void Text_SetEntryDetailSubstitutions(void *);
@@ -72,7 +72,7 @@ s32 MenuWidget_EnterTimedEntryFlowState(O *o, u32 st)
         MI_CpuFill8(&sa, 0, 8);
         sa.fl1 = 1;
         o->fc8 = MenuWidget_CreateTimedMessageHost(0, &sa);
-        func_020f7164(o);
+        MenuWidget_InitializeHostChoiceSelection(o);
         break;
     case 19: {
         u32 x;
@@ -93,7 +93,7 @@ s32 MenuWidget_EnterTimedEntryFlowState(O *o, u32 st)
         break;
     case 4: {
         s32 r;
-        func_020f7164(o);
+        MenuWidget_InitializeHostChoiceSelection(o);
         r = MenuWidget_GetPackedChoiceCodeByType(o->b88, data_02131b7c[0].p->b0);
         MI_CpuFill8(&sb, 0, 8);
         sb.fl0 = 1;
@@ -119,7 +119,7 @@ s32 MenuWidget_EnterTimedEntryFlowState(O *o, u32 st)
     case 11:
         if (o->fd4 != 0) MenuWidget_Dismiss(o->fd4);
         MI_CpuFill8(&sc, 0, 4);
-        o->f84_3 = func_020f71e4(o);
+        o->f84_3 = MenuWidget_CanStepHostListSelection(o);
         p = data_02131b7c[0].p;
         sc.fl0 = o->f84_3;
         o->fd4 = MenuWidget_CreateCompositeMenu(p->b2, p->h4, &sc, p->f45c);

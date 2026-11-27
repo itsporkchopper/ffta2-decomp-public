@@ -5,7 +5,7 @@ extern s32 func_0206708c(u32 a);
 extern u32 Unit_GetProperty(u32 a, u32 b);
 extern s32 func_02048da8(u32);
 extern s32 Battle_CheckReactionAbilityFromUnitFlags(u32 a, u32 b, u32 c, u32 d, s32 e, s32 f, u32 g, void *h);
-extern s32 func_020636dc(u32 a, u32 b, u32 c, u32 d, s32 e, s32 f, u32 g, void *h, void *i);
+extern s32 Battle_CheckReactionAbilityWithFlagSet(u32 a, u32 b, u32 c, u32 d, s32 e, s32 f, u32 g, void *h, void *i);
 extern void MI_CpuCopy8(u32 a, void *b, u32 n);
 extern u32 Unit_CalculateAbilityCost(u32 a, u32 b);
 typedef struct { u8 p[0x10]; u32 b[3]; u8 pad[0x10]; } E;
@@ -51,7 +51,7 @@ void Battle_ApplyAiReactionAbilityFlags(u32 *a, S *s, s32 c, E *d, s32 n)
         i++;
     c0:
         if (i < n) goto b0;
-        if (func_020636dc(a[0], s->f10, 0xff, 0xff, -1, -1, s->f24, &v, buf) == 0) return;
+        if (Battle_CheckReactionAbilityWithFlagSet(a[0], s->f10, 0xff, 0xff, -1, -1, s->f24, &v, buf) == 0) return;
     }
     switch (v) {
     case 0x33c: case 0x33d: case 0x33f: case 0x349:

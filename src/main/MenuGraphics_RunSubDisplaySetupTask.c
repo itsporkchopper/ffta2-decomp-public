@@ -11,9 +11,9 @@ extern s32 MenuGraphics_FinishAndUploadSharedResourcesThunk(void);
 extern void MenuGraphics_StartSubDisplayMessageTransition(s32);
 extern s32 Msg_LoadGroup(s32, s32, s32);
 extern s32 MsgGroup_GetLoadState(s32);
-extern void func_020af834(u32);
+extern void MenuGraphics_StartUpperSubDisplayTextTransition(u32);
 extern void MsgGroup_Unload(s32);
-extern void func_020af900(u32);
+extern void MenuGraphics_StartLowerSubDisplayTextTransition(u32);
 extern s32 MenuGraphics_InitializeBattleOrderUnitStrip(void);
 extern s32 MenuGraphics_InitializeCollectedUnitStrip(void);
 extern void Bg_SetSubScroll(s32, s32, s32);
@@ -51,9 +51,9 @@ c3: if (MsgGroup_GetLoadState(0xe) != 2) goto b3;
 goto c4;
 b4: s->cb(1);
 c4: if (MsgGroup_GetLoadState(0xf) != 2) goto b4;
-    { ZZ *g = &data_021301ec; if (g->h0 != 0 && g->b == 0) func_020af834(g->h0); }
+    { ZZ *g = &data_021301ec; if (g->h0 != 0 && g->b == 0) MenuGraphics_StartUpperSubDisplayTextTransition(g->h0); }
     if (r4 != 0) MsgGroup_Unload(0xe);
-    { ZZ *g = &data_021301ec; u32 hh = g->h2; if (hh != 0 && g->b == 0) func_020af900(hh); }
+    { ZZ *g = &data_021301ec; u32 hh = g->h2; if (hh != 0 && g->b == 0) MenuGraphics_StartLowerSubDisplayTextTransition(hh); }
     if (r5 != 0) MsgGroup_Unload(0xf);
     if (data_021301ec.c == 1) {
 goto c5;

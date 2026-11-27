@@ -5,7 +5,7 @@ extern s32 MsgGroup_GetLoadState(s32 a);
 extern void Msg_LoadGroup(s32 a, s32 b, s32 c);
 extern s32 MsgGroup_PollAllPendingLoads(void);
 extern s32 func_020bd260(void);
-extern void func_020af900(u16 a);
+extern void MenuGraphics_StartLowerSubDisplayTextTransition(u16 a);
 extern s32 func_020afa64(void);
 extern void MsgGroup_Unload(s32 a);
 
@@ -26,7 +26,7 @@ s32 func_0209570c(void)
         }
         break;
     case 2:
-        func_020af900(func_020bd260() + 0x298 + 0x3800);
+        MenuGraphics_StartLowerSubDisplayTextTransition(func_020bd260() + 0x298 + 0x3800);
         data_0212ef60 = 3;
         break;
     case 3:

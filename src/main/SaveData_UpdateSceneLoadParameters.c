@@ -16,7 +16,7 @@ typedef struct {
 } S;
 extern u8 *func_020bca7c(void);
 extern D *SaveData_GetSceneLoadParameters(void);
-extern void func_020f5b60(void *, void *);
+extern void SaveData_PackSceneEntryParameters(void *, void *);
 extern void MI_CpuFill8(void *, u32, u32);
 void SaveData_UpdateSceneLoadParameters(S *s) {
     u8 *base = func_020bca7c();
@@ -34,7 +34,7 @@ void SaveData_UpdateSceneLoadParameters(S *s) {
         d->f10 = s->f2d;
         d->f11 = s->f3_7;
         d->f12 = 0;
-        func_020f5b60(base + 0x13a0, s);
+        SaveData_PackSceneEntryParameters(base + 0x13a0, s);
     } else {
         MI_CpuFill8(base + 0x138c, 0, 0x14);
     }

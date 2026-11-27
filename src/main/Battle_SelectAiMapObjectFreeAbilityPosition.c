@@ -12,7 +12,7 @@ extern N **Battle_GetCurrentAiAbilityList(u8 *s);
 extern s32 func_020456c8(u32 a);
 extern s32 Rand_NextU16(void);
 extern void Array_SortRecordsWithWorkspace(void *a, void *b, s32 c, s32 d, void *e);
-extern s32 func_020c89b4(void *a, void *b);
+extern s32 Battle_CompareAiAbilityShuffleKeys(void *a, void *b);
 extern u8 *Battle_GetContext(void);
 extern u8 *UnitActor_FindByUnit(u8 *p, u32 id);
 extern u32 Unit_GetBattleSlotProperty(u32 id, u32 k);
@@ -77,7 +77,7 @@ bn:
 cn:
     if (n != 0) goto bn;
     if (cnt == 0) return 0;
-    Array_SortRecordsWithWorkspace(tmp, arr, 4, cnt, func_020c89b4);
+    Array_SortRecordsWithWorkspace(tmp, arr, 4, cnt, Battle_CompareAiAbilityShuffleKeys);
     h = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, *(u32 *)self);
     lm = Unit_GetBattleSlotProperty(*(u32 *)self, 0x34);
     total = Array_SortGridIndicesByMode(self, b, 1);

@@ -5,7 +5,7 @@ extern C *func_020cb288(u32 id);
 extern void *SystemData_GetTable(s32 n);
 extern u8 *func_020bd270(void);
 extern D *func_020cb2cc(u32 id);
-extern s32 func_0210ac3c(void);
+extern s32 ItemMenu_IsAuctionPriceAdjustmentActive(void);
 extern float _ffltu(u32 v);
 extern u32 _ffixu(float v);
 u32 func_020f4f40(u32 id, s32 flag)
@@ -31,7 +31,7 @@ u32 func_020f4f40(u32 id, s32 flag)
                 f = (float)(100 - d->b9) / 100.0f;
             }
         }
-        if (func_0210ac3c() != 0) f *= 0.5f;
+        if (ItemMenu_IsAuctionPriceAdjustmentActive() != 0) f *= 0.5f;
         if (f != 1.0f) {
             x = _ffltu(v);
             x *= f;

@@ -46,9 +46,9 @@ extern u32 UiWindow_QueryRequestLifecycleCode(u32 h);
 extern u32 MenuGraphics_GetSubDisplayMessageTransitionState();
 extern u32 MenuGraphics_StartSubDisplayMessageTransition(u32 v);
 extern u32 MenuGraphics_GetUpperSubDisplayTextTransitionState();
-extern void func_020af834(u32 v);
+extern void MenuGraphics_StartUpperSubDisplayTextTransition(u32 v);
 extern u32 func_020afa64();
-extern void func_020af900(u32 v);
+extern void MenuGraphics_StartLowerSubDisplayTextTransition(u32 v);
 extern void UiWindow_SetResourceRequestPaused(u32 h, u32 v);
 extern void UiWindow_SetResourceRequestLoopRange(u32 h, void *p);
 extern void SndPlayer_Start(void *p, u32 v);
@@ -201,10 +201,10 @@ top:
             if (MenuGraphics_GetSubDisplayMessageTransitionState() == 0) MenuGraphics_StartSubDisplayMessageTransition(0);
             break;
         case 1:
-            if (MenuGraphics_GetUpperSubDisplayTextTransitionState() == 0) func_020af834(p->h2);
+            if (MenuGraphics_GetUpperSubDisplayTextTransitionState() == 0) MenuGraphics_StartUpperSubDisplayTextTransition(p->h2);
             break;
         case 2:
-            if (func_020afa64() == 0) func_020af900(p->h2);
+            if (func_020afa64() == 0) MenuGraphics_StartLowerSubDisplayTextTransition(p->h2);
             break;
         }
         r6 = 1;

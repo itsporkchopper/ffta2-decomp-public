@@ -13,8 +13,8 @@ typedef struct { u8 pad[0x25a0]; N *head; void *p5a4; } O;
 extern void *Mem_AllocHeap5(u32 n);
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 extern void Mem_Free(void *p);
-extern void func_020925ec(void *p);
-extern void func_020407b0(void *p, u32 a);
+extern void Battle_CancelTileSearchRequest(void *p);
+extern void SpriteAnim_CompactResourceBuffers(void *p, u32 a);
 extern void UnitActor_PreparePaletteBuffer(void *o, N *n);
 extern void func_02090140(u8 *a, u8 *b);
 extern B *Battle_AllocateTileSearchRequest(u32 a, u32 b);
@@ -39,14 +39,14 @@ b1:
         n->e8 = 0;
     }
     if (n->c0 != 0) {
-        func_020925ec(n->c0);
+        Battle_CancelTileSearchRequest(n->c0);
         Mem_Free(n->c0);
         n->c0 = 0;
     }
     n = n->next;
 c1:
     if (n != 0) goto b1;
-    func_020407b0(o->p5a4, arg);
+    SpriteAnim_CompactResourceBuffers(o->p5a4, arg);
     n = o->head;
     goto c2;
 b2:

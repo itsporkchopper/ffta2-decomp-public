@@ -5,7 +5,7 @@ extern u8 *Battle_GetContext(void);
 extern void Battle_ReleaseUnitAiRuntime(void);
 extern void Mem_Free(void *p);
 extern void SpriteFrame_FreeRuntimeAndClear(void);
-extern void func_0207270c(u32 a);
+extern void Battle_ReleaseActionList(u32 a);
 extern void *ScriptVm_Destroy(void);
 extern void UnitActorManager_ReleaseActorsAndFrames(void *p);
 extern void SpriteAnim_FreeManager(void *p);
@@ -28,7 +28,7 @@ void Battle_DestroyContext(void)
             SpriteFrame_FreeRuntimeAndClear();
             F(0xc920) = 0;
         }
-        func_0207270c(F(0xc91c));
+        Battle_ReleaseActionList(F(0xc91c));
         F(0xc91c) = 0;
         if (F(0xc910) != 0) {
             Mem_Free(ScriptVm_Destroy());

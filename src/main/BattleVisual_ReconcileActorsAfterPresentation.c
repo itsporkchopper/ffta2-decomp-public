@@ -24,7 +24,7 @@ extern s32 MenuGraphics_PollUnitResourceReadsComplete(void);
 extern void UnitSelection_WaitUntilIdle(T *);
 extern void Battle_BuildUnitOrder(void *, s32, s32, s32, void *, s32, s32);
 extern void MenuGraphics_StartUnitStripUnitListTransition(void *, s32, s32);
-extern void func_0205d69c(void *);
+extern void Unit_FinalizeBattleRemoval(void *);
 extern void Unit_RemoveFromBattle(void *);
 extern void func_02062034(void);
 static inline BOOL m(void *o, s32 k) { return (Unit_GetProperty(o, 8) & k) != 0; }
@@ -112,7 +112,7 @@ jb2:
         if (c[j] == 0) {
             Unit_SetFlag(p[j], 1, 0);
         }
-        func_0205d69c(p[j]);
+        Unit_FinalizeBattleRemoval(p[j]);
     }
     if (a[j] != 0) {
         Unit_RemoveFromBattle(p[j]);

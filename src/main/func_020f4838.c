@@ -4,7 +4,7 @@ typedef struct { u8 p0[0x58]; u16 h58; } C;
 extern R *func_020f21b8(u32 id);
 extern C *func_020cb288(u32 id);
 extern s32 func_020f2214(R *r);
-extern s32 func_020f3124(u32 id);
+extern s32 MenuWidget_ClassifyEntryPrerequisites(u32 id);
 extern void func_020f2ec0(u32 id, u32 a, u32 b);
 extern s32 SaveData_GetFlag(u32 v);
 extern void func_020f2478(u32 id, void *o);
@@ -17,12 +17,12 @@ void func_020f4838(u32 id)
     func_020cb288(id);
     switch (r->lo) {
     case 0:
-        if (func_020f3124(id) != 1) return;
+        if (MenuWidget_ClassifyEntryPrerequisites(id) != 1) return;
         func_020f3f64(id);
         return;
     case 1:
         if (func_020f2214(r) != 0) return;
-        if (func_020f3124(id) == 1) return;
+        if (MenuWidget_ClassifyEntryPrerequisites(id) == 1) return;
         func_020f2ec0(id, 0, 0);
         return;
     case 5: case 6: case 10: case 11:

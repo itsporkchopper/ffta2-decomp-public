@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { u8 pad[0xc]; void (*f0c)(s32 a); } V;
-extern const char data_0211c524[];
+extern const char gScriptBuiltinSyncPlacementAndStateAnimationArgumentFormat[];
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern u8 *Battle_GetContext(void);
 extern void UnitActor_SyncBattleSlotDirectionAndPlacement(s32 a);
@@ -10,7 +10,7 @@ s32 ScriptBuiltin_SyncPlacementAndStateAnimation(void *self)
 {
     s32 a;
     s32 t;
-    ScriptVm_ReadArguments(self, data_0211c524, &a);
+    ScriptVm_ReadArguments(self, gScriptBuiltinSyncPlacementAndStateAnimationArgumentFormat, &a);
     UnitActor_SyncBattleSlotDirectionAndPlacement(a);
     t = 1;
     goto c1;

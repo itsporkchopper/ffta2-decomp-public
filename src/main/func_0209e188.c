@@ -1,5 +1,5 @@
 #include "types.h"
-extern void func_020d3b2c(u32 a);
+extern void EventScript_SetSceneActionMode(u32 a);
 s32 func_0209e188(u8 *self, u8 *p) {
     u32 v = 4;
     switch (p[2]) {
@@ -8,6 +8,6 @@ s32 func_0209e188(u8 *self, u8 *p) {
     case 8: v = 3; break;
     case 9: v = 9; break;
     }
-    func_020d3b2c((u8)v);
+    EventScript_SetSceneActionMode((u8)v);
     return 0x10;
 }

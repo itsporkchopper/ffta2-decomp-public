@@ -8,7 +8,7 @@ extern struct { u16 h0; u16 h2; u16 h4; } data_0211e47c;
 extern St *func_020f21b8(u32);
 extern s32 SystemData_GetTable(s32);
 extern void *func_020cb288(u32);
-extern void func_020f5b60(void *, void *);
+extern void SaveData_PackSceneEntryParameters(void *, void *);
 extern void func_020f3870(u32, u32, s32);
 extern void func_020f2ec0(u32, s32, void *);
 extern s32 func_020f22b0(St *);
@@ -46,7 +46,7 @@ c1:
         if (SystemData_GetTable(0xb) == 0) {
             return 0;
         }
-        func_020f5b60(loc, func_020cb288(id));
+        SaveData_PackSceneEntryParameters(loc, func_020cb288(id));
         list = loc;
     }
     if (list[0] != 0) {

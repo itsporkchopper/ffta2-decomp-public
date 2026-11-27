@@ -1,5 +1,5 @@
 #include "types.h"
-extern const char data_0211c2b8[], data_0211c2d0[], data_0211c2f4[], data_0211c318[];
+extern const char gEfxCommonResourceReadFilePathStorage[], gEfxWorldMapCommonResourceReadPathFormatStorage[], gEfxAuctionCommonResourceReadPathFormatStorage[], gEfxTitleCommonResourceReadFilePathStorage[];
 extern void OS_SPrintf(char *d, const char *f, u32 a);
 extern u32 Language_GetResourceCode(void);
 extern u32 FileEntry_Open(const char *s);
@@ -11,20 +11,20 @@ void Efx_ReadCommonResource(u32 resourceKind, u32 x, u32 sizeBytes, u32 buffer)
     u32 fileEntry;
     switch (resourceKind) {
     case 0:
-        fileEntry = FileEntry_Open(data_0211c2b8);
+        fileEntry = FileEntry_Open(gEfxCommonResourceReadFilePathStorage);
         break;
     case 4:
-        OS_SPrintf(path, data_0211c2d0, Language_GetResourceCode());
+        OS_SPrintf(path, gEfxWorldMapCommonResourceReadPathFormatStorage, Language_GetResourceCode());
         fileEntry = FileEntry_Open(path);
         break;
     case 6:
-        OS_SPrintf(path, data_0211c2f4, Language_GetResourceCode());
+        OS_SPrintf(path, gEfxAuctionCommonResourceReadPathFormatStorage, Language_GetResourceCode());
         fileEntry = FileEntry_Open(path);
         break;
     case 8:
         break;
     case 7:
-        fileEntry = FileEntry_Open(data_0211c318);
+        fileEntry = FileEntry_Open(gEfxTitleCommonResourceReadFilePathStorage);
         break;
     }
     FileEntry_ReadBlocking(fileEntry, buffer, sizeBytes);

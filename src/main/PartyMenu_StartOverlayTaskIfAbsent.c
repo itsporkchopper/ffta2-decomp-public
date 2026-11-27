@@ -6,7 +6,7 @@ extern E9C data_0212ee9c;
 extern s32 Scene_GetMenuTaskHandle(void);
 extern T *Task_Create(s32, void *, s32, s32);
 extern void Scene_SetMenuTaskHandle(T *);
-extern void func_0208abe0(s32);
+extern void PartyMenu_SetInitialSelectedUnit(s32);
 extern void PartyMenu_RunOverlayTask(void);
 
 void PartyMenu_StartOverlayTaskIfAbsent(s32 a, s32 b)
@@ -17,10 +17,10 @@ void PartyMenu_StartOverlayTaskIfAbsent(s32 a, s32 b)
     t->f8 = 0;
     Scene_SetMenuTaskHandle(t);
     if (b != 0) {
-        func_0208abe0(a);
+        PartyMenu_SetInitialSelectedUnit(a);
         data_0212ee9c.b0 = 3;
     } else {
-        func_0208abe0(0);
+        PartyMenu_SetInitialSelectedUnit(0);
         data_0212ee9c.b0 = 7;
     }
 }

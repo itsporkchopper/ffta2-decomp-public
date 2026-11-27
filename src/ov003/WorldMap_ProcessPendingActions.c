@@ -18,7 +18,7 @@ extern u32 SaveData_GetCalendarMonth(void);
 extern void WorldMap_UpdateCursorAreaInfo(void);
 extern void SaveData_SetFlag(u32 a, u32 b);
 extern s32 EventScript_ProcessSceneActionWithStatusChecks(s32 a);
-extern s32 func_020d3b40(void);
+extern s32 EventScript_GetSceneActionMode(void);
 extern void EventScript_RequestQueueStart(void);
 extern s32 EventScript_IsQueueActive(void);
 extern void WorldMap_RunScreenFade(u32 *a, u32 b);
@@ -73,7 +73,7 @@ u32 WorldMap_ProcessPendingActions(u32 *context, s32 querySelector, s32 queryRes
         gWorldMap->b8391 = 0;
         WorldMap_SetNodeInfoPanelVisible(0);
         WorldMap_SetMenuButtonVisible(0);
-        sceneSelector = func_020d3b40();
+        sceneSelector = EventScript_GetSceneActionMode();
         if (sceneSelector == 4) goto four;
         if (sceneSelector != 9) goto other;
         EventScript_RequestQueueStart();
@@ -84,7 +84,7 @@ u32 WorldMap_ProcessPendingActions(u32 *context, s32 querySelector, s32 queryRes
 four:
         EventScript_RequestQueueStart();
         do { ((void (*)(u32))context[3])(1); } while (EventScript_IsQueueActive() != 0);
-        sceneSelector = func_020d3b40();
+        sceneSelector = EventScript_GetSceneActionMode();
         if (sceneSelector == 4) {
             ret = 1;
             goto after;

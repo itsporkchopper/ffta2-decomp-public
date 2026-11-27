@@ -25,17 +25,17 @@ extern void Curve_EvaluatePointF32(void *out, void *p, s32 n, float t);
 extern void UnitActor_PreloadAnimation(void *a, u8 *b, s32 c, s32 d);
 extern void UnitActor_SetAnimationLooping(u8 *b, s32 x);
 extern u8 *Battle_GetContext(void);
-extern s32 func_0205f368(void *a, s32 x, s32 y, u8 *b);
+extern s32 UnitActor_CalculateMovementClearanceHeight(void *a, s32 x, s32 y, u8 *b);
 extern void VEC_Subtract(void *a, void *b, void *c);
 extern s32 FX_DivS32(s32 a, s32 b);
 extern void VEC_Add(void *a, void *b, void *c);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void *UnitActor_GetUnit(u8 *b);
-extern s32 func_0205f3d4(void *p, s32 x, s32 y);
+extern s32 Unit_GetMovementTileHeight(void *p, s32 x, s32 y);
 extern void func_0208328c(s32 x);
 extern s32 func_0205f404(void *p);
 extern s32 func_020248a0(void);
-extern s32 func_02024888(void);
+extern s32 Efx_RequestUnitTransitionResource(void);
 extern s32 Efx_IsHandleReadyOrAbsent(s32 x);
 extern s32 Unit_GetProperty(void *p, s32 k);
 extern void EfxPool_CreateInstanceWithInitialData(s32 a, void *b, s32 c);
@@ -267,7 +267,7 @@ top:
                 j--;
                 L.l20 = (j * 32 + 16) << 12;
                 flag = 0;
-                L.l24 = func_0205f368(a, cmd[j].b2, cmd[j].b3, b) << 12;
+                L.l24 = UnitActor_CalculateMovementClearanceHeight(a, cmd[j].b2, cmd[j].b3, b) << 12;
                 VEC_Subtract(&L.l20, &L.l2c, &L.l20);
                 L.l20 = FX_DivS32(L.l20, j);
                 v = FX_DivS32(L.l24, j);
@@ -275,7 +275,7 @@ top:
                 k = flag;
                 for (;;) {
                     VEC_Add(&L.l2c, &L.l20, &L.l2c);
-                    i = func_0205f368(a, cmd[k].b2, cmd[k].b3, b);
+                    i = UnitActor_CalculateMovementClearanceHeight(a, cmd[k].b2, cmd[k].b3, b);
                     if (v < (i << 12)) {
                         flag = 0;
                         v = i << 12;
@@ -351,7 +351,7 @@ top:
                         MI_CpuFill8(b + 0x8c, 0, 0x14);
                         Sound_PlayBattleEffect(0x32);
                         S32(0x8c) = S16(0x32) << 12;
-                        v = func_0205f3d4(UnitActor_GetUnit(b), cmd->b2, cmd->b3);
+                        v = Unit_GetMovementTileHeight(UnitActor_GetUnit(b), cmd->b2, cmd->b3);
                         S32(0x90) = (v << 12) + 0x18000;
                         if (S32(0x90) >= S32(0x8c)) S32(0x94) = 0x100;
                     }
@@ -389,7 +389,7 @@ top:
         case 7:
             i = S32(0x90);
             j = i >> 12;
-            v = func_0205f3d4(UnitActor_GetUnit(b), cmd->b2, cmd->b3);
+            v = Unit_GetMovementTileHeight(UnitActor_GetUnit(b), cmd->b2, cmd->b3);
             S16(0x32) = j;
             if (v < (i >> 12)) {
                 S32(0x90) = S32(0x90) + S32(0x98);
@@ -412,7 +412,7 @@ top:
             MI_CpuFill8(b + 0x8c, again, 8);
             func_0208328c(1);
             if (func_0205f404(UnitActor_GetUnit(b)) != 0) S32(0x8c) = func_020248a0();
-            else S32(0x8c) = func_02024888();
+            else S32(0x8c) = Efx_RequestUnitTransitionResource();
             U8(0x87) = U8(0x87) + 1;
         } else if (U8(0x87) == 1) {
             if (U8(0x90) != 0) break;
@@ -448,7 +448,7 @@ top:
             Unit_GetProperty(UnitActor_GetUnit(b), 2);
             S16(0x30) = cmd->b2 * 32 + 16;
             S16(0x34) = cmd->b3 * 32 + 16;
-            S16(0x32) = func_0205f3d4(UnitActor_GetUnit(b), cmd->b2, cmd->b3);
+            S16(0x32) = Unit_GetMovementTileHeight(UnitActor_GetUnit(b), cmd->b2, cmd->b3);
             if (U8(0x93) < 2) {
                 U8(0x93) = U8(0x93) + 1;
                 break;

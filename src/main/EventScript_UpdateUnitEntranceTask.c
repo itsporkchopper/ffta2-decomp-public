@@ -11,12 +11,12 @@ extern s32 func_020984d8(s32 a);
 extern u8 *Unit_FindOrCreateFromEventTemplate(u32 a, u32 b, u32 c, u32 d, u32 e);
 extern void Unit_AssignUnusedSelector(u32 a, u32 b);
 extern u32 Unit_GetProperty(u8 *h, u32 a);
-extern s32 func_020941b8(void);
+extern s32 Battle_AreResourceAndActorQueuesEmpty(void);
 extern u32 Map_GetTileHeight(u32 a, u32 b);
 extern void Map_ProjectTilePosition(s16 *a, s16 *b, s16 *c, u32 d, u32 e, u32 f);
 extern s32 EventScript_MoveMapView(s32 a, s32 b, u32 c, u32 d);
 extern s32 EventScript_IsMapViewMoveDone(void);
-extern u32 func_02024888();
+extern u32 Efx_RequestUnitTransitionResource();
 extern s32 Efx_GetHandleStatus(u32 a);
 extern s32 Efx_IsHandleSequenceActive(u32 a, u32 b);
 extern void EfxPool_CreateInstanceWithInitialData(u32 a, void *b, u32 c);
@@ -62,7 +62,7 @@ void EventScript_UpdateUnitEntranceTask(S *s)
         o->fd = 1;
         break;
     case 1:
-        if (func_020941b8() == 0) return;
+        if (Battle_AreResourceAndActorQueuesEmpty() == 0) return;
         if (o->f4c != 0) {
             u32 q = o->f47;
             u32 w = Map_GetTileHeight(o->f46, q);
@@ -89,7 +89,7 @@ void EventScript_UpdateUnitEntranceTask(S *s)
         if (o->f4b != 0) o->fd = 5; else o->fd = 8;
         break;
     case 5:
-        o->f40 = func_02024888();
+        o->f40 = Efx_RequestUnitTransitionResource();
         o->fd = 6;
         break;
     case 6:

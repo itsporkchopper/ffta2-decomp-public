@@ -2,7 +2,7 @@
 extern s32 Unit_GetProperty(s32 a, s32 b);
 extern s32 func_020621f8(s32 a);
 extern s32 Unit_TestFlag(s32 a, s32 b);
-extern void func_02060b98(s32 a);
+extern void Unit_GetBaseReadinessIncrement(s32 a);
 static inline BOOL z(s32 a)
 {
     return Unit_GetProperty(a, 6) == 0;
@@ -13,6 +13,6 @@ s32 func_020620c4(s32 a)
     if (func_020621f8(a) != 0) return 0;
     if (Unit_TestFlag(a, 9) != 0) return 0;
     if (Unit_TestFlag(a, 0) != 0) return 0;
-    func_02060b98(a);
+    Unit_GetBaseReadinessIncrement(a);
     return 1;
 }

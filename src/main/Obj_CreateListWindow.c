@@ -65,7 +65,7 @@ typedef struct {
     s16 a; s16 b; u32 c; u32 d; u32 e; u8 pad[0x140]; u8 f150; u8 p1; s16 f152; u8 p2[8]; u8 g : 1; u8 h : 1; u8 p3[3];
 } W;
 extern G gObjManager;
-extern const u8 data_0211c41c[], data_0211c428[];
+extern const u8 gObjListWindowThreePieceOverlayLoadTextureNameStorage[], gObjListWindowTwoPieceOverlayLoadTextureNameStorage[];
 extern void *UiTexture_FindByName(const u8 *p);
 extern void *UiTexture_GetRect(void *t, s32 i);
 extern void *Mem_AllocSigned(s32 a, s32 b);
@@ -105,8 +105,8 @@ s32 Obj_CreateListWindow(A *a, u8 *b)
     Q *p14[3];
     Q *pc[2];
     R *r;
-    o = UiTexture_FindByName(data_0211c41c);
-    i = (s32)UiTexture_FindByName(data_0211c428);
+    o = UiTexture_FindByName(gObjListWindowThreePieceOverlayLoadTextureNameStorage);
+    i = (s32)UiTexture_FindByName(gObjListWindowTwoPieceOverlayLoadTextureNameStorage);
     p14[0] = UiTexture_GetRect(o, 0);
     p14[1] = UiTexture_GetRect(o, 1);
     p14[2] = UiTexture_GetRect(o, 2);

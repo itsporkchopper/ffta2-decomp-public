@@ -67,7 +67,7 @@ typedef struct {
 } Par;
 typedef struct { u8 pad[4]; struct { u8 pad[8]; s32 cnt; } *list; } G;
 
-extern const u8 data_0211c3d8[], data_0211c3e4[];
+extern const u8 gObjStandardFramedWindowTextureNameStorage[], gObjFullWidthFramedWindowTextureNameStorage[];
 extern G gObjManager;
 extern void *Mem_AllocSigned(s32, s32);
 extern void MI_CpuFill8(void *, s32, s32);
@@ -188,7 +188,7 @@ Obj *Obj_CreateFramedWindow(Par *p, u32 a, s32 b)
     }
     if (o->f388 != 1) {
         if (o->f388 == 0) {
-            t = UiTexture_FindByName(data_0211c3d8);
+            t = UiTexture_FindByName(gObjStandardFramedWindowTextureNameStorage);
             arr[0] = UiTexture_GetRect(t, 0);
             arr[1] = UiTexture_GetRect(t, 1);
             arr[2] = UiTexture_GetRect(t, 2);
@@ -202,7 +202,7 @@ Obj *Obj_CreateFramedWindow(Par *p, u32 a, s32 b)
             o->x10 = 0;
             o->w14 = 0x100;
             *(u32 *)&p->f20 |= 4;
-            t = UiTexture_FindByName(data_0211c3e4);
+            t = UiTexture_FindByName(gObjFullWidthFramedWindowTextureNameStorage);
             arr[0] = UiTexture_GetRect(t, 0);
             arr[1] = UiTexture_GetRect(t, 1);
             arr[2] = UiTexture_GetRect(t, 2);

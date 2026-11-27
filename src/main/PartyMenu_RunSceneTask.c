@@ -7,7 +7,7 @@ extern E9C data_0212ee9c;
 extern void func_0208ac00(s32);
 extern void func_0208ac20(s32);
 extern void UnitRoster_GetArray(void);
-extern void func_0208abe0(void);
+extern void PartyMenu_SetInitialSelectedUnit(void);
 extern void Overlay_LoadById(s32, s32);
 extern void Overlay_UnloadById(s32);
 extern u16 *Scene_GetPreviousState(void);
@@ -33,7 +33,7 @@ void PartyMenu_RunSceneTask(T *t)
         }
         if (data_0212ee9c.b0 == 0 || data_0212ee9c.b0 == 5) {
             UnitRoster_GetArray();
-            func_0208abe0();
+            PartyMenu_SetInitialSelectedUnit();
         }
         if ((u8)(data_0212ee9c.b0 + 0xfc) <= 1) {
             func_0208ac00(0);

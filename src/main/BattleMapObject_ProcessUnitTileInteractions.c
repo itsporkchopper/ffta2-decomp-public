@@ -34,7 +34,7 @@ extern s32 BattleMapObject_RunUnitHideAndItemDrops(E *, s32, s32, DD *, u32 *);
 extern u32 UnitType_FindAbilityEntryIndex(u32, u32);
 extern void func_0206c800(u32, u32, u32, u32);
 extern void BattleVisual_RunActionListPresentations(u8 *, u32);
-extern void func_0207270c(u32);
+extern void Battle_ReleaseActionList(u32);
 extern void func_02063574(u32);
 extern void BattleVisual_RunMessageAndUnitSummaryList(u32, DD *);
 extern u32 List_Remove(u32, u32);
@@ -205,7 +205,7 @@ b4:
 do4:
     func_0206c800(w[i].h, 0x3b, (u16)UnitType_FindAbilityEntryIndex(0x3b, 3), 3);
     BattleVisual_RunActionListPresentations(Battle_GetContext(), G(0x91c));
-    func_0207270c(G(0x91c));
+    Battle_ReleaseActionList(G(0x91c));
     G(0x91c) = 0;
     if (w[i].b14 == 0) func_02063574(w[i].h);
 n4:

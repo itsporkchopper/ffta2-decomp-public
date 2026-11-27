@@ -29,7 +29,7 @@ extern u8 data_ov007_02142970;
 extern void MI_CpuCopy8(void *, void *, u32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern u8 MenuWidget_GetCompositePageCount(u32);
-extern void func_020f5ad4(u32, void *, u32);
+extern void MenuWidget_GetEntryResultValues(u32, void *, u32);
 extern u8 MenuWidget_BuildEntryGroupDisplayData(u32, void *, u32);
 extern void MenuWidget_ApplyCompositeEntrySaveUpdates(void *);
 extern void ResourceLoad_RequestDestroy(void *);
@@ -61,7 +61,7 @@ u32 MenuWidget_ConfigureCompositeMenu(O *o, u32 a1, u32 a2, void *src)
     case 6:
     case 8:
     case 9:
-        func_020f5ad4(o->f86, (u8 *)o + 0x92, 0);
+        MenuWidget_GetEntryResultValues(o->f86, (u8 *)o + 0x92, 0);
         o->fd0 = MenuWidget_BuildEntryGroupDisplayData(o->f86, (u8 *)o + 0xb0, 0);
         r5 = 3;
         break;

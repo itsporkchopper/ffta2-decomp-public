@@ -7,13 +7,13 @@ extern void UnitActor_GetBattleSlotPosition(u8 *, u8 *, u8 *);
 extern void UnitActor_AnnotateMovementPath(u8 *, u8 *, u8, u8, u32);
 extern void UnitActor_RunMovementWithCameraTracking(u8 *, u8 *, u8 *, u32, u32);
 extern void UnitActor_SyncTilePlacementFromWorldPosition(u8 *);
-extern const u8 data_0211c4fc[];
+extern const u8 gScriptBuiltinMoveUnitOneAxisStepArgumentFormat[];
 s32 ScriptBuiltin_MoveUnitOneAxisStep(u8 *self)
 {
     struct { u8 s4, s5; s8 s6, s7; struct { u8 b0, b1; s8 b2, b3; u8 b4, b5; u8 b6, b7; } buf; u32 s10, s14, s18; } L;
     u8 *h;
     u32 x, y, z;
-    ScriptVm_ReadArguments(self, data_0211c4fc, &L.s18, &L.s14, &L.s10);
+    ScriptVm_ReadArguments(self, gScriptBuiltinMoveUnitOneAxisStepArgumentFormat, &L.s18, &L.s14, &L.s10);
     h = UnitActor_FindByUnit(Battle_GetContext() + 0x9db8, L.s18);
     *(u32 *)(self + 0x208) = 0;
     if (h != 0) {

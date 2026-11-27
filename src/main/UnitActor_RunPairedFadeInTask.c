@@ -47,7 +47,7 @@ extern void UnitActor_SetVisible(SecondaryActorPositionAccess *, s32);
 extern s32 UnitActor_SwitchAnimation(void *, SecondaryActorPositionAccess *, s32, u8, s32, s32, s32);
 extern void UnitActor_GetTilePosition(ReferenceActorPositionAccess *, u8 *, u8 *);
 extern void *UnitActor_GetUnit(SecondaryActorPositionAccess *);
-extern s16 func_0205f3d4(void *, u8, u8);
+extern s16 Unit_GetMovementTileHeight(void *, u8, u8);
 extern void UnitActor_SetAlpha(SecondaryActorPositionAccess *, u8);
 extern void *List_Remove(void *, void *);
 extern void Mem_Free(void *);
@@ -82,7 +82,7 @@ cond:
     context->secondaryActor->worldZ = context->referenceActor->worldZ + directionDelta[0] * 8;
     referencePosition = *(ActorPositionTriple *)&context->referenceActor->worldX;
     UnitActor_GetTilePosition(context->referenceActor, &referenceTile[1], &referenceTile[0]);
-    context->secondaryActor->worldHeight = func_0205f3d4(UnitActor_GetUnit(context->secondaryActor), referenceTile[1], referenceTile[0]);
+    context->secondaryActor->worldHeight = Unit_GetMovementTileHeight(UnitActor_GetUnit(context->secondaryActor), referenceTile[1], referenceTile[0]);
     secondaryPosition = *(ActorPositionTriple *)&context->secondaryActor->worldX;
     UnitActor_SetVisible(context->secondaryActor, 1);
     UnitActor_SetAlpha(context->secondaryActor, 0);

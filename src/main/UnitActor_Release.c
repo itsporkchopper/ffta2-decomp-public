@@ -9,7 +9,7 @@ extern void Mem_Free(void *p);
 extern void UnitActor_RemoveStatusIconEntryByUnit(void *p);
 extern void UnitActor_ReleasePaletteBuffer(void *o);
 extern void Task_Kill(u32 p);
-extern void func_020925ec(u32 p);
+extern void Battle_CancelTileSearchRequest(u32 p);
 extern void MI_CpuFill8(void *a, s32 b, s32 c);
 
 #pragma opt_common_subs off
@@ -79,7 +79,7 @@ c4:
     if (n != 0) goto b4;
     if (*(u32 *)(o + 0x88) != 0) Mem_Free(*(void **)(o + 0x88));
     if (*(u32 *)(o + 0xc0) != 0) {
-        func_020925ec(*(u32 *)(o + 0xc0));
+        Battle_CancelTileSearchRequest(*(u32 *)(o + 0xc0));
         Mem_Free(*(void **)(o + 0xc0));
     }
     if (*(u32 *)(o + 0xe4) != 0) Mem_Free(*(void **)(o + 0xe4));

@@ -1,9 +1,9 @@
 #include "types.h"
 extern void BattleMenu_SetChoiceResult(s32);
-extern void func_020d3b2c(s32);
+extern void EventScript_SetSceneActionMode(s32);
 extern void EventScript_RunIndexedProgramUntilYield(s32);
 extern s32 EventScript_GetQueueCount(void);
-extern u32 func_02091b30(void);
+extern u32 EventScript_GetPendingSceneResourceEntryId(void);
 extern void EventScript_SetPendingSceneResourceEntryId(u32);
 extern void SaveData_GetByteVariable(s32);
 extern u32 func_020f5a10(void);
@@ -13,7 +13,7 @@ extern s32 func_020cb288(u32);
 extern void EventScript_ResetAndSelectSceneResources(u32, s32, s32);
 extern void func_02093e0c(s32);
 extern s32 EventScript_LoadResourcesFromSavedSelection(s32);
-extern s32 func_020d3b40(void);
+extern s32 EventScript_GetSceneActionMode(void);
 s32 EventScript_ProcessSceneAction(s32 a)
 {
     s32 r4;
@@ -22,14 +22,14 @@ s32 EventScript_ProcessSceneAction(s32 a)
     if (a <= 0) return 0;
     if (a <= 6) {
         if (a == 1) BattleMenu_SetChoiceResult(0);
-        func_020d3b2c(2);
+        EventScript_SetSceneActionMode(2);
         EventScript_RunIndexedProgramUntilYield(a - 1);
         if (EventScript_GetQueueCount() != 0) r4 = 1; else r4 = 0;
         goto end;
     }
-    func_020d3b2c(4);
+    EventScript_SetSceneActionMode(4);
     if (a == 12) {
-        r5 = func_02091b30();
+        r5 = EventScript_GetPendingSceneResourceEntryId();
         if (r5 != 0xffff) {
             a = 1;
             EventScript_SetPendingSceneResourceEntryId(0xffff);
@@ -52,7 +52,7 @@ L1:
         if (EventScript_LoadResourcesFromSavedSelection(1) == 0) return 0;
         EventScript_RunIndexedProgramUntilYield(a);
         if (EventScript_GetQueueCount() != 0) r4 = 1; else r4 = 0;
-        if (func_020d3b40() == 2) func_02093e0c(0x61);
+        if (EventScript_GetSceneActionMode() == 2) func_02093e0c(0x61);
     }
 end:
     return r4;

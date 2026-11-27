@@ -9,7 +9,7 @@ extern u8 Unit_GetDirection(u32 a);
 extern void UnitActor_GetAnimationId(u8 *a);
 extern u8 MapCursor_GetMode(void);
 extern void BattleVisual_LoadDirectionCursorFrame(void *a, u32 b);
-extern u32 func_0206558c(u32 a);
+extern u32 Unit_UsesFixedSpriteFacing(u32 a);
 extern void MapCursor_SetModeForAbility(u32 a, u32 b, u32 c);
 extern u32 Unit_GetNthWeapon(u32 a, u32 b);
 extern u32 Battle_RefreshAbilityTargetHighlights(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, s32 g, s32 h, u32 i);
@@ -31,7 +31,7 @@ extern void SpriteFrame_FreeRuntimeAndClear(void *a);
 
 typedef struct { s8 x; s8 y; } Pr;
 typedef struct { Pr e[4]; } T4;
-extern const T4 data_0211a170;
+extern const T4 gBattleAbilityDirectionTileOffsets;
 
 typedef struct { u32 w0; s16 h4; s16 h6; s16 h8; u8 dir; u8 pad; u32 w; } X;
 typedef struct { u8 pad[0x30]; s16 s30; s16 pad32; s16 s34; u8 pad36[6]; u16 h3c; u16 h3e; u16 h40; } P;
@@ -60,7 +60,7 @@ u32 Battle_RunAbilityDirectionSelection(u32 a, u8 *b, u32 c, u32 *d, u32 x, u32 
     u32 rr;
     u32 ui;
 
-    tab = data_0211a170;
+    tab = gBattleAbilityDirectionTileOffsets;
     switch (((CB *)AbilityData_GetRecord((u16)*d))->b0b) {
     case 0x10:
     case 0x11:
@@ -79,7 +79,7 @@ u32 Battle_RunAbilityDirectionSelection(u32 a, u8 *b, u32 c, u32 *d, u32 x, u32 
     UnitActor_GetAnimationId((u8 *)p);
     tk = MapCursor_GetMode();
     BattleVisual_LoadDirectionCursorFrame(&xx, *(u32 *)(b + 0xc000 + 0x90c));
-    if (func_0206558c(c) == 0) *(X **)(b + 0xc000 + 0x920) = &xx;
+    if (Unit_UsesFixedSpriteFacing(c) == 0) *(X **)(b + 0xc000 + 0x920) = &xx;
     {
         u16 h4 = p->h3c;
         u16 h6 = p->h3e;
@@ -153,7 +153,7 @@ norm:
                 *(u32 *)(b + 0xc000 + 0x920) = 0;
                 r6 = Battle_RunAbilityTargetSelectionByType(a, b, c, (u8 *)p, d, x2, (u8)(s8)(tab.e[xx.dir].x + PX), (u8)(s8)(tab.e[xx.dir].y + PY), 1, f8, v3c, 0, t);
                 if (r6 != 0) goto out;
-                if (func_0206558c(c) == 0) *(X **)(b + 0xc000 + 0x920) = &xx;
+                if (Unit_UsesFixedSpriteFacing(c) == 0) *(X **)(b + 0xc000 + 0x920) = &xx;
                 r2 = f8 ? 0 : Unit_GetNthWeapon(c, 0);
                 Battle_RefreshAbilityTargetHighlights((u32)b, c, r2, (u16)*d, (u8)PX, (u8)PY, (s8)(tab.e[xx.dir].x + PX), (s8)(tab.e[xx.dir].y + PY), 1);
                 if (func_020c37a8(t) == 0) UiTextPanel_Show(0, 3, 0x23de, 0);

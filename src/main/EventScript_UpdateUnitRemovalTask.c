@@ -11,7 +11,7 @@ typedef struct {
 typedef struct { u32 pad; u32 pad2; O *o; } S;
 extern u32 EventScript_QueueUnitAnimation(u8 *h, u32 a, u32 b, u32 c, u32 d, u32 e);
 extern u32 EventScript_QueueUnitTurn(u8 *h, u32 a);
-extern u32 func_02024888();
+extern u32 Efx_RequestUnitTransitionResource();
 extern s32 Efx_GetHandleStatus(u32 a);
 extern s32 Efx_IsHandleSequenceActive(u32 a, u32 b);
 extern u32 Unit_GetProperty(u8 *h, u32 a);
@@ -27,7 +27,7 @@ extern s32 LineStepper_IsDone(void *p);
 extern void UnitActor_GetWorldPositionByUnit(u8 *h, s16 *a, s16 *b, s16 *c);
 extern void UnitActor_SetWorldPositionByUnit(u8 *h, s32 a, s32 b, s32 c);
 extern void EventScript_SetUnitAppearance(u8 *h, u32 a, u32 b);
-extern s32 func_020941b8(void);
+extern s32 Battle_AreResourceAndActorQueuesEmpty(void);
 extern s32 func_020adbe4(void);
 extern void BitArray_Set(u32 a, u32 b, u32 c);
 extern void Battle_RebuildUnitOrderByMode(u32 a);
@@ -65,7 +65,7 @@ void EventScript_UpdateUnitRemovalTask(S *s)
         o->f4e = 6;
         break;
     case 1:
-        o->f1c = func_02024888();
+        o->f1c = Efx_RequestUnitTransitionResource();
         o->fd = 2;
         break;
     case 2: {
@@ -136,7 +136,7 @@ void EventScript_UpdateUnitRemovalTask(S *s)
     case 9: {
         h = o->f8;
         f = 1;
-        if (func_020941b8() == 0) return;
+        if (Battle_AreResourceAndActorQueuesEmpty() == 0) return;
         t = (Unit_GetProperty(h, 8) & 0x40) ? f : 0;
         if (t != 0) f = 0;
         if (f != 0 && func_020adbe4() == 1) {

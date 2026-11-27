@@ -24,7 +24,7 @@ extern s32 func_020adbe4(void);
 extern void MenuGraphics_StartUnitStripUnitListTransition(u32 *, s32, s32);
 extern void *UnitActor_FindByUnit(void *, u32);
 extern void UnitActor_Release(void *, void *);
-extern void func_0205d69c(u32);
+extern void Unit_FinalizeBattleRemoval(u32);
 extern void BattleVisual_RequestItemIncrementAndShowDrop(u32, s32, s32, Vt *);
 
 static inline BOOL chk(u32 id)
@@ -70,7 +70,7 @@ s32 func_0206c0f8(void *s)
         }
         r5 = (u32)Battle_GetContext();
         UnitActor_Release((u8 *)r5 + 0x1b8 + 0x9c00, UnitActor_FindByUnit((u8 *)Battle_GetContext() + 0x1b8 + 0x9c00, id));
-        func_0205d69c(id);
+        Unit_FinalizeBattleRemoval(id);
     }
     if (r4 != 0) {
         BattleVisual_RequestItemIncrementAndShowDrop(r4, pr[1], pr[0], Battle_GetContext()->vt);

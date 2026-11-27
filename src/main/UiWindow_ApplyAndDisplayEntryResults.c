@@ -16,9 +16,9 @@ typedef struct { u16 h0, h2, h4, h6, h8, ha; } T;
 extern T data_0211b494[];
 extern u32 (data_02131b8c);
 extern u16 (data_02131b86);
-extern u32 func_020f5b00(u32 a, L *b);
-extern void func_020f5ad4(u32 a, void *b, s32 c);
-extern u32 func_020fc084(u32 a, u32 b);
+extern u32 MenuWidget_BuildEntryGroupSummary(u32 a, L *b);
+extern void MenuWidget_GetEntryResultValues(u32 a, void *b, s32 c);
+extern u32 UiWindow_ApplyEntryResultBonus(u32 a, u32 b);
 extern void SaveData_AdjustBoundedIntCounter(u32 a);
 extern void *Mem_AllocFromHeap(u32 a, s32 b, u32 c, u32 d);
 extern void Inventory_AdjustQuantity(u32 a, s32 b);
@@ -35,7 +35,7 @@ extern void UiElement_SetVisibleWithChildren(void *a, u8 b);
 extern u32 SaveData_AdjustSelectedByteCounter(u32 a, u32 b);
 extern void UiElement_SetImageListPaletteIndex(void *a, u32 b);
 extern void MI_CpuFill8(void *a, u32 b, u32 c);
-extern void func_020ebd08(void *a);
+extern void MenuGraphics_SetEntryResultCounterChanges(void *a);
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
 #pragma opt_lifetimes off
@@ -61,13 +61,13 @@ void UiWindow_ApplyAndDisplayEntryResults(O *o)
     u32 mode;
     u32 flag;
     s32 hh;
-    func_020f5b00(o->h84, &l);
-    func_020f5ad4(o->h84, &o->h9c, l.b18 == 3);
+    MenuWidget_BuildEntryGroupSummary(o->h84, &l);
+    MenuWidget_GetEntryResultValues(o->h84, &o->h9c, l.b18 == 3);
     ((volatile O *)o)->b86 = 0;
     ((volatile O *)o)->fd8_1 = 0;
     if (o->h9c != 0) {
         E *e0;
-        if (!o->fd8_2) o->h9c = func_020fc084(o->h9c, 0);
+        if (!o->fd8_2) o->h9c = UiWindow_ApplyEntryResultBonus(o->h9c, 0);
         data_02131b8c = o->h9c;
         e0 = o->e;
         off = o->b86 << 2;
@@ -113,12 +113,12 @@ c1:
     UiList_ConfigureGrid(o->fd4, ((s16 *)o->fd4)[0x9e / 2], o->b86, 0);
     UiText_SetMessage(UiElement_FindById((u8 *)o + 0x24, 0x41), 0x42a6, 0);
     x = UiElement_FindById((u8 *)o + 0x24, 0x2e);
-    if (!o->fd8_2) o->ba0 = func_020fc084(o->ba0, 2);
+    if (!o->fd8_2) o->ba0 = UiWindow_ApplyEntryResultBonus(o->ba0, 2);
     UiNumber_SetValue(x, 0, o->ba0);
     SaveData_AdjustChargeAmountClamped(o->ba0);
     UiText_SetMessage(UiElement_FindById((u8 *)o + 0x24, 0x42), 0x42a7, 0);
     x = UiElement_FindById((u8 *)o + 0x24, 0x31);
-    if (!o->fd8_2) o->h9e = func_020fc084(o->h9e, 1);
+    if (!o->fd8_2) o->h9e = UiWindow_ApplyEntryResultBonus(o->h9e, 1);
     UiNumber_SetValue(x, 0, AbilityProgress_GetDisplayValue(o->h9e));
     o->fd8_0 = UnitRoster_EvaluateEquipmentLearningProgress(o->h9e, 0);
     UiElement_SetVisibleWithChildren(UiElement_FindById((u8 *)o + 0x24, 0x61), 0);
@@ -168,5 +168,5 @@ c2:
     buf[1] = o->hb2[1];
     buf[2] = o->hb2[2];
     buf[3] = o->hb2[3];
-    func_020ebd08(buf);
+    MenuGraphics_SetEntryResultCounterChanges(buf);
 }

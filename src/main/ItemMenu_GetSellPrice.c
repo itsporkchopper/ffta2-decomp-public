@@ -5,7 +5,7 @@ typedef struct { u16 f0; u16 baseSellPrice; } R;
 extern E *ItemData_GetRecord(u32);
 extern R *SystemData_GetShopItemEntry(u32);
 extern R *SystemData_GetExtendedItemRecord(u32);
-extern s32 func_0210ac3c(u32);
+extern s32 ItemMenu_IsAuctionPriceAdjustmentActive(u32);
 #pragma opt_lifetimes off
 
 u32 ItemMenu_GetSellPrice(u32 itemId)
@@ -13,7 +13,7 @@ u32 ItemMenu_GetSellPrice(u32 itemId)
     float priceScale;
     float price;
     s32 inRange;
-    if (func_0210ac3c(itemId) != 0) priceScale = 1.2f; else priceScale = 1.0f;
+    if (ItemMenu_IsAuctionPriceAdjustmentActive(itemId) != 0) priceScale = 1.2f; else priceScale = 1.0f;
     if (itemId != 0 && itemId < 0x19c) inRange = 1; else inRange = 0;
     if (inRange != 0) {
         price = (float)ItemData_GetRecord(itemId)->baseSellPrice;

@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { u8 f0; u8 n; u16 f2; u16 ids[8]; u8 pad[8]; } S;
-extern s32 func_020f5b00(u32 id, S *o);
+extern s32 MenuWidget_BuildEntryGroupSummary(u32 id, S *o);
 extern s32 func_020f524c(u32 id);
 s32 func_020f5268(u32 id)
 {
@@ -8,7 +8,7 @@ s32 func_020f5268(u32 id)
     u16 *ids;
     s32 n;
     s32 i;
-    n = func_020f5b00(id, &s);
+    n = MenuWidget_BuildEntryGroupSummary(id, &s);
     i = 0;
     ids = s.ids;
     goto cond;

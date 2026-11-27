@@ -6,7 +6,7 @@ extern s8 gWorldMapAreaPointIndices[];
 extern u32 SaveData_GetByteVariable();
 extern void func_020cad14();
 extern u32 SaveData_GetFlag();
-extern void func_020cac64();
+extern void SaveData_AdvanceCalendarDays();
 extern void SaveData_SetFlag();
 extern u32 func_020918b4();
 extern void WorldMap_PrepareShipLineTravel();
@@ -66,7 +66,7 @@ void WorldMap_Main(Obj *obj)
     SaveData_GetByteVariable(0x16);
     func_020cad14();
     if (SaveData_GetFlag(0x7c2)) {
-        func_020cac64(1);
+        SaveData_AdvanceCalendarDays(1);
         SaveData_SetFlag(0x7c2, 0);
     }
     if (func_020918b4()) {

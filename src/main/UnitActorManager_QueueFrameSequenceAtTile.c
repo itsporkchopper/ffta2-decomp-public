@@ -3,7 +3,7 @@ typedef struct { u8 pad[0x10]; u8 name[4]; s16 f14; u8 f16; u8 f17; u8 f18; u8 f
 typedef struct { u8 pad[0x70]; u32 f70; u8 pad2[4]; u8 f78 : 1; } O;
 extern u32 func_02089508(void);
 extern void Sound_PlayBattleEffect(u32);
-extern E *func_02066134(O *);
+extern E *UnitActorManager_FindUnusedFrameSequenceSlot(O *);
 extern void Map_GetTileSurfaceWorldPosition(u8 *, u8 *, u8 *, u32, u32);
 extern void Map_ProjectWorldPositionVector(u8 *, u8 *);
 extern s32 Map_GetWorldPositionDepthOffsetThunk(u8 *);
@@ -15,7 +15,7 @@ void UnitActorManager_QueueFrameSequenceAtTile(O *o, u32 b, u32 c, u32 d, u32 e)
     if (func_02089508() == 2) return;
     if (o->f78) return;
     if (e) Sound_PlayBattleEffect(0x2d); else Sound_PlayBattleEffect(0x2e);
-    p = func_02066134(o);
+    p = UnitActorManager_FindUnusedFrameSequenceSlot(o);
     if (p == 0) return;
     Map_GetTileSurfaceWorldPosition(s.buf, s.buf + 2, s.buf + 4, b, c);
     Map_ProjectWorldPositionVector((u8 *)p + 0x10, s.buf);

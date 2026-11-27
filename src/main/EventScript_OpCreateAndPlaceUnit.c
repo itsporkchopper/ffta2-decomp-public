@@ -14,7 +14,7 @@ extern u32 Unit_AdjustGeneratedGrowthStage(u32 a, u32 b);
 extern s32 Unit_FindOrCreateAndPlaceFromConfig(L *l);
 extern u8 *Battle_GetContext(void);
 extern void UnitActor_GetOrCreateDefault(u8 *a, s32 p);
-extern void func_020941b8(void);
+extern void Battle_AreResourceAndActorQueuesEmpty(void);
 s32 EventScript_OpCreateAndPlaceUnit(u32 *o, u8 *p)
 {
     L l;
@@ -40,6 +40,6 @@ s32 EventScript_OpCreateAndPlaceUnit(u32 *o, u8 *p)
     if (r6 == 0) return 0x10;
     UnitActor_GetOrCreateDefault(Battle_GetContext() + 0x1b8 + 0x9c00, r6);
     if (fl != 0) return 0x10;
-    o[7] = (u32)func_020941b8;
+    o[7] = (u32)Battle_AreResourceAndActorQueuesEmpty;
     return 0x15;
 }

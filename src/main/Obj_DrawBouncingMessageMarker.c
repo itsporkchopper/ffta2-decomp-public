@@ -18,7 +18,7 @@ static inline void G3_End(void) { REG(0x4000504) = 0; }
 #define G3_Vtx(x, y, z) (REG(0x400048c) = (u32)(u16)(s16)(x) | ((u32)(u16)(s16)(y) << 16), REG(0x400048c) = (u32)(u16)(s16)(z))
 
 
-extern u8 data_0211c390[];
+extern u8 gObjBouncingMessageMarkerTextureNameStorage[];
 extern struct { u16 a; u16 b; } data_021299e0;
 extern const s16 data_02114774[8192];
 extern u8 *UiTexture_FindByName(void *p);
@@ -49,7 +49,7 @@ void Obj_DrawBouncingMessageMarker(O *o, s32 a1, s32 a2)
     s32 tx;
     s32 ty;
 
-    g = UiTexture_FindByName(data_0211c390);
+    g = UiTexture_FindByName(gObjBouncingMessageMarkerTextureNameStorage);
     t = UiTexture_GetRect(g, 2);
     x = (t ? t[0] : 0) << 12;
     y = (t ? t[1] : 0) << 12;

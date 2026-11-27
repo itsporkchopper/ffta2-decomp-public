@@ -78,7 +78,7 @@ typedef struct {
 extern H data_02132400;
 extern u8 data_0211b7f0[];
 
-extern s32 func_0210509c(s32, void *);
+extern s32 MenuWidget_TryReadValueChoiceHostResult(s32, void *);
 extern void MenuWidget_SetVariantSelector(s32);
 extern s32 UiWindow_DestroyChoiceHostIfClosed(s32);
 extern s32 MenuWidget_TryReadContentSelectionResult(s32, void *);
@@ -98,8 +98,8 @@ extern s32 MenuWidget_StepCompositeListSelection(S *);
 extern void MenuWidget_ReconfigureCompositeMenu(s32, s32, u32, void *);
 extern void Sound_PlayMenuEffect(s32);
 extern s32 MenuWidget_ProcessCompositeGridSelection(S *);
-extern s32 func_ov007_02141cdc(s32);
-extern void func_ov007_02141a3c(s32, s32);
+extern s32 MenuWidget_IsGridObjectReady(s32);
+extern void MenuWidget_SetEntryGridMaskedIconsVisible(s32, s32);
 extern s32 MenuWidget_TryReadEntryGridResult(s32, void *);
 extern void MenuWidget_CopyGridSelectionAndScroll(s32, void *);
 extern s32 MenuWidget_CanProcessEntryGridInput(s32);
@@ -125,7 +125,7 @@ s32 MenuWidget_ProcessGridContentFlowState(S *s)
     case 3:
         return 4;
     case 4:
-        if (func_0210509c(s->f94, pr) == 0) break;
+        if (MenuWidget_TryReadValueChoiceHostResult(s->f94, pr) == 0) break;
         data_02132400.f8->f0 = pr[1];
         data_02132400.f8->f1 = data_0211b7f0[data_02132400.f8->f0];
         switch (pr[0]) {
@@ -305,8 +305,8 @@ s32 MenuWidget_ProcessGridContentFlowState(S *s)
     case 12:
         return 0xe;
     case 13:
-        if (func_ov007_02141cdc(s->fa0) == 0) break;
-        func_ov007_02141a3c(s->fa0, 0);
+        if (MenuWidget_IsGridObjectReady(s->fa0) == 0) break;
+        MenuWidget_SetEntryGridMaskedIconsVisible(s->fa0, 0);
         return 0x12;
     case 14:
         if (MenuWidget_TryReadEntryGridResult(s->fa0, &t14) != 0) {

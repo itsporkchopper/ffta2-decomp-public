@@ -6,7 +6,7 @@ extern s32 func_02048d08(u32 a);
 extern s32 func_02048d88(u32 a);
 extern u32 Unit_GetProperty(s32 a, s32 b);
 extern void MI_CpuCopy8(u32 src, void *dst, s32 n);
-extern s32 func_020636dc(s32 a, s32 b, u8 c, u8 d, s8 e, s8 f, u16 g, u16 *h, u32 *buf);
+extern s32 Battle_CheckReactionAbilityWithFlagSet(s32 a, s32 b, u8 c, u8 d, s8 e, s8 f, u16 g, u16 *h, u32 *buf);
 typedef struct { u32 pad : 10; u32 b10 : 1; } F28;
 typedef struct { u32 w[4]; u32 f10[3]; u32 f1c[3]; F28 f28; } E;
 #pragma opt_strength_reduction off
@@ -54,7 +54,7 @@ c2:     if (j < 3) goto b2;
 c1:     if (i < n) goto b1;
         x2 = a2;
         x3 = a3;
-        r = func_020636dc(x2, x3, a, b, c, d, e, p, buf);
+        r = Battle_CheckReactionAbilityWithFlagSet(x2, x3, a, b, c, d, e, p, buf);
     }
     if (r != 0) {
         v = *p;

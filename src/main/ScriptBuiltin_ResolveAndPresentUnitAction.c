@@ -22,7 +22,7 @@ extern u8 Dir_FromDelta(s8, s8);
 extern void BattleCalc_AcquireRuntime(void *);
 extern s32 BattleCalc_IsRuntimeReady(void *);
 extern void BattleCalc_Release(void *);
-extern u32 func_0207b874(void);
+extern u32 Battle_CreateActionList(void);
 extern void Battle_ResolveActionSequence(u32, void *, void *, s32, s32, s32, s32, s32);
 extern void BattleVisual_PresentActionListAndUnitMessages(void *, u32, s32, s32);
 extern void func_0206d530(void);
@@ -55,7 +55,7 @@ s32 ScriptBuiltin_ResolveAndPresentUnitAction(void *s)
     }
     {
         G *g = Battle_GetContext();
-        g->f91c = func_0207b874();
+        g->f91c = Battle_CreateActionList();
     }
     {
         G *g1 = Battle_GetContext();

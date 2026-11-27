@@ -9,7 +9,7 @@ typedef struct {
 } R;
 extern const u8 data_ov007_0214279c[];
 extern u32 func_020f5e98(u32 a);
-extern u32 func_020f52bc(u32 a);
+extern u32 MenuWidget_HasEntryMatchingFilter(u32 a);
 extern u32 MenuWidget_CollectFilteredEntryIdsThunk(u32 a, void *b, u32 c);
 extern u32 func_020f5f80(u32 a, void *b, u32 c);
 extern u32 func_020f6028(u32 a);
@@ -38,7 +38,7 @@ u32 func_ov007_0213d4f4(u8 t, R *r)
         }
         break;
     case 1:
-        if (func_020f52bc(0x20030) == 0) {
+        if (MenuWidget_HasEntryMatchingFilter(0x20030) == 0) {
             r->code = 0xafdd;
         } else {
             r->code = 0xafdc;
@@ -46,7 +46,7 @@ u32 func_ov007_0213d4f4(u8 t, R *r)
         }
         break;
     case 2:
-        if (func_020f52bc(0x2100) == 0) {
+        if (MenuWidget_HasEntryMatchingFilter(0x2100) == 0) {
             r->code = 0xafe1;
         } else {
             r->code = 0xafe0;
@@ -58,7 +58,7 @@ u32 func_ov007_0213d4f4(u8 t, R *r)
             r->code = 0xafdf;
             r->ok = 1;
             r->w4 = *(u16 *)buf;
-        } else if (func_020f52bc(0x40) != 0) {
+        } else if (MenuWidget_HasEntryMatchingFilter(0x40) != 0) {
             r->code = 0xafde;
             r->ok = 1;
         } else {

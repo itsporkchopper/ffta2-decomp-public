@@ -43,7 +43,7 @@ typedef struct { u32 pad; s32 f4; } G2;
 
 extern G1 gUiWindows;
 extern G2 data_0211dee8;
-extern const u8 data_0211b034[];
+extern const u8 gUiWindowFiveChoiceResourceLoadDescriptors[];
 
 extern void *ResourceLoad_Start(const void *a, s32 b, void *c);
 extern void ResourceLoad_RequestDestroy(void *p);
@@ -62,7 +62,7 @@ u32 UiWindow_HandleFiveChoiceMessage(O *o, Msg *m)
     case 1:
         o->b7c = m->f4;
         o->h7e = o->b7c * 5;
-        o->f80 = ResourceLoad_Start(data_0211b034, 2, o);
+        o->f80 = ResourceLoad_Start(gUiWindowFiveChoiceResourceLoadDescriptors, 2, o);
         UiObj_SetRect(o, 0, 0, 0x100, 0xc0);
         { s32 k = -1; G1 *g = &gUiWindows; G2 *h = &data_0211dee8; g->f10 = o; h->f4 = k; }
         break;

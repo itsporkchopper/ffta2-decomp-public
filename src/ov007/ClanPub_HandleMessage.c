@@ -49,7 +49,7 @@ extern void ResourceLoad_RequestDestroy(u32 a);
 extern void UiObj_SetRect(ClanPubWindowAccess *a, u32 b, u32 c, u32 d, u32 e);
 extern u32 Stub_ReturnZero(ClanPubWindowAccess *a, u32 b);
 extern void UiObj_ShowTree(ClanPubWindowAccess *a);
-extern void func_020f5b00(u32 a, void *b);
+extern void MenuWidget_BuildEntryGroupSummary(u32 a, void *b);
 extern void MenuWidget_SetResourceSource(u32 a);
 extern void MenuWidget_SetVariantSelector(u32 a);
 extern void MapCursor_EnsureUpdateAndDrawTasks(void);
@@ -104,7 +104,7 @@ u32 ClanPub_HandleMessage(ClanPubWindowAccess *window, ClanPubMessageAccess *mes
         break;
     }
     case 7:
-        func_020f5b00(window->windowId, &window->b88);
+        MenuWidget_BuildEntryGroupSummary(window->windowId, &window->b88);
         if (window->f9c_1) {
             window->b89 = 1;
         }

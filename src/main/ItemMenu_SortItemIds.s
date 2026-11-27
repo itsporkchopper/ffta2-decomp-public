@@ -3,7 +3,7 @@
     .extern MATH_QSort
     .extern Mem_AllocSigned
     .extern Mem_FreeThunk
-    .extern func_0210ac5c
+    .extern ItemMenu_CompareItemRowIndicatorCodeAndId
     .global ItemMenu_SortItemIds
     .type ItemMenu_SortItemIds, @function
     .arm
@@ -41,5 +41,5 @@ ItemMenu_SortItemIds:
     add sp, sp, #0x4
     ldmfd sp!, {r3-r6, pc}
 .L_0210ad18:
-    .word func_0210ac5c
+    .word ItemMenu_CompareItemRowIndicatorCodeAndId
     .size ItemMenu_SortItemIds, .-ItemMenu_SortItemIds

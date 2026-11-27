@@ -39,11 +39,11 @@ extern u32 func_ov007_0213e6b4(s32);
 extern u32 MenuWidget_DestroyIfClosed(u32);
 extern void MenuWidget_SetNestedListHitTestEnabled(u32, s32);
 extern void MenuWidget_SetInteractionEnabled(u32, s32);
-extern u32 func_020f6d08(u32);
-extern u32 func_020f7090(u32, void *);
-extern u32 func_ov007_0213e65c(void *, u32);
+extern u32 MenuWidget_IsTimedMessageHostOpen(u32);
+extern u32 MenuWidget_TryReadPackedChoiceHostResult(u32, void *);
+extern u32 MenuWidget_FindPackedChoiceType(void *, u32);
 extern void UiWindow_RequestDefaultNumericWindowClose(void);
-extern u32 func_020f67f8(u32);
+extern u32 MenuWidget_DestroyTimedMessageHostIfClosed(u32);
 extern u32 MenuWidget_IsReady(u32);
 extern u32 MenuWidget_TryReadContentSelectionResult(u32, void *);
 extern void MenuWidget_CopyListSelectionSnapshot(u32, void *);
@@ -51,7 +51,7 @@ extern u32 MenuWidget_IsCompositeContentRefreshIdle(u32);
 extern void MenuWidget_SetCompositeInputEnabled(u32, s32);
 extern void MenuWidget_TryCopyCompositePageSelection(u32, void *);
 extern u32 MenuWidget_CanChangeCompositeEntry(u32);
-extern s32 func_020f77b4(void *);
+extern s32 MenuWidget_StepHostListSelection(void *);
 extern void MenuWidget_ReconfigureCompositeMenu(u32, u32, u32, void *);
 extern void Sound_PlayMenuEffect(s32);
 extern void UiWindow_AdjustDefaultAnimatedNumber(s32);
@@ -102,14 +102,14 @@ s32 MenuWidget_ProcessTimedEntryFlowState(Sx *self)
     case 3:
         return 6;
     case 4:
-        if (func_020f6d08(*(u32 *)((u8 *)self + 0xc8)) == 0) break;
+        if (MenuWidget_IsTimedMessageHostOpen(*(u32 *)((u8 *)self + 0xc8)) == 0) break;
         return 5;
     case 5:
         return 6;
     case 6: {
-        if (func_020f7090(*(u32 *)((u8 *)self + 0xcc), &l.t10) == 0) break;
+        if (MenuWidget_TryReadPackedChoiceHostResult(*(u32 *)((u8 *)self + 0xcc), &l.t10) == 0) break;
         data_02131b7c.q->b0 = l.t10.b;
-        data_02131b7c.q->b1 = func_ov007_0213e65c((u8 *)self + 0x88, data_02131b7c.q->b0);
+        data_02131b7c.q->b1 = MenuWidget_FindPackedChoiceType((u8 *)self + 0x88, data_02131b7c.q->b0);
         switch (l.t10.a) {
         case 1:
             data_02131b7c.q->h4 = l.t10.h;
@@ -137,8 +137,8 @@ s32 MenuWidget_ProcessTimedEntryFlowState(Sx *self)
         break;
     }
     case 7:
-        *(u32 *)((u8 *)self + 0xcc) = func_020f67f8(*(u32 *)((u8 *)self + 0xcc));
-        *(u32 *)((u8 *)self + 0xc8) = func_020f67f8(*(u32 *)((u8 *)self + 0xc8));
+        *(u32 *)((u8 *)self + 0xcc) = MenuWidget_DestroyTimedMessageHostIfClosed(*(u32 *)((u8 *)self + 0xcc));
+        *(u32 *)((u8 *)self + 0xc8) = MenuWidget_DestroyTimedMessageHostIfClosed(*(u32 *)((u8 *)self + 0xc8));
         if (*(u32 *)((u8 *)self + 0xcc) == 0 && *(u32 *)((u8 *)self + 0xc8) == 0) {
             return data_02131b7c.q->h4 != 0xffff ? 0xb : 8;
         }
@@ -205,7 +205,7 @@ s32 MenuWidget_ProcessTimedEntryFlowState(Sx *self)
             } else {
                 s32 v;
                 if (MenuWidget_CanChangeCompositeEntry(*(u32 *)((u8 *)self + 0xd4)) == 0) break;
-                v = func_020f77b4(self);
+                v = MenuWidget_StepHostListSelection(self);
                 if (v == -1) break;
                 MenuWidget_TryCopyCompositePageSelection(*(u32 *)((u8 *)self + 0xd4), &l.h4);
                 MenuWidget_SetCompositeInputEnabled(*(u32 *)((u8 *)self + 0xd4), 0);
@@ -326,7 +326,7 @@ s32 MenuWidget_ProcessTimedEntryFlowState(Sx *self)
         }
         return 8;
     case 18:
-        *(u32 *)((u8 *)self + 0xc8) = func_020f67f8(*(u32 *)((u8 *)self + 0xc8));
+        *(u32 *)((u8 *)self + 0xc8) = MenuWidget_DestroyTimedMessageHostIfClosed(*(u32 *)((u8 *)self + 0xc8));
         if (*(u32 *)((u8 *)self + 0xc8) != 0) break;
         if (self->b7f == 5) {
             MI_CpuFill8(&l.w, 0, 0x34);
@@ -363,14 +363,14 @@ s32 MenuWidget_ProcessTimedEntryFlowState(Sx *self)
         }
         return 8;
     case 21: {
-        *(u32 *)((u8 *)self + 0xcc) = func_020f67f8(*(u32 *)((u8 *)self + 0xcc));
+        *(u32 *)((u8 *)self + 0xcc) = MenuWidget_DestroyTimedMessageHostIfClosed(*(u32 *)((u8 *)self + 0xcc));
         if (*(u32 *)((u8 *)self + 0xcc) != 0) break;
         if (UiWindow_GetDefaultNumericWindowState() != 6) break;
         if (MenuWidget_ReadTimedMessageHostResult(*(u32 *)((u8 *)self + 0xc8), &l.h0) == 0) break;
         return 0x16;
     }
     case 22:
-        *(u32 *)((u8 *)self + 0xc8) = func_020f67f8(*(u32 *)((u8 *)self + 0xc8));
+        *(u32 *)((u8 *)self + 0xc8) = MenuWidget_DestroyTimedMessageHostIfClosed(*(u32 *)((u8 *)self + 0xc8));
         if (*(u32 *)((u8 *)self + 0xc8) != 0) break;
         return 0x19;
     case 23:

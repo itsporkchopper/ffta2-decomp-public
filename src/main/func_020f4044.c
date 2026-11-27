@@ -2,14 +2,14 @@
 typedef struct { u8 b0, b1; } R;
 extern R *func_020f21b8(u32 id);
 extern void *func_020cb288(u32 id);
-extern s32 func_020f3fa0(void *t, s32 f);
+extern s32 MenuWidget_ResolveEntryDayCountdown(void *t, s32 f);
 extern void func_020f3f64(u32 id);
 extern void func_020f2ec0(u32 id, u32 a, u32 b);
 extern void func_020f21e0(u32 id);
 void func_020f4044(u32 id, s32 flag)
 {
     R *r = func_020f21b8(id);
-    s32 v = func_020f3fa0(func_020cb288(id), flag);
+    s32 v = MenuWidget_ResolveEntryDayCountdown(func_020cb288(id), flag);
     r->b1 = 0;
     if (v == 0) {
         func_020f3f64(id);

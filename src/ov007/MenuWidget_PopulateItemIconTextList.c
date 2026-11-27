@@ -15,7 +15,7 @@ extern void UiNumber_SetValue(Ent *e, u32 a, u32 b);
 extern u32 MenuWidget_GetEntryDisplayVariant(u32 a);
 extern void UiImage_SetTextureRectIndex(Ent *e, u32 a);
 extern void UiImage_SetPaletteIndex(Ent *e, u32 a);
-extern void func_020f5ad4(u32 a, u8 *b, u32 c);
+extern void MenuWidget_GetEntryResultValues(u32 a, u8 *b, u32 c);
 extern void UiList_ConfigureGrid(u32 a, s32 b, u32 c, u32 d);
 
 #pragma opt_strength_reduction off
@@ -65,7 +65,7 @@ void MenuWidget_PopulateItemIconTextList(u8 *p, u32 id)
     e->f = 0;
     p[0x86] = 0;
     if (on) {
-        func_020f5ad4(*(u16 *)(p + 0x84), buf, 0);
+        MenuWidget_GetEntryResultValues(*(u16 *)(p + 0x84), buf, 0);
         i = 0;
         goto cond;
     body:

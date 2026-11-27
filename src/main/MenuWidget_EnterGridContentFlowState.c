@@ -46,7 +46,7 @@ extern u8 data_0211e7f4[];
 
 extern void MenuWidget_BuildGridContentChoiceAvailability(void *);
 extern s32 MenuWidget_CreateValueChoiceHost(u8, void *);
-extern void func_02104d24(s32);
+extern void MenuWidget_RequestValueChoiceHostClose(s32);
 extern void MenuWidget_Dismiss(s32);
 extern s32 MenuWidget_CreateListSelectionHost(u8, void *, s32);
 extern s32 ResourceLoad_GetFilePayloadByKey(s32, void *);
@@ -78,7 +78,7 @@ s32 MenuWidget_EnterGridContentFlowState(S *s, u32 st)
         s->f94 = MenuWidget_CreateValueChoiceHost(data_02132400.f8->f0, &s->pad84);
         break;
     case 5:
-        func_02104d24(s->f94);
+        MenuWidget_RequestValueChoiceHostClose(s->f94);
         break;
     case 6:
         if (s->f98 != 0) {
@@ -180,7 +180,7 @@ s32 MenuWidget_EnterGridContentFlowState(S *s, u32 st)
             if (s->f7d == 2) m = 1;
             Graphics_RequestScreenFade(1, m, 0x10, 0);
         }
-        func_02104d24(s->f94);
+        MenuWidget_RequestValueChoiceHostClose(s->f94);
         break;
     case 24:
         break;

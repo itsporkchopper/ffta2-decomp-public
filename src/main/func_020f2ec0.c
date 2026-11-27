@@ -16,7 +16,7 @@ extern s32 func_020f22b0(R *r);
 extern s32 func_020f28a0(u32 a, u32 id, u32 b, P *p);
 extern u8 *SaveData_GetMainBlock(void);
 extern s32 func_020f2478(u32 id, W *w);
-extern void func_020f5ad4(u32 id, void *buf, u32 n);
+extern void MenuWidget_GetEntryResultValues(u32 id, void *buf, u32 n);
 extern s32 func_020f2824(void *buf);
 void func_020f2ec0(u32 id, u32 state, P *p)
 {
@@ -76,7 +76,7 @@ void func_020f2ec0(u32 id, u32 state, P *p)
         if (p->b21 & 1) n = 1;
     } else {
         func_020f2478(id, &w);
-        func_020f5ad4(w.h2, buf, 1);
+        MenuWidget_GetEntryResultValues(w.h2, buf, 1);
         if (func_020f2824(buf) == 0) n = 1;
     }
     if (n != 0) {
