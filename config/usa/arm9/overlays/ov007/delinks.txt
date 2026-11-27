@@ -68,7 +68,7 @@ src/ov007/ClanPub_DestroyIfClosed.c:
     complete
     .text       start:0x0213554c end:0x0213557c
 
-src/ov007/func_ov007_021355f0.c:
+src/ov007/ClanPub_AreWindowEntryLeadSlotsPopulatedWithStateExclusions.c:
     complete
     .text       start:0x021355f0 end:0x02135614
 

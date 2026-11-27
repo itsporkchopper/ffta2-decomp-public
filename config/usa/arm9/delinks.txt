@@ -7692,7 +7692,7 @@ src/main/UnitActor_GetAnimationId.c:
     complete
     .text       start:0x02059280 end:0x0205929c
 
-src/main/func_0205929c.c:
+src/main/UnitActorManager_SetProjectionAlternateFrameStepEnabled.c:
     complete
     .text       start:0x0205929c end:0x02059310
 
@@ -8752,11 +8752,11 @@ src/main/func_0206b6c4.c:
     complete
     .text       start:0x0206b6c4 end:0x0206b6d4
 
-src/main/func_0206b6d4.c:
+src/main/ScriptBuiltin_ApplySavedSelectorTileCodeTwelve.c:
     complete
     .text       start:0x0206b6d4 end:0x0206b6ec
 
-src/main/func_0206b2b4.c:
+src/main/ScriptBuiltin_IsPartyMenuTaskAbsent.c:
     complete
     .text       start:0x0206b2b4 end:0x0206b2cc
 
@@ -11960,7 +11960,7 @@ src/main/EventScript_QueueUnitTurn.c:
     complete
     .text       start:0x020946c4 end:0x0209475c
 
-src/main/func_02098938.c:
+src/main/Unit_IsType34WithAllowedAdjacentTypeRange5CTo61Target.c:
     complete
     .text       start:0x02098938 end:0x020989b0
 
@@ -15014,7 +15014,7 @@ src/main/UnitList_IsModeFiveUnitEligible.c:
     complete
     .text       start:0x020bb2e8 end:0x020bb32c
 
-src/main/func_020bb32c.c:
+src/main/UnitList_IsModeNineUnitEligible.c:
     complete
     .text       start:0x020bb32c end:0x020bb3e4
 
@@ -15162,7 +15162,7 @@ src/main/SaveData_GetSelectedMessageIndex.c:
     complete
     .text       start:0x020bd260 end:0x020bd270
 
-src/main/func_020bd270.c:
+src/main/SaveData_GetUnitRosterBase.c:
     complete
     .text       start:0x020bd270 end:0x020bd280
 
@@ -16850,7 +16850,7 @@ src/main/BattleScriptNative_GetActionAbilityId.c:
     complete
     .text       start:0x020d88d4 end:0x020d88ec
 
-src/main/func_020d9010.c:
+src/main/BattleScriptNative_PassesActionUnitAbilityLearningStepGate.c:
     complete
     .text       start:0x020d9010 end:0x020d9054
 
@@ -18810,7 +18810,7 @@ src/main/MenuWidget_ClearTypeThreeSavedEntryRecord.c:
     complete
     .text       start:0x020f21e0 end:0x020f2214
 
-src/main/func_020f2214.c:
+src/main/MenuWidget_HasNonzeroEntryRecordResultCode.c:
     complete
     .text       start:0x020f2214 end:0x020f222c
 
@@ -18846,7 +18846,7 @@ src/main/EfxElement_UpdatePositionHistoryAndChannels.c:
     complete
     .text       start:0x020f0338 end:0x020f0518
 
-src/main/func_020f222c.c:
+src/main/MenuWidget_IsEntryRecordInStatesThreeToEightOrTenToTwelve.c:
     complete
     .text       start:0x020f222c end:0x020f2288
 
@@ -20922,11 +20922,11 @@ src/main/ItemInfo_StartUnitViewTask.c:
     complete
     .text       start:0x02111394 end:0x021113b4
 
-src/main/func_02111458.c:
+src/main/ItemInfo_RequestUnitViewTransition.c:
     complete
     .text       start:0x02111458 end:0x0211147c
 
-src/main/func_0211147c.c:
+src/main/ItemInfo_RequestMenuRestoreAfterUnitView.c:
     complete
     .text       start:0x0211147c end:0x02111490
 
@@ -22438,7 +22438,7 @@ src/main/UiWindow_ShowRequestTree.c:
     complete
     .text       start:0x020e3048 end:0x020e3088
 
-src/main/func_020ad95c.c:
+src/main/MenuGraphics_ClearUnitStripExitMarksForUnits.c:
     complete
     .text       start:0x020ad95c end:0x020ad9e4
 
