@@ -2,15 +2,15 @@
 typedef struct { u8 p[3]; u8 b3; } R;
 extern R *func_020f21b8(u32 id);
 extern void *func_020cb288(u32 id);
-extern void func_020f3870(u32 id, u32 v, s32 f);
+extern void MenuWidget_UpdateEntryMappedFlagsAndBytes(u32 id, u32 v, s32 f);
 extern void MenuWidget_PackEntryGroupSaveOperations(u32 id, void *buf);
 extern void func_020f3aa4(void *buf, s32 f);
-void func_020f3dbc(u32 id, s32 flag, s32 c)
+void MenuWidget_ClearEntryMappingsAndApplyGroupSaveOperations(u32 id, s32 flag, s32 c)
 {
     u8 buf[0x24];
     R *r = func_020f21b8(id);
     func_020cb288(id);
-    func_020f3870(id, r->b3, 0);
+    MenuWidget_UpdateEntryMappedFlagsAndBytes(id, r->b3, 0);
     if (c == 0) return;
     MenuWidget_PackEntryGroupSaveOperations(id, buf);
     func_020f3aa4(buf, flag);

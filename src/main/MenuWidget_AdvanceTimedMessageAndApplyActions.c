@@ -10,7 +10,7 @@ typedef struct {
 } O;
 extern struct { u32 pad; T *p; } data_02131b7c;
 extern s32 MenuWidget_AdvanceTimedMessageHostPage(void *);
-extern void func_020f5514(u32, u32);
+extern void MenuWidget_StartEntryGroupDayCountdownThunk(u32, u32);
 extern void func_020f5624(u32);
 extern s32 SaveData_GetFlag(s32);
 extern s32 func_ov007_0213e6b4();
@@ -24,7 +24,7 @@ s32 MenuWidget_AdvanceTimedMessageAndApplyActions(O *o)
     p = data_02131b7c.p;
     switch (p->b3) {
     case 3:
-        if (o->b80 == 0) func_020f5514(p->h4, r);
+        if (o->b80 == 0) MenuWidget_StartEntryGroupDayCountdownThunk(p->h4, r);
         r = 1;
         break;
     case 4:

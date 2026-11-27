@@ -4,7 +4,7 @@
 extern void MenuWidget_InitializeEntryGroupCountdownForEvaluation(u32 a);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void MenuWidget_StoreEntryEvaluationSummary(u32 id, void *buf, u32 v);
-extern void func_020f5530(u32 id, u32 v);
+extern void MenuWidget_ExpireEntryGroupCountdownForEvaluation(u32 id, u32 v);
 
 typedef struct {
     u8 a : 3;
@@ -33,7 +33,7 @@ c1:
         i = 1;
         goto c2;
 b2:
-        func_020f5530(*(u16 *)(p + 0x8c + i * 2), 3);
+        MenuWidget_ExpireEntryGroupCountdownForEvaluation(*(u16 *)(p + 0x8c + i * 2), 3);
         i++;
 c2:
         if (i < p[0x89]) goto b2;

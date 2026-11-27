@@ -12,8 +12,8 @@ extern void MI_CpuCopy8(void *d, void *s, s32 n);
 extern void Bg_ConfigureSubLayout(s32 a);
 extern void MenuGraphics_ResetSubDisplay(void);
 extern void MenuGraphics_BeginResourceLoad(void *o, s32 id, s32 n);
-extern s32 func_020978fc(void);
-extern s32 func_020f61ec(void);
+extern s32 MenuGraphics_GetSavedSubTilemapVariant(void);
+extern s32 SaveData_GetFlaggedEntryCount(void);
 extern s32 MenuGraphics_FinishResourceLoad(void *o);
 extern s32 MenuGraphics_FinishCharacterLoad(void *o);
 extern s32 MenuGraphics_FinishTilemapLoad(void *o);
@@ -84,14 +84,14 @@ c1:
     MenuGraphics_BeginResourceLoad(data_021323b4, 0x12, 2);
     MenuGraphics_BeginResourceLoad(data_02132390, 0x13, 2);
     MenuGraphics_BeginResourceLoad(data_0213236c, 0x14, 2);
-    if (func_020978fc() == 0) {
+    if (MenuGraphics_GetSavedSubTilemapVariant() == 0) {
         MenuGraphics_BeginResourceLoad(data_021322cc, 0x15, 2);
         *(vu32 *)0x4001000 = (*(vu32 *)0x4001000 & ~0x1f00) | 0x100;
     } else {
         MenuGraphics_BeginResourceLoad(data_021322cc, 0x16, 2);
         *(vu32 *)0x4001000 = (*(vu32 *)0x4001000 & ~0x1f00) | 0x1f00;
     }
-    m = func_020f61ec();
+    m = SaveData_GetFlaggedEntryCount();
     if ((u32)m >= 0x12c) {
         r9 = 9;
     } else {

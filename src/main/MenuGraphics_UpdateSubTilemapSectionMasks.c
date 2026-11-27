@@ -4,7 +4,7 @@ extern G (data_021322cc);
 extern const u16 (data_0211e776[]);
 extern const u16 (data_0211e778[]);
 extern const u16 (data_0211e77a[]);
-extern s32 func_020978fc(void);
+extern s32 MenuGraphics_GetSavedSubTilemapVariant(void);
 extern s32 func_020d3a5c(void);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 #define T(t, o) (*(const u16 *)((const u8 *)(t) + (o)))
@@ -29,7 +29,7 @@ void MenuGraphics_UpdateSubTilemapSectionMasks(void)
     a = data_021322cc.f68;
     b = data_021322cc.f90;
     if (a == 0 || b == 0) return;
-    m = func_020978fc();
+    m = MenuGraphics_GetSavedSubTilemapVariant();
     if (m == 0) return;
     i = 0;
     lim = (m + 1) / 2;

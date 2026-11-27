@@ -2,7 +2,7 @@
 
 extern void EventScript_GetLastWindowChoiceIndex();
 
-void func_02113920()
+void EventScript_QueryLastWindowChoiceIndex()
 {
     EventScript_GetLastWindowChoiceIndex();
 }

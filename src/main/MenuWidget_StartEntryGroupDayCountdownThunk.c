@@ -1,6 +1,6 @@
 #include "types.h"
 extern s32 MenuWidget_StartEntryGroupDayCountdown();
-s32 func_020f5514()
+s32 MenuWidget_StartEntryGroupDayCountdownThunk()
 {
     return MenuWidget_StartEntryGroupDayCountdown();
 }

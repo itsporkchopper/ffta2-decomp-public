@@ -7,7 +7,7 @@ extern F *func_020bca7c(void);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 EventScript_GetEntryDataHeaderValue(u32 a);
 extern void func_020dfa44(u32 *p);
-extern s32 func_020dfa9c(void);
+extern s32 UiWindow_IsBattleStartTextSequenceAbsent(void);
 
 s32 Scene_RunBattleStartTextSequenceAndWait(T *t)
 {
@@ -17,7 +17,7 @@ s32 Scene_RunBattleStartTextSequenceAndWait(T *t)
     b[0] = EventScript_GetEntryDataHeaderValue(3);
     func_020dfa44(b);
     for (;;) {
-        if (func_020dfa9c() != 0) break;
+        if (UiWindow_IsBattleStartTextSequenceAbsent() != 0) break;
         t->f0c(1);
     }
     return 0;

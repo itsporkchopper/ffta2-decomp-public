@@ -31,7 +31,7 @@ extern s32 EventScript_ResolvePlacementTemplateIndex(s32 a);
 extern s32 Battle_ReadAndValidatePlacementTile(s32 a, u8 *b, u8 *c);
 extern s32 abs(s32 a);
 extern s32 _s32_div_f(s32 a, s32 b);
-extern u8 data_02119bd4[];
+extern u8 gDirFirstPositionGroupFlagId[];
 extern u8 data_02119bd6[][16];
 extern u8 data_02119bd7[][16];
 extern u8 data_02119bd8[][16];
@@ -153,7 +153,7 @@ s32 Battle_BuildAbilityTileList(u8 *out, s32 ptr, u16 pA, u16 pB, u32 flags, u8 
         i = cnt = 0;
         goto c11;
     b11:
-        if (SaveData_GetFlag(*(u16 *)(data_02119bd4 + i * 16)) != 0) {
+        if (SaveData_GetFlag(*(u16 *)(gDirFirstPositionGroupFlagId + i * 16)) != 0) {
             j = 0;
             goto d11;
         e11:
@@ -212,7 +212,7 @@ s32 Battle_BuildAbilityTileList(u8 *out, s32 ptr, u16 pA, u16 pB, u32 flags, u8 
         i18 = 0;
         goto c18;
     b18:
-        if (SaveData_GetFlag(*(u16 *)(data_02119bd4 + i18 * 16)) == 0) {
+        if (SaveData_GetFlag(*(u16 *)(gDirFirstPositionGroupFlagId + i18 * 16)) == 0) {
             if (out != 0) {
                 u8o = data_02119bd6[i18][0];
                 u8p = data_02119bd7[i18][0];

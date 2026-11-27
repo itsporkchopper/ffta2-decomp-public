@@ -5,7 +5,7 @@ extern u32 SaveData_GetByteVariable(u32 a);
 extern u32 SaveData_GetFlag(u32 a);
 extern u32 func_020bad14(void);
 extern u32 UnitRoster_CountUnits(void);
-extern u32 func_020f61ec(void);
+extern u32 SaveData_GetFlaggedEntryCount(void);
 
 typedef struct { u16 a, b; } Pt;
 #pragma opt_strength_reduction off
@@ -20,7 +20,7 @@ void SaveMenu_BuildSlotSummary(u8 *d, u8 n)
     d[0x1f] = func_020bad14();
     *(Pt *)(d + 0x20) = *(Pt *)(s + 0x48);
     *(u32 *)d = UnitRoster_CountUnits();
-    *(u32 *)(d + 4) = func_020f61ec();
+    *(u32 *)(d + 4) = SaveData_GetFlaggedEntryCount();
     *(u16 *)(d + 0x1c) = v;
     d[0x1e] = n;
     i = 0;

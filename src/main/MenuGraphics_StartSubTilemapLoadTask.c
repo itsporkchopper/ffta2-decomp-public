@@ -16,13 +16,13 @@ extern A data_0211e770;
 extern s32 data_02132240;
 extern B data_02132208;
 
-extern void func_020978fc(void);
+extern void MenuGraphics_GetSavedSubTilemapVariant(void);
 extern void MenuGraphics_LoadSubTilemapsTask(void *);
 extern void Task_Create(s32, void *, s32, s32);
 
 void MenuGraphics_StartSubTilemapLoadTask(void)
 {
-    func_020978fc();
+    MenuGraphics_GetSavedSubTilemapVariant();
     data_02132240 = 0;
     data_0211e770.f0 = 0x1c;
     data_0211e770.f4 = -1;

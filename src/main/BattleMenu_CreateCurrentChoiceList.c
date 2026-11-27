@@ -8,7 +8,7 @@ extern void Obj_DisableChoiceById(u32 a, s32 b);
 extern void Obj_SetCancelKeyMaskById(u32 a, s32 b);
 extern void Obj_SetCurrentById(u32 a);
 extern s32 BitArray_Test(u8 *p, s32 i);
-extern s32 (*const data_0211aa08[])(void *self, void *w, u8 *b);
+extern s32 (*const gBattleMenuChoiceBuilders[])(void *self, void *w, u8 *b);
 extern struct { u16 h; u16 p; } data_02131130[];
 extern struct { u8 b; u8 p[3]; } data_02131132[];
 typedef struct {
@@ -94,7 +94,7 @@ s32 BattleMenu_CreateCurrentChoiceList(u8 *self0, s32 flag)
     }
     l.h14 = 0;
     l.h16 = r6 - 0xc4;
-    cnt = data_0211aa08[((IdBits *)p)->id](p, &l, buf);
+    cnt = gBattleMenuChoiceBuilders[((IdBits *)p)->id](p, &l, buf);
     if (flag == 0) l.w48.b.f0 = 1;
     l.w48.w |= 0xe;
     *(u16 *)(p + 0x7de) = cnt;

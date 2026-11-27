@@ -1,6 +1,6 @@
 #include "types.h"
-extern s32 func_020f4178();
+extern s32 MenuWidget_ClearEntryUnitAssignments();
 s32 MenuWidget_ClearEntryUnitAssignmentsThunk()
 {
-    return func_020f4178();
+    return MenuWidget_ClearEntryUnitAssignments();
 }

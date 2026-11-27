@@ -2,7 +2,7 @@
 typedef struct { u8 lo : 4; u8 f : 3; u8 b1; } R;
 extern R *func_020f21b8(u32 id);
 extern void MenuWidget_ProcessExpiredEntryGroupCountdown(u32 id, u32 v);
-void func_020f5530(u32 id, u8 v)
+void MenuWidget_ExpireEntryGroupCountdownForEvaluation(u32 id, u8 v)
 {
     R *r = func_020f21b8(id);
     r->b1 = 0;

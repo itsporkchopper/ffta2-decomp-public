@@ -10,7 +10,7 @@ extern u16 gBattleScriptSortCenterX;
 extern u16 gBattleScriptSortCenterY;
 typedef struct S { u8 pad0[0x208]; s32 f208; u8 pad1[0xc4]; u8 *f2d0; } S;
 typedef struct T { u8 pad[0x114]; u16 h114; u8 pad2[0xe]; u32 *f124; } T;
-s32 func_020d9a68(S *s)
+s32 BattleScriptNative_SortOrReplaceUnitList(S *s)
 {
     T *t;
     u32 buf[12];

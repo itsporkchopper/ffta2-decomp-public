@@ -9,10 +9,10 @@ extern St *func_020f21b8(u32);
 extern s32 SystemData_GetTable(s32);
 extern void *func_020cb288(u32);
 extern void SaveData_PackSceneEntryParameters(void *, void *);
-extern void func_020f3870(u32, u32, s32);
+extern void MenuWidget_UpdateEntryMappedFlagsAndBytes(u32, u32, s32);
 extern void MenuWidget_TransitionEntryState(u32, s32, void *);
 extern s32 func_020f22b0(St *);
-extern s32 func_020f2288(St *);
+extern s32 MenuWidget_HasEntryResultCodeTwoOrThree(St *);
 extern void func_020f3aa4(void *, s32);
 extern void SaveData_SetFlag(u32, s32);
 
@@ -72,7 +72,7 @@ e2:
         n = 1;
     }
     if (go != 0) {
-        func_020f3870(id, st->b3, 0);
+        MenuWidget_UpdateEntryMappedFlagsAndBytes(id, st->b3, 0);
     }
     MenuWidget_TransitionEntryState(id, 0xa, list);
     data_0211e47c.h4 = id;
@@ -84,7 +84,7 @@ b3:
     st = func_020f21b8(buf[i]);
     if (func_020f22b0(st) == 0) {
         go = 1;
-    } else if (func_020f2288(st) == 0) {
+    } else if (MenuWidget_HasEntryResultCodeTwoOrThree(st) == 0) {
         flag = 0;
     }
     i++;
@@ -106,7 +106,7 @@ b4:
                 go = 0;
             }
             if (go != 0) {
-                func_020f3870(t, st->b3, 0);
+                MenuWidget_UpdateEntryMappedFlagsAndBytes(t, st->b3, 0);
             }
             MenuWidget_TransitionEntryState(t, 0xb, list);
             st->state = 4;

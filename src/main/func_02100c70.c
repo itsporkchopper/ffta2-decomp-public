@@ -3,7 +3,7 @@
 
 extern s32 func_020f60cc(void);
 extern s32 MenuWidget_CollectFilteredEntryIdsThunk(s32, u16 *, s32);
-extern void func_020fbf80(u16);
+extern void MenuWidget_MarkRepresentativeEntryGroupFlaggedIfSummaryState2Or3(u16);
 extern void MenuWidget_ApplyEntryGroupResultCountdown(u16);
 extern void SaveData_UpdateFlaggedEntryCount(void);
 extern void func_020f60e8(void);
@@ -27,7 +27,7 @@ s32 func_02100c70(void)
             i = r4;
             goto cond;
         body:
-            func_020fbf80(buf[i]);
+            MenuWidget_MarkRepresentativeEntryGroupFlaggedIfSummaryState2Or3(buf[i]);
             MenuWidget_ApplyEntryGroupResultCountdown(buf[i]);
             i++;
         cond:

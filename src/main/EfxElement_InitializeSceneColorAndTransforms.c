@@ -55,7 +55,7 @@ typedef struct {
     u8 pe8[0x100];
     s32 f1e8;
 } Z;
-extern u32 data_0211dbec[];
+extern u32 gEfxElementSceneOffsetAndCaptureControl[];
 extern D data_02128308;
 extern u32 data_0212830c[];
 extern G *gEfxCurrentInstance;
@@ -97,7 +97,7 @@ BOOL EfxElement_InitializeSceneColorAndTransforms(O *o)
     }
     EfxElement_ApplySceneColorAndTransforms(o);
     if (r->ff0 != 0) goto ret;
-    if (data_0211dbec[1] == 0) goto ret;
+    if (gEfxElementSceneOffsetAndCaptureControl[1] == 0) goto ret;
     if (data_02128308.f0 != 0) goto ret;
     if (data_02128308.f34 != 0x1f) goto ret;
     n = 0;

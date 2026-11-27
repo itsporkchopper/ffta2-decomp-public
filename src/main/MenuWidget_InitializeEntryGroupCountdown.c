@@ -9,7 +9,7 @@ extern T *func_020cb288(u32 id);
 extern u32 MenuWidget_GetEntryInitialDayCountdown(u32 id);
 extern s32 MenuWidget_BuildEntryGroupSummaryFromRecords(u32 id, W *w);
 extern s32 func_020f22b0(R *r);
-extern void func_020f42f0(u32 id, u32 v);
+extern void MenuWidget_InitializeEntryMemberEvaluationCountdown(u32 id, u32 v);
 extern void func_020f6208(void);
 extern void func_020f62d4(void);
 extern void MI_CpuFill8(void *p, s32 v, u32 n);
@@ -46,7 +46,7 @@ b0:
         if (func_020f22b0(x) != 0) {
             x->b1 = v;
         } else {
-            func_020f42f0(p[k], v);
+            MenuWidget_InitializeEntryMemberEvaluationCountdown(p[k], v);
         }
     }
     k++;

@@ -6,7 +6,7 @@ extern void *func_020f21b8(u32 id);
 extern T *func_020cb288(u32 id);
 extern s32 func_020f222c(void *r);
 extern s32 MenuWidget_BuildEntryGroupSummaryFromRecords(u32 id, W *w);
-extern void func_020f3dbc(u32 id, s32 a, s32 b);
+extern void MenuWidget_ClearEntryMappingsAndApplyGroupSaveOperations(u32 id, s32 a, s32 b);
 extern void MenuWidget_ApplyEntryGroupDayCountdownAndResetMembers(u32 id, s32 v);
 void func_020f4518(u32 id)
 {
@@ -23,7 +23,7 @@ void func_020f4518(u32 id)
     p = w.l;
     goto c0;
 b0:
-    func_020f3dbc(p[k], 0, 1);
+    MenuWidget_ClearEntryMappingsAndApplyGroupSaveOperations(p[k], 0, 1);
     k++;
 c0:
     if (k < w.b1) goto b0;

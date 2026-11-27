@@ -1,6 +1,6 @@
 #include "types.h"
-extern s32 func_020f41ec();
+extern s32 MenuWidget_ApplyEntryGroupStateSaveOperations();
 s32 func_020f5574()
 {
-    return func_020f41ec();
+    return MenuWidget_ApplyEntryGroupStateSaveOperations();
 }

@@ -12,7 +12,7 @@ extern u32 func_020f37a8(u32 id, s32 f);
 extern void SaveData_SetByteVariable(u16 a, u32 b);
 extern void SaveData_SetFlag(u16 a, u32 b);
 #pragma opt_loop_invariants off
-void func_020f3870(u32 id, u32 val, s32 flag)
+void MenuWidget_UpdateEntryMappedFlagsAndBytes(u32 id, u32 val, s32 flag)
 {
     S *s = (S *)(SaveData_GetMainBlock() + 0x3390);
     R *r;
@@ -36,7 +36,7 @@ void func_020f3870(u32 id, u32 val, s32 flag)
     }
     r = func_020f21b8(id);
     if (flag != 0) {
-        if (r->b3 != 0) func_020f3870(id, val, 0);
+        if (r->b3 != 0) MenuWidget_UpdateEntryMappedFlagsAndBytes(id, val, 0);
     } else {
         r->b3 = 0;
     }

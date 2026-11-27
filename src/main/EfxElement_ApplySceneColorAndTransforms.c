@@ -30,7 +30,7 @@ typedef struct {
     V4 v1;
     V4 v2;
 } O;
-extern s32 data_0211dbec;
+extern s32 gEfxElementSceneOffsetAndCaptureControl;
 extern G *gEfxCurrentInstance;
 extern u32 Curve_EvaluateColorChannels(void *p, u32 v);
 extern void Curve_EvaluateVector(V4 *out, void *p, u32 v);
@@ -130,20 +130,20 @@ void EfxElement_ApplySceneColorAndTransforms(O *o)
     Curve_EvaluateVector(&b2, (u8 *)r + 0xc8, o->f28);
     o->v2 = b2;
     {
-        s32 x = fxm(o->v1.v[1], data_0211dbec);
-        s32 y = fxm(o->v1.v[0], data_0211dbec);
+        s32 x = fxm(o->v1.v[1], gEfxElementSceneOffsetAndCaptureControl);
+        s32 y = fxm(o->v1.v[0], gEfxElementSceneOffsetAndCaptureControl);
         Map_SetLayerOffsets(0, (s16)(y >> 12), (s16)(-x >> 12));
     }
     Map_SetLayerRotation(0, (u16)o->v2.v[2]);
     if (*((u8 *)r + 0x102) != 0) {
-        s32 x = fxm(o->v1.v[1], data_0211dbec);
-        s32 y = fxm(o->v1.v[0], data_0211dbec);
+        s32 x = fxm(o->v1.v[1], gEfxElementSceneOffsetAndCaptureControl);
+        s32 y = fxm(o->v1.v[0], gEfxElementSceneOffsetAndCaptureControl);
         Map_SetLayerOffsets(1, (s16)(y >> 12), (s16)(-x >> 12));
         Map_SetLayerRotation(1, (u16)o->v2.v[2]);
     }
     if (*((u8 *)r + 0x100) != 0) {
-        s32 x = fxm(o->v1.v[1], data_0211dbec);
-        s32 y = fxm(o->v1.v[0], data_0211dbec);
+        s32 x = fxm(o->v1.v[1], gEfxElementSceneOffsetAndCaptureControl);
+        s32 y = fxm(o->v1.v[0], gEfxElementSceneOffsetAndCaptureControl);
         Battle_SetDrawViewOffset((s16)(y >> 12), (s16)(-x >> 12));
         Battle_SetDrawViewRoll((u16)o->v2.v[2]);
     }
@@ -151,8 +151,8 @@ void EfxElement_ApplySceneColorAndTransforms(O *o)
         return;
     }
     {
-        s32 x = fxm(o->v1.v[1], data_0211dbec);
-        s32 y = fxm(o->v1.v[0], data_0211dbec);
+        s32 x = fxm(o->v1.v[1], gEfxElementSceneOffsetAndCaptureControl);
+        s32 y = fxm(o->v1.v[0], gEfxElementSceneOffsetAndCaptureControl);
         Scene3D_SetProjectionOffsets(y >> 12, -x >> 12);
     }
     Scene3D_SetProjectionRoll((u16)o->v2.v[2]);

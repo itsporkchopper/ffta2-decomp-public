@@ -6,7 +6,7 @@ extern s32 EventScript_GetSceneActionMode(void);
 extern void func_02091c14(void);
 extern s32 func_0209177c(void);
 extern void MenuWidget_ApplyEntryGroupResult(u32 a, u8 *b, s32 c);
-s32 func_0209e200(void) {
+s32 EventScript_OpApplyEntryGroupResult(void) {
     u32 a = EventScript_GetSceneResourceEntryId();
     u8 *b = func_020bca7c();
     if (a != 0) {

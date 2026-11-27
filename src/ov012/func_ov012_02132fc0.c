@@ -26,7 +26,7 @@ extern void EventScript_DestroyQueueTask(void);
 extern s32 SystemData_PollLoads(void);
 extern s32 SystemData_GetEntryResourceRecord(s32);
 extern s32 func_020cb288(s32);
-extern void func_020f5514(s32, s32);
+extern void MenuWidget_StartEntryGroupDayCountdownThunk(s32, s32);
 extern void SystemData_FreeTable(s32);
 extern void Scene_StopRuntimeTasks(void);
 extern void MsgGroup_Unload(s32);
@@ -92,7 +92,7 @@ void func_ov012_02132fc0(u32 *self) {
         if (SystemData_PollLoads() == 0) return;
         a = SystemData_GetEntryResourceRecord(1);
         b = func_020cb288(1);
-        func_020f5514(1, 1);
+        MenuWidget_StartEntryGroupDayCountdownThunk(1, 1);
         EventScript_ResetAndSelectSceneResources(1, a, b);
         func_02093e0c(0x67);
         EventScript_Enqueue(0);

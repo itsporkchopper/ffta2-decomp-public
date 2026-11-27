@@ -8,7 +8,7 @@ extern G data_02132208;
 extern A data_0211e770;
 extern H data_02132280;
 extern const Tab gMenuGraphicsAnimatedSubSpriteYPositions;
-extern s32 func_020978fc(void);
+extern s32 MenuGraphics_GetSavedSubTilemapVariant(void);
 extern s32 func_020d3a5c(void);
 extern void TransferQueue_Push(s32 a, s32 b, void *c, s32 d);
 extern s32 Graphics_IsScreenFadeComplete(s32 a);
@@ -16,7 +16,7 @@ extern void MenuGraphics_DrawSubSprites(s32 a, void *b, s32 c, s32 d, s32 e, s32
 extern void G2x_SetBlendAlpha_(u32 a, s32 b, s32 c, s32 d, s32 e);
 void MenuGraphics_UpdateSubPaletteAndSpriteAnimation(void)
 {
-    s32 m = func_020978fc();
+    s32 m = MenuGraphics_GetSavedSubTilemapVariant();
     u16 *p;
     u32 pos;
     u32 idx;

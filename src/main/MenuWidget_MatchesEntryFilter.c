@@ -21,7 +21,7 @@ extern F *func_020f21b8(u32 id);
 extern C2 *func_020cb288(u32 id);
 extern s32 MenuWidget_BuildEntryGroupSummaryFromSceneParameters(u32 id, S *o, u16 *src);
 extern s32 MenuWidget_BuildEntryGroupSummaryFromRecords(u32 id, S *o);
-extern s32 func_020f2288(F *p);
+extern s32 MenuWidget_HasEntryResultCodeTwoOrThree(F *p);
 extern s32 func_020f2214(F *p);
 extern s32 func_020f2330(F *p);
 extern s32 func_020f513c(u32 id);
@@ -76,18 +76,18 @@ s32 MenuWidget_MatchesEntryFilter(u32 mask, s32 id, s32 flag, u16 *src)
     }
     if (q->lo == 6) {
         if (mask & 0x800) {
-            if (func_020f2288(q) != 0) return 1;
+            if (MenuWidget_HasEntryResultCodeTwoOrThree(q) != 0) return 1;
         }
         if (mask & 0x1000) {
-            if (func_020f2288(q) == 0) return 1;
+            if (MenuWidget_HasEntryResultCodeTwoOrThree(q) == 0) return 1;
         }
     }
     if (q->lo == 8) {
         if (mask & 0x8000) {
-            if (func_020f2288(q) != 0) return 1;
+            if (MenuWidget_HasEntryResultCodeTwoOrThree(q) != 0) return 1;
         }
         if (mask & 0x10000) {
-            if (func_020f2288(q) == 0) return 1;
+            if (MenuWidget_HasEntryResultCodeTwoOrThree(q) == 0) return 1;
         }
     }
     if (src != 0) {

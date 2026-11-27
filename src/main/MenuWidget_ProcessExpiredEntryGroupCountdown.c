@@ -7,7 +7,7 @@ extern R *func_020f21b8(u32 id);
 extern s32 func_020f2330(R *r);
 extern s32 MenuWidget_BuildEntryGroupSummaryFromRecords(u32 id, W *w);
 extern void MenuWidget_TransitionEntryState(u32 id, u32 a, u32 b);
-extern void func_020f41ec(u32 id);
+extern void MenuWidget_ApplyEntryGroupStateSaveOperations(u32 id);
 void MenuWidget_ProcessExpiredEntryGroupCountdown(u32 id, s32 flag)
 {
     W w;
@@ -26,5 +26,5 @@ c:
         if (k < n) goto b;
     }
     if (flag == 0) return;
-    func_020f41ec(id);
+    MenuWidget_ApplyEntryGroupStateSaveOperations(id);
 }

@@ -13,7 +13,7 @@ extern E data_02132344[];
 extern s32 data_02132240;
 
 extern void MI_CpuFill8(void *, s32, s32);
-extern s32 func_020978fc(void);
+extern s32 MenuGraphics_GetSavedSubTilemapVariant(void);
 extern void MenuGraphics_BeginResourceLoad(void *, s32, s32);
 extern s32 MenuGraphics_FinishTilemapLoad(void *);
 extern void MenuGraphics_UpdateSubTilemapSectionMasks(void);
@@ -41,7 +41,7 @@ void MenuGraphics_LoadSubTilemapsTask(W *w)
     MI_CpuFill8(data_02132344, 0, 0x28);
     data_021322cc[3].f1c = -1;
     data_021322cc[3].f20 = 5;
-    if (func_020978fc() == 0) {
+    if (MenuGraphics_GetSavedSubTilemapVariant() == 0) {
         MenuGraphics_BeginResourceLoad(data_021322cc, 0x15, 2);
         ((volatile R *)0x4001000)->f = 1;
     } else {

@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { u8 lo : 4; u8 f : 3; } F;
-s32 func_020f2288(F *p)
+s32 MenuWidget_HasEntryResultCodeTwoOrThree(F *p)
 {
     switch (p->f) {
     case 2: case 3:

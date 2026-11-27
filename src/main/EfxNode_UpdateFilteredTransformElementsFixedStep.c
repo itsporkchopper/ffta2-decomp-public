@@ -11,7 +11,7 @@ extern L *gEfxCurrentNode;
 extern Y *EfxTransform_Find(s32 id, s32 h);
 extern void EfxNode_UpdateElementsFixedStep(L *l);
 
-void func_0202fe54(void)
+void EfxNode_UpdateFilteredTransformElementsFixedStep(void)
 {
     L *l = data_02128b80->head;
     L *nx;

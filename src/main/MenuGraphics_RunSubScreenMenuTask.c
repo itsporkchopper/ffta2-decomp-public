@@ -84,7 +84,7 @@ extern s32 UnitRoster_CountUnits(void);
 extern s32 func_020f638c(void);
 extern s32 Auction_GetEffectiveAssignmentCode(s32 a);
 extern s32 func_020f6290(void);
-extern s32 func_020f61ec(void);
+extern s32 SaveData_GetFlaggedEntryCount(void);
 extern s32 MsgGroup_GetLoadState(s32 a);
 extern void Obj_DestroyById(void *p);
 extern s32 SaveData_GetCalendarDayIndex(void);
@@ -276,7 +276,7 @@ c1:
             if ((u32)i < 0x14) goto b4;
             MenuGraphics_DrawSubDecimalDigits(m, P[0x42 / 2], P[0x44 / 2], P[0x46 / 2], 2, 0, -1);
             MenuGraphics_DrawSubDecimalDigits(func_020f6290(), P[0x48 / 2], P[0x4a / 2], P[0x4c / 2], 3, 0, -1);
-            n = func_020f61ec();
+            n = SaveData_GetFlaggedEntryCount();
             if ((u32)n >= 0x12c) {
                 n = 0x12c;
                 MenuGraphics_DrawSubSprites(-1, data_021319bc.f0c + 0xd0, 0x8a, 0x60, 0, 0, -1, 0);

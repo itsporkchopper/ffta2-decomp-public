@@ -1,7 +1,7 @@
 #include "types.h"
 extern void EventScript_GetSceneResourceEntryId(void);
 extern void MenuWidget_ClearFlaggedEntryDayCountdown(void);
-s32 func_0209f6cc(u8 *self, u8 *cmd) {
+s32 EventScript_OpClearFlaggedEntryDayCountdown(u8 *self, u8 *cmd) {
     if ((u16)(cmd[2] | (cmd[3] << 8)) == 0) {
         EventScript_GetSceneResourceEntryId();
     }

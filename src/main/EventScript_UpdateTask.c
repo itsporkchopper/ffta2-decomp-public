@@ -46,7 +46,7 @@ extern void func_0208580c(s32);
 extern void func_0209c6ec(void);
 extern u8 *Battle_GetContext(void);
 extern F *func_020bca7c(void);
-extern void func_0206d94c(s32);
+extern void Battle_ReleaseContextCreationGate(s32);
 extern void EventScript_RemoveUnitsByMode(u32, u32);
 extern s32 UnitActor_AreAllQueuesEmpty(u8 *);
 extern s32 UnitActor_IsQueueEmptyByUnit(u8 *, u32);
@@ -198,7 +198,7 @@ void EventScript_UpdateTask(A *a)
             t->fd = 1;
             return;
         }
-        func_0206d94c(func_020bca7c()->f10);
+        Battle_ReleaseContextCreationGate(func_020bca7c()->f10);
         return;
     case 30:
         if (t->f1c != 0) {

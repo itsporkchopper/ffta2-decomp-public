@@ -57,7 +57,7 @@ extern u8 *gEfxCurrentSequenceSlots;
 extern u8 *data_02128b80;
 extern void Efx_CopyInstanceStateToContext(P *);
 extern void EfxTransform_UpdateAll(u32);
-extern void func_0202fe54(void);
+extern void EfxNode_UpdateFilteredTransformElementsFixedStep(void);
 extern s32 Efx_UpdateSequenceContexts(u32);
 extern void Efx_ClearSequencesAndRequestHandleRelease(void);
 extern void Efx_SelectSequenceResource(u32);
@@ -112,7 +112,7 @@ body:
     case 1:
         if (f != 0) {
             EfxTransform_UpdateAll(0);
-            func_0202fe54();
+            EfxNode_UpdateFilteredTransformElementsFixedStep();
             goto skip;
         }
     top:

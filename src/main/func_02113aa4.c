@@ -1,6 +1,6 @@
 #include "types.h"
-extern s32 func_020dfb84();
+extern s32 UiWindow_GetFiveChoiceIndexIfAbsent();
 s32 func_02113aa4()
 {
-    return func_020dfb84();
+    return UiWindow_GetFiveChoiceIndexIfAbsent();
 }

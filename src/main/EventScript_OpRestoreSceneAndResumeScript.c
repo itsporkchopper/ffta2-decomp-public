@@ -32,7 +32,7 @@ extern s32 func_020918f4(void);
 extern void EventScript_SetSceneResumeFlag(s32 a);
 extern void func_020894f8(s32 a);
 extern void MapCursor_SetSuspended(s32 a);
-s32 func_0209f178(S *self, u8 *cmd) {
+s32 EventScript_OpRestoreSceneAndResumeScript(S *self, u8 *cmd) {
     switch (cmd[2]) {
     case 0: {
         u8 b[2];

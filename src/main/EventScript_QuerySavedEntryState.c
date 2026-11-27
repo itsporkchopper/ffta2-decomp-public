@@ -1,6 +1,6 @@
 #include "types.h"
 extern s32 MenuWidget_GetSavedEntryState();
-s32 func_02113ae4()
+s32 EventScript_QuerySavedEntryState()
 {
     return MenuWidget_GetSavedEntryState();
 }

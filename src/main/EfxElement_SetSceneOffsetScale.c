@@ -1,6 +1,6 @@
 #include "types.h"
-extern struct { s32 a, b; } data_0211dbec;
+extern struct { s32 a, b; } gEfxElementSceneOffsetAndCaptureControl;
 void EfxElement_SetSceneOffsetScale(s32 v)
 {
-    data_0211dbec.a = v;
+    gEfxElementSceneOffsetAndCaptureControl.a = v;
 }

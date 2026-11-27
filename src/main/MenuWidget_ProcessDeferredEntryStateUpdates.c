@@ -11,7 +11,7 @@ extern void *SystemData_GetTable(s32 n);
 extern void MenuWidget_InitializeEntryGroupCountdown(u32 id, u32 v);
 extern void MenuWidget_AdvanceAllEntryCalendarStates(void);
 extern void MenuWidget_RefreshEntryConditionState(u32 id);
-extern void func_020f3870(u32 a, u32 b, u32 c);
+extern void MenuWidget_UpdateEntryMappedFlagsAndBytes(u32 a, u32 b, u32 c);
 extern void MenuWidget_CompactSavedEntryStateOrders(u32 i);
 extern void func_020f6208(void);
 extern void func_020f62d4(void);
@@ -61,7 +61,7 @@ c3:
         goto c4;
 b4:
         q = (Q *)(p + 4);
-        func_020f3870(q[i].h, q[i].b2, q[i].b3);
+        MenuWidget_UpdateEntryMappedFlagsAndBytes(q[i].h, q[i].b2, q[i].b3);
         i++;
 c4:
         if ((s32)i < p[3]) goto b4;

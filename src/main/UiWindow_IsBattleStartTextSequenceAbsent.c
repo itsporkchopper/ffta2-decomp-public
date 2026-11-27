@@ -2,7 +2,7 @@
 
 extern s32 gUiWindows[];
 
-s32 func_020dfa9c(void)
+s32 UiWindow_IsBattleStartTextSequenceAbsent(void)
 {
     switch (gUiWindows[15]) {
     default: return 0;
