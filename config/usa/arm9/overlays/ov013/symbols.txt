@@ -158,7 +158,12 @@ gWirelessFoundParentCount kind:bss addr:0x0213d14c
 gWirelessUserGameInfo kind:bss addr:0x0213d150
 gWirelessConnectionPhaseBlocked kind:bss addr:0x0213d168
 gWirelessSelectedParentIndex kind:bss addr:0x0213d16c
-data_ov013_0213d170 kind:bss addr:0x0213d170
+gWirelessHandshakeSendUpdatePending kind:bss addr:0x0213d170
+data_ov013_0213d174 kind:bss addr:0x0213d174
+gWirelessHandshakeSendSessionCounterStamp kind:bss addr:0x0213d178
+data_ov013_0213d17a kind:bss addr:0x0213d17a
+gWirelessHandshakeSendStage kind:bss addr:0x0213d17c
+data_ov013_0213d17d kind:bss addr:0x0213d17d
 gWirelessHandshakeParentData kind:bss addr:0x0213d184
 gWirelessHandshakeChildData kind:bss addr:0x0213d188
 gWirelessHandshakeStarted kind:bss addr:0x0213d18c
