@@ -1,0 +1,40 @@
+param	EfxElement_DrawSpriteResource|param:EfxElement_DrawSpriteResource|o	element	keep	This parameter supplies the element state and resource pointer and is forwarded as the first argument on both release paths.
+param	EfxElement_DrawSpriteResource|param:EfxElement_DrawSpriteResource|arg	releaseArgument	keep	The original preserves this second incoming argument and forwards it unchanged to EfxElement_ReleaseThunk on both release paths.
+local	EfxElement_DrawSpriteResource|local:EfxElement_DrawSpriteResource:line76|w	drawWorkspace	keep	This local combines the four modulation bytes with the complete sprite draw parameters used by either playback branch.
+local	EfxElement_DrawSpriteResource|local:EfxElement_DrawSpriteResource:line77|q	resourceParameters	keep	This pointer is loaded from element offset 0x10 and supplies the relocated sprite resources and their packed playback settings.
+local	EfxElement_DrawSpriteResource|local:EfxElement_DrawSpriteResource:line139|r	sequenceEntry	keep	This scoped pointer receives the sequence entry supplying its frame halfword and two signed coordinate-offset words.
+local	EfxElement_DrawSpriteResource|local:EfxElement_DrawSpriteResource:line79|delta	projectedPositionDelta	keep	This signed local is the rounded Y contribution minus the rounded Z contribution passed with position-delta X to the angle calculation.
+field	EfxElement_DrawSpriteResource|field:O.q|q	resourceParameters	keep	The element word at offset 0x10 points to the resource configuration whose sprite keys and relocated pointers control drawing.
+field	EfxElement_DrawSpriteResource|field:O.f28|f28	evaluationIndex	keep	The common updater assigns its whole or modulus-adjusted evaluation index here and this renderer uses it for curve evaluation and direct frame advancement.
+field	EfxElement_DrawSpriteResource|field:O.f90|f90	positionDeltaX	keep	The common updater integrates this signed X component into local position and the renderer passes it as the first FX_Atan2Idx argument.
+field	EfxElement_DrawSpriteResource|field:O.f94|f94	positionDeltaY	keep	The common updater integrates this signed Y component into local position and this path multiplies it by literal 0xddb before direction projection.
+field	EfxElement_DrawSpriteResource|field:O.f98|f98	positionDeltaZ	keep	The common updater integrates this signed Z component into local position and this path subtracts its rounded literal-0x800 contribution.
+field	EfxElement_DrawSpriteResource|field:O.ff8|ff8	rotationZIndex	keep	The sprite updater builds rotation from the vector at 0xf0 and the renderer uses this third word as the indexed Z angle after optional direction alignment.
+field	EfxElement_DrawSpriteResource|field:O.b256|b256	flipX	keep	The original byte load contributes only its low bit to draw flag 0x10 which the receiver uses to negate vertex X coordinates.
+field	EfxElement_DrawSpriteResource|field:O.b257|b257	flipY	keep	The original byte load contributes only its low bit to draw flag 0x20 which the receiver uses to negate vertex Y coordinates.
+field	EfxElement_DrawSpriteResource|field:O.b258|b258	frameIndexOffset	keep	This byte offsets the direct frame halfword unless it equals the existing 0xff sentinel.
+field	EfxElement_DrawSpriteResource|field:Q.b130|b130	spriteResourceKey	keep	The relocation helper resolves resource kind 0x50 using this byte and the original draw path rejects its zero value.
+field	EfxElement_DrawSpriteResource|field:Q.b131|b131	spriteSequenceResourceKey	keep	The relocation helper resolves resource kind 0x51 using this byte and its nonzero value selects sequence playback.
+field	EfxElement_DrawSpriteResource|field:Q.f134|f134	spriteResource	keep	The relocation helper writes the sprite resource here and both branches pass it to Efx_DrawSpriteResourceFrame.
+field	EfxElement_DrawSpriteResource|field:Q.f138|f138	spriteSequenceResource	keep	The relocation helper writes the sequence resource here and sequence playback passes it with the element playback-state bytes to the named entry accessor.
+field	EfxElement_DrawSpriteResource|field:Qf.f2|f2	releaseWhenFrameUnavailable	keep	When wrapping is disabled this bit gates release after Efx_DrawSpriteResourceFrame returns zero without a usable frame.
+field	EfxElement_DrawSpriteResource|field:Qf.f3|f3	wrapFrameIndex	keep	This bit passes frame-lookup mode one which applies modulus at or beyond the frame count and returns before the direct release test.
+field	EfxElement_DrawSpriteResource|field:Qf.f5|f5	alignRotationToPositionDelta	keep	This bit enables the projected position-delta angle update with reuse of the saved angle when the original magnitude test is below five.
+field	EfxElement_DrawSpriteResource|field:Qf.f11|f11	advanceFrameWithEvaluationIndex	keep	This bit selects the unsigned evaluation index shifted right by one as the initial direct-playback frame halfword.
+field	EfxElement_DrawSpriteResource|field:S.f30|f30	frameOffsetX	keep	The sequence X word or direct-playback zero is added to each frame vertex X coordinate by the draw receiver.
+field	EfxElement_DrawSpriteResource|field:S.f34|f34	frameOffsetY	keep	The sequence Y word or direct-playback zero is added to each frame vertex Y coordinate by the draw receiver.
+field	EfxElement_DrawSpriteResource|field:S.f38|f38	transformMatrix	keep	This pointer addresses the element transform at 0x1f8 whose basis and translation words the receiver uses to build its submitted matrix.
+field	EfxElement_DrawSpriteResource|field:S.col|col	spriteColor	keep	The color multiplier writes all four bytes and the receiver combines them with each sprite frame color before primitive submission.
+field	EfxElement_DrawSpriteResource|field:S.f40|f40	frameIndex	keep	This halfword carries the direct or sequence frame index to Efx_GetSpriteFrameByIndex without changing existing narrowing.
+field	EfxElement_DrawSpriteResource|field:S.b0|b0	useCameraAxes	keep	This bit selects normalized scene-view columns for vertex construction and the third column as the rotation axis.
+field	EfxElement_DrawSpriteResource|field:S.b4|b4	flipX	keep	The receiver tests this exact bit to negate all four vertex X coordinates.
+field	EfxElement_DrawSpriteResource|field:S.b5|b5	flipY	keep	The receiver tests this exact bit to negate all four vertex Y coordinates.
+field	EfxElement_DrawSpriteResource|field:S.b6|b6	useFixedDepth	keep	The receiver tests this exact bit to replace matrix translation Z with literal 0x14000 in either transform branch.
+field	EfxElement_DrawSpriteResource|field:S.b7|b7	reverseTextureU	keep	In the ordinary-transform branch this bit reverses the four texture U operands while leaving the other coordinate ordering unchanged.
+field	EfxElement_DrawSpriteResource|field:W.col|col	colorModulation	keep	EfxElement_InitColorModulation fills these four bytes and they modulate the element color through Color_MultiplyRgbaBytes.
+field	EfxElement_DrawSpriteResource|field:W.s|s	drawParameters	keep	This embedded 0x54-byte record is populated on both playback paths and passed to Efx_DrawSpriteResourceFrame.
+type	EfxElement_DrawSpriteResource|type|O	EfxSpriteElementDrawView	keep	This partial element view exposes the resource pointer, evaluation index and sprite-specific state while all omitted regions remain unchanged.
+type	EfxElement_DrawSpriteResource|type|Q	EfxSpriteResourceParametersView	keep	This partial resource view exposes the two sprite keys, relocated pointers and draw configuration without claiming the omitted contents.
+type	EfxElement_DrawSpriteResource|type|Qf	EfxSpriteResourceFlagView	keep	This overlapping view exposes the original packed halfword at resource offset 0x12c while preserving every declared bit width.
+type	EfxElement_DrawSpriteResource|type|S	EfxSpriteFrameDrawParameters	keep	This existing 0x54-byte stack record matches the complete parameter layout consumed by the sprite-frame renderer with opaque members retained.
+type	EfxElement_DrawSpriteResource|type|W	EfxSpriteDrawWorkspace	keep	This existing 0x58-byte stack workspace contains four modulation bytes followed by the complete 0x54-byte draw-parameter record.

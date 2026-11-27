@@ -24,13 +24,14 @@ Run one tools/selftest.sh and check its exit before committing tools.
 Commit tools and docs separately from src. Run one tools/land.sh gate
 without pushing. Keep the verdict rows as the durable evidence.
 
-The first thirty-six landings covered 4838 verified aliases.
-The thirty-seventh adds 19 global names and 80 scoped bindings.
-Sixteen BSS boundaries retain the original linked reservation. The tree has
-9538/9987 global names and 12417 scoped bindings.
+The first thirty-seven landings covered 4857 verified aliases.
+The thirty-eighth adds 38 global names and 80 scoped bindings.
+Forty-one BSS boundaries retain the original linked reservation. The tree has
+9576/10028 global names and 12497 scoped bindings.
 Verdict tables are under docs/research/names/. Use rebind.py for scoped maps.
 
-The next wave audits twelve exact BSS extents in
-bulk_bss_boundary_audit_03/ and four functions in bulk_held_context_09/.
+The next wave audits eleven BSS extents in bulk_bss_boundary_audit_04/
+and two newly connected objects in bulk_data_29/.
+Three callable assembly labels are verified in bulk_labels_01/.
 OV000 has one held duplicate RNG function.
 Run names.py stale before reusing packs.

@@ -1,0 +1,3 @@
+func	func_0206b194	ScriptBuiltin_SetPrimaryTextArgumentOpcode15F	keep	Original builtin slot 83 has opcode 0x15f and forwards the single integer from data_0211c638 unchanged to Text_SetPrimaryArgument at gEventScriptState+0x14 before returning 2.
+func	func_0206b1f8	ScriptBuiltin_SetPrimaryTextArgumentOpcode162	keep	Original builtin slot 85 has opcode 0x162 and forwards the single integer from data_0211c640 to the same full-word primary-text destination before returning 2.
+func	func_02113c54	EventScript_IsSegmentedTextPanelExitRequested	keep	Original value-query slot 35 returns exactly zero or one from the segmented-panel exit-request word that the input-fade task clears at startup and sets after fading.
