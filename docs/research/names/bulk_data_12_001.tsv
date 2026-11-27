@@ -1,0 +1,78 @@
+data	data_0211b63a	gUiWindowItemRewardRowElementIds	keep	PopulateItemRewardRow iterates all three halfword element IDs in the six-byte owner to select the visible row tree.
+data	data_0211b650	gUiWindowItemRewardSelectionThresholds	keep	SelectAndRequestItemRewards tests all four halfword thresholds in the complete eight-byte array when choosing its selection range.
+data	data_0211b658	gUiWindowItemRewardCounterVariableIds	keep	The selector uses all three halfwords in this six-byte owner as save byte-variable IDs for the reward-position counters.
+data	data_0211d948	gScriptBuiltinUnitBattleSlotProperty56WriteArgumentFormat	keep	The complete eight-byte format decodes unit and value before storing into the backing field exposed by battle-slot property 56.
+data	data_0211d950	gScriptBuiltinUnitBattleSlotProperty57WriteArgumentFormat	keep	The complete eight-byte format decodes unit and value before storing into the backing field exposed by battle-slot property 57.
+data	data_0211d958	gScriptBuiltinUnitBattleSlotProperty65IndexedByteWriteArgumentFormat	keep	The full eight-byte format decodes unit, destination and value before property 65 indexes the guarded byte store.
+data	data_0211d960	gScriptBuiltinUnitBattleSlotProperty64IndexedWriteArgumentFormat	keep	The eight-byte format decodes unit, unchecked index and value before writing into the property-64 byte storage.
+data	data_0211d968	gScriptBuiltinUnitBattleSlotProperty59WriteArgumentFormat	keep	The complete eight-byte format decodes unit and value before storing into the backing field exposed by battle-slot property 59.
+data	data_0211d970	gScriptBuiltinSetFirstBattleRelationPartnerArgumentFormat	keep	The eight-byte format decodes the two units passed to Unit_SetFirstBattleRelationPartner under the existing execution guard.
+data	data_0211d978	gScriptBuiltinSetSecondBattleRelationPartnerArgumentFormat	keep	The eight-byte format decodes the two units passed to Unit_SetSecondBattleRelationPartner under the existing execution guard.
+data	data_0211d980	gScriptBuiltinUnitBattleSlotProperty60WriteArgumentFormat	keep	The complete eight-byte format decodes unit and value before storing into the backing field exposed by battle-slot property 60.
+data	data_0211d988	gScriptBuiltinUnitBattleSlotProperty61WriteArgumentFormat	keep	The complete eight-byte format decodes unit and value before storing into the backing field exposed by battle-slot property 61.
+data	data_0211d990	gScriptBuiltinUnitBattleSlotProperty62WriteArgumentFormat	keep	The complete eight-byte format decodes unit and value before storing into the backing field exposed by battle-slot property 62.
+data	data_0211d998	gScriptBuiltinGameDataOperation1688ArgumentFormat	keep	The eight-byte format belongs to opcode 1688 and decodes the two units used by its raw relation-encoding helper.
+data	data_0211d9a0	gScriptBuiltinCountActorsByUnitFlagMaskArgumentFormat	keep	The four-byte format decodes the selection mask used to count actor-list units through the existing unit-flag filters.
+data	data_0211d9a4	gScriptBuiltinTileToUnitWorldPositionArgumentFormat	keep	The full sixteen-byte format decodes unit, tile coordinates and three output addresses for tile-center coordinates and profile-derived height.
+data	data_0211d9b4	gScriptBuiltinGetUnitContextSelectedWeaponArgumentFormat	keep	The four-byte format decodes one unit before its weapon is selected with the current battle-context index.
+data	data_0211d9b8	gScriptBuiltinQueryIndexedTwoBitRecordArgumentFormat	keep	The eight-byte format decodes record and field indices before combining the selected adjacent two bits.
+data	data_0211d9c0	gScriptBuiltinUnitFlagRecordHighBitQueryArgumentFormat	keep	The four-byte format decodes the record index before testing the high bit of unit-flag-record byte six.
+data	data_0211d9c4	gScriptBuiltinGameDataOperation1700ArgumentFormat	keep	The four-byte format belongs to opcode 1700 and decodes the unit-flag-record index for its raw byte-seven read.
+data	data_0211d9c8	gScriptBuiltinUnequipFirstMatchingUnitItemArgumentFormat	keep	The eight-byte format decodes unit and item before the item narrows to a halfword for Unit_UnequipFirstMatchingItem.
+data	data_0211d9d0	gScriptBuiltinFindReciprocalFlagRelationPartnerArgumentFormat	keep	The four-byte format decodes the unit passed to Unit_FindReciprocalFlagRelationPartner.
+data	data_0211d9d4	gScriptBuiltinSetUnitReadinessToOneHundredArgumentFormat	keep	The four-byte format decodes the unit passed to Battle_SetUnitReadinessToOneHundred under the existing execution guard.
+data	data_0211d9d8	gScriptBuiltinClearUnitReadinessArgumentFormat	keep	The four-byte format decodes the unit passed to Battle_ClearUnitReadiness under the existing execution guard.
+data	data_0211d9dc	gScriptBuiltinClearUnitBattleRelationsArgumentFormat	keep	The four-byte format decodes the unit passed to Unit_ClearBattleRelations and retains that helper result.
+data	data_0211d9e0	gScriptBuiltinGameDataOperation1704ArgumentFormat	keep	The four-byte format belongs to opcode 1704 and decodes its fixed-record query index without assigning flag meaning.
+data	data_0211d9e4	gScriptBuiltinHasCollectedUnitWithinOneTileArgumentFormat	keep	The four-byte format decodes the unit passed to the self-excluding collected-unit predicate with Manhattan distance at most one.
+data	data_0211d9e8	gScriptBuiltinUnitTileFlagsMask18QueryArgumentFormat	keep	The four-byte format decodes one unit before its tile record word one is tested with mask eighteen after successful lookup.
+data	data_0211d9ec	gScriptBuiltinCompareUnitSurfaceHeightArgumentFormat	keep	The eight-byte format decodes unit and comparison height before comparing the unit surface height against the scaled argument.
+data	data_0211d9f4	gScriptBuiltinIsUnitTileTraversableArgumentFormat	keep	The eight-byte format decodes unit and two coordinates before Unit_IsTileTraversable receives their narrowed bytes.
+data	data_0211d9fc	gScriptBuiltinItemRecordQueryOperation2304ArgumentFormat	keep	The complete four-byte format decodes one item ID for opcode 2304 and its raw record-field query.
+data	data_0211da00	gScriptBuiltinGetItemSortKeyArgumentFormat	keep	The four-byte format decodes one item ID before reading the halfword at offset two also used by ItemMenu_CompareItemsBySortKey.
+data	data_0211da04	gScriptBuiltinItemRecordQueryOperation2306ArgumentFormat	keep	The complete four-byte format decodes one item ID for opcode 2306 and its raw record-field query.
+data	data_0211da08	gScriptBuiltinItemRecordQueryOperation2307ArgumentFormat	keep	The complete four-byte format decodes one item ID for opcode 2307 and its raw record-field query.
+data	data_0211da0c	gScriptBuiltinItemRecordQueryOperation2308ArgumentFormat	keep	The complete four-byte format decodes one item ID for opcode 2308 and its raw record-field query.
+data	data_0211da10	gScriptBuiltinItemRecordQueryOperation2309ArgumentFormat	keep	The complete four-byte format decodes one item ID for opcode 2309 and its raw record-field query.
+data	data_0211da14	gScriptBuiltinItemRecordQueryOperation2310ArgumentFormat	keep	The complete four-byte format decodes one item ID for opcode 2310 and its raw record-field query.
+data	data_0211da18	gScriptBuiltinItemRecordQueryOperation2311ArgumentFormat	keep	The complete four-byte format decodes one item ID for opcode 2311 and its raw record-field query.
+data	data_0211da1c	gScriptBuiltinItemRecordQueryOperation2312ArgumentFormat	keep	The complete four-byte format decodes one item ID for opcode 2312 and its raw record-field query.
+data	data_0211da20	gScriptBuiltinItemRecordQueryOperation2313ArgumentFormat	keep	The complete four-byte format decodes one item ID for opcode 2313 and its raw record-field query.
+data	data_0211da24	gScriptBuiltinItemRecordQueryOperation2314ArgumentFormat	keep	The complete four-byte format decodes one item ID for opcode 2314 and its raw record-field query.
+data	data_0211da28	gScriptBuiltinItemRecordQueryOperation2315ArgumentFormat	keep	The complete four-byte format decodes one item ID for opcode 2315 and its raw record-field query.
+data	data_0211da2c	gScriptBuiltinItemRecordQueryOperation2316ArgumentFormat	keep	The complete four-byte format decodes one item ID for opcode 2316 and its raw record-field query.
+data	data_0211da30	gScriptBuiltinItemRecordQueryOperation2317ArgumentFormat	keep	The complete four-byte format decodes one item ID for opcode 2317 and its raw record-field query.
+data	data_0211da34	gScriptBuiltinItemRecordQueryOperation2318ArgumentFormat	keep	The complete four-byte format decodes one item ID for opcode 2318 and its raw record-field query.
+data	data_0211da38	gScriptBuiltinItemRecordQueryOperation2319ArgumentFormat	keep	The complete four-byte format decodes one item ID for opcode 2319 and its raw record-field query.
+data	data_0211da3c	gScriptBuiltinItemRecordQueryOperation2320ArgumentFormat	keep	The complete four-byte format decodes one item ID for opcode 2320 and its raw record-field query.
+data	data_0211da40	gScriptBuiltinItemRecordQueryOperation2321ArgumentFormat	keep	The complete four-byte format decodes one item ID for opcode 2321 and its raw record-field query.
+data	data_0211da44	gScriptBuiltinItemRecordQueryOperation2322ArgumentFormat	keep	The complete four-byte format decodes one item ID for opcode 2322 and its raw record-field query.
+data	data_0211da48	gScriptBuiltinItemRecordQueryOperation2323ArgumentFormat	keep	The complete four-byte format decodes one item ID for opcode 2323 and its raw record-field query.
+data	data_0211da4c	gScriptBuiltinItemRecordQueryOperation2324ArgumentFormat	keep	The complete four-byte format decodes one item ID for opcode 2324 and its raw record-field query.
+data	data_0211da50	gScriptBuiltinItemRecordQueryOperation2325ArgumentFormat	keep	The complete four-byte format decodes one item ID for opcode 2325 and its raw record-field query.
+data	data_0211da54	gScriptBuiltinItemRecordQueryOperation2326ArgumentFormat	keep	The complete four-byte format decodes one item ID for opcode 2326 and its raw record-field query.
+data	data_0211da58	gScriptBuiltinItemRecordQueryOperation2327ArgumentFormat	keep	The complete four-byte format decodes one item ID for opcode 2327 and its raw record-field query.
+data	data_0211da5c	gScriptBuiltinItemRecordQueryOperation2328ArgumentFormat	keep	The complete four-byte format decodes one item ID for opcode 2328 and its raw record-field query.
+data	data_0211da60	gScriptBuiltinItemRecordQueryOperation2329ArgumentFormat	keep	The complete four-byte format decodes one item ID for opcode 2329 and its raw record-field query.
+data	data_0211da64	gScriptBuiltinItemRecordQueryOperation2330ArgumentFormat	keep	The complete four-byte format decodes one item ID for opcode 2330 and its raw record-field query.
+data	data_0211da68	gScriptBuiltinItemRecordQueryOperation2331ArgumentFormat	keep	The complete four-byte format decodes one item ID for opcode 2331 and its raw record-field query.
+data	data_0211da6c	gScriptBuiltinItemRecordQueryOperation2332ArgumentFormat	keep	The complete four-byte format decodes one item ID for opcode 2332 and its raw record-field query.
+data	data_0211da70	gScriptBuiltinItemRecordQueryOperation2333ArgumentFormat	keep	The complete four-byte format decodes one item ID for opcode 2333 and its raw record-field query.
+data	data_0211da74	gScriptBuiltinItemRecordQueryOperation2334ArgumentFormat	keep	The complete four-byte format decodes one item ID for opcode 2334 and its raw record-field query.
+data	data_0211da78	gScriptBuiltinItemRecordQueryOperation2335ArgumentFormat	keep	The complete four-byte format decodes one item ID for opcode 2335 and its raw record-field query.
+data	data_0211da7c	gScriptBuiltinItemRecordQueryOperation2336ArgumentFormat	keep	The complete four-byte format decodes one item ID for opcode 2336 and its raw record-field query.
+data	data_0211da80	gScriptBuiltinItemRecordQueryOperation2337ArgumentFormat	keep	The complete four-byte format decodes one item ID for opcode 2337 and its raw record-field query.
+data	data_0211da84	gScriptBuiltinItemRecordQueryOperation2338ArgumentFormat	keep	The complete four-byte format decodes one item ID for opcode 2338 and its raw record-field query.
+data	data_0211da88	gScriptBuiltinItemRecordQueryOperation2339ArgumentFormat	keep	The complete four-byte format decodes one item ID for opcode 2339 and its raw record-field query.
+data	data_0211da8c	gScriptBuiltinItemRecordQueryOperation2340ArgumentFormat	keep	The complete four-byte format decodes one item ID for opcode 2340 and its raw record-field query.
+data	data_0211da90	gScriptBuiltinAbilityRecordQueryOperation2560ArgumentFormat	keep	The complete four-byte format decodes one ability ID for opcode 2560 and its raw record-field query.
+data	data_0211da94	gScriptBuiltinAbilityRecordQueryOperation2561ArgumentFormat	keep	The complete four-byte format decodes one ability ID for opcode 2561 and its raw record-field query.
+data	data_0211da98	gScriptBuiltinAbilityRecordQueryOperation2562ArgumentFormat	keep	The complete four-byte format decodes one ability ID for opcode 2562 and its raw record-field query.
+data	data_0211da9c	gScriptBuiltinAbilityRecordQueryOperation2563ArgumentFormat	keep	The complete four-byte format decodes one ability ID for opcode 2563 and its raw record-field query.
+data	data_0211daa0	gScriptBuiltinAbilityRecordQueryOperation2564ArgumentFormat	keep	The complete four-byte format decodes one ability ID for opcode 2564 and its raw record-field query.
+data	data_0211daa4	gScriptBuiltinAbilityRecordQueryOperation2565ArgumentFormat	keep	The complete four-byte format decodes one ability ID for opcode 2565 and its raw record-field query.
+data	data_0211daa8	gScriptBuiltinAbilityRecordQueryOperation2566ArgumentFormat	keep	The complete four-byte format decodes one ability ID for opcode 2566 and its raw record-field query.
+data	data_0211daac	gScriptBuiltinAbilityRecordQueryOperation2567ArgumentFormat	keep	The complete four-byte format decodes one ability ID for opcode 2567 and its raw record-field query.
+data	data_0211dab0	gScriptBuiltinAbilityRecordQueryOperation2568ArgumentFormat	keep	The complete four-byte format decodes one ability ID for opcode 2568 and its raw record-field query.
+data	data_0211dab4	gScriptBuiltinAbilityRecordQueryOperation2569ArgumentFormat	keep	The complete four-byte format decodes one ability ID for opcode 2569 and its raw record-field query.
+data	data_0211e718	gMenuTransitionBlackFadeEnabled	keep	The complete four-byte word is written by SetBlackFadeEnabled and selects black versus white fading before its default is restored.

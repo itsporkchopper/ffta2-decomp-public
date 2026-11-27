@@ -1,0 +1,5 @@
+func	func_020b5254	Unit_UsesAlternateAbilityCostResource	keep	Its property-41 predicate selects the alternate ability-cost budget and strict affordability branch in both cost consumers.
+func	func_020cad14	WorldMap_EnableAreaEntry	keep	It sets the area-index-plus-0x50 saved flag that WorldMap_Main tests before allowing area entry.
+func	func_020d0f00	EfxCommon_CreateInstanceHandleThunk	keep	The original LDR-ip/BX-ip thunk forwards all arguments unchanged to EfxCommon_CreateInstanceHandle and preserves its result.
+func	func_020e524c	ResourceLoad_GetItemIconTexture	keep	Type-eleven key-zero payload is produced by ItemIcon_CreateTextureStrip and passed to item-row texture assignment.
+func	func_020e6550	UiElement_ApplyReferencedImageListAttributesThunk	keep	The original LDR-ip/BX-ip thunk forwards every operand and the result of UiElement_ApplyReferencedImageListAttributes unchanged.

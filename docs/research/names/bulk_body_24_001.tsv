@@ -1,0 +1,9 @@
+func	func_02091b70	EventScript_IsEntryResultRosterFallbackRequested	keep	The signed bit-four getter controls whether the entry-result selector skips associated units for its permitted roster fallback.
+func	func_02091b88	EventScript_SetEntryResultRosterFallbackRequested	keep	It writes the single bit cleared when the entry-result selector consumes its forced roster fallback.
+func	func_0209f9ec	EventScript_OpStartOrRequestInputFadeOutTaskExit	keep	Opcode 174 starts the task or waits for its state-four-to-five exit request through the installed callback.
+func	func_020cb930	MenuWidget_GetItemRewardSelectionRecord	keep	It returns a null-checked table-45 record with eight-byte stride and index clamped to zero through forty-nine for reward item selection.
+func	func_020dafbc	UiWindow_SetChildChoiceRequestCurrentSuppressed	keep	The child host slot at offset 0x8c holds constructor-table choice request one and receives the inverted current-object flag.
+func	func_020f6458	MenuWidget_GetItemRewardCount	keep	It reads saved byte variable fourteen consumed as the reward item-row count by the selection and presentation flow.
+func	func_020f6468	MenuWidget_AdjustItemRewardCount	keep	It adds the delta to saved reward-count variable fourteen and clamps the stored result to zero through three.
+func	func_020fecbc	UiWindow_IsItemRewardRowLoadComplete	keep	The row handler sets lifecycle three after resource and layout setup and this predicate reports lifecycle at least three.
+func	func_020fecd0	UiWindow_RequestItemRewardRowHide	keep	It schedules the row hide countdown or immediately forwards the unchanged row pointer to UiObj_HideTree in the original instructions.
