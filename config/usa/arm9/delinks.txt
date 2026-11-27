@@ -3576,7 +3576,7 @@ src/main/EfxPool_StartMappedSequenceWithInitialData.c:
     complete
     .text       start:0x02024750 end:0x02024888
 
-src/main/func_02024888.c:
+src/main/Efx_RequestUnitTransitionResource.c:
     complete
     .text       start:0x02024888 end:0x020248a0
 
@@ -5648,7 +5648,7 @@ src/main/Map_AreWorldPositionsSurfaceConnected.c:
     complete
     .text       start:0x020429d8 end:0x02042ae0
 
-src/main/func_020407b0.c:
+src/main/SpriteAnim_CompactResourceBuffers.c:
     complete
     .text       start:0x020407b0 end:0x02040bc8
 
@@ -7164,11 +7164,11 @@ src/main/UnitActor_FindUnitAtTile.c:
     complete
     .text       start:0x0205d570 end:0x0205d58c
 
-src/main/func_0205f368.c:
+src/main/UnitActor_CalculateMovementClearanceHeight.c:
     complete
     .text       start:0x0205f368 end:0x0205f3d4
 
-src/main/func_0205f3d4.c:
+src/main/Unit_GetMovementTileHeight.c:
     complete
     .text       start:0x0205f3d4 end:0x0205f404
 
@@ -7244,7 +7244,7 @@ src/main/func_0205d654.c:
     complete
     .text       start:0x0205d654 end:0x0205d69c
 
-src/main/func_0205d69c.c:
+src/main/Unit_FinalizeBattleRemoval.c:
     complete
     .text       start:0x0205d69c end:0x0205d6ec
 
@@ -7380,7 +7380,7 @@ src/main/func_020607ec.c:
     complete
     .text       start:0x020607ec end:0x020607f8
 
-src/main/func_020607f8.c:
+src/main/UnitActor_BeginMovementPath.c:
     complete
     .text       start:0x020607f8 end:0x02060844
 
@@ -7456,7 +7456,7 @@ src/main/UnitActorManager_ReleaseProjectionAnimationCacheEntries.c:
     complete
     .text       start:0x0205cff8 end:0x0205d0d4
 
-src/main/func_02060b98.c:
+src/main/Unit_GetBaseReadinessIncrement.c:
     complete
     .text       start:0x02060b98 end:0x02060bcc
 
@@ -7468,7 +7468,7 @@ src/main/Unit_SetFlagCounter.c:
     complete
     .text       start:0x02060bfc end:0x02060c2c
 
-src/main/func_02060c2c.c:
+src/main/Unit_GetFlagCounterIfSet.c:
     complete
     .text       start:0x02060c2c end:0x02060c64
 
@@ -8020,7 +8020,7 @@ src/main/func_020642d8.c:
     complete
     .text       start:0x020642d8 end:0x0206433c
 
-src/main/func_0206433c.c:
+src/main/UnitActor_QueuePaletteOverrideUpdate.c:
     complete
     .text       start:0x0206433c end:0x02064358
 
@@ -8148,7 +8148,7 @@ src/main/UnitActorManager_QueueStateAnimationTransitions.c:
     complete
     .text       start:0x020660f4 end:0x02066134
 
-src/main/func_02066134.c:
+src/main/UnitActorManager_FindUnusedFrameSequenceSlot.c:
     complete
     .text       start:0x02066134 end:0x02066168
 
@@ -8184,7 +8184,7 @@ src/main/UnitActor_QueueStateAnimationTransition.c:
     complete
     .text       start:0x0206411c end:0x020642a0
 
-src/main/func_0206558c.c:
+src/main/Unit_UsesFixedSpriteFacing.c:
     complete
     .text       start:0x0206558c end:0x02065600
 
@@ -8252,7 +8252,7 @@ src/main/func_02066b44.c:
     complete
     .text       start:0x02066b44 end:0x02066c00
 
-src/main/func_020636dc.c:
+src/main/Battle_CheckReactionAbilityWithFlagSet.c:
     complete
     .text       start:0x020636dc end:0x02063ce0
 
@@ -8268,7 +8268,7 @@ src/main/Battle_RefreshUnitOrderStripAndWait.c:
     complete
     .text       start:0x0206764c end:0x02067668
 
-src/main/func_020676d4.c:
+src/main/Battle_RunPostActionScriptAndEffects.c:
     complete
     .text       start:0x020676d4 end:0x0206776c
 
@@ -8504,7 +8504,7 @@ src/main/ScriptBuiltin_ClearUnitWindowSelection.c:
     complete
     .text       start:0x020695c8 end:0x020695e0
 
-src/main/func_020695e0.c:
+src/main/ScriptBuiltin_ProcessSceneActionWithStatusChecks.c:
     complete
     .text       start:0x020695e0 end:0x02069674
 
@@ -8744,7 +8744,7 @@ src/main/func_0206b6ac.c:
     complete
     .text       start:0x0206b6ac end:0x0206b6c4
 
-src/main/func_0206b250.c:
+src/main/ScriptBuiltin_OpenPartyMenuForUnit.c:
     complete
     .text       start:0x0206b250 end:0x0206b2b4
 
@@ -8820,7 +8820,7 @@ src/main/ScriptBuiltin_BeginUnitStripExitBlocking.c:
     complete
     .text       start:0x0206b89c end:0x0206b8d4
 
-src/main/func_0206b700.c:
+src/main/ScriptBuiltin_ApplyClanPubEntrySlotAssociations.c:
     complete
     .text       start:0x0206b700 end:0x0206b740
 
@@ -9508,7 +9508,7 @@ src/main/BattleMapObject_UnlinkByTileData.c:
     complete
     .text       start:0x0206d63c end:0x0206d69c
 
-src/main/func_0207270c.c:
+src/main/Battle_ReleaseActionList.c:
     complete
     .text       start:0x0207270c end:0x02072774
 
@@ -9712,7 +9712,7 @@ src/main/func_0207a624.c:
     complete
     .text       start:0x0207a624 end:0x0207a644
 
-src/main/func_0207b874.c:
+src/main/Battle_CreateActionList.c:
     complete
     .text       start:0x0207b874 end:0x0207b898
 
@@ -10832,7 +10832,7 @@ src/main/func_0208abd0.c:
     complete
     .text       start:0x0208abd0 end:0x0208abe0
 
-src/main/func_0208abe0.c:
+src/main/PartyMenu_SetInitialSelectedUnit.c:
     complete
     .text       start:0x0208abe0 end:0x0208abf0
 
@@ -11544,7 +11544,7 @@ src/main/func_02091904.c:
     complete
     .text       start:0x02091904 end:0x02091914
 
-src/main/func_02091b30.c:
+src/main/EventScript_GetPendingSceneResourceEntryId.c:
     complete
     .text       start:0x02091b30 end:0x02091b40
 
@@ -11672,7 +11672,7 @@ src/main/EventScript_ProcessSceneAction.c:
     complete
     .text       start:0x02091de4 end:0x02091f30
 
-src/main/func_02091f30.c:
+src/main/EventScript_ClearQueueAndProcessSceneAction.c:
     complete
     .text       start:0x02091f30 end:0x02091f4c
 
@@ -11876,7 +11876,7 @@ src/main/Unit_ResolveSelector.c:
     complete
     .text       start:0x02094160 end:0x020941b8
 
-src/main/func_020941b8.c:
+src/main/Battle_AreResourceAndActorQueuesEmpty.c:
     complete
     .text       start:0x020941b8 end:0x0209420c
 
@@ -12628,7 +12628,7 @@ src/main/func_0209f118.c:
     complete
     .text       start:0x0209f118 end:0x0209f130
 
-src/main/func_0209f130.c:
+src/main/EventScript_OpOpenSavedCounterAdjustmentWindowAndWait.c:
     complete
     .text       start:0x0209f130 end:0x0209f154
 
@@ -12636,7 +12636,7 @@ src/main/EventScript_OpStartUnitEntranceAndWait.c:
     complete
     .text       start:0x0209f154 end:0x0209f164
 
-src/main/func_0209f164.c:
+src/main/EventScript_OpApplySceneUnitCountAndFlagChecks.c:
     complete
     .text       start:0x0209f164 end:0x0209f178
 
@@ -14206,7 +14206,7 @@ src/main/MenuGraphics_GetSubDisplayMessageTransitionState.c:
     complete
     .text       start:0x020af7e0 end:0x020af834
 
-src/main/func_020af834.c:
+src/main/MenuGraphics_StartUpperSubDisplayTextTransition.c:
     complete
     .text       start:0x020af834 end:0x020af8a4
 
@@ -15346,7 +15346,7 @@ src/main/ScriptBuiltin_BuildScoredAiTargetTileList.c:
     complete
     .text       start:0x020c173c end:0x020c1798
 
-src/main/func_020c1798.c:
+src/main/ScriptBuiltin_BuildAiAbilityOriginTileList.c:
     complete
     .text       start:0x020c1798 end:0x020c180c
 
@@ -15622,7 +15622,7 @@ src/main/Map_ApplySavedAnimationStates.c:
     complete
     .text       start:0x020bcf58 end:0x020bd028
 
-src/main/func_020c225c.c:
+src/main/ScriptBuiltin_SelectAiMapObjectFreeAbilityPosition.c:
     complete
     .text       start:0x020c225c end:0x020c2368
 
@@ -15646,7 +15646,7 @@ src/main/func_020c248c.c:
     complete
     .text       start:0x020c248c end:0x020c252c
 
-src/main/func_020c252c.c:
+src/main/ScriptBuiltin_FindAiDestinationByUnitDistance.c:
     complete
     .text       start:0x020c252c end:0x020c25b4
 
@@ -15866,7 +15866,7 @@ src/main/Battle_QueueUnitAiScriptWorker.c:
     complete
     .text       start:0x020c371c end:0x020c37a8
 
-src/main/func_020c89b4.c:
+src/main/Battle_CompareAiAbilityShuffleKeys.c:
     complete
     .text       start:0x020c89b4 end:0x020c89d4
 
@@ -15950,11 +15950,11 @@ src/main/HitRects_FindAt.c:
     complete
     .text       start:0x020ca7b4 end:0x020ca85c
 
-src/main/func_020d3b2c.c:
+src/main/EventScript_SetSceneActionMode.c:
     complete
     .text       start:0x020d3b2c end:0x020d3b40
 
-src/main/func_020d3b40.c:
+src/main/EventScript_GetSceneActionMode.c:
     complete
     .text       start:0x020d3b40 end:0x020d3b50
 
@@ -16234,7 +16234,7 @@ src/main/Scene3D_FindEnvironmentBoundsGroup.c:
     complete
     .text       start:0x020d3dac end:0x020d3de4
 
-src/main/func_020cac64.c:
+src/main/SaveData_AdvanceCalendarDays.c:
     complete
     .text       start:0x020cac64 end:0x020cad14
 
@@ -17150,7 +17150,7 @@ src/main/BattleScriptNative_MoveCameraToUnitList.c:
     complete
     .text       start:0x020d9ba0 end:0x020d9c30
 
-src/main/func_020dfb24.c:
+src/main/UiWindow_CreateFiveChoiceWindowIfAbsent.c:
     complete
     .text       start:0x020dfb24 end:0x020dfb68
 
@@ -17550,7 +17550,7 @@ src/main/func_020dc91c.c:
     complete
     .text       start:0x020dc91c end:0x020dc998
 
-src/main/func_020dc998.c:
+src/main/UiWindow_HandleBattleClearSequenceChildMessage.c:
     complete
     .text       start:0x020dc998 end:0x020dca18
 
@@ -17978,7 +17978,7 @@ src/main/UiWindow_QueueTextMessageId.c:
     complete
     .text       start:0x020e5efc end:0x020e5f40
 
-src/main/func_020e70c0.c:
+src/main/UnitActor_IsStatusIconFadeComplete.c:
     complete
     .text       start:0x020e70c0 end:0x020e70fc
 
@@ -18354,7 +18354,7 @@ src/main/UnitActor_GetSelectedStatusIconOrdinal.c:
     complete
     .text       start:0x020e6d14 end:0x020e6d78
 
-src/main/func_020ebd08.c:
+src/main/MenuGraphics_SetEntryResultCounterChanges.c:
     complete
     .text       start:0x020ebd08 end:0x020ebd3c
 
@@ -18470,7 +18470,7 @@ src/main/EventAudio_RunDelayedSoundEffectTask.c:
     complete
     .text       start:0x020ec2ac end:0x020ec38c
 
-src/main/func_020ec38c.c:
+src/main/BattleVisual_DrawUnitPresentationTask.c:
     complete
     .text       start:0x020ec38c end:0x020ec408
 
@@ -18482,7 +18482,7 @@ src/main/Auction_RunScene.c:
     complete
     .text       start:0x020e883c end:0x020e887c
 
-src/main/func_020ec7d4.c:
+src/main/BattleVisual_RunUnitPresentationTask.c:
     complete
     .text       start:0x020ec7d4 end:0x020ec7f0
 
@@ -18626,7 +18626,7 @@ src/main/Text_SetLineListEntryFromMessage.c:
     complete
     .text       start:0x020ea770 end:0x020ea7c8
 
-src/main/func_020edd7c.c:
+src/main/BattleVisual_BuildArrowCurveBetweenTiles.c:
     complete
     .text       start:0x020edd7c end:0x020ee214
 
@@ -18826,7 +18826,7 @@ src/main/func_020f216c.c:
     complete
     .text       start:0x020f216c end:0x020f21b8
 
-src/main/func_020f3124.c:
+src/main/MenuWidget_ClassifyEntryPrerequisites.c:
     complete
     .text       start:0x020f3124 end:0x020f3234
 
@@ -18894,7 +18894,7 @@ src/main/func_020ef480.c:
     complete
     .text       start:0x020ef480 end:0x020ef4b4
 
-src/main/func_020ef4b4.c:
+src/main/SaveData_ConvertCalendarDateToDayIndex.c:
     complete
     .text       start:0x020ef4b4 end:0x020ef4c8
 
@@ -19038,11 +19038,11 @@ src/main/func_020f5aa4.c:
     complete
     .text       start:0x020f5aa4 end:0x020f5ad4
 
-src/main/func_020f5ad4.c:
+src/main/MenuWidget_GetEntryResultValues.c:
     complete
     .text       start:0x020f5ad4 end:0x020f5b00
 
-src/main/func_020f5b00.c:
+src/main/MenuWidget_BuildEntryGroupSummary.c:
     complete
     .text       start:0x020f5b00 end:0x020f5b0c
 
@@ -19142,7 +19142,7 @@ src/main/func_020f5f8c.c:
     complete
     .text       start:0x020f5f8c end:0x020f5fc0
 
-src/main/func_020f3fa0.c:
+src/main/MenuWidget_ResolveEntryDayCountdown.c:
     complete
     .text       start:0x020f3fa0 end:0x020f4044
 
@@ -19278,7 +19278,7 @@ src/main/func_020f61ec.c:
     complete
     .text       start:0x020f61ec end:0x020f6208
 
-src/main/func_020f5b60.c:
+src/main/SaveData_PackSceneEntryParameters.c:
     complete
     .text       start:0x020f5b60 end:0x020f5e20
 
@@ -19418,7 +19418,7 @@ src/main/MenuWidget_HasAlternateEntryGridMessage.c:
     complete
     .text       start:0x020f51f8 end:0x020f5230
 
-src/main/func_020f52bc.c:
+src/main/MenuWidget_HasEntryMatchingFilter.c:
     complete
     .text       start:0x020f52bc end:0x020f52dc
 
@@ -19550,7 +19550,7 @@ src/main/MenuWidget_RequestMessageHostClose.c:
     complete
     .text       start:0x020f677c end:0x020f67f8
 
-src/main/func_020f67f8.c:
+src/main/MenuWidget_DestroyTimedMessageHostIfClosed.c:
     complete
     .text       start:0x020f67f8 end:0x020f6824
 
@@ -19578,7 +19578,7 @@ src/main/MenuWidget_SetTimedMessageHostMessageId.c:
     complete
     .text       start:0x020f6cc0 end:0x020f6d08
 
-src/main/func_020f6d08.c:
+src/main/MenuWidget_IsTimedMessageHostOpen.c:
     complete
     .text       start:0x020f6d08 end:0x020f6d58
 
@@ -19586,7 +19586,7 @@ src/main/MenuWidget_CreatePackedChoiceHost.c:
     complete
     .text       start:0x020f7054 end:0x020f7090
 
-src/main/func_020f7090.c:
+src/main/MenuWidget_TryReadPackedChoiceHostResult.c:
     complete
     .text       start:0x020f7090 end:0x020f710c
 
@@ -19658,7 +19658,7 @@ src/main/func_020fa8e0.c:
     complete
     .text       start:0x020fa8e0 end:0x020fa8f4
 
-src/main/func_020f71e4.c:
+src/main/MenuWidget_CanStepHostListSelection.c:
     complete
     .text       start:0x020f71e4 end:0x020f7274
 
@@ -19686,7 +19686,7 @@ src/main/MenuWidget_AdvanceTimedMessageAndApplyActions.c:
     complete
     .text       start:0x020f76e4 end:0x020f77b4
 
-src/main/func_020f77b4.c:
+src/main/MenuWidget_StepHostListSelection.c:
     complete
     .text       start:0x020f77b4 end:0x020f795c
 
@@ -20030,7 +20030,7 @@ src/main/MenuWidget_SetTimedMessageHostPreset.c:
     complete
     .text       start:0x020f6824 end:0x020f68b4
 
-src/main/func_020f7164.c:
+src/main/MenuWidget_InitializeHostChoiceSelection.c:
     complete
     .text       start:0x020f7164 end:0x020f71e4
 
@@ -20054,7 +20054,7 @@ src/main/EventScript_DispatchVmNative.c:
     complete
     .text       start:0x02100e34 end:0x02100f10
 
-src/main/func_020fc084.c:
+src/main/UiWindow_ApplyEntryResultBonus.c:
     complete
     .text       start:0x020fc084 end:0x020fc1b4
 
@@ -20250,7 +20250,7 @@ src/main/func_02100c70.c:
     complete
     .text       start:0x02100c70 end:0x02100d28
 
-src/main/func_02104d24.c:
+src/main/MenuWidget_RequestValueChoiceHostClose.c:
     complete
     .text       start:0x02104d24 end:0x02104d74
 
@@ -20274,7 +20274,7 @@ src/main/MenuWidget_CreateValueChoiceHost.c:
     complete
     .text       start:0x02105064 end:0x0210509c
 
-src/main/func_0210509c.c:
+src/main/MenuWidget_TryReadValueChoiceHostResult.c:
     complete
     .text       start:0x0210509c end:0x021050fc
 
@@ -20358,7 +20358,7 @@ src/main/func_021069fc.c:
     complete
     .text       start:0x021069fc end:0x02106a18
 
-src/main/func_02106a18.c:
+src/main/MenuWidget_HasFlagEnabledMessageIndex.c:
     complete
     .text       start:0x02106a18 end:0x02106a38
 
@@ -20370,7 +20370,7 @@ src/main/MenuTransition_RunTask.c:
     complete
     .text       start:0x0210148c end:0x02101b20
 
-src/main/func_02106a60.c:
+src/main/MenuWidget_CollectFlaggedMessageIndices.c:
     complete
     .text       start:0x02106a60 end:0x02106ae0
 
@@ -20602,11 +20602,11 @@ src/main/ItemMenu_ApplyEquipmentCostAdjustment.c:
     complete
     .text       start:0x0210ab00 end:0x0210ab28
 
-src/main/func_0210ac3c.c:
+src/main/ItemMenu_IsAuctionPriceAdjustmentActive.c:
     complete
     .text       start:0x0210ac3c end:0x0210ac5c
 
-src/main/func_0210ac5c.c:
+src/main/ItemMenu_CompareItemRowIndicatorCodeAndId.c:
     complete
     .text       start:0x0210ac5c end:0x0210aca0
 
@@ -20982,7 +20982,7 @@ src/main/ItemInfo_UpdateItemIcon.c:
     complete
     .text       start:0x0210de50 end:0x0210e034
 
-src/main/func_0210624c.c:
+src/main/MenuWidget_HandleGridContentFlowMessage.c:
     complete
     .text       start:0x0210624c end:0x0210641c
 
@@ -21190,7 +21190,7 @@ src/main/func_02113a70.c:
     complete
     .text       start:0x02113a70 end:0x02113a88
 
-src/main/func_02113a88.c:
+src/main/EventScript_GetCalendarMonth.c:
     complete
     .text       start:0x02113a88 end:0x02113a94
 
@@ -21554,7 +21554,7 @@ src/main/Scene_RunMenuTask.c:
     complete
     .text       start:0x0208a1c0 end:0x0208a2a8
 
-src/main/func_02024c3c.c:
+src/main/Efx_RequestUnitPresentationResource.c:
     complete
     .text       start:0x02024c3c end:0x02024c50
 
@@ -21562,7 +21562,7 @@ src/main/func_020c03d0.c:
     complete
     .text       start:0x020c03d0 end:0x020c0430
 
-src/main/func_02024c9c.c:
+src/main/EfxPool_StartUnitPresentationClosingSequence.c:
     complete
     .text       start:0x02024c9c end:0x02024cac
 
@@ -22478,7 +22478,7 @@ src/main/func_020f32c0.c:
     complete
     .text       start:0x020f32c0 end:0x020f33cc
 
-src/main/func_020925ec.c:
+src/main/Battle_CancelTileSearchRequest.c:
     complete
     .text       start:0x020925ec end:0x02092638
 
@@ -22822,7 +22822,7 @@ src/main/UnitActor_Release.c:
     complete
     .text       start:0x0205cddc end:0x0205cff8
 
-src/main/func_02067668.c:
+src/main/Battle_LoadCommandMessageGroupAndWait.c:
     complete
     .text       start:0x02067668 end:0x020676d4
 
@@ -23106,7 +23106,7 @@ src/main/ItemInfo_RequestDetailView.c:
     complete
     .text       start:0x021121f0 end:0x021122fc
 
-src/main/func_020fdfdc.c:
+src/main/UiWindow_CreateEntryUnitGrowthResults.c:
     complete
     .text       start:0x020fdfdc end:0x020fe260
 
@@ -23342,7 +23342,7 @@ src/main/UiTexture_DrawPairedRectList.c:
     complete
     .text       start:0x020a49d4 end:0x020a4aec
 
-src/main/func_020ecf58.c:
+src/main/BattleVisual_TraceSegmentCollisions.c:
     complete
     .text       start:0x020ecf58 end:0x020ed594
 
@@ -23597,7 +23597,7 @@ src/main/Battle_ApplyTemporaryUnitPositionOverrides.c:
     complete
     .text       start:0x02082f30 end:0x0208317c
 
-src/main/func_020f8434.c:
+src/main/MenuWidget_HandleTimedEntryFlowMessage.c:
     complete
     .text       start:0x020f8434 end:0x020f867c
 
@@ -23624,7 +23624,7 @@ src/main/UnitRoster_RestoreUnitFromBackup.c:
     complete
     .text       start:0x02098fec end:0x02099068
 
-src/main/func_020d29d4.c:
+src/main/BattleEffect_RestoreActorsAndReleasePaletteBuffers.c:
     complete
     .text       start:0x020d29d4 end:0x020d399c
 src/main/Scene3D_ExecuteEnvironmentCommand.c:
@@ -23708,7 +23708,7 @@ src/main/Obj_UpdateListWindow.c:
     complete
     .text       start:0x02050fd8 end:0x02051614
 
-src/main/func_020af900.c:
+src/main/MenuGraphics_StartLowerSubDisplayTextTransition.c:
     complete
     .text       start:0x020af900 end:0x020afa64
 
@@ -23817,7 +23817,7 @@ src/main/Efx_TransformScaledUTextureCoordinates.c:
     complete
     .text       start:0x02036590 end:0x020365e8
 
-src/main/func_02036690.c:
+src/main/Efx_PrepareInterpolatedMeshDirections.c:
     complete
     .text       start:0x02036690 end:0x02036744
 

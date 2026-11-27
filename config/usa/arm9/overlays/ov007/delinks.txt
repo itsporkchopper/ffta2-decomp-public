@@ -824,7 +824,7 @@ src/ov007/MenuWidget_PopulateEntryGridCell.c:
     complete
     .text       start:0x02140594 end:0x021407ac
 
-src/ov007/func_ov007_02141a3c.c:
+src/ov007/MenuWidget_SetEntryGridMaskedIconsVisible.c:
     complete
     .text       start:0x02141a3c end:0x02141a60
 
@@ -872,7 +872,7 @@ src/ov007/MenuWidget_CreateEntryGrid.c:
     complete
     .text       start:0x02141ca0 end:0x02141cdc
 
-src/ov007/func_ov007_02141cdc.c:
+src/ov007/MenuWidget_IsGridObjectReady.c:
     complete
     .text       start:0x02141cdc end:0x02141cf8
 
@@ -1064,7 +1064,7 @@ src/ov007/MenuWidget_SetTextChoiceSelection.c:
     complete
     .text       start:0x02136a64 end:0x02136af8
 
-src/ov007/func_ov007_0213e65c.c:
+src/ov007/MenuWidget_FindPackedChoiceType.c:
     complete
     .text       start:0x0213e65c end:0x0213e6b4
 
