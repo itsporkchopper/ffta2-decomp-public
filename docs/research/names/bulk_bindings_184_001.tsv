@@ -1,0 +1,41 @@
+type	Obj_SetFramedWindowText|type|I	FramedWindowTextInputPrefixView	keep	This private input prefix retains the original halfword length, signed address carrier, auxiliary word and ownership bit without classifying its opaque bytes.
+field	Obj_SetFramedWindowText|field:I.h2|h2	textByteCount	keep	The original ldrh at input offset two supplies the page builder's source-byte-count argument.
+field	Obj_SetFramedWindowText|field:I.w4|w4	textAddress	keep	The original word at input offset four is passed unchanged in physical r2 as the encoded-text source address.
+field	Obj_SetFramedWindowText|field:I.b|b	ownsTextBuffer	keep	The original input byte bit zero becomes the page ownership bit that controls initial-source release and remaining-buffer allocation or release.
+type	Obj_SetFramedWindowText|type|O	FramedWindowTextAccessView	keep	This sparse window access view preserves the original timer, callback slots and packed controls and leaves its gaps and overlapping ID view unchanged.
+field	Obj_SetFramedWindowText|field:O.f26c|f26c	glyphPaletteOffset	keep	The signed word at window offset 0x26c supplies the glyph-palette setter whose original mask retains only five bits.
+field	Obj_SetFramedWindowText|field:O.f274|f274	window	keep	The original stores the enclosing window pointer at 0x274 and the page builder and controller read that first page-state word as their owner.
+field	Obj_SetFramedWindowText|field:O.f28c|f28c	textTimer	keep	This word is initialized to zero and the controller at page-state offset 0x18 decrements or replaces it during reveal and page timing.
+field	Obj_SetFramedWindowText|field:O.f290|f290	revealDelayMode	keep	This word is copied to page-state offset 0x1c and the builder's zero and one cases select glyph reveal-delay bytes.
+field	Obj_SetFramedWindowText|field:O.f338|f338	destroyTextCallback	keep	The original stores Obj_DestroyFramedWindowTextObjects at window offset 0x338 and the controller invokes that page-state callback to destroy displayed text.
+field	Obj_SetFramedWindowText|field:O.f33c|f33c	buildNextPageCallback	keep	The original stores Obj_BuildNextFramedWindowTextPage at 0x33c and the controller invokes it when remaining text is present.
+field	Obj_SetFramedWindowText|field:O.f340|f340	isTextRevealCompleteCallback	keep	The original stores Obj_IsFramedWindowTextRevealComplete at 0x340 and the controller uses its result to leave the reveal state.
+field	Obj_SetFramedWindowText|field:O.f344|f344	setTextVisibleCallback	keep	The original stores Obj_SetFramedWindowTextVisible at 0x344 and the controller calls it with the owner and visibility argument one.
+field	Obj_SetFramedWindowText|field:O.f348|f348	isGlyphRevealCompleteCallback	keep	The original stores Obj_IsFramedWindowGlyphRevealComplete at 0x348 and the controller supplies the row and byte positions for timed controls.
+field	Obj_SetFramedWindowText|field:O.f34c|f34c	fastForwardTextCallback	keep	The original stores Obj_FastForwardFramedWindowText at 0x34c and the controller calls it on an accepted text-advance request.
+field	Obj_SetFramedWindowText|field:O.fl0|fl0	ownsRemainingTextBuffer	keep	This bit is copied from the input ownership bit and governs remaining-buffer copying and source or remainder freeing in the page builder.
+field	Obj_SetFramedWindowText|field:O.fl1|fl1	textAdvanceInputSuppressed	keep	The controller clears its text-advance request when this original page-control bit one is set.
+field	Obj_SetFramedWindowText|field:O.fl2|fl2	choiceCancellationDisabled	keep	The original choice controller accepts cancel-button input only when this page-control bit two is clear.
+field	Obj_SetFramedWindowText|field:O.fl4|fl4	touchTextAdvanceDisabled	keep	The original touch-to-text-advance branch requires this page-control bit four to be clear.
+type	Obj_SetFramedWindowText|type|A	FramedWindowTextSetupParameters	keep	The original callers supply the sixteen-byte record of two pointers, reveal mode and packed input-control bits without changing its layout.
+field	Obj_SetFramedWindowText|field:A.o|o	window	keep	The first setup pointer supplies the destination window and the page-state owner installed by this routine.
+field	Obj_SetFramedWindowText|field:A.in|in	textInput	keep	The second setup pointer supplies the text descriptor read for byte count, source address, auxiliary word and ownership.
+field	Obj_SetFramedWindowText|field:A.w8|w8	revealDelayMode	keep	The original setup word at offset eight becomes the page reveal-delay mode and replacement-text callers retain its current value.
+field	Obj_SetFramedWindowText|field:A.c0|c0	textAdvanceInputSuppressed	keep	The original copies this setup bit into page-control bit one which suppresses text-advance requests in the controller.
+field	Obj_SetFramedWindowText|field:A.c1|c1	choiceCancellationDisabled	keep	The original copies this setup bit into page-control bit two which disables choice cancellation when set.
+field	Obj_SetFramedWindowText|field:A.c2|c2	touchTextAdvanceDisabled	keep	The original copies this setup bit into page-control bit four which disables touch-driven text advance when set.
+param	Obj_SetFramedWindowText|param:Obj_ResetWindowTextState|p	pageState	keep	The reset receives window plus 0x274 and clears page controls and callbacks while releasing its existing remaining-text pointer.
+param	Obj_SetFramedWindowText|param:Obj_BuildWindowTextPage|o	window	keep	The page builder uses this enclosing window argument for placement, text-object IDs and renderer construction.
+param	Obj_SetFramedWindowText|param:Obj_BuildWindowTextPage|sub	pageState	keep	The page builder reads and updates the embedded page state passed at window plus 0x274.
+param	Obj_SetFramedWindowText|param:Obj_BuildWindowTextPage|a	sourceTextAddress	keep	The original signed-word prototype carrier supplies the encoded-text pointer traversed by the page builder without changing its type.
+param	Obj_SetFramedWindowText|param:Obj_BuildWindowTextPage|b	sourceByteCount	keep	The original unsigned input halfword is forwarded through this unchanged prototype carrier as the source text byte count.
+param	Obj_SetFramedWindowText|param:Obj_BuildWindowTextPage|c	initializeRemainingBuffer	keep	A nonzero argument selects initial remainder setup and source ownership handling instead of advancing an existing remainder.
+param	Obj_SetFramedWindowText|param:TextObject_SetAllGlyphPaletteOffsetsById|id	textObjectId	keep	The original signed-halfword IDs are sign-extended and minus one is excluded before invoking the lookup-and-update receiver.
+param	Obj_SetFramedWindowText|param:TextObject_SetAllGlyphPaletteOffsetsById|v	glyphPaletteOffset	keep	The original receiver writes the low five bits of this palette carrier to each occupied glyph slot.
+type	Obj_SetFramedWindowText|type|L	FramedWindowTextObjectIdsView	keep	This unchanged overlapping view exposes two ten-element signed-halfword ID arrays at 0x354 and 0x368 while leaving its prefix raw.
+field	Obj_SetFramedWindowText|field:L.ids|ids	textObjectIds	keep	The original first palette loop reads these ten signed-halfword IDs and skips the minus-one sentinel.
+field	Obj_SetFramedWindowText|field:L.ids2|ids2	secondaryTextObjectIds	keep	The original second palette loop reads these ten signed-halfword IDs and Obj_SetFramedWindowTextLines fills this array from secondary text inputs.
+param	Obj_SetFramedWindowText|param:Obj_SetFramedWindowText|a	setup	keep	The original first argument is the setup record carrying the window, input descriptor, reveal mode and control bits.
+local	Obj_SetFramedWindowText|local:Obj_SetFramedWindowText:line40|o	window	keep	This local retains the window pointer for state reset, callback installation, page construction and palette updates.
+local	Obj_SetFramedWindowText|local:Obj_SetFramedWindowText:line41|in	textInput	keep	This local retains the input descriptor pointer for source, count, auxiliary-word and ownership reads.
+local	Obj_SetFramedWindowText|local:Obj_SetFramedWindowText:line42|i	textRowIndex	keep	This signed local indexes both ten-entry signed-halfword ID arrays during palette updates.

@@ -24,14 +24,13 @@ Run one tools/selftest.sh and check its exit before committing tools.
 Commit tools and docs separately from src. Run one tools/land.sh gate
 without pushing. Keep the verdict rows as the durable evidence.
 
-The first eighty-six landings covered 5214 verified aliases.
-The eighty-seventh adds 4 global names and 112 scoped bindings.
-The item-info names cover four exact layout fields. Three intervening ranges remain anonymous.
-The tree has 9899/10261 global names and 18224 scoped bindings.
+The first eighty-seven landings covered 5218 verified aliases.
+The eighty-eighth adds 1 global names and 172 scoped bindings.
+The CARD base offset owns its first four bytes. The following 28 bytes remain anonymous.
+The tree has 9900/10262 global names and 18396 scoped bindings.
 Verdict tables are under docs/research/names/. Use rebind.py for scoped maps.
 
-Text upload and window scopes are in bulk_bindings_182/ through bulk_bindings_184/.
-The shared graphics release scope is bulk_bindings_180/.
-A paired battle function investigation is in bulk_battle_weapon_role_93/.
-Two SDK storage owners are in bulk_sdk_storage_roles_94/.
+Window text scopes are in bulk_bindings_185/ through bulk_bindings_188/.
+The overlay storage evidence is in bulk_fs_overlay_storage_96/.
+The registered scene task candidate is in bulk_scene_registered_role_97/.
 Run names.py stale before reusing packs.

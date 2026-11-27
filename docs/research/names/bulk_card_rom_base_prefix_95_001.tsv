@@ -1,0 +1,1 @@
+data	data_02121140	gCardRomBaseOffset	keep	Requires cut 0x02121144 to isolate the released 32-byte owner’s first word, which original CARD_Init zeroes and CARDi_ReadRom adds to its ROM-source offset while preserving the preceding thread-stack endpoint, aggregate +0x20 access and anonymous 28-byte tail.
