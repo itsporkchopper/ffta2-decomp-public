@@ -22,7 +22,7 @@ extern s32 Auction_TestMappedAssignmentGroupFlag(u32);
 extern u32 EventScript_GetSavedEventState(void);
 extern s32 Auction_GetAssignmentGroupIndex(u32);
 extern E *Auction_GetAssignmentGroupData(s32);
-extern s32 func_020cad30(s32);
+extern s32 WorldMap_IsAreaEntryEnabled(s32);
 
 void WorldMap_RefreshAuctionLineup(u32 a0)
 {
@@ -49,7 +49,7 @@ b4:
             if (n >= e->h2) a = 1;
         }
         if (e->b1 != 0) {
-            if (func_020cad30(e->b1) != 0) a = 1;
+            if (WorldMap_IsAreaEntryEnabled(e->b1) != 0) a = 1;
         }
         if (a != 0) {
             z = 0;
@@ -62,25 +62,25 @@ b4:
             if (j < 5) goto b3;
             a = 0;
             if (e->b8 != 0) {
-                if (func_020cad30(e->b8) != 0) {
+                if (WorldMap_IsAreaEntryEnabled(e->b8) != 0) {
                     g->tab[i][0] = e->b8;
                     a++;
                 }
             }
             if (e->b9 != 0) {
-                if (func_020cad30(e->b9) != 0) {
+                if (WorldMap_IsAreaEntryEnabled(e->b9) != 0) {
                     g->tab[i][a] = e->b9;
                     a++;
                 }
             }
             if (e->ba != 0) {
-                if (func_020cad30(e->ba) != 0) {
+                if (WorldMap_IsAreaEntryEnabled(e->ba) != 0) {
                     g->tab[i][a] = e->ba;
                     a++;
                 }
             }
             if (e->bb != 0) {
-                if (func_020cad30(e->bb) != 0) {
+                if (WorldMap_IsAreaEntryEnabled(e->bb) != 0) {
                     g->tab[i][a] = e->bb;
                 }
             }

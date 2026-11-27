@@ -4,7 +4,7 @@ typedef struct { u32 a; u32 b; u8 *p; } G;
 extern G gAuction;
 typedef struct { u32 pad[3]; void (*cb)(int); } A;
 
-extern int func_020e8b6c(void);
+extern int Auction_GetBidderListCount(void);
 extern void Auction_ApplyPendingBidderCountTransfers(void);
 extern int _s32_div_f(int, int);
 extern void Auction_SnapshotBidderSlotValues(void);
@@ -42,7 +42,7 @@ body:
         Auction_ApplyBidderSlotCountTransfer(i, (s8) * (u32 *)(gAuction.p + i * 4 + 0x68));
         i++;
 cond:
-        if (i < func_020e8b6c()) goto body;
+        if (i < Auction_GetBidderListCount()) goto body;
         Auction_UpdateRankMatchedBidderRequests(*(s8 *)(gAuction.p + 0x96d), 0);
         Auction_WriteBidderSlotTilemap();
         func_ov004_02133fb8(1);

@@ -3,7 +3,7 @@
 
 typedef struct { u32 a; u32 b; u8 *p; } G;
 extern G gAuction;
-extern int func_020e8b6c(void);
+extern int Auction_GetBidderListCount(void);
 
 #pragma opt_strength_reduction off
 int Auction_FindBidderOrderTieStart(int bidderId)
@@ -26,6 +26,6 @@ body:
     }
     i++;
 cond:
-    if (i < func_020e8b6c()) goto body;
+    if (i < Auction_GetBidderListCount()) goto body;
     return -1;
 }

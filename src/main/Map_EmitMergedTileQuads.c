@@ -65,14 +65,14 @@ void Map_EmitMergedTileQuads(s32 unused, MapTileMergeBlock *mergeBlockIn, s32 un
     u8 totalCellCount;
     s32 mergePass;
     u8 bandIndex;
-    s32 fl;
+    s32 useLargerDepthBias;
     MapTileMergeBlock *mergeBlock;
     s16 baseDepth;
     s32 mergedHeightShifted16;
     MapTileMergeCellFlags *halfFlagsBase, *cellFlags, *rightHalfFlags;
     s32 matchingCellCount;
     s32 emitQuad;
-    s16 t;
+    s16 textureUBaseScratch;
     s32 bandYOffset;
     u8 coveredCellCount;
     u8 halfIndex;
@@ -86,14 +86,14 @@ void Map_EmitMergedTileQuads(s32 unused, MapTileMergeBlock *mergeBlockIn, s32 un
         switch (mergePass) {
         case 0:
             baseDepth = mergeBlock->cells[0][0].baseDepth;
-            fl = mergeBlock->cells[0][0].largerDepthBias;
+            useLargerDepthBias = mergeBlock->cells[0][0].largerDepthBias;
             halfIndex = 0;
             goto s0_rc;
         s0_rb:
             bandIndex = 0;
             goto s0_cc;
         s0_cb:
-            if (baseDepth != mergeBlock->cells[bandIndex][halfIndex].baseDepth || fl != mergeBlock->cells[bandIndex][halfIndex].largerDepthBias) goto s0_rn;
+            if (baseDepth != mergeBlock->cells[bandIndex][halfIndex].baseDepth || useLargerDepthBias != mergeBlock->cells[bandIndex][halfIndex].largerDepthBias) goto s0_rn;
             matchingCellCount = (u8)(matchingCellCount + 1);
             bandIndex = (u8)(bandIndex + 1);
         s0_cc:
@@ -118,20 +118,20 @@ void Map_EmitMergedTileQuads(s32 unused, MapTileMergeBlock *mergeBlockIn, s32 un
             break;
         case 1:
             baseDepth = mergeBlock->cells[0][0].baseDepth;
-            fl = mergeBlock->cells[0][0].largerDepthBias;
+            useLargerDepthBias = mergeBlock->cells[0][0].largerDepthBias;
             bandIndex = 0;
             goto s1_cc;
         s1_cb:
             cellFlags = FWAT((MapTileMergeCellFlags *)((u8 *)mergeBlock + 0x12), bandIndex);
-            if (cellFlags->emitted == 0 && mergeBlock->cells[bandIndex][0].baseDepth == baseDepth && cellFlags->largerDepthBias == fl) matchingCellCount = (u8)(matchingCellCount + 1);
+            if (cellFlags->emitted == 0 && mergeBlock->cells[bandIndex][0].baseDepth == baseDepth && cellFlags->largerDepthBias == useLargerDepthBias) matchingCellCount = (u8)(matchingCellCount + 1);
             bandIndex = (u8)(bandIndex + 1);
         s1_cc:
             if (bandIndex < mergeBlock->bandCount) goto s1_cb;
             if (matchingCellCount == mergeBlock->bandCount) {
             if (mergeBlock->flipTextureU) {
-                t = mergeBlock->textureU + 0x10;
+                textureUBaseScratch = mergeBlock->textureU + 0x10;
                 mergedHeightShifted16 = mergeBlock->bandCount << 19;
-                initq(&quadVertices[0], mergeBlock->x, mergeBlock->y, baseDepth, t + 0xe, mergeBlock->textureV);
+                initq(&quadVertices[0], mergeBlock->x, mergeBlock->y, baseDepth, textureUBaseScratch + 0xe, mergeBlock->textureV);
                 COPYMOD(mergedHeightShifted16 >> 16, 0x10, -=);
             } else {
                 mergedHeightShifted16 = mergeBlock->bandCount << 19;
@@ -153,19 +153,19 @@ void Map_EmitMergedTileQuads(s32 unused, MapTileMergeBlock *mergeBlockIn, s32 un
             break;
         case 2:
             baseDepth = mergeBlock->cells[0][1].baseDepth;
-            fl = mergeBlock->cells[0][1].largerDepthBias;
+            useLargerDepthBias = mergeBlock->cells[0][1].largerDepthBias;
             bandIndex = 0;
             goto s2_cc;
         s2_cb:
             cellFlags = FWAT((MapTileMergeCellFlags *)((u8 *)mergeBlock + 0x16), bandIndex);
-            if (cellFlags->emitted == 0 && mergeBlock->cells[bandIndex][1].baseDepth == baseDepth && cellFlags->largerDepthBias == fl) matchingCellCount = (u8)(matchingCellCount + 1);
+            if (cellFlags->emitted == 0 && mergeBlock->cells[bandIndex][1].baseDepth == baseDepth && cellFlags->largerDepthBias == useLargerDepthBias) matchingCellCount = (u8)(matchingCellCount + 1);
             bandIndex = (u8)(bandIndex + 1);
         s2_cc:
             if (bandIndex < mergeBlock->bandCount) goto s2_cb;
             if (matchingCellCount == mergeBlock->bandCount) {
                 if (mergeBlock->flipTextureU) {
                     mergedHeightShifted16 = mergeBlock->bandCount << 19;
-                    initq(&quadVertices[0], mergeBlock->x + 0x10, mergeBlock->y, baseDepth, (t = mergeBlock->textureU) + 0xe, mergeBlock->textureV);
+                    initq(&quadVertices[0], mergeBlock->x + 0x10, mergeBlock->y, baseDepth, (textureUBaseScratch = mergeBlock->textureU) + 0xe, mergeBlock->textureV);
                     COPYMOD(mergedHeightShifted16 >> 16, 0x10, -=);
                 } else {
                     mergedHeightShifted16 = mergeBlock->bandCount << 19;
@@ -195,9 +195,9 @@ void Map_EmitMergedTileQuads(s32 unused, MapTileMergeBlock *mergeBlockIn, s32 un
             baseDepth = mergeBlock->cells[bandIndex][0].baseDepth;
             if (baseDepth != mergeBlock->cells[bandIndex][1].baseDepth) goto s3_n;
             if (cellFlags->largerDepthBias != rightHalfFlags->largerDepthBias) goto s3_n;
-            fl = cellFlags->largerDepthBias;
+            useLargerDepthBias = cellFlags->largerDepthBias;
             if (mergeBlock->flipTextureU) {
-                initq(&quadVertices[0], mergeBlock->x, mergeBlock->y + bandYOffset, baseDepth, (t = mergeBlock->textureU) + 0x1e, mergeBlock->textureV + bandYOffset);
+                initq(&quadVertices[0], mergeBlock->x, mergeBlock->y + bandYOffset, baseDepth, (textureUBaseScratch = mergeBlock->textureU) + 0x1e, mergeBlock->textureV + bandYOffset);
                 COPYMOD(8, 0x20, -=);
             } else {
                 initq(&quadVertices[0], mergeBlock->x, mergeBlock->y + bandYOffset, baseDepth, mergeBlock->textureU, mergeBlock->textureV + bandYOffset);
@@ -219,9 +219,9 @@ void Map_EmitMergedTileQuads(s32 unused, MapTileMergeBlock *mergeBlockIn, s32 un
             cellFlags = FWAT((MapTileMergeCellFlags *)((u8 *)mergeBlock + 0x12), bandIndex);
             if (cellFlags->emitted != 0) goto s4_n;
             baseDepth = mergeBlock->cells[bandIndex][0].baseDepth;
-            fl = cellFlags->largerDepthBias;
+            useLargerDepthBias = cellFlags->largerDepthBias;
             if (mergeBlock->flipTextureU) {
-                initq(&quadVertices[0], mergeBlock->x, mergeBlock->y + bandYOffset, baseDepth, (t = mergeBlock->textureU + 0x10) + 0xe, mergeBlock->textureV + bandYOffset);
+                initq(&quadVertices[0], mergeBlock->x, mergeBlock->y + bandYOffset, baseDepth, (textureUBaseScratch = mergeBlock->textureU + 0x10) + 0xe, mergeBlock->textureV + bandYOffset);
                 COPYMOD(8, 0x10, -=);
             } else {
                 initq(&quadVertices[0], mergeBlock->x, mergeBlock->y + bandYOffset, baseDepth, mergeBlock->textureU, mergeBlock->textureV + bandYOffset);
@@ -242,9 +242,9 @@ void Map_EmitMergedTileQuads(s32 unused, MapTileMergeBlock *mergeBlockIn, s32 un
             cellFlags = FWAT((MapTileMergeCellFlags *)((u8 *)mergeBlock + 0x16), bandIndex);
             if (cellFlags->emitted != 0) goto s5_n;
             baseDepth = mergeBlock->cells[bandIndex][1].baseDepth;
-            fl = cellFlags->largerDepthBias;
+            useLargerDepthBias = cellFlags->largerDepthBias;
             if (mergeBlock->flipTextureU) {
-                initq(&quadVertices[0], mergeBlock->x + 0x10, mergeBlock->y + bandYOffset, baseDepth, (t = mergeBlock->textureU) + 0xe, mergeBlock->textureV + bandYOffset);
+                initq(&quadVertices[0], mergeBlock->x + 0x10, mergeBlock->y + bandYOffset, baseDepth, (textureUBaseScratch = mergeBlock->textureU) + 0xe, mergeBlock->textureV + bandYOffset);
                 COPYMOD(8, 0x10, -=);
             } else {
                 initq(&quadVertices[0], mergeBlock->x + 0x10, mergeBlock->y + bandYOffset, baseDepth, mergeBlock->textureU + 0x10, mergeBlock->textureV + bandYOffset);
@@ -260,7 +260,7 @@ void Map_EmitMergedTileQuads(s32 unused, MapTileMergeBlock *mergeBlockIn, s32 un
         if (emitQuad != 0) {
             s16 biasedDepth;
             s32 vertexIndex;
-            if (fl != 0) biasedDepth = quadVertices[0].z + 0x68;
+            if (useLargerDepthBias != 0) biasedDepth = quadVertices[0].z + 0x68;
             else biasedDepth = quadVertices[0].z + 0x48;
             G3_Begin(1);
             G3_Color(mergeBlock->vertexColor);

@@ -5,7 +5,7 @@ extern G gAuction;
 extern void SaveData_GetByteVariable(int);
 extern void Auction_GetAssignmentGroupIndex(void);
 extern void Auction_GetSavedState(void);
-extern int func_020e8b6c(void);
+extern int Auction_GetBidderListCount(void);
 extern void SaveData_SetFlag(int, int);
 extern int SaveData_GetFlag(int);
 
@@ -31,5 +31,5 @@ body:
     if (!SaveData_GetFlag(0x4ca) && K(i) == 0x1d) SaveData_SetFlag(0x6e1 - 0x15, 1);
     i++;
 cond:
-    if (i < func_020e8b6c()) goto body;
+    if (i < Auction_GetBidderListCount()) goto body;
 }

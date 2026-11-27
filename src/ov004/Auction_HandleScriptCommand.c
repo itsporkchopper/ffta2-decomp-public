@@ -13,9 +13,9 @@ extern u8 gAuctionFirstBidderId[];
 extern void ScriptVm_ReadArguments(u8 *self, const char *fmt, s32 *e, s32 *op, ...);
 extern s32 ScriptBuiltin_DispatchGameDataOperations(u8 *self, s32 id);
 extern u32 Rand_NextU32(u32 a);
-extern s32 func_020e8b6c(void);
+extern s32 Auction_GetBidderListCount(void);
 extern u32 SaveData_GetByteVariable(u32 a);
-extern s32 func_020e88e8(s32 a);
+extern s32 Auction_GetAssignedBidder(s32 a);
 extern s32 Auction_GetAssignmentGroupIndex(s32);
 extern s32 Auction_GetAssignmentGroupFlagMaskOne(s32);
 extern void Auction_BuildBidderOrderWithSlotTies(void);
@@ -122,7 +122,7 @@ scan1_body:
                 }
                 r10++;
 scan1_cond:
-                if (r10 < func_020e8b6c()) goto scan1_body;
+                if (r10 < Auction_GetBidderListCount()) goto scan1_body;
 scan1_done:
                 r10 = 0;
                 goto scan2_cond;
@@ -130,7 +130,7 @@ scan2_body:
                 if (SEL != TBL(r10)) goto scan2_done;
                 r10++;
 scan2_cond:
-                if (r10 < func_020e8b6c()) goto scan2_body;
+                if (r10 < Auction_GetBidderListCount()) goto scan2_body;
 scan2_done:;
                 r4 = ENT(r4) - ENT(r10);
                 if (r4 < 6) {
@@ -311,7 +311,7 @@ count_cond:
         case 9:
             Auction_BuildBidderOrderWithRandomTies();
             r4 = Auction_FindBidderOrderIndex(SEL) + 1;
-            if (r4 >= func_020e8b6c()) {
+            if (r4 >= Auction_GetBidderListCount()) {
                 *(s32 *)(self + 0x208) = 0;
             } else {
                 *(s32 *)(self + 0x208) = ENT(r4);
@@ -339,7 +339,7 @@ range_cond:
             *(s32 *)(self + 0x208) = r5;
             break;
         case 13:
-            r0 = func_020e88e8(data_021318a6);
+            r0 = Auction_GetAssignedBidder(data_021318a6);
             if (SEL == r0) *(s32 *)(self + 0x208) = 1;
             else *(s32 *)(self + 0x208) = 0;
             break;
@@ -399,7 +399,7 @@ all_done:;
             *(s32 *)(self + 0x208) = *(s8 *)(Q + 0x96f);
             break;
         case 20:
-            *(s32 *)(self + 0x208) = func_020e8b6c();
+            *(s32 *)(self + 0x208) = Auction_GetBidderListCount();
             break;
         case 21:
             *(s32 *)(self + 0x208) = *(s8 *)(Q + 0x971);

@@ -5,7 +5,7 @@ extern u8 gAuctionFirstBidderSlotValue0[];
 extern u8 gAuctionFirstBidderSlotValue1[];
 extern u8 gAuctionFirstBidderSlotValue2[];
 extern u8 gAuctionFirstBidderSlotValue3[];
-extern s32 func_020e8b6c(void);
+extern s32 Auction_GetBidderListCount(void);
 extern void Auction_WriteTwoDigitTileNumber(u16 *map, s32 x, s32 y, s32 val, u16 base);
 extern void Auction_WriteTwoColumnTileBlock(u16 *map, s32 x, s32 y, u16 v, u16 w);
 typedef struct { u8 b[8]; } E8;
@@ -24,7 +24,7 @@ b0:
     Auction_WriteTwoDigitTileNumber(tilemap, 0x1b, i * 2 + 10, ((E8 *)gAuctionFirstBidderSlotValue3)[i].b[0], 0x2d0);
     i++;
 c0:
-    if (i < func_020e8b6c()) goto b0;
+    if (i < Auction_GetBidderListCount()) goto b0;
     goto co;
 ob:
     j = 0;

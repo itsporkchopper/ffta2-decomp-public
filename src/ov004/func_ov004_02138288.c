@@ -21,12 +21,12 @@ extern void UiObj_ShowTree(u8 *);
 extern int Stub_ReturnZero(u8 *, int);
 extern u8 *UiElement_FindById(u8 *, int);
 extern void UiElement_SetVisibleWithChildren(u8 *, int);
-extern int func_020cad30(int);
+extern int WorldMap_IsAreaEntryEnabled(int);
 extern F *UiElement_GetFollowingElement(u8 *, int);
 extern int UiElement_GetAssociatedMatchCount(u8 *);
 extern void UiImage_ResetPaletteBank(F *);
 extern void UiImage_SetPaletteBank(F *, int);
-extern int func_020e88e8(int);
+extern int Auction_GetAssignedBidder(int);
 
 
 #pragma opt_strength_reduction off
@@ -54,7 +54,7 @@ int func_ov004_02138288(u8 *obj, int *arg)
         i = 0;
         goto c1;
 b1:
-        flag = func_020cad30(i + 1) != 0 ? 1 : 0;
+        flag = WorldMap_IsAreaEntryEnabled(i + 1) != 0 ? 1 : 0;
         {
             F *q = UiElement_GetFollowingElement(rv, i);
             UiImage_ResetPaletteBank(q);
@@ -72,7 +72,7 @@ b2:
             if (c != 0) {
                 F *q = UiElement_GetFollowingElement(rv, c - 1);
                 int v;
-                if (func_020e88e8(c) == 0x20) {
+                if (Auction_GetAssignedBidder(c) == 0x20) {
                     if (data_021318a6 == c) v = gAuction.d->v[3];
                     else v = gAuction.d->v[2];
                 } else {

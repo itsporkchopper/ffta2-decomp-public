@@ -18,7 +18,7 @@ extern WorldMapAreaInfoAccess *gWorldMap;
 extern void WorldMap_DestroyAreaLabel(void);
 extern void WorldMap_CreateCursorAreaLabel(void);
 extern void WorldMap_SetAreaInfoPanelVisible(s32);
-extern s32 func_020cad30(s32);
+extern s32 WorldMap_IsAreaEntryEnabled(s32);
 extern WorldMapAreaTextAccess *UiElement_FindById(void *, s32);
 extern void *Msg_GetString(u32, s32, void *);
 extern void UiText_SetString(WorldMapAreaTextAccess *, void *, s32);
@@ -48,7 +48,7 @@ void WorldMap_UpdateCursorAreaInfo(void)
     }
     worldMap = gWorldMap;
     if (worldMap->cursorAreaId != 0) {
-        if (func_020cad30(worldMap->cursorAreaId) == 0) return;
+        if (WorldMap_IsAreaEntryEnabled(worldMap->cursorAreaId) == 0) return;
         worldMap = gWorldMap;
         areaId = worldMap->cursorAreaId;
         sp0 = 0;

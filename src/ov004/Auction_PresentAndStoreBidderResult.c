@@ -11,9 +11,9 @@ extern u8 gAuctionBidderResultFlags[];
 extern s32 gAuctionTextToken28Value;
 extern s32 gAuctionTextToken27Value;
 
-extern int func_020e8b6c(void);
+extern int Auction_GetBidderListCount(void);
 extern u8 *Auction_GetSavedState(void);
-extern int func_020e88e8(int);
+extern int Auction_GetAssignedBidder(int);
 extern int Auction_GetAssignmentGroupIndex(int);
 extern int Auction_GetAssignmentGroupFlagMaskOne(int);
 extern u32 Rand_NextU32(int);
@@ -48,7 +48,7 @@ b1:
     if (*(s32 *)(P + 0x928) == *(s32 *)(P + 0x928 + i * 8)) cnt++;
     i++;
 c1:
-    if (i < func_020e8b6c()) goto b1;
+    if (i < Auction_GetBidderListCount()) goto b1;
     if (B8(0x924) == 0x20) {
         gTextSubstitutionToken13MessageId = 0x32e8;
         gAuctionBidderResultFlags[B8(0x972)] = 1;
@@ -62,7 +62,7 @@ b2:
     if (B8(0x924) == *(s8 *)(P + i * 0x118 + 0x127)) goto d2;
     i++;
 c2:
-    if (i < func_020e8b6c()) goto b2;
+    if (i < Auction_GetBidderListCount()) goto b2;
 d2:
     q = Auction_GetSavedState();
     h = *(u16 *)(q + data_021318a6 * 2 + 0x2c);
@@ -77,7 +77,7 @@ d2:
         p = P; v = *(u16 *)(p + 0x8d9e);
     } else {
         int t = B8(0x924);
-        if (t == func_020e88e8(data_021318a6) ||
+        if (t == Auction_GetAssignedBidder(data_021318a6) ||
             (t == 0x20 && Auction_GetAssignmentGroupFlagMaskOne(Auction_GetAssignmentGroupIndex(data_021318a6)))) {
             p = P; v = *(u16 *)(p + 0x8da2);
         } else {

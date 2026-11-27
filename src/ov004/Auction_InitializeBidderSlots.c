@@ -4,7 +4,7 @@ typedef struct { u32 a; u32 b; u8 *q; } GG;
 extern GG gAuction;
 extern u8 gAuctionFirstBidderSlotValue0[][8];
 extern u8 gAuctionFirstBidderId[];
-extern s32 func_020e8b6c(void);
+extern s32 Auction_GetBidderListCount(void);
 #define EB(i, o) (*((u8 *)(gAuction.q) + (i) * 0x118 + (o)))
 #define EP(i, o) (*(u8 **)((u8 *)(gAuction.q) + (i) * 0x118 + (o)))
 #pragma opt_strength_reduction off
@@ -38,6 +38,6 @@ b2:
     EP(i, 0x120) = &gAuctionFirstBidderSlotValue0[i][3];
     i++;
 c2:
-    if (i < func_020e8b6c()) goto b2;
+    if (i < Auction_GetBidderListCount()) goto b2;
 }
 #pragma opt_strength_reduction reset

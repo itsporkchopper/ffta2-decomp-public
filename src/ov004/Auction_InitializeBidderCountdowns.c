@@ -12,7 +12,7 @@ typedef struct {
 } E;
 
 typedef struct { u8 pad[0x2e]; u8 f; u8 pad2[1]; } T;
-extern int func_020e8b6c(void);
+extern int Auction_GetBidderListCount(void);
 extern u32 Rand_NextU32(int);
 
 #pragma opt_strength_reduction off
@@ -50,5 +50,5 @@ body:
     *(s32 *)(gAuction.p + i * 4 + 0xb0) = *(s32 *)(gAuction.p + i * 4 + 0x98);
     i++;
 cond:
-    if (i < func_020e8b6c()) goto body;
+    if (i < Auction_GetBidderListCount()) goto body;
 }

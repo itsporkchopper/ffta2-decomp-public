@@ -5,7 +5,7 @@
 typedef struct { s16 x, y, w, h; } R;
 typedef struct { u8 pad[0xf4]; s32 maxScrollX; s32 maxScrollY; u8 pad2[0x83a0 - 0xfc]; R rectangles[21]; } G;
 extern G *gWorldMap;
-extern u32 func_020cad30(u32 i);
+extern u32 WorldMap_IsAreaEntryEnabled(u32 i);
 
 void WorldMap_GetScrollBounds(s32 *minXOut, s32 *maxXOut, s32 *minYOut, s32 *maxYOut)
 {
@@ -27,7 +27,7 @@ void WorldMap_GetScrollBounds(s32 *minXOut, s32 *maxXOut, s32 *minYOut, s32 *max
     goto test;
 body:
     {
-        if (func_020cad30(rectangleIndex) == 1) {
+        if (WorldMap_IsAreaEntryEnabled(rectangleIndex) == 1) {
             R *rectangle = &gWorldMap->rectangles[rectangleIndex];
             s32 x = rectangle->x;
             s32 endX = x + rectangle->w;

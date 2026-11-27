@@ -83,7 +83,7 @@ extern void UiElement_SetIntensityWeight(void *, u32);
 extern s32 func_ov003_0213380c(s32);
 extern s32 func_020918b4(void);
 extern u8 SaveData_GetByteVariable(u32);
-extern s32 func_020cad30(s32);
+extern s32 WorldMap_IsAreaEntryEnabled(s32);
 extern void UiObj_SetXYScaleF32(MapViewWindowAccess *, float);
 extern s32 Stub_ReturnZero(MapViewWindowAccess *, s32);
 
@@ -211,7 +211,7 @@ c4:
 b7:
     areaElement = UiElement_FindById(&self->sub, gWorldMapAreaElementIds[i]);
     UiImage_SetPaletteBank(areaElement, (i == r8) ? gWorldMap->bfc : gWorldMap->bfd);
-    j = func_020cad30(i);
+    j = WorldMap_IsAreaEntryEnabled(i);
     areaElement->fl = j;
     if (j != 0) {
         if (gWorldMap->sb448[i] != 0 && r8 >= 0) {

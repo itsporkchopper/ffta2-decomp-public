@@ -5,13 +5,13 @@ typedef struct WorldMapBidderListLimitsAccess { u8 pad[0x88ac]; s32 bidderCountT
 typedef struct WorldMapBidderCandidateMetadataAccess { u16 h0,prerequisiteFlagIndex; u8 b4,group2Weight,group5Weight,group9Weight,group10Weight,group17Weight; u8 rest[38]; } WorldMapBidderCandidateMetadataAccess;
 typedef struct WorldMapAuctionGroupMetadataAccess { u8 groupSelector; u8 pad1[7]; u8 assignmentSlot0,assignmentSlot1,assignmentSlot2,assignmentSlot3,assignmentSlot4,bd,be,padf; } WorldMapAuctionGroupMetadataAccess;
 extern u8 *gWorldMap;
-extern s32 func_020e8b6c(void);
+extern s32 Auction_GetBidderListCount(void);
 extern WorldMapAuctionGroupMetadataAccess *Auction_GetAssignmentGroupData(u32 a);
 extern u32 Auction_GetAssignmentGroupIndex(u32 a);
 extern u32 EventScript_GetSavedEventState(void);
 extern WorldMapBidderCandidateMetadataAccess *Auction_GetBidderData(u32 a);
 extern s32 SaveData_GetFlag(u16 a);
-extern s32 func_020cad30(u32 a);
+extern s32 WorldMap_IsAreaEntryEnabled(u32 a);
 extern s32 SaveData_GetByteVariable(u16 a);
 extern u8 *Auction_GetAssignmentCountWeights(u32 a);
 extern u32 Rand_NextU32(u32 a);
@@ -28,7 +28,7 @@ void WorldMap_AddAuctionBidderCandidates(u32 groupSelector)
     s32 one;
     s32 pass;
     u32 lim;
-    if (func_020e8b6c() >= 6) return;
+    if (Auction_GetBidderListCount() >= 6) return;
     currentGroup = Auction_GetAssignmentGroupData(Auction_GetAssignmentGroupIndex(groupSelector));
     lim = EventScript_GetSavedEventState();
     pass = 0;
@@ -44,7 +44,7 @@ ibody:
             t = 1;
             if (((WorldMapBidderCandidateMetadataAccess *)metadataRow)->h0 != 0 && ((WorldMapBidderCandidateMetadataAccess *)metadataRow)->h0 > lim) t = 0;
             if (((WorldMapBidderCandidateMetadataAccess *)metadataRow)->prerequisiteFlagIndex != 0 && SaveData_GetFlag(((WorldMapBidderCandidateMetadataAccess *)metadataRow)->prerequisiteFlagIndex + 0x2e0) == 0) t = 0;
-            if (((WorldMapBidderCandidateMetadataAccess *)metadataRow)->b4 != 0 && func_020cad30(((WorldMapBidderCandidateMetadataAccess *)metadataRow)->b4) == 0) t = 0;
+            if (((WorldMapBidderCandidateMetadataAccess *)metadataRow)->b4 != 0 && WorldMap_IsAreaEntryEnabled(((WorldMapBidderCandidateMetadataAccess *)metadataRow)->b4) == 0) t = 0;
             if (((WorldMapBidderCandidateMetadataAccess *)metadataRow)->h0 == 0 && ((WorldMapBidderCandidateMetadataAccess *)metadataRow)->prerequisiteFlagIndex == 0 && ((WorldMapBidderCandidateMetadataAccess *)metadataRow)->b4 == 0) t = 0;
             if (t == 0) goto inext;
             candidateWeight = 0;
@@ -92,9 +92,9 @@ rel2cond:
             if (candidateWeight == 0) goto inext;
             if (Rand_NextU32(0) % 100 > (u32)candidateWeight) goto inext;
             WorldMap_TryAddBidder(idx);
-            if (func_020e8b6c() == 6) return;
-            if (((WorldMapBidderListLimitsAccess *)gWorldMap)->bidderCountLimit == func_020e8b6c()) return;
-            if (func_020e8b6c() >= ((WorldMapBidderListLimitsAccess *)gWorldMap)->bidderCountTarget) return;
+            if (Auction_GetBidderListCount() == 6) return;
+            if (((WorldMapBidderListLimitsAccess *)gWorldMap)->bidderCountLimit == Auction_GetBidderListCount()) return;
+            if (Auction_GetBidderListCount() >= ((WorldMapBidderListLimitsAccess *)gWorldMap)->bidderCountTarget) return;
 inext:
             idx++;
         }

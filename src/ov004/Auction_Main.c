@@ -101,7 +101,7 @@ extern void Auction_RunPendingBidderSlotEffects(AuctionMainTaskAccess *);
 extern s32 Auction_IsBidderOrderValueLimitReached(void);
 extern s32 Auction_HandleRoundExitChoiceInput(AuctionMainTaskAccess *, u32);
 extern void Auction_UnregisterInputHitRects(void);
-extern s32 func_020e8b6c(void);
+extern s32 Auction_GetBidderListCount(void);
 extern void Auction_WaitForBidderTaskListEmpty(AuctionMainTaskAccess *);
 extern void Auction_BuildBidderOrderWithRandomTies(void);
 extern void Auction_PresentAndStoreBidderResult(AuctionMainTaskAccess *, s32, s32);
@@ -325,7 +325,7 @@ b6:
         *(u16 *)((u8 *)DD + i * 0xc + 0xa12) = 0;
         i++;
 c6:
-        if (i < func_020e8b6c()) goto b6;
+        if (i < Auction_GetBidderListCount()) goto b6;
         task->yieldCallback(0x1e);
         i = 0;
         goto c7;

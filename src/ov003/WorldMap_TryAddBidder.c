@@ -7,7 +7,7 @@ extern u8 gAuctionFirstBidderId[];
 extern s32 data_021318a8;
 extern R *Auction_GetBidderData(void);
 extern s32 SaveData_GetFlag(u32 a);
-extern s32 func_020e8b6c(void);
+extern s32 Auction_GetBidderListCount(void);
 
 #pragma opt_strength_reduction off
 void WorldMap_TryAddBidder(u32 a)
@@ -21,9 +21,9 @@ body:
     if (gAuctionFirstBidderId[i] == a) goto done;
     i++;
 cond:
-    if (i < func_020e8b6c()) goto body;
+    if (i < Auction_GetBidderListCount()) goto body;
 done:
-    if (i != func_020e8b6c()) return;
+    if (i != Auction_GetBidderListCount()) return;
     if (i >= gWorldMap->w8b0) return;
     gAuctionFirstBidderId[data_021318a8] = a;
     data_021318a8 = data_021318a8 + 1;

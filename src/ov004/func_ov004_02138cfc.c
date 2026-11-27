@@ -20,7 +20,7 @@ extern void MI_CpuFill8(void *, int, int);
 extern int Obj_CreateMessageWindow(C *, void *);
 extern void Obj_RequestOpenById(int);
 extern int Obj_GetStateById(int);
-extern int func_020e8b6c(void);
+extern int Auction_GetBidderListCount(void);
 extern int Task_Create(int, void *, int, int);
 extern void func_ov004_02133fb8(int);
 extern void Auction_QueueMainTilemaps(void);
@@ -88,7 +88,7 @@ b1:
     }
     i++;
 c1:
-    if (i < func_020e8b6c()) goto b1;
+    if (i < Auction_GetBidderListCount()) goto b1;
     for (;;) {
         cnt = 1;
         i = 1;
@@ -97,8 +97,8 @@ b2:
         if (Auction_IsSpriteCommandQueueEmpty(e[i].h) == 1) cnt++;
         i++;
 c2:
-        if (i < func_020e8b6c()) goto b2;
-        if (cnt == func_020e8b6c()) break;
+        if (i < Auction_GetBidderListCount()) goto b2;
+        if (cnt == Auction_GetBidderListCount()) break;
         o->fn(1);
     }
     Auction_PresentAndStoreBidderResult(o, 1, 0);

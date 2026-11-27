@@ -15,7 +15,7 @@ extern u8 *Auction_GetSavedState(void);
 extern s32 Auction_GetAssignmentGroupIndex(s32);
 extern s32 Auction_GetAssignmentGroupFlagMaskOne(s32);
 extern s32 Auction_TestMappedAssignmentGroupFlag(s32);
-extern s32 func_020e88e8(s32);
+extern s32 Auction_GetAssignedBidder(s32);
 extern void WorldMapMini_SetDetailRowPalette(u16 *, s32, s32);
 
 void WorldMapMini_UpdateDetailRowPalettes(void)
@@ -41,7 +41,7 @@ body:
         x = Auction_GetAssignmentGroupFlagMaskOne(Auction_GetAssignmentGroupIndex(id));
         y = Auction_TestMappedAssignmentGroupFlag(id);
         if (x == 0 || y != 0) {
-            if (func_020e88e8(id) == 0x20) {
+            if (Auction_GetAssignedBidder(id) == 0x20) {
                 v = 9;
             }
         }

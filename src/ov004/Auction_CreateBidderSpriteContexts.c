@@ -6,7 +6,7 @@ typedef struct { u32 pad[3]; void (*yieldCallback)(int); } O;
 typedef struct { u16 currentAnimationId; u16 requestedAnimationId; u32 c; u32 contextHandle; } E;
 
 extern void Auction_ResetBidderSpriteStates(void);
-extern int func_020e8b6c(void);
+extern int Auction_GetBidderListCount(void);
 extern int UnitData_GetProperty(int, int, int);
 extern u32 Auction_CreateSpriteContext(u32, u32);
 extern void Auction_SetSpriteProjectedPosition(u32, int, int, int);
@@ -25,7 +25,7 @@ void Auction_CreateBidderSpriteContexts(O *task, int i)
     E *spriteState;
 
     Auction_ResetBidderSpriteStates();
-    y = 0x90 - ((func_020e8b6c() - 1) * 0x30) / 2;
+    y = 0x90 - ((Auction_GetBidderListCount() - 1) * 0x30) / 2;
     i = 1;
     goto c1;
 b1:
@@ -49,7 +49,7 @@ b1:
     y = (s32)((u32)y + 0x30u);
     i++;
 c1:
-    if (i < func_020e8b6c()) goto b1;
+    if (i < Auction_GetBidderListCount()) goto b1;
     for (;;) {
         y = 1;
         i = 1;
@@ -58,8 +58,8 @@ b2:
         if (Auction_IsSpriteCommandQueueEmpty(spriteStates[i].contextHandle) == 1) y++;
         i++;
 c2:
-        if (i < func_020e8b6c()) goto b2;
-        if (y == func_020e8b6c()) return;
+        if (i < Auction_GetBidderListCount()) goto b2;
+        if (y == Auction_GetBidderListCount()) return;
         task->yieldCallback(1);
     }
 }

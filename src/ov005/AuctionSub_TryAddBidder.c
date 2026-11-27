@@ -5,7 +5,7 @@ extern u8 gAuctionFirstBidderId[];
 extern s32 data_021318a8;
 extern u8 *Auction_GetBidderData(s32);
 extern s32 SaveData_GetFlag(s32);
-extern s32 func_020e8b6c(void);
+extern s32 Auction_GetBidderListCount(void);
 
 #pragma opt_strength_reduction off
 void AuctionSub_TryAddBidder(u8 v)
@@ -22,9 +22,9 @@ b1:
     if (gAuctionFirstBidderId[i] == v) goto out;
     i++;
 c1:
-    if (i < func_020e8b6c()) goto b1;
+    if (i < Auction_GetBidderListCount()) goto b1;
 out:
-    if (i != func_020e8b6c()) return;
+    if (i != Auction_GetBidderListCount()) return;
     if (i >= *(s32 *)(gAuctionSub + 0xc)) return;
     gAuctionFirstBidderId[data_021318a8] = v;
     data_021318a8 = data_021318a8 + 1;

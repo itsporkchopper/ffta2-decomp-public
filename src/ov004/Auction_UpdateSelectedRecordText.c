@@ -2,7 +2,7 @@
 #pragma opt_lifetimes off
 
 extern s8 data_021318a6;
-extern int func_020e88e8(int);
+extern int Auction_GetAssignedBidder(int);
 extern void Auction_GetAssignmentGroupIndex(int);
 extern int Auction_GetAssignmentGroupFlagMaskOne(void);
 extern void Auction_GetSavedState(void);
@@ -18,7 +18,7 @@ void Auction_UpdateSelectedRecordText(u8 *obj)
     u32 r;
     u8 *h;
     u8 *h2;
-    r = func_020e88e8(data_021318a6);
+    r = Auction_GetAssignedBidder(data_021318a6);
     if (r == 0x20 || (Auction_GetAssignmentGroupIndex(data_021318a6), Auction_GetAssignmentGroupFlagMaskOne() != 0)) {
         r = 0x32e8;
     } else {
@@ -26,7 +26,7 @@ void Auction_UpdateSelectedRecordText(u8 *obj)
     }
     UiText_SetMessage(UiElement_FindById(obj + 0x24, 1), (u16)r, 0);
     Auction_GetSavedState();
-    r = func_020e88e8(data_021318a6) + 0xd2f0;
+    r = Auction_GetAssignedBidder(data_021318a6) + 0xd2f0;
     Auction_GetAssignmentGroupIndex(data_021318a6);
     if (Auction_GetAssignmentGroupFlagMaskOne() != 0) r = 0xd310;
     Msg_GetString((u16)r, &v, 0);

@@ -16,7 +16,7 @@ typedef struct {
 } Ent;
 
 extern u8 gAuction[];
-extern s32 func_020e8b6c(void);
+extern s32 Auction_GetBidderListCount(void);
 
 s32 Auction_IsBidderOrderValueLimitReached(void)
 {
@@ -39,6 +39,6 @@ c2:
         i++;
     }
 c:
-    if (i < func_020e8b6c()) goto b;
+    if (i < Auction_GetBidderListCount()) goto b;
     return 0;
 }

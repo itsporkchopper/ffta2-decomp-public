@@ -14,7 +14,7 @@ typedef struct {
     s32 contextHandle;
 } E;
 
-extern int func_020e8b6c(void);
+extern int Auction_GetBidderListCount(void);
 extern int Auction_IsSpriteCommandQueueEmpty(s32);
 extern void Auction_ReleaseSpriteContext(s32);
 
@@ -37,7 +37,7 @@ b1:
     if (spriteStates[i].contextHandle != 0) liveContextCount++;
     i++;
 c1:
-    if (i < func_020e8b6c()) goto b1;
+    if (i < Auction_GetBidderListCount()) goto b1;
     contextHandleFields = (u8 *)spriteStates + 8;
     for (;;) {
         done = 0;
@@ -49,7 +49,7 @@ b2:
         }
         i++;
 c2:
-        if (i < func_020e8b6c()) goto b2;
+        if (i < Auction_GetBidderListCount()) goto b2;
         if (done == liveContextCount) break;
         task->yieldCallback(1);
     }
@@ -62,5 +62,5 @@ b3:
     *(s32 *)(releaseHandleFields + off) = 0;
     i++;
 c3:
-    if (i < func_020e8b6c()) goto b3;
+    if (i < Auction_GetBidderListCount()) goto b3;
 }

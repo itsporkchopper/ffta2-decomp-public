@@ -12,7 +12,7 @@ typedef struct {
     s32 e;
 } E;
 
-extern int func_020e8b6c(void);
+extern int Auction_GetBidderListCount(void);
 extern int func_020b28c4(u32);
 extern int UnitData_GetProperty(int, int, int);
 extern void Auction_ResetBidderSpriteStates(void);
@@ -59,7 +59,7 @@ b1:
     Auction_QueueSpriteAnimationCommand(x, *(u16 *)((u8 *)e + a), 2, 0, 1);
     i++;
 c1:
-    if (i < func_020e8b6c()) goto b1;
+    if (i < Auction_GetBidderListCount()) goto b1;
     for (;;) {
         cnt = 0;
         i = 0;
@@ -68,8 +68,8 @@ b2:
         if (Auction_IsSpriteCommandQueueEmpty(e[i].e) == 1) cnt++;
         i++;
 c2:
-        if (i < func_020e8b6c()) goto b2;
-        if (cnt == func_020e8b6c()) break;
+        if (i < Auction_GetBidderListCount()) goto b2;
+        if (cnt == Auction_GetBidderListCount()) break;
         arg->cb(1);
     }
 }

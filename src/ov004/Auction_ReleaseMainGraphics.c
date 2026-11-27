@@ -1,7 +1,7 @@
 #include "types.h"
 extern u8 *gAuction;
 extern void Obj_DestroyById(void *p);
-extern s32 func_020e8b6c(void);
+extern s32 Auction_GetBidderListCount(void);
 extern void MenuGraphics_ReleaseSubBgPalette(u8 *p, u32 a);
 extern void MenuGraphics_ReleaseSubBgCharacters(u8 *p, u32 a, u32 b);
 extern void MenuGraphics_ReleaseSubBgTilemap(u8 *p, u32 a, u32 b);
@@ -14,7 +14,7 @@ body:
     Obj_DestroyById(gAuction + 0x98 + i * 4);
     i++;
 cond:
-    if (i < func_020e8b6c()) goto body;
+    if (i < Auction_GetBidderListCount()) goto body;
     if (*(s32 *)(gAuction + 0xb0) != -1) {
         Obj_DestroyById(gAuction + 0xb0);
     }

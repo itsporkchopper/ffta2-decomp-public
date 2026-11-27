@@ -3,7 +3,7 @@
 
 typedef struct { u32 a; u32 b; u8 *p; } G;
 extern G gAuction;
-extern int func_020e8b6c(void);
+extern int Auction_GetBidderListCount(void);
 
 typedef struct {
     u16 currentAnimationId;
@@ -28,5 +28,5 @@ body:
     spriteStates[i].d = 0;
     i++;
 cond:
-    if (i < func_020e8b6c()) goto body;
+    if (i < Auction_GetBidderListCount()) goto body;
 }

@@ -40,7 +40,7 @@ extern s32 SaveData_GetByteVariable(s32);
 extern s32 Auction_GetAssignmentGroupIndex(s32);
 extern s32 Auction_GetAssignmentGroupFlagMaskOne(s32);
 extern s32 Auction_GetAssignmentGroupFlagMaskTwo(s32);
-extern s32 func_020e88e8(s32);
+extern s32 Auction_GetAssignedBidder(s32);
 extern void SaveData_SetFlag(s32, s32);
 extern s32 AuctionSub_CreateThreeChoiceWindow(s32);
 extern s32 Obj_GetStateById(s32);
@@ -276,9 +276,9 @@ bonus_wait_cond:
     case 2:
         r4 = Auction_GetAssignmentGroupIndex(2);
         if (Auction_GetAssignmentGroupFlagMaskOne(r4) == 0 && Auction_GetAssignmentGroupFlagMaskTwo(r4) == 0) {
-            if (func_020e88e8(2) == 0x20) { SaveData_SetFlag(0x6da, 1); r5 = 1; }
-            if (func_020e88e8(1) == 0x20) { SaveData_SetFlag(0x6db, 1); r5 = 1; }
-            if (func_020e88e8(3) == 0x20) r5 = 1;
+            if (Auction_GetAssignedBidder(2) == 0x20) { SaveData_SetFlag(0x6da, 1); r5 = 1; }
+            if (Auction_GetAssignedBidder(1) == 0x20) { SaveData_SetFlag(0x6db, 1); r5 = 1; }
+            if (Auction_GetAssignedBidder(3) == 0x20) r5 = 1;
             if (r5 != 0) SaveData_SetFlag(0x700, 1);
         } else if (x10 != 0) {
             SaveData_SetFlag(0x700, 1);
@@ -288,10 +288,10 @@ bonus_wait_cond:
     case 5:
         r4 = Auction_GetAssignmentGroupIndex(5);
         if (Auction_GetAssignmentGroupFlagMaskOne(r4) == 0 && Auction_GetAssignmentGroupFlagMaskTwo(r4) == 0) {
-            if (func_020e88e8(5) == 0x20) r5 = 1;
-            if (func_020e88e8(4) == 0x20) r5 = 1;
-            if (func_020e88e8(6) == 0x20) { SaveData_SetFlag(0x6dd, 1); r5 = 1; }
-            if (func_020e88e8(7) == 0x20) r5 = 1;
+            if (Auction_GetAssignedBidder(5) == 0x20) r5 = 1;
+            if (Auction_GetAssignedBidder(4) == 0x20) r5 = 1;
+            if (Auction_GetAssignedBidder(6) == 0x20) { SaveData_SetFlag(0x6dd, 1); r5 = 1; }
+            if (Auction_GetAssignedBidder(7) == 0x20) r5 = 1;
             if (r5 != 0) SaveData_SetFlag(0x702, 1);
         } else if (x10 != 0) {
             SaveData_SetFlag(0x702, 1);
@@ -301,10 +301,10 @@ bonus_wait_cond:
     case 9:
         r4 = Auction_GetAssignmentGroupIndex(9);
         if (Auction_GetAssignmentGroupFlagMaskOne(r4) == 0 && Auction_GetAssignmentGroupFlagMaskTwo(r4) == 0) {
-            if (func_020e88e8(9) == 0x20) r5 = 1;
-            if (func_020e88e8(8) == 0x20) { SaveData_SetFlag(0x6dc, 1); r5 = 1; }
-            if (func_020e88e8(0xf) == 0x20) r5 = 1;
-            if (func_020e88e8(0x10) == 0x20) r5 = 1;
+            if (Auction_GetAssignedBidder(9) == 0x20) r5 = 1;
+            if (Auction_GetAssignedBidder(8) == 0x20) { SaveData_SetFlag(0x6dc, 1); r5 = 1; }
+            if (Auction_GetAssignedBidder(0xf) == 0x20) r5 = 1;
+            if (Auction_GetAssignedBidder(0x10) == 0x20) r5 = 1;
             if (r5 != 0) SaveData_SetFlag(0x704, 1);
         } else if (x10 != 0) {
             SaveData_SetFlag(0x704, 1);
@@ -314,10 +314,10 @@ bonus_wait_cond:
     case 10:
         r4 = Auction_GetAssignmentGroupIndex(10);
         if (Auction_GetAssignmentGroupFlagMaskOne(r4) == 0 && Auction_GetAssignmentGroupFlagMaskTwo(r4) == 0) {
-            if (func_020e88e8(10) == 0x20) r5 = 1;
-            if (func_020e88e8(11) == 0x20) r5 = 1;
-            if (func_020e88e8(14) == 0x20) r5 = 1;
-            if (func_020e88e8(12) == 0x20) r5 = 1;
+            if (Auction_GetAssignedBidder(10) == 0x20) r5 = 1;
+            if (Auction_GetAssignedBidder(11) == 0x20) r5 = 1;
+            if (Auction_GetAssignedBidder(14) == 0x20) r5 = 1;
+            if (Auction_GetAssignedBidder(12) == 0x20) r5 = 1;
             if (r5 != 0) SaveData_SetFlag(0x706, 1);
         } else if (x10 != 0) {
             SaveData_SetFlag(0x706, 1);
@@ -327,10 +327,10 @@ bonus_wait_cond:
     case 0x11:
         r4 = Auction_GetAssignmentGroupIndex(0x11);
         if (Auction_GetAssignmentGroupFlagMaskOne(r4) == 0 && Auction_GetAssignmentGroupFlagMaskTwo(r4) == 0) {
-            if (func_020e88e8(0x11) == 0x20) r5 = 1;
-            if (func_020e88e8(0xd) == 0x20) r5 = 1;
-            if (func_020e88e8(0x12) == 0x20) r5 = 1;
-            if (func_020e88e8(0x13) == 0x20) { SaveData_SetFlag(0x6de, 1); r5 = 1; }
+            if (Auction_GetAssignedBidder(0x11) == 0x20) r5 = 1;
+            if (Auction_GetAssignedBidder(0xd) == 0x20) r5 = 1;
+            if (Auction_GetAssignedBidder(0x12) == 0x20) r5 = 1;
+            if (Auction_GetAssignedBidder(0x13) == 0x20) { SaveData_SetFlag(0x6de, 1); r5 = 1; }
             if (r5 != 0) SaveData_SetFlag(0x708, 1);
         } else if (x10 != 0) {
             SaveData_SetFlag(0x708, 1);

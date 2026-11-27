@@ -23,10 +23,10 @@ typedef struct {
 extern u8 gAuctionOutcomeSequencePending;
 extern u8 gAuctionSubInitialBranchEntered;
 extern G *Auction_GetSavedState(void);
-extern u8 func_020e88e8(s32);
+extern u8 Auction_GetAssignedBidder(s32);
 extern u32 EventScript_GetSavedEventState(void);
 extern E *Auction_GetAssignmentGroupData(s32);
-extern s32 func_020cad30(s32);
+extern s32 WorldMap_IsAreaEntryEnabled(s32);
 extern void WorldMap_RollAuctionRewards(E *, s32);
 
 void WorldMap_ResetAuctions(void)
@@ -50,7 +50,7 @@ void WorldMap_ResetAuctions(void)
     i = 0;
     goto c1;
 b1:
-    g->b14[i] = func_020e88e8(i);
+    g->b14[i] = Auction_GetAssignedBidder(i);
     i++;
 c1:
     if (i < 0x15) goto b1;
@@ -78,32 +78,32 @@ b4:
             if (n >= e->h2) a = 1;
         }
         if (e->b1 != 0) {
-            if (func_020cad30(e->b1) != 0) a = 1;
+            if (WorldMap_IsAreaEntryEnabled(e->b1) != 0) a = 1;
         }
     }
     if (a != 0) {
         WorldMap_RollAuctionRewards(e, i);
         c = 0;
         if (e->b8 != 0) {
-            if (func_020cad30(e->b8) != 0) {
+            if (WorldMap_IsAreaEntryEnabled(e->b8) != 0) {
                 g->tab[i][0] = e->b8;
                 c++;
             }
         }
         if (e->b9 != 0) {
-            if (func_020cad30(e->b9) != 0) {
+            if (WorldMap_IsAreaEntryEnabled(e->b9) != 0) {
                 g->tab[i][c] = e->b9;
                 c++;
             }
         }
         if (e->ba != 0) {
-            if (func_020cad30(e->ba) != 0) {
+            if (WorldMap_IsAreaEntryEnabled(e->ba) != 0) {
                 g->tab[i][c] = e->ba;
                 c++;
             }
         }
         if (e->bb != 0) {
-            if (func_020cad30(e->bb) != 0) {
+            if (WorldMap_IsAreaEntryEnabled(e->bb) != 0) {
                 g->tab[i][c] = e->bb;
             }
         }

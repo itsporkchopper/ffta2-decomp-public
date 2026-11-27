@@ -38,7 +38,7 @@ extern u32 WorldMapMini_CreateTileText(u32 messageId, s32 tileX, s32 tileY);
 extern void WorldMapMini_CopyDetailRowTemplateTiles(u16 *tilemap, s32 detailRowIndex);
 extern void WorldMapMini_FillDetailRowFromTemplateCell(u16 *tilemap, s32 detailRowIndex);
 extern void WorldMapMini_UpdateDetailRowPalettes(void);
-extern s32 func_020e88e8(s32);
+extern s32 Auction_GetAssignedBidder(s32);
 extern void WorldMapMini_Write2x3TilePattern(u16 *tilemap, s32 tileX, s32 tileY, s32 patternKind);
 extern void WorldMapMini_Write2x2TilePattern(u16 *tilemap, s32 tileX, s32 tileY, s32 patternIndex, u32 paletteBank);
 extern u32 WorldMapMini_CreateTileTextWithCenterFlag(u32 messageId, s32 tileX, s32 tileY, u32 centerFlag);
@@ -182,7 +182,7 @@ b8:
         ((WorldMapMiniDetailStateView *)x)->detailTextIds[((WorldMapMiniDetailStateView *)x)->detailTextCount] = WorldMapMini_CreateTileText(labelMessageId, labelTileX, rowTileOffset + 7);
         gWorldMapMiniRuntimeState->detailTextCount++;
     }
-    id = func_020e88e8(v);
+    id = Auction_GetAssignedBidder(v);
     if (id == 0x20 || (assignmentGroupFlagMaskOne != 0 && Auction_TestMappedAssignmentGroupFlag(v) == 0 && ((WorldMapMiniWorldStateView *)worldData)->b0)) {
         id = 0x32e8;
         WorldMapMini_Write2x3TilePattern(detailTilemap, 0, rowTileOffset + 7, 0);

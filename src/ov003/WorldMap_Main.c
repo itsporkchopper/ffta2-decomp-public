@@ -30,7 +30,7 @@ extern u32 WorldMap_AddTouchDirectionKeys();
 extern void WorldMap_HandleCursorInput();
 extern void WorldMap_UpdateCursorArea();
 extern void WorldMap_RunMenu();
-extern u32 func_020cad30();
+extern u32 WorldMap_IsAreaEntryEnabled();
 extern void WorldMap_PlaySound();
 extern u32 WorldMap_FindRoute();
 extern u32 WorldMap_TravelWorldRoute();
@@ -124,7 +124,7 @@ top:
             if ((r9 & 0x400) || gWorldMapMainMenuResumeState > 0 || gWorldMapSaveLoadOptionsMenuResumeState > 0) {
                 WorldMap_RunMenu(obj);
             }
-            if ((r9 & 1) && func_020cad30(ST->cur)) {
+            if ((r9 & 1) && WorldMap_IsAreaEntryEnabled(ST->cur)) {
                 u32 t = SaveData_GetByteVariable(0x16);
                 s32 c = ST->cur;
                 if (c == t) {

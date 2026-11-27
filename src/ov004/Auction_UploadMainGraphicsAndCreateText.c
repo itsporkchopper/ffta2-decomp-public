@@ -7,7 +7,7 @@ extern void MenuGraphics_QueueSubBgTilemap(u8 *p, u32 a);
 extern BOOL MenuGraphics_PollPaletteTransfer(u8 *p);
 extern BOOL MenuGraphics_PollCharacterTransfer(u8 *p);
 extern BOOL MenuGraphics_PollTilemapTransfer(u8 *p);
-extern s32 func_020e8b6c(void);
+extern s32 Auction_GetBidderListCount(void);
 extern u32 Auction_CreateTextObject(u32 a, u32 b, u32 c);
 #pragma opt_strength_reduction off
 void Auction_UploadMainGraphicsAndCreateText(u8 *task) {
@@ -35,5 +35,5 @@ body:
     }
     i++;
 cond:
-    if (i < func_020e8b6c()) goto body;
+    if (i < Auction_GetBidderListCount()) goto body;
 }

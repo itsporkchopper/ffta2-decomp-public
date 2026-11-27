@@ -6,7 +6,7 @@ extern u8 *gAuctionSub;
 extern u8 *Auction_GetSavedState(void);
 extern s32 AuctionSub_GetCurrentAssignmentGroupFlagMaskOne(void);
 extern s32 Auction_TestMappedAssignmentGroupFlag(s32);
-extern s32 func_020e88e8(s32);
+extern s32 Auction_GetAssignedBidder(s32);
 extern void AuctionSub_SetDetailRowPalette(void *, s32, s32);
 
 void AuctionSub_UpdateDetailRowPalettes(s32 flag)
@@ -35,7 +35,7 @@ body:
         pal = 8;
         x = Auction_TestMappedAssignmentGroupFlag(c);
         if (w == 0 || x != 0 || flag != 0) {
-            if (func_020e88e8(c) == 0x20) pal = 9;
+            if (Auction_GetAssignedBidder(c) == 0x20) pal = 9;
         }
         AuctionSub_SetDetailRowPalette(buf, n, pal);
         n++;

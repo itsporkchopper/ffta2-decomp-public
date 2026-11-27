@@ -57,7 +57,7 @@ extern s32 Msg_GetString(s32, void *, void *);
 extern u16 EventScript_GetSavedEventState(void);
 extern u8 SaveData_GetByteVariable(u32);
 extern u8 *Auction_GetAssignmentGroupData(s32);
-extern s32 func_020cad30(u32);
+extern s32 WorldMap_IsAreaEntryEnabled(u32);
 extern s32 Obj_CreateListWindow(W *, u8 *);
 extern void Obj_DisableChoiceById(s32, u32);
 extern s32 func_0201d61c(void);
@@ -150,7 +150,7 @@ void WorldMap_RunNodeMenu(Self *self, u32 unused, Fl *p)
         if (r7[0] != r5) goto ln;
         r5 = 0;
         if (r7[1] != 0) {
-            if (func_020cad30(r7[1]) != 0) r5 = 1;
+            if (WorldMap_IsAreaEntryEnabled(r7[1]) != 0) r5 = 1;
         }
         t = *(u16 *)(r7 + 2);
         if (t != 0) {

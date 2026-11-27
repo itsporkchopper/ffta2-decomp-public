@@ -48,9 +48,9 @@ extern s32 UiElement_GetAssociatedMatchCount(void *);
 extern WorldMapMiniLayoutGeometryView *UiElement_GetFollowingElement(void *, s32);
 extern void UiElement_SetVisibleWithChildren(void *, s32);
 extern void UiObj_ShowTree(WorldMapMiniAreaMapObjectView *);
-extern s32 func_020cad30(s32);
+extern s32 WorldMap_IsAreaEntryEnabled(s32);
 extern void UiImage_ResetPaletteBank(void *);
-extern s32 func_020e88e8(s32);
+extern s32 Auction_GetAssignedBidder(s32);
 extern void UiImage_SetPaletteBank(void *, u32);
 extern WorldMapMiniAreaGroupRecordView *Auction_GetAssignmentGroupData(s32);
 extern void WorldMapMini_UpdateAreaIndicatorVisuals(s32, WorldMapMiniAreaMapObjectView *);
@@ -101,7 +101,7 @@ s32 WorldMapMini_HandleAreaMapMessage(WorldMapMiniAreaMapObjectView *self, u32 *
         i = 0;
         goto c2;
     b2:
-        areaVisible = func_020cad30(i + 1) != 0 ? 1 : 0;
+        areaVisible = WorldMap_IsAreaEntryEnabled(i + 1) != 0 ? 1 : 0;
         {
             WorldMapMiniAreaElementView *areaElement = (WorldMapMiniAreaElementView *)UiElement_GetFollowingElement(areaElementList, i);
             UiImage_ResetPaletteBank(areaElement);
@@ -119,7 +119,7 @@ s32 WorldMapMini_HandleAreaMapMessage(WorldMapMiniAreaMapObjectView *self, u32 *
                 if (areaId != 0) {
                     u32 paletteBankIndex;
                     areaElement = (WorldMapMiniAreaElementView *)UiElement_GetFollowingElement(areaElementList, areaId - 1);
-                    if (func_020e88e8(areaId) == 0x20) {
+                    if (Auction_GetAssignedBidder(areaId) == 0x20) {
                         if (data_021318a6 == areaId) paletteBankIndex = gWorldMapMiniRuntimeState->ruleSelectedResourceSlot; else paletteBankIndex = gWorldMapMiniRuntimeState->ruleResourceSlot;
                     } else {
                         if (data_021318a6 == areaId) paletteBankIndex = gWorldMapMiniRuntimeState->notRuleSelectedResourceSlot; else paletteBankIndex = gWorldMapMiniRuntimeState->notRuleResourceSlot;

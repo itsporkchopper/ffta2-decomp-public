@@ -7,7 +7,7 @@ extern struct { s8 value; } gAuctionOutcomeSequencePending;
 extern u8 *Auction_GetSavedState(void);
 extern s32 SaveData_GetByteVariable(s32);
 extern u32 Auction_TestMappedAssignmentGroupFlag(s32);
-extern s32 func_020e88e8(s32);
+extern s32 Auction_GetAssignedBidder(s32);
 extern void AuctionSub_DeactivateMatchingSprites(s32);
 extern void AuctionSub_DestroyRecordedTextObjects(s32);
 extern void AuctionSub_AddDetailValueSprites(void);
@@ -161,7 +161,7 @@ b5:
         r = AuctionSub_CreatePositionedText(icon, t, off + 7);
         PUSH(r);
         {
-            s32 k = func_020e88e8(v);
+            s32 k = Auction_GetAssignedBidder(v);
             if (k == 0x20 || (w != 0 && x8 == 0)) {
                 icon = 0x32e8;
                 AuctionSub_Write2x3TilePattern(r8, 0, off + 7, 0);
@@ -181,7 +181,7 @@ b5:
                 if (*(s8 *)(gAuctionSub + i + 0x3d4) != 0 && x8 == 0 && (((Bit0 *)(q + 0x9c))->b0)) goto have;
                 {
                     s32 k = q[v + 0x14];
-                    if ((((Bit0 *)(q + 0x9c))->b0) == 0) k = func_020e88e8(v);
+                    if ((((Bit0 *)(q + 0x9c))->b0) == 0) k = Auction_GetAssignedBidder(v);
                     if (k == 0x20) icon = 0x32e8;
                     else icon = k + 0x2c8 + 0x3000;
                 }

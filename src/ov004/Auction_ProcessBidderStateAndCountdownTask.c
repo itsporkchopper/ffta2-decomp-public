@@ -8,7 +8,7 @@ typedef struct { u32 a; u32 b; P *p; } G;
 extern G gAuction;
 typedef struct { u32 pad[3]; void (*cb)(int); } A;
 
-extern int func_020e8b6c(void);
+extern int Auction_GetBidderListCount(void);
 extern void Auction_QueueBidderStateIndicator(A *, int, int, int);
 extern void Auction_ConfigureBidderAnimationRequest(int);
 
@@ -46,7 +46,7 @@ body:
             }
             i++;
 cond:
-            if (i < func_020e8b6c()) goto body;
+            if (i < Auction_GetBidderListCount()) goto body;
         }
         arg->cb(1);
     }

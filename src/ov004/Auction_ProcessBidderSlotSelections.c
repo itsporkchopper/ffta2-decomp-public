@@ -2,7 +2,7 @@
 
 typedef struct { u32 a; u32 b; u8 *p; } G;
 extern G gAuction;
-extern int func_020e8b6c(void);
+extern int Auction_GetBidderListCount(void);
 extern void Auction_BeginBidderSlotCountTransfer(int, int);
 
 #define SLOT(i) (*(s32 *)(gAuction.p + (i) * 4 + 0x68))
@@ -31,5 +31,5 @@ body:
     SLOT(i) = 5;
     i++;
 cond:
-    if (i < func_020e8b6c()) goto body;
+    if (i < Auction_GetBidderListCount()) goto body;
 }

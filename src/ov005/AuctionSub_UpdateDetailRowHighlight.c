@@ -14,7 +14,7 @@ typedef struct G {
 extern G *gAuctionSub;
 extern u8 *Auction_GetSavedState(void);
 extern s32 AuctionSub_GetCurrentAssignmentGroupFlagMaskOne(void);
-extern s32 func_020e88e8(s32);
+extern s32 Auction_GetAssignedBidder(s32);
 extern void AuctionSub_SetDetailRowPalette(void *, s32, s32);
 extern void MenuGraphics_QueueSubBgTilemap(void *, s32);
 extern void MenuGraphics_QueueSubBgTilemapUpdate(void *, s32);
@@ -44,10 +44,10 @@ body:
     v = 8;
     if (r != 0) {
         if (*(s8 *)((u8 *)gAuctionSub + i + 0x3d9) != 0) {
-            if (func_020e88e8(c) == 0x20) v = 9;
+            if (Auction_GetAssignedBidder(c) == 0x20) v = 9;
         }
     } else {
-        if (func_020e88e8(c) == 0x20) v = 9;
+        if (Auction_GetAssignedBidder(c) == 0x20) v = 9;
     }
     AuctionSub_SetDetailRowPalette(h, n, v);
     if (flag != 0) {

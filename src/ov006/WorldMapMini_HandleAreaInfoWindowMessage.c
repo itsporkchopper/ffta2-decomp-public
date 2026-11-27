@@ -32,7 +32,7 @@ extern void UiObj_SetDrawPriority(void *, u32);
 extern WorldMapMiniInfoElementFlagsView *UiElement_FindById(void *, u32);
 extern s32 Auction_GetAssignmentGroupIndex(s32);
 extern s32 Auction_GetAssignmentGroupFlagMaskOne(s32);
-extern s32 func_020e88e8(s32);
+extern s32 Auction_GetAssignedBidder(s32);
 extern void UiText_SetMessage(void *, u32, u32);
 extern void UiText_SetString(void *, u32, u32);
 extern void Msg_GetString(u32, u32 *, u32 *);
@@ -67,7 +67,7 @@ s32 WorldMapMini_HandleAreaInfoWindowMessage(u8 *window, u32 *messageWords)
         void *textElement;
         WorldMapMiniInfoStateView *infoState;
         assignmentGroupFlagMaskOne = Auction_GetAssignmentGroupFlagMaskOne(Auction_GetAssignmentGroupIndex(data_021318a6));
-        y = func_020e88e8(data_021318a6);
+        y = Auction_GetAssignedBidder(data_021318a6);
         if (y == 0x20 || assignmentGroupFlagMaskOne != 0) {
             areaStatusMessageId = 0x32e8;
         } else {

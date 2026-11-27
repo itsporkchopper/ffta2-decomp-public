@@ -2,7 +2,7 @@
 
 typedef struct {
     u8 pad[8];
-    u16 h8[2];
+    u16 statePaletteImageElementIds[2];
     u16 statGaugeElementId;
     u16 growthStageFirstDigitElementId;
     u16 growthStageTrailingDigitElementIds[1];
@@ -14,7 +14,7 @@ typedef struct {
     u16 maximumSecondaryResourceDigitElementIds[3];
     u16 unitStateIconElementId;
     u16 messageTextElementId;
-} T;
+} UiUnitFaceStatsVariantElementsView;
 
 typedef struct {
     u32 f0, f4;
@@ -25,11 +25,11 @@ typedef struct {
     u32 textureAddress;
     u8 pad_18[2];
     u8 textureRectIndex;
-} P;
+} UiUnitFaceStatsElementPrefixView;
 
 typedef struct {
     u8 pad[0x24];
-    u8 f24[0x5c];
+    u8 layoutElements[0x5c];
     s32 unit;
     u8 pad84;
     u8 layoutVariant;
@@ -41,43 +41,43 @@ typedef struct {
     s32 a0 : 1;
     s32 a1 : 1;
     s32 a2 : 1;
-    s32 a3 : 1;
+    s32 extraImagesEnabled : 1;
     s32 a4 : 1;
     s32 a5 : 1;
     s32 a6 : 1;
     s32 rest : 25;
-} O;
+} UiUnitFaceStatsWindowPrefixView;
 
-extern T gUiWindowUnitFaceTextVariantElementIds[];
+extern UiUnitFaceStatsVariantElementsView gUiWindowUnitFaceTextVariantElementIds[];
 
-extern u32 Unit_GetProperty(s32 h, s32 i);
-extern P *UiElement_FindById(void *p, s32 v);
-extern void UiImage_SetPaletteIndex(P *p, s32 v);
-extern void UiImage_SetTextureRectIndex(P *p, s32 v);
-extern void UiText_SetPaletteIndex(P *p, u8 v);
-extern void UiNumber_UpdateDigitImages(P *p, s32 a, s32 b, s32 c, s32 d);
-extern u32 BattleSlot_GetProperty(u32 h, s32 v);
-extern u16 *UiTexture_GetRect(u32 a, u8 b);
+extern u32 Unit_GetProperty(s32 unit, s32 propertyId);
+extern UiUnitFaceStatsElementPrefixView *UiElement_FindById(void *layout, s32 elementId);
+extern void UiImage_SetPaletteIndex(UiUnitFaceStatsElementPrefixView *imageElement, s32 paletteIndex);
+extern void UiImage_SetTextureRectIndex(UiUnitFaceStatsElementPrefixView *imageElement, s32 textureRectIndex);
+extern void UiText_SetPaletteIndex(UiUnitFaceStatsElementPrefixView *textElement, u8 paletteIndex);
+extern void UiNumber_UpdateDigitImages(UiUnitFaceStatsElementPrefixView *digitImages, s32 digitTextureRectBase, s32 digitCount, s32 formatFlags, s32 value);
+extern u32 BattleSlot_GetProperty(u32 battleSlot, s32 propertyId);
+extern u16 *UiTexture_GetRect(u32 textureAddress, u8 rectangleIndex);
 
-static inline BOOL fl(s32 h, u32 m)
+static inline BOOL fl(s32 unit, u32 unitFlagMask)
 {
-    return (Unit_GetProperty(h, 8) & m) != 0;
+    return (Unit_GetProperty(unit, 8) & unitFlagMask) != 0;
 }
 
 #pragma opt_lifetimes off
-static inline void set458(P *p, O *o)
+static inline void set458(UiUnitFaceStatsElementPrefixView *textElement, UiUnitFaceStatsWindowPrefixView *windowState)
 {
-    UiText_SetPaletteIndex(p, o->a0 != 0 ? 0xd : 0);
+    UiText_SetPaletteIndex(textElement, windowState->a0 != 0 ? 0xd : 0);
 }
 
 #pragma opt_lifetimes off
-void UiWindow_UpdateUnitFaceTextStats(O *window)
+void UiWindow_UpdateUnitFaceTextStats(UiUnitFaceStatsWindowPrefixView *window)
 {
-    P *element;
+    UiUnitFaceStatsElementPrefixView *element;
     u32 r5;
     s32 i;
     s32 n;
-    T *variantElementIds;
+    UiUnitFaceStatsVariantElementsView *variantElementIds;
     s32 imagePaletteIndex;
     u16 *gaugeTextureRect;
 
@@ -107,11 +107,11 @@ void UiWindow_UpdateUnitFaceTextStats(O *window)
     i = 0;
     goto c1;
 b1:
-    UiImage_SetPaletteIndex(UiElement_FindById(window->f24, variantElementIds->h8[i]), imagePaletteIndex);
+    UiImage_SetPaletteIndex(UiElement_FindById(window->layoutElements, variantElementIds->statePaletteImageElementIds[i]), imagePaletteIndex);
     i++;
 c1:
     if (i < 2) goto b1;
-    set458(UiElement_FindById(window->f24, variantElementIds->messageTextElementId), window);
+    set458(UiElement_FindById(window->layoutElements, variantElementIds->messageTextElementId), window);
     if (window->a0 != 0) {
         imagePaletteIndex = 1;
     } else {
@@ -120,79 +120,79 @@ c1:
     i = 0;
     goto c2;
 b2:
-    UiImage_SetPaletteIndex(UiElement_FindById(window->f24, ((u16 *)variantElementIds)[7 + i]), imagePaletteIndex);
+    UiImage_SetPaletteIndex(UiElement_FindById(window->layoutElements, ((u16 *)variantElementIds)[7 + i]), imagePaletteIndex);
     i++;
 c2:
     if (i < 2) goto b2;
-    element = UiElement_FindById(window->f24, variantElementIds->growthStageFirstDigitElementId);
+    element = UiElement_FindById(window->layoutElements, variantElementIds->growthStageFirstDigitElementId);
     UiNumber_UpdateDigitImages(element, 0, 2, 0, Unit_GetProperty(window->unit, 0xe));
     n = Unit_GetProperty(window->unit, 0x1d);
     i = 0;
     goto c3;
 b3:
-    r5 = (u32)UiElement_FindById(window->f24, variantElementIds->currentPrimaryResourceDigitElementIds[i]);
-    UiImage_SetPaletteIndex((P *)r5, imagePaletteIndex);
+    r5 = (u32)UiElement_FindById(window->layoutElements, variantElementIds->currentPrimaryResourceDigitElementIds[i]);
+    UiImage_SetPaletteIndex((UiUnitFaceStatsElementPrefixView *)r5, imagePaletteIndex);
     if (n > 0x3e7) {
-        UiImage_SetTextureRectIndex((P *)r5, 10);
-        ((P *)r5)->enabled = 1;
+        UiImage_SetTextureRectIndex((UiUnitFaceStatsElementPrefixView *)r5, 10);
+        ((UiUnitFaceStatsElementPrefixView *)r5)->enabled = 1;
     }
     i++;
 c3:
     if (i < 3) goto b3;
     if (n <= 0x3e7) {
-        element = UiElement_FindById(window->f24, variantElementIds->currentPrimaryResourceDigitElementIds[0]);
+        element = UiElement_FindById(window->layoutElements, variantElementIds->currentPrimaryResourceDigitElementIds[0]);
         UiNumber_UpdateDigitImages(element, 0, 3, 0, n);
     }
-    UiImage_SetPaletteIndex(UiElement_FindById(window->f24, variantElementIds->h18), imagePaletteIndex);
+    UiImage_SetPaletteIndex(UiElement_FindById(window->layoutElements, variantElementIds->h18), imagePaletteIndex);
     n = Unit_GetProperty(window->unit, 0x1e);
     i = 0;
     goto c4;
 b4:
-    r5 = (u32)UiElement_FindById(window->f24, variantElementIds->maximumPrimaryResourceDigitElementIds[i]);
-    UiImage_SetPaletteIndex((P *)r5, imagePaletteIndex);
+    r5 = (u32)UiElement_FindById(window->layoutElements, variantElementIds->maximumPrimaryResourceDigitElementIds[i]);
+    UiImage_SetPaletteIndex((UiUnitFaceStatsElementPrefixView *)r5, imagePaletteIndex);
     if (n > 0x3e7) {
-        UiImage_SetTextureRectIndex((P *)r5, 0x16);
-        ((P *)r5)->enabled = 1;
+        UiImage_SetTextureRectIndex((UiUnitFaceStatsElementPrefixView *)r5, 0x16);
+        ((UiUnitFaceStatsElementPrefixView *)r5)->enabled = 1;
     }
     i++;
 c4:
     if (i < 3) goto b4;
     if (n <= 0x3e7) {
-        element = UiElement_FindById(window->f24, variantElementIds->maximumPrimaryResourceDigitElementIds[0]);
+        element = UiElement_FindById(window->layoutElements, variantElementIds->maximumPrimaryResourceDigitElementIds[0]);
         UiNumber_UpdateDigitImages(element, 0xc, 3, 0, n);
     }
     i = 0;
     goto c5;
 b5:
-    UiImage_SetPaletteIndex(UiElement_FindById(window->f24, variantElementIds->currentSecondaryResourceDigitElementIds[i]), imagePaletteIndex);
+    UiImage_SetPaletteIndex(UiElement_FindById(window->layoutElements, variantElementIds->currentSecondaryResourceDigitElementIds[i]), imagePaletteIndex);
     i++;
 c5:
     if (i < 3) goto b5;
-    element = UiElement_FindById(window->f24, variantElementIds->currentSecondaryResourceDigitElementIds[0]);
+    element = UiElement_FindById(window->layoutElements, variantElementIds->currentSecondaryResourceDigitElementIds[0]);
     UiNumber_UpdateDigitImages(element, 0, 3, 0, Unit_GetProperty(window->unit, 0x1f));
-    UiImage_SetPaletteIndex(UiElement_FindById(window->f24, variantElementIds->h26), imagePaletteIndex);
+    UiImage_SetPaletteIndex(UiElement_FindById(window->layoutElements, variantElementIds->h26), imagePaletteIndex);
     i = 0;
     goto c6;
 b6:
-    UiImage_SetPaletteIndex(UiElement_FindById(window->f24, variantElementIds->maximumSecondaryResourceDigitElementIds[i]), imagePaletteIndex);
+    UiImage_SetPaletteIndex(UiElement_FindById(window->layoutElements, variantElementIds->maximumSecondaryResourceDigitElementIds[i]), imagePaletteIndex);
     i++;
 c6:
     if (i < 3) goto b6;
-    element = UiElement_FindById(window->f24, variantElementIds->maximumSecondaryResourceDigitElementIds[0]);
+    element = UiElement_FindById(window->layoutElements, variantElementIds->maximumSecondaryResourceDigitElementIds[0]);
     UiNumber_UpdateDigitImages(element, 0xc, 3, 0, Unit_GetProperty(window->unit, 0x20));
     if (window->layoutVariant == 1) {
         u32 optionalImagesEnabled;
-        if (window->a3 != 0) {
+        if (window->extraImagesEnabled != 0) {
             optionalImagesEnabled = 1;
         } else {
             optionalImagesEnabled = 0;
         }
-        element = UiElement_FindById(window->f24, 0x20);
+        element = UiElement_FindById(window->layoutElements, 0x20);
         element->enabled = optionalImagesEnabled;
-        element = UiElement_FindById(window->f24, 0x21);
+        element = UiElement_FindById(window->layoutElements, 0x21);
         element->enabled = optionalImagesEnabled;
     }
-    element = UiElement_FindById(window->f24, variantElementIds->unitStateIconElementId);
+    element = UiElement_FindById(window->layoutElements, variantElementIds->unitStateIconElementId);
     r5 = 1;
     if (window->a1 != 0) {
         UiImage_SetTextureRectIndex(element, 0x1d);
@@ -208,7 +208,7 @@ c6:
     } else {
         r5 = BattleSlot_GetProperty(n, 0x35);
     }
-    element = UiElement_FindById(window->f24, variantElementIds->statGaugeElementId);
+    element = UiElement_FindById(window->layoutElements, variantElementIds->statGaugeElementId);
     gaugeTextureRect = UiTexture_GetRect(element->textureAddress, element->textureRectIndex);
     {
         u32 fullGaugeHeight = window->gaugeFullHeight;

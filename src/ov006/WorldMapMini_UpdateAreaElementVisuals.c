@@ -30,13 +30,13 @@ extern F *UiElement_FindById(void *, u32);
 extern F *UiElement_GetFollowingElement(void *, s32);
 extern s32 Auction_GetAssignmentGroupIndex(s32);
 extern s32 Auction_GetAssignmentGroupFlagMaskOne(s32);
-extern s32 func_020e88e8(s32);
+extern s32 Auction_GetAssignedBidder(s32);
 extern void UiElement_SetColor(void *, u32);
 extern void UiImage_SetPaletteBank(void *, u32);
 extern u32 UiImage_GetDescriptorTextureRectIndex(void *);
 extern void UiImage_SetTextureRectIndex(void *, u32);
 extern W *Auction_GetSavedState(void);
-extern s32 func_020cad30(s32);
+extern s32 WorldMap_IsAreaEntryEnabled(s32);
 extern s32 Auction_TestMappedAssignmentGroupFlag(s32);
 
 void WorldMapMini_UpdateAreaElementVisuals(s32 id, u8 *obj, u32 k)
@@ -57,7 +57,7 @@ void WorldMapMini_UpdateAreaElementVisuals(s32 id, u8 *obj, u32 k)
     im = (s32)((u32)id - 1);
     t = UiElement_GetFollowingElement(t, im);
     x = Auction_GetAssignmentGroupFlagMaskOne(Auction_GetAssignmentGroupIndex(id));
-    y = func_020e88e8(id);
+    y = Auction_GetAssignedBidder(id);
     if (y == 0x20 || x != 0) {
         if (data_021318a6 == id) {
             c = gWorldMapMiniRuntimeState->b53;
@@ -79,7 +79,7 @@ void WorldMapMini_UpdateAreaElementVisuals(s32 id, u8 *obj, u32 k)
         UiImage_SetTextureRectIndex(t, UiImage_GetDescriptorTextureRectIndex(t));
     }
     w = Auction_GetSavedState();
-    if (func_020cad30(id) == 0) {
+    if (WorldMap_IsAreaEntryEnabled(id) == 0) {
         return;
     }
     if (w->f9c == 0) {

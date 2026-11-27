@@ -5,7 +5,7 @@ extern G gAuction;
 typedef struct { s16 x; s16 pad; s32 p4; s32 p8; void (*cb)(int); } Arg;
 typedef struct { s32 x; s32 y; s32 busy; s32 st; s32 idx; } E;
 
-extern int func_020e8b6c(void);
+extern int Auction_GetBidderListCount(void);
 extern u8 *Task_Create(int, void *, int, int);
 extern void Auction_RunBidderSlotEffectTask(void);
 extern void Auction_PlaySound(int);
@@ -28,7 +28,7 @@ b1:
     e[i].busy = 0;
     i++;
 c1:
-    if (i < func_020e8b6c()) goto b1;
+    if (i < Auction_GetBidderListCount()) goto b1;
     i = 0;
     goto c2;
 b2:
@@ -49,7 +49,7 @@ b2:
     }
     i++;
 c2:
-    if (i < func_020e8b6c()) goto b2;
+    if (i < Auction_GetBidderListCount()) goto b2;
     if (any) Auction_PlaySound(0x4006);
     for (;;) {
         busy = 0;
@@ -59,7 +59,7 @@ b3:
         if (e[i].busy != 0) busy = 1;
         i++;
 c3:
-        if (i < func_020e8b6c()) goto b3;
+        if (i < Auction_GetBidderListCount()) goto b3;
         if (busy == 0) break;
         arg->cb(1);
     }

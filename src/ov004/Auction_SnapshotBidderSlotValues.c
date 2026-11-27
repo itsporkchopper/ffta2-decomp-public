@@ -7,7 +7,7 @@ extern volatile u8 gAuctionFirstBidderSlotValue0Snapshot[][8];
 extern volatile u8 gAuctionFirstBidderSlotValue1Snapshot[][8];
 extern volatile u8 gAuctionFirstBidderSlotValue2Snapshot[][8];
 extern volatile u8 gAuctionFirstBidderSlotValue3Snapshot[][8];
-extern s32 func_020e8b6c(void);
+extern s32 Auction_GetBidderListCount(void);
 void Auction_SnapshotBidderSlotValues(void)
 {
     s32 i = 0;
@@ -19,5 +19,5 @@ body:
     gAuctionFirstBidderSlotValue3Snapshot[i][0] = gAuctionFirstBidderSlotValue3[i][0];
     i++;
 cond:
-    if (i < func_020e8b6c()) goto body;
+    if (i < Auction_GetBidderListCount()) goto body;
 }

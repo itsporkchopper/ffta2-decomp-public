@@ -11,7 +11,7 @@ typedef struct {
     s32 e;
 } E;
 
-extern int func_020e8b6c(void);
+extern int Auction_GetBidderListCount(void);
 
 #pragma opt_strength_reduction off
 void Auction_UpdateBidderAnimationRequests(void)
@@ -32,5 +32,5 @@ body:
         spriteState->previousValue = spriteState->currentValue;
     }
 cond:
-    if (i < func_020e8b6c()) goto body;
+    if (i < Auction_GetBidderListCount()) goto body;
 }

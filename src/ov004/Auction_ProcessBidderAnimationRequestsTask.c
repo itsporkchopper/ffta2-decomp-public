@@ -12,7 +12,7 @@ typedef struct {
     s32 contextHandle;
 } E;
 
-extern int func_020e8b6c(void);
+extern int Auction_GetBidderListCount(void);
 extern void Auction_QueueSpriteAnimationCommand(s32, int, int, int, int);
 
 #pragma opt_strength_reduction off
@@ -33,7 +33,7 @@ body:
         }
         i++;
 cond:
-        if (i < func_020e8b6c()) goto body;
+        if (i < Auction_GetBidderListCount()) goto body;
         task->yieldCallback(1);
     }
 }

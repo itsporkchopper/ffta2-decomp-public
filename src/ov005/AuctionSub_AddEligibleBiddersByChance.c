@@ -4,11 +4,11 @@ typedef struct { u16 h0; u16 h2; u8 b4; u8 b5; u8 b6; u8 b7; u8 b8; u8 b9; } E;
 typedef struct { u8 pad[8]; s32 cap; s32 lim; } G;
 
 extern G *gAuctionSub;
-extern s32 func_020e8b6c(void);
+extern s32 Auction_GetBidderListCount(void);
 extern u32 EventScript_GetSavedEventState(void);
 extern E *Auction_GetBidderData(s32);
 extern s32 SaveData_GetFlag(u16);
-extern s32 func_020cad30(s32);
+extern s32 WorldMap_IsAreaEntryEnabled(s32);
 extern u32 Rand_NextU32(s32);
 extern void AuctionSub_TryAddBidder(s32);
 
@@ -19,7 +19,7 @@ void AuctionSub_AddEligibleBiddersByChance(s32 k)
     s32 v;
     E *p;
     u32 lim;
-    if (func_020e8b6c() >= 6) return;
+    if (Auction_GetBidderListCount() >= 6) return;
     lim = EventScript_GetSavedEventState();
     t = 0;
     goto c1;
@@ -37,7 +37,7 @@ b2:
             if (SaveData_GetFlag(p->h2 + 0x2e0) == 0) v = 0;
         }
         if (p->b4 != 0) {
-            if (func_020cad30(p->b4) == 0) v = 0;
+            if (WorldMap_IsAreaEntryEnabled(p->b4) == 0) v = 0;
         }
         if (p->h0 == 0 && p->h2 == 0 && p->b4 == 0) v = 0;
         if (v == 0) goto next;
@@ -51,9 +51,9 @@ b2:
         if (v == 0) goto next;
         if (Rand_NextU32(0) % 100 > v) goto next;
         AuctionSub_TryAddBidder(i);
-        if (func_020e8b6c() == 6) return;
-        if (gAuctionSub->lim == func_020e8b6c()) return;
-        if (func_020e8b6c() >= gAuctionSub->cap) return;
+        if (Auction_GetBidderListCount() == 6) return;
+        if (gAuctionSub->lim == Auction_GetBidderListCount()) return;
+        if (Auction_GetBidderListCount() >= gAuctionSub->cap) return;
     }
 next:
     i++;

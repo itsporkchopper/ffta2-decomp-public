@@ -5,7 +5,7 @@ extern G gAuction;
 extern s8 data_021318a6;
 typedef struct { u16 a; u16 b; } St;
 
-extern int func_020e8b6c(void);
+extern int Auction_GetBidderListCount(void);
 extern void Auction_BuildBidderOrderWithRandomTies(void);
 extern int Auction_FindBidderOrderTieStart(int);
 
@@ -37,7 +37,7 @@ b2:
     if ((s8)t == *(s8 *)(P + j * 0x118 + 0x127)) goto d2;
     j++;
 c2:
-    if (j < func_020e8b6c()) goto b2;
+    if (j < Auction_GetBidderListCount()) goto b2;
 d2:
     *(u8 *)(P + j + 0xa08) = 0;
     *(u8 *)(P + j * 12 + 0xa14) = r - 1;
@@ -68,5 +68,5 @@ d2:
 next:
     i++;
 cond:
-    if (i < func_020e8b6c()) goto body;
+    if (i < Auction_GetBidderListCount()) goto body;
 }

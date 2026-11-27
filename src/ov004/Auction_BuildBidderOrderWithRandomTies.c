@@ -5,10 +5,10 @@
 typedef struct { u32 a; u32 b; u8 *p; } G;
 extern G gAuction;
 extern s8 data_021318a6;
-extern int func_020e88e8(int);
+extern int Auction_GetAssignedBidder(int);
 extern u32 Auction_GetAssignmentGroupIndex(s32);
 extern u32 Auction_GetAssignmentGroupFlagMaskOne(s32);
-extern int func_020e8b6c(void);
+extern int Auction_GetBidderListCount(void);
 extern u32 Rand_NextU32(s32);
 extern void Auction_SwapBidderOrderEntries(void *, int, int);
 
@@ -29,7 +29,7 @@ void Auction_BuildBidderOrderWithRandomTies(void)
     T *nextOrderEntry;
 
     bidderOrder = (T *)(gAuction.p + 0x124 + 0x800);
-    priorityBidderId = func_020e88e8(data_021318a6);
+    priorityBidderId = Auction_GetAssignedBidder(data_021318a6);
     if (Auction_GetAssignmentGroupFlagMaskOne(Auction_GetAssignmentGroupIndex(data_021318a6)) != 0) priorityBidderId = 0x20;
     i = 0;
     goto init_test;
@@ -58,7 +58,7 @@ slots_test:
     }
     i++;
 rows_test:
-    if (i < func_020e8b6c()) goto rows_body;
+    if (i < Auction_GetBidderListCount()) goto rows_body;
 
     i = 0;
     goto outer_test;
@@ -85,10 +85,10 @@ inner_body:
 inner_next:
     j++;
 inner_test:
-    if (j < func_020e8b6c()) goto inner_body;
+    if (j < Auction_GetBidderListCount()) goto inner_body;
     i++;
 outer_test:
-    if (i < func_020e8b6c()) goto outer_body;
+    if (i < Auction_GetBidderListCount()) goto outer_body;
 
     if (*(s32 *)(gAuction.p + 0x9f0) == 0) return;
     i = 0;
@@ -106,11 +106,11 @@ b4j:
         nextOrderEntry->id = -1;
         nextOrderEntry->val = 0;
 c4j:
-        if (j < func_020e8b6c() - 1) goto b4j;
+        if (j < Auction_GetBidderListCount() - 1) goto b4j;
     }
     i++;
 c4:
-    if (i < func_020e8b6c()) goto b4;
-    (&bidderOrder[func_020e8b6c()])[-1].id = 0x20;
-    (&bidderOrder[func_020e8b6c()])[-1].val = 0;
+    if (i < Auction_GetBidderListCount()) goto b4;
+    (&bidderOrder[Auction_GetBidderListCount()])[-1].id = 0x20;
+    (&bidderOrder[Auction_GetBidderListCount()])[-1].val = 0;
 }

@@ -1,39 +1,39 @@
 #include "types.h"
 typedef struct { s32 x, y, z; } FxVector3;
-extern void *UnitActor_GetUnit(void *o);
-extern u32 Unit_GetBattleSlotProperty(void *o, s32 n);
-extern u32 Unit_GetProperty(void *o, s32 n);
-extern void UnitActor_GetTilePosition(void *o, u8 *a, u8 *b);
-extern s32 Dir_FromDelta(s32 a, s32 b);
-extern s32 UnitActor_GetDirection(void *o);
-extern s32 UnitActor_GetRelativeDirectionAnimationFlags(s32 a, s32 b);
-extern s32 Unit_GetDisplacementAnimationId(void *o);
-extern s32 Unit_GetStateAnimationId(void *o);
-extern void UnitActor_QueueAnimation(void *a, void *n, u32 c, u32 d, u32 e, u32 f, u32 g);
-extern void UnitActor_QueueAnimationWait(void *a, void *n, s32 f);
-extern void UnitActor_SetAnimationPaused(void *o, s32 v);
-extern void UnitActor_SetVisible(void *o, s32 v);
-extern s32 Map_AreWorldPositionsSurfaceConnected(s16 a, s16 b, s16 c, s16 d, void *t);
-extern s32 Map_GetMovementSurfaceHeight(s32 x, s32 y, void *t);
-extern void VEC_Subtract(FxVector3 *a, FxVector3 *b, FxVector3 *out);
-extern void VEC_MultAdd(s32 t, FxVector3 *dir, FxVector3 *base, FxVector3 *out);
-extern s32 FX_Div(s32 a, s32 b);
-extern void UnitActor_SetColor(void *o, u32 v);
-extern void UnitActor_SetAlpha(void *o, u32 v);
-extern BOOL UnitActor_IsWaitingForTask(void *o);
-extern void Sound_PlayBattleEffect(s32 n);
-extern s32 Unit_GetDataProperty(void *o, s32 n);
-extern void BattleVisual_QueueUnitValueIndicator(void *a, s32 b, s32 c, s32 d);
-extern void BattleVisual_QueueUnitIndicatorAtPosition(s32 a, void *p, u32 b);
-extern void Mem_Free(void *s);
-extern void *List_Remove(void *a, void *b);
+extern void *UnitActor_GetUnit(void *actor);
+extern u32 Unit_GetBattleSlotProperty(void *unit, s32 propertyId);
+extern u32 Unit_GetProperty(void *unit, s32 propertyId);
+extern void UnitActor_GetTilePosition(void *actor, u8 *tileXOut, u8 *tileYOut);
+extern s32 Dir_FromDelta(s32 deltaX, s32 deltaY);
+extern s32 UnitActor_GetDirection(void *actor);
+extern s32 UnitActor_GetRelativeDirectionAnimationFlags(s32 movementDirection, s32 facingDirection);
+extern s32 Unit_GetDisplacementAnimationId(void *unit);
+extern s32 Unit_GetStateAnimationId(void *unit);
+extern void UnitActor_QueueAnimation(void *actorManager, void *actor, u32 animationId, u32 facingDirection, u32 animationFlags, u32 forceCacheCleanup, u32 prepend);
+extern void UnitActor_QueueAnimationWait(void *actorManager, void *actor, s32 prepend);
+extern void UnitActor_SetAnimationPaused(void *actor, s32 paused);
+extern void UnitActor_SetVisible(void *actor, s32 visible);
+extern s32 Map_AreWorldPositionsSurfaceConnected(s16 startWorldX, s16 startWorldZ, s16 endWorldX, s16 endWorldZ, void *movementSurfaceParameters);
+extern s32 Map_GetMovementSurfaceHeight(s32 x, s32 worldZ, void *movementSurfaceParameters);
+extern void VEC_Subtract(FxVector3 *leftVector, FxVector3 *rightVector, FxVector3 *resultVector);
+extern void VEC_MultAdd(s32 factorFx12, FxVector3 *directionVector, FxVector3 *baseVector, FxVector3 *resultVector);
+extern s32 FX_Div(s32 numeratorFx12, s32 denominatorFx12);
+extern void UnitActor_SetColor(void *actor, u32 vertexColorBgr555);
+extern void UnitActor_SetAlpha(void *actor, u32 alpha);
+extern BOOL UnitActor_IsWaitingForTask(void *actor);
+extern void Sound_PlayBattleEffect(s32 soundId);
+extern s32 Unit_GetDataProperty(void *unit, s32 propertyId);
+extern void BattleVisual_QueueUnitValueIndicator(void *unit, s32 value, s32 c, s32 d);
+extern void BattleVisual_QueueUnitIndicatorAtPosition(s32 indicatorKind, void *renderPosition, u32 unitSlotCode);
+extern void Mem_Free(void *allocation);
+extern void *List_Remove(void *head, void *node);
 
 typedef struct { u8 p[0x12]; u16 flags; } CommandFlagsAccess;
 typedef struct {
-    u8 p0[0x30]; s16 x, z, y; u8 p1[6]; u16 f3c, f3e, f40; u8 p2[0xc4 - 0x42]; CommandFlagsAccess *commandHead; u8 p3[0xf4 - 0xc8]; u8 ff4;
+    u8 p0[0x30]; s16 worldX, worldHeight, worldZ; u8 p1[6]; u16 projectedX, projectedY, projectedDepth; u8 p2[0xc4 - 0x42]; CommandFlagsAccess *commandHead; u8 p3[0xf4 - 0xc8]; u8 ff4;
 } ActorDisplacementAccess;
-typedef struct { u16 a, b, c; } H3;
-typedef struct { void *manager; ActorDisplacementAccess *actor; s8 x; s8 y; s16 m; void (*callback)(void *, void *, void *); void *callbackContext; } DisplacementContext;
+typedef struct { u16 projectedX, projectedY, projectedDepth; } DisplacementSavedRenderPositionHalfwords;
+typedef struct { void *manager; ActorDisplacementAccess *actor; s8 targetTileX; s8 targetTileY; s16 m; void (*callback)(void *, void *, void *); void *callbackContext; } DisplacementContext;
 typedef struct { u8 p[0xc]; void (*yield)(s32); } TaskYieldAccess;
 
 static inline s32 fxm(s32 a, s32 b) { return (s32)(((s64)a * b + 0x800) >> 12); }
@@ -44,54 +44,54 @@ void UnitActor_RunDisplacementTask(TaskYieldAccess *task)
 {
     s32 r4;
     DisplacementContext *context = *(DisplacementContext **)((u8 *)task + 8);
-    u32 t;
-    s32 r6;
-    s16 bx;
-    s16 bz;
-    s16 rx;
-    s16 ry;
+    u32 movementSurfaceParametersAddress;
+    s32 surfaceHeight;
+    s16 startWorldX;
+    s16 startWorldZ;
+    s16 targetWorldX;
+    s16 targetWorldZ;
     s32 r7;
     s32 r8;
     s32 r9;
     u8 startTileX, startTileY;
-    u16 h[3];
-    FxVector3 cur, dst, pos, dir;
-    s32 z;
+    u16 savedRenderPosition[3];
+    FxVector3 startPositionFx12, targetPositionFx12, interpolatedPositionFx12, displacementVectorFx12;
+    s32 currentHeight;
 
 
     context->actor->ff4 |= 0x80;
-    t = Unit_GetBattleSlotProperty(UnitActor_GetUnit(context->actor), 0x45);
+    movementSurfaceParametersAddress = Unit_GetBattleSlotProperty(UnitActor_GetUnit(context->actor), 0x45);
     UnitActor_GetTilePosition(context->actor, &startTileX, &startTileY);
-    r4 = Dir_FromDelta((s8)(context->x - startTileX), (s8)(context->y - startTileY));
+    r4 = Dir_FromDelta((s8)(context->targetTileX - startTileX), (s8)(context->targetTileY - startTileY));
     r7 = UnitActor_GetRelativeDirectionAnimationFlags(r4, UnitActor_GetDirection(context->actor));
     r4 = Unit_GetDisplacementAnimationId(UnitActor_GetUnit(context->actor));
     UnitActor_QueueAnimation(context->manager, context->actor, r4, UnitActor_GetDirection(context->actor), (r7 | 0x82) & 0xff, 0, 1);
-    rx = (s16)(context->x * 32 + 16);
-    ry = (s16)(context->y * 32 + 16);
-    bx = (s16)(startTileX * 32 + 16);
-    bz = (s16)(startTileY * 32 + 16);
-    r7 = Map_AreWorldPositionsSurfaceConnected(bx, bz, rx, ry, (void *)t);
-    cur.x = bx << 12;
-    cur.z = bz << 12;
-    dst.x = rx << 12;
-    dst.z = ry << 12;
-    cur.y = 0;
-    dst.y = 0;
-    VEC_Subtract(&dst, &cur, &dir);
+    targetWorldX = (s16)(context->targetTileX * 32 + 16);
+    targetWorldZ = (s16)(context->targetTileY * 32 + 16);
+    startWorldX = (s16)(startTileX * 32 + 16);
+    startWorldZ = (s16)(startTileY * 32 + 16);
+    r7 = Map_AreWorldPositionsSurfaceConnected(startWorldX, startWorldZ, targetWorldX, targetWorldZ, (void *)movementSurfaceParametersAddress);
+    startPositionFx12.x = startWorldX << 12;
+    startPositionFx12.z = startWorldZ << 12;
+    targetPositionFx12.x = targetWorldX << 12;
+    targetPositionFx12.z = targetWorldZ << 12;
+    startPositionFx12.y = 0;
+    targetPositionFx12.y = 0;
+    VEC_Subtract(&targetPositionFx12, &startPositionFx12, &displacementVectorFx12);
     r8 = 0;
     goto lc;
 lb:
-    VEC_MultAdd(r8, &dir, &cur, &pos);
-    context->actor->x = pos.x >> 12;
-    context->actor->y = pos.z >> 12;
-    r6 = Map_GetMovementSurfaceHeight(context->actor->x, context->actor->y, (void *)t);
-    if (r7 != 0 || r6 > context->actor->z) context->actor->z = r6;
+    VEC_MultAdd(r8, &displacementVectorFx12, &startPositionFx12, &interpolatedPositionFx12);
+    context->actor->worldX = interpolatedPositionFx12.x >> 12;
+    context->actor->worldZ = interpolatedPositionFx12.z >> 12;
+    surfaceHeight = Map_GetMovementSurfaceHeight(context->actor->worldX, context->actor->worldZ, (void *)movementSurfaceParametersAddress);
+    if (r7 != 0 || surfaceHeight > context->actor->worldHeight) context->actor->worldHeight = surfaceHeight;
     task->yield(1);
     r8 += 0x333;
 lc:
     if (r8 <= 0x1000) goto lb;
-    context->actor->x = rx;
-    context->actor->y = ry;
+    context->actor->worldX = targetWorldX;
+    context->actor->worldZ = targetWorldZ;
     if (r7 != 0) {
         r4 = 1;
         w1:
@@ -103,23 +103,23 @@ lc:
     {
         ActorDisplacementAccess *actor = context->actor;
         r7 = 0;
-        *(H3 *)h = *(H3 *)&actor->f3c;
+        *(DisplacementSavedRenderPositionHalfwords *)savedRenderPosition = *(DisplacementSavedRenderPositionHalfwords *)&actor->projectedX;
     }
-    r8 = context->actor->z << 12;
+    r8 = context->actor->worldHeight << 12;
     if (context->m < 0) {
-        r9 = r8 - (r6 << 12);
+        r9 = r8 - (surfaceHeight << 12);
         Sound_PlayBattleEffect(Unit_GetDataProperty(UnitActor_GetUnit(context->actor), 0x7d));
 l1:
-        z = r8 >> 12;
-        if (r6 < z) {
-            s32 v;
-            context->actor->z = z;
+        currentHeight = r8 >> 12;
+        if (surfaceHeight < currentHeight) {
+            s32 grayscaleIntensityFx12;
+            context->actor->worldHeight = currentHeight;
             r7 += 0xfae;
             r8 -= r7;
-            v = FX_Div(r8 - (r6 << 12), r9);
-            v = (s32)(((s64)v * 0x1f000 + 0x800) >> 12);
-            if (v < 0) v = 0;
-            r4 = v >> 12;
+            grayscaleIntensityFx12 = FX_Div(r8 - (surfaceHeight << 12), r9);
+            grayscaleIntensityFx12 = (s32)(((s64)grayscaleIntensityFx12 * 0x1f000 + 0x800) >> 12);
+            if (grayscaleIntensityFx12 < 0) grayscaleIntensityFx12 = 0;
+            r4 = grayscaleIntensityFx12 >> 12;
             UnitActor_SetColor(context->actor, (u16)(r4 | (r4 << 5) | (r4 << 10)));
             if (r4 < 8) r4 = 8;
             UnitActor_SetAlpha(context->actor, r4 & 0xff);
@@ -128,18 +128,18 @@ l1:
         }
         goto end;
     }
-    if (context->m == 0 && *(u8 *)t == 2) goto special;
+    if (context->m == 0 && *(u8 *)movementSurfaceParametersAddress == 2) goto special;
     r4 = 1;
 l2:
-    z = r8 >> 12;
-    if (r6 < z) {
-        context->actor->z = z;
+    currentHeight = r8 >> 12;
+    if (surfaceHeight < currentHeight) {
+        context->actor->worldHeight = currentHeight;
         r7 += 0xfae;
         r8 -= r7;
         task->yield(r4);
         goto l2;
     }
-    context->actor->z = Map_GetMovementSurfaceHeight(context->actor->x, context->actor->y, (void *)t);
+    context->actor->worldHeight = Map_GetMovementSurfaceHeight(context->actor->worldX, context->actor->worldZ, (void *)movementSurfaceParametersAddress);
     r4 = context->m;
     if (r4 == 0 && context->callback == 0) goto ac00;
     if (context->callback == 0) BattleVisual_QueueUnitValueIndicator(UnitActor_GetUnit(context->actor), r4, 0, 0);
@@ -154,7 +154,7 @@ ac00:
     UnitActor_QueueAnimation(context->manager, context->actor, 3, UnitActor_GetDirection(context->actor), 0, 0, 1);
     goto end;
 special:
-    r4 = ((r8 - (r6 << 12)) >> 1) + (r6 << 12);
+    r4 = ((r8 - (surfaceHeight << 12)) >> 1) + (surfaceHeight << 12);
     UnitActor_QueueAnimation(context->manager, context->actor, 5, UnitActor_GetDirection(context->actor), 4, 0, 1);
     Sound_PlayBattleEffect(0x30);
     r9 = 1;
@@ -164,7 +164,7 @@ w2:
     r9 = 0;
 l3:
     if (r4 < r8) {
-        context->actor->z = r8 >> 12;
+        context->actor->worldHeight = r8 >> 12;
         r7 += 0xfae;
         r8 -= r7;
         task->yield(1);
@@ -175,10 +175,10 @@ l3:
     r7 -= 0xfae;
     r4 = 0xfae;
 l4:
-    z = r8 >> 12;
-    if (r6 < z) {
+    currentHeight = r8 >> 12;
+    if (surfaceHeight < currentHeight) {
         r7 -= r4;
-        context->actor->z = z;
+        context->actor->worldHeight = currentHeight;
         if (r7 < r4) r7 = r4;
         r8 -= r7;
         task->yield(1);
@@ -186,7 +186,7 @@ l4:
         r9++;
         goto l4;
     }
-    context->actor->z = r6;
+    context->actor->worldHeight = surfaceHeight;
     UnitActor_QueueAnimationWait(context->manager, context->actor, 1);
     UnitActor_QueueAnimation(context->manager, context->actor, 3, UnitActor_GetDirection(context->actor), 0, 0, 1);
     r4 = 1;
@@ -194,10 +194,10 @@ w3:
     if (UnitActor_IsWaitingForTask(context->actor) == 0) { task->yield(r4); goto w3; }
 end:
     if (context->callback != 0) context->callback(UnitActor_GetUnit(context->actor), context->callbackContext, task);
-    context->actor->z = Map_GetMovementSurfaceHeight(context->actor->x, context->actor->y, (void *)t);
+    context->actor->worldHeight = Map_GetMovementSurfaceHeight(context->actor->worldX, context->actor->worldZ, (void *)movementSurfaceParametersAddress);
     if (context->m < 0) {
         UnitActor_SetVisible(context->actor, 0);
-        BattleVisual_QueueUnitIndicatorAtPosition(0xe, h, Unit_GetProperty(UnitActor_GetUnit(context->actor), 2) & 0xff);
+        BattleVisual_QueueUnitIndicatorAtPosition(0xe, savedRenderPosition, Unit_GetProperty(UnitActor_GetUnit(context->actor), 2) & 0xff);
     }
     r4 = 1;
     w4:

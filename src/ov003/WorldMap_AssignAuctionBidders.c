@@ -12,12 +12,12 @@ extern u8 *Auction_GetAssignmentGroupData(u32 a);
 extern u8 *Auction_GetAssignmentCountWeights(u32 a);
 extern WorldMapBidderSlotWeightsAccess *Auction_GetBidderData(u32 a);
 extern void WorldMap_BuildAuctionBidderList(s32 a, s32 b, u32 c);
-extern s32 func_020e8b6c(void);
+extern s32 Auction_GetBidderListCount(void);
 extern u32 Rand_NextU32(u32 a);
 extern void Auction_SetAssignedBidder(s32 a, u32 b);
 extern u32 Auction_GetAssignmentGroupIndex(u32 a);
 extern s32 Auction_GetAssignmentGroupFlagMaskOne(u32 a);
-extern s32 func_020e88e8(u32 a);
+extern s32 Auction_GetAssignedBidder(u32 a);
 extern void SaveData_SetFlag(u32 a, u32 b);
 
 void WorldMap_AssignAuctionBidders(void)
@@ -110,7 +110,7 @@ sbody:
     }
     candidateIndex++;
 scond:
-    if (candidateIndex < func_020e8b6c()) goto sbody;
+    if (candidateIndex < Auction_GetBidderListCount()) goto sbody;
 sdone:
     if (selectedBidderId >= 0) goto pdone;
     passIndex++;
@@ -137,10 +137,10 @@ c1:
     if (j < 8) goto b1;
     t = 0;
     if (Auction_GetAssignmentGroupFlagMaskOne(Auction_GetAssignmentGroupIndex(0xa)) == 0) {
-        if (func_020e88e8(0xa) == 0x20) t = 1;
-        if (func_020e88e8(0xb) == 0x20) t = 1;
-        if (func_020e88e8(0xc) == 0x20) t = 1;
-        if (func_020e88e8(0xe) == 0x20) t = 1;
+        if (Auction_GetAssignedBidder(0xa) == 0x20) t = 1;
+        if (Auction_GetAssignedBidder(0xb) == 0x20) t = 1;
+        if (Auction_GetAssignedBidder(0xc) == 0x20) t = 1;
+        if (Auction_GetAssignedBidder(0xe) == 0x20) t = 1;
         if (t != 0) {
             SaveData_SetFlag(0x6df, 1);
             SaveData_SetFlag(0x799, 1);
@@ -148,10 +148,10 @@ c1:
         }
     }
     if (Auction_GetAssignmentGroupFlagMaskOne(Auction_GetAssignmentGroupIndex(0x11)) == 0) {
-        if (func_020e88e8(0xd) == 0x20) t = 1;
-        if (func_020e88e8(0x11) == 0x20) t = 1;
-        if (func_020e88e8(0x12) == 0x20) t = 1;
-        if (func_020e88e8(0x13) == 0x20) t = 1;
+        if (Auction_GetAssignedBidder(0xd) == 0x20) t = 1;
+        if (Auction_GetAssignedBidder(0x11) == 0x20) t = 1;
+        if (Auction_GetAssignedBidder(0x12) == 0x20) t = 1;
+        if (Auction_GetAssignedBidder(0x13) == 0x20) t = 1;
         if (t != 0) {
             SaveData_SetFlag(0x6df, 1);
             SaveData_SetFlag(0x799, 1);

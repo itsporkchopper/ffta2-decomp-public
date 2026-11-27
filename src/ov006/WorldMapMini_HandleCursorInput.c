@@ -33,7 +33,7 @@ extern u16 Pad_GetHeld(void);
 extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *, u8 *);
 extern s32 HitRects_HasOtherHitAt(s32, u8, u8);
-extern s32 func_020cad30(s32);
+extern s32 WorldMap_IsAreaEntryEnabled(s32);
 extern s32 WorldMapMini_GetAreaAt(s32, s32);
 
 void WorldMapMini_HandleCursorInput(void)
@@ -86,7 +86,7 @@ void WorldMapMini_HandleCursorInput(void)
     gWorldMapMiniRuntimeState->f24c = 0;
     t = WorldMapMini_GetAreaAt(pp->x, pp->y);
     if (t <= 0) return;
-    if (func_020cad30(t) == 0) return;
+    if (WorldMap_IsAreaEntryEnabled(t) == 0) return;
     gg = gWorldMapMiniRuntimeState;
     q = gg->f444;
     if (q != 0) {

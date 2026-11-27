@@ -5,10 +5,10 @@ typedef struct E { u8 type; u8 f1; u16 w2; u8 p4[4]; u8 id[4]; } E;
 extern T *Auction_GetGroupRecord(s32);
 extern E *Auction_GetAssignmentGroupData(s32);
 extern u32 EventScript_GetSavedEventState(void);
-extern s32 func_020cad30(s32);
+extern s32 WorldMap_IsAreaEntryEnabled(s32);
 
 #define APPLY(k) \
-    if (e->id[k] != 0 && func_020cad30(e->id[k]) != 0) { \
+    if (e->id[k] != 0 && WorldMap_IsAreaEntryEnabled(e->id[k]) != 0) { \
         T *t = &tb[e->id[k]]; \
         *o1 += t->b5; \
         *o2 += t->b4; \
@@ -40,7 +40,7 @@ body:
             if (cur >= e->w2) ok = 1;
         }
         if (e->f1 != 0) {
-            if (func_020cad30(e->f1) != 0) ok = 1;
+            if (WorldMap_IsAreaEntryEnabled(e->f1) != 0) ok = 1;
         }
         if (ok == 0) return;
         APPLY(0)

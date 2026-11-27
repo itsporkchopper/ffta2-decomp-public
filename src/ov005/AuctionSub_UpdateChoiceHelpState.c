@@ -8,7 +8,7 @@ extern D gAuctionSubChoiceHelpMessageIds;
 extern u8 *gAuctionSub;
 
 extern Q *Auction_GetSavedState(void);
-extern s32 func_020e88e8(s32);
+extern s32 Auction_GetAssignedBidder(s32);
 extern s32 AuctionSub_GetCurrentAssignmentGroupFlagMaskOne(void);
 extern void SaveData_GetByteVariable(u32);
 extern s32 Auction_TestMappedAssignmentGroupFlag(void);
@@ -31,7 +31,7 @@ s32 AuctionSub_UpdateChoiceHelpState(void)
         if (c == 0) {
             break;
         }
-        if (func_020e88e8(c) == 0x20) {
+        if (Auction_GetAssignedBidder(c) == 0x20) {
             r = 0;
             break;
         }

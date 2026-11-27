@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern int func_020e8b6c(void);
+extern int Auction_GetBidderListCount(void);
 extern int Auction_FindBidderIndex(int);
 extern int Auction_FindLastActiveBidderSlot(int);
 extern void Auction_SwapBidderOrderEntries(void *, int, int);
@@ -68,7 +68,7 @@ c2j:
     }
     i++;
 c2:
-    if (i < func_020e8b6c()) goto b2;
+    if (i < Auction_GetBidderListCount()) goto b2;
 
     i = 0;
     goto c3;
@@ -89,10 +89,10 @@ b3j:
 next:
     j++;
 c3j:
-    if (j < func_020e8b6c()) goto b3j;
+    if (j < Auction_GetBidderListCount()) goto b3j;
     i++;
 c3:
-    if (i < func_020e8b6c()) goto b3;
+    if (i < Auction_GetBidderListCount()) goto b3;
 
     if (gAuction.d->f9f0 == 0) return;
     i = 0;
@@ -110,11 +110,11 @@ b4j:
         src->id = -1;
         src->val = 0;
 c4j:
-        if (j < func_020e8b6c() - 1) goto b4j;
+        if (j < Auction_GetBidderListCount() - 1) goto b4j;
     }
     i++;
 c4:
-    if (i < func_020e8b6c()) goto b4;
-    (&bidderOrder[func_020e8b6c()])[-1].id = 0x20;
-    (&bidderOrder[func_020e8b6c()])[-1].val = 0;
+    if (i < Auction_GetBidderListCount()) goto b4;
+    (&bidderOrder[Auction_GetBidderListCount()])[-1].id = 0x20;
+    (&bidderOrder[Auction_GetBidderListCount()])[-1].val = 0;
 }
