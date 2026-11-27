@@ -6,7 +6,7 @@ extern u8 gItemInfoSharedCharacterLoad[];
 extern u8 data_02132b08[];
 extern void MenuGraphics_ReleaseSubObjPalette(void *p);
 extern void MenuGraphics_ReleaseSubBgCharacters(void *p, s32 a, s32 b);
-extern void func_02086118(u32 a);
+extern void MenuGraphics_ReleaseCharacterStagingBuffer(u32 a);
 
 void ItemInfo_ReleaseSharedGraphics(void)
 {
@@ -15,6 +15,6 @@ void ItemInfo_ReleaseSharedGraphics(void)
     state->sharedGraphicsActive = 0;
     MenuGraphics_ReleaseSubObjPalette(data_02132b08);
     MenuGraphics_ReleaseSubBgCharacters(gItemInfoSharedCharacterLoad, 0, 0);
-    func_02086118(gItemInfoState.sharedGraphicsData);
+    MenuGraphics_ReleaseCharacterStagingBuffer(gItemInfoState.sharedGraphicsData);
     gItemInfoState.sharedGraphicsData = 0;
 }

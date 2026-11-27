@@ -24,8 +24,8 @@ typedef struct {
 
 extern void *Mem_AllocByCategory(u32, u32);
 extern void MI_CpuFill8(void *, u32, u32);
-extern u8 *func_02021e84(void *, u8 *);
-extern u8 *func_02021ee4(void *, u8 *);
+extern u8 *EfxAux_ReadColorCurve(void *, u8 *);
+extern u8 *EfxAux_ReadVectorCurve(void *, u8 *);
 extern u8 *func_02021d04(void *, u8 *);
 extern u32 func_02036aac(u32, u32, u32);
 
@@ -51,7 +51,7 @@ Obj *EfxAux_ParseResource(u8 *src, u32 flag)
         i = 0;
         goto c1;
     b1:
-        src = func_02021e84(o->f0 + i * 0x44, src);
+        src = EfxAux_ReadColorCurve(o->f0 + i * 0x44, src);
         o->f4[i] = *src - 1;
         src++;
         i++;
@@ -73,10 +73,10 @@ Obj *EfxAux_ParseResource(u8 *src, u32 flag)
         i = 0;
         goto c2;
     b2:
-        src = func_02021ee4(o->f8 + i * 0x34, src);
-        src = func_02021ee4(o->fc + i * 0x34, src);
+        src = EfxAux_ReadVectorCurve(o->f8 + i * 0x34, src);
+        src = EfxAux_ReadVectorCurve(o->fc + i * 0x34, src);
         src = func_02021d04(o->f10 + i * 16, src);
-        src = func_02021e84(o->f14 + i * 0x44, src);
+        src = EfxAux_ReadColorCurve(o->f14 + i * 0x44, src);
         o->f18[i] = *src - 1;
         src++;
         i++;

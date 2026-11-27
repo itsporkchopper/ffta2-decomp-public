@@ -52,23 +52,23 @@ extern s32 SaveMenu_GetMode(void);
 extern s32 SaveMenu_SelectSlot(C *c, s32 a, s32 b);
 extern s32 Obj_RunMessagePromptAndCompareChoice(void *, u32, u32, u32, u32, u32);
 extern s32 func_0210d52c(C *c, void *buf, void *p);
-extern void func_0210dd04(C *c, u32 a);
+extern void SaveMenu_ShowTerminalMessage(C *c, u32 a);
 extern s32 SaveMenu_GetLatestDirectoryIndex(void *buf);
 extern s32 SaveMenu_ValidateDirectoryBlock(void *e, void *p);
 extern void SaveMenu_InitializeDirectoryBlock(void *e, s32 a, s32 b);
-extern void func_0210d798(void *p, u32 a);
+extern void SaveMenu_BuildSlotSummary(void *p, u32 a);
 extern void *SaveData_GetMainBlock(void);
 extern void SaveData_PausePlayTime(void);
 extern void SaveData_ResumePlayTime(void);
 extern void SaveMenu_HandleSlotReadError(C *c, u32 *p, s32 idx, u32 flag);
 extern s32 SaveMenu_FindSlotPayloadIndex(void *e, s32 a);
 extern void Text_SetPrimaryArgument(s32 a);
-extern s32 func_0210d93c(C *c, s32 x, void *p, void *q);
-extern s32 func_0210d828(C *c, void *e, s32 n, void *p);
+extern s32 SaveMenu_ReadAndDecodeMainPayload(C *c, s32 x, void *p, void *q);
+extern s32 SaveMenu_WriteDirectoryBlock(C *c, void *e, s32 n, void *p);
 extern s32 SaveMenu_FindFreePayloadIndex(void *b);
 extern u32 SaveMenu_OpenMessageWindow(C *c, u32 a, u32 b);
-extern void func_0210d6f4(void *a, void *b);
-extern s32 func_0210d770(C *c, s32 k, void *p, void *q);
+extern void SaveMenu_EncodeMainPayload(void *a, void *b);
+extern s32 SaveMenu_WriteEncodedMainPayload(C *c, s32 k, void *p, void *q);
 extern void SaveMenu_HandleWriteError(C *c, u32 *p, s32 k);
 extern void Obj_CloseAndDestroy(C *c, void *p, u32 a);
 extern void SaveMenu_ShowMessageAndWait(C *c, u32 a);
@@ -97,7 +97,7 @@ u32 SaveMenu_WriteSlot(C *c)
         }
         b = gSaveMenu->buf;
         if (func_0210d52c(c, b, gSaveMenuBackupLockId) == 1) {
-            func_0210dd04(c, 0x90ab);
+            SaveMenu_ShowTerminalMessage(c, 0x90ab);
             return 4;
         }
         flag = 0;
@@ -142,20 +142,20 @@ u32 SaveMenu_WriteSlot(C *c)
         Text_SetPrimaryArgument(idx + 1);
         local8 = SaveMenu_OpenMessageWindow(c, v, 0x40);
         d = &b->rec[k].d;
-        func_0210d798(d, 4);
-        func_0210d6f4(gSaveMenuSlotIoBuffer, SaveData_GetMainBlock());
+        SaveMenu_BuildSlotSummary(d, 4);
+        SaveMenu_EncodeMainPayload(gSaveMenuSlotIoBuffer, SaveData_GetMainBlock());
         SaveData_PausePlayTime();
-        if (func_0210d770(c, k, gSaveMenuSlotIoBuffer, gSaveMenuBackupLockId) == 1) {
+        if (SaveMenu_WriteEncodedMainPayload(c, k, gSaveMenuSlotIoBuffer, gSaveMenuBackupLockId) == 1) {
             SaveMenu_HandleWriteError(c, &local8, k);
             return 4;
         }
-        if (func_0210d828(c, b, (n + 1) & 1, gSaveMenuBackupLockId) == 1) {
+        if (SaveMenu_WriteDirectoryBlock(c, b, (n + 1) & 1, gSaveMenuBackupLockId) == 1) {
             SaveMenu_HandleWriteError(c, &local8, k);
             return 4;
         }
         if (flag != 0) {
             b->count = 0;
-            if (func_0210d828(c, b, n, gSaveMenuBackupLockId) == 1) {
+            if (SaveMenu_WriteDirectoryBlock(c, b, n, gSaveMenuBackupLockId) == 1) {
                 SaveMenu_HandleWriteError(c, &local8, k);
                 return 4;
             }

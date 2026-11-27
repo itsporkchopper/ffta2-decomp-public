@@ -16,11 +16,11 @@ typedef struct {
     u8 b18;
 } Info;
 
-extern s32 func_020f1aac(void);
+extern s32 Inventory_CountOwnedEquipmentEntries(void);
 extern s32 Unit_GetProperty(void *, s32);
 extern s32 func_020b51d4(void *);
 extern s32 Unit_GetDataProperty(void *, s32);
-extern Ent *func_020f1afc(s32);
+extern Ent *Inventory_GetOwnedEquipmentEntryByOrdinal(s32);
 extern s32 ItemMenu_GetItemCategory(u16);
 extern s32 Unit_CountEquippedItemCopies(void *, u16);
 extern s32 func_020ef63c(s32, s32, s32, s32, u16 *, s32, s8);
@@ -46,7 +46,7 @@ u16 func_ov011_0214107c(void *obj, u16 *arr, s32 lo, s32 hi, s32 n) {
     s32 x, j;
     Info *p;
 
-    cnt = func_020f1aac();
+    cnt = Inventory_CountOwnedEquipmentEntries();
     ret = 0;
     v4 = (u8)Unit_GetProperty(obj, 4);
     v6 = (u8)Unit_GetProperty(obj, 6);
@@ -60,7 +60,7 @@ u16 func_ov011_0214107c(void *obj, u16 *arr, s32 lo, s32 hi, s32 n) {
 body:
     {
         flag = 0;
-        e = func_020f1afc(i);
+        e = Inventory_GetOwnedEquipmentEntryByOrdinal(i);
         t = ItemMenu_GetItemCategory(e->id);
         if (t < lo || hi < t) goto next;
         x = e->s2 - Unit_CountEquippedItemCopies(obj, e->id);

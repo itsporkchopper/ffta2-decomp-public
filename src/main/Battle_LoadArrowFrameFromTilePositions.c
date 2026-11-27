@@ -1,7 +1,7 @@
 #include "types.h"
 extern u8 *Battle_GetContext(void);
 extern void Battle_ClearArrowFrameAndInstances(void);
-extern s32 func_020eca4c(u32, u32, u32, u32);
+extern s32 BattleVisual_GetArrowDirectionBetweenTiles(u32, u32, u32, u32);
 extern void BattleVisual_LoadArrowFrame(u8 *, s32, u32, u32);
 void Battle_LoadArrowFrameFromTilePositions(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f)
 {
@@ -10,7 +10,7 @@ void Battle_LoadArrowFrameFromTilePositions(u32 a, u32 b, u32 c, u32 d, u32 e, u
     if (e != 0) {
         r = -1;
     } else {
-        r = func_020eca4c(a, b, c, d);
+        r = BattleVisual_GetArrowDirectionBetweenTiles(a, b, c, d);
     }
     {
         u8 *p = Battle_GetContext();

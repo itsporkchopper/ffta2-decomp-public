@@ -43,7 +43,7 @@ extern s32 UnitActor_GetUnit(void *a);
 extern s32 func_02071d24(u8 *g, s32 obj, s32 v2, u16 k, u8 a, u8 b, u8 c, u8 d, s32 e, s32 f, s32 p9, s16 *l);
 extern void HitRects_Unregister(s32 h);
 extern void func_020e06b0(void);
-extern void func_0206d6bc(void);
+extern void Battle_EnableCursorHeightWindow(void);
 #pragma opt_propagation off
 #pragma opt_lifetimes off
 
@@ -291,6 +291,6 @@ L3c50:
     HitRects_Unregister(h3c);
     func_02072e3c(g, 0, 0, wp->f0, 0, 0, 0, 0, 0, p9, 0, p10 != 0, 0, 0);
     func_020e06b0();
-    if (r10 == 0) func_0206d6bc();
+    if (r10 == 0) Battle_EnableCursorHeightWindow();
     return r10;
 }

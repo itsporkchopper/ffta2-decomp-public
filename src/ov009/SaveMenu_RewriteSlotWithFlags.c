@@ -53,19 +53,19 @@ extern s32 SaveMenu_GetMode(void);
 extern s32 SaveMenu_SelectSlot(C *c, s32 a, s32 b);
 extern s32 Obj_RunMessagePromptAndCompareChoice(void *, u32, u32, u32, u32, u32);
 extern s32 func_0210d52c(C *c, void *buf, void *p);
-extern void func_0210dd04(C *c, u32 a);
+extern void SaveMenu_ShowTerminalMessage(C *c, u32 a);
 extern s32 SaveMenu_GetLatestDirectoryIndex(void *buf);
 extern s32 SaveMenu_ValidateDirectoryBlock(void *e, void *p);
 extern void SaveMenu_HandleSlotReadError(C *c, u32 *p, s32 idx, u32 flag);
 extern s32 SaveMenu_FindSlotPayloadIndex(void *e, s32 a);
 extern void Text_SetPrimaryArgument(s32 a);
-extern s32 func_0210d93c(C *c, s32 x, void *p, void *q);
-extern s32 func_0210d828(C *c, void *e, s32 n, void *p);
+extern s32 SaveMenu_ReadAndDecodeMainPayload(C *c, s32 x, void *p, void *q);
+extern s32 SaveMenu_WriteDirectoryBlock(C *c, void *e, s32 n, void *p);
 extern void BitArray_Set(void *p, u32 a, u32 b);
 extern s32 SaveMenu_FindFreePayloadIndex(void *b);
 extern u32 SaveMenu_OpenMessageWindow(C *c, u32 a, u32 b);
-extern void func_0210d6f4(void *a, void *b);
-extern s32 func_0210d770(C *c, s32 k, void *p, void *q);
+extern void SaveMenu_EncodeMainPayload(void *a, void *b);
+extern s32 SaveMenu_WriteEncodedMainPayload(C *c, s32 k, void *p, void *q);
 extern void SaveMenu_HandleWriteError(C *c, u32 *p, s32 k);
 extern void Obj_CloseAndDestroy(C *c, void *p, u32 a);
 extern void SaveMenu_ShowMessageAndWait(C *c, u32 a);
@@ -99,7 +99,7 @@ u32 SaveMenu_RewriteSlotWithFlags(C *c)
         }
         b = gSaveMenu->buf;
         if (func_0210d52c(c, b, gSaveMenuBackupLockId) == 1) {
-            func_0210dd04(c, 0x90ab);
+            SaveMenu_ShowTerminalMessage(c, 0x90ab);
             return 4;
         }
         n = SaveMenu_GetLatestDirectoryIndex(b);
@@ -116,12 +116,12 @@ u32 SaveMenu_RewriteSlotWithFlags(C *c)
             }
             c->cb(8);
         }
-        y = func_0210d93c(c, x, gSaveMenuRewriteSourceBuffer, gSaveMenuBackupLockId);
+        y = SaveMenu_ReadAndDecodeMainPayload(c, x, gSaveMenuRewriteSourceBuffer, gSaveMenuBackupLockId);
         if (y != 0) {
             if (y == 2 && x >= 0) {
                 b->rec[x].b5 = 1;
-                if (func_0210d828(c, b, n, gSaveMenuBackupLockId) == 1) {
-                    func_0210dd04(c, 0x90a7);
+                if (SaveMenu_WriteDirectoryBlock(c, b, n, gSaveMenuBackupLockId) == 1) {
+                    SaveMenu_ShowTerminalMessage(c, 0x90a7);
                     return 4;
                 }
             }
@@ -146,12 +146,12 @@ u32 SaveMenu_RewriteSlotWithFlags(C *c)
         local10 = SaveMenu_OpenMessageWindow(c, 0x90a5, 0x40);
         b->rec[k].d = b->rec[x].d;
         b->rec[k].d.h1c |= 0x8000;
-        func_0210d6f4(gSaveMenuSlotIoBuffer, saved + 8);
-        if (func_0210d770(c, k, gSaveMenuSlotIoBuffer, gSaveMenuBackupLockId) == 1) {
+        SaveMenu_EncodeMainPayload(gSaveMenuSlotIoBuffer, saved + 8);
+        if (SaveMenu_WriteEncodedMainPayload(c, k, gSaveMenuSlotIoBuffer, gSaveMenuBackupLockId) == 1) {
             SaveMenu_HandleWriteError(c, &local10, k);
             return 4;
         }
-        if (func_0210d828(c, b, (n + 1) & 1, gSaveMenuBackupLockId) == 1) {
+        if (SaveMenu_WriteDirectoryBlock(c, b, (n + 1) & 1, gSaveMenuBackupLockId) == 1) {
             SaveMenu_HandleWriteError(c, &local10, k);
             return 4;
         }

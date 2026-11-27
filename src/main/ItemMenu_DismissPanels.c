@@ -5,7 +5,7 @@ typedef struct { u8 pad[0xc]; void (*yieldCallback)(s32); } C;
 extern void UiWindow_RequestDefaultNumericWindowClose(void);
 extern s32 UiWindow_GetDefaultNumericWindowState(void);
 extern void func_0210aa58(void);
-extern s32 func_0210aa68(void);
+extern s32 ItemMenu_IsEquipmentCostWindowClosed(void);
 extern void UiObj_RequestDestroy(void *p);
 extern void UiObj_HideTree(void *p);
 extern void Sound_PlayMenuEffect(s32 a);
@@ -26,7 +26,7 @@ void ItemMenu_DismissPanels(s32 playSound, s32 destroyPanels, C *task, void *cat
             b2:
             task->yieldCallback(1);
             c2:
-            if (func_0210aa68() == 0) goto b2;
+            if (ItemMenu_IsEquipmentCostWindowClosed() == 0) goto b2;
         }
     }
     if (destroyPanels != 0) {

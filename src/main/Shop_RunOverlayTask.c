@@ -9,7 +9,7 @@ extern void ItemMenu_ReleaseListResources(S *, s32);
 extern void func_020917dc(s32);
 extern s32 EventScript_IsQueueActive(void);
 extern s32 Shop_RunMainChoiceMenu(S *);
-extern void func_0210a300(S *);
+extern void Shop_ExitToQueuedSceneScript(S *);
 extern s32 SaveData_GetFlag(s32);
 extern void EventScript_ReleaseChoiceFaceTexture(void);
 extern void EventScript_StartQueuedModeScript(s32);
@@ -32,7 +32,7 @@ w1:
     t = 1;
 w2:
     if (EventScript_IsQueueActive() != 0) { s->fc(t); goto w2; }
-    if (Shop_RunMainChoiceMenu(s) != 0) func_0210a300(s);
+    if (Shop_RunMainChoiceMenu(s) != 0) Shop_ExitToQueuedSceneScript(s);
     ItemMenu_ReleaseListResources(s, 0);
     if (SaveData_GetFlag(0x4c) == 0) {
         EventScript_ReleaseChoiceFaceTexture();
@@ -46,7 +46,7 @@ w2:
     w4:
         if (UiResource_AreLoadsComplete() == 0) { s->fc(t); goto w4; }
         ItemMenu_LoadListResources(s, 0);
-        if (Shop_RunMainChoiceMenu(s) != 0) func_0210a300(s);
+        if (Shop_RunMainChoiceMenu(s) != 0) Shop_ExitToQueuedSceneScript(s);
         ItemMenu_ReleaseListResources(s, 0);
     }
     Overlay_UnloadCurrent();

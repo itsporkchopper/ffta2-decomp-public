@@ -1,9 +1,9 @@
 #include "types.h"
 typedef struct { u16 id; u8 pad; s8 n; } E;
-extern E *func_020f1220(void);
+extern E *Inventory_GetEntryArray(void);
 E *Inventory_GetOwnedEntryByOrdinal(s32 k)
 {
-    E *p = func_020f1220();
+    E *p = Inventory_GetEntryArray();
     s32 i;
     s32 c;
     i = c = 0;

@@ -24,8 +24,8 @@ extern void Map_SetLayerOffsets(s32 a, s32 b, s32 c);
 extern void Map_SetLayerRotation(s32 a, s32 b);
 extern void Battle_SetDrawViewOffset(s32 a, s32 b);
 extern void Battle_SetDrawViewRoll(s32 a);
-extern void func_020a0800(s32 a, s32 b);
-extern void func_020a0810(s32 a);
+extern void Scene3D_SetProjectionOffsets(s32 a, s32 b);
+extern void Scene3D_SetProjectionRoll(s32 a);
 void EfxElement_RestoreSceneColorAndTransforms(u8 *o)
 {
     R *r = *(R **)(o + 0x10);
@@ -56,7 +56,7 @@ void EfxElement_RestoreSceneColorAndTransforms(u8 *o)
         Map_SetLayerRotation(1, 0);
         Battle_SetDrawViewOffset(0, 0);
         Battle_SetDrawViewRoll(0);
-        func_020a0800(0, 0);
-        func_020a0810(0);
+        Scene3D_SetProjectionOffsets(0, 0);
+        Scene3D_SetProjectionRoll(0);
     }
 }

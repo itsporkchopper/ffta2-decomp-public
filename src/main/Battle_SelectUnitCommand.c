@@ -11,7 +11,7 @@ extern void func_020a0798(s32 a);
 extern u32 Unit_GetProperty(s32 a, s32 b);
 extern void func_020477b8(u32 a);
 extern void func_020479fc(u32 a, s32 b);
-extern void func_0206d6bc(void);
+extern void Battle_EnableCursorHeightWindow(void);
 extern s32 func_020c37a8(s32 a);
 extern void Battle_SetUnitSelectionEnabled(s32 a);
 extern void Battle_InitializeUnitAiRuntime(s32 a, M *m, u32 f);
@@ -34,7 +34,7 @@ u32 Battle_SelectUnitCommand(u8 *a, s32 b, u32 c, L *d, E *e)
     e->flag = (c & 0x10) != 0;
     func_020477b8(*(u32 *)(a + 0xc90c));
     func_020479fc(b, 0);
-    func_0206d6bc();
+    Battle_EnableCursorHeightWindow();
     if (func_020c37a8(b) != 0) {
         Battle_SetUnitSelectionEnabled(0);
         if (*(u32 *)(a + 0xc92c) == 0) {

@@ -13,14 +13,14 @@ typedef struct {
 } G;
 
 extern G *gSaveMenu;
-extern void func_0210dd04(u32 a, u32 b);
+extern void SaveMenu_ShowTerminalMessage(u32 a, u32 b);
 extern void Text_SetPrimaryArgument(u32 a);
 extern void SaveMenu_ShowMessageAndWait(u32 a, u32 b);
 
 void SaveMenu_HandleSlotReadError(u32 a, u32 b, s32 idx, u32 flag)
 {
     if (flag != 0) {
-        func_0210dd04(a, 0x90ab);
+        SaveMenu_ShowTerminalMessage(a, 0x90ab);
     }
     gSaveMenu->w2c = 0;
     Text_SetPrimaryArgument(idx + 1);

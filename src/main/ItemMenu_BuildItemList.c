@@ -7,7 +7,7 @@ extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 ItemMenu_IsItemListed(u16 a, s32 b);
 extern u32 *func_020a0c74(void);
 extern void Unit_CheckEquipmentCandidate(u32 a, void *b, u32 c, void *d);
-extern u32 func_020f1a04(void);
+extern u32 Inventory_CountOwnedEntries(void);
 extern R *Inventory_GetOwnedEntryByOrdinal(u32 i);
 extern s32 ItemMenu_GetItemCategory(u16 id);
 extern void Array_SortRecordsWithWorkspace(void *a, void *b, s32 c, s32 d, void *e);
@@ -62,7 +62,7 @@ s32 ItemMenu_BuildItemList(u16 *itemIds, u32 categoryIndex)
         c3:
         if ((s32)i < 0x1af) goto b3;
     } else if (mode == 1) {
-        u32 inventoryCount = func_020f1a04();
+        u32 inventoryCount = Inventory_CountOwnedEntries();
         i = itemCount;
         goto c4;
         b4:

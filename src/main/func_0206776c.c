@@ -37,7 +37,7 @@ extern u32 func_02067370(u8 *o, u32 c, u32 r6, u32 r4);
 extern void func_020675f0(s32);
 extern void func_020672fc(s32 a);
 extern void func_020477b8(u32 a);
-extern void func_0206d6bc(void);
+extern void Battle_EnableCursorHeightWindow(void);
 extern void func_0206d6d8(void);
 extern s32 func_020c37a8(u32 a);
 extern void func_02067668(u32 p);
@@ -296,7 +296,7 @@ e78:
         en[0].fl.a0 = 0;
         goto l82c8;
     }
-    func_0206d6bc();
+    Battle_EnableCursorHeightWindow();
     if (func_020c37a8(A) != 0) func_02067668(F(u32, 0xc90c));
     for (;;) {
         fl20 = 0;

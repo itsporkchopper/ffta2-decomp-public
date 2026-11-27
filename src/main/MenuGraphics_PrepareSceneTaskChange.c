@@ -16,7 +16,7 @@ extern s32 data_02132108;
 extern s32 data_02132104;
 extern s32 MenuGraphics_ResolveSceneIndex(s32);
 extern void Task_Kill(s32);
-extern void func_020ebc64(void);
+extern void MenuGraphics_ReleaseSubScreenBgAndObjResources(void);
 
 void MenuGraphics_PrepareSceneTaskChange(s32 a)
 {
@@ -37,7 +37,7 @@ void MenuGraphics_PrepareSceneTaskChange(s32 a)
     if (cur == 0xd && nxt == 6) {
         data_02132104 = 0;
     } else if (c1 == 3 && c2 != 3) {
-        func_020ebc64();
+        MenuGraphics_ReleaseSubScreenBgAndObjResources();
     }
     if (cur == 3) {
         if (nxt == 0xb || nxt == 0x14) {

@@ -44,8 +44,8 @@ extern void Map_SetLayerOffsets(s32 a, s32 b, s32 c);
 extern void Map_SetLayerRotation(s32 a, s32 b);
 extern void Battle_SetDrawViewOffset(s32 a, s32 b);
 extern void Battle_SetDrawViewRoll(s32 a);
-extern void func_020a0800(s32 a, s32 b);
-extern void func_020a0810(s32 a);
+extern void Scene3D_SetProjectionOffsets(s32 a, s32 b);
+extern void Scene3D_SetProjectionRoll(s32 a);
 
 #define fxm(a, b) ((s32)(((s64)(s32)(a) * (b) + 0x800) >> 12))
 
@@ -153,7 +153,7 @@ void EfxElement_ApplySceneColorAndTransforms(O *o)
     {
         s32 x = fxm(o->v1.v[1], data_0211dbec);
         s32 y = fxm(o->v1.v[0], data_0211dbec);
-        func_020a0800(y >> 12, -x >> 12);
+        Scene3D_SetProjectionOffsets(y >> 12, -x >> 12);
     }
-    func_020a0810((u16)o->v2.v[2]);
+    Scene3D_SetProjectionRoll((u16)o->v2.v[2]);
 }

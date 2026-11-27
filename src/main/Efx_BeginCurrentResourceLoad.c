@@ -11,7 +11,7 @@ extern struct {
     u32 w80;
 } data_0211bedc;
 extern u8 data_02128050[];
-extern u32 func_02025b00(u32);
+extern u32 Efx_ReserveTrackedInstanceSlot(u32);
 extern u32 EfxPool_CreateLoadRequest(u32, u16, u32);
 extern void MI_CpuFill8(void *, u32, u32);
 
@@ -23,7 +23,7 @@ u32 Efx_BeginCurrentResourceLoad(u32 kind, u16 a1, u32 a2)
     switch (kind) {
     case 0:
         data_0211bedc.w80 = 0;
-        return func_02025b00(a1);
+        return Efx_ReserveTrackedInstanceSlot(a1);
     case 1:
     case 3:
         data_02128014.w14 = EfxPool_CreateLoadRequest(kind, a1, a2);

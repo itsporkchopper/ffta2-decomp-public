@@ -15,10 +15,10 @@ typedef struct {
     Q *q;
 } Self;
 
-extern s32 func_020f1bb8(void);
+extern s32 Inventory_HasOwnedEquipment(void);
 extern G *func_020a0c74(void);
 extern void *PartyMenu_GetSelectedEntry(Self *);
-extern s32 func_020f1aac(void);
+extern s32 Inventory_CountOwnedEquipmentEntries(void);
 extern s32 func_020f1b68(void);
 extern s32 Inventory_GetOwnedEntryByOrdinal(s32);
 extern void Unit_CheckEquipmentCandidate(void *, s32, u32, s32 *);
@@ -29,7 +29,7 @@ s32 func_ov011_02135680(Self *self) {
     s32 n;
     s32 out;
     s32 a;
-    if (func_020f1bb8() == 0) {
+    if (Inventory_HasOwnedEquipment() == 0) {
         return 0;
     }
     if (!func_020a0c74()->f2) {
@@ -39,7 +39,7 @@ s32 func_ov011_02135680(Self *self) {
     if (obj == 0) {
         return 0;
     }
-    a = func_020f1aac();
+    a = Inventory_CountOwnedEquipmentEntries();
     n = a + func_020f1b68();
     i = 0;
     goto cond;

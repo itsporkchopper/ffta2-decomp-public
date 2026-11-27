@@ -6,7 +6,7 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern u8 *Battle_GetContext(void);
 extern H *UnitActor_FindByUnit(u8 *a, s32 b);
 extern void UnitActor_SetAlpha(void *p, s32 a);
-extern s32 func_020e0300(s32 a);
+extern s32 UiWindow_GetSharedMessageWindowUnit(s32 a);
 extern s32 UiWindow_GetSharedMessageWindowState(s32 a);
 extern void Battle_SetUnitWindowSelection(s32 a, s32 b, s32 c, s32 d);
 extern void UnitActor_Release(u8 *p, void *h);
@@ -35,7 +35,7 @@ s32 ScriptBuiltin_FadeOutAndRemoveUnit(void *self)
         v = 1;
         goto cond;
     body:
-        r = func_020e0300(i);
+        r = UiWindow_GetSharedMessageWindowUnit(i);
         if (r != 0 && r == a) {
             if (UiWindow_GetSharedMessageWindowState(i) != 6 && UiWindow_GetSharedMessageWindowState(i) != 0) {
                 Battle_SetUnitWindowSelection(z, z, i, z);

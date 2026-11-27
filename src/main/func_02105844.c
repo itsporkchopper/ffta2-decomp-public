@@ -55,7 +55,7 @@ extern s32 MenuWidget_CanProcessEntryGridInput(s32);
 extern s32 func_ov007_0213db68(s32);
 extern void func_ov007_0213db9c(s32, s32);
 extern s32 func_ov007_0213da58(s32);
-extern u32 func_0210533c(S *);
+extern u32 MenuWidget_ReadGridEntryCycleInput(S *);
 extern s32 func_ov007_02142180(s32, u32);
 extern void MenuWidget_ReconfigureCompositeMenu(s32, s32, u32, void *);
 extern void func_ov007_02142130(s32, u32);
@@ -89,7 +89,7 @@ s32 func_02105844(S *s)
         s->b1 = 0;
     } else {
         if (func_ov007_0213da58(s->f9c) == 0) return 0;
-        r6 = func_0210533c(s);
+        r6 = MenuWidget_ReadGridEntryCycleInput(s);
         if (r6 == 0xffff) return 0;
         func_ov007_0213dbe4(s->f9c, &buf);
         r5 = func_ov007_02142180(s->fa0, r6);

@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { u32 pad : 9; s32 t : 1; u32 f : 1; } B;
-extern s32 func_02089404(void);
+extern s32 Scene_HasRuntimeTasks(void);
 extern void func_020977d0(void);
 extern void func_02088680(void);
 extern B *func_020bca7c(void);
@@ -18,7 +18,7 @@ extern void func_02091b40(u32);
 extern void func_0209176c(u32);
 s32 func_0209ceb0(void *o, u8 *p)
 {
-    if (func_02089404() != 0) {
+    if (Scene_HasRuntimeTasks() != 0) {
         func_020977d0();
         func_02088680();
         return 0x10;

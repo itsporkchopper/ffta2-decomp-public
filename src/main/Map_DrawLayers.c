@@ -20,8 +20,8 @@ extern G *gMapControl;
 extern s32 Map_IsLoaded(void);
 extern void func_ov000_01ffd06c(s32, s32, s32, s32);
 extern void func_ov000_01ffd05c(s32);
-extern s32 func_0208cafc(void *);
-extern s32 func_0208ce30(void *);
+extern s32 Map_DrawBatchedLayerQuads(void *);
+extern s32 Map_DrawLayerQuadsIndividually(void *);
 extern void Map_DrawVisibleTileGeometry(void *, void *);
 extern void Map_DrawTileGeometry(void *, void *);
 
@@ -50,9 +50,9 @@ void Map_DrawLayers(void)
     if (gMapControl->fl.b7 == 0 && gMapControl->f34 == 0) {
         if (gMapControl->f30 >= 0x1000) gMapControl->fc8.b1 = 1;
     }
-    n = func_0208cafc((u8 *)gMapControl + 0x20);
+    n = Map_DrawBatchedLayerQuads((u8 *)gMapControl + 0x20);
     if (gMapControl->f4a != 0) {
-        s32 m = func_0208ce30((u8 *)gMapControl + 0x20);
+        s32 m = Map_DrawLayerQuadsIndividually((u8 *)gMapControl + 0x20);
         if (m > n) n = m;
     }
     n++;

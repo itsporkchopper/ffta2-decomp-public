@@ -3,14 +3,14 @@ typedef struct { u8 pad[0x208]; s32 f208; } S;
 extern const char data_0211d3ec[];
 extern S *data_02131168;
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
-extern s32 func_020c7be8(void *, s32, s32, u16 *);
+extern s32 Battle_ReadAiActionCandidate(void *, s32, s32, u16 *);
 s32 ScriptBuiltin_ReadAiActionCandidate(S *s)
 {
     s32 a, b;
     s32 *c;
     u16 x;
     ScriptVm_ReadArguments(s, data_0211d3ec, &a, &b, &c);
-    s->f208 = func_020c7be8(data_02131168, a, b, &x);
+    s->f208 = Battle_ReadAiActionCandidate(data_02131168, a, b, &x);
     *c = x;
     return 2;
 }

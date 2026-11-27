@@ -1,7 +1,7 @@
 #include "types.h"
 
 typedef struct O { u8 pad[0x1c]; u32 f1c; } O;
-extern s32 func_021013e4(void);
+extern s32 MenuGraphics_GetSceneTaskIndex(void);
 extern void TransferQueue_Push(s32 a, s32 b, s32 c, u32 d);
 extern void *Mem_AllocByCategory(u32 a, s32 b);
 extern void MI_CpuFill8(void *p, s32 a, u32 b);
@@ -14,7 +14,7 @@ void Efx_ClearBg3Resource(O *o)
 {
     void *h;
     if (o->f1c != 0) {
-        if (func_021013e4() != 0x13) {
+        if (MenuGraphics_GetSceneTaskIndex() != 0x13) {
             TransferQueue_Push(0xd, 0, 0, o->f1c);
         } else {
             h = Mem_AllocByCategory(o->f1c, 2);

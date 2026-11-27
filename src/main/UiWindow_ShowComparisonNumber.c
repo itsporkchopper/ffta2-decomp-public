@@ -23,7 +23,7 @@ extern G data_02132410;
 typedef struct { u32 a; u32 b; u32 c; u16 d; u16 e; } Msg;
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void UiWindow_GetOrCreateNumericWindow(s32 a, Msg *m);
-extern void func_0210a9b0(void);
+extern void ItemMenu_StartEquipmentCostColorUpdateTask(void);
 
 void UiWindow_ShowComparisonNumber(u16 a, u16 b)
 {
@@ -37,5 +37,5 @@ void UiWindow_ShowComparisonNumber(u16 a, u16 b)
     m.d = a;
     m.e = b;
     UiWindow_GetOrCreateNumericWindow(3, &m);
-    func_0210a9b0();
+    ItemMenu_StartEquipmentCostColorUpdateTask();
 }

@@ -4,7 +4,7 @@ typedef struct N { u32 f0; struct N *next; u32 f8; u32 key; } N;
 extern struct { u32 pad[2]; N *head; } data_021316e0;
 extern s32 UiTexture_FindByName(void *p);
 extern void MenuGraphics_CreateKeyedVisualTask(u32 a, u32 b, u32 c, u32 d);
-extern void func_020e72d0(void *n);
+extern void MenuGraphics_RequestKeyedVisualRemoval(void *n);
 extern u8 data_0211e2c4;
 
 u32 MenuGraphics_CreatePairedKeyVisualTask(u32 a, u32 b, u32 c)
@@ -16,7 +16,7 @@ u32 MenuGraphics_CreatePairedKeyVisualTask(u32 a, u32 b, u32 c)
     goto cond;
 body:
     if (n->key == k) {
-        func_020e72d0(n);
+        MenuGraphics_RequestKeyedVisualRemoval(n);
         goto done;
     }
     n = n->next;

@@ -6,7 +6,7 @@
 typedef struct N { struct N *next; u8 p0[0xc]; u16 h10; } N;
 typedef struct { u16 a; u16 b; } P;
 typedef struct { u8 a, b; } Pr;
-extern void func_020fa95c(u8 *a, u8 *b, u8 *c);
+extern void BattleMapObject_CountActiveEntriesByGroup(u8 *a, u8 *b, u8 *c);
 extern s32 Unit_GetProperty(u32 a, s32 b);
 extern N **func_020c9ef4(u8 *s);
 extern s32 func_020456c8(u32 a);
@@ -55,7 +55,7 @@ s32 func_020c89d4(u8 *self, u16 *a, s32 b, s32 c, u8 *s0, u8 *s1, s32 s2)
     u8 *p;
     fb.b = 0xff;
     fb.a = 0xff;
-    func_020fa95c(&v3e, &v3d, &v3c);
+    BattleMapObject_CountActiveEntriesByGroup(&v3e, &v3d, &v3c);
     if (chk(*(u32 *)self)) {
         if (v3d >= 8) return 0;
     } else if (!chk(*(u32 *)self)) {

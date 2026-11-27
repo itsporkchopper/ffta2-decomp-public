@@ -19,7 +19,7 @@ typedef struct {
 
 extern G data_02132410;
 
-extern void func_0210a9b0(void);
+extern void ItemMenu_StartEquipmentCostColorUpdateTask(void);
 
 u32 ItemMenu_AdjustEquipmentCostTotal(u32 a)
 {
@@ -27,6 +27,6 @@ u32 ItemMenu_AdjustEquipmentCostTotal(u32 a)
     u32 v = old + a;
     data_02132410.f28 = v;
     if (v > 99999999) data_02132410.f28 = 99999999;
-    func_0210a9b0();
+    ItemMenu_StartEquipmentCostColorUpdateTask();
     return old;
 }

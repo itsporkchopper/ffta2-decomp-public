@@ -7,7 +7,7 @@ extern void *Task_Create(s32, void *, s32, s32);
 extern void Battle_UpdateRuntimeTask(void);
 extern void Battle_RunScriptTask(void);
 extern void Battle_DrawTask(void);
-extern void func_020925dc(void);
+extern void Battle_QueueBackgroundWorkersTask(void);
 extern void Map_UpdateTask(void);
 extern void Map_SetupProjectionTask(void);
 extern void Graphics_SubmitFrameCommandsTask(void);
@@ -34,7 +34,7 @@ void Scene_StartRuntimeTasks(s32 m)
         g->p[0] = Task_Create(6, Battle_UpdateRuntimeTask, 0, 0xaa);
         g->p[1] = Task_Create(6, Battle_RunScriptTask, 0x2000, 0xa8);
         g->p[2] = Task_Create(6, Battle_DrawTask, 0, 0xb5);
-        g->p[3] = Task_Create(6, func_020925dc, 0, 0xab);
+        g->p[3] = Task_Create(6, Battle_QueueBackgroundWorkersTask, 0, 0xab);
     }
     if (r != 7 && r != 10) {
         g->p[4] = Task_Create(6, Map_UpdateTask, 0, 0xa6);

@@ -2,13 +2,13 @@
 typedef struct { u32 a : 4; u32 b : 4; u32 c : 4; u32 d : 4; u32 e : 1; u32 f : 1; u32 g : 1; u32 h : 3; u32 i : 2; u32 k : 8; } W;
 typedef struct { u32 f0, f4, f8, fc, f10; } E;
 extern void BattleMapObject_RemoveEntriesAtTile(void *, u32, u32);
-extern void func_020fa95c(u8 *, u8 *, u8 *);
+extern void BattleMapObject_CountActiveEntriesByGroup(u8 *, u8 *, u8 *);
 extern W *func_020fa9d8(u32);
 extern E *BattleMapObject_FindEntryByKey(void *, W *);
 extern W *BattleMapObject_UnlinkEntry(void *, E *);
 extern void BattleMapObject_TryClearTileData(W *);
 extern void BattleMapObject_ReindexGroupEntries(u32);
-extern W *func_020ba2c8(void);
+extern W *BattleMapObject_AcquireTileDataRecord(void);
 extern E *BattleMapObject_CreateForTileData(void *, W *);
 E *BattleMapObject_CreateOrReplaceTileEntry(void *o, u32 v, u32 a, u32 b, u32 flag)
 {
@@ -18,7 +18,7 @@ E *BattleMapObject_CreateOrReplaceTileEntry(void *o, u32 v, u32 a, u32 b, u32 fl
     u8 n;
     E *r;
     BattleMapObject_RemoveEntriesAtTile(o, a, b);
-    func_020fa95c(&n1, &n2, &x);
+    BattleMapObject_CountActiveEntriesByGroup(&n1, &n2, &x);
     if (flag != 0) {
         if (n2 >= 8) {
             e = func_020fa9d8(2);
@@ -34,8 +34,8 @@ E *BattleMapObject_CreateOrReplaceTileEntry(void *o, u32 v, u32 a, u32 b, u32 fl
             BattleMapObject_ReindexGroupEntries(1);
         }
     }
-    func_020fa95c(&n1, &n2, &x);
-    w = func_020ba2c8();
+    BattleMapObject_CountActiveEntriesByGroup(&n1, &n2, &x);
+    w = BattleMapObject_AcquireTileDataRecord();
     if (flag != 0) {
         w->d = 2;
         w->h = n2;

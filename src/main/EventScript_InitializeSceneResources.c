@@ -4,8 +4,8 @@ typedef struct { u32 pad : 9; s32 f : 1; } B;
 
 extern u8 data_0212ee1e[];
 extern void *func_020bca7c(void);
-extern s32 func_021013e4(void *p);
-extern void func_021013d4(s32 a);
+extern s32 MenuGraphics_GetSceneTaskIndex(void *p);
+extern void MenuGraphics_SetSceneTaskIndex(s32 a);
 extern void Graphics_ConfigureDisplayLayout(s32 a);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void GraphicsHeap_Init(s32 a);
@@ -17,8 +17,8 @@ extern void EventScript_LoadResourcesFromSavedSelection(s32 a);
 
 void EventScript_InitializeSceneResources(void)
 {
-    if (func_021013e4(func_020bca7c()) == 0x14) {
-        func_021013d4(0xb);
+    if (MenuGraphics_GetSceneTaskIndex(func_020bca7c()) == 0x14) {
+        MenuGraphics_SetSceneTaskIndex(0xb);
     }
     Graphics_ConfigureDisplayLayout(1);
     MI_CpuFill8(data_0212ee1e, 0, 0xc);

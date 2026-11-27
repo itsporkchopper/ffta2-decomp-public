@@ -14,14 +14,14 @@ typedef struct {
     u8 padend[0xdc - 0x2c - 4 * 0x2c];
 } TitleSaveDirectoryAccess;
 
-extern s32 func_0210d9f0(void *a);
+extern s32 SaveMenu_AllocateWorkBufferAndProbeBackup(void *a);
 extern void *SaveMenu_GetWorkBuffer(void);
 extern s32 func_0210d52c(void *a, void *b, void *c);
 extern s32 SaveMenu_GetLatestDirectoryIndex(void *a);
 extern s32 SaveMenu_ValidateDirectoryBlock(void *a, u32 b);
 extern s32 SaveMenu_FindSlotPayloadIndex(void *a, u32 b);
-extern s32 func_0210d93c(void *a, void *b, void *c, void *d);
-extern s32 func_0210da84(void *a, void *b, void *c, void *d);
+extern s32 SaveMenu_ReadAndDecodeMainPayload(void *a, void *b, void *c, void *d);
+extern s32 SaveMenu_ReadAndDecodeSecondaryPayload(void *a, void *b, void *c, void *d);
 
 u32 Title_CheckLinkedSavePayloads(void *scene, void *ioState)
 {
@@ -30,7 +30,7 @@ u32 Title_CheckLinkedSavePayloads(void *scene, void *ioState)
     TitleSaveSlotAccess *slotRecord;
     s32 i;
 
-    if (func_0210d9f0(ioState) == 0) {
+    if (SaveMenu_AllocateWorkBufferAndProbeBackup(ioState) == 0) {
         return 1;
     }
     saveWorkBuffer = SaveMenu_GetWorkBuffer();
@@ -46,13 +46,13 @@ u32 Title_CheckLinkedSavePayloads(void *scene, void *ioState)
         return 1;
     }
     slotRecord = &directory->slots[i];
-    if (func_0210d93c(scene, i, saveWorkBuffer + 0x1b8, ioState) != 0) {
+    if (SaveMenu_ReadAndDecodeMainPayload(scene, i, saveWorkBuffer + 0x1b8, ioState) != 0) {
         return 1;
     }
     if (slotRecord->linkedPayloadIndex < 0) {
         return 1;
     }
-    if (func_0210da84(scene, slotRecord->linkedPayloadIndex, saveWorkBuffer + 0x35c0, ioState) != 0) {
+    if (SaveMenu_ReadAndDecodeSecondaryPayload(scene, slotRecord->linkedPayloadIndex, saveWorkBuffer + 0x35c0, ioState) != 0) {
         return 1;
     }
     if (slotRecord->b26 != 2) {

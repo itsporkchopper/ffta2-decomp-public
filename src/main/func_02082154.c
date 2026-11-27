@@ -15,7 +15,7 @@ extern void Battle_SetUnitWindowSelection(s32, s32, s32, s32);
 extern s32 UiWindow_GetSharedMessageWindowState(s32);
 extern s32 func_020e0934(void);
 extern s32 FileEntry_AreAllDone(void);
-extern s32 func_020e032c(void);
+extern s32 UiWindow_AreSharedFaceTextureSlotsEmpty(void);
 extern void func_02027f10(s32);
 extern s32 Scene_SwitchSharedWindowTextureResources(s32);
 extern void func_020a2824(void);
@@ -77,7 +77,7 @@ c3:
 b4:
     t->f0c(1);
 c4:
-    if (func_020e032c() == 0) goto b4;
+    if (UiWindow_AreSharedFaceTextureSlotsEmpty() == 0) goto b4;
     if (flag == 0) {
         func_02027f10(0);
     } else {

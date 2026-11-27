@@ -17,7 +17,7 @@ typedef struct E {
     u16 h38;
 } E;
 extern E *Graphics_GetDisplayResourceNode(u32 a, u32 i);
-extern u8 *func_020e8cb4(u32 a, u32 i);
+extern u8 *Graphics_GetDisplayResourceEntry(u32 a, u32 i);
 s32 Graphics_CalculateDisplayTreeStorageSize(u32 a, u32 b, u32 c, u32 d)
 {
 E *e;
@@ -39,7 +39,7 @@ eb:
             goto qc;
         qb:
             if (q->f5 != 0) {
-                u8 *x = func_020e8cb4(b, q->w20);
+                u8 *x = Graphics_GetDisplayResourceEntry(b, q->w20);
                 if (x != 0) {
                     if (m < *x) m = *x;
                 }

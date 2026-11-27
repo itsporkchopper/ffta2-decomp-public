@@ -15,7 +15,7 @@ extern struct { u32 f0; u32 f4; u32 f8; u32 fc; } gMenuGraphicsControl;
 #define WAIT_NZ(f) goto XC(c, __LINE__); XC(b, __LINE__): p->cb(1); XC(c, __LINE__): if (f() != 0) goto XC(b, __LINE__)
 
 extern s32 Graphics_IsScreenFadeComplete(s32);
-extern s32 func_02087e78(s32);
+extern s32 Graphics_GetScreenBlendBrightness(s32);
 extern void Graphics_FadeToBlack(s32, s32);
 extern void Graphics_FadeToWhite(s32, s32);
 extern void func_020880bc(s32, s32);
@@ -51,7 +51,7 @@ b0:
     p->cb(1);
 c0:
     if (Graphics_IsScreenFadeComplete(2) == 0) goto b0;
-    if (func_02087e78(2) != 0) goto b0;
+    if (Graphics_GetScreenBlendBrightness(2) != 0) goto b0;
     if (data_0211e718 != 0) {
         Graphics_FadeToBlack(2, 0xa);
     } else {

@@ -103,7 +103,7 @@ extern void func_ov007_02141a3c(s32, s32);
 extern s32 func_ov007_02141cf8(s32, void *);
 extern void MenuWidget_CopyGridSelectionAndScroll(s32, void *);
 extern s32 MenuWidget_CanProcessEntryGridInput(s32);
-extern u32 func_0210533c(S *);
+extern u32 MenuWidget_ReadGridEntryCycleInput(S *);
 extern void func_ov007_02142130(s32, u32);
 extern s32 MenuWidget_DestroyGridObjectWhenClosed(s32);
 extern s32 Graphics_IsLastRequestedScreenFadeComplete(void);
@@ -322,7 +322,7 @@ s32 func_02105a00(S *s)
             return 0xf;
         }
         if (MenuWidget_CanProcessEntryGridInput(s->fa0) == 0) break;
-        r4 = func_0210533c(s);
+        r4 = MenuWidget_ReadGridEntryCycleInput(s);
         if (r4 == 0xffff) break;
         func_ov007_02142130(s->fa0, r4);
         Sound_PlayMenuEffect(8);

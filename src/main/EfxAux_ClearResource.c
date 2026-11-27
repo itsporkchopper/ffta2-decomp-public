@@ -15,8 +15,8 @@ typedef struct {
 } Obj;
 
 extern void Mem_FreeAny(void *);
-extern void func_02021eb8(void *);
-extern void func_02021f1c(void *);
+extern void EfxAux_ReleaseColorCurve(void *);
+extern void EfxAux_ReleaseVectorCurve(void *);
 extern void func_02021da0(void *);
 extern void EfxAux_FreePlaybackBuffers(void *);
 
@@ -29,7 +29,7 @@ void EfxAux_ClearResource(Obj *o)
     i = 0;
     goto c1;
 b1:
-    func_02021eb8(o->f0 + i * 0x44);
+    EfxAux_ReleaseColorCurve(o->f0 + i * 0x44);
     i++;
 c1:
     if (i < o->n24) goto b1;
@@ -44,10 +44,10 @@ c1:
     i = 0;
     goto c2;
 b2:
-    func_02021f1c(o->f8 + i * 0x34);
-    func_02021f1c(o->fc + i * 0x34);
+    EfxAux_ReleaseVectorCurve(o->f8 + i * 0x34);
+    EfxAux_ReleaseVectorCurve(o->fc + i * 0x34);
     func_02021da0(o->f10 + i * 16);
-    func_02021eb8(o->f14 + i * 0x44);
+    EfxAux_ReleaseColorCurve(o->f14 + i * 0x44);
     i++;
 c2:
     if (i < o->n25) goto b2;

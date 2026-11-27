@@ -43,7 +43,7 @@ typedef struct O {
 } O;
 typedef struct { u8 pad[0x274]; T *row[256]; } Rows274;
 typedef struct { u8 pad[0x474]; T *row[256]; } Rows474;
-extern void func_02052f38(O *o, s32 v);
+extern void Obj_SetListWindowTextVisible(O *o, s32 v);
 extern void Obj_SetChoiceIndicatorsVisible(O *o, s32 v);
 extern void Obj_InitListHitRects(O *o);
 extern void TextObject_TranslateArray(void *p, s32 a, s32 b, s32 c);
@@ -53,7 +53,7 @@ extern void Obj_SetUpdateEnabled(O *o, s32 v);
 extern void Obj_SetDrawEnabled(O *o, s32 v);
 extern void Obj_ProcessListInput(O *o);
 extern void TextObject_SetAllGlyphPaletteOffsetsById(s32 a, s32 b);
-extern void func_0204cc08(s32 a, s32 b);
+extern void TextObject_SetVisibleById(s32 a, s32 b);
 extern void func_0204cd38(T *t, s32 v);
 
 #pragma opt_lifetimes off
@@ -74,7 +74,7 @@ s32 Obj_UpdateListWindow(O *o)
     if (o->f67c == 2) v = 6;
     switch (o->f1a0) {
     case 0:
-        func_02052f38(o, 0);
+        Obj_SetListWindowTextVisible(o, 0);
         Obj_SetChoiceIndicatorsVisible(o, 0);
         break;
     case 1:
@@ -109,7 +109,7 @@ s32 Obj_UpdateListWindow(O *o)
             Obj_InitListHitRects(o);
             break;
         case 3:
-            func_02052f38(o, 0);
+            Obj_SetListWindowTextVisible(o, 0);
             Obj_SetChoiceIndicatorsVisible(o, 0);
             if (o->f1a8 >= 0x1000) break;
             o->f1a8 += 0x300;
@@ -130,7 +130,7 @@ s32 Obj_UpdateListWindow(O *o)
         if (o->h194 > 0) break;
         switch (o->f680) {
         case 0:
-            func_02052f38(o, 0);
+            Obj_SetListWindowTextVisible(o, 0);
             Obj_SetChoiceIndicatorsVisible(o, 0);
             Obj_SetUpdateEnabled(o, 0);
             Obj_SetDrawEnabled(o, 0);
@@ -162,7 +162,7 @@ s32 Obj_UpdateListWindow(O *o)
             o->f1a4 = 5;
             break;
         case 3:
-            func_02052f38(o, 0);
+            Obj_SetListWindowTextVisible(o, 0);
             Obj_SetChoiceIndicatorsVisible(o, 0);
             if (o->f1a8 <= 0xd6) break;
             o->f1a8 -= 0x300;
@@ -197,7 +197,7 @@ b1:
     i++;
 c1:
     if (i < o->b68c) goto b1;
-    func_0204cc08(*(s16 *)((u8 *)o + 0x674), 1);
+    TextObject_SetVisibleById(*(s16 *)((u8 *)o + 0x674), 1);
     mode = o->f680;
     if (mode == 3 && o->f1a0 != 1 && o->f1a0 != 3 && o->f1a4 != 5) goto go;
     if (mode == 3 || o->f1a0 == 3) goto out;

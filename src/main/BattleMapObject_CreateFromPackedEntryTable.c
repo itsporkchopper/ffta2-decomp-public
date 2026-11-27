@@ -14,13 +14,13 @@ typedef struct {
 typedef struct { u8 a, b, c, d; } E;
 typedef struct { u8 pad[0x24]; E e[8]; } S;
 
-extern W *func_020ba2c8(void);
+extern W *BattleMapObject_AcquireTileDataRecord(void);
 extern u8 *Battle_GetContext(void);
 extern void BattleMapObject_CreateForTileData(u8 *a, W *w);
 
 static inline void blk(E *e)
 {
-    W *w = func_020ba2c8();
+    W *w = BattleMapObject_AcquireTileDataRecord();
     w->b17 = 0;
     w->b18 = 0;
     w->b8 = e->a;

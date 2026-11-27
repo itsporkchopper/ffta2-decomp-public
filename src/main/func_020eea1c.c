@@ -1,9 +1,9 @@
 #include "types.h"
-extern BOOL func_020ee9f8(void *);
+extern BOOL BattleVisual_IsNumericDisplayNode(void *);
 BOOL func_020eea1c(u8 *p)
 {
     s32 v;
-    if (func_020ee9f8(p) != 0) return 0;
+    if (BattleVisual_IsNumericDisplayNode(p) != 0) return 0;
     v = *(s32 *)(p + 0xc);
     if (v == 3) return 0;
     if (v == 6) return 0;

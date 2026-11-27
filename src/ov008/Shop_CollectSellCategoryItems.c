@@ -6,7 +6,7 @@ typedef struct {
     s8 n;
 } E;
 
-extern u32 func_020f1a04(void);
+extern u32 Inventory_CountOwnedEntries(void);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern E *Inventory_GetOwnedEntryByOrdinal(u32 i);
 extern u32 Shop_IsItemInSellCategory(u32 v, s32 sel);
@@ -19,7 +19,7 @@ u32 Shop_CollectSellCategoryItems(u16 *out, s32 sel)
     E *e;
 
     n = 0;
-    cnt = func_020f1a04();
+    cnt = Inventory_CountOwnedEntries();
     MI_CpuFill8(out, n, 0x198);
     i = n;
     goto cond;

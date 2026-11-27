@@ -11,7 +11,7 @@ extern void Text_LoadFontCharacterTable(void);
 extern void Text_LoadFontGlyphImages(void);
 extern u32 FileEntry_Open();
 extern u32 FileEntry_GetSize(void);
-extern void *func_02084244();
+extern void *Text_AllocateFontResourceBytes();
 extern void FileEntry_ReadBlocking();
 extern void FileEntry_Close();
 extern void Mem_FreeThunk();
@@ -37,7 +37,7 @@ void Text_InitFontResources(void)
     ((volatile G *)&data_0212e4b0)->f4 = (void *)(u32)data_0212e4b0.n;
     h = FileEntry_Open(gFontWidthTablePath);
     sz = FileEntry_GetSize();
-    t = func_02084244();
+    t = Text_AllocateFontResourceBytes();
     data_0212e4b0.f4 = t;
     FileEntry_ReadBlocking(h, t, sz);
     FileEntry_Close(h);
@@ -48,8 +48,8 @@ void Text_InitFontResources(void)
     FileEntry_Close(h);
     c = p[0];
     data_0212e4b0.n = c;
-    data_0212e4b0.f18 = func_02084244(c << 5);
-    data_0212e4b0.f14 = func_02084244(data_0212e4b0.n << 5);
+    data_0212e4b0.f18 = Text_AllocateFontResourceBytes(c << 5);
+    data_0212e4b0.f14 = Text_AllocateFontResourceBytes(data_0212e4b0.n << 5);
     MI_CpuCopy8(p + 1, data_0212e4b0.f18, data_0212e4b0.n << 5);
     MI_CpuCopy8(p + 1, data_0212e4b0.f14, data_0212e4b0.n << 5);
     Mem_FreeThunk(p);

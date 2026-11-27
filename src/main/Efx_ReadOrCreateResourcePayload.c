@@ -17,22 +17,22 @@ typedef struct {
 
 extern G *data_02128f1c;
 extern void MI_CpuCopy8(void *, void *, u32);
-extern N *func_02036af4(K *);
+extern N *Efx_FindResourceNodeByKey(K *);
 extern u32 Efx_ReadResourcePayloadByKind(N *, u32);
 extern N *Mem_AllocByCategory(u32, u32);
 extern void func_02034c9c(N *, K *);
 extern u32 func_02034e48(N *, u32);
-extern void func_02036cb0(N *, K *);
+extern void Efx_InitializeTextureResourceDescriptor(N *, K *);
 extern u32 Efx_ReadTextureResourcePayload(N *, u32);
-extern void func_02033e38(N *, K *);
+extern void Efx_InitializeSpriteResourceDescriptor(N *, K *);
 extern u32 Efx_ReadSpriteResourcePayload(N *, u32);
 extern void func_02037248(N *, K *);
 extern u32 func_020372e4(N *, u32);
-extern void func_02040bc8(N *, K *);
+extern void Color_InitializeTransferResourceDescriptor(N *, K *);
 extern u32 Color_ReadTransferResourcePayload(N *, u32);
-extern void func_02041a18(N *, K *);
+extern void Efx_InitializeOamSpriteResourceDescriptor(N *, K *);
 extern u32 Efx_ReadOamSpriteResourcePayload(N *, u32);
-extern void func_020e84c4(N *, K *);
+extern void Efx_InitializeBg3PayloadState(N *, K *);
 extern u32 Efx_ReadBg3ResourcePayload(N *, u32);
 
 u32 Efx_ReadOrCreateResourcePayload(u32 a0)
@@ -43,7 +43,7 @@ u32 Efx_ReadOrCreateResourcePayload(u32 a0)
 
     MI_CpuCopy8((void *)a, &k, 4);
     a += 4;
-    n = func_02036af4(&k);
+    n = Efx_FindResourceNodeByKey(&k);
     if (n != 0) {
         return Efx_ReadResourcePayloadByKind(n, a);
     }
@@ -55,12 +55,12 @@ u32 Efx_ReadOrCreateResourcePayload(u32 a0)
         break;
     case 0x52:
         n = Mem_AllocByCategory(0xc8, 0);
-        func_02036cb0(n, &k);
+        Efx_InitializeTextureResourceDescriptor(n, &k);
         a = Efx_ReadTextureResourcePayload(n, a);
         break;
     case 0x50:
         n = Mem_AllocByCategory(0x28, 0);
-        func_02033e38(n, &k);
+        Efx_InitializeSpriteResourceDescriptor(n, &k);
         a = Efx_ReadSpriteResourcePayload(n, a);
         break;
     case 0x51:
@@ -70,17 +70,17 @@ u32 Efx_ReadOrCreateResourcePayload(u32 a0)
         break;
     case 0x5b:
         n = Mem_AllocByCategory(0x24, 0);
-        func_02040bc8(n, &k);
+        Color_InitializeTransferResourceDescriptor(n, &k);
         a = Color_ReadTransferResourcePayload(n, a);
         break;
     case 0x5c:
         n = Mem_AllocByCategory(0x24, 0);
-        func_02041a18(n, &k);
+        Efx_InitializeOamSpriteResourceDescriptor(n, &k);
         a = Efx_ReadOamSpriteResourcePayload(n, a);
         break;
     case 0x5d:
         n = Mem_AllocByCategory(0x30, 0);
-        func_020e84c4(n, &k);
+        Efx_InitializeBg3PayloadState(n, &k);
         a = Efx_ReadBg3ResourcePayload(n, a);
         break;
     case 0x53:

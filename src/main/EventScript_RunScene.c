@@ -15,7 +15,7 @@ extern void EventScript_ReleaseSceneResources(void);
 extern void EventScript_DestroyQueueTask(void);
 extern u16 EventScript_GetPendingSceneRequest(void);
 extern void Scene_RequestChange(u16);
-extern void func_021013d4(s32);
+extern void MenuGraphics_SetSceneTaskIndex(s32);
 
 void EventScript_RunScene(S *s)
 {
@@ -51,7 +51,7 @@ void EventScript_RunScene(S *s)
     case 5: {
         u32 v = EventScript_GetPendingSceneRequest();
         Scene_RequestChange(v & 0x7fff);
-        if (v & 0x8000) func_021013d4(0x14);
+        if (v & 0x8000) MenuGraphics_SetSceneTaskIndex(0x14);
         s->state = 6;
         return;
     }

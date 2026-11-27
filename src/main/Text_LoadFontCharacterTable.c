@@ -4,14 +4,14 @@ extern u8 gFontUseMojiTablePath[];
 extern G data_0212e4b0;
 extern u32 FileEntry_Open(void *);
 extern u32 FileEntry_GetSize(void);
-extern u32 func_02084244();
+extern u32 Text_AllocateFontResourceBytes();
 extern void FileEntry_ReadBlocking(u32, u32, u32);
 extern void FileEntry_Close(u32);
 void Text_LoadFontCharacterTable(void)
 {
     u32 h = FileEntry_Open(gFontUseMojiTablePath);
     data_0212e4b0.f10 = FileEntry_GetSize();
-    data_0212e4b0.fc = func_02084244();
+    data_0212e4b0.fc = Text_AllocateFontResourceBytes();
     FileEntry_ReadBlocking(h, data_0212e4b0.fc, data_0212e4b0.f10);
     FileEntry_Close(h);
 }

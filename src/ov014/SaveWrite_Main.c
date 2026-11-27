@@ -12,7 +12,7 @@ extern void OS_ReleaseLockID(u32 a);
 extern void Mem_Free(s32 h);
 extern void SaveData_ResumePlayTime(void);
 extern void SoftReset_ClearInhibit(s32 a);
-extern void func_0210dd04(void *self, s32 a);
+extern void SaveMenu_ShowTerminalMessage(void *self, s32 a);
 extern void SaveWrite_ShowMessageWaitInput(void *self, s32 a, s32 b);
 extern void Rand_Init(void);
 
@@ -35,7 +35,7 @@ void SaveWrite_Main(void *self)
     func_0201f698(0);
     SoftReset_ClearInhibit(1);
     if (r != 0) {
-        func_0210dd04(self, 0x90a7);
+        SaveMenu_ShowTerminalMessage(self, 0x90a7);
     } else {
         SaveWrite_ShowMessageWaitInput(self, 0x90be, 0x48);
     }

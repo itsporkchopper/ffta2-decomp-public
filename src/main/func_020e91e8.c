@@ -81,7 +81,7 @@ typedef struct C {
 extern const volatile s16 data_02114774[];
 extern double fmod(double, double);
 extern K *Graphics_GetDisplayResourceNode(S4 *, u32);
-extern P0 *func_020e8cb4(P0 *, u32);
+extern P0 *Graphics_GetDisplayResourceEntry(P0 *, u32);
 extern void MTX_Identity43_(M *);
 extern void MTX_Scale43_(M *, s32, s32, s32);
 extern void MTX_RotZ43_(M *, s32, s32);
@@ -302,7 +302,7 @@ void func_020e91e8(Self *self, M *mat, N *node, s32 id, float t, s16 lv, void (*
     MTX_Concat43(&m, &mc0, &m);
     MTX_Concat43(&m, &m150, &m);
     MTX_Concat43(&m, mat, &m);
-    c.p0 = func_020e8cb4(self->f0, r6->f20 + node->h22);
+    c.p0 = Graphics_GetDisplayResourceEntry(self->f0, r6->f20 + node->h22);
     c.k = r6;
     c.col = (cR >> 12) | ((cG >> 12) << 5) | ((cB >> 12) << 10);
     c.n = node;

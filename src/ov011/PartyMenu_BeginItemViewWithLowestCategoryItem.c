@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern s32 func_020f1aac(void);
+extern s32 Inventory_CountOwnedEquipmentEntries(void);
 extern s32 func_020f1b68(void);
 extern u16 *Inventory_GetOwnedEntryByOrdinal(s32);
 extern s32 ItemMenu_GetItemCategory(u16);
@@ -12,7 +12,7 @@ void PartyMenu_BeginItemViewWithLowestCategoryItem(void) {
     s32 min;
     u32 best;
     min = 0x400;
-    n = func_020f1aac() + func_020f1b68();
+    n = Inventory_CountOwnedEquipmentEntries() + func_020f1b68();
     best = 0x19c;
     i = 0;
     goto cond;

@@ -12,7 +12,7 @@ typedef struct ClanPubScrollInputAccess {
 
 extern u32 Pad_GetPressed(void);
 extern u32 Pad_GetRepeat(void);
-extern void func_020ac718(u32 a);
+extern void MenuGraphics_RequestUnitStripScroll(u32 a);
 
 void ClanPub_HandleUnitScrollInput(ClanPubScrollInputAccess *window)
 {
@@ -34,5 +34,5 @@ void ClanPub_HandleUnitScrollInput(ClanPubScrollInputAccess *window)
         return;
     }
     window->b3 = 0;
-    func_020ac718(scrollCommand);
+    MenuGraphics_RequestUnitStripScroll(scrollCommand);
 }

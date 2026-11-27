@@ -58,7 +58,7 @@ extern void *Mem_AllocSigned(s32, s32);
 extern void FileEntry_StartRead(u32, void *, u32);
 extern s32 FileEntry_IsDone(u32);
 extern void FileEntry_Close(u32);
-extern void func_020e729c(void *, S *, s32);
+extern void MenuGraphics_ReadKeyedVisualPhaseCurves(void *, S *, s32);
 extern void Mem_FreeThunk(void *);
 extern s32 Graphics_HasScenePaletteTransform(void);
 extern void *UiTexture_FindByName(void *);
@@ -181,7 +181,7 @@ c2:
 b3:
     if (hs[i] != 0) FileEntry_Close(hs[i]);
     pp = b48[i];
-    func_020e729c(pp, a->f8, i);
+    MenuGraphics_ReadKeyedVisualPhaseCurves(pp, a->f8, i);
     Mem_FreeThunk(pp);
     i++;
 c3:

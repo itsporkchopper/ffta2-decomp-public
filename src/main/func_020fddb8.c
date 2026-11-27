@@ -23,7 +23,7 @@ extern const u8 data_0211b61a[];
 extern P *UiElements_BuildFromLayout(void *a, u32 b, s32 c, void *d);
 extern E *UiElement_FindById(void *p, u32 id);
 extern void func_020fd948(O *o);
-extern void func_020fdcf8(O *o);
+extern void UiObj_UpdatePulsingImageOpacity(O *o);
 extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
 extern void UiObj_ConfigureTransitions(void *o, void *t);
 extern void UiObj_ShowTree(void *o);
@@ -65,7 +65,7 @@ s32 func_020fddb8(O *o, M *m)
         o->b7c = 4;
         break;
     case 10:
-        if (((s32)(*(u32 *)&o->f98 << 31) >> 31) != 0) func_020fdcf8(o);
+        if (((s32)(*(u32 *)&o->f98 << 31) >> 31) != 0) UiObj_UpdatePulsingImageOpacity(o);
         if (o->b85 != o->b84 - 1) UiObj_SaveRenderCounters(o);
         break;
     case 11:

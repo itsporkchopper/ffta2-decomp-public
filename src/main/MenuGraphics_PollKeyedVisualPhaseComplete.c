@@ -3,7 +3,7 @@
 typedef struct N { u32 f0; struct N *next; u32 f8; u32 key; u32 f10; u32 f14; s32 f18; u8 pad[0x9c]; u8 f0b : 1; u8 f1b : 1; } N;
 extern struct { u32 pad[2]; N *head; } data_021316e0;
 extern s32 func_020e712c(void *n);
-extern void func_020e72d0(void *n);
+extern void MenuGraphics_RequestKeyedVisualRemoval(void *n);
 
 BOOL MenuGraphics_PollKeyedVisualPhaseComplete(u32 a)
 {
@@ -21,7 +21,7 @@ body:
         case 1:
             break;
         case 2:
-            func_020e72d0(n);
+            MenuGraphics_RequestKeyedVisualRemoval(n);
             break;
         default:
             break;

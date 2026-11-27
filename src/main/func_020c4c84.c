@@ -6,7 +6,7 @@ typedef struct { u8 x, y; } Pr;
 extern s32 Unit_GetBattleSlotProperty(u32 a, u32 b);
 extern s32 Unit_GetFootprintTiles(u8 *buf, u32 a, u32 b, u32 c);
 extern s32 func_02045f50(u8 *buf, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, s32 g, s32 h);
-extern s32 func_020c0fa0(void *s, u8 *base, u32 n, u32 b, u32 x, u32 y, u32 z);
+extern s32 Battle_ScoreAiAbilityFootprint(void *s, u8 *base, u32 n, u32 b, u32 x, u32 y, u32 z);
 extern u8 *func_020c4bec(void *s);
 extern void MI_CpuFill8(u8 *p, u32 v, u32 n);
 extern s32 Rand_NextU16(void);
@@ -47,7 +47,7 @@ kb:
 jb:
     q = &buf[j];
     if (p->x == q->x && p->y == q->y) {
-        r = func_020c0fa0(s, base, n, b, s->f4, s->f5, s->f0);
+        r = Battle_ScoreAiAbilityFootprint(s, base, n, b, s->f4, s->f5, s->f0);
         if (r != 0) {
             if (r > 0xff) r = 0xff;
             if (r < 0) r = 0;

@@ -74,7 +74,7 @@ extern void func_020af564(s32 a, s32 b);
 extern void func_020af5f4(void *a);
 extern void func_020af528(void);
 extern void func_020af614(void);
-extern void func_020a88d8(void);
+extern void MenuGraphics_UpdateUnitStripState(void);
 extern void MenuGraphics_UpdateTwoDigitTileIndices(s32 a);
 extern void func_020a6ce8(s32 a, s32 b);
 extern s32 Msg_LoadGroup(s32 a, s32 b, s32 c);
@@ -169,12 +169,12 @@ void func_020aa33c(void)
         }
         return;
     case 7:
-        func_020a88d8();
+        MenuGraphics_UpdateUnitStripState();
         MenuGraphics_UpdateTwoDigitTileIndices(0);
         func_020a6ce8(data_02130510.e[4].f0, 0);
         return;
     case 10:
-        func_020a88d8();
+        MenuGraphics_UpdateUnitStripState();
         return;
     case 13:
         break;

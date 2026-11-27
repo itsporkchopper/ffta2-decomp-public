@@ -4,7 +4,7 @@ extern s32 FileEntry_IsDone(void);
 extern void FileEntry_Close(u32 h);
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 extern u32 Mem_AllocByCategory(u32 a, u32 b);
-extern u32 func_020860d4(u32 a);
+extern u32 MenuGraphics_AcquireCharacterStagingBuffer(u32 a);
 extern u32 Mem_AllocSigned(u32 a, u32 n);
 extern void Mem_FreeAny(void *p);
 s32 MenuGraphics_FinishCharacterLoad(O *characters)
@@ -22,7 +22,7 @@ s32 MenuGraphics_FinishCharacterLoad(O *characters)
         if (characters->a == 1) {
             characters->characterData = Mem_AllocByCategory(characters->characterByteCount, 0);
         } else if (characters->b == 1) {
-            characters->characterData = func_020860d4(characters->characterByteCount);
+            characters->characterData = MenuGraphics_AcquireCharacterStagingBuffer(characters->characterByteCount);
         } else {
             characters->characterData = Mem_AllocSigned(5, characters->characterByteCount);
         }

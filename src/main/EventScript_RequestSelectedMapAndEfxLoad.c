@@ -5,7 +5,7 @@ typedef struct { u8 a, b, c; } T;
 
 extern S *EventScript_GetSceneLoadParameters(void);
 extern void func_020a0798(s32 a);
-extern s32 func_0208946c(void);
+extern s32 EventScript_GetSelectedMapId(void);
 extern void Map_RequestLoad(s32 a, T *t);
 extern void EventScript_FreeStateBuffer(void);
 extern void EventScript_AllocateStateBuffer(void);
@@ -22,7 +22,7 @@ void EventScript_RequestSelectedMapAndEfxLoad(void)
     t.a = s->b0;
     t.b = s->b1;
     t.c = s->b2;
-    Map_RequestLoad(func_0208946c(), &t);
+    Map_RequestLoad(EventScript_GetSelectedMapId(), &t);
     if (s->b1 == 0) {
         return;
     }

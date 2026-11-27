@@ -21,9 +21,9 @@ extern s32 SaveMenu_GetMode(void);
 extern u32 SaveMenu_LoadSlot(TaskContextAccess *c);
 extern u32 SaveMenu_WriteSlot(TaskContextAccess *c);
 extern u32 SaveMenu_RewriteSlotWithFlags(TaskContextAccess *c);
-extern void func_0210dd04(TaskContextAccess *c, u32 a);
+extern void SaveMenu_ShowTerminalMessage(TaskContextAccess *c, u32 a);
 extern void SaveMenu_ShowMessageAndSetStatus(TaskContextAccess *c, u32 a);
-extern s32 func_0210d460(void);
+extern s32 SaveMenu_InitializeBackupStorage(void);
 extern void SaveMenu_Shutdown(TaskContextAccess *c);
 
 s8 SaveMenu_Main(TaskContextAccess *taskContext)
@@ -57,13 +57,13 @@ s8 SaveMenu_Main(TaskContextAccess *taskContext)
         }
         break;
     case 4:
-        func_0210dd04(taskContext, 0x90ab);
+        SaveMenu_ShowTerminalMessage(taskContext, 0x90ab);
         break;
     case 3:
         SaveMenu_ShowMessageAndSetStatus(taskContext, 0xcb8f);
-        r = func_0210d460();
+        r = SaveMenu_InitializeBackupStorage();
         if (r != 0 && r != 2) {
-            func_0210dd04(taskContext, r == 0x400 ? 0x90a7 : 0x90ab);
+            SaveMenu_ShowTerminalMessage(taskContext, r == 0x400 ? 0x90a7 : 0x90ab);
         }
         if (SaveMenu_GetMode() == 1) {
             SaveMenu_WriteSlot(taskContext);

@@ -5,10 +5,10 @@ typedef struct { u8 pad[0x42]; u8 b42; } W;
 extern T *func_020bcb88(void);
 extern u8 SaveData_GetByteVariable(u32 a);
 extern B *func_020bca7c(void);
-extern void func_020bcf10(void);
+extern void Map_ResetSavedAnimationStates(void);
 extern W *SaveData_GetMetadata(void);
-extern void func_02089458(u16 a);
-extern void func_0208947c(u8 a, u8 b, u8 c, u8 d);
+extern void EventScript_SetSelectedMapId(u16 a);
+extern void EventScript_SetSceneLoadParameters(u8 a, u8 b, u8 c, u8 d);
 extern void EventScript_SetSceneTransitionState(s16 a);
 s32 EventScript_OpRequestSceneTransition(void *self, u32 c0)
 {
@@ -24,7 +24,7 @@ s32 EventScript_OpRequestSceneTransition(void *self, u32 c0)
     c = ((u8 *)c0)[4];
     hi = (((u8 *)c0)[5] >> 4) & 1;
     w = SaveData_GetByteVariable(0x16);
-    if (func_020bca7c()->f == 0) func_020bcf10();
+    if (func_020bca7c()->f == 0) Map_ResetSavedAnimationStates();
     if (id == 0xffff) {
         if (func_020bca7c()->f != 0) {
             id = t->ha;
@@ -49,8 +49,8 @@ s32 EventScript_OpRequestSceneTransition(void *self, u32 c0)
             }
         }
     }
-    func_02089458(id);
-    func_0208947c(c, lo, hi, w);
+    EventScript_SetSelectedMapId(id);
+    EventScript_SetSceneLoadParameters(c, lo, hi, w);
     EventScript_SetSceneTransitionState(1);
     return 0x1a;
 }

@@ -63,7 +63,7 @@ typedef struct {
 
 extern void *ResourceLoad_GetPayloadByIndex(void *h, s32 i);
 extern void *Heap_AllocById(s32 a, s32 b);
-extern s32 func_020e8e90(void *a, void *b);
+extern s32 Graphics_CalculateDisplayPaletteBufferSize(void *a, void *b);
 extern s32 Graphics_CalculateDisplayInstanceStorageSize(void *a, void *b);
 extern s32 Text_GetLineListBufferSize(s32 n);
 extern void *Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
@@ -94,7 +94,7 @@ void func_020e2e28(O *o)
     o->fd0 = r4->f4;
     o->fcc = f;
     o->fac = Heap_AllocById(1, r5->f2 << 4);
-    r7 = func_020e8e90(r4, r5);
+    r7 = Graphics_CalculateDisplayPaletteBufferSize(r4, r5);
     r7 += r5->f6 << 4;
     o->fb0 = Heap_AllocById(9, r7);
     r7 = Graphics_CalculateDisplayInstanceStorageSize(r4, r5);

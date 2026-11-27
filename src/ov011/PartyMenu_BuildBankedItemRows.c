@@ -51,7 +51,7 @@ typedef struct {
 } Self;
 
 extern void *PartyMenu_GetSelectedEntry(Self *);
-extern s32 func_020f1aac(void);
+extern s32 Inventory_CountOwnedEquipmentEntries(void);
 extern s32 func_020f1b68(void);
 extern u16 *Inventory_GetOwnedEntryByOrdinal(s32);
 extern s32 ItemMenu_GetItemCategory(u32);
@@ -81,7 +81,7 @@ void PartyMenu_BuildBankedItemRows(Self *self) {
     u32 flag;
     u16 v;
     s32 m1;
-    total = func_020f1aac() + func_020f1b68();
+    total = Inventory_CountOwnedEquipmentEntries() + func_020f1b68();
     z = 0;
     i = 0;
     t->b2 = self->w204;

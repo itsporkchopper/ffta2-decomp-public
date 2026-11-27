@@ -9,12 +9,12 @@ typedef struct O {
     u8 pad284[0x350 - 0x284];
     u32 flag0 : 1;
 } O;
-extern void func_0204fde0(O *o);
+extern void Obj_DestroyMessageWindowTextObjects(O *o);
 extern void Mem_FreeThunk(void *p);
 
 void Obj_ClearMessageWindowText(O *o)
 {
-    func_0204fde0(o);
+    Obj_DestroyMessageWindowTextObjects(o);
     if (o->p27c == 0) return;
     if (o->flag0) {
         Mem_FreeThunk(o->p27c);

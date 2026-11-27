@@ -1,7 +1,7 @@
 #include "types.h"
 extern struct { u16 h0; u16 h2; u8 b4; u8 b5; } data_021301ec;
 extern void MI_CpuFill8(void *, s32, s32);
-extern void func_020a9950(void);
+extern void MenuGraphics_RunSubDisplaySetupTask(void);
 extern s32 Task_Create(s32, void *, s32, s32);
 s32 func_020a9c48(s32 a, s32 b, u16 c, u16 d)
 {
@@ -10,5 +10,5 @@ s32 func_020a9c48(s32 a, s32 b, u16 c, u16 d)
     if (b != 0) data_021301ec.b4 |= 2;
     data_021301ec.h0 = c;
     data_021301ec.h2 = d;
-    return Task_Create(3, func_020a9950, 0x1000, 0xaf);
+    return Task_Create(3, MenuGraphics_RunSubDisplaySetupTask, 0x1000, 0xaf);
 }

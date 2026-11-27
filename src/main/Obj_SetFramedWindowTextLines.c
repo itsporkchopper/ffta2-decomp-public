@@ -37,7 +37,7 @@ typedef struct I {
     s32 b[0x80];
     s32 f404;
 } I;
-extern void func_0204eb18(void *p);
+extern void Obj_ResetWindowTextState(void *p);
 extern void MI_CpuFill8(void *, u32, u32);
 extern s32 Text_GetLineWidth(s32 v, s32 z);
 extern s16 TextObject_CreateWithGlyphUpload(S *s);
@@ -49,7 +49,7 @@ void Obj_SetFramedWindowTextLines(O *o, I *in)
 {
     S s;
     s32 i;
-    func_0204eb18((u8 *)o + 0x274);
+    Obj_ResetWindowTextState((u8 *)o + 0x274);
     o->f198 = in->f404;
     i = 0;
     goto cond1;

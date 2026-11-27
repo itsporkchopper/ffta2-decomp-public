@@ -25,15 +25,15 @@ extern s32 func_0210d52c(void *self, void *p, s32 a);
 extern s32 SaveMenu_GetLatestDirectoryIndex(void *p);
 extern s32 SaveMenu_ValidateDirectoryBlock(Q *q, s32 *out);
 extern s32 SaveMenu_FindSlotPayloadIndex(Q *q, s32 a);
-extern s32 func_0210d93c(void *self, s32 a, void *b, s32 c);
+extern s32 SaveMenu_ReadAndDecodeMainPayload(void *self, s32 a, void *b, s32 c);
 extern void BitArray_Set(void *p, s32 a, s32 b);
 extern u32 Rand_NextU32(s32 a);
 extern s32 SaveMenu_FindFreePayloadIndex(Q *q);
 extern void Text_SetPrimaryArgument(s32 a);
 extern s32 SaveWrite_ShowMessageWindow(void *self, s32 a, s32 b);
-extern void func_0210d6f4(void *p, void *q);
-extern s32 func_0210d770(void *self, s32 a, void *b, s32 c);
-extern s32 func_0210d828(void *self, Q *q, s32 a, s32 b);
+extern void SaveMenu_EncodeMainPayload(void *p, void *q);
+extern s32 SaveMenu_WriteEncodedMainPayload(void *self, s32 a, void *b, s32 c);
+extern s32 SaveMenu_WriteDirectoryBlock(void *self, Q *q, s32 a, s32 b);
 extern void Obj_CloseAndDestroy(void *self, s32 *h, s32 v);
 extern void SaveMenu_SetOperationStatus(s32 a);
 
@@ -59,7 +59,7 @@ s32 SaveWrite_WriteSlot(void *self, u8 *p, s32 arg)
     if (SaveMenu_ValidateDirectoryBlock(q, &t) == 0) return 1;
     r5 = SaveMenu_FindSlotPayloadIndex(q, r4);
     r7 = p + 0x35c0;
-    if (func_0210d93c(self, r5, r7, arg) == 1) return 1;
+    if (SaveMenu_ReadAndDecodeMainPayload(self, r5, r7, arg) == 1) return 1;
     r7 += 8;
     BitArray_Set(r7 + 0x2694, 0x38, 1);
     r7[0x2797] = Rand_NextU32(0) % 20;
@@ -78,12 +78,12 @@ s32 SaveWrite_WriteSlot(void *self, u8 *p, s32 arg)
     Text_SetPrimaryArgument(r4 + 1);
     h = SaveWrite_ShowMessageWindow(self, 0x90a5, 0x40);
     *(D *)((u8 *)q + r11 + 0x34) = q->e[r5].d;
-    func_0210d6f4(p + 0x1b8, r7);
-    if (func_0210d770(self, n, p + 0x1b8, arg) == 1) {
+    SaveMenu_EncodeMainPayload(p + 0x1b8, r7);
+    if (SaveMenu_WriteEncodedMainPayload(self, n, p + 0x1b8, arg) == 1) {
         Obj_CloseAndDestroy(self, &h, 0);
         return 1;
     }
-    if (func_0210d828(self, q, (idx + 1) & 1, arg) == 1) {
+    if (SaveMenu_WriteDirectoryBlock(self, q, (idx + 1) & 1, arg) == 1) {
         Obj_CloseAndDestroy(self, &h, 0);
         return 1;
     }

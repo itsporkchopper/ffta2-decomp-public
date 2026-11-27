@@ -12,7 +12,7 @@ typedef struct {
 extern G *data_021315e4;
 extern s32 Scene3D_HasMapEnvironmentContext(void);
 extern void Scene3D_DrawBackdropGradient(G *);
-extern void func_020d4be0(G *);
+extern void Scene3D_DrawEnvironmentTextureElements(G *);
 void Scene3D_DrawScreenLayers(void)
 {
     G *g;
@@ -38,5 +38,5 @@ void Scene3D_DrawScreenLayers(void)
     if (g->f40.f6 == 0) {
         return;
     }
-    func_020d4be0(g);
+    Scene3D_DrawEnvironmentTextureElements(g);
 }

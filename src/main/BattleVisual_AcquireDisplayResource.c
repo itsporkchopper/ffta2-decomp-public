@@ -6,7 +6,7 @@ typedef struct { u8 pad[0x6d4]; s32 f6d4; } S2;
 
 extern s32 *List_FindByKey(s32 a);
 extern E *func_020ee2d4(void *s);
-extern s32 func_020e8cb4(s32 a, s32 b);
+extern s32 Graphics_GetDisplayResourceEntry(s32 a, s32 b);
 extern s32 func_020e8c10(void);
 extern s32 Heap_AllocById(s32 a, s32 b);
 extern void func_020e8bd4(s32 a, s32 b, s32 c);
@@ -26,7 +26,7 @@ s32 BattleVisual_AcquireDisplayResource(u8 *s, s32 b)
     if (e == 0) return 0;
     e->f8++;
     e->fc = b;
-    func_020e8cb4(*(s32 *)(s + 0x6d4), b);
+    Graphics_GetDisplayResourceEntry(*(s32 *)(s + 0x6d4), b);
     e->f10 = Heap_AllocById(8, func_020e8c10());
     func_020e8bd4(*(s32 *)(s + 0x6d4), b, e->f10);
     *(s32 *)(s + 0x6b8) = List_Prepend(*(s32 *)(s + 0x6b8), e);

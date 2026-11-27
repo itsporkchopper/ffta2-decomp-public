@@ -35,9 +35,9 @@ extern void SaveMenu_CloseAndHandleSlotReadError(C *c, u32 *p, s32 idx, u32 flag
 extern s32 SaveMenu_GetLatestDirectoryIndex(void *buf);
 extern s32 SaveMenu_ValidateDirectoryBlock(void *e, u32 a);
 extern s32 SaveMenu_FindSlotPayloadIndex(void *e, s32 a);
-extern s32 func_0210d93c(C *c, s32 x, void *p, void *q);
-extern s32 func_0210d828(C *c, void *e, s32 n, void *p);
-extern void func_0210dd04(C *c, u32 a);
+extern s32 SaveMenu_ReadAndDecodeMainPayload(C *c, s32 x, void *p, void *q);
+extern s32 SaveMenu_WriteDirectoryBlock(C *c, void *e, s32 n, void *p);
+extern void SaveMenu_ShowTerminalMessage(C *c, u32 a);
 extern void *SaveData_GetMainBlock(void);
 extern void MI_CpuCopy8(void *dst, void *src, u32 n);
 extern void SaveMenu_SanitizeMetadataByteArrays(void);
@@ -86,12 +86,12 @@ u32 SaveMenu_LoadSlot(C *c)
             SaveMenu_CloseAndHandleSlotReadError(c, &local, idx, 0);
             continue;
         }
-        y = func_0210d93c(c, x, gSaveMenuSlotIoBuffer, gSaveMenuBackupLockId);
+        y = SaveMenu_ReadAndDecodeMainPayload(c, x, gSaveMenuSlotIoBuffer, gSaveMenuBackupLockId);
         if (y != 0) {
             if (y == 2 && x >= 0) {
                 e->s[x].b[0x31] = 1;
-                if (func_0210d828(c, e, n, gSaveMenuBackupLockId) == 1) {
-                    func_0210dd04(c, 0x90a7);
+                if (SaveMenu_WriteDirectoryBlock(c, e, n, gSaveMenuBackupLockId) == 1) {
+                    SaveMenu_ShowTerminalMessage(c, 0x90a7);
                     return 4;
                 }
             }

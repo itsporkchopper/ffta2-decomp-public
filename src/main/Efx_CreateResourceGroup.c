@@ -10,7 +10,7 @@ extern void *gEfxCurrentNodeResourceTableSlot;
 extern void *gEfxCurrentElementResourceTableSlot;
 extern A *Mem_AllocByCategory(u32 size, u32 z);
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
-extern void func_02036744(void);
+extern void Efx_InitializeResourceNodeList(void);
 extern void EfxSequenceResource_InitTable(void);
 extern void EfxTransformResource_InitTable(void);
 extern void EfxNodeResource_InitTable(void);
@@ -40,7 +40,7 @@ A *Efx_CreateResourceGroup(A *prototype)
     group->f248 = 0;
     gEfxCurrentResourceGroup = group;
     data_02128f1c = (u8 *)group + 0x10;
-    func_02036744();
+    Efx_InitializeResourceNodeList();
     gEfxCurrentSequenceResourceTable = (u8 *)group + 0x1c;
     EfxSequenceResource_InitTable();
     gEfxCurrentTransformResourceTableSlot = (u8 *)group + 0x220;

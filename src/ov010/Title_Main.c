@@ -38,8 +38,8 @@ extern void Title_SkipInitialEffects(void);
 extern void Graphics_RequestScreenFadeFromFlags(u32, u32, u32);
 extern s32 Graphics_IsLastRequestedScreenFadeComplete(void);
 extern s32 func_0201e4f8(void);
-extern void func_0210dd04(TitleSceneCallbackAccess *a, u32 b);
-extern s32 func_02112988(void);
+extern void SaveMenu_ShowTerminalMessage(TitleSceneCallbackAccess *a, u32 b);
+extern s32 Title_ShouldPlayInitialEffects(void);
 extern s32 Title_StartEffectSequenceAndWait(TitleSceneCallbackAccess *a, u32 b, u32 c, s32 d);
 extern void Efx_RequestHandleRelease(s32);
 extern void SndPlayer_FadeVolume(void *, u32, u32);
@@ -68,7 +68,7 @@ extern void func_021129b8(s32);
 extern void Obj_ShowMessageAndWaitForClose(TitleSceneCallbackAccess *a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g);
 extern s32 Obj_RunMessagePromptAndCompareChoice(TitleSceneCallbackAccess *a, u32 b, u32 c, u32 d, u32 e, u32 f);
 extern s32 Title_CheckLinkedSavePayloads(TitleSceneCallbackAccess *a, u16 *b);
-extern void func_0210da34(u16 *);
+extern void SaveMenu_ReleaseWorkBufferAndBackupLock(u16 *);
 extern void func_02112c40(TitleSceneCallbackAccess *a, u32 b);
 extern void Title_Shutdown(TitleSceneCallbackAccess *a);
 extern void Title_AdvanceTimeoutCounter(void);
@@ -118,9 +118,9 @@ s32 Title_Main(TitleSceneCallbackAccess *scene)
         }
         r = func_0201e4f8();
         if (r != 0 && r != 2) {
-            func_0210dd04(scene, r == 0x400 ? 0x90a7 : 0x90ab);
+            SaveMenu_ShowTerminalMessage(scene, r == 0x400 ? 0x90a7 : 0x90ab);
         }
-        if (func_02112988() != 0) {
+        if (Title_ShouldPlayInitialEffects() != 0) {
             Efx_RequestHandleRelease(Title_StartEffectSequenceAndWait(scene, 2, 1, 0));
             scene->callback(8);
             Efx_RequestHandleRelease(Title_StartEffectSequenceAndWait(scene, 4, 1, 0));
@@ -454,7 +454,7 @@ fin:
                             if (Graphics_IsLastRequestedScreenFadeComplete() != 0) break;
                             scene->callback(one);
                         }
-                        func_0210dd04(scene, 0x90a7);
+                        SaveMenu_ShowTerminalMessage(scene, 0x90a7);
                     }
                 } else {
                     Graphics_RequestScreenFadeFromFlags(0x20, 0xf, 0);
@@ -463,7 +463,7 @@ fin:
                         if (Graphics_IsLastRequestedScreenFadeComplete() != 0) break;
                         scene->callback(one);
                     }
-                    func_0210dd04(scene, 0x90ab);
+                    SaveMenu_ShowTerminalMessage(scene, 0x90ab);
                 }
                 SaveData_ResumePlayTime();
                 func_0201f698(0);
@@ -496,9 +496,9 @@ fin:
                     done = 0;
                 }
                 if (Title_CheckLinkedSavePayloads(scene, &w.buf38) != 0) {
-                    func_0210dd04(scene, 0x90ab);
+                    SaveMenu_ShowTerminalMessage(scene, 0x90ab);
                 }
-                func_0210da34(&w.buf38);
+                SaveMenu_ReleaseWorkBufferAndBackupLock(&w.buf38);
                 Graphics_RequestScreenFadeFromFlags(0x21, 0xf, 0);
                 one = 1;
                 for (;;) {

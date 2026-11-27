@@ -9,8 +9,8 @@ typedef struct { u32 pad[2]; S *s; void (*cb)(int); } B;
 #pragma opt_propagation off
 extern int MenuGraphics_CreatePairedKeyVisualTask(s16, s16, s32);
 extern int MenuGraphics_PollKeyedVisualPhaseComplete(int);
-extern void func_020e7dac(int);
-extern void func_020e7df4(int);
+extern void MenuGraphics_StartKeyedVisualExitPhase(int);
+extern void MenuGraphics_RequestKeyedVisualRemovalByKey(int);
 
 void Auction_RunBidderStateIndicatorTask(B *arg)
 {
@@ -43,13 +43,13 @@ body:
 cond:
         if (i < s->fc) goto body;
 out:
-        func_020e7dac(h);
+        MenuGraphics_StartKeyedVisualExitPhase(h);
         for (;;) {
             if (MenuGraphics_PollKeyedVisualPhaseComplete(h) == 1) break;
             if (s->f14 != 0) break;
             arg->cb(1);
         }
     }
-    func_020e7df4(h);
+    MenuGraphics_RequestKeyedVisualRemovalByKey(h);
     s->f0 = 0;
 }

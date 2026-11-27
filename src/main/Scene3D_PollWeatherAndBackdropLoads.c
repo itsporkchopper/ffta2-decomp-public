@@ -22,7 +22,7 @@ extern void OS_SPrintf(u8 *, const char *, u32);
 extern void *UiTexture_CreateFromTextureData(void *, u8 *, s32);
 extern s32 UiTexture_IsLoadRequestInactive(void *);
 extern void Mem_Free(void *);
-extern u32 func_020d47a8(S *, u32, void *);
+extern u32 Scene3D_ProcessEnvironmentCommandStream(S *, u32, void *);
 
 u32 Scene3D_PollWeatherAndBackdropLoads(S *s)
 {
@@ -51,10 +51,10 @@ u32 Scene3D_PollWeatherAndBackdropLoads(S *s)
         s->fl.f1 = 0;
     }
     if (s->f80 != 0) {
-        a = func_020d47a8(s, s->f80, s->f88);
+        a = Scene3D_ProcessEnvironmentCommandStream(s, s->f80, s->f88);
     }
     if (s->f84 != 0) {
-        b = func_020d47a8(s, s->f84, s->f90);
+        b = Scene3D_ProcessEnvironmentCommandStream(s, s->f84, s->f90);
     }
     return a != 0 && b != 0;
 }

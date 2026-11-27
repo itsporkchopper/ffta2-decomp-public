@@ -5,7 +5,7 @@ typedef struct { u8 p[0x6ac]; N *f6ac; } G;
 extern char abs_0007b800[];
 extern void MTX_Identity43_(B *);
 extern void MTX_Scale43_(B *, u32, u32, u32);
-extern BOOL func_020ee9f8(N *);
+extern BOOL BattleVisual_IsNumericDisplayNode(N *);
 extern void Graphics_DrawDisplayInstance(u32, B *, u32, u32, u32, u32);
 void BattleVisual_DrawActiveDisplays(G *g)
 {
@@ -20,7 +20,7 @@ void BattleVisual_DrawActiveDisplays(G *g)
 body:
     b.x = n->f20;
     b.y = n->f22;
-    Graphics_DrawDisplayInstance(n->f10, &b, n->f28, n->f14, 1, func_020ee9f8(n) ? k + 0x4000 : k);
+    Graphics_DrawDisplayInstance(n->f10, &b, n->f28, n->f14, 1, BattleVisual_IsNumericDisplayNode(n) ? k + 0x4000 : k);
     n = n->next;
 cond:
     if (n != 0) goto body;

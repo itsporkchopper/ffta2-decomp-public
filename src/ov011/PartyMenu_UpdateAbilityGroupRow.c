@@ -34,7 +34,7 @@ extern void UiList_UpdateSelectedRowMarker(void *, s32, s32);
 extern Sub *UiElement_FindById(void *, s32);
 extern void UiText_SetString(void *, u32, s32);
 extern s32 UiColor_Get(s32);
-extern void func_020b0460(void *, s32);
+extern void UiText_SetColor(void *, s32);
 extern void UiElement_SetVisibleWithChildren(void *, s32);
 extern void UiElement_SetAssociatedImageWidthPercent(void *, s32);
 
@@ -55,9 +55,9 @@ s32 PartyMenu_UpdateAbilityGroupRow(Self *self, void *cont, s32 a, s32 idx) {
         p->f27 = 0;
     }
     if (!it->f25 && it->f27) {
-        func_020b0460(p, UiColor_Get(0x2a));
+        UiText_SetColor(p, UiColor_Get(0x2a));
     } else {
-        func_020b0460(p, UiColor_Get(0));
+        UiText_SetColor(p, UiColor_Get(0));
     }
     p = UiElement_FindById(cont, 8);
     UiElement_SetVisibleWithChildren(p, (u8)flag);

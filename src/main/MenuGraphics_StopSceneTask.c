@@ -14,7 +14,7 @@ extern s32 data_02132110[];
 extern E14 data_02132164[];
 extern s32 data_02132108;
 extern void Task_Kill(s32);
-extern void func_020ebc64(void);
+extern void MenuGraphics_ReleaseSubScreenBgAndObjResources(void);
 
 void MenuGraphics_StopSceneTask(void)
 {
@@ -28,6 +28,6 @@ void MenuGraphics_StopSceneTask(void)
         data_02132108 = 0;
     }
     if (i == 3) {
-        func_020ebc64();
+        MenuGraphics_ReleaseSubScreenBgAndObjResources();
     }
 }

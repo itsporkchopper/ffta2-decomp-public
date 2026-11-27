@@ -5,7 +5,7 @@ extern void Unit_GetTilePosition(s32, u8 *, u8 *);
 extern s32 Unit_GetDirection(s32);
 extern s32 Dir_FromDelta(s32, s32);
 
-extern u32 func_02064510(s32, s32);
+extern u32 UnitActor_GetRelativeDirectionAnimationFlags(s32, s32);
 extern void UnitActor_QueueAnimationByUnit(s32, u16, s32, u32, s32);
 extern void UnitActor_QueueSoundEffectByUnit(s32, s32, s32);
 void BattleVisual_QueueUnitActionAnimation(s32 a, s32 b, s32 c, s32 d, u16 s0, s32 s1, s32 s2)
@@ -24,7 +24,7 @@ void BattleVisual_QueueUnitActionAnimation(s32 a, s32 b, s32 c, s32 d, u16 s0, s
     x = (s8)(q[3] - q[1]);
     y = (s8)(q[2] - q[0]);
     if (c != 0) d = Unit_GetDirection(b);
-    t = func_02064510(Dir_FromDelta(x, y), d);
+    t = UnitActor_GetRelativeDirectionAnimationFlags(Dir_FromDelta(x, y), d);
     switch (s0 - 0x13) {
     case 0: case 1: case 3: case 4:
         break;

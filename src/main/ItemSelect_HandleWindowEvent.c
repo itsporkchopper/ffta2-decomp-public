@@ -55,7 +55,7 @@ extern char abs_000023de[];
 extern void MI_CpuCopy8(void *src, void *dst, s32 n);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 SystemData_GetTable(s32 v);
-extern void func_0210c044(void *out, s32 a, void *buf, void *buf2, void *p);
+extern void ItemSelect_BuildCategoryLists(void *out, s32 a, void *buf, void *buf2, void *p);
 extern s32 ResourceLoad_Start(void *tbl, s32 n, void *o);
 extern void UiObj_SetRect(void *o, s32 a, s32 b, s32 c, s32 d);
 extern void *ResourceLoad_GetFilePayloadByKey(void *a, const void *b);
@@ -118,7 +118,7 @@ u32 ItemSelect_HandleWindowEvent(O *o, Msg *m)
         F(o, 0x408, u8) = 0x4a;
         MI_CpuFill8((u8 *)o + 0x10e, 0, 0x198);
         if (SystemData_GetTable(0x12) != 0) {
-            func_0210c044((u8 *)o + 0x374, F(o, 0x84, u8), (u8 *)o + 0x10e, (u8 *)o + 0x2a6, (u8 *)o + 0x86);
+            ItemSelect_BuildCategoryLists((u8 *)o + 0x374, F(o, 0x84, u8), (u8 *)o + 0x10e, (u8 *)o + 0x2a6, (u8 *)o + 0x86);
             F(o, 0x44c, u32) |= 2;
         }
         F(o, 0x409, u8) = 0;
@@ -161,7 +161,7 @@ u32 ItemSelect_HandleWindowEvent(O *o, Msg *m)
             F(o, 0x404, void *) = ResourceLoad_GetFilePayloadByKey(F(o, 0x450, void *), data_0211e864);
         }
         if (!((F(o, 0x44c, s32) << 30) >> 31)) {
-            func_0210c044((u8 *)o + 0x374, F(o, 0x84, u8), (u8 *)o + 0x10e, (u8 *)o + 0x2a6, (u8 *)o + 0x86);
+            ItemSelect_BuildCategoryLists((u8 *)o + 0x374, F(o, 0x84, u8), (u8 *)o + 0x10e, (u8 *)o + 0x2a6, (u8 *)o + 0x86);
             F(o, 0x44c, u32) |= 2;
         }
         UiObj_ShowTree(o);

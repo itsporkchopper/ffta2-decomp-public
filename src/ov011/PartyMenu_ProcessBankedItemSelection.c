@@ -57,7 +57,7 @@ typedef struct { u8 pad[8]; s32 idx; } Msg;
 extern void *PartyMenu_GetSelectedEntry(void *);
 extern void Sound_PlayMenuHenseiEffect(s32);
 extern void Sound_PlayMenuEffect(s32);
-extern void func_020f1f18(void *, void *);
+extern void Inventory_MoveEntryToEntryPosition(void *, void *);
 extern void PartyMenu_BuildBankedItemRows(void *);
 extern void PartyMenu_UpdateVisibleBankItemIcons(void *);
 extern void func_020b1834(void *);
@@ -94,7 +94,7 @@ s32 PartyMenu_ProcessBankedItemSelection(Obj *o, Msg *m)
             Sound_PlayMenuHenseiEffect(3);
             e->f1 = 0;
             if (bank->cur != m->idx) {
-                func_020f1f18(bank->s[m->idx].a, bank->s[bank->cur].a);
+                Inventory_MoveEntryToEntryPosition(bank->s[m->idx].a, bank->s[bank->cur].a);
                 PartyMenu_BuildBankedItemRows(o);
                 PartyMenu_UpdateVisibleBankItemIcons(o);
                 if (o->sub != 0 && o->sub->f7c != 0) {

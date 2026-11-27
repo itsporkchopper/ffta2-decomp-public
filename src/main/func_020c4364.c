@@ -21,8 +21,8 @@ extern s32 func_020c09ec(u32 q, u32 x, u32 y, s32 z);
 extern s32 func_02046ec4(u32 b);
 extern u32 Battle_FindFilteredUnitAtFootprintTile(u32 u, u32 x, u32 y, u32 bx, u32 by);
 extern s32 Unit_FootprintIntersectsTileList(u8 *p, s32 n, u32 a);
-extern s32 func_020c0fa0(O *o, u8 *p, s32 n, u32 b, u32 x, u32 y, s32 z);
-extern s32 func_020c0d8c(O *o, u32 w);
+extern s32 Battle_ScoreAiAbilityFootprint(O *o, u8 *p, s32 n, u32 b, u32 x, u32 y, s32 z);
+extern s32 Battle_HasAiTargetTileIndex(O *o, u32 w);
 s32 func_020c4364(O *o, u32 a, u32 b)
 {
     s32 ii;
@@ -115,11 +115,11 @@ ci:
             if (c == 0) goto nj;
             if (rr->f1 == 0 && c == o->u) goto nj;
             if (Unit_FootprintIntersectsTileList(p7, cnt3, a) == 0) goto nj;
-            k = func_020c0fa0(o, p7, cnt3, b, p6[j * 2], (p6 + j * 2)[1], 0);
+            k = Battle_ScoreAiAbilityFootprint(o, p7, cnt3, b, p6[j * 2], (p6 + j * 2)[1], 0);
             if (k == 0) goto nj;
             func_020c2910(o, ax, ay2)->b2 = k;
             w = (u16)(o->b8 * ay2 + ax);
-            if (func_020c0d8c(o, w) != 0) goto nj;
+            if (Battle_HasAiTargetTileIndex(o, w) != 0) goto nj;
             t[t[0x400]] = w;
             t[0x400]++;
             goto nii;
@@ -135,11 +135,11 @@ ci:
                 c3 = func_02045f50(base + 0x10c00, o->u, r, b, 1, p6[j * 2], (p6 + j * 2)[1], (s8)p7[m * 2], (s8)(p7 + m * 2)[1]);
                 if (c3 == 0) goto nm;
                 if (Unit_FootprintIntersectsTileList(base + 0x10c00, c3, a) == 0) goto nm;
-                k = func_020c0fa0(o, base + 0x10c00, c3, b, p6[j * 2], (p6 + j * 2)[1], 0);
+                k = Battle_ScoreAiAbilityFootprint(o, base + 0x10c00, c3, b, p6[j * 2], (p6 + j * 2)[1], 0);
                 if (k == 0) goto nm;
                 func_020c2910(o, p7[m * 2], (p7 + m * 2)[1])->b2 = k;
                 w = (u16)(o->b8 * (p7 + m * 2)[1] + p7[m * 2]);
-                if (func_020c0d8c(o, w) != 0) goto nm;
+                if (Battle_HasAiTargetTileIndex(o, w) != 0) goto nm;
                 t[*cp] = w;
                 (*cp)++;
             }

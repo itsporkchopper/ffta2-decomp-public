@@ -1,5 +1,5 @@
 #include "types.h"
-extern u32 func_020e3424(u8 *);
+extern u32 UiWindow_ReadNumericWindowSourceValue(u8 *);
 extern void func_020e3494(u8 *);
 extern void LineStepper_InitYMajor(void *, u32, u32, u32, u32);
 void UiWindow_AdjustAnimatedNumber(u8 *o, s32 d, s32 e) {
@@ -7,7 +7,7 @@ void UiWindow_AdjustAnimatedNumber(u8 *o, s32 d, s32 e) {
     u32 cur, lim, t;
     if (o == 0) return;
     if (*(s32 *)(o + 0xbc) > 0) cur = *(u32 *)(o + 0x9c);
-    else cur = func_020e3424(o);
+    else cur = UiWindow_ReadNumericWindowSourceValue(o);
     lim = (*(s32 *)(o + 0x84) == 2) ? 9999 : 99999999;
     if (cur >= lim && d > 0) f = 1;
     else if (cur == 0 && d < 0) f = 1;

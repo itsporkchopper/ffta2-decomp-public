@@ -5,7 +5,7 @@ typedef struct { void *p; u32 b; u32 c; } E;
 typedef struct { s32 n; E e[1]; } L;
 
 extern void Efx_RequestHandleRelease(void *p);
-extern void func_0211460c(void);
+extern void ResourceHeap_ReleaseAllocatedRegion(void);
 
 void BattleVisual_RequestItemEffectHandleReleases(L *l)
 {
@@ -16,5 +16,5 @@ body:
     i++;
 cond:
     if (i < ((volatile L *)l)->n) goto body;
-    func_0211460c();
+    ResourceHeap_ReleaseAllocatedRegion();
 }

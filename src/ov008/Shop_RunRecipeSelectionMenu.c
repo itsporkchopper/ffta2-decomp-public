@@ -83,7 +83,7 @@ extern void func_0210ce64(void *p, u32 a);
 extern u32 ItemMenu_GetSharedLayoutResource(void);
 extern void *ItemSelect_CreateWindow(u32 a, void *p);
 extern void Shop_UpdateRecipeIngredientSelectability(void *p);
-extern void func_0210cd6c(void *p, u32 a);
+extern void ItemSelect_SetWindowInputEnabled(void *p, u32 a);
 extern u32 ItemSelect_IsReady(void *p);
 extern void Shop_SetPreviewIngredientSlot(s32 a);
 extern u32 ItemSelect_TryConsumeResult(void *p, void *ev);
@@ -253,7 +253,7 @@ c6:
     *(u16 *)(buf + 2) = 0;
     a = ItemSelect_CreateWindow(ItemMenu_GetSharedLayoutResource(), buf);
     Shop_UpdateRecipeIngredientSelectability(a);
-    func_0210cd6c(a, 0);
+    ItemSelect_SetWindowInputEnabled(a, 0);
     if (selectionTextWindow == 0) {
         selectionTextWindow = UiObj_Create(0, 0x88, Shop_HandleRecipeSelectionTextMessage, 0);
     }
@@ -262,14 +262,14 @@ b7:
     task->yieldCallback(1);
 c7:
     if (ItemSelect_IsReady(a) == 0) goto b7;
-    func_0210cd6c(a, 0);
+    ItemSelect_SetWindowInputEnabled(a, 0);
     Shop_SetPreviewIngredientSlot(gShop->selectedIngredientSlot);
     if (SaveData_GetFlag(0x45) == 0) {
         task->yieldCallback(10);
         MenuText_ShowModalMessage(task, 0, 0xc363, 1, 0, 0);
         task->yieldCallback(10);
     }
-    func_0210cd6c(a, 1);
+    ItemSelect_SetWindowInputEnabled(a, 1);
 mainloop:
     if (gShop->state == 0) {
         Shop_RequestWindowDestroyAndWait(&selectionTextWindow, task);
@@ -282,21 +282,21 @@ mainloop:
             Shop_SetPreviewIngredient(a, *(u16 *)(G + 0x1700 + 0x1a + gShop->selectedChoiceIndex * 2));
             if (sp08 != 0 && SaveData_GetFlag(0x45) == 0) {
                 sp08 = selectionUpdatePerformed;
-                func_0210cd6c(a, selectionUpdatePerformed);
+                ItemSelect_SetWindowInputEnabled(a, selectionUpdatePerformed);
                 task->yieldCallback(0x1e);
                 MenuText_ShowModalMessage(task, selectionUpdatePerformed, 0xc365, 1, selectionUpdatePerformed, selectionUpdatePerformed);
                 task->yieldCallback(10);
-                func_0210cd6c(a, 1);
+                ItemSelect_SetWindowInputEnabled(a, 1);
             }
             selectionUpdatePerformed = 1;
             break;
         case 2:
             if (Shop_GetPreviewIngredientBySlot(selectionUpdatePerformed) == 0 && Shop_GetPreviewIngredientBySlot(1) == 0 && Shop_GetPreviewIngredientBySlot(2) == 0) {
                 gShop->state = selectionUpdatePerformed;
-                func_0210cd6c(a, selectionUpdatePerformed);
+                ItemSelect_SetWindowInputEnabled(a, selectionUpdatePerformed);
                 break;
             }
-            func_0210cd6c(a, 0);
+            ItemSelect_SetWindowInputEnabled(a, 0);
             exitPromptWindowId = MenuText_OpenMessageWindow(0xc364, 1, 0, 0);
             if (Shop_WaitForChoiceConfirmation(task, exitPromptWindowId) != 0) {
                 gShop->state = 0;
@@ -307,7 +307,7 @@ b8:
 c8:
             if (Obj_GetStateById(exitPromptWindowId) != 5) goto b8;
             Obj_DestroyById(&exitPromptWindowId);
-            func_0210cd6c(a, 1);
+            ItemSelect_SetWindowInputEnabled(a, 1);
             break;
         case 3:
             if (selectionEvent.groupCode == gShop->ingredientGroupCodes[0]) {
@@ -372,7 +372,7 @@ c16:
         }
     }
     if (confirmationPromptNeeded != 0) {
-        func_0210cd6c(a, 0);
+        ItemSelect_SetWindowInputEnabled(a, 0);
         task->yieldCallback(10);
         recipeConfirmationWindowId = MenuText_OpenMessageWindow(0xc35d, 1, 0, 0);
         i = Shop_WaitForChoiceConfirmation(task, recipeConfirmationWindowId);
@@ -382,12 +382,12 @@ b9:
 c9:
         if (Obj_GetStateById(recipeConfirmationWindowId) != 5) goto b9;
         Obj_DestroyById(&recipeConfirmationWindowId);
-        func_0210cd6c(a, 1);
+        ItemSelect_SetWindowInputEnabled(a, 1);
         confirmationPromptNeeded = 0;
     }
     if (i != 0) {
         i = 0;
-        func_0210cd6c(a, i);
+        ItemSelect_SetWindowInputEnabled(a, i);
         SaveData_SetFlag(0x45, 1);
         Shop_RequestWindowDestroyAndWait(&selectionTextWindow, task);
         a = (void *)Shop_CloseItemSelector(task, a);

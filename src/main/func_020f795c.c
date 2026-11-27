@@ -32,7 +32,7 @@ typedef struct {
 typedef struct { u32 b0 : 1; u32 rest : 31; } Fb;
 typedef struct { u32 f0, f4, f8, fc; u16 h10, h12; u32 f14, f18, f1c; Fb f20; u16 h24, p26; u32 f28; u16 h2c, p2e; u32 f30; } W;
 extern struct { u32 p; Q *q; } data_02131b7c;
-extern u32 func_020f6c08(u32, void *);
+extern u32 MenuWidget_ReadTimedMessageHostResult(u32, void *);
 extern u32 SaveData_GetFlag(s32);
 extern void SaveData_SetFlag(s32, s32);
 extern u32 func_ov007_0213e6b4(s32);
@@ -76,7 +76,7 @@ s32 func_020f795c(Sx *self)
     case 1:
         break;
     case 2: {
-        if (func_020f6c08(*(u32 *)((u8 *)self + 0xc8), &l.h6) == 0) break;
+        if (MenuWidget_ReadTimedMessageHostResult(*(u32 *)((u8 *)self + 0xc8), &l.h6) == 0) break;
         if (SaveData_GetFlag(0x7a4) == 0 && func_ov007_0213e6b4(3) != 0) {
             data_02131b7c.q->b0 = 3;
             SaveData_SetFlag(0x7a4, 1);
@@ -250,7 +250,7 @@ s32 func_020f795c(Sx *self)
         return 0xf;
     case 15: {
         u32 v2;
-        if (func_020f6c08(*(u32 *)((u8 *)self + 0xc8), &l.h2) == 0) break;
+        if (MenuWidget_ReadTimedMessageHostResult(*(u32 *)((u8 *)self + 0xc8), &l.h2) == 0) break;
         v2 = ((T4 *)&l.h2)->b;
         switch (v2) {
         case 4:
@@ -366,7 +366,7 @@ s32 func_020f795c(Sx *self)
         *(u32 *)((u8 *)self + 0xcc) = func_020f67f8(*(u32 *)((u8 *)self + 0xcc));
         if (*(u32 *)((u8 *)self + 0xcc) != 0) break;
         if (UiWindow_GetDefaultNumericWindowState() != 6) break;
-        if (func_020f6c08(*(u32 *)((u8 *)self + 0xc8), &l.h0) == 0) break;
+        if (MenuWidget_ReadTimedMessageHostResult(*(u32 *)((u8 *)self + 0xc8), &l.h0) == 0) break;
         return 0x16;
     }
     case 22:

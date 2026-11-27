@@ -132,7 +132,7 @@ extern void BattleMenu_UpdateSelectedChoiceText(S *s);
 extern u32 func_020bf400(S *s);
 extern u32 BattleMenu_ToggleOrUpdateHelpWindow(S *s, s32 a);
 extern s32 func_020bf380(S *s);
-extern s32 func_020bf140(S *s);
+extern s32 BattleMenu_ProcessChoiceCancelRequest(S *s);
 extern void func_020bebe0(S *s);
 extern void func_020919bc(s32 a);
 extern s32 func_020919a4(void);
@@ -273,7 +273,7 @@ s32 BattleMenu_HandleChoiceHostMessage(S *s, u32 *msg)
             Sound_PlayMenuEffect(10);
             break;
         case 9:
-            if (func_020bf140(s) != 0) {
+            if (BattleMenu_ProcessChoiceCancelRequest(s) != 0) {
             fe34:
                 Sound_PlayMenuEffect(4);
                 data_02131130[s->w.state].a = 0;

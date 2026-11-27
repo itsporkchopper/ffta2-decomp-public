@@ -8,7 +8,7 @@ extern void func_0206d6d8(void);
 extern void EventScript_RequestQueueStart(void);
 extern s32 EventScript_IsQueueActive(void);
 extern s32 EventScript_GetPendingSceneRequest(void);
-extern void func_0206d6bc(void);
+extern void Battle_EnableCursorHeightWindow(void);
 s32 ScriptBuiltin_RunEventQueueAndWaitForSceneRequest(void *self)
 {
     s32 a;
@@ -36,7 +36,7 @@ s32 ScriptBuiltin_RunEventQueueAndWaitForSceneRequest(void *self)
             ((V *)*(u32 *)(Battle_GetContext() + 0xc000 + 0x90c))->f0c(t);
             goto w2;
         }
-        if (f != 0) func_0206d6bc();
+        if (f != 0) Battle_EnableCursorHeightWindow();
         break;
     }
     return 2;

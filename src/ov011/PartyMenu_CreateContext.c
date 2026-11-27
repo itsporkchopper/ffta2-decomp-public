@@ -17,7 +17,7 @@ typedef struct {
 extern PartyMenuContextAccess *gPartyMenu;
 extern void *Mem_AllocFromHeap(s32, s32, s32, s32);
 extern void MI_CpuFill8(void *, s32, s32);
-extern s32 func_020f1aac(void);
+extern s32 Inventory_CountOwnedEquipmentEntries(void);
 extern s32 func_020f1b68(void);
 
 PartyMenuContextAccess *PartyMenu_CreateContext(u32 taskAddress) {
@@ -32,7 +32,7 @@ PartyMenuContextAccess *PartyMenu_CreateContext(u32 taskAddress) {
     context->w5e8 = 5;
     context->taskAddress = taskAddress;
     context->w5e4 = -1;
-    if (func_020f1aac() + func_020f1b68() == 0) {
+    if (Inventory_CountOwnedEquipmentEntries() + func_020f1b68() == 0) {
         context->w620 |= 0x100;
     }
     gPartyMenu = context;

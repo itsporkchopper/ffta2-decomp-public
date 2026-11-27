@@ -22,7 +22,7 @@ extern s32 Array_ReadSignedByteGridCell(S *s, s8 *buf, u8 x, u8 y);
 extern u32 Array_GetSortedGridCoordinates(S *s, s32 i, u8 *r, u8 *q);
 extern s32 func_020c0300(u32 a, u32 b, u32 x, u32 y);
 extern s32 func_020c09ec(u8 *q, s32 x, s32 y, u32 n);
-extern s32 func_020c0fa0(void *s, u8 *base, u32 n, u32 b, u32 x, u32 y, u32 z);
+extern s32 Battle_ScoreAiAbilityFootprint(void *s, u8 *base, u32 n, u32 b, u32 x, u32 y, u32 z);
 extern u8 *func_020c4bec(S *s);
 extern u32 Rand_NextU32(u32 a);
 

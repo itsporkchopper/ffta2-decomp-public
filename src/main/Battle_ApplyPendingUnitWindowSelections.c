@@ -6,7 +6,7 @@ extern E data_021298b8[];
 extern F data_021298b0[];
 extern u8 data_021298ac;
 extern s32 Battle_GetUnitBySlotIndex();
-extern s32 func_020e007c(s32 a, s32 b, void *c);
+extern s32 UiWindow_TryShowUnitMessageWindow(s32 a, s32 b, void *c);
 extern s32 MenuGraphics_RequestUnitSelection(s32 a);
 #pragma opt_strength_reduction off
 void Battle_ApplyPendingUnitWindowSelections(void)
@@ -15,7 +15,7 @@ void Battle_ApplyPendingUnitWindowSelections(void)
     goto cond;
 body:
     if (data_021298bc[i].f & 1) {
-        if (func_020e007c(i, Battle_GetUnitBySlotIndex(data_021298b8[i].a), &data_021298b0[i]) != 0) {
+        if (UiWindow_TryShowUnitMessageWindow(i, Battle_GetUnitBySlotIndex(data_021298b8[i].a), &data_021298b0[i]) != 0) {
             data_021298bc[i].f &= ~1;
         }
     }

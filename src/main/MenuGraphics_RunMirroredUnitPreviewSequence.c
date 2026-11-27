@@ -19,9 +19,9 @@ extern void MI_CpuCopy8(u32, u32, s32);
 extern void MI_CpuFill8(u32, s32, s32);
 extern u32 Mem_AllocSigned(s32, s32);
 extern void Mem_FreeThunk(u32);
-extern void func_020ae3f8(void);
+extern void MenuGraphics_StepUnitPreviewDrop(void);
 extern s32 MenuGraphics_PollMirroredUnitPreviewLoads(u32, u32);
-extern s32 func_020ae860(void);
+extern s32 MenuGraphics_StepUnitPreviewOverlayDrop(void);
 extern s32 MenuGraphics_StepUnitPreviewScroll(void);
 extern u32 EventAudio_GetLoadedSoundEffectPlayer(void);
 extern void SndPlayer_Start(u32, s32);
@@ -51,7 +51,7 @@ c1:
     a5 = Mem_AllocSigned(5, 0x280);
     a6 = Mem_AllocSigned(5, 0x20);
 top:
-    func_020ae3f8();
+    MenuGraphics_StepUnitPreviewDrop();
     if (MenuGraphics_PollMirroredUnitPreviewLoads(a5, a6) == 0) {
         cb->f(1);
         goto top;
@@ -80,7 +80,7 @@ cf:
 b2:
     cb->f(1);
 c2:
-    if (func_020ae860() == 0) goto b2;
+    if (MenuGraphics_StepUnitPreviewOverlayDrop() == 0) goto b2;
     if (first == 0) {
         SndPlayer_Start(EventAudio_GetLoadedSoundEffectPlayer(), 3);
     }

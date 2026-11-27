@@ -42,7 +42,7 @@ extern void UiList_UpdateSelectedRowMarker(void *, u32, u32);
 extern Wf *UiElement_FindById(void *, u32);
 extern void UiText_SetString(void *, u32, u32);
 extern u32 UiColor_Get(u32);
-extern void func_020b0460(void *, u32);
+extern void UiText_SetColor(void *, u32);
 extern void UiNumber_SetValue(void *, u32, s32);
 extern void UiElement_SetDimmedWithChildren(void *, u32);
 extern void UiImage_SetTexture(void *, u32);
@@ -65,9 +65,9 @@ s32 PartyMenu_UpdateBankedItemRow(Obj *o, void *h, u32 a2, u32 idx)
     UiText_SetString(w, e->b, 0);
     w->f27 = (e->f0 == 0);
     if (e->f1) {
-        func_020b0460(w, UiColor_Get(0x2b));
+        UiText_SetColor(w, UiColor_Get(0x2b));
     } else {
-        func_020b0460(w, UiColor_Get(0));
+        UiText_SetColor(w, UiColor_Get(0));
     }
     w = UiElement_FindById(h, 8);
     UiNumber_SetValue(w, 0, ((s8 *)e->a)[2]);

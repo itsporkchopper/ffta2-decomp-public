@@ -1,5 +1,5 @@
 #include "types.h"
-extern s32 func_021013e4(void);
+extern s32 MenuGraphics_GetSceneTaskIndex(void);
 extern s32 ResourceHeap_Alloc(s32 a, s32 b);
 extern s32 Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
 extern s32 gAllocCategoryHeapIds[];
@@ -18,7 +18,7 @@ s32 Mem_AllocByCategory(s32 signedSize, s32 category)
     if (heapId == 4) {
         switch (gAllocMode) {
         case 1:
-            if (func_021013e4() == 3) return ResourceHeap_Alloc(1, signedSize);
+            if (MenuGraphics_GetSceneTaskIndex() == 3) return ResourceHeap_Alloc(1, signedSize);
             return ResourceHeap_Alloc(0, signedSize);
         case 2:
             return ResourceHeap_Alloc(1, signedSize);

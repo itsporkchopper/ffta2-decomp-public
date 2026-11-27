@@ -25,7 +25,7 @@ extern void UiList_UpdateSelectedRowMarker(void *, s32, s32);
 extern Obj *UiElement_FindById(void *, s32);
 extern void UiText_SetString(void *, u32, s32);
 extern s32 UiColor_Get(s32);
-extern void func_020b0460(void *, s32);
+extern void UiText_SetColor(void *, s32);
 extern u32 UiImage_GetDescriptorTextureRectIndex(void *);
 extern void UiImage_SetTextureRectIndex(void *, u32);
 extern void UiImage_SetPaletteIndex(void *, s32);
@@ -45,9 +45,9 @@ s32 PartyMenu_UpdateAbilityCategoryRow(Self *self, void *a, s32 b, s32 c) {
         o->w8 &= ~0x8000000;
     }
     if (e->f0 && e->f1) {
-        func_020b0460(o, UiColor_Get(0x2a));
+        UiText_SetColor(o, UiColor_Get(0x2a));
     } else {
-        func_020b0460(o, UiColor_Get(0));
+        UiText_SetColor(o, UiColor_Get(0));
     }
     o = UiElement_FindById(a, 0xa);
     v = UiImage_GetDescriptorTextureRectIndex(o);

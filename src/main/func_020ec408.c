@@ -14,7 +14,7 @@ extern s32 EventAudio_IsTemporarySoundEffectPlayerLoaded(void);
 extern u8 *Language_GetResourceCode(void);
 extern void OS_SPrintf(char *, const u8 *, ...);
 extern Tbl *File_ReadAllocated(char *, u32 *, T *, u32);
-extern u32 func_020e8e90(Tbl *, Tbl *);
+extern u32 Graphics_CalculateDisplayPaletteBufferSize(Tbl *, Tbl *);
 extern u32 Graphics_CalculateDisplayInstanceStorageSize(Tbl *, Tbl *);
 extern u32 Heap_AllocById(u32, u32);
 extern Obj *Mem_AllocHeap5(u32);
@@ -75,7 +75,7 @@ c0:
         OS_SPrintf(buf, (u8 *)data_0211e35c, Language_GetResourceCode());
         r7 = File_ReadAllocated(buf, &sz2, self, 1);
         w.f18 = r6->f4;
-        r4 = (Tk *)func_020e8e90(r6, r7);
+        r4 = (Tk *)Graphics_CalculateDisplayPaletteBufferSize(r6, r7);
         v1 = Heap_AllocById(1, ((u16 *)r7)[1] << 4);
         v2 = Heap_AllocById(9, (u32)r4 + (((u16 *)r7)[3] << 4));
         r4 = (Tk *)Graphics_CalculateDisplayInstanceStorageSize(r6, r7);

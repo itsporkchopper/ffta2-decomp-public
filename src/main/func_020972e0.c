@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u32 func_020bcd18(s32, s32);
+extern u32 SaveData_GetTileFlagsAtPosition(s32, s32);
 extern void func_02090424(s32, s32);
 extern void func_0209046c(s32, s32);
 
@@ -14,7 +14,7 @@ by:
         u8 x = x0;
         goto cx;
     bx:
-        if (func_020bcd18(x, y) & 0x80) {
+        if (SaveData_GetTileFlagsAtPosition(x, y) & 0x80) {
             func_02090424(x, y);
         } else {
             func_0209046c(x, y);

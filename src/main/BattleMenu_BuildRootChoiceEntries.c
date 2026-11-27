@@ -4,7 +4,7 @@ extern struct { u16 h; u16 p; } data_02131130[];
 extern struct { u8 b; u8 p[3]; } data_02131132[];
 extern u32 Msg_GetString(u32 a, s32 b, s32 c);
 extern void Unit_GetTilePosition(u32 a, u8 *b, u8 *c);
-extern s32 func_020bcd18(u32 a, u32 b);
+extern s32 SaveData_GetTileFlagsAtPosition(u32 a, u32 b);
 extern s32 func_020bcd68(s32 a);
 extern s32 func_020986d0(u32 a);
 extern s32 func_02098938(u32 a);
@@ -54,7 +54,7 @@ s32 BattleMenu_BuildRootChoiceEntries(S *self, A *a, u8 *b)
         s32 r;
         s32 v;
         Unit_GetTilePosition(self->f7c, &pr1, &pr0);
-        r4 = (func_020bcd18(pr1, pr0) >> 3) & 0xf;
+        r4 = (SaveData_GetTileFlagsAtPosition(pr1, pr0) >> 3) & 0xf;
         if (func_020986d0(self->f7c) != 0) {
             r4 = 0xd;
         } else if (func_02098938(self->f7c) != 0) {
@@ -66,7 +66,7 @@ s32 BattleMenu_BuildRootChoiceEntries(S *self, A *a, u8 *b)
             *(u16 *)(b + 0x408) = 1;
             r6 = 1;
         } else {
-            r = (u8)(func_020bcd18(pr1, pr0) & 7);
+            r = (u8)(SaveData_GetTileFlagsAtPosition(pr1, pr0) & 7);
             if (r != 0) {
                 self->a = r;
                 v = func_020bcd68(r);

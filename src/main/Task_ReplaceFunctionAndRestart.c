@@ -6,7 +6,7 @@ typedef struct T {
     u8 pad24[0x18]; u32 f3c; u8 pad40[0xc]; s32 f4c; s32 f50; u32 f54;
 } T;
 extern T *gCurrentTask;
-extern void func_0201de40(void *p);
+extern void Task_InitializeResumeContext(void *p);
 extern void func_0201de78(void);
 
 void Task_ReplaceFunctionAndRestart(T *t, u32 fn)
@@ -24,7 +24,7 @@ void Task_ReplaceFunctionAndRestart(T *t, u32 fn)
     t->f1c = fn;
     t->f20 = (u32)t;
     t->f3c = (u32)((u8 *)t + 0x54) + t->f50;
-    func_0201de40((u8 *)t + 0x1c);
+    Task_InitializeResumeContext((u8 *)t + 0x1c);
     t->st = 0;
     t->f6 = 0;
     t->f8 = 0;

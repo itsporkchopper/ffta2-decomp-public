@@ -10,7 +10,7 @@ extern s32 func_020c4e50(u32 *a, u32 b, u32 c);
 extern s32 func_02046ea8(u32 b);
 extern s32 func_02046ec4(u32 b);
 extern s32 func_020c59e4(u32 *a, u32 b, s32 c);
-extern s32 func_020c52a0(u32 *a, u32 b, u32 c, u32 d);
+extern s32 Battle_BuildAiAbilityPositionCandidates(u32 *a, u32 b, u32 c, u32 d);
 extern s32 func_020c4f6c(u32 *a, u32 b, u32 c, u32 d);
 
 s32 func_020c5ddc(u32 *a, u32 b, u32 c, u32 d)
@@ -46,7 +46,7 @@ s32 func_020c5ddc(u32 *a, u32 b, u32 c, u32 d)
         if (*a == c) {
             return func_020c59e4(a, b, -1);
         }
-        return func_020c52a0(a, b, c, d);
+        return Battle_BuildAiAbilityPositionCandidates(a, b, c, d);
     }
     if (func_02046ec4(b) == 0) {
         return func_020c4f6c(a, b, c, d);
@@ -54,5 +54,5 @@ s32 func_020c5ddc(u32 *a, u32 b, u32 c, u32 d)
     if (*a == c) {
         return func_020c59e4(a, b, -1);
     }
-    return func_020c52a0(a, b, c, d);
+    return Battle_BuildAiAbilityPositionCandidates(a, b, c, d);
 }

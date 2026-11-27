@@ -11,7 +11,7 @@ typedef struct {
 
 extern G gEfxMapController;
 extern void EfxMap_RequestReleaseThunk(void);
-extern void func_02114560(void);
+extern void ResourceHeap_ClearExternalRegion(void);
 extern void Map_SetRectangleCutoutsEnabled(u32);
 extern void Mem_FreeThunk(u32);
 
@@ -21,7 +21,7 @@ void EfxMapController_ReleaseResources(void)
         return;
     }
     EfxMap_RequestReleaseThunk();
-    func_02114560();
+    ResourceHeap_ClearExternalRegion();
     gEfxMapController.b = 0;
     gEfxMapController.c = 0;
     Map_SetRectangleCutoutsEnabled(0);

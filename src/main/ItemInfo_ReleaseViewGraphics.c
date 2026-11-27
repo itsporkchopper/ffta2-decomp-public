@@ -18,7 +18,7 @@ extern void MenuGraphics_ReleaseSubBgCharacters(void *p, u32 a, u32 b);
 extern void MenuGraphics_ReleaseSubBgTilemap(void *p, u32 a, u32 b);
 extern void MenuGraphics_ReleaseSprites(void *p, u32 a);
 extern void MenuGraphics_ReleaseSubObjPalette(void *p, u32 a);
-extern void func_02086118(u32 a);
+extern void MenuGraphics_ReleaseCharacterStagingBuffer(u32 a);
 extern void ResourceHeap_Free(u32 a, u32 b);
 extern void MenuGraphics_ResetSubDisplay(void);
 
@@ -36,7 +36,7 @@ void ItemInfo_ReleaseViewGraphics(void)
     MenuGraphics_ReleaseSprites(&gItemInfoSpriteLoad, 0);
     MenuGraphics_ReleaseSubObjPalette(&data_02132b08, 0);
     MenuGraphics_ReleaseSubBgCharacters(&gItemInfoSharedCharacterLoad, 0, 0);
-    func_02086118(state->sharedGraphicsData);
+    MenuGraphics_ReleaseCharacterStagingBuffer(state->sharedGraphicsData);
     state->sharedGraphicsData = 0;
     i = 0;
     goto c;

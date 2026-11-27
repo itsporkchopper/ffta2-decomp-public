@@ -14,7 +14,7 @@ typedef struct { u8 pad[0x14cc]; u16 f14cc; u16 f14ce; } Q;
 extern void func_020bd0ac(void);
 extern void func_020bd174(void);
 extern void func_020bd1e0(void);
-extern void func_020bcf10(void);
+extern void Map_ResetSavedAnimationStates(void);
 extern void *func_020bca7c(void);
 extern void func_020bd24c(s32 a);
 extern void func_02091b88(s32 a);
@@ -25,7 +25,7 @@ void func_02088680(void)
     func_020bd0ac();
     func_020bd174();
     func_020bd1e0();
-    func_020bcf10();
+    Map_ResetSavedAnimationStates();
     ((P *)func_020bca7c())->b8 = 0;
     ((P *)func_020bca7c())->b11 = 0;
     ((P *)func_020bca7c())->b12 = 0;

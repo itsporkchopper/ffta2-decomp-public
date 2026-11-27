@@ -1,6 +1,6 @@
 #include "types.h"
-extern s32 func_020ba340();
+extern s32 BattleMapObject_CountAllocatedTileDataRecords();
 s32 func_0211396c()
 {
-    return func_020ba340();
+    return BattleMapObject_CountAllocatedTileDataRecords();
 }

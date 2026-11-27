@@ -2,7 +2,7 @@
 typedef struct { u8 p0[0xd0]; u8 f0, f1, f2; } G;
 extern G *gMapControl;
 extern s32 Map_IsInitialized();
-extern u16 func_020d61c0();
+extern u16 Scene3D_GetEnvironmentLayerPackedColor();
 u16 Map_GetLayerColor(s32 a)
 {
     G *g;
@@ -13,7 +13,7 @@ u16 Map_GetLayerColor(s32 a)
         return g->f0 | (g->f1 << 5) | (g->f2 << 10);
     case 1:
     case 2:
-        return func_020d61c0(a);
+        return Scene3D_GetEnvironmentLayerPackedColor(a);
     }
     return 0;
 }

@@ -21,7 +21,7 @@ extern void Map_GetTileSurfaceWorldPosition(s16 *a, s16 *b, s16 *c, s32 d, s32 e
 extern s32 func_020e0934(void);
 extern void UiWindow_ShowFixedPointValue(s32 v);
 extern void UiWindow_SetFixedPointValue(s32 v);
-extern void func_020575c8(void *p);
+extern void UnitActorManager_StepPendingMovements(void *p);
 extern void MapCursor_UpdatePositionSnapshot(void);
 extern void func_02047f5c(u32 v);
 extern void SpriteResource_PurgeUnusedGraphics(void *p);
@@ -29,7 +29,7 @@ extern void SpriteResource_UpdateLoads(void *p);
 extern void UnitActorManager_ProcessCommandQueues(void *p);
 extern void ScriptVm_PushArguments(u32 a, const void *b, ...);
 extern s32 ScriptVm_CallFunction(u32 a, s32 b, s32 c);
-extern s32 func_02061bdc(void *p, s32 a, s32 b, u32 c, s32 d);
+extern s32 Battle_UpdateUnitSelectionFromInput(void *p, s32 a, s32 b, u32 c, s32 d);
 extern void UnitActorManager_UpdateActorVisualStates(void *p);
 extern void func_020ef2f8(u32 v);
 extern void SpriteAnim_UpdateAll(void *p);
@@ -67,7 +67,7 @@ void Battle_UpdateRuntimeTask(void)
             *(s16 *)((u8 *)g + 0xc93a) = F(0xc938);
         }
     }
-    if (*((u8 *)Battle_GetContext() + 0xc464) == 1) func_020575c8(PTR(0x9db8));
+    if (*((u8 *)Battle_GetContext() + 0xc464) == 1) UnitActorManager_StepPendingMovements(PTR(0x9db8));
     MapCursor_UpdatePositionSnapshot();
     if (U32(0xc920) != 0) func_02047f5c(U32(0xc920));
     SpriteResource_PurgeUnusedGraphics(Battle_GetContext());
@@ -81,7 +81,7 @@ void Battle_UpdateRuntimeTask(void)
         r7 = (Battle_GetContext()->f930 & 0x10) ? 1 : 0;
         {
             G *g = Battle_GetContext();
-            r5 = func_02061bdc((u8 *)g + 0x9db8, r4, r6, Battle_GetContext()->f914, r7);
+            r5 = Battle_UpdateUnitSelectionFromInput((u8 *)g + 0x9db8, r4, r6, Battle_GetContext()->f914, r7);
         }
         {
             G *g = Battle_GetContext();

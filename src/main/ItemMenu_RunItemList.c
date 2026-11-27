@@ -103,7 +103,7 @@ extern void Unit_CheckEquipmentCandidate(void *, void *, s32, void *);
 extern s32 Inventory_GetOwnedCount(s32);
 extern s32 ItemMenu_GetItemCategory(u32);
 extern void UiList_SetScrollAndSelection(void *, s32, s32, s32);
-extern s32 func_0210aa3c(void);
+extern s32 ItemMenu_IsEquipmentCostWindowReady(void);
 extern void ItemMenu_SetEquipmentListState(s32);
 extern void UiObj_SetHitTestEnabled();
 extern s32 ItemMenu_ReadEquipmentListResult(s32);
@@ -296,7 +296,7 @@ c_outer:
         UiList_SetScrollAndSelection(listPanel->listWidget, data_02132410.savedFirstVisibleIndex, data_02132410.savedSelectedIndex, 0);
     }
     r4 = 1;
-    WAITC(r4, func_0210aa3c() == 0)
+    WAITC(r4, ItemMenu_IsEquipmentCostWindowReady() == 0)
 L_929c:
     if (data_02132410.listState->menuMode == 2) ItemMenu_SetEquipmentListState(2);
 L_92b8:

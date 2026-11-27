@@ -2,8 +2,8 @@
 
 typedef struct { u8 a, b, c; s8 d, e, f; } E;
 
-extern E *func_020bce08(s32);
-extern void func_02022fac(u8, u8, u8, s8, s32, s32);
+extern E *EfxAux_GetSavedPlaybackRecordByIndex(s32);
+extern void EfxAux_CreateTilePositionedPlaybackNode(u8, u8, u8, s8, s32, s32);
 
 void EfxAux_UpdateSavedNodePositions(void)
 {
@@ -11,8 +11,8 @@ void EfxAux_UpdateSavedNodePositions(void)
     goto cond;
 body:
     {
-        E *p = func_020bce08(i);
-        if (p) func_02022fac(p->a, p->b, p->c, p->d, p->e, p->f);
+        E *p = EfxAux_GetSavedPlaybackRecordByIndex(i);
+        if (p) EfxAux_CreateTilePositionedPlaybackNode(p->a, p->b, p->c, p->d, p->e, p->f);
     }
     i++;
 cond:

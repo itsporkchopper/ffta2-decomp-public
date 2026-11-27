@@ -2,7 +2,7 @@
 typedef struct { u8 p0[0xd3]; u8 fd3; } G;
 extern G *gMapControl;
 extern s32 Map_IsInitialized();
-extern u8 func_020d620c();
+extern u8 Scene3D_GetEnvironmentLayerColorIntensity();
 u8 Map_GetLayerColorIntensity(s32 a)
 {
     if (Map_IsInitialized() == 0) return 0;
@@ -11,7 +11,7 @@ u8 Map_GetLayerColorIntensity(s32 a)
         return gMapControl->fd3;
     case 1:
     case 2:
-        return func_020d620c(a);
+        return Scene3D_GetEnvironmentLayerColorIntensity(a);
     }
     return 0;
 }

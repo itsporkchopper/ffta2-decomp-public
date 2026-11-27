@@ -10,7 +10,7 @@ extern T *gTaskListHead;
 extern T *gCurrentTask;
 extern T *Mem_AllocFromHeap(u32 a, s32 b, u32 c, s32 d);
 extern void Task_NoopCallback(void);
-extern void func_0201de40(void *p);
+extern void Task_InitializeResumeContext(void *p);
 
 #pragma opt_propagation off
 T *Task_Create(u32 a, u32 fn, s32 stk, s16 id)
@@ -50,7 +50,7 @@ T *Task_Create(u32 a, u32 fn, s32 stk, s16 id)
         t->f1c = fn;
         t->f20 = t;
         t->f3c = (u32)t + 0x54 + stk;
-        func_0201de40((u8 *)t + 0x1c);
+        Task_InitializeResumeContext((u8 *)t + 0x1c);
     }
     t->f18 = (u32)gCurrentTask;
     t->id = id;

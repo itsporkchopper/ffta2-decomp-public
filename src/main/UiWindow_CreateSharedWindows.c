@@ -1,9 +1,9 @@
 #include "types.h"
 
 extern s32 data_02131690[2][2];
-extern void func_020a4aec(s32 n);
+extern void UiTexture_EnsureSharedPixelPool(s32 n);
 extern s32 UiObj_Create(s32 a, s32 b, void *c, void *d);
-extern void func_020dd464(void);
+extern void UiWindow_HandleSharedTextureHostMessage(void);
 extern void UiWindow_HandleUnitFaceTextMessage(void);
 extern void func_020de1e4(void);
 extern void func_020de3a4(void);
@@ -15,8 +15,8 @@ void UiWindow_CreateSharedWindows(void)
     struct { s32 a; s32 b; s32 c; } t;
     s32 i, j;
 
-    func_020a4aec(2);
-    UiObj_Create(0, 0x94, func_020dd464, 0);
+    UiTexture_EnsureSharedPixelPool(2);
+    UiObj_Create(0, 0x94, UiWindow_HandleSharedTextureHostMessage, 0);
     i = 0;
     goto c1;
 b1:

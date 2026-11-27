@@ -30,7 +30,7 @@ typedef struct {
 extern void UiList_UpdateSelectedRowMarker(u32, s32, s32);
 extern Flg *UiElement_FindById(s32, s32);
 extern void UiText_SetString(Flg *, u32, s32);
-extern void func_020b0460(Flg *, s32);
+extern void UiText_SetColor(Flg *, s32);
 extern s32 UiColor_Get(s32);
 extern void UiElement_SetVisibleWithChildren(Flg *, u8);
 extern void UiElement_SetAssociatedImageWidthPercent(Flg *, u32);
@@ -46,10 +46,10 @@ s32 PartyMenu_UpdateUnitTypeRow(Self *self, s32 p, s32 a, s32 idx) {
     f = UiElement_FindById(p, 5);
     UiText_SetString(f, e->w0, 0);
     if (e->f10) {
-        func_020b0460(f, UiColor_Get(0x2a));
+        UiText_SetColor(f, UiColor_Get(0x2a));
         f->f27 = 0;
     } else {
-        func_020b0460(f, UiColor_Get(0));
+        UiText_SetColor(f, UiColor_Get(0));
         f->f27 = !e->f9;
     }
     f = UiElement_FindById(p, 7);

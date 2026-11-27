@@ -40,7 +40,7 @@ extern void MenuGraphics_UploadStagedSubBgTilemap(void);
 extern void func_020af528(void);
 extern void MenuGraphics_UploadRetainedSubObjPixels(void);
 extern void MenuGraphics_UploadRetainedSubObjPalette(void);
-extern void func_020a6fd4(void);
+extern void MenuGraphics_DrawUnitStripAndPreviews(void);
 extern void func_020a90bc(void);
 extern void func_020a9190(void);
 extern s32 FX_Div(s32, s32);
@@ -251,7 +251,7 @@ void func_020aa964(void)
         if (data_0211d2ac.f8 != -1) {
             MenuGraphics_DrawSubSpriteGroup(data_02130da0.fc + 0x68, 0xec, 0x40, -1, 3, -1);
         }
-        func_020a6fd4();
+        MenuGraphics_DrawUnitStripAndPreviews();
         if (data_02130510.b0 == 1 && data_02130510.b9 == 0) {
             func_020a90bc();
         } else {

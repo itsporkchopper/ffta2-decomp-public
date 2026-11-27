@@ -8,7 +8,7 @@ extern struct {
 } data_02128014;
 extern s32 Efx_GetHandleStatus(u32);
 extern s32 Efx_IsHandleSequenceActive(u32);
-extern void func_02026024(void);
+extern void Efx_RequestCurrentHandleReleaseAndReset(void);
 
 u32 func_02025fb4(void)
 {
@@ -19,7 +19,7 @@ u32 func_02025fb4(void)
         return 1;
     }
     if (Efx_GetHandleStatus(data_02128014.w14) == 5) {
-        func_02026024();
+        Efx_RequestCurrentHandleReleaseAndReset();
         return 1;
     }
     if (data_02128014.b19 != 0) {

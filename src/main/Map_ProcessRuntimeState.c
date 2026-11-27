@@ -29,7 +29,7 @@ extern s32 Map_StepResourceLoadState(void);
 extern s32 Map_IsViewMoving(void);
 extern void MapView_UpdateMove(void *, s16 *, s16 *);
 extern void MapView_SetPosition(void *, s32, s32);
-extern void func_0208c564(void *, void *);
+extern void Map_StepTextureAnimation(void *, void *);
 extern s32 Map_StepViewScaleInterpolation(void *);
 extern void Mem_Free(void *);
 extern void Scene3D_ReleaseEnvironmentResources(void);
@@ -56,7 +56,7 @@ void Map_ProcessRuntimeState(void)
             u8 i = 0;
             goto cond;
         body:
-            func_0208c564(gMapControl->f10c + i * 16, gMapControl->ff0);
+            Map_StepTextureAnimation(gMapControl->f10c + i * 16, gMapControl->ff0);
             i++;
         cond:
             if (i < gMapControl->f100->f8) goto body;

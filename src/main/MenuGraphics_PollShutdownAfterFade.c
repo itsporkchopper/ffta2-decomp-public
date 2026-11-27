@@ -2,7 +2,7 @@
 #pragma opt_propagation off
 extern s32 Scene_GetCurrentId(void);
 extern s32 Scene_GetSubmode(void);
-extern s32 func_02087e78(s32);
+extern s32 Graphics_GetScreenBlendBrightness(s32);
 extern void Graphics_FadeToBlack(s32, s32);
 extern s32 Graphics_IsScreenFadeComplete(s32);
 extern void func_020af508(void *);
@@ -37,7 +37,7 @@ s32 MenuGraphics_PollShutdownAfterFade(void)
         }
     }
     if (data_0211d2ac.f48 != 0) {
-        if (func_02087e78(2) <= 0) {
+        if (Graphics_GetScreenBlendBrightness(2) <= 0) {
             Graphics_FadeToBlack(2, 0x1e);
         }
         data_0211d2ac.f48 = 0;

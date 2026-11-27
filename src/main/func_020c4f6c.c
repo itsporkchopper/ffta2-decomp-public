@@ -17,7 +17,7 @@ extern s32 Unit_FootprintIntersectsTileList(u8 *p, s32 n, u32 a);
 extern s32 func_02048c08(u32 a, u32 b);
 extern Inf *ItemData_GetRecord(u32 id);
 extern s32 func_020ed764(u32 a, u32 b, u32 x, u32 y, u32 px, u32 py, u32 f5, Res *r, u32 z);
-extern s32 func_020c0fa0(void *s, u8 *base, s32 n, u32 b, u32 x, u32 y, u32 z);
+extern s32 Battle_ScoreAiAbilityFootprint(void *s, u8 *base, s32 n, u32 b, u32 x, u32 y, u32 z);
 extern u8 *func_020c2910(S *s, u32 x, u32 y);
 extern u8 *func_020c4bec(S *s);
 extern u32 Rand_NextU32(u32 a);
@@ -76,7 +76,7 @@ jb:
         if (func_020ed764(s->f0, c, r7->x, r7->y, p->x, p->y, o->f5, &res, 0) == 0) goto next;
         if (res.f38 != c) goto next;
     }
-    r = func_020c0fa0(s, bb, m, a, r7->x, r7->y, s->f0);
+    r = Battle_ScoreAiAbilityFootprint(s, bb, m, a, r7->x, r7->y, s->f0);
     if (r == 0) goto next;
     if (r > 0xff) r = 0xff;
     if (r < 0) r = 0;

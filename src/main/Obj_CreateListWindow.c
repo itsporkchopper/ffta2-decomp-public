@@ -87,7 +87,7 @@ extern void Obj_SetDrawEnabled(O *o, s32 v);
 extern void DList_Append(O *o, L *l);
 extern void Obj_BuildListTextRows(O *o, u8 *b, P2 c);
 extern s32 TextObject_CreateWithGlyphUpload(W *w);
-extern void func_02052f38(O *o, s32 v);
+extern void Obj_SetListWindowTextVisible(O *o, s32 v);
 #define LB(n, v) v = 0; goto c##n; b##n:
 #define LE(n, v, st, cond) st; c##n: if (cond) goto b##n;
 #define QW(q) ((q) ? (q)->w : 0)
@@ -368,6 +368,6 @@ cj:
         w.b = o->x12 + 1;
         o->h674 = TextObject_CreateWithGlyphUpload(&w);
     }
-    func_02052f38(o, 0);
+    Obj_SetListWindowTextVisible(o, 0);
     return o->f8;
 }

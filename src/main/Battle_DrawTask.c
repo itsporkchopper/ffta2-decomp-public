@@ -8,7 +8,7 @@ extern void BattleVisual_DrawArrowCardInstances(void *p);
 extern void BattleVisual_DrawActiveDisplays(u32 a);
 extern void UnitActorManager_UpdateProjectionCopies(void *p);
 extern void SpriteAnim_DrawAll(void *p);
-extern void func_02065d24(void *p);
+extern void UnitActorManager_DrawActorGroundEffects(void *p);
 extern void UnitActorManager_DrawFrameSequences(void *p);
 void Battle_DrawTask(void)
 {
@@ -20,6 +20,6 @@ void Battle_DrawTask(void)
     if (*(u32 *)(Battle_GetContext() + 0xc924) != 0) BattleVisual_DrawActiveDisplays(*(u32 *)(Battle_GetContext() + 0xc924));
     UnitActorManager_UpdateProjectionCopies(Battle_GetContext() + 0x9db8);
     SpriteAnim_DrawAll(Battle_GetContext() + 0x3dec);
-    func_02065d24(Battle_GetContext() + 0x9db8);
+    UnitActorManager_DrawActorGroundEffects(Battle_GetContext() + 0x9db8);
     UnitActorManager_DrawFrameSequences(Battle_GetContext() + 0xc3e0);
 }
