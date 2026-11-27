@@ -14,7 +14,7 @@ extern ItemInfoDetailPanelAccess gItemInfoDetailPanel[];
 extern SpriteListPointerAccess gItemInfoSpriteLoad;
 extern s16 gItemInfoViewLayoutPrefix[];
 extern s8 gItemInfoRememberedDetailView[];
-extern s16 data_02132c76[];
+extern s16 gItemInfoItemDetailLayoutPrefix[];
 extern s16 data_02132c8a[];
 
 extern void SubOam_ClearRange(s32 firstOamIndex, s32 lastOamIndex);
@@ -133,7 +133,7 @@ void ItemInfo_DrawSprites(u32 refreshOamRange)
                     if (((ItemAbilityLearningRowAccess *)p)->hasProgressPointer != 0) {
                         MenuGraphics_DrawSubSpriteRange(gItemInfoSpriteLoad.spriteLists + (abilityRowIndex + 0x26) * 8, 7, -1, gItemInfoDetailPanel[0].x, gItemInfoDetailPanel[0].y, 1, 0, -1);
                         ItemInfo_UploadAbilityProgressBar(abilityRowIndex, ((ItemAbilityLearningRowAccess *)p)->packedProgress, ((ItemAbilityLearningRowAccess *)p)->learningLimit);
-                        ItemInfo_DrawNumber(0, (s16)AbilityProgress_GetDisplayValue(((ItemAbilityLearningRowAccess *)p)->learningLimit), 3, (s16)(gItemInfoDetailPanel[0].x + gItemInfoViewLayoutPrefix[0x60 / 2]), (s16)(gItemInfoDetailPanel[0].y + data_02132c76[abilityRowIndex]), gItemInfoViewLayoutPrefix[0xc / 2], 0, 0, -1, 0, 0);
+                        ItemInfo_DrawNumber(0, (s16)AbilityProgress_GetDisplayValue(((ItemAbilityLearningRowAccess *)p)->learningLimit), 3, (s16)(gItemInfoDetailPanel[0].x + gItemInfoViewLayoutPrefix[0x60 / 2]), (s16)(gItemInfoDetailPanel[0].y + gItemInfoItemDetailLayoutPrefix[abilityRowIndex]), gItemInfoViewLayoutPrefix[0xc / 2], 0, 0, -1, 0, 0);
                     }
                 }
             }

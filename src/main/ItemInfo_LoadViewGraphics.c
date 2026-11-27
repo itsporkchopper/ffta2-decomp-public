@@ -22,27 +22,27 @@ extern u8 gItemInfoAbilityProgressBarTemplate[];
 extern u8 gItemInfoViewLayoutPrefix[];
 extern ItemInfoGraphicsStateAccess gItemInfoState;
 
-extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern void MI_CpuCopy8(void *a, void *b, u32 n);
-extern void MenuGraphics_BeginResourceLoad(void *p, u32 a, u32 b);
-extern BOOL MenuGraphics_FinishResourceLoad(void *p);
-extern BOOL MenuGraphics_FinishCharacterLoad(void *p);
-extern BOOL MenuGraphics_FinishTilemapLoad(void *p);
-extern BOOL MenuGraphics_FinishSpriteLoad(void *p);
-extern void MenuGraphics_UploadSubBgPalette(void *p);
-extern void MenuGraphics_UploadSubObjPalette(void *p);
-extern void MenuGraphics_UploadSubBgCharacters(void *p, u32 a);
-extern void MenuGraphics_UploadSubBgTilemap(void *p, u32 a);
-extern void MenuGraphics_UploadSubObjTextures(void *p);
-extern void MenuGraphics_ReleaseSubBgTilemap(void *p, u32 a, u32 b);
+extern void MI_CpuFill8(void *destination, u32 fillByte, u32 byteCount);
+extern void MI_CpuCopy8(void *source, void *destination, u32 byteCount);
+extern void MenuGraphics_BeginResourceLoad(void *resource, u32 resourceIndex, u32 allocationCategory);
+extern BOOL MenuGraphics_FinishResourceLoad(void *resource);
+extern BOOL MenuGraphics_FinishCharacterLoad(void *characters);
+extern BOOL MenuGraphics_FinishTilemapLoad(void *tilemap);
+extern BOOL MenuGraphics_FinishSpriteLoad(void *spriteResource);
+extern void MenuGraphics_UploadSubBgPalette(void *palette);
+extern void MenuGraphics_UploadSubObjPalette(void *palette);
+extern void MenuGraphics_UploadSubBgCharacters(void *characters, u32 bgIndex);
+extern void MenuGraphics_UploadSubBgTilemap(void *tilemap, u32 bgIndex);
+extern void MenuGraphics_UploadSubObjTextures(void *spriteResource);
+extern void MenuGraphics_ReleaseSubBgTilemap(void *tilemap, u32 bgIndex, u32 clearVram);
 extern u32 G2S_GetBG2ScrPtr(void);
-extern u32 ResourceHeap_Alloc(u32 a, u32 b);
+extern u32 ResourceHeap_Alloc(u32 heapId, u32 byteCount);
 extern void ItemInfo_AllocateItemIconTiles(void);
-extern void MenuGraphics_LoadSubResourcePositions(void *o, u32 a, void *b);
+extern void MenuGraphics_LoadSubResourcePositions(void *yieldContext, u32 sectionIndex, void *destination);
 
 void ItemInfo_LoadViewGraphics(u32 viewSelector, YieldCallbackAccess *yieldContext)
 {
-    s32 i;
+    s32 statTilemapIndex;
     s32 tilemapRow;
     u32 tilemapData;
     u32 resourceByteOffset;
@@ -117,48 +117,48 @@ void ItemInfo_LoadViewGraphics(u32 viewSelector, YieldCallbackAccess *yieldConte
     gItemInfoSharedCharacterLoad.w[6] = 0;
 
     if (viewSelector == 0) {
-        i = 0;
+        statTilemapIndex = 0;
         goto c1;
 b1:
-        resourceByteOffset = i * 0x28;
+        resourceByteOffset = statTilemapIndex * 0x28;
         statTilemapLoad = gItemInfoFirstStatTilemapLoadPrefix + resourceByteOffset;
         MI_CpuFill8(statTilemapLoad, 0, 0x28);
         *(volatile u32 *)(gItemInfoFirstStatTilemapScreenOffset + resourceByteOffset) = -1;
         *(volatile u32 *)(gItemInfoStatTilemapLoadArrayTail + resourceByteOffset) = 5;
         *(volatile u32 *)(gItemInfoFirstStatTilemapLoadPrefix + resourceByteOffset + 0x24) |= 2;
-        MenuGraphics_BeginResourceLoad(statTilemapLoad, i + 0x2c, 0);
-        i++;
+        MenuGraphics_BeginResourceLoad(statTilemapLoad, statTilemapIndex + 0x2c, 0);
+        statTilemapIndex++;
 c1:
-        if (i < 0x14) goto b1;
+        if (statTilemapIndex < 0x14) goto b1;
         do {
             yieldContext->yieldCallback(1);
-            i = 0;
+            statTilemapIndex = 0;
             goto c2;
 b2:
-            if (MenuGraphics_FinishTilemapLoad(gItemInfoFirstStatTilemapLoadPrefix + i * 0x28) == 0) goto d2;
-            i++;
+            if (MenuGraphics_FinishTilemapLoad(gItemInfoFirstStatTilemapLoadPrefix + statTilemapIndex * 0x28) == 0) goto d2;
+            statTilemapIndex++;
 c2:
-            if (i < 0x14) goto b2;
+            if (statTilemapIndex < 0x14) goto b2;
 d2:
             ;
-        } while (i != 0x14);
-        i = 0;
+        } while (statTilemapIndex != 0x14);
+        statTilemapIndex = 0;
         goto c3;
 b3:
-        if (i == 0) tilemapData = G2S_GetBG2ScrPtr();
-        else tilemapData = *(u32 *)(gItemInfoFirstStatTilemapLoadPayload + (i - 1) * 0x28);
-        gItemInfoStatTilemapPointers[i] = ResourceHeap_Alloc(4, 0x68);
+        if (statTilemapIndex == 0) tilemapData = G2S_GetBG2ScrPtr();
+        else tilemapData = *(u32 *)(gItemInfoFirstStatTilemapLoadPayload + (statTilemapIndex - 1) * 0x28);
+        gItemInfoStatTilemapPointers[statTilemapIndex] = ResourceHeap_Alloc(4, 0x68);
         tilemapRow = 0;
         goto c4;
 b4:
-        MI_CpuCopy8((u8 *)tilemapData + ((tilemapRow + 9) * 0x20 + 0xc) * 2, (u8 *)gItemInfoStatTilemapPointers[i] + tilemapRow * 8, 8);
+        MI_CpuCopy8((u8 *)tilemapData + ((tilemapRow + 9) * 0x20 + 0xc) * 2, (u8 *)gItemInfoStatTilemapPointers[statTilemapIndex] + tilemapRow * 8, 8);
         tilemapRow++;
 c4:
         if (tilemapRow < 0xd) goto b4;
-        if (i > 0) MenuGraphics_ReleaseSubBgTilemap(gItemInfoFirstStatTilemapLoadPrefix + (i - 1) * 0x28, 2, 0);
-        i++;
+        if (statTilemapIndex > 0) MenuGraphics_ReleaseSubBgTilemap(gItemInfoFirstStatTilemapLoadPrefix + (statTilemapIndex - 1) * 0x28, 2, 0);
+        statTilemapIndex++;
 c3:
-        if (i < 0x15) goto b3;
+        if (statTilemapIndex < 0x15) goto b3;
     }
     ItemInfo_AllocateItemIconTiles();
     MenuGraphics_LoadSubResourcePositions(yieldContext, 1, gItemInfoViewLayoutPrefix);

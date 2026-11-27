@@ -35,7 +35,7 @@ typedef struct { AbilityListQueryAccess query; ItemAbilityLearningRowAccess rows
 extern ItemInfoAbilityBuildAccess gItemInfoState;
 extern u16 gItemInfoDetailCachedMessageIds[];
 extern s16 gItemInfoViewLayoutPrefix[];
-extern s16 data_02132c82[];
+extern s16 gItemInfoDetailAbilityTextYsAndIconX[];
 extern u32 gItemInfoDetailTextHandles[];
 extern u32 gItemInfoDetailTextHandleSlot1, gItemInfoDetailTextHandleSlot2, gItemInfoDetailTextHandleSlot3, gItemInfoDetailTextHandleSlot4;
 extern u32 gItemInfoDetailTextHandleSlot5, gItemInfoDetailTextHandleSlot6, gItemInfoDetailTextHandleSlot7, gItemInfoDetailTextHandleSlot8, gItemInfoDetailTextHandleSlot9;
@@ -104,7 +104,7 @@ void ItemInfo_RebuildDetailContent(u32 detailMode)
         goto c2;
     b2:
         if (listRowIndex < learningRowCount) {
-            { u32 messageId = (u16)(buildScratch.rows[listRowIndex].abilityId + 0xbb8); MenuText_UpdateCachedMessage(&gItemInfoDetailTextHandles[listRowIndex + 1], messageId, gItemInfoViewLayoutPrefix[0x6c / 2], data_02132c82[listRowIndex], 3, cachedMessageIds + (listRowIndex + 1), 0); }
+            { u32 messageId = (u16)(buildScratch.rows[listRowIndex].abilityId + 0xbb8); MenuText_UpdateCachedMessage(&gItemInfoDetailTextHandles[listRowIndex + 1], messageId, gItemInfoViewLayoutPrefix[0x6c / 2], gItemInfoDetailAbilityTextYsAndIconX[listRowIndex], 3, cachedMessageIds + (listRowIndex + 1), 0); }
         } else {
             MenuText_ClearCachedMessage(&gItemInfoDetailTextHandles[listRowIndex + 1], cachedMessageIds + (listRowIndex + 1));
         }

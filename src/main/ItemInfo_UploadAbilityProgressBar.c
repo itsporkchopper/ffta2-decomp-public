@@ -7,11 +7,11 @@
 typedef struct { u8 pad[0x1c]; u8 *textureOffset; } SpriteTextureDestinationAccess;
 extern SpriteTextureDestinationAccess gItemInfoSpriteLoad;
 extern u8 gItemInfoAbilityProgressBarTemplate[];
-extern void *Mem_AllocByCategory(u32 a, u32 b);
-extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern void MI_CpuCopy8(void *a, void *b, u32 n);
-extern void TransferQueue_PushAndFree(u32 a, u8 *b, void *c, u32 d);
-extern void TransferQueue_Push(u32 a, u8 *b, void *c, u32 d);
+extern void *Mem_AllocByCategory(u32 allocationByteCount, u32 allocationCategory);
+extern void MI_CpuFill8(void *destination, u32 fillByte, u32 byteCount);
+extern void MI_CpuCopy8(void *source, void *destination, u32 byteCount);
+extern void TransferQueue_PushAndFree(u32 transferKind, u8 *destination, void *sourceBuffer, u32 byteCount);
+extern void TransferQueue_Push(u32 transferKind, u8 *destination, void *sourceBuffer, u32 byteCount);
 
 void ItemInfo_UploadAbilityProgressBar(u32 barSlot, u32 progressValue, u32 progressLimit)
 {

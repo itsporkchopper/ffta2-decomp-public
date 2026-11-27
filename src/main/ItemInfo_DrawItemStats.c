@@ -8,23 +8,23 @@ typedef struct { u16 a, b; u8 c, d; u8 e[2]; } SpriteListEntryAccess;
 extern struct { u8 pad[0xc]; SpriteListEntryAccess *spriteLists; } gItemInfoSpriteLoad;
 extern u32 gItemInfoDetailTextHandles[];
 extern u16 gItemInfoDetailCachedMessageIds[];
-extern s16 data_02132cbe[];
+extern s16 gItemInfoItemProgressYsAndAbilityIconX[];
 extern s16 data_02132cc6[];
-extern s16 data_02132cb6[];
+extern s16 gItemInfoItemLearningTextYsAndProgressX[];
 typedef struct { u8 progressPointerBytes[4]; u16 abilityId; u8 p6; u8 b7; u8 hasProgressPointer; u8 jobLabelId; u8 learningLimit; u8 packedProgress; } ItemAbilityLearningRowAccess;
 
-extern u8 *ItemData_GetRecord(u32 a);
-extern void SubOam_ClearRange(s32 a, s32 b);
-extern void ItemInfo_DrawNumber(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j, s32 k);
-extern s32 SaveData_GetByteVariable(s32 a);
-extern u32 ItemAbility_BuildLearningRows(s32 a, u32 b, s32 c, void *out);
-extern u32 ItemInfo_GetAbilityIconIndex(u32 a);
-extern void MenuGraphics_DrawSubSpriteRange(void *p, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
-extern void ItemInfo_UploadJobLabel(u32 a, u32 b);
-extern s32 AbilityProgress_GetDisplayValue(u32 a);
-extern void MenuGraphics_DrawSubSprites(s32 a, void *p, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
-extern void MenuText_UpdateCachedMessage(void *p, u32 v, s32 a, s32 b, s32 c, void *q, s32 d);
-extern void MenuText_ClearCachedMessage(void *p, void *q);
+extern u8 *ItemData_GetRecord(u32 itemId);
+extern void SubOam_ClearRange(s32 firstOamIndex, s32 lastOamIndex);
+extern void ItemInfo_DrawNumber(s32 signedMode, s32 value, s32 maxDigits, s32 rightX, s32 yPosition, s32 digitSpacing, s32 showLeadingZeros, s32 glyphBankSelector, s32 paletteOverride, s32 priority, s32 useOverflowGlyphs);
+extern s32 SaveData_GetByteVariable(s32 variableId);
+extern u32 ItemAbility_BuildLearningRows(s32 unit, u32 itemId, s32 clearRowCount, void *learningRowsOut);
+extern u32 ItemInfo_GetAbilityIconIndex(u32 abilityId);
+extern void MenuGraphics_DrawSubSpriteRange(void *spriteList, s32 firstSpriteIndex, s32 lastSpriteIndex, s32 xTranslation, s32 yTranslation, s32 priority, s32 f, s32 paletteOverride);
+extern void ItemInfo_UploadJobLabel(u32 labelSlotIndex, u32 jobLabelId);
+extern s32 AbilityProgress_GetDisplayValue(u32 progressValue);
+extern void MenuGraphics_DrawSubSprites(s32 startOamIndex, void *spriteList, s32 xTranslation, s32 yTranslation, s32 priority, s32 e, s32 paletteOverride, s32 g);
+extern void MenuText_UpdateCachedMessage(void *textObjectId, u32 messageId, s32 xPosition, s32 yPosition, s32 c, void *cachedMessageId, s32 d);
+extern void MenuText_ClearCachedMessage(void *textObjectId, void *cachedMessageId);
 extern void MenuGraphics_QueueSubOam(void);
 
 #define C(o) gItemInfoViewLayoutPrefix.h[(o) / 2]
@@ -35,7 +35,7 @@ void ItemInfo_DrawItemStats(void)
     u8 *itemRecord = 0;
     s32 statValue;
     u32 itemIdValid;
-    s32 i;
+    s32 learningRowIndex;
     u16 *cachedMessageIds;
     ItemAbilityLearningRowAccess *learningRow;
     u32 abilityIconIndex;
@@ -88,35 +88,35 @@ t:
     }
     learningRowCount = ItemAbility_BuildLearningRows(0, gItemInfoState.itemId, 3, learningRows);
     cachedMessageIds = gItemInfoDetailCachedMessageIds;
-    i = 0;
+    learningRowIndex = 0;
     goto cond1;
 body1:
     {
-        learningRow = &learningRows[i];
+        learningRow = &learningRows[learningRowIndex];
         abilityIconIndex = ItemInfo_GetAbilityIconIndex(learningRow->abilityId);
         if (learningRow->b7 == 0) {
-            MenuGraphics_DrawSubSpriteRange(gItemInfoSpriteLoad.spriteLists + (i + 0x37), 3, -1, 0x80, 0x60, 2, 0, -1);
-            ItemInfo_UploadJobLabel((u8)i, learningRow->jobLabelId);
-            ItemInfo_DrawNumber(0, (s16)AbilityProgress_GetDisplayValue(learningRow->learningLimit), 3, C(0xa8), data_02132cbe[i], C(0xc), 0, 0, -1, 2, 0);
+            MenuGraphics_DrawSubSpriteRange(gItemInfoSpriteLoad.spriteLists + (learningRowIndex + 0x37), 3, -1, 0x80, 0x60, 2, 0, -1);
+            ItemInfo_UploadJobLabel((u8)learningRowIndex, learningRow->jobLabelId);
+            ItemInfo_DrawNumber(0, (s16)AbilityProgress_GetDisplayValue(learningRow->learningLimit), 3, C(0xa8), gItemInfoItemProgressYsAndAbilityIconX[learningRowIndex], C(0xc), 0, 0, -1, 2, 0);
         }
-        MenuGraphics_DrawSubSprites(-1, gItemInfoSpriteLoad.spriteLists + (abilityIconIndex + 0x19), C(0xb0), data_02132cc6[i], 2, 0, -1, 0);
+        MenuGraphics_DrawSubSprites(-1, gItemInfoSpriteLoad.spriteLists + (abilityIconIndex + 0x19), C(0xb0), data_02132cc6[learningRowIndex], 2, 0, -1, 0);
     }
-    i++;
+    learningRowIndex++;
 cond1:
-    if (i < (s32)learningRowCount) goto body1;
-    i = 0;
+    if (learningRowIndex < (s32)learningRowCount) goto body1;
+    learningRowIndex = 0;
     goto cond2;
 body2:
     {
-        learningRow = &learningRows[i];
-        if (i < (s32)learningRowCount) {
-            MenuText_UpdateCachedMessage(&gItemInfoDetailTextHandles[i + 1], (u16)(learningRow->abilityId + 0xbb8), C(0xa0), data_02132cb6[i], 1, cachedMessageIds + (i + 1), 0);
+        learningRow = &learningRows[learningRowIndex];
+        if (learningRowIndex < (s32)learningRowCount) {
+            MenuText_UpdateCachedMessage(&gItemInfoDetailTextHandles[learningRowIndex + 1], (u16)(learningRow->abilityId + 0xbb8), C(0xa0), gItemInfoItemLearningTextYsAndProgressX[learningRowIndex], 1, cachedMessageIds + (learningRowIndex + 1), 0);
         } else {
-            MenuText_ClearCachedMessage(&gItemInfoDetailTextHandles[i + 1], cachedMessageIds + (i + 1));
+            MenuText_ClearCachedMessage(&gItemInfoDetailTextHandles[learningRowIndex + 1], cachedMessageIds + (learningRowIndex + 1));
         }
     }
-    i++;
+    learningRowIndex++;
 cond2:
-    if (i < 3) goto body2;
+    if (learningRowIndex < 3) goto body2;
     MenuGraphics_QueueSubOam();
 }
