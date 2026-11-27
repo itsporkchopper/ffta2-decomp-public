@@ -8560,7 +8560,7 @@ src/main/ScriptBuiltin_SetResultOneOpcode144.c:
     complete
     .text       start:0x0206a320 end:0x0206a338
 
-src/main/func_0206a338.c:
+src/main/ScriptBuiltin_GetSceneUnitNameSourceCode.c:
     complete
     .text       start:0x0206a338 end:0x0206a370
 
