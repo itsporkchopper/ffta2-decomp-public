@@ -1,0 +1,24 @@
+field	EfxAux_ParseResource|field:Sub34.p|p	keyframeWords	keep	The original component reader allocates eight bytes per keyframe and the parser adjusts only each odd value word through this pointer.
+field	EfxAux_ParseResource|field:Sub34.c|c	keyframeCount	keep	The serialized count byte is stored at component+0xc and bounds the original keyframe-adjustment loop.
+type	EfxAux_ParseResource|type|Sub34	EfxAuxRotationXTrackPrefixView	keep	The private prefix is the first component of the rotation vector curve with only its pointer and byte count exposed.
+field	EfxAux_ParseResource|field:Obj.f0|f0	entryColorCurves	keep	The parser allocates 0x44 bytes per entry and the updater samples these curves before multiplying with the mapped playback color.
+field	EfxAux_ParseResource|field:Obj.f4|f4	playbackIndicesByColorEntry	keep	The original stores each mapping byte minus one and the updater reads it signed with only minus one skipping color evaluation.
+field	EfxAux_ParseResource|field:Obj.f8|f8	playbackRotationCurves	keep	The original updater evaluates the +8 vector-curve array and feeds its results to Mtx_BuildFromRotation.
+field	EfxAux_ParseResource|field:Obj.fc|fc	playbackScaleCurves	keep	The original updater evaluates the +0xc vector-curve array and forwards its XYZ results to MTX_ScaleApply44.
+field	EfxAux_ParseResource|field:Obj.f10|f10	playbackDepthSortCurves	keep	The +0x10 scalar tracks produce the +0x38 values passed through playback drawing to the depth-sort operand.
+field	EfxAux_ParseResource|field:Obj.f14|f14	playbackColorCurves	keep	The +0x14 curves are indexed by playback entry and their RGBA samples are multiplied with the corresponding entry-color sample.
+field	EfxAux_ParseResource|field:Obj.f18|f18	resourceKeysByPlaybackEntry	keep	The parser stores each byte minus one and original drawing reads it signed as the key passed to EfxAux_FindPlaybackResourceIndex.
+field	EfxAux_ParseResource|field:Obj.f1c|f1c	resourceCodes	keep	The parser preserves each resource code byte and the lookup compares it against the requested key plus one.
+field	EfxAux_ParseResource|field:Obj.f20|f20	spriteResources	keep	The parser fills these words from kind 0x50 resource lookups and the drawing path passes the selected word to EfxAux_DrawSpriteFrame.
+field	EfxAux_ParseResource|field:Obj.n24|n24	colorEntryCount	keep	The original byte at +0x24 controls the entry-color and mapping allocations and their parsing and evaluation loops.
+field	EfxAux_ParseResource|field:Obj.n25|n25	playbackEntryCount	keep	The original byte at +0x25 bounds the rotation, scale, scalar, color and resource-key playback arrays.
+field	EfxAux_ParseResource|field:Obj.n26|n26	resourceEntryCount	keep	The original byte at +0x26 bounds the resource-code and sprite-pointer allocations and resource lookup.
+type	EfxAux_ParseResource|type|Obj	EfxAuxParsedPlaybackResourceState	keep	The original allocates and clears the complete 0x44-byte playback state while the view retains its later buffers and controls as raw bytes.
+param	EfxAux_ParseResource|param:EfxAux_ParseResource|src	serializedCursor	keep	The original incoming r0 advances through all count-prefixed groups and receives the next unread address returned by each curve reader.
+param	EfxAux_ParseResource|param:EfxAux_ParseResource|flag	useTilePlaybackResources	keep	The original nonzero argument changes sprite resource selection and rotation-X values and the loader stores that result for the tile playback list.
+local	EfxAux_ParseResource|local:EfxAux_ParseResource:line37|i	entryIndex	keep	The index is reused across the count-bounded color, playback and resource loops and the final rotation adjustment.
+local	EfxAux_ParseResource|local:EfxAux_ParseResource:line38|q	rotationXKeyframeWords	keep	The pointer loads the first rotation-component keyframe storage whose odd words receive the original 0x1555 addition.
+local	EfxAux_ParseResource|local:EfxAux_ParseResource:line39|k	keyframeValueWordIndex	keep	The original computes twice the keyframe index plus one to select the value word of each eight-byte keyframe.
+local	EfxAux_ParseResource|local:EfxAux_ParseResource:line40|j	keyframeIndex	keep	The inner index increments once per eight-byte keyframe and is compared with the first rotation-component count byte.
+local	EfxAux_ParseResource|local:EfxAux_ParseResource:line41|o	playbackState	keep	The local retains the allocated 0x44-byte playback state through parsing and is returned as the function result.
+local	EfxAux_ParseResource|local:EfxAux_ParseResource:line114|s	rotationXTrack	keep	The local views the first component of each 0x34-byte rotation curve while the original adjusts its value words.

@@ -1,0 +1,24 @@
+type	Efx_DrawInstancesByType|type|O	EfxInstanceDrawAccessView	keep	This private partial instance view exposes the original linked-list, draw-gating and resource-context fields while retaining all unclassified ranges.
+field	Efx_DrawInstancesByType|field:O.f38|f38	transformListStorage	keep	Original drawing publishes instance+0x38 as the current transform list and its initializer clears the two words occupying this exact eight-byte field.
+field	Efx_DrawInstancesByType|field:O.f40|f40	firstTwoSequenceSlots	keep	The original sequence-slot context begins at instance+0x40 and this declaration covers only its first two pointer words while the remaining slots retain their original overlapping view.
+field	Efx_DrawInstancesByType|field:O.owner|owner	resourceGroup	keep	The original owner pointer becomes the current resource group and supplies the sequence, transform, node and element table addresses.
+field	Efx_DrawInstancesByType|field:O.h1e8|h1e8	updateDelayTicks	keep	The original draw loop skips nonzero +0x1e8 and the updater reduces this unsigned delay halfword by two with a clamp for values below two.
+field	Efx_DrawInstancesByType|field:O.f214|f214	drawTransformMatrix	keep	The original nonnull +0x214 pointer reaches G3_MultMtx43 before the optional reflection matrix is multiplied.
+field	Efx_DrawInstancesByType|field:O.b5|b5	mirrorDrawX	keep	Original bit five selects negative fixed-point X unity in the generated reflection matrix while leaving the Y decision independent.
+field	Efx_DrawInstancesByType|field:O.b6|b6	mirrorDrawY	keep	Original bit six selects negative fixed-point Y unity in the generated reflection matrix while leaving the X decision independent.
+field	Efx_DrawInstancesByType|field:O.b7|b7	drawingSuppressed	keep	The original bit-seven gate skips drawing and the named drawing-suppression setter writes exactly that same +0x228 mask.
+type	Efx_DrawInstancesByType|type|Reg	EfxDrawMatrixStackRegisterView	keep	This exact two-word volatile view spans the geometry matrix push and pop command registers accessed on every visited instance path.
+field	Efx_DrawInstancesByType|field:Reg.a|a	matrixPushCommand	keep	Original address 0x04000444 receives zero before each visited instance including paths that skip drawing.
+field	Efx_DrawInstancesByType|field:Reg.b|b	matrixPopCommand	keep	Original address 0x04000448 receives one after both skipped and drawn instances before the next list iteration.
+param	Efx_DrawInstancesByType|param:G3_MultMtx43|p	matrix43	keep	The original receiver emits the matrix multiply command and forwards this pointer to the 48-byte FIFO transfer.
+param	Efx_DrawInstancesByType|param:MTX_Scale43_|p	matrixOut	keep	The original Thumb receiver writes all twelve output matrix words with the three scale arguments on its diagonal and zero elsewhere.
+param	Efx_DrawInstancesByType|param:MTX_Scale43_|a	scaleXFx12	keep	The original scale writer stores this first signed argument at the X diagonal and drawing supplies positive or negative fixed-point unity.
+param	Efx_DrawInstancesByType|param:MTX_Scale43_|b	scaleYFx12	keep	The original scale writer stores this second signed argument at the Y diagonal and drawing supplies positive or negative fixed-point unity.
+param	Efx_DrawInstancesByType|param:MTX_Scale43_|c	scaleZFx12	keep	The original scale writer stores this third signed argument at the Z diagonal and this drawing path supplies fixed-point unity.
+param	Efx_DrawInstancesByType|param:Efx_CopyInstanceStateToContext|o	instance	keep	The original receiver copies the selected instance state, rotation and color inputs into the shared rendering context.
+param	Efx_DrawInstancesByType|param:Efx_DrawInstancesByType|idx	typeIndex	keep	The original argument indexes the instance-list heads and supplies the unchanged index-minus-one shift used by the drawing-mask gate.
+local	Efx_DrawInstancesByType|local:Efx_DrawInstancesByType:line42|n	instance	keep	This original list cursor supplies each instance gate, matrix operand and resource context before advancing to its saved successor.
+local	Efx_DrawInstancesByType|local:Efx_DrawInstancesByType:line43|nx	nextInstance	keep	The original loads the successor before any draw gate and uses it on both skipped and drawn paths.
+local	Efx_DrawInstancesByType|local:Efx_DrawInstancesByType:line44|p	resourceGroupBase	keep	This original local retains the owner pointer published as the current resource group and used to derive its resource table addresses.
+local	Efx_DrawInstancesByType|local:Efx_DrawInstancesByType:line45|buf	reflectionMatrix43	keep	The original 48-byte stack workspace receives the independent X and Y reflection scale matrix before G3_MultMtx43 reads it.
+local	Efx_DrawInstancesByType|local:Efx_DrawInstancesByType:line46|r	matrixStackRegisters	keep	This original local points at the exact push and pop register pair based at 0x04000444.

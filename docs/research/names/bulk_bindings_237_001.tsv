@@ -1,0 +1,6 @@
+field	Unit_RecordEquipmentRecoveryUse|field:B.f|f	equipmentRecoveryUsed	keep	The original OR sets only slot+0x14 mask0x8000 after eligibility succeeds and the cancellation path clears the same recovery-use bit.
+type	Unit_RecordEquipmentRecoveryUse|type|B	EquipmentRecoveryRecordBattleSlotView	keep	This partial slot view exposes the original recovery-use bit with its lower fifteen bits and preceding storage retained raw.
+param	Unit_RecordEquipmentRecoveryUse|param:Unit_CanTriggerEquipmentRecovery|o	unitAddress	keep	The original eligibility receiver checks this unit address for equipment0x189 and a clear recovery-use bit before recording proceeds.
+param	Unit_RecordEquipmentRecoveryUse|param:Unit_GetProperty|o	unitAddress	keep	The original property receiver reads the unit supplied at this address and returns its slot for selector one.
+param	Unit_RecordEquipmentRecoveryUse|param:Unit_GetProperty|k	propertyId	keep	The original property receiver dispatches this signed selector and the recorder supplies one for the battle slot.
+param	Unit_RecordEquipmentRecoveryUse|param:Unit_RecordEquipmentRecoveryUse|o	unitAddress	keep	The original incoming r0 supplies the unit whose use bit is guarded and recorded without executing a recovery action in this function.

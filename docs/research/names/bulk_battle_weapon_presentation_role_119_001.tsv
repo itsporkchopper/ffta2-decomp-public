@@ -1,0 +1,1 @@
+func	func_020758a4	BattleResult_UsesBasicAttackResourceRecovery	keep	Original wrapper requires ability0x31f and the item0x14 recovery predicate while its presentation caller separately enforces kind actor and channel guards before the decoded capped actor-resource additions.

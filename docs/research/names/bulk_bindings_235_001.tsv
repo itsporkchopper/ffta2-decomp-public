@@ -1,0 +1,5 @@
+field	Unit_ResetEquipmentRecoveryUse|field:B.f|f	equipmentRecoveryUsed	keep	The original BIC clears only slot+0x14 mask0x8000 which the eligibility predicate tests and the guarded recorder sets.
+type	Unit_ResetEquipmentRecoveryUse|type|B	EquipmentRecoveryResetBattleSlotView	keep	This partial slot view exposes the original one-bit recovery-use field and preserves its lower fifteen-bit carrier and opaque prefix.
+param	Unit_ResetEquipmentRecoveryUse|param:Unit_GetProperty|o	unitAddress	keep	The original property receiver treats this word as the unit address and selector one returns its battle-slot pointer.
+param	Unit_ResetEquipmentRecoveryUse|param:Unit_GetProperty|k	propertyId	keep	The original property receiver dispatches this signed selector and the reset path supplies one for the battle slot.
+param	Unit_ResetEquipmentRecoveryUse|param:Unit_ResetEquipmentRecoveryUse|o	unitAddress	keep	The original incoming r0 identifies the unit whose slot flag is cleared without introducing a null-slot guard.

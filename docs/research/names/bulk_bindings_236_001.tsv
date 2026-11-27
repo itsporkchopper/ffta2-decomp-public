@@ -1,0 +1,8 @@
+param	Unit_CanTriggerEquipmentRecovery|param:Unit_EquipmentArrayContainsId|o	unitAddress	keep	The original equipment receiver reads five halfwords at unit+0x44 from this unit address.
+param	Unit_CanTriggerEquipmentRecovery|param:Unit_EquipmentArrayContainsId|k	itemId	keep	The original equipment receiver compares this item ID against each equipment halfword and the predicate supplies 0x189 through the unchanged signed carrier.
+param	Unit_CanTriggerEquipmentRecovery|param:Unit_GetProperty|o	unitAddress	keep	The original property receiver reads the unit at this address and selector one yields its battle-slot pointer.
+param	Unit_CanTriggerEquipmentRecovery|param:Unit_GetProperty|k	propertyId	keep	The original property selector is one when this predicate queries the unit battle slot.
+param	Unit_CanTriggerEquipmentRecovery|param:BattleSlot_GetProperty|p	battleSlotAddress	keep	The original slot receiver reads the pointer returned by unit property one and property0x38 yields the full flags word at +0x14.
+param	Unit_CanTriggerEquipmentRecovery|param:BattleSlot_GetProperty|k	propertyId	keep	The original slot receiver uses this property selector and the helper supplies 0x38 before testing mask0x8000.
+param	Unit_CanTriggerEquipmentRecovery|param:fl|o	unitAddress	keep	The inline query passes this unit address through the slot lookup and tests only the original recovery-use bit.
+param	Unit_CanTriggerEquipmentRecovery|param:Unit_CanTriggerEquipmentRecovery|o	unitAddress	keep	The original predicate checks item0x189 first and queries the slot-use bit only on that successful equipment branch.

@@ -1,0 +1,19 @@
+field	Efx_InitializeMeshResourceDescriptor|field:In.a|a	resourceKeyId	keep	The original LDRSH from key+0 becomes descriptor+0xc and both lookup variants compare it as the first key component.
+field	Efx_InitializeMeshResourceDescriptor|field:In.b|b	resourceKind	keep	The original signed byte at key+2 selects kind 0x54 in the loader and becomes descriptor+0xe for payload dispatch.
+field	Efx_InitializeMeshResourceDescriptor|field:In.c|c	resourceId	keep	The original signed byte at key+3 becomes descriptor+0xf and both key lookup variants compare it as the final component.
+type	Efx_InitializeMeshResourceDescriptor|type|In	EfxResourceKeyRecord	keep	The original caller copies exactly four key bytes containing one signed halfword and two signed bytes before lookup and initialization.
+field	Efx_InitializeMeshResourceDescriptor|field:Out.f0|f0	nextResourceAddress	keep	The original clears descriptor+0 and the loader later writes that word when appending the next resource node.
+field	Efx_InitializeMeshResourceDescriptor|field:Out.f4|f4	previousResourceAddress	keep	The original clears descriptor+4 and the loader later installs the preceding resource node there.
+field	Efx_InitializeMeshResourceDescriptor|field:Out.fc|fc	resourceKeyId	keep	The initializer stores the signed first key halfword at +0xc and the reader forwards it into dependent texture lookup.
+field	Efx_InitializeMeshResourceDescriptor|field:Out.fe|fe	resourceKind	keep	The initializer stores the signed kind byte at +0xe and the original dispatcher routes kind 0x54 to the mesh reader.
+field	Efx_InitializeMeshResourceDescriptor|field:Out.ff|ff	resourceId	keep	The initializer stores the final signed key byte at +0xf and the lookup receivers compare that exact byte.
+field	Efx_InitializeMeshResourceDescriptor|field:Out.f20|f20	vertexDataAddress	keep	The reader installs copied or borrowed sixteen-byte vertex records at +0x20 and cleanup clears the same address word.
+field	Efx_InitializeMeshResourceDescriptor|field:Out.f24|f24	directionDataAddress	keep	The reader installs copied or borrowed sixteen-byte direction records at +0x24 and preparation copies those records into its direction buffer.
+field	Efx_InitializeMeshResourceDescriptor|field:Out.f28|f28	colorRgbaAddress	keep	The reader installs four-byte color entries at +0x28 and preparation passes them to Color_ModulateRgbaArray.
+field	Efx_InitializeMeshResourceDescriptor|field:Out.f2c|f2c	textureCoordinatePairsAddress	keep	The reader installs eight-byte texture-coordinate pairs at +0x2c while preparation retains its original color-count-based copy length.
+field	Efx_InitializeMeshResourceDescriptor|field:Out.f170|f170	vertexIndicesAddress	keep	The original reader allocates two-byte references for three vertices per triangle and four per quad at +0x170 and the draw path indexes vertices through them.
+field	Efx_InitializeMeshResourceDescriptor|field:Out.f180|f180	textureResourceIdsAddress	keep	The original reader stores byte IDs at +0x180 and uses each with kind 0x52 and the signed resource key for texture lookup.
+field	Efx_InitializeMeshResourceDescriptor|field:Out.f184|f184	textureResourceAddresses	keep	The original reader allocates the resolved texture-pointer table at +0x184 and cleanup frees it independently of the borrowed-payload flag.
+type	Efx_InitializeMeshResourceDescriptor|type|Out	EfxMeshResourceDescriptorAccessView	keep	The private view covers the original descriptor links, signed key and payload-address words while retaining unknown fields and gaps.
+param	Efx_InitializeMeshResourceDescriptor|param:Efx_InitializeMeshResourceDescriptor|o	meshResource	keep	The original r0 destination receives cleared links, copied key fields and cleared address words before the cleanup tail jump.
+param	Efx_InitializeMeshResourceDescriptor|param:Efx_InitializeMeshResourceDescriptor|i	resourceKey	keep	The original r1 points to the four-byte key read through LDRSH at +0 and LDRSB at +2 and +3.
