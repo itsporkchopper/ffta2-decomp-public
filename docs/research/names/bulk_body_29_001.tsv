@@ -1,0 +1,27 @@
+func	func_02021c4c	EfxCommon_GetScenePlaybackGate	keep	Returns the full gate initialized by EfxCommon_InitForScene and tested before type-2 scene instance drawing and updates.
+func	func_020249d4	BattleVisual_RequestUnitPairEffectResourceMode3	keep	Original tail forwarding requests resource 0xa7 with raw mode 3 and returns its handle to the named unit-pair script sequence.
+func	func_02024a34	BattleVisual_RequestUnitPairEffectResourceMode2	keep	Original tail forwarding requests resource 0xa7 with raw mode 2 and returns its handle to the alternate unit-pair script sequence.
+func	func_02042788	BattleVisual_AllocateAndFreeLargestHeap6Block	keep	The action-presentation wrapper passes heap 6 to the complete largest-size allocation-and-immediate-free helper, whose allocator uses its first operand as heap ID.
+func	func_020489bc	Palette_TintByGrayLevelToRgb31G10B0	keep	Forwards to Palette_TintByGrayLevel with tint 0x15f, whose BGR555 channel extraction yields red 31, green 10 and blue 0.
+func	func_020489dc	Palette_TintByGrayLevelToRgb20G31B10	keep	Forwards to Palette_TintByGrayLevel with tint 0x2bf4, whose BGR555 channel extraction yields red 20, green 31 and blue 10.
+func	func_020489fc	Palette_TintByGrayLevelToRgb20G10B31	keep	Forwards to Palette_TintByGrayLevel with tint 0x7d54, whose BGR555 channel extraction yields red 20, green 10 and blue 31.
+func	func_02048a1c	Palette_TintByGrayLevelToRgb31G20B10	keep	Forwards to Palette_TintByGrayLevel with tint 0x2a9f, whose BGR555 channel extraction yields red 31, green 20 and blue 10.
+func	func_0204ea78	Obj_SetTimedTextPauseFlag	keep	Writes the one-bit object flag set on entry to the timed text-pause state and cleared when its timer expires in Obj_StepWindowTextAndChoiceState.
+func	func_020573d0	ObjBounds_GetCenteredRectangleBuffer	keep	Returns the scratch rectangle buffer filled from ObjBounds rectangles with both corners translated by -128 and -96 before orthographic clipping.
+func	func_0206f2b8	SpriteResource_LoadArchiveIndexesThunk	keep	Original LDR/BX forwarding reaches the complete SpriteResource_LoadArchiveIndexes implementation that reads and retains both sprite archive indexes.
+func	func_0209176c	EventScript_SetSceneCheckResult	keep	Writes the complete byte read by EventScript_GetSceneCheckResult and cleared by EventScript_OpStartSceneRuntime.
+func	func_0209180c	EventScript_GetTransitionQueuedScriptId	keep	Reads the byte written by EventScript_SetTransitionQueuedScriptId and physically forwarded into EventScript_Enqueue during scene transition.
+func	func_02091934	EventScript_GetSceneResumeFlag	keep	Reads the same one-bit field written by EventScript_SetSceneResumeFlag, with original arithmetic shifts preserving signed true as -1.
+func	func_0209196c	EventScript_GetSkipSceneLocalResetFlag	keep	Returns the signed one-bit gate that EventScript_OpStartSceneRuntime tests before its conditional scene-local reset.
+func	func_02091984	EventScript_SetSkipSceneLocalResetFlag	keep	Writes the one-bit skip-reset gate set by PartyMenu return and cleared by EventScript_OpStartSceneRuntime after the guarded reset path.
+func	func_02091a6c	EventScript_GetWirelessOverlayResult	keep	Reads the complete word written by EventScript_SetWirelessOverlayResult and compared against the opcode immediate in func_0209f4d0.
+func	func_02091aac	EventScript_GetMenuUnitTemplateIndex	keep	Reads the complete index written by EventScript_SetMenuUnitTemplateIndex and used to select a template in MenuUnitList_InitializeTemplateUnit.
+func	func_02091acc	EventScript_GetPartyMenuRosterCopyComplete	keep	Returns the signed bit cleared when preparing the template-unit menu and set after PartyMenu_CopySelectedUnitToRoster copies and registers the unit.
+func	func_02093e18	EventScript_GetSavedEventFileIndexThunk	keep	Original LDR/BX forwarding reaches the saved-event-file-index getter and preserves its physical return despite the void C declaration.
+func	func_020d0f98	Title_CreateEffectInstanceHandle	keep	Original forwarding preserves all three operands and the effect handle while the title sequence supplies its retained matrix to EfxCommon_CreateInstanceHandle.
+func	func_020d3bc0	EventScript_GetSavedEventFileIndex	keep	Reads the saved-event-state u16 written by EventScript_SetSavedEventFileIndex and used as the event resource file index by resource reload selection.
+func	func_020f5624	MenuWidget_ClearEntryGroupMappingsAndResetCountdownThunk	keep	Original forwarding reaches the guarded group operation that clears member mappings, applies save operations and resets the group countdown.
+func	func_020f5eb8	MenuWidget_CollectFilteredTextContentIdsThunk	keep	Original LDR/BX forwarding preserves the filter, output buffer and limit operands and the count returned by MenuWidget_CollectFilteredTextContentIds.
+func	func_020fa8e0	BattleMapObject_ClearManagerState	keep	Clears exactly the 0x1e4-byte battle-context region whose entry slots and final list head are consumed by the named map-object manager functions.
+func	func_0210ce84	System_GetAgbCartridgeCompatibilityFlag	keep	Reads the signed byte set by the AGB maker/game compatibility check and tested by the title and compatibility-message paths.
+func	func_02113a94	EventScript_GetFirstSceneLoadParameterByte	keep	Original LDRB reads only byte zero of EventScript_GetSceneLoadParameters and returns it through the qualified value-query table entry.

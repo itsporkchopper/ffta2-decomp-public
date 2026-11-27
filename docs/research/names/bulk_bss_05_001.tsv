@@ -1,0 +1,19 @@
+data	data_021298e0	gEfxFirstLoadRequestSize	keep	Efx_GetLoadSize reads this entire four-byte first size field with a sixteen-byte request stride, without extending the existing allocation.
+data	data_021298e4	gEfxFirstLoadRequestBuffer	keep	Efx_GetLoadBuffer reads the complete first four-byte buffer pointer, with later sixteen-byte request slots outside this owner.
+data	data_0212edb8	gGraphicsWeatherPaletteTransformState	keep	Graphics_ConfigureScenePaletteTransform uses the complete second 32-byte transform record for the weather palette, channel buffers, output, address and flag.
+data	data_0212f154	gGraphicsHeapDescriptors2Through10	keep	The 180-byte owner starts forty bytes after gHeaps and contains exactly nine complete twenty-byte descriptors initialized as heap IDs two through ten.
+data	data_0212f25c	gGraphicsSubBgBlankTileBuffer	keep	GraphicsHeap_Init clears all thirty-two bytes and queues that entire buffer as a blank sub-background character tile.
+data	data_0213038c	gMenuGraphicsUpperSubDisplayTextTilemapBackup	keep	FinishAndUploadSharedResources copies all 384 bytes from the tilemap template and UploadUpperSubDisplayTextTilemap restores them to sub-BG0.
+data	data_021306dc	gMenuGraphicsUnitListTransitionPayload	keep	StartUnitStripUnitListTransition and UpdateUnitStripState account for the full ninety-six bytes as twelve unit words, nine target-order words and twelve flag bytes.
+data	data_02130740	gMenuGraphicsFirstQueuedUnitStripShiftMode	keep	UpdateUnitStripState reads this complete first queued mode word and passes it to the direction switch in ShiftUnitStripEntries.
+data	data_02130744	gMenuGraphicsFirstQueuedUnitStripShiftUnits	keep	ShiftUnitStripEntries consumes all nine words of the first queued unit array passed from UpdateUnitStripState.
+data	data_02130768	gMenuGraphicsFirstQueuedUnitStripShiftStepCount	keep	UpdateUnitStripState reads the complete byte as the first request step count for its triangular increment and final-step comparison.
+data	data_02130be7	gMenuGraphicsUnitStripMarkerState	keep	DrawUnitStripAndPreviews uses all four bytes as marker count, position, signed direction and target, with following flags outside this allocation.
+data	data_02131198	gHitRectsIndexedStorage	keep	HitRects_InitIndexedStorage addresses 0x144-byte records and HitRects_Init clears each complete record, exactly two within the 0x288-byte owner.
+data	data_021316b8	gUiWindowNumericWindows	keep	FindNumericWindowByKind reads both pointers and RegisterNumericWindow writes the same slots at gResourceLoadBufferLoadingMask plus four and eight bytes.
+data	data_02131b4c	gMenuGraphicsSubScreenCounterValues	keep	RunSubScreenMenuTask initializes all four bytes to one hundred and mirrors all four saved counter bytes into them.
+data	data_02131b84	gTextSubstitutionToken36MessageId	keep	Text_ResolveSubstitution case thirty-six loads this entire halfword as the message ID passed to Msg_GetString.
+data	data_02131cd0	gTextSubstitutionToken16Value	keep	Text_ResolveSubstitution case sixteen passes this complete word to numeric formatting, whose type-two path reads a signed thirty-two-bit operand.
+data	data_02132262	gMenuGraphicsSubBgPaletteCycleRepeatColors	keep	RunSubTilemapSceneTask copies all thirty palette bytes here as the second repeated block used by the shifted fifteen-color palette window.
+data	data_021322e8	gMenuGraphicsSubBg0TilemapScreenOffset	keep	The four-byte owner is the first tilemap record screen-offset field initialized to minus one and used by the sub-BG0 upload and release paths.
+data	data_021322ec	gMenuGraphicsSubBg0TilemapHeapAndFlags	keep	The eight-byte owner is exactly the first sub-BG0 tilemap record heap word and flag carrier interpreted by FinishTilemapLoad and ReleaseSubBgTilemap.

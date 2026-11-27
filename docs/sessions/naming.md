@@ -19,18 +19,18 @@ evidence. Confirm each name against source and original behavior.
 Only the integrator runs names.py lint and rename.py apply. Screen carryovers against the live registry before counting them.
 Resolve cross-overlay warnings and duplicates before one combined apply.
 Commit the five-column verify tables under docs/research/names/.
+Refresh the shared build/asm_ref from the renamed config before selftest.
 Run one tools/selftest.sh and check its exit before committing tools.
 Commit tools and docs separately from src. Run one tools/land.sh gate
 without pushing. Keep the verdict rows as the durable evidence.
 
-The first twenty-seven landings covered 3920 verified aliases.
-The twenty-eighth adds 32 functions, 7 initialized objects,
-73 intact BSS objects and 30 scoped bindings. The tree has
-8713/9968 global names and 11891 scoped bindings.
+The first twenty-eight landings covered 4032 verified aliases.
+The twenty-ninth adds 100 functions, 11 initialized objects,
+28 intact BSS objects and 28 scoped bindings. The tree has
+8852/9968 global names and 11919 scoped bindings.
 Verdict tables are under docs/research/names/. Use rebind.py for scoped maps.
 
-The next wave has 34 refreshed functions in bulk_body_28/, 44 simple
-bodies in bulk_body_29/, 35 functions in bulk_call_graph_03/, and 67 intact
-BSS candidates in bulk_bss_05/. Run names.py stale before assigning packs.
-OV000 has one held duplicate RNG function awaiting a specific name.
-The five OV006/010/015 initialized data holds still need fuller evidence.
+The next wave has 82 dispatch targets in bulk_table_roles_01/, 46
+functions with named users in bulk_body_31/, and eight data objects in
+bulk_data_18/. Run names.py stale before reuse. OV000 has one held
+duplicate RNG function. Five OV006/010/015 data holds need fuller evidence.

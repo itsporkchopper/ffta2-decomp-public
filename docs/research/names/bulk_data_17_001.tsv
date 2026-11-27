@@ -1,0 +1,11 @@
+data	data_0211c604	gScriptMovementTileInteractionQueryArgumentFormat	keep	The eight-byte original owner contains two integer argument directives and its existing zero suffix, and QueryMovementTileInteractionStatus supplies exactly two output addresses to ScriptVm_ReadArguments.
+data	data_ov000_01fffd04	gGraphicsQuadViewEyePosition	keep	InitializeCommandContext copies all twelve original bytes into the eye-position argument used by LookAt to construct gGraphicsQuadViewMatrix.
+data	data_ov000_01fffd10	gGraphicsQuadViewUpVector	keep	InitializeCommandContext copies all twelve bytes into the up-vector argument used by LookAt to construct gGraphicsQuadViewMatrix.
+data	data_ov000_01fffd1c	gGraphicsDepthScaledViewEyePosition	keep	InitializeCommandContext uses the entire twelve-byte eye vector for the LookAt result subsequently stored and Z-scaled as gGraphicsDepthScaledViewMatrix.
+data	data_ov000_01fffd28	gGraphicsDepthScaledViewUpVector	keep	InitializeCommandContext uses the complete twelve-byte up vector in the LookAt result subsequently Z-scaled as gGraphicsDepthScaledViewMatrix.
+data	data_ov000_01fffd34	gGraphicsOrthographicQuadDepthOffsets	keep	QueueOrthographicTexturedQuad copies all four original words and adds the selected word to translation component Z before G3_MultTransMtx33.
+data	data_ov000_01fffd44	gGraphicsClippedQuadDepthOffsets	keep	QueueOrthographicTexturedQuadWithRectExclusions copies all four original words and adds the indexed offset to translation Z before generating excluded-rectangle quad commands.
+data	data_ov000_01fffd54	gGraphicsMapRelativeViewEyeTemplate	keep	SetMapRelativeViewMatrix copies the whole twelve-byte eye template and conditionally substitutes map-relative X and Y before LookAt.
+data	data_ov000_01fffd60	gGraphicsMapRelativeViewUpTemplate	keep	SetMapRelativeViewMatrix copies the whole twelve-byte up template and replaces X and Y with angle-derived values before LookAt.
+data	data_ov000_01fffd6c	gGraphicsProjectionOffsetViewEyeTemplate	keep	SetProjectionOffsetViewMatrix copies all twelve eye-template bytes and subtracts scaled projection offsets from X and Y before LookAt.
+data	data_ov000_01fffd78	gGraphicsProjectionOffsetViewUpTemplate	keep	The released ELF owner is exactly twelve bytes, all copied as the up template before angle-derived X and Y replacement in SetProjectionOffsetViewMatrix.

@@ -1,0 +1,10 @@
+func	func_020ee21c	BattleScriptNative_Op731ReturnTwo	keep	The original secondary-native table maps opcode 0x731 to this distinct callback, whose entire original body returns two.
+func	func_020ee234	BattleScriptNative_Op733ReturnTwo	keep	The original secondary-native table maps opcode 0x733 to this distinct callback, whose entire original body returns two.
+func	func_020ee23c	BattleScriptNative_Op734ReturnTwo	keep	The original secondary-native table maps opcode 0x734 to this distinct callback, whose entire original body returns two.
+func	func_020f20c0	MenuWidget_EvaluateSavedByteChoices	keep	The evaluator compares saved byte variable 0x15 against enabled choice codes, returning one for a match, zero for selected nonmatches and two for null or unselected input.
+func	func_020f216c	MenuWidget_StateMatchesFilterMask	keep	The original eight-byte-stride tables pair states one through three with mask bits one, two and four, as used by both text-content and message-image filters.
+func	func_020f5f60	MenuWidget_HasMessageImageMatchingFilter	keep	The complete body requests at most one filtered message-image ID with a null output and returns whether the collected count equals one.
+func	func_020f5f80	MenuWidget_CollectFilteredMessageImageIdsThunk	keep	The original LDR-ip/BX-ip veneer forwards all incoming arguments and the count returned by MenuWidget_CollectFilteredMessageImageIds unchanged.
+func	func_020f6050	MenuWidget_AssignMessageImageOrderIfAbsentAndSetFlag	keep	The body passes the same ID first to AssignMessageImageOrderIfAbsent and then to the saved-flag helper, whose own guard rejects IDs at or above 128.
+func	func_020f6068	MenuWidget_ClearMessageImageOrderAndFlagThunk	keep	The original LDR-ip/BX-ip veneer preserves the incoming ID and physical r0 result of ClearMessageImageOrderAndFlag without adding behavior.
+func	func_021134fc	EventScript_QueryUnitOrSceneCondition	keep	The registered EventScript conditional-branch handler calls this selector dispatcher of unit flags, roster presence, equipment, scene results and battle counts, with unknown selectors returning zero.
