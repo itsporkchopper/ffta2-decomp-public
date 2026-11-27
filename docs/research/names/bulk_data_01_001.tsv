@@ -1,0 +1,10 @@
+data	data_02119b80	gQuaternionLookAtUpVector	keep	The full linked 12-byte vector is copied and passed as the up operand to Quaternion_FromLookAtFx32 and MTX_LookAt.
+data	data_0211a220	gSceneUiCameraTarget	keep	Scene_DrawUiTask copies all 12 linked bytes into the target operand of its look-at matrix call.
+data	data_0211a22c	gSceneUiCameraUpVector	keep	Scene_DrawUiTask copies all 12 linked bytes into the up-vector operand of its look-at matrix call.
+data	data_0211a964	gUiObjOrthographicCameraTarget	keep	The orthographic root-tree renderer copies this complete 12-byte vector as its look-at target.
+data	data_0211a970	gUiObjOrthographicCameraUpVector	keep	The orthographic root-tree renderer copies this complete 12-byte vector as its look-at up operand.
+data	data_0211b054	gUiWindowNumberPairTransitionPreset	keep	The number-pair handler copies the complete 16-byte preset into the two eight-byte transition descriptors.
+data	data_0211b104	gUiWindowUnitSummaryTransitionPreset	keep	The unit-summary handler copies the complete 16-byte preset into the two eight-byte transition descriptors.
+data	data_0211b198	gBattleVisualArrowDirectionByAngleSector	keep	The atan2 result is rounded and quantized to indexes 0 through 15 across the entire linked direction table.
+data	data_0211b858	gItemSelectCategoryPanelTransitionPreset	keep	The category-panel handler copies the complete 16-byte preset into the two eight-byte transition descriptors.
+data	data_0211b8b8	gItemSelectCategoryOrder	keep	The category-list builder copies all eight linked bytes and uses every byte in sequence as a category selector.

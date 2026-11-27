@@ -1,0 +1,40 @@
+func	func_02022914	EfxAux_DrawSpriteFrame	keep	Resolves the playback node's flagged sprite frame and texture descriptor, modulates RGBA and queues its textured four-vertex primitive.
+func	func_02022f10	EfxAux_GetIndexedMagicResourceId	keep	Returns table data_021197f0 at the supplied one-based index, whose physical result both consumers pass to Efx_RequestMagicResource.
+func	func_02024e08	EfxPool_CreateSharedEfxInstance	keep	Builds a pool request from the shared handle, initializes its external alpha byte to 31 and creates the instance under the existing nonzero-handle guard.
+func	func_020261f4	EfxPool_AppendAttachmentTile	keep	Stores the selector and tile bytes in the first empty three-byte attachment slot, returning failure for an invalid selector or full eight-slot table.
+func	func_02027ee4	Efx_DisableMapCutoutsAfterDelayTask	keep	The installed task invokes its yield callback with 60 and then disables map rectangle cutouts.
+func	func_0202b9e4	EfxElementResource_RelocateOrthographicComponentCurves	keep	The kind-0xa2 relocator processes the two curve/component groups consumed by the matching orthographic renderer and returns resource+0x3b0.
+func	func_02031dbc	EfxElement_DrawOrthographicComponents	keep	Evaluates the two components' texture, transform and color channels and submits orthographic quads with the original optional rectangle exclusions.
+func	func_02032ce4	EfxElement_UpdateMeshCurvesAndTransform	keep	The kind-5 initializer and updater use this evaluator to update mesh color, transform, parent/world positions and activation slots.
+func	func_02032f64	EfxElement_DrawMeshComponents	keep	The kind-5 draw handler prepares component texture/color/UV state and selected mesh resources before invoking the mesh submission routine.
+func	func_020337e8	EfxElement_UpdateSpriteCurvesAndTransform	keep	The kind-2 initializer and updater use this evaluator for position, rotation, scale, delayed color and parent-transform state.
+func	func_02033a34	EfxElement_DrawSpriteResource	keep	The kind-2 renderer resolves a direct or sequence-driven sprite frame, submits it and conditionally releases completed elements under the original flags.
+func	func_0203407c	Efx_GetSpriteFrameByIndex	keep	Selects the indexed flagged sprite frame with the original clamp, wrap or terminating mode and returns null when no matching frame exists.
+func	func_0203412c	Efx_GetSpriteFrameTextureInfo	keep	Uses the frame's descriptor index to copy texture/palette addresses, format and size exponents into the output record.
+func	func_02035660	Efx_DrawTexturedMeshResource	keep	Prepares or interpolates mesh geometry and color data, adjusts UVs and queues textured triangle and quad primitives under the original draw gates.
+func	func_02036c8c	Efx_SetTextureResourceHeapId	keep	Stores the heap ID used by Efx_QueueTextureResourceUploads for texture allocation while that uploader retains its separate palette heap.
+func	func_020373a4	Efx_GetSpriteSequenceEntryAtTime	keep	Walks timed sprite-sequence entries with accumulated durations, jumps and the original clamp/loop/null modes to select the entry at the supplied time.
+func	func_0203761c	EfxCommand_ExecuteTimedEvents	keep	Scans event timestamps against the current playback time and dispatches callbacks, audio, nested effects, color, camera and fade commands with context restoration.
+func	func_02045f50	Battle_BuildAbilityTileList	keep	Counts or writes tile-coordinate pairs selected by ability/item geometry and special lists for highlighting, action and AI callers.
+func	func_020477b8	Battle_RequestFirstCachedOrderUnitPreviewAndWait	keep	Waits for unit selection to become idle, requests the first cached-order unit preview and waits for selection to become idle again.
+func	func_02058160	UnitActor_FindAnimationListNodeByKey	keep	Walks the animation-node list and returns the first node with a nonnull animation record whose key matches the requested value.
+func	func_0205cc84	Unit_IsTileTraversable	keep	Obtains the unit movement descriptor and calls the terrain traversal predicate, with original ASM preserving that predicate's physical r0 despite the void C view.
+func	func_02060588	UnitActorManager_UpdateMovementAvoidanceOffsets	keep	Computes nearby actors' movement-avoidance offsets around the active path tile and restores them as the moving actor passes.
+func	func_02061190	Battle_BuildUnitOrderWithDefaultCost	keep	Forwards the four order-building arguments with both additional filters zero and initial cost 50.
+func	func_02061488	Battle_RebuildUnitOrderList	keep	Rebuilds the manager's order list through the original flag-dependent paths and returns whether its first entry is nonzero.
+func	func_02063674	Unit_ClearFlagsBlockedByReactionAbility	keep	Clears each of 73 unit flag bits whose corresponding odd constraint bit is set in the reaction ability's constraint table.
+func	func_020675f0	Battle_RefreshCurrentUnitOrderStrip	keep	Clears an invalid current unit or rebuilds its order list and conditionally recenters the unit-order strip.
+func	func_02068dfc	ScriptBuiltin_EnsureUnitTileSearchRequest	keep	For an existing actor without a search request, allocates and initializes the unit's tile-search request and enqueues it.
+func	func_020691e8	ScriptBuiltin_ResetCommandsAndRebuildUnitOrder	keep	Resets action commands, sets order cost 50 and writes the rebuilt order-list nonempty result to the VM result field.
+func	func_020692bc	ScriptBuiltin_RunUnitMovementSelectionAndInteractions	keep	Runs movement selection with six script operands and conditionally processes the chosen unit's tile interactions and follow-up updates on a nonzero result.
+func	func_0206a234	ScriptBuiltin_SetTileHighlightCode	keep	Reads three VM arguments, narrows them to bytes, sets the tile highlight code and enables highlight drawing.
+func	func_0206a3e4	ScriptBuiltin_QueryNumberPairLifecycleCode	keep	Derives the VM result from the number-pair lifecycle code while retaining the original fallthroughs and unchanged result for unhandled codes.
+func	func_0206b0bc	ScriptBuiltin_RunUnitBattleScript	keep	Loads the local battle-script runtime, invokes its unit entry function after the load wait, releases it and conditionally sets the existing context flag.
+func	func_0206b300	ScriptBuiltin_SetCursorHeightWindowEnabled	keep	Enables the cursor-height window for a nonzero VM operand and otherwise invokes the paired disable-and-hide operation.
+func	func_0206b3a4	ScriptBuiltin_TryShowUnitMessageAndWait	keep	Checks unit-message eligibility, starts its task when eligible and yields until that task is absent.
+func	func_0206c0a0	ScriptBuiltin_GetEntrySlotFormationPosition	keep	Reads the slot argument and two output-variable pointers, then writes the byte formation coordinates returned by Battle_GetEntrySlotFormationPosition.
+func	func_0206c388	ScriptBuiltin_TryProcessUnitTileInteractions	keep	Tests the unit footprint for pending interactions, writes the test result to the VM and processes interactions only when that test succeeds.
+func	func_0206d6d8	Battle_DisableCursorHeightWindow	keep	Clears the cursor-height enable bit and requests hiding of its fixed-point window only outside lifecycle states 0 and 6.
+func	func_0206e510	UnitActor_GetWorkingEntryAnimationId	keep	Maps the supplied mode and variant to the animation ID consumed by UnitActor_ConfigureWorkingEntryAnimationByUnit.
+func	func_020767a0	Battle_QueueUnitTileInteractions	keep	Appends a pending unit-interaction record only when the unit footprint contains an eligible unprocessed map-object entry.
+func	func_0207680c	Battle_ProcessQueuedUnitTileInteractions	keep	Consumes queued unit records, visits their footprint map objects once and emits calculated interaction result data while retaining the original flag and reaction policies.

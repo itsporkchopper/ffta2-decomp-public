@@ -1,0 +1,15 @@
+data	data_02119cf8	gUnitActorDefaultFrameSequence	keep	The full 20-byte initialized owner holds four frame/duration entries and a sentinel used by both frame-sequence consumers when flag 2 is clear.
+data	data_02119d0c	gUnitActorAlternateFrameSequence	keep	The full 20-byte initialized owner holds the alternate four frame/duration entries and sentinel selected by both consumers when flag 2 is set.
+data	data_0211a18c	gGraphicsTransferOperations	keep	All 37 words of the 148-byte owner resolve through exact qualified relocations to transfer operations selected and invoked by GraphicsTransfer_ExecuteEntry.
+data	data_0211a29c	gMapTextureFormatMap	keep	Both map texture setup consumers index the full eight-word format map and use its values in geometry texture or palette configuration.
+data	data_0211a2bc	gMapTextureWidthCodes	keep	The eight-word owner maps detected width-bit positions to the texture-width codes used in the texture image parameter register.
+data	data_0211a2dc	gMapTextureHeightCodes	keep	The eight-word owner maps detected height-bit positions to the texture-height codes used in the texture image parameter register.
+data	data_0211a9d4	gUiObjUpdateMessageTemplate	keep	UiObj_UpdateTreesAndReleasePending copies the entire 12-byte message-8 template before dispatching it to eligible roots and descendants.
+data	data_0211b0b0	gUiTextPanelNonzeroSelectorTransitionPreset	keep	UiTextPanel_HandleMessage selects this full 16-byte transition descriptor pair when its stored signed selector is nonzero.
+data	data_0211b0c0	gUiTextPanelZeroSelectorTransitionPreset	keep	UiTextPanel_HandleMessage selects this distinct full 16-byte transition descriptor pair when its stored signed selector is zero.
+data	data_0211b134	gUiWindowNumericVariantElementIds	keep	The numeric-window handler indexes all four words as layout element IDs and sets visibility according to its selected variant.
+data	data_0211b144	gUiWindowNumericTransitionPreset	keep	The numeric-window handler copies all 16 preset bytes, optionally adjusts the two local duration fields and configures both transition slots.
+data	data_0211b188	gUiSequenceCommonSoundBankMasks	fix	All four words are bitmasks 1/2/4/8 passed to Sound_HasCommonBank, which tests selected bits against the common sound-player slots.
+data	data_0211b61a	gUiWindowUnitGrowthResultTransitionPreset	keep	The growth-result handler copies the complete 16-byte transition preset and passes both eight-byte descriptors to UiObj_ConfigureTransitions.
+data	data_0211b898	gItemSelectListPanelTransitionPreset	keep	The item-list handler copies the complete 16-byte preset and configures its panel transitions without including the adjacent help-panel storage.
+data	data_0211b8c0	gSystemOptionsMenuMessageTableStorage	keep	System_RunOptionsMenu copies all 32 bytes and uses the four records' message IDs for option text while leaving each unconsumed carrier halfword unclassified.

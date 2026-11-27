@@ -1,0 +1,42 @@
+func	func_020c3cd4	Battle_ResetCurrentActionCommands	keep	Forwards the current Battle_GetContext result directly to Battle_ResetActionCommands and returns its existing physical result.
+func	func_020c4bec	Battle_AllocateAiPositionCandidate	keep	Returns the next eight-byte AI position record and increments its count only below the original 512-record limit.
+func	func_020c59e4	Battle_BuildAiSelfTargetPositionCandidates	keep	The self-target dispatch paths build a scored target grid and append valid movement/target position pairs with their original tie bytes.
+func	func_020c5ddc	Battle_BuildAiAbilityTargetPositionCandidates	keep	Checks the ability/unit record and dispatches to the appropriate position builder under the existing self-target and raw-flag gates.
+func	func_020c670c	Battle_BuildAiActionCandidatesForUnits	keep	Traverses battle units and listed abilities to reuse or construct linked action records, calculate their outcomes and return the linked candidate count.
+func	func_020c7c4c	Battle_GetAiAbilityEvaluationFlags	keep	Returns the evaluation halfword populated by Battle_BuildUnitAiAbilityEvaluationRecords during unit AI initialization.
+func	func_020c7f58	Battle_SelectAiAbilityTargetPosition	keep	Builds and sorts ability-position candidates, tests target occupancy and movement reachability and returns the original selection or fallback status.
+func	func_020c82bc	Battle_SelectAiActionAbilityAndPosition	keep	Scans readable action candidates, selects an ability and movement/target positions and retains the candidate limit and fallback result codes.
+func	func_020c96dc	Battle_SelectAiActionForTargetUnit	keep	Filters the target unit's action records, tries their ability positions and returns the existing selected-action or fallback movement status.
+func	func_020c9ef4	Battle_GetCurrentAiAbilityList	keep	Returns the selected workspace's ability list, which the filtered-list builder populates and the listed-ability accessor traverses.
+func	func_020ca0dc	Battle_GetCurrentAiActionList	keep	Returns the selected workspace's linked action-list storage used by the action readers, scorers and candidate builders.
+func	func_020ca0f8	Battle_FindAiAbilityUnitRecordInList	keep	Searches stored action records for the supplied ability halfword and unit value and returns the matching record or null.
+func	func_020caa84	WorldMap_ExitAndRequestScene	keep	Unloads the world-map area and overlay, exits its runtime, conditionally releases Auction tables and requests the destination scene without returning.
+func	func_020cb248	SystemData_GetEntryResourceRecord	keep	Returns the clamped eight-byte table-10 record whose first halfword supplies the entry resource-pair key to entry and scene loaders.
+func	func_020cb37c	SystemData_GetEntryGridCellRecord	keep	Returns the clamped four-byte table-15 record consumed as entry-grid column, row and cell flags.
+func	func_020cb494	SystemData_GetUnitTypeRequirementRecord	keep	Returns the clamped twelve-byte table-19 record used by unit-type compatibility tests for type, data-group and template constraints.
+func	func_020cb59c	SystemData_GetUnitFlagRecord	keep	Returns the clamped eight-byte table-21 record used by unit-flag palette, sprite-resource and render-mode consumers.
+func	func_020cbc98	ScriptBuiltin_DispatchUnitDataQueries	keep	Handles explicit unit-data query IDs by reading a unit and storing Unit_GetDataProperty in the VM result, delegating other IDs unchanged.
+func	func_020df2a0	UiWindow_GetUnitSummaryRowItemAndFlag	keep	Returns the unit-summary row's stock item or sentinel and writes its separate flag from the original battle-slot property tests.
+func	func_020e3088	UiWindow_HandleResourceRequestDisplayMessage	keep	The UiObj handler loads display resources, initializes playback when ready, advances or loops its timer and cleans up tasks, text and buffers.
+func	func_020e5238	ResourceLoad_GetSoundPlayerByKey	keep	Returns the type-eight keyed resource payload that its callers pass directly to SndPlayer_Start and SndPlayer_FadeVolume.
+func	func_020e7098	UnitActor_RequestStatusIconFadeOut	keep	Writes mode one, which the status-icon updater consumes to decrease the polygon alpha toward its original minimum.
+func	func_020e70ac	UnitActor_RequestStatusIconFadeIn	keep	Writes mode two, which the status-icon updater consumes to increase polygon alpha to 31 before clearing the mode.
+func	func_020e70fc	UnitActor_RequestStatusIconSelectionRebuild	keep	Sets the pending flag consumed and cleared when the status-icon updater rebuilds active actors' icon selections.
+func	func_020ea920	Graphics_ExchangeDisplayLineList	keep	Exchanges the display-instance line-list pointer used by Text_SetLineListEntry and installed from Text_InitLineList by display initialization.
+func	func_020ef63c	Unit_CheckEquipmentForTemplateAndType	keep	Checks five equipment slots against template/type item constraints and equipment conflicts while preserving the original mask and reordered-slot behavior.
+func	func_020f0338	EfxElement_UpdatePositionHistoryAndChannels	keep	Evaluates and transforms the element position, shifts and samples position history, updates channels and processes activation slots.
+func	func_020f4f20	MenuWidget_GetSavedEntryStateOrder	keep	Returns the saved order byte assigned by entry-state transitions and consumed by the halfword-content order sort.
+func	func_020f4f30	MenuWidget_GetSavedEntryDisplayValue	keep	Returns the saved byte displayed in entry value rows and used by composite choice messages without assigning it a narrower gameplay quantity.
+func	func_020f51f8	MenuWidget_HasAlternateEntryGridMessage	keep	Tests the bounded entry record's alternate-message marker, which selects the message-table row in the grid-entry request builder.
+func	func_020f52dc	MenuWidget_CollectFilteredEntryIdsThunk	keep	The original LDR-ip/BX-ip thunk forwards all physical arguments to the filtered halfword entry-ID collector.
+func	func_020f560c	ClanPub_AssociateSlotObjectsWithEntry	keep	The original LDR-ip/BX-ip thunk forwards the entry ID and slot-object array to the setter that marks each object's entry association.
+func	func_020f710c	MenuWidget_EnsureDefaultNumericWindow	keep	Creates the default numeric window only when absent, selects its existing style from host state and sets the draw priority.
+func	func_020f76e4	MenuWidget_AdvanceTimedMessageAndApplyActions	keep	Advances the timed-message page, performs the selected raw entry actions and conditionally requests default numeric-window closure.
+func	func_020f872c	MenuWidget_GetHostListView	keep	Resolves the active host's mode to the stored list-view byte used by the list handler and content sorter.
+func	func_020fa7c8	BattleMapObject_NormalizeAuxPlaybackSelector	keep	Preserves auxiliary playback selector values one through four and maps every other value to one.
+func	func_020fb1b0	BattleMapObject_RunUnitHideAndItemDrops	keep	Runs eligible unit hide/effect sequences, appends generated item records, requests inventory increments and waits for the drop renderer before cleanup.
+func	func_020fd074	UiWindow_CreateSegmentedPageRequest	keep	Formats the current page, creates its segmented-text request and resets timing with the original optional sound behavior.
+func	func_02105844	MenuWidget_ProcessCompositeGridSelection	keep	Commits composite content-selection results or cycles and reconfigures the entry grid while preserving the retained page selection.
+func	func_021064cc	MenuWidget_GetCompositeListView	keep	Returns the active composite host's stored list view for modes two or five, matching its setter and list-sort consumers.
+func	func_0210d03c	SaveMenu_ReadBackupBlocking	keep	Locks backup access, issues the read and follow-up stream commands and yields until completion before returning the original result status.
+func	func_0210d16c	SaveMenu_WriteBackupBlocking	keep	Locks backup access, issues the write stream command and yields by callback or VBlank until completion before returning the original result status.
