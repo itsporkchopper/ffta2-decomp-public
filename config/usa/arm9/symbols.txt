@@ -8166,10 +8166,11 @@ gAuctionFirstBidderSlotValue0 kind:bss addr:0x021318ac
 gAuctionFirstBidderSlotValue1 kind:bss addr:0x021318ad
 gAuctionFirstBidderSlotValue2 kind:bss addr:0x021318ae
 gAuctionFirstBidderSlotValue3 kind:bss addr:0x021318af
-data_021318b0 kind:bss addr:0x021318b0
-data_021318b1 kind:bss addr:0x021318b1
-data_021318b2 kind:bss addr:0x021318b2
-data_021318b3 kind:bss addr:0x021318b3
+gAuctionFirstBidderSlotValue0Snapshot kind:bss addr:0x021318b0
+gAuctionFirstBidderSlotValue1Snapshot kind:bss addr:0x021318b1
+gAuctionFirstBidderSlotValue2Snapshot kind:bss addr:0x021318b2
+gAuctionFirstBidderSlotValue3Snapshot kind:bss addr:0x021318b3
+data_021318b4 kind:bss addr:0x021318b4
 gAuctionBidderResultFlags kind:bss addr:0x021318e0
 gAuctionFirstBidderId kind:bss addr:0x021318e4
 data_021318e5 kind:bss addr:0x021318e5
@@ -8315,7 +8316,7 @@ gItemInfoDetailTextHandleSlot7 kind:bss addr:0x02132bf4
 gItemInfoDetailTextHandleSlot8 kind:bss addr:0x02132bf8
 gItemInfoDetailTextHandleSlot9 kind:bss addr:0x02132bfc
 gItemInfoDetailCachedMessageIds kind:bss addr:0x02132c00
-data_02132c14 kind:bss addr:0x02132c14
+gItemInfoViewLayoutPrefix kind:bss addr:0x02132c14
 data_02132c76 kind:bss addr:0x02132c76
 data_02132c82 kind:bss addr:0x02132c82
 data_02132c8a kind:bss addr:0x02132c8a
