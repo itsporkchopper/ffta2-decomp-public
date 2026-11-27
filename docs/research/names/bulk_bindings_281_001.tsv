@@ -1,0 +1,31 @@
+type	EfxElement_EvaluateBg3Curves|type|V	EfxBg3CurveVectorCarrier	keep	The original copies all four words of each vector result while the position, rotation and scale receivers interpret XYZ and retain the raw fourth word.
+field	EfxElement_EvaluateBg3Curves|field:K.b2|b2	multiplyBaseScale	keep	The original resource byte bit two gates rounded componentwise fixed-point multiplication of evaluated scale by base scale.
+field	EfxElement_EvaluateBg3Curves|field:K.b3|b3	addBaseRotation	keep	The original resource byte bit three gates adding the base rotation vector to the evaluated rotation vector.
+type	EfxElement_EvaluateBg3Curves|type|K	EfxBg3CurveResourceFlagsView	keep	The private resource prefix retains the original byte widths, opaque leading bytes and two unnamed low bits beside the proved scale and rotation controls.
+param	EfxElement_EvaluateBg3Curves|param:Curve_EvaluateVector|k	vectorChannel	keep	The original vector evaluator reads this three-axis descriptor and returns a four-word carrier whose fourth word remains unclassified.
+param	EfxElement_EvaluateBg3Curves|param:Curve_EvaluateVector|n	evaluationIndex	keep	The original vector calls pass the element evaluation index at offset 0x28 as the signed sample argument.
+param	EfxElement_EvaluateBg3Curves|param:Vec3_AddTo|a	destination	keep	The original addition receiver overwrites the first pointer XYZ components and leaves the fourth carrier word untouched.
+param	EfxElement_EvaluateBg3Curves|param:Vec3_AddTo|b	addend	keep	The original addition receiver reads the second pointer XYZ components as its addend.
+param	EfxElement_EvaluateBg3Curves|param:Vec3_MultiplyComponentsFx32InPlace|a	vector	keep	The original component multiplication receiver overwrites the first pointer XYZ components with rounded fixed-point products.
+param	EfxElement_EvaluateBg3Curves|param:Vec3_MultiplyComponentsFx32InPlace|b	componentFactorsFx12	keep	The original component multiplication receiver reads the second pointer XYZ factors and shifts the rounded products right twelve.
+param	EfxElement_EvaluateBg3Curves|param:Mtx_SetCurrent|a	matrix	keep	The original receiver copies sixty-four bytes from this pointer into the current transform matrix.
+param	EfxElement_EvaluateBg3Curves|param:Mtx_TransformPoint|a	sourcePoint	keep	The original point receiver snapshots four input words but uses only XYZ in its translated matrix products.
+param	EfxElement_EvaluateBg3Curves|param:Mtx_TransformPoint|b	pointOut	keep	The original point receiver writes exactly three transformed coordinates through this output pointer.
+param	EfxElement_EvaluateBg3Curves|param:Curve_EvaluateLinearIntegerChannel|a	channel	keep	The original integer-channel receiver evaluates this descriptor with its existing track and variation branches.
+param	EfxElement_EvaluateBg3Curves|param:Curve_EvaluateLinearIntegerChannel|b	evaluationIndex	keep	The original calls pass the element evaluation index to the integer channels supplying the two clamped BG3 blend values.
+param	EfxElement_EvaluateBg3Curves|param:Curve_EvaluateColorChannels|a	colorChannels	keep	The original color receiver evaluates the supplied channel group and returns four packed color bytes.
+param	EfxElement_EvaluateBg3Curves|param:Curve_EvaluateColorChannels|b	evaluationIndex	keep	The original color call passes the element evaluation index from offset 0x28.
+param	EfxElement_EvaluateBg3Curves|param:Color_MultiplyRgbaBytes|a	colorOut	keep	The original color multiplication receiver writes all four modulated and capped channel bytes through its first pointer.
+param	EfxElement_EvaluateBg3Curves|param:Color_MultiplyRgbaBytes|b	leftColor	keep	The original color multiplication receiver reads this pointer as the left factor for each channel product.
+param	EfxElement_EvaluateBg3Curves|param:Color_MultiplyRgbaBytes|c	rightColor	keep	The original color multiplication receiver reads this pointer as the right factor for each channel product.
+param	EfxElement_EvaluateBg3Curves|param:EfxElement_ModulateAndQueueBgPalette|a	bg3Resource	keep	The original palette receiver reads source and modulated palette buffer pointers from resource offsets 0x20 and 0x24.
+param	EfxElement_EvaluateBg3Curves|param:EfxElement_ModulateAndQueueBgPalette|b	rgbModulation	keep	The original palette receiver uses these first three bytes to modulate 256 palette halfwords before queuing the 0x200-byte result.
+param	EfxElement_EvaluateBg3Curves|param:EfxNode_ProcessActivationSlots|a	activationMode	keep	The original activation receiver tests this mode in its kind-two and kind-three branches and this caller passes two.
+param	EfxElement_EvaluateBg3Curves|param:EfxNode_ProcessActivationSlots|o	element	keep	The original activation receiver reads the supplied element node-resource pointer, accumulator and activation marks.
+param	EfxElement_EvaluateBg3Curves|param:EfxElement_EvaluateBg3Curves|o	element	keep	The original receiver supplies the resource and evaluation index and receives the evaluated BG3 transform, blend and palette state.
+local	EfxElement_EvaluateBg3Curves|local:EfxElement_EvaluateBg3Curves:line18|va	positionSample	keep	The original resource 0x94 vector result is copied to element 0x1f8 before local-position addition and optional transformation.
+local	EfxElement_EvaluateBg3Curves|local:EfxElement_EvaluateBg3Curves:line19|vb	rotationSample	keep	The original resource 0xc8 vector result supplies rotation whose Z component is used by the BG3 affine consumer.
+local	EfxElement_EvaluateBg3Curves|local:EfxElement_EvaluateBg3Curves:line20|vc	scaleSample	keep	The original resource 0xfc vector result supplies scale whose X and Y components are divisors in the BG3 affine consumer.
+local	EfxElement_EvaluateBg3Curves|local:EfxElement_EvaluateBg3Curves:line21|t	colorEvaluationSnapshot	keep	The original stores the unmodulated color result at stack offset zero as a retained snapshot with no later reader.
+local	EfxElement_EvaluateBg3Curves|local:EfxElement_EvaluateBg3Curves:line22|k	elementResource	keep	The original local receives element offset 0x10 and supplies the vector descriptors, transform flags and BG3 resource pointer.
+local	EfxElement_EvaluateBg3Curves|local:EfxElement_EvaluateBg3Curves:line55|p	bg3Resource	keep	The original resource pointer at offset 0x154 is checked for null and kind eight before palette modulation.

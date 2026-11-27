@@ -24,11 +24,11 @@ Run one tools/selftest.sh and check its exit before committing tools.
 Commit tools and docs separately from src. Run one tools/land.sh gate
 without pushing. Keep the verdict rows as the durable evidence.
 
-The first 101 landings covered 5254 verified aliases.
-Batch 102 adds 2 global names and 199 scoped bindings.
-The tree has 9937/10265 global names and 20833 scoped bindings.
+The first 102 landings covered 5256 verified aliases.
+Batch 102 adds 3 global names and 195 scoped bindings.
+The tree has 9940/10265 global names and 21028 scoped bindings.
 Verdict tables are under docs/research/names/. Use rebind.py for scoped maps.
 
-Effect and resource scopes are in bulk_bindings_280/ through bulk_bindings_288/.
-The unit-strip storage audit follows the now-named selection callers.
+Effect, resource and upload scopes are in bulk_bindings_291/ through bulk_bindings_299/.
+Original OV007 menu-entry metadata and choice audit is in pack 126.
 Run names.py stale before reusing packs.

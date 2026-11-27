@@ -1,0 +1,9 @@
+type	EfxNode_ReplaceResourcePointers|type|N	EfxResourceReplacementElementPrefixView	keep	This declared 0x1c-byte element prefix contains the two resource words and next link used by original replacement without claiming the element tail.
+field	EfxNode_ReplaceResourcePointers|field:N.f0c|f0c	nodeResource	keep	Original common initialization stores the node resource at element+0xc and original replacement tests and writes that word first.
+field	EfxNode_ReplaceResourcePointers|field:N.f10|f10	elementResource	keep	Original common initialization stores the element resource at +0x10 and original replacement tests it only when the +0xc word did not match.
+type	EfxNode_ReplaceResourcePointers|type|L	EfxResourceReplacementNodePrefixView	keep	This declared 0xfc-byte node prefix retains list links and resource words through the active-element head while leaving other node state opaque.
+field	EfxNode_ReplaceResourcePointers|field:L.ff8|ff8	activeElementHead	keep	Original replacement starts at node+0xf8 and follows element+0x18 next links consistent with active-list insertion in element emission.
+type	EfxNode_ReplaceResourcePointers|type|G	EfxResourceReplacementContextPrefixView	keep	This declared twelve-byte context prefix contains the update counter and node-list endpoints without including the following reference records.
+field	EfxNode_ReplaceResourcePointers|field:G.f0|f0	nodeUpdateTickCounter	keep	Original context initialization clears this signed word and node updates add the supplied delta arithmetically shifted right twelve.
+field	EfxNode_ReplaceResourcePointers|field:G.head|head	nodeHead	keep	Original replacement starts at context+4 and original node creation and release maintain that pointer as the node-list head.
+field	EfxNode_ReplaceResourcePointers|field:G.tail|tail	nodeTail	keep	Original creation appends through context+8 and release changes that pointer when removing the last node.

@@ -1,0 +1,20 @@
+type	EfxPool_GetHandleStatus|type|H	EfxPoolStatusHandleBits	keep	Original pool initialization and request creation establish the four-byte six-bit slot, twenty-two-bit generation and upper type-nibble layout.
+field	EfxPool_GetHandleStatus|field:H.idx|idx	slotIndex	keep	Original low-six-bit extraction is compared with sixteen before the 0x28-stride pool lookup.
+field	EfxPool_GetHandleStatus|field:H.mid|mid	handleGeneration	keep	Original request creation inserts the incremented counter into these twenty-two handle bits with truncation preserved.
+field	EfxPool_GetHandleStatus|field:H.f|f	handleType	keep	Original pool initialization writes type one in the upper nibble retained by request creation and used by backend dispatch.
+type	EfxPool_GetHandleStatus|type|O	EfxPoolStatusInstanceView	keep	This private instance prefix exposes playbackState and the unchanged raw control halfword without describing the unseen instance tail.
+field	EfxPool_GetHandleStatus|field:O.b1ed|b1ed	playbackState	keep	Original instance updates select sequences, advance playback and release through this byte while this getter preserves the separate raw control-bit gate.
+type	EfxPool_GetHandleStatus|type|N	EfxPoolStatusEntryView	keep	This declared forty-byte entry view retains the handle, resource-group word, instance pointer, resource ID and lifecycle nibble with other fields raw.
+field	EfxPool_GetHandleStatus|field:N.w0|w0	handle	keep	Original lookup compares this stored complete handle word against the requested handle after slot validation.
+field	EfxPool_GetHandleStatus|field:N.w4|w4	resourceGroupAddress	keep	Original import stores the created resource-group address at entry+4 and instance creation copies that address into its resource-group field.
+field	EfxPool_GetHandleStatus|field:N.o|o	instance	keep	Original instance creation stores its result at entry+8 and the getter checks that pointer before reading instance status.
+field	EfxPool_GetHandleStatus|field:N.h14|h14	resourceId	keep	Original request creation stores the resource-ID halfword at entry+0x14 and import reads it into the group prototype.
+field	EfxPool_GetHandleStatus|field:N.b16|b16	entryState	keep	Original low-nibble entry-state mapping precedes and remains distinct from the instance playback-state mapping.
+field	EfxPool_GetHandleStatus|field:G.t|t	entries	keep	Original lookup multiplies a validated slot index by 0x28 to select one of the sixteen declared entries.
+type	EfxPool_GetHandleStatus|type|G	EfxPoolStatusTableView	keep	This private table view declares exactly sixteen pool entries and retains the original out-of-range slot rejection.
+param	EfxPool_GetHandleStatus|param:find|w	handle	keep	Original inline lookup extracts the slot from this requested handle and requires full stored-word equality.
+local	EfxPool_GetHandleStatus|local:find:line38|n	entry	keep	Original local is the selected entry or null after the exact slot and handle-equality checks.
+local	EfxPool_GetHandleStatus|local:find:line39|h	handleBits	keep	Original bitfield projection exposes the requested handle slot without replacing the complete-word equality check.
+param	EfxPool_GetHandleStatus|param:EfxPool_GetHandleStatus|h	handle	keep	Original incoming handle undergoes slot and exact stored-handle validation before the status mappings.
+local	EfxPool_GetHandleStatus|local:EfxPool_GetHandleStatus:line53|n	entry	keep	Original local retains the validated entry supplying its lifecycle nibble and instance pointer.
+local	EfxPool_GetHandleStatus|local:EfxPool_GetHandleStatus:line54|o	instance	keep	Original local receives entry+8 and remains null-checked before the raw control halfword and playback byte are read.

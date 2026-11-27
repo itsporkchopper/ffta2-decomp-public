@@ -1,0 +1,3 @@
+field	ScriptBuiltin_GetNextUnmarkedUnitStripUnit|field:S.f208|f208	builtinResult	keep	Original 0x0206c370 stores the backend unit-or-zero return word at script context offset 0x208 and separately returns native status two.
+type	ScriptBuiltin_GetNextUnmarkedUnitStripUnit|type|S	ScriptBuiltinUnitStripResultContextPrefix	keep	This private 0x20c-byte prefix exposes only the script result word at offset 0x208 while retaining its preceding opaque bytes and making no claim about the unseen tail.
+param	ScriptBuiltin_GetNextUnmarkedUnitStripUnit|param:ScriptBuiltin_GetNextUnmarkedUnitStripUnit|s	scriptContext	keep	Original r0 is saved as the script context receiving the backend result at offset 0x208 while the function returns native status two.
