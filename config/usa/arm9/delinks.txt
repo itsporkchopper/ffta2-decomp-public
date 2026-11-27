@@ -8532,7 +8532,7 @@ src/main/ScriptBuiltin_RunUnitPresentationAndWait.c:
     complete
     .text       start:0x0206a120 end:0x0206a178
 
-src/main/func_0206a178.c:
+src/main/ScriptBuiltin_GetEntryUnitPlacementLimit.c:
     complete
     .text       start:0x0206a178 end:0x0206a190
 
@@ -12036,7 +12036,7 @@ src/main/Unit_RecordSavedSelectorAssociationFromBattleSlot.c:
     complete
     .text       start:0x02094860 end:0x02094a18
 
-src/main/func_02096d40.c:
+src/main/Battle_GetEntryUnitPlacementLimit.c:
     complete
     .text       start:0x02096d40 end:0x02096e84
 

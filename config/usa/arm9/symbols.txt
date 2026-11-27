@@ -2571,7 +2571,7 @@ ScriptBuiltin_Op136SetResultZero kind:function(arm,size=0x10) addr:0x0206a0c4
 ScriptBuiltin_Op137ReturnTwo kind:function(arm,size=0x8) addr:0x0206a0d4
 ScriptBuiltin_HasRecordedNonzeroBattleScriptReturn kind:function(arm,size=0x44) addr:0x0206a0dc
 ScriptBuiltin_RunUnitPresentationAndWait kind:function(arm,size=0x58) addr:0x0206a120
-func_0206a178 kind:function(arm,size=0x18) addr:0x0206a178
+ScriptBuiltin_GetEntryUnitPlacementLimit kind:function(arm,size=0x18) addr:0x0206a178
 ScriptBuiltin_CountUnitMatchesWithFixedFilter kind:function(arm,size=0x2c) addr:0x0206a190
 ScriptBuiltin_TryGetEntryPlacementTile kind:function(arm,size=0x78) addr:0x0206a1bc
 ScriptBuiltin_SetTileHighlightCode kind:function(arm,size=0x54) addr:0x0206a234
@@ -3551,7 +3551,7 @@ EventScript_NoOpHookForOpcode32 kind:function(arm,size=0x4) addr:0x02096a54
 EventScript_GetEntryDataHeaderValue kind:function(arm,size=0xbc) addr:0x02096a58
 ResourceLoad_GetEntryPlacementTileCount kind:function(arm,size=0xd8) addr:0x02096b14
 ResourceLoad_GetEntryPlacementTile kind:function(arm,size=0x154) addr:0x02096bec
-func_02096d40 kind:function(arm,size=0x144) addr:0x02096d40
+Battle_GetEntryUnitPlacementLimit kind:function(arm,size=0x144) addr:0x02096d40
 ScriptBuiltin_ReturnZeroForOpcode143 kind:function(arm,size=0x8) addr:0x02096e84
 ScriptBuiltin_ReturnOneForOpcode144 kind:function(arm,size=0x8) addr:0x02096e8c
 EventScript_SelectSceneUnitNameSourceCode kind:function(arm,size=0x5c) addr:0x02096e94
@@ -6698,7 +6698,7 @@ gScriptBuiltinQueryTextPanelOrMapCursorTouchStateArgumentFormatStorage kind:data
 gScriptBuiltinRequestStatusIconVisibilityArgumentFormat kind:data(any) addr:0x0211c600
 gScriptMovementTileInteractionQueryArgumentFormat kind:data(any) addr:0x0211c604
 gScriptBuiltinSetCurrentUnitArgumentFormatStorage kind:data(any) addr:0x0211c60c
-data_0211c610 kind:data(any) addr:0x0211c610
+gScriptBuiltinRecordUnitTurnStartArgumentFormat kind:data(any) addr:0x0211c610
 gScriptBuiltinRunUnitActionCommandArgumentFormat kind:data(any) addr:0x0211c614
 gBattleUnitActionDirectValueQueryArgumentFormat kind:data(any) addr:0x0211c61c
 gBattleUnitActionNegatedValueQueryArgumentFormat kind:data(any) addr:0x0211c620
@@ -6708,7 +6708,7 @@ gScriptBuiltinRunUnitBattleScriptArgumentFormat kind:data(any) addr:0x0211c630
 gScriptBuiltinFindAdjacentGeneratedReplacementTargetArgumentFormatStorage kind:data(any) addr:0x0211c634
 gScriptBuiltinSetPrimaryTextArgumentOpcode15FArgumentFormat kind:data(any) addr:0x0211c638
 data_0211c63b kind:data(any) addr:0x0211c63b
-data_0211c63c kind:data(any) addr:0x0211c63c
+gScriptBuiltinGetReplacementStockRecordIdArgumentFormat kind:data(any) addr:0x0211c63c
 gScriptBuiltinSetPrimaryTextArgumentOpcode162ArgumentFormat kind:data(any) addr:0x0211c640
 data_0211c643 kind:data(any) addr:0x0211c643
 gScriptBuiltinSetTextPanelNormalBrightnessArgumentFormat kind:data(any) addr:0x0211c644
