@@ -28,7 +28,7 @@ src/ov005/AuctionSub_ReleaseSubBg0Tilemap.c:
     complete
     .text       start:0x021334a0 end:0x021334c4
 
-src/ov005/func_ov005_021335f8.c:
+src/ov005/AuctionSub_GetCurrentAssignmentGroupFlagMaskOne.c:
     complete
     .text       start:0x021335f8 end:0x02133614
 
