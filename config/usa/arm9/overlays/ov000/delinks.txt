@@ -35,7 +35,7 @@ src/ov000/Mtx_BuildFromRotation.c:
     complete
     .text       start:0x01ffe028 end:0x01ffe0d8
 
-src/ov000/func_ov000_01ffe318.c:
+src/ov000/Rand_SeedLcg.c:
     complete
     .text       start:0x01ffe318 end:0x01ffe35c
 
@@ -99,7 +99,7 @@ src/ov000/Vec3_MultiplyComponentsFx32InPlace.c:
     complete
     .text       start:0x01ffe9b4 end:0x01ffea18
 
-src/ov000/func_ov000_01ffea18.c:
+src/ov000/Vec3_AddXYKeepFirstZ.c:
     complete
     .text       start:0x01ffea18 end:0x01ffea44
 
@@ -227,7 +227,7 @@ src/ov000/Mtx_RotateZ.c:
     complete
     .text       start:0x01ffd414 end:0x01ffd46c
 
-src/ov000/func_ov000_01ffe8e8.c:
+src/ov000/Vec3_CalculateMagnitude.c:
     complete
     .text       start:0x01ffe8e8 end:0x01ffe910
 
