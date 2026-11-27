@@ -11,7 +11,7 @@ extern u32 Inventory_CountOwnedEntries(void);
 extern R *Inventory_GetOwnedEntryByOrdinal(u32 i);
 extern s32 ItemMenu_GetItemCategory(u16 id);
 extern void Array_SortRecordsWithWorkspace(void *a, void *b, s32 c, s32 d, void *e);
-extern s32 func_021084e8(u16 *a, u16 *b);
+extern s32 ItemMenu_CompareItemsBySortKey(u16 *a, u16 *b);
 
 s32 ItemMenu_BuildItemList(u16 *itemIds, u32 categoryIndex)
 {
@@ -77,7 +77,7 @@ s32 ItemMenu_BuildItemList(u16 *itemIds, u32 categoryIndex)
         if (i < inventoryCount) goto b4;
     }
     if (categoryIndex < 7 && (data_02132410.listState == 0 || data_02132410.listState->mode != 1)) {
-        Array_SortRecordsWithWorkspace(sortWorkspace, itemIds, 2, itemCount, func_021084e8);
+        Array_SortRecordsWithWorkspace(sortWorkspace, itemIds, 2, itemCount, ItemMenu_CompareItemsBySortKey);
     }
     return itemCount;
 }

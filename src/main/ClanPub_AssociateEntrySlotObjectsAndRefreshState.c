@@ -5,14 +5,14 @@ extern u16 data_02131b6c[];
 extern R *func_020f21b8(u32 id);
 extern void ClanPub_ApplyEntrySlotObjectAssociations(u32 id, u32 a, u32 b);
 extern void *SystemData_GetTable(s32 n);
-extern void func_020f4334(u32 id, u32 v);
+extern void MenuWidget_InitializeEntryGroupCountdown(u32 id, u32 v);
 void ClanPub_AssociateEntrySlotObjectsAndRefreshState(u32 id, u32 a, u32 b)
 {
     R *r = func_020f21b8(id);
     if (a == 0 || b == 0) return;
     ClanPub_ApplyEntrySlotObjectAssociations(id, a, b);
     if (SystemData_GetTable(11) != 0) {
-        func_020f4334(id, 1);
+        MenuWidget_InitializeEntryGroupCountdown(id, 1);
         return;
     }
     data_02131b6c[data_02131b60.n] = id;

@@ -2,7 +2,7 @@
 typedef struct { u8 pad[0x208]; s32 f208; } S;
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 
-extern const char data_0211d488[];
+extern const char gScriptBuiltinFindUnoccupiedAiAbilityTileArgumentFormat[];
 extern void *data_02131168;
 extern s32 Battle_FindUnoccupiedAiAbilityTile(void *, u16, s32, u8 *);
 s32 ScriptBuiltin_FindUnoccupiedAiAbilityTile(S *s)
@@ -12,7 +12,7 @@ s32 ScriptBuiltin_FindUnoccupiedAiAbilityTile(S *s)
     s32 *C, *D;
     u8 a0[2];
     u8 *r5;
-    ScriptVm_ReadArguments(s, data_0211d488, &A, &B, &C, &D);
+    ScriptVm_ReadArguments(s, gScriptBuiltinFindUnoccupiedAiAbilityTileArgumentFormat, &A, &B, &C, &D);
     r5 = 0;
     if (C != 0 && D != 0) r5 = a0;
     s->f208 = Battle_FindUnoccupiedAiAbilityTile(g, A, B, r5);

@@ -11,7 +11,7 @@ typedef struct N {
     u8 flag : 1;
 } N;
 extern s32 Battle_FindPositionOverrideOriginalUnit(u32 a, u32 b);
-extern u32 func_02083234(u32 a, u32 b);
+extern u32 Battle_FindPositionOverrideReplacementUnit(u32 a, u32 b);
 u32 Battle_ResolveResultNodeIterationUnit(N *a, N *b, u32 c)
 {
     u32 v;
@@ -26,10 +26,10 @@ cond:
     v = b->f10;
     if (Battle_FindPositionOverrideOriginalUnit(c, v) != 0) return v;
     if (b->f14 != 0) {
-        if (func_02083234(c, b->f14) != 0) return 0;
+        if (Battle_FindPositionOverrideReplacementUnit(c, b->f14) != 0) return 0;
         return b->f14;
     }
-    if ((r = func_02083234(c, v)) != 0) {
+    if ((r = Battle_FindPositionOverrideReplacementUnit(c, v)) != 0) {
         a = b->f0;
         goto c1;
     l1:

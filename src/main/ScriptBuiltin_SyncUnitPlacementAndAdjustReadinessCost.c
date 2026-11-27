@@ -1,5 +1,5 @@
 #include "types.h"
-extern const char data_0211c55c[];
+extern const char gScriptBuiltinSyncUnitPlacementAndAdjustReadinessCostArgumentFormat[];
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 func_02089508(void);
 extern u8 *Battle_GetContext(void);
@@ -10,7 +10,7 @@ extern void Battle_RefreshUnitOrderStripAndWait(u32 a);
 s32 ScriptBuiltin_SyncUnitPlacementAndAdjustReadinessCost(void *self)
 {
     s32 a;
-    ScriptVm_ReadArguments(self, data_0211c55c, &a);
+    ScriptVm_ReadArguments(self, gScriptBuiltinSyncUnitPlacementAndAdjustReadinessCostArgumentFormat, &a);
     if (func_02089508() == 0)
         UnitActorManager_AdjustUnitOrderReadinessCost(Battle_GetContext() + 0x1b8 + 0x9c00, -30);
     UnitActor_SyncBattleSlotDirectionAndPlacement(a);

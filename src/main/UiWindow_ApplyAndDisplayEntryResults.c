@@ -13,7 +13,7 @@ struct O {
 typedef struct { u32 f0; u16 h[8]; s32 a : 1; s32 b : 1; s32 rest : 30; u8 b18; } L;
 typedef struct { u8 pad[8]; u32 f8; s16 hc; s16 he; u16 h10; u8 pad12[10]; u32 f1c; } X;
 typedef struct { u16 h0, h2, h4, h6, h8, ha; } T;
-extern T data_0211b494[];
+extern T gUiWindowEntryResultCounterElementIds[];
 extern u32 (data_02131b8c);
 extern u16 (data_02131b86);
 extern u32 MenuWidget_BuildEntryGroupSummary(u32 a, L *b);
@@ -128,7 +128,7 @@ b2:
     cc = &o->c[i2];
     cc->b2 = 4;
     hh = o->hb2[i2];
-    t = &data_0211b494[i2];
+    t = &gUiWindowEntryResultCounterElementIds[i2];
     if (hh == 0) {
         mode = 3;
         flag = 0;

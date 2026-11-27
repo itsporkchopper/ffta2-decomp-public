@@ -59,7 +59,7 @@ extern void GraphicsHeap_Init(s32);
 extern void Scene_InitializeUiResources(s32);
 extern void Efx_InitializeSceneRuntime(void);
 extern s32 Task_Create(s32, void *, s32, s32);
-extern void func_02083fd0(void);
+extern void Scene_UpdateUiTask(void);
 extern void Scene_DrawUiTask(void);
 extern void GraphicsTransferQueue_FreeDeferredSourcesTask(void);
 extern void Scene3D_SetupProjection(void);
@@ -144,7 +144,7 @@ w0:
     GraphicsHeap_Init(6);
     Scene_InitializeUiResources(6);
     Efx_InitializeSceneRuntime();
-    data_ov006_02136200->f0 = Task_Create(6, func_02083fd0, 0, 0xa9);
+    data_ov006_02136200->f0 = Task_Create(6, Scene_UpdateUiTask, 0, 0xa9);
     data_ov006_02136200->f4 = Task_Create(6, Scene_DrawUiTask, 0, 0xad);
     data_ov006_02136200->f8 = Task_Create(6, GraphicsTransferQueue_FreeDeferredSourcesTask, 0, 0xb0);
     data_ov006_02136200->projectionTaskId = Task_Create(6, Scene3D_SetupProjection, 0, 0xab);

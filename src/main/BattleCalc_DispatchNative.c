@@ -7,7 +7,7 @@ typedef struct {
 typedef struct { u8 pad[0x208]; u32 f208; u8 pad2[0xc4]; Q *q; } S;
 extern u8 *Battle_GetContext(void);
 extern u32 Battle_NextRandomU16(void);
-extern s32 func_020cceb0(void);
+extern s32 ScriptBuiltin_DispatchGameDataOperations(void);
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern const char gBattleCalcSetNativeStateArgumentFormat[], gBattleCalcGetNativeStateArgumentFormat[];
 #pragma opt_strength_reduction off
@@ -91,6 +91,6 @@ s32 BattleCalc_DispatchNative(S *self, s32 msg)
         }
         return 2;
     default:
-        return func_020cceb0();
+        return ScriptBuiltin_DispatchGameDataOperations();
     }
 }

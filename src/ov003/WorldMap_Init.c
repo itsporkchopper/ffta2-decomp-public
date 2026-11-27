@@ -98,7 +98,7 @@ extern void Efx_InitializeSceneRuntime(void);
 extern void *Mem_AllocFromHeap(s32, s32, s32, s32);
 extern void MI_CpuFill8(void *, s32, s32);
 extern s32 Task_Create(s32, void *, s32, s32);
-extern void func_02083fd0(void);
+extern void Scene_UpdateUiTask(void);
 extern void Scene_DrawUiTask(void);
 extern void GraphicsTransferQueue_FreeDeferredSourcesTask(void);
 extern void Scene3D_SetupProjection(void);
@@ -180,7 +180,7 @@ void WorldMap_Init(TaskCallbackAccess *self)
     gWorldMap->f8394 = -1;
     gWorldMap->b8393 = 0;
     gWorldMap->f8398 = -1;
-    gWorldMap->f190 = Task_Create(6, func_02083fd0, 0, 0xa8);
+    gWorldMap->f190 = Task_Create(6, Scene_UpdateUiTask, 0, 0xa8);
     gWorldMap->f194 = Task_Create(6, Scene_DrawUiTask, 0, 0xac);
     gWorldMap->f198 = Task_Create(6, GraphicsTransferQueue_FreeDeferredSourcesTask, 0, 0xae);
     gWorldMap->f19c = Task_Create(6, Scene3D_SetupProjection, 0, 0xaa);

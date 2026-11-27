@@ -3,7 +3,7 @@ typedef struct { u8 pad[0xc]; u32 fc; } O;
 typedef struct { u8 pad[0x208]; s32 f208; u8 pad2[0xc4]; O *f2d0; } S;
 extern const char data_0211e2e4[];
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
-extern s32 func_020cceb0(S *, s32);
+extern s32 ScriptBuiltin_DispatchGameDataOperations(S *, s32);
 s32 func_020ebd60(S *self, s32 msg)
 {
     s32 a, b, c, d;
@@ -13,5 +13,5 @@ s32 func_020ebd60(S *self, s32 msg)
         self->f208 = o->fc;
         return 2;
     }
-    return func_020cceb0(self, msg);
+    return ScriptBuiltin_DispatchGameDataOperations(self, msg);
 }

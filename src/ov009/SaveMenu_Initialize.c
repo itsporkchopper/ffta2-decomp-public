@@ -41,7 +41,7 @@ extern void GraphicsHeap_Init(s32 a);
 extern void MenuGraphics_ResetSubDisplay(void);
 extern void Scene_InitializeUiResources(s32 a);
 extern u32 Task_Create(s32 a, void *f, s32 b, s32 c);
-extern void func_02083fd0(void);
+extern void Scene_UpdateUiTask(void);
 extern void Scene_DrawUiTask(void);
 extern void GraphicsTransferQueue_FreeDeferredSourcesTask(void);
 extern void Graphics_SubmitFrameCommandsTask(void);
@@ -90,7 +90,7 @@ u32 SaveMenu_Initialize(TaskContextAccess *taskContext)
     GraphicsHeap_Init(8);
     MenuGraphics_ResetSubDisplay();
     Scene_InitializeUiResources(8);
-    gSaveMenu->w8 = Task_Create(6, func_02083fd0, 0, 0xa9);
+    gSaveMenu->w8 = Task_Create(6, Scene_UpdateUiTask, 0, 0xa9);
     gSaveMenu->wc = Task_Create(6, Scene_DrawUiTask, 0, 0xad);
     gSaveMenu->w10 = Task_Create(6, GraphicsTransferQueue_FreeDeferredSourcesTask, 0, 0xb0);
     gSaveMenu->w14 = Task_Create(6, Graphics_SubmitFrameCommandsTask, 0, 0xac);

@@ -1,12 +1,12 @@
 #include "types.h"
-extern u8 data_0211d3ac[];
+extern u8 gScriptBuiltinSortAiGridIndicesArgumentFormat[];
 extern u8 *data_02131168;
 extern void ScriptVm_ReadArguments(u8 *o, u8 *fmt, u32 *p, u32 *q);
 extern u32 Array_SortGridIndicesByMode(u8 *g, u32 a, u32 b);
 s32 ScriptBuiltin_SortAiGridIndices(u8 *o)
 {
     u32 x, y;
-    ScriptVm_ReadArguments(o, data_0211d3ac, &x, &y);
+    ScriptVm_ReadArguments(o, gScriptBuiltinSortAiGridIndicesArgumentFormat, &x, &y);
     *(u32 *)(o + 0x208) = Array_SortGridIndicesByMode(data_02131168, x, y);
     return 2;
 }

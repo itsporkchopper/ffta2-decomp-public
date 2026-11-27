@@ -9,7 +9,7 @@ extern void Battle_PushAiTileListLevel(void *);
 extern void Battle_PopAiTileListLevel(void *);
 extern s32 Battle_GetDirectionTowardFilteredUnitOrRandom(void *);
 extern s32 Battle_GetAiAbilityEvaluationFlags(void *);
-extern s32 func_020cceb0(S *, u32);
+extern s32 ScriptBuiltin_DispatchGameDataOperations(S *, u32);
 s32 Battle_DispatchAiVmNative(S *s, u32 msg)
 {
     s32 r = ScriptVm_DispatchNativeFunction(s, msg, data_0211aa80, 0x2c);
@@ -31,5 +31,5 @@ s32 Battle_DispatchAiVmNative(S *s, u32 msg)
         s->f208 = Battle_GetAiAbilityEvaluationFlags(data_02131168);
         return 2;
     }
-    return func_020cceb0(s, msg);
+    return ScriptBuiltin_DispatchGameDataOperations(s, msg);
 }

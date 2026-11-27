@@ -3,7 +3,7 @@ typedef struct { u8 pad[0x208]; s32 f208; } S;
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 
 typedef struct { s32 f0; } H;
-extern const char data_0211d484[];
+extern const char gScriptBuiltinRemoveAiAbilityByKeyArgumentFormat[];
 extern void *data_02131168;
 extern H *Battle_GetCurrentAiAbilityList(void *);
 extern s32 List_FindByKey(s32, s32);
@@ -14,7 +14,7 @@ s32 ScriptBuiltin_RemoveAiAbilityByKey(S *s)
     s32 a;
     H *h;
     s32 r;
-    ScriptVm_ReadArguments(s, data_0211d484, &a);
+    ScriptVm_ReadArguments(s, gScriptBuiltinRemoveAiAbilityByKeyArgumentFormat, &a);
     h = Battle_GetCurrentAiAbilityList(g);
     r = List_FindByKey(h->f0, a);
     if (r != 0) List_RemoveAndUpdateHead(h, r);

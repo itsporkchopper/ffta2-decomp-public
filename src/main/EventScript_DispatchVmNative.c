@@ -10,7 +10,7 @@ extern const char data_0211e6f0[];
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 Inventory_AdjustQuantity(s32, s32);
 extern s32 func_020976e0(s32, s32, s32, s32, s32);
-extern s32 func_020cceb0();
+extern s32 ScriptBuiltin_DispatchGameDataOperations();
 
 s32 EventScript_DispatchVmNative(S *self, s32 msg)
 {
@@ -33,6 +33,6 @@ s32 EventScript_DispatchVmNative(S *self, s32 msg)
         return 2;
     }
     default:
-        return func_020cceb0(self, msg);
+        return ScriptBuiltin_DispatchGameDataOperations(self, msg);
     }
 }

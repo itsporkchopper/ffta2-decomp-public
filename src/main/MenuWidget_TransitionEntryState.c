@@ -7,8 +7,8 @@ typedef struct { u8 p[0x3390]; u16 h3390; } G2;
 extern s16 data_0211e482[];
 extern u8 data_02131b78[];
 extern R *func_020f21b8(u32 id);
-extern void func_020f2d3c(u32 i);
-extern void func_020f2e58(u32 i);
+extern void MenuWidget_CompactSavedEntryStateOrders(u32 i);
+extern void MenuWidget_DecrementSavedEntryStateOrders(u32 i);
 extern s32 func_020f222c(R *r);
 extern void func_020f6208(void);
 extern s32 func_020f2314(R *r);
@@ -49,13 +49,13 @@ void MenuWidget_TransitionEntryState(u32 id, u32 state, P *p)
         break;
     }
     if (i != 5) {
-        if (data_0211e482[i] == -1) func_020f2d3c(i);
+        if (data_0211e482[i] == -1) MenuWidget_CompactSavedEntryStateOrders(i);
         v = data_0211e482[i];
     }
     if (v != -1) {
         v = v + 1;
         if (v > 0xff) {
-            func_020f2e58(i);
+            MenuWidget_DecrementSavedEntryStateOrders(i);
             v = 0xff;
         }
         r->b2 = v;

@@ -5,9 +5,9 @@ extern void UiTexture_EnsureSharedPixelPool(s32 n);
 extern s32 UiObj_Create(s32 a, s32 b, void *c, void *d);
 extern void UiWindow_HandleSharedTextureHostMessage(void);
 extern void UiWindow_HandleUnitFaceTextMessage(void);
-extern void func_020de1e4(void);
-extern void func_020de3a4(void);
-extern void func_020de4e8(void);
+extern void UiWindow_HandlePercentAndValueMessage(void);
+extern void UiWindow_HandleAlternatingTextRequestHostMessage(void);
+extern void UiWindow_HandleFixedPointValueMessage(void);
 extern void UiTextPanel_AcquireGroup(void);
 
 void UiWindow_CreateSharedWindows(void)
@@ -33,8 +33,8 @@ c2:
     i++;
 c1:
     if (i < 2) goto b1;
-    UiObj_Create(0, 0x84, func_020de1e4, 0);
-    UiObj_Create(0, 0x88, func_020de3a4, 0);
-    UiObj_Create(0, 0x80, func_020de4e8, 0);
+    UiObj_Create(0, 0x84, UiWindow_HandlePercentAndValueMessage, 0);
+    UiObj_Create(0, 0x88, UiWindow_HandleAlternatingTextRequestHostMessage, 0);
+    UiObj_Create(0, 0x80, UiWindow_HandleFixedPointValueMessage, 0);
     UiTextPanel_AcquireGroup();
 }

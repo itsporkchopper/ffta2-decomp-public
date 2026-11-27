@@ -17,7 +17,7 @@ extern void Efx_RequestHandleRelease(s32);
 extern void UnitActor_SetVisibleByUnit(void *, s32);
 extern void UnitActor_QueueStateAnimationByUnit(s32, void *, s32);
 extern void EfxPool_StartSequenceWithInitialByte(s32, s32);
-extern s32 func_020249b8(s32);
+extern s32 Efx_IsHandleSequenceTagOneActive(s32);
 void BattleVisual_RunUnitHideOrEffectSequence(void *p, s32 q, u32 flags, T *t)
 {
     s32 k = Unit_GetProperty(p, 2) & 0xff;
@@ -70,7 +70,7 @@ c3:
 b4:
         t->f0c(k);
 c4:
-        if (func_020249b8(q) != 0) goto b4;
+        if (Efx_IsHandleSequenceTagOneActive(q) != 0) goto b4;
         return;
     default:
         return;

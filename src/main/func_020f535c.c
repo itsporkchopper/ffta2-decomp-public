@@ -8,11 +8,11 @@ extern u16 data_02131b6c[];
 extern u8 data_02131b78[];
 extern u8 *SaveData_GetMainBlock(void);
 extern void *SystemData_GetTable(s32 n);
-extern void func_020f4334(u32 id, u32 v);
+extern void MenuWidget_InitializeEntryGroupCountdown(u32 id, u32 v);
 extern void func_020f52e8(void);
 extern void MenuWidget_RefreshEntryConditionState(u32 id);
 extern void func_020f3870(u32 a, u32 b, u32 c);
-extern void func_020f2d3c(u32 i);
+extern void MenuWidget_CompactSavedEntryStateOrders(u32 i);
 extern void func_020f6208(void);
 extern void func_020f62d4(void);
 void func_020f535c(void)
@@ -32,7 +32,7 @@ c0:
         i = 0;
         goto c1;
 b1:
-        func_020f4334(data_02131b6c[i], 1);
+        MenuWidget_InitializeEntryGroupCountdown(data_02131b6c[i], 1);
         i++;
 c1:
         if ((s32)i < data_02131b60.n) goto b1;
@@ -71,7 +71,7 @@ c4:
     goto c5;
 b5:
     if (data_02131b78[i] != 0) {
-        func_020f2d3c((u8)i);
+        MenuWidget_CompactSavedEntryStateOrders((u8)i);
         data_02131b78[i] = z;
     }
     i++;

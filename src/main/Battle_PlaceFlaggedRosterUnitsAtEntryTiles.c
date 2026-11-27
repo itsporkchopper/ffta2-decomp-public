@@ -7,7 +7,7 @@ extern u8 *UnitRoster_GetArray(void);
 extern void MI_CpuFill8(void *, s32, s32);
 extern u32 Unit_GetProperty(void *, s32);
 extern void Array_SortRecordsWithWorkspace(void *, void *, s32, s32, void *);
-extern void func_02097a0c(void);
+extern void Battle_CompareEntryPlacementUnitsByBattleSlotIndex(void);
 extern void BitArray_Set(u32, s32, s32);
 extern void ResourceLoad_GetEntryPlacementTile(s32, u8 *, u8 *);
 extern s32 ResourceLoad_GetEntryPlacementTileCount(void);
@@ -52,7 +52,7 @@ b1:
     q += 0x11c;
 c1:
     if (i < 0x18) goto b1;
-    Array_SortRecordsWithWorkspace(buf, arr, 4, n, (void *)func_02097a0c);
+    Array_SortRecordsWithWorkspace(buf, arr, 4, n, (void *)Battle_CompareEntryPlacementUnitsByBattleSlotIndex);
     i = 0;
     goto c2;
 b2:

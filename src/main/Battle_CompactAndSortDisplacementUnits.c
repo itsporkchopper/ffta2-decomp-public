@@ -8,7 +8,7 @@ typedef struct Ent {
 extern s32 Unit_GetBattleSlotProperty(s32, s32);
 extern s32 abs(s32);
 extern void MATH_QSort(void *, s32, s32, void *, s32);
-extern s32 func_0207a624(void *, void *);
+extern s32 Battle_CompareDisplacementSortKeys(void *, void *);
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
@@ -68,7 +68,7 @@ b3:
     i++;
 c3:
     if (i < n) goto b3;
-    MATH_QSort(ent, m, 8, func_0207a624, 0);
+    MATH_QSort(ent, m, 8, Battle_CompareDisplacementSortKeys, 0);
     i = 0;
     goto c4;
 b4:

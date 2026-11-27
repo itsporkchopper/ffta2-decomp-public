@@ -6,12 +6,12 @@ extern void BattleMapObject_EnableAllTileAuxPlaybackOverrides(u8 *);
 extern void BattleMapObject_RefreshAuxPlayback(u8 *);
 extern u8 *Battle_GetContext(void);
 extern s32 ScriptVm_DispatchBuiltin(void *, u32);
-extern const char data_0211d55c[];
-extern const char data_0211d564[];
-extern const char data_0211d568[];
-extern const char data_0211d56c[];
-extern const char data_0211d570[];
-extern const char data_0211d574[];
+extern const char gBattleMapObjectReadTileDataLowNibblesArgumentFormat[];
+extern const char gBattleMapObjectReadTileDataNibbleTwoArgumentFormat[];
+extern const char gBattleMapObjectReadTileDataNibbleThreeArgumentFormat[];
+extern const char gBattleMapObjectReadTileDataBitSixteenArgumentFormat[];
+extern const char gBattleMapObjectIsTileAuxPlaybackAllowedArgumentFormat[];
+extern const char gBattleMapObjectReadTileDataHighByteArgumentFormat[];
 
 typedef struct {
     u32 f0 : 4;
@@ -48,28 +48,28 @@ s32 BattleMapObject_DispatchScriptBuiltin(Self *self, u32 id)
     u32 t = id - 0xc00;
     switch (t) {
     case 0:
-        ScriptVm_ReadArguments(self, data_0211d55c, &p20, &p1c, &p18);
+        ScriptVm_ReadArguments(self, gBattleMapObjectReadTileDataLowNibblesArgumentFormat, &p20, &p1c, &p18);
         *p1c = p20->f0;
         *p18 = p20->f4;
         return 2;
     case 1:
-        ScriptVm_ReadArguments(self, data_0211d564, &a);
+        ScriptVm_ReadArguments(self, gBattleMapObjectReadTileDataNibbleTwoArgumentFormat, &a);
         self->f208 = a->f8;
         return 2;
     case 2:
-        ScriptVm_ReadArguments(self, data_0211d568, &b);
+        ScriptVm_ReadArguments(self, gBattleMapObjectReadTileDataNibbleThreeArgumentFormat, &b);
         self->f208 = b->f12;
         return 2;
     case 3:
-        ScriptVm_ReadArguments(self, data_0211d56c, &c);
+        ScriptVm_ReadArguments(self, gBattleMapObjectReadTileDataBitSixteenArgumentFormat, &c);
         self->f208 = c->f16;
         return 2;
     case 4:
-        ScriptVm_ReadArguments(self, data_0211d570, &d);
+        ScriptVm_ReadArguments(self, gBattleMapObjectIsTileAuxPlaybackAllowedArgumentFormat, &d);
         self->f208 = BattleMapObject_IsTileAuxPlaybackAllowed(d);
         return 2;
     case 5:
-        ScriptVm_ReadArguments(self, data_0211d574, &e);
+        ScriptVm_ReadArguments(self, gBattleMapObjectReadTileDataHighByteArgumentFormat, &e);
         self->f208 = (*e) >> 24;
         return 2;
     case 6:

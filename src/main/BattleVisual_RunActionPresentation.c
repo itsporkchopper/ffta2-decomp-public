@@ -23,7 +23,7 @@ extern s32 BattleVisual_IsActiveDisplayListEmptyOrAbsent(void);
 extern void BattleVisual_ReleaseDisplayRuntime(void);
 extern void BattleVisual_PruneActorAnimationCaches(void);
 extern void Battle_StartActorResourceRefreshTask(void);
-extern s32 func_02083314(void);
+extern s32 Battle_IsActorResourceRefreshTaskAbsent(void);
 extern void func_02042788(void);
 extern void BattleVisual_EnsureDisplayRuntime(void *);
 void BattleVisual_RunActionPresentation(ActionPresentationContextAccess *battleContext, ActionPresentationInputAccess *actionContext)
@@ -97,7 +97,7 @@ c1:
 b2:
     battleContext->task->yield(1);
 c2:
-    if (func_02083314() == 0) goto b2;
+    if (Battle_IsActorResourceRefreshTaskAbsent() == 0) goto b2;
     func_02042788();
     BattleVisual_EnsureDisplayRuntime(battleContext->task);
 }

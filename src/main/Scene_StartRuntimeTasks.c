@@ -13,7 +13,7 @@ extern void Map_SetupProjectionTask(void);
 extern void Graphics_SubmitFrameCommandsTask(void);
 extern void Map_DrawTask(void);
 extern void Map_DrawScreenLayersTask(void);
-extern void func_02083fd0(void);
+extern void Scene_UpdateUiTask(void);
 extern void Scene_DrawUiTask(void);
 extern void GraphicsTransferQueue_FreeDeferredSourcesTask(void);
 extern void Efx_UpdateFrameTask(void);
@@ -43,7 +43,7 @@ void Scene_StartRuntimeTasks(s32 m)
         g->p[7] = Task_Create(6, Map_DrawTask, 0, 0xb4);
         g->p[8] = Task_Create(6, Map_DrawScreenLayersTask, 0, 0xb3);
     }
-    g->p[9] = Task_Create(0, func_02083fd0, 0, 0xaf);
+    g->p[9] = Task_Create(0, Scene_UpdateUiTask, 0, 0xaf);
     g->p[10] = Task_Create(0, Scene_DrawUiTask, 0, 0xb9);
     g->p[11] = Task_Create(6, GraphicsTransferQueue_FreeDeferredSourcesTask, 0, 0xbb);
     g->p[12] = Task_Create(4, Efx_UpdateFrameTask, 0, 0xad);

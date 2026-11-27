@@ -3,19 +3,19 @@
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern u32 Unit_GetDataProperty(void *, u32);
 extern s32 BattleMapObject_DispatchScriptBuiltin(void *, u32);
-extern const char data_0211d578[];
-extern const char data_0211d57c[];
-extern const char data_0211d580[];
-extern const char data_0211d584[];
-extern const char data_0211d588[];
-extern const char data_0211d58c[];
-extern const char data_0211d590[];
-extern const char data_0211d594[];
-extern const char data_0211d598[];
-extern const char data_0211d59c[];
-extern const char data_0211d5a0[];
-extern const char data_0211d5a4[];
-extern const char data_0211d5a8[];
+extern const char gScriptBuiltinUnitDataProperty79QueryArgumentFormat[];
+extern const char gScriptBuiltinUnitDataProperty81QueryArgumentFormat[];
+extern const char gScriptBuiltinUnitDataProperty80QueryArgumentFormat[];
+extern const char gScriptBuiltinUnitDataProperty82QueryArgumentFormat[];
+extern const char gScriptBuiltinUnitDataProperty83QueryArgumentFormat[];
+extern const char gScriptBuiltinUnitDataProperty85QueryArgumentFormat[];
+extern const char gScriptBuiltinUnitDataProperty87QueryArgumentFormat[];
+extern const char gScriptBuiltinUnitDataProperty88QueryArgumentFormat[];
+extern const char gScriptBuiltinUnitDataProperty90QueryArgumentFormat[];
+extern const char gScriptBuiltinUnitDataProperty91QueryArgumentFormat[];
+extern const char gScriptBuiltinUnitDataProperty92QueryArgumentFormat[];
+extern const char gScriptBuiltinUnitDataProperty93QueryArgumentFormat[];
+extern const char gScriptBuiltinUnitDataProperty94QueryArgumentFormat[];
 extern const char data_0211d5ac[];
 extern const char data_0211d5b0[];
 extern const char data_0211d5b4[];
@@ -106,55 +106,55 @@ s32 ScriptBuiltin_DispatchUnitDataQueries(Self *self, u32 id)
 
     switch (id - 0xb00) {
     case 0:
-        ScriptVm_ReadArguments(self, data_0211d578, &v);
+        ScriptVm_ReadArguments(self, gScriptBuiltinUnitDataProperty79QueryArgumentFormat, &v);
         self->f208 = Unit_GetDataProperty(v, 0x4f);
         return 2;
     case 1:
-        ScriptVm_ReadArguments(self, data_0211d57c, &v);
+        ScriptVm_ReadArguments(self, gScriptBuiltinUnitDataProperty81QueryArgumentFormat, &v);
         self->f208 = Unit_GetDataProperty(v, 0x51);
         return 2;
     case 2:
-        ScriptVm_ReadArguments(self, data_0211d580, &v);
+        ScriptVm_ReadArguments(self, gScriptBuiltinUnitDataProperty80QueryArgumentFormat, &v);
         self->f208 = Unit_GetDataProperty(v, 0x50);
         return 2;
     case 3:
-        ScriptVm_ReadArguments(self, data_0211d584, &v);
+        ScriptVm_ReadArguments(self, gScriptBuiltinUnitDataProperty82QueryArgumentFormat, &v);
         self->f208 = Unit_GetDataProperty(v, 0x52);
         return 2;
     case 4:
-        ScriptVm_ReadArguments(self, data_0211d588, &v);
+        ScriptVm_ReadArguments(self, gScriptBuiltinUnitDataProperty83QueryArgumentFormat, &v);
         self->f208 = Unit_GetDataProperty(v, 0x53);
         return 2;
     case 5:
-        ScriptVm_ReadArguments(self, data_0211d58c, &v);
+        ScriptVm_ReadArguments(self, gScriptBuiltinUnitDataProperty85QueryArgumentFormat, &v);
         self->f208 = Unit_GetDataProperty(v, 0x55);
         return 2;
     case 6:
-        ScriptVm_ReadArguments(self, data_0211d590, &v);
+        ScriptVm_ReadArguments(self, gScriptBuiltinUnitDataProperty87QueryArgumentFormat, &v);
         self->f208 = Unit_GetDataProperty(v, 0x57);
         return 2;
     case 7:
-        ScriptVm_ReadArguments(self, data_0211d594, &v);
+        ScriptVm_ReadArguments(self, gScriptBuiltinUnitDataProperty88QueryArgumentFormat, &v);
         self->f208 = Unit_GetDataProperty(v, 0x58);
         return 2;
     case 8:
-        ScriptVm_ReadArguments(self, data_0211d598, &v);
+        ScriptVm_ReadArguments(self, gScriptBuiltinUnitDataProperty90QueryArgumentFormat, &v);
         self->f208 = Unit_GetDataProperty(v, 0x5a);
         return 2;
     case 113:
-        ScriptVm_ReadArguments(self, data_0211d59c, &v);
+        ScriptVm_ReadArguments(self, gScriptBuiltinUnitDataProperty91QueryArgumentFormat, &v);
         self->f208 = Unit_GetDataProperty(v, 0x5b);
         return 2;
     case 10:
-        ScriptVm_ReadArguments(self, data_0211d5a0, &v);
+        ScriptVm_ReadArguments(self, gScriptBuiltinUnitDataProperty92QueryArgumentFormat, &v);
         self->f208 = Unit_GetDataProperty(v, 0x5c);
         return 2;
     case 11:
-        ScriptVm_ReadArguments(self, data_0211d5a4, &v);
+        ScriptVm_ReadArguments(self, gScriptBuiltinUnitDataProperty93QueryArgumentFormat, &v);
         self->f208 = Unit_GetDataProperty(v, 0x5d);
         return 2;
     case 12:
-        ScriptVm_ReadArguments(self, data_0211d5a8, &v);
+        ScriptVm_ReadArguments(self, gScriptBuiltinUnitDataProperty94QueryArgumentFormat, &v);
         self->f208 = Unit_GetDataProperty(v, 0x5e);
         return 2;
     case 13:

@@ -2,7 +2,7 @@
 typedef struct { u8 pad[0x208]; s32 f208; } S;
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 
-extern const char data_0211d468[];
+extern const char gScriptBuiltinSelectAiMapObjectFreeAbilityPositionArgumentFormat[];
 extern void *data_02131168;
 extern s32 Battle_SelectAiMapObjectFreeAbilityPosition(void *, u16 *, s32, s32, u8 *, u8 *, s32);
 s32 ScriptBuiltin_SelectAiMapObjectFreeAbilityPosition(S *s)
@@ -15,7 +15,7 @@ s32 ScriptBuiltin_SelectAiMapObjectFreeAbilityPosition(S *s)
     u8 a0[2];
     u8 a1[2];
     u8 *r4, *r5;
-    ScriptVm_ReadArguments(s, data_0211d468, &A, &B, &C, &D, &E, &F, &G, &H);
+    ScriptVm_ReadArguments(s, gScriptBuiltinSelectAiMapObjectFreeAbilityPositionArgumentFormat, &A, &B, &C, &D, &E, &F, &G, &H);
     r5 = 0;
     r4 = r5;
     if (D != 0 && E != 0) r4 = a0;

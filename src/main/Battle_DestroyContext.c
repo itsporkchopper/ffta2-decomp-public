@@ -10,7 +10,7 @@ extern void *ScriptVm_Destroy(void);
 extern void UnitActorManager_ReleaseActorsAndFrames(void *p);
 extern void SpriteAnim_FreeManager(void *p);
 extern void SpriteResource_FreeCache(void *p);
-extern void func_020924d0(void);
+extern void Battle_ClearTileSearchQueueAndReleaseBuffer(void);
 extern void BattleCalc_Release(void *p);
 extern void Battle_ClearMapObjects(void);
 extern void BattleVisual_ReleaseDisplayRuntime(void);
@@ -36,7 +36,7 @@ void Battle_DestroyContext(void)
         UnitActorManager_ReleaseActorsAndFrames(gBattleControl.p + 0x9db8);
         SpriteAnim_FreeManager(gBattleControl.p + 0x3dec);
         SpriteResource_FreeCache(gBattleControl.p);
-        func_020924d0();
+        Battle_ClearTileSearchQueueAndReleaseBuffer();
         BattleCalc_Release(gBattleControl.p + 0xc46c);
         Battle_ClearMapObjects();
         BattleVisual_ReleaseDisplayRuntime();

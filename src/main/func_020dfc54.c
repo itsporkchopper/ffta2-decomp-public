@@ -2,7 +2,7 @@
 
 extern s32 gUiWindows[];
 extern char data_02131688[];
-extern void func_020dcb84(void);
+extern void UiWindow_HandleBattleClearSequenceMessage(void);
 extern void UiObj_Create(s32 a, s32 b, void *c, void *d);
 
 void func_020dfc54(char *s)
@@ -12,5 +12,5 @@ void func_020dfc54(char *s)
     if (gUiWindows[13] != 0) return;
     if (s == 0) s = data_02131688;
     t.b = s;
-    UiObj_Create(0, 0x1a8, func_020dcb84, &t);
+    UiObj_Create(0, 0x1a8, UiWindow_HandleBattleClearSequenceMessage, &t);
 }

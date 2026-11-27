@@ -7,7 +7,7 @@ typedef struct { u32 pad[2]; u32 fl; } W;
 typedef struct { u8 b0, b1, b2, b3; } E;
 typedef struct { T *p; T *q; } P;
 extern P data_02131168;
-extern const char data_0211d4cc[];
+extern const char gBattleUnitAiProgramPathFormatStorage[];
 extern B *Battle_GetContext(void);
 extern void BattleCalc_AcquireRuntime(void *);
 extern s32 BattleCalc_IsRuntimeReady(void *);
@@ -133,7 +133,7 @@ c1:
     }
     avg = Battle_ResolveUnitAiProgramIndex(p0);
     t->f7e = (u8)avg;
-    n = (t->f18 = FileEntry_LoadFormattedBlocking(p1, data_0211d4cc, avg, &t->fc));
+    n = (t->f18 = FileEntry_LoadFormattedBlocking(p1, gBattleUnitAiProgramPathFormatStorage, avg, &t->fc));
     i = 0;
     cnt = ScriptVm_GetContextSizeForProgram(n, 0x1000);
     if (cnt > 0) i = cnt;

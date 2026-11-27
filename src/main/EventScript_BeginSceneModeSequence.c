@@ -31,15 +31,15 @@ extern void func_020df9b8();
 extern s32 EventScript_GetEntryDataHeaderValue(s32 a);
 extern void func_020df9d4(L *l);
 extern void func_020dfa28();
-extern void func_020dfab8(L *l);
-extern void func_020dfb08();
+extern void UiWindow_CreateMessageIndexSelectionWindowIfAbsent(L *l);
+extern void UiWindow_IsMessageIndexSelectionWindowAbsent();
 extern s32 func_0209177c();
-extern void func_020bc9d0();
+extern void Battle_ResetMarkedRosterUnitState();
 extern void func_020dfc54(L *l);
 extern void func_020dfca4();
-extern void func_02100d90(s32 a, s32 b);
-extern void func_02100dac(s32 a, u8 *b);
-extern void func_02100e18();
+extern void UiWindow_SetEntryUnitGrowthResultsFlowMode(s32 a, s32 b);
+extern void UiWindow_CreateEntryUnitGrowthResultsFlowIfAbsent(s32 a, u8 *b);
+extern void UiWindow_IsEntryUnitGrowthResultsFlowAbsent();
 extern void EventScript_PollLowerSubDisplayMessagePresentation();
 extern void func_020af2e4();
 extern void EventScript_PollUnitPreloadAndPresentation();
@@ -100,12 +100,12 @@ void *EventScript_BeginSceneModeSequence(u32 c)
             if (func_020bca7c()->f13 == 0) return 0;
         }
         func_020bca7c()->f13 = 1;
-        func_020dfab8(&l);
-        return (void *)func_020dfb08;
+        UiWindow_CreateMessageIndexSelectionWindowIfAbsent(&l);
+        return (void *)UiWindow_IsMessageIndexSelectionWindowAbsent;
     case 7:
         Battle_ReleaseCurrentActionList();
         if (func_0209177c() == 2) {
-            func_020bc9d0();
+            Battle_ResetMarkedRosterUnitState();
         }
         q = func_0209177c() == 1 ? 0 : (q = 0, 1);
         l.a = q;
@@ -116,9 +116,9 @@ void *EventScript_BeginSceneModeSequence(u32 c)
         id = 0;
         q = EventScript_GetSceneResourceEntryId();
         Battle_ReleaseCurrentActionList();
-        func_02100d90(q, func_0209177c() == 1 ? 1 : 0);
-        func_02100dac(q, (u8 *)b + 0x13a0);
-        return (void *)func_02100e18;
+        UiWindow_SetEntryUnitGrowthResultsFlowMode(q, func_0209177c() == 1 ? 1 : 0);
+        UiWindow_CreateEntryUnitGrowthResultsFlowIfAbsent(q, (u8 *)b + 0x13a0);
+        return (void *)UiWindow_IsEntryUnitGrowthResultsFlowAbsent;
     case 11:
         if (func_020bca7c()->f9 != 0) {
             if (func_020bca7c()->f13 == 0) return 0;

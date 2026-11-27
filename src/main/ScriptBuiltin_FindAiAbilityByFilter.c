@@ -3,7 +3,7 @@ typedef struct { u8 pad[0x208]; s32 f208; } S;
 typedef struct { u16 id; u8 pad[0x1a]; } E;
 typedef struct { u8 pad0[6]; s16 n; u8 pad8[0x10]; E e[1]; } H;
 extern void *data_02131168;
-extern const char data_0211d464[];
+extern const char gScriptBuiltinFindAiAbilityByFilterArgumentFormat[];
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern H *Battle_GetCurrentAiAbilityList(void *);
 extern s32 func_020458a8(s32);
@@ -19,7 +19,7 @@ s32 ScriptBuiltin_FindAiAbilityByFilter(S *s)
     s32 i;
     H *h;
     i = (s32)data_02131168;
-    ScriptVm_ReadArguments(s, data_0211d464, &mode);
+    ScriptVm_ReadArguments(s, gScriptBuiltinFindAiAbilityByFilterArgumentFormat, &mode);
     h = Battle_GetCurrentAiAbilityList((void *)i);
     switch (mode) {
     case 0:

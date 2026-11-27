@@ -11,7 +11,7 @@ extern s8 data_021318a6;
 extern u8 data_021318e4[];
 
 extern void ScriptVm_ReadArguments(u8 *self, const char *fmt, s32 *e, s32 *op, ...);
-extern s32 func_020cceb0(u8 *self, s32 id);
+extern s32 ScriptBuiltin_DispatchGameDataOperations(u8 *self, s32 id);
 extern u32 Rand_NextU32(u32 a);
 extern s32 func_020e8b6c(void);
 extern u32 SaveData_GetByteVariable(u32 a);
@@ -420,5 +420,5 @@ all_done:;
         break;
     }
 fail:
-    return func_020cceb0(self, id);
+    return ScriptBuiltin_DispatchGameDataOperations(self, id);
 }

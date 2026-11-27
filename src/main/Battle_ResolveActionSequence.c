@@ -49,7 +49,7 @@ extern void func_0207aac0(G *g, O *a, void *buf);
 extern void func_0207ad14(O *a, G *g, void *buf);
 extern void BattleVisual_LearnAbilitiesAndAppendNotifications(O *a);
 extern void Mem_Free(void *p);
-extern s32 func_0207ba38(void *a, void *b);
+extern s32 Battle_CompareResultStepsByPreferredItem(void *a, void *b);
 extern D gBattleControl;
 
 u32 Battle_ResolveActionSequence(O *a, G *g, L *l, s32 n, u32 p5, u8 p6, u8 p7, u32 p8)
@@ -133,7 +133,7 @@ c3:
         x = func_0207b998(s30);
         goto c5;
 b5:
-        MATH_QSort((u8 *)x + 0x98, x->cnt - 1, 0x38, func_0207ba38, 0);
+        MATH_QSort((u8 *)x + 0x98, x->cnt - 1, 0x38, Battle_CompareResultStepsByPreferredItem, 0);
         x = func_0207b9a0(s30, x);
 c5:
         if (x != 0) goto b5;

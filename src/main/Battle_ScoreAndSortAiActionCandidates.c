@@ -11,7 +11,7 @@ extern L *Battle_GetCurrentAiActionList(u32 *a);
 extern s32 func_02045748(u32 id);
 extern s32 Rand_NextU16(void);
 extern void Battle_ApplyRandomizedAiActionScorePolarity(void *a, Ent *e);
-extern s32 func_020c72e8(u32 *a, Ent *e);
+extern s32 Battle_CalculateAiActionSignedScoreComponent(u32 *a, Ent *e);
 extern void Rand_GenerateScaledSignedOffsetPair(Ent *e, s32 *x, s32 *y);
 extern u32 Unit_GetProperty(u32 o, u32 n);
 extern u32 Unit_GetBattleSlotProperty(u32 o, u32 n);
@@ -75,7 +75,7 @@ body:
                 e->f14 = x4c + x48;
                 break;
             case 0:
-                e->f14 = func_020c72e8(a, e);
+                e->f14 = Battle_CalculateAiActionSignedScoreComponent(a, e);
                 break;
             }
             if (k == 2) {

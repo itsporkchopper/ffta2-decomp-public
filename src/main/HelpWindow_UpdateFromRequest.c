@@ -24,7 +24,7 @@ typedef struct {
 
 extern G data_0211e0ec;
 extern P data_021316a8;
-extern void func_020e168c(void);
+extern void HelpWindow_RecreateFromRequestTask(void);
 extern void Obj_ClearWindowTextById(s32 w);
 extern void Msg_CopyRecord(u16 id, void *buf);
 extern void GraphicsHeap_SetGlyphUploadLinearBuffer(s32 h, s32 n);
@@ -69,7 +69,7 @@ void HelpWindow_UpdateFromRequest(P *p)
         Mem_FreeThunk(r5);
         data_0211e0ec.f1 = 1;
     } else {
-        Task_Create(5, func_020e168c, 0x1000, 0xaf);
+        Task_Create(5, HelpWindow_RecreateFromRequestTask, 0x1000, 0xaf);
         data_0211e0ec.f1 = 0;
     }
     data_021316a8 = *p;

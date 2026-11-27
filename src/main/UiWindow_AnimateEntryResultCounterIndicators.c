@@ -2,7 +2,7 @@
 typedef struct { u8 b0; u8 b1; u8 b2; u8 b3; } E;
 typedef struct { u8 pad[0x24]; u8 b24[0x8e]; s16 hb2[4]; E e[4]; } O;
 typedef struct { u8 pad[4]; u16 h4; u16 h6; u32 f8; } T;
-extern T data_0211b494[];
+extern T gUiWindowEntryResultCounterElementIds[];
 extern const u8 data_0211b70c[];
 extern s16 data_02114774[];
 extern s32 _s32_div_f(s32 a, s32 b);
@@ -28,7 +28,7 @@ body:
     if (h == 0) goto next;
     e = &((E *)((u8 *)o + 0xc4))[i];
     if (e->b2 == 4) goto next;
-    t = &data_0211b494[i];
+    t = &gUiWindowEntryResultCounterElementIds[i];
     n = data_0211b70c[e->b2];
     switch (e->b2) {
     case 0:

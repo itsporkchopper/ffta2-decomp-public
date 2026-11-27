@@ -15,18 +15,18 @@ typedef struct {
 typedef struct { u8 a; u8 p[2]; u8 f3 : 1; } C2;
 typedef struct { u32 w; u32 x; } W;
 typedef struct { u8 b; u8 p[7]; } B;
-extern const W data_0211b214[5];
+extern const W gMenuWidgetFirstEntryStateFilterMask[5];
 extern const B data_0211b218[];
 extern F *func_020f21b8(u32 id);
 extern C2 *func_020cb288(u32 id);
-extern s32 func_020f25b4(u32 id, S *o, u16 *src);
+extern s32 MenuWidget_BuildEntryGroupSummaryFromSceneParameters(u32 id, S *o, u16 *src);
 extern s32 MenuWidget_BuildEntryGroupSummaryFromRecords(u32 id, S *o);
 extern s32 func_020f2288(F *p);
 extern s32 func_020f2214(F *p);
 extern s32 func_020f2330(F *p);
 extern s32 func_020f513c(u32 id);
 
-#define COUNT() (src != 0 ? func_020f25b4(id, &buf, src) : MenuWidget_BuildEntryGroupSummaryFromRecords(id, &buf))
+#define COUNT() (src != 0 ? MenuWidget_BuildEntryGroupSummaryFromSceneParameters(id, &buf, src) : MenuWidget_BuildEntryGroupSummaryFromRecords(id, &buf))
 
 s32 MenuWidget_MatchesEntryFilter(u32 mask, s32 id, s32 flag, u16 *src)
 {
@@ -143,12 +143,12 @@ s32 MenuWidget_MatchesEntryFilter(u32 mask, s32 id, s32 flag, u16 *src)
     id = 0;
     goto c5;
 b5:
-    if (mask & data_0211b214[id].w) {
+    if (mask & gMenuWidgetFirstEntryStateFilterMask[id].w) {
         if (data_0211b218[id].b == q->lo) return 1;
     }
     id++;
 c5:
-    if (id < sizeof(data_0211b214) / sizeof(data_0211b214[0])) goto b5;
+    if (id < sizeof(gMenuWidgetFirstEntryStateFilterMask) / sizeof(gMenuWidgetFirstEntryStateFilterMask[0])) goto b5;
     if (mask & 0x40) {
         if (q->lo == 1 || q->lo == 2) {
             if (src != 0) {

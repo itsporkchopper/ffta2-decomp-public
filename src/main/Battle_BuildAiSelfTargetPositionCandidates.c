@@ -9,7 +9,7 @@ extern void *__alloca(u32 n);
 extern s32 Unit_GetBattleSlotProperty(u32 a, u32 b);
 extern u8 *Battle_GetContext(void);
 extern u8 *UnitActor_FindByUnit(u8 *p, u32 a);
-extern s32 func_02044294(u8 x, u8 y);
+extern s32 Battle_IsTileAllowedForCollection(u8 x, u8 y);
 extern s32 Battle_FindFirstAiActionCandidateByAbility(S *s, u32 id);
 extern Ent *Battle_GetAiActionCandidateByIndex(S *s, s32 k);
 extern s32 Battle_FindNextAiActionCandidateByAbility(S *s, s32 k, u32 id);
@@ -62,7 +62,7 @@ s32 Battle_BuildAiSelfTargetPositionCandidates(S *s, u32 id, s32 flag, s32 x)
         yy = y & 0xff;
         goto xc;
     xb:
-        if (func_02044294(x, yy) != 0) {
+        if (Battle_IsTileAllowedForCollection(x, yy) != 0) {
             buf[(u16)(s->w * yy + (x & 0xff))] = 1;
         } else {
             buf[(u16)(s->w * yy + (x & 0xff))] = -1;

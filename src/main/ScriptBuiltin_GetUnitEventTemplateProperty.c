@@ -1,12 +1,12 @@
 #include "types.h"
 typedef struct { u8 pad[0x208]; s32 f208; } S;
-extern const char data_0211c068[];
+extern const char gScriptBuiltinGetUnitEventTemplatePropertyArgumentFormat[];
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 Unit_GetEventTemplateProperty(s32, s32);
 s32 ScriptBuiltin_GetUnitEventTemplateProperty(S *s)
 {
     s32 b, a;
-    ScriptVm_ReadArguments(s, data_0211c068, &a, &b);
+    ScriptVm_ReadArguments(s, gScriptBuiltinGetUnitEventTemplatePropertyArgumentFormat, &a, &b);
     switch (b) {
     case 0: b = 0; break;
     case 1: b = 1; break;

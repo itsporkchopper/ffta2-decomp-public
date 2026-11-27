@@ -8,7 +8,7 @@ extern void BattleVisual_EnsureDisplayRuntime(Vt *);
 extern void Unit_GetTilePosition(s32, u8 *, u8 *);
 extern s32 Unit_GetDirection(s32);
 extern void UnitActor_QueueAnimationByUnit(s32, u16, s32, u32, s32);
-extern void func_0206e3c8(s32, s32, s32);
+extern void UnitActor_QueueStateChangeSoundEffectByUnit(s32, s32, s32);
 extern s32 UnitActor_IsQueueEmptyByUnit(void *, s32);
 extern s32 BattleVisual_ApplyUnitStateChangeEffects(void *, s32, s32, s32, s32, s32, s32, s32, u16, s32, s32, L *);
 extern void UnitActor_QueueAnimationWaitByUnit(s32);
@@ -54,9 +54,9 @@ s32 BattleVisual_RunUnitStateChangeSequence(u8 *a0, Vt *vt, s32 p2, s32 p3, s32 
     Unit_GetTilePosition(p2, &q[1], &q[0]);
     if (p5 != 0xff) UnitActor_QueueAnimationByUnit(p2, p5, Unit_GetDirection(p2), 0, 0);
     if (p6 != 0) {
-        func_0206e3c8(p2, 0x27, 0);
+        UnitActor_QueueStateChangeSoundEffectByUnit(p2, 0x27, 0);
     } else {
-        func_0206e3c8(p2, 0x12, 0);
+        UnitActor_QueueStateChangeSoundEffectByUnit(p2, 0x12, 0);
     }
     for (;;) {
         if (UnitActor_IsQueueEmptyByUnit((u8 *)Battle_GetContext() + 0x1b8 + 0x9c00, p2) != 0) break;

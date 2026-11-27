@@ -11,7 +11,7 @@ typedef struct { u8 p0[4]; u8 b4, b5; u8 p1[0x74]; u16 h7a; u8 p2[0x2008 - 0x7c 
 extern N **Battle_GetCurrentAiActionList(u32 s);
 extern s32 func_02045748(u32 a);
 extern u8 *Unit_GetProperty(u32 a, s32 b);
-extern void func_020c9f0c(u8 *s);
+extern void Battle_ToggleAiWorkingListBank(u8 *s);
 extern u8 *Battle_GetCurrentAiAbilityList(u8 *s);
 extern void List_RemoveAllAndUpdateHead(u8 *s);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
@@ -90,7 +90,7 @@ c2:
     *(u32 *)(self + 0x11008) = 1;
     so = *(u32 *)self;
     q = Unit_GetProperty(so, 1);
-    func_020c9f0c(self);
+    Battle_ToggleAiWorkingListBank(self);
     tab = (E *)(self + 0x2088);
     i = 0;
     goto c4;
@@ -132,7 +132,7 @@ nx:
 c4:
     if (i < *(u16 *)(self + 0x7a)) goto b4;
 done:
-    func_020c9f0c(self);
+    Battle_ToggleAiWorkingListBank(self);
     q[8] = pr[0];
     q[9] = pr[1];
     *(u32 *)self = so;
