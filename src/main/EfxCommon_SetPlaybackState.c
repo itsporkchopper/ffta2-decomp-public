@@ -17,7 +17,7 @@ extern struct {
     E e[32];
     s32 n;
 } data_02127d0c;
-extern X *data_02127d14[][4];
+extern X *gEfxCommonFirstInstanceAndFollowingEntriesStorage[][4];
 
 void EfxCommon_SetPlaybackState(s32 key, u8 val)
 {
@@ -29,7 +29,7 @@ void EfxCommon_SetPlaybackState(s32 key, u8 val)
     goto cond;
 body:
     if (key == data_02127d0c.e[i].a) {
-        x = data_02127d14[i][0];
+        x = gEfxCommonFirstInstanceAndFollowingEntriesStorage[i][0];
         v = x->b1ed;
         if (v != 0 && v != 1) {
             return;

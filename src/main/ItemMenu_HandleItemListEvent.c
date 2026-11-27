@@ -50,7 +50,7 @@ typedef struct {
     u8 savedSelection[8];
     u8 savedScroll[8];
 } ItemMenuListStateAccess;
-extern struct { u32 f0; u32 layoutResource; ItemMenuListStateAccess *listState; } data_02132410;
+extern struct { u32 f0; u32 layoutResource; ItemMenuListStateAccess *listState; } gItemMenuControlStateStorage;
 extern const UiTransitionHalfwordPair gItemMenuItemListTransitionStorage[4];
 extern u8 gItemIconTextureNameStorage[];
 extern UiLayoutBoundsAccess *UiElements_BuildFromLayout(void *a, u32 b, s32 c, void *d);
@@ -87,7 +87,7 @@ s32 ItemMenu_HandleItemListEvent(ItemMenuListPanelAccess *panel, s32 *message)
         UiLayoutBoundsAccess *layout;
         void *listWidget;
         UiTransitionConfigCopy transitions;
-        u32 layoutResource = data_02132410.layoutResource;
+        u32 layoutResource = gItemMenuControlStateStorage.layoutResource;
         if (panel == 0) {
             layout = 0;
         } else {
@@ -157,14 +157,14 @@ s32 ItemMenu_HandleItemListEvent(ItemMenuListPanelAccess *panel, s32 *message)
     case 8: {
         UiListIndexAccess *listWidget;
         s32 firstVisibleIndex;
-        data_02132410.listState->savedSelection[data_02132410.listState->categoryIndex] = data_02132410.listState->selectedIndex;
+        gItemMenuControlStateStorage.listState->savedSelection[gItemMenuControlStateStorage.listState->categoryIndex] = gItemMenuControlStateStorage.listState->selectedIndex;
         listWidget = panel->listWidget;
         if (listWidget == 0) {
             firstVisibleIndex = 0;
         } else {
             firstVisibleIndex = listWidget->fa8 + listWidget->fa2 + listWidget->columnCount * listWidget->fa6;
         }
-        data_02132410.listState->savedScroll[data_02132410.listState->categoryIndex] = firstVisibleIndex;
+        gItemMenuControlStateStorage.listState->savedScroll[gItemMenuControlStateStorage.listState->categoryIndex] = firstVisibleIndex;
         break;
     }
     case 13:
@@ -177,10 +177,10 @@ s32 ItemMenu_HandleItemListEvent(ItemMenuListPanelAccess *panel, s32 *message)
             } else {
                 selectedIndex = listWidget->fa8 + listWidget->fa2 + listWidget->columnCount * (listWidget->fa6 + listWidget->fa4);
             }
-            data_02132410.listState->selectedIndex = selectedIndex;
-            data_02132410.listState->selectedItem = &data_02132410.listState->h8[data_02132410.listState->selectedIndex];
-            if (data_02132410.listState->menuMode != 2) {
-                ItemInfo_SetItem(*data_02132410.listState->selectedItem);
+            gItemMenuControlStateStorage.listState->selectedIndex = selectedIndex;
+            gItemMenuControlStateStorage.listState->selectedItem = &gItemMenuControlStateStorage.listState->h8[gItemMenuControlStateStorage.listState->selectedIndex];
+            if (gItemMenuControlStateStorage.listState->menuMode != 2) {
+                ItemInfo_SetItem(*gItemMenuControlStateStorage.listState->selectedItem);
             }
             Sound_PlayMenuEffect(8);
             ((ItemMenuRefreshAccess *)panel)->refreshRequested = 1;

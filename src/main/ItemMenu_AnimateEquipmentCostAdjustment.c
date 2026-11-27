@@ -17,7 +17,7 @@ typedef struct {
     u32 f28;
 } G;
 
-extern G data_02132410;
+extern G gItemMenuControlStateStorage;
 
 extern u32 ItemMenu_AdjustEquipmentCostTotal(u32 a);
 extern void UiWindow_AdjustAnimatedNumberByKind(s32 a, u32 b, u32 c);
@@ -25,5 +25,5 @@ extern void UiWindow_AdjustAnimatedNumberByKind(s32 a, u32 b, u32 c);
 void ItemMenu_AnimateEquipmentCostAdjustment(u32 a)
 {
     u32 r = ItemMenu_AdjustEquipmentCostTotal(a);
-    UiWindow_AdjustAnimatedNumberByKind(3, data_02132410.f28 - r, r);
+    UiWindow_AdjustAnimatedNumberByKind(3, gItemMenuControlStateStorage.f28 - r, r);
 }

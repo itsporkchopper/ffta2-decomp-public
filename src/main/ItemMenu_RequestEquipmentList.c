@@ -17,7 +17,7 @@ typedef struct {
     u32 f24;
 } G;
 
-extern G data_02132410;
+extern G gItemMenuControlStateStorage;
 extern struct { u32 f0; u32 categoryIndex; } data_0211e82c;
 extern void ItemMenu_RunEquipmentList(void);
 extern void Task_Create(s32 a, void *b, s32 c, s32 d);
@@ -26,10 +26,10 @@ void ItemMenu_RequestEquipmentList(u32 unit, u8 equipmentSlot)
 {
     u32 one = 1;
     u32 savedCategoryIndex = ((volatile typeof(data_0211e82c) *)&data_0211e82c)->categoryIndex;
-    data_02132410.f20 = one;
+    gItemMenuControlStateStorage.f20 = one;
     if (savedCategoryIndex != 9) return;
-    data_02132410.selectedUnit = unit;
-    data_02132410.equipmentSlot = equipmentSlot;
-    data_02132410.inputEnabled = 0;
+    gItemMenuControlStateStorage.selectedUnit = unit;
+    gItemMenuControlStateStorage.equipmentSlot = equipmentSlot;
+    gItemMenuControlStateStorage.inputEnabled = 0;
     Task_Create(3, ItemMenu_RunEquipmentList, 0x1000, 0xaf);
 }

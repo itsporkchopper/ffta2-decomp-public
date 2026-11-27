@@ -14,7 +14,7 @@ extern void func_020ca010(L *l);
 extern void Battle_PrependUnmarkedAiAbilityEntries(L *l);
 extern void List_RemoveAndUpdateHead(L *l, N *n);
 extern s32 func_02045728(u32 a);
-extern s32 func_02045748(u32 a);
+extern s32 Ability_IsKindTen(u32 a);
 extern Q *AbilityData_GetRecord(u32 a);
 extern s16 List_Count(N *n);
 s32 Battle_BuildFilteredAiAbilityList(O *o, u32 fl)
@@ -46,12 +46,12 @@ body:
         }
     }
     if ((hi & 0x200) == 0) {
-        if (func_02045748(n->h) != 0) {
+        if (Ability_IsKindTen(n->h) != 0) {
             List_RemoveAndUpdateHead(l, n);
             goto next;
         }
     } else {
-        if (func_02045748(n->h) == 0) {
+        if (Ability_IsKindTen(n->h) == 0) {
             List_RemoveAndUpdateHead(l, n);
             goto next;
         }

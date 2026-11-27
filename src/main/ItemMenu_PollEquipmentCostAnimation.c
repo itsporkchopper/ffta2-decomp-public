@@ -17,7 +17,7 @@ typedef struct {
     u32 f28;
 } G;
 
-extern G data_02132410;
+extern G gItemMenuControlStateStorage;
 
 extern void UiWindow_IsNumericWindowAnimationComplete(s32 a);
 

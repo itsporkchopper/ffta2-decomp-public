@@ -21,7 +21,7 @@ extern G *Auction_GetSavedState(void);
 extern s32 Auction_TestMappedAssignmentGroupFlag(u32);
 extern u32 EventScript_GetSavedEventState(void);
 extern s32 Auction_GetAssignmentGroupIndex(u32);
-extern E *func_020cb7a8(s32);
+extern E *Auction_GetAssignmentGroupData(s32);
 extern s32 func_020cad30(s32);
 
 void WorldMap_RefreshAuctionLineup(u32 a0)
@@ -43,7 +43,7 @@ void WorldMap_RefreshAuctionLineup(u32 a0)
     goto c4;
 b4:
     a = 0;
-    e = func_020cb7a8(i);
+    e = Auction_GetAssignmentGroupData(i);
     if (i == sel) {
         if (e->h2 != 0) {
             if (n >= e->h2) a = 1;

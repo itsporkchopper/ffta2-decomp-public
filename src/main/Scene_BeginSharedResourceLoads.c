@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u8 data_0212ee2c[];
+extern u8 gSceneRuntimeTaskAndSharedTextureControlStorage[];
 extern const char gSceneSystemWindowOneTextureNameStorage[];
 extern const char gSceneSystemWindowTwoTextureNameStorage[];
 extern const char gSceneSystemWindowThreeTextureNameStorage[];
@@ -19,7 +19,7 @@ extern void UiTexture_GetOrLoad(s32 a, const char *s, s32 b, s32 c);
 
 void Scene_BeginSharedResourceLoads(s32 m)
 {
-    MI_CpuFill8(data_0212ee2c, 0, 0x64);
+    MI_CpuFill8(gSceneRuntimeTaskAndSharedTextureControlStorage, 0, 0x64);
     if (m == 10) {
         return;
     }

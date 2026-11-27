@@ -9,7 +9,7 @@ typedef struct { u8 a, b; } Pr;
 typedef struct { u32 f0; u8 f4, f5, f6, f7, f8, f9, pa, pb; } R;
 typedef struct { u8 p0[4]; u8 b4, b5; u8 p1[0x74]; u16 h7a; u8 p2[0x2008 - 0x7c + 0x80]; } S;
 extern N **Battle_GetCurrentAiActionList(u32 s);
-extern s32 func_02045748(u32 a);
+extern s32 Ability_IsKindTen(u32 a);
 extern u8 *Unit_GetProperty(u32 a, s32 b);
 extern void Battle_ToggleAiWorkingListBank(u8 *s);
 extern u8 *Battle_GetCurrentAiAbilityList(u8 *s);
@@ -44,7 +44,7 @@ s32 Battle_SelectPairedAiAbilitiesAndPositions(u8 *self, s32 a, s32 b, s32 c, u1
     n = *Battle_GetCurrentAiActionList((u32)self);
     goto c1;
 b1:
-    if (func_02045748(n->f24) != 0) {
+    if (Ability_IsKindTen(n->f24) != 0) {
         i = (*(u16 *)(self + 0x7a))++;
         t1 = (E *)(self + 0x2088) + i;
         t1->f0 = n->f10;

@@ -1,7 +1,7 @@
 #include "types.h"
 
 typedef struct { u8 pad[0x60]; s32 f60; } G;
-extern G data_0212ee2c;
+extern G gSceneRuntimeTaskAndSharedTextureControlStorage;
 extern const char gSceneWindowGaugeTextureLoadNameStorage[];
 extern const char gSceneBattleStatusTextureLoadNameStorage[];
 extern s32 Scene_GetSubmode(void);
@@ -11,7 +11,7 @@ extern void HelpWindow_EnsureResourceAllocation(void);
 
 void Scene_EnsureSharedWindowTextures(void)
 {
-    G *g = &data_0212ee2c;
+    G *g = &gSceneRuntimeTaskAndSharedTextureControlStorage;
     if (Scene_GetSubmode() == 8) {
         return;
     }

@@ -11,7 +11,7 @@ extern struct {
     E e[32];
     s32 n;
 } data_02127d0c;
-extern u32 data_02127d14[][4];
+extern u32 gEfxCommonFirstInstanceAndFollowingEntriesStorage[][4];
 
 extern void Mem_SetAllocMode(u32);
 extern void Mem_ResetAllocMode(void);
@@ -33,7 +33,7 @@ u32 EfxCommon_StartSequence(s32 key, s32 n)
     goto cond;
 body:
     if (key == data_02127d0c.e[i].a) {
-        x = data_02127d14[i][0];
+        x = gEfxCommonFirstInstanceAndFollowingEntriesStorage[i][0];
         if (x == 0) {
             return 0;
         }

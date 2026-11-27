@@ -74,7 +74,7 @@ extern void MenuGraphics_QueueSubObjPalette(void *);
 extern s32 MenuGraphics_PollSpriteTextureTransfer(void *);
 extern s32 MenuGraphics_PollPaletteTransfer(void *);
 extern void WorldMapMini_WaitForSubBgGraphicsLoad(WorldMapMiniTaskContext *);
-extern void func_020f655c(void);
+extern void Auction_RequestSharedDataTables(void);
 extern s32 UiTexture_GetOrLoad(s32, void *, s32, s32);
 extern s32 UiLayout_Load(void *, s32);
 extern s32 UiResource_AreLoadsComplete(void);
@@ -186,7 +186,7 @@ w0:
     case 6:
         break;
     }
-    func_020f655c();
+    Auction_RequestSharedDataTables();
     UiTexture_GetOrLoad(0, gWorldMapMiniMiniWorldBackTextureName, 1, 0);
     miniWorldGraTextureId = UiTexture_GetOrLoad(0, gWorldMapMiniMiniWorldGraTextureName, 1, 0);
     UiTexture_GetOrLoad(0, gWorldMapMiniComFigureTextureName, 1, 0);

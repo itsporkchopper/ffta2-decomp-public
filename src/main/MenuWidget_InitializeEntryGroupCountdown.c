@@ -8,7 +8,7 @@ extern R *MenuWidget_GetSavedEntryRecord(u32 id);
 extern T *SystemData_GetMenuEntryDefinition(u32 id);
 extern u32 MenuWidget_GetEntryInitialDayCountdown(u32 id);
 extern s32 MenuWidget_BuildEntryGroupSummaryFromRecords(u32 id, W *w);
-extern s32 func_020f22b0(R *r);
+extern s32 MenuWidget_IsEntryRecordInStatesFiveSixEightTenToTwelveOrFourteen(R *r);
 extern void MenuWidget_InitializeEntryMemberEvaluationCountdown(u32 id, u32 v);
 extern void MenuWidget_RecountTypeOneAndTwoStateFilteredEntries(void);
 extern void MenuWidget_RecountStateFilteredAssignedUnits(void);
@@ -43,7 +43,7 @@ void MenuWidget_InitializeEntryGroupCountdown(u32 id, s32 flag)
 b0:
     {
         R *x = MenuWidget_GetSavedEntryRecord(p[k]);
-        if (func_020f22b0(x) != 0) {
+        if (MenuWidget_IsEntryRecordInStatesFiveSixEightTenToTwelveOrFourteen(x) != 0) {
             x->b1 = v;
         } else {
             MenuWidget_InitializeEntryMemberEvaluationCountdown(p[k], v);

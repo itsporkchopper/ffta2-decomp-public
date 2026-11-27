@@ -5,7 +5,7 @@ typedef struct { void *p0; u16 h4; u16 h6; u16 h8; u16 ha; } Out;
 
 extern Src *ItemData_GetRecord(u32 a);
 extern void *Efx_RequestMagicResource(u32 a, u32 b);
-extern s32 func_02048bb4(u32 a);
+extern s32 ItemData_IsTypeFifteenToSeventeenNineteenTwentyOrTwentyFour(u32 a);
 
 s32 BattleVisual_RequestItemEffectResource(u32 a, Out *o)
 {
@@ -16,6 +16,6 @@ s32 BattleVisual_RequestItemEffectResource(u32 a, Out *o)
     o->h4 = a;
     o->h6 = s->b;
     o->h8 = s->c;
-    if (func_02048bb4(a) != 0) o->ha = 0x20; else o->ha = 0x1f;
+    if (ItemData_IsTypeFifteenToSeventeenNineteenTwentyOrTwentyFour(a) != 0) o->ha = 0x20; else o->ha = 0x1f;
     return 1;
 }

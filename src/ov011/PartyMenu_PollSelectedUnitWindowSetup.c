@@ -16,13 +16,13 @@ typedef struct {
     u8 b602;
 } Self;
 
-extern s32 func_ov011_0213ff04(u32);
+extern s32 PartyMenu_TryShowUnitMessageWindow(u32);
 extern s32 Obj_GetSelectedItemById(s32);
 extern void PartyMenu_ProcessHelpWindowRequest(Self *, s32, s32, s32, s32);
 extern void MapCursor_SetTilePosition(s32, s32);
 
 s32 PartyMenu_PollSelectedUnitWindowSetup(Self *self, s32 d, u8 v, s32 flag) {
-    if (func_ov011_0213ff04(self->p6c->w0) != 0) {
+    if (PartyMenu_TryShowUnitMessageWindow(self->p6c->w0) != 0) {
         self->b602 = v;
         if (flag != 0) {
             PartyMenu_ProcessHelpWindowRequest(self, Obj_GetSelectedItemById(self->hcc), 0, 0, 0);

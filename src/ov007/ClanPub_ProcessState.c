@@ -43,7 +43,7 @@ extern void ClanPub_SuspendMapCursor(ClanPubStateAccess *a);
 extern void ClanPub_ClearListedEntryUnitAssignments(ClanPubStateAccess *a, u32 b);
 extern BOOL SaveData_GetFlag(u32 a);
 extern void SaveData_SetFlag(u32 a, u32 b);
-extern BOOL func_ov007_02133fdc(ClanPubStateAccess *a);
+extern BOOL ClanPub_AreEntryLeadSlotsPopulatedWithStateExclusions(ClanPubStateAccess *a);
 extern void ClanPub_UpdateUnitStripScrollingEnabled(ClanPubStateAccess *a, u32 b);
 extern BOOL MenuWidget_TryReadContentSelectionResult(u32 a, ClanPubWidgetEventAccess *b);
 extern void ClanPub_HandleUnitScrollInput(ClanPubStateAccess *a);
@@ -96,7 +96,7 @@ u32 ClanPub_ProcessState(ClanPubStateAccess *window)
             SaveData_SetFlag(0x7a1, 1);
             return 0xc;
         }
-        if (SaveData_GetFlag(0x7a3) == 0 && func_ov007_02133fdc(window) != 0) {
+        if (SaveData_GetFlag(0x7a3) == 0 && ClanPub_AreEntryLeadSlotsPopulatedWithStateExclusions(window) != 0) {
             window->f7d = 3;
             SaveData_SetFlag(0x7a3, 1);
             return 0xc;
@@ -152,7 +152,7 @@ u32 ClanPub_ProcessState(ClanPubStateAccess *window)
                 ClanPub_ApplyEntryEvaluationResults(window);
                 return 0xe;
             }
-            if (func_ov007_02133fdc(window) != 0) {
+            if (ClanPub_AreEntryLeadSlotsPopulatedWithStateExclusions(window) != 0) {
                 if (window->fa4 == 0) {
                     window->b6 = 1;
                     window->delayCounter = 0xa;

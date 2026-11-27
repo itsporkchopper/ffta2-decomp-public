@@ -85,7 +85,7 @@ extern void PartyMenu_UnloadStoredMessageGroups(PartyMenuTaskContextAccess *);
 extern void PartyMenu_LoadViewMessageGroups(PartyMenuTaskContextAccess *);
 extern s32 PartyMenu_AreStoredMessageGroupsLoaded(PartyMenuTaskContextAccess *);
 extern s32 PartyMenu_ProcessViewRequest(PartyMenuTaskContextAccess *);
-extern s32 func_ov011_0213ff04(void *);
+extern s32 PartyMenu_TryShowUnitMessageWindow(void *);
 extern void PartyMenu_UpdateTextPanel(PartyMenuTaskContextAccess *);
 extern void PartyMenu_ShowMessagePanel(PartyMenuTaskContextAccess *, s32);
 extern void ItemMenu_SetEquipmentCostTotal(s32);
@@ -256,7 +256,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
         task->state = PartyMenu_ProcessViewRequest(context);
         return;
     case 28:
-        if (func_ov011_0213ff04(context->selectedEntryRecord->o) == 0) return;
+        if (PartyMenu_TryShowUnitMessageWindow(context->selectedEntryRecord->o) == 0) return;
         if (PartyMenu_GetEntryMode() == 0 || PartyMenu_GetEntryMode() == 4) {
             PartyMenu_UpdateTextPanel(context);
             PartyMenu_ShowMessagePanel(context, 1);
@@ -410,7 +410,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
         return;
     case 36:
         if (context->menuObjectId != -1) return;
-        if (func_ov011_0213ff04(context->selectedEntryRecord->o) == 0) return;
+        if (PartyMenu_TryShowUnitMessageWindow(context->selectedEntryRecord->o) == 0) return;
         PartyMenu_SetEntryMode(2);
         *(u32 *)&context->fl |= 0x60;
         context->resumeTaskState = 0x35;
@@ -549,7 +549,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
         tileEntry = PartyMenu_FindEntryAtTile(context, (u8)cursorTileX, (u8)cursorTileY);
         if (tileEntry != context->selectedEntryRecord) context->fl.b2 = 1;
         if (tileEntry != 0 && context->fl.b2 != 0) {
-            if (func_ov011_0213ff04(*(void **)tileEntry) != 0) {
+            if (PartyMenu_TryShowUnitMessageWindow(*(void **)tileEntry) != 0) {
                 PartyMenu_SelectUnitEntry(context, tileEntry);
                 context->fl.b2 = 0;
             }
@@ -559,7 +559,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
         return;
     case 54:
         if (context->fl.b2 != 0) {
-            if (func_ov011_0213ff04(context->selectedEntryRecord->o) != 0) context->fl.b2 = 0;
+            if (PartyMenu_TryShowUnitMessageWindow(context->selectedEntryRecord->o) != 0) context->fl.b2 = 0;
         }
         if (context->fl.b2 != 0) return;
         MapCursor_SetTilePosition(context->selectedEntryRecord->tileX, context->selectedEntryRecord->tileY);
@@ -638,7 +638,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
         task->state = 0x2e;
         return;
     case 46:
-        if (func_ov011_0213ff04(context->selectedEntryRecord->o) == 0) return;
+        if (PartyMenu_TryShowUnitMessageWindow(context->selectedEntryRecord->o) == 0) return;
         context->requestedViewCode = 6;
         MapCursor_SetSuspended(0);
         MapCursor_SetMode(4);

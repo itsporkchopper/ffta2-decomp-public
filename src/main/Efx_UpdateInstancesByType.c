@@ -45,7 +45,7 @@ typedef struct {
 
 extern G gEfxResourceGroupsByType;
 extern P *gEfxInstancesByType[];
-extern u8 *data_02128f1c;
+extern u8 *gEfxCurrentResourceNodeListPointerStorage;
 extern u8 *gEfxCurrentResourceGroup;
 extern P *gEfxCurrentInstance;
 extern u8 *gEfxCurrentSequenceResourceTable;
@@ -94,7 +94,7 @@ body:
         goto skip;
     }
     q = (u8 *)p->t;
-    data_02128f1c = q + 0x10;
+    gEfxCurrentResourceNodeListPointerStorage = q + 0x10;
     gEfxCurrentSequenceResourceTable = q + 0x1c;
     gEfxCurrentTransformResourceTableSlot = q + 0x220;
     gEfxCurrentNodeResourceTableSlot = q + 0x224;

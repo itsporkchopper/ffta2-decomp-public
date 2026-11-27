@@ -23,7 +23,7 @@ extern s32 UnitActor_TestPercentChance(u32 a, s32 probability);
 extern void Unit_RecordReactionAbilityActivation(u32 a);
 extern void func_0205d62c(void *a, u32 b);
 extern void BitArray_Set(void *p, s32 i, s32 v);
-extern u32 func_020634ec(u32 o);
+extern u32 Unit_IsFlagFiveSet(u32 o);
 extern s32 func_02063524(u32 o);
 extern void func_02063574(u32 o);
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
@@ -389,7 +389,7 @@ lok:
     }
     if (r4 == 0xa8) r8->f28 |= 0x100;
     v34 = 0;
-    if (v68 == 0) v34 = func_020634ec(r6);
+    if (v68 == 0) v34 = Unit_IsFlagFiveSet(r6);
     r8->f0 |= BattleCalc_CallFunction(b->g + 0x6c + 0xc400, 0, r4, gBattleEffectPrimaryOperationArgumentFormat, b->o1, r6, b->id, r5, v20);
     if (v64 != 0) {
         if ((s32)v28 > 0) {

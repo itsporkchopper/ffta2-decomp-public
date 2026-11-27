@@ -7,8 +7,8 @@ extern u32 Unit_GetBattleSlotProperty(u32 o, s32 k);
 extern void MATH_QSort(u32 *list, s32 n, s32 sz, void *cmp, s32 z);
 extern s32 Unit_IsTileTraversable(u32 o, s32 a, s32 b);
 extern void MI_CpuCopy8(void *src, void *dst, s32 n);
-extern s32 func_02062fc8(u32 *a, u32 *b);
-extern s32 func_02063058(u32 *a, u32 *b);
+extern s32 Battle_CompareUnitsByMovementModeThreeThenFour(u32 *a, u32 *b);
+extern s32 Battle_CompareUnitsByMovementModeTwoThenThreeThenFour(u32 *a, u32 *b);
 extern s32 func_02063100(u32 *a, u32 *b);
 s32 Battle_SelectUnitsForFreeTiles(u32 *list, s32 n, u8 *pairs, s32 cnt)
 {
@@ -47,14 +47,14 @@ c2:
         goto next;
     }
     if (f & 0x10) {
-        MATH_QSort(list, n, 4, func_02062fc8, 0);
+        MATH_QSort(list, n, 4, Battle_CompareUnitsByMovementModeThreeThenFour, 0);
         t = list[0];
         if (t == 0) goto end;
         if (Unit_IsTileTraversable(t, (s8)p[0], (s8)p[1]) == 0) goto next;
         out[w++] = t;
         list[0] = 0;
     } else if (f & 0x2) {
-        MATH_QSort(list, n, 4, func_02063058, 0);
+        MATH_QSort(list, n, 4, Battle_CompareUnitsByMovementModeTwoThenThreeThenFour, 0);
         t = list[0];
         if (t == 0) goto end;
         if (Unit_IsTileTraversable(t, (s8)p[0], (s8)p[1]) == 0) goto next;

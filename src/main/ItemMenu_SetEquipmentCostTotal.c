@@ -17,9 +17,9 @@ typedef struct {
     u32 f28;
 } G;
 
-extern G data_02132410;
+extern G gItemMenuControlStateStorage;
 
 void ItemMenu_SetEquipmentCostTotal(u32 a)
 {
-    data_02132410.f28 = a;
+    gItemMenuControlStateStorage.f28 = a;
 }

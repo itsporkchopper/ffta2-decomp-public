@@ -11,7 +11,7 @@ extern void *SystemData_GetMenuEntryDefinition(u32);
 extern void SaveData_PackSceneEntryParameters(void *, void *);
 extern void MenuWidget_UpdateEntryMappedFlagsAndBytes(u32, u32, s32);
 extern void MenuWidget_TransitionEntryState(u32, s32, void *);
-extern s32 func_020f22b0(St *);
+extern s32 MenuWidget_IsEntryRecordInStatesFiveSixEightTenToTwelveOrFourteen(St *);
 extern s32 MenuWidget_HasEntryResultCodeTwoOrThree(St *);
 extern void MenuWidget_ApplyPackedEntryGroupSaveOperations(void *, s32);
 extern void SaveData_SetFlag(u32, s32);
@@ -82,7 +82,7 @@ e2:
     goto c3;
 b3:
     st = MenuWidget_GetSavedEntryRecord(buf[i]);
-    if (func_020f22b0(st) == 0) {
+    if (MenuWidget_IsEntryRecordInStatesFiveSixEightTenToTwelveOrFourteen(st) == 0) {
         go = 1;
     } else if (MenuWidget_HasEntryResultCodeTwoOrThree(st) == 0) {
         flag = 0;
@@ -100,7 +100,7 @@ c3:
 b4:
         t = buf[i];
         st = MenuWidget_GetSavedEntryRecord(t);
-        if (func_020f22b0(st) == 0) {
+        if (MenuWidget_IsEntryRecordInStatesFiveSixEightTenToTwelveOrFourteen(st) == 0) {
             go = 1;
             if ((((u8 *)list)[0x21] & 8) && list[0] != t) {
                 go = 0;

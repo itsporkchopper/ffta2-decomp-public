@@ -16,9 +16,9 @@ typedef struct {
     u32 f24;
 } G;
 
-extern G data_02132410;
+extern G gItemMenuControlStateStorage;
 
 u32 ItemMenu_GetEquipmentStateResetFlag(void)
 {
-    return data_02132410.f24;
+    return gItemMenuControlStateStorage.f24;
 }

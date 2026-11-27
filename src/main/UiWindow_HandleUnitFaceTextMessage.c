@@ -104,7 +104,7 @@ extern s32 UiWindow_IsUnitFaceTexturePending(s32 h);
 extern void UiText_SetMessage(void *p, u32 a, s32 z);
 extern s32 Msg_MeasureMaxLineWidth(s32 a, s32 b);
 extern void UiText_SetAlignment(void *p, u8 f);
-extern s32 func_020bc2f8(s32 h);
+extern s32 Unit_PassesEquippedItemAbilityGroupAvailabilityGate(s32 h);
 extern void UiImage_SetPaletteIndex(void *p, s32 v);
 extern s32 Stub_ReturnZero(Obj *o, s32 a);
 extern void UiWindow_DrawUnitFaceTexture();
@@ -224,7 +224,7 @@ s32 UiWindow_HandleUnitFaceTextMessage(Obj *o, s32 *msg)
             if (o->f80 != 0) {
                 BB = 0;
                 if (o->f98_5 == 0) {
-                    rr = func_020bc2f8(o->f80);
+                    rr = Unit_PassesEquippedItemAbilityGroupAvailabilityGate(o->f80);
                     if (rr != 0) BB = 1;
                 }
                 if (BB != 0) {
@@ -241,7 +241,7 @@ s32 UiWindow_HandleUnitFaceTextMessage(Obj *o, s32 *msg)
             UiTexture_GetRect(p2->f14, p2->f1a);
             BB = 0;
             if (o->f98_5 == 0) {
-                rr = func_020bc2f8(o->f80);
+                rr = Unit_PassesEquippedItemAbilityGroupAvailabilityGate(o->f80);
                 if (rr != 0) BB = 1;
             }
             if (BB != 0) {

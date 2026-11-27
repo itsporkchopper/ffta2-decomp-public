@@ -2,13 +2,13 @@
 typedef struct { u8 b0; } T;
 typedef struct { u8 f : 1; u8 b : 7; u8 pad[5]; } E;
 extern struct { u32 pad; T *p; } gMenuWidgetTimedEntryFlowState;
-extern void func_ov007_0213e530(void *);
+extern void MenuWidget_BuildPackedChoiceAvailabilityList(void *);
 #pragma opt_strength_reduction off
 void MenuWidget_InitializeHostChoiceSelection(u8 *o)
 {
     E *e;
     s32 i;
-    func_ov007_0213e530(o + 0x88);
+    MenuWidget_BuildPackedChoiceAvailabilityList(o + 0x88);
     if (gMenuWidgetTimedEntryFlowState.p->b0 != 6) return;
     gMenuWidgetTimedEntryFlowState.p->b0 = 4;
     i = 0;

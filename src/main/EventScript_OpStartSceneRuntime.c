@@ -7,7 +7,7 @@ extern B *SaveData_GetSecondaryBlockThunk(void);
 extern s32 EventScript_GetSkipSceneLocalResetFlag(void);
 extern void EventScript_GetSceneResourceEntryId(void);
 extern void EventScript_SetSavedSceneResourceEntryId(void);
-extern void func_020919bc(u32);
+extern void EventScript_SetBattleMenuHelpResumeFlag(u32);
 extern void EventScript_SetSkipSceneLocalResetFlag(u32);
 extern void EventScript_SetTransitionResourceEntryId(u32);
 extern void EventScript_SetTransitionQueuedScriptId(u32);
@@ -32,7 +32,7 @@ s32 EventScript_OpStartSceneRuntime(void *o, u8 *p)
         EventScript_GetSceneResourceEntryId();
         EventScript_SetSavedSceneResourceEntryId();
     }
-    func_020919bc(0);
+    EventScript_SetBattleMenuHelpResumeFlag(0);
     EventScript_SetSkipSceneLocalResetFlag(0);
     EventScript_SetTransitionResourceEntryId(0);
     EventScript_SetTransitionQueuedScriptId(0);

@@ -17,7 +17,7 @@ typedef struct {
     u32 f28;
 } G;
 
-extern G data_02132410;
+extern G gItemMenuControlStateStorage;
 
 extern void ItemMenu_UpdateEquipmentCostColorsTask(void);
 extern void Task_Create(s32 a, void *b, s32 c, s32 d);

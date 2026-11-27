@@ -15,7 +15,7 @@ typedef struct {
     s8 c;
 } K;
 
-extern G *data_02128f1c;
+extern G *gEfxCurrentResourceNodeListPointerStorage;
 extern void MI_CpuCopy8(void *, void *, u32);
 extern N *Efx_FindResourceNodeByKey(K *);
 extern u32 Efx_ReadResourcePayloadByKind(N *, u32);
@@ -91,17 +91,17 @@ u32 Efx_ReadOrCreateResourcePayload(u32 a0)
     default:
         return 0;
     }
-    if (data_02128f1c->head == 0) {
-        data_02128f1c->head = n;
-        data_02128f1c->tail = n;
+    if (gEfxCurrentResourceNodeListPointerStorage->head == 0) {
+        gEfxCurrentResourceNodeListPointerStorage->head = n;
+        gEfxCurrentResourceNodeListPointerStorage->tail = n;
         n->prev = 0;
         n->next = 0;
     } else {
-        data_02128f1c->tail->next = n;
-        n->prev = data_02128f1c->tail;
+        gEfxCurrentResourceNodeListPointerStorage->tail->next = n;
+        n->prev = gEfxCurrentResourceNodeListPointerStorage->tail;
         n->next = 0;
-        data_02128f1c->tail = n;
+        gEfxCurrentResourceNodeListPointerStorage->tail = n;
     }
-    data_02128f1c->h8++;
+    gEfxCurrentResourceNodeListPointerStorage->h8++;
     return a;
 }

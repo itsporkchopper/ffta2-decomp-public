@@ -20,7 +20,7 @@ extern s32 HelpWindow_IsReady(void);
 extern void HelpWindow_RequestClose(void);
 extern void MI_CpuFill8(void *, s32, s32);
 extern s32 PartyMenu_GetEntryMode(void);
-extern void func_020e167c(s32);
+extern void HelpWindow_SetMessageWindowFlagNine(s32);
 extern void HelpWindow_CreateFromRequest(Pkt *);
 extern void HelpWindow_UpdateFromRequest(Pkt *);
 extern void Sound_PlayMenuEffect(s32);
@@ -49,9 +49,9 @@ s32 PartyMenu_ProcessHelpWindowRequest(Self *self, s32 a, u32 b, s32 c, s32 d) {
             } else {
                 build(&pkt, v);
                 if (PartyMenu_GetEntryMode() == 3) {
-                    func_020e167c(0);
+                    HelpWindow_SetMessageWindowFlagNine(0);
                 } else {
-                    func_020e167c(1);
+                    HelpWindow_SetMessageWindowFlagNine(1);
                 }
                 HelpWindow_CreateFromRequest(&pkt);
                 self->h5f2 = v;

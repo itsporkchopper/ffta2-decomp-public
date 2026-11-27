@@ -102,11 +102,11 @@ extern void PartyMenu_RefreshConfiguredListWindow(PartyMenuBankedWindowAccess *,
 extern void HitRects_Register(void *);
 extern void HitRects_Unregister(void *);
 extern void *PartyMenu_GetSelectedEntry(PartyMenuBankedWindowAccess *);
-extern void func_021121a0(void);
+extern void ItemInfo_RequestMenuRestoreAfterUnitTypeEquipmentPermissionView(void);
 extern void ItemInfo_RequestUnitTransition(void *, u32);
-extern void func_02111714(void *);
+extern void ItemInfo_RequestItemToUnitViewTransition(void *);
 extern void UiWindow_RequestDefaultNumericWindowClose(void);
-extern void func_0211218c(void);
+extern void ItemInfo_RequestMenuRestoreAfterItemView(void);
 extern void ItemInfo_ClearStatComparison(void);
 extern void UiTextPanel_SetGroupOffset(u32, u32, u32);
 extern void UiTextPanel_HideById(u32);
@@ -182,7 +182,7 @@ s32 PartyMenu_HandleBankedListMessage(PartyMenuBankedWindowAccess *window, Msg *
         }
         if (window->f12 && !window->f17) {
             if (listState->b3 == 2) {
-                func_021121a0();
+                ItemInfo_RequestMenuRestoreAfterUnitTypeEquipmentPermissionView();
             } else {
                 ItemInfo_RequestUnitTransition(PartyMenu_GetSelectedEntry(window), 0);
             }
@@ -190,13 +190,13 @@ s32 PartyMenu_HandleBankedListMessage(PartyMenuBankedWindowAccess *window, Msg *
         }
         if (listState->b3 == 1) {
             if (!window->f12 && !window->f17) {
-                func_02111714(PartyMenu_GetSelectedEntry(window));
+                ItemInfo_RequestItemToUnitViewTransition(PartyMenu_GetSelectedEntry(window));
             }
         } else if (listState->b3 == 2) {
             UiWindow_RequestDefaultNumericWindowClose();
             if (!window->f12 && !window->f17) {
                 if (window->context->requestedViewCode != 0xd) {
-                    func_0211218c();
+                    ItemInfo_RequestMenuRestoreAfterItemView();
                 }
             }
         } else {

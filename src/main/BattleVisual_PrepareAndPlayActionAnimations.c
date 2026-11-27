@@ -63,7 +63,7 @@ extern void BattleVisual_PlayFlaggedUnitEffects(S *s, Vt *v);
 extern void BattleVisual_PlayAnimationAndUnitEffect(u32 a, u32 b, u32 c, Vt *v);
 extern s32 BattleVisual_UsesReactionAbilityPresentation(S *s);
 extern s32 Battle_UsesItemArcTargetResolution(u32 a, u32 b);
-extern s32 func_02048c64(u32 a, u32 b);
+extern s32 Battle_UsesTypeTwentyFourItemArrowCurve(u32 a, u32 b);
 extern Q *Battle_GetPrimaryActionUnitList(S *s);
 extern void Unit_GetTilePosition(u32 h, u8 *a, u8 *b);
 extern void Battle_LoadArrowFrameFromTilePositions(u32 a, u32 b, u32 c, u32 d, u32 e, Vt *v);
@@ -144,7 +144,7 @@ u32 BattleVisual_PrepareAndPlayActionAnimations(G *a0, S *s, O *o)
             s32 v3 = _ffix(_fmul(100.0f, q->f44));
             Battle_LoadArrowFrameFromWorldPositions((s16)v0, (s16)v1, (s16)v2, (s16)v3, 0, a0->vt);
         }
-    } else if (func_02048c64(s->h2e, id) != 0) {
+    } else if (Battle_UsesTypeTwentyFourItemArrowCurve(s->h2e, id) != 0) {
         Battle_LoadArrowFrameFromTilePositions(0, 0, 0, 0, 1, a0->vt);
     }
     if (s->b35 != 7 && s->b35 != 8) goto notgame;

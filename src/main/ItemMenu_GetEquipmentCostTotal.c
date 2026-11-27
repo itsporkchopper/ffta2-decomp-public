@@ -17,9 +17,9 @@ typedef struct {
     u32 f28;
 } G;
 
-extern G data_02132410;
+extern G gItemMenuControlStateStorage;
 
 u32 ItemMenu_GetEquipmentCostTotal(void)
 {
-    return data_02132410.f28;
+    return gItemMenuControlStateStorage.f28;
 }

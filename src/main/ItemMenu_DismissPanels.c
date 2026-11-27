@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { u32 f0; u32 mode; } G8;
-extern struct { u32 f0; u32 f4_unused; G8 *listState; } data_02132410;
+extern struct { u32 f0; u32 f4_unused; G8 *listState; } gItemMenuControlStateStorage;
 typedef struct { u8 pad[0xc]; void (*yieldCallback)(s32); } C;
 extern void UiWindow_RequestDefaultNumericWindowClose(void);
 extern s32 UiWindow_GetDefaultNumericWindowState(void);
@@ -12,8 +12,8 @@ extern void Sound_PlayMenuEffect(s32 a);
 
 void ItemMenu_DismissPanels(s32 playSound, s32 destroyPanels, C *task, void *categoryPanel, void *itemListPanel, void *helpPanel, void *auxiliaryPanel)
 {
-    if (data_02132410.listState != 0) {
-        if (data_02132410.listState->mode != 2) {
+    if (gItemMenuControlStateStorage.listState != 0) {
+        if (gItemMenuControlStateStorage.listState->mode != 2) {
             UiWindow_RequestDefaultNumericWindowClose();
             goto c1;
             b1:

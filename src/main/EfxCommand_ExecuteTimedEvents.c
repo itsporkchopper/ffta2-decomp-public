@@ -67,12 +67,12 @@ extern A *gEfxCurrentInstance;
 extern B *gEfxCurrentCommandContext;
 extern u32 gEfxCurrentSequenceContext;
 extern u32 gEfxCurrentResourceGroup;
-extern u32 data_02128f1c, gEfxCurrentSequenceResourceTable, gEfxCurrentTransformResourceTableSlot, gEfxCurrentNodeResourceTableSlot, gEfxCurrentElementResourceTableSlot;
+extern u32 gEfxCurrentResourceNodeListPointerStorage, gEfxCurrentSequenceResourceTable, gEfxCurrentTransformResourceTableSlot, gEfxCurrentNodeResourceTableSlot, gEfxCurrentElementResourceTableSlot;
 extern u32 gEfxCurrentTransformList, gEfxCurrentSequenceSlots, gEfxCurrentNodeContext;
-extern struct { u32 a; u8 b; } data_02128f24;
+extern struct { u32 a; u8 b; } gEfxCommandNextMultiTargetSignalOverrideStorage;
 extern u8 gEfxSceneActorAlphaTransitionPhaseStorage[];
 extern G76 data_0212876c;
-extern G40 data_02128340;
+extern G40 gEfxScenePaletteTransitionControlStorage;
 typedef u32 Row8[8];
 extern Row8 gEfxFirstActorRedTransitionStep[], gEfxFirstActorRedTransitionValue[], gEfxFirstActorGreenTransitionStep[], gEfxFirstActorGreenTransitionValue[];
 extern Row8 gEfxFirstActorBlueTransitionStep[], gEfxFirstActorBlueTransitionValue[], gEfxFirstActorAlphaTransitionStep[], data_02128360[];
@@ -126,7 +126,7 @@ static inline void setctx(A *a)
     u32 p = a->p1d0;
     gEfxCurrentResourceGroup = p;
     gEfxCurrentInstance = a;
-    data_02128f1c = p + 0x10;
+    gEfxCurrentResourceNodeListPointerStorage = p + 0x10;
     gEfxCurrentSequenceResourceTable = p + 0x1c;
     gEfxCurrentTransformResourceTableSlot = p + 0x220;
     gEfxCurrentNodeResourceTableSlot = p + 0x224;
@@ -197,10 +197,10 @@ body:
             if (signalCallback != 0) {
                 if (attachmentCount == 1 || k == attachmentCount - 1) {
                     signalCallback((*(A *volatile *)&gEfxCurrentInstance)->p208, signaledBattleSlot, 0, attachmentCount - 1);
-                } else if (data_02128f24.a != 0) {
-                    data_02128f24.a = 0;
+                } else if (gEfxCommandNextMultiTargetSignalOverrideStorage.a != 0) {
+                    gEfxCommandNextMultiTargetSignalOverrideStorage.a = 0;
                     {
-                        u32 bb = data_02128f24.b;
+                        u32 bb = gEfxCommandNextMultiTargetSignalOverrideStorage.b;
                         signaledBattleSlot = savedInstance->b10[0];
                         /* ROM forwards r5, also used by the later palette and target loops. */
                         savedInstance->fn204(savedInstance->p208, signaledBattleSlot, bb, cursor);
@@ -343,7 +343,7 @@ c21a:
             Map_SetLayerColorMode(1, 0);
         } else {
             u8 *g;
-            if (data_02128340.b0) break;
+            if (gEfxScenePaletteTransitionControlStorage.b0) break;
             g = Battle_GetContext();
             paletteActor = *(Nd **)(g + 0xc358);
             paletteActorIndex = 0;
@@ -395,24 +395,24 @@ c21b:
                 u8 cr = c & 0x1f;
                 u8 cg = (c & 0x3e0) >> 5;
                 u8 cb = (c & 0x7c00) >> 10;
-                data_02128340.f3b0 = cr << 12;
-                data_02128340.f3d0 = cg << 12;
-                data_02128340.f3f0 = cb << 12;
-                data_02128340.f3ac = ((0x1f - cr) << 12) / event->f4;
-                data_02128340.f3cc = ((0x1f - cg) << 12) / event->f4;
-                data_02128340.f3ec = ((0x1f - cb) << 12) / event->f4;
+                gEfxScenePaletteTransitionControlStorage.f3b0 = cr << 12;
+                gEfxScenePaletteTransitionControlStorage.f3d0 = cg << 12;
+                gEfxScenePaletteTransitionControlStorage.f3f0 = cb << 12;
+                gEfxScenePaletteTransitionControlStorage.f3ac = ((0x1f - cr) << 12) / event->f4;
+                gEfxScenePaletteTransitionControlStorage.f3cc = ((0x1f - cg) << 12) / event->f4;
+                gEfxScenePaletteTransitionControlStorage.f3ec = ((0x1f - cb) << 12) / event->f4;
             }
             {
                 u16 c = Map_GetLayerColor(2);
                 u8 cr = c & 0x1f;
                 u8 cg = (c & 0x3e0) >> 5;
                 u8 cb = (c & 0x7c00) >> 10;
-                data_02128340.f3b8 = cr << 12;
-                data_02128340.f3d8 = cg << 12;
-                data_02128340.f3f8 = cb << 12;
-                data_02128340.f3b4 = ((0x1f - cr) << 12) / event->f4;
-                data_02128340.f3d4 = ((0x1f - cg) << 12) / event->f4;
-                data_02128340.f3f4 = ((0x1f - cb) << 12) / event->f4;
+                gEfxScenePaletteTransitionControlStorage.f3b8 = cr << 12;
+                gEfxScenePaletteTransitionControlStorage.f3d8 = cg << 12;
+                gEfxScenePaletteTransitionControlStorage.f3f8 = cb << 12;
+                gEfxScenePaletteTransitionControlStorage.f3b4 = ((0x1f - cr) << 12) / event->f4;
+                gEfxScenePaletteTransitionControlStorage.f3d4 = ((0x1f - cg) << 12) / event->f4;
+                gEfxScenePaletteTransitionControlStorage.f3f4 = ((0x1f - cb) << 12) / event->f4;
             }
             {
                 u16 c = Map_GetLayerColor(1);
@@ -420,14 +420,14 @@ c21b:
                 u8 cg = (c & 0x3e0) >> 5;
                 u8 cb = (c & 0x7c00) >> 10;
                 u8 ca = Map_GetEnvironmentLayerAlpha(1);
-                data_02128340.f3c0 = cr << 12;
-                data_02128340.f3e0 = cg << 12;
-                data_02128340.f400 = cb << 12;
-                data_02128340.f420 = ca << 12;
-                data_02128340.f3bc = ((0x1f - cr) << 12) / event->f4;
-                data_02128340.f3dc = ((0x1f - cg) << 12) / event->f4;
-                data_02128340.f3fc = ((0x1f - cb) << 12) / event->f4;
-                data_02128340.f41c = ((0x1fU - ca) << 12) / event->f4;
+                gEfxScenePaletteTransitionControlStorage.f3c0 = cr << 12;
+                gEfxScenePaletteTransitionControlStorage.f3e0 = cg << 12;
+                gEfxScenePaletteTransitionControlStorage.f400 = cb << 12;
+                gEfxScenePaletteTransitionControlStorage.f420 = ca << 12;
+                gEfxScenePaletteTransitionControlStorage.f3bc = ((0x1f - cr) << 12) / event->f4;
+                gEfxScenePaletteTransitionControlStorage.f3dc = ((0x1f - cg) << 12) / event->f4;
+                gEfxScenePaletteTransitionControlStorage.f3fc = ((0x1f - cb) << 12) / event->f4;
+                gEfxScenePaletteTransitionControlStorage.f41c = ((0x1fU - ca) << 12) / event->f4;
             }
             Map_SetLayerColorIntensity(0, 0x1f);
             Map_SetLayerColorMode(0, 0);
@@ -435,9 +435,9 @@ c21b:
             Map_SetLayerColorMode(2, 0);
             Map_SetLayerColorIntensity(1, 0x1f);
             Map_SetLayerColorMode(1, 0);
-            data_02128340.b0 = 1;
-            data_02128340.b1 = 1;
-            data_02128340.h0 = event->f4;
+            gEfxScenePaletteTransitionControlStorage.b0 = 1;
+            gEfxScenePaletteTransitionControlStorage.b1 = 1;
+            gEfxScenePaletteTransitionControlStorage.h0 = event->f4;
         }
         break;
     case 0x29:

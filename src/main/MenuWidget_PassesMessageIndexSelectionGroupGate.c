@@ -3,7 +3,7 @@ typedef struct { u16 h[16]; u8 pad[1]; u8 f; } L;
 typedef struct { u8 pad[0x13a0]; L l; } W;
 extern W *SaveData_GetSecondaryBlockThunk(void);
 extern void *MenuWidget_GetSavedEntryRecord(u32);
-extern s32 func_020f22b0(void *);
+extern s32 MenuWidget_IsEntryRecordInStatesFiveSixEightTenToTwelveOrFourteen(void *);
 s32 MenuWidget_PassesMessageIndexSelectionGroupGate(void)
 {
     L *p;
@@ -17,7 +17,7 @@ s32 MenuWidget_PassesMessageIndexSelectionGroupGate(void)
     goto cond;
 body:
     if (p->h[i] == 0) goto done;
-    if (func_020f22b0(MenuWidget_GetSavedEntryRecord(p->h[i])) == 0) n++;
+    if (MenuWidget_IsEntryRecordInStatesFiveSixEightTenToTwelveOrFourteen(MenuWidget_GetSavedEntryRecord(p->h[i])) == 0) n++;
     i++;
 cond:
     if (i < 8) goto body;

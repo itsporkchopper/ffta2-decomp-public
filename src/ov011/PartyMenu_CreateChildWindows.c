@@ -2,7 +2,7 @@
 
 extern void PartyMenu_HandleUnitEntryOverlayMessage(void);
 extern void PartyMenu_HandleUnitRecordActionMessage(void);
-extern void func_ov011_02133aa8(void);
+extern void PartyMenu_HandleUnitSortAndReorderMessage(void);
 extern void PartyMenu_HandleEquipmentMessage(void);
 extern void PartyMenu_BuildEquipmentSlotRows(void);
 extern void PartyMenu_ProcessEquipmentConfirmation(void);
@@ -290,7 +290,7 @@ void PartyMenu_CreateChildWindows(Self *self) {
         self->w94 = UiObj_Create(0, 0x98, PartyMenu_HandleUnitRecordActionMessage, &hdr);
     }
     if (PartyMenu_GetEntryMode() == 0 || PartyMenu_GetEntryMode() == 4) {
-        self->w98 = UiObj_Create(0, 0x5a4, func_ov011_02133aa8, &hdr);
+        self->w98 = UiObj_Create(0, 0x5a4, PartyMenu_HandleUnitSortAndReorderMessage, &hdr);
     }
     if (PartyMenu_GetEntryMode() == 5) {
         self->wc0 = UiObj_Create(0, 0xa0, PartyMenu_HandleEquipmentMessage, &hdr);

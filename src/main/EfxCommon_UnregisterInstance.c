@@ -12,7 +12,7 @@ extern struct {
     E e[32];
     s32 n;
 } data_02127d0c;
-extern s32 data_02127d14[][4];
+extern s32 gEfxCommonFirstInstanceAndFollowingEntriesStorage[][4];
 
 void EfxCommon_UnregisterInstance(s32 key)
 {
@@ -25,7 +25,7 @@ body:
     if (data_02127d0c.e[i].a == 0) {
         return;
     }
-    q = data_02127d14[i];
+    q = gEfxCommonFirstInstanceAndFollowingEntriesStorage[i];
     if (*q == key) {
         goto cond2;
     body2:

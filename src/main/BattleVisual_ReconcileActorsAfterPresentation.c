@@ -26,7 +26,7 @@ extern void Battle_BuildUnitOrder(void *, s32, s32, s32, void *, s32, s32);
 extern void MenuGraphics_StartUnitStripUnitListTransition(void *, s32, s32);
 extern void Unit_FinalizeBattleRemoval(void *);
 extern void Unit_RemoveFromBattle(void *);
-extern void func_02062034(void);
+extern void MenuGraphics_ClearEligibleUnitStripExitMarks(void);
 static inline BOOL m(void *o, s32 k) { return (Unit_GetProperty(o, 8) & k) != 0; }
 void BattleVisual_ReconcileActorsAfterPresentation(S *s, s32 flag, T *t)
 {
@@ -121,5 +121,5 @@ jb2:
 jc2:
     if (j < i) goto jb2;
     }
-    func_02062034();
+    MenuGraphics_ClearEligibleUnitStripExitMarks();
 }

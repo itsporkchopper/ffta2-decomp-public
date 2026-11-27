@@ -33,8 +33,8 @@ typedef struct {
 } Self;
 
 extern u8 *gWorldMap;
-extern s8 data_0213143d;
-extern s8 data_0213143f;
+extern s8 gWorldMapSaveLoadOptionsMenuResumeState;
+extern s8 gWorldMapSaveLoadOptionsMenuChoiceIndexStorage;
 
 extern void MI_CpuFill8(void *, u32, u32);
 extern void Msg_GetString(u32, void *, void *);
@@ -77,7 +77,7 @@ s32 WorldMap_RunSaveLoadOptionsMenu(Self *self)
     s.b1a = 0;
     s.fc = 1;
     s.b38 = 0x48;
-    if (data_0213143d == 2) {
+    if (gWorldMapSaveLoadOptionsMenuResumeState == 2) {
         s.f48 = 1;
     }
     MI_CpuFill8(z, 0, 0x510);
@@ -88,7 +88,7 @@ s32 WorldMap_RunSaveLoadOptionsMenu(Self *self)
     z->h2 = 0x2348;
     Msg_GetString(z->h2, (u8 *)z->arr + 8, (u8 *)z->arr + 0x400);
     s.b1a = 3;
-    s.b1b = data_0213143f;
+    s.b1b = gWorldMapSaveLoadOptionsMenuChoiceIndexStorage;
     z->cnt = s.b1a;
     h = Obj_CreateListWindow(&s, z);
     if (func_0201d61c() != 0) {
@@ -103,13 +103,13 @@ s32 WorldMap_RunSaveLoadOptionsMenu(Self *self)
         if (Obj_GetStateById(h) == 2) break;
         self->wait(r4);
     }
-    if (data_0213143d != 0) {
+    if (gWorldMapSaveLoadOptionsMenuResumeState != 0) {
         if (SaveData_GetByteVariable(0x14) == 0) {
             WorldMap_ReleaseListedEffects();
             WorldMap_CreateEffectList();
         }
         WorldMap_RunScreenFade(self, 0);
-        data_0213143d = 0;
+        gWorldMapSaveLoadOptionsMenuResumeState = 0;
     }
     Obj_SetCurrentById(h);
     r6 = 0;
@@ -125,23 +125,23 @@ s32 WorldMap_RunSaveLoadOptionsMenu(Self *self)
     Obj_ClearCurrentById(h);
     r4 = Obj_GetChoiceIndexById(h);
     Obj_CloseAndDestroy(self, &h, 0);
-    data_0213143f = r4;
+    gWorldMapSaveLoadOptionsMenuChoiceIndexStorage = r4;
     if (r6 != 0) {
         switch (r4) {
         case 0:
             WorldMap_RunScreenFade(self, 1);
-            data_0213143d = 2;
+            gWorldMapSaveLoadOptionsMenuResumeState = 2;
             SaveMenu_SetMode(1);
             WorldMap_ExitAndRequestScene(self, 8);
             break;
         case 1:
             WorldMap_RunScreenFade(self, 1);
-            data_0213143d = 2;
+            gWorldMapSaveLoadOptionsMenuResumeState = 2;
             SaveMenu_SetMode(0);
             WorldMap_ExitAndRequestScene(self, 8);
             break;
         case 2:
-            data_0213143d = 1;
+            gWorldMapSaveLoadOptionsMenuResumeState = 1;
             return 1;
         }
     }

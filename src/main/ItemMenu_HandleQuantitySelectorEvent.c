@@ -1,7 +1,7 @@
 #pragma opt_propagation off
 #include "types.h"
 typedef struct { u32 f0; u32 menuMode; } ItemMenuModeAccess;
-extern struct { u32 f0; u32 layoutResource; ItemMenuModeAccess *listState; u32 fc; u32 f10; u32 f14; u32 quantitySelector; } data_02132410;
+extern struct { u32 f0; u32 layoutResource; ItemMenuModeAccess *listState; u32 fc; u32 f10; u32 f14; u32 quantitySelector; } gItemMenuControlStateStorage;
 extern u8 gItemMenuQuantitySelectorIconTextureKeyStorage[];
 typedef struct { u8 pad[0xc]; s16 x; s16 y; u16 width; u16 height; } UiElementGeometryAccess;
 typedef struct { u8 pad[4]; s16 x; s16 y; u16 width; u16 height; } UiLayoutBoundsAccess;
@@ -48,7 +48,7 @@ s32 ItemMenu_HandleQuantitySelectorEvent(ItemMenuQuantityPanelAccess *panel, s32
         HitRectBounds hitRect;
         s32 x0, y0, x1, y1;
         s32 ax, ay, aw, ah, bx, bw;
-        layoutResource = data_02132410.layoutResource;
+        layoutResource = gItemMenuControlStateStorage.layoutResource;
         if (panel == 0) {
             layout = 0;
         } else {
@@ -122,12 +122,12 @@ s32 ItemMenu_HandleQuantitySelectorEvent(ItemMenuQuantityPanelAccess *panel, s32
         break;
     case 8: {
         s32 unitPrice = 0;
-        if (data_02132410.listState != 0) {
-            if (data_02132410.listState->menuMode == 0) {
+        if (gItemMenuControlStateStorage.listState != 0) {
+            if (gItemMenuControlStateStorage.listState->menuMode == 0) {
                 unitPrice = ItemMenu_GetBuyPrice(panel->itemId);
-            } else if (data_02132410.listState->menuMode == 1) {
+            } else if (gItemMenuControlStateStorage.listState->menuMode == 1) {
                 unitPrice = ItemMenu_GetSellPrice(panel->itemId);
-            } else if (data_02132410.listState->menuMode == 2) {
+            } else if (gItemMenuControlStateStorage.listState->menuMode == 2) {
                 unitPrice = ItemMenu_GetBuyPrice(panel->itemId);
             }
         } else {
@@ -145,7 +145,7 @@ s32 ItemMenu_HandleQuantitySelectorEvent(ItemMenuQuantityPanelAccess *panel, s32
         panel->selectorState = 2;
         break;
     case 2:
-        data_02132410.quantitySelector = 0;
+        gItemMenuControlStateStorage.quantitySelector = 0;
         break;
     default:
         return Stub_ReturnZero(panel, 0);

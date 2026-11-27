@@ -13,7 +13,7 @@ extern G *gAuctionSub;
 extern s32 SaveData_GetByteVariable(s32);
 extern void AuctionSub_ComputeTypeByteTotals(s32, u8 *, u8 *, u8 *, u8 *);
 extern B *Auction_GetSavedState(void);
-extern E *func_020cb7a8(s32);
+extern E *Auction_GetAssignmentGroupData(s32);
 
 #pragma opt_loop_invariants off
 #pragma opt_lifetimes off
@@ -51,5 +51,5 @@ c2:
     if (p->f6) gAuctionFirstBidderSlotValue0[0].b++;
     if (p->f7) gAuctionFirstBidderSlotValue0[0].c++;
     if (p->f8) gAuctionFirstBidderSlotValue0[0].d++;
-    data_02131cd8 = func_020cb7a8(gAuctionSub->idx)->w4;
+    data_02131cd8 = Auction_GetAssignmentGroupData(gAuctionSub->idx)->w4;
 }

@@ -3,7 +3,7 @@ typedef struct { u8 a; u8 b; u8 pad[2]; u32 flags; u8 c; } TilePlacementAccess;
 extern u32 Unit_GetBattleSlotProperty(void *o, s32 k);
 extern s32 Map_GetTileInfo(TilePlacementAccess *w, u32 x, u32 y);
 extern void Map_TileToWorldPosition(s16 *a, s16 *b, s16 *c, u32 x, u32 bb, u32 y);
-extern s32 func_02062208(void *o);
+extern s32 Unit_UsesMovementModeTwo(void *o);
 extern s32 Map_IsTexturePaletteReloadPending(void);
 extern s32 UnitActor_IsBelowFlaggedTileSurface(void *o);
 extern void *UnitActor_GetUnit(void *o);
@@ -20,7 +20,7 @@ void UnitActor_SyncTilePlacement(u8 *actor)
             *(s16 *)(actor + 0x32) = *(s16 *)(actor + 0x32) - ((tile.c << 4) >> 1);
         }
         if (tile.flags & 0x2) {
-            if (func_02062208(*(void **)(actor + 0xc)) != 0) {
+            if (Unit_UsesMovementModeTwo(*(void **)(actor + 0xc)) != 0) {
                 *(s16 *)(actor + 0x32) = *(s16 *)(actor + 0x32) - 0x10;
             }
         }

@@ -3,7 +3,7 @@
 typedef struct A { u8 type; u8 pad1[7]; struct A *next; struct A *prev; u8 pad2[0x22c]; u32 f23c; u32 f240; u32 f244; u32 f248; } A;
 extern A *gEfxResourceGroupsByType[4];
 extern void *gEfxCurrentResourceGroup;
-extern void *data_02128f1c;
+extern void *gEfxCurrentResourceNodeListPointerStorage;
 extern void *gEfxCurrentSequenceResourceTable;
 extern void *gEfxCurrentTransformResourceTableSlot;
 extern void *gEfxCurrentNodeResourceTableSlot;
@@ -39,7 +39,7 @@ A *Efx_CreateResourceGroup(A *prototype)
     group->f244 = 0;
     group->f248 = 0;
     gEfxCurrentResourceGroup = group;
-    data_02128f1c = (u8 *)group + 0x10;
+    gEfxCurrentResourceNodeListPointerStorage = (u8 *)group + 0x10;
     Efx_InitializeResourceNodeList();
     gEfxCurrentSequenceResourceTable = (u8 *)group + 0x1c;
     EfxSequenceResource_InitTable();

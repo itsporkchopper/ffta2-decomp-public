@@ -4,7 +4,7 @@
 typedef struct { u8 pad[8]; s32 a; s32 b; } G;
 
 extern G *gAuctionSub;
-extern u8 *func_020cb7a8(s32);
+extern u8 *Auction_GetAssignmentGroupData(s32);
 extern void AuctionSub_TryAddBidder(s32);
 extern void AuctionSub_TryAddAssignedBidder(s32);
 extern void AuctionSub_TryAddAssignedBidderByChance(s32, s32);
@@ -14,7 +14,7 @@ void AuctionSub_AddConfiguredBidders(s32 k)
     s32 i;
     u8 *e;
     u8 *a;
-    a = func_020cb7a8(*(s32 *)((u8 *)gAuctionSub + 0x3e8));
+    a = Auction_GetAssignmentGroupData(*(s32 *)((u8 *)gAuctionSub + 0x3e8));
     gAuctionSub->a = a[6];
     gAuctionSub->b = a[7];
     AuctionSub_TryAddBidder(0x20);
@@ -25,7 +25,7 @@ void AuctionSub_AddConfiguredBidders(s32 k)
     i = 0;
     goto c1;
 b1:
-    e = func_020cb7a8(i);
+    e = Auction_GetAssignmentGroupData(i);
     if (a[0] == e[0xd]) {
         AuctionSub_TryAddAssignedBidderByChance(e[8], k);
         AuctionSub_TryAddAssignedBidderByChance(e[9], k);
@@ -40,7 +40,7 @@ o1:
     i = 0;
     goto c2;
 b2:
-    e = func_020cb7a8(i);
+    e = Auction_GetAssignmentGroupData(i);
     if (a[0] == e[0xe]) {
         AuctionSub_TryAddAssignedBidderByChance(e[8], k);
         AuctionSub_TryAddAssignedBidderByChance(e[9], k);

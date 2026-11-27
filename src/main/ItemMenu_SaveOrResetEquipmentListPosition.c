@@ -16,20 +16,20 @@ typedef struct {
     u32 f24;
 } G;
 
-extern G data_02132410;
+extern G gItemMenuControlStateStorage;
 
 extern struct { u32 f0; u32 f4; } data_0211e82c;
 
 void ItemMenu_SaveOrResetEquipmentListPosition(s32 a)
 {
-    data_02132410.f20 = 4;
+    gItemMenuControlStateStorage.f20 = 4;
     if (a != 0) {
-        data_02132410.f12 = data_02132410.f8[0xa09];
-        data_0211e82c.f4 = *(u32 *)(data_02132410.f8 + 0xa10);
-        data_02132410.f11 = (data_02132410.f8 + *(u32 *)(data_02132410.f8 + 0xa10))[0xa1c];
+        gItemMenuControlStateStorage.f12 = gItemMenuControlStateStorage.f8[0xa09];
+        data_0211e82c.f4 = *(u32 *)(gItemMenuControlStateStorage.f8 + 0xa10);
+        gItemMenuControlStateStorage.f11 = (gItemMenuControlStateStorage.f8 + *(u32 *)(gItemMenuControlStateStorage.f8 + 0xa10))[0xa1c];
         return;
     }
-    data_02132410.f12 = 0;
+    gItemMenuControlStateStorage.f12 = 0;
     data_0211e82c.f4 = 9;
-    data_02132410.f11 = 0;
+    gItemMenuControlStateStorage.f11 = 0;
 }

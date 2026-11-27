@@ -1,5 +1,5 @@
 #include "types.h"
-extern u32 func_020634ec(u32 id);
+extern u32 Unit_IsFlagFiveSet(u32 id);
 extern u32 Unit_GetBattleSlotProperty(u32 id, u32 k);
 extern void Dir_GetDelta(s32 a, s8 *x, s8 *y);
 extern s32 Dir_FromDelta(s32 a, s32 b);
@@ -87,7 +87,7 @@ s32 Battle_TryDisplaceUnitAndApplyHeightChangeEffects(u8 *g, s32 x, s32 y, u16 d
     s32 w;
 
     result = 0;
-    v1c = func_020634ec(id);
+    v1c = Unit_IsFlagFiveSet(id);
     px = (u8)Unit_GetBattleSlotProperty(id, 0x2e);
     py = (u8)Unit_GetBattleSlotProperty(id, 0x2f);
     if (a11 != 0) {

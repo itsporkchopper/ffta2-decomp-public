@@ -11,7 +11,7 @@ typedef struct {
 
 typedef struct { u32 f0; u32 f4; G *listState; } H;
 
-extern H data_02132410;
+extern H gItemMenuControlStateStorage;
 extern void ItemMenu_SetEquipmentListState(s32);
 extern u16 Pad_GetPressed(void);
 extern void Sound_PlayMenuEffect(s32);
@@ -29,11 +29,11 @@ void ItemMenu_MoveCategorySelection(s32 movePrevious, s32 tabIndex)
     currentTabIndex = 0;
     enabledCount = 0;
     selectionChanged = 1;
-    if (data_02132410.listState->mode == 2) ItemMenu_SetEquipmentListState(10);
+    if (gItemMenuControlStateStorage.listState->mode == 2) ItemMenu_SetEquipmentListState(10);
     i = 0;
     goto cond;
 body:
-    listState = data_02132410.listState;
+    listState = gItemMenuControlStateStorage.listState;
     if (listState->categoryDisabled[i] == 0) {
         enabledCategories[enabledCount] = i;
         if (i == listState->categoryIndex) currentTabIndex = enabledCount;
@@ -47,23 +47,23 @@ cond:
         if (currentTabIndex == tabIndex) {
             selectionChanged = 0;
         } else {
-            data_02132410.listState->categoryIndex = enabledCategories[tabIndex];
+            gItemMenuControlStateStorage.listState->categoryIndex = enabledCategories[tabIndex];
         }
     } else if (movePrevious != 0) {
         if (currentTabIndex != 0) {
-            data_02132410.listState->categoryIndex = enabledCategories[currentTabIndex - 1];
+            gItemMenuControlStateStorage.listState->categoryIndex = enabledCategories[currentTabIndex - 1];
         } else if ((Pad_GetPressed() & 0x20) == 0) {
             selectionChanged = 0;
         } else {
-            data_02132410.listState->categoryIndex = enabledCategories[enabledCount - 1];
+            gItemMenuControlStateStorage.listState->categoryIndex = enabledCategories[enabledCount - 1];
         }
     } else {
         if (currentTabIndex < enabledCount - 1) {
-            data_02132410.listState->categoryIndex = enabledCategories[currentTabIndex + 1];
+            gItemMenuControlStateStorage.listState->categoryIndex = enabledCategories[currentTabIndex + 1];
         } else if ((Pad_GetPressed() & 0x10) == 0) {
             selectionChanged = 0;
         } else {
-            data_02132410.listState->categoryIndex = enabledCategories[0];
+            gItemMenuControlStateStorage.listState->categoryIndex = enabledCategories[0];
         }
     }
     if (selectionChanged == 0) return;

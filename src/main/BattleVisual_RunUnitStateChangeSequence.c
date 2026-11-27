@@ -41,7 +41,7 @@ extern void Unit_FinalizeBattleRemoval(s32);
 extern void BattleVisual_EndPresentationContext(void *, Vt *, s32, s32, s32);
 extern void MenuGraphics_ReloadCachedUnitResources(void);
 extern void UnitActor_QueueStateAnimationByUnit(void *, s32, s32);
-extern void func_02062034(void);
+extern void MenuGraphics_ClearEligibleUnitStripExitMarks(void);
 static inline BOOL c400(s32 p) { return (Unit_GetProperty(p, 8) & 0x400) != 0; }
 static inline BOOL c1(s32 p) { return (Unit_GetProperty(p, 8) & 1) != 0; }
 s32 BattleVisual_RunUnitStateChangeSequence(u8 *a0, Vt *vt, s32 p2, s32 p3, s32 p4, u16 p5, s32 p6, s32 p7, s32 p8, s32 p9)
@@ -129,6 +129,6 @@ body:
     Battle_GetContext()->vt->f(1);
 cond:
     if (UnitActor_IsQueueEmptyByUnit((u8 *)Battle_GetContext() + 0x1b8 + 0x9c00, p2) == 0) goto body;
-    func_02062034();
+    MenuGraphics_ClearEligibleUnitStripExitMarks();
     return 1;
 }

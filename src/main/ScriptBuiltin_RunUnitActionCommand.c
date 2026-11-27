@@ -55,7 +55,7 @@ extern void Battle_ReleaseCurrentActionList(void);
 extern void UnitActor_RequestStatusIconSelectionRebuild(void);
 extern void UnitActor_RequestStatusIconFadeIn(void);
 extern void MenuGraphics_ResetUnitAnimationAndRefreshStripTransfers(void);
-extern s32 func_020634ec(s32);
+extern s32 Unit_IsFlagFiveSet(s32);
 extern s32 BattleCalc_CallFunction();
 extern s32 Unit_GetDisplacementAnimationId(s32);
 extern s32 abs(s32);
@@ -191,7 +191,7 @@ B:
         s32 r4, r7, r9, r10, r11, q6, q5, q4;
         MenuGraphics_ResetUnitAnimationAndRefreshStripTransfers();
         UnitActor_RequestStatusIconFadeOut();
-        done = func_020634ec(a);
+        done = Unit_IsFlagFiveSet(a);
         if (cmd == 0xc) {
             r4 = BattleCalc_CallFunction(Battle_GetContext() + 0x6c + 0xc400, 4, 0x4002, gBattleUnitActionDirectValueQueryArgumentFormat, a);
             r9 = 0;

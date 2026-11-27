@@ -16,11 +16,11 @@ typedef struct {
 
 typedef struct { u32 a, b; } P;
 
-extern G *data_02128fac;
+extern G *gOamEffectStagingPointerStorage;
 
 void Oam_AppendEffectEntry(P *p)
 {
-    G *g = data_02128fac;
+    G *g = gOamEffectStagingPointerStorage;
     u8 i = g->fe;
     P *tab;
     if (i + 1 >= g->fd) {
@@ -29,5 +29,5 @@ void Oam_AppendEffectEntry(P *p)
     tab = (P *)g->f4[g->fc];
     tab[i] = *p;
     g->fe++;
-    data_02128fac->f18 = 1;
+    gOamEffectStagingPointerStorage->f18 = 1;
 }

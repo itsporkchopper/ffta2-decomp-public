@@ -1,7 +1,7 @@
 #include "types.h"
 
 typedef struct { void *p[0x18]; } G;
-extern G data_0212ee2c;
+extern G gSceneRuntimeTaskAndSharedTextureControlStorage;
 extern s32 Scene_GetCurrentId(void);
 extern void *Task_Create(s32, void *, s32, s32);
 extern void Battle_UpdateRuntimeTask(void);
@@ -28,7 +28,7 @@ extern void MapCursor_DrawGlobal(void);
 
 void Scene_StartRuntimeTasks(s32 m)
 {
-    G *g = &data_0212ee2c;
+    G *g = &gSceneRuntimeTaskAndSharedTextureControlStorage;
     s32 r = Scene_GetCurrentId();
     if (r == 2) {
         g->p[0] = Task_Create(6, Battle_UpdateRuntimeTask, 0, 0xaa);

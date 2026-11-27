@@ -1,12 +1,12 @@
 #include "types.h"
 
 typedef struct { void *p[0x18]; } G;
-extern G data_0212ee2c;
+extern G gSceneRuntimeTaskAndSharedTextureControlStorage;
 extern void Task_Kill(void *);
 
 void MapCursor_StopUpdateAndDrawTasks(void)
 {
-    G *g = &data_0212ee2c;
+    G *g = &gSceneRuntimeTaskAndSharedTextureControlStorage;
     if (g->p[0xf] != 0) {
         Task_Kill(g->p[0xf]);
         g->p[0xf] = 0;

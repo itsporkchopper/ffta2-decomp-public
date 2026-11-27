@@ -10,7 +10,7 @@ extern GraphicsLoadWordsAccess gItemInfoBg0TilemapLoad;
 extern GraphicsLoadWordsAccess gItemInfoBg2TilemapLoad;
 extern GraphicsLoadWordsAccess gItemInfoSpriteLoad;
 extern GraphicsLoadWordsAccess gItemInfoSharedCharacterLoad;
-extern GraphicsLoadWordsAccess data_02132b08;
+extern GraphicsLoadWordsAccess gItemInfoSharedObjPaletteLoad;
 extern u32 gItemInfoStatTilemapPointers[];
 
 extern void MenuGraphics_ReleaseSubBgPalette(void *p, u32 a);
@@ -34,7 +34,7 @@ void ItemInfo_ReleaseViewGraphics(void)
     MenuGraphics_ReleaseSubBgTilemap(&gItemInfoBg0TilemapLoad, 0, 0);
     MenuGraphics_ReleaseSubBgTilemap(&gItemInfoBg2TilemapLoad, 2, 0);
     MenuGraphics_ReleaseSprites(&gItemInfoSpriteLoad, 0);
-    MenuGraphics_ReleaseSubObjPalette(&data_02132b08, 0);
+    MenuGraphics_ReleaseSubObjPalette(&gItemInfoSharedObjPaletteLoad, 0);
     MenuGraphics_ReleaseSubBgCharacters(&gItemInfoSharedCharacterLoad, 0, 0);
     MenuGraphics_ReleaseCharacterStagingBuffer(state->sharedGraphicsData);
     state->sharedGraphicsData = 0;

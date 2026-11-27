@@ -8,7 +8,7 @@ extern void MenuWidget_ApplyEntryGroupResultCountdown(u16);
 extern void SaveData_UpdateFlaggedEntryCount(void);
 extern void MenuWidget_ClearEntryGroupResultProcessingPendingFlag(void);
 extern s32 MenuWidget_GetStateFourEntryResultFlag(void);
-extern s32 func_020f6104(void);
+extern s32 MenuWidget_GetPendingEntryResultValuesFlag(void);
 extern void MenuWidget_RefreshAllEntryConditionStates(void);
 
 s32 UiWindow_PreparePendingEntryResultFlags(void)
@@ -41,7 +41,7 @@ s32 UiWindow_PreparePendingEntryResultFlags(void)
     if (MenuWidget_GetStateFourEntryResultFlag() != 0) {
         r5 |= 2;
     }
-    if (func_020f6104() != 0) {
+    if (MenuWidget_GetPendingEntryResultValuesFlag() != 0) {
         r5 |= 1;
     }
     if (r4 != 0) {

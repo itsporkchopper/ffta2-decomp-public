@@ -67,12 +67,12 @@ extern u32 MenuWidget_CreateCompositeMenu(u32 a, u32 b, void *c, u32 d);
 extern u32 ClanPub_GetAdjustedRosterCount(ClanPubStateAccess *a, s32 i);
 extern void MenuWidget_Destroy(u32 a);
 extern void ClanPub_SetEntrySlots(ClanPubStateAccess *a, s32 idx, void *src, s32 cnt, s32 flag);
-extern u32 func_ov007_0213451c(ClanPubStateAccess *a);
+extern u32 ClanPub_FindEntryIndexWithoutLeadSlotWithStateExclusions(ClanPubStateAccess *a);
 extern void ClanPub_UpdateSelectedEntryUnitStripFlags(ClanPubStateAccess *a);
 extern u32 ClanPub_CreatePresetContentLists(u32 a, u32 b);
 extern void Sound_PlayMenuEffect(u32 a);
 extern u32 MenuWidget_GetEntryInitialDayCountdown(u32 a);
-extern BOOL func_ov007_02133fdc(ClanPubStateAccess *a);
+extern BOOL ClanPub_AreEntryLeadSlotsPopulatedWithStateExclusions(ClanPubStateAccess *a);
 extern BOOL MenuWidget_IsEntryInStatesFiveSixEightTenToTwelveOrFourteen(u32 a);
 extern u32 UiWindow_CreateMessageRequest(ClanPubMessageRequestStorage *q);
 extern void UiWindow_OpenRequest(void);
@@ -119,7 +119,7 @@ u32 ClanPub_SetState(ClanPubStateAccess *window, u32 state)
             MenuWidget_Destroy(window->contentLists);
         }
         ClanPub_SetEntrySlots(window, window->selectedEntryIndex, window->fb4, 6, 1);
-        r4 = func_ov007_0213451c(window);
+        r4 = ClanPub_FindEntryIndexWithoutLeadSlotWithStateExclusions(window);
         if (r4 == 0xff) {
             window->selectedEntryIndex = window->entryCount;
         } else {
@@ -151,7 +151,7 @@ u32 ClanPub_SetState(ClanPubStateAccess *window, u32 state)
             if (window->b6 != 0) {
                 requestStorage.messageId = 0xafff;
                 gTextSubstitutionToken37Value = MenuWidget_GetEntryInitialDayCountdown(window->entryId);
-            } else if (func_ov007_02133fdc(window) == 0) {
+            } else if (ClanPub_AreEntryLeadSlotsPopulatedWithStateExclusions(window) == 0) {
                 requestStorage.messageId = 0xb002;
             } else {
                 requestStorage.f0 = 1;

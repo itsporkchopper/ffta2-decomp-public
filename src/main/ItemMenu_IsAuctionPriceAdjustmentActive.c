@@ -17,7 +17,7 @@ typedef struct {
     u32 f28;
 } G;
 
-extern G data_02132410;
+extern G gItemMenuControlStateStorage;
 
 extern u32 SaveData_GetByteVariable(s32 a);
 extern s32 Auction_GetEffectiveAssignmentCode(u32 a);

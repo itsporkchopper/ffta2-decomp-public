@@ -72,7 +72,7 @@ typedef struct ItemMenuCheckRequestAccess {
     u8 b;
 } ItemMenuCheckRequestAccess;
 
-extern ItemMenuControlAccess data_02132410;
+extern ItemMenuControlAccess gItemMenuControlStateStorage;
 extern ItemMenuSelectionCacheAccess data_0211e82c;
 extern char abs_0000c358[];
 extern char abs_0000c35f[];
@@ -198,25 +198,25 @@ void ItemMenu_RunItemList(ItemMenuYieldAccess *task)
     helpPanel->nextPanel = linkedPanel;
     linkedPanel->previousPanel = helpPanel;
     UiObj_ShowTree(helpPanel);
-    data_02132410.listState->interactionState = 1;
-    if (data_02132410.listState->menuMode != 2) {
+    gItemMenuControlStateStorage.listState->interactionState = 1;
+    if (gItemMenuControlStateStorage.listState->menuMode != 2) {
         r10 = 0;
         r4 = 7;
         goto c_loop1;
     b_loop1:
         if (ItemMenu_BuildItemList(categoryItems, (u8)r4) != 0) {
             r10 = r4;
-            data_02132410.listState->categoryDisabled[r4] = 0;
+            gItemMenuControlStateStorage.listState->categoryDisabled[r4] = 0;
         } else {
-            data_02132410.listState->categoryDisabled[r4] = 1;
+            gItemMenuControlStateStorage.listState->categoryDisabled[r4] = 1;
         }
         r4 = r4 - 1;
     c_loop1:
         if (r4 >= 0) goto b_loop1;
         ItemMenu_SetItemCategory(listPanel, (u8)r10, 1);
-        ItemInfo_SetItem(*data_02132410.listState->selectedItem);
+        ItemInfo_SetItem(*gItemMenuControlStateStorage.listState->selectedItem);
         MenuTransition_Start(5, task);
-        data_02132410.f0 = 0;
+        gItemMenuControlStateStorage.f0 = 0;
         ItemMenu_EnsureAbilityPreviewContext();
         ItemMenu_LoadAbilityPreviewResources();
         r4 = 1;
@@ -225,17 +225,17 @@ void ItemMenu_RunItemList(ItemMenuYieldAccess *task)
         WAITC(r4, ItemMenu_PollAbilityPreviewLoads() == 0)
         goto L_929c;
     }
-    equippedItemId = Unit_GetProperty(data_02132410.unit, 0x25)[data_02132410.equipmentSlot];
+    equippedItemId = Unit_GetProperty(gItemMenuControlStateStorage.unit, 0x25)[gItemMenuControlStateStorage.equipmentSlot];
     if (((ItemMenuCategoryGateAccess *)func_020a0c74())->b2 == 1) {
         r4 = 0;
         goto c_fill;
     b_fill:
-        data_02132410.listState->categoryDisabled[r4] = 1;
+        gItemMenuControlStateStorage.listState->categoryDisabled[r4] = 1;
         r4 = r4 + 1;
     c_fill:
         if (r4 < 8) goto b_fill;
     } else {
-        data_02132410.listState->categoryDisabled[7] = 1;
+        gItemMenuControlStateStorage.listState->categoryDisabled[7] = 1;
     }
     r4 = 0;
     goto c_outer;
@@ -247,16 +247,16 @@ b_inner:
     itemCheck.a = 0;
     itemCheck.b = 1;
     itemCheck.itemId = equipmentItems[r5];
-    Unit_CheckEquipmentCandidate(data_02132410.unit, &itemCheck, data_02132410.equipmentSlot, &compatibilityResult);
+    Unit_CheckEquipmentCandidate(gItemMenuControlStateStorage.unit, &itemCheck, gItemMenuControlStateStorage.equipmentSlot, &compatibilityResult);
     if (compatibilityResult != 0) {
-        data_02132410.listState->categoryDisabled[r4] = 0;
+        gItemMenuControlStateStorage.listState->categoryDisabled[r4] = 0;
         if (Inventory_GetOwnedCount(equipmentItems[r5]) < 0x63) {
-            data_02132410.listState->rows[r4][r5] &= ~1;
+            gItemMenuControlStateStorage.listState->rows[r4][r5] &= ~1;
         } else {
-            data_02132410.listState->rows[r4][r5] |= 1;
+            gItemMenuControlStateStorage.listState->rows[r4][r5] |= 1;
         }
     } else {
-        data_02132410.listState->rows[r4][r5] |= 1;
+        gItemMenuControlStateStorage.listState->rows[r4][r5] |= 1;
     }
     r5 = r5 + 1;
 c_inner:
@@ -268,12 +268,12 @@ c_outer:
         s32 categoryIndex = data_0211e82c.savedCategoryIndex;
         if (categoryIndex == 9) {
             categoryIndex = ItemMenu_GetItemCategory(equippedItemId);
-            if (categoryIndex == 9 || data_02132410.listState->categoryDisabled[categoryIndex] == 1) {
+            if (categoryIndex == 9 || gItemMenuControlStateStorage.listState->categoryDisabled[categoryIndex] == 1) {
                 categoryIndex = 0;
                 r4 = 0;
                 goto c_find;
             b_find:
-                if (data_02132410.listState->categoryDisabled[r4] == 0) {
+                if (gItemMenuControlStateStorage.listState->categoryDisabled[r4] == 0) {
                     categoryIndex = r4;
                     goto L_9200;
                 }
@@ -286,23 +286,23 @@ c_outer:
         ItemMenu_SetItemCategory(listPanel, (u8)categoryIndex, 1);
     }
     if (data_0211e82c.savedCategoryIndex != 9) {
-        data_02132410.listState->selectedIndex = data_02132410.savedSelectedIndex;
+        gItemMenuControlStateStorage.listState->selectedIndex = gItemMenuControlStateStorage.savedSelectedIndex;
         {
-            u8 selectedIndex = data_02132410.savedSelectedIndex;
-            data_02132410.listState->selectedItem = &data_02132410.listState->itemIds[selectedIndex];
-            data_02132410.listState->savedSelection[data_0211e82c.savedCategoryIndex] = selectedIndex;
+            u8 selectedIndex = gItemMenuControlStateStorage.savedSelectedIndex;
+            gItemMenuControlStateStorage.listState->selectedItem = &gItemMenuControlStateStorage.listState->itemIds[selectedIndex];
+            gItemMenuControlStateStorage.listState->savedSelection[data_0211e82c.savedCategoryIndex] = selectedIndex;
         }
-        data_02132410.listState->savedScroll[data_0211e82c.savedCategoryIndex] = data_02132410.savedFirstVisibleIndex;
-        UiList_SetScrollAndSelection(listPanel->listWidget, data_02132410.savedFirstVisibleIndex, data_02132410.savedSelectedIndex, 0);
+        gItemMenuControlStateStorage.listState->savedScroll[data_0211e82c.savedCategoryIndex] = gItemMenuControlStateStorage.savedFirstVisibleIndex;
+        UiList_SetScrollAndSelection(listPanel->listWidget, gItemMenuControlStateStorage.savedFirstVisibleIndex, gItemMenuControlStateStorage.savedSelectedIndex, 0);
     }
     r4 = 1;
     WAITC(r4, ItemMenu_IsEquipmentCostWindowReady() == 0)
 L_929c:
-    if (data_02132410.listState->menuMode == 2) ItemMenu_SetEquipmentListState(2);
+    if (gItemMenuControlStateStorage.listState->menuMode == 2) ItemMenu_SetEquipmentListState(2);
 L_92b8:
-    if (data_02132410.listState->menuMode != 2) goto L_9524;
+    if (gItemMenuControlStateStorage.listState->menuMode != 2) goto L_9524;
     if (listPanel->listWidget != 0) {
-        if (data_02132410.f14 != 0 && data_02132410.listState->interactionState == 1) {
+        if (gItemMenuControlStateStorage.f14 != 0 && gItemMenuControlStateStorage.listState->interactionState == 1) {
             UiObj_SetHitTestEnabled(listPanel->listWidget, 1);
         } else {
             UiObj_SetHitTestEnabled(listPanel->listWidget, 0);
@@ -314,11 +314,11 @@ L_92b8:
         ItemMenu_SetEquipmentListState(3);
         goto L_9524;
     case 3:
-        if (data_0211e82c.observedSelectionIndex != data_02132410.listState->selectedIndex) {
-            data_0211e82c.observedSelectionIndex = data_02132410.listState->selectedIndex;
+        if (data_0211e82c.observedSelectionIndex != gItemMenuControlStateStorage.listState->selectedIndex) {
+            data_0211e82c.observedSelectionIndex = gItemMenuControlStateStorage.listState->selectedIndex;
             ItemMenu_SetEquipmentListState(0xa);
         }
-        if (data_02132410.f14 != 0) goto L_9524;
+        if (gItemMenuControlStateStorage.f14 != 0) goto L_9524;
         task->yieldCallback(1);
         goto L_92b8;
     case 7:
@@ -370,7 +370,7 @@ L_9524:
     repeatKeys = Pad_GetRepeat();
     touchFlags = Touch_GetFlags();
     r4 = touchFlags;
-    switch (data_02132410.listState->interactionState) {
+    switch (gItemMenuControlStateStorage.listState->interactionState) {
     case 1:
         r10 = -1;
         if (r4 & 2) {
@@ -390,12 +390,12 @@ L_9524:
                 }
             }
         }
-        if ((r5 & 1) && data_02132410.listState->itemCount != 0) {
-            r4 = *data_02132410.listState->selectedItem;
+        if ((r5 & 1) && gItemMenuControlStateStorage.listState->itemCount != 0) {
+            r4 = *gItemMenuControlStateStorage.listState->selectedItem;
             r10 = (u8)Inventory_GetOwnedCount(r4);
             errorWindowId = -1;
             r5 = 0;
-            if (data_02132410.listState->menuMode == 0) {
+            if (gItemMenuControlStateStorage.listState->menuMode == 0) {
                 s32 purchaseCheck = ItemMenu_CheckPurchase(r4, ItemMenu_GetBuyPrice(r4), r10);
                 if (purchaseCheck == 1) {
                     errorWindowId = MenuText_OpenMessageWindow((s32)abs_0000c358, 1, 0xb, r5);
@@ -410,7 +410,7 @@ L_9524:
                 Obj_DestroyById(&errorWindowId);
                 UiObj_SetHitTestEnabled(listPanel->listWidget, 1);
                 goto L_a148;
-            } else if (data_02132410.listState->menuMode == 1) {
+            } else if (gItemMenuControlStateStorage.listState->menuMode == 1) {
                 s32 saleCheck;
                 u8 equippedCount = Inventory_GetEquippedCount(r4);
                 saleCheck = ItemMenu_CheckSale(r4, equippedCount, r10);
@@ -428,8 +428,8 @@ L_9524:
                 Obj_DestroyById(&errorWindowId);
                 UiObj_SetHitTestEnabled(listPanel->listWidget, 1);
                 goto L_a148;
-            } else if (data_02132410.listState->menuMode == 2) {
-                ItemMenuListStateAccess *listState = data_02132410.listState;
+            } else if (gItemMenuControlStateStorage.listState->menuMode == 2) {
+                ItemMenuListStateAccess *listState = gItemMenuControlStateStorage.listState;
                 if (listState->rows[listState->categoryIndex][listState->selectedIndex] & 1) {
                     ItemMenu_SetEquipmentListState(8);
                     goto L_a148;
@@ -437,21 +437,21 @@ L_9524:
             }
         L_97f4:
             Sound_PlayMenuEffect(1);
-            if (data_02132410.listState->menuMode == 0 || data_02132410.listState->menuMode == 2) {
+            if (gItemMenuControlStateStorage.listState->menuMode == 0 || gItemMenuControlStateStorage.listState->menuMode == 2) {
                 s32 itemIdValid;
                 if (r4 != 0 && (u32)r4 < 0x19c) itemIdValid = 1;
                 else itemIdValid = 0;
                 if (itemIdValid != 0) r5 = (s32)ItemData_GetRecord(r4);
                 if (r5 != 0) {
                     if (((ItemDataFlagAccess *)r5)->b5 == 1) {
-                        r5 = data_02132410.f14;
-                        data_02132410.f14 = 0;
+                        r5 = gItemMenuControlStateStorage.f14;
+                        gItemMenuControlStateStorage.f14 = 0;
                         MenuText_ShowModalMessage(task, listPanel->listWidget, (s32)abs_0000c361, 1, 0, 0);
-                        data_02132410.f14 = r5;
+                        gItemMenuControlStateStorage.f14 = r5;
                     }
                 }
             }
-            data_02132410.listState->interactionState = 3;
+            gItemMenuControlStateStorage.listState->interactionState = 3;
             {
                 s16 *listWidget = listPanel->listWidget;
                 s32 selectedIndex, firstVisibleIndex;
@@ -467,7 +467,7 @@ L_9524:
         }
         if (r5 & 2) {
             Sound_PlayMenuEffect(4);
-            if (data_02132410.listState->menuMode != 2) {
+            if (gItemMenuControlStateStorage.listState->menuMode != 2) {
                 ItemMenu_DismissPanels(0, 1, task, categoryPanel, listPanel, helpPanel, linkedPanel);
                 goto L_a158;
             }
@@ -476,37 +476,37 @@ L_9524:
         }
         if (r10 != -1) {
             ItemMenu_MoveCategorySelection(1, r10);
-            ItemMenu_SetItemCategory(listPanel, (u8)data_02132410.listState->categoryIndex, 1);
+            ItemMenu_SetItemCategory(listPanel, (u8)gItemMenuControlStateStorage.listState->categoryIndex, 1);
             goto L_a148;
         }
         if (repeatKeys & 0x20) {
             ItemMenu_MoveCategorySelection(1, -1);
-            ItemMenu_SetItemCategory(listPanel, (u8)data_02132410.listState->categoryIndex, 1);
+            ItemMenu_SetItemCategory(listPanel, (u8)gItemMenuControlStateStorage.listState->categoryIndex, 1);
             goto L_a148;
         }
         if (repeatKeys & 0x10) {
             ItemMenu_MoveCategorySelection(0, -1);
-            ItemMenu_SetItemCategory(listPanel, (u8)data_02132410.listState->categoryIndex, 1);
+            ItemMenu_SetItemCategory(listPanel, (u8)gItemMenuControlStateStorage.listState->categoryIndex, 1);
             goto L_a148;
         }
-        if (data_02132410.listState->menuMode != 2 && (r5 & 0x200) && ItemMenu_IsAbilityPreviewBusy() == 0) {
+        if (gItemMenuControlStateStorage.listState->menuMode != 2 && (r5 & 0x200) && ItemMenu_IsAbilityPreviewBusy() == 0) {
             ItemMenu_SetAbilityPreviewInputEnabled(0);
-            if (data_02132410.f0 != 0) {
+            if (gItemMenuControlStateStorage.f0 != 0) {
                 Sound_PlayMenuEffect(0x10);
-                data_02132410.f0 = 0;
+                gItemMenuControlStateStorage.f0 = 0;
                 MenuTransition_Start(8, task);
-                ItemInfo_SetItem(*data_02132410.listState->selectedItem);
+                ItemInfo_SetItem(*gItemMenuControlStateStorage.listState->selectedItem);
             } else {
                 Sound_PlayMenuEffect(0x10);
-                data_02132410.f0 = 1;
+                gItemMenuControlStateStorage.f0 = 1;
                 ItemInfo_RequestDetailView(0);
-                ItemInfo_RequestItemTransition(*data_02132410.listState->selectedItem, 1, task);
+                ItemInfo_RequestItemTransition(*gItemMenuControlStateStorage.listState->selectedItem, 1, task);
             }
             ItemMenu_SetAbilityPreviewInputEnabled(1);
             goto L_a148;
         }
-        if (data_02132410.listState->menuMode == 2) goto L_a148;
-        if ((r5 & 0x100) == 0 || *data_02132410.listState->selectedItem == 0) goto L_a148;
+        if (gItemMenuControlStateStorage.listState->menuMode == 2) goto L_a148;
+        if ((r5 & 0x100) == 0 || *gItemMenuControlStateStorage.listState->selectedItem == 0) goto L_a148;
         Sound_PlayMenuEffect(8);
         ItemMenu_DismissPanels(0, 0, task, categoryPanel, listPanel, helpPanel, 0);
         r4 = 1;
@@ -515,7 +515,7 @@ L_9524:
             task->yieldCallback(r4);
             goto L_9b10;
         }
-        ItemMenu_StartAbilityPreviewTask(*data_02132410.listState->selectedItem);
+        ItemMenu_StartAbilityPreviewTask(*gItemMenuControlStateStorage.listState->selectedItem);
         r11 = 0;
         r10 = 1;
         r5 = 0;
@@ -524,16 +524,16 @@ L_9524:
         if (Pad_GetPressed() & 0x200) {
             if (ItemMenu_IsAbilityPreviewBusy() == 0) {
                 ItemMenu_SetAbilityPreviewInputEnabled(r11);
-                if (data_02132410.f0 != 0) {
+                if (gItemMenuControlStateStorage.f0 != 0) {
                     Sound_PlayMenuEffect(0x10);
-                    data_02132410.f0 = r5;
+                    gItemMenuControlStateStorage.f0 = r5;
                     MenuTransition_Start(8, task);
-                    ItemInfo_SetItem(*data_02132410.listState->selectedItem);
+                    ItemInfo_SetItem(*gItemMenuControlStateStorage.listState->selectedItem);
                 } else {
                     Sound_PlayMenuEffect(0x10);
-                    data_02132410.f0 = r10;
+                    gItemMenuControlStateStorage.f0 = r10;
                     ItemInfo_RequestDetailView(0);
-                    ItemInfo_RequestItemTransition(*data_02132410.listState->selectedItem, 1, task);
+                    ItemInfo_RequestItemTransition(*gItemMenuControlStateStorage.listState->selectedItem, 1, task);
                 }
                 ItemMenu_SetAbilityPreviewInputEnabled(1);
             }
@@ -553,18 +553,18 @@ L_9524:
         goto L_a148;
     case 3:
         if (ItemMenu_PollQuantitySelectorOpen() != 0) {
-            data_02132410.listState->interactionState = 2;
+            gItemMenuControlStateStorage.listState->interactionState = 2;
             UiTextPanel_SetNormalBrightnessById(0x49, 0);
         }
         goto L_a148;
     case 4:
         if (ItemMenu_PollQuantitySelectorClosed() != 0) {
-            data_02132410.listState->interactionState = 1;
+            gItemMenuControlStateStorage.listState->interactionState = 1;
             UiObj_SetHitTestEnabled(listPanel->listWidget);
         }
         goto L_a148;
     case 2:
-        r10 = *data_02132410.listState->selectedItem;
+        r10 = *gItemMenuControlStateStorage.listState->selectedItem;
         r11 = ItemMenu_GetBuyPrice(r10);
         sellPrice = ItemMenu_GetSellPrice(r10);
         itemRecord = 0;
@@ -601,12 +601,12 @@ L_9524:
             if (itemIdValid != 0) itemRecord = ItemData_GetRecord(r10);
         }
         if (r5 & 1) {
-            data_02132410.listState->interactionState = 4;
+            gItemMenuControlStateStorage.listState->interactionState = 4;
             r5 = 0;
             UiTextPanel_SetNormalBrightnessById(0x49, 1);
             ItemMenu_RequestQuantitySelectorClose();
             Sound_PlayMenuEffect(1);
-            if (data_02132410.listState->menuMode == 0) {
+            if (gItemMenuControlStateStorage.listState->menuMode == 0) {
                 quantityDelta = listPanel->quantity;
                 priceDelta = -r11 * quantityDelta;
                 {
@@ -618,23 +618,23 @@ L_9524:
                     }
                 }
                 r5 = 1;
-            } else if (data_02132410.listState->menuMode == 1) {
+            } else if (gItemMenuControlStateStorage.listState->menuMode == 1) {
                 quantityDelta = -listPanel->quantity;
                 priceDelta = sellPrice * -quantityDelta;
-            } else if (data_02132410.listState->menuMode == 2) {
+            } else if (gItemMenuControlStateStorage.listState->menuMode == 2) {
                 ItemMenu_SetEquipmentListState(7);
                 goto L_a148;
             }
             UiWindow_AdjustDefaultAnimatedNumber(priceDelta);
             r4 = 1;
             WAITC(r4, UiWindow_IsDefaultNumberAnimationComplete() == 0)
-            Inventory_AdjustQuantity(*data_02132410.listState->selectedItem, (s8)quantityDelta);
-            ItemMenu_SetItemCategory(listPanel, (u8)data_02132410.listState->categoryIndex, 0);
+            Inventory_AdjustQuantity(*gItemMenuControlStateStorage.listState->selectedItem, (s8)quantityDelta);
+            ItemMenu_SetItemCategory(listPanel, (u8)gItemMenuControlStateStorage.listState->categoryIndex, 0);
             if (r5 != 0) ItemMenu_SetEquipmentRowIndicatorFlag(r10, 0);
             goto L_a148;
         }
         if (r5 & 2) {
-            data_02132410.listState->interactionState = 4;
+            gItemMenuControlStateStorage.listState->interactionState = 4;
             UiTextPanel_SetNormalBrightnessById(0x49, 1);
             ItemMenu_RequestQuantitySelectorClose();
             Sound_PlayMenuEffect(4);
@@ -643,7 +643,7 @@ L_9524:
         r4 = 0;
         quantityInputAccepted = 0;
         forcedSingleQuantity = 0;
-        if (data_02132410.listState->menuMode == 0) {
+        if (gItemMenuControlStateStorage.listState->menuMode == 0) {
             r10 = (u8)Inventory_GetOwnedCount(r10);
             goto L_9f9c;
         L_9f88:
@@ -659,9 +659,9 @@ L_9524:
                     forcedSingleQuantity = r4;
                 }
             }
-        } else if (data_02132410.listState->menuMode == 1) {
+        } else if (gItemMenuControlStateStorage.listState->menuMode == 1) {
             r4 = (u8)(Inventory_GetOwnedCount(r10) - Inventory_GetEquippedCount(r10));
-        } else if (data_02132410.listState->menuMode == 2) {
+        } else if (gItemMenuControlStateStorage.listState->menuMode == 2) {
             r4 = 1;
             forcedSingleQuantity = r4;
         }
@@ -730,8 +730,8 @@ L_a15c:
         task->yieldCallback(r4);
         goto L_a15c;
     }
-    if (data_02132410.listState->menuMode != 2) {
-        if (data_02132410.f0 != 0) MenuTransition_Start(9, task);
+    if (gItemMenuControlStateStorage.listState->menuMode != 2) {
+        if (gItemMenuControlStateStorage.f0 != 0) MenuTransition_Start(9, task);
         else MenuTransition_Start(6, task);
         ItemMenu_FreeAbilityPreviewContext();
     } else {

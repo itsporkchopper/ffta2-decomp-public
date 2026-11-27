@@ -1,9 +1,9 @@
 #include "types.h"
 extern u8 *gWorldMap;
 extern s8 data_0213143c;
-extern s8 data_0213143d;
+extern s8 gWorldMapSaveLoadOptionsMenuResumeState;
 extern s8 gWorldMapMainMenuResumeState;
-extern s8 data_0213143f;
+extern s8 gWorldMapSaveLoadOptionsMenuChoiceIndexStorage;
 extern void WorldMap_DestroyNodeLabel(s32 a);
 extern void WorldMap_DestroyAreaLabel(void);
 extern void WorldMap_SetMenuButtonVisible(u32 a);
@@ -28,7 +28,7 @@ void WorldMap_RunMenu(u32 a)
     }
     while (1) {
         s32 r;
-        if (data_0213143d <= 0) {
+        if (gWorldMapSaveLoadOptionsMenuResumeState <= 0) {
             r = WorldMap_RunMainMenu(a);
             if (r == 0) {
                 break;
@@ -49,9 +49,9 @@ void WorldMap_RunMenu(u32 a)
         }
     }
     data_0213143c = 0;
-    data_0213143f = 0;
+    gWorldMapSaveLoadOptionsMenuChoiceIndexStorage = 0;
     gWorldMapMainMenuResumeState = 0;
-    data_0213143d = 0;
+    gWorldMapSaveLoadOptionsMenuResumeState = 0;
     *(s16 *)(gWorldMap + 0x104) = -1;
     *(s16 *)(gWorldMap + 0x10a) = -1;
     WorldMap_SetMenuButtonVisible(1);

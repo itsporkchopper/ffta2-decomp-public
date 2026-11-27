@@ -21,7 +21,7 @@ extern struct {
     u8 f1 : 1;
     u8 pad[0x3a9];
     s32 w[30];
-} data_02128340;
+} gEfxScenePaletteTransitionControlStorage;
 extern const s32 gEfxSceneColorTransitionStep;
 typedef struct { u32 n; u32 p[4]; } PN;
 typedef struct { V3 *v; u32 p[4]; } PV;
@@ -145,19 +145,19 @@ void Efx_UpdateSceneRuntime(void)
         if ((key = gEfxSceneActorAlphaExclusionsAndValueStorage[n]) != 0) goto b4;
     }
 
-    if (data_02128340.f0 == 1) {
+    if (gEfxScenePaletteTransitionControlStorage.f0 == 1) {
         if (gEfxSceneActorAlphaTransitionPhaseStorage.b0 == 0 && gEfxSceneActorAlphaTransitionPhaseStorage.b34 == 1) {
             gEfxSceneActorAlphaTransitionPhaseStorage.b0 = 2;
         }
-        data_02128340.h0 = data_02128340.h0 - *(s32 *)&gEfxSceneColorTransitionStep;
-        if (data_02128340.h0 <= 0) {
+        gEfxScenePaletteTransitionControlStorage.h0 = gEfxScenePaletteTransitionControlStorage.h0 - *(s32 *)&gEfxSceneColorTransitionStep;
+        if (gEfxScenePaletteTransitionControlStorage.h0 <= 0) {
             base = Battle_GetContext();
             list = *(u32 **)(base + 0xc358);
             goto lc;
         lb:
             UnitActor_SetColor(list, 0x7fff);
             UnitActor_SetAlpha(list, 0x1f);
-            if (data_02128340.f1 == 1) {
+            if (gEfxScenePaletteTransitionControlStorage.f1 == 1) {
                 u32 r6 = UnitActor_GetPaletteData(base + 0x1b8 + 0x9c00, list, &sp8);
                 TransferQueue_Push(1, UnitActor_GetPaletteAddress(list), sp8, r6);
                 UnitActor_SetPaletteUpdatesEnabled(list, 1);
@@ -196,7 +196,7 @@ void Efx_UpdateSceneRuntime(void)
             k++;
         dc:
             if (k < 0x12) goto db;
-            data_02128340.f0 = 0;
+            gEfxScenePaletteTransitionControlStorage.f0 = 0;
             EfxAudio_RequestArchiveReleaseAll();
         } else {
             oi = 0;
@@ -205,18 +205,18 @@ void Efx_UpdateSceneRuntime(void)
         eb:
             {
                 s32 dt = *(s32 *)&gEfxSceneColorTransitionStep;
-                s32 a = dt * ((E32 *)((u8 *)&data_02128340 + 4))[oi].v + ((E32 *)((u8 *)&data_02128340 + 8))[oi].v;
-                s32 b = dt * ((E32 *)((u8 *)&data_02128340 + 12))[oi].v + ((E32 *)((u8 *)&data_02128340 + 16))[oi].v;
-                s32 c = dt * ((E32 *)((u8 *)&data_02128340 + 20))[oi].v + ((E32 *)((u8 *)&data_02128340 + 24))[oi].v;
-                d = dt * ((E32 *)((u8 *)&data_02128340 + 28))[oi].v + ((E32 *)((u8 *)&data_02128340 + 32))[oi].v;
-                ((E32 *)((u8 *)&data_02128340 + 8))[oi].v = a;
-                ((E32 *)((u8 *)&data_02128340 + 16))[oi].v = b;
-                ((E32 *)((u8 *)&data_02128340 + 24))[oi].v = c;
-                ((E32 *)((u8 *)&data_02128340 + 32))[oi].v = d;
+                s32 a = dt * ((E32 *)((u8 *)&gEfxScenePaletteTransitionControlStorage + 4))[oi].v + ((E32 *)((u8 *)&gEfxScenePaletteTransitionControlStorage + 8))[oi].v;
+                s32 b = dt * ((E32 *)((u8 *)&gEfxScenePaletteTransitionControlStorage + 12))[oi].v + ((E32 *)((u8 *)&gEfxScenePaletteTransitionControlStorage + 16))[oi].v;
+                s32 c = dt * ((E32 *)((u8 *)&gEfxScenePaletteTransitionControlStorage + 20))[oi].v + ((E32 *)((u8 *)&gEfxScenePaletteTransitionControlStorage + 24))[oi].v;
+                d = dt * ((E32 *)((u8 *)&gEfxScenePaletteTransitionControlStorage + 28))[oi].v + ((E32 *)((u8 *)&gEfxScenePaletteTransitionControlStorage + 32))[oi].v;
+                ((E32 *)((u8 *)&gEfxScenePaletteTransitionControlStorage + 8))[oi].v = a;
+                ((E32 *)((u8 *)&gEfxScenePaletteTransitionControlStorage + 16))[oi].v = b;
+                ((E32 *)((u8 *)&gEfxScenePaletteTransitionControlStorage + 24))[oi].v = c;
+                ((E32 *)((u8 *)&gEfxScenePaletteTransitionControlStorage + 32))[oi].v = d;
                 UnitActor_SetColor(active, (u16)((a >> 12 & 0x1f) | ((b >> 12 & 0x1f) << 5) | ((c >> 12 & 0x1f) << 10)));
                 UnitActor_SetAlpha(active, (d >> 12) & 0xff);
             }
-            if (data_02128340.f1 == 1) {
+            if (gEfxScenePaletteTransitionControlStorage.f1 == 1) {
                 if (data_02128594[oi].b == 0) {
                     if (GraphicsTransferQueue_ContainsTransfer(PaletteHeap_GetMappedAddress(UnitActor_GetPaletteAddress(active)), (u32)gEfxFirstActorPaletteTransitionBuffer[oi].h) == 0) {
                         data_02128594[oi].b = 1;
@@ -230,9 +230,9 @@ void Efx_UpdateSceneRuntime(void)
                         u8 r = col & 0x1f;
                         g = (col & 0x3e0) >> 5;
                         bl = (col & 0x7c00) >> 10;
-                        gEfxFirstActorPaletteTransitionSteps[oi].v[k].x = (gEfxFirstActorPaletteTransitionValues[oi].v[k].x - (r << 12)) / data_02128340.h0;
-                        gEfxFirstActorPaletteTransitionSteps[oi].v[k].y = (gEfxFirstActorPaletteTransitionValues[oi].v[k].y - (g << 12)) / data_02128340.h0;
-                        gEfxFirstActorPaletteTransitionSteps[oi].v[k].z = (gEfxFirstActorPaletteTransitionValues[oi].v[k].z - (bl << 12)) / data_02128340.h0;
+                        gEfxFirstActorPaletteTransitionSteps[oi].v[k].x = (gEfxFirstActorPaletteTransitionValues[oi].v[k].x - (r << 12)) / gEfxScenePaletteTransitionControlStorage.h0;
+                        gEfxFirstActorPaletteTransitionSteps[oi].v[k].y = (gEfxFirstActorPaletteTransitionValues[oi].v[k].y - (g << 12)) / gEfxScenePaletteTransitionControlStorage.h0;
+                        gEfxFirstActorPaletteTransitionSteps[oi].v[k].z = (gEfxFirstActorPaletteTransitionValues[oi].v[k].z - (bl << 12)) / gEfxScenePaletteTransitionControlStorage.h0;
                         gEfxFirstActorPaletteTransitionValues[oi].v[k].x = r << 12;
                         gEfxFirstActorPaletteTransitionValues[oi].v[k].y = g << 12;
                         gEfxFirstActorPaletteTransitionValues[oi].v[k].z = bl << 12;
@@ -283,36 +283,36 @@ void Efx_UpdateSceneRuntime(void)
             if (active != 0) goto eb;
             {
                 s32 dt = *(s32 *)&gEfxSceneColorTransitionStep;
-                s32 a = data_02128340.w[0] * dt + data_02128340.w[1];
-                s32 b = data_02128340.w[8] * dt + data_02128340.w[9];
-                s32 c = data_02128340.w[16] * dt + data_02128340.w[17];
-                data_02128340.w[1] = a;
-                data_02128340.w[9] = b;
-                data_02128340.w[17] = c;
+                s32 a = gEfxScenePaletteTransitionControlStorage.w[0] * dt + gEfxScenePaletteTransitionControlStorage.w[1];
+                s32 b = gEfxScenePaletteTransitionControlStorage.w[8] * dt + gEfxScenePaletteTransitionControlStorage.w[9];
+                s32 c = gEfxScenePaletteTransitionControlStorage.w[16] * dt + gEfxScenePaletteTransitionControlStorage.w[17];
+                gEfxScenePaletteTransitionControlStorage.w[1] = a;
+                gEfxScenePaletteTransitionControlStorage.w[9] = b;
+                gEfxScenePaletteTransitionControlStorage.w[17] = c;
                 Map_SetLayerColor(0, (u16)((a >> 12 & 0x1f) | ((b >> 12 & 0x1f) << 5) | ((c >> 12 & 0x1f) << 10)));
             }
             {
                 s32 dt = *(s32 *)&gEfxSceneColorTransitionStep;
-                s32 a = data_02128340.w[2] * dt + data_02128340.w[3];
-                s32 b = data_02128340.w[10] * dt + data_02128340.w[11];
-                s32 c = data_02128340.w[18] * dt + data_02128340.w[19];
-                data_02128340.w[3] = a;
-                data_02128340.w[11] = b;
-                data_02128340.w[19] = c;
+                s32 a = gEfxScenePaletteTransitionControlStorage.w[2] * dt + gEfxScenePaletteTransitionControlStorage.w[3];
+                s32 b = gEfxScenePaletteTransitionControlStorage.w[10] * dt + gEfxScenePaletteTransitionControlStorage.w[11];
+                s32 c = gEfxScenePaletteTransitionControlStorage.w[18] * dt + gEfxScenePaletteTransitionControlStorage.w[19];
+                gEfxScenePaletteTransitionControlStorage.w[3] = a;
+                gEfxScenePaletteTransitionControlStorage.w[11] = b;
+                gEfxScenePaletteTransitionControlStorage.w[19] = c;
                 Map_SetLayerColor(2, (u16)((a >> 12 & 0x1f) | ((b >> 12 & 0x1f) << 5) | ((c >> 12 & 0x1f) << 10)));
             }
             {
                 s32 dt = *(s32 *)&gEfxSceneColorTransitionStep;
-                s32 a = data_02128340.w[4] * dt + data_02128340.w[5];
-                s32 b = data_02128340.w[12] * dt + data_02128340.w[13];
-                s32 c = data_02128340.w[20] * dt + data_02128340.w[21];
+                s32 a = gEfxScenePaletteTransitionControlStorage.w[4] * dt + gEfxScenePaletteTransitionControlStorage.w[5];
+                s32 b = gEfxScenePaletteTransitionControlStorage.w[12] * dt + gEfxScenePaletteTransitionControlStorage.w[13];
+                s32 c = gEfxScenePaletteTransitionControlStorage.w[20] * dt + gEfxScenePaletteTransitionControlStorage.w[21];
                 u16 col;
-                data_02128340.w[5] = a;
-                data_02128340.w[13] = b;
-                data_02128340.w[21] = c;
+                gEfxScenePaletteTransitionControlStorage.w[5] = a;
+                gEfxScenePaletteTransitionControlStorage.w[13] = b;
+                gEfxScenePaletteTransitionControlStorage.w[21] = c;
                 col = (a >> 12 & 0x1f) | ((b >> 12 & 0x1f) << 5) | ((c >> 12 & 0x1f) << 10);
-                d = data_02128340.w[28] * dt + data_02128340.w[29];
-                data_02128340.w[29] = d;
+                d = gEfxScenePaletteTransitionControlStorage.w[28] * dt + gEfxScenePaletteTransitionControlStorage.w[29];
+                gEfxScenePaletteTransitionControlStorage.w[29] = d;
                 Map_SetLayerColor(1, col);
                 Map_SetEnvironmentLayerAlpha(1, (d >> 12) & 0xff);
             }

@@ -20,7 +20,7 @@ extern Task *Task_Create(s32, void *, s32, s32);
 extern void AuctionSub_RunRowSpriteSequenceTask(void);
 extern void AuctionSub_UpdateDetailRowHighlight(s32, s32);
 extern void AuctionSub_CopyIndexedTransferBlock(s32);
-extern u8 *func_020cb7a8(s32);
+extern u8 *Auction_GetAssignmentGroupData(s32);
 extern s32 EventAudio_GetPlayer(s32);
 extern void SndPlayer_FadeVolume(s32, s32, s32);
 extern s32 EventAudio_StopPlayer(s32);
@@ -117,7 +117,7 @@ unit_body:
     i++;
 unit_cond:
     if (i < 5) goto unit_body;
-    p = func_020cb7a8(*(s32 *)(gAuctionSub + 0x3e8));
+    p = Auction_GetAssignmentGroupData(*(s32 *)(gAuctionSub + 0x3e8));
     cnt = 0;
     if (p[8] != 0) cnt++;
     if (p[9] != 0) cnt++;

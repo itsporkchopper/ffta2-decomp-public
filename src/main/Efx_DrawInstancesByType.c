@@ -24,7 +24,7 @@ extern O *gEfxInstancesByType[4];
 extern struct { u8 pad[0x2a]; u16 h2a; u16 h2c; } gEfxResourceGroupsByType;
 extern void *gEfxCurrentResourceGroup;
 extern void *gEfxCurrentInstance;
-extern void *data_02128f1c;
+extern void *gEfxCurrentResourceNodeListPointerStorage;
 extern void *gEfxCurrentSequenceResourceTable;
 extern void *gEfxCurrentTransformResourceTableSlot;
 extern void *gEfxCurrentNodeResourceTableSlot;
@@ -64,7 +64,7 @@ body:
     G3_MultMtx43(buf);
 glob:
     p = n->owner;
-    data_02128f1c = p + 0x10;
+    gEfxCurrentResourceNodeListPointerStorage = p + 0x10;
     gEfxCurrentTransformList = (u8 *)n + 0x38;
     gEfxCurrentResourceGroup = p;
     gEfxCurrentSequenceResourceTable = p + 0x1c;

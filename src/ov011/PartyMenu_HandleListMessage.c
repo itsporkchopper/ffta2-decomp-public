@@ -64,7 +64,7 @@ extern void PartyMenu_BeginLinkedWindowHide(PartyMenuListWindowAccess *);
 extern void PartyMenu_BeginListMessage(PartyMenuListWindowAccess *);
 extern void PartyMenu_FreeWindowStorage(PartyMenuListWindowAccess *);
 extern s32 PartyMenu_PollUnitCycleInput(PartyMenuListContextAccess *, u16);
-extern s32 func_ov011_0213ff04(u8 *);
+extern s32 PartyMenu_TryShowUnitMessageWindow(u8 *);
 extern s32 PartyMenu_PollWindowInput(s32 *, u8 *, u8, u32);
 extern u8 *PartyMenu_GetSelectedEntry(PartyMenuListWindowAccess *);
 extern s32 UiWindow_GetSharedMessageWindowState(s32);
@@ -151,7 +151,7 @@ s32 PartyMenu_HandleListMessage(PartyMenuListWindowAccess *self, u32 *msg) {
                 self->b1fc = 0;
             }
             if (self->f8) {
-                if (func_ov011_0213ff04(PartyMenu_GetSelectedEntry(self)) != 0) {
+                if (PartyMenu_TryShowUnitMessageWindow(PartyMenu_GetSelectedEntry(self)) != 0) {
                     self->f8 = 0;
                 }
             }

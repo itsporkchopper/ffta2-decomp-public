@@ -15,7 +15,7 @@ extern void BattleMenu_DisableEntry(void *self, s32 i);
 extern s32 func_020b5110(u32 a);
 extern s32 Unit_HasFixedLoadoutAbilityGroup(u32 a);
 extern s32 Unit_GetEquippedItemAbilityGroupMask(u32 a);
-extern s32 func_020bc2f8(u32 a);
+extern s32 Unit_PassesEquippedItemAbilityGroupAvailabilityGate(u32 a);
 extern s32 Unit_TestFlagSafe(u32 a, s32 b);
 typedef struct {
     u8 pad0[0x7c];
@@ -102,7 +102,7 @@ s32 BattleMenu_BuildAbilityGroupChoices(S *self, A *a, u8 *b)
     if (nz(Unit_GetEquippedItemAbilityGroupMask(self->f7c))) {
         *(u32 *)(b + n * 4 + 4) = Msg_GetString(0x828, 0, 0);
         *(u16 *)(b + n * 2 + 0x408) = 9;
-        if (func_020bc2f8(self->f7c) == 0) BattleMenu_DisableEntry(self, n);
+        if (Unit_PassesEquippedItemAbilityGroupAvailabilityGate(self->f7c) == 0) BattleMenu_DisableEntry(self, n);
         if (Unit_TestFlagSafe(self->f7c, 0x21) != 0) BattleMenu_DisableEntry(self, n);
         n++;
     }

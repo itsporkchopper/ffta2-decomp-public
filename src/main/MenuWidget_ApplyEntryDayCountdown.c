@@ -5,7 +5,7 @@ extern void *SystemData_GetMenuEntryDefinition(u32 id);
 extern s32 MenuWidget_ResolveEntryDayCountdown(void *t, s32 f);
 extern void MenuWidget_ApplyEntryStateOneTransition(u32 id);
 extern void MenuWidget_TransitionEntryState(u32 id, u32 a, u32 b);
-extern void func_020f21e0(u32 id);
+extern void MenuWidget_ClearTypeThreeSavedEntryRecord(u32 id);
 void MenuWidget_ApplyEntryDayCountdown(u32 id, s32 flag)
 {
     R *r = MenuWidget_GetSavedEntryRecord(id);
@@ -20,7 +20,7 @@ void MenuWidget_ApplyEntryDayCountdown(u32 id, s32 flag)
         return;
     }
     if (v == -2) {
-        func_020f21e0(id);
+        MenuWidget_ClearTypeThreeSavedEntryRecord(id);
         return;
     }
     MenuWidget_TransitionEntryState(id, 9, 0);

@@ -7,7 +7,7 @@ extern H *gEfxCurrentSequenceSlots;
 extern void EfxNode_ReleaseAll(void);
 extern void EfxTransform_ResetList(void);
 extern void Efx_ClearSequenceContexts(void);
-extern void func_02036780(void);
+extern void Efx_NoopSequenceSelectionHook(void);
 extern void Efx_AttachSequenceResource(s32);
 extern void EfxSequence_Restart(void *);
 
@@ -18,7 +18,7 @@ void Efx_SelectSequenceResource(s32 id)
     gEfxCurrentSequenceSlots->f40 = 0;
     gEfxCurrentSequenceSlots->f44 = 0;
     Efx_ClearSequenceContexts();
-    func_02036780();
+    Efx_NoopSequenceSelectionHook();
     {
         TT *t = gEfxCurrentSequenceResourceTable;
         if (t->e[id] == 0) {

@@ -19,7 +19,7 @@ extern struct {
     E e[32];
     s32 n;
 } data_02127d0c;
-extern X *data_02127d14[][4];
+extern X *gEfxCommonFirstInstanceAndFollowingEntriesStorage[][4];
 
 u32 EfxCommon_GetHandleStatus(s32 key)
 {
@@ -30,7 +30,7 @@ u32 EfxCommon_GetHandleStatus(s32 key)
     goto cond;
 body:
     if (key == data_02127d0c.e[i].a) {
-        x = data_02127d14[i][0];
+        x = gEfxCommonFirstInstanceAndFollowingEntriesStorage[i][0];
         if (x == 0) {
             return 0;
         }

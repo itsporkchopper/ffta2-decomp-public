@@ -13,7 +13,7 @@ typedef struct ActorAnimationAccess {
 typedef struct { u8 pad[0x2000]; u8 pad2[0x5a4]; u32 spriteManager; } ActorManagerAccess;
 
 extern void *UnitActor_GetUnit(ActorAnimationAccess *);
-extern u32 func_02062208(void *);
+extern u32 Unit_UsesMovementModeTwo(void *);
 extern u32 UnitActor_ResolveAnimationResource(ActorAnimationAccess *, u32, u32);
 extern u32 UnitActorManager_LoadProjectionAnimationCacheEntries(ActorManagerAccess *, u32, u32, u32, u32, u32);
 extern AnimationCacheEntryAccess *List_FindByKey(AnimationCacheEntryAccess *, u32);
@@ -53,7 +53,7 @@ u32 UnitActor_LoadAnimationCacheEntry(ActorManagerAccess *manager, ActorAnimatio
     u32 entryReady;
     SpriteAnimationAccess *animation;
     if (p7 != 0) {
-        if (func_02062208(UnitActor_GetUnit(actor)) == 0) return 1;
+        if (Unit_UsesMovementModeTwo(UnitActor_GetUnit(actor)) == 0) return 1;
     }
     registerAnimation = 1;
     if (animationId == 0xff) {

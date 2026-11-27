@@ -12,7 +12,7 @@ extern void MenuWidget_DecrementSavedEntryStateOrders(u32 i);
 extern s32 func_020f222c(R *r);
 extern void MenuWidget_RecountTypeOneAndTwoStateFilteredEntries(void);
 extern s32 MenuWidget_IsEntryStateFour(R *r);
-extern s32 func_020f22b0(R *r);
+extern s32 MenuWidget_IsEntryRecordInStatesFiveSixEightTenToTwelveOrFourteen(R *r);
 extern s32 MenuWidget_MatchesEntryFilter(u32 a, u32 id, u32 b, P *p);
 extern u8 *SaveData_GetMainBlock(void);
 extern s32 MenuWidget_BuildEntryGroupSummaryFromRecords(u32 id, W *w);
@@ -69,7 +69,7 @@ void MenuWidget_TransitionEntryState(u32 id, u32 state, P *p)
         if ((a = MenuWidget_MatchesEntryFilter(0x200, id, 0, p)) == 0) return;
         { u8 *g = SaveData_GetMainBlock(); *(u16 *)(g + 0x3390) |= 0x2000; return; }
     }
-    if ((a = func_020f22b0(r)) == 0) return;
+    if ((a = MenuWidget_IsEntryRecordInStatesFiveSixEightTenToTwelveOrFourteen(r)) == 0) return;
     if ((a = MenuWidget_MatchesEntryFilter(0x19c00, id, 1, p)) == 0) return;
     n = 0;
     if (p != 0) {

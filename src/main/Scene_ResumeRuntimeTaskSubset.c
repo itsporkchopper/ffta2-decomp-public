@@ -1,12 +1,12 @@
 #include "types.h"
 
 typedef struct { void *p[0x18]; } G;
-extern G data_0212ee2c;
+extern G gSceneRuntimeTaskAndSharedTextureControlStorage;
 extern void Task_Resume(void *);
 
 void Scene_ResumeRuntimeTaskSubset(s32 m)
 {
-    G *g = &data_0212ee2c;
+    G *g = &gSceneRuntimeTaskAndSharedTextureControlStorage;
     s32 i;
     if (m == 3) {
         i = 0;

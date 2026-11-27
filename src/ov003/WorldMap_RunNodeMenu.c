@@ -56,7 +56,7 @@ extern void MI_CpuFill8(void *, u32, u32);
 extern s32 Msg_GetString(s32, void *, void *);
 extern u16 EventScript_GetSavedEventState(void);
 extern u8 SaveData_GetByteVariable(u32);
-extern u8 *func_020cb7a8(s32);
+extern u8 *Auction_GetAssignmentGroupData(s32);
 extern s32 func_020cad30(u32);
 extern s32 Obj_CreateListWindow(W *, u8 *);
 extern void Obj_DisableChoiceById(s32, u32);
@@ -146,7 +146,7 @@ void WorldMap_RunNodeMenu(Self *self, u32 unused, Fl *p)
         i = 0;
         goto lc;
     lb:
-        r7 = func_020cb7a8(i);
+        r7 = Auction_GetAssignmentGroupData(i);
         if (r7[0] != r5) goto ln;
         r5 = 0;
         if (r7[1] != 0) {

@@ -38,7 +38,7 @@ extern void UiResource_ReleaseAllLoadRequests(void);
 extern void func_020b1950(void);
 extern void Mem_Free(void *a);
 extern void GraphicsHeap_Shutdown(void);
-extern void func_020cab94(void);
+extern void WorldMap_ResetMenuSelectionsAndResumeStates(void);
 extern void SoftReset_ClearInhibit(s32 a);
 
 void SaveMenu_Shutdown(TaskContextAccess *taskContext)
@@ -90,7 +90,7 @@ void SaveMenu_Shutdown(TaskContextAccess *taskContext)
     Mem_Free(gSaveMenu);
     GraphicsHeap_Shutdown();
     if (SaveMenu_GetOperationStatus() == 2) {
-        func_020cab94();
+        WorldMap_ResetMenuSelectionsAndResumeStates();
     }
     SoftReset_ClearInhibit(1);
 }

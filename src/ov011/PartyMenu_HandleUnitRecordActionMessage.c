@@ -53,7 +53,7 @@ extern void PartyMenu_RemoveSelectedUnitEntryAndClearRecord(void *);
 extern s32 PartyMenu_RestoreUnitGridAfterRecordAction(void *);
 extern void *PartyMenu_CreateMessageWindow(s32, s32, s32, s32, s32);
 extern s32 PartyMenu_PollWindowInput(void *, s32, s32, s32);
-extern s32 func_ov011_0213ff04(void *);
+extern s32 PartyMenu_TryShowUnitMessageWindow(void *);
 extern s32 PartyMenu_CopySelectedUnitToRoster(void *);
 extern void MsgGroup_Unload(s32);
 extern void UiObj_HideTree(void *);
@@ -190,7 +190,7 @@ s32 PartyMenu_HandleUnitRecordActionMessage(PartyMenuRecordActionWindowAccess *s
             break;
         case 11:
             if (EventScript_IsMapViewMoveDone() != 0) {
-                if (func_ov011_0213ff04(*((PartyMenuRecordActionContextAccess *)self->context)->selectedEntry) != 0) {
+                if (PartyMenu_TryShowUnitMessageWindow(*((PartyMenuRecordActionContextAccess *)self->context)->selectedEntry) != 0) {
                     MapCursor_SetMode(4);
                     if (!self->fl.repeatRosterCopy) {
                         MapCursor_SetSuspended(0);

@@ -14,14 +14,14 @@ typedef struct {
     u32 f18;
 } G;
 
-extern G *data_02128fac;
+extern G *gOamEffectStagingPointerStorage;
 
 u8 Oam_SetEffectAffineParameters(s32 *p)
 {
-    u16 *t = (u16 *)data_02128fac->f4[data_02128fac->fc];
+    u16 *t = (u16 *)gOamEffectStagingPointerStorage->f4[gOamEffectStagingPointerStorage->fc];
     t[3] = p[0] >> 4;
     t[7] = p[1] >> 4;
     t[11] = p[2] >> 4;
     t[15] = p[3] >> 4;
-    return data_02128fac->f0 >> 2;
+    return gOamEffectStagingPointerStorage->f0 >> 2;
 }

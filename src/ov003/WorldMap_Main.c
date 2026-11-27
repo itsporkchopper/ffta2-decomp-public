@@ -1,7 +1,7 @@
 #include "types.h"
 extern u8 *gWorldMap;
 extern s8 gWorldMapMainMenuResumeState;
-extern s8 data_0213143d;
+extern s8 gWorldMapSaveLoadOptionsMenuResumeState;
 extern s8 gWorldMapAreaPointIndices[];
 extern u32 SaveData_GetByteVariable();
 extern void WorldMap_EnableAreaEntry();
@@ -74,7 +74,7 @@ void WorldMap_Main(Obj *obj)
         Task_ReplaceFunctionAndRestart(obj, WorldMap_ShipLineTravelTask);
     }
     r7 = SaveData_GetByteVariable(0x14);
-    if (r7 == 0 && gWorldMapMainMenuResumeState == 0 && data_0213143d == 0) {
+    if (r7 == 0 && gWorldMapMainMenuResumeState == 0 && gWorldMapSaveLoadOptionsMenuResumeState == 0) {
         WorldMap_ClampScrollOffsetToCursor();
         WorldMap_ClampScrollOffset();
         WorldMap_ReleaseListedEffects();
@@ -121,7 +121,7 @@ top:
             WorldMap_ClampScrollOffset();
             WorldMap_UpdateCursorArea();
             WorldMap_UpdateCursorAreaInfo();
-            if ((r9 & 0x400) || gWorldMapMainMenuResumeState > 0 || data_0213143d > 0) {
+            if ((r9 & 0x400) || gWorldMapMainMenuResumeState > 0 || gWorldMapSaveLoadOptionsMenuResumeState > 0) {
                 WorldMap_RunMenu(obj);
             }
             if ((r9 & 1) && func_020cad30(ST->cur)) {

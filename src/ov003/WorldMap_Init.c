@@ -122,7 +122,7 @@ extern void Mem_Free(void *);
 extern s32 UiObj_Create(s32, s32, void *, s32);
 extern void UiObj_ShowTree(s32);
 extern void SystemData_LoadTable(s32, s32);
-extern void func_020f655c(void);
+extern void Auction_RequestSharedDataTables(void);
 extern s32 SystemData_PollLoads(void);
 extern void UiTextPanel_AcquireGroup(void);
 extern void MenuWidget_ProcessDeferredEntryStateUpdates(void);
@@ -309,7 +309,7 @@ void WorldMap_Init(TaskCallbackAccess *self)
     SystemData_LoadTable(9, -1);
     SystemData_LoadTable(0xb, -1);
     SystemData_LoadTable(0xa, -1);
-    func_020f655c();
+    Auction_RequestSharedDataTables();
     WAIT(SystemData_PollLoads());
     UiTextPanel_AcquireGroup();
     MenuWidget_ProcessDeferredEntryStateUpdates();

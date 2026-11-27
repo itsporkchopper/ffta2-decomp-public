@@ -42,7 +42,7 @@ typedef struct L {
 } L;
 
 extern u32 gBattleEffectActorPaletteTransfersEnabled;
-extern D data_02128340;
+extern D gEfxScenePaletteTransitionControlStorage;
 extern Cnt *gEfxCurrentInstance;
 extern u8 *Battle_GetContext(void);
 extern s32 Efx_GetAttachmentBattleSlot(s32);
@@ -89,7 +89,7 @@ extern void TransferQueue_PushAndFree(s32, void *, void *, u32);
     } \
     UnitActor_SetRotation((e)->p0, 0); \
     UnitActor_SetScale((e)->p0, 0x1000, 0x1000); \
-    if ((f)->b1 == 0 && data_02128340.b0 == 0) { \
+    if ((f)->b1 == 0 && gEfxScenePaletteTransitionControlStorage.b0 == 0) { \
         UnitActor_SetPaletteUpdatesEnabled((e)->p0, 1); \
     }
 

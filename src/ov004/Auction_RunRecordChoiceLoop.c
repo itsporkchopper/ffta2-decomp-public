@@ -15,7 +15,7 @@ extern void Touch_ClearFlags(void);
 extern void Auction_InitializeBidderSlots(void);
 extern void Auction_WriteBidderSlotTilemap(void);
 extern void func_ov004_02133fb8(int);
-extern void func_ov004_02133d98(int);
+extern void Auction_ReplaceRecordOrItemTextObject(int);
 extern void Auction_WriteOrdinalAndCountGlyphs(int, int);
 extern void Auction_WriteSelectionStateGlyph(void);
 extern void Auction_QueueMainTilemaps(void);
@@ -70,7 +70,7 @@ int Auction_RunRecordChoiceLoop(O *o)
     }
     Auction_WriteBidderSlotTilemap();
     func_ov004_02133fb8(1);
-    func_ov004_02133d98(data_021318a6);
+    Auction_ReplaceRecordOrItemTextObject(data_021318a6);
     Auction_WriteOrdinalAndCountGlyphs(*(s8 *)(gAuction.p + 0x972), *(s8 *)(gAuction.p + 0x973));
     Auction_WriteSelectionStateGlyph();
     Auction_QueueMainTilemaps();
@@ -125,7 +125,7 @@ int Auction_RunRecordChoiceLoop(O *o)
         if (v != 0) {
             data_021318a6 = v;
             gAuction.p[0x8d9c] = 1;
-            func_ov004_02133d98(data_021318a6);
+            Auction_ReplaceRecordOrItemTextObject(data_021318a6);
             Auction_WriteOrdinalAndCountGlyphs(*(s8 *)(gAuction.p + 0x972), *(s8 *)(gAuction.p + 0x973));
             Auction_WriteSelectionStateGlyph();
             Auction_QueueMainTilemaps();

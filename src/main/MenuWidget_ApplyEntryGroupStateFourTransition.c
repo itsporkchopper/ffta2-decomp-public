@@ -6,7 +6,7 @@ typedef struct { u8 type; } T;
 extern R *MenuWidget_GetSavedEntryRecord(u32 id);
 extern T *SystemData_GetMenuEntryDefinition(u32 id);
 extern s32 MenuWidget_IsEntryStateFour(R *r);
-extern s32 func_020f22b0(R *r);
+extern s32 MenuWidget_IsEntryRecordInStatesFiveSixEightTenToTwelveOrFourteen(R *r);
 extern s32 MenuWidget_BuildEntryGroupSummaryFromRecords(u32 id, W *w);
 extern void MenuWidget_UpdateEntryMappedFlagsAndBytes(u32 id, u32 v, s32 f);
 extern void MenuWidget_TransitionEntryState(u32 id, u32 a, u32 b);
@@ -30,7 +30,7 @@ void MenuWidget_ApplyEntryGroupStateFourTransition(u32 id)
 b0:
     r = MenuWidget_GetSavedEntryRecord(p[k]);
     if (MenuWidget_IsEntryStateFour(r) == 0) {
-        if (func_020f22b0(r) == 0) MenuWidget_UpdateEntryMappedFlagsAndBytes(p[k], r->b3, 0);
+        if (MenuWidget_IsEntryRecordInStatesFiveSixEightTenToTwelveOrFourteen(r) == 0) MenuWidget_UpdateEntryMappedFlagsAndBytes(p[k], r->b3, 0);
         MenuWidget_TransitionEntryState(p[k], 4, 0);
         r->m = 4;
         if (w.h2 == p[k]) {

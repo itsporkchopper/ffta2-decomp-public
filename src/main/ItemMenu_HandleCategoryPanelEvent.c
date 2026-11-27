@@ -44,7 +44,7 @@ typedef struct {
 typedef struct { UiTransitionHalfwordPair pairs[4]; } UiTransitionConfigCopy;
 typedef struct { u8 refreshRequested : 1; } ItemMenuRefreshBitAccess;
 
-extern ItemMenuControlAccess data_02132410;
+extern ItemMenuControlAccess gItemMenuControlStateStorage;
 extern const UiTransitionConfigCopy gItemMenuCategoryPanelTransitionStorage;
 extern UiLayoutBoundsAccess *UiElements_BuildFromLayout(void *, u32, u32, void *);
 extern void UiObj_SetRect(ItemMenuCategoryPanelAccess *, s32, s32, u32, u32);
@@ -66,7 +66,7 @@ s32 ItemMenu_HandleCategoryPanelEvent(ItemMenuCategoryPanelAccess *self, UiObjec
     case 1: {
         UiLayoutBoundsAccess *layout;
         UiTransitionConfigCopy transitions;
-        u32 layoutResource = data_02132410.layoutResource;
+        u32 layoutResource = gItemMenuControlStateStorage.layoutResource;
         if (self == 0) {
             layout = 0;
         } else {
@@ -121,12 +121,12 @@ s32 ItemMenu_HandleCategoryPanelEvent(ItemMenuCategoryPanelAccess *self, UiObjec
         {
             selectedElement = self->selectedCategoryElements[i];
             otherElement = self->otherCategoryElements[i];
-            if (data_02132410.listState->categoryDisabled[i] == 1) {
+            if (gItemMenuControlStateStorage.listState->categoryDisabled[i] == 1) {
                 selectedElement->f8 &= ~0x400000;
                 otherElement->f8 &= ~0x400000;
                 goto next1;
             }
-            if (i == data_02132410.listState->categoryIndex) {
+            if (i == gItemMenuControlStateStorage.listState->categoryIndex) {
                 selectedElement->f8 |= 0x400000;
                 otherElement->f8 &= ~0x400000;
                 UiText_SetMessage(self->categoryMessageElement, (u16)(i + 0x4656), 0);
@@ -146,7 +146,7 @@ s32 ItemMenu_HandleCategoryPanelEvent(ItemMenuCategoryPanelAccess *self, UiObjec
         i = 0;
         goto cond2;
     body2:
-        if (data_02132410.listState->categoryDisabled[i] == 0) {
+        if (gItemMenuControlStateStorage.listState->categoryDisabled[i] == 0) {
             availableCategoryCount++;
             if (self->buildHitRectsPending != 0) {
                 UiElementGeometryAccess *categoryElement = self->selectedCategoryElements[i];

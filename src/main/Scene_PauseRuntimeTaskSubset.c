@@ -1,12 +1,12 @@
 #include "types.h"
 
 typedef struct { void *p[0x18]; } G;
-extern G data_0212ee2c;
+extern G gSceneRuntimeTaskAndSharedTextureControlStorage;
 extern void Task_Pause(void *);
 
 void Scene_PauseRuntimeTaskSubset(s32 m)
 {
-    G *g = &data_0212ee2c;
+    G *g = &gSceneRuntimeTaskAndSharedTextureControlStorage;
     if (m == 0) {
     if (g->p[8] != 0) Task_Pause(g->p[8]);
     if (g->p[10] != 0) Task_Pause(g->p[10]);

@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern struct { u8 pad[0x48]; s32 f48; } data_0212ee2c;
+extern struct { u8 pad[0x48]; s32 f48; } gSceneRuntimeTaskAndSharedTextureControlStorage;
 
 s32 EventScript_IsSaveTaskIdle(void)
 {
-    return data_0212ee2c.f48 == 0;
+    return gSceneRuntimeTaskAndSharedTextureControlStorage.f48 == 0;
 }

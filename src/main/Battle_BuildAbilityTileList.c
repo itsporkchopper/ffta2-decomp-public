@@ -14,7 +14,7 @@ extern s32 Battle_CollectFootprintAdjacentTiles(u8 *out, s32 ptr, s32 a, s32 b, 
 extern s32 Battle_CollectFilteredUnitPositions(u8 *out, s32 ptr, s32 a, s32 b, s32 c);
 extern s32 Battle_CollectAllDirectionalOffsetTiles(u8 *out, s32 ptr, s32 a, s32 b, s32 c);
 extern s32 Battle_CollectDirectionalOffsetTiles(u8 *out, s32 ptr, s32 a, s32 b, s32 c, s32 d, s32 e);
-extern s32 func_02048bb4(s32 a);
+extern s32 ItemData_IsTypeFifteenToSeventeenNineteenTwentyOrTwentyFour(s32 a);
 extern s32 Battle_HasWeaponAttackAreaExpansion(s32 ptr, s32 b, s32 a);
 extern s32 Battle_CollectCardinalHeightLimitedRayTiles(u8 *out, s32 ptr, s32 a, s32 b, s32 c, s32 d);
 extern s32 Battle_CollectHeightLimitedRayTiles(u8 *out, s32 ptr, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
@@ -116,7 +116,7 @@ s32 Battle_BuildAbilityTileList(u8 *out, s32 ptr, u16 pA, u16 pB, u32 flags, u8 
     case 7:
         s2 = ItemData_GetRecord(pA);
         if (m == 0) {
-            if (func_02048bb4(pA) != 0) {
+            if (ItemData_IsTypeFifteenToSeventeenNineteenTwentyOrTwentyFour(pA) != 0) {
                 if (fl != 0 || Battle_HasWeaponAttackAreaExpansion(ptr, pB, pA) != 0) v = 1;
                 else v = 0;
                 return Battle_CollectFilteredDiamondTiles(out, ptr, s2->b5, 0xff0, a5, a6, v, 0);
@@ -124,7 +124,7 @@ s32 Battle_BuildAbilityTileList(u8 *out, s32 ptr, u16 pA, u16 pB, u32 flags, u8 
             t = (flags & 0x10) ? 1 : 0;
             return Battle_CollectCardinalHeightLimitedRayTiles(out, ptr, a5, a6, s2->b5, t);
         }
-        if (func_02048bb4(pA) != 0) {
+        if (ItemData_IsTypeFifteenToSeventeenNineteenTwentyOrTwentyFour(pA) != 0) {
             if (Battle_HasWeaponAttackAreaExpansion(ptr, pB, pA) != 0) {
                 return Battle_CollectFilteredDiamondTiles(out, 0, 1, 0x30, (u8)a7, (u8)a8, 1, 0);
             }

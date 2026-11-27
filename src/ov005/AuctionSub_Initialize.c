@@ -19,7 +19,7 @@ extern void MenuGraphics_ResetSubDisplay(void);
 extern u8 *Mem_AllocFromHeap(s32, s32, s32, s32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void AuctionSub_BeginBgResourceLoads(s32);
-extern void func_020f655c(void);
+extern void Auction_RequestSharedDataTables(void);
 extern void MenuGraphics_BeginResourceLoad(void *, u32, u32);
 extern s32 MenuGraphics_FinishSpriteLoad(void *);
 extern s32 MenuGraphics_FinishResourceLoad(void *);
@@ -65,7 +65,7 @@ void AuctionSub_Initialize(C *c)
     gAuctionSub = Mem_AllocFromHeap(6, 0x994, 3, 1);
     MI_CpuFill8(gAuctionSub, 0, 0x994);
     AuctionSub_BeginBgResourceLoads(6);
-    func_020f655c();
+    Auction_RequestSharedDataTables();
     d = gAuctionSub;
     MI_CpuFill8(d + 0x160, 0, 0x28);
     *(s32 *)(d + 0x17c) = -1;

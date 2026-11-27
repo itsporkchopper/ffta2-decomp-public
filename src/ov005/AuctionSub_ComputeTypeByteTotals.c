@@ -3,7 +3,7 @@
 typedef struct T { u8 p0[2]; u8 b2; u8 b3; u8 b4; u8 b5; u8 p6[0x16]; } T;
 typedef struct E { u8 type; u8 f1; u16 w2; u8 p4[4]; u8 id[4]; } E;
 extern T *Auction_GetGroupRecord(s32);
-extern E *func_020cb7a8(s32);
+extern E *Auction_GetAssignmentGroupData(s32);
 extern u32 EventScript_GetSavedEventState(void);
 extern s32 func_020cad30(s32);
 
@@ -33,7 +33,7 @@ void AuctionSub_ComputeTypeByteTotals(s32 a, u8 *o1, u8 *o2, u8 *o3, u8 *o4)
     goto cond;
 body:
     {
-        e = func_020cb7a8(i);
+        e = Auction_GetAssignmentGroupData(i);
         if (e->type != a) goto next;
         ok = 0;
         if (e->w2 != 0) {

@@ -40,7 +40,7 @@ extern s32 Unit_HasRecordedZeroHitChance(u32 o);
 extern u16 BattleResult_CalculateAverageHitChance(void *buf, u32 n);
 extern void Battle_ExcludeAiReflectedAbilityTarget(A *a, Ent *e, u32 r);
 extern void Battle_ApplyAiReactionAbilityFlags(A *a, Ent *e, u32 r, void *buf, u32 n);
-extern s32 func_02045748(u32 id);
+extern s32 Ability_IsKindTen(u32 id);
 extern void Battle_AccumulateAiEvaluationMasks(Ent *e, void *buf, u32 n);
 extern void BattleResult_SumTargetValueChanges(void *buf, u32 n, s16 *x, s16 *y);
 extern void func_020c6660(A *a, Ent *e, u32 r, u32 f);
@@ -180,8 +180,8 @@ bnd:
         Battle_ExcludeAiReflectedAbilityTarget(a, en, r9);
         Battle_ApplyAiReactionAbilityFlags(a, en, r9, buf, r7);
     }
-    if (func_02045748(en->f24) == 0 && en->f18 == 0) en->f20 |= 0x100;
-    if (en->f18 == 0 && func_02045748(en->f24) == 0) goto inc;
+    if (Ability_IsKindTen(en->f24) == 0 && en->f18 == 0) en->f20 |= 0x100;
+    if (en->f18 == 0 && Ability_IsKindTen(en->f24) == 0) goto inc;
     Battle_AccumulateAiEvaluationMasks(en, buf, r7);
     BattleResult_SumTargetValueChanges(buf, r7, &en->f28, &en->f2a);
     func_020c6660(a, en, r9, fx);

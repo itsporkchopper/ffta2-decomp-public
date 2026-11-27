@@ -18,7 +18,7 @@ extern void UiTextPanel_SetNormalBrightnessById(s32 a, s32 b);
 extern void UiWindow_SetCurrentTextRequestEnabled(u32 a);
 extern void Sound_PlayMenuEffect(s32 a);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern void func_020e167c(s32 a);
+extern void HelpWindow_SetMessageWindowFlagNine(s32 a);
 extern void HelpWindow_CreateFromRequest(void *p);
 extern void HelpWindow_RequestClose(void);
 extern void HelpWindow_UpdateFromRequest(void *p);
@@ -44,7 +44,7 @@ s32 BattleMenu_ToggleOrUpdateHelpWindow(u8 *s, s32 n)
                 p.a = v;
                 p.f = 1;
                 p.c = -16;
-                func_020e167c(1);
+                HelpWindow_SetMessageWindowFlagNine(1);
                 HelpWindow_CreateFromRequest(&p);
                 *(u16 *)(s + 0x7d8) = v;
                 return 3;

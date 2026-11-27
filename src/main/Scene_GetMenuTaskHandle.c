@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern s32 data_0212ee2c[];
+extern s32 gSceneRuntimeTaskAndSharedTextureControlStorage[];
 
 s32 Scene_GetMenuTaskHandle(void)
 {
-    return data_0212ee2c[0x11];
+    return gSceneRuntimeTaskAndSharedTextureControlStorage[0x11];
 }

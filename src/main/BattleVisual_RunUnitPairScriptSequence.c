@@ -35,7 +35,7 @@ extern void Battle_BuildUnitOrder(void *, u32, u32, u32, u32 *, u32, u32);
 extern s32 MenuGraphics_GetUnitStripState(void);
 extern void MenuGraphics_StartUnitStripUnitListTransition(u32 *, u32, u32);
 extern void Unit_RemoveFromBattle(u32);
-extern void func_02062034(void);
+extern void MenuGraphics_ClearEligibleUnitStripExitMarks(void);
 extern void UnitActor_CopyDirectionAndPlacementToBattleSlot(u32);
 extern void BattleVisual_EndPresentationContext(u8 *, T *, u32, u32, u32);
 extern const u8 gBattleCrideOffScriptPath[];
@@ -124,7 +124,7 @@ c3:
             } while (MenuGraphics_GetUnitStripState() != 1);
         }
         Unit_RemoveFromBattle(d);
-        func_02062034();
+        MenuGraphics_ClearEligibleUnitStripExitMarks();
     }
     UnitActor_CopyDirectionAndPlacementToBattleSlot(r8);
     BattleVisual_EndPresentationContext(self, r9, 0, 0, 0);

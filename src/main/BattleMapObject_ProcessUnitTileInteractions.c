@@ -13,7 +13,7 @@ extern void UnitActor_RequestStatusIconFadeOut(void);
 extern u8 *Battle_GetContext(void);
 extern void BattleCalc_AcquireRuntime(void *);
 extern s32 BattleCalc_IsRuntimeReady(void *);
-extern u32 func_020634ec(u32);
+extern u32 Unit_IsFlagFiveSet(u32);
 extern u32 Unit_GetDisplacementAnimationId(u32);
 extern u32 BattleMapObject_GetTileData(u32);
 extern u32 BattleCalc_CallFunction(void *, s32, u32, const void *, ...);
@@ -130,7 +130,7 @@ qb:
         }
         f3c = 1;
     }
-    f38 = f38 | func_020634ec(h);
+    f38 = f38 | Unit_IsFlagFiveSet(h);
     w[cnt].b14 = f38;
     w[cnt].s10 = Unit_GetDisplacementAnimationId(h);
     x = BattleCalc_CallFunction(SYS, 4, 0x4001, &gBattleMapObjectTileInteractionQueryArgumentFormat, h, BattleMapObject_GetTileData(q), 0);

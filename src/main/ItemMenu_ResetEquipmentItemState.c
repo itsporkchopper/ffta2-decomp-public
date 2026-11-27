@@ -16,13 +16,13 @@ typedef struct {
     u32 f24;
 } G;
 
-extern G data_02132410;
+extern G gItemMenuControlStateStorage;
 
 extern u8 gItemMenuEquipmentItemState[];
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 
 void ItemMenu_ResetEquipmentItemState(void)
 {
-    data_02132410.f24 = 1;
+    gItemMenuControlStateStorage.f24 = 1;
     MI_CpuFill8(gItemMenuEquipmentItemState, 0, 0x19c);
 }

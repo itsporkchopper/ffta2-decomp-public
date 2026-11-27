@@ -14,7 +14,7 @@ typedef struct {
     u8 b3;
 } T;
 
-extern G data_02132410;
+extern G gItemMenuControlStateStorage;
 extern s32 ItemMenu_BuildItemList(u16 *buf, u32 i);
 extern void Unit_CheckEquipmentCandidate(u32 a, T *t, u32 b, u32 *res);
 
@@ -28,9 +28,9 @@ u32 ItemMenu_CountEquipmentCandidates(u32 a, u8 b)
     T t;
     u16 buf[0x100];
     cnt = 0;
-    data_02132410.fc = a;
+    gItemMenuControlStateStorage.fc = a;
     i = 0;
-    data_02132410.f10 = b;
+    gItemMenuControlStateStorage.f10 = b;
     goto cond1;
 body1:
     n = ItemMenu_BuildItemList(buf, i & 0xff);

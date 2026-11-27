@@ -57,7 +57,7 @@ extern u8 gMenuGraphicsSubScreenCounterValues[];
    sized object as possibly aliased, which sets the ROM's load/store order. */
 extern s32 gMenuGraphicsSubScreenHeadingTextObjectId[2];
 extern u8 data_021319b4[];
-extern u8 data_02131b0c[];
+extern u8 gMenuGraphicsSubScreenMessageTextStorage[];
 extern s16 data_02131aa0[54];
 extern T gMenuGraphicsSubScreenMenuSpriteResource;
 extern C gMenuGraphicsSubScreenMenuBg0TilemapResource;
@@ -146,13 +146,13 @@ c1:
         MenuGraphics_LoadSubScreenBgAndObjResources(o);
         gMenuGraphicsSubScreenMenuControl.f14 = 1;
     }
-    MI_CpuFill8(data_02131b0c, 0, 0x3e);
+    MI_CpuFill8(gMenuGraphicsSubScreenMessageTextStorage, 0, 0x3e);
     MI_CpuFill8(&q, 0, 0x28);
     q.f18 = 1;
     q.f10 = 0;
     q.a = P[0x54 / 2];
     q.b = P[0x56 / 2];
-    q.f8 = data_02131b0c;
+    q.f8 = gMenuGraphicsSubScreenMessageTextStorage;
     if ((u32)EventScript_GetSavedEventState() >= 0x46) {
         Text_Copy(q.f8, Text_ResolveSubstitution(1, 0));
     } else {
@@ -289,7 +289,7 @@ c1:
                 q.f10 = 0;
                 q.a = P[0x58 / 2];
                 q.b = P[0x5a / 2];
-                q.f8 = data_02131b0c;
+                q.f8 = gMenuGraphicsSubScreenMessageTextStorage;
                 goto wc2;
             wb2:
                 o->f0c(1);

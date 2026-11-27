@@ -15,7 +15,7 @@ typedef struct {
     u32 flag : 1;
 } A;
 extern G gObjManager;
-extern u8 data_02129a28[];
+extern u8 gObjTileTextEncodedLineStorage[];
 extern u8 *ResourceHeap_Alloc(s32 a, s32 b);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void MI_CpuCopy8(void *s, void *d, s32 n);
@@ -64,8 +64,8 @@ u32 Obj_CreateTileText(A *a)
 body:
     n = 0;
     MI_CpuFill8(frame.vals, 0, 0xf8);
-    MI_CpuFill8(data_02129a28, 0, 0x3e);
-    data = data_02129a28;
+    MI_CpuFill8(gObjTileTextEncodedLineStorage, 0, 0x3e);
+    data = gObjTileTextEncodedLineStorage;
     vals = frame.vals;
     goto icond;
 ibody:
@@ -123,8 +123,8 @@ idone:
 cond:
     if ((u32)(r6 - a->str) < Text_GetLineLength(a->str) + 1) goto body;
 end:
-    Obj_InitializeTileTextTransferLayout(o, a->w0, a->w1, data_02129a28);
-    Obj_BuildAndUploadTileTextGraphics(o, a->w0, a->w1, data_02129a28, a->f20);
+    Obj_InitializeTileTextTransferLayout(o, a->w0, a->w1, gObjTileTextEncodedLineStorage);
+    Obj_BuildAndUploadTileTextGraphics(o, a->w0, a->w1, gObjTileTextEncodedLineStorage, a->f20);
     DList_Append(o, gObjManager.list);
     gObjManager.list->id++;
     return *(u32 *)(o + 8);

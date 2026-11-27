@@ -37,7 +37,7 @@ extern void Graphics_SubmitFrameCommandsTask(void);
 extern s32 Auction_StartResourceRead(s32 id, s32 *out, s32 *sz);
 extern void Auction_BeginMainGraphicsLoad(s32 a);
 extern void Auction_BeginAuxGraphicsLoad(s32 a);
-extern void func_020f655c(void);
+extern void Auction_RequestSharedDataTables(void);
 extern void Auction_FinishMainGraphicsLoads(void *self);
 extern void Auction_FinishAuxGraphicsLoad(void *self);
 extern s32 SystemData_PollLoads(void);
@@ -47,7 +47,7 @@ extern u32 Auction_GetBidderData(s32 a);
 extern u32 Auction_GetProgressCounterData(s32 a);
 extern u32 Auction_GetAssignmentCountWeights(s32 a);
 extern u32 Auction_GetActionChoiceData(s32 a);
-extern u32 func_020cb7a8(s32 a);
+extern u32 Auction_GetAssignmentGroupData(s32 a);
 extern s32 Auction_GetAssignmentGroupIndex(u32 a);
 extern s32 Auction_GetSavedState(void);
 extern void Auction_InitializeMessageIds(s32 a);
@@ -124,7 +124,7 @@ void Auction_InitializeRuntimeResources(u8 *self)
     v7 = Auction_StartResourceRead(7, &o7, &sz6);
     Auction_BeginMainGraphicsLoad(6);
     Auction_BeginAuxGraphicsLoad(6);
-    func_020f655c();
+    Auction_RequestSharedDataTables();
     Auction_FinishMainGraphicsLoads(self);
     Auction_FinishAuxGraphicsLoad(self);
     for (;;) { if (FileEntry_AreAllDone() != 0 && SystemData_PollLoads() != 0) break; ((Self *)self)->cb(1); }
@@ -141,7 +141,7 @@ void Auction_InitializeRuntimeResources(u8 *self)
     W32(0x95c) = Auction_GetProgressCounterData(0);
     W32(0x960) = Auction_GetAssignmentCountWeights(0);
     W32(0x964) = Auction_GetActionChoiceData(0);
-    W32(0x968) = func_020cb7a8(0);
+    W32(0x968) = Auction_GetAssignmentGroupData(0);
     r9 = SaveData_GetByteVariable(0x16);
     r5 = Auction_GetAssignmentGroupIndex(r9);
     {

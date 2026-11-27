@@ -2,7 +2,7 @@
 
 typedef struct { u8 b0; u8 pad[3]; s32 f4; } E9C;
 typedef struct { u8 pad[8]; s32 f8; } T;
-extern E9C data_0212ee9c;
+extern E9C gPartyMenuEntryModeAndInitialUnitStorage;
 extern s32 Scene_GetMenuTaskHandle(void);
 extern T *Task_Create(s32, void *, s32, s32);
 extern void Scene_SetMenuTaskHandle(T *);
@@ -18,9 +18,9 @@ void PartyMenu_StartOverlayTaskIfAbsent(s32 a, s32 b)
     Scene_SetMenuTaskHandle(t);
     if (b != 0) {
         PartyMenu_SetInitialSelectedUnit(a);
-        data_0212ee9c.b0 = 3;
+        gPartyMenuEntryModeAndInitialUnitStorage.b0 = 3;
     } else {
         PartyMenu_SetInitialSelectedUnit(0);
-        data_0212ee9c.b0 = 7;
+        gPartyMenuEntryModeAndInitialUnitStorage.b0 = 7;
     }
 }

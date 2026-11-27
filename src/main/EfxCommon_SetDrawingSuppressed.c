@@ -18,7 +18,7 @@ extern struct {
     E e[32];
     s32 n;
 } data_02127d0c;
-extern X *data_02127d14[][4];
+extern X *gEfxCommonFirstInstanceAndFollowingEntriesStorage[][4];
 
 void EfxCommon_SetDrawingSuppressed(s32 key, s32 on)
 {
@@ -29,7 +29,7 @@ void EfxCommon_SetDrawingSuppressed(s32 key, s32 on)
     goto cond;
 body:
     if (key == data_02127d0c.e[i].a) {
-        x = data_02127d14[i][0];
+        x = gEfxCommonFirstInstanceAndFollowingEntriesStorage[i][0];
         if (on == 0) {
             x->flag = 0;
         } else {

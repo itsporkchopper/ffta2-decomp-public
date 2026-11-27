@@ -2,14 +2,14 @@
 
 typedef struct { u8 b0; u8 pad[3]; s32 f4; } E9C;
 typedef struct { u8 pad[8]; s32 f8; } T;
-extern E9C data_0212ee9c;
+extern E9C gPartyMenuEntryModeAndInitialUnitStorage;
 extern char abs_0000000b[];
 extern void Overlay_LoadById(s32, s32);
 extern void Overlay_UnloadById(s32);
 extern void Task_Kill(T *);
 extern void Scene_SetMenuTaskHandle(s32);
-extern void func_ov011_0213ff40(T *);
-extern void func_ov011_02140174(T *);
+extern void PartyMenu_StepItemMenuOverlay(T *);
+extern void PartyMenu_StepUnitMenuOverlay(T *);
 
 void PartyMenu_RunOverlayTask(T *t)
 {
@@ -25,10 +25,10 @@ void PartyMenu_RunOverlayTask(T *t)
         Overlay_UnloadById((s32)abs_0000000b);
         return;
     default:
-        if (data_0212ee9c.b0 == 7) {
-            func_ov011_0213ff40(t);
+        if (gPartyMenuEntryModeAndInitialUnitStorage.b0 == 7) {
+            PartyMenu_StepItemMenuOverlay(t);
         } else {
-            func_ov011_02140174(t);
+            PartyMenu_StepUnitMenuOverlay(t);
         }
         return;
     }

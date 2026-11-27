@@ -22,7 +22,7 @@ extern struct {
     s32 f40;
     s32 f44;
 } data_02132704;
-extern const u8 data_0211e894[];
+extern const u8 gJobLabelIdsByAtlasIndexStorage[];
 extern u16 *ItemData_GetRecord(u32);
 extern u8 *JobLabel_GetUnitTypes(u32);
 extern u8 *SystemData_GetUnitTypeRequirementRecord(u32);
@@ -129,7 +129,7 @@ c2:
     }
     i++;
 cond:
-    t = data_0211e894[i];
+    t = gJobLabelIdsByAtlasIndexStorage[i];
     if (t != 0) goto body;
     TransferQueue_PushAndFree(0x18, data_02132704.f1c, pp[0], data_02132704.f14);
     TransferQueue_PushAndFree(0x1a, data_02132704.f44, B, data_02132704.f3c);

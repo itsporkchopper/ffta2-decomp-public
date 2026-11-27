@@ -3,7 +3,7 @@ extern char abs_0000000b[];
 
 typedef struct { u8 b0; u8 pad[3]; s32 f4; } E9C;
 typedef struct { u8 pad[8]; s32 f8; } T;
-extern E9C data_0212ee9c;
+extern E9C gPartyMenuEntryModeAndInitialUnitStorage;
 extern void PartyMenu_SetSceneMusicEnabled(s32);
 extern void PartyMenu_SetEntryMode(s32);
 extern void UnitRoster_GetArray(void);
@@ -18,7 +18,7 @@ extern s32 EventScript_QueueSceneEntry(s32);
 extern void EventScript_PopQueuedScript(void);
 extern void EventScript_Enqueue(s32);
 extern void Scene_RequestChange(s32);
-extern void func_ov011_02143858(T *);
+extern void PartyMenu_StepSceneOverlay(T *);
 
 void PartyMenu_RunSceneTask(T *t)
 {
@@ -28,14 +28,14 @@ void PartyMenu_RunSceneTask(T *t)
     switch (t->f8) {
     case 0:
         PartyMenu_SetSceneMusicEnabled(1);
-        if (data_0212ee9c.b0 == 3 || data_0212ee9c.b0 == 7) {
+        if (gPartyMenuEntryModeAndInitialUnitStorage.b0 == 3 || gPartyMenuEntryModeAndInitialUnitStorage.b0 == 7) {
             PartyMenu_SetEntryMode(0);
         }
-        if (data_0212ee9c.b0 == 0 || data_0212ee9c.b0 == 5) {
+        if (gPartyMenuEntryModeAndInitialUnitStorage.b0 == 0 || gPartyMenuEntryModeAndInitialUnitStorage.b0 == 5) {
             UnitRoster_GetArray();
             PartyMenu_SetInitialSelectedUnit();
         }
-        if ((u8)(data_0212ee9c.b0 + 0xfc) <= 1) {
+        if ((u8)(gPartyMenuEntryModeAndInitialUnitStorage.b0 + 0xfc) <= 1) {
             PartyMenu_SetSceneMusicEnabled(0);
         }
         t->f8 = 3;
@@ -73,7 +73,7 @@ void PartyMenu_RunSceneTask(T *t)
         Scene_RequestChange(r);
         return;
     default:
-        func_ov011_02143858(t);
+        PartyMenu_StepSceneOverlay(t);
         return;
     }
 }

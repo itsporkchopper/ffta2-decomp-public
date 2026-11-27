@@ -10,7 +10,7 @@ typedef struct Sx {
     s32 b5 : 1;
 } Sx;
 
-extern u32 func_020adc78(void);
+extern u32 MenuGraphics_IsUnitStripScrollDisplayEnabled(void);
 extern void MenuGraphics_SetUnitStripScrollingEnabled(u32 a);
 
 void ClanPub_UpdateUnitStripScrollingEnabled(Sx *a, u32 x)
@@ -18,7 +18,7 @@ void ClanPub_UpdateUnitStripScrollingEnabled(Sx *a, u32 x)
     if (a->b5 != 0) {
         return;
     }
-    if (x != func_020adc78()) {
+    if (x != MenuGraphics_IsUnitStripScrollDisplayEnabled()) {
         MenuGraphics_SetUnitStripScrollingEnabled(x);
     }
 }

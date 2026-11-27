@@ -15,7 +15,7 @@ typedef struct { u8 refreshRequested : 1; } Fl;
 typedef struct { u8 pad[0xa0c]; u16 **selectedItem; } G;
 typedef struct { u32 f0; u32 f4; G *listState; } H;
 
-extern H data_02132410;
+extern H gItemMenuControlStateStorage;
 extern u32 UiElement_FindById(void *, u32);
 extern void ItemMenu_FormatItemHelp(u32, u32 *, u32, void *, u32);
 
@@ -29,8 +29,8 @@ void ItemMenu_UpdateItemHelp(S *helpPanel)
     textElements[1] = UiElement_FindById(helpPanel->layoutData, 0xb);
     textElements[2] = UiElement_FindById(helpPanel->layoutData, 0xc);
     textElements[3] = UiElement_FindById(helpPanel->layoutData, 0xd);
-    if (data_02132410.listState != 0) {
-        itemId = *(u16 *)data_02132410.listState->selectedItem;
+    if (gItemMenuControlStateStorage.listState != 0) {
+        itemId = *(u16 *)gItemMenuControlStateStorage.listState->selectedItem;
     } else {
         itemId = helpPanel->fallbackItemId;
     }

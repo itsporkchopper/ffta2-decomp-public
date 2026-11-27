@@ -12,7 +12,7 @@ extern GraphicsLoadWordsAccess gItemInfoBg0TilemapLoad;
 extern GraphicsLoadWordsAccess gItemInfoBg2TilemapLoad;
 extern GraphicsLoadWordsAccess gItemInfoSpriteLoad;
 extern GraphicsLoadWordsAccess gItemInfoSharedCharacterLoad;
-extern GraphicsLoadWordsAccess data_02132b08;
+extern GraphicsLoadWordsAccess gItemInfoSharedObjPaletteLoad;
 extern u8 gItemInfoFirstStatTilemapLoadPrefix[];
 extern u8 gItemInfoFirstStatTilemapScreenOffset[];
 extern u8 gItemInfoStatTilemapLoadArrayTail[];
@@ -98,20 +98,20 @@ void ItemInfo_LoadViewGraphics(u32 viewSelector, YieldCallbackAccess *yieldConte
     gItemInfoSharedCharacterLoad.w[8] |= 2;
     MenuGraphics_BeginResourceLoad(&gItemInfoSharedCharacterLoad, 0x40, 0);
 
-    MI_CpuFill8(&data_02132b08, 0, 0x24);
-    data_02132b08.w[6] = -1;
-    data_02132b08.w[7] = 5;
-    MenuGraphics_BeginResourceLoad(&data_02132b08, 0x2a, 2);
+    MI_CpuFill8(&gItemInfoSharedObjPaletteLoad, 0, 0x24);
+    gItemInfoSharedObjPaletteLoad.w[6] = -1;
+    gItemInfoSharedObjPaletteLoad.w[7] = 5;
+    MenuGraphics_BeginResourceLoad(&gItemInfoSharedObjPaletteLoad, 0x2a, 2);
 
     for (;;) {
         yieldContext->yieldCallback(1);
         if (MenuGraphics_FinishSpriteLoad(&gItemInfoSpriteLoad) == 0) continue;
-        if (MenuGraphics_FinishResourceLoad(&data_02132b08) == 0) continue;
+        if (MenuGraphics_FinishResourceLoad(&gItemInfoSharedObjPaletteLoad) == 0) continue;
         if (MenuGraphics_FinishCharacterLoad(&gItemInfoSharedCharacterLoad) == 0) continue;
         break;
     }
     MI_CpuCopy8((u8 *)gItemInfoSpriteLoad.w[6] + 0x2d00, gItemInfoAbilityProgressBarTemplate, 0x100);
-    MenuGraphics_UploadSubObjPalette(&data_02132b08);
+    MenuGraphics_UploadSubObjPalette(&gItemInfoSharedObjPaletteLoad);
     MenuGraphics_UploadSubObjTextures(&gItemInfoSpriteLoad);
     gItemInfoState.sharedGraphicsData = gItemInfoSharedCharacterLoad.w[6];
     gItemInfoSharedCharacterLoad.w[6] = 0;

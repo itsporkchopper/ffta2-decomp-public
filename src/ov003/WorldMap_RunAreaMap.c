@@ -63,7 +63,7 @@ typedef struct G {
 
 extern G *gWorldMap;
 extern s8 gWorldMapMainMenuResumeState;
-extern s8 data_0213143d;
+extern s8 gWorldMapSaveLoadOptionsMenuResumeState;
 
 extern void *Auction_GetSavedState(void);
 extern void SaveData_SetByteVariable(s32, s32);
@@ -188,7 +188,7 @@ c1:
         WorldMap_SetMenuButtonVisible(0);
     }
     WorldMap_HideMenuButtonOnAuctionPhaseMismatch();
-    if (a1 == 0 && gWorldMapMainMenuResumeState == 0 && data_0213143d == 0) {
+    if (a1 == 0 && gWorldMapMainMenuResumeState == 0 && gWorldMapSaveLoadOptionsMenuResumeState == 0) {
         WorldMap_RunScreenFade(self, 0);
     }
     sv = gWorldMap->f1c0;
@@ -202,7 +202,7 @@ c1:
     self->cb(1);
     gWorldMap->f1bc->f50 = 1;
     p3e = &gWorldMapMainMenuResumeState;
-    p3d = &data_0213143d;
+    p3d = &gWorldMapSaveLoadOptionsMenuResumeState;
     pfl = &fl;
     pout = &out;
     k6 = 6;

@@ -14,7 +14,7 @@ typedef struct {
 } O;
 
 extern u32 data_02126168;
-extern u8 data_0212616c[];
+extern u8 gSceneDefaultRecordStorage[];
 extern P *gSceneCurrentRecordPointerStorage;
 extern u16 gCurrentSceneId;
 extern T gSceneTable[];
@@ -33,8 +33,8 @@ void Scene_UpdateTask(O *self)
     case 0:
         z = 0;
         data_02126168 = z + 1;
-        gSceneCurrentRecordPointerStorage = (P *)data_0212616c;
-        MI_CpuFill8(data_0212616c, z, 8);
+        gSceneCurrentRecordPointerStorage = (P *)gSceneDefaultRecordStorage;
+        MI_CpuFill8(gSceneDefaultRecordStorage, z, 8);
         gSceneCurrentRecordPointerStorage->h4 = 1;
         self->state = 1;
         return;
@@ -42,8 +42,8 @@ void Scene_UpdateTask(O *self)
         if (gSceneCurrentRecordPointerStorage->h4 == 1) {
             z = 0;
         data_02126168 = z + 1;
-            gSceneCurrentRecordPointerStorage = (P *)data_0212616c;
-            MI_CpuFill8(data_0212616c, z, 8);
+            gSceneCurrentRecordPointerStorage = (P *)gSceneDefaultRecordStorage;
+            MI_CpuFill8(gSceneDefaultRecordStorage, z, 8);
             gSceneCurrentRecordPointerStorage->h4 = 1;
         }
         gCurrentSceneId = gSceneCurrentRecordPointerStorage->h4;

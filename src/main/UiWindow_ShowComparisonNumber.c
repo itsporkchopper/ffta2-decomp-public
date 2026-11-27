@@ -18,7 +18,7 @@ typedef struct {
     u32 f28;
 } G;
 
-extern G data_02132410;
+extern G gItemMenuControlStateStorage;
 
 typedef struct { u32 a; u32 b; u32 c; u16 d; u16 e; } Msg;
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
@@ -30,7 +30,7 @@ void UiWindow_ShowComparisonNumber(u16 a, u16 b)
     Msg m;
     G *g;
     MI_CpuFill8(&m, 0, 0x10);
-    g = &data_02132410;
+    g = &gItemMenuControlStateStorage;
     m.a = 1;
     m.b = g->f28;
     m.c = 3;

@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { u8 pad[0x81]; u8 b81; u8 b82; u8 b83; u8 b84; u8 b85; } O;
-extern const u8 data_0211b708[];
+extern const u8 gUiWindowItemRewardIndicatorPhaseDurationsStorage[];
 extern s16 gFxSinCosFirstQuadrantView[];
 extern s32 _s32_div_f(s32 a, s32 b);
 extern u8 *UiElement_FindById(void *a, s32 b);
@@ -11,7 +11,7 @@ void UiWindow_AnimateItemRewardIndicator(O *o)
     u32 r;
     s32 sn;
     if (o->b82 == 4) return;
-    n = data_0211b708[o->b82];
+    n = gUiWindowItemRewardIndicatorPhaseDurationsStorage[o->b82];
     switch (o->b82) {
     case 0:
         r = (u16)_s32_div_f(o->b83 << 14, n);

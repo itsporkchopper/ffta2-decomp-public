@@ -15,7 +15,7 @@ typedef struct {
 } Req;
 
 extern u32 gEfxPoolSharedMagicResourceHandle;
-extern u32 data_02128018;
+extern u32 gEfxPoolSharedTileInitialByteStorage;
 extern void MI_CpuFill8(void *, u32, u32);
 extern void EfxPool_CreateInstance(Req *);
 
@@ -30,6 +30,6 @@ void EfxPool_CreateTileInstanceFromSharedHandle(u8 a, u8 b, u32 c, u32 d)
     q.w10 = c;
     q.w14 = d;
     q.w8 = 1;
-    q.w4 = (u32)&data_02128018;
+    q.w4 = (u32)&gEfxPoolSharedTileInitialByteStorage;
     EfxPool_CreateInstance(&q);
 }

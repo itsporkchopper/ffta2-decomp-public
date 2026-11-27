@@ -15,7 +15,7 @@ extern N *Battle_GetActionResultList(O *o);
 extern N *Battle_GetNextActionResultNode(O *o, N *n);
 extern Q *Battle_GetPrimaryActionUnitList(N *n);
 extern Q *Battle_GetNextActionUnitEntry(N *n, Q *q);
-extern s32 func_0207ba74(Q *q);
+extern s32 BattleResult_PassesAbilityLearningStepGate(Q *q);
 extern u16 Ability_GetLearnedAbilityId(u32 a);
 extern u32 Unit_GetProperty(void *a, u32 b);
 extern s32 func_020621f8(void *a);
@@ -41,7 +41,7 @@ nbody:
             q = Battle_GetPrimaryActionUnitList(n);
             goto qcond;
 qbody:
-            if (func_0207ba74(q) != 0
+            if (BattleResult_PassesAbilityLearningStepGate(q) != 0
                 && (u16)Unit_GetProperty(q->f10, 0x29) == 0x360
                 && func_020621f8(q->f10) == 0
                 && Unit_TestFlag(q->f10, 9) == 0

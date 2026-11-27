@@ -36,7 +36,7 @@ typedef struct {
     s32 categoryIndex;
 } Q;
 typedef struct { u8 pad[0x24]; u8 lo : 5; u8 f5 : 1; u8 rest : 2; } E;
-extern struct { u32 f0; u32 f4_unused; Q *listState; } data_02132410;
+extern struct { u32 f0; u32 f4_unused; Q *listState; } gItemMenuControlStateStorage;
 extern void UiElement_SetVisibleWithChildren(void *o, s32 f);
 extern void UiNumber_SetValue(void *o, s32 a, s32 b);
 extern void UiText_SetMessage(void *o, u32 a, s32 b);
@@ -72,7 +72,7 @@ s32 ItemMenu_DrawItemRow(O *listPanel, s32 x, s32 y, u32 itemIndex)
     } else {
         firstVisibleIndex = listWidget->fa8 + listWidget->fa2 + listWidget->f9e * listWidget->fa6;
     }
-    itemId = data_02132410.listState->itemStorage[itemIndex];
+    itemId = gItemMenuControlStateStorage.listState->itemStorage[itemIndex];
     visibleIndex = itemIndex - firstVisibleIndex;
     if (listWidget == 0) {
         selectedIndex = 0;
@@ -84,26 +84,26 @@ s32 ItemMenu_DrawItemRow(O *listPanel, s32 x, s32 y, u32 itemIndex)
     } else {
         UiElement_SetVisibleWithChildren(listPanel->selectionMarker, 0);
     }
-    UiText_SetMessage(listPanel->itemNameElement, (u16)(data_02132410.listState->itemStorage[itemIndex] + 0x2af8), 0);
+    UiText_SetMessage(listPanel->itemNameElement, (u16)(gItemMenuControlStateStorage.listState->itemStorage[itemIndex] + 0x2af8), 0);
     equippedQuantity = Inventory_GetEquippedCount(itemId) & 0xff;
     ownedQuantity = Inventory_GetOwnedCount(itemId) & 0xff;
-    if (data_02132410.listState->mode == 0) {
+    if (gItemMenuControlStateStorage.listState->mode == 0) {
         unitPrice = ItemMenu_GetBuyPrice(itemId);
         if (ItemMenu_CheckPurchase(itemId, unitPrice, ownedQuantity) != 0) {
             listPanel->itemNameElement->f8.b27 = 1;
         } else {
             listPanel->itemNameElement->f8.b27 = 0;
         }
-    } else if (data_02132410.listState->mode == 1) {
+    } else if (gItemMenuControlStateStorage.listState->mode == 1) {
         unitPrice = ItemMenu_GetSellPrice(itemId);
         if (ItemMenu_CheckSale(itemId, equippedQuantity, ownedQuantity) != 0) {
             listPanel->itemNameElement->f8.b27 = 1;
         } else {
             listPanel->itemNameElement->f8.b27 = 0;
         }
-    } else if (data_02132410.listState->mode == 2) {
+    } else if (gItemMenuControlStateStorage.listState->mode == 2) {
         unitPrice = ItemMenu_GetBuyPrice(itemId);
-        if (ItemMenu_CheckPurchase(itemId, unitPrice, ownedQuantity) == 2 || (((Row *)((u8 *)data_02132410.listState + 0x208))[data_02132410.listState->categoryIndex].itemFlags[itemIndex] & 1)) {
+        if (ItemMenu_CheckPurchase(itemId, unitPrice, ownedQuantity) == 2 || (((Row *)((u8 *)gItemMenuControlStateStorage.listState + 0x208))[gItemMenuControlStateStorage.listState->categoryIndex].itemFlags[itemIndex] & 1)) {
             listPanel->itemNameElement->f8.b27 = 1;
         } else {
             listPanel->itemNameElement->f8.b27 = 0;
@@ -118,7 +118,7 @@ s32 ItemMenu_DrawItemRow(O *listPanel, s32 x, s32 y, u32 itemIndex)
     UiNumber_SetValue(listPanel->ownedQuantityElement, 0, ownedQuantity);
     if (listPanel->f84 == 1) {
         UiImage_QueueTextureUpload(listPanel->iconElement, 0, listPanel->iconTextures[visibleIndex], 0x80);
-        if (visibleIndex == (s32)UiList_GetVisibleRowCount(listPanel->listWidget) - 1 || visibleIndex == data_02132410.listState->itemCount - 1) {
+        if (visibleIndex == (s32)UiList_GetVisibleRowCount(listPanel->listWidget) - 1 || visibleIndex == gItemMenuControlStateStorage.listState->itemCount - 1) {
             listPanel->f84 = 0;
         }
     }
@@ -132,7 +132,7 @@ s32 ItemMenu_DrawItemRow(O *listPanel, s32 x, s32 y, u32 itemIndex)
     } else {
         UiElement_SetVisibleWithChildren(listPanel->f1e0, 0);
     }
-    if (data_02132410.listState->mode != 1 && ItemMenu_GetEquipmentRowIndicatorFlag(itemId) != 0) {
+    if (gItemMenuControlStateStorage.listState->mode != 1 && ItemMenu_GetEquipmentRowIndicatorFlag(itemId) != 0) {
         listPanel->f1fc->f8.b22 = 1;
     } else {
         listPanel->f1fc->f8.b22 = 0;

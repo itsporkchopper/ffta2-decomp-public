@@ -5,10 +5,10 @@ extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void ClanPub_BuildEntryEvaluationThresholds(u8 *out, u32 id);
 extern u8 ClanPub_CalculateLeadSlotEvaluationValue(u32 a, u32 id);
 extern u32 func_ov007_0213357c(u32 a, u32 id);
-extern u8 func_ov007_021335e8(u32 a);
+extern u8 ClanPub_GetLeadSlotEvaluationComparisonByte(u32 a);
 extern BOOL ClanPub_AreSlotThresholdsMet(u8 *r, u8 *q);
 extern BOOL func_ov007_02133624(u8 *r, u32 id);
-extern u8 func_ov007_021336ac(u32 a);
+extern u8 ClanPub_GetMemberSlotEvaluationComparisonByte(u32 a);
 extern u8 ClanPub_CalculateMemberSlotEvaluationValue(u32 a, u32 id);
 extern u32 _ffltu(u32 a);
 extern u32 _fmul(u32 a, u32 b);
@@ -41,7 +41,7 @@ void ClanPub_BuildEntrySlotEvaluations(u8 *evaluation, u32 entryId, u32 *slotUni
     if (*(u32 *)evaluation != 0) {
         evaluation[8] = ClanPub_CalculateLeadSlotEvaluationValue(*(u32 *)evaluation, entryId);
         *(u32 *)(evaluation + 4) = func_ov007_0213357c(*(u32 *)evaluation, entryId);
-        evaluation[9] = func_ov007_021335e8(*(u32 *)evaluation);
+        evaluation[9] = ClanPub_GetLeadSlotEvaluationComparisonByte(*(u32 *)evaluation);
         a = ClanPub_AreSlotThresholdsMet(evaluation, evaluation + 0x4c);
         b = func_ov007_02133624(evaluation, entryId);
         if (a != 0 && b != 0) {
@@ -63,7 +63,7 @@ body:
         if (*(u32 *)slotEvaluation == 0) {
             goto next;
         }
-        slotEvaluation[0xa] = func_ov007_021336ac(*(u32 *)slotEvaluation);
+        slotEvaluation[0xa] = ClanPub_GetMemberSlotEvaluationComparisonByte(*(u32 *)slotEvaluation);
         slotEvaluation[8] = ClanPub_CalculateMemberSlotEvaluationValue(*(u32 *)slotEvaluation, entryId);
         slotEvaluation[0xb] = 1;
         if (*(u32 *)evaluation == 0) {

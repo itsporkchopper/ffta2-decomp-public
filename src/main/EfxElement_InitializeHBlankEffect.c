@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u32 a, b, c, d, e, f, g, h, i; } G;
 extern G gGraphicsHBlankEffectState;
-extern u8 data_02129984[];
+extern u8 gEfxHBlankIdentityMatrixStorage[];
 extern s32 EfxElement_InitializeCommonState(void);
 extern void EfxElement_UpdateHBlankParameters(u8 *p);
 extern void Graphics_SetHBlankEffectsEnabled(u32 a);
@@ -15,6 +15,6 @@ BOOL EfxElement_InitializeHBlankEffect(u8 *p)
     gGraphicsHBlankEffectState.d = 0;
     Graphics_SetHBlankEffectsEnabled(1);
     gGraphicsHBlankEffectState.c = *(u32 *)(p + 0x10);
-    MTX_Identity22_(data_02129984);
+    MTX_Identity22_(gEfxHBlankIdentityMatrixStorage);
     return 1;
 }

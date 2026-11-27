@@ -2,14 +2,14 @@
 #include "types.h"
 extern u8 gUnitActorFirstStatusIconFlag[];
 extern u8 gUnitActorFirstStatusIconIndex[];
-extern u8 data_0211e1fa[];
+extern u8 gUnitActorStatusIconMappingTailStorage[];
 u8 UnitActor_GetStatusIconPaletteIndex(u32 id)
 {
     u32 i = 0;
     goto cond;
 body:
     if (id == gUnitActorFirstStatusIconIndex[i * 3]) {
-        return data_0211e1fa[i * 3];
+        return gUnitActorStatusIconMappingTailStorage[i * 3];
     }
     i++;
 cond:

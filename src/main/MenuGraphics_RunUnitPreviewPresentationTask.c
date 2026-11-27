@@ -8,7 +8,7 @@ extern u8 gMenuGraphicsSharedSubObjPaletteResource7;
 extern struct { u8 pad[0x864]; u32 f0 : 1; u32 f1 : 1; u32 f2 : 1; u32 f3 : 1; u32 f4 : 1; u32 f5 : 1; u32 f6 : 1; u32 f7 : 1; u32 f8 : 1; } data_02130510;
 extern struct { u32 pad[7]; u32 f1c; } data_02130174x;
 extern u32 data_02130174[];
-extern void func_020adc24(void);
+extern void MenuGraphics_BeginUnitStripMarkerDrop(void);
 extern void MenuGraphics_ResetUnitAnimationAndRefreshStripTransfers(void);
 extern void Bg_SetSubScroll(s32, s32, s32);
 extern void MI_CpuFill8(void *, u32, u32);
@@ -57,7 +57,7 @@ void MenuGraphics_RunUnitPreviewPresentationTask(Ctx *c)
     h = -1;
     r4 = 0xc0000;
     r5 = 0x1800;
-    func_020adc24();
+    MenuGraphics_BeginUnitStripMarkerDrop();
     MenuGraphics_ResetUnitAnimationAndRefreshStripTransfers();
     Bg_SetSubScroll(3, r6, 0xc0);
     MI_CpuFill8(&A, r6, 0x28);

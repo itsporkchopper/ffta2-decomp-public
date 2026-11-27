@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern const u16 data_0211b0d0[];
+extern const u16 gUiWindowUnitSummaryImageElementIdsStorage[];
 extern s32 UiElement_FindById(void *p, s32 n);
 extern s32 Graphics_AdvancePolygonId(void);
 extern void UiElement_ApplyReferencedImageListAttributesThunk(s32 a, s32 b, s32 c);
@@ -12,7 +12,7 @@ void UiWindow_RefreshUnitSummaryImageAttributes(u8 *self)
 
     goto cond;
 body:
-    h = UiElement_FindById(self + 0x24, data_0211b0d0[i]);
+    h = UiElement_FindById(self + 0x24, gUiWindowUnitSummaryImageElementIdsStorage[i]);
     UiElement_ApplyReferencedImageListAttributesThunk(h, 2, Graphics_AdvancePolygonId());
     i++;
 cond:

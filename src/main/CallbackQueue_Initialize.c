@@ -6,7 +6,7 @@ extern s32 gCallbackQueueVBlankCount;
 extern u32 data_02125fd4;
 extern u8 gCallbackQueueFirstHeadIndex[];
 extern u8 gCallbackQueueFirstSequenceCounter[];
-extern u8 data_02125a44[];
+extern u8 gCallbackQueueRecordsAndSecondHeaderStorage[];
 extern u32 gOsThreadInfo[];
 extern u32 gCallbackQueueInitializingThread;
 extern u8 gCallbackQueueFirstWorkerThread[];
@@ -32,7 +32,7 @@ obody:
     j = 0;
     goto icond;
 ibody:
-    *(u32 *)(data_02125a44 + i * 0x208 + j * 16) = 0;
+    *(u32 *)(gCallbackQueueRecordsAndSecondHeaderStorage + i * 0x208 + j * 16) = 0;
     j++;
 icond:
     if (j < 0x20) goto ibody;

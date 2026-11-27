@@ -134,8 +134,8 @@ extern u32 BattleMenu_ToggleOrUpdateHelpWindow(S *s, s32 a);
 extern s32 BattleMenu_ProcessRootChoiceExit(S *s);
 extern s32 BattleMenu_ProcessChoiceCancelRequest(S *s);
 extern void BattleMenu_ProcessChoiceConfirmation(S *s);
-extern void func_020919bc(s32 a);
-extern s32 func_020919a4(void);
+extern void EventScript_SetBattleMenuHelpResumeFlag(s32 a);
+extern s32 EventScript_GetBattleMenuHelpResumeFlag(void);
 
 #pragma opt_propagation off
 s32 BattleMenu_HandleChoiceHostMessage(S *s, u32 *msg)
@@ -238,9 +238,9 @@ s32 BattleMenu_HandleChoiceHostMessage(S *s, u32 *msg)
                 UiObj_SendControlEvent(s, 0x8003, Obj_GetSelectedItemById(s->f84));
                 st = s->w2.st;
                 if (st == 6) {
-                    func_020919bc(0);
+                    EventScript_SetBattleMenuHelpResumeFlag(0);
                 } else if (st == 3) {
-                    func_020919bc(1);
+                    EventScript_SetBattleMenuHelpResumeFlag(1);
                 }
                 goto end;
             }
@@ -289,16 +289,16 @@ s32 BattleMenu_HandleChoiceHostMessage(S *s, u32 *msg)
             }
             break;
         case 2:
-            if (func_020919a4() != 0) {
+            if (EventScript_GetBattleMenuHelpResumeFlag() != 0) {
                 if (HelpWindow_IsClosed() != 0) {
                     u32 st;
                     BattleMenu_UpdateSelectedChoiceText(s);
                     UiObj_SendControlEvent(s, 0x8003, Obj_GetSelectedItemById(s->f84));
                     st = s->w2.st;
                     if (st == 6) {
-                        func_020919bc(0);
+                        EventScript_SetBattleMenuHelpResumeFlag(0);
                     } else if (st == 3) {
-                        func_020919bc(1);
+                        EventScript_SetBattleMenuHelpResumeFlag(1);
                     }
                 } else {
                     UiObj_SendControlEvent(s, 0x8000, Obj_GetSelectedItemById(s->f84));

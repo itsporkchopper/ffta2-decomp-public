@@ -9,7 +9,7 @@ typedef struct {
     u8 st;
 } S;
 extern F *MenuWidget_GetSavedEntryRecord(u32 id);
-extern s32 func_020f22b0(F *p);
+extern s32 MenuWidget_IsEntryRecordInStatesFiveSixEightTenToTwelveOrFourteen(F *p);
 void MenuWidget_AggregateEntryGroupState(S *o)
 {
     s32 i;
@@ -23,7 +23,7 @@ void MenuWidget_AggregateEntryGroupState(S *o)
     goto cond;
 body:
     q = MenuWidget_GetSavedEntryRecord(o->ids[i]);
-    if (func_020f22b0(q) == 0) o->flag = 1;
+    if (MenuWidget_IsEntryRecordInStatesFiveSixEightTenToTwelveOrFourteen(q) == 0) o->flag = 1;
     switch (q->f) {
     case 2: c = 0; break;
     case 4: a = 1; b = 1; break;

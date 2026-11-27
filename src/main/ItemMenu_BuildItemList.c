@@ -1,7 +1,7 @@
 #include "types.h"
 #pragma opt_lifetimes off
 typedef struct { u32 f0; u32 mode; } G8;
-extern struct { u32 f0; u32 f4_unused; G8 *listState; u32 selectedUnit; u8 equipmentSlot; } data_02132410;
+extern struct { u32 f0; u32 f4_unused; G8 *listState; u32 selectedUnit; u8 equipmentSlot; } gItemMenuControlStateStorage;
 typedef struct { u16 itemId; u8 b2; s8 quantity; } R;
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 ItemMenu_IsItemListed(u16 a, s32 b);
@@ -23,7 +23,7 @@ s32 ItemMenu_BuildItemList(u16 *itemIds, u32 categoryIndex)
     struct { u16 h; u8 b6; u8 b7; } itemCandidate;
 
     MI_CpuFill8(itemIds, 0, 0x200);
-    if (data_02132410.listState == 0 || (mode = data_02132410.listState->mode) == 2) {
+    if (gItemMenuControlStateStorage.listState == 0 || (mode = gItemMenuControlStateStorage.listState->mode) == 2) {
         u32 *r = func_020a0c74();
         i = 0;
         if (((r[0] << 29) >> 31) == 0) {
@@ -42,7 +42,7 @@ s32 ItemMenu_BuildItemList(u16 *itemIds, u32 categoryIndex)
                 itemCandidate.h = i;
                 itemCandidate.b6 = 0;
                 itemCandidate.b7 = 1;
-                Unit_CheckEquipmentCandidate(data_02132410.selectedUnit, &itemCandidate, data_02132410.equipmentSlot, &compatibilityResult);
+                Unit_CheckEquipmentCandidate(gItemMenuControlStateStorage.selectedUnit, &itemCandidate, gItemMenuControlStateStorage.equipmentSlot, &compatibilityResult);
                 if (compatibilityResult != 0) {
                     { itemIds[itemCount] = i; itemCount = (u8)(itemCount + 1); }
                 }
@@ -76,7 +76,7 @@ s32 ItemMenu_BuildItemList(u16 *itemIds, u32 categoryIndex)
         c4:
         if (i < inventoryCount) goto b4;
     }
-    if (categoryIndex < 7 && (data_02132410.listState == 0 || data_02132410.listState->mode != 1)) {
+    if (categoryIndex < 7 && (gItemMenuControlStateStorage.listState == 0 || gItemMenuControlStateStorage.listState->mode != 1)) {
         Array_SortRecordsWithWorkspace(sortWorkspace, itemIds, 2, itemCount, ItemMenu_CompareItemsBySortKey);
     }
     return itemCount;

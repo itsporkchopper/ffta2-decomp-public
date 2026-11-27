@@ -62,7 +62,7 @@ extern s32 ItemData_IsTypeNineteenOrTwenty(u32 a);
 extern s32 ItemData_IsTypeFifteenOrSixteen(u32 a);
 extern s32 ItemData_IsTypeSeventeen(u32 a);
 extern s32 func_02048a3c(u32 a);
-extern s32 func_02048c64(u32 a, u32 b);
+extern s32 Battle_UsesTypeTwentyFourItemArrowCurve(u32 a, u32 b);
 extern void Sound_PlayBattleEffect(u32 a);
 extern void UnitActor_SetAnimationPaused(u32 a, u32 b);
 extern u32 BattleVisual_BuildFlaggedActionUnitMask(ActionInputAccess *w);
@@ -95,7 +95,7 @@ extern void BattleVisual_RunActionScriptTask(void);
 extern void BattleVisual_RunArrowCurveTask(void);
 extern void BattleVisual_RunUnitArrowCurveTask(void);
 extern void BattleVisual_RunUnitActionStepsTask(void);
-extern struct { u8 b0, b1; u8 b2 : 1; } data_02128340;
+extern struct { u8 b0, b1; u8 b2 : 1; } gEfxScenePaletteTransitionControlStorage;
 
 static inline s32 ltff(ActionVisualResourcesAccess *a) { return (s32)(a->animationId < 0xff); }
 #define YIELD(n) (battleContext->task->yield(n))
@@ -347,10 +347,10 @@ void BattleVisual_RunActionAnimationEffects(ActionPresentationContextAccess *bat
                     }
                     EfxPool_StartMappedSequenceWithInitialData(itemEffectEntry->f0, BattleVisual_SelectItemEffectSequenceIndex((u8)resources->h6), actionUnitSlot, 0, 0, itemEffectTextureXFlip);
                 }
-                if (func_02048c64(unitStepState.itemId, abilityId) != 0 && itemEffectEntry != 0 && actionContext->v12 == 0) Sound_PlayBattleEffect(*(u16 *)((u8 *)itemEffectEntry + 8));
+                if (Battle_UsesTypeTwentyFourItemArrowCurve(unitStepState.itemId, abilityId) != 0 && itemEffectEntry != 0 && actionContext->v12 == 0) Sound_PlayBattleEffect(*(u16 *)((u8 *)itemEffectEntry + 8));
             }
         }
-        if (firstLink == 0 || !firstLink->p1b_4) func_02048c64(unitStepState.itemId, abilityId);
+        if (firstLink == 0 || !firstLink->p1b_4) Battle_UsesTypeTwentyFourItemArrowCurve(unitStepState.itemId, abilityId);
         itemCueZeroHandled = 1;
     }
     if (effectStartHandled == 0 && Array_ContainsS16(animationEventBuffer, cueCount, visualDefinition->effectStartCue) != 0) {
@@ -449,7 +449,7 @@ void BattleVisual_RunActionAnimationEffects(ActionPresentationContextAccess *bat
             newCurveTask = Task_Create(5, BattleVisual_RunArrowCurveTask, 0x1000, 0xa9);
             pendingCurveTask = (u32)newCurveTask;
             newCurveTask->userData = (u32)&unitStepState;
-        } else if (func_02048c64(unitStepState.itemId, abilityId) != 0) {
+        } else if (Battle_UsesTypeTwentyFourItemArrowCurve(unitStepState.itemId, abilityId) != 0) {
             TaskUserDataAccess *newCurveTask;
             unitStepState.f28.curveTaskPending = 1;
             unitStepState.arrowCurveData = (u32)firstLink + 0x1c;
@@ -510,7 +510,7 @@ done:
     do { YIELD(1); } while (BattleVisual_IsItemEffectSequenceWaitComplete(&resources->itemEffectCount) == 0);
     BattleEffect_SetActorPaletteTransfersSuppressed(0);
     EfxElement_SetOamSpriteDrawingSuppressed(0);
-    do { YIELD(1); } while (data_02128340.b2);
+    do { YIELD(1); } while (gEfxScenePaletteTransitionControlStorage.b2);
     UnitActor_QueueAllAnimationWaits(OTHER);
     {
         s32 queuesEmpty;

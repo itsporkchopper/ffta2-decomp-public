@@ -20,7 +20,7 @@ typedef struct O {
 } O;
 extern void *gEfxCurrentResourceGroup;
 extern void *gEfxCurrentInstance;
-extern void *data_02128f1c;
+extern void *gEfxCurrentResourceNodeListPointerStorage;
 extern void *gEfxCurrentSequenceResourceTable;
 extern void *gEfxCurrentTransformResourceTableSlot;
 extern void *gEfxCurrentNodeResourceTableSlot;
@@ -40,7 +40,7 @@ u32 Efx_StartInstanceSequence(O *instance, u32 selector)
     u8 *resourceGroup = instance->resourceGroup;
     T *sequenceContext;
     u32 c;
-    data_02128f1c = resourceGroup + 0x10;
+    gEfxCurrentResourceNodeListPointerStorage = resourceGroup + 0x10;
     gEfxCurrentSequenceResourceTable = resourceGroup + 0x1c;
     gEfxCurrentTransformResourceTableSlot = resourceGroup + 0x220;
     gEfxCurrentNodeResourceTableSlot = resourceGroup + 0x224;

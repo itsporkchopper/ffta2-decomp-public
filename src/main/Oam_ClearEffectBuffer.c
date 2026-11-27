@@ -7,10 +7,10 @@ typedef struct {
     u8 fd;
 } G;
 
-extern G *data_02128fac;
+extern G *gOamEffectStagingPointerStorage;
 extern void MI_CpuFill8(u32 a, u32 b, u32 c);
 
 void Oam_ClearEffectBuffer(s32 i)
 {
-    MI_CpuFill8(data_02128fac->f4[i], 0xc0, data_02128fac->fd << 3);
+    MI_CpuFill8(gOamEffectStagingPointerStorage->f4[i], 0xc0, gOamEffectStagingPointerStorage->fd << 3);
 }

@@ -14,7 +14,7 @@ typedef struct {
     u8 savedSelection[8];
     u8 savedScroll[8];
 } Q;
-extern struct { u32 f0; u32 f4_unused; Q *listState; } data_02132410;
+extern struct { u32 f0; u32 f4_unused; Q *listState; } gItemMenuControlStateStorage;
 extern s32 ItemMenu_BuildItemList(u16 *out, s32 type);
 extern void UiList_ConfigureGrid(W *w, s32 a, u32 b, u32 c);
 extern u32 UiList_GetVisibleRowCount(W *w);
@@ -26,12 +26,12 @@ void ItemMenu_SetItemCategory(O *listPanel, s32 categoryIndex, s32 restoreSelect
     u32 itemCount;
     s32 firstVisibleIndex;
     W *listWidget;
-    data_02132410.listState->categoryIndex = categoryIndex;
-    data_02132410.listState->itemCount = ItemMenu_BuildItemList(data_02132410.listState->itemStorage, categoryIndex);
-    UiList_ConfigureGrid(listPanel->listWidget, listPanel->listWidget->f9e, data_02132410.listState->itemCount, 0);
+    gItemMenuControlStateStorage.listState->categoryIndex = categoryIndex;
+    gItemMenuControlStateStorage.listState->itemCount = ItemMenu_BuildItemList(gItemMenuControlStateStorage.listState->itemStorage, categoryIndex);
+    UiList_ConfigureGrid(listPanel->listWidget, listPanel->listWidget->f9e, gItemMenuControlStateStorage.listState->itemCount, 0);
     if (restoreSelection != 0) {
-        data_02132410.listState->selectedIndex = data_02132410.listState->savedSelection[categoryIndex];
-        firstVisibleIndex = data_02132410.listState->savedScroll[categoryIndex];
+        gItemMenuControlStateStorage.listState->selectedIndex = gItemMenuControlStateStorage.listState->savedSelection[categoryIndex];
+        firstVisibleIndex = gItemMenuControlStateStorage.listState->savedScroll[categoryIndex];
     } else {
         listWidget = listPanel->listWidget;
         if (listWidget == 0) {
@@ -40,19 +40,19 @@ void ItemMenu_SetItemCategory(O *listPanel, s32 categoryIndex, s32 restoreSelect
             firstVisibleIndex = listWidget->fa8 + listWidget->fa2 + listWidget->f9e * listWidget->fa6;
         }
     }
-    itemCount = data_02132410.listState->itemCount;
+    itemCount = gItemMenuControlStateStorage.listState->itemCount;
     if (firstVisibleIndex > (s32)(itemCount - UiList_GetVisibleRowCount(listPanel->listWidget))) {
-        itemCount = data_02132410.listState->itemCount;
+        itemCount = gItemMenuControlStateStorage.listState->itemCount;
         firstVisibleIndex = itemCount - UiList_GetVisibleRowCount(listPanel->listWidget);
     }
-    if (data_02132410.listState->selectedIndex >= itemCount) {
-        data_02132410.listState->selectedIndex = itemCount - 1;
-        data_02132410.listState->savedSelection[categoryIndex] = data_02132410.listState->selectedIndex;
+    if (gItemMenuControlStateStorage.listState->selectedIndex >= itemCount) {
+        gItemMenuControlStateStorage.listState->selectedIndex = itemCount - 1;
+        gItemMenuControlStateStorage.listState->savedSelection[categoryIndex] = gItemMenuControlStateStorage.listState->selectedIndex;
     }
-    UiList_SetScrollAndSelection(listPanel->listWidget, firstVisibleIndex, data_02132410.listState->selectedIndex, 0);
-    data_02132410.listState->selectedItem = &data_02132410.listState->itemStorage[data_02132410.listState->selectedIndex];
-    if (data_02132410.listState->mode != 2) {
-        ItemInfo_SetItem(*data_02132410.listState->selectedItem);
+    UiList_SetScrollAndSelection(listPanel->listWidget, firstVisibleIndex, gItemMenuControlStateStorage.listState->selectedIndex, 0);
+    gItemMenuControlStateStorage.listState->selectedItem = &gItemMenuControlStateStorage.listState->itemStorage[gItemMenuControlStateStorage.listState->selectedIndex];
+    if (gItemMenuControlStateStorage.listState->mode != 2) {
+        ItemInfo_SetItem(*gItemMenuControlStateStorage.listState->selectedItem);
     }
     ((S *)listPanel)->refreshRequested = 1;
     listPanel->categoryPanel->refreshRequested = 1;

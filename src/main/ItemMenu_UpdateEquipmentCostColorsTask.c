@@ -17,7 +17,7 @@ typedef struct {
     u32 f28;
 } G;
 
-extern G data_02132410;
+extern G gItemMenuControlStateStorage;
 
 extern s32 UiWindow_GetNumericWindowStateByKind(s32 a);
 extern u8 *func_020bd270(void);
@@ -33,7 +33,7 @@ void ItemMenu_UpdateEquipmentCostColorsTask(u8 *self)
         (*(void (**)(s32))(self + 0xc))(1);
     }
     lim = *(u32 *)(func_020bd270() + 0x2000 + 0x5dc);
-    if (data_02132410.f28 > lim) {
+    if (gItemMenuControlStateStorage.f28 > lim) {
         UiWindow_SetNumericWindowImageColors(3, 0x30, 0x30, 0);
     } else {
         UiWindow_SetNumericWindowImageColors(3, -1, -1, 0);

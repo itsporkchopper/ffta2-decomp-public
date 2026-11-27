@@ -25,7 +25,7 @@ extern u8 gAuctionSubInitialBranchEntered;
 extern G *Auction_GetSavedState(void);
 extern u8 func_020e88e8(s32);
 extern u32 EventScript_GetSavedEventState(void);
-extern E *func_020cb7a8(s32);
+extern E *Auction_GetAssignmentGroupData(s32);
 extern s32 func_020cad30(s32);
 extern void WorldMap_RollAuctionRewards(E *, s32);
 
@@ -72,7 +72,7 @@ c2:
     goto c4;
 b4:
     a = 0;
-    e = func_020cb7a8(i);
+    e = Auction_GetAssignmentGroupData(i);
     if (e->b0 != 0) {
         if (e->h2 != 0) {
             if (n >= e->h2) a = 1;

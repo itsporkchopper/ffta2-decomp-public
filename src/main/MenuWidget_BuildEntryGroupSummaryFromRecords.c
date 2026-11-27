@@ -14,7 +14,7 @@ typedef struct { u8 a; u8 b; u8 pad[0x60]; u8 c; } C;
 extern C *SystemData_GetMenuEntryDefinition(u32 id);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern F *MenuWidget_GetSavedEntryRecord(u32 id);
-extern s32 func_020f22b0(F *p);
+extern s32 MenuWidget_IsEntryRecordInStatesFiveSixEightTenToTwelveOrFourteen(F *p);
 extern void MenuWidget_AggregateEntryGroupState(S *o);
 s32 MenuWidget_BuildEntryGroupSummaryFromRecords(u16 id, S *o)
 {
@@ -29,7 +29,7 @@ s32 MenuWidget_BuildEntryGroupSummaryFromRecords(u16 id, S *o)
         o->n = 1;
         o->f2 = id;
         o->ids[0] = id;
-        o->flag = func_020f22b0(q) == 0;
+        o->flag = MenuWidget_IsEntryRecordInStatesFiveSixEightTenToTwelveOrFourteen(q) == 0;
         o->st = q->f;
         return 1;
     }

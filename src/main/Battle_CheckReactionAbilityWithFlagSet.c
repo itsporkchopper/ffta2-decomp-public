@@ -34,7 +34,7 @@ extern u32 Unit_UsesAlternateAbilityCostResource(u32);
 extern u32 ItemData_IsTypeFifteenOrSixteen(u32);
 extern u32 ItemData_IsTypeNineteenOrTwenty(u32);
 extern u32 ItemData_IsTypeSeventeen(u32);
-extern u32 func_02048bb4(u32);
+extern u32 ItemData_IsTypeFifteenToSeventeenNineteenTwentyOrTwentyFour(u32);
 extern u32 Battle_UsesItemArcTargetResolution(u32, u32);
 extern u32 ItemData_IsTypeTwentyFour(u32);
 extern void Unit_GetNearestFootprintTiles(u32, u32, u8 *, u8 *, u8 *, u8 *);
@@ -125,7 +125,7 @@ u32 Battle_CheckReactionAbilityWithFlagSet(u32 a, u32 b, u32 c, u8 d, s8 e, s8 f
         if (func_020621f8(a) != 0) return 0;
         if (o->b29 == 0) return 0;
         if (o->b18 != 0) return 0;
-        if (func_02048bb4(v14) != 0) v14 = 0;
+        if (ItemData_IsTypeFifteenToSeventeenNineteenTwentyOrTwentyFour(v14) != 0) v14 = 0;
         if (c != 0xff) {
             Unit_GetNearestFootprintTiles(a, b, &l.z0, &l.y0, &l.x0, &l.w0);
             if (Battle_IsTileInBothAbilityTileSets(b, v14, 0x31f, l.w0, l.w1, l.x0, l.x1) == 0) return 0;
@@ -142,7 +142,7 @@ u32 Battle_CheckReactionAbilityWithFlagSet(u32 a, u32 b, u32 c, u8 d, s8 e, s8 f
         {
             u32 q = Unit_GetNthWeapon(a, 0);
             if (ItemData_IsTypeTwentyFour(q) != 0) break;
-            if (func_02048bb4(q) == 0) break;
+            if (ItemData_IsTypeFifteenToSeventeenNineteenTwentyOrTwentyFour(q) == 0) break;
             return 0;
         }
     case 0x348:

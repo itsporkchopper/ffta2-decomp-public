@@ -8,7 +8,7 @@ typedef struct WorldMapBidderSlotWeightsAccess { u8 pad[0xd]; u8 slotWeights[20]
 extern u8 *gWorldMap;
 extern u8 data_021318e4[];
 extern WorldMapAuctionAssignmentSaveAccess *Auction_GetSavedState(void);
-extern u8 *func_020cb7a8(u32 a);
+extern u8 *Auction_GetAssignmentGroupData(u32 a);
 extern u8 *Auction_GetAssignmentCountWeights(u32 a);
 extern WorldMapBidderSlotWeightsAccess *Auction_GetBidderData(u32 a);
 extern void WorldMap_BuildAuctionBidderList(s32 a, s32 b, u32 c);
@@ -47,7 +47,7 @@ jbody:
     row = (u8 *)auctionSave + i * 5;
     assignmentSlot = (s8)(row + j)[0x74];
     if (assignmentSlot == 0) goto inext;
-    switch (func_020cb7a8(i)[0]) {
+    switch (Auction_GetAssignmentGroupData(i)[0]) {
     case 2:
         if (auctionSave->f1 != 0) goto jnext;
         break;
@@ -65,7 +65,7 @@ jbody:
         goto jnext;
     }
     selectedBidderId = neg;
-    WorldMap_BuildAuctionBidderList(assignmentSlot, i, func_020cb7a8(i)[0]);
+    WorldMap_BuildAuctionBidderList(assignmentSlot, i, Auction_GetAssignmentGroupData(i)[0]);
     passIndex = 0;
     goto pcond;
 pbody:

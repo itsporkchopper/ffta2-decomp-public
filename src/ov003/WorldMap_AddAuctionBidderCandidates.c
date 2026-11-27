@@ -6,7 +6,7 @@ typedef struct WorldMapBidderCandidateMetadataAccess { u16 h0,prerequisiteFlagIn
 typedef struct WorldMapAuctionGroupMetadataAccess { u8 groupSelector; u8 pad1[7]; u8 assignmentSlot0,assignmentSlot1,assignmentSlot2,assignmentSlot3,assignmentSlot4,bd,be,padf; } WorldMapAuctionGroupMetadataAccess;
 extern u8 *gWorldMap;
 extern s32 func_020e8b6c(void);
-extern WorldMapAuctionGroupMetadataAccess *func_020cb7a8(u32 a);
+extern WorldMapAuctionGroupMetadataAccess *Auction_GetAssignmentGroupData(u32 a);
 extern u32 Auction_GetAssignmentGroupIndex(u32 a);
 extern u32 EventScript_GetSavedEventState(void);
 extern WorldMapBidderCandidateMetadataAccess *Auction_GetBidderData(u32 a);
@@ -29,7 +29,7 @@ void WorldMap_AddAuctionBidderCandidates(u32 groupSelector)
     s32 pass;
     u32 lim;
     if (func_020e8b6c() >= 6) return;
-    currentGroup = func_020cb7a8(Auction_GetAssignmentGroupIndex(groupSelector));
+    currentGroup = Auction_GetAssignmentGroupData(Auction_GetAssignmentGroupIndex(groupSelector));
     lim = EventScript_GetSavedEventState();
     pass = 0;
     goto pcond;
@@ -57,7 +57,7 @@ ibody:
             goto rel1cond;
 rel1body:
             {
-                metadataRow = func_020cb7a8(t);
+                metadataRow = Auction_GetAssignmentGroupData(t);
                 if (currentGroup->groupSelector == metadataRow->bd) {
                     if (metadataRow->assignmentSlot0 != 0 && idx == SaveData_GetByteVariable(metadataRow->assignmentSlot0 + 0xa9)) found = one;
                     if (metadataRow->assignmentSlot1 != 0 && idx == SaveData_GetByteVariable(metadataRow->assignmentSlot1 + 0xa9)) found = 1;
@@ -73,7 +73,7 @@ rel1cond:
             goto rel2cond;
 rel2body:
             {
-                metadataRow = func_020cb7a8(t);
+                metadataRow = Auction_GetAssignmentGroupData(t);
                 if (currentGroup->groupSelector == metadataRow->be) {
                     if (metadataRow->assignmentSlot0 != 0 && idx == SaveData_GetByteVariable(metadataRow->assignmentSlot0 + 0xa9)) found = 1;
                     if (metadataRow->assignmentSlot1 != 0 && idx == SaveData_GetByteVariable(metadataRow->assignmentSlot1 + 0xa9)) found = 1;

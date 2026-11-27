@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern struct { u8 pad[9]; u8 f9; } data_0212ee1e;
+extern struct { u8 pad[9]; u8 f9; } gEventScriptSceneTransitionAndResourceStateStorage;
 extern u32 gUiWindowSharedStatusLayoutResource;
 extern u32 data_0212f280;
 extern void UiWindow_ReleaseSharedWindows(s32 a);
@@ -10,7 +10,7 @@ extern void Battle_ReleaseCurrentActionList(void);
 
 void Scene_ReleaseCommonResources(void)
 {
-    if (data_0212ee1e.f9 == 0) {
+    if (gEventScriptSceneTransitionAndResourceStateStorage.f9 == 0) {
         return;
     }
     UiWindow_ReleaseSharedWindows(0);
@@ -20,5 +20,5 @@ void Scene_ReleaseCommonResources(void)
     data_0212f280 = 0;
     Scene_ReleaseSharedWindowTextures();
     Battle_ReleaseCurrentActionList();
-    data_0212ee1e.f9 = 0;
+    gEventScriptSceneTransitionAndResourceStateStorage.f9 = 0;
 }

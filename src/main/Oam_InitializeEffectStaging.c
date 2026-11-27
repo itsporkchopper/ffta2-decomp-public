@@ -15,7 +15,7 @@ typedef struct {
     u32 f18;
 } G;
 
-extern G *data_02128fac;
+extern G *gOamEffectStagingPointerStorage;
 extern void Oam_ReleaseEffectStaging(void);
 extern u32 Mem_AllocSigned(s32 a, u32 b);
 extern void Oam_ClearEffectBuffer(s32 a);
@@ -24,17 +24,17 @@ extern void Oam_ClearEffectAuxiliaryBuffer(void);
 void Oam_InitializeEffectStaging(u8 a, u8 b)
 {
     Oam_ReleaseEffectStaging();
-    data_02128fac = (G *)Mem_AllocSigned(4, 0x1c);
-    data_02128fac->f0 = a;
-    data_02128fac->fd = b;
-    data_02128fac->fe = 0;
-    data_02128fac->f4 = Mem_AllocSigned(4, data_02128fac->fd << 3);
+    gOamEffectStagingPointerStorage = (G *)Mem_AllocSigned(4, 0x1c);
+    gOamEffectStagingPointerStorage->f0 = a;
+    gOamEffectStagingPointerStorage->fd = b;
+    gOamEffectStagingPointerStorage->fe = 0;
+    gOamEffectStagingPointerStorage->f4 = Mem_AllocSigned(4, gOamEffectStagingPointerStorage->fd << 3);
     Oam_ClearEffectBuffer(0);
-    data_02128fac->f8 = Mem_AllocSigned(4, data_02128fac->fd << 3);
+    gOamEffectStagingPointerStorage->f8 = Mem_AllocSigned(4, gOamEffectStagingPointerStorage->fd << 3);
     Oam_ClearEffectBuffer(1);
-    data_02128fac->fc = 0;
-    data_02128fac->f14 = data_02128fac->fd >> 2;
-    data_02128fac->f10 = Mem_AllocSigned(4, data_02128fac->f14 << 2);
+    gOamEffectStagingPointerStorage->fc = 0;
+    gOamEffectStagingPointerStorage->f14 = gOamEffectStagingPointerStorage->fd >> 2;
+    gOamEffectStagingPointerStorage->f10 = Mem_AllocSigned(4, gOamEffectStagingPointerStorage->f14 << 2);
     Oam_ClearEffectAuxiliaryBuffer();
-    data_02128fac->f18 = 1;
+    gOamEffectStagingPointerStorage->f18 = 1;
 }

@@ -17,16 +17,16 @@ typedef struct {
     u32 f28;
 } G;
 
-extern G data_02132410;
+extern G gItemMenuControlStateStorage;
 
 extern void ItemMenu_StartEquipmentCostColorUpdateTask(void);
 
 u32 ItemMenu_AdjustEquipmentCostTotal(u32 a)
 {
-    u32 old = data_02132410.f28;
+    u32 old = gItemMenuControlStateStorage.f28;
     u32 v = old + a;
-    data_02132410.f28 = v;
-    if (v > 99999999) data_02132410.f28 = 99999999;
+    gItemMenuControlStateStorage.f28 = v;
+    if (v > 99999999) gItemMenuControlStateStorage.f28 = 99999999;
     ItemMenu_StartEquipmentCostColorUpdateTask();
     return old;
 }

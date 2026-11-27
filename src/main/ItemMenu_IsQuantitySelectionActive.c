@@ -17,11 +17,11 @@ typedef struct {
     u32 f28;
 } G;
 
-extern G data_02132410;
+extern G gItemMenuControlStateStorage;
 
 BOOL ItemMenu_IsQuantitySelectionActive(void)
 {
-    u32 v = data_02132410.f8[0];
+    u32 v = gItemMenuControlStateStorage.f8[0];
     if (v != 2 && v != 3 && v != 4) goto no;
     return 1;
 no:

@@ -76,7 +76,7 @@ extern void MI_CpuFill8(void *, u32, u32);
 extern void Unit_ClearFlagsBlockedByReactionAbility(s32, u32);
 extern void Unit_GetNearestFootprintTiles(s32, s32, void *, void *, void *, void *);
 extern u32 Unit_GetNthWeapon(s32, s32);
-extern s32 func_02048bb4(u32);
+extern s32 ItemData_IsTypeFifteenToSeventeenNineteenTwentyOrTwentyFour(u32);
 extern void func_020670a8(s32);
 extern void Unit_RecordReactionAbilityActivation(s32);
 extern s32 Battle_ResolveActionWithWeaponOverride(void *, void *, void *, s32, s32, s32, u32, s32, s32, s32, s32, s32, s32, s32);
@@ -138,7 +138,7 @@ body:
         Unit_GetNearestFootprintTiles(n->f10, n->f14, L.q7a, L.q78, L.p76, L.p74);
         L.r.b0 = L.p74[0];
         L.r.b1 = L.p74[1];
-        if (func_02048bb4(Unit_GetNthWeapon(n->f10, 0)) != 0) L.r.flags.raw |= 0x1000;
+        if (ItemData_IsTypeFifteenToSeventeenNineteenTwentyOrTwentyFour(Unit_GetNthWeapon(n->f10, 0)) != 0) L.r.flags.raw |= 0x1000;
         if (e == 0) {
             if (n->f14 != 0) func_020670a8(n->f14);
             Unit_RecordReactionAbilityActivation(n->f10);

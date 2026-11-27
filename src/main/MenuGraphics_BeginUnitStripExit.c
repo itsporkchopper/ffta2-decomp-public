@@ -10,7 +10,7 @@ extern u32 Unit_GetProperty(u32, s32);
 extern s32 FX_DivS32(s32, s32);
 extern void MenuGraphics_QueueSubBg1TilePairUpdate(void);
 extern void MenuGraphics_ResetStatusTextCache(s32);
-extern void func_020adc24(void);
+extern void MenuGraphics_BeginUnitStripMarkerDrop(void);
 extern void MenuGraphics_ResetUnitAnimationAndRefreshStripTransfers(void);
 s32 MenuGraphics_BeginUnitStripExit(void) {
     u32 i;
@@ -49,7 +49,7 @@ cond:
     data_02130510.b2 = 0;
     data_02130510.b1 = 0;
     data_02130510.b3 = 0;
-    func_020adc24();
+    MenuGraphics_BeginUnitStripMarkerDrop();
     MenuGraphics_ResetUnitAnimationAndRefreshStripTransfers();
     return 1;
 }

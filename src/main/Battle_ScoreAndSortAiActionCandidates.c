@@ -8,7 +8,7 @@ typedef struct { u8 p[4]; u8 f4; u8 f5; } G;
 extern G *data_02131168;
 extern u32 Unit_TestFlag(u32 o, u32 n);
 extern L *Battle_GetCurrentAiActionList(u32 *a);
-extern s32 func_02045748(u32 id);
+extern s32 Ability_IsKindTen(u32 id);
 extern s32 Rand_NextU16(void);
 extern void Battle_ApplyRandomizedAiActionScorePolarity(void *a, Ent *e);
 extern s32 Battle_CalculateAiActionSignedScoreComponent(u32 *a, Ent *e);
@@ -57,7 +57,7 @@ void Battle_ScoreAndSortAiActionCandidates(u32 *a, u32 mode)
     goto cond;
 body:
     {
-        if (func_02045748(e->f24) != 0) {
+        if (Ability_IsKindTen(e->f24) != 0) {
             e->f14 = 1;
             goto push;
         }

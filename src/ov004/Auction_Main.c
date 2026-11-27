@@ -55,7 +55,7 @@ extern u8 *SaveData_GetMainBlock(void);
 extern u8 *Task_Create(s32, void *, s32, s32);
 extern void Auction_ProcessBidderAnimationRequestsTask(void);
 extern void Auction_UploadMainGraphicsAndCreateText(AuctionMainTaskAccess *);
-extern void func_ov004_02133d98(s32);
+extern void Auction_ReplaceRecordOrItemTextObject(s32);
 extern void Auction_WriteSelectionStateGlyph(void);
 extern void Auction_QueueMainTilemaps(void);
 extern void Task_Pause(void *);
@@ -173,7 +173,7 @@ fs:
     ((volatile AuctionMainGlobalAccess *)&gAuction)->runtime->k2 = i;
     bidderAnimationTask = Task_Create(6, Auction_ProcessBidderAnimationRequestsTask, 0x1000, task->taskOrderId);
     Auction_UploadMainGraphicsAndCreateText(task);
-    func_ov004_02133d98(data_021318a6);
+    Auction_ReplaceRecordOrItemTextObject(data_021318a6);
     Auction_WriteSelectionStateGlyph();
     Auction_QueueMainTilemaps();
 top:

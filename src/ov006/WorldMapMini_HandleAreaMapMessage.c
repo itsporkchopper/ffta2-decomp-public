@@ -52,7 +52,7 @@ extern s32 func_020cad30(s32);
 extern void UiImage_ResetPaletteBank(void *);
 extern s32 func_020e88e8(s32);
 extern void UiImage_SetPaletteBank(void *, u32);
-extern WorldMapMiniAreaGroupRecordView *func_020cb7a8(s32);
+extern WorldMapMiniAreaGroupRecordView *Auction_GetAssignmentGroupData(s32);
 extern void WorldMapMini_UpdateAreaIndicatorVisuals(s32, WorldMapMiniAreaMapObjectView *);
 extern void WorldMapMini_UpdateAreaElementVisuals(s32, WorldMapMiniAreaMapObjectView *, s32);
 extern s32 Stub_ReturnZero(WorldMapMiniAreaMapObjectView *, s32);
@@ -134,7 +134,7 @@ s32 WorldMapMini_HandleAreaMapMessage(WorldMapMiniAreaMapObjectView *self, u32 *
             goto c4;
         b4:
             {
-                WorldMapMiniAreaGroupRecordView *areaGroup = func_020cb7a8(i);
+                WorldMapMiniAreaGroupRecordView *areaGroup = Auction_GetAssignmentGroupData(i);
                 if (areaGroup->b0 != 0) {
                     WorldMapMini_UpdateAreaIndicatorVisuals(areaGroup->firstAreaId, self);
                     WorldMapMini_UpdateAreaIndicatorVisuals(areaGroup->secondAreaId, self);
@@ -152,7 +152,7 @@ s32 WorldMapMini_HandleAreaMapMessage(WorldMapMiniAreaMapObjectView *self, u32 *
             goto c5;
         b5:
             {
-                WorldMapMiniAreaGroupRecordView *areaGroup = func_020cb7a8(i);
+                WorldMapMiniAreaGroupRecordView *areaGroup = Auction_GetAssignmentGroupData(i);
                 if (areaGroup->b0 != 0) {
                     WorldMapMini_UpdateAreaElementVisuals(areaGroup->firstAreaId, self, n);
                     WorldMapMini_UpdateAreaElementVisuals(areaGroup->secondAreaId, self, n);

@@ -3,7 +3,7 @@
 
 extern u8 gEfxFirstAttachmentTileKey[];
 extern u8 gEfxFirstAttachmentTileX[];
-extern u8 data_02128052[];
+extern u8 gEfxAttachmentTileRecordTail[];
 
 void Efx_GetAttachmentTilePosition(u32 a, u8 *b, u8 *c)
 {
@@ -20,7 +20,7 @@ void Efx_GetAttachmentTilePosition(u32 a, u8 *b, u8 *c)
 body:
     if (a == gEfxFirstAttachmentTileKey[i * 3]) {
         *b = gEfxFirstAttachmentTileX[i * 3];
-        *c = data_02128052[i * 3];
+        *c = gEfxAttachmentTileRecordTail[i * 3];
         return;
     }
     i++;

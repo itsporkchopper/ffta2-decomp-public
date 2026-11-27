@@ -1,7 +1,7 @@
 #include "types.h"
 #pragma opt_strength_reduction off
 typedef struct { u8 p[0x12]; u8 f12; u8 q[5]; } E;
-extern void func_020cab94(void);
+extern void WorldMap_ResetMenuSelectionsAndResumeStates(void);
 extern void SaveData_SetByteVariable(s32 a, s32 b);
 extern void SystemData_LoadTable(s32 a, s32 b);
 extern s32 SystemData_PollLoads(void);
@@ -13,7 +13,7 @@ void WorldMap_InitializeAreaRouteNodeFlags(void)
 {
     E *e;
     s32 i;
-    func_020cab94();
+    WorldMap_ResetMenuSelectionsAndResumeStates();
     SaveData_SetByteVariable(0x14, 1);
     SystemData_LoadTable(9, -1);
 w:

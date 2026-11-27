@@ -32,7 +32,7 @@ typedef struct {
     void *fd8;
 } O;
 extern struct { u32 pad; T *p; } gMenuWidgetTimedEntryFlowState[];
-extern u8 data_0211b3ec[][3];
+extern u8 gMenuWidgetTimedEntryRequirementMessagePresetStorage[][3];
 extern char abs_0000b00a[];
 extern char abs_0000b05f[];
 extern char abs_0000aff1[];
@@ -141,7 +141,7 @@ s32 MenuWidget_EnterTimedEntryFlowState(O *o, u32 st)
                 if (o->fac == 0) {
                     r5 = 3;
                 } else {
-                    r5 = data_0211b3ec[o->ba8][o->bb0];
+                    r5 = gMenuWidgetTimedEntryRequirementMessagePresetStorage[o->ba8][o->bb0];
                 }
                 break;
             case 1:

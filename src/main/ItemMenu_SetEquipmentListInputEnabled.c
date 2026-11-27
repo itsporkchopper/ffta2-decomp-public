@@ -16,9 +16,9 @@ typedef struct {
     u32 f24;
 } G;
 
-extern G data_02132410;
+extern G gItemMenuControlStateStorage;
 
 void ItemMenu_SetEquipmentListInputEnabled(u32 a)
 {
-    data_02132410.f14 = a;
+    gItemMenuControlStateStorage.f14 = a;
 }

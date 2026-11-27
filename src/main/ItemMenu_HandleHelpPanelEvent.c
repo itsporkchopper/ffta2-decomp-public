@@ -19,7 +19,7 @@ typedef struct { u32 f0; s32 menuMode; } ItemMenuModeAccess;
 typedef struct { u32 f0; u32 layoutResource; ItemMenuModeAccess *listState; } ItemMenuControlAccess;
 
 extern char abs_000023de[];
-extern ItemMenuControlAccess data_02132410;
+extern ItemMenuControlAccess gItemMenuControlStateStorage;
 extern const UiTransitionConfigCopy gItemMenuHelpPanelTransitionStorage;
 extern UiLayoutBoundsAccess *UiElements_BuildFromLayout(void *, u32, u32, void *);
 extern void UiObj_SetRect(ItemMenuHelpPanelAccess *, s32, s32, u32, u32);
@@ -41,7 +41,7 @@ s32 ItemMenu_HandleHelpPanelEvent(ItemMenuHelpPanelAccess *self, UiObjectMessage
     case 1: {
         UiLayoutBoundsAccess *layout;
         UiTransitionConfigCopy transitions;
-        u32 layoutResource = data_02132410.layoutResource;
+        u32 layoutResource = gItemMenuControlStateStorage.layoutResource;
         if (self == 0) {
             layout = 0;
         } else {
@@ -56,8 +56,8 @@ s32 ItemMenu_HandleHelpPanelEvent(ItemMenuHelpPanelAccess *self, UiObjectMessage
     }
     case 3:
         if (self->helpTextStorage == -1) self->helpTextStorage = Heap_AllocById(1, 0x3200);
-        if (data_02132410.listState != 0) {
-            if (data_02132410.listState->menuMode != 2) {
+        if (gItemMenuControlStateStorage.listState != 0) {
+            if (gItemMenuControlStateStorage.listState->menuMode != 2) {
                 ItemMenu_ShowHelpNumericWindow(0, -0x4a);
             } else {
                 UiWindow_ShowComparisonNumber(0, -0x4a);
