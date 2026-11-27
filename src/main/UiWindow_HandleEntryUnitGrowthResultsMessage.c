@@ -23,7 +23,7 @@ typedef struct O {
     u32 fb0;
 } O;
 typedef struct { u8 a; u8 b; u32 c; } S;
-extern u32 func_020f5904(u32 a);
+extern u32 MenuWidget_GetSavedEntryResultCode(u32 a);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 ResourceLoad_Start(void *s, u32 n, void *o);
 extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
@@ -32,7 +32,7 @@ extern void *ResourceLoad_GetSoundPlayerByKey(u32 a, u32 b);
 extern void SndPlayer_Start(void *a, u32 b);
 extern O *UiWindow_CreateEntryResultsLayoutChild(u32 a);
 extern void UiWindow_CreateEntryUnitGrowthResults(O *o);
-extern void func_020f5618(u32 a);
+extern void MenuWidget_ClearEntryUnitAssignmentsThunk(u32 a);
 extern O *UiObj_DestroyIfClosed(O *o);
 extern void UiObj_HideTree(void *o);
 extern u32 Pad_GetPressed(void);
@@ -60,7 +60,7 @@ s32 UiWindow_HandleEntryUnitGrowthResultsMessage(O *o, M *m)
         o->h80 = d->h0;
         o->h82 = d->h2;
         v = d->b4;
-        if (v == 0) v = func_020f5904(o->h80);
+        if (v == 0) v = MenuWidget_GetSavedEntryResultCode(o->h80);
         o->b84 = v;
         o->b85 = d->b5;
         o->f8c.b0 = d->f8.b0;
@@ -106,7 +106,7 @@ s32 UiWindow_HandleEntryUnitGrowthResultsMessage(O *o, M *m)
         o->b7c = 3;
         break;
     case 5:
-        if (((s32)(*(u32 *)&o->f8c << 31) >> 31) != 0) func_020f5618(o->h80);
+        if (((s32)(*(u32 *)&o->f8c << 31) >> 31) != 0) MenuWidget_ClearEntryUnitAssignmentsThunk(o->h80);
         o->b7c = 4;
         break;
     case 8:

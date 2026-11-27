@@ -16,7 +16,7 @@ extern MenuWidgetPanelElementVisibilityAccess *UiElement_FindById(void *a, u32 b
 extern void UiText_SetMessage(MenuWidgetPanelElementVisibilityAccess *o, u32 a, u32 b);
 extern void UiElement_SetVisibleWithChildren(MenuWidgetPanelElementVisibilityAccess *o, u8 a);
 extern void UiNumber_SetValue(MenuWidgetPanelElementVisibilityAccess *o, u32 a, u32 b);
-extern u32 func_020f4f08(u32 a);
+extern u32 MenuWidget_GetSavedEntryState(u32 a);
 extern u32 MenuWidget_GetSavedEntryDisplayValue(u32 a);
 extern u32 func_020f5054(u32 a);
 extern u32 MenuWidget_GetEntryRequiredAmount(u32 a, u32 b);
@@ -63,7 +63,7 @@ c1:
         if (elementIndex < 3) goto b1;
         if (displayFlag != 0) {
             if (data_ov007_02142970[0] != 2) {
-                if (func_020f4f08(*(u16 *)(window + 0x86)) == 2) {
+                if (MenuWidget_GetSavedEntryState(*(u16 *)(window + 0x86)) == 2) {
                     displayedValue = r5[0x10];
                 } else {
                     displayedValue = MenuWidget_GetSavedEntryDisplayValue(*(u16 *)(window + 0x86));

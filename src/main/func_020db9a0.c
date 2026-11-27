@@ -15,7 +15,7 @@ extern struct { s32 f0; s32 f4; } gUiWindows;
 extern s32 UiWindow_IsRequestComplete(void);
 extern void UiWindow_DestroyRequest(s32);
 extern void func_020dafbc(s32);
-extern s32 func_020afa64(void);
+extern s32 MenuGraphics_PollLowerSubDisplayTextTransition(void);
 extern s32 func_020e50ec(s32);
 extern void UiObj_RequestDestroy(O *);
 
@@ -40,7 +40,7 @@ void func_020db9a0(O *o)
         break;
     case 3:
         if (o->fc4 != 0) o->fc4--;
-        if (func_020afa64() == 2) {
+        if (MenuGraphics_PollLowerSubDisplayTextTransition() == 2) {
             o->st = 4;
         }
         break;

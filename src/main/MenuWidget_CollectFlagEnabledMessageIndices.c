@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern s32 func_02106954(s32);
+extern s32 MenuWidget_IsMessageIndexFlagEnabled(s32);
 
 u32 MenuWidget_CollectFlagEnabledMessageIndices(u8 *buf, u32 max)
 {
@@ -12,7 +12,7 @@ u32 MenuWidget_CollectFlagEnabledMessageIndices(u8 *buf, u32 max)
     i = 0;
     goto cond;
 body:
-    if (func_02106954(i) == 0) goto next;
+    if (MenuWidget_IsMessageIndexFlagEnabled(i) == 0) goto next;
     if (b != 0 && m != 0) b[n] = i;
     n = (n + 1) & 0xff;
     if (m == 0) goto next;

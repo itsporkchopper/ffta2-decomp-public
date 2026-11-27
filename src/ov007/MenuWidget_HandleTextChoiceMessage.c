@@ -51,8 +51,8 @@ extern u8 data_ov007_02142970[];
 extern u16 gMenuWidgetTextChoiceMessageIdPrefixStorage[];
 extern T gMenuWidgetTextChoiceTransitionStorage;
 
-extern u32 func_020f86fc(void);
-extern u32 func_0210649c(void);
+extern u32 MenuWidget_GetTimedEntryFlowLayoutResource(void);
+extern u32 MenuWidget_GetGridContentFlowLayoutResource(void);
 extern u32 ClanPub_GetResource(void);
 extern R *UiElements_BuildFromLayout(void *p, u32 a, u32 b, void *o);
 extern void UiObj_SetRect(O *o, s32 a, s32 b, u32 c, u32 d);
@@ -87,10 +87,10 @@ u32 MenuWidget_HandleTextChoiceMessage(O *o, M *m)
         o->b7c = 1;
         switch (data_ov007_02142970[0]) {
         case 0:
-            id = func_020f86fc();
+            id = MenuWidget_GetTimedEntryFlowLayoutResource();
             break;
         case 1:
-            id = func_0210649c();
+            id = MenuWidget_GetGridContentFlowLayoutResource();
             break;
         case 2:
             id = ClanPub_GetResource();

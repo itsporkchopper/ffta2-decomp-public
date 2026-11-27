@@ -65,8 +65,8 @@ extern u32 UiLayout_Load(const char *, s32);
 extern s32 UiResource_AreLoadsComplete(void);
 extern void UiWindow_CreateSharedWindows(s32);
 extern s32 func_02098e98(void);
-extern u32 func_02091750(void);
-extern s32 func_020575b8(void);
+extern u32 EventScript_GetEffectSignaledUnit(void);
+extern s32 Wireless_GetOverlayResult(void);
 extern void func_02091a7c(void);
 extern s32 FileEntry_AreAllDone(void);
 extern void FileEntry_SetReadChunkSize(u32);
@@ -293,7 +293,7 @@ void EventScript_UpdateTask(A *a)
         break;
     case 34:
         if (t->f8 != 0) {
-            if (t->f8 == func_02091750()) t->fd = 1;
+            if (t->f8 == EventScript_GetEffectSignaledUnit()) t->fd = 1;
         } else {
             t->fd = 1;
         }
@@ -306,7 +306,7 @@ void EventScript_UpdateTask(A *a)
         }
         return;
     case 43:
-        if (func_020575b8() == 0) return;
+        if (Wireless_GetOverlayResult() == 0) return;
         func_02091a7c();
         t->fd = 1;
         return;

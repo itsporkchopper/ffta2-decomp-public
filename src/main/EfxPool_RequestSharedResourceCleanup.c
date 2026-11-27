@@ -26,7 +26,7 @@ extern struct {
 extern u8 data_02128308[];
 extern E data_02128584[];
 extern u8 data_02128340[];
-extern void func_020d6cac(u32);
+extern void EfxElement_SetSceneActorCaptureEnabled(u32);
 extern void EfxPool_RequestReleaseThunk(u32);
 extern void EfxAudio_RequestArchiveReleaseAll(void);
 extern void Mem_FreeAny(u32);
@@ -42,7 +42,7 @@ void EfxPool_RequestSharedResourceCleanup(void)
     }
     data_02128014.w10 = 1;
     if (data_02128014.w8 != 0) {
-        func_020d6cac(1);
+        EfxElement_SetSceneActorCaptureEnabled(1);
         gEfxPoolResourceHeapOverrideIds[0x7d] = 0;
         EfxPool_RequestReleaseThunk(data_02128014.w8);
         data_02128014.w8 = 0;

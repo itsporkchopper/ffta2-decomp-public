@@ -14,7 +14,7 @@ extern s32 UiTexture_FindByName(const char *s);
 extern void UiTexture_GetOrLoad(u32 a, const char *b, u32 c, u32 d);
 extern s32 UiTexture_IsLoadRequestInactive();
 extern void UiTexture_Release();
-extern void func_020916d0();
+extern void EventScript_SetLastWindowChoiceIndex();
 extern u32 EventScript_GetMessageData(void);
 extern u32 func_02093c1c(void);
 extern void EventMessage_ReadRecord(u32 a, u32 b, u32 c, void *d);
@@ -51,7 +51,7 @@ void EventScript_UpdateMessageWindowTask(S *s)
         w.b3 = 1;
         w.f10 = 0x7fff; w.f12 = 0x7fff;
         MI_CpuFill8(b, 0, 0x10);
-        func_020916d0(0);
+        EventScript_SetLastWindowChoiceIndex(0);
         w.b3 = 0; w.b5 = 1;
         if (o->f15 != 0) {
             w.f0 = 1; w.fc = 0;
@@ -75,7 +75,7 @@ void EventScript_UpdateMessageWindowTask(S *s)
         switch (Obj_GetStateById(o->f8)) {
         case 5:
             Obj_GetChoiceIndexById(o->f8);
-            func_020916d0();
+            EventScript_SetLastWindowChoiceIndex();
             Obj_DestroyById(&o->f8);
             break;
         case 6: o->fd = 4; break;

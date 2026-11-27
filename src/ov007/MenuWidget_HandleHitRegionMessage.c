@@ -21,8 +21,8 @@ typedef struct MenuWidgetTransitionStorage { u16 descriptorStorage[8]; } MenuWid
 
 extern u8 data_ov007_02142970;
 extern MenuWidgetTransitionStorage gMenuWidgetHitRegionTransitionStorage;
-extern void *func_020f86fc(void);
-extern void *func_0210649c(void);
+extern void *MenuWidget_GetTimedEntryFlowLayoutResource(void);
+extern void *MenuWidget_GetGridContentFlowLayoutResource(void);
 extern void *ClanPub_GetResource(void);
 extern void *UiElements_BuildFromLayout(void *a, void *b, u32 c, void *d);
 extern void HitRects_Init(void *a);
@@ -49,10 +49,10 @@ u32 MenuWidget_HandleHitRegionMessage(MenuWidgetHitRegionWindowView *window, u32
         window->f7c = 8;
         switch (data_ov007_02142970) {
         case 0:
-            layoutResource = func_020f86fc();
+            layoutResource = MenuWidget_GetTimedEntryFlowLayoutResource();
             break;
         case 1:
-            layoutResource = func_0210649c();
+            layoutResource = MenuWidget_GetGridContentFlowLayoutResource();
             break;
         case 2:
             layoutResource = ClanPub_GetResource();

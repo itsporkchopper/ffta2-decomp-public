@@ -4,7 +4,7 @@ typedef struct { u32 f0; u16 h[8]; s32 a : 1; s32 b : 1; s32 rest : 30; u8 b18; 
 extern s32 MenuWidget_CollectFilteredEntryIdsThunk(s32 a, void *b, s32 c);
 extern s32 MenuWidget_BuildEntryGroupSummary(u32 a, L *b);
 extern s32 func_020f524c(u32 a);
-extern s32 func_020f4f08(u32 a);
+extern s32 MenuWidget_GetSavedEntryState(u32 a);
 s32 UiWindow_BuildEntryResultGroupSelection(O *o, s32 mode)
 {
     L l;
@@ -41,7 +41,7 @@ body:
     if (mode != 0) {
         if (func_020f524c(hp[i]) == 0) goto next;
     } else {
-        if (r5 != func_020f4f08(hp[i])) goto next;
+        if (r5 != MenuWidget_GetSavedEntryState(hp[i])) goto next;
     }
     o->h80[o->b7f] = hp[i];
     o->b7f = o->b7f + 1;

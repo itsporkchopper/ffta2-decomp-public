@@ -22,7 +22,7 @@ extern void ResourceLoad_RequestDestroy(void *p);
 extern void UiObj_RequestDestroy(void *o);
 extern u32 Stub_ReturnZero(void *o, s32 v);
 extern s32 SaveData_SetCounterAdjustmentRecordId(u32 v);
-extern void *func_020cb2cc(u32 v);
+extern void *SystemData_GetAdjustmentRecord(u32 v);
 extern void UiWindow_ApplySavedCounterAdjustment(void *p, u32 i);
 
 u32 UiWindow_HandleSavedCounterAdjustmentMessage(O *o, Msg *m)
@@ -35,7 +35,7 @@ u32 UiWindow_HandleSavedCounterAdjustmentMessage(O *o, Msg *m)
         break;
     case 7:
         if (SaveData_SetCounterAdjustmentRecordId(o->b7c) != 0) {
-            void *p = func_020cb2cc(o->b7c);
+            void *p = SystemData_GetAdjustmentRecord(o->b7c);
             u8 i = 0;
             goto cond;
         body:

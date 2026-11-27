@@ -21,8 +21,8 @@ typedef struct Arr { u16 h[8]; } Arr;
 
 extern u8 data_ov007_02142970;
 extern Arr gMenuWidgetNumberRowTransitionStorage;
-extern void *func_020f86fc(void);
-extern void *func_0210649c(void);
+extern void *MenuWidget_GetTimedEntryFlowLayoutResource(void);
+extern void *MenuWidget_GetGridContentFlowLayoutResource(void);
 extern void *ClanPub_GetResource(void);
 extern void *UiElements_BuildFromLayout(void *a, void *b, u32 c, void *d);
 extern void HitRects_Init(void *a);
@@ -54,10 +54,10 @@ u32 MenuWidget_HandleNumberRowMessage(Obj *o, u32 *ev)
         o->f7c = 7;
         switch (data_ov007_02142970) {
         case 0:
-            v = func_020f86fc();
+            v = MenuWidget_GetTimedEntryFlowLayoutResource();
             break;
         case 1:
-            v = func_0210649c();
+            v = MenuWidget_GetGridContentFlowLayoutResource();
             break;
         case 2:
             v = ClanPub_GetResource();

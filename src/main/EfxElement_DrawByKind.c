@@ -6,9 +6,9 @@ extern void EfxElement_DrawMeshComponents(O *o, s32 q);
 extern void EfxElement_DrawOrthographicComponents(O *o, s32 q);
 extern void EfxElement_DrawOamSprites(O *o, s32 q);
 extern void EfxElement_ApplyBg3BlendAndQueueAffine(O *o, s32 q);
-extern void func_020d29d0(O *o, s32 q);
-extern void func_020d6b4c(O *o, s32 q);
-extern void func_020d6f40(O *o, s32 q);
+extern void BattleEffect_NoopDraw(O *o, s32 q);
+extern void EfxElement_NoopSceneColorDraw(O *o, s32 q);
+extern void Fog_NoopDraw(O *o, s32 q);
 extern void EfxElement_DrawRibbonSegments(O *o, s32 q);
 extern void EfxElement_DrawTransformed3DQuad(O *o, s32 q);
 void EfxElement_DrawByKind(O *element, s32 nodeContext)
@@ -28,9 +28,9 @@ void EfxElement_DrawByKind(O *element, s32 nodeContext)
     case 0xd: EfxElement_DrawOamSprites(element, nodeContext); break;
     case 0xe: EfxElement_ApplyBg3BlendAndQueueAffine(element, nodeContext); break;
     case 0xd2: break;
-    case 0xd4: func_020d29d0(element, nodeContext); break;
-    case 0xd5: func_020d6b4c(element, nodeContext); break;
-    case 0xd6: func_020d6f40(element, nodeContext); break;
+    case 0xd4: BattleEffect_NoopDraw(element, nodeContext); break;
+    case 0xd5: EfxElement_NoopSceneColorDraw(element, nodeContext); break;
+    case 0xd6: Fog_NoopDraw(element, nodeContext); break;
     case 0: case 1: case 3: case 4: case 6: case 7: case 8: case 9: case 10: case 11: case 12: break;
     case 0xf: EfxElement_DrawRibbonSegments(element, nodeContext); break;
     case 0x10: EfxElement_DrawTransformed3DQuad(element, nodeContext); break;

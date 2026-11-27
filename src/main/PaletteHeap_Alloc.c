@@ -8,7 +8,7 @@ extern R *Pool_AllocEntryThunk(void *, u32, u32);
 extern void DList_Append(R *, void *);
 extern void DList_Remove(N *, void *);
 extern void Pool_FreeEntry(void *, N *);
-extern void func_02087ce0(u32);
+extern void Graphics_RecordUntrackedPaletteAllocation(u32);
 u32 PaletteHeap_Alloc(u32 sizeBytes) {
     R *allocatedRegion;
     N *heap = data_0212f048.paletteHeap;
@@ -24,7 +24,7 @@ u32 PaletteHeap_Alloc(u32 sizeBytes) {
             DList_Remove(freeRegion, &heap->f8);
             Pool_FreeEntry(gHeapEntryPools, freeRegion);
         }
-        func_02087ce0(allocatedRegion->startAddress);
+        Graphics_RecordUntrackedPaletteAllocation(allocatedRegion->startAddress);
         return allocatedRegion->startAddress;
     }
     return -1;

@@ -26,7 +26,7 @@ typedef struct Sx {
     E ents[1];
 } Sx;
 
-extern void func_020f5618(u32 id);
+extern void MenuWidget_ClearEntryUnitAssignmentsThunk(u32 id);
 
 #pragma opt_strength_reduction off
 void func_ov007_02134468(Sx *a)
@@ -37,7 +37,7 @@ void func_ov007_02134468(Sx *a)
 body:
     e = &a->ents[i];
     if (e->n != 0) {
-        func_020f5618(e->id);
+        MenuWidget_ClearEntryUnitAssignmentsThunk(e->id);
     }
     i++;
 cond:

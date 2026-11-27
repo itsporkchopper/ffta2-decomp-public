@@ -1,0 +1,155 @@
+#include "types.h"
+typedef struct { u32 pad0; u32 f4; u32 f8; u32 fc; u32 f10; } G;
+typedef struct { u8 pad[0xc]; void (*wait)(s32); } W;
+extern G data_02132208;
+extern u8 data_021322cc[], data_021322e8[], data_021322ec[], data_021322f4[], data_0213231c[], data_02132344[];
+extern u8 data_021322a8[], data_02132280[], data_0213236c[], data_02132390[], data_021323b4[], data_021323d8[];
+extern u8 data_02132244[], data_02132262[];
+#define I(sym, off) (*(s32 *)((sym) + (off)))
+#define U(sym, off) (*(u8 **)((sym) + (off)))
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
+extern void MI_CpuCopy8(void *d, void *s, s32 n);
+extern void Bg_ConfigureSubLayout(s32 a);
+extern void MenuGraphics_ResetSubDisplay(void);
+extern void MenuGraphics_BeginResourceLoad(void *o, s32 id, s32 n);
+extern s32 func_020978fc(void);
+extern s32 func_020f61ec(void);
+extern s32 MenuGraphics_FinishResourceLoad(void *o);
+extern s32 MenuGraphics_FinishCharacterLoad(void *o);
+extern s32 MenuGraphics_FinishTilemapLoad(void *o);
+extern s32 MenuGraphics_FinishSpriteLoad(void *o);
+extern void MenuGraphics_UpdateSubTilemapSectionMasks(void);
+extern void MenuGraphics_UploadSubBgPalette(void *o);
+extern void *Mem_AllocSigned(s32 a, s32 b);
+extern void MenuGraphics_ReleaseSubBgPalette(void *o, s32 a);
+extern void DC_FlushRange(s32 a, s32 b);
+extern void GXS_LoadBG0Char(s32 a, s32 b, s32 c);
+extern void GXS_LoadBG2Char(s32 a, s32 b, s32 c);
+extern void Mem_FreeThunk(s32 a);
+extern void MenuGraphics_UploadSubBgTilemap(void *o, s32 a);
+extern void MenuGraphics_UploadSubObjPalette(void *o);
+extern void MenuGraphics_UploadSubObjTextures(void *o);
+extern void SubOam_ClearRange(s32 a, s32 b);
+extern void MenuGraphics_UpdateSubPaletteAndSpriteAnimation(void);
+extern void MenuGraphics_UpdateSubBgPaletteCycle(void);
+extern void MenuGraphics_DrawSubSprites(s32 a, u8 *b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h);
+extern void MenuGraphics_QueueSubOam(void);
+#pragma opt_strength_reduction off
+#pragma opt_lifetimes off
+#pragma opt_loop_invariants off
+void MenuGraphics_RunSubTilemapSceneTask(W *w)
+{
+    s32 i;
+    s32 off;
+    s32 t;
+    s32 n;
+    s32 m;
+    s32 r9;
+    s32 neg;
+    s32 one;
+    if (data_02132208.fc != 0) return;
+    data_02132208.fc = 1;
+    data_02132208.f8 = 0;
+    w->wait(2);
+    data_02132208.f10 = 0;
+    Bg_ConfigureSubLayout(1);
+    MenuGraphics_ResetSubDisplay();
+    MI_CpuFill8(data_021323d8, 0, 0x24);
+    I(data_021323d8, 0x18) = -1;
+    I(data_021323d8, 0x1c) = 5;
+    MI_CpuFill8(data_021323b4, 0, 0x24);
+    I(data_021323b4, 0x18) = -1;
+    I(data_021323b4, 0x1c) = 5;
+    MI_CpuFill8(data_02132390, 0, 0x24);
+    I(data_02132390, 0x1c) = -1;
+    MI_CpuFill8(data_0213236c, 0, 0x24);
+    I(data_0213236c, 0x1c) = -1;
+    i = 0;
+    goto c1;
+b1:
+    off = i * 0x28;
+    MI_CpuFill8(data_021322cc + off, 0, 0x28);
+    I(data_021322e8, off) = -1;
+    I(data_021322ec, off) = 5;
+    i++;
+c1:
+    if (i < 4) goto b1;
+    MI_CpuFill8(data_021322a8, 0, 0x24);
+    I(data_021322a8, 0x18) = -1;
+    I(data_021322a8, 0x1c) = 5;
+    MI_CpuFill8(data_02132280, 0, 0x28);
+    I(data_02132280, 0x1c) = -1;
+    I(data_02132280, 0x20) = 5;
+    MenuGraphics_BeginResourceLoad(data_021323d8, 0x11, 2);
+    MenuGraphics_BeginResourceLoad(data_021323b4, 0x12, 2);
+    MenuGraphics_BeginResourceLoad(data_02132390, 0x13, 2);
+    MenuGraphics_BeginResourceLoad(data_0213236c, 0x14, 2);
+    if (func_020978fc() == 0) {
+        MenuGraphics_BeginResourceLoad(data_021322cc, 0x15, 2);
+        *(vu32 *)0x4001000 = (*(vu32 *)0x4001000 & ~0x1f00) | 0x100;
+    } else {
+        MenuGraphics_BeginResourceLoad(data_021322cc, 0x16, 2);
+        *(vu32 *)0x4001000 = (*(vu32 *)0x4001000 & ~0x1f00) | 0x1f00;
+    }
+    m = func_020f61ec();
+    if ((u32)m >= 0x12c) {
+        r9 = 9;
+    } else {
+        r9 = (u8)((m % 50) / 5);
+    }
+    if (r9 != 0) MenuGraphics_BeginResourceLoad(data_021322f4, r9 + 0x16, 2);
+    MenuGraphics_BeginResourceLoad(data_0213231c, 0x21, 2);
+    MenuGraphics_BeginResourceLoad(data_02132344, 0x22, 2);
+    MenuGraphics_BeginResourceLoad(data_021322a8, 0x23, 2);
+    MenuGraphics_BeginResourceLoad(data_02132280, 0x24, 2);
+top:
+    if (MenuGraphics_FinishResourceLoad(data_021323d8) == 0
+        || MenuGraphics_FinishResourceLoad(data_021323b4) == 0
+        || MenuGraphics_FinishCharacterLoad(data_02132390) == 0
+        || MenuGraphics_FinishCharacterLoad(data_0213236c) == 0
+        || MenuGraphics_FinishTilemapLoad(data_021322cc) == 0
+        || MenuGraphics_FinishTilemapLoad(data_021322f4) == 0
+        || MenuGraphics_FinishTilemapLoad(data_0213231c) == 0
+        || MenuGraphics_FinishTilemapLoad(data_02132344) == 0
+        || MenuGraphics_FinishResourceLoad(data_021322a8) == 0
+        || MenuGraphics_FinishSpriteLoad(data_02132280) == 0) {
+        w->wait(1);
+        goto top;
+    }
+    MenuGraphics_UpdateSubTilemapSectionMasks();
+    MI_CpuCopy8(U(data_021323d8, 0x14) + 0x1a2, data_02132244, 0x1e);
+    MI_CpuCopy8(U(data_021323d8, 0x14) + 0x1a2, data_02132262, 0x1e);
+    MenuGraphics_UploadSubBgPalette(data_021323d8);
+    data_02132208.f4 = (u32)Mem_AllocSigned(3, I(data_021323b4, 0x10));
+    MI_CpuCopy8(U(data_021323b4, 0x14), (void *)data_02132208.f4, I(data_021323b4, 0x10));
+    MenuGraphics_ReleaseSubBgPalette(data_021323b4, 0);
+    DC_FlushRange(I(data_02132390, 0x18), I(data_02132390, 0x14));
+    GXS_LoadBG0Char(I(data_02132390, 0x18), 0, I(data_02132390, 0x14));
+    Mem_FreeThunk(I(data_02132390, 0x18));
+    I(data_02132390, 0x18) = 0;
+    DC_FlushRange(I(data_0213236c, 0x18), I(data_0213236c, 0x14));
+    GXS_LoadBG2Char(I(data_0213236c, 0x18), 0, I(data_0213236c, 0x14));
+    Mem_FreeThunk(I(data_0213236c, 0x18));
+    I(data_0213236c, 0x18) = 0;
+    MenuGraphics_UploadSubBgTilemap(data_021322cc, 0);
+    if (r9 != 0) MenuGraphics_UploadSubBgTilemap(data_021322f4, 1);
+    MenuGraphics_UploadSubBgTilemap(data_0213231c, 2);
+    MenuGraphics_UploadSubBgTilemap(data_02132344, 3);
+    MenuGraphics_UploadSubObjPalette(data_021322a8);
+    MenuGraphics_UploadSubObjTextures(data_02132280);
+    data_02132208.f8 = 1;
+    neg = -1;
+    one = 1;
+    goto c2;
+b2:
+    SubOam_ClearRange(0, neg);
+    MenuGraphics_UpdateSubPaletteAndSpriteAnimation();
+    MenuGraphics_UpdateSubBgPaletteCycle();
+    n = (u8)(m / 50);
+    if ((u32)n > 5) n = 5;
+    if (n != 0) MenuGraphics_DrawSubSprites(neg, U(data_02132280, 0xc) + (n - 1) * 8, 0x80, 0x60, 0, one, neg, 0);
+    MenuGraphics_QueueSubOam();
+    w->wait(1);
+c2:
+    if (data_02132208.f10 == 0) goto b2;
+}

@@ -17,7 +17,7 @@ extern void EventScript_ReleaseResourcesAndResetSelection(s32 a);
 extern void func_02089558(void);
 extern void func_02093e0c(void);
 extern void func_02089518(void);
-extern void func_02093bdc(void);
+extern void EventScript_SetSceneResourceEntryId(void);
 extern void EventScript_LoadResourcesFromSavedSelection(s32 a);
 extern u32 *func_020bca7c(void);
 extern void func_020bce78(void);
@@ -53,7 +53,7 @@ s32 func_0209f178(S *self, u8 *cmd) {
         func_02089558();
         func_02093e0c();
         func_02089518();
-        func_02093bdc();
+        EventScript_SetSceneResourceEntryId();
         EventScript_LoadResourcesFromSavedSelection(0);
         break;
     }

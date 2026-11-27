@@ -14,7 +14,7 @@ extern s32 SaveData_GetByteVariable(s32 x);
 extern s32 SaveData_GetCalendarMonth(void);
 extern void SaveData_SetByteVariable(s32 a, s32 b);
 extern s32 func_020918b4(void);
-extern void func_020f535c(void);
+extern void MenuWidget_ProcessDeferredEntryStateUpdates(void);
 extern void WorldMap_PlaySound(s32 x);
 extern void WorldMap_SetMenuButtonVisible(s32 x);
 extern void WorldMap_DestroyNodeLabel(s32 x);
@@ -90,6 +90,6 @@ void WorldMap_UpdateAuctionState(s32 a) {
         }
         if (*(s8 *)(S + 0x8390) != 0) WorldMap_SetNodeInfoPanelVisible(1);
         *(s16 *)(S + 0x10a) = -1;
-        func_020f535c();
+        MenuWidget_ProcessDeferredEntryStateUpdates();
     }
 }

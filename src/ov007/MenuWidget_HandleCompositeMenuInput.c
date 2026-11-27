@@ -23,7 +23,7 @@ extern u32 UiTextPanel_GetTouchStateById(u32);
 extern u32 Touch_GetPos(u8 *, u8 *);
 extern s32 HitRects_FindAt(void *, u32, u32, u32);
 extern void Touch_SuppressRelease(void);
-extern void func_0210691c(u32);
+extern void MenuWidget_SetCompositeListElementsVisible(u32);
 extern u32 MenuWidget_ResolveCompositeInputAction(void *, u32);
 extern void MenuWidget_CreateCompositeChoiceWindow(void *, u32);
 extern u32 MenuWidget_GetCompositePageView(u32, u32);
@@ -79,7 +79,7 @@ void MenuWidget_HandleCompositeMenuInput(O *o)
     if (a & 3) {
         t = a & 1;
         if (t) {
-            func_0210691c(0);
+            MenuWidget_SetCompositeListElementsVisible(0);
         }
         res = MenuWidget_ResolveCompositeInputAction(o, t != 0);
     }

@@ -6,7 +6,7 @@ extern struct {
     u32 w8;
     u32 wc;
 } data_02128014;
-extern void func_020d6cac(u32);
+extern void EfxElement_SetSceneActorCaptureEnabled(u32);
 
 void EfxPool_RequestSharedEfxFadeOut(void)
 {
@@ -14,5 +14,5 @@ void EfxPool_RequestSharedEfxFadeOut(void)
         return;
     }
     data_02128014.wc = 1;
-    func_020d6cac(1);
+    EfxElement_SetSceneActorCaptureEnabled(1);
 }

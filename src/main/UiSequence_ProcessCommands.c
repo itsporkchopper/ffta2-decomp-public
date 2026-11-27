@@ -47,7 +47,7 @@ extern u32 MenuGraphics_GetSubDisplayMessageTransitionState();
 extern u32 MenuGraphics_StartSubDisplayMessageTransition(u32 v);
 extern u32 MenuGraphics_GetUpperSubDisplayTextTransitionState();
 extern void MenuGraphics_StartUpperSubDisplayTextTransition(u32 v);
-extern u32 func_020afa64();
+extern u32 MenuGraphics_PollLowerSubDisplayTextTransition();
 extern void MenuGraphics_StartLowerSubDisplayTextTransition(u32 v);
 extern void UiWindow_SetResourceRequestPaused(u32 h, u32 v);
 extern void UiWindow_SetResourceRequestLoopRange(u32 h, void *p);
@@ -204,7 +204,7 @@ top:
             if (MenuGraphics_GetUpperSubDisplayTextTransitionState() == 0) MenuGraphics_StartUpperSubDisplayTextTransition(p->h2);
             break;
         case 2:
-            if (func_020afa64() == 0) MenuGraphics_StartLowerSubDisplayTextTransition(p->h2);
+            if (MenuGraphics_PollLowerSubDisplayTextTransition() == 0) MenuGraphics_StartLowerSubDisplayTextTransition(p->h2);
             break;
         }
         r6 = 1;
@@ -219,7 +219,7 @@ top:
             if (MenuGraphics_GetUpperSubDisplayTextTransitionState() == 2) r6 = 1;
             break;
         case 2:
-            if (func_020afa64() == 2) r6 = 1;
+            if (MenuGraphics_PollLowerSubDisplayTextTransition() == 2) r6 = 1;
             break;
         default:
             r6 = 1;

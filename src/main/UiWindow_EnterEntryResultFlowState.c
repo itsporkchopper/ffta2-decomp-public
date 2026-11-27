@@ -43,8 +43,8 @@ extern const char data_0211e678[];
 extern const char data_0211e688[];
 extern const char data_0211e698[];
 extern s32 UiWindow_BuildEntryResultGroupSelection(W *, s32);
-extern void func_020f5b0c(u16);
-extern s32 func_020f5904(u16);
+extern void MenuWidget_AdvanceEntryResultPresentationState(u16);
+extern s32 MenuWidget_GetSavedEntryResultCode(u16);
 extern s32 UiWindow_SelectGroupedResultEntry(u16);
 extern s32 func_020fbe50(u32, s32);
 extern s32 UiWindow_CreateSegmentedTextSequenceHost(s32, u16 *, s32);
@@ -53,9 +53,9 @@ extern s32 UiWindow_CreateEntryResultsList(u16, s32, s32);
 extern void func_020f5574(u16);
 extern X *func_020cb288(u16);
 extern u16 *SystemData_GetEntryResourceRecord(u16);
-extern s32 func_020fe6a0(u16, s32, s32, s32, s32, s32);
+extern s32 UiWindow_CreateEntryUnitGrowthResultsWindow(u16, s32, s32, s32, s32, s32);
 extern s32 MenuWidget_CollectFilteredEntryIdsThunk(s32, u16 *, s32);
-extern void func_020f5970(u16);
+extern void MenuWidget_ApplyEntryGroupResultCountdown(u16);
 
 void UiWindow_EnterEntryResultFlowState(W *self, s32 st)
 {
@@ -72,7 +72,7 @@ void UiWindow_EnterEntryResultFlowState(W *self, s32 st)
         i = 0;
         goto c2;
     b2:
-        func_020f5b0c(self->arr[i]);
+        MenuWidget_AdvanceEntryResultPresentationState(self->arr[i]);
         i++;
     c2:
         if (i < self->b7f) goto b2;
@@ -84,7 +84,7 @@ void UiWindow_EnterEntryResultFlowState(W *self, s32 st)
         u32 i;
         s32 r2;
         self->h9a = self->arr[self->b7e];
-        self->b9c = func_020f5904(self->h9a);
+        self->b9c = MenuWidget_GetSavedEntryResultCode(self->h9a);
         if (self->fl.b2 != 0) {
             t = UiWindow_SelectGroupedResultEntry(self->h98);
             if (t == 0xffff) {
@@ -142,7 +142,7 @@ void UiWindow_EnterEntryResultFlowState(W *self, s32 st)
         break;
     case 9:
         self->h9a = self->arr[self->b7e];
-        self->b9c = func_020f5904(self->h9a);
+        self->b9c = MenuWidget_GetSavedEntryResultCode(self->h9a);
         self->f94 = func_020fbe50(self->h9a, 1);
         self->fa8 = UiWindow_CreateSegmentedTextSequenceHost(1, &self->h98, self->f94);
         break;
@@ -152,7 +152,7 @@ void UiWindow_EnterEntryResultFlowState(W *self, s32 st)
         u16 *p = SystemData_GetEntryResourceRecord(h);
         s32 b = x->b5e;
         s32 s = ResourceLoad_GetFilePayloadByKey(self->fb4, data_0211e688);
-        self->fb0 = func_020fe6a0(h, *p, 0, b, 1, s);
+        self->fb0 = UiWindow_CreateEntryUnitGrowthResultsWindow(h, *p, 0, b, 1, s);
         break;
     }
     case 12:
@@ -175,7 +175,7 @@ void UiWindow_EnterEntryResultFlowState(W *self, s32 st)
         break;
     case 18:
         self->fa8 = UiWindow_CreateSegmentedTextSequenceHost(5, &self->h98, 0);
-        func_020f5970(self->h98);
+        MenuWidget_ApplyEntryGroupResultCountdown(self->h98);
         break;
     case 20:
         break;

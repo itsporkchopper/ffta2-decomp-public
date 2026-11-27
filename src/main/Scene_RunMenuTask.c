@@ -4,7 +4,7 @@ typedef struct { u8 pad[0x11]; u8 f11; } Q;
 typedef struct { u8 pad[0x48]; s32 f48; } R;
 extern R *Scene_GetRuntimeTaskTable(void *);
 extern s32 Obj_RunSceneMenuChoiceList(void *, s32);
-extern void func_02089df4(void *);
+extern void Scene_RunBattleStartTextSequenceAndWait(void *);
 extern s32 SaveMenu_RunSceneSaveSequence(void *);
 extern Q *SaveData_GetSceneLoadParameters(void);
 extern s32 Scene_RunQueuedActionConfirmation(void *);
@@ -29,7 +29,7 @@ body:
         go = z3;
         break;
     case 0:
-        func_02089df4(a);
+        Scene_RunBattleStartTextSequenceAndWait(a);
         break;
     case 1:
         if (SaveMenu_RunSceneSaveSequence(a) == 0) go = z2;

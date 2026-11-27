@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u32 f0; u16 arr[8]; s32 b0 : 1; s32 fl : 1; u32 f18; } L;
 extern s32 MenuWidget_BuildEntryGroupSummary(void *, L *);
-extern u32 func_020f63cc(void);
+extern u32 MenuWidget_GetLastResultEntryId(void);
 extern s32 UnitList_CollectUnits(u32, u32, void *, u32);
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
@@ -15,7 +15,7 @@ u32 UiWindow_SelectGroupedResultEntry(void *a)
     n = MenuWidget_BuildEntryGroupSummary(a, &l);
     if (l.fl == 0) return 0xffff;
     {
-        u32 k = func_020f63cc();
+        u32 k = MenuWidget_GetLastResultEntryId();
         i = 0;
         goto c1;
 b1:

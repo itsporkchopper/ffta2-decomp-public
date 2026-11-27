@@ -13,7 +13,7 @@ typedef struct {
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern F *func_020f21b8(u32 id);
 extern s32 func_020f22b0(F *p);
-extern void func_020f2354(S *o);
+extern void MenuWidget_AggregateEntryGroupState(S *o);
 s32 MenuWidget_BuildEntryGroupSummaryFromSceneParameters(u16 id, S *o, u16 *src)
 {
     F *q;
@@ -42,6 +42,6 @@ cond:
     if (i < 8) goto body;
 done:
     o->f2 = o->ids[0];
-    func_020f2354(o);
+    MenuWidget_AggregateEntryGroupState(o);
     return o->n;
 }

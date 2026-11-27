@@ -3,7 +3,7 @@ typedef struct { u32 f0; u16 f4; u16 f6; u32 f8; u32 fc; u32 f10; u32 f14 : 1; }
 typedef struct { u8 pad[8]; u32 f8; u8 pad2[1]; u8 fd; u8 pad3[4]; u8 f12; u8 f13; u8 f14; } O;
 typedef struct { u32 pad; u32 pad2; O *o; } S;
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern void func_020916d0();
+extern void EventScript_SetLastWindowChoiceIndex();
 extern u32 EventScript_GetMessageData(void);
 extern u32 func_02093c1c(void);
 extern void EventMessage_ReadRecord(u32 a, u32 b, u32 c, void *d);
@@ -28,7 +28,7 @@ void EventScript_UpdateChoiceWindowTask(S *s)
         w.f8 = o->f13 != 0;
         if (o->f14 != 0) w.f14 = 1;
         if (w.f0 <= 1) w.f4 = 0x12;
-        func_020916d0(0);
+        EventScript_SetLastWindowChoiceIndex(0);
         t = EventScript_GetMessageData();
         EventMessage_ReadRecord(t, func_02093c1c(), *(u16 *)((u8 *)o + 0x10), b);
         o->f8 = func_02054034(&w, b);
@@ -38,7 +38,7 @@ void EventScript_UpdateChoiceWindowTask(S *s)
     case 2:
         switch (Obj_GetStateById(o->f8)) {
         case 6: o->fd = 4; break;
-        case 7: Obj_GetChoiceIndexById(o->f8); func_020916d0(); break;
+        case 7: Obj_GetChoiceIndexById(o->f8); EventScript_SetLastWindowChoiceIndex(); break;
         }
         break;
     case 4:

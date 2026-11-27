@@ -43,8 +43,8 @@ typedef struct MenuWidgetHitRect {
     s32 x, y, right, bottom;
 } MenuWidgetHitRect;
 
-extern u32 func_020f86fc(void);
-extern u32 func_0210649c(void);
+extern u32 MenuWidget_GetTimedEntryFlowLayoutResource(void);
+extern u32 MenuWidget_GetGridContentFlowLayoutResource(void);
 extern u32 ClanPub_GetResource(void);
 extern MenuWidgetLayoutRectView *UiElements_BuildFromLayout(void *a, u32 b, u32 c, void *d);
 extern MenuWidgetTextElementView *UiElement_FindById(void *a, u32 b);
@@ -75,10 +75,10 @@ u32 MenuWidget_HandleTextRowMessage(MenuWidgetTextRowWindowView *window, u32 *me
         window->f7c = 9;
         switch (data_ov007_02142970[0]) {
         case 0:
-            layoutResource = func_020f86fc();
+            layoutResource = MenuWidget_GetTimedEntryFlowLayoutResource();
             break;
         case 1:
-            layoutResource = func_0210649c();
+            layoutResource = MenuWidget_GetGridContentFlowLayoutResource();
             break;
         case 2:
             layoutResource = ClanPub_GetResource();

@@ -20,7 +20,7 @@ extern u8 data_ov007_02142794[];
 extern u8 data_ov007_02142798[];
 extern u32 UiWindow_IsRequestComplete(void);
 extern void UiWindow_DestroyRequest(void *);
-extern void func_0210691c(u32);
+extern void MenuWidget_SetCompositeListElementsVisible(u32);
 extern void MenuWidget_HideContentElements(void *);
 extern void func_ov007_0213bce0(void *, u32);
 
@@ -36,7 +36,7 @@ void MenuWidget_ProcessCompositeChoiceResult(MenuWidgetCompositeChoiceAccess *wi
     }
     UiWindow_DestroyRequest(window->choiceWindow);
     window->choiceWindow = 0;
-    func_0210691c(1);
+    MenuWidget_SetCompositeListElementsVisible(1);
     if (window->choiceResult == -1) {
         window->f85 = 0;
         return;

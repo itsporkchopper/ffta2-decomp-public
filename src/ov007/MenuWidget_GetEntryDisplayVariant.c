@@ -1,10 +1,10 @@
 #include "types.h"
-extern u32 func_020f4f08(u32 a);
+extern u32 MenuWidget_GetSavedEntryState(u32 a);
 extern u32 func_020f5268(u32 a);
 u32 MenuWidget_GetEntryDisplayVariant(u32 entryId)
 {
     if (entryId == 0xffff) return 0;
-    switch (func_020f4f08(entryId)) {
+    switch (MenuWidget_GetSavedEntryState(entryId)) {
     case 1:
     case 2:
         return 1;

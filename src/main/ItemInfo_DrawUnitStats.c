@@ -19,7 +19,7 @@ extern void MenuGraphics_QueueSubOam(void);
 extern void ItemInfo_DrawNumber(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j, s32 k);
 extern u32 Unit_GetProperty(u32 o, u32 i);
 extern s32 _s32_div_f(s32 a, s32 b);
-extern u32 func_0210f8ec(u32 o);
+extern u32 ItemInfo_GetUnitStatsIconIndex(u32 o);
 extern void ItemInfo_UploadStatTilemap(u32 a);
 extern ItemStatFieldsAccess *ItemData_GetRecord(u32 h);
 extern void Unit_CalculateEquipmentStats(void *out, u32 o, u32 z);
@@ -53,7 +53,7 @@ void ItemInfo_DrawUnitStats(void)
     SubOam_ClearRange(0, -1);
     renderValue = (s16)Unit_GetProperty(gItemInfoState.unit, 7);
     ItemInfo_DrawNumber(0, renderValue, 2, C[0xe / 2], C[0x10 / 2], C[8 / 2], 1, 1, 4, 0, 0);
-    renderValue = func_0210f8ec(gItemInfoState.unit) + 0x1d;
+    renderValue = ItemInfo_GetUnitStatsIconIndex(gItemInfoState.unit) + 0x1d;
     MenuGraphics_DrawSubSprites(-1, gItemInfoSpriteLoad.spriteLists + renderValue * 8, 0x80, 0x60, 1, 0, -1, 0);
     { s32 statValue = Unit_GetProperty(gItemInfoState.unit, 0xe);
     ItemInfo_DrawNumber(0, (s16)statValue, 2, C[0x12 / 2], C[0x14 / 2], C[8 / 2], 0, 0, -1, 0, 0); }

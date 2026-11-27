@@ -34,7 +34,7 @@ typedef struct {
 
 extern s32 UiObj_DestroyIfClosed(s32);
 extern void func_020f5e20(s32);
-extern void func_020f5970(u16);
+extern void MenuWidget_ApplyEntryGroupResultCountdown(u16);
 extern X *func_020cb288(u16);
 extern void func_020f6050(s32);
 extern s32 func_020e50ec(s32);
@@ -97,7 +97,7 @@ s32 func_02100300(W *self)
         return 6;
     case 6:
         func_020f5e20(0);
-        func_020f5970(self->h98);
+        MenuWidget_ApplyEntryGroupResultCountdown(self->h98);
         self->cnt = 0x1e;
         return 2;
     case 7:
@@ -191,7 +191,7 @@ s32 func_02100300(W *self)
                 func_020f6050(x->b2c);
             }
         }
-        func_020f5970(self->h98);
+        MenuWidget_ApplyEntryGroupResultCountdown(self->h98);
         self->cnt = 0x1e;
         return 7;
     }

@@ -28,8 +28,8 @@ typedef struct MenuWidgetTransitionWords {
     u16 a[8];
 } MenuWidgetTransitionWords;
 
-extern u32 func_020f86fc(void);
-extern u32 func_0210649c(void);
+extern u32 MenuWidget_GetTimedEntryFlowLayoutResource(void);
+extern u32 MenuWidget_GetGridContentFlowLayoutResource(void);
 extern u32 ClanPub_GetResource(void);
 extern MenuWidgetLayoutRectAccess *UiElements_BuildFromLayout(void *a, u32 b, u32 c, void *d);
 extern MenuWidgetVisibilityElementAccess *UiElement_FindById(void *a, u32 b);
@@ -68,10 +68,10 @@ u32 MenuWidget_HandleContentPanelMessage(MenuWidgetContentPanelAccess *window, u
         window->f7c = 5;
         switch (data_ov007_02142970[0]) {
         case 0:
-            layoutResource = func_020f86fc();
+            layoutResource = MenuWidget_GetTimedEntryFlowLayoutResource();
             break;
         case 1:
-            layoutResource = func_0210649c();
+            layoutResource = MenuWidget_GetGridContentFlowLayoutResource();
             break;
         case 2:
             layoutResource = ClanPub_GetResource();

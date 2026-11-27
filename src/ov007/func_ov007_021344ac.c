@@ -27,7 +27,7 @@ typedef struct Sx {
 } Sx;
 
 extern E *ClanPub_GetSelectedEntry(Sx *a);
-extern void func_020f5618(u32 id);
+extern void MenuWidget_ClearEntryUnitAssignmentsThunk(u32 id);
 extern void ResourceLoad_ReleaseEntryDataPair(void);
 extern u32 ClanPub_BeginEntryResourceLoads(u32 id);
 extern void MapCursor_SetSuspended(u32 a);
@@ -35,7 +35,7 @@ extern void MapCursor_SetSuspended(u32 a);
 void func_ov007_021344ac(Sx *a)
 {
     E *e = ClanPub_GetSelectedEntry(a);
-    func_020f5618(e->id);
+    MenuWidget_ClearEntryUnitAssignmentsThunk(e->id);
     if (a->b0 != 0) {
         ResourceLoad_ReleaseEntryDataPair();
         a->b0 = 0;

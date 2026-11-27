@@ -37,7 +37,7 @@ extern void Task_SetPreCallback(TitleSceneCallbackAccess *a, void *f);
 extern void Title_SkipInitialEffects(void);
 extern void Graphics_RequestScreenFadeFromFlags(u32, u32, u32);
 extern s32 Graphics_IsLastRequestedScreenFadeComplete(void);
-extern s32 func_0201e4f8(void);
+extern s32 System_ProbeAndGetBackupInitializationResult(void);
 extern void SaveMenu_ShowTerminalMessage(TitleSceneCallbackAccess *a, u32 b);
 extern s32 Title_ShouldPlayInitialEffects(void);
 extern s32 Title_StartEffectSequenceAndWait(TitleSceneCallbackAccess *a, u32 b, u32 c, s32 d);
@@ -116,7 +116,7 @@ s32 Title_Main(TitleSceneCallbackAccess *scene)
             if (Graphics_IsLastRequestedScreenFadeComplete() != 0) break;
             scene->callback(one);
         }
-        r = func_0201e4f8();
+        r = System_ProbeAndGetBackupInitializationResult();
         if (r != 0 && r != 2) {
             SaveMenu_ShowTerminalMessage(scene, r == 0x400 ? 0x90a7 : 0x90ab);
         }

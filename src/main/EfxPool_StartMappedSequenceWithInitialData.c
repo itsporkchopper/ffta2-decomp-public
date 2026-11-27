@@ -32,7 +32,7 @@ extern s8 gEfxPoolMappedSequenceIds[];
 extern void MI_CpuCopy8(void *, void *, u32);
 extern void Mem_SetAllocMode(u32);
 extern void Mem_ResetAllocMode(void);
-extern void func_02026ea0(u32);
+extern void Efx_SetNewSpriteTextureXFlipEnabled(u32);
 extern s32 Efx_StartInstanceSequence(u8 *, s32);
 
 static inline N *find(u32 w)
@@ -84,13 +84,13 @@ u32 EfxPool_StartMappedSequenceWithInitialData(u32 h, s32 idx, u8 c, void *src, 
         return 0;
     }
     Mem_SetAllocMode(5);
-    func_02026ea0(x);
+    Efx_SetNewSpriteTextureXFlipEnabled(x);
     if (Efx_StartInstanceSequence(n->w8, b) == 0) {
-        func_02026ea0(0);
+        Efx_SetNewSpriteTextureXFlipEnabled(0);
         Mem_ResetAllocMode();
         return 0;
     }
-    func_02026ea0(0);
+    Efx_SetNewSpriteTextureXFlipEnabled(0);
     Mem_ResetAllocMode();
     return 1;
 }

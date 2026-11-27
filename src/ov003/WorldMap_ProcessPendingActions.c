@@ -12,7 +12,7 @@ extern void WorldMap_DestroyNodeLabel(u32 a);
 extern void WorldMap_SetNodeInfoPanelVisible(u32 a);
 extern void WorldMap_SetAreaInfoPanelVisible(u32 a);
 extern void WorldMap_DestroyAreaLabel(void);
-extern s32 func_02100d28(u32 *a);
+extern s32 UiWindow_RunEntryResultSequenceAndWait(u32 *a);
 extern u32 SaveData_GetByteVariable(u32 a);
 extern u32 SaveData_GetCalendarMonth(void);
 extern void WorldMap_UpdateCursorAreaInfo(void);
@@ -49,7 +49,7 @@ u32 WorldMap_ProcessPendingActions(u32 *context, s32 querySelector, s32 queryRes
             WorldMap_DestroyAreaLabel();
         }
         WorldMap_SetMenuButtonVisible(0);
-        if (func_02100d28(context) == 1) {
+        if (UiWindow_RunEntryResultSequenceAndWait(context) == 1) {
             if (musicFlag != 0) WorldMap_LoadAndStartMusic(context, 0x26);
             WorldMap_SetMenuButtonVisible(1);
             gWorldMap->b8391 = savedUpdateState;
@@ -98,7 +98,7 @@ after:
         if ((ret & 1) != 0) {
             if (func_02100c54() == 1) {
                 WorldMap_FadeOutAndUnloadMusic(context, 0x1e);
-                if (func_02100d28(context) == 1) WorldMap_LoadAndStartMusic(context, 0x26);
+                if (UiWindow_RunEntryResultSequenceAndWait(context) == 1) WorldMap_LoadAndStartMusic(context, 0x26);
             }
         }
         gWorldMap->b8391 = savedUpdateState;

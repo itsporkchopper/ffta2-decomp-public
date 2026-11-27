@@ -24,7 +24,7 @@ extern s32 Stub_ReturnZero(u8 *p, u32 v);
 extern void func_0208f9c4(u32 a);
 extern void Scene3D_SetBackdropDrawingEnabled(u32 a);
 extern void Scene3D_SetWeatherDrawingEnabled(u32 a);
-extern u32 func_02106938(void);
+extern u32 MenuWidget_AreCompositeListElementsVisible(void);
 
 s32 func_ov007_02140258(u8 *p, u32 *m)
 {
@@ -86,7 +86,7 @@ s32 func_ov007_02140258(u8 *p, u32 *m)
         Scene3D_SetWeatherDrawingEnabled(0);
         break;
     case 8: {
-        u32 r = func_02106938();
+        u32 r = MenuWidget_AreCompositeListElementsVisible();
         u8 *q = p + 0x24;
         u32 i = 0;
         goto cond;

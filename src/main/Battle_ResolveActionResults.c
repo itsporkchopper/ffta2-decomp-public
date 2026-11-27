@@ -121,7 +121,7 @@ extern u8 *Mem_AllocHeap5Tail(u32);
 extern u32 List_Append(u32, void *);
 extern s32 func_020470b4(u16);
 extern u32 Dir_FindConfiguredPositionGroup(u8 *);
-extern u32 func_020458f4(u32);
+extern u32 Dir_GetConfiguredPositionGroupFlagId(u32);
 extern void SaveData_SetFlag(u32, s32);
 extern s32 func_02047104(u16);
 extern s32 Battle_HasUnitPlacementCapacity(s32);
@@ -840,7 +840,7 @@ c79aa0:
         r->n = r->n + 1;
         r->u.tail.f174 = sc4[0];
         r->u.tail.f175 = sc4[1];
-        SaveData_SetFlag((u16)func_020458f4(Dir_FindConfiguredPositionGroup(sc4)), 1);
+        SaveData_SetFlag((u16)Dir_GetConfiguredPositionGroupFlagId(Dir_FindConfiguredPositionGroup(sc4)), 1);
         k3++;
         sc4 = sc4 + 2;
     c79b6c:

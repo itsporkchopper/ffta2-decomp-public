@@ -12,7 +12,7 @@ extern u8 gEfxPoolResourceHeapOverrideIds[];
 extern u8 data_0211bf59[];
 extern void MI_CpuFill8(void *, u32, u32);
 extern void EfxPool_CreateInstance(Req *);
-extern void func_020d6cac(u32);
+extern void EfxElement_SetSceneActorCaptureEnabled(u32);
 
 void EfxPool_CreateSharedEfxInstance(void)
 {
@@ -26,5 +26,5 @@ void EfxPool_CreateSharedEfxInstance(void)
     gEfxPoolResourceHeapOverrideIds[0x7d] = 0x1f;
     q.w2c = (u32)data_0211bf59;
     EfxPool_CreateInstance(&q);
-    func_020d6cac(0);
+    EfxElement_SetSceneActorCaptureEnabled(0);
 }

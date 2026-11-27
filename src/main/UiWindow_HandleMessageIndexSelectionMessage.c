@@ -41,7 +41,7 @@ extern s32 func_020f63dc(void);
 extern s32 SaveData_GetFlag(s32);
 extern s32 ResourceLoad_Start(const char *, s32, O *);
 extern void UiObj_SetRect(O *, s32, s32, s32, s32);
-extern s32 func_021069fc(void *, s32);
+extern s32 MenuWidget_CollectFlagEnabledMessageIndicesOrDefault(void *, s32);
 extern s32 UiWindow_CreateChildRequestSequenceHost(O *, S *);
 extern void UiObj_ShowTree(O *);
 extern void ResourceLoad_RequestDestroy(s32);
@@ -55,7 +55,7 @@ extern void SaveData_SetByteVariable(s32, s32);
 extern void func_020bd24c(s32);
 extern void func_020f5e20(s32);
 extern void Sound_PlayMenuExtEffect(s32);
-extern s32 func_020afa64(void);
+extern s32 MenuGraphics_PollLowerSubDisplayTextTransition(void);
 extern void MenuGraphics_StartLowerSubDisplayTextTransition(u16);
 extern void func_020daf88(void);
 extern void func_020db8b8(O *, s32, s32);
@@ -83,7 +83,7 @@ s32 UiWindow_HandleMessageIndexSelectionMessage(O *o, Msg *m)
     case 7:
         if (o->st2 == 0) {
             S s;
-            o->b7f = func_021069fc(&o->b80[0], 0x41);
+            o->b7f = MenuWidget_CollectFlagEnabledMessageIndicesOrDefault(&o->b80[0], 0x41);
             s.n = 0;
             s.x[s.n].a = 0;
             s.x[s.n].b = 0;
@@ -228,7 +228,7 @@ s32 UiWindow_HandleMessageIndexSelectionMessage(O *o, Msg *m)
                 func_020bd24c(o->b7e);
                 func_020f5e20(o->b7e);
                 Sound_PlayMenuExtEffect(0x13);
-                if (func_020afa64() == 0) {
+                if (MenuGraphics_PollLowerSubDisplayTextTransition() == 0) {
                     MenuGraphics_StartLowerSubDisplayTextTransition(o->b7e + 0x3a98);
                 }
                 func_020daf88();

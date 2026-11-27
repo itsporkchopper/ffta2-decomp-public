@@ -15,7 +15,7 @@ extern C *func_020cb288(u32 id);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern F *func_020f21b8(u32 id);
 extern s32 func_020f22b0(F *p);
-extern void func_020f2354(S *o);
+extern void MenuWidget_AggregateEntryGroupState(S *o);
 s32 MenuWidget_BuildEntryGroupSummaryFromRecords(u16 id, S *o)
 {
     C *c = func_020cb288(id);
@@ -55,6 +55,6 @@ cond:
         o->ids[k] = o->ids[0];
         o->ids[0] = o->f2;
     }
-    func_020f2354(o);
+    MenuWidget_AggregateEntryGroupState(o);
     return o->n;
 }

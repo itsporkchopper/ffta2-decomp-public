@@ -79,7 +79,7 @@ extern s32 EfxElement_InitializeCommonState(O *, S *);
 extern void EfxElement_UpdateSpriteCurvesAndTransform(O *);
 extern s32 func_ov000_01ffe35c(s32);
 extern s32 FX_ModS32(u32, u32);
-extern s32 func_02026eb0(void);
+extern s32 Efx_GetNewSpriteTextureXFlipEnabled(void);
 
 u32 EfxElement_InitializeSprite(O *o, S *s)
 {
@@ -165,6 +165,6 @@ out:
     } else {
         o->b25c = p->f;
     }
-    o->b25d = func_02026eb0() != 0;
+    o->b25d = Efx_GetNewSpriteTextureXFlipEnabled() != 0;
     return 1;
 }

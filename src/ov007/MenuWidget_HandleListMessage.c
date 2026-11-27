@@ -43,8 +43,8 @@ extern u32 UiObj_CallHandler(void *p);
 extern void HitRects_Unregister(void *p);
 extern void UiObj_Destroy(MenuWidgetListWindowView *o);
 extern u32 Stub_ReturnZero(MenuWidgetListWindowView *o, u32 a);
-extern void *func_020f86fc(void);
-extern void *func_0210649c(void);
+extern void *MenuWidget_GetTimedEntryFlowLayoutResource(void);
+extern void *MenuWidget_GetGridContentFlowLayoutResource(void);
 extern void *ClanPub_GetResource(void);
 extern u8 data_ov007_02142970[];
 extern MenuWidgetTransitionChunk gMenuWidgetListTransitionPrefixStorage[];
@@ -66,10 +66,10 @@ u32 MenuWidget_HandleListMessage(MenuWidgetListWindowView *window, u32 *message)
         }
         switch (data_ov007_02142970[0]) {
         case 0:
-            layoutResource = func_020f86fc();
+            layoutResource = MenuWidget_GetTimedEntryFlowLayoutResource();
             break;
         case 1:
-            layoutResource = func_0210649c();
+            layoutResource = MenuWidget_GetGridContentFlowLayoutResource();
             break;
         case 2:
             layoutResource = ClanPub_GetResource();

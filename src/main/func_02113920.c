@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void func_020916e8();
+extern void EventScript_GetLastWindowChoiceIndex();
 
 void func_02113920()
 {
-    func_020916e8();
+    EventScript_GetLastWindowChoiceIndex();
 }

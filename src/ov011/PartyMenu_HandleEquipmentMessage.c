@@ -61,7 +61,7 @@ extern void Sound_PlayMenuEffect(s32);
 extern s32 PartyMenu_GetEquipmentValidationMessage(PartyMenuEquipmentWindowAccess *);
 extern void PartyMenu_ApplyEquipmentReplacement(PartyMenuEquipmentWindowAccess *);
 extern void PartyMenu_PreviewStoredEquipmentItem(PartyMenuEquipmentWindowAccess *);
-extern void func_0210a6e4(s32);
+extern void ItemMenu_SaveOrResetEquipmentListPosition(s32);
 extern void ItemInfo_ClearStatComparison(void);
 extern void ItemInfo_RequestRefresh(void);
 extern s32 ItemInfo_RequestUnitTransition(void *, s32);
@@ -155,7 +155,7 @@ s32 PartyMenu_HandleEquipmentMessage(PartyMenuEquipmentWindowAccess *self, u32 *
                 break;
             case 9:
                 ItemMenu_SetEquipmentListInputEnabled(0);
-                func_0210a6e4(0);
+                ItemMenu_SaveOrResetEquipmentListPosition(0);
                 ItemInfo_ClearStatComparison();
                 ItemInfo_RequestRefresh();
                 if (self->f1) {
@@ -205,7 +205,7 @@ s32 PartyMenu_HandleEquipmentMessage(PartyMenuEquipmentWindowAccess *self, u32 *
                 if (self->phaseDelayCounter > 0) {
                     self->phaseDelayCounter--;
                 } else {
-                    func_0210a6e4(0);
+                    ItemMenu_SaveOrResetEquipmentListPosition(0);
                     ItemInfo_ClearStatComparison();
                     ItemInfo_RequestRefresh();
                     self->phase = 1;
@@ -223,7 +223,7 @@ s32 PartyMenu_HandleEquipmentMessage(PartyMenuEquipmentWindowAccess *self, u32 *
             self->context->viewArgument2 = self->context->viewCode;
             self->context->requestedViewCode = 0xd;
             ItemMenu_SetEquipmentListInputEnabled(0);
-            func_0210a6e4(1);
+            ItemMenu_SaveOrResetEquipmentListPosition(1);
             self->context->b13 = 1;
             break;
         case 0x8004:

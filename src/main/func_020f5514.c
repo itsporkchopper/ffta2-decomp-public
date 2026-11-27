@@ -1,6 +1,6 @@
 #include "types.h"
-extern s32 func_020f3e7c();
+extern s32 MenuWidget_StartEntryGroupDayCountdown();
 s32 func_020f5514()
 {
-    return func_020f3e7c();
+    return MenuWidget_StartEntryGroupDayCountdown();
 }

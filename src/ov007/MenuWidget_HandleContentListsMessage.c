@@ -72,8 +72,8 @@ extern u16 gMenuWidgetContentListsTransitions[];
 
 extern void MI_CpuFill8(void *, u32, u32);
 extern void func_020b18dc(void *, u32);
-extern void *func_020f86fc(void);
-extern void *func_0210649c(void);
+extern void *MenuWidget_GetTimedEntryFlowLayoutResource(void);
+extern void *MenuWidget_GetGridContentFlowLayoutResource(void);
 extern void *ClanPub_GetResource(void);
 extern void *UiElements_BuildFromLayout(void *a, void *b, u32 c, void *d);
 extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
@@ -137,10 +137,10 @@ u32 MenuWidget_HandleContentListsMessage(MenuWidgetContentListsAccess *window, M
         }
         switch (data_ov007_02142970[0]) {
         case 0:
-            layoutResource = func_020f86fc();
+            layoutResource = MenuWidget_GetTimedEntryFlowLayoutResource();
             break;
         case 1:
-            layoutResource = func_0210649c();
+            layoutResource = MenuWidget_GetGridContentFlowLayoutResource();
             break;
         case 2:
             layoutResource = ClanPub_GetResource();

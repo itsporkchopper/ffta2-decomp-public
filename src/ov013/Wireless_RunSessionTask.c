@@ -36,7 +36,7 @@ extern void Task_SetPostCallback(void *self, void *f);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 Wireless_OpenMessageWindow(void *self, s32 id);
 extern void UiTextPanel_Show(s32 a, s32 b, s32 c, s32 d);
-extern void func_02057458(s32 a);
+extern void Wireless_SetCommunicationActive(s32 a);
 extern s32 WH_GetSystemState(void);
 extern void WirelessManager_Finalize(void);
 extern void Wireless_SetPhase(s32 a);
@@ -44,7 +44,7 @@ extern s32 Pad_GetPressed(void);
 extern s32 Touch_GetFlags(void);
 extern s32 UiTextPanel_GetTouchStateById(s32 a);
 extern void UiTextPanel_SetNormalBrightnessById(s32 a, s32 b);
-extern s32 func_020574cc(void);
+extern s32 Wireless_GetSleepHandshakeState(void);
 extern void Obj_SetTextVisibilityById(s32 a, s32 b);
 extern void UiObj_SetVisible(s32 a, s32 b);
 extern s32 Wireless_BeginParentOrScanAttempt(s32 a);
@@ -58,7 +58,7 @@ extern s32 WirelessManager_GetLastError(void);
 extern void WirelessManager_Reset(void);
 extern void WH_EndScan(void);
 extern void WH_End(void);
-extern void func_02057478(s32 a);
+extern void Wireless_SetSleepHandshakeState(s32 a);
 extern void UiTextPanel_HideById(s32 a);
 extern void Obj_CloseAndDestroy(void *self, void *p, s32 c);
 extern void Wireless_HandleIndication(void);
@@ -100,7 +100,7 @@ c0:
     data_ov013_0213d170.f0 = 0;
     h = Wireless_OpenMessageWindow(self, 0xcb99);
     UiTextPanel_Show(0, 1, 0x23de, 0);
-    func_02057458(1);
+    Wireless_SetCommunicationActive(1);
     self->cb(1);
     gWirelessHandshakeCancelPollDisabled = 0;
     gWirelessHandshakeStarted = 0;
@@ -123,7 +123,7 @@ c0:
                 data_02129a6b = 2;
             }
         }
-        if (func_020574cc() == 1) {
+        if (Wireless_GetSleepHandshakeState() == 1) {
             UiTextPanel_SetNormalBrightnessById(1, 0);
             data_02129a6b = 2;
         }
@@ -198,13 +198,13 @@ done:
     WirelessManager_Finalize();
     for (;;) { if (WH_GetSystemState() == 1) break; self->cb(1); }
     WH_End();
-    if (func_020574cc() != 0) {
+    if (Wireless_GetSleepHandshakeState() != 0) {
         gWirelessResult = 6;
-        func_02057478(2);
+        Wireless_SetSleepHandshakeState(2);
         self->cb(1);
-        func_02057478(0);
+        Wireless_SetSleepHandshakeState(0);
     }
-    func_02057458(0);
+    Wireless_SetCommunicationActive(0);
     UiObj_SetVisible(gWirelessUi->f4, 0);
     UiTextPanel_HideById(1);
     Obj_CloseAndDestroy(self, &h, 0);

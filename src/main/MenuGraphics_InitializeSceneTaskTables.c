@@ -14,7 +14,7 @@ extern s32 data_02132110[];
 extern void MI_CpuFill8(void *, s32, s32);
 extern void MenuGraphics_RunSubScreenMenuTask(void);
 extern void MenuGraphics_ClearSceneTaskTextObjects(void);
-extern void func_021042f0(void);
+extern void MenuGraphics_RunSubTilemapSceneTask(void);
 extern void MenuGraphics_ReleaseSubTilemapSceneResources(void);
 extern void ItemInfo_RunUnitViewTask(void);
 extern void ItemInfo_StopUnitView(void);
@@ -30,7 +30,7 @@ void MenuGraphics_InitializeSceneTaskTables(void)
     data_02132164[3].fc = 0x1000;
     data_02132164[3].f10 = 0xaf;
     data_02132164[1].f0 = 3;
-    data_02132164[1].f4 = func_021042f0;
+    data_02132164[1].f4 = MenuGraphics_RunSubTilemapSceneTask;
     data_02132164[1].f8 = MenuGraphics_ReleaseSubTilemapSceneResources;
     data_02132164[1].fc = 0x1000;
     data_02132164[1].f10 = 0xbc;

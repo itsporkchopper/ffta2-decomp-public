@@ -6,8 +6,8 @@ typedef struct { u8 pad[0xe]; s16 y; } B2;
 typedef struct { u8 pad[0x12]; u16 w; } B1;
 
 extern void *UiElement_FindById(void *p, u32 i);
-extern void *func_020f86fc(void);
-extern void *func_0210649c(void);
+extern void *MenuWidget_GetTimedEntryFlowLayoutResource(void);
+extern void *MenuWidget_GetGridContentFlowLayoutResource(void);
 extern void *ClanPub_GetResource(void);
 extern u8 *UiResource_FindLayoutById(void *p, u32 v);
 extern u8 gMenuWidgetListRowVisibilityGroup0Storage[];
@@ -35,10 +35,10 @@ void MenuWidget_AdjustListViewport(u8 *p)
     case 4:
         switch (data_ov007_02142970[0]) {
         case 0:
-            r = func_020f86fc();
+            r = MenuWidget_GetTimedEntryFlowLayoutResource();
             break;
         case 1:
-            r = func_0210649c();
+            r = MenuWidget_GetGridContentFlowLayoutResource();
             break;
         case 2:
             r = ClanPub_GetResource();
