@@ -1,0 +1,46 @@
+type	EfxElement_DrawRibbonSegments|type|V3s	EfxRibbonVectorS16	keep	The original uses these signed six-byte XYZ carriers for normalized directions and narrowed output vertices without imposing one common coordinate unit.
+field	EfxElement_DrawRibbonSegments|field:V3.x|x	textureU	keep	The original textured receiver consumes the first word at each twelve-byte stride as U.
+field	EfxElement_DrawRibbonSegments|field:V3.y|y	textureV	keep	The original textured receiver consumes the second word at each twelve-byte stride as V.
+type	EfxElement_DrawRibbonSegments|type|V3	EfxRibbonTextureCoordinateStride	keep	This twelve-byte UV carrier preserves the unwritten third word read neither by the submitter nor the original quad texture-coordinate packing.
+field	EfxElement_DrawRibbonSegments|field:V4.x|x	textureUOffset	keep	The original vector first word is scaled by texture width, combined with the component U offset and subtracted from segment U coordinates.
+field	EfxElement_DrawRibbonSegments|field:V4.y|y	textureVOffset	keep	The original vector second word is scaled by texture height and remains part of both the direct V value and the unchanged upper-edge shift count.
+type	EfxElement_DrawRibbonSegments|type|V4	EfxRibbonTextureOffsetCarrier	keep	The original vector call writes this sixteen-byte carrier whose first two words supply texture offsets while the remaining words stay unclassified.
+field	EfxElement_DrawRibbonSegments|field:Col.w|w	packedRgba	keep	The original packed color result is compared with 0x10101010 before four-byte channel multiplication.
+field	EfxElement_DrawRibbonSegments|field:Col.c|c	channels	keep	This exact nested byte view supplies separate RGB values for RGB555 packing and alpha for the original visibility gate.
+type	EfxElement_DrawRibbonSegments|type|Col	EfxRibbonRgbaColor	keep	This four-byte union preserves the packed color result and separate narrowed channels used by the original color receivers.
+type	EfxElement_DrawRibbonSegments|type|Q144	EfxRibbonTextureInfoView	keep	The original texture decoder writes two address words and three format or dimension bytes into this aligned twelve-byte view.
+field	EfxElement_DrawRibbonSegments|field:SA.f|f	textureWidthCode	keep	The original stores width exponent minus three here and the textured queue receiver places the word in texture width bits.
+field	EfxElement_DrawRibbonSegments|field:SA.g|g	textureHeightCode	keep	The original stores height exponent minus three here and the textured queue receiver places the word in texture height bits.
+type	EfxElement_DrawRibbonSegments|type|SA	EfxRibbonPrimitiveMaterialView	keep	The original 0x34-byte material view supplies solid alpha or textured parameters without assigning meanings to untouched or uninitialized members.
+field	EfxElement_DrawRibbonSegments|field:Quad.v|v	vertices	keep	Both original primitive receivers consume these four XYZ vertices with signed halfword preparation and a six-byte stride.
+type	EfxElement_DrawRibbonSegments|type|Quad	EfxRibbonSegmentVertices	keep	The original segment builder writes four narrowed XYZ vertices into this twenty-four-byte carrier.
+field	EfxElement_DrawRibbonSegments|field:UV.v|v	coordinates	keep	The original textured receiver packs U and V from each of these four twelve-byte coordinate records.
+type	EfxElement_DrawRibbonSegments|type|UV	EfxRibbonTextureCoordinateStrides	keep	This forty-eight-byte view retains all four UV records and their original unwritten third words.
+field	EfxElement_DrawRibbonSegments|field:M44.m|m	components	keep	The original identity routine initializes these sixteen matrix words and the draw path assigns translation Z through word fourteen.
+type	EfxElement_DrawRibbonSegments|type|M44	EfxRibbonDrawMatrix44	keep	This sixty-four-byte matrix is identity-initialized and copied by the original solid or textured primitive receiver.
+field	EfxElement_DrawRibbonSegments|field:E.col|col	colorChannels	keep	The original color evaluator consumes four sixteen-byte channel records and the control bytes within this complete 0x44-byte group.
+field	EfxElement_DrawRibbonSegments|field:E.tr78|tr78	textureUStepScaleChannel	keep	The original component channel at +0x78 conditionally multiplies the texture U step after its unchecked point-count division.
+field	EfxElement_DrawRibbonSegments|field:E.type|type	componentKind	keep	The original byte selects solid kind five or textured kind two while leaving other kinds unhandled.
+field	EfxElement_DrawRibbonSegments|field:E.mode|mode	textureRepeatSelector	keep	The original signed component selector maps 0/1/4/5 to repeat flags 3/2/1/0 and preserves the unmatched-value path.
+type	EfxElement_DrawRibbonSegments|type|E	EfxRibbonComponentResourceView	keep	The original loop and decoder use a 0xd8-byte component stride while this view retains all opaque byte spans.
+field	EfxElement_DrawRibbonSegments|field:G.ent|ent	componentResources	keep	The original loop addresses two components at resource+0x108 using the unchanged 0xd8-byte stride.
+field	EfxElement_DrawRibbonSegments|field:G.n|n	ribbonPointCount	keep	The same original byte bounds point initialization and segment loops and feeds unchecked count and count-minus-one divisors.
+field	EfxElement_DrawRibbonSegments|field:G.f0|f0	useFixedTranslationZ	keep	The original bit selects matrix Z 0x14000 instead of the current element draw-position Z.
+field	EfxElement_DrawRibbonSegments|field:G.f1|f1	requestPolygonIdPerSegment	keep	The original bit supplies sentinel 0x20 to each segment submission so its primitive receiver requests a polygon ID after queue allocation succeeds.
+field	EfxElement_DrawRibbonSegments|field:G.f2|f2	scaleTextureUStepByChannel	keep	The original bit multiplies the base texture U step by the component channel result at +0x78.
+type	EfxElement_DrawRibbonSegments|type|G	EfxRibbonResourcePrefixView	keep	The declared resource prefix retains its mixed 0x84-byte color and scalar span while exposing the original component and ribbon-control layout.
+field	EfxElement_DrawRibbonSegments|field:A.g|g	ribbonParameters	keep	The original element+0x10 pointer supplies the resource point count, channel groups and two component records.
+field	EfxElement_DrawRibbonSegments|field:A.f28|f28	evaluationIndex	keep	The original signed element+0x28 value is passed to every channel evaluation in this draw path.
+field	EfxElement_DrawRibbonSegments|field:A.f1d0|f1d0	modulationRgba	keep	The original packed element color is tested against the identity multiplier before multiplying the evaluated ribbon color.
+field	EfxElement_DrawRibbonSegments|field:A.f200|f200	drawPositionZ	keep	The original history updater writes the Z word at element+0x200 and this draw path uses it as matrix translation Z unless overridden.
+field	EfxElement_DrawRibbonSegments|field:A.f20c|f20c	depthSortOffset	keep	The original history updater evaluates resource+0xc8 into this word and each primitive receiver subtracts it from position-test depth.
+field	EfxElement_DrawRibbonSegments|field:A.h210|h210	startHalfWidth	keep	The original signed halfword is the start value for the first segment-width interpolation and offsets both sides of the ribbon.
+field	EfxElement_DrawRibbonSegments|field:A.h212|h212	midpointHalfWidth	keep	The original signed middle halfword joins the two width-interpolation branches at the unchanged integer half-count split.
+field	EfxElement_DrawRibbonSegments|field:A.h214|h214	endHalfWidth	keep	The original signed final halfword defines the second interpolation target without guaranteeing a final segment reaches that target.
+field	EfxElement_DrawRibbonSegments|field:A.x:line49|x	textureUOffset	keep	The original initializer stores each component random U offset in this nested word and drawing adds it to the evaluated U offset.
+field	EfxElement_DrawRibbonSegments|field:A.y:line49|y	textureVOffset	keep	The original initializer stores each component random V offset in this nested word and drawing adds it to the evaluated V offset.
+field	EfxElement_DrawRibbonSegments|field:A.off|off	componentTextureOffsets	keep	The original initializer and draw path use these two eight-byte component offset pairs at element+0x218.
+field	EfxElement_DrawRibbonSegments|field:A.x:line51|x	ribbonPointX	keep	The original history updater fills the signed X point array at +0x428 and all direct and DIRV-expanded X accesses bind to this array.
+field	EfxElement_DrawRibbonSegments|field:A.y:line52|y	ribbonPointY	keep	The original history updater fills the signed Y point array at +0x468 and all direct and DIRV-expanded Y accesses bind to this array.
+type	EfxElement_DrawRibbonSegments|type|A	EfxRibbonElementDrawAccessView	keep	The declared element view matches the original field and point-array offsets while preserving opaque storage and unchecked point access.
+param	EfxElement_DrawRibbonSegments|param:EfxElement_DrawRibbonSegments|a	element	keep	The original incoming element pointer supplies all draw fields and all six DIRV expansions capture this exact parameter binding.
