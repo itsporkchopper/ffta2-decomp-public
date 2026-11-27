@@ -405,6 +405,12 @@ gMenuWidgetEntryGridDetailResourceNameStorage kind:data(any) addr:0x02142940
 gClanPubWindow kind:bss addr:0x02142960
 gMenuWidgetIndexedMessageHost kind:bss addr:0x02142968
 data_ov007_0214296c kind:bss addr:0x0214296c
-data_ov007_02142970 kind:bss addr:0x02142970
+gMenuWidgetResourceSource kind:bss addr:0x02142970
+gMenuWidgetVariantSelector kind:bss addr:0x02142971
+data_ov007_02142972 kind:bss addr:0x02142972
+gMenuWidgetEntryRequiredAmountAdjustmentEnabled kind:bss addr:0x02142974
+gMenuWidgetListSelectionHost kind:bss addr:0x02142978
+gMenuWidgetCompositeMenuPointer kind:bss addr:0x0214297c
+data_ov007_02142980 kind:bss addr:0x02142980
 gMenuWidgetIndexedPanelTextPrefix kind:bss addr:0x02142984
 data_ov007_021429c2 kind:bss addr:0x021429c2
