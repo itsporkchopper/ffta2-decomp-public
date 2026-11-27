@@ -1,0 +1,94 @@
+type	Battle_ResolveActionSequence|type|Vt	ActionSequenceTaskYieldPrefixView	keep	This unchanged 0x10-byte task prefix reaches the callback at 0xc invoked with argument 1 between command resolutions.
+field	Battle_ResolveActionSequence|field:G.vt|vt	taskContext	keep	Battle_CreateContext stores its task pointer at 0xc90c and this field loads that pointer for the original callback.
+type	Battle_ResolveActionSequence|type|G	ActionSequenceBattleContextPrefixView	keep	This unchanged 0xc910-byte prefix reaches the task pointer while retaining the preceding battle-context bytes as opaque storage.
+field	Battle_ResolveActionSequence|field:O.f14|f14	actionResultHead	keep	The original list accessor reads this owner's action-result head at 0x14 and release updates the same word.
+field	Battle_ResolveActionSequence|field:O.h1c|h1c	initialAbilityId	keep	The original STRH at owner offset 0x1c records the first command's ability word with its existing narrowing.
+type	Battle_ResolveActionSequence|type|O	ActionSequenceResultListPrefixView	keep	The original owner clear covers 0x20 bytes including its action-result head and first-command ability halfword.
+field	Battle_ResolveActionSequence|field:H2.f|f	commandId	keep	The original five-bit selector at command offset 0x2 controls command-4 merging and the resolver's nonzero-command argument.
+type	Battle_ResolveActionSequence|type|H2	ActionSequenceCommandBitsView	keep	This unchanged halfword view exposes the five-bit command selector and preserves both surrounding raw fields.
+field	Battle_ResolveActionSequence|field:L.h2|h2	commandFlags	keep	The original halfword carries the command selector and receives propagated displacement mask 0x200.
+field	Battle_ResolveActionSequence|field:L.fc|fc	abilityId	keep	This signed command word supplies the ability predicate and ability-range bookkeeping before its original halfword narrowing.
+field	Battle_ResolveActionSequence|field:L.b14|b14	selectionKind	keep	This byte selects the initial kind-9 scan and the additional kind-2 resolution pass.
+type	Battle_ResolveActionSequence|type|L	ActionSequenceCommandView	keep	This unchanged 0x1c-byte view covers the command flags, ability word and selection discriminator with its other payload bytes retained raw.
+type	Battle_ResolveActionSequence|type|Q	ActionSequenceBattleSlotPrefixView	keep	The unit property-1 lookup supplies this unchanged 0x18-byte battle-slot prefix containing the raw word at 0x14.
+type	Battle_ResolveActionSequence|type|Ent	ResultPresentationWordsView	keep	This fourteen-word view copies complete original 0x38-byte presentation records with their mixed payload preserved.
+field	Battle_ResolveActionSequence|field:P.cnt|cnt	presentationCount	keep	The original merge reads and updates the low nibble of unit-result byte 0x1a as its presentation count.
+field	Battle_ResolveActionSequence|field:P.h2e|h2e	primaryWeaponId	keep	The action-header halfword at 0x2e supplies the preferred weapon ID copied into the comparator control.
+field	Battle_ResolveActionSequence|field:P.b35|b35	actionPresentationMode	keep	The action-header byte at 0x35 is preserved for mode 1 and otherwise set to mode 9 after merging.
+field	Battle_ResolveActionSequence|field:P.ent|ent	presentations	keep	The unchanged five-record view starts at unit-result offset 0x60 and supports both counted copies and the fixed record-4 copy.
+type	Battle_ResolveActionSequence|type|P	ActionSequenceResultOverlayView	keep	This unchanged 0x178-byte projection serves separate action-header and unit-presentation pointers obtained through their original accessors.
+field	Battle_ResolveActionSequence|field:D.h10|h10	preferredItemId	keep	The original global halfword receives the first action weapon ID and the comparator tests each presentation item against it.
+type	Battle_ResolveActionSequence|type|D	ActionSequencePreferredItemControlPrefixView	keep	This unchanged control prefix exposes only the comparator's preferred-item halfword at 0x10.
+param	Battle_ResolveActionSequence|param:Mem_AllocHeap5|n	byteCount	keep	The allocator receives this byte count for the original 0x3d8-byte result-work allocation.
+param	Battle_ResolveActionSequence|param:MI_CpuFill8|p	destination	keep	The original fill calls clear the result-work allocation and result owner through this destination argument.
+param	Battle_ResolveActionSequence|param:MI_CpuFill8|v	fillValue	keep	The second fill argument supplies the original zero fill value.
+param	Battle_ResolveActionSequence|param:MI_CpuFill8|n	byteCount	keep	The third fill argument supplies the original clear extent in bytes.
+param	Battle_ResolveActionSequence|param:Unit_GetProperty|a	unit	keep	The property lookup receives the initiating unit through this first argument.
+param	Battle_ResolveActionSequence|param:Unit_GetProperty|k	propertyId	keep	The property lookup receives selector 1 through this argument to obtain the unit's battle slot.
+param	Battle_ResolveActionSequence|param:Battle_ResolveActionWithWeaponOverride|a	resultListOwner	keep	The weapon wrapper forwards this owner to action resolution and its action-result list traversal.
+param	Battle_ResolveActionSequence|param:Battle_ResolveActionWithWeaponOverride|g	battleContext	keep	The weapon wrapper preserves this battle-context argument through the nested action resolver.
+param	Battle_ResolveActionSequence|param:Battle_ResolveActionWithWeaponOverride|l	actionDescriptor	keep	The weapon wrapper reads its raw override bit from this command before forwarding the descriptor unchanged.
+param	Battle_ResolveActionSequence|param:Battle_ResolveActionWithWeaponOverride|p5	initiatingUnit	keep	The wrapper backs up this unit's weapon storage before forwarding it as the initiating unit.
+param	Battle_ResolveActionSequence|param:Battle_ResolveActionWithWeaponOverride|p6	sourceTileX	keep	The original wrapper preserves this source-X byte through the action resolver call.
+param	Battle_ResolveActionSequence|param:Battle_ResolveActionWithWeaponOverride|p7	sourceTileY	keep	The original wrapper preserves this source-Y byte through the action resolver call.
+param	Battle_ResolveActionSequence|param:Battle_ResolveActionWithWeaponOverride|z1	reactionAbilityId	keep	The original wrapper forwards this halfword to the resolver's reaction-ability input.
+param	Battle_ResolveActionSequence|param:Battle_ResolveActionWithWeaponOverride|p8	previewMode	keep	The original wrapper forwards this physical argument to the resolver's preview control.
+param	Battle_ResolveActionSequence|param:Battle_ResolveActionWithWeaponOverride|buf	resultWorkContext	keep	The wrapper forwards this shared work pointer to the resolver's notification and queued-result paths.
+param	Battle_ResolveActionSequence|param:Battle_ResolveActionWithWeaponOverride|sz	effectValueScaleFx12	keep	The wrapper forwards this scale word to the resolver's fixed-point effect-value scale input.
+param	Battle_ResolveActionSequence|param:Ability_UsesContiguousTargetDisplacement|id	abilityId	keep	The original caller narrows its ability word to a halfword before this contiguous-displacement predicate argument.
+param	Battle_ResolveActionSequence|param:Battle_DisplaceContiguousActionTargets|g	battleContext	keep	The displacement receiver uses this battle context for displacement and queued tile interactions.
+param	Battle_ResolveActionSequence|param:Battle_DisplaceContiguousActionTargets|a	resultListOwner	keep	The displacement receiver finds the final action node through this result-list owner.
+param	Battle_ResolveActionSequence|param:Battle_DisplaceContiguousActionTargets|buf	resultWorkContext	keep	The displacement receiver shares this work pointer between queued tile interactions and queued state-change cancellation.
+param	Battle_ResolveActionSequence|param:Battle_DisplaceContiguousActionTargets|p8	previewMode	keep	The displacement receiver forwards this physical argument to queued tile-interaction preview processing.
+param	Battle_ResolveActionSequence|param:Battle_ReleaseActionResultNode|a	resultListOwner	keep	The release receiver removes the action node from this owner's head word at 0x14.
+param	Battle_ResolveActionSequence|param:Battle_ReleaseActionResultNode|p	actionResultNode	keep	The release receiver clears this node's three unit-result lists before unlinking and freeing the node.
+param	Battle_ResolveActionSequence|param:Battle_GetActionResultList|a	resultListOwner	keep	The original accessor loads the action-result list head from this owner's offset 0x14.
+param	Battle_ResolveActionSequence|param:Battle_GetNextActionResultNode|a	resultListOwner	keep	This owner occupies the preserved first ABI argument while the original next-action accessor reads only its node argument.
+param	Battle_ResolveActionSequence|param:Battle_GetNextActionResultNode|p	actionResultNode	keep	The original next-action accessor loads this node's link word at offset 0.
+param	Battle_ResolveActionSequence|param:Battle_GetPrimaryActionUnitList|p	actionResultNode	keep	The original accessor loads the primary unit-result head at 0x3c of this action node.
+param	Battle_ResolveActionSequence|param:Battle_GetNextActionUnitEntry|p	actionResultNode	keep	This action node occupies the preserved first ABI argument while the original next-unit accessor reads only its unit-node argument.
+param	Battle_ResolveActionSequence|param:Battle_GetNextActionUnitEntry|q	unitResultNode	keep	The original next-unit accessor loads this unit-result node's link word at offset 0.
+param	Battle_ResolveActionSequence|param:MATH_QSort|a	records	keep	The original sort base points to unit-result offset 0x98 after the first presentation record.
+param	Battle_ResolveActionSequence|param:MATH_QSort|b	recordCount	keep	The original sort count is the low-nibble presentation count minus one with its existing signed arithmetic and carrier width.
+param	Battle_ResolveActionSequence|param:MATH_QSort|c	recordSize	keep	The original third sort argument is the record byte stride and this call supplies 0x38.
+param	Battle_ResolveActionSequence|param:MATH_QSort|cb	compare	keep	The original sorter invokes this fourth argument on record pointers using the preferred-item comparator supplied here.
+param	Battle_ResolveActionSequence|param:MATH_QSort|d	sortStack	keep	The original fifth argument supplies pending-range stack storage and zero selects the sorter's temporary stack allocation.
+param	Battle_ResolveActionSequence|param:Battle_MoveDisplacementMarksToFinalUnitResults|p	actionResultNode	keep	The receiver traverses this action node's primary unit-result list to move displacement marks to each final step.
+param	Battle_ResolveActionSequence|param:Battle_ResolveQueuedFollowupActions|a	resultListOwner	keep	The follow-up receiver appends its action nodes to this original result-list owner.
+param	Battle_ResolveActionSequence|param:Battle_ResolveQueuedFollowupActions|g	battleContext	keep	The follow-up receiver uses this battle context for reaction checks and nested action resolution.
+param	Battle_ResolveActionSequence|param:Battle_ResolveQueuedFollowupActions|p6	originalActorTileX	keep	The follow-up receiver carries this original X byte into its reacting-unit and previous-action routing.
+param	Battle_ResolveActionSequence|param:Battle_ResolveQueuedFollowupActions|p7	originalActorTileY	keep	The follow-up receiver carries this original Y byte into its reacting-unit and previous-action routing.
+param	Battle_ResolveActionSequence|param:Battle_ResolveQueuedFollowupActions|p8	previewMode	keep	The follow-up receiver tests this preview argument and forwards it to nested action resolvers.
+param	Battle_ResolveActionSequence|param:Battle_ResolveQueuedFollowupActions|buf	resultWorkContext	keep	The follow-up receiver reads queued requests from this shared work context and forwards it through nested resolutions.
+param	Battle_ResolveActionSequence|param:Battle_ResolveQueuedStateChangeResultsAndDrops|g	battleContext	keep	The original first argument preserves the battle-context pointer used to derive the queued-result script state at its existing offset.
+param	Battle_ResolveActionSequence|param:Battle_ResolveQueuedStateChangeResultsAndDrops|a	resultListOwner	keep	The queued-state receiver appends its action node and notifications through this result-list owner.
+param	Battle_ResolveActionSequence|param:Battle_ResolveQueuedStateChangeResultsAndDrops|buf	resultWorkContext	keep	The queued-state receiver consumes the original state-change list at offset 0xc of this work context.
+param	Battle_ResolveActionSequence|param:Battle_ResolveQueuedUnitSelfEffects|a	resultListOwner	keep	The self-effect receiver appends its generated action nodes through this result-list owner.
+param	Battle_ResolveActionSequence|param:Battle_ResolveQueuedUnitSelfEffects|g	battleContext	keep	The self-effect receiver places this battle context in its calculator input and passes it to presentation construction.
+param	Battle_ResolveActionSequence|param:Battle_ResolveQueuedUnitSelfEffects|buf	resultWorkContext	keep	The self-effect receiver traverses the queued unit list at offset 0x10 of this shared work context.
+param	Battle_ResolveActionSequence|param:BattleVisual_LearnAbilitiesAndAppendNotifications|a	resultListOwner	keep	The learning receiver traverses this owner's action results and appends notifications at owner offset 0x18.
+param	Battle_ResolveActionSequence|param:Mem_Free|p	allocation	keep	The original free call releases the shared work allocation after sequence processing.
+param	Battle_ResolveActionSequence|param:Battle_CompareResultStepsByPreferredItem|a	leftPresentation	keep	The comparator reads this first presentation's item halfword at 0x6 and compares it with the preferred item.
+param	Battle_ResolveActionSequence|param:Battle_CompareResultStepsByPreferredItem|b	rightPresentation	keep	The comparator reads this second presentation's item halfword at 0x6 for the opposite side of the preference comparison.
+param	Battle_ResolveActionSequence|param:Battle_ResolveActionSequence|a	resultListOwner	keep	The sequence clears and populates the original 0x20-byte result owner supplied by this first argument.
+param	Battle_ResolveActionSequence|param:Battle_ResolveActionSequence|g	battleContext	keep	The sequence uses this battle context for resolution and its task callback at 0xc90c.
+param	Battle_ResolveActionSequence|param:Battle_ResolveActionSequence|l	actionCommands	keep	The original third argument supplies the 0x1c-byte command array traversed by all three scans.
+param	Battle_ResolveActionSequence|param:Battle_ResolveActionSequence|n	commandCount	keep	The original signed fourth argument bounds the initial, resolution and additional-pass command scans.
+param	Battle_ResolveActionSequence|param:Battle_ResolveActionSequence|p5	initiatingUnit	keep	The original first stack argument supplies the unit for the property-1 lookup and command resolution.
+param	Battle_ResolveActionSequence|param:Battle_ResolveActionSequence|p6	sourceTileX	keep	The original second stack argument carries source X through command and follow-up resolution.
+param	Battle_ResolveActionSequence|param:Battle_ResolveActionSequence|p7	sourceTileY	keep	The original third stack argument carries source Y through command and follow-up resolution.
+param	Battle_ResolveActionSequence|param:Battle_ResolveActionSequence|p8	previewMode	keep	The original fourth stack argument feeds resolver preview control and gates the zero-only queued-state and self-effect phases.
+local	Battle_ResolveActionSequence|local:Battle_ResolveActionSequence:line57|buf	resultWorkContext	keep	This local retains the cleared 0x3d8-byte allocation shared by resolution, displacement, follow-ups and queued results.
+local	Battle_ResolveActionSequence|local:Battle_ResolveActionSequence:line58|found	discardEmptyActionResults	keep	This flag records a kind-9 command and gates final-node release when status bit 1 is set and the result head exists.
+local	Battle_ResolveActionSequence|local:Battle_ResolveActionSequence:line59|i	commandIndex	keep	This signed index traverses the command array in the initial, main-resolution and additional-pass loops.
+local	Battle_ResolveActionSequence|local:Battle_ResolveActionSequence:line60|j	presentationIndex	keep	This signed index copies presentations from the second unit result using its original low-nibble count.
+local	Battle_ResolveActionSequence|local:Battle_ResolveActionSequence:line61|q	initiatingUnitBattleSlot	keep	This pointer receives the initiating unit's property-1 slot before the original ability-range mask updates at 0x14.
+local	Battle_ResolveActionSequence|local:Battle_ResolveActionSequence:line62|r4	resolutionStatusFlags	keep	This local retains resolver status for displacement-bit propagation and empty-result handling.
+local	Battle_ResolveActionSequence|local:Battle_ResolveActionSequence:line63|s30	firstActionResult	keep	This pointer receives the first action result retained after the second result's presentations are merged and its node released.
+local	Battle_ResolveActionSequence|local:Battle_ResolveActionSequence:line64|s2c	secondActionResult	keep	This pointer receives the next action result whose unit presentations are copied before node release.
+local	Battle_ResolveActionSequence|local:Battle_ResolveActionSequence:line65|x	firstUnitResult	keep	This pointer traverses the first action's unit results as merge destinations and subsequent sort owners.
+local	Battle_ResolveActionSequence|local:Battle_ResolveActionSequence:line66|y	secondUnitResult	keep	This pointer traverses the second action's unit results as presentation-copy sources.
+local	Battle_ResolveActionSequence|local:Battle_ResolveActionSequence:line67|off	commandByteOffset	keep	The original multiplication computes this command-index displacement in units of 0x1c bytes.
+local	Battle_ResolveActionSequence|local:Battle_ResolveActionSequence:line68|lp	abilityIdBase	keep	This byte pointer addresses the first command's ability word at 0xc before applying the command displacement.
+local	Battle_ResolveActionSequence|local:Battle_ResolveActionSequence:line69|nd	actionResultCursor	keep	This pointer walks the action-result chain to the last node selected for conditional release.
+local	Battle_ResolveActionSequence|local:Battle_ResolveActionSequence:line70|nx	nextActionResultNode	keep	This local receives each current node's link and terminates the original traversal at its null successor.

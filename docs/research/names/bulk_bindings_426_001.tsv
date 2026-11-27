@@ -1,0 +1,24 @@
+type	Battle_SelectAiActionForTargetUnit|type|N	AiActionSelectionCandidatePrefixView	keep	This unchanged 0x28-byte candidate prefix preserves its original target score outcome words flags and ability halfword.
+field	Battle_SelectAiActionForTargetUnit|field:N.f10|f10	targetUnit	keep	The candidate producer stores the target unit at 0x10 and the index lookup compares it against the unit key.
+field	Battle_SelectAiActionForTargetUnit|field:N.f14|f14	score	keep	The original stops selection on this nonpositive signed score and the named comparator ranks it descending.
+field	Battle_SelectAiActionForTargetUnit|field:N.f18|f18	evaluatedOutcomeFlags	keep	The builder stores the evaluated outcome word at 0x18 and the selector applies its original classification and mask tests.
+field	Battle_SelectAiActionForTargetUnit|field:N.f1c|f1c	baselineOutcomeFlags	keep	The builder stores the mode-one outcome calculation at 0x1c before deriving the evaluated outcome word.
+field	Battle_SelectAiActionForTargetUnit|field:N.f20|f20	candidateFlags	keep	The selector tests raw mask 0x108 at 0x20 while the failure wrapper preserves this word when setting 0x40.
+field	Battle_SelectAiActionForTargetUnit|field:N.h24|h24	abilityId	keep	The original halfword at 0x24 supplies the selected ability and the position-selection argument.
+field	Battle_SelectAiActionForTargetUnit|field:A.b4|b4	sourceTileX	keep	The context byte at 0x4 initializes the current-origin X coordinate passed to position selection.
+field	Battle_SelectAiActionForTargetUnit|field:A.b5|b5	sourceTileY	keep	The context byte at 0x5 initializes the current-origin Y coordinate passed to position selection.
+type	Battle_SelectAiActionForTargetUnit|type|A	AiActionSelectionSourceTilePrefixView	keep	This unchanged six-byte prefix exposes the source tile pair while retaining the first word as raw bytes.
+param	Battle_SelectAiActionForTargetUnit|param:Battle_SelectAiActionForTargetUnit|a	aiContext	keep	This context supplies the source tile pair current action list and position-selection state.
+param	Battle_SelectAiActionForTargetUnit|param:Battle_SelectAiActionForTargetUnit|b	targetUnit	keep	This target-unit key feeds lookup and position selection while the original zero-key lookup produces no match.
+param	Battle_SelectAiActionForTargetUnit|param:Battle_SelectAiActionForTargetUnit|c	secondarySortMode	keep	The original forwards this mode as the second position-sort argument after constant primary mode six.
+param	Battle_SelectAiActionForTargetUnit|param:Battle_SelectAiActionForTargetUnit|d	selectedAbilityIdOut	keep	The original success branch stores the selected ability halfword as a full word through this pointer.
+param	Battle_SelectAiActionForTargetUnit|param:Battle_SelectAiActionForTargetUnit|pe	targetTileOutAddress	keep	The original forwards this signed word carrier unchanged to the target-coordinate output pointer argument.
+param	Battle_SelectAiActionForTargetUnit|param:Battle_SelectAiActionForTargetUnit|f	originTileOut	keep	This optional pointer receives the selected origin pair or the saved reachable fallback pair.
+local	Battle_SelectAiActionForTargetUnit|local:Battle_SelectAiActionForTargetUnit:line23|l	originAndFallbackTiles	keep	The original initializes this first byte pair from the source tile and the second pair to 0xff for fallback storage.
+local	Battle_SelectAiActionForTargetUnit|local:Battle_SelectAiActionForTargetUnit:line25|idx	candidateIndex	keep	This index starts at the matching unit candidate and advances through the original next-candidate lookup.
+local	Battle_SelectAiActionForTargetUnit|local:Battle_SelectAiActionForTargetUnit:line26|r	selectionResult	keep	This signed status preserves position-selection rejection success and early-termination behavior.
+local	Battle_SelectAiActionForTargetUnit|local:Battle_SelectAiActionForTargetUnit:line27|le	forwardedTargetTileOutAddress	keep	This local preserves the signed target-output address carrier forwarded to the coordinate-writing receiver.
+local	Battle_SelectAiActionForTargetUnit|local:Battle_SelectAiActionForTargetUnit:line29|n	actionCandidate	keep	This pointer receives the indexed candidate whose score flags and ability gate position selection.
+local	Battle_SelectAiActionForTargetUnit|local:Battle_SelectAiActionForTargetUnit:line30|t2	fallbackTileX	keep	This byte reads the fallback X sentinel before the original fallback-output branch.
+local	Battle_SelectAiActionForTargetUnit|local:Battle_SelectAiActionForTargetUnit:line31|t3	fallbackTileY	keep	This byte supplies the saved fallback Y coordinate copied to the origin output.
+local	Battle_SelectAiActionForTargetUnit|local:Battle_SelectAiActionForTargetUnit:line32|fl	evaluatedOutcomeFlags	keep	This local copies the evaluated outcome word for the original classification and raw-mask tests.
