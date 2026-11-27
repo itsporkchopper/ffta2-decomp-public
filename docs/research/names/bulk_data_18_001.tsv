@@ -1,0 +1,3 @@
+data	data_0211b1fc	gMenuWidgetFirstStateFilterMask	keep	The released four-byte allocation is the first mask word read by StateMatchesFilterMask, paired through its original eight-byte stride with the following state-one field.
+data	data_0211b200	gMenuWidgetStateFilterMappingTail	keep	The existing twenty-byte suffix holds state bytes at offsets zero, eight and sixteen plus mask words at four and twelve, with every original byte and boundary retained.
+data	data_0212ee1c	gEventScriptResumeEventFileIndex	keep	The exact two-byte BSS allocation is accessed by matching unsigned-halfword getter and setter instructions, and RestoreSceneAndResumeScript forwards its value into the saved event-file selection.

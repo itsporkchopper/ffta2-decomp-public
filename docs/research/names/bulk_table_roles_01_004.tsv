@@ -1,0 +1,20 @@
+func	func_0206b7fc	ScriptBuiltin_InitializeEntrySlotWorkBuffer	keep	Frees the prior entry-slot work allocation, replaces it with a zeroed 0x38-byte buffer, and stores the pointer consumed by working-entry slot operations.
+func	func_0206bc3c	ScriptBuiltin_IsSpriteResourceRequestListEmpty	keep	Returns whether the exact sprite-request head at battle offset 0x3dd0 is null, matching SpriteResource frame and animation request producers.
+func	func_0209ca54	EventScript_OpRequestMapUnloadAndWait	keep	Selects scene-transition state four and returns wait state 26, whose transition and task handlers begin map unload and resume only after transition state zero.
+func	func_0209d85c	EventScript_Op31NoOp	keep	Original opcode 0x31 passes its operands to a BX-lr-only helper and returns the interpreter continue code without persistent changes.
+func	func_0209d878	EventScript_Op32NoOp	keep	Original opcode 0x32 passes two bytes to a BX-lr-only helper and returns the interpreter continue code without persistent changes.
+func	func_0209e260	EventScript_OpSetOrClearCurrentSceneEntryMapping	keep	Opcode 0x4d forwards the current scene resource entry and command byte to the mapping setter that preserves its zero-entry and 0xff-clear guards.
+func	func_0209e400	EventScript_OpBranchOnUnitOrSceneCondition	keep	Opcode 0x66 decodes the two predicate operands and selector, then applies its signed branch displacement only when the unit-or-scene condition succeeds.
+func	func_0209e890	EventScript_OpWaitForEffectSignaledUnit	keep	Opcode 0x5a selects the effect-signaled-unit wait state only for an accepted request, and UpdateTask compares the stored unit or sentinel against the signal getter.
+func	func_0209ea38	EventScript_Op62NoOp	keep	Original opcode slot 0x62 points to a body that only returns 0x10, which RunUntilYield treats as continue.
+func	func_0209eca8	EventScript_OpMarkEligibleUnitsForEntryPlacement	keep	Marks the filtered battle-slot units with flag 0x800, which Battle_PlaceFlaggedRosterUnitsAtEntryTiles selects and clears before placement.
+func	func_0209f340	EventScript_OpSetOrClearEntryMapping	keep	Opcode 0x8a decodes a halfword entry ID and byte mapping operation, forwards both to SetOrClearEntryMapping and continues.
+func	func_0209f3fc	EventScript_Op90NoOp	keep	Original opcode slot 0x90 points to a body that only returns the interpreter continue code 0x10.
+func	func_0209f4c8	EventScript_OpWaitForWirelessOverlayResult	keep	Returns wait state 43, whose UpdateTask branch polls the wireless overlay result, saves the nonzero result and resumes execution.
+func	func_0209f4d0	EventScript_OpBranchOnWirelessOverlayResultEquals	keep	Opcode 0x97 compares the decoded 32-bit operand with the saved wireless result and adds the signed displacement only on equality.
+func	func_0209f6a4	EventScript_OpSetOrClearMessageImageOrderAndFlag	keep	Selects the exact order-and-flag clearing thunk for a nonzero command switch or the assign-if-absent-and-set-flag helper otherwise.
+func	func_0209f9a4	EventScript_OpSetReadChunkSizeAfterPendingReads	keep	Selects chunk size 0x800 or 0x40000 and returns state 44, whose task handler waits for all pending reads before applying that size.
+func	func_0209f9e4	EventScript_OpADNoOp	keep	Original opcode slot 0xad points to a body that only returns the interpreter continue code 0x10.
+func	func_0209fb08	EventScript_OpClearUnitEntryPlacementFlag	keep	Resolves the command selector and clears flag 0x800 in the nonnull unit record, the exact flag used by entry-placement marking and consumption.
+func	func_020c1594	ScriptBuiltin_QueryUnitStatOrTileCoordinate	keep	Stores unit property 0x1d or 0x1e or battle-slot tile X or Y according to the parsed selector, leaving the prior result untouched for other selectors.
+func	func_020c2444	ScriptBuiltin_CountUnflaggedPositionGroups	keep	Tests all seven indexed position-group save flags through Dir_ReadPositionAndTestFlag and stores seven minus the number set.

@@ -1,0 +1,28 @@
+func	func_02021cdc	EfxCommon_CreateSingleTargetInstanceModeTwo	keep	EfxCommon_CreateInstance receives one copied target byte and mode 2, while the existing single-target wrapper passes mode 3.
+func	func_020249e8	BattleVisual_CreateUnitPairEffectInstanceModeThree	keep	The unit-pair script selects this instance callback alongside the mode-3 resource request and passes its handle and selected unit-slot byte.
+func	func_0203ed18	SpriteAnim_SetLayerPaletteUploadsSuppressed	keep	The setter toggles layer mask 0x20, which SpriteAnimLayer_Update tests to suppress palette uploads.
+func	func_02040350	SpriteAnim_SetUnsortedDrawEnabled	keep	The boolean inversely controls manager bit 8, whose cleared state selects list-order drawing in SpriteAnim_DrawAll subject to its event override.
+func	func_02047150	Ability_PrefersTilePairTargetCamera	keep	The original incoming ability argument reaches the visual-record query, and the predicate gates tile-pair camera calculation with a separate placement exclusion.
+func	func_0204d6dc	TextObject_SetRevealSoundEnabled	keep	The identified text object receives mask 8 at +0x148, which reveal timing checks before playing its menu sound.
+func	func_0205b654	UnitActor_PreloadAnimationsForPairedFade	keep	The two preload calls request animations 3 and 2, matching the animations switched by the paired fade-in and relocation tasks.
+func	func_02063e84	UnitActorManager_ClearUnitFlagRenderModes	keep	The manager traversal clears actor masks 0x800 and 0x1000, exactly the two unit-flag modes installed by UnitActor_ApplyUnitStateRenderFlags.
+func	func_02065efc	UnitActor_ShouldSkipGroundEffectsForUnit	keep	The predicate tests five exact unit-type IDs and directly causes UnitActor_DrawGroundEffects to return before drawing.
+func	func_0206d5e0	Battle_SetMovementTileInteractionResult	keep	The boolean sets or clears context mask 4, matching Battle_HasMovementTileInteractionResult.
+func	func_02070504	BattleResult_HasUnitFlagRemovalBits	keep	The three tested words at result +0x10 receive the removal buffer populated when opcode 0x64f clears an existing unit flag.
+func	func_02070534	BattleResult_HasUnitFlagAdditionBits	keep	The three tested words at result +0x1c receive the addition buffer populated when opcode 0x64f sets a previously absent unit flag.
+func	func_02071be8	BattleResult_HasSecondaryPresentationPhase	keep	Result mask 0x2000 marks the boundary used by BattleResult_BuildUnitPresentation and its caller to build the secondary pass.
+func	func_02075604	BattleResult_HasSelfEffectRecords	keep	The tested metadata mask 0x10 is set when calculation selects the action source unit for self effects and cleared for target records.
+func	func_02076080	BattleResult_SetAllPresentationAnimationIds	keep	The counted 0x38-byte presentation records receive the supplied halfword at their animation-ID offset consumed by BattleVisual_PresentUnitActionStep.
+func	func_02076274	BattleResult_HasRandomRelocationRequest	keep	The tested metadata mask 0x20 selects the random traversable-destination branch in Battle_ResolveActionResults.
+func	func_020762ac	BattleResult_HasBeyondUnitRelocationRequest	keep	The tested metadata mask 0x200 selects Battle_FindTraversableTileBeyondUnit with the resolver retaining its existing failure fallback.
+func	func_020762e4	BattleResult_HasNearbyRelocationRequest	keep	The tested metadata mask 0x100 selects Battle_FindNearbyTraversableUnitDestination in the result resolver.
+func	func_0207c314	BattleVisual_SelectItemEffectSequenceIndex	keep	The 0-to-1, 2-to-3 and otherwise-2 mapping supplies the item-effect mapped-sequence index in BattleVisual_RunActionAnimationEffects.
+func	func_02090140	Map_GetTileDimensions	keep	The ready-guarded query returns map width and height bytes used as tile-coordinate loop and allocation bounds.
+func	func_020967b0	EventScript_IsUnitTypeExcludedFromRandomPlacement	keep	The random placement resolver excludes zero unit type and types whose property 0x8c makes this predicate true.
+func	func_020a57e0	MenuGraphics_CopyUnitImageFromReadBuffer	keep	Original instructions copy 0x280 bytes from the indexed read-buffer image into the caller destination and optionally free and clear the read-buffer pointer.
+func	func_020c72a0	Battle_RollScaledAiActionScore	keep	The AI score callers use its percentage-scaled modulo roll, preserving the zero-scale return of one and final s16 narrowing.
+func	func_020cb1d4	SystemData_GetWorldMapAreaNodeRange	keep	The clamped eight-byte table-8 record supplies WorldMap area-node ranges and inclusive first and last node checks in entry lookup.
+func	func_020cb688	Auction_GetGroupRecord	keep	The clamped 28-byte table-27 record supplies assigned bidders and group detail fields used by AuctionSub and WorldMapMini.
+func	func_020dfca4	UiWindow_IsBattleClearSequenceAbsent	keep	The null test reads the +0x30 window pointer installed and cleared by UiWindow_HandleBattleClearSequenceMessage.
+func	func_020dfcf4	UiWindow_IsGameOverSequenceAbsent	keep	The null test reads the +0x2c window pointer installed and cleared by UiWindow_HandleGameOverSequenceMessage.
+func	func_020f513c	MenuWidget_IsEntryFlagSet	keep	The guarded entry-ID query reads saved flag ID plus 0x2e0, matching the representative-entry flag writer.

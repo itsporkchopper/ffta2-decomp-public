@@ -1,0 +1,17 @@
+func	func_020d7a9c	BattleScriptNative_WaitSpriteResourceRequests	keep	Native ID 0x709 yields while the same battle-context list populated by SpriteResource_RequestFrameGraphics remains nonempty.
+func	func_020d7ad8	BattleScriptNative_GetActionUnitByIndex	keep	Native ID 0x70a reads one index and returns the indexed action-entry unit at +0x10 or zero for a missing entry.
+func	func_020d88d4	BattleScriptNative_GetActionAbilityId	keep	Native ID 0x70d returns the action record +0x1c base ability word consumed by BattleVisual_GetEffectiveAbilityId.
+func	func_020d8990	BattleScriptNative_WasActionEffectRequested	keep	Native ID 0x749 reads the exact bridged flag set after EfxPool_CreateInstance is requested without asserting allocation success.
+func	func_020d89ac	BattleScriptNative_IsActionEffectAndActorPhaseComplete	keep	Native ID 0x74a reads the bridged phase flag set after the effect-handle wait and actor-queue drain but before later cleanup waits.
+func	func_020d89c8	BattleScriptNative_RequestCachedWeaponAnimationLayerChange	keep	Native ID 0x70f uses the first equipped weapon resource for cached layer-one replacement and updates the corresponding variant metadata.
+func	func_020d8f90	BattleScriptNative_HasMatchingActionUnitOrMissingEntry	keep	Native ID 0x753 returns one for either a missing indexed action entry or a matching entry unit within the low-nibble count.
+func	func_020d9760	BattleScriptNative_SetUnitActorSceneCaptureExcluded	keep	Native ID 0x728 toggles actor mask 0x40 that excludes its unit from the scene-color element capture roster.
+func	func_020d97c0	BattleScriptNative_SetUnitActorHideMark	keep	Native ID 0x729 toggles actor mask 0x4000 through the setter paired with UnitActor_IsHideMarked and ignores a missing actor.
+func	func_020d9c30	BattleScriptNative_QueueUnitActorPaletteTint	keep	Native ID 0x76c narrows four decoded operands into the unit actor kind-fifteen queue command consumed by Palette_AddTint.
+func	func_020d9ca0	BattleScriptNative_SetPendingActionAnimationCueFlags	keep	Native ID 0x76d writes the bridged cue halfword and sets mask 0x1000 consumed and cleared before UNPACK in the action-effects loop.
+func	func_020d9ce0	BattleScriptNative_WaitActionAnimationHandled	keep	Native ID 0x76e yields until the bridged actionAnimationHandled flag is set by the actor-animation handling path.
+func	func_02113978	EventScript_QueryUnitIsContextUnit	keep	Value-query slot 17 compares the low-byte resolved selector with the nonzero unit resolved through context selector 0x7f.
+func	func_02113ab0	EventScript_QueryItemIdIfOwned	keep	Value-query slot 25 preserves the original input when its forwarded and possibly clamped inventory lookup has positive quantity or returns minus one.
+func	func_02113b44	EventScript_HasRecordedUnitAssociation	keep	Value-query slot 30 tests the saved association low-five-bit code written from the two-unit recording path with the existing range guards.
+func	func_02113b64	EventScript_QueryRecordedUnitAssociationSelectorMatch	keep	Value-query slot 31 compares the association code plus 0xbf modulo 256 with its second operand including the absent-code 0xbf case.
+func	func_02113b90	EventScript_QueryRecordedUnitAssociationFlag	keep	Value-query slot 32 selects saved association masks 0x20, 0x40 or 0x80 recorded from the associated unit flags and otherwise returns zero.

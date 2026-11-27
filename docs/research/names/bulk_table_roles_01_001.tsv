@@ -1,0 +1,1 @@
+func	func_02113c1c	EventScript_ReadSavedByteSelectedStockItemForText	keep	Original query-table slot 34 reads saved byte three, selects one of four items from stock record 0x74 plus the reversed-index quotient, forwards that item to Text_SetPrimaryArgument and returns the preserved value.

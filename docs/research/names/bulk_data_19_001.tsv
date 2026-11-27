@@ -1,0 +1,26 @@
+data	data_0211cf34	gUiTextureNameEntryLocalizedNameStorage	keep	The complete padded key occupies whitelist slot ten and matches the named NameEntry load and lookup keys used for localized resource routing.
+data	data_0211cf3c	gUiTextureQuestLocalizedNameStorage	keep	The complete quest key occupies whitelist slot thirteen, selecting the language-code texture path through UiTexture_UsesLocalizedPath.
+data	data_0211cf44	gUiTextureInlineGraphicsLocalizedNameStorage	keep	Whitelist slot six matches the complete key loaded by Text_InitializeInlineGraphicsState and consumed by inline-graphic drawing.
+data	data_0211cf4c	gUiTextureTitleVariant2LocalizedNameStorage	keep	The complete title-variant-two key occupies whitelist slot eighteen without establishing a narrower title-screen state.
+data	data_0211cf54	gUiTextureSaveLoadLocalizedNameStorage	keep	The complete save/load resource key occupies whitelist slot sixteen without asserting a particular dialog or scene owner.
+data	data_0211cf60	gUiTextureWindowTitleLocalizedNameStorage	keep	Whitelist slot nineteen matches the complete scene window-title load and UiTexture_FindWindowTitle lookup keys.
+data	data_0211cf6c	gUiTextureItemSelectionLocalizedNameStorage	keep	Whitelist slot seventeen matches the shared item-selection keys used by ItemMenu and ItemSelect without claiming exclusive shop ownership.
+data	data_0211cf78	gUiTextureSignalOverlayLocalizedNameStorage	keep	Whitelist slot seven matches the shared scene signal key and the two-piece list-window overlay load and draw keys.
+data	data_0211cf84	gUiTextureReport4BitLocalizedNameStorage	keep	The complete report variant key in whitelist slot fourteen explicitly contains its four-bit resource distinction without proving a texture layout.
+data	data_0211cf90	gUiTexturePartyMenuEntry4BitLocalizedNameStorage	keep	Whitelist slot eight matches the PartyMenu unit-entry texture key and its original four-bit resource distinction.
+data	data_0211cf9c	gUiTextureReport8BitLocalizedNameStorage	keep	The complete report key in whitelist slot fifteen explicitly identifies the eight-bit resource variant with its original full allocation.
+data	data_0211cfa8	gUiTexturePubMenuLocalizedNameStorage	keep	The complete first pub-menu resource key occupies whitelist slot eleven without a narrower widget-owner claim.
+data	data_0211cfb4	gUiTextureBattleClearLocalizedNameStorage	keep	Whitelist slot one matches the complete keys loaded and retrieved by the battle-clear sequence routines.
+data	data_0211cfc4	gUiTextureWindowGaugeLocalizedNameStorage	keep	Whitelist slot three matches the complete shared-window gauge load and release keys.
+data	data_0211cfd4	gUiTexturePubMenuVariant2LocalizedNameStorage	keep	The complete second pub-menu resource variant occupies whitelist slot twelve without assigning a narrower widget purpose.
+data	data_0211cfe4	gUiTextureCharaMake4BitLocalizedNameStorage	keep	The complete CharaMake variant key in whitelist slot four contains its four-bit resource distinction without a storage-layout declaration.
+data	data_0211cff4	gUiTextureCharaMake8BitLocalizedNameStorage	keep	The complete CharaMake variant key in whitelist slot five contains its eight-bit resource distinction without a storage-layout declaration.
+data	data_0211d004	gUiTextureMiniWorldBackdropLocalizedNameStorage	keep	Whitelist slot nine matches the complete backdrop keys loaded by both WorldMapMini and Auction.
+data	data_0211d014	gUiTextureBattleStatusLocalizedNameStorage	keep	Whitelist slot two matches the battle-status keys loaded by Scene and used by map-highlight and cursor geometry consumers.
+data	data_0211d028	gUiTextureAuctionFoundation4BitLocalizedNameStorage	keep	Whitelist slot zero matches the complete four-bit foundation keys loaded by Auction and AuctionSub.
+data	data_0211e110	gResourceLoadLocalizedTextArchiveSelector4PathFormatStorage	keep	Text-path slot four formats the numeric language index for the packed archive paired with the loaded selector-one index buffer.
+data	data_0211e130	gResourceLoadLocalizedQuestTextArchivePathFormatStorage	keep	Text-path slot three formats the quest-family archive path opened with the index buffer loaded through selector zero.
+data	data_0211e150	gResourceLoadLocalizedFreePaperTextArchivePathFormatStorage	keep	Text-path slot five formats the free-paper-family archive path opened with the index buffer loaded through selector two.
+data	data_0211e174	gResourceLoadLocalizedTextIndexSelector1PathFormatStorage	keep	Text-path slot one formats the numeric-language index path whose buffer supplies selector-four packed-archive access.
+data	data_0211e198	gResourceLoadLocalizedQuestTextIndexPathFormatStorage	keep	Text-path slot zero formats the quest-family index path whose buffer supplies the corresponding selector-three archive.
+data	data_0211e1bc	gResourceLoadLocalizedFreePaperTextIndexPathFormatStorage	keep	Text-path slot two formats the free-paper-family index path whose buffer supplies the corresponding selector-five archive.
