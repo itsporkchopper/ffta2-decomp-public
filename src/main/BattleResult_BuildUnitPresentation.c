@@ -5,7 +5,7 @@
 extern s32 Unit_TestFlag(u32 id, u32 k);
 extern s32 Battle_FindUnitFollowupAction(u32 a, u32 id);
 extern s32 abs(s32 a);
-extern s32 func_020758a4(u32 a, u32 b);
+extern s32 BattleResult_UsesBasicAttackResourceRecovery(u32 a, u32 b);
 extern s16 BattleCalc_CallFunction(void *p, u32 a, u32 b, const void *c, u32 d, u32 e, u32 f, u32 g, u32 h);
 extern void MI_CpuCopy8(void *d, void *s, u32 n);
 extern u32 BattleResult_GetOutcomeFlags(void *a, s32 n);
@@ -112,7 +112,7 @@ body:
             k = ((IX *)&out->h8)->idx;
             out->a[k].v = abs(out->a[k].v);
         }
-        if (a13 == 0 && a9 != 0 && func_020758a4(a12, a11) != 0) {
+        if (a13 == 0 && a9 != 0 && BattleResult_UsesBasicAttackResourceRecovery(a12, a11) != 0) {
             if (e->w0 & 4) {
                 BattleCalc_CallFunction(g + 0x6c + 0xc400, 0, 0x11, gBattleResultFirstValueChannelOperationArgumentFormat, id, a9, 0x31f, 0, abs(out->a[((IX *)&out->h8)->idx].v));
                 out->h8 |= 0x200;

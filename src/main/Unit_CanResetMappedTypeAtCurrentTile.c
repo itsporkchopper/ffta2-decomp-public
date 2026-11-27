@@ -8,7 +8,7 @@ extern s32 Unit_CalculateDerivedProperty(s32, s32, s32);
 
 typedef struct { u8 y, x; } XY;
 
-s32 func_020986d0(s32 a)
+s32 Unit_CanResetMappedTypeAtCurrentTile(s32 a)
 {
     XY p;
     u32 r, m;

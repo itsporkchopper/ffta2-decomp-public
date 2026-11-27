@@ -4,22 +4,22 @@
 
 typedef struct {
     u8 pad0[0x1dc];
-    u16 f1dc;
-    u16 f1de;
-    s32 f1e0;
+    u16 releaseFadeDurationTicks;
+    u16 releaseFadeRemainingTicks;
+    s32 releaseFadeAlphaMultiplierFx12;
     u8 pad1[0x8];
     u8 f1ec_0 : 2;
-    u8 flag2 : 1;
-    u8 flag3 : 1;
+    u8 releaseOtherCommandsFadeActive : 1;
+    u8 releaseMatchingCommandsFadeActive : 1;
     u8 pad2[3];
     s32 f1f0;
     s32 f1f4;
     s32 releaseSerial;
-} G;
-typedef struct { void *sequences[16]; s32 f40; s32 f44; } H;
-extern G *gEfxCurrentInstance;
-extern H *gEfxCurrentSequenceSlots;
-extern struct { u32 f0; u32 f4; } *gEfxCurrentNodeContext;
+} EfxSequenceReleaseInstanceAccessView;
+typedef struct { void *sequences[16]; s32 wholeUpdateAccumulator; s32 updateAccumulatorFx12; } EfxSequenceSlotClockView;
+extern EfxSequenceReleaseInstanceAccessView *gEfxCurrentInstance;
+extern EfxSequenceSlotClockView *gEfxCurrentSequenceSlots;
+extern struct { u32 nodeUpdateTickCounter; u32 activeNodeHeadAddress; } *gEfxCurrentNodeContext;
 extern void EfxSequence_ReleaseCommandsExceptSerial(void *, s32);
 extern void EfxSequence_ReleaseCommandBySerial(void *, s32);
 extern s32 _s32_div_f(s32, s32);
@@ -28,72 +28,72 @@ extern s32 EfxSequence_Update(void *, s32);
 extern void EfxSequence_ClearCommands(void *);
 extern void Mem_FreeAny(void *);
 
-#define GP (*(G **)g)
-#define GG ((G *)g)
+#define GP (*(EfxSequenceReleaseInstanceAccessView **)g)
+#define GG ((EfxSequenceReleaseInstanceAccessView *)g)
 
-BOOL Efx_UpdateSequenceContexts(s32 deltaInput)
+BOOL Efx_UpdateSequenceContexts(s32 deltaFx12)
 {
     void *g;
-    s32 i;
-    s32 delta;
+    s32 sequenceSlotIndex;
+    s32 updateDeltaFx12;
     s32 hasWork;
-    delta = deltaInput;
+    updateDeltaFx12 = deltaFx12;
     g = &gEfxCurrentInstance;
     hasWork = 0;
-    if (GP->flag2) {
-        GP->f1de -= delta >> 12;
-        if (GP->f1de == 0) {
-            i = hasWork;
+    if (GP->releaseOtherCommandsFadeActive) {
+        GP->releaseFadeRemainingTicks -= updateDeltaFx12 >> 12;
+        if (GP->releaseFadeRemainingTicks == 0) {
+            sequenceSlotIndex = hasWork;
             goto c1;
 b1:
-            if (gEfxCurrentSequenceSlots->sequences[i]) EfxSequence_ReleaseCommandsExceptSerial(gEfxCurrentSequenceSlots->sequences[i], (s16)GP->releaseSerial);
-            i++;
+            if (gEfxCurrentSequenceSlots->sequences[sequenceSlotIndex]) EfxSequence_ReleaseCommandsExceptSerial(gEfxCurrentSequenceSlots->sequences[sequenceSlotIndex], (s16)GP->releaseSerial);
+            sequenceSlotIndex++;
 c1:
-            if (i < 16) goto b1;
-            gEfxCurrentInstance->flag2 = 0;
+            if (sequenceSlotIndex < 16) goto b1;
+            gEfxCurrentInstance->releaseOtherCommandsFadeActive = 0;
         } else {
-            GP->f1e0 = GP->f1de << 12;
+            GP->releaseFadeAlphaMultiplierFx12 = GP->releaseFadeRemainingTicks << 12;
             g = GP;
-            GG->f1e0 = _s32_div_f(GG->f1e0, GG->f1dc);
+            GG->releaseFadeAlphaMultiplierFx12 = _s32_div_f(GG->releaseFadeAlphaMultiplierFx12, GG->releaseFadeDurationTicks);
         }
     }
     g = &gEfxCurrentInstance;
-    if (GP->flag3) {
-        GP->f1de -= delta >> 12;
-        if (GP->f1de == 0) {
-            i = 0;
+    if (GP->releaseMatchingCommandsFadeActive) {
+        GP->releaseFadeRemainingTicks -= updateDeltaFx12 >> 12;
+        if (GP->releaseFadeRemainingTicks == 0) {
+            sequenceSlotIndex = 0;
             goto c2;
 b2:
-            if (gEfxCurrentSequenceSlots->sequences[i]) EfxSequence_ReleaseCommandBySerial(gEfxCurrentSequenceSlots->sequences[i], (s16)GP->releaseSerial);
-            i++;
+            if (gEfxCurrentSequenceSlots->sequences[sequenceSlotIndex]) EfxSequence_ReleaseCommandBySerial(gEfxCurrentSequenceSlots->sequences[sequenceSlotIndex], (s16)GP->releaseSerial);
+            sequenceSlotIndex++;
 c2:
-            if (i < 16) goto b2;
-            gEfxCurrentInstance->flag3 = 0;
+            if (sequenceSlotIndex < 16) goto b2;
+            gEfxCurrentInstance->releaseMatchingCommandsFadeActive = 0;
         } else {
-            GP->f1e0 = GP->f1de << 12;
+            GP->releaseFadeAlphaMultiplierFx12 = GP->releaseFadeRemainingTicks << 12;
             g = GP;
-            GG->f1e0 = _s32_div_f(GG->f1e0, GG->f1dc);
+            GG->releaseFadeAlphaMultiplierFx12 = _s32_div_f(GG->releaseFadeAlphaMultiplierFx12, GG->releaseFadeDurationTicks);
         }
     }
-    EfxNode_UpdateAll(delta);
-    i = 0;
-    gEfxCurrentSequenceSlots->f44 = (s32)(((u32)gEfxCurrentSequenceSlots->f44 + (u32)delta) & 0x7fffffffu);
+    EfxNode_UpdateAll(updateDeltaFx12);
+    sequenceSlotIndex = 0;
+    gEfxCurrentSequenceSlots->updateAccumulatorFx12 = (s32)(((u32)gEfxCurrentSequenceSlots->updateAccumulatorFx12 + (u32)updateDeltaFx12) & 0x7fffffffu);
     goto c3;
 b3:
-    if (gEfxCurrentSequenceSlots->sequences[i] != 0) {
-        if (EfxSequence_Update(gEfxCurrentSequenceSlots->sequences[i], delta) == 0) {
-            EfxSequence_ClearCommands(gEfxCurrentSequenceSlots->sequences[i]);
-            Mem_FreeAny(gEfxCurrentSequenceSlots->sequences[i]);
-            gEfxCurrentSequenceSlots->sequences[i] = 0;
+    if (gEfxCurrentSequenceSlots->sequences[sequenceSlotIndex] != 0) {
+        if (EfxSequence_Update(gEfxCurrentSequenceSlots->sequences[sequenceSlotIndex], updateDeltaFx12) == 0) {
+            EfxSequence_ClearCommands(gEfxCurrentSequenceSlots->sequences[sequenceSlotIndex]);
+            Mem_FreeAny(gEfxCurrentSequenceSlots->sequences[sequenceSlotIndex]);
+            gEfxCurrentSequenceSlots->sequences[sequenceSlotIndex] = 0;
             hasWork = 1;
         } else {
             hasWork = 1;
         }
     }
-    i++;
+    sequenceSlotIndex++;
 c3:
-    if (i < 16) goto b3;
-    gEfxCurrentSequenceSlots->f40 = gEfxCurrentSequenceSlots->f44 >> 12;
-    if (gEfxCurrentNodeContext->f4 != 0) hasWork = 1;
+    if (sequenceSlotIndex < 16) goto b3;
+    gEfxCurrentSequenceSlots->wholeUpdateAccumulator = gEfxCurrentSequenceSlots->updateAccumulatorFx12 >> 12;
+    if (gEfxCurrentNodeContext->activeNodeHeadAddress != 0) hasWork = 1;
     return hasWork != 0;
 }

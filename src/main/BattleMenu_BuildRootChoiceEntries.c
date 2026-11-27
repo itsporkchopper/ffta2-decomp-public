@@ -6,7 +6,7 @@ extern u32 Msg_GetString(u32 a, s32 b, s32 c);
 extern void Unit_GetTilePosition(u32 a, u8 *b, u8 *c);
 extern s32 SaveData_GetTileFlagsAtPosition(u32 a, u32 b);
 extern s32 SaveData_GetTileFlagGridPrefixByte(s32 a);
-extern s32 func_020986d0(u32 a);
+extern s32 Unit_CanResetMappedTypeAtCurrentTile(u32 a);
 extern s32 Unit_IsType34WithAllowedAdjacentTypeRange5CTo61Target(u32 a);
 extern s32 Unit_TestFlagSafe(u32 a, s32 b);
 extern s32 SaveData_GetFlag(s32 a);
@@ -55,7 +55,7 @@ s32 BattleMenu_BuildRootChoiceEntries(S *self, A *a, u8 *b)
         s32 v;
         Unit_GetTilePosition(self->f7c, &pr1, &pr0);
         r4 = (SaveData_GetTileFlagsAtPosition(pr1, pr0) >> 3) & 0xf;
-        if (func_020986d0(self->f7c) != 0) {
+        if (Unit_CanResetMappedTypeAtCurrentTile(self->f7c) != 0) {
             r4 = 0xd;
         } else if (Unit_IsType34WithAllowedAdjacentTypeRange5CTo61Target(self->f7c) != 0) {
             r4 = 0xe;

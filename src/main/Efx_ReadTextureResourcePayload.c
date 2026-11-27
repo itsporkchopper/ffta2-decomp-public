@@ -2,91 +2,91 @@
 
 typedef struct {
     u8 pad0[0xa0];
-    u8 a0, a1, a2;
-    u8 fl : 1;
-    u16 a4, a6, a8, aa;
+    u8 payloadFormatCode, a1, paletteSizeCode;
+    u8 borrowsPayloadData : 1;
+    u16 textureWidth, textureHeight, a8, aa;
     u8 pad2[4];
-    u32 b0, b4;
+    u32 textureDataAddress, paletteDataAddress;
     u8 pad3[0xc4 - 0xb8];
-    u32 c4;
-} N;
+    u32 textureFormat;
+} EfxTexturePayloadAccessView;
 
 typedef struct {
     u8 pad[2];
     u8 lo : 3;
-    u8 bit : 1;
-} G;
+    u8 borrowTexturePayloadData : 1;
+} EfxTexturePayloadBorrowFlagView;
 
-extern G *gEfxCurrentResourceGroup;
-extern void Efx_ReleaseTextureResourcePayload(N *);
+extern EfxTexturePayloadBorrowFlagView *gEfxCurrentResourceGroup;
+extern void Efx_ReleaseTextureResourcePayload(EfxTexturePayloadAccessView *);
 extern void MI_CpuCopy8(void *, void *, u32);
 extern u32 Mem_AllocByCategory(u32, u32);
 extern u32 Mem_GetLargestAllocatableSize(u32);
-extern s32 Efx_QueueTextureResourceUploads(N *);
+extern s32 Efx_QueueTextureResourceUploads(EfxTexturePayloadAccessView *);
 
 #pragma opt_propagation off
 #pragma opt_lifetimes off
-u8 *Efx_ReadTextureResourcePayload(N *n, s8 *p0) {
-    s8 *p;
-    u32 sz;
-    s32 t;
-    Efx_ReleaseTextureResourcePayload(n);
-    t = *p0;
-    p = p0 + 1;
-    n->a0 = t;
-    if ((t & 0xff) == 0xff) goto end;
-    n->a2 = p[1];
-    MI_CpuCopy8(p + 3, &n->a4, 2);
-    MI_CpuCopy8(p + 5, &n->a6, 2);
-    MI_CpuCopy8(p + 7, &n->a8, 2);
-    MI_CpuCopy8(p + 9, &n->aa, 2);
-    p += 0xf;
-    if (gEfxCurrentResourceGroup->bit != 0) n->fl = 1;
-    else n->fl = 0;
-    if (n->a2 != 0) {
-        switch (n->a0) {
-        case 0: case 0x80: sz = n->a2 << 6; break;
-        case 1: case 0x81: sz = n->a2 << 10; break;
-        case 6: case 7: case 8: sz = n->a2 << 1; break;
+u8 *Efx_ReadTextureResourcePayload(EfxTexturePayloadAccessView *textureResource, s8 *payload) {
+    s8 *payloadCursor;
+    u32 payloadBlockByteCount;
+    s32 sourceFormatCode;
+    Efx_ReleaseTextureResourcePayload(textureResource);
+    sourceFormatCode = *payload;
+    payloadCursor = payload + 1;
+    textureResource->payloadFormatCode = sourceFormatCode;
+    if ((sourceFormatCode & 0xff) == 0xff) goto end;
+    textureResource->paletteSizeCode = payloadCursor[1];
+    MI_CpuCopy8(payloadCursor + 3, &textureResource->textureWidth, 2);
+    MI_CpuCopy8(payloadCursor + 5, &textureResource->textureHeight, 2);
+    MI_CpuCopy8(payloadCursor + 7, &textureResource->a8, 2);
+    MI_CpuCopy8(payloadCursor + 9, &textureResource->aa, 2);
+    payloadCursor += 0xf;
+    if (gEfxCurrentResourceGroup->borrowTexturePayloadData != 0) textureResource->borrowsPayloadData = 1;
+    else textureResource->borrowsPayloadData = 0;
+    if (textureResource->paletteSizeCode != 0) {
+        switch (textureResource->payloadFormatCode) {
+        case 0: case 0x80: payloadBlockByteCount = textureResource->paletteSizeCode << 6; break;
+        case 1: case 0x81: payloadBlockByteCount = textureResource->paletteSizeCode << 10; break;
+        case 6: case 7: case 8: payloadBlockByteCount = textureResource->paletteSizeCode << 1; break;
         default: return 0;
         }
-        if (n->fl) {
-            n->b4 = (u32)p;
-            p += sz;
+        if (textureResource->borrowsPayloadData) {
+            textureResource->paletteDataAddress = (u32)payloadCursor;
+            payloadCursor += payloadBlockByteCount;
         } else {
-            n->b4 = Mem_AllocByCategory(sz, 2);
-            MI_CpuCopy8(p, (void *)n->b4, sz);
-            p += sz;
+            textureResource->paletteDataAddress = Mem_AllocByCategory(payloadBlockByteCount, 2);
+            MI_CpuCopy8(payloadCursor, (void *)textureResource->paletteDataAddress, payloadBlockByteCount);
+            payloadCursor += payloadBlockByteCount;
         }
     }
-    switch (n->a0) {
-    case 0: sz = (s32)((u32)n->a4 * n->a6) / 2; break;
-    case 1: case 6: case 7: sz = (u32)n->a4 * n->a6; break;
-    case 8: sz = (s32)((u32)n->a4 * n->a6) / 4; break;
-    case 0x80: sz = (u32)n->a4 * n->a6 * 4; break;
-    case 0x81: sz = (u32)n->a4 * n->a6 * 4; break;
-    case 2: sz = (u32)n->a4 * n->a6 * 2; break;
-    case 3: sz = (u32)n->a4 * n->a6 * 3; break;
-    case 4: sz = (u32)n->a4 * n->a6 * 4; break;
+    switch (textureResource->payloadFormatCode) {
+    case 0: payloadBlockByteCount = (s32)((u32)textureResource->textureWidth * textureResource->textureHeight) / 2; break;
+    case 1: case 6: case 7: payloadBlockByteCount = (u32)textureResource->textureWidth * textureResource->textureHeight; break;
+    case 8: payloadBlockByteCount = (s32)((u32)textureResource->textureWidth * textureResource->textureHeight) / 4; break;
+    case 0x80: payloadBlockByteCount = (u32)textureResource->textureWidth * textureResource->textureHeight * 4; break;
+    case 0x81: payloadBlockByteCount = (u32)textureResource->textureWidth * textureResource->textureHeight * 4; break;
+    case 2: payloadBlockByteCount = (u32)textureResource->textureWidth * textureResource->textureHeight * 2; break;
+    case 3: payloadBlockByteCount = (u32)textureResource->textureWidth * textureResource->textureHeight * 3; break;
+    case 4: payloadBlockByteCount = (u32)textureResource->textureWidth * textureResource->textureHeight * 4; break;
     case 0xff: goto end;
     default: goto end;
     }
-    if (n->fl) {
-        n->b0 = (u32)p;
-        p += sz;
+    if (textureResource->borrowsPayloadData) {
+        textureResource->textureDataAddress = (u32)payloadCursor;
+        payloadCursor += payloadBlockByteCount;
     } else {
-        if (sz > Mem_GetLargestAllocatableSize(5)) n->b0 = Mem_AllocByCategory(sz, 0);
-        else n->b0 = Mem_AllocByCategory(sz, 2);
-        MI_CpuCopy8(p, (void *)n->b0, sz);
-        p += sz;
+        if (payloadBlockByteCount > Mem_GetLargestAllocatableSize(5)) textureResource->textureDataAddress = Mem_AllocByCategory(payloadBlockByteCount, 0);
+        else textureResource->textureDataAddress = Mem_AllocByCategory(payloadBlockByteCount, 2);
+        MI_CpuCopy8(payloadCursor, (void *)textureResource->textureDataAddress, payloadBlockByteCount);
+        payloadCursor += payloadBlockByteCount;
     }
-    switch (n->a0) {
-    case 6: n->c4 = 6; break;
-    case 7: n->c4 = 1; break;
-    case 8: n->c4 = 5; break;
-    default: n->c4 = 0; break;
+    switch (textureResource->payloadFormatCode) {
+    case 6: textureResource->textureFormat = 6; break;
+    case 7: textureResource->textureFormat = 1; break;
+    case 8: textureResource->textureFormat = 5; break;
+    default: textureResource->textureFormat = 0; break;
     }
-    Efx_QueueTextureResourceUploads(n);
+    Efx_QueueTextureResourceUploads(textureResource);
 end:
-    return p;
+    return payloadCursor;
 }
