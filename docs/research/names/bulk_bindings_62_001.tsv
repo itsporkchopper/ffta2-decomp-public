@@ -1,0 +1,26 @@
+type	EfxNode_Initialize|type|E	EfxElementPoolLinkPrefix	keep	This 0x1c-byte prefix exposes the kind byte and previous and next links at +0x14 and +0x18 within each larger allocated element.
+type	EfxNode_Initialize|type|Kd	EfxElementKindResourcePrefix	keep	This partial resource view exposes only the kind byte at +0x44 that selects the original pool stride and entry kind tags.
+type	EfxNode_Initialize|type|S6c	EfxSequenceAttachmentPlaybackView	keep	This sequence projection exposes the signed one-bit attachment-playback state copied through the original narrowing into the node.
+type	EfxNode_Initialize|type|O	EfxNodeInitializationStateView	keep	This private initialization view covers the original identities, resources, counters and list fields through +0x10b without claiming the whole 0x13c-byte node.
+type	EfxNode_Initialize|type|Sc	EfxCommandContextIndexPrefix	keep	This command-context prefix exposes the signed byte at +0xc read by the original no-source-element branch.
+field	EfxNode_Initialize|field:Kd.k|k	elementKind	keep	The original resource kind byte selects each allocation stride and is written into every corresponding element kind tag.
+field	EfxNode_Initialize|field:S6c.b0|b0	attachmentPlaybackEnabled	keep	EfxSequence_Init sets this signed bit when the descriptor enables the nonzero attachment command and node initialization copies its original narrowed value.
+field	EfxNode_Initialize|field:O.f8|f8	owningInstanceAddress	keep	The original stores the current instance pointer word here after resetting the node within that instance node context.
+field	EfxNode_Initialize|field:O.f0e|f0e	commandEntryId	keep	The original byte store receives the activation entry identity that EfxNode_Find compares with the compound key and resource ID.
+field	EfxNode_Initialize|field:O.f14|f14	elementCapacity	keep	The unsigned resource halfword copied here determines each pool allocation and clear size and bounds both link-initialization macros.
+field	EfxNode_Initialize|field:O.f16|f16	sequentialEmissionIndex	keep	The reset clears this halfword and discrete radial and point-table emission increment it with the original narrowing and wrap tests.
+field	EfxNode_Initialize|field:O.f18|f18	emittedElementCount	keep	The emitter increments this word before using count minus one for per-emission curve accumulation and reset clears it.
+field	EfxNode_Initialize|field:O.f1c|f1c	emissionLifetimeTicks	keep	The scheduled caller supplies end-minus-start ticks or zero and node update tests the corresponding Fx12 threshold before new emission.
+field	EfxNode_Initialize|field:O.ff4|ff4	elementPoolStorage	keep	The macros store the allocation base here and node reset or release frees that pool independently of its list-head aliases.
+field	EfxNode_Initialize|field:O.ff8|ff8	activeElementHead	keep	The emitter inserts active elements at this head and release, update and forward drawing maintain or traverse the same list.
+field	EfxNode_Initialize|field:O.ffc|ffc	freeElementHead	keep	The macros initialize this pointer to the pool base and emission pops it while element release prepends returned elements to it.
+field	EfxNode_Initialize|field:O.f100|f100	activeElementTail	keep	The macros clear this tail and emission or release maintains it for the original reverse-order draw traversal.
+field	EfxNode_Initialize|field:O.f109|f109	suppressNewEmission	keep	After updating active elements node update tests this byte and returns without emitting new elements when it is nonzero.
+field	EfxNode_Initialize|field:O.b2|b2	sequenceAttachmentPlaybackEnabled	keep	The no-source-element branch copies the sequence signed attachment-playback bit into this unsigned node bit while reset clears it.
+param	EfxNode_Initialize|param:EfxNode_Initialize|o	node	keep	This parameter becomes gEfxCurrentNode and every captured o occurrence in POOL and POOLP refers to this same node binding.
+param	EfxNode_Initialize|param:EfxNode_Initialize|a3	emissionLifetimeTicks	keep	The scheduled activation forwards end tick minus start tick or zero here and the original stores it for the node emission-limit test.
+param	EfxNode_Initialize|param:EfxNode_Initialize|a6	commandEntryId	keep	The scheduled activation forwards its command entry identity here and the original narrows it into the byte matched by EfxNode_Find.
+local	EfxNode_Initialize|local:EfxNode_Initialize:line59|base	elementPoolBase	keep	The declaration in the POOL definition supplies the captured allocation base for all its kind-specific expansions without changing their block scopes.
+local	EfxNode_Initialize|local:EfxNode_Initialize:line70|off	elementByteOffset	keep	The declaration inside the POOL body computes the entry byte offset used for both link writes across all its expansions.
+local	EfxNode_Initialize|local:EfxNode_Initialize:line93|base	elementPoolBase	keep	This separate POOLP declaration holds its allocation base and its inline index-times-stride link expressions retain the same binding.
+local	EfxNode_Initialize|local:EfxNode_Initialize:line127|i	elementIndex	keep	The original function-local index is captured by both macros for capacity-bounded iteration while their token-pasted labels and arguments remain unchanged.

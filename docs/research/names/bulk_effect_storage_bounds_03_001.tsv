@@ -1,0 +1,1 @@
+data	data_02128780	gEfxInstanceRotationOffsetSnapshot	keep	Conditional on cut 0x0212878c, the original copies instance +0x1a4 rotation-offset XYZ into this twelve-byte snapshot or clears it through data_0212876c +0x14/+0x18/+0x1c while preserving the full sixteen-byte copy across the anonymous four-byte tail without asserting a BSS reader.
