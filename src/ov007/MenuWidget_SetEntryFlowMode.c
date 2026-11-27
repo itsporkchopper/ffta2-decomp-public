@@ -1,6 +1,6 @@
 #include "types.h"
-extern u32 data_ov007_02142970[];
+extern u32 gMenuWidgetResourceSource[];
 void MenuWidget_SetEntryFlowMode(u32 v)
 {
-    data_ov007_02142970[1] = v;
+    gMenuWidgetResourceSource[1] = v;
 }

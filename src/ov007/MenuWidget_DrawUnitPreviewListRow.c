@@ -65,7 +65,7 @@ typedef struct {
     u16 renderDepth;
 } MenuWidgetPreviewRenderAccess;
 extern u16 gMenuWidgetUnitPreviewIndicatorElementIds[];
-extern u8 data_ov007_02142970[];
+extern u8 gMenuWidgetResourceSource[];
 extern MenuWidgetPreviewElementAccess *UiElement_FindById(void *elements, u32 elementId);
 extern void UiElement_SetVisibleWithChildren(void *element, u8 visible);
 extern u32 Unit_GetProperty(u32 unit, u32 propertyId);
@@ -126,7 +126,7 @@ u32 MenuWidget_DrawUnitPreviewListRow(MenuWidgetUnitPreviewRowAccess *window, vo
             textElement->y = emptyTextAnchor->y;
             if (MenuWidget_IsEntryInStatesFiveSixEightTenToTwelveOrFourteen(entry->entryId) != 0) {
                 UiText_SetMessage(textElement, 0x430f, r7);
-            } else if (data_ov007_02142970[0] == 2) {
+            } else if (gMenuWidgetResourceSource[0] == 2) {
                 UiText_SetMessage(textElement, 0x42a3, r7);
             } else {
                 textElement->visible = 0;

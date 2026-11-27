@@ -10,7 +10,7 @@ extern u32 MenuWidget_GetCompositeListView(u32 a);
 extern void MenuWidget_BuildPresetListSelectionRecords(G *g, u32 m);
 extern void MenuWidget_SortHalfwordContentList(E *e, u32 a, u32 b);
 extern void MenuWidget_SortByteContentList(E *e, u32 a, u32 b);
-extern u8 data_ov007_02142970[];
+extern u8 gMenuWidgetResourceSource[];
 
 void MenuWidget_RebuildAndSortContentLists(u8 *p, u16 *arr)
 {
@@ -18,7 +18,7 @@ void MenuWidget_RebuildAndSortContentLists(u8 *p, u16 *arr)
     s32 i;
     u32 m;
     m = p[0x84];
-    if (data_ov007_02142970[0] == 0) {
+    if (gMenuWidgetResourceSource[0] == 0) {
         r = MenuWidget_GetHostListView(m);
     } else {
         r = MenuWidget_GetCompositeListView(m);

@@ -19,7 +19,7 @@ typedef struct Obj {
 
 typedef struct Arr { u16 h[8]; } Arr;
 
-extern u8 data_ov007_02142970;
+extern u8 gMenuWidgetResourceSource;
 extern Arr gMenuWidgetNumberRowTransitionStorage;
 extern void *MenuWidget_GetTimedEntryFlowLayoutResource(void);
 extern void *MenuWidget_GetGridContentFlowLayoutResource(void);
@@ -52,7 +52,7 @@ u32 MenuWidget_HandleNumberRowMessage(Obj *o, u32 *ev)
         s32 box[4];
         Arr arr;
         o->f7c = 7;
-        switch (data_ov007_02142970) {
+        switch (gMenuWidgetResourceSource) {
         case 0:
             v = MenuWidget_GetTimedEntryFlowLayoutResource();
             break;

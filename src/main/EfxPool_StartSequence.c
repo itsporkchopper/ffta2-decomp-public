@@ -1,63 +1,63 @@
 #pragma opt_propagation off
 #include "types.h"
 
-typedef struct H {
-    u32 idx : 6;
-    u32 mid : 22;
-    u32 f : 4;
-} H;
+typedef struct EfxPoolSequenceStartHandleBits {
+    u32 slotIndex : 6;
+    u32 handleGeneration : 22;
+    u32 handleType : 4;
+} EfxPoolSequenceStartHandleBits;
 
-typedef struct N {
-    u32 w0;
-    u32 w4;
-    u32 w8;
+typedef struct EfxPoolSequenceStartEntryView {
+    u32 handle;
+    u32 resourceGroupAddress;
+    u32 instanceAddress;
     u32 pad[2];
-    u16 h14;
+    u16 resourceId;
     u8 b16;
     u8 b17;
-    struct N *next;
-    struct N *prev;
+    struct EfxPoolSequenceStartEntryView *next;
+    struct EfxPoolSequenceStartEntryView *prev;
     u32 pad2[2];
-} N;
+} EfxPoolSequenceStartEntryView;
 
 typedef struct {
-    N t[16];
-} G;
+    EfxPoolSequenceStartEntryView entries[16];
+} EfxPoolSequenceStartTableView;
 
-extern G gEfxPoolEntryAndLoadStatePrefix;
+extern EfxPoolSequenceStartTableView gEfxPoolEntryAndLoadStatePrefix;
 extern s32 Efx_StartInstanceSequence(u32, s32);
 
-static inline N *find(u32 w)
+static inline EfxPoolSequenceStartEntryView *find(u32 handle)
 {
-    N *n;
-    H *h = (H *)&w;
-    if (h->idx >= 16) {
-        n = 0;
+    EfxPoolSequenceStartEntryView *entry;
+    EfxPoolSequenceStartHandleBits *handleBits = (EfxPoolSequenceStartHandleBits *)&handle;
+    if (handleBits->slotIndex >= 16) {
+        entry = 0;
     } else {
-        n = &gEfxPoolEntryAndLoadStatePrefix.t[h->idx];
-        if (n->w0 != w) {
-            n = 0;
+        entry = &gEfxPoolEntryAndLoadStatePrefix.entries[handleBits->slotIndex];
+        if (entry->handle != handle) {
+            entry = 0;
         }
     }
-    return n;
+    return entry;
 }
 
-BOOL EfxPool_StartSequence(u32 h, s32 k)
+BOOL EfxPool_StartSequence(u32 handle, s32 sequenceSelector)
 {
-    N *n;
+    EfxPoolSequenceStartEntryView *entry;
 
-    if (k <= 0) {
+    if (sequenceSelector <= 0) {
         return 0;
     }
-    if (k >= 11) {
+    if (sequenceSelector >= 11) {
         return 0;
     }
-    n = find(h);
-    if (n == 0) {
+    entry = find(handle);
+    if (entry == 0) {
         return 0;
     }
-    if (n->w8 == 0) {
+    if (entry->instanceAddress == 0) {
         return 0;
     }
-    { s32 fl; fl = Efx_StartInstanceSequence(n->w8, k) == 0 ? 0 : (fl = 0, 1); return fl; }
+    { s32 sequenceStartResult; sequenceStartResult = Efx_StartInstanceSequence(entry->instanceAddress, sequenceSelector) == 0 ? 0 : (sequenceStartResult = 0, 1); return sequenceStartResult; }
 }

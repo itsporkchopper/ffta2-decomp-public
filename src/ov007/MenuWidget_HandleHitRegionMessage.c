@@ -19,7 +19,7 @@ typedef struct MenuWidgetHitRegionWindowView {
 
 typedef struct MenuWidgetTransitionStorage { u16 descriptorStorage[8]; } MenuWidgetTransitionStorage;
 
-extern u8 data_ov007_02142970;
+extern u8 gMenuWidgetResourceSource;
 extern MenuWidgetTransitionStorage gMenuWidgetHitRegionTransitionStorage;
 extern void *MenuWidget_GetTimedEntryFlowLayoutResource(void);
 extern void *MenuWidget_GetGridContentFlowLayoutResource(void);
@@ -47,7 +47,7 @@ u32 MenuWidget_HandleHitRegionMessage(MenuWidgetHitRegionWindowView *window, u32
         s32 hitRect[4];
         MenuWidgetTransitionStorage transitions;
         window->f7c = 8;
-        switch (data_ov007_02142970) {
+        switch (gMenuWidgetResourceSource) {
         case 0:
             layoutResource = MenuWidget_GetTimedEntryFlowLayoutResource();
             break;

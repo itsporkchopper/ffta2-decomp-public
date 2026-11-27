@@ -46,7 +46,7 @@ extern u32 Stub_ReturnZero(MenuWidgetListWindowView *o, u32 a);
 extern void *MenuWidget_GetTimedEntryFlowLayoutResource(void);
 extern void *MenuWidget_GetGridContentFlowLayoutResource(void);
 extern void *ClanPub_GetResource(void);
-extern u8 data_ov007_02142970[];
+extern u8 gMenuWidgetResourceSource[];
 extern MenuWidgetTransitionChunk gMenuWidgetListTransitionPrefixStorage[];
 extern void MenuWidget_DrawListRow(void);
 
@@ -64,7 +64,7 @@ u32 MenuWidget_HandleListMessage(MenuWidgetListWindowView *window, u32 *message)
         if (window) {
             UiElements_SetTextBufferSlotBlockCount(window->f94 - 0x70, 0x3e);
         }
-        switch (data_ov007_02142970[0]) {
+        switch (gMenuWidgetResourceSource[0]) {
         case 0:
             layoutResource = MenuWidget_GetTimedEntryFlowLayoutResource();
             break;
@@ -131,7 +131,7 @@ u32 MenuWidget_HandleListMessage(MenuWidgetListWindowView *window, u32 *message)
         }
         break;
     case 13:
-        return UiObj_CallHandler(*(void **)(data_ov007_02142970 + 8));
+        return UiObj_CallHandler(*(void **)(gMenuWidgetResourceSource + 8));
     case 4:
         HitRects_Unregister(window->f94);
         break;

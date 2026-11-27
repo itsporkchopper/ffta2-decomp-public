@@ -12,7 +12,7 @@ typedef struct {
     u8 group2Count;
     u8 group2Values[2];
 } MenuWidgetEntryGroupDataStorage;
-extern u32 (data_ov007_02142970[]);
+extern u32 (gMenuWidgetResourceSource[]);
 extern u8 *SystemData_GetMenuEntryDefinition(u32 entryId);
 extern void MI_CpuFill8(void *destination, u32 fillValue, u32 byteCount);
 extern s32 MenuWidget_GetEntryRequiredAmount(u32 entryId, u32 applyAmountAdjustments);
@@ -41,7 +41,7 @@ u32 MenuWidget_BuildEntryGroupDisplayData(u32 entryId, void *displayDataOut, s32
     entryMetadata = SystemData_GetMenuEntryDefinition(entryId);
     MI_CpuFill8(&displayData, 0, 0x20);
     if (entryMetadata[0] == 4) displayData.f0 = 1;
-    displayData.requiredAmount = MenuWidget_GetEntryRequiredAmount(entryId, data_ov007_02142970[1]);
+    displayData.requiredAmount = MenuWidget_GetEntryRequiredAmount(entryId, gMenuWidgetResourceSource[1]);
     displayData.itemRequirementCount = 0;
     entryIndex = 0;
     itemIds[0] = *(u16 *)(entryMetadata + 0x14);

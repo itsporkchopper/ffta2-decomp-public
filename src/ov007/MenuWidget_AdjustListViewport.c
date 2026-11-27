@@ -11,7 +11,7 @@ extern void *MenuWidget_GetGridContentFlowLayoutResource(void);
 extern void *ClanPub_GetResource(void);
 extern u8 *UiResource_FindLayoutById(void *p, u32 v);
 extern u8 gMenuWidgetListRowVisibilityGroup0Storage[];
-extern u8 data_ov007_02142970[];
+extern u8 gMenuWidgetResourceSource[];
 
 void MenuWidget_AdjustListViewport(u8 *p)
 {
@@ -33,7 +33,7 @@ void MenuWidget_AdjustListViewport(u8 *p)
     case 0:
     case 3:
     case 4:
-        switch (data_ov007_02142970[0]) {
+        switch (gMenuWidgetResourceSource[0]) {
         case 0:
             r = MenuWidget_GetTimedEntryFlowLayoutResource();
             break;

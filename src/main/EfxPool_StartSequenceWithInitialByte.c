@@ -1,61 +1,61 @@
 #include "types.h"
 
-typedef struct H {
-    u32 idx : 6;
-    u32 mid : 22;
-    u32 f : 4;
-} H;
+typedef struct EfxPoolInitialByteHandleBits {
+    u32 slotIndex : 6;
+    u32 handleGeneration : 22;
+    u32 handleType : 4;
+} EfxPoolInitialByteHandleBits;
 
-typedef struct N {
-    u32 w0;
-    u32 w4;
-    u8 *w8;
+typedef struct EfxPoolInitialByteEntryView {
+    u32 handle;
+    u32 resourceGroupAddress;
+    u8 *instance;
     u32 pad[2];
-    u16 h14;
+    u16 resourceId;
     u8 b16;
     u8 b17;
-    struct N *next;
-    struct N *prev;
+    struct EfxPoolInitialByteEntryView *next;
+    struct EfxPoolInitialByteEntryView *prev;
     u32 pad2[2];
-} N;
+} EfxPoolInitialByteEntryView;
 
 typedef struct {
-    N t[16];
-    N *first;
-    N *last;
-    N *free;
-} G;
+    EfxPoolInitialByteEntryView entries[16];
+    EfxPoolInitialByteEntryView *activeHead;
+    EfxPoolInitialByteEntryView *activeTail;
+    EfxPoolInitialByteEntryView *freeHead;
+} EfxPoolInitialBytePoolPrefixView;
 
-extern G gEfxPoolEntryAndLoadStatePrefix;
+extern EfxPoolInitialBytePoolPrefixView gEfxPoolEntryAndLoadStatePrefix;
 extern u32 EfxPool_StartSequence(u32, u32);
 
-static inline N *find(u32 w)
+static inline EfxPoolInitialByteEntryView *find(u32 handle)
 {
-    N *n;
-    H *h = (H *)&w;
-    if (h->idx >= 16) {
-        n = 0;
+    EfxPoolInitialByteEntryView *entry;
+    EfxPoolInitialByteHandleBits *handleBits = (EfxPoolInitialByteHandleBits *)&handle;
+    if (handleBits->slotIndex >= 16) {
+        entry = 0;
     } else {
-        n = &gEfxPoolEntryAndLoadStatePrefix.t[h->idx];
-        if (n->w0 != w) {
-            n = 0;
+        entry = &gEfxPoolEntryAndLoadStatePrefix.entries[handleBits->slotIndex];
+        if (entry->handle != handle) {
+            entry = 0;
         }
     }
-    return n;
+    return entry;
 }
 
-u32 EfxPool_StartSequenceWithInitialByte(u32 h, u8 c)
+u32 EfxPool_StartSequenceWithInitialByte(u32 handle, u8 initialDataByte)
 {
-    N *n;
+    EfxPoolInitialByteEntryView *entry;
 
-    n = find(h);
-    if (n == 0) {
+    entry = find(handle);
+    if (entry == 0) {
         return 0;
     }
-    if (n->w8 == 0) {
+    if (entry->instance == 0) {
         return 0;
     }
-    n->w8[0x10] = c;
-    n->w8[0x1ef] = 1;
-    return EfxPool_StartSequence(h, 1);
+    entry->instance[0x10] = initialDataByte;
+    entry->instance[0x1ef] = 1;
+    return EfxPool_StartSequence(handle, 1);
 }

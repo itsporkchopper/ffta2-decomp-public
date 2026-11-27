@@ -44,7 +44,7 @@ typedef struct MenuWidgetListSelectionHostView {
     u32 padb8 : 31;
 } MenuWidgetListSelectionHostView;
 
-extern u8 data_ov007_02142970[];
+extern u8 gMenuWidgetResourceSource[];
 
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 extern void MI_CpuFill8(void *dst, u32 v, u32 n);
@@ -102,7 +102,7 @@ u32 MenuWidget_HandleListSelectionMessage(MenuWidgetListSelectionHostView *windo
         u8 *initArgs = (u8 *)message[1];
         u32 initialViewId;
         u32 presetIndex;
-        *(MenuWidgetListSelectionHostView **)(data_ov007_02142970 + 8) = window;
+        *(MenuWidgetListSelectionHostView **)(gMenuWidgetResourceSource + 8) = window;
         if (message[2] != 0) {
             MI_CpuCopy8((void *)message[2], &window->preferredPresetCode, 0x1e);
         } else {
@@ -121,7 +121,7 @@ u32 MenuWidget_HandleListSelectionMessage(MenuWidgetListSelectionHostView *windo
         window->textPanelId = 0x60;
         MI_CpuFill8(window->selectionWorkspace, 0, 0x428);
         presetIndex = window->presetIndex;
-        if (data_ov007_02142970[0] == 0) {
+        if (gMenuWidgetResourceSource[0] == 0) {
             initialViewId = MenuWidget_GetHostListView(presetIndex);
         } else {
             initialViewId = MenuWidget_GetCompositeListView(presetIndex);
@@ -276,7 +276,7 @@ u32 MenuWidget_HandleListSelectionMessage(MenuWidgetListSelectionHostView *windo
                     r5 = MenuWidget_GetListPresetView(window->presetIndex, window->viewIndex);
                     MenuWidget_UpdateIndexedTextPanel(window->indexedTextPanel, r5);
                     r7 = window->presetIndex;
-                    if (data_ov007_02142970[0] == 0) {
+                    if (gMenuWidgetResourceSource[0] == 0) {
                         MenuWidget_SetHostListViewByChoiceKey(r7, r5);
                     } else {
                         MenuWidget_SetCompositeListView(r7, r5);
@@ -326,7 +326,7 @@ u32 MenuWidget_HandleListSelectionMessage(MenuWidgetListSelectionHostView *windo
         }
         break;
     case 2:
-        *(u32 *)(data_ov007_02142970 + 8) = 0;
+        *(u32 *)(gMenuWidgetResourceSource + 8) = 0;
         if (window->textChoice != 0) {
             UiObj_Destroy(window->textChoice);
             window->textChoice = 0;

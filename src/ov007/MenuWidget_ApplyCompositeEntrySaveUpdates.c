@@ -1,12 +1,12 @@
 #include "types.h"
 
-extern u8 data_ov007_02142970;
+extern u8 gMenuWidgetResourceSource;
 extern void MenuWidget_ApplyTextContentSaveUpdates(u32);
 extern void MenuWidget_SetMessageImageFlag(u32);
 
 void MenuWidget_ApplyCompositeEntrySaveUpdates(u8 *o)
 {
-    if (data_ov007_02142970 != 0) return;
+    if (gMenuWidgetResourceSource != 0) return;
     switch (o[0x84]) {
     case 0:
         MenuWidget_ApplyTextContentSaveUpdates(*(u16 *)(o + 0x86) & 0xff);

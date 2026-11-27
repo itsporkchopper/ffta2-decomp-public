@@ -1,6 +1,6 @@
 #include "types.h"
-extern u8 data_ov007_02142970[];
+extern u8 gMenuWidgetResourceSource[];
 void MenuWidget_SetResourceSource(u8 v)
 {
-    data_ov007_02142970[0] = v;
+    gMenuWidgetResourceSource[0] = v;
 }

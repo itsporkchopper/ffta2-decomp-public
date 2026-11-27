@@ -55,7 +55,7 @@ typedef struct MenuWidgetCompositeAccess {
     void *resourceLoadGroup;
 } MenuWidgetCompositeAccess;
 
-extern struct { u8 f0; u8 f1; u8 pad[10]; void *fc; } data_ov007_02142970;
+extern struct { u8 f0; u8 f1; u8 pad[10]; void *fc; } gMenuWidgetResourceSource;
 
 extern void UiObj_SetRect(void *object, s32 x, s32 y, u32 width, u32 height);
 extern u32 MenuWidget_ConfigureCompositeMenu(void *compositeMenu, u32 menuKind, u32 contentId, u32 initialPageSelection);
@@ -88,7 +88,7 @@ u32 MenuWidget_HandleCompositeMenuMessage(MenuWidgetCompositeAccess *window, Men
     switch (message->type) {
     case 1: {
         MenuWidgetCompositeInitPrefix *initArgs = (MenuWidgetCompositeInitPrefix *)message->argument;
-        data_ov007_02142970.fc = window;
+        gMenuWidgetResourceSource.fc = window;
         window->widgetKind = 4;
         *(u32 *)((u8 *)window + 0x80) = 0;
         window->resultCode = 0;
@@ -240,7 +240,7 @@ u32 MenuWidget_HandleCompositeMenuMessage(MenuWidgetCompositeAccess *window, Men
         }
         break;
     case 2:
-        data_ov007_02142970.fc = 0;
+        gMenuWidgetResourceSource.fc = 0;
         if (window->contentPanel != 0) {
             UiObj_Destroy(window->contentPanel);
             window->contentPanel = 0;

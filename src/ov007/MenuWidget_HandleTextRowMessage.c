@@ -60,7 +60,7 @@ extern void UiObj_HideTree(MenuWidgetTextRowWindowView *a);
 extern void HitRects_Unregister(void *a);
 extern void UiObj_Destroy(MenuWidgetTextRowWindowView *a);
 extern u32 Stub_ReturnZero(MenuWidgetTextRowWindowView *a, u32 b);
-extern u8 data_ov007_02142970[];
+extern u8 gMenuWidgetResourceSource[];
 extern MenuWidgetTransitionStorage gMenuWidgetTextRowTransitionStorage;
 
 u32 MenuWidget_HandleTextRowMessage(MenuWidgetTextRowWindowView *window, u32 *message)
@@ -73,7 +73,7 @@ u32 MenuWidget_HandleTextRowMessage(MenuWidgetTextRowWindowView *window, u32 *me
         MenuWidgetHitRect hitRect;
         MenuWidgetTransitionStorage transitions;
         window->f7c = 9;
-        switch (data_ov007_02142970[0]) {
+        switch (gMenuWidgetResourceSource[0]) {
         case 0:
             layoutResource = MenuWidget_GetTimedEntryFlowLayoutResource();
             break;

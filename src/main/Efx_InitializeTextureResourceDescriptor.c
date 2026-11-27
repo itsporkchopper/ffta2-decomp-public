@@ -1,27 +1,27 @@
 #include "types.h"
 
-typedef struct { s16 id; s8 a; s8 b; } K;
+typedef struct { s16 resourceKeyId; s8 resourceKind; s8 resourceId; } EfxTextureInitializationKeyRecord;
 typedef struct {
-    u32 f0, f4, f8;
-    s16 id; s8 a; s8 b;
+    u32 nextResourceAddress, previousResourceAddress, f8;
+    s16 resourceKeyId; s8 resourceKind; s8 resourceId;
     u8 pad[0xa3 - 0x10];
     u8 fl;
     u8 pad2[0xb0 - 0xa4];
-    u32 b0, b4, b8, bc;
-} N;
-extern void Efx_ReleaseTextureResourcePayload(N *);
+    u32 textureDataAddress, paletteDataAddress, textureByteOffset, paletteByteOffset;
+} EfxTextureDescriptorInitializationView;
+extern void Efx_ReleaseTextureResourcePayload(EfxTextureDescriptorInitializationView *);
 
-void Efx_InitializeTextureResourceDescriptor(N *n, K *k) {
-    n->f0 = 0;
-    n->f4 = 0;
-    n->f8 = 0;
-    n->id = k->id;
-    n->a = k->a;
-    n->b = k->b;
-    n->b0 = 0;
-    n->b8 = -1;
-    n->b4 = 0;
-    n->bc = -1;
-    n->fl &= ~1;
-    Efx_ReleaseTextureResourcePayload(n);
+void Efx_InitializeTextureResourceDescriptor(EfxTextureDescriptorInitializationView *textureResource, EfxTextureInitializationKeyRecord *resourceKey) {
+    textureResource->nextResourceAddress = 0;
+    textureResource->previousResourceAddress = 0;
+    textureResource->f8 = 0;
+    textureResource->resourceKeyId = resourceKey->resourceKeyId;
+    textureResource->resourceKind = resourceKey->resourceKind;
+    textureResource->resourceId = resourceKey->resourceId;
+    textureResource->textureDataAddress = 0;
+    textureResource->textureByteOffset = -1;
+    textureResource->paletteDataAddress = 0;
+    textureResource->paletteByteOffset = -1;
+    textureResource->fl &= ~1;
+    Efx_ReleaseTextureResourcePayload(textureResource);
 }

@@ -47,7 +47,7 @@ typedef struct {
     s32 y1;
 } Rc;
 
-extern u8 data_ov007_02142970[];
+extern u8 gMenuWidgetResourceSource[];
 extern u16 gMenuWidgetTextChoiceMessageIdPrefixStorage[];
 extern T gMenuWidgetTextChoiceTransitionStorage;
 
@@ -85,7 +85,7 @@ u32 MenuWidget_HandleTextChoiceMessage(O *o, M *m)
     case 1:
         arg = m->arg;
         o->b7c = 1;
-        switch (data_ov007_02142970[0]) {
+        switch (gMenuWidgetResourceSource[0]) {
         case 0:
             id = MenuWidget_GetTimedEntryFlowLayoutResource();
             break;

@@ -67,7 +67,7 @@ typedef struct L {
 
 extern u8 data_ov007_0214260c[];
 extern u8 gMenuWidgetListRowVisibilityGroup0Storage[];
-extern u8 data_ov007_02142970[];
+extern u8 gMenuWidgetResourceSource[];
 extern u16 gMenuWidgetContentListsTransitions[];
 
 extern void MI_CpuFill8(void *, u32, u32);
@@ -135,7 +135,7 @@ u32 MenuWidget_HandleContentListsMessage(MenuWidgetContentListsAccess *window, M
         if (window != 0) {
             UiElements_SetTextBufferSlotBlockCount((u8 *)window + 0x24, descriptorCount);
         }
-        switch (data_ov007_02142970[0]) {
+        switch (gMenuWidgetResourceSource[0]) {
         case 0:
             layoutResource = MenuWidget_GetTimedEntryFlowLayoutResource();
             break;
@@ -161,7 +161,7 @@ u32 MenuWidget_HandleContentListsMessage(MenuWidgetContentListsAccess *window, M
             u32 visible = 0;
             if (initArgs->contentMode == 0) {
                 visible = 0;
-                if (routeValues[elementIndex] == data_ov007_02142970[1]) {
+                if (routeValues[elementIndex] == gMenuWidgetResourceSource[1]) {
                     visible = 1;
                 }
             }
@@ -231,7 +231,7 @@ u32 MenuWidget_HandleContentListsMessage(MenuWidgetContentListsAccess *window, M
         break;
     }
     case 3:
-        if (data_ov007_02142970[0] == 2 && ClanPub_AreWindowEntryLeadSlotsPopulatedWithStateExclusions() != 0) {
+        if (gMenuWidgetResourceSource[0] == 2 && ClanPub_AreWindowEntryLeadSlotsPopulatedWithStateExclusions() != 0) {
             window->attachedTextRow = (void *)MenuWidget_CreateTextRow((u8)(window->previewCount - 1), 0x4310, 0);
             if (window->initialPreviewIndex == 0xff) {
                 MenuWidget_SetAttachedTextRowVisibility(window, 1);
@@ -264,7 +264,7 @@ u32 MenuWidget_HandleContentListsMessage(MenuWidgetContentListsAccess *window, M
         break;
     }
     case 10:
-        if (data_ov007_02142970[0] != 2 && window->previewListState != 0) {
+        if (gMenuWidgetResourceSource[0] != 2 && window->previewListState != 0) {
             MenuWidgetListChildAccess *previewList = (MenuWidgetListChildAccess *)window->previewListState;
             UiElement_UpdateImagePolygonIds(UiElement_FindById((previewList ? previewList->childWindow : 0) + 0x24, 0));
         }

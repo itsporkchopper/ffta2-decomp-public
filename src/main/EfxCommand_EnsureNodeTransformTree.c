@@ -1,26 +1,26 @@
 #include "types.h"
-typedef struct { u8 pad0[0x223]; u8 f223; u8 pad1[2]; u16 f226; u16 f228[8]; } X;
-typedef struct { u8 pad0[4]; s16 id; u8 pad1[6]; s8 fc; u8 fd, fe, ff; } C;
-extern X ***gEfxCurrentNodeResourceTableSlot;
+typedef struct { u8 pad0[0x223]; u8 transformBindingMode; u8 pad1[2]; u16 transformResourceId; u16 childNodeResourceIds[8]; } EfxCommandNodeTransformResourcePrefixView;
+typedef struct { u8 pad0[4]; s16 commandSerial; u8 pad1[6]; s8 attachmentContextIndex; u8 sequenceSelectorTag, attachmentTileX, attachmentTileY; } EfxCommandTransformTreeContextView;
+extern EfxCommandNodeTransformResourcePrefixView ***gEfxCurrentNodeResourceTableSlot;
 extern s32 EfxTransform_Find(s32, s32);
 extern void EfxTransform_Create(s32, s32, s32, s32, s32, s32);
 
-void EfxCommand_EnsureNodeTransformTree(C *c, X *x, u32 r) {
-    s32 i;
-    s32 t;
-    if (x->f223 >= 2 && x->f226 != 0) {
-        t = c->id | (r << 8);
-        if (EfxTransform_Find(t, x->f226) == 0) {
-            EfxTransform_Create(x->f226, 0, t, c->fc, c->fe, c->ff);
+void EfxCommand_EnsureNodeTransformTree(EfxCommandTransformTreeContextView *command, EfxCommandNodeTransformResourcePrefixView *nodeResource, u32 commandEntryId) {
+    s32 childNodeIndex;
+    s32 nodeCompoundKey;
+    if (nodeResource->transformBindingMode >= 2 && nodeResource->transformResourceId != 0) {
+        nodeCompoundKey = command->commandSerial | (commandEntryId << 8);
+        if (EfxTransform_Find(nodeCompoundKey, nodeResource->transformResourceId) == 0) {
+            EfxTransform_Create(nodeResource->transformResourceId, 0, nodeCompoundKey, command->attachmentContextIndex, command->attachmentTileX, command->attachmentTileY);
         }
     }
-    i = 0;
+    childNodeIndex = 0;
     goto cond;
 body:
-    if (x->f228[i] != 0) {
-        EfxCommand_EnsureNodeTransformTree(c, (*gEfxCurrentNodeResourceTableSlot)[x->f228[i]], r);
+    if (nodeResource->childNodeResourceIds[childNodeIndex] != 0) {
+        EfxCommand_EnsureNodeTransformTree(command, (*gEfxCurrentNodeResourceTableSlot)[nodeResource->childNodeResourceIds[childNodeIndex]], commandEntryId);
     }
-    i++;
+    childNodeIndex++;
 cond:
-    if (i < 8) goto body;
+    if (childNodeIndex < 8) goto body;
 }

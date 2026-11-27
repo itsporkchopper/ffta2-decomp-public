@@ -17,7 +17,7 @@ extern u32 MenuWidget_CollectFilteredMessageImageIdsThunk(u32 filterMask, void *
 extern void MenuWidget_AssignEligibleMessageImageOrder(u32 messageImageId);
 extern u32 MenuWidget_GetMessageImageListBuiltFlag(void);
 extern void MenuWidget_SetMessageImageListBuiltFlag(u32 builtFlag);
-extern u8 data_ov007_02142970[];
+extern u8 gMenuWidgetResourceSource[];
 
 void MenuWidget_BuildPresetListSelectionRecords(MenuWidgetPresetListSelectionWorkspace *workspace, u32 presetIndex)
 {
@@ -49,7 +49,7 @@ body:
     collectionLimit = 0x200 - payloadHalfwordOffset;
     switch (presetCode) {
     case 0:
-        if (data_ov007_02142970[0] == 0) {
+        if (gMenuWidgetResourceSource[0] == 0) {
             byteListStorage = &workspace->payloadStorageHalfwords[payloadHalfwordOffset];
             collectedValueCount = MenuWidget_CollectFilteredTextContentIdsThunk(3, byteListStorage, collectionLimit);
             valueIndex = 0;
@@ -106,7 +106,7 @@ c6:
         if (valueIndex < collectedValueCount) goto b6;
         break;
     case 7:
-        if (data_ov007_02142970[0] == 0) {
+        if (gMenuWidgetResourceSource[0] == 0) {
             byteListStorage = &workspace->payloadStorageHalfwords[payloadHalfwordOffset];
             collectedValueCount = MenuWidget_CollectFilteredMessageImageIdsThunk(3, byteListStorage, collectionLimit);
             valueIndex = 0;

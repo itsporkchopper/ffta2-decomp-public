@@ -48,7 +48,7 @@ extern void UiObj_SaveRenderCounters(MenuWidgetContentPanelAccess *object);
 extern void UiObj_RestoreRenderCounters(MenuWidgetContentPanelAccess *object);
 extern void UiObj_Destroy(MenuWidgetContentPanelAccess *object);
 extern u32 Stub_ReturnZero(MenuWidgetContentPanelAccess *a, u32 b);
-extern u8 data_ov007_02142970[];
+extern u8 gMenuWidgetResourceSource[];
 extern u16 gMenuWidgetContentPanelVisibilityElementIds[];
 extern u8 gMenuWidgetContentPanelVisibilityRouteValues[];
 extern MenuWidgetTransitionWords gMenuWidgetContentPanelTransitions;
@@ -66,7 +66,7 @@ u32 MenuWidget_HandleContentPanelMessage(MenuWidgetContentPanelAccess *window, u
         u32 elementIndex;
         MenuWidgetTransitionWords transitionWords;
         window->widgetKind = 5;
-        switch (data_ov007_02142970[0]) {
+        switch (gMenuWidgetResourceSource[0]) {
         case 0:
             layoutResource = MenuWidget_GetTimedEntryFlowLayoutResource();
             break;
@@ -92,11 +92,11 @@ bdy:
             u32 visible;
             MenuWidgetVisibilityElementAccess *element = PANEL_ELEMENT(gMenuWidgetContentPanelVisibilityElementIds[elementIndex]);
             visible = 0;
-            if (gMenuWidgetContentPanelVisibilityRouteValues[elementIndex] == data_ov007_02142970[1]) {
+            if (gMenuWidgetContentPanelVisibilityRouteValues[elementIndex] == gMenuWidgetResourceSource[1]) {
                 visible = 1;
             }
             UiElement_SetVisibleWithChildren(element, visible);
-            if (visible != 0 && data_ov007_02142970[0] != 2) {
+            if (visible != 0 && gMenuWidgetResourceSource[0] != 2) {
                 UiElement_ApplyReferencedImageListAttributesThunk(element, 2, Graphics_AdvancePolygonId());
             }
         }
@@ -110,7 +110,7 @@ cnd:
         UiObj_SetRect(window, layoutRect->x, layoutRect->y, layoutRect->width, layoutRect->height);
         transitionWords = gMenuWidgetContentPanelTransitions;
         UiObj_ConfigureTransitions(window, &transitionWords);
-        if (data_ov007_02142970[0] != 2) {
+        if (gMenuWidgetResourceSource[0] != 2) {
             UiObj_SetDrawPriority(window, 0x63);
         } else {
             UiObj_SetDrawPriority(window, 0x65);
@@ -128,14 +128,14 @@ cnd:
         }
         break;
     case 10:
-        if (data_ov007_02142970[0] == 2) {
+        if (gMenuWidgetResourceSource[0] == 2) {
             UiElement_UpdateImagePolygonIds(PANEL_ELEMENT(0x40));
         } else {
             UiObj_SaveRenderCounters(window);
         }
         break;
     case 11:
-        if (data_ov007_02142970[0] != 2) {
+        if (gMenuWidgetResourceSource[0] != 2) {
             UiObj_RestoreRenderCounters(window);
         }
         break;

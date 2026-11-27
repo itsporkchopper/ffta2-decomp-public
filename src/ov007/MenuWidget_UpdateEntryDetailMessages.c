@@ -1,52 +1,52 @@
 #include "types.h"
 #pragma opt_lifetimes off
-extern u8 *SystemData_GetMenuEntryDefinition(u32 a);
-extern void *UiElement_FindById(void *a, u32 b);
-extern void UiText_SetMessage(void *a, u32 b, u32 c);
-extern void UiText_Clear(void *a);
-extern u32 MenuWidget_IsEntryDispatchAllowed(u32 a);
-extern u32 MenuWidget_IsEntryCancellationAllowed(u32 a, u32 b);
+extern u8 *SystemData_GetMenuEntryDefinition(u32 entryId);
+extern void *UiElement_FindById(void *elementTable, u32 elementId);
+extern void UiText_SetMessage(void *textElement, u32 messageId, u32 c);
+extern void UiText_Clear(void *textElement);
+extern u32 MenuWidget_IsEntryDispatchAllowed(u32 entryId);
+extern u32 MenuWidget_IsEntryCancellationAllowed(u32 entryId, u32 checkGlobalGate);
 
-void MenuWidget_UpdateEntryDetailMessages(u8 *a, u32 b) {
-    u8 *t;
-    void *o;
-    u16 v;
+void MenuWidget_UpdateEntryDetailMessages(u8 *contentWindow, u32 populateMessages) {
+    u8 *entryDefinition;
+    void *textElement;
+    u16 messageId;
     u32 i;
-    t = SystemData_GetMenuEntryDefinition(*(u16 *)(a + 0x88));
-    if (t == 0) {
+    entryDefinition = SystemData_GetMenuEntryDefinition(*(u16 *)(contentWindow + 0x88));
+    if (entryDefinition == 0) {
         return;
     }
-    o = UiElement_FindById(a + 0x24, 0x43);
-    if (b) {
-        UiText_SetMessage(o, 0x4282, 0);
+    textElement = UiElement_FindById(contentWindow + 0x24, 0x43);
+    if (populateMessages) {
+        UiText_SetMessage(textElement, 0x4282, 0);
     } else {
-        UiText_Clear(o);
+        UiText_Clear(textElement);
     }
-    v = t[0x2d] + 0x428b;
-    o = UiElement_FindById(a + 0x24, 0x44);
-    if (b) {
-        UiText_SetMessage(o, v, 0);
+    messageId = entryDefinition[0x2d] + 0x428b;
+    textElement = UiElement_FindById(contentWindow + 0x24, 0x44);
+    if (populateMessages) {
+        UiText_SetMessage(textElement, messageId, 0);
     } else {
-        UiText_Clear(o);
+        UiText_Clear(textElement);
     }
-    o = UiElement_FindById(a + 0x24, 0x46);
-    if (b) {
-        UiText_SetMessage(o, 0x4283, 0);
+    textElement = UiElement_FindById(contentWindow + 0x24, 0x46);
+    if (populateMessages) {
+        UiText_SetMessage(textElement, 0x4283, 0);
     } else {
-        UiText_Clear(o);
+        UiText_Clear(textElement);
     }
-    v = MenuWidget_IsEntryDispatchAllowed(*(u16 *)(a + 0x88)) ? 0x4284 : 0x4285;
-    o = UiElement_FindById(a + 0x24, 0x67);
-    if (b) {
-        UiText_SetMessage(o, v, 0);
+    messageId = MenuWidget_IsEntryDispatchAllowed(*(u16 *)(contentWindow + 0x88)) ? 0x4284 : 0x4285;
+    textElement = UiElement_FindById(contentWindow + 0x24, 0x67);
+    if (populateMessages) {
+        UiText_SetMessage(textElement, messageId, 0);
     } else {
-        UiText_Clear(o);
+        UiText_Clear(textElement);
     }
-    v = MenuWidget_IsEntryCancellationAllowed(*(u16 *)(a + 0x88), 0) ? 0x4289 : 0x428a;
-    o = UiElement_FindById(a + 0x24, 0x6c);
-    if (b) {
-        UiText_SetMessage(o, v, 0);
+    messageId = MenuWidget_IsEntryCancellationAllowed(*(u16 *)(contentWindow + 0x88), 0) ? 0x4289 : 0x428a;
+    textElement = UiElement_FindById(contentWindow + 0x24, 0x6c);
+    if (populateMessages) {
+        UiText_SetMessage(textElement, messageId, 0);
     } else {
-        UiText_Clear(o);
+        UiText_Clear(textElement);
     }
 }

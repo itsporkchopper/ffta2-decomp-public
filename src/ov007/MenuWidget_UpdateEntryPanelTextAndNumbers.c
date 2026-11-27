@@ -24,8 +24,8 @@ extern u32 SaveData_GetFlag(u32 a);
 extern void UiNumber_UpdateDigitImages(MenuWidgetPanelElementVisibilityAccess *o, u32 a, u32 b, u32 c, u32 d);
 extern void UiImage_SetTextureRectIndex(MenuWidgetPanelElementVisibilityAccess *o, u32 a);
 extern u8 gMenuWidgetPanelValueElementIds[];
-extern u8 data_ov007_02142970[];
-extern u32 data_ov007_02142974;
+extern u8 gMenuWidgetResourceSource[];
+extern u32 gMenuWidgetEntryRequiredAmountAdjustmentEnabled;
 
 #define G(id) UiElement_FindById(window + 0x24, id)
 
@@ -62,7 +62,7 @@ b1:
 c1:
         if (elementIndex < 3) goto b1;
         if (displayFlag != 0) {
-            if (data_ov007_02142970[0] != 2) {
+            if (gMenuWidgetResourceSource[0] != 2) {
                 if (MenuWidget_GetSavedEntryState(*(u16 *)(window + 0x86)) == 2) {
                     displayedValue = r5[0x10];
                 } else {
@@ -101,7 +101,7 @@ c2:
             numberElement = G(0x33);
             UiElement_SetVisibleWithChildren(numberElement, displayFlag);
             if (displayFlag != 0) {
-                UiNumber_SetValue(numberElement, (u32)r5, MenuWidget_GetEntryRequiredAmount(*(u16 *)(window + 0x86), *(u32 *)(data_ov007_02142970 + 4)));
+                UiNumber_SetValue(numberElement, (u32)r5, MenuWidget_GetEntryRequiredAmount(*(u16 *)(window + 0x86), *(u32 *)(gMenuWidgetResourceSource + 4)));
             }
             break;
         }

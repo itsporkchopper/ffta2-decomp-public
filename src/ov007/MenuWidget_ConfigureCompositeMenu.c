@@ -25,7 +25,7 @@ typedef struct {
     u32 resourceKey;
 } MenuWidgetCompositeResourceLoadDescriptor;
 
-extern u8 data_ov007_02142970;
+extern u8 gMenuWidgetResourceSource;
 extern void MI_CpuCopy8(void *, void *, u32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern u8 MenuWidget_GetCompositePageCount(u32);
@@ -85,7 +85,7 @@ u32 MenuWidget_ConfigureCompositeMenu(MenuWidgetCompositeSetupView *compositeMen
     loadStorage.contentLoadDescriptor.allocationHeapId = 0xff;
     loadStorage.contentLoadDescriptor.resourceKey = stringTableResourceKey;
     descriptorCount++;
-    if (compositeMenu->menuKind == 5 && data_ov007_02142970 != 2) {
+    if (compositeMenu->menuKind == 5 && gMenuWidgetResourceSource != 2) {
         descriptorCount = descriptorCount + MenuWidget_BuildPreviewUnitLoadDescriptors(compositeMenu->contentId, loadStorage.previewLoadDescriptorBytes, loadStorage.previewLoadPayloadBytes, 4);
     }
     compositeMenu->resourceLoadGroup = ResourceLoad_Start(&loadStorage.contentLoadDescriptor, descriptorCount, compositeMenu);

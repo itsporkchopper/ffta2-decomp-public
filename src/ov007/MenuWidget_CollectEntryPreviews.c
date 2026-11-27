@@ -17,7 +17,7 @@ typedef struct MenuWidgetEntryIdListView {
     u32 pad18;
 } MenuWidgetEntryIdListView;
 
-extern u8 data_ov007_02142970[];
+extern u8 gMenuWidgetResourceSource[];
 extern s32 ClanPub_CopyEntryPrefixes(u32 a, MenuWidgetEntryPreviewStorage *buf, u32 n);
 extern s32 MenuWidget_BuildEntryGroupSummary(u32 a, MenuWidgetEntryIdListView *s);
 extern void MenuWidget_InitializeEntryPreview(MenuWidgetEntryPreviewStorage *e, u32 id);
@@ -42,7 +42,7 @@ s32 MenuWidget_CollectEntryPreviews(u32 entrySourceKey, MenuWidgetEntryPreviewSt
     u16 *ids;
 
     entryIndex = 0;
-    if (*data_ov007_02142970 == 2) {
+    if (*gMenuWidgetResourceSource == 2) {
         entryCount = ClanPub_CopyEntryPrefixes(entrySourceKey, entryPrefixes, 4);
         prefixBase = entryPrefixes;
         zeroValue = entryIndex;

@@ -23,7 +23,7 @@ extern u8 (gMenuWidgetPanelImageElementIds)[];
 extern MenuWidgetPanelVisibilityGroup (gMenuWidgetPanelVisibilityPresets)[][3];
 extern u8 (data_ov007_02142770)[];
 extern u8 (data_ov007_02142778)[];
-extern u8 (data_ov007_02142970)[];
+extern u8 (gMenuWidgetResourceSource)[];
 
 #pragma opt_strength_reduction off
 #pragma opt_loop_invariants off
@@ -108,7 +108,7 @@ c2:
     }
     imageElement = G(gMenuWidgetPanelImageElementIds[0]);
     { s32 firstImageVisible; switch (r5) { default: firstImageVisible = 0; break; case 0: firstImageVisible = 1; } imageElement->visible = firstImageVisible; }
-    if (data_ov007_02142970[0] == 2) {
+    if (gMenuWidgetResourceSource[0] == 2) {
         G(0x3d)->visible = 0;
     }
 }
