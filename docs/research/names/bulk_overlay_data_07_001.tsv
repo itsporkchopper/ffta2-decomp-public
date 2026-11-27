@@ -1,0 +1,2 @@
+data	data_ov012_021374c4	gNameEntryLayout0WindowTransitionPreset	keep	NameEntry_HandleLayout0WindowMessage builds OV012 layout zero and copies this whole sixteen-byte owner into the two eight-byte transition slots while finer visual component purpose remains unassigned.
+data	data_ov012_021374fc	gNameEntryLayout10WindowTransitionPreset	keep	NameEntry_HandleLayout10WindowMessage builds OV012 layout 0xA and copies this whole sixteen-byte owner into the two eight-byte transition slots while finer visual component purpose remains unassigned.

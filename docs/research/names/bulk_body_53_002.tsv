@@ -1,0 +1,1 @@
+func	func_ov000_01ffe35c	Rand_NextBelowForEffects	keep	The original exactly matches Rand_NextBelow on shared gRandLcgState including zero-input no-advance behavior and seventeen overlay-zero-qualified curve and effect calls justify only this contextual qualifier.

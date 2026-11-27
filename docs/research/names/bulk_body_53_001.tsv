@@ -1,0 +1,1 @@
+func	func_020b18c4	UiElements_SetListRowTextYOffset	keep	The setter packs eight bits at elements plus 0x1c, corresponding to list-object plus 0x40 bits four through eleven that UiList_DrawItems sign-extends into the render-context halfword at 0x32 before UiText_DrawElement adds it to text Y.
