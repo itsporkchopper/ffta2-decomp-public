@@ -11,7 +11,7 @@ typedef struct {
     u8 pad[3];
 } E;
 
-extern E data_02127f28[8];
+extern E gEfxMapHandleEntries[8];
 
 #pragma opt_strength_reduction off
 u32 EfxMap_FindSharedResourceGroup(u32 key, E *self)
@@ -21,7 +21,7 @@ u32 EfxMap_FindSharedResourceGroup(u32 key, E *self)
 
     goto cond;
 body:
-    p = &data_02127f28[i];
+    p = &gEfxMapHandleEntries[i];
     if (p->a == 0) {
         goto fail;
     }

@@ -11,14 +11,14 @@ typedef struct {
     u8 pad[3];
 } E;
 
-extern u8 data_02127f28[];
+extern u8 gEfxMapHandleEntries[];
 extern u32 Efx_GetResourceFileSize(u32, u32);
 extern u32 Efx_AcquireLoadRequest(void);
 extern void Efx_StartLoadRequest(u32, u32, u32, u32);
 
 s32 EfxMap_BeginResourceLoad(E *e)
 {
-    if (data_02127f28[0xe4] != 0) {
+    if (gEfxMapHandleEntries[0xe4] != 0) {
         e->st = 1;
         return 1;
     }
@@ -26,6 +26,6 @@ s32 EfxMap_BeginResourceLoad(E *e)
     e->e = Efx_AcquireLoadRequest();
     Efx_StartLoadRequest(2, (u16)e->b, e->f, e->e);
     e->st = 2;
-    data_02127f28[0xe4] = 1;
+    gEfxMapHandleEntries[0xe4] = 1;
     return 1;
 }

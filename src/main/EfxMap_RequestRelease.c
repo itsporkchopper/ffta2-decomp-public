@@ -10,7 +10,7 @@ typedef struct {
     u32 f18;
 } Slot;
 
-extern Slot data_02127f28[8];
+extern Slot gEfxMapHandleEntries[8];
 extern s32 EfxMap_TryReleaseEntry(Slot *);
 
 #pragma opt_strength_reduction off
@@ -24,7 +24,7 @@ s32 EfxMap_RequestRelease(u32 handle)
     i = 0;
     goto c;
 b:
-    entry = &data_02127f28[i];
+    entry = &gEfxMapHandleEntries[i];
     if (entry->handle == 0) return 0;
     if (entry->handle == handle) goto e;
     i++;
@@ -35,10 +35,10 @@ e:
     if (EfxMap_TryReleaseEntry(entry) == 1) {
         goto c2;
     b2:
-        data_02127f28[i++] = data_02127f28[i];
+        gEfxMapHandleEntries[i++] = gEfxMapHandleEntries[i];
     c2:
         if (i < 7) goto b2;
-        data_02127f28[7].handle = 0;
+        gEfxMapHandleEntries[7].handle = 0;
     }
     return 1;
 }

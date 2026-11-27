@@ -11,7 +11,7 @@ typedef struct {
     u8 pad[3];
 } E;
 
-extern u8 data_02127f28[];
+extern u8 gEfxMapHandleEntries[];
 extern s32 Efx_IsLoadRequestFree(u32);
 
 s32 EfxMap_TryFinishLoadRelease(E *e)
@@ -21,6 +21,6 @@ s32 EfxMap_TryFinishLoadRelease(E *e)
     }
     e->a = 0;
     e->st = 0;
-    data_02127f28[0xe4] = 0;
+    gEfxMapHandleEntries[0xe4] = 0;
     return 1;
 }

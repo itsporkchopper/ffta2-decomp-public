@@ -10,7 +10,7 @@ typedef struct {
     u32 g;
 } E;
 
-extern E data_02127f28[8];
+extern E gEfxMapHandleEntries[8];
 
 #pragma opt_strength_reduction off
 E *EfxMap_FindFreeHandleEntry(void)
@@ -19,8 +19,8 @@ E *EfxMap_FindFreeHandleEntry(void)
 
     goto cond;
 body:
-    if (data_02127f28[i].a == 0) {
-        return &data_02127f28[i];
+    if (gEfxMapHandleEntries[i].a == 0) {
+        return &gEfxMapHandleEntries[i];
     }
     i++;
 cond:

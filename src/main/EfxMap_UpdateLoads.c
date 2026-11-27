@@ -19,7 +19,7 @@ typedef struct {
     u8 f;
 } G;
 
-extern G data_02127f28;
+extern G gEfxMapHandleEntries;
 extern void EfxMap_BeginResourceLoad(E *);
 extern s32 Efx_PollLoadRequest(u32);
 extern void EfxMap_ImportLoadedResource(E *);
@@ -36,13 +36,13 @@ void EfxMap_UpdateLoads(void)
     i = 0;
     goto cond;
 body:
-    if (data_02127f28.t[i].a == 0) {
+    if (gEfxMapHandleEntries.t[i].a == 0) {
         return;
     }
-    e = &data_02127f28.t[i];
+    e = &gEfxMapHandleEntries.t[i];
     switch (e->st) {
     case 1:
-        if (data_02127f28.f == 0) {
+        if (gEfxMapHandleEntries.f == 0) {
             EfxMap_BeginResourceLoad(e);
         }
         break;
@@ -61,10 +61,10 @@ body:
         body2:
             k = j;
             j++;
-            data_02127f28.t[k] = data_02127f28.t[j];
+            gEfxMapHandleEntries.t[k] = gEfxMapHandleEntries.t[j];
         cond2:
             if (j < 7) goto body2;
-            data_02127f28.t[7].a = 0;
+            gEfxMapHandleEntries.t[7].a = 0;
             i--;
         }
         break;

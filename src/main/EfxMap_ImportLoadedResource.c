@@ -25,7 +25,7 @@ typedef struct {
     struct P *ptrs[0x80];
 } R;
 
-extern u8 data_02127f28[];
+extern u8 gEfxMapHandleEntries[];
 extern void MI_CpuFill8(void *, u32, u32);
 extern R *Efx_CreateResourceGroup(void *);
 extern u32 Efx_GetLoadBuffer(u32);
@@ -60,5 +60,5 @@ cond:
     if (i < 0x80) goto body;
 done:
     e->st = 5;
-    data_02127f28[0xe4] = 0;
+    gEfxMapHandleEntries[0xe4] = 0;
 }

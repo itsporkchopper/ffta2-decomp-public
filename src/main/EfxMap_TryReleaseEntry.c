@@ -11,7 +11,7 @@ typedef struct {
     u8 pad[3];
 } E;
 
-extern u8 data_02127f28[];
+extern u8 gEfxMapHandleEntries[];
 extern s32 Efx_PollLoadRequest(u32);
 extern void Efx_CancelLoadRequest(u32);
 extern s32 EfxMap_TryFinishLoadRelease(E *);
@@ -31,7 +31,7 @@ s32 EfxMap_TryReleaseEntry(E *e)
     case 2:
         if (Efx_PollLoadRequest(e->e) != 0) {
             EfxMap_TryFinishLoadRelease(e);
-            data_02127f28[0xe4] = 0;
+            gEfxMapHandleEntries[0xe4] = 0;
             return 1;
         }
         Efx_CancelLoadRequest(e->e);
@@ -39,7 +39,7 @@ s32 EfxMap_TryReleaseEntry(E *e)
         return 0;
     case 3:
         EfxMap_TryFinishLoadRelease(e);
-        data_02127f28[0xe4] = 0;
+        gEfxMapHandleEntries[0xe4] = 0;
         return 1;
     case 4:
         return 0;

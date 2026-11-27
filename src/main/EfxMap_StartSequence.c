@@ -20,7 +20,7 @@ typedef struct {
     u8 pad19[3];
 } Slot;
 
-extern Slot data_02127f28[8];
+extern Slot gEfxMapHandleEntries[8];
 extern void Efx_SetTextureResourceHeapId(u32);
 extern void Mem_SetAllocMode(u32);
 extern void Efx_ResetTextureResourceHeapSelection(void);
@@ -38,7 +38,7 @@ s32 EfxMap_StartSequence(u32 id, s32 v)
     i = 0;
     goto c;
 b:
-    s = &data_02127f28[i];
+    s = &gEfxMapHandleEntries[i];
     if (s->id == 0) return 0;
     if (s->id == id) {
         if (s->fc == 0) return 0;

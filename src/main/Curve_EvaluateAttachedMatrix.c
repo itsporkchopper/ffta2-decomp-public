@@ -1,15 +1,15 @@
 #include "types.h"
 typedef struct { s32 x, y, z, w; } V;
-typedef struct { s32 a[12]; s32 x, y, z, w; } Mt;
-typedef struct { u8 pad[0x3c]; u8 type; u8 sub; } A;
+typedef struct { s32 a[12]; s32 translationX, translationY, translationZ, w; } Mt;
+typedef struct { u8 pad[0x3c]; u8 attachmentKind; u8 attachmentSubselector; } A;
 typedef struct { u8 pad[0xa7]; u8 a7; u8 pad2; s8 a9; s8 aa; s8 ab; } P;
-typedef struct { u8 pad[0xe0]; P *resource; u8 pad1[0xc]; s32 positionWhole; u8 pad2[2]; s8 contextIndex; u8 f0f7; u8 f0f8; } S;
+typedef struct { u8 pad[0xe0]; P *resource; u8 pad1[0xc]; s32 positionWhole; u8 pad2[2]; s8 contextIndex; u8 attachmentTileX; u8 attachmentTileY; } S;
 typedef struct {
-    u8 pad[0x1ef]; u8 f1ef; u8 pad2[0x2c]; u8 f21c; u8 f21d;
-    s16 s21e, s220, s222; u32 p224;
+    u8 pad[0x1ef]; u8 attachmentScanCount; u8 pad2[0x2c]; u8 fallbackAttachmentTileX; u8 fallbackAttachmentTileY;
+    s16 resourceOffsetWorldX, resourceOffsetWorldHeight, resourceOffsetWorldZ; u32 p224;
     u32 pad228 : 1; u32 b1 : 1; u32 b2 : 1; u32 b3 : 1; u32 b4 : 1;
 } G;
-typedef struct { s16 a, b; } SP;
+typedef struct { s16 sineValue, cosineValue; } SP;
 extern G *gEfxCurrentInstance;
 extern SP gFxSinCosSecondQuadrantView;
 extern SP gFxSinCosThirdQuadrantPrefixView;
@@ -45,33 +45,33 @@ extern void MTX_RotX44_(void *p, s16 a, s16 b);
 extern void MTX_Concat44(void *a, void *b, void *c);
 
 #pragma opt_lifetimes off
-#define FIN out->x = loc.x; out->y = loc.y; out->z = loc.z; return 1
-#define ADD out->x = (s32)((u32)out->x + (u32)loc.x); out->y = (s32)((u32)out->y + (u32)loc.y); out->z = (s32)((u32)out->z + (u32)loc.z); return 1
+#define FIN out->translationX = loc.x; out->translationY = loc.y; out->translationZ = loc.z; return 1
+#define ADD out->translationX = (s32)((u32)out->translationX + (u32)loc.x); out->translationY = (s32)((u32)out->translationY + (u32)loc.y); out->translationZ = (s32)((u32)out->translationZ + (u32)loc.z); return 1
 s32 Curve_EvaluateAttachedMatrix(A *descriptor, S *transform, Mt *attachmentMatrix, Mt *out)
 {
     V loc;
-    Mt mc, m8, m4;
-    s16 vv[4];
-    s32 r7;
+    Mt attachmentOrientationMatrix, xRotationMatrix, extraYRotationMatrix;
+    s16 projectedAttachmentPosition[4];
+    s32 attachmentUnit;
     loc = Curve_EvaluateVector(descriptor, transform->positionWhole);
-    switch (descriptor->type) {
+    switch (descriptor->attachmentKind) {
     default:
         if (Map_IsLoaded()) {
-            s16 sx, sy, sz;
-            Map_ProjectTileSurfacePosition(&sx, &sy, &sz, 7, 7);
-            loc.x = (s32)((u32)loc.x + (u32)((sx * 0x1000) / 100));
-            loc.y = (s32)((u32)loc.y - (u32)((sy * 0x1000) / 100));
-            loc.z = _dfix(_dflt(loc.z) + 128.0 * (0.2 * _dflt(sz)));
+            s16 anchorScreenX, anchorScreenY, anchorDepth;
+            Map_ProjectTileSurfacePosition(&anchorScreenX, &anchorScreenY, &anchorDepth, 7, 7);
+            loc.x = (s32)((u32)loc.x + (u32)((anchorScreenX * 0x1000) / 100));
+            loc.y = (s32)((u32)loc.y - (u32)((anchorScreenY * 0x1000) / 100));
+            loc.z = _dfix(_dflt(loc.z) + 128.0 * (0.2 * _dflt(anchorDepth)));
         }
         MTX_Identity44_(out);
         FIN;
     case 6:
     L_6:
         if (DualScreen3D_IsEnabled() == 0) {
-            s16 sx, sy;
-            Map_GetViewPosition(&sx, &sy);
-            loc.x = (s32)((u32)loc.x + (u32)(((sx + 0x80) * 0x1000) / 100));
-            loc.y = (s32)((u32)loc.y - (u32)(((sy + 0x60) * 0x1000) / 100));
+            s16 mapViewX, mapViewY;
+            Map_GetViewPosition(&mapViewX, &mapViewY);
+            loc.x = (s32)((u32)loc.x + (u32)(((mapViewX + 0x80) * 0x1000) / 100));
+            loc.y = (s32)((u32)loc.y - (u32)(((mapViewY + 0x60) * 0x1000) / 100));
             loc.z = 0x14000;
         }
         FIN;
@@ -85,189 +85,189 @@ s32 Curve_EvaluateAttachedMatrix(A *descriptor, S *transform, Mt *attachmentMatr
     case 8:
         if (DualScreen3D_IsEnabled() == 0) goto L_6;
         {
-            Mt *src = DualScreen3D_GetRenderState();
-            loc.x = src->x;
-            loc.y = src->y;
-            loc.z = src->z;
+            Mt *dualScreenRenderState = DualScreen3D_GetRenderState();
+            loc.x = dualScreenRenderState->translationX;
+            loc.y = dualScreenRenderState->translationY;
+            loc.z = dualScreenRenderState->translationZ;
             return 1;
         }
     case 5:
     L_5:
         if (Map_IsLoaded()) {
-            u32 p = transform->f0f7, q;
-            s16 vx, vy, vz;
-            if (p == 0 && transform->f0f8 == 0) {
-                p = gEfxCurrentInstance->f21c;
-                q = gEfxCurrentInstance->f21d;
+            u32 resolvedTileX = transform->attachmentTileX, resolvedTileY;
+            s16 tileScreenX, tileScreenY, tileDepth;
+            if (resolvedTileX == 0 && transform->attachmentTileY == 0) {
+                resolvedTileX = gEfxCurrentInstance->fallbackAttachmentTileX;
+                resolvedTileY = gEfxCurrentInstance->fallbackAttachmentTileY;
             } else {
-                q = transform->f0f8;
+                resolvedTileY = transform->attachmentTileY;
             }
-            Map_ProjectTileSurfacePosition(&vx, &vy, &vz, p, q);
-            loc.x = (s32)((u32)loc.x + (u32)((vx * 0x1000) / 100));
-            loc.y = (s32)((u32)loc.y - (u32)((vy * 0x1000) / 100));
-            loc.z = _dfix(_dflt(loc.z) + 0.2 * _dflt(vz));
+            Map_ProjectTileSurfacePosition(&tileScreenX, &tileScreenY, &tileDepth, resolvedTileX, resolvedTileY);
+            loc.x = (s32)((u32)loc.x + (u32)((tileScreenX * 0x1000) / 100));
+            loc.y = (s32)((u32)loc.y - (u32)((tileScreenY * 0x1000) / 100));
+            loc.z = _dfix(_dflt(loc.z) + 0.2 * _dflt(tileDepth));
         }
         *out = *attachmentMatrix;
         ADD;
     case 9: {
-        u8 n = descriptor->sub + 1;
+        u8 tileAttachmentKey = descriptor->attachmentSubselector + 1;
         if (Map_IsLoaded()) {
-            u8 p, q;
-            s16 vx, vy, vz;
-            Efx_GetAttachmentTilePosition(n, &p, &q);
-            Map_ProjectTileSurfacePosition(&vx, &vy, &vz, p, q);
-            loc.x = (s32)((u32)loc.x + (u32)((vx * 0x1000) / 100));
-            loc.y = (s32)((u32)loc.y - (u32)((vy * 0x1000) / 100));
-            loc.z = _dfix(_dflt(loc.z) + 0.2 * _dflt(vz));
+            u8 keyedAttachmentTileX, keyedAttachmentTileY;
+            s16 keyedAttachmentScreenX, keyedAttachmentScreenY, keyedAttachmentDepth;
+            Efx_GetAttachmentTilePosition(tileAttachmentKey, &keyedAttachmentTileX, &keyedAttachmentTileY);
+            Map_ProjectTileSurfacePosition(&keyedAttachmentScreenX, &keyedAttachmentScreenY, &keyedAttachmentDepth, keyedAttachmentTileX, keyedAttachmentTileY);
+            loc.x = (s32)((u32)loc.x + (u32)((keyedAttachmentScreenX * 0x1000) / 100));
+            loc.y = (s32)((u32)loc.y - (u32)((keyedAttachmentScreenY * 0x1000) / 100));
+            loc.z = _dfix(_dflt(loc.z) + 0.2 * _dflt(keyedAttachmentDepth));
         }
         *out = *attachmentMatrix;
         ADD;
     }
     case 1: {
-        s32 r = Efx_GetAttachmentBattleSlot(transform->contextIndex);
-        if (r == -1) goto L_924;
-        r7 = Unit_GetByBattleSlot(r);
+        s32 primaryAttachmentSlot = Efx_GetAttachmentBattleSlot(transform->contextIndex);
+        if (primaryAttachmentSlot == -1) goto L_924;
+        attachmentUnit = Unit_GetByBattleSlot(primaryAttachmentSlot);
     }
     L_15c:
-        if (r7 == 0) goto L_924;
+        if (attachmentUnit == 0) goto L_924;
         if (Map_IsLoaded()) {
-            u8 *h = UnitActor_FindByUnit((u8 *)(Battle_GetContext() + 0x1b8 + 0x9c00), r7);
-            u8 p, q;
-            s8 q1 = 0, q0 = 0;
-            s32 k = Unit_GetDirection(r7);
-            if (h == 0) goto L_5;
-            switch (descriptor->sub) {
+            u8 *attachmentActor = UnitActor_FindByUnit((u8 *)(Battle_GetContext() + 0x1b8 + 0x9c00), attachmentUnit);
+            u8 unitAttachmentTileX, unitAttachmentTileY;
+            s8 attachmentScreenOffsetX = 0, attachmentScreenOffsetY = 0;
+            s32 attachmentDirection = Unit_GetDirection(attachmentUnit);
+            if (attachmentActor == 0) goto L_5;
+            switch (descriptor->attachmentSubselector) {
             case 0:
-                UnitActor_GetEffectAttachmentPosition(r7, vv);
-                q1 = Unit_GetDataProperty(r7, 0x83);
-                if ((u8)(k + 0xfe) <= 1) q1 = -q1;
-                q0 = Unit_GetDataProperty(r7, 0x84);
+                UnitActor_GetEffectAttachmentPosition(attachmentUnit, projectedAttachmentPosition);
+                attachmentScreenOffsetX = Unit_GetDataProperty(attachmentUnit, 0x83);
+                if ((u8)(attachmentDirection + 0xfe) <= 1) attachmentScreenOffsetX = -attachmentScreenOffsetX;
+                attachmentScreenOffsetY = Unit_GetDataProperty(attachmentUnit, 0x84);
                 break;
             case 1:
-                UnitActor_GetEffectiveTilePosition(h, &p, &q);
-                Map_ProjectTileSurfacePosition(&vv[0], &vv[1], &vv[2], p, q);
+                UnitActor_GetEffectiveTilePosition(attachmentActor, &unitAttachmentTileX, &unitAttachmentTileY);
+                Map_ProjectTileSurfacePosition(&projectedAttachmentPosition[0], &projectedAttachmentPosition[1], &projectedAttachmentPosition[2], unitAttachmentTileX, unitAttachmentTileY);
                 break;
             case 2:
-                UnitActor_GetEffectiveRenderPositionByUnit(r7, vv);
-                q1 = Unit_GetDataProperty(r7, 0x85);
-                if ((u8)(k + 0xfe) <= 1) q1 = -q1;
-                q0 = Unit_GetDataProperty(r7, 0x86);
+                UnitActor_GetEffectiveRenderPositionByUnit(attachmentUnit, projectedAttachmentPosition);
+                attachmentScreenOffsetX = Unit_GetDataProperty(attachmentUnit, 0x85);
+                if ((u8)(attachmentDirection + 0xfe) <= 1) attachmentScreenOffsetX = -attachmentScreenOffsetX;
+                attachmentScreenOffsetY = Unit_GetDataProperty(attachmentUnit, 0x86);
                 break;
             case 3:
-                UnitActor_GetEffectiveRenderPositionByUnit(r7, vv);
-                q1 = Unit_GetDataProperty(r7, 0x81);
-                if ((u8)(k + 0xfe) <= 1) q1 = -q1;
-                q0 = Unit_GetDataProperty(r7, 0x82);
-                if (k == 1 || k == 3) q0 += 8;
+                UnitActor_GetEffectiveRenderPositionByUnit(attachmentUnit, projectedAttachmentPosition);
+                attachmentScreenOffsetX = Unit_GetDataProperty(attachmentUnit, 0x81);
+                if ((u8)(attachmentDirection + 0xfe) <= 1) attachmentScreenOffsetX = -attachmentScreenOffsetX;
+                attachmentScreenOffsetY = Unit_GetDataProperty(attachmentUnit, 0x82);
+                if (attachmentDirection == 1 || attachmentDirection == 3) attachmentScreenOffsetY += 8;
                 break;
             case 4:
-                UnitActor_GetEffectiveRenderPositionByUnit(r7, vv);
-                Curve_GetSharedAttachmentOffset(0, &q1, &q0);
-                q1 *= -1;
+                UnitActor_GetEffectiveRenderPositionByUnit(attachmentUnit, projectedAttachmentPosition);
+                Curve_GetSharedAttachmentOffset(0, &attachmentScreenOffsetX, &attachmentScreenOffsetY);
+                attachmentScreenOffsetX *= -1;
                 break;
             }
             {
-                s16 x = vv[0];
-                vv[0] = x - q1;
-                vv[1] = vv[1] - q0;
+                s16 attachmentXBeforeOffset = projectedAttachmentPosition[0];
+                projectedAttachmentPosition[0] = attachmentXBeforeOffset - attachmentScreenOffsetX;
+                projectedAttachmentPosition[1] = projectedAttachmentPosition[1] - attachmentScreenOffsetY;
                 if (gEfxCurrentInstance->b3 || gEfxCurrentInstance->b4) {
-                    s16 s30, s2e, s2c, s2a, s28, s26;
-                    Map_ProjectWorldPosition(&s30, &s2e, &s2c, gEfxCurrentInstance->s21e, gEfxCurrentInstance->s220, gEfxCurrentInstance->s222);
-                    Map_ProjectWorldPosition(&s2a, &s28, &s26, 0, 0, 0);
-                    s30 -= s2a;
-                    s2e -= s28;
-                    s2c -= s26;
-                    vv[0] += s30;
-                    vv[1] += s2e;
-                    vv[2] += s2c;
+                    s16 projectedResourceOffsetX, projectedResourceOffsetY, projectedResourceOffsetDepth, projectedOriginX, projectedOriginY, projectedOriginDepth;
+                    Map_ProjectWorldPosition(&projectedResourceOffsetX, &projectedResourceOffsetY, &projectedResourceOffsetDepth, gEfxCurrentInstance->resourceOffsetWorldX, gEfxCurrentInstance->resourceOffsetWorldHeight, gEfxCurrentInstance->resourceOffsetWorldZ);
+                    Map_ProjectWorldPosition(&projectedOriginX, &projectedOriginY, &projectedOriginDepth, 0, 0, 0);
+                    projectedResourceOffsetX -= projectedOriginX;
+                    projectedResourceOffsetY -= projectedOriginY;
+                    projectedResourceOffsetDepth -= projectedOriginDepth;
+                    projectedAttachmentPosition[0] += projectedResourceOffsetX;
+                    projectedAttachmentPosition[1] += projectedResourceOffsetY;
+                    projectedAttachmentPosition[2] += projectedResourceOffsetDepth;
                 }
             }
-            loc.x = (s32)((u32)loc.x + (u32)((vv[0] * 0x1000) / 100));
-            loc.y = (s32)((u32)loc.y - (u32)((vv[1] * 0x1000) / 100));
-            loc.z = _dfix(_dflt(loc.z) + 128.0 * (0.2 * _dflt(vv[2])));
+            loc.x = (s32)((u32)loc.x + (u32)((projectedAttachmentPosition[0] * 0x1000) / 100));
+            loc.y = (s32)((u32)loc.y - (u32)((projectedAttachmentPosition[1] * 0x1000) / 100));
+            loc.z = _dfix(_dflt(loc.z) + 128.0 * (0.2 * _dflt(projectedAttachmentPosition[2])));
         }
         *out = *attachmentMatrix;
-        if (descriptor->type == 1) {
-            u32 t = 0;
-            G *g = gEfxCurrentInstance;
-            u32 b1 = g->b1;
-            if (b1 == 0 && g->b2 == 0) {
-                MTX_Identity44_(&mc);
+        if (descriptor->attachmentKind == 1) {
+            u32 xRotationAngleIndex = 0;
+            G *currentEffectInstance = gEfxCurrentInstance;
+            u32 b1 = currentEffectInstance->b1;
+            if (b1 == 0 && currentEffectInstance->b2 == 0) {
+                MTX_Identity44_(&attachmentOrientationMatrix);
             } else if (b1 != 0 && gEfxCurrentInstance->b2 == 0) {
                 if (transform->resource->a7 == 1) {
-                    MTX_Scale44_(&mc, -0x1000, 0x1000, 0x1000);
+                    MTX_Scale44_(&attachmentOrientationMatrix, -0x1000, 0x1000, 0x1000);
                 } else {
-                    { volatile SP *p = &gFxSinCosSecondQuadrantView; s32 v1 = p->b; s32 v0 = p->a; MTX_RotY44_(&mc, v0, v1); }
-                    t = (u16)(transform->resource->a9 * 0xffff / 360);
+                    { volatile SP *p = &gFxSinCosSecondQuadrantView; s32 v1 = p->cosineValue; s32 v0 = p->sineValue; MTX_RotY44_(&attachmentOrientationMatrix, v0, v1); }
+                    xRotationAngleIndex = (u16)(transform->resource->a9 * 0xffff / 360);
                 }
             } else if (b1 != 0 && gEfxCurrentInstance->b2 != 0) {
                 if (transform->resource->a7 == 1) {
-                    MTX_Scale44_(&mc, -0x1000, 0x1000, 0x1000);
-                    { volatile s16 *p = gFxSinCosThirdQuadrantTailAndFourthQuadrantView; s32 v1 = p[0x7d]; s32 v0 = p[0x7c]; MTX_RotY44_(&m4, v0, v1); }
-                    MTX_Concat44(&m4, &mc, &mc);
-                    t = (u16)(transform->resource->ab * 0xffff / 360);
+                    MTX_Scale44_(&attachmentOrientationMatrix, -0x1000, 0x1000, 0x1000);
+                    { volatile s16 *p = gFxSinCosThirdQuadrantTailAndFourthQuadrantView; s32 v1 = p[0x7d]; s32 v0 = p[0x7c]; MTX_RotY44_(&extraYRotationMatrix, v0, v1); }
+                    MTX_Concat44(&extraYRotationMatrix, &attachmentOrientationMatrix, &attachmentOrientationMatrix);
+                    xRotationAngleIndex = (u16)(transform->resource->ab * 0xffff / 360);
                 } else {
-                    { volatile SP *p = &gFxSinCosThirdQuadrantPrefixView; s32 v1 = p->b; s32 v0 = p->a; MTX_RotY44_(&mc, v0, v1); }
-                    t = (u16)(transform->resource->aa * 0xffff / 360);
+                    { volatile SP *p = &gFxSinCosThirdQuadrantPrefixView; s32 v1 = p->cosineValue; s32 v0 = p->sineValue; MTX_RotY44_(&attachmentOrientationMatrix, v0, v1); }
+                    xRotationAngleIndex = (u16)(transform->resource->aa * 0xffff / 360);
                 }
             } else {
-                { volatile s16 *p = gFxSinCosThirdQuadrantTailAndFourthQuadrantView; s32 v1 = p[0x7d]; s32 v0 = p[0x7c]; MTX_RotY44_(&mc, v0, v1); }
-                t = (u16)(transform->resource->ab * 0xffff / 360);
+                { volatile s16 *p = gFxSinCosThirdQuadrantTailAndFourthQuadrantView; s32 v1 = p[0x7d]; s32 v0 = p[0x7c]; MTX_RotY44_(&attachmentOrientationMatrix, v0, v1); }
+                xRotationAngleIndex = (u16)(transform->resource->ab * 0xffff / 360);
             }
             {
-                s32 k = ((u16)t >> 4) * 2;
-                { volatile s16 *p = gFxSinCosFirstQuadrantView; s32 v1 = p[k + 1]; s32 v0 = p[k]; MTX_RotX44_(&m8, v0, v1); }
-                MTX_Concat44(&mc, &m8, &mc);
-                MTX_Concat44(out, &mc, out);
+                s32 rotationSinCosHalfwordIndex = ((u16)xRotationAngleIndex >> 4) * 2;
+                { volatile s16 *p = gFxSinCosFirstQuadrantView; s32 v1 = p[rotationSinCosHalfwordIndex + 1]; s32 v0 = p[rotationSinCosHalfwordIndex]; MTX_RotX44_(&xRotationMatrix, v0, v1); }
+                MTX_Concat44(&attachmentOrientationMatrix, &xRotationMatrix, &attachmentOrientationMatrix);
+                MTX_Concat44(out, &attachmentOrientationMatrix, out);
             }
         }
         ADD;
     case 2: {
-        s32 r = func_02029dd8(transform->contextIndex);
-        if (r == -1) goto L_924;
-        r7 = Unit_GetByBattleSlot(r);
+        s32 secondaryAttachmentSlot = func_02029dd8(transform->contextIndex);
+        if (secondaryAttachmentSlot == -1) goto L_924;
+        attachmentUnit = Unit_GetByBattleSlot(secondaryAttachmentSlot);
         goto L_15c;
     }
     case 3: {
-        u8 cnt = 0;
-        s32 i;
+        u8 resolvedActorCount = 0;
+        s32 attachmentEntryIndex;
         u32 base;
         s32 minx;
         s16 maxx;
         s32 miny, maxy, maxz;
-        s16 sx, sy, sz;
+        s16 groupCenterScreenX, groupCenterScreenY, groupMaximumDepth;
         base = Battle_GetContext();
         base += 0x1b8;
-        i = cnt;
+        attachmentEntryIndex = resolvedActorCount;
         goto L3c;
     L3b:
         {
-            u8 *h = UnitActor_FindByUnit((u8 *)(base + 0x9c00), Unit_GetByBattleSlot(func_02029dd8(i)));
-            if (h != 0) {
-                u8 p, q;
-                UnitActor_GetEffectiveTilePosition(h, &p, &q);
-                Map_ProjectTileSurfacePosition(&sx, &sy, &sz, p, q);
-                if (cnt++ == 0) {
-                    minx = maxx = sx;
-                    miny = maxy = sy;
-                    maxz = sz;
+            u8 *scannedAttachmentActor = UnitActor_FindByUnit((u8 *)(base + 0x9c00), Unit_GetByBattleSlot(func_02029dd8(attachmentEntryIndex)));
+            if (scannedAttachmentActor != 0) {
+                u8 scannedAttachmentTileX, scannedAttachmentTileY;
+                UnitActor_GetEffectiveTilePosition(scannedAttachmentActor, &scannedAttachmentTileX, &scannedAttachmentTileY);
+                Map_ProjectTileSurfacePosition(&groupCenterScreenX, &groupCenterScreenY, &groupMaximumDepth, scannedAttachmentTileX, scannedAttachmentTileY);
+                if (resolvedActorCount++ == 0) {
+                    minx = maxx = groupCenterScreenX;
+                    miny = maxy = groupCenterScreenY;
+                    maxz = groupMaximumDepth;
                 } else {
-                    if (sx < minx) minx = sx;
-                    else if (sx > maxx) maxx = sx;
-                    if (sy < miny) miny = sy;
-                    else if (sy > maxy) maxy = sy;
-                    if (sz > maxz) maxz = sz;
+                    if (groupCenterScreenX < minx) minx = groupCenterScreenX;
+                    else if (groupCenterScreenX > maxx) maxx = groupCenterScreenX;
+                    if (groupCenterScreenY < miny) miny = groupCenterScreenY;
+                    else if (groupCenterScreenY > maxy) maxy = groupCenterScreenY;
+                    if (groupMaximumDepth > maxz) maxz = groupMaximumDepth;
                 }
             }
         }
-        i++;
+        attachmentEntryIndex++;
     L3c:
-        if ((u32)i < gEfxCurrentInstance->f1ef) goto L3b;
-        sx = minx + (maxx - minx) / 2;
-        sy = miny + (maxy - miny) / 2;
-        sz = maxz;
-        loc.x = (s32)((u32)loc.x + (u32)((sx * 0x1000) / 100));
-        loc.y = (s32)((u32)loc.y + (u32)(((-sy) * 0x1000) / 100));
+        if ((u32)attachmentEntryIndex < gEfxCurrentInstance->attachmentScanCount) goto L3b;
+        groupCenterScreenX = minx + (maxx - minx) / 2;
+        groupCenterScreenY = miny + (maxy - miny) / 2;
+        groupMaximumDepth = maxz;
+        loc.x = (s32)((u32)loc.x + (u32)((groupCenterScreenX * 0x1000) / 100));
+        loc.y = (s32)((u32)loc.y + (u32)(((-groupCenterScreenY) * 0x1000) / 100));
         loc.z = (s32)((u32)loc.z + (u32)(_dfix(0.2 * _dflt((s32)((u32)maxz << 7)))));
         *out = *attachmentMatrix;
         ADD;

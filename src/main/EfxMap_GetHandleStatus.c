@@ -19,7 +19,7 @@ typedef struct {
     u8 pad19[3];
 } Slot;
 
-extern Slot data_02127f28[8];
+extern Slot gEfxMapHandleEntries[8];
 
 #pragma opt_strength_reduction off
 s32 EfxMap_GetHandleStatus(u32 id)
@@ -30,7 +30,7 @@ s32 EfxMap_GetHandleStatus(u32 id)
     i = 0;
     goto c;
 b:
-    s = &data_02127f28[i];
+    s = &gEfxMapHandleEntries[i];
     if (s->id == 0) return 0;
     if (s->id == id) {
         switch (s->f18) {

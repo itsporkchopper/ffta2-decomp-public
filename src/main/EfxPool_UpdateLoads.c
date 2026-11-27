@@ -33,7 +33,7 @@ typedef struct {
 } D;
 
 extern G gEfxPoolEntryAndLoadStatePrefix;
-extern D data_02127f28;
+extern D gEfxMapHandleEntries;
 extern s32 Efx_PollLoadRequest(u32);
 extern u32 Efx_GetLoadSize(u32);
 extern s32 GraphicsTransferQueue_HasNoPendingTransfersOrFrees(void);
@@ -54,7 +54,7 @@ body:
         next = n->next;
         switch (n->lo16) {
         case 1:
-            if (data_02127f28.be4 == 0 && gEfxPoolEntryAndLoadStatePrefix.b290 == 0) {
+            if (gEfxMapHandleEntries.be4 == 0 && gEfxPoolEntryAndLoadStatePrefix.b290 == 0) {
                 EfxPool_BeginResourceLoad(n);
             }
             break;

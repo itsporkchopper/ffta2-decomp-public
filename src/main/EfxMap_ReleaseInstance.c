@@ -10,7 +10,7 @@ typedef struct {
     u32 g;
 } E;
 
-extern E data_02127f28[8];
+extern E gEfxMapHandleEntries[8];
 extern s32 EfxMap_FindSharedResourceGroup(u32, E *);
 extern void Efx_ReleaseResourceGroup(u32);
 extern void Efx_ReleaseInstance(u32);
@@ -20,7 +20,7 @@ extern void Efx_ReleaseInstance(u32);
 void EfxMap_ReleaseInstance(u32 key)
 {
     s32 i = 0;
-    E *t = data_02127f28;
+    E *t = gEfxMapHandleEntries;
     E *e;
     s32 j;
     goto cond;
@@ -39,14 +39,14 @@ body:
     body2:
         j = i;
         i++;
-        e = &data_02127f28[i];
-        t = &data_02127f28[j];
+        e = &gEfxMapHandleEntries[i];
+        t = &gEfxMapHandleEntries[j];
         *t = *e;
-        if (data_02127f28[j].a == 0) goto done;
+        if (gEfxMapHandleEntries[j].a == 0) goto done;
     cond2:
         if (i < 7) goto body2;
     done:
-        data_02127f28[7].a = 0;
+        gEfxMapHandleEntries[7].a = 0;
         return;
     }
     i++;

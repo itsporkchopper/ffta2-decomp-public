@@ -11,7 +11,7 @@ typedef struct {
     u8 f18;
 } Slot;
 
-extern struct { Slot slots[8]; u32 e0; u8 e4; } data_02127f28;
+extern struct { Slot slots[8]; u32 e0; u8 e4; } gEfxMapHandleEntries;
 extern Slot *EfxMap_FindFreeHandleEntry(void);
 extern u32 EfxMap_FindSharedResourceGroup(u32);
 extern s32 EfxMap_BeginResourceLoad(Slot *);
@@ -24,9 +24,9 @@ u32 EfxMap_CreateLoadRequest(u32 arg)
     s = EfxMap_FindFreeHandleEntry();
     if (s == 0) goto ret0;
     z = 0;
-    data_02127f28.e0++;
+    gEfxMapHandleEntries.e0++;
     s->type = 3;
-    s->id = (u16)data_02127f28.e0;
+    s->id = (u16)gEfxMapHandleEntries.e0;
     s->a = 0;
     s->f4 = arg;
     s->f8 = z;
