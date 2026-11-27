@@ -1,0 +1,2 @@
+func	func_020c8484	Battle_SetFilteredAiCandidateFootprintRejection	keep	Original mode-one traversal sets or clears candidate flag two only for property-eight mask-four units and the footprint scorer returns zero on that flag while r0 still carries the runtime into the underdeclared getter.
+func	func_020d9c88	BattleScriptNative_GetActionSelectionArgument	keep	Native table ID 0x72a copies the action context selection-argument word at offset 0x28 into VM result 0x208 and returns status two while original descriptor copying preserves its mixed item-ID and counter-amount uses.

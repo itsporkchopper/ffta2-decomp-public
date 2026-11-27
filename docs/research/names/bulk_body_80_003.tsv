@@ -1,0 +1,1 @@
+func	func_0206a0dc	ScriptBuiltin_HasRecordedNonzeroBattleScriptReturn	keep	Original opcode 0x138 reads the non-clearing mask-eight latch set by nonzero battle-script call returns and reset by 0206a98c then stores its Boolean in VM result and returns status two without claiming a gameplay result or latest-call value.

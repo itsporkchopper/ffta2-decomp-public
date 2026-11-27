@@ -24,13 +24,14 @@ Run one tools/selftest.sh and check its exit before committing tools.
 Commit tools and docs separately from src. Run one tools/land.sh gate
 without pushing. Keep the verdict rows as the durable evidence.
 
-The first seventy-five landings covered 5167 verified aliases.
-The seventy-sixth adds 1 global names and 146 scoped bindings.
-The OV009 save-menu return-scene byte keeps its signed loads and named caller. The second byte stays anonymous.
-The tree has 9849/10231 global names and 16824 scoped bindings.
+The first seventy-six landings covered 5168 verified aliases.
+The seventy-seventh adds 4 global names and 149 scoped bindings.
+The tree has 9853/10231 global names and 16973 scoped bindings.
 Verdict tables are under docs/research/names/. Use rebind.py for scoped maps.
 
-Four fresh function packs are in bulk_body_80/.
+New callers or callees are named for previously held functions in bulk_reopen_82/.
 Data with named users is in bulk_data_ready_81/.
-Target collection, cursor and camera scopes are in bulk_bindings_140/ through bulk_bindings_142/.
+The last fresh function in bulk_body_80/004 is low confidence.
+Target footprint, preview and AI position scopes are in bulk_bindings_143/ through bulk_bindings_145/.
+Two newly scoped OV007 data owners are in bulk_ov007_reopen_data_01/.
 Run names.py stale before reusing packs.

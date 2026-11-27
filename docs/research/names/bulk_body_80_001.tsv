@@ -1,0 +1,1 @@
+func	func_02063100	Battle_CompareUnitsForDefaultFreeTilePlacement	keep	The original default free-tile branch passes this comparator to MATH_QSort and its null and movement-mode comparisons retain the asymmetric minus-one cases.

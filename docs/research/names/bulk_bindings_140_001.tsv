@@ -1,0 +1,55 @@
+param	Battle_CollectAbilityTargetUnits|param:AbilityData_GetRecord|a	abilityId	keep	The record lookup receives the full first ability-selection word and clamps its signed ID without the later halfword narrowing.
+param	Battle_CollectAbilityTargetUnits|param:Unit_GetTilePosition|a	unit	keep	The receiver resolves this unit through its actor or stored battle-slot coordinates.
+param	Battle_CollectAbilityTargetUnits|param:Unit_GetTilePosition|b	tileXOut	keep	The receiver writes the resolved X coordinate through this byte pointer.
+param	Battle_CollectAbilityTargetUnits|param:Unit_GetTilePosition|c	tileYOut	keep	The receiver writes the resolved Y coordinate through this byte pointer.
+param	Battle_CollectAbilityTargetUnits|param:Unit_GetNthWeapon|a	unit	keep	The weapon getter scans this unit equipment entries for weapons.
+param	Battle_CollectAbilityTargetUnits|param:Unit_GetNthWeapon|b	weaponIndex	keep	The weapon getter compares this signed weapon ordinal with its running weapon count.
+param	Battle_CollectAbilityTargetUnits|param:Battle_CollectUnitFootprintTargetTiles|buf	tilePairsOut	keep	The footprint collector writes coordinate byte pairs through this optional output pointer.
+param	Battle_CollectAbilityTargetUnits|param:Battle_CollectUnitFootprintTargetTiles|o	sourceUnit	keep	The footprint collector uses this source unit for relation and movement-footprint checks.
+param	Battle_CollectAbilityTargetUnits|param:Battle_CollectUnitFootprintTargetTiles|x	sourceTileX	keep	The footprint collector uses this source X origin for tile checks and offset sorting.
+param	Battle_CollectAbilityTargetUnits|param:Battle_CollectUnitFootprintTargetTiles|y	sourceTileY	keep	The footprint collector uses this source Y origin for tile checks and offset sorting.
+param	Battle_CollectAbilityTargetUnits|param:Battle_CollectUnitFootprintTargetTiles|fl	footprintTargetMode	keep	The footprint collector dispatches on this mode while its original halfword receiver interpretation remains unchanged.
+param	Battle_CollectAbilityTargetUnits|param:Battle_BuildAbilityTileList|buf	tilePairsOut	keep	The builder writes X and Y bytes for each collected tile through this optional pointer.
+param	Battle_CollectAbilityTargetUnits|param:Battle_BuildAbilityTileList|o	actingUnit	keep	The tile builder uses this acting unit for range and footprint-dependent collection.
+param	Battle_CollectAbilityTargetUnits|param:Battle_BuildAbilityTileList|v	weaponId	keep	The builder uses this equipped weapon ID for its weapon range and area checks.
+param	Battle_CollectAbilityTargetUnits|param:Battle_BuildAbilityTileList|w	abilityId	keep	The builder resolves its ability record from this ID after the caller narrows the selection word.
+param	Battle_CollectAbilityTargetUnits|param:Battle_BuildAbilityTileList|one	tileListFlags	keep	The builder decodes the low mode nibble and additional control bits from this flags argument.
+param	Battle_CollectAbilityTargetUnits|param:Battle_BuildAbilityTileList|x	sourceTileX	keep	The builder receives this source X byte for its tile origin.
+param	Battle_CollectAbilityTargetUnits|param:Battle_BuildAbilityTileList|y	sourceTileY	keep	The builder receives this source Y byte for its tile origin.
+param	Battle_CollectAbilityTargetUnits|param:Battle_BuildAbilityTileList|h	targetTileX	keep	The original caller sign-extends this target X byte before the builder call.
+param	Battle_CollectAbilityTargetUnits|param:Battle_BuildAbilityTileList|k	targetTileY	keep	The original caller sign-extends this target Y byte before the builder call.
+param	Battle_CollectAbilityTargetUnits|param:UnitActorManager_FindActorCoveringTile|a	actorManager	keep	The lookup traverses the actor list rooted in this manager and checks actor origins and footprints.
+param	Battle_CollectAbilityTargetUnits|param:UnitActorManager_FindActorCoveringTile|b	tileX	keep	The actor lookup compares this X coordinate against origins and occupied footprint tiles.
+param	Battle_CollectAbilityTargetUnits|param:UnitActorManager_FindActorCoveringTile|c	tileY	keep	The actor lookup compares this Y coordinate against origins and occupied footprint tiles.
+param	Battle_CollectAbilityTargetUnits|param:UnitActor_GetUnit|a	actor	keep	The accessor reads the unit pointer at actor offset twelve.
+param	Battle_CollectAbilityTargetUnits|param:Unit_GetProperty|a	unit	keep	The property receiver reads the selected property from this unit.
+param	Battle_CollectAbilityTargetUnits|param:Unit_GetProperty|b	propertyId	keep	The property receiver dispatches on this selector and the inline caller requests property eight.
+param	Battle_CollectAbilityTargetUnits|param:Battle_HasWeaponAttackAreaExpansion|o	actingUnit	keep	The expansion predicate tests this acting unit flag after its weapon and ability checks.
+param	Battle_CollectAbilityTargetUnits|param:Battle_HasWeaponAttackAreaExpansion|w	abilityId	keep	The expansion predicate compares this ability ID with its required ability constant.
+param	Battle_CollectAbilityTargetUnits|param:Battle_HasWeaponAttackAreaExpansion|v	weaponId	keep	The expansion predicate checks the item type of this weapon ID.
+param	Battle_CollectAbilityTargetUnits|param:Array_ContainsS32|a	values	keep	The equality helper scans this signed-word array for the requested value.
+param	Battle_CollectAbilityTargetUnits|param:Array_ContainsS32|n	valueCount	keep	This signed element count bounds the equality helper scan.
+param	Battle_CollectAbilityTargetUnits|param:Array_ContainsS32|v	value	keep	The equality helper compares each scanned word with this value.
+param	Battle_CollectAbilityTargetUnits|param:Battle_GetAbilityTargetResultClass|g	battleContext	keep	The classifier places this battle context into the effect-calculation input.
+param	Battle_CollectAbilityTargetUnits|param:Battle_GetAbilityTargetResultClass|w	abilityId	keep	The classifier places this narrowed ability ID into both ability input halfwords.
+param	Battle_CollectAbilityTargetUnits|param:Battle_GetAbilityTargetResultClass|o	sourceUnit	keep	The classifier uses this source unit for its source coordinates and effect input.
+param	Battle_CollectAbilityTargetUnits|param:Battle_GetAbilityTargetResultClass|t	targetUnit	keep	The classifier uses this target unit for its target coordinates and effect input.
+param	Battle_CollectAbilityTargetUnits|param:chk|v	unit	keep	The inline helper requests property eight of this unit and tests the unchanged mask 0x20.
+param	Battle_CollectAbilityTargetUnits|param:Battle_CollectAbilityTargetUnits|out	targetUnitsOut	keep	The collector appends distinct accepted unit pointers through this unchecked output array.
+param	Battle_CollectAbilityTargetUnits|param:Battle_CollectAbilityTargetUnits|g	battleContext	keep	This context supplies the actor manager and the effect-result classifier context.
+param	Battle_CollectAbilityTargetUnits|param:Battle_CollectAbilityTargetUnits|obj	actingUnit	keep	The caller supplies the acting unit used for source coordinates and first-weapon lookup.
+param	Battle_CollectAbilityTargetUnits|param:Battle_CollectAbilityTargetUnits|cmp	actingActor	keep	The confirmation caller passes its acting actor for the conditional same-actor exclusion.
+param	Battle_CollectAbilityTargetUnits|param:Battle_CollectAbilityTargetUnits|wp	abilitySelection	keep	The caller supplies its selection record whose full first word is looked up before narrowing for other receivers.
+param	Battle_CollectAbilityTargetUnits|param:Battle_CollectAbilityTargetUnits|h	targetTileX	keep	This selected X coordinate retains its signed-byte interpretation in the tile-builder calls.
+param	Battle_CollectAbilityTargetUnits|param:Battle_CollectAbilityTargetUnits|k	targetTileY	keep	This selected Y coordinate retains its signed-byte interpretation in the tile-builder calls.
+param	Battle_CollectAbilityTargetUnits|param:Battle_CollectAbilityTargetUnits|fl	footprintTargetMode	keep	This nonzero mode selects the footprint collector and is forwarded without changing its declared carrier.
+local	Battle_CollectAbilityTargetUnits|local:Battle_CollectAbilityTargetUnits:line25|i	tileIndex	keep	This signed index advances through the collected coordinate byte pairs.
+local	Battle_CollectAbilityTargetUnits|local:Battle_CollectAbilityTargetUnits:line26|n	tileCount	keep	The collection count controls the doubled allocation size and signed tile scan bound.
+local	Battle_CollectAbilityTargetUnits|local:Battle_CollectAbilityTargetUnits:line27|v24	weaponId	keep	This local holds the first equipped weapon ID used by the tile and same-actor checks.
+local	Battle_CollectAbilityTargetUnits|local:Battle_CollectAbilityTargetUnits:line28|x	sourceTileX	keep	The unit-position receiver writes source tile X into this byte local.
+local	Battle_CollectAbilityTargetUnits|local:Battle_CollectAbilityTargetUnits:line28|y	sourceTileY	keep	The unit-position receiver writes source tile Y into this byte local.
+local	Battle_CollectAbilityTargetUnits|local:Battle_CollectAbilityTargetUnits:line29|buf	targetTilePairs	keep	The original allocation is twice the tile count and is read as X and Y bytes despite the retained signed-word pointer type.
+local	Battle_CollectAbilityTargetUnits|local:Battle_CollectAbilityTargetUnits:line30|p	targetActor	keep	The covering-tile lookup returns this actor before its unit is checked and appended.
+local	Battle_CollectAbilityTargetUnits|local:Battle_CollectAbilityTargetUnits:line31|cnt	targetUnitCount	keep	This count advances only after duplicate suppression and nonzero result classification and is returned.
+local	Battle_CollectAbilityTargetUnits|local:Battle_CollectAbilityTargetUnits:line32|t	targetUnit	keep	This actor-derived unit is checked against existing output and classified before insertion.
+local	Battle_CollectAbilityTargetUnits|local:Battle_CollectAbilityTargetUnits:line33|info	abilityRecord	keep	The ability lookup returns this record view used for its existing bit-one same-actor check.
