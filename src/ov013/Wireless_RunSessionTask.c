@@ -17,7 +17,7 @@ extern s32 gWirelessConnectionPhaseBlocked;
 extern u8 gWirelessSharedData[];
 extern u8 gWirelessSendPacket[];
 extern s32 gWirelessSharedDataValid[];
-extern H data_ov013_0213d170;
+extern H gWirelessHandshakeSendUpdatePending;
 extern s8 gWirelessHandshakeCancelPollDisabled;
 extern s8 gWirelessHandshakeStarted;
 extern s8 gWirelessResult;
@@ -97,7 +97,7 @@ b0:
     i++;
 c0:
     if (i < 0x10) goto b0;
-    data_ov013_0213d170.f0 = 0;
+    gWirelessHandshakeSendUpdatePending.f0 = 0;
     h = Wireless_OpenMessageWindow(self, 0xcb99);
     UiTextPanel_Show(0, 1, 0x23de, 0);
     Wireless_SetCommunicationActive(1);

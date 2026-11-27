@@ -6,7 +6,7 @@ typedef struct { u8 p0[8]; u16 f8; u8 pa[2]; s32 fc; u8 p10[8]; s32 f18; s32 f1c
 typedef struct { s32 f0; u8 p4[4]; u16 f8; u8 pa[2]; u8 fc; } H;
 typedef struct { u8 p[8]; s32 f8; } Q;
 extern G gWirelessSession;
-extern H data_ov013_0213d170;
+extern H gWirelessHandshakeSendUpdatePending;
 extern Q *gWirelessUi;
 extern s8 gWirelessSendPacketName[];
 
@@ -29,16 +29,16 @@ void Wireless_BuildSendPacket(void)
     switch (gWirelessSession.f1c) {
     case 5:
     case 6:
-        if (data_ov013_0213d170.f0 != 0) {
-            t->f4 = data_ov013_0213d170.f8;
+        if (gWirelessHandshakeSendUpdatePending.f0 != 0) {
+            t->f4 = gWirelessHandshakeSendUpdatePending.f8;
             i = 0;
             for (;;) {
                 t->name[i] = gWirelessSendPacketName[i];
                 if (((volatile s8 *)gWirelessSendPacketName)[i] == 0) break;
                 i++;
             }
-            t->f8 = data_ov013_0213d170.fc;
-            data_ov013_0213d170.f0 = 0;
+            t->f8 = gWirelessHandshakeSendUpdatePending.fc;
+            gWirelessHandshakeSendUpdatePending.f0 = 0;
         }
         break;
     }

@@ -37,7 +37,7 @@ typedef struct WorldMapMiniAreaMapObjectView {
 } WorldMapMiniAreaMapObjectView;
 
 extern WorldMapMiniAreaMapStateView *gWorldMapMiniRuntimeState;
-extern u16 data_ov006_02136100;
+extern u16 gWorldMapMiniReturnSceneSubmode;
 extern s8 data_021318a6;
 extern WorldMapMiniAreaGroupSourceView *Auction_GetSavedState(void);
 extern WorldMapMiniLayoutGeometryView *UiElements_BuildFromLayout(void *, u32, s32, WorldMapMiniAreaMapObjectView *);
@@ -110,7 +110,7 @@ s32 WorldMapMini_HandleAreaMapMessage(WorldMapMiniAreaMapObjectView *self, u32 *
         i++;
     c2:
         if (i < UiElement_GetAssociatedMatchCount(areaElementList)) goto b2;
-        if (data_ov006_02136100 == 2) {
+        if (gWorldMapMiniReturnSceneSubmode == 2) {
             i = 0;
             goto c3;
         b3:

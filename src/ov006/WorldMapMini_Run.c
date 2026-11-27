@@ -5,7 +5,7 @@ typedef struct WorldMapMiniTaskContext {
     void (*yieldCallback)(s32);
 } WorldMapMiniTaskContext;
 
-extern u16 data_ov006_02136100;
+extern u16 gWorldMapMiniReturnSceneSubmode;
 extern void WorldMapMini_Initialize(WorldMapMiniTaskContext *);
 extern void WorldMapMini_HandleCursorInput(void);
 extern void WorldMapMini_UpdateAreaText(s32);
@@ -33,5 +33,5 @@ u16 WorldMapMini_Run(WorldMapMiniTaskContext *task)
         task->yieldCallback(1);
     }
     WorldMapMini_Cleanup(task);
-    return data_ov006_02136100;
+    return gWorldMapMiniReturnSceneSubmode;
 }

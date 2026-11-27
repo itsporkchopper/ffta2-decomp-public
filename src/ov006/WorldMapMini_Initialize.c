@@ -39,7 +39,7 @@ typedef struct WorldMapMiniInitStateView {
 
 typedef struct Z { u8 pad[0xc]; u16 a; u16 b; } Z;
 extern WorldMapMiniInitStateView *gWorldMapMiniRuntimeState;
-extern u16 data_ov006_02136100;
+extern u16 gWorldMapMiniReturnSceneSubmode;
 extern s8 data_021318a6;
 extern s32 gUiWindowSharedHelpLayoutResource;
 extern u8 gWorldMapMiniMiniWorldBackTextureName[], gWorldMapMiniMiniWorldGraTextureName[], gWorldMapMiniComFigureTextureName[];
@@ -136,11 +136,11 @@ w0:
         stateWords[6] = previousStateWord0;
         stateWords[7] = previousStateWord1;
         xx = ((u16 *)((u8 *)gWorldMapMiniRuntimeState + 0x100))[7];
-        data_ov006_02136100 = xx;
-        if (xx != 2 && xx != 6) data_ov006_02136100 = 6;
+        gWorldMapMiniReturnSceneSubmode = xx;
+        if (xx != 2 && xx != 6) gWorldMapMiniReturnSceneSubmode = 6;
     }
     Graphics_ConfigureDisplayLayout(8);
-    if (data_ov006_02136100 == 2) Bg_ConfigureSubLayout(3);
+    if (gWorldMapMiniReturnSceneSubmode == 2) Bg_ConfigureSubLayout(3);
     GraphicsHeap_Init(6);
     Scene_InitializeUiResources(6);
     Efx_InitializeSceneRuntime();
@@ -150,7 +150,7 @@ w0:
     gWorldMapMiniRuntimeState->projectionTaskId = Task_Create(6, Scene3D_SetupProjection, 0, 0xab);
     gWorldMapMiniRuntimeState->f10 = Task_Create(6, Efx_UpdateFrameTask, 0, 0xa8);
     gWorldMapMiniRuntimeState->f14 = Task_Create(6, Graphics_SubmitFrameCommandsTask, 0, 0xac);
-    switch (data_ov006_02136100) {
+    switch (gWorldMapMiniReturnSceneSubmode) {
     case 2:
         WorldMapMini_BeginSubBgGraphicsLoad(6);
         {
@@ -232,7 +232,7 @@ w5:
     Mem_Free(gWorldMapMiniRuntimeState->ruleSelectedFileDataAddress);
     selectedAreaId = SaveData_GetByteVariable(0x16);
     worldData = Auction_GetSavedState();
-    if (data_ov006_02136100 == 2) {
+    if (gWorldMapMiniReturnSceneSubmode == 2) {
         gWorldMapMiniRuntimeState->characterRegionBackup = Mem_AllocFromHeap(6, 0x1000, 3, 1);
         gWorldMapMiniRuntimeState->characterPrefixBackup = Mem_AllocFromHeap(6, 0x400, 3, 1);
         gWorldMapMiniRuntimeState->nextCharacterPrefixBackup = Mem_AllocFromHeap(6, 0x400, 3, 1);
@@ -253,7 +253,7 @@ w5:
     gWorldMapMiniRuntimeState->baseWindowId = UiObj_Create(0, 0x7c, WorldMapMini_HandleBaseWindowMessage, 0);
     gWorldMapMiniRuntimeState->areaMapWindowId = UiObj_Create(0, 0x7c, WorldMapMini_HandleAreaMapMessage, 0);
     gWorldMapMiniRuntimeState->areaInfoWindowId = UiObj_Create(0, 0x7c, WorldMapMini_HandleAreaInfoWindowMessage, 0);
-    if (data_ov006_02136100 == 2) {
+    if (gWorldMapMiniReturnSceneSubmode == 2) {
         WorldMapMini_LoadDetailItemIconTiles(task);
         WorldMapMini_RebuildDetailContent(gWorldMapMiniRuntimeState->f260);
         WorldMapMini_QueueSubBgGraphicsAndWait(task);

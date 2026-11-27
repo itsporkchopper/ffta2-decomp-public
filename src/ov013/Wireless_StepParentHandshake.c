@@ -4,7 +4,7 @@ typedef struct { volatile u16 f0; s16 f2; u16 f4; s16 f6; u8 p8[0xc]; s32 f14; }
 typedef struct { volatile s32 f0; u8 p4[4]; u16 f8; u8 pa[2]; u8 fc; u8 pd[7]; } H;
 typedef struct { u8 p[8]; u8 f8; } Q;
 extern G gWirelessSession[];
-extern H data_ov013_0213d170;
+extern H gWirelessHandshakeSendUpdatePending;
 extern Q *gWirelessHandshakeChildData;
 extern s8 gWirelessHandshakeStarted;
 extern s8 gWirelessHandshakeCancelPollDisabled;
@@ -21,9 +21,9 @@ s32 Wireless_StepParentHandshake(s32 a, s32 b)
     switch (gWirelessSession[0].f2) {
     case 0:
         *(volatile s8 *)&gWirelessHandshakeStarted = 1;
-        data_ov013_0213d170.f8 = gWirelessSession[0].f0;
-        data_ov013_0213d170.fc = 0;
-        data_ov013_0213d170.f0 = 1;
+        gWirelessHandshakeSendUpdatePending.f8 = gWirelessSession[0].f0;
+        gWirelessHandshakeSendUpdatePending.fc = 0;
+        gWirelessHandshakeSendUpdatePending.f0 = 1;
         gWirelessSession[0].f2++;
         gWirelessSession[0].f14 = a + Rand_NextU32(0) % 30;
         gWirelessHandshakeChildData = 0;
@@ -35,9 +35,9 @@ s32 Wireless_StepParentHandshake(s32 a, s32 b)
             Q *q = Wireless_FindChildSharedData();
             gWirelessHandshakeChildData = q;
             if (q == 0) break;
-            data_ov013_0213d170.f8 = gWirelessSession[0].f0;
-            data_ov013_0213d170.fc = 1;
-            data_ov013_0213d170.f0 = 1;
+            gWirelessHandshakeSendUpdatePending.f8 = gWirelessSession[0].f0;
+            gWirelessHandshakeSendUpdatePending.fc = 1;
+            gWirelessHandshakeSendUpdatePending.f0 = 1;
             gWirelessSession[0].f2 = ((volatile G *)gWirelessSession)->f2 + 1;
             gWirelessSession[0].f6 = 0;
         } else {
@@ -49,9 +49,9 @@ s32 Wireless_StepParentHandshake(s32 a, s32 b)
         if (gWirelessSession[0].f6 < b) gWirelessSession[0].f6++;
         if (gWirelessSession[0].f6 < b) {
             if (gWirelessHandshakeChildData->f8 == 1) {
-                data_ov013_0213d170.f8 = gWirelessSession[0].f0;
-                data_ov013_0213d170.fc = 2;
-                data_ov013_0213d170.f0 = 1;
+                gWirelessHandshakeSendUpdatePending.f8 = gWirelessSession[0].f0;
+                gWirelessHandshakeSendUpdatePending.fc = 2;
+                gWirelessHandshakeSendUpdatePending.f0 = 1;
                 gWirelessSession[0].f2 = ((volatile G *)gWirelessSession)->f2 + 1;
                 gWirelessSession[0].f6 = 0;
             }
@@ -63,9 +63,9 @@ s32 Wireless_StepParentHandshake(s32 a, s32 b)
         if (gWirelessSession[0].f6 < b) gWirelessSession[0].f6++;
         if (gWirelessSession[0].f6 < b) {
             if (gWirelessHandshakeChildData->f8 == 2) {
-                data_ov013_0213d170.f8 = gWirelessSession[0].f0;
-                data_ov013_0213d170.fc = 3;
-                data_ov013_0213d170.f0 = 1;
+                gWirelessHandshakeSendUpdatePending.f8 = gWirelessSession[0].f0;
+                gWirelessHandshakeSendUpdatePending.fc = 3;
+                gWirelessHandshakeSendUpdatePending.f0 = 1;
                 gWirelessSession[0].f2 = ((volatile G *)gWirelessSession)->f2 + 1;
                 gWirelessSession[0].f6 = 0;
             }
@@ -77,9 +77,9 @@ s32 Wireless_StepParentHandshake(s32 a, s32 b)
         if (gWirelessSession[0].f6 < b) gWirelessSession[0].f6++;
         if (gWirelessSession[0].f6 < b) {
             if (gWirelessHandshakeChildData->f8 == 3) {
-                data_ov013_0213d170.f8 = gWirelessSession[0].f0;
-                data_ov013_0213d170.fc = 4;
-                data_ov013_0213d170.f0 = 1;
+                gWirelessHandshakeSendUpdatePending.f8 = gWirelessSession[0].f0;
+                gWirelessHandshakeSendUpdatePending.fc = 4;
+                gWirelessHandshakeSendUpdatePending.f0 = 1;
                 *(volatile s8 *)&gWirelessHandshakeCancelPollDisabled = 1;
                 gWirelessSession[0].f2 = ((volatile G *)gWirelessSession)->f2 + 1;
                 gWirelessSession[0].f6 = 0;

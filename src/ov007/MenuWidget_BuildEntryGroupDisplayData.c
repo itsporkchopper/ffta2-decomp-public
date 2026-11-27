@@ -4,7 +4,7 @@ typedef struct { u16 itemId; u8 requiredCount; } MenuWidgetItemRequirement;
 typedef struct { u8 savedValueIndex, requiredValue; } MenuWidgetValueRequirement;
 typedef struct {
     u8 f0;
-    u32 f4;
+    u32 requiredAmount;
     u8 itemRequirementCount;
     MenuWidgetItemRequirement itemRequirements[2];
     u8 valueRequirementCount;
@@ -13,35 +13,35 @@ typedef struct {
     u8 group2Values[2];
 } MenuWidgetEntryGroupDataStorage;
 extern u32 (data_ov007_02142970[]);
-extern u8 *SystemData_GetMenuEntryDefinition(u32 a);
-extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern s32 MenuWidget_GetEntryRequiredAmount(u32 a, u32 b);
-extern u32 MenuWidget_ClassifyEntryGroupDeficits(MenuWidgetEntryGroupDataStorage *r);
+extern u8 *SystemData_GetMenuEntryDefinition(u32 entryId);
+extern void MI_CpuFill8(void *destination, u32 fillValue, u32 byteCount);
+extern s32 MenuWidget_GetEntryRequiredAmount(u32 entryId, u32 applyAmountAdjustments);
+extern u32 MenuWidget_ClassifyEntryGroupDeficits(MenuWidgetEntryGroupDataStorage *requirements);
 extern u8 *SaveData_GetUnitRosterBase(void);
-extern s32 Inventory_GetOwnedMinusEquippedCount(u32 a);
-extern void MI_CpuCopy8(void *src, void *dst, u32 n);
+extern s32 Inventory_GetOwnedMinusEquippedCount(u32 itemId);
+extern void MI_CpuCopy8(void *src, void *dst, u32 byteCount);
 
 #pragma opt_propagation off
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
 #pragma opt_rotateloops off
-u32 MenuWidget_BuildEntryGroupDisplayData(u32 entryId, void *out, s32 filterForCurrentState)
+u32 MenuWidget_BuildEntryGroupDisplayData(u32 entryId, void *displayDataOut, s32 filterForCurrentState)
 {
     MenuWidgetEntryGroupDataStorage displayData;
-    u8 valueBuffer[4];
+    u8 comparisonValues[4];
     u16 itemIds[2];
     u8 requiredItemCounts[2];
     u8 group2Values[2];
     u8 *entryMetadata;
-    u32 resultCode;
+    u32 unfilteredDeficitCode;
     signed long entryIndex;
-    s32 shiftIndex;
-    u32 unmetCount, nonzeroValueCount;
+    s32 compactionIndex;
+    u32 unmetRequirementCount, nonzeroValueRequirementCount;
 
     entryMetadata = SystemData_GetMenuEntryDefinition(entryId);
     MI_CpuFill8(&displayData, 0, 0x20);
     if (entryMetadata[0] == 4) displayData.f0 = 1;
-    displayData.f4 = MenuWidget_GetEntryRequiredAmount(entryId, data_ov007_02142970[1]);
+    displayData.requiredAmount = MenuWidget_GetEntryRequiredAmount(entryId, data_ov007_02142970[1]);
     displayData.itemRequirementCount = 0;
     entryIndex = 0;
     itemIds[0] = *(u16 *)(entryMetadata + 0x14);
@@ -57,13 +57,13 @@ u32 MenuWidget_BuildEntryGroupDisplayData(u32 entryId, void *out, s32 filterForC
     }
     displayData.valueRequirementCount = 0;
     entryIndex = 0;
-    valueBuffer[0] = entryMetadata[0x1c];
-    valueBuffer[1] = entryMetadata[0x1d];
-    valueBuffer[2] = entryMetadata[0x1e];
-    valueBuffer[3] = entryMetadata[0x1f];
+    comparisonValues[0] = entryMetadata[0x1c];
+    comparisonValues[1] = entryMetadata[0x1d];
+    comparisonValues[2] = entryMetadata[0x1e];
+    comparisonValues[3] = entryMetadata[0x1f];
     for (; (u32)entryIndex < 4; entryIndex++) {
         displayData.valueRequirements[displayData.valueRequirementCount].savedValueIndex = entryIndex;
-        displayData.valueRequirements[displayData.valueRequirementCount].requiredValue = valueBuffer[entryIndex];
+        displayData.valueRequirements[displayData.valueRequirementCount].requiredValue = comparisonValues[entryIndex];
         displayData.valueRequirementCount++;
         if (displayData.valueRequirementCount == 4) break;
     }
@@ -77,42 +77,42 @@ u32 MenuWidget_BuildEntryGroupDisplayData(u32 entryId, void *out, s32 filterForC
             displayData.group2Count++;
         }
     }
-    resultCode = MenuWidget_ClassifyEntryGroupDeficits(&displayData);
+    unfilteredDeficitCode = MenuWidget_ClassifyEntryGroupDeficits(&displayData);
     if (filterForCurrentState != 0) {
         (displayData.f0 == 1) ? (entryIndex = *(u16 *)(SaveData_GetUnitRosterBase() + 0x25e0)) : (entryIndex = *(s32 *)(SaveData_GetUnitRosterBase() + 0x25dc));
-        if (entryIndex >= (s32)displayData.f4) displayData.f4 = -1;
-        unmetCount = 0;
+        if (entryIndex >= (s32)displayData.requiredAmount) displayData.requiredAmount = -1;
+        unmetRequirementCount = 0;
         for (entryIndex = displayData.itemRequirementCount - 1; entryIndex >= 0; entryIndex--) {
             if (Inventory_GetOwnedMinusEquippedCount(displayData.itemRequirements[entryIndex].itemId) >= displayData.itemRequirements[entryIndex].requiredCount) {
-                for (shiftIndex = entryIndex; shiftIndex < displayData.itemRequirementCount - 1; shiftIndex++) {
-                    displayData.itemRequirements[shiftIndex].itemId = (displayData.itemRequirements + 1)[shiftIndex].itemId;
-                    displayData.itemRequirements[shiftIndex].requiredCount = (displayData.itemRequirements + 1)[shiftIndex].requiredCount;
+                for (compactionIndex = entryIndex; compactionIndex < displayData.itemRequirementCount - 1; compactionIndex++) {
+                    displayData.itemRequirements[compactionIndex].itemId = (displayData.itemRequirements + 1)[compactionIndex].itemId;
+                    displayData.itemRequirements[compactionIndex].requiredCount = (displayData.itemRequirements + 1)[compactionIndex].requiredCount;
                 }
             } else {
-                unmetCount = (u8)(unmetCount + 1);
+                unmetRequirementCount = (u8)(unmetRequirementCount + 1);
             }
         }
-        displayData.itemRequirementCount = unmetCount;
-        valueBuffer[0] = SaveData_GetUnitRosterBase()[0x25e4];
-        valueBuffer[1] = SaveData_GetUnitRosterBase()[0x25e5];
-        valueBuffer[2] = SaveData_GetUnitRosterBase()[0x25e6];
-        valueBuffer[3] = SaveData_GetUnitRosterBase()[0x25e7];
-        nonzeroValueCount = unmetCount = 0;
+        displayData.itemRequirementCount = unmetRequirementCount;
+        comparisonValues[0] = SaveData_GetUnitRosterBase()[0x25e4];
+        comparisonValues[1] = SaveData_GetUnitRosterBase()[0x25e5];
+        comparisonValues[2] = SaveData_GetUnitRosterBase()[0x25e6];
+        comparisonValues[3] = SaveData_GetUnitRosterBase()[0x25e7];
+        nonzeroValueRequirementCount = unmetRequirementCount = 0;
         for (entryIndex = displayData.valueRequirementCount - 1; entryIndex >= 0; entryIndex--) {
             if (displayData.valueRequirements[entryIndex].requiredValue != 0) {
-                nonzeroValueCount = (u8)(nonzeroValueCount + 1);
+                nonzeroValueRequirementCount = (u8)(nonzeroValueRequirementCount + 1);
             } else {
-                for (shiftIndex = entryIndex; shiftIndex < displayData.valueRequirementCount - 1; shiftIndex++) {
-                    displayData.valueRequirements[shiftIndex].savedValueIndex = (displayData.valueRequirements + 1)[shiftIndex].savedValueIndex;
-                    displayData.valueRequirements[shiftIndex].requiredValue = (displayData.valueRequirements + 1)[shiftIndex].requiredValue;
+                for (compactionIndex = entryIndex; compactionIndex < displayData.valueRequirementCount - 1; compactionIndex++) {
+                    displayData.valueRequirements[compactionIndex].savedValueIndex = (displayData.valueRequirements + 1)[compactionIndex].savedValueIndex;
+                    displayData.valueRequirements[compactionIndex].requiredValue = (displayData.valueRequirements + 1)[compactionIndex].requiredValue;
                 }
             }
-            if (valueBuffer[displayData.valueRequirements[entryIndex].savedValueIndex] < displayData.valueRequirements[entryIndex].requiredValue) unmetCount = (u8)(unmetCount + 1);
+            if (comparisonValues[displayData.valueRequirements[entryIndex].savedValueIndex] < displayData.valueRequirements[entryIndex].requiredValue) unmetRequirementCount = (u8)(unmetRequirementCount + 1);
         }
-        if (unmetCount == 0) nonzeroValueCount = 0;
-        displayData.valueRequirementCount = nonzeroValueCount;
+        if (unmetRequirementCount == 0) nonzeroValueRequirementCount = 0;
+        displayData.valueRequirementCount = nonzeroValueRequirementCount;
         displayData.group2Count = 0;
     }
-    if (out != 0) MI_CpuCopy8(&displayData, out, 0x20);
-    return resultCode;
+    if (displayDataOut != 0) MI_CpuCopy8(&displayData, displayDataOut, 0x20);
+    return unfilteredDeficitCode;
 }

@@ -22,7 +22,7 @@ typedef struct WorldMapMiniCleanupStateView {
 } WorldMapMiniCleanupStateView;
 
 extern WorldMapMiniCleanupStateView *gWorldMapMiniRuntimeState;
-extern u16 data_ov006_02136100;
+extern u16 gWorldMapMiniReturnSceneSubmode;
 extern s32 gUiWindowSharedHelpLayoutResource;
 extern void Auction_RunScreenFade(WorldMapMiniTaskContext *, s32);
 extern void UiTextPanel_HideById(s32);
@@ -91,7 +91,7 @@ cond:
     Task_Kill(gWorldMapMiniRuntimeState->projectionTaskId);
     Task_Kill(gWorldMapMiniRuntimeState->f10);
     Task_Kill(gWorldMapMiniRuntimeState->f14);
-    switch (data_ov006_02136100) {
+    switch (gWorldMapMiniReturnSceneSubmode) {
     case 2:
         SubOam_ClearRange(0, -1);
         MenuGraphics_QueueSubOam();
