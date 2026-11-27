@@ -1,0 +1,1 @@
+param	ItemData_UsesBasicAttackResourceRecovery|param:ItemData_UsesBasicAttackResourceRecovery|x	itemId	keep	The original predicate compares this item-ID argument directly with 0x14 and returns its Boolean result to the basic-attack presentation guard.

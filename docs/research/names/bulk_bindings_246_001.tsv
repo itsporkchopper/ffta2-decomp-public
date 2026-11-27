@@ -1,0 +1,22 @@
+field	EfxAux_DrawPlaybackNode|field:S.f38|f38	transformMatrixAddress	keep	The original stores the selected sixty-four-byte matrix address at draw-parameters+0x38 and the sprite receiver forwards it to primitive submission.
+field	EfxAux_DrawPlaybackNode|field:S.f3c|f3c	modulationRgba	keep	The original copies one packed color word here and the sprite receiver multiplies all four bytes with the frame RGBA.
+field	EfxAux_DrawPlaybackNode|field:S.f44|f44	depthSortOffset	keep	The original stores the selected scalar result at +0x44 and the sprite receiver forwards it as the primitive depth-sort offset.
+type	EfxAux_DrawPlaybackNode|type|S	EfxAuxPlaybackSpriteDrawParametersView	keep	The private 0x54-byte parameter view exposes only the confirmed matrix, modulation and depth words while retaining raw control bits and gaps.
+field	EfxAux_DrawPlaybackNode|field:Slot.f30|f30	translationX	keep	The original writes the node X position into byte +0x30 of the selected matrix translation row.
+field	EfxAux_DrawPlaybackNode|field:Slot.f34|f34	translationY	keep	The original writes the node Y position into byte +0x34 of the selected matrix translation row.
+field	EfxAux_DrawPlaybackNode|field:Slot.f38|f38	translationZ	keep	The original writes the node Z position into byte +0x38 of the selected matrix translation row.
+type	EfxAux_DrawPlaybackNode|type|Slot	EfxAuxPlaybackMatrixTranslationView	keep	The allocator reserves sixty-four bytes per entry and the updater builds rotation and scale before drawing replaces the three translation words.
+field	EfxAux_DrawPlaybackNode|field:Obj.f4|f4	playbackIndicesByColorEntry	keep	The original signed byte lookup maps the color-entry index to the playback entry used for resources, matrix and depth.
+field	EfxAux_DrawPlaybackNode|field:Obj.f18|f18	resourceKeysByPlaybackEntry	keep	The parser stores each serialized key minus one and the original draw path reads the selected byte signed for resource lookup.
+field	EfxAux_DrawPlaybackNode|field:Obj.f20|f20	spriteResources	keep	The parser resolves kind 0x50 resources into this word table and the draw path forwards the selected resource to sprite submission.
+field	EfxAux_DrawPlaybackNode|field:Obj.f2c|f2c	modulatedColors	keep	The original updater writes the per-color-entry RGBA products here and drawing copies the selected word into modulation parameters.
+field	EfxAux_DrawPlaybackNode|field:Obj.f38|f38	playbackDepthSortOffsets	keep	The original updater stores scalar-curve results here and drawing selects the playback entry for the sprite depth offset.
+field	EfxAux_DrawPlaybackNode|field:Obj.f3c|f3c	playbackTransformMatrices	keep	The allocator reserves sixty-four bytes per playback entry and the updater and draw path share this rotation-scale-translation matrix array.
+type	EfxAux_DrawPlaybackNode|type|Obj	EfxAuxPlaybackDrawStateView	keep	The private draw-state view retains the original signed lookup tables, resource words and evaluated color, depth and matrix buffers.
+param	EfxAux_DrawPlaybackNode|param:EfxAux_DrawPlaybackNode|o	playbackState	keep	The original incoming state supplies every lookup table and evaluated buffer needed to draw the selected playback node.
+param	EfxAux_DrawPlaybackNode|param:EfxAux_DrawPlaybackNode|src	playbackNodeWords	keep	The original reads position words four through six in tile mode or three through five in keyed mode through this unchanged word view.
+param	EfxAux_DrawPlaybackNode|param:EfxAux_DrawPlaybackNode|idx	colorEntryIndex	keep	The original incoming index selects both the signed playback mapping and the evaluated modulation-color word.
+param	EfxAux_DrawPlaybackNode|param:EfxAux_DrawPlaybackNode|flag	useTilePlayback	keep	The original shared-list caller passes one for tile nodes and zero for keyed nodes to select their position layout and alpha source.
+local	EfxAux_DrawPlaybackNode|local:EfxAux_DrawPlaybackNode:line41|s	drawParameters	keep	The original clears all 0x54 bytes before installing the matrix address, packed color, depth offset and existing raw controls.
+local	EfxAux_DrawPlaybackNode|local:EfxAux_DrawPlaybackNode:line42|a	playbackEntryIndex	keep	The original signed mapping result indexes the resource key, matrix and depth arrays without a bounds guard.
+local	EfxAux_DrawPlaybackNode|local:EfxAux_DrawPlaybackNode:line42|b	resourceEntryIndex	keep	The original resource-lookup result indexes the sprite-resource table without guarding the negative failure value.

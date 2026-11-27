@@ -1,0 +1,3 @@
+param	BattleResult_UsesBasicAttackResourceRecovery|param:ItemData_UsesBasicAttackResourceRecovery|a	itemId	keep	The original wrapper forwards its second argument unchanged to this exact item-ID predicate after the ability check.
+param	BattleResult_UsesBasicAttackResourceRecovery|param:BattleResult_UsesBasicAttackResourceRecovery|a	abilityId	keep	The original compares its first argument with ability 0x31f and returns false before the item test for every other value.
+param	BattleResult_UsesBasicAttackResourceRecovery|param:BattleResult_UsesBasicAttackResourceRecovery|b	weaponItemId	keep	The original caller supplies the result weapon item ID and the wrapper passes this second argument unchanged to the exact item predicate.

@@ -1,0 +1,6 @@
+field	Unit_CanResetMappedTypeAtCurrentTile|field:XY.y|y	tileY	keep	The original writes tile Y at stack+0 and loads it as the second byte coordinate for tile validity and masked-flag queries.
+field	Unit_CanResetMappedTypeAtCurrentTile|field:XY.x|x	tileX	keep	The original writes tile X at stack+1 and loads it as the first byte coordinate for tile validity and masked-flag queries.
+type	Unit_CanResetMappedTypeAtCurrentTile|type|XY	UnitTypeResetTilePosition	keep	This private two-byte record preserves the original physical Y-then-X layout rather than changing the tile getter argument order.
+param	Unit_CanResetMappedTypeAtCurrentTile|param:Unit_CanResetMappedTypeAtCurrentTile|a	unit	keep	The original argument supplies the mapped-type predicate, tile lookup and guarded derived-property query before eligibility is returned.
+local	Unit_CanResetMappedTypeAtCurrentTile|local:Unit_CanResetMappedTypeAtCurrentTile:line13|p	tilePosition	keep	The original two-byte local receives the unit tile outputs and supplies the same coordinates to validity and masked-flag receivers.
+local	Unit_CanResetMappedTypeAtCurrentTile|local:Unit_CanResetMappedTypeAtCurrentTile:line14|r	maskedTileFlags	keep	The original retains the complete masked-tile-flags word for its unchanged mask-two and mask-0x200 branches without assigning those bits a policy name.
