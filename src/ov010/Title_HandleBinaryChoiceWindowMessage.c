@@ -36,7 +36,7 @@ typedef struct {
 } TitleChoiceWindowAccess;
 
 extern TitleWindowContextAccess *gTitle;
-extern u16 data_ov010_02135728[];
+extern u16 gTitleMenuChoiceElementIds[];
 extern TitleLayoutRectAccess *UiElements_BuildFromLayout(void *a, u32 b, u32 c, void *d);
 extern void UiObj_SetRect(void *a, s32 b, s32 c, u32 d, u32 e);
 extern void UiObj_ShowTree(void *a);
@@ -63,8 +63,8 @@ u32 Title_HandleBinaryChoiceWindowMessage(TitleChoiceWindowAccess *window, u32 *
         } else {
             layoutRect = UiElements_BuildFromLayout(window->sub, layoutResource, 3, window);
         }
-        ids[0] = data_ov010_02135728[5];
-        ids[1] = data_ov010_02135728[6];
+        ids[0] = gTitleMenuChoiceElementIds[5];
+        ids[1] = gTitleMenuChoiceElementIds[6];
         UiObj_SetRect(window, layoutRect->x, layoutRect->y, layoutRect->width, layoutRect->height);
         HitRects_Init(window->w7c);
         i = 0;

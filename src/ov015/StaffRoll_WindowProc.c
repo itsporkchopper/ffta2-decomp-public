@@ -18,8 +18,8 @@ typedef struct {
 typedef struct { s32 type; u32 backTexture; u32 initialTexture; } StaffRollMessageAccess;
 
 extern StaffRollContextAccess gStaffRoll;
-extern s32 data_ov015_02133544[];
-extern s32 data_ov015_02133548[];
+extern s32 gStaffRollFirstPageFadeInUpdateThreshold[];
+extern s32 gStaffRollLaterPageTimingThresholdsAndStopSentinel[];
 extern u8 gStaffRollTextureNameFormat[];
 
 extern void UiObj_SetRect(StaffRollWindowAccess *self, s32 a, s32 b, s32 c, s32 d);
@@ -53,7 +53,7 @@ s32 StaffRoll_WindowProc(StaffRollWindowAccess *self, StaffRollMessageAccess *ms
         i = 0;
         goto cond;
     body:
-        if (data_ov015_02133544[i] >= data_ov015_02133548[i]) {
+        if (gStaffRollFirstPageFadeInUpdateThreshold[i] >= gStaffRollLaterPageTimingThresholdsAndStopSentinel[i]) {
             self->sequenceLimit = i;
             goto done;
         }
@@ -68,9 +68,9 @@ s32 StaffRoll_WindowProc(StaffRollWindowAccess *self, StaffRollMessageAccess *ms
         self->updateCounter++;
         switch (self->phase) {
         case 0:
-            if (self->updateCounter < data_ov015_02133544[self->sequenceIndex]) break;
+            if (self->updateCounter < gStaffRollFirstPageFadeInUpdateThreshold[self->sequenceIndex]) break;
             self->phase = 1;
-            self->holdCountdown = data_ov015_02133544[self->sequenceIndex + 1] - data_ov015_02133544[self->sequenceIndex] - 0x86;
+            self->holdCountdown = gStaffRollFirstPageFadeInUpdateThreshold[self->sequenceIndex + 1] - gStaffRollFirstPageFadeInUpdateThreshold[self->sequenceIndex] - 0x86;
             self->phaseCountdown = 0x40;
             self->sequenceIndex = self->sequenceIndex + 1;
             break;

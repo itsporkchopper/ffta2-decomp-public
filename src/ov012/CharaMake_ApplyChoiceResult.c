@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern const u16 data_ov012_0213745c[];
+extern const u16 gCharaMakeFirstChoiceResultFirstMessageId[];
 extern const u16 data_ov012_0213745e[];
 extern void UiObj_ShowTree(u32);
 extern u8 *CharaMake_GetChoiceResultData(s32);
@@ -21,7 +21,7 @@ void CharaMake_ApplyChoiceResult(u8 *self) {
     *(u32 *)(self + 0x14) = *(u32 *)(self + 0x18);
     *(u32 *)(self + 0x18) = z;
     UiObj_ShowTree(*(u32 *)(self + 0x14));
-    firstMessageId = data_ov012_0213745c[self[0x24] * 2];
+    firstMessageId = gCharaMakeFirstChoiceResultFirstMessageId[self[0x24] * 2];
     secondMessageId = data_ov012_0213745e[self[0x24] * 2];
     *(u16 *)(self + 0x1c) = firstMessageId;
     *(u16 *)(self + 0x1e) = secondMessageId;

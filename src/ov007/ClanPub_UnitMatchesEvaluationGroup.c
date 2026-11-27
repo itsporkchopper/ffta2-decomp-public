@@ -8,7 +8,7 @@ typedef struct Ent {
     u32 vals[6];
 } Ent;
 
-extern Ent data_ov007_021421e8[];
+extern Ent gClanPubEvaluationGroupCompatibilityRecords[];
 extern u32 Unit_GetProperty(u32 a, u32 b);
 
 #pragma opt_strength_reduction off
@@ -29,7 +29,7 @@ BOOL ClanPub_UnitMatchesEvaluationGroup(u32 a, u32 key)
     i = z = 0;
     goto cond;
 body:
-    p = &data_ov007_021421e8[i];
+    p = &gClanPubEvaluationGroupCompatibilityRecords[i];
     if (key == p->key) {
         j = z;
         goto c2;

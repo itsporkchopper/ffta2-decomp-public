@@ -1,29 +1,29 @@
 #include "types.h"
 typedef struct { u32 a, b, c, d; } V4;
-typedef struct { u8 pad0[0x20]; u8 sub[0x203]; u8 b223; u8 pad1[2]; u16 h226; } A;
-typedef struct { u8 pad0[0x44]; u8 b44; u8 pad1[4]; u8 b49 : 1; u8 b49_1 : 1; u8 pad2[1]; u8 b4b_0 : 1; u8 b4b_1 : 1; u8 b4b_2 : 1; u8 b4b_3 : 1; } P;
-typedef struct { u8 pad0[0xe]; u8 be; u8 resourceId; u32 compoundKey; } Q0;
-typedef struct { u8 pad0[4]; Q0 *node; u8 pad1[0x50 - 8]; V4 currentPosition; } Q;
-typedef struct S {
-    u8 pad0[0x10]; u8 *compoundKey; u8 pad1[0x6c - 0x14]; V4 emissionPosition; V4 positionDelta, v8c, v9c, vac, vbc, vcc;
-    u32 fdc, fe0, fe4, fe8; A *nodeResource; u32 elementResource; u8 pad2[0x104 - 0xf4]; Q *sourceElement;
-} S;
-typedef struct { u8 pad[0xc]; A *f0c; } R;
-typedef struct O {
-    u8 b0; u8 fl1; u16 h2; S *node; u8 *transformMatrix; A *nodeResource; P *elementResource; u8 pad0[0x1c - 0x14]; u32 initialContextCounter;
-    u32 f20, f24, f28, f2c, f30, f34, f38, f3c;
-    V4 localPosition, currentPosition, previousPosition; u8 pad1[0x90 - 0x70]; V4 positionDelta, va0, vb0, vc0, vd0, ve0, vf0, v100;
+typedef struct { u8 pad0[0x20]; u8 sub[0x203]; u8 transformBindingMode; u8 pad1[2]; u16 transformResourceId; } EfxElementNodeResourceView;
+typedef struct { u8 pad0[0x44]; u8 elementKind; u8 pad1[4]; u8 b49 : 1; u8 inheritNodeColorModulation : 1; u8 pad2[1]; u8 b4b_0 : 1; u8 b4b_1 : 1; u8 b4b_2 : 1; u8 createElementKeyedTransform : 1; } EfxElementResourceFlagsView;
+typedef struct { u8 pad0[0xe]; u8 be; u8 resourceId; u32 compoundKey; } EfxElementSourceNodeIdentityView;
+typedef struct { u8 pad0[4]; EfxElementSourceNodeIdentityView *node; u8 pad1[0x50 - 8]; V4 currentPosition; } EfxElementSourcePositionView;
+typedef struct EfxElementEmissionNodeView {
+    u8 pad0[0x10]; u8 *compoundKey; u8 pad1[0x6c - 0x14]; V4 emissionPosition; V4 positionDelta, positionDeltaStep, positionDeltaStepChange, baseRotation, rotationStep, baseScale;
+    u32 colorModulationRgba, fe0, fe4, fe8; EfxElementNodeResourceView *nodeResource; u32 elementResource; u8 pad2[0x104 - 0xf4]; EfxElementSourcePositionView *sourceElement;
+} EfxElementEmissionNodeView;
+typedef struct { u8 pad[0xc]; EfxElementNodeResourceView *nodeResource; } EfxElementSourceResourceView;
+typedef struct EfxElementCommonStateView {
+    u8 elementKind; u8 fl1; u16 h2; EfxElementEmissionNodeView *node; u8 *transformMatrix; EfxElementNodeResourceView *nodeResource; EfxElementResourceFlagsView *elementResource; u8 pad0[0x1c - 0x14]; u32 initialContextCounter;
+    u32 evaluationAccumulatorFx12, wholeEvaluationAccumulator, evaluationIndex, evaluationUpdateCount, evaluationLifetimeLimit, f34, f38, f3c;
+    V4 localPosition, currentPosition, previousPosition; u8 pad1[0x90 - 0x70]; V4 positionDelta, positionDeltaStep, positionDeltaStepChange, baseRotation, rotationStep, baseScale, rotation, scale;
     u8 pad2[0x120 - 0x110]; u32 f120, f124, f128; u8 pad3[0x130 - 0x12c];
-    u8 b130[0x30]; V4 v160, v170, v180, v190, v1a0;
-    s32 activationMarks[8]; u32 f1d0; u32 f1d4; u32 f1d8, f1dc, f1e0; u16 transformResourceId; u16 pad_e6; u32 f1e8;
-    S *sourceElement; u8 *sourceNodeKey; u16 sourceNodeResourceId, h1f6;
-} O;
-extern void EfxTransform_Create(u16 h, s32 z, O *o, s32 x, s32 a, s32 b);
+    u8 b130[0x30]; V4 primaryTransformTranslationRow, v170, v180, v190, secondaryTransformTranslationRow;
+    s32 activationMarks[8]; u32 colorModulationRgba; u32 f1d4; u32 f1d8, f1dc, f1e0; u16 transformResourceId; u16 pad_e6; u32 initialNodeCompoundKey;
+    EfxElementEmissionNodeView *sourceElement; u8 *sourceNodeKey; u16 sourceNodeResourceId, h1f6;
+} EfxElementCommonStateView;
+extern void EfxTransform_Create(u16 h, s32 z, EfxElementCommonStateView *o, s32 x, s32 a, s32 b);
 extern u8 *EfxTransform_Find(void *h, u32 id);
 extern void Mtx_SetCurrent(void *a);
 extern void Mtx_TransformPoint(V4 *a, V4 *b);
 extern void MI_CpuCopy8(void *a, void *b, u32 n);
-extern s32 EfxNode_GetSourceTransformId(S *s);
+extern s32 EfxNode_GetSourceTransformId(EfxElementEmissionNodeView *s);
 extern void MTX_Identity44_(void *a);
 extern s32 Curve_EvaluateLinearIntegerChannel(void *a, s32 t);
 extern void Color_ModulateRgbaArray(void *a, void *b, void *c, s32 d);
@@ -34,18 +34,18 @@ extern u8 data_021287a0[];
 extern u32 *gEfxCurrentNodeContext;
 extern struct { u8 pad[0x10]; u32 f10; } *gEfxCurrentNode;
 
-s32 EfxElement_InitializeCommonState(O *element, S *node, s32 t)
+s32 EfxElement_InitializeCommonState(EfxElementCommonStateView *element, EfxElementEmissionNodeView *node, s32 emissionInputFx12)
 {
-    A *nodeResource;
-    u8 *transform;
-    S *sourceObject;
+    EfxElementNodeResourceView *nodeResource;
+    u8 *resolvedTransform;
+    EfxElementEmissionNodeView *sourceElementState;
     u32 zero;
-    s32 i;
+    s32 activationSlotIndex;
     u32 v;
     nodeResource = node->nodeResource;
     element->nodeResource = nodeResource;
     if (nodeResource == 0) return 0;
-    element->elementResource = (P *)node->elementResource;
+    element->elementResource = (EfxElementResourceFlagsView *)node->elementResource;
     if (element->elementResource == 0) return 0;
     element->node = node;
     zero = 0;
@@ -54,13 +54,13 @@ s32 EfxElement_InitializeCommonState(O *element, S *node, s32 t)
     element->fl1 &= ~4;
     element->localPosition = node->emissionPosition;
     element->positionDelta = node->positionDelta;
-    switch (nodeResource->b223) {
+    switch (nodeResource->transformBindingMode) {
     case 2:
-        if (element->elementResource->b4b_3) {
-            EfxTransform_Create(element->nodeResource->h226, 0, element, gEfxCurrentCommandContext->b0c, 0, 0);
-            element->transformMatrix = EfxTransform_Find((void *)(u16)(u32)element, element->nodeResource->h226);
+        if (element->elementResource->createElementKeyedTransform) {
+            EfxTransform_Create(element->nodeResource->transformResourceId, 0, element, gEfxCurrentCommandContext->b0c, 0, 0);
+            element->transformMatrix = EfxTransform_Find((void *)(u16)(u32)element, element->nodeResource->transformResourceId);
         } else {
-            element->transformMatrix = EfxTransform_Find(node->compoundKey, element->nodeResource->h226);
+            element->transformMatrix = EfxTransform_Find(node->compoundKey, element->nodeResource->transformResourceId);
         }
         if (element->transformMatrix != 0) {
             Mtx_SetCurrent(element->transformMatrix);
@@ -68,10 +68,10 @@ s32 EfxElement_InitializeCommonState(O *element, S *node, s32 t)
         }
         break;
     case 6:
-        transform = EfxTransform_Find(node->compoundKey, element->nodeResource->h226);
-        element->transformMatrix = transform;
-        if (transform != 0) {
-            MI_CpuCopy8(transform, element->b130, 0x80);
+        resolvedTransform = EfxTransform_Find(node->compoundKey, element->nodeResource->transformResourceId);
+        element->transformMatrix = resolvedTransform;
+        if (resolvedTransform != 0) {
+            MI_CpuCopy8(resolvedTransform, element->b130, 0x80);
             element->transformMatrix = element->b130;
             Mtx_SetCurrent(element->transformMatrix);
             Mtx_TransformPoint(&element->localPosition, &element->currentPosition);
@@ -80,12 +80,12 @@ s32 EfxElement_InitializeCommonState(O *element, S *node, s32 t)
     case 7:
         element->transformResourceId = EfxNode_GetSourceTransformId(node);
         if (element->transformResourceId != 0) {
-            transform = EfxTransform_Find(node->compoundKey, element->transformResourceId);
-            element->transformMatrix = transform;
-            if (transform != 0) {
-                Mtx_SetCurrent(transform);
+            resolvedTransform = EfxTransform_Find(node->compoundKey, element->transformResourceId);
+            element->transformMatrix = resolvedTransform;
+            if (resolvedTransform != 0) {
+                Mtx_SetCurrent(resolvedTransform);
                 Mtx_TransformPoint(&element->localPosition, &element->currentPosition);
-                if (((R *)node->sourceElement)->f0c->b223 == 9) {
+                if (((EfxElementSourceResourceView *)node->sourceElement)->nodeResource->transformBindingMode == 9) {
                     MI_CpuCopy8(element->transformMatrix, element->b130, 0x80);
                     element->transformMatrix = element->b130;
                     element->fl1 |= 2;
@@ -94,30 +94,30 @@ s32 EfxElement_InitializeCommonState(O *element, S *node, s32 t)
         }
         break;
     case 9:
-        element->transformResourceId = element->nodeResource->h226;
-        transform = EfxTransform_Find(node->compoundKey, element->transformResourceId);
-        element->transformMatrix = transform;
-        if (transform != 0) {
-            MI_CpuCopy8(transform, element->b130, 0x80);
+        element->transformResourceId = element->nodeResource->transformResourceId;
+        resolvedTransform = EfxTransform_Find(node->compoundKey, element->transformResourceId);
+        element->transformMatrix = resolvedTransform;
+        if (resolvedTransform != 0) {
+            MI_CpuCopy8(resolvedTransform, element->b130, 0x80);
             element->transformMatrix = element->b130;
             element->fl1 |= 2;
         }
         break;
     case 10:
-        sourceObject = (S *)node->sourceElement;
-        if (sourceObject == 0) {
+        sourceElementState = (EfxElementEmissionNodeView *)node->sourceElement;
+        if (sourceElementState == 0) {
             element->transformMatrix = 0;
         } else {
-            Q *sourceElement = (Q *)sourceObject;
-            element->sourceElement = sourceObject;
+            EfxElementSourcePositionView *sourceElement = (EfxElementSourcePositionView *)sourceElementState;
+            element->sourceElement = sourceElementState;
             element->sourceNodeKey = (u8 *)sourceElement->node->compoundKey;
             element->sourceNodeResourceId = sourceElement->node->resourceId;
             element->h1f6 = sourceElement->node->be;
             element->transformMatrix = element->b130;
             MTX_Identity44_(element->b130);
-            element->v160 = sourceElement->currentPosition;
+            element->primaryTransformTranslationRow = sourceElement->currentPosition;
             MTX_Identity44_(&element->v170);
-            element->v1a0 = sourceElement->currentPosition;
+            element->secondaryTransformTranslationRow = sourceElement->currentPosition;
             element->fl1 |= 4;
         }
         break;
@@ -127,33 +127,33 @@ s32 EfxElement_InitializeCommonState(O *element, S *node, s32 t)
         break;
     }
     element->previousPosition = element->currentPosition;
-    element->f30 = Curve_EvaluateLinearIntegerChannel(nodeResource->sub, t);
+    element->evaluationLifetimeLimit = Curve_EvaluateLinearIntegerChannel(nodeResource->sub, emissionInputFx12);
     element->f34 = node->fe0;
     element->f38 = node->fe4;
     element->f3c = node->fe8;
-    element->va0 = node->v8c;
-    element->vb0 = node->v9c;
-    element->vc0 = node->vac;
-    element->vd0 = node->vbc;
-    element->ve0 = node->vcc;
-    if (element->elementResource->b49_1) element->f1d0 = node->fdc; else element->f1d0 = 0x10101010;
+    element->positionDeltaStep = node->positionDeltaStep;
+    element->positionDeltaStepChange = node->positionDeltaStepChange;
+    element->baseRotation = node->baseRotation;
+    element->rotationStep = node->rotationStep;
+    element->baseScale = node->baseScale;
+    if (element->elementResource->inheritNodeColorModulation) element->colorModulationRgba = node->colorModulationRgba; else element->colorModulationRgba = 0x10101010;
     if (data_0212876c.f34 != 0x10101010) {
-        Color_ModulateRgbaArray(&element->f1d0, data_021287a0, &element->f1d0, 1);
+        Color_ModulateRgbaArray(&element->colorModulationRgba, data_021287a0, &element->colorModulationRgba, 1);
     }
-    element->vf0 = element->vc0;
-    element->v100 = element->ve0;
-    element->f28 = 0;
-    element->f20 = 0;
-    element->f24 = 0;
-    element->b0 = element->elementResource->b44;
-    i = 0;
+    element->rotation = element->baseRotation;
+    element->scale = element->baseScale;
+    element->evaluationIndex = 0;
+    element->evaluationAccumulatorFx12 = 0;
+    element->wholeEvaluationAccumulator = 0;
+    element->elementKind = element->elementResource->elementKind;
+    activationSlotIndex = 0;
     goto cond;
 body:
-    element->activationMarks[i] = -1;
-    i++;
+    element->activationMarks[activationSlotIndex] = -1;
+    activationSlotIndex++;
 cond:
-    if (i < 8) goto body;
-    element->f2c = 0;
+    if (activationSlotIndex < 8) goto body;
+    element->evaluationUpdateCount = 0;
     element->h2 = 0;
     element->fl1 &= ~1;
     element->f120 = 0;
@@ -163,7 +163,7 @@ cond:
     element->f1d8 = element->f34;
     element->f1e0 = element->f3c;
     element->f1dc = element->f38;
-    if (element->elementResource->b44 == 0) EfxNode_ProcessActivationSlots(1, element);
-    element->f1e8 = gEfxCurrentNode->f10;
+    if (element->elementResource->elementKind == 0) EfxNode_ProcessActivationSlots(1, element);
+    element->initialNodeCompoundKey = gEfxCurrentNode->f10;
     return 1;
 }

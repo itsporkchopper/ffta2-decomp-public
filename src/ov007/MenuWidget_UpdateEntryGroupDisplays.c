@@ -27,10 +27,10 @@ typedef struct {
     u8 group2Count;
     u8 group2Values[4];
 } MenuWidgetEntryGroupsAccess;
-extern u8 data_ov007_0214263a[];
+extern u8 gMenuWidgetEntryGroup0DisplayRowsStorage[];
 extern u8 gMenuWidgetEntryGroup0DisplayHeader[];
 extern u8 gMenuWidgetEntryGroup1DisplayPreset[];
-extern u8 data_ov007_02142692[];
+extern u8 gMenuWidgetEntryGroup2DisplayHeaderAndRowsStorage[];
 extern u32 ResourceLoad_GetItemIconTexture(u32 a);
 extern MenuWidgetElementFlagAccess *UiElement_FindById(void *a, u32 b);
 extern void UiImage_SetTexture(void *a, u32 b);
@@ -59,7 +59,7 @@ void MenuWidget_UpdateEntryGroupDisplays(MenuWidgetEntryGroupDisplayAccess *wind
 B1:
     displayStorage.items[itemIndex].a = window->entryGroups->group0Items[itemIndex].a;
     displayStorage.items[itemIndex].b = window->entryGroups->group0Items[itemIndex].b;
-    UiImage_SetTexture(UiElement_FindById((u8 *)window + 0x24, *(u16 *)(data_ov007_0214263a + itemIndex * 10)), loadedResource);
+    UiImage_SetTexture(UiElement_FindById((u8 *)window + 0x24, *(u16 *)(gMenuWidgetEntryGroup0DisplayRowsStorage + itemIndex * 10)), loadedResource);
     itemIndex++;
 C1:
     if (itemIndex < displayStorage.itemCount) goto B1;
@@ -101,7 +101,7 @@ G3:
     itemIndex++;
 F3:
     if (itemIndex < 4) goto G3;
-    MenuWidget_UpdateEntryGroupDisplay(window, 2, data_ov007_02142692, &displayStorage, displayFlag);
+    MenuWidget_UpdateEntryGroupDisplay(window, 2, gMenuWidgetEntryGroup2DisplayHeaderAndRowsStorage, &displayStorage, displayFlag);
     textElement = UiElement_FindById((u8 *)window + 0x24, 0x3f);
     textElement->flags &= ~0x400000;
     UiText_Clear(textElement);

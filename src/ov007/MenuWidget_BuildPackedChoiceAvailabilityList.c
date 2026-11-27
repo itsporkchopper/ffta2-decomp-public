@@ -1,13 +1,13 @@
 #include "types.h"
 
-extern u8 data_ov007_021427a4[];
+extern u8 gMenuWidgetChoiceAvailabilityTypeOrder[];
 extern BOOL MenuWidget_BuildPackedChoiceAvailabilityRecord(u32 a, u8 *b);
 
 #pragma opt_strength_reduction off
 void MenuWidget_BuildPackedChoiceAvailabilityList(u8 *p)
 {
     u8 *q = p + 2;
-    u8 *t = data_ov007_021427a4;
+    u8 *t = gMenuWidgetChoiceAvailabilityTypeOrder;
     s32 i = 0;
     p[0] = 0;
     goto cond;

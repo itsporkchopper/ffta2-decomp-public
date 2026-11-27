@@ -1,7 +1,7 @@
 #include "types.h"
 
 typedef struct { u16 h[8]; } E;
-extern E data_ov012_0213749a[];
+extern E gNameEntryFirstLayoutSelectorHiddenElementId[];
 extern E data_ov012_02137494[];
 
 extern u8 *UiElement_FindById(void *, u32);
@@ -16,7 +16,7 @@ body:
     {
         u8 *c;
         u16 *q;
-        UiElement_SetVisibleWithChildren(UiElement_FindById(o + 0x24, data_ov012_0213749a[i].h[0]), 0);
+        UiElement_SetVisibleWithChildren(UiElement_FindById(o + 0x24, gNameEntryFirstLayoutSelectorHiddenElementId[i].h[0]), 0);
         if (i == o[0x85]) {
             q = &data_ov012_02137494[i].h[4];
         } else {

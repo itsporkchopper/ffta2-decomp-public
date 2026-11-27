@@ -50,7 +50,7 @@ extern void UiObj_Destroy(MenuWidgetContentPanelAccess *a);
 extern u32 Stub_ReturnZero(MenuWidgetContentPanelAccess *a, u32 b);
 extern u8 data_ov007_02142970[];
 extern u16 gMenuWidgetContentPanelVisibilityElementIds[];
-extern u8 data_ov007_02142784[];
+extern u8 gMenuWidgetContentPanelVisibilityRouteValues[];
 extern MenuWidgetTransitionWords gMenuWidgetContentPanelTransitions;
 
 #define PANEL_ELEMENT(id) UiElement_FindById((u8 *)window + 0x24, id)
@@ -92,7 +92,7 @@ bdy:
             u32 visible;
             MenuWidgetVisibilityElementAccess *element = PANEL_ELEMENT(gMenuWidgetContentPanelVisibilityElementIds[elementIndex]);
             visible = 0;
-            if (data_ov007_02142784[elementIndex] == data_ov007_02142970[1]) {
+            if (gMenuWidgetContentPanelVisibilityRouteValues[elementIndex] == data_ov007_02142970[1]) {
                 visible = 1;
             }
             UiElement_SetVisibleWithChildren(element, visible);

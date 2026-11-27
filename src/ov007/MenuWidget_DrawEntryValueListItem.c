@@ -15,7 +15,7 @@ extern u32 MenuWidget_GetEntryRequiredAmount(u32 id, u32 a);
 extern void UiImage_SetTextureRectIndex(B *b, u32 v);
 extern u32 func_ov007_021364c0(u32 id);
 extern u32 MenuWidget_GroupHasEntryInStatesSevenEightOrTwelve(u32 id);
-extern u8 data_ov007_0214276c[];
+extern u8 gMenuWidgetEntryValueZeroPlaceholderElementIds[];
 extern u32 data_ov007_02142970[];
 
 u32 MenuWidget_DrawEntryValueListItem(u8 *p, void *l, u32 unused, u32 idx)
@@ -48,7 +48,7 @@ u32 MenuWidget_DrawEntryValueListItem(u8 *p, void *l, u32 unused, u32 idx)
         i = 0;
         goto cond;
 body:
-        b = UiElement_FindById(l, data_ov007_0214276c[i]);
+        b = UiElement_FindById(l, gMenuWidgetEntryValueZeroPlaceholderElementIds[i]);
         UiImage_SetTextureRectIndex(b, 0x23);
         i++;
 cond:

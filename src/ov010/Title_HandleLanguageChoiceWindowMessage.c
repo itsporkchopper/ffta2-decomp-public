@@ -36,7 +36,7 @@ typedef struct {
 } TitleChoiceWindowAccess;
 
 extern TitleWindowContextAccess *gTitle;
-extern u16 data_ov010_02135728[];
+extern u16 gTitleMenuChoiceElementIds[];
 #define SET(id, v) UiElement_SetVisibleWithChildren(UiElement_FindById(o->sub, id), v)
 #define BR(id) w = UiElement_FindById(o->sub, id); UiElement_SetOpacityWeightWithChildren(w, gTitle->w108 & 0xff); UiElement_UpdateImagePolygonIds(w)
 extern TitleLayoutRectAccess *UiElements_BuildFromLayout(void *a, u32 b, u32 c, void *d);
@@ -65,9 +65,9 @@ u32 Title_HandleLanguageChoiceWindowMessage(TitleChoiceWindowAccess *o, u32 *mes
         } else {
             layoutRect = UiElements_BuildFromLayout(o->sub, layoutResource, 4, o);
         }
-        ids[0] = data_ov010_02135728[7];
-        ids[1] = data_ov010_02135728[8];
-        ids[2] = data_ov010_02135728[9];
+        ids[0] = gTitleMenuChoiceElementIds[7];
+        ids[1] = gTitleMenuChoiceElementIds[8];
+        ids[2] = gTitleMenuChoiceElementIds[9];
         SET(0xe, 0);
         SET(0x10, 0);
         UiObj_SetRect(o, layoutRect->x, layoutRect->y, layoutRect->width, layoutRect->height);

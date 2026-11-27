@@ -25,7 +25,7 @@ typedef struct W {
 
 extern G *data_ov006_02136200;
 extern s8 data_021318a6;
-extern B5 data_ov006_021360d0;
+extern B5 gWorldMapMiniAreaElementColorSelectors;
 extern F *UiElement_FindById(void *, u32);
 extern F *UiElement_GetFollowingElement(void *, s32);
 extern s32 Auction_GetAssignmentGroupIndex(s32);
@@ -41,7 +41,7 @@ extern s32 Auction_TestMappedAssignmentGroupFlag(s32);
 
 void WorldMapMini_UpdateAreaElementVisuals(s32 id, u8 *obj, u32 k)
 {
-    B5 buf = data_ov006_021360d0;
+    B5 buf = gWorldMapMiniAreaElementColorSelectors;
     //DECL
     F *t;
     s32 y;

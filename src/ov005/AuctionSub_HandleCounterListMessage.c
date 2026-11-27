@@ -8,7 +8,7 @@ typedef struct G { u8 pad0[0x38]; s32 v38; u8 pad1[0x3ee - 0x3c]; u8 f3ee; } G;
 typedef struct Pair { u16 a,b; } Pair;
 typedef struct H { Pair p[4]; } H;
 extern G *gAuctionSub;
-extern H data_ov005_02138d16;
+extern H gAuctionSubCounterListTransitionPreset;
 extern T *UiElements_BuildFromLayout(void *, s32, s32, void *);
 extern void UiObj_SetRect(void *, s32, s32, s32, s32);
 extern u8 *UiElement_FindById(void *, s32);
@@ -59,7 +59,7 @@ L1:
         {
             u32 count=4;
             Pair *dst = loc.p;
-            const Pair *src = data_ov005_02138d16.p;
+            const Pair *src = gAuctionSubCounterListTransitionPreset.p;
             do { *dst = *src; src++; dst++; } while (--count != 0);
         }
         UiObj_ConfigureTransitions(o, &loc);

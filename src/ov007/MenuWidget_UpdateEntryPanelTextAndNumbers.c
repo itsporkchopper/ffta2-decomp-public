@@ -23,7 +23,7 @@ extern u32 MenuWidget_GetEntryRequiredAmount(u32 a, u32 b);
 extern u32 SaveData_GetFlag(u32 a);
 extern void UiNumber_UpdateDigitImages(MenuWidgetPanelElementVisibilityAccess *o, u32 a, u32 b, u32 c, u32 d);
 extern void UiImage_SetTextureRectIndex(MenuWidgetPanelElementVisibilityAccess *o, u32 a);
-extern u8 data_ov007_02142780[];
+extern u8 gMenuWidgetPanelValueElementIds[];
 extern u8 data_ov007_02142970[];
 extern u32 data_ov007_02142974;
 
@@ -57,7 +57,7 @@ void MenuWidget_UpdateEntryPanelTextAndNumbers(u8 *window, s32 displayFlag)
         elementIndex = 0;
         goto c1;
 b1:
-        G(data_ov007_02142780[elementIndex])->visible = displayFlag;
+        G(gMenuWidgetPanelValueElementIds[elementIndex])->visible = displayFlag;
         elementIndex++;
 c1:
         if (elementIndex < 3) goto b1;
@@ -74,7 +74,7 @@ c1:
                     elementIndex = 0;
                     goto c2;
 b2:
-                    UiImage_SetTextureRectIndex(G(data_ov007_02142780[elementIndex]), 0x23);
+                    UiImage_SetTextureRectIndex(G(gMenuWidgetPanelValueElementIds[elementIndex]), 0x23);
                     elementIndex++;
 c2:
                     if (elementIndex < 3) goto b2;

@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u8 data_ov007_021427ac[];
+extern u8 gMenuWidgetCellOverlayPhasePeriods[];
 extern s16 gFxSinCosFirstQuadrantView[];
 extern u32 _s32_div_f(u32 a, u32 b);
 extern u8 *UiElement_FindById(u8 *p, u32 n);
@@ -11,7 +11,7 @@ void MenuWidget_UpdateCellOverlayOscillation(u8 *p)
     u16 ang;
     s32 s;
     u8 *r;
-    m = data_ov007_021427ac[p[0xbc]];
+    m = gMenuWidgetCellOverlayPhasePeriods[p[0xbc]];
     switch (p[0xbc]) {
     case 0:
         ang = _s32_div_f(p[0xbd] << 14, m);

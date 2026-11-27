@@ -19,7 +19,7 @@ typedef struct O {
     s32 fpad : 31;
 } O;
 
-extern H data_ov012_0213746e[];
+extern H gNameEntryFirstActionHiddenElementId[];
 extern Row data_ov012_0213746c[];
 extern u8 *UiElement_FindById(void *, u32);
 extern void UiElement_SetVisibleWithChildren(u8 *, u32);
@@ -35,7 +35,7 @@ body:
     {
         u16 *p;
         u8 *c;
-        UiElement_SetVisibleWithChildren(UiElement_FindById(o->sub, data_ov012_0213746e[i].h[0]), 0);
+        UiElement_SetVisibleWithChildren(UiElement_FindById(o->sub, gNameEntryFirstActionHiddenElementId[i].h[0]), 0);
         if (o->b85 < data_ov012_0213746c[i].n) {
             p = data_ov012_0213746c[i].e[o->b85].h;
         } else {
