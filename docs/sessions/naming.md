@@ -24,11 +24,12 @@ Run one tools/selftest.sh and check its exit before committing tools.
 Commit tools and docs separately from src. Run one tools/land.sh gate
 without pushing. Keep the verdict rows as the durable evidence.
 
-The first ninety landings covered 5220 verified aliases.
-The ninety-first adds 2 global names and 137 scoped bindings.
-The tree has 9903/10262 global names and 18808 scoped bindings.
+The first ninety-one landings covered 5222 verified aliases.
+The ninety-second adds 2 global names and 127 scoped bindings.
+The effect names cover the first signed external input word and its separate count. The intervening and trailing bytes await names.
+The tree has 9905/10265 global names and 18935 scoped bindings.
 Verdict tables are under docs/research/names/. Use rebind.py for scoped maps.
 
-External-effect input fields are in bulk_efx_external_inputs_101/.
-Effect scopes are in bulk_bindings_196/ through bulk_bindings_199/.
+Effect emission and payload scopes are in bulk_bindings_200/ through bulk_bindings_203/.
+The original world-map effect program audit is in bulk_worldmap_effect_program_roles_102/.
 Run names.py stale before reusing packs.

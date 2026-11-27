@@ -1,0 +1,47 @@
+field	EfxElement_UpdateCommonState|field:P.b44|b44	elementKind	keep	The initializer copies this byte to element kind and the original updater retains its zero and at-least-0xa0 branches.
+field	EfxElement_UpdateCommonState|field:P.b47|b47	wrapEvaluationIndex	keep	This nonzero resource byte enables remainder-based evaluation wrapping only when the original modulus halfword is nonzero.
+field	EfxElement_UpdateCommonState|field:Q.f1|f1	refreshTransformSnapshot	keep	The initializer sets this bit on transform snapshot bindings and the updater separately refreshes 0x30-byte and 0x40-byte regions.
+field	EfxElement_UpdateCommonState|field:Q.f2|f2	trackSourceElementPosition	keep	The initializer sets this bit for source-position binding and the updater checks node identity and membership before copying.
+field	EfxElement_UpdateCommonState|field:Q.f2c|f2c	evaluationUpdateCount	keep	The initializer clears this word and the original increments it once per positive integration update before the loop.
+field	EfxElement_UpdateCommonState|field:Q.f30|f30	evaluationLifetimeLimit	keep	The original compares the accumulator against this initializer-derived lifetime limit shifted twelve before releasing the element.
+field	EfxElement_UpdateCommonState|field:Q.va0|va0	positionDeltaStep	keep	The initializer copies the node delta-step vector here and the updater adds its XYZ into position delta each iteration.
+field	EfxElement_UpdateCommonState|field:Q.vb0|vb0	positionDeltaStepChange	keep	The initializer copies the node delta-step-change vector here and the updater adds its XYZ into the delta step.
+field	EfxElement_UpdateCommonState|field:Q.vc0|vc0	baseRotation	keep	The initializer copies node base rotation here and the updater adds rotation step then narrows only XYZ to unsigned sixteen bits.
+field	EfxElement_UpdateCommonState|field:Q.vd0|vd0	rotationStep	keep	This initializer-copied node vector supplies the XYZ increment added to base rotation each integration iteration.
+field	EfxElement_UpdateCommonState|field:Q.b130|b130	primaryTransformMatrixPrefix	keep	This exact 48-byte array receives the primary matrix prefix separately from its following translation row and larger initialization copies.
+field	EfxElement_UpdateCommonState|field:Q.v160|v160	primaryTransformTranslationRow	keep	The initializer places source current position in this sixteen-byte translation row and membership-guarded updates copy all four words.
+field	EfxElement_UpdateCommonState|field:Q.m170|m170	secondaryTransformMatrix	keep	This 64-byte secondary matrix receives transform +0x40 and preserves source-position replacement of its final row.
+field	EfxElement_UpdateCommonState|field:Q.h1f6|h1f6	sourceNodeCommandEntryId	keep	The initializer stores the source command-entry byte in this halfword and the updater forwards it to the matching node identity operand.
+type	EfxElement_UpdateCommonState|type|P	EfxElementEvaluationResourceView	keep	This sparse private resource view preserves the modulus halfword, kind byte, wrapping byte and every unclassified gap.
+type	EfxElement_UpdateCommonState|type|X	EfxElementUpdateNodeKeyView	keep	This private node prefix retains the original compound-key pointer carrier at +0x10 and preceding unclassified bytes.
+type	EfxElement_UpdateCommonState|type|Q	EfxElementCommonUpdateView	keep	This private update view preserves signed counters, sixteen-byte vector carriers, separate matrix regions and raw coefficients and flags.
+param	EfxElement_UpdateCommonState|param:EfxNode_ProcessActivationSlots|a	activationMode	keep	The original supplies modes two or three to existing activation-slot branches without adding policy identities.
+param	EfxElement_UpdateCommonState|param:EfxNode_ProcessActivationSlots|o	elementState	keep	The original supplies the element whose resource activation slots and per-element marks the receiver accesses.
+param	EfxElement_UpdateCommonState|param:EfxElement_Release|o	element	keep	The receiver performs kind-specific cleanup and returns this linked element from the active list to the free list.
+param	EfxElement_UpdateCommonState|param:EfxElement_Release|x	node	keep	The receiver updates this owning node’s active-head, active-tail and free-head fields during release.
+param	EfxElement_UpdateCommonState|param:FX_ModS32|a	dividend	keep	The original whole evaluation accumulator is this remainder dividend and its signed prototype carrier remains unchanged.
+param	EfxElement_UpdateCommonState|param:FX_ModS32|b	divisor	keep	The original unsigned modulus halfword supplies this divisor after its nonzero guard.
+param	EfxElement_UpdateCommonState|param:Curve_EvaluateChannel|a	channel	keep	The original supplies qualified OV000 channel descriptors at resource offsets zero, 0x10 and 0x20.
+param	EfxElement_UpdateCommonState|param:Curve_EvaluateChannel|b	evaluationIndex	keep	The original forwards the possibly wrapped integer evaluation index to each channel without an added bound.
+param	EfxElement_UpdateCommonState|param:FX_Div|a	numerator	keep	The original evaluated integration input supplies this signed fixed-point division numerator.
+param	EfxElement_UpdateCommonState|param:FX_Div|b	denominator	keep	The original supplies signed minus 0xa000 as this fixed-point division denominator.
+param	EfxElement_UpdateCommonState|param:Vec3_AddTo|a	destination	keep	The qualified original receiver adds into only the destination XYZ words and leaves the declared fourth word unchanged.
+param	EfxElement_UpdateCommonState|param:Vec3_AddTo|b	addend	keep	The qualified original receiver reads only the second vector XYZ addends.
+param	EfxElement_UpdateCommonState|param:Vec3_MultiplyFx32InPlace|a	vector	keep	The qualified original receiver multiplies only XYZ in place and preserves the surrounding sixteen-byte carrier.
+param	EfxElement_UpdateCommonState|param:Vec3_MultiplyFx32InPlace|b	factorFx12	keep	The qualified original receiver applies this signed factor using the exact 64-bit product plus 0x800 shifted twelve.
+param	EfxElement_UpdateCommonState|param:Vec3_DivideFx32InPlace|a	vector	keep	The qualified original receiver divides only XYZ in place and leaves the fourth word untouched.
+param	EfxElement_UpdateCommonState|param:Vec3_DivideFx32InPlace|b	divisorFx12	keep	The qualified original receiver forwards this signed divisor to FX_Div separately for each XYZ word.
+param	EfxElement_UpdateCommonState|param:EfxElement_UpdatePositionHistory|o	element	keep	The receiver shifts current position to previous position and updates current position from this element’s optionally transformed local position.
+param	EfxElement_UpdateCommonState|param:EfxTransform_Find|h	compoundKey	keep	The caller passes the node compound-key carrier unchanged and the receiver compares it with its stored key halfword.
+param	EfxElement_UpdateCommonState|param:EfxTransform_Find|i	resourceId	keep	The receiver compares this operand with the candidate transform resource identifier halfword.
+param	EfxElement_UpdateCommonState|param:MI_CpuCopy8|a	source	keep	The original source pointer selects the resolved transform base or that base plus 0x40.
+param	EfxElement_UpdateCommonState|param:MI_CpuCopy8|b	destination	keep	The original destination selects the element’s primary transform prefix or separate secondary matrix.
+param	EfxElement_UpdateCommonState|param:MI_CpuCopy8|n	byteCount	keep	The original supplies exactly 0x30 or 0x40 bytes for the separate transform snapshot copies.
+param	EfxElement_UpdateCommonState|param:EfxNode_Find|a	compoundKey	keep	The original receiver compares this unchanged key carrier with candidate node compound keys.
+param	EfxElement_UpdateCommonState|param:EfxNode_Find|b	commandEntryId	keep	The receiver compares this operand with the command-entry byte stored during node initialization.
+param	EfxElement_UpdateCommonState|param:EfxNode_Find|c	resourceId	keep	The receiver compares this operand with a resource-ID byte while the caller preserves its source halfword carrier.
+param	EfxElement_UpdateCommonState|param:EfxNode_ContainsElement|a	node	keep	The receiver traverses this node’s active-element head while retaining the null-node result.
+param	EfxElement_UpdateCommonState|param:EfxNode_ContainsElement|b	targetElement	keep	The receiver compares linked element pointers against this target before the source-position dereference.
+param	EfxElement_UpdateCommonState|param:EfxElement_UpdateCommonState|dt	evaluationIncrementFx12	keep	This signed increment enters the accumulator before whole-step extraction by arithmetic shift twelve and the original sign-bit reset.
+local	EfxElement_UpdateCommonState|local:EfxElement_UpdateCommonState:line32|s	verticalPositionDelta	keep	This stack carrier initializes only XYZ with zero X and Z and divided Y before XYZ addition on the nonzero-divisor path.
+local	EfxElement_UpdateCommonState|local:EfxElement_UpdateCommonState:line95|r	sourceNode	keep	This block-local pointer receives source-node lookup and is checked for source-element membership before position copying.

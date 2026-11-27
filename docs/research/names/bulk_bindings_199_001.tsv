@@ -1,0 +1,17 @@
+type	EfxNode_Update|type|N	EfxActiveElementLinkView	keep	This private link prefix preserves the original next-active-element pointer at +0x18 and all preceding unclassified bytes.
+field	EfxNode_Update|field:N.next|next	nextElement	keep	The original saves this active-element link before dispatching an update that can alter list membership.
+field	EfxNode_Update|field:R2.k223|k223	attachmentTransformMode	keep	This original resource byte selects explicit transform IDs for modes two and five or source-derived IDs for seven and also controls the attachment-transform receiver.
+type	EfxNode_Update|type|R2	EfxNodeTransformResourceAccessView	keep	This private resource prefix preserves the transform-mode byte, transform-ID halfword and all original gaps.
+field	EfxNode_Update|field:O.f1c|f1c	emissionLifetimeTicks	keep	The initializer stores the emission lifetime here and the nonzero original guard stops accumulator progression once its twelve-bit-shifted limit is reached.
+field	EfxNode_Update|field:O.f109|f109	suppressNewEmission	keep	This byte suppresses accumulator progression and new emission after active elements have updated while returning their presence unchanged.
+field	EfxNode_Update|field:O.f12c|f12c	emissionBasisReferenceX	keep	The original initializes this signed X word to zero and qualified emission-basis helpers read and mutate the reference vector beginning at +0x12c.
+field	EfxNode_Update|field:O.f130|f130	emissionBasisReferenceY	keep	The original initializes this signed Y word to 0x1000 and qualified emission-basis helpers read and mutate the same reference vector.
+field	EfxNode_Update|field:O.f134|f134	emissionBasisReferenceZ	keep	The original initializes this signed Z word to zero while basis-helper accesses preserve the adjacent unclassified fourth word.
+type	EfxNode_Update|type|O	EfxNodeUpdateAccessView	keep	This sparse private node view preserves resource and list pointers and the original partially copied vector representations without widening the layout claim.
+type	EfxNode_Update|type|Rb	EfxNodeResourceFlagAccessView	keep	This private resource-flag view preserves all four raw two-bit fields and the exact emission-vector evaluation conditions.
+local	EfxNode_Update|local:EfxNode_Update:line74|z	nullSourceElementAddress	keep	The original zero word is passed as the source-element address on every emission-loop call.
+local	EfxNode_Update|local:EfxNode_Update:line74|j	emissionLoopIndex	keep	The original signed loop index increments once per emission call until reaching the sampled signed emission count.
+local	EfxNode_Update|local:EfxNode_Update:line76|k	attachmentTransformMode	keep	This local reads the original resource byte selecting the explicit-transform and source-derived-transform branches.
+local	EfxNode_Update|local:EfxNode_Update:line90|fl	hasActiveElements	keep	This line-qualified local returns one exactly when activeHead is nonzero on the emission-suppression path and retains its temporary zero assignment.
+local	EfxNode_Update|local:EfxNode_Update:line91|fl	hasActiveElements	keep	This separate line-qualified local returns one exactly when activeHead is nonzero after reaching the lifetime limit.
+local	EfxNode_Update|local:EfxNode_Update:line144|fl	hasActiveElements	keep	This separate line-qualified local returns activeHead presence on the source-element path without advancing the emission loop.
