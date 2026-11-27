@@ -1,0 +1,3 @@
+field	Text_FormatEncodedValue|field:TextFormatArguments.mode|mode	appendMode	keep	The original mode byte selects direct output for zero or temporary output followed by concatenation for one while other values retain null output and an uninitialized base-length carrier.
+local	Text_FormatEncodedValue|local:Text_FormatEncodedValue:line34|out	formatOutput	keep	The original pointer receives direct or temporary encoded output across all format branches without adding capacity or invalid-mode guards.
+local	Text_FormatEncodedValue|local:Text_FormatEncodedValue:line37|j	outputByteCount	keep	The signed count advances by emitted decimal bytes or recursive padding length minus its terminator and supplies the original terminator position and count-plus-one return.

@@ -1,0 +1,1 @@
+data	data_02130ca0	gMenuGraphicsUnitPreviewArrayTailStorage	keep	Requires cut 0x02130d70 to name the first record’s final eight bytes and five complete 0x28-byte preview records within the original 0xf0-byte clear while preserving biased and unchecked accesses and leaving the separate final task-handle and flag words anonymous.

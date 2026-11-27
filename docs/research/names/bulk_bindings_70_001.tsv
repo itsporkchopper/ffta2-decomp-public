@@ -1,0 +1,10 @@
+field	Text_DrawEncodedRun|field:TextRunDrawParameters.f20_0|f20_0	drawOffsetGlyphPass	keep	The original low bit adds the offset textured quad pass and enclosing matrix translation without changing its packed vertices or constant depth.
+param	Text_DrawEncodedRun|param:Text_DrawEncodedRun|count	tokenCount	keep	The original unsigned bound is compared against the once-per-token counter in both branches while control operands consume an additional byte.
+param	Text_DrawEncodedRun|param:Text_DrawEncodedRun|str	encodedText	keep	The pointer supplies the original expanded glyph and control bytes with no added termination or operand bounds check.
+param	Text_DrawEncodedRun|param:Text_DrawEncodedRun|flag	hasInlineGraphics	keep	Text_DrawLine sets this argument when it retains control eleven and the nonzero branch separately submits that inline graphic.
+local	Text_DrawEncodedRun|local:Text_DrawEncodedRun:line22|k	tokenIndex	keep	The unsigned counter increments once for each glyph or control iteration in either original rendering branch.
+local	Text_DrawEncodedRun|local:Text_DrawEncodedRun:line24|j	glyphQuadIndex	keep	The inline-aware branch advances this texture-row index only after drawing a non-control glyph quad.
+local	Text_DrawEncodedRun|local:Text_DrawEncodedRun:line29|i2	batchedEncodedByteOffset	keep	The unsigned offset indexes the batched encoded bytes and skips the extra operand byte for original control tokens.
+local	Text_DrawEncodedRun|local:Text_DrawEncodedRun:line30|j2	batchedQuadIndex	keep	The batched branch advances this texture-row index after each submitted quad even when its encoded token is a control.
+local	Text_DrawEncodedRun|local:Text_DrawEncodedRun:line31|i	encodedByteOffset	keep	The unsigned offset selects each inline-aware token and advances twice for controls while preserving the independent glyph index.
+local	Text_DrawEncodedRun|local:Text_DrawEncodedRun:line32|acc	cursorX	keep	The original byte wraps signed token advances through an explicit low-byte mask before supplying glyph and inline-graphic X placement.
