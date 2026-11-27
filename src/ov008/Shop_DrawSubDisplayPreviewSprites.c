@@ -35,7 +35,7 @@ extern ShopPreviewGlobalAccess (gShop);
 extern u32 (gShopSubDisplaySpriteLoad[10]);
 extern s16 (gShopPreviewGroupLabelRightX[]);
 extern u8 (gShopPreviewIngredientDisplayCodes[]);
-extern u8 (data_ov008_02139b6d[]);
+extern u8 (gShopPreviewIngredientMatchMasks[]);
 
 
 extern void SubOam_ClearRange(s32 a, s32 b);
@@ -88,7 +88,7 @@ b1:
     goto c2;
 b2:
     indicatorYOffset = 0;
-    if (data_ov008_02139b6d[i] & (1 << j)) {
+    if (gShopPreviewIngredientMatchMasks[i] & (1 << j)) {
         paletteOverride = 3;
     } else {
         paletteOverride = 4;

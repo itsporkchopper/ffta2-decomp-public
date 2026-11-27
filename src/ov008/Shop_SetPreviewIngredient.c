@@ -30,11 +30,11 @@ extern S gShopRecipePreviewSelection;
 extern u32 gShopPreviewGroupLabelObjectIds[];
 extern u16 gShopPreviewTextMessageIdCache[];
 extern s16 gShopPreviewGroupLabelRightX[];
-extern s16 data_ov008_02139c7c[];
+extern s16 gShopPreviewTextAndIndicatorLayoutParams[];
 extern u8 *gShop;
-extern u8 data_ov008_02139b6d[];
+extern u8 gShopPreviewIngredientMatchMasks[];
 extern u8 gShopPreviewResultTextObjectId[];
-extern u8 data_ov008_02139ba0[];
+extern u8 gShopPreviewResultMessageIdCache[];
 
 extern R *Shop_GetRecipeGroupData(u32 v);
 extern u16 *ItemRecipe_GetData(s32 v);
@@ -91,7 +91,7 @@ void Shop_SetPreviewIngredient(u32 a0, u32 a1)
         func_0210cdcc(a0, a1, 1);
     }
     gShopRecipePreviewSelection.flag0 = 1;
-    MenuText_UpdateCachedMessage(&gShopPreviewGroupLabelObjectIds[idx + 3], (u16)(a1 + 0x2af8), gShopPreviewGroupLabelRightX[7], data_ov008_02139c7c[idx], 1, &gShopPreviewTextMessageIdCache[idx + 3], 0);
+    MenuText_UpdateCachedMessage(&gShopPreviewGroupLabelObjectIds[idx + 3], (u16)(a1 + 0x2af8), gShopPreviewGroupLabelRightX[7], gShopPreviewTextAndIndicatorLayoutParams[idx], 1, &gShopPreviewTextMessageIdCache[idx + 3], 0);
     Shop_QueueSubBgItemIcon(idx, a1);
     gShopRecipePreviewSelection.h[idx] = a1;
     MI_CpuFill8(vals, 0, 0x28);
@@ -107,7 +107,7 @@ void Shop_SetPreviewIngredient(u32 a0, u32 a1)
     FILL(7)
     FILL(8)
     FILL(9)
-    ((volatile u8 *)data_ov008_02139b6d)[idx] = 0;
+    ((volatile u8 *)gShopPreviewIngredientMatchMasks)[idx] = 0;
     ((volatile S *)&gShopRecipePreviewSelection)->f8 = 0;
     *(u16 *)(gShop + 0x18ba) = gShopRecipePreviewSelection.f13 = 0;
     gShopRecipePreviewSelection.flag1 = 0;
@@ -120,7 +120,7 @@ body:
         if (ItemMenu_GetItemListingFlag(ids[i]) != 0) goto next;
         Shop_SortRecipeIngredientIds(buf, vals[i]);
         if (buf[idx] == gShopRecipePreviewSelection.h[idx]) {
-            data_ov008_02139b6d[idx] |= 1 << (cnt[i] - 1);
+            gShopPreviewIngredientMatchMasks[idx] |= 1 << (cnt[i] - 1);
         }
         j = 0;
         goto jc;
@@ -157,7 +157,7 @@ cond:
     } else {
         v = (u16)(gShopRecipePreviewSelection.f8 + 0x2af8);
     }
-    MenuText_UpdateCachedMessage(gShopPreviewResultTextObjectId, v, gShopPreviewGroupLabelRightX[0xb], gShopPreviewGroupLabelRightX[0xc], 3, data_ov008_02139ba0, 0);
+    MenuText_UpdateCachedMessage(gShopPreviewResultTextObjectId, v, gShopPreviewGroupLabelRightX[0xb], gShopPreviewGroupLabelRightX[0xc], 3, gShopPreviewResultMessageIdCache, 0);
     Shop_QueueSubObjItemIcon(gShopRecipePreviewSelection.f8);
 }
 #pragma opt_strength_reduction reset

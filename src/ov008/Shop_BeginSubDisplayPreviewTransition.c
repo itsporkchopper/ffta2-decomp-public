@@ -17,7 +17,7 @@ extern u8 gShopPreviewIngredientSlot0TextObjectId[];
 extern u8 gShopPreviewIngredientSlot1TextObjectId[];
 extern u8 gShopPreviewIngredientSlot2TextObjectId[];
 extern u8 gShopPreviewResultTextObjectId[];
-extern u8 data_ov008_02139ba0[];
+extern u8 gShopPreviewResultMessageIdCache[];
 extern s16 gShopPreviewGroupLabelRightX[];
 
 extern void Shop_SetPreviewIngredientSlot(s32 v);
@@ -58,7 +58,7 @@ void Shop_BeginSubDisplayPreviewTransition(u32 mode)
         s->f48 = 0x30;
         s->f4a = -8;
         Bg_SetSubScroll(3, 0, -s->f48);
-        MenuText_UpdateCachedMessage(gShopPreviewResultTextObjectId, (u16)(s->f6 + 0x5dc0), gShopPreviewGroupLabelRightX[0xb], gShopPreviewGroupLabelRightX[0xc], 3, data_ov008_02139ba0, 0);
+        MenuText_UpdateCachedMessage(gShopPreviewResultTextObjectId, (u16)(s->f6 + 0x5dc0), gShopPreviewGroupLabelRightX[0xb], gShopPreviewGroupLabelRightX[0xc], 3, gShopPreviewResultMessageIdCache, 0);
         Shop_QueueSubObjItemIcon(0);
     }
 }

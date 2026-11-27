@@ -1,222 +1,222 @@
 #include "types.h"
-typedef struct Ent {
-    struct Ent *next; u8 pad4[0xc]; u32 f10; s32 f14; u32 f18; u32 f1c; u32 f20;
-    u16 f24; s16 f26; s16 f28; s16 f2a; s16 f2c; s16 f2e; u8 pad30[0x18];
-} Ent;
-typedef struct { Ent *head; } L;
-typedef struct { u8 p[4]; u8 f4; u8 f5; } G;
-extern G *gBattleCurrentUnitAiRuntime;
+typedef struct ScoredAiActionCandidateView {
+    struct ScoredAiActionCandidateView *next; u8 pad4[0xc]; u32 targetUnit; s32 score; u32 evaluatedOutcomeFlags; u32 baselineOutcomeFlags; u32 candidateFlags;
+    u16 abilityId; s16 averageHitChance; s16 targetPrimaryValueEstimate; s16 targetSecondaryValueEstimate; s16 selfPrimaryValueEstimate; s16 selfSecondaryValueEstimate; u8 pad30[0x18];
+} ScoredAiActionCandidateView;
+typedef struct { ScoredAiActionCandidateView *candidateHead; } AiActionListHeadView;
+typedef struct { u8 p[4]; u8 sourceTileX; u8 sourceTileY; } AiSourceTileView;
+extern AiSourceTileView *gBattleCurrentUnitAiRuntime;
 extern u32 Unit_TestFlag(u32 o, u32 n);
-extern L *Battle_GetCurrentAiActionList(u32 *a);
+extern AiActionListHeadView *Battle_GetCurrentAiActionList(u32 *a);
 extern s32 Ability_IsKindTen(u32 id);
 extern s32 Rand_NextU16(void);
-extern void Battle_ApplyRandomizedAiActionScorePolarity(void *a, Ent *e);
-extern s32 Battle_CalculateAiActionSignedScoreComponent(u32 *a, Ent *e);
-extern void Rand_GenerateScaledSignedOffsetPair(Ent *e, s32 *x, s32 *y);
+extern void Battle_ApplyRandomizedAiActionScorePolarity(void *a, ScoredAiActionCandidateView *e);
+extern s32 Battle_CalculateAiActionSignedScoreComponent(u32 *a, ScoredAiActionCandidateView *e);
+extern void Rand_GenerateScaledSignedOffsetPair(ScoredAiActionCandidateView *e, s32 *x, s32 *y);
 extern u32 Unit_GetProperty(u32 o, u32 n);
 extern u32 Unit_GetBattleSlotProperty(u32 o, u32 n);
 extern s32 abs(s32 v);
 extern s32 Battle_RollScaledAiActionScore(u32 *a, s32 n);
-extern Ent *List_Remove(Ent *h, Ent *e);
-extern Ent *List_Prepend(Ent *h, Ent *e);
+extern ScoredAiActionCandidateView *List_Remove(ScoredAiActionCandidateView *h, ScoredAiActionCandidateView *e);
+extern ScoredAiActionCandidateView *List_Prepend(ScoredAiActionCandidateView *h, ScoredAiActionCandidateView *e);
 extern void Array_SortRecordsWithWorkspace(void *buf, void *base, u32 sz, u32 n, void *cmp);
 extern void Battle_CompareAiActionScoresDescending(void);
 #pragma opt_loop_invariants off
-static inline BOOL fl4(Ent *e) { return (Unit_GetProperty(e->f10, 8) & 4) != 0; }
+static inline BOOL fl4(ScoredAiActionCandidateView *e) { return (Unit_GetProperty(e->targetUnit, 8) & 4) != 0; }
 
-void Battle_ScoreAndSortAiActionCandidates(u32 *a, u32 mode)
+void Battle_ScoreAndSortAiActionCandidates(u32 *aiContext, u32 scoreModeAndFlags)
 {
-    Ent *list[384];
+    ScoredAiActionCandidateView *candidatePointers[384];
     u32 fa;
-    Ent *e;
-    u32 B3;
-    u32 buf[25];
-    u32 B4;
-    s32 r7;
-    s32 y5;
-    s32 x4c;
-    s32 c;
-    s32 x48;
-    s32 y6;
-    s32 r8;
-    s32 x44;
-    s32 cnt;
-    u32 A4;
-    s32 xx;
-    L *l;
-    G *g;
-    s32 x40;
-    u32 k;
-    u32 A3;
+    ScoredAiActionCandidateView *candidate;
+    u32 maximumSecondaryResource;
+    u32 sortWorkspace[25];
+    u32 currentSecondaryResource;
+    s32 primaryPercentScore;
+    s32 distanceTargetTileY;
+    s32 directPrimaryValueRoll;
+    s32 signedAuxiliaryScore;
+    s32 directSecondaryValueRoll;
+    s32 inverseDistanceTargetTileY;
+    s32 secondaryPercentScore;
+    s32 ratioPrimaryValueRoll;
+    s32 candidateCount;
+    u32 currentPrimaryResource;
+    s32 targetTileX;
+    AiActionListHeadView *actionList;
+    AiSourceTileView *sourceAiContext;
+    s32 ratioSecondaryValueRoll;
+    u32 scoreModeByte;
+    u32 maximumPrimaryResource;
 
-    fa = Unit_TestFlag(a[0], 0x10);
-    cnt = 0;
-    k = (u8)mode;
-    l = Battle_GetCurrentAiActionList(a);
-    e = l->head;
+    fa = Unit_TestFlag(aiContext[0], 0x10);
+    candidateCount = 0;
+    scoreModeByte = (u8)scoreModeAndFlags;
+    actionList = Battle_GetCurrentAiActionList(aiContext);
+    candidate = actionList->candidateHead;
     goto cond;
 body:
     {
-        if (Ability_IsKindTen(e->f24) != 0) {
-            e->f14 = 1;
+        if (Ability_IsKindTen(candidate->abilityId) != 0) {
+            candidate->score = 1;
             goto push;
         }
-        switch (k) {
+        switch (scoreModeByte) {
         case 0:
-            e->f14 = Rand_NextU16() % 256 + 1;
-            Battle_ApplyRandomizedAiActionScorePolarity(a, e);
+            candidate->score = Rand_NextU16() % 256 + 1;
+            Battle_ApplyRandomizedAiActionScorePolarity(aiContext, candidate);
             break;
         case 1:
         case 2:
-            switch (e->f18 & 7) {
+            switch (candidate->evaluatedOutcomeFlags & 7) {
             case 1:
             case 2:
-                Rand_GenerateScaledSignedOffsetPair(e, &x4c, &x48);
-                e->f14 = x4c + x48;
+                Rand_GenerateScaledSignedOffsetPair(candidate, &directPrimaryValueRoll, &directSecondaryValueRoll);
+                candidate->score = directPrimaryValueRoll + directSecondaryValueRoll;
                 break;
             case 0:
-                e->f14 = Battle_CalculateAiActionSignedScoreComponent(a, e);
+                candidate->score = Battle_CalculateAiActionSignedScoreComponent(aiContext, candidate);
                 break;
             }
-            if (k == 2) {
-                if (e->f14 < 0) e->f14 = e->f14 << 8;
-                e->f14 *= -1;
-                if (e->f20 & 1) e->f14 *= -1;
+            if (scoreModeByte == 2) {
+                if (candidate->score < 0) candidate->score = candidate->score << 8;
+                candidate->score *= -1;
+                if (candidate->candidateFlags & 1) candidate->score *= -1;
             } else {
-                if (e->f14 > 0) e->f14 = e->f14 << 8;
-                if (!(e->f20 & 1)) e->f14 *= -1;
+                if (candidate->score > 0) candidate->score = candidate->score << 8;
+                if (!(candidate->candidateFlags & 1)) candidate->score *= -1;
             }
-            if (mode & 0x100) {
-                if (fl4(e)) e->f14 = e->f14 << 8;
+            if (scoreModeAndFlags & 0x100) {
+                if (fl4(candidate)) candidate->score = candidate->score << 8;
             }
-            if (e->f14 == 0) e->f14 = -4000;
+            if (candidate->score == 0) candidate->score = -4000;
             break;
         case 3:
         case 4:
-            Rand_GenerateScaledSignedOffsetPair(e, &x44, &x40);
-            r8 = 0;
-            r7 = 0;
-            if (k == 3) {
-                A3 = Unit_GetProperty(e->f10, 0x1e);
-                B3 = Unit_GetProperty(e->f10, 0x20);
-                if (x44 != 0) r7 = 100 * x44 / (s32)A3;
-                if (x40 != 0) r8 = 100 * x40 / (s32)B3;
+            Rand_GenerateScaledSignedOffsetPair(candidate, &ratioPrimaryValueRoll, &ratioSecondaryValueRoll);
+            secondaryPercentScore = 0;
+            primaryPercentScore = 0;
+            if (scoreModeByte == 3) {
+                maximumPrimaryResource = Unit_GetProperty(candidate->targetUnit, 0x1e);
+                maximumSecondaryResource = Unit_GetProperty(candidate->targetUnit, 0x20);
+                if (ratioPrimaryValueRoll != 0) primaryPercentScore = 100 * ratioPrimaryValueRoll / (s32)maximumPrimaryResource;
+                if (ratioSecondaryValueRoll != 0) secondaryPercentScore = 100 * ratioSecondaryValueRoll / (s32)maximumSecondaryResource;
             } else {
-                A4 = Unit_GetProperty(e->f10, 0x1d);
-                B4 = Unit_GetProperty(e->f10, 0x1f);
-                if (A4 != 0 && x44 != 0) r7 = 100 * x44 / (s32)A4;
-                if (B4 != 0 && x40 != 0) r8 = 100 * x40 / (s32)B4;
+                currentPrimaryResource = Unit_GetProperty(candidate->targetUnit, 0x1d);
+                currentSecondaryResource = Unit_GetProperty(candidate->targetUnit, 0x1f);
+                if (currentPrimaryResource != 0 && ratioPrimaryValueRoll != 0) primaryPercentScore = 100 * ratioPrimaryValueRoll / (s32)currentPrimaryResource;
+                if (currentSecondaryResource != 0 && ratioSecondaryValueRoll != 0) secondaryPercentScore = 100 * ratioSecondaryValueRoll / (s32)currentSecondaryResource;
             }
-            if (r7 == 0 && x44 != 0) {
-                if (x44 > 0) r7 = 1; else r7 = -1;
+            if (primaryPercentScore == 0 && ratioPrimaryValueRoll != 0) {
+                if (ratioPrimaryValueRoll > 0) primaryPercentScore = 1; else primaryPercentScore = -1;
             }
-            if (r8 == 0 && x40 != 0) {
-                if (x40 > 0) r8 = 1; else r8 = -1;
+            if (secondaryPercentScore == 0 && ratioSecondaryValueRoll != 0) {
+                if (ratioSecondaryValueRoll > 0) secondaryPercentScore = 1; else secondaryPercentScore = -1;
             }
-            c = 0;
-            if (e->f18 & 0x40) c = Battle_RollScaledAiActionScore(a, e->f26);
-            else if (e->f18 & 0x80) c = -Battle_RollScaledAiActionScore(a, e->f26);
-            if (!(e->f20 & 1)) {
-                r7 *= -1;
-                r8 *= -1;
-                c *= -1;
+            signedAuxiliaryScore = 0;
+            if (candidate->evaluatedOutcomeFlags & 0x40) signedAuxiliaryScore = Battle_RollScaledAiActionScore(aiContext, candidate->averageHitChance);
+            else if (candidate->evaluatedOutcomeFlags & 0x80) signedAuxiliaryScore = -Battle_RollScaledAiActionScore(aiContext, candidate->averageHitChance);
+            if (!(candidate->candidateFlags & 1)) {
+                primaryPercentScore *= -1;
+                secondaryPercentScore *= -1;
+                signedAuxiliaryScore *= -1;
             }
-            e->f14 = c + (r7 + r8);
-            if (mode & 0x100) {
-                if (fl4(e)) e->f14 = e->f14 << 8;
+            candidate->score = signedAuxiliaryScore + (primaryPercentScore + secondaryPercentScore);
+            if (scoreModeAndFlags & 0x100) {
+                if (fl4(candidate)) candidate->score = candidate->score << 8;
             }
             break;
         case 5:
-            g = gBattleCurrentUnitAiRuntime;
-            xx = (u8)Unit_GetBattleSlotProperty(e->f10, 0x2e);
-            y5 = (u8)Unit_GetBattleSlotProperty(e->f10, 0x2f);
-            e->f14 = (s16)(abs(xx - g->f4) + abs(y5 - g->f5));
-            Battle_ApplyRandomizedAiActionScorePolarity(g, e);
-            if (mode & 0x100) {
-                if (fl4(e)) e->f14 = 0x400;
+            sourceAiContext = gBattleCurrentUnitAiRuntime;
+            targetTileX = (u8)Unit_GetBattleSlotProperty(candidate->targetUnit, 0x2e);
+            distanceTargetTileY = (u8)Unit_GetBattleSlotProperty(candidate->targetUnit, 0x2f);
+            candidate->score = (s16)(abs(targetTileX - sourceAiContext->sourceTileX) + abs(distanceTargetTileY - sourceAiContext->sourceTileY));
+            Battle_ApplyRandomizedAiActionScorePolarity(sourceAiContext, candidate);
+            if (scoreModeAndFlags & 0x100) {
+                if (fl4(candidate)) candidate->score = 0x400;
             }
             break;
         case 6:
-            g = gBattleCurrentUnitAiRuntime;
-            xx = (u8)Unit_GetBattleSlotProperty(e->f10, 0x2e);
-            y6 = (u8)Unit_GetBattleSlotProperty(e->f10, 0x2f);
-            e->f14 = (s16)(0x400 - (abs(xx - g->f4) + abs(y6 - g->f5)));
-            Battle_ApplyRandomizedAiActionScorePolarity(g, e);
-            if (mode & 0x100) {
-                if (fl4(e)) e->f14 = 0x400;
+            sourceAiContext = gBattleCurrentUnitAiRuntime;
+            targetTileX = (u8)Unit_GetBattleSlotProperty(candidate->targetUnit, 0x2e);
+            inverseDistanceTargetTileY = (u8)Unit_GetBattleSlotProperty(candidate->targetUnit, 0x2f);
+            candidate->score = (s16)(0x400 - (abs(targetTileX - sourceAiContext->sourceTileX) + abs(inverseDistanceTargetTileY - sourceAiContext->sourceTileY)));
+            Battle_ApplyRandomizedAiActionScorePolarity(sourceAiContext, candidate);
+            if (scoreModeAndFlags & 0x100) {
+                if (fl4(candidate)) candidate->score = 0x400;
             }
             break;
         case 7:
-            e->f14 = 9999 - Unit_GetProperty(e->f10, 0x1d);
-            if (e->f14 > 0 && (mode & 0x100)) {
-                if (fl4(e)) e->f14 = 0x2710;
+            candidate->score = 9999 - Unit_GetProperty(candidate->targetUnit, 0x1d);
+            if (candidate->score > 0 && (scoreModeAndFlags & 0x100)) {
+                if (fl4(candidate)) candidate->score = 0x2710;
             }
-            Battle_ApplyRandomizedAiActionScorePolarity(a, e);
+            Battle_ApplyRandomizedAiActionScorePolarity(aiContext, candidate);
             break;
         case 8:
-            e->f14 = Unit_GetProperty(e->f10, 0x1d);
-            if (e->f14 > 0 && (mode & 0x100)) {
-                if (fl4(e)) e->f14 = 0x2710;
+            candidate->score = Unit_GetProperty(candidate->targetUnit, 0x1d);
+            if (candidate->score > 0 && (scoreModeAndFlags & 0x100)) {
+                if (fl4(candidate)) candidate->score = 0x2710;
             }
-            Battle_ApplyRandomizedAiActionScorePolarity(a, e);
+            Battle_ApplyRandomizedAiActionScorePolarity(aiContext, candidate);
             break;
         case 10:
-            if (e->f2c >= 0) {
-                e->f14 = -1;
+            if (candidate->selfPrimaryValueEstimate >= 0) {
+                candidate->score = -1;
             } else {
-                e->f14 = abs(e->f2c);
-                if (mode & 0x100) {
-                    if (fl4(e)) e->f14 = 0x2710;
+                candidate->score = abs(candidate->selfPrimaryValueEstimate);
+                if (scoreModeAndFlags & 0x100) {
+                    if (fl4(candidate)) candidate->score = 0x2710;
                 }
             }
             break;
         default:
             break;
         }
-        if (mode & 0x800) {
-            if (e->f14 > 0 && e->f28 == 0) e->f14 = -1;
+        if (scoreModeAndFlags & 0x800) {
+            if (candidate->score > 0 && candidate->targetPrimaryValueEstimate == 0) candidate->score = -1;
         }
-        if (mode & 0x1000) {
-            if (e->f14 > 0 && e->f2a == 0) e->f14 = -1;
+        if (scoreModeAndFlags & 0x1000) {
+            if (candidate->score > 0 && candidate->targetSecondaryValueEstimate == 0) candidate->score = -1;
         }
-        if ((mode & 0x200) || (e->f18 & 0x800)) {
-            if (e->f14 > 0) e->f14 = 0x2710;
+        if ((scoreModeAndFlags & 0x200) || (candidate->evaluatedOutcomeFlags & 0x800)) {
+            if (candidate->score > 0) candidate->score = 0x2710;
         }
-        if (mode & 0x400) {
-            if (e->f14 > 0) e->f14 = Rand_NextU16() % e->f14 + 1;
+        if (scoreModeAndFlags & 0x400) {
+            if (candidate->score > 0) candidate->score = Rand_NextU16() % candidate->score + 1;
         }
-        if (e->f20 & 0x20) {
-            if (e->f14 > 0) {
-                e->f14 = e->f14 >> 1;
-                if (e->f14 == 0) e->f14 = 1;
+        if (candidate->candidateFlags & 0x20) {
+            if (candidate->score > 0) {
+                candidate->score = candidate->score >> 1;
+                if (candidate->score == 0) candidate->score = 1;
             }
         }
-        if (e->f20 & 0x80) {
-            if (e->f14 > 0) e->f14 = e->f14 * 2 + 0x1388;
+        if (candidate->candidateFlags & 0x80) {
+            if (candidate->score > 0) candidate->score = candidate->score * 2 + 0x1388;
         }
         if (fa != 0) {
-            if (e->f24 == 0x31f) {
-                if (e->f14 > 0) e->f14 = 0x3a98;
+            if (candidate->abilityId == 0x31f) {
+                if (candidate->score > 0) candidate->score = 0x3a98;
             }
         }
     push:
-        list[cnt] = e;
-        cnt++;
-        l->head = List_Remove(l->head, e);
-        e = l->head;
+        candidatePointers[candidateCount] = candidate;
+        candidateCount++;
+        actionList->candidateHead = List_Remove(actionList->candidateHead, candidate);
+        candidate = actionList->candidateHead;
     }
 cond:
-    if (e != 0) goto body;
-    Array_SortRecordsWithWorkspace(buf, list, 4, cnt, Battle_CompareAiActionScoresDescending);
-    if (cnt == 0) return;
+    if (candidate != 0) goto body;
+    Array_SortRecordsWithWorkspace(sortWorkspace, candidatePointers, 4, candidateCount, Battle_CompareAiActionScoresDescending);
+    if (candidateCount == 0) return;
     {
-        s32 j;
-        j = cnt - 1;
+        s32 rebuildIndex;
+        rebuildIndex = candidateCount - 1;
         goto jc;
     jb:
-        l->head = List_Prepend(l->head, list[j]);
-        j--;
+        actionList->candidateHead = List_Prepend(actionList->candidateHead, candidatePointers[rebuildIndex]);
+        rebuildIndex--;
     jc:
-        if (j >= 0) goto jb;
+        if (rebuildIndex >= 0) goto jb;
     }
 }
