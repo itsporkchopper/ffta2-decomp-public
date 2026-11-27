@@ -1,0 +1,4 @@
+data	data_ov012_0213745c	gCharaMakeFirstChoiceResultFirstMessageId	keep	CharaMake_ApplyChoiceResult loads this complete two-byte first-choice message ID into the message-text sequence while preserving four-byte-strided reads beyond the owner.
+data	data_ov012_0213746e	gNameEntryFirstActionHiddenElementId	keep	NameEntry_UpdateActionVisuals loads this complete first-action halfword as the element ID to hide while preserving the second-action read at a twenty-byte offset.
+data	data_ov012_02137496	gNameEntryFirstKeyboardLayoutMessageBases	keep	Both keyboard consumers add either of the first layout's two message-base halfwords to the cell index while retaining sixteen-byte strides for later layouts.
+data	data_ov012_0213749a	gNameEntryFirstLayoutSelectorHiddenElementId	keep	NameEntry_UpdateLayoutSelectorVisuals reads this complete first-layout halfword as the element ID to hide while preserving sixteen-byte strides for the other layouts.

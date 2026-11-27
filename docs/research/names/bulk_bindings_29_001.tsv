@@ -1,0 +1,40 @@
+param	EfxElement_InitializeCommonState|param:EfxElement_InitializeCommonState|t	emissionInputFx12	keep	EfxNode_EmitElement forwards its Fx12 input through InitializeByKind to the lifetime-curve call here.
+local	EfxElement_InitializeCommonState|local:EfxElement_InitializeCommonState:line40|transform	resolvedTransform	keep	This local receives transform lookup results before the existing copy or initial-position transformation.
+local	EfxElement_InitializeCommonState|local:EfxElement_InitializeCommonState:line41|sourceObject	sourceElementState	keep	Binding mode ten treats this saved source pointer as an element and captures its node identity and current position.
+local	EfxElement_InitializeCommonState|local:EfxElement_InitializeCommonState:line43|i	activationSlotIndex	keep	This index initializes eight activation-mark words to minus one.
+field	EfxElement_InitializeCommonState|field:A.b223|b223	transformBindingMode	keep	This byte selects the transform-binding branches while other values retain the existing default behavior.
+field	EfxElement_InitializeCommonState|field:A.h226|h226	transformResourceId	keep	This unsigned halfword supplies the transform identifier used by the create and lookup calls.
+field	EfxElement_InitializeCommonState|field:P.b44|b44	elementKind	keep	This byte carries the resource kind into runtime dispatch and kind zero selects initial activation-slot processing.
+field	EfxElement_InitializeCommonState|field:P.b49_1|b49_1	inheritNodeColorModulation	keep	This one-bit flag chooses inherited node modulation rather than the neutral packed color constant.
+field	EfxElement_InitializeCommonState|field:P.b4b_3|b4b_3	createElementKeyedTransform	keep	Binding mode two uses this bit to create a transform keyed by the element address before the existing truncated-key lookup.
+field	EfxElement_InitializeCommonState|field:R.f0c|f0c	nodeResource	keep	This source-element prefix pointer supplies the resource whose binding mode nine enables a matrix snapshot.
+field	EfxElement_InitializeCommonState|field:S.v8c|v8c	positionDeltaStep	keep	The emitted sixteen-byte vector is copied into the runtime step whose first three words are added to position delta during integration.
+field	EfxElement_InitializeCommonState|field:S.v9c|v9c	positionDeltaStepChange	keep	The emitted sixteen-byte vector is copied into the runtime increment whose first three words advance the position-delta step.
+field	EfxElement_InitializeCommonState|field:S.vac|vac	baseRotation	keep	This sixteen-byte vector supplies base rotation whose first three words are integrated and narrowed to sixteen-bit angle indices.
+field	EfxElement_InitializeCommonState|field:S.vbc|vbc	rotationStep	keep	This copied vector supplies the first three per-integration base-rotation increments without interpreting its fourth word.
+field	EfxElement_InitializeCommonState|field:S.vcc|vcc	baseScale	keep	This copied vector seeds runtime scale and supplies the first three component multipliers before matrix scaling.
+field	EfxElement_InitializeCommonState|field:S.fdc|fdc	colorModulationRgba	keep	This packed evaluated node color is inherited conditionally and the runtime word modulates sprite and mesh RGBA paths.
+field	EfxElement_InitializeCommonState|field:O.b0|b0	elementKind	keep	This byte carries the resource kind into runtime dispatch and kind zero selects initial activation-slot processing.
+field	EfxElement_InitializeCommonState|field:O.f20|f20	evaluationAccumulatorFx12	keep	The common updater adds Fx12 increments to this cleared accumulator before whole-time extraction.
+field	EfxElement_InitializeCommonState|field:O.f24|f24	wholeEvaluationAccumulator	keep	The common updater stores the accumulator shifted right twelve into this cleared word.
+field	EfxElement_InitializeCommonState|field:O.f28|f28	evaluationIndex	keep	This cleared word later receives whole or modulus-reduced time for curve evaluation.
+field	EfxElement_InitializeCommonState|field:O.f2c|f2c	evaluationUpdateCount	keep	This cleared word increments once per common update with positive integration count.
+field	EfxElement_InitializeCommonState|field:O.f30|f30	evaluationLifetimeLimit	keep	The common updater shifts this nonzero curve-derived limit left twelve before its release comparison.
+field	EfxElement_InitializeCommonState|field:O.va0|va0	positionDeltaStep	keep	The emitted sixteen-byte vector is copied into the runtime step whose first three words are added to position delta during integration.
+field	EfxElement_InitializeCommonState|field:O.vb0|vb0	positionDeltaStepChange	keep	The emitted sixteen-byte vector is copied into the runtime increment whose first three words advance the position-delta step.
+field	EfxElement_InitializeCommonState|field:O.vc0|vc0	baseRotation	keep	This sixteen-byte vector supplies base rotation whose first three words are integrated and narrowed to sixteen-bit angle indices.
+field	EfxElement_InitializeCommonState|field:O.vd0|vd0	rotationStep	keep	This copied vector supplies the first three per-integration base-rotation increments without interpreting its fourth word.
+field	EfxElement_InitializeCommonState|field:O.ve0|ve0	baseScale	keep	This copied vector seeds runtime scale and supplies the first three component multipliers before matrix scaling.
+field	EfxElement_InitializeCommonState|field:O.vf0|vf0	rotation	keep	This runtime vector is seeded from base rotation and its first three words reach sprite and mesh Mtx_BuildFromRotation calls.
+field	EfxElement_InitializeCommonState|field:O.v100|v100	scale	keep	This runtime vector is seeded from base scale and its first three words reach MTX_ScaleApply44 after curve evaluation.
+field	EfxElement_InitializeCommonState|field:O.f1d0|f1d0	colorModulationRgba	keep	This packed evaluated node color is inherited conditionally and the runtime word modulates sprite and mesh RGBA paths.
+field	EfxElement_InitializeCommonState|field:O.f1e8|f1e8	initialNodeCompoundKey	keep	This word snapshots the current node compound key and InitColorModulation compares it with the instance key.
+type	EfxElement_InitializeCommonState|type|A	EfxElementNodeResourceView	keep	This private 0x228-byte view exposes curve storage and transform-binding fields while preserving all gaps.
+type	EfxElement_InitializeCommonState|type|P	EfxElementResourceFlagsView	keep	This private resource prefix exposes kind and selected flags through byte 0x4b without asserting a complete resource layout.
+type	EfxElement_InitializeCommonState|type|S	EfxElementEmissionNodeView	keep	This private emission-node view exposes the motion, rotation, scale, color and resource links consumed here while preserving gaps.
+type	EfxElement_InitializeCommonState|type|O	EfxElementCommonStateView	keep	This private runtime prefix view preserves embedded matrix storage and source links without asserting kind-specific allocation size.
+type	EfxElement_InitializeCommonState|type|Q	EfxElementSourcePositionView	keep	This private 0x60-byte source-element view exposes the node link and copied sixteen-byte current-position field.
+type	EfxElement_InitializeCommonState|type|Q0	EfxElementSourceNodeIdentityView	keep	This private 0x14-byte source-node view exposes the byte identifiers and compound-key word captured for later lookup.
+type	EfxElement_InitializeCommonState|type|R	EfxElementSourceResourceView	keep	This private source-element prefix exposes only the node-resource pointer used to test transform binding mode.
+field	EfxElement_InitializeCommonState|field:O.v160|v160	primaryTransformTranslationRow	keep	This complete sixteen-byte last row of the primary matrix receives all four copied source-position words in binding mode ten.
+field	EfxElement_InitializeCommonState|field:O.v1a0|v1a0	secondaryTransformTranslationRow	keep	This complete sixteen-byte last row of the secondary matrix receives all four copied source-position words in binding mode ten.

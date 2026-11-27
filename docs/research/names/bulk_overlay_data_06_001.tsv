@@ -1,0 +1,1 @@
+data	data_ov015_02133544	gStaffRollFirstPageFadeInUpdateThreshold	keep	StaffRoll_WindowProc compares its incremented signed update counter with this complete four-byte first-page threshold before ramping page alpha upward while initialization and later current/next timing reads retain their cross-label indexing into data_ov015_02133548.

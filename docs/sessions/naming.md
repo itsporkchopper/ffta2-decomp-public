@@ -24,14 +24,13 @@ Run one tools/selftest.sh and check its exit before committing tools.
 Commit tools and docs separately from src. Run one tools/land.sh gate
 without pushing. Keep the verdict rows as the durable evidence.
 
-The first thirty-nine landings covered 4928 verified aliases.
-The fortieth adds 22 global names and 80 scoped bindings.
-Twenty initialized-data boundaries retain the original section bytes. The tree has
-9631/10074 global names and 12657 scoped bindings.
+The first forty landings covered 4950 verified aliases.
+The forty-first adds 22 global names and 80 scoped bindings.
+The 22 initialized-data boundaries retain the original section bytes. The tree has
+9653/10096 global names and 12737 scoped bindings.
 Verdict tables are under docs/research/names/. Use rebind.py for scoped maps.
 
-The next wave covers 35 overlay candidates in bulk_overlay_data_04/,
-bulk_overlay_data_05/ and bulk_overlay_data_06/. Seven more extents
-are in bulk_overlay_initialized_audit_01/ and _02/.
-OV000 has one held duplicate RNG function.
+The next wave includes OV012 data in bulk_overlay_initialized_audit_04/
+and small functions in bulk_body_53/. OV007 choice ownership is under
+review in bulk_overlay_choice_audit_01/.
 Run names.py stale before reusing packs.
