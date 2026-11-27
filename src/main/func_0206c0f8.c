@@ -15,7 +15,7 @@ extern s32 func_020701f8(void *);
 extern u32 BattleCalc_CallFunction(void *, s32, s32, const char *, u32);
 extern void BattleCalc_Release(void *);
 extern u32 func_02024904(void);
-extern void func_02024918(u32);
+extern void EfxPool_CreateInstanceFromHandle(u32);
 extern void Efx_WaitForHandleReadyOrAbsent(u32, Vt *);
 extern void func_0208158c(u32, u32, u32, Vt *);
 extern void Efx_RequestHandleReleaseThunk(u32);
@@ -55,7 +55,7 @@ s32 func_0206c0f8(void *s)
     }
     r5 = func_02024904();
     Efx_WaitForHandleReadyOrAbsent(r5, Battle_GetContext()->vt);
-    func_02024918(r5);
+    EfxPool_CreateInstanceFromHandle(r5);
     r6 = Unit_TestFlagSafe(id, 2) != 0;
     func_0208158c(id, r5, r6, Battle_GetContext()->vt);
     Efx_RequestHandleReleaseThunk(r5);

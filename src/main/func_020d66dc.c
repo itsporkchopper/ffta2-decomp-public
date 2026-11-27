@@ -34,7 +34,7 @@ extern s32 data_0211dbec;
 extern G *gEfxCurrentInstance;
 extern u32 func_ov000_01fff668(void *p, u32 v);
 extern void Curve_EvaluateVector(V4 *out, void *p, u32 v);
-extern void func_ov000_01ffd048(s32 a, s32 b);
+extern void Graphics_SetToonTableEntry(s32 a, s32 b);
 extern void Map_SetLayerColor(s32 a, s32 b);
 extern void Map_SetLayerColorMode(s32 a, s32 b);
 extern void Map_SetLayerColorIntensity(s32 a, s32 b);
@@ -97,7 +97,7 @@ void func_020d66dc(O *o)
                 }
             }
         } else if (r->ffd == 1) {
-            func_ov000_01ffd048(0x1f, c5);
+            Graphics_SetToonTableEntry(0x1f, c5);
             if (r->ffc & 1) {
                 Map_SetLayerColorMode(0, 2);
                 Map_SetLayerColorIntensity(0, 0x1f);

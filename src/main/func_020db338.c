@@ -4,7 +4,7 @@ typedef struct { u8 pad[0xac]; u8 st; u8 pad2[3]; s32 fb0; } O;
 typedef struct { s32 f0; s32 f4; } Msg;
 extern struct { u8 pad[0x40]; O *f40; } gUiWindows;
 extern const char data_0211aff0[];
-extern void func_020e52fc(O *);
+extern void UiWindow_ResetRequestState(O *);
 extern void MI_CpuCopy8(s32, void *, s32);
 extern s32 ResourceLoad_Start(const char *, s32, O *);
 extern void func_020db1ac(O *);
@@ -18,7 +18,7 @@ s32 func_020db338(O *self, Msg *m)
 {
     switch (m->f0) {
     case 1:
-        func_020e52fc(self);
+        UiWindow_ResetRequestState(self);
         MI_CpuCopy8(m->f4, (u8 *)self + 0xb4, 8);
         self->st = 0;
         self->fb0 = ResourceLoad_Start(data_0211aff0, 1, self);

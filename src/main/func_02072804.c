@@ -7,7 +7,7 @@ extern s32 Unit_GetNthWeapon(s32 a, s32 b);
 extern s32 func_02046b68(void *buf, s32 o, s32 x, s32 y, s32 fl);
 extern s32 func_02045f50(void *buf, s32 o, s32 v, s32 w, s32 one, u8 x, u8 y, s8 h, s8 k);
 extern void *Mem_AllocHeap5(s32 n);
-extern void *func_0205d784(void *a, u32 b, u32 c);
+extern void *UnitActorManager_FindActorCoveringTile(void *a, u32 b, u32 c);
 extern s32 UnitActor_GetUnit(void *a);
 extern s32 Unit_GetProperty(s32 a, s32 b);
 extern s32 func_02045c74(s32 o, u32 w, s32 v);
@@ -50,7 +50,7 @@ s32 func_02072804(s32 *out, u8 *g, s32 obj, void *cmp, u32 *wp, s8 h, s8 k, s32 
     i = 0;
     goto cond;
 body:
-    p = func_0205d784(g + 0x1b8 + 0x9c00, ((u8 *)buf)[i * 2], ((u8 *)buf)[i * 2 + 1]);
+    p = UnitActorManager_FindActorCoveringTile(g + 0x1b8 + 0x9c00, ((u8 *)buf)[i * 2], ((u8 *)buf)[i * 2 + 1]);
     if (p == 0) goto next;
     if (chk(UnitActor_GetUnit(p))) goto next;
     if (p == cmp) {

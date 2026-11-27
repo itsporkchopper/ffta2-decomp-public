@@ -61,11 +61,11 @@ typedef struct {
     void *fe8;
 } O;
 
-extern void *func_020e5274(void *h, s32 i);
+extern void *ResourceLoad_GetPayloadByIndex(void *h, s32 i);
 extern void *Heap_AllocById(s32 a, s32 b);
 extern s32 func_020e8e90(void *a, void *b);
 extern s32 func_020e8ea4(void *a, void *b);
-extern s32 func_020ea7fc(s32 n);
+extern s32 Text_GetLineListBufferSize(s32 n);
 extern void *Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_020ea810(void *a, s32 n, s32 c);
@@ -89,8 +89,8 @@ void func_020e2e28(O *o)
     s32 total;
     u8 *r8;
     s32 i;
-    r4 = func_020e5274(o->fe8, f);
-    r5 = func_020e5274(o->fe8, 1);
+    r4 = ResourceLoad_GetPayloadByIndex(o->fe8, f);
+    r5 = ResourceLoad_GetPayloadByIndex(o->fe8, 1);
     o->fd0 = r4->f4;
     o->fcc = f;
     o->fac = Heap_AllocById(1, r5->f2 << 4);
@@ -103,7 +103,7 @@ void func_020e2e28(O *o)
     }
     r1 = 0;
     if (o->fb4 != 0) {
-        r1 = func_020ea7fc(o->fb4);
+        r1 = Text_GetLineListBufferSize(o->fb4);
         f = 1;
     }
     total = r7 + r1;

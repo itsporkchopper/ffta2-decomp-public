@@ -27,7 +27,7 @@ extern s32 Text_CountExpandedUnits(u32 h);
 extern u32 Text_GetNextSegment(u32 h);
 extern void Text_Copy(u8 *d, u32 s);
 extern void Text_Concat(u8 *d, u8 *s, u32 t);
-extern BOOL func_02048a78(u32 id);
+extern BOOL ItemData_IsWeapon(u32 id);
 
 void ItemMenu_FormatItemHelp(u32 textStorage, u32 textElements, u32 itemId, u8 *annotationBuffer)
 {
@@ -78,7 +78,7 @@ initial_loop_test:
     if (itemId != 0 && itemRecord != 0) {
         annotationText = Msg_GetString((u16)(itemRecord->h0 + 0x4662), 0, &sz);
         Text_Copy(annotationBuffer, annotationText);
-        if (func_02048a78(itemId) != 0) {
+        if (ItemData_IsWeapon(itemId) != 0) {
             if (itemRecord->b24 == 1) {
                 annotationText = Msg_GetString(0x4661, 0, &sz);
                 Text_Concat(annotationBuffer, annotationBuffer, annotationText);

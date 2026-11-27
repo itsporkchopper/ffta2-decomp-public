@@ -25,7 +25,7 @@ extern void func_020489bc(void *a, void *b, u32 c, u32 d);
 extern void func_020489dc(void *a, void *b, u32 c, u32 d);
 extern void func_020489fc(void *a, void *b, u32 c, u32 d);
 extern void func_02048a1c(void *a, void *b, u32 c, u32 d);
-extern s32 func_02048a78(void *k);
+extern s32 ItemData_IsWeapon(void *k);
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off

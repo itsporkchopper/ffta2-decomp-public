@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_020e5efc(u8 *o, u32 v);
+extern void UiWindow_QueueTextMessageId(u8 *o, u32 v);
 extern void func_020538bc(s32 h);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void Msg_GetString(u32 a, void *b, void *c);
@@ -13,7 +13,7 @@ void func_020e5e54(u8 *o, u16 v)
     if (o[0x80] != 0x80) return;
     if (*(s32 *)(o + 0xf4) == -1) {
         o[0xd0] = 0;
-        func_020e5efc(o, v);
+        UiWindow_QueueTextMessageId(o, v);
         return;
     }
     if (o[0xd0] != 1) return;

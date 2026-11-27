@@ -10,7 +10,7 @@ extern void func_02088b00(void);
 extern s32 FileEntry_AreAllDone(void);
 extern void FileEntry_SetReadChunkSize(s32);
 extern void func_02088b30(void);
-extern s32 func_0208f268(void);
+extern s32 Map_IsUnloadedOrUninitialized(void);
 extern s32 func_020917ec(void);
 extern s32 SystemData_GetTable(s32);
 extern void SystemData_LoadTable(s32, s32);
@@ -59,7 +59,7 @@ s32 func_02088b58(void)
         EventScript_SetSceneTransitionState(5);
         break;
     case 5:
-        if (func_0208f268() != 0) {
+        if (Map_IsUnloadedOrUninitialized() != 0) {
             EventScript_SetSceneTransitionState(0);
         }
         break;

@@ -6,7 +6,7 @@ extern T *UiTexture_ReserveCacheEntry(s32);
 extern E *UiResource_GetFreeLoadRequest(void);
 extern void func_020a3250(T *, s32, u32);
 extern void *ItemIcon_GetPaletteData(void);
-extern s32 func_020a31b0(T *);
+extern s32 UiTexture_GetPixelDataSize(T *);
 extern u8 *Mem_AllocFromHeap(s32, s32, s32, s32);
 extern void MI_CpuFill8(void *, s32, s32);
 T *func_020a5278(s32 name, u8 a, u8 c)
@@ -34,7 +34,7 @@ T *func_020a5278(s32 name, u8 a, u8 c)
     t->f40 = ItemIcon_GetPaletteData();
     t->fc |= 0x40;
     t->fc &= ~4;
-    n = func_020a31b0(t);
+    n = UiTexture_GetPixelDataSize(t);
     m = n;
     sg = n < 0 ? 0 : (m = n, 1);
     buf = Mem_AllocFromHeap(5, m >= 0 ? m : -m, 2, sg);

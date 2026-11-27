@@ -46,7 +46,7 @@ extern void MI_CpuFill8(void *, u32, u32);
 extern s32 func_02056fb4(void *);
 extern u32 Unit_GetProperty(u32, u32);
 extern u32 Unit_GetBattleSlotProperty(u32, u32);
-extern void func_02061300(void *, u32, u32);
+extern void Battle_CopyCachedUnitOrder(void *, u32, u32);
 extern void Text_FormatEncodedValue(void *, void *);
 extern void Text_Concat(void *, s32, void *);
 extern void func_020a6b64(u32);
@@ -194,7 +194,7 @@ L7398:
         if (r4 != 0) {
             w.w18 = Unit_GetBattleSlotProperty(h, 0x31);
             r4 = 0;
-            func_02061300(w.arr, r4, 0x14);
+            Battle_CopyCachedUnitOrder(w.arr, r4, 0x14);
             ap = w.arr;
             r6 = r4;
             goto c7654;

@@ -6,7 +6,7 @@ extern N *func_0207b9a0(u32 a, N *n);
 extern u32 func_02076404(N *a, N *b, u32 c);
 extern s32 func_0205d58c(u32 a);
 extern u32 Battle_GetUnitTableEntry(u32 a);
-extern s32 func_0205d5e0(u32 a);
+extern s32 Battle_FindNextOccupiedUnitSlot(u32 a);
 s32 func_02076560(u32 a, u32 b, u32 c)
 {
     u32 v;
@@ -42,5 +42,5 @@ s32 func_02076560(u32 a, u32 b, u32 c)
         if (n != 0) goto body;
         return -1;
     }
-    return func_0205d5e0(b);
+    return Battle_FindNextOccupiedUnitSlot(b);
 }

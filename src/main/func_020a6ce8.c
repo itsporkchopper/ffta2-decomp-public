@@ -7,7 +7,7 @@ extern void *Unit_GetProperty(u32 a, u32 b);
 extern void MI_CpuCopy8(void *s, void *d, u32 n);
 extern void MI_CpuFill8(void *d, u32 v, u32 n);
 extern O *ItemData_GetRecord(u32 id);
-extern s32 func_02048a78(u32 id);
+extern s32 ItemData_IsWeapon(u32 id);
 extern void func_020a6c48(O *o);
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
@@ -40,7 +40,7 @@ c1:
 b2:
     {
         O *o = ItemData_GetRecord(q[i]);
-        if (q[i] != 0 && o != 0 && func_02048a78(q[i]) == 0) {
+        if (q[i] != 0 && o != 0 && ItemData_IsWeapon(q[i]) == 0) {
             if (o->f4 != 0) buf[o->f4] = 1;
         }
     }

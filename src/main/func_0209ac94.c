@@ -15,7 +15,7 @@ extern u32 func_02024888();
 extern s32 Efx_GetHandleStatus(u32 a);
 extern s32 Efx_IsHandleSequenceActive(u32 a, u32 b);
 extern u32 Unit_GetProperty(u8 *h, u32 a);
-extern void func_020248b8(u32 a, void *b, u32 c);
+extern void EfxPool_CreateInstanceWithInitialData(u32 a, void *b, u32 c);
 extern void EfxPool_StartSequenceThunk(u32 a, u32 b);
 extern void EventScript_SetUnitOpacityEnabled(u8 *h, u32 a, u32 b);
 extern void *Battle_GetContext(void);
@@ -25,7 +25,7 @@ extern void LineStepper_Init(void *p, s32 a, s32 b, s32 c, s32 d);
 extern void LineStepper_Step(void *p);
 extern s32 LineStepper_IsDone(void *p);
 extern void UnitActor_GetWorldPositionByUnit(u8 *h, s16 *a, s16 *b, s16 *c);
-extern void func_0206e0bc(u8 *h, s32 a, s32 b, s32 c);
+extern void UnitActor_SetWorldPositionByUnit(u8 *h, s32 a, s32 b, s32 c);
 extern void EventScript_SetUnitAppearance(u8 *h, u32 a, u32 b);
 extern s32 func_020941b8(void);
 extern s32 func_020adbe4(void);
@@ -35,7 +35,7 @@ extern void func_020ad2dc(void *a, u32 b, u32 c);
 extern u32 Unit_GetBattleSlotProperty(u8 *h, u32 a);
 extern void SaveData_SetByteVariable(u32 a, u32 b);
 extern s32 Unit_TestFlagSafe(u8 *h, u32 a);
-extern void func_0209420c(u8 *h);
+extern void Unit_RemoveFromBattleWithActor(u8 *h);
 extern void EventScript_FinalizeTaskContext(S *s);
 static inline u32 chk(u8 *h, u32 m) { return (Unit_GetProperty(h, 8) & m) != 0; }
 void func_0209ac94(S *s)
@@ -71,7 +71,7 @@ void func_0209ac94(S *s)
     case 2: {
         if (Efx_GetHandleStatus(o->f1c) != 2) return;
         L.c = Unit_GetProperty(o->f8, 2);
-        func_020248b8(o->f1c, &L.c, 1);
+        EfxPool_CreateInstanceWithInitialData(o->f1c, &L.c, 1);
         EfxPool_StartSequenceThunk(o->f1c, 3);
         o->fd = 3;
         break;
@@ -128,7 +128,7 @@ void func_0209ac94(S *s)
         case 3: L.z = o->e0; break;
         case 1: L.x = o->e0; break;
         }
-        func_0206e0bc(h, L.x, L.y, L.z);
+        UnitActor_SetWorldPositionByUnit(h, L.x, L.y, L.z);
         if (LineStepper_IsDone(&o->e1) == 0) return;
         if (LineStepper_IsDone(&o->e0) != 0) o->fd = 9;
         break;
@@ -167,7 +167,7 @@ void func_0209ac94(S *s)
                 k = 1;
             }
         }
-        func_0209420c(h);
+        Unit_RemoveFromBattleWithActor(h);
         if (k != 0) BitArray_Set(Unit_GetProperty(h, 0x27), 1, 1);
         EventScript_FinalizeTaskContext(s);
         break;

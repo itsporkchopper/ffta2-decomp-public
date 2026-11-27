@@ -11,7 +11,7 @@ extern s32 BattleSlot_GetProperty(void *p, u32 k);
 extern s32 func_020429d8(s16 a, s16 b, s16 c, s16 d, u32 e);
 extern s32 func_02042924(s16 a, s16 b, u32 c);
 extern s32 abs(s32 a);
-extern u32 func_02090298(u32 a, u32 b);
+extern u32 Map_GetMaskedTileFlags(u32 a, u32 b);
 extern s16 BattleCalc_CallFunction(void *p, u32 a, u32 b, const void *c, u32 d, u32 e, u32 f);
 extern u32 Unit_TestFlagSafe(u32 id, u32 k);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
@@ -121,7 +121,7 @@ s32 func_02076bb8(u8 *g, s32 x, s32 y, u16 d, u32 e, u32 id, Ent *ent, u32 a8, u
         if (func_020429d8(ax, cy, bx, by, f24) == 0) {
             r4 = func_02042924(bx, by, f24);
             r4 = abs(r4 - func_02042924(ax, cy, f24));
-            flag = (func_02090298(ux, uy) & 2) ? 1 : 0;
+            flag = (Map_GetMaskedTileFlags(ux, uy) & 2) ? 1 : 0;
             ent->h14e = BattleCalc_CallFunction(g + 0x6c + 0xc400, 4, 0x4000, data_0211c8dc, id, r4 / 16, flag);
             if (ent->h14e != 0) {
                 rr = Unit_TestFlagSafe(id, 1);

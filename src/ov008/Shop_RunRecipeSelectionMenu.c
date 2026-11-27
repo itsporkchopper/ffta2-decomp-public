@@ -59,7 +59,7 @@ extern ShopRecipeRuntimeAccess *gShop;
 #define ENT(i) ((ShopRecipeGroupRecordAccess *)(G + 0x334))[i]
 
 extern s32 Msg_LoadGroup(u32 a, s32 b, u32 c);
-extern u32 func_02084a08(void);
+extern u32 MsgGroup_PollAllPendingLoads(void);
 extern u32 Sound_HasCommonBank(u32 a);
 extern void Sound_RequestCommonBanks(u32 a);
 extern u32 Sound_FinishCommonBankLoads(u32 a);
@@ -154,7 +154,7 @@ void Shop_RunRecipeSelectionMenu(ShopRecipeTaskAccess *task, void *helpWindow, s
 b0:
     task->yieldCallback((u32)a);
 c0:
-    if (func_02084a08() == 0) goto b0;
+    if (MsgGroup_PollAllPendingLoads() == 0) goto b0;
     if (Sound_HasCommonBank(8) == 0) {
         unloadCommonBankOnExit = 1;
         Sound_RequestCommonBanks(8);

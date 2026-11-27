@@ -3,7 +3,7 @@ typedef struct { u8 pad[0x6d6]; u8 f6d6; u8 f6d7; } H;
 typedef struct { u8 f0 : 1; } F;
 extern H data_02130510;
 extern F data_02130beb[];
-extern void func_02061300(u32 *out, u32 i, u32 n);
+extern void Battle_CopyCachedUnitOrder(u32 *out, u32 i, u32 n);
 extern u32 Unit_GetProperty(u32 o, u32 n);
 static inline s32 f1(u32 o) { return (Unit_GetProperty(o, 8) & 1) != 0; }
 void func_020a5a88(void)
@@ -14,7 +14,7 @@ void func_020a5a88(void)
     i = 0;
     goto cond;
 body:
-    func_02061300(&o, i, 1);
+    Battle_CopyCachedUnitOrder(&o, i, 1);
     if (f1(o)) {
         data_02130beb[i].f0 = 1;
     } else {

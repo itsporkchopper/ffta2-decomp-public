@@ -9,9 +9,9 @@ extern s16 data_0213051c[];
 extern void MI_CpuFill8(void *, s32, s32);
 extern s32 func_020acea4(s32);
 extern void Sound_PlayMenuEffect(s32);
-extern void func_02061300(void *, s32, s32);
+extern void Battle_CopyCachedUnitOrder(void *, s32, s32);
 extern void func_020ada80(void);
-extern s32 func_020a5e30(s32, void *, s32);
+extern s32 Array_ContainsPointer(s32, void *, s32);
 extern void func_020a5e60(s32);
 extern void func_020a5dec(void *);
 extern s32 Unit_GetProperty(s32, s32);
@@ -96,7 +96,7 @@ s32 func_020ac718(s32 mode) {
             i++;
         c2:
             if (i <= 4) goto b2;
-            func_02061300(b, data_02130510.f6c0 - 4, 9);
+            Battle_CopyCachedUnitOrder(b, data_02130510.f6c0 - 4, 9);
             i = 0;
             goto c3;
         b3:
@@ -161,7 +161,7 @@ s32 func_020ac718(s32 mode) {
             i++;
         c5:
             if (i < 4) goto b5;
-            func_02061300(b, data_02130510.f6c0 - 6, 9);
+            Battle_CopyCachedUnitOrder(b, data_02130510.f6c0 - 6, 9);
             i = 0;
             goto c6;
         b6:
@@ -186,7 +186,7 @@ s32 func_020ac718(s32 mode) {
         break;
     case 2:
     case 4:
-        if (func_020a5e30(data_02130510.e[0].id, b, 9) == 0) {
+        if (Array_ContainsPointer(data_02130510.e[0].id, b, 9) == 0) {
             func_020a5e60(data_02130510.e[0].id);
         }
         func_020a5dec(b);
@@ -229,7 +229,7 @@ s32 func_020ac718(s32 mode) {
         break;
     case 1:
     case 3:
-        if (func_020a5e30(data_02130510.e[8].id, b, 9) == 0) {
+        if (Array_ContainsPointer(data_02130510.e[8].id, b, 9) == 0) {
             func_020a5e60(data_02130510.e[8].id);
         }
         func_020a5dec(b);

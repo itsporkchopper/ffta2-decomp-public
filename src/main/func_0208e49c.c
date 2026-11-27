@@ -5,7 +5,7 @@ typedef struct { s16 x; u16 b0 : 1; } V;
 typedef struct { s16 x, y; u16 f4, f6, f8; u8 fa, fb; u32 fc; V v[4][2]; } O;
 typedef struct { u8 lo : 4; u8 hi : 4; } N;
 extern s32 func_0208e32c(Q *);
-extern s32 func_02090250(s32, s32);
+extern s32 Map_GetTileHeight(s32, s32);
 extern void Map_TileToWorldPosition(s16 *, s16 *, s16 *, s32, s32, s32);
 extern void *Map_GetCell(void *, s32, s32);
 extern s32 func_0208e3b8(O *, u8 *);
@@ -31,7 +31,7 @@ void func_0208e49c(u8 *a, void *b)
     *(vu32 *)0x40004a4 = (q.f4 << 16) | ((q.f0 << 4) | 0xc0);
     *(vu32 *)0x4000480 = 0x7fff;
     r6 = a[1];
-    res = func_02090250(a[0], r6);
+    res = Map_GetTileHeight(a[0], r6);
     Map_TileToWorldPosition(&vc, &va, &v8, a[0], res, r6);
     r4 = (N *)Map_GetCell(b, a[0], a[1]);
     res = func_0208e3b8(&o, (u8 *)r4);

@@ -4,7 +4,7 @@ typedef struct { u8 pad[4]; u8 f4; u8 f5; } A;
 typedef struct { u8 pad[0xc0]; P *fc0; } B;
 extern u32 UnitActor_GetUnit(B *b);
 extern u32 Unit_GetBattleSlotProperty(u32 a, u32 b);
-extern s32 func_020c09ac(u32 c, u32 d, u32 e, u32 f);
+extern s32 Array_ContainsBytePair(u32 c, u32 d, u32 e, u32 f);
 extern s32 func_020c09ec(B *b, u32 j, u32 i, u16 n);
 s32 func_020c0b90(A *a, B *b, u32 c, u32 d)
 {
@@ -12,7 +12,7 @@ s32 func_020c0b90(A *a, B *b, u32 c, u32 d)
     u8 j;
     u8 i;
     if (b->fc0 == 0) {
-        return func_020c09ac(c, d, a->f4, a->f5) != 0 ? 1 : 0;
+        return Array_ContainsBytePair(c, d, a->f4, a->f5) != 0 ? 1 : 0;
     }
     i = 0;
     goto oc;
@@ -20,7 +20,7 @@ ob:
     j = 0;
     goto ic;
 ib:
-    if (func_020c09ac(c, d, j, i) == 0) {
+    if (Array_ContainsBytePair(c, d, j, i) == 0) {
         if (func_020c09ec(b, j, i, v) != 0) return 1;
     }
     j++;

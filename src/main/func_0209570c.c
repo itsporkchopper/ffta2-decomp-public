@@ -3,7 +3,7 @@
 extern u8 data_0212ef60;
 extern s32 MsgGroup_GetLoadState(s32 a);
 extern void Msg_LoadGroup(s32 a, s32 b, s32 c);
-extern s32 func_02084a08(void);
+extern s32 MsgGroup_PollAllPendingLoads(void);
 extern s32 func_020bd260(void);
 extern void func_020af900(u16 a);
 extern s32 func_020afa64(void);
@@ -21,7 +21,7 @@ s32 func_0209570c(void)
         }
         break;
     case 1:
-        if (func_02084a08() != 0) {
+        if (MsgGroup_PollAllPendingLoads() != 0) {
             data_0212ef60 = 2;
         }
         break;

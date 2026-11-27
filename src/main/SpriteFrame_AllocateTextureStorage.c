@@ -1,6 +1,6 @@
 #include "types.h"
-extern void func_02057a5c(void *a, void *b);
+extern void SpriteFrame_AllocTextureForResource(void *a, void *b);
 void SpriteFrame_AllocateTextureStorage(void *a, void *b)
 {
-    func_02057a5c(a, b);
+    SpriteFrame_AllocTextureForResource(a, b);
 }

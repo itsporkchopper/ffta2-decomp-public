@@ -10,7 +10,7 @@ extern Node *List_Prepend(Node *l, void *k);
 extern void SpriteAnim_SetDirection(u8 *o, u32 v);
 extern void SpriteAnim_SetFrame(u8 *o, u32 v);
 extern void SpriteAnim_SetPaused(u8 *o, u32 v);
-extern BOOL func_02040040(u8 *o);
+extern BOOL SpriteAnim_AreResourcesReady(u8 *o);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u8 *SpriteAnim_Create(u8 *a, u32 b, u32 c, u32 d, u32 e);
 extern void func_0203e0e0(u8 *a, u8 *o);
@@ -31,7 +31,7 @@ BOOL Auction_ProcessSpriteAnimationCommand(u8 *spriteSystem, Ctx *context, Cmd *
             if (((command->flags & 2) ? 1 : 0) != 0) {
                 *(u32 *)(context->currentSpriteEntry->animation + 0x144) |= 0x400;
             }
-            return func_02040040(context->currentSpriteEntry->animation);
+            return SpriteAnim_AreResourcesReady(context->currentSpriteEntry->animation);
             return 0;
         }
     }

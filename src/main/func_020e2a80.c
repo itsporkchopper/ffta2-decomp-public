@@ -26,7 +26,7 @@ typedef struct {
 
 extern void UiObj_HideTree(O *o);
 extern void func_020e61d0(O *o, u32 v);
-extern void func_020e1cc0(s32 h);
+extern void Obj_RequestCloseIfNeeded(s32 h);
 extern void func_020e2a14(O *o);
 
 void func_020e2a80(O *o)
@@ -37,7 +37,7 @@ void func_020e2a80(O *o)
     UiObj_HideTree(o);
     func_020e61d0(o, 0xffff);
     if (o->fa8_4) {
-        func_020e1cc0(o->fdc);
+        Obj_RequestCloseIfNeeded(o->fdc);
         func_020e2a14(o);
         o->fa8_4 = 0;
     }

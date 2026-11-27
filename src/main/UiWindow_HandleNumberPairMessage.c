@@ -34,7 +34,7 @@ extern const L data_0211b054;
 
 extern Z *UiElements_BuildFromLayout(void *a, Z *b, s32 c, void *d);
 extern void *UiElement_FindById(void *p, s32 v);
-extern void func_020b0b84(void *p, s32 v);
+extern void UiImage_SetRelativePolygonId(void *p, s32 v);
 extern void UiNumber_UpdateDigitImages(void *p, s32 a, s32 b, s32 c, s32 d);
 extern void UiObj_SetRect(void *o, s16 a, s16 b, s32 c, u16 d);
 extern void UiObj_ConfigureTransitions(void *o, void *p);
@@ -62,13 +62,13 @@ u32 UiWindow_HandleNumberPairMessage(O *o, Msg *m)
         o->b7e = m->f4;
         o->b7d = m->f8;
         p = UiElement_FindById(o->f24, 2);
-        func_020b0b84(p, 0);
+        UiImage_SetRelativePolygonId(p, 0);
         UiNumber_UpdateDigitImages(p, 3, 1, 0, o->b7e);
-        func_020b0b84(UiElement_FindById(o->f24, 4), 0);
+        UiImage_SetRelativePolygonId(UiElement_FindById(o->f24, 4), 0);
         q = UiElement_FindById(o->f24, 3);
-        func_020b0b84(q, 0);
+        UiImage_SetRelativePolygonId(q, 0);
         UiNumber_UpdateDigitImages(q, 3, 1, 0, o->b7d);
-        func_020b0b84(UiElement_FindById(o->f24, 5), 0);
+        UiImage_SetRelativePolygonId(UiElement_FindById(o->f24, 5), 0);
         UiObj_SetRect(o, z->h4, z->h6, z->h8, z->ha);
         l = data_0211b054;
         UiObj_ConfigureTransitions(o, &l);

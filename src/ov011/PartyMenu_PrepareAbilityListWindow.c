@@ -54,7 +54,7 @@ extern void UiText_SetString(void *, u32, s32);
 extern u8 UiImage_GetDescriptorTextureRectIndex(void *);
 extern void UiImage_SetTextureRectIndex(void *, u8);
 extern void UiImage_SetPaletteIndex(void *, u8);
-extern s32 func_020e0ea0(s32);
+extern s32 UiTextPanel_GetMinimumGroupY(s32);
 extern void UiObj_SetRect(void *, s16, s16, u16, u16);
 extern void UiList_RebuildHitRects(void *, void *, s32, s32);
 extern void PartyMenu_ShowAbilityListMessagePanel(PartyMenuAbilityWindowAccess *);
@@ -130,7 +130,7 @@ s32 PartyMenu_PrepareAbilityListWindow(PartyMenuAbilityWindowAccess *self) {
     UiImage_SetPaletteIndex(element, paletteIndex);
     {
         u16 height = self->height;
-        s16 y = func_020e0ea0(0) - height - 1;
+        s16 y = UiTextPanel_GetMinimumGroupY(0) - height - 1;
         UiObj_SetRect(self, self->x, y, self->width, height);
     }
     UiList_RebuildHitRects(self->listChild, self->x88, 0xffff, 0);

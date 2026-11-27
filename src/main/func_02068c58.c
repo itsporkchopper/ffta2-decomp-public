@@ -6,7 +6,7 @@ extern void func_02042858(u32, s8 *, s8 *);
 extern void UnitActor_GetBattleSlotPosition(u8 *, u8 *, u8 *);
 extern void func_0205dac0(u8 *, u8 *, u8, u8, u32);
 extern void func_0206087c(u8 *, u8 *, u8 *, u32, u32);
-extern void func_0205cca8(u8 *);
+extern void UnitActor_SyncTilePlacementFromWorldPosition(u8 *);
 extern const u8 data_0211c4fc[];
 s32 func_02068c58(u8 *self)
 {
@@ -37,7 +37,7 @@ s32 func_02068c58(u8 *self)
             func_0206087c(a + 0x9db8, h, (u8 *)&L.buf, L.s10, *(u32 *)(b + 0xc90c));
         }
         *(u32 *)(self + 0x208) = 1;
-        func_0205cca8(h);
+        UnitActor_SyncTilePlacementFromWorldPosition(h);
     }
     return 2;
 }

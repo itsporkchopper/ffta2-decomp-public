@@ -6,7 +6,7 @@ typedef struct {
 } AbilityConditionView;
 
 extern AbilityConditionView *AbilityData_GetRecord(s32 id);
-extern u32 func_02090298(void *a, void *b);
+extern u32 Map_GetMaskedTileFlags(void *a, void *b);
 
 BOOL Ability_CheckTileRequirement(void *unused, s32 abilityId, void *tileX, void *tileY)
 {
@@ -23,7 +23,7 @@ BOOL Ability_CheckTileRequirement(void *unused, s32 abilityId, void *tileX, void
     case 5: tileMask = 0x80000; break;
     }
     if (tileMask != -1) {
-        return (tileMask & func_02090298(tileX, tileY)) != 0;
+        return (tileMask & Map_GetMaskedTileFlags(tileX, tileY)) != 0;
     }
     return 1;
 }

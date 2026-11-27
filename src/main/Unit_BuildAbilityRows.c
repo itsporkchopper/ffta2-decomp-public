@@ -54,8 +54,8 @@ extern void MI_CpuFill8(void *p, s32 v, u32 n);
 extern u32 Unit_GetProperty(void *w, s32 k);
 extern s32 Unit_BuildRAbilityRows(s32 n, AbilityListRowView *out, void *w, AbilityListQueryView *f);
 extern s32 Unit_BuildPAbilityRows(s32 n, AbilityListRowView *out, void *w, AbilityListQueryView *f);
-extern AbilityGroupBoundsView *func_020cb02c(s32);
-extern Ent *func_020cb190(s32 i);
+extern AbilityGroupBoundsView *AbilityGroup_GetData(s32);
+extern Ent *AbilityEntry_GetData(s32 i);
 extern AbilityRecordView *AbilityData_GetRecord(s32 id);
 extern s32 Unit_TestAbilityRowInclusion(void *w, s32 id, s32 a, AbilityListQueryView *f, s32 *out);
 extern s32 Unit_CheckAbilityEquipmentRequirement(void *w, u32 v, s32 a, s32 b);
@@ -105,13 +105,13 @@ s32 Unit_BuildAbilityRows(s16 rowCapacity, AbilityListRowView *out, void *unit, 
     if (query->abilityGroupId == 0) {
         return 0;
     }
-    groupBounds = func_020cb02c(query->abilityGroupId);
+    groupBounds = AbilityGroup_GetData(query->abilityGroupId);
     s25 = query->b25;
     s24 = query->b24;
     i = groupBounds->firstEntryIndex;
     goto cond;
 body:
-    abilityEntry = func_020cb190(i);
+    abilityEntry = AbilityEntry_GetData(i);
     if (cnt == rowCapacity) goto done;
     b1c = 0;
     if (Unit_TestAbilityRowInclusion(unit, abilityEntry->abilityId, i, query, &b1c) == 0) goto next;

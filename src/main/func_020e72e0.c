@@ -65,9 +65,9 @@ extern void *UiTexture_FindByName(void *);
 extern u32 UiTexture_GetPaletteAddress(void *, s32);
 extern void TransferQueue_Push(s32, void *, u32, u32);
 extern s32 GraphicsTransferQueue_ContainsTransfer(u32, void *);
-extern s32 func_020859f0(s32, s32, s32);
-extern void func_02085a18(s32, s32, s32, u8 *, u8 *, u8 *);
-extern void func_020a169c(void *, u32, u32, s32);
+extern s32 Color_CalculateLumaFx32(s32, s32, s32);
+extern void Color_ConvertLumaChromaToBgr555(s32, s32, s32, u8 *, u8 *, u8 *);
+extern void GraphicsTransfer_QueuePaletteBuffer(void *, u32, u32, s32);
 extern void func_020e71b0(S *);
 extern s32 Map_IsInitialized(void);
 extern void Map_GetViewPosition(s16 *, s16 *);
@@ -207,12 +207,12 @@ c3:
         L.c.g = green;
         blue = ((((volatile u16 *)buf)[i] & 0x7c00) >> 10) & 0xff;
         L.c.b = blue;
-        func_02085a18(func_020859f0(red, green, blue), -0x2d2b, 0x1bbb, &L.c.r, &L.c.g, &L.c.b);
+        Color_ConvertLumaChromaToBgr555(Color_CalculateLumaFx32(red, green, blue), -0x2d2b, 0x1bbb, &L.c.r, &L.c.g, &L.c.b);
         buf[i] = L.c.r | (L.c.g << 5) | (L.c.b << 10);
         i++;
     c4:
         if (i < (n >> 1)) goto b4;
-        func_020a169c(buf, pal, n, 1);
+        GraphicsTransfer_QueuePaletteBuffer(buf, pal, n, 1);
     }
     goto cl;
 bl:

@@ -3,7 +3,7 @@ typedef struct { u8 pad[0xc]; void (*f0c)(s32 a); } V;
 extern const char data_0211c524[];
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern u8 *Battle_GetContext(void);
-extern void func_0206ebdc(s32 a);
+extern void UnitActor_SyncBattleSlotDirectionAndPlacement(s32 a);
 extern s32 UnitActor_IsQueueEmptyByUnit(u8 *a, s32 b);
 extern void UnitActor_QueueStateAnimationByUnit(u8 *a, s32 b, s32 c);
 s32 func_02069108(void *self)
@@ -11,7 +11,7 @@ s32 func_02069108(void *self)
     s32 a;
     s32 t;
     ScriptVm_ReadArguments(self, data_0211c524, &a);
-    func_0206ebdc(a);
+    UnitActor_SyncBattleSlotDirectionAndPlacement(a);
     t = 1;
     goto c1;
 b1:

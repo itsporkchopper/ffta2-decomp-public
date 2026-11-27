@@ -2,7 +2,7 @@
 
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 func_0210d03c(u32 a, u32 b, void *c, u32 d, u32 e);
-extern u32 func_0210d568(void *p, u32 n);
+extern u32 SaveMenu_CalculateBlockChecksum(void *p, u32 n);
 extern void func_0210cf6c(s32 a);
 extern u32 func_0210cf7c(void);
 
@@ -25,6 +25,6 @@ c:
     if (i < 0x1600) goto b;
     sum = *(u32 *)buf;
     *(u32 *)buf = 0;
-    if (sum == func_0210d568(buf, 0x1608) && *(u16 *)(buf + 4) == 2) return 0;
+    if (sum == SaveMenu_CalculateBlockChecksum(buf, 0x1608) && *(u16 *)(buf + 4) == 2) return 0;
     return 2;
 }

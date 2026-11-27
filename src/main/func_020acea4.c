@@ -6,7 +6,7 @@ extern struct { u8 pad[0x6c0]; u8 f6c0; u8 pad2[0x15]; u8 f6d6; u8 pad3[0x95]; u
 extern s32 data_02130c04[];
 extern s32 func_020adb74(void);
 extern void func_020a6bd4(void);
-extern s32 func_02061414(s32, s32);
+extern s32 Battle_FindCachedUnitOrderIndex(s32, s32);
 extern s32 func_020ad014(s32, s32);
 s32 func_020acea4(s32 a) {
     s32 i;
@@ -22,7 +22,7 @@ s32 func_020acea4(s32 a) {
     data_02130174.f54 = a;
     func_020a6bd4();
     if (data_02130510.f6d6 == 0) {
-        i = func_02061414(a, 0) + 1;
+        i = Battle_FindCachedUnitOrderIndex(a, 0) + 1;
         if (i > 0x14 || i == 0) {
             i = 1;
         }

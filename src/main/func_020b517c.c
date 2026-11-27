@@ -8,7 +8,7 @@ static inline BOOL isz(void *r)
 }
 
 extern void Unit_GetTilePosition(void *r, u8 *a, u8 *b);
-extern u32 func_02090298(u32 a, u32 b);
+extern u32 Map_GetMaskedTileFlags(u32 a, u32 b);
 
 BOOL func_020b517c(void *r, u32 m)
 {
@@ -18,5 +18,5 @@ BOOL func_020b517c(void *r, u32 m)
         return 0;
     }
     Unit_GetTilePosition(r, &a, &b);
-    return (m & func_02090298(a, b)) != 0;
+    return (m & Map_GetMaskedTileFlags(a, b)) != 0;
 }

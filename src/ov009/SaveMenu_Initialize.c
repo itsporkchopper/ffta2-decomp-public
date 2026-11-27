@@ -43,7 +43,7 @@ extern void func_020838e4(s32 a);
 extern u32 Task_Create(s32 a, void *f, s32 b, s32 c);
 extern void func_02083fd0(void);
 extern void Scene_DrawUiTask(void);
-extern void func_ov000_01ffb4f0(void);
+extern void GraphicsTransferQueue_FreeDeferredSourcesTask(void);
 extern void Graphics_SubmitFrameCommandsTask(void);
 extern u32 UiTexture_GetOrLoad(s32 a, void *p, s32 b, s32 c);
 extern void UiDsl_InitLoadDescriptor(void *p);
@@ -55,7 +55,7 @@ extern s32 SndPlayer_FinishArchiveLoad(void *a);
 extern void func_020e0f28(void);
 extern void *UiObj_Create(s32 a, s32 b, void *f, s32 c);
 extern void func_0201f698(s32 a);
-extern s32 func_0210cf9c(void *p);
+extern s32 SaveMenu_ProbeBackupCapacity(void *p);
 extern u32 CARD_GetBackupTotalSize(void);
 extern void SaveMenu_HandleWindowMessage(void);
 
@@ -92,7 +92,7 @@ u32 SaveMenu_Initialize(TaskContextAccess *taskContext)
     func_020838e4(8);
     gSaveMenu->w8 = Task_Create(6, func_02083fd0, 0, 0xa9);
     gSaveMenu->wc = Task_Create(6, Scene_DrawUiTask, 0, 0xad);
-    gSaveMenu->w10 = Task_Create(6, func_ov000_01ffb4f0, 0, 0xb0);
+    gSaveMenu->w10 = Task_Create(6, GraphicsTransferQueue_FreeDeferredSourcesTask, 0, 0xb0);
     gSaveMenu->w14 = Task_Create(6, Graphics_SubmitFrameCommandsTask, 0, 0xac);
     UiTexture_GetOrLoad(0, gSaveMenuWinSys1TextureName, 2, 0);
     UiTexture_GetOrLoad(0, gSaveMenuWinMiskTextureName, 2, 0);
@@ -127,7 +127,7 @@ u32 SaveMenu_Initialize(TaskContextAccess *taskContext)
     }
     FileEntry_SetReadChunkSize(0x800);
     func_0201f698(1);
-    backupProbeResult = func_0210cf9c(gSaveMenuBackupLockId);
+    backupProbeResult = SaveMenu_ProbeBackupCapacity(gSaveMenuBackupLockId);
     if (backupProbeResult < 0) {
         return 0;
     }

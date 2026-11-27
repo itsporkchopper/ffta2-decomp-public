@@ -16,7 +16,7 @@ extern void MenuGraphics_ReleaseSubBgTilemap(void *a, s32 b, s32 c);
 extern void func_02026e88(void);
 extern void func_02083d20(void);
 extern void UiResource_FreeLoadedData(u32 a);
-extern void func_020a2c4c(void);
+extern void UiTexture_ReleaseAll(void);
 extern void UiResource_ReleaseAllLoadRequests(void);
 extern void func_020b1950(void);
 extern void SndPlayer_FadeVolume(u32 a, s32 b, s32 c);
@@ -57,7 +57,7 @@ cond:
     func_02026e88();
     func_02083d20();
     UiResource_FreeLoadedData(W32(0x18));
-    func_020a2c4c();
+    UiTexture_ReleaseAll();
     UiResource_ReleaseAllLoadRequests();
     func_020b1950();
     SndPlayer_FadeVolume(W32(0x10c), 2, 0);

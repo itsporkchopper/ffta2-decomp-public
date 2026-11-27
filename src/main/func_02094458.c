@@ -3,7 +3,7 @@ extern void func_02094264();
 extern void func_020943ec();
 extern void func_0206ef60();
 extern u32 Unit_ResolveSelector();
-extern void func_0209420c();
+extern void Unit_RemoveFromBattleWithActor();
 void func_02094458(s32 a, u32 b)
 {
     if (a != 0) {
@@ -15,5 +15,5 @@ void func_02094458(s32 a, u32 b)
         func_0206ef60();
         return;
     }
-    func_0209420c(Unit_ResolveSelector(b));
+    Unit_RemoveFromBattleWithActor(Unit_ResolveSelector(b));
 }

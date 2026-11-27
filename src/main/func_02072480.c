@@ -1,7 +1,7 @@
 #include "types.h"
 extern u8 *AbilityData_GetRecord(s32 a);
 extern void func_02090640(void);
-extern void func_0207244c(void *a);
+extern void UnitActor_ResetLinkedListColors(void *a);
 extern s32 func_020456c8(s32 a);
 extern s32 func_020c37a8(s32 a);
 extern s32 func_020470d0(s32 a);
@@ -28,7 +28,7 @@ s32 func_02072480(u8 *g0, s32 a0, s32 b0, s32 c0, u8 e, u8 f, s8 h, s8 k, s32 d)
     u8 *buf;
     info = AbilityData_GetRecord(c);
     func_02090640();
-    func_0207244c(g + 0x1b8 + 0x9c00);
+    UnitActor_ResetLinkedListColors(g + 0x1b8 + 0x9c00);
     if (func_020456c8(c) != 0) {
         if (func_020c37a8(a) != 0) return 1;
     }

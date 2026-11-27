@@ -8,7 +8,7 @@ typedef struct {
     s32 f10 : 1;
 } Self;
 
-extern u32 func_02090250(u32, u32);
+extern u32 Map_GetTileHeight(u32, u32);
 extern void Map_ProjectTilePosition(s16 *, s16 *, s16 *, u32, u32, u32);
 extern void EventScript_MoveMapView(s32, s32, u8, u8);
 
@@ -20,7 +20,7 @@ void func_ov011_0213fd48(Self *self, s32 mode) {
     u32 r7;
     r6 = self->p6c[0x6e];
     r7 = self->p6c[0x6f];
-    Map_ProjectTilePosition(&x, &y, &z, r6, func_02090250(r6, r7), r7);
+    Map_ProjectTilePosition(&x, &y, &z, r6, Map_GetTileHeight(r6, r7), r7);
     switch (mode) {
     case 0:
         x -= 0x80;
@@ -33,7 +33,7 @@ void func_ov011_0213fd48(Self *self, s32 mode) {
         y -= 0x80;
         break;
     case 2:
-        Map_ProjectTilePosition(&x, &y, &z, 4, func_02090250(4, 5), 5);
+        Map_ProjectTilePosition(&x, &y, &z, 4, Map_GetTileHeight(4, 5), 5);
         x -= 0xa8;
         y -= 0x70;
         break;

@@ -12,11 +12,11 @@ typedef struct {
 
 extern Ctx *gGraphicsCommandContext;
 extern void MATH_QSort(void *base, u32 n, u32 size, void *cmp, void *buf);
-extern s32 func_ov000_01ffad20(s32 *a, s32 *b);
-extern s32 func_ov000_01ffad30(s32 *a, s32 *b);
+extern s32 Graphics_CompareCommandSortKeysDescending(s32 *a, s32 *b);
+extern s32 Graphics_CompareCommandSortKeysAscending(s32 *a, s32 *b);
 
 void func_ov000_01ffad40(void) {
     u8 buf[0x40];
-    MATH_QSort(gGraphicsCommandContext->a, gGraphicsCommandContext->na, 0xc, func_ov000_01ffad20, buf);
-    MATH_QSort(gGraphicsCommandContext->b, gGraphicsCommandContext->nb, 0x10, func_ov000_01ffad30, buf);
+    MATH_QSort(gGraphicsCommandContext->a, gGraphicsCommandContext->na, 0xc, Graphics_CompareCommandSortKeysDescending, buf);
+    MATH_QSort(gGraphicsCommandContext->b, gGraphicsCommandContext->nb, 0x10, Graphics_CompareCommandSortKeysAscending, buf);
 }

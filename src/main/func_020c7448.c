@@ -12,7 +12,7 @@ extern s32 func_02045748(u32 id);
 extern s32 Rand_NextU16(void);
 extern void func_020c7334(void *a, Ent *e);
 extern s32 func_020c72e8(u32 *a, Ent *e);
-extern void func_020c7128(Ent *e, s32 *x, s32 *y);
+extern void Rand_GenerateScaledSignedOffsetPair(Ent *e, s32 *x, s32 *y);
 extern u32 Unit_GetProperty(u32 o, u32 n);
 extern u32 Unit_GetBattleSlotProperty(u32 o, u32 n);
 extern s32 abs(s32 v);
@@ -71,7 +71,7 @@ body:
             switch (e->f18 & 7) {
             case 1:
             case 2:
-                func_020c7128(e, &x4c, &x48);
+                Rand_GenerateScaledSignedOffsetPair(e, &x4c, &x48);
                 e->f14 = x4c + x48;
                 break;
             case 0:
@@ -93,7 +93,7 @@ body:
             break;
         case 3:
         case 4:
-            func_020c7128(e, &x44, &x40);
+            Rand_GenerateScaledSignedOffsetPair(e, &x44, &x40);
             r8 = 0;
             r7 = 0;
             if (k == 3) {

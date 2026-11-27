@@ -7,7 +7,7 @@ typedef struct { u8 pad[0xc4]; u32 w; } G2;
 typedef struct { u32 pad : 10; s32 f : 1; } Q;
 extern G *gMapControl;
 extern s32 Map_IsLoaded();
-extern void func_0208fb04(s16 *);
+extern void Map_GetViewBounds(s16 *);
 extern s32 func_02090184(u8 *);
 extern s32 func_02090384(E *, u32, u32);
 extern void Map_ProjectTilePosition();
@@ -15,7 +15,7 @@ extern Q *func_020bca7c();
 extern u32 _u32_div_f(u32, u32);
 extern s32 _s32_div_f(s32, s32);
 extern void Map_SetViewPosition(s32, s32);
-extern void func_0208fc00(u32);
+extern void Map_SetViewScale(u32);
 extern void MI_CpuFill8();
 extern void Map_MoveViewPosition();
 extern void LineStepper_Init();
@@ -29,7 +29,7 @@ void func_02090b20(u32 a0)
     s32 t;
 
     if (Map_IsLoaded() == 0) return;
-    func_0208fb04(L.r);
+    Map_GetViewBounds(L.r);
     mn = 0x300;
     if (func_02090184(L.b) != 0) {
         y = L.b[1];
@@ -69,7 +69,7 @@ ycond:
     ((G2 *)gMapControl)->w = 0;
     if (a0 <= 1) {
         Map_SetViewPosition(L.r[0], L.r[1]);
-        func_0208fc00(sc);
+        Map_SetViewScale(sc);
         MI_CpuFill8(gMapControl->f_a8, 0, 0x16);
     } else {
         gMapControl->b0 = 1;

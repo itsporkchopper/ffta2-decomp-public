@@ -15,11 +15,11 @@ typedef struct {
 } TitleSaveDirectoryAccess;
 
 extern s32 func_0210d9f0(void *a);
-extern void *func_0210da74(void);
+extern void *SaveMenu_GetWorkBuffer(void);
 extern s32 func_0210d52c(void *a, void *b, void *c);
-extern s32 func_0210d550(void *a);
+extern s32 SaveMenu_GetLatestDirectoryIndex(void *a);
 extern s32 func_0210d59c(void *a, u32 b);
-extern s32 func_0210d674(void *a, u32 b);
+extern s32 SaveMenu_FindSlotPayloadIndex(void *a, u32 b);
 extern s32 func_0210d93c(void *a, void *b, void *c, void *d);
 extern s32 func_0210da84(void *a, void *b, void *c, void *d);
 
@@ -33,15 +33,15 @@ u32 Title_CheckLinkedSavePayloads(void *scene, void *ioState)
     if (func_0210d9f0(ioState) == 0) {
         return 1;
     }
-    saveWorkBuffer = func_0210da74();
+    saveWorkBuffer = SaveMenu_GetWorkBuffer();
     if (func_0210d52c(scene, saveWorkBuffer, ioState) == 1) {
         return 1;
     }
-    directory = (TitleSaveDirectoryAccess *)saveWorkBuffer + func_0210d550(saveWorkBuffer);
+    directory = (TitleSaveDirectoryAccess *)saveWorkBuffer + SaveMenu_GetLatestDirectoryIndex(saveWorkBuffer);
     if (func_0210d59c(directory, 0) == 0) {
         return 1;
     }
-    i = func_0210d674(directory, 2);
+    i = SaveMenu_FindSlotPayloadIndex(directory, 2);
     if (i < 0) {
         return 1;
     }

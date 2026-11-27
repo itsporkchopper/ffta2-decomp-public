@@ -2,7 +2,7 @@
 
 extern s32 Unit_ResolveSelector(s32 a);
 extern s32 EventPath_CopyPoints(u8 *p, s32 a, s32 b);
-extern u32 func_02090298(s32 a, s32 b);
+extern u32 Map_GetMaskedTileFlags(s32 a, s32 b);
 extern void MI_CpuCopy8(void *d, void *s, u32 n);
 extern void MI_CpuFill8(void *d, s32 v, u32 n);
 extern void func_0206daa0(s32 a, u8 *p);
@@ -34,7 +34,7 @@ s32 func_02095470(u8 *p, s32 a1, s32 a2, s32 a3, s32 e4, s32 e5, s32 e6)
         goto c1;
     b1:
         e = p + i * 4;
-        f = func_02090298(e[2], e[3]);
+        f = Map_GetMaskedTileFlags(e[2], e[3]);
         if ((f & 2) == 0) {
             if ((f & 0x200) == 0) {
                 n++;
@@ -52,7 +52,7 @@ s32 func_02095470(u8 *p, s32 a1, s32 a2, s32 a3, s32 e4, s32 e5, s32 e6)
         goto c2;
     b2:
         e = p + i * 4;
-        f = func_02090298(e[2], e[3]);
+        f = Map_GetMaskedTileFlags(e[2], e[3]);
         if ((f & 2) != 0) goto mv;
         if ((f & 0x200) == 0) goto inc;
     mv:

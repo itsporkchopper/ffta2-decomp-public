@@ -2,7 +2,7 @@
 
 typedef struct { u32 f0; u32 f4; u32 f8; void (*fc)(s32); } S;
 extern u32 data_0212f280;
-extern void func_020e0f6c(void);
+extern void UiTextPanel_ReleaseGroup(void);
 extern void func_02099e94(void);
 extern u32 ItemMenu_GetSharedLayoutResource(void);
 extern void UiResource_FreeLoadedData(u32);
@@ -14,7 +14,7 @@ extern void ResourceHeap_InitDefaultLayout(void);
 void func_02106ae0(S *a, s32 b)
 {
     s32 i;
-    if (b == 0) func_020e0f6c();
+    if (b == 0) UiTextPanel_ReleaseGroup();
     func_02099e94();
     UiResource_FreeLoadedData(ItemMenu_GetSharedLayoutResource());
     if (b == 0) {

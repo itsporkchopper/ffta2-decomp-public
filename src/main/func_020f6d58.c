@@ -47,13 +47,13 @@ extern void *func_020e5f60(void *);
 extern void UiObj_SetRect(O *, s32, s32, s32, s32);
 extern void UiObj_ShowTree(O *);
 extern void func_020e5354(void *);
-extern void func_020e5fac(void *, u32, u32);
+extern void UiWindow_SetRequestChoiceEnabled(void *, u32, u32);
 extern s32 func_020e5490(void *);
-extern s32 func_020e5540(void *);
+extern s32 UiWindow_IsRequestComplete(void *);
 extern void UiObj_HideTree(O *);
 extern void func_020f6cc0(void *, u32);
 extern void Sound_PlayMenuEffect(s32);
-extern void func_020e5560(void *);
+extern void UiWindow_DestroyRequest(void *);
 extern s32 Stub_ReturnZero(O *, s32);
 
 static inline BOOL chk39(void) { return SaveData_GetFlag(0x39) != 0; }
@@ -104,7 +104,7 @@ s32 func_020f6d58(O *o, Msg *m)
         i = 0;
         goto c3;
     b3:
-        func_020e5fac(o->f8c, (u16)i, o->f88[i].f);
+        UiWindow_SetRequestChoiceEnabled(o->f8c, (u16)i, o->f88[i].f);
         i++;
     c3:
         if (i < *(u8 *)o->f88) goto b3;
@@ -115,7 +115,7 @@ s32 func_020f6d58(O *o, Msg *m)
             if (func_020e5490(o->f8c) != 0) o->f80_0 = 1;
         }
         if (o->f80_1) {
-            if (func_020e5540(o->f8c) != 0) {
+            if (UiWindow_IsRequestComplete(o->f8c) != 0) {
                 UiObj_HideTree(o);
                 o->f80_1 = 0;
             }
@@ -138,7 +138,7 @@ s32 func_020f6d58(O *o, Msg *m)
         }
         break;
     case 6:
-        func_020e5560(o->f8c);
+        UiWindow_DestroyRequest(o->f8c);
         o->f80_3 = 1;
         break;
     default:

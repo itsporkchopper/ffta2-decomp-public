@@ -18,7 +18,7 @@ extern BOOL func_02044270(void *p);
 extern BOOL func_020442dc(void *p);
 extern s32 Unit_FootprintContainsTile(u32 h, u8 a, u8 b, u8 c, u8 d);
 extern s32 Battle_GetContext(void);
-extern s32 func_0205d784(s32 base, u8 a, u8 b);
+extern s32 UnitActorManager_FindActorCoveringTile(s32 base, u8 a, u8 b);
 extern u32 UnitActor_GetUnit(void);
 BOOL func_02044344(S *s, s32 x, s32 y) {
     u8 buf[12];
@@ -34,7 +34,7 @@ BOOL func_02044344(S *s, s32 x, s32 y) {
     }
     if (s->f0 != 0) {
         if (func_020442dc(buf) == 0) return 0;
-        if (func_0205d784(Battle_GetContext() + 0x1b8 + 0x9c00, (u8)x, (u8)y) != 0) {
+        if (UnitActorManager_FindActorCoveringTile(Battle_GetContext() + 0x1b8 + 0x9c00, (u8)x, (u8)y) != 0) {
             { u32 r = UnitActor_GetUnit(); if (r != s->h) return 0; }
         }
     }

@@ -12,14 +12,14 @@ extern u8 *func_0209648c(u32 a, u32 b, u32 c, u32 d, u32 e);
 extern void func_02097628(u32 a, u32 b);
 extern u32 Unit_GetProperty(u8 *h, u32 a);
 extern s32 func_020941b8(void);
-extern u32 func_02090250(u32 a, u32 b);
+extern u32 Map_GetTileHeight(u32 a, u32 b);
 extern void Map_ProjectTilePosition(s16 *a, s16 *b, s16 *c, u32 d, u32 e, u32 f);
 extern s32 EventScript_MoveMapView(s32 a, s32 b, u32 c, u32 d);
 extern s32 EventScript_IsMapViewMoveDone(void);
 extern u32 func_02024888();
 extern s32 Efx_GetHandleStatus(u32 a);
 extern s32 Efx_IsHandleSequenceActive(u32 a, u32 b);
-extern void func_020248b8(u32 a, void *b, u32 c);
+extern void EfxPool_CreateInstanceWithInitialData(u32 a, void *b, u32 c);
 extern void EfxPool_StartSequenceThunk(u32 a, u32 b);
 extern void EventScript_SetUnitOpacityEnabled(u8 *h, u32 a, u32 b);
 extern void LineStepper_Init(void *p, s32 a, s32 b, s32 c, s32 d);
@@ -27,7 +27,7 @@ extern void LineStepper_Step(void *p);
 extern s32 LineStepper_IsDone(void *p);
 extern void EventScript_SetUnitAppearance(u8 *h, u32 a, u32 b);
 extern void UnitActor_GetWorldPositionByUnit(u8 *h, s16 *a, s16 *b, s16 *c);
-extern void func_0206e0bc(u8 *h, s32 a, s32 b, s32 c);
+extern void UnitActor_SetWorldPositionByUnit(u8 *h, s32 a, s32 b, s32 c);
 extern u32 EventAudio_GetPlayer(u32 a);
 extern void SndPlayer_Start(u32 a, u32 b);
 extern u32 EventScript_QueueUnitStateAnimation(u8 *h, u32 a);
@@ -65,7 +65,7 @@ void func_0209b344(S *s)
         if (func_020941b8() == 0) return;
         if (o->f4c != 0) {
             u32 q = o->f47;
-            u32 w = func_02090250(o->f46, q);
+            u32 w = Map_GetTileHeight(o->f46, q);
             Map_ProjectTilePosition(&L.x, &L.y, &L.z, o->f46, w, q);
             L.x -= 0x80;
             L.y -= 0x74;
@@ -95,7 +95,7 @@ void func_0209b344(S *s)
     case 6:
         if (Efx_GetHandleStatus(o->f40) != 2) return;
         L.c = Unit_GetProperty(o->f8, 2);
-        func_020248b8(o->f40, &L.c, 1);
+        EfxPool_CreateInstanceWithInitialData(o->f40, &L.c, 1);
         EfxPool_StartSequenceThunk(o->f40, 2);
         o->fd = 7;
         break;
@@ -120,7 +120,7 @@ void func_0209b344(S *s)
         case 1: b = L.x; L.x = b + o->f49; a = L.x; break;
         }
         LineStepper_Init((u8 *)o + 0x10, a, 0, b, 0x10);
-        func_0206e0bc(h, L.x, L.y, L.z);
+        UnitActor_SetWorldPositionByUnit(h, L.x, L.y, L.z);
         EventScript_SetUnitOpacityEnabled(h, 1, 0);
         if (o->f4d != 0) {
             u32 v = EventAudio_GetPlayer(1);
@@ -141,7 +141,7 @@ void func_0209b344(S *s)
         case 3: L.z = *(s16 *)((u8 *)o + 0x10); break;
         case 1: L.x = *(s16 *)((u8 *)o + 0x10); break;
         }
-        func_0206e0bc(h, L.x, L.y, L.z);
+        UnitActor_SetWorldPositionByUnit(h, L.x, L.y, L.z);
         if (LineStepper_IsDone((u8 *)o + 0x26) == 0) return;
         if (LineStepper_IsDone((u8 *)o + 0x10) != 0) o->fd = 10;
         break;

@@ -11,7 +11,7 @@ extern s32 func_020de348(void *);
 extern u8 *func_020e5f40(void *);
 extern void func_020e5e54(void *, u32);
 extern void func_020e5354(void *);
-extern void *func_020e5d68(void *);
+extern void *UiWindow_GetRequestObjectId(void *);
 extern void func_02054f48(void *, s32);
 
 void func_020e06e4(u32 a, M *m)
@@ -64,6 +64,6 @@ void func_020e06e4(u32 a, M *m)
     func_020e5e54(h, a);
     func_020e5354(h);
     if (m->b0 == 0) {
-        func_02054f48(func_020e5d68(h), 0);
+        func_02054f48(UiWindow_GetRequestObjectId(h), 0);
     }
 }

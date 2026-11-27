@@ -57,7 +57,7 @@ extern void func_ov011_021432ac(void);
 extern void ItemIcon_UnloadSlot(s32);
 extern void ResourceHeap_Free(s32, s32);
 extern void Map_RequestUnload(void);
-extern s32 func_0208f268(void);
+extern s32 Map_IsUnloadedOrUninitialized(void);
 extern void SndPlayer_FadeVolume(void *, s32, s32);
 extern void SndPlayer_UnloadArchive(void *);
 extern s32 FileEntry_AreAllDone(void);
@@ -188,7 +188,7 @@ s32 func_ov011_02143350(void) {
         gMenuUnitListRuntimeHeader.h0 = 7;
         break;
     case 7:
-        if (func_0208f268() == 0) break;
+        if (Map_IsUnloadedOrUninitialized() == 0) break;
         if (g->p20 != 0) {
             SndPlayer_FadeVolume(g->p20, 0x10, 0);
             gMenuUnitListRuntimeHeader.h0 = 3;

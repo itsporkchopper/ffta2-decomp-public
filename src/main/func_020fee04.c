@@ -9,7 +9,7 @@ extern S *func_020fe9a4(u32 a);
 extern s32 func_020fecbc(S *a);
 extern S *func_020fec7c(u8 a, u16 b, u32 c, u32 d);
 extern void func_020fecd0(S *a, u32 b);
-extern S *func_020fc424(S *a);
+extern S *UiObj_DestroyIfClosed(S *a);
 extern void UiObj_HideTree(S *a);
 extern u32 Pad_GetPressed(void);
 extern u32 Touch_GetFlags(void);
@@ -92,14 +92,14 @@ void func_020fee04(S *o)
         break;
     case 5:
         if (o->f90 != 0) {
-            o->f90 = func_020fc424(o->f90);
+            o->f90 = UiObj_DestroyIfClosed(o->f90);
             if (o->f90 != 0) return;
         }
         i = 0;
         goto c3;
     b3:
         if (o->f94[i] != 0) {
-            o->f94[i] = func_020fc424(o->f94[i]);
+            o->f94[i] = UiObj_DestroyIfClosed(o->f94[i]);
             if (o->f94[i] != 0) goto e3;
         }
         i++;

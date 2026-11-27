@@ -49,7 +49,7 @@ extern void UiText_SetString(void *, u32, s32);
 extern void UiElement_SetVisibleWithChildren(void *, u8);
 extern s32 AbilityProgress_GetDisplayValue(u32);
 extern void UiNumber_SetValue(void *, s32, s32);
-extern void func_020afcdc(void *, u32);
+extern void UiElement_SetAssociatedImageWidthPercent(void *, u32);
 extern void UiImage_SetTexture(void *, u32);
 extern void UiImage_QueueTextureUpload(void *, s32, void *, s32);
 extern void UiImage_SetPaletteIndex(void *, u32);
@@ -73,7 +73,7 @@ s32 PartyMenu_UpdateItemLearningRow(PartyMenuItemLearningWindowAccess *self, voi
     element = UiElement_FindById(rowElements, 5);
     UiElement_SetVisibleWithChildren(element, progressVisibility);
     if (progressVisibility != 0) {
-        func_020afcdc(element, learningRow->mid);
+        UiElement_SetAssociatedImageWidthPercent(element, learningRow->mid);
     }
     element = UiElement_FindById(rowElements, 0x11);
     if (rowImage->f204) {

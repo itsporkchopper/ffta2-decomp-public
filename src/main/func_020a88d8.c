@@ -39,7 +39,7 @@ extern void func_020a6b64(s32);
 extern u32 func_020a5970(u32);
 extern u32 func_020a5bb4(u32);
 extern void func_020a5828(u32);
-extern s32 func_020a5e30(u32, void *, s32);
+extern s32 Array_ContainsPointer(u32, void *, s32);
 extern void func_020a5e60(u32);
 extern void func_020a5dec(void *);
 extern u32 Unit_GetProperty(u32, s32);
@@ -255,7 +255,7 @@ c3d:
         i3 = 0;
         goto c3e;
 b3e:
-        if (func_020a5e30(data_02130510.e[i3].key, x->n34, 9) == 0) {
+        if (Array_ContainsPointer(data_02130510.e[i3].key, x->n34, 9) == 0) {
             func_020a5e60(data_02130510.e[i3].key);
         }
         i3++;

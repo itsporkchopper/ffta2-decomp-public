@@ -5,9 +5,9 @@ extern G data_021325e4;
 
 extern BOOL func_0210d9f0(u32 b);
 extern s32 func_0210d52c(u32 a, u8 *g, u32 b);
-extern s32 func_0210d550(u8 *g);
+extern s32 SaveMenu_GetLatestDirectoryIndex(u8 *g);
 extern BOOL func_0210d59c(u8 *p, s32 *err);
-extern s32 func_0210d674(u8 *p, s32 v);
+extern s32 SaveMenu_FindSlotPayloadIndex(u8 *p, s32 v);
 extern s32 func_0210d93c(u32 a, u32 idx, u8 *buf, u32 d);
 extern s32 func_0210da84(u32 a, u32 idx, u8 *buf, u32 d);
 extern s32 func_0210d828(u32 a, u8 *p, u32 n, u32 b);
@@ -24,10 +24,10 @@ BOOL func_0210db3c(u32 a, u32 b)
     if (func_0210d9f0(b) == 0) return 1;
     g = data_021325e4.f8;
     if (func_0210d52c(a, g, b) == 1) return 1;
-    n = func_0210d550(g);
+    n = SaveMenu_GetLatestDirectoryIndex(g);
     g = g + n * 0xdc;
     if (func_0210d59c(g, 0) == 0) return 1;
-    idx = func_0210d674(g, 2);
+    idx = SaveMenu_FindSlotPayloadIndex(g, 2);
     if (idx < 0) return 1;
     e = g + 0x2c + idx * 0x2c;
     if (func_0210d93c(a, idx, data_021325e4.f8 + 0x1b8, b) != 0) return 1;

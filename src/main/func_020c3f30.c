@@ -12,7 +12,7 @@ extern void func_020c9f40(L *l);
 extern void func_020c9f64(u32 a, L *l, u32 b);
 extern void func_020ca010(L *l);
 extern void func_020ca080(L *l);
-extern void func_020c9f28(L *l, N *n);
+extern void List_RemoveAndUpdateHead(L *l, N *n);
 extern s32 func_02045728(u32 a);
 extern s32 func_02045748(u32 a);
 extern Q *AbilityData_GetRecord(u32 a);
@@ -41,38 +41,38 @@ body:
     nx = n->next;
     if (o->ha & 0x10) {
         if (func_02045728(n->h) == 0) {
-            func_020c9f28(l, n);
+            List_RemoveAndUpdateHead(l, n);
             goto next;
         }
     }
     if ((hi & 0x200) == 0) {
         if (func_02045748(n->h) != 0) {
-            func_020c9f28(l, n);
+            List_RemoveAndUpdateHead(l, n);
             goto next;
         }
     } else {
         if (func_02045748(n->h) == 0) {
-            func_020c9f28(l, n);
+            List_RemoveAndUpdateHead(l, n);
             goto next;
         }
     }
     switch (m) {
     case 1:
-        if (AbilityData_GetRecord(n->h)->r.b24 == 0) func_020c9f28(l, n);
+        if (AbilityData_GetRecord(n->h)->r.b24 == 0) List_RemoveAndUpdateHead(l, n);
         break;
     case 2:
-        if (n->h != 0x31f) func_020c9f28(l, n);
+        if (n->h != 0x31f) List_RemoveAndUpdateHead(l, n);
         break;
     case 3:
-        if (AbilityData_GetRecord(n->h)->r.b25 == 0) func_020c9f28(l, n);
+        if (AbilityData_GetRecord(n->h)->r.b25 == 0) List_RemoveAndUpdateHead(l, n);
         break;
     case 4:
-        if (AbilityData_GetRecord(n->h)->r.b26 == 0) func_020c9f28(l, n);
+        if (AbilityData_GetRecord(n->h)->r.b26 == 0) List_RemoveAndUpdateHead(l, n);
         break;
     case 5:
         {
             Q *q = AbilityData_GetRecord(n->h);
-            if (q->r.b26 == 0 && q->r.b25 == 0) func_020c9f28(l, n);
+            if (q->r.b26 == 0 && q->r.b25 == 0) List_RemoveAndUpdateHead(l, n);
         }
         break;
     }

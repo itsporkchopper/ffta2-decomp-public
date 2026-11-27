@@ -9,7 +9,7 @@ typedef struct N {
 typedef struct { u8 pad[4]; s16 h4; } H;
 
 extern H *func_020ca0dc(void *);
-extern void func_020c7128(N *, s32 *, s32 *);
+extern void Rand_GenerateScaledSignedOffsetPair(N *, s32 *, s32 *);
 
 #pragma opt_lifetimes off
 s32 func_020c9968(void *a, u32 pfl)
@@ -27,7 +27,7 @@ s32 func_020c9968(void *a, u32 pfl)
     fl &= 0x10;
     goto cond;
 body:
-    func_020c7128(n, &vx, &vy);
+    Rand_GenerateScaledSignedOffsetPair(n, &vx, &vy);
     if (f1 != 0) {
         if (f4 != 0 && vx < 0) goto next;
         if (f8 != 0 && vy < 0) goto next;

@@ -9,7 +9,7 @@ extern u8 *Battle_GetContext(void);
 extern s32 UnitActor_IsQueueEmptyByUnit(void *p, u32 a);
 extern u32 Unit_GetProperty(u32 a, u32 k);
 extern u32 func_02021c9c(u32 a);
-extern s32 func_02021cc4(u32 h);
+extern s32 Efx_IsHandleFinished(u32 h);
 
 void func_0207c49c(u32 a, u32 b, u32 c, V *v)
 {
@@ -26,5 +26,5 @@ void func_0207c49c(u32 a, u32 b, u32 c, V *v)
     h = func_02021c9c((u8)Unit_GetProperty(a, 2));
     do {
         v->wait(1);
-    } while (func_02021cc4(h) == 0);
+    } while (Efx_IsHandleFinished(h) == 0);
 }

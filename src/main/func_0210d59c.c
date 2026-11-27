@@ -2,7 +2,7 @@
 
 extern void func_0210cf6c(s32 a);
 extern u32 func_0210cf7c(void);
-extern u32 func_0210d568(void *p, u32 n);
+extern u32 SaveMenu_CalculateBlockChecksum(void *p, u32 n);
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
@@ -24,7 +24,7 @@ c1:
     if (i < 0x20) goto b1;
     i = *(u32 *)p;
     *(u32 *)p = 0;
-    if (i != func_0210d568(p, 0xdc)) {
+    if (i != SaveMenu_CalculateBlockChecksum(p, 0xdc)) {
         if (err != 0) *err = 3;
         return 0;
     }

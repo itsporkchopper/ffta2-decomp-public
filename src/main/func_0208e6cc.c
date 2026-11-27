@@ -30,7 +30,7 @@ extern T *gMapControlData;
 extern s32 gMapDataArchiveIndex, gMapTextureArchiveIndex, gMapPaletteArchiveIndex;
 extern u8 gMapCtrlAsyncPath[], gMapDataIndexAsyncPath[], gMapTextureIndexAsyncPath[], gMapPaletteIndexAsyncPath[], data_0211cc68[], gMapDataArchivePath[], data_0211cc90[], data_0211cca4[], gMapTextureDataArchivePath[], data_0211cccc[], gMapPaletteDataArchivePath[];
 extern s32 func_0208acf4(void *, s32, s32, void *);
-extern s32 func_0208ac30(void *);
+extern s32 FileEntry_PollFourLoadRecords(void *);
 extern s32 func_0208adfc();
 extern s32 func_0208af4c();
 extern void OS_SPrintf(void *, void *, ...);
@@ -51,7 +51,7 @@ static inline void fr(void *p) { if (p) Mem_Free(p); }
 #pragma opt_loop_invariants off
 static inline s32 idle(G *g, s32 r4)
 {
-    return (func_0208ac30(g->f1c8) == 0) ? 1 : r4;
+    return (FileEntry_PollFourLoadRecords(g->f1c8) == 0) ? 1 : r4;
 }
 
 s32 func_0208e6cc(void)

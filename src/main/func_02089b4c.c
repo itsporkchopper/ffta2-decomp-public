@@ -4,10 +4,10 @@ typedef struct T { u8 pad[0xc]; void (*f0c)(u32); } T;
 
 extern void SoftReset_SetInhibit(s32);
 extern void func_0201f698(s32);
-extern void func_02113fac(void);
+extern void SaveData_PausePlayTime(void);
 extern s32 func_020898e8(T *t, u32 *h);
 extern void func_0210da34(u32 *h);
-extern void func_02113fc0(void);
+extern void SaveData_ResumePlayTime(void);
 extern void SoftReset_ClearInhibit(s32);
 extern void func_0210dd04(T *t, u32 a);
 extern void func_020897c4(T *t, u32 a, u32 b);
@@ -18,10 +18,10 @@ s32 func_02089b4c(T *t)
     s32 r;
     SoftReset_SetInhibit(1);
     func_0201f698(1);
-    func_02113fac();
+    SaveData_PausePlayTime();
     r = func_020898e8(t, &h);
     func_0210da34(&h);
-    func_02113fc0();
+    SaveData_ResumePlayTime();
     func_0201f698(0);
     SoftReset_ClearInhibit(1);
     if (r != 0) {

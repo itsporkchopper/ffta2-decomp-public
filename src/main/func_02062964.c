@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 pad[2]; u16 h2; } K;
 typedef struct { u8 pad[0xc]; void (*cb)(s32); } V;
-extern K *func_020cb190(s32 k);
+extern K *AbilityEntry_GetData(s32 k);
 extern u32 func_020624e4(u8 *o, s32 op, u32 id, s32 mode, u16 *a, u16 *b);
 extern u8 *UnitActor_GetUnit(u8 *o);
 extern u32 Unit_ResolveSpriteResource(u8 *o, s32 x);
@@ -16,7 +16,7 @@ u32 func_02062964(u32 a, u8 *o, u32 id, s32 k, s32 unused, s32 *out, V *v)
     K *kk;
     *out = 0;
     if (k == 0) return 0xff;
-    kk = func_020cb190(k);
+    kk = AbilityEntry_GetData(k);
     if (kk == 0) return 0xff;
     r = func_020624e4(o, kk->h2, id, 1, &he, &hc);
     if (r == 0xff) return 0xff;

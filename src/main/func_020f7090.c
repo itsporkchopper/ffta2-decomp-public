@@ -11,13 +11,13 @@ typedef struct {
     void *f8c;
 } O;
 typedef struct { u8 a; u8 b; u16 c; } R;
-extern s32 func_020e5ff0(void *);
+extern s32 UiWindow_GetRequestChoiceIndex(void *);
 s32 func_020f7090(O *o, R *r)
 {
     if (o->state != 1) return 0;
     if (o->f84 != 0) {
         if (r != 0) {
-            E *e = &o->f88->e[func_020e5ff0(o->f8c)];
+            E *e = &o->f88->e[UiWindow_GetRequestChoiceIndex(o->f8c)];
             r->a = o->f84;
             r->b = e->hi;
             r->c = e->h4;

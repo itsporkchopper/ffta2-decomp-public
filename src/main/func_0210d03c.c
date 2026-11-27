@@ -6,7 +6,7 @@ typedef struct {
     void (*cb)(s32);
 } O;
 
-extern void func_02113ddc(s32 a);
+extern void Sleep_SetEnabled(s32 a);
 extern void CARD_LockBackup(u32 a);
 extern void CARD_UnlockBackup(u32 a);
 extern void CARDi_RequestStreamCommand(void *a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i);
@@ -18,7 +18,7 @@ s32 func_0210d03c(O *o, u16 *h, void *a, void *b, void *c)
 {
     s32 r;
     void *cc;
-    func_02113ddc(0);
+    Sleep_SetEnabled(0);
     CARD_LockBackup(*h);
     cc = c;
     CARDi_RequestStreamCommand(cc, a, (s32)b, 0, 0, 1, 6, 1, 0);
@@ -39,6 +39,6 @@ s32 func_0210d03c(O *o, u16 *h, void *a, void *b, void *c)
         if (CARD_GetResultCode() != 0) r = 1; else r = 0;
     }
     CARD_UnlockBackup(*h);
-    func_02113ddc(1);
+    Sleep_SetEnabled(1);
     return r;
 }

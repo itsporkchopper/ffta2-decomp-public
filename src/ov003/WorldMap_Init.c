@@ -100,7 +100,7 @@ extern void MI_CpuFill8(void *, s32, s32);
 extern s32 Task_Create(s32, void *, s32, s32);
 extern void func_02083fd0(void);
 extern void Scene_DrawUiTask(void);
-extern void func_ov000_01ffb4f0(void);
+extern void GraphicsTransferQueue_FreeDeferredSourcesTask(void);
 extern void Scene3D_SetupProjection(void);
 extern void Efx_UpdateFrameTask(void);
 extern void UiObj_UpdateRootTreesTask(void);
@@ -182,7 +182,7 @@ void WorldMap_Init(TaskCallbackAccess *self)
     gWorldMap->f8398 = -1;
     gWorldMap->f190 = Task_Create(6, func_02083fd0, 0, 0xa8);
     gWorldMap->f194 = Task_Create(6, Scene_DrawUiTask, 0, 0xac);
-    gWorldMap->f198 = Task_Create(6, func_ov000_01ffb4f0, 0, 0xae);
+    gWorldMap->f198 = Task_Create(6, GraphicsTransferQueue_FreeDeferredSourcesTask, 0, 0xae);
     gWorldMap->f19c = Task_Create(6, Scene3D_SetupProjection, 0, 0xaa);
     gWorldMap->f1a0 = Task_Create(6, Efx_UpdateFrameTask, 0, 0xa7);
     gWorldMap->f1a4 = Task_Create(6, UiObj_UpdateRootTreesTask, 0, 0xa6);

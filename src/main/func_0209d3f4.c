@@ -11,7 +11,7 @@ typedef struct {
 extern void MI_CpuFill8(void *d, s32 v, u32 n);
 extern u32 UnitRoster_CalculateBiasedGrowthAverage(u32 a);
 extern u32 Unit_AdjustGeneratedGrowthStage(u32 a, u32 b);
-extern s32 func_02093ea4(L *l);
+extern s32 Unit_FindOrCreateAndPlaceFromConfig(L *l);
 extern u8 *Battle_GetContext(void);
 extern void UnitActor_GetOrCreateDefault(u8 *a, s32 p);
 extern void func_020941b8(void);
@@ -36,7 +36,7 @@ s32 func_0209d3f4(u32 *o, u8 *p)
     }
     l.b3 = UnitRoster_CalculateBiasedGrowthAverage(l.he);
     l.b3 = Unit_AdjustGeneratedGrowthStage(l.b3, l.he);
-    r6 = func_02093ea4(&l);
+    r6 = Unit_FindOrCreateAndPlaceFromConfig(&l);
     if (r6 == 0) return 0x10;
     UnitActor_GetOrCreateDefault(Battle_GetContext() + 0x1b8 + 0x9c00, r6);
     if (fl != 0) return 0x10;

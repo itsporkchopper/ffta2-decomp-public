@@ -1,5 +1,5 @@
 #include "types.h"
-extern s32 func_020e0e70(s32 a, s32 b);
+extern s32 UiTextPanel_GetIdBySelectors(s32 a, s32 b);
 extern s32 UiTextPanel_GetStateById();
 BOOL func_02047b10(void)
 {
@@ -8,8 +8,8 @@ BOOL func_02047b10(void)
     b = a;
     goto cond;
 body:
-    if (UiTextPanel_GetStateById(func_020e0e70(a, i)) != 0) {
-        if (UiTextPanel_GetStateById(func_020e0e70(b, i)) != 6) {
+    if (UiTextPanel_GetStateById(UiTextPanel_GetIdBySelectors(a, i)) != 0) {
+        if (UiTextPanel_GetStateById(UiTextPanel_GetIdBySelectors(b, i)) != 6) {
             return 0;
         }
     }

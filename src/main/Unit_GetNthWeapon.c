@@ -3,7 +3,7 @@
 
 extern u32 func_02065f28(void *o);
 extern u16 *Unit_GetProperty(void *o, u32 k);
-extern u32 func_02048a78(u32 a);
+extern u32 ItemData_IsWeapon(u32 a);
 
 u32 Unit_GetNthWeapon(void *o, s32 n)
 {
@@ -18,7 +18,7 @@ u32 Unit_GetNthWeapon(void *o, s32 n)
     i = 0;
     goto cond;
 body:
-    if (p[i] != 0 && func_02048a78(p[i]) != 0) {
+    if (p[i] != 0 && ItemData_IsWeapon(p[i]) != 0) {
         if (cnt == n) {
             res = p[i];
             goto end;

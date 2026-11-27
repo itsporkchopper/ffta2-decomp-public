@@ -47,15 +47,15 @@ typedef struct {
     u32 a;
 } Req2;
 
-extern void func_020e52fc(O *o);
+extern void UiWindow_ResetRequestState(O *o);
 extern void MI_CpuCopy8(void *src, void *dst, s32 n);
 extern s32 Obj_GetStateById(s32 h);
 extern void Obj_SetCurrentById(s32 h);
 extern s32 Obj_GetChoiceIndexById(s32 h);
 extern void UiObj_CallHandler(u32 a, void *r);
 extern void func_020e2184(O *o);
-extern void func_020e2130(O *o);
-extern void func_020e1cc0(s32 h);
+extern void UiWindow_FinalizeChoiceRequest(O *o);
+extern void Obj_RequestCloseIfNeeded(s32 h);
 extern void Obj_RequestCloseById(s32 h);
 extern void Obj_DestroyById(s32 *h);
 extern s32 Touch_GetFlags(void);
@@ -72,7 +72,7 @@ s32 UiWindow_HandleChoiceRequest(O *o, M *m)
     switch (m->cmd) {
     case 1:
         d = m->d;
-        func_020e52fc(o);
+        UiWindow_ResetRequestState(o);
         MI_CpuCopy8(d, o->pac, 0x4c);
         o->ff8 = d->f4c;
         o->ffa = d->f1b;
@@ -146,14 +146,14 @@ s32 UiWindow_HandleChoiceRequest(O *o, M *m)
                 if (r != 5 && r != 6) {
                     goto e2;
                 }
-                func_020e2130(o);
+                UiWindow_FinalizeChoiceRequest(o);
             e2:;
             }
             break;
         }
         break;
     case 6:
-        func_020e1cc0(o->f100);
+        Obj_RequestCloseIfNeeded(o->f100);
         break;
     case 2:
         if (o->f100 != -1) {

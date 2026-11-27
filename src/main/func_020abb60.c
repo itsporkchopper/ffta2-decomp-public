@@ -24,7 +24,7 @@ extern void MenuGraphics_ReleaseSprites(void *, s32);
 extern void Mem_FreeThunk(void *);
 extern void MenuGraphics_ReleaseSubObjPalette(void *, s32);
 extern void *Battle_GetUnitTable(void);
-extern void func_02061300(void *, s32, s32);
+extern void Battle_CopyCachedUnitOrder(void *, s32, s32);
 extern s32 FX_DivS32(s32, s32);
 extern s32 Unit_GetProperty(s32, s32);
 extern s32 func_020a5da0(s32);
@@ -159,7 +159,7 @@ c0:
         i++;
     c3:
         if (i < 0x12) goto b3;
-        func_02061300(buf, -4, 9);
+        Battle_CopyCachedUnitOrder(buf, -4, 9);
         break;
     }
     i = 0;

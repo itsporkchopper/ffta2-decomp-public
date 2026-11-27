@@ -10,7 +10,7 @@ extern void Mtx_SetCurrent(void *a);
 extern void Mtx_TransformPoint(void *a, void *b);
 extern void func_ov000_01ffe444(void *a, s32 b);
 extern void MTX_Concat44(void *a, void *b, void *c);
-extern void func_0202c0e8(void *o);
+extern void EfxNodeResource_ApplyAttachmentTransform(void *o);
 
 typedef struct { u32 w[4]; } V16;
 typedef struct { u32 w[16]; } M64;
@@ -63,7 +63,7 @@ void func_0202c22c(u8 *o, s32 a)
         MTX_Concat44(&w.b50, &w.b10, &w.b50);
     }
     *(M64 *)(o + 0x2c) = w.b50;
-    func_0202c0e8(o);
+    EfxNodeResource_ApplyAttachmentTransform(o);
     Mtx_SetCurrent(o + 0x2c);
     if (q->f265_f) {
         w.v90[0] = 0x1000;

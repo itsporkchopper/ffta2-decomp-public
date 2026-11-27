@@ -6,7 +6,7 @@ typedef struct {
     u32 f8;
 } T;
 
-extern u32 func_020ea7fc(u32 n);
+extern u32 Text_GetLineListBufferSize(u32 n);
 extern void MI_CpuFill8(void *p, s32 v, u32 n);
 extern void Task_Kill(u32 p);
 extern void Heap_FreeById(s32 a, void *b);
@@ -32,6 +32,6 @@ body:
     i = (u16)(i + 1);
 cond:
     if (i < n) goto body;
-    MI_CpuFill8(t, 0, func_020ea7fc(n));
+    MI_CpuFill8(t, 0, Text_GetLineListBufferSize(n));
     t->f4 = n;
 }

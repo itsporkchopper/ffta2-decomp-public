@@ -3,7 +3,7 @@
 extern u8 *UiElements_BuildFromLayout(u8 *, u32, u32, u8 *);
 extern u8 *UiElement_FindById(u8 *, u32);
 extern void UiElement_SetVisibleWithChildren(u8 *, u8);
-extern void func_020afbc0(u8 *, u8);
+extern void UiElement_SetOpacityWeightWithChildren(u8 *, u8);
 extern void UiElement_UpdateImagePolygonIds(u8 *);
 extern void UiElement_ClearImagePolygonIds(u8 *);
 extern void UiObj_SetRect(u8 *, s32, s32, s32, s32);
@@ -31,7 +31,7 @@ s32 CharaMake_HandleSharedImageWindowMessage(u8 *self, u32 *msg) {
         imageElement = UiElement_FindById(self + 0x24, *(u32 *)(self + 0x80));
         UiElement_SetVisibleWithChildren(imageElement, *(s8 *)(*(u8 **)(self + 0x7c) + 0x2c) > 0);
         if (*(s8 *)(*(u8 **)(self + 0x7c) + 0x2c) > 0) {
-            func_020afbc0(imageElement, *(s8 *)(*(u8 **)(self + 0x7c) + 0x2c));
+            UiElement_SetOpacityWeightWithChildren(imageElement, *(s8 *)(*(u8 **)(self + 0x7c) + 0x2c));
             UiElement_UpdateImagePolygonIds(imageElement);
         } else {
             UiElement_ClearImagePolygonIds(imageElement);

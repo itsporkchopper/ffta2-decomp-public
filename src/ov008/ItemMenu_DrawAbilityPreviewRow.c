@@ -42,7 +42,7 @@ extern void UiText_SetString(void *p, u32 a, u32 b);
 extern void UiElement_SetVisibleWithChildren(void *p, u8 a);
 extern u32 AbilityProgress_GetDisplayValue(u32 a);
 extern void UiNumber_SetValue(void *p, u32 a, u32 b);
-extern void func_020afcdc(void *p, u32 a);
+extern void UiElement_SetAssociatedImageWidthPercent(void *p, u32 a);
 extern void UiImage_SetTexture(void *p, u32 a);
 extern void UiImage_QueueTextureUpload(void *p, u32 a, void *b, u32 c);
 extern void UiImage_SetPaletteIndex(void *p, u32 a);
@@ -72,7 +72,7 @@ u32 ItemMenu_DrawAbilityPreviewRow(O *o, u32 a1, u32 a2, u32 n)
     x = UiElement_FindById(r8, 5);
     UiElement_SetVisibleWithChildren(x, r7);
     if (r7 != 0) {
-        func_020afcdc(x, e->b);
+        UiElement_SetAssociatedImageWidthPercent(x, e->b);
     }
     x = UiElement_FindById(r8, 0x11);
     if (s->f204 != 0) {

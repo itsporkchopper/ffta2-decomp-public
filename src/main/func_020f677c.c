@@ -13,7 +13,7 @@ typedef struct {
     s32 f9c;
 } O;
 extern void func_020e61d0(s32, s32);
-extern void func_020e552c(s32);
+extern void UiSequence_RequestAdvance(s32);
 void func_020f677c(O *o)
 {
     if (o == 0) return;
@@ -22,10 +22,10 @@ void func_020f677c(O *o)
     switch (o->state) {
     case 0:
         func_020e61d0(o->f9c, 0xffff);
-        func_020e552c(o->f9c);
+        UiSequence_RequestAdvance(o->f9c);
         break;
     case 1:
-        func_020e552c(o->f8c);
+        UiSequence_RequestAdvance(o->f8c);
         break;
     case 2:
         break;

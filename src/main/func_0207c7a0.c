@@ -48,7 +48,7 @@ typedef struct { u8 *a; u16 b; } T;
 extern u16 BattleVisual_GetEffectiveAbilityId(S *s);
 extern u16 func_0207c0d0(S *s);
 extern R *func_020cb14c(u32 id);
-extern void func_020cb190(u32 id);
+extern void AbilityEntry_GetData(u32 id);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u8 *UnitActor_FindByUnit(void *g, u32 h);
 extern s32 func_02059668(u8 *h);
@@ -200,7 +200,7 @@ afterstr:
     }
     {
         u32 r5;
-        func_020cb190((u16)s->f20);
+        AbilityEntry_GetData((u16)s->f20);
         h = UnitActor_FindByUnit((u8 *)a0 + 0x1b8 + 0x9c00, s->f38);
         if (h != 0 && s->b35 != 4 && s->b35 != 5 && s->b35 != 6) {
             if ((s->h2c & 1) && s->h30 == 0x340) {

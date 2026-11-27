@@ -3,7 +3,7 @@ typedef struct { u8 pad[0x20]; u32 f20_0 : 22; u32 b22 : 1; u32 b23 : 1; u32 res
 extern u8 *SystemData_GetRAbilityEntry(s32 id);
 extern u8 *SystemData_GetPAbilityEntry(s32 id);
 extern AbilityRecordView *AbilityData_GetRecord(s32 id);
-extern u8 *func_020cb190(s32 id);
+extern u8 *AbilityEntry_GetData(s32 id);
 extern s32 UnitType_TestJobLabelCompatibility(s32 a, s32 b, s32 c, s32 d, s32 *out);
 extern s32 AbilityEntry_TestUnitCompatibility(s32 a, s32 b, s32 c, s32 d, s32 e, s32 *f);
 s32 Unit_ResolveAbilityProgressIndex(s32 unit, s32 unitDataGroupId, s32 templateId, s32 abilityId, s32 s0, s32 unitType, u32 *outLearningLimit, s32 *s3) {
@@ -33,7 +33,7 @@ s32 Unit_ResolveAbilityProgressIndex(s32 unit, s32 unitDataGroupId, s32 template
     if (abilityId >= 1 && abilityId <= 0x335) {
         if (unitDataGroupId == 0) return 0x334 - 0x335;
         abilityRecord = AbilityData_GetRecord(abilityId);
-        abilityEntry = func_020cb190(s0);
+        abilityEntry = AbilityEntry_GetData(s0);
         v = AbilityEntry_TestUnitCompatibility(unit, unitDataGroupId, templateId, unitType, s0, s3);
         if (abilityRecord->b22) {
             if (!abilityRecord->b23) return -2;

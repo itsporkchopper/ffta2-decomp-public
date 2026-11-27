@@ -19,7 +19,7 @@ extern G *gWorldMap;
 extern void UiObj_SetDrawPriority(Obj *o, u32 a);
 extern u32 Stub_ReturnZero(Obj *o, u32 a);
 extern void MI_CpuFill8(void *, u32, u32);
-extern void func_020a42d0(void *, void *, void *, s32);
+extern void UiTexture_DrawTexturedQuad(void *, void *, void *, s32);
 
 #pragma opt_propagation off
 u32 WorldMap_HandleAirLineMessage(Obj *o, u32 *ev)
@@ -58,7 +58,7 @@ u32 WorldMap_HandleAirLineMessage(Obj *o, u32 *ev)
         s.he = s.h16;
         s.b1a = 1;
         p = o->p44;
-        func_020a42d0(gWorldMap->fe8, &s, p, 1);
+        UiTexture_DrawTexturedQuad(gWorldMap->fe8, &s, p, 1);
         break;
     default:
         return Stub_ReturnZero(o, 0);

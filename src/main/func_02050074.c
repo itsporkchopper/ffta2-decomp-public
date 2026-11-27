@@ -16,7 +16,7 @@ typedef struct O {
 } O;
 extern void func_02050748(O *o, s32 v);
 extern s32 func_0204efb4(void *p);
-extern void func_0204eabc(O *o);
+extern void Obj_RequestClose(O *o);
 extern void Obj_SetUpdateEnabled(O *o, s32 v);
 extern void Obj_SetDrawEnabled(O *o, s32 v);
 
@@ -52,7 +52,7 @@ s32 func_02050074(O *o)
         o->f1a4 = 3;
         if (func_0204efb4((u8 *)o + 0x274) != 0) {
             o->h194 = 0;
-            func_0204eabc(o);
+            Obj_RequestClose(o);
         }
         break;
     case 3:

@@ -5,7 +5,7 @@ typedef struct { s32 f0; s32 f4; s32 f8; } Msg;
 extern struct { u8 pad[0x3c]; O *f3c; } gUiWindows;
 extern const char data_0211aff8[];
 extern char abs_00000172[];
-extern void func_020e52fc(O *);
+extern void UiWindow_ResetRequestState(O *);
 extern void MI_CpuCopy8(s32, void *, s32);
 extern void SaveData_SetFlag(u16, s32);
 extern void SaveData_SetByteVariable(s32, s32);
@@ -21,7 +21,7 @@ s32 func_020db730(O *self, Msg *m)
 {
     switch (m->f0) {
     case 1:
-        func_020e52fc(self);
+        UiWindow_ResetRequestState(self);
         self->st = 0;
         MI_CpuCopy8(m->f4, (u8 *)self + 0xb8, 8);
         self->fb0 = m->f8;

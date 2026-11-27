@@ -8,7 +8,7 @@ extern void UiObj_RequestDestroy(void);
 extern s32 UiObj_TestRegistryAbsence(void *);
 extern u8 *func_020e89a0(void);
 extern s32 func_ov005_021335f8(void);
-extern void func_020e0f6c(void);
+extern void UiTextPanel_ReleaseGroup(void);
 extern void Task_SetPostCallback(void *, s32);
 extern void SubOam_ClearRange(s32, s32);
 extern void MenuGraphics_QueueSubOam(void);
@@ -58,7 +58,7 @@ void AuctionSub_Shutdown(C *c, s32 a, s32 b)
         }
         *(void **)(gAuctionSub + 0x40) = 0;
     }
-    func_020e0f6c();
+    UiTextPanel_ReleaseGroup();
     w4:
         if (UiObj_TestRegistryAbsence(0) == 0) {
             c->cb(1);

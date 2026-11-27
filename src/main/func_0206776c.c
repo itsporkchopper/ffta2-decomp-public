@@ -16,7 +16,7 @@ extern void Battle_SetUnitSelectionEnabled(s32 a);
 extern void func_020a0798(s32 a);
 extern u32 UnitActor_FindByUnit(void *a, u32 b);
 extern void UnitActor_GetBattleSlotPosition(void *n, u8 *a, u8 *b);
-extern u32 func_0205d784(void *a, u32 b, u32 c);
+extern u32 UnitActorManager_FindActorCoveringTile(void *a, u32 b, u32 c);
 extern u32 UnitActor_GetUnit(void);
 extern void SaveData_SetByteVariable(u32 a, u32 b);
 extern s32 func_02049b38(u32 a, s32 b, u32 c);
@@ -69,7 +69,7 @@ extern s32 func_020adb74(void);
 extern s32 func_020ade84(u32 a);
 extern void func_020827f8(void *, u32, s32, s32);
 extern void func_020676d4(void);
-extern void func_020660f4(void *, s32, s32);
+extern void UnitActorManager_QueueStateAnimationTransitions(void *, s32, s32);
 extern s32 func_020620c4(u32);
 extern void func_020e70fc(void);
 extern void func_020e70ac(void);
@@ -248,7 +248,7 @@ top:
         {
             u8 *g5 = Battle_GetContext();
             r4 = (u32)Battle_GetContext();
-            func_0205d784(Battle_GetContext() + 0x1b8 + 0x9c00, en[0].b0, en[0].b1);
+            UnitActorManager_FindActorCoveringTile(Battle_GetContext() + 0x1b8 + 0x9c00, en[0].b0, en[0].b1);
             func_02082b24(g5, *(u32 *)((u8 *)r4 + 0xc90c), A, UnitActor_GetUnit(), 0);
         }
         *(u32 *)(self + 0x208) = 0x80000000;
@@ -503,7 +503,7 @@ fe:
     r4 = (u32)Battle_GetContext();
     func_020827f8((void *)r4, F(u32, 0xc91c), 0, 1);
     func_020676d4();
-    func_020660f4(Battle_GetContext() + 0x1b8 + 0x9c00, 0, 0);
+    UnitActorManager_QueueStateAnimationTransitions(Battle_GetContext() + 0x1b8 + 0x9c00, 0, 0);
     if (func_020620c4(A0) == 0) {
         F(u32, 0xc918) = 0;
     } else if (A0 != A) {
@@ -514,7 +514,7 @@ fe:
     }
     func_020e70fc();
     func_020e70ac();
-    func_020660f4(Battle_GetContext() + 0x1b8 + 0x9c00, 0, 0);
+    UnitActorManager_QueueStateAnimationTransitions(Battle_GetContext() + 0x1b8 + 0x9c00, 0, 0);
     r5 = 1;
     r4 = r5;
     for (;;) {

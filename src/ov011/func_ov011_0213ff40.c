@@ -30,7 +30,7 @@ extern void func_ov011_0213ca74(G *);
 extern void PartyMenu_UnloadStoredMessageGroups(G *);
 extern void func_ov011_0213dad0(G *);
 extern s32 func_ov011_0213dc90(G *);
-extern s32 func_02084a08(void);
+extern s32 MsgGroup_PollAllPendingLoads(void);
 extern s32 PartyMenu_ProcessViewRequest(G *);
 extern void MsgGroup_Unload(s32);
 extern void PartyMenu_TeardownWindowSlots(G *);
@@ -79,7 +79,7 @@ void func_ov011_0213ff40(Self *self) {
         break;
     case 10:
         if (func_ov011_0213dc90(g) != 0) {
-            if (func_02084a08() != 0) {
+            if (MsgGroup_PollAllPendingLoads() != 0) {
                 self->st = PartyMenu_ProcessViewRequest(g);
             }
         }

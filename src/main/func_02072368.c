@@ -2,7 +2,7 @@
 #pragma opt_strength_reduction off
 extern s32 MapCursor_GetMode(void);
 extern void func_020a0798(s32 a);
-extern void *func_0205d784(void *a, u32 b, u32 c);
+extern void *UnitActorManager_FindActorCoveringTile(void *a, u32 b, u32 c);
 extern void *UnitActor_GetUnit(void *a);
 extern s32 func_02071c1c(void *g, s32 a, s32 b, void *c);
 extern void UnitActor_SetColor(void *a, s32 b);
@@ -31,7 +31,7 @@ void func_02072368(u8 *buf, s32 n, s32 pa, s32 pb, u8 *g)
     i = cnt;
     goto cond;
 body:
-    p = func_0205d784(g + 0x1b8 + 0x9c00, buf[i * 2], buf[i * 2 + 1]);
+    p = UnitActorManager_FindActorCoveringTile(g + 0x1b8 + 0x9c00, buf[i * 2], buf[i * 2 + 1]);
     if (p == 0) goto next;
     q = UnitActor_GetUnit(p);
     aa = a;

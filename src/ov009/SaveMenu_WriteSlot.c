@@ -53,15 +53,15 @@ extern s32 SaveMenu_SelectSlot(C *c, s32 a, s32 b);
 extern s32 func_0201e554(void *, u32, u32, u32, u32, u32);
 extern s32 func_0210d52c(C *c, void *buf, void *p);
 extern void func_0210dd04(C *c, u32 a);
-extern s32 func_0210d550(void *buf);
+extern s32 SaveMenu_GetLatestDirectoryIndex(void *buf);
 extern s32 func_0210d59c(void *e, void *p);
 extern void func_0210d874(void *e, s32 a, s32 b);
 extern void func_0210d798(void *p, u32 a);
 extern void *SaveData_GetMainBlock(void);
-extern void func_02113fac(void);
-extern void func_02113fc0(void);
+extern void SaveData_PausePlayTime(void);
+extern void SaveData_ResumePlayTime(void);
 extern void SaveMenu_HandleSlotReadError(C *c, u32 *p, s32 idx, u32 flag);
-extern s32 func_0210d674(void *e, s32 a);
+extern s32 SaveMenu_FindSlotPayloadIndex(void *e, s32 a);
 extern void Text_SetPrimaryArgument(s32 a);
 extern s32 func_0210d93c(C *c, s32 x, void *p, void *q);
 extern s32 func_0210d828(C *c, void *e, s32 n, void *p);
@@ -101,7 +101,7 @@ u32 SaveMenu_WriteSlot(C *c)
             return 4;
         }
         flag = 0;
-        n = func_0210d550(b);
+        n = SaveMenu_GetLatestDirectoryIndex(b);
         b = &b[n];
         if (func_0210d59c(b, &localc) == 0) {
             func_0210d874(b, idx, -1);
@@ -109,7 +109,7 @@ u32 SaveMenu_WriteSlot(C *c)
             x = -1;
             flag = 1;
         } else {
-            x = func_0210d674(b, idx);
+            x = SaveMenu_FindSlotPayloadIndex(b, idx);
             if (x >= 0) {
                 Text_SetPrimaryArgument(idx + 1);
                 if (func_0201e554(c, 0xcb85, 0x40, 0, 0, 0) != 0) {
@@ -144,7 +144,7 @@ u32 SaveMenu_WriteSlot(C *c)
         d = &b->rec[k].d;
         func_0210d798(d, 4);
         func_0210d6f4(gSaveMenuSlotIoBuffer, SaveData_GetMainBlock());
-        func_02113fac();
+        SaveData_PausePlayTime();
         if (func_0210d770(c, k, gSaveMenuSlotIoBuffer, gSaveMenuBackupLockId) == 1) {
             SaveMenu_HandleWriteError(c, &local8, k);
             return 4;
@@ -162,7 +162,7 @@ u32 SaveMenu_WriteSlot(C *c)
         }
         gSaveMenu->e[idx].d = *d;
         gSaveMenu->e[idx].w0 = 1;
-        func_02113fc0();
+        SaveData_ResumePlayTime();
         gSaveMenu->w2c = 0;
         Obj_CloseAndDestroy(c, &local8, 0);
         Text_SetPrimaryArgument(idx + 1);

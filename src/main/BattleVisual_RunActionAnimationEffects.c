@@ -37,7 +37,7 @@ typedef struct {
 } ActionScriptStateAccess;
 typedef struct { u8 unitSlot; u8 p[3]; u8 *unitSlots; s32 unitCount; u32 effectHandle; void *fnA; UnitActionStepStateAccess *callbackContextA; void *fnB; UnitActionStepStateAccess *callbackContextB; u8 b10, b11; u8 p2[2]; u32 fl70; u32 mask; u8 pad[4]; } ActionEffectRequestAccess;
 
-extern u32 func_020cb190(u32 a);
+extern u32 AbilityEntry_GetData(u32 a);
 extern void func_020d6c9c(u32 a);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern u32 BattleVisual_GetEffectiveAbilityId(ActionInputAccess *w);
@@ -48,7 +48,7 @@ extern void *Task_Create(u32 a, void *f, u32 b, u32 c);
 extern void Task_Pause(TaskYieldAccess *v);
 extern ActionVisualDefinitionAccess *func_020cb14c(u32 a);
 extern s32 func_02065ee0(u32 a);
-extern void func_020250a8(u32 *out, u32 a);
+extern void EfxPool_ApplyDirectionFlags(u32 *out, u32 a);
 extern u32 Unit_GetProperty(u32 a, u32 b);
 extern Nd *func_0207b998(ActionInputAccess *w);
 extern Nd *func_0207b9a0(ActionInputAccess *w, Nd *n);
@@ -185,7 +185,7 @@ void BattleVisual_RunActionAnimationEffects(ActionPresentationContextAccess *bat
     Nd *itemEffectEntry;
 
     unitStepState.f18 = resources->effectHandle;
-    soundGateRecord = (ActionSoundGateAccess *)func_020cb190(actionContext->f20 & 0xffff);
+    soundGateRecord = (ActionSoundGateAccess *)AbilityEntry_GetData(actionContext->f20 & 0xffff);
     func_020d6c9c(0x1000);
     MI_CpuFill8(&unitStepState, 0, 0x2c);
     MI_CpuFill8(&scriptState, 0, 0x228);
@@ -226,8 +226,8 @@ void BattleVisual_RunActionAnimationEffects(ActionPresentationContextAccess *bat
     fl70 = 0;
     visualDefinition = func_020cb14c(abilityId);
     if (visualDefinition->p16_3) fl70 |= 1;
-    if (func_02065ee0(actionContext->unit) != 0) func_020250a8(&fl70, 2);
-    else func_020250a8(&fl70, actionContext->b34);
+    if (func_02065ee0(actionContext->unit) != 0) EfxPool_ApplyDirectionFlags(&fl70, 2);
+    else EfxPool_ApplyDirectionFlags(&fl70, actionContext->b34);
     if (visualDefinition->p16_6) fl70 |= 8;
     effectUnitSlot = actionUnitSlot = 0;
     if (actionContext->unit != 0) {

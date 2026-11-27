@@ -3,7 +3,7 @@
 extern u32 func_02096a58(s32 c);
 extern s32 Battle_FindUnitAtTile(u32 a, u32 b);
 extern s32 func_020901dc(u32 a, u32 b);
-extern u32 func_02090298(u32 a, u32 b);
+extern u32 Map_GetMaskedTileFlags(u32 a, u32 b);
 
 
 s32 func_0209698c(s32 c, u8 *a, u8 *b)
@@ -37,7 +37,7 @@ s32 func_0209698c(s32 c, u8 *a, u8 *b)
     if (func_020901dc(lo, hi) == 0) {
         return 0;
     }
-    f = func_02090298(lo, hi);
+    f = Map_GetMaskedTileFlags(lo, hi);
     if ((f & 8) != 0 || (f & 4) != 0 || (f & 2) != 0 || (f & 0x200) != 0) {
         return 0;
     }

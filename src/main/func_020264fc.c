@@ -42,8 +42,8 @@ extern void EfxPool_UpdateLoads(void);
 extern s32 func_02021c4c(void);
 extern void Efx_UpdateInstancesByType(u32);
 extern void func_020228ac(void);
-extern void func_0206dcc8(u32);
-extern void func_0206dcf8(u32);
+extern void UnitActor_LockAlphaFactorByUnit(u32);
+extern void UnitActor_UnlockAlphaFactorByUnit(u32);
 extern void func_0206dd60(s32);
 extern u8 *Battle_GetContext(void);
 extern void UnitActor_SetColor(void *, u32);
@@ -105,7 +105,7 @@ void func_020264fc(void)
         n = 0;
         goto c1;
     b1:
-        func_0206dcc8(key);
+        UnitActor_LockAlphaFactorByUnit(key);
         n++;
     c1:
         if ((key = data_0212830c[n]) != 0) goto b1;
@@ -118,7 +118,7 @@ void func_020264fc(void)
         n = 0;
         goto c2;
     b2:
-        func_0206dcf8(key);
+        UnitActor_UnlockAlphaFactorByUnit(key);
         n++;
     c2:
         if ((key = data_0212830c[n]) != 0) goto b2;
@@ -126,7 +126,7 @@ void func_020264fc(void)
         n = 0;
         goto c3;
     b3:
-        func_0206dcc8(key);
+        UnitActor_LockAlphaFactorByUnit(key);
         n++;
     c3:
         if ((key = data_0212830c[n]) != 0) goto b3;
@@ -139,7 +139,7 @@ void func_020264fc(void)
         n = 0;
         goto c4;
     b4:
-        func_0206dcf8(key);
+        UnitActor_UnlockAlphaFactorByUnit(key);
         n++;
     c4:
         if ((key = data_0212830c[n]) != 0) goto b4;

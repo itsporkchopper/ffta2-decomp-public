@@ -3,7 +3,7 @@ extern u8 *BattleSlot_GetArray(void);
 extern u32 BattleSlot_GetProperty();
 extern u32 Unit_GetProperty(u32, u32);
 extern u32 Unit_TestFlagSafe();
-extern void func_0209420c();
+extern void Unit_RemoveFromBattleWithActor();
 static inline BOOL z6(u32 a) { return Unit_GetProperty(a, 6) == 0; }
 static inline BOOL m8(u32 a, u32 m) { return (Unit_GetProperty(a, 8) & m) != 0; }
 void func_02094264(u32 a)
@@ -44,7 +44,7 @@ body:
                 if (y) fl = 1;
                 break;
             }
-            if (fl) func_0209420c(h);
+            if (fl) Unit_RemoveFromBattleWithActor(h);
         }
     }
     i++;

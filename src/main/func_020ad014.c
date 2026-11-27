@@ -7,7 +7,7 @@ extern G5 data_02130510;
 extern s32 data_02130c04[];
 extern void func_020ad230(s32);
 extern void MI_CpuFill8(void *, s32, s32);
-extern void func_02061300(void *, s32, s32);
+extern void Battle_CopyCachedUnitOrder(void *, s32, s32);
 extern void func_020a6b64(s32);
 #pragma opt_lifetimes off
 s32 func_020ad014(s32 type, u32 count) {
@@ -56,7 +56,7 @@ body:
         c1:
             if (j < 9) goto b1;
         } else {
-            func_02061300(e->ids, data_02130510.f6c0 - 4 + i, 9);
+            Battle_CopyCachedUnitOrder(e->ids, data_02130510.f6c0 - 4 + i, 9);
         }
     } else {
         if (data_02130510.f6d6 != 0) {
@@ -86,7 +86,7 @@ body:
         c2:
             if (j < 9) goto b2;
         } else {
-            func_02061300(e->ids, data_02130510.f6c0 - 6 - i, 9);
+            Battle_CopyCachedUnitOrder(e->ids, data_02130510.f6c0 - 6 - i, 9);
         }
     }
     e->b2c = count;

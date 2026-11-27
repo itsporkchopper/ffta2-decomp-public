@@ -1,6 +1,6 @@
 #include "types.h"
-extern void func_02057a5c(void *a, s32 *b);
-extern void func_02057a78(void *a, s32 b, void *c);
+extern void SpriteFrame_AllocTextureForResource(void *a, s32 *b);
+extern void SpriteFrame_UploadTextureAndWait(void *a, s32 b, void *c);
 extern void func_02057ad8(void *a, void *b, s32 c, s32 d);
 extern void Mem_Free(void *p);
 typedef struct { u8 pad[0xc]; void (*yield)(s32); } M;
@@ -13,8 +13,8 @@ void Battle_OnShadowLoaded(O *request, M *task)
     s32 *w;
     spriteResource = request->data;
     battleContext = request->battleContext;
-    func_02057a5c(spriteResource, &textureAddress);
-    func_02057a78(spriteResource, textureAddress, task);
+    SpriteFrame_AllocTextureForResource(spriteResource, &textureAddress);
+    SpriteFrame_UploadTextureAndWait(spriteResource, textureAddress, task);
     for (;;) {
         w = *(s32 **)(battleContext + 0xc454);
         if (w != 0) break;

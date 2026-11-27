@@ -4,7 +4,7 @@ extern void func_0208c688(void *, void *);
 extern void func_0208c6f4(void *, void *, s32);
 extern void func_0208c7f4(void *, void *, u32);
 extern void func_0208c858(void *, void *, void *, void *, void *);
-extern BOOL func_0208b0bc(void *, void *);
+extern BOOL Map_IntersectsViewportRectangle(void *, void *);
 
 typedef struct { s16 a, b, c, d; } Rect;
 typedef struct { u8 p[12]; } E12;
@@ -123,7 +123,7 @@ inner_body:
         rect.c = e->f18;
         rect.d = e->f1a;
         if (a->f14 != 0) goto one;
-        if (func_0208b0bc(a, &rect) == 0) {
+        if (Map_IntersectsViewportRectangle(a, &rect) == 0) {
             vis = 0;
             goto done;
         }

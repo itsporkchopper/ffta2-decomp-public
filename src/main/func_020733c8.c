@@ -38,7 +38,7 @@ extern s32 Touch_GetPos(u8 *a, u8 *b);
 extern s32 HitRects_FindAt(s32 h, u32 x, u32 y, s32 z);
 extern void Sound_PlayMenuEffect(s32 a);
 extern void func_020479fc(s32 a, s32 b);
-extern void *func_0205d784(void *a, u32 b, u32 c);
+extern void *UnitActorManager_FindActorCoveringTile(void *a, u32 b, u32 c);
 extern s32 UnitActor_GetUnit(void *a);
 extern s32 func_02071d24(u8 *g, s32 obj, s32 v2, u16 k, u8 a, u8 b, u8 c, u8 d, s32 e, s32 f, s32 p9, s16 *l);
 extern void HitRects_Unregister(s32 h);
@@ -240,7 +240,7 @@ L3c50:
                     func_020479fc(0, 0);
                 } else {
                     MapCursor_GetTilePosition(&s5c, &s5a, &s58);
-                    ent = func_0205d784(g + 0x1b8 + 0x9c00, (u8)s5c, (u8)s58);
+                    ent = UnitActorManager_FindActorCoveringTile(g + 0x1b8 + 0x9c00, (u8)s5c, (u8)s58);
                     if (ent == 0) {
                         func_020479fc(0, 0);
                         Battle_SetUnitSelectionEnabled(flag34);

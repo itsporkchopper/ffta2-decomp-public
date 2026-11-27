@@ -55,7 +55,7 @@ extern u8 *RenderScratch_GetBuffer(u32);
 extern s32 func_02035388(O *, I *);
 extern s32 func_020351ec(O *, I *);
 extern u8 Graphics_AdvancePolygonId(void);
-extern void func_020363b0(void *, void *, void *, s32);
+extern void Color_ModulateRgbaArray(void *, void *, void *, s32);
 extern void func_02036564(void *, void *, s32);
 extern void func_02036590(void *, void *, void *, s32);
 extern void func_020365e8(void *, void *, void *, s32);
@@ -127,7 +127,7 @@ body:
     w.s.f30 = e->b;
     if (in->f164[i] == 0) {
         if (in->f168[i]) {
-            func_020363b0(in->c40, &in->col[i], q38, 1);
+            Color_ModulateRgbaArray(in->c40, &in->col[i], q38, 1);
             k = 1;
             goto cc;
         bc: q38[k] = q38[0]; k++;
@@ -138,7 +138,7 @@ body:
             if (*cp == 0x10101010) {
                 col = c;
             } else {
-                func_020363b0(c, cp, q38, o->h18);
+                Color_ModulateRgbaArray(c, cp, q38, o->h18);
                 col = (u8 (*)[4])q38;
             }
         }

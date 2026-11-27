@@ -6,7 +6,7 @@ extern u8 *Obj_FindById(s32 id);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void TextObject_DestroyThunk(void *p);
 extern void *func_0204c878(W *w);
-extern void func_02051684(u8 *o);
+extern void Obj_RefreshListGlyphUploads(u8 *o);
 void func_02056700(s32 id, u32 idx, u32 e, s32 flag)
 {
     u8 *o;
@@ -39,5 +39,5 @@ void func_02056700(s32 id, u32 idx, u32 e, s32 flag)
         TextObject_DestroyThunk(*(void **)(o + idx * 4 + 0x274));
         *(void **)(o + idx * 4 + 0x274) = func_0204c878(&w);
     }
-    func_02051684(o);
+    Obj_RefreshListGlyphUploads(o);
 }

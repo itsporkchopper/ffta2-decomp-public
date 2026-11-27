@@ -12,7 +12,7 @@ typedef struct {
     s32 f8c;
 } O;
 
-extern void func_020e552c(s32);
+extern void UiSequence_RequestAdvance(s32);
 
 void func_02104d24(O *o)
 {
@@ -20,7 +20,7 @@ void func_02104d24(O *o)
     if (o->b2) return;
     if (o->b3) return;
     if (o->f7c == 1) {
-        func_020e552c(o->f8c);
+        UiSequence_RequestAdvance(o->f8c);
     }
     o->b0 = 0;
     o->b1 = 1;

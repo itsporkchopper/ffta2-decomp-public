@@ -41,7 +41,7 @@ extern TitleLayoutRectAccess *UiElements_BuildFromLayout(void *a, u32 b, u32 c, 
 extern void UiObj_SetRect(void *a, s32 b, s32 c, u32 d, u32 e);
 extern void UiObj_ShowTree(void *a);
 extern TitleElementRectAccess *UiElement_FindById(void *a, u32 b);
-extern void func_020afbc0(void *a, u32 b);
+extern void UiElement_SetOpacityWeightWithChildren(void *a, u32 b);
 extern void UiElement_UpdateImagePolygonIds(void *a);
 extern void func_020afd00(void *a, u32 b);
 extern void UiElement_SetVisibleWithChildren(void *a, u32 b);
@@ -111,10 +111,10 @@ u32 Title_HandleBinaryChoiceWindowMessage(TitleChoiceWindowAccess *window, u32 *
             UiElement_SetVisibleWithChildren(element, 0);
         }
         element = UiElement_FindById(window->sub, 0);
-        func_020afbc0(element, gTitle->w108 & 0xff);
+        UiElement_SetOpacityWeightWithChildren(element, gTitle->w108 & 0xff);
         UiElement_UpdateImagePolygonIds(element);
         element = UiElement_FindById(window->sub, 7);
-        func_020afbc0(element, gTitle->w108 & 0xff);
+        UiElement_SetOpacityWeightWithChildren(element, gTitle->w108 & 0xff);
         UiElement_UpdateImagePolygonIds(element);
         break;
     }

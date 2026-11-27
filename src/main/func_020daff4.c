@@ -12,7 +12,7 @@ typedef struct {
 typedef struct { u32 f0; u32 f4; u32 f8; u32 fc; } D;
 extern D data_0211dee8;
 extern void MI_CpuFill8(void *, s32, s32);
-extern void func_020e5d28(O *, void *, s32);
+extern void UiSequence_SetCommandBuffer(O *, void *, s32);
 extern void UiSequence_AppendCommand(O *, s32, void *);
 extern void UiObj_SetRect(O *, s32, s32, s32, s32);
 extern void UiObj_ShowTree(O *);
@@ -37,7 +37,7 @@ void func_020daff4(O *o)
     e->be = 0x20;
     e->bf = 0;
     e->f10 = a;
-    func_020e5d28(o, (u8 *)o + 0xb8, 0x18);
+    UiSequence_SetCommandBuffer(o, (u8 *)o + 0xb8, 0x18);
     UiSequence_AppendCommand(o, 0xb, &o->e);
     UiSequence_AppendCommand(o, 0xd, 0);
     UiSequence_AppendCommand(o, 0xa, 0);

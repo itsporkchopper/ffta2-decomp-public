@@ -61,7 +61,7 @@ extern void func_02026454(void);
 extern s32 Task_Create(s32, void *, s32, s32);
 extern void func_02083fd0(void);
 extern void Scene_DrawUiTask(void);
-extern void func_ov000_01ffb4f0(void);
+extern void GraphicsTransferQueue_FreeDeferredSourcesTask(void);
 extern void Scene3D_SetupProjection(void);
 extern void Efx_UpdateFrameTask(void);
 extern void Graphics_SubmitFrameCommandsTask(void);
@@ -146,7 +146,7 @@ w0:
     func_02026454();
     data_ov006_02136200->f0 = Task_Create(6, func_02083fd0, 0, 0xa9);
     data_ov006_02136200->f4 = Task_Create(6, Scene_DrawUiTask, 0, 0xad);
-    data_ov006_02136200->f8 = Task_Create(6, func_ov000_01ffb4f0, 0, 0xb0);
+    data_ov006_02136200->f8 = Task_Create(6, GraphicsTransferQueue_FreeDeferredSourcesTask, 0, 0xb0);
     data_ov006_02136200->projectionTaskId = Task_Create(6, Scene3D_SetupProjection, 0, 0xab);
     data_ov006_02136200->f10 = Task_Create(6, Efx_UpdateFrameTask, 0, 0xa8);
     data_ov006_02136200->f14 = Task_Create(6, Graphics_SubmitFrameCommandsTask, 0, 0xac);

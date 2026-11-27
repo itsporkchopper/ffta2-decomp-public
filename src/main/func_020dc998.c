@@ -30,7 +30,7 @@ typedef struct {
     u32 f8;
 } B;
 
-extern void func_020e52fc(void *o);
+extern void UiWindow_ResetRequestState(void *o);
 extern void func_020e55f8(void *o);
 extern void func_020dc91c(void *o);
 extern u32 Stub_ReturnZero(void *o, s32 v);
@@ -42,7 +42,7 @@ u32 func_020dc998(O *o, Msg *m)
         B *b = (B *)m->f4;
         A *a = b->f0;
         u32 *c = b->f4;
-        func_020e52fc(o);
+        UiWindow_ResetRequestState(o);
         o->f7c = b->f8;
         o->b80 = a->b7;
         o->b82 = a->b6;

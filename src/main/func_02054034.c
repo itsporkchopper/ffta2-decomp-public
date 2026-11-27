@@ -52,7 +52,7 @@ extern Tab *UiTexture_FindByName(const u8 *);
 extern Rect *UiTexture_GetRect(Tab *, s32);
 extern void *Mem_AllocSigned(s32, s32);
 extern void MI_CpuFill8(void *, s32, s32);
-extern void func_0204e430(Obj *);
+extern void Obj_InitBaseState(Obj *);
 extern void func_0204ea90(Obj *);
 extern void DList_Append(Obj *, void *);
 extern void func_0204fcb8(Obj *, u8 *, s32);
@@ -77,7 +77,7 @@ s32 func_02054034(Par *p0, u8 *q0)
     MI_CpuFill8(o, 0, 0x368);
     o->f35c = p->f0;
     o->f360 = p->f8;
-    func_0204e430(o);
+    Obj_InitBaseState(o);
     o->id = gObjManager.list->cnt;
     o->kind = 0;
     if (p->f10 == 0) {

@@ -12,8 +12,8 @@ typedef struct {
     s32 fd4;
 } O;
 extern struct { s32 f0; s32 f4; } gUiWindows;
-extern s32 func_020e5540(void);
-extern void func_020e5560(s32);
+extern s32 UiWindow_IsRequestComplete(void);
+extern void UiWindow_DestroyRequest(s32);
 extern void func_020dafbc(s32);
 extern s32 func_020afa64(void);
 extern s32 func_020e50ec(s32);
@@ -27,8 +27,8 @@ void func_020db9a0(O *o)
         break;
     case 2:
         if (o->fd0 == 0) return;
-        if (func_020e5540() == 0) return;
-        func_020e5560(o->fd0);
+        if (UiWindow_IsRequestComplete() == 0) return;
+        UiWindow_DestroyRequest(o->fd0);
         o->fd0 = 0;
         if (o->b7e == 0) {
             o->st = 1;

@@ -71,7 +71,7 @@ extern const u8 data_0211c3d8[], data_0211c3e4[];
 extern G gObjManager;
 extern void *Mem_AllocSigned(s32, s32);
 extern void MI_CpuFill8(void *, s32, s32);
-extern void func_0204e430(Obj *);
+extern void Obj_InitBaseState(Obj *);
 extern void Obj_SetUpdateEnabled(Obj *, s32);
 extern void Obj_SetDrawEnabled(Obj *, s32);
 extern Tab *func_02085850(s32);
@@ -102,7 +102,7 @@ Obj *func_020544b4(Par *p, u32 a, s32 b)
     o->f37c = p->f0;
     o->f380 = p->f8;
     o->f388 = p->fc;
-    func_0204e430(o);
+    Obj_InitBaseState(o);
     o->fl270.b13 = p->f20.b12;
     o->s1.h = p->f18;
     if (o->s1.h != 0) {

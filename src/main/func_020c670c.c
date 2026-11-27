@@ -29,7 +29,7 @@ extern u32 func_02062228(u32 e, u32 o);
 extern u32 Rand_NextU32(u32 a);
 extern u32 func_0205d8d0(u32 o);
 extern Ent *func_020ca0f8(L *l, u32 id, u32 o);
-extern s32 func_0204164c(Ent *h, Ent *e);
+extern s32 List_ContainsNode(Ent *h, Ent *e);
 extern Ent *List_Prepend(Ent *h, Ent *e);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 Battle_GetContext(void);
@@ -124,7 +124,7 @@ bnd:
     en = func_020ca0f8(l, nd->f10, o);
     if (en != 0) {
         if (en->f20 & 8) goto nnd;
-        if (func_0204164c(l->head, en) != 0) goto nnd;
+        if (List_ContainsNode(l->head, en) != 0) goto nnd;
         if (en->f18 == 0) goto nnd;
         l->head = List_Prepend(l->head, en);
         goto nnd;

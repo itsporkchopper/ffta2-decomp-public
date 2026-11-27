@@ -32,12 +32,12 @@ extern void PartyMenu_ShowAbilityGroupMessagePanel(Self *);
 extern u32 Unit_GetProperty(u8 *, s32);
 extern s32 func_0208ac10(void);
 extern s32 func_020bc1e8(u8 *);
-extern Ent *func_020cb02c(s32);
+extern Ent *AbilityGroup_GetData(s32);
 extern void AbilityGroup_CopyUnitMask(void *, L8 *);
 extern s32 BitArray_Test(L8 *, u32);
 extern s32 Unit_SummarizeAbilityGroupLearning(u8 *, u32, u32 *);
 extern void Array_SortRecordsWithWorkspace(void *, void *, s32, s32, void *);
-extern s32 func_ov011_02137674(s32 *, s32 *);
+extern s32 PartyMenu_CompareAbilityGroupChoices(s32 *, s32 *);
 extern u8 PartyMenu_GetAbilityGroupSelector(Self *);
 extern s32 UiTextPanel_SetNormalBrightnessById(s32, s32);
 
@@ -88,7 +88,7 @@ go:
         if (tab->h2 >= 0x20) {
             goto done;
         }
-        p = func_020cb02c(k);
+        p = AbilityGroup_GetData(k);
         AbilityGroup_CopyUnitMask((u8 *)p + 4, &st.l8);
         if (BitArray_Test(&st.l8, a5) != 0 || p->b4) {
             r = Unit_SummarizeAbilityGroupLearning(o, (u8)k, &st.l10);
@@ -102,7 +102,7 @@ go:
         if (k < 0x60) goto b1;
     }
 done:
-    Array_SortRecordsWithWorkspace(buf, tab->w, 4, tab->h2, func_ov011_02137674);
+    Array_SortRecordsWithWorkspace(buf, tab->w, 4, tab->h2, PartyMenu_CompareAbilityGroupChoices);
     a10 = PartyMenu_GetAbilityGroupSelector(self0);
     k = z;
     goto c2;

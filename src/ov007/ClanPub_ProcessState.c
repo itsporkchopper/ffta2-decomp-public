@@ -52,8 +52,8 @@ extern void func_ov007_02134040(ClanPubStateAccess *a);
 extern void func_ov007_021340a4(ClanPubStateAccess *a);
 extern BOOL func_020f5230(u32 a);
 extern u32 ClanPub_GetAdjustedRosterCount(ClanPubStateAccess *a, s32 i);
-extern BOOL func_020e5540(u32 a);
-extern void func_020e5560(u32 a);
+extern BOOL UiWindow_IsRequestComplete(u32 a);
+extern void UiWindow_DestroyRequest(u32 a);
 extern void ClanPub_ApplyEntryEvaluationResults(ClanPubStateAccess *a);
 extern u32 MenuWidget_DestroyIfClosed(u32 a);
 extern BOOL func_020cba64(void);
@@ -141,10 +141,10 @@ u32 ClanPub_ProcessState(ClanPubStateAccess *window)
         if (window->f2d0 == 0) {
             break;
         }
-        if (func_020e5540(window->f2d0) == 0) {
+        if (UiWindow_IsRequestComplete(window->f2d0) == 0) {
             break;
         }
-        func_020e5560(window->f2d0);
+        UiWindow_DestroyRequest(window->f2d0);
         window->f2d0 = 0;
         switch (window->eventKind) {
         case 1:

@@ -5,7 +5,7 @@
 typedef struct { u32 w[11]; } E;
 
 extern void MI_CpuFill8(void *p, s32 a, s32 n);
-extern s32 func_0210d568(void *p, s32 n);
+extern s32 SaveMenu_CalculateBlockChecksum(void *p, s32 n);
 
 void func_0210d3cc(u8 *p)
 {
@@ -36,7 +36,7 @@ co:
     goto co2;
 b2:
     *(u32 *)p = k;
-    *(s32 *)p = func_0210d568(p, 0xdc);
+    *(s32 *)p = SaveMenu_CalculateBlockChecksum(p, 0xdc);
     p += 0xdc;
     i++;
 co2:

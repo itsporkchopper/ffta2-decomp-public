@@ -31,7 +31,7 @@ extern BOOL UnitActor_IsQueueEmptyByUnit(u8 *, u32);
 extern u8 *Unit_GetProperty(u32, u32);
 extern void func_020e0bc8(u32);
 extern BOOL UnitActor_SwitchAnimation(u32, O *, u32, u32, u32, u32, u32);
-extern void func_02047f38(B *);
+extern void SpriteFrame_FreeRuntimeAndClear(B *);
 extern void func_0209478c(u8 *);
 u32 func_020650c8(u32 a, O *o, u32 c, u32 d, u32 e, F *f)
 {
@@ -145,7 +145,7 @@ dpad:
     G = Battle_GetContext();
     *(u32 *)(G + 0xc920) = 0;
     f->fn(1);
-    func_02047f38(&l.b);
+    SpriteFrame_FreeRuntimeAndClear(&l.b);
     G = Battle_GetContext();
     G[0xc93c] = (s8)G[0xc93c] - 1;
     if (r4) func_0209478c(Unit_GetProperty(UnitActor_GetUnit(o), 1));

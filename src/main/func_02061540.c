@@ -12,7 +12,7 @@ typedef struct C {
 
 extern P *UnitActor_FindByUnit(s32 a);
 extern s32 Unit_GetBattleSlotProperty(s32 a, s32 b);
-extern void func_02092114(u8 *out, u8 *in);
+extern void Map_WorldToTilePositionVector(u8 *out, u8 *in);
 extern void func_020922fc(s16 *a, s16 *b, s16 *c, s32 d, s32 e);
 extern void Battle_StartFourPointCameraMove(s32 a, s32 b, s32 c);
 extern s32 Battle_GetCameraMoveState(void);
@@ -30,7 +30,7 @@ void func_02061540(s32 a, s32 id, s32 unused, C *c)
         x = (u8)Unit_GetBattleSlotProperty(id, 0x2e);
         y = (u8)Unit_GetBattleSlotProperty(id, 0x2f);
     } else {
-        func_02092114(buf, (u8 *)p + 0x30);
+        Map_WorldToTilePositionVector(buf, (u8 *)p + 0x30);
         x = buf[0];
         y = buf[2];
     }

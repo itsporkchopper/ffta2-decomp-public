@@ -19,7 +19,7 @@ extern u8 data_02129a28[];
 extern u8 *ResourceHeap_Alloc(s32 a, s32 b);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void MI_CpuCopy8(void *s, void *d, s32 n);
-extern void func_0204e430(u8 *o);
+extern void Obj_InitBaseState(u8 *o);
 extern s32 Text_GetLineWidth(u8 *s, s32 v);
 extern s32 Text_IsControlCode(u32 c);
 extern s32 Text_ControlCodeEquals(u32 c, s32 w);
@@ -44,7 +44,7 @@ u32 func_02056fb4(A *a)
     struct { volatile s32 line; u32 vals[62]; } frame;
     o = ResourceHeap_Alloc(4, 0x3a0);
     MI_CpuFill8(o, 0, 0x3a0);
-    func_0204e430(o);
+    Obj_InitBaseState(o);
     *(u32 *)(o + 8) = gObjManager.list->id;
     *(u32 *)(o + 0xc) = 3;
     *(Pt *)(o + 0x10) = *(Pt *)&a->a;

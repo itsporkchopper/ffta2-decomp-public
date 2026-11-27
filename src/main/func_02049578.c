@@ -6,7 +6,7 @@ extern u8 *Battle_GetContext(void);
 extern s32 UnitActor_IsQueueEmptyByUnit(u8 *p, u32 a);
 extern u32 Unit_GetProperty(u32 a, u32 b);
 extern u32 func_02021c9c(u32 a);
-extern s32 func_02021cc4(u32 a);
+extern s32 Efx_IsHandleFinished(u32 a);
 void func_02049578(u32 a, O *o)
 {
     u32 h;
@@ -22,5 +22,5 @@ l2: o->f(1);
 c2: if (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x9db8, a) == 0) goto l2;
     o->f(6);
 l3: o->f(1);
-    if (func_02021cc4(h) == 0) goto l3;
+    if (Efx_IsHandleFinished(h) == 0) goto l3;
 }

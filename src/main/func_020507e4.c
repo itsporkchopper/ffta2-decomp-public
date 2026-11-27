@@ -7,7 +7,7 @@ typedef struct P {
 } P;
 typedef struct P2 { u8 pad0[0x148]; u32 pad_b : 3; u32 b3 : 1; } P2;
 typedef struct O { u8 pad0[0x300]; s16 pad300[0x54 / 2]; s16 ids[10]; } O;
-extern P *func_0204c7ac(s32 id);
+extern P *TextObject_FindById(s32 id);
 
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
@@ -17,7 +17,7 @@ void func_020507e4(O *o)
     goto cond;
 body:
     if (o->ids[i] != -1) {
-        P *p = func_0204c7ac(o->ids[i]);
+        P *p = TextObject_FindById(o->ids[i]);
         if (p != 0) {
             s32 j;
             if (p->f1c != 0) p->f1c = 0;

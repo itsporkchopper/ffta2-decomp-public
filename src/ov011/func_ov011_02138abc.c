@@ -54,7 +54,7 @@ extern void *PartyMenu_GetSelectedEntry(Self *);
 extern s32 func_020f1aac(void);
 extern s32 func_020f1b68(void);
 extern u16 *func_020f1a50(s32);
-extern s32 func_0210a3d0(u32);
+extern s32 ItemMenu_GetItemCategory(u32);
 extern u32 func_020efae0(void *, void *, u32, u32 *);
 typedef struct {
     u32 pad : 2;
@@ -108,7 +108,7 @@ b3:
     if (t->b3 == 0 && i == 7) {
         goto next3;
     }
-    if (i != func_0210a3d0(*p)) {
+    if (i != ItemMenu_GetItemCategory(*p)) {
         goto next3;
     }
     if (e->cnt >= 0x90) {

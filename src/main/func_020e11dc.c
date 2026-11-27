@@ -8,7 +8,7 @@ typedef struct {
 extern R *ItemData_GetRecord(u32);
 extern u8 *Msg_GetString(u16, u32, u32);
 extern void Text_Copy(u8 *, u8 *);
-extern s32 func_02048a78(u32);
+extern s32 ItemData_IsWeapon(u32);
 extern void Text_Concat(u8 *, u8 *, u8 *);
 extern void func_0204adf8(u8 *, u8 *, u8 *);
 extern u32 Text_GetSizeWithTerminator(u8 *);
@@ -40,7 +40,7 @@ void func_020e11dc(u8 *s, u32 id)
         s[0] = 0;
     } else if (rec != 0) {
         Text_Copy(s, Msg_GetString(rec->h0 + 0x4662, 0, 0));
-        if (func_02048a78(id) != 0) {
+        if (ItemData_IsWeapon(id) != 0) {
             if (rec->fl == 1) {
                 Text_Concat(s, s, Msg_GetString(0x4661, 0, 0));
             } else {

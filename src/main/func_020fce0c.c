@@ -7,7 +7,7 @@ typedef struct { s32 b0:1; s32 b1:1; s32 pad:5; s32 b7:1; s32 b8:1; } Fl;
 typedef struct { u16 h[8]; } Tab;
 typedef struct { u8 a; u8 b; u8 pad[2]; void *p; } S;
 extern const u8 data_0211b5e2[];
-extern void func_020e52fc();
+extern void UiWindow_ResetRequestState();
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 extern u32 ResourceLoad_Start(S *s, s32 a, void *o);
 extern P *UiElements_BuildFromLayout(void *a, u32 b, s32 c, void *d);
@@ -31,7 +31,7 @@ s32 func_020fce0c(O *o, M *m)
     switch (m->type) {
     case 1:
         d = (D *)m->p;
-        func_020e52fc();
+        UiWindow_ResetRequestState();
         MI_CpuCopy8(d, (u8 *)o + 0xc0, 0x18);
         o->b80 = 0x85;
         o->f7c = d->f2c;

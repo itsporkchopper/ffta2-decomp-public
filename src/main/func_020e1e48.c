@@ -31,13 +31,13 @@ typedef struct {
     D *d;
 } M;
 
-extern void func_020e52fc(O *o);
+extern void UiWindow_ResetRequestState(O *o);
 extern void MI_CpuCopy8(void *src, void *dst, s32 n);
-extern void func_020e5efc(O *o, u16 v);
+extern void UiWindow_QueueTextMessageId(O *o, u16 v);
 extern s32 Obj_GetStateById(s32 h);
 extern void func_020e1df4(O *o);
-extern void func_020e1da0(O *o);
-extern void func_020e1cc0(s32 h);
+extern void UiWindow_FinalizeTextRequest(O *o);
+extern void Obj_RequestCloseIfNeeded(s32 h);
 extern void Obj_RequestCloseById(s32 h);
 extern void Obj_DestroyById(s32 *h);
 
@@ -48,14 +48,14 @@ s32 func_020e1e48(O *o, M *m)
     switch (m->cmd) {
     case 1:
         d = m->d;
-        func_020e52fc(o);
+        UiWindow_ResetRequestState(o);
         MI_CpuCopy8(d, o->pac, 0x24);
         o->fd0 = 0;
         o->ff4 = -1;
         o->f80 = 0x80;
         o->f7c = d->f28;
         o->fa8_6 = 1;
-        func_020e5efc(o, d->f24);
+        UiWindow_QueueTextMessageId(o, d->f24);
         break;
     case 5:
         o->fa8_5 = 1;
@@ -83,14 +83,14 @@ s32 func_020e1e48(O *o, M *m)
                 if (r != 5 && r != 6) {
                     goto e2;
                 }
-                func_020e1da0(o);
+                UiWindow_FinalizeTextRequest(o);
             e2:;
             }
             break;
         }
         break;
     case 6:
-        func_020e1cc0(o->ff4);
+        Obj_RequestCloseIfNeeded(o->ff4);
         break;
     case 2:
         if (o->ff4 != -1) {

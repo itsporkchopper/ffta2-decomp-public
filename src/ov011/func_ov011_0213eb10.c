@@ -3,7 +3,7 @@
 extern s32 func_020f1aac(void);
 extern s32 func_020f1b68(void);
 extern u16 *func_020f1a50(s32);
-extern s32 func_0210a3d0(u16);
+extern s32 ItemMenu_GetItemCategory(u16);
 extern void func_02112168(u32);
 
 void func_ov011_0213eb10(void) {
@@ -19,7 +19,7 @@ void func_ov011_0213eb10(void) {
 body:
     {
         u16 *p = func_020f1a50(i);
-        s32 v = func_0210a3d0(*p);
+        s32 v = ItemMenu_GetItemCategory(*p);
         if (v < min) {
             best = *p;
             min = v;

@@ -47,7 +47,7 @@ extern void func_02052f38(O *o, s32 v);
 extern void Obj_SetChoiceIndicatorsVisible(O *o, s32 v);
 extern void func_02050e28(O *o);
 extern void TextObject_TranslateArray(void *p, s32 a, s32 b, s32 c);
-extern void func_0204c918(void *p, s32 a, s32 b, s32 c);
+extern void TextObject_TranslateIdArray(void *p, s32 a, s32 b, s32 c);
 extern void func_02050d98(O *o, s32 v);
 extern void Obj_SetUpdateEnabled(O *o, s32 v);
 extern void Obj_SetDrawEnabled(O *o, s32 v);
@@ -92,7 +92,7 @@ s32 func_02050fd8(O *o)
             o->x -= 16;
             TextObject_TranslateArray((u8 *)o + 0x274, o->b68c, -16, 0);
             TextObject_TranslateArray((u8 *)o + 0x474, o->b68c, -16, 0);
-            func_0204c918((u8 *)o + 0x674, 1, -16, 0);
+            TextObject_TranslateIdArray((u8 *)o + 0x674, 1, -16, 0);
             if (o->x > o->h694) break;
             func_02050d98(o, v);
             func_02050e28(o);
@@ -103,7 +103,7 @@ s32 func_02050fd8(O *o)
             o->x += 16;
             TextObject_TranslateArray((u8 *)o + 0x274, o->b68c, 16, 0);
             TextObject_TranslateArray((u8 *)o + 0x474, o->b68c, 16, 0);
-            func_0204c918((u8 *)o + 0x674, 1, 16, 0);
+            TextObject_TranslateIdArray((u8 *)o + 0x674, 1, 16, 0);
             if (o->x < o->h694) break;
             func_02050d98(o, v);
             func_02050e28(o);
@@ -141,7 +141,7 @@ s32 func_02050fd8(O *o)
             o->x += 16;
             TextObject_TranslateArray((u8 *)o + 0x274, o->b68c, 16, 0);
             TextObject_TranslateArray((u8 *)o + 0x474, o->b68c, 16, 0);
-            func_0204c918((u8 *)o + 0x674, 1, 16, 0);
+            TextObject_TranslateIdArray((u8 *)o + 0x674, 1, 16, 0);
             if (o->x < 0x100) break;
             o->x = 0x100;
             Obj_SetUpdateEnabled(o, 0);
@@ -153,7 +153,7 @@ s32 func_02050fd8(O *o)
             o->x -= 16;
             TextObject_TranslateArray((u8 *)o + 0x274, o->b68c, four - 0x14, 0);
             TextObject_TranslateArray((u8 *)o + 0x474, o->b68c, -16, 0);
-            func_0204c918((u8 *)o + 0x674, 1, -16, 0);
+            TextObject_TranslateIdArray((u8 *)o + 0x674, 1, -16, 0);
             a = o->w14;
             if (o->x > -a) break;
             o->x = -a;

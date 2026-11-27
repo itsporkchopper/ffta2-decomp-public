@@ -1,5 +1,5 @@
 #include "types.h"
-extern s32 func_0205e9f4(u32 o, s32 k);
+extern s32 Unit_EquipmentArrayContainsId(u32 o, s32 k);
 extern u32 Unit_GetProperty(u32 o, s32 k);
 extern u32 BattleSlot_GetProperty(u32 p, s32 k);
 static inline BOOL fl(u32 o)
@@ -8,7 +8,7 @@ static inline BOOL fl(u32 o)
 }
 BOOL func_02063524(u32 o)
 {
-    if (func_0205e9f4(o, 0x189) != 0) {
+    if (Unit_EquipmentArrayContainsId(o, 0x189) != 0) {
         if (!fl(o)) return 1;
     }
     return 0;

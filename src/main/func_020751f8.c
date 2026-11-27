@@ -14,7 +14,7 @@ extern void func_020727a0(u32 a, u32 b, u32 c);
 extern void Battle_SetUnitSelectionEnabled(u32 a);
 extern void func_02049518(u32 a, u32 b, u32 c, u32 d, u32 e);
 extern u32 func_02074740(u32 a, u8 *b, u32 c, void *d, u32 *e, u32 s, u32 t);
-extern void func_0207244c(u8 *a);
+extern void UnitActor_ResetLinkedListColors(u8 *a);
 extern void func_02090640(void);
 extern void func_020479fc(u32 a, u32 b);
 extern void func_02082ac4(u8 *a);
@@ -72,7 +72,7 @@ u32 func_020751f8(O *a, u8 *b, u32 c, u32 d, S16 *e, u32 f, u32 g, u32 h)
         }
         r = func_02074740((u32)a, b, c, p, (u32 *)e, f, h);
     }
-    func_0207244c(b + 0x1b8 + 0x9c00);
+    UnitActor_ResetLinkedListColors(b + 0x1b8 + 0x9c00);
     func_02090640();
     func_02090550(0);
     func_020479fc(0, 1);

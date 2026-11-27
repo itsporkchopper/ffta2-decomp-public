@@ -1,12 +1,12 @@
 #include "types.h"
-extern void func_020c7128(void *s, s32 *x, s32 *y);
+extern void Rand_GenerateScaledSignedOffsetPair(void *s, s32 *x, s32 *y);
 extern s32 func_020c72e8(u32 a, void *s);
 typedef struct { u8 p[0x14]; s32 f14; u8 p18[8]; u32 f20; } S;
 
 void func_020c7334(u32 a, S *s)
 {
     s32 x, y, d, t;
-    func_020c7128(s, &x, &y);
+    Rand_GenerateScaledSignedOffsetPair(s, &x, &y);
     d = func_020c72e8(a, s);
     if ((d > 0 && x < 0) || (d > 0 && y < 0) || (d < 0 && x > 0) || (d < 0 && y > 0)) {
         s->f20 |= 8;

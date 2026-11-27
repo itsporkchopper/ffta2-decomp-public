@@ -31,7 +31,7 @@ extern u32 data_0211dee8[];
 extern void func_020daa9c();
 extern u32 EventAudio_GetPlayer(s32 v);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern void func_020e5d28(void *o, void *p, s32 n);
+extern void UiSequence_SetCommandBuffer(void *o, void *p, s32 n);
 extern void UiSequence_AppendCommand(void *o, s32 k, u32 v);
 extern void UiObj_SetRect(void *o, u16 a, u16 b, s32 c, u16 d);
 extern void UiObj_ShowTree(void *o);
@@ -54,7 +54,7 @@ void func_020dcd3c(O *o)
     r->be = 0x20;
     r->bf = 0;
     r->f10 = q;
-    func_020e5d28(o, (u8 *)o + 0xb0, 0x18);
+    UiSequence_SetCommandBuffer(o, (u8 *)o + 0xb0, 0x18);
     t = EventAudio_GetPlayer(0);
     o->f1a4 = t;
     o->h1a8 = 0;

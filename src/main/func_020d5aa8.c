@@ -34,7 +34,7 @@ typedef struct {
 extern G0 *data_021315e4;
 extern void MI_CpuFill8(void *, s32, s32);
 extern void func_020d7014(void *);
-extern s32 func_0208fb04(void *);
+extern s32 Map_GetViewBounds(void *);
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
@@ -64,7 +64,7 @@ c0:
     data_021315e4->flags |= 0x20;
     data_021315e4->flags |= 0x40;
     data_021315e4->f38 = 0xff;
-    if (func_0208fb04((u8 *)data_021315e4 + 4) == 0) {
+    if (Map_GetViewBounds((u8 *)data_021315e4 + 4) == 0) {
         data_021315e4->h4 = 0x100;
         data_021315e4->h6 = 0;
         data_021315e4->h8 = 0x300;

@@ -2,7 +2,7 @@
 typedef struct { u16 h0, h2, h4, h6; } P;
 typedef struct { s32 f0; s32 f4; u16 f8; u16 fa; u16 fc; u16 fe; u16 f10; u16 f12; u16 f14; u16 f16; u16 f18; u8 f1a; u8 f1b; u8 f1c; u8 f1d; } S;
 extern void MI_CpuFill8(void *, s32, s32);
-extern void func_020a42d0(s32, S *, s32, s32);
+extern void UiTexture_DrawTexturedQuad(s32, S *, s32, s32);
 extern P *UiTexture_GetRect(s32, s32);
 void func_020a4698(s32 a, s32 b, u8 c, u16 d, s16 e, s32 f, u8 g, s32 h) {
     S s;
@@ -29,5 +29,5 @@ void func_020a4698(s32 a, s32 b, u8 c, u16 d, s16 e, s32 f, u8 g, s32 h) {
     s.f4 = f;
     s.f1a = g;
     s.f1d = c;
-    func_020a42d0(a, &s, h, 1);
+    UiTexture_DrawTexturedQuad(a, &s, h, 1);
 }

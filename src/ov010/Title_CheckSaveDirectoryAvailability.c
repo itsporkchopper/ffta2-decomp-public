@@ -5,9 +5,9 @@ typedef struct {
 } TitleSaveDirectoryAccess;
 
 extern s32 func_0210d52c(void *a, void *b, void *c);
-extern s32 func_0210d550(void *a);
+extern s32 SaveMenu_GetLatestDirectoryIndex(void *a);
 extern s32 func_0210d59c(void *a, u32 b);
-extern s32 func_0210d674(void *a, u32 b);
+extern s32 SaveMenu_FindSlotPayloadIndex(void *a, u32 b);
 
 u32 Title_CheckSaveDirectoryAvailability(void *scene, void *ioState)
 {
@@ -19,12 +19,12 @@ u32 Title_CheckSaveDirectoryAvailability(void *scene, void *ioState)
     if (func_0210d52c(scene, directoryCopies, ioState) == 1) {
         return 1;
     }
-    directory = &directoryCopies[func_0210d550(directoryCopies)];
+    directory = &directoryCopies[SaveMenu_GetLatestDirectoryIndex(directoryCopies)];
     if (func_0210d59c(directory, 0) == 0) {
         return 1;
     }
-    x = func_0210d674(directory, 0);
-    y = func_0210d674(directory, 1);
+    x = SaveMenu_FindSlotPayloadIndex(directory, 0);
+    y = SaveMenu_FindSlotPayloadIndex(directory, 1);
     unavailable = 1;
     if (x >= 0) {
         unavailable = 0;

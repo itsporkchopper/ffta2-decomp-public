@@ -8,11 +8,11 @@ extern struct { u8 pad[0x10]; s16 f10; u8 pad2[6]; s16 f18; } data_0211d2ac;
 extern s16 data_0211d2bc[];
 extern s16 data_0211d2be[];
 extern s32 func_020adb74(void);
-extern void func_02061300(void *, s32, s32);
+extern void Battle_CopyCachedUnitOrder(void *, s32, s32);
 extern void func_020ada44(void);
 extern void func_020a6bd4(void);
 extern void func_020ada80(void);
-extern s32 func_020a5e30(s32, void *, s32);
+extern s32 Array_ContainsPointer(s32, void *, s32);
 extern void func_020a5e60(s32);
 extern void func_020a5dec(void *);
 extern s32 Unit_GetProperty(s32, s32);
@@ -32,7 +32,7 @@ s32 func_020ac54c(void) {
         return 0;
     }
     id = func_020adb74();
-    func_02061300(buf, -4, 9);
+    Battle_CopyCachedUnitOrder(buf, -4, 9);
     buf[0] = id;
     if (data_02130510.b10 == 1) {
         data_02130510.b10 = 0;
@@ -44,7 +44,7 @@ s32 func_020ac54c(void) {
     i = 0;
     goto c1;
 b1:
-    if (func_020a5e30(data_02130510.e[i].id, buf, 9) == 0) {
+    if (Array_ContainsPointer(data_02130510.e[i].id, buf, 9) == 0) {
         func_020a5e60(data_02130510.e[i].id);
     }
     i++;

@@ -19,7 +19,7 @@ typedef struct {
 } O;
 extern s32 func_020fc46c(O *o);
 extern void func_020fca64(u32 a, void *b, u32 c);
-extern void *func_020e5274(u32 a, u32 b);
+extern void *ResourceLoad_GetPayloadByIndex(u32 a, u32 b);
 extern void SndPlayer_Start(void *a, u32 b);
 extern void func_020f5950(u32 a);
 u32 func_020fd318(O *o)
@@ -33,7 +33,7 @@ u32 func_020fd318(O *o)
     o->h98 = 0x14;
     o->h9a = 3;
     if (o->f9c.b0 != 0 && o->b91 == o->b90 - 1) {
-        SndPlayer_Start(func_020e5274(o->f124, 0)
+        SndPlayer_Start(ResourceLoad_GetPayloadByIndex(o->f124, 0)
 , 0);
         func_020f5950(o->h84);
         o->h98 = 0x3c;

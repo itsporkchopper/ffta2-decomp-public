@@ -4,7 +4,7 @@ extern void WorldMap_Exit(void *w, s32 n);
 extern void Overlay_UnloadCurrent(void);
 extern void func_020f65b8(void);
 extern s32 Scene_GetSubmode(void);
-extern void func_020caa5c(void *w, s32 n);
+extern void Scene_RequestChangeAndYieldForever(void *w, s32 n);
 void func_020caa84(void *w, s32 n)
 {
     s32 r;
@@ -23,5 +23,5 @@ void func_020caa84(void *w, s32 n)
         func_020f65b8();
         break;
     }
-    func_020caa5c(w, n);
+    Scene_RequestChangeAndYieldForever(w, n);
 }

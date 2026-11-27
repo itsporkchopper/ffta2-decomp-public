@@ -7,7 +7,7 @@ extern void func_020cab04(void *w, s32 n);
 extern void WorldMap_Exit(void *w, s32 n);
 extern void Overlay_UnloadCurrent(void);
 extern void func_020f65b8(void);
-extern void func_020caa5c(void *w, s32 n);
+extern void Scene_RequestChangeAndYieldForever(void *w, s32 n);
 void WorldMap_RunScene(void *w)
 {
     Overlay_LoadSlot((s32)abs_00000003);
@@ -17,5 +17,5 @@ void WorldMap_RunScene(void *w)
     WorldMap_Exit(w, 9);
     Overlay_UnloadCurrent();
     func_020f65b8();
-    func_020caa5c(w, 9);
+    Scene_RequestChangeAndYieldForever(w, 9);
 }

@@ -54,10 +54,10 @@ extern s32 SaveMenu_SelectSlot(C *c, s32 a, s32 b);
 extern s32 func_0201e554(void *, u32, u32, u32, u32, u32);
 extern s32 func_0210d52c(C *c, void *buf, void *p);
 extern void func_0210dd04(C *c, u32 a);
-extern s32 func_0210d550(void *buf);
+extern s32 SaveMenu_GetLatestDirectoryIndex(void *buf);
 extern s32 func_0210d59c(void *e, void *p);
 extern void SaveMenu_HandleSlotReadError(C *c, u32 *p, s32 idx, u32 flag);
-extern s32 func_0210d674(void *e, s32 a);
+extern s32 SaveMenu_FindSlotPayloadIndex(void *e, s32 a);
 extern void Text_SetPrimaryArgument(s32 a);
 extern s32 func_0210d93c(C *c, s32 x, void *p, void *q);
 extern s32 func_0210d828(C *c, void *e, s32 n, void *p);
@@ -102,13 +102,13 @@ u32 SaveMenu_RewriteSlotWithFlags(C *c)
             func_0210dd04(c, 0x90ab);
             return 4;
         }
-        n = func_0210d550(b);
+        n = SaveMenu_GetLatestDirectoryIndex(b);
         b = &b[n];
         if (func_0210d59c(b, &local14) == 0) {
             SaveMenu_HandleSlotReadError(c, &local10, idx, 0);
             return 3;
         }
-        x = func_0210d674(b, idx);
+        x = SaveMenu_FindSlotPayloadIndex(b, idx);
         if (x >= 0) {
             Text_SetPrimaryArgument(idx + 1);
             if (func_0201e554(c, 0xcb85, 0x40, 0, 0, 0) != 0) {

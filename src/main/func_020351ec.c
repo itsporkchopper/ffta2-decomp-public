@@ -27,7 +27,7 @@ extern void func_ov000_01ffe528(void *, void *, void *);
 extern void Mtx_RotateY(void *, u32);
 extern void MTX_Identity44_(void *);
 extern s32 FX_Atan2Idx();
-extern void func_020363b0(void *, void *, void *, s32);
+extern void Color_ModulateRgbaArray(void *, void *, void *, s32);
 extern void MI_CpuCopy8(void *, void *, u32);
 
 s32 func_020351ec(O *o, I *in) {
@@ -61,7 +61,7 @@ s32 func_020351ec(O *o, I *in) {
     case 0: case 1: case 2: case 3:
         break;
     }
-    func_020363b0((void *)o->f28, &in->v40, b, o->h18);
+    Color_ModulateRgbaArray((void *)o->f28, &in->v40, b, o->h18);
     MI_CpuCopy8((void *)o->f2c, c, o->h18 << 3);
     MI_CpuCopy8((void *)o->f24, a, o->h16 << 4);
     return 1;

@@ -64,7 +64,7 @@ extern void func_020adb38(void);
 extern s32 UnitType_FindAbilityEntryIndex(s32, s32);
 extern void func_0206c760(s32, s32, s32, s32);
 extern s32 UnitActor_AreAllQueuesEmpty(s32);
-extern void func_020660f4(s32, s32, s32);
+extern void UnitActorManager_QueueStateAnimationTransitions(s32, s32, s32);
 
 #define WAIT_ON(cond) \
     goto c##__LINE__; \
@@ -228,7 +228,7 @@ B:
     }
     Lend:
     if (done != 0) {
-        func_020660f4(Battle_GetContext() + 0x1b8 + 0x9c00, 0, 0);
+        UnitActorManager_QueueStateAnimationTransitions(Battle_GetContext() + 0x1b8 + 0x9c00, 0, 0);
         for (;;) {
             s32 r;
             if (Battle_GetContext() == 0) {

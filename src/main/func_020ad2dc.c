@@ -8,7 +8,7 @@ extern void func_020ab8d0(void);
 extern void func_020ada80(void);
 extern u32 Unit_GetProperty(u32, s32);
 extern s32 Unit_TestFlagSafe(u32, s32);
-extern void func_02061300(void *, s32, s32);
+extern void Battle_CopyCachedUnitOrder(void *, s32, s32);
 static inline BOOL t1(u32 a) { return (Unit_GetProperty(a, 8) & 1) != 0; }
 static inline BOOL t4(u32 a) { return (Unit_GetProperty(a, 8) & 4) != 0; }
 #pragma opt_strength_reduction off
@@ -61,5 +61,5 @@ body:
     i++;
 cond:
     if (i < n) goto body;
-    func_02061300((u8 *)g + 0x34, -4, 9);
+    Battle_CopyCachedUnitOrder((u8 *)g + 0x34, -4, 9);
 }

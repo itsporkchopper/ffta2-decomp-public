@@ -26,7 +26,7 @@ extern void MI_CpuCopy8(void *a, void *b, u32 n);
 extern s32 EfxNode_GetSourceTransformId(S *s);
 extern void MTX_Identity44_(void *a);
 extern s32 func_ov000_01ffed38(void *a, s32 t);
-extern void func_020363b0(void *a, void *b, void *c, s32 d);
+extern void Color_ModulateRgbaArray(void *a, void *b, void *c, s32 d);
 extern void EfxNode_ProcessActivationSlots(s32 a, void *o);
 extern struct { u8 pad[0xc]; s8 b0c; } *gEfxCurrentCommandContext;
 extern struct { u8 pad[0x34]; u32 f34; } data_0212876c;
@@ -138,7 +138,7 @@ s32 EfxElement_InitializeCommonState(O *element, S *node, s32 t)
     element->ve0 = node->vcc;
     if (element->elementResource->b49_1) element->f1d0 = node->fdc; else element->f1d0 = 0x10101010;
     if (data_0212876c.f34 != 0x10101010) {
-        func_020363b0(&element->f1d0, data_021287a0, &element->f1d0, 1);
+        Color_ModulateRgbaArray(&element->f1d0, data_021287a0, &element->f1d0, 1);
     }
     element->vf0 = element->vc0;
     element->v100 = element->ve0;

@@ -8,8 +8,8 @@ typedef struct {
 } L;
 extern s32 Map_IsTileDataReady(void);
 extern void Map_ProjectWorldPositionVector(void *, void *);
-extern void func_02092114(void *, void *);
-extern void func_02092190(void *, void *);
+extern void Map_WorldToTilePositionVector(void *, void *);
+extern void Map_TileToWorldPositionVector(void *, void *);
 extern s32 func_0208b290(s32, u32, u32, u32, u8 *);
 
 s16 func_0208b408(s16 *p)
@@ -30,8 +30,8 @@ s16 func_0208b408(s16 *p)
     r7 = 0; r8 = 0; r9 = 0; r10 = 0;
     if (Map_IsTileDataReady() == 0) return r10;
     Map_ProjectWorldPositionVector(l.q, p);
-    func_02092114(l.cell, p);
-    func_02092190(l.pt, l.cell);
+    Map_WorldToTilePositionVector(l.cell, p);
+    Map_TileToWorldPositionVector(l.pt, l.cell);
     r4 = func_0208b290(l.q[2], l.cell[0], l.cell[2], 3, &l.f);
     switch (l.f) { case 1: fl1 = 1; break; case 2: fl2 = 1; }
 

@@ -24,7 +24,7 @@ extern void func_0203f2f8(I *, u32);
 extern void SpriteAnim_SetPaused(I *, u32);
 extern void func_0203e0e0(u32, I *);
 extern N *List_Prepend(N *, N *);
-extern BOOL func_02040040(I *);
+extern BOOL SpriteAnim_AreResourcesReady(I *);
 
 BOOL func_020582e0(W *w, u32 msg, u32 a2, u32 a3, u32 a4, u32 a5)
 {
@@ -69,7 +69,7 @@ body:
         n->p10->f144 &= ~1;
         w->f5b4[i] = List_Prepend(w->f5b4[i], n);
     } else {
-        if (func_02040040(buf[i]->p10) == 0) ok = 0;
+        if (SpriteAnim_AreResourcesReady(buf[i]->p10) == 0) ok = 0;
     }
 next:
     i++;

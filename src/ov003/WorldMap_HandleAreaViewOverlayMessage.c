@@ -16,7 +16,7 @@ extern R *UiElements_BuildFromLayout(void *, u32, s32, Obj *);
 extern void *UiElement_FindById(void *, s32);
 extern void func_020afd00(void *, s32);
 extern void UiObj_SetRect(Obj *, s32, s32, u32, u32);
-extern void func_020afbc0(void *, u32);
+extern void UiElement_SetOpacityWeightWithChildren(void *, u32);
 extern void UiElement_SetVisibleWithChildren(void *, u32);
 extern void UiElement_UpdateImagePolygonIds(void *);
 extern u32 Stub_ReturnZero(Obj *, u32);
@@ -46,7 +46,7 @@ u32 WorldMap_HandleAreaViewOverlayMessage(Obj *o, u32 *ev)
         m = v & 0xff;
         switch (v) { default: fl = 1; break; case 0: fl = 0; }
         h = UiElement_FindById(o->f24, 0);
-        func_020afbc0(h, m);
+        UiElement_SetOpacityWeightWithChildren(h, m);
         UiElement_SetVisibleWithChildren(h, fl & 0xff);
         if (fl != 0) UiElement_UpdateImagePolygonIds(h);
         break;

@@ -34,7 +34,7 @@ extern void Title_Initialize(TitleSceneCallbackAccess *a);
 extern void NNS_SndSetMasterVolume(u32);
 extern void GXx_SetMasterBrightness_(u32, u32);
 extern void func_0201ddf0(TitleSceneCallbackAccess *a, void *f);
-extern void func_021129a4(void);
+extern void Title_SkipInitialEffects(void);
 extern void func_0208a55c(u32, u32, u32);
 extern s32 func_0208a5bc(void);
 extern s32 func_0201e4f8(void);
@@ -58,9 +58,9 @@ extern s32 Title_GetLanguageChoiceIndex(void);
 extern void SndPlayer_Stop(void *);
 extern void Title_ApplyLanguageChoice(u32);
 extern void func_0201f698(u32);
-extern void func_02113fac(void);
-extern void func_02113fc0(void);
-extern s32 func_0210cf9c(u16 *);
+extern void SaveData_PausePlayTime(void);
+extern void SaveData_ResumePlayTime(void);
+extern s32 SaveMenu_ProbeBackupCapacity(u16 *);
 extern u32 Language_GetResourceIndex(void);
 extern s32 func_0210d16c(u32, u16 *, u8 *, u32, u32);
 extern void OS_ReleaseLockID(u32);
@@ -107,7 +107,7 @@ s32 Title_Main(TitleSceneCallbackAccess *scene)
     languageTouchConfirmIndex = languageChoiceIndex;
     done = 0;
     if (*(u32 *)0x027ffc20 != 0) {
-        func_021129a4();
+        Title_SkipInitialEffects();
     }
     do {
         func_0208a55c(0x20, 0x1e, 0);
@@ -125,7 +125,7 @@ s32 Title_Main(TitleSceneCallbackAccess *scene)
             scene->callback(8);
             Efx_RequestHandleRelease(Title_StartEffectSequenceAndWait(scene, 4, 1, 0));
             scene->callback(8);
-            func_021129a4();
+            Title_SkipInitialEffects();
         }
         gTitle->timeoutCounter = 0;
         SndPlayer_FadeVolume(gTitle->soundPlayer, 1, 0x64);
@@ -436,8 +436,8 @@ fin:
             if (sel == 4) {
                 Title_ApplyLanguageChoice(gTitle->languageChoiceIndex);
                 func_0201f698(1);
-                func_02113fac();
-                r = func_0210cf9c(&w.buf36);
+                SaveData_PausePlayTime();
+                r = SaveMenu_ProbeBackupCapacity(&w.buf36);
                 if (r >= 0) {
                     w.key[0] = 0x4c;
                     w.key[1] = 0x41;
@@ -465,7 +465,7 @@ fin:
                     }
                     func_0210dd04(scene, 0x90ab);
                 }
-                func_02113fc0();
+                SaveData_ResumePlayTime();
                 func_0201f698(0);
             } else if (sel == 0) {
                 func_021129b8(gTitle->binaryChoiceIndex);

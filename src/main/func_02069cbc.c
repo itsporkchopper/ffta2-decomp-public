@@ -8,7 +8,7 @@ extern u8 *Battle_GetContext(void);
 extern u8 *UnitActor_FindByUnit(u8 *a, s32 b);
 extern T *Unit_GetProperty(s32 a, s32 b);
 extern void func_02065db0(s32 a, s32 b);
-extern void func_0206ebdc(s32 a);
+extern void UnitActor_SyncBattleSlotDirectionAndPlacement(s32 a);
 extern s32 UnitActor_IsQueueEmptyByUnit(u8 *p, s32 a);
 extern void Unit_PlaceInBattle(s32 a, s32 b, s32 c, s32 d);
 extern void *UnitActor_GetOrCreateDefault(u8 *p, s32 a);
@@ -31,7 +31,7 @@ s32 func_02069cbc(S *self)
         tt->f8 = b;
         tt->f9 = c;
         func_02065db0(a, (u8)d);
-        func_0206ebdc(a);
+        UnitActor_SyncBattleSlotDirectionAndPlacement(a);
         t = 1;
     w1:
         if (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a) == 0) {

@@ -1,12 +1,12 @@
 #include "types.h"
 
-extern void func_020c9f28(void **);
+extern void List_RemoveAndUpdateHead(void **);
 
 int func_020c9f40(void **p)
 {
     goto cond;
 body:
-    func_020c9f28(p);
+    List_RemoveAndUpdateHead(p);
 cond:
     if (*p != 0) goto body;
 }

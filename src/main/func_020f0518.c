@@ -64,7 +64,7 @@ extern s32 Curve_EvaluateChannel(void *, s32);
 extern V4 Curve_EvaluateVector(E *, s32);
 extern void VEC_Fx16Normalize(V3s *, V3s *);
 extern void *Graphics_GetProjectionMatrix(void);
-extern u8 *func_ov000_01ffd03c(void);
+extern u8 *Graphics_GetDepthScaledViewMatrix(void);
 extern void func_ov000_01ffc76c(SA *, M44 *, Quad *, u32, s32, s32, void *, u8 *, s32);
 extern void func_ov000_01ffcab4(SA *, M44 *, Quad *, u32, UV *, s32, s32, s32, s32, void *, u8 *, s32);
 
@@ -180,7 +180,7 @@ bj:
         q.v[3].z = 0;
         if (g->f0) mtx.m[14] = 0x14000;
         else mtx.m[14] = a->f200;
-        func_ov000_01ffc76c(&s, &mtx, &q, v30, v20, a->f20c, Graphics_GetProjectionMatrix(), func_ov000_01ffd03c(), 2);
+        func_ov000_01ffc76c(&s, &mtx, &q, v30, v20, a->f20c, Graphics_GetProjectionMatrix(), Graphics_GetDepthScaledViewMatrix(), 2);
         i++;
     c5:
         if (!(i < g->n - 1)) break;
@@ -264,7 +264,7 @@ bj:
         uv.v[3].x = v2c * (i2 + 1) - v8c.x;
         if (g->f0) mtx.m[14] = 0x14000;
         else mtx.m[14] = a->f200;
-        func_ov000_01ffcab4(&s, &mtx, &q, v30, &uv, v20, a->f20c, 0, 0, Graphics_GetProjectionMatrix(), func_ov000_01ffd03c(), 2);
+        func_ov000_01ffcab4(&s, &mtx, &q, v30, &uv, v20, a->f20c, 0, 0, Graphics_GetProjectionMatrix(), Graphics_GetDepthScaledViewMatrix(), 2);
         i2++;
     c2:
         if (!(i2 < g->n - 1)) break;

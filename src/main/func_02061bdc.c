@@ -9,7 +9,7 @@ extern u32 Pad_GetPressed(void);
 extern u32 Pad_GetRepeat(void);
 extern s32 func_02044108(void);
 extern void func_02044158(u8 *x, u8 *y);
-extern Q *func_0205d784(s32 a, s32 x, s32 y);
+extern Q *UnitActorManager_FindActorCoveringTile(s32 a, s32 x, s32 y);
 extern void func_020479fc(s32 a, s32 b);
 extern s32 func_020adb74(void);
 extern void func_02061b44(s32 a, s32 b, s32 c);
@@ -34,7 +34,7 @@ s32 func_02061bdc(s32 a, s32 b, s32 c, s32 unused, s32 d)
     if (((k1 | k2) & 0x300) == 0) {
         if (func_02044108() != 0) {
             func_02044158(&xy[1], &xy[0]);
-            p = func_0205d784(a, xy[1], xy[0]);
+            p = UnitActorManager_FindActorCoveringTile(a, xy[1], xy[0]);
             if (p != 0) r = p->fc;
             else r = 0;
             func_020479fc(r, 1);

@@ -32,7 +32,7 @@ typedef struct {
 } Cfg;
 
 extern u8 Text_GetLineWidth(u8 *s, s32 z);
-extern u8 func_020855cc(u8 *s);
+extern u8 Text_GetFormattedValueWidth(u8 *s);
 
 void func_02055088(Obj *o0, Cfg *c0, Lst *l0, s32 minw0)
 {
@@ -65,7 +65,7 @@ void func_02055088(Obj *o0, Cfg *c0, Lst *l0, s32 minw0)
     b1:
         w = Text_GetLineWidth(l->s[i], z);
         if (l->t[i] != 0 && c->f2c == 2) {
-            if (l->b50c0 == 1) w += func_020855cc(l->t[i]);
+            if (l->b50c0 == 1) w += Text_GetFormattedValueWidth(l->t[i]);
             else w += Text_GetLineWidth(l->t[i], 0);
             w += c->b30 + c->b31;
         }
@@ -79,7 +79,7 @@ void func_02055088(Obj *o0, Cfg *c0, Lst *l0, s32 minw0)
             goto c2;
         b2:
             if (l->t[i] != 0) {
-                if (l->b50c0 == 1) w = func_020855cc(l->t[i]);
+                if (l->b50c0 == 1) w = Text_GetFormattedValueWidth(l->t[i]);
                 else w = Text_GetLineWidth(l->t[i], 0);
                 w += c->b30 + c->b31;
                 t = w;

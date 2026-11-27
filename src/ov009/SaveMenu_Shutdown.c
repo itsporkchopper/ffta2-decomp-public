@@ -27,13 +27,13 @@ extern void OS_ReleaseLockID(u32 a);
 extern void func_0201f698(s32 a);
 extern void UiObj_RequestDestroy(void *a);
 extern s32 UiObj_TestRegistryAbsence(void *a);
-extern void func_020e0f6c(void);
+extern void UiTextPanel_ReleaseGroup(void);
 extern s32 SaveMenu_GetOperationStatus(void);
 extern void func_02112c40(void *a, s32 b);
 extern void Task_Kill(void *a);
 extern void func_02083d20(void);
 extern void UiResource_FreeLoadedData(u32 a);
-extern void func_020a2c4c(void);
+extern void UiTexture_ReleaseAll(void);
 extern void UiResource_ReleaseAllLoadRequests(void);
 extern void func_020b1950(void);
 extern void Mem_Free(void *a);
@@ -64,7 +64,7 @@ void SaveMenu_Shutdown(TaskContextAccess *taskContext)
         if (UiObj_TestRegistryAbsence(registryTarget)) break;
         taskContext->cb(one);
     }
-    func_020e0f6c();
+    UiTextPanel_ReleaseGroup();
     if (SaveMenu_GetOperationStatus() == 2) {
         func_02112c40(taskContext, 1);
     }
@@ -82,7 +82,7 @@ void SaveMenu_Shutdown(TaskContextAccess *taskContext)
     UiResource_FreeLoadedData(gSaveMenu->layoutHandle);
     UiResource_FreeLoadedData(data_0212f280);
     data_0212f280 = 0;
-    func_020a2c4c();
+    UiTexture_ReleaseAll();
     UiResource_ReleaseAllLoadRequests();
     func_020b1950();
     Mem_Free(gSaveMenuSlotIoBuffer);

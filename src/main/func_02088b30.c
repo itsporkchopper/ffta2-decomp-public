@@ -5,7 +5,7 @@ typedef struct { u8 b0; u8 b1; } S;
 extern S *func_020894a8(void);
 extern void Map_RequestUnload(void);
 extern void func_02023d50(void);
-extern void func_02091868(void);
+extern void EventScript_FreeStateBuffer(void);
 
 void func_02088b30(void)
 {
@@ -15,5 +15,5 @@ void func_02088b30(void)
         return;
     }
     func_02023d50();
-    func_02091868();
+    EventScript_FreeStateBuffer();
 }

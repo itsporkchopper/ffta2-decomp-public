@@ -8,7 +8,7 @@ extern s32 func_020428e0(void *r, void *v);
 extern u32 Unit_GetDataProperty(void *o, u32 k);
 extern s32 abs(s32 a);
 extern void *Battle_GetContext(void);
-extern u32 func_0205d784(void *a, u32 b, u32 c);
+extern u32 UnitActorManager_FindActorCoveringTile(void *a, u32 b, u32 c);
 extern u32 Unit_GetProperty(void *o, u32 k);
 extern s32 func_020621f8(void *a);
 extern s32 func_02062228(void *a, void *b);
@@ -81,7 +81,7 @@ body:
     switch (r7) {
     case 2:
         if (r8 == 0) {
-            if (func_0205d784((u8 *)Battle_GetContext() + 0x1b8 + 0x9c00, x, y) != 0) {
+            if (UnitActorManager_FindActorCoveringTile((u8 *)Battle_GetContext() + 0x1b8 + 0x9c00, x, y) != 0) {
                 void *r5v = UnitActor_GetUnit();
                 if (bit20(r5v) || (func_020621f8(r5v) == 0 && func_02062228(UnitActor_GetUnit(self), r5v) != 0)) {
                     p[1] = 2;

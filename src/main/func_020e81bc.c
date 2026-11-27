@@ -16,7 +16,7 @@ extern const s16 data_02114774[];
 extern void G2x_SetBlendAlpha_(s32 a, s32 b, s32 c, s32 d, s32 e);
 extern s32 Map_IsInitialized(void);
 extern s32 DualScreen3D_IsEnabled(void);
-extern s32 func_020f97e8(void);
+extern s32 DualScreen3D_GetSwapParity(void);
 extern void Map_GetViewPosition(s16 *a, s16 *b);
 extern s32 FX_Div(s32 a, s32 b);
 extern void MTX_Scale22_(s32 *m, u32 a, u32 b);
@@ -54,7 +54,7 @@ void func_020e81bc(O *o)
         r8 = r8 + py;
     } else {
         r7 = r7 - 0x80;
-        if (func_020f97e8() != 0) {
+        if (DualScreen3D_GetSwapParity() != 0) {
             r8 = r8 - 0x60;
         } else {
             r8 = r8 - 0x120;

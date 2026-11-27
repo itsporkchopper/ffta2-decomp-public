@@ -57,8 +57,8 @@ extern struct { u8 pad[0xb4]; u16 hb4; } data_0212ed3c;
 extern u8 *Battle_GetContext(void);
 extern u32 PaletteHeap_GetMappedAddress(u32 id);
 extern s32 GraphicsTransferQueue_ContainsTransfer(u32 a, u16 *p);
-extern s32 func_020859f0(s32 a, s32 b, s32 c);
-extern u16 func_02085a18(s32 y, s32 u, s32 v, u8 *ro, u8 *go, u8 *bo);
+extern s32 Color_CalculateLumaFx32(s32 a, s32 b, s32 c);
+extern u16 Color_ConvertLumaChromaToBgr555(s32 y, s32 u, s32 v, u8 *ro, u8 *go, u8 *bo);
 extern s32 TransferQueue_Push(u32 a, u32 b, u16 *c, u32 size);
 extern s32 func_020d6320(void);
 
@@ -67,7 +67,7 @@ extern s32 func_020d6320(void);
     vb = (u8)((p & 0x7c00) >> 10); \
     vg = (u8)((p & 0x3e0) >> 5); \
     vr = p & 0x1f; \
-    func_02085a18(func_020859f0(vr, vg, vb), -11563, 0x1bbb, &cr, &cg, &cb); \
+    Color_ConvertLumaChromaToBgr555(Color_CalculateLumaFx32(vr, vg, vb), -11563, 0x1bbb, &cr, &cg, &cb); \
     (t)->r[j] = (((cr - vr) << 12) * data_0212eb3c.sc / data_0212ed3c.hb4) / 100; \
     (t)->g[j] = (((cg - vg) << 12) * data_0212eb3c.sc / data_0212ed3c.hb4) / 100; \
     (t)->b[j] = (((cb - vb) << 12) * data_0212eb3c.sc / data_0212ed3c.hb4) / 100; \

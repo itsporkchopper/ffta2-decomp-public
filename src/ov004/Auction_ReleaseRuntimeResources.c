@@ -13,14 +13,14 @@ extern Glob gAuction;
 extern u32 data_0212f280;
 extern void Auction_ReleaseMainGraphics(void);
 extern void Auction_ReleaseAuxGraphics(void);
-extern void func_020e0f6c(void);
+extern void UiTextPanel_ReleaseGroup(void);
 extern int UiObj_TestRegistryAbsence(int);
 extern void Task_Kill(u32);
 extern void Sound_UnloadCommonBanks(int);
 extern void func_02026e88(void);
 extern void func_02083d20(void);
 extern void UiResource_FreeLoadedData(u32);
-extern void func_020a2c4c(void);
+extern void UiTexture_ReleaseAll(void);
 extern void UiResource_ReleaseAllLoadRequests(void);
 extern void func_020b1950(void);
 extern void ScriptVm_Destroy(void);
@@ -31,7 +31,7 @@ void Auction_ReleaseRuntimeResources(u32 *arg)
 {
     Auction_ReleaseMainGraphics();
     Auction_ReleaseAuxGraphics();
-    func_020e0f6c();
+    UiTextPanel_ReleaseGroup();
     for (;;) {
         if (UiObj_TestRegistryAbsence(0) != 0) break;
         ((void (*)(int))arg[3])(1);
@@ -52,7 +52,7 @@ void Auction_ReleaseRuntimeResources(u32 *arg)
     UiResource_FreeLoadedData(gAuction.s->p[11]);
     UiResource_FreeLoadedData(data_0212f280);
     data_0212f280 = 0;
-    func_020a2c4c();
+    UiTexture_ReleaseAll();
     UiResource_ReleaseAllLoadRequests();
     func_020b1950();
     if (gAuction.s->p[0x17] != 0) {

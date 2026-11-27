@@ -7,7 +7,7 @@ typedef struct {
     s32 b2 : 1;
     s32 b3 : 1;
 } S;
-extern void func_020e552c(u32 a);
+extern void UiSequence_RequestAdvance(u32 a);
 
 void func_ov007_021360b4(u8 *a)
 {
@@ -24,10 +24,10 @@ void func_ov007_021360b4(u8 *a)
     if (a[0x7c] == 0) {
         a[0x87] = 0;
         if (*(u32 *)(a + 0xd0) != 0) {
-            func_020e552c(*(u32 *)(a + 0xd0));
+            UiSequence_RequestAdvance(*(u32 *)(a + 0xd0));
         }
         if (*(u32 *)(a + 0xd4) != 0) {
-            func_020e552c(*(u32 *)(a + 0xd4));
+            UiSequence_RequestAdvance(*(u32 *)(a + 0xd4));
         }
     }
     s->b0 = 0;

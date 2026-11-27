@@ -17,7 +17,7 @@ extern void UnitActor_GetOrCreateDefault(u8 *, void *);
 extern void func_0209703c(void *, s32, s32);
 extern void UnitActor_SetAlphaByUnit(void *, s32);
 extern void UnitActor_SetAlphaFactorByUnit(void *, s32);
-extern void func_0206dcc8(void *);
+extern void UnitActor_LockAlphaFactorByUnit(void *);
 extern B *func_020ba37c(s32);
 extern void func_020fa8f4(u8 *, void *);
 extern void func_020972e0(void);
@@ -69,7 +69,7 @@ body:
         bits = (u32)BattleSlot_GetProperty(p, 0x3a);
         if (bits & 1) UnitActor_SetAlphaByUnit(r9, 0);
         if (bits & 2) UnitActor_SetAlphaFactorByUnit(r9, 0);
-        if (bits & 4) func_0206dcc8(r9);
+        if (bits & 4) UnitActor_LockAlphaFactorByUnit(r9);
     }
 next:
     i++;

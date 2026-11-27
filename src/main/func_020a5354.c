@@ -9,7 +9,7 @@ extern void *func_0211196c(void);
 extern void MI_CpuCopy8(void *, void *, u32);
 extern char data_0211d2a0[];
 extern char data_0212f2ac[];
-extern s32 func_020a31b0(T *);
+extern s32 UiTexture_GetPixelDataSize(T *);
 extern u8 *Mem_AllocFromHeap(s32, s32, s32, s32);
 extern void MI_CpuFill8(void *, s32, s32);
 T *func_020a5354(u8 c)
@@ -45,7 +45,7 @@ T *func_020a5354(u8 c)
     t->f40 = s3;
     t->fc |= 0x200;
     t->fc &= ~4;
-    n = func_020a31b0(t);
+    n = UiTexture_GetPixelDataSize(t);
     m = n;
     sg = n < 0 ? 0 : (m = n, 1);
     buf = Mem_AllocFromHeap(5, m >= 0 ? m : -m, 2, sg);

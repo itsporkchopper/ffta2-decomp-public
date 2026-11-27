@@ -7,7 +7,7 @@ typedef struct { u16 lo; u16 hi; UnitDataGroupMaskView unitDataGroupMask; } Abil
 
 extern s32 UnitData_GetProperty(s32 a, s32 b, s32 c);
 extern s32 Unit_GetDataProperty(s32 a, s32 b);
-extern AbilityGroupRecordView *func_020cb02c(s32 i);
+extern AbilityGroupRecordView *AbilityGroup_GetData(s32 i);
 extern void AbilityGroup_CopyUnitMask(void *src, UnitDataGroupMaskView *dst);
 extern s32 BitArray_Test(UnitDataGroupMaskView *p, s32 b);
 extern s32 UnitType_TestAbilityGroupCompatibility(s32 a, s32 b, s32 c);
@@ -43,7 +43,7 @@ body:
     } else {
         if (i == 0x5e) goto next;
     }
-    groupRecord = func_020cb02c(i);
+    groupRecord = AbilityGroup_GetData(i);
     AbilityGroup_CopyUnitMask(&groupRecord->unitDataGroupMask, tp);
     if (BitArray_Test(tp, unitDataGroupId) == 0) goto next;
     if (flag != 0) {

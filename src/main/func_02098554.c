@@ -22,7 +22,7 @@ extern void MI_CpuFill8(void *, s32, s32);
 extern s32 Unit_GetProperty(void *, s32);
 extern u8 Unit_AdjustGeneratedGrowthStage(u8, u16);
 extern void *Battle_FindUnitAtTile(u8, u8);
-extern void *func_02093ea4(S *);
+extern void *Unit_FindOrCreateAndPlaceFromConfig(S *);
 extern void Unit_AssignNumber(void *);
 extern void Unit_LearnPrimaryAbilities(void *, s32);
 
@@ -57,7 +57,7 @@ void *func_02098554(void *a, u8 b, u8 c, u8 d)
         s.f20 = ((R *)a)->f8;
         ((R *)a)->f8 = 0;
     }
-    q = func_02093ea4(&s);
+    q = Unit_FindOrCreateAndPlaceFromConfig(&s);
     Unit_AssignNumber(q);
     Unit_LearnPrimaryAbilities(q, 0);
     r = (R *)Unit_GetProperty(q, 1);

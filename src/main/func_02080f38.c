@@ -10,8 +10,8 @@ extern void Sound_PlayBattleEffect(s32);
 extern void func_02080edc(S *, A *);
 extern s32 func_02024a94(s32);
 extern s32 Efx_RequestMagicResource(s32, s32);
-extern void func_0206dcc8(void *);
-extern void func_0206dcf8(void *);
+extern void UnitActor_LockAlphaFactorByUnit(void *);
+extern void UnitActor_UnlockAlphaFactorByUnit(void *);
 extern void Efx_WaitForHandleReadyOrAbsent(s32, void *);
 extern s32 Unit_GetProperty(void *, s32);
 extern void func_02024ad4(s32, s32);
@@ -52,12 +52,12 @@ void func_02080f38(S *s, A *a)
         case 0x343:
             r4 = func_02024a94(1);
             UnitActor_QueueAnimationByUnit(a->f38, a->f32, a->f34, 2, 0);
-            func_0206dcc8(a->f38);
+            UnitActor_LockAlphaFactorByUnit(a->f38);
             break;
         case 0x34b:
             r4 = func_02024a94(2);
             UnitActor_QueueAnimationByUnit(a->f38, a->f32, a->f34, 2, 0);
-            func_0206dcc8(a->f38);
+            UnitActor_LockAlphaFactorByUnit(a->f38);
             break;
         case 0x344:
             r4 = Efx_RequestMagicResource(0x50, 1);
@@ -72,7 +72,7 @@ void func_02080f38(S *s, A *a)
             s->f90c->f0c(0x82);
             func_0205967c(UnitActor_FindByUnit(Battle_GetContext() + 0x9db8, a->f38), 1);
             Efx_RequestHandleRelease(r4);
-            func_0206dcf8(a->f38);
+            UnitActor_UnlockAlphaFactorByUnit(a->f38);
         } else {
             Efx_WaitForHandleFinishedOrAbsent(r4, s->f90c);
         }

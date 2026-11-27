@@ -6,13 +6,13 @@ typedef struct ActorAccess { u8 pad[0x74]; N *f74; } ActorAccess;
 typedef struct { u8 pad[0x2000]; u8 pad2[0x5a8]; ActorAccess *projectionActor; u8 pad3[4]; N **f5b0; } ActorProjectionManagerAccess;
 
 extern void func_02059378(ActorProjectionManagerAccess *, ActorAccess *, u32);
-extern void func_020593ec(ActorAccess *, u32);
+extern void UnitActor_SetDoubleAnimationStepEnabled(ActorAccess *, u32);
 
 void UnitActorManager_SetDoubleAnimationStepEnabled(ActorProjectionManagerAccess *manager, ActorAccess *actor, u32 enabled)
 {
     if (manager->projectionActor == actor) {
         func_02059378(manager, actor, enabled);
     } else {
-        func_020593ec(actor, enabled);
+        UnitActor_SetDoubleAnimationStepEnabled(actor, enabled);
     }
 }

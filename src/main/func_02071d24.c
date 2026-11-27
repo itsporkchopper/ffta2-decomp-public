@@ -12,7 +12,7 @@ extern Rec *AbilityData_GetRecord(s32);
 extern s32 func_02045f50(Pt *, s32, u16, u16, s32, u8, u8, s8, s8);
 extern s32 func_020470b4(s32);
 extern Pt *Mem_AllocHeap5(s32);
-extern s32 func_0205d784(s32, s32, s32);
+extern s32 UnitActorManager_FindActorCoveringTile(s32, s32, s32);
 extern void *func_020fae00(s32, s32, s32);
 extern u32 *BattleMapObject_GetTileData(void *);
 extern s32 Unit_GetProperty(s32, s32);
@@ -75,7 +75,7 @@ s32 func_02071d24(s32 a, s32 b, u16 c, u16 d, u8 e, u8 f, u8 g, u8 h, s32 i, s32
     goto lc;
 lb:
     {
-        ent = func_0205d784(a + 0x9db8, buf[idx].x, buf[idx].y);
+        ent = UnitActorManager_FindActorCoveringTile(a + 0x9db8, buf[idx].x, buf[idx].y);
         {
             void *p = func_020fae00(a + 0xc728, buf[idx].x, buf[idx].y);
             if (p != 0) {

@@ -6,12 +6,12 @@
 
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 Text_GetLineWidth(s32 a, s32 b);
-extern s32 func_020855cc(s32 a);
+extern s32 Text_GetFormattedValueWidth(s32 a);
 extern void *Heap_AllocById(s32 a, s32 b);
 extern s32 _s32_div_f(s32 a, s32 b);
 extern void *func_0204c878(void *d);
 extern s32 func_02051760(void *h);
-extern void func_02051684(void *s);
+extern void Obj_RefreshListGlyphUploads(void *s);
 
 typedef struct {
     u8 f0 : 1;
@@ -194,7 +194,7 @@ b2:
                 break;
             case 2: {
                 s32 v;
-                if (d.f15c.f2 == 1) v = func_020855cc(c->q[i]);
+                if (d.f15c.f2 == 1) v = Text_GetFormattedValueWidth(c->q[i]);
                 else v = Text_GetLineWidth(c->q[i], 0);
                 if (s->f68d < c->f0) d.x = s->x + s->w - 0x12 - pb - v;
                 else d.x = s->x + s->w - 8 - pb - v;
@@ -236,7 +236,7 @@ l2b:
 l2c:
             if (i < z) goto l2b;
         }
-        func_02051684(s);
+        Obj_RefreshListGlyphUploads(s);
         if (fl == 0) {
             s->f698 = 0;
             return;

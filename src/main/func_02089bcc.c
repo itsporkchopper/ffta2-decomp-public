@@ -5,7 +5,7 @@ typedef struct P { u8 pad[0xf]; u8 f0f; } P;
 
 extern void func_0208a404(void);
 extern u32 func_02093e18(void);
-extern s32 func_0208959c(T *t, u32 a);
+extern s32 Obj_RunMessageChoicePrompt(T *t, u32 a);
 extern s32 func_0210cf04(void);
 extern s32 FileEntry_AreAllDone(void);
 extern s32 func_0206f084(void);
@@ -38,10 +38,10 @@ s32 func_02089bcc(T *t)
 
     func_0208a404();
     r4 = func_02093e18();
-    r = func_0208959c(t, 0x90bd);
+    r = Obj_RunMessageChoicePrompt(t, 0x90bd);
     if (r != 0) return r;
     if (func_0210cf04() != 0) {
-        r = func_0208959c(t, 0x90c1);
+        r = Obj_RunMessageChoicePrompt(t, 0x90c1);
         if (r != 0) return r;
     }
     for (;;) {

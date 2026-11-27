@@ -2,7 +2,7 @@
 
 typedef struct { s32 a; s32 b; } E;
 
-extern void func_0208ac30(E *);
+extern void FileEntry_PollFourLoadRecords(E *);
 extern s32 FileEntry_HasFreeSlot(void);
 extern s32 FileEntry_OpenPacked(s32, s32, s32, s32);
 extern s32 func_02020060(s32);
@@ -17,7 +17,7 @@ s32 func_0208adfc(E *e, s32 kind, s32 x, s32 y, s32 z, s32 *out)
     s32 i, w;
     E *p;
 
-    func_0208ac30(e);
+    FileEntry_PollFourLoadRecords(e);
     if (FileEntry_HasFreeSlot() < 1) return 0;
     i = 0;
     goto cond;

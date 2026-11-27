@@ -8,7 +8,7 @@ extern s32 Map_IsTileDataReady(void);
 extern void MI_CpuFill8(void *, s32, s32);
 extern BOOL func_0208b04c(u32, u32);
 extern BOOL func_0208b084(u32, u32);
-extern u32 func_02090250(u32, u32);
+extern u32 Map_GetTileHeight(u32, u32);
 extern void *Mem_AllocFromHeap(s32, s32, s32, s32);
 void func_0208bef0(O *o, I *in)
 {
@@ -43,7 +43,7 @@ bx:
         if (y < miny) miny = y;
         if (y > maxy) maxy = y;
         if (func_0208b084(x, y) != 0) {
-            v = func_02090250(x, y);
+            v = Map_GetTileHeight(x, y);
             if (v < o->b8) o->b8 = v;
             if (v > o->b9) o->b9 = v;
         }

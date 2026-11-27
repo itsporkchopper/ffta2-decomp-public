@@ -13,7 +13,7 @@ extern void Mtx_TransformPoint(void *a, void *b);
 extern void func_ov000_01ffe444(void *a, s32 b);
 extern void MTX_Concat44(void *a, void *b, void *c);
 extern void MTX_ScaleApply44(void *a, void *b, s32 c, s32 d, s32 e);
-extern void func_0202c0e8(void *o);
+extern void EfxNodeResource_ApplyAttachmentTransform(void *o);
 
 typedef struct { u32 w[4]; } V16;
 typedef struct { u32 w[16]; } M64;
@@ -117,7 +117,7 @@ void func_0202ced4(u8 *o, s32 a)
         break;
     }
     *(M64 *)(o + 0x2c) = w.b44;
-    func_0202c0e8(o);
+    EfxNodeResource_ApplyAttachmentTransform(o);
     Mtx_SetCurrent(o + 0x2c);
     if (q->f265_f) {
         w.va4[0] = 0x1000;

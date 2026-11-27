@@ -5,7 +5,7 @@
 typedef struct { u8 pad[0xc]; void (*f0c)(s32); } T;
 typedef struct { u8 pad[0xc93d]; s8 f93d; } S;
 extern s32 Battle_GetContext(void);
-extern void func_020660f4(s32, s32, s32);
+extern void UnitActorManager_QueueStateAnimationTransitions(s32, s32, s32);
 extern void func_02057d30(s32, s32);
 extern void func_0206f0bc(s32);
 extern s32 func_0206f124(void);
@@ -21,7 +21,7 @@ extern s32 func_020a2840(s32);
 extern void func_020a2824(void);
 extern void func_0206ed34(T *);
 extern void func_02063e84(s32);
-extern void func_02059a8c(s32, s32);
+extern void UnitActorManager_SetTileVertexColorUpdatesEnabled(s32, s32);
 extern s32 UnitActor_AreAllQueuesEmpty(s32);
 void func_02082154(S *s, u8 flag, T *t)
 {
@@ -32,7 +32,7 @@ void func_02082154(S *s, u8 flag, T *t)
 /*D1*/
     s->f93d = s->f93d + 1;
     if (s->f93d > 1) return;
-    func_020660f4(Battle_GetContext() + 0x9db8, 1, 1);
+    UnitActorManager_QueueStateAnimationTransitions(Battle_GetContext() + 0x9db8, 1, 1);
     func_02057d30((s32)s + 0x9db8, 0);
     func_0206f0bc(0);
     goto c1;
@@ -91,7 +91,7 @@ w5:
     func_020a2824();
     func_0206ed34(t);
     func_02063e84((s32)s + 0x9db8);
-    func_02059a8c((s32)s + 0x9db8, 0);
+    UnitActorManager_SetTileVertexColorUpdatesEnabled((s32)s + 0x9db8, 0);
     for (;;) {
         if (Battle_GetContext() == 0) {
             v = 1;

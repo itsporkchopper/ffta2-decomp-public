@@ -12,7 +12,7 @@ extern s32 func_02045f50(u8 *buf, u32 a, u16 b, u16 c, u32 d, u32 e, u32 f, s32 
 extern u32 Unit_GetProperty(u32 a, u32 b);
 extern u32 BattleSlot_GetProperty(u32 a, u32 b);
 extern s32 func_020c09ec(u8 *q, u32 x, u32 y, u32 n);
-extern s32 func_020c09ac(u8 *b, s32 m, u32 x, u32 y);
+extern s32 Array_ContainsBytePair(u8 *b, s32 m, u32 x, u32 y);
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
@@ -49,7 +49,7 @@ BOOL func_020c5f50(S *s, u16 a, u8 x, u8 y, u32 flag)
 body:
     if (func_020c09ec(q, ((Pr *)base)[i].x, ((Pr *)base)[i].y, lim) != 0) {
         s32 m = func_02045f50(base2, s->f0, id, a, 1, ((Pr *)base)[i].x, ((Pr *)base)[i].y, sx, sy);
-        if (m != 0 && func_020c09ac(base2, m, ((Pr *)base)[i].x, ((Pr *)base)[i].y) == 0) {
+        if (m != 0 && Array_ContainsBytePair(base2, m, ((Pr *)base)[i].x, ((Pr *)base)[i].y) == 0) {
             w->arr[w->cnt++] = s->w * ((Pr *)base)[i].y + ((Pr *)base)[i].x;
         }
     }

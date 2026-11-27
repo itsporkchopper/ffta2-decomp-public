@@ -4,7 +4,7 @@
 typedef struct { u32 a; u8 *p; u8 *q; } G;
 extern G gAuction[];
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern void func_020a42d0(u32 a, void *b, u32 c, s32 flag);
+extern void UiTexture_DrawTexturedQuad(u32 a, void *b, u32 c, s32 flag);
 
 typedef struct {
     u32 a;
@@ -33,5 +33,5 @@ void Auction_DrawSlotAtlasCell(u8 *self, s32 x, s32 y, u32 p, s32 n)
     s.c = x;
     s.d = y;
     s.b = p;
-    func_020a42d0(*(u32 *)(gAuction[0].q + 0x4c), &s, r4, 1);
+    UiTexture_DrawTexturedQuad(*(u32 *)(gAuction[0].q + 0x4c), &s, r4, 1);
 }

@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u32 head; } H;
 extern H *func_020c9ef4(u32 o);
-extern void func_020c9f28(H *h, u32 n);
+extern void List_RemoveAndUpdateHead(H *h, u32 n);
 extern void Array_SortRecordsWithWorkspace(void *a, void *b, s32 c, s32 d, u32 e);
 extern u32 List_Prepend(u32 a, u32 b);
 extern u32 data_0211aa7c[];
@@ -15,7 +15,7 @@ void func_020c4110(u32 o, s32 k)
     goto c1;
 b1:
     buf[n] = h->head;
-    func_020c9f28(h, h->head);
+    List_RemoveAndUpdateHead(h, h->head);
     n++;
 c1:
     if (h->head != 0) goto b1;

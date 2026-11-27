@@ -74,7 +74,7 @@ extern s32 Pad_GetHeld(void);
 extern s32 Pad_GetPressed(void);
 extern s32 Pad_GetRepeat(void);
 extern R *func_02055550(Q **o, s32 mode);
-extern void func_0204e430(O *o);
+extern void Obj_InitBaseState(O *o);
 extern s32 func_0205575c(O *o, A *a);
 extern void func_02055088(O *o, A *a, u8 *b, s32 c);
 extern void func_020552a8(O *o, A *a);
@@ -163,7 +163,7 @@ cx:
     if (a->f40) o->f824 = a->f40;
     if (a->f44) o->f828 = a->f44;
     if (a->f3c) o->f820 = a->f3c;
-    func_0204e430(o);
+    Obj_InitBaseState(o);
     {
         s32 c = func_0205575c(o, a);
         o->f8 = gObjManager.list->id;

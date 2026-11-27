@@ -32,7 +32,7 @@ typedef struct {
 
 extern void MI_CpuFill8(void *, s32, s32);
 extern u32 Msg_GetString(u16, s32, s32);
-extern s32 func_020e0ea0(void);
+extern s32 UiTextPanel_GetMinimumGroupY(void);
 extern s32 func_0208ac10(void);
 extern void *func_02055ab0(void *, void *);
 extern void PartyMenu_UpdateTextPanel(void *);
@@ -105,7 +105,7 @@ void PartyMenu_CreateViewChoiceWindow(u8 *self) {
         break;
     }
     selectionInput.u14 = 0;
-    selectionInput.u16_ = func_020e0ea0() - 0xc4;
+    selectionInput.u16_ = UiTextPanel_GetMinimumGroupY() - 0xc4;
     id = 0;
     goto c2;
 l2:

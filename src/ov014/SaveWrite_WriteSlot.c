@@ -19,12 +19,12 @@ typedef struct {
 } Q;
 typedef struct { u8 p[0xc]; void (*cb)(s32); } Self;
 
-extern s32 func_0210cf9c(s32 a);
+extern s32 SaveMenu_ProbeBackupCapacity(s32 a);
 extern s32 SaveMenu_GetRememberedSlotIndex(void);
 extern s32 func_0210d52c(void *self, void *p, s32 a);
-extern s32 func_0210d550(void *p);
+extern s32 SaveMenu_GetLatestDirectoryIndex(void *p);
 extern s32 func_0210d59c(Q *q, s32 *out);
-extern s32 func_0210d674(Q *q, s32 a);
+extern s32 SaveMenu_FindSlotPayloadIndex(Q *q, s32 a);
 extern s32 func_0210d93c(void *self, s32 a, void *b, s32 c);
 extern void BitArray_Set(void *p, s32 a, s32 b);
 extern u32 Rand_NextU32(s32 a);
@@ -51,13 +51,13 @@ s32 SaveWrite_WriteSlot(void *self, u8 *p, s32 arg)
     E *ent;
     s32 r11;
 
-    if (func_0210cf9c(arg) < 0) return 1;
+    if (SaveMenu_ProbeBackupCapacity(arg) < 0) return 1;
     r4 = SaveMenu_GetRememberedSlotIndex();
     if (func_0210d52c(self, p, arg) == 1) return 1;
-    idx = func_0210d550(p);
+    idx = SaveMenu_GetLatestDirectoryIndex(p);
     q = &((Q *)p)[idx];
     if (func_0210d59c(q, &t) == 0) return 1;
-    r5 = func_0210d674(q, r4);
+    r5 = SaveMenu_FindSlotPayloadIndex(q, r4);
     r7 = p + 0x35c0;
     if (func_0210d93c(self, r5, r7, arg) == 1) return 1;
     r7 += 8;

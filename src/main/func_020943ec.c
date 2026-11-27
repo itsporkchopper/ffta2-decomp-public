@@ -2,7 +2,7 @@
 extern u8 *BattleSlot_GetArray(void);
 extern u32 BattleSlot_GetProperty();
 extern u32 Unit_GetProperty(u32, u32);
-extern void func_0209420c();
+extern void Unit_RemoveFromBattleWithActor();
 static inline BOOL z6(u32 a) { return Unit_GetProperty(a, 6) == 0; }
 void func_020943ec(void)
 {
@@ -14,7 +14,7 @@ void func_020943ec(void)
     goto cond;
 body:
     h = BattleSlot_GetProperty(p, 0x4a);
-    if (!z6(h)) func_0209420c(h);
+    if (!z6(h)) Unit_RemoveFromBattleWithActor(h);
     i++;
     p += 0x48;
 cond:

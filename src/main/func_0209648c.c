@@ -27,7 +27,7 @@ extern void func_020963e8(L *l, Q *q);
 extern s32 UnitData_GetProperty(s32 a, s32 b, s32 c);
 extern u32 UnitRoster_CalculateBiasedGrowthAverage(u32 a);
 extern u32 Unit_AdjustGeneratedGrowthStage(u32 a, u32 b);
-extern s32 func_02093ea4(L *l);
+extern s32 Unit_FindOrCreateAndPlaceFromConfig(L *l);
 extern void func_02096098(s32 p, Q *q);
 extern void func_02096210(s32 p, Q *q, s32 n);
 extern u8 *Unit_GetProperty(s32 p, s32 k);
@@ -92,7 +92,7 @@ s32 func_0209648c(s32 a, u32 b, u32 c, u32 d, u8 e)
     if (q->b2 != q->b3) {
         lp->b3 = Unit_AdjustGeneratedGrowthStage(lp->b3, lp->he);
     }
-    p = func_02093ea4(&l);
+    p = Unit_FindOrCreateAndPlaceFromConfig(&l);
     func_02096098(p, q);
     func_02096210(p, q, a);
     g = 0;

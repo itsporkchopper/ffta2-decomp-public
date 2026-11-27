@@ -13,7 +13,7 @@ extern void UiElement_SetVisibleWithChildren(void *, u32);
 extern void UiImage_SetTextureRectIndex(void *, u32);
 extern u8 *Auction_GetActionChoiceData(u32);
 extern void UiNumber_SetValue(void *, u32, u32);
-extern void func_020afc1c(void *, u32);
+extern void UiElement_SetDimmedWithChildren(void *, u32);
 extern void func_020b18c4(void *, u32);
 
 static inline s32 get_idx(Obj *o)
@@ -58,12 +58,12 @@ u32 AuctionSub_DrawActionChoiceRow(Obj *o, void *h, u32 unused, s32 idx)
         idx = t[idx];
         if (p->h2 > *(s32 *)(gAuctionSub + 0x158) || idx == p->b1) {
             UiElement_FindById(h, 4)[2] |= 0x8000000;
-            func_020afc1c(UiElement_FindById(h, 6), 1);
-            func_020afc1c(UiElement_FindById(h, 0xb), 1);
+            UiElement_SetDimmedWithChildren(UiElement_FindById(h, 6), 1);
+            UiElement_SetDimmedWithChildren(UiElement_FindById(h, 0xb), 1);
         } else {
             UiElement_FindById(h, 4)[2] &= ~0x8000000;
-            func_020afc1c(UiElement_FindById(h, 6), 0);
-            func_020afc1c(UiElement_FindById(h, 0xb), 0);
+            UiElement_SetDimmedWithChildren(UiElement_FindById(h, 6), 0);
+            UiElement_SetDimmedWithChildren(UiElement_FindById(h, 0xb), 0);
         }
         UiNumber_SetValue(UiElement_FindById(h, 0xb), 0, idx);
     } else {
@@ -72,10 +72,10 @@ u32 AuctionSub_DrawActionChoiceRow(Obj *o, void *h, u32 unused, s32 idx)
         UiElement_FindById(h, 4)[2] &= ~0x8000000;
         q = UiElement_FindById(h, 6);
         UiElement_SetVisibleWithChildren(q, 0);
-        func_020afc1c(q, 0);
+        UiElement_SetDimmedWithChildren(q, 0);
         q = UiElement_FindById(h, 0xb);
         UiElement_SetVisibleWithChildren(q, 0);
-        func_020afc1c(q, 0);
+        UiElement_SetDimmedWithChildren(q, 0);
     }
     return 1;
 }

@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u32 func_02048a78(u32 a);
+extern u32 ItemData_IsWeapon(u32 a);
 
 typedef struct {
     u8 pad[0x44];
@@ -13,7 +13,7 @@ void func_0205ea30(O *o)
     i = 0;
     goto cond;
 body:
-    if (func_02048a78(o->tab[i]) != 0) {
+    if (ItemData_IsWeapon(o->tab[i]) != 0) {
         o->tab[i] = 0;
     }
     i++;

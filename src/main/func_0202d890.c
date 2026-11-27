@@ -42,7 +42,7 @@ extern void Mtx_SetCurrent(void *);
 extern void Mtx_TransformPoint(void *, void *);
 extern void func_ov000_01ffe4d8(void *);
 extern void func_ov000_01ffe444(void *, s32);
-extern void func_0202c0e8(void *);
+extern void EfxNodeResource_ApplyAttachmentTransform(void *);
 
 extern void MI_CpuCopy8(void *, void *, u32);
 extern void MTX_Identity44_(void *);
@@ -163,7 +163,7 @@ void func_0202d890(u8 *o, s32 t, s32 w)
         break;
     }
     MI_CpuCopy8(&m2, o + 0x2c, 0x40);
-    func_0202c0e8(o);
+    EfxNodeResource_ApplyAttachmentTransform(o);
     Mtx_SetCurrent(o + 0x2c);
     if (r->b5) {
         s.x = 0x1000;

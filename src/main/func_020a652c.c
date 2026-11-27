@@ -3,7 +3,7 @@ typedef struct { s16 x; s16 y; u8 f4; u8 f5; u8 f6; u8 f7; u8 f8; u8 f9; u8 fa; 
 typedef struct { u8 n; u8 p[3]; Ent *tab; } Grp;
 typedef struct { u32 w; u16 h; u16 pad; } Out;
 extern u32 Oam_PackShapeAndSize(u32 a, u32 b);
-extern u32 func_02086644(u32 a, u32 b, u32 c, u32 d);
+extern u32 Oam_PackTransformFlags(u32 a, u32 b, u32 c, u32 d);
 extern void func_020a64fc(Out *o);
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
@@ -31,7 +31,7 @@ body:
         if (Y > 0x100) goto next;
         { u32 xx = ((u32)X << 23) >> 7; u32 ww = (Y & 0xff) | ((u32)fl << 25) | v8 | xx; u16 h2 = e->fe; o.w = ww | 0x100; o.h = h2 | (*(u8 *)&a << 10) | (u9 << 12); }
     } else {
-        r = func_02086644(e->f4, e->f6, e->f7, e->f8);
+        r = Oam_PackTransformFlags(e->f4, e->f6, e->f7, e->f8);
         X = (s16)((u32)(s32)e->x + (u32)x);
         Y = (s16)((u32)(s32)e->y + (u32)y);
         if (Y > 0x100) goto next;

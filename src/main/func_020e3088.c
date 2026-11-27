@@ -1,5 +1,5 @@
 #include "types.h"
-extern void func_020e52fc(void *);
+extern void UiWindow_ResetRequestState(void *);
 extern void MI_CpuFill8(void *, s32, s32);
 extern void *ResourceLoad_Start(void *, s32, void *);
 extern void func_020e2e28(void *);
@@ -28,7 +28,7 @@ s32 func_020e3088(O *o, u32 *m) {
     case 1: {
         u8 *r4 = (u8 *)m[1];
         s32 i;
-        func_020e52fc(o);
+        UiWindow_ResetRequestState(o);
         o->ac = -1;
         o->b0 = -1;
         MI_CpuFill8((u8 *)o + 0xb4, 0, 0x30);

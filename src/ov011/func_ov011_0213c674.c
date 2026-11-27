@@ -33,7 +33,7 @@ extern void UiText_SetString(Flg *, u32, s32);
 extern void func_020b0460(Flg *, s32);
 extern s32 UiColor_Get(s32);
 extern void UiElement_SetVisibleWithChildren(Flg *, u8);
-extern void func_020afcdc(Flg *, u32);
+extern void UiElement_SetAssociatedImageWidthPercent(Flg *, u32);
 
 s32 func_ov011_0213c674(Self *self, s32 p, s32 a, s32 idx) {
     Ent *e = &self->e218[idx];
@@ -55,7 +55,7 @@ s32 func_ov011_0213c674(Self *self, s32 p, s32 a, s32 idx) {
     f = UiElement_FindById(p, 7);
     UiElement_SetVisibleWithChildren(f, r6);
     if (r6) {
-        func_020afcdc(f, e->lo);
+        UiElement_SetAssociatedImageWidthPercent(f, e->lo);
     }
     UiElement_FindById(p, 0xc)->f22 = e->f8;
     return 1;

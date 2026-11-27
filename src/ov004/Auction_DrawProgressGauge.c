@@ -6,7 +6,7 @@ extern s32 _s32_div_f(s32 a, s32 b);
 extern u16 UiColor_Get(u32 a);
 extern void Auction_BlendPackedColors(u16 *a, u16 *b, u16 *c, s32 d, s32 e);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern void func_020a42d0(u32 a, void *b, u32 c, s32 flag);
+extern void UiTexture_DrawTexturedQuad(u32 a, void *b, u32 c, s32 flag);
 
 typedef struct {
     u32 a;
@@ -79,5 +79,5 @@ void Auction_DrawProgressGauge(u8 *self)
         s.l = one;
         s.k = k;
     }
-    func_020a42d0(*(u32 *)(gAuction[2] + 0x50), &s, *(u32 *)(self + 0x44), 1);
+    UiTexture_DrawTexturedQuad(*(u32 *)(gAuction[2] + 0x50), &s, *(u32 *)(self + 0x44), 1);
 }

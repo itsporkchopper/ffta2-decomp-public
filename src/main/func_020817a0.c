@@ -8,7 +8,7 @@ typedef struct { u8 pad[0xf4]; u8 f4; } Q;
 extern void DropItemRenderer_Init(void *);
 extern s32 func_02024904(void);
 extern void Efx_WaitForHandleReadyOrAbsent(s32, void *);
-extern void func_02024918(s32);
+extern void EfxPool_CreateInstanceFromHandle(s32);
 extern N *func_0207b998(void *);
 extern N *func_0207b9a0(void *, N *);
 extern s32 Unit_GetProperty(void *, s32);
@@ -40,7 +40,7 @@ void func_020817a0(S *s, void *list, void *unused, s32 flag)
     DropItemRenderer_Init(w.obj);
     k = func_02024904();
     Efx_WaitForHandleReadyOrAbsent(k, s->f90c);
-    func_02024918(k);
+    EfxPool_CreateInstanceFromHandle(k);
     n = func_0207b998(list);
     goto next;
 top:

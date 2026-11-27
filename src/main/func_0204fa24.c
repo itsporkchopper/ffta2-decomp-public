@@ -4,7 +4,7 @@ typedef struct {
     u8 p4[0xc8]; u32 b0 : 1; u32 b1 : 1; u8 p5[0xe8]; s32 f35c; u8 p6[4]; u32 f364_0 : 1;
 } O;
 extern s32 func_0204efb4(void *p);
-extern void func_0204eabc(void *o);
+extern void Obj_RequestClose(void *o);
 extern void func_0204feb4(void *o, int n);
 s32 func_0204fa24(O *o)
 {
@@ -42,7 +42,7 @@ s32 func_0204fa24(O *o)
         if (func_0204efb4((u8 *)o + 0x274) == 0) break;
         if (o->f364_0 != 0) break;
         o->f194 = 0;
-        func_0204eabc(o);
+        Obj_RequestClose(o);
         break;
     case 3:
         o->f1a4 = 4;

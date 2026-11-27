@@ -30,8 +30,8 @@ extern u8 Graphics_AdvancePolygonId(void);
 extern void func_ov000_01ffea18(void *o, void *a, void *b);
 extern void func_ov000_01ffeb28(void *o, void *a, void *b);
 extern void func_0203412c(void *o, void *e, void *r);
-extern s16 *func_ov000_01ffb4cc(void);
-extern s16 *func_ov000_01ffb4d8(void);
+extern s16 *Graphics_GetNormalizedFirstColumn(void);
+extern s16 *Graphics_GetNormalizedSecondColumn(void);
 extern s32 *Graphics_GetNormalizedThirdColumn(void);
 extern void MTX_RotAxis33(void *m, void *v, s32 sn, s32 cs);
 extern void MTX_MultVec33(void *v, void *m, void *o);
@@ -113,8 +113,8 @@ top:
     if (col[3] <= 1) goto done;
     func_0203412c(obj, e, &r);
     if (((Flags *)&s->flags)->b0) {
-        s16 *r7 = func_ov000_01ffb4cc();
-        s16 *r8 = func_ov000_01ffb4d8();
+        s16 *r7 = Graphics_GetNormalizedFirstColumn();
+        s16 *r8 = Graphics_GetNormalizedSecondColumn();
         s32 *axis = Graphics_GetNormalizedThirdColumn();
         s64 sx, sy;
         s32 ang, a, b, sa, sb;

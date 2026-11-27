@@ -43,7 +43,7 @@ extern void func_020e29b4(O *o);
 extern void func_020e3048(O *o);
 extern R *UiElements_BuildFromLayout(void *p, u32 a, u32 b, O *o);
 extern M *UiElement_FindById(void *p, u32 i);
-extern void func_020b0b84(M *m, u32 v);
+extern void UiImage_SetRelativePolygonId(M *m, u32 v);
 extern void UiObj_SetRect(O *o, s32 a, s32 b, u32 c, u32 d);
 extern void UiObj_ShowTree(O *o);
 
@@ -84,7 +84,7 @@ void func_020e5354(O *o)
     body:
         {
             M *m = UiElement_FindById(o->f24, i);
-            if (m->t == 2) func_020b0b84(m, o->f82);
+            if (m->t == 2) UiImage_SetRelativePolygonId(m, o->f82);
             i++;
         }
     cond:

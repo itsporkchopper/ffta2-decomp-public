@@ -32,7 +32,7 @@ typedef struct {
 
 extern void MI_CpuFill8(void *, s32, s32);
 extern u32 Msg_GetString(u16, s32, s32);
-extern s32 func_020e0ea0(void);
+extern s32 UiTextPanel_GetMinimumGroupY(void);
 extern void *func_02055ab0(void *, void *);
 extern void Obj_RequestOpenById(void);
 extern void Obj_SetCurrentById(void *);
@@ -63,7 +63,7 @@ l1:
 c1:
     if (id <= 0x23b4) goto l1;
     selectionInput.u14 = 0;
-    selectionInput.u16_ = func_020e0ea0() - 0xc4;
+    selectionInput.u16_ = UiTextPanel_GetMinimumGroupY() - 0xc4;
     choiceRows->cnt = n;
     selectionInput.u1a = (n > 8) ? 8 : n;
     selectionInput.initialSelectionIndex = id = 0;

@@ -4,7 +4,7 @@ typedef struct { u8 p[0x11]; u8 f11; u8 q[2]; u16 f14; } T;
 extern G *gMapControl;
 extern T *gMapControlData;
 extern s32 Map_IsInitialized(void);
-extern s32 func_0208f268(void);
+extern s32 Map_IsUnloadedOrUninitialized(void);
 
 static inline void set1(u16 a, u8 *b)
 {
@@ -27,7 +27,7 @@ void Map_RequestLoad(u16 a, u8 *b)
 {
     s32 i;
     if (Map_IsInitialized() == 0) return;
-    if (func_0208f268() == 0) return;
+    if (Map_IsUnloadedOrUninitialized() == 0) return;
     set1(a, b);
     if (gMapControl->f5 == 4) gMapControl->f5 = 0;
     i = 0;

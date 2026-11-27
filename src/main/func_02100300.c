@@ -32,7 +32,7 @@ typedef struct {
     u8 b2c;
 } X;
 
-extern s32 func_020fc424(s32);
+extern s32 UiObj_DestroyIfClosed(s32);
 extern void func_020f5e20(s32);
 extern void func_020f5970(u16);
 extern X *func_020cb288(u16);
@@ -61,7 +61,7 @@ s32 func_02100300(W *self)
         self->b90 = 4;
         return 3;
     case 3:
-        self->fa8 = func_020fc424(self->fa8);
+        self->fa8 = UiObj_DestroyIfClosed(self->fa8);
         if (self->fa8 != 0) {
             break;
         }
@@ -90,7 +90,7 @@ s32 func_02100300(W *self)
         self->cnt--;
         return 0;
     case 5:
-        self->fac = func_020fc424(self->fac);
+        self->fac = UiObj_DestroyIfClosed(self->fac);
         if (self->fac != 0) {
             break;
         }
@@ -112,7 +112,7 @@ s32 func_02100300(W *self)
         self->b90 = 4;
         return 8;
     case 8:
-        self->fa8 = func_020fc424(self->fa8);
+        self->fa8 = UiObj_DestroyIfClosed(self->fa8);
         if (self->fa8 != 0) {
             break;
         }
@@ -124,13 +124,13 @@ s32 func_02100300(W *self)
         }
         return 9;
     case 9:
-        self->fa8 = func_020fc424(self->fa8);
+        self->fa8 = UiObj_DestroyIfClosed(self->fa8);
         if (self->fa8 != 0) {
             break;
         }
         return 0xa;
     case 10:
-        self->fb0 = func_020fc424(self->fb0);
+        self->fb0 = UiObj_DestroyIfClosed(self->fb0);
         if (self->fb0 != 0) {
             break;
         }
@@ -151,7 +151,7 @@ s32 func_02100300(W *self)
         self->cnt--;
         return 0;
     case 12:
-        self->fa8 = func_020fc424(self->fa8);
+        self->fa8 = UiObj_DestroyIfClosed(self->fa8);
         if (self->fa8 != 0) {
             break;
         }
@@ -162,7 +162,7 @@ s32 func_02100300(W *self)
         }
         return 0x10;
     case 13:
-        self->fac = func_020fc424(self->fac);
+        self->fac = UiObj_DestroyIfClosed(self->fac);
         if (self->fac != 0) {
             break;
         }
@@ -179,7 +179,7 @@ s32 func_02100300(W *self)
         }
         return 0xf;
     case 15:
-        self->fa8 = func_020fc424(self->fa8);
+        self->fa8 = UiObj_DestroyIfClosed(self->fa8);
         if (self->fa8 != 0) {
             break;
         }
@@ -205,7 +205,7 @@ s32 func_02100300(W *self)
         self->cnt--;
         return 0;
     case 18:
-        self->fa8 = func_020fc424(self->fa8);
+        self->fa8 = UiObj_DestroyIfClosed(self->fa8);
         if (self->fa8 != 0) {
             break;
         }

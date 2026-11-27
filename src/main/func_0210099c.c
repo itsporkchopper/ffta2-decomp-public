@@ -26,7 +26,7 @@ extern s32 AudioStream_GetVolumePercent(void);
 extern void AudioStream_RequestDrain(void);
 extern s32 AudioStream_IsDrainComplete(void);
 extern void AudioStream_Stop(void);
-extern s32 func_020fc424(s32);
+extern s32 UiObj_DestroyIfClosed(s32);
 
 s32 func_0210099c(W *self)
 {
@@ -55,7 +55,7 @@ s32 func_0210099c(W *self)
         }
         return 2;
     case 2:
-        self->f88 = func_020fc424(self->f88);
+        self->f88 = UiObj_DestroyIfClosed(self->f88);
         if (self->f88 != 0) {
             break;
         }
@@ -72,7 +72,7 @@ s32 func_0210099c(W *self)
         }
         return 4;
     case 4:
-        self->f8c = func_020fc424(self->f8c);
+        self->f8c = UiObj_DestroyIfClosed(self->f8c);
         if (self->f8c != 0) {
             break;
         }

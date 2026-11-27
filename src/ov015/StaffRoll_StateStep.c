@@ -24,7 +24,7 @@ extern s32 Sound_FinishCommonBankLoads(s32 a);
 extern void func_02089188(void);
 extern void func_02026e88(void);
 extern void func_02083d20(void);
-extern void func_020a2c4c(void);
+extern void UiTexture_ReleaseAll(void);
 extern void UiResource_ReleaseAllLoadRequests(void);
 extern void func_020b1950(void);
 extern void GraphicsHeap_Shutdown(void);
@@ -70,7 +70,7 @@ void StaffRoll_StateStep(StaffRollTaskAccess *self)
         func_02089188();
         func_02026e88();
         func_02083d20();
-        func_020a2c4c();
+        UiTexture_ReleaseAll();
         UiResource_ReleaseAllLoadRequests();
         func_020b1950();
         GraphicsHeap_Shutdown();

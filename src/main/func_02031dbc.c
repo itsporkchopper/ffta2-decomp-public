@@ -45,7 +45,7 @@ extern s16 data_02114774[8192];
 
 extern W4 func_ov000_01fff668(void *, s32);
 extern void func_ov000_01ffeb28(void *, void *, void *);
-extern void func_02031bf8(void *, void *, void *);
+extern void EfxElement_InitColorModulation(void *, void *, void *);
 extern void MI_CpuFill8(void *, u32, u32);
 extern s32 func_02090f08(void);
 extern s32 func_02023f9c(void);
@@ -110,7 +110,7 @@ void func_02031dbc(u8 *self0)
         func_ov000_01ffeb28(color, color, self + 0x1d0);
     }
     if (c1.b[3] == 0) return;
-    func_02031bf8(self, self + 0x50, &c2);
+    EfxElement_InitColorModulation(self, self + 0x50, &c2);
     if (c2.w != 0x10101010) {
         func_ov000_01ffeb28(&c1, &c1, &c2);
     }

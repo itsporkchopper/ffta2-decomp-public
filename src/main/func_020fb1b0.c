@@ -11,7 +11,7 @@ typedef struct { u8 p[0x10]; u16 f10; u8 pad[0xa]; u8 f1c; u8 pad2[3]; } N;
 extern void DropItemRenderer_Init(void *);
 extern u32 func_02024904(void);
 extern void Efx_WaitForHandleReadyOrAbsent(u32, DD *);
-extern void func_02024918(u32);
+extern void EfxPool_CreateInstanceFromHandle(u32);
 extern s32 Unit_TestFlagSafe(u32, u32);
 extern s32 func_020621f8(u32);
 extern void Unit_GetTilePosition(u32, u8 *, u8 *);
@@ -48,7 +48,7 @@ s32 func_020fb1b0(E *ents, s32 count, s32 flag, DD *d, void **head)
     res = 0;
     ctx = func_02024904();
     Efx_WaitForHandleReadyOrAbsent(ctx, d);
-    func_02024918(ctx);
+    EfxPool_CreateInstanceFromHandle(ctx);
     i = res;
     goto cond;
 body:

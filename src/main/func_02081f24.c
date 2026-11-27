@@ -19,7 +19,7 @@ extern s32 Efx_RequestMagicResource(s32, s32);
 extern void Efx_WaitForHandleReadyOrAbsent(s32, void *);
 extern void MI_CpuFill8(void *, s32, s32);
 extern s32 Unit_GetDirection(void *);
-extern void func_020250a8(void *, s32);
+extern void EfxPool_ApplyDirectionFlags(void *, s32);
 extern void EfxPool_CreateInstance(void *);
 extern s32 Efx_IsHandleFinishedOrAbsent(s32);
 extern s32 Battle_GetContext(void);
@@ -64,7 +64,7 @@ b0:
     w.o.f10 = (void *)BattleVisual_ApplyUnitVisualStateSequence;
     w.o.f21 = w.b0;
     w.o.f18 = (void *)BattleVisual_ApplyUnitVisualStateSequence;
-    func_020250a8(w.o.f24, Unit_GetDirection(n->f10));
+    EfxPool_ApplyDirectionFlags(w.o.f24, Unit_GetDirection(n->f10));
     EfxPool_CreateInstance(&w.o);
 l1:
     t->f0c(1);

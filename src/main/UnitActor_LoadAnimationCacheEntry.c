@@ -19,7 +19,7 @@ extern u32 func_020582e0(ActorManagerAccess *, u32, u32, u32, u32, u32);
 extern AnimationCacheEntryAccess *List_FindByKey(AnimationCacheEntryAccess *, u32);
 extern AnimationCacheEntryAccess *List_Remove(AnimationCacheEntryAccess *, AnimationCacheEntryAccess *);
 extern AnimationCacheEntryAccess *List_Prepend(AnimationCacheEntryAccess *, AnimationCacheEntryAccess *);
-extern BOOL func_02040040(SpriteAnimationAccess *);
+extern BOOL SpriteAnim_AreResourcesReady(SpriteAnimationAccess *);
 extern void func_0203f2f8(SpriteAnimationAccess *, u32);
 extern void SpriteAnim_SetPaused(SpriteAnimationAccess *, u32);
 extern void SpriteAnim_TransferRenderState(u32, SpriteAnimationAccess *, SpriteAnimationAccess *);
@@ -88,7 +88,7 @@ lbody:
         return 1;
     }
     entryReady = 0;
-    if (func_02040040(entry->animation) && projectionsReady != 0) goto l790;
+    if (SpriteAnim_AreResourcesReady(entry->animation) && projectionsReady != 0) goto l790;
     if (entry != actor->animationEntry) {
         entry->animation->animationFlags &= ~1;
     }
@@ -160,7 +160,7 @@ lcond:
     if (preloadMode != 0) {
         entry->animation->animationFlags &= ~1;
     } else {
-        if (func_02040040(entry->animation)) {
+        if (SpriteAnim_AreResourcesReady(entry->animation)) {
             if (actor->animationEntry != 0) {
                 SpriteAnim_TransferRenderState(manager->spriteManager, entry->animation, actor->animationEntry->animation);
             }

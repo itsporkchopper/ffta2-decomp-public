@@ -37,11 +37,11 @@ extern u32 ResourceLoad_Start(void *a, u32 b, void *c);
 extern void UiObj_SetRect(MenuWidgetIndexedMessageHostAccess *a, u32 b, u32 c, u32 d, u32 e);
 extern u32 Stub_ReturnZero(MenuWidgetIndexedMessageHostAccess *a, u32 b);
 extern void UiObj_ShowTree(MenuWidgetIndexedMessageHostAccess *a);
-extern void func_020e5560(u32 a);
+extern void UiWindow_DestroyRequest(u32 a);
 extern u32 MenuWidget_SubmitMessageIndexRequest(MenuWidgetIndexedMessageHostAccess *a, u32 b, u32 c);
 extern u32 MenuWidget_CreateIndexedMessageRequest(MenuWidgetIndexedMessageHostAccess *a, u32 b, u32 c);
 extern s32 func_020e5490(u32 a);
-extern void func_020e552c(u32 a);
+extern void UiSequence_RequestAdvance(u32 a);
 extern void UiTextPanel_HideById(u32 a);
 extern u32 func_020e5574(u32 a);
 extern void UiObj_HideTree(MenuWidgetIndexedMessageHostAccess *a);
@@ -91,11 +91,11 @@ u32 MenuWidget_HandleIndexedMessageHostMessage(MenuWidgetIndexedMessageHostAcces
         u32 messageId;
         window->b87 = 0;
         if (window->indexWindow != 0) {
-            func_020e5560(window->indexWindow);
+            UiWindow_DestroyRequest(window->indexWindow);
         }
         window->indexWindow = MenuWidget_SubmitMessageIndexRequest(window, window->variant, window->b85);
         if (window->messageWindow != 0) {
-            func_020e5560(window->messageWindow);
+            UiWindow_DestroyRequest(window->messageWindow);
         }
         messageId = window->indexOffsets[window->selectedIndex];
         switch (window->variant) {
@@ -129,10 +129,10 @@ u32 MenuWidget_HandleIndexedMessageHostMessage(MenuWidgetIndexedMessageHostAcces
         }
         if (window->b1) {
             if (window->indexWindow != 0) {
-                func_020e552c(window->indexWindow);
+                UiSequence_RequestAdvance(window->indexWindow);
             }
             if (window->messageWindow != 0) {
-                func_020e552c(window->messageWindow);
+                UiSequence_RequestAdvance(window->messageWindow);
                 UiTextPanel_HideById(0x20);
             }
             window->b1 = 0;
@@ -198,11 +198,11 @@ u32 MenuWidget_HandleIndexedMessageHostMessage(MenuWidgetIndexedMessageHostAcces
     case 2:
         gMenuWidgetIndexedMessageHost = 0;
         if (window->indexWindow != 0) {
-            func_020e5560(window->indexWindow);
+            UiWindow_DestroyRequest(window->indexWindow);
             window->indexWindow = 0;
         }
         if (window->messageWindow != 0) {
-            func_020e5560(window->messageWindow);
+            UiWindow_DestroyRequest(window->messageWindow);
             window->messageWindow = 0;
         }
         ResourceLoad_RequestDestroy(window->resourceLoadGroup);

@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern u32 MapCursor_GetMode(void);
-extern void func_0207244c(u8 *a);
+extern void UnitActor_ResetLinkedListColors(u8 *a);
 extern u32 UnitActor_FindUnitAtTile(u8 *a, u8 b, u8 c);
 extern void func_02090640(void);
 extern void func_020727a0(u32 a, u32 b, u32 c);
@@ -45,7 +45,7 @@ u32 func_020743ac(u32 *a, u8 *b, u32 c, u32 z, u32 *d, S *src, u8 m, u8 n)
     T *t;
 
     tk = MapCursor_GetMode();
-    func_0207244c(b + 0x1b8 + 0x9c00);
+    UnitActor_ResetLinkedListColors(b + 0x1b8 + 0x9c00);
     r6 = UnitActor_FindUnitAtTile(b + 0x1b8 + 0x9c00, m, n);
     if (r6 == 0) return 0;
     for (;;) {

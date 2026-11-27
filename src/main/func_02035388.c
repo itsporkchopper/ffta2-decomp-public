@@ -39,7 +39,7 @@ extern void func_ov000_01ffea44(void *, void *, void *, s32, s32, s32);
 extern void MTX_Identity44_(void *);
 extern s32 FX_Atan2Idx();
 extern void MTX_Concat44(void *, void *, void *);
-extern void func_020363b0(void *, void *, void *, s32);
+extern void Color_ModulateRgbaArray(void *, void *, void *, s32);
 extern void func_02036454(void *, void *, void *, s32, s32);
 extern void func_02036508(void *, void *, void *, s32, s32);
 extern void func_02036690(void *, void *, void *, s32, s32);
@@ -89,10 +89,10 @@ s32 func_02035388(O *o, I *in) {
     Graphics_SetCurrentTransformMatrix(&data_02128e9c);
     data_02128e9c = l.sv;
     if (in->b4) {
-        func_020363b0((void *)o->f28, in->v40, c, o->h18);
+        Color_ModulateRgbaArray((void *)o->f28, in->v40, c, o->h18);
     } else {
         func_02036454((void *)o->f28, (void *)p->f28, c, o->h18, iw);
-        func_020363b0(c, in->v40, c, o->h18);
+        Color_ModulateRgbaArray(c, in->v40, c, o->h18);
     }
     if (in->b5) {
         MI_CpuCopy8((void *)o->f2c, d, o->h18 << 3);

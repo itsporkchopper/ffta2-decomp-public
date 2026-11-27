@@ -38,12 +38,12 @@ typedef struct {
 extern TitleWindowContextAccess *gTitle;
 extern u16 data_ov010_02135728[];
 #define SET(id, v) UiElement_SetVisibleWithChildren(UiElement_FindById(o->sub, id), v)
-#define BR(id) w = UiElement_FindById(o->sub, id); func_020afbc0(w, gTitle->w108 & 0xff); UiElement_UpdateImagePolygonIds(w)
+#define BR(id) w = UiElement_FindById(o->sub, id); UiElement_SetOpacityWeightWithChildren(w, gTitle->w108 & 0xff); UiElement_UpdateImagePolygonIds(w)
 extern TitleLayoutRectAccess *UiElements_BuildFromLayout(void *a, u32 b, u32 c, void *d);
 extern void UiObj_SetRect(void *a, s32 b, s32 c, u32 d, u32 e);
 extern void UiObj_ShowTree(void *a);
 extern TitleElementRectAccess *UiElement_FindById(void *a, u32 b);
-extern void func_020afbc0(void *a, u32 b);
+extern void UiElement_SetOpacityWeightWithChildren(void *a, u32 b);
 extern void UiElement_UpdateImagePolygonIds(void *a);
 extern void func_020afd00(void *a, u32 b);
 extern void UiElement_SetVisibleWithChildren(void *a, u32 b);

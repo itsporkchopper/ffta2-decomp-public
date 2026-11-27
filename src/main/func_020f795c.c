@@ -58,8 +58,8 @@ extern void func_020e63cc(s32);
 extern void Inventory_AdjustQuantity(u32, s32);
 extern u32 func_020f76e4(void *);
 extern u32 func_020e6448(void);
-extern u32 func_020e5540(u32);
-extern void func_020e5560(u32);
+extern u32 UiWindow_IsRequestComplete(u32);
+extern void UiWindow_DestroyRequest(u32);
 extern void MI_CpuFill8(void *, s32, s32);
 extern u32 func_020e6010(void *);
 extern void func_020e5354(void);
@@ -300,8 +300,8 @@ s32 func_020f795c(Sx *self)
             if (func_020e6448() == 0) break;
         }
         if (self->b7f == 5) {
-            if (func_020e5540(*(u32 *)((u8 *)self + 0xdc)) == 0) break;
-            func_020e5560(*(u32 *)((u8 *)self + 0xdc));
+            if (UiWindow_IsRequestComplete(*(u32 *)((u8 *)self + 0xdc)) == 0) break;
+            UiWindow_DestroyRequest(*(u32 *)((u8 *)self + 0xdc));
             *(u32 *)((u8 *)self + 0xdc) = 0;
         }
         if (self->b7d != 0) {
@@ -312,8 +312,8 @@ s32 func_020f795c(Sx *self)
         return 0xf;
     case 17:
         if (self->b7f == 5) {
-            if (func_020e5540(*(u32 *)((u8 *)self + 0xdc)) == 0) break;
-            func_020e5560(*(u32 *)((u8 *)self + 0xdc));
+            if (UiWindow_IsRequestComplete(*(u32 *)((u8 *)self + 0xdc)) == 0) break;
+            UiWindow_DestroyRequest(*(u32 *)((u8 *)self + 0xdc));
             *(u32 *)((u8 *)self + 0xdc) = 0;
         }
         if (data_02131b7c.q->b0 == 3) {

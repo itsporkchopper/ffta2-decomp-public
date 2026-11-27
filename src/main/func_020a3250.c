@@ -21,7 +21,7 @@ extern u32 func_020a2f38(O *);
 extern u32 func_020a2f90(O *);
 extern u32 func_020a30d8(O *);
 extern u32 func_020a31e8(O *);
-extern s32 func_020a31b0(O *);
+extern s32 UiTexture_GetPixelDataSize(O *);
 extern void UiTexture_ReleasePixelAddress(O *, u32);
 extern void func_020a2dc0(O *, u32, s32);
 extern void UiTexture_ReleasePaletteAddress(void *, u32);
@@ -94,12 +94,12 @@ void func_020a3250(O *o, E *src, u32 k) {
             if (i < o->cnt) goto b3;
         }
         o->f34 = (E *)((u8 *)src + ((o->cnt << 3) + 8));
-        o->f40 = (u32)o->f34 + func_020a31b0(o);
+        o->f40 = (u32)o->f34 + UiTexture_GetPixelDataSize(o);
     }
     o->f10 = func_020a2f90(o);
     o->f11 = func_020a30d8(o);
     o->f12 = func_020a31e8(o);
-    sz = func_020a31b0(o);
+    sz = UiTexture_GetPixelDataSize(o);
     UiTexture_ReleasePixelAddress(o, k);
     func_020a2dc0(o, k, sz);
     sz = o ? o->w : 0;

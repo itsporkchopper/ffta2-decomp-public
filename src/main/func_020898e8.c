@@ -5,12 +5,12 @@ typedef struct E { u8 pad[4]; u8 f4; u8 f5; u8 f6; u8 f7; u8 pad2[0x24]; } E;
 typedef struct R { u8 pad0[4]; s32 f4; u8 pad8[0x24]; E e[1]; } R;
 
 extern s32 func_0210d9f0(u32 *p);
-extern u8 *func_0210da74(void);
+extern u8 *SaveMenu_GetWorkBuffer(void);
 extern s32 func_0210d52c(T *t, u8 *b, u32 *p);
-extern s32 func_0210d550(u8 *b);
+extern s32 SaveMenu_GetLatestDirectoryIndex(u8 *b);
 extern s32 func_0210d59c(R *r, u32 *o);
 extern void func_0210d874(R *r, s32 a, s32 b);
-extern s32 func_0210d674(R *r, s32 a);
+extern s32 SaveMenu_FindSlotPayloadIndex(R *r, s32 a);
 extern s32 func_0210d6c4(R *r);
 extern u32 func_02089700(T *t, u32 a, u32 b);
 extern void func_0210d798(u8 *e, s32 a);
@@ -38,17 +38,17 @@ s32 func_020898e8(T *t, u32 *p)
     E *q;
 
     if (func_0210d9f0(p) == 0) return 1;
-    r8 = func_0210da74();
+    r8 = SaveMenu_GetWorkBuffer();
     if (func_0210d52c(t, r8, p) == 1) return 1;
     r6 = 0;
-    r5 = func_0210d550(r8);
+    r5 = SaveMenu_GetLatestDirectoryIndex(r8);
     r7 = (R *)(r8 + r5 * 0xdc);
     if (func_0210d59c(r7, &x) == 0) {
         func_0210d874(r7, 2, r5);
         r4 = r6;
         r6 = 1;
     } else {
-        r11 = func_0210d674(r7, 2);
+        r11 = SaveMenu_FindSlotPayloadIndex(r7, 2);
         r4 = func_0210d6c4(r7);
         if (r11 >= 0) r7->e[r11].f5 = 1;
         q = &((E *)((u8 *)r7 + 0x2c))[r4];

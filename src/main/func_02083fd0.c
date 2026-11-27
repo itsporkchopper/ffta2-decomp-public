@@ -1,5 +1,5 @@
 #include "types.h"
-extern void func_02084a08(void);
+extern void MsgGroup_PollAllPendingLoads(void);
 extern s32 Scene_GetCurrentId(void);
 extern s32 Scene_GetSubmode(void);
 extern void func_020a4c2c();
@@ -9,7 +9,7 @@ extern void func_020aa33c(void);
 extern void func_020e66c4(void);
 void func_02083fd0(void)
 {
-    func_02084a08();
+    MsgGroup_PollAllPendingLoads();
     switch (Scene_GetCurrentId()) {
     default:
         func_020a4c2c(0);

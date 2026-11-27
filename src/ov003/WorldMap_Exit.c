@@ -52,7 +52,7 @@ extern void *data_0212f280;
 extern void UiObj_RequestDestroy(void *);
 extern void UiTexture_Release(void *);
 extern void Mem_Free(void *);
-extern void func_020e0f6c(void);
+extern void UiTextPanel_ReleaseGroup(void);
 extern s32 UiObj_TestRegistryAbsence(s32);
 extern void WorldMap_ReleaseListedEffects(void);
 extern void Task_Kill(void *);
@@ -61,7 +61,7 @@ extern void WorldMap_DestroyAreaLabel(void);
 extern void func_02026e88(void);
 extern void func_02083d20(void);
 extern void UiResource_FreeLoadedData(void *);
-extern void func_020a2c4c(void);
+extern void UiTexture_ReleaseAll(void);
 extern void UiResource_ReleaseAllLoadRequests(void);
 extern void func_020b1950(void);
 extern void SystemData_FreeTable(s32);
@@ -94,7 +94,7 @@ void WorldMap_Exit(Self *self)
         gWorldMap->fe8 = 0;
     }
     Mem_Free(gWorldMap->f8370);
-    func_020e0f6c();
+    UiTextPanel_ReleaseGroup();
     r5 = 1;
     r6 = 0;
     for (;;) {
@@ -119,7 +119,7 @@ void WorldMap_Exit(Self *self)
     UiResource_FreeLoadedData(gWorldMap->f18c);
     UiResource_FreeLoadedData(data_0212f280);
     data_0212f280 = 0;
-    func_020a2c4c();
+    UiTexture_ReleaseAll();
     UiResource_ReleaseAllLoadRequests();
     func_020b1950();
     SystemData_FreeTable(8);

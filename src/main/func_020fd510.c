@@ -38,9 +38,9 @@ extern s32 Stub_ReturnZero(void *o, s32 a);
 extern s32 func_020e5490(u32 a);
 extern s32 func_020fd3bc(O *o);
 extern s32 func_020fd318(O *o);
-extern void func_020e552c(u32 a);
-extern s32 func_020e5540(u32 a);
-extern void func_020e5560(u32 a);
+extern void UiSequence_RequestAdvance(u32 a);
+extern s32 UiWindow_IsRequestComplete(u32 a);
+extern void UiWindow_DestroyRequest(u32 a);
 extern void ResourceLoad_RequestDestroy(u32 a);
 s32 func_020fd510(O *o, M *m)
 {
@@ -96,14 +96,14 @@ s32 func_020fd510(O *o, M *m)
         case 4:
             if (func_020fd3bc(o) != 0) {
                 if (func_020fd318(o) == 0) {
-                    func_020e552c(o->f120);
+                    UiSequence_RequestAdvance(o->f120);
                     o->b7c = 5;
                 }
             }
             break;
         case 5:
-            if (func_020e5540(o->f120) != 0) {
-                func_020e5560(o->f120);
+            if (UiWindow_IsRequestComplete(o->f120) != 0) {
+                UiWindow_DestroyRequest(o->f120);
                 o->f120 = 0;
                 o->b7c = 6;
             }

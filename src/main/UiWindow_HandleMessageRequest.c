@@ -60,14 +60,14 @@ typedef struct {
     u32 pad3;
 } L;
 
-extern void func_020e52fc(O *o);
+extern void UiWindow_ResetRequestState(O *o);
 extern void MI_CpuCopy8(void *src, void *dst, s32 n);
 extern s32 Obj_GetStateById(s32 h);
 extern s32 Obj_GetChoiceIndexById(s32 h);
 extern void UiObj_CallHandler(u32 a, void *r);
 extern void func_020e2534(O *o);
-extern void func_020e24e0(O *o);
-extern void func_020e1cc0(s32 h);
+extern void UiWindow_FinalizeMessageRequest(O *o);
+extern void Obj_RequestCloseIfNeeded(s32 h);
 extern void Obj_RequestCloseById(s32 h);
 extern void Obj_DestroyById(s32 *h);
 extern s32 Touch_GetFlags(void);
@@ -75,7 +75,7 @@ extern void func_020e605c(O *o, u16 v);
 extern s32 func_020e5490(O *o);
 extern u32 Pad_GetPressed(void);
 extern s32 Touch_GetPos(u8 *a, u8 *b);
-extern void func_020e552c(O *o);
+extern void UiSequence_RequestAdvance(O *o);
 
 s32 UiWindow_HandleMessageRequest(O *o, M *m)
 {
@@ -86,7 +86,7 @@ s32 UiWindow_HandleMessageRequest(O *o, M *m)
     switch (m->cmd) {
     case 1:
         d = m->d;
-        func_020e52fc(o);
+        UiWindow_ResetRequestState(o);
         o->fac = 0xffff;
         MI_CpuCopy8(d, o->fb8, 0x24);
         o->fdc = -1;
@@ -169,7 +169,7 @@ s32 UiWindow_HandleMessageRequest(O *o, M *m)
                 if (r != 5 && r != 6) {
                     goto e2;
                 }
-                func_020e24e0(o);
+                UiWindow_FinalizeMessageRequest(o);
             e2:;
             }
             break;
@@ -187,7 +187,7 @@ s32 UiWindow_HandleMessageRequest(O *o, M *m)
                             }
                         }
                         if (v & o->fae) {
-                            func_020e552c(o);
+                            UiSequence_RequestAdvance(o);
                         }
                     }
                 }
@@ -196,7 +196,7 @@ s32 UiWindow_HandleMessageRequest(O *o, M *m)
         break;
     case 6:
         if (!o->fe0_0) {
-            func_020e1cc0(o->fdc);
+            Obj_RequestCloseIfNeeded(o->fdc);
         }
         break;
     case 2:

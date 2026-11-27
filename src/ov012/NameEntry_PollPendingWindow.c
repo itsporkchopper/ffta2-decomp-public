@@ -9,8 +9,8 @@ typedef struct {
     void *f1f8;
 } O;
 
-extern s32 func_020e5540(void);
-extern void func_020e5560(void *);
+extern s32 UiWindow_IsRequestComplete(void);
+extern void UiWindow_DestroyRequest(void *);
 extern void NameEntry_RequestWindowDestruction(O *);
 extern void NameEntry_SetInputBlocked(O *, u32);
 
@@ -18,8 +18,8 @@ void NameEntry_PollPendingWindow(O *o)
 {
     if (o->f84 != 3) return;
     if (o->f1f8 == 0) return;
-    if (func_020e5540() == 0) return;
-    func_020e5560(o->f1f8);
+    if (UiWindow_IsRequestComplete() == 0) return;
+    UiWindow_DestroyRequest(o->f1f8);
     o->f1f8 = 0;
     if (o->f8a == 0) {
         NameEntry_RequestWindowDestruction(o);

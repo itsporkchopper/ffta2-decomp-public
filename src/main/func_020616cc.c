@@ -58,7 +58,7 @@ extern void func_0205dac0(P *p, u8 *buf, s32 x, s32 y, s32 z);
 extern void func_0206087c(s32 a, P *p, u8 *buf, s32 d, C *c);
 extern void UnitActor_QueueStateAnimation(s32 a, P *p, s32 b);
 extern s32 UnitActor_IsQueueEmptyByUnit(u8 *a, s32 b);
-extern void func_0205cca8(P *p);
+extern void UnitActor_SyncTilePlacementFromWorldPosition(P *p);
 
 s32 func_020616cc(s32 a, s32 b, s32 c, s32 d, s32 p5, s32 p6, s32 p7, C *cb)
 {
@@ -172,6 +172,6 @@ w3:
         }
     }
     func_02090640();
-    if (func_020c37a8(b) != 0) func_0205cca8(p);
+    if (func_020c37a8(b) != 0) UnitActor_SyncTilePlacementFromWorldPosition(p);
     return r6;
 }

@@ -4,7 +4,7 @@ typedef struct { u32 f0; u32 f4; R d; R s; u16 f18; u8 f1a; u8 f1b; u8 f1c; u8 p
 typedef struct { u8 pad[7]; u8 f7; u8 pad2[4]; u16 fc; } O;
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern R *UiTexture_GetRect(O *o, u32 i);
-extern void func_020a42d0(O *o, B *b, u32 c, u32 d);
+extern void UiTexture_DrawTexturedQuad(O *o, B *b, u32 c, u32 d);
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
@@ -50,7 +50,7 @@ body:
     b.d.h = H;
     b.d.y = y - d->y;
     }
-    func_020a42d0(o, &b, a4, 0);
+    UiTexture_DrawTexturedQuad(o, &b, a4, 0);
     i++;
 cond:
     if (i < (n / 2)) goto body;

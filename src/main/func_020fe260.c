@@ -33,7 +33,7 @@ extern void SndPlayer_Start(void *a, u32 b);
 extern O *func_020fd914(u32 a);
 extern void func_020fdfdc(O *o);
 extern void func_020f5618(u32 a);
-extern O *func_020fc424(O *o);
+extern O *UiObj_DestroyIfClosed(O *o);
 extern void UiObj_HideTree(void *o);
 extern u32 Pad_GetPressed(void);
 extern u32 Touch_GetFlags(void);
@@ -113,12 +113,12 @@ s32 func_020fe260(O *o, M *m)
         if (o->h8a < 0x96) o->h8a++;
         if (((s32)(*(u32 *)&o->f8c << 30) >> 31) == 0) break;
         if (o->h88 != 0) o->h88--;
-        o->f90 = func_020fc424(o->f90);
+        o->f90 = UiObj_DestroyIfClosed(o->f90);
         if (o->f90 != 0) break;
         a = 0;
         goto c1;
     b1:
-        o->f94[a] = func_020fc424(o->f94[a]);
+        o->f94[a] = UiObj_DestroyIfClosed(o->f94[a]);
         if (o->f94[a] != 0) goto d1;
         a++;
     c1:

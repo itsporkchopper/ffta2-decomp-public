@@ -9,7 +9,7 @@ extern u32 *func_020a0c74(void);
 extern void func_020efae0(u32 a, void *b, u32 c, void *d);
 extern u32 func_020f1a04(void);
 extern R *func_020f1a50(u32 i);
-extern s32 func_0210a3d0(u16 id);
+extern s32 ItemMenu_GetItemCategory(u16 id);
 extern void Array_SortRecordsWithWorkspace(void *a, void *b, s32 c, s32 d, void *e);
 extern s32 func_021084e8(u16 *a, u16 *b);
 
@@ -68,7 +68,7 @@ s32 ItemMenu_BuildItemList(u16 *itemIds, u32 categoryIndex)
         b4:
         {
             R *inventoryEntry = func_020f1a50(i);
-            if (inventoryEntry->quantity > 0 && categoryIndex == func_0210a3d0(inventoryEntry->itemId)) {
+            if (inventoryEntry->quantity > 0 && categoryIndex == ItemMenu_GetItemCategory(inventoryEntry->itemId)) {
                 { itemIds[itemCount] = inventoryEntry->itemId; itemCount = (u8)(itemCount + 1); }
             }
             i++;

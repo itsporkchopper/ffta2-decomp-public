@@ -5,10 +5,10 @@ typedef struct { u32 f0; List *list; Obj *cur; } G;
 extern G gObjManager;
 extern Obj *Obj_FindById(s32 id);
 
-extern void func_0204eabc(Obj *o);
+extern void Obj_RequestClose(Obj *o);
 void Obj_RequestCloseById(s32 id)
 {
     Obj *o = Obj_FindById(id);
     if (o == 0) return;
-    func_0204eabc(o);
+    Obj_RequestClose(o);
 }

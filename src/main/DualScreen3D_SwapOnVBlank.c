@@ -5,8 +5,8 @@ typedef struct { u8 pad[0x48]; u8 f48; u8 f49; } H;
 typedef struct { u32 d; u8 pad[8]; u16 c; } Sub;
 extern G gDualScreen3D;
 extern H gDualScreen3DRenderState;
-extern s32 func_ov000_01ffb4fc(void);
-extern void func_ov000_01ffb50c(s32);
+extern s32 Graphics_GetBufferSwapPending(void);
+extern void Graphics_SetBufferSwapPending(s32);
 extern void OS_SpinWait(s32);
 extern void GX_SetBankForSubBG(s32);
 extern void GX_SetBankForSubOBJ(s32);
@@ -24,8 +24,8 @@ void DualScreen3D_SwapOnVBlank(void)
     vc = *(vu16 *)0x4000006;
     if (vc <= 0xc1) OS_SpinWait(0x310);
     if ((*(vu32 *)0x4000600 & 0x8000000) != 0) return;
-    if (func_ov000_01ffb4fc() == 0) return;
-    func_ov000_01ffb50c(0);
+    if (Graphics_GetBufferSwapPending() == 0) return;
+    Graphics_SetBufferSwapPending(0);
     if (gDualScreen3D.f4 != 0 && (gDualScreen3D.f14 & 1) == 0) {
         *(vu16 *)0x4000304 |= 0x8000;
         GX_SetBankForSubBG(4);

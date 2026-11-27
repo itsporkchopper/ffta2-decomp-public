@@ -32,7 +32,7 @@ typedef struct { u32 pad[12]; void *f30; } G1;
 extern G1 gUiWindows;
 extern const u8 data_0211e080[];
 
-extern void func_020e52fc(void *o);
+extern void UiWindow_ResetRequestState(void *o);
 extern void MI_CpuCopy8(void *src, void *dst, s32 n);
 extern void *ResourceLoad_Start(void *a, s32 b, void *c);
 extern void ResourceLoad_RequestDestroy(void *p);
@@ -51,7 +51,7 @@ u32 func_020dcb84(O *o, Msg *m)
 {
     switch (m->f0) {
     case 1:
-        func_020e52fc(o);
+        UiWindow_ResetRequestState(o);
         MI_CpuCopy8(m->f4, &o->fb4, 8);
         o->t.b0 = 1;
         o->t.b1 = 0xff;

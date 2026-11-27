@@ -101,7 +101,7 @@ extern u16 *Unit_GetProperty(void *, s32);
 extern void *func_020a0c74(void);
 extern void func_020efae0(void *, void *, s32, void *);
 extern s32 Inventory_GetOwnedCount(s32);
-extern s32 func_0210a3d0(u32);
+extern s32 ItemMenu_GetItemCategory(u32);
 extern void func_020b3be0(void *, s32, s32, s32);
 extern s32 func_0210aa3c(void);
 extern void ItemMenu_SetEquipmentListState(s32);
@@ -267,7 +267,7 @@ c_outer:
     {
         s32 categoryIndex = data_0211e82c.savedCategoryIndex;
         if (categoryIndex == 9) {
-            categoryIndex = func_0210a3d0(equippedItemId);
+            categoryIndex = ItemMenu_GetItemCategory(equippedItemId);
             if (categoryIndex == 9 || data_02132410.listState->categoryDisabled[categoryIndex] == 1) {
                 categoryIndex = 0;
                 r4 = 0;

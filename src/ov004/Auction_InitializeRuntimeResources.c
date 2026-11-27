@@ -28,7 +28,7 @@ extern u32 SaveData_GetByteVariable(s32 a);
 extern u32 Task_Create(s32 a, void *b, s32 c, s32 d);
 extern void func_02083fd0(void);
 extern void Scene_DrawUiTask(void);
-extern void func_ov000_01ffb4f0(void);
+extern void GraphicsTransferQueue_FreeDeferredSourcesTask(void);
 extern void Scene3D_SetupProjection(void);
 extern void Efx_UpdateFrameTask(void);
 extern void UiObj_UpdateRootTreesTask(void);
@@ -106,7 +106,7 @@ void Auction_InitializeRuntimeResources(u8 *self)
     W32(0xc8) = SaveData_GetByteVariable(0x16);
     W32(0) = Task_Create(6, func_02083fd0, 0, 0xa9);
     W32(4) = Task_Create(6, Scene_DrawUiTask, 0, 0xad);
-    W32(8) = Task_Create(6, func_ov000_01ffb4f0, 0, 0xb0);
+    W32(8) = Task_Create(6, GraphicsTransferQueue_FreeDeferredSourcesTask, 0, 0xb0);
     W32(0xc) = Task_Create(6, Scene3D_SetupProjection, 0, 0xab);
     W32(0xd5c) = W32(0xc);
     W32(0x10) = Task_Create(6, Efx_UpdateFrameTask, 0, 0xa8);

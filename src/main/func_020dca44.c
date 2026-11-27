@@ -26,9 +26,9 @@ extern const u8 data_0211e070[];
 extern void func_020dca18(void *o);
 
 extern u32 func_020e51f0(void *a, const void *b);
-extern void func_020e5d28(void *o, void *p, s32 n);
+extern void UiSequence_SetCommandBuffer(void *o, void *p, s32 n);
 extern void UiSequence_AppendCommand(void *o, s32 k, u32 v);
-extern u32 func_020e5274(void *a, s32 b);
+extern u32 ResourceLoad_GetPayloadByIndex(void *a, s32 b);
 extern void UiObj_SetRect(void *o, u16 a, u16 b, s32 c, u16 d);
 extern void UiObj_ShowTree(void *o);
 
@@ -48,13 +48,13 @@ void func_020dca44(O *o)
     r->bf = 0;
     r->f10 = &o->fb4;
     }
-    func_020e5d28(o, (u8 *)o + 0xbc, 0x18);
+    UiSequence_SetCommandBuffer(o, (u8 *)o + 0xbc, 0x18);
     if (o->fb4 == 0) {
         v = 0x5a;
     } else {
         v = 0x3c;
     }
-    t = func_020e5274(o->fb0, 1);
+    t = ResourceLoad_GetPayloadByIndex(o->fb0, 1);
     o->f1a0 = t;
     o->h1a4 = 0;
     o->h1a6 = 0x1e;

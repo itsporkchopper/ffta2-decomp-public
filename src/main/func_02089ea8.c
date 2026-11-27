@@ -18,7 +18,7 @@ typedef struct Q { u32 w[3]; u16 h10; u16 h12; } Q;
 extern P *func_020bcb88(void);
 extern F *func_020bca7c(void);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern u32 func_020e0ea0(s32);
+extern u32 UiTextPanel_GetMinimumGroupY(s32);
 extern u32 Msg_GetString(u32 a, u32 b, u32 c);
 extern u32 func_02055ab0(B *b, A *a);
 extern void Obj_SetCurrentById(u32 h);
@@ -56,7 +56,7 @@ s32 func_02089ea8(T *t, u16 b)
     bb.f8 = 1;
     bb.fc = 3;
     bb.h14 = 0;
-    bb.h16 = func_020e0ea0(0) - 0xd4;
+    bb.h16 = UiTextPanel_GetMinimumGroupY(0) - 0xd4;
     a.w[0] = Msg_GetString(0x23c4, 0, 0);
     a.h[0] = 0;
     a.w[1] = Msg_GetString(0x2399, 0, 0);

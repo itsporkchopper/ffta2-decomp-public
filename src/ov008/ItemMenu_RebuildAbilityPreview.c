@@ -93,7 +93,7 @@ extern void UiImage_SetTexture();
 extern void UiImage_QueueTextureUpload();
 extern void UiImage_SetPaletteIndex();
 extern void UiText_SetString();
-extern s32 func_020e0ea0();
+extern s32 UiTextPanel_GetMinimumGroupY();
 extern void UiObj_SetRect();
 extern void UiList_InitHitRects();
 
@@ -154,7 +154,7 @@ cond:
     d = (D *)UiElement_FindById(o->f24, 0x14);
     UiText_SetString(d, a->t[0].f0, 0);
     i = o->f22;
-    UiObj_SetRect(o, o->f1c, (s16)(func_020e0ea0(0) - i - 1), o->f20, i);
+    UiObj_SetRect(o, o->f1c, (s16)(UiTextPanel_GetMinimumGroupY(0) - i - 1), o->f20, i);
     UiList_InitHitRects(o->f7c, o->f8c, 0xffff, 0);
     if (o->f7c != 0) o->f7c->flags |= 0x400;
     if (o->f7c != 0) o->f7c->flags &= ~0x20;

@@ -13,7 +13,7 @@ extern u32 Unit_GetNthWeapon(u32 a, u32 b);
 extern s32 func_02045f50(u8 *buf, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, s32 g, s32 h);
 extern s32 func_020c0300(u32 a, u32 b, u32 x, u32 y);
 extern s32 func_020c09ec(u8 *q, u32 x, u32 y, u32 n);
-extern s32 func_020c0934(u8 *p, s32 n, u32 a);
+extern s32 Unit_FootprintIntersectsTileList(u8 *p, s32 n, u32 a);
 extern s32 func_02048c08(u32 a, u32 b);
 extern Inf *ItemData_GetRecord(u32 id);
 extern s32 func_020ed764(u32 a, u32 b, u32 x, u32 y, u32 px, u32 py, u32 f5, Res *r, u32 z);
@@ -70,7 +70,7 @@ jb:
     if (func_020c0300(s->f0, a, ((Pr *)base1)[j].x, r7->y) == 0) goto next;
     if (func_020c09ec(q, r7->x, r7->y, lim) == 0) goto next;
     m = func_02045f50(bb, s->f0, id, a, 1, r7->x, r7->y, (s8)p->x, (s8)p->y);
-    if (func_020c0934(bb, m, c) == 0) goto next;
+    if (Unit_FootprintIntersectsTileList(bb, m, c) == 0) goto next;
     if (func_02048c08(id, a) != 0) {
         Inf *o = ItemData_GetRecord(id);
         if (func_020ed764(s->f0, c, r7->x, r7->y, p->x, p->y, o->f5, &res, 0) == 0) goto next;

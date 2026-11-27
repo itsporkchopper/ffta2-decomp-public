@@ -85,7 +85,7 @@ extern void UiImage_SetTexture(void *, void *);
 extern void UiImage_QueueTextureUpload(void *, s32, void *, s32);
 extern void UiImage_SetPaletteIndex(void *, u32);
 extern void UiText_SetString(void *, u32, s32);
-extern s32 func_020e0ea0(s32);
+extern s32 UiTextPanel_GetMinimumGroupY(s32);
 extern void UiObj_SetRect(void *, s16, s16, u16, u16);
 extern void UiList_RebuildHitRects(void *, void *, s32, s32);
 
@@ -171,7 +171,7 @@ cond:
     UiImage_SetPaletteIndex(p, ((Tab *)tab)->b80);
     UiText_SetString(UiElement_FindById(self->x24, 0x14), *(u32 *)(tab + 0x6a0), 0);
     r4 = self->h22;
-    UiObj_SetRect(self, self->h1c, func_020e0ea0(0) - r4 - 1, self->h20, r4);
+    UiObj_SetRect(self, self->h1c, UiTextPanel_GetMinimumGroupY(0) - r4 - 1, self->h20, r4);
     UiList_RebuildHitRects(self->rec, self->x88, 0xffff, 0);
     return 0;
 }

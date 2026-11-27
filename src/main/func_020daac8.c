@@ -27,7 +27,7 @@ typedef struct { s32 f0; s32 f4; void *f8; } Cfg;
 extern const Ids data_0211afdc;
 extern void MI_CpuFill8(void *, s32, s32);
 extern s32 UiObj_CallHandler(s32, Cfg *);
-extern void func_020e5d1c(O *, Cmd *, s32);
+extern void UiSequence_SetCommands(O *, Cmd *, s32);
 extern void UiObj_SetRect(O *, s32, s32, s32, s32);
 extern void UiObj_ShowTree(O *);
 
@@ -138,7 +138,7 @@ c4:
             o->a3.h24 = h;
         }
     }
-    func_020e5d1c(o, o->cmds, o->cnt);
+    UiSequence_SetCommands(o, o->cmds, o->cnt);
     UiObj_SetRect(o, 0, 0, 0x100, 0xc0);
     UiObj_ShowTree(o);
 }

@@ -1,7 +1,7 @@
 #include "types.h"
 extern void Heap_FreeById(s32, void *);
 extern s32 Heap_AllocById(s32, s32);
-extern void func_020a169c(u32, s32, s32, s32);
+extern void GraphicsTransfer_QueuePaletteBuffer(u32, s32, s32, s32);
 extern u8 data_0211c9a0[];
 extern s32 data_0211c9a8;
 extern u8 data_0212e4b0[];
@@ -14,5 +14,5 @@ void func_02084284(void){
     *(volatile s32 *)&data_0211c9a8 = r;
     count = ((volatile u8 *)data_0212e4b0)[0];
     target = *(volatile u32 *)(data_0212e4b0 + 0x14);
-    func_020a169c(target, r, count << 5, 0);
+    GraphicsTransfer_QueuePaletteBuffer(target, r, count << 5, 0);
 }

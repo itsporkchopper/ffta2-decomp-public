@@ -6,12 +6,12 @@ extern G gObjManager;
 extern Obj *Obj_FindById(s32 id);
 
 struct Obj { u8 pad[0x268]; s32 f268; u32 pad2; u32 fl : 1; };
-extern void func_0204eabc(Obj *o);
+extern void Obj_RequestClose(Obj *o);
 void func_02053754(s32 *p)
 {
     Obj *o = Obj_FindById(*p);
     if (o == 0) return;
-    func_0204eabc(o);
+    Obj_RequestClose(o);
     o->fl = 1;
     o->f268 = (s32)p;
 }

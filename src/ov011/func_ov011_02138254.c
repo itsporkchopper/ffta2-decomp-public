@@ -32,8 +32,8 @@ extern void UiText_SetString(void *, u32, s32);
 extern void UiElement_SetVisibleWithChildren(void *, u8);
 extern u32 AbilityProgress_GetDisplayValue(u32);
 extern void UiNumber_SetValue(void *, s32, u32);
-extern void func_020afc1c(void *, u8);
-extern void func_020afcdc(void *, u32);
+extern void UiElement_SetDimmedWithChildren(void *, u8);
+extern void UiElement_SetAssociatedImageWidthPercent(void *, u32);
 
 s32 func_ov011_02138254(Self *self, void *a, s32 b, s32 c) {
     Ent *e = (Ent *)(self->tab + 0x84 + c * 12);
@@ -51,13 +51,13 @@ s32 func_ov011_02138254(Self *self, void *a, s32 b, s32 c) {
     UiElement_SetVisibleWithChildren(o, t);
     if (t != 0) {
         UiNumber_SetValue(o, 0, AbilityProgress_GetDisplayValue(e->lo));
-        func_020afc1c(o, e->f17);
+        UiElement_SetDimmedWithChildren(o, e->f17);
     }
     o = UiElement_FindById(a, 8);
     UiElement_SetVisibleWithChildren(o, t);
     if (t != 0) {
-        func_020afcdc(o, e->mid);
-        func_020afc1c(o, e->f17);
+        UiElement_SetAssociatedImageWidthPercent(o, e->mid);
+        UiElement_SetDimmedWithChildren(o, e->f17);
     }
     o = UiElement_FindById(a, 0xd);
     o->b22 = e->f16;

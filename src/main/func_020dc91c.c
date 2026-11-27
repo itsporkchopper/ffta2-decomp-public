@@ -14,7 +14,7 @@ typedef struct {
 extern const u8 data_0211df10[];
 
 extern void func_020e5d14(void *o, s32 v);
-extern void func_020e5d1c(void *o, const void *p, s32 n);
+extern void UiSequence_SetCommands(void *o, const void *p, s32 n);
 extern void func_020e5354(void *o);
 extern P *UiElement_FindById(void *p, s32 v);
 
@@ -23,7 +23,7 @@ void func_020dc91c(O *o)
     P *p;
 
     func_020e5d14(o, 0);
-    func_020e5d1c(o, data_0211df10, 4);
+    UiSequence_SetCommands(o, data_0211df10, 4);
     func_020e5354(o);
     switch (o->fac) {
     case 0:

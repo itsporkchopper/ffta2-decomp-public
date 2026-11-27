@@ -12,7 +12,7 @@ typedef struct {
 extern u32 data_0211bfb8;
 extern s32 FX_ModS32(s32, s32);
 extern s32 Heap_AllocById(s32, s32);
-extern void func_020a169c(u32, s32, s32, s32);
+extern void GraphicsTransfer_QueuePaletteBuffer(u32, s32, s32, s32);
 extern void GraphicsTransfer_QueueBuffer(u32, u32, s32, s32);
 extern u8 func_020301b4(u16);
 
@@ -30,7 +30,7 @@ s32 func_02036df0(N *n) {
     n->bc = Heap_AllocById(3, s);
     r = n->bc;
     if (r == -1) return 0;
-    func_020a169c(n->b4, r, s, 1);
+    GraphicsTransfer_QueuePaletteBuffer(n->b4, r, s, 1);
     n->b4 = 0;
     if (n->a0 != 8) {
         sz = n->a4 * n->a6;

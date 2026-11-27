@@ -5,7 +5,7 @@ extern struct { u8 pad[0xc]; s32 fc; u8 pad2[4]; s32 f14; } data_02130174;
 extern G5 data_02130510;
 extern s16 data_0211d2bc[];
 extern void func_020ada80(void);
-extern s32 func_020a5e30(s32, void *, s32);
+extern s32 Array_ContainsPointer(s32, void *, s32);
 extern void func_020a5e60(s32);
 extern void func_020a5dec(void *);
 extern s32 Unit_GetProperty(s32, s32);
@@ -50,7 +50,7 @@ s32 func_020ac1bc(s32 a, s32 *buf, s32 c) {
     func_020ada80();
     switch (a) {
     case 6:
-        if (func_020a5e30(data_02130510.e[0].id, buf, 9) == 0) {
+        if (Array_ContainsPointer(data_02130510.e[0].id, buf, 9) == 0) {
             func_020a5e60(data_02130510.e[0].id);
         }
         func_020a5dec(buf);
@@ -74,7 +74,7 @@ s32 func_020ac1bc(s32 a, s32 *buf, s32 c) {
         data_02130510.f1c4 = 0;
         break;
     case 5:
-        if (func_020a5e30(data_02130510.e[8].id, buf, 9) == 0) {
+        if (Array_ContainsPointer(data_02130510.e[8].id, buf, 9) == 0) {
             func_020a5e60(data_02130510.e[8].id);
         }
         func_020a5dec(buf);

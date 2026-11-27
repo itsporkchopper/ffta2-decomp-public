@@ -4,7 +4,7 @@ typedef struct { u32 a; u8 *p; u8 *q; } G;
 extern G gAuction;
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void UiObj_RestoreRenderCounters(void *self);
-extern void func_020a42d0(u32 a, void *b, u32 c, s32 d);
+extern void UiTexture_DrawTexturedQuad(u32 a, void *b, u32 c, s32 d);
 
 typedef struct {
     u32 a;
@@ -53,7 +53,7 @@ void Auction_DrawDecimalDigits(u8 *self, s16 x, s32 pal, u32 tile, s32 value, s3
         s.h = (t / 64) * 8;
         s.c = x;
         UiObj_RestoreRenderCounters(self);
-        func_020a42d0(*(u32 *)(gAuction.q + 0x4c), &s, oam, 1);
+        UiTexture_DrawTexturedQuad(*(u32 *)(gAuction.q + 0x4c), &s, oam, 1);
         x = (s16)(x - 8);
         idx++;
         cnt--;

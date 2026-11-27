@@ -57,7 +57,7 @@ extern s32 Unit_GetProperty(void *, s32);
 extern s32 func_020bc1e8(void *);
 extern void *Msg_GetString(u16, s32, s32);
 extern s32 Unit_SummarizeAbilityGroupLearning(void *, u8, u16 *);
-extern PartyMenuAbilityGroupEligibilityAccess *func_020cb02c(s32);
+extern PartyMenuAbilityGroupEligibilityAccess *AbilityGroup_GetData(s32);
 extern void AbilityGroup_CopyUnitMask(void *, void *);
 extern s32 BitArray_Test(void *, s32);
 extern void UiList_ConfigureGrid(PartyMenuAbilityGroupGridAccess *, s16, s32, s32);
@@ -68,7 +68,7 @@ extern void ItemInfo_ShowAbilityCategory(u32);
 extern void ItemInfo_SetAbilityCategory(u32);
 extern u8 *UiElement_FindById(void *, s32);
 extern void UiText_SetString(void *, void *, s32);
-extern s32 func_020e0ea0(s32);
+extern s32 UiTextPanel_GetMinimumGroupY(s32);
 extern void UiObj_SetRect(void *, s16, s16, u16, u16);
 extern void UiList_RebuildHitRects(PartyMenuAbilityGroupGridAccess *, void *, s32, s32);
 
@@ -162,7 +162,7 @@ body:
         if (i == 0x56 && includeExtraGroup != 0) {
             goto next;
         }
-        groupRecord = func_020cb02c(i);
+        groupRecord = AbilityGroup_GetData(i);
         AbilityGroup_CopyUnitMask((u8 *)groupRecord + 4, unitMask);
         if (BitArray_Test(unitMask, unitMaskIndex) == 0 && !groupRecord->fl4) {
             goto next;
@@ -248,7 +248,7 @@ done2:
     }
     {
         u16 windowHeight = self->windowHeight;
-        s16 y = func_020e0ea0(0) - windowHeight - 1;
+        s16 y = UiTextPanel_GetMinimumGroupY(0) - windowHeight - 1;
         UiObj_SetRect(self, self->windowX, y, self->windowWidth, windowHeight);
     }
     UiList_RebuildHitRects(self->listChild, self->x88, 0xffff, 0);

@@ -37,7 +37,7 @@ typedef struct {
 extern s32 Text_GetLineWidth(void *, s32);
 extern u8 *UiElement_FindById(void *, s32);
 extern s32 UiElement_GetLayoutRelativeX(void);
-extern s32 func_020e0ea0(s32);
+extern s32 UiTextPanel_GetMinimumGroupY(s32);
 extern void UiObj_SetRect(void *, s16, s16, u16, u16);
 extern void UiList_RebuildHitRects(void *, void *, s32, s32);
 
@@ -96,7 +96,7 @@ cond:
         x = rowWidth + (s16)(layoutBaseX + elementRelativeX - referenceX);
     }
     {
-        s32 bottomBoundary = func_020e0ea0(0);
+        s32 bottomBoundary = UiTextPanel_GetMinimumGroupY(0);
         UiObj_SetRect(self, (s16)(0x100 - x), (s16)(bottomBoundary - height - 1), self->width, height);
     }
     UiList_RebuildHitRects(self->listChild, self->x88, 0xffff, 0);

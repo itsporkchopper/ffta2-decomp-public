@@ -4,7 +4,7 @@ extern void SystemData_FreeTable(s32 a);
 extern void MsgGroup_Unload(s32 a);
 extern s32 Scene_GetSubmode(void);
 extern void func_0204bce8(s32 a);
-extern void func_020a2c4c(void);
+extern void UiTexture_ReleaseAll(void);
 extern void UiResource_ReleaseAllLoadRequests(void);
 extern void func_020b1950(void);
 
@@ -21,7 +21,7 @@ void func_02088618(void)
     if (Scene_GetSubmode() == 7) {
         func_0204bce8(0);
     }
-    func_020a2c4c();
+    UiTexture_ReleaseAll();
     UiResource_ReleaseAllLoadRequests();
     func_020b1950();
 }

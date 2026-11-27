@@ -47,7 +47,7 @@ extern s32 HitRects_HasOtherHitAt(u8 *, u32, u32);
 extern s32 HitRects_FindFilteredIndexAt(u8 *, u32, u32, u32);
 extern void Sound_PlayMenuEffect(u32);
 extern void func_02051d2c(S *, s32);
-extern void func_02051684(S *);
+extern void Obj_RefreshListGlyphUploads(S *);
 extern s32 _s32_div_f(s32, s32);
 
 void func_02051d68(S *s0)
@@ -244,7 +244,7 @@ top:
         if (r0 == 0) return;
         if ((u32)r0 > 1) {
             func_02051d2c(s, (s16)((b1 - s->b68e) << 4));
-            func_02051684(s);
+            Obj_RefreshListGlyphUploads(s);
         }
         s->h900 = s->b68f;
         s->h902 = s->h900;
@@ -260,7 +260,7 @@ top:
             } else {
                 s->f688 = 0x10;
                 s->f690 = 2;
-                func_02051684(s);
+                Obj_RefreshListGlyphUploads(s);
             }
             s->h900 = s->b68f;
             s->h902 = s->h900;
@@ -275,7 +275,7 @@ top:
         if (s->b698 != 0) {
             func_02051d2c(s, (s16)(-((s->b68c - s->b68d) << 4)));
         }
-        func_02051684(s);
+        Obj_RefreshListGlyphUploads(s);
         s->h900 = s->b68f;
         s->h902 = s->h900;
         s->f1a4 = 0xa;
@@ -290,7 +290,7 @@ top:
             } else {
                 s->f688 = 0x10;
                 s->f690 = 1;
-                func_02051684(s);
+                Obj_RefreshListGlyphUploads(s);
             }
             s->h900 = s->b68f;
             s->h902 = s->h900;
@@ -304,7 +304,7 @@ top:
         if (s->b698 != 0) {
             func_02051d2c(s, (s16)((s->b68c - s->b68d) << 4));
         }
-        func_02051684(s);
+        Obj_RefreshListGlyphUploads(s);
         s->h900 = s->b68f;
         s->h902 = s->h900;
         s->f1a4 = 0xb;

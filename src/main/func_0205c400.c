@@ -3,7 +3,7 @@
 extern s32 func_02062228(void *, void *);
 extern void func_02090140(u8 *, u8 *);
 extern u32 Unit_GetBattleSlotProperty(void *, s32);
-extern u32 func_02090298(s32, s32);
+extern u32 Map_GetMaskedTileFlags(s32, s32);
 extern u32 Unit_FindAtTile(u32, u32);
 extern s32 func_0205cc84(void *, s32, s32);
 
@@ -42,7 +42,7 @@ bj:
     goto ck;
 bk:
     col = x - k;
-    if (func_02090298((u8)col, r) & 4) {
+    if (Map_GetMaskedTileFlags((u8)col, r) & 4) {
         cnt++;
     }
     if (Unit_FindAtTile((u8)col, r) == 0) {

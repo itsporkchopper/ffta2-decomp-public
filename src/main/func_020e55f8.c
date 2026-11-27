@@ -39,9 +39,9 @@ extern u32 Touch_GetPos(u8 *a, u8 *b);
 extern void UiObj_HideTree(O *o);
 extern void UiObj_RequestDestroy(O *o);
 extern void UiObj_SetDrawPriority(u32 h, s32 v);
-extern void func_020e552c(u32 h);
-extern BOOL func_020e5540(u32 h);
-extern void func_020e5560(u32 h);
+extern void UiSequence_RequestAdvance(u32 h);
+extern BOOL UiWindow_IsRequestComplete(u32 h);
+extern void UiWindow_DestroyRequest(u32 h);
 extern u32 func_020e5db4(u32 h);
 extern u32 func_020af7e0();
 extern u32 func_020af770(u32 v);
@@ -171,13 +171,13 @@ top:
         break;
     }
     case 12:
-        if (o->tab[e->p] != 0) func_020e552c(o->tab[e->p]);
+        if (o->tab[e->p] != 0) UiSequence_RequestAdvance(o->tab[e->p]);
         r6 = 1;
         break;
     case 13:
         if (o->tab[e->p] != 0) {
-            if (func_020e5540(o->tab[e->p]) == 0) break;
-            func_020e5560(o->tab[e->p]);
+            if (UiWindow_IsRequestComplete(o->tab[e->p]) == 0) break;
+            UiWindow_DestroyRequest(o->tab[e->p]);
             r6 = 1;
             o->tab[e->p] = 0;
         } else {

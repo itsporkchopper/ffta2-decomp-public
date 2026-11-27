@@ -1,7 +1,7 @@
 #include "types.h"
 
-extern void func_02113fac(void);
-extern void func_02113fc0(void);
+extern void SaveData_PausePlayTime(void);
+extern void SaveData_ResumePlayTime(void);
 extern void func_0210cf14(void);
 extern void func_0210da34(void *a);
 extern s32 Title_CheckLinkedSavePayloads(void *a, void *b);
@@ -11,7 +11,7 @@ void Title_ProbeSaveAvailability(void *scene, u32 *outLinkedProbePassed, u32 *ou
 {
     u32 ioState;
 
-    func_02113fac();
+    SaveData_PausePlayTime();
     *outLinkedProbePassed = 0;
     *outDirectoryProbePassed = 0;
     func_0210cf14();
@@ -23,5 +23,5 @@ void Title_ProbeSaveAvailability(void *scene, u32 *outLinkedProbePassed, u32 *ou
         *outDirectoryProbePassed = 1;
     }
     func_0210da34(&ioState);
-    func_02113fc0();
+    SaveData_ResumePlayTime();
 }

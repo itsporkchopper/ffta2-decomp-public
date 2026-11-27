@@ -4,7 +4,7 @@ typedef struct N { struct N *n0; struct N *n4; u32 p8; u32 pc; u32 p10; } N;
 typedef struct { u8 pad[0x74]; N *f74; N *f78; N *f7c; } O;
 typedef struct { u8 pad[0x2000]; u8 pad2[0x5a4]; u32 f5a4; } W;
 
-extern BOOL func_02040040(u32);
+extern BOOL SpriteAnim_AreResourcesReady(u32);
 extern N *List_Remove(N *, N *);
 extern void SpriteAnim_Release(u32, u32);
 
@@ -25,7 +25,7 @@ N *func_02057e7c(W *w, O *o)
             if (n != 0) goto bf7c;
             goto tf7c;
         lf7c:
-            if (r != o->f74 && func_02040040(r->p10)) {
+            if (r != o->f74 && SpriteAnim_AreResourcesReady(r->p10)) {
                 o->f7c = List_Remove(o->f7c, r);
                 goto df7c;
             }
@@ -48,7 +48,7 @@ N *func_02057e7c(W *w, O *o)
             if (n != 0) goto bf78;
             goto tf78;
         lf78:
-            if (r != o->f74 && func_02040040(r->p10)) {
+            if (r != o->f74 && SpriteAnim_AreResourcesReady(r->p10)) {
                 o->f78 = List_Remove(o->f78, r);
                 goto df78;
             }

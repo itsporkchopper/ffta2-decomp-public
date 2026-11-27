@@ -9,7 +9,7 @@ typedef struct {
 extern s32 func_0210d28c(void);
 extern void SaveMenu_SetRememberedSlotIndex(s32 v);
 extern void func_0210d020(void);
-extern s32 func_0210cf9c(void *h);
+extern s32 SaveMenu_ProbeBackupCapacity(void *h);
 extern s32 func_0210d52c(s32 a, void *b, void *c);
 extern s32 func_0210d230(void *b);
 extern void func_0210d3cc(void *b);
@@ -26,7 +26,7 @@ s32 func_0210d460(void)
     func_0210d28c();
     SaveMenu_SetRememberedSlotIndex(-1);
     func_0210d020();
-    r5 = func_0210cf9c(&s.h);
+    r5 = SaveMenu_ProbeBackupCapacity(&s.h);
     if (r5 < 0) return 1;
     r4 = func_0210d52c(r6, s.buf, &s.h);
     if (r4 == 0) {

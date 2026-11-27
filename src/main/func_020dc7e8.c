@@ -19,7 +19,7 @@ extern const u8 data_0211b04c[];
 extern void *ResourceLoad_Start(const void *a, s32 b, void *c);
 extern void ResourceLoad_RequestDestroy(void *p);
 extern void *func_020e50ec(void *p);
-extern void func_020e52fc(void *o);
+extern void UiWindow_ResetRequestState(void *o);
 extern s32 func_020e55f8(void *o);
 extern void func_020dc6c4(void *o);
 extern void UiObj_RequestDestroy(void *o);
@@ -29,7 +29,7 @@ u32 func_020dc7e8(O *o, Msg *m)
 {
     switch (m->f0) {
     case 1:
-        func_020e52fc(o);
+        UiWindow_ResetRequestState(o);
         o->bac = 0;
         o->f1a4 = ResourceLoad_Start(data_0211b04c, 1, o);
         gUiWindows.f34 = o;

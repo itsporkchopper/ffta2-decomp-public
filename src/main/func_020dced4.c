@@ -17,7 +17,7 @@ extern G1 gUiWindows;
 
 extern void *ResourceLoad_Start(const void *a, s32 b, void *c);
 extern void ResourceLoad_RequestDestroy(void *p);
-extern void func_020e52fc(void *o);
+extern void UiWindow_ResetRequestState(void *o);
 extern void func_020e55f8(void *o);
 extern void func_020dcd3c(void *o);
 extern u32 Stub_ReturnZero(void *o, s32 v);
@@ -26,7 +26,7 @@ u32 func_020dced4(O *o, Msg *m)
 {
     switch (m->f0) {
     case 1:
-        func_020e52fc(o);
+        UiWindow_ResetRequestState(o);
         o->bac = 0;
         o->f1ac = ResourceLoad_Start(0, 0, o);
         gUiWindows.f2c = o;

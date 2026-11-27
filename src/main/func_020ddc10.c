@@ -89,7 +89,7 @@ extern s32 data_0211dee8;
 
 extern Rec *UiElements_BuildFromLayout(void *p, void *g, s32 n, Obj *o);
 extern void *UiElement_FindById(void *p, s32 n);
-extern void func_020b0b84(void *p, s32 v);
+extern void UiImage_SetRelativePolygonId(void *p, s32 v);
 extern Dim *UiTexture_GetRect(void *a, s32 b);
 extern void UiElement_SetDrawCallback(void *p, void *f, Obj *o, s32 c);
 extern void UiElement_SetVisibleWithChildren(void *p, s32 v);
@@ -152,7 +152,7 @@ s32 func_020ddc10(Obj *o, s32 *msg)
         i = 0;
         goto lc;
     lb:
-        func_020b0b84(UiElement_FindById(o->f24, ent->h8[i]), 0);
+        UiImage_SetRelativePolygonId(UiElement_FindById(o->f24, ent->h8[i]), 0);
         i++;
     lc:
         if (i < 2) goto lb;

@@ -38,7 +38,7 @@ typedef struct Ent {
 
 extern Loc *Unit_GetProperty(u32, u32);
 extern s32 func_020901dc(u32, u32);
-extern s32 func_02090298(u32, u32);
+extern s32 Map_GetMaskedTileFlags(u32, u32);
 extern void Unit_SetFlag(u32, u32, u32);
 extern s32 Unit_GetBattleSlotProperty(s32, s32);
 extern void MI_CpuFill8(void *, u32, u32);
@@ -59,7 +59,7 @@ s32 func_0207a228(u32 a, Ent *e, s32 key, s8 dx, s32 pdy)
     q = (u8 *)e + 0x60;
     q[0x114] = p->x;
     q[0x115] = p->y;
-    if (func_020901dc(p->x, p->y) == 0 || (func_02090298(p->x, p->y) & 4) != 0) {
+    if (func_020901dc(p->x, p->y) == 0 || (Map_GetMaskedTileFlags(p->x, p->y) & 4) != 0) {
         u8 x, y;
         u32 owner;
         s32 t, u;

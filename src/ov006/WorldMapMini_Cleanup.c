@@ -30,7 +30,7 @@ extern void Efx_RequestHandleRelease(s32);
 extern void TextObject_DestroyById(s32);
 extern void UiObj_RequestDestroy(s32);
 extern s32 UiObj_TestRegistryAbsence(s32);
-extern void func_020e0f6c(void);
+extern void UiTextPanel_ReleaseGroup(void);
 extern void Task_SetPostCallback(WorldMapMiniTaskContext *, s32);
 extern void Task_Kill(s32);
 extern void SubOam_ClearRange(s32, s32);
@@ -42,7 +42,7 @@ extern void WorldMapMini_ReleaseSubBg0Tilemap(s32);
 extern void func_02026e88(void);
 extern void func_02083d20(void);
 extern void UiResource_FreeLoadedData(s32);
-extern void func_020a2c4c(void);
+extern void UiTexture_ReleaseAll(void);
 extern void UiResource_ReleaseAllLoadRequests(void);
 extern void func_020b1950(void);
 extern void func_020f65b8(void);
@@ -80,7 +80,7 @@ cond:
   w2:
     if (UiObj_TestRegistryAbsence(windowId) == 0) { task->yieldCallback(1); goto w2; }
     task->yieldCallback(2);
-    func_020e0f6c();
+    UiTextPanel_ReleaseGroup();
     windowId = 0;
   w3:
     if (UiObj_TestRegistryAbsence(windowId) == 0) { task->yieldCallback(1); goto w3; }
@@ -109,7 +109,7 @@ cond:
     data_0212f280 = 0;
     UiResource_FreeLoadedData(data_ov006_02136200->systemLayoutId);
     UiResource_FreeLoadedData(data_ov006_02136200->mapLayoutId);
-    func_020a2c4c();
+    UiTexture_ReleaseAll();
     UiResource_ReleaseAllLoadRequests();
     func_020b1950();
     func_020f65b8();

@@ -1,7 +1,7 @@
 #include "types.h"
 
 typedef struct O { u8 pad0[0x10]; s16 x; s16 y; u8 pad14[0x300 - 0x14]; s16 pad300[0x54 / 2]; s16 ids[3]; } O;
-extern void func_0204c918(s16 *ids, s32 n, s32 dx, s32 dy);
+extern void TextObject_TranslateIdArray(s16 *ids, s32 n, s32 dx, s32 dy);
 
 void func_0204fc38(O *o, s32 dx, s32 dy)
 {
@@ -21,5 +21,5 @@ body:
     i++;
 cond:
     if (i < 3) goto body;
-    func_0204c918(buf, n, dx, dy);
+    TextObject_TranslateIdArray(buf, n, dx, dy);
 }

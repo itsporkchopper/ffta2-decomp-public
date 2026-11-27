@@ -26,7 +26,7 @@ extern TitleLayoutRectAccess *UiElements_BuildFromLayout(void *a, u32 b, u32 c, 
 extern void UiObj_SetRect(void *a, s32 b, s32 c, u32 d, u32 e);
 extern void UiObj_ShowTree(void *a);
 extern TitleElementRectAccess *UiElement_FindById(void *a, u32 b);
-extern void func_020afbc0(void *a, u32 b);
+extern void UiElement_SetOpacityWeightWithChildren(void *a, u32 b);
 extern void UiElement_UpdateImagePolygonIds(void *a);
 extern u32 Stub_ReturnZero(void *a, u32 b);
 
@@ -47,7 +47,7 @@ u32 Title_HandleImageGroupWindowMessage(u8 *window, u32 *message)
     }
     case 8: {
         TitleElementRectAccess *element = UiElement_FindById(window + 0x24, 0);
-        func_020afbc0(element, gTitle->w104 & 0xff);
+        UiElement_SetOpacityWeightWithChildren(element, gTitle->w104 & 0xff);
         UiElement_UpdateImagePolygonIds(element);
         break;
     }

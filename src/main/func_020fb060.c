@@ -15,7 +15,7 @@ extern void Efx_WaitForHandleReadyOrAbsent(u32, D *);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void func_020fafb8(void);
 extern u32 Unit_GetDirection(u32);
-extern void func_020250a8(void *, u32);
+extern void EfxPool_ApplyDirectionFlags(void *, u32);
 extern void EfxPool_CreateInstance(void *);
 extern s32 Efx_IsHandleFinishedOrAbsent(u32);
 extern u8 *Battle_GetContext(void);
@@ -43,7 +43,7 @@ void func_020fb060(A *a, u32 b, u32 c, D *d)
     t.f21 = c;
     t.f18 = (void *)func_020fafb8;
     t.f1c = a;
-    func_020250a8(t.f24, Unit_GetDirection(a->f0));
+    EfxPool_ApplyDirectionFlags(t.f24, Unit_GetDirection(a->f0));
     EfxPool_CreateInstance(&t);
 loop:
     d->fc(1);

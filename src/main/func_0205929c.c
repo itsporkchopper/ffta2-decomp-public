@@ -5,12 +5,12 @@ typedef struct { u8 pad[0x10]; I *p10; } N;
 typedef struct O { u8 pad[0x74]; N *f74; } O;
 typedef struct { u8 pad[0x2000]; u8 pad2[0x5a8]; O *f5a8; u8 pad3[4]; N **f5b0; } W;
 
-extern void func_020593ec(O *, u32);
+extern void UnitActor_SetDoubleAnimationStepEnabled(O *, u32);
 
 void func_0205929c(W *w, O *o, u32 v)
 {
     s32 i;
-    func_020593ec(o, v);
+    UnitActor_SetDoubleAnimationStepEnabled(o, v);
     i = 0;
     goto cond;
 body:

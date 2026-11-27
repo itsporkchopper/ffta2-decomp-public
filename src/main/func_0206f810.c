@@ -4,7 +4,7 @@ extern G gBattleControl;
 extern u8 *Battle_GetContext(void);
 extern void func_020c2e84(void);
 extern void Mem_Free(void *p);
-extern void func_02047f38(void);
+extern void SpriteFrame_FreeRuntimeAndClear(void);
 extern void func_0207270c(u32 a);
 extern void *ScriptVm_Destroy(void);
 extern void func_02057d50(void *p);
@@ -25,7 +25,7 @@ void func_0206f810(void)
             *(u32 *)(Battle_GetContext() + 0xc940) = 0;
         }
         if (F(0xc920) != 0) {
-            func_02047f38();
+            SpriteFrame_FreeRuntimeAndClear();
             F(0xc920) = 0;
         }
         func_0207270c(F(0xc91c));

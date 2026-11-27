@@ -53,7 +53,7 @@ typedef struct {
     void *p;
 } R;
 
-extern void func_020e52fc(O *o);
+extern void UiWindow_ResetRequestState(O *o);
 extern void MI_CpuCopy8(void *src, void *dst, s32 n);
 extern s32 ResourceLoad_Start(R *r, s32 v, O *o);
 extern void func_020e6130(O *o, u32 a, u32 b);
@@ -62,12 +62,12 @@ extern void func_020e2948(O *o);
 extern s32 Obj_GetStateById(s32 h);
 extern void func_020e2a80(O *o);
 extern void func_020e2a14(O *o);
-extern void func_020e1cc0(s32 h);
+extern void Obj_RequestCloseIfNeeded(s32 h);
 extern void Obj_RequestCloseById(s32 h);
 extern void Obj_DestroyById(s32 *h);
 extern s32 func_020e5490(O *o);
 extern u32 Pad_GetPressed(void);
-extern void func_020e552c(O *o);
+extern void UiSequence_RequestAdvance(O *o);
 
 s32 func_020e2ae4(O *o, M *m)
 {
@@ -77,7 +77,7 @@ s32 func_020e2ae4(O *o, M *m)
     switch (m->cmd) {
     case 1:
         d = m->d;
-        func_020e52fc(o);
+        UiWindow_ResetRequestState(o);
         o->fac = 0;
         o->fb4 = 0xffff;
         MI_CpuCopy8(d, o->fc4, 0x18);
@@ -154,14 +154,14 @@ s32 func_020e2ae4(O *o, M *m)
             if (func_020e5490(o) != 0) {
                 if (o->fba >= o->fb8) {
                     if (o->fb6 & Pad_GetPressed()) {
-                        func_020e552c(o);
+                        UiSequence_RequestAdvance(o);
                     }
                 }
             }
         }
         break;
     case 6:
-        func_020e1cc0(o->fdc);
+        Obj_RequestCloseIfNeeded(o->fdc);
         break;
     case 2:
         if (o->fdc != -1) {

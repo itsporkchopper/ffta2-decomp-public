@@ -4,7 +4,7 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 func_02089508(void);
 extern u8 *Battle_GetContext(void);
 extern void func_02057958(u8 *p, s32 a);
-extern void func_0206ebdc(s32 a);
+extern void UnitActor_SyncBattleSlotDirectionAndPlacement(s32 a);
 extern void UnitActor_QueueStateAnimationByUnit(u8 *p, s32 a, s32 b);
 extern void func_0206764c(u32 a);
 s32 func_0206955c(void *self)
@@ -13,7 +13,7 @@ s32 func_0206955c(void *self)
     ScriptVm_ReadArguments(self, data_0211c55c, &a);
     if (func_02089508() == 0)
         func_02057958(Battle_GetContext() + 0x1b8 + 0x9c00, -30);
-    func_0206ebdc(a);
+    UnitActor_SyncBattleSlotDirectionAndPlacement(a);
     UnitActor_QueueStateAnimationByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a, 0);
     func_0206764c(*(u32 *)(Battle_GetContext() + 0xc000 + 0x90c));
     return 2;

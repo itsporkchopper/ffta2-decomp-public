@@ -7,7 +7,7 @@ extern const char data_0211d484[];
 extern void *data_02131168;
 extern H *func_020c9ef4(void *);
 extern s32 List_FindByKey(s32, s32);
-extern void func_020c9f28(H *, s32);
+extern void List_RemoveAndUpdateHead(H *, s32);
 s32 func_020c23b4(S *s)
 {
     void *g = data_02131168;
@@ -17,6 +17,6 @@ s32 func_020c23b4(S *s)
     ScriptVm_ReadArguments(s, data_0211d484, &a);
     h = func_020c9ef4(g);
     r = List_FindByKey(h->f0, a);
-    if (r != 0) func_020c9f28(h, r);
+    if (r != 0) List_RemoveAndUpdateHead(h, r);
     return 2;
 }

@@ -24,7 +24,7 @@ extern R *func_020d4b58(u32);
 extern Cr *func_020d4bb0(u32);
 extern void Map_GetViewPosition(s16 *, s16 *);
 extern s32 func_0208fc5c(void);
-extern void func_0208fb04(s16 *);
+extern void Map_GetViewBounds(s16 *);
 extern void func_ov000_01ffd06c(s32, s32, s32, s32);
 extern s32 _s32_div_f(s32, s32);
 extern s32 func_02090f08(void);
@@ -99,7 +99,7 @@ void func_020d52e0(S *s)
         s32 m;
         s32 a;
         s32 b;
-        func_0208fb04(rc);
+        Map_GetViewBounds(rc);
         a = (sc * (rc[2] - rc[0])) / 4096;
         m = 0x1000;
         if (a < 0x100) {

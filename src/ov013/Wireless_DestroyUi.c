@@ -5,7 +5,7 @@ extern G *gWirelessUi;
 extern u32 data_0212f280;
 extern void UiObj_RequestDestroy(void);
 extern s32 UiObj_TestRegistryAbsence(u32 a);
-extern void func_020e0f6c(void);
+extern void UiTextPanel_ReleaseGroup(void);
 extern void UiResource_FreeLoadedData(u32 a);
 extern void Mem_Free(void *a);
 
@@ -21,7 +21,7 @@ void Wireless_DestroyUi(u32 *a)
         }
         gWirelessUi->b = 0;
     }
-    func_020e0f6c();
+    UiTextPanel_ReleaseGroup();
     UiResource_FreeLoadedData(gWirelessUi->a);
     UiResource_FreeLoadedData(data_0212f280);
     data_0212f280 = 0;

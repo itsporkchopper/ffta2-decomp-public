@@ -61,13 +61,13 @@ typedef struct { u32 a; u16 b; } Oam;
 extern u32 data_0211c10c;
 extern const s16 data_02114774[];
 extern s32 DualScreen3D_IsEnabled(void);
-extern s32 func_020f97e8(void);
+extern s32 DualScreen3D_GetSwapParity(void);
 extern void func_020f9b58(s32 a);
 extern s32 Map_IsLoaded(void);
 extern void Map_GetViewPosition(s16 *a, s16 *b);
 extern void G2x_SetBlendAlpha_(u32 a, s32 b, s32 c, s32 d, s32 e);
 extern u32 Oam_PackShapeAndSize(u32 a, u32 b);
-extern u32 func_02086644(u32 a, u32 b, u32 c, u32 d);
+extern u32 Oam_PackTransformFlags(u32 a, u32 b, u32 c, u32 d);
 extern void func_02041934(Oam *o);
 extern void func_02041994(s32 *m);
 extern s32 FX_Div(s32 a, s32 b);
@@ -131,7 +131,7 @@ body:
         s32 dy;
         s32 x, y;
         a6 = Oam_PackShapeAndSize(it->fb, it->fc);
-        a7 = func_02086644(it->f4, it->f6, it->f7, it->f8);
+        a7 = Oam_PackTransformFlags(it->f4, it->f6, it->f7, it->f8);
         dx = 0;
         dy = 0;
         if (t->f0 == 4 && a6 == 0xc0000000) {
@@ -162,7 +162,7 @@ body:
                 goto next;
             }
             if (y >= 0) {
-                if (func_020f97e8() == 0) {
+                if (DualScreen3D_GetSwapParity() == 0) {
                     goto next;
                 }
                 if (y >= 0x80) {
@@ -170,7 +170,7 @@ body:
                 } else {
                     func_020f9b58(0);
                 }
-            } else if (func_020f97e8() == 0) {
+            } else if (DualScreen3D_GetSwapParity() == 0) {
                 y += 0xc0;
                 if (y >= 0x80) {
                     func_020f9b58(1);

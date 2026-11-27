@@ -6,7 +6,7 @@ typedef struct { u32 f0, f4, f8, fc; s8 oamCursor; } G;
 extern G gMenuGraphicsControl;
 extern T gSubOamBuffer[];
 extern u32 Oam_PackShapeAndSize(u32 a, u32 b);
-extern u32 func_02086644(u32 a, u32 b, u32 c, u32 d);
+extern u32 Oam_PackTransformFlags(u32 a, u32 b, u32 c, u32 d);
 extern void func_02102a2c(void);
 #pragma opt_loop_invariants off
 u32 MenuGraphics_DrawSubSprites(s8 startOamIndex, L *spriteList, u8 dx, u8 dy, u32 priority, u32 a6, s32 paletteOverride, u32 a8)
@@ -25,7 +25,7 @@ body:
     sprite = &spriteList->sprites[spriteIndex];
     shapeAndSize = Oam_PackShapeAndSize(sprite->shape, sprite->size);
     paletteIndex = sprite->paletteIndex;
-    spriteAttributes = func_02086644(sprite->b4, sprite->b6, sprite->b7, sprite->b8);
+    spriteAttributes = Oam_PackTransformFlags(sprite->b4, sprite->b6, sprite->b7, sprite->b8);
     if (paletteOverride != -1) {
         paletteIndex = (u8)paletteOverride;
     }

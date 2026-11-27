@@ -29,11 +29,11 @@ extern void *func_0208dde0(OO *, void *);
 extern u8 *func_0208b158(void *, u32, u32);
 extern void func_0208de6c(void *, void *, OO *, s32);
 extern void MI_CpuFill8(void *, s32, s32);
-extern u8 func_02090250(s32, s32);
+extern u8 Map_GetTileHeight(s32, s32);
 extern void Map_TileToWorldPosition(s16 *, s16 *, s16 *, s32, s32, s32);
 extern C12 *Map_GetCell(void *, u32, u32);
 extern s32 func_0208df08(S *, C12 *, s32);
-extern BOOL func_0208b0bc(void *, void *);
+extern BOOL Map_IntersectsViewportRectangle(void *, void *);
 extern void func_0208d128(s32, S *, s32);
 
 void func_0208dfec(Hd *a0, void *b0)
@@ -77,7 +77,7 @@ xbody:
     MI_CpuFill8(&s, 0, 0x30);
     s.f8 = 0x7fff;
     s.fa = 0x1f;
-    ret = func_02090250(x, y);
+    ret = Map_GetTileHeight(x, y);
     Map_TileToWorldPosition(&av_, &bb_, &c_, x, ret, y);
     cp = Map_GetCell(l_b, x, y);
     l_ret = func_0208df08(&s, cp, ((N *)np)->lo);
@@ -109,7 +109,7 @@ rowcond:
     rc_.b = s.y;
     rc_.c = s.x + 0x20;
     rc_.d = s.y + s.fb * 8;
-    if (func_0208b0bc(gMapControl + 0x20, &rc_) == 0) goto xnext;
+    if (Map_IntersectsViewportRectangle(gMapControl + 0x20, &rc_) == 0) goto xnext;
     func_0208d128(l_ret, &s, 0);
     l_count = (u16)(l_count + 1);
     if (l_count == l_a->cnt) return;

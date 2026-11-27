@@ -40,11 +40,11 @@ extern void *func_020e5f60(void *);
 extern void UiObj_SetRect(void *, s32, s32, s32, s32);
 extern void UiObj_ShowTree(void *);
 extern void func_020e5354(void *);
-extern void func_020e5fac(void *, u32, s32);
+extern void UiWindow_SetRequestChoiceEnabled(void *, u32, s32);
 extern s32 func_020e5490(void *);
-extern s32 func_020e5540(void *);
+extern s32 UiWindow_IsRequestComplete(void *);
 extern void UiObj_HideTree(void *);
-extern void func_020e5560(void *);
+extern void UiWindow_DestroyRequest(void *);
 extern s32 Stub_ReturnZero(void *, s32);
 
 #pragma opt_strength_reduction off
@@ -90,7 +90,7 @@ s32 func_02104da0(O *o, Msg *m)
         i = 0;
         goto c3;
     b3:
-        func_020e5fac(o->f8c, (u16)i, o->f88[i].b);
+        UiWindow_SetRequestChoiceEnabled(o->f8c, (u16)i, o->f88[i].b);
         i++;
     c3:
         if (i < o->f88->a) goto b3;
@@ -100,7 +100,7 @@ s32 func_02104da0(O *o, Msg *m)
             if (func_020e5490(o->f8c) != 0) o->f80_0 = 1;
         }
         if (o->f80_1) {
-            if (func_020e5540(o->f8c) != 0) {
+            if (UiWindow_IsRequestComplete(o->f8c) != 0) {
                 UiObj_HideTree(o);
                 o->f80_1 = 0;
             }
@@ -126,7 +126,7 @@ s32 func_02104da0(O *o, Msg *m)
         if (o->f84 == 0) o->f84 = 2;
         break;
     case 6:
-        func_020e5560(o->f8c);
+        UiWindow_DestroyRequest(o->f8c);
         o->f80_3 = 1;
         break;
     case 0: case 2: case 4: case 5: case 7: case 9: case 10: case 11: case 12: case 13: case 15:

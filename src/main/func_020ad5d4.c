@@ -4,9 +4,9 @@ extern struct { u8 pad[0xc]; s32 fc; u8 pad2[4]; s32 f14; } data_02130174;
 extern struct { Slot s[9]; s32 f1b0; u8 pad[0x6c0 - 0x1b4]; u8 f6c0; u8 pad2[0x15]; u8 f6d6; } data_02130510;
 extern s16 data_0211d2bc[];
 extern void MI_CpuFill8(void *, s32, s32);
-extern s32 func_02061414(s32, s32);
-extern void func_02061300(void *, s32, s32);
-extern s32 func_020a5e30(u32, void *, s32);
+extern s32 Battle_FindCachedUnitOrderIndex(s32, s32);
+extern void Battle_CopyCachedUnitOrder(void *, s32, s32);
+extern s32 Array_ContainsPointer(u32, void *, s32);
 extern void func_020a5e60(u32);
 extern void func_020a5dec(void *);
 extern u32 Unit_GetProperty(u32, s32);
@@ -32,15 +32,15 @@ s32 func_020ad5d4(s32 a) {
     }
     n = 0;
     if (a != 0) {
-        n = func_02061414(a, 0);
+        n = Battle_FindCachedUnitOrderIndex(a, 0);
         if (n == -1) n = 0;
     }
-    func_02061300(buf, n - 4, 9);
+    Battle_CopyCachedUnitOrder(buf, n - 4, 9);
     data_02130510.f6c0 = n + 1;
     i = 0;
     goto c1;
 b1:
-    if (func_020a5e30(data_02130510.s[i].f0, buf, 9) == 0) {
+    if (Array_ContainsPointer(data_02130510.s[i].f0, buf, 9) == 0) {
         func_020a5e60(data_02130510.s[i].f0);
     }
     i++;

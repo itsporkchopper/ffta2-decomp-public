@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { u16 a, b, c, d; } T;
-extern s32 func_0210a3d0(void);
+extern s32 ItemMenu_GetItemCategory(void);
 extern u32 func_020d3a5c(void);
 extern T *SystemData_GetShopItemEntry(u32 id);
 extern s32 func_020f2058(u32 id);
@@ -9,7 +9,7 @@ s32 ItemMenu_IsItemListed(u16 itemId, s32 categoryIndex)
     u32 v;
     u32 w;
     T *itemRecord;
-    if (categoryIndex != func_0210a3d0()) {
+    if (categoryIndex != ItemMenu_GetItemCategory()) {
         return 0;
     }
     if (categoryIndex == 7) {

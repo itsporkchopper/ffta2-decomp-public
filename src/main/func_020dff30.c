@@ -4,7 +4,7 @@ extern s32 data_02131690[2][2];
 extern s32 gUiWindows[];
 extern void func_020a4b40(void);
 extern void UiObj_Destroy(s32 p);
-extern void func_020e0f6c(void);
+extern void UiTextPanel_ReleaseGroup(void);
 
 void func_020dff30(void)
 {
@@ -31,5 +31,5 @@ c1:
     if (gUiWindows[8] != 0) UiObj_Destroy(gUiWindows[8]);
     if (gUiWindows[7] != 0) UiObj_Destroy(gUiWindows[7]);
     if (gUiWindows[6] != 0) UiObj_Destroy(gUiWindows[6]);
-    func_020e0f6c();
+    UiTextPanel_ReleaseGroup();
 }

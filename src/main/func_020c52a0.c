@@ -12,7 +12,7 @@ extern u32 Unit_GetNthWeapon(u32 a, u32 b);
 extern s32 func_02045f50(u8 *buf, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, s32 g, s32 h);
 extern s32 func_020c0300(u32 a, u32 b, u32 x, u32 y);
 extern s32 func_020c09ec(u8 *q, u32 x, u32 y, u32 n);
-extern s32 func_020c0934(u8 *p, s32 n, u32 a);
+extern s32 Unit_FootprintIntersectsTileList(u8 *p, s32 n, u32 a);
 extern O *func_020c0dd0(S *s, u32 a, u32 b);
 extern s32 func_020c0df0(S *s, u32 a, u32 b, O *o);
 extern s32 func_020c0fa0(void *s, u8 *base, s32 n, u32 b, u32 x, u32 y, u32 z);
@@ -88,7 +88,7 @@ kb:
 jb:
     p = &((Pr *)base2)[j];
     m = func_02045f50(base0 + 0x10c00, s->f0, id, a, 0x11, p->x, p->y, (s8)p->x, (s8)p->y);
-    if (func_020c0934(base0 + 0x10c00, m, c) == 0) goto jnext;
+    if (Unit_FootprintIntersectsTileList(base0 + 0x10c00, m, c) == 0) goto jnext;
     v = 0;
     if (s->f0 == c) {
         v = func_020c0df0(s, a, c, o);

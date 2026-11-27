@@ -8,7 +8,7 @@ typedef struct {
     s32 rest : 31;
 } E;
 
-extern void func_020a49c0(u32 h);
+extern void UiTexture_ReleaseIfPresent(u32 h);
 
 void func_020dd2a0(E *e)
 {
@@ -24,6 +24,6 @@ void func_020dd2a0(E *e)
     if (e->f0 == 0) {
         return;
     }
-    func_020a49c0(e->f0);
+    UiTexture_ReleaseIfPresent(e->f0);
     e->f0 = 0;
 }

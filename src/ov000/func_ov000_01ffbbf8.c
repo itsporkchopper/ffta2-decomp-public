@@ -82,7 +82,7 @@ extern u8 gGraphicsCenteredQuadProjectionMatrix[];
 extern u8 gGraphicsQuadViewMatrix[];
 extern u32 Graphics_AdvancePolygonId(void);
 extern BOOL DualScreen3D_IsEnabled(void);
-extern BOOL func_020f97e8(void);
+extern BOOL DualScreen3D_GetSwapParity(void);
 extern void G3_LoadMtx44(void *);
 extern void G3_LoadMtx43(void *);
 extern void G3_MultTransMtx33(u32, Q *);
@@ -107,7 +107,7 @@ void func_ov000_01ffbbf8(Src *p, u32 a1, Q *q, s32 v, s16 w0, u16 w1, s32 *a4, u
     r4->fc = p->f30 >> (4 - (p->f2c == 2));
     *(vu32 *)0x4000444 = 0;
     *(vu32 *)0x4000440 = 0;
-    if (DualScreen3D_IsEnabled() && !func_020f97e8()) G3_LoadMtx44(gGraphicsOffsetQuadProjectionMatrix);
+    if (DualScreen3D_IsEnabled() && !DualScreen3D_GetSwapParity()) G3_LoadMtx44(gGraphicsOffsetQuadProjectionMatrix);
     else G3_LoadMtx44(gGraphicsCenteredQuadProjectionMatrix);
     *(vu32 *)0x4000440 = 2;
     *(vu32 *)0x4000444 = 0;

@@ -18,7 +18,7 @@ extern s32 func_020f86b0(void);
 extern void func_020f5f40(s32);
 extern void func_020f6074(s32);
 extern void Mem_Free(Q *);
-extern void func_020e0f6c(void);
+extern void UiTextPanel_ReleaseGroup(void);
 extern void UiResource_FreeLoadedData(u32);
 extern void MsgGroup_Unload(s32);
 extern void UiTextPanel_SetGroupOffset(s32, s32, s32);
@@ -91,7 +91,7 @@ void func_020f87d0(u32 *self)
                 if (data_02131b7c.q != 0) Mem_Free(data_02131b7c.q);
                 data_02131b7c.q = 0;
             }
-            func_020e0f6c();
+            UiTextPanel_ReleaseGroup();
             UiResource_FreeLoadedData(data_0212f280);
             data_0212f280 = 0;
             MsgGroup_Unload(0x11);
@@ -141,7 +141,7 @@ void func_020f87d0(u32 *self)
         if (func_020ab878() == 0) return;
         if (data_02131b7c.q->b434 == 2) {
             data_02131b7c.q->f678 = (u32)data_02131b7c.q + 0x460;
-            func_020e0f6c();
+            UiTextPanel_ReleaseGroup();
             UiResource_FreeLoadedData(data_0212f280);
             data_0212f280 = 0;
             MsgGroup_Unload(0x11);
