@@ -7522,9 +7522,11 @@ gItemSelectWindowLayoutLoadKeyStorage kind:data(any) addr:0x0211e858
 gItemSelectWindowLayoutPayloadKeyStorage kind:data(any) addr:0x0211e864
 gSaveMenuRememberedSlotIndexStorage kind:data(any) addr:0x0211e870
 gSaveMenuLanguageRecordSignatureStorage kind:data(any) addr:0x0211e874
-data_0211e87c kind:data(any) addr:0x0211e87c
+gItemInfoRememberedDetailView kind:data(any) addr:0x0211e87c
 gItemInfoFirstUnitLabelObjectId kind:data(any) addr:0x0211e880
-data_0211e884 kind:data(any) addr:0x0211e884
+gItemInfoSecondUnitLabelObjectId kind:data(any) addr:0x0211e884
+gItemInfoHighlightedEquipmentSlot kind:data(any) addr:0x0211e888
+data_0211e889 kind:data(any) addr:0x0211e889
 gItemInfoItemNameObjectId kind:data(any) addr:0x0211e88c
 gItemInfoItemNameCleanupObjectId kind:data(any) addr:0x0211e890
 gJobLabelIdsByAtlasIndexStorage kind:data(any) addr:0x0211e894
@@ -7821,7 +7823,10 @@ gEfxCurrentNode kind:bss addr:0x02128b7c
 gEfxCurrentNodeContext kind:bss addr:0x02128b80
 gEfxCurrentNodeResourceTableSlot kind:bss addr:0x02128b84
 data_02128b88 kind:bss addr:0x02128b88
-data_02128b8c kind:bss addr:0x02128b8c
+gEfxDrawControlCode kind:bss addr:0x02128b8c
+data_02128b90 kind:bss addr:0x02128b90
+gEfxDrawControlValue kind:bss addr:0x02128b94
+data_02128b9c kind:bss addr:0x02128b9c
 gGraphicsCachedInputTransformMatrix kind:bss addr:0x02128c5c
 gEfxMeshFacingReferenceMatrix kind:bss addr:0x02128c9c
 data_02128cdc kind:bss addr:0x02128cdc
