@@ -38,10 +38,10 @@ extern s32 GraphicsTransferQueue_ContainsTransfer(s32, s32);
 extern void Mem_Free(void *);
 extern void func_0208bcf4(void *, u32);
 extern s32 Scene3D_InitializeEnvironmentContext(void *, u32, void *);
-extern s32 func_020d5c7c(void);
+extern s32 Scene3D_IsEnvironmentReadyToActivate(void);
 extern void func_0208bef0(void *, void *);
 extern void func_0208b22c(void *);
-extern void func_020d5cb0(void);
+extern void Scene3D_ActivateEnvironmentIfReady(void);
 
 static inline void fr(void *p) { if (p) Mem_Free(p); }
 
@@ -215,7 +215,7 @@ s32 Map_StepResourceLoadState(void)
         else gMapControl.p->f0 = 15;
         break;
     case 14:
-        if (func_020d5c7c() == 0) {
+        if (Scene3D_IsEnvironmentReadyToActivate() == 0) {
             r4 = 1;
         } else {
             gMapControl.p->f0 = 15;
@@ -224,7 +224,7 @@ s32 Map_StepResourceLoadState(void)
     case 15:
         func_0208bef0((u8 *)gMapControl.p + 0x10, gMapControl.p->ff4);
         func_0208b22c((u8 *)gMapControl.p + 7);
-        if (gMapControl.p->fl.b5 != 0) func_020d5cb0();
+        if (gMapControl.p->fl.b5 != 0) Scene3D_ActivateEnvironmentIfReady();
         r4 = 1;
         gMapControl.p->f0 = 0x10;
         break;

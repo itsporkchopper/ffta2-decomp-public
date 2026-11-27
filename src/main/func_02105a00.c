@@ -92,7 +92,7 @@ extern s32 func_ov007_0213db68(s32);
 extern void func_ov007_0213db9c(s32, s32);
 extern void func_ov007_0213dbe4(s32, void *);
 extern void func_ov007_02141d7c(s32);
-extern void func_0208a49c(s32, s32, s32, s32);
+extern void Graphics_RequestScreenFade(s32, s32, s32, s32);
 extern s32 func_ov007_0213da58(s32);
 extern s32 MenuWidget_StepCompositeListSelection(S *);
 extern void MenuWidget_ReconfigureCompositeMenu(s32, s32, u32, void *);
@@ -247,7 +247,7 @@ s32 func_02105a00(S *s)
                 if (t10.a == 5) {
                     data_02132400.f8->f45c = (s32)((u8 *)data_02132400.f8 + 0x458);
                     s->f7d = 1;
-                    func_0208a49c(1, 3, 0x10, 0);
+                    Graphics_RequestScreenFade(1, 3, 0x10, 0);
                 } else {
                     data_02132400.f8->f45c = 0;
                 }

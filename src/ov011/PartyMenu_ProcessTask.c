@@ -66,12 +66,12 @@ extern s32 ItemInfo_GetSharedGraphicsData(void);
 extern void MapCursor_SetMoveCallback(void *);
 extern PartyMenuTaskContextAccess *PartyMenu_CreateContext(PartyMenuTaskStateAccess *);
 extern void PartyMenu_ImportUnitListState(void);
-extern void func_ov011_0213eaa8(PartyMenuTaskContextAccess *);
+extern void PartyMenu_EnsureSharedWindowTextAllocation(PartyMenuTaskContextAccess *);
 extern void func_ov011_0213fc90(PartyMenuTaskContextAccess *);
 extern s32 UiResource_AreLoadsComplete(void);
 extern s32 FileEntry_AreAllDone(void);
 extern void FileEntry_SetReadChunkSize(s32);
-extern void func_ov011_0213ca74(PartyMenuTaskContextAccess *);
+extern void PartyMenu_CreateChildWindows(PartyMenuTaskContextAccess *);
 extern void func_ov011_0213fd48(PartyMenuTaskContextAccess *, s32);
 extern s32 EventScript_IsMapViewMoveDone(void);
 extern void Obj_SetCurrentById(s32);
@@ -119,7 +119,7 @@ extern s32 UiTextPanel_GetStateById(s32);
 extern s32 HelpWindow_IsCreated(void);
 extern void PartyMenu_TeardownWindowSlots(PartyMenuTaskContextAccess *);
 extern s32 PartyMenu_PollWindowSlotsAbsent(PartyMenuTaskContextAccess *);
-extern void func_ov011_0213ead8(PartyMenuTaskContextAccess *);
+extern void PartyMenu_ReleaseSharedWindowTextAllocation(PartyMenuTaskContextAccess *);
 extern void PartyMenu_ReleaseTexturesAndLoadedData(PartyMenuTaskContextAccess *);
 extern void PartyMenu_FreeContext(void);
 extern u32 Pad_GetPressed(void);
@@ -148,12 +148,12 @@ extern s32 PartyMenu_IsSpriteResourceQueueEmpty(void);
 extern s32 MenuSpritePalette_CopyBuffer(void);
 extern s32 Task_Create(s32, void *, s32, s32);
 extern void MenuSpritePalette_PollTintTask(void);
-extern void func_ov011_02140fc4(void);
+extern void PartyMenu_CommitUnitTypeChangeAndRefreshSprite(void);
 extern void EfxPool_CreateTileInstanceFromSharedHandle(s32, s32, void *, PartyMenuTaskContextAccess *);
 extern void Sound_PlayMenuHenseiEffect(s32);
 extern s32 EfxPool_PollSharedHandleRelease(void);
 extern void ItemInfo_RequestRefresh(void);
-extern s32 func_020a2840(s32);
+extern s32 Scene_SwitchSharedWindowTextureResources(s32);
 extern void func_020a2824(void);
 extern void func_020e63cc(s32);
 extern void func_0210aac8(s32);
@@ -193,7 +193,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
         MapCursor_SetMoveCallback(PartyMenu_AreItemInfoTextTransfersComplete);
         context = PartyMenu_CreateContext(task);
         PartyMenu_ImportUnitListState();
-        func_ov011_0213eaa8(context);
+        PartyMenu_EnsureSharedWindowTextAllocation(context);
         func_ov011_0213fc90(context);
         task->state = 6;
         return;
@@ -201,7 +201,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
         if (UiResource_AreLoadsComplete() == 0) return;
         if (FileEntry_AreAllDone() == 0) return;
         FileEntry_SetReadChunkSize(0x800);
-        func_ov011_0213ca74(context);
+        PartyMenu_CreateChildWindows(context);
         context->b604 = 2;
         context->fl.b10 = 1;
         context->resumeTaskState = 0x20;
@@ -437,7 +437,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
         return;
     case 57:
         if (PartyMenu_PollWindowSlotsAbsent(context) == 0) return;
-        func_ov011_0213ead8(context);
+        PartyMenu_ReleaseSharedWindowTextAllocation(context);
         Obj_DestroyById(&context->menuObjectId);
         PartyMenu_ReleaseTexturesAndLoadedData(context);
         PartyMenu_FreeContext();
@@ -598,8 +598,8 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
         return;
     case 39:
         if (PartyMenu_PollWindowSlotsAbsent(context) == 0) return;
-        func_020a2840(0);
-        func_ov011_0213ead8(context);
+        Scene_SwitchSharedWindowTextureResources(0);
+        PartyMenu_ReleaseSharedWindowTextAllocation(context);
         PartyMenu_ReleaseTexturesAndLoadedData(context);
         func_020a2824();
         task->state = 0x28;
@@ -614,7 +614,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
         if (PartyMenu_IsSpriteResourceQueueEmpty() == 0) return;
         if (MenuSpritePalette_CopyBuffer() == 0) return;
         context->auxiliaryTask = Task_Create(5, MenuSpritePalette_PollTintTask, 0, 0xa9);
-        EfxPool_CreateTileInstanceFromSharedHandle(context->selectedEntryRecord->tileX, context->selectedEntryRecord->tileY, func_ov011_02140fc4, context);
+        EfxPool_CreateTileInstanceFromSharedHandle(context->selectedEntryRecord->tileX, context->selectedEntryRecord->tileY, PartyMenu_CommitUnitTypeChangeAndRefreshSprite, context);
         Sound_PlayMenuHenseiEffect(4);
         task->state = 0x2a;
         return;
@@ -627,14 +627,14 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
         task->state = 0x2c;
         return;
     case 44:
-        if (func_020a2840(1) == 0) return;
+        if (Scene_SwitchSharedWindowTextureResources(1) == 0) return;
         func_ov011_0213fc90(context);
         task->state = 0x2d;
         return;
     case 45:
         if (UiResource_AreLoadsComplete() == 0) return;
-        func_ov011_0213eaa8(context);
-        func_ov011_0213ca74(context);
+        PartyMenu_EnsureSharedWindowTextAllocation(context);
+        PartyMenu_CreateChildWindows(context);
         task->state = 0x2e;
         return;
     case 46:

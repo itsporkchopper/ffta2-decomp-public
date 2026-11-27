@@ -28,7 +28,7 @@ extern s32 func_0201d61c(void);
 extern s32 func_0201d62c(void);
 extern s32 func_020f1aac(void);
 extern s32 func_020f1b68(void);
-extern void func_020e6338(u32 z, Q *q);
+extern void UiWindow_GetOrCreateNumericWindow(u32 z, Q *q);
 extern u32 Obj_GetStateById(u32 h);
 extern void func_020e639c(void);
 extern void Obj_RequestCloseById(u32 h);
@@ -97,7 +97,7 @@ out:
     q.w[2] = 0;
     q.h10 = 0xfff;
     q.h12 = 0xfff;
-    func_020e6338(0, &q);
+    UiWindow_GetOrCreateNumericWindow(0, &q);
     for (;;) {
         switch (Obj_GetStateById(h)) {
         case 7:

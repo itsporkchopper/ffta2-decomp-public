@@ -7,7 +7,7 @@ extern s32 func_02047a68(void);
 extern u8 func_02047abc(void);
 extern void func_02047808(u8 *, s32);
 extern s32 func_0204782c(s32);
-extern void func_020478e4(s32, s32, s32, s32);
+extern void Battle_SetUnitWindowSelection(s32, s32, s32, s32);
 extern void func_0206d6d8(void);
 extern s32 func_02047b10(void);
 void func_0206c90c(Vt *vt, u8 *b, u8 *c, u8 *d, s32 *s0, s32 *s1)
@@ -26,8 +26,8 @@ c1:
     func_02047808(d + 8, 1);
     *s0 = func_0204782c(0);
     *s1 = func_0204782c(1);
-    func_020478e4(0, 0, 0, 0);
-    func_020478e4(0, 0, 1, 0);
+    Battle_SetUnitWindowSelection(0, 0, 0, 0);
+    Battle_SetUnitWindowSelection(0, 0, 1, 0);
     func_0206d6d8();
     goto c2;
 b2:

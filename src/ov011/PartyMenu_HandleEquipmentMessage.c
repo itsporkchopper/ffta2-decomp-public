@@ -58,7 +58,7 @@ extern s32 func_020efb70(void *, u8);
 extern s32 PartyMenu_CreateMessageWindow(s32, void *, s32, s32, s32);
 extern s32 PartyMenu_PollWindowInput(void *, void *, s32, u32);
 extern void Sound_PlayMenuEffect(s32);
-extern s32 func_ov011_02133d18(PartyMenuEquipmentWindowAccess *);
+extern s32 PartyMenu_GetEquipmentValidationMessage(PartyMenuEquipmentWindowAccess *);
 extern void PartyMenu_ApplyEquipmentReplacement(PartyMenuEquipmentWindowAccess *);
 extern void PartyMenu_PreviewStoredEquipmentItem(PartyMenuEquipmentWindowAccess *);
 extern void func_0210a6e4(s32);
@@ -148,7 +148,7 @@ s32 PartyMenu_HandleEquipmentMessage(PartyMenuEquipmentWindowAccess *self, u32 *
                 }
                 break;
             case 8:
-                self->messageWindowId = PartyMenu_CreateMessageWindow(func_ov011_02133d18(self), &self->choiceMode, 1, 1, 0);
+                self->messageWindowId = PartyMenu_CreateMessageWindow(PartyMenu_GetEquipmentValidationMessage(self), &self->choiceMode, 1, 1, 0);
                 Sound_PlayMenuEffect(0xb);
                 ItemMenu_SetEquipmentListInputEnabled(0);
                 self->phase = 3;

@@ -29,7 +29,7 @@ extern void *Map_QueueBackgroundReadByName(u8 *);
 extern s32 Map_PollPendingFileLoadsComplete(void);
 extern s32 Scene3D_PollWeatherAndBackdropLoads(G *);
 extern void func_020d3e28(G *);
-extern u8 *func_020d4b58(u32);
+extern u8 *Scene3D_GetEnvironmentLayer(u32);
 extern void func_020d47f8(G *, Ee *);
 extern void Scene3D_UpdateBackgroundScaleOscillation(Ee *);
 
@@ -97,7 +97,7 @@ void Scene3D_UpdateWeatherAndBackdropState(void)
         if (g->p74 == 0) {
             return;
         }
-        q = func_020d4b58(1);
+        q = Scene3D_GetEnvironmentLayer(1);
         if (q == 0) {
             return;
         }

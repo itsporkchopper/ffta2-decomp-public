@@ -12,7 +12,7 @@ extern void UnitActorManager_QueueStateAnimationTransitions(s32, s32, s32);
 extern s32 UnitActor_AreAllQueuesEmpty(s32);
 extern void func_02081b38(s32, s32, T *);
 extern void func_020a2824(void);
-extern s32 func_020a2840(s32);
+extern s32 Scene_SwitchSharedWindowTextureResources(s32);
 extern void func_02027fb8(void);
 extern void Battle_ClearArrowFrameAndInstances(void);
 extern void UnitActorManager_SetPaletteUpdatesWithRefresh(s32, s32);
@@ -57,7 +57,7 @@ void func_02082388(S *s, T *t, s32 a, s32 b, s32 e)
     func_02081b38((s32)s + 0x9db8, e, t);
     func_020a2824();
     for (;;) {
-        if (func_020a2840(1) != 0) break;
+        if (Scene_SwitchSharedWindowTextureResources(1) != 0) break;
         t->f0c(1);
     }
     func_02027fb8();

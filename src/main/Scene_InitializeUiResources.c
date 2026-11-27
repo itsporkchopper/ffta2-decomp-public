@@ -5,7 +5,7 @@ extern void TextObject_InitListsAndInlineIconState(void);
 extern void Obj_InitializeListStorage(void);
 extern s32 Scene_GetSubmode(void);
 extern void Msg_LoadGroup();
-extern void func_020e1010(void);
+extern void HelpWindow_InitializeState(void);
 extern void UnitActor_ResetStatusIconState(void);
 extern void func_02088168();
 void Scene_InitializeUiResources(s32 r4)
@@ -22,7 +22,7 @@ void Scene_InitializeUiResources(s32 r4)
         break;
     case 3:
         Msg_LoadGroup(8, 2, 1); Msg_LoadGroup(8, 3, 1); Msg_LoadGroup(8, 0xc, 1); Msg_LoadGroup(8, 0x25, 1); Msg_LoadGroup(8, 0xb, 1);
-        func_020e1010();
+        HelpWindow_InitializeState();
         break;
     case 2:
         switch (Scene_GetSubmode()) {
@@ -51,7 +51,7 @@ void Scene_InitializeUiResources(s32 r4)
         case 8:
             break;
         }
-        func_020e1010();
+        HelpWindow_InitializeState();
         break;
     case 4: case 5: case 6:
         Msg_LoadGroup(8, 4, 1); Msg_LoadGroup(8, 0xd, 1); Msg_LoadGroup(8, 5, 1); Msg_LoadGroup(8, 7, 1);

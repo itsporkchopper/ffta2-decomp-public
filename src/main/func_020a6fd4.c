@@ -33,7 +33,7 @@ extern void func_020a66a4(void *, s32, s32, s32);
 extern void func_020a67a4(void *, s32, s32, s32);
 extern void MenuGraphics_DrawSubSpriteGroup(u8 *, s32, s32, s32, u8, s8);
 extern s32 func_020e6d78(void *);
-extern s32 func_020e6e58(u32, u32);
+extern s32 UnitActor_GetStatusIconIndex(u32, u32);
 extern u8 func_020e6f28(u32);
 extern u32 func_020e6d14(void *);
 extern void Obj_DestroyById(void *);
@@ -99,7 +99,7 @@ body:
     }
     if (data_02130510.b1 != 0) {
         r6 = func_020e6d78(e->f10);
-        r4 = func_020e6e58(e->f25, e->f0);
+        r4 = UnitActor_GetStatusIconIndex(e->f25, e->f0);
         if (i == 4) {
             if (e->f24 == 0) {
                 if (data_02130510.f6cc != -1) Obj_DestroyById(data_02130bdc);

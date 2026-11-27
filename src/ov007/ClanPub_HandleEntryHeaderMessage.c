@@ -49,7 +49,7 @@ extern void UiObj_SetRect(ClanPubEntryHeaderAccess *a, s32 b, s32 c, u32 d, u32 
 extern void UiObj_ConfigureTransitions(ClanPubEntryHeaderAccess *a, void *b);
 extern void UiObj_SetDrawPriority(ClanPubEntryHeaderAccess *a, u32 b);
 extern void UiObj_ShowTree(ClanPubEntryHeaderAccess *a);
-extern u32 func_020e51f0(u32 a, void *b);
+extern u32 ResourceLoad_GetFilePayloadByKey(u32 a, void *b);
 extern void func_020dfe44(u32 a);
 extern void UiTextPanel_SetGroupOffset(u32 a, u32 b, u32 c);
 extern void UiObj_HideTree(ClanPubEntryHeaderAccess *a);
@@ -98,7 +98,7 @@ u32 ClanPub_HandleEntryHeaderMessage(ClanPubEntryHeaderAccess *window, ClanPubEn
         UiObj_SetDrawPriority(window, 0x65);
         UiObj_ShowTree(window);
         if (window->cacheWasPresent == 0) {
-            data_0212f28c = func_020e51f0(window->resourceLoadGroup, gClanPubEntryHeaderResourceName);
+            data_0212f28c = ResourceLoad_GetFilePayloadByKey(window->resourceLoadGroup, gClanPubEntryHeaderResourceName);
         }
         func_020dfe44(0);
         UiTextPanel_SetGroupOffset(2, 0, 0x2c);

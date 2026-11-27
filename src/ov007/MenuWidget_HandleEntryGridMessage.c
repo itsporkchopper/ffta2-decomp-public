@@ -41,7 +41,7 @@ extern void UiObj_ShowTree(P *p);
 extern void UiObj_HideTree(P *p);
 extern void UiObj_Destroy(void *p);
 extern u32 Stub_ReturnZero(P *p, u32 v);
-extern u32 func_020e51f0(u32 a, void *b);
+extern u32 ResourceLoad_GetFilePayloadByKey(u32 a, void *b);
 extern u32 func_ov007_02140504(u32 a, Fl *b);
 extern u32 MenuWidget_CreateMaskedIconList(void *a, s32 b, u32 c, P *d, Fl *e);
 extern void UiTextPanel_SetGroupOffset(s32 a, s32 b, s32 c);
@@ -128,7 +128,7 @@ u32 MenuWidget_HandleEntryGridMessage(P *p, M *m)
         Fl loc;
         s16 nx, ny;
         p->f84 = 0;
-        r4 = func_020e51f0(p->f730, gMenuWidgetEntryGridInitialResourceNameStorage);
+        r4 = ResourceLoad_GetFilePayloadByKey(p->f730, gMenuWidgetEntryGridInitialResourceNameStorage);
         MI_CpuFill8(&loc, 0, 4);
         loc.b0 = p->f72c.b5;
         loc.b1 = p->f72c.b6;

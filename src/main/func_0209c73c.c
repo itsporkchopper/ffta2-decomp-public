@@ -8,10 +8,10 @@ extern void NNS_SndSetMasterVolume(s32 a);
 extern void GXx_SetMasterBrightness_(s32 a, s32 b);
 extern void func_020894f8(s32 a);
 extern void Battle_StartWorkerPauseTask(void);
-extern void func_02024f18(void);
+extern void EfxPool_RequestSharedResourceCleanup(void);
 extern BOOL func_0209c640(void);
 extern s32 func_0206fa20(void);
-extern s32 func_02025044(void);
+extern s32 EfxPool_PollSharedResourceCleanup(void);
 extern void EventScript_FinalizeTaskContext(R *r);
 extern void Task_Kill(R *r);
 void func_0209c73c(R *r)
@@ -43,13 +43,13 @@ void func_0209c73c(R *r)
             return;
         }
         Battle_StartWorkerPauseTask();
-        func_02024f18();
+        EfxPool_RequestSharedResourceCleanup();
         o->st = 3;
         return;
     case 3:
         if (func_0209c640() == 0) return;
         if (func_0206fa20() == 0) return;
-        if (func_02025044() == 0) return;
+        if (EfxPool_PollSharedResourceCleanup() == 0) return;
         func_020894f8(0);
         o->st = 4;
         return;

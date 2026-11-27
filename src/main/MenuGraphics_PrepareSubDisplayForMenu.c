@@ -7,7 +7,7 @@ extern s32 func_02086dfc(s32);
 extern void func_02101304(void);
 extern void Bg_ConfigureSubLayout(s32);
 extern void MenuGraphics_ResetSubDisplay(void);
-extern void func_020a6ad0(void);
+extern void MenuGraphics_InitializeUnitStripState(void);
 extern u16 *ResourceHeap_Alloc(s32, s32);
 u8 MenuGraphics_PrepareSubDisplayForMenu(s32 a)
 {
@@ -30,7 +30,7 @@ u8 MenuGraphics_PrepareSubDisplayForMenu(s32 a)
     data_02130174.f10 = 0;
     Bg_ConfigureSubLayout(0);
     MenuGraphics_ResetSubDisplay();
-    func_020a6ad0();
+    MenuGraphics_InitializeUnitStripState();
     data_0211d2ac.fc = -1;
     data_0211d2ac.f8 = -1;
     data_0211d2ac.f0 = -1;

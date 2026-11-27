@@ -19,14 +19,14 @@ typedef struct {
 extern G *gPartyMenu;
 
 extern void PartyMenu_CreateContext(void *);
-extern void func_ov011_0213eb10(void);
+extern void PartyMenu_BeginItemViewWithLowestCategoryItem(void);
 extern void ItemIcon_StartPaletteLoad(s32);
 extern void ItemIcon_StartBankLoad(s32, s32);
 extern s32 ItemIcon_PollLoads(void);
 extern s32 ItemInfo_IsMenuTransitionIdle(void);
 extern void func_ov011_0213fc90(G *);
 extern s32 UiResource_AreLoadsComplete(void);
-extern void func_ov011_0213ca74(G *);
+extern void PartyMenu_CreateChildWindows(G *);
 extern void PartyMenu_UnloadStoredMessageGroups(G *);
 extern void PartyMenu_LoadViewMessageGroups(G *);
 extern s32 PartyMenu_AreStoredMessageGroupsLoaded(G *);
@@ -44,7 +44,7 @@ void func_ov011_0213ff40(Self *self) {
     switch (self->st) {
     case 3:
         PartyMenu_CreateContext(self);
-        func_ov011_0213eb10();
+        PartyMenu_BeginItemViewWithLowestCategoryItem();
         ItemIcon_StartPaletteLoad(5);
         ItemIcon_StartBankLoad(0, 5);
         ItemIcon_StartBankLoad(1, 5);
@@ -64,7 +64,7 @@ void func_ov011_0213ff40(Self *self) {
         break;
     case 6:
         if (UiResource_AreLoadsComplete() != 0) {
-            func_ov011_0213ca74(g);
+            PartyMenu_CreateChildWindows(g);
             g->h5ee = 0x16;
             self->st = 9;
         }

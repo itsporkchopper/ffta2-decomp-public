@@ -10,9 +10,9 @@ extern void UnitActor_GetAnimationId(u8 *a);
 extern u8 MapCursor_GetMode(void);
 extern void BattleVisual_LoadDirectionCursorFrame(void *a, u32 b);
 extern u32 func_0206558c(u32 a);
-extern void func_020727a0(u32 a, u32 b, u32 c);
+extern void MapCursor_SetModeForAbility(u32 a, u32 b, u32 c);
 extern u32 Unit_GetNthWeapon(u32 a, u32 b);
-extern u32 func_02072480(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, s32 g, s32 h, u32 i);
+extern u32 Battle_RefreshAbilityTargetHighlights(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, s32 g, s32 h, u32 i);
 extern u32 func_020c37a8(u32 a);
 extern void Task_WaitForInputOrTimeout(u32 a, u32 b, u32 c, u32 d, u32 e);
 extern void UiTextPanel_Show(u32 a, u32 b, u32 c, u32 d);
@@ -91,9 +91,9 @@ u32 func_02074a34(u32 a, u8 *b, u32 c, u32 *d, u32 x, u32 f8, u32 t)
     xx.dir = dir0;
     b39 = dir0;
     b38 = dir0;
-    func_020727a0(t, (u16)*d, 0);
+    MapCursor_SetModeForAbility(t, (u16)*d, 0);
     r2 = f8 ? 0 : Unit_GetNthWeapon(c, 0);
-    if (func_02072480((u32)b, c, r2, (u16)*d, (u8)PX, (u8)PY, (s8)(tab.e[dir0].x + PX), (s8)(tab.e[dir0].y + PY), 1) == 0) return 0;
+    if (Battle_RefreshAbilityTargetHighlights((u32)b, c, r2, (u16)*d, (u8)PX, (u8)PY, (s8)(tab.e[dir0].x + PX), (s8)(tab.e[dir0].y + PY), 1) == 0) return 0;
     if (func_020c37a8(t) != 0) {
         Task_WaitForInputOrTimeout(*(u32 *)(b + 0xc000 + 0x90c), 8, 1, 0xa9, 0);
     } else {
@@ -133,7 +133,7 @@ norm:
             Sound_PlayMenuEffect(6);
             UnitActor_QueueTurnByUnit(c, xx.dir, 0);
             r2 = f8 ? 0 : Unit_GetNthWeapon(c, 0);
-            func_02072480((u32)b, c, r2, (u16)*d, (u8)PX, (u8)PY, (s8)(tab.e[xx.dir].x + PX), (s8)(tab.e[xx.dir].y + PY), 1);
+            Battle_RefreshAbilityTargetHighlights((u32)b, c, r2, (u16)*d, (u8)PX, (u8)PY, (s8)(tab.e[xx.dir].x + PX), (s8)(tab.e[xx.dir].y + PY), 1);
             if (func_020c37a8(t) != 0) Task_WaitForInputOrTimeout(*(u32 *)(b + 0xc000 + 0x90c), 8, 1, 0xa9, 0);
         } else if (r6 & 2) {
             Sound_PlayMenuEffect(4);
@@ -155,7 +155,7 @@ norm:
                 if (r6 != 0) goto out;
                 if (func_0206558c(c) == 0) *(X **)(b + 0xc000 + 0x920) = &xx;
                 r2 = f8 ? 0 : Unit_GetNthWeapon(c, 0);
-                func_02072480((u32)b, c, r2, (u16)*d, (u8)PX, (u8)PY, (s8)(tab.e[xx.dir].x + PX), (s8)(tab.e[xx.dir].y + PY), 1);
+                Battle_RefreshAbilityTargetHighlights((u32)b, c, r2, (u16)*d, (u8)PX, (u8)PY, (s8)(tab.e[xx.dir].x + PX), (s8)(tab.e[xx.dir].y + PY), 1);
                 if (func_020c37a8(t) == 0) UiTextPanel_Show(0, 3, 0x23de, 0);
             }
         }
@@ -166,6 +166,6 @@ out:
     func_02090550(0);
     *(u32 *)(b + 0xc000 + 0x920) = 0;
     SpriteFrame_FreeRuntimeAndClear(&xx);
-    func_020727a0(t, (u16)*d, tk);
+    MapCursor_SetModeForAbility(t, (u16)*d, tk);
     return r6;
 }

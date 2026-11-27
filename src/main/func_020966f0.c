@@ -14,7 +14,7 @@ extern s32 func_020cbab8(void);
 extern Q *func_020cbac8(void);
 extern s32 func_02096a58(s32 a);
 extern s32 func_0209648c(u32 i, u32 b, u32 c, u32 d, u32 e);
-extern void func_02095be4(s32 p);
+extern void BattleMapObject_CreateFromPackedEntryTable(s32 p);
 
 #pragma opt_common_subs off
 #pragma opt_loop_invariants off
@@ -49,7 +49,7 @@ next:
 cond:
     if (i < n) goto body;
     if (fl != 0 && (a & 0x3f) == 0) {
-        func_02095be4(p);
+        BattleMapObject_CreateFromPackedEntryTable(p);
     }
     return fl;
 }

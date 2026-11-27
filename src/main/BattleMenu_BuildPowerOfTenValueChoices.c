@@ -6,7 +6,7 @@ extern u8 *func_020bd270(void);
 extern void BattleMenu_DisableEntry(void *self, s32 i);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 UiTextPanel_GetMinimumGroupY(s32 a);
-extern void func_020e6338(s32 a, void *b);
+extern void UiWindow_GetOrCreateNumericWindow(s32 a, void *b);
 typedef struct {
     u8 pad0[0x7c];
     u32 f7c;
@@ -84,7 +84,7 @@ cond:
     buf.w2 = 2;
     buf.h0 = 0xfff;
     buf.h1 = UiTextPanel_GetMinimumGroupY(0) + 8;
-    func_020e6338(0, &buf);
+    UiWindow_GetOrCreateNumericWindow(0, &buf);
     a->f16 = a->f16 - 0x10;
     return i;
 }

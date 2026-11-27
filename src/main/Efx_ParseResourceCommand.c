@@ -15,7 +15,7 @@ extern void EfxTransformResource_Copy(void *p, s32 n);
 extern void EfxNodeResource_Copy(void *p, s32 n);
 extern void EfxNode_ProcessClearCommand(void *p);
 extern void EfxElementResource_Copy(void *p, s32 n);
-extern void func_02036784(void *p);
+extern void Efx_ReadOrCreateResourcePayload(void *p);
 extern void Efx_IgnoreResourceCommand(void *p);
 extern void func_02029cf8(s32 a, s32 b, s32 c);
 extern u8 data_0212896c[];
@@ -49,7 +49,7 @@ void Efx_ParseResourceCommand(EfxResourceCommandPrefix *chunk, s32 chunkBytes)
     case 0x800: EfxNodeResource_Copy(chunk->payload, chunkBytes - 0xc); break;
     case 0x900: EfxNode_ProcessClearCommand(chunk->payload); break;
     case 0xa00: EfxElementResource_Copy(chunk->payload, chunkBytes - 0xc); break;
-    case 0xb00: func_02036784(chunk->payload); break;
+    case 0xb00: Efx_ReadOrCreateResourcePayload(chunk->payload); break;
     case 0x1000: Efx_IgnoreResourceCommand(chunk->payload); break;
     case 0x5000:
         MI_CpuCopy8(chunk->payload, &a, 1);

@@ -10,7 +10,7 @@ extern u32 func_020470b4(u32 a);
 extern u32 func_020c37a8(u32 a);
 extern u8 *UnitActor_FindByUnit(u8 *a, u32 b);
 extern u32 func_02074614(u32 a, u8 *b, u32 c, void *d, u32 *e, u32 s, u32 f, u32 g, u32 h, u32 i, u32 j, u32 l, u32 k);
-extern void func_020727a0(u32 a, u32 b, u32 c);
+extern void MapCursor_SetModeForAbility(u32 a, u32 b, u32 c);
 extern void Battle_SetUnitSelectionEnabled(u32 a);
 extern void Task_WaitForInputOrTimeout(u32 a, u32 b, u32 c, u32 d, u32 e);
 extern u32 func_02074740(u32 a, u8 *b, u32 c, void *d, u32 *e, u32 s, u32 t);
@@ -62,11 +62,11 @@ u32 func_020751f8(O *a, u8 *b, u32 c, u32 d, S16 *e, u32 f, u32 g, u32 h)
     } else {
         p = UnitActor_FindByUnit(b + 0x1b8 + 0x9c00, c);
         if (func_020c37a8(h) == 0) {
-            func_020727a0(h, (u16)e->w[0], 1);
+            MapCursor_SetModeForAbility(h, (u16)e->w[0], 1);
             Battle_SetUnitSelectionEnabled(1);
             ((W *)(b + 0xc000))->t->f(1);
         } else {
-            func_020727a0(h, (u16)e->w[0], 4);
+            MapCursor_SetModeForAbility(h, (u16)e->w[0], 4);
             Battle_SetUnitSelectionEnabled(0);
             Task_WaitForInputOrTimeout(*(u32 *)(b + 0xc000 + 0x90c), 8, 1, 0xa9, 0);
         }

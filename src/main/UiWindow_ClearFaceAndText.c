@@ -17,7 +17,7 @@ extern T data_0211af78[];
 
 extern void *UiElement_FindById(void *p, s32 v);
 extern void UiText_Clear(void *p);
-extern void func_020dd620(void *o);
+extern void UiWindow_ClearUnitFaceTexture(void *o);
 
 #pragma opt_propagation off
 void UiWindow_ClearFaceAndText(O *o)
@@ -28,6 +28,6 @@ void UiWindow_ClearFaceAndText(O *o)
     }
     t = &data_0211af78[o->b85];
     UiText_Clear(UiElement_FindById(o->f24, t->h30));
-    func_020dd620(o);
+    UiWindow_ClearUnitFaceTexture(o);
     o->f80 = 0;
 }

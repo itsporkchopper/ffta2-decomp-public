@@ -54,8 +54,8 @@ extern s32 Obj_RunMessagePromptAndCompareChoice(void *, u32, u32, u32, u32, u32)
 extern s32 func_0210d52c(C *c, void *buf, void *p);
 extern void func_0210dd04(C *c, u32 a);
 extern s32 SaveMenu_GetLatestDirectoryIndex(void *buf);
-extern s32 func_0210d59c(void *e, void *p);
-extern void func_0210d874(void *e, s32 a, s32 b);
+extern s32 SaveMenu_ValidateDirectoryBlock(void *e, void *p);
+extern void SaveMenu_InitializeDirectoryBlock(void *e, s32 a, s32 b);
 extern void func_0210d798(void *p, u32 a);
 extern void *SaveData_GetMainBlock(void);
 extern void SaveData_PausePlayTime(void);
@@ -103,8 +103,8 @@ u32 SaveMenu_WriteSlot(C *c)
         flag = 0;
         n = SaveMenu_GetLatestDirectoryIndex(b);
         b = &b[n];
-        if (func_0210d59c(b, &localc) == 0) {
-            func_0210d874(b, idx, -1);
+        if (SaveMenu_ValidateDirectoryBlock(b, &localc) == 0) {
+            SaveMenu_InitializeDirectoryBlock(b, idx, -1);
             k = 0;
             x = -1;
             flag = 1;

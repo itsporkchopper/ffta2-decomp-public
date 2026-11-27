@@ -27,7 +27,7 @@ extern s32 UnitActor_AreAllQueuesEmpty(s32);
 extern s32 UnitActor_IsQueueEmptyByUnit(s32, void *);
 extern s32 BattleVisual_IsActiveDisplayListEmptyOrAbsent(void);
 extern s32 func_0205d368(void *, void *, s32, s32);
-extern s32 func_020fae00(void *, s32, s32);
+extern s32 BattleMapObject_FindFirstEntryAtTile(void *, s32, s32);
 extern void BattleMapObject_UnlinkEntry(void *, s32);
 extern void BattleMapObject_TryClearTileData(void);
 extern void BattleVisual_ApplyUnitVisualStateSequence(void);
@@ -90,12 +90,12 @@ b1:
     k = z;
     goto c2;
 b2:
-    r = func_020fae00(s + 0x328 + 0xc400, p0[k * 2], p1[k * 2]);
+    r = BattleMapObject_FindFirstEntryAtTile(s + 0x328 + 0xc400, p0[k * 2], p1[k * 2]);
     goto c3;
 b3:
     BattleMapObject_UnlinkEntry(s + 0x328 + 0xc400, r);
     BattleMapObject_TryClearTileData();
-    r = func_020fae00(s + 0x328 + 0xc400, p0[k * 2], p1[k * 2]);
+    r = BattleMapObject_FindFirstEntryAtTile(s + 0x328 + 0xc400, p0[k * 2], p1[k * 2]);
 c3:
     if (r != 0) goto b3;
     k++;

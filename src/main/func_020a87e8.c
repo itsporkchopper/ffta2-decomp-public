@@ -6,7 +6,7 @@ extern s32 func_020a5778(void *, void *, s32, u32);
 extern u32 func_020a5b6c(u32);
 extern void MI_CpuCopy8(void *, void *, s32);
 extern void func_020a57e0(void *, void *, s32, s32);
-extern void func_020a5c04(u32);
+extern void MenuGraphics_QueueUnitResourceTransfers(u32);
 #pragma opt_strength_reduction off
 s32 func_020a87e8(void)
 {
@@ -31,7 +31,7 @@ body:
                 func_020a57e0(a, &a->g, 0, 1);
             }
             if (r != 0) {
-                func_020a5c04(r);
+                MenuGraphics_QueueUnitResourceTransfers(r);
             }
         } else {
             res = 1;

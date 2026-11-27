@@ -5,7 +5,7 @@ typedef struct { u8 pad[0xc]; void (*yield)(s32); } M;
 extern void *Mem_AllocHeap6(u32 a);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void FileLoadQueue_Init(void *a, void *b, s32 c);
-extern void func_020477e0(void);
+extern void Battle_ResetUnitWindowState(void);
 extern void func_020440a0(void);
 extern void FileLoadQueue_Enqueue(void *a, void *b, void *c, void *d, s32 e, s32 f);
 extern void SpriteResource_InitCache(void *a, void *b, void *c, void *d);
@@ -26,7 +26,7 @@ void Battle_CreateContext(M *task)
     MI_CpuFill8(loadQueueStorage.buf, 0, 0x140);
     FileLoadQueue_Init(loadQueueStorage.st, loadQueueStorage.buf, 8);
     gBattleControl.f8 = 0;
-    func_020477e0();
+    Battle_ResetUnitWindowState();
     func_020440a0();
     func_020440a0();
     battleContext = Mem_AllocHeap6(0xc950);

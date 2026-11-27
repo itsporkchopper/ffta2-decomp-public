@@ -16,7 +16,7 @@ typedef struct {
 extern Ctx *gGraphicsCommandContext;
 extern void func_ov000_01ffada4(void);
 extern void G3X_SetToonTable(void *);
-extern void func_02041890(void);
+extern void Oam_QueueEffectBufferAndSwap(void);
 extern u8 gGraphicsToonTable[];
 
 void Graphics_SubmitAndResetCommands(s32 x) {
@@ -25,7 +25,7 @@ void Graphics_SubmitAndResetCommands(s32 x) {
     if (x != 0) {
         *(vu32 *)0x4000540 = 1;
     }
-    func_02041890();
+    Oam_QueueEffectBufferAndSwap();
     gGraphicsCommandContext->f8 = gGraphicsCommandContext->f0;
     gGraphicsCommandContext->na = 0;
     gGraphicsCommandContext->nb = 0;

@@ -95,8 +95,8 @@ extern void Sound_PlayMenuEffect(s32);
 extern void Obj_RequestCloseById(s32);
 extern s32 Obj_GetChoiceIndexById(s32);
 extern void Obj_ReplaceListRowTextById(s32, s32, s32, s32);
-extern void func_0205384c(s32);
-extern void func_02053788(s32, void *);
+extern void Obj_ClearWindowTextById(s32);
+extern void Obj_SetWindowTextById(s32, void *);
 extern void UiTextPanel_HideById(s32);
 extern void Obj_DestroyById(s32 *);
 
@@ -241,9 +241,9 @@ cond2:
         }
         if (idx == last && (u32)d > 1) goto skip;
         last = idx;
-        func_0205384c(w.h2);
+        Obj_ClearWindowTextById(w.h2);
         Msg_CopyRecord(*(u16 *)((u8 *)&w.ids[idx * 2] + pf[idx] * 2), w.buf);
-        func_02053788(w.h2, w.buf);
+        Obj_SetWindowTextById(w.h2, w.buf);
 skip:
         (*(void (**)(s32))(o + 0xc))(1);
     }

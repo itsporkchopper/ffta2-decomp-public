@@ -19,7 +19,7 @@ extern u32 UnitActor_GetUnit(O *);
 extern BOOL func_02065efc(u32);
 extern BOOL Map_GetTileInfo(u8 *, u32, u32);
 extern s32 Map_GetSurfaceHeightAtWorldPosition(s32, s32);
-extern void func_02065600(O *, s32, s32, s32, u32, s16 *);
+extern void UnitActor_UpdateProjectedPositionAndDepth(O *, s32, s32, s32, u32, s16 *);
 extern BOOL func_02058200(u32);
 extern s32 Unit_ResolveSpriteResource(u32, u32);
 extern BOOL UnitActor_IsFogEnabled(O *);
@@ -58,7 +58,7 @@ void func_02065780(u8 *a, O *o)
         u32 r5;
         u32 r7;
         u32 m;
-        func_02065600(o, x, r6, z, 1, 0);
+        UnitActor_UpdateProjectedPositionAndDepth(o, x, r6, z, 1, 0);
         r5 = 1;
         if (o->f74) {
             if (func_02058200(o->f74->p->f14a)) r5 = 0;
@@ -103,7 +103,7 @@ void func_02065780(u8 *a, O *o)
         s34 = 0;
         r8 = 1;
         if (y < r6) r6 = y;
-        func_02065600(o, x, r6, z, 0, &o->fce);
+        UnitActor_UpdateProjectedPositionAndDepth(o, x, r6, z, 0, &o->fce);
         r5 = func_02065d80(UnitActor_GetUnit(o));
         if (r5 <= 1) {
             r9 = *(u32 *)(a + 0x26a4);

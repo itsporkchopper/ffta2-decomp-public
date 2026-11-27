@@ -70,7 +70,7 @@ extern s32 SaveData_GetFlag(void);
 extern s32 func_020ef63c(s32, s32, s32, s32, void *, s32, s32);
 extern s32 Unit_CalculateDerivedProperty(PartyMenuUnitTypeAccess *, s32, s32);
 extern s32 func_020b5110(PartyMenuUnitTypeAccess *);
-extern void func_ov011_0213bc34(PartyMenuUnitTypeWindowAccess *, s32);
+extern void PartyMenu_SortUnitTypeRows(PartyMenuUnitTypeWindowAccess *, s32);
 extern void UiList_ConfigureGrid(PartyMenuUnitTypeListAccess *, s16, s32, s32);
 extern void UiList_SetScrollAndSelection(PartyMenuUnitTypeListAccess *, s32, s32, s32);
 
@@ -228,7 +228,7 @@ s32 PartyMenu_BuildUnitTypeRows(PartyMenuUnitTypeWindowAccess *self) {
             cnt = 1;
         }
     }
-    func_ov011_0213bc34(self, cnt);
+    PartyMenu_SortUnitTypeRows(self, cnt);
     UiList_ConfigureGrid(self->listChild, self->listChild->columnCount, cnt, 0);
     self->selectionIndex = 0;
     originalUnitTypeId = (u8)Unit_GetProperty(unit, 6);

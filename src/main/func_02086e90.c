@@ -22,7 +22,7 @@ typedef struct A {
 } A;
 
 extern G data_0212eb3c;
-extern s32 func_02086e60(s32 a, s32 b);
+extern s32 Graphics_CalculateFadeStep(s32 a, s32 b);
 
 s32 func_02086e90(A *a)
 {
@@ -43,7 +43,7 @@ s32 func_02086e90(A *a)
                 data_0212eb3c.f8 = (a->vol << 16) / 100;
                 break;
             }
-            data_0212eb3c.f10 = func_02086e60(1, a->fa);
+            data_0212eb3c.f10 = Graphics_CalculateFadeStep(1, a->fa);
             data_0212eb3c.b0 = a->fc;
             if (a->mode == 1 || a->mode == 4) {
                 if (data_0212eb3c.f10 < 0) {
@@ -69,7 +69,7 @@ n1:
                 data_0212eb3c.fc = (a->vol << 16) / 100;
                 break;
             }
-            data_0212eb3c.f14 = func_02086e60(2, a->fa);
+            data_0212eb3c.f14 = Graphics_CalculateFadeStep(2, a->fa);
             if (a->mode == 1 || a->mode == 4) {
                 if (data_0212eb3c.f14 < 0) {
                     goto n2;

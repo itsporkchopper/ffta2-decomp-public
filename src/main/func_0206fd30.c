@@ -2,14 +2,14 @@
 typedef struct { u8 pad[0xc]; void (*cb)(s32); } M;
 typedef struct { u32 f0; u8 pad[0xc]; u32 f10 : 6; } A;
 typedef struct { u32 f0; u8 pad[8]; u32 fc; } B;
-extern void func_020c0064(void *a);
+extern void BattleMenu_CreateChoiceHost(void *a);
 extern void func_020c00d4(void *a);
 extern void func_020c011c(void *a);
 extern void func_020479fc(u32 a, s32 b);
 void func_0206fd30(A *a, B *b, M *c)
 {
     BOOL r4 = a->f10 == 0xb;
-    func_020c0064(a);
+    BattleMenu_CreateChoiceHost(a);
     c->cb(1);
     for (;;) {
         func_020c00d4(b);

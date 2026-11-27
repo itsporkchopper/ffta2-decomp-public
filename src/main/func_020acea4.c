@@ -4,8 +4,8 @@ extern struct { u8 pad[0xc]; s32 fc; u8 pad2[4]; s32 f14; u8 pad3[0x3c]; s32 f54
 extern struct { u8 pad[0x50]; s32 f50; } data_0211d2ac;
 extern struct { u8 pad[0x6c0]; u8 f6c0; u8 pad2[0x15]; u8 f6d6; u8 pad3[0x95]; u8 f76c; } data_02130510;
 extern s32 data_02130c04[];
-extern s32 func_020adb74(void);
-extern void func_020a6bd4(void);
+extern s32 MenuGraphics_GetSelectedUnit(void);
+extern void MenuGraphics_ClearStatusTextObject(void);
 extern s32 Battle_FindCachedUnitOrderIndex(s32, s32);
 extern s32 func_020ad014(s32, s32);
 s32 func_020acea4(s32 a) {
@@ -15,12 +15,12 @@ s32 func_020acea4(s32 a) {
         return 0;
     }
     if (data_0211d2ac.f50 != 0) {
-        if (a == func_020adb74()) {
+        if (a == MenuGraphics_GetSelectedUnit()) {
             return 0;
         }
     }
     data_02130174.f54 = a;
-    func_020a6bd4();
+    MenuGraphics_ClearStatusTextObject();
     if (data_02130510.f6d6 == 0) {
         i = Battle_FindCachedUnitOrderIndex(a, 0) + 1;
         if (i > 0x14 || i == 0) {

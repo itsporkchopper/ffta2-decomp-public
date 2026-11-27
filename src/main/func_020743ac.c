@@ -4,7 +4,7 @@ extern u32 MapCursor_GetMode(void);
 extern void UnitActor_ResetLinkedListColors(u8 *a);
 extern u32 UnitActor_FindUnitAtTile(u8 *a, u8 b, u8 c);
 extern void func_02090640(void);
-extern void func_020727a0(u32 a, u32 b, u32 c);
+extern void MapCursor_SetModeForAbility(u32 a, u32 b, u32 c);
 extern void MapCursor_SetTilePosition(u8 a, u8 b);
 extern void Battle_SetUnitSelectionEnabled(u32 a);
 extern void UnitActor_GetRenderPositionByUnit(u32 a, s16 *b);
@@ -13,7 +13,7 @@ extern s32 Battle_GetCameraMoveState(void);
 extern void func_020479fc(u32 a, u32 b);
 extern void MI_CpuFill8(void *a, u32 b, u32 c);
 extern u32 func_020c37a8(u32 a);
-extern void func_020c0064(void *a);
+extern void BattleMenu_CreateChoiceHost(void *a);
 extern void func_0206fd30(void *a, void *b, u32 c);
 extern void func_02082ac4(u8 *a);
 extern void *Mem_AllocHeap5(u32 a);
@@ -50,7 +50,7 @@ u32 func_020743ac(u32 *a, u8 *b, u32 c, u32 z, u32 *d, S *src, u8 m, u8 n)
     if (r6 == 0) return 0;
     for (;;) {
         func_02090640();
-        func_020727a0(c, (u16)*d, 4);
+        MapCursor_SetModeForAbility(c, (u16)*d, 4);
         MapCursor_SetTilePosition(m, n);
         Battle_SetUnitSelectionEnabled(0);
         UnitActor_GetRenderPositionByUnit(r6, pos);
@@ -66,10 +66,10 @@ cond:
         func_020479fc(r6, 1);
         MI_CpuFill8(&buf, 0, 0x10);
         if (func_020c37a8(c) == 0) {
-            func_020c0064(&s);
+            BattleMenu_CreateChoiceHost(&s);
             func_0206fd30(&s, &buf, *(u32 *)(b + 0xc000 + 0x90c));
             if (!nz(buf.a)) {
-                func_020727a0(c, (u16)*d, tk);
+                MapCursor_SetModeForAbility(c, (u16)*d, tk);
                 Battle_SetUnitSelectionEnabled(1);
                 return 0;
             }

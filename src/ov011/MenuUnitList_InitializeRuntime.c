@@ -11,7 +11,7 @@ extern void GraphicsHeap_Init(s32);
 extern void Scene_InitializeUiResources(s32);
 extern void Msg_LoadGroup(s32, s32, s32);
 extern s32 func_0208ac10(void);
-extern void func_02088410(s32);
+extern void Scene_BeginSharedResourceLoads(s32);
 extern void SystemData_LoadTable(s32, s32);
 
 void MenuUnitList_InitializeRuntime(void) {
@@ -24,7 +24,7 @@ void MenuUnitList_InitializeRuntime(void) {
     if (func_0208ac10() == 5) {
         Msg_LoadGroup(5, 0x32, 0);
     }
-    func_02088410(3);
+    Scene_BeginSharedResourceLoads(3);
     if (func_0208ac10() == 5) {
         SystemData_LoadTable(0xc, -1);
     }

@@ -1,7 +1,7 @@
 typedef struct N { struct N *next; struct N *prev; } N;
 typedef struct { N *head; N *tail; } G;
 extern G *data_02128f1c;
-extern void func_02036b48(N *);
+extern void Efx_DestroyResourceNode(N *);
 
 void func_020369b0(N *node) {
     G *g = data_02128f1c;
@@ -13,7 +13,7 @@ body:
         else g->head = node->next;
         if (node->next != 0) node->next->prev = node->prev;
         else data_02128f1c->tail = node->prev;
-        func_02036b48(node);
+        Efx_DestroyResourceNode(node);
         return;
     }
     n = n->next;

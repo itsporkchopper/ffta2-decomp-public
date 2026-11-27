@@ -8,7 +8,7 @@ extern void UiWindow_ResetRequestState(O *);
 extern void func_020daac8(O *, s32);
 extern void UiSequence_ProcessCommands(O *);
 extern s32 UiObj_CallHandler(s32, Cfg *);
-extern void func_020e605c(s32, s32);
+extern void UiWindow_SetRequestMessageId(s32, s32);
 extern s32 UiSequence_GetCurrentCommandType(O *);
 extern void UiSequence_AdvanceCommand(O *);
 extern s32 Stub_ReturnZero(O *, s32);
@@ -41,7 +41,7 @@ s32 func_020dadd0(O *self, Msg *m)
         cb.f8 = m->f8;
         r = UiObj_CallHandler(self->f7c, &cb);
         if (r != 0 && self->f90 != 0) {
-            func_020e605c(self->f90, (u16)r);
+            UiWindow_SetRequestMessageId(self->f90, (u16)r);
         }
         break;
     case 0x10:

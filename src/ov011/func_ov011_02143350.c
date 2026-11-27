@@ -66,7 +66,7 @@ extern void Scene_PauseBattleRuntimeTasks(void);
 extern void MapCursor_DisableGlobal(void);
 extern void Map_ReleaseContext(void);
 extern void Sound_UnloadCommonBanks(s32);
-extern void func_ov011_02142e90(void);
+extern void MenuUnitList_ReleaseSharedUiResources(void);
 extern s32 Map_IsContextMissing(void);
 extern s32 MenuSprites_IsContextMissing(void);
 
@@ -214,7 +214,7 @@ s32 func_ov011_02143350(void) {
         break;
     case 16:
         if (Sound_FinishCommonBankLoads(g->b4) == 0) break;
-        func_ov011_02142e90();
+        MenuUnitList_ReleaseSharedUiResources();
         gMenuUnitListRuntimeHeader.h0 = 0x13;
         break;
     case 19:

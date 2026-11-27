@@ -3,11 +3,11 @@
 extern void System_InitCoreServices(void);
 extern void func_02040630(u32);
 extern void Task_ResetListPointers(void);
-extern void func_0201e0ac(u32);
+extern void CallbackQueue_Initialize(u32);
 extern void Overlay_LoadById(void *, u32);
 extern void OS_SetIrqFunction(u32, void *);
 extern void AudioStream_Init(void);
-extern void func_0201f5bc(void);
+extern void FileEntry_Initialize(void);
 extern void Graphics_InitHardware(void);
 extern void System_InitApplicationServices(void);
 extern void Scene_InitTasks(void);
@@ -27,11 +27,11 @@ void main(void) {
     System_InitCoreServices();
     func_02040630(0);
     Task_ResetListPointers();
-    func_0201e0ac(0x100);
+    CallbackQueue_Initialize(0x100);
     Overlay_LoadById((void *)abs_00000000, 1);
     OS_SetIrqFunction(1, System_HandleVBlank);
     AudioStream_Init();
-    func_0201f5bc();
+    FileEntry_Initialize();
     Graphics_InitHardware();
     System_InitApplicationServices();
     Scene_InitTasks();

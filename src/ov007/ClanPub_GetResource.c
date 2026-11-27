@@ -2,12 +2,12 @@
 
 extern u8 *gClanPubWindow;
 extern u32 gClanPubResourceLookupKeyStorage;
-extern u32 func_020e51f0(u32 a, void *b);
+extern u32 ResourceLoad_GetFilePayloadByKey(u32 a, void *b);
 
 u32 ClanPub_GetResource(void)
 {
     if (gClanPubWindow == 0) {
         return 0;
     }
-    return func_020e51f0(*(u32 *)(gClanPubWindow + 0x2d4), &gClanPubResourceLookupKeyStorage);
+    return ResourceLoad_GetFilePayloadByKey(*(u32 *)(gClanPubWindow + 0x2d4), &gClanPubResourceLookupKeyStorage);
 }

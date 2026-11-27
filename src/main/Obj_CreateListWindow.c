@@ -75,7 +75,7 @@ extern s32 Pad_GetPressed(void);
 extern s32 Pad_GetRepeat(void);
 extern R *Obj_GetListFrameTextureRects(Q **o, s32 mode);
 extern void Obj_InitBaseState(O *o);
-extern s32 func_0205575c(O *o, A *a);
+extern s32 Obj_ConfigureListWindowTitleGraphics(O *o, A *a);
 extern void func_02055088(O *o, A *a, u8 *b, s32 c);
 extern void func_020552a8(O *o, A *a);
 extern void func_02054fa8(O *o, s32 i);
@@ -165,7 +165,7 @@ cx:
     if (a->f3c) o->f820 = a->f3c;
     Obj_InitBaseState(o);
     {
-        s32 c = func_0205575c(o, a);
+        s32 c = Obj_ConfigureListWindowTitleGraphics(o, a);
         o->f8 = gObjManager.list->id;
         o->fc = 2;
         func_02055088(o, a, b, c);

@@ -1,6 +1,6 @@
 #include "types.h"
 extern s32 func_02047068(s32 a);
-extern void func_020478e4(s32 a, s32 b, s32 c, void *d);
+extern void Battle_SetUnitWindowSelection(s32 a, s32 b, s32 c, void *d);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 UnitActor_FindByUnit(void *a, s32 b);
 extern void Unit_GetTilePosition(s32 a, u8 *x, u8 *y);
@@ -15,7 +15,7 @@ void func_02072e3c(u8 *g, s32 n, s32 obj, s32 r4v, u32 p5, u8 A, u8 B, u8 C, u8 
     s32 t;
     s32 v;
     if (obj == 0 || func_02047068(r4v) != 0) {
-        func_020478e4(0, 0, 1, 0);
+        Battle_SetUnitWindowSelection(0, 0, 1, 0);
         return;
     }
     MI_CpuFill8(&l.s, 0, 8);
@@ -44,6 +44,6 @@ void func_02072e3c(u8 *g, s32 n, s32 obj, s32 r4v, u32 p5, u8 A, u8 B, u8 C, u8 
             l.s.f3 = v;
         }
     }
-    func_020478e4(obj, 1, 1, &l.s);
+    Battle_SetUnitWindowSelection(obj, 1, 1, &l.s);
     MapCursor_SetTilePosition(l.x, l.y);
 }

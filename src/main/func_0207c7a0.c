@@ -59,7 +59,7 @@ extern s32 UnitActor_IsQueueEmptyByUnit(void *g, u32 h);
 extern void func_0205967c(u8 *h, u32 z);
 extern void UnitActor_SetVisible(u8 *h, u32 z);
 extern void UnitActor_SetAnimationPaused(u8 *h, u32 z);
-extern void func_0207c564(S *s, Vt *v);
+extern void BattleVisual_PlayFlaggedUnitEffects(S *s, Vt *v);
 extern void BattleVisual_PlayAnimationAndUnitEffect(u32 a, u32 b, u32 c, Vt *v);
 extern s32 func_0207c5c4(S *s);
 extern s32 func_02048c08(u32 a, u32 b);
@@ -83,7 +83,7 @@ extern void ResourceHeap_EnsureAllocatedRegion(void);
 extern s32 func_0207c448(S *s);
 extern void BattleVisual_RequestActionItemEffectResources(S *s, void *l);
 extern s32 BattleVisual_AreEffectHandlesReadyOrAbsent(void *l);
-extern void func_0207c250(S *s, void *l);
+extern void BattleVisual_CreateItemEffectInstances(S *s, void *l);
 extern void UnitActor_QueueTurnByUnit(u32 h, u32 a, u32 n);
 extern u32 UnitActor_PrepareAbilityAnimation(void *g, u8 *h, u32 a, u32 b, u32 c, s32 *d, Vt *v);
 extern void UnitActor_QueueAnimationByUnit(u32 a, u32 b, u32 c, u8 d, u32 e);
@@ -129,7 +129,7 @@ u32 func_0207c7a0(G *a0, S *s, O *o)
             }
         }
     }
-    func_0207c564(s, a0->vt);
+    BattleVisual_PlayFlaggedUnitEffects(s, a0->vt);
     if (s->h2c & 4) BattleVisual_PlayAnimationAndUnitEffect(s->f38, 3, s->b34, a0->vt);
     if (func_0207c5c4(s) != 0) goto end;
     if (func_02048c08(s->h2e, id) != 0) {
@@ -188,7 +188,7 @@ afterstr:
         if (r->h4 == 0xffff || r->h4 == 0xfffd) {
             WAIT_FREE();
             a0->vt->wait(1);
-            func_0207c250(s, o->fc);
+            BattleVisual_CreateItemEffectInstances(s, o->fc);
             a0->vt->wait(1);
         }
         if (s->f20 == 0) {

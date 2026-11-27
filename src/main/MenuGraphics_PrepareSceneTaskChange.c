@@ -1,0 +1,47 @@
+#include "types.h"
+
+typedef struct {
+    s32 f0;
+    s32 f4;
+    void (*f8)(void);
+    s32 fc;
+    s16 f10;
+    s16 f12;
+} E14;
+
+extern s32 data_0213210c;
+extern s32 data_02132110[];
+extern E14 data_02132164[];
+extern s32 data_02132108;
+extern s32 data_02132104;
+extern s32 MenuGraphics_ResolveSceneIndex(s32);
+extern void Task_Kill(s32);
+extern void func_020ebc64(void);
+
+void MenuGraphics_PrepareSceneTaskChange(s32 a)
+{
+    s32 cur = data_0213210c;
+    s32 nxt = MenuGraphics_ResolveSceneIndex(a);
+    s32 c1 = data_02132110[cur];
+    E14 *e = &data_02132164[c1];
+    s32 c2 = data_02132110[nxt];
+    if (data_02132108 != 0) {
+        if (e->f8 != 0) {
+            e->f8();
+        }
+        Task_Kill(data_02132108);
+        data_02132108 = 0;
+    }
+    data_0213210c = nxt;
+    data_02132104 = 1;
+    if (cur == 0xd && nxt == 6) {
+        data_02132104 = 0;
+    } else if (c1 == 3 && c2 != 3) {
+        func_020ebc64();
+    }
+    if (cur == 3) {
+        if (nxt == 0xb || nxt == 0x14) {
+            data_02132104 = 0;
+        }
+    }
+}

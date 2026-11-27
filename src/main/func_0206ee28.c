@@ -1,7 +1,7 @@
 #include "types.h"
 extern void UnitActor_GetRenderPositionByUnit(s32 a, s16 *b);
 extern s32 Unit_GetProperty(s32 a, s32 b);
-extern void func_0206edd0(s32 a, s16 *b, s32 c);
+extern void BattleVisual_QueueUnitIndicatorAtPosition(s32 a, s16 *b, s32 c);
 
 void func_0206ee28(s32 a, s32 b)
 {
@@ -9,5 +9,5 @@ void func_0206ee28(s32 a, s32 b)
     UnitActor_GetRenderPositionByUnit(a, v);
     v[1] -= 0x20;
     if (b == 3) v[1] -= 0x20;
-    func_0206edd0(b, v, (u8)Unit_GetProperty(a, 2));
+    BattleVisual_QueueUnitIndicatorAtPosition(b, v, (u8)Unit_GetProperty(a, 2));
 }

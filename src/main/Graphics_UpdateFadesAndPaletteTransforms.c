@@ -60,7 +60,7 @@ extern s32 GraphicsTransferQueue_ContainsTransfer(u32 a, u16 *p);
 extern s32 Color_CalculateLumaFx32(s32 a, s32 b, s32 c);
 extern u16 Color_ConvertLumaChromaToBgr555(s32 y, s32 u, s32 v, u8 *ro, u8 *go, u8 *bo);
 extern s32 TransferQueue_Push(u32 a, u32 b, u16 *c, u32 size);
-extern s32 func_020d6320(void);
+extern s32 Scene3D_HasWeatherResource(void);
 
 #define CALC(t, vr, vg, vb) { \
     u16 p = (t)->pal[j]; \
@@ -181,7 +181,7 @@ done1:
     k = 0;
     goto cd5;
 bd5:
-    if (k == 1 && func_020d6320() == 0) goto nx5;
+    if (k == 1 && Scene3D_HasWeatherResource() == 0) goto nx5;
     t2 = &data_0212ed98[k];
     if (t2->b0 == 0 && GraphicsTransferQueue_ContainsTransfer(PaletteHeap_GetMappedAddress(t2->id), t2->pal) == 0) {
         t2->b0 = 1;

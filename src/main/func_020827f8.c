@@ -13,7 +13,7 @@ extern void UnitActor_QueueTurnByUnit(u32, s32, s32);
 extern s32 Battle_GetContext(void);
 extern s32 UnitActor_IsQueueEmptyByUnit(void *, u32);
 extern void UnitActor_QueueAnimationByUnit(u32, s32, s32, s32, s32);
-extern void func_02065db0(u32, s32);
+extern void Unit_SetBattleDirectionIfAllowed(u32, s32);
 extern void func_020826a0(S *, void *);
 extern void func_02064b60(void);
 extern void func_02082388(S *, T *, u32, u32, u32);
@@ -48,7 +48,7 @@ b2:
             s->f90c->f0c(1);
 c2:
             if (UnitActor_IsQueueEmptyByUnit((u8 *)Battle_GetContext() + 0x1b8 + 0x9c00, a->f10) == 0) goto b2;
-            func_02065db0(a->f10, ang);
+            Unit_SetBattleDirectionIfAllowed(a->f10, ang);
             s->f90c->f0c(4);
         }
     }

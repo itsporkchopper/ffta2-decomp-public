@@ -58,7 +58,7 @@ extern void *Mem_AllocByCategory(u32 n, u32 z);
 extern u32 PaletteHeap_GetMappedAddress(u32 id);
 extern s32 Color_CalculateLumaFx32(s32 a, s32 b, s32 c);
 extern u16 Color_ConvertLumaChromaToBgr555(s32 y, s32 u, s32 v, u8 *ro, u8 *go, u8 *bo);
-extern s32 func_020d6320(void);
+extern s32 Scene3D_HasWeatherResource(void);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void MI_CpuCopy8(void *s, void *d, u32 n);
 extern u32 UnitActor_GetPaletteData(void *p, void *node, void *o);
@@ -69,7 +69,7 @@ extern void func_02090a4c(void *a, void *b);
 extern void Scene3D_GetWeatherResourceName(void *a, void *b);
 extern u8 *UiTexture_FindByName(void *a);
 extern u32 UiTexture_GetPaletteAddress(void *a, u32 b);
-extern u16 *func_020d62c4(void *a);
+extern u16 *Scene3D_GetBackdropGradientColors(void *a);
 
 
 #define FREE5(t) { \
@@ -146,7 +146,7 @@ s32 func_02087060(A *a0)
             j0 = 0;
             goto cd2;
         bd2:
-            if (j0 == 1 && func_020d6320() == 0) goto nx2;
+            if (j0 == 1 && Scene3D_HasWeatherResource() == 0) goto nx2;
             t = &data_0212ed98[j0];
             FREE5(t)
         nx2:
@@ -189,7 +189,7 @@ s32 func_02087060(A *a0)
         func_02090a4c(&t->id, t);
         TransferQueue_PushPriority(0x24, t->pal = Mem_AllocByCategory(t->n, 0), t->id + 0x6894000, t->n);
         ALLOC4(t)
-        if (func_020d6320() != 0) {
+        if (Scene3D_HasWeatherResource() != 0) {
             sz = 0x40;
             Scene3D_GetWeatherResourceName(buf, &sz);
             t = &data_0212ed98[1];
@@ -200,7 +200,7 @@ s32 func_02087060(A *a0)
             ALLOC4(t)
         }
         un = &data_0212edd8;
-        un->out = func_020d62c4(&un->n);
+        un->out = Scene3D_GetBackdropGradientColors(&un->n);
         un->pal = Mem_AllocByCategory(un->n * 2, 0);
         MI_CpuCopy8(un->out, un->pal, un->n * 2);
         un->r = Mem_AllocByCategory(un->n * 4, 0);
@@ -265,7 +265,7 @@ s32 func_02087060(A *a0)
         j0 = 0;
         goto cd8;
     bd8:
-        if (j0 == 1 && func_020d6320() == 0) goto nx8;
+        if (j0 == 1 && Scene3D_HasWeatherResource() == 0) goto nx8;
         t = &data_0212ed98[j0];
         r = 0;
         goto cd7;

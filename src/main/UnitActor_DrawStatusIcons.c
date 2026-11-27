@@ -45,7 +45,7 @@ extern Q *UiTexture_GetRect(T *t, s32 i);
 extern s32 DualScreen3D_IsEnabled(void);
 extern s32 Map_IsInitialized(void);
 extern s32 Map_GetViewPosition(s16 *a, s16 *b);
-extern s32 func_020e6e58(u32 id, u32 f4);
+extern s32 UnitActor_GetStatusIconIndex(u32 id, u32 f4);
 extern u8 func_020e65ec(u32 id);
 extern u32 UnitActor_GetRenderPositionByUnit(u32 a, s16 *o);
 
@@ -124,7 +124,7 @@ body:
         e = &data_021316ec.e[i];
         if (e->b0 == 0) goto next;
         if (e->f8 == 0 && e->fc == 0 && e->f10 == 0) goto next;
-        id = func_020e6e58(e->b1d, e->f4);
+        id = UnitActor_GetStatusIconIndex(e->b1d, e->f4);
         if (id == -1) goto next;
         if (func_020e65ec(e->b1d) == 0) {
             REG(0x40004ac) = x0 >> (4 - (p6 == 2));

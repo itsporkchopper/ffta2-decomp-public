@@ -38,7 +38,7 @@ extern void func_020709c0(u8 *, u32, s32, s32, s32, u16);
 extern u32 Unit_GetBattleSlotProperty(u32, s32);
 extern u32 Unit_GetProperty(u32, u32);
 extern u8 Dir_FromDelta(s32, s32);
-extern void func_02065db0(u32, s32);
+extern void Unit_SetBattleDirectionIfAllowed(u32, s32);
 extern u16 Unit_GetNthWeapon(u32, s32);
 extern s32 func_02045c74(u32, u32, u32);
 extern u16 func_020623ec(u32);
@@ -216,7 +216,7 @@ u32 func_02077520(u32 p0, u8 *g0, A *d0, u32 a3, u8 p4, u8 p5, u16 p6, s32 p7, v
         e->f38 = d->f8;
         hx = (u8)Unit_GetBattleSlotProperty(e->f38, 0x2e);
         hy = (u8)Unit_GetBattleSlotProperty(e->f38, 0x2f);
-        func_02065db0(a3, Dir_FromDelta((s8)((s8)hx - (s8)p4), (s8)((s8)hy - (s8)p5)));
+        Unit_SetBattleDirectionIfAllowed(a3, Dir_FromDelta((s8)((s8)hx - (s8)p4), (s8)((s8)hy - (s8)p5)));
         p4 = hx;
         p5 = hy;
     }
@@ -261,7 +261,7 @@ u32 func_02077520(u32 p0, u8 *g0, A *d0, u32 a3, u8 p4, u8 p5, u16 p6, s32 p7, v
     } else {
         e->f34 = Dir_FromDelta((s16)(r5 - p4), (s16)(r6 - p5));
     }
-    if (p7 == 0) func_02065db0(e->f38, e->f34);
+    if (p7 == 0) Unit_SetBattleDirectionIfAllowed(e->f38, e->f34);
     sac = 0;
     if (p13 != 0) {
         e->f35 = 7;
@@ -937,7 +937,7 @@ l79d44:
                 r->u.el[0].f6 = Unit_GetNthWeapon(e->f38, 0);
                 s50[8] = sc4[0];
                 s50[9] = sc4[1];
-                func_02065db0(tl[k3], Rand_NextU32(0) & 3);
+                Unit_SetBattleDirectionIfAllowed(tl[k3], Rand_NextU32(0) & 3);
                 r->dir = s50[0xa];
                 r->f18 = 0xfffe;
                 s8c = func_02062df8(tl[k3], (u16)e->a.fc);

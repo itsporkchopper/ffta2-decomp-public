@@ -9,7 +9,7 @@ extern s32 data_0213210c;
 extern s32 data_02132108;
 extern s32 data_02132104;
 extern void MenuGraphics_LoadLocalizedIndex(Cb *);
-extern void func_02100fa0(void);
+extern void MenuGraphics_InitializeSceneTaskTables(void);
 extern s32 Scene_GetCurrentId(void);
 extern s32 MenuGraphics_ResolveSceneIndex(s32);
 extern void func_021010a0(void);
@@ -20,7 +20,7 @@ void func_021011b8(Cb *p)
     data_02132108 = 0;
     data_02132104 = 0;
     MenuGraphics_LoadLocalizedIndex(p);
-    func_02100fa0();
+    MenuGraphics_InitializeSceneTaskTables();
     for (;;) {
         if (data_02132104 != 0) {
             if (data_0213210c == MenuGraphics_ResolveSceneIndex(Scene_GetCurrentId())) {

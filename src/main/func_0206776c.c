@@ -11,7 +11,7 @@ extern u32 Unit_GetProperty(u32 a, u32 b);
 extern u32 UnitType_FindAbilityEntryIndex(u32 a, u32 b);
 extern u32 Unit_CalculateAbilityCost(u32 a, u32 b);
 extern u8 *Battle_GetContext(void);
-extern u32 func_0206fdb8(u8 *a, s32 b, u32 c, void *d, void *e);
+extern u32 Battle_SelectUnitCommand(u8 *a, s32 b, u32 c, void *d, void *e);
 extern void Battle_SetUnitSelectionEnabled(s32 a);
 extern void func_020a0798(s32 a);
 extern u32 UnitActor_FindByUnit(void *a, u32 b);
@@ -41,7 +41,7 @@ extern void func_0206d6bc(void);
 extern void func_0206d6d8(void);
 extern s32 func_020c37a8(u32 a);
 extern void func_02067668(u32 p);
-extern void func_020c0154(s32 unused, s32 n, s32 flag);
+extern void UiWindow_SetAbilityTextRequest(s32 unused, s32 n, s32 flag);
 extern void Mem_Free(void *a);
 extern void func_020925ec(void);
 extern u8 *func_020bca7c();
@@ -65,7 +65,7 @@ extern void func_0207bbfc(u32, void *, void *, s32, s32, s32, s32, s32);
 extern void UnitActor_GetRenderPositionByUnit(u32 a, s16 *b);
 extern void Battle_StartFourPointCameraMove(s32 a, s32 b, s32 c);
 extern s32 Battle_GetCameraMoveState(void);
-extern s32 func_020adb74(void);
+extern s32 MenuGraphics_GetSelectedUnit(void);
 extern s32 func_020ade84(u32 a);
 extern void func_020827f8(void *, u32, s32, s32);
 extern void func_020676d4(void);
@@ -145,7 +145,7 @@ top:
     t74.h0e = Unit_GetProperty(A, 0x1d);
     if (C == 0) {
         F(u32, 0xc930) &= ~0x40000000;
-        *(u32 *)(self + 0x208) = func_0206fdb8(Battle_GetContext(), A, B, &w[0], &t74);
+        *(u32 *)(self + 0x208) = Battle_SelectUnitCommand(Battle_GetContext(), A, B, &w[0], &t74);
     } else {
         w[0].f0 = 0x276;
         w[0].f4 = (u16)UnitType_FindAbilityEntryIndex(0x276, 0x82);
@@ -304,9 +304,9 @@ e78:
         MI_CpuFill8((void *)r6, 0, 0x1c);
         if (func_020c37a8(A) != 0) {
             u32 ty = ((u8 (*)[16])((u8 *)w + 8))[r7][0];
-            if (ty == 9) func_020c0154(0, 0x139, 1);
-            else if (ty == 2) func_020c0154(0, 0x95, 1);
-            else func_020c0154(0, w[r7].f0, 1);
+            if (ty == 9) UiWindow_SetAbilityTextRequest(0, 0x139, 1);
+            else if (ty == 2) UiWindow_SetAbilityTextRequest(0, 0x95, 1);
+            else UiWindow_SetAbilityTextRequest(0, w[r7].f0, 1);
         }
         r4 = A;
         st = func_020751f8((void *)r6, Battle_GetContext(), r4, r5, &w[r7], &t74, 0, r4);
@@ -345,7 +345,7 @@ e78:
             goto l18c;
 l18c:
             r6 = 0;
-            if (func_0206fdb8(Battle_GetContext(), A, B, p14, &t40) == 0x20000000) {
+            if (Battle_SelectUnitCommand(Battle_GetContext(), A, B, p14, &t40) == 0x20000000) {
                 fl20 = 1;
                 r7--;
                 goto f230;
@@ -364,7 +364,7 @@ f230:
         if (fl20 == 0) break;
     }
     if (st != 0) {
-        func_020c0154(0, 0, 1);
+        UiWindow_SetAbilityTextRequest(0, 0, 1);
         UiWindow_AdvanceCurrentTextRequest();
         MsgGroup_Unload(0x2f);
         MsgGroup_Unload(0x1e);
@@ -387,7 +387,7 @@ wbody:
         WAIT(r4);
         r6++;
 wcond:
-        if (func_020ade84(func_020adb74()) == 0) goto wbody;
+        if (func_020ade84(MenuGraphics_GetSelectedUnit()) == 0) goto wbody;
 wend:
         BattleCalc_AcquireRuntime(Battle_GetContext() + 0x6c + 0xc400);
         r4 = 1;

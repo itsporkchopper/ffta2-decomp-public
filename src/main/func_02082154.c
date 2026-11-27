@@ -11,13 +11,13 @@ extern void func_0206f0bc(s32);
 extern s32 func_0206f124(void);
 extern void func_02022e8c(s32);
 extern void func_0206d6d8(void);
-extern void func_020478e4(s32, s32, s32, s32);
+extern void Battle_SetUnitWindowSelection(s32, s32, s32, s32);
 extern s32 func_020e02d4(s32);
 extern s32 func_020e0934(void);
 extern s32 FileEntry_AreAllDone(void);
 extern s32 func_020e032c(void);
 extern void func_02027f10(s32);
-extern s32 func_020a2840(s32);
+extern s32 Scene_SwitchSharedWindowTextureResources(s32);
 extern void func_020a2824(void);
 extern void func_0206ed34(T *);
 extern void func_02063e84(s32);
@@ -42,8 +42,8 @@ c1:
     if (func_0206f124() == 0) goto b1;
     func_02022e8c(1);
     func_0206d6d8();
-    func_020478e4(0, 0, 0, 0);
-    func_020478e4(0, 0, 1, 0);
+    Battle_SetUnitWindowSelection(0, 0, 0, 0);
+    Battle_SetUnitWindowSelection(0, 0, 1, 0);
 w1:
     ok = 1;
     i = 0;
@@ -84,7 +84,7 @@ c4:
         func_02027f10(flag);
     }
 w5:
-    if (func_020a2840(0) == 0) {
+    if (Scene_SwitchSharedWindowTextureResources(0) == 0) {
         t->f0c(1);
         goto w5;
     }

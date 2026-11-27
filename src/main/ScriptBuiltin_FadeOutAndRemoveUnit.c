@@ -8,7 +8,7 @@ extern H *UnitActor_FindByUnit(u8 *a, s32 b);
 extern void UnitActor_SetAlpha(void *p, s32 a);
 extern s32 func_020e0300(s32 a);
 extern s32 func_020e02d4(s32 a);
-extern void func_020478e4(s32 a, s32 b, s32 c, s32 d);
+extern void Battle_SetUnitWindowSelection(s32 a, s32 b, s32 c, s32 d);
 extern void UnitActor_Release(u8 *p, void *h);
 extern void Unit_RemoveFromBattle(s32 a);
 s32 ScriptBuiltin_FadeOutAndRemoveUnit(void *self)
@@ -38,7 +38,7 @@ s32 ScriptBuiltin_FadeOutAndRemoveUnit(void *self)
         r = func_020e0300(i);
         if (r != 0 && r == a) {
             if (func_020e02d4(i) != 6 && func_020e02d4(i) != 0) {
-                func_020478e4(z, z, i, z);
+                Battle_SetUnitWindowSelection(z, z, i, z);
                 ((V *)*(u32 *)(Battle_GetContext() + 0xc000 + 0x90c))->f0c(v);
             }
         w2:

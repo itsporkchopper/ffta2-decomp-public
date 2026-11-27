@@ -13,7 +13,7 @@ extern void G3i_OrthoW_(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, 
 extern void G3i_LookAt_(void *a, void *b, void *c, s32 d, void *e);
 extern void DualScreen3D_DrawRenderStateQuad(void);
 extern void func_ov000_01ffb3ec(void *p);
-extern void func_02026e58(void);
+extern void Efx_DrawSceneInstances(void);
 extern void ObjBounds_Reset(void);
 void Scene3D_SetupProjection(void) {
     s32 big[12];
@@ -58,7 +58,7 @@ void Scene3D_SetupProjection(void) {
         break;
     }
     func_ov000_01ffb3ec(big);
-    func_02026e58();
+    Efx_DrawSceneInstances();
     *(vu32 *)0x4000448 = 1;
     ObjBounds_Reset();
 }

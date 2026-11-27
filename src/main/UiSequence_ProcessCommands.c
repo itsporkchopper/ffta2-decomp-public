@@ -59,7 +59,7 @@ extern void Sound_PlayMenuEffect(u32 v);
 extern void Sound_PlayBattleEffect(u32 v);
 extern void Sound_PlayMenuExtEffect(u32 v);
 extern void Sound_PlayMenuHenseiEffect(u32 v);
-extern void func_0208a49c(u32 a, u32 b, s32 c, u32 d);
+extern void Graphics_RequestScreenFade(u32 a, u32 b, s32 c, u32 d);
 
 u32 UiSequence_ProcessCommands(O *o)
 {
@@ -272,7 +272,7 @@ top:
         s32 x = e->p;
         u32 t = (u16)(x >> 16);
         u32 t2 = (u16)t;
-        func_0208a49c(x & 0xff, (x >> 8) & 0xff, (s16)t2, 0);
+        Graphics_RequestScreenFade(x & 0xff, (x >> 8) & 0xff, (s16)t2, 0);
         r6 = 1;
         break;
     }

@@ -10,13 +10,13 @@ extern u8 MapCursor_GetMode(void);
 extern s32 Battle_SetUnitSelectionEnabled(s32 a);
 extern void func_0206d6d8(void);
 extern s32 Unit_GetNthWeapon(s32 o, s32 k);
-extern s32 func_02072480(u8 *g, s32 a, s32 b, u16 c, u8 e, u8 f, s8 h, s8 k, s32 d);
+extern s32 Battle_RefreshAbilityTargetHighlights(u8 *g, s32 a, s32 b, u16 c, u8 e, u8 f, s8 h, s8 k, s32 d);
 extern s32 func_02072804(u32 *out, u8 *g, s32 obj, void *cmp, H *wp, u8 h, u8 k, s32 fl);
 extern void UnitActor_SetPalettePulseEnabledForUnitArray(u32 *a, s32 n, s32 v);
-extern void func_020478e4(s32 a, s32 b, s32 c, void *d);
+extern void Battle_SetUnitWindowSelection(s32 a, s32 b, s32 c, void *d);
 extern s32 AbilityData_GetRecord(u32 a);
 extern s32 func_02047068(u16 a);
-extern void func_020727a0(s32 a, u16 b, s32 c);
+extern void MapCursor_SetModeForAbility(s32 a, u16 b, s32 c);
 extern void MapCursor_GetTilePosition(s16 *a, s16 *b, s16 *c);
 extern s32 UnitList_FindIndexAtTile(u32 *a, s32 n, u32 x, u32 y);
 extern s32 Unit_GetTilePosition(s32 o, u8 *x, u8 *y);
@@ -98,7 +98,7 @@ s32 func_020733c8(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, u8 p6, u8 p7, s32 p8, 
         } else {
             v2 = Unit_GetNthWeapon(obj, 0);
         }
-        if (func_02072480(g, obj, v2, wp->f0, (u8)(P->h30 / 32), (u8)(P->h34 / 32), (s8)p6, (s8)p7, 1) == 0) return 0;
+        if (Battle_RefreshAbilityTargetHighlights(g, obj, v2, wp->f0, (u8)(P->h30 / 32), (u8)(P->h34 / 32), (s8)p6, (s8)p7, 1) == 0) return 0;
     }
     if (wp->f8 == 1 && wp->fc != 0) {
         arr138[0] = wp->fc;
@@ -123,10 +123,10 @@ s32 func_020733c8(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, u8 p6, u8 p7, s32 p8, 
         s70.a = wp->f0 + 0xbb8;
     }
     s70.b2 = 2;
-    func_020478e4(obj, 0, 0, &s70);
+    Battle_SetUnitWindowSelection(obj, 0, 0, &s70);
     AbilityData_GetRecord(wp->f0);
     if (ok == 0 || func_02047068(wp->f0) != 0) {
-        func_020727a0(p11, wp->f0, 0);
+        MapCursor_SetModeForAbility(p11, wp->f0, 0);
     } else {
         MapCursor_GetTilePosition(&s6a, &s68, &s66);
         i9 = UnitList_FindIndexAtTile(arr138, cnt44, (u8)s6a, (u8)s66);
@@ -135,7 +135,7 @@ s32 func_020733c8(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, u8 p6, u8 p7, s32 p8, 
             Unit_GetTilePosition(arr138[0], &s57, &s56);
             MapCursor_SetTilePosition(s57, s56);
         }
-        func_020727a0(p11, wp->f0, 4);
+        MapCursor_SetModeForAbility(p11, wp->f0, 4);
     }
     if (p9 == 0 && cnt44 > 0) {
         t40 = func_02072ffc(g, wp->f0, obj, arr138[i9], &s64, &s62, p6, p7, p10 != 0, buf88, 4);
@@ -235,7 +235,7 @@ L3c50:
                 Sound_PlayMenuEffect(4);
                 UnitActor_SetPalettePulseEnabledForUnitArray(arr138, cnt44, 0);
                 ((Hd *)(g + 0xc000))->p->f(1);
-                func_020727a0(p11, wp->f0, irq);
+                MapCursor_SetModeForAbility(p11, wp->f0, irq);
                 if (irq == 0 || p8 == 0) {
                     func_020479fc(0, 0);
                 } else {
@@ -247,7 +247,7 @@ L3c50:
                     } else {
                         MI_CpuFill8(&s70, 0, 8);
                         s70.b2 = 2;
-                        func_020478e4(UnitActor_GetUnit(ent), 1, 0, &s70);
+                        Battle_SetUnitWindowSelection(UnitActor_GetUnit(ent), 1, 0, &s70);
                         Battle_SetUnitSelectionEnabled(flag34);
                     }
                 }

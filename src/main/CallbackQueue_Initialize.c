@@ -1,0 +1,47 @@
+#include "types.h"
+#pragma opt_loop_invariants off
+#pragma opt_strength_reduction off
+
+extern s32 data_02125fd0;
+extern u32 data_02125fd4;
+extern u8 data_02125a3c[];
+extern u8 data_02125a40[];
+extern u8 data_02125a44[];
+extern u32 gOsThreadInfo[];
+extern u32 data_02125e4c;
+extern u8 data_02125e50[];
+extern u8 data_02125f10[];
+extern u8 data_027e0868[];
+extern u8 data_027e1068[];
+extern void OS_InitThread(void);
+extern void OS_SetThreadStackWarningOffset(u32 a, u32 b);
+extern void CallbackQueue_ThreadMain(s32 i);
+extern void OS_CreateThread(void *t, void *fn, u32 arg, void *stk, u32 size, u32 prio);
+
+void CallbackQueue_Initialize(u32 a)
+{
+    s32 j;
+    s32 i;
+    data_02125fd0 = 0;
+    data_02125fd4 = 0;
+    i = 0;
+    goto ocond;
+obody:
+    *(volatile u32 *)(data_02125a3c + i * 0x208) = 0;
+    *(volatile u32 *)(data_02125a40 + i * 0x208) = 0;
+    j = 0;
+    goto icond;
+ibody:
+    *(u32 *)(data_02125a44 + i * 0x208 + j * 16) = 0;
+    j++;
+icond:
+    if (j < 0x20) goto ibody;
+    i++;
+ocond:
+    if (i < 2) goto obody;
+    OS_InitThread();
+    data_02125e4c = gOsThreadInfo[1];
+    OS_SetThreadStackWarningOffset(gOsThreadInfo[1], a);
+    OS_CreateThread(data_02125e50, CallbackQueue_ThreadMain, 0, data_027e0868, 0x800, 0x14);
+    OS_CreateThread(data_02125f10, CallbackQueue_ThreadMain, 1, data_027e1068, 0x800, 0x16);
+}

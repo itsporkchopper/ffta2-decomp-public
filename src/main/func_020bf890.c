@@ -99,7 +99,7 @@ extern E data_02131130[];
 extern E2 data_02131132[];
 extern V4 data_0213110c;
 extern G data_0213111c;
-extern void func_020bd45c(void);
+extern void BattleMenu_ResetChoiceState(void);
 extern void func_020be910(S *s, u32 a);
 extern void UiObj_SendReadyMessage(S *s, s32 a, s32 b);
 extern void UiObj_SetRect(S *s, s32 a, s32 b, s32 c, s32 d);
@@ -107,7 +107,7 @@ extern void UiObj_ShowTree(S *s);
 extern s32 Stub_ReturnZero(S *s, s32 a);
 extern void UiObj_SendControlEvent(S *s, u32 a, s32 b);
 extern void UiObj_RequestDestroy(S *s);
-extern void func_020c0064(R *r);
+extern void BattleMenu_CreateChoiceHost(R *r);
 extern u32 BattleSlot_GetProperty(u32 a, u32 b);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void Obj_RequestOpenById(s32 h);
@@ -170,7 +170,7 @@ s32 func_020bf890(S *s, u32 *msg)
         s->r.hw0 = s->f7da;
         s->r.hw1 = s->f7dc;
         if (q->b6) {
-            func_020bd45c();
+            BattleMenu_ResetChoiceState();
         }
         if (q->m1 != 0 && q->idx != 11 && q->idx != 12) {
             data_02131130[q->idx].a = q->m1;
@@ -327,7 +327,7 @@ s32 func_020bf890(S *s, u32 *msg)
     case 2:
         data_021310fc = 0;
         if (s->w.fC != 0) {
-            func_020c0064(&s->r);
+            BattleMenu_CreateChoiceHost(&s->r);
         }
         goto end;
     default:

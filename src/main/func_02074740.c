@@ -2,7 +2,7 @@
 #pragma opt_common_subs off
 
 extern u32 Unit_GetNthWeapon(u32 a, u32 b);
-extern u32 func_02072480(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32 h, u32 i);
+extern u32 Battle_RefreshAbilityTargetHighlights(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32 h, u32 i);
 extern u32 func_020c37a8(u32 a);
 extern void MapCursor_GetTilePosition(s16 *a, s16 *b, s16 *c);
 extern void MapCursor_SetTilePosition(u32 a, u32 b);
@@ -39,7 +39,7 @@ u32 func_02074740(u32 a, u8 *b, u32 c, P *d, u32 *e, u32 s, u32 t)
     u32 v38;
 
 top:
-    if (func_02072480((u32)b, c, Unit_GetNthWeapon(c, 0), (u16)*e, (u8)(d->x / 32), (u8)(d->y / 32), 0, 0, 0) == 0) return 0;
+    if (Battle_RefreshAbilityTargetHighlights((u32)b, c, Unit_GetNthWeapon(c, 0), (u16)*e, (u8)(d->x / 32), (u8)(d->y / 32), 0, 0, 0) == 0) return 0;
     if (func_020c37a8(t) != 0) {
         q = ((W *)(b + 0xc000))->q;
         MapCursor_GetTilePosition(&v36, &v34, &v32);

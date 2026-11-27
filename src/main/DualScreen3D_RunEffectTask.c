@@ -20,7 +20,7 @@ extern s32 func_02086dfc(s32);
 extern s32 AudioStream_GetVolumePercent(void);
 extern void AudioStream_FadeVolumePercent(s32, s32);
 extern void Scene_PauseRuntimeTaskSubset(s32);
-extern void func_020ab8f0(void);
+extern void MenuGraphics_ReleaseSubDisplayResourcesForDualScreen3D(void);
 extern void GX_SetBankForLCDC(s32);
 extern void DualScreen3D_LoadEfxAudioArchive(S *);
 extern u32 GraphicsHeap_ResolveVramAddress(s32, s32);
@@ -128,7 +128,7 @@ void DualScreen3D_RunEffectTask(S *self)
     v = AudioStream_GetVolumePercent();
     AudioStream_FadeVolumePercent(0x78, v / 4);
     Scene_PauseRuntimeTaskSubset(0);
-    func_020ab8f0();
+    MenuGraphics_ReleaseSubDisplayResourcesForDualScreen3D();
     WAIT(1);
     GX_SetBankForLCDC(4);
     *(vu32 *)0x4000064 = 0x81320010;

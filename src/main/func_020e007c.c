@@ -36,7 +36,7 @@ extern P *func_020de0cc(void);
 extern P *func_020de134(s32 a);
 extern void func_020de188(P *p, s32 a);
 extern s32 Unit_GetProperty(s32 o, s32 n);
-extern s32 func_020dd648(P *p);
+extern s32 UiWindow_RefreshUnitFaceTexture(P *p);
 extern void UiObj_ConfigureTransitionSlot(P *p, s32 a, void *t);
 extern void UiObj_ShowTree(P *p);
 
@@ -79,7 +79,7 @@ s32 func_020e007c(s32 a, s32 b, Opt *c)
     p->g4 = f3;
     p->f88 = k;
     p->g5 = f5;
-    if (func_020dd648(p) == 0) return 0;
+    if (UiWindow_RefreshUnitFaceTexture(p) == 0) return 0;
     {
         s32 z;
         if (c) z = c->f0; else z = 0;

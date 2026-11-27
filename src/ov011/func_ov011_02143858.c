@@ -12,7 +12,7 @@ extern void MenuUnitList_InitializeRuntime(void);
 extern s32 Scene_PollSharedResourceLoads(void);
 extern void func_ov011_02142e84(void);
 extern s32 func_ov011_02143350(void);
-extern void func_ov011_02142edc(void);
+extern void MenuUnitList_ReleaseSceneResources(void);
 
 void func_ov011_02143858(Self *self) {
     switch (self->w8) {
@@ -35,7 +35,7 @@ void func_ov011_02143858(Self *self) {
         self->w8 = func_ov011_02143350();
         return;
     case 4:
-        func_ov011_02142edc();
+        MenuUnitList_ReleaseSceneResources();
         self->w8 = 1;
         return;
     }

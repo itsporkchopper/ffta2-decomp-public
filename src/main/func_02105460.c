@@ -49,7 +49,7 @@ extern s32 func_02105064(u8, void *);
 extern void func_02104d24(s32);
 extern void MenuWidget_Dismiss(s32);
 extern s32 MenuWidget_CreateListSelectionHost(u8, void *, s32);
-extern s32 func_020e51f0(s32, void *);
+extern s32 ResourceLoad_GetFilePayloadByKey(s32, void *);
 extern s32 ItemSelect_CreateWindow(s32, s32);
 extern s32 MenuWidget_CreateIndexedMessageHost(u8);
 extern void MenuWidget_CloseTree(s32);
@@ -62,7 +62,7 @@ extern s32 func_ov007_02141ca0(void *, s32);
 extern void MenuWidget_SetVariantSelector(s32);
 extern void MenuWidget_RequestGridDetailsHidden(s32, s32);
 extern void func_ov007_02141d7c(s32);
-extern void func_0208a49c(s32, s32, s32, s32);
+extern void Graphics_RequestScreenFade(s32, s32, s32, s32);
 
 s32 func_02105460(S *s, u32 st)
 {
@@ -90,7 +90,7 @@ s32 func_02105460(S *s, u32 st)
             s->f98 = MenuWidget_CreateListSelectionHost(data_02132400.f8->f2, data_02132400.f8->fc, data_02132400.f8->f454);
             break;
         case 1:
-            s->f98 = ItemSelect_CreateWindow(func_020e51f0(s->fa4, data_0211e7f4), 0);
+            s->f98 = ItemSelect_CreateWindow(ResourceLoad_GetFilePayloadByKey(s->fa4, data_0211e7f4), 0);
             break;
         case 2:
             { G *g = data_02132400.f8; v = g->f0 == 5 ? 0 : (v = 0, 1); g->f2 = v; }
@@ -178,7 +178,7 @@ s32 func_02105460(S *s, u32 st)
         if (s->b0 != 0) {
             s32 m = 3;
             if (s->f7d == 2) m = 1;
-            func_0208a49c(1, m, 0x10, 0);
+            Graphics_RequestScreenFade(1, m, 0x10, 0);
         }
         func_02104d24(s->f94);
         break;

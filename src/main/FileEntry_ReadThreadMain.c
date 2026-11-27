@@ -25,7 +25,7 @@ extern void AudioStream_YieldToThread(void);
 extern void MI_UncompressLZ8(u32 a, u32 b);
 extern void MI_UncompressRL8(u32 a, u32 b);
 extern void MI_UncompressHuffman(u32 a, u32 b);
-extern void func_0201df90(void);
+extern void CallbackQueue_YieldToWorkers(void);
 
 void FileEntry_ReadThreadMain(void)
 {
@@ -109,6 +109,6 @@ next:
     i++;
 cond:
     if (i < 0x60) goto body;
-    func_0201df90();
+    CallbackQueue_YieldToWorkers();
     goto top;
 }

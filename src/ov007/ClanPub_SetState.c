@@ -84,7 +84,7 @@ extern u8 *ClanPub_GetSelectedEntry(ClanPubStateAccess *a);
 extern u32 ClanPub_CreateEntryHeader(u32 a, u32 b, u32 c, u32 d);
 extern void ClanPub_SuspendMapCursor(void);
 extern void MenuWidget_SetInteractionEnabled(u32 a, u32 b);
-extern void func_0208a49c(u32 a, u32 b, u32 c, u32 d);
+extern void Graphics_RequestScreenFade(u32 a, u32 b, u32 c, u32 d);
 
 u32 ClanPub_SetState(ClanPubStateAccess *window, u32 state)
 {
@@ -229,7 +229,7 @@ u32 ClanPub_SetState(ClanPubStateAccess *window, u32 state)
             MenuWidget_CloseTree(window->compositeMenu);
             Sound_PlayMenuEffect(5);
         }
-        func_0208a49c(1, 3, 0x10, 0);
+        Graphics_RequestScreenFade(1, 3, 0x10, 0);
         break;
     }
     window->state = state;

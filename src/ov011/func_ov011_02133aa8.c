@@ -17,7 +17,7 @@ typedef struct {
 extern s32 PartyMenu_CreateSelectionWindow(Self *);
 extern s32 PartyMenu_PollSelectionWindowState(Self *);
 extern s32 PartyMenu_BeginSelectionWindowExit(Self *);
-extern s32 func_ov011_021339c4(Self *);
+extern s32 PartyMenu_ApplySelectedUnitSort(Self *);
 extern s32 func_ov011_02133a04(Self *);
 extern s32 func_ov011_02133a44(Self *);
 extern s32 Obj_IsCurrentById(s32);
@@ -69,7 +69,7 @@ s32 func_ov011_02133aa8(Self *self, u32 *msg) {
             self->st = PartyMenu_BeginSelectionWindowExit(self);
             break;
         case 3:
-            self->st = func_ov011_021339c4(self);
+            self->st = PartyMenu_ApplySelectedUnitSort(self);
             break;
         case 4:
             self->st = func_ov011_02133a04(self);

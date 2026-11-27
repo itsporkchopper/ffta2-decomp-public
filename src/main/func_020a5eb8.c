@@ -9,11 +9,11 @@ extern u8 *data_0213050c;
 typedef struct { u8 pad[0x14]; s32 f14; } H;
 extern H data_02130174;
 extern u8 data_0211d304[];
-extern void *func_020adb74(void);
+extern void *MenuGraphics_GetSelectedUnit(void);
 extern void *func_020a5b6c(void *k);
-extern void *func_020a59c8(void);
+extern void *MenuGraphics_AcquireUnitResourceSlot(void);
 extern s32 Unit_TestFlagSafe(void *o, u32 b);
-extern void func_020a5c04(void *p);
+extern void MenuGraphics_QueueUnitResourceTransfers(void *p);
 extern void TransferQueue_Push(s32 a, u32 b, void *c, u32 d);
 extern u32 func_020a5524(void *k, void *a, void *b, u32 c);
 extern s32 func_020a5778(void *h, u32 a, u32 b, u32 c);
@@ -41,7 +41,7 @@ void func_020a5eb8(void)
     u8 sp0;
     g = data_0213050c;
     cur = (Cur *)(g + 0x4778) + *(u8 *)(g + 0x4770);
-    key = func_020adb74();
+    key = MenuGraphics_GetSelectedUnit();
     if (data_0213050c == 0 || data_02130174.f14 == 10 || cur == 0) return;
     if (cur->f4 == key) {
         switch (cur->f0) {
@@ -79,7 +79,7 @@ void func_020a5eb8(void)
                 }
                 if (cur->f518 != cur->f519) {
                     u32 c = data_0211d304[cur->f518];
-                    if (c == 0) func_020a5c04(e3);
+                    if (c == 0) MenuGraphics_QueueUnitResourceTransfers(e3);
                     else TransferQueue_Push(0x23, e3->f8, cur->f8 + (c - 1) * 0x280, 0x280);
                     cur->f519 = cur->f518;
                 }
@@ -87,7 +87,7 @@ void func_020a5eb8(void)
             break;
         }
     } else {
-        void *r = func_020a59c8();
+        void *r = MenuGraphics_AcquireUnitResourceSlot();
         i = 0;
         goto c0;
 b0:

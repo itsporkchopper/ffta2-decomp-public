@@ -14,7 +14,7 @@ typedef struct { u8 cnt; u8 pad[3]; List *list; Obj *cur; } G;
 typedef struct { s16 x0, y0, x1, y1; } R;
 extern G gObjManager;
 extern R data_021299f4[];
-extern s32 func_0204fa24(Obj *o);
+extern s32 Obj_UpdateMessageWindow(Obj *o);
 extern s32 Obj_UpdateFramedWindow(Obj *o);
 extern s32 Obj_UpdateListWindow(Obj *o);
 extern void Obj_DestroyById(s32 *p);
@@ -37,7 +37,7 @@ body:
         dx = 12;
         dy = 6;
         flag = 1;
-        if (func_0204fa24(o) != 0) {
+        if (Obj_UpdateMessageWindow(o) != 0) {
             Obj_DestroyById((s32 *)((u8 *)o + 8));
             flag = 0;
         }

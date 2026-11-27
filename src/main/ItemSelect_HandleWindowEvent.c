@@ -58,7 +58,7 @@ extern s32 SystemData_GetTable(s32 v);
 extern void func_0210c044(void *out, s32 a, void *buf, void *buf2, void *p);
 extern s32 ResourceLoad_Start(void *tbl, s32 n, void *o);
 extern void UiObj_SetRect(void *o, s32 a, s32 b, s32 c, s32 d);
-extern void *func_020e51f0(void *a, const void *b);
+extern void *ResourceLoad_GetFilePayloadByKey(void *a, const void *b);
 extern void UiObj_ShowTree(void *o);
 extern void *ItemSelect_CreateCategoryPanel(s32 a, void *b, s32 c);
 extern void *ItemSelect_CreateListPanel(s32 a, void *b, s32 c, void *d, s32 e);
@@ -158,7 +158,7 @@ u32 ItemSelect_HandleWindowEvent(O *o, Msg *m)
     }
     case 7:
         if (F(o, 0x404, u32) == 0) {
-            F(o, 0x404, void *) = func_020e51f0(F(o, 0x450, void *), data_0211e864);
+            F(o, 0x404, void *) = ResourceLoad_GetFilePayloadByKey(F(o, 0x450, void *), data_0211e864);
         }
         if (!((F(o, 0x44c, s32) << 30) >> 31)) {
             func_0210c044((u8 *)o + 0x374, F(o, 0x84, u8), (u8 *)o + 0x10e, (u8 *)o + 0x2a6, (u8 *)o + 0x86);

@@ -1,5 +1,5 @@
 #include "types.h"
-extern void func_0208a49c(u8, s32, s32, s32);
+extern void Graphics_RequestScreenFade(u8, s32, s32, s32);
 void func_0208a55c(s32 a, s32 b, s32 c)
 {
     s32 t = 3;
@@ -10,5 +10,5 @@ void func_0208a55c(s32 a, s32 b, s32 c)
             t = 2;
         }
     }
-    func_0208a49c(a & 0xf, t, b, c);
+    Graphics_RequestScreenFade(a & 0xf, t, b, c);
 }

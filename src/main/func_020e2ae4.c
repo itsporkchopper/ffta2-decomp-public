@@ -56,8 +56,8 @@ typedef struct {
 extern void UiWindow_ResetRequestState(O *o);
 extern void MI_CpuCopy8(void *src, void *dst, s32 n);
 extern s32 ResourceLoad_Start(R *r, s32 v, O *o);
-extern void func_020e6130(O *o, u32 a, u32 b);
-extern void func_020e61d0(O *o, u16 v);
+extern void UiWindow_SetLoadedRequestBorrowedText(O *o, u32 a, u32 b);
+extern void UiWindow_SetLoadedRequestMessageId(O *o, u16 v);
 extern void UiWindow_StartLoadedMessageRequest(O *o);
 extern s32 Obj_GetStateById(s32 h);
 extern void UiWindow_BeginLoadedMessageRequestClose(O *o);
@@ -99,9 +99,9 @@ s32 func_020e2ae4(O *o, M *m)
             o->fa8_8 = 1;
         }
         if (d->f18 != 0) {
-            func_020e6130(o, d->f18, d->f1c);
+            UiWindow_SetLoadedRequestBorrowedText(o, d->f18, d->f1c);
         } else {
-            func_020e61d0(o, d->f20);
+            UiWindow_SetLoadedRequestMessageId(o, d->f20);
         }
         break;
     case 7:

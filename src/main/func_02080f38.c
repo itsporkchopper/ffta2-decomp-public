@@ -7,7 +7,7 @@ extern void UnitActor_QueueAnimationByUnit(void *, s32, s32, s32, s32);
 extern s32 Battle_GetContext(void);
 extern s32 UnitActor_IsQueueEmptyByUnit(s32, void *);
 extern void Sound_PlayBattleEffect(s32);
-extern void func_02080edc(S *, A *);
+extern void BattleVisual_QueueActionValueIndicatorAndWait(S *, A *);
 extern s32 func_02024a94(s32);
 extern s32 Efx_RequestMagicResource(s32, s32);
 extern void UnitActor_LockAlphaFactorByUnit(void *);
@@ -41,7 +41,7 @@ void func_02080f38(S *s, A *a)
             } while (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x9db8, a->f38) == 0);
         }
         Sound_PlayBattleEffect(0x50);
-        func_02080edc(s, a);
+        BattleVisual_QueueActionValueIndicatorAndWait(s, a);
         return;
     case 0x341: case 0x343: case 0x34b:
         switch (a->f30) {
@@ -83,7 +83,7 @@ void func_02080f38(S *s, A *a)
         case 0x344:
         case 0x34a:
             Sound_PlayBattleEffect(0x50);
-            func_02080edc(s, a);
+            BattleVisual_QueueActionValueIndicatorAndWait(s, a);
             break;
         case 0x343:
             func_0206ee28(a->f38, 0x13);

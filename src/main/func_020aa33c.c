@@ -17,7 +17,7 @@ extern T510 data_02130510;
    an exception to one function per file: func_020aa33c only matches when the
    unit's own initialised variables are real definitions (addressed as section
    base + offset, with function-scope statics), and they must be defined after
-   func_020aa2b8 to land at the ROM's offsets. This file owns .bss
+   MenuGraphics_UploadSubObjPaletteWithConditionalRelease to land at the ROM's offsets. This file owns .bss
    0x02130174-0x021301bc and .data 0x0211d2ac-0x0211d2e8; other functions of
    the unit reach them through data_02130174 and data_0211d2ac. */
 extern void MenuGraphics_ReleaseSubObjPalette(void *, s32);
@@ -27,7 +27,7 @@ extern void Mem_FreeThunk(void *a);
 extern struct { u32 pad[4]; u32 f10; u32 f14; u32 f18; } data_02130dec;
 extern char data_02130dc8[];
 
-void func_020aa2b8(void)
+void MenuGraphics_UploadSubObjPaletteWithConditionalRelease(void)
 {
     if (data_02130510.f6d6 == 0) {
         MenuGraphics_ReleaseSubObjPalette(data_02130dc8, 0);
@@ -87,12 +87,12 @@ extern void func_020a934c(void);
 extern s32 func_020aa05c(void);
 extern void MenuGraphics_UploadStagedSubBgTilemap(void);
 extern void func_020aa18c(void);
-extern void func_020aa2b8(void);
+extern void MenuGraphics_UploadSubObjPaletteWithConditionalRelease(void);
 extern void *func_020a5b6c(void *a);
-extern void func_020a5c04(void *);
-extern s32 func_020a5c70(void *);
+extern void MenuGraphics_QueueUnitResourceTransfers(void *);
+extern s32 MenuGraphics_AreUnitResourceTransfersInactive(void *);
 extern void *Mem_AllocSigned(s32 a, s32 b);
-extern void func_020adf88(void);
+extern void MenuGraphics_ClearUnitPreviewEntries(void);
 extern void Bg_SetSubScroll(s32 a, s32 b, s32 c);
 extern s32 UnitList_CollectUnits(s32 a, s32 b, u32 *c, s32 d);
 extern void MenuGraphics_BeginUnitBg2ImageLoad(u32 a);
@@ -210,11 +210,11 @@ void func_020aa33c(void)
             func_020af528();
             func_020af614();
             func_020aa18c();
-            func_020aa2b8();
+            MenuGraphics_UploadSubObjPaletteWithConditionalRelease();
             i = 0;
             goto c1;
         b1:
-            if ((entry = func_020a5b6c((void *)data_02130510.e[i].f0)) != 0) func_020a5c04(entry);
+            if ((entry = func_020a5b6c((void *)data_02130510.e[i].f0)) != 0) MenuGraphics_QueueUnitResourceTransfers(entry);
             i++;
         c1:
             if (i < 9) goto b1;
@@ -246,7 +246,7 @@ void func_020aa33c(void)
         goto c2;
     b2:
         if ((entry = func_020a5b6c((void *)data_02130510.e[i].f0)) != 0) {
-            if (func_020a5c70(entry) == 0) goto d2;
+            if (MenuGraphics_AreUnitResourceTransfersInactive(entry) == 0) goto d2;
         }
         i++;
     c2:
@@ -257,7 +257,7 @@ void func_020aa33c(void)
             if (v40 == 0 && v44 == 0) {
                 v40 = Mem_AllocSigned(5, 0xf00);
                 v44 = Mem_AllocSigned(5, 0xc0);
-                func_020adf88();
+                MenuGraphics_ClearUnitPreviewEntries();
                 Bg_SetSubScroll(2, 2 - 6, 0);
                 UnitList_CollectUnits(2, 0, arr, 6);
                 i = 0;

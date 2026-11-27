@@ -6,7 +6,7 @@ extern G *gEventScriptManagerControl;
 extern D gEventScriptState;
 extern void MapCursor_SetSuspended(s32);
 extern s32 EventScript_PeekQueuedScript();
-extern void func_02091044();
+extern void EventScript_ReloadResourcesForProgramZero();
 extern void EventScript_InitManager();
 extern u32 EventScript_Start(u32);
 extern u32 EventScript_GetOriginSceneId();
@@ -14,7 +14,7 @@ extern void EventScript_ResetQueueState();
 extern void EventScript_ReleaseManager();
 extern void EventScript_PopQueuedScript();
 extern s32 func_0208a3c8();
-extern void func_0208a378();
+extern void EventScript_RestartQueueFromSavedSelection();
 extern s32 EventScript_GetQueueCount();
 extern s32 Scene_GetCurrentId();
 extern s32 func_020d3b40();
@@ -37,7 +37,7 @@ void EventScript_UpdateQueueTask(S *s)
         gEventScriptState.f36 = 2;
         s->st = 1;
         if (EventScript_PeekQueuedScript() != -1) return;
-        func_02091044();
+        EventScript_ReloadResourcesForProgramZero();
         return;
     case 1:
         EventScript_InitManager();
@@ -63,7 +63,7 @@ void EventScript_UpdateQueueTask(S *s)
     EventScript_ReleaseManager();
     EventScript_PopQueuedScript();
     if (func_0208a3c8() != 0) {
-        func_0208a378();
+        EventScript_RestartQueueFromSavedSelection();
         s->st = 0;
         return;
     }

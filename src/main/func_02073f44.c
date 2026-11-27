@@ -8,10 +8,10 @@ extern u32 func_020733c8(u32 a, u32 b, u32 c, u32 d, u32 *e, u8 f, u8 g, u32 h, 
 extern u32 func_02047150(u32 a);
 extern u32 func_020456c8(u32 a);
 extern void Unit_GetTilePosition(u32 a, u8 *b, u8 *c);
-extern void func_020473b0(s16 *o, u32 a, u32 b, u32 c, u8 d);
+extern void Map_CalculateTilePairViewOffset(s16 *o, u32 a, u32 b, u32 c, u8 d);
 extern void UnitActor_GetRenderPositionByUnit(u32 a, s16 *b);
 extern u32 MapCursor_GetMode(void);
-extern void func_020727a0(u32 a, u32 b, u32 c);
+extern void MapCursor_SetModeForAbility(u32 a, u32 b, u32 c);
 extern s32 Battle_GetCameraMoveState(void);
 
 typedef struct { u8 pad[0x90c]; struct { u32 p[3]; void (*f)(u32); } *t; } W;
@@ -38,20 +38,20 @@ u32 func_02073f44(u32 a, u8 *b, u32 c, u32 d, u32 *e, u8 f, u8 g, u32 h, u32 i, 
             Battle_StartFourPointCameraMove(y, x, 0x10);
         } else if (func_02047150((u16)*e) != 0 && func_020456c8((u16)*e) == 0) {
             Unit_GetTilePosition(c, &q1, &q2);
-            func_020473b0(pos, q1, q2, f, g);
+            Map_CalculateTilePairViewOffset(pos, q1, q2, f, g);
             Battle_StartFourPointCameraMove(pos[0], pos[1], 0x10);
         } else {
             UnitActor_GetRenderPositionByUnit(c, pos);
             Battle_StartFourPointCameraMove(pos[0] - 0x80, pos[1] - 0x78, 0x10);
         }
         tk = MapCursor_GetMode();
-        func_020727a0(k, (u16)*e, 0);
+        MapCursor_SetModeForAbility(k, (u16)*e, 0);
         goto cond;
 body:
         ((W *)(b + 0xc000))->t->f(1);
 cond:
         if (Battle_GetCameraMoveState() != 0) goto body;
-        func_020727a0(k, (u16)*e, tk);
+        MapCursor_SetModeForAbility(k, (u16)*e, tk);
     }
     return r;
 }

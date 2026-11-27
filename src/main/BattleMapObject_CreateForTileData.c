@@ -5,7 +5,7 @@ typedef struct { u8 p[0x1e0]; void *f1e0; } O;
 extern E *func_020fa794(void *);
 extern void MI_CpuFill8(void *, u32, u32);
 extern u32 func_020fad24(u32);
-extern void func_020fa81c(E *, u32, u32);
+extern void BattleMapObject_SetAuxPlaybackEnabled(E *, u32, u32);
 extern void *List_Prepend(void *, E *);
 E *BattleMapObject_CreateForTileData(O *o, u32 k)
 {
@@ -14,7 +14,7 @@ E *BattleMapObject_CreateForTileData(O *o, u32 k)
     MI_CpuFill8(e, 0, 0x14);
     e->fc = k;
     e->f8++;
-    func_020fa81c(e, func_020fad24(k), 0);
+    BattleMapObject_SetAuxPlaybackEnabled(e, func_020fad24(k), 0);
     o->f1e0 = List_Prepend(o->f1e0, e);
     return e;
 }

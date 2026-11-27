@@ -13,7 +13,7 @@ typedef struct G {
 } G;
 
 extern G data_0212eb3c;
-extern s32 func_02086e60(s32 a, s32 b);
+extern s32 Graphics_CalculateFadeStep(s32 a, s32 b);
 
 void func_02088020(u32 mask, s32 unused, s32 v, s32 w)
 {
@@ -22,7 +22,7 @@ void func_02088020(u32 mask, s32 unused, s32 v, s32 w)
             data_0212eb3c.b1 = 0;
         } else {
             data_0212eb3c.f8 = v;
-            data_0212eb3c.f10 = func_02086e60(1, w);
+            data_0212eb3c.f10 = Graphics_CalculateFadeStep(1, w);
             data_0212eb3c.b0 = 0;
         }
     }
@@ -32,6 +32,6 @@ void func_02088020(u32 mask, s32 unused, s32 v, s32 w)
             return;
         }
         data_0212eb3c.fc = v;
-        data_0212eb3c.f14 = func_02086e60(2, w);
+        data_0212eb3c.f14 = Graphics_CalculateFadeStep(2, w);
     }
 }

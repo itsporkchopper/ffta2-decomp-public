@@ -55,7 +55,7 @@ extern s32 Obj_RunMessagePromptAndCompareChoice(void *, u32, u32, u32, u32, u32)
 extern s32 func_0210d52c(C *c, void *buf, void *p);
 extern void func_0210dd04(C *c, u32 a);
 extern s32 SaveMenu_GetLatestDirectoryIndex(void *buf);
-extern s32 func_0210d59c(void *e, void *p);
+extern s32 SaveMenu_ValidateDirectoryBlock(void *e, void *p);
 extern void SaveMenu_HandleSlotReadError(C *c, u32 *p, s32 idx, u32 flag);
 extern s32 SaveMenu_FindSlotPayloadIndex(void *e, s32 a);
 extern void Text_SetPrimaryArgument(s32 a);
@@ -104,7 +104,7 @@ u32 SaveMenu_RewriteSlotWithFlags(C *c)
         }
         n = SaveMenu_GetLatestDirectoryIndex(b);
         b = &b[n];
-        if (func_0210d59c(b, &local14) == 0) {
+        if (SaveMenu_ValidateDirectoryBlock(b, &local14) == 0) {
             SaveMenu_HandleSlotReadError(c, &local10, idx, 0);
             return 3;
         }

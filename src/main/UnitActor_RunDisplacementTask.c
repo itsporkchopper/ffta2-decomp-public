@@ -24,7 +24,7 @@ extern BOOL UnitActor_IsWaitingForTask(void *o);
 extern void Sound_PlayBattleEffect(s32 n);
 extern s32 Unit_GetDataProperty(void *o, s32 n);
 extern void BattleVisual_QueueUnitValueIndicator(void *a, s32 b, s32 c, s32 d);
-extern void func_0206edd0(s32 a, void *p, u32 b);
+extern void BattleVisual_QueueUnitIndicatorAtPosition(s32 a, void *p, u32 b);
 extern void Mem_Free(void *s);
 extern void *List_Remove(void *a, void *b);
 
@@ -197,7 +197,7 @@ end:
     context->actor->z = Map_GetMovementSurfaceHeight(context->actor->x, context->actor->y, (void *)t);
     if (context->m < 0) {
         UnitActor_SetVisible(context->actor, 0);
-        func_0206edd0(0xe, h, Unit_GetProperty(UnitActor_GetUnit(context->actor), 2) & 0xff);
+        BattleVisual_QueueUnitIndicatorAtPosition(0xe, h, Unit_GetProperty(UnitActor_GetUnit(context->actor), 2) & 0xff);
     }
     r4 = 1;
     w4:

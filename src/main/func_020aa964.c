@@ -30,7 +30,7 @@ extern s32 func_02057344(s32);
 extern void func_020af564(s32, s32);
 extern void func_020af5f4(s32 *);
 extern void func_020af614(void);
-extern void func_020aa2b8(void);
+extern void MenuGraphics_UploadSubObjPaletteWithConditionalRelease(void);
 extern void DC_FlushRange(u8 *, u32);
 extern void GXS_LoadOAM(u8 *, u32, u32);
 extern void func_020aa18c(void);
@@ -117,7 +117,7 @@ void func_020aa964(void)
                         if ((s32)*vc < 0x60) goto wl;
                         if ((s32)*vc > 0x96) goto wl;
                         func_020af614();
-                        func_020aa2b8();
+                        MenuGraphics_UploadSubObjPaletteWithConditionalRelease();
                         MTX_Scale22_(w.vc.q, 0x1000, 0x1000);
                         a = w.vc.q[0] >> 4;
                         b = w.vc.q[1] >> 4;

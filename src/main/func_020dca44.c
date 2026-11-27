@@ -25,7 +25,7 @@ typedef struct {
 extern const u8 data_0211e070[];
 extern void func_020dca18(void *o);
 
-extern u32 func_020e51f0(void *a, const void *b);
+extern u32 ResourceLoad_GetFilePayloadByKey(void *a, const void *b);
 extern void UiSequence_SetCommandBuffer(void *o, void *p, s32 n);
 extern void UiSequence_AppendCommand(void *o, s32 k, u32 v);
 extern u32 ResourceLoad_GetPayloadByIndex(void *a, s32 b);
@@ -38,7 +38,7 @@ void func_020dca44(O *o)
     u32 t;
 
     {
-    u32 w = func_020e51f0(o->fb0, data_0211e070);
+    u32 w = ResourceLoad_GetFilePayloadByKey(o->fb0, data_0211e070);
     R *r = &o->r;
     o->r.b0 = 0;
     r->f4 = func_020dca18;

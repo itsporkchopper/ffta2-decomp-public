@@ -73,7 +73,7 @@ typedef struct {
 
 extern void func_ov011_021346bc(Self *, s32);
 extern Obj *UiElement_FindById(void *, s32);
-extern void func_ov011_02138abc(Self *);
+extern void PartyMenu_BuildBankedItemRows(Self *);
 extern void UiList_ConfigureGrid(void *, s32, s16, s32);
 extern void PartyMenu_UpdateVisibleBankItemIcons(Self *);
 extern s32 ItemInfo_GetDetailView(void);
@@ -119,7 +119,7 @@ s32 func_ov011_02139078(Self *self) {
     self->f16 = 0;
     self->f15 = 0;
     t->cur = -1;
-    func_ov011_02138abc(self);
+    PartyMenu_BuildBankedItemRows(self);
     t = self->tab;
     e = &t->e[t->cur];
     m = self->map; UiList_ConfigureGrid(m, m->h9e, e->cnt == 0 ? 1 : e->cnt, 0);

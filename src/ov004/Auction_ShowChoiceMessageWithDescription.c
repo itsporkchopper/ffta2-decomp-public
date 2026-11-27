@@ -25,8 +25,8 @@ extern int Obj_GetChoiceIndexById(int);
 extern void Obj_SetChoiceDisabledWithTextColorById(int, int, int);
 extern int Obj_GetStateById(int);
 extern void Obj_RequestCloseById(int);
-extern void func_0205384c(int);
-extern void func_02053788(int, void *);
+extern void Obj_ClearWindowTextById(int);
+extern void Obj_SetWindowTextById(int, void *);
 extern void Obj_DestroyById(int *);
 
 int Auction_ShowChoiceMessageWithDescription(O *task, u32 id, int val)
@@ -116,9 +116,9 @@ int Auction_ShowChoiceMessageWithDescription(O *task, u32 id, int val)
             break;
         } else if (currentChoiceIndex != previousChoiceIndex && (u32)(windowState - 10) <= 1) {
             previousChoiceIndex = currentChoiceIndex;
-            func_0205384c(descriptionWindowId);
+            Obj_ClearWindowTextById(descriptionWindowId);
             Msg_CopyRecord(descriptionMessageIds[currentChoiceIndex], messageRecord);
-            func_02053788(descriptionWindowId, messageRecord);
+            Obj_SetWindowTextById(descriptionWindowId, messageRecord);
         }
         task->yieldCallback(1);
     }

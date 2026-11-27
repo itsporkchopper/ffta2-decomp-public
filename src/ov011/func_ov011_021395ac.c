@@ -5,7 +5,7 @@ typedef struct { s32 a; s32 b; s32 c; } Msg;
 
 extern void MapCursor_SetSuspended(s32);
 extern void func_ov011_021394a0(void *, void *);
-extern void func_ov011_02138fa0(void *);
+extern void PartyMenu_SortInventoryAndRebuildBanks(void *);
 
 s32 func_ov011_021395ac(Obj *o, s32 flag)
 {
@@ -31,7 +31,7 @@ s32 func_ov011_021395ac(Obj *o, s32 flag)
         m.c = v;
         func_ov011_021394a0(o, &m);
     } else {
-        func_ov011_02138fa0(o);
+        PartyMenu_SortInventoryAndRebuildBanks(o);
         return 0;
     }
     return 1;

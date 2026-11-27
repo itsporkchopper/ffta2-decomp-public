@@ -71,7 +71,7 @@ extern void Obj_RequestCloseIfNeeded(s32 h);
 extern void Obj_RequestCloseById(s32 h);
 extern void Obj_DestroyById(s32 *h);
 extern s32 Touch_GetFlags(void);
-extern void func_020e605c(O *o, u16 v);
+extern void UiWindow_SetRequestMessageId(O *o, u16 v);
 extern s32 func_020e5490(O *o);
 extern u32 Pad_GetPressed(void);
 extern s32 Touch_GetPos(u8 *a, u8 *b);
@@ -103,7 +103,7 @@ s32 UiWindow_HandleMessageRequest(O *o, M *m)
         if (o->fe0_0) {
             *(u32 *)(o->fb8 + 0x20) |= 2;
         }
-        func_020e605c(o, d->f24);
+        UiWindow_SetRequestMessageId(o, d->f24);
         break;
     case 5:
         o->fa8_5 = 1;

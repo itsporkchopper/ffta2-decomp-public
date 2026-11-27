@@ -6,7 +6,7 @@ typedef struct {
 
 extern s32 func_0210d52c(void *a, void *b, void *c);
 extern s32 SaveMenu_GetLatestDirectoryIndex(void *a);
-extern s32 func_0210d59c(void *a, u32 b);
+extern s32 SaveMenu_ValidateDirectoryBlock(void *a, u32 b);
 extern s32 SaveMenu_FindSlotPayloadIndex(void *a, u32 b);
 
 u32 Title_CheckSaveDirectoryAvailability(void *scene, void *ioState)
@@ -20,7 +20,7 @@ u32 Title_CheckSaveDirectoryAvailability(void *scene, void *ioState)
         return 1;
     }
     directory = &directoryCopies[SaveMenu_GetLatestDirectoryIndex(directoryCopies)];
-    if (func_0210d59c(directory, 0) == 0) {
+    if (SaveMenu_ValidateDirectoryBlock(directory, 0) == 0) {
         return 1;
     }
     x = SaveMenu_FindSlotPayloadIndex(directory, 0);

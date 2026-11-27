@@ -5,7 +5,7 @@ extern ZZ data_021301ec;
 extern struct { u8 pad[0x14]; u32 f14; } data_02130174;
 extern struct { u8 pad[0x1b0]; s32 f1b0; } data_02130510;
 extern s32 MenuGraphics_PrepareSubDisplayForMenu(s32);
-extern void func_020adf88(void);
+extern void MenuGraphics_ClearUnitPreviewEntries(void);
 extern void func_020a9670(void);
 extern s32 func_020aa05c(void);
 extern void func_020af770(s32);
@@ -36,7 +36,7 @@ c1: if (MenuGraphics_PrepareSubDisplayForMenu(1) == 0) goto b1;
     data_02130174.f14 = 0xc;
     if (data_021301ec.b == 1) {
         *(u8 *)((u8 *)&data_02130510 + 0x76d) = 1;
-        func_020adf88();
+        MenuGraphics_ClearUnitPreviewEntries();
     }
     func_020a9670();
 goto c2;

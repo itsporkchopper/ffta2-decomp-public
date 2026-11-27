@@ -45,7 +45,7 @@ extern s32 Unit_GetBattleSlotProperty(s32, s32);
 extern s32 func_0207b874(void);
 extern void func_0208328c(s32);
 extern void func_0207bbfc(s32, s32, void *, s32, s32, s32, s32, s32);
-extern void func_020473b0(s16 *, s32, s32, s32, u8);
+extern void Map_CalculateTilePairViewOffset(s16 *, s32, s32, s32, u8);
 extern void Battle_StartFourPointCameraMove(s32, s32, s32);
 extern s32 Battle_GetCameraMoveState(void);
 extern void func_020827f8(s32, s32, s32, s32);
@@ -168,7 +168,7 @@ B:
         {
             s32 x = Unit_GetBattleSlotProperty(a, 0x2e);
             s32 y = Unit_GetBattleSlotProperty(a, 0x2f);
-            func_020473b0(pos, (u8)x, (u8)y, st.a, st.b);
+            Map_CalculateTilePairViewOffset(pos, (u8)x, (u8)y, st.a, st.b);
         }
         Battle_StartFourPointCameraMove(pos[0], pos[1], 0x10);
         goto c3;

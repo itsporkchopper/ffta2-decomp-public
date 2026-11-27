@@ -27,7 +27,7 @@ typedef struct {
 } L;
 
 extern s32 func_0205d368(void *buf, u32 id, u32 a, u32 b);
-extern Pt *func_020fae00(void *p, u8 x, u8 y);
+extern Pt *BattleMapObject_FindFirstEntryAtTile(void *p, u8 x, u8 y);
 extern Pt *BattleMapObject_FindNextEntryAtTile(Pt *p, u8 x, u8 y);
 extern u32 *BattleMapObject_GetTileData(Pt *p);
 extern Ob *func_0207b898(u32 a);
@@ -76,7 +76,7 @@ body0:
 body1:
     x = ((u8 (*)[2])buf)[i][0];
     y = ((u8 (*)[2])(buf + 1))[i][0];
-    p = func_020fae00(B + 0x328 + 0xc400, x, y);
+    p = BattleMapObject_FindFirstEntryAtTile(B + 0x328 + 0xc400, x, y);
     goto cond2;
 body2:
     if (p->b12 == 0) {

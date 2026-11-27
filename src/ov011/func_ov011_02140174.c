@@ -37,7 +37,7 @@ extern G *gPartyMenu;
 extern s32 func_02047b10(void);
 extern s32 UiTextPanel_AreAllRegisteredSlotsUnused(void);
 extern G *PartyMenu_CreateContext(Self *);
-extern void func_ov011_0213eaa8(void);
+extern void PartyMenu_EnsureSharedWindowTextAllocation(void);
 extern void PartyMenu_BuildGroupedUnitEntries(G *);
 extern void func_02111458(u32);
 extern s32 func_ov011_0213ff04(u32);
@@ -47,7 +47,7 @@ extern s32 ItemIcon_PollLoads(void);
 extern s32 ItemInfo_IsMenuTransitionIdle(void);
 extern void func_ov011_0213fc90(G *);
 extern s32 UiResource_AreLoadsComplete(void);
-extern void func_ov011_0213ca74(G *);
+extern void PartyMenu_CreateChildWindows(G *);
 extern void func_ov011_0213fd48(G *, s32);
 extern s32 EventScript_IsMapViewMoveDone(void);
 extern void Obj_SetCurrentById(s32);
@@ -62,7 +62,7 @@ extern s32 UiTextPanel_GetStateById(s32);
 extern s32 HelpWindow_IsCreated(void);
 extern void PartyMenu_TeardownWindowSlots(G *);
 extern s32 PartyMenu_PollWindowSlotsAbsent(G *);
-extern void func_ov011_0213ead8(G *);
+extern void PartyMenu_ReleaseSharedWindowTextAllocation(G *);
 extern void Obj_DestroyById(s32 *);
 extern void PartyMenu_ReleaseTexturesAndLoadedData(G *);
 extern void ItemIcon_UnloadSlot(s32);
@@ -78,7 +78,7 @@ void func_ov011_02140174(Self *self) {
         if (func_02047b10() != 0) {
             if (UiTextPanel_AreAllRegisteredSlotsUnused() != 0) {
                 g = PartyMenu_CreateContext(self);
-                func_ov011_0213eaa8();
+                PartyMenu_EnsureSharedWindowTextAllocation();
                 PartyMenu_BuildGroupedUnitEntries(g);
                 func_02111458(g->p6c->w0);
                 self->st = 0x2f;
@@ -106,7 +106,7 @@ void func_ov011_02140174(Self *self) {
         break;
     case 6:
         if (UiResource_AreLoadsComplete() != 0) {
-            func_ov011_0213ca74(g);
+            PartyMenu_CreateChildWindows(g);
             g->b602 = 9;
             g->b604 = 4;
             self->st = 7;
@@ -185,7 +185,7 @@ void func_ov011_02140174(Self *self) {
     case 20:
         if (PartyMenu_PollWindowSlotsAbsent(g) != 0) {
             if (func_ov011_0213ff04(g->p6c->w0) != 0) {
-                func_ov011_0213ead8(g);
+                PartyMenu_ReleaseSharedWindowTextAllocation(g);
                 Obj_DestroyById(&g->wcc);
                 PartyMenu_ReleaseTexturesAndLoadedData(g);
                 ItemIcon_UnloadSlot(3);

@@ -10,7 +10,7 @@ typedef struct {
     u8 pad9a[2];
     void *f9c;
 } O;
-extern void func_020e61d0(void *, u32);
+extern void UiWindow_SetLoadedRequestMessageId(void *, u32);
 void func_020f6cc0(O *o, u16 v)
 {
     u16 *q;
@@ -20,5 +20,5 @@ void func_020f6cc0(O *o, u16 v)
     q = (u16 *)((u8 *)((Q *)o + o->f88) + 0x8a);
     if (v == *q) return;
     *q = v;
-    func_020e61d0(o->f9c, v);
+    UiWindow_SetLoadedRequestMessageId(o->f9c, v);
 }

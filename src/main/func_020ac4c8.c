@@ -1,6 +1,6 @@
 #include "types.h"
 extern struct { u8 pad[0x1b0]; s32 f1b0; s32 f1b4; s32 f1b8; s32 f1bc; s32 f1c0; s32 f1c4; } data_02130510;
-extern void func_020a6bd4(void);
+extern void MenuGraphics_ClearStatusTextObject(void);
 extern void func_020ada80(void);
 void func_020ac4c8(s32 a) {
     switch (a) {
@@ -18,7 +18,7 @@ void func_020ac4c8(s32 a) {
         break;
     }
     data_02130510.f1b0 = 2;
-    func_020a6bd4();
+    MenuGraphics_ClearStatusTextObject();
     func_020ada80();
     data_02130510.f1b4 = 0;
 }

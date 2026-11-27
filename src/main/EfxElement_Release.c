@@ -22,7 +22,7 @@ extern C *gEfxCurrentCommandContext;
 extern void EfxTransform_ReleaseByKeyAndContext(s32, s32);
 extern void EfxElement_ReleaseHBlankEffect();
 extern void func_020d29d4(Q *);
-extern void func_020d6b50(Q *);
+extern void EfxElement_RestoreSceneColorAndTransforms(Q *);
 extern void Fog_CleanupEffectState(Q *);
 extern void EfxElement_ReleaseOamHBlankState(Q *);
 extern void EfxElement_QueueMainBg3TilemapClear(Q *);
@@ -41,7 +41,7 @@ void EfxElement_Release(Q *element, R *node)
         func_020d29d4(element);
         break;
     case 0xd5:
-        func_020d6b50(element);
+        EfxElement_RestoreSceneColorAndTransforms(element);
         break;
     case 0xd6:
         Fog_CleanupEffectState(element);

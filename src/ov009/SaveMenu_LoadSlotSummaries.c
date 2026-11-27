@@ -32,7 +32,7 @@ extern u8 gSaveMenuBackupLockId[];
 
 extern s32 func_0210d52c(C *c, void *buf, void *p);
 extern s32 SaveMenu_GetLatestDirectoryIndex(void *buf);
-extern s32 func_0210d59c(void *e, s32 *out);
+extern s32 SaveMenu_ValidateDirectoryBlock(void *e, s32 *out);
 extern s32 SaveMenu_FindSlotPayloadIndex(void *e, s32 a);
 extern void SaveMenu_SetRememberedSlotIndex(s32 a);
 extern s32 SaveMenu_GetRememberedSlotIndex(void);
@@ -66,7 +66,7 @@ c1:
         return;
     }
     e += SaveMenu_GetLatestDirectoryIndex(e);
-    if (func_0210d59c(e, &local) == 0) {
+    if (SaveMenu_ValidateDirectoryBlock(e, &local) == 0) {
         if (local == 3) {
             *out = 3;
         }

@@ -33,7 +33,7 @@ extern u32 SaveMenu_OpenMessageWindow(C *c, u32 a, u32 b);
 extern s32 func_0210d52c(C *c, void *buf, void *p);
 extern void SaveMenu_CloseAndHandleSlotReadError(C *c, u32 *p, s32 idx, u32 flag);
 extern s32 SaveMenu_GetLatestDirectoryIndex(void *buf);
-extern s32 func_0210d59c(void *e, u32 a);
+extern s32 SaveMenu_ValidateDirectoryBlock(void *e, u32 a);
 extern s32 SaveMenu_FindSlotPayloadIndex(void *e, s32 a);
 extern s32 func_0210d93c(C *c, s32 x, void *p, void *q);
 extern s32 func_0210d828(C *c, void *e, s32 n, void *p);
@@ -77,7 +77,7 @@ u32 SaveMenu_LoadSlot(C *c)
         }
         n = SaveMenu_GetLatestDirectoryIndex(&buf);
         e = &buf.e[n];
-        if (func_0210d59c(e, 0) == 0) {
+        if (SaveMenu_ValidateDirectoryBlock(e, 0) == 0) {
             SaveMenu_CloseAndHandleSlotReadError(c, &local, idx, 0);
             return 0;
         }

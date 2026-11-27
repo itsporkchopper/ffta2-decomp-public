@@ -20,9 +20,9 @@ extern void MI_CpuFill8(u32, s32, s32);
 extern u32 Mem_AllocSigned(s32, s32);
 extern void Mem_FreeThunk(u32);
 extern void func_020ae3f8(void);
-extern s32 func_020ae470(u32, u32);
+extern s32 MenuGraphics_PollMirroredUnitPreviewLoads(u32, u32);
 extern s32 func_020ae860(void);
-extern s32 func_020ae8c0(void);
+extern s32 MenuGraphics_StepUnitPreviewScroll(void);
 extern u32 EventAudio_GetLoadedSoundEffectPlayer(void);
 extern void SndPlayer_Start(u32, s32);
 extern void EventAudio_UnloadTemporarySoundEffectArchive(void);
@@ -52,7 +52,7 @@ c1:
     a6 = Mem_AllocSigned(5, 0x20);
 top:
     func_020ae3f8();
-    if (func_020ae470(a5, a6) == 0) {
+    if (MenuGraphics_PollMirroredUnitPreviewLoads(a5, a6) == 0) {
         cb->f(1);
         goto top;
     }
@@ -89,7 +89,7 @@ c2:
 b3:
     cb->f(1);
 c3:
-    if (func_020ae8c0() != 0) goto b3;
+    if (MenuGraphics_StepUnitPreviewScroll() != 0) goto b3;
     MI_CpuFill8(G2S_GetBG3CharPtr(), 0, 0x4000);
     MI_CpuFill8(G2S_GetBG3ScrPtr(), 0, 0x1000);
     ((volatile P2 *)0x400100e)->p = 0;

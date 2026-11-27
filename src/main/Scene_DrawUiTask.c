@@ -10,7 +10,7 @@ extern void Graphics_DrawFullscreenOverlay(void);
 extern s32 Scene_GetCurrentId(void);
 extern s32 Scene_GetSubmode(void);
 extern void UiObj_RenderMatchingRootTrees();
-extern void func_020532e8(void);
+extern void Obj_DrawAll(void);
 extern void TextObject_DrawListWithInlineGraphics(void);
 extern void Graphics_DrawFadeOverlay();
 extern void func_020ab68c(void);
@@ -34,19 +34,19 @@ void Scene_DrawUiTask(void)
     switch (Scene_GetCurrentId()) {
     default:
         UiObj_RenderMatchingRootTrees(0);
-        func_020532e8();
+        Obj_DrawAll();
         TextObject_DrawListWithInlineGraphics();
         break;
     case 3:
         Graphics_DrawFadeOverlay(d);
         UiObj_RenderMatchingRootTrees(0);
-        func_020532e8();
+        Obj_DrawAll();
         TextObject_DrawListWithInlineGraphics();
         break;
     case 2:
         Graphics_DrawFadeOverlay(d);
         UiObj_RenderMatchingRootTrees(0);
-        func_020532e8();
+        Obj_DrawAll();
         TextObject_DrawListWithInlineGraphics();
         switch (Scene_GetSubmode()) {
         case 0:
@@ -59,13 +59,13 @@ void Scene_DrawUiTask(void)
         break;
     case 4: case 5: case 6: case 7: case 8: case 10:
         UiObj_RenderMatchingRootTrees(0);
-        func_020532e8();
+        Obj_DrawAll();
         TextObject_DrawListWithInlineGraphics();
         break;
     case 9:
         Graphics_DrawFadeOverlay(d);
         UiObj_RenderMatchingRootTrees(0);
-        func_020532e8();
+        Obj_DrawAll();
         TextObject_DrawListWithInlineGraphics();
         break;
     }

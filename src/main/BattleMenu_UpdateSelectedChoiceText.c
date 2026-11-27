@@ -15,7 +15,7 @@ typedef struct {
 extern u32 data_0213110c[4];
 extern u16 data_02131104;
 extern s32 Obj_GetSelectedItemById(u32 h);
-extern void func_020bd4a0(S *s, s32 a, s32 b);
+extern void BattleMenu_SetHelpTextRequest(S *s, s32 a, s32 b);
 extern void Text_SetPrimaryArgument(u32 a);
 
 void BattleMenu_UpdateSelectedChoiceText(S *s)
@@ -27,21 +27,21 @@ void BattleMenu_UpdateSelectedChoiceText(S *s)
     switch (s->state) {
     case 1:
         if (a == 5) {
-            func_020bd4a0(s, 0, 0x31f);
+            BattleMenu_SetHelpTextRequest(s, 0, 0x31f);
         } else {
-            func_020bd4a0(s, 0, 0);
+            BattleMenu_SetHelpTextRequest(s, 0, 0);
         }
         break;
     case 2:
     case 10:
-        func_020bd4a0(s, 0, s->t[a - 10].v);
+        BattleMenu_SetHelpTextRequest(s, 0, s->t[a - 10].v);
         break;
     case 5:
-        func_020bd4a0(s, 1, 0xb883);
+        BattleMenu_SetHelpTextRequest(s, 1, 0xb883);
         break;
     case 6:
         Text_SetPrimaryArgument(data_02131104);
-        func_020bd4a0(s, 1, 0xb88d);
+        BattleMenu_SetHelpTextRequest(s, 1, 0xb88d);
         break;
     }
 }

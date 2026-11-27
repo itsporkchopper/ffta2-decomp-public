@@ -13,7 +13,7 @@ extern s32 func_02045f50(Pt *, s32, u16, u16, s32, u8, u8, s8, s8);
 extern s32 func_020470b4(s32);
 extern Pt *Mem_AllocHeap5(s32);
 extern s32 UnitActorManager_FindActorCoveringTile(s32, s32, s32);
-extern void *func_020fae00(s32, s32, s32);
+extern void *BattleMapObject_FindFirstEntryAtTile(s32, s32, s32);
 extern u32 *BattleMapObject_GetTileData(void *);
 extern s32 Unit_GetProperty(s32, s32);
 extern u32 func_020fad24(u32 *);
@@ -77,7 +77,7 @@ lb:
     {
         ent = UnitActorManager_FindActorCoveringTile(a + 0x9db8, buf[idx].x, buf[idx].y);
         {
-            void *p = func_020fae00(a + 0xc728, buf[idx].x, buf[idx].y);
+            void *p = BattleMapObject_FindFirstEntryAtTile(a + 0xc728, buf[idx].x, buf[idx].y);
             if (p != 0) {
                 u32 *q = BattleMapObject_GetTileData(p);
                 BOOL bb = (Unit_GetProperty(b, 8) & 1) != 0;

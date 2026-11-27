@@ -6,7 +6,7 @@ extern G *data_02131168;
 extern u32 UnitActor_GetUnit(S *s);
 extern s32 Unit_TestFlag(u32 o, u32 n);
 extern u32 Battle_GetContext(void);
-extern u32 func_020fae00(u32 a, u32 b, u32 c);
+extern u32 BattleMapObject_FindFirstEntryAtTile(u32 a, u32 b, u32 c);
 extern u32 BattleMapObject_FindNextEntryAtTile(u32 a, u32 b, u32 c);
 extern Q *BattleMapObject_GetTileData(u32 a);
 extern u32 Unit_GetProperty(u32 a, u32 b);
@@ -25,7 +25,7 @@ s32 func_020c09ec(S *s, u32 b, u32 c, u32 d)
     u32 f;
     o = UnitActor_GetUnit(s);
     if (Unit_TestFlag(o, 0x1d) == 0) {
-        p = func_020fae00(Battle_GetContext() + 0x328 + 0xc400, (u8)b, (u8)c);
+        p = BattleMapObject_FindFirstEntryAtTile(Battle_GetContext() + 0x328 + 0xc400, (u8)b, (u8)c);
         x = (u8)b;
         y = (u8)c;
         goto cond;

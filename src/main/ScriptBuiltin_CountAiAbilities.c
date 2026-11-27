@@ -1,0 +1,15 @@
+#include "types.h"
+typedef struct { u8 pad[0x208]; s32 f208; } S;
+extern void ScriptVm_ReadArguments(void *, const char *, ...);
+
+typedef struct { s32 f0; s16 f4; } H;
+extern void *data_02131168;
+extern H *func_020c9ef4(void *);
+extern s16 List_Count(s32);
+s32 ScriptBuiltin_CountAiAbilities(S *s)
+{
+    H *h = func_020c9ef4(data_02131168);
+    h->f4 = List_Count(h->f0);
+    s->f208 = h->f4;
+    return 2;
+}

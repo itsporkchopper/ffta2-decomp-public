@@ -1,0 +1,31 @@
+#include "types.h"
+extern u32 Battle_GetContext(void);
+extern void func_0206d970(s32);
+extern s32 func_020917ac(void);
+extern void func_020918e4(u32);
+extern void EventScript_SetOriginSceneId(s32);
+extern void func_020832e8(void);
+extern void func_02083314(void);
+s32 EventScript_OpSetOriginScene(u32 *o, u8 *p)
+{
+    s32 r;
+    if (Battle_GetContext() != 0) func_0206d970(0);
+    switch (p[2]) {
+    case 2: r = 2; break;
+    case 3: r = 5; break;
+    case 4: r = 4; break;
+    case 5: r = 6; break;
+    case 6: r = 8; break;
+    case 8: r = 3; break;
+    case 9: r = 9; break;
+    case 11: r = 10; break;
+    case 10: r = 3; break;
+    case 0xff: r = func_020917ac(); break;
+    }
+    func_020918e4(p[2]);
+    EventScript_SetOriginSceneId(r);
+    if (r != 2) return 0x10;
+    func_020832e8();
+    o[7] = (u32)func_02083314;
+    return 0x15;
+}

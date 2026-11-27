@@ -131,7 +131,7 @@ extern void UiTextPanel_SetHitRectsEnabled(u32, u32);
 extern void UiTextPanel_SetPaletteFlashEnabledById(u32, u32);
 extern void Sound_PlayMenuEffect(u32);
 extern void Sound_PlayMenuHenseiEffect(u32);
-extern void func_ov011_02138abc(PartyMenuBankedWindowAccess *);
+extern void PartyMenu_BuildBankedItemRows(PartyMenuBankedWindowAccess *);
 extern void PartyMenu_UpdateVisibleBankItemIcons(PartyMenuBankedWindowAccess *);
 extern void UiList_SetScrollAndSelection(void *, u32, u32, u32);
 extern void func_020b1834(void *);
@@ -343,7 +343,7 @@ s32 PartyMenu_HandleBankedListMessage(PartyMenuBankedWindowAccess *window, Msg *
             if (listState->fl.f16) {
                 selectedRow->f1 = 0;
                 listState->fl.f16 = 0;
-                func_ov011_02138abc(window);
+                PartyMenu_BuildBankedItemRows(window);
                 UiList_SetScrollAndSelection(window->listChild, listState->fl.lo, listState->fl.mid, 0);
                 PartyMenu_UpdateVisibleBankItemIcons(window);
                 if (window->listChild != 0 && window->listChild->f7c != 0) {

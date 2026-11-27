@@ -20,7 +20,7 @@ extern s32 Array_SortGridIndicesByMode(u8 *s, s32 k, u32 n);
 extern void Array_GetSortedGridCoordinates(u8 *s, s32 i, u8 *r, u8 *q);
 extern s32 func_02044308(u32 a, u32 b);
 extern u32 Unit_FindAtTile(u32 a, u32 b);
-extern s32 func_020fae00(u8 *p, u32 a, u32 b);
+extern s32 BattleMapObject_FindFirstEntryAtTile(u8 *p, u32 a, u32 b);
 extern u32 Unit_GetNthWeapon(u32 a, s32 b);
 extern s32 func_02045f50(u8 *p, u32 a, u32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h);
 extern void func_020c60ec(u8 *s);
@@ -92,7 +92,7 @@ bm:
         s0[0] = x;
         s0[1] = y;
     }
-    if (func_020fae00(Battle_GetContext() + 0x328 + 0xc400, x, y) != 0) goto nm;
+    if (BattleMapObject_FindFirstEntryAtTile(Battle_GetContext() + 0x328 + 0xc400, x, y) != 0) goto nm;
     if (*(u32 *)self == q) {
         if ((*(u32 *)(self + 0x11008) & 2) == 0) goto nm;
     } else if (q != 0) goto nm;

@@ -1,0 +1,302 @@
+#include "types.h"
+
+extern void PartyMenu_HandleUnitEntryOverlayMessage(void);
+extern void PartyMenu_HandleUnitRecordActionMessage(void);
+extern void func_ov011_02133aa8(void);
+extern void PartyMenu_HandleEquipmentMessage(void);
+extern void func_ov011_02134e98(void);
+extern void func_ov011_0213518c(void);
+extern void func_ov011_021352b4(void);
+extern void PartyMenu_PrepareEquipmentComparisonList(void);
+extern void PartyMenu_UpdateComparisonItemAndHelp(void);
+extern void func_ov011_02135740(void);
+extern void func_ov011_02135960(void);
+extern void func_ov011_02135ba8(void);
+extern void func_ov011_02135e6c(void);
+extern void PartyMenu_UpdateAbilityCategoryAndHelp(void);
+extern void func_ov011_02136088(void);
+extern void func_ov011_021363e8(void);
+extern void PartyMenu_ProcessAbilityCategoryClearRequest(void);
+extern void func_ov011_02136528(void);
+extern void func_ov011_02136648(void);
+extern void func_ov011_02136738(void);
+extern void func_ov011_021367a4(void);
+extern void PartyMenu_HandleListMessage(void);
+extern void PartyMenu_RefreshItemLearningPreview(void);
+extern void func_ov011_02137098(void);
+extern void PartyMenu_UpdateItemLearningRow(void);
+extern void PartyMenu_PrepareAbilityListWindow(void);
+extern void PartyMenu_ClearAbilityListLabel(void);
+extern void func_ov011_02137d10(void);
+extern void func_ov011_02137f44(void);
+extern void PartyMenu_ProcessAbilitySlotSelection(void);
+extern void func_ov011_021380fc(void);
+extern void func_ov011_02138254(void);
+extern void PartyMenu_HandlePreviewListMessage(void);
+extern void func_ov011_02139078(void);
+extern void func_ov011_021393a4(void);
+extern void func_ov011_021395ac(void);
+extern void func_ov011_02139740(void);
+extern void func_ov011_021399fc(void);
+extern void PartyMenu_HandleBankedListMessage(void);
+extern void func_ov011_0213a7f4(void);
+extern void PartyMenu_ReleaseBankedPanelResources(void);
+extern void func_ov011_0213ad00(void);
+extern void PartyMenu_HandleBankedPanelMessage(void);
+extern void PartyMenu_BuildAbilityGroupRows(void);
+extern void PartyMenu_ClearAbilityGroupLabel(void);
+extern void PartyMenu_UpdateAbilityGroupAndHelp(void);
+extern void PartyMenu_ApplyAbilityGroupSelection(void);
+extern void func_ov011_0213b710(void);
+extern void PartyMenu_HandleAbilityGroupListMessage(void);
+extern void PartyMenu_BuildUnitTypeRows(void);
+extern void PartyMenu_UpdateComparisonStatsAndHelp(void);
+extern void func_ov011_0213c4d8(void);
+extern void func_ov011_0213c674(void);
+extern void PartyMenu_HandleUnitTypeListMessage(void);
+extern void func_ov011_0213d238(void);
+extern void func_ov011_0213d278(void);
+extern void PartyMenu_ClearBankTabLabel(void);
+extern void PartyMenu_ClearItemNameLabel(void);
+
+typedef struct {
+    u32 w0;
+    u16 h4;
+    u16 h6;
+    u16 h8;
+    u8 ba;
+    u8 bb;
+    u32 wc;
+    void *w10;
+    void *w14;
+    void *w18;
+    void *w1c;
+    void *w20;
+    void *w24;
+    void *w28;
+    void *w2c;
+} Cfg;
+
+typedef struct {
+    s32 a;
+    Cfg *c;
+    s32 b;
+} Hdr;
+
+typedef struct Obj {
+    u8 pad0[0x1cc];
+    struct Obj *w1cc;
+    struct Obj *w1d0;
+    struct Obj *w1d4;
+} Obj;
+
+typedef struct {
+    u8 pad0[0x78];
+    u32 w78;
+    u32 w7c;
+    u32 w80;
+    u32 w84;
+    Obj *w88;
+    Obj *w8c;
+    Obj *w90;
+    Obj *w94;
+    Obj *w98;
+    Obj *w9c;
+    Obj *wa0;
+    Obj *wa4;
+    Obj *wa8;
+    Obj *wac;
+    Obj *wb0;
+    Obj *wb4;
+    Obj *wb8;
+    Obj *wbc;
+    Obj *wc0;
+    Obj *wc4;
+} Self;
+
+extern s32 func_0208ac10(void);
+extern void MI_CpuFill8(void *, s32, s32);
+extern Obj *UiObj_Create(s32, s32, void *, Hdr *);
+
+void PartyMenu_CreateChildWindows(Self *self) {
+    Cfg cfg;
+    Hdr hdr;
+    Obj *a;
+    Obj *b;
+    Obj *c;
+    hdr.a = 0;
+    hdr.b = 0;
+    hdr.c = &cfg;
+    if (func_0208ac10() != 7) {
+        MI_CpuFill8(&cfg, 0, 0x30);
+        cfg.w0 = (u32)self;
+        cfg.wc = self->w78;
+        cfg.h4 = 0;
+        cfg.h6 = 0xc;
+        cfg.h8 = 0;
+        cfg.ba = 1;
+        cfg.w10 = PartyMenu_PrepareEquipmentComparisonList;
+        cfg.w18 = PartyMenu_UpdateComparisonItemAndHelp;
+        cfg.w2c = func_ov011_02135960;
+        cfg.w1c = func_ov011_02135740;
+        cfg.w20 = func_ov011_02134e98;
+        cfg.w24 = func_ov011_021352b4;
+        cfg.w28 = func_ov011_0213518c;
+        self->w88 = UiObj_Create(0, 0x220, PartyMenu_HandleListMessage, &hdr);
+    }
+    MI_CpuFill8(&cfg, 0, 0x30);
+    cfg.w0 = (u32)self;
+    cfg.wc = self->w78;
+    cfg.h4 = 0x10;
+    cfg.h6 = 0xb;
+    cfg.ba = 1;
+    cfg.h8 = 0;
+    cfg.w10 = PartyMenu_RefreshItemLearningPreview;
+    cfg.w14 = PartyMenu_ClearItemNameLabel;
+    cfg.w18 = func_ov011_02137098;
+    cfg.w2c = PartyMenu_UpdateItemLearningRow;
+    self->wa0 = UiObj_Create(0, 0x220, PartyMenu_HandlePreviewListMessage, &hdr);
+    if (func_0208ac10() == 0 || func_0208ac10() == 4 || func_0208ac10() == 7) {
+        MI_CpuFill8(&cfg, 0, 0x30);
+        cfg.w0 = (u32)self;
+        cfg.wc = self->w7c;
+        cfg.h4 = 0x11;
+        cfg.h6 = 0xb;
+        cfg.h8 = 3;
+        cfg.w10 = func_ov011_02139078;
+        cfg.w18 = func_ov011_021393a4;
+        cfg.w2c = func_ov011_021399fc;
+        cfg.w1c = func_ov011_02139740;
+        cfg.w28 = func_ov011_021395ac;
+        self->wa4 = UiObj_Create(0, 0x220, PartyMenu_HandleBankedListMessage, &hdr);
+        a = self->wa4;
+        MI_CpuFill8(&cfg, 0, 0x30);
+        cfg.w0 = (u32)self;
+        cfg.wc = self->w7c;
+        cfg.h4 = 0x13;
+        cfg.h6 = 0xffff;
+        cfg.h8 = 4;
+        cfg.w10 = func_ov011_0213ad00;
+        cfg.w14 = PartyMenu_ReleaseBankedPanelResources;
+        self->wac = UiObj_Create(0, 0x220, PartyMenu_HandleBankedPanelMessage, &hdr);
+        b = self->wac;
+        MI_CpuFill8(&cfg, 0, 0x30);
+        cfg.w0 = (u32)self;
+        cfg.wc = self->w7c;
+        cfg.h4 = 0x10;
+        cfg.h6 = 0xffff;
+        cfg.h8 = 2;
+        cfg.w10 = func_ov011_0213a7f4;
+        cfg.w14 = PartyMenu_ClearBankTabLabel;
+        cfg.bb = 1;
+        c = UiObj_Create(0, 0x220, PartyMenu_HandleBankedPanelMessage, &hdr);
+        self->wa8 = c;
+        a->w1cc = b;
+        a->w1d0 = c;
+        b->w1d4 = a;
+        c->w1d4 = a;
+    }
+    if (func_0208ac10() != 5 && func_0208ac10() != 7) {
+        MI_CpuFill8(&cfg, 0, 0x30);
+        cfg.w0 = (u32)self;
+        cfg.wc = self->w78;
+        cfg.h4 = 2;
+        cfg.h6 = 0xb;
+        cfg.ba = 1;
+        cfg.w10 = func_ov011_02135e6c;
+        cfg.w18 = PartyMenu_UpdateAbilityCategoryAndHelp;
+        cfg.w2c = func_ov011_02136528;
+        cfg.h8 = 0;
+        cfg.w1c = func_ov011_02136088;
+        cfg.w20 = func_ov011_02135ba8;
+        cfg.w24 = PartyMenu_ProcessAbilityCategoryClearRequest;
+        cfg.w28 = func_ov011_021363e8;
+        self->w8c = UiObj_Create(0, 0x220, PartyMenu_HandleListMessage, &hdr);
+    }
+    if (func_0208ac10() != 5 && func_0208ac10() != 7) {
+        MI_CpuFill8(&cfg, 0, 0x30);
+        cfg.w0 = (u32)self;
+        cfg.wc = self->w78;
+        cfg.h4 = 9;
+        cfg.h6 = 0xb;
+        cfg.h8 = 0;
+        cfg.w10 = PartyMenu_PrepareAbilityListWindow;
+        cfg.w14 = PartyMenu_ClearAbilityListLabel;
+        cfg.w18 = func_ov011_02137d10;
+        cfg.w2c = func_ov011_021380fc;
+        cfg.w1c = PartyMenu_ProcessAbilitySlotSelection;
+        cfg.w28 = 0;
+        self->wb4 = UiObj_Create(0, 0x220, PartyMenu_HandlePreviewListMessage, &hdr);
+    }
+    if (func_0208ac10() == 0 || func_0208ac10() == 4) {
+        MI_CpuFill8(&cfg, 0, 0x30);
+        cfg.w0 = (u32)self;
+        cfg.wc = self->w78;
+        cfg.h4 = 0x12;
+        cfg.h6 = 0xc;
+        cfg.h8 = 0;
+        cfg.w10 = PartyMenu_PrepareAbilityListWindow;
+        cfg.w14 = PartyMenu_ClearAbilityListLabel;
+        cfg.w18 = func_ov011_02137d10;
+        cfg.w2c = func_ov011_02138254;
+        cfg.w1c = PartyMenu_ProcessAbilitySlotSelection;
+        cfg.w28 = func_ov011_02137f44;
+        self->wbc = UiObj_Create(0, 0x220, PartyMenu_HandlePreviewListMessage, &hdr);
+    }
+    if (func_0208ac10() == 0 || func_0208ac10() == 4) {
+        MI_CpuFill8(&cfg, 0, 0x30);
+        cfg.w0 = (u32)self;
+        cfg.wc = self->w78;
+        cfg.h4 = 0x12;
+        cfg.h6 = 0xc;
+        cfg.h8 = 0;
+        cfg.w10 = PartyMenu_BuildAbilityGroupRows;
+        cfg.w14 = PartyMenu_ClearAbilityGroupLabel;
+        cfg.w18 = PartyMenu_UpdateAbilityGroupAndHelp;
+        cfg.w2c = func_ov011_0213b710;
+        cfg.w1c = PartyMenu_ApplyAbilityGroupSelection;
+        self->wb8 = UiObj_Create(0, 0x220, PartyMenu_HandleAbilityGroupListMessage, &hdr);
+    }
+    if (func_0208ac10() == 3 || func_0208ac10() == 6) {
+        MI_CpuFill8(&cfg, 0, 0x30);
+        cfg.w0 = (u32)self;
+        cfg.wc = self->w78;
+        cfg.h4 = 0xe;
+        cfg.h6 = 0xb;
+        cfg.ba = 1;
+        cfg.h8 = 0;
+        cfg.w10 = func_ov011_0213d278;
+        cfg.w18 = func_ov011_02136738;
+        cfg.w2c = func_ov011_021367a4;
+        cfg.w20 = func_ov011_02136648;
+        self->w90 = UiObj_Create(0, 0x220, PartyMenu_HandleListMessage, &hdr);
+    }
+    if (func_0208ac10() == 0 || func_0208ac10() == 4) {
+        MI_CpuFill8(&cfg, 0, 0x30);
+        cfg.w0 = (u32)self;
+        cfg.wc = self->w78;
+        cfg.h4 = 0xb;
+        cfg.h6 = 0xb;
+        cfg.h8 = 0;
+        cfg.ba = 1;
+        cfg.w10 = func_ov011_0213d238;
+        cfg.w18 = PartyMenu_UpdateComparisonStatsAndHelp;
+        cfg.w2c = func_ov011_0213c674;
+        cfg.w1c = func_ov011_0213c4d8;
+        cfg.w20 = PartyMenu_BuildUnitTypeRows;
+        self->w9c = UiObj_Create(0, 0x220, PartyMenu_HandleUnitTypeListMessage, &hdr);
+    }
+    if (func_0208ac10() != 3 && func_0208ac10() != 6 && func_0208ac10() != 5 && func_0208ac10() != 7) {
+        self->w94 = UiObj_Create(0, 0x98, PartyMenu_HandleUnitRecordActionMessage, &hdr);
+    }
+    if (func_0208ac10() == 0 || func_0208ac10() == 4) {
+        self->w98 = UiObj_Create(0, 0x5a4, func_ov011_02133aa8, &hdr);
+    }
+    if (func_0208ac10() == 5) {
+        self->wc0 = UiObj_Create(0, 0xa0, PartyMenu_HandleEquipmentMessage, &hdr);
+    }
+    if (func_0208ac10() == 3 || func_0208ac10() == 6 || func_0208ac10() == 7) {
+        return;
+    }
+    self->wc4 = UiObj_Create(0, 0x8c, PartyMenu_HandleUnitEntryOverlayMessage, &hdr);
+}

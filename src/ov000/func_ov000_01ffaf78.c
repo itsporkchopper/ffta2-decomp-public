@@ -39,7 +39,7 @@ extern V12 data_ov000_01fffd28;
 extern void Graphics_ReleaseCommandContext(void);
 extern void *Mem_AllocSigned(s32, s32);
 extern void MI_CpuFill8(void *, s32, s32);
-extern void func_02041798(s32, s32);
+extern void Oam_InitializeEffectStaging(s32, s32);
 extern void G3i_OrthoW_(u32, s32, s32, s32, u32, u32, u32, u32, void *);
 extern void G3i_LookAt_(void *, void *, void *, s32, void *);
 extern void *func_0203c0f8(void);
@@ -76,7 +76,7 @@ void func_ov000_01ffaf78(void)
     gGraphicsCommandTemplateHeader.f54 = 0;
     gGraphicsCommandTrailer.f0 = 0x1241;
     gGraphicsCommandTrailer.f4 = 1;
-    func_02041798(0, 0xc);
+    Oam_InitializeEffectStaging(0, 0xc);
     G3i_OrthoW_(0x600, -0x600, -0x800, 0x800, 0, 0x80000, 0x1000, 1, &gGraphicsCenteredQuadProjectionMatrix[0]);
     G3i_OrthoW_(0x1200, 0x600, -0x800, 0x800, 0, 0x80000, 0x1000, 1, &gGraphicsOffsetQuadProjectionMatrix[0]);
     G3i_OrthoW_(-0x60, 0x60, -0x80, 0x80, 0, 0x80000, 0x1000, 1, &gGraphicsClippedQuadProjectionMatrix[0]);

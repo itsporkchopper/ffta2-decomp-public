@@ -30,8 +30,8 @@ extern void MenuGraphics_UploadSubBgTilemap(void *o, s32 a);
 extern void MenuGraphics_UploadSubObjPalette(void *o);
 extern void MenuGraphics_UploadSubObjTextures(void *o);
 extern void SubOam_ClearRange(s32 a, s32 b);
-extern void func_02103f00(void);
-extern void func_02103e7c(void);
+extern void MenuGraphics_UpdateSubPaletteAndSpriteAnimation(void);
+extern void MenuGraphics_UpdateSubBgPaletteCycle(void);
 extern void MenuGraphics_DrawSubSprites(s32 a, u8 *b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h);
 extern void MenuGraphics_QueueSubOam(void);
 #pragma opt_strength_reduction off
@@ -143,8 +143,8 @@ top:
     goto c2;
 b2:
     SubOam_ClearRange(0, neg);
-    func_02103f00();
-    func_02103e7c();
+    MenuGraphics_UpdateSubPaletteAndSpriteAnimation();
+    MenuGraphics_UpdateSubBgPaletteCycle();
     n = (u8)(m / 50);
     if ((u32)n > 5) n = 5;
     if (n != 0) MenuGraphics_DrawSubSprites(neg, U(data_02132280, 0xc) + (n - 1) * 8, 0x80, 0x60, 0, one, neg, 0);

@@ -31,7 +31,7 @@ extern u8 data_0211e63c[];
 extern u32 ResourceLoad_Start(void *s, s32 a, void *o);
 extern void func_020fd1ec(O *o);
 extern void func_020fd074(O *o, u32 b);
-extern u32 func_020e51f0(u32 a, void *b);
+extern u32 ResourceLoad_GetFilePayloadByKey(u32 a, void *b);
 extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
 extern void UiObj_ShowTree(void *o);
 extern s32 Stub_ReturnZero(void *o, s32 a);
@@ -80,7 +80,7 @@ s32 func_020fd510(O *o, M *m)
         func_020fd1ec(o);
         goto done7;
     old:
-        func_020fd074(o, func_020e51f0(o->f124, data_0211e63c));
+        func_020fd074(o, ResourceLoad_GetFilePayloadByKey(o->f124, data_0211e63c));
     done7:
         UiObj_SetRect(o, 0, 0, 0x100, 0xc0);
         UiObj_ShowTree(o);

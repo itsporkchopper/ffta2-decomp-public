@@ -1,0 +1,16 @@
+#include "types.h"
+extern s32 data_02132208;
+extern u16 data_02132244[];
+extern u8 data_0213221c[];
+extern s32 func_020978fc(void);
+extern void MI_CpuCopy8(void *dst, void *src, s32 n);
+extern void TransferQueue_Push(s32 a, s32 b, void *c, s32 d);
+extern char abs_000001a2[];
+void MenuGraphics_UpdateSubBgPaletteCycle(void)
+{
+    if (func_020978fc() == 0) return;
+    data_02132208--;
+    if (data_02132208 == -1) data_02132208 = 0x59;
+    MI_CpuCopy8(&data_02132244[data_02132208 / 6], data_0213221c, 0x1e);
+    TransferQueue_Push(0x1f, 0x1a2, data_0213221c, 0x1e);
+}

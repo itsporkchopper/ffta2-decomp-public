@@ -3,7 +3,7 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern const char data_0211dce8[];
 extern void MI_CpuFill8(void *, s32, u32);
 extern u8 Unit_GetProperty(void *, s32);
-extern void func_02024b28(void *);
+extern void EfxPool_StartSequenceWithParameters(void *);
 typedef struct { u8 pad[0x110]; void *f110; } W;
 typedef struct { u8 pad[0x2d0]; W *f2d0; } S;
 typedef struct { void *f0; u8 b4, b5, b6, b7; u8 flag : 1; u8 rest : 7; u8 p[3]; } T;
@@ -25,6 +25,6 @@ s32 BattleScriptNative_StartEffectSequenceWithParameters(S *s)
     }
     t.b6 = c;
     t.b7 = d;
-    func_02024b28(&t);
+    EfxPool_StartSequenceWithParameters(&t);
     return 2;
 }

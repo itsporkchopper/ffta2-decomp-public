@@ -45,7 +45,7 @@ extern void UiSequence_RequestAdvance(u32 a);
 extern void UiTextPanel_HideById(u32 a);
 extern u32 UiWindow_PollAndDestroyCompletedRequest(u32 a);
 extern void UiObj_HideTree(MenuWidgetIndexedMessageHostAccess *a);
-extern void func_020e605c(u32 a, u32 b);
+extern void UiWindow_SetRequestMessageId(u32 a, u32 b);
 extern void UiObj_Destroy(MenuWidgetIndexedMessageHostAccess *a);
 extern void ResourceLoad_RequestDestroy(u32 a);
 
@@ -175,7 +175,7 @@ u32 MenuWidget_HandleIndexedMessageHostMessage(MenuWidgetIndexedMessageHostAcces
                 messageId = (u16)(messageId + 0xa410);
                 break;
             }
-            func_020e605c(window->messageWindow, messageId);
+            UiWindow_SetRequestMessageId(window->messageWindow, messageId);
         }
         break;
     case 17:

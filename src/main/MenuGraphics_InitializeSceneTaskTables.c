@@ -1,0 +1,59 @@
+#include "types.h"
+
+typedef struct {
+    s32 f0;
+    void *f4;
+    void *f8;
+    s32 fc;
+    s16 f10;
+    s16 f12;
+} E14;
+
+extern E14 data_02132164[];
+extern s32 data_02132110[];
+extern void MI_CpuFill8(void *, s32, s32);
+extern void func_020eae64(void);
+extern void func_020ebc14(void);
+extern void func_021042f0(void);
+extern void func_0210486c(void);
+extern void ItemInfo_RunUnitViewTask(void);
+extern void ItemInfo_StopUnitView(void);
+
+void MenuGraphics_InitializeSceneTaskTables(void)
+{
+    s32 i;
+    s32 z;
+    MI_CpuFill8(data_02132164, 0, 0xa0);
+    data_02132164[3].f0 = 3;
+    data_02132164[3].f4 = func_020eae64;
+    data_02132164[3].f8 = func_020ebc14;
+    data_02132164[3].fc = 0x1000;
+    data_02132164[3].f10 = 0xaf;
+    data_02132164[1].f0 = 3;
+    data_02132164[1].f4 = func_021042f0;
+    data_02132164[1].f8 = func_0210486c;
+    data_02132164[1].fc = 0x1000;
+    data_02132164[1].f10 = 0xbc;
+    data_02132164[7].f0 = 3;
+    data_02132164[7].f4 = ItemInfo_RunUnitViewTask;
+    data_02132164[7].f8 = ItemInfo_StopUnitView;
+    data_02132164[7].fc = 0x1000;
+    data_02132164[7].f10 = 0xbc;
+    z = i = 0;
+    goto cond;
+body:
+    data_02132110[i] = z;
+    i++;
+cond:
+    if (i < 0x15) goto body;
+    data_02132110[3] = 7;
+    data_02132110[4] = 3;
+    data_02132110[5] = 5;
+    data_02132110[6] = 3;
+    data_02132110[0xb] = 1;
+    data_02132110[0xd] = 4;
+    data_02132110[0xe] = 3;
+    data_02132110[0xf] = 3;
+    data_02132110[0x10] = 3;
+    data_02132110[0x11] = 3;
+}

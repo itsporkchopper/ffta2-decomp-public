@@ -2,7 +2,7 @@
 
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern u32 Unit_GetDataProperty(void *, u32);
-extern s32 func_020cbad8(void *, u32);
+extern s32 BattleMapObject_DispatchScriptBuiltin(void *, u32);
 extern const char data_0211d578[];
 extern const char data_0211d57c[];
 extern const char data_0211d580[];
@@ -470,6 +470,6 @@ s32 func_020cbc98(Self *self, u32 id)
         self->f208 = Unit_GetDataProperty(v, 0xb2);
         return 2;
     default:
-        return func_020cbad8(self, id);
+        return BattleMapObject_DispatchScriptBuiltin(self, id);
     }
 }

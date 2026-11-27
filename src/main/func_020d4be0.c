@@ -34,7 +34,7 @@ typedef struct {
 } S;
 typedef struct { s16 s[8]; u16 c[4]; s32 w[8]; } Q;
 
-extern R *func_020d4b58(u32);
+extern R *Scene3D_GetEnvironmentLayer(u32);
 extern Cr *func_020d4bb0(u32);
 extern void Map_GetViewPosition(s16 *, s16 *);
 extern void func_ov000_01ffd06c(s32, s32, s32, s32);
@@ -88,7 +88,7 @@ void func_020d4be0(S *s)
     if (s->f80 == 0 || s->p70 == 0) {
         return;
     }
-    r9 = func_020d4b58(1);
+    r9 = Scene3D_GetEnvironmentLayer(1);
     if (r9 == 0) {
         return;
     }

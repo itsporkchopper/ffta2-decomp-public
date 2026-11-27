@@ -1,6 +1,6 @@
 #include "types.h"
 extern s32 func_020a5da0(void *k);
-extern void func_020a5cd0(void *k);
+extern void MenuGraphics_ReserveAndQueueUnitResourceTransfers(void *k);
 void func_020a5dec(void **a)
 {
     u8 i;
@@ -8,7 +8,7 @@ void func_020a5dec(void **a)
     goto cond;
 body:
     if (a[i] != 0) {
-        if (func_020a5da0(a[i]) == 0) func_020a5cd0(a[i]);
+        if (func_020a5da0(a[i]) == 0) MenuGraphics_ReserveAndQueueUnitResourceTransfers(a[i]);
     }
     i++;
 cond:

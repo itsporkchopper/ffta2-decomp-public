@@ -1,0 +1,25 @@
+#include "types.h"
+extern s32 data_02131100;
+extern void func_020e086c(s32 v);
+extern s32 HelpWindow_IsCreated(void);
+extern u16 *AbilityData_GetRecord(s32 v);
+extern u32 *func_020a0c74(void);
+extern void UiWindow_ReplaceCurrentTextRequestMessage(u32 v);
+static inline s32 z(s32 v) { switch (v) { default: return 0; case 0: return 1; } }
+void BattleMenu_SetHelpTextRequest(s32 unused, s32 a, s32 b)
+{
+    u16 *p;
+    data_02131100 = 0;
+    func_020e086c(0);
+    if (a == 0) {
+        if (b <= 0) return;
+        data_02131100 = 1;
+        p = AbilityData_GetRecord(b);
+        func_020e086c(z(HelpWindow_IsCreated()));
+        UiWindow_ReplaceCurrentTextRequestMessage(((*func_020a0c74() << 27) >> 31) != 0 ? *p : (u16)(b + 0x3b8 + 0x800));
+    } else {
+        data_02131100 = 1;
+        func_020e086c(z(HelpWindow_IsCreated()));
+        UiWindow_ReplaceCurrentTextRequestMessage((u16)b);
+    }
+}

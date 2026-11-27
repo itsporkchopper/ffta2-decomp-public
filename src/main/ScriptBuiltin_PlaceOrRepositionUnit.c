@@ -7,7 +7,7 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern u8 *Battle_GetContext(void);
 extern u8 *UnitActor_FindByUnit(u8 *a, s32 b);
 extern T *Unit_GetProperty(s32 a, s32 b);
-extern void func_02065db0(s32 a, s32 b);
+extern void Unit_SetBattleDirectionIfAllowed(s32 a, s32 b);
 extern void UnitActor_SyncBattleSlotDirectionAndPlacement(s32 a);
 extern s32 UnitActor_IsQueueEmptyByUnit(u8 *p, s32 a);
 extern void Unit_PlaceInBattle(s32 a, s32 b, s32 c, s32 d);
@@ -30,7 +30,7 @@ s32 ScriptBuiltin_PlaceOrRepositionUnit(S *self)
         tt = Unit_GetProperty(a, 1);
         tt->f8 = b;
         tt->f9 = c;
-        func_02065db0(a, (u8)d);
+        Unit_SetBattleDirectionIfAllowed(a, (u8)d);
         UnitActor_SyncBattleSlotDirectionAndPlacement(a);
         t = 1;
     w1:

@@ -12,7 +12,7 @@ typedef struct {
     u8 pad90[0xc];
     s32 f9c;
 } O;
-extern void func_020e61d0(s32, s32);
+extern void UiWindow_SetLoadedRequestMessageId(s32, s32);
 extern void UiSequence_RequestAdvance(s32);
 void func_020f677c(O *o)
 {
@@ -21,7 +21,7 @@ void func_020f677c(O *o)
     if (o->f80_3) return;
     switch (o->state) {
     case 0:
-        func_020e61d0(o->f9c, 0xffff);
+        UiWindow_SetLoadedRequestMessageId(o->f9c, 0xffff);
         UiSequence_RequestAdvance(o->f9c);
         break;
     case 1:

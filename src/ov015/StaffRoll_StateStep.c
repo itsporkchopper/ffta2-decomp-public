@@ -8,7 +8,7 @@ extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void Graphics_ConfigureDisplayLayout(s32 a);
 extern void GraphicsHeap_Init(s32 a);
 extern void Scene_InitializeUiResources(s32 a);
-extern void func_02088410(s32 a);
+extern void Scene_BeginSharedResourceLoads(s32 a);
 extern void StaffRoll_LoadResources(void);
 extern void Sound_UnloadCommonBanks(s32 a);
 extern s32 Scene_PollSharedResourceLoads(void);
@@ -38,7 +38,7 @@ void StaffRoll_StateStep(StaffRollTaskAccess *self)
         Graphics_ConfigureDisplayLayout(6);
         GraphicsHeap_Init(10);
         Scene_InitializeUiResources(10);
-        func_02088410(10);
+        Scene_BeginSharedResourceLoads(10);
         StaffRoll_LoadResources();
         Sound_UnloadCommonBanks(7);
         self->state = 4;

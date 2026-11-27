@@ -4,14 +4,14 @@ typedef struct { u8 pad[8]; s32 state; } S;
 extern s32 FileEntry_AreAllDone(void);
 extern void FileEntry_SetReadChunkSize(s32);
 extern s32 EventAudio_IsStreamActive(void);
-extern void func_0208871c(void);
+extern void EventScript_InitializeSceneResources(void);
 extern void EventScript_CreateQueueTask(s32);
 extern void EventScript_SetSceneTransitionState(s32);
 extern s32 Scene_PollSharedResourceLoads(void);
-extern void func_02088798(void);
+extern void EventScript_StartSceneQueue(void);
 extern s32 EventScript_ProcessSceneTransition(void);
-extern s32 func_020ab6e8(void);
-extern void func_020887b0(void);
+extern s32 MenuGraphics_PollShutdownAfterFade(void);
+extern void EventScript_ReleaseSceneResources(void);
 extern void EventScript_DestroyQueueTask(void);
 extern u16 EventScript_GetPendingSceneRequest(void);
 extern void Scene_RequestChange(u16);
@@ -27,24 +27,24 @@ void EventScript_RunScene(S *s)
         } else {
             FileEntry_SetReadChunkSize(0x800);
         }
-        func_0208871c();
+        EventScript_InitializeSceneResources();
         EventScript_CreateQueueTask(0x82);
         EventScript_SetSceneTransitionState(0);
         s->state = 1;
         return;
     case 1:
         if (Scene_PollSharedResourceLoads() == 0) return;
-        func_02088798();
+        EventScript_StartSceneQueue();
         s->state = 2;
         return;
     case 2:
         s->state = EventScript_ProcessSceneTransition();
         return;
     case 3:
-        if (func_020ab6e8() != 0) s->state = 4;
+        if (MenuGraphics_PollShutdownAfterFade() != 0) s->state = 4;
         return;
     case 4:
-        func_020887b0();
+        EventScript_ReleaseSceneResources();
         EventScript_DestroyQueueTask();
         s->state = 5;
         return;

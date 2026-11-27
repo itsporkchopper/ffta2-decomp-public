@@ -35,7 +35,7 @@ extern u32 G2S_GetBG2ScrPtr(void);
 extern u32 G2S_GetBG0ScrPtr(void);
 extern void MenuGraphics_ReleaseSubBgTilemap(u32 *, u32, u32);
 extern s32 UnitList_CollectUnits(u32, u32, u32 *, u32);
-extern void func_020adfb0(u32, u32);
+extern void MenuGraphics_AppendUnitPreview(u32, u32);
 extern void func_020aea28(Ctx *);
 extern void MenuGraphics_ReleaseSubObjPalette(void *, u32);
 void func_020aecb4(Ctx *c)
@@ -182,7 +182,7 @@ after:
     goto c3;
 b3:
     if (buf[j] != 0) {
-        func_020adfb0(buf[j], r4);
+        MenuGraphics_AppendUnitPreview(buf[j], r4);
     }
     j++;
 c3:

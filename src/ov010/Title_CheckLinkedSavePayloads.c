@@ -18,7 +18,7 @@ extern s32 func_0210d9f0(void *a);
 extern void *SaveMenu_GetWorkBuffer(void);
 extern s32 func_0210d52c(void *a, void *b, void *c);
 extern s32 SaveMenu_GetLatestDirectoryIndex(void *a);
-extern s32 func_0210d59c(void *a, u32 b);
+extern s32 SaveMenu_ValidateDirectoryBlock(void *a, u32 b);
 extern s32 SaveMenu_FindSlotPayloadIndex(void *a, u32 b);
 extern s32 func_0210d93c(void *a, void *b, void *c, void *d);
 extern s32 func_0210da84(void *a, void *b, void *c, void *d);
@@ -38,7 +38,7 @@ u32 Title_CheckLinkedSavePayloads(void *scene, void *ioState)
         return 1;
     }
     directory = (TitleSaveDirectoryAccess *)saveWorkBuffer + SaveMenu_GetLatestDirectoryIndex(saveWorkBuffer);
-    if (func_0210d59c(directory, 0) == 0) {
+    if (SaveMenu_ValidateDirectoryBlock(directory, 0) == 0) {
         return 1;
     }
     i = SaveMenu_FindSlotPayloadIndex(directory, 2);

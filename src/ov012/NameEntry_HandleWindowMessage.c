@@ -46,7 +46,7 @@ extern void *ResourceLoad_Start(void *, u32, void *);
 extern void func_020847bc(void);
 extern void UiObj_SetRect(void *, s32, s32, u32, u32);
 extern void UiObj_ShowTree(void);
-extern void *func_020e51f0(void *, void *);
+extern void *ResourceLoad_GetFilePayloadByKey(void *, void *);
 extern void HitRects_Init(void *);
 extern void *NameEntry_CreateLayout0Window(u32, void *);
 extern void *NameEntry_CreateModeTextWindow(u32, void *);
@@ -109,7 +109,7 @@ s32 NameEntry_HandleWindowMessage(O *o, u32 *m)
         break;
     case 3:
         o->f84 = 1;
-        r4 = func_020e51f0(o->f200, gNameEntryResourceLookupName);
+        r4 = ResourceLoad_GetFilePayloadByKey(o->f200, gNameEntryResourceLookupName);
         HitRects_Init(o->f98);
         o->arr[0] = NameEntry_CreateLayout0Window(o->f85, r4);
         o->arr[1] = NameEntry_CreateModeTextWindow(o->f85, r4);

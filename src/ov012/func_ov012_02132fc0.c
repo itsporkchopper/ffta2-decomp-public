@@ -5,7 +5,7 @@ extern void GraphicsHeap_Init(s32);
 extern void Scene_InitializeUiResources(s32);
 extern void SystemData_LoadTable(s32, s32);
 extern void Msg_LoadGroup(s32, s32, s32);
-extern void func_02088410(s32);
+extern void Scene_BeginSharedResourceLoads(s32);
 extern s32 Scene_PollSharedResourceLoads(void);
 extern void Efx_InitializeSceneRuntime(void);
 extern void Scene_StartRuntimeTasks(s32);
@@ -49,7 +49,7 @@ void func_ov012_02132fc0(u32 *self) {
         Scene_InitializeUiResources(7);
         SystemData_LoadTable(0x2c, -1);
         Msg_LoadGroup(8, 0x30, 1);
-        func_02088410(7);
+        Scene_BeginSharedResourceLoads(7);
         self[2] = 4;
         break;
     case 4:

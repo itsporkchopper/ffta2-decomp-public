@@ -12,14 +12,14 @@ typedef struct {
     u8 pad9a[2];
     void *f9c;
 } O;
-extern void func_020e61d0(void *, u32);
+extern void UiWindow_SetLoadedRequestMessageId(void *, u32);
 s32 func_020f6c50(O *o)
 {
     if (o->state != 0) return 0;
     if (o->f88 == o->f89) return 1;
     o->f88++;
     if (o->f88 == o->f89) return 1;
-    if (o->f9c != 0) func_020e61d0(o->f9c, o->q[o->f88].a);
+    if (o->f9c != 0) UiWindow_SetLoadedRequestMessageId(o->f9c, o->q[o->f88].a);
     o->f85 = 0;
     o->f86 = 0;
     return 0;

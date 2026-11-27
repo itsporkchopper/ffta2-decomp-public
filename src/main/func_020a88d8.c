@@ -30,11 +30,11 @@ extern s32 FileEntry_IsDone(u32);
 extern void FileEntry_Close(u32);
 extern void Mem_FreeThunk(u32);
 extern void Sound_PlayMenuEffect(s32);
-extern void func_020ac1bc(u32, void *, s32);
+extern void MenuGraphics_ShiftUnitStripEntries(u32, void *, s32);
 extern void func_020a5eb8(void);
 extern void func_020adb38(void);
 extern void func_020a5a88(void);
-extern void func_020a6bd4(void);
+extern void MenuGraphics_ClearStatusTextObject(void);
 extern void func_020a6b64(s32);
 extern u32 func_020a5970(u32);
 extern u32 func_020a5bb4(u32);
@@ -48,7 +48,7 @@ extern void MenuGraphics_RebuildUnitStatusIconSelection(void *, u32);
 extern void MI_CpuFill8(void *, s32, s32);
 extern void MenuGraphics_ReleaseStateWhenReadsComplete(void);
 extern void MenuGraphics_InitializeState(void);
-extern void func_020adfb0(u32, s32);
+extern void MenuGraphics_AppendUnitPreview(u32, s32);
 extern s32 Task_Create(s32, void *, s32, s32);
 extern void func_020aea28(void);
 #pragma opt_strength_reduction off
@@ -134,7 +134,7 @@ b1b:
                 data_02130510.f6bc = 0;
                 shifted_count = (u32)n << 12;
             }
-            func_020ac1bc(*(u32 *)(data_02130740 + (u32)i0 * 0x30), data_02130744 + (u32)i0 * 0x30, (s32)shifted_count);
+            MenuGraphics_ShiftUnitStripEntries(*(u32 *)(data_02130740 + (u32)i0 * 0x30), data_02130744 + (u32)i0 * 0x30, (s32)shifted_count);
             data_0213073c[i0 * 0x30] = 0;
             goto L2;
         }
@@ -215,7 +215,7 @@ c3b:
         if (i3 < 9) goto b3b;
         if (h == data_02130510.e[4].key) {
             data_02130510.fb1 = 0;
-            func_020a6bd4();
+            MenuGraphics_ClearStatusTextObject();
             func_020a6b64(0);
             data_02130510.fb2 = 0;
         }
@@ -332,7 +332,7 @@ c4:
             MenuGraphics_ReleaseStateWhenReadsComplete();
             MenuGraphics_InitializeState();
         }
-        func_020a6bd4();
+        MenuGraphics_ClearStatusTextObject();
         return;
     case 5:
     L5:
@@ -345,7 +345,7 @@ c4:
 b5:
             h = x5->ids[j];
             if (x5->fl[j].f0 == 0 && x5->fl[j].f1 == 0 && x5->fl[j].f2 == 0 && x5->fl[j].f4 == 1 && x5->fl[j].f3 == 1) {
-                func_020adfb0(h, first);
+                MenuGraphics_AppendUnitPreview(h, first);
                 found5 = 1;
                 first = 0;
             }

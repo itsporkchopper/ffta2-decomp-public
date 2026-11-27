@@ -7,10 +7,10 @@ extern G5 data_02130510;
 extern struct { u8 pad[0x10]; s16 f10; u8 pad2[6]; s16 f18; } data_0211d2ac;
 extern s16 data_0211d2bc[];
 extern s16 data_0211d2be[];
-extern s32 func_020adb74(void);
+extern s32 MenuGraphics_GetSelectedUnit(void);
 extern void Battle_CopyCachedUnitOrder(void *, s32, s32);
 extern void func_020ada44(void);
-extern void func_020a6bd4(void);
+extern void MenuGraphics_ClearStatusTextObject(void);
 extern void func_020ada80(void);
 extern s32 Array_ContainsPointer(s32, void *, s32);
 extern void func_020a5e60(s32);
@@ -31,13 +31,13 @@ s32 func_020ac54c(void) {
     if (data_02130510.f1b0 != 1) {
         return 0;
     }
-    id = func_020adb74();
+    id = MenuGraphics_GetSelectedUnit();
     Battle_CopyCachedUnitOrder(buf, -4, 9);
     buf[0] = id;
     if (data_02130510.b10 == 1) {
         data_02130510.b10 = 0;
         func_020ada44();
-        func_020a6bd4();
+        MenuGraphics_ClearStatusTextObject();
         func_020ada80();
         return 1;
     }

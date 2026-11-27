@@ -1,0 +1,32 @@
+#include "types.h"
+
+extern s32 func_020f1aac(void);
+extern s32 func_020f1b68(void);
+extern u16 *func_020f1a50(s32);
+extern s32 ItemMenu_GetItemCategory(u16);
+extern void ItemInfo_BeginItemViewTransition(u32);
+
+void PartyMenu_BeginItemViewWithLowestCategoryItem(void) {
+    s32 i;
+    u16 n;
+    s32 min;
+    u32 best;
+    min = 0x400;
+    n = func_020f1aac() + func_020f1b68();
+    best = 0x19c;
+    i = 0;
+    goto cond;
+body:
+    {
+        u16 *p = func_020f1a50(i);
+        s32 v = ItemMenu_GetItemCategory(*p);
+        if (v < min) {
+            best = *p;
+            min = v;
+        }
+    }
+    i++;
+cond:
+    if (i < n) goto body;
+    ItemInfo_BeginItemViewTransition(best);
+}

@@ -3,7 +3,7 @@
 typedef struct { u32 f0; u32 f4; u32 f8; u16 fc; u16 fe; } T;
 
 extern void MI_CpuFill8(void *, u32, u32);
-extern void func_020e6338(u32, void *);
+extern void UiWindow_GetOrCreateNumericWindow(u32, void *);
 
 void func_02107854(u16 a, u16 b)
 {
@@ -14,5 +14,5 @@ void func_02107854(u16 a, u16 b)
     t.f8 = 3;
     t.fc = a;
     t.fe = b;
-    func_020e6338(0, &t);
+    UiWindow_GetOrCreateNumericWindow(0, &t);
 }

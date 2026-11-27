@@ -3,7 +3,7 @@ typedef struct { u8 pad[0x20]; u32 f20; } R;
 extern u32 *func_020ca0dc(u32 a);
 extern R *func_020ca0f8(u32 *l, s32 a, s32 b);
 extern s32 func_020c5ddc(u8 *o, s32 a, s32 b, s32 c);
-extern void func_020c4c18(u8 *o, s32 a, s32 b);
+extern void Battle_SortAiPositionCandidates(u8 *o, s32 a, s32 b);
 extern u8 *func_020c4c64(u8 *o, s32 i);
 extern s32 func_02046f7c(s32 a);
 extern s32 Unit_FootprintContainsTile(u32 a, u32 b, u32 c, u32 d, u32 e);
@@ -25,7 +25,7 @@ s32 func_020c7f58(u8 *self, s32 a, s32 b, s32 c, s32 d, u8 *e, u8 *f, u8 *g, u8 
     }
     n = func_020c5ddc(self, a, b, (s16)(f != 0 ? 0xff : 0));
     if (n <= 0) return -1;
-    func_020c4c18(self, c, d);
+    Battle_SortAiPositionCandidates(self, c, d);
     i = 0;
     goto cd;
 bd:

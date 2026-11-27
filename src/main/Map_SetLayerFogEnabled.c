@@ -2,7 +2,7 @@
 typedef struct { u8 p0[0xc8]; u32 f0 : 1; } G;
 extern G *gMapControl;
 extern s32 Map_IsInitialized();
-extern void func_020d6224();
+extern void Scene3D_SetEnvironmentLayerFogEnabled();
 void Map_SetLayerFogEnabled(s32 a, u8 b)
 {
     Map_IsInitialized();
@@ -12,7 +12,7 @@ void Map_SetLayerFogEnabled(s32 a, u8 b)
         break;
     case 1:
     case 2:
-        func_020d6224(a, b);
+        Scene3D_SetEnvironmentLayerFogEnabled(a, b);
         break;
     }
 }

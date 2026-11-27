@@ -8,8 +8,8 @@ extern s32 func_0210d9f0(u32 *p);
 extern u8 *SaveMenu_GetWorkBuffer(void);
 extern s32 func_0210d52c(T *t, u8 *b, u32 *p);
 extern s32 SaveMenu_GetLatestDirectoryIndex(u8 *b);
-extern s32 func_0210d59c(R *r, u32 *o);
-extern void func_0210d874(R *r, s32 a, s32 b);
+extern s32 SaveMenu_ValidateDirectoryBlock(R *r, u32 *o);
+extern void SaveMenu_InitializeDirectoryBlock(R *r, s32 a, s32 b);
 extern s32 SaveMenu_FindSlotPayloadIndex(R *r, s32 a);
 extern s32 SaveMenu_FindFreePayloadIndex(R *r);
 extern u32 Obj_ShowMessageWindowAndWaitOpen(T *t, u32 a, u32 b);
@@ -43,8 +43,8 @@ s32 SaveMenu_WriteSlotTwoSave(T *t, u32 *p)
     r6 = 0;
     r5 = SaveMenu_GetLatestDirectoryIndex(r8);
     r7 = (R *)(r8 + r5 * 0xdc);
-    if (func_0210d59c(r7, &x) == 0) {
-        func_0210d874(r7, 2, r5);
+    if (SaveMenu_ValidateDirectoryBlock(r7, &x) == 0) {
+        SaveMenu_InitializeDirectoryBlock(r7, 2, r5);
         r4 = r6;
         r6 = 1;
     } else {
