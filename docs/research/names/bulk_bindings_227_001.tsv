@@ -1,0 +1,13 @@
+field	Unit_ConfigureReplacementTarget|field:T.h4|h4	pendingSaveFlagId	keep	The original STRH stores this pending flag ID at slot+4 and Unit_CommitPendingSaveFlag sets that save flag before clearing the halfword.
+field	Unit_ConfigureReplacementTarget|field:T.bd|bd	replacementChance	keep	The original STRB stores the chance at slot+0xd and the getter supplies it to the command-loop replacement-roll comparison.
+field	Unit_ConfigureReplacementTarget|field:T.be|be	replacementStockRecordId	keep	The original STRB stores the stock-record ID at slot+0xe and the getter second output feeds the landed native-0x160 stock-selection route.
+type	Unit_ConfigureReplacementTarget|type|T	BattleSlotReplacementTargetAccessView	keep	This private view exposes only the pending save-flag halfword and two replacement bytes with the original opaque spans and widths retained.
+param	Unit_ConfigureReplacementTarget|param:z6|o	unit	keep	The inline guard tests property six of this unit and preserves the early return for the original zero type.
+param	Unit_ConfigureReplacementTarget|param:t20|o	unit	keep	The inline guard tests only property-eight mask 0x20 on the supplied unit.
+param	Unit_ConfigureReplacementTarget|param:t1000|o	unit	keep	The inline guard tests only property-eight mask 0x1000 on the supplied unit.
+param	Unit_ConfigureReplacementTarget|param:Unit_ConfigureReplacementTarget|a	unit	keep	The original incoming unit supplies the guards and battle slot and is forwarded unchanged to adjacent tile-code marking.
+param	Unit_ConfigureReplacementTarget|param:Unit_ConfigureReplacementTarget|b	replacementChance	keep	The compact-placement original loads command byte four into r1 and this setter narrows it with STRB at slot+0xd.
+param	Unit_ConfigureReplacementTarget|param:Unit_ConfigureReplacementTarget|c	replacementStockRecordId	keep	The compact-placement original loads command byte five into r2 and this setter narrows it with STRB at slot+0xe.
+param	Unit_ConfigureReplacementTarget|param:Unit_ConfigureReplacementTarget|d	pendingSaveFlagId	keep	The compact-placement original combines bytes six and seven and this setter stores the low halfword for the later save-flag commit.
+local	Unit_ConfigureReplacementTarget|local:Unit_ConfigureReplacementTarget:line13|fl	requiredUnitFlagsSet	keep	The original local becomes one only when both raw masks pass and otherwise preserves the early return before any slot write.
+local	Unit_ConfigureReplacementTarget|local:Unit_ConfigureReplacementTarget:line14|t	battleSlot	keep	The original unit-property-one result is the nullable battle-slot pointer receiving the two bytes and pending-flag halfword.

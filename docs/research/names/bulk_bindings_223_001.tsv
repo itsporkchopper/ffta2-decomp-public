@@ -1,0 +1,22 @@
+field	EfxSequence_Init|field:O.pad|pad	commandSlotStorage	keep	The original explicitly clears twenty-four words in this 96-byte region and start, update and restart use the same region as command-pointer slots.
+field	EfxSequence_Init|field:O.f60|f60	sequenceResource	keep	The original stores incoming r1 at state+0x60 and later playback reads command indices and timing through this resource pointer.
+field	EfxSequence_Init|field:O.f64|f64	previousPositionWhole	keep	The original clears this word and updating compares trigger ticks with it before storing the current position shifted right twelve.
+field	EfxSequence_Init|field:O.f68|f68	positionFx12	keep	The original clears this word and updating adds the Fx12 increment while masking the sign bit before whole-position comparisons.
+field	EfxSequence_Init|field:O.b0|b0	attachmentPlaybackEnabled	keep	The original enables this bit only when resource bit zero and the attachment command selector are both nonzero and playback tests the same bit.
+field	EfxSequence_Init|field:O.b1|b1	completionCommandStarted	keep	The original clears this bit and updating sets it after the completion-command start call before waiting for empty command slots.
+field	EfxSequence_Init|field:O.f6d|f6d	nextAttachmentIndex	keep	The original clears this byte and attachment playback reads and increments it with the signed receiver interpretation preserved.
+field	EfxSequence_Init|field:O.f6e|f6e	commandSerialCounter	keep	The original initializes this byte to one and command start forwards and increments it even on failure with byte wrap and signed reads unchanged.
+field	EfxSequence_Init|field:O.f70|f70	attachmentIntervalTicks	keep	The original stores a clamped nonnegative timing difference here and updating compares and subtracts it from the attachment tick accumulator.
+field	EfxSequence_Init|field:O.f74|f74	attachmentTickAccumulator	keep	The original clears this word and subsequent attachment playback adds the update increment shifted right twelve before interval subtraction.
+type	EfxSequence_Init|type|O	EfxSequenceInitializationStateView	keep	The original caller allocates 0x78 bytes and initialization fills that exact state extent without assigning roles to its remaining bits or spare byte.
+field	EfxSequence_Init|field:S.f9|f9	attachmentCommandIndex	keep	The original resource byte at +9 gates attachment playback and selects its command resource in update and restart.
+field	EfxSequence_Init|field:S.b0|b0	attachmentPlaybackRequested	keep	The original tests resource+0x16 bit zero together with the nonzero attachment selector before enabling attachment playback.
+field	EfxSequence_Init|field:S.b1|b1	useAttachmentIntervalEndTick	keep	The original resource bit one selects signed end-tick minus first-attachment timing instead of first-attachment minus first-timed-command timing.
+field	EfxSequence_Init|field:S.h1a|h1a	firstTimedCommandTriggerTick	keep	The original timed-command loop reads slot-zero trigger at resource+0x1a and initialization subtracts that signed halfword for the alternate interval.
+field	EfxSequence_Init|field:S.h26|h26	firstAttachmentTriggerTick	keep	The original update and restart read this signed first-attachment trigger and event26 may rewrite it while retaining the existing interval.
+field	EfxSequence_Init|field:S.h2a|h2a	attachmentIntervalEndTick	keep	The original initializer subtracts the first-attachment trigger from this signed end tick without an added tick and event26 writes trigger plus interval here.
+type	EfxSequence_Init|type|S	EfxSequenceInitializationResourceView	keep	This partial resource view preserves the actual attachment selector, control bits and signed timing fields while leaving the omitted header raw.
+field	EfxSequence_Init|field|f1fc	firstTimedCommandSerial	keep	The original clears instance+0x1fc and timed slot zero later stores the signed command serial counter minus one even after a failed start.
+param	EfxSequence_Init|param:EfxSequence_Init|o	sequence	keep	The original incoming r0 supplies the allocated sequence state that initialization clears and later playback retains.
+param	EfxSequence_Init|param:EfxSequence_Init|s	sequenceResource	keep	The original incoming r1 supplies the selected resource descriptor retained at state+0x60 and read for attachment timing.
+local	EfxSequence_Init|local:EfxSequence_Init:line36|i	commandSlotIndex	keep	The original loop indexes zero through twenty-three and writes one zero word into each command slot.

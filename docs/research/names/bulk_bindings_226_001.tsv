@@ -1,0 +1,8 @@
+param	Unit_GetReplacementChanceAndStockRecordId|param:z6|o	unit	keep	The inline guard passes this unit to property six and tests only whether the returned type is zero.
+param	Unit_GetReplacementChanceAndStockRecordId|param:t20|o	unit	keep	The inline guard passes this unit to property eight and tests the original raw mask 0x20.
+param	Unit_GetReplacementChanceAndStockRecordId|param:t1000|o	unit	keep	The inline guard passes this unit to property eight and tests the original raw mask 0x1000.
+param	Unit_GetReplacementChanceAndStockRecordId|param:Unit_GetReplacementChanceAndStockRecordId|a	unit	keep	The original incoming unit supplies all three guards and property one before either optional output may be written.
+param	Unit_GetReplacementChanceAndStockRecordId|param:Unit_GetReplacementChanceAndStockRecordId|p1	replacementChanceOut	keep	The original optional first pointer receives the low byte of slot property 0x36 at +0xd and the command loop compares that chance against its replacement roll.
+param	Unit_GetReplacementChanceAndStockRecordId|param:Unit_GetReplacementChanceAndStockRecordId|p2	replacementStockRecordIdOut	keep	The original optional second pointer receives slot property 0x37 at +0xe and the landed native-0x160 route exposes that byte for stock-record selection.
+local	Unit_GetReplacementChanceAndStockRecordId|local:Unit_GetReplacementChanceAndStockRecordId:line12|fl	requiredUnitFlagsSet	keep	The original local becomes one only after both raw unit masks pass and otherwise the function returns without output writes.
+local	Unit_GetReplacementChanceAndStockRecordId|local:Unit_GetReplacementChanceAndStockRecordId:line13|o	battleSlot	keep	The original unit property one supplies this nullable battle-slot pointer used for both byte-property reads.

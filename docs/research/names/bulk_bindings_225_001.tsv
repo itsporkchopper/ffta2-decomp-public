@@ -1,0 +1,6 @@
+field	ScriptBuiltin_GetReplacementStockRecordId|field:S.f208|f208	scriptResult	keep	The original unsigned byte at stack zero is stored in VM+0x208 while native status two is returned separately.
+type	ScriptBuiltin_GetReplacementStockRecordId|type|S	ScriptVmResultPrefixView	keep	This private prefix projects only the original result word at +0x208 and leaves the rest of the VM unclassified.
+param	ScriptBuiltin_GetReplacementStockRecordId|param:ScriptBuiltin_GetReplacementStockRecordId|s	scriptVm	keep	The original incoming VM pointer supplies argument decoding and receives the result word at +0x208.
+local	ScriptBuiltin_GetReplacementStockRecordId|local:ScriptBuiltin_GetReplacementStockRecordId:line9|a	unit	keep	The decoded word is passed as the unit input to the guarded replacement getter.
+local	ScriptBuiltin_GetReplacementStockRecordId|local:ScriptBuiltin_GetReplacementStockRecordId:line10|b1	replacementChance	keep	The original first output pointer addresses this unused chance byte and the getter may return without writing it.
+local	ScriptBuiltin_GetReplacementStockRecordId|local:ScriptBuiltin_GetReplacementStockRecordId:line10|b0	replacementStockRecordId	keep	The original second output pointer addresses this stock-record byte whose unsigned load becomes the VM result even on the retained uninitialized no-write path.
