@@ -24,14 +24,12 @@ Run one tools/selftest.sh and check its exit before committing tools.
 Commit tools and docs separately from src. Run one tools/land.sh gate
 without pushing. Keep the verdict rows as the durable evidence.
 
-The first fifty-one landings covered 5066 verified aliases.
-The fifty-second adds 1 global names and 116 scoped bindings.
-The BSS boundary isolates the three-component rotation-offset snapshot.
-The tree has 9748/10144 global names and 13864 scoped bindings.
+The first fifty-two landings covered 5067 verified aliases.
+The fifty-third adds 7 global names and 94 scoped bindings.
+Exact data boundaries separate verified preview, font and choice-flow storage.
+The tree has 9755/10151 global names and 13958 scoped bindings.
 Verdict tables are under docs/research/names/. Use rebind.py for scoped maps.
 
-The battle candidates in bulk_operational_frontier_03/ stayed unresolved.
-Projected data packs are bulk_choice_flow_extent_01/, bulk_preview_storage_bounds_01/,
-and bulk_font_storage_bounds_01/.
-Text and UI scoped inventories are in bulk_bindings_67/ through bulk_bindings_70/.
+Next text and UI scoped inventories are bulk_bindings_70/ through bulk_bindings_75/.
+The preview record tail remains under investigation.
 Run names.py stale before reusing packs.

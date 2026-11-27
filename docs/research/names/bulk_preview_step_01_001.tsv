@@ -1,0 +1,1 @@
+data	data_02130c8c	gMenuGraphicsFirstUnitPreviewSpriteYStepFx12	keep	Conditional on cuts 0x02130c8c and 0x02130c90, the original state-two dropper adds this signed Fx12 step to sprite Y then increases it by 0x4f2 before the Y clamp and state-three transition while preserving the 0x28 stride and 0xf0 spanning clear.
