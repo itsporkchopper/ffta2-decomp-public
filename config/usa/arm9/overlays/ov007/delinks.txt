@@ -140,7 +140,7 @@ src/ov007/MenuWidget_SetCompositeContentViewGate.c:
     complete
     .text       start:0x0213d2f0 end:0x0213d30c
 
-src/ov007/func_ov007_0213bc58.c:
+src/ov007/MenuWidget_GetContentStringColumnBaseIndex.c:
     complete
     .text       start:0x0213bc58 end:0x0213bc98
 
@@ -172,11 +172,11 @@ src/ov007/func_ov007_0213e530.c:
     complete
     .text       start:0x0213e530 end:0x0213e584
 
-src/ov007/func_ov007_0213e584.c:
+src/ov007/MenuWidget_FindPackedChoiceIndexByType.c:
     complete
     .text       start:0x0213e584 end:0x0213e5c0
 
-src/ov007/func_ov007_0213e5c0.c:
+src/ov007/MenuWidget_GetPackedChoiceCodeByType.c:
     complete
     .text       start:0x0213e5c0 end:0x0213e604
 
@@ -316,7 +316,7 @@ src/ov007/MenuWidget_CreatePresetContentLists.c:
     complete
     .text       start:0x0213bbec end:0x0213bc58
 
-src/ov007/func_ov007_0213bc98.c:
+src/ov007/MenuWidget_GetContentPreviewSelectedIndex.c:
     complete
     .text       start:0x0213bc98 end:0x0213bce0
 
@@ -500,7 +500,7 @@ src/ov007/ClanPub_HandleUnitScrollInput.c:
     complete
     .text       start:0x0213416c end:0x021341d4
 
-src/ov007/func_ov007_0213d7f8.c:
+src/ov007/MenuWidget_CopyListSelectionSnapshot.c:
     complete
     .text       start:0x0213d7f8 end:0x0213d8f8
 
@@ -552,7 +552,7 @@ src/ov007/MenuWidget_GetListPresetCode.c:
     complete
     .text       start:0x021361a4 end:0x021361d8
 
-src/ov007/func_ov007_0213602c.c:
+src/ov007/MenuWidget_TryGetIndexedMessageResult.c:
     complete
     .text       start:0x0213602c end:0x02136058
 
@@ -896,11 +896,11 @@ src/ov007/MenuWidget_CopyGridSelectionAndScroll.c:
     complete
     .text       start:0x02141d40 end:0x02141d7c
 
-src/ov007/func_ov007_02142070.c:
+src/ov007/MenuWidget_GetCurrentGridCellEntryId.c:
     complete
     .text       start:0x02142070 end:0x021420ac
 
-src/ov007/func_ov007_021420ac.c:
+src/ov007/MenuWidget_GetStoredGridEntryId.c:
     complete
     .text       start:0x021420ac end:0x021420d0
 
@@ -960,7 +960,7 @@ src/ov007/MenuWidget_CalculateMessageRequestWidth.c:
     complete
     .text       start:0x021359e8 end:0x02135a68
 
-src/ov007/func_ov007_0213d28c.c:
+src/ov007/MenuWidget_TryGetCompositeMenuResult.c:
     complete
     .text       start:0x0213d28c end:0x0213d2c4
 
