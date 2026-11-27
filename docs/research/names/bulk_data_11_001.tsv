@@ -1,0 +1,78 @@
+data	data_02119bd4	gDirFirstPositionGroupFlagId	keep	The exact two-byte owner supplies the first group flag ID, while stride-16 users address later independent owners without extending this allocation.
+data	data_0211aa08	gBattleMenuChoiceBuilders	keep	CreateCurrentChoiceList dispatches through all thirteen relocated builder slots in this complete 52-byte table, including the duplicate target.
+data	data_0211d76c	gScriptBuiltinUnitProperty9RawStorageWriteArgumentFormat	keep	The full eight-byte format decodes unit and value for the raw halfword store backing property 9, whose getter masks bit 15.
+data	data_0211d774	gScriptBuiltinUnitProperty4WriteArgumentFormat	keep	The complete eight-byte format decodes unit and value before the narrowing store into the field exposed by unit property 4.
+data	data_0211d77c	gScriptBuiltinUnitProperty5WriteArgumentFormat	keep	The complete eight-byte format decodes unit and value before the narrowing store into the field exposed by unit property 5.
+data	data_0211d784	gScriptBuiltinUnitProperty6WriteArgumentFormat	keep	The complete eight-byte format decodes unit and value before the narrowing store into the field exposed by unit property 6.
+data	data_0211d78c	gScriptBuiltinUnitProperty10WriteArgumentFormat	keep	The complete eight-byte format decodes unit and value before the narrowing store into the field exposed by unit property 10.
+data	data_0211d794	gScriptBuiltinUnitProperty11WriteArgumentFormat	keep	The complete eight-byte format decodes unit and value before the narrowing store into the field exposed by unit property 11.
+data	data_0211d79c	gScriptBuiltinUnitProperty14WriteArgumentFormat	keep	The complete eight-byte format decodes unit and value before the narrowing store into the field exposed by unit property 14.
+data	data_0211d7a4	gScriptBuiltinUnitProperty15WriteArgumentFormat	keep	The complete eight-byte format decodes unit and value before the narrowing store into the field exposed by unit property 15.
+data	data_0211d7ac	gScriptBuiltinUnitProperty16WriteArgumentFormat	keep	The complete eight-byte format decodes unit and value before the narrowing store into the field exposed by unit property 16.
+data	data_0211d7b4	gScriptBuiltinUnitProperty20WriteArgumentFormat	keep	The complete eight-byte format decodes unit and value before the narrowing store into the field exposed by unit property 20.
+data	data_0211d7bc	gScriptBuiltinUnitProperty21WriteArgumentFormat	keep	The complete eight-byte format decodes unit and value before the narrowing store into the field exposed by unit property 21.
+data	data_0211d7c4	gScriptBuiltinUnitProperty22WriteArgumentFormat	keep	The complete eight-byte format decodes unit and value before the narrowing store into the field exposed by unit property 22.
+data	data_0211d7cc	gScriptBuiltinUnitProperty23WriteArgumentFormat	keep	The complete eight-byte format decodes unit and value before the narrowing store into the field exposed by unit property 23.
+data	data_0211d7d4	gScriptBuiltinUnitProperty24WriteArgumentFormat	keep	The complete eight-byte format decodes unit and value before the narrowing store into the field exposed by unit property 24.
+data	data_0211d7dc	gScriptBuiltinUnitProperty25WriteArgumentFormat	keep	The complete eight-byte format decodes unit and value before the narrowing store into the field exposed by unit property 25.
+data	data_0211d7e4	gScriptBuiltinUnitProperty26WriteArgumentFormat	keep	The complete eight-byte format decodes unit and value before the narrowing store into the field exposed by unit property 26.
+data	data_0211d7ec	gScriptBuiltinUnitProperty27WriteArgumentFormat	keep	The complete eight-byte format decodes unit and value before the narrowing store into the field exposed by unit property 27.
+data	data_0211d7f4	gScriptBuiltinUnitProperty28WriteArgumentFormat	keep	The complete eight-byte format decodes unit and value before the narrowing store into the field exposed by unit property 28.
+data	data_0211d7fc	gScriptBuiltinUnitProperty29WriteArgumentFormat	keep	The complete eight-byte format decodes unit and value before the narrowing store into the field exposed by unit property 29.
+data	data_0211d804	gScriptBuiltinUnitProperty30WriteArgumentFormat	keep	The complete eight-byte format decodes unit and value before the narrowing store into the field exposed by unit property 30.
+data	data_0211d80c	gScriptBuiltinUnitProperty31WriteArgumentFormat	keep	The complete eight-byte format decodes unit and value before the narrowing store into the field exposed by unit property 31.
+data	data_0211d814	gScriptBuiltinUnitProperty32WriteArgumentFormat	keep	The complete eight-byte format decodes unit and value before the narrowing store into the field exposed by unit property 32.
+data	data_0211d81c	gScriptBuiltinUnitProperty33WriteArgumentFormat	keep	The complete eight-byte format decodes unit and value before the narrowing store into the field exposed by unit property 33.
+data	data_0211d824	gScriptBuiltinUnitProperty34WriteArgumentFormat	keep	The complete eight-byte format decodes unit and value before the narrowing store into the field exposed by unit property 34.
+data	data_0211d82c	gScriptBuiltinUnitProperty35WriteArgumentFormat	keep	The complete eight-byte format decodes unit and value before the narrowing store into the field exposed by unit property 35.
+data	data_0211d834	gScriptBuiltinUnitProperty36WriteArgumentFormat	keep	The complete eight-byte format decodes unit and value before the narrowing store into the field exposed by unit property 36.
+data	data_0211d83c	gScriptBuiltinUnitProperty8RawStorageWriteArgumentFormat	keep	The eight-byte format decodes unit and value before replacing the full halfword returned by property 8.
+data	data_0211d844	gScriptBuiltinUnitProperty37IndexedWriteArgumentFormat	keep	The eight-byte format decodes unit, index and value for the unchecked halfword write into property 37 storage.
+data	data_0211d84c	gScriptBuiltinUnitFlagChangeArgumentFormat	keep	The twelve-byte format decodes unit, flag index, value and commit control for the change-bitmap updates and conditional flag store.
+data	data_0211d858	gScriptBuiltinUnitProperty40QueryArgumentFormat	keep	The complete four-byte format decodes one unit before querying unit property 40.
+data	data_0211d85c	gScriptBuiltinUnitProperty41QueryArgumentFormat	keep	The complete four-byte format decodes one unit before querying unit property 41.
+data	data_0211d860	gScriptBuiltinUnitProperty8Mask1SetTestArgumentFormat	keep	The complete four-byte format decodes one unit before testing property-8 mask 1 for a nonzero result.
+data	data_0211d864	gScriptBuiltinUnitProperty8Mask4SetTestArgumentFormat	keep	The complete four-byte format decodes one unit before testing property-8 mask 4 for a nonzero result.
+data	data_0211d868	gScriptBuiltinUnitProperty8Mask1ClearTestArgumentFormat	keep	The four-byte format decodes one unit before negating the property-8 mask-1 predicate.
+data	data_0211d86c	gScriptBuiltinUnitProperty8Mask2SetTestArgumentFormat	keep	The complete four-byte format decodes one unit before testing property-8 mask 2 for a nonzero result.
+data	data_0211d870	gScriptBuiltinUnitProperty8Mask16SetTestArgumentFormat	keep	The complete four-byte format decodes one unit before testing property-8 mask 16 for a nonzero result.
+data	data_0211d874	gScriptBuiltinNonemptyUnitProperty8Mask8TestArgumentFormat	keep	The four-byte format decodes one unit and gates its property-8 mask-8 test on nonzero unit property 6.
+data	data_0211d878	gScriptBuiltinUnitFlagOneTestArgumentFormat	keep	The four-byte format decodes one unit before Unit_TestFlagSafe tests raw flag index one.
+data	data_0211d87c	gScriptBuiltinUnitProperty8Mask32SetTestArgumentFormat	keep	The complete four-byte format decodes one unit before testing property-8 mask 32 for a nonzero result.
+data	data_0211d880	gScriptBuiltinUnitProperty8Mask512SetTestArgumentFormat	keep	The complete four-byte format decodes one unit before testing property-8 mask 512 for a nonzero result.
+data	data_0211d884	gScriptBuiltinGameDataOperation1580ArgumentFormat	keep	The four-byte format belongs to opcode 1580 and decodes its sole unit argument without assigning meaning to the raw predicate.
+data	data_0211d888	gScriptBuiltinUnitProperty8Mask1024SetTestArgumentFormat	keep	The complete four-byte format decodes one unit before testing property-8 mask 1024 for a nonzero result.
+data	data_0211d88c	gScriptBuiltinGameDataOperation1715ArgumentFormat	keep	The four-byte format belongs to opcode 1715 and decodes the unit used in its flag tests and property-4 comparison.
+data	data_0211d890	gScriptBuiltinCountUnitsBySelectionMaskArgumentFormat	keep	The four-byte format decodes the selection mask whose low two bits select Battle_CountUnitMatches modes 7, 5 or 2.
+data	data_0211d894	gScriptBuiltinUnitBattleSlotProperty44QueryArgumentFormat	keep	The complete four-byte format decodes one unit before querying battle-slot property 44.
+data	data_0211d898	gScriptBuiltinUnitBattleSlotProperty45QueryArgumentFormat	keep	The complete four-byte format decodes one unit before querying battle-slot property 45.
+data	data_0211d89c	gScriptBuiltinReadUnitTilePositionArgumentFormat	keep	The eight-byte format decodes unit and two output addresses before writing battle-slot tile properties 46 and 47.
+data	data_0211d8a4	gScriptBuiltinUnitBattleSlotProperty48QueryArgumentFormat	keep	The complete four-byte format decodes one unit before querying battle-slot property 48.
+data	data_0211d8a8	gScriptBuiltinUnitBattleSlotProperty49QueryArgumentFormat	keep	The complete four-byte format decodes one unit before querying battle-slot property 49.
+data	data_0211d8ac	gScriptBuiltinUnitBattleSlotProperty50QueryArgumentFormat	keep	The complete four-byte format decodes one unit before querying battle-slot property 50.
+data	data_0211d8b0	gScriptBuiltinUnitBattleSlotProperty51QueryArgumentFormat	keep	The complete four-byte format decodes one unit before querying battle-slot property 51.
+data	data_0211d8b4	gScriptBuiltinUnitBattleSlotProperty68UnitQueryArgumentFormat	keep	The four-byte format decodes a unit before resolving nonzero battle-slot property 68 through Battle_GetUnitBySlotIndex.
+data	data_0211d8b8	gScriptBuiltinUnitBattleSlotProperty53QueryArgumentFormat	keep	The complete four-byte format decodes one unit before querying battle-slot property 53.
+data	data_0211d8bc	gScriptBuiltinUnitProperty39IndexedQueryArgumentFormat	keep	The eight-byte format decodes unit and unchecked index before reading a word from unit property 39 storage.
+data	data_0211d8c4	gScriptBuiltinUnitBattleSlotProperty56QueryArgumentFormat	keep	The complete four-byte format decodes one unit before querying battle-slot property 56.
+data	data_0211d8c8	gScriptBuiltinUnitBattleSlotProperty57QueryArgumentFormat	keep	The complete four-byte format decodes one unit before querying battle-slot property 57.
+data	data_0211d8cc	gScriptBuiltinGetFirstBattleRelationPartnerArgumentFormat	keep	The four-byte format decodes the unit passed to Unit_GetFirstBattleRelationPartner.
+data	data_0211d8d0	gScriptBuiltinGetSecondBattleRelationPartnerArgumentFormat	keep	The four-byte format decodes the unit passed to Unit_GetSecondBattleRelationPartner.
+data	data_0211d8d4	gScriptBuiltinUnitBattleSlotProperty65IndexedByteReadArgumentFormat	keep	The eight-byte format decodes a unit and source address before property 65 indexes a byte in that source.
+data	data_0211d8dc	gScriptBuiltinUnitBattleSlotProperty64IndexedQueryArgumentFormat	keep	The eight-byte format decodes unit and unchecked index before reading a byte from battle-slot property 64 storage.
+data	data_0211d8e4	gScriptBuiltinUnitBattleSlotProperty59QueryArgumentFormat	keep	The complete four-byte format decodes one unit before querying battle-slot property 59.
+data	data_0211d8e8	gScriptBuiltinUnitBattleSlotProperty60QueryArgumentFormat	keep	The complete four-byte format decodes one unit before querying battle-slot property 60.
+data	data_0211d8ec	gScriptBuiltinUnitBattleSlotProperty61QueryArgumentFormat	keep	The complete four-byte format decodes one unit before querying battle-slot property 61.
+data	data_0211d8f0	gScriptBuiltinUnitBattleSlotProperty62QueryArgumentFormat	keep	The complete four-byte format decodes one unit before querying battle-slot property 62.
+data	data_0211d8f4	gScriptBuiltinUnitDisplacementBlockedQueryArgumentFormat	keep	The four-byte format decodes the unit passed to Unit_IsDisplacementBlocked with its existing missing-slot and raw-mask behavior.
+data	data_0211d8f8	gScriptBuiltinUnitBattleSlotProperty44WriteArgumentFormat	keep	The complete eight-byte format decodes unit and value before the narrowing store into the field exposed by battle-slot property 44.
+data	data_0211d900	gScriptBuiltinUnitBattleSlotProperty45WriteArgumentFormat	keep	The complete eight-byte format decodes unit and value before the narrowing store into the field exposed by battle-slot property 45.
+data	data_0211d908	gScriptBuiltinWriteUnitTilePositionArgumentFormat	keep	The eight-byte format decodes unit and two tile coordinates before storing their low bytes at battle-slot offsets eight and nine.
+data	data_0211d910	gScriptBuiltinUnitBattleSlotProperty48WriteArgumentFormat	keep	The complete eight-byte format decodes unit and value before the narrowing store into the field exposed by battle-slot property 48.
+data	data_0211d918	gScriptBuiltinUnitBattleSlotProperty49WriteArgumentFormat	keep	The complete eight-byte format decodes unit and value before the narrowing store into the field exposed by battle-slot property 49.
+data	data_0211d920	gScriptBuiltinUnitBattleSlotProperty50WriteArgumentFormat	keep	The complete eight-byte format decodes unit and value before the narrowing store into the field exposed by battle-slot property 50.
+data	data_0211d928	gScriptBuiltinUnitBattleSlotProperty51WriteArgumentFormat	keep	The complete eight-byte format decodes unit and value before the narrowing store into the field exposed by battle-slot property 51.
+data	data_0211d930	gScriptBuiltinUnitBattleSlotProperty68UnitWriteArgumentFormat	keep	The eight-byte format decodes two units before storing zero or the second unit binding in the first unit property-68 field.
+data	data_0211d938	gScriptBuiltinUnitBattleSlotProperty53WriteArgumentFormat	keep	The complete eight-byte format decodes unit and value before the narrowing store into the field exposed by battle-slot property 53.
+data	data_0211d940	gScriptBuiltinUnitProperty39IndexedWriteArgumentFormat	keep	The eight-byte format decodes unit, unchecked index and value before writing a word into unit property 39 storage.
+data	data_0211dbec	gEfxElementSceneOffsetAndCaptureControl	keep	Both words of the eight-byte allocation are independently set and consumed as signed scene-offset scale and actor-capture control.

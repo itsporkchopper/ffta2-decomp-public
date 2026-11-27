@@ -1,0 +1,3 @@
+func	func_0202fe54	EfxNode_UpdateFilteredTransformElementsFixedStep	keep	Walks current-instance nodes and fixed-step updates their elements only under the existing transform-state, kind and node-byte filters.
+func	func_0206d94c	Battle_ReleaseContextCreationGate	keep	Sets the bit awaited by Battle_CreateContext and optionally enables its extra-shadow resource request before creation proceeds.
+func	func_020d9a68	BattleScriptNative_SortOrReplaceUnitList	keep	Native entry 81 sorts the current unit list or copies the filtered collector result, retaining its first-null-inclusive count and unchanged stored list count.

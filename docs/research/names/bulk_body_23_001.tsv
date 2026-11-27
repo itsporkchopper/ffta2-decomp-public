@@ -1,0 +1,4 @@
+func	func_020f61ec	SaveData_GetFlaggedEntryCount	keep	Returns the saved 13-bit count populated by SaveData_UpdateFlaggedEntryCount from eligible flagged entries.
+func	func_020fbf80	MenuWidget_MarkRepresentativeEntryGroupFlaggedIfSummaryState2Or3	keep	Builds the group summary and invokes representative flagging only when its state byte equals 2 or 3.
+func	func_02113920	EventScript_QueryLastWindowChoiceIndex	keep	Original value-query table slot 12 tail-forwards to the cached window-choice getter and preserves its physical return.
+func	func_02113ae4	EventScript_QuerySavedEntryState	keep	Original value-query table slot 27 tail-forwards the incoming entry argument to MenuWidget_GetSavedEntryState.

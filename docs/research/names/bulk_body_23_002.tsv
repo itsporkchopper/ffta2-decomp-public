@@ -1,0 +1,18 @@
+func	func_020978fc	MenuGraphics_GetSavedSubTilemapVariant	keep	It reads saved byte variable 2, whose named tilemap, palette-cycle and sprite-animation consumers use it as their raw variant selector.
+func	func_0209e200	EventScript_OpApplyEntryGroupResult	keep	The registered opcode applies the current scene entry group result with saved parameters and the existing outcome test, retaining the conditional scene-reset side effect.
+func	func_0209efc0	EventScript_OpDisableMainScreenFadeOverlay	keep	The opcode invokes Graphics_DisableMainScreenFadeOverlay and returns 16.
+func	func_0209f178	EventScript_OpRestoreSceneAndResumeScript	keep	Its modes restore scene resources through a copied command block, apply intermediate resets and resume the saved queued script at its saved command offset.
+func	func_0209f494	EventScript_OpRequestWirelessOverlayCommand	keep	It assembles the four-byte command operand for Wireless_RequestOverlayCommand and clears the existing manager control word, preserving downstream command truncation.
+func	func_0209f6cc	EventScript_OpClearFlaggedEntryDayCountdown	keep	Original instructions pass the decoded nonzero entry halfword or current-scene fallback in r0 to MenuWidget_ClearFlaggedEntryDayCountdown.
+func	func_020ab820	MenuGraphics_PollSubTilemapSceneRestart	keep	It waits for shutdown, starts the scene task and polls sub-tilemap readiness using the existing phase flag before reporting completion.
+func	func_020cb850	SystemData_GetMessageIndexRecord	keep	It returns a signed-clamped four-byte table-35 record whose first halfword and flag-ID halfword drive message-index selection.
+func	func_020dfa9c	UiWindow_IsBattleStartTextSequenceAbsent	keep	It tests the window slot owned by the battle-start text-sequence handler and polled by the corresponding scene wait wrapper.
+func	func_020dfb84	UiWindow_GetFiveChoiceIndexIfAbsent	keep	It returns minus one while the five-choice window exists or its handler cached choice index once that window is absent.
+func	func_020f2288	MenuWidget_HasEntryResultCodeTwoOrThree	keep	It returns true exactly when the saved three-bit entry result code equals 2 or 3.
+func	func_020f3870	MenuWidget_UpdateEntryMappedFlagsAndBytes	keep	It maintains the entry tracked byte and mapped save flags or byte variables, queuing up to four deferred updates when table 11 is unavailable.
+func	func_020f3dbc	MenuWidget_ClearEntryMappingsAndApplyGroupSaveOperations	keep	It clears the entry tracked mapping and optionally packs and applies the selected group save-operation branch.
+func	func_020f4178	MenuWidget_ClearEntryUnitAssignments	keep	It collects the entry associated units, clears their association halfword and raw flags 1 and 9, then refreshes the related count.
+func	func_020f41ec	MenuWidget_ApplyEntryGroupStateSaveOperations	keep	Under the summary guard it selects the save-operation branch from aggregate result codes and applies it through the representative entry mapping cleanup.
+func	func_020f42f0	MenuWidget_InitializeEntryMemberEvaluationCountdown	keep	The group countdown initializer uses it to clear the descriptor mapping, set the member timer and enter state 7 before optional evaluation-summary storage.
+func	func_020f5514	MenuWidget_StartEntryGroupDayCountdownThunk	keep	Original LDR-ip/BX-ip forwarding preserves the entry and policy operands for MenuWidget_StartEntryGroupDayCountdown.
+func	func_020f5530	MenuWidget_ExpireEntryGroupCountdownForEvaluation	keep	ClanPub evaluation application calls it to zero the day timer, optionally replace the three-bit result code and process the expired group countdown.
