@@ -48,7 +48,7 @@ typedef struct Nd {
 
 extern G gGraphicsCurrentScreenFadeValues;
 typedef s8 FadeByte;
-extern FadeByte data_0212ee18[];
+extern FadeByte gGraphicsPreviousScreenFadeLevelsStorage[];
 extern T gGraphicsFirstActorPaletteTransformBufferState[];
 extern T gGraphicsMapPaletteTransformState[];
 extern U data_0212edd8;
@@ -127,14 +127,14 @@ b0:
             gGraphicsCurrentScreenFadeValues.step[i] = 0;
         }
     }
-    if (data_0212ee18[i] != (gGraphicsCurrentScreenFadeValues.cur[i] >> 12)) {
-        data_0212ee18[i] = gGraphicsCurrentScreenFadeValues.cur[i] >> 12;
+    if (gGraphicsPreviousScreenFadeLevelsStorage[i] != (gGraphicsCurrentScreenFadeValues.cur[i] >> 12)) {
+        gGraphicsPreviousScreenFadeLevelsStorage[i] = gGraphicsCurrentScreenFadeValues.cur[i] >> 12;
         if (i == 0 && gGraphicsCurrentScreenFadeValues.f2d0 == 0) {
             gGraphicsCurrentScreenFadeValues.f2c0 = 1;
-            gGraphicsCurrentScreenFadeValues.f2c4 = data_0212ee18[0];
+            gGraphicsCurrentScreenFadeValues.f2c4 = gGraphicsPreviousScreenFadeLevelsStorage[0];
         } else if (i == 1) {
             gGraphicsCurrentScreenFadeValues.f2c8 = 1;
-            gGraphicsCurrentScreenFadeValues.f2cc = data_0212ee18[1];
+            gGraphicsCurrentScreenFadeValues.f2cc = gGraphicsPreviousScreenFadeLevelsStorage[1];
         }
     }
     i++;

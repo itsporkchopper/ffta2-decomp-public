@@ -4,7 +4,7 @@ typedef struct { s32 k; u8 pad[28]; } E;
 
 extern struct { u8 pad[0x2b6]; u8 f2b6; u8 f2b7; } gGraphicsCurrentScreenFadeValues;
 extern E data_0212eb70[];
-extern u16 data_0212ead0[];
+extern u16 gGraphicsLumaChromaPaletteUploadStorage[];
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern s32 Color_CalculateLumaFx32(s32 a, s32 b, s32 c);
 extern void Color_ConvertLumaChromaToBgr555(s32 a, s32 b, s32 c, u8 *r, u8 *g, u8 *bl);
@@ -37,7 +37,7 @@ b1:
     i++;
 c1:
     if (i < gGraphicsCurrentScreenFadeValues.f2b6) goto b1;
-    MI_CpuFill8(data_0212ead0, 0, n);
+    MI_CpuFill8(gGraphicsLumaChromaPaletteUploadStorage, 0, n);
     i = 0;
     goto c2;
 b2:
@@ -48,12 +48,12 @@ b2:
     blue = ((((volatile u16 *)src)[i] & 0x7c00) >> 10) & 0xff;
     b = blue;
     Color_ConvertLumaChromaToBgr555(Color_CalculateLumaFx32(red, green, blue), -0x2d2b, 0x1bbb, &r, &g, &b);
-    data_0212ead0[i] = r | (g << 5) | (b << 10);
+    gGraphicsLumaChromaPaletteUploadStorage[i] = r | (g << 5) | (b << 10);
     i++;
 c2:
     if (i < n / 2) goto b2;
-    DC_FlushRange(data_0212ead0, 0x40);
+    DC_FlushRange(gGraphicsLumaChromaPaletteUploadStorage, 0x40);
     GX_BeginLoadTexPltt();
-    GX_LoadTexPltt(data_0212ead0, dst, n);
+    GX_LoadTexPltt(gGraphicsLumaChromaPaletteUploadStorage, dst, n);
     GX_EndLoadTexPltt();
 }

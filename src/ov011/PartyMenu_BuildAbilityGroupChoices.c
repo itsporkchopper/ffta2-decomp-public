@@ -30,7 +30,7 @@ typedef struct {
 extern u8 *PartyMenu_GetSelectedEntry(Self *);
 extern void PartyMenu_ShowAbilityGroupMessagePanel(Self *);
 extern u32 Unit_GetProperty(u8 *, s32);
-extern s32 func_0208ac10(void);
+extern s32 PartyMenu_GetEntryMode(void);
 extern s32 Unit_HasFixedLoadoutAbilityGroup(u8 *);
 extern Ent *AbilityGroup_GetData(s32);
 extern void AbilityGroup_CopyUnitMask(void *, L8 *);
@@ -66,7 +66,7 @@ go:
     PartyMenu_ShowAbilityGroupMessagePanel(self0);
     a5 = (u8)Unit_GetProperty(o, 5);
     a10 = (u8)Unit_GetProperty(o, 0xa);
-    if (func_0208ac10() == 3) {
+    if (PartyMenu_GetEntryMode() == 3) {
         x = (u8)Unit_GetProperty(o, 0xa);
         if (x != 0) {
             tab->w[tab->h2] = x;

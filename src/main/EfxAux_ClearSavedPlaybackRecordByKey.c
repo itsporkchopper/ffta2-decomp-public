@@ -1,8 +1,8 @@
 #include "types.h"
-extern u8 *func_020bca7c(void);
+extern u8 *SaveData_GetSecondaryBlockThunk(void);
 extern void MI_CpuFill8(void *, u32, u32);
 void EfxAux_ClearSavedPlaybackRecordByKey(u32 a) {
-    u8 *p = func_020bca7c() + 0x133c;
+    u8 *p = SaveData_GetSecondaryBlockThunk() + 0x133c;
     s32 i = 0;
     goto cond;
 body:

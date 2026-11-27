@@ -70,7 +70,7 @@ extern u32 gEfxCurrentResourceGroup;
 extern u32 data_02128f1c, gEfxCurrentSequenceResourceTable, gEfxCurrentTransformResourceTableSlot, gEfxCurrentNodeResourceTableSlot, gEfxCurrentElementResourceTableSlot;
 extern u32 gEfxCurrentTransformList, gEfxCurrentSequenceSlots, gEfxCurrentNodeContext;
 extern struct { u32 a; u8 b; } data_02128f24;
-extern u8 data_02128308[];
+extern u8 gEfxSceneActorAlphaTransitionPhaseStorage[];
 extern G76 data_0212876c;
 extern G40 data_02128340;
 typedef u32 Row8[8];
@@ -311,7 +311,7 @@ c6a:
         break;
     case 22:
         if (Efx_GetSceneRuntimeState() == 1) Efx_SetSceneRuntimeState(2);
-        if (data_02128308[0] == 0 && (s8)data_02128308[0x34] == 1) data_02128308[0] = 2;
+        if (gEfxSceneActorAlphaTransitionPhaseStorage[0] == 0 && (s8)gEfxSceneActorAlphaTransitionPhaseStorage[0x34] == 1) gEfxSceneActorAlphaTransitionPhaseStorage[0] = 2;
         break;
     case 21:
         if (Efx_GetSceneRuntimeState() == 1) Efx_SetSceneRuntimeState(2);

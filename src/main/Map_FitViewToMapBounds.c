@@ -11,7 +11,7 @@ extern void Map_GetViewBounds(s16 *);
 extern s32 Map_GetTileBounds(u8 *);
 extern s32 Map_GetTileInfo(E *, u32, u32);
 extern void Map_ProjectTilePosition();
-extern Q *func_020bca7c();
+extern Q *SaveData_GetSecondaryBlockThunk();
 extern u32 _u32_div_f(u32, u32);
 extern s32 _s32_div_f(s32, s32);
 extern void Map_SetViewPosition(s32, s32);
@@ -52,7 +52,7 @@ ycond:
         if (y < (u32)(L.b[1] + L.b[3])) goto ybody;
     }
     if (mn != 0x300) {
-        if (func_020bca7c()->f != 0) mn -= 0x40;
+        if (SaveData_GetSecondaryBlockThunk()->f != 0) mn -= 0x40;
         else mn -= 0x20;
         if (mn < L.r[1]) L.r[1] = mn;
     }

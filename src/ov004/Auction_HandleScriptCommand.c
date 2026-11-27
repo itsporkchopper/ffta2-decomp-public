@@ -16,8 +16,8 @@ extern u32 Rand_NextU32(u32 a);
 extern s32 func_020e8b6c(void);
 extern u32 SaveData_GetByteVariable(u32 a);
 extern s32 func_020e88e8(s32 a);
-extern s32 func_020e89b4(s32);
-extern s32 func_020e8a70(s32);
+extern s32 Auction_GetAssignmentGroupIndex(s32);
+extern s32 Auction_GetAssignmentGroupFlagMaskOne(s32);
 extern void Auction_BuildBidderOrderWithSlotTies(void);
 extern s32 Auction_FindBidderOrderTieStart(s32 a);
 extern s32 Auction_FindBidderOrderIndex(s32 a);
@@ -406,8 +406,8 @@ all_done:;
             break;
         case 22:
             e2 = SaveData_GetByteVariable(0x16);
-            r0 = func_020e89b4(e2);
-            if (func_020e8a70(r0) != 0) *(s32 *)(self + 0x208) = 0;
+            r0 = Auction_GetAssignmentGroupIndex(e2);
+            if (Auction_GetAssignmentGroupFlagMaskOne(r0) != 0) *(s32 *)(self + 0x208) = 0;
             else *(s32 *)(self + 0x208) = 1;
             break;
         default:

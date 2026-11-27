@@ -2,7 +2,7 @@
 typedef struct { u8 pad[0xda]; u16 f; } O;
 extern u32 UnitActor_GetUnit(O *);
 extern u32 Unit_TestFlag(u32, u32);
-extern void func_0205967c(O *, u32);
+extern void UnitActor_SetHideMark(O *, u32);
 extern void UnitActor_SetVisible(O *, u32);
 extern u32 UnitActor_GetUnitFlagRenderMode(u32);
 void UnitActor_ApplyUnitStateRenderFlags(O *o)
@@ -14,7 +14,7 @@ void UnitActor_ApplyUnitStateRenderFlags(O *o)
         o->f |= 0x400;
     }
     if (Unit_TestFlag(r4, 0xe) != 0) {
-        func_0205967c(o, 1);
+        UnitActor_SetHideMark(o, 1);
         UnitActor_SetVisible(o, 0);
     }
     if (Unit_TestFlag(r4, 0xb) != 0) {

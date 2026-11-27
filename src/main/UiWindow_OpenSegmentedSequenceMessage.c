@@ -34,7 +34,7 @@ typedef struct { u8 pad[0x2b]; u8 b2b; } Q;
 extern vu16 gTextSubstitutionToken17MessageId;
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void Sound_PlayMenuExtEffect(s32 a);
-extern Q *func_020cb288(u32 a);
+extern Q *SystemData_GetMenuEntryDefinition(u32 a);
 extern u32 UiWindow_CreateMessageRequest(W *w);
 extern void UiWindow_OpenRequest(void);
 void UiWindow_OpenSegmentedSequenceMessage(O *o)
@@ -63,7 +63,7 @@ void UiWindow_OpenSegmentedSequenceMessage(O *o)
         w.h24 = 0xaff6;
         break;
     case 6:
-        w.h24 = func_020cb288(o->h84)->b2b + 0x7c + 0xc000;
+        w.h24 = SystemData_GetMenuEntryDefinition(o->h84)->b2b + 0x7c + 0xc000;
         break;
     }
     gTextSubstitutionToken17MessageId = o->h84 + 0x1770;

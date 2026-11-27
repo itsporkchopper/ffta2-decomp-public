@@ -18,7 +18,7 @@ extern s32 func_020ad8fc(void *);
 extern s32 Unit_IsTypeRange9DToA2(void *);
 extern void Unit_ResetTypeAndBaseProperties(void *);
 extern void MenuGraphics_RefreshUnitResourceAndStatusIcons(void *);
-extern s32 func_020adbe4(void);
+extern s32 MenuGraphics_GetUnitStripState(void);
 extern void func_020ad95c(void *, s32);
 extern s32 MenuGraphics_PollUnitResourceReadsComplete(void);
 extern void UnitSelection_WaitUntilIdle(T *);
@@ -90,7 +90,7 @@ jb1:
 jc1:
     if (j < i) goto jb1;
     }
-    if (flag != 0 && func_020adbe4() != 0) {
+    if (flag != 0 && MenuGraphics_GetUnitStripState() != 0) {
         func_020ad95c((u8 *)s + 0x2400 + 0x1c8, 0x18);
         do {
             t->f0c(1);
@@ -98,11 +98,11 @@ jc1:
     }
     UnitSelection_WaitUntilIdle(t);
     Battle_BuildUnitOrder((u8 *)s + 0x2400 + 0x1c8, 0, 0x18, 0, p, i, *(u16 *)((u8 *)s + 0x2600 + 0xae));
-    if (func_020adbe4() != 0 && i != 0) {
+    if (MenuGraphics_GetUnitStripState() != 0 && i != 0) {
         MenuGraphics_StartUnitStripUnitListTransition(p, i & 0xff, 1);
         do {
             t->f0c(1);
-        } while (func_020adbe4() != 1);
+        } while (MenuGraphics_GetUnitStripState() != 1);
     }
     {
     j = 0;

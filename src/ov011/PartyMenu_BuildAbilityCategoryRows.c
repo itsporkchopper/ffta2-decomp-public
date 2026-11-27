@@ -40,7 +40,7 @@ extern void MI_CpuFill8(void *, s32, s32);
 extern u16 Unit_GetProperty(void *, s32);
 extern void *Msg_GetString(s32, s32, s32);
 extern s32 Unit_HasFixedLoadoutAbilityGroup(void *);
-extern s32 func_0208ac10(void);
+extern s32 PartyMenu_GetEntryMode(void);
 extern s32 BattleSlot_GetProperty(void *, s32);
 extern void UiList_ConfigureGrid(void *, s32, s16, s32);
 extern void UiList_SetScrollAndSelection(void *, s32, s32, s32);
@@ -79,7 +79,7 @@ u32 PartyMenu_BuildAbilityCategoryRows(Self *self) {
     e->h8c = Unit_GetProperty(obj, 0x28);
     *(void **)((u8 *)e + 0x88) = Msg_GetString((u16)(e->h8c + 0xbb8), 0, 0);
     e->h8e = 0x63;
-    if (func_0208ac10() == 3 || func_0208ac10() == 6) {
+    if (PartyMenu_GetEntryMode() == 3 || PartyMenu_GetEntryMode() == 6) {
         void *p = (void *)Unit_GetProperty(obj, 1);
         if (p != 0 && (BattleSlot_GetProperty(p, 0x38) & 0x2000)) {
             e->f90 = 1;

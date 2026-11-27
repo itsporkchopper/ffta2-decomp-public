@@ -6,7 +6,7 @@ typedef struct { u16 list[8]; B b[4]; } O;
 typedef struct { u16 a, c; u8 d, e; } G;
 typedef struct { u8 p[0x34]; G g[4]; } T;
 typedef struct { u16 h0, h2; u16 l[8]; u32 f; u32 x; } W;
-extern T *func_020cb288(u32 id);
+extern T *SystemData_GetMenuEntryDefinition(u32 id);
 extern void MI_CpuFill8(void *p, s32 v, u32 n);
 extern s32 MenuWidget_BuildEntryGroupSummaryFromRecords(u32 id, W *w);
 void MenuWidget_PackEntryGroupSaveOperations(u32 id, O *o)
@@ -14,7 +14,7 @@ void MenuWidget_PackEntryGroupSaveOperations(u32 id, O *o)
     W w;
     T *t;
     s32 n, j, i;
-    t = func_020cb288(id);
+    t = SystemData_GetMenuEntryDefinition(id);
     MI_CpuFill8(o, 0, 0x24);
     n = MenuWidget_BuildEntryGroupSummaryFromRecords(id, &w);
     o->list[0] = w.h2;

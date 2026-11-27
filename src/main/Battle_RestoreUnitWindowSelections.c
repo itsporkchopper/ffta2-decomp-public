@@ -3,7 +3,7 @@ typedef struct { u8 pad[0xc]; void (*f)(s32); } Vt;
 extern void Battle_EnableCursorHeightWindow(void);
 extern void Battle_SetUnitWindowSelection(s32, s32, s32, u8 *);
 extern s32 Battle_GetBusyUnitWindowCode(void);
-extern void func_020a0798(s32);
+extern void MapCursor_SetMode(s32);
 void Battle_RestoreUnitWindowSelections(Vt *vt, s32 b, u32 fl, u8 *c, s32 s0, s32 s1, s32 s2)
 {
     if (fl & 4) Battle_EnableCursorHeightWindow();
@@ -15,5 +15,5 @@ body:
     vt->f(1);
 cond:
     if (Battle_GetBusyUnitWindowCode() != 0) goto body;
-    func_020a0798(b);
+    MapCursor_SetMode(b);
 }

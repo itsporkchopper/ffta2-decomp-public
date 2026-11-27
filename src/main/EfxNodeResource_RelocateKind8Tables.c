@@ -4,7 +4,7 @@
 extern void EfxNodeResource_RelocateCommonTables(u8 *o, s32 t);
 extern void Curve_RelocateVectorTables(u8 *p, s32 t);
 extern void Curve_RelocateChannelTables(u8 *p, s32 t);
-extern s32 func_02036aac(s32 a, s32 b, s32 c);
+extern s32 Efx_FindResourceNodeByKeyParts(s32 a, s32 b, s32 c);
 
 u8 *EfxNodeResource_RelocateKind8Tables(u8 *o, s32 t)
 {
@@ -19,7 +19,7 @@ u8 *EfxNodeResource_RelocateKind8Tables(u8 *o, s32 t)
     goto c;
 bl:
     if (p[i] != 0) {
-        *(s32 *)(o + 0x324 + i * 4) = func_02036aac(0, 0x54, p[i]);
+        *(s32 *)(o + 0x324 + i * 4) = Efx_FindResourceNodeByKeyParts(0, 0x54, p[i]);
     } else {
         *(s32 *)(o + 0x324 + i * 4) = 0;
     }

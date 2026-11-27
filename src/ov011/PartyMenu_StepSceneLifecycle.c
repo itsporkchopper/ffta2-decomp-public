@@ -17,10 +17,10 @@ extern void *data_0212f280;
 
 extern void Scene_StartRuntimeTasks(s32);
 extern s32 Map_IsInitialized(void);
-extern void func_020a0798(s32);
+extern void MapCursor_SetMode(s32);
 extern void MapCursor_SetSuspended(s32);
 extern void MapCursor_SetWrapEnabled(s32);
-extern s32 func_0208ac10(void);
+extern s32 PartyMenu_GetEntryMode(void);
 extern void Map_SetDirectQuadSubmissionEnabled(s32);
 extern void Map_RequestDefaultLoad(s32);
 extern s32 Map_IsLoaded(void);
@@ -52,7 +52,7 @@ extern void *EventAudio_LoadMidi(s32);
 extern s32 SndPlayer_FinishArchiveLoad(void *);
 extern void SndPlayer_Start(void *, s32);
 extern void PartyMenu_StartTaskIfAbsent(void);
-extern s32 func_0208abb8(void);
+extern s32 PartyMenu_IsMenuTaskAbsent(void);
 extern void MenuUnitList_ReleaseEntryStorage(void);
 extern void ItemIcon_UnloadSlot(s32);
 extern void ResourceHeap_Free(s32, s32);
@@ -82,10 +82,10 @@ s32 PartyMenu_StepSceneLifecycle(void) {
         if (Map_IsInitialized() == 0) break;
         {
             s32 v = 0x1772;
-            func_020a0798(0);
+            MapCursor_SetMode(0);
             MapCursor_SetSuspended(1);
             MapCursor_SetWrapEnabled(1);
-            if (func_0208ac10() == 1) v = 0x1772;
+            if (PartyMenu_GetEntryMode() == 1) v = 0x1772;
             Map_SetDirectQuadSubmissionEnabled(1);
             Map_RequestDefaultLoad(v);
         }
@@ -93,7 +93,7 @@ s32 PartyMenu_StepSceneLifecycle(void) {
         break;
     case 5:
         if (Map_IsLoaded() == 0) break;
-        if (func_0208ac10() == 0 || func_0208ac10() == 4 || func_0208ac10() == 5) {
+        if (PartyMenu_GetEntryMode() == 0 || PartyMenu_GetEntryMode() == 4 || PartyMenu_GetEntryMode() == 5) {
             Map_SetCellHighBitInverted(0, 0, 0);
             Map_SetQuadGroupVisible(5, 0);
             Map_SetQuadGroupVisible(1, 0);
@@ -107,7 +107,7 @@ s32 PartyMenu_StepSceneLifecycle(void) {
         ItemIcon_StartPaletteLoad(7);
         ItemIcon_StartBankRead(0, g->w1c);
         ItemIcon_StartBankRead(1, g->w1c + 0x8000);
-        if (func_0208ac10() != 5) {
+        if (PartyMenu_GetEntryMode() != 5) {
             ItemIcon_StartBankRead(2, g->w1c + 0x10000);
         }
         Scene_EnsureSharedWindowTextures();
@@ -123,7 +123,7 @@ s32 PartyMenu_StepSceneLifecycle(void) {
         if (Sound_FinishCommonBankLoads(8) == 0 || b == 0) break;
         if (ItemInfo_IsTaskActive() == 0 || c == 0) break;
         UiWindow_CreateSharedWindows(0);
-        if (func_0208ac10() == 1) a = 0xb;
+        if (PartyMenu_GetEntryMode() == 1) a = 0xb;
         gMenuUnitListRuntimeHeader.h0 = a;
         break;
     case 11:
@@ -165,7 +165,7 @@ s32 PartyMenu_StepSceneLifecycle(void) {
         gMenuUnitListRuntimeHeader.h0 = 0x12;
         break;
     case 18:
-        if (func_0208abb8() == 0) break;
+        if (PartyMenu_IsMenuTaskAbsent() == 0) break;
         gMenuUnitListRuntimeHeader.h0 = 0xf;
         break;
     case 15:
@@ -178,7 +178,7 @@ s32 PartyMenu_StepSceneLifecycle(void) {
             ResourceHeap_Free(0, g->w1c);
             g->w1c = 0;
         }
-        func_020a0798(0);
+        MapCursor_SetMode(0);
         MapCursor_SetSuspended(1);
         MapCursor_SetWrapEnabled(0);
         gMenuUnitListRuntimeHeader.h0 = 6;

@@ -4,8 +4,8 @@
 typedef struct { u8 st : 4; u8 m : 4; } R;
 typedef struct { u8 type; u8 p1[0xf]; u8 b10; u8 p2[0x47]; u16 h58; } T;
 typedef struct { u16 h0, h2; u16 l[8]; s32 pad : 1; s32 f : 1; u32 x; } W;
-extern R *func_020f21b8(u32 id);
-extern T *func_020cb288(u32 id);
+extern R *MenuWidget_GetSavedEntryRecord(u32 id);
+extern T *SystemData_GetMenuEntryDefinition(u32 id);
 extern void SaveData_SetFlag(u32 a, u32 b);
 extern s32 MenuWidget_BuildEntryGroupSummaryFromRecords(u32 id, W *w);
 extern void MenuWidget_InitializeEntryGroupMemberDayCountdown(u32 id, u32 v, s32 c);
@@ -13,8 +13,8 @@ void MenuWidget_StartEntryGroupDayCountdown(u32 id, s32 flag)
 {
     W w;
     R *r; T *t; s32 n, k;
-    r = func_020f21b8(id);
-    t = func_020cb288(id);
+    r = MenuWidget_GetSavedEntryRecord(id);
+    t = SystemData_GetMenuEntryDefinition(id);
     if (r->st == 3) return;
     if (flag == 0) {
         if (r->st != 1 && r->st != 2) return;

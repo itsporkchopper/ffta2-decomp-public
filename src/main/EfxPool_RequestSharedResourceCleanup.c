@@ -23,7 +23,7 @@ extern struct {
     u8 pad[0x284];
     u32 *p284;
 } data_02128068;
-extern u8 data_02128308[];
+extern u8 gEfxSceneActorAlphaTransitionPhaseStorage[];
 extern E gEfxFirstActorPaletteTransitionByteCount[];
 extern u8 data_02128340[];
 extern void EfxElement_SetSceneActorCaptureEnabled(u32);
@@ -52,7 +52,7 @@ void EfxPool_RequestSharedResourceCleanup(void)
         EfxPool_RequestReleaseThunk(*data_02128068.p284);
     }
     EfxAudio_RequestArchiveReleaseAll();
-    MI_CpuFill8(data_02128308, 0, 0x38);
+    MI_CpuFill8(gEfxSceneActorAlphaTransitionPhaseStorage, 0, 0x38);
     i = 0;
     goto cond;
 body:

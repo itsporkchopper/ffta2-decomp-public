@@ -79,7 +79,7 @@ extern void PartyMenu_UpdateVisibleBankItemIcons(Self *);
 extern s32 ItemInfo_GetDetailView(void);
 extern void ItemInfo_SetComparisonItem(u32);
 extern void ItemInfo_ShowItemComparison(u32);
-extern void func_021116f4(u32);
+extern void ItemInfo_RequestUnitToItemViewTransition(u32);
 extern void PartyMenu_ShowListMessagePanel(Self *, s32);
 extern void PartyMenu_ShowBankedItemMessagePanel(Self *);
 
@@ -149,7 +149,7 @@ s32 PartyMenu_PrepareBankedItemListWindow(Self *self) {
                 self->f16 = 1;
                 self->rec->f14 = 1;
             }
-            func_021116f4(v);
+            ItemInfo_RequestUnitToItemViewTransition(v);
         }
     }
     self->rec->f12 = 0;

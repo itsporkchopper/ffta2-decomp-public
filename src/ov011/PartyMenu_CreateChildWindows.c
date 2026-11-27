@@ -114,7 +114,7 @@ typedef struct {
     Obj *wc4;
 } Self;
 
-extern s32 func_0208ac10(void);
+extern s32 PartyMenu_GetEntryMode(void);
 extern void MI_CpuFill8(void *, s32, s32);
 extern Obj *UiObj_Create(s32, s32, void *, Hdr *);
 
@@ -127,7 +127,7 @@ void PartyMenu_CreateChildWindows(Self *self) {
     hdr.a = 0;
     hdr.b = 0;
     hdr.c = &cfg;
-    if (func_0208ac10() != 7) {
+    if (PartyMenu_GetEntryMode() != 7) {
         MI_CpuFill8(&cfg, 0, 0x30);
         cfg.w0 = (u32)self;
         cfg.wc = self->w78;
@@ -156,7 +156,7 @@ void PartyMenu_CreateChildWindows(Self *self) {
     cfg.w18 = PartyMenu_UpdateItemLearningHelp;
     cfg.w2c = PartyMenu_UpdateItemLearningRow;
     self->wa0 = UiObj_Create(0, 0x220, PartyMenu_HandlePreviewListMessage, &hdr);
-    if (func_0208ac10() == 0 || func_0208ac10() == 4 || func_0208ac10() == 7) {
+    if (PartyMenu_GetEntryMode() == 0 || PartyMenu_GetEntryMode() == 4 || PartyMenu_GetEntryMode() == 7) {
         MI_CpuFill8(&cfg, 0, 0x30);
         cfg.w0 = (u32)self;
         cfg.wc = self->w7c;
@@ -196,7 +196,7 @@ void PartyMenu_CreateChildWindows(Self *self) {
         b->w1d4 = a;
         c->w1d4 = a;
     }
-    if (func_0208ac10() != 5 && func_0208ac10() != 7) {
+    if (PartyMenu_GetEntryMode() != 5 && PartyMenu_GetEntryMode() != 7) {
         MI_CpuFill8(&cfg, 0, 0x30);
         cfg.w0 = (u32)self;
         cfg.wc = self->w78;
@@ -213,7 +213,7 @@ void PartyMenu_CreateChildWindows(Self *self) {
         cfg.w28 = PartyMenu_ProcessAbilityCategoryClearConfirmation;
         self->w8c = UiObj_Create(0, 0x220, PartyMenu_HandleListMessage, &hdr);
     }
-    if (func_0208ac10() != 5 && func_0208ac10() != 7) {
+    if (PartyMenu_GetEntryMode() != 5 && PartyMenu_GetEntryMode() != 7) {
         MI_CpuFill8(&cfg, 0, 0x30);
         cfg.w0 = (u32)self;
         cfg.wc = self->w78;
@@ -228,7 +228,7 @@ void PartyMenu_CreateChildWindows(Self *self) {
         cfg.w28 = 0;
         self->wb4 = UiObj_Create(0, 0x220, PartyMenu_HandlePreviewListMessage, &hdr);
     }
-    if (func_0208ac10() == 0 || func_0208ac10() == 4) {
+    if (PartyMenu_GetEntryMode() == 0 || PartyMenu_GetEntryMode() == 4) {
         MI_CpuFill8(&cfg, 0, 0x30);
         cfg.w0 = (u32)self;
         cfg.wc = self->w78;
@@ -243,7 +243,7 @@ void PartyMenu_CreateChildWindows(Self *self) {
         cfg.w28 = PartyMenu_ProcessAbilitySlotConfirmation;
         self->wbc = UiObj_Create(0, 0x220, PartyMenu_HandlePreviewListMessage, &hdr);
     }
-    if (func_0208ac10() == 0 || func_0208ac10() == 4) {
+    if (PartyMenu_GetEntryMode() == 0 || PartyMenu_GetEntryMode() == 4) {
         MI_CpuFill8(&cfg, 0, 0x30);
         cfg.w0 = (u32)self;
         cfg.wc = self->w78;
@@ -257,7 +257,7 @@ void PartyMenu_CreateChildWindows(Self *self) {
         cfg.w1c = PartyMenu_ApplyAbilityGroupSelection;
         self->wb8 = UiObj_Create(0, 0x220, PartyMenu_HandleAbilityGroupListMessage, &hdr);
     }
-    if (func_0208ac10() == 3 || func_0208ac10() == 6) {
+    if (PartyMenu_GetEntryMode() == 3 || PartyMenu_GetEntryMode() == 6) {
         MI_CpuFill8(&cfg, 0, 0x30);
         cfg.w0 = (u32)self;
         cfg.wc = self->w78;
@@ -271,7 +271,7 @@ void PartyMenu_CreateChildWindows(Self *self) {
         cfg.w20 = PartyMenu_BuildUnitFlagRows;
         self->w90 = UiObj_Create(0, 0x220, PartyMenu_HandleListMessage, &hdr);
     }
-    if (func_0208ac10() == 0 || func_0208ac10() == 4) {
+    if (PartyMenu_GetEntryMode() == 0 || PartyMenu_GetEntryMode() == 4) {
         MI_CpuFill8(&cfg, 0, 0x30);
         cfg.w0 = (u32)self;
         cfg.wc = self->w78;
@@ -286,16 +286,16 @@ void PartyMenu_CreateChildWindows(Self *self) {
         cfg.w20 = PartyMenu_BuildUnitTypeRows;
         self->w9c = UiObj_Create(0, 0x220, PartyMenu_HandleUnitTypeListMessage, &hdr);
     }
-    if (func_0208ac10() != 3 && func_0208ac10() != 6 && func_0208ac10() != 5 && func_0208ac10() != 7) {
+    if (PartyMenu_GetEntryMode() != 3 && PartyMenu_GetEntryMode() != 6 && PartyMenu_GetEntryMode() != 5 && PartyMenu_GetEntryMode() != 7) {
         self->w94 = UiObj_Create(0, 0x98, PartyMenu_HandleUnitRecordActionMessage, &hdr);
     }
-    if (func_0208ac10() == 0 || func_0208ac10() == 4) {
+    if (PartyMenu_GetEntryMode() == 0 || PartyMenu_GetEntryMode() == 4) {
         self->w98 = UiObj_Create(0, 0x5a4, func_ov011_02133aa8, &hdr);
     }
-    if (func_0208ac10() == 5) {
+    if (PartyMenu_GetEntryMode() == 5) {
         self->wc0 = UiObj_Create(0, 0xa0, PartyMenu_HandleEquipmentMessage, &hdr);
     }
-    if (func_0208ac10() == 3 || func_0208ac10() == 6 || func_0208ac10() == 7) {
+    if (PartyMenu_GetEntryMode() == 3 || PartyMenu_GetEntryMode() == 6 || PartyMenu_GetEntryMode() == 7) {
         return;
     }
     self->wc4 = UiObj_Create(0, 0x8c, PartyMenu_HandleUnitEntryOverlayMessage, &hdr);

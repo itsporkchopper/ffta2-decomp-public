@@ -12,7 +12,7 @@ typedef struct {
 } Req;
 
 extern u8 *gAuctionSub;
-extern u8 *func_020e89a0(void);
+extern u8 *Auction_GetSavedState(void);
 extern void *UiObj_Create(u32, u32, void *, u32);
 extern s32 func_ov005_021335f8(void);
 extern void MI_CpuFill8(void *, u32, u32);
@@ -27,7 +27,7 @@ void AuctionSub_PrepareInfoWindowsAndMessage(s32 unused, s32 a, s32 b)
     u8 buf[0x10];
     Req r;
 
-    func_020e89a0();
+    Auction_GetSavedState();
     if (*(u32 *)(gAuctionSub + 0x3c) == 0) {
         *(void **)(gAuctionSub + 0x3c) = UiObj_Create(0, 0x7c, AuctionSub_HandleChargeAmountWindowMessage, 0);
     }

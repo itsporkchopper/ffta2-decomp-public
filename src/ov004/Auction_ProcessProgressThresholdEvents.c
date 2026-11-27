@@ -37,7 +37,7 @@ extern struct { volatile u32 value; } gAuctionProgressEventMessageId;
 extern struct { u32 value; } gAuctionThresholdLabelMessageId;
 extern struct { u32 value; } data_02131cd8;
 
-extern u8 *func_020e89a0(void);
+extern u8 *Auction_GetSavedState(void);
 extern s32 EventAudio_GetPlayer(s32);
 extern void SndPlayer_FadeVolume(s32, s32, s32);
 extern s32 EventAudio_StopPlayer(s32);
@@ -67,7 +67,7 @@ void Auction_ProcessProgressThresholdEvents(C *a)
     u16 spare;
     h = found;
     lim = *(u8 **)(gAuction.g + 0x95c);
-    tbl = func_020e89a0();
+    tbl = Auction_GetSavedState();
 
     i = 0;
     goto c1;

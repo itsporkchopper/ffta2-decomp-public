@@ -23,9 +23,9 @@ typedef struct {
     s32 f1 : 1;
 } PartyMenuViewContextAccess;
 
-extern void func_020a0798(s32);
+extern void MapCursor_SetMode(s32);
 extern void MapCursor_SetSuspended(s32);
-extern s32 func_0208ac10(void);
+extern s32 PartyMenu_GetEntryMode(void);
 extern void Sound_PlayMenuEffect(s32);
 extern s32 PartyMenu_ProcessHelpWindowRequest(PartyMenuViewContextAccess *, s32, s32, s32, s32);
 extern s32 Obj_GetStateById(s32);
@@ -51,9 +51,9 @@ s32 PartyMenu_ProcessViewRequest(PartyMenuViewContextAccess *self) {
         self->viewArgument0 = -1;
         self->viewArgument1 = -1;
         self->viewArgument2 = -1;
-        func_020a0798(4);
+        MapCursor_SetMode(4);
         MapCursor_SetSuspended(0);
-        if (func_0208ac10() == 5) {
+        if (PartyMenu_GetEntryMode() == 5) {
             Sound_PlayMenuEffect(0xc);
             self->requestedViewCode = 0x14;
             return 0xf;
@@ -63,7 +63,7 @@ s32 PartyMenu_ProcessViewRequest(PartyMenuViewContextAccess *self) {
             if (Obj_GetStateById(self->menuObjectId) == 5) {
                 Obj_RequestOpenById(self->menuObjectId);
                 Obj_SetCurrentById(self->menuObjectId);
-                if (func_0208ac10() == 0 || func_0208ac10() == 4 || func_0208ac10() == 6) {
+                if (PartyMenu_GetEntryMode() == 0 || PartyMenu_GetEntryMode() == 4 || PartyMenu_GetEntryMode() == 6) {
                     PartyMenu_UpdateTextPanel(self);
                 }
             }

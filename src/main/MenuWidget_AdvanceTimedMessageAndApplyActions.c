@@ -13,7 +13,7 @@ extern s32 MenuWidget_AdvanceTimedMessageHostPage(void *);
 extern void MenuWidget_StartEntryGroupDayCountdownThunk(u32, u32);
 extern void MenuWidget_ClearEntryGroupMappingsAndResetCountdownThunk(u32);
 extern s32 SaveData_GetFlag(s32);
-extern s32 func_ov007_0213e6b4();
+extern s32 MenuWidget_IsPackedChoiceAvailableWithoutEntryReference();
 extern void UiWindow_RequestDefaultNumericWindowClose(void);
 static inline s32 flag(void) { return SaveData_GetFlag(0x39) != 0; }
 s32 MenuWidget_AdvanceTimedMessageAndApplyActions(O *o)
@@ -34,7 +34,7 @@ s32 MenuWidget_AdvanceTimedMessageAndApplyActions(O *o)
     }
     if (flag()) {
         if (gMenuWidgetTimedEntryFlowState.p->b0 == 1) {
-            if (func_ov007_0213e6b4() == 0) {
+            if (MenuWidget_IsPackedChoiceAvailableWithoutEntryReference() == 0) {
                 o->f84 |= 4;
                 r = 1;
             }

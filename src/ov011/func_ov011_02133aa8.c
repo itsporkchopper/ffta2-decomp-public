@@ -24,7 +24,7 @@ extern s32 Obj_IsCurrentById(s32);
 extern void Obj_SetCurrentById(s32);
 extern s32 EventScript_IsMapViewMoveDone(void);
 extern void UiTextPanel_Show(s32, s32, s32, s32);
-extern void func_020a0798(s32);
+extern void MapCursor_SetMode(s32);
 extern void MapCursor_SetSuspended(s32);
 extern s32 PartyMenu_CreateMessageWindow(s32, void *, s32, s32, s32);
 extern s32 PartyMenu_PollWindowInput(void *, void *, s32, u32);
@@ -80,7 +80,7 @@ s32 func_ov011_02133aa8(Self *self, u32 *msg) {
                     self->st = 0;
                 } else {
                     UiTextPanel_Show(0, 0x26, 0x23de, 0);
-                    func_020a0798(5);
+                    MapCursor_SetMode(5);
                     MapCursor_SetSuspended(0);
                     self->st = 5;
                 }

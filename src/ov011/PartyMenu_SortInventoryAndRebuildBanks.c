@@ -53,7 +53,7 @@ extern void Sound_PlayMenuHenseiEffect(s32);
 extern void Inventory_SortItemEntryArrays(s32);
 extern void PartyMenu_BuildBankedItemRows(Self *);
 extern void PartyMenu_UpdateVisibleBankItemIcons(Self *);
-extern void func_020b1834(void *);
+extern void UiElements_ClearTextUploadMarks(void *);
 
 void PartyMenu_SortInventoryAndRebuildBanks(Self *self) {
     Tab *t = self->tab;
@@ -81,6 +81,6 @@ void PartyMenu_SortInventoryAndRebuildBanks(Self *self) {
     t->f17 = 0;
     PartyMenu_UpdateVisibleBankItemIcons(self);
     if (self->map != 0 && self->map->p7c != 0) {
-        func_020b1834(self->map->p7c + 0x24);
+        UiElements_ClearTextUploadMarks(self->map->p7c + 0x24);
     }
 }

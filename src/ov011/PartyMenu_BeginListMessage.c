@@ -17,7 +17,7 @@ extern s32 HelpWindow_IsReady(void);
 extern void HelpWindow_RequestClose(void);
 extern void Sound_PlayMenuEffect(s32);
 extern void MapCursor_SetSuspended(s32);
-extern void func_020a0798(s32);
+extern void MapCursor_SetMode(s32);
 extern s32 PartyMenu_CreateMessageWindow(s32, void *, s32, s32, s32);
 extern void UiObj_SetHitTestEnabled(void *, s32);
 
@@ -28,7 +28,7 @@ void PartyMenu_BeginListMessage(Self *self) {
     }
     Sound_PlayMenuEffect(0xb);
     MapCursor_SetSuspended(1);
-    func_020a0798(4);
+    MapCursor_SetMode(4);
     self->fl |= 0x4000;
     self->w1f4 = PartyMenu_CreateMessageWindow(self->h212, self->b1f8, 1, 0, 0);
     UiObj_SetHitTestEnabled(self->o, 0);

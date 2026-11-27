@@ -12,7 +12,7 @@ typedef struct Obj {
     s32 f98_7 : 1;
 } Obj;
 
-extern Obj *data_02131690[][2];
+extern Obj *gUiWindowSharedUnitFaceTextWindowsStorage[][2];
 
 Obj *UiWindow_FindSharedMessageWindowWithoutPendingFaceLoad(s32 id)
 {
@@ -24,7 +24,7 @@ Obj *UiWindow_FindSharedMessageWindowWithoutPendingFaceLoad(s32 id)
     i = 0;
     goto cond;
 body:
-    if (data_02131690[(u8)k][i]->f98_6 == 0) return (Obj *)data_02131690[(u8)k][i];
+    if (gUiWindowSharedUnitFaceTextWindowsStorage[(u8)k][i]->f98_6 == 0) return (Obj *)gUiWindowSharedUnitFaceTextWindowsStorage[(u8)k][i];
     i++;
 cond:
     if (i < 2) goto body;

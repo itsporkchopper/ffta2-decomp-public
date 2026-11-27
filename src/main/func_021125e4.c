@@ -44,7 +44,7 @@ extern void MenuGraphics_QueueSubBgTilemap(void *, s32);
 extern s32 MenuGraphics_PollPaletteTransfer(void *);
 extern s32 MenuGraphics_PollCharacterTransfer(void *);
 extern s32 MenuGraphics_PollTilemapTransfer(void *);
-extern void func_02112384(void);
+extern void ItemInfo_UpdateUnitTypeEquipmentPermissionTilemaps(void);
 
 void func_021125e4(u8 *o)
 {
@@ -97,13 +97,13 @@ c1:
             && MenuGraphics_PollTilemapTransfer(&data_02132704[1]) != 0) break;
         (*(void (**)(s32))(o + 0xc))(1);
     }
-    func_02112384();
+    ItemInfo_UpdateUnitTypeEquipmentPermissionTilemaps();
     gItemInfoState.f3c = 1;
     goto c2;
 b2:
     if (gItemInfoState.f38 != 0) {
         gItemInfoState.f38 = 0;
-        func_02112384();
+        ItemInfo_UpdateUnitTypeEquipmentPermissionTilemaps();
     }
     (*(void (**)(s32))(o + 0xc))(1);
 c2:

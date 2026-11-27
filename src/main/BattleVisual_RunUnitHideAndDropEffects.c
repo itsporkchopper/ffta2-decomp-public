@@ -9,8 +9,8 @@ extern void DropItemRenderer_Init(void *);
 extern s32 Efx_RequestUnitHideSequenceResource(void);
 extern void Efx_WaitForHandleReadyOrAbsent(s32, void *);
 extern void EfxPool_CreateInstanceFromHandle(s32);
-extern N *func_0207b998(void *);
-extern N *func_0207b9a0(void *, N *);
+extern N *Battle_GetPrimaryActionUnitList(void *);
+extern N *Battle_GetNextActionUnitEntry(void *, N *);
 extern s32 Unit_GetProperty(void *, s32);
 extern s32 Battle_GetContext(void);
 extern Q *UnitActor_FindByUnit(s32, void *);
@@ -41,7 +41,7 @@ void BattleVisual_RunUnitHideAndDropEffects(S *s, void *list, void *unused, s32 
     k = Efx_RequestUnitHideSequenceResource();
     Efx_WaitForHandleReadyOrAbsent(k, s->f90c);
     EfxPool_CreateInstanceFromHandle(k);
-    n = func_0207b998(list);
+    n = Battle_GetPrimaryActionUnitList(list);
     goto next;
 top:
     sel = 0;
@@ -104,7 +104,7 @@ b4:
 c4:
     if (DropItemRenderer_SpawnBounceAtTile(w.obj, w.b1, w.b0) == 0) goto b4;
 adv:
-    n = func_0207b9a0(list, n);
+    n = Battle_GetNextActionUnitEntry(list, n);
 next:
     if (n != 0) goto top;
     Efx_RequestHandleReleaseThunk(k);

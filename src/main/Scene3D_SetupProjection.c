@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { s32 a, b, c; } V3;
 typedef struct { u16 h; u16 pad; s32 a; s32 b; } D34;
-extern D34 data_0212f034;
+extern D34 gScene3DProjectionRollAndOffsetsStorage;
 extern const V3 gScene3DProjectionLookAtTarget;
 extern const V3 gScene3DProjectionLookAtUp;
 extern s32 Scene_GetCurrentId(void);
@@ -25,7 +25,7 @@ void Scene3D_SetupProjection(void) {
     switch (Scene_GetCurrentId()) {
     case 2:
     case 3:
-        Graphics_SetProjectionOffsetViewMatrix(data_0212f034.a, data_0212f034.b, data_0212f034.h, big);
+        Graphics_SetProjectionOffsetViewMatrix(gScene3DProjectionRollAndOffsetsStorage.a, gScene3DProjectionRollAndOffsetsStorage.b, gScene3DProjectionRollAndOffsetsStorage.h, big);
         if (DualScreen3D_IsEnabled() != 0) {
             if (DualScreen3D_GetSwapParity() != 0) {
                 G3i_OrthoW_(0xc00, -0xc00, 0x1000, -0x1000, 0, 0x80000, 0x1000, 1, Graphics_GetProjectionMatrixStorage());

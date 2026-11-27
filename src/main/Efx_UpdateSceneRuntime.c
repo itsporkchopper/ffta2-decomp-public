@@ -13,8 +13,8 @@ extern struct {
     u8 b0;
     u8 pad[0x33];
     s8 b34;
-} data_02128308;
-extern u32 data_0212830c[];
+} gEfxSceneActorAlphaTransitionPhaseStorage;
+extern u32 gEfxSceneActorAlphaExclusionsAndValueStorage[];
 extern struct {
     s16 h0;
     u8 f0 : 1;
@@ -101,53 +101,53 @@ void Efx_UpdateSceneRuntime(void)
     Efx_ResetTextureResourceHeapSelection();
     Mem_ResetAllocMode();
 
-    if (data_02128308.b0 == 1) {
+    if (gEfxSceneActorAlphaTransitionPhaseStorage.b0 == 1) {
         n = 0;
         goto c1;
     b1:
         UnitActor_LockAlphaFactorByUnit(key);
         n++;
     c1:
-        if ((key = data_0212830c[n]) != 0) goto b1;
-        data_02128308.b34 = data_02128308.b34 - 1;
-        if (data_02128308.b34 < 1) {
-            data_02128308.b34 = 1;
-            data_02128308.b0 = 0;
+        if ((key = gEfxSceneActorAlphaExclusionsAndValueStorage[n]) != 0) goto b1;
+        gEfxSceneActorAlphaTransitionPhaseStorage.b34 = gEfxSceneActorAlphaTransitionPhaseStorage.b34 - 1;
+        if (gEfxSceneActorAlphaTransitionPhaseStorage.b34 < 1) {
+            gEfxSceneActorAlphaTransitionPhaseStorage.b34 = 1;
+            gEfxSceneActorAlphaTransitionPhaseStorage.b0 = 0;
         }
-        Battle_SetActorManagerAlphaFactor(data_02128308.b34);
+        Battle_SetActorManagerAlphaFactor(gEfxSceneActorAlphaTransitionPhaseStorage.b34);
         n = 0;
         goto c2;
     b2:
         UnitActor_UnlockAlphaFactorByUnit(key);
         n++;
     c2:
-        if ((key = data_0212830c[n]) != 0) goto b2;
-    } else if (data_02128308.b0 == 2) {
+        if ((key = gEfxSceneActorAlphaExclusionsAndValueStorage[n]) != 0) goto b2;
+    } else if (gEfxSceneActorAlphaTransitionPhaseStorage.b0 == 2) {
         n = 0;
         goto c3;
     b3:
         UnitActor_LockAlphaFactorByUnit(key);
         n++;
     c3:
-        if ((key = data_0212830c[n]) != 0) goto b3;
-        data_02128308.b34 = data_02128308.b34 + 1;
-        if (data_02128308.b34 > 0x1f) {
-            data_02128308.b34 = 0x1f;
-            data_02128308.b0 = 0;
+        if ((key = gEfxSceneActorAlphaExclusionsAndValueStorage[n]) != 0) goto b3;
+        gEfxSceneActorAlphaTransitionPhaseStorage.b34 = gEfxSceneActorAlphaTransitionPhaseStorage.b34 + 1;
+        if (gEfxSceneActorAlphaTransitionPhaseStorage.b34 > 0x1f) {
+            gEfxSceneActorAlphaTransitionPhaseStorage.b34 = 0x1f;
+            gEfxSceneActorAlphaTransitionPhaseStorage.b0 = 0;
         }
-        Battle_SetActorManagerAlphaFactor(data_02128308.b34);
+        Battle_SetActorManagerAlphaFactor(gEfxSceneActorAlphaTransitionPhaseStorage.b34);
         n = 0;
         goto c4;
     b4:
         UnitActor_UnlockAlphaFactorByUnit(key);
         n++;
     c4:
-        if ((key = data_0212830c[n]) != 0) goto b4;
+        if ((key = gEfxSceneActorAlphaExclusionsAndValueStorage[n]) != 0) goto b4;
     }
 
     if (data_02128340.f0 == 1) {
-        if (data_02128308.b0 == 0 && data_02128308.b34 == 1) {
-            data_02128308.b0 = 2;
+        if (gEfxSceneActorAlphaTransitionPhaseStorage.b0 == 0 && gEfxSceneActorAlphaTransitionPhaseStorage.b34 == 1) {
+            gEfxSceneActorAlphaTransitionPhaseStorage.b0 = 2;
         }
         data_02128340.h0 = data_02128340.h0 - *(s32 *)&gEfxSceneColorTransitionStep;
         if (data_02128340.h0 <= 0) {

@@ -1,6 +1,6 @@
 #include "types.h"
 #pragma opt_lifetimes off
-extern u8 *func_020cb288(u32 a);
+extern u8 *SystemData_GetMenuEntryDefinition(u32 a);
 extern void *UiElement_FindById(void *a, u32 b);
 extern void UiText_SetMessage(void *a, u32 b, u32 c);
 extern void UiText_Clear(void *a);
@@ -12,7 +12,7 @@ void MenuWidget_UpdateEntryDetailMessages(u8 *a, u32 b) {
     void *o;
     u16 v;
     u32 i;
-    t = func_020cb288(*(u16 *)(a + 0x88));
+    t = SystemData_GetMenuEntryDefinition(*(u16 *)(a + 0x88));
     if (t == 0) {
         return;
     }

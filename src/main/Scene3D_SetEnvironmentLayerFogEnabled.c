@@ -8,7 +8,7 @@ typedef struct {
     u8 p0[0x40];
     Fl f40;
 } G;
-extern G *data_021315e4;
+extern G *gScene3DEnvironmentContextPointerStorage;
 extern s32 Scene3D_HasMapEnvironmentContext(void);
 void Scene3D_SetEnvironmentLayerFogEnabled(s32 w, u8 v)
 {
@@ -17,10 +17,10 @@ void Scene3D_SetEnvironmentLayerFogEnabled(s32 w, u8 v)
     }
     switch (w) {
     case 1:
-        data_021315e4->f40.f3 = v;
+        gScene3DEnvironmentContextPointerStorage->f40.f3 = v;
         return;
     case 2:
-        data_021315e4->f40.f4 = v;
+        gScene3DEnvironmentContextPointerStorage->f40.f4 = v;
         return;
     }
 }

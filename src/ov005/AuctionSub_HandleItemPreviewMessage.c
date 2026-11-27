@@ -7,7 +7,7 @@ typedef struct { u8 pad[4]; s16 s4; s16 s6; u16 h8; u16 ha; } P;
 extern u8 *gAuctionSub;
 extern T16 gAuctionSubItemPreviewTransitionStorage;
 
-extern u8 *func_020e89a0(void);
+extern u8 *Auction_GetSavedState(void);
 extern P *UiElements_BuildFromLayout(void *, u32, u32, void *);
 extern void *UiElement_FindById(void *, u32);
 extern void UiText_SetMessage(void *, u16, u32);
@@ -27,7 +27,7 @@ s32 AuctionSub_HandleItemPreviewMessage(Obj *o, s32 *msg)
     void *w;
     u32 v;
 
-    q = func_020e89a0();
+    q = Auction_GetSavedState();
     if (msg[0] == 1) {
         u32 x = *(u32 *)(gAuctionSub + 0x38);
         if (o != 0) {

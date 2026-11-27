@@ -27,7 +27,7 @@ typedef struct { u8 pad0[0xa1]; u8 b0 : 1; u8 b1 : 1; u8 b2 : 1; u8 b3 : 1; u8 b
 typedef struct { u8 pad[0xc]; void (*yieldCallback)(s32); } AuctionExitChoiceTaskAccess;
 
 extern void Msg_CopyRecord(u16 a, AuctionExitChoiceMessageRecord *u);
-extern u8 *func_020e89a0(void);
+extern u8 *Auction_GetSavedState(void);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern u32 Obj_CreateMessageWindow(AuctionExitChoiceWindowConfig *t, AuctionExitChoiceMessageRecord *u);
 extern s32 Obj_GetWindowChoiceIndexById(u32 h);
@@ -55,7 +55,7 @@ s32 Auction_ShowRoundExitChoiceMessage(AuctionExitChoiceTaskAccess *task, s32 me
     AuctionExitChoiceWindowConfig windowConfig;
     u32 windowId;
 
-    choiceFlags = (AuctionExitChoiceFlagAccess *)func_020e89a0();
+    choiceFlags = (AuctionExitChoiceFlagAccess *)Auction_GetSavedState();
     Msg_CopyRecord((u16)messageId, &messageRecord);
     MI_CpuFill8(&windowConfig, 0, 0x24);
     windowConfig.c = 0;

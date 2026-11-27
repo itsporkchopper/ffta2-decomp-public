@@ -22,7 +22,7 @@ typedef struct {
 
 extern u32 Unit_GetProperty(void *u, u32 n);
 extern s32 Unit_TestFlagSafe(void *u, u32 n);
-extern W *func_020bca7c(void);
+extern W *SaveData_GetSecondaryBlockThunk(void);
 extern void Battle_RemoveUnitPointer(UnitBattleRemovalView *a);
 extern void Unit_ClearBattleRelations(UnitBattleRemovalView *a);
 extern void Unit_ClearAdjacentTileFlagCodes(UnitBattleRemovalView *a);
@@ -51,7 +51,7 @@ void Unit_RemoveFromBattle(UnitBattleRemovalView *unit)
 
     if (unit == 0) return;
     battleSlot = (void *)Unit_GetProperty(unit, 1);
-    if (func_020bca7c()->f) {
+    if (SaveData_GetSecondaryBlockThunk()->f) {
         Battle_RemoveUnitPointer(unit);
         return;
     }

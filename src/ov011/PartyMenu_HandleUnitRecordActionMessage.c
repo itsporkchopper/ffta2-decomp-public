@@ -31,7 +31,7 @@ extern void MenuWidget_GetEntryGroupRepresentativeId(u16);
 extern void MenuWidget_ClearEntryGroupMappingsAndResetCountdownThunk(void);
 extern void SystemData_FreeTable(s32);
 extern void PartyMenu_SetAllEntrySpritesWhiteColor(void *);
-extern void func_020a0798(s32);
+extern void MapCursor_SetMode(s32);
 extern void MapCursor_SetSuspended(s32);
 extern void PartyMenu_MoveMapViewForLayout(void *, s32);
 extern void UiWindow_HideSharedMessageWindow(s32);
@@ -104,7 +104,7 @@ s32 PartyMenu_HandleUnitRecordActionMessage(PartyMenuRecordActionWindowAccess *s
             }
             break;
         case 0:
-            func_020a0798(0);
+            MapCursor_SetMode(0);
             MapCursor_SetSuspended(1);
             PartyMenu_MoveMapViewForLayout(self->context, 0);
             UiWindow_HideSharedMessageWindow(0);
@@ -191,7 +191,7 @@ s32 PartyMenu_HandleUnitRecordActionMessage(PartyMenuRecordActionWindowAccess *s
         case 11:
             if (EventScript_IsMapViewMoveDone() != 0) {
                 if (func_ov011_0213ff04(*((PartyMenuRecordActionContextAccess *)self->context)->selectedEntry) != 0) {
-                    func_020a0798(4);
+                    MapCursor_SetMode(4);
                     if (!self->fl.repeatRosterCopy) {
                         MapCursor_SetSuspended(0);
                     }

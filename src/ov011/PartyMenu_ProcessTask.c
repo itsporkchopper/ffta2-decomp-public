@@ -61,7 +61,7 @@ typedef struct {
 
 extern PartyMenuTaskContextAccess *gPartyMenu;
 
-extern s32 func_0211196c(void);
+extern s32 ItemInfo_GetSharedTexturePaletteSource(void);
 extern s32 ItemInfo_GetSharedGraphicsData(void);
 extern void MapCursor_SetMoveCallback(void *);
 extern PartyMenuTaskContextAccess *PartyMenu_CreateContext(PartyMenuTaskStateAccess *);
@@ -78,8 +78,8 @@ extern void Obj_SetCurrentById(s32);
 extern void PartyMenu_UpdateChoiceAvailability(PartyMenuTaskContextAccess *);
 extern void PartyMenu_TryResumeListHitTesting(s32);
 extern void MapCursor_SetSuspended(s32);
-extern void func_020a0798(s32);
-extern s32 func_0208ac10(void);
+extern void MapCursor_SetMode(s32);
+extern s32 PartyMenu_GetEntryMode(void);
 extern s32 func_ov011_0214281c(void);
 extern void PartyMenu_UnloadStoredMessageGroups(PartyMenuTaskContextAccess *);
 extern void PartyMenu_LoadViewMessageGroups(PartyMenuTaskContextAccess *);
@@ -113,7 +113,7 @@ extern void Obj_DestroyById(void *);
 extern void HelpWindow_RequestClose(void);
 extern s32 MenuTransition_IsIdle(void);
 extern s32 ItemInfo_IsDetailTransitioning(void);
-extern void func_0208ac20(s32);
+extern void PartyMenu_SetEntryMode(s32);
 extern s32 PartyMenu_PollSelectedUnitWindowSetup(PartyMenuTaskContextAccess *, s32, s32, s32);
 extern s32 UiTextPanel_GetStateById(s32);
 extern s32 HelpWindow_IsCreated(void);
@@ -137,7 +137,7 @@ extern void UiWindow_RequestComparisonNumberClose(void);
 extern void PartyMenu_RestoreAllEntryEquipmentSnapshots(PartyMenuTaskContextAccess *);
 extern s32 UiWindow_GetSharedMessageWindowState(s32);
 extern s32 PartyMenu_HandleUnitCycleInput(PartyMenuTaskContextAccess *, u32, s32);
-extern void func_ov011_021429cc(PartyMenuEntryAccess *);
+extern void MenuUnitSprite_DisableAnimationTwentyFiveLooping(PartyMenuEntryAccess *);
 extern void MapCursor_GetTilePosition(s16 *, s32, s16 *);
 extern void *PartyMenu_FindEntryAtTile(PartyMenuTaskContextAccess *, s32, s32);
 extern s32 Unit_GetProperty(void *, s32);
@@ -188,7 +188,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
 
     switch (task->state) {
     case 3:
-        if (func_0211196c() == 0) return;
+        if (ItemInfo_GetSharedTexturePaletteSource() == 0) return;
         if (ItemInfo_GetSharedGraphicsData() == 0) return;
         MapCursor_SetMoveCallback(PartyMenu_AreItemInfoTextTransfersComplete);
         context = PartyMenu_CreateContext(task);
@@ -228,12 +228,12 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
         return;
     case 32:
         MapCursor_SetSuspended(1);
-        func_020a0798(4);
-        if (func_0208ac10() == 5) {
+        MapCursor_SetMode(4);
+        if (PartyMenu_GetEntryMode() == 5) {
             context->b612 = 4;
             context->messageId = 0xc35b;
             context->resumeTaskState = 0x22;
-        } else if (func_0208ac10() == 1) {
+        } else if (PartyMenu_GetEntryMode() == 1) {
             context->b612 = 4;
             context->messageId = 0xcb93;
             context->resumeTaskState = 0x21;
@@ -257,11 +257,11 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
         return;
     case 28:
         if (func_ov011_0213ff04(context->selectedEntryRecord->o) == 0) return;
-        if (func_0208ac10() == 0 || func_0208ac10() == 4) {
+        if (PartyMenu_GetEntryMode() == 0 || PartyMenu_GetEntryMode() == 4) {
             PartyMenu_UpdateTextPanel(context);
             PartyMenu_ShowMessagePanel(context, 1);
         }
-        if (func_0208ac10() == 5) {
+        if (PartyMenu_GetEntryMode() == 5) {
             ItemMenu_SetEquipmentCostTotal(0);
             UiWindow_ShowComparisonNumber(0, -14);
             UiWindow_GetOrCreateNumericWindowWithDefaults(0);
@@ -283,7 +283,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
         return;
     case 31:
         MapCursor_SetSuspended(1);
-        func_020a0798(4);
+        MapCursor_SetMode(4);
         context->resumeTaskState = 0x12;
         task->state = 0x1d;
         return;
@@ -309,7 +309,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
     case 27:
         UiTextPanel_HideById(0x26);
         UiTextPanel_HideById(0x23);
-        func_020a0798(4);
+        MapCursor_SetMode(4);
         Obj_RequestCloseById(context->menuObjectId);
         task->state = 0xb;
         return;
@@ -411,7 +411,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
     case 36:
         if (context->menuObjectId != -1) return;
         if (func_ov011_0213ff04(context->selectedEntryRecord->o) == 0) return;
-        func_0208ac20(2);
+        PartyMenu_SetEntryMode(2);
         *(u32 *)&context->fl |= 0x60;
         context->resumeTaskState = 0x35;
         context->b604 = 2;
@@ -445,7 +445,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
         task->state = 2;
         return;
     case 55:
-        if (func_0208ac10() == 0 || func_0208ac10() == 4) {
+        if (PartyMenu_GetEntryMode() == 0 || PartyMenu_GetEntryMode() == 4) {
             context->fl.b2 = 1;
             PartyMenu_UpdateTextPanel(context);
             PartyMenu_ShowMessagePanel(context, 1);
@@ -457,7 +457,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
         repeatInputBits = Pad_GetRepeat() & 0x300;
         touchFlags = Touch_GetFlags();
         if (MapCursor_GetMode() != 5) {
-            func_020a0798(5);
+            MapCursor_SetMode(5);
             MapCursor_SetSuspended(0);
         }
         if (PartyMenu_AreItemInfoTextTransfersComplete() == 0) return;
@@ -487,7 +487,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
             }
         }
         if (pressedInputBits & 0x400) {
-            if (func_0208ac10() == 0 || func_0208ac10() == 4) {
+            if (PartyMenu_GetEntryMode() == 0 || PartyMenu_GetEntryMode() == 4) {
                 if (context->fl.b8 != 0) {
                     Sound_PlayMenuEffect(0xa);
                     return;
@@ -500,7 +500,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
                 UiWindow_HideSharedMessageWindow(0);
                 UiTextPanel_HideById(0x23);
                 UiTextPanel_HideById(0x26);
-                func_020a0798(4);
+                MapCursor_SetMode(4);
                 MapCursor_SetSuspended(1);
                 task->state = 0xf;
                 return;
@@ -512,7 +512,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
                 return;
             }
             Sound_PlayMenuEffect(4);
-            if (func_0208ac10() == 5) {
+            if (PartyMenu_GetEntryMode() == 5) {
                 if (ItemMenu_GetEquipmentCostTotal() != 0) {
                     context->requestedViewCode = 0x14;
                     task->state = 0x17;
@@ -533,9 +533,9 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
             if (x == 0 || (u32)(x - 3) <= 1) {
                 context->fl.b2 = 0;
                 if (x == 0) context->fl.b2 = 1;
-                func_020a0798(4);
+                MapCursor_SetMode(4);
                 PartyMenu_SelectUnitEntry(context, context->tab[context->b609]);
-                func_ov011_021429cc(context->selectedEntryRecord);
+                MenuUnitSprite_DisableAnimationTwentyFiveLooping(context->selectedEntryRecord);
                 task->state = 0x36;
                 return;
             }
@@ -563,7 +563,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
         }
         if (context->fl.b2 != 0) return;
         MapCursor_SetTilePosition(context->selectedEntryRecord->tileX, context->selectedEntryRecord->tileY);
-        if (func_0208ac10() == 5 && flag_set(Unit_GetProperty(context->selectedEntryRecord->o, 8), 0x200)) {
+        if (PartyMenu_GetEntryMode() == 5 && flag_set(Unit_GetProperty(context->selectedEntryRecord->o, 8), 0x200)) {
             Sound_PlayMenuEffect(0xb);
             context->b612 = 1;
             context->messageWindowId = PartyMenu_CreateMessageWindow(0xcb75, 0, 0, context->b612, 0);
@@ -641,7 +641,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
         if (func_ov011_0213ff04(context->selectedEntryRecord->o) == 0) return;
         context->requestedViewCode = 6;
         MapCursor_SetSuspended(0);
-        func_020a0798(4);
+        MapCursor_SetMode(4);
         context->b604 = 1;
         context->resumeTaskState = 0xf;
         task->state = 7;

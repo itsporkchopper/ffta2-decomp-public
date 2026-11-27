@@ -4,15 +4,15 @@ typedef struct { u8 pad0[0x972]; s8 sel; u8 pad1[0x8d98-0x973]; s8 tbl[16]; } D;
 typedef struct { u8 *p; u32 b; D *d; } G;
 extern G gAuction;
 extern void SaveData_GetByteVariable(s32);
-extern void func_020e89b4(void);
-extern s32 func_020e8a70(void);
+extern void Auction_GetAssignmentGroupIndex(void);
+extern s32 Auction_GetAssignmentGroupFlagMaskOne(void);
 extern void Auction_WriteFourTileGlyph(s32, s32, s32, s32, s32);
 
 void Auction_WriteSelectionStateGlyph(void)
 {
     SaveData_GetByteVariable(0x16);
-    func_020e89b4();
-    if (func_020e8a70() == 0) return;
+    Auction_GetAssignmentGroupIndex();
+    if (Auction_GetAssignmentGroupFlagMaskOne() == 0) return;
     {
         G *g = &gAuction;
         D *d = g->d;

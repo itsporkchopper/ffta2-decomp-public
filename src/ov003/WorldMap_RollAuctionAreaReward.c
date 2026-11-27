@@ -1,5 +1,5 @@
 #include "types.h"
-extern u8 *func_020e89a0(void);
+extern u8 *Auction_GetSavedState(void);
 extern u16 *Auction_GetAreaRewardData(u32 a);
 extern s32 SaveData_GetFlag(u16 a);
 extern u32 Rand_NextU32(u32 a);
@@ -14,7 +14,7 @@ extern u64 _u32_div_f(u32 a, u32 b);
 
 void WorldMap_RollAuctionAreaReward(u32 idx)
 {
-    u16 *base = (u16 *)(func_020e89a0() + 0x2c);
+    u16 *base = (u16 *)(Auction_GetSavedState() + 0x2c);
     u16 *p;
     u16 buf[8];
     s32 n;

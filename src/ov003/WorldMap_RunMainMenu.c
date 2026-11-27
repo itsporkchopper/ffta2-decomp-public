@@ -40,7 +40,7 @@ extern void MI_CpuFill8(void *, u32, u32);
 extern void Msg_GetString(u32, void *, void *);
 extern void *Obj_CreateListWindow(void *, void *);
 extern s32 func_0201d61c(void);
-extern u32 func_020d3a5c(void);
+extern u32 EventScript_GetSavedEventState(void);
 extern void *Obj_FindItemIndexById(void *, u32);
 extern void Obj_DisableChoiceById(void *, void *);
 extern void Obj_RequestOpenById(void *);
@@ -97,7 +97,7 @@ s32 WorldMap_RunMainMenu(Self *self)
     if (func_0201d61c() != 0) {
         Obj_DisableChoiceById(h, Obj_FindItemIndexById(h, 1));
     }
-    if (func_020d3a5c() < 0x46) {
+    if (EventScript_GetSavedEventState() < 0x46) {
         Obj_DisableChoiceById(h, Obj_FindItemIndexById(h, 0));
         Obj_FindItemIndexById(h, 1);
         Obj_DisableChoiceById(h, (void *)1);

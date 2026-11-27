@@ -6,7 +6,7 @@ extern void Curve_RelocateVectorTables(void *p, s32 a);
 extern void Curve_RelocateChannelTables(void *p, s32 a);
 extern void Curve_RelocateLinearChannelTables(void *p, s32 a);
 extern void EfxElementResource_RelocateComponentBlock(void *p, s32 a);
-extern void *func_02036aac(s32 a, s32 b, s32 c);
+extern void *Efx_FindResourceNodeByKeyParts(s32 a, s32 b, s32 c);
 
 typedef struct { u8 b[0xd8]; } ED8;
 typedef struct {
@@ -41,7 +41,7 @@ c1:
     goto c2;
 b2:
     if (referenceSelectors[i] != 0) {
-        elementResource->resolvedReferences[i] = func_02036aac(0, 0x54, referenceSelectors[i]);
+        elementResource->resolvedReferences[i] = Efx_FindResourceNodeByKeyParts(0, 0x54, referenceSelectors[i]);
     } else {
         elementResource->resolvedReferences[i] = 0;
     }

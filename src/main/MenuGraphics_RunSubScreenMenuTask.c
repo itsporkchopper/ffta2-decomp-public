@@ -70,7 +70,7 @@ extern void MI_CpuFill8(void *p, s32 v, u32 n);
 extern void Bg_ConfigureSubLayout(s32 a);
 extern void MenuGraphics_ResetSubDisplay(void);
 extern void MenuGraphics_LoadSubScreenBgAndObjResources(void *o);
-extern s32 func_020d3a5c(void);
+extern s32 EventScript_GetSavedEventState(void);
 extern s32 Text_ResolveSubstitution(s32 a, s32 b);
 extern void Text_Copy(void *a, s32 b);
 extern s32 Msg_GetString(s32 a, s32 b, s32 c);
@@ -153,7 +153,7 @@ c1:
     q.a = P[0x54 / 2];
     q.b = P[0x56 / 2];
     q.f8 = data_02131b0c;
-    if ((u32)func_020d3a5c() >= 0x46) {
+    if ((u32)EventScript_GetSavedEventState() >= 0x46) {
         Text_Copy(q.f8, Text_ResolveSubstitution(1, 0));
     } else {
         Text_Copy(q.f8, Msg_GetString(0x23c2, 0, 0));

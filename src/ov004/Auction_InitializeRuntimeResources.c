@@ -48,8 +48,8 @@ extern u32 Auction_GetProgressCounterData(s32 a);
 extern u32 Auction_GetAssignmentCountWeights(s32 a);
 extern u32 Auction_GetActionChoiceData(s32 a);
 extern u32 func_020cb7a8(s32 a);
-extern s32 func_020e89b4(u32 a);
-extern s32 func_020e89a0(void);
+extern s32 Auction_GetAssignmentGroupIndex(u32 a);
+extern s32 Auction_GetSavedState(void);
 extern void Auction_InitializeMessageIds(s32 a);
 extern u32 Auction_CreateTextureFromMemory(s32 p, s32 b, u8 *out, s32 idx);
 extern s32 UiResource_AreLoadsComplete(void);
@@ -143,9 +143,9 @@ void Auction_InitializeRuntimeResources(u8 *self)
     W32(0x964) = Auction_GetActionChoiceData(0);
     W32(0x968) = func_020cb7a8(0);
     r9 = SaveData_GetByteVariable(0x16);
-    r5 = func_020e89b4(r9);
+    r5 = Auction_GetAssignmentGroupIndex(r9);
     {
-        s32 t = func_020e89a0();
+        s32 t = Auction_GetSavedState();
         idx = 0;
         n = 0;
         r1 = (u8 *)(t + r5 * 5);

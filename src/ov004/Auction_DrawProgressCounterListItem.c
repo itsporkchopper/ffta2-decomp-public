@@ -44,7 +44,7 @@ typedef struct {
 extern Glob gAuction;
 extern void *UiElement_FindById(void *, s32);
 extern void UiText_SetMessage(void *, u16, s32);
-extern u16 *func_020e89a0(void);
+extern u16 *Auction_GetSavedState(void);
 extern void UiNumber_SetValue(void *, s32, s32);
 extern s32 _s32_div_f(s32, s32);
 extern void UiImage_SetTextureRectIndex(void *, u8);
@@ -64,7 +64,7 @@ s32 Auction_DrawProgressCounterListItem(void *unused, void *a, s32 unused2, s32 
     UiText_SetMessage(it, (u16)((u32)idx + 0x1bd8), 0);
     it->f22 = *(u32 *)((u8 *)gAuction.ctx + 0x8ef0) & 1;
     v = 0;
-    tbl = func_020e89a0();
+    tbl = Auction_GetSavedState();
     switch (idx) {
     case 0: v = tbl[0]; break;
     case 1: v = tbl[1]; break;

@@ -23,7 +23,7 @@ typedef struct {
     Q q;
 } O;
 
-extern u32 data_0211dee8[];
+extern u32 gUiWindowSharedTextChoiceAndSequenceStorage[];
 extern void UiWindow_CreateAndOpenResourceRequestDisplay();
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void UiSequence_SetCommandBuffer(void *o, void *p, s32 n);
@@ -37,8 +37,8 @@ void UiWindow_BuildTimedBattleStartSequence(O *o)
     R *r;
 
     MI_CpuFill8(q, 0, 0x20);
-    q->f0 = data_0211dee8[8];
-    q->f4 = data_0211dee8[9];
+    q->f0 = gUiWindowSharedTextChoiceAndSequenceStorage[8];
+    q->f4 = gUiWindowSharedTextChoiceAndSequenceStorage[9];
     q->f1c = o;
     r = &o->r;
     r->b0 = 0;

@@ -3,7 +3,7 @@
 #pragma opt_propagation off
 
 extern u8 *gAuctionSub;
-extern u8 *func_020e89a0(void);
+extern u8 *Auction_GetSavedState(void);
 extern s32 func_ov005_021335f8(void);
 extern s32 Auction_TestMappedAssignmentGroupFlag(s32);
 extern s32 func_020e88e8(s32);
@@ -22,7 +22,7 @@ void AuctionSub_UpdateDetailRowPalettes(s32 flag)
     s32 c;
     u8 *r;
     g = gAuctionSub;
-    q = func_020e89a0();
+    q = Auction_GetSavedState();
     n = 0;
     buf = *(void **)(g + 0xcc);
     w = func_ov005_021335f8();

@@ -15,7 +15,7 @@ typedef struct {
 
 extern u32 data_02126168;
 extern u8 data_0212616c[];
-extern P *data_0212618c;
+extern P *gSceneCurrentRecordPointerStorage;
 extern u16 gCurrentSceneId;
 extern T gSceneTable[];
 extern u16 gRequestedSceneId;
@@ -33,21 +33,21 @@ void Scene_UpdateTask(O *self)
     case 0:
         z = 0;
         data_02126168 = z + 1;
-        data_0212618c = (P *)data_0212616c;
+        gSceneCurrentRecordPointerStorage = (P *)data_0212616c;
         MI_CpuFill8(data_0212616c, z, 8);
-        data_0212618c->h4 = 1;
+        gSceneCurrentRecordPointerStorage->h4 = 1;
         self->state = 1;
         return;
     case 1:
-        if (data_0212618c->h4 == 1) {
+        if (gSceneCurrentRecordPointerStorage->h4 == 1) {
             z = 0;
         data_02126168 = z + 1;
-            data_0212618c = (P *)data_0212616c;
+            gSceneCurrentRecordPointerStorage = (P *)data_0212616c;
             MI_CpuFill8(data_0212616c, z, 8);
-            data_0212618c->h4 = 1;
+            gSceneCurrentRecordPointerStorage->h4 = 1;
         }
-        gCurrentSceneId = data_0212618c->h4;
-        if (data_0212618c->h4 == 9) {
+        gCurrentSceneId = gSceneCurrentRecordPointerStorage->h4;
+        if (gSceneCurrentRecordPointerStorage->h4 == 9) {
             SoftReset_ClearInhibit(0);
         }
         t = &gSceneTable[gCurrentSceneId];
@@ -65,7 +65,7 @@ void Scene_UpdateTask(O *self)
         *(vu32 *)0x04000540 = 1;
         Task_KillById(0x80);
         gRequestedSceneId = gRequestedSceneId & 0x7fff;
-        data_0212618c->h4 = gRequestedSceneId;
+        gSceneCurrentRecordPointerStorage->h4 = gRequestedSceneId;
         self->state = 1;
         return;
     }

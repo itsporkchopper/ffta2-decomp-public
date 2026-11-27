@@ -27,7 +27,7 @@ extern void Efx_ForwardHandleReadyWait(u32, T *);
 extern void EfxPool_CreateInstanceAndStartSequence(u32);
 extern u32 EventAudio_GetLoadedSoundEffectPlayer(void);
 extern void SndPlayer_Start(u32, u32);
-extern B *func_020bca7c(void);
+extern B *SaveData_GetSecondaryBlockThunk(void);
 extern void MenuGraphics_StartUnitPreviewPresentation(void);
 extern s32 MenuGraphics_IsUnitPreviewPresentationInactive(void);
 extern void Task_Kill(void *);
@@ -93,7 +93,7 @@ c0:
     Efx_ForwardHandleReadyWait(r11, self);
     EfxPool_CreateInstanceAndStartSequence(r11);
     SndPlayer_Start(EventAudio_GetLoadedSoundEffectPlayer(), 0);
-    r8 = func_020bca7c()->f == 0;
+    r8 = SaveData_GetSecondaryBlockThunk()->f == 0;
     if (r8) {
         MenuGraphics_StartUnitPreviewPresentation();
         do {

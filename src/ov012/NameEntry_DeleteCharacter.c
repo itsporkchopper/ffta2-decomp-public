@@ -14,7 +14,7 @@ typedef struct O {
 
 extern void Text_Copy(void *, void *);
 extern s32 NameEntry_IsBlankSlotCode(u32);
-extern void func_020b1834(void *);
+extern void UiElements_ClearTextUploadMarks(void *);
 
 #pragma opt_strength_reduction off
 void NameEntry_DeleteCharacter(O *o)
@@ -41,5 +41,5 @@ cond:
     if (i < n) goto body;
     Text_Copy(&o->h90[n], o->hb0);
     o->w8c |= 2;
-    if (o->p != 0 && (w = *(u8 **)(o->p + 0x7c)) != 0) func_020b1834(w + 0x24);
+    if (o->p != 0 && (w = *(u8 **)(o->p + 0x7c)) != 0) UiElements_ClearTextUploadMarks(w + 0x24);
 }

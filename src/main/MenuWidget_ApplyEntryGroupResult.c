@@ -5,9 +5,9 @@ extern struct { u8 n; } data_02131b60;
 extern u16 gMenuWidgetDeferredCountdownEntryIds[];
 extern struct { u16 h0; u16 h2; u16 h4; } gMenuWidgetEntryResultCountersAndLastEntryId;
 
-extern St *func_020f21b8(u32);
+extern St *MenuWidget_GetSavedEntryRecord(u32);
 extern s32 SystemData_GetTable(s32);
-extern void *func_020cb288(u32);
+extern void *SystemData_GetMenuEntryDefinition(u32);
 extern void SaveData_PackSceneEntryParameters(void *, void *);
 extern void MenuWidget_UpdateEntryMappedFlagsAndBytes(u32, u32, s32);
 extern void MenuWidget_TransitionEntryState(u32, s32, void *);
@@ -28,7 +28,7 @@ s32 MenuWidget_ApplyEntryGroupResult(u32 id, u16 *list, s32 flag)
     u8 n;
     u32 t;
 
-    st = func_020f21b8(id);
+    st = MenuWidget_GetSavedEntryRecord(id);
     go = 1;
     if (st->type != 3) {
         return 0;
@@ -46,7 +46,7 @@ c1:
         if (SystemData_GetTable(0xb) == 0) {
             return 0;
         }
-        SaveData_PackSceneEntryParameters(loc, func_020cb288(id));
+        SaveData_PackSceneEntryParameters(loc, SystemData_GetMenuEntryDefinition(id));
         list = loc;
     }
     if (list[0] != 0) {
@@ -81,7 +81,7 @@ e2:
     i = 0;
     goto c3;
 b3:
-    st = func_020f21b8(buf[i]);
+    st = MenuWidget_GetSavedEntryRecord(buf[i]);
     if (func_020f22b0(st) == 0) {
         go = 1;
     } else if (MenuWidget_HasEntryResultCodeTwoOrThree(st) == 0) {
@@ -99,7 +99,7 @@ c3:
         goto c4;
 b4:
         t = buf[i];
-        st = func_020f21b8(t);
+        st = MenuWidget_GetSavedEntryRecord(t);
         if (func_020f22b0(st) == 0) {
             go = 1;
             if ((((u8 *)list)[0x21] & 8) && list[0] != t) {

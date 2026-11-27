@@ -5,7 +5,7 @@ extern const char gScriptBuiltinSelectUnitDirectionArgumentFormat[];
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern u8 *Battle_GetContext(void);
 extern s32 Unit_UsesFixedSpriteFacing(s32 a);
-extern s32 func_020c37a8(s32 a);
+extern s32 Battle_UsesAutomaticUnitCommandInput(s32 a);
 extern void Task_WaitForInputOrTimeout(u32 a, s32 b, s32 c, s32 d, s32 e);
 extern void Battle_SetUnitWindowSelectionFromUnit(s32 a, s32 b);
 extern void Sound_PlayMenuEffect(s32 a);
@@ -25,7 +25,7 @@ s32 ScriptBuiltin_SelectUnitDirection(S *self)
     s32 t;
     ScriptVm_ReadArguments(self, gScriptBuiltinSelectUnitDirectionArgumentFormat, &a, &b, &c, &d);
     if (Unit_UsesFixedSpriteFacing(a) != 0) {
-        if (func_020c37a8(a) != 0) {
+        if (Battle_UsesAutomaticUnitCommandInput(a) != 0) {
             u32 v = *(u32 *)(Battle_GetContext() + 0xc000 + 0x90c);
             t = 0;
             Task_WaitForInputOrTimeout(v, 4, 1, 0xa9, t);
@@ -35,7 +35,7 @@ s32 ScriptBuiltin_SelectUnitDirection(S *self)
         self->f208 = 1;
         return 2;
     }
-    if (func_020c37a8(a) != 0) {
+    if (Battle_UsesAutomaticUnitCommandInput(a) != 0) {
         if (d != 0) Battle_SetUnitWindowSelectionFromUnit(a, 1);
         if (*(u32 *)(Battle_GetContext() + 0xc000 + 0x92c) == 0) {
             Battle_InitializeUnitAiRuntime(a, *(u32 *)(Battle_GetContext() + 0xc000 + 0x90c), 4);

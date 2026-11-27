@@ -65,7 +65,7 @@ extern G *gWorldMap;
 extern s8 gWorldMapMainMenuResumeState;
 extern s8 data_0213143d;
 
-extern void *func_020e89a0(void);
+extern void *Auction_GetSavedState(void);
 extern void SaveData_SetByteVariable(s32, s32);
 extern void WorldMap_LoadAreaMap(Self *);
 extern s32 SaveData_GetByteVariable(s32);
@@ -138,7 +138,7 @@ void WorldMap_RunAreaMap(Self *self0, s32 a1)
     s32 k10;
 
     self = self0;
-    func_020e89a0();
+    Auction_GetSavedState();
     gWorldMap->f1bc->f50 = 0;
     SaveData_SetByteVariable(0x14, 1);
     gWorldMap->h8388 = -1;

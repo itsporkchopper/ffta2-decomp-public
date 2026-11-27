@@ -20,7 +20,7 @@ extern void UiWindow_IsGameOverSequenceAbsent();
 extern s32 EventScript_GetSceneResourceEntryId();
 extern void func_020bc3bc();
 extern void Battle_RenumberUnits();
-extern B *func_020bca7c(void);
+extern B *SaveData_GetSecondaryBlockThunk(void);
 extern void SaveData_SetByteVariable(u32 a, s32 b);
 extern void UiWindow_CreateTimedBattleStartSequenceIfAbsent(L *l);
 extern void UiWindow_IsTimedBattleStartSequenceAbsent();
@@ -62,7 +62,7 @@ void *EventScript_BeginSceneModeSequence(u32 c)
         EventScript_GetSceneResourceEntryId();
         func_020bc3bc();
         Battle_RenumberUnits();
-        if (func_020bca7c()->f9 == 0) {
+        if (SaveData_GetSecondaryBlockThunk()->f9 == 0) {
             u16 k;
             k = 0x195;
             goto cond;
@@ -81,25 +81,25 @@ void *EventScript_BeginSceneModeSequence(u32 c)
         UiWindow_CreateEntryTitleSequenceIfAbsent(&l);
         return (void *)UiWindow_IsEntryTitleSequenceAbsent;
     case 4:
-        if (func_020bca7c()->f9 != 0) {
-            if (func_020bca7c()->f11 == 0) return 0;
+        if (SaveData_GetSecondaryBlockThunk()->f9 != 0) {
+            if (SaveData_GetSecondaryBlockThunk()->f11 == 0) return 0;
         }
-        func_020bca7c()->f11 = 1;
+        SaveData_GetSecondaryBlockThunk()->f11 = 1;
         UiWindow_CreateBattleStartBannerSequenceIfAbsent(&l);
         return (void *)UiWindow_IsBattleStartBannerSequenceAbsent;
     case 5:
-        if (func_020bca7c()->f9 != 0) {
-            if (func_020bca7c()->f12 == 0) return 0;
+        if (SaveData_GetSecondaryBlockThunk()->f9 != 0) {
+            if (SaveData_GetSecondaryBlockThunk()->f12 == 0) return 0;
         }
-        func_020bca7c()->f12 = 1;
+        SaveData_GetSecondaryBlockThunk()->f12 = 1;
         l.a = EventScript_GetEntryDataHeaderValue(3);
         UiWindow_CreateBattleStartTextSequenceIfAbsent(&l);
         return (void *)UiWindow_IsBattleStartTextSequenceAbsentForSceneMode;
     case 6:
-        if (func_020bca7c()->f9 != 0) {
-            if (func_020bca7c()->f13 == 0) return 0;
+        if (SaveData_GetSecondaryBlockThunk()->f9 != 0) {
+            if (SaveData_GetSecondaryBlockThunk()->f13 == 0) return 0;
         }
-        func_020bca7c()->f13 = 1;
+        SaveData_GetSecondaryBlockThunk()->f13 = 1;
         UiWindow_CreateMessageIndexSelectionWindowIfAbsent(&l);
         return (void *)UiWindow_IsMessageIndexSelectionWindowAbsent;
     case 7:
@@ -112,7 +112,7 @@ void *EventScript_BeginSceneModeSequence(u32 c)
         UiWindow_CreateBattleClearSequence(&l);
         return (void *)UiWindow_IsBattleClearSequenceAbsent;
     case 10:
-        b = func_020bca7c();
+        b = SaveData_GetSecondaryBlockThunk();
         id = 0;
         q = EventScript_GetSceneResourceEntryId();
         Battle_ReleaseCurrentActionList();
@@ -120,15 +120,15 @@ void *EventScript_BeginSceneModeSequence(u32 c)
         UiWindow_CreateEntryUnitGrowthResultsFlowIfAbsent(q, (u8 *)b + 0x13a0);
         return (void *)UiWindow_IsEntryUnitGrowthResultsFlowAbsent;
     case 11:
-        if (func_020bca7c()->f9 != 0) {
-            if (func_020bca7c()->f13 == 0) return 0;
+        if (SaveData_GetSecondaryBlockThunk()->f9 != 0) {
+            if (SaveData_GetSecondaryBlockThunk()->f13 == 0) return 0;
         }
-        func_020bca7c()->f13 = 1;
+        SaveData_GetSecondaryBlockThunk()->f13 = 1;
         data_0212ef60 = 0;
         return (void *)EventScript_PollLowerSubDisplayMessagePresentation;
     case 13:
-        if (func_020bca7c()->f9 != 0) {
-            if (func_020bca7c()->f8 == 0) return 0;
+        if (SaveData_GetSecondaryBlockThunk()->f9 != 0) {
+            if (SaveData_GetSecondaryBlockThunk()->f8 == 0) return 0;
         }
         data_0212ef60 = 0;
         EventScript_NoopUnitPreloadStart();

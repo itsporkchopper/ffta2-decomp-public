@@ -17,7 +17,7 @@ extern void SystemData_LoadTable(s32, s32);
 extern s32 SystemData_PollLoads(void);
 extern void MenuWidget_StartEntryGroupDayCountdownThunk(s32, s32);
 extern s32 SystemData_GetEntryResourceRecord(s32);
-extern s32 func_020cb288(s32);
+extern s32 SystemData_GetMenuEntryDefinition(s32);
 extern void EventScript_ResetAndSelectSceneResources(s32, s32, s32);
 extern void EventScript_GetTransitionQueuedScriptId(void);
 extern void EventScript_Enqueue(void);
@@ -83,7 +83,7 @@ s32 EventScript_ProcessSceneTransition(void)
             h = EventScript_GetTransitionResourceEntryId();
             MenuWidget_StartEntryGroupDayCountdownThunk(h, 1);
             a = SystemData_GetEntryResourceRecord(h);
-            b = func_020cb288(h);
+            b = SystemData_GetMenuEntryDefinition(h);
             EventScript_ResetAndSelectSceneResources(h, a, b);
             EventScript_GetTransitionQueuedScriptId();
             EventScript_Enqueue();

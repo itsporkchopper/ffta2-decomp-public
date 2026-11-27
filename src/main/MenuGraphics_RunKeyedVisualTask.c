@@ -45,7 +45,7 @@ typedef struct T {
     u32 w38;
 } T;
 
-extern void *data_021316e0;
+extern void *gMenuGraphicsIconAnimationIndexStorage;
 extern char gMenuGraphicsKeyedVisualArchivePathStorage[];
 extern char gMenuGraphicsKeyedVisualPaletteTextureKeyStorage[];
 extern char gMenuGraphicsKeyedVisualDrawTextureKeyStorage[];
@@ -108,7 +108,7 @@ void MenuGraphics_RunKeyedVisualTask(A *a)
     u16 *buf;
     void *pp;
 
-    void *g = data_021316e0;
+    void *g = gMenuGraphicsIconAnimationIndexStorage;
     char *nm = gMenuGraphicsKeyedVisualArchivePathStorage;
     switch (a->f8->f10) {
     case 0:

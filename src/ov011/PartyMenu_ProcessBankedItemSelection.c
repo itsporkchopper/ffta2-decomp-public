@@ -60,7 +60,7 @@ extern void Sound_PlayMenuEffect(s32);
 extern void Inventory_MoveEntryToEntryPosition(void *, void *);
 extern void PartyMenu_BuildBankedItemRows(void *);
 extern void PartyMenu_UpdateVisibleBankItemIcons(void *);
-extern void func_020b1834(void *);
+extern void UiElements_ClearTextUploadMarks(void *);
 extern s32 Unit_GetEquipmentSlotAbilityLossMask(void *, u32);
 typedef struct { u32 f0 : 1; u32 f1 : 1; u32 f2 : 1; } Gf;
 extern Gf *func_020a0c74(void);
@@ -98,7 +98,7 @@ s32 PartyMenu_ProcessBankedItemSelection(Obj *o, Msg *m)
                 PartyMenu_BuildBankedItemRows(o);
                 PartyMenu_UpdateVisibleBankItemIcons(o);
                 if (o->sub != 0 && o->sub->f7c != 0) {
-                    func_020b1834(o->sub->f7c + 0x24);
+                    UiElements_ClearTextUploadMarks(o->sub->f7c + 0x24);
                 }
             }
             st->fl.f16 = 0;

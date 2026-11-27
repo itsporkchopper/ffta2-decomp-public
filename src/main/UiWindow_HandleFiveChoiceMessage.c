@@ -42,7 +42,7 @@ typedef struct { u32 pad[4]; void *f10; } G1;
 typedef struct { u32 pad; s32 f4; } G2;
 
 extern G1 gUiWindows;
-extern G2 data_0211dee8;
+extern G2 gUiWindowSharedTextChoiceAndSequenceStorage;
 extern const u8 gUiWindowFiveChoiceResourceLoadDescriptors[];
 
 extern void *ResourceLoad_Start(const void *a, s32 b, void *c);
@@ -64,7 +64,7 @@ u32 UiWindow_HandleFiveChoiceMessage(O *o, Msg *m)
         o->h7e = o->b7c * 5;
         o->f80 = ResourceLoad_Start(gUiWindowFiveChoiceResourceLoadDescriptors, 2, o);
         UiObj_SetRect(o, 0, 0, 0x100, 0xc0);
-        { s32 k = -1; G1 *g = &gUiWindows; G2 *h = &data_0211dee8; g->f10 = o; h->f4 = k; }
+        { s32 k = -1; G1 *g = &gUiWindows; G2 *h = &gUiWindowSharedTextChoiceAndSequenceStorage; g->f10 = o; h->f4 = k; }
         break;
     case 7: {
         struct { u8 n; Pr x[3]; Pr y[3]; } s;
@@ -158,10 +158,10 @@ u32 UiWindow_HandleFiveChoiceMessage(O *o, Msg *m)
         *(u16 *)m->f8 = o->h7e + 0x42bf + m->f4;
         break;
     case 15:
-        data_0211dee8.f4 = m->f4;
+        gUiWindowSharedTextChoiceAndSequenceStorage.f4 = m->f4;
         return o->h7e + 0xb00c + m->f4;
     case 16:
-        data_0211dee8.f4 = m->f4;
+        gUiWindowSharedTextChoiceAndSequenceStorage.f4 = m->f4;
         UiObj_RequestDestroy(o);
         return 1;
     case 17:

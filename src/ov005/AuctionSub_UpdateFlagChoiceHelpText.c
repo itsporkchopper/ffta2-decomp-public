@@ -3,7 +3,7 @@
 typedef struct B { u8 pad[0x9f]; u8 x : 3; u8 f3 : 1; u8 f4 : 1; u8 f5 : 1; u8 f6 : 1; u8 f7 : 1; u8 g0 : 1; } B;
 typedef struct P { u8 pad[0x9e]; s16 s9e; u8 p1[2]; s16 sa2; s16 sa4; s16 sa6; s16 sa8; } P;
 typedef struct O { u8 pad[0x7c]; P *p; } O;
-extern B *func_020e89a0(void);
+extern B *Auction_GetSavedState(void);
 extern void *UiElement_FindById(void *, s32);
 extern void *Msg_GetString(u16, s32, s32 *);
 extern void UiText_SetString(void *, void *, s32);
@@ -24,7 +24,7 @@ void AuctionSub_UpdateFlagChoiceHelpText(O *o)
     } else {
         id = p->s9e * (p->sa6 + p->sa4) + (p->sa8 + p->sa2);
     }
-    b = func_020e89a0();
+    b = Auction_GetSavedState();
     switch (id) {
     case 0:
         if (b->f4) r4 = 0xac38; else r4 = 0xac3e;

@@ -40,7 +40,7 @@ extern u32 SaveData_GetByteVariable(u32 a);
 extern void func_020c9a5c(u8 *h, u32 a, u32 b);
 extern s32 MenuGraphics_AppendUnitResourceLoad(u8 *h);
 extern void Unit_AssignNumber(u8 *h);
-extern s32 func_020adbe4(void);
+extern s32 MenuGraphics_GetUnitStripState(void);
 extern void EventScript_FinalizeTaskContext(S *s);
 static inline u32 chk(u8 *h, u32 m) { return (Unit_GetProperty(h, 8) & m) != 0; }
 void EventScript_UpdateUnitEntranceTask(S *s)
@@ -181,7 +181,7 @@ void EventScript_UpdateUnitEntranceTask(S *s)
             func_020c9a5c(h, x1, x2);
             *(u16 *)(p + 0x18) = sv;
         }
-        if (f != 0 && func_020adbe4() == 1) {
+        if (f != 0 && MenuGraphics_GetUnitStripState() == 1) {
             o->fd = 13;
             return;
         }

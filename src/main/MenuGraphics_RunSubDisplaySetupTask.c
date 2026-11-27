@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u32 f0; u32 f4; u32 f8; void (*cb)(s32); } T;
 typedef struct { u16 h0; u16 h2; u8 a : 1; u8 b : 1; u8 c : 1; } ZZ;
-extern ZZ data_021301ec;
+extern ZZ gMenuGraphicsSubDisplaySetupStateStorage;
 extern struct { u8 pad[0x14]; u32 f14; } data_02130174;
 extern struct { u8 pad[0x1b0]; s32 f1b0; } data_02130510;
 extern s32 MenuGraphics_PrepareSubDisplayForMenu(s32);
@@ -34,7 +34,7 @@ goto c1;
 b1: s->cb(1);
 c1: if (MenuGraphics_PrepareSubDisplayForMenu(1) == 0) goto b1;
     data_02130174.f14 = 0xc;
-    if (data_021301ec.b == 1) {
+    if (gMenuGraphicsSubDisplaySetupStateStorage.b == 1) {
         *(u8 *)((u8 *)&data_02130510 + 0x76d) = 1;
         MenuGraphics_ClearUnitPreviewEntries();
     }
@@ -51,11 +51,11 @@ c3: if (MsgGroup_GetLoadState(0xe) != 2) goto b3;
 goto c4;
 b4: s->cb(1);
 c4: if (MsgGroup_GetLoadState(0xf) != 2) goto b4;
-    { ZZ *g = &data_021301ec; if (g->h0 != 0 && g->b == 0) MenuGraphics_StartUpperSubDisplayTextTransition(g->h0); }
+    { ZZ *g = &gMenuGraphicsSubDisplaySetupStateStorage; if (g->h0 != 0 && g->b == 0) MenuGraphics_StartUpperSubDisplayTextTransition(g->h0); }
     if (r4 != 0) MsgGroup_Unload(0xe);
-    { ZZ *g = &data_021301ec; u32 hh = g->h2; if (hh != 0 && g->b == 0) MenuGraphics_StartLowerSubDisplayTextTransition(hh); }
+    { ZZ *g = &gMenuGraphicsSubDisplaySetupStateStorage; u32 hh = g->h2; if (hh != 0 && g->b == 0) MenuGraphics_StartLowerSubDisplayTextTransition(hh); }
     if (r5 != 0) MsgGroup_Unload(0xf);
-    if (data_021301ec.c == 1) {
+    if (gMenuGraphicsSubDisplaySetupStateStorage.c == 1) {
 goto c5;
 b5: s->cb(1);
 c5: if (MenuGraphics_InitializeBattleOrderUnitStrip() == 0) goto b5;
@@ -64,7 +64,7 @@ goto c6;
 b6: s->cb(1);
 c6: if (MenuGraphics_InitializeCollectedUnitStrip() == 0) goto b6;
     }
-    if (data_021301ec.b == 1) {
+    if (gMenuGraphicsSubDisplaySetupStateStorage.b == 1) {
 goto c7;
 b7: s->cb(1);
 c7: if (data_02130510.f1b0 != 1) goto b7;
@@ -87,5 +87,5 @@ c8: if (MenuGraphics_FinishMirroredUnitBg2Images(p, q) == 0) goto b8;
     }
     func_020880bc(2, 0x1e);
     if (Graphics_IsScreenFadeComplete(2) == 0) s->cb(1);
-    data_021301ec.a = 1;
+    gMenuGraphicsSubDisplaySetupStateStorage.a = 1;
 }

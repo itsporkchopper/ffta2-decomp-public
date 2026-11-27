@@ -8,7 +8,7 @@ typedef struct {
     s32 flag : 1;
     u8 st;
 } S;
-extern F *func_020f21b8(u32 id);
+extern F *MenuWidget_GetSavedEntryRecord(u32 id);
 extern s32 func_020f22b0(F *p);
 void MenuWidget_AggregateEntryGroupState(S *o)
 {
@@ -22,7 +22,7 @@ void MenuWidget_AggregateEntryGroupState(S *o)
     i = a;
     goto cond;
 body:
-    q = func_020f21b8(o->ids[i]);
+    q = MenuWidget_GetSavedEntryRecord(o->ids[i]);
     if (func_020f22b0(q) == 0) o->flag = 1;
     switch (q->f) {
     case 2: c = 0; break;

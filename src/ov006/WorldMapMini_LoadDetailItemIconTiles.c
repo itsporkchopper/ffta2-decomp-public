@@ -15,8 +15,8 @@ typedef struct G {
 } G;
 
 extern G *data_ov006_02136200;
-extern u8 *func_020e89a0(void);
-extern s32 func_020e8a70(s32);
+extern u8 *Auction_GetSavedState(void);
+extern s32 Auction_GetAssignmentGroupFlagMaskOne(s32);
 extern u8 *Mem_AllocFromHeap(s32, s32, s32, s32);
 extern void Mem_Free(void *);
 extern s32 ItemIcon_StartTextureRead(void *, u32);
@@ -33,8 +33,8 @@ void WorldMapMini_LoadDetailItemIconTiles(CB *a)
     s32 j;
     u8 *p;
     u8 *buf;
-    p = func_020e89a0();
-    if (func_020e8a70(data_ov006_02136200->f100) == 0) return;
+    p = Auction_GetSavedState();
+    if (Auction_GetAssignmentGroupFlagMaskOne(data_ov006_02136200->f100) == 0) return;
     buf = Mem_AllocFromHeap(6, 0x200, 3, 1);
     j = 0;
     i = 0;

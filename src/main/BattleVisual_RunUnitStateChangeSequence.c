@@ -33,7 +33,7 @@ extern u32 BattleCalc_CallFunction(void *, s32, s32, const char *, s32);
 extern void BattleCalc_Release(void *);
 extern void BattleVisual_RequestItemIncrementAndShowDrop(u32, s32, s32, Vt *);
 extern void Battle_BuildUnitOrder(void *, s32, s32, s32, s32 *, s32, s32);
-extern s32 func_020adbe4(void);
+extern s32 MenuGraphics_GetUnitStripState(void);
 extern void MenuGraphics_StartUnitStripUnitListTransition(s32 *, s32, s32);
 extern void *UnitActor_FindByUnit(void *, s32);
 extern void UnitActor_Release(void *, void *);
@@ -103,11 +103,11 @@ s32 BattleVisual_RunUnitStateChangeSequence(u8 *a0, Vt *vt, s32 p2, s32 p3, s32 
             if (r6 != 0) BattleVisual_RequestItemIncrementAndShowDrop(r6, q[1], q[0], vt);
             if (Unit_TestFlagSafe(p2, 2) == 0 && !c400(p2)) {
                 Battle_BuildUnitOrder((u8 *)Battle_GetContext() + 0x380 + 0xc000, 0, 0x18, 0, &p2, 1, 0x32);
-                if (func_020adbe4() != 0) {
+                if (MenuGraphics_GetUnitStripState() != 0) {
                     MenuGraphics_StartUnitStripUnitListTransition(&p2, 1, 1);
                     do {
                         Battle_GetContext()->vt->f(1);
-                    } while (func_020adbe4() != 1);
+                    } while (MenuGraphics_GetUnitStripState() != 1);
                 }
                 {
                     G *g = Battle_GetContext();
@@ -122,7 +122,7 @@ s32 BattleVisual_RunUnitStateChangeSequence(u8 *a0, Vt *vt, s32 p2, s32 p3, s32 
     } else {
         BattleCalc_Release((u8 *)Battle_GetContext() + 0x6c + 0xc400);
     }
-    if (func_020adbe4() != 0) MenuGraphics_ReloadCachedUnitResources();
+    if (MenuGraphics_GetUnitStripState() != 0) MenuGraphics_ReloadCachedUnitResources();
     if (r4 != 0) UnitActor_QueueStateAnimationByUnit((u8 *)Battle_GetContext() + 0x1b8 + 0x9c00, p2, 0);
     goto cond;
 body:

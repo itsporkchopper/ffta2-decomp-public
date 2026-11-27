@@ -7,8 +7,8 @@ typedef struct WorldMapAuctionGroupMetadataAccess { u8 groupSelector; u8 pad1[7]
 extern u8 *gWorldMap;
 extern s32 func_020e8b6c(void);
 extern WorldMapAuctionGroupMetadataAccess *func_020cb7a8(u32 a);
-extern u32 func_020e89b4(u32 a);
-extern u32 func_020d3a5c(void);
+extern u32 Auction_GetAssignmentGroupIndex(u32 a);
+extern u32 EventScript_GetSavedEventState(void);
 extern WorldMapBidderCandidateMetadataAccess *Auction_GetBidderData(u32 a);
 extern s32 SaveData_GetFlag(u16 a);
 extern s32 func_020cad30(u32 a);
@@ -29,8 +29,8 @@ void WorldMap_AddAuctionBidderCandidates(u32 groupSelector)
     s32 pass;
     u32 lim;
     if (func_020e8b6c() >= 6) return;
-    currentGroup = func_020cb7a8(func_020e89b4(groupSelector));
-    lim = func_020d3a5c();
+    currentGroup = func_020cb7a8(Auction_GetAssignmentGroupIndex(groupSelector));
+    lim = EventScript_GetSavedEventState();
     pass = 0;
     goto pcond;
 pbody:

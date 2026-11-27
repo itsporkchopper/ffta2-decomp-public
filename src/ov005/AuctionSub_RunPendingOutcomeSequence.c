@@ -9,7 +9,7 @@ typedef struct { u8 b0 : 1; u8 b1 : 1; u8 b2 : 1; u8 b3 : 1; u8 b4 : 1; u8 b5 : 
 extern u8 *gAuctionSub;
 extern s8 gAuctionOutcomeSequencePending;
 extern u8 gAuctionBidderResultFlags[];
-extern u8 *func_020e89a0(void);
+extern u8 *Auction_GetSavedState(void);
 extern void AuctionSub_RebuildDetailDisplay(s32, s32, s32);
 extern s32 AuctionSub_PrepareInfoWindowsAndMessage(u8 *, s32, s32);
 extern void AuctionSub_WaitWindowText(O *);
@@ -37,8 +37,8 @@ extern void Inventory_AdjustQuantity(u16, s32);
 extern void Obj_ShowMessageAndWaitForClose(O *, s32, s32, s32, s32, s32, s32);
 extern void Text_ReleaseInlineItemIconResources(s32);
 extern s32 SaveData_GetByteVariable(s32);
-extern s32 func_020e89b4(s32);
-extern s32 func_020e8a70(s32);
+extern s32 Auction_GetAssignmentGroupIndex(s32);
+extern s32 Auction_GetAssignmentGroupFlagMaskOne(s32);
 extern s32 Auction_GetAssignmentGroupFlagMaskTwo(s32);
 extern s32 func_020e88e8(s32);
 extern void SaveData_SetFlag(s32, s32);
@@ -66,7 +66,7 @@ s32 AuctionSub_RunPendingOutcomeSequence(O *obj, s32 a1, u8 *p8, s32 k)
     *(s32 *)(gAuctionSub + 0x34) = AuctionSub_PrepareInfoWindowsAndMessage(gAuctionSub, 0xac24, 0);
     AuctionSub_WaitWindowText(obj);
     AuctionSub_WaitKeyOrTouch(obj);
-    p8 = func_020e89a0();
+    p8 = Auction_GetSavedState();
     r11 = 0;
     if (func_ov005_021335f8()) {
         i = 0;
@@ -274,8 +274,8 @@ bonus_wait_cond:
     r5 = 0;
     switch (r4) {
     case 2:
-        r4 = func_020e89b4(2);
-        if (func_020e8a70(r4) == 0 && Auction_GetAssignmentGroupFlagMaskTwo(r4) == 0) {
+        r4 = Auction_GetAssignmentGroupIndex(2);
+        if (Auction_GetAssignmentGroupFlagMaskOne(r4) == 0 && Auction_GetAssignmentGroupFlagMaskTwo(r4) == 0) {
             if (func_020e88e8(2) == 0x20) { SaveData_SetFlag(0x6da, 1); r5 = 1; }
             if (func_020e88e8(1) == 0x20) { SaveData_SetFlag(0x6db, 1); r5 = 1; }
             if (func_020e88e8(3) == 0x20) r5 = 1;
@@ -286,8 +286,8 @@ bonus_wait_cond:
         }
         break;
     case 5:
-        r4 = func_020e89b4(5);
-        if (func_020e8a70(r4) == 0 && Auction_GetAssignmentGroupFlagMaskTwo(r4) == 0) {
+        r4 = Auction_GetAssignmentGroupIndex(5);
+        if (Auction_GetAssignmentGroupFlagMaskOne(r4) == 0 && Auction_GetAssignmentGroupFlagMaskTwo(r4) == 0) {
             if (func_020e88e8(5) == 0x20) r5 = 1;
             if (func_020e88e8(4) == 0x20) r5 = 1;
             if (func_020e88e8(6) == 0x20) { SaveData_SetFlag(0x6dd, 1); r5 = 1; }
@@ -299,8 +299,8 @@ bonus_wait_cond:
         }
         break;
     case 9:
-        r4 = func_020e89b4(9);
-        if (func_020e8a70(r4) == 0 && Auction_GetAssignmentGroupFlagMaskTwo(r4) == 0) {
+        r4 = Auction_GetAssignmentGroupIndex(9);
+        if (Auction_GetAssignmentGroupFlagMaskOne(r4) == 0 && Auction_GetAssignmentGroupFlagMaskTwo(r4) == 0) {
             if (func_020e88e8(9) == 0x20) r5 = 1;
             if (func_020e88e8(8) == 0x20) { SaveData_SetFlag(0x6dc, 1); r5 = 1; }
             if (func_020e88e8(0xf) == 0x20) r5 = 1;
@@ -312,8 +312,8 @@ bonus_wait_cond:
         }
         break;
     case 10:
-        r4 = func_020e89b4(10);
-        if (func_020e8a70(r4) == 0 && Auction_GetAssignmentGroupFlagMaskTwo(r4) == 0) {
+        r4 = Auction_GetAssignmentGroupIndex(10);
+        if (Auction_GetAssignmentGroupFlagMaskOne(r4) == 0 && Auction_GetAssignmentGroupFlagMaskTwo(r4) == 0) {
             if (func_020e88e8(10) == 0x20) r5 = 1;
             if (func_020e88e8(11) == 0x20) r5 = 1;
             if (func_020e88e8(14) == 0x20) r5 = 1;
@@ -325,8 +325,8 @@ bonus_wait_cond:
         }
         break;
     case 0x11:
-        r4 = func_020e89b4(0x11);
-        if (func_020e8a70(r4) == 0 && Auction_GetAssignmentGroupFlagMaskTwo(r4) == 0) {
+        r4 = Auction_GetAssignmentGroupIndex(0x11);
+        if (Auction_GetAssignmentGroupFlagMaskOne(r4) == 0 && Auction_GetAssignmentGroupFlagMaskTwo(r4) == 0) {
             if (func_020e88e8(0x11) == 0x20) r5 = 1;
             if (func_020e88e8(0xd) == 0x20) r5 = 1;
             if (func_020e88e8(0x12) == 0x20) r5 = 1;

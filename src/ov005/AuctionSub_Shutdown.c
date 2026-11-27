@@ -6,7 +6,7 @@ extern u8 *gAuctionSub;
 extern u32 *data_0212f280;
 extern void UiObj_RequestDestroy(void);
 extern s32 UiObj_TestRegistryAbsence(void *);
-extern u8 *func_020e89a0(void);
+extern u8 *Auction_GetSavedState(void);
 extern s32 func_ov005_021335f8(void);
 extern void UiTextPanel_ReleaseGroup(void);
 extern void Task_SetPostCallback(void *, s32);
@@ -47,7 +47,7 @@ void AuctionSub_Shutdown(C *c, s32 a, s32 b)
         }
         *(void **)(gAuctionSub + 0x3c) = 0;
     }
-    func_020e89a0();
+    Auction_GetSavedState();
     if (func_ov005_021335f8() != 0 && *(void **)(gAuctionSub + 0x40) != 0) {
         UiObj_RequestDestroy();
         h = *(void **)(gAuctionSub + 0x40);

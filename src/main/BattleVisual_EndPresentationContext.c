@@ -25,7 +25,7 @@ extern void Battle_SetActorPaletteEffectsEnabled(s32);
 extern s32 Battle_IsActorPaletteEffectWaitGateClear(void);
 extern void Battle_SetActorManagerAlphaFactor(s32);
 extern void UnitActorManager_SetPaletteUpdatesEnabled(s32, s32);
-extern s32 func_020adbe4(void);
+extern s32 MenuGraphics_GetUnitStripState(void);
 extern void MenuGraphics_ReloadCachedUnitResources(void);
 void BattleVisual_EndPresentationContext(S *s, T *t, s32 a, s32 b, s32 e)
 {
@@ -84,6 +84,6 @@ c3:
     if (Battle_IsActorPaletteEffectWaitGateClear() == 0) goto b3;
     Battle_SetActorManagerAlphaFactor(0x1f);
     UnitActorManager_SetPaletteUpdatesEnabled((s32)s + 0x9db8, 1);
-    if (func_020adbe4() == 0) return;
+    if (MenuGraphics_GetUnitStripState() == 0) return;
     MenuGraphics_ReloadCachedUnitResources();
 }

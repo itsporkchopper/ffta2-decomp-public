@@ -1,7 +1,7 @@
 #include "types.h"
 
 typedef struct { s16 f0; u8 p[0xa]; void (*cb)(s32); } Self;
-extern s8 data_02129a6b;
+extern s8 gWirelessSessionStartOrExitSelectionStorage;
 extern s8 gWirelessSessionDone;
 extern s8 gWirelessResult;
 extern void Wireless_RunSessionTask(void);
@@ -25,7 +25,7 @@ s32 Wireless_Main(Self *self)
     SoftReset_SetInhibit(1);
     func_0208a3f0();
     Wireless_InitUi(self);
-    p = &data_02129a6b;
+    p = &gWirelessSessionStartOrExitSelectionStorage;
     r = -1;
     for (;;) {
         v = *p;

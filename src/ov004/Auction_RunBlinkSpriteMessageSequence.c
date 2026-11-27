@@ -4,7 +4,7 @@ typedef struct { u32 a; u32 b; u8 *p; } G;
 extern G gAuction;
 
 typedef struct { u8 pad[0xa1]; u8 lo : 4; u8 f : 1; } Q;
-extern Q *func_020e89a0(void);
+extern Q *Auction_GetSavedState(void);
 extern void Obj_ShowMessageAndWaitForClose(void *, int, int, int, int, int, int);
 extern int Auction_StartBlinkSprite(int, int, int);
 extern void Auction_DeactivateBlinkSprite(int);
@@ -15,7 +15,7 @@ void Auction_RunBlinkSpriteMessageSequence(void *a)
     int h1;
     int h2;
 
-    if (func_020e89a0()->f) return;
+    if (Auction_GetSavedState()->f) return;
     Obj_ShowMessageAndWaitForClose(a, 0xac46, 0x20, 0, 0x10, 0, 1);
     h1 = Auction_StartBlinkSprite(0x20, 0x21, 0);
     Obj_ShowMessageAndWaitForClose(a, 0xac47, 0x20, 0, 0x20, 0, 1);

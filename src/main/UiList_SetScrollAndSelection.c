@@ -5,8 +5,8 @@ typedef struct O {
     u8 *f7c;
 } O;
 
-extern void func_020b1834(void *p);
-extern s32 func_020b3a44(O *o, s32 a, s32 b);
+extern void UiElements_ClearTextUploadMarks(void *p);
+extern s32 UiList_SetCursorAndScrollFromIndices(O *o, s32 a, s32 b);
 extern s32 UiList_UpdateScrollOffset(O *o, s32 a, s32 b);
 extern void UiList_SendIndexedControlEvent(O *o, s32 a);
 
@@ -16,9 +16,9 @@ void UiList_SetScrollAndSelection(O *o, s32 a, s32 b, s32 flag)
         return;
     }
     if (o != 0 && o->f7c != 0) {
-        func_020b1834(o->f7c + 0x24);
+        UiElements_ClearTextUploadMarks(o->f7c + 0x24);
     }
-    if (func_020b3a44(o, a, b) != 0) {
+    if (UiList_SetCursorAndScrollFromIndices(o, a, b) != 0) {
         UiList_UpdateScrollOffset(o, 0, 0);
     }
     if (flag != 0) {

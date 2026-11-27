@@ -4,7 +4,7 @@ typedef struct { u32 a; u8 *auxGraphics; } G;
 extern G gAuction;
 typedef struct { u8 pad[0xa1]; u8 lo : 4; u8 f : 1; } F;
 typedef struct { u8 pad[0xc]; void (*yieldCallback)(int); } C;
-extern F *func_020e89a0(void);
+extern F *Auction_GetSavedState(void);
 extern int MenuGraphics_FinishSpriteLoad(void *);
 extern int MenuGraphics_FinishResourceLoad(void *);
 extern void MenuGraphics_QueueSubObjTextures(void *);
@@ -14,7 +14,7 @@ extern int MenuGraphics_PollPaletteTransfer(void *);
 
 void Auction_FinishAuxGraphicsLoad(C *task)
 {
-    if (func_020e89a0()->f) return;
+    if (Auction_GetSavedState()->f) return;
     {
         int one = 1;
         for (;;) {

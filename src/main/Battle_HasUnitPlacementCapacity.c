@@ -2,7 +2,7 @@
 
 typedef struct { u32 pad : 10; s32 f : 1; } Fl;
 extern s32 Battle_CountUnitMatches(s32, s32, s32, s32);
-extern Fl *func_020bca7c(void);
+extern Fl *SaveData_GetSecondaryBlockThunk(void);
 
 BOOL Battle_HasUnitPlacementCapacity(s32 n)
 {
@@ -11,7 +11,7 @@ BOOL Battle_HasUnitPlacementCapacity(s32 n)
         n -= Battle_CountUnitMatches(1, 0, 0, 0);
         if (n > 6) n = 6;
     }
-    if (func_020bca7c()->f) {
+    if (SaveData_GetSecondaryBlockThunk()->f) {
         n -= 3;
     }
     return n > Battle_CountUnitMatches(2, 1, 0, 0);

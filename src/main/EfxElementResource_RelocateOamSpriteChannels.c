@@ -13,7 +13,7 @@ extern void EfxElementResource_RelocateBaseChannels(S *s, u32 a);
 extern void Curve_RelocateColorTables(u8 *p, u32 a);
 extern void Curve_RelocateVectorTables(u8 *p, u32 a);
 extern void Curve_RelocateLinearChannelTables(u8 *p, u32 a);
-extern u32 func_02036aac(u32 a, u32 b, u32 c);
+extern u32 Efx_FindResourceNodeByKeyParts(u32 a, u32 b, u32 c);
 
 u8 *EfxElementResource_RelocateOamSpriteChannels(S *s, u32 a)
 {
@@ -24,7 +24,7 @@ u8 *EfxElementResource_RelocateOamSpriteChannels(S *s, u32 a)
     Curve_RelocateVectorTables((u8 *)s + 0xfc, a);
     Curve_RelocateLinearChannelTables((u8 *)s + 0x130, a);
     Curve_RelocateLinearChannelTables((u8 *)s + 0x140, a);
-    s->f154 = func_02036aac(0, 0x5b, s->f150);
-    s->f158 = func_02036aac(0, 0x5c, s->f151);
+    s->f154 = Efx_FindResourceNodeByKeyParts(0, 0x5b, s->f150);
+    s->f158 = Efx_FindResourceNodeByKeyParts(0, 0x5c, s->f151);
     return (u8 *)s + 0x15c;
 }

@@ -30,12 +30,12 @@ typedef struct {
     u8 b4;
 } G;
 
-extern s32 (data_021299c4[]);
+extern s32 (gTextInlineItemIconTextureOffsetStorage[]);
 extern s32 (gTextInlineItemIconPaletteOffsets[]);
 extern const u8 (gUiInlineGraphicDrawTextureKeyStorage[]);
 extern const u8 (gUiInlineGraphicRectIndices[]);
 extern const u8 (gUiInlineGraphicPaletteIndexStorage[]);
-extern struct { u32 pad0; u8 b4; } data_02129998;
+extern struct { u32 pad0; u8 b4; } gTextInlineGraphicsAndWindowResumeStorage;
 extern UiInlineTextureAccess *UiTexture_FindByName(const void *p);
 extern UiInlineTextureRect *UiTexture_GetRect(UiInlineTextureAccess *t, s32 i);
 extern s32 UiTexture_GetPaletteAddress(UiInlineTextureAccess *t, s32 z);
@@ -80,7 +80,7 @@ void UiInlineGraphic_DrawQuad(UiInlineGraphicDrawParameters *parameters)
     case 10:
     case 11:
         idx = *(volatile s32 *)&drawParameters->graphicId - 10u;
-        textureAddress = data_021299c4[idx];
+        textureAddress = gTextInlineItemIconTextureOffsetStorage[idx];
         paletteAddress = gTextInlineItemIconPaletteOffsets[idx];
         textureWidthCode = 1;
         py = 0;
@@ -94,11 +94,11 @@ void UiInlineGraphic_DrawQuad(UiInlineGraphicDrawParameters *parameters)
         texture = UiTexture_FindByName(gUiInlineGraphicDrawTextureKeyStorage);
         id = drawParameters->graphicId;
         if (id >= 0x19 && id <= 0x1b) {
-            data_02129998.b4++;
-            if (data_02129998.b4 == 0xf0) {
-                data_02129998.b4 = 0;
+            gTextInlineGraphicsAndWindowResumeStorage.b4++;
+            if (gTextInlineGraphicsAndWindowResumeStorage.b4 == 0xf0) {
+                gTextInlineGraphicsAndWindowResumeStorage.b4 = 0;
             }
-            textureRect = UiTexture_GetRect(texture, gUiInlineGraphicRectIndices[(u8)((u32)drawParameters->graphicId + ((s32)((u32)data_02129998.b4 >> 3) % 3))]);
+            textureRect = UiTexture_GetRect(texture, gUiInlineGraphicRectIndices[(u8)((u32)drawParameters->graphicId + ((s32)((u32)gTextInlineGraphicsAndWindowResumeStorage.b4 >> 3) % 3))]);
         } else {
             textureRect = UiTexture_GetRect(texture, gUiInlineGraphicRectIndices[id]);
         }

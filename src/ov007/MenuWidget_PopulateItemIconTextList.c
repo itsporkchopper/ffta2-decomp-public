@@ -7,7 +7,7 @@ typedef struct Ent { u32 pad[2]; u32 pad2 : 22; u32 f : 1; } Ent;
 extern u8 data_ov007_02142868[];
 extern u8 data_ov007_02142870[];
 extern u32 MenuWidget_IsEntryFlagSet(u32 a);
-extern u8 *func_020cb288(u32 a);
+extern u8 *SystemData_GetMenuEntryDefinition(u32 a);
 extern Ent *UiElement_FindById(u8 *p, u32 n);
 extern void UiText_SetMessage(Ent *e, u32 a, u32 b);
 extern void UiElement_SetVisibleWithChildren(Ent *e, u32 a);
@@ -38,7 +38,7 @@ void MenuWidget_PopulateItemIconTextList(u8 *p, u32 id)
     } else {
         a6 = MenuWidget_IsEntryFlagSet(id);
     }
-    r5 = (u32)func_020cb288(id);
+    r5 = (u32)SystemData_GetMenuEntryDefinition(id);
     e = UiElement_FindById(p + 0x24, 0xf);
     e->f = on;
     if (on) {

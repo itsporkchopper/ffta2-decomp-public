@@ -12,7 +12,7 @@ typedef struct O {
 } O;
 
 extern void Text_Copy(void *, void *);
-extern void func_020b1834(void *);
+extern void UiElements_ClearTextUploadMarks(void *);
 
 void NameEntry_WriteCharacter(O *o, void *unused)
 {
@@ -21,5 +21,5 @@ void NameEntry_WriteCharacter(O *o, void *unused)
     if (o->b87 < o->b86 - 1) o->b87 = o->b87 + 1;
     if (o->w88 != -1) o->w88 = o->b87;
     o->w8c |= 2;
-    if (o->p != 0 && (w = *(u8 **)(o->p + 0x7c)) != 0) func_020b1834(w + 0x24);
+    if (o->p != 0 && (w = *(u8 **)(o->p + 0x7c)) != 0) UiElements_ClearTextUploadMarks(w + 0x24);
 }

@@ -13,7 +13,7 @@ extern u32 Unit_CalculateAbilityCost(u32 a, u32 b);
 extern u8 *Battle_GetContext(void);
 extern u32 Battle_SelectUnitCommand(u8 *a, s32 b, u32 c, void *d, void *e);
 extern void Battle_SetUnitSelectionEnabled(s32 a);
-extern void func_020a0798(s32 a);
+extern void MapCursor_SetMode(s32 a);
 extern u32 UnitActor_FindByUnit(void *a, u32 b);
 extern void UnitActor_GetBattleSlotPosition(void *n, u8 *a, u8 *b);
 extern u32 UnitActorManager_FindActorCoveringTile(void *a, u32 b, u32 c);
@@ -39,12 +39,12 @@ extern void Battle_RefreshCurrentUnitStripAndWait(s32 a);
 extern void Battle_RequestFirstCachedOrderUnitPreviewAndWait(u32 a);
 extern void Battle_EnableCursorHeightWindow(void);
 extern void Battle_DisableCursorHeightWindow(void);
-extern s32 func_020c37a8(u32 a);
+extern s32 Battle_UsesAutomaticUnitCommandInput(u32 a);
 extern void Battle_LoadCommandMessageGroupAndWait(u32 p);
 extern void UiWindow_SetAbilityTextRequest(s32 unused, s32 n, s32 flag);
 extern void Mem_Free(void *a);
 extern void Battle_CancelTileSearchRequest(void);
-extern u8 *func_020bca7c();
+extern u8 *SaveData_GetSecondaryBlockThunk();
 extern u32 Battle_SelectHighestPriorityCommandLoopUnit(void);
 extern void Battle_ClearUnitAdjacencyTileFlags(void);
 extern void UnitActor_RequestStatusIconFadeOut(void);
@@ -215,7 +215,7 @@ top:
         *(u32 *)(self + 0x208) = 0x80000000;
         break;
     case 12:
-        func_020a0798(0);
+        MapCursor_SetMode(0);
         MI_CpuFill8(&w[0], 0, 0x10);
         w[0].f0 = 0x70;
         w[0].f4 = (u16)UnitType_FindAbilityEntryIndex(0x70, 0xa);
@@ -268,7 +268,7 @@ c15:
         w[0].f0 = 0x31f;
         w[0].f4 = 0;
         UnitActor_GetBattleSlotPosition((void *)UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, A), &en[0].b0, &en[0].b1);
-        func_020a0798(0);
+        MapCursor_SetMode(0);
         r6 = (u32)Battle_GetContext();
         A = BattleVisual_ReplaceUnitWithGeneratedUnit((u8 *)r6, F(u32, 0xc90c), r4, A);
         F(u32, 0xc918) = A;
@@ -297,12 +297,12 @@ e78:
         goto l82c8;
     }
     Battle_EnableCursorHeightWindow();
-    if (func_020c37a8(A) != 0) Battle_LoadCommandMessageGroupAndWait(F(u32, 0xc90c));
+    if (Battle_UsesAutomaticUnitCommandInput(A) != 0) Battle_LoadCommandMessageGroupAndWait(F(u32, 0xc90c));
     for (;;) {
         fl20 = 0;
         r6 = (u32)&en[r7];
         MI_CpuFill8((void *)r6, 0, 0x1c);
-        if (func_020c37a8(A) != 0) {
+        if (Battle_UsesAutomaticUnitCommandInput(A) != 0) {
             u32 ty = ((u8 (*)[16])((u8 *)w + 8))[r7][0];
             if (ty == 9) UiWindow_SetAbilityTextRequest(0, 0x139, 1);
             else if (ty == 2) UiWindow_SetAbilityTextRequest(0, 0x95, 1);
@@ -407,15 +407,15 @@ wend:
         }
         r7++;
         if (r5 == 0) {
-            r4 = *(u16 *)(func_020bca7c() + 0x14cc);
-            *(u16 *)(func_020bca7c() + 0x14ce) = r4;
+            r4 = *(u16 *)(SaveData_GetSecondaryBlockThunk() + 0x14cc);
+            *(u16 *)(SaveData_GetSecondaryBlockThunk() + 0x14ce) = r4;
             {
                 u32 ty = (u8)en[0].w.b8;
-                if (ty == 5 || ty == 9) *(u16 *)(func_020bca7c() + 0x14cc) = 0x139;
-                else if (ty == 2) *(u16 *)(func_020bca7c() + 0x14cc) = 0x95;
+                if (ty == 5 || ty == 9) *(u16 *)(SaveData_GetSecondaryBlockThunk() + 0x14cc) = 0x139;
+                else if (ty == 2) *(u16 *)(SaveData_GetSecondaryBlockThunk() + 0x14cc) = 0x95;
                 else {
                     r4 = en[0].w.f0;
-                    *(u16 *)(func_020bca7c() + 0x14cc) = r4;
+                    *(u16 *)(SaveData_GetSecondaryBlockThunk() + 0x14cc) = r4;
                 }
             }
         }

@@ -11,7 +11,7 @@ typedef struct {
     void *p84;
 } G;
 
-extern G *data_021315e4;
+extern G *gScene3DEnvironmentContextPointerStorage;
 extern s32 Scene3D_HasMapEnvironmentContext(void);
 extern void UiTexture_Release(void *);
 extern void Mem_Free(void *);
@@ -28,25 +28,25 @@ BOOL Scene3D_ReleaseEnvironmentResources(void)
     if (Scene3D_HasMapEnvironmentContext() == 0) {
         return 0;
     }
-    if (data_021315e4->f44 != 5) {
+    if (gScene3DEnvironmentContextPointerStorage->f44 != 5) {
         return 0;
     }
-    if (data_021315e4->p70 != 0) {
-        UiTexture_Release(data_021315e4->p70);
-        data_021315e4->p70 = 0;
+    if (gScene3DEnvironmentContextPointerStorage->p70 != 0) {
+        UiTexture_Release(gScene3DEnvironmentContextPointerStorage->p70);
+        gScene3DEnvironmentContextPointerStorage->p70 = 0;
     }
-    if (data_021315e4->p80 != 0) {
-        fr(data_021315e4->p80);
-        data_021315e4->p80 = 0;
+    if (gScene3DEnvironmentContextPointerStorage->p80 != 0) {
+        fr(gScene3DEnvironmentContextPointerStorage->p80);
+        gScene3DEnvironmentContextPointerStorage->p80 = 0;
     }
-    if (data_021315e4->p84 != 0) {
-        fr(data_021315e4->p84);
-        data_021315e4->p84 = 0;
+    if (gScene3DEnvironmentContextPointerStorage->p84 != 0) {
+        fr(gScene3DEnvironmentContextPointerStorage->p84);
+        gScene3DEnvironmentContextPointerStorage->p84 = 0;
     }
-    if (data_021315e4->p74 != 0) {
-        fr(data_021315e4->p74);
-        data_021315e4->p74 = 0;
+    if (gScene3DEnvironmentContextPointerStorage->p74 != 0) {
+        fr(gScene3DEnvironmentContextPointerStorage->p74);
+        gScene3DEnvironmentContextPointerStorage->p74 = 0;
     }
-    data_021315e4 = 0;
+    gScene3DEnvironmentContextPointerStorage = 0;
     return 1;
 }

@@ -40,7 +40,7 @@ extern s32 UnitSort_GetComparator(s32);
 extern void Array_SortRecordsWithWorkspace(void *, void *, s32, s32, s32);
 extern void *Mem_AllocFromHeap(s32, s32, s32, s32);
 extern void *MenuSprites_GetAnimationManager(void);
-extern s32 func_0208ac10(void);
+extern s32 PartyMenu_GetEntryMode(void);
 extern void ItemInfo_SetUnit(void *);
 extern void ItemInfo_ShowEquipment(s32);
 extern u32 Unit_GetProperty(void *, s32);
@@ -96,7 +96,7 @@ c3:
     e++;
 c2:
     if (i < g->b145) goto b2;
-    if (func_0208ac10() == 1) {
+    if (PartyMenu_GetEntryMode() == 1) {
         Ent *x = (Ent *)((u8 *)g->e8 + g->b145 * 0x70);
         x->p0 = (Sub *)g->b24;
         x->b6e = 0;

@@ -17,7 +17,7 @@ extern void UiTextPanel_ReleaseGroup(void);
 extern int UiObj_TestRegistryAbsence(int);
 extern void Task_Kill(u32);
 extern void Sound_UnloadCommonBanks(int);
-extern void func_02026e88(void);
+extern void Efx_ReleaseSceneRuntimeResources(void);
 extern void Scene_ReleaseUiResources(void);
 extern void UiResource_FreeLoadedData(u32);
 extern void UiTexture_ReleaseAll(void);
@@ -45,7 +45,7 @@ void Auction_ReleaseRuntimeResources(u32 *arg)
     Task_Kill(gAuction.s->p[6]);
     Task_Kill(gAuction.s->p[7]);
     Sound_UnloadCommonBanks(8);
-    func_02026e88();
+    Efx_ReleaseSceneRuntimeResources();
     Scene_ReleaseUiResources();
     UiResource_FreeLoadedData(gAuction.s->p[9]);
     UiResource_FreeLoadedData(gAuction.s->p[10]);

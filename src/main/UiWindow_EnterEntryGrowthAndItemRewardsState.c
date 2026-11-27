@@ -27,7 +27,7 @@ extern const char gUiWindowEntryItemRewardsLayoutKeyStorage[];
 extern s32 ResourceLoad_GetFilePayloadByKey(s32, const char *);
 extern u16 *SystemData_GetEntryResourceRecord(u16);
 extern s32 UiWindow_CreateEntryUnitGrowthResultsWindow(u16, s32, s32, s32, s32, s32);
-extern u32 *func_020bca7c(void);
+extern u32 *SaveData_GetSecondaryBlockThunk(void);
 extern void MenuWidget_AdjustItemRewardCount(s32);
 extern s32 MenuWidget_GetItemRewardCount(void);
 extern s32 UiWindow_CreateItemRewardList(s32);
@@ -52,7 +52,7 @@ void UiWindow_EnterEntryGrowthAndItemRewardsState(W *self, s32 st)
     case 3: {
         s32 r4 = 0;
         *(u32 *)&self->fl &= ~0x10;
-        if (((*func_020bca7c() << 23) >> 31) != 0) {
+        if (((*SaveData_GetSecondaryBlockThunk() << 23) >> 31) != 0) {
             break;
         }
         switch (self->b80) {

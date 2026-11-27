@@ -28,7 +28,7 @@ extern void UnitActor_GetWorldPositionByUnit(u8 *h, s16 *a, s16 *b, s16 *c);
 extern void UnitActor_SetWorldPositionByUnit(u8 *h, s32 a, s32 b, s32 c);
 extern void EventScript_SetUnitAppearance(u8 *h, u32 a, u32 b);
 extern s32 Battle_AreResourceAndActorQueuesEmpty(void);
-extern s32 func_020adbe4(void);
+extern s32 MenuGraphics_GetUnitStripState(void);
 extern void BitArray_Set(u32 a, u32 b, u32 c);
 extern void Battle_RebuildUnitOrderByMode(u32 a);
 extern void MenuGraphics_StartUnitStripUnitListTransition(void *a, u32 b, u32 c);
@@ -139,7 +139,7 @@ void EventScript_UpdateUnitRemovalTask(S *s)
         if (Battle_AreResourceAndActorQueuesEmpty() == 0) return;
         t = (Unit_GetProperty(h, 8) & 0x40) ? f : 0;
         if (t != 0) f = 0;
-        if (f != 0 && func_020adbe4() == 1) {
+        if (f != 0 && MenuGraphics_GetUnitStripState() == 1) {
             BitArray_Set(Unit_GetProperty(h, 0x27), 1, 1);
             Battle_RebuildUnitOrderByMode(0);
             o->f14 = (u32)h;
@@ -152,7 +152,7 @@ void EventScript_UpdateUnitRemovalTask(S *s)
         break;
     }
     case 8:
-        if (func_020adbe4() == 1) o->fd = 10;
+        if (MenuGraphics_GetUnitStripState() == 1) o->fd = 10;
         break;
     case 10: {
         h = o->f8;

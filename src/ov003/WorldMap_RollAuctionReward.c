@@ -3,7 +3,7 @@
 
 typedef struct { u16 id, flag; } E;
 
-extern u8 *func_020e89a0(void);
+extern u8 *Auction_GetSavedState(void);
 extern E *Auction_GetRewardData(s32);
 extern s32 SaveData_GetFlag(s32);
 extern s32 Rand_NextU32(s32);
@@ -27,7 +27,7 @@ void WorldMap_RollAuctionReward(s32 idx)
     s32 i;
     u32 r;
 
-    g = func_020e89a0();
+    g = Auction_GetSavedState();
     *(u16 *)(g + idx * 2 + 0x5c) = 0;
     p = Auction_GetRewardData(idx);
     n = 0;

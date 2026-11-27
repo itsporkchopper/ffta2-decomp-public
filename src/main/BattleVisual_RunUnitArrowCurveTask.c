@@ -8,7 +8,7 @@ typedef struct { u8 pad[0x38]; u32 unit; } ActionReferenceUnitAccess;
 typedef struct { u8 pad[0x60]; float lim; float step; u32 a2; } ArrowCurveParametersAccess;
 typedef struct { u8 pad[0xc]; ActionReferenceUnitAccess *actionContext; } UnitArrowContextAccess;
 
-extern ArrowTargetLinkAccess *func_0207b998(void *a);
+extern ArrowTargetLinkAccess *Battle_GetPrimaryActionUnitList(void *a);
 extern void BattleVisual_BuildArrowCurveBetweenUnits(u32 a, u32 b, void *c, u32 d);
 extern void Battle_ClearArrowCardInstances(void);
 extern V3 Curve_EvaluatePointF32(void *buf, u32 a, float t);
@@ -26,7 +26,7 @@ void BattleVisual_RunUnitArrowCurveTask(UnitArrowCurveTaskAccess *task) {
     u32 id, z;
     struct { V3 v; u32 gap; ArrowCurveParametersAccess buf; } curveWorkspace;
 
-    unitLink = func_0207b998(((UnitArrowContextAccess *)visualState)->actionContext);
+    unitLink = Battle_GetPrimaryActionUnitList(((UnitArrowContextAccess *)visualState)->actionContext);
     BattleVisual_BuildArrowCurveBetweenUnits(((UnitArrowContextAccess *)visualState)->actionContext->unit, unitLink->unit, &curveWorkspace.buf, 0);
     Battle_ClearArrowCardInstances();
     cnt = 0;

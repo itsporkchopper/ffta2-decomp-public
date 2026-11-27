@@ -11,9 +11,9 @@ typedef struct G {
 } G;
 
 extern G *data_ov006_02136200;
-extern u8 *func_020e89a0(void);
-extern s32 func_020e89b4(s32);
-extern s32 func_020e8a70(s32);
+extern u8 *Auction_GetSavedState(void);
+extern s32 Auction_GetAssignmentGroupIndex(s32);
+extern s32 Auction_GetAssignmentGroupFlagMaskOne(s32);
 extern s32 Auction_TestMappedAssignmentGroupFlag(s32);
 extern s32 func_020e88e8(s32);
 extern void WorldMapMini_SetDetailRowPalette(u16 *, s32, s32);
@@ -30,7 +30,7 @@ void WorldMapMini_UpdateDetailRowPalettes(void)
     s32 y;
     s32 id;
     //ENDDECL
-    w = func_020e89a0();
+    w = Auction_GetSavedState();
     j = k = 0;
     p = data_ov006_02136200->f4a8;
     goto cond;
@@ -38,7 +38,7 @@ body:
     id = *(s8 *)(w + data_ov006_02136200->f100 * 5 + 0x74 + j);
     if (id != 0) {
         v = 8;
-        x = func_020e8a70(func_020e89b4(id));
+        x = Auction_GetAssignmentGroupFlagMaskOne(Auction_GetAssignmentGroupIndex(id));
         y = Auction_TestMappedAssignmentGroupFlag(id);
         if (x == 0 || y != 0) {
             if (func_020e88e8(id) == 0x20) {

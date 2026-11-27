@@ -38,7 +38,7 @@ typedef struct {
 extern void PartyMenu_EnsureAndClearWindowStorage(void *, u32);
 extern u32 Heap_AllocById(u32, u32);
 extern u32 *UiElement_FindById(void *, u32);
-extern s32 func_0208ac10(void);
+extern s32 PartyMenu_GetEntryMode(void);
 extern void PartyMenu_UpdateBankedItemHelp(void *, u32);
 
 s32 PartyMenu_InitializeBankedItemHelpPanel(Obj *o)
@@ -58,7 +58,7 @@ s32 PartyMenu_InitializeBankedItemHelpPanel(Obj *o)
     st->p[1] = UiElement_FindById(o->f24, 0xb);
     st->p[2] = UiElement_FindById(o->f24, 0xc);
     st->p[3] = UiElement_FindById(o->f24, 0xd);
-    if (func_0208ac10() == 7) {
+    if (PartyMenu_GetEntryMode() == 7) {
         u32 *w = UiElement_FindById(o->f24, 0xe);
         w[2] |= 0x40000000;
     }

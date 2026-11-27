@@ -11,7 +11,7 @@ extern void Sound_UnloadCommonBanks(u32);
 extern void ItemIcon_UnloadSlot(u32);
 extern void UnitActor_ReleaseAndRemoveUnit(u32);
 extern void ResourceLoad_ReleaseEntryDataPair(void);
-extern u32 data_021316c0[];
+extern u32 gResourceLoadSharedPayloadBuffersStorage[];
 
 typedef struct { u8 type; u8 state; u8 b2; u8 b3; u32 f4; u32 f8; u32 fc; } ResourceLoadEntry;
 typedef struct { u32 f0 : 1; s32 f1 : 1; s32 f2 : 1; u32 r : 29; } F;
@@ -61,8 +61,8 @@ body:
         case 6: {
             u32 k = (u16)entry->f4;
             if (k < 3) {
-                Mem_Free(data_021316c0[k]);
-                data_021316c0[k] = 0;
+                Mem_Free(gResourceLoadSharedPayloadBuffersStorage[k]);
+                gResourceLoadSharedPayloadBuffersStorage[k] = 0;
             } else {
                 Mem_Free(entry->f8);
             }

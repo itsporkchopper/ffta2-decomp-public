@@ -17,7 +17,7 @@ typedef struct {
     u8 b0c;
 } C;
 extern C *SystemData_GetMenuMessageImageRecord(u32 id);
-extern u32 func_020d3a5c(void);
+extern u32 EventScript_GetSavedEventState(void);
 extern s32 SaveData_GetFlag(u32 v);
 extern u32 SaveData_GetByteVariable(void);
 extern u32 SaveData_GetCalendarMonth(void);
@@ -31,7 +31,7 @@ s32 MenuWidget_EvaluateMessageImageConditions(u32 id)
     if (id >= 0x80) return 0;
     c = SystemData_GetMenuMessageImageRecord(id);
     if (c->h6 != 0) {
-        if (func_020d3a5c() < c->h6) return 0;
+        if (EventScript_GetSavedEventState() < c->h6) return 0;
         ok = 1;
     }
     if (c->h0 != 0) {

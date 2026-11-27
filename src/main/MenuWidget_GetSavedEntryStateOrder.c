@@ -1,6 +1,6 @@
 #include "types.h"
-extern u8 *func_020f21b8(u32 id);
+extern u8 *MenuWidget_GetSavedEntryRecord(u32 id);
 u32 MenuWidget_GetSavedEntryStateOrder(u32 id)
 {
-    return func_020f21b8(id)[2];
+    return MenuWidget_GetSavedEntryRecord(id)[2];
 }

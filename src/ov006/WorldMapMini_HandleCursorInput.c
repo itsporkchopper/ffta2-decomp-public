@@ -28,7 +28,7 @@ typedef struct G {
 
 extern G *data_ov006_02136200;
 extern volatile s8 data_021318a6;
-extern u8 *func_020e89a0(void);
+extern u8 *Auction_GetSavedState(void);
 extern u16 Pad_GetHeld(void);
 extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *, u8 *);
@@ -39,7 +39,7 @@ extern s32 WorldMapMini_GetAreaAt(s32, s32);
 void WorldMapMini_HandleCursorInput(void)
 {
     P *pp = data_ov006_02136200->f2c;
-    u8 *p = func_020e89a0();
+    u8 *p = Auction_GetSavedState();
     u16 fl = Pad_GetHeld();
     s32 t;
     s32 i;

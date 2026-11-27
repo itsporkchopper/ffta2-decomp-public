@@ -1,5 +1,5 @@
 #include "types.h"
-extern u32 *func_020bca7c(void);
+extern u32 *SaveData_GetSecondaryBlockThunk(void);
 extern s32 UnitList_CollectUnits(s32 a, s32 b, u32 *c, s32 d);
 extern u32 Unit_GetBattleSlotProperty(u32 a, u32 b);
 extern void MATH_QSort(u32 *base, s32 n, s32 size, void *cmp, s32 e);
@@ -13,7 +13,7 @@ s32 UnitList_CollectUnitsWithUnsetTilePosition(u32 *list, s32 cap)
     u32 x;
     u32 y;
     u32 z;
-    if (((F *)func_020bca7c())->f)
+    if (((F *)SaveData_GetSecondaryBlockThunk())->f)
         return 0;
     n = UnitList_CollectUnits(2, 0, list, cap);
     i = 0;

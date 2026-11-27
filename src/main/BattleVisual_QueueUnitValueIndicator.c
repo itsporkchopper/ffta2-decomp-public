@@ -1,7 +1,7 @@
 #include "types.h"
 extern u8 *Battle_GetContext(void);
-extern s32 func_02089508(void);
-static inline BOOL chk(void) { return func_02089508() == 0x10; }
+extern s32 EventScript_GetSceneMode(void);
+static inline BOOL chk(void) { return EventScript_GetSceneMode() == 0x10; }
 extern void UnitActor_GetRenderPositionByUnit(s32 a, s16 *b);
 extern s32 Unit_GetProperty(s32 a, s32 b);
 extern void BattleVisual_EnqueueUnitIndicator(u8 *a, s16 *b, u16 c, u8 d, u8 e, u8 f);

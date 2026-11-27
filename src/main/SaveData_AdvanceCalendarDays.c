@@ -1,12 +1,12 @@
 #include "types.h"
 typedef struct { u8 p[0x9c]; u8 f9c : 1; u8 q[4]; u8 fa1; } S;
-extern S *func_020e89a0(void);
+extern S *Auction_GetSavedState(void);
 extern void SaveData_AdvanceCalendarDay(void);
 extern s32 SaveData_GetCalendarMonth(void);
 extern s32 SaveData_GetByteVariable(s32 n);
 void SaveData_AdvanceCalendarDays(s32 n)
 {
-    S *s = func_020e89a0();
+    S *s = Auction_GetSavedState();
     s32 k = 0xc3;
     u32 on = s->f9c;
     s32 i = 0;

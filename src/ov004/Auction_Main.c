@@ -47,7 +47,7 @@ typedef struct { u8 pad[0x1c]; } T1;
 extern AuctionMainGlobalAccess gAuction;
 extern s8 data_021318a6;
 
-extern u8 *func_020e89a0(void);
+extern u8 *Auction_GetSavedState(void);
 extern void Auction_InitializeRuntimeResources(AuctionMainTaskAccess *);
 extern void Auction_CreateSpriteSystem(void);
 extern s32 Auction_IsSpriteSystemReady(void);
@@ -112,7 +112,7 @@ extern void UiObj_RequestDestroy(s32);
 extern void Auction_RunBidderSequenceWithSpriteContexts(AuctionMainTaskAccess *, s32, s32);
 extern void Auction_ResetAllBidderCountTransferStates(void);
 extern void Auction_RunProgressCounterResults(AuctionMainTaskAccess *);
-extern s32 func_020d3a5c(void);
+extern s32 EventScript_GetSavedEventState(void);
 extern s32 SaveData_GetCalendarMonth(void);
 extern void SaveData_SetByteVariable(s32, s32);
 extern void SaveData_SetFlag(s32, s32);
@@ -137,7 +137,7 @@ void Auction_Main(AuctionMainTaskAccess *task)
     s32 i;
     u8 *soundTask;
 
-    auctionRecord = func_020e89a0();
+    auctionRecord = Auction_GetSavedState();
     Auction_InitializeRuntimeResources(task);
     data_021318a6 = DD->sa[DD->k];
     Auction_CreateSpriteSystem();
@@ -400,7 +400,7 @@ end:
     Auction_UnregisterInputHitRects();
     Task_Kill(bidderAnimationTask);
     Auction_RunProgressCounterResults(task);
-    if (func_020d3a5c() == 0x172) {
+    if (EventScript_GetSavedEventState() == 0x172) {
         SaveData_SetByteVariable(0xc3, SaveData_GetCalendarMonth());
     }
     SaveData_SetFlag(0x3a, 1);

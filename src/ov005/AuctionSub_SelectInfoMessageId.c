@@ -3,9 +3,9 @@
 typedef struct E { s8 c[5]; } E;
 typedef struct S { u8 pad[0x3e8]; s32 idx; } S;
 extern S *gAuctionSub;
-extern u8 *func_020e89a0(void);
+extern u8 *Auction_GetSavedState(void);
 extern s32 func_020e88e8(s32);
-extern s32 func_020e89b4(s32);
+extern s32 Auction_GetAssignmentGroupIndex(s32);
 extern s32 Auction_GetAssignmentGroupFlagMaskTwo(s32);
 extern s32 func_ov005_021335f8(void);
 
@@ -14,7 +14,7 @@ s32 AuctionSub_SelectInfoMessageId(void)
     s32 r = 0xabf9;
     s32 i;
     u8 *base;
-    base = func_020e89a0();
+    base = Auction_GetSavedState();
     i = 0;
     goto c;
 b:
@@ -26,7 +26,7 @@ b:
         if (c == 0) goto e;
         if (func_020e88e8(c) == 0x20) {
             r = 0xabfa;
-            if (Auction_GetAssignmentGroupFlagMaskTwo(func_020e89b4(c)) != 0) r = 0xabfb;
+            if (Auction_GetAssignmentGroupFlagMaskTwo(Auction_GetAssignmentGroupIndex(c)) != 0) r = 0xabfb;
         }
         i++;
     }

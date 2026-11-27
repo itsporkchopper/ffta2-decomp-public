@@ -5,8 +5,8 @@ typedef struct { u8 p[3]; u8 b3; } R;
 typedef struct { u8 p[0x20]; u8 b20; } T;
 extern u8 *SaveData_GetMainBlock(void);
 extern s32 SystemData_GetTable(u32 v);
-extern R *func_020f21b8(u32 id);
-extern T *func_020cb288(u32 id);
+extern R *MenuWidget_GetSavedEntryRecord(u32 id);
+extern T *SystemData_GetMenuEntryDefinition(u32 id);
 extern u32 MenuWidget_ExpandEntryMappingSelector(u32 v, u16 *out);
 extern u32 MenuWidget_FindFirstEntryMappedToValue(u32 id, s32 f);
 extern void SaveData_SetByteVariable(u16 a, u32 b);
@@ -34,7 +34,7 @@ void MenuWidget_UpdateEntryMappedFlagsAndBytes(u32 id, u32 val, s32 flag)
         s->n++;
         return;
     }
-    r = func_020f21b8(id);
+    r = MenuWidget_GetSavedEntryRecord(id);
     if (flag != 0) {
         if (r->b3 != 0) MenuWidget_UpdateEntryMappedFlagsAndBytes(id, val, 0);
     } else {
@@ -50,14 +50,14 @@ b0:
     m = MenuWidget_FindFirstEntryMappedToValue(x, 1);
     if (flag != 0) {
         if (id < m) {
-            SaveData_SetByteVariable(a, func_020cb288(id)->b20);
+            SaveData_SetByteVariable(a, SystemData_GetMenuEntryDefinition(id)->b20);
             SaveData_SetFlag(b, 1);
         }
     } else if (m == 0xffff) {
         SaveData_SetByteVariable(a, 0);
         SaveData_SetFlag(b, 0);
     } else {
-        SaveData_SetByteVariable(a, func_020cb288(m)->b20);
+        SaveData_SetByteVariable(a, SystemData_GetMenuEntryDefinition(m)->b20);
         SaveData_SetFlag(b, 1);
     }
     k++;

@@ -57,7 +57,7 @@ typedef struct {
     E *e218;
 } Self;
 
-extern s32 func_0208ac10(void);
+extern s32 PartyMenu_GetEntryMode(void);
 extern void UiWindow_ShowComparisonNumber(s32, s32);
 extern void UiWindow_GetOrCreateNumericWindowWithDefaults(s32);
 extern void UiTextPanel_SetGroupOffset(s32, s32, s32);
@@ -65,7 +65,7 @@ extern void PartyMenu_ShowSharedMessagePanelIfNeeded(Self *);
 extern void PartyMenu_ShowMessagePanelForView(Self *, s32, s32);
 extern s32 PartyMenu_EnsureAndClearWindowStorage(Self *, s32);
 extern P *UiElement_FindById(void *, s32);
-extern void func_020b3990(void *, s32);
+extern void UiList_ConfigureMinimumRowsAndItemCount(void *, s32);
 extern s32 PartyMenu_BuildEquipmentSlotRows(Self *);
 extern void UiList_SetScrollAndSelection(void *, s32, s32, s32);
 extern s32 ItemInfo_GetDetailView(void);
@@ -80,7 +80,7 @@ s32 PartyMenu_PrepareEquipmentComparisonList(Self *self) {
     s32 t;
     E *e;
     s32 r;
-    if (func_0208ac10() == 5) {
+    if (PartyMenu_GetEntryMode() == 5) {
         UiWindow_ShowComparisonNumber(0, -0xe);
         UiWindow_GetOrCreateNumericWindowWithDefaults(0);
         UiTextPanel_SetGroupOffset(0, 0, -0x20);
@@ -89,7 +89,7 @@ s32 PartyMenu_PrepareEquipmentComparisonList(Self *self) {
     PartyMenu_ShowMessagePanelForView(self, 3, 0x23c0);
     PartyMenu_ShowMessagePanelForView(self, 0x14, 0x23c0);
     PartyMenu_EnsureAndClearWindowStorage(self, 0x378);
-    if (func_0208ac10() == 3 || func_0208ac10() == 6) {
+    if (PartyMenu_GetEntryMode() == 3 || PartyMenu_GetEntryMode() == 6) {
         P *p = UiElement_FindById((u8 *)self + 0x24, 0xe);
         p->w8 |= 0x40000000;
     }
@@ -121,7 +121,7 @@ s32 PartyMenu_PrepareEquipmentComparisonList(Self *self) {
     c2:
         if (j < 3) goto b2;
         self->h22 = self->p80->ha + 0x13;
-        func_020b3990(self->o, 6);
+        UiList_ConfigureMinimumRowsAndItemCount(self->o, 6);
     } else {
         j = 0;
         goto c3;
@@ -144,7 +144,7 @@ s32 PartyMenu_PrepareEquipmentComparisonList(Self *self) {
     c4:
         if (j < 3) goto b4;
         self->h22 = self->p80->ha;
-        func_020b3990(self->o, 5);
+        UiList_ConfigureMinimumRowsAndItemCount(self->o, 5);
     }
     PartyMenu_BuildEquipmentSlotRows(self);
     if (self->w204 < 0) {

@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { s8 b[11]; } T;
-extern T data_0211a980;
+extern T gMenuGraphicsUnitPreviewScrollOffsetTable;
 typedef struct { u8 pad[0x76e]; u8 f76e; u8 f76f; } G;
 extern G data_02130510;
 extern struct { s32 w; u8 pad[0x24]; } data_02130ca0[];
@@ -8,7 +8,7 @@ extern void Bg_SetSubScroll(s32, s32, s32);
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
 s32 MenuGraphics_StepUnitPreviewScroll(void) {
-    T t = data_0211a980;
+    T t = gMenuGraphicsUnitPreviewScrollOffsetTable;
     s32 cur;
     s32 prev;
     u8 idx;

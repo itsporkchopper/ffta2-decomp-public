@@ -9,7 +9,7 @@ typedef struct {
     void *wcc;
 } Self;
 
-extern s32 func_0208ac10(void);
+extern s32 PartyMenu_GetEntryMode(void);
 extern void *Obj_FindItemIndexById(void *, s32);
 extern u32 Unit_GetProperty(u32, s32);
 extern void Obj_DisableChoiceById(void *, void *);
@@ -36,7 +36,7 @@ void PartyMenu_UpdateChoiceAvailability(Self *self) {
     void *c2;
     r7 = *self->w6c;
     if ((s32)self->wcc == -1) return;
-    switch (func_0208ac10()) {
+    switch (PartyMenu_GetEntryMode()) {
     case 0:
         c = Obj_FindItemIndexById(self->wcc, 3);
         b = Obj_FindItemIndexById(self->wcc, 5);

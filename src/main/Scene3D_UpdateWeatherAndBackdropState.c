@@ -20,7 +20,7 @@ typedef struct {
     void *p84;
 } G;
 
-extern G *data_021315e4;
+extern G *gScene3DEnvironmentContextPointerStorage;
 extern const char gWeatherBinFileNameFmt[];
 extern const char gBackdropBinFileNameFmt[];
 extern s32 Scene3D_HasMapEnvironmentContext(void);
@@ -46,7 +46,7 @@ void Scene3D_UpdateWeatherAndBackdropState(void)
     if (Scene3D_HasMapEnvironmentContext() == 0) {
         return;
     }
-    g = data_021315e4;
+    g = gScene3DEnvironmentContextPointerStorage;
     switch (g->f44) {
     case 1:
         a = 0;
@@ -55,9 +55,9 @@ void Scene3D_UpdateWeatherAndBackdropState(void)
         if (ent->h2 != 0xffff) {
             if (g->p80 == 0) {
                 OS_SPrintf(buf, gWeatherBinFileNameFmt);
-                data_021315e4->p80 = Map_QueueBackgroundReadByName(buf);
+                gScene3DEnvironmentContextPointerStorage->p80 = Map_QueueBackgroundReadByName(buf);
             }
-            g = data_021315e4;
+            g = gScene3DEnvironmentContextPointerStorage;
             if (g->p80 != 0) {
                 a = 1;
             }
@@ -67,9 +67,9 @@ void Scene3D_UpdateWeatherAndBackdropState(void)
         if (ent->h4 != 0xffff) {
             if (g->p84 == 0) {
                 OS_SPrintf(buf, gBackdropBinFileNameFmt);
-                data_021315e4->p84 = Map_QueueBackgroundReadByName(buf);
+                gScene3DEnvironmentContextPointerStorage->p84 = Map_QueueBackgroundReadByName(buf);
             }
-            g = data_021315e4;
+            g = gScene3DEnvironmentContextPointerStorage;
             if (g->p84 != 0) {
                 b = 1;
             }
@@ -84,14 +84,14 @@ void Scene3D_UpdateWeatherAndBackdropState(void)
         if (Map_PollPendingFileLoadsComplete() == 0) {
             return;
         }
-        data_021315e4->f44 = 3;
+        gScene3DEnvironmentContextPointerStorage->f44 = 3;
         break;
     case 3:
         if (Scene3D_PollWeatherAndBackdropLoads(g) == 0) {
             return;
         }
-        Scene3D_SortEnvironmentGroups(data_021315e4);
-        data_021315e4->f44 = 4;
+        Scene3D_SortEnvironmentGroups(gScene3DEnvironmentContextPointerStorage);
+        gScene3DEnvironmentContextPointerStorage->f44 = 4;
         break;
     case 5:
         if (g->p74 == 0) {
@@ -105,12 +105,12 @@ void Scene3D_UpdateWeatherAndBackdropState(void)
             return;
         }
         i = 0;
-        e = data_021315e4->p74;
+        e = gScene3DEnvironmentContextPointerStorage->p74;
         goto c;
     b:
         if (e->p28 != 0) {
             if (e->p28->fl.f0) {
-                Scene3D_StepWrappingBackgroundMotion(data_021315e4, e);
+                Scene3D_StepWrappingBackgroundMotion(gScene3DEnvironmentContextPointerStorage, e);
             }
             if (e->p28->fl.f1) {
                 Scene3D_UpdateBackgroundScaleOscillation(e);
@@ -119,7 +119,7 @@ void Scene3D_UpdateWeatherAndBackdropState(void)
         i++;
         e++;
     c:
-        if (i < data_021315e4->f3a) goto b;
+        if (i < gScene3DEnvironmentContextPointerStorage->f3a) goto b;
         break;
     }
 }

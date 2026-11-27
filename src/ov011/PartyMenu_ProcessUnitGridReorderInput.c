@@ -25,7 +25,7 @@ extern void MapCursor_GetScreenPosition(s16 *, s16 *);
 extern void Sound_PlayMenuEffect(s32);
 extern void PartyMenu_SetEntrySpriteAlpha(P *, s32);
 extern void MenuUnitSprite_UpdateWorldPositionFromTile(P *);
-extern void func_020a0798(s32);
+extern void MapCursor_SetMode(s32);
 extern void MapCursor_SetTilePosition(s32, s32);
 extern void Sound_PlayMenuHenseiEffect(s32);
 extern void PartyMenu_RepackUnitGridEntries(Self *);
@@ -85,7 +85,7 @@ s32 PartyMenu_ProcessUnitGridReorderInput(Self *self) {
         i++;
     c1:
         if (i < self->cnt) goto b1;
-        func_020a0798(4);
+        MapCursor_SetMode(4);
         MapCursor_SetTilePosition(self->p6c->b6e, self->p6c->b6f);
         return 2;
     } else if (r5 & 1) {

@@ -17,10 +17,10 @@ typedef struct {
     u8 tab[8][5];
 } G;
 
-extern G *func_020e89a0(void);
+extern G *Auction_GetSavedState(void);
 extern s32 Auction_TestMappedAssignmentGroupFlag(u32);
-extern u32 func_020d3a5c(void);
-extern s32 func_020e89b4(u32);
+extern u32 EventScript_GetSavedEventState(void);
+extern s32 Auction_GetAssignmentGroupIndex(u32);
 extern E *func_020cb7a8(s32);
 extern s32 func_020cad30(s32);
 
@@ -35,10 +35,10 @@ void WorldMap_RefreshAuctionLineup(u32 a0)
     s32 j;
     s32 z;
 
-    g = func_020e89a0();
+    g = Auction_GetSavedState();
     if (Auction_TestMappedAssignmentGroupFlag(a0) != 0) return;
-    n = func_020d3a5c();
-    sel = func_020e89b4(a0);
+    n = EventScript_GetSavedEventState();
+    sel = Auction_GetAssignmentGroupIndex(a0);
     i = 0;
     goto c4;
 b4:

@@ -36,12 +36,12 @@ extern void FileEntry_Close(void *);
 extern s32 AuctionSub_RequestMemoryTextureAndPalette(void *, s32, u8 *, void *);
 extern s32 UiResource_AreLoadsComplete(void);
 extern s32 SaveData_GetByteVariable(s32);
-extern s32 func_020e89b4(s32);
+extern s32 Auction_GetAssignmentGroupIndex(s32);
 extern u32 UiTexture_GetOrLoad(s32, void *, s32, s32);
 extern void UiDsl_InitLoadDescriptor(void *);
 extern u32 UiDsl_SubmitLoadDescriptor(void *);
 extern u32 UiLayout_Load(void *, s32);
-extern u8 *func_020e89a0(void);
+extern u8 *Auction_GetSavedState(void);
 extern s32 func_ov005_021335f8(void);
 extern void AuctionSub_LoadItemPreviewGraphics(void *);
 extern void AuctionSub_RebuildDetailDisplay(s32, s32, s32);
@@ -101,7 +101,7 @@ void AuctionSub_Initialize(C *c)
         c->cb(1);
     }
     *(s32 *)(gAuctionSub + 0x34) = -1;
-    *(s32 *)(gAuctionSub + 0x3e8) = func_020e89b4(SaveData_GetByteVariable(0x16));
+    *(s32 *)(gAuctionSub + 0x3e8) = Auction_GetAssignmentGroupIndex(SaveData_GetByteVariable(0x16));
     UiTexture_GetOrLoad(0, gAuctionSubComFigureTextureNameStorage, 3, 0);
     UiTexture_GetOrLoad(0, gAuctionSubFoundation4BitTextureNameStorage, 3, 0);
     p = gAuctionSubFoundationTextureNameStorage;
@@ -122,7 +122,7 @@ void AuctionSub_Initialize(C *c)
         if (UiResource_AreLoadsComplete()) break;
         c->cb(1);
     }
-    func_020e89a0();
+    Auction_GetSavedState();
     if (func_ov005_021335f8() != 0) {
         i = 0;
         goto lc;

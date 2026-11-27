@@ -21,9 +21,9 @@ typedef struct {
 
 extern S gSndPlayers[];
 
-extern void func_02042744(u32);
+extern void Mem_AllocateAndFreeLargestBlock(u32);
 
 void Mem_AllocateAndFreeLargestHeap6Block(void)
 {
-    func_02042744(6);
+    Mem_AllocateAndFreeLargestBlock(6);
 }

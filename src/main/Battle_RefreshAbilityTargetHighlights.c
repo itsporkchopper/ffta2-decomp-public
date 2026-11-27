@@ -3,7 +3,7 @@ extern u8 *AbilityData_GetRecord(s32 a);
 extern void Map_ClearAllTileHighlightCodes(void);
 extern void UnitActor_ResetLinkedListColors(void *a);
 extern s32 Ability_UsesMapObjectPlacementTargeting(s32 a);
-extern s32 func_020c37a8(s32 a);
+extern s32 Battle_UsesAutomaticUnitCommandInput(s32 a);
 extern s32 Ability_HasOperation0FWithTargetModeNineteen(s32 a);
 extern s32 Battle_BuildAbilityTileList(void *buf, s32 a, s32 b, s32 c, s32 d, u8 e, u8 f, s8 g, s8 h);
 extern void *Mem_AllocHeap5(s32 n);
@@ -30,12 +30,12 @@ s32 Battle_RefreshAbilityTargetHighlights(u8 *g0, s32 a0, s32 b0, s32 c0, u8 e, 
     Map_ClearAllTileHighlightCodes();
     UnitActor_ResetLinkedListColors(g + 0x1b8 + 0x9c00);
     if (Ability_UsesMapObjectPlacementTargeting(c) != 0) {
-        if (func_020c37a8(a) != 0) return 1;
+        if (Battle_UsesAutomaticUnitCommandInput(a) != 0) return 1;
     }
     if (info[0xb] == 5) return 1;
     if (info[0xb] == 0x12) return 1;
     if (Ability_HasOperation0FWithTargetModeNineteen(c) != 0) {
-        if (func_020c37a8(a) != 0) return 1;
+        if (Battle_UsesAutomaticUnitCommandInput(a) != 0) return 1;
     }
     dd = d;
     n = Battle_BuildAbilityTileList(0, a, b, c, dd, e, f, h, k);

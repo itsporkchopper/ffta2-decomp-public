@@ -71,7 +71,7 @@ extern void UiElement_SetVisibleWithChildren(void *a, u8 b);
 extern u32 Unit_GetProperty(u32 a, u32 b);
 extern void UiText_SetMessage(void *a, u32 b, u32 c);
 extern void UiNumber_SetValue(void *a, u32 b, u32 c);
-extern u32 func_020f5230(u32 a);
+extern u32 MenuWidget_IsEntryInStatesFiveSixEightTenToTwelveOrFourteen(u32 a);
 extern MenuWidgetPreviewRenderAccess *UnitActor_GetRenderInstanceByUnit(u32 a);
 extern u32 Msg_GetString(u32 a, u32 b, void *c);
 extern u32 Text_GetSizeWithTerminator(u32 a);
@@ -124,7 +124,7 @@ u32 MenuWidget_DrawUnitPreviewListRow(MenuWidgetUnitPreviewRowAccess *window, vo
         } else {
             r6->x = emptyTextAnchor->x;
             r6->y = emptyTextAnchor->y;
-            if (func_020f5230(entry->id) != 0) {
+            if (MenuWidget_IsEntryInStatesFiveSixEightTenToTwelveOrFourteen(entry->id) != 0) {
                 UiText_SetMessage(r6, 0x430f, r7);
             } else if (data_ov007_02142970[0] == 2) {
                 UiText_SetMessage(r6, 0x42a3, r7);
@@ -156,7 +156,7 @@ u32 MenuWidget_DrawUnitPreviewListRow(MenuWidgetUnitPreviewRowAccess *window, vo
     }
     r5 = 0;
     if (entry != 0 && window->f86 == 5) {
-        if (func_020f5230(entry->id) == 0) {
+        if (MenuWidget_IsEntryInStatesFiveSixEightTenToTwelveOrFourteen(entry->id) == 0) {
             r5 = (MenuWidgetPreviewElementAccess *)1;
         }
     }

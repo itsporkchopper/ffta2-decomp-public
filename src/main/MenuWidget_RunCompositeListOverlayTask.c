@@ -36,7 +36,7 @@ extern u16 *Scene_GetPreviousState(void);
 extern s32 EventScript_IsQueueActive(void);
 extern void MenuWidget_CreateGridContentFlowIfAbsent(void);
 extern s32 MenuWidget_GetGridContentFlowStatus(void);
-extern u8 *func_020cb288(u32);
+extern u8 *SystemData_GetMenuEntryDefinition(u32);
 extern void MenuWidget_RequestGridContentFlowDestroy(void);
 extern void Mem_Free(void *);
 extern void UiTextPanel_ReleaseGroup(void);
@@ -102,7 +102,7 @@ void MenuWidget_RunCompositeListOverlayTask(S *self)
             self->f8 = 10;
             break;
         case 1:
-            data_02132400.f8->f435 = func_020cb288(data_02132400.f8->f6)[0x2d];
+            data_02132400.f8->f435 = SystemData_GetMenuEntryDefinition(data_02132400.f8->f6)[0x2d];
             self->f8 = 5;
             r5 = 8;
             break;

@@ -18,7 +18,7 @@ extern u8 Unit_GetBattleSlotProperty(s32, s32);
 extern u32 Battle_CreateActionList(void);
 extern void func_0208328c(s32);
 extern void Battle_ResolveActionSequence(u32, void *, void *, s32, s32, s32, s32, s32);
-extern u8 *func_0207b980(u32);
+extern u8 *Battle_GetActionResultList(u32);
 void Battle_CreateAndResolveUnitAbilityActionList(s32 a, s32 b, s32 c, u8 d)
 {
     T t;
@@ -40,7 +40,7 @@ void Battle_CreateAndResolveUnitAbilityActionList(s32 a, s32 b, s32 c, u8 d)
         G *g2 = Battle_GetContext();
         Battle_ResolveActionSequence(g1->f91c, g2, &t, 1, a, t.a, t.b, 0);
     }
-    func_0207b980(Battle_GetContext()->f91c)[0x35] = d;
+    Battle_GetActionResultList(Battle_GetContext()->f91c)[0x35] = d;
     func_0208328c(0);
     Battle_GetContext()->vt->f(1);
 }

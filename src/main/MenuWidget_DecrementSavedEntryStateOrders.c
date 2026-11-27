@@ -4,7 +4,7 @@
 typedef struct { u8 a, b, c; } R;
 extern void *gMenuWidgetEntryStateOrderFilterMasks[];
 extern s32 MenuWidget_MatchesEntryFilter(void *p, u16 id, s32 a, s32 b);
-extern R *func_020f21b8(u16 id);
+extern R *MenuWidget_GetSavedEntryRecord(u16 id);
 void MenuWidget_DecrementSavedEntryStateOrders(u32 n)
 {
     void *p; s32 i, z;
@@ -12,7 +12,7 @@ void MenuWidget_DecrementSavedEntryStateOrders(u32 n)
     goto cond;
 body:
     if (MenuWidget_MatchesEntryFilter(p, i, z, z) != 0) {
-        R *r = func_020f21b8(i);
+        R *r = MenuWidget_GetSavedEntryRecord(i);
         if (r->c > 1) r->c--;
     }
     i++;

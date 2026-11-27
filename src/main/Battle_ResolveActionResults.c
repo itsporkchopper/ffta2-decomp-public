@@ -71,7 +71,7 @@ extern s32 Battle_FindFirstResultUnitSlot(u32, void *);
 extern s32 Battle_FindNextResultUnitSlot(u32, s32, void *);
 extern u32 Battle_GetUnitTableEntry(s32);
 extern s32 Unit_FootprintContainsTile(u32, u32, u8, u8, u8);
-extern s32 func_0207620c(E *, u32);
+extern s32 BattleResult_HasUnitOutsideReflectionFollowup(E *, u32);
 extern s32 Battle_UsesItemArcTargetResolution(u32, u32);
 extern void BattleVisual_TryBuildItemArcBetweenUnits(u32, u32, u32, void *);
 extern u32 Battle_FindPositionOverrideOriginalUnit(void *, u32);
@@ -87,8 +87,8 @@ extern s32 func_02076354(Rs *, s32);
 extern s32 func_0207631c(Rs *, s32);
 extern s32 BattleResult_HasFadeOutRequest(Rs *, s32);
 extern s32 BattleResult_HasDropQueryOverride(Rs *, s32);
-extern s32 func_020763f4(Rs *, s32);
-extern s32 func_020763c4(Rs *, s32);
+extern s32 BattleResult_HasTileDisplacementRequest(Rs *, s32);
+extern s32 BattleResult_HasUnitPlacementRequest(Rs *, s32);
 extern void func_02066fa8(u32, u32);
 extern R *Battle_AppendUnitResultNode(E *, u32, u32);
 extern s32 func_02062228(u32, u32);
@@ -417,7 +417,7 @@ b780e8:
         targetUnitTileX = (u8)Unit_GetBattleSlotProperty(r6, 0x2e);
         targetUnitTileY = (u8)Unit_GetBattleSlotProperty(r6, 0x2f);
         if (Unit_FootprintContainsTile(r6, targetUnitTileX, targetUnitTileY, currentTargetTile[0], currentTargetTile[1]) == 0) goto n79a58;
-        if (func_0207620c(actionResultNode, r6) != 0) goto n79a58;
+        if (BattleResult_HasUnitOutsideReflectionFollowup(actionResultNode, r6) != 0) goto n79a58;
     } else {
         sb4 = r6;
         r6 = s84;
@@ -516,7 +516,7 @@ l78690:
     sa8 |= BattleResult_HasDropQueryOverride(res, r7);
     s80 = actionDescriptor->b9;
     if (p9 != 0 && p6 == 0x349) goto l78730;
-    if (func_020763f4(res, r7) == 0) goto l78744;
+    if (BattleResult_HasTileDisplacementRequest(res, r7) == 0) goto l78744;
 l78730:
     s80 = 1;
     s9c |= 1;
@@ -643,7 +643,7 @@ l78744:
         if (func_02076354(res, r7) != 0) s70 = 1;
         if (func_0207631c(res, r7) != 0) s6c = 1;
         if (BattleResult_HasFadeOutRequest(res, r7) != 0) s64 = 1;
-        if (func_020763f4(res, r7) != 0) {
+        if (BattleResult_HasTileDisplacementRequest(res, r7) != 0) {
             s80 = 1;
             s9c |= 1;
         }
@@ -793,7 +793,7 @@ l7926c:
             s70 = 0;
             if (func_02076354(res, r7) != 0) s70 = 1;
             if (func_0207631c(res, r7) != 0) s6c = 1;
-            if (func_020763f4(res, r7) != 0) {
+            if (BattleResult_HasTileDisplacementRequest(res, r7) != 0) {
                 Dir_GetDelta(actionResultNode->f34, &q.q137, &q.q136);
                 q.q137 *= -1;
                 q.q136 *= -1;
@@ -931,7 +931,7 @@ l79d44:
                 d14c.h1 = abilityId;
                 cnt = Battle_CalculateAbilityEffectResults(res214, &d14c);
                 if (cnt == 0) goto n7a13c;
-                if (func_020763c4(res214, cnt) == 0) goto n7a13c;
+                if (BattleResult_HasUnitPlacementRequest(res214, cnt) == 0) goto n7a13c;
                 unitResultNode = Battle_AppendUnitResultNode(actionResultNode, 0, 0);
                 unitResultNode->f10 = placementUnits[k3];
                 unitResultNode->u.el[0].f6 = Unit_GetNthWeapon(actionResultNode->f38, 0);

@@ -12,10 +12,10 @@ extern s32 gAuctionTextToken28Value;
 extern s32 gAuctionTextToken27Value;
 
 extern int func_020e8b6c(void);
-extern u8 *func_020e89a0(void);
+extern u8 *Auction_GetSavedState(void);
 extern int func_020e88e8(int);
-extern int func_020e89b4(int);
-extern int func_020e8a70(int);
+extern int Auction_GetAssignmentGroupIndex(int);
+extern int Auction_GetAssignmentGroupFlagMaskOne(int);
 extern u32 Rand_NextU32(int);
 extern void Text_SetPrimaryArgument(int);
 extern void Text_SetSecondaryArgument(int);
@@ -64,7 +64,7 @@ b2:
 c2:
     if (i < func_020e8b6c()) goto b2;
 d2:
-    q = func_020e89a0();
+    q = Auction_GetSavedState();
     h = *(u16 *)(q + data_021318a6 * 2 + 0x2c);
     Text_SetPrimaryArgument(h);
     Text_SetSecondaryArgument(1);
@@ -78,7 +78,7 @@ d2:
     } else {
         int t = B8(0x924);
         if (t == func_020e88e8(data_021318a6) ||
-            (t == 0x20 && func_020e8a70(func_020e89b4(data_021318a6)))) {
+            (t == 0x20 && Auction_GetAssignmentGroupFlagMaskOne(Auction_GetAssignmentGroupIndex(data_021318a6)))) {
             p = P; v = *(u16 *)(p + 0x8da2);
         } else {
             switch (Rand_NextU32(0) % 3) {

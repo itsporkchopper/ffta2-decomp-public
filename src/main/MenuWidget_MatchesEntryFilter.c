@@ -17,8 +17,8 @@ typedef struct { u32 w; u32 x; } W;
 typedef struct { u8 b; u8 p[7]; } B;
 extern const W gMenuWidgetFirstEntryStateFilterMask[5];
 extern const B gMenuWidgetEntryStateFilterRecordTailStorage[];
-extern F *func_020f21b8(u32 id);
-extern C2 *func_020cb288(u32 id);
+extern F *MenuWidget_GetSavedEntryRecord(u32 id);
+extern C2 *SystemData_GetMenuEntryDefinition(u32 id);
 extern s32 MenuWidget_BuildEntryGroupSummaryFromSceneParameters(u32 id, S *o, u16 *src);
 extern s32 MenuWidget_BuildEntryGroupSummaryFromRecords(u32 id, S *o);
 extern s32 MenuWidget_HasEntryResultCodeTwoOrThree(F *p);
@@ -39,8 +39,8 @@ s32 MenuWidget_MatchesEntryFilter(u32 mask, s32 id, s32 flag, u16 *src)
     u16 *ids;
     F *t;
     c = 0;
-    q = func_020f21b8(id);
-    if (src == 0) c = func_020cb288(id);
+    q = MenuWidget_GetSavedEntryRecord(id);
+    if (src == 0) c = SystemData_GetMenuEntryDefinition(id);
     if (flag == 0) {
         if (src != 0) {
             if (src[0] != 0 && id != src[0]) return 0;
@@ -55,7 +55,7 @@ s32 MenuWidget_MatchesEntryFilter(u32 mask, s32 id, s32 flag, u16 *src)
         ids = buf.ids;
         goto c1;
     b1:
-        if (func_020f21b8(ids[k])->lo == 0xa) return 1;
+        if (MenuWidget_GetSavedEntryRecord(ids[k])->lo == 0xa) return 1;
         k++;
     c1:
         if (k < n) goto b1;
@@ -68,7 +68,7 @@ s32 MenuWidget_MatchesEntryFilter(u32 mask, s32 id, s32 flag, u16 *src)
             ids = buf.ids;
             goto c2;
         b2:
-            if (func_020f21b8(ids[i])->lo == 8) return 1;
+            if (MenuWidget_GetSavedEntryRecord(ids[i])->lo == 8) return 1;
             i++;
         c2:
             if (i < n) goto b2;
@@ -117,7 +117,7 @@ s32 MenuWidget_MatchesEntryFilter(u32 mask, s32 id, s32 flag, u16 *src)
         flag = (s32)buf.ids; /* flag is dead here: it holds the ids base */
         goto c3;
     b3:
-        if (MenuWidget_IsEntryRecordInStatesSevenEightOrTwelve(func_020f21b8(((u16 *)flag)[k])) != 0) {
+        if (MenuWidget_IsEntryRecordInStatesSevenEightOrTwelve(MenuWidget_GetSavedEntryRecord(((u16 *)flag)[k])) != 0) {
             i = 1;
             goto e3;
         }
@@ -130,7 +130,7 @@ s32 MenuWidget_MatchesEntryFilter(u32 mask, s32 id, s32 flag, u16 *src)
         goto c4;
     b4:
         {
-            t = func_020f21b8(ids[k]);
+            t = MenuWidget_GetSavedEntryRecord(ids[k]);
             if (i == 0 && (mask & 0x100) != 0) {
                 if (t->lo == 3) return 1;
             }

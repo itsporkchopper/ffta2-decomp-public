@@ -29,7 +29,7 @@ typedef struct {
     u32 fc;
     u32 f10;
 } D;
-extern D data_021315cc;
+extern D gBattleEffectActorPaletteRefreshRequestStorage;
 extern struct {
     u8 pad[0x1ef];
     u8 n;
@@ -90,11 +90,11 @@ void BattleEffect_UpdateActorPaletteAndTransforms(S *s)
     u32 xa_8;
     g = (u8 *)Battle_GetContext();
     o = s->f10;
-    if (data_021315cc.f0 != 0) {
+    if (gBattleEffectActorPaletteRefreshRequestStorage.f0 != 0) {
         if (o->f_fd == 1 && o->f_fc == 2) {
-            e = BattleEffect_FindActorPaletteRecord(s, data_021315cc.f8);
-            if (e != 0) MI_CpuCopy8((void *)data_021315cc.fc, e->f4, data_021315cc.f10);
-            data_021315cc.f0 = 0;
+            e = BattleEffect_FindActorPaletteRecord(s, gBattleEffectActorPaletteRefreshRequestStorage.f8);
+            if (e != 0) MI_CpuCopy8((void *)gBattleEffectActorPaletteRefreshRequestStorage.fc, e->f4, gBattleEffectActorPaletteRefreshRequestStorage.f10);
+            gBattleEffectActorPaletteRefreshRequestStorage.f0 = 0;
         }
     }
     if (o->b1 == 0) {

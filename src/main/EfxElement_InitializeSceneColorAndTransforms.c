@@ -56,8 +56,8 @@ typedef struct {
     s32 f1e8;
 } Z;
 extern u32 gEfxElementSceneOffsetAndCaptureControl[];
-extern D data_02128308;
-extern u32 data_0212830c[];
+extern D gEfxSceneActorAlphaTransitionPhaseStorage;
+extern u32 gEfxSceneActorAlphaExclusionsAndValueStorage[];
 extern G *gEfxCurrentInstance;
 extern Z data_0212876c;
 extern u32 data_02128854[];
@@ -98,12 +98,12 @@ BOOL EfxElement_InitializeSceneColorAndTransforms(O *o)
     EfxElement_ApplySceneColorAndTransforms(o);
     if (r->ff0 != 0) goto ret;
     if (gEfxElementSceneOffsetAndCaptureControl[1] == 0) goto ret;
-    if (data_02128308.f0 != 0) goto ret;
-    if (data_02128308.f34 != 0x1f) goto ret;
+    if (gEfxSceneActorAlphaTransitionPhaseStorage.f0 != 0) goto ret;
+    if (gEfxSceneActorAlphaTransitionPhaseStorage.f34 != 0x1f) goto ret;
     n = 0;
-    MI_CpuFill8(&data_02128308, n, 0x38);
-    data_02128308.f0 = 1;
-    data_02128308.f34 = 0x1f;
+    MI_CpuFill8(&gEfxSceneActorAlphaTransitionPhaseStorage, n, 0x38);
+    gEfxSceneActorAlphaTransitionPhaseStorage.f0 = 1;
+    gEfxSceneActorAlphaTransitionPhaseStorage.f34 = 0x1f;
     g = gEfxCurrentInstance;
     if (g->f228.f0) {
         if (g->h1f2.f9 == 0) {
@@ -111,7 +111,7 @@ BOOL EfxElement_InitializeSceneColorAndTransforms(O *o)
         } else {
             t = Util_ZeroToOne(data_0212876c.fe4);
         }
-        data_02128308.f4 = Unit_GetByBattleSlot(t);
+        gEfxSceneActorAlphaTransitionPhaseStorage.f4 = Unit_GetByBattleSlot(t);
         g = gEfxCurrentInstance;
         n = 0;
         if (g->h1f2.f9 == 0) {
@@ -119,7 +119,7 @@ BOOL EfxElement_InitializeSceneColorAndTransforms(O *o)
         b1:
             t = Unit_GetByBattleSlot(Util_ZeroToOne(g->f10[n]));
             k = n + 1;
-            data_0212830c[k] = t;
+            gEfxSceneActorAlphaExclusionsAndValueStorage[k] = t;
             n = k;
         c1:
             g = gEfxCurrentInstance;
@@ -129,7 +129,7 @@ BOOL EfxElement_InitializeSceneColorAndTransforms(O *o)
         b2:
             t = Unit_GetByBattleSlot(Util_ZeroToOne(data_02128854[n]));
             k = n + 1;
-            data_0212830c[k] = t;
+            gEfxSceneActorAlphaExclusionsAndValueStorage[k] = t;
             n = k;
         c2:
             if (n < data_0212876c.f1e8) goto b2;
@@ -142,7 +142,7 @@ b3:
         if ((p->hda & 0x40) == 0) {
             t = p->fc;
             k = n + 1;
-            data_0212830c[n++] = t;
+            gEfxSceneActorAlphaExclusionsAndValueStorage[n++] = t;
         }
     }
     p = p->next;

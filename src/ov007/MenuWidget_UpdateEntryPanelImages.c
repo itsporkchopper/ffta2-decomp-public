@@ -12,7 +12,7 @@ typedef struct MenuWidgetPanelVisibilityGroup {
     u8 *elementListDescriptor;
 } MenuWidgetPanelVisibilityGroup;
 
-extern u8 *func_020cb288(u32 a);
+extern u8 *SystemData_GetMenuEntryDefinition(u32 a);
 extern MenuWidgetPanelElementVisibilityAccess *UiElement_FindById(void *a, u32 b);
 extern void UiImage_SetTextureRectIndex(MenuWidgetPanelElementVisibilityAccess *o, u32 a);
 extern void UiImage_SetPaletteIndex(MenuWidgetPanelElementVisibilityAccess *o, u32 a);
@@ -45,7 +45,7 @@ void MenuWidget_UpdateEntryPanelImages(u8 *window, s32 displayFlag)
 
     r5 = window[0x84];
     if (r5 == 4) {
-        if (func_020cb288(*(u16 *)(window + 0x86))[0] == 4) {
+        if (SystemData_GetMenuEntryDefinition(*(u16 *)(window + 0x86))[0] == 4) {
             r5 = 6;
         }
     }

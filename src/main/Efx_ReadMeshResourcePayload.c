@@ -11,7 +11,7 @@ typedef struct {
 extern void Efx_ClearMeshResourcePayload(Out *);
 extern void MI_CpuCopy8(void *, void *, u32);
 extern void *Mem_AllocByCategory(u32, u32);
-extern s32 func_02036aac(s32, s32, s32);
+extern s32 Efx_FindResourceNodeByKeyParts(s32, s32, s32);
 u8 *Efx_ReadMeshResourcePayload(Out *o, u8 *in) {
     u8 *p;
     u32 n;
@@ -123,7 +123,7 @@ u8 *Efx_ReadMeshResourcePayload(Out *o, u8 *in) {
         n = 0;
         goto c1c;
         b1c: {
-            ((u32 *)o->f184)[n] = func_02036aac(o->fc, 0x52, ((u8 *)o->f180)[n]);
+            ((u32 *)o->f184)[n] = Efx_FindResourceNodeByKeyParts(o->fc, 0x52, ((u8 *)o->f180)[n]);
             n++;
         }
         c1c: if ((s32)n < o->h1c) goto b1c;

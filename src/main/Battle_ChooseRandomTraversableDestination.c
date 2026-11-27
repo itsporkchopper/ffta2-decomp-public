@@ -9,7 +9,7 @@ extern s32 Unit_IsTileTraversable(void *o, s32 x, s32 y);
 extern void *Unit_FindAtTile(u32 x, u32 y);
 extern void MATH_QSort(void *base, s32 n, s32 sz, void *cmp, s32 e);
 extern s32 Battle_CompareDestinationOffsetsByDistanceBand(void *a, void *b);
-extern s32 func_02042658(s32 n);
+extern s32 Rand_NextHalfDifferenceOfModuloPairs(s32 n);
 extern s32 abs(s32 x);
 extern u16 Rand_NextU16(void);
 extern void Mem_Free(void *p);
@@ -68,7 +68,7 @@ cy:
         *outy = ay;
     } else {
         MATH_QSort(buf, n, 2, Battle_CompareDestinationOffsetsByDistanceBand, 0);
-        k = abs(func_02042658(n - 1));
+        k = abs(Rand_NextHalfDifferenceOfModuloPairs(n - 1));
         if (k >= n) k = n - 1;
         sum = abs(P[k][0]) + abs(P[k][1]);
         first = -1;

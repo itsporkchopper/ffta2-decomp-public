@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern s32 data_02131690[2][2];
+extern s32 gUiWindowSharedUnitFaceTextWindowsStorage[2][2];
 extern void UiTexture_EnsureSharedPixelPool(s32 n);
 extern s32 UiObj_Create(s32 a, s32 b, void *c, void *d);
 extern void UiWindow_HandleSharedTextureHostMessage(void);
@@ -23,9 +23,9 @@ b1:
     j = 0;
     goto c2;
 b2:
-    if (data_02131690[i][j] == 0) {
+    if (gUiWindowSharedUnitFaceTextWindowsStorage[i][j] == 0) {
         t.b = i;
-        data_02131690[i][j] = UiObj_Create(0, 0xa4, UiWindow_HandleUnitFaceTextMessage, &t);
+        gUiWindowSharedUnitFaceTextWindowsStorage[i][j] = UiObj_Create(0, 0xa4, UiWindow_HandleUnitFaceTextMessage, &t);
     }
     j++;
 c2:

@@ -11,10 +11,10 @@ typedef struct {
 typedef struct { u8 pad[0x10]; void *f10; u16 h14; u16 h16; u8 pad2[4]; u8 b1c; } Q;
 typedef struct { u8 pad[0x18]; void *f18; } O;
 
-extern N *func_0207b980(O *o);
-extern N *func_0207b990(O *o, N *n);
-extern Q *func_0207b998(N *n);
-extern Q *func_0207b9a0(N *n, Q *q);
+extern N *Battle_GetActionResultList(O *o);
+extern N *Battle_GetNextActionResultNode(O *o, N *n);
+extern Q *Battle_GetPrimaryActionUnitList(N *n);
+extern Q *Battle_GetNextActionUnitEntry(N *n, Q *q);
 extern s32 func_0207ba74(Q *q);
 extern u16 Ability_GetLearnedAbilityId(u32 a);
 extern u32 Unit_GetProperty(void *a, u32 b);
@@ -32,13 +32,13 @@ void BattleVisual_LearnAbilitiesAndAppendNotifications(O *o)
     Q *q;
     u16 r9;
     Q *r6;
-    n = func_0207b980(o);
+    n = Battle_GetActionResultList(o);
     goto ncond;
 nbody:
     if (n->f12b == 0) {
         r9 = Ability_GetLearnedAbilityId((u16)n->f1c);
         if (r9 != 0) {
-            q = func_0207b998(n);
+            q = Battle_GetPrimaryActionUnitList(n);
             goto qcond;
 qbody:
             if (func_0207ba74(q) != 0
@@ -55,12 +55,12 @@ qbody:
                 r6->b1c = 8;
                 o->f18 = List_Append(o->f18, r6);
             }
-            q = func_0207b9a0(n, q);
+            q = Battle_GetNextActionUnitEntry(n, q);
 qcond:
             if (q != 0) goto qbody;
         }
     }
-    n = func_0207b990(o, n);
+    n = Battle_GetNextActionResultNode(o, n);
 ncond:
     if (n != 0) goto nbody;
 }

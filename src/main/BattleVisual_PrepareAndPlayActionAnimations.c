@@ -56,7 +56,7 @@ extern s32 Unit_TestFlag(u32 h, u32 k);
 extern void UnitActor_QueueFadeByUnit(u32 h, u32 k, u32 z);
 extern u8 *Battle_GetContext(void);
 extern s32 UnitActor_IsQueueEmptyByUnit(void *g, u32 h);
-extern void func_0205967c(u8 *h, u32 z);
+extern void UnitActor_SetHideMark(u8 *h, u32 z);
 extern void UnitActor_SetVisible(u8 *h, u32 z);
 extern void UnitActor_SetAnimationPaused(u8 *h, u32 z);
 extern void BattleVisual_PlayFlaggedUnitEffects(S *s, Vt *v);
@@ -64,7 +64,7 @@ extern void BattleVisual_PlayAnimationAndUnitEffect(u32 a, u32 b, u32 c, Vt *v);
 extern s32 BattleVisual_UsesReactionAbilityPresentation(S *s);
 extern s32 Battle_UsesItemArcTargetResolution(u32 a, u32 b);
 extern s32 func_02048c64(u32 a, u32 b);
-extern Q *func_0207b998(S *s);
+extern Q *Battle_GetPrimaryActionUnitList(S *s);
 extern void Unit_GetTilePosition(u32 h, u8 *a, u8 *b);
 extern void Battle_LoadArrowFrameFromTilePositions(u32 a, u32 b, u32 c, u32 d, u32 e, Vt *v);
 extern void Battle_LoadArrowFrameFromWorldPositions(u32 a, u32 b, u32 c, u32 d, u32 e, Vt *v);
@@ -121,7 +121,7 @@ u32 BattleVisual_PrepareAndPlayActionAnimations(G *a0, S *s, O *o)
             if (Unit_TestFlag(s->f38, 0xe) == 0) {
                 UnitActor_QueueFadeByUnit(s->f38, 0x10, 1);
                 WAIT_LOAD(1)
-                func_0205967c(h, 0);
+                UnitActor_SetHideMark(h, 0);
                 UnitActor_SetVisible(h, 1);
                 UnitActor_QueueFadeByUnit(s->f38, 0x10, 0);
                 WAIT_LOAD(2)
@@ -133,7 +133,7 @@ u32 BattleVisual_PrepareAndPlayActionAnimations(G *a0, S *s, O *o)
     if (s->h2c & 4) BattleVisual_PlayAnimationAndUnitEffect(s->f38, 3, s->b34, a0->vt);
     if (BattleVisual_UsesReactionAbilityPresentation(s) != 0) goto end;
     if (Battle_UsesItemArcTargetResolution(s->h2e, id) != 0) {
-        Q *q = func_0207b998(s);
+        Q *q = Battle_GetPrimaryActionUnitList(s);
         if (q == 0) {
             Unit_GetTilePosition(s->f38, &l.pb[3], &l.pb[2]);
             Battle_LoadArrowFrameFromTilePositions(l.pb[3], l.pb[2], s->b10, s->b11, 0, a0->vt);
@@ -167,7 +167,7 @@ afterstr:
         Unit_GetTilePosition(s->f38, &l.pb[1], &l.pb[0]);
         o->h6 = Map_ClassifyTileHeightDifference(l.pb[1], l.pb[0], s->b10, s->b11);
         r9 = 0;
-        q = func_0207b998(s);
+        q = Battle_GetPrimaryActionUnitList(s);
         if (q != 0) {
             if (s->b35 == 1) r9 = q->h9e;
         }

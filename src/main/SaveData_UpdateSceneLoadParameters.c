@@ -14,12 +14,12 @@ typedef struct {
     u16 f22;
     u8 f24, f25, f26, f27, f28, f29, f2a, f2b, f2c, f2d;
 } S;
-extern u8 *func_020bca7c(void);
+extern u8 *SaveData_GetSecondaryBlockThunk(void);
 extern D *SaveData_GetSceneLoadParameters(void);
 extern void SaveData_PackSceneEntryParameters(void *, void *);
 extern void MI_CpuFill8(void *, u32, u32);
 void SaveData_UpdateSceneLoadParameters(S *s) {
-    u8 *base = func_020bca7c();
+    u8 *base = SaveData_GetSecondaryBlockThunk();
     D *d;
     if (s != 0) {
         d = SaveData_GetSceneLoadParameters();

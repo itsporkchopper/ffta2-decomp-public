@@ -3,7 +3,7 @@ typedef struct { u8 b0; u8 b1; u8 b2; } E;
 extern const u32 gMenuWidgetEntryStateOrderFilterMasks[];
 extern s16 data_0211e482[];
 extern s32 MenuWidget_MatchesEntryFilter(u32 mask, u16 id, s32 flag, void *src);
-extern E *func_020f21b8(u16 id);
+extern E *MenuWidget_GetSavedEntryRecord(u16 id);
 void MenuWidget_CompactSavedEntryStateOrders(u32 idx)
 {
     E *e;
@@ -21,7 +21,7 @@ body:
         goto c1;
     b1:
         if (MenuWidget_MatchesEntryFilter(mask, i, z, (void *)z) != 0) {
-            v = func_020f21b8(i)->b2 & 0xff;
+            v = MenuWidget_GetSavedEntryRecord(i)->b2 & 0xff;
             if (v >= k) { if (v < mn) mn = v; }
         }
         i++;
@@ -34,7 +34,7 @@ body:
             goto c2;
         b2:
             if (MenuWidget_MatchesEntryFilter(mask, i, z, (void *)z) != 0) {
-                e = func_020f21b8(i);
+                e = MenuWidget_GetSavedEntryRecord(i);
                 if (e->b2 == m) e->b2 = k;
             }
             i++;

@@ -134,7 +134,7 @@ extern void Sound_PlayMenuHenseiEffect(u32);
 extern void PartyMenu_BuildBankedItemRows(PartyMenuBankedWindowAccess *);
 extern void PartyMenu_UpdateVisibleBankItemIcons(PartyMenuBankedWindowAccess *);
 extern void UiList_SetScrollAndSelection(void *, u32, u32, u32);
-extern void func_020b1834(void *);
+extern void UiElements_ClearTextUploadMarks(void *);
 extern void PartyMenu_BeginLinkedWindowHide(PartyMenuBankedWindowAccess *);
 extern s32 PartyMenu_IsLastNonemptyBankSelected(PartyMenuBankedWindowAccess *);
 extern s32 PartyMenu_AdvanceBankSelection(PartyMenuBankedWindowAccess *);
@@ -347,7 +347,7 @@ s32 PartyMenu_HandleBankedListMessage(PartyMenuBankedWindowAccess *window, Msg *
                 UiList_SetScrollAndSelection(window->listChild, listState->fl.lo, listState->fl.mid, 0);
                 PartyMenu_UpdateVisibleBankItemIcons(window);
                 if (window->listChild != 0 && window->listChild->f7c != 0) {
-                    func_020b1834(window->listChild->f7c + 0x24);
+                    UiElements_ClearTextUploadMarks(window->listChild->f7c + 0x24);
                 }
             } else {
                 window->f17 = 0;

@@ -280,7 +280,7 @@ extern s32 Battle_GetUnitBySlotIndex();
 extern s32 Unit_TestFlagSafe();
 extern s32 Battle_CountUnitMatches();
 extern s32 UnitList_CollectUnits();
-extern s32 func_020bca7c();
+extern s32 SaveData_GetSecondaryBlockThunk();
 extern s32 SaveData_AdjustBoundedIntCounter();
 extern s32 AbilityData_GetRecord();
 extern s32 ItemData_GetRecord();
@@ -1121,11 +1121,11 @@ s32 ScriptBuiltin_DispatchGameDataOperations(S *s, u32 op)
         return 2;
     }
     case 0x6ac: {
-        s->f208 = *(u16 *)((u8 *)(func_020bca7c(s) + 0x1400) + 0xcc);
+        s->f208 = *(u16 *)((u8 *)(SaveData_GetSecondaryBlockThunk(s) + 0x1400) + 0xcc);
         return 2;
     }
     case 0x6ad: {
-        s->f208 = *(u16 *)((u8 *)(func_020bca7c(s) + 0x1400) + 0xce);
+        s->f208 = *(u16 *)((u8 *)(SaveData_GetSecondaryBlockThunk(s) + 0x1400) + 0xce);
         return 2;
     }
     case 0x6ae: {

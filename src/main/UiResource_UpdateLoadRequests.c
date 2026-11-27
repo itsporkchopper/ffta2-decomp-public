@@ -6,7 +6,7 @@ extern s32 UiResource_IsRequestFileDone(E *);
 extern void UiResource_CloseRequestFile(E *);
 extern void UiResource_ReleaseLoadRequest(E *);
 extern void UiResource_FreeRequestBuffer(E *);
-extern void func_020a3250(s32, s32, u32);
+extern void UiTexture_PrepareDataAndQueueUploads(s32, s32, u32);
 extern void func_020a391c(s32, S *);
 extern void UiResource_QueueTexturePreloads(s32, u8 *, E *);
 extern s32 UiTexture_PollTransfers(s32, s32);
@@ -24,7 +24,7 @@ body:
         UiResource_CloseRequestFile(e);
         switch (e->fa) {
         case 1:
-            func_020a3250(e->f14, e->f4, e->fc);
+            UiTexture_PrepareDataAndQueueUploads(e->f14, e->f4, e->fc);
             e->f8 = 2;
             break;
         case 2:

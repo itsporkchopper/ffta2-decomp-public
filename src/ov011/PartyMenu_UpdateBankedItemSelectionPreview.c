@@ -48,7 +48,7 @@ typedef struct {
 } Msg;
 
 extern void *PartyMenu_GetSelectedEntry(Self *);
-extern void func_020b1834(void *);
+extern void UiElements_ClearTextUploadMarks(void *);
 extern void PartyMenu_UpdateBankedItemHelp(void *, u32);
 extern void ItemInfo_SetComparisonItem(u32);
 extern void PartyMenu_PreviewEquipmentSelection(Self *, u32);
@@ -84,7 +84,7 @@ body:
 cond:
         if (i < e->cnt) goto body;
         if (self->map != 0 && self->map->p7c != 0) {
-            func_020b1834(self->map->p7c + 0x24);
+            UiElements_ClearTextUploadMarks(self->map->p7c + 0x24);
         }
     }
     p = e->item[e->idx[m->w8]].p;

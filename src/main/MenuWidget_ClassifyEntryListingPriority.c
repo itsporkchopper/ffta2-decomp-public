@@ -4,8 +4,8 @@ typedef struct { u8 st : 4; u8 hi : 4; u8 b1; u8 b2; } R;
 typedef struct { u8 type; u8 pad[0xc]; u8 b0d; } T;
 typedef struct { u8 type, flag, th; } E;
 extern const E gMenuWidgetEntryListingPriorityRuleStorage[];
-extern R *func_020f21b8(u32 id);
-extern T *func_020cb288(u32 id);
+extern R *MenuWidget_GetSavedEntryRecord(u32 id);
+extern T *SystemData_GetMenuEntryDefinition(u32 id);
 extern BOOL MenuWidget_EntryMatchesSavedByteChoices(u32 id);
 extern s32 SaveData_GetFlag(u16 id);
 u32 MenuWidget_ClassifyEntryListingPriority(u32 id)
@@ -14,8 +14,8 @@ u32 MenuWidget_ClassifyEntryListingPriority(u32 id)
     R *r;
     T *t;
     const E *e;
-    r = func_020f21b8(id);
-    t = func_020cb288(id);
+    r = MenuWidget_GetSavedEntryRecord(id);
+    t = SystemData_GetMenuEntryDefinition(id);
     if (t->type != 1 && t->type != 2) return 8;
     if (r->st != 1 && r->st != 2) goto r8;
     if (MenuWidget_EntryMatchesSavedByteChoices(id) != 0) goto ok;

@@ -5,7 +5,7 @@ typedef struct { u8 pad[8]; s32 cap; s32 lim; } G;
 
 extern G *gAuctionSub;
 extern s32 func_020e8b6c(void);
-extern u32 func_020d3a5c(void);
+extern u32 EventScript_GetSavedEventState(void);
 extern E *Auction_GetBidderData(s32);
 extern s32 SaveData_GetFlag(u16);
 extern s32 func_020cad30(s32);
@@ -20,7 +20,7 @@ void AuctionSub_AddEligibleBiddersByChance(s32 k)
     E *p;
     u32 lim;
     if (func_020e8b6c() >= 6) return;
-    lim = func_020d3a5c();
+    lim = EventScript_GetSavedEventState();
     t = 0;
     goto c1;
 b1:

@@ -39,7 +39,7 @@ extern void MenuGraphics_ReleaseSprites(void *, s32);
 extern void WorldMapMini_ReleaseSubPalettesAndCharacters(s32);
 extern void WorldMapMini_ReleaseSubBgTilemaps(s32);
 extern void WorldMapMini_ReleaseSubBg0Tilemap(s32);
-extern void func_02026e88(void);
+extern void Efx_ReleaseSceneRuntimeResources(void);
 extern void Scene_ReleaseUiResources(void);
 extern void UiResource_FreeLoadedData(s32);
 extern void UiTexture_ReleaseAll(void);
@@ -103,7 +103,7 @@ cond:
     case 6:
         break;
     }
-    func_02026e88();
+    Efx_ReleaseSceneRuntimeResources();
     Scene_ReleaseUiResources();
     UiResource_FreeLoadedData(data_0212f280);
     data_0212f280 = 0;

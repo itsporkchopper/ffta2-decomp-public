@@ -5,7 +5,7 @@ extern u32 UnitList_CollectUnits(s32 a, s32 b, u8 *c, s32 d);
 extern u32 Unit_GetProperty(u32 a, s32 b);
 extern void BitArray_Set(u8 *p, s32 i, s32 v);
 extern s32 Unit_IsTileTraversable(u32 a, s32 b, s32 c);
-extern u32 *func_020bca7c(void);
+extern u32 *SaveData_GetSecondaryBlockThunk(void);
 extern void BattleMenu_DisableEntry(void *self, s32 i);
 typedef struct {
     u8 pad0[0x7c];
@@ -61,7 +61,7 @@ body:
         if (f) BitArray_Set((u8 *)self + 0x3c4 + 0x400, j, 1);
         if (Unit_IsTileTraversable(self->f5c4[j], (s8)(u8)self->b, (s8)(u8)self->c) == 0) {
             BitArray_Set((u8 *)self + 0x3c4 + 0x400, j, 1);
-        } else if (((*func_020bca7c() << 23) >> 31) != 0) {
+        } else if (((*SaveData_GetSecondaryBlockThunk() << 23) >> 31) != 0) {
             BattleMenu_DisableEntry(self, j);
         }
         j++;

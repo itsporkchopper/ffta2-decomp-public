@@ -4,7 +4,7 @@ typedef struct { u8 pad[0xc]; void (*f0c)(s32); } T;
 typedef struct { u8 pad[0xc90c]; T *f90c; } S;
 typedef struct { u8 pad[0x10]; u32 f10; u8 pad2[0x8]; u16 f1c; } A;
 typedef struct { u8 pad[0x12]; u16 lo : 3; u16 t : 5; u16 hi : 8; u8 pad3[0x24]; u32 f38; } Q;
-extern Q *func_0207b980(void *);
+extern Q *Battle_GetActionResultList(void *);
 extern u32 Battle_GetActionNotificationList(void *);
 extern void BattleVisual_BeginPresentationContext(S *, u32, T *);
 extern void Unit_GetTilePosition(u32, u8 *, u8 *);
@@ -28,10 +28,10 @@ void BattleVisual_PresentActionListAndUnitMessages(S *s, A *a, u32 c, u32 d)
     Q *q;
     s32 ang;
     u8 x0, y0, x1, y1;
-    func_0207b980(a);
+    Battle_GetActionResultList(a);
     BattleVisual_BeginPresentationContext(s, a->f1c, s->f90c);
     if (a->f10 != 0) {
-        q = func_0207b980(a);
+        q = Battle_GetActionResultList(a);
         if (q != 0) {
             Unit_GetTilePosition(q->f38, &x0, &y0);
             Unit_GetTilePosition(a->f10, &x1, &y1);
@@ -57,7 +57,7 @@ c2:
     BattleVisual_EndPresentationContext(s, s->f90c, c, d, 0);
     BattleMapObject_RefreshAuxPlayback((u8 *)s + 0x328 + 0xc400);
     UnitActorManager_QueueMarkedActorFadeIns((u8 *)s + 0x1b8 + 0x9c00);
-    q = func_0207b980(a);
+    q = Battle_GetActionResultList(a);
     if (q != 0) {
         u32 t = q->t;
         if (t != 0 && t != 0xc) {

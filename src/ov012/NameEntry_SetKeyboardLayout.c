@@ -8,7 +8,7 @@ typedef struct { u8 variantLimit; u8 pad[15]; } E;
 
 extern const E data_ov012_02137494[];
 extern void NameEntry_SetKeyboardGridLayout(NameEntryKeyboardListAccess *, u32);
-extern void func_020b1834(void *);
+extern void UiElements_ClearTextUploadMarks(void *);
 extern void NameEntry_SetLayoutSelectorSelection(void *, u32);
 extern void NameEntry_SetKeyboardVariant(NameEntryLayoutChildrenAccess *, u8);
 extern void Sound_PlayMenuEffect(u32);
@@ -23,7 +23,7 @@ void NameEntry_SetKeyboardLayout(NameEntryLayoutChildrenAccess *window, u8 layou
     if (windowState->keyboard != 0) {
         NameEntry_SetKeyboardGridLayout(windowState->keyboard, layout);
         if (windowState->keyboard->listWindow != 0 && (p = windowState->keyboard->listWindow->f7c) != 0) {
-            func_020b1834(p + 0x24);
+            UiElements_ClearTextUploadMarks(p + 0x24);
         }
     }
     if (windowState->layoutSelector != 0) {

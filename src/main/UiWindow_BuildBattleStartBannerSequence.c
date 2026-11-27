@@ -15,7 +15,7 @@ typedef struct {
     u16 h1be;
 } O;
 typedef struct { u32 f0; u32 f4; u32 f8; u32 fc; u32 f10; u32 f14; } D;
-extern D data_0211dee8;
+extern D gUiWindowSharedTextChoiceAndSequenceStorage;
 extern void MI_CpuFill8(void *, s32, s32);
 extern void UiSequence_SetCommandBuffer(O *, void *, s32);
 extern void UiSequence_AppendCommand(O *, s32, s32);
@@ -29,8 +29,8 @@ void UiWindow_BuildBattleStartBannerSequence(O *o)
     E *e;
     MI_CpuFill8(a, 0, 0x20);
     e = &o->e;
-    a->f0 = data_0211dee8.f10;
-    a->f4 = data_0211dee8.f14;
+    a->f0 = gUiWindowSharedTextChoiceAndSequenceStorage.f10;
+    a->f4 = gUiWindowSharedTextChoiceAndSequenceStorage.f14;
     a->b8 = 1;
     a->ha = 0xfffe;
     a->hc = 9;

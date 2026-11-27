@@ -9,7 +9,7 @@ extern Q *gWirelessHandshakeChildData;
 extern s8 gWirelessHandshakeStarted;
 extern s8 gWirelessHandshakeCancelPollDisabled;
 extern s8 gWirelessResult;
-extern s8 data_02129a6b;
+extern s8 gWirelessSessionStartOrExitSelectionStorage;
 
 extern u32 Rand_NextU32(s32 a);
 extern Q *Wireless_FindChildSharedData(void);
@@ -107,7 +107,7 @@ s32 Wireless_StepParentHandshake(s32 a, s32 b)
         WirelessManager_Finalize();
         gWirelessHandshakeCancelPollDisabled = 0;
         gWirelessHandshakeStarted = 0;
-        data_02129a6b = 2;
+        gWirelessSessionStartOrExitSelectionStorage = 2;
         gWirelessResult = 5;
         return 1;
     case 0x400:

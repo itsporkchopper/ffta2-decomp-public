@@ -7,7 +7,7 @@ typedef struct { u8 pad[0x9c]; u8 f9c : 1; } Q;
 extern D gAuctionSubChoiceHelpMessageIds;
 extern u8 *gAuctionSub;
 
-extern Q *func_020e89a0(void);
+extern Q *Auction_GetSavedState(void);
 extern s32 func_020e88e8(s32);
 extern s32 func_ov005_021335f8(void);
 extern void SaveData_GetByteVariable(u32);
@@ -23,7 +23,7 @@ s32 AuctionSub_UpdateChoiceHelpState(void)
     gAuctionSubChoiceHelpMessageIds.h6 = 0xabfc + 0xe;
     i = 0;
     r = 1;
-    q = func_020e89a0();
+    q = Auction_GetSavedState();
     for (;;) {
         u8 *pp = (u8 *)q + *(s32 *)(gAuctionSub + 0x3e8) * 5;
         s8 c = *(s8 *)((u8 *)pp + 0x74 + i);

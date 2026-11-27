@@ -68,17 +68,17 @@ extern u32 ClanPub_GetAdjustedRosterCount(ClanPubStateAccess *a, s32 i);
 extern void MenuWidget_Destroy(u32 a);
 extern void ClanPub_SetEntrySlots(ClanPubStateAccess *a, s32 idx, void *src, s32 cnt, s32 flag);
 extern u32 func_ov007_0213451c(ClanPubStateAccess *a);
-extern void func_ov007_021340a4(ClanPubStateAccess *a);
+extern void ClanPub_UpdateSelectedEntryUnitStripFlags(ClanPubStateAccess *a);
 extern u32 ClanPub_CreatePresetContentLists(u32 a, u32 b);
 extern void Sound_PlayMenuEffect(u32 a);
 extern u32 MenuWidget_GetEntryInitialDayCountdown(u32 a);
 extern BOOL func_ov007_02133fdc(ClanPubStateAccess *a);
-extern BOOL func_020f5230(u32 a);
+extern BOOL MenuWidget_IsEntryInStatesFiveSixEightTenToTwelveOrFourteen(u32 a);
 extern u32 UiWindow_CreateMessageRequest(ClanPubMessageRequestStorage *q);
 extern void UiWindow_OpenRequest(void);
 extern void MenuWidget_CloseTree(u32 a);
-extern void func_ov007_0213413c(ClanPubStateAccess *a, u32 b);
-extern void func_ov007_021344ac(ClanPubStateAccess *a);
+extern void ClanPub_UpdateUnitStripScrollingEnabled(ClanPubStateAccess *a, u32 b);
+extern void ClanPub_PrepareSelectedEntryResourceLoads(ClanPubStateAccess *a);
 extern u32 ClanPub_GetResource(void);
 extern u8 *ClanPub_GetSelectedEntry(ClanPubStateAccess *a);
 extern u32 ClanPub_CreateEntryHeader(u32 a, u32 b, u32 c, u32 d);
@@ -125,7 +125,7 @@ u32 ClanPub_SetState(ClanPubStateAccess *window, u32 state)
         } else {
             window->selectedEntryIndex = r4;
         }
-        func_ov007_021340a4(window);
+        ClanPub_UpdateSelectedEntryUnitStripFlags(window);
         window->contentLists = ClanPub_CreatePresetContentLists(window->entryId, r4);
         window->b4 = 0;
         Sound_PlayMenuEffect(0xc);
@@ -163,7 +163,7 @@ u32 ClanPub_SetState(ClanPubStateAccess *window, u32 state)
             requestStorage.messageId = 0xb000;
             break;
         case 7:
-            if (func_020f5230(window->entryIds[window->selectedEntryIndex]) != 0) {
+            if (MenuWidget_IsEntryInStatesFiveSixEightTenToTwelveOrFourteen(window->entryIds[window->selectedEntryIndex]) != 0) {
                 requestStorage.messageId = 0xb060;
             } else {
                 requestStorage.messageId = 0xb003;
@@ -182,10 +182,10 @@ u32 ClanPub_SetState(ClanPubStateAccess *window, u32 state)
         break;
     case 8:
         MenuWidget_CloseTree(window->contentLists);
-        func_ov007_0213413c(window, 0);
+        ClanPub_UpdateUnitStripScrollingEnabled(window, 0);
         break;
     case 10:
-        func_ov007_021344ac(window);
+        ClanPub_PrepareSelectedEntryResourceLoads(window);
         resource = ClanPub_GetResource();
         selectedEntry = ClanPub_GetSelectedEntry(window);
         if (window->b7 == 0) {
@@ -224,7 +224,7 @@ u32 ClanPub_SetState(ClanPubStateAccess *window, u32 state)
         if (window->contentLists != 0) {
             MenuWidget_CloseTree(window->contentLists);
         }
-        func_ov007_0213413c(window, 0);
+        ClanPub_UpdateUnitStripScrollingEnabled(window, 0);
         if (window->compositeMenu != 0) {
             MenuWidget_CloseTree(window->compositeMenu);
             Sound_PlayMenuEffect(5);

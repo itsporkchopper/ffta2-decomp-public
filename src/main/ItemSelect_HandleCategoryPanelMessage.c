@@ -71,7 +71,7 @@ typedef struct {
 typedef struct { s32 x0, y0, x1, y1; } Rc;
 
 extern const L gItemSelectCategoryPanelTransitionPreset;
-extern const u8 data_0211b828[];
+extern const u8 gItemSelectFirstHiddenCategoryElementId[];
 extern const u8 gItemSelectFirstSelectedTabElementId[];
 extern const u8 gItemSelectCategoryTabElementIdTail[];
 
@@ -126,7 +126,7 @@ u32 ItemSelect_HandleCategoryPanelMessage(O *o, Msg *m)
         n = 8 - (n16 & 0xff);
         goto c1;
 b1:
-        UiElement_SetVisibleWithChildren(UiElement_FindById(o->f24, *(const u16 *)(data_0211b828 + i * 6)), 0);
+        UiElement_SetVisibleWithChildren(UiElement_FindById(o->f24, *(const u16 *)(gItemSelectFirstHiddenCategoryElementId + i * 6)), 0);
         i++;
 c1:
         if (i < n) goto b1;

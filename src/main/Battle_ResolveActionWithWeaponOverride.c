@@ -20,8 +20,8 @@ typedef struct C {
 extern void MI_CpuCopy8(void *, void *, u32);
 extern void Unit_ClearEquippedWeapons(void *);
 extern s32 Battle_ResolveActionResults(void *, void *, void *, void *, u8, u8, u16, u32, u32, u32, u32, u32, u32, u32);
-extern u32 func_0207b980(void *);
-extern u32 func_0207b990(void *, u32);
+extern u32 Battle_GetActionResultList(void *);
+extern u32 Battle_GetNextActionResultNode(void *, u32);
 extern void Battle_DeferSuccessorsOfMarkedUnitResults(u32);
 
 s32 Battle_ResolveActionWithWeaponOverride(void *a, void *b, C *c, u8 *d, u8 e, u8 f, u16 g, u32 h, u32 i, u32 j, u32 k, u32 l, u32 m, u32 n)
@@ -33,13 +33,13 @@ s32 Battle_ResolveActionWithWeaponOverride(void *a, void *b, C *c, u8 *d, u8 e, 
     if (c->b12) Unit_ClearEquippedWeapons(d);
     r = Battle_ResolveActionResults(a, b, c, d, e, f, g, h, i, j, k, l, m, n);
     if (c->b12) MI_CpuCopy8(buf, d + 0x44, 10);
-    p = func_0207b980(a);
+    p = Battle_GetActionResultList(a);
     if (p != 0) {
         goto cond;
     body:
-        p = func_0207b990(a, p);
+        p = Battle_GetNextActionResultNode(a, p);
     cond:
-        if (func_0207b990(a, p) != 0) goto body;
+        if (Battle_GetNextActionResultNode(a, p) != 0) goto body;
         Battle_DeferSuccessorsOfMarkedUnitResults(p);
     }
     return r;

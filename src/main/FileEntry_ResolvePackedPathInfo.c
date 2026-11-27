@@ -21,7 +21,7 @@ extern u8 *data_02126e30[];
 extern struct {
     u32 pad;
     u32 f4;
-} data_02126194;
+} gFileEntryReadThreadStateAndPathHashSize;
 
 extern s32 strlen(const u8 *s);
 extern s32 FileEntry_HashPath(u8 *a, u32 b);
@@ -49,7 +49,7 @@ void FileEntry_ResolvePackedPathInfo(u8 *a, u32 *o0, u32 *o1, u32 *o2)
     pl = &l;
     *(u32 *)((u8 *)pl + 8) = 0;
     n = strlen(a);
-    idx = FileEntry_HashPath(a, data_02126194.f4);
+    idx = FileEntry_HashPath(a, gFileEntryReadThreadStateAndPathHashSize.f4);
     MI_CpuCopy8(data_02126e30[0] + 8 + (u32)idx * 9, pl, 9);
     if (pl->flag == 0) {
         *o1 = pl->off << 2;

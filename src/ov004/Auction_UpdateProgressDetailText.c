@@ -29,7 +29,7 @@ typedef struct {
 } Obj;
 
 extern void *UiElement_FindById(void *, s32);
-extern Flags *func_020e89a0(void);
+extern Flags *Auction_GetSavedState(void);
 extern void *Msg_GetString(u16, s32, s32 *);
 extern void UiText_SetString(void *, void *, s32);
 extern void *Text_GetNextSegment(void *);
@@ -46,7 +46,7 @@ void Auction_UpdateProgressDetailText(Obj *o)
     void *h;
 
     cur = (p == 0) ? 0 : p->f9e * (p->fa6 + p->fa4) + (p->fa8 + p->fa2);
-    r = func_020e89a0();
+    r = Auction_GetSavedState();
     switch (cur) {
     case 0: v = r->b4 ? 0xac38 : 0xac3e; break;
     case 1: v = r->b3 ? 0xac39 : 0xac3f; break;

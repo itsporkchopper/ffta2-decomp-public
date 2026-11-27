@@ -2,7 +2,7 @@
 typedef struct { u8 pad[0xc]; void (*f)(s32); } Vt;
 extern void UiTextPanel_HideGroup(s32);
 extern u8 MapCursor_GetMode(void);
-extern void func_020a0798(s32);
+extern void MapCursor_SetMode(s32);
 extern s32 Battle_GetBusyUnitWindowCode(void);
 extern u8 UiWindow_GetSharedWindowActivityMask(void);
 extern void Battle_CopyUnitWindowSelectionDescriptor(u8 *, s32);
@@ -15,7 +15,7 @@ void Battle_SaveAndHideUnitWindows(Vt *vt, u8 *b, u8 *c, u8 *d, s32 *s0, s32 *s1
     UiTextPanel_HideGroup(0);
     UiTextPanel_HideGroup(1);
     *b = MapCursor_GetMode();
-    func_020a0798(0);
+    MapCursor_SetMode(0);
     goto c1;
 b1:
     vt->f(1);

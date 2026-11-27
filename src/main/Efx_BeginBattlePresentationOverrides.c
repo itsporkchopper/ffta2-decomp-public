@@ -1,7 +1,7 @@
 #include "types.h"
 
 typedef struct G { s32 f0; s32 f4; s32 f8; } G;
-extern G data_021289cc;
+extern G gEfxSequenceAndPresentationControlStorage;
 extern void MenuGraphics_SuspendUnitStripUpdates(void);
 extern s32 AudioStream_GetVolumePercent(void);
 extern void AudioStream_FadeVolumePercent(u32 a, s32 b);
@@ -18,10 +18,10 @@ void Efx_BeginBattlePresentationOverrides(u32 p)
     MenuGraphics_SuspendUnitStripUpdates();
     if (p < 0x289 || p > 0x289 + 0xc) {
         r = AudioStream_GetVolumePercent();
-        data_021289cc.f4 = r;
+        gEfxSequenceAndPresentationControlStorage.f4 = r;
         AudioStream_FadeVolumePercent(0x3c, r / 2);
     } else {
-        data_021289cc.f4 = 0x288 - 0x289;
+        gEfxSequenceAndPresentationControlStorage.f4 = 0x288 - 0x289;
     }
     EfxAux_SetSharedPlaybackBuffersSuspended(1);
     EfxMapController_InterruptOrRestoreSequence(1, 1);
@@ -29,6 +29,6 @@ void Efx_BeginBattlePresentationOverrides(u32 p)
     if (Map_HasActiveRectangleCutouts() != 0) {
         Task_Create(5, Efx_DisableMapCutoutsAfterDelayTask, 0x400, 0xad);
     } else {
-        data_021289cc.f8 = 0;
+        gEfxSequenceAndPresentationControlStorage.f8 = 0;
     }
 }

@@ -3,7 +3,7 @@
 typedef struct WorldMapAuctionPhaseAccess { u8 pad[0x9c]; u8 auctionPhaseBit : 1; } WorldMapAuctionPhaseAccess;
 typedef struct WorldMapPendingActionAccess { u8 pad0[0x8391]; s8 b8391; s8 b8392; s8 b8393; } WorldMapPendingActionAccess;
 extern WorldMapPendingActionAccess *gWorldMap;
-extern WorldMapAuctionPhaseAccess *func_020e89a0(void);
+extern WorldMapAuctionPhaseAccess *Auction_GetSavedState(void);
 extern u32 UiWindow_PreparePendingEntryResultFlags(void);
 extern void WorldMap_FadeOutAndUnloadMusic(u32 *a, u32 b);
 extern void WorldMap_LoadAndStartMusic(u32 *a, u32 b);
@@ -34,7 +34,7 @@ u32 WorldMap_ProcessPendingActions(u32 *context, s32 querySelector, s32 queryRes
     u32 pendingUiFlags;
     s32 sceneSelector;
     u32 musicFlag;
-    auctionSave = func_020e89a0();
+    auctionSave = Auction_GetSavedState();
     pendingUiFlags = UiWindow_PreparePendingEntryResultFlags();
     if (pendingUiFlags != 0) {
         musicFlag = pendingUiFlags & 1;

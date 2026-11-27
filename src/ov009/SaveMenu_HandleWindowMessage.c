@@ -30,7 +30,7 @@ extern void UiTextPanel_Show(u32 a, u32 b, u32 c, u32 d);
 extern void HitRects_Register(void *p);
 extern void HitRects_Unregister(void *p);
 extern void UiTextPanel_HideById(u32 v);
-extern void func_020b1834(void *p);
+extern void UiElements_ClearTextUploadMarks(void *p);
 extern void SaveMenu_UpdateSlotRow(void);
 
 u32 SaveMenu_HandleWindowMessage(A *windowObject, u32 *message)
@@ -74,7 +74,7 @@ u32 SaveMenu_HandleWindowMessage(A *windowObject, u32 *message)
         break;
     case 8:
         if (windowObject->p7c != 0 && windowObject->p7c->p7c != 0) {
-            func_020b1834(windowObject->p7c->p7c->o24);
+            UiElements_ClearTextUploadMarks(windowObject->p7c->p7c->o24);
         }
         break;
     }

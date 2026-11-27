@@ -32,7 +32,7 @@ extern s32 Obj_GetStateById(s32);
 extern u32 Pad_GetRepeat(void);
 extern u32 Pad_GetPressed(void);
 extern s32 PartyMenu_PollUnitCycleInput(Self *, u32);
-extern s32 func_0208ac10(void);
+extern s32 PartyMenu_GetEntryMode(void);
 extern s32 HelpWindow_IsClosed(void);
 extern s32 HelpWindow_IsReady(void);
 extern u32 Touch_GetFlags(void);
@@ -48,7 +48,7 @@ extern s32 Obj_IsCurrentById(s32);
 extern void Obj_ClearCurrentById(s32);
 extern s32 SaveData_GetFlag(s32);
 extern void SaveData_SetFlag(s32, s32);
-extern void func_020a0798(s32);
+extern void MapCursor_SetMode(s32);
 extern void UiTextPanel_SetNormalBrightnessById(s32, s32);
 extern s32 Unit_GetProperty(u32, s32);
 extern void PartyMenu_UnloadStoredMessageGroups(Self *);
@@ -68,7 +68,7 @@ s32 PartyMenu_PollCommandSelectionWindow(Self *self) {
     switch (Obj_GetStateById(self->hcc)) {
     case 3:
         r4 = PartyMenu_PollUnitCycleInput(self, (u16)(Pad_GetRepeat() & 0x300));
-        if (func_0208ac10() == 0 || func_0208ac10() == 4 || func_0208ac10() == 6) {
+        if (PartyMenu_GetEntryMode() == 0 || PartyMenu_GetEntryMode() == 4 || PartyMenu_GetEntryMode() == 6) {
             if (r4 == 0xb) {
                 if (HelpWindow_IsClosed() != 0 || HelpWindow_IsReady() != 0) {
                     r6 = Pad_GetPressed();
@@ -112,7 +112,7 @@ s32 PartyMenu_PollCommandSelectionWindow(Self *self) {
                     SaveData_SetFlag(0x46, 1);
                     self->b602 = 0x1b;
                     Sound_PlayMenuEffect(1);
-                    func_020a0798(0);
+                    MapCursor_SetMode(0);
                     UiTextPanel_SetNormalBrightnessById(0x23, 0);
                     HelpWindow_RequestClose();
                     return 0x19;
@@ -185,13 +185,13 @@ s32 PartyMenu_PollCommandSelectionWindow(Self *self) {
                 Obj_RequestCloseById(self->hcc);
                 HelpWindow_RequestClose();
                 self->f0 = 0;
-                if (func_0208ac10() == 0 || func_0208ac10() == 4) {
+                if (PartyMenu_GetEntryMode() == 0 || PartyMenu_GetEntryMode() == 4) {
                     PartyMenu_ShowMessagePanel(self, 1);
                 }
                 if (Obj_IsCurrentById(self->hcc) != 0) {
                     Obj_ClearCurrentById(self->hcc);
                 }
-                if (func_0208ac10() != 3 && func_0208ac10() != 6) {
+                if (PartyMenu_GetEntryMode() != 3 && PartyMenu_GetEntryMode() != 6) {
                     self->b602 = 0x35;
                     self->b604 = 2;
                     return 7;

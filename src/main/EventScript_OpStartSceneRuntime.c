@@ -3,7 +3,7 @@ typedef struct { u32 pad : 9; s32 t : 1; u32 f : 1; } B;
 extern s32 Scene_HasRuntimeTasks(void);
 extern void EventScript_ResetSceneLocalVariablesAndFlags(void);
 extern void EventScript_ResetSavedSceneRuntimeState(void);
-extern B *func_020bca7c(void);
+extern B *SaveData_GetSecondaryBlockThunk(void);
 extern s32 EventScript_GetSkipSceneLocalResetFlag(void);
 extern void EventScript_GetSceneResourceEntryId(void);
 extern void EventScript_SetSavedSceneResourceEntryId(void);
@@ -23,11 +23,11 @@ s32 EventScript_OpStartSceneRuntime(void *o, u8 *p)
         EventScript_ResetSavedSceneRuntimeState();
         return 0x10;
     }
-    if (func_020bca7c()->t == 0) {
+    if (SaveData_GetSecondaryBlockThunk()->t == 0) {
         s32 v = p[2] != 0;
-        func_020bca7c()->f = v;
+        SaveData_GetSecondaryBlockThunk()->f = v;
     }
-    if (func_020bca7c()->t == 0) {
+    if (SaveData_GetSecondaryBlockThunk()->t == 0) {
         if (EventScript_GetSkipSceneLocalResetFlag() == 0) EventScript_ResetSceneLocalVariablesAndFlags();
         EventScript_GetSceneResourceEntryId();
         EventScript_SetSavedSceneResourceEntryId();

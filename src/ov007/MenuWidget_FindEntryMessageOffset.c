@@ -4,13 +4,13 @@ typedef struct {
     u8 pad[0x21];
     u8 v;
 } S;
-extern S *func_020cb288(void);
+extern S *SystemData_GetMenuEntryDefinition(void);
 extern s32 SystemData_GetTable(u32 a);
 extern u8 *SystemData_GetWorldMapAreaNodeRange(u32 a);
 
 u8 MenuWidget_FindEntryMessageOffset(void)
 {
-    S *s = func_020cb288();
+    S *s = SystemData_GetMenuEntryDefinition();
     s32 i;
     if (SystemData_GetTable(0xb) == 0 || SystemData_GetTable(8) == 0) {
         return 0;

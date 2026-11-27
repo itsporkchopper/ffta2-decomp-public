@@ -30,7 +30,7 @@ typedef struct {
 
 extern void *UiElement_FindById(void *, s32);
 extern void UiElement_SetVisibleWithChildren(void *, u8);
-extern Flags *func_020e89a0(void);
+extern Flags *Auction_GetSavedState(void);
 extern void UiText_SetMessage(void *, u32, s32);
 
 s32 Auction_DrawProgressDetailListItem(Obj *o, void *a, s32 unused, s32 c)
@@ -50,7 +50,7 @@ s32 Auction_DrawProgressDetailListItem(Obj *o, void *a, s32 unused, s32 c)
     }
     h = UiElement_FindById(a, 0);
     UiElement_SetVisibleWithChildren(h, sel);
-    r = func_020e89a0();
+    r = Auction_GetSavedState();
     switch (c) {
     case 0: if (r->b4) v = 0x1be3; break;
     case 1: if (r->b3) v = 0x1be2; break;

@@ -1,6 +1,6 @@
 #include "types.h"
-extern u32 data_02132e84;
+extern u32 gSaveDataPlayTimeClockStorage;
 void SaveData_ResumePlayTime(void)
 {
-    data_02132e84 = 0;
+    gSaveDataPlayTimeClockStorage = 0;
 }

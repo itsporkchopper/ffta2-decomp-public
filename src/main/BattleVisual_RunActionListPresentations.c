@@ -3,8 +3,8 @@ typedef struct { u8 pad[0xc]; void (*f0c)(s32); } T;
 typedef struct { u8 pad[0xc90c]; T *f90c; } S;
 typedef struct { u8 pad[0x10]; u8 f10, f11; u8 pad2[0x23]; u8 f35; u16 f36; u32 f38; } N;
 typedef struct { u32 pad : 17; u32 fl : 1; u32 pad2 : 6; u32 hi : 8; } R;
-extern N *func_0207b980(void *);
-extern N *func_0207b990(void *, N *);
+extern N *Battle_GetActionResultList(void *);
+extern N *Battle_GetNextActionResultNode(void *, N *);
 extern void BattleVisual_PlayUnitListEffectsAndClearFootprintObjects(S *, N *, T *);
 extern void BattleVisual_RunActionListUnitEffects(S *, N *, u32);
 extern void BattleVisual_RunActionPresentation(S *, N *);
@@ -22,7 +22,7 @@ static inline BOOL bit(u32 h)
 void BattleVisual_RunActionListPresentations(S *self, void *list)
 {
     R *r;
-    N *n = func_0207b980(list);
+    N *n = Battle_GetActionResultList(list);
     goto cond;
 body:
     if (n->f35 == 2) goto A;
@@ -45,7 +45,7 @@ L2:
     BattleVisual_RunActionPresentation(self, n);
 tail:
     UnitActorManager_ClearTextureUploadOnReuseSuppression((u8 *)self + 0x1b8 + 0x9c00);
-    n = func_0207b990(list, n);
+    n = Battle_GetNextActionResultNode(list, n);
 cond:
     if (n != 0) goto body;
 }

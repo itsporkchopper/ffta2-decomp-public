@@ -11,7 +11,7 @@
     .extern Shop_GetRecipeGroupData
     .extern ItemRecipe_GetData
     .extern SaveData_GetFlag
-    .extern func_020d3a5c
+    .extern EventScript_GetSavedEventState
     .extern Inventory_FindEntry
     .extern ItemMenu_GetItemListingFlag
     .extern Shop_RequestRecipeGroupHelpRefresh
@@ -35,7 +35,7 @@ Shop_BuildRecipeGroupList:
     strh r1, [r2, #0x10]
     strh r1, [r2, #0x12]
     str r0, [sp, #0x4]
-    bl func_020d3a5c
+    bl EventScript_GetSavedEventState
     str r0, [sp, #0x8]
     mov r4, #0x0
     ldr r5, .L_021348b4

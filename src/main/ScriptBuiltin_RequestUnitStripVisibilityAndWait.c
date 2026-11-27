@@ -6,7 +6,7 @@ extern u8 *Battle_GetContext(void);
 extern s32 MenuGraphics_BeginUnitStripExit(void);
 extern s32 MenuGraphics_InitializeCollectedUnitStrip(void);
 extern void UnitSelection_WaitUntilIdle(u32 a);
-extern void func_020894f8(s32 a);
+extern void EventScript_SetSceneMode(s32 a);
 s32 ScriptBuiltin_RequestUnitStripVisibilityAndWait(void *self)
 {
     s32 a;
@@ -20,7 +20,7 @@ s32 ScriptBuiltin_RequestUnitStripVisibilityAndWait(void *self)
             goto w;
         }
         UnitSelection_WaitUntilIdle(*(u32 *)(Battle_GetContext() + 0xc000 + 0x90c));
-        func_020894f8(0);
+        EventScript_SetSceneMode(0);
     } else {
     w2:
         if (MenuGraphics_InitializeCollectedUnitStrip() == 0) {

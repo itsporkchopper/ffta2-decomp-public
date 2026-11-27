@@ -117,7 +117,7 @@ extern void WorldMap_BlitNodeImages(void *obj, void *dst, u32 w, s32 start, s32 
 extern void *UiTexture_CreateFromPixelBuffer(void *a, void *b, const char *c, s32 d);
 extern void UiTexture_AddPaletteFromMemory(void *a, void *b, s32 c);
 extern s32 UiResource_AreLoadsComplete(void);
-extern s32 func_020d3a5c(void);
+extern s32 EventScript_GetSavedEventState(void);
 extern s32 func_020b28f0(s32 a);
 
 #define GP(t, off) (*(t *)(gWorldMap + (off)))
@@ -229,7 +229,7 @@ void WorldMap_LoadAreaMap(YieldCallbackAccess *yieldContext)
     k++;
     GP(void *, 0x8360) = alloc(nodeCount * 0x30);
     GP(s32, 0x8364) = nodeCount;
-    tm = func_020d3a5c();
+    tm = EventScript_GetSavedEventState();
     j = 0;
     idx = start;
     do {

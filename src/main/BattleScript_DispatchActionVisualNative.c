@@ -40,7 +40,7 @@ extern void BattleVisual_PresentUnitActionStep(UnitActionStepStateAccess *a, u32
 extern u32 Unit_GetProperty(u32 a, u32 b);
 extern u32 BattleVisual_FindActionUnitAtTileNative(ActionScriptVmAccess *s, ActionUnitAccess *w);
 extern u32 BattleVisual_IsItemEffectSequenceWaitComplete(u32 a);
-extern u32 func_0207b998(ActionUnitAccess *w);
+extern u32 Battle_GetPrimaryActionUnitList(ActionUnitAccess *w);
 extern UnitStepItemAccess *Battle_GetActionUnitEntryByIndex(ActionFlagAccess *a, u32 b);
 extern u32 *BattleVisual_FindItemEffectResourceEntry(u32 a, u32 b);
 extern s32 ItemData_IsTypeSeventeen(u32 a);
@@ -114,7 +114,7 @@ s32 BattleScript_DispatchActionVisualNative(ActionScriptVmAccess *self, u32 msg)
         ScriptVm_ReadArguments(self, gBattleScriptSetActionStepIndexArgumentFormat, &stepIndex);
         visualOwner->unitStepState->stepIndex = stepIndex;
         if (stepIndex != 0) {
-            UnitStepItemAccess *unitLink = (UnitStepItemAccess *)func_0207b998(visualOwner->actionContext);
+            UnitStepItemAccess *unitLink = (UnitStepItemAccess *)Battle_GetPrimaryActionUnitList(visualOwner->actionContext);
             if (unitLink == 0) {
                 visualOwner->unitStepState->itemId = visualOwner->actionContext->itemId;
             } else {

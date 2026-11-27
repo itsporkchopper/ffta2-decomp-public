@@ -35,7 +35,7 @@ extern struct { u32 p; Q *q; } gMenuWidgetTimedEntryFlowState;
 extern u32 MenuWidget_ReadTimedMessageHostResult(u32, void *);
 extern u32 SaveData_GetFlag(s32);
 extern void SaveData_SetFlag(s32, s32);
-extern u32 func_ov007_0213e6b4(s32);
+extern u32 MenuWidget_IsPackedChoiceAvailableWithoutEntryReference(s32);
 extern u32 MenuWidget_DestroyIfClosed(u32);
 extern void MenuWidget_SetNestedListHitTestEnabled(u32, s32);
 extern void MenuWidget_SetInteractionEnabled(u32, s32);
@@ -77,7 +77,7 @@ s32 MenuWidget_ProcessTimedEntryFlowState(Sx *self)
         break;
     case 2: {
         if (MenuWidget_ReadTimedMessageHostResult(*(u32 *)((u8 *)self + 0xc8), &l.h6) == 0) break;
-        if (SaveData_GetFlag(0x7a4) == 0 && func_ov007_0213e6b4(3) != 0) {
+        if (SaveData_GetFlag(0x7a4) == 0 && MenuWidget_IsPackedChoiceAvailableWithoutEntryReference(3) != 0) {
             gMenuWidgetTimedEntryFlowState.q->b0 = 3;
             SaveData_SetFlag(0x7a4, 1);
             self->b82 = 1;
@@ -197,7 +197,7 @@ s32 MenuWidget_ProcessTimedEntryFlowState(Sx *self)
                 } else {
                     gMenuWidgetTimedEntryFlowState.q->f45c = r4;
                     if (gMenuWidgetTimedEntryFlowState.q->b3 != 4 && gMenuWidgetTimedEntryFlowState.q->b0 == 3) {
-                        if (func_ov007_0213e6b4(3) == 0) r4 = 1;
+                        if (MenuWidget_IsPackedChoiceAvailableWithoutEntryReference(3) == 0) r4 = 1;
                     }
                 }
                 if (r4 != 0) UiWindow_RequestDefaultNumericWindowClose();
@@ -238,7 +238,7 @@ s32 MenuWidget_ProcessTimedEntryFlowState(Sx *self)
             self->b81 = 1;
             return 0x18;
         case 2:
-            if (func_ov007_0213e6b4(gMenuWidgetTimedEntryFlowState.q->b0) != 0) return 8;
+            if (MenuWidget_IsPackedChoiceAvailableWithoutEntryReference(gMenuWidgetTimedEntryFlowState.q->b0) != 0) return 8;
             gMenuWidgetTimedEntryFlowState.q->f454 = 0;
             return 4;
         }
@@ -319,7 +319,7 @@ s32 MenuWidget_ProcessTimedEntryFlowState(Sx *self)
         if (gMenuWidgetTimedEntryFlowState.q->b0 == 3) {
             if (self->b7e != 1) return 4;
         }
-        if (func_ov007_0213e6b4(gMenuWidgetTimedEntryFlowState.q->b0) == 0) {
+        if (MenuWidget_IsPackedChoiceAvailableWithoutEntryReference(gMenuWidgetTimedEntryFlowState.q->b0) == 0) {
             if (self->f84.b2 != 0) return 0x17;
             gMenuWidgetTimedEntryFlowState.q->f454 = 0;
             return 4;
@@ -356,7 +356,7 @@ s32 MenuWidget_ProcessTimedEntryFlowState(Sx *self)
         if (gMenuWidgetTimedEntryFlowState.q->b0 == 3) {
             if (self->b7e != 1) return 4;
         }
-        if (func_ov007_0213e6b4(gMenuWidgetTimedEntryFlowState.q->b0) == 0) {
+        if (MenuWidget_IsPackedChoiceAvailableWithoutEntryReference(gMenuWidgetTimedEntryFlowState.q->b0) == 0) {
             if (self->f84.b2 != 0) return 0x17;
             gMenuWidgetTimedEntryFlowState.q->f454 = 0;
             return 4;

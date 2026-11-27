@@ -23,7 +23,7 @@ extern SL gMenuGraphicsUnitStripMarkerState;
 extern u8 data_02130bbc[];
 extern s16 data_02130ef4[];
 extern struct { u8 pad[0xc2]; u16 hc2; } data_02130b10;
-extern u8 data_02130f0c[];
+extern u8 gMenuGraphicsUnitStripFormattedValueTextBuffer[];
 extern u8 data_021306d0[];
 extern E28 gMenuGraphicsFirstUnitPreviewState[];
 extern P8 *MenuGraphics_FindUnitSpriteGroup(void *);
@@ -210,9 +210,9 @@ L7398:
             drawWorkspace.a.e = (u8 *)&drawWorkspace.w18;
             Text_FormatEncodedValue(drawWorkspace.buf34, &drawWorkspace.a);
             r9 = Msg_GetString(0x237b, 0, 0);
-            Text_Concat(data_02130f0c, r9, drawWorkspace.buf34);
-            drawWorkspace.b.f8 = (u32)data_02130f0c;
-            drawWorkspace.b.h0 = 0xb8 - (Text_GetLineWidth(data_02130f0c, 0) >> 1);
+            Text_Concat(gMenuGraphicsUnitStripFormattedValueTextBuffer, r9, drawWorkspace.buf34);
+            drawWorkspace.b.f8 = (u32)gMenuGraphicsUnitStripFormattedValueTextBuffer;
+            drawWorkspace.b.h0 = 0xb8 - (Text_GetLineWidth(gMenuGraphicsUnitStripFormattedValueTextBuffer, 0) >> 1);
             data_02130510.f6d0 = Obj_CreateTileText(&drawWorkspace.b);
         } else {
             drawWorkspace.b.f1c = r6;

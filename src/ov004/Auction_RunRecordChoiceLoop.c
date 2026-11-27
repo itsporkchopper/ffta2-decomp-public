@@ -21,10 +21,10 @@ extern void Auction_WriteSelectionStateGlyph(void);
 extern void Auction_QueueMainTilemaps(void);
 extern void Auction_SetPresentBidderFlags(void);
 extern void Auction_RunScreenFade(O *, int);
-extern u8 *func_020e89a0(void);
+extern u8 *Auction_GetSavedState(void);
 extern u32 SaveData_GetByteVariable(u32);
-extern u32 func_020e89b4(u32);
-extern int func_020e8a70(int);
+extern u32 Auction_GetAssignmentGroupIndex(u32);
+extern int Auction_GetAssignmentGroupFlagMaskOne(int);
 extern void Text_SetPrimaryArgument(int);
 extern void Text_SetSecondaryArgument(int);
 extern int Auction_LoadItemIconAndGetBankIndex(O *, int);
@@ -77,7 +77,7 @@ int Auction_RunRecordChoiceLoop(O *o)
     Auction_SetPresentBidderFlags();
     o->fn(4);
     Auction_RunScreenFade(o, 0);
-    r5 = func_020e89a0();
+    r5 = Auction_GetSavedState();
     for (;;) {
         q = gAuction.p;
         v = ((s8 *)(q + 0xd8c))[*(s8 *)(q + 0x972)];
@@ -89,7 +89,7 @@ int Auction_RunRecordChoiceLoop(O *o)
             break;
         }
         for (;;) {
-            r10 = func_020e89b4(SaveData_GetByteVariable(0x16));
+            r10 = Auction_GetAssignmentGroupIndex(SaveData_GetByteVariable(0x16));
             q = gAuction.p;
             gAuctionTextToken27Value = *(s8 *)(q + 0x972) + 1;
             gAuctionTextToken28Value = *(s8 *)(q + 0x973);
@@ -98,7 +98,7 @@ int Auction_RunRecordChoiceLoop(O *o)
             Text_SetPrimaryArgument(hh);
             Text_SetSecondaryArgument(1);
             r4 = Auction_LoadItemIconAndGetBankIndex(o, hh);
-            { int t2 = r10; r10 = 0xac22; if (func_020e8a70(t2) != 0) r10 = 0xac23; }
+            { int t2 = r10; r10 = 0xac22; if (Auction_GetAssignmentGroupFlagMaskOne(t2) != 0) r10 = 0xac23; }
             r10 = Auction_ShowChoiceMessageWithDescription(o, r10, 0x10);
             Auction_ReleaseItemIcon(r4);
             if (r10 == 0) goto done;

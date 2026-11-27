@@ -1,9 +1,9 @@
 #include "types.h"
 
-extern u32 func_0207b980(void *);
-extern u32 func_0207b990(void *, u32);
-extern u32 func_0207b998(void *);
-extern u32 func_0207b9a0(void *, u32);
+extern u32 Battle_GetActionResultList(void *);
+extern u32 Battle_GetNextActionResultNode(void *, u32);
+extern u32 Battle_GetPrimaryActionUnitList(void *);
+extern u32 Battle_GetNextActionUnitEntry(void *, u32);
 extern void Dir_GetDelta(u32, u8 *, u8 *);
 extern s32 Battle_CollectContiguousUnitsAlongTileStep(void *, s32, s32 *, s32, s32, s32);
 extern s32 Battle_CompactAndSortDisplacementUnits(s32 *, s32, s32, s32);
@@ -28,18 +28,18 @@ s32 Battle_DisplaceContiguousActionTargets(u8 *a, u8 *b, u8 *c, u32 d)
     s32 arr2[12];
     u32 arr1[12];
 
-    p = (u8 *)func_0207b980(b);
+    p = (u8 *)Battle_GetActionResultList(b);
     for (;;) {
-        if (func_0207b990(b, (u32)p) == 0) break;
-        p = (u8 *)func_0207b990(b, (u32)p);
+        if (Battle_GetNextActionResultNode(b, (u32)p) == 0) break;
+        p = (u8 *)Battle_GetNextActionResultNode(b, (u32)p);
     }
     n = 0;
-    q = func_0207b998(p);
+    q = Battle_GetPrimaryActionUnitList(p);
     goto c1;
 b1:
     arr1[n] = q;
     n++;
-    q = func_0207b9a0(p, q);
+    q = Battle_GetNextActionUnitEntry(p, q);
 c1:
     if (n < 12 && q != 0) goto b1;
     Dir_GetDelta(p[0x34], &pr[1], &pr[0]);

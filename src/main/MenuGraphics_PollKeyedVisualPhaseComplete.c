@@ -1,13 +1,13 @@
 #include "types.h"
 
 typedef struct N { u32 f0; struct N *next; u32 f8; u32 key; u32 f10; u32 f14; s32 f18; u8 pad[0x9c]; u8 f0b : 1; u8 f1b : 1; } N;
-extern struct { u32 pad[2]; N *head; } data_021316e0;
+extern struct { u32 pad[2]; N *head; } gMenuGraphicsIconAnimationIndexStorage;
 extern s32 MenuGraphics_AreKeyedVisualPhaseCurvesComplete(void *n);
 extern void MenuGraphics_RequestKeyedVisualRemoval(void *n);
 
 BOOL MenuGraphics_PollKeyedVisualPhaseComplete(u32 a)
 {
-    N *n = data_021316e0.head;
+    N *n = gMenuGraphicsIconAnimationIndexStorage.head;
     goto cond;
 body:
     if (a == n->key) {

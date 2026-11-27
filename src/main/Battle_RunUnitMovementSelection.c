@@ -24,13 +24,13 @@ typedef struct P {
 
 extern s32 Unit_GetBattleSlotProperty(s32 a, s32 b);
 extern void MapCursor_SetTilePosition(s32 a, s32 b);
-extern void func_020a0798(s32 a);
+extern void MapCursor_SetMode(s32 a);
 extern P *UnitActor_FindByUnit(s32 a, s32 b);
 extern s32 Battle_IsTileSearchRequestQueued(Q *q);
 extern s32 Battle_GetUnitTileHighlightCode(s32 a);
 extern void Battle_HighlightTileSearchResults(Q *q, s32 a, s32 b);
 extern void Battle_MoveCameraToUnitAndWait(s32 a, s32 b, s32 c, C *d);
-extern s32 func_020c37a8(s32 a);
+extern s32 Battle_UsesAutomaticUnitCommandInput(s32 a);
 extern u8 *Battle_GetContext(void);
 extern void Task_WaitForInputOrTimeout(C *c, s32 a, s32 b, s32 d, s32 e);
 extern void Sound_PlayMenuEffect(s32 a);
@@ -78,7 +78,7 @@ s32 Battle_RunUnitMovementSelection(s32 a, s32 b, s32 c, s32 d, s32 p5, s32 p6, 
     x0 = (u8)Unit_GetBattleSlotProperty(b, 0x2e);
     y0 = (u8)Unit_GetBattleSlotProperty(b, 0x2f);
     MapCursor_SetTilePosition(x0, y0);
-    func_020a0798(4);
+    MapCursor_SetMode(4);
     p = UnitActor_FindByUnit(a, b);
 w1:
     if (Battle_IsTileSearchRequestQueued(p->c0) != 0) {
@@ -88,7 +88,7 @@ w1:
     t34 = Unit_GetBattleSlotProperty(b, 0x34);
     Battle_HighlightTileSearchResults(p->c0, (u8)Battle_GetUnitTileHighlightCode(b), (u16)t34);
     Battle_MoveCameraToUnitAndWait(a, b, p5, cb);
-    if (func_020c37a8(b) != 0) {
+    if (Battle_UsesAutomaticUnitCommandInput(b) != 0) {
         s = *(S **)(Battle_GetContext() + 0xc92c);
         Task_WaitForInputOrTimeout(cb, 8, 1, 0xa9, 0);
         w.x13 = s->b18;
@@ -110,10 +110,10 @@ c2:
         Battle_GetContext();
         Battle_RemoveFirstActionCommand();
         Sound_PlayMenuEffect(1);
-        func_020a0798(0);
+        MapCursor_SetMode(0);
     } else {
         UiTextPanel_Show(0, 3, 0x23de, 0);
-        func_020a0798(1);
+        MapCursor_SetMode(1);
         Battle_SetUnitSelectionEnabled(1);
         cb->fn(1);
         r5 = t34;
@@ -148,7 +148,7 @@ c2:
             Map_ClearAllTileHighlightCodes();
             Map_SetTileHighlightCode(w.x13, w.y12, (u8)Battle_GetUnitTileHighlightCode(b));
             Map_SetTileHighlightDrawingEnabled(1);
-            func_020a0798(0);
+            MapCursor_SetMode(0);
             Battle_SetUnitWindowSelectionFromUnit(0, 1);
             Battle_RequestFirstCachedOrderUnitPreview();
             Battle_MoveCameraToUnitAndWait(a, b, p5, cb);
@@ -172,6 +172,6 @@ w3:
         }
     }
     Map_ClearAllTileHighlightCodes();
-    if (func_020c37a8(b) != 0) UnitActor_SyncTilePlacementFromWorldPosition(p);
+    if (Battle_UsesAutomaticUnitCommandInput(b) != 0) UnitActor_SyncTilePlacementFromWorldPosition(p);
     return r6;
 }

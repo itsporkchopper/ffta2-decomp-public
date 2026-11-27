@@ -10,7 +10,7 @@ extern s32 SaveMenu_GetExtraSceneSaveConfirmationFlag(void);
 extern s32 FileEntry_AreAllDone(void);
 extern s32 Battle_IsRuntimeIdleOrSpriteRequestsPending(void);
 extern void EventScript_SetSavedEventFileIndexThunk(u32 a);
-extern u32 *func_020bca7c(void);
+extern u32 *SaveData_GetSecondaryBlockThunk(void);
 extern u8 *Battle_GetContext(void);
 extern void SaveData_UpdateSavedBattleSlotIndexForUnit(u32 a);
 extern void Map_GetViewPosition(s16 *a, s16 *b);
@@ -49,7 +49,7 @@ s32 SaveMenu_RunSceneSaveSequence(T *t)
         t->f0c(1);
     }
     EventScript_SetSavedEventFileIndexThunk(0x28);
-    p = func_020bca7c();
+    p = SaveData_GetSecondaryBlockThunk();
     *p |= 0x200;
     SaveData_UpdateSavedBattleSlotIndexForUnit(*(u32 *)(Battle_GetContext() + 0xc918));
     Map_GetViewPosition(&pr[1], &pr[0]);
@@ -71,7 +71,7 @@ s32 SaveMenu_RunSceneSaveSequence(T *t)
     t->f0c(1);
     r = SaveMenu_WriteSlotTwoWithResultMessage(t);
     t->f0c(1);
-    p = func_020bca7c();
+    p = SaveData_GetSecondaryBlockThunk();
     *p &= ~0x200;
     if (r == 0) {
         EventScript_ReleaseResourcesAndResetSelection(0);

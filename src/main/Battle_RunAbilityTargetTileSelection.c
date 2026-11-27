@@ -3,7 +3,7 @@
 
 extern u32 Unit_GetNthWeapon(u32 a, u32 b);
 extern u32 Battle_RefreshAbilityTargetHighlights(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32 h, u32 i);
-extern u32 func_020c37a8(u32 a);
+extern u32 Battle_UsesAutomaticUnitCommandInput(u32 a);
 extern void MapCursor_GetTilePosition(s16 *a, s16 *b, s16 *c);
 extern void MapCursor_SetTilePosition(u32 a, u32 b);
 extern void Sound_PlayMenuEffect(u32 a);
@@ -40,7 +40,7 @@ u32 Battle_RunAbilityTargetTileSelection(u32 a, u8 *b, u32 c, P *d, u32 *e, u32 
 
 top:
     if (Battle_RefreshAbilityTargetHighlights((u32)b, c, Unit_GetNthWeapon(c, 0), (u16)*e, (u8)(d->x / 32), (u8)(d->y / 32), 0, 0, 0) == 0) return 0;
-    if (func_020c37a8(t) != 0) {
+    if (Battle_UsesAutomaticUnitCommandInput(t) != 0) {
         q = ((W *)(b + 0xc000))->q;
         MapCursor_GetTilePosition(&v36, &v34, &v32);
         { u32 qx = q->b18;
@@ -57,7 +57,7 @@ top:
     }
     w = b + 0xc000;
 mid:
-    if (func_020c37a8(t) != 0) {
+    if (Battle_UsesAutomaticUnitCommandInput(t) != 0) {
         k = 1;
     } else {
         k = Pad_GetPressed();
@@ -71,13 +71,13 @@ mid:
         return 0;
     }
     if (k & 1) {
-        if (func_020c37a8(t) == 0) {
+        if (Battle_UsesAutomaticUnitCommandInput(t) == 0) {
             MapCursor_GetTilePosition(&v30, &v2e, &v2c);
             x4 = v30;
             x5 = v2c;
         }
         ok = Battle_TestAbilityTargetArea((u32)b, c, Unit_GetNthWeapon(c, 0), (u16)*e, (u8)(d->x / 32), (u8)(d->y / 32), x4, x5, 0, 0, 0, &v38);
-        if (func_020c37a8(t) != 0) ok = 1;
+        if (Battle_UsesAutomaticUnitCommandInput(t) != 0) ok = 1;
         if (ok == 0) {
             Sound_PlayMenuEffect(10);
             goto l10;

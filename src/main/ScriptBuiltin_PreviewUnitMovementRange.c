@@ -6,7 +6,7 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern u8 *Battle_GetContext(void);
 extern void Battle_SetUnitSelectionEnabled(s32 a);
 extern s32 MapCursor_GetMode(void);
-extern void func_020a0798(s32 a);
+extern void MapCursor_SetMode(s32 a);
 extern H *UnitActor_FindByUnit(u8 *a, s32 b);
 extern void Map_GetTileDimensions(u8 *a, u8 *b);
 extern void *Battle_AllocateTileSearchRequest(u8 a, u8 b);
@@ -37,7 +37,7 @@ s32 ScriptBuiltin_PreviewUnitMovementRange(void *self)
     fl = *(u32 *)(Battle_GetContext() + 0xc000 + 0x930);
     Battle_SetUnitSelectionEnabled(0);
     st = MapCursor_GetMode();
-    func_020a0798(3);
+    MapCursor_SetMode(3);
     id = a;
     c = 0;
     if (id != 0) {
@@ -74,7 +74,7 @@ w2:
     Map_ClearAllTileHighlightCodes();
     Map_SetTileHighlightDrawingEnabled(0);
     if (c != 0) Mem_Free(c);
-    func_020a0798(st);
+    MapCursor_SetMode(st);
     *(u32 *)(Battle_GetContext() + 0xc000 + 0x930) = fl;
     Battle_SetUnitSelectionEnabled((*(u32 *)(Battle_GetContext() + 0xc000 + 0x930) & 1) != 0);
     return 2;

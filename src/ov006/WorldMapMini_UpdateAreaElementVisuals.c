@@ -28,14 +28,14 @@ extern s8 data_021318a6;
 extern B5 data_ov006_021360d0;
 extern F *UiElement_FindById(void *, u32);
 extern F *UiElement_GetFollowingElement(void *, s32);
-extern s32 func_020e89b4(s32);
-extern s32 func_020e8a70(s32);
+extern s32 Auction_GetAssignmentGroupIndex(s32);
+extern s32 Auction_GetAssignmentGroupFlagMaskOne(s32);
 extern s32 func_020e88e8(s32);
 extern void UiElement_SetColor(void *, u32);
 extern void UiImage_SetPaletteBank(void *, u32);
 extern u32 UiImage_GetDescriptorTextureRectIndex(void *);
 extern void UiImage_SetTextureRectIndex(void *, u32);
-extern W *func_020e89a0(void);
+extern W *Auction_GetSavedState(void);
 extern s32 func_020cad30(s32);
 extern s32 Auction_TestMappedAssignmentGroupFlag(s32);
 
@@ -56,7 +56,7 @@ void WorldMapMini_UpdateAreaElementVisuals(s32 id, u8 *obj, u32 k)
     t = UiElement_FindById(obj + 0x24, 0);
     im = (s32)((u32)id - 1);
     t = UiElement_GetFollowingElement(t, im);
-    x = func_020e8a70(func_020e89b4(id));
+    x = Auction_GetAssignmentGroupFlagMaskOne(Auction_GetAssignmentGroupIndex(id));
     y = func_020e88e8(id);
     if (y == 0x20 || x != 0) {
         if (data_021318a6 == id) {
@@ -78,7 +78,7 @@ void WorldMapMini_UpdateAreaElementVisuals(s32 id, u8 *obj, u32 k)
         t->flags |= 0x400000;
         UiImage_SetTextureRectIndex(t, UiImage_GetDescriptorTextureRectIndex(t));
     }
-    w = func_020e89a0();
+    w = Auction_GetSavedState();
     if (func_020cad30(id) == 0) {
         return;
     }

@@ -10,7 +10,7 @@ extern G *gAuctionSub;
 extern u8 *Auction_GetProgressCounterData(s32);
 extern void *UiElement_FindById(void *, s32);
 extern void UiText_SetMessage(void *, u16, s32);
-extern H *func_020e89a0(void);
+extern H *Auction_GetSavedState(void);
 extern void UiNumber_SetValue(void *, s32, s32);
 extern void UiElement_SetVisibleWithChildren(void *, s32);
 
@@ -29,7 +29,7 @@ s32 AuctionSub_DrawCounterRow(void *unused, void *w, void *unused2, u32 idx)
     UiText_SetMessage(q, idx + 0x1bd8, 0);
     q->f = gAuctionSub->v;
     n = 0;
-    h = func_020e89a0();
+    h = Auction_GetSavedState();
     switch (idx) {
     case 0: n = h->s[0]; break;
     case 1: n = h->s[1]; break;

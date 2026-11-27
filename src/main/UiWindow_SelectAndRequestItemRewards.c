@@ -2,7 +2,7 @@
 typedef struct { u8 pad[0x85]; u8 b85; u16 h86[3]; } O;
 extern const u16 gUiWindowItemRewardSelectionThresholds[];
 extern const u16 gUiWindowItemRewardCounterVariableIds[];
-extern u32 func_020d3a5c(void);
+extern u32 EventScript_GetSavedEventState(void);
 extern u32 MenuWidget_GetItemRewardCount(void);
 extern u32 SaveData_GetByteVariable(u32 a);
 extern void SaveData_SetByteVariable(u32 a, u8 b);
@@ -24,7 +24,7 @@ void UiWindow_SelectAndRequestItemRewards(O *o)
     i = 0;
     goto c1;
 b1:
-    if (func_020d3a5c() <= gUiWindowItemRewardSelectionThresholds[i]) goto e1;
+    if (EventScript_GetSavedEventState() <= gUiWindowItemRewardSelectionThresholds[i]) goto e1;
     i++;
 c1:
     if (i < 4) goto b1;

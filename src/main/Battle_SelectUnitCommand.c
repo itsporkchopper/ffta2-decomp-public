@@ -7,12 +7,12 @@ typedef struct { u8 pad[0x10]; u32 f10; u16 f14; u16 f16; u8 pad2[4]; u32 f1c; u
 extern u8 *Battle_GetContext(void);
 extern H *UnitActor_FindByUnit(void *p, s32 id);
 extern void MapCursor_SetTilePosition(u8 a, u8 b);
-extern void func_020a0798(s32 a);
+extern void MapCursor_SetMode(s32 a);
 extern u32 Unit_GetProperty(s32 a, s32 b);
 extern void Battle_RequestFirstCachedOrderUnitPreviewAndWait(u32 a);
 extern void Battle_SetUnitWindowSelectionFromUnit(u32 a, s32 b);
 extern void Battle_EnableCursorHeightWindow(void);
-extern s32 func_020c37a8(s32 a);
+extern s32 Battle_UsesAutomaticUnitCommandInput(s32 a);
 extern void Battle_SetUnitSelectionEnabled(s32 a);
 extern void Battle_InitializeUnitAiRuntime(s32 a, M *m, u32 f);
 extern s32 Battle_IsUnitAiScriptWorkerPending(void);
@@ -28,14 +28,14 @@ u32 Battle_SelectUnitCommand(u8 *a, s32 b, u32 c, L *d, E *e)
     s32 y = h->f30;
     Q *q;
     MapCursor_SetTilePosition(y / 32, x / 32);
-    func_020a0798(4);
+    MapCursor_SetMode(4);
     e->f0 = Unit_GetProperty(b, 1);
     e->f4 = c;
     e->flag = (c & 0x10) != 0;
     Battle_RequestFirstCachedOrderUnitPreviewAndWait(*(u32 *)(a + 0xc90c));
     Battle_SetUnitWindowSelectionFromUnit(b, 0);
     Battle_EnableCursorHeightWindow();
-    if (func_020c37a8(b) != 0) {
+    if (Battle_UsesAutomaticUnitCommandInput(b) != 0) {
         Battle_SetUnitSelectionEnabled(0);
         if (*(u32 *)(a + 0xc92c) == 0) {
             u32 f = 0;

@@ -4,8 +4,8 @@ typedef struct { s32 f0; u8 *f4; u8 f8; u8 f9; u8 fa; u8 fb; u8 fc; u8 pad[3]; s
 extern T *UiTexture_FindByName(s32);
 extern T *UiTexture_ReserveCacheEntry(s32);
 extern E *UiResource_GetFreeLoadRequest(void);
-extern void func_020a3250(T *, s32, u32);
-extern void *func_0211196c(void);
+extern void UiTexture_PrepareDataAndQueueUploads(T *, s32, u32);
+extern void *ItemInfo_GetSharedTexturePaletteSource(void);
 extern void MI_CpuCopy8(void *, void *, u32);
 extern char gJobLabelTextureCacheKeyStorage[];
 extern char gJobLabelTexturePaletteBuffer[];
@@ -39,7 +39,7 @@ T *JobLabel_GetOrCreateTextureCacheEntry(u8 c)
     t->f0 = 0x20;
     t->f6 = 3;
     t->f7 = 3;
-    dst = func_0211196c();
+    dst = ItemInfo_GetSharedTexturePaletteSource();
     s3 = gJobLabelTexturePaletteBuffer;
     MI_CpuCopy8(dst, s3, t->f0);
     t->f40 = s3;
@@ -51,7 +51,7 @@ T *JobLabel_GetOrCreateTextureCacheEntry(u8 c)
     buf = Mem_AllocFromHeap(5, m >= 0 ? m : -m, 2, sg);
     MI_CpuFill8(buf, 0, m);
     e->f4 = buf;
-    func_020a3250(e->f14, (s32)buf, e->fc);
+    UiTexture_PrepareDataAndQueueUploads(e->f14, (s32)buf, e->fc);
     t->f18 = e;
     return t;
 }

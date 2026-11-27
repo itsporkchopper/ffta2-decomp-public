@@ -4,7 +4,7 @@ typedef struct { u8 a; u8 pad[15]; } E;
 extern F data_021298bc[];
 extern E data_021298b8[];
 extern F gBattleFirstUnitWindowSelectionDescriptor[];
-extern u8 data_021298ac;
+extern u8 gBattlePendingUnitWindowSelectionStorage;
 extern s32 Battle_GetUnitBySlotIndex();
 extern s32 UiWindow_TryShowUnitMessageWindow(s32 a, s32 b, void *c);
 extern s32 MenuGraphics_RequestUnitSelection(s32 a);
@@ -22,9 +22,9 @@ body:
     i++;
 cond:
     if (i < 2) goto body;
-    if (data_021298ac != 0) {
+    if (gBattlePendingUnitWindowSelectionStorage != 0) {
         if (MenuGraphics_RequestUnitSelection(Battle_GetUnitBySlotIndex()) != 0) {
-            data_021298ac = 0;
+            gBattlePendingUnitWindowSelectionStorage = 0;
         }
     }
 }

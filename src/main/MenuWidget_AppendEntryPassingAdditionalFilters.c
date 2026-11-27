@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { u8 type; } T;
-extern T *func_020cb288(u32 id);
+extern T *SystemData_GetMenuEntryDefinition(u32 id);
 extern s32 MenuWidget_EntryMatchesSavedByteChoices(u32 id);
 extern void MenuWidget_GetEntryResultValues(u32 id, void *buf, s32 n);
 extern s32 MenuWidget_HasEntryResultValues(void *buf);
@@ -10,7 +10,7 @@ u32 MenuWidget_AppendEntryPassingAdditionalFilters(u32 id, u32 flags, u16 *list,
     T *t;
     u32 ok;
     if ((flags & 0xf000000) != 0) {
-        t = func_020cb288(id);
+        t = SystemData_GetMenuEntryDefinition(id);
         ok = 0;
         if (flags & 0x1000000) {
             if (MenuWidget_EntryMatchesSavedByteChoices(id) != 0) ok = 1;

@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern s32 data_02131690[2][2];
+extern s32 gUiWindowSharedUnitFaceTextWindowsStorage[2][2];
 extern s32 gUiWindows[];
 extern void UiElements_UpdateImageTextureBindings(s32 p, s32 a);
 
@@ -14,7 +14,7 @@ b1:
     j = 0;
     goto c2;
 b2:
-    if (data_02131690[i][j] != 0) UiElements_UpdateImageTextureBindings(data_02131690[i][j] + 0x24, a);
+    if (gUiWindowSharedUnitFaceTextWindowsStorage[i][j] != 0) UiElements_UpdateImageTextureBindings(gUiWindowSharedUnitFaceTextWindowsStorage[i][j] + 0x24, a);
     j++;
 c2:
     if (j < 2) goto b2;

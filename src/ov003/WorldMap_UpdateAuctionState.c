@@ -9,7 +9,7 @@ typedef struct {
     u8 g4 : 4;
 } Obj;
 extern u8 *gWorldMap;
-extern Obj *func_020e89a0(void);
+extern Obj *Auction_GetSavedState(void);
 extern s32 SaveData_GetByteVariable(s32 x);
 extern s32 SaveData_GetCalendarMonth(void);
 extern void SaveData_SetByteVariable(s32 a, s32 b);
@@ -31,7 +31,7 @@ extern void WorldMap_AssignAuctionBidders(void);
 #define OBJ50 (*(s32 *)(*(u8 **)(S + 0x1bc) + 0x50))
 
 void WorldMap_UpdateAuctionState(s32 a) {
-    Obj *o = func_020e89a0();
+    Obj *o = Auction_GetSavedState();
     s32 r;
     if (SaveData_GetByteVariable(0xc3) == 0) return;
     if (o->f0 == 0) {

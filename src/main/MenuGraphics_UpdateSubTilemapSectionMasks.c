@@ -5,7 +5,7 @@ extern const u16 (gMenuGraphicsFirstSubTilemapSectionStartIndex[]);
 extern const u16 (gMenuGraphicsFirstSubTilemapSectionWidth[]);
 extern const u16 (data_0211e77a[]);
 extern s32 MenuGraphics_GetSavedSubTilemapVariant(void);
-extern s32 func_020d3a5c(void);
+extern s32 EventScript_GetSavedEventState(void);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 #define T(t, o) (*(const u16 *)((const u8 *)(t) + (o)))
 #pragma opt_strength_reduction off
@@ -54,7 +54,7 @@ c1:
     if (i < 0x14) goto b1;
     if ((m & 1) == 0) {
         if (m != 4) return;
-        if (func_020d3a5c() != 0x6e) return;
+        if (EventScript_GetSavedEventState() != 0x6e) return;
     }
     tc = (const u8 *)gMenuGraphicsFirstSubTilemapSectionWidth;
     k = (m - 1) / 2;

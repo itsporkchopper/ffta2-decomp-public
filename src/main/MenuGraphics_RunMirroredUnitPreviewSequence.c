@@ -8,7 +8,7 @@ typedef struct { u16 p : 2; } P2;
 extern Ent gMenuGraphicsFirstUnitPreviewState[];
 extern struct { u8 pad[0x76f]; u8 f76f; } data_02130510;
 extern struct { u8 pad[0x10]; u32 f10; } data_02130174;
-extern B *func_020bca7c(void);
+extern B *SaveData_GetSecondaryBlockThunk(void);
 extern void EventAudio_StartTemporarySoundEffectPlayerTask(void);
 extern s32 EventAudio_IsTemporarySoundEffectPlayerLoaded(void);
 extern u32 G2S_GetBG0CharPtr(void);
@@ -35,7 +35,7 @@ void MenuGraphics_RunMirroredUnitPreviewSequence(Cb *cb) {
     s32 i;
     s32 first;
     first = 1;
-    if (func_020bca7c()->f) {
+    if (SaveData_GetSecondaryBlockThunk()->f) {
         EventAudio_StartTemporarySoundEffectPlayerTask();
         goto c1;
 b1:
@@ -95,7 +95,7 @@ c3:
     ((volatile P2 *)0x400100e)->p = 0;
     ((volatile Dc *)0x4001000)->m = 0;
     cb->f(0x3c);
-    if (func_020bca7c()->f) {
+    if (SaveData_GetSecondaryBlockThunk()->f) {
         EventAudio_UnloadTemporarySoundEffectArchive();
         goto c4;
 b4:

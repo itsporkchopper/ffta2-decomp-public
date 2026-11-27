@@ -23,7 +23,7 @@ typedef struct {
 } P;
 
 extern G data_0211e0ec;
-extern P data_021316a8;
+extern P gHelpWindowLastRequestStorage;
 extern void HelpWindow_RecreateFromRequestTask(void);
 extern void Obj_ClearWindowTextById(s32 w);
 extern void Msg_CopyRecord(u16 id, void *buf);
@@ -52,13 +52,13 @@ void HelpWindow_UpdateFromRequest(P *p)
         return;
     }
     data_0211e0ec.f1 = 0;
-    if (data_021316a8.f4.b.b0 == 1 && p->f4.b.b0 == 1) {
+    if (gHelpWindowLastRequestStorage.f4.b.b0 == 1 && p->f4.b.b0 == 1) {
         Obj_ClearWindowTextById(w);
         Msg_CopyRecord(p->f0, buf);
         GraphicsHeap_SetGlyphUploadLinearBuffer(data_0211e0ec.h, 0x3200);
         Obj_SetWindowTextById(data_0211e0ec.w, buf);
         data_0211e0ec.f1 = 1;
-    } else if (data_021316a8.f4.b.b1 == 1 && p->f4.b.b1 == 1) {
+    } else if (gHelpWindowLastRequestStorage.f4.b.b1 == 1 && p->f4.b.b1 == 1) {
         Obj_ClearWindowTextById(w);
         r5 = Mem_AllocSigned(5, 0xc8);
         MI_CpuFill8(r5, 0, 0xc8);
@@ -72,5 +72,5 @@ void HelpWindow_UpdateFromRequest(P *p)
         Task_Create(5, HelpWindow_RecreateFromRequestTask, 0x1000, 0xaf);
         data_0211e0ec.f1 = 0;
     }
-    data_021316a8 = *p;
+    gHelpWindowLastRequestStorage = *p;
 }

@@ -1,13 +1,13 @@
 #include "types.h"
 
-extern u8 *func_020cb288(void);
+extern u8 *SystemData_GetMenuEntryDefinition(void);
 extern u32 MenuWidget_GetSavedEntryStateOrder(u32 a);
 extern u32 MenuWidget_GetSavedEntryDisplayValue(u32 a);
 
 s32 MenuWidget_GetHalfwordContentSortKey(u32 a, u32 b, u32 c)
 {
     s32 r = 0;
-    u8 *p = func_020cb288();
+    u8 *p = SystemData_GetMenuEntryDefinition();
     switch (c) {
     case 1:
         r = 0xff - MenuWidget_GetSavedEntryStateOrder(a);

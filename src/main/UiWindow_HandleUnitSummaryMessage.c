@@ -50,7 +50,7 @@ extern s32 Touch_GetPos(u8 *a, u8 *b);
 extern s32 HitRects_FindAt(void *p, s32 a, s32 b, s32 c);
 extern s32 UiTextPanel_GetTouchStateById(s32 n);
 extern void UiObj_RequestDestroy(O *o);
-extern void func_020b1834(void *p);
+extern void UiElements_ClearTextUploadMarks(void *p);
 extern void UiWindow_RefreshUnitSummaryImageAttributes(O *o);
 extern void HitRects_Unregister(void *p);
 extern void UiTextPanel_HideGroup(s32 n);
@@ -130,7 +130,7 @@ s32 UiWindow_HandleUnitSummaryMessage(O *self, M *m)
         }
         if (self->f85 != old) {
             s32 w;
-            if (self->f88 != 0 && (w = self->f88->f7c) != 0) func_020b1834((u8 *)w + 0x24);
+            if (self->f88 != 0 && (w = self->f88->f7c) != 0) UiElements_ClearTextUploadMarks((u8 *)w + 0x24);
             Sound_PlayMenuEffect(8);
         }
         break;

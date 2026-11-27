@@ -1,15 +1,15 @@
 #include "types.h"
 
-extern u8 *func_020cb288(u32 id);
+extern u8 *SystemData_GetMenuEntryDefinition(u32 id);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void ClanPub_BuildEntryEvaluationThresholds(u8 *out, u32 id);
-extern u8 func_ov007_02133530(u32 a, u32 id);
+extern u8 ClanPub_CalculateLeadSlotEvaluationValue(u32 a, u32 id);
 extern u32 func_ov007_0213357c(u32 a, u32 id);
 extern u8 func_ov007_021335e8(u32 a);
 extern BOOL ClanPub_AreSlotThresholdsMet(u8 *r, u8 *q);
 extern BOOL func_ov007_02133624(u8 *r, u32 id);
 extern u8 func_ov007_021336ac(u32 a);
-extern u8 func_ov007_021336bc(u32 a, u32 id);
+extern u8 ClanPub_CalculateMemberSlotEvaluationValue(u32 a, u32 id);
 extern u32 _ffltu(u32 a);
 extern u32 _fmul(u32 a, u32 b);
 extern u32 _fadd(u32 a, u32 b);
@@ -24,7 +24,7 @@ extern u8 gClanPubSlotEvaluationThresholds[];
 #pragma opt_strength_reduction off
 void ClanPub_BuildEntrySlotEvaluations(u8 *evaluation, u32 entryId, u32 *slotUnits, u32 countInput)
 {
-    u8 *entryMetadata = func_020cb288(entryId);
+    u8 *entryMetadata = SystemData_GetMenuEntryDefinition(entryId);
     u32 weightedSumBits = 0;
     u8 contributorCount = 0;
     u8 *slotEvaluation;
@@ -39,7 +39,7 @@ void ClanPub_BuildEntrySlotEvaluations(u8 *evaluation, u32 entryId, u32 *slotUni
     ClanPub_BuildEntryEvaluationThresholds(evaluation + 0x4c, entryId);
     *(u32 *)evaluation = slotUnits[0];
     if (*(u32 *)evaluation != 0) {
-        evaluation[8] = func_ov007_02133530(*(u32 *)evaluation, entryId);
+        evaluation[8] = ClanPub_CalculateLeadSlotEvaluationValue(*(u32 *)evaluation, entryId);
         *(u32 *)(evaluation + 4) = func_ov007_0213357c(*(u32 *)evaluation, entryId);
         evaluation[9] = func_ov007_021335e8(*(u32 *)evaluation);
         a = ClanPub_AreSlotThresholdsMet(evaluation, evaluation + 0x4c);
@@ -64,7 +64,7 @@ body:
             goto next;
         }
         slotEvaluation[0xa] = func_ov007_021336ac(*(u32 *)slotEvaluation);
-        slotEvaluation[8] = func_ov007_021336bc(*(u32 *)slotEvaluation, entryId);
+        slotEvaluation[8] = ClanPub_CalculateMemberSlotEvaluationValue(*(u32 *)slotEvaluation, entryId);
         slotEvaluation[0xb] = 1;
         if (*(u32 *)evaluation == 0) {
             goto next;

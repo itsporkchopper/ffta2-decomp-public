@@ -13,7 +13,7 @@ extern void Task_Kill(u32 a);
 extern void MenuGraphics_ReleaseSubBgPalette(void *a, s32 b);
 extern void MenuGraphics_ReleaseSubBgCharacters(void *a, s32 b, s32 c);
 extern void MenuGraphics_ReleaseSubBgTilemap(void *a, s32 b, s32 c);
-extern void func_02026e88(void);
+extern void Efx_ReleaseSceneRuntimeResources(void);
 extern void Scene_ReleaseUiResources(void);
 extern void UiResource_FreeLoadedData(u32 a);
 extern void UiTexture_ReleaseAll(void);
@@ -54,7 +54,7 @@ cond:
     MenuGraphics_ReleaseSubBgCharacters(Q + 0x78, 2, 1);
     MenuGraphics_ReleaseSubBgTilemap(Q + 0x9c, 0, 1);
     MenuGraphics_ReleaseSubBgTilemap(Q + 0xc4, 2, 1);
-    func_02026e88();
+    Efx_ReleaseSceneRuntimeResources();
     Scene_ReleaseUiResources();
     UiResource_FreeLoadedData(W32(0x18));
     UiTexture_ReleaseAll();

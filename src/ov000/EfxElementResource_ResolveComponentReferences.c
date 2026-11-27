@@ -6,7 +6,7 @@ typedef struct {
     u8 pad8f[9];
     void *f98, *f9c, *fa0, *fa4, *fa8;
 } O;
-extern void *func_02036aac(void *, s32, s32);
+extern void *Efx_FindResourceNodeByKeyParts(void *, s32, s32);
 
 void EfxElementResource_ResolveComponentReferences(O *o) {
     switch (o->f88) {
@@ -15,20 +15,20 @@ void EfxElementResource_ResolveComponentReferences(O *o) {
     case 1:
         o->f98 = 0;
         if (o->f89 != 0) {
-            o->f98 = func_02036aac(0, 0x54, o->f89);
+            o->f98 = Efx_FindResourceNodeByKeyParts(0, 0x54, o->f89);
         }
         break;
     case 2:
         o->f9c = 0;
         o->fa0 = 0;
         if (o->f8a != 0) {
-            o->f9c = func_02036aac(0, 0x52, o->f8a);
+            o->f9c = Efx_FindResourceNodeByKeyParts(0, 0x52, o->f8a);
         }
         if (o->f8b != 0) {
             if (o->f8b & 0x80) {
-                o->fa0 = func_02036aac(0, 0x53, o->f8b & 0x7f);
+                o->fa0 = Efx_FindResourceNodeByKeyParts(0, 0x53, o->f8b & 0x7f);
             } else {
-                o->fa0 = func_02036aac(0, 0x52, o->f8b);
+                o->fa0 = Efx_FindResourceNodeByKeyParts(0, 0x52, o->f8b);
             }
         }
         break;
@@ -36,10 +36,10 @@ void EfxElementResource_ResolveComponentReferences(O *o) {
         o->fa4 = 0;
         o->fa8 = 0;
         if (o->f8d != 0) {
-            o->fa4 = func_02036aac(0, 0x50, o->f8d);
+            o->fa4 = Efx_FindResourceNodeByKeyParts(0, 0x50, o->f8d);
         }
         if (o->f8e != 0) {
-            o->fa8 = func_02036aac(0, 0x51, o->f8e);
+            o->fa8 = Efx_FindResourceNodeByKeyParts(0, 0x51, o->f8e);
         }
         break;
     case 4:

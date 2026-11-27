@@ -18,7 +18,7 @@ typedef struct {
 extern s32 HelpWindow_IsReady(void);
 extern void HelpWindow_RequestClose(void);
 extern void MapCursor_SetSuspended(s32);
-extern void func_020a0798(s32);
+extern void MapCursor_SetMode(s32);
 extern s32 PartyMenu_CreateMessageWindow(s32, s32, s32, u8, s32);
 extern void UiObj_SetHitTestEnabled(void *, s32);
 
@@ -28,7 +28,7 @@ void PartyMenu_OpenConfiguredMessageWindow(Self *self) {
         self->b1fc = 6;
     }
     MapCursor_SetSuspended(1);
-    func_020a0798(4);
+    MapCursor_SetMode(4);
     self->f15 = 1;
     self->lo = 4;
     self->w1f4 = PartyMenu_CreateMessageWindow(self->h212, 0, 0, self->lo, 0);

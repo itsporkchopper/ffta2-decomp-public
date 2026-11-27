@@ -25,7 +25,7 @@ typedef struct WorldMapMiniWorldStateView {
 } WorldMapMiniWorldStateView;
 
 extern WorldMapMiniDetailStateView *data_ov006_02136200;
-extern u8 *func_020e89a0(void);
+extern u8 *Auction_GetSavedState(void);
 extern s32 SaveData_GetByteVariable(s32);
 extern s32 Auction_TestMappedAssignmentGroupFlag(s32);
 extern void WorldMapMini_DisableSpriteEntriesByKey(s32);
@@ -33,7 +33,7 @@ extern void WorldMapMini_DestroyDetailTextObjects(void);
 extern void WorldMapMini_BuildDetailValueSprites(void);
 extern u8 *Auction_GetGroupRecord(s32);
 extern void WorldMapMini_WriteTwoDigitTiles(u16 *buf, s32 x, s32 y, s32 n);
-extern s32 func_020e8a70(s32);
+extern s32 Auction_GetAssignmentGroupFlagMaskOne(s32);
 extern u32 WorldMapMini_CreateTileText(u32 a, s32 b, s32 c);
 extern void WorldMapMini_CopyDetailRowTemplateTiles(u16 *map, s32 row);
 extern void WorldMapMini_FillDetailRowFromTemplateCell(u16 *map, s32 row);
@@ -61,7 +61,7 @@ void WorldMapMini_RebuildDetailContent(s32 mode)
     WorldMapMiniTilemapResourceView *tilemapResource;
     s32 sv;
 
-    worldData = func_020e89a0();
+    worldData = Auction_GetSavedState();
     sv = Auction_TestMappedAssignmentGroupFlag(SaveData_GetByteVariable(0x16));
     WorldMapMini_DisableSpriteEntriesByKey(1);
     WorldMapMini_DestroyDetailTextObjects();
@@ -99,7 +99,7 @@ void WorldMapMini_RebuildDetailContent(s32 mode)
         WorldMapMini_WriteTwoDigitTiles(detailTilemap, 0x16, 3, sb);
         WorldMapMini_WriteTwoDigitTiles(detailTilemap, 0x1c, 3, sc);
     }
-    c = func_020e8a70(data_ov006_02136200->areaGroupIndex);
+    c = Auction_GetAssignmentGroupFlagMaskOne(data_ov006_02136200->areaGroupIndex);
     {
         u32 textId = WorldMapMini_CreateTileText(0x3e91, 2, 3);
         data_ov006_02136200->detailTextIds[data_ov006_02136200->detailTextCount++] = textId;

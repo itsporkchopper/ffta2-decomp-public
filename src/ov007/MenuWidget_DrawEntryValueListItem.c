@@ -5,7 +5,7 @@
 typedef struct { u32 pad[2]; u32 pad2 : 22; u32 f : 1; } B;
 
 extern B *UiElement_FindById(void *p, u32 i);
-extern u8 *func_020cb288(u32 id);
+extern u8 *SystemData_GetMenuEntryDefinition(u32 id);
 extern u32 MenuWidget_IsEntryFlagSet(u32 id);
 extern void UiText_SetMessage(B *b, u32 id, u32 z);
 extern void UiNumber_SetValue(B *b, u32 a, u32 v);
@@ -26,7 +26,7 @@ u32 MenuWidget_DrawEntryValueListItem(u8 *p, void *l, u32 unused, u32 idx)
     u32 v;
     s32 i;
     id = ((u16 *)*(u32 *)(p + 0x90))[idx];
-    info = func_020cb288(id);
+    info = SystemData_GetMenuEntryDefinition(id);
     if (info == 0) {
         return 0;
     }

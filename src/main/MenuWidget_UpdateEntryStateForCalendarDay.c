@@ -2,8 +2,8 @@
 typedef struct { u8 lo : 4; u8 f : 3; u8 b1; } R;
 typedef struct { u8 p0[0xb]; u8 b0b; u8 b0c; u8 b0d; u8 p1[2]; u8 b10; u8 b11; u8 b12; } C;
 typedef struct { u8 a[28]; } B;
-extern R *func_020f21b8(u32 id);
-extern C *func_020cb288(u32 id);
+extern R *MenuWidget_GetSavedEntryRecord(u32 id);
+extern C *SystemData_GetMenuEntryDefinition(u32 id);
 extern s32 func_020f2214(R *r);
 extern u32 SaveData_GetCalendarMonth(void);
 extern u32 SaveData_GetCalendarDayOfMonth(void);
@@ -14,8 +14,8 @@ extern void MenuWidget_ProcessExpiredEntryGroupCountdown(u32 id, u32 v);
 extern void MenuWidget_ApplyEntryStateOneTransition(u32 id);
 void MenuWidget_UpdateEntryStateForCalendarDay(u32 id)
 {
-    R *r = func_020f21b8(id);
-    C *c = func_020cb288(id);
+    R *r = MenuWidget_GetSavedEntryRecord(id);
+    C *c = SystemData_GetMenuEntryDefinition(id);
     u16 buf[14];
     s32 ch;
     u32 v;
@@ -43,7 +43,7 @@ void MenuWidget_UpdateEntryStateForCalendarDay(u32 id)
         return;
     case 3:
         MenuWidget_BuildEntryGroupSummaryFromRecords(id, buf);
-        c = func_020cb288(buf[1]);
+        c = SystemData_GetMenuEntryDefinition(buf[1]);
         if (c->b10 == 0) return;
         MenuWidget_ApplyEntryGroupStateFourTransition(id);
         return;

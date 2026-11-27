@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u8 *func_020cb288(u32 id);
+extern u8 *SystemData_GetMenuEntryDefinition(u32 id);
 extern u32 Unit_GetProperty(u32 a, u32 b);
 extern u32 ClanPub_CalculateAdjustedGrowthStage(u32 a, u32 id, s32 flag);
 extern u32 ClanPub_GetEvaluationGroupMultiplier(u32 a, u32 id, s32 flag);
@@ -10,7 +10,7 @@ BOOL func_ov007_02133624(u32 *a, u32 id)
 {
     u8 *p;
     u32 x, y;
-    p = func_020cb288(id);
+    p = SystemData_GetMenuEntryDefinition(id);
     x = ClanPub_CalculateAdjustedGrowthStage(a[0], id, 1);
     y = Unit_GetProperty(a[0], 0x10);
     ClanPub_GetEvaluationGroupMultiplier(a[0], id, 1);

@@ -10,7 +10,7 @@ typedef struct {
     Ar ar;
 } O;
 typedef struct { u32 f0; u32 f4; u32 f8; u32 fc; } D;
-extern D data_0211dee8;
+extern D gUiWindowSharedTextChoiceAndSequenceStorage;
 extern void MI_CpuFill8(void *, s32, s32);
 extern void UiSequence_SetCommandBuffer(O *, void *, s32);
 extern void UiSequence_AppendCommand(O *, s32, void *);
@@ -23,8 +23,8 @@ void UiWindow_BuildEntryTitleSequence(O *o)
     Ar *a = &o->ar;
     E *e;
     MI_CpuFill8(a, 0, 0x20);
-    a->f0 = data_0211dee8.f8;
-    a->f4 = data_0211dee8.fc;
+    a->f0 = gUiWindowSharedTextChoiceAndSequenceStorage.f8;
+    a->f4 = gUiWindowSharedTextChoiceAndSequenceStorage.fc;
     a->b8 = 1;
     a->ha = o->fb4 + 0x1770;
     a->hc = 0x1b;

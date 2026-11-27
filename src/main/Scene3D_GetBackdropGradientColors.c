@@ -7,21 +7,21 @@ typedef struct {
     u8 p49[0x11];
     u8 f5a[1];
 } G;
-extern G *data_021315e4;
+extern G *gScene3DEnvironmentContextPointerStorage;
 extern s32 Scene3D_HasMapEnvironmentContext(void);
 u8 *Scene3D_GetBackdropGradientColors(u8 *out)
 {
     if (Scene3D_HasMapEnvironmentContext() == 0) {
         return 0;
     }
-    if (data_021315e4->f44 != 5) {
+    if (gScene3DEnvironmentContextPointerStorage->f44 != 5) {
         return 0;
     }
     if (out != 0) {
-        *out = data_021315e4->f48;
+        *out = gScene3DEnvironmentContextPointerStorage->f48;
     }
-    if (data_021315e4->f48 == 0) {
+    if (gScene3DEnvironmentContextPointerStorage->f48 == 0) {
         return 0;
     }
-    return data_021315e4->f5a;
+    return gScene3DEnvironmentContextPointerStorage->f5a;
 }

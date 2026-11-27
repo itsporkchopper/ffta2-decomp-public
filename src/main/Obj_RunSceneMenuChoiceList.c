@@ -16,7 +16,7 @@ typedef struct P { u8 pad[0x11]; u8 f11; } P;
 typedef struct Q { u32 w[3]; u16 h10; u16 h12; } Q;
 
 extern P *SaveData_GetSceneLoadParameters(void);
-extern F *func_020bca7c(void);
+extern F *SaveData_GetSecondaryBlockThunk(void);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 UiTextPanel_GetMinimumGroupY(s32);
 extern u32 Msg_GetString(u32 a, u32 b, u32 c);
@@ -88,7 +88,7 @@ out:
     h = Obj_CreateListWindow(&bb, &a);
     Obj_SetCurrentById(h);
     Obj_RequestOpenById(h);
-    if (func_020bca7c()->f == 0) Obj_DisableChoiceById(h, 0);
+    if (SaveData_GetSecondaryBlockThunk()->f == 0) Obj_DisableChoiceById(h, 0);
     if (func_0201d61c() != 0) Obj_DisableChoiceById(h, 1);
     if (func_0201d62c() != 0) Obj_DisableChoiceById(h, 1);
     if (func_0201d61c() != 0) Obj_DisableChoiceById(h, 2);

@@ -3,7 +3,7 @@ typedef struct { u8 pad[0x3390]; u16 lo : 13; u16 a : 1; u16 b : 1; u16 c : 1; }
 extern S *SaveData_GetMainBlock();
 extern s32 SystemData_GetTable(s32);
 typedef struct { u8 p[3]; u8 f : 1; } E;
-extern E *func_020cb288(u32);
+extern E *SystemData_GetMenuEntryDefinition(u32);
 extern s32 SaveData_GetFlag(u32);
 extern void SaveData_SetFlag(s32, s32);
 void SaveData_UpdateFlaggedEntryCount(void)
@@ -15,7 +15,7 @@ void SaveData_UpdateFlaggedEntryCount(void)
     goto cond;
 body:
     {
-        E *p = func_020cb288((u16)i);
+        E *p = SystemData_GetMenuEntryDefinition((u16)i);
         if (p != 0 && p->f) {
             if (SaveData_GetFlag((u16)(i + 0x2e0)) != 0) n = n + 1;
         }

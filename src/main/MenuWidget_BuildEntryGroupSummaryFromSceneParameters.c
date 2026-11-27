@@ -11,7 +11,7 @@ typedef struct {
     u8 st;
 } S;
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern F *func_020f21b8(u32 id);
+extern F *MenuWidget_GetSavedEntryRecord(u32 id);
 extern s32 func_020f22b0(F *p);
 extern void MenuWidget_AggregateEntryGroupState(S *o);
 s32 MenuWidget_BuildEntryGroupSummaryFromSceneParameters(u16 id, S *o, u16 *src)
@@ -21,7 +21,7 @@ s32 MenuWidget_BuildEntryGroupSummaryFromSceneParameters(u16 id, S *o, u16 *src)
     u32 v;
     MI_CpuFill8(o, 0, 0x1c);
     if (src[0] == 0) {
-        q = func_020f21b8(id);
+        q = MenuWidget_GetSavedEntryRecord(id);
         o->n = 1;
         o->f2 = id;
         o->ids[0] = id;

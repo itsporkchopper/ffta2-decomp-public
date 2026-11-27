@@ -7,7 +7,7 @@ typedef struct WorldMapAuctionAssignmentSaveAccess { u8 pad[0x9c]; u8 f0 : 1; u8
 typedef struct WorldMapBidderSlotWeightsAccess { u8 pad[0xd]; u8 slotWeights[20]; } WorldMapBidderSlotWeightsAccess;
 extern u8 *gWorldMap;
 extern u8 data_021318e4[];
-extern WorldMapAuctionAssignmentSaveAccess *func_020e89a0(void);
+extern WorldMapAuctionAssignmentSaveAccess *Auction_GetSavedState(void);
 extern u8 *func_020cb7a8(u32 a);
 extern u8 *Auction_GetAssignmentCountWeights(u32 a);
 extern WorldMapBidderSlotWeightsAccess *Auction_GetBidderData(u32 a);
@@ -15,8 +15,8 @@ extern void WorldMap_BuildAuctionBidderList(s32 a, s32 b, u32 c);
 extern s32 func_020e8b6c(void);
 extern u32 Rand_NextU32(u32 a);
 extern void Auction_SetAssignedBidder(s32 a, u32 b);
-extern u32 func_020e89b4(u32 a);
-extern s32 func_020e8a70(u32 a);
+extern u32 Auction_GetAssignmentGroupIndex(u32 a);
+extern s32 Auction_GetAssignmentGroupFlagMaskOne(u32 a);
 extern s32 func_020e88e8(u32 a);
 extern void SaveData_SetFlag(u32 a, u32 b);
 
@@ -36,7 +36,7 @@ void WorldMap_AssignAuctionBidders(void)
     s32 selectedBidderId;
     WorldMapAuctionAssignmentSaveAccess *auctionSave;
     s32 i;
-    auctionSave = func_020e89a0();
+    auctionSave = Auction_GetSavedState();
     i = 0;
     goto icond;
 ibody:
@@ -136,7 +136,7 @@ b1:
 c1:
     if (j < 8) goto b1;
     t = 0;
-    if (func_020e8a70(func_020e89b4(0xa)) == 0) {
+    if (Auction_GetAssignmentGroupFlagMaskOne(Auction_GetAssignmentGroupIndex(0xa)) == 0) {
         if (func_020e88e8(0xa) == 0x20) t = 1;
         if (func_020e88e8(0xb) == 0x20) t = 1;
         if (func_020e88e8(0xc) == 0x20) t = 1;
@@ -147,7 +147,7 @@ c1:
             SaveData_SetFlag(0x79a, 1);
         }
     }
-    if (func_020e8a70(func_020e89b4(0x11)) == 0) {
+    if (Auction_GetAssignmentGroupFlagMaskOne(Auction_GetAssignmentGroupIndex(0x11)) == 0) {
         if (func_020e88e8(0xd) == 0x20) t = 1;
         if (func_020e88e8(0x11) == 0x20) t = 1;
         if (func_020e88e8(0x12) == 0x20) t = 1;

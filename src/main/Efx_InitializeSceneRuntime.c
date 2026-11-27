@@ -7,7 +7,7 @@ extern struct {
 extern struct {
     u8 pad[0x34];
     u8 b34;
-} data_02128308;
+} gEfxSceneActorAlphaTransitionPhaseStorage;
 extern u32 gEfxSceneRuntimeControl;
 extern void Efx_InitInstanceAndResourceState(void);
 extern void func_02030158(void);
@@ -34,7 +34,7 @@ void Efx_InitializeSceneRuntime(void)
     data_0212f044.b0 = 0;
     data_0212f044.b1 = 0;
     EfxAudio_InitArchiveCache();
-    data_02128308.b34 = 0x1f;
+    gEfxSceneActorAlphaTransitionPhaseStorage.b34 = 0x1f;
     Efx_SetNewSpriteTextureXFlipEnabled(0);
     EfxElement_SetSceneOffsetScale(0x1000);
     gEfxSceneRuntimeControl = 0;

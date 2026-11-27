@@ -1,5 +1,5 @@
 #include "types.h"
-extern BOOL func_020adbe4(void);
+extern BOOL MenuGraphics_GetUnitStripState(void);
 extern s32 UnitList_CollectUnits(s32 a, s32 b, u32 *out, s32 n);
 extern s32 Unit_IsEligibleForCurrentOrderSelection(u32 o);
 extern void func_020ad95c(u32 *p, u8 n);
@@ -8,7 +8,7 @@ void func_02062034(void)
     u32 b[12];
     u32 a[12];
     s32 n, i, cnt;
-    if (!func_020adbe4()) return;
+    if (!MenuGraphics_GetUnitStripState()) return;
     n = UnitList_CollectUnits(5, 0, b, 0xc);
     cnt = 0;
     i = 0;

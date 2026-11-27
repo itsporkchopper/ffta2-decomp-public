@@ -33,7 +33,7 @@ typedef struct {
 extern void MI_CpuFill8(void *, s32, s32);
 extern u32 Msg_GetString(u16, s32, s32);
 extern s32 UiTextPanel_GetMinimumGroupY(void);
-extern s32 func_0208ac10(void);
+extern s32 PartyMenu_GetEntryMode(void);
 extern void *Obj_CreateListWindow(void *, void *);
 extern void PartyMenu_UpdateTextPanel(void *);
 
@@ -53,7 +53,7 @@ void PartyMenu_CreateViewChoiceWindow(u8 *self) {
     selectionInput.u20 = 3;
     selectionInput.u38 = 0x48;
     selectionInput.u48 |= 0xc;
-    switch (func_0208ac10()) {
+    switch (PartyMenu_GetEntryMode()) {
     case 0:
     case 4:
         choiceRows->w[0] = Msg_GetString(0x237e, 0, 0);
@@ -65,7 +65,7 @@ void PartyMenu_CreateViewChoiceWindow(u8 *self) {
         choiceRows->w[3] = Msg_GetString(0x2381, 0, 0);
         choiceRows->h[3] = 7;
         n = 4;
-        if (func_0208ac10() == 0) {
+        if (PartyMenu_GetEntryMode() == 0) {
             choiceRows->w[4] = Msg_GetString(0x2382, 0, 0);
             choiceRows->h[4] = 8;
             n = 5;

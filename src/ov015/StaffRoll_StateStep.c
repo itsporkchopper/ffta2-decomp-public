@@ -22,7 +22,7 @@ extern void SndPlayer_UnloadArchive(void *a);
 extern void Sound_RequestCommonBanks(s32 a);
 extern s32 Sound_FinishCommonBankLoads(s32 a);
 extern void Scene_StopRuntimeTasks(void);
-extern void func_02026e88(void);
+extern void Efx_ReleaseSceneRuntimeResources(void);
 extern void Scene_ReleaseUiResources(void);
 extern void UiTexture_ReleaseAll(void);
 extern void UiResource_ReleaseAllLoadRequests(void);
@@ -68,7 +68,7 @@ void StaffRoll_StateStep(StaffRollTaskAccess *self)
     case 8:
         if (Sound_FinishCommonBankLoads(5) == 0) return;
         Scene_StopRuntimeTasks();
-        func_02026e88();
+        Efx_ReleaseSceneRuntimeResources();
         Scene_ReleaseUiResources();
         UiTexture_ReleaseAll();
         UiResource_ReleaseAllLoadRequests();

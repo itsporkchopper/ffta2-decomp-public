@@ -13,7 +13,7 @@ extern u32 Unit_GetProperty(U *u, u32 n);
 extern s32 Unit_TestFlagSafe(U *u, u32 n);
 extern U *BattleSlot_GetProperty(void *p, u32 n);
 extern u8 *BattleSlot_GetArray(void);
-extern W *func_020bca7c(void);
+extern W *SaveData_GetSecondaryBlockThunk(void);
 
 static inline BOOL z6(U *unit)
 {
@@ -87,7 +87,7 @@ body:
         if (tm(unit, 4)) cnt++;
     }
     if (m1 != 0) {
-        if (func_020bca7c()->f) {
+        if (SaveData_GetSecondaryBlockThunk()->f) {
             if (nz4(unit)) goto s10;
             {
             r9 = 0;

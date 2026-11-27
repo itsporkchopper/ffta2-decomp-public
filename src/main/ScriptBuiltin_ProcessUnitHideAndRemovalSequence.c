@@ -20,7 +20,7 @@ extern void Efx_WaitForHandleReadyOrAbsent(u32, Vt *);
 extern void BattleVisual_RunUnitHideOrEffectSequence(u32, u32, u32, Vt *);
 extern void Efx_RequestHandleReleaseThunk(u32);
 extern void Battle_BuildUnitOrder(void *, s32, s32, s32, u32 *, s32, s32);
-extern s32 func_020adbe4(void);
+extern s32 MenuGraphics_GetUnitStripState(void);
 extern void MenuGraphics_StartUnitStripUnitListTransition(u32 *, s32, s32);
 extern void *UnitActor_FindByUnit(void *, u32);
 extern void UnitActor_Release(void *, void *);
@@ -61,12 +61,12 @@ s32 ScriptBuiltin_ProcessUnitHideAndRemovalSequence(void *s)
     Efx_RequestHandleReleaseThunk(r5);
     if (Unit_TestFlagSafe(id, 2) == 0) {
         Battle_BuildUnitOrder((u8 *)Battle_GetContext() + 0x380 + 0xc000, 0, 0x18, 0, &id, 1, 0x32);
-        if (func_020adbe4() != 0) {
+        if (MenuGraphics_GetUnitStripState() != 0) {
             MenuGraphics_StartUnitStripUnitListTransition(&id, 1, 1);
             r5 = 1;
             do {
                 Battle_GetContext()->vt->f(r5);
-            } while (func_020adbe4() != 1);
+            } while (MenuGraphics_GetUnitStripState() != 1);
         }
         r5 = (u32)Battle_GetContext();
         UnitActor_Release((u8 *)r5 + 0x1b8 + 0x9c00, UnitActor_FindByUnit((u8 *)Battle_GetContext() + 0x1b8 + 0x9c00, id));

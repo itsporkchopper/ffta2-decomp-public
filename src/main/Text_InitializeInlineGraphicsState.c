@@ -1,11 +1,11 @@
 #include "types.h"
 
 extern const u8 gTextInlineGraphicsLoadTextureName[];
-extern s32 data_021299c4[];
+extern s32 gTextInlineItemIconTextureOffsetStorage[];
 extern s32 gTextInlineItemIconPaletteOffsets[];
 extern s32 gTextInlineItemIconTextureBuffers[];
 extern s32 gTextInlineItemIconPaletteBuffers[];
-extern struct { u32 pad; u8 b; } data_02129998;
+extern struct { u32 pad; u8 b; } gTextInlineGraphicsAndWindowResumeStorage;
 extern void UiTexture_GetOrLoad(s32 a, const void *b, s32 c, s32 d);
 
 void Text_InitializeInlineGraphicsState(void)
@@ -15,12 +15,12 @@ void Text_InitializeInlineGraphicsState(void)
     i = 0;
     goto cond;
 body:
-        data_021299c4[i] = -1;
+        gTextInlineItemIconTextureOffsetStorage[i] = -1;
         gTextInlineItemIconPaletteOffsets[i] = -1;
         gTextInlineItemIconTextureBuffers[i] = 0;
         gTextInlineItemIconPaletteBuffers[i] = 0;
     i++;
 cond:
     if (i < 2) goto body;
-    data_02129998.b = 0;
+    gTextInlineGraphicsAndWindowResumeStorage.b = 0;
 }

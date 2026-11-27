@@ -30,8 +30,8 @@ extern void UiObj_ShowTree(void *);
 extern s32 Stub_ReturnZero(void *, u32);
 extern void UiObj_SetDrawPriority(void *, u32);
 extern F *UiElement_FindById(void *, u32);
-extern s32 func_020e89b4(s32);
-extern s32 func_020e8a70(s32);
+extern s32 Auction_GetAssignmentGroupIndex(s32);
+extern s32 Auction_GetAssignmentGroupFlagMaskOne(s32);
 extern s32 func_020e88e8(s32);
 extern void UiText_SetMessage(void *, u32, u32);
 extern void UiText_SetString(void *, u32, u32);
@@ -66,7 +66,7 @@ s32 WorldMapMini_HandleAreaInfoWindowMessage(u8 *a, u32 *b)
         u32 tmp[1];
         void *p;
         G *g2;
-        x = func_020e8a70(func_020e89b4(data_021318a6));
+        x = Auction_GetAssignmentGroupFlagMaskOne(Auction_GetAssignmentGroupIndex(data_021318a6));
         y = func_020e88e8(data_021318a6);
         if (y == 0x20 || x != 0) {
             v = 0x32e8;

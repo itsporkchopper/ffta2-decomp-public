@@ -3,8 +3,8 @@
 typedef struct { u32 a; u32 b; u8 *p; } G;
 extern G gAuction;
 extern void SaveData_GetByteVariable(int);
-extern void func_020e89b4(void);
-extern void func_020e89a0(void);
+extern void Auction_GetAssignmentGroupIndex(void);
+extern void Auction_GetSavedState(void);
 extern int func_020e8b6c(void);
 extern void SaveData_SetFlag(int, int);
 extern int SaveData_GetFlag(int);
@@ -16,8 +16,8 @@ void Auction_SetPresentBidderFlags(void)
 {
     int i;
     SaveData_GetByteVariable(0x16);
-    func_020e89b4();
-    func_020e89a0();
+    Auction_GetAssignmentGroupIndex();
+    Auction_GetSavedState();
     i = 1;
     goto cond;
 body:

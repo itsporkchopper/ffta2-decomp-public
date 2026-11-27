@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { u32 pad : 8; u32 f : 1; } B;
-extern B *func_020bca7c(void);
+extern B *SaveData_GetSecondaryBlockThunk(void);
 extern u8 *Battle_GetContext(void);
 extern void MenuWidget_ClearItemRewardCount(void);
 extern void MenuWidget_SetEntryResultBonusSelector(u32);
@@ -11,8 +11,8 @@ static inline BOOL fl(void) { return (*(volatile u32 *)(Battle_GetContext() + 0x
 void BattleVisual_RecordUnitPresentationSequenceCompletion(u8 a)
 {
     s32 v;
-    if (func_020bca7c()->f) return;
-    func_020bca7c()->f = a;
+    if (SaveData_GetSecondaryBlockThunk()->f) return;
+    SaveData_GetSecondaryBlockThunk()->f = a;
     if (fl()) MenuWidget_ClearItemRewardCount();
     MenuWidget_SetEntryResultBonusSelector(0);
     SaveData_SetByteVariable(0x171, 0);

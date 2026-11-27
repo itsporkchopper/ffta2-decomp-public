@@ -3,7 +3,7 @@
 typedef struct { u32 pad : 9; s32 f : 1; } B;
 
 extern u8 data_0212ee1e[];
-extern void *func_020bca7c(void);
+extern void *SaveData_GetSecondaryBlockThunk(void);
 extern s32 MenuGraphics_GetSceneTaskIndex(void *p);
 extern void MenuGraphics_SetSceneTaskIndex(s32 a);
 extern void Graphics_ConfigureDisplayLayout(s32 a);
@@ -17,7 +17,7 @@ extern void EventScript_LoadResourcesFromSavedSelection(s32 a);
 
 void EventScript_InitializeSceneResources(void)
 {
-    if (MenuGraphics_GetSceneTaskIndex(func_020bca7c()) == 0x14) {
+    if (MenuGraphics_GetSceneTaskIndex(SaveData_GetSecondaryBlockThunk()) == 0x14) {
         MenuGraphics_SetSceneTaskIndex(0xb);
     }
     Graphics_ConfigureDisplayLayout(1);
@@ -25,7 +25,7 @@ void EventScript_InitializeSceneResources(void)
     GraphicsHeap_Init(2);
     Scene_InitializeUiResources(2);
     Scene_BeginSharedResourceLoads(2);
-    if (((B *)func_020bca7c())->f) {
+    if (((B *)SaveData_GetSecondaryBlockThunk())->f) {
         EventScript_ResetResourcesAndQueueProgramZero();
     } else {
         EventScript_ResetSavedSceneRuntimeState();

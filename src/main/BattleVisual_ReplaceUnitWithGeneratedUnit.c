@@ -11,7 +11,7 @@ extern void UnitActor_CopyDirectionAndPlacementToBattleSlot(u32 a);
 extern u32 Unit_CreateGeneratedReplacementAtTile(u32 a, u32 b, u32 c, s32 d);
 extern void UnitActor_GetOrCreateDefault(u8 *g, u32 a);
 extern void UnitActor_SetVisibleByUnit(u32 a, s32 b);
-extern s32 func_020adbe4(void);
+extern s32 MenuGraphics_GetUnitStripState(void);
 extern s32 MenuGraphics_AppendUnitResourceLoad(u32 a);
 extern void BattleVisual_BeginPresentationContext(u8 *o, s32 a, C *c);
 extern u32 BattleVisual_RequestUnitReplacementHideResource(void);
@@ -54,7 +54,7 @@ c2:
 b3:
     c->cb(1);
 c3:
-    if (func_020adbe4() != 1) goto b3;
+    if (MenuGraphics_GetUnitStripState() != 1) goto b3;
     goto c4;
 b4:
     c->cb(1);

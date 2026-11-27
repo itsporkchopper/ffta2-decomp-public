@@ -4,7 +4,7 @@ typedef struct Q { u32 a, b, c, d; } Q;
 typedef struct G { u8 b0; u8 pad[3]; Q q; u32 f14, f18, f1c; } G;
 typedef struct O { u8 pad0[3]; u8 b3; u8 pad[0x1b0]; Q q1b4; u8 pad2[0x2e]; u16 lo : 11; u16 fl : 1; } O;
 extern G data_0212876c;
-extern Q data_02128770;
+extern Q gEfxInstanceContextStateSnapshotStorage;
 extern u8 data_02128780[];
 extern u8 data_02128790[];
 extern u8 data_021287a0[];
@@ -14,7 +14,7 @@ void Efx_CopyInstanceStateToContext(O *o)
 {
     if (o == 0) return;
     data_0212876c.b0 = o->b3;
-    data_02128770 = o->q1b4;
+    gEfxInstanceContextStateSnapshotStorage = o->q1b4;
     if (o->fl) {
         data_0212876c.f14 = 0;
         data_0212876c.f18 = 0;

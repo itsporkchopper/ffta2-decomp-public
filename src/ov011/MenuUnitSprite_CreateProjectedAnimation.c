@@ -21,7 +21,7 @@ typedef struct {
 } MenuUnitAnimationContextAccess;
 
 extern MenuUnitAnimationContextAccess gMenuUnitListRuntimeHeader;
-extern s32 func_0208ac10(void);
+extern s32 PartyMenu_GetEntryMode(void);
 extern u32 Unit_GetProperty(void *, s32);
 extern void SpriteInstance_InitForProjection(void *);
 extern u32 Unit_GetDataProperty(void *, s32);
@@ -41,12 +41,12 @@ void MenuUnitSprite_CreateProjectedAnimation(MenuUnitSpriteEntryAccess *self) {
     u32 animationResourceId, paletteOffset;
     if (self->animation != 0) return;
     self->animationId = 0;
-    if (func_0208ac10() == 0) {
+    if (PartyMenu_GetEntryMode() == 0) {
         if (!fl(self->unit, 0x200) && fl(self->unit, 0x2000)) {
             self->animationId = 0x19;
             runtimeAccess->w140 = 1;
         }
-    } else if (func_0208ac10() == 4) {
+    } else if (PartyMenu_GetEntryMode() == 4) {
         if (fl(self->unit, 0x8)) self->animationId = 1;
     }
     SpriteInstance_InitForProjection((u8 *)self + 4);

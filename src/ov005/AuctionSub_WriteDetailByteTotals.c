@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern u8 *gAuctionSub;
-extern u8 *func_020e89a0(void);
+extern u8 *Auction_GetSavedState(void);
 extern u8 *Auction_GetGroupRecord(s32);
 extern void AuctionSub_WriteTwoDigitTiles(void *, s32, s32, s32);
 
@@ -10,7 +10,7 @@ void AuctionSub_WriteDetailByteTotals(void *buf)
     u16 a, b, c;
     s32 i;
     u8 *q;
-    q = func_020e89a0();
+    q = Auction_GetSavedState();
     a = 0;
     b = 0;
     c = 0;

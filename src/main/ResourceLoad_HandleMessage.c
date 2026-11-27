@@ -45,7 +45,7 @@ extern void UiObj_ShowTree(void *);
 extern void ResourceLoad_Poll(void *);
 extern void ResourceLoad_Cleanup(void *);
 extern s32 ResourceLoad_SkipActorPositionUpdateCallback(void);
-extern u32 data_021316c0[];
+extern u32 gResourceLoadSharedPayloadBuffersStorage[];
 extern u32 gResourceLoadBufferLoadingMask[];
 extern u32 gResourceLoadLocalizedTextPathFormats[];
 extern u8 gHelpWindowObjectId[];
@@ -200,14 +200,14 @@ s32 ResourceLoad_HandleMessage(ResourceLoadGroupView *groupObject, u32 *messageW
             case 6: {
                 x8 = (u16)descriptor->f4;
                 if ((u32)x8 < 3) {
-                    if (data_021316c0[x8] == 0) {
+                    if (gResourceLoadSharedPayloadBuffersStorage[x8] == 0) {
                         OS_SPrintf(buf98, *(u32 *)(gHelpWindowObjectId + 4 + x8 * 4), Language_GetResourceIndex());
                         q->fc = FileEntry_Open(buf98);
                         x9 = FileEntry_GetSize(q->fc);
                         n = descriptor->b1;
                         if (n == 0xff) n = 6;
-                        data_021316c0[x8] = Mem_AllocFromHeap(n, x9 >= 0 ? x9 : -x9, 5, 1);
-                        FileEntry_StartRead(q->fc, data_021316c0[x8], x9);
+                        gResourceLoadSharedPayloadBuffersStorage[x8] = Mem_AllocFromHeap(n, x9 >= 0 ? x9 : -x9, 5, 1);
+                        FileEntry_StartRead(q->fc, gResourceLoadSharedPayloadBuffersStorage[x8], x9);
                         gResourceLoadBufferLoadingMask[0] |= 1 << x8;
                         q->state = 2;
                     } else {

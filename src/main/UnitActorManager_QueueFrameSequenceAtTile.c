@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 pad[0x10]; u8 name[4]; s16 f14; u8 f16; u8 f17; u8 f18; u8 f19; } E;
 typedef struct { u8 pad[0x70]; u32 f70; u8 pad2[4]; u8 f78 : 1; } O;
-extern u32 func_02089508(void);
+extern u32 EventScript_GetSceneMode(void);
 extern void Sound_PlayBattleEffect(u32);
 extern E *UnitActorManager_FindUnusedFrameSequenceSlot(O *);
 extern void Map_GetTileSurfaceWorldPosition(u8 *, u8 *, u8 *, u32, u32);
@@ -12,7 +12,7 @@ void UnitActorManager_QueueFrameSequenceAtTile(O *o, u32 b, u32 c, u32 d, u32 e)
 {
     E *p;
     struct { u8 buf[8]; } s;
-    if (func_02089508() == 2) return;
+    if (EventScript_GetSceneMode() == 2) return;
     if (o->f78) return;
     if (e) Sound_PlayBattleEffect(0x2d); else Sound_PlayBattleEffect(0x2e);
     p = UnitActorManager_FindUnusedFrameSequenceSlot(o);

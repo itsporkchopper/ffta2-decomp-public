@@ -23,7 +23,7 @@ typedef struct {
 typedef struct { u8 cnt; u8 pad[3]; u32 arr[0x100]; u32 arr2[0x40]; } Z;
 extern u8 *gAuctionSub;
 
-extern u8 *func_020e89a0(void);
+extern u8 *Auction_GetSavedState(void);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void Msg_GetString(u32, void *, void *);
 extern void *Obj_CreateListWindow(void *, void *);
@@ -42,7 +42,7 @@ void *AuctionSub_CreateThreeChoiceWindow(u32 a)
 
     g = gAuctionSub;
     z = (Z *)(g + 0x484);
-    func_020e89a0();
+    Auction_GetSavedState();
     MI_CpuFill8(&s, 0, 0x4c);
     s.f24 = 0;
     s.f0 = 0;

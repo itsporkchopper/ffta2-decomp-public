@@ -12,7 +12,7 @@ typedef struct G {
 } G;
 
 extern G *gAuctionSub;
-extern u8 *func_020e89a0(void);
+extern u8 *Auction_GetSavedState(void);
 extern s32 func_ov005_021335f8(void);
 extern s32 func_020e88e8(s32);
 extern void AuctionSub_SetDetailRowPalette(void *, s32, s32);
@@ -32,7 +32,7 @@ void AuctionSub_UpdateDetailRowHighlight(s32 sel, s32 flag)
     s32 c;
 
     g = gAuctionSub;
-    d = func_020e89a0();
+    d = Auction_GetSavedState();
     n = 0;
     h = g->fcc;
     r = func_ov005_021335f8();

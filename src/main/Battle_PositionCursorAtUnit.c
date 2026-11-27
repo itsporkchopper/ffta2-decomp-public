@@ -6,7 +6,7 @@ typedef struct P {
 } P;
 
 extern s32 MapCursor_GetMode(void);
-extern void func_020a0798(s32 a);
+extern void MapCursor_SetMode(s32 a);
 extern s32 Unit_GetProperty(s32 a, s32 b);
 extern void Battle_SetUnitWindowSelectionFromUnit(s32 a, s32 b);
 extern u8 *UnitActor_FindByUnit(s32 a, s32 b);
@@ -22,7 +22,7 @@ void Battle_PositionCursorAtUnit(s32 a, s32 id, s32 c)
 
     x = c;
     s = MapCursor_GetMode();
-    func_020a0798(0);
+    MapCursor_SetMode(0);
     Unit_GetProperty(id, 1);
     Battle_SetUnitWindowSelectionFromUnit(id, x);
     p = UnitActor_FindByUnit(a, id);
@@ -35,5 +35,5 @@ void Battle_PositionCursorAtUnit(s32 a, s32 id, s32 c)
         y = buf[2];
     }
     MapCursor_SetTilePosition(x, y);
-    func_020a0798(s);
+    MapCursor_SetMode(s);
 }

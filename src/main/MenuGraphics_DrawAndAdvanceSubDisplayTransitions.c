@@ -1,6 +1,6 @@
 #include "types.h"
-typedef struct { s16 f0; s16 f2; u32 f4; u32 f8; u8 *fc; u32 f10; u32 f14; u32 pad18; u32 f1c; u8 pad20[0x28]; u32 f48; s32 f4c; } S;
-typedef struct { s32 f0; s32 f4; s32 f8; u8 pad[0x30]; s32 f3c; s32 f40; s32 f44; } D;
+typedef struct { s16 transitionOffsetX; s16 transitionOffsetY; u32 f4; u32 f8; u8 *fc; u32 f10; u32 subDisplayState; u32 pad18; u32 f1c; u8 pad20[0x28]; u32 lowerTextWaitCount; s32 cornerBlendDelayCount; } S;
+typedef struct { s32 lowerTextObjectId; s32 f4; s32 upperLabelTextObjectId; u8 pad[0x30]; s32 f3c; s32 cornerBlendAlphaFx12; s32 cornerBlendAlphaStepFx12; } D;
 typedef struct { u8 *pad[3]; u8 *fc; } P;
 typedef struct { s32 f0; u8 pad4[0x18]; s32 f1c; s32 f20; u32 pad24[1]; } E28;
 typedef struct { u32 pad[0x1b8 / 4]; s32 f1b8; u32 pad2; s32 f1c0; } X0;
@@ -52,89 +52,89 @@ extern s32 FX_Div(s32, s32);
 #pragma opt_common_subs off
 void MenuGraphics_DrawAndAdvanceSubDisplayTransitions(void)
 {
-    struct { u32 sp8; V4 vt; V4 vb; V4 vc; V4 ve; } w;
-    s32 t;
-    s32 i;
-    u8 *p;
-    s16 fd, fc, fb, fa;
-    s32 k, k1, k2, k3;
-    s32 r4;
-    s32 d, c, b, a;
-    s32 v1, v2, v3, o;
-    s32 xq;
-    s32 d5, c5, b5, a5;
-    vu16 *vc;
-    E28 *e;
+    struct { u32 sp8; V4 vt; V4 vb; V4 vc; V4 ve; } drawWorkspace;
+    s32 inverseScaleFx12;
+    s32 entryIndex;
+    u8 *subOamBuffer;
+    s16 affinePa, affinePd, affinePc, affinePb;
+    s32 slotAffineBaseEntryIndex, affineComponentEntryIndex, affinePcEntryIndex, k3;
+    s32 lowerTextMessageId;
+    s32 matrixPdValue, matrixPcValue, matrixPbValue, matrixPaValue;
+    s32 blendAlphaStepFx12, currentBlendAlphaFx12, nextBlendAlphaFx12, previewSpriteX;
+    s32 matrixComponentFx12;
+    s32 restoreAffinePd, restoreAffinePc, restoreAffinePb, restoreAffinePa;
+    vu16 *vcountRegister;
+    E28 *previewState;
     SubOam_ClearRange(0, -1);
     if (data_02130174.fc == 0) {
         MenuGraphics_QueueSubOam();
         return;
     }
-    switch (data_02130174.f14) {
+    switch (data_02130174.subDisplayState) {
     case 0:
     case 12:
     case 13:
-        MTX_Scale22_(w.ve.q, 0x1000, 0x1000);
-        *(volatile s16 *)(data_021301cc + 6) = w.ve.q[0] >> 4;
-        *(volatile s16 *)(data_021301cc + 0xe) = w.ve.q[1] >> 4;
-        *(volatile s16 *)(data_021301cc + 0x16) = w.ve.q[2] >> 4;
-        *(volatile s16 *)(data_021301cc + 0x1e) = *(volatile s32 *)&w.ve.q[3] >> 4;
+        MTX_Scale22_(drawWorkspace.ve.q, 0x1000, 0x1000);
+        *(volatile s16 *)(data_021301cc + 6) = drawWorkspace.ve.q[0] >> 4;
+        *(volatile s16 *)(data_021301cc + 0xe) = drawWorkspace.ve.q[1] >> 4;
+        *(volatile s16 *)(data_021301cc + 0x16) = drawWorkspace.ve.q[2] >> 4;
+        *(volatile s16 *)(data_021301cc + 0x1e) = *(volatile s32 *)&drawWorkspace.ve.q[3] >> 4;
         break;
     case 1:
-        MenuGraphics_DrawSubSpriteGroup(data_02130d78.fc + 0x18, (s16)(data_02130174.f0 + 0x80), (s16)(data_02130174.f2 + 0x60), -1, 3, -1);
-        Bg_SetSubScroll(2, (s16)-data_02130174.f0, (s16)-data_02130174.f2);
+        MenuGraphics_DrawSubSpriteGroup(data_02130d78.fc + 0x18, (s16)(data_02130174.transitionOffsetX + 0x80), (s16)(data_02130174.transitionOffsetY + 0x60), -1, 3, -1);
+        Bg_SetSubScroll(2, (s16)-data_02130174.transitionOffsetX, (s16)-data_02130174.transitionOffsetY);
         break;
     case 2:
         MenuGraphics_DrawSubSpriteGroup(data_02130d78.fc + 0x18, 0x80, 0x60, -1, 3, -1);
-        MenuGraphics_DrawSubSpriteGroup(data_02130d78.fc + 0x28, (s16)(data_02130174.f0 + 0xec), (s16)(data_02130174.f2 + 0x40), -1, 2, -1);
-        MenuGraphics_DrawSubSpriteGroup(data_02130d78.fc, (s16)(data_02130174.f0 + 0x80), (s16)(data_02130174.f2 + 0x60), -1, 2, -1);
+        MenuGraphics_DrawSubSpriteGroup(data_02130d78.fc + 0x28, (s16)(data_02130174.transitionOffsetX + 0xec), (s16)(data_02130174.transitionOffsetY + 0x40), -1, 2, -1);
+        MenuGraphics_DrawSubSpriteGroup(data_02130d78.fc, (s16)(data_02130174.transitionOffsetX + 0x80), (s16)(data_02130174.transitionOffsetY + 0x60), -1, 2, -1);
         break;
     case 3:
         MenuGraphics_DrawSubSpriteGroup(data_02130d78.fc + 0x18, 0x80, 0x60, -1, 3, -1);
         MenuGraphics_DrawSubSpriteGroup(data_02130d78.fc + 0x28, 0xec, 0x40, -1, 1, -1);
         MenuGraphics_DrawSubSpriteGroup(data_02130d78.fc, 0x80, 0x60, -1, 1, -1);
-        MenuGraphics_DrawSubSpriteGroup(data_02130d78.fc + 8, (s16)(data_02130174.f0 + 0x80), (s16)(data_02130174.f2 + 0x60), -1, 3, -1);
-        Bg_SetSubScroll(2, (s16)-data_02130174.f0, (s16)-data_02130174.f2);
+        MenuGraphics_DrawSubSpriteGroup(data_02130d78.fc + 8, (s16)(data_02130174.transitionOffsetX + 0x80), (s16)(data_02130174.transitionOffsetY + 0x60), -1, 3, -1);
+        Bg_SetSubScroll(2, (s16)-data_02130174.transitionOffsetX, (s16)-data_02130174.transitionOffsetY);
         break;
     case 4:
-        data_02130174.f0 -= 0xc;
-        if (data_02130174.f0 <= 0) {
-            r4 = Obj_GetTileTextMessageId(gMenuGraphicsLowerSubDisplayTextObjectId.f0);
-            data_02130174.f0 = 0;
-            data_02130174.f48 = data_02130174.f48 + 1;
-            if (data_02130174.f48 > 0x1e) {
-                if (Obj_GetTileTextSubBgLayer(gMenuGraphicsLowerSubDisplayTextObjectId.f0) != 1) {
-                    w.sp8 = gMenuGraphicsLowerSubDisplayTextObjectId.f0;
-                    MenuGraphics_CreateLowerSubDisplayText(1, r4);
-                    MenuGraphics_DestroyLowerSubDisplayTextIfValid((s32 *)&w.sp8);
+        data_02130174.transitionOffsetX -= 0xc;
+        if (data_02130174.transitionOffsetX <= 0) {
+            lowerTextMessageId = Obj_GetTileTextMessageId(gMenuGraphicsLowerSubDisplayTextObjectId.lowerTextObjectId);
+            data_02130174.transitionOffsetX = 0;
+            data_02130174.lowerTextWaitCount = data_02130174.lowerTextWaitCount + 1;
+            if (data_02130174.lowerTextWaitCount > 0x1e) {
+                if (Obj_GetTileTextSubBgLayer(gMenuGraphicsLowerSubDisplayTextObjectId.lowerTextObjectId) != 1) {
+                    drawWorkspace.sp8 = gMenuGraphicsLowerSubDisplayTextObjectId.lowerTextObjectId;
+                    MenuGraphics_CreateLowerSubDisplayText(1, lowerTextMessageId);
+                    MenuGraphics_DestroyLowerSubDisplayTextIfValid((s32 *)&drawWorkspace.sp8);
                     if (gMenuGraphicsLowerSubDisplayTextObjectId.f4 == 0) {
-                        data_02130174.f14 = 5;
-                        data_02130174.f2 = -0x1e;
-                        data_02130174.f48 = 0;
+                        data_02130174.subDisplayState = 5;
+                        data_02130174.transitionOffsetY = -0x1e;
+                        data_02130174.lowerTextWaitCount = 0;
                     } else {
-                        vc = (vu16 *)0x4000006;
+                        vcountRegister = (vu16 *)0x4000006;
                     wl:
-                        if ((s32)*vc < 0x60) goto wl;
-                        if ((s32)*vc > 0x96) goto wl;
+                        if ((s32)*vcountRegister < 0x60) goto wl;
+                        if ((s32)*vcountRegister > 0x96) goto wl;
                         MenuGraphics_UploadLowerSubDisplayTextTilemap();
                         MenuGraphics_UploadSubObjPaletteWithConditionalRelease();
-                        MTX_Scale22_(w.vc.q, 0x1000, 0x1000);
-                        a = w.vc.q[0] >> 4;
-                        b = w.vc.q[1] >> 4;
-                        c = w.vc.q[2] >> 4;
-                        d = w.vc.q[3] >> 4;
-                        H(SubOam_GetBuffer(), 0x86) = a;
-                        H(SubOam_GetBuffer(), 0x8e) = b;
-                        H(SubOam_GetBuffer(), 0x96) = c;
-                        H(SubOam_GetBuffer(), 0x9e) = d;
+                        MTX_Scale22_(drawWorkspace.vc.q, 0x1000, 0x1000);
+                        matrixPaValue = drawWorkspace.vc.q[0] >> 4;
+                        matrixPbValue = drawWorkspace.vc.q[1] >> 4;
+                        matrixPcValue = drawWorkspace.vc.q[2] >> 4;
+                        matrixPdValue = drawWorkspace.vc.q[3] >> 4;
+                        H(SubOam_GetBuffer(), 0x86) = matrixPaValue;
+                        H(SubOam_GetBuffer(), 0x8e) = matrixPbValue;
+                        H(SubOam_GetBuffer(), 0x96) = matrixPcValue;
+                        H(SubOam_GetBuffer(), 0x9e) = matrixPdValue;
                         MenuGraphics_DrawSubSpriteGroup(data_02130da0.fc + 0x68, 0xec, 0x40, -1, 1, -1);
                         DC_FlushRange(SubOam_GetBuffer(), 0x400);
                         GXS_LoadOAM(SubOam_GetBuffer(), 0, 0x400);
                         MenuGraphics_ReallocateAndUploadSubObjPixels();
                         MenuGraphics_ReleaseStateWhenReadsComplete();
                         MenuGraphics_InitializeState();
-                        data_02130174.f14 = 6;
-                        data_02130174.f48 = 0;
+                        data_02130174.subDisplayState = 6;
+                        data_02130174.lowerTextWaitCount = 0;
                         break;
                     }
                 }
@@ -148,89 +148,89 @@ void MenuGraphics_DrawAndAdvanceSubDisplayTransitions(void)
         if (gMenuGraphicsLowerSubDisplayTextObjectId.f4 == 0) {
             MenuGraphics_DrawSubSpriteGroup(data_02130d78.fc + 8, 0x80, 0x60, -1, 3, -1);
         }
-        MenuGraphics_DrawSubSpriteGroup(data_02130d78.fc + 0x10, (s16)(data_02130174.f0 + 0x80), 0x60, -1, 3, -1);
-        Bg_SetSubScroll(2, (s16)-data_02130174.f0, 0);
+        MenuGraphics_DrawSubSpriteGroup(data_02130d78.fc + 0x10, (s16)(data_02130174.transitionOffsetX + 0x80), 0x60, -1, 3, -1);
+        Bg_SetSubScroll(2, (s16)-data_02130174.transitionOffsetX, 0);
         break;
     case 5:
         if (gMenuGraphicsLowerSubDisplayTextObjectId.f3c != 0) {
             MenuGraphics_DrawSubSpriteGroup(data_02130d78.fc + 0x18, 0x80, 0x60, -1, 3, -1);
-            if (gMenuGraphicsLowerSubDisplayTextObjectId.f8 != -1) {
+            if (gMenuGraphicsLowerSubDisplayTextObjectId.upperLabelTextObjectId != -1) {
                 MenuGraphics_DrawSubSpriteGroup(data_02130d78.fc + 0x28, 0xec, 0x40, -1, 1, -1);
                 MenuGraphics_DrawSubSpriteGroup(data_02130d78.fc, 0x80, 0x60, -1, 1, -1);
                 MenuGraphics_DrawSubSpriteGroup(data_02130d78.fc + 8, 0x80, 0x60, -1, 3, -1);
             }
-            if (gMenuGraphicsLowerSubDisplayTextObjectId.f0 != -1) {
+            if (gMenuGraphicsLowerSubDisplayTextObjectId.lowerTextObjectId != -1) {
                 MenuGraphics_DrawSubSpriteGroup(data_02130d78.fc + 0x10, 0x80, 0x60, -1, 3, -1);
             }
         }
-        if (data_02130174.f2 != 0) {
-            gMenuGraphicsLowerSubDisplayTextObjectId.f40 = (s32)((u32)gMenuGraphicsLowerSubDisplayTextObjectId.f40 + (u32)(gMenuGraphicsLowerSubDisplayTextObjectId.f44 / 10));
+        if (data_02130174.transitionOffsetY != 0) {
+            gMenuGraphicsLowerSubDisplayTextObjectId.cornerBlendAlphaFx12 = (s32)((u32)gMenuGraphicsLowerSubDisplayTextObjectId.cornerBlendAlphaFx12 + (u32)(gMenuGraphicsLowerSubDisplayTextObjectId.cornerBlendAlphaStepFx12 / 10));
         } else {
-            data_02130174.f4c = (s32)((u32)data_02130174.f4c + 1u);
-            if (data_02130174.f4c > 5) {
-                v1 = gMenuGraphicsLowerSubDisplayTextObjectId.f44;
-                v2 = gMenuGraphicsLowerSubDisplayTextObjectId.f40;
-                v3 = (s32)((u32)v2 + (u32)v1);
-                gMenuGraphicsLowerSubDisplayTextObjectId.f40 = v3;
-                if (v3 > 0x10000 && v1 >= 0) {
-                    gMenuGraphicsLowerSubDisplayTextObjectId.f44 = -0x888;
-                    gMenuGraphicsLowerSubDisplayTextObjectId.f40 = v3 + -0x888;
+            data_02130174.cornerBlendDelayCount = (s32)((u32)data_02130174.cornerBlendDelayCount + 1u);
+            if (data_02130174.cornerBlendDelayCount > 5) {
+                blendAlphaStepFx12 = gMenuGraphicsLowerSubDisplayTextObjectId.cornerBlendAlphaStepFx12;
+                currentBlendAlphaFx12 = gMenuGraphicsLowerSubDisplayTextObjectId.cornerBlendAlphaFx12;
+                nextBlendAlphaFx12 = (s32)((u32)currentBlendAlphaFx12 + (u32)blendAlphaStepFx12);
+                gMenuGraphicsLowerSubDisplayTextObjectId.cornerBlendAlphaFx12 = nextBlendAlphaFx12;
+                if (nextBlendAlphaFx12 > 0x10000 && blendAlphaStepFx12 >= 0) {
+                    gMenuGraphicsLowerSubDisplayTextObjectId.cornerBlendAlphaStepFx12 = -0x888;
+                    gMenuGraphicsLowerSubDisplayTextObjectId.cornerBlendAlphaFx12 = nextBlendAlphaFx12 + -0x888;
                     MenuGraphics_UploadStagedSubBgTilemap();
                     MenuGraphics_UploadUpperSubDisplayTextTilemap();
                     MenuGraphics_UploadLowerSubDisplayTextTilemap();
                     gMenuGraphicsLowerSubDisplayTextObjectId.f3c = 0;
-                } else if (v3 < 0) {
-                    gMenuGraphicsLowerSubDisplayTextObjectId.f40 = 0;
-                    gMenuGraphicsLowerSubDisplayTextObjectId.f44 = 0;
+                } else if (nextBlendAlphaFx12 < 0) {
+                    gMenuGraphicsLowerSubDisplayTextObjectId.cornerBlendAlphaFx12 = 0;
+                    gMenuGraphicsLowerSubDisplayTextObjectId.cornerBlendAlphaStepFx12 = 0;
                 w2:
                     if ((s32)*(vu16 *)0x4000006 < 0x60) goto w2;
                     if ((s32)*(vu16 *)0x4000006 > 0x96) goto w2;
                     MenuGraphics_UploadRetainedSubObjPixels();
-                    if (gMenuGraphicsLowerSubDisplayTextObjectId.f8 != -1) {
-                        MTX_Scale22_(w.vb.q, 0x1000, 0x1000);
-                        a5 = w.vb.q[0] >> 4;
-                        b5 = w.vb.q[1] >> 4;
-                        c5 = w.vb.q[2] >> 4;
-                        d5 = w.vb.q[3] >> 4;
-                        H(SubOam_GetBuffer(), 0x86) = a5;
-                        H(SubOam_GetBuffer(), 0x8e) = b5;
-                        H(SubOam_GetBuffer(), 0x96) = c5;
-                        H(SubOam_GetBuffer(), 0x9e) = d5;
+                    if (gMenuGraphicsLowerSubDisplayTextObjectId.upperLabelTextObjectId != -1) {
+                        MTX_Scale22_(drawWorkspace.vb.q, 0x1000, 0x1000);
+                        restoreAffinePa = drawWorkspace.vb.q[0] >> 4;
+                        restoreAffinePb = drawWorkspace.vb.q[1] >> 4;
+                        restoreAffinePc = drawWorkspace.vb.q[2] >> 4;
+                        restoreAffinePd = drawWorkspace.vb.q[3] >> 4;
+                        H(SubOam_GetBuffer(), 0x86) = restoreAffinePa;
+                        H(SubOam_GetBuffer(), 0x8e) = restoreAffinePb;
+                        H(SubOam_GetBuffer(), 0x96) = restoreAffinePc;
+                        H(SubOam_GetBuffer(), 0x9e) = restoreAffinePd;
                         MenuGraphics_DrawSubSpriteGroup(data_02130da0.fc + 0x68, 0xec, 0x40, -1, 1, -1);
                         DC_FlushRange(SubOam_GetBuffer(), 0x400);
                         GXS_LoadOAM(SubOam_GetBuffer(), 0, 0x400);
                     }
                     MenuGraphics_UploadRetainedSubObjPalette();
                     MenuGraphics_InitializeState();
-                    data_02130174.f14 = 6;
-                    data_02130174.f4c = 0;
-                    gMenuGraphicsLowerSubDisplayTextObjectId.f40 = 0x1000;
-                    gMenuGraphicsLowerSubDisplayTextObjectId.f44 = 0x1999;
+                    data_02130174.subDisplayState = 6;
+                    data_02130174.cornerBlendDelayCount = 0;
+                    gMenuGraphicsLowerSubDisplayTextObjectId.cornerBlendAlphaFx12 = 0x1000;
+                    gMenuGraphicsLowerSubDisplayTextObjectId.cornerBlendAlphaStepFx12 = 0x1999;
                     gMenuGraphicsLowerSubDisplayTextObjectId.f3c = 1;
                     break;
                 }
             }
         }
-        MenuGraphics_DrawFourCornerSprites(data_02130d78.fc + 0x20, 0x60, (s16)(data_02130174.f2 + 0x7c), 3, (gMenuGraphicsLowerSubDisplayTextObjectId.f40 >> 12) & 0xff);
-        if (gMenuGraphicsLowerSubDisplayTextObjectId.f3c == 0 && gMenuGraphicsLowerSubDisplayTextObjectId.f8 != -1) {
+        MenuGraphics_DrawFourCornerSprites(data_02130d78.fc + 0x20, 0x60, (s16)(data_02130174.transitionOffsetY + 0x7c), 3, (gMenuGraphicsLowerSubDisplayTextObjectId.cornerBlendAlphaFx12 >> 12) & 0xff);
+        if (gMenuGraphicsLowerSubDisplayTextObjectId.f3c == 0 && gMenuGraphicsLowerSubDisplayTextObjectId.upperLabelTextObjectId != -1) {
             MenuGraphics_DrawSubSpriteGroup(data_02130d78.fc + 0x28, 0xec, 0x40, -1, 1, -1);
         }
         break;
     case 6:
         if (data_02130174.f1c != 0) {
-            i = 0;
+            entryIndex = 0;
             goto c6;
         b6:
-            e = &gMenuGraphicsFirstUnitPreviewState[i];
-            o = i * 0x28;
-            if (*(s32 *)((u8 *)e) == 6) {
-                o += 0x1c;
-                MenuGraphics_DrawSubSpriteGroup(data_02130da0.fc + 0x238, (s16)o, ((s32)((u32)e->f20 << 4)) >> 16, -1, 2, -1);
+            previewState = &gMenuGraphicsFirstUnitPreviewState[entryIndex];
+            previewSpriteX = entryIndex * 0x28;
+            if (*(s32 *)((u8 *)previewState) == 6) {
+                previewSpriteX += 0x1c;
+                MenuGraphics_DrawSubSpriteGroup(data_02130da0.fc + 0x238, (s16)previewSpriteX, ((s32)((u32)previewState->f20 << 4)) >> 16, -1, 2, -1);
             }
-            i++;
+            entryIndex++;
         c6:
-            if (i < data_02130510.f76e) goto b6;
-        } else if (gMenuGraphicsLowerSubDisplayTextObjectId.f8 != -1) {
+            if (entryIndex < data_02130510.f76e) goto b6;
+        } else if (gMenuGraphicsLowerSubDisplayTextObjectId.upperLabelTextObjectId != -1) {
             MenuGraphics_DrawSubSpriteGroup(data_02130da0.fc + 0x68, 0xec, 0x40, -1, data_02130510.b7 == 0 ? 1 : 3, -1);
         }
         break;
@@ -248,7 +248,7 @@ void MenuGraphics_DrawAndAdvanceSubDisplayTransitions(void)
                 }
             }
         }
-        if (gMenuGraphicsLowerSubDisplayTextObjectId.f8 != -1) {
+        if (gMenuGraphicsLowerSubDisplayTextObjectId.upperLabelTextObjectId != -1) {
             MenuGraphics_DrawSubSpriteGroup(data_02130da0.fc + 0x68, 0xec, 0x40, -1, 3, -1);
         }
         MenuGraphics_DrawUnitStripAndPreviews();
@@ -263,68 +263,68 @@ void MenuGraphics_DrawAndAdvanceSubDisplayTransitions(void)
     default:
         break;
     }
-    p = SubOam_GetBuffer();
-    H(p, 6) = -H(data_021301cc, 6);
-    H(p, 0xe) = H(data_021301cc, 0xe);
-    H(p, 0x16) = H(data_021301cc, 0x16);
-    H(p, 0x1e) = H(data_021301cc, 0x1e);
-    H(p, 0x86) = H(data_021301cc, 6);
-    H(p, 0x8e) = H(data_021301cc, 0xe);
-    H(p, 0x96) = H(data_021301cc, 0x16);
-    H(p, 0x9e) = H(data_021301cc, 0x1e);
-    t = FX_Div(0x1000, data_02130510.f1b8);
-    MTX_Scale22_(w.vt.q, t, t);
-    xq = w.vt.q[0]; fd = xq >> 4;
-    xq = w.vt.q[1]; fa = xq >> 4;
-    xq = w.vt.q[2]; fb = xq >> 4;
-    xq = w.vt.q[3]; fc = xq >> 4;
-    H(p, 0x26) = -fd;
-    HU(p, 0x2e) = (u16)fa;
-    HU(p, 0x36) = (u16)fb;
-    HU(p, 0x3e) = (u16)fc;
-    HU(p, 0xa6) = (u16)fd;
-    HU(p, 0xae) = (u16)fa;
-    HU(p, 0xb6) = (u16)fb;
-    HU(p, 0xbe) = (u16)fc;
-    t = FX_Div(0x1000, data_02130510.f1c0);
-    MTX_Scale22_(w.vt.q, t, t);
-    fd = w.vt.q[0] >> 4;
-    fa = w.vt.q[1] >> 4;
-    fb = w.vt.q[2] >> 4;
-    fc = w.vt.q[3] >> 4;
-    H(p, 0x46) = -fd;
-    HU(p, 0x4e) = (u16)fa;
-    i = 0;
-    HU(p, 0x56) = (u16)fb;
-    HU(p, 0x5e) = (u16)fc;
-    H(p, 0xc6) = fd;
-    HU(p, 0xce) = (u16)fa;
-    HU(p, 0xd6) = (u16)fb;
-    HU(p, 0xde) = (u16)fc;
+    subOamBuffer = SubOam_GetBuffer();
+    H(subOamBuffer, 6) = -H(data_021301cc, 6);
+    H(subOamBuffer, 0xe) = H(data_021301cc, 0xe);
+    H(subOamBuffer, 0x16) = H(data_021301cc, 0x16);
+    H(subOamBuffer, 0x1e) = H(data_021301cc, 0x1e);
+    H(subOamBuffer, 0x86) = H(data_021301cc, 6);
+    H(subOamBuffer, 0x8e) = H(data_021301cc, 0xe);
+    H(subOamBuffer, 0x96) = H(data_021301cc, 0x16);
+    H(subOamBuffer, 0x9e) = H(data_021301cc, 0x1e);
+    inverseScaleFx12 = FX_Div(0x1000, data_02130510.f1b8);
+    MTX_Scale22_(drawWorkspace.vt.q, inverseScaleFx12, inverseScaleFx12);
+    matrixComponentFx12 = drawWorkspace.vt.q[0]; affinePa = matrixComponentFx12 >> 4;
+    matrixComponentFx12 = drawWorkspace.vt.q[1]; affinePb = matrixComponentFx12 >> 4;
+    matrixComponentFx12 = drawWorkspace.vt.q[2]; affinePc = matrixComponentFx12 >> 4;
+    matrixComponentFx12 = drawWorkspace.vt.q[3]; affinePd = matrixComponentFx12 >> 4;
+    H(subOamBuffer, 0x26) = -affinePa;
+    HU(subOamBuffer, 0x2e) = (u16)affinePb;
+    HU(subOamBuffer, 0x36) = (u16)affinePc;
+    HU(subOamBuffer, 0x3e) = (u16)affinePd;
+    HU(subOamBuffer, 0xa6) = (u16)affinePa;
+    HU(subOamBuffer, 0xae) = (u16)affinePb;
+    HU(subOamBuffer, 0xb6) = (u16)affinePc;
+    HU(subOamBuffer, 0xbe) = (u16)affinePd;
+    inverseScaleFx12 = FX_Div(0x1000, data_02130510.f1c0);
+    MTX_Scale22_(drawWorkspace.vt.q, inverseScaleFx12, inverseScaleFx12);
+    affinePa = drawWorkspace.vt.q[0] >> 4;
+    affinePb = drawWorkspace.vt.q[1] >> 4;
+    affinePc = drawWorkspace.vt.q[2] >> 4;
+    affinePd = drawWorkspace.vt.q[3] >> 4;
+    H(subOamBuffer, 0x46) = -affinePa;
+    HU(subOamBuffer, 0x4e) = (u16)affinePb;
+    entryIndex = 0;
+    HU(subOamBuffer, 0x56) = (u16)affinePc;
+    HU(subOamBuffer, 0x5e) = (u16)affinePd;
+    H(subOamBuffer, 0xc6) = affinePa;
+    HU(subOamBuffer, 0xce) = (u16)affinePb;
+    HU(subOamBuffer, 0xd6) = (u16)affinePc;
+    HU(subOamBuffer, 0xde) = (u16)affinePd;
     goto cl;
 bl:
-    if (data_02130510.e[i].f24 != 0) {
-        if (data_02130510.e[i].f20 != 0) {
-            t = FX_Div(0x1000, data_02130510.e[i].f20);
+    if (data_02130510.e[entryIndex].f24 != 0) {
+        if (data_02130510.e[entryIndex].f20 != 0) {
+            inverseScaleFx12 = FX_Div(0x1000, data_02130510.e[entryIndex].f20);
         } else {
-            t = 0;
+            inverseScaleFx12 = 0;
         }
-        MTX_Scale22_(w.vt.q, t, t);
-        a = w.vt.q[0] >> 4;
-        b = w.vt.q[1] >> 4;
-        c = w.vt.q[2] >> 4;
-        d = w.vt.q[3] >> 4;
-        k = (i + 8) * 4;
-        k1 = k + 1;
-        k2 = k + 2;
-        ((Q8 *)p)[k].h = a;
-        ((Q8 *)p)[k1].h = b;
-        ((Q8 *)p)[k2].h = c;
-        k1 = k + 3;
-        ((Q8 *)p)[k1].h = d;
+        MTX_Scale22_(drawWorkspace.vt.q, inverseScaleFx12, inverseScaleFx12);
+        matrixPaValue = drawWorkspace.vt.q[0] >> 4;
+        matrixPbValue = drawWorkspace.vt.q[1] >> 4;
+        matrixPcValue = drawWorkspace.vt.q[2] >> 4;
+        matrixPdValue = drawWorkspace.vt.q[3] >> 4;
+        slotAffineBaseEntryIndex = (entryIndex + 8) * 4;
+        affineComponentEntryIndex = slotAffineBaseEntryIndex + 1;
+        affinePcEntryIndex = slotAffineBaseEntryIndex + 2;
+        ((Q8 *)subOamBuffer)[slotAffineBaseEntryIndex].h = matrixPaValue;
+        ((Q8 *)subOamBuffer)[affineComponentEntryIndex].h = matrixPbValue;
+        ((Q8 *)subOamBuffer)[affinePcEntryIndex].h = matrixPcValue;
+        affineComponentEntryIndex = slotAffineBaseEntryIndex + 3;
+        ((Q8 *)subOamBuffer)[affineComponentEntryIndex].h = matrixPdValue;
     }
-    i++;
+    entryIndex++;
 cl:
-    if (i < 9) goto bl;
+    if (entryIndex < 9) goto bl;
     MenuGraphics_QueueSubOam();
 }

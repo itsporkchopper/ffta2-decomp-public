@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void func_020d3a5c();
+extern void EventScript_GetSavedEventState();
 
 void EventScript_QuerySavedEventState()
 {
-    func_020d3a5c();
+    EventScript_GetSavedEventState();
 }

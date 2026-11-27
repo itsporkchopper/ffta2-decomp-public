@@ -37,7 +37,7 @@ extern void PartyMenu_ShowSharedMessagePanelIfNeeded(Self *);
 extern void PartyMenu_ShowMessagePanelForView(Self *, s32, s32);
 extern s32 PartyMenu_EnsureAndClearWindowStorage(Self *, s32);
 extern s32 PartyMenu_BuildAbilityCategoryRows(Self *);
-extern s32 func_0208ac10(void);
+extern s32 PartyMenu_GetEntryMode(void);
 extern P *UiElement_FindById(void *, s32);
 extern void UiList_SetScrollAndSelection(void *, s32, s32, s32);
 extern s32 ItemInfo_GetDetailView(void);
@@ -56,7 +56,7 @@ s32 PartyMenu_PrepareAbilityCategoryWindow(Self *self) {
     PartyMenu_ShowMessagePanelForView(self, 5, 0x23c1);
     PartyMenu_EnsureAndClearWindowStorage(self, 0x2e4);
     n = PartyMenu_BuildAbilityCategoryRows(self);
-    if (func_0208ac10() == 3 || func_0208ac10() == 6) {
+    if (PartyMenu_GetEntryMode() == 3 || PartyMenu_GetEntryMode() == 6) {
         P *p = UiElement_FindById((u8 *)self + 0x24, 0xe);
         p->w8 |= 0x40000000;
     }

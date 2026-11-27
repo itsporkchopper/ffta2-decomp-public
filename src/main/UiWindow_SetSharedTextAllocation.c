@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern s32 data_0211dee8[];
+extern s32 gUiWindowSharedTextChoiceAndSequenceStorage[];
 
 void UiWindow_SetSharedTextAllocation(s32 v)
 {
-    data_0211dee8[0] = v;
+    gUiWindowSharedTextChoiceAndSequenceStorage[0] = v;
 }

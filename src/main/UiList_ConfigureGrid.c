@@ -29,7 +29,7 @@ extern u32 UiList_GetVisibleRowCount(UiListGridView *o);
 extern s32 UiList_GetRowsForHeight(UiListGridView *o, s32 n);
 extern void UiList_SetVisibleRowCount(UiListGridView *o, s32 n);
 extern void UiList_RebuildHitRects(UiListGridView *o, void *p, u32 a, s32 b);
-extern void func_020b1834(void *p);
+extern void UiElements_ClearTextUploadMarks(void *p);
 
 void UiList_ConfigureGrid(UiListGridView *list, s32 columnCount, s32 itemCount, s32 c)
 {
@@ -66,6 +66,6 @@ void UiList_ConfigureGrid(UiListGridView *list, s32 columnCount, s32 itemCount, 
         UiList_RebuildHitRects(list, list->hitRects, *(u16 *)((u8 *)list + 0xbc), ((s32)(*(u32 *)((u8 *)list + 0xc4) << 19)) >> 31);
     }
     if (list != 0 && list->child != 0) {
-        func_020b1834((u8 *)list->child + 0x24);
+        UiElements_ClearTextUploadMarks((u8 *)list->child + 0x24);
     }
 }

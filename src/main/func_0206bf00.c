@@ -5,11 +5,11 @@ typedef struct { u8 pad[0x208]; s32 f208; } S;
 extern G *Battle_GetContext(void);
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern const char data_0211c68c[];
-extern s32 func_020c37a8(s32);
+extern s32 Battle_UsesAutomaticUnitCommandInput(s32);
 s32 func_0206bf00(S *s)
 {
     s32 a;
     ScriptVm_ReadArguments(s, data_0211c68c, &a);
-    s->f208 = func_020c37a8(a);
+    s->f208 = Battle_UsesAutomaticUnitCommandInput(a);
     return 2;
 }

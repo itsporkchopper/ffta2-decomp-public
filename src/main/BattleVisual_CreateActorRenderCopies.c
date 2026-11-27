@@ -7,8 +7,8 @@ typedef struct { void *renderCopies; u8 pad[0x10]; u8 *battleContext; } BattleVi
 typedef struct { u8 pad[0x38]; u32 unit; } UnitLinkContextAccess;
 
 extern void Unit_GetTilePosition(u32 a, u8 *b, u8 *c);
-extern LinkedUnitAccess *func_0207b998(UnitLinkContextAccess *z);
-extern LinkedUnitAccess *func_0207b9a0(UnitLinkContextAccess *z, LinkedUnitAccess *e);
+extern LinkedUnitAccess *Battle_GetPrimaryActionUnitList(UnitLinkContextAccess *z);
+extern LinkedUnitAccess *Battle_GetNextActionUnitEntry(UnitLinkContextAccess *z, LinkedUnitAccess *e);
 extern u32 UnitActor_FindByUnit(void *a, u32 b);
 extern void UnitActor_PreloadAnimationsForPairedFade(void *a, u32 b);
 extern RenderCopyNodeAccess *Mem_AllocHeap5Tail(u32 n);
@@ -30,7 +30,7 @@ void BattleVisual_CreateActorRenderCopies(BattleVisualCopyListAccess *visualCont
     void *r2;
     if (unitLinkContext->unit == 0) return;
     Unit_GetTilePosition(unitLinkContext->unit, &tileCoordinates[3], &tileCoordinates[2]);
-    link = func_0207b998(unitLinkContext);
+    link = Battle_GetPrimaryActionUnitList(unitLinkContext);
     goto cond;
 body:
     if (link->renderSourceUnit != 0) {
@@ -50,7 +50,7 @@ body:
         renderCopyNode->worldZ += directionDelta[0] << 3;
         visualContext->renderCopies = List_Append(visualContext->renderCopies, renderCopyNode);
     }
-    link = func_0207b9a0(unitLinkContext, link);
+    link = Battle_GetNextActionUnitEntry(unitLinkContext, link);
 cond:
     if (link != 0) goto body;
 }

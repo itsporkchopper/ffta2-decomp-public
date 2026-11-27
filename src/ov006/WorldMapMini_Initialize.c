@@ -87,9 +87,9 @@ extern s32 UiTexture_AddPaletteFromMemory(s32, s32, s32);
 extern s32 UiTexture_PollTransfers(s32, s32);
 extern void Mem_Free(s32);
 extern s32 SaveData_GetByteVariable(s32);
-extern u8 *func_020e89a0(void);
+extern u8 *Auction_GetSavedState(void);
 extern void memcpy(void *, void *, s32);
-extern s32 func_020e89b4(s32);
+extern s32 Auction_GetAssignmentGroupIndex(s32);
 extern s32 UiObj_Create(s32, s32, void *, s32);
 extern void WorldMapMini_HandleBaseWindowMessage(void);
 extern void WorldMapMini_HandleAreaMapMessage(void);
@@ -231,7 +231,7 @@ w5:
     Mem_Free(data_ov006_02136200->ruleFileDataAddress);
     Mem_Free(data_ov006_02136200->ruleSelectedFileDataAddress);
     selectedAreaId = SaveData_GetByteVariable(0x16);
-    worldData = func_020e89a0();
+    worldData = Auction_GetSavedState();
     if (data_ov006_02136100 == 2) {
         data_ov006_02136200->characterRegionBackup = Mem_AllocFromHeap(6, 0x1000, 3, 1);
         data_ov006_02136200->characterPrefixBackup = Mem_AllocFromHeap(6, 0x400, 3, 1);
@@ -239,7 +239,7 @@ w5:
         memcpy(data_ov006_02136200->characterRegionBackup, data_ov006_02136200->subBgCharacterData + 0x6000, 0x1000);
         memcpy(data_ov006_02136200->characterPrefixBackup, data_ov006_02136200->subBgCharacterData + 0x6000, 0x400);
         memcpy(data_ov006_02136200->nextCharacterPrefixBackup, data_ov006_02136200->subBgCharacterData + 0x7000, 0x400);
-        data_ov006_02136200->areaGroupIndex = func_020e89b4(selectedAreaId);
+        data_ov006_02136200->areaGroupIndex = Auction_GetAssignmentGroupIndex(selectedAreaId);
         data_021318a6 = ((s8 *)(worldData + data_ov006_02136200->areaGroupIndex * 5))[0x74];
     } else {
         if (selectedAreaId == 0x14) selectedAreaId = 2;

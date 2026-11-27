@@ -25,7 +25,7 @@ extern struct {
     u8 pad[0x1ef];
     u8 n;
 } *gEfxCurrentInstance;
-extern u8 data_021315cc[];
+extern u8 gBattleEffectActorPaletteRefreshRequestStorage[];
 
 extern s32 Battle_GetContext(void);
 extern s32 EfxElement_InitializeCommonState(u8 *, s32, s32);
@@ -77,7 +77,7 @@ u32 BattleEffect_InitializeActorPaletteAndTransforms(S *s, s32 a, s32 b)
     if (EfxElement_InitializeCommonState((u8 *)s, a, b) == 0) return 0;
     o = s->f10;
     MI_CpuFill8(s->e, 0, 0x168);
-    MI_CpuFill8(data_021315cc, 0, 0x14);
+    MI_CpuFill8(gBattleEffectActorPaletteRefreshRequestStorage, 0, 0x14);
     switch (o->f_fc) {
     case 0:
         n = 0;

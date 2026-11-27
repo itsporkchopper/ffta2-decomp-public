@@ -9,7 +9,7 @@ typedef struct {
     Fl f40;
     u8 f44;
 } G;
-extern G *data_021315e4;
+extern G *gScene3DEnvironmentContextPointerStorage;
 extern s32 Scene3D_HasMapEnvironmentContext(void);
 extern void Scene3D_DrawBackdropGradient(G *);
 extern void Scene3D_DrawEnvironmentTextureElements(G *);
@@ -19,7 +19,7 @@ void Scene3D_DrawScreenLayers(void)
     if (Scene3D_HasMapEnvironmentContext() == 0) {
         return;
     }
-    g = data_021315e4;
+    g = gScene3DEnvironmentContextPointerStorage;
     if (g->f44 != 5) {
         return;
     }
@@ -34,7 +34,7 @@ void Scene3D_DrawScreenLayers(void)
     *(vu16 *)0x4000060 = (u16)((*(vu16 *)0x4000060 & ~0x3000) | 4);
     *(vu16 *)0x4000340 = 0;
     *(vu16 *)0x4000060 = (u16)((*(vu16 *)0x4000060 & ~0x3000) | 8);
-    g = data_021315e4;
+    g = gScene3DEnvironmentContextPointerStorage;
     if (g->f40.f6 == 0) {
         return;
     }

@@ -1,7 +1,7 @@
 #pragma opt_lifetimes off
 #include "types.h"
 
-extern u8 *func_020cb288(u32 id);
+extern u8 *SystemData_GetMenuEntryDefinition(u32 id);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 ClanPub_CalculateAverageSlotGrowthStage(u8 *e);
 extern BOOL ClanPub_AreCappedThresholdsMet(u16 *p, s32 a, s32 lim);
@@ -34,7 +34,7 @@ void ClanPub_BuildEntryEvaluationSummary(u8 *out, u32 id, u8 *entry, ClanPubEval
     u32 weightedSumBits;
     u32 slotUnit;
     u8 *slot;
-    entryMetadata = func_020cb288(id);
+    entryMetadata = SystemData_GetMenuEntryDefinition(id);
     MI_CpuFill8(out, 0, 6);
     out[2] = ClanPub_AreCappedThresholdsMet((u16 *)(entry + 0x4c), *(u16 *)(entry + 0x4a), ClanPub_CalculateAverageSlotGrowthStage(entry)) ? 2 : 4;
     flag = 0;

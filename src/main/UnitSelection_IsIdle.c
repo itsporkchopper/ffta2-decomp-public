@@ -1,9 +1,9 @@
 #include "types.h"
-extern s32 func_020adbe4(void);
+extern s32 MenuGraphics_GetUnitStripState(void);
 BOOL UnitSelection_IsIdle(void)
 {
-    if (func_020adbe4() == 1) {
+    if (MenuGraphics_GetUnitStripState() == 1) {
         return 1;
     }
-    return func_020adbe4() == 0;
+    return MenuGraphics_GetUnitStripState() == 0;
 }

@@ -16,7 +16,7 @@ extern void Efx_WaitForHandleReadyOrAbsent(s32, void *);
 extern s32 Unit_GetProperty(void *, s32);
 extern void EfxPool_CreateInstanceWithUnitSlot(s32, s32);
 extern s32 UnitActor_FindByUnit(s32, void *);
-extern void func_0205967c(s32, s32);
+extern void UnitActor_SetHideMark(s32, s32);
 extern void Efx_RequestHandleRelease(s32);
 extern void Efx_WaitForHandleFinishedOrAbsent(s32, void *);
 void BattleVisual_RunReactionAbilityPresentation(S *s, A *a)
@@ -70,7 +70,7 @@ void BattleVisual_RunReactionAbilityPresentation(S *s, A *a)
             s->f90c->f0c(0x82);
             BattleVisual_QueueIndicatorAboveUnit(a->f38, 0x1b);
             s->f90c->f0c(0x82);
-            func_0205967c(UnitActor_FindByUnit(Battle_GetContext() + 0x9db8, a->f38), 1);
+            UnitActor_SetHideMark(UnitActor_FindByUnit(Battle_GetContext() + 0x9db8, a->f38), 1);
             Efx_RequestHandleRelease(r4);
             UnitActor_UnlockAlphaFactorByUnit(a->f38);
         } else {

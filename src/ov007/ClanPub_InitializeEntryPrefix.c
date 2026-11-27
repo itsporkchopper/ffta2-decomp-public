@@ -1,12 +1,12 @@
 #include "types.h"
 
-extern u8 *func_020cb288(u32 id);
+extern u8 *SystemData_GetMenuEntryDefinition(u32 id);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u8 MenuWidget_GetEntryMessageOffset(u32 id);
 
 void ClanPub_InitializeEntryPrefix(u8 *out, u32 id)
 {
-    u8 *entryMetadata = func_020cb288(id);
+    u8 *entryMetadata = SystemData_GetMenuEntryDefinition(id);
     if (id == 0) {
         return;
     }

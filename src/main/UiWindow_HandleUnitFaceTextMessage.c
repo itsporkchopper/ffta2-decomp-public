@@ -85,7 +85,7 @@ extern void *gUiWindowSharedStatusLayoutResource;
 extern Ent gUiWindowUnitFaceTextVariantElementIds[];
 extern const u8 data_0211b064[];
 extern const u8 gUiWindowUnitFaceTextPaletteCycle[];
-extern s32 data_0211dee8;
+extern s32 gUiWindowSharedTextChoiceAndSequenceStorage;
 
 extern Rec *UiElements_BuildFromLayout(void *p, void *g, s32 n, Obj *o);
 extern void *UiElement_FindById(void *p, s32 n);
@@ -196,9 +196,9 @@ s32 UiWindow_HandleUnitFaceTextMessage(Obj *o, s32 *msg)
                     if (o->f98_6 == 0) {
                         b = 0;
                         q = UiElement_FindById(o->f24, ent->h30);
-                        if (data_0211dee8 != -1) {
+                        if (gUiWindowSharedTextChoiceAndSequenceStorage != -1) {
                             ((Part3 *)q)->f27 = 1;
-                            ((Part3 *)q)->f18 = data_0211dee8;
+                            ((Part3 *)q)->f18 = gUiWindowSharedTextChoiceAndSequenceStorage;
                             UiText_SetMessage(q, o->f86, 0);
                         } else {
                             ((Part3 *)q)->f27 = 0;

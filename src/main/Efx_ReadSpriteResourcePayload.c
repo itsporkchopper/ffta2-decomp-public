@@ -5,7 +5,7 @@ typedef struct { u8 p0[0x10]; u8 *f10; u8 *f14; u32 *f18; u16 f1c; u8 f1e; u8 f1
 extern void Efx_ReleaseSpriteResourcePayload();
 extern void MI_CpuCopy8();
 extern u8 *Mem_AllocByCategory();
-extern u32 func_02036aac();
+extern u32 Efx_FindResourceNodeByKeyParts();
 u8 *Efx_ReadSpriteResourcePayload(O *o, u8 *in) {
     u8 *src;
     s32 i, n, j;
@@ -37,7 +37,7 @@ c1:
     i = 0;
     goto c2;
 b2:
-    o->f18[i] = func_02036aac(0, 0x52, o->f14[i]);
+    o->f18[i] = Efx_FindResourceNodeByKeyParts(0, 0x52, o->f14[i]);
     i++;
 c2:
     if (i < o->f1e) goto b2;

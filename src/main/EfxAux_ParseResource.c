@@ -27,7 +27,7 @@ extern void MI_CpuFill8(void *, u32, u32);
 extern u8 *EfxAux_ReadColorCurve(void *, u8 *);
 extern u8 *EfxAux_ReadVectorCurve(void *, u8 *);
 extern u8 *EfxAux_ReadScalarTrack(void *, u8 *);
-extern u32 func_02036aac(u32, u32, u32);
+extern u32 Efx_FindResourceNodeByKeyParts(u32, u32, u32);
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
@@ -95,12 +95,12 @@ Obj *EfxAux_ParseResource(u8 *src, u32 flag)
         o->f1c[i] = *src++;
         if (flag != 0) {
             if (o->f1c[i] == 1) {
-                o->f20[i] = func_02036aac(0, 0x50, 5);
+                o->f20[i] = Efx_FindResourceNodeByKeyParts(0, 0x50, 5);
             } else if (o->f1c[i] == 3) {
-                o->f20[i] = func_02036aac(0, 0x50, 1);
+                o->f20[i] = Efx_FindResourceNodeByKeyParts(0, 0x50, 1);
             }
         } else {
-            o->f20[i] = func_02036aac(0, 0x50, 6);
+            o->f20[i] = Efx_FindResourceNodeByKeyParts(0, 0x50, 6);
         }
         i++;
     c3:

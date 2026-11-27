@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 b0; u8 p[0x12]; u8 b13; } C;
 typedef struct { u8 p[9]; u8 b9; } D;
-extern C *func_020cb288(u32 id);
+extern C *SystemData_GetMenuEntryDefinition(u32 id);
 extern void *SystemData_GetTable(s32 n);
 extern u8 *func_020bd270(void);
 extern D *SystemData_GetAdjustmentRecord(u32 id);
@@ -16,7 +16,7 @@ u32 MenuWidget_GetEntryRequiredAmount(u32 id, s32 flag)
     u32 t;
     D *d;
     float x;
-    c = func_020cb288(id);
+    c = SystemData_GetMenuEntryDefinition(id);
     if (c == 0) return 0;
     t = c->b0;
     if (t == 4) v = c->b13 * 10; else v = c->b13 * 100;

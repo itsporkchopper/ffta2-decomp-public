@@ -14,8 +14,8 @@ typedef struct {
 typedef struct { u8 pad[0x35]; u8 b35; } S;
 
 extern void Color_RequestZeroAddressAllocationFallback(void);
-extern Q *func_0207b998(S *s);
-extern Q *func_0207b9a0(S *s, Q *q);
+extern Q *Battle_GetPrimaryActionUnitList(S *s);
+extern Q *Battle_GetNextActionUnitEntry(S *s, Q *q);
 extern void *BattleVisual_FindItemEffectResourceEntry(u32 id, L *l);
 extern s32 BattleVisual_RequestItemEffectResource(u32 id, E *e);
 
@@ -28,7 +28,7 @@ void BattleVisual_RequestActionItemEffectResources(S *s, L *l)
     if (t != 1 && t != 8 && t != 9) goto go;
     Color_RequestZeroAddressAllocationFallback();
 go:
-    q = func_0207b998(s);
+    q = Battle_GetPrimaryActionUnitList(s);
     goto qcond;
 qbody:
     i = 0;
@@ -40,7 +40,7 @@ ibody:
     i++;
 icond:
     if (i < q->cnt) goto ibody;
-    q = func_0207b9a0(s, q);
+    q = Battle_GetNextActionUnitEntry(s, q);
 qcond:
     if (q != 0) goto qbody;
 }

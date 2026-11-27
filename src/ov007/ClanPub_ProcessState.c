@@ -37,20 +37,20 @@ typedef struct ClanPubWidgetEventAccess { u8 kind; u8 p; u16 value; } ClanPubWid
 extern ClanPubStateAccess *gClanPubWindow;
 
 extern BOOL MenuWidget_IsReady(u32 a);
-extern void func_020894f8(u32 a);
+extern void EventScript_SetSceneMode(u32 a);
 extern BOOL EventScript_TryChangeSceneModeFourteenToNine(void);
 extern void ClanPub_SuspendMapCursor(ClanPubStateAccess *a);
-extern void func_ov007_02134468(ClanPubStateAccess *a, u32 b);
+extern void ClanPub_ClearListedEntryUnitAssignments(ClanPubStateAccess *a, u32 b);
 extern BOOL SaveData_GetFlag(u32 a);
 extern void SaveData_SetFlag(u32 a, u32 b);
 extern BOOL func_ov007_02133fdc(ClanPubStateAccess *a);
-extern void func_ov007_0213413c(ClanPubStateAccess *a, u32 b);
+extern void ClanPub_UpdateUnitStripScrollingEnabled(ClanPubStateAccess *a, u32 b);
 extern BOOL MenuWidget_TryReadContentSelectionResult(u32 a, ClanPubWidgetEventAccess *b);
 extern void ClanPub_HandleUnitScrollInput(ClanPubStateAccess *a);
 extern void MenuWidget_SetInteractionEnabled(u32 a, u32 b);
-extern void func_ov007_02134040(ClanPubStateAccess *a);
-extern void func_ov007_021340a4(ClanPubStateAccess *a);
-extern BOOL func_020f5230(u32 a);
+extern void ClanPub_RequestSelectedEntryUnitSelection(ClanPubStateAccess *a);
+extern void ClanPub_UpdateSelectedEntryUnitStripFlags(ClanPubStateAccess *a);
+extern BOOL MenuWidget_IsEntryInStatesFiveSixEightTenToTwelveOrFourteen(u32 a);
 extern u32 ClanPub_GetAdjustedRosterCount(ClanPubStateAccess *a, s32 i);
 extern BOOL UiWindow_IsRequestComplete(u32 a);
 extern void UiWindow_DestroyRequest(u32 a);
@@ -60,7 +60,7 @@ extern BOOL ResourceLoad_PollEntryDataPairLoads(void);
 extern BOOL UnitSelection_IsIdle(void);
 extern void MenuWidget_SetListHitTestEnabled(u32 a, u32 b);
 extern u32 MenuWidget_CreateMessageRequestHost(u32 a);
-extern BOOL func_02089508(void);
+extern BOOL EventScript_GetSceneMode(void);
 extern BOOL Graphics_IsLastRequestedScreenFadeComplete(void);
 extern void UiObj_HideTree(ClanPubStateAccess *a);
 
@@ -76,7 +76,7 @@ u32 ClanPub_ProcessState(ClanPubStateAccess *window)
             break;
         }
         if (window->b5 == 0) {
-            func_020894f8(0xc);
+            EventScript_SetSceneMode(0xc);
         }
         return window->b4 != 0 ? 9 : 4;
     case 3:
@@ -85,7 +85,7 @@ u32 ClanPub_ProcessState(ClanPubStateAccess *window)
         }
         ClanPub_SuspendMapCursor(window);
         gClanPubWindow->alternateCloseResult = 1;
-        func_ov007_02134468(window, 0);
+        ClanPub_ClearListedEntryUnitAssignments(window, 0);
         return 0xf;
     case 4:
         if (MenuWidget_IsReady(window->f2c8) == 0) {
@@ -106,7 +106,7 @@ u32 ClanPub_ProcessState(ClanPubStateAccess *window)
         if (MenuWidget_IsReady(window->f2c8) == 0) {
             break;
         }
-        func_ov007_0213413c(window, 1);
+        ClanPub_UpdateUnitStripScrollingEnabled(window, 1);
         if (MenuWidget_TryReadContentSelectionResult(window->f2c8, &event) == 0) {
             ClanPub_HandleUnitScrollInput(window);
             break;
@@ -121,15 +121,15 @@ u32 ClanPub_ProcessState(ClanPubStateAccess *window)
             return 6;
         case 6:
             window->idx = event.value;
-            func_ov007_02134040(window);
-            func_ov007_021340a4(window);
+            ClanPub_RequestSelectedEntryUnitSelection(window);
+            ClanPub_UpdateSelectedEntryUnitStripFlags(window);
             break;
         case 7:
             window->idx = event.value;
             entryChecksPassed = 1;
             MenuWidget_SetInteractionEnabled(window->f2c8, 0);
             window->b3 = 0;
-            if (func_020f5230(window->ids[window->idx]) != 0) {
+            if (MenuWidget_IsEntryInStatesFiveSixEightTenToTwelveOrFourteen(window->ids[window->idx]) != 0) {
                 entryChecksPassed = 0;
             } else if (ClanPub_GetAdjustedRosterCount(window, window->idx) == 0) {
                 entryChecksPassed = 0;
@@ -162,7 +162,7 @@ u32 ClanPub_ProcessState(ClanPubStateAccess *window)
             break;
         case 2:
             if (window->fa4 == 0) {
-                func_ov007_02134468(window, 1);
+                ClanPub_ClearListedEntryUnitAssignments(window, 1);
                 return 0xe;
             }
             break;
@@ -273,7 +273,7 @@ end12:
         }
         break;
     case 14:
-        if (func_02089508() != 0) {
+        if (EventScript_GetSceneMode() != 0) {
             if (window->b5 == 0) {
                 break;
             }

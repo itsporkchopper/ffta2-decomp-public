@@ -10,7 +10,7 @@ typedef struct {
     u32 fl;
 } S;
 extern struct { u8 b0, b1; u8 pad[2]; s32 f4; s32 f8; } data_0211e0ec;
-extern T6 data_021316a8;
+extern T6 gHelpWindowLastRequestStorage;
 extern void Msg_CopyRecord(u32, void *);
 extern u8 *Mem_AllocSigned(u32, u32);
 extern void MI_CpuFill8(void *, u32, u32);
@@ -63,5 +63,5 @@ void HelpWindow_CreateFromRequest(A *a)
     data_0211e0ec.f8 = Obj_CreateMessageWindow(&w.s, w.buf);
     Obj_RequestOpenById();
     if (p != 0) Mem_FreeThunk(p);
-    data_021316a8 = *(T6 *)a;
+    gHelpWindowLastRequestStorage = *(T6 *)a;
 }

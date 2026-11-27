@@ -7,9 +7,9 @@ extern s32 gAuctionTextToken28Value;
 extern s32 gAuctionTextToken27Value;
 
 extern void SaveData_GetByteVariable(int);
-extern int func_020e89b4(void);
-extern u8 *func_020e89a0(void);
-extern int func_020e8a70(int);
+extern int Auction_GetAssignmentGroupIndex(void);
+extern u8 *Auction_GetSavedState(void);
+extern int Auction_GetAssignmentGroupFlagMaskOne(int);
 extern void Text_SetPrimaryArgument(int);
 extern void Text_SetSecondaryArgument(int);
 extern int Auction_LoadItemIconAndGetBankIndex(void *, int);
@@ -25,12 +25,12 @@ void Auction_ShowRoundOpeningMessage(void *a)
     s8 *base;
 
     SaveData_GetByteVariable(0x16);
-    r = func_020e89b4();
+    r = Auction_GetAssignmentGroupIndex();
     x = *(s8 *)(gAuction.p + 0x973);
     gAuctionTextToken28Value = x;
     gAuctionTextToken27Value = *(s8 *)(gAuction.p + 0x972) + 1;
-    q = func_020e89a0();
-    if (func_020e8a70(r)) {
+    q = Auction_GetSavedState();
+    if (Auction_GetAssignmentGroupFlagMaskOne(r)) {
         h = *(u16 *)(q + data_021318a6 * 2 + 0x2c);
         Text_SetPrimaryArgument(h);
         Text_SetSecondaryArgument(1);

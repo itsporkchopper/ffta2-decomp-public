@@ -1,5 +1,5 @@
 #include "types.h"
-extern u8 *func_020bca7c(void);
+extern u8 *SaveData_GetSecondaryBlockThunk(void);
 extern u8 *BattleSlot_GetArray(void);
 extern u32 BattleSlot_GetProperty(u8 *o, u32 k);
 extern u32 Unit_GetProperty(u32 o, u32 m);
@@ -19,7 +19,7 @@ s32 UnitList_CollectUnitsInSavedIndexByteList(u32 *out, s32 max) {
     s32 k;
     s32 found;
     u32 t;
-    tab = func_020bca7c() + 0x5d0 + 0x1000;
+    tab = SaveData_GetSecondaryBlockThunk() + 0x5d0 + 0x1000;
     p = BattleSlot_GetArray();
     n = 0;
     i = 0;

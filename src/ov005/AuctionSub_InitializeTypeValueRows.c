@@ -12,7 +12,7 @@ extern u32 data_02131cd8;
 extern G *gAuctionSub;
 extern s32 SaveData_GetByteVariable(s32);
 extern void AuctionSub_ComputeTypeByteTotals(s32, u8 *, u8 *, u8 *, u8 *);
-extern B *func_020e89a0(void);
+extern B *Auction_GetSavedState(void);
 extern E *func_020cb7a8(s32);
 
 #pragma opt_loop_invariants off
@@ -46,7 +46,7 @@ b2:
     i++;
 c2:
     if (i < 6) goto b2;
-    p = func_020e89a0();
+    p = Auction_GetSavedState();
     if (p->f5) gAuctionFirstBidderSlotValue0[0].a++;
     if (p->f6) gAuctionFirstBidderSlotValue0[0].b++;
     if (p->f7) gAuctionFirstBidderSlotValue0[0].c++;

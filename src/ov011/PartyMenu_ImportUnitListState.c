@@ -26,8 +26,8 @@ extern Item *MenuUnitList_GetEntries(void);
 extern s32 MenuUnitList_GetCount(void);
 extern s32 MenuUnitList_GetSelectedIndex(void);
 extern Item *MenuUnitList_GetExtraEntry(void);
-extern s32 func_0208ac10(void);
-extern void func_020a0798(s32);
+extern s32 PartyMenu_GetEntryMode(void);
+extern void MapCursor_SetMode(s32);
 extern void MapCursor_SetSuspended(s32);
 extern void MapCursor_SetTilePosition(u32, u32);
 
@@ -50,12 +50,12 @@ cond:
     self->f4 = 1;
     self->f5 = 1;
     self->f6 = 1;
-    if (func_0208ac10() == 1) {
+    if (PartyMenu_GetEntryMode() == 1) {
         self->f4 = 0;
         self->f5 = 0;
         self->f6 = 0;
     }
-    func_020a0798(4);
+    MapCursor_SetMode(4);
     MapCursor_SetSuspended(0);
     MapCursor_SetTilePosition(self->w6c->b[0x6e], self->w6c->b[0x6f]);
 }

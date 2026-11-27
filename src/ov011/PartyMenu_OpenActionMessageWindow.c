@@ -35,7 +35,7 @@ typedef struct {
 
 extern void MI_CpuFill8(void *, s32, s32);
 extern void MapCursor_SetSuspended(s32);
-extern void func_020a0798(s32);
+extern void MapCursor_SetMode(s32);
 extern u32 Unit_GetProperty(u32, s32);
 extern void Text_SetPrimaryArgument(u32);
 extern u32 ItemMenu_GetEquipmentCostTotal(void);
@@ -51,7 +51,7 @@ s32 PartyMenu_OpenActionMessageWindow(Self *self) {
     s32 n;
     MI_CpuFill8(buf, 0, 0x10);
     MapCursor_SetSuspended(1);
-    func_020a0798(4);
+    MapCursor_SetMode(4);
     self->b60c = 0x18;
     self->w620 &= ~0x200;
     switch (self->h5ee) {

@@ -2,7 +2,7 @@
 extern u8 data_0211e0ec[];
 extern u8 gHelpWindowObjectId[];
 extern void *gHelpWindowTaskHandle;
-extern u8 data_021316a8[];
+extern u8 gHelpWindowLastRequestStorage[];
 extern void Obj_DestroyById(void *);
 extern void Task_Kill(void *);
 extern void MI_CpuFill8(void *, u32, u32);
@@ -13,6 +13,6 @@ void HelpWindow_DestroyObjectAndTask(void)
         Task_Kill(gHelpWindowTaskHandle);
         gHelpWindowTaskHandle = 0;
     }
-    MI_CpuFill8(data_021316a8, 0, 6);
+    MI_CpuFill8(gHelpWindowLastRequestStorage, 0, 6);
     data_0211e0ec[1] = 1;
 }

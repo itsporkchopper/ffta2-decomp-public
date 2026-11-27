@@ -9,8 +9,8 @@ typedef struct {
 } O;
 typedef struct { u8 b0; u8 b1; u8 b2; u8 pr[0x15]; O o; } W;
 extern void Obj_RunDismissibleMessagePrompt(s32, s32);
-extern N *func_0207b998(void *);
-extern N *func_0207b9a0(void *, N *);
+extern N *Battle_GetPrimaryActionUnitList(void *);
+extern N *Battle_GetNextActionUnitEntry(void *, N *);
 extern s32 Unit_GetProperty(void *, s32);
 extern void Unit_GetTilePosition(void *, void *, void *);
 extern void BattleMapObject_NormalizeAuxPlaybackSelectorThunk(s32);
@@ -45,7 +45,7 @@ void BattleVisual_PlayUnitListEffectsAndClearFootprintObjects(u8 *s, void *list,
     s32 r;
     z = 0;
     Obj_RunDismissibleMessagePrompt(0x90e3, -1);
-    n = func_0207b998(list);
+    n = Battle_GetPrimaryActionUnitList(list);
     goto c0;
 b0:
     w.b2 = Unit_GetProperty(n->f10, 2);
@@ -79,10 +79,10 @@ l2:
     t->f0c(1);
     if (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x9db8, n->f10) == 0) goto l2;
     if (BattleVisual_IsActiveDisplayListEmptyOrAbsent() == 0) goto l2;
-    n = func_0207b9a0(list, n);
+    n = Battle_GetNextActionUnitEntry(list, n);
 c0:
     if (n != 0) goto b0;
-    n = func_0207b998(list);
+    n = Battle_GetPrimaryActionUnitList(list);
     goto c1;
 b1:
     cnt = Unit_GetFootprintTiles(w.pr, n->f10, 0xff, 0xff);
@@ -101,7 +101,7 @@ c3:
     k++;
 c2:
     if (k < cnt) goto b2;
-    n = func_0207b9a0(list, n);
+    n = Battle_GetNextActionUnitEntry(list, n);
 c1:
     if (n != 0) goto b1;
 }

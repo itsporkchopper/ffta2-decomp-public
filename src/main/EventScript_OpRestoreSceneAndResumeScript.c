@@ -19,7 +19,7 @@ extern void EventScript_SetSavedEventFileIndexThunk(void);
 extern void EventScript_GetSavedSceneResourceEntryId(void);
 extern void EventScript_SetSceneResourceEntryId(void);
 extern void EventScript_LoadResourcesFromSavedSelection(s32 a);
-extern u32 *func_020bca7c(void);
+extern u32 *SaveData_GetSecondaryBlockThunk(void);
 extern void SaveData_GetUnitFromSavedBattleSlotIndex(void);
 extern void Battle_SetCurrentUnit(void);
 extern void Mem_Free(u8 *p);
@@ -30,7 +30,7 @@ extern u32 *EventScript_GetScriptOffsets(void);
 extern s32 EventScript_PeekQueuedScript(void);
 extern s32 EventScript_GetResumeCommandOffset(void);
 extern void EventScript_SetSceneResumeFlag(s32 a);
-extern void func_020894f8(s32 a);
+extern void EventScript_SetSceneMode(s32 a);
 extern void MapCursor_SetSuspended(s32 a);
 s32 EventScript_OpRestoreSceneAndResumeScript(S *self, u8 *cmd) {
     switch (cmd[2]) {
@@ -58,7 +58,7 @@ s32 EventScript_OpRestoreSceneAndResumeScript(S *self, u8 *cmd) {
         break;
     }
     case 1: {
-        u32 *p = func_020bca7c();
+        u32 *p = SaveData_GetSecondaryBlockThunk();
         *p &= ~0x200;
         SaveData_GetUnitFromSavedBattleSlotIndex();
         Battle_SetCurrentUnit();
@@ -76,10 +76,10 @@ s32 EventScript_OpRestoreSceneAndResumeScript(S *self, u8 *cmd) {
         t = EventScript_GetScriptOffsets();
         self->f14 = (u8 *)t + t[EventScript_PeekQueuedScript()];
         self->f10 = EventScript_GetResumeCommandOffset();
-        p = func_020bca7c();
+        p = SaveData_GetSecondaryBlockThunk();
         *p &= ~0x200;
         EventScript_SetSceneResumeFlag(1);
-        func_020894f8(2);
+        EventScript_SetSceneMode(2);
         MapCursor_SetSuspended(0);
         return 0x23;
     }

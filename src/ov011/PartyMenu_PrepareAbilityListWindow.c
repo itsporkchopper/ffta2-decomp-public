@@ -41,7 +41,7 @@ typedef struct {
 } PartyMenuAbilityWindowAccess;
 
 extern u8 *PartyMenu_GetSelectedEntry(PartyMenuAbilityWindowAccess *);
-extern s32 func_0208ac10(void);
+extern s32 PartyMenu_GetEntryMode(void);
 extern PartyMenuAbilityElementAccess *UiElement_FindById(void *, s32);
 extern void PartyMenu_EnsureAndClearWindowStorage(PartyMenuAbilityWindowAccess *, s32);
 extern void PartyMenu_BuildAbilityGroupChoices(PartyMenuAbilityWindowAccess *);
@@ -72,7 +72,7 @@ s32 PartyMenu_PrepareAbilityListWindow(PartyMenuAbilityWindowAccess *self) {
     u32 fl;
     PartyMenu_GetSelectedEntry(self);
     headingMessageId = 0;
-    if (func_0208ac10() == 3 || func_0208ac10() == 6) {
+    if (PartyMenu_GetEntryMode() == 3 || PartyMenu_GetEntryMode() == 6) {
         UiElement_FindById(self->x24, 0x20)->w8 |= 0x40000000;
     }
     context = self->context;
@@ -109,7 +109,7 @@ s32 PartyMenu_PrepareAbilityListWindow(PartyMenuAbilityWindowAccess *self) {
     }
     useAlternateElements = 0;
     paletteIndex = useAlternateElements;
-    if (self->abilityListMode == 0x65 || func_0208ac10() == 3 || func_0208ac10() == 6 || func_0208ac10() == 1 || func_0208ac10() == 2) {
+    if (self->abilityListMode == 0x65 || PartyMenu_GetEntryMode() == 3 || PartyMenu_GetEntryMode() == 6 || PartyMenu_GetEntryMode() == 1 || PartyMenu_GetEntryMode() == 2) {
         useAlternateElements = 1;
     }
     self->f20 = useAlternateElements;

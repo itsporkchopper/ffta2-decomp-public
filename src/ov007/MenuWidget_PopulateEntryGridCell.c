@@ -4,7 +4,7 @@ typedef struct D { u8 kind; u8 p1; u8 p2; u8 f0 : 1; } D;
 typedef struct Q { u8 col; u8 row; u8 b0 : 1; u8 b1 : 1; u8 b2 : 1; u8 b3 : 1; u8 b4 : 1; u8 b5 : 1; u8 b6 : 1; u8 b7 : 1; } Q;
 typedef struct E { u16 id; u8 m; u8 lo : 4; u8 b4 : 1; u8 b5 : 1; u8 b6 : 1; } E;
 
-extern D *func_020cb288(u32 id);
+extern D *SystemData_GetMenuEntryDefinition(u32 id);
 extern Q *SystemData_GetEntryGridCellRecord(u32 id);
 extern u32 MenuWidget_HasNonzeroEntryResultCode(u32 id);
 extern u32 MenuWidget_IsEntryFlagSet(u32 id);
@@ -26,7 +26,7 @@ void MenuWidget_PopulateEntryGridCell(u8 *p, u32 id)
     if (id == 0xffff) {
         return;
     }
-    d = func_020cb288(id);
+    d = SystemData_GetMenuEntryDefinition(id);
     if (d->f0 == 0) {
         return;
     }

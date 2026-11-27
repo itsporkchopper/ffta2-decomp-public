@@ -2,7 +2,7 @@
 extern s32 SaveData_GetFlag(u32);
 extern s32 MenuWidget_GetSavedEntryState(u32);
 extern void MenuWidget_TransitionEntryState(u32, s32, s32);
-extern u8 *func_020f21b8(u32);
+extern u8 *MenuWidget_GetSavedEntryRecord(u32);
 void MenuWidget_ClearFlaggedEntryDayCountdown(u32 x)
 {
     if (x >= 0x200) {
@@ -15,5 +15,5 @@ void MenuWidget_ClearFlaggedEntryDayCountdown(u32 x)
         return;
     }
     MenuWidget_TransitionEntryState(x, 0xd, 0);
-    func_020f21b8(x)[1] = 0;
+    MenuWidget_GetSavedEntryRecord(x)[1] = 0;
 }

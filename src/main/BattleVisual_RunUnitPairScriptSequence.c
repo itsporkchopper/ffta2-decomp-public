@@ -3,7 +3,7 @@ typedef struct { u8 pad[0xc]; void (*f0c)(s32); } T;
 typedef struct { u32 f0, f4, f8; } S12;
 typedef struct { u32 f0, f4; u8 pad[0x108]; u32 f110; u8 pad2[0x104]; } W;
 typedef struct { u8 pad[8]; S12 *f8; } Task;
-extern void func_020a0798(u32);
+extern void MapCursor_SetMode(u32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void Battle_RequestFirstCachedOrderUnitPreviewAndWait(T *);
 extern void BattleVisual_BeginPresentationContext(u8 *, u32, T *);
@@ -32,7 +32,7 @@ extern void Efx_WaitForHandleFinishedOrAbsent(u32, T *);
 extern u32 UnitActor_FindByUnit(void *, u32);
 extern void UnitActor_Release(void *, u32);
 extern void Battle_BuildUnitOrder(void *, u32, u32, u32, u32 *, u32, u32);
-extern s32 func_020adbe4(void);
+extern s32 MenuGraphics_GetUnitStripState(void);
 extern void MenuGraphics_StartUnitStripUnitListTransition(u32 *, u32, u32);
 extern void Unit_RemoveFromBattle(u32);
 extern void func_02062034(void);
@@ -55,7 +55,7 @@ void BattleVisual_RunUnitPairScriptSequence(u8 *self, T *r9, u32 r8, u32 d, u32 
     u8 *buf;
     Task *task;
     s32 one;
-    func_020a0798(0);
+    MapCursor_SetMode(0);
     MI_CpuFill8(&st, 0, 0xc);
     MI_CpuFill8(&w, 0, 0x218);
     Battle_RequestFirstCachedOrderUnitPreviewAndWait(r9);
@@ -117,11 +117,11 @@ c3:
     if (d != 0) {
         UnitActor_Release(self + 0x1b8 + 0x9c00, UnitActor_FindByUnit(self + 0x1b8 + 0x9c00, d));
         Battle_BuildUnitOrder(self + 0x380 + 0xc000, 0, 0x18, 0, &d, 1, *(u16 *)(self + 0xc400 + 0x66));
-        if (func_020adbe4() != 0) {
+        if (MenuGraphics_GetUnitStripState() != 0) {
             MenuGraphics_StartUnitStripUnitListTransition(&d, 1, 1);
             do {
                 r9->f0c(1);
-            } while (func_020adbe4() != 1);
+            } while (MenuGraphics_GetUnitStripState() != 1);
         }
         Unit_RemoveFromBattle(d);
         func_02062034();

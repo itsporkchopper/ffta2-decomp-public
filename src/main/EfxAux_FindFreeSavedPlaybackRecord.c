@@ -1,8 +1,8 @@
 #include "types.h"
-extern u8 *func_020bca7c(void);
+extern u8 *SaveData_GetSecondaryBlockThunk(void);
 u8 *EfxAux_FindFreeSavedPlaybackRecord(void) {
     s32 i;
-    u8 *p = func_020bca7c() + 0x133c;
+    u8 *p = SaveData_GetSecondaryBlockThunk() + 0x133c;
     i = 0;
     goto cond;
 body:

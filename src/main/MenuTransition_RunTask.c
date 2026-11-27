@@ -35,8 +35,8 @@ extern void ItemInfo_StartItemViewTask(void);
 extern void ItemInfo_StopItemView(void);
 extern s32 ItemInfo_IsReady(void);
 extern s32 ItemInfo_IsTaskActive(void);
-extern void func_02112884(void);
-extern void func_021128b4(void);
+extern void ItemInfo_StartUnitTypeEquipmentPermissionViewTask(void);
+extern void ItemInfo_StopUnitTypeEquipmentPermissionView(void);
 extern void ItemInfo_StopUnitView(void);
 extern void ItemInfo_StartUnitViewTask(void);
 extern void Shop_OpenSelectedPreview(void);
@@ -100,11 +100,11 @@ c3:
         WAIT_NZ(ItemInfo_IsTaskActive);
         p->cb(1);
         Bg_ConfigureSubLayout(4);
-        func_02112884();
+        ItemInfo_StartUnitTypeEquipmentPermissionViewTask();
         WAIT_Z(ItemInfo_IsReady);
         break;
     case 8:
-        func_021128b4();
+        ItemInfo_StopUnitTypeEquipmentPermissionView();
         WAIT_NZ(ItemInfo_IsTaskActive);
         p->cb(1);
         Bg_ConfigureSubLayout(4);
@@ -112,7 +112,7 @@ c3:
         WAIT_Z(ItemInfo_IsReady);
         break;
     case 9:
-        func_021128b4();
+        ItemInfo_StopUnitTypeEquipmentPermissionView();
         WAIT_NZ(ItemInfo_IsTaskActive);
         p->cb(1);
         Bg_ConfigureSubLayout(2);
@@ -144,7 +144,7 @@ c3:
         WAIT_Z(Shop_IsPreviewReady);
         break;
     case 14:
-        func_021128b4();
+        ItemInfo_StopUnitTypeEquipmentPermissionView();
         WAIT_NZ(ItemInfo_IsTaskActive);
         p->cb(1);
         Bg_ConfigureSubLayout(4);
@@ -156,11 +156,11 @@ c3:
         WAIT_NZ(ItemInfo_IsTaskActive);
         p->cb(1);
         Bg_ConfigureSubLayout(4);
-        func_02112884();
+        ItemInfo_StartUnitTypeEquipmentPermissionViewTask();
         WAIT_Z(ItemInfo_IsReady);
         break;
     case 16:
-        func_021128b4();
+        ItemInfo_StopUnitTypeEquipmentPermissionView();
         WAIT_NZ(ItemInfo_IsTaskActive);
         p->cb(1);
         Bg_ConfigureSubLayout(4);

@@ -1,16 +1,16 @@
 #include "types.h"
 
-extern u32 func_0207b998(void *);
-extern u32 func_0207b9a0(void *, u32);
+extern u32 Battle_GetPrimaryActionUnitList(void *);
+extern u32 Battle_GetNextActionUnitEntry(void *, u32);
 
 u32 Battle_GetActionUnitEntryByIndex(void *a, u32 idx)
 {
     u32 i = 0;
-    u32 p = func_0207b998(a);
+    u32 p = Battle_GetPrimaryActionUnitList(a);
     goto cond;
 body:
     if (i == idx) return p;
-    p = func_0207b9a0(a, p);
+    p = Battle_GetNextActionUnitEntry(a, p);
     i++;
 cond:
     if (p != 0) goto body;

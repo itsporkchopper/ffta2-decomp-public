@@ -1,10 +1,10 @@
 #include "types.h"
-extern u8 *func_020bca7c(void);
+extern u8 *SaveData_GetSecondaryBlockThunk(void);
 extern u8 *BattleSlot_GetArray(void);
 extern u8 *BattleSlot_GetProperty(u8 *o, u32 k);
 typedef struct { u32 idx : 8; } S;
 void SaveData_UpdateSavedBattleSlotIndexForUnit(u8 *a) {
-    S *s = (S *)func_020bca7c();
+    S *s = (S *)SaveData_GetSecondaryBlockThunk();
     u8 *p = BattleSlot_GetArray();
     s32 i;
     if (a == 0) return;

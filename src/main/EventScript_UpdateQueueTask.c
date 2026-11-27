@@ -19,7 +19,7 @@ extern s32 EventScript_GetQueueCount();
 extern s32 Scene_GetCurrentId();
 extern s32 EventScript_GetSceneActionMode();
 extern void EventScript_RequestQueueStart();
-extern void func_020894f8(s32);
+extern void EventScript_SetSceneMode(s32);
 extern void EventScript_ClearQueue();
 extern void EventScript_ReleaseResourcesAndResetSelection(s32);
 extern void EventScript_SetPendingSceneRequest(u32);
@@ -73,7 +73,7 @@ void EventScript_UpdateQueueTask(S *s)
                 r6 = 1;
             } else {
                 EventScript_RequestQueueStart();
-                func_020894f8(9);
+                EventScript_SetSceneMode(9);
             }
         } else {
             switch (r5) {
@@ -84,7 +84,7 @@ void EventScript_UpdateQueueTask(S *s)
             case 2:
             case 7:
                 EventScript_RequestQueueStart();
-                func_020894f8(9);
+                EventScript_SetSceneMode(9);
                 break;
             }
         }

@@ -12,7 +12,7 @@ extern void Battle_StartFourPointCameraMove(s32 a, s32 b, s32 c);
 extern s32 Battle_GetCameraMoveState(void);
 extern void Battle_SetUnitWindowSelectionFromUnit(u32 a, u32 b);
 extern void MI_CpuFill8(void *a, u32 b, u32 c);
-extern u32 func_020c37a8(u32 a);
+extern u32 Battle_UsesAutomaticUnitCommandInput(u32 a);
 extern void BattleMenu_CreateChoiceHost(void *a);
 extern void Battle_RunUnitCommandSelection(void *a, void *b, u32 c);
 extern void Battle_RemoveFirstActionCommand(u8 *a);
@@ -65,7 +65,7 @@ cond:
         s.lo = 0xc;
         Battle_SetUnitWindowSelectionFromUnit(r6, 1);
         MI_CpuFill8(&buf, 0, 0x10);
-        if (func_020c37a8(c) == 0) {
+        if (Battle_UsesAutomaticUnitCommandInput(c) == 0) {
             BattleMenu_CreateChoiceHost(&s);
             Battle_RunUnitCommandSelection(&s, &buf, *(u32 *)(b + 0xc000 + 0x90c));
             if (!nz(buf.a)) {

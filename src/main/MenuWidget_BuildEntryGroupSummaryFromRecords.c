@@ -11,21 +11,21 @@ typedef struct {
     u8 st;
 } S;
 typedef struct { u8 a; u8 b; u8 pad[0x60]; u8 c; } C;
-extern C *func_020cb288(u32 id);
+extern C *SystemData_GetMenuEntryDefinition(u32 id);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern F *func_020f21b8(u32 id);
+extern F *MenuWidget_GetSavedEntryRecord(u32 id);
 extern s32 func_020f22b0(F *p);
 extern void MenuWidget_AggregateEntryGroupState(S *o);
 s32 MenuWidget_BuildEntryGroupSummaryFromRecords(u16 id, S *o)
 {
-    C *c = func_020cb288(id);
+    C *c = SystemData_GetMenuEntryDefinition(id);
     C *d;
     F *q;
     s32 i;
     s32 k;
     MI_CpuFill8(o, 0, 0x1c);
     if (c->b == 0) {
-        q = func_020f21b8(id);
+        q = MenuWidget_GetSavedEntryRecord(id);
         o->n = 1;
         o->f2 = id;
         o->ids[0] = id;
@@ -39,7 +39,7 @@ s32 MenuWidget_BuildEntryGroupSummaryFromRecords(u16 id, S *o)
     i = 0;
     goto cond;
 body:
-    d = func_020cb288((u16)i);
+    d = SystemData_GetMenuEntryDefinition((u16)i);
     if (d->b == o->f0) {
         if (o->n < 8) o->ids[o->n] = i;
         if (d->a != 5) {

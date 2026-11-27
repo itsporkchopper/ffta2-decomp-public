@@ -3,8 +3,8 @@
 typedef struct { u8 st : 4; u8 m : 3; u8 pad : 1; u8 b1, b2, b3; } R;
 typedef struct { u8 b0, b1; u16 h2; u16 l[8]; s32 f0 : 1; s32 f1 : 1; u8 b18; } W;
 typedef struct { u8 type; } T;
-extern R *func_020f21b8(u32 id);
-extern T *func_020cb288(u32 id);
+extern R *MenuWidget_GetSavedEntryRecord(u32 id);
+extern T *SystemData_GetMenuEntryDefinition(u32 id);
 extern s32 MenuWidget_IsEntryStateFour(R *r);
 extern s32 func_020f22b0(R *r);
 extern s32 MenuWidget_BuildEntryGroupSummaryFromRecords(u32 id, W *w);
@@ -21,14 +21,14 @@ void MenuWidget_ApplyEntryGroupStateFourTransition(u32 id)
     T *t;
     R *r;
     s32 n, k;
-    func_020f21b8(id);
-    t = func_020cb288(id);
+    MenuWidget_GetSavedEntryRecord(id);
+    t = SystemData_GetMenuEntryDefinition(id);
     n = MenuWidget_BuildEntryGroupSummaryFromRecords(id, &w);
     k = 0;
     p = w.l;
     goto c0;
 b0:
-    r = func_020f21b8(p[k]);
+    r = MenuWidget_GetSavedEntryRecord(p[k]);
     if (MenuWidget_IsEntryStateFour(r) == 0) {
         if (func_020f22b0(r) == 0) MenuWidget_UpdateEntryMappedFlagsAndBytes(p[k], r->b3, 0);
         MenuWidget_TransitionEntryState(p[k], 4, 0);

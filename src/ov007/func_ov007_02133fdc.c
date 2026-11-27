@@ -11,7 +11,7 @@ typedef struct Sx {
     Ent7c ents[1];
 } Sx;
 
-extern BOOL func_020f5230(u32 a);
+extern BOOL MenuWidget_IsEntryInStatesFiveSixEightTenToTwelveOrFourteen(u32 a);
 
 #pragma opt_strength_reduction off
 BOOL func_ov007_02133fdc(Sx *a)
@@ -19,7 +19,7 @@ BOOL func_ov007_02133fdc(Sx *a)
     s32 i = 0;
     goto cond;
 body:
-    if (func_020f5230(a->ids[i]) == 0) {
+    if (MenuWidget_IsEntryInStatesFiveSixEightTenToTwelveOrFourteen(a->ids[i]) == 0) {
         if (a->ents[i].n == 0) {
             return 0;
         }

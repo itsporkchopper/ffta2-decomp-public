@@ -4,7 +4,7 @@ typedef struct { u8 b0, b1, b2, b3, b4, b5, b6, b7; u16 h8; u16 ha; } T;
 typedef struct { u8 pad[0x42]; u8 b42; } W;
 extern T *SaveData_GetSceneLoadParameters(void);
 extern u8 SaveData_GetByteVariable(u32 a);
-extern B *func_020bca7c(void);
+extern B *SaveData_GetSecondaryBlockThunk(void);
 extern void Map_ResetSavedAnimationStates(void);
 extern W *SaveData_GetMetadata(void);
 extern void EventScript_SetSelectedMapId(u16 a);
@@ -24,9 +24,9 @@ s32 EventScript_OpRequestSceneTransition(void *self, u32 c0)
     c = ((u8 *)c0)[4];
     hi = (((u8 *)c0)[5] >> 4) & 1;
     w = SaveData_GetByteVariable(0x16);
-    if (func_020bca7c()->f == 0) Map_ResetSavedAnimationStates();
+    if (SaveData_GetSecondaryBlockThunk()->f == 0) Map_ResetSavedAnimationStates();
     if (id == 0xffff) {
-        if (func_020bca7c()->f != 0) {
+        if (SaveData_GetSecondaryBlockThunk()->f != 0) {
             id = t->ha;
             c = t->b5;
             hi = t->b4;

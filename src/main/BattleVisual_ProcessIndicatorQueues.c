@@ -6,7 +6,7 @@ typedef struct { u8 p[0x20]; s16 f20, f22, f24; u8 p26[0xa]; u8 f30; } E;
 typedef struct { u8 p[0x6ac]; N *f6ac; M *f6b0; M *f6b4; u8 p2[0x26]; s16 h6de; } G;
 extern u32 BattleVisual_FindUnusedDisplayInstanceSlot(G *);
 extern void *BattleVisual_FindActiveNumericDisplayByKey(G *, u32);
-extern void *func_020eeaa0(G *, u32);
+extern void *BattleVisual_FindActiveNegativeKindDisplayByKey(G *, u32);
 extern void BattleVisual_CalculateDisplayOverlapOffset(G *, void *, u32, s16 *);
 extern E *BattleVisual_CreateNumericDisplayInstance(G *, u32, u32, u32);
 extern BOOL BattleVisual_CreatePositionedResourceDisplay(G *, u32, void *, u32);
@@ -60,7 +60,7 @@ b1:
         if (m->f14 > 0) {
             m->f14 = m->f14 - 1;
         } else if ((m->fc >= 2 && g->h6de > 0)) {
-        } else if (func_020eeaa0(g, m->f16) != 0) {
+        } else if (BattleVisual_FindActiveNegativeKindDisplayByKey(g, m->f16) != 0) {
         } else if (BattleVisual_CreatePositionedResourceDisplay(g, m->f10, &m->f18, m->f16) != 0) {
             m->f8 = zero;
             g->f6b4 = List_Remove(g->f6b4, m);

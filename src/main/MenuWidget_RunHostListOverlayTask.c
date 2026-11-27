@@ -24,7 +24,7 @@ extern void MsgGroup_Unload(s32);
 extern void UiTextPanel_SetGroupOffset(s32, s32, s32);
 extern void Overlay_UnloadCurrent(void);
 extern void Graphics_SetNextScreenFadeSuppressed(s32, s32);
-extern u8 *func_020cb288(u32);
+extern u8 *SystemData_GetMenuEntryDefinition(u32);
 extern void MenuWidget_RequestTimedEntryFlowDestroy(void);
 extern void EventScript_StartQueuedModeScript(s32);
 extern s32 MenuGraphics_BeginSharedSubDisplaySetup(void);
@@ -102,7 +102,7 @@ void MenuWidget_RunHostListOverlayTask(u32 *self)
             self[2] = 10;
             break;
         case 1: {
-            u8 *t = func_020cb288(gMenuWidgetTimedEntryFlowState.q->h4);
+            u8 *t = SystemData_GetMenuEntryDefinition(gMenuWidgetTimedEntryFlowState.q->h4);
             gMenuWidgetTimedEntryFlowState.q->b435 = t[0x2d];
             self[2] = 5;
             r5 = 8;

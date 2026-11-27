@@ -1,9 +1,9 @@
 #include "types.h"
 
-extern u32 func_ov007_02133530(u32 a, u32 id);
+extern u32 ClanPub_CalculateLeadSlotEvaluationValue(u32 a, u32 id);
 extern u32 _ffltu(u32 a);
 extern u32 _fdiv(u32 a, u32 b);
-extern u8 *func_020cb288(u32 id);
+extern u8 *SystemData_GetMenuEntryDefinition(u32 id);
 extern u16 func_ov007_0213300c(u8 *a, u8 *b);
 
 u32 func_ov007_0213357c(u32 a, u32 id)
@@ -17,8 +17,8 @@ u32 func_ov007_0213357c(u32 a, u32 id)
     if (id >= 0x200) {
         return 0;
     }
-    r = _ffltu(func_ov007_02133530(a, id));
-    p = func_020cb288(id);
+    r = _ffltu(ClanPub_CalculateLeadSlotEvaluationValue(a, id));
+    p = SystemData_GetMenuEntryDefinition(id);
     if (p == 0) {
         return 0;
     }

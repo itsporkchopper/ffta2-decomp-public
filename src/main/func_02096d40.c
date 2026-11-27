@@ -3,7 +3,7 @@
 typedef struct { u32 pad : 14; s32 f : 1; } Fl;
 extern u8 EventScript_GetEntryDataHeaderValue(s32);
 extern u8 *BattleSlot_GetArray(void);
-extern Fl *func_020bca7c(void);
+extern Fl *SaveData_GetSecondaryBlockThunk(void);
 extern void *BattleSlot_GetProperty(void *, s32);
 extern u32 Unit_GetProperty(void *, s32);
 
@@ -19,7 +19,7 @@ u32 func_02096d40(void)
     u32 r = EventScript_GetEntryDataHeaderValue(1) & 0xff;
     u8 *p = BattleSlot_GetArray();
     s32 i;
-    if (func_020bca7c()->f) {
+    if (SaveData_GetSecondaryBlockThunk()->f) {
         i = 0;
         goto cond;
     body:

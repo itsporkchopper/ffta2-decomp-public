@@ -67,7 +67,7 @@ typedef struct {
     u32 fl;
 } Self;
 
-extern s32 func_0208ac10(void);
+extern s32 PartyMenu_GetEntryMode(void);
 extern void UiTextPanel_SetGroupOffset(s32, s32, s32);
 extern void PartyMenu_EnsureAndClearWindowStorage(Self *, s32);
 extern Obj *UiElement_FindById(void *, s32);
@@ -101,11 +101,11 @@ s32 PartyMenu_RefreshItemLearningPreview(Self *self) {
     u16 h;
     u32 v;
     u16 r4;
-    if (func_0208ac10() == 5) {
+    if (PartyMenu_GetEntryMode() == 5) {
         UiTextPanel_SetGroupOffset(0, 0, 0);
     }
     PartyMenu_EnsureAndClearWindowStorage(self, 0x6f4);
-    if (func_0208ac10() == 3 || func_0208ac10() == 6) {
+    if (PartyMenu_GetEntryMode() == 3 || PartyMenu_GetEntryMode() == 6) {
         UiElement_FindById(self->x24, 0x22)->w8 |= 0x40000000;
     }
     if (self->w20c != -1) {

@@ -26,7 +26,7 @@ extern s32 ItemInfo_IsDetailTransitioning(void);
 extern BOOL PartyMenu_AdvanceUnitEntryIndex(Self *, s32);
 extern BOOL PartyMenu_RetreatUnitEntryIndex(Self *, s32);
 extern void PartyMenu_SelectUnitEntry(Self *, Item *);
-extern void func_ov011_021429cc(Item *);
+extern void MenuUnitSprite_DisableAnimationTwentyFiveLooping(Item *);
 extern s32 Obj_IsCurrentById(s32);
 extern void Obj_ClearCurrentById(s32);
 extern void Sound_PlayMenuEffect(s32);
@@ -56,7 +56,7 @@ s32 PartyMenu_HandleUnitCycleInput(Self *self, u32 keys, s32 flag) {
     if (r4 != 0) {
         PartyMenu_SelectUnitEntry(self, self->item[self->cur]);
         if (flag != 0) {
-            func_ov011_021429cc(self->w6c);
+            MenuUnitSprite_DisableAnimationTwentyFiveLooping(self->w6c);
         }
         if (self->wcc != -1) {
             if (Obj_IsCurrentById(self->wcc) != 0) {

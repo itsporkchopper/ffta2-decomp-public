@@ -22,7 +22,7 @@ typedef struct UiListInputView {
 
 extern s32 UiList_UpdateNavigation(UiListInputView *w, u16 *k, s32 a, s32 b, u16 x);
 extern s32 UiList_UpdateScrollOffset(UiListInputView *w, s32 a, s32 b);
-extern void func_020b1834(void *p);
+extern void UiElements_ClearTextUploadMarks(void *p);
 extern s32 UiList_SendIndexedControlEvent(UiListInputView *w, s32 a);
 extern void UiList_PlayActionSound(UiListInputView *w, s32 a);
 
@@ -41,7 +41,7 @@ s32 UiList_HandleInput(UiListInputView *list, u16 keyMask, s32 navigationKeys, s
     if (UiList_UpdateNavigation(list, &keyMask, navigationKeys, b, touchInputBits) != 0) {
         s32 offsetChanged = UiList_UpdateScrollOffset(list, 0, 0);
         if (offsetChanged != 0 && list != 0 && (child = list->child) != 0) {
-            func_020b1834(child + 0x24);
+            UiElements_ClearTextUploadMarks(child + 0x24);
         }
         UiList_SendIndexedControlEvent(list, 0x8000);
         UiList_PlayActionSound(list, 3);

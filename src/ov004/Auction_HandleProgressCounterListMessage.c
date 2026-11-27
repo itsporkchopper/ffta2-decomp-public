@@ -56,7 +56,7 @@ extern s32 Pad_GetHeld(void);
 extern s32 Touch_GetFlags(void);
 extern s32 UiTextPanel_GetTouchStateById(s32);
 extern void UiList_HandleInput(void *, s32, s32, s32, s32);
-extern AuctionProgressCounterAccess *func_020e89a0(void);
+extern AuctionProgressCounterAccess *Auction_GetSavedState(void);
 extern void Auction_PlaySound(s32);
 
 #define GS8(off) (*(s8 *)(gAuction.g + (off)))
@@ -121,7 +121,7 @@ s32 Auction_HandleProgressCounterListMessage(AuctionProgressListWindowAccess *wi
         s32 counterUpdatePerformed, newAnimationStarted;
         *(volatile s8 *)(gAuction.g + 0xd62) = GS8(0xd62) + 1;
         if ((GS8(0xd62) & 0xf) == 0) {
-            counterRecord = func_020e89a0();
+            counterRecord = Auction_GetSavedState();
             counterUpdatePerformed = 0;
             newAnimationStarted = counterUpdatePerformed;
             targetCounters = (u16 *)(gAuction.g + 0x9f4);

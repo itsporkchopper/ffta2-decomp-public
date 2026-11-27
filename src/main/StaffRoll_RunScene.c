@@ -1,5 +1,5 @@
 #include "types.h"
-extern u32 data_02132fa4;
+extern u32 gStaffRollReturnToTitleStorage;
 extern char abs_0000000f[];
 extern void Overlay_LoadSlot(s32);
 extern void Overlay_UnloadCurrent(void);
@@ -15,9 +15,9 @@ void StaffRoll_RunScene(u8 *o)
     case 1:
         *(u32 *)(o + 8) = 2;
         Overlay_UnloadCurrent();
-        if (data_02132fa4 == 0) Scene_RequestChange(8);
+        if (gStaffRollReturnToTitleStorage == 0) Scene_RequestChange(8);
         else Scene_RequestChange(9);
-        data_02132fa4 = 0;
+        gStaffRollReturnToTitleStorage = 0;
         return;
     default:
         func_ov007_0213300c();

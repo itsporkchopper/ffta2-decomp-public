@@ -23,7 +23,7 @@ extern s32 Unit_GetTilePosition(s32 o, u8 *x, u8 *y);
 extern void MapCursor_SetTilePosition(u8 x, u8 y);
 extern s32 Battle_CalculateAbilityTargetPreview(u8 *g, u16 k, s32 obj, s32 obj2, s16 *p5, s16 *p6, u8 p7, u8 p8, s32 p9, void *buf, s32 cnt);
 extern void UiWindow_SetPercentAndValue(u8 a, s16 b);
-extern s32 func_020c37a8(s32 a);
+extern s32 Battle_UsesAutomaticUnitCommandInput(s32 a);
 extern void Battle_UpdateAbilityTargetWindowAndCursor(u8 *g, s32 n, s32 obj, u16 r4v, s32 p5, u8 A, u8 B, u8 C, u8 D, s32 E, s32 F, s32 G, void *arr, s32 an);
 extern s32 UiWindow_GetSharedMessageWindowState(s32 a);
 extern s32 HitRects_InitIndexedStorage(s32 a);
@@ -144,7 +144,7 @@ s32 Battle_RunAbilityTargetConfirmation(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, 
         }
     }
     flag30 = 0;
-    if (cnt44 > 1 && func_020c37a8(p11) == 0) {
+    if (cnt44 > 1 && Battle_UsesAutomaticUnitCommandInput(p11) == 0) {
         flag30 = 1;
     }
     bf = (p10 != 0);
@@ -154,7 +154,7 @@ s32 Battle_RunAbilityTargetConfirmation(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, 
         (*(Hd *)(g + 0xc000 + 0x0)).p->f(1);
     } while (UiWindow_GetSharedMessageWindowState(0) != 4);
     h3c = HitRects_InitIndexedStorage(0);
-    if (func_020c37a8(p11) != 0) {
+    if (Battle_UsesAutomaticUnitCommandInput(p11) != 0) {
         s78[0] = 0;
         s78[1] = 0;
         s78[2] = 0x100;
@@ -183,7 +183,7 @@ s32 Battle_RunAbilityTargetConfirmation(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, 
     cnt4c = (s32)((u32)cnt44 - 1);
     hd = (Hd *)(g + 0xc000);
     for (;;) {
-        if (func_020c37a8(p11) != 0) {
+        if (Battle_UsesAutomaticUnitCommandInput(p11) != 0) {
             r10 = 1;
             Task_WaitForInputOrTimeout(hd->p, 0x78, r10, 0xa9, h3c);
             goto L3c50;
@@ -272,7 +272,7 @@ L3c50:
             } else {
                 r10 = 0;
             }
-            if (func_020c37a8(p11) != 0) r10 = 1;
+            if (Battle_UsesAutomaticUnitCommandInput(p11) != 0) r10 = 1;
             if (r10 == 0) {
                 Sound_PlayMenuEffect(0xa);
             } else {

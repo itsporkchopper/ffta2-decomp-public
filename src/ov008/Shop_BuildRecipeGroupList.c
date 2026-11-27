@@ -19,7 +19,7 @@ typedef struct {
 } S;
 
 extern u8 *gShop;
-extern u32 func_020d3a5c(void);
+extern u32 EventScript_GetSavedEventState(void);
 extern u32 Inventory_FindEntry(u32 a);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern R *Shop_GetRecipeGroupData(u32 a);
@@ -55,7 +55,7 @@ void Shop_BuildRecipeGroupList(S *s)
     s32 lg;
     u32 x, y, z;
 
-    lim = func_020d3a5c();
+    lim = EventScript_GetSavedEventState();
     for (i = 0; i < 0xcc; i++) {
         ((u32 *)(G + 4))[i] = Inventory_FindEntry((u16)(i + 0x1af));
     }

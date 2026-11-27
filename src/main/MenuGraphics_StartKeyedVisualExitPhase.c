@@ -1,11 +1,11 @@
 #include "types.h"
 
 typedef struct N { u32 f0; struct N *next; u32 f8; u32 key; u32 f10; u32 f14; s32 f18; } N;
-extern struct { u32 pad[2]; N *head; } data_021316e0;
+extern struct { u32 pad[2]; N *head; } gMenuGraphicsIconAnimationIndexStorage;
 
 BOOL MenuGraphics_StartKeyedVisualExitPhase(u32 a)
 {
-    N *n = data_021316e0.head;
+    N *n = gMenuGraphicsIconAnimationIndexStorage.head;
     goto cond;
 body:
     if (a == n->key) {

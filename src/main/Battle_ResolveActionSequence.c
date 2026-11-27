@@ -38,10 +38,10 @@ extern u32 Battle_ResolveActionWithWeaponOverride(O *a, G *g, L *l, u32 p5, u8 p
 extern s32 Ability_UsesContiguousTargetDisplacement(u32 id);
 extern void Battle_DisplaceContiguousActionTargets(G *g, O *a, void *buf, u32 p8);
 extern void Battle_ReleaseActionResultNode(O *a, void *p);
-extern P *func_0207b980(O *a);
-extern P *func_0207b990(O *a, P *p);
-extern P *func_0207b998(P *p);
-extern P *func_0207b9a0(P *p, P *q);
+extern P *Battle_GetActionResultList(O *a);
+extern P *Battle_GetNextActionResultNode(O *a, P *p);
+extern P *Battle_GetPrimaryActionUnitList(P *p);
+extern P *Battle_GetNextActionUnitEntry(P *p, P *q);
 extern void MATH_QSort(void *a, u32 b, u32 c, void *cb, u32 d);
 extern void Battle_MoveDisplacementMarksToFinalUnitResults(P *p);
 extern void Battle_ResolveQueuedFollowupActions(O *a, G *g, u8 p6, u8 p7, s32 p8, void *buf);
@@ -109,10 +109,10 @@ cn:
 c2:
     if (i < n) goto b2;
     if (((H2 *)&l->h2)->f == 4) {
-        s30 = func_0207b980(a);
-        s2c = func_0207b990(a, s30);
-        x = func_0207b998(s30);
-        y = func_0207b998(s2c);
+        s30 = Battle_GetActionResultList(a);
+        s2c = Battle_GetNextActionResultNode(a, s30);
+        x = Battle_GetPrimaryActionUnitList(s30);
+        y = Battle_GetPrimaryActionUnitList(s2c);
         goto c3;
 b3:
         j = 0;
@@ -123,18 +123,18 @@ b4:
 c4:
         if (j < y->cnt) goto b4;
         x->ent[4] = y->ent[4];
-        x = func_0207b9a0(s30, x);
-        y = func_0207b9a0(s2c, y);
+        x = Battle_GetNextActionUnitEntry(s30, x);
+        y = Battle_GetNextActionUnitEntry(s2c, y);
 c3:
         if (x != 0 && y != 0) goto b3;
         Battle_ReleaseActionResultNode(a, s2c);
         if (s30->b35 != 1) s30->b35 = 9;
         gBattleControl.h10 = s30->h2e;
-        x = func_0207b998(s30);
+        x = Battle_GetPrimaryActionUnitList(s30);
         goto c5;
 b5:
         MATH_QSort((u8 *)x + 0x98, x->cnt - 1, 0x38, Battle_CompareResultStepsByPreferredItem, 0);
-        x = func_0207b9a0(s30, x);
+        x = Battle_GetNextActionUnitEntry(s30, x);
 c5:
         if (x != 0) goto b5;
         Battle_MoveDisplacementMarksToFinalUnitResults(s30);

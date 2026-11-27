@@ -3,11 +3,11 @@ typedef struct { u8 pad[0x2d8]; u8 f2d8; } S;
 typedef struct { u32 pad : 8; u32 f : 1; } B;
 extern const char gScriptBuiltinSetSecondarySaveBitEightArgumentFormatStorage[];
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
-extern B *func_020bca7c(void);
+extern B *SaveData_GetSecondaryBlockThunk(void);
 s32 ScriptBuiltin_SetSecondarySaveBitEight(S *s)
 {
     s32 a;
-    B *b = func_020bca7c();
+    B *b = SaveData_GetSecondaryBlockThunk();
     if (s->f2d8 != 0) *(s32 *)0 = 1;
     ScriptVm_ReadArguments(s, gScriptBuiltinSetSecondarySaveBitEightArgumentFormatStorage, &a);
     b->f = a;

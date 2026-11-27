@@ -1,8 +1,8 @@
 #include "types.h"
 #pragma opt_lifetimes off
 typedef struct N N;
-extern N *func_0207b998(u32 a);
-extern N *func_0207b9a0(u32 a, N *n);
+extern N *Battle_GetPrimaryActionUnitList(u32 a);
+extern N *Battle_GetNextActionUnitEntry(u32 a, N *n);
 extern u32 Battle_ResolveResultNodeIterationUnit(N *a, N *b, u32 c);
 extern s32 Battle_FindUnitSlot(u32 a);
 extern u32 Battle_GetUnitTableEntry(u32 a);
@@ -17,13 +17,13 @@ s32 Battle_FindNextResultUnitSlot(u32 a, u32 b, u32 c)
     if (a != 0) {
         v = Battle_GetUnitTableEntry(b);
         p = 0;
-        n = func_0207b998(a);
+        n = Battle_GetPrimaryActionUnitList(a);
         goto cond;
     body:
         r = Battle_ResolveResultNodeIterationUnit(p, n, c);
         if (r != 0 && r == v) {
             p = n;
-            m = func_0207b9a0(a, n);
+            m = Battle_GetNextActionUnitEntry(a, n);
             goto cond2;
         body2:
             r = Battle_ResolveResultNodeIterationUnit(p, m, c);
@@ -31,13 +31,13 @@ s32 Battle_FindNextResultUnitSlot(u32 a, u32 b, u32 c)
                 return Battle_FindUnitSlot(r);
             }
             p = m;
-            m = func_0207b9a0(a, m);
+            m = Battle_GetNextActionUnitEntry(a, m);
         cond2:
             if (m != 0) goto body2;
             if (m == 0) return -1;
         }
         p = n;
-        n = func_0207b9a0(a, n);
+        n = Battle_GetNextActionUnitEntry(a, n);
     cond:
         if (n != 0) goto body;
         return -1;

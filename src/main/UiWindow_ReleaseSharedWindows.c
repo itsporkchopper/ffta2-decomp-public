@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern s32 data_02131690[2][2];
+extern s32 gUiWindowSharedUnitFaceTextWindowsStorage[2][2];
 extern s32 gUiWindows[];
 extern void UiTexture_ReleaseSharedPixelPool(void);
 extern void UiObj_Destroy(s32 p);
@@ -17,9 +17,9 @@ b1:
     j = 0;
     goto c2;
 b2:
-    if (data_02131690[i][j] != 0) {
-        UiObj_Destroy(data_02131690[i][j]);
-        data_02131690[i][j] = z;
+    if (gUiWindowSharedUnitFaceTextWindowsStorage[i][j] != 0) {
+        UiObj_Destroy(gUiWindowSharedUnitFaceTextWindowsStorage[i][j]);
+        gUiWindowSharedUnitFaceTextWindowsStorage[i][j] = z;
     }
     j++;
 c2:

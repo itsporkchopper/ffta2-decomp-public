@@ -28,7 +28,7 @@ extern void *gEfxCurrentElementResourceTableSlot;
 extern void *gEfxCurrentTransformList;
 extern T **gEfxCurrentSequenceSlots;
 extern void *gEfxCurrentNodeContext;
-extern u32 data_021289cc;
+extern u32 gEfxSequenceAndPresentationControlStorage;
 extern void Efx_CopyInstanceStateToContext(O *o);
 extern void Efx_AttachSequenceResource(u32 v);
 extern void Efx_SelectSequenceResource(u32 v);
@@ -64,9 +64,9 @@ l1:
         goto l2;
 c30:
         if (c == 2) {
-            if (selector != 0) data_021289cc = 1;
+            if (selector != 0) gEfxSequenceAndPresentationControlStorage = 1;
             Efx_SelectSequenceResource(instance->sequenceResourceIndex);
-            data_021289cc = 0;
+            gEfxSequenceAndPresentationControlStorage = 0;
             instance->b1ed = 1;
             sequenceContext = instance->sequenceContext;
             if (sequenceContext == 0) return 0;

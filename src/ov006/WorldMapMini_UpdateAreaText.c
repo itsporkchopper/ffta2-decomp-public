@@ -31,10 +31,10 @@ extern void TextObject_DestroyById(s32);
 extern void Text_InitMessageInput(u32, void *);
 extern s32 Text_GetLineWidth(u32, u32);
 extern s16 TextObject_CreateWithGlyphUpload(void *);
-extern void *func_020e89a0(void);
+extern void *Auction_GetSavedState(void);
 extern s32 func_020e88e8(s32);
-extern s32 func_020e89b4(s32);
-extern s32 func_020e8a70(s32);
+extern s32 Auction_GetAssignmentGroupIndex(s32);
+extern s32 Auction_GetAssignmentGroupFlagMaskOne(s32);
 
 void WorldMapMini_UpdateAreaText(s32 a)
 {
@@ -83,9 +83,9 @@ void WorldMapMini_UpdateAreaText(s32 a)
             }
         }
     }
-    func_020e89a0();
+    Auction_GetSavedState();
     r4 = func_020e88e8(data_021318a6);
-    if (func_020e8a70(func_020e89b4(data_021318a6)) != 0) r4 = 0x20;
+    if (Auction_GetAssignmentGroupFlagMaskOne(Auction_GetAssignmentGroupIndex(data_021318a6)) != 0) r4 = 0x20;
     base = r4 + 0x2f0 + 0xd000;
     g = data_ov006_02136200;
     if (g->f248 == -1) {

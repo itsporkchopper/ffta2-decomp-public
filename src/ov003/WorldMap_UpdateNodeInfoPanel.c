@@ -11,7 +11,7 @@ extern WorldMapNodeInfoAccess *gWorldMap;
 extern void WorldMap_DestroyNodeLabel(u32 a);
 extern void WorldMap_SetNodeInfoPanelVisible(s32 v);
 extern void WorldMap_LoadNodeGraTexture(s32 a, u32 b);
-extern u32 func_020d3a5c(void);
+extern u32 EventScript_GetSavedEventState(void);
 extern void Text_InitMessageInput(u32 a, WorldMapNodeLabelInputAccess *b);
 extern s16 TextObject_CreateWithGlyphUpload(WorldMapNodeLabelInputAccess *b);
 extern u32 MenuWidget_FindNodeInfoMessageEntry(u32 a);
@@ -39,7 +39,7 @@ void WorldMap_UpdateNodeInfoPanel(u8 *nodeRangeEntry, u32 loadTaskContext)
         gWorldMap->cachedNodeIndex = gWorldMap->nodeIndex;
         labelMessageId = nodeId + 0x1388;
         if (nodeId == 0x29) {
-            if (func_020d3a5c() < 0x14a) {
+            if (EventScript_GetSavedEventState() < 0x14a) {
                 labelMessageId = 0x1412;
             }
         }

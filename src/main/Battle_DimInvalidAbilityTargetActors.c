@@ -1,7 +1,7 @@
 #include "types.h"
 #pragma opt_strength_reduction off
 extern s32 MapCursor_GetMode(void);
-extern void func_020a0798(s32 a);
+extern void MapCursor_SetMode(s32 a);
 extern void *UnitActorManager_FindActorCoveringTile(void *a, u32 b, u32 c);
 extern void *UnitActor_GetUnit(void *a);
 extern s32 Battle_GetAbilityTargetResultClass(void *g, s32 a, s32 b, void *c);
@@ -23,9 +23,9 @@ void Battle_DimInvalidAbilityTargetActors(u8 *buf, s32 n, s32 pa, s32 pb, u8 *g)
     t = MapCursor_GetMode();
     irq = t;
     if (t == 1 || irq == 4) {
-        func_020a0798(4);
+        MapCursor_SetMode(4);
     } else {
-        func_020a0798(0);
+        MapCursor_SetMode(0);
     }
     cnt = 0;
     i = cnt;
@@ -47,5 +47,5 @@ next:
     i++;
 cond:
     if (i < n) goto body;
-    func_020a0798(irq);
+    MapCursor_SetMode(irq);
 }

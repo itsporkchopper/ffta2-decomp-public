@@ -22,7 +22,7 @@ typedef struct {
 } S;
 
 extern void MI_CpuFill8(void *, s32, s32);
-extern S *func_020cb288(u32);
+extern S *SystemData_GetMenuEntryDefinition(u32);
 extern void MenuWidget_DecodeEntryResultValues(S *, void *, s32);
 extern s32 MenuWidget_HasEntryResultValues(void *);
 
@@ -52,7 +52,7 @@ void SaveData_PackSceneEntryParameters(D *d, S *s)
         i = 0;
         goto c1;
 b1:
-        p = func_020cb288(i);
+        p = SystemData_GetMenuEntryDefinition(i);
         if (p->b1 == s->b1) {
             d->h[cnt] = i;
             cnt++;
@@ -67,7 +67,7 @@ e1:
         i = 0;
         goto c2;
 b2:
-        if (func_020cb288(d->h[i])->b0 != 5) {
+        if (SystemData_GetMenuEntryDefinition(d->h[i])->b0 != 5) {
             if (i != 0) {
                 t = d->h[0];
                 d->h[0] = d->h[i];
@@ -79,7 +79,7 @@ b2:
 c2:
         if (i < 8) goto b2;
 e2:
-        p = func_020cb288(d->h[0]);
+        p = SystemData_GetMenuEntryDefinition(d->h[0]);
     }
     d->g[0].a = p->g[0].a;
     d->g[0].b = p->g[0].b;

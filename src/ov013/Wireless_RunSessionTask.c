@@ -22,7 +22,7 @@ extern s8 gWirelessHandshakeCancelPollDisabled;
 extern s8 gWirelessHandshakeStarted;
 extern s8 gWirelessResult;
 extern s8 gWirelessSessionDone;
-extern s8 data_02129a6b;
+extern s8 gWirelessSessionStartOrExitSelectionStorage;
 extern s8 gWirelessMessageToggleStorage;
 extern s8 gWirelessMessageToggleCounter;
 extern Q *gWirelessUi;
@@ -120,14 +120,14 @@ c0:
             }
             if (r8 & 2) {
                 UiTextPanel_SetNormalBrightnessById(1, 0);
-                data_02129a6b = 2;
+                gWirelessSessionStartOrExitSelectionStorage = 2;
             }
         }
         if (Wireless_GetSleepHandshakeState() == 1) {
             UiTextPanel_SetNormalBrightnessById(1, 0);
-            data_02129a6b = 2;
+            gWirelessSessionStartOrExitSelectionStorage = 2;
         }
-        if (data_02129a6b == 2) {
+        if (gWirelessSessionStartOrExitSelectionStorage == 2) {
             if (gWirelessResult != 6 && gWirelessResult != 5 && gWirelessResult != 4) {
                 UiTextPanel_SetNormalBrightnessById(1, 0);
                 gWirelessResult = 2;
@@ -167,7 +167,7 @@ c0:
             r7 = Wireless_PollScanAndConnect(GF.f14);
             break;
         case 4:
-            if (Wireless_HandleError() != 0) data_02129a6b = 2;
+            if (Wireless_HandleError() != 0) gWirelessSessionStartOrExitSelectionStorage = 2;
             r7 = (r7 + 1) & 1;
             break;
         case 5:

@@ -32,7 +32,7 @@ typedef struct {
 
 extern s32 HelpWindow_IsClosed(void);
 extern u8 PartyMenu_ProcessHelpWindowRequest(Rec *, s32, u32, s32, s32);
-extern s32 func_0208ac10(void);
+extern s32 PartyMenu_GetEntryMode(void);
 extern Obj *UiElement_FindById(void *, s32);
 
 s32 PartyMenu_UpdateAbilitySlotHelp(Self *self, Arg *arg) {
@@ -47,7 +47,7 @@ s32 PartyMenu_UpdateAbilitySlotHelp(Self *self, Arg *arg) {
         }
     }
     self->b1fc = PartyMenu_ProcessHelpWindowRequest(self->rec, 0xf, e->h4, r, 0);
-    if (func_0208ac10() == 3) {
+    if (PartyMenu_GetEntryMode() == 3) {
         Obj *a = UiElement_FindById((u8 *)self + 0x24, 0x15);
         Obj *b = UiElement_FindById((u8 *)self + 0x24, 0x14);
         Obj *c = UiElement_FindById((u8 *)self + 0x24, 0x13);

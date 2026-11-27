@@ -5,13 +5,13 @@ typedef struct { u8 pad[0x35]; u8 b35; } S;
 
 extern u16 BattleVisual_GetEffectiveAbilityId(S *s);
 extern G *AbilityData_GetRecord(u32 a);
-extern void *func_0207b998(S *s);
+extern void *Battle_GetPrimaryActionUnitList(S *s);
 
 s32 BattleVisual_UsesActionAnimationEffects(S *s)
 {
     u32 t;
     if (AbilityData_GetRecord(BattleVisual_GetEffectiveAbilityId(s))->f != 0) goto yes;
-    if (func_0207b998(s) != 0) goto yes;
+    if (Battle_GetPrimaryActionUnitList(s) != 0) goto yes;
     t = s->b35;
     if (t != 0xb && t != 0xa && t != 0xd) goto no;
 yes:

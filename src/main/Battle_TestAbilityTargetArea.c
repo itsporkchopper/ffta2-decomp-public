@@ -5,7 +5,7 @@ typedef struct { u32 pad : 17; u32 b17 : 1; } B17;
 typedef struct { u8 pad[0xb]; u8 b0b; u8 pad2[3]; u8 b0f; u8 b10; u8 pad3[0xf]; F20 f20; } Rec;
 typedef struct { u8 pad[0xc90c]; struct { u8 pad[0xc]; void (*f)(s32); } *p; } Hd;
 extern s32 MapCursor_GetMode(void);
-extern void func_020a0798(s32);
+extern void MapCursor_SetMode(s32);
 extern s32 Ability_UsesContiguousTargetDisplacement(s32);
 extern void ScriptVm_ClearGlobals(s32, s32);
 extern Rec *AbilityData_GetRecord(s32);
@@ -68,8 +68,8 @@ s32 Battle_TestAbilityTargetArea(s32 a, s32 b, u16 c, u16 d, u8 e, u8 f, u8 g, u
     s30 = 0;
     s2c = 0;
     r11 = 0;
-    if (mode == 1 || mode == 4) func_020a0798(4);
-    else func_020a0798(s34);
+    if (mode == 1 || mode == 4) MapCursor_SetMode(4);
+    else MapCursor_SetMode(s34);
     idx = 0;
     s24 = idx;
     goto lc;
@@ -168,7 +168,7 @@ lc:
         r7 = (s34 != 0);
     }
 end:
-    func_020a0798(mode);
+    MapCursor_SetMode(mode);
     Mem_Free(buf);
     return r7 != 0;
 }

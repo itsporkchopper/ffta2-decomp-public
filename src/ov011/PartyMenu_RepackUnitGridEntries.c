@@ -24,7 +24,7 @@ typedef struct {
 
 extern void MI_CpuFill8(void *, s32, s32);
 extern void MenuUnitSprite_UpdateWorldPositionFromTile(P *);
-extern void func_020a0798(s32);
+extern void MapCursor_SetMode(s32);
 extern void MapCursor_SetTilePosition(s32, s32);
 
 void PartyMenu_RepackUnitGridEntries(Self *self) {
@@ -99,6 +99,6 @@ b5:
     r4++;
 c5:
     if (r4 < r5) goto b5;
-    func_020a0798(4);
+    MapCursor_SetMode(4);
     MapCursor_SetTilePosition(self->p6c->b6e, self->p6c->b6f);
 }

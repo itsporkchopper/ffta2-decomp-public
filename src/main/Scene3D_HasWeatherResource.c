@@ -5,15 +5,15 @@ typedef struct {
     u8 p39[0xb];
     u8 f44;
 } G;
-extern G *data_021315e4;
+extern G *gScene3DEnvironmentContextPointerStorage;
 extern s32 Scene3D_HasMapEnvironmentContext(void);
 BOOL Scene3D_HasWeatherResource(void)
 {
     if (Scene3D_HasMapEnvironmentContext() == 0) {
         return 0;
     }
-    if (data_021315e4->f44 != 5) {
+    if (gScene3DEnvironmentContextPointerStorage->f44 != 5) {
         return 0;
     }
-    return data_021315e4->f38 != 0xff;
+    return gScene3DEnvironmentContextPointerStorage->f38 != 0xff;
 }

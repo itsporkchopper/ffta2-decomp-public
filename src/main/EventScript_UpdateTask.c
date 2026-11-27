@@ -34,7 +34,7 @@ extern void AudioStream_Stop(void);
 extern s32 AudioStream_GetVolumePercent(void);
 extern s32 Sound_FinishCommonBankLoads(s32);
 extern s32 func_020cad54(void);
-extern s32 func_02089508(void);
+extern s32 EventScript_GetSceneMode(void);
 extern void Unit_SaveAllBattleSlotDirections(void);
 extern void MapCursor_SetSuspended(s32);
 extern void MapCursor_GetTilePosition(s16 *, s32, s16 *);
@@ -45,7 +45,7 @@ extern void BattleMapObject_SnapshotTileAuxPlaybackOverrides(void);
 extern void Scene_SetSharedUiMessageUnloadGate(s32);
 extern void EventScript_TryMarkInputFadeOutTaskExitReady(void);
 extern u8 *Battle_GetContext(void);
-extern F *func_020bca7c(void);
+extern F *SaveData_GetSecondaryBlockThunk(void);
 extern void Battle_ReleaseContextCreationGate(s32);
 extern void EventScript_RemoveUnitsByMode(u32, u32);
 extern s32 UnitActor_AreAllQueuesEmpty(u8 *);
@@ -57,7 +57,7 @@ extern void Task_Kill(u32);
 extern s32 EventScript_GetSceneTransitionState(void);
 extern s32 Map_IsTextureAnimationDoneOrMissing(u32);
 extern s32 SystemData_PollLoads(void);
-extern s32 func_02088a04(void);
+extern s32 EventScript_PollSharedSubDisplayPreparation(void);
 extern s32 EventScript_PollSceneResourceLoads(void);
 extern void Scene_EnsureSharedWindowTextures(void);
 extern s32 Scene_FinishSharedWindowTextureRebinding(void);
@@ -168,7 +168,7 @@ void EventScript_UpdateTask(A *a)
         }
         return;
     case 35:
-        switch (func_02089508()) {
+        switch (EventScript_GetSceneMode()) {
         case 0:
             Unit_SaveAllBattleSlotDirections();
             MapCursor_SetSuspended(1);
@@ -189,7 +189,7 @@ void EventScript_UpdateTask(A *a)
         }
         return;
     case 36:
-        if (func_02089508() != 0) return;
+        if (EventScript_GetSceneMode() != 0) return;
         EventScript_TryMarkInputFadeOutTaskExitReady();
         t->fd = 1;
         return;
@@ -198,7 +198,7 @@ void EventScript_UpdateTask(A *a)
             t->fd = 1;
             return;
         }
-        Battle_ReleaseContextCreationGate(func_020bca7c()->f10);
+        Battle_ReleaseContextCreationGate(SaveData_GetSecondaryBlockThunk()->f10);
         return;
     case 30:
         if (t->f1c != 0) {
@@ -247,7 +247,7 @@ void EventScript_UpdateTask(A *a)
     case 31:
         switch (t->fc) {
         case 0:
-            if (func_02088a04() != 0) t->fc = 1;
+            if (EventScript_PollSharedSubDisplayPreparation() != 0) t->fc = 1;
             return;
         case 1:
             if (EventScript_PollSceneResourceLoads() == 0) return;

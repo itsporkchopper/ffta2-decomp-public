@@ -14,7 +14,7 @@ typedef struct Obj {
     s32 f98_7 : 1;
 } Obj;
 
-extern Obj *data_02131690[][2];
+extern Obj *gUiWindowSharedUnitFaceTextWindowsStorage[][2];
 
 Obj *UiWindow_FindActiveSharedMessageWindow(s32 id)
 {
@@ -27,7 +27,7 @@ Obj *UiWindow_FindActiveSharedMessageWindow(s32 id)
     i = 0;
     goto cond;
 body:
-    o = data_02131690[(u8)k][i];
+    o = gUiWindowSharedUnitFaceTextWindowsStorage[(u8)k][i];
     if (o != 0) {
         if (o->f98_7 == 0 && o->f7c == id) return o;
     }

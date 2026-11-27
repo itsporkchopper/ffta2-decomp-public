@@ -1,6 +1,6 @@
 #include "types.h"
-extern s32 func_0207638c(u8 *o, s32 n, u32 mask);
+extern s32 BattleResult_HasAnyOutcomeFlag(u8 *o, s32 n, u32 mask);
 s32 func_020763e4(u8 *o, s32 n)
 {
-    return func_0207638c(o, n, 0x800);
+    return BattleResult_HasAnyOutcomeFlag(o, n, 0x800);
 }

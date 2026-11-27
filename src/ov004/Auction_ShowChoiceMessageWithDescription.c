@@ -15,7 +15,7 @@ extern const u16 gAuctionChoiceDescriptionMessageIds[2];
 extern int Pad_GetPressed(void);
 extern int Touch_GetFlags(void);
 extern int Touch_GetPos(u8 *, u8 *);
-extern Q *func_020e89a0(void);
+extern Q *Auction_GetSavedState(void);
 extern void Msg_CopyRecord(u16, void *);
 extern void MI_CpuFill8(void *, int, int);
 extern int Obj_CreateMessageWindow(C *, void *);
@@ -56,7 +56,7 @@ int Auction_ShowChoiceMessageWithDescription(O *task, u32 id, int val)
         task->yieldCallback(1);
     }
     retry = 0;
-    q = func_020e89a0();
+    q = Auction_GetSavedState();
     Msg_CopyRecord(id, messageRecord);
     MI_CpuFill8(&windowConfig, 0, 0x24);
     windowConfig.fl |= 8;

@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_0208ac20(s32);
+extern void PartyMenu_SetEntryMode(s32);
 extern void EventScript_ClearQueue(void);
 extern void EventScript_ReleaseResourcesAndResetSelection(s32);
 extern void EventScript_GetSavedEventFileIndexThunk(void);
@@ -9,12 +9,12 @@ extern void EventScript_SetSavedEventFileIndexThunk(s32);
 extern void EventScript_LoadResourcesFromSavedSelection(s32);
 extern void EventScript_Enqueue(s32);
 extern void EventScript_RequestQueueStart(void);
-extern u32 *func_020bca7c(void);
+extern u32 *SaveData_GetSecondaryBlockThunk(void);
 
 void EventScript_RestartQueueFromSavedSelection(void)
 {
     u32 *p;
-    func_0208ac20(4);
+    PartyMenu_SetEntryMode(4);
     EventScript_ClearQueue();
     EventScript_ReleaseResourcesAndResetSelection(0);
     EventScript_GetSavedEventFileIndexThunk();
@@ -23,6 +23,6 @@ void EventScript_RestartQueueFromSavedSelection(void)
     EventScript_LoadResourcesFromSavedSelection(0);
     EventScript_Enqueue(1);
     EventScript_RequestQueueStart();
-    p = func_020bca7c();
+    p = SaveData_GetSecondaryBlockThunk();
     *p |= 0x200;
 }

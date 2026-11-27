@@ -16,7 +16,7 @@ extern G *gAuctionSub;
 extern u16 gAuctionSubChoiceHelpMessageIds[];
 extern u16 gAuctionSubChoiceResultMessageIds[];
 extern u32 data_02131cd8;
-extern u8 *func_020e89a0(void);
+extern u8 *Auction_GetSavedState(void);
 extern void Obj_SetCurrentById(void *);
 extern s32 Obj_GetStateById(void *);
 extern s32 SaveData_GetFlag(s32);
@@ -38,7 +38,7 @@ extern s32 func_ov005_021335f8(void);
 
 s32 AuctionSub_RunThreeChoiceWindow(C *c, s32 d, void *h, ...)
 {
-    struct B *B = (struct B *)func_020e89a0();
+    struct B *B = (struct B *)Auction_GetSavedState();
     s32 s, prev, r4;
     void *p;
 again:

@@ -8,11 +8,11 @@ extern void MI_CpuFill8(void *, u32, u32);
 extern u8 *Battle_GetContext(void);
 extern u8 UnitActor_GetDirection(O *);
 extern u32 MapCursor_GetMode(void);
-extern void func_020a0798(u32);
+extern void MapCursor_SetMode(u32);
 extern u32 UnitActor_GetUnit(O *);
 extern void Battle_SetUnitWindowSelectionFromUnit(u32, u32);
 extern void Battle_MoveCameraToUnitAndWait(u32, u32, u32, F *);
-extern BOOL func_020c37a8(u32);
+extern BOOL Battle_UsesAutomaticUnitCommandInput(u32);
 extern void UiTextPanel_Show(u32, u32, u32, u32);
 extern void UiTextPanel_SetNormalBrightnessById(u32, u32);
 extern void BattleVisual_LoadDirectionCursorFrame(B *, F *);
@@ -45,10 +45,10 @@ u32 Battle_RunUnitDirectionSelection(u32 a, O *o, u32 c, u32 d, u32 e, F *f)
     r6 = UnitActor_GetDirection(o);
     if (o->f74 == 0) v10 = 1; else v10 = *(u16 *)(o->f74->p + 0x14a);
     v14 = MapCursor_GetMode();
-    func_020a0798(0);
+    MapCursor_SetMode(0);
     if (e) Battle_SetUnitWindowSelectionFromUnit(UnitActor_GetUnit(o), 1);
     Battle_MoveCameraToUnitAndWait(a, UnitActor_GetUnit(o), c, f);
-    if (!func_020c37a8(UnitActor_GetUnit(o))) {
+    if (!Battle_UsesAutomaticUnitCommandInput(UnitActor_GetUnit(o))) {
         UiTextPanel_Show(0, 3, 0x23de, 0);
         UiTextPanel_SetNormalBrightnessById(3, d);
     }
@@ -69,7 +69,7 @@ u32 Battle_RunUnitDirectionSelection(u32 a, O *o, u32 c, u32 d, u32 e, F *f)
         l.b.f6 = l.b.f6 - 0x20;
     }
     for (;;) {
-        if (func_020c37a8(UnitActor_GetUnit(o))) {
+        if (Battle_UsesAutomaticUnitCommandInput(UnitActor_GetUnit(o))) {
             r4 = 0;
             Task_WaitForInputOrTimeout(f, 4, 1, 0xa9, r4);
             r8 = 1;
@@ -117,7 +117,7 @@ dpad:
             }
         }
         if (r8 & 1) {
-            if (func_020c37a8(UnitActor_GetUnit(o))) f->fn(0x10);
+            if (Battle_UsesAutomaticUnitCommandInput(UnitActor_GetUnit(o))) f->fn(0x10);
             Unit_GetProperty(UnitActor_GetUnit(o), 1)[10] = l.b20;
             if (e) Battle_SetUnitWindowSelectionFromUnit(0, 1);
             UiTextPanel_HideGroup(0);
@@ -135,7 +135,7 @@ dpad:
                 }
                 UiTextPanel_HideGroup(0);
                 Sound_PlayMenuEffect(4);
-                func_020a0798(v14);
+                MapCursor_SetMode(v14);
                 r4 = 0;
                 break;
             }

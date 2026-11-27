@@ -7,7 +7,7 @@ extern void Unit_GetTilePosition(s32, u8 *, u8 *);
 extern void Map_GetCursorTile(u8 *, u8 *);
 extern void UiWindow_HideSharedMessageWindow(s32);
 extern void Battle_SetUnitSelectionEnabled(s32);
-extern void func_020a0798(s32);
+extern void MapCursor_SetMode(s32);
 extern void PartyMenu_StartOverlayTaskIfAbsent(s32, s32);
 s32 ScriptBuiltin_OpenPartyMenuForUnit(S *s)
 {
@@ -18,7 +18,7 @@ s32 ScriptBuiltin_OpenPartyMenuForUnit(S *s)
     Map_GetCursorTile(&b1, &b0);
     UiWindow_HideSharedMessageWindow(0);
     Battle_SetUnitSelectionEnabled(0);
-    func_020a0798(4);
+    MapCursor_SetMode(4);
     PartyMenu_StartOverlayTaskIfAbsent(a, 1);
     return 2;
 }

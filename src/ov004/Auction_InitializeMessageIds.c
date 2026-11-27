@@ -2,13 +2,13 @@
 
 typedef struct { u32 a; u8 *p; u8 *q; } G;
 extern G gAuction;
-extern s32 func_020e8a70(s32);
+extern s32 Auction_GetAssignmentGroupFlagMaskOne(s32);
 
 void Auction_InitializeMessageIds(s32 a)
 {
     u16 baseMessageId;
     *(u16 *)(gAuction.q + 0x8d00 + 0xa0) = 0xabea;
-    if (func_020e8a70(a) == 0) {
+    if (Auction_GetAssignmentGroupFlagMaskOne(a) == 0) {
         baseMessageId = 0xabe9;
         *(u16 *)(gAuction.q + 0x8d00 + 0x9e) = baseMessageId;
         *(u16 *)(gAuction.q + 0x8d00 + 0xa2) = baseMessageId + 2;

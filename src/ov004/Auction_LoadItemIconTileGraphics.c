@@ -13,8 +13,8 @@ typedef struct {
 } S;
 
 extern u8 gAuction[];
-extern u8 *func_020e89a0(void);
-extern s32 func_020e8a70(s32);
+extern u8 *Auction_GetSavedState(void);
+extern s32 Auction_GetAssignmentGroupFlagMaskOne(s32);
 extern u8 *Mem_AllocFromHeap(s32, s32, s32, s32);
 extern s32 ItemIcon_StartTextureRead(void *, u32);
 extern s32 ItemIcon_PollLoads(void);
@@ -31,8 +31,8 @@ void Auction_LoadItemIconTileGraphics(Arg *task, s32 idx)
     u8 *configData;
     u8 *stagingBuffer;
     u8 iconPixels[0x80];
-    configData = func_020e89a0();
-    if (func_020e8a70(idx) == 0) return;
+    configData = Auction_GetSavedState();
+    if (Auction_GetAssignmentGroupFlagMaskOne(idx) == 0) return;
     stagingBuffer = Mem_AllocFromHeap(6, 0x200, 3, 1);
     iconIndex = 0;
     inputIndex = iconIndex;

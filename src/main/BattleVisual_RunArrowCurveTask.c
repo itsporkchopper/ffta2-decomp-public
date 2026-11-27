@@ -16,7 +16,7 @@ extern I3 *BattleVisual_GetArrowOrientationIndex(I3 *a, I3 *b);
 extern s32 BattleVisual_StepArrowOrientation(s32 a, s32 b);
 extern void Battle_ClearArrowCardInstances(void);
 extern void Battle_AppendProjectedArrowCard(s32 a, s32 b, s32 c, u32 d, u32 e, u32 f);
-extern ArrowUnitLinkAccess *func_0207b998(ArrowActionContextAccess *f);
+extern ArrowUnitLinkAccess *Battle_GetPrimaryActionUnitList(ArrowActionContextAccess *f);
 extern ArrowUnitLinkAccess *Battle_GetAlternateActionUnitList(ArrowActionContextAccess *f);
 extern u32 UnitActor_FindByUnit(void *a, u32 b);
 extern u32 Unit_GetProperty(u32 a, u32 b);
@@ -97,7 +97,7 @@ body:
     t = t + visualState->curve->parameterStep;
 cond:
     if (t < visualState->curve->parameterLimit) goto body;
-    unitLink = func_0207b998(visualState->actionContext);
+    unitLink = Battle_GetPrimaryActionUnitList(visualState->actionContext);
     if (visualState->actionContext->h2c & 2) {
         if (!visualState->b3) {
             actor = UnitActor_FindByUnit(visualState->battleContext + 0x1b8 + 0x9c00, *(u32 *)((u8 *)unitLink + 0x10));

@@ -51,7 +51,7 @@ extern s32 UiWindow_CreateSegmentedTextSequenceHost(s32, u16 *, s32);
 extern s32 ResourceLoad_GetFilePayloadByKey(s32, const char *);
 extern s32 UiWindow_CreateEntryResultsList(u16, s32, s32);
 extern void MenuWidget_ApplyEntryGroupStateSaveOperationsThunk(u16);
-extern X *func_020cb288(u16);
+extern X *SystemData_GetMenuEntryDefinition(u16);
 extern u16 *SystemData_GetEntryResourceRecord(u16);
 extern s32 UiWindow_CreateEntryUnitGrowthResultsWindow(u16, s32, s32, s32, s32, s32);
 extern s32 MenuWidget_CollectFilteredEntryIdsThunk(s32, u16 *, s32);
@@ -148,7 +148,7 @@ void UiWindow_EnterEntryResultFlowState(W *self, s32 st)
         break;
     case 10: {
         u16 h = self->arr[self->b7e];
-        X *x = func_020cb288(h);
+        X *x = SystemData_GetMenuEntryDefinition(h);
         u16 *p = SystemData_GetEntryResourceRecord(h);
         s32 b = x->b5e;
         s32 s = ResourceLoad_GetFilePayloadByKey(self->fb4, gUiWindowEntryResultGrowthLayoutKeyStorage);
@@ -162,7 +162,7 @@ void UiWindow_EnterEntryResultFlowState(W *self, s32 st)
         self->fac = UiWindow_CreateEntryResultsList(self->h98, 1, ResourceLoad_GetFilePayloadByKey(self->fb4, gUiWindowFinalEntryResultsLayoutKeyStorage));
         break;
     case 14:
-        if (func_020cb288(self->h98)->b2b != 0) {
+        if (SystemData_GetMenuEntryDefinition(self->h98)->b2b != 0) {
             *(u32 *)&self->fl |= 8;
             self->cnt = 10;
         }

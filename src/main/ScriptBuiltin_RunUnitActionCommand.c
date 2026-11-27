@@ -31,7 +31,7 @@ extern void UnitActor_QueueAnimationWaitByUnit(s32);
 extern s32 UnitActor_IsQueueEmptyByUnit(s32, s32);
 extern void Unit_SetFlag(s32, s32, s32);
 extern s32 Unit_GetProperty(s32, s32);
-extern s32 func_020adbe4(void);
+extern s32 MenuGraphics_GetUnitStripState(void);
 extern void MenuGraphics_ReloadCachedUnitResources(void);
 extern void UnitActor_QueueStateAnimationByUnit(s32, s32, s32);
 extern s32 Unit_GetNthWeapon(s32, s32);
@@ -119,7 +119,7 @@ B:
         if (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a) == 0) goto b1;
         Unit_SetFlag(a, 2, 0);
         *(s16 *)(a + 0x34) = Unit_GetProperty(a, 0x1e);
-        if (func_020adbe4() != 0) {
+        if (MenuGraphics_GetUnitStripState() != 0) {
             MenuGraphics_ReloadCachedUnitResources();
         }
         UnitActor_QueueStateAnimationByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a, 0);

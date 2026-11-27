@@ -2,7 +2,7 @@
 typedef struct { u8 pad[8]; u32 f8; u8 pad2[0x10]; void *f1c; } O;
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void Graphics_ConfigureScreenFadeFromDescriptor(void *p);
-extern s32 func_0208a5a4(u32 a);
+extern s32 Graphics_QueryScreenFadeComplete(u32 a);
 #pragma opt_lifetimes off
 #pragma opt_propagation off
 
@@ -22,8 +22,8 @@ s32 EventScript_OpConfigureAndWaitScreenFade(O *o, u8 *p)
     s.c = c;
     s.d = d;
     Graphics_ConfigureScreenFadeFromDescriptor(&s);
-    if (func_0208a5a4(a) != 0) return 0x10;
-    o->f1c = (void *)func_0208a5a4;
+    if (Graphics_QueryScreenFadeComplete(a) != 0) return 0x10;
+    o->f1c = (void *)Graphics_QueryScreenFadeComplete;
     o->f8 = a;
     return 0x16;
 }

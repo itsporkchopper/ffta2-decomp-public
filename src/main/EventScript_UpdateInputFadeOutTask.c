@@ -6,7 +6,7 @@ extern s32 Pad_GetPressed(void);
 extern u32 Touch_GetFlags(void);
 extern void NNS_SndSetMasterVolume(s32 a);
 extern void GXx_SetMasterBrightness_(s32 a, s32 b);
-extern void func_020894f8(s32 a);
+extern void EventScript_SetSceneMode(s32 a);
 extern void Battle_StartWorkerPauseTask(void);
 extern void EfxPool_RequestSharedResourceCleanup(void);
 extern BOOL EventMessage_IsSegmentedTextPanelTaskAbsent(void);
@@ -38,7 +38,7 @@ void EventScript_UpdateInputFadeOutTask(R *r)
         }
         data_0212eff8.f0 = 1;
         if (data_0212eff8.f14 != 0) {
-            func_020894f8(0);
+            EventScript_SetSceneMode(0);
             o->st = 4;
             return;
         }
@@ -50,7 +50,7 @@ void EventScript_UpdateInputFadeOutTask(R *r)
         if (EventMessage_IsSegmentedTextPanelTaskAbsent() == 0) return;
         if (Battle_IsWorkerPauseTaskAbsent() == 0) return;
         if (EfxPool_PollSharedResourceCleanup() == 0) return;
-        func_020894f8(0);
+        EventScript_SetSceneMode(0);
         o->st = 4;
         return;
     case 4:

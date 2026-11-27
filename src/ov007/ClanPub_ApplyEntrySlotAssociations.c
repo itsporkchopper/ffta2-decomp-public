@@ -27,7 +27,7 @@ typedef struct Sx {
 } Sx;
 
 extern void ClanPub_AssociateSlotObjectsWithEntry(u32 id, u32 *p, u32 n);
-extern void func_ov007_02134040(Sx *a);
+extern void ClanPub_RequestSelectedEntryUnitSelection(Sx *a);
 
 #pragma opt_strength_reduction off
 void ClanPub_ApplyEntrySlotAssociations(Sx *a, s32 flag)
@@ -46,6 +46,6 @@ cond:
     if (flag == 0) {
         return;
     }
-    func_ov007_02134040(a);
+    ClanPub_RequestSelectedEntryUnitSelection(a);
 }
 #pragma opt_strength_reduction reset

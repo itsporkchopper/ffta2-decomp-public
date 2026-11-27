@@ -1,10 +1,10 @@
 #include "types.h"
 
-extern u8 *func_020cb288(void);
+extern u8 *SystemData_GetMenuEntryDefinition(void);
 
 u32 func_ov007_021364c0(void)
 {
-    u8 *p = func_020cb288();
+    u8 *p = SystemData_GetMenuEntryDefinition();
     if (p == 0) {
         return 0;
     }

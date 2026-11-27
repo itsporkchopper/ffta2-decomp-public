@@ -50,11 +50,11 @@ typedef struct {
 
 extern u8 *gWorldMap;
 
-extern u32 func_020e89a0(void);
+extern u32 Auction_GetSavedState(void);
 extern void WorldMap_SetMenuButtonVisible(u32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern s32 Msg_GetString(s32, void *, void *);
-extern u16 func_020d3a5c(void);
+extern u16 EventScript_GetSavedEventState(void);
 extern u8 SaveData_GetByteVariable(u32);
 extern u8 *func_020cb7a8(s32);
 extern s32 func_020cad30(u32);
@@ -100,7 +100,7 @@ void WorldMap_RunNodeMenu(Self *self, u32 unused, Fl *p)
     u8 *r7;
     s32 k;
 
-    z = (Z *)func_020e89a0();
+    z = (Z *)Auction_GetSavedState();
     a = -1;
     buf = gWorldMap + 0xb4;
     buf += 0x8800;
@@ -141,7 +141,7 @@ void WorldMap_RunNodeMenu(Self *self, u32 unused, Fl *p)
         w.cnt++;
     }
     if (p->f2) {
-        tick = func_020d3a5c();
+        tick = EventScript_GetSavedEventState();
         r5 = SaveData_GetByteVariable(0x16);
         i = 0;
         goto lc;
@@ -176,7 +176,7 @@ void WorldMap_RunNodeMenu(Self *self, u32 unused, Fl *p)
     w.b1b = 0;
     buf[0] = w.cnt;
     h = Obj_CreateListWindow(&w, buf);
-    if (func_020d3a5c() < 0x5a && k >= 0) Obj_DisableChoiceById(h, k & 0xff);
+    if (EventScript_GetSavedEventState() < 0x5a && k >= 0) Obj_DisableChoiceById(h, k & 0xff);
     if (func_0201d61c() != 0 && k >= 0) Obj_DisableChoiceById(h, k & 0xff);
     Obj_GetRectById(h, &rr);
     Obj_TranslateById(h, 0, (s16)(u16)(0x58 - (rr.b6 / 2)));
@@ -218,7 +218,7 @@ void WorldMap_RunNodeMenu(Self *self, u32 unused, Fl *p)
         }
         if (e == i) {
             WorldMap_RunScreenFade(self, 1);
-            if (z->b0 == 0 && func_020d3a5c() == 0x172) {
+            if (z->b0 == 0 && EventScript_GetSavedEventState() == 0x172) {
                 WorldMap_ResetAuctions();
                 z->b0 = 1;
                 z->ba1 |= 8;

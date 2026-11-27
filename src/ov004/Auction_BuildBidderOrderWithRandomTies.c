@@ -6,8 +6,8 @@ typedef struct { u32 a; u32 b; u8 *p; } G;
 extern G gAuction;
 extern s8 data_021318a6;
 extern int func_020e88e8(int);
-extern u32 func_020e89b4(s32);
-extern u32 func_020e8a70(s32);
+extern u32 Auction_GetAssignmentGroupIndex(s32);
+extern u32 Auction_GetAssignmentGroupFlagMaskOne(s32);
 extern int func_020e8b6c(void);
 extern u32 Rand_NextU32(s32);
 extern void Auction_SwapBidderOrderEntries(void *, int, int);
@@ -30,7 +30,7 @@ void Auction_BuildBidderOrderWithRandomTies(void)
 
     bidderOrder = (T *)(gAuction.p + 0x124 + 0x800);
     priorityBidderId = func_020e88e8(data_021318a6);
-    if (func_020e8a70(func_020e89b4(data_021318a6)) != 0) priorityBidderId = 0x20;
+    if (Auction_GetAssignmentGroupFlagMaskOne(Auction_GetAssignmentGroupIndex(data_021318a6)) != 0) priorityBidderId = 0x20;
     i = 0;
     goto init_test;
 init_body:

@@ -27,7 +27,7 @@ typedef struct {
     u16 h1aa;
 } O;
 
-extern u32 data_0211dee8[];
+extern u32 gUiWindowSharedTextChoiceAndSequenceStorage[];
 extern void UiWindow_CreateAndOpenResourceRequestDisplay();
 extern u32 EventAudio_GetPlayer(s32 v);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
@@ -43,8 +43,8 @@ void UiWindow_BuildGameOverSequence(O *o)
     u32 t;
 
     MI_CpuFill8(q, 0, 0x20);
-    q->f0 = data_0211dee8[0x12];
-    q->f4 = data_0211dee8[0x13];
+    q->f0 = gUiWindowSharedTextChoiceAndSequenceStorage[0x12];
+    q->f4 = gUiWindowSharedTextChoiceAndSequenceStorage[0x13];
     q->f1c = o;
     r = &o->r;
     r->b0 = 0;

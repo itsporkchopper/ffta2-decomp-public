@@ -32,12 +32,12 @@ typedef struct { s32 f0; s32 f4; s32 f8; } Msg;
 
 extern struct { u8 pad[0x38]; O *f38; } gUiWindows;
 extern const char gUiWindowMessageIndexSelectionLoadDescriptors[];
-extern const u8 data_0211b114[];
-extern const u16 data_0211b030[];
+extern const u8 gUiWindowMessageIndexSelectionRestrictedIndicesStorage[];
+extern const u16 gUiWindowMessageIndexSelectionRestrictedSceneResourceEntryIdsStorage[];
 extern char abs_000007cd[];
 extern char abs_00000171[];
 extern void MI_CpuCopy8(s32, void *, s32);
-extern s32 func_020f63dc(void);
+extern s32 MenuWidget_PassesMessageIndexSelectionGroupGate(void);
 extern s32 SaveData_GetFlag(s32);
 extern s32 ResourceLoad_Start(const char *, s32, O *);
 extern void UiObj_SetRect(O *, s32, s32, s32, s32);
@@ -70,7 +70,7 @@ s32 UiWindow_HandleMessageIndexSelectionMessage(O *o, Msg *m)
         o->st2 = 0;
         o->fc8 = 0;
         o->fd0 = 0;
-        if (func_020f63dc() == 0) {
+        if (MenuWidget_PassesMessageIndexSelectionGroupGate() == 0) {
             ((B1 *)&o->fc8)->f = 1;
         }
         if (SaveData_GetFlag((s32)abs_000007cd) != 0) {
@@ -203,7 +203,7 @@ s32 UiWindow_HandleMessageIndexSelectionMessage(O *o, Msg *m)
         i = 0;
         goto c1;
     b1:
-        if (data_0211b114[i] == o->b80[m->f4]) goto e1;
+        if (gUiWindowMessageIndexSelectionRestrictedIndicesStorage[i] == o->b80[m->f4]) goto e1;
         i++;
     c1:
         if (i < 3) goto b1;
@@ -212,7 +212,7 @@ s32 UiWindow_HandleMessageIndexSelectionMessage(O *o, Msg *m)
         i = 0;
         goto c2;
     b2:
-        if (data_0211b030[i] == EventScript_GetSceneResourceEntryId()) out[1] = 1;
+        if (gUiWindowMessageIndexSelectionRestrictedSceneResourceEntryIdsStorage[i] == EventScript_GetSceneResourceEntryId()) out[1] = 1;
         i++;
     c2:
         if (i < 1) goto b2;

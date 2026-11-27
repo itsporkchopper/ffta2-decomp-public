@@ -6,7 +6,7 @@ typedef struct { u8 b0 : 1; u8 b1 : 1; u8 b2 : 1; u8 b3 : 1; u8 b4 : 1; u8 b5 : 
 extern u8 *gAuctionSub;
 extern s8 gAuctionOutcomeSequencePending;
 extern s8 gAuctionSubInitialBranchEntered;
-extern u8 *func_020e89a0(void);
+extern u8 *Auction_GetSavedState(void);
 extern u16 *Scene_GetPreviousState(void);
 extern void AuctionSub_Initialize(O *);
 extern void AuctionSub_InitializeTypeValueRows(void);
@@ -35,7 +35,7 @@ extern void SaveData_SetFlag(s32, s32);
 s32 AuctionSub_Main(O *obj)
 {
     s32 st;
-    u8 *p8 = func_020e89a0();
+    u8 *p8 = Auction_GetSavedState();
     u16 *p4 = Scene_GetPreviousState();
     u8 *sv;
 

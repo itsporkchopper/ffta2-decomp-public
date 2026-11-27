@@ -2,11 +2,11 @@
 
 extern void Efx_InitializeSceneRuntime(void);
 extern void EventScript_RequestQueueStart(void);
-extern void func_020894f8(s32 a);
+extern void EventScript_SetSceneMode(s32 a);
 
 void EventScript_StartSceneQueue(void)
 {
     Efx_InitializeSceneRuntime();
     EventScript_RequestQueueStart();
-    func_020894f8(9);
+    EventScript_SetSceneMode(9);
 }

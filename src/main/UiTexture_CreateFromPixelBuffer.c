@@ -6,7 +6,7 @@ typedef struct { s32 f0; s32 f4; u8 f8; u8 f9; u8 fa; u8 fb; u8 fc; u8 pad[3]; s
 extern T *UiTexture_FindByName(s32);
 extern T *UiTexture_ReserveCacheEntry(s32);
 extern E *UiResource_GetFreeLoadRequest(void);
-extern void func_020a3250(T *, s32, u32);
+extern void UiTexture_PrepareDataAndQueueUploads(T *, s32, u32);
 T *UiTexture_CreateFromPixelBuffer(W *src, s32 a, s32 name, u8 c) {
     T *t = UiTexture_FindByName(name);
     E *e;
@@ -26,7 +26,7 @@ T *UiTexture_CreateFromPixelBuffer(W *src, s32 a, s32 name, u8 c) {
     ((u8 *)t)[7] = 0;
     t->fc |= 0x10;
     t->fc &= ~4;
-    func_020a3250(e->f14, a, e->fc);
+    UiTexture_PrepareDataAndQueueUploads(e->f14, a, e->fc);
     t->f18 = e;
     return t;
 }

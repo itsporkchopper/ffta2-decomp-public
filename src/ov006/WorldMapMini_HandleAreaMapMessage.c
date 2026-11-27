@@ -39,7 +39,7 @@ typedef struct WorldMapMiniAreaMapObjectView {
 extern WorldMapMiniAreaMapStateView *data_ov006_02136200;
 extern u16 data_ov006_02136100;
 extern s8 data_021318a6;
-extern WorldMapMiniAreaGroupSourceView *func_020e89a0(void);
+extern WorldMapMiniAreaGroupSourceView *Auction_GetSavedState(void);
 extern WorldMapMiniLayoutGeometryView *UiElements_BuildFromLayout(void *, u32, s32, WorldMapMiniAreaMapObjectView *);
 extern void UiObj_SetRect(WorldMapMiniAreaMapObjectView *, s32, s32, u32, u32);
 extern void UiObj_SetDrawPriority(WorldMapMiniAreaMapObjectView *, s32);
@@ -60,7 +60,7 @@ extern s32 Stub_ReturnZero(WorldMapMiniAreaMapObjectView *, s32);
 s32 WorldMapMini_HandleAreaMapMessage(WorldMapMiniAreaMapObjectView *self, u32 *message)
 {
     WorldMapMiniAreaGroupSourceView *worldData;
-    worldData = func_020e89a0();
+    worldData = Auction_GetSavedState();
     switch (message[0]) {
     case 1: {
         WorldMapMiniLayoutGeometryView *geometry;

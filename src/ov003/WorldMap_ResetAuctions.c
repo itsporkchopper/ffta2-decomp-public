@@ -22,9 +22,9 @@ typedef struct {
 
 extern u8 gAuctionOutcomeSequencePending;
 extern u8 gAuctionSubInitialBranchEntered;
-extern G *func_020e89a0(void);
+extern G *Auction_GetSavedState(void);
 extern u8 func_020e88e8(s32);
-extern u32 func_020d3a5c(void);
+extern u32 EventScript_GetSavedEventState(void);
 extern E *func_020cb7a8(s32);
 extern s32 func_020cad30(s32);
 extern void WorldMap_RollAuctionRewards(E *, s32);
@@ -39,7 +39,7 @@ void WorldMap_ResetAuctions(void)
     s32 i;
     s32 j;
 
-    g = func_020e89a0();
+    g = Auction_GetSavedState();
     g->f9c &= ~2;
     g->f9c &= ~4;
     g->f9c &= ~8;
@@ -67,7 +67,7 @@ c3:
     j++;
 c2:
     if (j < 8) goto b2;
-    n = func_020d3a5c();
+    n = EventScript_GetSavedEventState();
     i = 0;
     goto c4;
 b4:

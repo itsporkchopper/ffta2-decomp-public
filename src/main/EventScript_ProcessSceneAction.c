@@ -9,7 +9,7 @@ extern void SaveData_GetByteVariable(s32);
 extern u32 MenuWidget_FindFirstEntryMappedToValueIncludingOverrides(void);
 extern void EventScript_ResetSceneLocalVariablesAndFlags(void);
 extern s32 SystemData_GetEntryResourceRecord(u32);
-extern s32 func_020cb288(u32);
+extern s32 SystemData_GetMenuEntryDefinition(u32);
 extern void EventScript_ResetAndSelectSceneResources(u32, s32, s32);
 extern void EventScript_SetSavedEventFileIndexThunk(s32);
 extern s32 EventScript_LoadResourcesFromSavedSelection(s32);
@@ -47,7 +47,7 @@ L1:
     if (r5 != 0xffff) {
         EventScript_ResetSceneLocalVariablesAndFlags();
         r4 = SystemData_GetEntryResourceRecord(r5);
-        EventScript_ResetAndSelectSceneResources(r5, r4, func_020cb288(r5));
+        EventScript_ResetAndSelectSceneResources(r5, r4, SystemData_GetMenuEntryDefinition(r5));
         EventScript_SetSavedEventFileIndexThunk(0x60);
         if (EventScript_LoadResourcesFromSavedSelection(1) == 0) return 0;
         EventScript_RunIndexedProgramUntilYield(a);

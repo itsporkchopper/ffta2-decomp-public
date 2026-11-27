@@ -17,7 +17,7 @@ typedef struct {
 } G;
 
 extern G gMenuUnitListRuntimeHeader;
-extern s32 func_0208ac10(void);
+extern s32 PartyMenu_GetEntryMode(void);
 extern u32 Unit_GetProperty(void *, s32);
 extern void SpriteAnim_DetachInstance(void *, void *);
 extern void SpriteAnim_Release(void *, void *);
@@ -34,7 +34,7 @@ void MenuUnitSprite_ReleaseEntryAnimation(Self *self) {
         SpriteAnim_Release(g->p10, self->p58);
         self->p58 = 0;
     }
-    r = func_0208ac10();
+    r = PartyMenu_GetEntryMode();
     if (r != 0 && (u8)(r + 0xfc) > 1) return;
     if (fl(self->p0, 0x200)) return;
     if (!fl(self->p0, 0x2000)) return;

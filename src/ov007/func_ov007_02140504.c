@@ -6,7 +6,7 @@ typedef struct { u32 x; void *p; u32 y; } B;
 
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 UiObj_Create(u32 a, u32 b, void *c, void *d);
-extern void func_ov007_02140258();
+extern void MenuWidget_HandleListHostMessage();
 
 u32 func_ov007_02140504(u32 a, Fl *e)
 {
@@ -19,5 +19,5 @@ u32 func_ov007_02140504(u32 a, Fl *e)
         s.fl.f1 = e->f1;
     }
     t.p = &s;
-    return UiObj_Create(0, 0x9c, func_ov007_02140258, &t);
+    return UiObj_Create(0, 0x9c, MenuWidget_HandleListHostMessage, &t);
 }

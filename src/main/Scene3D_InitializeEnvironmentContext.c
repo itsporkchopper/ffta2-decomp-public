@@ -31,7 +31,7 @@ typedef struct {
     u8 f44, f45, f46, f47;
 } Dummy;
 
-extern G0 *data_021315e4;
+extern G0 *gScene3DEnvironmentContextPointerStorage;
 extern void MI_CpuFill8(void *, s32, s32);
 extern void Color_ResetRgbaToWhite(void *);
 extern s32 Map_GetViewBounds(void *);
@@ -46,36 +46,36 @@ BOOL Scene3D_InitializeEnvironmentContext(void *a, Tab *t, Key *k)
     Ent *e;
     s32 n;
 
-    data_021315e4 = a;
+    gScene3DEnvironmentContextPointerStorage = a;
     MI_CpuFill8(a, 0, 0x98);
     i = 0;
     z = 0;
-    *(Tab **)data_021315e4 = t;
-    ((u8 *)data_021315e4)[0x44] = 0;
+    *(Tab **)gScene3DEnvironmentContextPointerStorage = t;
+    ((u8 *)gScene3DEnvironmentContextPointerStorage)[0x44] = 0;
     goto c0;
 b0:
-    s = &data_021315e4->sl[i];
+    s = &gScene3DEnvironmentContextPointerStorage->sl[i];
     s->f8 = z;
     Color_ResetRgbaToWhite(s->pc);
     s->b6 = 0x1f;
     i++;
 c0:
     if (i < 2) goto b0;
-    data_021315e4->flags |= 0x20;
-    data_021315e4->flags |= 0x40;
-    data_021315e4->f38 = 0xff;
-    if (Map_GetViewBounds((u8 *)data_021315e4 + 4) == 0) {
-        data_021315e4->h4 = 0x100;
-        data_021315e4->h6 = 0;
-        data_021315e4->h8 = 0x300;
-        data_021315e4->ha = 0x200;
+    gScene3DEnvironmentContextPointerStorage->flags |= 0x20;
+    gScene3DEnvironmentContextPointerStorage->flags |= 0x40;
+    gScene3DEnvironmentContextPointerStorage->f38 = 0xff;
+    if (Map_GetViewBounds((u8 *)gScene3DEnvironmentContextPointerStorage + 4) == 0) {
+        gScene3DEnvironmentContextPointerStorage->h4 = 0x100;
+        gScene3DEnvironmentContextPointerStorage->h6 = 0;
+        gScene3DEnvironmentContextPointerStorage->h8 = 0x300;
+        gScene3DEnvironmentContextPointerStorage->ha = 0x200;
     }
     i = 0;
-    data_021315e4->h10 = data_021315e4->h4;
-    data_021315e4->h12 = data_021315e4->h6;
-    data_021315e4->h14 = data_021315e4->h8;
-    data_021315e4->h16 = data_021315e4->ha;
-    data_021315e4->f47 = i;
+    gScene3DEnvironmentContextPointerStorage->h10 = gScene3DEnvironmentContextPointerStorage->h4;
+    gScene3DEnvironmentContextPointerStorage->h12 = gScene3DEnvironmentContextPointerStorage->h6;
+    gScene3DEnvironmentContextPointerStorage->h14 = gScene3DEnvironmentContextPointerStorage->h8;
+    gScene3DEnvironmentContextPointerStorage->h16 = gScene3DEnvironmentContextPointerStorage->ha;
+    gScene3DEnvironmentContextPointerStorage->f47 = i;
     if (t == 0) {
         return i;
     }
@@ -87,7 +87,7 @@ b1:
     if (k->c == 0xff && e->g != 0xff) goto nx;
     if (e->g != 0xff && e->g != k->c) goto nx;
     if (e->a == k->a && e->b == k->b) {
-        ((u8 *)data_021315e4)[0x45] = i;
+        ((u8 *)gScene3DEnvironmentContextPointerStorage)[0x45] = i;
         goto done;
     }
 nx:
@@ -97,7 +97,7 @@ c1:
     if (i < n) goto b1;
 done:
     if (i >= t->n) goto out;
-    ((u8 *)data_021315e4)[0x44] = 1;
+    ((u8 *)gScene3DEnvironmentContextPointerStorage)[0x44] = 1;
     return 1;
 out:
     return 0;

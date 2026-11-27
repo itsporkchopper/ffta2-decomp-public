@@ -1,10 +1,10 @@
 #include "types.h"
 
 extern u16 *Scene_GetPreviousState(void);
-extern s32 func_0208ac10(void);
+extern s32 PartyMenu_GetEntryMode(void);
 extern void Scene_SetSharedUiMessageUnloadGate(s32);
 extern void Scene_StopRuntimeTasks(void);
-extern void func_02026e88(void);
+extern void Efx_ReleaseSceneRuntimeResources(void);
 extern void Scene_ReleaseUiResources(void);
 extern void Scene_ReleaseLoadedUiResources(void);
 extern void SystemData_FreeTable(s32);
@@ -17,18 +17,18 @@ extern void GraphicsHeap_Shutdown(void);
 void MenuUnitList_ReleaseSceneResources(void) {
     u16 *p = Scene_GetPreviousState();
     if (p[0] == 2 && p[1] == 0) {
-        if (func_0208ac10() == 4) {
+        if (PartyMenu_GetEntryMode() == 4) {
             Scene_SetSharedUiMessageUnloadGate(0);
         }
     }
     Scene_StopRuntimeTasks();
-    func_02026e88();
+    Efx_ReleaseSceneRuntimeResources();
     Scene_ReleaseUiResources();
     Scene_ReleaseLoadedUiResources();
-    if (func_0208ac10() == 5) {
+    if (PartyMenu_GetEntryMode() == 5) {
         SystemData_FreeTable(0xc);
     }
-    if (func_0208ac10() == 5) {
+    if (PartyMenu_GetEntryMode() == 5) {
         MsgGroup_Unload(0x32);
     }
     MsgGroup_Unload(0x34);

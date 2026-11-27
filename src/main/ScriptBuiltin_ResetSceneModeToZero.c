@@ -1,7 +1,7 @@
 #include "types.h"
-extern void func_020894f8(s32);
+extern void EventScript_SetSceneMode(s32);
 s32 ScriptBuiltin_ResetSceneModeToZero(void)
 {
-    func_020894f8(0);
+    EventScript_SetSceneMode(0);
     return 2;
 }

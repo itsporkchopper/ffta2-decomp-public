@@ -2,7 +2,7 @@
 #pragma opt_loop_invariants off
 
 extern u8 *gAuctionSub;
-extern u8 *func_020e89a0(void);
+extern u8 *Auction_GetSavedState(void);
 extern u8 *Auction_GetGroupRecord(s32);
 extern void AuctionSub_AddScaledValueSprites(s32, s32, u8 *, s32);
 
@@ -12,7 +12,7 @@ void AuctionSub_AddDetailValueSprites(void)
     s32 i;
     s32 n = 0;
     s32 base = *(s32 *)(gAuctionSub + 0x3e8);
-    q0 = func_020e89a0();
+    q0 = Auction_GetSavedState();
     i = 0;
     goto c1;
 b1:

@@ -3,8 +3,8 @@
 extern u8 gMenuWidgetGridContentChoiceTypeCodesStorage[];
 
 extern s32 MenuWidget_HasEntryMatchingFilter(s32);
-extern s32 func_ov007_02141c90(void);
-extern u32 func_020d3a5c(void);
+extern s32 MenuWidget_IsGridContentChoiceTypeOneAvailable(void);
+extern u32 EventScript_GetSavedEventState(void);
 extern s32 MenuWidget_HasTextContentMatchingFilter(s32);
 extern s32 MenuWidget_HasMessageImageMatchingFilter(s32);
 extern s32 ItemSelect_CollectOwnedItemsByCategory(s32, s32, s32);
@@ -51,12 +51,12 @@ body:
         }
         break;
     case 1:
-        if (func_ov007_02141c90() != 0) {
+        if (MenuWidget_IsGridContentChoiceTypeOneAvailable() != 0) {
             out[0] = 1;
         }
         break;
     case 2:
-        if (func_020d3a5c() >= 0x17c) {
+        if (EventScript_GetSavedEventState() >= 0x17c) {
             out[0] = 1;
         }
         break;

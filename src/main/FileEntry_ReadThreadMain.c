@@ -14,7 +14,7 @@ typedef struct {
 } Ent;
 
 extern u8 gFileEntryArchiveFile[];
-extern s8 data_02126194;
+extern s8 gFileEntryReadThreadStateAndPathHashSize;
 extern u8 gFileEntryQueue[];
 extern Ent gFileEntries[];
 extern s32 gFileEntryReadChunkSize;
@@ -52,7 +52,7 @@ body:
     o = gFileEntryArchiveFile;
     FS_SeekFile(o, e->f4 + e->f14, 0);
     for (;;) {
-        data_02126194 = 1;
+        gFileEntryReadThreadStateAndPathHashSize = 1;
         n = gFileEntryReadChunkSize;
         if (rem > n) {
             rem -= n;
@@ -61,11 +61,11 @@ body:
             rem = 0;
         }
         FS_ReadFile(o, src, n);
-        if (data_02126194 == 2) {
-            data_02126194 = 0;
+        if (gFileEntryReadThreadStateAndPathHashSize == 2) {
+            gFileEntryReadThreadStateAndPathHashSize = 0;
             AudioStream_YieldToThread();
         }
-        data_02126194 = 0;
+        gFileEntryReadThreadStateAndPathHashSize = 0;
         if (rem <= 0) {
             break;
         }

@@ -18,7 +18,7 @@ typedef struct {
     u32 w214;
 } Self;
 
-extern s32 func_0208ac10(void);
+extern s32 PartyMenu_GetEntryMode(void);
 extern void func_020b18e4(void *, s32);
 extern void UiElements_SetTextBufferSlotBlockCount(void *, s32);
 extern void UiElements_RebuildTextBuffers(void *);
@@ -30,7 +30,7 @@ void PartyMenu_RefreshConfiguredListWindow(Self *self) {
         self->f1d8(self);
     }
     if (self->o != 0) {
-        if (func_0208ac10() == 3) {
+        if (PartyMenu_GetEntryMode() == 3) {
             O *p = self->o ? self->o->p7c : 0;
             if (p != 0) {
                 func_020b18e4(p->x24, 1);
