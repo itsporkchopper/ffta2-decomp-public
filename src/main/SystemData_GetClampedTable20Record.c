@@ -2,7 +2,7 @@
 
 extern u8 *SystemData_GetTable(u32 id);
 
-u8 *func_020cb560(s32 idx)
+u8 *SystemData_GetClampedTable20Record(s32 idx)
 {
     u8 *t = SystemData_GetTable(20);
     if (t == 0) {

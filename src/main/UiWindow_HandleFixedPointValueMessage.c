@@ -27,7 +27,7 @@ typedef struct Gl {
 
 extern Gl gUiWindows;
 extern void *gUiWindowSharedStatusLayoutResource;
-extern Tbl data_0211b094;
+extern Tbl gUiWindowFixedPointValueTransitionPreset;
 
 extern Rec *UiElements_BuildFromLayout(void *p, void *g, s32 n, Obj *o);
 extern void UiObj_SetRect(Obj *o, s32 a, s32 b, s32 c, s32 d);
@@ -51,7 +51,7 @@ s32 UiWindow_HandleFixedPointValueMessage(Obj *self, s32 *msg)
         gUiWindows.f18 = self;
         self->f7e = 0;
         UiObj_SetRect(self, r->f4, r->f6, r->f8, r->fa);
-        t = data_0211b094;
+        t = gUiWindowFixedPointValueTransitionPreset;
         UiObj_ConfigureTransitions(self, &t);
         break;
     case 3:

@@ -4,7 +4,7 @@ typedef struct { u8 e[0x90]; B b[0x18]; } G;
 extern G *data_0213050c;
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
-s32 func_020ad8fc(u32 a) {
+s32 MenuGraphics_IsUnitStripExitMarkedOrAbsent(u32 a) {
     s32 i;
     i = 0;
     goto cond;

@@ -1,6 +1,6 @@
 #include "types.h"
 extern u32 *func_020a0c74(void);
-void func_020a0c28(void) {
+void SaveData_ClearMenuOptionFlags(void) {
     func_020a0c74();
     *func_020a0c74() &= ~1;
     *func_020a0c74() &= ~2;
