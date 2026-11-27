@@ -1,14 +1,14 @@
 #include "types.h"
 
 #pragma opt_strength_reduction off
-u32 BattleResult_HasDispelOperationOutcome(u8 *a, s32 n)
+u32 BattleResult_HasDispelOperationOutcome(u8 *results, s32 resultCount)
 {
-    s32 i = 0;
+    s32 resultIndex = 0;
     goto cond;
 body:
-    if (*(u32 *)(a + i * 0x2c) & 0x400) return 1;
-    i++;
+    if (*(u32 *)(results + resultIndex * 0x2c) & 0x400) return 1;
+    resultIndex++;
 cond:
-    if (i < n) goto body;
+    if (resultIndex < resultCount) goto body;
     return 0;
 }

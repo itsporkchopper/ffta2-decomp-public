@@ -1,24 +1,24 @@
 #include "types.h"
-typedef struct { u8 pad[4]; s16 id; } C;
+typedef struct { u8 pad[4]; s16 commandSerial; } EfxReleaseCommandSerialPrefixView;
 typedef struct {
-    u8 pad0[0x1dc]; u16 f1dc, f1de; u32 f1e0; u8 pad1[8];
-    u8 b0 : 2; u8 b2 : 1; u8 b3 : 1; u8 pad2 : 4;
+    u8 pad0[0x1dc]; u16 releaseFadeDurationTicks, releaseFadeRemainingTicks; u32 releaseFadeAlphaMultiplierFx12; u8 pad1[8];
+    u8 b0 : 2; u8 releaseOtherCommandsFadeActive : 1; u8 releaseMatchingCommandsFadeActive : 1; u8 pad2 : 4;
     u8 pad3[0xb];
-    s32 f1f8;
-} G;
-extern G *gEfxCurrentInstance;
+    s32 releaseSerial;
+} EfxOtherCommandReleaseInstanceView;
+extern EfxOtherCommandReleaseInstanceView *gEfxCurrentInstance;
 extern void EfxSequence_ReleaseCommandsExceptEntry(void *, void *);
 
-void EfxSequence_RequestReleaseOtherCommands(void *a, C *b, s32 c) {
-    if (a == 0 || b == 0) return;
-    if (c < 2) {
-        EfxSequence_ReleaseCommandsExceptEntry(a, b);
+void EfxSequence_RequestReleaseOtherCommands(void *sequenceContext, EfxReleaseCommandSerialPrefixView *retainedCommand, s32 fadeDurationTicks) {
+    if (sequenceContext == 0 || retainedCommand == 0) return;
+    if (fadeDurationTicks < 2) {
+        EfxSequence_ReleaseCommandsExceptEntry(sequenceContext, retainedCommand);
         return;
     }
-    gEfxCurrentInstance->b2 = 1;
-    gEfxCurrentInstance->b3 = 0;
-    gEfxCurrentInstance->f1f8 = b->id;
-    gEfxCurrentInstance->f1dc = c;
-    gEfxCurrentInstance->f1de = c;
-    gEfxCurrentInstance->f1e0 = 0x1000;
+    gEfxCurrentInstance->releaseOtherCommandsFadeActive = 1;
+    gEfxCurrentInstance->releaseMatchingCommandsFadeActive = 0;
+    gEfxCurrentInstance->releaseSerial = retainedCommand->commandSerial;
+    gEfxCurrentInstance->releaseFadeDurationTicks = fadeDurationTicks;
+    gEfxCurrentInstance->releaseFadeRemainingTicks = fadeDurationTicks;
+    gEfxCurrentInstance->releaseFadeAlphaMultiplierFx12 = 0x1000;
 }

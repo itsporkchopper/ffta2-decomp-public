@@ -7,7 +7,7 @@ extern Fl data_02130c64[];
 extern u32 ClanPub_HasValueInOtherEntries(u32);
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
-u32 func_020add1c(void) {
+u32 MenuGraphics_FindNextUnmarkedUnitStripUnit(void) {
     s32 i;
     s32 found;
     s32 v;

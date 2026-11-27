@@ -1,15 +1,15 @@
 #include "types.h"
 #pragma opt_strength_reduction off
-typedef struct { u32 pad[10]; u32 lo : 7; u32 f : 1; } E;
-s32 BattleResult_HasEquipmentRecoveryUse(E *o, s32 n)
+typedef struct { u32 pad[10]; u32 lo : 7; u32 equipmentRecoveryUseRecorded : 1; } BattleEquipmentRecoveryResultScanView;
+s32 BattleResult_HasEquipmentRecoveryUse(BattleEquipmentRecoveryResultScanView *results, s32 resultCount)
 {
-    s32 i = 0;
+    s32 resultIndex = 0;
     goto cond;
 body:
-    if (o[i].f) return 1;
-    i++;
+    if (results[resultIndex].equipmentRecoveryUseRecorded) return 1;
+    resultIndex++;
 cond:
-    if (i < n) goto body;
+    if (resultIndex < resultCount) goto body;
     return 0;
 }
 #pragma opt_strength_reduction reset

@@ -1,62 +1,62 @@
 #pragma opt_propagation off
 #pragma opt_lifetimes off
 #include "types.h"
-typedef struct { s32 a; s32 b; } P;
-typedef struct { u8 pad[0x4d0]; u8 pad4 : 4; u8 b4 : 1; u8 f4d1; } X;
-typedef struct { u8 pad0[0x10]; u8 *d; u8 pad1[0x250 - 0x14]; s32 f250; P p[2]; } O;
-extern s32 EfxElement_InitializeCommonState(O *o, void *a, s32 b);
-extern void EfxElement_UpdateMeshCurvesAndTransform(O *o);
-extern s32 Rand_NextBelow(s32 a);
-extern s32 Rand_NextBelowForEffects(s32 n);
+typedef struct { s32 firstTextureParameterOffset; s32 secondTextureParameterOffset; } EfxMeshComponentTextureParameterOffsetPair;
+typedef struct { u8 pad[0x4d0]; u8 pad4 : 4; u8 useSelectedMeshForComponents : 1; u8 meshSelectionRandomBound; } EfxMeshInitializationSelectionView;
+typedef struct { u8 pad0[0x10]; u8 *elementResource; u8 pad1[0x250 - 0x14]; s32 meshResourceIndex; EfxMeshComponentTextureParameterOffsetPair componentTextureParameterOffsets[2]; } EfxMeshInitializationAccessView;
+extern s32 EfxElement_InitializeCommonState(EfxMeshInitializationAccessView *element, void *emittingNode, s32 emissionInputFx12);
+extern void EfxElement_UpdateMeshCurvesAndTransform(EfxMeshInitializationAccessView *element);
+extern s32 Rand_NextBelow(s32 rangeLimit);
+extern s32 Rand_NextBelowForEffects(s32 rangeLimit);
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
-s32 EfxElement_InitializeMesh(O *o, void *a, s32 b)
+s32 EfxElement_InitializeMesh(EfxMeshInitializationAccessView *element, void *emittingNode, s32 emissionInputFx12)
 {
-    u8 *pb;
+    u8 *secondTextureParameterBoundBase;
     s32 z1;
-    u8 *pa;
-    u8 *d;
-    s32 i;
-    s32 off;
-    if (EfxElement_InitializeCommonState(o, a, b) == 0) return 0;
-    EfxElement_UpdateMeshCurvesAndTransform(o);
-    d = o->d;
-    pa = d + 0x1fc;
-    pb = d + 0x200;
-    i = 0;
+    u8 *firstTextureParameterBoundBase;
+    u8 *elementResource;
+    s32 scanIndex;
+    s32 componentResourceByteOffset;
+    if (EfxElement_InitializeCommonState(element, emittingNode, emissionInputFx12) == 0) return 0;
+    EfxElement_UpdateMeshCurvesAndTransform(element);
+    elementResource = element->elementResource;
+    firstTextureParameterBoundBase = elementResource + 0x1fc;
+    secondTextureParameterBoundBase = elementResource + 0x200;
+    scanIndex = 0;
     z1 = 0;
     goto cond;
 body:
     {
-        off = i * 0xd8;
-        if (*(s32 *)(pa + off) == 0) o->p[i].a = z1;
-        else o->p[i].a = Rand_NextBelow(*(s32 *)(pa + off));
-        if (*(s32 *)(pb + off) == 0) o->p[i].b = 0;
-        else o->p[i].b = Rand_NextBelow(*(s32 *)(pb + off));
+        componentResourceByteOffset = scanIndex * 0xd8;
+        if (*(s32 *)(firstTextureParameterBoundBase + componentResourceByteOffset) == 0) element->componentTextureParameterOffsets[scanIndex].firstTextureParameterOffset = z1;
+        else element->componentTextureParameterOffsets[scanIndex].firstTextureParameterOffset = Rand_NextBelow(*(s32 *)(firstTextureParameterBoundBase + componentResourceByteOffset));
+        if (*(s32 *)(secondTextureParameterBoundBase + componentResourceByteOffset) == 0) element->componentTextureParameterOffsets[scanIndex].secondTextureParameterOffset = 0;
+        else element->componentTextureParameterOffsets[scanIndex].secondTextureParameterOffset = Rand_NextBelow(*(s32 *)(secondTextureParameterBoundBase + componentResourceByteOffset));
     }
-    i++;
+    scanIndex++;
 cond:
-    if (i < 2) {
+    if (scanIndex < 2) {
         z1 = 0;
         goto body;
     }
-    if (((X *)d)->b4) {
-        if (((X *)d)->f4d1 <= 1) {
-            o->f250 = 0;
+    if (((EfxMeshInitializationSelectionView *)elementResource)->useSelectedMeshForComponents) {
+        if (((EfxMeshInitializationSelectionView *)elementResource)->meshSelectionRandomBound <= 1) {
+            element->meshResourceIndex = 0;
         } else {
-            o->f250 = Rand_NextBelowForEffects(((X *)d)->f4d1);
-            if (*(s32 *)(d + 0x4e0 + o->f250 * 4) == 0) {
-                i = 0;
+            element->meshResourceIndex = Rand_NextBelowForEffects(((EfxMeshInitializationSelectionView *)elementResource)->meshSelectionRandomBound);
+            if (*(s32 *)(elementResource + 0x4e0 + element->meshResourceIndex * 4) == 0) {
+                scanIndex = 0;
                 goto c2;
 b2:
-                if (*(s32 *)(d + 0x4e0 + i * 4) != 0) {
-                    o->f250 = i;
+                if (*(s32 *)(elementResource + 0x4e0 + scanIndex * 4) != 0) {
+                    element->meshResourceIndex = scanIndex;
                     return 1;
                 }
-                i++;
+                scanIndex++;
 c2:
-                if (i < 0x20) goto b2;
-                o->f250 = 0;
+                if (scanIndex < 0x20) goto b2;
+                element->meshResourceIndex = 0;
             }
         }
     }

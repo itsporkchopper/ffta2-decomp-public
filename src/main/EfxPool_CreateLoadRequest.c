@@ -1,85 +1,85 @@
 #include "types.h"
 
-typedef struct N {
-    u32 idx : 6;
-    u32 mid : 22;
-    u32 f : 4;
-    u32 w4;
+typedef struct EfxPoolLoadRequestEntryView {
+    u32 slotIndex : 6;
+    u32 handleGeneration : 22;
+    u32 handleType : 4;
+    u32 resourceGroup;
     u32 pad8[3];
-    u16 h14;
-    u8 lo16 : 4;
+    u16 resourceId;
+    u8 state : 4;
     u8 hi16 : 4;
     u8 pad17;
-    struct N *next;
-    struct N *prev;
-    u8 b20;
+    struct EfxPoolLoadRequestEntryView *next;
+    struct EfxPoolLoadRequestEntryView *prev;
+    u8 sequenceResourceIndex;
     u8 pad21[3];
-    u32 w24;
-} N;
+    u32 resourceKind;
+} EfxPoolLoadRequestEntryView;
 
 typedef struct {
-    N t[16];
-    N *first;
-    N *last;
-    N *free;
-    u32 cnt;
-    u8 b290;
+    EfxPoolLoadRequestEntryView entries[16];
+    EfxPoolLoadRequestEntryView *activeHead;
+    EfxPoolLoadRequestEntryView *activeTail;
+    EfxPoolLoadRequestEntryView *freeHead;
+    u32 handleGenerationCounter;
+    u8 resourceLoadActive;
     u8 b291;
-} G;
+} EfxPoolLoadRequestStateView;
 
-extern G gEfxPoolEntryAndLoadStatePrefix;
+extern EfxPoolLoadRequestStateView gEfxPoolEntryAndLoadStatePrefix;
 extern u16 gEfxPoolResourceHeapOverrideIds[];
-extern s32 EfxPool_BeginResourceLoad(N *);
+extern s32 EfxPool_BeginResourceLoad(EfxPoolLoadRequestEntryView *);
 extern void ResourceHeap_EnsureAllocatedRegion(void);
 
-u32 EfxPool_CreateLoadRequest(u32 a0, u16 a1, u32 a2)
+u32 EfxPool_CreateLoadRequest(u32 resourceKind, u16 resourceId, u32 sequenceResourceIndex)
 {
-    N *n;
-    N *nx;
-    s32 i;
+    EfxPoolLoadRequestEntryView *entry;
+    EfxPoolLoadRequestEntryView *nextFreeEntry;
+    s32 heapOverrideResourceIndex;
     u32 v;
 
-    n = gEfxPoolEntryAndLoadStatePrefix.free;
-    if (n != 0) {
-        nx = n->next;
-        gEfxPoolEntryAndLoadStatePrefix.free = nx;
-        if (nx != 0) {
-            nx->prev = 0;
+    entry = gEfxPoolEntryAndLoadStatePrefix.freeHead;
+    if (entry != 0) {
+        nextFreeEntry = entry->next;
+        gEfxPoolEntryAndLoadStatePrefix.freeHead = nextFreeEntry;
+        if (nextFreeEntry != 0) {
+            nextFreeEntry->prev = 0;
         }
-        n->prev = gEfxPoolEntryAndLoadStatePrefix.last;
-        if (gEfxPoolEntryAndLoadStatePrefix.last != 0) {
-            gEfxPoolEntryAndLoadStatePrefix.last->next = n;
+        entry->prev = gEfxPoolEntryAndLoadStatePrefix.activeTail;
+        if (gEfxPoolEntryAndLoadStatePrefix.activeTail != 0) {
+            gEfxPoolEntryAndLoadStatePrefix.activeTail->next = entry;
         } else {
-            gEfxPoolEntryAndLoadStatePrefix.first = n;
+            gEfxPoolEntryAndLoadStatePrefix.activeHead = entry;
         }
-        gEfxPoolEntryAndLoadStatePrefix.last = n;
-        n->next = 0;
-        v = gEfxPoolEntryAndLoadStatePrefix.cnt + 1;
-        gEfxPoolEntryAndLoadStatePrefix.cnt = v;
-        n->mid = v;
-        n->h14 = a1;
-        n->w4 = 0;
-        n->lo16 = 0;
-        if (a2 == 0xff) {
-            a2 = 1;
+        gEfxPoolEntryAndLoadStatePrefix.activeTail = entry;
+        entry->next = 0;
+        v = gEfxPoolEntryAndLoadStatePrefix.handleGenerationCounter + 1;
+        gEfxPoolEntryAndLoadStatePrefix.handleGenerationCounter = v;
+        entry->handleGeneration = v;
+        entry->resourceId = resourceId;
+        entry->resourceGroup = 0;
+        entry->state = 0;
+        if (sequenceResourceIndex == 0xff) {
+            sequenceResourceIndex = 1;
         }
-        n->b20 = a2;
-        n->w24 = a0;
-        i = 0;
+        entry->sequenceResourceIndex = sequenceResourceIndex;
+        entry->resourceKind = resourceKind;
+        heapOverrideResourceIndex = 0;
         goto cond;
     body:
-        if (a1 == v) {
-            n->w24 = 5;
+        if (resourceId == v) {
+            entry->resourceKind = 5;
             ResourceHeap_EnsureAllocatedRegion();
         }
-        i++;
+        heapOverrideResourceIndex++;
     cond:
-        v = gEfxPoolResourceHeapOverrideIds[i];
+        v = gEfxPoolResourceHeapOverrideIds[heapOverrideResourceIndex];
         if (v != 0) goto body;
-        if (EfxPool_BeginResourceLoad(n) == 0) {
-            n->lo16 = 0;
+        if (EfxPool_BeginResourceLoad(entry) == 0) {
+            entry->state = 0;
         } else {
-            return *(u32 *)n;
+            return *(u32 *)entry;
         }
     }
     return 0;
