@@ -57,7 +57,7 @@ typedef struct ClanPubMessageRequestStorage {
 
 typedef struct ClanPubCompositeMenuCreateFlags { s32 b0 : 1; s32 b1 : 1; s32 pad : 30; } ClanPubCompositeMenuCreateFlags;
 
-extern u8 data_ov007_021421c8[];
+extern u8 gClanPubEntryEvaluationScaleOverrideTableStorage[];
 extern u32 gTextSubstitutionToken37Value;
 
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
@@ -99,12 +99,12 @@ u32 ClanPub_SetState(ClanPubStateAccess *window, u32 state)
     }
     switch (state) {
     case 2:
-        displayVariantModes[0] = data_ov007_021421c8[0xb4];
-        displayVariantModes[1] = data_ov007_021421c8[0xb5];
-        displayVariantModes[2] = data_ov007_021421c8[0xb6];
-        displayVariantModes[3] = data_ov007_021421c8[0xb7];
-        displayVariantModes[4] = data_ov007_021421c8[0xb8];
-        displayVariantModes[5] = data_ov007_021421c8[0xb9];
+        displayVariantModes[0] = gClanPubEntryEvaluationScaleOverrideTableStorage[0xb4];
+        displayVariantModes[1] = gClanPubEntryEvaluationScaleOverrideTableStorage[0xb5];
+        displayVariantModes[2] = gClanPubEntryEvaluationScaleOverrideTableStorage[0xb6];
+        displayVariantModes[3] = gClanPubEntryEvaluationScaleOverrideTableStorage[0xb7];
+        displayVariantModes[4] = gClanPubEntryEvaluationScaleOverrideTableStorage[0xb8];
+        displayVariantModes[5] = gClanPubEntryEvaluationScaleOverrideTableStorage[0xb9];
         MI_CpuFill8(&compositeFlags, 0, 4);
         compositeFlags.b1 = 1;
         r4 = MenuWidget_GetEntryDisplayVariant(window->entryId);

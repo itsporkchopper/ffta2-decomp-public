@@ -6,7 +6,7 @@ extern G gObjManager;
 extern Obj *Obj_FindById(s32 id);
 
 struct Obj { u8 pad0[0xc]; s32 type; u8 pad[0x350 - 0x10]; u32 : 1; u32 b1 : 1; };
-void func_02053e10(s32 id, u32 v)
+void Obj_SetTextAdvanceInputSuppressedById(s32 id, u32 v)
 {
     Obj *o = Obj_FindById(id);
     if (o == 0) return;

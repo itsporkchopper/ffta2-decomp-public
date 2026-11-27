@@ -1,7 +1,7 @@
 #include "types.h"
 
 typedef struct T3 { u8 a, b, c; } T3;
-extern T3 data_ov007_021421c8[];
+extern T3 gClanPubEntryEvaluationScaleOverrideTableStorage[];
 extern BOOL SaveData_GetByteVariable(u32 v);
 extern u32 _ffltu(u32 v);
 extern u32 _ffixu(u32 v);
@@ -9,7 +9,7 @@ extern u32 _fmul(u32 a, u32 b);
 
 u16 ClanPub_GetEntryEvaluationScale(u8 *a, u8 *b)
 {
-    u8 *d = (u8 *)data_ov007_021421c8;
+    u8 *d = (u8 *)gClanPubEntryEvaluationScaleOverrideTableStorage;
     s32 v = a[0x2e];
     u32 t = (d + (v % 10) * 3)[(u32)b];
     if (t != 0) {

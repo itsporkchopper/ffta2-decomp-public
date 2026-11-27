@@ -107,7 +107,7 @@ extern u32 Text_LoadInlineItemIcon(u32 a, u32 b);
 extern void Text_SetPrimaryArgument(u32 a);
 extern void Sound_PlayMenuExtEffect(u32 a);
 extern void Obj_TranslateById(u32 h, u32 a, u32 b);
-extern void func_02053e10(u32 h, u32 a);
+extern void Obj_SetTextAdvanceInputSuppressedById(u32 h, u32 a);
 extern ShopItemHelpWindowAccess *ItemMenu_CreateHelpPanel(void);
 extern ShopLinkedHelpWindowAccess *ItemMenu_CreateItemListMessageHost(void);
 extern void UiObj_ShowTree(void *p);
@@ -412,7 +412,7 @@ c10:
         Sound_PlayMenuExtEffect(0);
         itemMessageWindowId = MenuText_OpenMessageWindow(0xc35e, 0, -1, 0);
         Obj_TranslateById(itemMessageWindowId, 0, -0x20);
-        func_02053e10(itemMessageWindowId, 1);
+        Obj_SetTextAdvanceInputSuppressedById(itemMessageWindowId, 1);
         goto c11;
 b11:
         task->yieldCallback(1);
@@ -430,7 +430,7 @@ b12:
         task->yieldCallback(1);
 c12:
         if (MenuTransition_IsIdle() == 0) goto b12;
-        func_02053e10(itemMessageWindowId, 0);
+        Obj_SetTextAdvanceInputSuppressedById(itemMessageWindowId, 0);
         for (;;) {
             if (Obj_GetStateById(itemMessageWindowId) == 5) {
                 Text_ReleaseInlineItemIconResources(0);

@@ -4,7 +4,7 @@
 
 typedef struct {
     u8 p0[0xc]; s32 objectType; u8 p1[0x18c]; s32 choiceHitRects; u8 p2[4]; s32 windowStatus;
-    u8 p3[0xc8]; u32 b0 : 1; u32 b1 : 1; u32 b2 : 1; u32 b3 : 1; u32 isCurrent : 1; u32 b5 : 1; u32 closeSoundSuppressed : 1; u32 b7 : 1; u32 b8 : 1; u32 b9 : 1; u32 b10 : 1;
+    u8 p3[0xc8]; u32 b0 : 1; u32 updateEnabled : 1; u32 drawEnabled : 1; u32 timedTextPauseActive : 1; u32 isCurrent : 1; u32 b5 : 1; u32 closeSoundSuppressed : 1; u32 b7 : 1; u32 b8 : 1; u32 choiceConfirmSoundSuppressed : 1; u32 choiceCancelSoundSuppressed : 1;
 } WindowTextChoiceOwnerPrefix;
 
 typedef struct { s32 type; s16 argument; u8 rowIndex; u8 rowByteIndex; } WindowTextControlEntry;
@@ -21,20 +21,20 @@ struct WindowTextAndChoiceState {
     u32 ownsRemainingTextBuffer : 1; u32 textAdvanceInputSuppressed : 1; u32 choiceCancellationDisabled : 1; u32 cancelButtonAdvancesText : 1; u32 touchTextAdvanceDisabled : 1;
 };
 
-extern struct { u8 a; u8 pad; u16 b; } gObjTimedTextPauseEntryIndex;
+extern struct { u8 pausedControlEntryIndex; u8 pad; u16 b; } gObjTimedTextPauseEntryIndex;
 extern u32 Pad_GetPressed(void);
 extern void Pad_GetRepeat(void);
 extern u32 Touch_GetFlags(void);
-extern s32 Touch_GetPos(u8 *x, u8 *y);
-extern s32 HitRects_HasOtherHitAt(s32 a, u32 x, u32 y);
-extern s32 HitRects_FindAt(s32 h, u32 x, u32 y, s32 z);
-extern void Sound_PlayMenuEffect(s32 n);
-extern void Obj_SetCurrentById(s32 n);
-extern void HitRects_Register(s32 h);
-extern void HitRects_Unregister(s32 h);
-extern void Obj_SetTimedTextPauseFlag(WindowTextChoiceOwnerPrefix *o, s32 v);
+extern s32 Touch_GetPos(u8 *xOut, u8 *yOut);
+extern s32 HitRects_HasOtherHitAt(s32 excludedHitRects, u32 xPosition, u32 yPosition);
+extern s32 HitRects_FindAt(s32 hitRects, u32 xPosition, u32 yPosition, s32 flagMask);
+extern void Sound_PlayMenuEffect(s32 sequenceId);
+extern void Obj_SetCurrentById(s32 objectId);
+extern void HitRects_Register(s32 hitRects);
+extern void HitRects_Unregister(s32 hitRects);
+extern void Obj_SetTimedTextPauseFlag(WindowTextChoiceOwnerPrefix *window, s32 paused);
 extern s32 Text_GetWindowResumeRequest(void);
-extern void Text_SetWindowResumeRequest(s32 v);
+extern void Text_SetWindowResumeRequest(s32 resumeRequest);
 
 s32 Obj_StepWindowTextAndChoiceState(WindowTextAndChoiceState *textStateInput)
 {
@@ -88,7 +88,7 @@ s32 Obj_StepWindowTextAndChoiceState(WindowTextAndChoiceState *textStateInput)
                 textState->timer = controlEntry->argument;
                 controlEntry->argument = 0;
                 Obj_SetTimedTextPauseFlag(window, 1);
-                gObjTimedTextPauseEntryIndex.a = controlEntryIndex;
+                gObjTimedTextPauseEntryIndex.pausedControlEntryIndex = controlEntryIndex;
                 goto done;
             }
             break;
@@ -169,7 +169,7 @@ s32 Obj_StepWindowTextAndChoiceState(WindowTextAndChoiceState *textStateInput)
         textState->timer = -1;
         textState->state = 1;
         Obj_SetTimedTextPauseFlag(window, 0);
-        textState->controlEntries[gObjTimedTextPauseEntryIndex.a].argument = 0;
+        textState->controlEntries[gObjTimedTextPauseEntryIndex.pausedControlEntryIndex].argument = 0;
         break;
     case 8:
     s8:
@@ -212,7 +212,7 @@ s32 Obj_StepWindowTextAndChoiceState(WindowTextAndChoiceState *textStateInput)
                 HitRects_Unregister(window->choiceHitRects);
                 window->choiceHitRects = 0;
                 window->windowStatus = 7;
-                if (window->b9 == 0) {
+                if (window->choiceConfirmSoundSuppressed == 0) {
                     Sound_PlayMenuEffect(1);
                     *(u32 *)((u8 *)window + 0x270) |= 0x40;
                 }
@@ -220,13 +220,13 @@ s32 Obj_StepWindowTextAndChoiceState(WindowTextAndChoiceState *textStateInput)
                 break;
             }
             window->windowStatus = 8;
-            if (window->b9 == 0) Sound_PlayMenuEffect(10);
+            if (window->choiceConfirmSoundSuppressed == 0) Sound_PlayMenuEffect(10);
         } else if (effectiveButtons & 2) {
             if (textState->choiceCancellationDisabled == 0) {
                 HitRects_Unregister(window->choiceHitRects);
                 window->choiceHitRects = 0;
                 window->windowStatus = 9;
-                if (window->b10 == 0) {
+                if (window->choiceCancelSoundSuppressed == 0) {
                     Sound_PlayMenuEffect(4);
                     if (window->objectType == 1) *(u32 *)((u8 *)window + 0x270) |= 0x40;
                 }
