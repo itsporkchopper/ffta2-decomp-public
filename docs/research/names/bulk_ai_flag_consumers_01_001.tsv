@@ -1,0 +1,2 @@
+func	func_020c1b9c	ScriptBuiltin_SetAiSecondAbilitySelectionEnabled	keep	AI native slot 24 reads one integer, sets or clears mask 4 in the runtime halfword and returns 2, enabling queued selection kind 9 whose successful first-command target selection requests a second ability.
+func	func_020c2798	ScriptBuiltin_SetAiReferenceComparisonCommandModeEnabled	keep	AI native slot 43 reads one integer, sets or clears mask 8 in the runtime halfword and returns 2, enabling the guarded reference-comparable candidate check that conditionally changes queued selection kind to 2.

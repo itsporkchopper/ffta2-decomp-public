@@ -1,0 +1,1 @@
+func	func_020c1b5c	ScriptBuiltin_SetAiCandidateFootprintRejection	keep	Native slot 23 keeps its two VM arguments and status 2 while mode 1 toggles mask 2 for current linked candidates with unit-property-8 mask 4, making encountered footprints score zero and be rejected by position builders.

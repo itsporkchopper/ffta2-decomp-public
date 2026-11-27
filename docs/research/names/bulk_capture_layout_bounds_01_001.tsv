@@ -1,0 +1,13 @@
+data	data_021247bc	gNnsSoundCaptureActive	keep	Requires cut 021247c0 for the four-byte active word cleared by init and stop and tested through the retained predecessor base plus 0x48.
+data	data_021247c0	gNnsSoundCaptureType	keep	Requires cuts 021247c0/021247c4 for the four-byte type tested as zero by main and one by stop while the following word stays anonymous.
+data	data_021247c8	gNnsSoundCaptureLeftBuffer	keep	Requires cuts 021247c8/021247cc for the four-byte left-buffer pointer corroborated by CaptureParam and loaded at base+0xc for external buffer clearing and flushing.
+data	data_021247cc	gNnsSoundCaptureRightBuffer	keep	Requires cuts 021247cc/021247d0 for the four-byte right-buffer pointer corroborated by CaptureParam and loaded at base+0x10 for external buffer clearing and flushing.
+data	data_021247d0	gNnsSoundCaptureBufferLengthBytes	keep	Requires cuts 021247d0/021247d4 for the four-byte length passed to both pointed-buffer clears and cache flushes while preserving the following unknown word.
+data	data_021247d8	gNnsSoundCaptureCurrentBufferIndex	keep	Requires cuts 021247d8/021247dc for the four-byte wake-reset field matching CaptureParam curBuffer and its callback buffer-offset index without adding unseen runtime consumers.
+data	data_021247dc	gNnsSoundCaptureAllocatedChannelMask	keep	Requires cuts 021247dc/021247e0 for the four-byte nonzero channel mask passed to NNS_SndUnlockChannel through the unchanged aggregate base+0x20.
+data	data_021247e0	gNnsSoundCapturePlaybackChannelMask	keep	Requires cuts 021247e0/021247e4 for the four-byte playback-channel mask passed to timer commands and channel-volume submission through base+0x24.
+data	data_021247e4	gNnsSoundCaptureUnitMask	keep	Requires cuts 021247e4/021247e8 for the four-byte capture-unit mask passed to timer commands and NNS_SndUnlockCapture while preserving the signed C view.
+data	data_021247e8	gNnsSoundCaptureAlarmNumber	keep	Requires cuts 021247e8/021247ec for the signed four-byte alarm number guarded against negatives before shifting and release while leaving the following twelve bytes anonymous.
+data	data_021247f8	gNnsSoundCaptureFader	keep	Requires cuts 021247f8/02124808 for the complete sixteen-byte fader whose four words drive interpolation and completion through the retained aggregate byte-array view.
+data	data_02124808	gNnsSoundCaptureFadeOutFlag	keep	Requires cuts 02124808/0212480c for the four-byte flag that requests capture stop when the fader finishes through the unchanged base+0x4c read.
+data	data_0212480c	gNnsSoundCaptureCachedVolume	keep	Requires cuts 0212480c/02124810 for the four-byte volume cache compared and updated around channel-volume submission while retaining the anonymous 0x560-byte tail.
