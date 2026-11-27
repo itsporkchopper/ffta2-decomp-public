@@ -23,11 +23,12 @@ Run one tools/selftest.sh and check its exit before committing tools.
 Commit tools and docs separately from src. Run one tools/land.sh gate
 without pushing. Keep the verdict rows as the durable evidence.
 
-The first bulk batch at fb853eb9 covered 126 verified aliases. The
-second batch covers 128 functions from three body-ranked packs and
-four carryover cheap packs. The tree has 4935/9968 global names and
-11755 scoped bindings. The verdict files use bulk_cheap_01 and
-bulk_body_01 prefixes in docs/research/names/.
+The first two bulk landings covered 126 and 128 aliases at fb853eb9
+and cabb87ad. The third batch covers 103 functions from three large
+and three small body-ranked packs. The tree has 5038/9968 global names
+and 11755 scoped bindings. Verified aliases are recorded in the
+bulk_cheap_01, bulk_body_01, and bulk_body_02 verdict tables.
 
-The next body-ranked packs are under bulk_body_02/. Check stale status
-before reusing any pack directory.
+The next body-ranked packs are under bulk_body_03/. Carry forward the
+reviewed small packs from bulk_body_02 and check stale status before
+reusing any pack directory.

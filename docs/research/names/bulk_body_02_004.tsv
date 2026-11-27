@@ -1,0 +1,24 @@
+func	func_020c12a0	Rand_GetTernarySign	keep	func_020c12a0 returns +1, 0 or -1 according to whether Rand_NextU32(0)%100 lies below, at or above 50.
+func	func_020c5714	Array_WriteSignedByteGridCell	keep	func_020c5714 writes or adds an s8 at the u16-narrowed width*y+x index also used by Array_ReadSignedByteGridCell.
+func	func_020cb888	JobLabel_GetUnitTypes	keep	JobLabel_FindUnitTypeForAbility and UnitType_TestJobLabelCompatibility consume all four returned table36 bytes as unit types.
+func	func_020d1c98	BattleEffect_ApplyActorColorAndAlpha	keep	func_020d1c98 calls UnitActor_SetColor and UnitActor_SetAlpha unless its effect-record skip bit is set.
+func	func_020d3a6c	EventScript_SetSavedEventState	keep	func_020d3a6c writes the first SaveData_GetEventState u16 read by func_020d3a5c and the named query wrapper.
+func	func_020d70e0	Color_ModulateBgr555WithRgba	keep	func_020d70e0 multiplies packed five-bit RGB components by supplied RGB and alpha factors with division by31 and byte narrowing.
+func	func_020da5ec	BattleScript_LoadProgramAndCreateVm	keep	func_020da5ec waits on the formatted battle-script file read then calls ScriptVm_Create with BattleScript_DispatchNative, preserving void-C ABI.
+func	func_020e0950	UiWindow_SetFixedPointValue	keep	func_020e0950 stores the value then displays its nonnegative quotient and decimal fraction using division and remainder by16.
+func	func_020e0c78	UiTextPanel_SetPaletteFlashEnabledById	keep	func_020e0c78 sets panel bit21, which UiTextPanel_HandleMessage checks before its palette flash and restoration sequence.
+func	func_020e0f28	UiTextPanel_AcquireGroup	keep	func_020e0f28 increments the live group count or creates the group whose handler builds six panels; UiTextPanel_ReleaseGroup reverses acquisition.
+func	func_020e2a14	UiWindow_FinalizeLoadedMessageRequest	keep	func_020e2ae4 creates the resource-loading variant and calls this finalizer, which invalidates its message handle and requests resource destruction.
+func	func_020e4f10	UiElement_ApplyImageListAttributes	keep	func_020e4f10 walks image entries and applies polygon-ID or palette operations while preserving group skips and last-ID return behavior.
+func	func_020e5f40	UiWindow_GetTextRequestDescriptor	keep	func_020e1e48 copies the text-request descriptor to+ac and tags variant80; this getter returns exactly that address for that variant.
+func	func_020e5f60	UiWindow_CreateChoiceRequest	keep	func_020e5f60 creates a104-byte UiWindow_HandleChoiceRequest object and sets its rectangle to256 by192.
+func	func_020e6010	UiWindow_CreateMessageRequest	keep	func_020e6010 creates an e4-byte UiWindow_HandleMessageRequest object and sets its rectangle to256 by192.
+func	func_020e8948	Auction_SetAssignedBidder	keep	WorldMap_AssignAuctionBidders passes assignmentSlot and selectedBidderId to this byte-narrowing saved-slot setter.
+func	func_020ea5ec	Text_FindUnusedLineListEntry	keep	func_020ea5ec finds a zero-count38-byte slot; func_020ea634 links it, increments the returned entry count and builds text glyph storage.
+func	func_020ecd34	BattleVisual_ReleaseArrowFrame	keep	BattleVisual_LoadArrowFrame creates the same runtime; this function preserves its palette by setting handle-1, frees the runtime and clears ownership.
+func	func_020f9b34	DualScreen3D_SetCaptureBlendCoefficients	keep	func_020f9b34 clamps both bytes to16 and DualScreen3D_SwapOnVBlank places them in capture-control coefficient fields.
+func	func_020f9c7c	DualScreen3D_UnloadAudioArchive	keep	func_020f9c7c calls SndPlayer_UnloadArchive on the nonzero shared handle and then clears that handle.
+func	func_020fade0	BattleMapObject_FindEntryByKey	keep	func_020fade0 forwards the owner list to List_FindByKey; its callers pass the tile-data key stored by func_020fa8f4.
+func	func_02100f10	MenuGraphics_ResolveSceneIndex	keep	func_02100f10 expands scene2 by Scene_GetSubmode and the menu dispatcher uses the result as its scene-table index.
+func	func_02101108	MenuGraphics_LoadLocalizedIndex	keep	func_02101108 frees the prior menu index, formats gMenuNcRomIndexPathFmt with Language_GetResourceCode and waits for its replacement read.
+func	func_02102a2c	MenuGraphics_AdvanceSubOamCursor	keep	func_02102a2c increments the byte cursor used for gSubOamBuffer entries in both named sub-sprite draw routines.

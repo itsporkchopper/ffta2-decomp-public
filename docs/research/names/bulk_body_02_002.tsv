@@ -1,0 +1,35 @@
+func	func_0201e448	Thread_YieldToTwoThreads	keep	Marks both supplied threads runnable and the current thread waiting, reschedules under disabled interrupts, then restores the interrupt state.
+func	func_0201f590	FileEntry_HashPath	keep	Builds a multiplier37 rolling character hash masked by bucketCount-1, used by the path-index resolver to select a file bucket.
+func	func_02023ec8	EfxMapController_RequestSequence	keep	For nonzero commands and an existing map handle, starts the load/start task when inactive or forwards to EfxMap_StartSequence while retaining non10 commands.
+func	func_02024c50	EfxPool_CreateInstanceAndStartSequence	keep	Zeroes an instance request with the supplied handle, creates it and starts sequence1 only when creation succeeds.
+func	func_02036564	Array_CopySwappedPairs32	keep	Copies each pair of u32 elements to the destination in swapped order, preserving the original sequential-write behavior for overlapping buffers.
+func	func_0203b700	Sound_PlayMenuCue	keep	Maps cue indices0..6 to fixed Sound_PlayMenuEffect IDs, matching its ScriptBuiltin_PlayMenuCue caller.
+func	func_0203cac4	SpriteResource_FreeGraphicsRequests	keep	Walks sprite graphics-request nodes, closes nonzero file handles and frees every node, matching layer release and resource-load consumers.
+func	func_0203dc44	SpriteAnim_RequestAllGraphicsUploads	keep	Queues all texture uploads for the manager and invalidates palette uploads for every active animation.
+func	func_0203e0e0	SpriteAnim_AddToActiveList	keep	Prepends the physical incoming animation to manager+0x5fa4 through List_Prepend, preserving its one-formal C declaration.
+func	func_0203ec30	SpriteAnim_CollectLayerEvents	keep	Collects signed payloads from consecutive layer command8 records after the timing gate, preserving loop wrapping and null-output counting.
+func	func_0203ed50	SpriteAnim_SetLayerPaletteAddress	keep	Releases the previous marked palette address through the manager callback, clears its allocation marker and stores the replacement layer address.
+func	func_02041c98	Overlay_GetStoredBinarySize	keep	Returns stored compressed size when header flag1 is set or the normal image size otherwise, used directly as the overlay file-read length.
+func	func_02049518	Task_WaitForInputOrTimeout	keep	Installs a child timeout/input waiter with stack-owned arguments, pauses the parent and yields until the helper resumes it.
+func	func_0204acf4	Text_ConcatFirstSegments	keep	Concatenates the encoded first segments through control0/1 boundaries or NUL and appends NUL, preserving its original look-behind parser behavior.
+func	func_0204c0b0	Text_AllocAndBuildGlyphUpload	keep	Allocates64 bytes per expanded text unit from the supplied heap, stores the buffer and builds glyph upload data with immediate upload0.
+func	func_0204c98c	TextObject_GetArrayPosition	keep	Checks the array index and object pointer, then copies signed X/Y through whichever output pointers are nonnull.
+func	func_0204cb30	TextObject_SetArrayX	keep	Assigns the supplied signed X coordinate to every text object in the pointer array without adding null-element guards.
+func	func_0204cb50	TextObject_GetXById	keep	Finds the signed ID in gTextObjectLists and returns signed X or zero when absent.
+func	func_0204cd80	TextObject_GetYById	keep	Finds the signed ID in gTextObjectLists and returns signed Y or zero when absent.
+func	func_0204ea90	Obj_RequestOpen	keep	Sets both object opening-state fields to1 and conditionally plays the open sound, as invoked by Obj_RequestOpenById.
+func	func_02051d2c	Obj_TranslateListRowsY	keep	Translates both buffered list text-object arrays by the supplied Y delta with X delta0.
+func	func_02052f20	Obj_SetChoiceFlags	keep	Writes the unchecked indexed choice flag byte, whose bit0 is changed by the enable/disable helper.
+func	func_02052f2c	Obj_GetChoiceFlags	keep	Reads the unchecked indexed choice flag byte consumed by the enable/disable helper and confirmation handler.
+func	func_020566d4	Obj_SetCancelKeyMaskById	keep	Resolves the object and writes its u16 cancellation mask at+0x82e, tested to enter cancellation state9.
+func	func_020566ec	Obj_GetLastChoiceKeyMaskById	keep	Returns the u16 key mask at+0x830 saved on confirmation or cancellation, including synthesized touch input.
+func	func_020579a0	UnitActorManager_CreateXLShadowFrame	keep	Allocates and initializes the manager+0x26a8 frame from Battle_OnXLShadowLoaded resource and texture/palette addresses.
+func	func_02057ad8	UnitActorManager_CreateShadowFrame	keep	Allocates and initializes the manager+0x26a4 frame from Battle_OnShadowLoaded resource and texture/palette addresses.
+func	func_02057c68	UnitActorManager_CreateSplashFrame	keep	Allocates and initializes the manager+0x269c frame from Battle_OnSplashLoaded resource and texture/palette addresses.
+func	func_02057e34	UnitActorManager_FindFreeAnimationCacheEntry	keep	Scans28 animation-cache records and returns the first with a null animation pointer, or null when none are free.
+func	func_02059248	UnitActor_SetAnimationLayerPaused	keep	For an actor with an animation entry, forwards to SpriteAnim_SetLayerPaused with the original physical layer/enabled operands.
+func	func_0205c64c	UnitList_FindAtTileExcept	keep	Returns the first unit in the supplied list at the requested battle-slot tile coordinates, skipping the designated unit.
+func	func_02060c64	Array_HasS32Value	fix	Tests whether the signed32 array contains the supplied value; uses a distinct name from the pending array-first Array_ContainsS32 function because this ABI takes the value first.
+func	func_02061600	Battle_ApplyTouchConfirmCancel	keep	Replaces the incoming key mask with confirm or cancel only for the corresponding map-cursor or text-panel touch hit.
+func	func_02064a48	UnitActorManager_ProcessCommandQueues	keep	Walks the manager actor list and invokes UnitActor_ProcessCommandQueue on every actor.
+func	func_02065d54	UnitActorManager_SetAlphaFactor	keep	Stores the byte alpha factor on each manager actor unless its0x40 factor-lock bit is set, matching UnitActor_SetAlphaFactorByUnit.

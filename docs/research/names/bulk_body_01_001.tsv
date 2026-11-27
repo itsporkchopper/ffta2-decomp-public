@@ -1,0 +1,5 @@
+func	func_ov011_02134b1c	PartyMenu_ShowMessagePanelForView	keep	func_ov011_02134b1c shows panel0x22 only when context viewCode+5ec equals the supplied view code.
+func	func_ov011_02138ecc	PartyMenu_UpdateVisibleBankItemIcons	keep	func_ov011_02138ecc walks visible current-bank rows, copies item icons and marks slots dirty while reusing the preceding ID for null row pointers.
+func	func_ov011_0213adf8	PartyMenu_UpdateBankedItemHelp	keep	func_ov011_0213ad00 passes the selected bank item ID; func_ov011_0213adf8 hides four elements then calls ItemMenu_FormatItemHelp for nonzero IDs.
+func	func_ov011_0213d340	PartyMenu_PollWindowSlotsAbsent	keep	func_ov011_0213d340 clears registry-absent pointers among16 window slots and returns0 at the first pointer still registered.
+func	func_ov011_0213dc90	PartyMenu_AreStoredMessageGroupsLoaded	keep	func_ov011_0213dc90 checks the same two bytes as PartyMenu_UnloadStoredMessageGroups and accepts only ff sentinels or MsgGroup load state2.

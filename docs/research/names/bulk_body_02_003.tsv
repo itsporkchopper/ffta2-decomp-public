@@ -1,0 +1,30 @@
+func	func_02066398	Array_FindFourByteRecordByBytePair	keep	Scans four-byte records and returns the first whose leading two bytes equal the supplied keys.
+func	func_0206a190	ScriptBuiltin_CountUnitMatchesWithFixedFilter	keep	Stores the byte-narrowed fixed-filter unit count in the VM result field and returns 2.
+func	func_0206b85c	ScriptBuiltin_FreeEntrySlotWorkBuffer	keep	Frees and clears the Battle work-buffer pointer also consumed by the ClanPub entry-slot setter.
+func	func_0206be9c	ScriptBuiltin_ApplyWorkingEntrySlots	keep	Passes the shared working-slot buffer and count 6 to ClanPub_SetWorkingEntrySlots.
+func	func_0206e2d8	Battle_RebuildActorPaletteEffects	keep	Invokes the palette-effect rebuild operation on the actor manager embedded in Battle context.
+func	func_0206e2f0	UnitActor_SetPaletteDesaturationEnabledByUnit	keep	Finds the actor by unit and forwards the desaturation operand only when the actor exists.
+func	func_0206e880	UnitActor_SetPalettePulseEnabledByUnit	keep	Finds the actor by unit and forwards the pulse operand only when the actor exists.
+func	func_02072774	Array_ContainsS32	keep	Tests exact equality across the supplied signed 32-bit array and returns a boolean.
+func	func_0207c2d0	BattleVisual_AreEffectHandlesReadyOrAbsent	keep	Requires every effect-list handle to satisfy Efx_IsHandleReadyOrAbsent and accepts an empty list.
+func	func_02083354	SaveData_ClearBlocks	keep	Zeroes both named save blocks before flushing cache and draining the write buffer.
+func	func_02084f5c	EventMessage_InitOwnedTextRecord	keep	Allocates and copies text bytes into an owned record while counting segments and measuring width.
+func	func_02084fe0	EventMessage_InitBorrowedTextRecord	keep	Marks the record unowned and initializes its borrowed text view only when the group is loaded.
+func	func_02085258	Msg_GetEncodedByteLength	keep	Returns the encoded byte count used by byte-stream consumers, with substitution and load guards preserved.
+func	func_02085d84	Graphics_Flip4bppTileHorizontally	keep	Reverses byte order and swaps nibbles within each row of a packed 4bpp tile.
+func	func_02085df8	Graphics_DrawQuadWithVertexColors	keep	Emits a quad with four supplied vertex colors and optional texture and palette state.
+func	func_020882c4	Bg_EnableAllSubScroll	keep	Sets all four sub-background scroll-enabled entries to 1.
+func	func_02089700	Obj_ShowMessageWindowAndWaitOpen	keep	Creates and opens the message window then yields until its state is 2 and returns its ID.
+func	func_0208fc5c	Map_GetViewScale	keep	Returns the initialized map scale field shared with the fit-view scale setter.
+func	func_0209183c	EventScript_AllocateStateBuffer	keep	Allocates the event-script state buffer only while its pointer is null.
+func	func_020984a8	Unit_CommitPendingSaveFlag	keep	Sets the nonzero saved flag identified by the unit record and clears that pending ID.
+func	func_0209c488	EventMessage_CreateSegmentedTextPanel	keep	Creates the panel with EventMessage_HandleSegmentedTextPanelMessage and stores its pointer in the owner.
+func	func_0209c4c8	EventMessage_RequestSegmentedTextPanelDestroy	keep	Requests destruction of the stored segmented-panel pointer when it is nonnull.
+func	func_0209c4e0	EventMessage_PollSegmentedTextPanelAbsent	keep	Polls registry absence and clears the stored panel pointer once absence is confirmed.
+func	func_020a37e8	UiTexture_FindFreePaletteSlot	keep	Finds the first of eight palette allocation slots with address -1, or returns -1.
+func	func_020a4004	FileEntry_LoadPackedAllocatedByMode	keep	Loads a packed entry into allocated storage with mode-dependent asynchronous-entry or synchronous-buffer return.
+func	func_020a6e40	Math_SubtractAndClampMinimum	keep	Subtracts in place and reports whether the result was clamped to the supplied minimum.
+func	func_020b0bb8	UiImage_SetOpacityWeight	keep	Writes the image opacity weight consumed by UiElements_Draw after masking the operand to five bits.
+func	func_020b491c	UiList_UpdateSelectedRowMarker	keep	Updates row-marker visibility and its selected image variant from the current list selection.
+func	func_020bcaa4	Unit_GetAuxiliaryFullRecordPool	keep	Returns the auxiliary pool traversed as twelve full 0x11c-byte unit records.
+func	func_020bcab8	Unit_GetCompactRecordPool	keep	Returns the pool traversed as six compact 0x14-byte unit records.

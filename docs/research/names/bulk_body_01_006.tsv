@@ -1,0 +1,2 @@
+func	func_ov007_02141c14	MenuWidget_FindEntryGridCellIndex	keep	Scans the 400 entry-grid cells for the requested ID and returns its index or -1, which callers use for selection and metadata.
+func	func_ov007_02142158	MenuWidget_CanProcessEntryGridInput	keep	Rejects null and modes other than 10 before forwarding the grid input-readiness predicate used by selection callers.

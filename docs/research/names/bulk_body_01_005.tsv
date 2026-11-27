@@ -1,0 +1,7 @@
+func	func_ov000_01ffaecc	Graphics_AppendCommandRecord	keep	Appends address, size and sort-key words to the graphics command list subject to the existing capacity guard.
+func	func_ov000_01ffaf1c	Graphics_AppendTypedCommandRecord	keep	Appends a graphics command record and assigns type 0x11 or 0x12 from the signed selector.
+func	func_ov000_01ffe0d8	Vec3_CrossProductFx32	keep	Computes XYZ cross-product components using separately rounded fixed-point products and sequential stores.
+func	func_ov000_01ffe444	Vec3_MultiplyFx32InPlace	keep	Multiplies three components in place by one scalar using rounded 64-bit products shifted by 12.
+func	func_ov000_01ffe4d8	Vec3_NormalizeWithZeroW	keep	Normalizes XYZ through a local temporary then copies XYZ back and clears the fourth word.
+func	func_ov000_01ffe9b4	Vec3_MultiplyComponentsFx32InPlace	keep	Multiplies corresponding XYZ components in place using rounded fixed-point products.
+func	func_ov000_01ffeb28	Color_MultiplyRgbaBytes	keep	Multiplies four RGBA byte pairs, shifts by four, narrows before clamping, and supplies RGB and alpha to graphics callers.
