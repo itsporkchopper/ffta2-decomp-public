@@ -3,7 +3,7 @@ typedef struct { u8 pad[0x208]; s32 f208; } S;
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 Battle_GetContext(void);
 typedef struct { u8 pad[0xc]; void (*f0c)(s32); } T;
-extern const char data_0211c630[];
+extern const char gScriptBuiltinRunUnitBattleScriptArgumentFormat[];
 extern void BattleScript_StartRuntimeLoad(void *, s32);
 extern s32 BattleScript_IsRuntimeTaskAbsent(void *);
 extern s32 BattleScript_CallFunctionWithUnitArguments(void *, s32, s32);
@@ -13,7 +13,7 @@ s32 ScriptBuiltin_RunUnitBattleScript(S *s)
     s32 a;
     u8 buf[16];
     s32 r;
-    ScriptVm_ReadArguments(s, data_0211c630, &a);
+    ScriptVm_ReadArguments(s, gScriptBuiltinRunUnitBattleScriptArgumentFormat, &a);
     BattleScript_StartRuntimeLoad(buf, 0);
     goto c;
 b:

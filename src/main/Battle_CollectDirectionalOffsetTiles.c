@@ -4,7 +4,7 @@ extern s32 Map_GetTileInfo(void *buf, s32 x, s32 y);
 extern s32 Unit_GetBattleSlotProperty(s32 a, s32 b);
 extern s32 Map_GetTileHeightForMovementProfile(s32 h, void *buf);
 extern s32 Dir_FromDelta(s32 a, s32 b);
-extern BOOL func_02044cd4(u8 *out, s32 x, s32 y, s32 w, s32 h, s32 thr, s32 ang);
+extern BOOL Battle_TestAndStoreHeightLimitedTile(u8 *out, s32 x, s32 y, s32 w, s32 h, s32 thr, s32 ang);
 extern s8 *data_0211c118[];
 #pragma opt_strength_reduction off
 s32 Battle_CollectDirectionalOffsetTiles(u8 *out, s32 a, s32 x, s32 y, s8 ax, s8 ay, s32 thr) {
@@ -28,7 +28,7 @@ body:
     k = i << 1;
     dx = tab[k];
     dy = (tab + i * 2)[1];
-    if (func_02044cd4(out == 0 ? 0 : out + n * 2, x + dx, y + dy, sz[1], sz[0], thr, ang) != 0) n++;
+    if (Battle_TestAndStoreHeightLimitedTile(out == 0 ? 0 : out + n * 2, x + dx, y + dy, sz[1], sz[0], thr, ang) != 0) n++;
     i++;
 cond:
     if (i < 4) goto body;

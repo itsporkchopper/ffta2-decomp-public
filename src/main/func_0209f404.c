@@ -1,8 +1,8 @@
 #include "types.h"
 extern void Unit_ResolveSelector(s32 a);
-extern void func_0206d598(void);
+extern void Battle_SetCurrentUnitReadinessAboveOrderLeader(void);
 s32 func_0209f404(u8 *self, u8 *cmd) {
     Unit_ResolveSelector(cmd[2]);
-    func_0206d598();
+    Battle_SetCurrentUnitReadinessAboveOrderLeader();
     return 0x10;
 }

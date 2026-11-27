@@ -6,15 +6,15 @@ extern struct { u32 p; Q *q; } data_02131b7c;
 extern u32 data_0211e48c;
 extern u8 data_0211e4a8[];
 extern u32 data_0212f280;
-extern const u8 data_0211b23c[];
+extern const u8 gMenuWidgetHostListInitialStateTemplate[];
 extern s32 EventScript_GetOverlayLoadHandshakeState(void);
 extern void Overlay_LoadSlot(u32);
 extern u32 UiLayout_Load(const u8 *, s32);
 extern s32 MsgGroup_GetLoadState(s32);
 extern void Msg_LoadGroup(s32, s32, s32);
 extern s32 EventScript_IsQueueActive(void);
-extern void func_020f867c(void);
-extern s32 func_020f86b0(void);
+extern void MenuWidget_CreateTimedEntryFlowIfAbsent(void);
+extern s32 MenuWidget_GetTimedEntryFlowStatus(void);
 extern void func_020f5f40(s32);
 extern void func_020f6074(s32);
 extern void Mem_Free(Q *);
@@ -25,7 +25,7 @@ extern void UiTextPanel_SetGroupOffset(s32, s32, s32);
 extern void Overlay_UnloadCurrent(void);
 extern void Graphics_SetNextScreenFadeSuppressed(s32, s32);
 extern u8 *func_020cb288(u32);
-extern void func_020f86dc(void);
+extern void MenuWidget_RequestTimedEntryFlowDestroy(void);
 extern void EventScript_StartQueuedModeScript(s32);
 extern s32 MenuGraphics_BeginSharedSubDisplaySetup(void);
 extern void MenuGraphics_StartSubDisplayMessageTransition(u32);
@@ -65,7 +65,7 @@ void MenuWidget_RunHostListOverlayTask(u32 *self)
         }
         data_02131b7c.q = Mem_AllocFromHeap(0, 0x67c, 5, 1);
         MI_CpuFill8(data_02131b7c.q, 0, 0x67c);
-        MI_CpuCopy8(data_0211b23c, data_02131b7c.q, 0xc);
+        MI_CpuCopy8(gMenuWidgetHostListInitialStateTemplate, data_02131b7c.q, 0xc);
         func_020f5f40(0);
         func_020f6074(0);
         EventScript_SetOverlayLoadHandshakeState(2);
@@ -76,11 +76,11 @@ void MenuWidget_RunHostListOverlayTask(u32 *self)
         self[2] = 3;
     case 3:
         if (EventScript_IsQueueActive() != 0) return;
-        func_020f867c();
+        MenuWidget_CreateTimedEntryFlowIfAbsent();
         self[2] = 4;
     case 4:
         r5 = 1;
-        r = func_020f86b0();
+        r = MenuWidget_GetTimedEntryFlowStatus();
         if (r == 3) return;
         switch (r) {
         case 0:
@@ -109,7 +109,7 @@ void MenuWidget_RunHostListOverlayTask(u32 *self)
             break;
         }
         }
-        func_020f86dc();
+        MenuWidget_RequestTimedEntryFlowDestroy();
         EventScript_StartQueuedModeScript(r5);
         return;
     case 5:

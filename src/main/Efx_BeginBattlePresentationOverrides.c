@@ -5,8 +5,8 @@ extern G data_021289cc;
 extern void MenuGraphics_SuspendUnitStripUpdates(void);
 extern s32 AudioStream_GetVolumePercent(void);
 extern void AudioStream_FadeVolumePercent(u32 a, s32 b);
-extern void func_02023200(u32 a);
-extern void func_02023f58(u32 a, u32 b);
+extern void EfxAux_SetSharedPlaybackBuffersSuspended(u32 a);
+extern void EfxMapController_InterruptOrRestoreSequence(u32 a, u32 b);
 extern void Map_PauseAllTextureAnimations(void);
 extern s32 Map_HasActiveRectangleCutouts(void);
 extern void Task_Create(u32 a, void *f, u32 c, u32 d);
@@ -23,8 +23,8 @@ void Efx_BeginBattlePresentationOverrides(u32 p)
     } else {
         data_021289cc.f4 = 0x288 - 0x289;
     }
-    func_02023200(1);
-    func_02023f58(1, 1);
+    EfxAux_SetSharedPlaybackBuffersSuspended(1);
+    EfxMapController_InterruptOrRestoreSequence(1, 1);
     Map_PauseAllTextureAnimations();
     if (Map_HasActiveRectangleCutouts() != 0) {
         Task_Create(5, Efx_DisableMapCutoutsAfterDelayTask, 0x400, 0xad);

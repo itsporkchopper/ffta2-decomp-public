@@ -23,8 +23,8 @@ extern u32 Unit_FindAtTile(u32, u32);
 extern s32 Unit_TestFlag(u32, u32);
 extern s32 Battle_CalculateAbilityEffectResults(void *, void *);
 extern u32 BattleResult_GetOutcomeFlags(void *, s32);
-extern u32 func_020669c4(u32);
-extern N *func_02082efc(void *);
+extern u32 Unit_GetReciprocalFlagRelationPartner(u32);
+extern N *Battle_FindUnusedUnitPositionOverrideRecord(void *);
 extern N *List_Append(N *, N *);
 extern u8 *Unit_GetProperty(u32, u32);
 
@@ -82,9 +82,9 @@ body:
     if ((fl & 0x40) == 0) {
         if (r9 == 2 || r9 == 0) goto next;
     }
-    r10 = func_020669c4(r4);
+    r10 = Unit_GetReciprocalFlagRelationPartner(r4);
     if (r10 == r7) goto next;
-    e = func_02082efc(out);
+    e = Battle_FindUnusedUnitPositionOverrideRecord(out);
     if (e == 0) goto next;
     e->f8++;
     out->list = List_Append(out->list, e);

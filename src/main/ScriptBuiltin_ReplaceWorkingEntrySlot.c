@@ -5,12 +5,12 @@ typedef struct { u8 pad[0x208]; s32 f208; } S;
 extern G *Battle_GetContext(void);
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 typedef struct { u8 pad[0xa]; u16 fa; } E;
-extern const char data_0211c678[];
+extern const char gScriptBuiltinReplaceWorkingEntrySlotArgumentFormat[];
 s32 ScriptBuiltin_ReplaceWorkingEntrySlot(void *s)
 {
     s32 a, b;
     E *e;
-    ScriptVm_ReadArguments(s, data_0211c678, &a, &b);
+    ScriptVm_ReadArguments(s, gScriptBuiltinReplaceWorkingEntrySlotArgumentFormat, &a, &b);
     if (a < 6) {
         e = (E *)Battle_GetContext()->f940[a];
         Battle_GetContext()->f940[a] = b;

@@ -7,7 +7,7 @@ typedef struct {
     u8 f44, f45, f46, f47, f48, f49, f4a, f4b, f4c, f4d, f4e, f4f;
 } O;
 typedef struct { u32 pad; u32 pad2; O *o; } S;
-extern s32 func_020984d8(s32 a);
+extern s32 Battle_HasUnitPlacementCapacity(s32 a);
 extern u8 *Unit_FindOrCreateFromEventTemplate(u32 a, u32 b, u32 c, u32 d, u32 e);
 extern void Unit_AssignUnusedSelector(u32 a, u32 b);
 extern u32 Unit_GetProperty(u8 *h, u32 a);
@@ -52,7 +52,7 @@ void EventScript_UpdateUnitEntranceTask(S *s)
     if (o == 0) return;
     switch (o->fd) {
     case 0:
-        if (func_020984d8(-1) == 0) {
+        if (Battle_HasUnitPlacementCapacity(-1) == 0) {
             o->fd = 14;
             return;
         }

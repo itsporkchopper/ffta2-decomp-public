@@ -17,10 +17,10 @@ typedef struct {
 } St;
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 Battle_GetContext(void);
-extern const char data_0211c614[];
-extern const char data_0211c61c[];
-extern const char data_0211c620[];
-extern const char data_0211c624[];
+extern const char gScriptBuiltinRunUnitActionCommandArgumentFormat[];
+extern const char gBattleUnitActionDirectValueQueryArgumentFormat[];
+extern const char gBattleUnitActionNegatedValueQueryArgumentFormat[];
+extern const char gBattleUnitActionApplyValueArgumentFormat[];
 extern void BattleCalc_AcquireRuntime(s32);
 extern s32 BattleCalc_IsRuntimeReady(s32);
 extern void BattleCalc_Release(s32);
@@ -51,7 +51,7 @@ extern s32 Battle_GetCameraMoveState(void);
 extern void BattleVisual_PresentActionListAndUnitMessages(s32, s32, s32, s32);
 extern void Battle_RunPostActionScriptAndEffects(void);
 extern void BattleSlot_UpdateDerivedProperties(void);
-extern void func_0206d530(void);
+extern void Battle_ReleaseCurrentActionList(void);
 extern void UnitActor_RequestStatusIconSelectionRebuild(void);
 extern void UnitActor_RequestStatusIconFadeIn(void);
 extern void MenuGraphics_ResetUnitAnimationAndRefreshStripTransfers(void);
@@ -78,7 +78,7 @@ s32 ScriptBuiltin_RunUnitActionCommand(void *self)
     s32 a, cmd;
     s32 done;
     s32 tmp;
-    ScriptVm_ReadArguments(self, data_0211c614, &a, &cmd);
+    ScriptVm_ReadArguments(self, gScriptBuiltinRunUnitActionCommandArgumentFormat, &a, &cmd);
     done = 0;
     BattleCalc_AcquireRuntime(Battle_GetContext() + 0x6c + 0xc400);
     for (;;) {
@@ -181,7 +181,7 @@ B:
         Battle_RunPostActionScriptAndEffects();
         Unit_GetProperty(a, 1);
         BattleSlot_UpdateDerivedProperties();
-        func_0206d530();
+        Battle_ReleaseCurrentActionList();
         UnitActor_RequestStatusIconSelectionRebuild();
         UnitActor_RequestStatusIconFadeIn();
         done = 1;
@@ -193,11 +193,11 @@ B:
         UnitActor_RequestStatusIconFadeOut();
         done = func_020634ec(a);
         if (cmd == 0xc) {
-            r4 = BattleCalc_CallFunction(Battle_GetContext() + 0x6c + 0xc400, 4, 0x4002, data_0211c61c, a);
+            r4 = BattleCalc_CallFunction(Battle_GetContext() + 0x6c + 0xc400, 4, 0x4002, gBattleUnitActionDirectValueQueryArgumentFormat, a);
             r9 = 0;
             if (r4 < 0) r9 = 1;
         } else {
-            r4 = BattleCalc_CallFunction(Battle_GetContext() + 0x6c + 0xc400, 4, 0x4003, data_0211c620, a);
+            r4 = BattleCalc_CallFunction(Battle_GetContext() + 0x6c + 0xc400, 4, 0x4003, gBattleUnitActionNegatedValueQueryArgumentFormat, a);
             r4 = -r4;
             r9 = 1;
             if (r4 > 0) r9 = 0;
@@ -209,7 +209,7 @@ B:
         }
         MI_CpuFill8((void *)(Battle_GetContext() + 0x4c0 + 0xc000), 0, 0xc);
         MI_CpuFill8((void *)(Battle_GetContext() + 0xb4 + 0xc400), 0, 0xc);
-        r7 = BattleCalc_CallFunction(Battle_GetContext() + 0x6c + 0xc400, 0, 0x4002, data_0211c624, a, r4, 0);
+        r7 = BattleCalc_CallFunction(Battle_GetContext() + 0x6c + 0xc400, 0, 0x4002, gBattleUnitActionApplyValueArgumentFormat, a, r4, 0);
         q6 = Battle_GetContext();
         q5 = Battle_GetContext();
         r11 = abs(r4);

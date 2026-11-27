@@ -5,7 +5,7 @@ extern s32 Unit_GetBattleSlotProperty(s32 a, s32 b);
 extern s32 Unit_TestFlagSafe(s32 a, s32 b);
 extern s32 func_02062228(s32 a, s32 b);
 extern s32 Unit_GetFootprintTiles(u8 *buf, s32 t, s32 a, s32 b);
-extern s32 func_02046a84(s32 a, s32 x, s32 y, s32 bx, s32 by);
+extern s32 Battle_AreTilesWithinOneStepAndHeightLimit(s32 a, s32 x, s32 y, s32 bx, s32 by);
 extern s32 Dir_CompareDeltaDirections(s8 *a, s8 *b);
 extern void MATH_QSort(u8 *base, s32 n, s32 size, void *cmp, s32 z);
 #pragma opt_strength_reduction off
@@ -51,7 +51,7 @@ s32 Battle_CollectUnitFootprintTargetTiles(u8 *out, s32 ptr, s32 x, s32 y, u16 m
         goto c2;
     b2:
         q = &buf[j * 2];
-        if (func_02046a84(r8, x, y, q[0], q[1]) != 0) {
+        if (Battle_AreTilesWithinOneStepAndHeightLimit(r8, x, y, q[0], q[1]) != 0) {
             found = 1;
             goto e2;
         }

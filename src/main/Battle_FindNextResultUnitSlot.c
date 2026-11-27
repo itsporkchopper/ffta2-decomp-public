@@ -3,7 +3,7 @@
 typedef struct N N;
 extern N *func_0207b998(u32 a);
 extern N *func_0207b9a0(u32 a, N *n);
-extern u32 func_02076404(N *a, N *b, u32 c);
+extern u32 Battle_ResolveResultNodeIterationUnit(N *a, N *b, u32 c);
 extern s32 Battle_FindUnitSlot(u32 a);
 extern u32 Battle_GetUnitTableEntry(u32 a);
 extern s32 Battle_FindNextOccupiedUnitSlot(u32 a);
@@ -20,13 +20,13 @@ s32 Battle_FindNextResultUnitSlot(u32 a, u32 b, u32 c)
         n = func_0207b998(a);
         goto cond;
     body:
-        r = func_02076404(p, n, c);
+        r = Battle_ResolveResultNodeIterationUnit(p, n, c);
         if (r != 0 && r == v) {
             p = n;
             m = func_0207b9a0(a, n);
             goto cond2;
         body2:
-            r = func_02076404(p, m, c);
+            r = Battle_ResolveResultNodeIterationUnit(p, m, c);
             if (r != 0) {
                 return Battle_FindUnitSlot(r);
             }

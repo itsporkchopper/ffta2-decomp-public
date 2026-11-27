@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { u8 pad[0xc]; void (*f0c)(s32 a); } V;
-extern const char data_0211c57c[];
+extern const char gScriptBuiltinRequestUnitStripVisibilityAndWaitArgumentFormat[];
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern u8 *Battle_GetContext(void);
 extern s32 MenuGraphics_BeginUnitStripExit(void);
@@ -11,7 +11,7 @@ s32 ScriptBuiltin_RequestUnitStripVisibilityAndWait(void *self)
 {
     s32 a;
     s32 t;
-    ScriptVm_ReadArguments(self, data_0211c57c, &a);
+    ScriptVm_ReadArguments(self, gScriptBuiltinRequestUnitStripVisibilityAndWaitArgumentFormat, &a);
     t = 1;
     if (a == 0) {
     w:

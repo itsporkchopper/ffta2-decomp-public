@@ -5,7 +5,7 @@ typedef struct { s32 tail; E q[256]; } T;
 typedef struct { s16 h0; u8 b2, b3; u16 h4; } N;
 typedef struct { s16 x, y; } D;
 typedef struct { u8 pad[0x10]; u8 w; u8 h; u8 sx; u8 sy; u8 mode; u8 b15; u8 pad2[2]; u32 f18; } O;
-extern const D data_0211a2fc[];
+extern const D gBattleTileSearchNeighborOffsets[];
 extern N *Battle_GetTileSearchNode();
 extern void MI_CpuFill8();
 extern s32 abs();
@@ -13,8 +13,8 @@ extern s32 Map_GetTileInfo(void *, u8, u8);
 extern s32 Unit_FindAtTile(u8, u8);
 extern s32 Map_GetTileHeightForMovementProfile();
 extern s32 Battle_CanTraverseTileSearchStep();
-extern E *func_02092c9c();
-extern s32 func_02092cfc();
+extern E *Battle_FindQueuedTileSearchNode();
+extern s32 Battle_ShouldReplaceTileSearchPath();
 #pragma opt_strength_reduction off
 static inline BOOL isb2(u8 v) { return v == 2; }
 #pragma opt_propagation off
@@ -63,10 +63,10 @@ top:
     d = 0;
     goto cond;
 body:
-    nx = e->x + data_0211a2fc[d].x;
-    ny = e->y + data_0211a2fc[d].y;
-    n = (N *)abs(data_0211a2fc[d].y);
-    adx = abs(data_0211a2fc[d].x);
+    nx = e->x + gBattleTileSearchNeighborOffsets[d].x;
+    ny = e->y + gBattleTileSearchNeighborOffsets[d].y;
+    n = (N *)abs(gBattleTileSearchNeighborOffsets[d].y);
+    adx = abs(gBattleTileSearchNeighborOffsets[d].x);
     r = (E *)(adx + (s32)n);
     if (o->mode != 2 && o->mode != 3) goto okm;
     if (adx > 1 || (s32)n > 1) goto next;
@@ -86,17 +86,17 @@ okm:
     if (isb2(o->b15)) goto acc;
     if (o->mode != 3) goto next;
 acc:
-    r = func_02092c9c(&t, head, nx, ny);
+    r = Battle_FindQueuedTileSearchNode(&t, head, nx, ny);
     if (r != 0) {
         cp.b2 = r->px;
         cp.b3 = r->py;
         cp.h4 = r->h6;
         cp.h0 = r->cost;
         v20 = Map_GetTileHeightForMovementProfile((u8 *)o + 0x14, &b2);
-        if (func_02092cfc(&cp, e, flag, nx, ny, cost, &data_0211a2fc[d], v20, Map_GetTileHeightForMovementProfile((u8 *)o + 0x14, &b1)) == 0) goto next;
+        if (Battle_ShouldReplaceTileSearchPath(&cp, e, flag, nx, ny, cost, &gBattleTileSearchNeighborOffsets[d], v20, Map_GetTileHeightForMovementProfile((u8 *)o + 0x14, &b1)) == 0) goto next;
     }
     v24 = Map_GetTileHeightForMovementProfile((u8 *)o + 0x14, &b2);
-    if (func_02092cfc(n, e, flag, nx, ny, cost, &data_0211a2fc[d], v24, Map_GetTileHeightForMovementProfile((u8 *)o + 0x14, &b1)) == 0) goto next;
+    if (Battle_ShouldReplaceTileSearchPath(n, e, flag, nx, ny, cost, &gBattleTileSearchNeighborOffsets[d], v24, Map_GetTileHeightForMovementProfile((u8 *)o + 0x14, &b1)) == 0) goto next;
     n->b2 = e->x;
     n->b3 = e->y;
     n->h0 = cost;

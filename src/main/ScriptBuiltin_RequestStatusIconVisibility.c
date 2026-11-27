@@ -2,14 +2,14 @@
 typedef struct { u8 pad[0x208]; s32 f208; } S;
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 Battle_GetContext(void);
-extern const char data_0211c600[];
+extern const char gScriptBuiltinRequestStatusIconVisibilityArgumentFormat[];
 extern void UnitActor_RequestStatusIconFadeIn(void);
 extern void UnitActor_RequestStatusIconSelectionRebuild(void);
 extern void UnitActor_RequestStatusIconFadeOut(void);
 s32 ScriptBuiltin_RequestStatusIconVisibility(S *s)
 {
     s32 a;
-    ScriptVm_ReadArguments(s, data_0211c600, &a);
+    ScriptVm_ReadArguments(s, gScriptBuiltinRequestStatusIconVisibilityArgumentFormat, &a);
     if (a != 0) {
         UnitActor_RequestStatusIconFadeIn();
         UnitActor_RequestStatusIconSelectionRebuild();

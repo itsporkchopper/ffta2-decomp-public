@@ -5,7 +5,7 @@ extern s32 func_020f60cc(void);
 extern s32 MenuWidget_CollectFilteredEntryIdsThunk(s32, u16 *, s32);
 extern void func_020fbf80(u16);
 extern void func_020f5970(u16);
-extern void func_020f613c(void);
+extern void SaveData_UpdateFlaggedEntryCount(void);
 extern void func_020f60e8(void);
 extern s32 func_020f6094(void);
 extern s32 func_020f6104(void);
@@ -33,7 +33,7 @@ s32 func_02100c70(void)
         cond:
             if ((u32)i < (u32)n) goto body;
         }
-        func_020f613c();
+        SaveData_UpdateFlaggedEntryCount();
         func_020f60e8();
         r4 = 1;
     }

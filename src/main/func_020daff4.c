@@ -16,7 +16,7 @@ extern void UiSequence_SetCommandBuffer(O *, void *, s32);
 extern void UiSequence_AppendCommand(O *, s32, void *);
 extern void UiObj_SetRect(O *, s32, s32, s32, s32);
 extern void UiObj_ShowTree(O *);
-extern void func_020daa9c(void);
+extern void UiWindow_CreateAndOpenResourceRequestDisplay(void);
 
 void func_020daff4(O *o)
 {
@@ -31,7 +31,7 @@ void func_020daff4(O *o)
     a->f1c = o;
     o->e.b0 = 0;
     e = &o->e;
-    e->f4 = func_020daa9c;
+    e->f4 = UiWindow_CreateAndOpenResourceRequestDisplay;
     e->f8 = 0;
     e->hc = 0;
     e->be = 0x20;

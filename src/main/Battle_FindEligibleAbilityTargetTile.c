@@ -1,7 +1,7 @@
 #include "types.h"
 #pragma opt_propagation off
 #pragma opt_loop_invariants off
-extern s32 func_0205c53c(u32 a, u32 b, u32 c);
+extern s32 Unit_IsTileOutsidePositiveYDirection(u32 a, u32 b, u32 c);
 extern u32 Unit_FindAtTile(u32 a, u32 b);
 extern s32 Battle_GetAbilityTargetResultClass(u32 a, u32 b, u32 c, u32 d);
 s32 Battle_FindEligibleAbilityTargetTile(u32 a, u8 *b, u8 *c, s32 d, u32 e, u16 f)
@@ -10,7 +10,7 @@ s32 Battle_FindEligibleAbilityTargetTile(u32 a, u8 *b, u8 *c, s32 d, u32 e, u16 
     u32 t;
     goto cond;
 body:
-    if (func_0205c53c(a, c[0], c[1]) != 0) {
+    if (Unit_IsTileOutsidePositiveYDirection(a, c[0], c[1]) != 0) {
         t = Unit_FindAtTile(c[0], c[1]);
         if (t != 0) {
             if (Battle_GetAbilityTargetResultClass(e, f, a, t) != 0) {

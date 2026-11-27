@@ -2,7 +2,7 @@
 extern const char data_0211d6e4[];
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 Battle_CountUnitMatches(s32, s32, s32, s32);
-extern void func_02096bec(s32, u8 *, u8 *);
+extern void ResourceLoad_GetEntryPlacementTile(s32, u8 *, u8 *);
 void func_020cce30(void *s)
 {
     s32 a;
@@ -14,7 +14,7 @@ void func_020cce30(void *s)
         a = (u8)Battle_CountUnitMatches(1, 0, 0, 0);
         return;
     }
-    func_02096bec(a, &pr[1], &pr[0]);
+    ResourceLoad_GetEntryPlacementTile(a, &pr[1], &pr[0]);
     *b = pr[1];
     *c = pr[0];
 }

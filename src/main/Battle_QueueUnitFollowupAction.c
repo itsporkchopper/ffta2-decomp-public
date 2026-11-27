@@ -12,16 +12,16 @@ typedef struct N {
     s16 s1e;
 } N;
 typedef struct { u8 pad[8]; N *f8; } G;
-extern N *func_020755dc(G *a, u32 b);
-extern N *func_020755ac(N *n);
-extern N *func_02075594(G *a);
+extern N *Battle_FindUnitFollowupAction(G *a, u32 b);
+extern N *Battle_FindNextFollowupActionForSameUnit(N *n);
+extern N *Battle_ReserveUnitFollowupActionRecord(G *a);
 extern N *List_Append(N *a, N *b);
 N *Battle_QueueUnitFollowupAction(G *a, u32 b, u32 c, u32 d, u16 e, u16 f, s16 g)
 {
     N *n;
     N *t;
     N *p = 0;
-    n = func_020755dc(a, c);
+    n = Battle_FindUnitFollowupAction(a, c);
     switch (d - 0x33c) {
     case 8:
     case 10:
@@ -37,18 +37,18 @@ N *Battle_QueueUnitFollowupAction(G *a, u32 b, u32 c, u32 d, u16 e, u16 f, s16 g
     if (d == 0x340) {
         if (n != 0) {
             p = n;
-            t = func_020755ac(n);
+            t = Battle_FindNextFollowupActionForSameUnit(n);
             goto cond;
         body:
             p = t;
-            t = func_020755ac(t);
+            t = Battle_FindNextFollowupActionForSameUnit(t);
         cond:
             if (t != 0) goto body;
         }
     } else {
         if (n != 0) return 0;
     }
-    n = func_02075594(a);
+    n = Battle_ReserveUnitFollowupActionRecord(a);
     n->f14 = b;
     n->f10 = c;
     n->h18 = d;

@@ -2,7 +2,7 @@
 extern u32 Battle_FindAiAbilityUnitRecord(u32 *s, u32 a, u32 b);
 extern s32 func_02046f3c(u32 a);
 extern s32 func_02046efc(u32 a);
-extern s32 func_02064a78(u32 a, u32 b, u32 c);
+extern s32 Battle_CalculateAndTestAbilityTargetOutcome(u32 a, u32 b, u32 c);
 typedef struct { u8 pad[0x18]; u32 f18; } O;
 s32 Battle_IsAiAbilityTargetRecordAllowed(u32 *s, u32 a, u32 b, O *o)
 {
@@ -17,5 +17,5 @@ s32 Battle_IsAiAbilityTargetRecordAllowed(u32 *s, u32 a, u32 b, O *o)
         }
         return 1;
     }
-    return func_02064a78(*s, b, a);
+    return Battle_CalculateAndTestAbilityTargetOutcome(*s, b, a);
 }

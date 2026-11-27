@@ -3,7 +3,7 @@
 #pragma opt_propagation off
 #pragma opt_loop_invariants off
 extern s32 Unit_TestFlag(u32 id, u32 k);
-extern s32 func_020755dc(u32 a, u32 id);
+extern s32 Battle_FindUnitFollowupAction(u32 a, u32 id);
 extern s32 abs(s32 a);
 extern s32 func_020758a4(u32 a, u32 b);
 extern s16 BattleCalc_CallFunction(void *p, u32 a, u32 b, const void *c, u32 d, u32 e, u32 f, u32 g, u32 h);
@@ -78,7 +78,7 @@ body:
     out->w0 = out->w0 | e->w0;
     neg = 0;
     if (e->w28.b10) {
-        if (func_020755dc(a14, id) == 0) out->h8 |= 0x400;
+        if (Battle_FindUnitFollowupAction(a14, id) == 0) out->h8 |= 0x400;
     }
     flagB = flagB | e->w28.b11;
     if (a7 == 0) {

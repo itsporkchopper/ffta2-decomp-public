@@ -1,8 +1,8 @@
 #include "types.h"
 extern void func_02090140(u8 *w, u8 *h);
 extern s32 Battle_CollectThreeParallelRayTiles(u8 *out, s32 a, s32 x, s32 y, s8 tx, s8 ty, s32 e, s32 f, s32 w, s32 h);
-extern s8 data_02119bcc[];
-extern s8 data_02119bcd[];
+extern s8 gBattleDirectionalSweepFirstXOffset[];
+extern s8 gBattleDirectionalSweepOffsetTail[];
 #pragma opt_strength_reduction off
 s32 Battle_CollectFourDirectionalWideRayTiles(u8 *out, s32 a, s32 x, s32 y, s32 e, s32 f) {
     u8 sz[2];
@@ -21,8 +21,8 @@ s32 Battle_CollectFourDirectionalWideRayTiles(u8 *out, s32 a, s32 x, s32 y, s32 
     i = 0;
     goto cond;
 body:
-    dx = data_02119bcc[i * 2];
-    dy = data_02119bcd[i * 2];
+    dx = gBattleDirectionalSweepFirstXOffset[i * 2];
+    dy = gBattleDirectionalSweepOffsetTail[i * 2];
     tx = x + dx;
     ty = y + dy;
     n += Battle_CollectThreeParallelRayTiles(out == 0 ? 0 : out + n * 2, a, sx, sy, tx, ty, e, f, sz[1], sz[0]);

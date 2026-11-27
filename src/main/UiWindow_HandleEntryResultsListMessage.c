@@ -23,22 +23,22 @@ extern void func_020cad60(s32 a);
 extern R *UiElements_BuildFromLayout(void *a, u32 b, s32 c, void *d);
 extern X *UiElement_FindById(void *a, s32 b);
 extern void UiList_SetItemDrawCallback(void *a, void *b);
-extern void func_020ff364(void);
+extern void UiWindow_DrawEntryResultsListRow(void);
 extern void UiImage_SetTexture(void *a, u32 b);
 extern void func_020f516c(u32 a);
-extern void func_020f613c(void);
+extern void SaveData_UpdateFlaggedEntryCount(void);
 extern void func_020f5950(u32 a);
 extern void UiWindow_ApplyAndDisplayEntryResults(O *o);
 extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
 extern void UiObj_ShowTree(void *o);
-extern u32 func_020ff330(u32 a);
-extern void func_020ff910(O *o);
+extern u32 UiWindow_CreateEntryResultsMessageChild(u32 a);
+extern void UiWindow_AnimateEntryResultCounterIndicators(O *o);
 extern void UiObj_HideTree(O *o);
 extern u32 Pad_GetPressed(void);
 extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *a, u8 *b);
-extern void func_020ebd3c(void);
-extern void func_020fc3fc(u32 a);
+extern void MenuGraphics_ClearEntryResultCounterChangesPending(void);
+extern void UiWindow_RequestEntryResultsChildDestroy(u32 a);
 extern void Mem_Free(u32 a);
 extern void Stub_ReturnZero(void *o, s32 a);
 s32 UiWindow_HandleEntryResultsListMessage(O *o, M *m)
@@ -73,7 +73,7 @@ s32 UiWindow_HandleEntryResultsListMessage(O *o, M *m)
             r = UiElements_BuildFromLayout((u8 *)o + 0x24, k, 1, o);
         }
         o->fd4 = UiElement_FindById((u8 *)o + 0x24, 0x48)->f14;
-        UiList_SetItemDrawCallback(o->fd4, func_020ff364);
+        UiList_SetItemDrawCallback(o->fd4, UiWindow_DrawEntryResultsListRow);
         v = func_020e524c(o->fe4);
         if (o->fd4 != 0) {
             w = *(u32 *)((u8 *)o->fd4 + 0x7c);
@@ -82,7 +82,7 @@ s32 UiWindow_HandleEntryResultsListMessage(O *o, M *m)
         }
         UiImage_SetTexture(UiElement_FindById((u8 *)w + 0x24, 3), v);
         if (o->fd8_2) func_020f516c(o->h84);
-        func_020f613c();
+        SaveData_UpdateFlaggedEntryCount();
         func_020f5950(o->h84);
         UiWindow_ApplyAndDisplayEntryResults(o);
         UiObj_SetRect(o, r->h4, r->h6, r->h8, r->ha);
@@ -93,12 +93,12 @@ s32 UiWindow_HandleEntryResultsListMessage(O *o, M *m)
         o->b7c = 3;
         break;
     case 5:
-        if (o->fd8_0) o->fdc = func_020ff330(o->fe0);
+        if (o->fd8_0) o->fdc = UiWindow_CreateEntryResultsMessageChild(o->fe0);
         o->b7c = 4;
         break;
     case 8:
         if (o->h80 < 0x1e0) o->h80++;
-        func_020ff910(o);
+        UiWindow_AnimateEntryResultCounterIndicators(o);
         if (o->fd8_3) {
             if (o->h82 != 0) o->h82--;
             if (o->h82 == 0) {
@@ -131,9 +131,9 @@ s32 UiWindow_HandleEntryResultsListMessage(O *o, M *m)
         break;
     case 4:
         func_020cad60(1);
-        func_020ebd3c();
+        MenuGraphics_ClearEntryResultCounterChangesPending();
         if (o->fdc != 0) {
-            func_020fc3fc(o->fdc);
+            UiWindow_RequestEntryResultsChildDestroy(o->fdc);
             o->fdc = 0;
         }
         break;

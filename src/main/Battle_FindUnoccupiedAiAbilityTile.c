@@ -1,7 +1,7 @@
 #include "types.h"
 #pragma opt_propagation off
 typedef struct { u8 p0[4]; u8 b4, b5; u8 p1[2]; u8 b8, b9; } S;
-extern s32 func_020984d8(s32 a);
+extern s32 Battle_HasUnitPlacementCapacity(s32 a);
 extern s32 EventScript_ResolvePlacementTemplateIndex(s32 a);
 extern s32 Battle_BuildAbilityTileList(u8 *p, u32 a, u32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h);
 extern u32 Unit_FindAtTile(u32 a, u32 b);
@@ -16,7 +16,7 @@ s32 Battle_FindUnoccupiedAiAbilityTile(u8 *self, s32 a, s32 b, u8 *c)
     s32 n;
     s32 i;
     u8 *base;
-    if (func_020984d8(-1) == 0) return 0;
+    if (Battle_HasUnitPlacementCapacity(-1) == 0) return 0;
     if (EventScript_ResolvePlacementTemplateIndex(0x7f) == 0xff) return 0;
     y = self[5];
     x = self[4];

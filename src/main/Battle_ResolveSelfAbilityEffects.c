@@ -42,7 +42,7 @@ extern s32 func_0207563c(void *self, s32 bit);
 extern void BattleResult_BuildUnitPresentation(u32 a, void *b, void *c, s32 d, ...);
 extern void Battle_AppendResultNotifications(u32 a, void *self, s32 bit, u32 e, u32 e2);
 extern s32 func_020763d4(void *self, s32 bit);
-extern R *func_02075578(u32 a);
+extern R *Battle_ReserveStateChangeOrTileInteractionRecord(u32 a);
 extern u32 func_02076354(void *self, s32 bit);
 extern u32 func_0207631c(void *self, s32 bit);
 
@@ -98,7 +98,7 @@ R *Battle_ResolveSelfAbilityEffects(void *self_, u32 a1, u32 a2_, P3 *a3, X *a4_
         o->b1a = 1;
         rv0 = func_020763d4(self, bit);
         if (ent != 0 || s2 != 0 || rv0 != 0) {
-            ret = func_02075578(a11);
+            ret = Battle_ReserveStateChangeOrTileInteractionRecord(a11);
             ret->f10 = a4->f38;
             if (rv0 != 0) ret->h14 = 2;
             else if (s2 != 0) ret->h14 = 1;

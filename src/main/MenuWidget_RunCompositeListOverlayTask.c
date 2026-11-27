@@ -34,10 +34,10 @@ extern void MI_CpuCopy8(void *, void *, u32);
 extern void EventScript_SetOverlayLoadHandshakeState(u32);
 extern u16 *Scene_GetPreviousState(void);
 extern s32 EventScript_IsQueueActive(void);
-extern void func_0210641c(void);
-extern s32 func_02106450(void);
+extern void MenuWidget_CreateGridContentFlowIfAbsent(void);
+extern s32 MenuWidget_GetGridContentFlowStatus(void);
 extern u8 *func_020cb288(u32);
-extern void func_0210647c(void);
+extern void MenuWidget_RequestGridContentFlowDestroy(void);
 extern void Mem_Free(void *);
 extern void UiTextPanel_ReleaseGroup(void);
 extern void UiResource_FreeLoadedData(u32);
@@ -91,11 +91,11 @@ void MenuWidget_RunCompositeListOverlayTask(S *self)
         self->f8 = 3;
     case 3:
         if (EventScript_IsQueueActive() != 0) return;
-        func_0210641c();
+        MenuWidget_CreateGridContentFlowIfAbsent();
         self->f8 = 4;
     case 4:
         r5 = 1;
-        r4 = func_02106450();
+        r4 = MenuWidget_GetGridContentFlowStatus();
         if (r4 == 4) return;
         switch (r4) {
         case 0:
@@ -111,7 +111,7 @@ void MenuWidget_RunCompositeListOverlayTask(S *self)
             r5 = 4;
             break;
         }
-        func_0210647c();
+        MenuWidget_RequestGridContentFlowDestroy();
         if (r4 != 1) {
             if (data_02132400.f8 != 0) {
                 fr(data_02132400.f8);

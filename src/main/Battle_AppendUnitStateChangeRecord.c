@@ -9,11 +9,11 @@ typedef struct {
     u16 b3 : 1;
 } E;
 typedef struct { u8 pad[0xc]; void *fc; } G;
-extern E *func_02075578(G *g);
+extern E *Battle_ReserveStateChangeOrTileInteractionRecord(G *g);
 extern void *List_Append(void *a, E *b);
 void Battle_AppendUnitStateChangeRecord(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, G *h)
 {
-    E *x = func_02075578(h);
+    E *x = Battle_ReserveStateChangeOrTileInteractionRecord(h);
     x->f10 = a;
     if (c != 0) {
         x->f14 = 2;

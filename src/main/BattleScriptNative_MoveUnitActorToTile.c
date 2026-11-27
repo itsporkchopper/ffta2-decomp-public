@@ -5,7 +5,7 @@ typedef struct { s32 x, y, z; } FxVector3;
 typedef struct { u8 pad[0xc]; void (*yield)(s32); } TaskYieldAccess;
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 Battle_GetContext(void);
-extern const char data_0211c5dc[];
+extern const char gBattleScriptNativeMoveUnitActorToTileArgumentFormat[];
 extern ActorHorizontalPositionAccess *UnitActor_FindByUnit(s32, s32);
 extern s32 VEC_Distance(FxVector3 *, FxVector3 *);
 extern s32 _s32_div_f(s32, s32);
@@ -17,7 +17,7 @@ s32 BattleScriptNative_MoveUnitActorToTile(ScriptArgumentAccess *vm)
     FxVector3 startPosition, destinationPosition;
     ActorHorizontalPositionAccess *actor;
     s32 r;
-    ScriptVm_ReadArguments(vm, data_0211c5dc, &unit, &targetTileX, &targetTileY, &distanceDivisor);
+    ScriptVm_ReadArguments(vm, gBattleScriptNativeMoveUnitActorToTileArgumentFormat, &unit, &targetTileX, &targetTileY, &distanceDivisor);
     actor = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, unit);
     if (actor != 0) {
         startPosition.x = actor->worldX << 12;

@@ -8,18 +8,18 @@ extern s32 Dir_FromDelta(s32 a, s32 b);
 extern void UnitActor_QueueTurnByUnit(u32 a, s32 b, s32 c);
 extern s32 UnitActor_IsQueueEmptyByUnit(u8 *g, u32 a);
 extern void UnitActor_CopyDirectionAndPlacementToBattleSlot(u32 a);
-extern u32 func_02098554(u32 a, u32 b, u32 c, s32 d);
+extern u32 Unit_CreateGeneratedReplacementAtTile(u32 a, u32 b, u32 c, s32 d);
 extern void UnitActor_GetOrCreateDefault(u8 *g, u32 a);
 extern void UnitActor_SetVisibleByUnit(u32 a, s32 b);
 extern s32 func_020adbe4(void);
 extern s32 MenuGraphics_AppendUnitResourceLoad(u32 a);
 extern void BattleVisual_BeginPresentationContext(u8 *o, s32 a, C *c);
-extern u32 func_02082ea4(void);
+extern u32 BattleVisual_RequestUnitReplacementHideResource(void);
 extern void Efx_WaitForHandleReadyOrAbsent(u32 a, C *c);
 extern void EfxPool_CreateInstanceFromHandleThunk(u32 a);
 extern void EfxPool_StartSequenceWithUnitPropertyByte(u32 a, u32 b);
-extern s32 func_02082ee4(u32 a);
-extern void func_02082ef0(u32 a);
+extern s32 BattleVisual_IsUnitReplacementSequenceActive(u32 a);
+extern void BattleVisual_RequestUnitReplacementEfxRelease(u32 a);
 extern void UnitActor_Release(u8 *g, u32 a);
 extern void Unit_RemoveFromBattle(u32 a);
 extern void BattleVisual_EndPresentationContext(u8 *o, C *c, s32 a, s32 b, s32 d);
@@ -41,7 +41,7 @@ c1:
     if (UnitActor_IsQueueEmptyByUnit((u8 *)Battle_GetContext() + 0x9db8, r4) == 0) goto b1;
     UnitActor_CopyDirectionAndPlacementToBattleSlot(r4);
     t = Dir_FromDelta((s8)(d5 - d7), (s8)(d4 - d6));
-    r5 = func_02098554(r4, d7, d6, t);
+    r5 = Unit_CreateGeneratedReplacementAtTile(r4, d7, d6, t);
     UnitActor_GetOrCreateDefault((u8 *)Battle_GetContext() + 0x9db8, r5);
     UnitActor_SetVisibleByUnit(r5, 0);
     goto c2;
@@ -61,7 +61,7 @@ b4:
 c4:
     if (MenuGraphics_AppendUnitResourceLoad(r5) == 0) goto b4;
     BattleVisual_BeginPresentationContext(o, 0, c);
-    r4 = func_02082ea4();
+    r4 = BattleVisual_RequestUnitReplacementHideResource();
     Efx_WaitForHandleReadyOrAbsent(r4, c);
     EfxPool_CreateInstanceFromHandleThunk(r4);
     EfxPool_StartSequenceWithUnitPropertyByte(r4, r5);
@@ -70,8 +70,8 @@ c4:
     UnitActor_SetVisibleByUnit(r6, 0);
     do {
         c->cb(1);
-    } while (func_02082ee4(r4) != 0);
-    func_02082ef0(r4);
+    } while (BattleVisual_IsUnitReplacementSequenceActive(r4) != 0);
+    BattleVisual_RequestUnitReplacementEfxRelease(r4);
     t = UnitActor_FindByUnit((u8 *)Battle_GetContext() + 0x9db8, r6);
     UnitActor_Release(o + 0x9db8, t);
     Unit_RemoveFromBattle(r6);

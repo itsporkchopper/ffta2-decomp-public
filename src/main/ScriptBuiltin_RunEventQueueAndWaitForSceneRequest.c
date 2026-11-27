@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { u8 pad[0xc]; void (*f0c)(s32 a); } V;
-extern const char data_0211c564[];
+extern const char gScriptBuiltinRunEventQueueAndWaitForSceneRequestArgumentFormat[];
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern u8 *Battle_GetContext(void);
 extern void func_02063e84(u8 *p);
@@ -13,7 +13,7 @@ s32 ScriptBuiltin_RunEventQueueAndWaitForSceneRequest(void *self)
 {
     s32 a;
     s32 f, t;
-    ScriptVm_ReadArguments(self, data_0211c564, &a);
+    ScriptVm_ReadArguments(self, gScriptBuiltinRunEventQueueAndWaitForSceneRequestArgumentFormat, &a);
     switch (a) {
     case 0:
     case 1:

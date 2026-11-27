@@ -2,8 +2,8 @@
 #pragma opt_lifetimes off
 extern void func_020f33cc(u8 *a, u32 *b);
 extern u32 func_020f32c0(u16 id);
-extern u32 func_020f3490(u16 id, u32 flags, u16 *list, u32 n);
-extern s32 func_020f28a0(u32 flags, u16 id, s32 a, s32 b);
+extern u32 MenuWidget_AppendEntryPassingAdditionalFilters(u16 id, u32 flags, u16 *list, u32 n);
+extern s32 MenuWidget_MatchesEntryFilter(u32 flags, u16 id, s32 a, s32 b);
 u32 MenuWidget_CollectFilteredEntryIds(u32 flags, u16 *list, u32 limit)
 {
     u8 a;
@@ -21,18 +21,18 @@ u32 MenuWidget_CollectFilteredEntryIds(u32 flags, u16 *list, u32 limit)
 b0:
         r = func_020f32c0(i);
         if (r < a) {
-            if (m10 != 0) cnt = func_020f3490(i, flags, list, cnt);
+            if (m10 != 0) cnt = MenuWidget_AppendEntryPassingAdditionalFilters(i, flags, list, cnt);
         } else if (r == a) {
             if (j < b) {
-                if (m10 != 0) cnt = func_020f3490(i, flags, list, cnt);
+                if (m10 != 0) cnt = MenuWidget_AppendEntryPassingAdditionalFilters(i, flags, list, cnt);
             } else {
-                if (k != 0) cnt = func_020f3490(i, flags, list, cnt);
+                if (k != 0) cnt = MenuWidget_AppendEntryPassingAdditionalFilters(i, flags, list, cnt);
             }
             j++;
         } else if (r < 6) {
-            if (k != 0) cnt = func_020f3490(i, flags, list, cnt);
+            if (k != 0) cnt = MenuWidget_AppendEntryPassingAdditionalFilters(i, flags, list, cnt);
         } else if (r == 7) {
-            if (k != 0) cnt = func_020f3490(i, flags, list, cnt);
+            if (k != 0) cnt = MenuWidget_AppendEntryPassingAdditionalFilters(i, flags, list, cnt);
         }
         if (limit != 0) {
             if (cnt == limit) return cnt;
@@ -44,7 +44,7 @@ c0:
     i = k = j = 0;
     goto c1;
 b1:
-    if (func_020f28a0(flags, i, j, j) != 0) {
+    if (MenuWidget_MatchesEntryFilter(flags, i, j, j) != 0) {
         u32 x = cnt;
         if (list != 0) {
             x = k;
@@ -56,7 +56,7 @@ c2:
             if (x < cnt) goto b2;
 d2:;
         }
-        if (x == cnt) cnt = func_020f3490(i, flags, list, cnt);
+        if (x == cnt) cnt = MenuWidget_AppendEntryPassingAdditionalFilters(i, flags, list, cnt);
         if (limit != 0) {
             if (cnt == limit) return cnt;
         }

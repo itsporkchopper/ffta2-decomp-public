@@ -32,7 +32,7 @@ extern void Obj_RunDismissibleMessagePrompt(u32, s32, DD *);
 extern void BattleVisual_BeginPresentationContext(u8 *, u32, DD *);
 extern s32 BattleMapObject_RunUnitHideAndItemDrops(E *, s32, s32, DD *, u32 *);
 extern u32 UnitType_FindAbilityEntryIndex(u32, u32);
-extern void func_0206c800(u32, u32, u32, u32);
+extern void Battle_CreateAndResolveUnitAbilityActionList(u32, u32, u32, u32);
 extern void BattleVisual_RunActionListPresentations(u8 *, u32);
 extern void Battle_ReleaseActionList(u32);
 extern void func_02063574(u32);
@@ -203,7 +203,7 @@ b4:
     if (w[i].b14 != 0) goto do4;
     if (func_02063524(w[i].h) == 0) goto n4;
 do4:
-    func_0206c800(w[i].h, 0x3b, (u16)UnitType_FindAbilityEntryIndex(0x3b, 3), 3);
+    Battle_CreateAndResolveUnitAbilityActionList(w[i].h, 0x3b, (u16)UnitType_FindAbilityEntryIndex(0x3b, 3), 3);
     BattleVisual_RunActionListPresentations(Battle_GetContext(), G(0x91c));
     Battle_ReleaseActionList(G(0x91c));
     G(0x91c) = 0;

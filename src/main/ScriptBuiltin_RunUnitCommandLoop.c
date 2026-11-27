@@ -30,7 +30,7 @@ extern void MsgGroup_Unload(s32 a);
 extern void UnitActor_CopyDirectionAndPlacementToBattleSlot(u32);
 extern s32 func_02098118(s32);
 extern void func_02097f74(s32, u8 *, u8 *);
-extern s32 func_020984d8(s32 a);
+extern s32 Battle_HasUnitPlacementCapacity(s32 a);
 extern void Unit_CommitPendingSaveFlag(void *a);
 extern u32 Rand_NextU32(u32 a);
 extern u32 BattleVisual_ReplaceUnitWithGeneratedUnit(u8 *o, u32 c, u32 r6, u32 r4);
@@ -257,7 +257,7 @@ top:
         UnitActor_CopyDirectionAndPlacementToBattleSlot(A);
         r4 = func_02098118(A);
         func_02097f74(r4, &b2d, &b2c);
-        if (func_020984d8(-1) != 0) {
+        if (Battle_HasUnitPlacementCapacity(-1) != 0) {
             u32 tick = Rand_NextU32(0);
             if (ge(b2d, tick % 99 + 1)) goto c15;
         }

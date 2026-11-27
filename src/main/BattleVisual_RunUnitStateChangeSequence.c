@@ -2,7 +2,7 @@
 typedef struct { u8 pad[0xc]; void (*f)(s32); } Vt;
 typedef struct { u8 pad[0xc90c]; Vt *vt; } G;
 typedef struct { s32 f0; s32 f4; } L;
-extern const char data_0211c6c8[];
+extern const char gBattleUnitStateChangeDropQueryArgumentFormat[];
 extern G *Battle_GetContext(void);
 extern void BattleVisual_EnsureDisplayRuntime(Vt *);
 extern void Unit_GetTilePosition(s32, u8 *, u8 *);
@@ -97,7 +97,7 @@ s32 BattleVisual_RunUnitStateChangeSequence(u8 *a0, Vt *vt, s32 p2, s32 p3, s32 
             if (func_02063524(p2) != 0) func_02063574(p2);
         } else {
             if (!c400(p2) && c1(p2) && Unit_TestFlagSafe(p2, 2) == 0) {
-                r6 = (u16)BattleCalc_CallFunction(a0 + 0x6c + 0xc400, 4, 0x4007, data_0211c6c8, p2);
+                r6 = (u16)BattleCalc_CallFunction(a0 + 0x6c + 0xc400, 4, 0x4007, gBattleUnitStateChangeDropQueryArgumentFormat, p2);
             }
             BattleCalc_Release((u8 *)Battle_GetContext() + 0x6c + 0xc400);
             if (r6 != 0) BattleVisual_RequestItemIncrementAndShowDrop(r6, q[1], q[0], vt);

@@ -34,14 +34,14 @@ extern void func_02066fd4(u32 a);
 extern s32 func_020ec1ac(void *o, u32 id);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 
-extern const char data_0211c83c[];
-extern const char data_0211c848[];
-extern const char data_0211c854[];
-extern const char data_0211c860[];
-extern const char data_0211c86c[];
-extern const char data_0211c878[];
-extern const char data_0211c884[];
-extern const char data_0211c890[];
+extern const char gBattleEffectEligibilityArgumentFormat[];
+extern const char gBattleEffectRetryEligibilityArgumentFormat[];
+extern const char gBattleEffectHitChanceArgumentFormat[];
+extern const char gBattleEffectValueArgumentFormat[];
+extern const char gBattleEffectPreviewOperationArgumentFormat[];
+extern const char gBattleEffectUnsuccessfulOperationArgumentFormat[];
+extern const char gBattleEffectPrimaryOperationArgumentFormat[];
+extern const char gBattleEffectRemainderOperationArgumentFormat[];
 extern const char data_0211c89c[];
 extern const char data_0211c8a4[];
 
@@ -218,7 +218,7 @@ lbody:
         r8->f28 &= ~0x10;
     }
     if (func_02047068(b->id) != 0) Unit_SetFlag(r6, 0xe, 0);
-    v78 = BattleCalc_CallFunction(b->g + 0x6c + 0xc400, 2, r10, data_0211c83c, b->o1, r6, b->id, r5);
+    v78 = BattleCalc_CallFunction(b->g + 0x6c + 0xc400, 2, r10, gBattleEffectEligibilityArgumentFormat, b->o1, r6, b->id, r5);
     if (r5 != 0) {
         if (func_02047068(b->id) != 0) Unit_SetFlag(r6, 0xe, v58);
     }
@@ -231,7 +231,7 @@ lbody:
             if (v2c != 0 || v44 != 0) {
                 Unit_SetFlag(r6, 1, 0);
                 Unit_SetFlag(r6, 2, 0);
-                v78 = BattleCalc_CallFunction(b->g + 0x6c + 0xc400, 2, r10, data_0211c848, b->o1, r6, b->id, 1);
+                v78 = BattleCalc_CallFunction(b->g + 0x6c + 0xc400, 2, r10, gBattleEffectRetryEligibilityArgumentFormat, b->o1, r6, b->id, 1);
                 if (v78 != 0) v70 = 1;
                 Unit_SetFlag(r6, 1, v2c);
                 Unit_SetFlag(r6, 2, v44);
@@ -252,7 +252,7 @@ lbody:
             Unit_SetFlag(r6, 2, 0);
         }
         p24 = (u32 *)(p8c + r7);
-        *(u32 *)(p8c + r7) = BattleCalc_CallFunction(b->g + 0x6c + 0xc400, 1, v80, data_0211c854, b->o1, r6, b->id, r5);
+        *(u32 *)(p8c + r7) = BattleCalc_CallFunction(b->g + 0x6c + 0xc400, 1, v80, gBattleEffectHitChanceArgumentFormat, b->o1, r6, b->id, r5);
         if (v70 != 0) {
             Unit_SetFlag(r6, 1, v2c);
             Unit_SetFlag(r6, 2, v44);
@@ -268,11 +268,11 @@ lbody:
     *(u32 *)(r11 + r7) = 0;
     if (b->fl.f7) v7c = 2;
     if (v7c != 0) {
-        *(u32 *)(r11 + r7) = BattleCalc_CallFunction(b->g + 0x6c + 0xc400, 4, v7c, data_0211c860, b->o1, r6, b->id, r5);
+        *(u32 *)(r11 + r7) = BattleCalc_CallFunction(b->g + 0x6c + 0xc400, 4, v7c, gBattleEffectValueArgumentFormat, b->o1, r6, b->id, r5);
         if (v70 != 0 && (s32)*(u32 *)(r11 + r7) < 0) *(u32 *)(r11 + r7) = 0;
     }
     v20 = ((E *)r11)[n].f0;
-    v3c = BattleCalc_CallFunction(b->g + 0x6c + 0xc400, 0, r4, data_0211c86c, b->o1, r6, b->id, 1, v20);
+    v3c = BattleCalc_CallFunction(b->g + 0x6c + 0xc400, 0, r4, gBattleEffectPreviewOperationArgumentFormat, b->o1, r6, b->id, 1, v20);
     mc = v3c & 0xc;
     if (mc != 0) {
         s32 *e = (s32 *)(r11 + n * 0x2c);
@@ -357,7 +357,7 @@ lok:
         if (r5 != 0) goto l197c;
         MI_CpuFill8(b->g + 0x4c0 + 0xc000, 0, 0xc);
         MI_CpuFill8(b->g + 0xb4 + 0xc400, 0, 0xc);
-        if (BattleCalc_CallFunction(b->g + 0x6c + 0xc400, 0, r4, data_0211c878, b->o1, r6, b->id, 1, *(u32 *)(r11 + r7)) & 0x2000)
+        if (BattleCalc_CallFunction(b->g + 0x6c + 0xc400, 0, r4, gBattleEffectUnsuccessfulOperationArgumentFormat, b->o1, r6, b->id, 1, *(u32 *)(r11 + r7)) & 0x2000)
             r8->f0 |= 0x2000;
         goto l197c;
     } else if (ok != 0) {
@@ -390,12 +390,12 @@ lok:
     if (r4 == 0xa8) r8->f28 |= 0x100;
     v34 = 0;
     if (v68 == 0) v34 = func_020634ec(r6);
-    r8->f0 |= BattleCalc_CallFunction(b->g + 0x6c + 0xc400, 0, r4, data_0211c884, b->o1, r6, b->id, r5, v20);
+    r8->f0 |= BattleCalc_CallFunction(b->g + 0x6c + 0xc400, 0, r4, gBattleEffectPrimaryOperationArgumentFormat, b->o1, r6, b->id, r5, v20);
     if (v64 != 0) {
         if ((s32)v28 > 0) {
             u32 x;
             o94 = n * 0x2c;
-            x = BattleCalc_CallFunction(b->g + 0x6c + 0xc400, 0, 1, data_0211c890, b->o1, r6, b->id, r5, v28);
+            x = BattleCalc_CallFunction(b->g + 0x6c + 0xc400, 0, 1, gBattleEffectRemainderOperationArgumentFormat, b->o1, r6, b->id, r5, v28);
             *(u32 *)(a + o94) |= x;
             *(u32 *)(a + o94) &= ~8;
         }

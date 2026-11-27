@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 pad[0x208]; s32 f208; } S;
 typedef struct { u8 pad[0xc]; void (*f0c)(s32 a); } V;
-extern const char data_0211c570[];
+extern const char gScriptBuiltinSelectUnitDirectionArgumentFormat[];
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern u8 *Battle_GetContext(void);
 extern s32 Unit_UsesFixedSpriteFacing(s32 a);
@@ -23,7 +23,7 @@ s32 ScriptBuiltin_SelectUnitDirection(S *self)
     u8 *h;
     u8 *g;
     s32 t;
-    ScriptVm_ReadArguments(self, data_0211c570, &a, &b, &c, &d);
+    ScriptVm_ReadArguments(self, gScriptBuiltinSelectUnitDirectionArgumentFormat, &a, &b, &c, &d);
     if (Unit_UsesFixedSpriteFacing(a) != 0) {
         if (func_020c37a8(a) != 0) {
             u32 v = *(u32 *)(Battle_GetContext() + 0xc000 + 0x90c);

@@ -16,7 +16,7 @@ extern void ScriptVm_BindProgram(void *a, void *b, s32 c, void *d);
 extern void ScriptVm_PrepareEntryCall(void *a, void *b, s32 c);
 extern void Battle_DestroyContext(void);
 extern void BattleScript_DispatchBuiltinOrNative(void);
-extern u8 data_0211c7a4[];
+extern u8 gBattleReplacementScriptEntryArgumentFormat[];
 typedef struct { u8 pad[0xc]; void (*cb)(s32); } M;
 typedef struct { u8 pad[0x2c4]; void *f2c4; u8 pad2[8]; u32 *f2d0; void *f2d4; } H;
 #define HH (*(H **)(Battle_GetContext() + 0xc910))
@@ -49,7 +49,7 @@ void Battle_RunScriptTask(M *m)
             FileEntry_Close(r7);
             MI_CpuFill8(HH, 0, 0x2dc);
             ScriptVm_BindProgram(HH, r4, 0x400, BattleScript_DispatchBuiltinOrNative);
-            ScriptVm_PrepareEntryCall(HH, data_0211c7a4, 0);
+            ScriptVm_PrepareEntryCall(HH, gBattleReplacementScriptEntryArgumentFormat, 0);
             b = Battle_GetContext();
             *(u8 *)(b + 0xc93c) = *(s8 *)(b + 0xc93c) - 1;
         }

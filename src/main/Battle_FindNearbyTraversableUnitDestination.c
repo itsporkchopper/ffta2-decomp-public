@@ -5,7 +5,7 @@ extern void *UnitList_FindAtTileExcept(void *arr, s32 n, s32 x, s32 y, void *o);
 extern s32 Unit_IsTileTraversable(void *o, s32 x, s32 y);
 extern void *Unit_FindAtTile(u32 x, u32 y);
 extern s32 abs(s32 x);
-extern const s8 data_02119ca8[];
+extern const s8 gBattleNearbyDestinationTileOffsets[];
 
 void Battle_FindNearbyTraversableUnitDestination(void *p, void *o, u32 px, u32 py, u8 *outx, u8 *outy)
 {
@@ -25,7 +25,7 @@ void Battle_FindNearbyTraversableUnitDestination(void *p, void *o, u32 px, u32 p
     cx = (u8)Unit_GetBattleSlotProperty(p, 0x2e);
     cy = (u8)Unit_GetBattleSlotProperty(p, 0x2f);
     best = 0xffff;
-    t = data_02119ca8;
+    t = gBattleNearbyDestinationTileOffsets;
     j = 0;
     goto cj;
 bj:

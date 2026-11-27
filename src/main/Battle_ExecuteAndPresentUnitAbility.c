@@ -2,7 +2,7 @@
 typedef struct { u8 pad[0xc91c]; u32 f91c; } G;
 extern G *Battle_GetContext(void);
 extern void UnitActor_RequestStatusIconFadeOut(void);
-extern void func_0206c800(s32, s32, s32, s32);
+extern void Battle_CreateAndResolveUnitAbilityActionList(s32, s32, s32, s32);
 extern void BattleCalc_Release(void *);
 extern void BattleVisual_PresentActionListAndUnitMessages(void *, u32, s32, s32);
 extern void *Unit_GetProperty(s32, s32);
@@ -13,7 +13,7 @@ extern void UnitActor_RequestStatusIconFadeIn(void);
 void Battle_ExecuteAndPresentUnitAbility(s32 a, s32 b, s32 c, s32 d)
 {
     UnitActor_RequestStatusIconFadeOut();
-    func_0206c800(a, b, c, d);
+    Battle_CreateAndResolveUnitAbilityActionList(a, b, c, d);
     BattleCalc_Release((u8 *)Battle_GetContext() + 0xc46c);
     {
         G *g1 = Battle_GetContext();

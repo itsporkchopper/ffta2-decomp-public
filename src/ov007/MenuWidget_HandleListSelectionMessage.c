@@ -79,7 +79,7 @@ extern void MenuWidget_SetTextChoiceSelection(void *p, u32 a);
 extern void MenuWidget_ApplyListRecord(void *p, It *e, u32 c);
 extern void Sound_PlayMenuEffect(u32 a);
 extern void MenuWidget_UpdateIndexedTextPanel(void *p, u32 a);
-extern u32 func_020f8780(u32 a, u32 b);
+extern u32 MenuWidget_SetHostListViewByChoiceKey(u32 a, u32 b);
 extern u32 func_02106518(u32 a, u32 b);
 extern void MenuWidget_RefreshListSelectionRecords(A *a);
 extern void Sound_PlayMenuHenseiEffect(u32 a);
@@ -277,7 +277,7 @@ u32 MenuWidget_HandleListSelectionMessage(A *a, u32 *m)
                     MenuWidget_UpdateIndexedTextPanel(a->pb0, r5);
                     r7 = a->mode;
                     if (data_ov007_02142970[0] == 0) {
-                        func_020f8780(r7, r5);
+                        MenuWidget_SetHostListViewByChoiceKey(r7, r5);
                     } else {
                         func_02106518(r7, r5);
                     }

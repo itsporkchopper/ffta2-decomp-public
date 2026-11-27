@@ -24,7 +24,7 @@ typedef struct {
 } O;
 
 extern u32 data_0211dee8[];
-extern void func_020daa9c();
+extern void UiWindow_CreateAndOpenResourceRequestDisplay();
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void UiSequence_SetCommandBuffer(void *o, void *p, s32 n);
 extern void UiSequence_AppendCommand(void *o, s32 k, u32 v);
@@ -42,7 +42,7 @@ void func_020dc6c4(O *o)
     q->f1c = o;
     r = &o->r;
     r->b0 = 0;
-    r->f4 = func_020daa9c;
+    r->f4 = UiWindow_CreateAndOpenResourceRequestDisplay;
     r->f8 = 0;
     r->hc = 0;
     r->be = 0x20;

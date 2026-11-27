@@ -6,7 +6,7 @@ extern u32 data_0212f280;
 extern void UiWindow_ReleaseSharedWindows(s32 a);
 extern void UiResource_FreeLoadedData(u32 a);
 extern void Scene_ReleaseSharedWindowTextures(void);
-extern void func_0206d530(void);
+extern void Battle_ReleaseCurrentActionList(void);
 
 void Scene_ReleaseCommonResources(void)
 {
@@ -19,6 +19,6 @@ void Scene_ReleaseCommonResources(void)
     UiResource_FreeLoadedData(data_0212f280);
     data_0212f280 = 0;
     Scene_ReleaseSharedWindowTextures();
-    func_0206d530();
+    Battle_ReleaseCurrentActionList();
     data_0212ee1e.f9 = 0;
 }

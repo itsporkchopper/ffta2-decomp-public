@@ -5,7 +5,7 @@ extern void func_02090140(u8 *w, u8 *h);
 extern s32 Map_GetTileHeightForMovementProfile(void *p, void *buf);
 extern s32 Map_GetSurfaceHeightAtWorldPosition(s16 x, s16 y);
 extern s32 abs(s32 x);
-extern BOOL func_02044270(void *p);
+extern BOOL Battle_IsTileInfoAllowedForCollection(void *p);
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
 s32 Battle_CollectHeightLimitedRayTiles(P *out, void *handle, u8 x, u8 y, s8 dx, s8 dy, s32 range, s32 flag) {
@@ -48,7 +48,7 @@ body:
     } else {
         if (abs(v - ar) > ((range - i + 3) << 4)) goto next;
     }
-    if (func_02044270(L.buf)) {
+    if (Battle_IsTileInfoAllowedForCollection(L.buf)) {
         if (out != 0) {
             out[cnt].x = x2;
             out[cnt].y = y2;

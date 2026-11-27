@@ -12,7 +12,7 @@ typedef struct {
     u32 d;
     u8 pad4[0x38 - 0x14];
 } T;
-extern const char data_0211c6b4[];
+extern const char gScriptBuiltinResolveAndPresentUnitActionArgumentFormat[];
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern void MI_CpuFill8(void *, u32, u32);
 extern G *Battle_GetContext(void);
@@ -25,7 +25,7 @@ extern void BattleCalc_Release(void *);
 extern u32 Battle_CreateActionList(void);
 extern void Battle_ResolveActionSequence(u32, void *, void *, s32, s32, s32, s32, s32);
 extern void BattleVisual_PresentActionListAndUnitMessages(void *, u32, s32, s32);
-extern void func_0206d530(void);
+extern void Battle_ReleaseCurrentActionList(void);
 s32 ScriptBuiltin_ResolveAndPresentUnitAction(void *s)
 {
     T t;
@@ -38,7 +38,7 @@ s32 ScriptBuiltin_ResolveAndPresentUnitAction(void *s)
     u8 *h;
     s32 x, y;
     MI_CpuFill8(&t, 0, 0x38);
-    ScriptVm_ReadArguments(s, data_0211c6b4, &v24, &v18, &v14, &v20, &v1c, &v10);
+    ScriptVm_ReadArguments(s, gScriptBuiltinResolveAndPresentUnitActionArgumentFormat, &v24, &v18, &v14, &v20, &v1c, &v10);
     t.a = v18;
     t.b = v14;
     t.c = v1c;
@@ -70,6 +70,6 @@ s32 ScriptBuiltin_ResolveAndPresentUnitAction(void *s)
         G *g2 = Battle_GetContext();
         BattleVisual_PresentActionListAndUnitMessages(g1, g2->f91c, 0, 0);
     }
-    func_0206d530();
+    Battle_ReleaseCurrentActionList();
     return 2;
 }

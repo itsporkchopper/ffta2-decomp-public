@@ -2,12 +2,12 @@
 typedef struct { u8 pad[0x208]; s32 f208; } S;
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 Battle_GetContext(void);
-extern const char data_0211c5f8[];
+extern const char gScriptBuiltinHideTextPanelArgumentFormat[];
 extern void UiTextPanel_HideById(s32);
 s32 ScriptBuiltin_HideTextPanel(S *s)
 {
     s32 a;
-    ScriptVm_ReadArguments(s, data_0211c5f8, &a);
+    ScriptVm_ReadArguments(s, gScriptBuiltinHideTextPanelArgumentFormat, &a);
     UiTextPanel_HideById(a);
     return 2;
 }

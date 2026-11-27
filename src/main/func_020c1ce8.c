@@ -4,7 +4,7 @@ typedef struct { u16 pad0[5]; u16 pad : 4; u16 f4 : 1; } X;
 extern const char data_0211d434[];
 extern S *data_02131168;
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
-extern s32 func_020c84f4(void *, s32, s32, s32, u16 *, u16 *, u8 *, u8 *, u8 *, s32);
+extern s32 Battle_SelectPairedAiAbilitiesAndPositions(void *, s32, s32, s32, u16 *, u16 *, u8 *, u8 *, u8 *, s32);
 s32 func_020c1ce8(S *s)
 {
     s32 B, C, L, A;
@@ -20,7 +20,7 @@ s32 func_020c1ce8(S *s)
     r5 = G == 0 ? 0 : a1;
     r6 = J == 0 ? 0 : a2;
     ((X *)data_02131168)->f4 = 1;
-    s->f208 = func_020c84f4(data_02131168, A, B, C, &w30, &w2e, r4, r5, r6, L);
+    s->f208 = Battle_SelectPairedAiAbilitiesAndPositions(data_02131168, A, B, C, &w30, &w2e, r4, r5, r6, L);
     *D = w30;
     *I = w2e;
     if (r4 != 0) {

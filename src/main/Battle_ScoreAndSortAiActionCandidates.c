@@ -10,7 +10,7 @@ extern u32 Unit_TestFlag(u32 o, u32 n);
 extern L *Battle_GetCurrentAiActionList(u32 *a);
 extern s32 func_02045748(u32 id);
 extern s32 Rand_NextU16(void);
-extern void func_020c7334(void *a, Ent *e);
+extern void Battle_ApplyRandomizedAiActionScorePolarity(void *a, Ent *e);
 extern s32 func_020c72e8(u32 *a, Ent *e);
 extern void Rand_GenerateScaledSignedOffsetPair(Ent *e, s32 *x, s32 *y);
 extern u32 Unit_GetProperty(u32 o, u32 n);
@@ -20,7 +20,7 @@ extern s32 func_020c72a0(u32 *a, s32 n);
 extern Ent *List_Remove(Ent *h, Ent *e);
 extern Ent *List_Prepend(Ent *h, Ent *e);
 extern void Array_SortRecordsWithWorkspace(void *buf, void *base, u32 sz, u32 n, void *cmp);
-extern void func_020c08e4(void);
+extern void Battle_CompareAiActionScoresDescending(void);
 #pragma opt_loop_invariants off
 static inline BOOL fl4(Ent *e) { return (Unit_GetProperty(e->f10, 8) & 4) != 0; }
 
@@ -64,7 +64,7 @@ body:
         switch (k) {
         case 0:
             e->f14 = Rand_NextU16() % 256 + 1;
-            func_020c7334(a, e);
+            Battle_ApplyRandomizedAiActionScorePolarity(a, e);
             break;
         case 1:
         case 2:
@@ -131,7 +131,7 @@ body:
             xx = (u8)Unit_GetBattleSlotProperty(e->f10, 0x2e);
             y5 = (u8)Unit_GetBattleSlotProperty(e->f10, 0x2f);
             e->f14 = (s16)(abs(xx - g->f4) + abs(y5 - g->f5));
-            func_020c7334(g, e);
+            Battle_ApplyRandomizedAiActionScorePolarity(g, e);
             if (mode & 0x100) {
                 if (fl4(e)) e->f14 = 0x400;
             }
@@ -141,7 +141,7 @@ body:
             xx = (u8)Unit_GetBattleSlotProperty(e->f10, 0x2e);
             y6 = (u8)Unit_GetBattleSlotProperty(e->f10, 0x2f);
             e->f14 = (s16)(0x400 - (abs(xx - g->f4) + abs(y6 - g->f5)));
-            func_020c7334(g, e);
+            Battle_ApplyRandomizedAiActionScorePolarity(g, e);
             if (mode & 0x100) {
                 if (fl4(e)) e->f14 = 0x400;
             }
@@ -151,14 +151,14 @@ body:
             if (e->f14 > 0 && (mode & 0x100)) {
                 if (fl4(e)) e->f14 = 0x2710;
             }
-            func_020c7334(a, e);
+            Battle_ApplyRandomizedAiActionScorePolarity(a, e);
             break;
         case 8:
             e->f14 = Unit_GetProperty(e->f10, 0x1d);
             if (e->f14 > 0 && (mode & 0x100)) {
                 if (fl4(e)) e->f14 = 0x2710;
             }
-            func_020c7334(a, e);
+            Battle_ApplyRandomizedAiActionScorePolarity(a, e);
             break;
         case 10:
             if (e->f2c >= 0) {
@@ -207,7 +207,7 @@ body:
     }
 cond:
     if (e != 0) goto body;
-    Array_SortRecordsWithWorkspace(buf, list, 4, cnt, func_020c08e4);
+    Array_SortRecordsWithWorkspace(buf, list, 4, cnt, Battle_CompareAiActionScoresDescending);
     if (cnt == 0) return;
     {
         s32 j;

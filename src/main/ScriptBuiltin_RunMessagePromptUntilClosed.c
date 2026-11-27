@@ -4,12 +4,12 @@ typedef struct { u8 pad[0x3dd0]; s32 f3dd0; u8 pad2[0x9db8 - 0x3dd4]; u8 f9db8[0
 typedef struct { u8 pad[0x208]; s32 f208; } S;
 extern G *Battle_GetContext(void);
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
-extern const char data_0211c690[];
+extern const char gScriptBuiltinRunMessagePromptUntilClosedArgumentFormat[];
 extern s32 Obj_RunMessagePromptUntilClosed(s32, s32, s32, Vt *);
 s32 ScriptBuiltin_RunMessagePromptUntilClosed(S *s)
 {
     s32 a, b, c, d;
-    ScriptVm_ReadArguments(s, data_0211c690, &a, &b, &c);
+    ScriptVm_ReadArguments(s, gScriptBuiltinRunMessagePromptUntilClosedArgumentFormat, &a, &b, &c);
     s->f208 = Obj_RunMessagePromptUntilClosed(a, b, c, Battle_GetContext()->vt);
     return 2;
 }

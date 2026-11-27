@@ -8,7 +8,7 @@ extern void MI_CpuFill8(void *, s32, s32);
 extern void *UnitActor_GetUnit(N *);
 extern s32 Unit_GetProperty(void *, s32);
 extern s32 func_020621f8(void *);
-extern void func_0205d654(void *);
+extern void Unit_ClearBattlePlacementState(void *);
 extern void UnitActor_Release(S *, N *);
 extern void Unit_SetFlag(void *, s32, s32);
 extern void UnitActor_SetVisibleByUnit(void *, s32);
@@ -16,7 +16,7 @@ extern void UnitActor_SetAlphaByUnit(void *, s32);
 extern s32 func_020620c4(void *);
 extern s32 func_020ad8fc(void *);
 extern s32 func_02065f28(void *);
-extern void func_02098bf8(void *);
+extern void Unit_ResetTypeAndBaseProperties(void *);
 extern void MenuGraphics_RefreshUnitResourceAndStatusIcons(void *);
 extern s32 func_020adbe4(void);
 extern void func_020ad95c(void *, s32);
@@ -52,7 +52,7 @@ loop:
     o = UnitActor_GetUnit(n);
     if (m(o, 0x20)) goto adv;
     if (func_020621f8(o) != 0 || (n->f4 & 1)) {
-        func_0205d654(o);
+        Unit_ClearBattlePlacementState(o);
         if (m(o, 0x400) && flag == 0) goto c7c;
         if (n->f4 & 1) {
             if (!m(o, 1)) a[i] = 1;
@@ -82,7 +82,7 @@ cond:
     goto jc1;
 jb1:
     if (func_02065f28(p[j]) != 0) {
-        func_02098bf8(p[j]);
+        Unit_ResetTypeAndBaseProperties(p[j]);
         MenuGraphics_RefreshUnitResourceAndStatusIcons(p[j]);
         flag = 1;
     }

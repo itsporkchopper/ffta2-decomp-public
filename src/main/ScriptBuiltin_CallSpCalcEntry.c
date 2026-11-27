@@ -4,12 +4,12 @@ typedef struct { u8 pad[0xc90c]; Vt *vt; u8 pad2[0x30]; u8 *f940; } G;
 typedef struct { u8 pad[0x208]; s32 f208; } S;
 extern G *Battle_GetContext(void);
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
-extern const char data_0211c658[];
+extern const char gScriptBuiltinCallSpCalcEntryArgumentFormat[];
 extern s32 BattleCalc_RunSpCalcProgram(s32, Vt *);
 s32 ScriptBuiltin_CallSpCalcEntry(S *s)
 {
     s32 a;
-    ScriptVm_ReadArguments(s, data_0211c658, &a);
+    ScriptVm_ReadArguments(s, gScriptBuiltinCallSpCalcEntryArgumentFormat, &a);
     s->f208 = BattleCalc_RunSpCalcProgram(a, Battle_GetContext()->vt);
     return 2;
 }

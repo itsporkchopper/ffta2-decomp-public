@@ -260,7 +260,7 @@ extern s32 func_0205d8d0();
 extern s32 func_0205d8f0();
 extern s32 Unit_GetNthWeapon();
 extern s32 Unit_ClearBattleRelations();
-extern s32 func_02062f24();
+extern s32 Unit_FindReciprocalFlagRelationPartner();
 extern s32 func_02063eac();
 extern s32 func_02066b14();
 extern s32 func_02066b2c();
@@ -272,7 +272,7 @@ extern s32 BitArray_Test();
 extern s32 BitArray_Set();
 extern s32 Map_GetTileInfo();
 extern s32 func_02094860();
-extern s32 func_020984d8();
+extern s32 Battle_HasUnitPlacementCapacity();
 extern s32 Unit_GetProperty();
 extern s32 func_020b51d4();
 extern s32 Unit_GetBattleSlotProperty();
@@ -1067,7 +1067,7 @@ s32 func_020cceb0(S *s, u32 op)
     }
     case 0x6a6: {
         ScriptVm_ReadArguments(s, data_0211d9d0, &G.l_d8);
-        s->f208 = func_02062f24(G.l_d8);
+        s->f208 = Unit_FindReciprocalFlagRelationPartner(G.l_d8);
         return 2;
     }
     case 0x68c: {
@@ -1133,7 +1133,7 @@ s32 func_020cceb0(S *s, u32 op)
         return 2;
     }
     case 0x6af: {
-        s->f208 = func_020984d8(-1);
+        s->f208 = Battle_HasUnitPlacementCapacity(-1);
         return 2;
     }
     case 0x6b0: {

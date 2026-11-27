@@ -13,7 +13,7 @@ extern s32 func_020f222c(R *r);
 extern void func_020f6208(void);
 extern s32 func_020f2314(R *r);
 extern s32 func_020f22b0(R *r);
-extern s32 func_020f28a0(u32 a, u32 id, u32 b, P *p);
+extern s32 MenuWidget_MatchesEntryFilter(u32 a, u32 id, u32 b, P *p);
 extern u8 *SaveData_GetMainBlock(void);
 extern s32 func_020f2478(u32 id, W *w);
 extern void MenuWidget_GetEntryResultValues(u32 id, void *buf, u32 n);
@@ -66,11 +66,11 @@ void func_020f2ec0(u32 id, u32 state, P *p)
     *(u8 *)r = (*(u8 *)r & ~0xf) | (state & 0xf);
     if (func_020f222c(r) != 0 || a != 0) func_020f6208();
     if (func_020f2314(r) != 0) {
-        if ((a = func_020f28a0(0x200, id, 0, p)) == 0) return;
+        if ((a = MenuWidget_MatchesEntryFilter(0x200, id, 0, p)) == 0) return;
         { u8 *g = SaveData_GetMainBlock(); *(u16 *)(g + 0x3390) |= 0x2000; return; }
     }
     if ((a = func_020f22b0(r)) == 0) return;
-    if ((a = func_020f28a0(0x19c00, id, 1, p)) == 0) return;
+    if ((a = MenuWidget_MatchesEntryFilter(0x19c00, id, 1, p)) == 0) return;
     n = 0;
     if (p != 0) {
         if (p->b21 & 1) n = 1;

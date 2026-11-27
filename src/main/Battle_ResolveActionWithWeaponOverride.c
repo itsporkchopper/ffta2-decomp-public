@@ -22,7 +22,7 @@ extern void Unit_ClearEquippedWeapons(void *);
 extern s32 Battle_ResolveActionResults(void *, void *, void *, void *, u8, u8, u16, u32, u32, u32, u32, u32, u32, u32);
 extern u32 func_0207b980(void *);
 extern u32 func_0207b990(void *, u32);
-extern void func_0207a3a4(u32);
+extern void Battle_DeferSuccessorsOfMarkedUnitResults(u32);
 
 s32 Battle_ResolveActionWithWeaponOverride(void *a, void *b, C *c, u8 *d, u8 e, u8 f, u16 g, u32 h, u32 i, u32 j, u32 k, u32 l, u32 m, u32 n)
 {
@@ -40,7 +40,7 @@ s32 Battle_ResolveActionWithWeaponOverride(void *a, void *b, C *c, u8 *d, u8 e, 
         p = func_0207b990(a, p);
     cond:
         if (func_0207b990(a, p) != 0) goto body;
-        func_0207a3a4(p);
+        Battle_DeferSuccessorsOfMarkedUnitResults(p);
     }
     return r;
 }

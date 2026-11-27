@@ -6,10 +6,10 @@ extern u32 func_0207b998(void *);
 extern u32 func_0207b9a0(void *, u32);
 extern void Dir_GetDelta(u32, u8 *, u8 *);
 extern s32 Battle_CollectContiguousUnitsAlongTileStep(void *, s32, s32 *, s32, s32, s32);
-extern s32 func_0207a644(s32 *, s32, s32, s32);
-extern s32 func_0207a228(void *, void *, s32, s32, s32);
+extern s32 Battle_CompactAndSortDisplacementUnits(s32 *, s32, s32, s32);
+extern s32 Battle_ApplyUnitResultTileDisplacement(void *, void *, s32, s32, s32);
 extern void Battle_QueueUnitTileInteractions(void *, void *, s32);
-extern void func_0207a804(void *, s32);
+extern void Battle_CancelQueuedUnitStateChanges(void *, s32);
 extern u8 *Battle_AppendUnitResultNode(void *, s32, s32);
 extern u8 *Unit_GetProperty(s32, s32);
 extern s32 Battle_ProcessQueuedUnitTileInteractions(void *, void *, void *, u32);
@@ -51,15 +51,15 @@ b2:
     i++;
 c2:
     if (i < n) goto b2;
-    m = func_0207a644(arr2, m, *(s32 *)(p + 0x38), p[0x34]);
+    m = Battle_CompactAndSortDisplacementUnits(arr2, m, *(s32 *)(p + 0x38), p[0x34]);
     i = 0;
     goto c3;
 b3:
     {
         e = (u8 *)arr1[i];
-        k = func_0207a228(a, e, *(s32 *)(p + 0x38), (s8)pr[1], (s8)pr[0]);
+        k = Battle_ApplyUnitResultTileDisplacement(a, e, *(s32 *)(p + 0x38), (s8)pr[1], (s8)pr[0]);
         Battle_QueueUnitTileInteractions(a, c, *(s32 *)(e + 0x10));
-        if (k != 0) func_0207a804(c, *(s32 *)(e + 0x10));
+        if (k != 0) Battle_CancelQueuedUnitStateChanges(c, *(s32 *)(e + 0x10));
     }
     i++;
 c3:
@@ -71,9 +71,9 @@ b4:
         e = Battle_AppendUnitResultNode(p, 0, 0);
         *(s32 *)(e + 0x10) = arr2[i];
         e[0x1a] = (e[0x1a] & ~0xf) | 1;
-        k = func_0207a228(a, e, *(s32 *)(p + 0x38), (s8)pr[1], (s8)pr[0]);
+        k = Battle_ApplyUnitResultTileDisplacement(a, e, *(s32 *)(p + 0x38), (s8)pr[1], (s8)pr[0]);
         Battle_QueueUnitTileInteractions(a, c, *(s32 *)(e + 0x10));
-        if (k != 0) func_0207a804(c, arr2[i]);
+        if (k != 0) Battle_CancelQueuedUnitStateChanges(c, arr2[i]);
     }
     i++;
 c4:

@@ -2,12 +2,12 @@
 typedef struct { u8 pad[0x208]; s32 f208; } S;
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 Battle_GetContext(void);
-extern const char data_0211c5c0[];
+extern const char gScriptBuiltinRunDismissibleMessagePromptArgumentFormat[];
 extern s32 Obj_RunDismissibleMessagePrompt(s32, s32, s32);
 s32 ScriptBuiltin_RunDismissibleMessagePrompt(S *s)
 {
     s32 a, b;
-    ScriptVm_ReadArguments(s, data_0211c5c0, &a, &b);
+    ScriptVm_ReadArguments(s, gScriptBuiltinRunDismissibleMessagePromptArgumentFormat, &a, &b);
     s->f208 = Obj_RunDismissibleMessagePrompt(a, b, *(s32 *)(Battle_GetContext() + 0xc90c));
     return 2;
 }

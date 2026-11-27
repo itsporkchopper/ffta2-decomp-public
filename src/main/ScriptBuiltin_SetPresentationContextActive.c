@@ -2,13 +2,13 @@
 typedef struct { u8 pad[0x208]; s32 f208; } S;
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 Battle_GetContext(void);
-extern const char data_0211c62c[];
+extern const char gScriptBuiltinSetPresentationContextActiveArgumentFormat[];
 extern void BattleVisual_BeginPresentationContext(s32, s32, s32);
 extern void BattleVisual_EndPresentationContext(s32, s32, s32, s32, s32);
 s32 ScriptBuiltin_SetPresentationContextActive(S *s)
 {
     s32 a, b;
-    ScriptVm_ReadArguments(s, data_0211c62c, &b);
+    ScriptVm_ReadArguments(s, gScriptBuiltinSetPresentationContextActiveArgumentFormat, &b);
     if (b != 0) {
         BattleVisual_BeginPresentationContext(Battle_GetContext(), 0, *(s32 *)(Battle_GetContext() + 0xc90c));
     } else {

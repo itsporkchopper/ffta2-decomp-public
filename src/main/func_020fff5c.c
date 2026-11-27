@@ -49,7 +49,7 @@ extern s32 func_020fbfc0(u16);
 extern s32 func_020fbe50(u32, s32);
 extern s32 UiWindow_CreateSegmentedTextSequenceHost(s32, u16 *, s32);
 extern s32 ResourceLoad_GetFilePayloadByKey(s32, const char *);
-extern s32 func_020ffdcc(u16, s32, s32);
+extern s32 UiWindow_CreateEntryResultsList(u16, s32, s32);
 extern void func_020f5574(u16);
 extern X *func_020cb288(u16);
 extern u16 *SystemData_GetEntryResourceRecord(u16);
@@ -126,7 +126,7 @@ void func_020fff5c(W *self, s32 st)
         break;
     }
     case 5:
-        self->fac = func_020ffdcc(self->h98, 0, ResourceLoad_GetFilePayloadByKey(self->fb4, data_0211e678));
+        self->fac = UiWindow_CreateEntryResultsList(self->h98, 0, ResourceLoad_GetFilePayloadByKey(self->fb4, data_0211e678));
         break;
     case 7:
         self->fa0.b0 = 1;
@@ -159,7 +159,7 @@ void func_020fff5c(W *self, s32 st)
         self->fa8 = UiWindow_CreateSegmentedTextSequenceHost(2, &self->h98, self->f94);
         break;
     case 13:
-        self->fac = func_020ffdcc(self->h98, 1, ResourceLoad_GetFilePayloadByKey(self->fb4, data_0211e698));
+        self->fac = UiWindow_CreateEntryResultsList(self->h98, 1, ResourceLoad_GetFilePayloadByKey(self->fb4, data_0211e698));
         break;
     case 14:
         if (func_020cb288(self->h98)->b2b != 0) {

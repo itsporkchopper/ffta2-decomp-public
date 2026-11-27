@@ -6,8 +6,8 @@ extern void MenuGraphics_ResumeUnitStripUpdates(void);
 extern void AudioStream_FadeVolumePercent(u32 a);
 extern void Sound_SetBattleEffectVolumePercent(u32 a);
 extern void Sound_SetMenuEffectVolumePercent(u32 a);
-extern void func_02023200(u32 a);
-extern void func_02023f58(u32 a, u32 b);
+extern void EfxAux_SetSharedPlaybackBuffersSuspended(u32 a);
+extern void EfxMapController_InterruptOrRestoreSequence(u32 a, u32 b);
 extern void Map_ResumeAllTextureAnimations(void);
 extern void Map_SetRectangleCutoutsEnabled(u32 a);
 
@@ -19,8 +19,8 @@ void Efx_EndBattlePresentationOverrides(void)
     }
     Sound_SetBattleEffectVolumePercent(0x64);
     Sound_SetMenuEffectVolumePercent(0x64);
-    func_02023200(0);
-    func_02023f58(0, 1);
+    EfxAux_SetSharedPlaybackBuffersSuspended(0);
+    EfxMapController_InterruptOrRestoreSequence(0, 1);
     Map_ResumeAllTextureAnimations();
     if (data_021289cc.f8 == 0) return;
     data_021289cc.f8 = 0;

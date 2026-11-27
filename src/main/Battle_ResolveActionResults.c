@@ -124,7 +124,7 @@ extern u32 Dir_FindConfiguredPositionGroup(u8 *);
 extern u32 func_020458f4(u32);
 extern void SaveData_SetFlag(u32, s32);
 extern s32 func_02047104(u16);
-extern s32 func_020984d8(s32);
+extern s32 Battle_HasUnitPlacementCapacity(s32);
 extern u8 Battle_GetDirectionToFilteredUnitCentroid(s32, u32, u32);
 extern s32 EventScript_ResolvePlacementTemplateIndex(s32);
 extern s32 Unit_FindOrCreateFromEventTemplate(u32, u32, u32, u32, s32);
@@ -147,7 +147,7 @@ extern u8 *Battle_GetContext(void);
 extern s32 func_020ec1ac(u8 *, u32);
 extern s32 func_02048e08(u16);
 extern void Battle_RestoreTemporaryUnitPositions(void *);
-extern void func_020766b0(E *);
+extern void Battle_MoveDisplacementMarksToFinalUnitResults(E *);
 extern s32 Battle_ProcessQueuedUnitTileInteractions(u32, u8 *, void *, s32);
 
 #pragma opt_lifetimes off
@@ -857,7 +857,7 @@ c79aa0:
         if (Unit_FindAtTile(sc4[0], sc4[1]) == 0) {
             s32 hv;
             u8 dirv;
-            if (func_020984d8(-1) == 0) goto l79d44;
+            if (Battle_HasUnitPlacementCapacity(-1) == 0) goto l79d44;
             dirv = Battle_GetDirectionToFilteredUnitCentroid(flg(a3, 1) == 0, sc4[0], sc4[1]);
             hv = EventScript_ResolvePlacementTemplateIndex(0x7f);
             if (hv != 0xff) {
@@ -976,7 +976,7 @@ l79d44:
         *(u16 *)((u8 *)e->f38 + 0x38) = s90;
     }
     Battle_RestoreTemporaryUnitPositions(wk308);
-    func_020766b0(e);
+    Battle_MoveDisplacementMarksToFinalUnitResults(e);
     Mem_Free(sc8);
     Battle_ProcessQueuedUnitTileInteractions(p0, g, p8, p7);
     return s9c;

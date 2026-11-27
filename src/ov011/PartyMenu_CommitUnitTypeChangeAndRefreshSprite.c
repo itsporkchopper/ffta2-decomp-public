@@ -8,14 +8,14 @@ typedef struct {
 } Self;
 
 extern s32 func_020b5110(void *);
-extern void func_02098bf8(void *);
+extern void Unit_ResetTypeAndBaseProperties(void *);
 extern void Unit_ChangeType(void *, s32);
 extern void MenuUnitSprite_ReleaseEntryAnimation(void *);
 extern void MenuUnitSprite_TransferStagedAnimation(void *);
 
 s32 PartyMenu_CommitUnitTypeChangeAndRefreshSprite(Self *self) {
     if (func_020b5110(*self->p) != 0) {
-        func_02098bf8(*self->p);
+        Unit_ResetTypeAndBaseProperties(*self->p);
     } else {
         Unit_ChangeType(*self->p, self->b60d);
     }

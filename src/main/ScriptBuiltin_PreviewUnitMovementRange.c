@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 pad[0xc0]; void *f0c0; } H;
 typedef struct { u8 pad[0xc]; void (*f0c)(s32 a); } V;
-extern const char data_0211c56c[];
+extern const char gScriptBuiltinPreviewUnitMovementRangeArgumentFormat[];
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern u8 *Battle_GetContext(void);
 extern void Battle_SetUnitSelectionEnabled(s32 a);
@@ -33,7 +33,7 @@ s32 ScriptBuiltin_PreviewUnitMovementRange(void *self)
     void *c;
     void *p;
     s32 t;
-    ScriptVm_ReadArguments(self, data_0211c56c, &a);
+    ScriptVm_ReadArguments(self, gScriptBuiltinPreviewUnitMovementRangeArgumentFormat, &a);
     fl = *(u32 *)(Battle_GetContext() + 0xc000 + 0x930);
     Battle_SetUnitSelectionEnabled(0);
     st = MapCursor_GetMode();

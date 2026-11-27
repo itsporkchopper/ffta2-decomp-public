@@ -9,7 +9,7 @@ extern u8 *Battle_GetContext(void);
 extern u32 Battle_NextRandomU16(void);
 extern s32 func_020cceb0(void);
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
-extern const char data_0211c824[], data_0211c830[];
+extern const char gBattleCalcSetNativeStateArgumentFormat[], gBattleCalcGetNativeStateArgumentFormat[];
 #pragma opt_strength_reduction off
 #pragma opt_loop_invariants off
 s32 BattleCalc_DispatchNative(S *self, s32 msg)
@@ -22,7 +22,7 @@ s32 BattleCalc_DispatchNative(S *self, s32 msg)
         self->f208 = Battle_NextRandomU16();
         return 2;
     case 0x11:
-        ScriptVm_ReadArguments(self, data_0211c824, &a11, &b11, &c11, &d11, &ev11);
+        ScriptVm_ReadArguments(self, gBattleCalcSetNativeStateArgumentFormat, &a11, &b11, &c11, &d11, &ev11);
         switch (a11) {
         case 0:
             if (c11 >= 0 && (u32)c11 < 8) q->arr[c11] = ev11;
@@ -33,7 +33,7 @@ s32 BattleCalc_DispatchNative(S *self, s32 msg)
         }
         return 2;
     case 0x12:
-        ScriptVm_ReadArguments(self, data_0211c830, &a12, &b12, &c12, &d12);
+        ScriptVm_ReadArguments(self, gBattleCalcGetNativeStateArgumentFormat, &a12, &b12, &c12, &d12);
         switch (a12) {
         case 0:
             if (c12 >= 0 && (u32)c12 < 8) self->f208 = q->arr[c12];

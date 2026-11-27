@@ -2,8 +2,8 @@
 typedef struct { u8 pad[0x208]; s32 f208; } S;
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern const char data_0211c5b0[];
-extern s32 func_02096b14(void);
-extern void func_02096bec(s32, u8 *, u8 *);
+extern s32 ResourceLoad_GetEntryPlacementTileCount(void);
+extern void ResourceLoad_GetEntryPlacementTile(s32, u8 *, u8 *);
 s32 func_0206a1bc(S *s)
 {
     s32 n;
@@ -12,10 +12,10 @@ s32 func_0206a1bc(S *s)
     u8 b1;
     u8 b0;
     ScriptVm_ReadArguments(s, data_0211c5b0, &n, &p1, &p2);
-    if (func_02096b14() <= n) {
+    if (ResourceLoad_GetEntryPlacementTileCount() <= n) {
         s->f208 = 0;
     } else {
-        func_02096bec(n, &b1, &b0);
+        ResourceLoad_GetEntryPlacementTile(n, &b1, &b0);
         *p1 = b1;
         *p2 = b0;
         s->f208 = 1;

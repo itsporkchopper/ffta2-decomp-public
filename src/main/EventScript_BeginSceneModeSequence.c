@@ -1,0 +1,139 @@
+#include "types.h"
+#pragma opt_propagation off
+
+typedef struct {
+    u32 pad : 8;
+    u32 f8 : 1;
+    s32 f9 : 1;
+    u32 f10 : 1;
+    s32 f11 : 1;
+    s32 f12 : 1;
+    s32 f13 : 1;
+} B;
+typedef struct { s32 a; s32 b; } L;
+
+extern u8 data_0212ef60;
+extern void MI_CpuFill8(void *d, s32 v, u32 n);
+extern void Battle_ReleaseCurrentActionList();
+extern void func_020dfcc0();
+extern void func_020dfcf4();
+extern s32 EventScript_GetSceneResourceEntryId();
+extern void func_020bc3bc();
+extern void Battle_RenumberUnits();
+extern B *func_020bca7c(void);
+extern void SaveData_SetByteVariable(u32 a, s32 b);
+extern void func_020dfc04(L *l);
+extern void func_020dfc38();
+extern void func_020df8fc(L *l);
+extern void func_020df94c();
+extern void func_020df968(L *l);
+extern void func_020df9b8();
+extern s32 func_02096a58(s32 a);
+extern void func_020df9d4(L *l);
+extern void func_020dfa28();
+extern void func_020dfab8(L *l);
+extern void func_020dfb08();
+extern s32 func_0209177c();
+extern void func_020bc9d0();
+extern void func_020dfc54(L *l);
+extern void func_020dfca4();
+extern void func_02100d90(s32 a, s32 b);
+extern void func_02100dac(s32 a, u8 *b);
+extern void func_02100e18();
+extern void func_0209570c();
+extern void func_020af2e4();
+extern void EventScript_PollUnitPreloadAndPresentation();
+
+void *EventScript_BeginSceneModeSequence(u32 c)
+{
+    L l;
+    B *b;
+    s32 q;
+    u32 id;
+    
+
+    MI_CpuFill8(&l, 0, 8);
+    switch (c) {
+    case 15:
+        Battle_ReleaseCurrentActionList();
+        func_020dfcc0();
+        return (void *)func_020dfcf4;
+    case 1:
+        EventScript_GetSceneResourceEntryId();
+        func_020bc3bc();
+        Battle_RenumberUnits();
+        if (func_020bca7c()->f9 == 0) {
+            u16 k;
+            k = 0x195;
+            goto cond;
+        body:
+            SaveData_SetByteVariable(k, 0);
+            k++;
+        cond:
+            if (k <= 0x1a6) goto body;
+        }
+        return 0;
+    case 8:
+        func_020dfc04(&l);
+        return (void *)func_020dfc38;
+    case 3:
+        l.b = EventScript_GetSceneResourceEntryId();
+        func_020df8fc(&l);
+        return (void *)func_020df94c;
+    case 4:
+        if (func_020bca7c()->f9 != 0) {
+            if (func_020bca7c()->f11 == 0) return 0;
+        }
+        func_020bca7c()->f11 = 1;
+        func_020df968(&l);
+        return (void *)func_020df9b8;
+    case 5:
+        if (func_020bca7c()->f9 != 0) {
+            if (func_020bca7c()->f12 == 0) return 0;
+        }
+        func_020bca7c()->f12 = 1;
+        l.a = func_02096a58(3);
+        func_020df9d4(&l);
+        return (void *)func_020dfa28;
+    case 6:
+        if (func_020bca7c()->f9 != 0) {
+            if (func_020bca7c()->f13 == 0) return 0;
+        }
+        func_020bca7c()->f13 = 1;
+        func_020dfab8(&l);
+        return (void *)func_020dfb08;
+    case 7:
+        Battle_ReleaseCurrentActionList();
+        if (func_0209177c() == 2) {
+            func_020bc9d0();
+        }
+        q = func_0209177c() == 1 ? 0 : (q = 0, 1);
+        l.a = q;
+        func_020dfc54(&l);
+        return (void *)func_020dfca4;
+    case 10:
+        b = func_020bca7c();
+        id = 0;
+        q = EventScript_GetSceneResourceEntryId();
+        Battle_ReleaseCurrentActionList();
+        func_02100d90(q, func_0209177c() == 1 ? 1 : 0);
+        func_02100dac(q, (u8 *)b + 0x13a0);
+        return (void *)func_02100e18;
+    case 11:
+        if (func_020bca7c()->f9 != 0) {
+            if (func_020bca7c()->f13 == 0) return 0;
+        }
+        func_020bca7c()->f13 = 1;
+        data_0212ef60 = 0;
+        return (void *)func_0209570c;
+    case 13:
+        if (func_020bca7c()->f9 != 0) {
+            if (func_020bca7c()->f8 == 0) return 0;
+        }
+        data_0212ef60 = 0;
+        func_020af2e4();
+        return (void *)EventScript_PollUnitPreloadAndPresentation;
+    default:
+        return 0;
+    }
+}

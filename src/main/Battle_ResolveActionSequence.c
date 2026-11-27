@@ -43,7 +43,7 @@ extern P *func_0207b990(O *a, P *p);
 extern P *func_0207b998(P *p);
 extern P *func_0207b9a0(P *p, P *q);
 extern void MATH_QSort(void *a, u32 b, u32 c, void *cb, u32 d);
-extern void func_020766b0(P *p);
+extern void Battle_MoveDisplacementMarksToFinalUnitResults(P *p);
 extern void Battle_ResolveQueuedFollowupActions(O *a, G *g, u8 p6, u8 p7, s32 p8, void *buf);
 extern void func_0207aac0(G *g, O *a, void *buf);
 extern void func_0207ad14(O *a, G *g, void *buf);
@@ -137,7 +137,7 @@ b5:
         x = func_0207b9a0(s30, x);
 c5:
         if (x != 0) goto b5;
-        func_020766b0(s30);
+        Battle_MoveDisplacementMarksToFinalUnitResults(s30);
     }
     i = 0;
     goto c6;

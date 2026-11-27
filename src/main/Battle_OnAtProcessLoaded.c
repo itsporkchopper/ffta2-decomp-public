@@ -9,7 +9,7 @@ extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void ScriptVm_BindProgram(void *a, void *b, s32 c, void *d);
 extern void ScriptVm_PrepareEntryCall(void *a, void *b, s32 c);
 extern void BattleScript_DispatchBuiltinOrNative(void);
-extern u8 data_0211c730[];
+extern u8 gBattleLoadedScriptEntryArgumentFormat[];
 typedef struct { u8 pad[0x14]; void *data; s32 fileSize; u8 pad2[8]; u8 *battleContext; } O;
 void Battle_OnAtProcessLoaded(O *request, s32 task)
 {
@@ -23,5 +23,5 @@ void Battle_OnAtProcessLoaded(O *request, s32 task)
     *(void **)(battleContext + 0xc910) = Mem_AllocHeap6(vmSizeBytes);
     MI_CpuFill8(*(void **)(battleContext + 0xc910), 0, (s32)vmSizeBytes);
     ScriptVm_BindProgram(*(void **)(battleContext + 0xc910), programData, 0x400, BattleScript_DispatchBuiltinOrNative);
-    ScriptVm_PrepareEntryCall(*(void **)(battleContext + 0xc910), data_0211c730, 0);
+    ScriptVm_PrepareEntryCall(*(void **)(battleContext + 0xc910), gBattleLoadedScriptEntryArgumentFormat, 0);
 }

@@ -19,9 +19,9 @@ extern void func_02090140(u8 *w, u8 *h);
 extern s32 Map_GetTileInfo(void *out, s32 x, s32 y);
 extern void *Unit_GetBattleSlotProperty(u32 h, s32 k);
 extern s32 Map_GetTileHeightForMovementProfile(void *p, void *buf);
-extern s32 func_020428b4(void *buf);
+extern s32 Map_GetTileInfoSurfaceHeight(void *buf);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern BOOL func_02044344(S *s, s16 x, s16 y);
+extern BOOL Battle_IsDiamondTileCandidateAllowed(S *s, s16 x, s16 y);
 s32 Battle_CollectFilteredDiamondTiles(P *out, s32 h, s32 range, s32 lim, s16 x, s16 y, u32 fa, u32 fb) {
     u8 buf[12];
     s32 x2;
@@ -36,7 +36,7 @@ s32 Battle_CollectFilteredDiamondTiles(P *out, s32 h, s32 range, s32 lim, s16 x,
     func_02090140(&ww, &hh);
     if (Map_GetTileInfo(buf, x, y) == 0) return cnt;
     if (h != 0) v = Map_GetTileHeightForMovementProfile(Unit_GetBattleSlotProperty(h, 0x45), buf);
-    else v = func_020428b4(buf);
+    else v = Map_GetTileInfoSurfaceHeight(buf);
     MI_CpuFill8(&s, 0, 0x10);
     s.h = h;
     s.w = ww;
@@ -49,7 +49,7 @@ s32 Battle_CollectFilteredDiamondTiles(P *out, s32 h, s32 range, s32 lim, s16 x,
     s.f0 = (u8)fb;
     s.r = range;
     s.lim = lim;
-    if (func_02044344(&s, x, y)) {
+    if (Battle_IsDiamondTileCandidateAllowed(&s, x, y)) {
         if (out != 0) {
             out[cnt].x = x;
             out[cnt].y = y;
@@ -64,7 +64,7 @@ ob:
     b1:
         x2 = x + (k - r);
         y2 = y - k;
-        if (func_02044344(&s, x2, y2)) {
+        if (Battle_IsDiamondTileCandidateAllowed(&s, x2, y2)) {
             if (out != 0) { out[cnt].x = x2; out[cnt].y = y2; }
             cnt++;
         }
@@ -76,7 +76,7 @@ ob:
     b2:
         x2 = x + k;
         y2 = y + (k - r);
-        if (func_02044344(&s, x2, y2)) {
+        if (Battle_IsDiamondTileCandidateAllowed(&s, x2, y2)) {
             if (out != 0) { out[cnt].x = x2; out[cnt].y = y2; }
             cnt++;
         }
@@ -88,7 +88,7 @@ ob:
     b3:
         x2 = x + (r - k);
         y2 = y + k;
-        if (func_02044344(&s, x2, y2)) {
+        if (Battle_IsDiamondTileCandidateAllowed(&s, x2, y2)) {
             if (out != 0) { out[cnt].x = x2; out[cnt].y = y2; }
             cnt++;
         }
@@ -100,7 +100,7 @@ ob:
     b4:
         x2 = x - k;
         y2 = y + (r - k);
-        if (func_02044344(&s, x2, y2)) {
+        if (Battle_IsDiamondTileCandidateAllowed(&s, x2, y2)) {
             if (out != 0) { out[cnt].x = x2; out[cnt].y = y2; }
             cnt++;
         }
