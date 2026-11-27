@@ -24,11 +24,12 @@ Run one tools/selftest.sh and check its exit before committing tools.
 Commit tools and docs separately from src. Run one tools/land.sh gate
 without pushing. Keep the verdict rows as the durable evidence.
 
-The first eighty landings covered 5192 verified aliases.
-The eighty-first adds 2 global names and 111 scoped bindings.
-The tree has 9875/10240 global names and 17503 scoped bindings.
+The first eighty-one landings covered 5194 verified aliases.
+The eighty-second adds 4 global names and 129 scoped bindings.
+The overlay names cover one return-scene submode halfword and three handshake-send fields. Other ranges remain anonymous.
+The tree has 9879/10246 global names and 17632 scoped bindings.
 Verdict tables are under docs/research/names/. Use rebind.py for scoped maps.
 
-List and entry-group scopes are in bulk_bindings_156/ through bulk_bindings_158/.
-OV006 and OV013 data boundary audits are in progress.
+Effect and area-map scopes are in bulk_bindings_159/ through bulk_bindings_162/.
+The remaining OV005 function and selected effect ranges are under review.
 Run names.py stale before reusing packs.
