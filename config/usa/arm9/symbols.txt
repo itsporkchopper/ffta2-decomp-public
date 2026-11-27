@@ -6946,8 +6946,8 @@ gScriptBuiltinScoreAndSortAiActionCandidatesArgumentFormat kind:data(any) addr:0
 gScriptBuiltinReadAiActionCandidateArgumentFormat kind:data(any) addr:0x0211d3ec
 gScriptBuiltinSelectAiActionAbilityAndPositionArgumentFormat kind:data(any) addr:0x0211d3f4
 gScriptBuiltinFindReachableAiGridDestinationArgumentFormat kind:data(any) addr:0x0211d408
-data_0211d414 kind:data(any) addr:0x0211d414
-data_0211d41c kind:data(any) addr:0x0211d41c
+gScriptBuiltinSetAiCandidateFootprintRejectionArgumentFormat kind:data(any) addr:0x0211d414
+gScriptBuiltinSetAiSecondAbilitySelectionEnabledArgumentFormat kind:data(any) addr:0x0211d41c
 gScriptBuiltinSetAiWorkingTileCoordinatesArgumentFormat kind:data(any) addr:0x0211d420
 gScriptBuiltinGetAiWorkingTileCoordinatesArgumentFormat kind:data(any) addr:0x0211d428
 gScriptBuiltinSetAiWorkingUnitArgumentFormat kind:data(any) addr:0x0211d430
@@ -6963,7 +6963,7 @@ gScriptBuiltinPromoteAiActionCandidatesForUnitArgumentFormat kind:data(any) addr
 gScriptBuiltinInvalidateAiActionCandidatesByFlagsArgumentFormat kind:data(any) addr:0x0211d4a4
 gScriptBuiltinFindDestinationNearTileArgumentFormat kind:data(any) addr:0x0211d4a8
 gScriptBuiltinSelectAiActionForTargetUnitArgumentFormat kind:data(any) addr:0x0211d4b4
-data_0211d4c8 kind:data(any) addr:0x0211d4c8
+gScriptBuiltinSetAiReferenceComparisonCommandModeEnabledArgumentFormat kind:data(any) addr:0x0211d4c8
 gBattleUnitAiProgramPathFormatStorage kind:data(any) addr:0x0211d4cc
 gBattleUnitAiScriptEntryArgumentFormat kind:data(any) addr:0x0211d4e4
 gSystemDataPakPath kind:data(any) addr:0x0211d4ec
