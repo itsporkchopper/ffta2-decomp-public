@@ -1,6 +1,6 @@
 #include "types.h"
-typedef struct { u32 f0, f4, f8; void (*fc)(u32); } DD;
-typedef struct { u32 h, q, x, y; u16 s10, s12; u8 b14, b15; u8 pad16[2]; u8 f18[12]; u8 f24[12]; } E;
+typedef struct { u32 f0, f4, f8; void (*waitCallback)(u32); } BattleMapObjectWaitContextView;
+typedef struct { u32 unit, mapObjectEntry, queriedValue, operationOutcomeFlags; u16 displacementAnimationId, stateAnimationId; u8 b14, deferredHidePending; u8 pad16[2]; u8 unitFlagAdditionBits[12]; u8 unitFlagRemovalBits[12]; } BattleMapObjectInteractionRecord;
 typedef struct { u32 f0; } L;
 extern void MI_CpuFill8(void *, u32, u32);
 extern u32 *Battle_GetUnitTable(void);
@@ -19,7 +19,7 @@ extern u32 BattleMapObject_GetTileData(u32);
 extern u32 BattleCalc_CallFunction(void *, s32, u32, const void *, ...);
 extern void MI_CpuCopy8(void *, void *, u32);
 extern u32 Unit_GetStateAnimationId(u32);
-extern void BattleMapObject_RunTileInteractionEffect(E *, u32, u32, DD *);
+extern void BattleMapObject_RunTileInteractionEffect(BattleMapObjectInteractionRecord *, u32, u32, BattleMapObjectWaitContextView *);
 extern void *BattleMapObject_UnlinkEntry(u32, u32);
 extern void BattleMapObject_TryClearTileData(void *);
 extern void BattleMapObject_ReindexGroupEntries(u32);
@@ -28,18 +28,18 @@ extern s32 func_020621f8(u32);
 extern s32 func_02063524(u32);
 extern void BattleCalc_Release(void *);
 extern void UnitActor_CopyDirectionAndPlacementToBattleSlot(u32);
-extern void Obj_RunDismissibleMessagePrompt(u32, s32, DD *);
-extern void BattleVisual_BeginPresentationContext(u8 *, u32, DD *);
-extern s32 BattleMapObject_RunUnitHideAndItemDrops(E *, s32, s32, DD *, u32 *);
+extern void Obj_RunDismissibleMessagePrompt(u32, s32, BattleMapObjectWaitContextView *);
+extern void BattleVisual_BeginPresentationContext(u8 *, u32, BattleMapObjectWaitContextView *);
+extern s32 BattleMapObject_RunUnitHideAndItemDrops(BattleMapObjectInteractionRecord *, s32, s32, BattleMapObjectWaitContextView *, u32 *);
 extern u32 UnitType_FindAbilityEntryIndex(u32, u32);
 extern void Battle_CreateAndResolveUnitAbilityActionList(u32, u32, u32, u32);
 extern void BattleVisual_RunActionListPresentations(u8 *, u32);
 extern void Battle_ReleaseActionList(u32);
 extern void func_02063574(u32);
-extern void BattleVisual_RunMessageAndUnitSummaryList(u32, DD *);
+extern void BattleVisual_RunMessageAndUnitSummaryList(u32, BattleMapObjectWaitContextView *);
 extern u32 List_Remove(u32, u32);
 extern void Mem_Free(u32);
-extern void BattleVisual_EndPresentationContext(u8 *, DD *, s32, s32, s32);
+extern void BattleVisual_EndPresentationContext(u8 *, BattleMapObjectWaitContextView *, s32, s32, s32);
 extern void ScriptVm_PushArguments(u32, const void *, ...);
 extern void ScriptVm_CallFunction(u32, u32, u32);
 extern void UnitActor_QueueStateAnimationByUnit(u8 *, u32, u32);
@@ -57,209 +57,209 @@ static inline s32 f20(u32 p) { return (Unit_GetProperty(p, 8) & 0x20) != 0; }
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
-s32 BattleMapObject_ProcessUnitTileInteractions(u32 A, u32 B, u8 C, u8 D, DD *d)
+s32 BattleMapObject_ProcessUnitTileInteractions(u32 mapObjectContext, u32 requestedUnit, u8 requestedTileX, u8 requestedTileY, BattleMapObjectWaitContextView *waitContext)
 {
-    E w[8];
-    u32 arr[12];
-    u32 head;
-    u32 y;
-    u32 nxt;
-    s32 f3c;
+    BattleMapObjectInteractionRecord interactionRecords[8];
+    u32 interactionUnits[12];
+    u32 notificationHead;
+    u32 operationOutcomeFlags;
+    u32 nextMapObjectEntry;
+    s32 interactionsStarted;
     s32 f38;
     u32 q;
-    u32 h;
-    s32 f34;
-    s32 f30;
-    s32 j;
-    u32 u1;
-    u32 u2;
-    s32 n;
-    s32 cnt;
-    s32 i;
+    u32 currentUnit;
+    s32 calculationRuntimeNeedsRelease;
+    s32 deferredHidePending;
+    s32 unitIndex;
+    u32 interactionTileX;
+    u32 interactionTileY;
+    s32 unitCount;
+    s32 interactionCount;
+    s32 scanIndex;
     s32 fl;
-    u32 x;
-    MI_CpuFill8(&head, 0, 4);
-    MI_CpuFill8(w, 0, 0x180);
-    f34 = 0;
-    f3c = 0;
-    cnt = 0;
-    if (B != 0) {
-        ((volatile u32 *)arr)[0] = B;
-        n = 1;
+    u32 queriedValue;
+    MI_CpuFill8(&notificationHead, 0, 4);
+    MI_CpuFill8(interactionRecords, 0, 0x180);
+    calculationRuntimeNeedsRelease = 0;
+    interactionsStarted = 0;
+    interactionCount = 0;
+    if (requestedUnit != 0) {
+        ((volatile u32 *)interactionUnits)[0] = requestedUnit;
+        unitCount = 1;
         goto afterfill;
     }
-    n = 0;
-    i = 0;
+    unitCount = 0;
+    scanIndex = 0;
     goto fc;
 fb:
-    if (Battle_GetUnitTable()[i] == 0) goto fnx;
-    if (z6(Battle_GetUnitTable()[i]) != 0) goto fnx;
-    if (f20(Battle_GetUnitTable()[i]) != 0) goto fnx;
-    arr[n] = Battle_GetUnitTable()[i];
-    n++;
+    if (Battle_GetUnitTable()[scanIndex] == 0) goto fnx;
+    if (z6(Battle_GetUnitTable()[scanIndex]) != 0) goto fnx;
+    if (f20(Battle_GetUnitTable()[scanIndex]) != 0) goto fnx;
+    interactionUnits[unitCount] = Battle_GetUnitTable()[scanIndex];
+    unitCount++;
 fnx:
-    i++;
+    scanIndex++;
 fc:
-    if (i < 12) goto fb;
+    if (scanIndex < 12) goto fb;
 afterfill:
     f38 = 0;
-    j = 0;
+    unitIndex = 0;
     goto jc;
 jb:
-    h = arr[j];
-    if (B != 0) {
-        u1 = C;
-        u2 = D;
+    currentUnit = interactionUnits[unitIndex];
+    if (requestedUnit != 0) {
+        interactionTileX = requestedTileX;
+        interactionTileY = requestedTileY;
     } else {
-        u1 = Unit_GetBattleSlotProperty(h, 0x2e) & 0xff;
-        u2 = Unit_GetBattleSlotProperty(h, 0x2f) & 0xff;
+        interactionTileX = Unit_GetBattleSlotProperty(currentUnit, 0x2e) & 0xff;
+        interactionTileY = Unit_GetBattleSlotProperty(currentUnit, 0x2f) & 0xff;
     }
-    q = BattleMapObject_FindFirstEntryAtTile(A, u1, u2);
+    q = BattleMapObject_FindFirstEntryAtTile(mapObjectContext, interactionTileX, interactionTileY);
     goto qc;
 qb:
-    nxt = BattleMapObject_FindNextEntryAtTile(q, u1, u2);
-    if (BattleMapObject_PassesUnitInteractionFilter(h) == 0) goto qn;
-    if (f3c == 0) {
+    nextMapObjectEntry = BattleMapObject_FindNextEntryAtTile(q, interactionTileX, interactionTileY);
+    if (BattleMapObject_PassesUnitInteractionFilter(currentUnit) == 0) goto qn;
+    if (interactionsStarted == 0) {
         UnitActor_RequestStatusIconFadeOut();
-        if (f34 == 0) {
+        if (calculationRuntimeNeedsRelease == 0) {
             BattleCalc_AcquireRuntime(SYS);
             do {
-                d->fc(1);
+                waitContext->waitCallback(1);
             } while (BattleCalc_IsRuntimeReady(SYS) == 0);
-            f34 = 1;
+            calculationRuntimeNeedsRelease = 1;
         }
-        f3c = 1;
+        interactionsStarted = 1;
     }
-    f38 = f38 | Unit_IsFlagFiveSet(h);
-    w[cnt].b14 = f38;
-    w[cnt].s10 = Unit_GetDisplacementAnimationId(h);
-    x = BattleCalc_CallFunction(SYS, 4, 0x4001, &gBattleMapObjectTileInteractionQueryArgumentFormat, h, BattleMapObject_GetTileData(q), 0);
-    y = BattleCalc_CallFunction(SYS, 0, 0x4001, &gBattleMapObjectTileInteractionProgramZeroArgumentFormat, h, BattleMapObject_GetTileData(q), x, 0);
-    MI_CpuCopy8(Battle_GetContext() + 0x4c0 + 0xc000, w[cnt].f18, 0xc);
-    MI_CpuCopy8(Battle_GetContext() + 0xb4 + 0xc400, w[cnt].f24, 0xc);
-    w[cnt].s12 = Unit_GetStateAnimationId(h);
-    w[cnt].h = h;
-    w[cnt].q = q;
-    w[cnt].x = x;
-    w[cnt].y = y;
-    cnt = (s32)((u32)cnt + 1);
+    f38 = f38 | Unit_IsFlagFiveSet(currentUnit);
+    interactionRecords[interactionCount].b14 = f38;
+    interactionRecords[interactionCount].displacementAnimationId = Unit_GetDisplacementAnimationId(currentUnit);
+    queriedValue = BattleCalc_CallFunction(SYS, 4, 0x4001, &gBattleMapObjectTileInteractionQueryArgumentFormat, currentUnit, BattleMapObject_GetTileData(q), 0);
+    operationOutcomeFlags = BattleCalc_CallFunction(SYS, 0, 0x4001, &gBattleMapObjectTileInteractionProgramZeroArgumentFormat, currentUnit, BattleMapObject_GetTileData(q), queriedValue, 0);
+    MI_CpuCopy8(Battle_GetContext() + 0x4c0 + 0xc000, interactionRecords[interactionCount].unitFlagAdditionBits, 0xc);
+    MI_CpuCopy8(Battle_GetContext() + 0xb4 + 0xc400, interactionRecords[interactionCount].unitFlagRemovalBits, 0xc);
+    interactionRecords[interactionCount].stateAnimationId = Unit_GetStateAnimationId(currentUnit);
+    interactionRecords[interactionCount].unit = currentUnit;
+    interactionRecords[interactionCount].mapObjectEntry = q;
+    interactionRecords[interactionCount].queriedValue = queriedValue;
+    interactionRecords[interactionCount].operationOutcomeFlags = operationOutcomeFlags;
+    interactionCount = (s32)((u32)interactionCount + 1);
 qn:
-    q = nxt;
+    q = nextMapObjectEntry;
 qc:
     if (q != 0) goto qb;
-    j++;
+    unitIndex++;
 jc:
-    if (j < n) goto jb;
-    if (f3c == 0) return 0;
-    if (f3c != 0) {
-    if (f34 != 0) {
+    if (unitIndex < unitCount) goto jb;
+    if (interactionsStarted == 0) return 0;
+    if (interactionsStarted != 0) {
+    if (calculationRuntimeNeedsRelease != 0) {
         BattleCalc_Release(SYS);
-        f34 = 0;
+        calculationRuntimeNeedsRelease = 0;
     }
-    UnitActor_CopyDirectionAndPlacementToBattleSlot(h);
-    Obj_RunDismissibleMessagePrompt(0x90e3, -1, d);
+    UnitActor_CopyDirectionAndPlacementToBattleSlot(currentUnit);
+    Obj_RunDismissibleMessagePrompt(0x90e3, -1, waitContext);
     }
-    if (B != 0 && cnt != 0) BattleVisual_BeginPresentationContext(Battle_GetContext(), 0, d);
+    if (requestedUnit != 0 && interactionCount != 0) BattleVisual_BeginPresentationContext(Battle_GetContext(), 0, waitContext);
     fl = 0;
-    i = 0;
+    scanIndex = 0;
     goto c3;
 b3:
-    BattleMapObject_RunTileInteractionEffect(&w[i], u1, u2, d);
-    BattleMapObject_TryClearTileData(BattleMapObject_UnlinkEntry(A, w[i].q));
+    BattleMapObject_RunTileInteractionEffect(&interactionRecords[scanIndex], interactionTileX, interactionTileY, waitContext);
+    BattleMapObject_TryClearTileData(BattleMapObject_UnlinkEntry(mapObjectContext, interactionRecords[scanIndex].mapObjectEntry));
     BattleMapObject_ReindexGroupEntries(2);
     BattleMapObject_ReindexGroupEntries(1);
-    if (Unit_TestFlagSafe(w[i].h, 2) != 0) goto set;
-    if (func_020621f8(w[i].h) == 0) goto n3;
+    if (Unit_TestFlagSafe(interactionRecords[scanIndex].unit, 2) != 0) goto set;
+    if (func_020621f8(interactionRecords[scanIndex].unit) == 0) goto n3;
 set:
     fl = 1;
 n3:
-    i++;
+    scanIndex++;
 c3:
-    if (i < cnt) goto b3;
-    f30 = 0;
+    if (scanIndex < interactionCount) goto b3;
+    deferredHidePending = 0;
     if (fl != 0) {
-        if (f34 == 0) {
+        if (calculationRuntimeNeedsRelease == 0) {
             BattleCalc_AcquireRuntime(SYS);
             do {
-                d->fc(1);
+                waitContext->waitCallback(1);
             } while (BattleCalc_IsRuntimeReady(SYS) == 0);
-            f34 = 1;
+            calculationRuntimeNeedsRelease = 1;
         }
-        f30 = BattleMapObject_RunUnitHideAndItemDrops(w, cnt, 1, d, &head);
+        deferredHidePending = BattleMapObject_RunUnitHideAndItemDrops(interactionRecords, interactionCount, 1, waitContext, &notificationHead);
     }
     if (f38 != 0) goto l9a4;
-    if (func_02063524(B) == 0) goto lad0;
+    if (func_02063524(requestedUnit) == 0) goto lad0;
 l9a4:
-    if (f34 == 0) {
+    if (calculationRuntimeNeedsRelease == 0) {
         BattleCalc_AcquireRuntime(SYS);
         do {
-            d->fc(1);
+            waitContext->waitCallback(1);
         } while (BattleCalc_IsRuntimeReady(SYS) == 0);
     }
-    i = 0;
+    scanIndex = 0;
     goto c4;
 b4:
-    if (func_020621f8(w[i].h) == 0) goto n4;
-    if (w[i].b14 != 0) goto do4;
-    if (func_02063524(w[i].h) == 0) goto n4;
+    if (func_020621f8(interactionRecords[scanIndex].unit) == 0) goto n4;
+    if (interactionRecords[scanIndex].b14 != 0) goto do4;
+    if (func_02063524(interactionRecords[scanIndex].unit) == 0) goto n4;
 do4:
-    Battle_CreateAndResolveUnitAbilityActionList(w[i].h, 0x3b, (u16)UnitType_FindAbilityEntryIndex(0x3b, 3), 3);
+    Battle_CreateAndResolveUnitAbilityActionList(interactionRecords[scanIndex].unit, 0x3b, (u16)UnitType_FindAbilityEntryIndex(0x3b, 3), 3);
     BattleVisual_RunActionListPresentations(Battle_GetContext(), G(0x91c));
     Battle_ReleaseActionList(G(0x91c));
     G(0x91c) = 0;
-    if (w[i].b14 == 0) func_02063574(w[i].h);
+    if (interactionRecords[scanIndex].b14 == 0) func_02063574(interactionRecords[scanIndex].unit);
 n4:
-    i++;
+    scanIndex++;
 c4:
-    if (i < cnt) goto b4;
+    if (scanIndex < interactionCount) goto b4;
     BattleCalc_Release(SYS);
-    UnitActor_CopyDirectionAndPlacementToBattleSlot(h);
-    f34 = 0;
+    UnitActor_CopyDirectionAndPlacementToBattleSlot(currentUnit);
+    calculationRuntimeNeedsRelease = 0;
 lad0:
-    if (head != 0) {
-        BattleVisual_RunMessageAndUnitSummaryList(head, d);
+    if (notificationHead != 0) {
+        BattleVisual_RunMessageAndUnitSummaryList(notificationHead, waitContext);
         goto hc1;
     hb1:
-        q = head;
-        head = List_Remove(q, q);
+        q = notificationHead;
+        notificationHead = List_Remove(q, q);
         Mem_Free(q);
     hc1:
-        if (head != 0) goto hb1;
+        if (notificationHead != 0) goto hb1;
     }
-    if (f34 != 0) BattleCalc_Release(SYS);
-    if (B != 0 && cnt != 0) {
-        BattleVisual_EndPresentationContext(Battle_GetContext(), d, f30, f30, 0);
+    if (calculationRuntimeNeedsRelease != 0) BattleCalc_Release(SYS);
+    if (requestedUnit != 0 && interactionCount != 0) {
+        BattleVisual_EndPresentationContext(Battle_GetContext(), waitContext, deferredHidePending, deferredHidePending, 0);
         ScriptVm_PushArguments(G(0x910), &gBattleMapObjectPostInteractionEmptyArgumentFormat);
         ScriptVm_CallFunction(G(0x910), 3, 1);
-        if (f30 != 0) {
-            BattleVisual_BeginPresentationContext(Battle_GetContext(), 0, d);
-            BattleMapObject_RunUnitHideAndItemDrops(w, cnt, 0, d, &head);
-            BattleVisual_EndPresentationContext(Battle_GetContext(), d, 0, 0, 1);
+        if (deferredHidePending != 0) {
+            BattleVisual_BeginPresentationContext(Battle_GetContext(), 0, waitContext);
+            BattleMapObject_RunUnitHideAndItemDrops(interactionRecords, interactionCount, 0, waitContext, &notificationHead);
+            BattleVisual_EndPresentationContext(Battle_GetContext(), waitContext, 0, 0, 1);
         }
-        if (head != 0) {
-            BattleVisual_RunMessageAndUnitSummaryList(head, d);
+        if (notificationHead != 0) {
+            BattleVisual_RunMessageAndUnitSummaryList(notificationHead, waitContext);
             goto hc2;
         hb2:
-            q = head;
-            head = List_Remove(q, q);
+            q = notificationHead;
+            notificationHead = List_Remove(q, q);
             Mem_Free(q);
         hc2:
-            if (head != 0) goto hb2;
+            if (notificationHead != 0) goto hb2;
         }
-        i = 0;
+        scanIndex = 0;
         goto c5;
 b5:
-        UnitActor_QueueStateAnimationByUnit(SYS2, w[i].h, 0);
-        i++;
+        UnitActor_QueueStateAnimationByUnit(SYS2, interactionRecords[scanIndex].unit, 0);
+        scanIndex++;
 c5:
-        if (i < cnt) goto b5;
+        if (scanIndex < interactionCount) goto b5;
 w5:
-        d->fc(1);
+        waitContext->waitCallback(1);
         if (Battle_GetContext() == 0) fl = 1;
         else fl = UnitActor_AreAllQueuesEmpty(SYS2);
         if (fl == 0) goto w5;
         UnitActor_RequestStatusIconSelectionRebuild();
         UnitActor_RequestStatusIconFadeIn();
     }
-    return f3c;
+    return interactionsStarted;
 }

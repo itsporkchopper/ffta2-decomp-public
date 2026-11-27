@@ -7,7 +7,7 @@ extern void *List_Prepend(void *, void *);
 extern u16 List_Count(void *);
 
 #pragma opt_strength_reduction off
-void func_020ca010(A *a)
+void Battle_PrependUnmarkedReferenceComparableAiAbilityEntries(A *a)
 {
     s32 i = 0;
     s32 o;

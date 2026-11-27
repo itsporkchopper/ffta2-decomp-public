@@ -43,7 +43,7 @@ extern void Battle_ApplyAiReactionAbilityFlags(A *a, Ent *e, u32 r, void *buf, u
 extern s32 Ability_IsKindTen(u32 id);
 extern void Battle_AccumulateAiEvaluationMasks(Ent *e, void *buf, u32 n);
 extern void BattleResult_SumTargetValueChanges(void *buf, u32 n, s16 *x, s16 *y);
-extern void func_020c6660(A *a, Ent *e, u32 r, u32 f);
+extern void Battle_ReclassifyAiFilterModeOneCandidateOutcome(A *a, Ent *e, u32 r, u32 f);
 extern s32 abs(s32 v);
 extern u32 _u32_div_f(u32 numerator, u32 denominator);
 
@@ -184,7 +184,7 @@ bnd:
     if (actionCandidate->evaluatedOutcomeFlags == 0 && Ability_IsKindTen(actionCandidate->abilityId) == 0) goto inc;
     Battle_AccumulateAiEvaluationMasks(actionCandidate, effectResults, effectResultCount);
     BattleResult_SumTargetValueChanges(effectResults, effectResultCount, &actionCandidate->f28, &actionCandidate->f2a);
-    func_020c6660(aiContext, actionCandidate, r9, fx);
+    Battle_ReclassifyAiFilterModeOneCandidateOutcome(aiContext, actionCandidate, r9, fx);
     rv = actionCandidate->f28;
     if (rv < 0) {
         sb = Unit_GetProperty(targetUnit, 0x1d);

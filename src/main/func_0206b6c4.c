@@ -1,7 +1,7 @@
 #include "types.h"
-extern void func_0206f068(void);
+extern void Battle_ClearPendingCurrentUnitSet(void);
 s32 func_0206b6c4(void)
 {
-    func_0206f068();
+    Battle_ClearPendingCurrentUnitSet();
     return 2;
 }

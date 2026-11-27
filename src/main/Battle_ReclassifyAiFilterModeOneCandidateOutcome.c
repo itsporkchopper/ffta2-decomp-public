@@ -4,7 +4,7 @@ extern s32 Ability_PassesAiFilterModeOne(u32 a);
 extern s16 abs(s16 a);
 typedef struct { u8 p0[0x10]; u32 f10; u32 pad; u32 f18; u8 p1c[8]; u16 f24; s16 f26; s16 f28; s16 f2a; } S;
 
-void func_020c6660(u32 a, S *s, s32 c, s32 d)
+void Battle_ReclassifyAiFilterModeOneCandidateOutcome(u32 a, S *s, s32 c, s32 d)
 {
     if (c == 0 || s->f24 == 0xdf) return;
     if (d != 0 && func_02066ff4(s->f10) != 0) return;

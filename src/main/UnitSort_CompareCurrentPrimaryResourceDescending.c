@@ -2,7 +2,7 @@
 
 extern u32 Unit_GetProperty(u32 a, u32 b);
 
-s32 func_020c0358(u32 *a, u32 *b)
+s32 UnitSort_CompareCurrentPrimaryResourceDescending(u32 *a, u32 *b)
 {
     u32 y = *b;
     u32 x = Unit_GetProperty(*a, 0x1d);
