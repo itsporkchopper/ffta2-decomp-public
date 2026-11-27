@@ -68,7 +68,7 @@ extern s32 func_020e8ea4(void *a, void *b);
 extern s32 Text_GetLineListBufferSize(s32 n);
 extern void *Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern void func_020ea810(void *a, s32 n, s32 c);
+extern void Text_InitLineList(void *a, s32 n, s32 c);
 extern void func_020e9060(void *a, void *b, void *c, void *d, void *e);
 extern void func_020ea920(void *a, void *b);
 extern void *func_020e8d64(void *a, s32 b);
@@ -113,7 +113,7 @@ void func_020e2e28(O *o)
     o->fe0 = 0;
     if (f) {
         o->fe0 = (u8 *)o->fdc + r7;
-        func_020ea810(o->fe0, o->fb4, 3);
+        Text_InitLineList(o->fe0, o->fb4, 3);
     }
     func_020e9060(o->fdc, r4, r5, o->fac, o->fb0);
     if (f) {

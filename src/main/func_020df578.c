@@ -34,7 +34,7 @@ extern Q *UiElements_BuildFromLayout(void *a, s32 b, s32 c, void *d);
 extern u8 *UiElement_FindById(void *p, s32 n);
 extern void UiList_SetItemDrawCallback(void *a, void *b);
 extern void func_020df370(void);
-extern void func_020df488(O *o);
+extern void UiWindow_UpdateUnitSummary(O *o);
 extern void UiObj_SetRect(O *o, s32 a, s32 b, s32 c, s32 d);
 extern void UiObj_ConfigureTransitions(O *o, void *p);
 extern void UiObj_ShowTree(O *o);
@@ -53,7 +53,7 @@ extern void UiObj_RequestDestroy(O *o);
 extern void func_020b1834(void *p);
 extern void func_020df524(O *o);
 extern void HitRects_Unregister(void *p);
-extern void func_020e0bc8(s32 n);
+extern void UiTextPanel_HideGroup(s32 n);
 extern void ResourceLoad_RequestDestroy(s32 h);
 extern s32 Stub_ReturnZero(O *o, s32 n);
 
@@ -82,7 +82,7 @@ s32 func_020df578(O *self, M *m)
         else q = UiElements_BuildFromLayout((u8 *)self + 0x24, h, 0xa, self);
         self->f88 = *(O **)(UiElement_FindById((u8 *)self + 0x24, 0x16) + 0x14);
         UiList_SetItemDrawCallback(self->f88, func_020df370);
-        func_020df488(self);
+        UiWindow_UpdateUnitSummary(self);
         UiObj_SetRect(self, q->h4, q->h6, q->h8, q->ha);
         buf = data_0211b104;
         UiObj_ConfigureTransitions(self, &buf);
@@ -139,7 +139,7 @@ s32 func_020df578(O *self, M *m)
         break;
     case 4:
         HitRects_Unregister(self->f90);
-        func_020e0bc8(0);
+        UiTextPanel_HideGroup(0);
         Sound_PlayMenuEffect(3);
         self->f84 = 5;
         if (self != 0) self->f78 |= 0x80;

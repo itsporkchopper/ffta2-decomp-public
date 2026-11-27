@@ -43,7 +43,7 @@ extern void SpriteResource_FreeGraphicsRequests(void *p);
 extern BOOL SpriteResource_HasAnimationLayer(void *c, u32 a, u32 b, s32 j, s32 i);
 extern void SpriteResource_RetainAnimation(void *r, void *c, u32 a);
 extern SpriteResourceNodeView *SpriteResource_FindFreeGraphicsEntry(void *c);
-extern SpriteResourceNodeView *func_0203cf90(void *c);
+extern SpriteResourceNodeView *SpriteResource_FindFreeFrameTableEntry(void *c);
 extern SpriteResourceNodeView *SpriteResource_FindFreeAnimationEntry(void *c);
 extern SpriteResourceNodeView *SpriteResource_FindFreePaletteEntry(void *c);
 extern s32 SpriteResource_AllocBuffer(void *c, u32 n);
@@ -166,7 +166,7 @@ b4:
                 x = (u32)List_FindByKey(cache->frameTableEntries, request->resourceKey);
                 if (XR == 0) {
                     again = SpriteResource_DecodeArchiveEntry(cache, request->archiveData, 0xff, &decodedData, &packedEntry);
-                    x = (u32)func_0203cf90(cache);
+                    x = (u32)SpriteResource_FindFreeFrameTableEntry(cache);
                     XR->payloadData = decodedData;
                     XR->f14 = (void *)again;
                     XR->entryKey = request->resourceKey;

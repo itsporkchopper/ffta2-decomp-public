@@ -6,17 +6,17 @@ extern G gObjManager;
 extern Obj *Obj_FindById(s32 id);
 
 struct Obj { u8 pad0[0xc]; s32 type; };
-extern void func_0204fc38(Obj *o, s32 a, s32 b);
-extern void func_02050240(Obj *o, s32 a, s32 b);
-extern void func_02051614(Obj *o, s32 a, s32 b);
+extern void Obj_TranslateMessageWindow(Obj *o, s32 a, s32 b);
+extern void Obj_TranslateFramedWindow(Obj *o, s32 a, s32 b);
+extern void Obj_TranslateListWindow(Obj *o, s32 a, s32 b);
 void func_020535b4(s32 id, s32 a, s32 b)
 {
     Obj *o = Obj_FindById(id);
     if (o == 0) return;
     switch (o->type) {
-    case 0: func_0204fc38(o, a, b); break;
-    case 1: func_02050240(o, a, b); break;
-    case 2: func_02051614(o, a, b); break;
+    case 0: Obj_TranslateMessageWindow(o, a, b); break;
+    case 1: Obj_TranslateFramedWindow(o, a, b); break;
+    case 2: Obj_TranslateListWindow(o, a, b); break;
     case 3: break;
     }
 }

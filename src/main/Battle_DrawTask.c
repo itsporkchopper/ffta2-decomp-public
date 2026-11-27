@@ -4,7 +4,7 @@ extern G gBattleControl;
 extern u8 *Battle_GetContext(void);
 extern void func_ov000_01ffd06c(u32 a, u32 b, u16 c, s32 d);
 extern void func_02047f98(u32 a);
-extern void func_020ecea8(void *p);
+extern void BattleVisual_DrawArrowCardInstances(void *p);
 extern void func_020ef364(u32 a);
 extern void func_02058e9c(void *p);
 extern void SpriteAnim_DrawAll(void *p);
@@ -16,7 +16,7 @@ void Battle_DrawTask(void)
     if (Battle_GetContext() == 0 || (g = gBattleControl.p) == 0 || *(u16 *)(g + 0xc934) == 1) return;
     func_ov000_01ffd06c(*(u32 *)(g + 0xc584), *(u32 *)(g + 0xc588), *(u32 *)(g + 0xc58c), 0);
     if (*(u32 *)(Battle_GetContext() + 0xc920) != 0) func_02047f98(*(u32 *)(Battle_GetContext() + 0xc920));
-    if (*(u32 *)(Battle_GetContext() + 0xc5e4) != 0) func_020ecea8(Battle_GetContext() + 0xc5e0);
+    if (*(u32 *)(Battle_GetContext() + 0xc5e4) != 0) BattleVisual_DrawArrowCardInstances(Battle_GetContext() + 0xc5e0);
     if (*(u32 *)(Battle_GetContext() + 0xc924) != 0) func_020ef364(*(u32 *)(Battle_GetContext() + 0xc924));
     func_02058e9c(Battle_GetContext() + 0x9db8);
     SpriteAnim_DrawAll(Battle_GetContext() + 0x3dec);

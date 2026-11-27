@@ -5,10 +5,10 @@ extern const u8 gNaSplashPath[];
 extern u32 File_ReadAllocated(const void *a, u32 *b, u32 c, s32 d);
 extern void func_02057b94(u32 a, u32 *b, u32 *c);
 extern void UnitActorManager_CreateSplashFrame(A *o, u32 a, u32 b, u32 c);
-extern void func_02057bc8(u32 a, u32 b, u32 c, u32 d);
+extern void SpriteFrame_UploadGraphicsAndWait(u32 a, u32 b, u32 c, u32 d);
 extern void Mem_Free(u32 a);
 
 void func_02057ca8(A *o, u32 b, s32 c)
 {
-u32 s8, s4, s0; u32 r = File_ReadAllocated(gNaSplashPath, &s8, b, 1); u32 x, y; if (c == 0) { func_02057b94(r, &s4, &s0); UnitActorManager_CreateSplashFrame(o, r, s4, s0); } else { x = o->f->b; y = o->f->c; } func_02057bc8(r, x, y, b); Mem_Free(r);
+u32 s8, s4, s0; u32 r = File_ReadAllocated(gNaSplashPath, &s8, b, 1); u32 x, y; if (c == 0) { func_02057b94(r, &s4, &s0); UnitActorManager_CreateSplashFrame(o, r, s4, s0); } else { x = o->f->b; y = o->f->c; } SpriteFrame_UploadGraphicsAndWait(r, x, y, b); Mem_Free(r);
 }

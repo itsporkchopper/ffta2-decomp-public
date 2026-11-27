@@ -5,7 +5,7 @@ typedef struct { u16 h0; u16 b0 : 2; u16 f2 : 1; u16 f3 : 1; u16 f4 : 1; u16 f5 
 typedef struct { u8 pad[0xf4]; void *f; } S;
 extern S *gMapControl;
 extern C *Map_GetCell(void *, u32, u32);
-extern void func_0209220c(void *, void *);
+extern void Map_ProjectTilePositionVector(void *, void *);
 typedef struct { u8 x, c, y, pad; s16 o[4]; } L;
 s16 func_0208b290(s32 a, s32 b, s32 c, u32 m, u8 *out)
 {
@@ -39,7 +39,7 @@ s16 func_0208b290(s32 a, s32 b, s32 c, u32 m, u8 *out)
         l.x = (b & 0xff) + 1;
     }
     l.c = *(u8 *)Map_GetCell(gMapControl->f, l.x, l.y);
-    func_0209220c(l.o, &l);
+    Map_ProjectTilePositionVector(l.o, &l);
     l.o[2] -= 0x18;
     if (a2 != 0) {
         l.o[2] -= 0xe;

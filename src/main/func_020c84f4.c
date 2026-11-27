@@ -13,7 +13,7 @@ extern s32 func_02045748(u32 a);
 extern u8 *Unit_GetProperty(u32 a, s32 b);
 extern void func_020c9f0c(u8 *s);
 extern u8 *func_020c9ef4(u8 *s);
-extern void func_020c9f40(u8 *s);
+extern void List_RemoveAllAndUpdateHead(u8 *s);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 func_020c9e0c(u32 a, u8 *b, s32 c, s32 d, s32 e, u16 *f);
 extern u32 Unit_GetBattleSlotProperty(u32 id, u32 k);
@@ -97,7 +97,7 @@ c2:
 b4:
     r6 = &tab[i];
     r8 = &rec[i];
-    func_020c9f40(func_020c9ef4(self));
+    List_RemoveAllAndUpdateHead(func_020c9ef4(self));
     MI_CpuFill8(func_020ca0dc((u32)self), 0, 0x6c08);
     *(u16 *)(func_020c9ef4(self) + 6) = func_020c9e0c(tab[i].f0, func_020c9ef4(self) + 8, 0x20, 1, 0, &hh);
     *(u32 *)self = tab[i].f0;

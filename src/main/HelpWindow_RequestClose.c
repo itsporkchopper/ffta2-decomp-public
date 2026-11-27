@@ -3,13 +3,13 @@ extern u8 data_0211e0ec[];
 extern u8 data_0211e0f4[];
 extern void *data_021316a4;
 extern u8 data_021316a8[];
-extern void func_02053754(void *);
+extern void Obj_RequestCloseAndDestroyByIdPointer(void *);
 extern void Task_Kill(void *);
 extern void MI_CpuFill8(void *, u32, u32);
 s32 HelpWindow_RequestClose(void)
 {
     if (*(s32 *)(data_0211e0ec + 8) == -1 || data_0211e0ec[1] == 0) return 0;
-    func_02053754(data_0211e0f4);
+    Obj_RequestCloseAndDestroyByIdPointer(data_0211e0f4);
     if (data_021316a4 != 0) {
         Task_Kill(data_021316a4);
         data_021316a4 = 0;

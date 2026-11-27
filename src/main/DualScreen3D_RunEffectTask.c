@@ -15,7 +15,7 @@ extern void func_0208ffa4(s32, u32);
 extern void Map_GetViewPosition(s16 *, s16 *);
 extern void func_02090b20(s32);
 extern void Graphics_FadeToBlack(s32, s32);
-extern s32 func_02090e34(void);
+extern s32 Map_IsFittedViewMoving(void);
 extern s32 func_02086dfc(s32);
 extern s32 AudioStream_GetVolumePercent(void);
 extern void AudioStream_FadeVolumePercent(s32, s32);
@@ -23,19 +23,19 @@ extern void func_02089214(s32);
 extern void func_020ab8f0(void);
 extern void GX_SetBankForLCDC(s32);
 extern void func_020f8c7c(S *);
-extern u32 func_020a193c(s32, s32);
+extern u32 GraphicsHeap_ResolveVramAddress(s32, s32);
 extern void MI_CpuCopy8(u32, u32, s32);
 extern void GX_SetBankForTex(s32);
 extern void func_020a1a1c(void);
 extern void func_020f8ba0(void *);
 extern void GraphicsTransfer_SetImmediateMode(s32);
-extern void func_020f8dc8(void);
-extern s32 func_020f8df0(void);
+extern void DualScreen3D_RequestEffectResourceLoad(void);
+extern s32 DualScreen3D_IsEffectResourceReady(void);
 extern s32 SndPlayer_FinishArchiveLoad(void);
-extern void func_020f8e20(void);
-extern s32 func_020f8eac(void);
+extern void DualScreen3D_CreateEffectInstance(void);
+extern s32 DualScreen3D_IsEffectActive(void);
 extern void func_020880bc(s32, s32);
-extern s32 func_020f8e6c(void);
+extern s32 DualScreen3D_PollEffectFinished(void);
 extern void Graphics_FadeToWhite(s32, s32);
 extern s32 GraphicsHeap_GetUsedSizeById(s32);
 extern void SndPlayer_FadeOutAndStop(u32, s32);
@@ -43,7 +43,7 @@ extern void func_020f8cc4(S *);
 extern void GX_SetGraphicsMode(s32, s32, s32);
 extern void Bg_ConfigureSubLayout(s32);
 extern void Bg_SetSubScrollEnabled(s32, s32);
-extern void func_02090e90(void);
+extern void Map_ClearViewFitAndResetScale(void);
 extern void Map_SetViewPosition(s32, s32);
 extern void GX_SetBankForSubOBJ(s32);
 extern void func_020a1ac0(void);
@@ -52,10 +52,10 @@ extern void func_0206f724(void);
 extern s32 func_0206f714(void);
 extern void func_020ab928(void);
 extern s32 func_020abb44(void);
-extern void func_02090aa4(void);
-extern s32 func_02090ae8(void);
+extern void Map_RequestTexturePaletteReload(void);
+extern s32 Map_IsTexturePaletteReloadPending(void);
 extern s32 Map_IsLoaded(void);
-extern s32 func_020f8cd8(void);
+extern s32 DualScreen3D_FinishCommonBankLoads(void);
 extern void func_020880f0(s32, s32);
 extern s32 func_020f8d00(void);
 
@@ -123,7 +123,7 @@ void DualScreen3D_RunEffectTask(S *self)
     func_02090b20(0x3c);
     WAIT(0x32);
     Graphics_FadeToBlack(3, 0x3c);
-    WHILE(func_02090e34());
+    WHILE(Map_IsFittedViewMoving());
     UNTIL(func_02086dfc(3));
     v = AudioStream_GetVolumePercent();
     AudioStream_FadeVolumePercent(0x78, v / 4);
@@ -137,8 +137,8 @@ void DualScreen3D_RunEffectTask(S *self)
     func_02089214(1);
     WAIT(1);
     GX_SetBankForLCDC(0xf);
-    MI_CpuCopy8(func_020a193c(0xb, 0x54000), 0x6858000, 0x4000);
-    MI_CpuCopy8(func_020a193c(2, 0x2a000), 0x685c000, 0x4000);
+    MI_CpuCopy8(GraphicsHeap_ResolveVramAddress(0xb, 0x54000), 0x6858000, 0x4000);
+    MI_CpuCopy8(GraphicsHeap_ResolveVramAddress(2, 0x2a000), 0x685c000, 0x4000);
     MI_CpuCopy8(0x6840000, 0x6800000, 0x18000);
     GX_SetBankForTex(3);
     func_020a1a1c();
@@ -147,19 +147,19 @@ void DualScreen3D_RunEffectTask(S *self)
     WAIT(1);
     gDualScreen3D.f4 = 1;
     GraphicsTransfer_SetImmediateMode(1);
-    func_020f8dc8();
+    DualScreen3D_RequestEffectResourceLoad();
     for (;;) {
-        if (func_020f8df0() != 0 && gDualScreen3D.fc != 0 && SndPlayer_FinishArchiveLoad() != 0) {
+        if (DualScreen3D_IsEffectResourceReady() != 0 && gDualScreen3D.fc != 0 && SndPlayer_FinishArchiveLoad() != 0) {
             GraphicsTransfer_SetImmediateMode(0);
-            func_020f8e20();
+            DualScreen3D_CreateEffectInstance();
             break;
         }
         WAIT(1);
     }
-    do { WAIT(1); } while (func_020f8eac() == 0);
+    do { WAIT(1); } while (DualScreen3D_IsEffectActive() == 0);
     func_020880bc(3, 0xa);
     for (;;) {
-        if (func_020f8e6c() != 0) {
+        if (DualScreen3D_PollEffectFinished() != 0) {
             Graphics_FadeToWhite(3, 0);
             AudioStream_FadeVolumePercent(0x78, v);
             break;
@@ -188,11 +188,11 @@ void DualScreen3D_RunEffectTask(S *self)
     Bg_ConfigureSubLayout(0);
     Bg_SetSubScrollEnabled(2, 1);
     Bg_SetSubScrollEnabled(3, 1);
-    func_02090e90();
+    Map_ClearViewFitAndResetScale();
     Map_SetViewPosition(se, sc);
     GX_SetBankForLCDC(0xe);
-    MI_CpuCopy8(0x6858000, func_020a193c(0xb, 0x54000), 0x4000);
-    MI_CpuCopy8(0x685c000, func_020a193c(2, 0x2a000), 0x4000);
+    MI_CpuCopy8(0x6858000, GraphicsHeap_ResolveVramAddress(0xb, 0x54000), 0x4000);
+    MI_CpuCopy8(0x685c000, GraphicsHeap_ResolveVramAddress(2, 0x2a000), 0x4000);
     GX_SetBankForTex(0xb);
     GX_SetBankForSubOBJ(0x100);
     func_020a1ac0();
@@ -203,10 +203,10 @@ void DualScreen3D_RunEffectTask(S *self)
     UNTIL(func_0206f714());
     func_020ab928();
     UNTIL(func_020abb44());
-    func_02090aa4();
-    UNTIL(func_02090ae8());
+    Map_RequestTexturePaletteReload();
+    UNTIL(Map_IsTexturePaletteReloadPending());
     UNTIL(Map_IsLoaded());
-    UNTIL(func_020f8cd8());
+    UNTIL(DualScreen3D_FinishCommonBankLoads());
     st = Battle_GetContext();
     p = *(N **)(st + 0xc358);
     goto lc2;

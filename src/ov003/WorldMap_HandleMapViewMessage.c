@@ -79,7 +79,7 @@ extern MapAreaElementAccess *UiElement_FindById(void *, s32);
 extern void *UiElement_GetFollowingElement(void *, s32);
 extern s32 UiElement_GetAssociatedMatchCount(void *);
 extern void UiImage_SetPaletteBank(void *, u32);
-extern void func_020b0bd0(void *, u32);
+extern void UiElement_SetIntensityWeight(void *, u32);
 extern s32 func_ov003_0213380c(s32);
 extern s32 func_020918b4(void);
 extern u8 SaveData_GetByteVariable(u32);
@@ -215,9 +215,9 @@ b7:
     areaElement->fl = j;
     if (j != 0) {
         if (gWorldMap->sb448[i] != 0 && r8 >= 0) {
-            func_020b0bd0(areaElement, gWorldMap->f464 & 0xff);
+            UiElement_SetIntensityWeight(areaElement, gWorldMap->f464 & 0xff);
         } else {
-            func_020b0bd0(areaElement, 0x1f);
+            UiElement_SetIntensityWeight(areaElement, 0x1f);
         }
     }
     i++;

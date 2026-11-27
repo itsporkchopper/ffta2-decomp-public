@@ -1,10 +1,10 @@
 #include "types.h"
-extern s32 func_020a3064(void *);
+extern s32 UiTexture_GetPaddedHeight(void *);
 u32 func_020a30d8(void *o) {
     if (o == 0) {
         return 0;
     }
-    switch (func_020a3064(o)) {
+    switch (UiTexture_GetPaddedHeight(o)) {
     case 0: return 0;
     case 8: return 0;
     case 0x10: return 1;

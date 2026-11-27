@@ -33,7 +33,7 @@ extern TitleContextAccess *gTitle;
 extern void Title_Initialize(TitleSceneCallbackAccess *a);
 extern void NNS_SndSetMasterVolume(u32);
 extern void GXx_SetMasterBrightness_(u32, u32);
-extern void func_0201ddf0(TitleSceneCallbackAccess *a, void *f);
+extern void Task_SetPreCallback(TitleSceneCallbackAccess *a, void *f);
 extern void Title_SkipInitialEffects(void);
 extern void func_0208a55c(u32, u32, u32);
 extern s32 func_0208a5bc(void);
@@ -65,7 +65,7 @@ extern u32 Language_GetResourceIndex(void);
 extern s32 func_0210d16c(u32, u16 *, u8 *, u32, u32);
 extern void OS_ReleaseLockID(u32);
 extern void func_021129b8(s32);
-extern void func_0201e698(TitleSceneCallbackAccess *a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g);
+extern void Obj_ShowMessageAndWaitForClose(TitleSceneCallbackAccess *a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g);
 extern s32 func_0201e554(TitleSceneCallbackAccess *a, u32 b, u32 c, u32 d, u32 e, u32 f);
 extern s32 Title_CheckLinkedSavePayloads(TitleSceneCallbackAccess *a, u16 *b);
 extern void func_0210da34(u16 *);
@@ -98,7 +98,7 @@ s32 Title_Main(TitleSceneCallbackAccess *scene)
     Title_Initialize(scene);
     NNS_SndSetMasterVolume(0x7f);
     GXx_SetMasterBrightness_(0x400006c, 0);
-    func_0201ddf0(scene, Title_AdvanceTimeoutCounter);
+    Task_SetPreCallback(scene, Title_AdvanceTimeoutCounter);
     sel = gTitle->menuSelectionIndex;
     binaryChoiceIndex = gTitle->binaryChoiceIndex;
     languageChoiceIndex = gTitle->languageChoiceIndex;
@@ -476,7 +476,7 @@ fin:
                         if (func_0208a5bc() != 0) break;
                         scene->callback(one);
                     }
-                    func_0201e698(scene, 0xcba5, 0x20, 0, 0, 0, 0);
+                    Obj_ShowMessageAndWaitForClose(scene, 0xcba5, 0x20, 0, 0, 0, 0);
                     func_0208a55c(0x21, 0xf, 0);
                     one = 1;
                     for (;;) {
@@ -508,7 +508,7 @@ fin:
             }
         }
     } while (done == 0);
-    func_0201ddf0(scene, 0);
+    Task_SetPreCallback(scene, 0);
     if (sel == 0) {
         func_02112c40(scene, 0x1e);
     }

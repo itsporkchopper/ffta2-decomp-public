@@ -99,9 +99,9 @@ extern u8 Text_GetControlArgument(u8 *p);
 extern s32 Text_GetControlCode(u32 c);
 extern u8 *Text_ResolveSubstitution(s32 v, s32 z);
 extern s32 EventMessage_GetTokenAdvance(u8 *p, s32 z);
-extern E8 *func_0204baac(N *n);
+extern E8 *TextObject_AllocInlineGraphicSlot(N *n);
 extern s32 Text_GetInlineGraphicWidth(u32 w);
-extern s32 func_0204aec4(u8 *a, u8 *b);
+extern s32 Text_AreFirstLinesEqual(u8 *a, u8 *b);
 extern void Mem_FreeThunk(u8 *p);
 extern s32 Text_GetSizeWithTerminator(u8 *s);
 extern void Text_Copy(u8 *d, u8 *s);
@@ -183,7 +183,7 @@ l10c:
                 }
                 break;
             case 1:
-                q = func_0204baac(n);
+                q = TextObject_AllocInlineGraphicSlot(n);
                 if (q != 0) {
                     q->w0 = v5;
                     if (cnt == 0) {
@@ -233,7 +233,7 @@ l10c:
 lc:
         if (k < len) goto lb;
         buf1[cnt] = 0;
-        if (func_0204aec4(buf1, n->f11c) == 0) {
+        if (Text_AreFirstLinesEqual(buf1, n->f11c) == 0) {
             if (n->f148_4 != 0) {
                 Mem_FreeThunk(n->f11c);
             }

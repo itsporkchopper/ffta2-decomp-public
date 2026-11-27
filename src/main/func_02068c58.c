@@ -2,7 +2,7 @@
 extern u8 *Battle_GetContext(void);
 extern void ScriptVm_ReadArguments(void *, const void *, ...);
 extern u8 *UnitActor_FindByUnit(u8 *, u32);
-extern void func_02042858(u32, s8 *, s8 *);
+extern void Dir_DecodeAxisStep(u32, s8 *, s8 *);
 extern void UnitActor_GetBattleSlotPosition(u8 *, u8 *, u8 *);
 extern void func_0205dac0(u8 *, u8 *, u8, u8, u32);
 extern void func_0206087c(u8 *, u8 *, u8 *, u32, u32);
@@ -17,7 +17,7 @@ s32 func_02068c58(u8 *self)
     h = UnitActor_FindByUnit(Battle_GetContext() + 0x9db8, L.s18);
     *(u32 *)(self + 0x208) = 0;
     if (h != 0) {
-        func_02042858(L.s14, &L.s7, &L.s6);
+        Dir_DecodeAxisStep(L.s14, &L.s7, &L.s6);
         UnitActor_GetBattleSlotPosition(h, &L.s5, &L.s4);
         z = 0;
         L.buf.b1 = z;

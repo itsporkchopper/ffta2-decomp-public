@@ -11,7 +11,7 @@ extern void Task_WaitForInputOrTimeout(u32 a, u32 b, u32 c, u32 d, u32 e);
 extern void UiTextPanel_Show(u32 a, u32 b, u32 c, u32 d);
 extern u16 Pad_GetPressed(void);
 extern u32 Battle_ApplyTouchConfirmCancel(u32);
-extern void func_020e0bc8(u32 a);
+extern void UiTextPanel_HideGroup(u32 a);
 extern void func_02090640(void);
 extern void func_02090550(u32 a);
 extern u32 func_02071d24(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32 h, u32 i, u32 j, u32 k, u32 *l);
@@ -65,7 +65,7 @@ mid:
     }
     if (k & 2) {
         Sound_PlayMenuEffect(4);
-        func_020e0bc8(0);
+        UiTextPanel_HideGroup(0);
         func_02090640();
         func_02090550(0);
         return 0;
@@ -83,7 +83,7 @@ mid:
             goto l10;
         }
         Sound_PlayMenuEffect(1);
-        func_020e0bc8(0);
+        UiTextPanel_HideGroup(0);
         if (func_02074614(a, (u32)b, c, (u32)d, e, s, x4, x5, 1, 0, v38, 0, t) != 0) return 1;
         ((W *)(b + 0xc000))->t->f(1);
         goto top;

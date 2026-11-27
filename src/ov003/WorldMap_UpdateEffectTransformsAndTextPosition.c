@@ -38,7 +38,7 @@ extern void MTX_Identity43_(void *);
 extern void MTX_TransApply43(void *, void *, s32, s32, s32);
 extern void MTX_ScaleApply43(void *, void *, s32, s32, s32);
 extern s32 TextObject_GetLineWidth(s32);
-extern void func_0204c9c8(void *, s32, s32, s32);
+extern void TextObject_SetIdArrayPosition(void *, s32, s32, s32);
 
 void WorldMap_UpdateEffectTransformsAndTextPosition(void)
 {
@@ -123,5 +123,5 @@ cond:
             x = 0xfb - (textWidth >> 1);
         }
     }
-    func_0204c9c8(&gWorldMap->textObjectId, 1, (s16)x, (s16)y);
+    TextObject_SetIdArrayPosition(&gWorldMap->textObjectId, 1, (s16)x, (s16)y);
 }

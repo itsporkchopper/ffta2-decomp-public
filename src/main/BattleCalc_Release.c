@@ -4,7 +4,7 @@ typedef struct { E e[5]; u8 pad[0x10]; u32 f38; u8 pad2[0xa]; s8 f46; } Q;
 extern void ScriptVm_Destroy(void);
 extern void FileEntry_Close(u32 a);
 extern void Mem_Free(u32 a);
-extern void func_020ebf64(void *a);
+extern void BattleScript_ReleaseRuntime(void *a);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 void BattleCalc_Release(Q *q)
 {
@@ -20,6 +20,6 @@ body:
     i++;
 cond:
     if (i < 5) goto body;
-    func_020ebf64((u8 *)q + 0x28);
+    BattleScript_ReleaseRuntime((u8 *)q + 0x28);
     MI_CpuFill8(q, 0, 0x88);
 }

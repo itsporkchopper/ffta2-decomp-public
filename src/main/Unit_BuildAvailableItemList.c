@@ -3,7 +3,7 @@
 extern u32 Unit_GetProperty(void *w, s32 k);
 extern void MI_CpuFill8(void *p, s32 v, u32 n);
 extern void *Battle_CalculateUnitGrowthAverage(s32 k);
-extern void *func_020f011c(void *p);
+extern void *Unit_GetStockRecordCodeForGrowthAverage(void *p);
 extern u32 func_020f0078(void *p, s32 k);
 extern s32 func_020f1c18(u32 v, void *c);
 extern u32 func_020f1cc8(s32 n, void *out, void *c);
@@ -32,7 +32,7 @@ u8 Unit_BuildAvailableItemList(void *unit, s32 itemCapacity, u16 *out, void *c)
         }
     }
     if (ok != 0) {
-        stockRecordCode = func_020f011c(Battle_CalculateUnitGrowthAverage(0));
+        stockRecordCode = Unit_GetStockRecordCodeForGrowthAverage(Battle_CalculateUnitGrowthAverage(0));
         cnt = 0;
         if (itemCapacity <= 0) {
             return 0;

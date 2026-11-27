@@ -67,8 +67,8 @@ extern void UiTextPanel_SetGroupOffset(s32 a, s32 b, s32 c);
 extern void UiTextPanel_Show(s32 a, s32 b, s32 c, s32 d);
 extern void UiTextPanel_HideById(s32 a);
 extern void func_0210cc84(void *p);
-extern void *func_0210b118(void *p);
-extern s32 func_0210cc30(void *p);
+extern void *ItemSelect_PollAndDestroyClosed(void *p);
+extern s32 ItemSelect_IsReady(void *p);
 extern void UiObj_HideTree(void *o);
 extern void UiObj_Destroy(void *o);
 extern s32 Pad_GetPressed(void);
@@ -195,9 +195,9 @@ u32 ItemSelect_HandleWindowEvent(O *o, Msg *m)
             F(o, 0x44c, u32) &= ~1;
             F(o, 0x44c, u32) |= 1;
         } else if (F(o, 0x44c, s32) << 31 >> 31) {
-            if (F(o, 0x3f8, void *) != 0) F(o, 0x3f8, void *) = func_0210b118(F(o, 0x3f8, void *));
-            if (F(o, 0x3fc, void *) != 0) F(o, 0x3fc, void *) = func_0210b118(F(o, 0x3fc, void *));
-            if (F(o, 0x400, void *) != 0) F(o, 0x400, void *) = func_0210b118(F(o, 0x400, void *));
+            if (F(o, 0x3f8, void *) != 0) F(o, 0x3f8, void *) = ItemSelect_PollAndDestroyClosed(F(o, 0x3f8, void *));
+            if (F(o, 0x3fc, void *) != 0) F(o, 0x3fc, void *) = ItemSelect_PollAndDestroyClosed(F(o, 0x3fc, void *));
+            if (F(o, 0x400, void *) != 0) F(o, 0x400, void *) = ItemSelect_PollAndDestroyClosed(F(o, 0x400, void *));
             if (F(o, 0x3f8, void *) == 0 && F(o, 0x3fc, void *) == 0 && F(o, 0x400, void *) == 0) {
                 F(o, 0x44c, u32) &= ~1;
                 UiObj_HideTree(o);
@@ -205,13 +205,13 @@ u32 ItemSelect_HandleWindowEvent(O *o, Msg *m)
         } else if (!o->f80_0) {
             s32 ok = 1;
             if (F(o, 0x3f8, void *) != 0) {
-                if (func_0210cc30(F(o, 0x3f8, void *)) == 0) ok = 0;
+                if (ItemSelect_IsReady(F(o, 0x3f8, void *)) == 0) ok = 0;
             }
             if (F(o, 0x3fc, void *) != 0) {
-                if (func_0210cc30(F(o, 0x3fc, void *)) == 0) ok = 0;
+                if (ItemSelect_IsReady(F(o, 0x3fc, void *)) == 0) ok = 0;
             }
             if (F(o, 0x400, void *) != 0) {
-                if (func_0210cc30(F(o, 0x400, void *)) == 0) ok = 0;
+                if (ItemSelect_IsReady(F(o, 0x400, void *)) == 0) ok = 0;
             }
             o->f80_0 = ok;
         }

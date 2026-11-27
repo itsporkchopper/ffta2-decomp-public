@@ -1,7 +1,7 @@
 #include "types.h"
 extern u32 func_020e3424(u8 *);
 extern void func_020e3494(u8 *);
-extern void func_020d7208(void *, u32, u32, u32, u32);
+extern void LineStepper_InitYMajor(void *, u32, u32, u32, u32);
 void func_020e3938(u8 *o, s32 d, s32 e) {
     s32 f = 0;
     u32 cur, lim, t;
@@ -21,5 +21,5 @@ void func_020e3938(u8 *o, s32 d, s32 e) {
     d = t - cur;
     if (d < 0) d = -d;
     if (d >= 20) d = 20;
-    func_020d7208(o + 0x94, cur, 0, t, d);
+    LineStepper_InitYMajor(o + 0x94, cur, 0, t, d);
 }

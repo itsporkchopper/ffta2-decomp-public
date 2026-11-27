@@ -3,7 +3,7 @@
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
 
-extern void func_02085b60(u8 *, u8 *, s32, s32, u8, u8, u32);
+extern void Graphics_ConvertIndexedPixelData(u8 *, u8 *, s32, s32, u8, u8, u32);
 
 void func_02085c0c(u8 *dst, u8 *src, s32 a, s32 b, u8 w, u8 h, u8 pal)
 {
@@ -46,7 +46,7 @@ b3:
     r4 = 0;
     goto c4;
 b4:
-    func_02085b60(r7 + r5 * r4, r8 + r4 * (r6 * tw), a, b, r5, r6, pal);
+    Graphics_ConvertIndexedPixelData(r7 + r5 * r4, r8 + r4 * (r6 * tw), a, b, r5, r6, pal);
     r4++;
 c4:
     if (r4 < 8) goto b4;

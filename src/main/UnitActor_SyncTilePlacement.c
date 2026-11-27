@@ -4,7 +4,7 @@ extern u32 Unit_GetBattleSlotProperty(void *o, s32 k);
 extern s32 func_02090384(TilePlacementAccess *w, u32 x, u32 y);
 extern void Map_TileToWorldPosition(s16 *a, s16 *b, s16 *c, u32 x, u32 bb, u32 y);
 extern s32 func_02062208(void *o);
-extern s32 func_02090ae8(void);
+extern s32 Map_IsTexturePaletteReloadPending(void);
 extern s32 func_02065fcc(void *o);
 extern void *UnitActor_GetUnit(void *o);
 extern s32 Unit_TestFlag(void *o, s32 k);
@@ -25,7 +25,7 @@ void UnitActor_SyncTilePlacement(u8 *actor)
             }
         }
     }
-    if (func_02090ae8() == 0) {
+    if (Map_IsTexturePaletteReloadPending() == 0) {
         if (func_02065fcc(actor) != 0) {
             *(u16 *)(actor + 0xda) |= 4;
         } else {

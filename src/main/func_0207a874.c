@@ -5,7 +5,7 @@ extern u32 func_0207b990(void *, u32);
 extern u32 func_0207b998(void *);
 extern u32 func_0207b9a0(void *, u32);
 extern void Dir_GetDelta(u32, u8 *, u8 *);
-extern s32 func_0207a558(void *, s32, s32 *, s32, s32, s32);
+extern s32 Battle_CollectContiguousUnitsAlongTileStep(void *, s32, s32 *, s32, s32, s32);
 extern s32 func_0207a644(s32 *, s32, s32, s32);
 extern s32 func_0207a228(void *, void *, s32, s32, s32);
 extern void func_020767a0(void *, void *, s32);
@@ -47,7 +47,7 @@ c1:
     i = 0;
     goto c2;
 b2:
-    m += func_0207a558(a, *(s32 *)(arr1[i] + 0x10), &arr2[m], 12 - m, (s8)pr[1], (s8)pr[0]);
+    m += Battle_CollectContiguousUnitsAlongTileStep(a, *(s32 *)(arr1[i] + 0x10), &arr2[m], 12 - m, (s8)pr[1], (s8)pr[0]);
     i++;
 c2:
     if (i < n) goto b2;

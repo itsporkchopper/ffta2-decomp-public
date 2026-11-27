@@ -66,7 +66,7 @@ typedef struct { u32 f0 : 1; u32 f1 : 1; u32 f2 : 1; } Gf;
 extern Gf *func_020a0c74(void);
 extern void PartyMenu_BeginLinkedWindowHide(void *);
 extern void func_ov011_021394a0(void *, void *);
-extern u32 func_ov011_02139660(u32, u32);
+extern u32 PartyMenu_SelectItemValidationMessageId(u32, u32);
 
 s32 func_ov011_02139740(Obj *o, Msg *m)
 {
@@ -148,7 +148,7 @@ s32 func_ov011_02139740(Obj *o, Msg *m)
     }
     o->h212 = 0xffff;
     if (func_020a0c74()->f2 == 0) {
-        o->h212 = func_ov011_02139660(e->c, *e->a);
+        o->h212 = PartyMenu_SelectItemValidationMessageId(e->c, *e->a);
         if (o->sub != 0) {
             o->sub->ba = 0xb;
         }

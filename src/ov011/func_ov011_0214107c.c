@@ -22,7 +22,7 @@ extern s32 func_020b51d4(void *);
 extern s32 Unit_GetDataProperty(void *, s32);
 extern Ent *func_020f1afc(s32);
 extern s32 ItemMenu_GetItemCategory(u16);
-extern s32 func_ov011_0214104c(void *, u16);
+extern s32 Unit_CountEquippedItemCopies(void *, u16);
 extern s32 func_020ef63c(s32, s32, s32, s32, u16 *, s32, s8);
 extern Info *ItemData_GetRecord(u16);
 extern s32 SaveData_GetByteVariable(s32);
@@ -63,7 +63,7 @@ body:
         e = func_020f1afc(i);
         t = ItemMenu_GetItemCategory(e->id);
         if (t < lo || hi < t) goto next;
-        x = e->s2 - func_ov011_0214104c(obj, e->id);
+        x = e->s2 - Unit_CountEquippedItemCopies(obj, e->id);
         j = 0;
         goto icond;
 ibody:

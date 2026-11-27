@@ -16,7 +16,7 @@ typedef struct {
     H *fa0;
 } O;
 
-extern void func_020a49d4(H *h, u32 a, u32 b, u32 c, u32 d, u32 e);
+extern void UiTexture_DrawPairedRectList(H *h, u32 a, u32 b, u32 c, u32 d, u32 e);
 
 void func_020dd5b8(O *o, u32 a, u32 b, u32 c, u32 d, u32 e)
 {
@@ -33,5 +33,5 @@ void func_020dd5b8(O *o, u32 a, u32 b, u32 c, u32 d, u32 e)
     } else {
         h->hc |= 0x8000;
     }
-    func_020a49d4(o->fa0, a, b, c, d, e);
+    UiTexture_DrawPairedRectList(o->fa0, a, b, c, d, e);
 }

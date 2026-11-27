@@ -24,7 +24,7 @@ extern void func_ov011_021346bc(void *, u32);
 extern void HitRects_Init(void *);
 extern u32 *UiElement_FindById(void *, u32);
 extern void PartyMenu_LayoutBankTabs(void *, s32, u32);
-extern s32 func_ov011_02138e4c(void *);
+extern s32 PartyMenu_CountNonemptyBanks(void *);
 
 s32 func_ov011_0213a7f4(Obj *o)
 {
@@ -63,7 +63,7 @@ body:
 cond:
     if (i < st2->n) goto body;
     PartyMenu_LayoutBankTabs(o, st2->bank, 1);
-    if (func_ov011_02138e4c(o->f1d4) <= 1) {
+    if (PartyMenu_CountNonemptyBanks(o->f1d4) <= 1) {
         u32 *w = UiElement_FindById(o->f24, 4);
         w[2] &= ~0x400000;
         w = UiElement_FindById(o->f24, 5);

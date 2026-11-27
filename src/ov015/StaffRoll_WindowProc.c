@@ -32,8 +32,8 @@ extern u32 UiTexture_GetOrLoad(s32 a, void *b, s32 c, s32 d);
 extern s32 UiTexture_IsLoadRequestInactive(u32 a);
 extern void SndPlayer_FadeVolume(u32 a, s32 b, s32 c);
 extern void UiObj_RequestDestroy(StaffRollWindowAccess *self);
-extern void func_020a4698(u32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, u32 h);
-extern void func_020a4600(u32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, u32 h);
+extern void UiTexture_DrawIndexedRect(u32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, u32 h);
+extern void UiTexture_DrawFullTexture(u32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, u32 h);
 extern s32 Stub_ReturnZero(StaffRollWindowAccess *self, s32 a);
 
 s32 StaffRoll_WindowProc(StaffRollWindowAccess *self, StaffRollMessageAccess *msg)
@@ -121,10 +121,10 @@ s32 StaffRoll_WindowProc(StaffRollWindowAccess *self, StaffRollMessageAccess *ms
     case 11: {
         u32 r5 = self->f44;
         if (self->backTexture != 0) {
-            func_020a4698(self->backTexture, 0, 0, 0, 0, 0, 0x1c, r5);
+            UiTexture_DrawIndexedRect(self->backTexture, 0, 0, 0, 0, 0, 0x1c, r5);
         }
         if (self->pageTexture != 0 && self->drawRampValue != 0) {
-            func_020a4600(self->pageTexture, 0, 0, 0, 0, 0x1d, (u8)self->drawRampValue, r5);
+            UiTexture_DrawFullTexture(self->pageTexture, 0, 0, 0, 0, 0x1d, (u8)self->drawRampValue, r5);
         }
         break;
     }

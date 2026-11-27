@@ -18,7 +18,7 @@ typedef struct N {
 } N;
 
 extern N *gTextObjectLists;
-extern void func_0204b678(N *n, s32 v);
+extern void TextObject_UpdateRevealTimers(N *n, s32 v);
 
 void func_0204bf04(void)
 {
@@ -34,7 +34,7 @@ body:
                 v = z;
             }
         }
-        func_0204b678(n, v);
+        TextObject_UpdateRevealTimers(n, v);
     }
     n = n->next;
 cond:

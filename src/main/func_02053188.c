@@ -7,7 +7,7 @@ extern G gObjManager;
 extern void func_0204fa0c(Obj *o);
 extern void func_0205005c(Obj *o);
 extern void func_02050d24(Obj *o);
-extern void func_02052fd4(Obj *o, s32 f);
+extern void Obj_FreeSubBgCharacterTiles(Obj *o, s32 f);
 extern void DList_RemoveAndFree(Obj *o, List *l);
 extern void DList_Remove(Obj *o, List *l);
 extern void ResourceHeap_Free(s32 a, Obj *o);
@@ -34,7 +34,7 @@ body:
         DList_RemoveAndFree(o, gObjManager.list);
         break;
     case 3:
-        func_02052fd4(o, 0);
+        Obj_FreeSubBgCharacterTiles(o, 0);
         DList_Remove(o, gObjManager.list);
         ResourceHeap_Free(4, o);
         break;

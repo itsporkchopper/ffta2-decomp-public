@@ -3,7 +3,7 @@
 
 typedef struct { u32 a; u32 b; u8 *p; } G;
 extern G gAuction;
-extern void func_020a4698(u32, int, int, s16, s16, int, int, int);
+extern void UiTexture_DrawIndexedRect(u32, int, int, s16, s16, int, int, int);
 
 void func_ov004_02138430(int a, int b, u8 *c, int d, int e, int f, int g)
 {
@@ -14,6 +14,6 @@ void func_ov004_02138430(int a, int b, u8 *c, int d, int e, int f, int g)
     y = d - 0x15;
     gg = g;
     off = *(int *)(q + 0x9a4) - 13 + t / 100;
-    func_020a4698(*(u32 *)(q + 0x30), 0, 0, off - 3, y, gg, 0, *(int *)(c + 0x44));
-    func_020a4698(*(u32 *)(gAuction.p + 0x30), b, 0, off + 1, d - 0xe, gg, 0, *(int *)(c + 0x44));
+    UiTexture_DrawIndexedRect(*(u32 *)(q + 0x30), 0, 0, off - 3, y, gg, 0, *(int *)(c + 0x44));
+    UiTexture_DrawIndexedRect(*(u32 *)(gAuction.p + 0x30), b, 0, off + 1, d - 0xe, gg, 0, *(int *)(c + 0x44));
 }

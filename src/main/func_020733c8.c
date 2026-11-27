@@ -18,7 +18,7 @@ extern s32 AbilityData_GetRecord(u32 a);
 extern s32 func_02047068(u16 a);
 extern void func_020727a0(s32 a, u16 b, s32 c);
 extern void MapCursor_GetTilePosition(s16 *a, s16 *b, s16 *c);
-extern s32 func_02072a84(u32 *a, s32 n, u32 x, u32 y);
+extern s32 UnitList_FindIndexAtTile(u32 *a, s32 n, u32 x, u32 y);
 extern s32 Unit_GetTilePosition(s32 o, u8 *x, u8 *y);
 extern void MapCursor_SetTilePosition(u8 x, u8 y);
 extern s32 func_02072ffc(u8 *g, u16 k, s32 obj, s32 obj2, s16 *p5, s16 *p6, u8 p7, u8 p8, s32 p9, void *buf, s32 cnt);
@@ -29,7 +29,7 @@ extern s32 func_020e02d4(s32 a);
 extern s32 func_020ca6e0(s32 a);
 extern void HitRects_Add(s32 h, s32 *r, s32 n);
 extern void HitRects_Register(s32 h);
-extern s32 func_020e065c(s32 *r);
+extern s32 UiWindow_GetPercentValueBounds(s32 *r);
 extern s32 func_020e0274(s32 *r);
 extern void Task_WaitForInputOrTimeout(void *o, s32 a, s32 b, s32 c, s32 e);
 extern s32 Pad_GetPressed(void);
@@ -129,7 +129,7 @@ s32 func_020733c8(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, u8 p6, u8 p7, s32 p8, 
         func_020727a0(p11, wp->f0, 0);
     } else {
         MapCursor_GetTilePosition(&s6a, &s68, &s66);
-        i9 = func_02072a84(arr138, cnt44, (u8)s6a, (u8)s66);
+        i9 = UnitList_FindIndexAtTile(arr138, cnt44, (u8)s6a, (u8)s66);
         if (irq == 0 || i9 < 0) {
             i9 = 0;
             Unit_GetTilePosition(arr138[0], &s57, &s56);
@@ -163,7 +163,7 @@ s32 func_020733c8(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, u8 p6, u8 p7, s32 p8, 
         HitRects_Register(h3c);
     } else if (cnt44 > 0) {
         if (p9 == 0) {
-            if (func_020e065c(s78) != 0) HitRects_Add(h3c, s78, 0x10);
+            if (UiWindow_GetPercentValueBounds(s78) != 0) HitRects_Add(h3c, s78, 0x10);
         }
         if (func_020e0274(s78) != 0) HitRects_Add(h3c, s78, 0x10);
         HitRects_Register(h3c);

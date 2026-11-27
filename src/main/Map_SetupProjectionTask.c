@@ -1,8 +1,8 @@
 #include "types.h"
 extern s32 func_0203c118(void);
-extern void func_0208f56c(s32, void *);
+extern void Map_ConfigureScaledOrthographicProjection(s32, void *);
 void Map_SetupProjectionTask(void)
 {
     u8 buf[0x30];
-    func_0208f56c(func_0203c118(), buf);
+    Map_ConfigureScaledOrthographicProjection(func_0203c118(), buf);
 }

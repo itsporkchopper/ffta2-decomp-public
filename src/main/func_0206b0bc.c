@@ -7,7 +7,7 @@ extern const char data_0211c630[];
 extern void func_020ebef4(void *, s32);
 extern s32 func_020ebf50(void *);
 extern s32 func_020ec018(void *, s32, s32);
-extern void func_020ebf64(void *);
+extern void BattleScript_ReleaseRuntime(void *);
 s32 func_0206b0bc(S *s)
 {
     s32 a;
@@ -21,7 +21,7 @@ b:
 c:
     if (func_020ebf50(buf) == 0) goto b;
     r = func_020ec018(buf, a, *(u16 *)(Battle_GetContext() + 0xc93e));
-    func_020ebf64(buf);
+    BattleScript_ReleaseRuntime(buf);
     if (r != 0) {
         *(u32 *)(Battle_GetContext() + 0xc930) |= 8;
     }

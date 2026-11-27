@@ -28,7 +28,7 @@ extern s32 SaveMenu_FindSlotPayloadIndex(Q *q, s32 a);
 extern s32 func_0210d93c(void *self, s32 a, void *b, s32 c);
 extern void BitArray_Set(void *p, s32 a, s32 b);
 extern u32 Rand_NextU32(s32 a);
-extern s32 func_0210d6c4(Q *q);
+extern s32 SaveMenu_FindFreePayloadIndex(Q *q);
 extern void Text_SetPrimaryArgument(s32 a);
 extern s32 SaveWrite_ShowMessageWindow(void *self, s32 a, s32 b);
 extern void func_0210d6f4(void *p, void *q);
@@ -63,7 +63,7 @@ s32 SaveWrite_WriteSlot(void *self, u8 *p, s32 arg)
     r7 += 8;
     BitArray_Set(r7 + 0x2694, 0x38, 1);
     r7[0x2797] = Rand_NextU32(0) % 20;
-    n = func_0210d6c4(q);
+    n = SaveMenu_FindFreePayloadIndex(q);
     if (r5 >= 0) {
         q->e[r5].f5 = 1;
     }

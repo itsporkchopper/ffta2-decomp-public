@@ -39,7 +39,7 @@ extern s32 func_0204c7f0(void *p);
 extern s32 func_0204c840(void *p);
 extern void func_0204ccb4(s32 id, s32 v);
 extern void func_0204ca68(s32 id, s32 i, s32 d);
-extern void func_0204c9c8(void *ids, s32 n, s32 x, s32 y);
+extern void TextObject_SetIdArrayPosition(void *ids, s32 n, s32 x, s32 y);
 extern void TextObject_TranslateIdArray(void *ids, s32 n, s32 x, s32 y);
 extern void HitRects_Add(void *handle, void *rect, u32 flag);
 extern void func_0204d6dc(s32 id, s32 v);
@@ -361,7 +361,7 @@ inner_exit:
                 if (f14 == 0) {
                     f14 = desc.x;
                 } else {
-                    func_0204c9c8(&id3c, 1, f14, desc.y);
+                    TextObject_SetIdArrayPosition(&id3c, 1, f14, desc.y);
                 }
             } else {
                 TextObject_TranslateIdArray(&id3c, 1, 12, 0);

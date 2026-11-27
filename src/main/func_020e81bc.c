@@ -21,7 +21,7 @@ extern void Map_GetViewPosition(s16 *a, s16 *b);
 extern s32 FX_Div(s32 a, s32 b);
 extern void MTX_Scale22_(s32 *m, u32 a, u32 b);
 extern void MTX_Concat22(void *a, void *b, void *c);
-extern void func_02083834(V4 v, s16 a, s16 b, s16 c, s16 d);
+extern void Graphics_QueueBg3AffineUpdate(V4 v, s16 a, s16 b, s16 c, s16 d);
 
 void func_020e81bc(O *o)
 {
@@ -97,5 +97,5 @@ void func_020e81bc(O *o)
         }
     }
 end:
-    func_02083834(v, r5, r6, r7, r8);
+    Graphics_QueueBg3AffineUpdate(v, r5, r6, r7, r8);
 }

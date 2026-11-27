@@ -19,14 +19,14 @@ typedef struct {
     s8 cnt;
 } Self;
 
-extern void func_ov011_0213e7fc(Self *, P *);
+extern void PartyMenu_SelectUnitEntry(Self *, P *);
 extern void func_ov011_02142af8(P *);
 extern void MapCursor_SetTilePosition(s32, s32);
 
 s32 func_ov011_02140660(Self *self) {
     s32 i;
     if (self->h5ee == 0xc) {
-        func_ov011_0213e7fc(self, self->p74);
+        PartyMenu_SelectUnitEntry(self, self->p74);
     } else {
         i = 0;
         goto c;

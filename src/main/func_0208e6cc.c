@@ -29,10 +29,10 @@ extern struct { G *p; s32 a; s32 b; } gMapControl;
 extern T *gMapControlData;
 extern s32 gMapDataArchiveIndex, gMapTextureArchiveIndex, gMapPaletteArchiveIndex;
 extern u8 gMapCtrlAsyncPath[], gMapDataIndexAsyncPath[], gMapTextureIndexAsyncPath[], gMapPaletteIndexAsyncPath[], data_0211cc68[], gMapDataArchivePath[], data_0211cc90[], data_0211cca4[], gMapTextureDataArchivePath[], data_0211cccc[], gMapPaletteDataArchivePath[];
-extern s32 func_0208acf4(void *, s32, s32, void *);
+extern s32 FileEntry_QueueAllocatedRead(void *, s32, s32, void *);
 extern s32 FileEntry_PollFourLoadRecords(void *);
 extern s32 func_0208adfc();
-extern s32 func_0208af4c();
+extern s32 TransferQueue_QueueNextChunk();
 extern void OS_SPrintf(void *, void *, ...);
 extern s32 GraphicsTransferQueue_ContainsTransfer(s32, s32);
 extern void Mem_Free(void *);
@@ -67,7 +67,7 @@ s32 func_0208e6cc(void)
     switch (gMapControl.p->f0) {
     case 0:
         if (gMapControl.a != 0) gMapControl.p->f0 = 2;
-        if ((void *)gMapControlData == 0) gMapControlData = (T *)func_0208acf4(gMapControl.p->f1c8, 6, (s32)gMapCtrlAsyncPath, 0);
+        if ((void *)gMapControlData == 0) gMapControlData = (T *)FileEntry_QueueAllocatedRead(gMapControl.p->f1c8, 6, (s32)gMapCtrlAsyncPath, 0);
         if ((void *)gMapControlData != 0) gMapControl.p->f0 = 1;
         break;
     case 1:
@@ -88,11 +88,11 @@ s32 func_0208e6cc(void)
             if (gMapControl.p->fl.b8 != 0) gMapControl.p->f0 = 6;
             else gMapControl.p->f0 = 5;
         } else {
-            if (gMapDataArchiveIndex == 0) gMapDataArchiveIndex = func_0208acf4(gMapControl.p->f1c8, r4, (s32)gMapDataIndexAsyncPath, (void *)r4);
+            if (gMapDataArchiveIndex == 0) gMapDataArchiveIndex = FileEntry_QueueAllocatedRead(gMapControl.p->f1c8, r4, (s32)gMapDataIndexAsyncPath, (void *)r4);
             if (gMapDataArchiveIndex != 0) r4 = 1;
-            if (gMapTextureArchiveIndex == 0) gMapTextureArchiveIndex = func_0208acf4(gMapControl.p->f1c8, 0, (s32)gMapTextureIndexAsyncPath, 0);
+            if (gMapTextureArchiveIndex == 0) gMapTextureArchiveIndex = FileEntry_QueueAllocatedRead(gMapControl.p->f1c8, 0, (s32)gMapTextureIndexAsyncPath, 0);
             if (gMapTextureArchiveIndex != 0) r5 = 1;
-            if (gMapPaletteArchiveIndex == 0) gMapPaletteArchiveIndex = func_0208acf4(gMapControl.p->f1c8, 0, (s32)gMapPaletteIndexAsyncPath, 0);
+            if (gMapPaletteArchiveIndex == 0) gMapPaletteArchiveIndex = FileEntry_QueueAllocatedRead(gMapControl.p->f1c8, 0, (s32)gMapPaletteIndexAsyncPath, 0);
             if (gMapPaletteArchiveIndex != 0) r6 = 1;
             if (r4 != 0 && r5 != 0 && r6 != 0) gMapControl.p->f0 = 4;
             r4 = 1;
@@ -174,7 +174,7 @@ s32 func_0208e6cc(void)
         }
         gMapControl.p->f1b0 = gMapControl.p->f1c0 + gMapControl.p->f1b8;
         gMapControl.p->f1b4 = gMapControl.p->fd4 + gMapControl.p->f1b8;
-        if (func_0208af4c(0, gMapControl.p->fd4, gMapControl.p->f1c0, gMapControl.p->f1ac, &gMapControl.p->f1b8) != 0) {
+        if (TransferQueue_QueueNextChunk(0, gMapControl.p->fd4, gMapControl.p->f1c0, gMapControl.p->f1ac, &gMapControl.p->f1b8) != 0) {
             gMapControl.p->f1b8 = 0;
             gMapControl.p->faa = gMapControlData->e[gMapControl.p->fa8].f8;
             gMapControl.p->f0 = 10;
@@ -186,7 +186,7 @@ s32 func_0208e6cc(void)
         }
         gMapControl.p->f1b0 = gMapControl.p->f1c4 + gMapControl.p->f1b8;
         gMapControl.p->f1b4 = gMapControl.p->fe0 + gMapControl.p->f1b8;
-        if (func_0208af4c(1, gMapControl.p->fe0, gMapControl.p->f1c4, gMapControl.p->faa, &gMapControl.p->f1b8) != 0) {
+        if (TransferQueue_QueueNextChunk(1, gMapControl.p->fe0, gMapControl.p->f1c4, gMapControl.p->faa, &gMapControl.p->f1b8) != 0) {
             gMapControl.p->f0 = 11;
         }
         break;

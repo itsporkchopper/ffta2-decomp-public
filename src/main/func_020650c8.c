@@ -29,7 +29,7 @@ extern void UnitActor_QueueTurnByUnit(u32, u32, u32);
 extern void UnitActor_QueueStateAnimationByUnit(u8 *, u32, u32);
 extern BOOL UnitActor_IsQueueEmptyByUnit(u8 *, u32);
 extern u8 *Unit_GetProperty(u32, u32);
-extern void func_020e0bc8(u32);
+extern void UiTextPanel_HideGroup(u32);
 extern BOOL UnitActor_SwitchAnimation(u32, O *, u32, u32, u32, u32, u32);
 extern void SpriteFrame_FreeRuntimeAndClear(B *);
 extern void func_0209478c(u8 *);
@@ -120,7 +120,7 @@ dpad:
             if (func_020c37a8(UnitActor_GetUnit(o))) f->fn(0x10);
             Unit_GetProperty(UnitActor_GetUnit(o), 1)[10] = l.b20;
             if (e) func_020479fc(0, 1);
-            func_020e0bc8(0);
+            UiTextPanel_HideGroup(0);
             Sound_PlayMenuEffect(1);
             r4 = 1;
             break;
@@ -133,7 +133,7 @@ dpad:
                     if (UnitActor_SwitchAnimation(a, o, v10, v18, 0, 0, 0)) break;
                     f->fn(r4);
                 }
-                func_020e0bc8(0);
+                UiTextPanel_HideGroup(0);
                 Sound_PlayMenuEffect(4);
                 func_020a0798(v14);
                 r4 = 0;

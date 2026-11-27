@@ -10,7 +10,7 @@ extern void func_020440a0(void);
 extern void FileLoadQueue_Enqueue(void *a, void *b, void *c, void *d, s32 e, s32 f);
 extern void SpriteResource_InitCache(void *a, void *b, void *c, void *d);
 extern void SpriteAnim_InitManager(void *a, void *b);
-extern void func_02057918(void *a, void *b);
+extern void UnitActorManager_Init(void *a, void *b);
 extern void func_020fa8e0(void *a, void *b);
 extern void func_02022e8c(s32 a);
 extern void FileLoadQueue_Wait(void *a, void *b);
@@ -40,7 +40,7 @@ void Battle_CreateContext(M *task)
     FileLoadQueue_Enqueue(loadQueueStorage.st, gBattleNaShadowPath, Battle_OnShadowLoaded, battleContext, 0xa9, 0x1000);
     SpriteResource_InitCache(battleContext, Mem_TryAllocHeap6, Mem_AllocHeap5, Mem_AllocHeap5Tail);
     SpriteAnim_InitManager(battleContext + 0x3dec, battleContext);
-    func_02057918(battleContext + 0x9db8, battleContext + 0x3dec);
+    UnitActorManager_Init(battleContext + 0x9db8, battleContext + 0x3dec);
     for (;;) {
         controlFlags = gBattleControl.flags;
         if (controlFlags & 1) break;

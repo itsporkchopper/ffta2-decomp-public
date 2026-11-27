@@ -11,7 +11,7 @@ extern void func_020e3468(void *);
 extern void UiObj_SetRect(void *, s32, s32, u32, u32);
 extern void UiObj_ConfigureTransitions(void *, void *);
 extern void UiObj_ShowTree(void *);
-extern void func_020d7280(void *);
+extern void LineStepper_StepYMajor(void *);
 extern u8 *func_020bd270(void);
 extern void func_020bd2fc(s32);
 extern void func_020bd290(s32);
@@ -121,7 +121,7 @@ s32 func_020e34a4(O *o, u32 *m) {
         if (o->f80 == 4) {
             u32 cur;
             if (o->fbc > 0) {
-                func_020d7280((u8 *)o + 0x94);
+                LineStepper_StepYMajor((u8 *)o + 0x94);
                 switch (o->f84) {
                 case 0:
                     {

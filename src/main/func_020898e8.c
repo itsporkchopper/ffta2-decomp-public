@@ -11,7 +11,7 @@ extern s32 SaveMenu_GetLatestDirectoryIndex(u8 *b);
 extern s32 func_0210d59c(R *r, u32 *o);
 extern void func_0210d874(R *r, s32 a, s32 b);
 extern s32 SaveMenu_FindSlotPayloadIndex(R *r, s32 a);
-extern s32 func_0210d6c4(R *r);
+extern s32 SaveMenu_FindFreePayloadIndex(R *r);
 extern u32 Obj_ShowMessageWindowAndWaitOpen(T *t, u32 a, u32 b);
 extern void func_0210d798(u8 *e, s32 a);
 extern u32 SaveData_GetMainBlock(void);
@@ -49,7 +49,7 @@ s32 func_020898e8(T *t, u32 *p)
         r6 = 1;
     } else {
         r11 = SaveMenu_FindSlotPayloadIndex(r7, 2);
-        r4 = func_0210d6c4(r7);
+        r4 = SaveMenu_FindFreePayloadIndex(r7);
         if (r11 >= 0) r7->e[r11].f5 = 1;
         q = &((E *)((u8 *)r7 + 0x2c))[r4];
         q->f4 = 1;

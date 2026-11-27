@@ -4,7 +4,7 @@ extern s32 func_020f1aac(void);
 extern s32 func_020f1b68(void);
 extern u16 *func_020f1a50(s32);
 extern s32 ItemMenu_GetItemCategory(u16);
-extern void func_02112168(u32);
+extern void ItemInfo_BeginItemViewTransition(u32);
 
 void func_ov011_0213eb10(void) {
     s32 i;
@@ -28,5 +28,5 @@ body:
     i++;
 cond:
     if (i < n) goto body;
-    func_02112168(best);
+    ItemInfo_BeginItemViewTransition(best);
 }

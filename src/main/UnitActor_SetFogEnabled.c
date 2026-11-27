@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern BOOL UnitActor_IsFogEnabled(void *o);
-extern void func_0203ed9c(void *a, u32 b);
+extern void SpriteAnim_SetFogEnabled(void *a, u32 b);
 
 typedef struct {
     u8 pad[0x10];
@@ -24,7 +24,7 @@ BOOL UnitActor_SetFogEnabled(ActorAnimationFlagsAccess *actor, u32 enabled)
         actor->actorFlags &= ~0x10;
     }
     if (actor->animationEntry != 0) {
-        func_0203ed9c(actor->animationEntry->animation, enabled);
+        SpriteAnim_SetFogEnabled(actor->animationEntry->animation, enabled);
     }
     return old;
 }

@@ -30,8 +30,8 @@ extern void MI_CpuFill8(void *, u32, u32);
 extern void *func_020a4120(void *, void *, void *, s32);
 extern u32 func_020a3828(void *, void *, s32);
 extern s32 UiResource_AreLoadsComplete(void);
-extern void func_020a362c(void *, void *);
-extern void func_020a36ac(void *, void *, s32, u32);
+extern void UiTexture_QueuePixelUpload(void *, void *);
+extern void UiTexture_QueuePaletteSlotUpload(void *, void *, s32, u32);
 extern s32 UiTexture_PollTransfers(void *, s32);
 
 void WorldMap_LoadNodeGraTexture(s32 idx, Self *self)
@@ -82,8 +82,8 @@ c1:
         gWorldMap->b8374 = r;
         return;
     }
-    func_020a362c(gWorldMap->f836c, gWorldMap->f8370);
-    func_020a36ac(gWorldMap->f836c, src + off, 0x200, gWorldMap->b8374);
+    UiTexture_QueuePixelUpload(gWorldMap->f836c, gWorldMap->f8370);
+    UiTexture_QueuePaletteSlotUpload(gWorldMap->f836c, src + off, 0x200, gWorldMap->b8374);
     one = 1;
     j = 0;
     for (;;) {

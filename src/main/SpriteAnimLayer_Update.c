@@ -4,7 +4,7 @@ extern u32 SpriteAnim_GetPaletteSize(u32 a);
 extern u8 *List_FindByKey(void *l, u32 k);
 extern u8 *SpriteResource_RequestFrameGraphics(void *c, u32 a, u32 b, void *d);
 extern s32 GraphicsTransferQueue_IsWithinByteBudget(u32 a);
-extern s32 func_0208364c(u32 a, u32 b, u32 c, u32 d);
+extern s32 TransferQueue_PushPriority(u32 a, u32 b, u32 c, u32 d);
 extern void SpriteAnim_FreeTextureRange(void *g, u32 v);
 extern u32 SpriteAnim_AllocTextureRange(void *g, u32 v);
 extern void SpriteAnim_FreePaletteRange(void *g, u32 v);
@@ -186,7 +186,7 @@ l664:
         layer->textureByteCount = *(u16 *)(r6 + 2);
         layer->textureSource = graphicsEntry->graphicsData;
         if (textureAllocated != 0 || (flags & 0x40000000) == 0) {
-            if (func_0208364c(0, layer->textureAddress, layer->textureSource, layer->textureByteCount) == 0) {
+            if (TransferQueue_PushPriority(0, layer->textureAddress, layer->textureSource, layer->textureByteCount) == 0) {
                 layer->layerFlags |= 0x10;
                 return updateResult;
             }
@@ -244,7 +244,7 @@ l918:
                     return updateResult;
                 }
             } else {
-                if (func_0208364c(1, layer->paletteAddress, layer->paletteSource, layer->paletteByteCount) == 0) {
+                if (TransferQueue_PushPriority(1, layer->paletteAddress, layer->paletteSource, layer->paletteByteCount) == 0) {
                     layer->layerFlags |= 0x10;
                     return updateResult;
                 }

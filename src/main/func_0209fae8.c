@@ -1,6 +1,6 @@
 #include "types.h"
-extern void func_0209a408(void);
+extern void EventScript_CreateCustomArgumentMessageWindowTask(void);
 s32 func_0209fae8(void) {
-    func_0209a408();
+    EventScript_CreateCustomArgumentMessageWindowTask();
     return 0x13;
 }

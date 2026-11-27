@@ -5,7 +5,7 @@ typedef struct { u8 pad[0x2000]; u8 pad2[0x5a0]; N *f5a0; } W;
 
 extern BOOL func_02057e00(W *);
 extern N *UnitActorManager_FindFreeAnimationCacheEntry(W *);
-extern N *func_02057e7c(W *, N *);
+extern N *UnitActor_RecycleAnimationCacheEntry(W *, N *);
 
 N *func_02057fb0(W *w, N *a)
 {
@@ -16,13 +16,13 @@ N *func_02057fb0(W *w, N *a)
     }
     if (a == 0) return r;
     if (r == 0) {
-        r = func_02057e7c(w, a);
+        r = UnitActor_RecycleAnimationCacheEntry(w, a);
         if (r == 0) {
             p = w->f5a0;
             goto cond;
         body:
             if (p != a) {
-                r = func_02057e7c(w, p);
+                r = UnitActor_RecycleAnimationCacheEntry(w, p);
                 if (r != 0) goto out;
             }
             p = p->n0;

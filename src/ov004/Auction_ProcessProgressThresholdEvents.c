@@ -51,7 +51,7 @@ extern void Inventory_AdjustQuantity(u32, s32);
 extern s32 func_020bd290(s32);
 extern s32 Auction_LoadItemIconAndGetBankIndex(C *, u32);
 extern void SndPlayer_Start(s32, s32);
-extern void func_0201e698(C *, u32, s32, s32, s32, s32, s32);
+extern void Obj_ShowMessageAndWaitForClose(C *, u32, s32, s32, s32, s32, s32);
 extern void SndPlayer_Stop(s32);
 extern void Auction_ReleaseItemIcon(s32);
 
@@ -180,7 +180,7 @@ b2:
                 SndPlayer_FadeVolume(h, 0, 0x64);
                 SndPlayer_Start(h, 0);
             }
-            func_0201e698(a, (u16)v, 0x40, 1, 0, 0, 0);
+            Obj_ShowMessageAndWaitForClose(a, (u16)v, 0x40, 1, 0, 0, 0);
             if (h != 0) {
                 SndPlayer_FadeVolume(h, 8, 0);
                 a->cb(8);

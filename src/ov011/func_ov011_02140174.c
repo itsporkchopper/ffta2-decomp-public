@@ -35,7 +35,7 @@ typedef struct {
 extern G *gPartyMenu;
 
 extern s32 func_02047b10(void);
-extern s32 func_020e0e1c(void);
+extern s32 UiTextPanel_AreAllRegisteredSlotsUnused(void);
 extern G *PartyMenu_CreateContext(Self *);
 extern void func_ov011_0213eaa8(void);
 extern void PartyMenu_BuildGroupedUnitEntries(G *);
@@ -53,7 +53,7 @@ extern s32 EventScript_IsMapViewMoveDone(void);
 extern void Obj_SetCurrentById(s32);
 extern void PartyMenu_TryResumeListHitTesting(s32);
 extern void PartyMenu_UnloadStoredMessageGroups(G *);
-extern void func_ov011_0213dad0(G *);
+extern void PartyMenu_LoadViewMessageGroups(G *);
 extern s32 PartyMenu_AreStoredMessageGroupsLoaded(G *);
 extern s32 PartyMenu_ProcessViewRequest(G *);
 extern s32 PartyMenu_PollCommandSelectionWindow(G *);
@@ -76,7 +76,7 @@ void func_ov011_02140174(Self *self) {
     switch (self->st) {
     case 3:
         if (func_02047b10() != 0) {
-            if (func_020e0e1c() != 0) {
+            if (UiTextPanel_AreAllRegisteredSlotsUnused() != 0) {
                 g = PartyMenu_CreateContext(self);
                 func_ov011_0213eaa8();
                 PartyMenu_BuildGroupedUnitEntries(g);
@@ -130,7 +130,7 @@ void func_ov011_02140174(Self *self) {
         break;
     case 9:
         PartyMenu_UnloadStoredMessageGroups(g);
-        func_ov011_0213dad0(g);
+        PartyMenu_LoadViewMessageGroups(g);
         self->st = 10;
         break;
     case 10:

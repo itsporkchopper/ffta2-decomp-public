@@ -54,7 +54,7 @@ typedef struct {
 
 extern N *gTextObjectLists;
 extern u32 data_04000440;
-extern void func_0204b48c(N *n, s32 v);
+extern void TextObject_DrawGlyphQuads(N *n, s32 v);
 extern void UiInlineGraphic_DrawQuad(S *s);
 
 #pragma opt_lifetimes off
@@ -79,7 +79,7 @@ b1:
             v = z;
         }
     }
-    func_0204b48c(n, v);
+    TextObject_DrawGlyphQuads(n, v);
     n = n->next;
 c1:
     if (n != 0) goto b1;

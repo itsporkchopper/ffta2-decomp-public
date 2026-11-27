@@ -23,7 +23,7 @@ extern void UiText_SetString(void *p, const void *t, s32 z);
 extern void UiText_SetMessage(void *p, u32 a, s32 z);
 extern void func_020de63c(Obj *o, s32 a, void *p);
 extern void UiImage_SetPaletteIndex(void *p, s32 v);
-extern void func_020de878(Obj *o, s32 v);
+extern void UiTextPanel_SetNormalBrightness(Obj *o, s32 v);
 extern void UiObj_ShowTree(Obj *o);
 
 s32 func_020de914(Obj *o, s32 a1, u8 a2, u32 a3)
@@ -51,7 +51,7 @@ s32 func_020de914(Obj *o, s32 a1, u8 a2, u32 a3)
     UiImage_SetPaletteIndex(UiElement_FindById(o->f24, 0), o->f87);
     UiImage_SetPaletteIndex(UiElement_FindById(o->f24, 1), o->f87);
     o->f88_17 = 0;
-    func_020de878(o, 1);
+    UiTextPanel_SetNormalBrightness(o, 1);
     UiObj_ShowTree(o);
     return 1;
 }

@@ -38,7 +38,7 @@ typedef struct O {
 
 extern void func_020e1cf4(O *o);
 extern void func_020e1fb0(O *o);
-extern void func_020e2464(O *o);
+extern void UiWindow_OpenQueuedMessageRequest(O *o);
 extern void func_020e29b4(O *o);
 extern void func_020e3048(O *o);
 extern R *UiElements_BuildFromLayout(void *p, u32 a, u32 b, O *o);
@@ -66,7 +66,7 @@ void func_020e5354(O *o)
         func_020e1fb0(o);
         return;
     case 2:
-        func_020e2464(o);
+        UiWindow_OpenQueuedMessageRequest(o);
         return;
     case 3:
         func_020e29b4(o);

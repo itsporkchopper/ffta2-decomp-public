@@ -31,7 +31,7 @@ extern void func_020506b4(void);
 extern void func_020506fc(void);
 extern void func_02050748(void);
 extern void func_020507a0(void);
-extern void func_020507e4(void);
+extern void Obj_FastForwardFramedWindowText(void);
 
 typedef struct L { u8 pad0[0x300]; s16 pad300[0x54 / 2]; s16 ids[10]; s16 ids2[10]; } L;
 
@@ -50,7 +50,7 @@ void func_020502c0(A *a)
     o->f340 = func_020506fc;
     o->f344 = func_02050748;
     o->f348 = func_020507a0;
-    o->f34c = func_020507e4;
+    o->f34c = Obj_FastForwardFramedWindowText;
     o->f290 = a->w8;
     o->fl1 = a->c0;
     o->fl2 = a->c1;

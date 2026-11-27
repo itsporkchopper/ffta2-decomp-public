@@ -15,7 +15,7 @@ typedef struct {
 } Self;
 
 extern void func_ov011_021429fc(P *);
-extern void func_ov011_0213e7fc(Self *, P *);
+extern void PartyMenu_SelectUnitEntry(Self *, P *);
 extern void Unit_ClearEquipmentSlots(void *);
 extern void Unit_ClearRecord(void *);
 
@@ -57,7 +57,7 @@ c3:
     if (self->arr[r4] == 0) goto b3;
 d3:
     self->cnt = ((volatile Self *)self)->cnt - 1;
-    func_ov011_0213e7fc(self, self->arr[r4]);
+    PartyMenu_SelectUnitEntry(self, self->arr[r4]);
     Unit_ClearEquipmentSlots(sp.w0);
     Unit_ClearRecord(sp.w0);
 }

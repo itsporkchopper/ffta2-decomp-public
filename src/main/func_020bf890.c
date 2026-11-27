@@ -117,7 +117,7 @@ extern void Obj_ClearCurrentById(s32 h);
 extern void Obj_SetCurrentById(s32 h);
 extern s32 Obj_GetSelectedItemById(s32 h);
 extern s32 Obj_GetChoiceIndexById(s32 h);
-extern u32 func_02053d5c(s32 h, s32 a);
+extern u32 Obj_GetChoiceDisplayRowById(s32 h, s32 a);
 extern void Obj_RequestCloseById(s32 h);
 extern s32 Obj_GetStateById(s32 h);
 extern void Obj_DestroyById(s32 *h);
@@ -264,7 +264,7 @@ s32 func_020bf890(S *s, u32 *msg)
                 Sound_PlayMenuEffect(1);
                 func_020bebe0(s);
                 data_02131130[s->w.state].a = Obj_GetSelectedItemById(s->f84);
-                data_02131132[s->w.state].b = func_02053d5c(s->f84, Obj_GetChoiceIndexById(s->f84));
+                data_02131132[s->w.state].b = Obj_GetChoiceDisplayRowById(s->f84, Obj_GetChoiceIndexById(s->f84));
                 Obj_RequestCloseById(s->f84);
                 s->w.x15 = 0;
             }

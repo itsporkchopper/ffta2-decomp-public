@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 n; u8 pad[3]; u8 *sprites; } E;
 typedef struct { u32 f0; u8 *f4; u32 listCount; E *lists; u32 f10, textureByteCount; u8 *textureData; s32 textureOffset; u32 f20; u32 f24; } O;
-extern void *func_020a193c(u32 a, s32 b);
+extern void *GraphicsHeap_ResolveVramAddress(u32 a, s32 b);
 extern void Heap_FreeById(u32 a, s32 *p);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void ResourceHeap_Free(u32 a, void *p);
@@ -14,7 +14,7 @@ void MenuGraphics_ReleaseSprites(O *spriteResource, s32 clearVram)
     if (spriteResource->textureOffset != -1) {
         if (clearVram != 0) {
             byteCount = spriteResource->textureByteCount;
-            textureAddress = func_020a193c(10, spriteResource->textureOffset);
+            textureAddress = GraphicsHeap_ResolveVramAddress(10, spriteResource->textureOffset);
             MI_CpuFill8(textureAddress, 0, byteCount);
         }
         Heap_FreeById(10, &spriteResource->textureOffset);

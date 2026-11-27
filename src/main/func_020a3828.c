@@ -2,7 +2,7 @@
 typedef struct { s32 a; s32 b; } E;
 typedef struct { u8 pad[0xc]; u16 fc; u16 fe; u8 pad2[0x2c]; E e[8]; } O;
 extern s32 UiTexture_FindFreePaletteSlot(O *);
-extern void func_020a2eb4(E *, u32, s32);
+extern void UiTexture_AllocateAndQueuePaletteUpload(E *, u32, s32);
 s32 func_020a3828(O *o, s32 v, s32 n) {
     s32 i;
     E *t;
@@ -20,6 +20,6 @@ s32 func_020a3828(O *o, s32 v, s32 n) {
     t = o->e;
     e = &t[i];
     e->b = v;
-    func_020a2eb4(e, o->fe, n);
+    UiTexture_AllocateAndQueuePaletteUpload(e, o->fe, n);
     return i;
 }

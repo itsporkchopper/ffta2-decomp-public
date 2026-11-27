@@ -8,7 +8,7 @@ typedef struct { u32 pad : 10; s32 f : 1; } Q;
 extern G *gMapControl;
 extern s32 Map_IsLoaded();
 extern void Map_GetViewBounds(s16 *);
-extern s32 func_02090184(u8 *);
+extern s32 Map_GetTileBounds(u8 *);
 extern s32 func_02090384(E *, u32, u32);
 extern void Map_ProjectTilePosition();
 extern Q *func_020bca7c();
@@ -31,7 +31,7 @@ void func_02090b20(u32 a0)
     if (Map_IsLoaded() == 0) return;
     Map_GetViewBounds(L.r);
     mn = 0x300;
-    if (func_02090184(L.b) != 0) {
+    if (Map_GetTileBounds(L.b) != 0) {
         y = L.b[1];
         goto ycond;
 ybody:

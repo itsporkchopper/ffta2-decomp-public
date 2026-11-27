@@ -28,7 +28,7 @@ extern void func_ov011_0213fc90(G *);
 extern s32 UiResource_AreLoadsComplete(void);
 extern void func_ov011_0213ca74(G *);
 extern void PartyMenu_UnloadStoredMessageGroups(G *);
-extern void func_ov011_0213dad0(G *);
+extern void PartyMenu_LoadViewMessageGroups(G *);
 extern s32 PartyMenu_AreStoredMessageGroupsLoaded(G *);
 extern s32 MsgGroup_PollAllPendingLoads(void);
 extern s32 PartyMenu_ProcessViewRequest(G *);
@@ -74,7 +74,7 @@ void func_ov011_0213ff40(Self *self) {
         g->h5ec = g->h5ee;
         g->h600 = 1;
         PartyMenu_UnloadStoredMessageGroups(g);
-        func_ov011_0213dad0(g);
+        PartyMenu_LoadViewMessageGroups(g);
         self->st = 10;
         break;
     case 10:

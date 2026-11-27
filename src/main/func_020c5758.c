@@ -6,7 +6,7 @@ typedef struct { u32 f0; u8 pad[0x10004]; u8 t[1]; } S;
 extern u16 Unit_GetNthWeapon(u32 a, u32 b);
 extern s32 func_0205d368(u8 *buf, u32 a, u32 b, u32 c);
 extern s32 func_02045f50(u8 *buf, u32 a, u16 b, u16 c, u32 d, u32 e, u32 f, s32 g, s32 h);
-extern u32 func_02045bc4(u32 a, u32 b, u32 c, u32 d, u32 e);
+extern u32 Dir_AppendUniquePosition(u32 a, u32 b, u32 c, u32 d, u32 e);
 
 #pragma opt_strength_reduction off
 u32 func_020c5758(S *s, u32 a, u32 idx, u32 b, u16 c, u8 d, u8 e)
@@ -34,7 +34,7 @@ kb:
     m = 0;
     goto mc;
 mb:
-    acc = func_02045bc4(a, ((Pr *)base)[m].x, ((Pr *)base)[m].y, acc, idx);
+    acc = Dir_AppendUniquePosition(a, ((Pr *)base)[m].x, ((Pr *)base)[m].y, acc, idx);
     m++;
 mc:
     if (m < n) goto mb;

@@ -11,7 +11,7 @@ extern s32 Touch_GetPos(u8 *, u8 *);
 extern s32 HitRects_HasOtherHitAt(s32, u8, u8);
 extern void Touch_ClearFlags(void);
 extern void Obj_FindById(void *);
-extern void func_0204ff50(void);
+extern void Obj_FastForwardMessageText(void);
 
 void AuctionSub_WaitWindowText(C *c)
 {
@@ -34,7 +34,7 @@ void AuctionSub_WaitWindowText(C *c)
         }
         if (r & 1) {
             Obj_FindById(gAuctionSub->p);
-            func_0204ff50();
+            Obj_FastForwardMessageText();
         }
         c->cb(1);
     }

@@ -53,7 +53,7 @@ extern s32 Obj_GetStateById(s32 h);
 extern void Obj_SetCurrentById(s32 h);
 extern s32 Obj_GetChoiceIndexById(s32 h);
 extern void UiObj_CallHandler(u32 a, void *r);
-extern void func_020e2184(O *o);
+extern void UiWindow_BeginChoiceRequestClose(O *o);
 extern void UiWindow_FinalizeChoiceRequest(O *o);
 extern void Obj_RequestCloseIfNeeded(s32 h);
 extern void Obj_RequestCloseById(s32 h);
@@ -105,7 +105,7 @@ s32 UiWindow_HandleChoiceRequest(O *o, M *m)
             break;
         case 2:
             if (o->fa8_1) {
-                func_020e2184(o);
+                UiWindow_BeginChoiceRequestClose(o);
             } else if (o->f7c != 0) {
                 h = Obj_GetChoiceIndexById(o->f100);
                 q.a = h;

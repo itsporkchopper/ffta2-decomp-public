@@ -3,7 +3,7 @@
 typedef struct N { u8 pad[8]; struct N *next; } N;
 extern N *gEfxResourceGroupsByType[4];
 extern void Efx_ReleaseResourceGroup(N *n);
-extern void func_02027668(void);
+extern void Efx_DestroyAllInstances(void);
 
 void func_0202754c(void)
 {
@@ -27,5 +27,5 @@ next:
     i++;
 ftest:
     if (i < 4) goto floop;
-    func_02027668();
+    Efx_DestroyAllInstances();
 }

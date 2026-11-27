@@ -35,7 +35,7 @@ typedef struct {
 } W;
 
 extern void MI_CpuFill8(void *, s32, s32);
-extern s32 func_02104cf0(E *, s32);
+extern s32 UiWindow_FindChoiceIndexByValue(E *, s32);
 extern void *UiWindow_CreateChoiceRequest(void *);
 extern void UiObj_SetRect(void *, s32, s32, s32, s32);
 extern void UiObj_ShowTree(void *);
@@ -78,7 +78,7 @@ s32 func_02104da0(O *o, Msg *m)
         w.f20 = 9;
         w.f24 = 0xc;
         w.f28 = 5;
-        n = func_02104cf0(o->f88, a->f0);
+        n = UiWindow_FindChoiceIndexByValue(o->f88, a->f0);
         if (n == -1) n = 0;
         w.f1b = n;
         o->f8c = UiWindow_CreateChoiceRequest(&w);

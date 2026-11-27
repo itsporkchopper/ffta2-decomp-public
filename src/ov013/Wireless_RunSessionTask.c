@@ -31,7 +31,7 @@ extern u16 WM_GetNextTgid(void);
 extern void WH_Initialize(void);
 extern void WM_SetIndCallback(void *f);
 extern void WH_SetGameGroupId(s32 a);
-extern void func_0201ddf0(void *self, void *f);
+extern void Task_SetPreCallback(void *self, void *f);
 extern void Task_SetPostCallback(void *self, void *f);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 Wireless_OpenMessageWindow(void *self, s32 id);
@@ -86,7 +86,7 @@ void Wireless_RunSessionTask(Self *self)
     WH_Initialize();
     WM_SetIndCallback(Wireless_HandleIndication);
     WH_SetGameGroupId(0x400563);
-    func_0201ddf0(self, Wireless_UpdateSessionSystemState);
+    Task_SetPreCallback(self, Wireless_UpdateSessionSystemState);
     Task_SetPostCallback(self, Wireless_UpdateSessionSharingState);
     MI_CpuFill8(gWirelessSharedData, 0, 0x40);
     MI_CpuFill8(gWirelessSendPacket, 0, 0x20);
@@ -192,7 +192,7 @@ done:
         WirelessManager_Reset();
         for (;;) { if (WH_GetSystemState() == 1) break; self->cb(1); }
     }
-    func_0201ddf0(self, 0);
+    Task_SetPreCallback(self, 0);
     Task_SetPostCallback(self, 0);
     if (WH_GetSystemState() == 2) WH_EndScan();
     WirelessManager_Finalize();

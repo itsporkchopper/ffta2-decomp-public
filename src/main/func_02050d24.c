@@ -2,7 +2,7 @@
 
 typedef struct O { u8 pad0[0x68d]; u8 b68d; u8 pad68e[0x81c - 0x68e]; s32 *p81c; } O;
 extern void Obj_ClearCurrent(O *o);
-extern void func_02051ca0(O *o);
+extern void Obj_DestroyListTextObjects(O *o);
 extern void Heap_FreeById(s32 a, s32 *p);
 extern void Mem_FreeThunk(void *p);
 
@@ -11,7 +11,7 @@ void func_02050d24(O *o)
 {
     s32 i;
     Obj_ClearCurrent(o);
-    func_02051ca0(o);
+    Obj_DestroyListTextObjects(o);
     if (o->p81c == 0) return;
     i = 0;
     goto cond;

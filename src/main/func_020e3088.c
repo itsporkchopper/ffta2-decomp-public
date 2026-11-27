@@ -5,7 +5,7 @@ extern void *ResourceLoad_Start(void *, s32, void *);
 extern void func_020e2e28(void *);
 extern void Task_Kill(void *);
 extern void UiObj_HideTree(void *);
-extern void func_020ea88c(void *);
+extern void Text_ReleaseLineList(void *);
 extern void Mem_Free(void *);
 extern void Heap_FreeById(s32, void *);
 extern void ResourceLoad_RequestDestroy(void *);
@@ -103,7 +103,7 @@ s32 func_020e3088(O *o, u32 *m) {
         break;
     case 6:
         if (o->e0) {
-            func_020ea88c(o->e0);
+            Text_ReleaseLineList(o->e0);
             o->e0 = 0;
         }
         if (o->dc) {

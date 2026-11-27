@@ -3,7 +3,7 @@ extern u32 Touch_GetFlags(void);
 extern u32 Touch_GetPos(u8 *, u8 *);
 extern u32 HitRects_HasOtherHitAt(u32, u32, u32);
 extern void UnitActor_GetTilePosition(u32, u8 *, u8 *);
-extern void func_02064bd4(u32, u32, s16 *, s16 *);
+extern void Map_GetTileInputScreenPosition(u32, u32, s16 *, s16 *);
 extern void MapCursor_GetScreenPosition(s16 *, s16 *);
 extern u32 UiTextPanel_GetTouchStateById(u32);
 u32 func_02064c54(u32 r7, u32 r8, u8 *r6, u8 *r5)
@@ -17,7 +17,7 @@ u32 func_02064c54(u32 r7, u32 r8, u8 *r6, u8 *r5)
     if (HitRects_HasOtherHitAt(0, s3, s2) != 0) goto hi;
     if (r8 != 0) {
         UnitActor_GetTilePosition(r8, &s1, &s0);
-        func_02064bd4(s1, s0, &s6, &s4);
+        Map_GetTileInputScreenPosition(s1, s0, &s6, &s4);
     } else {
         MapCursor_GetScreenPosition(&s6, &s4);
     }

@@ -8,7 +8,7 @@ extern void func_02040350(void *, s32);
 extern ActionScriptResourceAccess *func_020cb14c(u32);
 extern s32 Battle_GetContext(void);
 extern void MI_CpuCopy8(void *, void *, s32);
-extern void func_0205ea30(void *);
+extern void Unit_ClearEquippedWeapons(void *);
 extern void MI_CpuFill8(void *, s32, s32);
 extern void func_0207c7a0(ActionPresentationContextAccess *, ActionPresentationInputAccess *, void *);
 extern s32 func_0207c5c4(ActionPresentationInputAccess *);
@@ -40,7 +40,7 @@ void BattleVisual_RunActionPresentation(ActionPresentationContextAccess *battleC
     if (actionContext->unit != 0) {
         MI_CpuCopy8(actionContext->unit + 0x44, &workspace.equipmentBackupStorage, 10);
         if (actionContext->f2c & 0x40) {
-            func_0205ea30(actionContext->unit);
+            Unit_ClearEquippedWeapons(actionContext->unit);
         }
     }
     MI_CpuFill8(&workspace.resourceStorage, 0, 0xa0);

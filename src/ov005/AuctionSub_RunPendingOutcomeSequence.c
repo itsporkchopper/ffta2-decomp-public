@@ -34,7 +34,7 @@ extern void Text_SetPrimaryArgument(s32);
 extern void Text_SetSecondaryArgument(s32);
 extern s32 func_0204bb00(u16, s32);
 extern void Inventory_AdjustQuantity(u16, s32);
-extern void func_0201e698(O *, s32, s32, s32, s32, s32, s32);
+extern void Obj_ShowMessageAndWaitForClose(O *, s32, s32, s32, s32, s32, s32);
 extern void func_0204bce8(s32);
 extern s32 SaveData_GetByteVariable(s32);
 extern s32 func_020e89b4(s32);
@@ -183,7 +183,7 @@ reward_wait_body:
 reward_wait_cond:
                     if (func_0204bb00(h, 0) == 0) goto reward_wait_body;
                     Inventory_AdjustQuantity(h, 1);
-                    func_0201e698(obj, 0xac35, 0x58, 0, 0, 0, 0);
+                    Obj_ShowMessageAndWaitForClose(obj, 0xac35, 0x58, 0, 0, 0, 0);
                     func_0204bce8(0);
             }
             i++;
@@ -198,7 +198,7 @@ bonus_wait_body:
 bonus_wait_cond:
                 if (func_0204bb00(h, 0) == 0) goto bonus_wait_body;
                 Inventory_AdjustQuantity(h, 1);
-                func_0201e698(obj, 0xac36, 0x58, 0, 0, 0, 0);
+                Obj_ShowMessageAndWaitForClose(obj, 0xac36, 0x58, 0, 0, 0, 0);
                 func_0204bce8(0);
             }
         }

@@ -22,7 +22,7 @@ extern void func_0204fe28(void);
 extern void func_0204fe68(void);
 extern void func_0204feb4(void);
 extern void func_0204ff0c(void);
-extern void func_0204ff50(void);
+extern void Obj_FastForwardMessageText(void);
 
 void func_0204fcb8(O *o, I *in, s32 a)
 {
@@ -40,6 +40,6 @@ void func_0204fcb8(O *o, I *in, s32 a)
     o->f340 = func_0204fe68;
     o->f344 = func_0204feb4;
     o->f348 = func_0204ff0c;
-    o->f34c = func_0204ff50;
+    o->f34c = Obj_FastForwardMessageText;
     func_0204d770(o, &o->f274, in->w4, in->h2, 1, 0);
 }

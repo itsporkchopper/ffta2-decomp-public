@@ -22,7 +22,7 @@ extern u32 func_02064c54(u32 a, u8 *b, u8 *c, u8 *d);
 extern u32 *func_020a0c74(void);
 extern void Sound_PlayMenuEffect(u32 a);
 extern void UnitActor_QueueTurnByUnit(u32 a, u32 b, u32 c);
-extern void func_020e0bc8(u32 a);
+extern void UiTextPanel_HideGroup(u32 a);
 extern u32 func_02071d24(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32 h, u32 i, u32 j, u32 k, u32 *l);
 extern u32 func_02074614(u32 a, u8 *b, u32 c, u8 *d, u32 *e, u32 s, u32 f, u32 g, u32 h, u32 i, u32 j, u32 l, u32 k);
 extern void func_02090640(void);
@@ -138,7 +138,7 @@ norm:
         } else if (r6 & 2) {
             Sound_PlayMenuEffect(4);
             UnitActor_QueueTurnByUnit(c, dir0, 0);
-            func_020e0bc8(0);
+            UiTextPanel_HideGroup(0);
             r6 = 0;
             goto out;
         } else if (r6 & 1) {
@@ -148,7 +148,7 @@ norm:
             if (r6 == 0) {
                 Sound_PlayMenuEffect(10);
             } else {
-                func_020e0bc8(0);
+                UiTextPanel_HideGroup(0);
                 Sound_PlayMenuEffect(1);
                 *(u32 *)(b + 0xc000 + 0x920) = 0;
                 r6 = func_02074614(a, b, c, (u8 *)p, d, x2, (u8)(s8)(tab.e[xx.dir].x + PX), (u8)(s8)(tab.e[xx.dir].y + PY), 1, f8, v3c, 0, t);

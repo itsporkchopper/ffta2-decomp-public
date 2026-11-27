@@ -9,7 +9,7 @@ extern void func_0204fa0c(Obj *o);
 extern void func_0205005c(Obj *o);
 extern void func_02050d24(Obj *o);
 extern void Obj_QueueClearedTransferBuffers(Obj *o);
-extern void func_02052fd4(Obj *o, s32 f);
+extern void Obj_FreeSubBgCharacterTiles(Obj *o, s32 f);
 extern void DList_RemoveAndFree(Obj *o, List *l);
 extern void DList_Remove(Obj *o, List *l);
 extern void ResourceHeap_Free(s32 a, Obj *o);
@@ -37,7 +37,7 @@ void Obj_DestroyById(s32 *p)
         break;
     case 3:
         Obj_QueueClearedTransferBuffers(o);
-        func_02052fd4(o, 1);
+        Obj_FreeSubBgCharacterTiles(o, 1);
         DList_Remove(o, gObjManager.list);
         ResourceHeap_Free(4, o);
         break;

@@ -84,7 +84,7 @@ extern u32 ItemMenu_GetSharedLayoutResource(void);
 extern void *ItemSelect_CreateWindow(u32 a, void *p);
 extern void Shop_UpdateRecipeIngredientSelectability(void *p);
 extern void func_0210cd6c(void *p, u32 a);
-extern u32 func_0210cc30(void *p);
+extern u32 ItemSelect_IsReady(void *p);
 extern void Shop_SetPreviewIngredientSlot(s32 a);
 extern u32 ItemSelect_TryConsumeResult(void *p, void *ev);
 extern void Shop_RequestWindowDestroyAndWait(void **p, ShopRecipeTaskAccess *o);
@@ -261,7 +261,7 @@ c6:
 b7:
     task->yieldCallback(1);
 c7:
-    if (func_0210cc30(a) == 0) goto b7;
+    if (ItemSelect_IsReady(a) == 0) goto b7;
     func_0210cd6c(a, 0);
     Shop_SetPreviewIngredientSlot(gShop->selectedIngredientSlot);
     if (SaveData_GetFlag(0x45) == 0) {

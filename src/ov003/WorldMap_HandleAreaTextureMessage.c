@@ -15,7 +15,7 @@ extern G *gWorldMap;
 extern void UiObj_SetDrawPriority(Obj *o, u32 a);
 extern void UiObj_SetXYScaleF32(Obj *o, u32 a);
 extern u32 Stub_ReturnZero(Obj *o, u32 a);
-extern void func_020a4600(void *a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, void *h);
+extern void UiTexture_DrawFullTexture(void *a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, void *h);
 
 u32 WorldMap_HandleAreaTextureMessage(Obj *o, u32 *ev)
 {
@@ -41,9 +41,9 @@ u32 WorldMap_HandleAreaTextureMessage(Obj *o, u32 *ev)
         if (gWorldMap->f8376 == 0 && gWorldMap->f8368 != 0 && gWorldMap->f8378 != 0) {
             o->f1c = gWorldMap->f118 / 4096;
             o->f1e = gWorldMap->f11c / 4096;
-            func_020a4600(gWorldMap->f8368, 0, 0, 0, 0, 1, gWorldMap->f8378 & 0xff, o->p44);
+            UiTexture_DrawFullTexture(gWorldMap->f8368, 0, 0, 0, 0, 1, gWorldMap->f8378 & 0xff, o->p44);
             s->f3d = 0;
-            func_020a4600(gWorldMap->f8368, 0, 8, 8 - 0x3f0, 0, 1, gWorldMap->f8378 & 0xff, o->p44);
+            UiTexture_DrawFullTexture(gWorldMap->f8368, 0, 8, 8 - 0x3f0, 0, 1, gWorldMap->f8378 & 0xff, o->p44);
             s->f3d = saved;
         }
         break;

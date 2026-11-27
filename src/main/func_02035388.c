@@ -40,8 +40,8 @@ extern void MTX_Identity44_(void *);
 extern s32 FX_Atan2Idx();
 extern void MTX_Concat44(void *, void *, void *);
 extern void Color_ModulateRgbaArray(void *, void *, void *, s32);
-extern void func_02036454(void *, void *, void *, s32, s32);
-extern void func_02036508(void *, void *, void *, s32, s32);
+extern void Color_InterpolateRgbaArray(void *, void *, void *, s32, s32);
+extern void Array_InterpolateWordPairs(void *, void *, void *, s32, s32);
 extern void func_02036690(void *, void *, void *, s32, s32);
 extern void MI_CpuCopy8(void *, void *, u32);
 
@@ -91,13 +91,13 @@ s32 func_02035388(O *o, I *in) {
     if (in->b4) {
         Color_ModulateRgbaArray((void *)o->f28, in->v40, c, o->h18);
     } else {
-        func_02036454((void *)o->f28, (void *)p->f28, c, o->h18, iw);
+        Color_InterpolateRgbaArray((void *)o->f28, (void *)p->f28, c, o->h18, iw);
         Color_ModulateRgbaArray(c, in->v40, c, o->h18);
     }
     if (in->b5) {
         MI_CpuCopy8((void *)o->f2c, d, o->h18 << 3);
     } else {
-        func_02036508((void *)o->f2c, (void *)p->f2c, d, o->h18, iw);
+        Array_InterpolateWordPairs((void *)o->f2c, (void *)p->f2c, d, o->h18, iw);
     }
     if (in->b6) {
         MI_CpuCopy8((void *)o->f24, a, o->h16 << 4);

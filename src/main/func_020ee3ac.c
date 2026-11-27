@@ -18,7 +18,7 @@ extern void OS_SPrintf(char *buf, const char *fmt, s32 a, s32 b);
 extern s32 File_OpenForRead(char *name, u32 *sz, CB *c);
 extern s32 Mem_AllocHeap5Tail(u32 sz);
 extern void FileEntry_StartRead(s32 a, s32 b, u32 c);
-extern s32 func_020ee278(s32 *a, s32 n);
+extern s32 FileEntry_PollAndCloseArray(s32 *a, s32 n);
 extern s32 Heap_AllocById(s32 a, s32 b);
 extern void func_020e8b7c(D *a, s32 b);
 extern void func_020e8ba8(D *a, s32 b);
@@ -45,7 +45,7 @@ body:
 cond:
     if (i < 8) goto body;
     for (;;) {
-        if (func_020ee278(h, 8) != 0) break;
+        if (FileEntry_PollAndCloseArray(h, 8) != 0) break;
         c->cb(1);
     }
     v = s->f6d0->h2 << 4;

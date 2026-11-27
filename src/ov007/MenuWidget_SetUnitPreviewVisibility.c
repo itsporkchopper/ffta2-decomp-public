@@ -1,11 +1,11 @@
 #include "types.h"
-extern void func_0206d518(u32 a);
+extern void Battle_SetSpriteDepthOffset(u32 a);
 extern void UnitActor_SetVisibleByUnit(u32 a, u32 b);
 #pragma opt_strength_reduction off
 void MenuWidget_SetUnitPreviewVisibility(u8 *window, s32 visible)
 {
     s32 previewIndex;
-    u32 maskValue = 0; if (visible) { maskValue = 0xfc0; } func_0206d518(maskValue);
+    u32 maskValue = 0; if (visible) { maskValue = 0xfc0; } Battle_SetSpriteDepthOffset(maskValue);
     previewIndex = 0;
     goto cond;
 body:

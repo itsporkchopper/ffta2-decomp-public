@@ -13,7 +13,7 @@ typedef struct { u8 pad[8]; u16 soundId; } ItemEffectSoundAccess;
 
 extern V4 Curve_EvaluatePointF32(void *obj, s32 mode, float t);
 extern I3 *BattleVisual_GetArrowOrientationIndex(I3 *a, I3 *b);
-extern s32 func_020ecb28(s32 a, s32 b);
+extern s32 BattleVisual_StepArrowOrientation(s32 a, s32 b);
 extern void Battle_ClearArrowCardInstances(void);
 extern void func_0206dc48(s32 a, s32 b, s32 c, u32 d, u32 e, u32 f);
 extern ArrowUnitLinkAccess *func_0207b998(ArrowActionContextAccess *f);
@@ -88,7 +88,7 @@ body:
     conv3(&ib, &vb);
     if (0.0f != t) {
         segmentDirection = (s32)BattleVisual_GetArrowOrientationIndex(&ia, &ib);
-        arrowDirectionIndex = func_020ecb28(arrowDirectionIndex, segmentDirection);
+        arrowDirectionIndex = BattleVisual_StepArrowOrientation(arrowDirectionIndex, segmentDirection);
     }
     Battle_ClearArrowCardInstances();
     func_0206dc48((s16)(s32)(100.0f * vb.x), (s16)(s32)(100.0f * vb.y), (s16)(s32)(100.0f * vb.z), 0x1f, 0, arrowDirectionIndex);

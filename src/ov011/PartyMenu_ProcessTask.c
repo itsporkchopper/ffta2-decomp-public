@@ -82,7 +82,7 @@ extern void func_020a0798(s32);
 extern s32 func_0208ac10(void);
 extern s32 func_ov011_0214281c(void);
 extern void PartyMenu_UnloadStoredMessageGroups(PartyMenuTaskContextAccess *);
-extern void func_ov011_0213dad0(PartyMenuTaskContextAccess *);
+extern void PartyMenu_LoadViewMessageGroups(PartyMenuTaskContextAccess *);
 extern s32 PartyMenu_AreStoredMessageGroupsLoaded(PartyMenuTaskContextAccess *);
 extern s32 PartyMenu_ProcessViewRequest(PartyMenuTaskContextAccess *);
 extern s32 func_ov011_0213ff04(void *);
@@ -107,7 +107,7 @@ extern s32 HelpWindow_IsClosed(void);
 extern void Sound_PlayMenuEffect(s32);
 extern void func_ov011_0213dcd8(PartyMenuTaskContextAccess *, s32, s32, s32, s32);
 extern s32 HelpWindow_IsReady(void);
-extern void func_ov011_0213e7fc(PartyMenuTaskContextAccess *, void *);
+extern void PartyMenu_SelectUnitEntry(PartyMenuTaskContextAccess *, void *);
 extern void MapCursor_SetTilePosition(s32, s32);
 extern void Obj_DestroyById(void *);
 extern void HelpWindow_RequestClose(void);
@@ -248,7 +248,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
         return;
     case 9:
         PartyMenu_UnloadStoredMessageGroups(context);
-        func_ov011_0213dad0(context);
+        PartyMenu_LoadViewMessageGroups(context);
         task->state = 10;
         return;
     case 10:
@@ -344,7 +344,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
             task->state = 0x1f;
             return;
         case 0xc:
-            func_ov011_0213e7fc(context, context->tab[0]);
+            PartyMenu_SelectUnitEntry(context, context->tab[0]);
             MapCursor_SetTilePosition(context->selectedEntryRecord->tileX, context->selectedEntryRecord->tileY);
             Obj_DestroyById(&context->menuObjectId);
             task->state = 0x24;
@@ -534,7 +534,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
                 context->fl.b2 = 0;
                 if (x == 0) context->fl.b2 = 1;
                 func_020a0798(4);
-                func_ov011_0213e7fc(context, context->tab[context->b609]);
+                PartyMenu_SelectUnitEntry(context, context->tab[context->b609]);
                 func_ov011_021429cc(context->selectedEntryRecord);
                 task->state = 0x36;
                 return;
@@ -550,7 +550,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
         if (tileEntry != context->selectedEntryRecord) context->fl.b2 = 1;
         if (tileEntry != 0 && context->fl.b2 != 0) {
             if (func_ov011_0213ff04(*(void **)tileEntry) != 0) {
-                func_ov011_0213e7fc(context, tileEntry);
+                PartyMenu_SelectUnitEntry(context, tileEntry);
                 context->fl.b2 = 0;
             }
         }

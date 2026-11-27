@@ -20,7 +20,7 @@ extern void func_ov004_021359d8(u8 *self, s32 a, s32 b, s32 c);
 extern void func_ov004_02135a2c(u8 *self, s32 a, s32 b, s32 c);
 extern void Auction_DrawProgressGauge(u8 *self);
 extern void func_ov004_02138430(int a, int b, u8 *c, int d, int e, int f, int g);
-extern void func_020a4600(u32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, u32 h);
+extern void UiTexture_DrawFullTexture(u32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, u32 h);
 
 #define Q (gAuction.runtime)
 #define W32(o) (*(s32 *)(Q + (o)))
@@ -186,7 +186,7 @@ s32 Auction_HandleBidderDisplayMessage(u8 *window, s32 *message)
                             renderSelector = nextExtraRenderSelector;
                             nextExtraRenderSelector++;
                         }
-                        func_020a4600(texture, (s16)(xFixed / 4096), (s16)rowY, 0, 0, (renderSelector + 1) & 0xff, 0x1f, *(u32 *)(window + 0x44));
+                        UiTexture_DrawFullTexture(texture, (s16)(xFixed / 4096), (s16)rowY, 0, 0, (renderSelector + 1) & 0xff, 0x1f, *(u32 *)(window + 0x44));
                     }
                     displayElementIndex++;
                 mc:
@@ -208,7 +208,7 @@ s32 Auction_HandleBidderDisplayMessage(u8 *window, s32 *message)
                 s32 scheduledCounter = *(s32 *)(runtimeBase + displayIndex * 4 + 0xd0);
                 if (scheduledCounter >= 0) {
                     s32 markerX = *(s32 *)(runtimeBase + 0x9a4) - 8 + (s32)((u32)scheduledCounter * 0xd1) / *(s32 *)(runtimeBase + 0x64);
-                    func_020a4600(*(u32 *)(runtimeBase + 0x48), (s16)markerX, 0xa9, (s16)(z + 1000), 0, 1, 0x1f, *(u32 *)(window + 0x44));
+                    UiTexture_DrawFullTexture(*(u32 *)(runtimeBase + 0x48), (s16)markerX, 0xa9, (s16)(z + 1000), 0, 1, 0x1f, *(u32 *)(window + 0x44));
                 }
             }
             displayIndex++;

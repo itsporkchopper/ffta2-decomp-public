@@ -5,7 +5,7 @@ typedef struct {
     u8 b5;
 } P;
 
-extern s32 func_020b517c(void *w, u32 v);
+extern s32 Unit_IsOnTileWithFlags(void *w, u32 v);
 extern P *func_020bcb88(void *w);
 extern u32 Unit_GetProperty(void *w, s32 id);
 extern s32 Unit_TestFlagSafe(void *w, u32 v);
@@ -46,7 +46,7 @@ s32 Unit_CheckAbilityCondition(void *unit, s32 conditionCode, s32 flag, s32 z)
     case 1:
         if (flag == 0) return 1;
         if (z != 0) return 1;
-        r = func_020b517c(unit, val);
+        r = Unit_IsOnTileWithFlags(unit, val);
         break;
     case 2:
         {

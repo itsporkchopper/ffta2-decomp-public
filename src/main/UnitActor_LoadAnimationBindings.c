@@ -13,7 +13,7 @@ typedef struct {
 
 extern u32 UnitActor_LoadAnimationCacheEntry(ActorProjectionManagerAccess *, ActorAnimationAccess *, u32, u32, u32, u32, u32, u32, u32, u32);
 extern void UnitActorManager_SetAnimationPaused(ActorProjectionManagerAccess *, ActorAnimationAccess *, u32);
-extern AnimationCacheEntryAccess *func_02058ba4(ActorAnimationAccess *);
+extern AnimationCacheEntryAccess *UnitActor_FindCacheEntryWithoutInstance(ActorAnimationAccess *);
 extern u8 *List_FindByKey(u8 *, u8 *);
 extern u8 *List_Remove(u8 *, u8 *);
 extern u8 *List_Append(u8 *, u8 *);
@@ -43,13 +43,13 @@ u32 UnitActor_LoadAnimationBindings(ActorProjectionManagerAccess *manager, Actor
     if (loadStatus != 0) UnitActorManager_SetAnimationPaused(manager, actor, 0);
     if (actor->animationEntry != 0) {
         if (actor->animationEntry->animation->instances == 0) {
-            attachedEntry = func_02058ba4(actor);
+            attachedEntry = UnitActor_FindCacheEntryWithoutInstance(actor);
             if (attachedEntry != 0) {
                 attachedEntry->animation->instances = List_Remove(attachedEntry->animation->instances, (u8 *)actor + 0x1c);
             }
             actor->animationEntry->animation->instances = (u8 *)actor + 0x1c;
         } else if (List_FindByKey(actor->animationEntry->animation->instances, (u8 *)actor + 0x1c) == 0) {
-            attachedEntry = func_02058ba4(actor);
+            attachedEntry = UnitActor_FindCacheEntryWithoutInstance(actor);
             if (attachedEntry != 0) {
                 attachedEntry->animation->instances = List_Remove(attachedEntry->animation->instances, (u8 *)actor + 0x1c);
             }

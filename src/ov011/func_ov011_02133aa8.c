@@ -16,7 +16,7 @@ typedef struct {
 
 extern s32 PartyMenu_CreateSelectionWindow(Self *);
 extern s32 PartyMenu_PollSelectionWindowState(Self *);
-extern s32 func_ov011_021339a0(Self *);
+extern s32 PartyMenu_BeginSelectionWindowExit(Self *);
 extern s32 func_ov011_021339c4(Self *);
 extern s32 func_ov011_02133a04(Self *);
 extern s32 func_ov011_02133a44(Self *);
@@ -29,7 +29,7 @@ extern void MapCursor_SetSuspended(s32);
 extern s32 PartyMenu_CreateMessageWindow(s32, void *, s32, s32, s32);
 extern s32 PartyMenu_PollWindowInput(void *, void *, s32, u32);
 extern void Sound_PlayMenuEffect(s32);
-extern void func_ov011_02140d58(void *);
+extern void PartyMenu_RenumberUnitEntries(void *);
 extern s32 Stub_ReturnZero(void *, s32);
 
 s32 func_ov011_02133aa8(Self *self, u32 *msg) {
@@ -66,7 +66,7 @@ s32 func_ov011_02133aa8(Self *self, u32 *msg) {
             }
             break;
         case 2:
-            self->st = func_ov011_021339a0(self);
+            self->st = PartyMenu_BeginSelectionWindowExit(self);
             break;
         case 3:
             self->st = func_ov011_021339c4(self);
@@ -97,7 +97,7 @@ s32 func_ov011_02133aa8(Self *self, u32 *msg) {
         case 10:
             if (PartyMenu_PollWindowInput(&self->h84, &self->b599, 0, self->w59c) != 0) {
                 if (self->b599 == 0) {
-                    func_ov011_02140d58(self->obj);
+                    PartyMenu_RenumberUnitEntries(self->obj);
                 }
                 self->f0 = 0;
                 self->st = 2;

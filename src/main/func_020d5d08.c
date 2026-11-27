@@ -26,7 +26,7 @@ extern const char gBackdropBinFileNameFmt[];
 extern s32 func_020d3d18(void);
 extern void OS_SPrintf(u8 *, const char *);
 extern void *func_020d3d48(u8 *);
-extern s32 func_0208f8b8(void);
+extern s32 Map_PollPendingFileLoadsComplete(void);
 extern s32 func_020d4a44(G *);
 extern void func_020d3e28(G *);
 extern u8 *func_020d4b58(u32);
@@ -81,7 +81,7 @@ void func_020d5d08(void)
         }
         break;
     case 2:
-        if (func_0208f8b8() == 0) {
+        if (Map_PollPendingFileLoadsComplete() == 0) {
             return;
         }
         data_021315e4->f44 = 3;

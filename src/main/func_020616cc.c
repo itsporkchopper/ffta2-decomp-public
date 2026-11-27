@@ -44,7 +44,7 @@ extern void UiTextPanel_Show(s32 a, s32 b, s32 c, s32 d);
 extern void Battle_SetUnitSelectionEnabled(s32 a);
 extern s32 Pad_GetPressed(void);
 extern s32 Battle_ApplyTouchConfirmCancel(s32 a);
-extern void func_020e0bc8(s32 a);
+extern void UiTextPanel_HideGroup(s32 a);
 extern void Map_GetCursorTile(u8 *x, u8 *y);
 extern s32 func_020932d4(Q *q, s32 x, s32 y, s32 t);
 extern void func_02090640(void);
@@ -123,7 +123,7 @@ c2:
             if (r4 & 2) {
                 r6 = 0;
                 Sound_PlayMenuEffect(4);
-                func_020e0bc8(0);
+                UiTextPanel_HideGroup(0);
                 break;
             }
             if (r4 & 1) {
@@ -131,7 +131,7 @@ c2:
                 if (func_020932d4(p->c0, w.x13, w.y12, r5) != 0) {
                     r6 = 1;
                     Sound_PlayMenuEffect(1);
-                    func_020e0bc8(0);
+                    UiTextPanel_HideGroup(0);
                     break;
                 }
                 Sound_PlayMenuEffect(10);

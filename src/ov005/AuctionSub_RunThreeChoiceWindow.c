@@ -24,7 +24,7 @@ extern void Sound_PlayMenuEffect(s32);
 extern s32 Obj_GetChoiceIndexById(void *);
 extern void AuctionSub_SetWindowText(u32, s32);
 extern void Obj_ClearCurrentById(void *);
-extern void func_02053754(void *);
+extern void Obj_RequestCloseAndDestroyByIdPointer(void *);
 extern void AuctionSub_WaitKeyOrTouch(C *);
 extern void AuctionSub_ClearBidderResultFlags(void);
 extern void AuctionSub_WaitMessageState(C *, s32);
@@ -65,7 +65,7 @@ again:
         c->cb(1);
     }
     Obj_ClearCurrentById(h);
-    func_02053754(&h);
+    Obj_RequestCloseAndDestroyByIdPointer(&h);
     if (SaveData_GetFlag(0x4a) == 0) {
         AuctionSub_SetWindowText(0xac51, 1);
     } else {

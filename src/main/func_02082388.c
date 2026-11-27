@@ -17,7 +17,7 @@ extern void func_02027fb8(void);
 extern void func_0206dbec(void);
 extern void UnitActorManager_SetPaletteUpdatesWithRefresh(s32, s32);
 extern void func_02067174(s32, void *);
-extern void func_0206ec2c(void);
+extern void UnitActor_SyncAllBattleSlotDirectionsAndPlacements(void);
 extern void func_02022e8c(s32);
 extern void func_02057d30(s32, s32);
 extern void Battle_RebuildActorPaletteEffects(void);
@@ -64,7 +64,7 @@ void func_02082388(S *s, T *t, s32 a, s32 b, s32 e)
     func_0206dbec();
     UnitActorManager_SetPaletteUpdatesWithRefresh((s32)s + 0x9db8, 1);
     func_02067174((s32)s + 0x9db8, ((Z *)s)->f90c);
-    func_0206ec2c();
+    UnitActor_SyncAllBattleSlotDirectionsAndPlacements();
     do {
         t->f0c(1);
         if (Battle_GetContext() == 0) {

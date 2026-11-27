@@ -17,15 +17,15 @@ typedef struct {
 } O;
 extern void Mem_Free(void *);
 extern E *Mem_AllocFromHeap(u32, u32, u32, u32);
-extern u32 func_020a2f38(O *);
-extern u32 func_020a2f90(O *);
+extern u32 UiTexture_ResolveHardwareFormat(O *);
+extern u32 UiTexture_GetWidthExponent(O *);
 extern u32 func_020a30d8(O *);
-extern u32 func_020a31e8(O *);
+extern u32 UiTexture_GetPaletteBankByteSize(O *);
 extern s32 UiTexture_GetPixelDataSize(O *);
 extern void UiTexture_ReleasePixelAddress(O *, u32);
 extern void func_020a2dc0(O *, u32, s32);
 extern void UiTexture_ReleasePaletteAddress(void *, u32);
-extern void func_020a2eb4(void *, u32, u32);
+extern void UiTexture_AllocateAndQueuePaletteUpload(void *, u32, u32);
 void func_020a3250(O *o, E *src, u32 k) {
     s32 i;
     s32 n;
@@ -42,7 +42,7 @@ void func_020a3250(O *o, E *src, u32 k) {
         o->f8 = 0;
     }
     if (o->fc & 0x10) {
-        o->fmt = func_020a2f38(o);
+        o->fmt = UiTexture_ResolveHardwareFormat(o);
         o->f8 = 0;
         o->f34 = src;
         o->f40 = 0;
@@ -74,7 +74,7 @@ void func_020a3250(O *o, E *src, u32 k) {
         if (i < o->cnt) goto b2;
     } else {
         *(E *)o = *src;
-        o->fmt = func_020a2f38(o);
+        o->fmt = UiTexture_ResolveHardwareFormat(o);
         if (o->fc & 0x20) {
             o->cnt <<= 1;
         }
@@ -96,13 +96,13 @@ void func_020a3250(O *o, E *src, u32 k) {
         o->f34 = (E *)((u8 *)src + ((o->cnt << 3) + 8));
         o->f40 = (u32)o->f34 + UiTexture_GetPixelDataSize(o);
     }
-    o->f10 = func_020a2f90(o);
+    o->f10 = UiTexture_GetWidthExponent(o);
     o->f11 = func_020a30d8(o);
-    o->f12 = func_020a31e8(o);
+    o->f12 = UiTexture_GetPaletteBankByteSize(o);
     sz = UiTexture_GetPixelDataSize(o);
     UiTexture_ReleasePixelAddress(o, k);
     func_020a2dc0(o, k, sz);
     sz = o ? o->w : 0;
     UiTexture_ReleasePaletteAddress(o->f3c, k);
-    func_020a2eb4(o->f3c, k, sz);
+    UiTexture_AllocateAndQueuePaletteUpload(o->f3c, k, sz);
 }

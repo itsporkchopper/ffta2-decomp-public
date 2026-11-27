@@ -47,7 +47,7 @@ extern u8 *gSaveMenuRewriteSourceBuffer;
 extern u8 *gSaveMenuSlotIoBuffer;
 extern u8 gSaveMenuBackupLockId[];
 
-extern void func_0201e698(C *, u32, u32, u32, u32, u32, u32);
+extern void Obj_ShowMessageAndWaitForClose(C *, u32, u32, u32, u32, u32, u32);
 extern s32 SaveMenu_GetRememberedSlotIndex(void);
 extern s32 SaveMenu_GetMode(void);
 extern s32 SaveMenu_SelectSlot(C *c, s32 a, s32 b);
@@ -62,7 +62,7 @@ extern void Text_SetPrimaryArgument(s32 a);
 extern s32 func_0210d93c(C *c, s32 x, void *p, void *q);
 extern s32 func_0210d828(C *c, void *e, s32 n, void *p);
 extern void BitArray_Set(void *p, u32 a, u32 b);
-extern s32 func_0210d6c4(void *b);
+extern s32 SaveMenu_FindFreePayloadIndex(void *b);
 extern u32 SaveMenu_OpenMessageWindow(C *c, u32 a, u32 b);
 extern void func_0210d6f4(void *a, void *b);
 extern s32 func_0210d770(C *c, s32 k, void *p, void *q);
@@ -85,7 +85,7 @@ u32 SaveMenu_RewriteSlotWithFlags(C *c)
     u32 local10;
     u8 *saved;
 
-    func_0201e698(c, 0xcb94, 0x40, 1, 0, 0, 0);
+    Obj_ShowMessageAndWaitForClose(c, 0xcb94, 0x40, 1, 0, 0, 0);
     idx = SaveMenu_GetRememberedSlotIndex();
     for (;;) {
         idx = SaveMenu_SelectSlot(c, SaveMenu_GetMode(), idx);
@@ -130,7 +130,7 @@ u32 SaveMenu_RewriteSlotWithFlags(C *c)
         }
         saved = gSaveMenuRewriteSourceBuffer;
         BitArray_Set(saved + 0x269c, 0xe, 1);
-        k = func_0210d6c4(b);
+        k = SaveMenu_FindFreePayloadIndex(b);
         if (x >= 0) {
             b->rec[x].b5 = 1;
         }

@@ -17,7 +17,7 @@ typedef struct {
 
 extern L *func_020ca0dc(A *a);
 extern H *func_020c9ef4(A *a);
-extern s32 func_020c6328(u32 a, H *h);
+extern s32 Unit_GetMaximumListedAbilityCost(u32 a, H *h);
 extern Ent *List_Remove(Ent *h, Ent *e);
 extern s32 Unit_TestFlag(u32 o, u32 n);
 extern s32 func_020670c8(u32 o);
@@ -90,7 +90,7 @@ s16 func_020c670c(A *a, u32 b, u32 c, u32 d, u32 e)
 
     l = func_020ca0dc(a);
     h = func_020c9ef4(a);
-    m = func_020c6328(a->f0, h);
+    m = Unit_GetMaximumListedAbilityCost(a->f0, h);
     goto c0;
 b0:
     { Ent *hh = ((volatile L *)l)->head; l->head = List_Remove(hh, hh); }

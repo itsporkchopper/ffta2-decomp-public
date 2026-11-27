@@ -1,12 +1,12 @@
 #include "types.h"
-extern void func_02090184(u8 *out);
+extern void Map_GetTileBounds(u8 *out);
 extern void Map_GetViewBounds(s16 *out);
 extern s32 MapCursor_IsTileSelectable(u32 a, u32 b);
 void MapCursor_InitForMap(u8 *cursor) {
     u8 tileBounds[4];
     s16 viewBounds[4];
     u32 x, y;
-    func_02090184(tileBounds);
+    Map_GetTileBounds(tileBounds);
     cursor[0x12] = tileBounds[0];
     cursor[0x13] = tileBounds[1];
     cursor[0x14] = tileBounds[0] + tileBounds[2];

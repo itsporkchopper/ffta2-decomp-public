@@ -44,7 +44,7 @@ extern void Mtx_TransformPoint(void *a, void *b);
 extern s32 func_ov000_01ffed38(void *a, s32 n);
 extern u32 func_ov000_01fff668(void *a, s32 n);
 extern void Color_MultiplyRgbaBytes(void *a, void *b, void *c);
-extern void func_02040d84(u8 *a, void *b);
+extern void Color_ModulateBgr555AndQueueTransfer(u8 *a, void *b);
 extern void EfxNode_ProcessActivationSlots(s32 a, void *b, u32 c);
 
 void func_02040f7c(S *o)
@@ -100,7 +100,7 @@ void func_02040f7c(S *o)
         Color_MultiplyRgbaBytes(ob + 0x1d4, ob + 0x1d4, ob + 0x1d0);
     }
     }
-    func_02040d84(p->f154, ob + 0x1d4);
+    Color_ModulateBgr555AndQueueTransfer(p->f154, ob + 0x1d4);
     *(u32 *)(ob + 0x208) = p->f158->f14 + (p->f152 - 1) * 8;
     EfxNode_ProcessActivationSlots(2, o, *(u32 *)(ob + 0x208));
 }

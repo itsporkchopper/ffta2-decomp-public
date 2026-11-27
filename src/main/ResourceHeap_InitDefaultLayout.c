@@ -14,7 +14,7 @@ extern s32 Mem_AllocSigned(s32 a, u32 b);
 extern void ResourceHeap_InitEntryPool(s32 a);
 extern void ResourceHeap_ResetById(s32 a);
 extern u32 ResourceHeap_AllocArenaTail(u32 a);
-extern u32 func_020860b8(s32 a, u32 b);
+extern u32 Mem_AllocAbsoluteSizeFromHeapTail(s32 a, u32 b);
 extern void MI_CpuFill8(u32 a, u32 b, u32 c);
 extern void Heap_ResetDescriptor(void *a, void *b);
 extern E *Pool_AllocEntryThunk(void *a, s32 b, s32 c);
@@ -31,7 +31,7 @@ void ResourceHeap_InitDefaultLayout(void)
         s16 entryCount = 0x80;
         u32 alignedPoolBytes = (entryCount * 0x14 + 0x1f) & ~0x1f;
         gResourceHeapEntryPools[0x14] = entryCount;
-        gResourceHeapEntryPools[3] = func_020860b8(3, alignedPoolBytes);
+        gResourceHeapEntryPools[3] = Mem_AllocAbsoluteSizeFromHeapTail(3, alignedPoolBytes);
         MI_CpuFill8(gResourceHeapEntryPools[3], 0, alignedPoolBytes);
     }
     i = 0;
@@ -48,7 +48,7 @@ cond1:
     if (data_0211e8d0 != 0) {
         Heap_ResetDescriptor(gResourceHeap4BaseAndSize, gResourceHeapEntryPools);
         gResourceHeaps[4].f10 = 4;
-        gResourceHeaps[4].f0 = func_020860b8(3, 0xb400);
+        gResourceHeaps[4].f0 = Mem_AllocAbsoluteSizeFromHeapTail(3, 0xb400);
         gResourceHeaps[4].f4 = 0xb400;
         freeRegion = Pool_AllocEntryThunk(gResourceHeapEntryPools, 3, 0x14);
         freeRegion->f8 = gResourceHeaps[4].f0;

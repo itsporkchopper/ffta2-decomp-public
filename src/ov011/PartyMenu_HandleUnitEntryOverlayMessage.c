@@ -7,7 +7,7 @@ extern void Map_GetViewPosition(void *, void *);
 extern void UiObj_SetRect(void *, s32, s32, s32, s32);
 extern void UiObj_ShowTree(void *);
 extern s32 Unit_GetProperty(void *, s32);
-extern void func_020a4698(void *, s32, s32, s32, s32, s32, s32, s32);
+extern void UiTexture_DrawIndexedRect(void *, s32, s32, s32, s32, s32, s32, s32);
 extern s32 Stub_ReturnZero(void *, s32);
 
 static inline s32 chk(void *unit) {
@@ -46,7 +46,7 @@ s32 PartyMenu_HandleUnitEntryOverlayMessage(u8 *self, u32 *msg) {
         for (;;) {
             entry = ((u8 **)(context + 8))[i];
             if (chk(*(void **)entry)) {
-                func_020a4698(*(void **)(self + 0x80), 0x24, 6,
+                UiTexture_DrawIndexedRect(*(void **)(self + 0x80), 0x24, 6,
                     (s16)(*(s16 *)(entry + 0x24) - *(s16 *)(self + 0x84) - *(s16 *)(self + 0x88)),
                     (s16)(*(s16 *)(entry + 0x26) - *(s16 *)(self + 0x86) - 0x20),
                     0xa000 - *(s16 *)(entry + 0x28) * 10, 0, 0);

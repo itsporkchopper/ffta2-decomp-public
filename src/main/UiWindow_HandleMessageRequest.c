@@ -65,7 +65,7 @@ extern void MI_CpuCopy8(void *src, void *dst, s32 n);
 extern s32 Obj_GetStateById(s32 h);
 extern s32 Obj_GetChoiceIndexById(s32 h);
 extern void UiObj_CallHandler(u32 a, void *r);
-extern void func_020e2534(O *o);
+extern void UiWindow_BeginMessageRequestClose(O *o);
 extern void UiWindow_FinalizeMessageRequest(O *o);
 extern void Obj_RequestCloseIfNeeded(s32 h);
 extern void Obj_RequestCloseById(s32 h);
@@ -134,7 +134,7 @@ s32 UiWindow_HandleMessageRequest(O *o, M *m)
                     o->fb2++;
                 }
                 if (o->fa8_1) {
-                    func_020e2534(o);
+                    UiWindow_BeginMessageRequestClose(o);
                 } else if (o->fe0_0 && o->f7c != 0) {
                     r = Obj_GetChoiceIndexById(o->fdc);
                     l.q.a = r;
@@ -158,7 +158,7 @@ s32 UiWindow_HandleMessageRequest(O *o, M *m)
                     }
                     if (l.q.cmd != 0) {
                         UiObj_CallHandler(o->f7c, &l.q);
-                        func_020e2534(o);
+                        UiWindow_BeginMessageRequestClose(o);
                     }
                 }
             }

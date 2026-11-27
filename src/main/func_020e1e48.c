@@ -35,7 +35,7 @@ extern void UiWindow_ResetRequestState(O *o);
 extern void MI_CpuCopy8(void *src, void *dst, s32 n);
 extern void UiWindow_QueueTextMessageId(O *o, u16 v);
 extern s32 Obj_GetStateById(s32 h);
-extern void func_020e1df4(O *o);
+extern void UiWindow_BeginTextRequestClose(O *o);
 extern void UiWindow_FinalizeTextRequest(O *o);
 extern void Obj_RequestCloseIfNeeded(s32 h);
 extern void Obj_RequestCloseById(s32 h);
@@ -74,7 +74,7 @@ s32 func_020e1e48(O *o, M *m)
             break;
         case 2:
             if (o->fa8_1) {
-                func_020e1df4(o);
+                UiWindow_BeginTextRequestClose(o);
             }
             break;
         case 3:

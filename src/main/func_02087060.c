@@ -64,7 +64,7 @@ extern void MI_CpuCopy8(void *s, void *d, u32 n);
 extern u32 UnitActor_GetPaletteData(void *p, void *node, void *o);
 extern u32 UnitActor_GetPaletteAddress(void *node);
 extern void UnitActor_SetPaletteUpdatesEnabled(void *node, u32 z);
-extern void func_0208364c(u32 a, void *b, u32 c, u32 d);
+extern void TransferQueue_PushPriority(u32 a, void *b, u32 c, u32 d);
 extern void func_02090a4c(void *a, void *b);
 extern void func_020d6364(void *a, void *b);
 extern u8 *UiTexture_FindByName(void *a);
@@ -178,7 +178,7 @@ s32 func_02087060(A *a0)
         t->n = UnitActor_GetPaletteData(s + 0x1b8 + 0x9c00, node1, &x);
         t->id = UnitActor_GetPaletteAddress(node1);
         t->pal = Mem_AllocByCategory(t->n, 0);
-        func_0208364c(0x24, t->pal, PaletteHeap_GetMappedAddress(t->id), t->n);
+        TransferQueue_PushPriority(0x24, t->pal, PaletteHeap_GetMappedAddress(t->id), t->n);
         ALLOC4(t)
         UnitActor_SetPaletteUpdatesEnabled(node1, 0);
         node1 = node1->next;
@@ -187,7 +187,7 @@ s32 func_02087060(A *a0)
         if (j0 < data_0212eb3c.n) goto bd3;
         t = &data_0212ed98[0];
         func_02090a4c(&t->id, t);
-        func_0208364c(0x24, t->pal = Mem_AllocByCategory(t->n, 0), t->id + 0x6894000, t->n);
+        TransferQueue_PushPriority(0x24, t->pal = Mem_AllocByCategory(t->n, 0), t->id + 0x6894000, t->n);
         ALLOC4(t)
         if (func_020d6320() != 0) {
             sz = 0x40;
@@ -196,7 +196,7 @@ s32 func_02087060(A *a0)
             e = UiTexture_FindByName(buf);
             t->id = UiTexture_GetPaletteAddress(e, 0);
             t->n = *(u16 *)(e + 0x12);
-            func_0208364c(0x24, t->pal = Mem_AllocByCategory(t->n, 0), t->id + 0x6894000, t->n);
+            TransferQueue_PushPriority(0x24, t->pal = Mem_AllocByCategory(t->n, 0), t->id + 0x6894000, t->n);
             ALLOC4(t)
         }
         un = &data_0212edd8;

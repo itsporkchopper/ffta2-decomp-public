@@ -65,7 +65,7 @@ extern s32 SaveMenu_FindSlotPayloadIndex(void *e, s32 a);
 extern void Text_SetPrimaryArgument(s32 a);
 extern s32 func_0210d93c(C *c, s32 x, void *p, void *q);
 extern s32 func_0210d828(C *c, void *e, s32 n, void *p);
-extern s32 func_0210d6c4(void *b);
+extern s32 SaveMenu_FindFreePayloadIndex(void *b);
 extern u32 SaveMenu_OpenMessageWindow(C *c, u32 a, u32 b);
 extern void func_0210d6f4(void *a, void *b);
 extern s32 func_0210d770(C *c, s32 k, void *p, void *q);
@@ -117,7 +117,7 @@ u32 SaveMenu_WriteSlot(C *c)
                 }
                 c->cb(8);
             }
-            k = func_0210d6c4(b);
+            k = SaveMenu_FindFreePayloadIndex(b);
             if (x >= 0) {
                 b->rec[x].b5 = 1;
             }

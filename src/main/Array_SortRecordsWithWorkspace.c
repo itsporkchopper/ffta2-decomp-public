@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_0208a6ec(void *, void *, s32, s32, s32 (*)(void *, void *));
+extern void Array_InsertionSortRecordsWithWorkspace(void *, void *, s32, s32, s32 (*)(void *, void *));
 
 #pragma opt_propagation off
 #pragma opt_strength_reduction off
@@ -70,7 +70,7 @@ part:
     }
     goto loop;
 done:
-    func_0208a6ec(workspace + 24, base, recordSize, recordCount, compare);
+    Array_InsertionSortRecordsWithWorkspace(workspace + 24, base, recordSize, recordCount, compare);
 }
 #pragma opt_strength_reduction reset
 #pragma opt_propagation reset

@@ -6,13 +6,13 @@ typedef struct {
     u8 buf[0x1b8];
 } S;
 
-extern s32 func_0210d28c(void);
+extern s32 Language_InitializeResourceIndexFromOwnerInfo(void);
 extern void SaveMenu_SetRememberedSlotIndex(s32 v);
 extern void func_0210d020(void);
 extern s32 SaveMenu_ProbeBackupCapacity(void *h);
 extern s32 func_0210d52c(s32 a, void *b, void *c);
-extern s32 func_0210d230(void *b);
-extern void func_0210d3cc(void *b);
+extern s32 SaveMenu_HasInvalidDirectoryMarkers(void *b);
+extern void SaveMenu_InitializeEmptyDirectoryBlocks(void *b);
 extern s32 func_0210d16c(s32 o, void *h, void *buf, s32 n, s32 c);
 extern s32 func_0210d2fc(void *h, s32 n);
 extern void OS_ReleaseLockID(u32 h);
@@ -23,15 +23,15 @@ s32 func_0210d460(void)
     s32 r4;
     s32 r5;
     s32 r6 = 0;
-    func_0210d28c();
+    Language_InitializeResourceIndexFromOwnerInfo();
     SaveMenu_SetRememberedSlotIndex(-1);
     func_0210d020();
     r5 = SaveMenu_ProbeBackupCapacity(&s.h);
     if (r5 < 0) return 1;
     r4 = func_0210d52c(r6, s.buf, &s.h);
     if (r4 == 0) {
-        if (func_0210d230(s.buf) == 1) {
-            func_0210d3cc(s.buf);
+        if (SaveMenu_HasInvalidDirectoryMarkers(s.buf) == 1) {
+            SaveMenu_InitializeEmptyDirectoryBlocks(s.buf);
             r4 = func_0210d16c(r6, &s.h, s.buf, 0x1b8, r6);
             r6 = 1;
         }

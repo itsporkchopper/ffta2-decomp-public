@@ -7,7 +7,7 @@ extern void Mem_Free(void *p);
 extern void SpriteFrame_FreeRuntimeAndClear(void);
 extern void func_0207270c(u32 a);
 extern void *ScriptVm_Destroy(void);
-extern void func_02057d50(void *p);
+extern void UnitActorManager_ReleaseActorsAndFrames(void *p);
 extern void SpriteAnim_FreeManager(void *p);
 extern void SpriteResource_FreeCache(void *p);
 extern void func_020924d0(void);
@@ -33,7 +33,7 @@ void func_0206f810(void)
         if (F(0xc910) != 0) {
             Mem_Free(ScriptVm_Destroy());
         }
-        func_02057d50(gBattleControl.p + 0x9db8);
+        UnitActorManager_ReleaseActorsAndFrames(gBattleControl.p + 0x9db8);
         SpriteAnim_FreeManager(gBattleControl.p + 0x3dec);
         SpriteResource_FreeCache(gBattleControl.p);
         func_020924d0();

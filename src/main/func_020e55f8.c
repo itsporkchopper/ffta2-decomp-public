@@ -31,8 +31,8 @@ typedef struct C15 { u8 b0; u8 pad1; u16 h2; } C15;
 typedef struct C23 { u32 w0; u16 h4; u16 h6; } C23;
 
 extern u32 func_020e1a00(O *o, u32 p);
-extern u32 func_020e1ba8(O *o, u32 p);
-extern u32 func_020e1bf4(O *o, u32 p);
+extern u32 UiSequence_StepOpacityFadeIn(O *o, u32 p);
+extern u32 UiSequence_StepOpacityFadeOut(O *o, u32 p);
 extern u32 Pad_GetPressed();
 extern u32 Touch_GetFlags();
 extern u32 Touch_GetPos(u8 *a, u8 *b);
@@ -93,14 +93,14 @@ top:
             o->fa4 = 0;
             o->b3 = 1;
         }
-        r6 = func_020e1ba8(o, e->p);
+        r6 = UiSequence_StepOpacityFadeIn(o, e->p);
         break;
     case 3:
         if (o->b3 == 0) {
             o->fa4 = 0;
             o->b3 = 1;
         }
-        r6 = func_020e1bf4(o, e->p);
+        r6 = UiSequence_StepOpacityFadeOut(o, e->p);
         break;
     case 5:
         if (o->b3 == 0) {
