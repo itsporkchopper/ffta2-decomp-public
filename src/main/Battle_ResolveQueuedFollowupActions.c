@@ -4,12 +4,12 @@
 typedef struct Nd {
     struct Nd *next;
     u8 pad4[0xc];
-    s32 f10;
-    s32 f14;
-    u16 h18;
-    u16 h1a;
-    u16 h1c;
-    s16 s1e;
+    s32 reactingUnit;
+    s32 originalActingUnit;
+    u16 reactionAbilityId;
+    u16 originalAbilityId;
+    u16 originalAbilityArgument;
+    s16 accumulatedValue;
 } Nd;
 
 typedef struct F {
@@ -18,12 +18,12 @@ typedef struct F {
 } F;
 
 typedef struct R {
-    u8 b0;
-    u8 b1;
+    u8 targetTileX;
+    u8 targetTileY;
     union { u16 raw; struct { u16 f0 : 1; } bits; } flags;
     u32 pad4[2];
-    u32 w0c;
-    u32 w10;
+    u32 abilityId;
+    u32 abilityArgument;
     u32 pad14[2];
 } R;
 
@@ -33,41 +33,41 @@ typedef struct RB {
 
 typedef struct Tk {
     u8 pad0[0x2c];
-    u16 h2c;
+    u16 resultFlags;
     u16 pad2e;
-    u16 h30;
+    u16 reactionAbilityId;
     u8 pad32[6];
-    u32 f38;
+    u32 actingUnit;
 } Tk;
 
 typedef struct Ek {
     u8 pad0[0x10];
-    s32 f10;
+    s32 unit;
     u8 pad14[6];
-    u8 nib : 4;
+    u8 presentationCount : 4;
     u8 hi : 4;
     u8 pad1b[0x49];
-    u16 h64;
+    u16 firstPresentationFlags;
     u8 pad66[2];
-    u16 lo8 : 8;
+    u16 firstPresentationValueCount : 8;
     u16 hi8 : 8;
     u8 pad6a[4];
-    s16 s6e;
+    s16 firstPresentationValue;
 } Ek;
 
 typedef struct Pl {
     u8 pad0[0x34];
-    u16 h34;
-    u16 h36;
-    u16 h38;
-    u16 h3a;
+    u16 currentPrimaryResource;
+    u16 maximumPrimaryResource;
+    u16 currentSecondaryResource;
+    u16 maximumSecondaryResource;
 } Pl;
 
 typedef struct Z {
     u8 pad0[0x10];
-    s16 s10;
+    s16 counterIncrement;
     u8 pad12[10];
-    u8 b1c;
+    u8 notificationKind;
 } Z;
 
 extern s32 Unit_GetBattleSlotProperty(s32, s32);
@@ -91,221 +91,221 @@ extern u32 List_Append(u32, void *);
 extern void SaveData_AdjustBoundedIntCounter(u32);
 extern s32 BattleScript_CallUnitOutcomeHook(void *, s32);
 
-void Battle_ResolveQueuedFollowupActions(u8 *a, u8 *b, u8 c, u8 d, s32 e, F *f)
+void Battle_ResolveQueuedFollowupActions(u8 *resultListOwner, u8 *battleContext, u8 originalActorTileX, u8 originalActorTileY, s32 e, F *followupQueue)
 {
-    Nd *n;
-    s32 v34;
-    Nd *prev;
-    s32 flag;
-    s32 x;
-    s32 y;
+    Nd *followupNode;
+    s32 effectValueScaleFx12;
+    Nd *previousFollowupNode;
+    s32 followupHandled;
+    s32 reactingUnitTileX;
+    s32 reactingUnitTileY;
     struct {
-        u8 p74[2];
-        u8 p76[2];
-        u8 q78[2];
-        u8 q7a[2];
+        u8 nearestOriginalActorTile[2];
+        u8 nearestReactingUnitTile[2];
+        u8 originalActorTile[2];
+        u8 reactingUnitTile[2];
         u32 o7c;
-        R r;
-    } L;
+        R actionDescriptor;
+    } followupWorkspace;
 
-    n = f->head;
-    prev = 0;
+    followupNode = followupQueue->head;
+    previousFollowupNode = 0;
     goto cond;
 body:
-    v34 = 0x1000;
-    flag = 0;
+    effectValueScaleFx12 = 0x1000;
+    followupHandled = 0;
     if (e == 0) {
-        c = (u8)Unit_GetBattleSlotProperty(n->f14, 0x2e);
-        d = (u8)Unit_GetBattleSlotProperty(n->f14, 0x2f);
+        originalActorTileX = (u8)Unit_GetBattleSlotProperty(followupNode->originalActingUnit, 0x2e);
+        originalActorTileY = (u8)Unit_GetBattleSlotProperty(followupNode->originalActingUnit, 0x2f);
     }
-    x = (u8)Unit_GetBattleSlotProperty(n->f10, 0x2e);
-    y = (u8)Unit_GetBattleSlotProperty(n->f10, 0x2f);
-    if (Battle_CheckReactionAbilityFromUnitFlags(n->f14, n->f10, c, d, (s8)x, (s8)y, n->h1a, &L.o7c) == 0) goto next;
-    MI_CpuFill8(&L.r, 0, 0x1c);
-    if (e == 0) Unit_ClearFlagsBlockedByReactionAbility(n->f10, n->h18);
-    switch (n->h18) {
+    reactingUnitTileX = (u8)Unit_GetBattleSlotProperty(followupNode->reactingUnit, 0x2e);
+    reactingUnitTileY = (u8)Unit_GetBattleSlotProperty(followupNode->reactingUnit, 0x2f);
+    if (Battle_CheckReactionAbilityFromUnitFlags(followupNode->originalActingUnit, followupNode->reactingUnit, originalActorTileX, originalActorTileY, (s8)reactingUnitTileX, (s8)reactingUnitTileY, followupNode->originalAbilityId, &followupWorkspace.o7c) == 0) goto next;
+    MI_CpuFill8(&followupWorkspace.actionDescriptor, 0, 0x1c);
+    if (e == 0) Unit_ClearFlagsBlockedByReactionAbility(followupNode->reactingUnit, followupNode->reactionAbilityId);
+    switch (followupNode->reactionAbilityId) {
     case 0x33f:
-        v34 = 0x1800;
+        effectValueScaleFx12 = 0x1800;
     case 0x33c:
     case 0x33d:
     case 0x349:
-        L.r.w10 = 0;
-        L.q7a[0] = x;
-        L.q7a[1] = y;
-        L.r.w0c = 0x31f;
-        L.q78[0] = c;
-        L.q78[1] = d;
-        Unit_GetNearestFootprintTiles(n->f10, n->f14, L.q7a, L.q78, L.p76, L.p74);
-        L.r.b0 = L.p74[0];
-        L.r.b1 = L.p74[1];
-        if (ItemData_IsTypeFifteenToSeventeenNineteenTwentyOrTwentyFour(Unit_GetNthWeapon(n->f10, 0)) != 0) L.r.flags.raw |= 0x1000;
+        followupWorkspace.actionDescriptor.abilityArgument = 0;
+        followupWorkspace.reactingUnitTile[0] = reactingUnitTileX;
+        followupWorkspace.reactingUnitTile[1] = reactingUnitTileY;
+        followupWorkspace.actionDescriptor.abilityId = 0x31f;
+        followupWorkspace.originalActorTile[0] = originalActorTileX;
+        followupWorkspace.originalActorTile[1] = originalActorTileY;
+        Unit_GetNearestFootprintTiles(followupNode->reactingUnit, followupNode->originalActingUnit, followupWorkspace.reactingUnitTile, followupWorkspace.originalActorTile, followupWorkspace.nearestReactingUnitTile, followupWorkspace.nearestOriginalActorTile);
+        followupWorkspace.actionDescriptor.targetTileX = followupWorkspace.nearestOriginalActorTile[0];
+        followupWorkspace.actionDescriptor.targetTileY = followupWorkspace.nearestOriginalActorTile[1];
+        if (ItemData_IsTypeFifteenToSeventeenNineteenTwentyOrTwentyFour(Unit_GetNthWeapon(followupNode->reactingUnit, 0)) != 0) followupWorkspace.actionDescriptor.flags.raw |= 0x1000;
         if (e == 0) {
-            if (n->f14 != 0) func_020670a8(n->f14);
-            Unit_RecordReactionAbilityActivation(n->f10);
+            if (followupNode->originalActingUnit != 0) func_020670a8(followupNode->originalActingUnit);
+            Unit_RecordReactionAbilityActivation(followupNode->reactingUnit);
         }
-        Battle_ResolveActionWithWeaponOverride(a, b, &L.r, n->f10, x, y, n->h18, e, (s32)f, 1, 0, n->h18 != 0x33c, v34, 0);
-        flag = 1;
+        Battle_ResolveActionWithWeaponOverride(resultListOwner, battleContext, &followupWorkspace.actionDescriptor, followupNode->reactingUnit, reactingUnitTileX, reactingUnitTileY, followupNode->reactionAbilityId, e, (s32)followupQueue, 1, 0, followupNode->reactionAbilityId != 0x33c, effectValueScaleFx12, 0);
+        followupHandled = 1;
         break;
     case 0x340: {
-        s32 t;
-        L.r.w0c = n->h1a;
-        L.r.w10 = n->h1c;
-        L.r.b0 = c;
-        L.r.b1 = d;
-        L.r.flags.bits.f0 = 1;
+        s32 startsReactingUnitGroup;
+        followupWorkspace.actionDescriptor.abilityId = followupNode->originalAbilityId;
+        followupWorkspace.actionDescriptor.abilityArgument = followupNode->originalAbilityArgument;
+        followupWorkspace.actionDescriptor.targetTileX = originalActorTileX;
+        followupWorkspace.actionDescriptor.targetTileY = originalActorTileY;
+        followupWorkspace.actionDescriptor.flags.bits.f0 = 1;
         if (e == 0) {
-            if (n->f14 != 0) func_020670a8(n->f14);
-            Unit_RecordReactionAbilityActivation(n->f10);
+            if (followupNode->originalActingUnit != 0) func_020670a8(followupNode->originalActingUnit);
+            Unit_RecordReactionAbilityActivation(followupNode->reactingUnit);
         }
-        if (prev == 0 || (prev != 0 && n->f10 != prev->f10)) t = 1; else t = 0;
-        Battle_ResolveActionWithWeaponOverride(a, b, &L.r, n->f10, x, y, n->h18, e, (s32)f, 1, 1, t, 0x1000, 0);
-        flag = 1;
+        if (previousFollowupNode == 0 || (previousFollowupNode != 0 && followupNode->reactingUnit != previousFollowupNode->reactingUnit)) startsReactingUnitGroup = 1; else startsReactingUnitGroup = 0;
+        Battle_ResolveActionWithWeaponOverride(resultListOwner, battleContext, &followupWorkspace.actionDescriptor, followupNode->reactingUnit, reactingUnitTileX, reactingUnitTileY, followupNode->reactionAbilityId, e, (s32)followupQueue, 1, 1, startsReactingUnitGroup, 0x1000, 0);
+        followupHandled = 1;
         break;
     }
     case 0x341:
     case 0x343:
     case 0x34b:
-        L.r.flags.raw |= 0x8000;
-        switch (n->h18) {
+        followupWorkspace.actionDescriptor.flags.raw |= 0x8000;
+        switch (followupNode->reactionAbilityId) {
         case 0x341:
-            L.r.w0c = 0x3d;
-            L.r.w10 = (u16)UnitType_FindAbilityEntryIndex(0x3d, 3);
-            *(u32 *)(Unit_GetProperty(n->f10, 1) + 0x14) |= 0x2000;
+            followupWorkspace.actionDescriptor.abilityId = 0x3d;
+            followupWorkspace.actionDescriptor.abilityArgument = (u16)UnitType_FindAbilityEntryIndex(0x3d, 3);
+            *(u32 *)(Unit_GetProperty(followupNode->reactingUnit, 1) + 0x14) |= 0x2000;
             break;
         case 0x343:
-            L.r.w0c = 0x1d5;
-            L.r.w10 = (u16)UnitType_FindAbilityEntryIndex(0x1d5, 0x8f);
+            followupWorkspace.actionDescriptor.abilityId = 0x1d5;
+            followupWorkspace.actionDescriptor.abilityArgument = (u16)UnitType_FindAbilityEntryIndex(0x1d5, 0x8f);
             break;
         case 0x34b:
-            L.r.w0c = 0x154;
-            L.r.w10 = (u16)UnitType_FindAbilityEntryIndex(0x154, 0x2b);
+            followupWorkspace.actionDescriptor.abilityId = 0x154;
+            followupWorkspace.actionDescriptor.abilityArgument = (u16)UnitType_FindAbilityEntryIndex(0x154, 0x2b);
             break;
         }
-        L.r.b0 = x;
-        L.r.b1 = y;
-        L.r.flags.raw |= 2;
-        Battle_ResolveActionWithWeaponOverride(a, b, &L.r, n->f10, x, y, n->h18, e, (s32)f, 1, 1, 1, 0x1000, 0);
-        flag = 1;
+        followupWorkspace.actionDescriptor.targetTileX = reactingUnitTileX;
+        followupWorkspace.actionDescriptor.targetTileY = reactingUnitTileY;
+        followupWorkspace.actionDescriptor.flags.raw |= 2;
+        Battle_ResolveActionWithWeaponOverride(resultListOwner, battleContext, &followupWorkspace.actionDescriptor, followupNode->reactingUnit, reactingUnitTileX, reactingUnitTileY, followupNode->reactionAbilityId, e, (s32)followupQueue, 1, 1, 1, 0x1000, 0);
+        followupHandled = 1;
         break;
     case 0x336:
     case 0x337:
     case 0x338:
     case 0x348:
-        L.r.flags.raw |= 0x100;
-        L.r.w10 = n->h1c;
-        switch (n->h18) {
+        followupWorkspace.actionDescriptor.flags.raw |= 0x100;
+        followupWorkspace.actionDescriptor.abilityArgument = followupNode->originalAbilityArgument;
+        switch (followupNode->reactionAbilityId) {
         case 0x336:
-            L.r.w0c = 0xda;
+            followupWorkspace.actionDescriptor.abilityId = 0xda;
             break;
         case 0x337:
-            L.r.w0c = 0xc7;
+            followupWorkspace.actionDescriptor.abilityId = 0xc7;
             break;
         case 0x338:
-            L.r.w0c = 0x22d;
+            followupWorkspace.actionDescriptor.abilityId = 0x22d;
             break;
         case 0x348:
-            L.r.w0c = 0x195;
+            followupWorkspace.actionDescriptor.abilityId = 0x195;
             break;
         }
-        L.r.b0 = x;
-        L.r.b1 = y;
-        L.r.flags.raw |= 2;
-        L.r.flags.raw &= ~1;
-        Battle_ResolveActionWithWeaponOverride(a, b, &L.r, n->f10, x, y, n->h18, e, (s32)f, 1, 1, 1, 0x1000, 0);
-        flag = 1;
+        followupWorkspace.actionDescriptor.targetTileX = reactingUnitTileX;
+        followupWorkspace.actionDescriptor.targetTileY = reactingUnitTileY;
+        followupWorkspace.actionDescriptor.flags.raw |= 2;
+        followupWorkspace.actionDescriptor.flags.raw &= ~1;
+        Battle_ResolveActionWithWeaponOverride(resultListOwner, battleContext, &followupWorkspace.actionDescriptor, followupNode->reactingUnit, reactingUnitTileX, reactingUnitTileY, followupNode->reactionAbilityId, e, (s32)followupQueue, 1, 1, 1, 0x1000, 0);
+        followupHandled = 1;
         break;
     case 0x344:
     case 0x346:
     case 0x34a:
     case 0x34c: {
-        Tk *t;
-        Ek *k;
-        L.r.flags.raw |= 0x100;
-        AbilityData_GetRecord(n->h1a);
-        t = (Tk *)Battle_AppendActionResultNode(a);
-        t->h30 = n->h18;
-        t->h2c = 5;
-        t->f38 = n->f10;
-        k = Battle_AppendUnitResultNode(t, 0, 0);
-        k->f10 = n->f10;
-        k->nib = 1;
-        k->h64 = 1;
-        k->s6e = n->s1e;
-        k->lo8++;
-        ((u8 *)t)[0x34] = Unit_GetBattleSlotProperty(n->f10, 0x30);
-        switch (n->h18) {
+        Tk *actionResultNode;
+        Ek *unitResultNode;
+        followupWorkspace.actionDescriptor.flags.raw |= 0x100;
+        AbilityData_GetRecord(followupNode->originalAbilityId);
+        actionResultNode = (Tk *)Battle_AppendActionResultNode(resultListOwner);
+        actionResultNode->reactionAbilityId = followupNode->reactionAbilityId;
+        actionResultNode->resultFlags = 5;
+        actionResultNode->actingUnit = followupNode->reactingUnit;
+        unitResultNode = Battle_AppendUnitResultNode(actionResultNode, 0, 0);
+        unitResultNode->unit = followupNode->reactingUnit;
+        unitResultNode->presentationCount = 1;
+        unitResultNode->firstPresentationFlags = 1;
+        unitResultNode->firstPresentationValue = followupNode->accumulatedValue;
+        unitResultNode->firstPresentationValueCount++;
+        ((u8 *)actionResultNode)[0x34] = Unit_GetBattleSlotProperty(followupNode->reactingUnit, 0x30);
+        switch (followupNode->reactionAbilityId) {
         case 0x344:
             if (e == 0) {
-                Pl *p = (Pl *)n->f10;
-                s32 v = p->h38 + n->s1e;
-                if (v > p->h3a) v = p->h3a;
-                p->h38 = v;
+                Pl *reactingUnitResources = (Pl *)followupNode->reactingUnit;
+                s32 updatedSecondaryResource = reactingUnitResources->currentSecondaryResource + followupNode->accumulatedValue;
+                if (updatedSecondaryResource > reactingUnitResources->maximumSecondaryResource) updatedSecondaryResource = reactingUnitResources->maximumSecondaryResource;
+                reactingUnitResources->currentSecondaryResource = updatedSecondaryResource;
             }
-            ((u8 *)k)[0x6d] = 2;
-            ((u8 *)k)[0x6c] = 2;
+            ((u8 *)unitResultNode)[0x6d] = 2;
+            ((u8 *)unitResultNode)[0x6c] = 2;
             break;
         case 0x346:
-            k->s6e = (s32)(((s64)(n->s1e * 4096) * 0x19a + 0x800) >> 12) >> 12;
-            if (k->s6e <= 0) k->s6e = 1;
+            unitResultNode->firstPresentationValue = (s32)(((s64)(followupNode->accumulatedValue * 4096) * 0x19a + 0x800) >> 12) >> 12;
+            if (unitResultNode->firstPresentationValue <= 0) unitResultNode->firstPresentationValue = 1;
             if (e == 0) {
-                Pl *p = (Pl *)n->f10;
-                s32 v = p->h34 + k->s6e;
-                if (v > p->h36) v = p->h36;
-                p->h34 = v;
+                Pl *reactingUnitResources = (Pl *)followupNode->reactingUnit;
+                s32 updatedPrimaryResource = reactingUnitResources->currentPrimaryResource + unitResultNode->firstPresentationValue;
+                if (updatedPrimaryResource > reactingUnitResources->maximumPrimaryResource) updatedPrimaryResource = reactingUnitResources->maximumPrimaryResource;
+                reactingUnitResources->currentPrimaryResource = updatedPrimaryResource;
             }
-            ((u8 *)k)[0x6d] = 2;
-            ((u8 *)k)[0x6c] = 1;
+            ((u8 *)unitResultNode)[0x6d] = 2;
+            ((u8 *)unitResultNode)[0x6c] = 1;
             break;
         case 0x34c: {
-            s32 v;
-            k->s6e = (s32)(((s64)(n->s1e * 4096) * 0x333 + 0x800) >> 12) >> 12;
-            v = k->s6e;
-            if (v < -999) v = -999;
-            else if (v > 999) v = 999;
-            k->s6e = v;
-            if (k->s6e <= 0) k->s6e = 1;
+            s32 secondaryResourceGain;
+            unitResultNode->firstPresentationValue = (s32)(((s64)(followupNode->accumulatedValue * 4096) * 0x333 + 0x800) >> 12) >> 12;
+            secondaryResourceGain = unitResultNode->firstPresentationValue;
+            if (secondaryResourceGain < -999) secondaryResourceGain = -999;
+            else if (secondaryResourceGain > 999) secondaryResourceGain = 999;
+            unitResultNode->firstPresentationValue = secondaryResourceGain;
+            if (unitResultNode->firstPresentationValue <= 0) unitResultNode->firstPresentationValue = 1;
             if (e == 0) {
-                Pl *p = (Pl *)n->f10;
-                s32 w = p->h38 + k->s6e;
-                if (w > p->h3a) w = p->h3a;
-                p->h38 = w;
+                Pl *reactingUnitResources = (Pl *)followupNode->reactingUnit;
+                s32 updatedSecondaryResource = reactingUnitResources->currentSecondaryResource + unitResultNode->firstPresentationValue;
+                if (updatedSecondaryResource > reactingUnitResources->maximumSecondaryResource) updatedSecondaryResource = reactingUnitResources->maximumSecondaryResource;
+                reactingUnitResources->currentSecondaryResource = updatedSecondaryResource;
             }
-            ((u8 *)k)[0x6d] = 2;
-            ((u8 *)k)[0x6c] = 2;
+            ((u8 *)unitResultNode)[0x6d] = 2;
+            ((u8 *)unitResultNode)[0x6c] = 2;
             break;
         }
         case 0x34a: {
-            s32 v;
-            Z *z;
-            t->h2c &= ~4;
-            ((u8 *)k)[0x6d] = 2;
-            ((u8 *)k)[0x6c] = 0;
-            k->s6e = abs(n->s1e * 10);
-            v = k->s6e;
-            if (v < -999) v = -999;
-            else if (v > 999) v = 999;
-            k->s6e = v;
-            z = Mem_AllocHeap5Tail(0x20);
-            MI_CpuFill8(z, 0, 0x20);
-            z->s10 = k->s6e;
-            z->b1c = 1;
-            *(u32 *)(a + 0x18) = List_Append(*(u32 *)(a + 0x18), z);
-            SaveData_AdjustBoundedIntCounter((u16)z->s10);
+            s32 counterIncrement;
+            Z *counterNotification;
+            actionResultNode->resultFlags &= ~4;
+            ((u8 *)unitResultNode)[0x6d] = 2;
+            ((u8 *)unitResultNode)[0x6c] = 0;
+            unitResultNode->firstPresentationValue = abs(followupNode->accumulatedValue * 10);
+            counterIncrement = unitResultNode->firstPresentationValue;
+            if (counterIncrement < -999) counterIncrement = -999;
+            else if (counterIncrement > 999) counterIncrement = 999;
+            unitResultNode->firstPresentationValue = counterIncrement;
+            counterNotification = Mem_AllocHeap5Tail(0x20);
+            MI_CpuFill8(counterNotification, 0, 0x20);
+            counterNotification->counterIncrement = unitResultNode->firstPresentationValue;
+            counterNotification->notificationKind = 1;
+            *(u32 *)(resultListOwner + 0x18) = List_Append(*(u32 *)(resultListOwner + 0x18), counterNotification);
+            SaveData_AdjustBoundedIntCounter((u16)counterNotification->counterIncrement);
             break;
         }
         }
-        flag = 1;
+        followupHandled = 1;
         break;
     }
     }
-    if (flag != 0) {
-        if (BattleScript_CallUnitOutcomeHook(b + 0x94 + 0xc400, n->f10) != 0) {
-            *(u32 *)(b + 0x930 + 0xc000) |= 8;
+    if (followupHandled != 0) {
+        if (BattleScript_CallUnitOutcomeHook(battleContext + 0x94 + 0xc400, followupNode->reactingUnit) != 0) {
+            *(u32 *)(battleContext + 0x930 + 0xc000) |= 8;
         }
     }
 next:
-    prev = n;
-    n = n->next;
+    previousFollowupNode = followupNode;
+    followupNode = followupNode->next;
 cond:
-    if (n != 0) goto body;
+    if (followupNode != 0) goto body;
 }

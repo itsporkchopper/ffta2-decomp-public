@@ -33,7 +33,7 @@ extern s32 AudioStream_IsDrainComplete(void);
 extern void AudioStream_Stop(void);
 extern s32 AudioStream_GetVolumePercent(void);
 extern s32 Sound_FinishCommonBankLoads(s32);
-extern s32 func_020cad54(void);
+extern s32 WorldMap_IsMusicChangeCompleteThunk(void);
 extern s32 EventScript_GetSceneMode(void);
 extern void Unit_SaveAllBattleSlotDirections(void);
 extern void MapCursor_SetSuspended(s32);
@@ -125,7 +125,7 @@ void EventScript_UpdateTask(A *a)
         if (Sound_FinishCommonBankLoads(t->f8) != 0) t->fd = 1;
         return;
     case 41:
-        if (func_020cad54() != 0) t->fd = 1;
+        if (WorldMap_IsMusicChangeCompleteThunk() != 0) t->fd = 1;
         return;
     case 21: {
         Fn fn = t->f1c;

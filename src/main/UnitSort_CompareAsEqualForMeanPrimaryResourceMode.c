@@ -5,7 +5,7 @@ extern G *data_02131168;
 extern s32 Unit_GetProperty(void *, s32);
 extern u32 abs(s32);
 
-s32 func_020c03d0(void **a)
+s32 UnitSort_CompareAsEqualForMeanPrimaryResourceMode(void **a)
 {
     G *g = data_02131168;
     void *p = *a;

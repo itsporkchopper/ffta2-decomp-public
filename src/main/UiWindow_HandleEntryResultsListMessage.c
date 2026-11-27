@@ -19,7 +19,7 @@ extern u32 ResourceLoad_GetSoundPlayerByKey(u32 a, s32 b);
 extern u32 ResourceLoad_GetItemIconTexture(u32 a);
 extern void SndPlayer_Start(u32 a, s32 b);
 extern void SndPlayer_FadeVolume(u32 a, s32 b, s32 c);
-extern void func_020cad60(s32 a);
+extern void WorldMap_SetAreaTextureVisibleThunk(s32 a);
 extern UiEntryResultsLayoutRectView *UiElements_BuildFromLayout(void *a, u32 b, s32 c, void *d);
 extern UiEntryResultsListElementView *UiElement_FindById(void *a, s32 b);
 extern void UiList_SetItemDrawCallback(void *a, void *b);
@@ -65,7 +65,7 @@ s32 UiWindow_HandleEntryResultsListMessage(UiEntryResultsListWindowView *window,
         window->resourceLoadRequest = ResourceLoad_Start(gUiWindowEntryResultsListLoadDescriptors, 2, window);
         break;
     case 7:
-        func_020cad60(0);
+        WorldMap_SetAreaTextureVisibleThunk(0);
         k = window->layoutDataAddress;
         if (window == 0) {
             layoutRect = 0;
@@ -130,7 +130,7 @@ s32 UiWindow_HandleEntryResultsListMessage(UiEntryResultsListWindowView *window,
         window->closeDelayActive = 1;
         break;
     case 4:
-        func_020cad60(1);
+        WorldMap_SetAreaTextureVisibleThunk(1);
         MenuGraphics_ClearEntryResultCounterChangesPending();
         if (window->resultsMessageChildAddress != 0) {
             UiWindow_RequestEntryResultsChildDestroy(window->resultsMessageChildAddress);

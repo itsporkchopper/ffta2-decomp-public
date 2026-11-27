@@ -1,6 +1,6 @@
 #include "types.h"
 extern void WorldMap_SetAreaTextureVisible(void);
-void func_020cad60(void)
+void WorldMap_SetAreaTextureVisibleThunk(void)
 {
     WorldMap_SetAreaTextureVisible();
 }
