@@ -1,29 +1,29 @@
 #include "types.h"
 typedef struct {
-    u8 p0[0x10]; u16 h10, h12, h14, h16, h18, h1a, h1c, h1e;
-    u32 f20, f24, f28, f2c; u8 p1[0x170-0x30];
-    u32 f170, f174, f178, f17c, f180, f184, f188;
-    s32 a : 1; s32 b : 1; s32 c : 1; s32 d : 1;
-} Out;
+    u8 p0[0x10]; u16 triangleCount, quadCount, vertexCount, directionCount, colorEntryCount, textureCoordinatePairCount, textureResourceCount, h1e;
+    u32 vertexDataAddress, directionDataAddress, colorRgbaAddress, textureCoordinatePairsAddress; u8 p1[0x170-0x30];
+    u32 vertexIndicesAddress, f174, f178, f17c, textureResourceIdsAddress, textureResourceAddresses, f188;
+    s32 a : 1; s32 b : 1; s32 c : 1; s32 borrowsPayloadData : 1;
+} EfxMeshPayloadCleanupAccessView;
 extern void Mem_FreeAny();
-void Efx_ClearMeshResourcePayload(Out *o) {
-    if (!o->d) {
-        if (o->f20) Mem_FreeAny(o->f20);
-        if (o->f24) Mem_FreeAny(o->f24);
-        if (o->f28) Mem_FreeAny(o->f28);
-        if (o->f2c) Mem_FreeAny(o->f2c);
-        if (o->f170) Mem_FreeAny(o->f170);
-        if (o->f174) Mem_FreeAny(o->f174);
-        if (o->f178) Mem_FreeAny(o->f178);
-        if (o->f17c) Mem_FreeAny(o->f17c);
-        if (o->f180) Mem_FreeAny(o->f180);
-        if (o->f188) Mem_FreeAny(o->f188);
+void Efx_ClearMeshResourcePayload(EfxMeshPayloadCleanupAccessView *meshResource) {
+    if (!meshResource->borrowsPayloadData) {
+        if (meshResource->vertexDataAddress) Mem_FreeAny(meshResource->vertexDataAddress);
+        if (meshResource->directionDataAddress) Mem_FreeAny(meshResource->directionDataAddress);
+        if (meshResource->colorRgbaAddress) Mem_FreeAny(meshResource->colorRgbaAddress);
+        if (meshResource->textureCoordinatePairsAddress) Mem_FreeAny(meshResource->textureCoordinatePairsAddress);
+        if (meshResource->vertexIndicesAddress) Mem_FreeAny(meshResource->vertexIndicesAddress);
+        if (meshResource->f174) Mem_FreeAny(meshResource->f174);
+        if (meshResource->f178) Mem_FreeAny(meshResource->f178);
+        if (meshResource->f17c) Mem_FreeAny(meshResource->f17c);
+        if (meshResource->textureResourceIdsAddress) Mem_FreeAny(meshResource->textureResourceIdsAddress);
+        if (meshResource->f188) Mem_FreeAny(meshResource->f188);
     }
-    if (o->f184) Mem_FreeAny(o->f184);
-    o->h10 = 0; o->h12 = 0; o->h14 = 0; o->h16 = 0;
-    o->h18 = 0; o->h1a = 0; o->h1c = 0; o->h1e = 0;
-    o->f20 = 0; o->f24 = 0; o->f28 = 0; o->f2c = 0;
-    o->f170 = 0; o->f174 = 0; o->f178 = 0; o->f17c = 0;
-    o->f180 = 0; o->f184 = 0; o->f188 = 0;
-    o->a = 0; o->b = 0; o->c = 0; o->d = 0;
+    if (meshResource->textureResourceAddresses) Mem_FreeAny(meshResource->textureResourceAddresses);
+    meshResource->triangleCount = 0; meshResource->quadCount = 0; meshResource->vertexCount = 0; meshResource->directionCount = 0;
+    meshResource->colorEntryCount = 0; meshResource->textureCoordinatePairCount = 0; meshResource->textureResourceCount = 0; meshResource->h1e = 0;
+    meshResource->vertexDataAddress = 0; meshResource->directionDataAddress = 0; meshResource->colorRgbaAddress = 0; meshResource->textureCoordinatePairsAddress = 0;
+    meshResource->vertexIndicesAddress = 0; meshResource->f174 = 0; meshResource->f178 = 0; meshResource->f17c = 0;
+    meshResource->textureResourceIdsAddress = 0; meshResource->textureResourceAddresses = 0; meshResource->f188 = 0;
+    meshResource->a = 0; meshResource->b = 0; meshResource->c = 0; meshResource->borrowsPayloadData = 0;
 }

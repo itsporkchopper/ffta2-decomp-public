@@ -2,32 +2,32 @@
 
 typedef struct {
     u8 pad0[8];
-    u8 f8;
+    u8 primaryAttachmentSlotCode;
     u8 pad9[0x1b4 - 9];
     s32 f1b4, f1b8, f1bc;
     u8 pad1c0[4];
-    u8 c4, c5, c6, c7;
+    u8 colorModulationRed, colorModulationGreen, colorModulationBlue, colorModulationAlpha;
     u8 pad1c8[8];
     u32 resourceGroup;
     u8 pad1d4[0x1ec - 0x1d4];
     u8 f1ec_0 : 1;
-    u8 f1ed;
+    u8 playbackState;
     u8 f1ee;
     u8 initialDataSize;
-    u8 f1f0;
+    u8 sequenceResourceIndex;
     u8 pad1f1;
     u16 nib : 4;
     u16 mid : 4;
     u16 b8 : 1;
     u8 pad1f4[0x204 - 0x1f4];
-    u32 f204, f208;
+    u32 attachmentSignalCallbackAddress, attachmentSignalArgument;
     u8 pad20c[8];
-    u32 f214, f218;
+    u32 drawTransformMatrixAddress, spriteAlphaMultiplierAddress;
 } EfxInstanceAccess;
 
 typedef struct {
-    u32 id;
-    u32 f4;
+    u32 handle;
+    u32 resourceId;
     u32 resourceGroup;
     EfxInstanceAccess *instance;
     u8 pad10[8];
@@ -53,30 +53,30 @@ extern void MI_CpuCopy8(void *, void *, u32);
 extern EfxInstanceAccess *Efx_CreateInstance(EfxInstancePrototype *);
 
 #pragma opt_strength_reduction off
-u32 EfxMap_CreateInstance(u8 a, void *initialData, s32 initialDataSize, u32 handle)
+u32 EfxMap_CreateInstance(u8 primaryAttachmentSlotCode, void *initialData, s32 initialDataSize, u32 handle)
 {
-    s32 i;
+    s32 entryIndex;
     EfxInstanceAccess *instance;
     EfxMapEntryAccess *entry;
-    EfxInstancePrototype req;
+    EfxInstancePrototype instancePrototype;
 
     Efx_SetTextureResourceHeapId(2);
     Mem_SetAllocMode(4);
-    i = 0;
+    entryIndex = 0;
     goto c;
 bd:
-    entry = &gEfxMapHandleEntries[i];
-    if (entry->id == 0) {
+    entry = &gEfxMapHandleEntries[entryIndex];
+    if (entry->handle == 0) {
         Efx_ResetTextureResourceHeapSelection();
         Mem_ResetAllocMode();
         return 0;
     }
-    if (entry->id == handle) goto found;
-    i++;
+    if (entry->handle == handle) goto found;
+    entryIndex++;
 c:
-    if (i < 8) goto bd;
+    if (entryIndex < 8) goto bd;
 found:
-    if (i == 8) {
+    if (entryIndex == 8) {
         Efx_ResetTextureResourceHeapSelection();
         Mem_ResetAllocMode();
         return 0;
@@ -86,37 +86,37 @@ found:
         Mem_ResetAllocMode();
         return 0;
     }
-    MI_CpuFill8(&req, 0, 0x22c);
-    req.typeIndex = 3;
-    req.b = 1;
-    req.handle = handle;
-    instance = Efx_CreateInstance(&req);
+    MI_CpuFill8(&instancePrototype, 0, 0x22c);
+    instancePrototype.typeIndex = 3;
+    instancePrototype.b = 1;
+    instancePrototype.handle = handle;
+    instance = Efx_CreateInstance(&instancePrototype);
     if (instance != 0) {
     entry->instance = instance;
     entry->state = 6;
-    instance->f8 = a;
+    instance->primaryAttachmentSlotCode = primaryAttachmentSlotCode;
     if (initialDataSize > 0) MI_CpuCopy8(initialData, (u8 *)instance + 0x10, initialDataSize);
     instance->initialDataSize = initialDataSize;
     instance->f1b4 = 0x1000;
     instance->f1b8 = 0x1000;
     instance->f1bc = 0x1000;
-    instance->c4 = 0x1f;
-    instance->c5 = 0x1f;
-    instance->c6 = 0x1f;
-    instance->c7 = 0x1f;
+    instance->colorModulationRed = 0x1f;
+    instance->colorModulationGreen = 0x1f;
+    instance->colorModulationBlue = 0x1f;
+    instance->colorModulationAlpha = 0x1f;
     instance->resourceGroup = entry->resourceGroup;
-    instance->f1ed = 2;
+    instance->playbackState = 2;
     instance->f1ee = 1;
     instance->f1ec_0 = 1;
     instance->b8 = 1;
-    instance->f1f0 = 1;
-    instance->f204 = 0;
-    instance->f208 = 0;
-    instance->f214 = 0;
-    instance->f218 = 0;
+    instance->sequenceResourceIndex = 1;
+    instance->attachmentSignalCallbackAddress = 0;
+    instance->attachmentSignalArgument = 0;
+    instance->drawTransformMatrixAddress = 0;
+    instance->spriteAlphaMultiplierAddress = 0;
     Efx_ResetTextureResourceHeapSelection();
     Mem_ResetAllocMode();
-    return entry->id;
+    return entry->handle;
     }
     Efx_ResetTextureResourceHeapSelection();
     Mem_ResetAllocMode();

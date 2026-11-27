@@ -2,12 +2,12 @@
 typedef struct { u8 pad[0x208]; s32 scriptResult; } ScriptVmResultPrefixView;
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 Battle_GetContext(void);
-extern const char data_0211c610[];
+extern const char gScriptBuiltinRecordUnitTurnStartArgumentFormat[];
 extern void Unit_IncrementTurnStartCount(s32);
 s32 ScriptBuiltin_RecordUnitTurnStart(ScriptVmResultPrefixView *scriptVm)
 {
     s32 unit;
-    ScriptVm_ReadArguments(scriptVm, data_0211c610, &unit);
+    ScriptVm_ReadArguments(scriptVm, gScriptBuiltinRecordUnitTurnStartArgumentFormat, &unit);
     Unit_IncrementTurnStartCount(unit);
     *(u32 *)(Battle_GetContext() + 0xc930) &= ~8;
     *(u16 *)(Battle_GetContext() + 0xc93e) = 0;

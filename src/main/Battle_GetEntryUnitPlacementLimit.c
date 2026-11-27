@@ -14,7 +14,7 @@ static inline BOOL t1(void *o) { return (Unit_GetProperty(o, 8) & 1) != 0; }
 static inline BOOL t4(void *o) { return (Unit_GetProperty(o, 8) & 4) != 0; }
 static inline BOOL t20(void *o) { return (Unit_GetProperty(o, 8) & 0x20) != 0; }
 
-u32 func_02096d40(void)
+u32 Battle_GetEntryUnitPlacementLimit(void)
 {
     u32 r = EventScript_GetEntryDataHeaderValue(1) & 0xff;
     u8 *p = BattleSlot_GetArray();

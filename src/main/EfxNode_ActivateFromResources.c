@@ -1,50 +1,50 @@
 #include "types.h"
 
-typedef struct T { u8 **p; } T;
-typedef struct P5 { u8 pad[0x252]; u16 elementCount; } P5;
-typedef struct L {
-    u8 pad0[0xd]; u8 b0d; u8 pad1[0x104 - 0xe]; s32 f104; u8 pad2[0x10a - 0x108]; u8 f10a; s8 contextIndex;
-} L;
-typedef struct K { u8 pad[0xd]; u8 b; } K;
-extern T *gEfxCurrentNodeResourceTableSlot;
-extern T *gEfxCurrentElementResourceTableSlot;
-extern K *gEfxCurrentCommandContext;
-extern L *EfxNode_Find(s32 a, s32 b, s32 c);
-extern L *EfxNode_Create(void);
-extern s32 EfxNode_Initialize(L *l, P5 *p, u8 *q, s32 a, s32 b, s32 c, s32 d, s32 e);
-extern void EfxNode_AddTransformKeyReference(s32 a, s32 b);
-extern s32 Curve_EvaluateLinearIntegerChannel(P5 *p, s32 n);
-extern void EfxNode_EmitElement(L *l, s32 t, s32 s);
+typedef struct EfxActivationResourceTableSlotView { u8 **resourcePointers; } EfxActivationResourceTableSlotView;
+typedef struct EfxActivationNodeResourceCapacityView { u8 pad[0x252]; u16 elementCount; } EfxActivationNodeResourceCapacityView;
+typedef struct EfxNodeActivationAccessView {
+    u8 pad0[0xd]; u8 b0d; u8 pad1[0x104 - 0xe]; s32 sourceElementAddress; u8 pad2[0x10a - 0x108]; u8 sequenceTag; s8 contextIndex;
+} EfxNodeActivationAccessView;
+typedef struct EfxCommandSequenceTagPrefixView { u8 pad[0xd]; u8 sequenceTag; } EfxCommandSequenceTagPrefixView;
+extern EfxActivationResourceTableSlotView *gEfxCurrentNodeResourceTableSlot;
+extern EfxActivationResourceTableSlotView *gEfxCurrentElementResourceTableSlot;
+extern EfxCommandSequenceTagPrefixView *gEfxCurrentCommandContext;
+extern EfxNodeActivationAccessView *EfxNode_Find(s32 compoundKey, s32 commandEntryId, s32 nodeResourceId);
+extern EfxNodeActivationAccessView *EfxNode_Create(void);
+extern s32 EfxNode_Initialize(EfxNodeActivationAccessView *node, EfxActivationNodeResourceCapacityView *nodeResource, u8 *elementResource, s32 emissionLifetimeTicks, s32 initialAccumulatorFx12, s32 compoundKey, s32 commandEntryId, s32 sourceElementAddress);
+extern void EfxNode_AddTransformKeyReference(s32 compoundKey, s32 contextIndex);
+extern s32 Curve_EvaluateLinearIntegerChannel(EfxActivationNodeResourceCapacityView *integerChannel, s32 evaluationIndex);
+extern void EfxNode_EmitElement(EfxNodeActivationAccessView *node, s32 emissionInputFx12, s32 sourceElementAddress);
 
-u32 EfxNode_ActivateFromResources(s32 idx, s32 elementResourceId, s32 r2, s32 r3, s32 compoundKey, s32 s1, s32 sourceObject)
+u32 EfxNode_ActivateFromResources(s32 nodeResourceId, s32 elementResourceId, s32 emissionLifetimeTicks, s32 activationInputFx12, s32 compoundKey, s32 commandEntryId, s32 sourceElementAddress)
 {
-    L *node;
-    P5 *nodeResource;
+    EfxNodeActivationAccessView *node;
+    EfxActivationNodeResourceCapacityView *nodeResource;
     u8 *elementResource;
-    s32 i;
+    s32 emissionIndex;
     s32 activationCount;
-    nodeResource = (P5 *)gEfxCurrentNodeResourceTableSlot->p[idx];
+    nodeResource = (EfxActivationNodeResourceCapacityView *)gEfxCurrentNodeResourceTableSlot->resourcePointers[nodeResourceId];
     if (nodeResource == 0) return 0;
     if (nodeResource->elementCount == 0) return 0;
     if (elementResourceId == 0) return 0;
-    elementResource = gEfxCurrentElementResourceTableSlot->p[elementResourceId];
+    elementResource = gEfxCurrentElementResourceTableSlot->resourcePointers[elementResourceId];
     if (elementResource == 0) return 0;
-    node = EfxNode_Find(compoundKey, s1, idx);
+    node = EfxNode_Find(compoundKey, commandEntryId, nodeResourceId);
     if (node == 0) {
         node = EfxNode_Create();
         if (node == 0) return 0;
-        if (EfxNode_Initialize(node, nodeResource, elementResource, r2, r3, compoundKey, s1, sourceObject) == 0) return 0;
+        if (EfxNode_Initialize(node, nodeResource, elementResource, emissionLifetimeTicks, activationInputFx12, compoundKey, commandEntryId, sourceElementAddress) == 0) return 0;
         EfxNode_AddTransformKeyReference(compoundKey, node->contextIndex);
     }
-    node->f104 = sourceObject;
-    node->f10a = gEfxCurrentCommandContext->b;
-    activationCount = Curve_EvaluateLinearIntegerChannel(nodeResource, r3 >> 12);
-    i = 0;
+    node->sourceElementAddress = sourceElementAddress;
+    node->sequenceTag = gEfxCurrentCommandContext->sequenceTag;
+    activationCount = Curve_EvaluateLinearIntegerChannel(nodeResource, activationInputFx12 >> 12);
+    emissionIndex = 0;
     goto c;
 b:
-    EfxNode_EmitElement(node, r3, sourceObject);
-    i++;
+    EfxNode_EmitElement(node, activationInputFx12, sourceElementAddress);
+    emissionIndex++;
 c:
-    if (i < activationCount) goto b;
+    if (emissionIndex < activationCount) goto b;
     return node->b0d;
 }
