@@ -4,37 +4,37 @@
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
 
-typedef struct F {
+typedef struct BattleEffectActorPaletteResourceView {
     u8 p0[0xfc];
-    u8 st;
-    u8 fd;
-    u8 b0 : 1;
-    u8 b1 : 1;
-} F;
+    u8 actorSelectionMode;
+    u8 colorApplicationMode;
+    u8 restoreColorAndPaletteOnRelease : 1;
+    u8 colorAndAlphaUpdatesDisabled : 1;
+} BattleEffectActorPaletteResourceView;
 
-typedef struct E {
-    void *p0;
-    u16 *p4;
-    void *p8;
-    u32 c;
-    void *p10;
-} E;
+typedef struct BattleEffectActorPaletteRecord {
+    void *actor;
+    u16 *sourcePalette;
+    void *outputPalette;
+    u32 paletteByteCount;
+    void *paletteDestinationAddress;
+} BattleEffectActorPaletteRecord;
 
-typedef struct N {
-    struct N *next;
-} N;
+typedef struct BattleEffectActorLinkView {
+    struct BattleEffectActorLinkView *next;
+} BattleEffectActorLinkView;
 
-typedef struct S {
+typedef struct BattleEffectActorPaletteElementView {
     u8 p0[4];
-    u8 *p4;
+    u8 *emissionNode;
     u8 pad8[8];
-    F *p10;
+    BattleEffectActorPaletteResourceView *elementResource;
     u8 pad14[0x21c - 0x14];
-    E a[18];
-} S;
+    BattleEffectActorPaletteRecord actorPaletteRecords[18];
+} BattleEffectActorPaletteElementView;
 
-typedef struct { u8 p[2]; u8 b0 : 1; } D;
-typedef struct { u8 p[0x1ef]; u8 n; } Cnt;
+typedef struct { u8 p[2]; u8 paletteTransitionActive : 1; } BattleEffectScenePaletteTransitionPrefixView;
+typedef struct { u8 p[0x1ef]; u8 targetSlotCount; } BattleEffectTargetSlotCountView;
 
 typedef struct L {
     void *tgt;
@@ -42,14 +42,14 @@ typedef struct L {
 } L;
 
 extern u32 gBattleEffectActorPaletteTransfersEnabled;
-extern D gEfxScenePaletteTransitionControlStorage;
-extern Cnt *gEfxCurrentInstance;
+extern BattleEffectScenePaletteTransitionPrefixView gEfxScenePaletteTransitionControlStorage;
+extern BattleEffectTargetSlotCountView *gEfxCurrentInstance;
 extern u8 *Battle_GetContext(void);
 extern s32 Efx_GetAttachmentBattleSlot(s32);
 extern s32 func_02029dd8(s32);
 extern s32 Unit_GetByBattleSlot(s32);
 extern void *UnitActor_FindByUnit(u8 *, s32);
-extern E *BattleEffect_FindActorPaletteRecord(S *, void *);
+extern BattleEffectActorPaletteRecord *BattleEffect_FindActorPaletteRecord(BattleEffectActorPaletteElementView *, void *);
 extern void UnitActor_SetColor(void *, s32);
 extern void UnitActor_SetAlpha(void *, s32);
 extern void UnitActor_SetRotation(void *, s32);
@@ -60,134 +60,134 @@ extern void Mem_FreeAny(void *);
 extern void TransferQueue_PushAndFree(s32, void *, void *, u32);
 
 #define BLK_HEAD(e, f) \
-    if ((f)->b0 == 1 && (f)->b1 == 0) { \
-        UnitActor_SetColor((e)->p0, 0x7fff); \
-        UnitActor_SetAlpha((e)->p0, 0x1f); \
-        if ((f)->fd == 1) {
+    if ((f)->restoreColorAndPaletteOnRelease == 1 && (f)->colorAndAlphaUpdatesDisabled == 0) { \
+        UnitActor_SetColor((e)->actor, 0x7fff); \
+        UnitActor_SetAlpha((e)->actor, 0x1f); \
+        if ((f)->colorApplicationMode == 1) {
 
 #define CAT(a, b) a##b
 #define XCAT(a, b) CAT(a, b)
 #define COPY(e, d, bound) \
-            {   copy_j = 0; \
+            {   paletteHalfwordIndex = 0; \
                 goto XCAT(cc, __LINE__); \
             XCAT(cb, __LINE__): \
-                d[copy_j] = (e)->p4[copy_j]; \
-                copy_j++; \
+                d[paletteHalfwordIndex] = (e)->sourcePalette[paletteHalfwordIndex]; \
+                paletteHalfwordIndex++; \
             XCAT(cc, __LINE__): \
-                if (copy_j < (bound) >> 1) goto XCAT(cb, __LINE__); \
+                if (paletteHalfwordIndex < (bound) >> 1) goto XCAT(cb, __LINE__); \
             }
 
 #define BLK_SHOW(e, k) \
             if (gBattleEffectActorPaletteTransfersEnabled != 0) { \
-                TransferQueue_PushAndFree(1, (e)->p10, ((u16 * volatile *)bufs)[k], (e)->c); \
+                TransferQueue_PushAndFree(1, (e)->paletteDestinationAddress, ((u16 * volatile *)restorePaletteBuffers)[k], (e)->paletteByteCount); \
             } else { \
-                Mem_FreeAny(((u16 * volatile *)bufs)[k]); \
+                Mem_FreeAny(((u16 * volatile *)restorePaletteBuffers)[k]); \
             }
 
 #define BLK_TAIL(e, f) \
         } \
     } \
-    UnitActor_SetRotation((e)->p0, 0); \
-    UnitActor_SetScale((e)->p0, 0x1000, 0x1000); \
-    if ((f)->b1 == 0 && gEfxScenePaletteTransitionControlStorage.b0 == 0) { \
-        UnitActor_SetPaletteUpdatesEnabled((e)->p0, 1); \
+    UnitActor_SetRotation((e)->actor, 0); \
+    UnitActor_SetScale((e)->actor, 0x1000, 0x1000); \
+    if ((f)->colorAndAlphaUpdatesDisabled == 0 && gEfxScenePaletteTransitionControlStorage.paletteTransitionActive == 0) { \
+        UnitActor_SetPaletteUpdatesEnabled((e)->actor, 1); \
     }
 
 #define OBJ(fn, ex) \
-    UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(fn(ex)))
+    UnitActor_FindByUnit(battleContext + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(fn(ex)))
 
-#define SEL(self) ((self)->p4[0x10b])
+#define SEL(self) ((self)->emissionNode[0x10b])
 
-void BattleEffect_RestoreActorsAndReleasePaletteBuffers(S *self)
+void BattleEffect_RestoreActorsAndReleasePaletteBuffers(BattleEffectActorPaletteElementView *element)
 {
-    u8 copy_j;
-    F *f;
-    u8 *g;
+    u8 paletteHalfwordIndex;
+    BattleEffectActorPaletteResourceView *effectDefinition;
+    u8 *battleContext;
     u16 *d;
-    N *it;
-    void *tgt;
-    u16 *bufs[18];
-    void *t2;
-    void *o;
-    u8 idx;
-    E *e;
+    BattleEffectActorLinkView *it;
+    void *excludedAttachmentActor;
+    u16 *restorePaletteBuffers[18];
+    void *selectedTargetActor;
+    void *selectedActor;
+    u8 restoreBufferIndex;
+    BattleEffectActorPaletteRecord *e;
     u8 i;
     void *t;
 
-    g = Battle_GetContext();
-    f = self->p10;
-    switch (f->st) {
+    battleContext = Battle_GetContext();
+    effectDefinition = element->elementResource;
+    switch (effectDefinition->actorSelectionMode) {
     case 0:
         i = 0;
         goto c0;
     b0_:
-        e = (E *)((u8 *)self + 0x21c + i * 0x14);
-        if (e == 0 || e->p0 == 0) goto fin;
-        BLK_HEAD(e, f)
-            bufs[i] = Mem_AllocByCategory(e->c, 2);
-            COPY(e, bufs[i], *(u32 *)((u8 *)self + i * 0x14 + 0x228))
+        e = (BattleEffectActorPaletteRecord *)((u8 *)element + 0x21c + i * 0x14);
+        if (e == 0 || e->actor == 0) goto fin;
+        BLK_HEAD(e, effectDefinition)
+            restorePaletteBuffers[i] = Mem_AllocByCategory(e->paletteByteCount, 2);
+            COPY(e, restorePaletteBuffers[i], *(u32 *)((u8 *)element + i * 0x14 + 0x228))
             BLK_SHOW(e, i)
-        BLK_TAIL(e, f)
+        BLK_TAIL(e, effectDefinition)
         i++;
     c0:
         if (i < 0x12) goto b0_;
         d = 0;
         goto fin;
     case 1:
-        o = OBJ(Efx_GetAttachmentBattleSlot, (s8)SEL(self));
-        if (o == 0) goto fin;
-        e = BattleEffect_FindActorPaletteRecord(self, o);
+        selectedActor = OBJ(Efx_GetAttachmentBattleSlot, (s8)SEL(element));
+        if (selectedActor == 0) goto fin;
+        e = BattleEffect_FindActorPaletteRecord(element, selectedActor);
         if (e == 0) goto fin;
-        BLK_HEAD(e, f)
-            bufs[0] = Mem_AllocByCategory(e->c, 2);
-            COPY(e, bufs[0], e->c)
+        BLK_HEAD(e, effectDefinition)
+            restorePaletteBuffers[0] = Mem_AllocByCategory(e->paletteByteCount, 2);
+            COPY(e, restorePaletteBuffers[0], e->paletteByteCount)
             BLK_SHOW(e, 0)
-        BLK_TAIL(e, f)
+        BLK_TAIL(e, effectDefinition)
         goto fin;
     case 2:
-        o = OBJ(func_02029dd8, (s8)SEL(self));
-        if (o == 0) goto fin;
-        e = BattleEffect_FindActorPaletteRecord(self, o);
+        selectedActor = OBJ(func_02029dd8, (s8)SEL(element));
+        if (selectedActor == 0) goto fin;
+        e = BattleEffect_FindActorPaletteRecord(element, selectedActor);
         if (e == 0) goto fin;
-        BLK_HEAD(e, f)
-            bufs[0] = Mem_AllocByCategory(e->c, 2);
-            COPY(e, bufs[0], e->c)
+        BLK_HEAD(e, effectDefinition)
+            restorePaletteBuffers[0] = Mem_AllocByCategory(e->paletteByteCount, 2);
+            COPY(e, restorePaletteBuffers[0], e->paletteByteCount)
             BLK_SHOW(e, 0)
-        BLK_TAIL(e, f)
+        BLK_TAIL(e, effectDefinition)
         goto fin;
     case 3:
         {
-            s32 a = Efx_GetAttachmentBattleSlot((s8)SEL(self));
-            s32 b = func_02029dd8((s8)SEL(self));
+            s32 a = Efx_GetAttachmentBattleSlot((s8)SEL(element));
+            s32 b = func_02029dd8((s8)SEL(element));
             a = Unit_GetByBattleSlot(a);
             b = Unit_GetByBattleSlot(b);
-            t = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, a);
-            t2 = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, b);
+            t = UnitActor_FindByUnit(battleContext + 0x1b8 + 0x9c00, a);
+            selectedTargetActor = UnitActor_FindByUnit(battleContext + 0x1b8 + 0x9c00, b);
         }
         if (t == 0) goto fin;
-        e = BattleEffect_FindActorPaletteRecord(self, t);
+        e = BattleEffect_FindActorPaletteRecord(element, t);
         if (e == 0) goto fin;
-        BLK_HEAD(e, f)
-            bufs[0] = Mem_AllocByCategory(e->c, 2);
-            COPY(e, bufs[0], e->c)
+        BLK_HEAD(e, effectDefinition)
+            restorePaletteBuffers[0] = Mem_AllocByCategory(e->paletteByteCount, 2);
+            COPY(e, restorePaletteBuffers[0], e->paletteByteCount)
             BLK_SHOW(e, 0)
-        BLK_TAIL(e, f)
-        if (t2 == 0) goto fin;
-        e = BattleEffect_FindActorPaletteRecord(self, t2);
+        BLK_TAIL(e, effectDefinition)
+        if (selectedTargetActor == 0) goto fin;
+        e = BattleEffect_FindActorPaletteRecord(element, selectedTargetActor);
         if (e == 0) goto fin;
-        BLK_HEAD(e, f)
-            bufs[1] = Mem_AllocByCategory(e->c, 2);
-            COPY(e, bufs[1], e->c)
+        BLK_HEAD(e, effectDefinition)
+            restorePaletteBuffers[1] = Mem_AllocByCategory(e->paletteByteCount, 2);
+            COPY(e, restorePaletteBuffers[1], e->paletteByteCount)
             BLK_SHOW(e, 1)
-        BLK_TAIL(e, f)
+        BLK_TAIL(e, effectDefinition)
         goto fin;
     case 4:
-        tgt = OBJ(Efx_GetAttachmentBattleSlot, (s8)SEL(self));
-        it = *(N **)(g + 0xc000 + 0x358);
-        idx = 0;
+        excludedAttachmentActor = OBJ(Efx_GetAttachmentBattleSlot, (s8)SEL(element));
+        it = *(BattleEffectActorLinkView **)(battleContext + 0xc000 + 0x358);
+        restoreBufferIndex = 0;
         goto c4;
     b4:
-        if (it == tgt) {
+        if (it == excludedAttachmentActor) {
             it = it->next;
             goto c4;
         }
@@ -195,29 +195,29 @@ void BattleEffect_RestoreActorsAndReleasePaletteBuffers(S *self)
         goto cj;
     bj:
         {
-            s32 v = Unit_GetByBattleSlot(func_02029dd8(i));
-            if (v == 0) {
-                i = gEfxCurrentInstance->n;
+            s32 excludedTargetUnit = Unit_GetByBattleSlot(func_02029dd8(i));
+            if (excludedTargetUnit == 0) {
+                i = gEfxCurrentInstance->targetSlotCount;
                 goto xj;
             }
-            if (it == UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, v)) goto xj;
+            if (it == UnitActor_FindByUnit(battleContext + 0x1b8 + 0x9c00, excludedTargetUnit)) goto xj;
             i++;
         }
     cj:
-        if (i < gEfxCurrentInstance->n) goto bj;
+        if (i < gEfxCurrentInstance->targetSlotCount) goto bj;
     xj:
-        if (i < gEfxCurrentInstance->n) {
+        if (i < gEfxCurrentInstance->targetSlotCount) {
             it = it->next;
             goto c4;
         }
-        e = BattleEffect_FindActorPaletteRecord(self, it);
+        e = BattleEffect_FindActorPaletteRecord(element, it);
         if (e == 0) goto fin;
-        BLK_HEAD(e, f)
-            bufs[idx] = Mem_AllocByCategory(e->c, 2);
-            COPY(e, bufs[idx], e->c)
-            BLK_SHOW(e, idx)
-            idx++;
-        BLK_TAIL(e, f)
+        BLK_HEAD(e, effectDefinition)
+            restorePaletteBuffers[restoreBufferIndex] = Mem_AllocByCategory(e->paletteByteCount, 2);
+            COPY(e, restorePaletteBuffers[restoreBufferIndex], e->paletteByteCount)
+            BLK_SHOW(e, restoreBufferIndex)
+            restoreBufferIndex++;
+        BLK_TAIL(e, effectDefinition)
         it = it->next;
     c4:
         if (it != 0) goto b4;
@@ -227,62 +227,62 @@ void BattleEffect_RestoreActorsAndReleasePaletteBuffers(S *self)
         i = 0;
         goto c5;
     b5:
-        o = OBJ(func_02029dd8, i);
-        if (o == 0) goto fin;
-        e = BattleEffect_FindActorPaletteRecord(self, o);
+        selectedActor = OBJ(func_02029dd8, i);
+        if (selectedActor == 0) goto fin;
+        e = BattleEffect_FindActorPaletteRecord(element, selectedActor);
         if (e == 0) goto fin;
-        BLK_HEAD(e, f)
-            bufs[i] = Mem_AllocByCategory(e->c, 2);
-            COPY(e, bufs[i], e->c)
+        BLK_HEAD(e, effectDefinition)
+            restorePaletteBuffers[i] = Mem_AllocByCategory(e->paletteByteCount, 2);
+            COPY(e, restorePaletteBuffers[i], e->paletteByteCount)
             BLK_SHOW(e, i)
-        BLK_TAIL(e, f)
+        BLK_TAIL(e, effectDefinition)
         i++;
     c5:
-        if (i < gEfxCurrentInstance->n) goto b5;
+        if (i < gEfxCurrentInstance->targetSlotCount) goto b5;
         d = 0;
         goto fin;
     case 6:
-        o = OBJ(Efx_GetAttachmentBattleSlot, (s8)SEL(self));
-        if (o == 0) goto fin;
-        e = BattleEffect_FindActorPaletteRecord(self, o);
+        selectedActor = OBJ(Efx_GetAttachmentBattleSlot, (s8)SEL(element));
+        if (selectedActor == 0) goto fin;
+        e = BattleEffect_FindActorPaletteRecord(element, selectedActor);
         if (e == 0) goto fin;
-        BLK_HEAD(e, f)
-            bufs[0] = Mem_AllocByCategory(e->c, 2);
-            COPY(e, bufs[0], e->c)
+        BLK_HEAD(e, effectDefinition)
+            restorePaletteBuffers[0] = Mem_AllocByCategory(e->paletteByteCount, 2);
+            COPY(e, restorePaletteBuffers[0], e->paletteByteCount)
             BLK_SHOW(e, 0)
-        BLK_TAIL(e, f)
+        BLK_TAIL(e, effectDefinition)
         i = 0;
         goto c6;
     b6:
-        o = OBJ(func_02029dd8, i);
-        if (o == 0) goto fin;
-        e = BattleEffect_FindActorPaletteRecord(self, o);
+        selectedActor = OBJ(func_02029dd8, i);
+        if (selectedActor == 0) goto fin;
+        e = BattleEffect_FindActorPaletteRecord(element, selectedActor);
         if (e == 0) goto fin;
-        BLK_HEAD(e, f)
-            bufs[i + 1] = Mem_AllocByCategory(e->c, 2);
-            COPY(e, bufs[i + 1], e->c)
+        BLK_HEAD(e, effectDefinition)
+            restorePaletteBuffers[i + 1] = Mem_AllocByCategory(e->paletteByteCount, 2);
+            COPY(e, restorePaletteBuffers[i + 1], e->paletteByteCount)
             BLK_SHOW(e, i + 1)
-        BLK_TAIL(e, f)
+        BLK_TAIL(e, effectDefinition)
         i++;
     c6:
-        if (i < gEfxCurrentInstance->n) goto b6;
+        if (i < gEfxCurrentInstance->targetSlotCount) goto b6;
         d = 0;
         goto fin;
     case 7:
-        t = OBJ(Efx_GetAttachmentBattleSlot, (s8)SEL(self));
-        it = *(N **)(g + 0xc000 + 0x358);
+        t = OBJ(Efx_GetAttachmentBattleSlot, (s8)SEL(element));
+        it = *(BattleEffectActorLinkView **)(battleContext + 0xc000 + 0x358);
         i = 0;
         goto c7;
     b7:
         if (it != t) {
-            e = BattleEffect_FindActorPaletteRecord(self, it);
+            e = BattleEffect_FindActorPaletteRecord(element, it);
             if (e == 0) goto fin;
-            BLK_HEAD(e, f)
-                bufs[i] = Mem_AllocByCategory(e->c, 2);
-                COPY(e, bufs[i], e->c)
+            BLK_HEAD(e, effectDefinition)
+                restorePaletteBuffers[i] = Mem_AllocByCategory(e->paletteByteCount, 2);
+                COPY(e, restorePaletteBuffers[i], e->paletteByteCount)
                 BLK_SHOW(e, i)
                 i++;
-            BLK_TAIL(e, f)
+            BLK_TAIL(e, effectDefinition)
         }
         it = it->next;
     c7:
@@ -290,20 +290,20 @@ void BattleEffect_RestoreActorsAndReleasePaletteBuffers(S *self)
         d = 0;
         goto fin;
     case 8:
-        t = OBJ(func_02029dd8, (s8)SEL(self));
-        it = *(N **)(g + 0xc000 + 0x358);
+        t = OBJ(func_02029dd8, (s8)SEL(element));
+        it = *(BattleEffectActorLinkView **)(battleContext + 0xc000 + 0x358);
         i = 0;
         goto c8;
     b8:
         if (it != t) {
-            e = BattleEffect_FindActorPaletteRecord(self, it);
+            e = BattleEffect_FindActorPaletteRecord(element, it);
             if (e == 0) goto fin;
-            BLK_HEAD(e, f)
-                bufs[i] = Mem_AllocByCategory(e->c, 2);
-                COPY(e, bufs[i], e->c)
+            BLK_HEAD(e, effectDefinition)
+                restorePaletteBuffers[i] = Mem_AllocByCategory(e->paletteByteCount, 2);
+                COPY(e, restorePaletteBuffers[i], e->paletteByteCount)
                 BLK_SHOW(e, i)
                 i++;
-            BLK_TAIL(e, f)
+            BLK_TAIL(e, effectDefinition)
         }
         it = it->next;
     c8:
@@ -312,8 +312,8 @@ void BattleEffect_RestoreActorsAndReleasePaletteBuffers(S *self)
     }
 fin:
     i = 0;
-    e = (E *)((u8 *)self + 0x220);
-    it = (N *)((u8 *)self + 0x224);
+    e = (BattleEffectActorPaletteRecord *)((u8 *)element + 0x220);
+    it = (BattleEffectActorLinkView *)((u8 *)element + 0x224);
     goto cleanup_cond;
 cleanup_body:
     if (*(u16 **)((u8 *)e + i * 0x14) != 0) {
@@ -321,9 +321,9 @@ cleanup_body:
         *(u16 **)((u8 *)e + i * 0x14) = 0;
     }
     if (*(void **)((u8 *)it + i * 0x14) != 0) {
-        void **pp = (void **)((u8 *)it + i * 0x14);
+        void **outputPalettePointerSlot = (void **)((u8 *)it + i * 0x14);
         Mem_FreeAny(*(void **)((u8 *)it + i * 0x14));
-        *pp = 0;
+        *outputPalettePointerSlot = 0;
     }
     i++;
 cleanup_cond:
