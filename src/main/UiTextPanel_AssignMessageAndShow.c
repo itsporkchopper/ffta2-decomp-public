@@ -21,7 +21,7 @@ extern const u8 data_0211e0d0[];
 extern void *UiElement_FindById(void *p, s32 n);
 extern void UiText_SetString(void *p, const void *t, s32 z);
 extern void UiText_SetMessage(void *p, u32 a, s32 z);
-extern void func_020de63c(Obj *o, s32 a, void *p);
+extern void UiTextPanel_PositionForMessage(Obj *o, s32 a, void *p);
 extern void UiImage_SetPaletteIndex(void *p, s32 v);
 extern void UiTextPanel_SetNormalBrightness(Obj *o, s32 v);
 extern void UiObj_ShowTree(Obj *o);
@@ -42,7 +42,7 @@ s32 UiTextPanel_AssignMessageAndShow(Obj *o, s32 a1, u8 a2, u32 a3)
     } else {
         UiText_SetMessage(h, a3, 0);
     }
-    func_020de63c(o, a2, h);
+    UiTextPanel_PositionForMessage(o, a2, h);
     if (a3 == 0x23ca || a3 == 0x2339) {
         o->f87 = 4;
     } else {

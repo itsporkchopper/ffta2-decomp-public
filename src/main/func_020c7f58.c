@@ -9,7 +9,7 @@ extern s32 func_02046f7c(s32 a);
 extern s32 Unit_FootprintContainsTile(u32 a, u32 b, u32 c, u32 d, u32 e);
 extern u32 Unit_FindAtTile(u32 a, u32 b);
 extern u32 Unit_GetBattleSlotProperty(u32 id, u32 k);
-extern s32 func_020c610c(u8 *o, u32 a, u32 b, u8 *c, u8 *d);
+extern s32 Battle_FindUnitReachableDestinationTowardTile(u8 *o, u32 a, u32 b, u8 *c, u8 *d);
 s32 func_020c7f58(u8 *self, s32 a, s32 b, s32 c, s32 d, u8 *e, u8 *f, u8 *g, u8 *h)
 {
     s32 n;
@@ -43,7 +43,7 @@ L1:
         e[1] = p[3];
         return 2;
     }
-    if (func_020c610c(self, p[0], p[1], &t0, &t1) == 0) goto nx;
+    if (Battle_FindUnitReachableDestinationTowardTile(self, p[0], p[1], &t0, &t1) == 0) goto nx;
     if (p[0] != t0 || p[1] != t1) {
         if (h[0] == 0xff) {
             h[0] = t0;

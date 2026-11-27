@@ -4,7 +4,7 @@ typedef struct { u8 pad[8]; u8 *f8; } G;
 extern G data_021325e4;
 
 extern BOOL SaveMenu_AllocateWorkBufferAndProbeBackup(u32 b);
-extern s32 func_0210d52c(u32 a, u8 *g, u32 b);
+extern s32 SaveMenu_ReadDirectoryBlocks(u32 a, u8 *g, u32 b);
 extern s32 SaveMenu_GetLatestDirectoryIndex(u8 *g);
 extern BOOL SaveMenu_ValidateDirectoryBlock(u8 *p, s32 *err);
 extern s32 SaveMenu_FindSlotPayloadIndex(u8 *p, s32 v);
@@ -23,7 +23,7 @@ BOOL SaveMenu_LoadSlotTwoLinkedPayloads(u32 a, u32 b)
     u8 *g;
     if (SaveMenu_AllocateWorkBufferAndProbeBackup(b) == 0) return 1;
     g = data_021325e4.f8;
-    if (func_0210d52c(a, g, b) == 1) return 1;
+    if (SaveMenu_ReadDirectoryBlocks(a, g, b) == 1) return 1;
     n = SaveMenu_GetLatestDirectoryIndex(g);
     g = g + n * 0xdc;
     if (SaveMenu_ValidateDirectoryBlock(g, 0) == 0) return 1;

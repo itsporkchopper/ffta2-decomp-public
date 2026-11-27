@@ -16,7 +16,7 @@ extern s32 UnitActorManager_FindActorCoveringTile(s32, s32, s32);
 extern void *BattleMapObject_FindFirstEntryAtTile(s32, s32, s32);
 extern u32 *BattleMapObject_GetTileData(void *);
 extern s32 Unit_GetProperty(s32, s32);
-extern u32 func_020fad24(u32 *);
+extern u32 BattleMapObject_IsTileAuxPlaybackAllowed(u32 *);
 extern s32 Dir_FromDelta(s32, s32);
 extern s32 func_0209877c(s32, s32);
 extern s32 UnitActor_GetUnit(s32);
@@ -81,7 +81,7 @@ lb:
             if (p != 0) {
                 u32 *q = BattleMapObject_GetTileData(p);
                 BOOL bb = (Unit_GetProperty(b, 8) & 1) != 0;
-                if (!bb) r11 |= func_020fad24(q);
+                if (!bb) r11 |= BattleMapObject_IsTileAuxPlaybackAllowed(q);
                 else r11 |= ((B17 *)q)->b17;
             }
         }

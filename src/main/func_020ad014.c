@@ -8,7 +8,7 @@ extern s32 data_02130c04[];
 extern void func_020ad230(s32);
 extern void MI_CpuFill8(void *, s32, s32);
 extern void Battle_CopyCachedUnitOrder(void *, s32, s32);
-extern void func_020a6b64(s32);
+extern void MenuGraphics_ResetStatusTextCache(s32);
 #pragma opt_lifetimes off
 s32 func_020ad014(s32 type, u32 count) {
     u8 i;
@@ -96,7 +96,7 @@ cond:
     if (i < count) goto body;
     data_02130510.f864 &= ~8;
     data_02130510.f864 &= ~4;
-    func_020a6b64(0);
+    MenuGraphics_ResetStatusTextCache(0);
     data_02130510.f864 &= ~2;
     return count;
 }

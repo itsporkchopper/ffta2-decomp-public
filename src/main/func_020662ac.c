@@ -6,7 +6,7 @@ extern void Sound_PlayBattleEffect(u32);
 extern E *func_02066134(O *);
 extern void Map_GetTileSurfaceWorldPosition(u8 *, u8 *, u8 *, u32, u32);
 extern void Map_ProjectWorldPositionVector(u8 *, u8 *);
-extern s32 func_0208fb5c(u8 *);
+extern s32 Map_GetWorldPositionDepthOffsetThunk(u8 *);
 extern u32 List_Prepend(u32, E *);
 void func_020662ac(O *o, u32 b, u32 c, u32 d, u32 e)
 {
@@ -19,7 +19,7 @@ void func_020662ac(O *o, u32 b, u32 c, u32 d, u32 e)
     if (p == 0) return;
     Map_GetTileSurfaceWorldPosition(s.buf, s.buf + 2, s.buf + 4, b, c);
     Map_ProjectWorldPositionVector((u8 *)p + 0x10, s.buf);
-    p->f14 = p->f14 + (func_0208fb5c(s.buf) + 6);
+    p->f14 = p->f14 + (Map_GetWorldPositionDepthOffsetThunk(s.buf) + 6);
     p->f17 = 0;
     p->f18 = 0;
     p->f16 = 0;

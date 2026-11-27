@@ -34,12 +34,12 @@ extern s32 func_020c37a8(s32 a);
 extern u8 *Battle_GetContext(void);
 extern void Task_WaitForInputOrTimeout(C *c, s32 a, s32 b, s32 d, s32 e);
 extern void Sound_PlayMenuEffect(s32 a);
-extern void func_020479fc(s32 a, s32 b);
+extern void Battle_SetUnitWindowSelectionFromUnit(s32 a, s32 b);
 extern void Unit_GetTilePosition(s32 a, u8 *x, u8 *y);
 extern void Map_CalculateTilePairViewOffset(s16 *out, s32 a, s32 b, s32 c, s32 d);
 extern void Battle_StartFourPointCameraMove(s32 a, s32 b, s32 c);
 extern s32 Battle_GetCameraMoveState(void);
-extern void func_02082ac4();
+extern void Battle_RemoveFirstActionCommand();
 extern void UiTextPanel_Show(s32 a, s32 b, s32 c, s32 d);
 extern void Battle_SetUnitSelectionEnabled(s32 a);
 extern s32 Pad_GetPressed(void);
@@ -47,14 +47,14 @@ extern s32 Battle_ApplyTouchConfirmCancel(s32 a);
 extern void UiTextPanel_HideGroup(s32 a);
 extern void Map_GetCursorTile(u8 *x, u8 *y);
 extern s32 func_020932d4(Q *q, s32 x, s32 y, s32 t);
-extern void func_02090640(void);
+extern void Map_ClearAllTileHighlightCodes(void);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void Map_SetTileHighlightCode(s32 a, s32 b, s32 c);
-extern void func_02090550(s32 a);
-extern void func_020477d4();
+extern void Map_SetTileHighlightDrawingEnabled(s32 a);
+extern void Battle_RequestFirstCachedOrderUnitPreview();
 extern s32 func_02093394(Q *q, u8 *buf, s32 x, s32 y);
 extern s32 abs(s32 v);
-extern void func_0205dac0(P *p, u8 *buf, s32 x, s32 y, s32 z);
+extern void UnitActor_AnnotateMovementPath(P *p, u8 *buf, s32 x, s32 y, s32 z);
 extern void UnitActor_RunMovementWithCameraTracking(s32 a, P *p, u8 *buf, s32 d, C *c);
 extern void UnitActor_QueueStateAnimation(s32 a, P *p, s32 b);
 extern s32 UnitActor_IsQueueEmptyByUnit(u8 *a, s32 b);
@@ -96,7 +96,7 @@ w1:
         r6 = 1;
         MapCursor_SetTilePosition(w.x13, w.y12);
         Sound_PlayMenuEffect(6);
-        func_020479fc(0, 0);
+        Battle_SetUnitWindowSelectionFromUnit(0, 0);
         Unit_GetTilePosition(b, &w.c11, &w.c10);
         Map_CalculateTilePairViewOffset(w.v14, w.c11, w.c10, w.x13, w.y12);
         Battle_StartFourPointCameraMove(w.v14[0], w.v14[1], 0x14);
@@ -108,7 +108,7 @@ c2:
         if (Battle_GetCameraMoveState() != 0) goto w2;
         Task_WaitForInputOrTimeout(cb, 8, 1, 0xa9, 0);
         Battle_GetContext();
-        func_02082ac4();
+        Battle_RemoveFirstActionCommand();
         Sound_PlayMenuEffect(1);
         func_020a0798(0);
     } else {
@@ -145,12 +145,12 @@ c2:
             r6 = 0;
         } else {
             MI_CpuFill8(w.buf, 0, 0x80);
-            func_02090640();
+            Map_ClearAllTileHighlightCodes();
             Map_SetTileHighlightCode(w.x13, w.y12, (u8)Battle_GetUnitTileHighlightCode(b));
-            func_02090550(1);
+            Map_SetTileHighlightDrawingEnabled(1);
             func_020a0798(0);
-            func_020479fc(0, 1);
-            func_020477d4();
+            Battle_SetUnitWindowSelectionFromUnit(0, 1);
+            Battle_RequestFirstCachedOrderUnitPreview();
             Battle_MoveCameraToUnitAndWait(a, b, p5, cb);
             tb = Battle_GetContext();
             *(s16 *)(tb + 0xc900 + 0x3e) = func_02093394(p->c0, w.buf, w.x13, w.y12) - 1;
@@ -160,7 +160,7 @@ c2:
                 *(s16 *)(tb + 0xc900 + 0x3e) = r4 + abs(y0 - w.y12);
             }
             r4 = Unit_GetBattleSlotProperty(b, 0x2e);
-            func_0205dac0(p, w.buf, (u8)r4, (u8)Unit_GetBattleSlotProperty(b, 0x2f), 0);
+            UnitActor_AnnotateMovementPath(p, w.buf, (u8)r4, (u8)Unit_GetBattleSlotProperty(b, 0x2f), 0);
             UnitActor_RunMovementWithCameraTracking(a, p, w.buf, 2, cb);
             UnitActor_QueueStateAnimation(a, p, 0);
 w3:
@@ -168,10 +168,10 @@ w3:
                 cb->fn(1);
                 goto w3;
             }
-            func_020477d4(cb);
+            Battle_RequestFirstCachedOrderUnitPreview(cb);
         }
     }
-    func_02090640();
+    Map_ClearAllTileHighlightCodes();
     if (func_020c37a8(b) != 0) UnitActor_SyncTilePlacementFromWorldPosition(p);
     return r6;
 }

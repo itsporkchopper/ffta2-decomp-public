@@ -12,7 +12,7 @@ typedef struct {
     s32 f20;
 } S;
 
-extern void func_02041a68(S *s);
+extern void Efx_ReleaseOamSpriteResourcePayload(S *s);
 
 void Efx_InitializeOamSpriteResourceDescriptor(S *s, S *src)
 {
@@ -25,5 +25,5 @@ void Efx_InitializeOamSpriteResourceDescriptor(S *s, S *src)
     s->f14 = 0;
     s->f1c = 0;
     s->f20 = -1;
-    func_02041a68(s);
+    Efx_ReleaseOamSpriteResourcePayload(s);
 }

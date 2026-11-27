@@ -30,7 +30,7 @@ extern void EventScript_SetUnitAppearance(u8 *h, u32 a, u32 b);
 extern s32 func_020941b8(void);
 extern s32 func_020adbe4(void);
 extern void BitArray_Set(u32 a, u32 b, u32 c);
-extern void func_0206d578(u32 a);
+extern void Battle_RebuildUnitOrderByMode(u32 a);
 extern void func_020ad2dc(void *a, u32 b, u32 c);
 extern u32 Unit_GetBattleSlotProperty(u8 *h, u32 a);
 extern void SaveData_SetByteVariable(u32 a, u32 b);
@@ -141,7 +141,7 @@ void EventScript_UpdateUnitRemovalTask(S *s)
         if (t != 0) f = 0;
         if (f != 0 && func_020adbe4() == 1) {
             BitArray_Set(Unit_GetProperty(h, 0x27), 1, 1);
-            func_0206d578(0);
+            Battle_RebuildUnitOrderByMode(0);
             o->f14 = (u32)h;
             if (chk(h, 0x800)) func_020ad2dc(&o->f14, 1, 0);
             else func_020ad2dc(&o->f14, 1, 1);

@@ -5,7 +5,7 @@ typedef struct {
     u32 f : 1;
 } W;
 
-extern W *func_020bcacc(void);
+extern W *BattleMapObject_GetTileDataRecordPool(void);
 
 s32 BattleMapObject_CountAllocatedTileDataRecords(void)
 {
@@ -13,7 +13,7 @@ s32 BattleMapObject_CountAllocatedTileDataRecords(void)
     s32 i;
     s32 n;
 
-    p = func_020bcacc();
+    p = BattleMapObject_GetTileDataRecordPool();
     n = 0;
     i = 0;
     goto cond;

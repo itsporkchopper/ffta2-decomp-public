@@ -21,7 +21,7 @@ typedef struct { u8 p[0xc]; void (*cb)(s32); } Self;
 
 extern s32 SaveMenu_ProbeBackupCapacity(s32 a);
 extern s32 SaveMenu_GetRememberedSlotIndex(void);
-extern s32 func_0210d52c(void *self, void *p, s32 a);
+extern s32 SaveMenu_ReadDirectoryBlocks(void *self, void *p, s32 a);
 extern s32 SaveMenu_GetLatestDirectoryIndex(void *p);
 extern s32 SaveMenu_ValidateDirectoryBlock(Q *q, s32 *out);
 extern s32 SaveMenu_FindSlotPayloadIndex(Q *q, s32 a);
@@ -53,7 +53,7 @@ s32 SaveWrite_WriteSlot(void *self, u8 *p, s32 arg)
 
     if (SaveMenu_ProbeBackupCapacity(arg) < 0) return 1;
     r4 = SaveMenu_GetRememberedSlotIndex();
-    if (func_0210d52c(self, p, arg) == 1) return 1;
+    if (SaveMenu_ReadDirectoryBlocks(self, p, arg) == 1) return 1;
     idx = SaveMenu_GetLatestDirectoryIndex(p);
     q = &((Q *)p)[idx];
     if (SaveMenu_ValidateDirectoryBlock(q, &t) == 0) return 1;

@@ -35,7 +35,7 @@ extern void Unit_CommitPendingSaveFlag(void *a);
 extern u32 Rand_NextU32(u32 a);
 extern u32 func_02067370(u8 *o, u32 c, u32 r6, u32 r4);
 extern void func_020675f0(s32);
-extern void func_020672fc(s32 a);
+extern void Battle_RefreshCurrentUnitStripAndWait(s32 a);
 extern void func_020477b8(u32 a);
 extern void Battle_EnableCursorHeightWindow(void);
 extern void func_0206d6d8(void);
@@ -273,7 +273,7 @@ c15:
         A = func_02067370((u8 *)r6, F(u32, 0xc90c), r4, A);
         F(u32, 0xc918) = A;
         func_020675f0(1);
-        func_020672fc(F(u32, 0xc90c));
+        Battle_RefreshCurrentUnitStripAndWait(F(u32, 0xc90c));
         func_020477b8(F(u32, 0xc90c));
         r6 = 1;
         goto e78;
@@ -509,7 +509,7 @@ fe:
     } else if (A0 != A) {
         F(u32, 0xc918) = A0;
         func_020675f0(0);
-        func_020672fc(F(u32, 0xc90c));
+        Battle_RefreshCurrentUnitStripAndWait(F(u32, 0xc90c));
         func_020477b8(F(u32, 0xc90c));
     }
     func_020e70fc();

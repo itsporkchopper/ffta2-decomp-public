@@ -4,7 +4,7 @@ typedef struct { u32 b : 1; } F;
 extern G *data_02131168;
 extern F data_02131170;
 extern void Battle_RunUnitAiScriptWorker();
-extern void func_020c2fec();
+extern void Battle_MarkUnitAiScriptWorkerComplete();
 extern s32 CallbackQueue_IsHandlePending(u32 w);
 extern s32 CallbackQueue_CountPendingEntries(s32 a);
 extern u32 CallbackQueue_Enqueue(void *a, s32 b, s32 c, void *d);
@@ -20,7 +20,7 @@ void Battle_QueueUnitAiScriptWorker(void)
         if (CallbackQueue_IsHandlePending(*(u32 *)&data_02131170) != 0) return;
     }
     if (CallbackQueue_CountPendingEntries(0) >= 0x20) return;
-    rr = CallbackQueue_Enqueue(Battle_RunUnitAiScriptWorker, 0, 0, func_020c2fec);
+    rr = CallbackQueue_Enqueue(Battle_RunUnitAiScriptWorker, 0, 0, Battle_MarkUnitAiScriptWorkerComplete);
     t = rr;
     *(u32 *)&data_02131170 = rr;
 }

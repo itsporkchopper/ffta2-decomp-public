@@ -3,7 +3,7 @@ typedef struct { u16 id; s8 a; s8 n; } E;
 typedef struct { u8 pad[0x24]; u8 lo : 4; u8 f4 : 1; } F;
 extern void MI_CpuFill8(void *dst, u32 v, u32 n);
 extern E *Inventory_GetEntryArrayForItem(u32 a, s32 *n);
-extern s32 func_020f1c18(u32 id, u32 sel);
+extern s32 Inventory_MatchesItemSelectionFilter(u32 id, u32 sel);
 extern F *ItemData_GetRecord(u32 id);
 s32 Inventory_BuildAvailableItemList(s32 cnt, u16 *out, u32 sel)
 {
@@ -20,7 +20,7 @@ body:
     if (p->id != 0) {
         if (p->n > p->a) {
             if (k == cnt) goto end;
-            if (func_020f1c18(p->id, sel) != 0) {
+            if (Inventory_MatchesItemSelectionFilter(p->id, sel) != 0) {
                 if (ItemData_GetRecord(p->id)->f4 != 0) {
                     if (out != 0) out[k] = p->id;
                     k++;

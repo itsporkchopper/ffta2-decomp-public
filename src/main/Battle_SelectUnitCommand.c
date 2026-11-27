@@ -10,7 +10,7 @@ extern void MapCursor_SetTilePosition(u8 a, u8 b);
 extern void func_020a0798(s32 a);
 extern u32 Unit_GetProperty(s32 a, s32 b);
 extern void func_020477b8(u32 a);
-extern void func_020479fc(u32 a, s32 b);
+extern void Battle_SetUnitWindowSelectionFromUnit(u32 a, s32 b);
 extern void Battle_EnableCursorHeightWindow(void);
 extern s32 func_020c37a8(s32 a);
 extern void Battle_SetUnitSelectionEnabled(s32 a);
@@ -18,7 +18,7 @@ extern void Battle_InitializeUnitAiRuntime(s32 a, M *m, u32 f);
 extern s32 func_020c2fc0(void);
 extern void Battle_ReleaseUnitAiRuntime(void);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern void func_020c00ec(void *p);
+extern void BattleMenu_SetChoiceResult(void *p);
 extern void BattleMenu_CreateChoiceHost(void *p);
 extern u32 Battle_RunUnitCommandSelection(E *e, L *d, M *m);
 u32 Battle_SelectUnitCommand(u8 *a, s32 b, u32 c, L *d, E *e)
@@ -33,7 +33,7 @@ u32 Battle_SelectUnitCommand(u8 *a, s32 b, u32 c, L *d, E *e)
     e->f4 = c;
     e->flag = (c & 0x10) != 0;
     func_020477b8(*(u32 *)(a + 0xc90c));
-    func_020479fc(b, 0);
+    Battle_SetUnitWindowSelectionFromUnit(b, 0);
     Battle_EnableCursorHeightWindow();
     if (func_020c37a8(b) != 0) {
         Battle_SetUnitSelectionEnabled(0);
@@ -57,7 +57,7 @@ u32 Battle_SelectUnitCommand(u8 *a, s32 b, u32 c, L *d, E *e)
             case 0:
                 l.f0 = 0x10000004;
                 *d = l;
-                func_020c00ec(&l);
+                BattleMenu_SetChoiceResult(&l);
             break;
             case 0x80000000:
                 l.f0 = q->f16;
@@ -65,7 +65,7 @@ u32 Battle_SelectUnitCommand(u8 *a, s32 b, u32 c, L *d, E *e)
                 *(u8 *)&l.f8 = q->f20;
                 l.fc = q->f1c;
                 *d = l;
-                func_020c00ec(&l);
+                BattleMenu_SetChoiceResult(&l);
             }
         return q->f10;
         }
@@ -75,10 +75,10 @@ u32 Battle_SelectUnitCommand(u8 *a, s32 b, u32 c, L *d, E *e)
         BattleMenu_CreateChoiceHost(e);
         switch (Battle_RunUnitCommandSelection(e, d, *(M **)(a + 0xc90c)) - 0x10000001) {
         case 4:
-            func_020479fc(0, 0);
+            Battle_SetUnitWindowSelectionFromUnit(0, 0);
             return d->f4 | 0x8000000;
         case 5:
-            func_020479fc(0, 0);
+            Battle_SetUnitWindowSelectionFromUnit(0, 0);
             return 0x10000000;
         case 1:
             Battle_SetUnitSelectionEnabled(1);

@@ -15,7 +15,7 @@ extern void UnitActor_QueueAnimationWaitByUnit(s32);
 extern void BattleVisual_QueueUnitValueIndicator(s32, s32, s32, s32);
 extern void UnitActor_QueueStateAnimationWithFlagsClearedByUnit(void *, s32, s32);
 extern s32 BattleVisual_IsActiveDisplayListEmptyOrAbsent(void);
-extern void func_0206ed84(void);
+extern void BattleVisual_ReleaseDisplayRuntime(void);
 extern s32 func_020621f8(s32);
 extern s32 Unit_TestFlagSafe(s32, s32);
 extern s32 func_02063524(s32);
@@ -24,7 +24,7 @@ extern void *func_02024904(void);
 extern void Efx_WaitForHandleReadyOrAbsent(void *, Vt *);
 extern void EfxPool_CreateInstanceFromHandle(void *);
 extern u32 Unit_GetProperty(s32, s32);
-extern void func_0208158c(s32, void *, u32, Vt *);
+extern void BattleVisual_RunUnitHideOrEffectSequence(s32, void *, u32, Vt *);
 extern void Efx_RequestHandleReleaseThunk(void *);
 extern u32 UnitType_FindAbilityEntryIndex(s32, s32);
 extern void func_0206c760(s32, s32, u32, s32);
@@ -71,7 +71,7 @@ s32 func_0206cf80(u8 *a0, Vt *vt, s32 p2, s32 p3, s32 p4, u16 p5, s32 p6, s32 p7
         if (UnitActor_IsQueueEmptyByUnit((u8 *)Battle_GetContext() + 0x1b8 + 0x9c00, p2) != 0 && BattleVisual_IsActiveDisplayListEmptyOrAbsent() != 0) break;
         vt->f(1);
     }
-    func_0206ed84();
+    BattleVisual_ReleaseDisplayRuntime();
     for (;;) {
         if (UnitActor_IsQueueEmptyByUnit((u8 *)Battle_GetContext() + 0x1b8 + 0x9c00, p2) != 0) break;
         vt->f(1);
@@ -89,7 +89,7 @@ s32 func_0206cf80(u8 *a0, Vt *vt, s32 p2, s32 p3, s32 p4, u16 p5, s32 p6, s32 p7
             EfxPool_CreateInstanceFromHandle(h);
         }
         if (p9 != 0 || func_02063524(p2) != 0 || !c400(p2)) {
-            func_0208158c(p2, (void *)r5, r7, Battle_GetContext()->vt);
+            BattleVisual_RunUnitHideOrEffectSequence(p2, (void *)r5, r7, Battle_GetContext()->vt);
         }
         if (r5 != 0) Efx_RequestHandleReleaseThunk((void *)r5);
         if (p9 != 0 || func_02063524(p2) != 0) {

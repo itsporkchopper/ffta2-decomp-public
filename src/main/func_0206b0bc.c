@@ -4,7 +4,7 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 Battle_GetContext(void);
 typedef struct { u8 pad[0xc]; void (*f0c)(s32); } T;
 extern const char data_0211c630[];
-extern void func_020ebef4(void *, s32);
+extern void BattleScript_StartRuntimeLoad(void *, s32);
 extern s32 BattleScript_IsRuntimeTaskAbsent(void *);
 extern s32 func_020ec018(void *, s32, s32);
 extern void BattleScript_ReleaseRuntime(void *);
@@ -14,7 +14,7 @@ s32 func_0206b0bc(S *s)
     u8 buf[16];
     s32 r;
     ScriptVm_ReadArguments(s, data_0211c630, &a);
-    func_020ebef4(buf, 0);
+    BattleScript_StartRuntimeLoad(buf, 0);
     goto c;
 b:
     (*(T **)(Battle_GetContext() + 0xc90c))->f0c(1);

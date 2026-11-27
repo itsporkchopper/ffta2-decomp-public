@@ -25,7 +25,7 @@ extern s32 Unit_TestFlagSafe(void *u, u32 n);
 extern W *func_020bca7c(void);
 extern void Battle_RemoveUnitPointer(UnitBattleRemovalView *a);
 extern void Unit_ClearBattleRelations(UnitBattleRemovalView *a);
-extern void func_02098030(UnitBattleRemovalView *a);
+extern void Unit_ClearAdjacentTileFlagCodes(UnitBattleRemovalView *a);
 extern void BattleSlot_ClearRecord(void *t);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern s32 func_0209177c(void);
@@ -60,7 +60,7 @@ void Unit_RemoveFromBattle(UnitBattleRemovalView *unit)
     if (tm(unit, 0x20)) {
         if (tm(unit, 0x1000)) x = 1;
     }
-    if (x) func_02098030(unit);
+    if (x) Unit_ClearAdjacentTileFlagCodes(unit);
     if (battleSlot != 0) {
         BattleSlot_ClearRecord(battleSlot);
         unit->battleSlot = 0;

@@ -5,14 +5,14 @@ typedef struct {
     u32 f : 1;
 } W;
 
-extern W *func_020bcacc(void);
+extern W *BattleMapObject_GetTileDataRecordPool(void);
 
 W *BattleMapObject_AcquireTileDataRecord(void)
 {
     W *p;
     s32 i;
 
-    p = func_020bcacc();
+    p = BattleMapObject_GetTileDataRecordPool();
     i = 0;
     goto cond;
 body:

@@ -29,13 +29,13 @@ extern E28 data_02130c80[];
 extern P8 *MenuGraphics_FindUnitSpriteGroup(void *);
 extern u32 ClanPub_HasValueInOtherEntries(u32);
 extern s32 func_020a6e60(u32);
-extern void func_020a66a4(void *, s32, s32, s32);
-extern void func_020a67a4(void *, s32, s32, s32);
+extern void MenuGraphics_DrawSubSpritesWithFixedPointYScale(void *, s32, s32, s32);
+extern void MenuGraphics_DrawSubSpritesWithFloatYScale(void *, s32, s32, s32);
 extern void MenuGraphics_DrawSubSpriteGroup(u8 *, s32, s32, s32, u8, s8);
 extern s32 UnitActor_StepStatusIconAnimation(void *);
 extern s32 UnitActor_GetStatusIconIndex(u32, u32);
 extern u8 UnitActor_GetStatusIconPaletteIndex(u32);
-extern u32 func_020e6d14(void *);
+extern u32 UnitActor_GetSelectedStatusIconOrdinal(void *);
 extern void Obj_DestroyById(void *);
 extern s32 FX_ModS32(s32, s32);
 extern s32 FX_DivS32(s32, s32);
@@ -49,7 +49,7 @@ extern u32 Unit_GetBattleSlotProperty(u32, u32);
 extern void Battle_CopyCachedUnitOrder(void *, u32, u32);
 extern void Text_FormatEncodedValue(void *, void *);
 extern void Text_Concat(void *, s32, void *);
-extern void func_020a6b64(u32);
+extern void MenuGraphics_ResetStatusTextCache(u32);
 extern void Math_SubtractAndClampMinimum(void *, s32, s32);
 extern void MenuGraphics_StoreBufferCopyById(u32, u32, u32);
 extern void *Obj_FindById(s32);
@@ -110,7 +110,7 @@ body:
                 if (e->f24 == 1) r9 = -1;
                 MenuGraphics_DrawSubSpriteGroup(FC + ((r4 + 0xf) << 3), 0x14, 0x68, r9, 2, UnitActor_GetStatusIconPaletteIndex(r4));
             }
-            r9 = func_020e6d14(e->f10);
+            r9 = UnitActor_GetSelectedStatusIconOrdinal(e->f10);
             r4 = FX_ModS32(r9, 10);
             j = FX_DivS32(r9, 10);
             MenuGraphics_DrawSubSpriteGroup(FC + ((r4 + 0x3c) << 3), 0x18, 0x61, -1, 2, 3);
@@ -179,7 +179,7 @@ L7398:
             if (r4 == 0) goto L7754;
             if (data_02130510.b11 != 1) goto L7754;
         }
-        func_020a6b64(r6);
+        MenuGraphics_ResetStatusTextCache(r6);
         MI_CpuFill8(&w.b, 0, 0x28);
         w.b.f18 = 1;
         w.b.h2 = 0x68;
@@ -272,36 +272,36 @@ L7754:
     if (i == 4 && e->hc == 0) {
         if (e->f2d == 1) e->f2c = 5; else e->f2c = 1;
         if (data_02130510.f6d6 == 2) {
-            if (ClanPub_HasValueInOtherEntries(e->f0) != 0) func_020a66a4(FC + 0x258, e->h4, e->h6, 5);
-            if (func_020a6e60(e->f0) != 0) func_020a66a4(FC + 0x260, e->h4, e->h6, 5);
+            if (ClanPub_HasValueInOtherEntries(e->f0) != 0) MenuGraphics_DrawSubSpritesWithFixedPointYScale(FC + 0x258, e->h4, e->h6, 5);
+            if (func_020a6e60(e->f0) != 0) MenuGraphics_DrawSubSpritesWithFixedPointYScale(FC + 0x260, e->h4, e->h6, 5);
         } else if (data_02130510.f6d6 == 1) {
-            if (func_020a6e60(e->f0) != 0) func_020a66a4(FC + 0x260, e->h4, e->h6, 5);
+            if (func_020a6e60(e->f0) != 0) MenuGraphics_DrawSubSpritesWithFixedPointYScale(FC + 0x260, e->h4, e->h6, 5);
         }
-        func_020a66a4(p, e->h4, e->h6, e->f2c);
+        MenuGraphics_DrawSubSpritesWithFixedPointYScale(p, e->h4, e->h6, e->f2c);
         goto next;
     }
     if ((i == 3 && e->hc < 0) || (data_02130510.f1b0 == 2 && data_02130510.f1b4 == 0 && i == 0)) {
         if (e->f2d == 1) e->f2c = 6; else e->f2c = 2;
         Math_SubtractAndClampMinimum(data_021306d0, data_02130510.f1c4, 0x1000);
         if (data_02130510.f6d6 == 2) {
-            if (ClanPub_HasValueInOtherEntries(e->f0) != 0) func_020a67a4(FC + 0x258, e->h4, e->h6, 6);
-            if (func_020a6e60(e->f0) != 0) func_020a67a4(FC + 0x260, e->h4, e->h6, 6);
+            if (ClanPub_HasValueInOtherEntries(e->f0) != 0) MenuGraphics_DrawSubSpritesWithFloatYScale(FC + 0x258, e->h4, e->h6, 6);
+            if (func_020a6e60(e->f0) != 0) MenuGraphics_DrawSubSpritesWithFloatYScale(FC + 0x260, e->h4, e->h6, 6);
         } else if (data_02130510.f6d6 == 1) {
-            if (func_020a6e60(e->f0) != 0) func_020a67a4(FC + 0x260, e->h4, e->h6, 6);
+            if (func_020a6e60(e->f0) != 0) MenuGraphics_DrawSubSpritesWithFloatYScale(FC + 0x260, e->h4, e->h6, 6);
         }
-        func_020a67a4(p, e->h4, e->h6, e->f2c);
+        MenuGraphics_DrawSubSpritesWithFloatYScale(p, e->h4, e->h6, e->f2c);
         goto next;
     }
     if (i == 5 && e->hc > 0) {
         if (e->f2d == 1) e->f2c = 6; else e->f2c = 2;
         Math_SubtractAndClampMinimum(data_021306d0, data_02130510.f1c4, 0x1000);
         if (data_02130510.f6d6 == 2) {
-            if (ClanPub_HasValueInOtherEntries(e->f0) != 0) func_020a67a4(FC + 0x258, e->h4, e->h6, 6);
-            if (func_020a6e60(e->f0) != 0) func_020a67a4(FC + 0x260, e->h4, e->h6, 6);
+            if (ClanPub_HasValueInOtherEntries(e->f0) != 0) MenuGraphics_DrawSubSpritesWithFloatYScale(FC + 0x258, e->h4, e->h6, 6);
+            if (func_020a6e60(e->f0) != 0) MenuGraphics_DrawSubSpritesWithFloatYScale(FC + 0x260, e->h4, e->h6, 6);
         } else if (data_02130510.f6d6 == 1) {
-            if (func_020a6e60(e->f0) != 0) func_020a67a4(FC + 0x260, e->h4, e->h6, 6);
+            if (func_020a6e60(e->f0) != 0) MenuGraphics_DrawSubSpritesWithFloatYScale(FC + 0x260, e->h4, e->h6, 6);
         }
-        func_020a67a4(p, e->h4, e->h6, e->f2c);
+        MenuGraphics_DrawSubSpritesWithFloatYScale(p, e->h4, e->h6, e->f2c);
         goto next;
     }
     if (e->f2c != 3 && e->f2c != 7) {
@@ -322,7 +322,7 @@ after:
     if (w.all != 0) {
         data_02130510.b9 = 1;
         if (data_02130510.f6cc != -1) Obj_DestroyById(data_02130bdc);
-        func_020a6b64(0);
+        MenuGraphics_ResetStatusTextCache(0);
     } else {
         data_02130510.b9 = 0;
     }

@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern u8 *func_020bcb88(void);
+extern u8 *SaveData_GetSceneLoadParameters(void);
 
 u8 *EventScript_GetSceneLoadParameters(void)
 {
-    return func_020bcb88() + 4;
+    return SaveData_GetSceneLoadParameters() + 4;
 }

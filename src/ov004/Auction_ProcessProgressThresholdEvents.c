@@ -48,7 +48,7 @@ extern s32 SndPlayer_FinishArchiveLoad(s32);
 extern void Text_SetPrimaryArgument(u32);
 extern void func_020bd2fc(u32);
 extern void Inventory_AdjustQuantity(u32, s32);
-extern s32 func_020bd290(s32);
+extern s32 SaveData_AdjustChargeAmountClamped(s32);
 extern s32 Auction_LoadItemIconAndGetBankIndex(C *, u32);
 extern void SndPlayer_Start(s32, s32);
 extern void Obj_ShowMessageAndWaitForClose(C *, u32, s32, s32, s32, s32, s32);
@@ -169,7 +169,7 @@ b2:
                 u32 amount = *(u16 *)(lim + 2);
                 data_02131cd8.value = amount;
                 gAuctionProgressEventMessageId.value = 0x1be9;
-                func_020bd290(amount);
+                SaveData_AdjustChargeAmountClamped(amount);
                 v = 0xac30;
                 break;
             }

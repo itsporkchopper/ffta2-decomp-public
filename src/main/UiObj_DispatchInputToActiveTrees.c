@@ -1,0 +1,59 @@
+#include "types.h"
+
+typedef struct T {
+    u8 pad0[4];
+    u32 f4;
+    u8 pad8[0x10];
+    u8 f18;
+    u8 pad19[0x27];
+    u32 f40;
+    u8 pad44[0x1e];
+    u8 f62;
+    u8 pad63[8];
+    u8 f6b;
+    u8 pad6c[0xc];
+    u32 g0 : 6;
+    u32 g6 : 1;
+    u32 g7 : 1;
+} T;
+
+typedef struct { u32 a, b, c; } V3;
+typedef struct { u8 pad[0x70]; T *t[0x1c]; } Tab;
+
+extern const V3 data_0211a9e0;
+extern Tab gUiObjectRegistry;
+extern s32 UiObj_CallHandler(T *t, void *v);
+extern T *UiObj_StepPreorderCursor(T *t, T **out);
+
+#pragma opt_strength_reduction off
+void UiObj_DispatchInputToActiveTrees(u32 a)
+{
+    T *n;
+    V3 v = data_0211a9e0;
+    Tab *tb = &gUiObjectRegistry;
+    s32 i = 0;
+    T *o;
+    goto cond;
+body:
+    o = tb->t[i];
+    if (o == 0) goto next;
+    if (o->f4 != 0) return;
+    if (o->f62 != 3) goto next;
+    if (o->g7 == 0 && o->f6b == a) {
+        UiObj_CallHandler(o, &v);
+    }
+    if (o->f18 == 0) goto next;
+    for (;;) {
+        o = UiObj_StepPreorderCursor(o, &n);
+        if (o == 0) break;
+        if (n == 0) continue;
+        if (n->g7 == 0 && n->f6b == a) {
+            UiObj_CallHandler(n, &v);
+        }
+    }
+next:
+    i++;
+cond:
+    if (i < 0x1c) goto body;
+}
+#pragma opt_strength_reduction reset

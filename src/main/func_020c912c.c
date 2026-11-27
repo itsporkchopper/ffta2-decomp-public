@@ -8,8 +8,8 @@ extern u8 *func_020c2910(u8 *s, s32 a, s32 b);
 extern s32 abs(s32 v);
 extern void Array_SortGridIndicesByMode(u8 *s, s32 k, u32 n);
 extern void Array_GetSortedGridCoordinates(u8 *s, s32 i, u8 *r, u8 *q);
-extern s32 func_020c61e4(u8 *s, s32 a, s32 b);
-extern s32 func_020c610c(u8 *s, s32 a, s32 b, u8 *c, u8 *d);
+extern s32 Battle_ClassifyUnitAiTileReachability(u8 *s, s32 a, s32 b);
+extern s32 Battle_FindUnitReachableDestinationTowardTile(u8 *s, s32 a, s32 b, u8 *c, u8 *d);
 s32 func_020c912c(u8 *self, u32 id, u8 *out)
 {
     u8 *base;
@@ -61,7 +61,7 @@ cy:
     goto cd;
 bd:
     Array_GetSortedGridCoordinates(self, yy, &pr[1], &pr[0]);
-    r = func_020c61e4(self, pr[1], pr[0]);
+    r = Battle_ClassifyUnitAiTileReachability(self, pr[1], pr[0]);
     switch (r) {
     case 2:
         if (y == 0xff) return 0;
@@ -82,5 +82,5 @@ cd:
     if (y == 0xff) goto bd;
 ex:
     if (y == 0xff) return 0;
-    return func_020c610c(self, y, x, out, out + 1);
+    return Battle_FindUnitReachableDestinationTowardTile(self, y, x, out, out + 1);
 }

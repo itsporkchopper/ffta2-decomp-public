@@ -5,7 +5,7 @@ extern void MI_CpuFill8();
 extern BOOL func_020901dc();
 extern u8 Map_GetTileHeight();
 extern u32 Map_GetMaskedTileFlags();
-extern BOOL func_020902ec();
+extern BOOL Map_GetTileSlopeCodes();
 BOOL Map_GetTileInfo(O *o, s32 a, s32 b)
 {
     MI_CpuFill8(o, 0, 0xc);
@@ -18,7 +18,7 @@ BOOL Map_GetTileInfo(O *o, s32 a, s32 b)
     o->f1 = Map_GetTileHeight(a, b);
     o->f4 = Map_GetMaskedTileFlags(a, b);
     if (o->f4 & 0x40) {
-        func_020902ec(o->f8, a, b);
+        Map_GetTileSlopeCodes(o->f8, a, b);
     }
     return 1;
 }

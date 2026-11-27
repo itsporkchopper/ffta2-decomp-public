@@ -4,7 +4,7 @@ typedef struct { s16 a, b, c; } V3;
 
 extern void Map_GetTileSurfaceWorldPosition(s16 *, s16 *, s16 *, s32, s32);
 extern void Map_ProjectWorldPosition(s32, s32, s16 *, s32, s32, s32);
-extern s32 func_0208fb5c(V3 *);
+extern s32 Map_GetWorldPositionDepthOffsetThunk(V3 *);
 
 void Map_ProjectTileSurfacePosition(s32 a, s32 b, s16 *c, s32 d, u8 e)
 {
@@ -16,5 +16,5 @@ void Map_ProjectTileSurfacePosition(s32 a, s32 b, s16 *c, s32 d, u8 e)
     v.c = z;
     Map_ProjectWorldPosition(a, b, c, x, y, z);
     if (c == 0) return;
-    *c += func_0208fb5c(&v);
+    *c += Map_GetWorldPositionDepthOffsetThunk(&v);
 }

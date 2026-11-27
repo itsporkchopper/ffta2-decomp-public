@@ -5,7 +5,7 @@ extern void MI_CpuFill8(void *p, s32 v, u32 n);
 extern void *Battle_CalculateUnitGrowthAverage(s32 k);
 extern void *Unit_GetStockRecordCodeForGrowthAverage(void *p);
 extern u32 Unit_GetStockRecordItemAtIndex(void *p, s32 k);
-extern s32 func_020f1c18(u32 v, void *c);
+extern s32 Inventory_MatchesItemSelectionFilter(u32 v, void *c);
 extern u32 Inventory_BuildAvailableItemList(s32 n, void *out, void *c);
 
 static inline BOOL c1(void *unit)
@@ -45,7 +45,7 @@ u8 Unit_BuildAvailableItemList(void *unit, s32 itemCapacity, u16 *out, void *c)
     body:
         itemId = Unit_GetStockRecordItemAtIndex(stockRecordCode, k);
         if (cnt == itemCapacity) goto done;
-        if (func_020f1c18(itemId, c) != 0) {
+        if (Inventory_MatchesItemSelectionFilter(itemId, c) != 0) {
             if (out != 0) {
                 out[cnt] = itemId;
             }

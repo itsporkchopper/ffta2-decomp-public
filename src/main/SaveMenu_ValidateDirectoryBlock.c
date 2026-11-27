@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_0210cf6c(s32 a);
+extern void SaveMenu_SetEncodingSeed(s32 a);
 extern u32 SaveMenu_NextEncodingByte(void);
 extern u32 SaveMenu_CalculateBlockChecksum(void *p, u32 n);
 
@@ -11,7 +11,7 @@ BOOL SaveMenu_ValidateDirectoryBlock(u8 *p, s32 *err)
 {
     s32 i;
     if (err != 0) *err = 0;
-    func_0210cf6c(5);
+    SaveMenu_SetEncodingSeed(5);
     i = 0;
     goto c1;
 b1:

@@ -25,14 +25,14 @@ typedef struct { Pp *p; } Gp;
 typedef struct { u8 pad[8]; u8 d[2]; u8 pad2[2]; } C12;
 
 extern u8 *gMapControl;
-extern void *func_0208dde0(OO *, void *);
+extern void *Map_ConfigureTileHighlightTexture(OO *, void *);
 extern u8 *Map_GetTileByteGridCell(void *, u32, u32);
-extern void func_0208de6c(void *, void *, OO *, s32);
+extern void Map_ApplyTileHighlightPalette(void *, void *, OO *, s32);
 extern void MI_CpuFill8(void *, s32, s32);
 extern u8 Map_GetTileHeight(s32, s32);
 extern void Map_TileToWorldPosition(s16 *, s16 *, s16 *, s32, s32, s32);
 extern C12 *Map_GetCell(void *, u32, u32);
-extern s32 func_0208df08(S *, C12 *, s32);
+extern s32 Map_InitTileHighlightGeometry(S *, C12 *, s32);
 extern BOOL Map_IntersectsViewportRectangle(void *, void *);
 extern void Map_EmitMergedTileQuads(s32, S *, s32);
 
@@ -58,7 +58,7 @@ void Map_DrawVisibleTileGeometry(Hd *a0, void *b0)
     l_a = a0;
     l_b = b0;
     l_count = 0;
-    l_r = func_0208dde0(&o, l_a);
+    l_r = Map_ConfigureTileHighlightTexture(&o, l_a);
     if (l_r == 0) return;
     *(vu32 *)0x40004a8 = (o.f28 >> 3) | (o.f0c << 26) | (o.f10 << 30) | (o.f14 << 20)
         | (o.f18 << 23) | (o.f1c << 16) | (o.f20 << 18) | (o.f24 << 29);
@@ -73,14 +73,14 @@ xbody:
     np = Map_GetTileByteGridCell(l_a, x, y);
     if (np == 0) goto xnext;
     if (((N *)np)->lo == 0) goto xnext;
-    func_0208de6c(l_a, l_r, &o, ((N *)np)->lo);
+    Map_ApplyTileHighlightPalette(l_a, l_r, &o, ((N *)np)->lo);
     MI_CpuFill8(&s, 0, 0x30);
     s.f8 = 0x7fff;
     s.fa = 0x1f;
     ret = Map_GetTileHeight(x, y);
     Map_TileToWorldPosition(&av_, &bb_, &c_, x, ret, y);
     cp = Map_GetCell(l_b, x, y);
-    l_ret = func_0208df08(&s, cp, ((N *)np)->lo);
+    l_ret = Map_InitTileHighlightGeometry(&s, cp, ((N *)np)->lo);
     row = 0;
     goto rowcond;
 rowbody:

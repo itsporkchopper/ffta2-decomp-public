@@ -3,7 +3,7 @@
 typedef struct T { u8 pad[0xc]; void (*f0c)(u32); } T;
 typedef struct P { u8 pad[0xf]; u8 f0f; } P;
 
-extern void func_0208a404(void);
+extern void Scene_GetRuntimeTaskTable(void);
 extern u32 func_02093e18(void);
 extern s32 Obj_RunMessageChoicePrompt(T *t, u32 a);
 extern s32 func_0210cf04(void);
@@ -12,7 +12,7 @@ extern s32 func_0206f084(void);
 extern void func_02093e0c(u32 a);
 extern u32 *func_020bca7c(void);
 extern u8 *Battle_GetContext(void);
-extern void func_020bcea8(u32 a);
+extern void SaveData_UpdateSavedBattleSlotIndexForUnit(u32 a);
 extern void Map_GetViewPosition(s16 *a, s16 *b);
 extern void EventScript_SetSavedMapViewPosition(s32 a, s32 b);
 extern void func_02096050(void);
@@ -26,7 +26,7 @@ extern s32 SaveMenu_WriteSlotTwoWithResultMessage(T *t);
 extern void EventScript_ReleaseResourcesAndResetSelection(u32 a);
 extern void EventScript_LoadResourcesFromSavedSelection(u32 a);
 extern void EventScript_Enqueue(u32 a);
-extern P *func_020bcb88(void);
+extern P *SaveData_GetSceneLoadParameters(void);
 extern void EventAudio_PlayStream(u32 a, u32 b);
 
 s32 SaveMenu_RunSceneSaveSequence(T *t)
@@ -36,7 +36,7 @@ s32 SaveMenu_RunSceneSaveSequence(T *t)
     s32 r;
     u32 *p;
 
-    func_0208a404();
+    Scene_GetRuntimeTaskTable();
     r4 = func_02093e18();
     r = Obj_RunMessageChoicePrompt(t, 0x90bd);
     if (r != 0) return r;
@@ -51,7 +51,7 @@ s32 SaveMenu_RunSceneSaveSequence(T *t)
     func_02093e0c(0x28);
     p = func_020bca7c();
     *p |= 0x200;
-    func_020bcea8(*(u32 *)(Battle_GetContext() + 0xc918));
+    SaveData_UpdateSavedBattleSlotIndexForUnit(*(u32 *)(Battle_GetContext() + 0xc918));
     Map_GetViewPosition(&pr[1], &pr[0]);
     EventScript_SetSavedMapViewPosition(pr[1], pr[0]);
     func_02096050();
@@ -81,7 +81,7 @@ s32 SaveMenu_RunSceneSaveSequence(T *t)
     } else {
         func_02093e0c(r4);
         t->f0c(1);
-        EventAudio_PlayStream(func_020bcb88()->f0f, 0x64);
+        EventAudio_PlayStream(SaveData_GetSceneLoadParameters()->f0f, 0x64);
     }
     return r;
 }

@@ -9,7 +9,7 @@ extern u32 Unit_GetProperty(u32, s32);
 extern void MenuGraphics_QueueUnitResourceTransfers(P *);
 extern u32 G2S_GetBG2ScrPtr(void);
 extern void MI_CpuCopy8(void *, u32, s32);
-extern void func_020bd0cc(u32);
+extern void Unit_AppendIndexToSavedByteList(u32);
 static inline BOOL t1(u32 a) { return (Unit_GetProperty(a, 8) & 1) != 0; }
 static inline BOOL t4(u32 a) { return (Unit_GetProperty(a, 8) & 4) != 0; }
 #pragma opt_strength_reduction off
@@ -63,7 +63,7 @@ body:
         MI_CpuCopy8(m[2], G2S_GetBG2ScrPtr() + (data_02130510.f76e * 5 + 0xc1) * 2, 8);
         MI_CpuCopy8(m[3], G2S_GetBG2ScrPtr() + (data_02130510.f76e * 5 + 0xe1) * 2, 8);
         MI_CpuCopy8(m[4], G2S_GetBG2ScrPtr() + (data_02130510.f76e * 5 + 0x101) * 2, 8);
-        func_020bd0cc(a);
+        Unit_AppendIndexToSavedByteList(a);
         data_02130510.f76e++;
         return;
     }

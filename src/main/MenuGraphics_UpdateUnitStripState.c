@@ -33,9 +33,9 @@ extern void Sound_PlayMenuEffect(s32);
 extern void MenuGraphics_ShiftUnitStripEntries(u32, void *, s32);
 extern void MenuGraphics_UpdateUnitAnimationAndPalettes(void);
 extern void MenuGraphics_EnableUnitAnimationAdvance(void);
-extern void func_020a5a88(void);
+extern void MenuGraphics_RefreshUnitStripFlagBits(void);
 extern void MenuGraphics_ClearStatusTextObject(void);
-extern void func_020a6b64(s32);
+extern void MenuGraphics_ResetStatusTextCache(s32);
 extern u32 MenuGraphics_FindUnitResourceSlot(u32);
 extern u32 MenuGraphics_FindUnitResourceBufferIndex(u32);
 extern void MenuGraphics_ResetUnitResourceSlot(u32);
@@ -188,7 +188,7 @@ c2:
             data_02130510.f6bc = 1;
             data_02130510.f1b0 = 1;
             MenuGraphics_EnableUnitAnimationAdvance();
-            func_020a5a88();
+            MenuGraphics_RefreshUnitStripFlagBits();
             goto L1;
         }
         data_02130510.fb11 = 1;
@@ -216,7 +216,7 @@ c3b:
         if (h == data_02130510.e[4].key) {
             data_02130510.fb1 = 0;
             MenuGraphics_ClearStatusTextObject();
-            func_020a6b64(0);
+            MenuGraphics_ResetStatusTextCache(0);
             data_02130510.fb2 = 0;
         }
         j++;
@@ -304,7 +304,7 @@ c3f:
             data_02130510.f1c0 = 0x2000;
             data_02130510.f1c4 = 0x200;
         }
-        func_020a5a88();
+        MenuGraphics_RefreshUnitStripFlagBits();
         return;
     case 4:
         res4 = 1;

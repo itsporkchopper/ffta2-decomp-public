@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern u8 *func_020bcb88(void);
+extern u8 *SaveData_GetSceneLoadParameters(void);
 
 u16 EventScript_GetSelectedMapId(void)
 {
-    return *(u16 *)(func_020bcb88() + 0xa);
+    return *(u16 *)(SaveData_GetSceneLoadParameters() + 0xa);
 }

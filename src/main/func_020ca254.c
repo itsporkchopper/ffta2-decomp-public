@@ -12,7 +12,7 @@ extern u32 Unit_GetBattleSlotProperty(void *, s32);
 extern u8 *Battle_GetContext(void);
 extern void *UnitActor_FindByUnit(void *, void *);
 extern s32 func_02045f50(void *, void *, void *, s32, s32, s32, s32, s32, s32);
-extern s32 func_020c09ec(void *, u32, u32, u32);
+extern s32 Battle_IsActorTileAllowedBySearchAndObjects(void *, u32, u32, u32);
 
 #pragma opt_lifetimes off
 s32 func_020ca254(A *a, s32 b, s32 c, s32 d, s32 e)
@@ -50,7 +50,7 @@ ibody:
     j = 0;
     goto jcond;
 jbody:
-    if (func_020c09ec(w, q[i][0], q[i][1], h) != 0) return 1;
+    if (Battle_IsActorTileAllowedBySearchAndObjects(w, q[i][0], q[i][1], h) != 0) return 1;
     j++;
 jcond:
     if (j < cnt) goto jbody;

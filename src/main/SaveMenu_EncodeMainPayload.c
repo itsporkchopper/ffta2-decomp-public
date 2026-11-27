@@ -5,7 +5,7 @@ typedef struct { u32 a; u16 b; u8 c; } H;
 extern u32 Rand_NextU32(u32 a, void *b, u32 c);
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 extern u32 SaveMenu_CalculateBlockChecksum(void *p, u32 n);
-extern void func_0210cf6c(s32 a);
+extern void SaveMenu_SetEncodingSeed(s32 a);
 extern u32 SaveMenu_NextEncodingByte(void);
 
 void SaveMenu_EncodeMainPayload(u8 *p, void *src)
@@ -18,7 +18,7 @@ void SaveMenu_EncodeMainPayload(u8 *p, void *src)
     h->c = Rand_NextU32(0, src, 2);
     MI_CpuCopy8(src, p + 8, 0x3400);
     h->a = SaveMenu_CalculateBlockChecksum(p, 0x3408);
-    func_0210cf6c((s8)h->c);
+    SaveMenu_SetEncodingSeed((s8)h->c);
     q = p + 8;
     i = 0;
     goto c;

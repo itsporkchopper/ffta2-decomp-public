@@ -11,7 +11,7 @@ extern s32 Unit_GetFootprintTiles(u8 *buf, u32 a, u32 b, u32 c);
 extern u32 Unit_GetNthWeapon(u32 a, u32 b);
 extern s32 func_02045f50(u8 *buf, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, s32 g, s32 h);
 extern s32 func_020c0300(u32 a, u32 b, u32 x, u32 y);
-extern s32 func_020c09ec(u8 *q, u32 x, u32 y, u32 n);
+extern s32 Battle_IsActorTileAllowedBySearchAndObjects(u8 *q, u32 x, u32 y, u32 n);
 extern s32 Unit_FootprintIntersectsTileList(u8 *p, s32 n, u32 a);
 extern O *Battle_FindAiAbilityUnitRecord(S *s, u32 a, u32 b);
 extern s32 func_020c0df0(S *s, u32 a, u32 b, O *o);
@@ -105,7 +105,7 @@ jb:
 ib:
     p2 = &((Pr *)base1)[i];
     if (func_020c0300(s->f0, a, ((Pr *)base1)[i].x, p2->y) == 0) goto inext;
-    if (func_020c09ec(q, p2->x, p2->y, lim) == 0) goto inext;
+    if (Battle_IsActorTileAllowedBySearchAndObjects(q, p2->x, p2->y, lim) == 0) goto inext;
     r7 = Battle_ScoreAiAbilityFootprint(s, base0 + 0x10c00, m, a, p2->x, p2->y, s->f0);
     if (r7 == 0) goto inext;
     if (r7 > 0xff) r7 = 0xff;

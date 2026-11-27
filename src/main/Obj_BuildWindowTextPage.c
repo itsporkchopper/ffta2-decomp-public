@@ -38,7 +38,7 @@ extern void Text_Copy(void *a, void *b);
 extern s32 TextObject_CreateWithGlyphUpload(void *p);
 extern s32 TextObject_CreateWithLinearGlyphUpload(void *p);
 extern void TextObject_SetAllGlyphPaletteOffsetsById(s32 id, s32 v);
-extern void func_0204ca68(s32 id, s32 i, s32 d);
+extern void TextObject_OffsetGlyphXPositionsById(s32 id, s32 i, s32 d);
 extern void TextObject_SetIdArrayPosition(void *ids, s32 n, s32 x, s32 y);
 extern void TextObject_TranslateIdArray(void *ids, s32 n, s32 x, s32 y);
 extern void HitRects_Add(void *handle, void *rect, u32 flag);
@@ -326,7 +326,7 @@ inner_exit:
         if (e->kind != 12 && e->kind != 13) goto other;
         if (e->x != 0) {
             s32 n;
-            func_0204ca68(((IdSlot *)(y->p0 + i2c * 2))->id, e->b2b, e->x);
+            TextObject_OffsetGlyphXPositionsById(((IdSlot *)(y->p0 + i2c * 2))->id, e->b2b, e->x);
             n = j;
             goto shift1_cond;
         shift1_body:
@@ -339,7 +339,7 @@ inner_exit:
         } else other: if (e->kind == 15 && e->x != 0) {
             s32 n;
             if (e->x == 1) {
-                func_0204ca68(((IdSlot *)(y->p0 + i2c * 2))->id, e->b2b, 6);
+                TextObject_OffsetGlyphXPositionsById(((IdSlot *)(y->p0 + i2c * 2))->id, e->b2b, 6);
             }
             n = j;
             goto shift2_cond;

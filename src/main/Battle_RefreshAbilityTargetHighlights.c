@@ -1,6 +1,6 @@
 #include "types.h"
 extern u8 *AbilityData_GetRecord(s32 a);
-extern void func_02090640(void);
+extern void Map_ClearAllTileHighlightCodes(void);
 extern void UnitActor_ResetLinkedListColors(void *a);
 extern s32 func_020456c8(s32 a);
 extern s32 func_020c37a8(s32 a);
@@ -9,12 +9,12 @@ extern s32 func_02045f50(void *buf, s32 a, s32 b, s32 c, s32 d, u8 e, u8 f, s8 g
 extern void *Mem_AllocHeap5(s32 n);
 extern s32 Battle_GetUnitTileHighlightCode(s32 a);
 extern void Map_SetTileHighlightCode(u32 a, u32 b, u32 c);
-extern void func_02072368(void *buf, s32 n, s32 a, s32 b, void *g);
+extern void Battle_DimInvalidAbilityTargetActors(void *buf, s32 n, s32 a, s32 b, void *g);
 extern void Mem_Free(void *p);
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
 #pragma opt_common_subs off
-extern void func_02090550(s32 a);
+extern void Map_SetTileHighlightDrawingEnabled(s32 a);
 s32 Battle_RefreshAbilityTargetHighlights(u8 *g0, s32 a0, s32 b0, s32 c0, u8 e, u8 f, s8 h, s8 k, s32 d)
 {
     s32 a = a0;
@@ -27,7 +27,7 @@ s32 Battle_RefreshAbilityTargetHighlights(u8 *g0, s32 a0, s32 b0, s32 c0, u8 e, 
     s32 i;
     u8 *buf;
     info = AbilityData_GetRecord(c);
-    func_02090640();
+    Map_ClearAllTileHighlightCodes();
     UnitActor_ResetLinkedListColors(g + 0x1b8 + 0x9c00);
     if (func_020456c8(c) != 0) {
         if (func_020c37a8(a) != 0) return 1;
@@ -49,8 +49,8 @@ body:
     i++;
 cond:
     if (i < n) goto body;
-    func_02072368(buf, n, c, a, g);
+    Battle_DimInvalidAbilityTargetActors(buf, n, c, a, g);
     Mem_Free(buf);
-    func_02090550(1);
+    Map_SetTileHighlightDrawingEnabled(1);
     return 1;
 }

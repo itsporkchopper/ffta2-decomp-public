@@ -10,7 +10,7 @@ extern u32 Pad_GetRepeat(void);
 extern s32 MapCursor_HasPositionSnapshotChanged(void);
 extern void MapCursor_GetPositionSnapshot(u8 *x, u8 *y);
 extern Q *UnitActorManager_FindActorCoveringTile(s32 a, s32 x, s32 y);
-extern void func_020479fc(s32 a, s32 b);
+extern void Battle_SetUnitWindowSelectionFromUnit(s32 a, s32 b);
 extern s32 MenuGraphics_GetSelectedUnit(void);
 extern void Battle_PositionCursorAtUnit(s32 a, s32 b, s32 c);
 extern void MenuGraphics_RequestUnitStripScroll(s32 a);
@@ -37,7 +37,7 @@ s32 Battle_UpdateUnitSelectionFromInput(s32 a, s32 b, s32 c, s32 unused, s32 d)
             p = UnitActorManager_FindActorCoveringTile(a, xy[1], xy[0]);
             if (p != 0) r = p->fc;
             else r = 0;
-            func_020479fc(r, 1);
+            Battle_SetUnitWindowSelectionFromUnit(r, 1);
             return r;
         }
         return b;

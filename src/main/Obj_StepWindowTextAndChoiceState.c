@@ -33,8 +33,8 @@ extern void Obj_SetCurrentById(s32 n);
 extern void HitRects_Register(s32 h);
 extern void HitRects_Unregister(s32 h);
 extern void func_0204ea78(O *o, s32 v);
-extern s32 func_0204a934(void);
-extern void func_0204a944(s32 v);
+extern s32 Text_GetWindowResumeRequest(void);
+extern void Text_SetWindowResumeRequest(s32 v);
 
 s32 Obj_StepWindowTextAndChoiceState(M *pp)
 {
@@ -173,10 +173,10 @@ s32 Obj_StepWindowTextAndChoiceState(M *pp)
         break;
     case 8:
     s8:
-        if (func_0204a934() != 0) {
+        if (Text_GetWindowResumeRequest() != 0) {
             fl = 1;
             p->state = fl;
-            func_0204a944(0);
+            Text_SetWindowResumeRequest(0);
             goto l1;
         }
         break;

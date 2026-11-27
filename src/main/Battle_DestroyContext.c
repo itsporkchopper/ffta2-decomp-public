@@ -13,7 +13,7 @@ extern void SpriteResource_FreeCache(void *p);
 extern void func_020924d0(void);
 extern void BattleCalc_Release(void *p);
 extern void Battle_ClearMapObjects(void);
-extern void func_0206ed84(void);
+extern void BattleVisual_ReleaseDisplayRuntime(void);
 extern void Battle_ClearArrowFrameAndInstances(void);
 #define F(o) (*(u32 *)(gBattleControl.p + (o)))
 void Battle_DestroyContext(void)
@@ -39,7 +39,7 @@ void Battle_DestroyContext(void)
         func_020924d0();
         BattleCalc_Release(gBattleControl.p + 0xc46c);
         Battle_ClearMapObjects();
-        func_0206ed84();
+        BattleVisual_ReleaseDisplayRuntime();
         Battle_ClearArrowFrameAndInstances();
         Mem_Free(gBattleControl.p);
     }

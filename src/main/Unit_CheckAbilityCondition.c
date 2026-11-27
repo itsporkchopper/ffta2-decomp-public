@@ -6,7 +6,7 @@ typedef struct {
 } P;
 
 extern s32 Unit_IsOnTileWithFlags(void *w, u32 v);
-extern P *func_020bcb88(void *w);
+extern P *SaveData_GetSceneLoadParameters(void *w);
 extern u32 Unit_GetProperty(void *w, s32 id);
 extern s32 Unit_TestFlagSafe(void *w, u32 v);
 extern u32 Battle_CountUnitsByDataGroup(u32 v);
@@ -50,7 +50,7 @@ s32 Unit_CheckAbilityCondition(void *unit, s32 conditionCode, s32 flag, s32 z)
         break;
     case 2:
         {
-            P *p = func_020bcb88(unit);
+            P *p = SaveData_GetSceneLoadParameters(unit);
             if (flag == 0) return 1;
             r = (val == p->b5);
         }

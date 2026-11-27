@@ -5,7 +5,7 @@ typedef struct { u8 pad[0xc0]; P *fc0; } B;
 extern u32 UnitActor_GetUnit(B *b);
 extern u32 Unit_GetBattleSlotProperty(u32 a, u32 b);
 extern s32 Array_ContainsBytePair(u32 c, u32 d, u32 e, u32 f);
-extern s32 func_020c09ec(B *b, u32 j, u32 i, u16 n);
+extern s32 Battle_IsActorTileAllowedBySearchAndObjects(B *b, u32 j, u32 i, u16 n);
 s32 func_020c0b90(A *a, B *b, u32 c, u32 d)
 {
     u32 v = Unit_GetBattleSlotProperty(UnitActor_GetUnit(b), 0x34);
@@ -21,7 +21,7 @@ ob:
     goto ic;
 ib:
     if (Array_ContainsBytePair(c, d, j, i) == 0) {
-        if (func_020c09ec(b, j, i, v) != 0) return 1;
+        if (Battle_IsActorTileAllowedBySearchAndObjects(b, j, i, v) != 0) return 1;
     }
     j++;
 ic:

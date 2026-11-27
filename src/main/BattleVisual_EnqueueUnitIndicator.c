@@ -2,7 +2,7 @@
 typedef struct N { struct N *next; u8 p[0x10]; float f14; float f18; u8 p2[0x14]; u8 f30; } N;
 typedef struct M { struct M *next; u32 f4; u32 f8; u32 fc; u8 f10, f11; u16 f12; s16 f14; u8 f16; u8 p17; u16 f18, f1a, f1c; } M;
 typedef struct { u8 p[0x6ac]; N *f6ac; M *f6b0; M *f6b4; } G;
-extern M *func_020eee24(G *);
+extern M *BattleVisual_AcquireIndicatorQueueEntry(G *);
 extern M *List_Append(M *, M *);
 extern s32 abs(s32);
 #pragma opt_propagation off
@@ -14,7 +14,7 @@ void BattleVisual_EnqueueUnitIndicator(G *g, u16 *b, u32 c, u32 d, u8 s1, u8 s2)
     u32 n;
     N *p;
     s32 v;
-    e = func_020eee24(g);
+    e = BattleVisual_AcquireIndicatorQueueEntry(g);
     *(Pt *)&e->f18 = *(Pt *)b;
     e->f1c = b[2];
     e->f11 = s1;

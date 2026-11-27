@@ -76,10 +76,10 @@ extern s32 Pad_GetRepeat(void);
 extern R *Obj_GetListFrameTextureRects(Q **o, s32 mode);
 extern void Obj_InitBaseState(O *o);
 extern s32 Obj_ConfigureListWindowTitleGraphics(O *o, A *a);
-extern void func_02055088(O *o, A *a, u8 *b, s32 c);
-extern void func_020552a8(O *o, A *a);
-extern void func_02054fa8(O *o, s32 i);
-extern void func_02055018(O *o, s32 i);
+extern void Obj_CalculateListWindowWidth(O *o, A *a, u8 *b, s32 c);
+extern void Obj_ConfigureListWindowHeightAndPlacement(O *o, A *a);
+extern void Obj_FlipListFramePieceHorizontal(O *o, s32 i);
+extern void Obj_FlipListFramePieceVertical(O *o, s32 i);
 extern s32 Obj_GetWindowPaletteIndex(void);
 extern s32 UiTexture_GetPaletteAddress(R *r, s32 v);
 extern void Obj_SetUpdateEnabled(O *o, s32 v);
@@ -168,9 +168,9 @@ cx:
         s32 c = Obj_ConfigureListWindowTitleGraphics(o, a);
         o->f8 = gObjManager.list->id;
         o->fc = 2;
-        func_02055088(o, a, b, c);
+        Obj_CalculateListWindowWidth(o, a, b, c);
     }
-    func_020552a8(o, a);
+    Obj_ConfigureListWindowHeightAndPlacement(o, a);
     LB(1, i) {
         o->e[i].b0 = 1;
         o->e[i].b3 = QW(p20[i]);
@@ -303,7 +303,7 @@ cj:
         o->g[i].w24 = y;
     } LE(11, i, i++, i < 2)
     if (a->f10 == 0 && a->f8 == 2) {
-        LB(12, j) { func_02054fa8(o, j); } LE(12, j, j++, j < 9)
+        LB(12, j) { Obj_FlipListFramePieceHorizontal(o, j); } LE(12, j, j++, j < 9)
         LB(13, i) {
             s32 *w = (s32 *)((u8 *)o + i * 4);
             s32 t;
@@ -313,12 +313,12 @@ cj:
         } LE(13, i, i++, i < 4)
     }
     if (o->f684 == 2) {
-        func_02054fa8(o, 2);
-        func_02054fa8(o, 5);
-        func_02054fa8(o, 8);
-        func_02055018(o, 6);
-        func_02055018(o, 7);
-        func_02055018(o, 8);
+        Obj_FlipListFramePieceHorizontal(o, 2);
+        Obj_FlipListFramePieceHorizontal(o, 5);
+        Obj_FlipListFramePieceHorizontal(o, 8);
+        Obj_FlipListFramePieceVertical(o, 6);
+        Obj_FlipListFramePieceVertical(o, 7);
+        Obj_FlipListFramePieceVertical(o, 8);
     }
     o->f180 = r->b6;
     o->f184 = r->b10;

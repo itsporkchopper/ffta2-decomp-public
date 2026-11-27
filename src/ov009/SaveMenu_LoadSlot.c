@@ -30,7 +30,7 @@ extern s32 SaveMenu_SelectSlot(C *c, s32 a, s32 b);
 extern void Text_SetPrimaryArgument(s32 a);
 extern s32 Obj_RunMessagePromptAndCompareChoice(void *, u32, u32, u32, u32, u32);
 extern u32 SaveMenu_OpenMessageWindow(C *c, u32 a, u32 b);
-extern s32 func_0210d52c(C *c, void *buf, void *p);
+extern s32 SaveMenu_ReadDirectoryBlocks(C *c, void *buf, void *p);
 extern void SaveMenu_CloseAndHandleSlotReadError(C *c, u32 *p, s32 idx, u32 flag);
 extern s32 SaveMenu_GetLatestDirectoryIndex(void *buf);
 extern s32 SaveMenu_ValidateDirectoryBlock(void *e, u32 a);
@@ -71,7 +71,7 @@ u32 SaveMenu_LoadSlot(C *c)
         c->cb(8);
         gSaveMenu->w2c = 1;
         local = SaveMenu_OpenMessageWindow(c, 0xcb89, 0x40);
-        if (func_0210d52c(c, &buf, gSaveMenuBackupLockId) == 1) {
+        if (SaveMenu_ReadDirectoryBlocks(c, &buf, gSaveMenuBackupLockId) == 1) {
             SaveMenu_CloseAndHandleSlotReadError(c, &local, idx, 1);
             return 0;
         }

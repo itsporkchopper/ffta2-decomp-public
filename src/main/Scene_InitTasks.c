@@ -12,7 +12,7 @@ extern void WorldMapMini_RunScene(void);
 extern void SaveMenu_RunScene(void);
 extern void Title_RunScene(void);
 extern void Scene_UpdateTask(void);
-extern void func_0201f1e4(void);
+extern void Scene_UpdateFadesAndPlayTimeTask(void);
 extern void Sound_UpdateTask(void);
 extern void MenuGraphics_RunSceneTaskDispatcher(void);
 extern void System_InitializeBackupAndCartridgeState(void);
@@ -35,7 +35,7 @@ void Scene_InitTasks(void)
     Scene_RegisterTask(9, Title_RunScene, 0x2000);
     System_InitializeBackupAndCartridgeState();
     Task_Create(0, Scene_UpdateTask, 0, 1);
-    Task_Create(0, func_0201f1e4, 0, 0x401);
+    Task_Create(0, Scene_UpdateFadesAndPlayTimeTask, 0, 0x401);
     Task_Create(0, Sound_UpdateTask, 0, 0x403);
     Task_Create(0, MenuGraphics_RunSceneTaskDispatcher, 0x1000, 0xa4);
 }

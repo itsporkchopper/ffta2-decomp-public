@@ -26,7 +26,7 @@ extern void *Mem_AllocByCategory(u32, u32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern u8 *EfxAux_ReadColorCurve(void *, u8 *);
 extern u8 *EfxAux_ReadVectorCurve(void *, u8 *);
-extern u8 *func_02021d04(void *, u8 *);
+extern u8 *EfxAux_ReadScalarTrack(void *, u8 *);
 extern u32 func_02036aac(u32, u32, u32);
 
 #pragma opt_strength_reduction off
@@ -75,7 +75,7 @@ Obj *EfxAux_ParseResource(u8 *src, u32 flag)
     b2:
         src = EfxAux_ReadVectorCurve(o->f8 + i * 0x34, src);
         src = EfxAux_ReadVectorCurve(o->fc + i * 0x34, src);
-        src = func_02021d04(o->f10 + i * 16, src);
+        src = EfxAux_ReadScalarTrack(o->f10 + i * 16, src);
         src = EfxAux_ReadColorCurve(o->f14 + i * 0x44, src);
         o->f18[i] = *src - 1;
         src++;

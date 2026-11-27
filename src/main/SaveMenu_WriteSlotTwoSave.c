@@ -6,7 +6,7 @@ typedef struct R { u8 pad0[4]; s32 f4; u8 pad8[0x24]; E e[1]; } R;
 
 extern s32 SaveMenu_AllocateWorkBufferAndProbeBackup(u32 *p);
 extern u8 *SaveMenu_GetWorkBuffer(void);
-extern s32 func_0210d52c(T *t, u8 *b, u32 *p);
+extern s32 SaveMenu_ReadDirectoryBlocks(T *t, u8 *b, u32 *p);
 extern s32 SaveMenu_GetLatestDirectoryIndex(u8 *b);
 extern s32 SaveMenu_ValidateDirectoryBlock(R *r, u32 *o);
 extern void SaveMenu_InitializeDirectoryBlock(R *r, s32 a, s32 b);
@@ -39,7 +39,7 @@ s32 SaveMenu_WriteSlotTwoSave(T *t, u32 *p)
 
     if (SaveMenu_AllocateWorkBufferAndProbeBackup(p) == 0) return 1;
     r8 = SaveMenu_GetWorkBuffer();
-    if (func_0210d52c(t, r8, p) == 1) return 1;
+    if (SaveMenu_ReadDirectoryBlocks(t, r8, p) == 1) return 1;
     r6 = 0;
     r5 = SaveMenu_GetLatestDirectoryIndex(r8);
     r7 = (R *)(r8 + r5 * 0xdc);

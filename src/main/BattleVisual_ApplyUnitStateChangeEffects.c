@@ -9,7 +9,7 @@ extern void UnitActor_QueueScaledAnimationSwitchByUnit(s32, s32, s32);
 extern void *Battle_GetContext(void);
 extern void UnitActor_QueueStateAnimationByUnit(void *, s32, s32);
 extern void UnitActor_SetPaletteDesaturationEnabledByUnit(s32, s32);
-extern void func_0206ec8c(s32, s32);
+extern void UnitActor_ConfigureVisibilityAndAlphaByUnit(s32, s32);
 extern void UnitActor_SetAlphaByUnit(s32, s32);
 extern void UnitActor_SetVisibleByUnit(s32, s32);
 extern u32 Unit_GetBattleSlotProperty(s32, s32);
@@ -39,7 +39,7 @@ s32 BattleVisual_ApplyUnitStateChangeEffects(u8 *g, s32 a1, s32 a2, s32 a3, s32 
             o[1] = 1;
         }
         if (BitArray_Test(a4, 0xe) != 0) {
-            func_0206ec8c(a1, 0);
+            UnitActor_ConfigureVisibilityAndAlphaByUnit(a1, 0);
             UnitActor_SetAlphaByUnit(a1, 0x1f);
             UnitActor_SetVisibleByUnit(a1, 1);
         }

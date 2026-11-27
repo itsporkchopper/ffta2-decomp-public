@@ -6,7 +6,7 @@ extern void SaveData_InitializeMetadataText(void);
 extern void func_020ef3f8(void);
 extern void Auction_InitializeAssignedBiddersFromTable(void);
 extern void func_020cabcc(void);
-extern void func_02106de4(void);
+extern void ItemMenu_InitializeItemListingFlags(void);
 
 void Setup_InitializeRuntimeDefaults(void)
 {
@@ -16,5 +16,5 @@ void Setup_InitializeRuntimeDefaults(void)
     func_020ef3f8();
     Auction_InitializeAssignedBiddersFromTable();
     func_020cabcc();
-    func_02106de4();
+    ItemMenu_InitializeItemListingFlags();
 }

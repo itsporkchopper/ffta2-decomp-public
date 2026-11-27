@@ -1,6 +1,6 @@
 #include "types.h"
 extern s32 EventAudio_GetPlayer(u32);
-extern u8 *func_020bcb88(void);
+extern u8 *SaveData_GetSceneLoadParameters(void);
 extern void Sound_UnloadCommonBanks(u32);
 extern s32 EventAudio_LoadMidi(u32);
 extern void EventAudio_SetPlayer(u32, s32);
@@ -12,7 +12,7 @@ s32 EventScript_OpLoadMidi(u32 *o, u32 p)
     s32 t;
     r4 = EventAudio_GetPlayer(0);
     p = ((u8 *)p)[2];
-    g = func_020bcb88();
+    g = SaveData_GetSceneLoadParameters();
     if (r4 != 0) return 0x10;
     if (p == 0xff) p = g[0xe];
     if (p == 0x11) Sound_UnloadCommonBanks(7);

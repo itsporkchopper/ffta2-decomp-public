@@ -31,7 +31,7 @@ extern void ScriptVm_PushArguments(u32 a, const void *b, ...);
 extern s32 ScriptVm_CallFunction(u32 a, s32 b, s32 c);
 extern s32 Battle_UpdateUnitSelectionFromInput(void *p, s32 a, s32 b, u32 c, s32 d);
 extern void UnitActorManager_UpdateActorVisualStates(void *p);
-extern void func_020ef2f8(u32 v);
+extern void BattleVisual_UpdateActiveDisplaysAndIndicatorQueues(u32 v);
 extern void SpriteAnim_UpdateAll(void *p);
 extern void UnitActorManager_StepFrameSequences(void *p);
 extern const u8 data_0211c434[], data_0211c438[], data_0211c43c[];
@@ -93,7 +93,7 @@ void Battle_UpdateRuntimeTask(void)
         }
     }
     UnitActorManager_UpdateActorVisualStates(PTR(0x9db8));
-    if (U32(0xc924) != 0) func_020ef2f8(U32(0xc924));
+    if (U32(0xc924) != 0) BattleVisual_UpdateActiveDisplaysAndIndicatorQueues(U32(0xc924));
     SpriteAnim_UpdateAll(PTR(0x3dec));
     UnitActorManager_StepFrameSequences(PTR(0xc3e0));
 }

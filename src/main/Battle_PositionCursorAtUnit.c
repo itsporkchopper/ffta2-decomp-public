@@ -8,7 +8,7 @@ typedef struct P {
 extern s32 MapCursor_GetMode(void);
 extern void func_020a0798(s32 a);
 extern s32 Unit_GetProperty(s32 a, s32 b);
-extern void func_020479fc(s32 a, s32 b);
+extern void Battle_SetUnitWindowSelectionFromUnit(s32 a, s32 b);
 extern u8 *UnitActor_FindByUnit(s32 a, s32 b);
 extern s32 Unit_GetBattleSlotProperty(s32 a, s32 b);
 extern void Map_WorldToTilePositionVector(u8 *out, u8 *in);
@@ -24,7 +24,7 @@ void Battle_PositionCursorAtUnit(s32 a, s32 id, s32 c)
     s = MapCursor_GetMode();
     func_020a0798(0);
     Unit_GetProperty(id, 1);
-    func_020479fc(id, x);
+    Battle_SetUnitWindowSelectionFromUnit(id, x);
     p = UnitActor_FindByUnit(a, id);
     if (p == 0) {
         x = (u8)Unit_GetBattleSlotProperty(id, 0x2e);

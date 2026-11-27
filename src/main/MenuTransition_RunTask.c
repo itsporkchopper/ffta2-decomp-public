@@ -30,7 +30,7 @@ extern void MenuTransition_StartItemView(void);
 extern void MenuTransition_RestoreMenuAfterItemView(void);
 extern void MenuTransition_RestoreMenuAfterItemInfoResourcesRelease(void);
 extern s32 func_020abb44(void);
-extern s32 func_020ebcf8(void);
+extern s32 MenuGraphics_IsSubScreenMenuTaskReady(void);
 extern void ItemInfo_StartItemViewTask(void);
 extern void ItemInfo_StopItemView(void);
 extern s32 ItemInfo_IsReady(void);
@@ -93,7 +93,7 @@ c3:
         ItemInfo_StopItemView();
         Bg_ConfigureSubLayout(2);
         MenuGraphics_StartSceneTask();
-        WAIT_Z(func_020ebcf8);
+        WAIT_Z(MenuGraphics_IsSubScreenMenuTaskReady);
         break;
     case 7:
         ItemInfo_StopItemView();
@@ -117,7 +117,7 @@ c3:
         p->cb(1);
         Bg_ConfigureSubLayout(2);
         MenuGraphics_StartSceneTask();
-        WAIT_Z(func_020ebcf8);
+        WAIT_Z(MenuGraphics_IsSubScreenMenuTaskReady);
         break;
     case 10:
         MenuGraphics_StopSceneTask();
@@ -129,7 +129,7 @@ c3:
         Shop_StopSubDisplayPreview();
         Bg_ConfigureSubLayout(2);
         MenuGraphics_StartSceneTask();
-        WAIT_Z(func_020ebcf8);
+        WAIT_Z(MenuGraphics_IsSubScreenMenuTaskReady);
         break;
     case 12:
         Shop_StopSubDisplayPreview();

@@ -16,7 +16,7 @@ typedef struct {
 
 extern s32 SaveMenu_AllocateWorkBufferAndProbeBackup(void *a);
 extern void *SaveMenu_GetWorkBuffer(void);
-extern s32 func_0210d52c(void *a, void *b, void *c);
+extern s32 SaveMenu_ReadDirectoryBlocks(void *a, void *b, void *c);
 extern s32 SaveMenu_GetLatestDirectoryIndex(void *a);
 extern s32 SaveMenu_ValidateDirectoryBlock(void *a, u32 b);
 extern s32 SaveMenu_FindSlotPayloadIndex(void *a, u32 b);
@@ -34,7 +34,7 @@ u32 Title_CheckLinkedSavePayloads(void *scene, void *ioState)
         return 1;
     }
     saveWorkBuffer = SaveMenu_GetWorkBuffer();
-    if (func_0210d52c(scene, saveWorkBuffer, ioState) == 1) {
+    if (SaveMenu_ReadDirectoryBlocks(scene, saveWorkBuffer, ioState) == 1) {
         return 1;
     }
     directory = (TitleSaveDirectoryAccess *)saveWorkBuffer + SaveMenu_GetLatestDirectoryIndex(saveWorkBuffer);

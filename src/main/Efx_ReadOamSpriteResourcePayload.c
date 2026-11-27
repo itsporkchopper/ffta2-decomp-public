@@ -16,7 +16,7 @@ typedef struct {
     s32 f20;
 } S;
 
-extern void func_02041a68(S *s);
+extern void Efx_ReleaseOamSpriteResourcePayload(S *s);
 extern void MI_CpuCopy8(u8 *src, void *dst, u32 n);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void *Mem_AllocByCategory(u32 n, u32 b);
@@ -38,7 +38,7 @@ u8 *Efx_ReadOamSpriteResourcePayload(S *s, u8 *p)
     E *e;
     u8 *it;
     u32 n;
-    func_02041a68(s);
+    Efx_ReleaseOamSpriteResourcePayload(s);
     MI_CpuCopy8(p, &s->f10, 1);
     c = p + 1;
     s->f14 = Mem_AllocByCategory(s->f10 << 3, 0);

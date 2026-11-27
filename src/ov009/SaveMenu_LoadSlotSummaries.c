@@ -30,7 +30,7 @@ typedef struct {
 extern G *gSaveMenu;
 extern u8 gSaveMenuBackupLockId[];
 
-extern s32 func_0210d52c(C *c, void *buf, void *p);
+extern s32 SaveMenu_ReadDirectoryBlocks(C *c, void *buf, void *p);
 extern s32 SaveMenu_GetLatestDirectoryIndex(void *buf);
 extern s32 SaveMenu_ValidateDirectoryBlock(void *e, s32 *out);
 extern s32 SaveMenu_FindSlotPayloadIndex(void *e, s32 a);
@@ -59,7 +59,7 @@ b1:
     i++;
 c1:
     if (i < 3) goto b1;
-    if (func_0210d52c(self, e, gSaveMenuBackupLockId) == 1) {
+    if (SaveMenu_ReadDirectoryBlocks(self, e, gSaveMenuBackupLockId) == 1) {
         gSaveMenu->w20 = 0;
         gSaveMenu->w1c = 1;
         *out = 4;

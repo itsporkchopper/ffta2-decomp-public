@@ -14,7 +14,7 @@ extern void UiObj_ShowTree(void *);
 extern void LineStepper_StepYMajor(void *);
 extern u8 *func_020bd270(void);
 extern void func_020bd2fc(s32);
-extern void func_020bd290(s32);
+extern void SaveData_AdjustChargeAmountClamped(s32);
 extern void UiWindow_PlayNumericAdjustmentSound(void *);
 extern void UiObj_RequestDestroy(void *);
 extern void ResourceLoad_RequestDestroy(void *);
@@ -132,7 +132,7 @@ s32 UiWindow_HandleNumericWindowMessage(O *o, u32 *m) {
                 case 2:
                     {
                         u32 v = *(u16 *)(func_020bd270() + 0x25e0);
-                        func_020bd290(o->f94 - v);
+                        SaveData_AdjustChargeAmountClamped(o->f94 - v);
                     }
                     break;
                 default:

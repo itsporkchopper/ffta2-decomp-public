@@ -39,7 +39,7 @@ extern void UnitActor_GetTilePosition(O *o, u8 *x, u8 *y);
 extern s32 Dir_FromDelta(s32 a, s32 b);
 extern void UnitActor_QueueTurnByUnit(s32 a, s32 b, s32 c);
 extern s32 UnitActor_IsQueueEmptyByUnit(u8 *a, s32 b);
-extern s32 func_020607ac(s32 a, O *b);
+extern s32 UnitActorManager_StepActorMovement(s32 a, O *b);
 extern s32 Map_GetSurfaceHeightAtWorldPosition(s32 a, s32 b);
 extern void Map_ProjectWorldPositionVector(s16 *out, s16 *in);
 extern void Quaternion_InitializeLookAtInterpolation(s32 *p, V3 *a, V3 *b, s32 c, s32 d);
@@ -74,7 +74,7 @@ void UnitActor_RunMovementWithCameraTracking(s32 a, O *b, u8 *c, s32 d, E *e)
     st = 0;
     for (;;) {
         b->f88 = (u32)c;
-        r7 = func_020607ac(a, b);
+        r7 = UnitActorManager_StepActorMovement(a, b);
         b->f88 = 0;
         t0 = b->h30;
         w.sc = b->h32;

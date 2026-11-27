@@ -13,7 +13,7 @@ typedef struct {
 
 extern struct { Node *p0; void *p4; Node *p8; Obj *pc; } data_02127cfc;
 extern const s8 data_0211bebc[];
-extern void func_02022b14(void *, Node *, s32, s32);
+extern void EfxAux_DrawPlaybackNode(void *, Node *, s32, s32);
 
 #pragma opt_lifetimes off
 void EfxAux_DrawSharedPlaybackLists(void)
@@ -25,14 +25,14 @@ void EfxAux_DrawSharedPlaybackLists(void)
     n = data_02127cfc.p8;
     goto c1;
 b1:
-    func_02022b14(data_02127cfc.pc, n, data_0211bebc[n->f8], 1);
+    EfxAux_DrawPlaybackNode(data_02127cfc.pc, n, data_0211bebc[n->f8], 1);
     n = n->next;
 c1:
     if (n != 0) goto b1;
     n = data_02127cfc.p0;
     goto c2;
 b2:
-    func_02022b14(data_02127cfc.p4, n, 0, 0);
+    EfxAux_DrawPlaybackNode(data_02127cfc.p4, n, 0, 0);
     n = n->next;
 c2:
     if (n != 0) goto b2;

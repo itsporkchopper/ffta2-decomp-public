@@ -10,8 +10,8 @@ extern u32 Unit_GetBattleSlotProperty(void *, s32);
 extern void *Battle_GetDirectionTowardFilteredUnitOrRandom(void *);
 extern void Battle_QueueAiUnitTurn(void *, void *);
 extern u32 BattleSlot_GetProperty(u32, s32);
-extern u32 func_020c09ec(T *, u32, u32, u32);
-extern E *func_02082a50(u8 *);
+extern u32 Battle_IsActorTileAllowedBySearchAndObjects(T *, u32, u32, u32);
+extern E *Battle_FindFreeActionCommand(u8 *);
 extern void Battle_AppendActionCommand(u8 *, E *);
 
 #pragma opt_lifetimes off
@@ -34,9 +34,9 @@ u32 Battle_RequestAiUnitMoveOrTurn(void **o, u32 x, u32 y)
     if (((T *)t)->fc0 == 0) {
         id = 0;
     } else {
-        id = func_020c09ec((T *)t, x, y, (u16)BattleSlot_GetProperty(id, 0x34));
+        id = Battle_IsActorTileAllowedBySearchAndObjects((T *)t, x, y, (u16)BattleSlot_GetProperty(id, 0x34));
         if (id != 0) {
-            e = func_02082a50(Battle_GetContext());
+            e = Battle_FindFreeActionCommand(Battle_GetContext());
             e->f1b |= 1;
             Battle_AppendActionCommand(Battle_GetContext(), e);
             e->f10 = 0x40000000;

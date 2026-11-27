@@ -1,0 +1,32 @@
+#include "types.h"
+typedef struct { u8 pad[0xc]; void (*f0c)(s32 a); } V;
+extern const char data_0211c57c[];
+extern void ScriptVm_ReadArguments(void *, const char *, ...);
+extern u8 *Battle_GetContext(void);
+extern s32 MenuGraphics_BeginUnitStripExit(void);
+extern s32 func_020ac100(void);
+extern void UnitSelection_WaitUntilIdle(u32 a);
+extern void func_020894f8(s32 a);
+s32 ScriptBuiltin_RequestUnitStripVisibilityAndWait(void *self)
+{
+    s32 a;
+    s32 t;
+    ScriptVm_ReadArguments(self, data_0211c57c, &a);
+    t = 1;
+    if (a == 0) {
+    w:
+        if (MenuGraphics_BeginUnitStripExit() == 0) {
+            ((V *)*(u32 *)(Battle_GetContext() + 0xc000 + 0x90c))->f0c(t);
+            goto w;
+        }
+        UnitSelection_WaitUntilIdle(*(u32 *)(Battle_GetContext() + 0xc000 + 0x90c));
+        func_020894f8(0);
+    } else {
+    w2:
+        if (func_020ac100() == 0) {
+            ((V *)*(u32 *)(Battle_GetContext() + 0xc000 + 0x90c))->f0c(t);
+            goto w2;
+        }
+    }
+    return 2;
+}

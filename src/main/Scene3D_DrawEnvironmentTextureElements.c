@@ -41,7 +41,7 @@ extern void Graphics_SetMapRelativeViewMatrix(s32, s32, s32, s32);
 extern u32 UiTexture_GetPaletteAddress(Pt *, s32);
 extern Sp *UiTexture_GetRect(Pt *, u32);
 extern s32 Map_HasActiveRectangleCutouts(void);
-extern void *func_02090f8c(void);
+extern void *Map_GetActiveRectangleCutouts(void);
 extern s32 Map_GetRectangleCutoutCount(void);
 extern u32 Color_ModulateBgr555WithRgba(Cr *, u32);
 extern Q *Graphics_SubtractRectsFromTexturedColorQuad(Q *, void *, s32, Q *);
@@ -221,7 +221,7 @@ sdone:
         void *rc;
         s32 cnt;
         o = out;
-        rc = func_02090f8c();
+        rc = Map_GetActiveRectangleCutouts();
         cnt = Map_GetRectangleCutoutCount();
         oe = Graphics_SubtractRectsFromTexturedColorQuad(&q, rc, cnt, o);
         if (oe != o) {

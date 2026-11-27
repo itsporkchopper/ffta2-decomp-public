@@ -11,7 +11,7 @@ extern struct { u32 p0; u32 p4; Node *p8; u32 pc; } data_02127cfc;
 extern u8 data_02127d04[];
 extern void DList_Remove(Node *, u8 *);
 extern void Mem_FreeAny(Node *);
-extern void func_02022eec(void);
+extern void EfxAux_ReleaseTilePlaybackListAndBuffers(void);
 
 void EfxAux_RemoveSharedPlaybackNodeByKey(u32 key)
 {
@@ -32,5 +32,5 @@ c:
     if (n != 0) goto b;
 e:
     if (data_02127cfc.p8 != 0) return;
-    func_02022eec();
+    EfxAux_ReleaseTilePlaybackListAndBuffers();
 }

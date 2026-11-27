@@ -36,7 +36,7 @@ extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
 extern void UiObj_ShowTree(void *o);
 extern s32 Stub_ReturnZero(void *o, s32 a);
 extern s32 UiWindow_IsRequestReadyToAdvance(u32 a);
-extern s32 func_020fd3bc(O *o);
+extern s32 UiWindow_PollSegmentedTextAdvance(O *o);
 extern s32 UiWindow_AdvanceSegmentedTextPage(O *o);
 extern void UiSequence_RequestAdvance(u32 a);
 extern s32 UiWindow_IsRequestComplete(u32 a);
@@ -94,7 +94,7 @@ s32 UiWindow_HandleSegmentedTextSequenceHost(O *o, M *m)
             if (UiWindow_IsRequestReadyToAdvance(o->f120) != 0) o->b7c = 4;
             break;
         case 4:
-            if (func_020fd3bc(o) != 0) {
+            if (UiWindow_PollSegmentedTextAdvance(o) != 0) {
                 if (UiWindow_AdvanceSegmentedTextPage(o) == 0) {
                     UiSequence_RequestAdvance(o->f120);
                     o->b7c = 5;

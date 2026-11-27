@@ -17,9 +17,9 @@ extern void EfxMap_Init(void);
 extern void Rand_SeedLcg(u32);
 extern void EfxAudio_InitArchiveCache(void);
 extern void func_02026ea0(u32);
-extern void func_020d6c9c(u32);
+extern void EfxElement_SetSceneOffsetScale(u32);
 extern void Mem_ResetAllocMode(void);
-extern void func_02036c9c(void);
+extern void Efx_ResetTextureResourceHeapSelection(void);
 
 void Efx_InitializeSceneRuntime(void)
 {
@@ -36,12 +36,12 @@ void Efx_InitializeSceneRuntime(void)
     EfxAudio_InitArchiveCache();
     data_02128308.b34 = 0x1f;
     func_02026ea0(0);
-    func_020d6c9c(0x1000);
+    EfxElement_SetSceneOffsetScale(0x1000);
     data_02128300 = 0;
     d = (vu16 *)0x4000060;
     *d = (*d & ~0x3000) | 4;
     *(vu16 *)0x4000340 = 0;
     *d = (*d & ~0x3000) | 8;
     Mem_ResetAllocMode();
-    func_02036c9c();
+    Efx_ResetTextureResourceHeapSelection();
 }

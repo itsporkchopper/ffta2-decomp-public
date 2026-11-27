@@ -23,7 +23,7 @@ extern s32 Scene_GetSubmode(void);
 extern void Mem_SetAllocMode(u32);
 extern void func_02036c8c(u32);
 extern void EfxCommon_LoadDefaultResources(void);
-extern void func_02036c9c(void);
+extern void Efx_ResetTextureResourceHeapSelection(void);
 extern void Mem_ResetAllocMode(void);
 extern void EfxCommon_LoadWorldMapResources(void);
 extern void EfxCommon_LoadAuctionResources(void);
@@ -54,7 +54,7 @@ cond:
         Mem_SetAllocMode(2);
         func_02036c8c(0);
         EfxCommon_LoadDefaultResources();
-        func_02036c9c();
+        Efx_ResetTextureResourceHeapSelection();
         Mem_ResetAllocMode();
         return;
     }
@@ -70,7 +70,7 @@ cond:
         Mem_SetAllocMode(2);
         func_02036c8c(0);
         EfxCommon_LoadTitleResources();
-        func_02036c9c();
+        Efx_ResetTextureResourceHeapSelection();
         Mem_ResetAllocMode();
     }
 }

@@ -1,7 +1,7 @@
 #include "types.h"
 extern void func_0206d970(u32 a);
 extern void EventPath_Concatenate(u8 a, u8 b, u8 c);
-extern s32 func_02095470(u8 *a, u32 b, u8 c, s8 d, s32 e, s32 f, s32 g);
+extern s32 EventScript_QueueUnitMoveFromPath(u8 *a, u32 b, u8 c, s8 d, s32 e, s32 f, s32 g);
 #pragma opt_common_subs off
 s32 EventScript_OpConcatenatePathsAndQueueUnitMove(u8 *self, u8 *p) {
     s8 hi;
@@ -43,7 +43,7 @@ s32 EventScript_OpConcatenatePathsAndQueueUnitMove(u8 *self, u8 *p) {
     c2:
         if (lo >= hi) goto b2;
     }
-    { s32 g, e; g = ((p[4] >> 6) & 1) ? 1 : 0; e = ((p[4] >> 5) & 1) ? 1 : 0; r = func_02095470(self + 0x20, p[2], c, t, e, 0, g); }
+    { s32 g, e; g = ((p[4] >> 6) & 1) ? 1 : 0; e = ((p[4] >> 5) & 1) ? 1 : 0; r = EventScript_QueueUnitMoveFromPath(self + 0x20, p[2], c, t, e, 0, g); }
     if (r == 0) return 0x10;
     *(s32 *)(self + 8) = r;
     return 0x1d;

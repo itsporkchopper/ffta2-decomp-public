@@ -3,11 +3,11 @@ typedef struct { u8 pad[0x208]; s32 f208; } S;
 extern const char data_0211d3dc[];
 extern S *data_02131168;
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
-extern s32 func_020c61e4(void *, s32, s32);
+extern s32 Battle_ClassifyUnitAiTileReachability(void *, s32, s32);
 s32 ScriptBuiltin_ClassifyAiTileReachability(S *s)
 {
     s32 a, b;
     ScriptVm_ReadArguments(s, data_0211d3dc, &a, &b);
-    s->f208 = func_020c61e4(data_02131168, (u8)a, (u8)b);
+    s->f208 = Battle_ClassifyUnitAiTileReachability(data_02131168, (u8)a, (u8)b);
     return 2;
 }

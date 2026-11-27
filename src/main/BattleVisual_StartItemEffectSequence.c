@@ -11,7 +11,7 @@ extern void BattleVisual_GetEffectiveAbilityId(ItemEffectActionAccess *q);
 extern ItemEffectGateAccess *SystemData_GetAbilityVisualEntry(void);
 extern void Unit_GetTilePosition(u32 a, u8 *b, u8 *c);
 extern ItemEffectSoundAccess *BattleVisual_FindItemEffectResourceEntry(u32 a, u8 *b);
-extern void func_020d6c9c(u32 v);
+extern void EfxElement_SetSceneOffsetScale(u32 v);
 extern s32 func_02048b6c(u32 v);
 extern void EfxPool_StartMappedSequenceWithInitialData(void *a, s32 b, u32 c, void *d, u32 e, u32 f);
 extern s32 func_0207d4b4(u32 v);
@@ -33,8 +33,8 @@ void BattleVisual_StartItemEffectSequence(ItemEffectStateAccess *visualState, u3
     itemEffectEntry = BattleVisual_FindItemEffectResourceEntry(visualState->itemId, visualState->preparedResources + 0xc);
     if (itemEffectEntry == 0) return;
     if (visualDefinition->f16_4 == 0) return;
-    if (step->f4 & 0x2000) func_020d6c9c(0x4000);
-    else func_020d6c9c(0x1000);
+    if (step->f4 & 0x2000) EfxElement_SetSceneOffsetScale(0x4000);
+    else EfxElement_SetSceneOffsetScale(0x1000);
     EfxPool_StartMappedSequenceWithInitialData(itemEffectEntry->effectHandle, func_02048b6c(visualState->itemId) != 0 ? 6 : 4, referenceUnitSlot, &unitSlot, 1, 0);
     if (visualState->actionContext->f12_3 != 0) return;
     if (func_0207d4b4(visualState->itemId) == 0) {

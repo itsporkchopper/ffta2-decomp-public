@@ -5,13 +5,13 @@ typedef struct {
     u32 f : 1;
 } W;
 
-extern W *func_020bcacc(void);
+extern W *BattleMapObject_GetTileDataRecordPool(void);
 
 W *BattleMapObject_GetActiveTileDataByIndex(s32 i)
 {
     W *p;
 
-    p = func_020bcacc();
+    p = BattleMapObject_GetTileDataRecordPool();
     if (i < 0) {
         i = 0;
     } else if (i > 0x17) {

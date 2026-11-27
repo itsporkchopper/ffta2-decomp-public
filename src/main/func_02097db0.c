@@ -2,7 +2,7 @@
 
 extern u8 *BattleSlot_GetArray(void);
 extern void *BattleSlot_GetProperty(void *, s32);
-extern void func_02097bf0(void *);
+extern void Unit_MarkAdjacentTileFlagCodes(void *);
 
 void func_02097db0(void)
 {
@@ -10,7 +10,7 @@ void func_02097db0(void)
     s32 i = 0;
     goto cond;
 body:
-    func_02097bf0(BattleSlot_GetProperty(p, 0x4a));
+    Unit_MarkAdjacentTileFlagCodes(BattleSlot_GetProperty(p, 0x4a));
     i++;
     p += 0x48;
 cond:

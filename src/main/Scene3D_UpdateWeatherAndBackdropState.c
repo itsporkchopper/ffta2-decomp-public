@@ -28,9 +28,9 @@ extern void OS_SPrintf(u8 *, const char *);
 extern void *Map_QueueBackgroundReadByName(u8 *);
 extern s32 Map_PollPendingFileLoadsComplete(void);
 extern s32 Scene3D_PollWeatherAndBackdropLoads(G *);
-extern void func_020d3e28(G *);
+extern void Scene3D_SortEnvironmentGroups(G *);
 extern u8 *Scene3D_GetEnvironmentLayer(u32);
-extern void func_020d47f8(G *, Ee *);
+extern void Scene3D_StepWrappingBackgroundMotion(G *, Ee *);
 extern void Scene3D_UpdateBackgroundScaleOscillation(Ee *);
 
 void Scene3D_UpdateWeatherAndBackdropState(void)
@@ -90,7 +90,7 @@ void Scene3D_UpdateWeatherAndBackdropState(void)
         if (Scene3D_PollWeatherAndBackdropLoads(g) == 0) {
             return;
         }
-        func_020d3e28(data_021315e4);
+        Scene3D_SortEnvironmentGroups(data_021315e4);
         data_021315e4->f44 = 4;
         break;
     case 5:
@@ -110,7 +110,7 @@ void Scene3D_UpdateWeatherAndBackdropState(void)
     b:
         if (e->p28 != 0) {
             if (e->p28->fl.f0) {
-                func_020d47f8(data_021315e4, e);
+                Scene3D_StepWrappingBackgroundMotion(data_021315e4, e);
             }
             if (e->p28->fl.f1) {
                 Scene3D_UpdateBackgroundScaleOscillation(e);

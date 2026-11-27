@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern s32 gUiWindows[];
-extern void func_020dc5e4(void);
+extern void UiWindow_HandleSavedCounterAdjustmentMessage(void);
 extern void UiObj_Create(s32 a, s32 b, void *c, void *d);
 
 void func_020dfba4(s32 s)
@@ -10,5 +10,5 @@ void func_020dfba4(s32 s)
 
     if (gUiWindows[3] != 0) return;
     t.b = s;
-    UiObj_Create(0, 0x84, func_020dc5e4, &t);
+    UiObj_Create(0, 0x84, UiWindow_HandleSavedCounterAdjustmentMessage, &t);
 }

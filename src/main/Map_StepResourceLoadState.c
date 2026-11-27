@@ -36,10 +36,10 @@ extern s32 TransferQueue_QueueNextChunk();
 extern void OS_SPrintf(void *, void *, ...);
 extern s32 GraphicsTransferQueue_ContainsTransfer(s32, s32);
 extern void Mem_Free(void *);
-extern void func_0208bcf4(void *, u32);
+extern void Map_InitializeResourceSectionsAndAnimations(void *, u32);
 extern s32 Scene3D_InitializeEnvironmentContext(void *, u32, void *);
 extern s32 Scene3D_IsEnvironmentReadyToActivate(void);
-extern void func_0208bef0(void *, void *);
+extern void Map_InitializeTileBoundsAndHighlightGrid(void *, void *);
 extern void Map_FindInitialCursorTile(void *);
 extern void Scene3D_ActivateEnvironmentIfReady(void);
 
@@ -206,7 +206,7 @@ s32 Map_StepResourceLoadState(void)
         }
         break;
     case 12:
-        func_0208bcf4(gMapControl.p->f20, gMapControl.p->f1bc);
+        Map_InitializeResourceSectionsAndAnimations(gMapControl.p->f20, gMapControl.p->f1bc);
         gMapControl.p->f0 = 13;
         break;
     case 13:
@@ -222,7 +222,7 @@ s32 Map_StepResourceLoadState(void)
         }
         break;
     case 15:
-        func_0208bef0((u8 *)gMapControl.p + 0x10, gMapControl.p->ff4);
+        Map_InitializeTileBoundsAndHighlightGrid((u8 *)gMapControl.p + 0x10, gMapControl.p->ff4);
         Map_FindInitialCursorTile((u8 *)gMapControl.p + 7);
         if (gMapControl.p->fl.b5 != 0) Scene3D_ActivateEnvironmentIfReady();
         r4 = 1;

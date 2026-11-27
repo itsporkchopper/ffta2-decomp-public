@@ -4,8 +4,8 @@ extern u32 Array_SortGridIndicesByMode(void *o, s32 k, u32 n);
 extern u8 *Battle_GetContext(void);
 extern u8 *UnitActor_FindByUnit(u8 *p, u32 id);
 extern u32 Array_GetSortedGridCoordinates(void *o, s32 i, u8 *r, u8 *q);
-extern u32 func_020c09ec(u8 *h, u32 a, u32 b, u32 c);
-extern u32 func_020c610c(void *o, u32 a, u32 b, u8 *c, u8 *d);
+extern u32 Battle_IsActorTileAllowedBySearchAndObjects(u8 *h, u32 a, u32 b, u32 c);
+extern u32 Battle_FindUnitReachableDestinationTowardTile(void *o, u32 a, u32 b, u8 *c, u8 *d);
 s32 Battle_FindReachableSortedGridDestination(u32 *o, s32 k, s32 lim, u8 *out)
 {
     u8 *h;
@@ -28,13 +28,13 @@ s32 Battle_FindReachableSortedGridDestination(u32 *o, s32 k, s32 lim, u8 *out)
 bd:
     if (Array_GetSortedGridCoordinates(o, i, &a, &b) == 0) goto nx;
     if (lim >= 0) {
-        if (func_020c09ec(h, a, b, lm) == 0) goto nx;
+        if (Battle_IsActorTileAllowedBySearchAndObjects(h, a, b, lm) == 0) goto nx;
         if (x0 == a && y0 == b) return 0;
         out[0] = a;
         out[1] = b;
         return 1;
     } else {
-        if (func_020c610c(o, a, b, &c, &d) == 0) goto nx;
+        if (Battle_FindUnitReachableDestinationTowardTile(o, a, b, &c, &d) == 0) goto nx;
         if (x0 == c && y0 == d) return 0;
         out[0] = c;
         out[1] = d;

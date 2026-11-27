@@ -2,7 +2,7 @@
 
 typedef struct { u8 p[0x48]; u32 f48; } G;
 
-extern G *func_0208a404(void);
+extern G *Scene_GetRuntimeTaskTable(void);
 extern void SoftReset_SetInhibit(s32 a);
 extern void func_0201f698(s32 a);
 extern void SaveData_PausePlayTime(void);
@@ -22,7 +22,7 @@ void SaveWrite_Main(void *self)
     G *g;
     s32 h;
     s32 r;
-    g = func_0208a404();
+    g = Scene_GetRuntimeTaskTable();
     SoftReset_SetInhibit(1);
     func_0201f698(1);
     SaveData_PausePlayTime();

@@ -3,12 +3,12 @@ typedef struct { u8 p0[0x37]; u8 f37; } G;
 extern G gEventScriptState;
 typedef struct { u8 p0[0x10]; u8 f10; } Q;
 extern s32 SaveData_GetFlag(s32);
-extern Q *func_020bcb88(void);
+extern Q *SaveData_GetSceneLoadParameters(void);
 extern s32 Battle_CountUnitMatches(s32, s32, s32, s32);
 s32 func_02091c6c(s32 a)
 {
     u32 t;
-    Q *q = func_020bcb88();
+    Q *q = SaveData_GetSceneLoadParameters();
     t = 0;
     if (q != 0) t = q->f10;
     gEventScriptState.f37 = 0;

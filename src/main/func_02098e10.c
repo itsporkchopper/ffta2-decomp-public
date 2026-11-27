@@ -5,7 +5,7 @@ typedef struct { u32 p0 : 8; u32 f8 : 1; u32 p1 : 3; s32 f12 : 1; s32 f13 : 1; }
 extern s32 func_020bd260(void);
 extern s32 SaveData_GetByteVariable(s32);
 extern F *func_020bca7c(void);
-extern void func_020a9c48(s32, s32, u32, u32);
+extern void MenuGraphics_StartSubDisplaySetupTask(s32, s32, u32, u32);
 
 void func_02098e10(void)
 {
@@ -13,5 +13,5 @@ void func_02098e10(void)
     u16 y = SaveData_GetByteVariable(0x172) + 0x36b0;
     if (!func_020bca7c()->f13) x = 0;
     if (!func_020bca7c()->f12) y = 0;
-    func_020a9c48(0, func_020bca7c()->f8 != 0, y, x);
+    MenuGraphics_StartSubDisplaySetupTask(0, func_020bca7c()->f8 != 0, y, x);
 }

@@ -10,7 +10,7 @@ extern u8 *Msg_GetString(u16, u32, u32);
 extern void Text_Copy(u8 *, u8 *);
 extern s32 ItemData_IsWeapon(u32);
 extern void Text_Concat(u8 *, u8 *, u8 *);
-extern void func_0204adf8(u8 *, u8 *, u8 *);
+extern void Text_ConcatenateControlTerminatedStrings(u8 *, u8 *, u8 *);
 extern u32 Text_GetSizeWithTerminator(u8 *);
 extern u32 Text_GetLineLength(u8 *);
 extern u8 Text_MakeControlCode(u32);
@@ -54,7 +54,7 @@ void HelpWindow_FormatItemText(u8 *s, u32 id)
         n = Text_GetSizeWithTerminator(s) - 1;
         TAIL(s, n);
         if (rec->f12 != 0) {
-            func_0204adf8(s, s, Msg_GetString(rec->f12 + 0x46c4, 0, 0));
+            Text_ConcatenateControlTerminatedStrings(s, s, Msg_GetString(rec->f12 + 0x46c4, 0, 0));
             n = Text_GetSizeWithTerminator(s) - 1;
             TAIL(s, n);
         }
@@ -65,5 +65,5 @@ void HelpWindow_FormatItemText(u8 *s, u32 id)
     }
     t = Msg_GetString(id + 0x9858, 0, 0);
     len = Text_GetSizeWithTerminator(s);
-    if (len + Text_GetLineLength(t) <= 0xc8) func_0204adf8(s, s, t);
+    if (len + Text_GetLineLength(t) <= 0xc8) Text_ConcatenateControlTerminatedStrings(s, s, t);
 }

@@ -1,5 +1,5 @@
 #include "types.h"
-extern void func_020c00ec(s32);
+extern void BattleMenu_SetChoiceResult(s32);
 extern void func_020d3b2c(s32);
 extern void EventScript_RunIndexedProgramUntilYield(s32);
 extern s32 EventScript_GetQueueCount(void);
@@ -21,7 +21,7 @@ s32 func_02091de4(s32 a)
     r4 = 0;
     if (a <= 0) return 0;
     if (a <= 6) {
-        if (a == 1) func_020c00ec(0);
+        if (a == 1) BattleMenu_SetChoiceResult(0);
         func_020d3b2c(2);
         EventScript_RunIndexedProgramUntilYield(a - 1);
         if (EventScript_GetQueueCount() != 0) r4 = 1; else r4 = 0;

@@ -1,6 +1,6 @@
 #include "types.h"
 extern u32 Unit_TestFlag(u32, u32);
-extern void func_02064f50(u32, u32, u32);
+extern void Battle_GetDirectionTowardNearestFilteredUnitOrRandom(u32, u32, u32);
 extern s32 UnitList_CollectUnits(u32, u32, u32 *, u32);
 extern u32 Unit_GetProperty(u32, u32);
 extern u32 func_02062228(u32, u32);
@@ -13,7 +13,7 @@ void func_02064dcc(u32 a, s32 b, s32 c)
     s32 n, i;
     s32 dx, dy;
     if (Unit_TestFlag(a, 0x1d) != 0 || Unit_TestFlag(a, 0x1e) != 0) {
-        func_02064f50(a, b, c);
+        Battle_GetDirectionTowardNearestFilteredUnitOrRandom(a, b, c);
         return;
     }
     n = UnitList_CollectUnits(5, 0, buf, 0xc);
@@ -36,11 +36,11 @@ cond:
     if (i < n) goto body;
 done:
     if (found == 0) {
-        func_02064f50(a, b, c);
+        Battle_GetDirectionTowardNearestFilteredUnitOrRandom(a, b, c);
         return;
     }
     if (found == a) {
-        func_02064f50(a, b, c);
+        Battle_GetDirectionTowardNearestFilteredUnitOrRandom(a, b, c);
         return;
     }
     dx = (s8)((s8)Unit_GetBattleSlotProperty(found, 0x2e) - (s8)b);

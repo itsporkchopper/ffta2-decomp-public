@@ -10,7 +10,7 @@ extern u8 UnitActor_GetDirection(O *);
 extern u32 MapCursor_GetMode(void);
 extern void func_020a0798(u32);
 extern u32 UnitActor_GetUnit(O *);
-extern void func_020479fc(u32, u32);
+extern void Battle_SetUnitWindowSelectionFromUnit(u32, u32);
 extern void Battle_MoveCameraToUnitAndWait(u32, u32, u32, F *);
 extern BOOL func_020c37a8(u32);
 extern void UiTextPanel_Show(u32, u32, u32, u32);
@@ -18,9 +18,9 @@ extern void UiTextPanel_SetNormalBrightnessById(u32, u32);
 extern void BattleVisual_LoadDirectionCursorFrame(B *, F *);
 extern void Task_WaitForInputOrTimeout(F *, u32, u32, u32, u32);
 extern void UnitActor_GetTilePosition(O *, u8 *, u8 *);
-extern u8 func_02064f50(u32, u32, u32);
+extern u8 Battle_GetDirectionTowardNearestFilteredUnitOrRandom(u32, u32, u32);
 extern u8 func_02064dcc(u32, u32, u32);
-extern void func_02082ac4(u8 *);
+extern void Battle_RemoveFirstActionCommand(u8 *);
 extern u32 Pad_GetPressed(void);
 extern u32 Battle_ApplyDirectionTouchInput(u32, O *, u8 *, u8 *);
 extern void *func_020a0c74(void);
@@ -32,7 +32,7 @@ extern u8 *Unit_GetProperty(u32, u32);
 extern void UiTextPanel_HideGroup(u32);
 extern BOOL UnitActor_SwitchAnimation(u32, O *, u32, u32, u32, u32, u32);
 extern void SpriteFrame_FreeRuntimeAndClear(B *);
-extern void func_0209478c(u8 *);
+extern void Unit_SaveBattleSlotDirection(u8 *);
 u32 Battle_RunUnitDirectionSelection(u32 a, O *o, u32 c, u32 d, u32 e, F *f)
 {
     u8 *G;
@@ -46,7 +46,7 @@ u32 Battle_RunUnitDirectionSelection(u32 a, O *o, u32 c, u32 d, u32 e, F *f)
     if (o->f74 == 0) v10 = 1; else v10 = *(u16 *)(o->f74->p + 0x14a);
     v14 = MapCursor_GetMode();
     func_020a0798(0);
-    if (e) func_020479fc(UnitActor_GetUnit(o), 1);
+    if (e) Battle_SetUnitWindowSelectionFromUnit(UnitActor_GetUnit(o), 1);
     Battle_MoveCameraToUnitAndWait(a, UnitActor_GetUnit(o), c, f);
     if (!func_020c37a8(UnitActor_GetUnit(o))) {
         UiTextPanel_Show(0, 3, 0x23de, 0);
@@ -77,12 +77,12 @@ u32 Battle_RunUnitDirectionSelection(u32 a, O *o, u32 c, u32 d, u32 e, F *f)
             l.b20 = *(u8 *)(*(u32 *)(G + 0xc92c) + 0x1a);
             if (l.b20 == 0xff) {
                 UnitActor_GetTilePosition(o, &l.b1f, &l.b1e);
-                l.b20 = func_02064f50(UnitActor_GetUnit(o), l.b1f, l.b1e);
+                l.b20 = Battle_GetDirectionTowardNearestFilteredUnitOrRandom(UnitActor_GetUnit(o), l.b1f, l.b1e);
             } else if (l.b20 == 0xfe) {
                 UnitActor_GetTilePosition(o, &l.b1d, &l.b1c);
                 l.b20 = func_02064dcc(UnitActor_GetUnit(o), l.b1d, l.b1c);
             }
-            func_02082ac4(Battle_GetContext());
+            Battle_RemoveFirstActionCommand(Battle_GetContext());
         } else {
             r8 = Pad_GetPressed();
             if (!(r8 & 0xf0)) r7 = Battle_ApplyDirectionTouchInput(0, o, &l.b20, &l.b21);
@@ -119,7 +119,7 @@ dpad:
         if (r8 & 1) {
             if (func_020c37a8(UnitActor_GetUnit(o))) f->fn(0x10);
             Unit_GetProperty(UnitActor_GetUnit(o), 1)[10] = l.b20;
-            if (e) func_020479fc(0, 1);
+            if (e) Battle_SetUnitWindowSelectionFromUnit(0, 1);
             UiTextPanel_HideGroup(0);
             Sound_PlayMenuEffect(1);
             r4 = 1;
@@ -148,6 +148,6 @@ dpad:
     SpriteFrame_FreeRuntimeAndClear(&l.b);
     G = Battle_GetContext();
     G[0xc93c] = (s8)G[0xc93c] - 1;
-    if (r4) func_0209478c(Unit_GetProperty(UnitActor_GetUnit(o), 1));
+    if (r4) Unit_SaveBattleSlotDirection(Unit_GetProperty(UnitActor_GetUnit(o), 1));
     return r4;
 }

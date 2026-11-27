@@ -25,8 +25,8 @@ extern void UnitActor_QueueTurnByUnit(u32 a, u32 b, u32 c);
 extern void UiTextPanel_HideGroup(u32 a);
 extern u32 func_02071d24(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32 h, u32 i, u32 j, u32 k, u32 *l);
 extern u32 func_02074614(u32 a, u8 *b, u32 c, u8 *d, u32 *e, u32 s, u32 f, u32 g, u32 h, u32 i, u32 j, u32 l, u32 k);
-extern void func_02090640(void);
-extern void func_02090550(u32 a);
+extern void Map_ClearAllTileHighlightCodes(void);
+extern void Map_SetTileHighlightDrawingEnabled(u32 a);
 extern void SpriteFrame_FreeRuntimeAndClear(void *a);
 
 typedef struct { s8 x; s8 y; } Pr;
@@ -162,8 +162,8 @@ norm:
         (*(Vt **)(b + 0xc000 + 0x90c))->f(1);
     }
 out:
-    func_02090640();
-    func_02090550(0);
+    Map_ClearAllTileHighlightCodes();
+    Map_SetTileHighlightDrawingEnabled(0);
     *(u32 *)(b + 0xc000 + 0x920) = 0;
     SpriteFrame_FreeRuntimeAndClear(&xx);
     MapCursor_SetModeForAbility(t, (u16)*d, tk);

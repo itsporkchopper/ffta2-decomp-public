@@ -8,10 +8,10 @@ typedef struct { u8 p[0x20]; u32 bits; } R;
 typedef struct { u32 u; u8 b4; u8 b5; u8 b6[4]; u16 ha; u8 pc[0x70]; u16 h7c; } O;
 typedef struct { u32 w; u8 pad[0xc]; u32 f10; u8 p14[4]; u8 b18; u8 b19; } LN;
 typedef struct { u32 pad : 12; u32 b12 : 1; } BF;
-extern s32 func_020c3980(O *o, u32 id);
+extern s32 Battle_GetListedAiAbilityValue(O *o, u32 id);
 extern s32 Unit_CalculateAbilityCost(u32 u, u32 id);
 extern u8 *Battle_GetContext(void);
-extern T *func_02082a50(u8 *g);
+extern T *Battle_FindFreeActionCommand(u8 *g);
 extern void Battle_AppendActionCommand(u8 *g, T *t);
 extern s32 func_020470d0(u32 id);
 extern s32 func_02045f50(u8 *p, u32 u, s32 r, u32 id, s32 a, s32 b, s32 c, s32 d, s32 e);
@@ -24,7 +24,7 @@ extern s32 Unit_GetNthWeapon(u32 u, s32 v);
 extern u8 *Unit_GetProperty(u32 u, s32 v);
 extern s32 Unit_GetBattleSlotProperty(u32 u, s32 v);
 extern s32 Unit_FindAtTile(u32 a, u32 b);
-extern s32 func_020c965c(O *o, s32 n);
+extern s32 Battle_FindAiActionCandidateIndexByKey(O *o, s32 n);
 extern E *Battle_GetAiActionCandidateByIndex(O *o, s32 k);
 extern s32 Battle_FindNextAiActionCandidateForUnit(O *o, s32 k, s32 n);
 s32 Battle_QueueAiAbilityAction(O *o, u32 id, u32 x, u32 y)
@@ -32,14 +32,14 @@ s32 Battle_QueueAiAbilityAction(O *o, u32 id, u32 x, u32 y)
     s32 lo, v;
     T *t;
     u8 *p;
-    lo = func_020c3980(o, id);
+    lo = Battle_GetListedAiAbilityValue(o, id);
     v = Unit_CalculateAbilityCost(o->u, id);
     if (v != 0) {
         s32 s = o->h7c - v;
         if (s < 0) s = 0;
         o->h7c = s;
     }
-    t = func_02082a50(Battle_GetContext());
+    t = Battle_FindFreeActionCommand(Battle_GetContext());
     t->b1b |= 1;
     Battle_AppendActionCommand(Battle_GetContext(), t);
     t->f10 = 0x80000000;
@@ -105,7 +105,7 @@ s32 Battle_QueueAiAbilityAction(O *o, u32 id, u32 x, u32 y)
     b1:
         nb = Unit_FindAtTile(pp[i * 2], pp[i * 2 + 1]);
         if (nb == 0) goto n1;
-        k = func_020c965c(o, nb);
+        k = Battle_FindAiActionCandidateIndexByKey(o, nb);
         goto c2;
     b2:
         e = Battle_GetAiActionCandidateByIndex(o, k);

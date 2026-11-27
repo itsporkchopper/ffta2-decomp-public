@@ -6,7 +6,7 @@ extern void GraphicsTransferQueue_ProcessVBlank(void);
 extern void Wireless_TryBuildSendPacket(void);
 extern void Bg_ApplySubScrollRegisters(void);
 extern void DualScreen3D_SwapOnVBlank(void);
-extern void func_0201e1b8(void);
+extern void System_WakeThreadsOnVBlank(void);
 
 #pragma opt_propagation off
 void System_HandleVBlank(void)
@@ -21,5 +21,5 @@ void System_HandleVBlank(void)
     Bg_ApplySubScrollRegisters();
     DualScreen3D_SwapOnVBlank();
     ((u32 *)data_027e0000)[0xffe] |= 1;
-    func_0201e1b8();
+    System_WakeThreadsOnVBlank();
 }

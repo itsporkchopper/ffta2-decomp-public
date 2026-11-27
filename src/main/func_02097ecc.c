@@ -2,7 +2,7 @@
 
 typedef struct { u8 pad[4]; u16 h4; u8 pad2[7]; u8 bd; u8 be; } T;
 extern u32 Unit_GetProperty(void *, s32);
-extern void func_02097bf0(void *);
+extern void Unit_MarkAdjacentTileFlagCodes(void *);
 
 static inline BOOL z6(void *o) { return Unit_GetProperty(o, 6) == 0; }
 static inline BOOL t20(void *o) { return (Unit_GetProperty(o, 8) & 0x20) != 0; }
@@ -23,5 +23,5 @@ void func_02097ecc(void *a, u32 b, u32 c, u32 d)
     t->bd = b;
     t->be = c;
     t->h4 = d;
-    func_02097bf0(a);
+    Unit_MarkAdjacentTileFlagCodes(a);
 }

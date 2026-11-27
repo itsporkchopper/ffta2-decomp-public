@@ -1,9 +1,9 @@
 #include "types.h"
-extern u8 *func_020bcb88(void);
+extern u8 *SaveData_GetSceneLoadParameters(void);
 extern void EventAudio_PlayStream(u32, u32);
 s32 EventScript_OpPlayStream(void *o, u8 *p)
 {
-    u8 *g = func_020bcb88();
+    u8 *g = SaveData_GetSceneLoadParameters();
     u32 a = p[2];
     u32 b = p[3];
     if (a == 0xff) a = g[0xf];

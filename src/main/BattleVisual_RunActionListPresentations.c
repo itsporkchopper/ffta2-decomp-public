@@ -6,7 +6,7 @@ typedef struct { u32 pad : 17; u32 fl : 1; u32 pad2 : 6; u32 hi : 8; } R;
 extern N *func_0207b980(void *);
 extern N *func_0207b990(void *, N *);
 extern void BattleVisual_PlayUnitListEffectsAndClearFootprintObjects(S *, N *, T *);
-extern void func_02081af8(S *, N *, u32);
+extern void BattleVisual_RunActionListUnitEffects(S *, N *, u32);
 extern void BattleVisual_RunActionPresentation(S *, N *);
 extern u32 BattleMapObject_FindFirstEntryAtTile(void *, u32, u32);
 extern u32 BattleMapObject_UnlinkEntry(void *, u32);
@@ -30,7 +30,7 @@ body:
     BattleVisual_PlayUnitListEffectsAndClearFootprintObjects(self, n, self->f90c);
     goto tail;
 A:
-    func_02081af8(self, n, 0);
+    BattleVisual_RunActionListUnitEffects(self, n, 0);
     goto tail;
 L2:
     if (n->f35 == 0xa) {

@@ -15,14 +15,14 @@ typedef struct {
     u8 f24, f25, f26, f27, f28, f29, f2a, f2b, f2c, f2d;
 } S;
 extern u8 *func_020bca7c(void);
-extern D *func_020bcb88(void);
+extern D *SaveData_GetSceneLoadParameters(void);
 extern void func_020f5b60(void *, void *);
 extern void MI_CpuFill8(void *, u32, u32);
 void func_020bcae0(S *s) {
     u8 *base = func_020bca7c();
     D *d;
     if (s != 0) {
-        d = func_020bcb88();
+        d = SaveData_GetSceneLoadParameters();
         d->fc = s->f2b;
         d->fd = s->f2c;
         d->f8 = s->f22;

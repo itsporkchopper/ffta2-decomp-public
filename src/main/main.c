@@ -18,7 +18,7 @@ extern void Touch_Update(void);
 extern void Sleep_ProcessPendingRequest(void);
 extern void Task_RunAll(u32, u32);
 extern void SoftReset_Update(void);
-extern void func_0201e25c(u32);
+extern void Graphics_RequestSwapAndWaitForVBlankCount(u32);
 extern void System_HandleVBlank(void);
 extern u32 gFrameCounter;
 extern char abs_00000000[];
@@ -44,6 +44,6 @@ void main(void) {
         Task_RunAll(0, 0);
         SoftReset_Update();
         gFrameCounter++;
-        func_0201e25c(1);
+        Graphics_RequestSwapAndWaitForVBlankCount(1);
     }
 }

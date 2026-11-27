@@ -1,13 +1,13 @@
 #include "types.h"
 typedef struct { u32 a : 4; u32 b : 4; u32 c : 4; u32 d : 4; u32 e : 1; u32 f : 1; u32 g : 1; u32 h : 3; } W;
-extern W *func_020bcacc(void);
+extern W *BattleMapObject_GetTileDataRecordPool(void);
 extern s32 BattleMapObject_CompareGroupEntryIndices(W **, W **);
 extern void MATH_QSort(void *, u32, u32, void *, u32);
 #pragma opt_lifetimes off
 void BattleMapObject_ReindexGroupEntries(u32 idx)
 {
     W *ptrs[8];
-    W *w = func_020bcacc();
+    W *w = BattleMapObject_GetTileDataRecordPool();
     s32 i, n;
     n = i = 0;
     goto c1;

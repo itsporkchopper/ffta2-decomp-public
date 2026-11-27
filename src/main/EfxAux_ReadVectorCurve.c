@@ -7,12 +7,12 @@ typedef struct {
     u8 hi : 4;
 } O;
 
-extern u8 *func_02021dc4(void *, u8 *);
+extern u8 *EfxAux_ReadVectorComponentTrack(void *, u8 *);
 
 u8 *EfxAux_ReadVectorCurve(O *o, u8 *src)
 {
     o->mode = 2;
-    src = func_02021dc4(o, src);
-    src = func_02021dc4((u8 *)o + 0x10, src);
-    return func_02021dc4((u8 *)o + 0x20, src);
+    src = EfxAux_ReadVectorComponentTrack(o, src);
+    src = EfxAux_ReadVectorComponentTrack((u8 *)o + 0x10, src);
+    return EfxAux_ReadVectorComponentTrack((u8 *)o + 0x20, src);
 }

@@ -38,7 +38,7 @@ extern void *ResourceLoad_Start(void *a, s32 b, void *c);
 extern void ResourceLoad_RequestDestroy(void *p);
 extern s32 EventAudio_IsStreamActive(void);
 extern void AudioStream_FadeVolumePercent(s32 a, s32 b);
-extern void func_020dca44(void *o);
+extern void UiWindow_BuildBattleClearSequence(void *o);
 extern s32 AudioStream_GetVolumePercent(void);
 extern void AudioStream_RequestDrain(void);
 extern s32 AudioStream_IsDrainComplete(void);
@@ -73,7 +73,7 @@ u32 func_020dcb84(O *o, Msg *m)
         gUiWindows.f30 = o;
         break;
     case 7:
-        func_020dca44(o);
+        UiWindow_BuildBattleClearSequence(o);
         break;
     case 8:
         if (o->a != 0) {

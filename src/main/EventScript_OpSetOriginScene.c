@@ -4,7 +4,7 @@ extern void func_0206d970(s32);
 extern s32 EventScript_GetDefaultOriginSceneId(void);
 extern void EventScript_SetOriginSceneSelector(u32);
 extern void EventScript_SetOriginSceneId(s32);
-extern void func_020832e8(void);
+extern void Battle_StartActorResourceRefreshTask(void);
 extern void func_02083314(void);
 s32 EventScript_OpSetOriginScene(u32 *o, u8 *p)
 {
@@ -25,7 +25,7 @@ s32 EventScript_OpSetOriginScene(u32 *o, u8 *p)
     EventScript_SetOriginSceneSelector(p[2]);
     EventScript_SetOriginSceneId(r);
     if (r != 2) return 0x10;
-    func_020832e8();
+    Battle_StartActorResourceRefreshTask();
     o[7] = (u32)func_02083314;
     return 0x15;
 }

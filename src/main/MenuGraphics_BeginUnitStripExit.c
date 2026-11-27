@@ -9,7 +9,7 @@ extern s16 data_0211d2be[];
 extern u32 Unit_GetProperty(u32, s32);
 extern s32 FX_DivS32(s32, s32);
 extern void func_020a9190(void);
-extern void func_020a6b64(s32);
+extern void MenuGraphics_ResetStatusTextCache(s32);
 extern void func_020adc24(void);
 extern void MenuGraphics_ResetUnitAnimationAndRefreshStripTransfers(void);
 s32 MenuGraphics_BeginUnitStripExit(void) {
@@ -45,7 +45,7 @@ cond:
     data_02130510.f1c4 = 0x200;
     func_020a9190();
     data_02130510.b0 = 0;
-    func_020a6b64(0);
+    MenuGraphics_ResetStatusTextCache(0);
     data_02130510.b2 = 0;
     data_02130510.b1 = 0;
     data_02130510.b3 = 0;

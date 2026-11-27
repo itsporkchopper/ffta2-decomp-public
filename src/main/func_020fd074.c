@@ -39,7 +39,7 @@ typedef struct {
 extern const u8 data_0211b53c[];
 extern const u8 data_0211b4c4[];
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern s32 func_020fc46c(O *o);
+extern s32 UiWindow_FormatSegmentedTextPage(O *o);
 extern u32 UiWindow_CreateSegmentedTextRequest(W *w, u32 b);
 extern void *func_020e5238(u32 a, u32 b);
 extern void SndPlayer_Start(void *a, u32 b);
@@ -56,7 +56,7 @@ void func_020fd074(O *o, u32 b)
     w.b14 = 1;
     w.fc = 1;
     w.b10 = 0xf8;
-    if (func_020fc46c(o) != 0) {
+    if (UiWindow_FormatSegmentedTextPage(o) != 0) {
         w.f18 = (u32)o + 0xa0;
         w.f1c = o->b93;
     } else {

@@ -4,11 +4,11 @@ typedef struct { u16 b0 : 1; u16 r : 15; } W;
 typedef struct { s16 x; u16 b0 : 1; } V;
 typedef struct { s16 x, y; u16 f4, f6, f8; u8 fa, fb; u32 fc; V v[4][2]; } O;
 typedef struct { u8 lo : 4; u8 hi : 4; } N;
-extern s32 func_0208e32c(Q *);
+extern s32 Map_ConfigureCursorTileTexture(Q *);
 extern s32 Map_GetTileHeight(s32, s32);
 extern void Map_TileToWorldPosition(s16 *, s16 *, s16 *, s32, s32, s32);
 extern void *Map_GetCell(void *, s32, s32);
-extern s32 func_0208e3b8(O *, u8 *);
+extern s32 Map_InitCursorTileGeometry(O *, u8 *);
 extern void Map_EmitMergedTileQuads(s32, O *, s32);
 
 #pragma opt_strength_reduction off
@@ -25,7 +25,7 @@ void Map_DrawTileGeometry(u8 *a, void *b)
     u8 i;
     u8 j;
     s32 r6;
-    if (func_0208e32c(&q) == 0) return;
+    if (Map_ConfigureCursorTileTexture(&q) == 0) return;
     *(vu32 *)0x40004a8 = (q.f28 >> 3) | (q.f0c << 26) | (q.f10 << 30) | (q.f14 << 20) | (q.f18 << 23) | (q.f1c << 16) | (q.f20 << 18) | (q.f24 << 29);
     *(vu32 *)0x40004ac = q.f30 >> (4 - (q.f2c == 2));
     *(vu32 *)0x40004a4 = (q.f4 << 16) | ((q.f0 << 4) | 0xc0);
@@ -34,7 +34,7 @@ void Map_DrawTileGeometry(u8 *a, void *b)
     res = Map_GetTileHeight(a[0], r6);
     Map_TileToWorldPosition(&vc, &va, &v8, a[0], res, r6);
     r4 = (N *)Map_GetCell(b, a[0], a[1]);
-    res = func_0208e3b8(&o, (u8 *)r4);
+    res = Map_InitCursorTileGeometry(&o, (u8 *)r4);
     i = 0;
     goto c1;
 b1:

@@ -28,7 +28,7 @@ extern u32 Text_GetControlArgument(u8 *p);
 extern s32 Text_GetLineLength(u8 *s);
 extern u8 *Text_ResolveSubstitution(u32 a, s32 b);
 extern u32 FX_ModS32(u32 a, u32 b);
-extern void func_02056830(u8 *o, s32 a, s32 b, u8 *c);
+extern void Obj_InitializeTileTextTransferLayout(u8 *o, s32 a, s32 b, u8 *c);
 extern void Obj_BuildAndUploadTileTextGraphics(u8 *o, s32 a, s32 b, u8 *c, u32 d);
 extern void DList_Append(u8 *o, L *l);
 u32 Obj_CreateTileText(A *a)
@@ -123,7 +123,7 @@ idone:
 cond:
     if ((u32)(r6 - a->str) < Text_GetLineLength(a->str) + 1) goto body;
 end:
-    func_02056830(o, a->w0, a->w1, data_02129a28);
+    Obj_InitializeTileTextTransferLayout(o, a->w0, a->w1, data_02129a28);
     Obj_BuildAndUploadTileTextGraphics(o, a->w0, a->w1, data_02129a28, a->f20);
     DList_Append(o, gObjManager.list);
     gObjManager.list->id++;

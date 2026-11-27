@@ -2,7 +2,7 @@
 typedef struct { u8 p0[0x11]; u8 f11; } Q;
 extern s32 func_02091de4(s32);
 extern s32 func_02091c6c(s32);
-extern Q *func_020bcb88(void);
+extern Q *SaveData_GetSceneLoadParameters(void);
 extern s32 func_0209177c(void);
 extern void func_02091f30(void);
 s32 func_02091f4c(s32 a)
@@ -17,7 +17,7 @@ s32 func_02091f4c(s32 a)
     } else if (a != 0xe) goto fail;
     r = func_02091c6c(r);
     if (r != 0x10) goto fail;
-    q = func_020bcb88();
+    q = SaveData_GetSceneLoadParameters();
     if (func_0209177c() == 2 && q->f11 != 0) {
         func_02091f30();
         return 1;

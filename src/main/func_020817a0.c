@@ -18,7 +18,7 @@ extern s32 UnitActor_IsVisible(void);
 extern void UnitActor_GetRenderPositionByUnit(void *, void *);
 extern void Battle_StartFourPointCameraMove(s32, s32, s32);
 extern s32 Battle_GetCameraMoveState(void);
-extern void func_0208158c(void *, s32, s32, void *);
+extern void BattleVisual_RunUnitHideOrEffectSequence(void *, s32, s32, void *);
 extern s32 UnitActor_IsVisibleByUnit(void *);
 extern s32 UnitActor_GetAlphaByUnit(void *);
 extern void UnitActor_QueueFadeByUnit(void *, s32, s32);
@@ -70,10 +70,10 @@ c1:
     f = n->f18;
     switch (f & 0x7f) {
     case 0:
-        func_0208158c(n->f10, k, f | (sel != 0 ? 0x80 : 0), s->f90c);
+        BattleVisual_RunUnitHideOrEffectSequence(n->f10, k, f | (sel != 0 ? 0x80 : 0), s->f90c);
         break;
     case 1:
-        func_0208158c(n->f10, k, f | (sel != 0 ? 0x80 : 0), s->f90c);
+        BattleVisual_RunUnitHideOrEffectSequence(n->f10, k, f | (sel != 0 ? 0x80 : 0), s->f90c);
         break;
     case 2: {
         Q *q = UnitActor_FindByUnit((s32)s->f9db8, n->f10);

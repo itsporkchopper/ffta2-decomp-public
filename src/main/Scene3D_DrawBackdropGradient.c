@@ -28,7 +28,7 @@ extern void Map_GetViewBounds(s16 *);
 extern void Graphics_SetMapRelativeViewMatrix(s32, s32, s32, s32);
 extern s32 _s32_div_f(s32, s32);
 extern s32 Map_HasActiveRectangleCutouts(void);
-extern void *func_02090f8c(void);
+extern void *Map_GetActiveRectangleCutouts(void);
 extern s32 Map_GetRectangleCutoutCount(void);
 extern u16 Color_ModulateBgr555WithRgba(Cr *, u32);
 extern Q *Graphics_SubtractRectsFromColorQuad(Q *, void *, s32, Q *);
@@ -217,7 +217,7 @@ ob:
     q.s[7] = ya;
     c3 = col;
     o = out;
-    rc2 = func_02090f8c();
+    rc2 = Map_GetActiveRectangleCutouts();
     oe = Graphics_SubtractRectsFromColorQuad(&q, rc2, Map_GetRectangleCutoutCount(), out);
     W(0x4000500, 1);
     if (oe != out) {
@@ -248,7 +248,7 @@ ob:
         q.s[3] = xr;
         q.s[7] = sy;
         o = out;
-        rc2 = func_02090f8c();
+        rc2 = Map_GetActiveRectangleCutouts();
         oe = Graphics_SubtractRectsFromColorQuad(&q, rc2, Map_GetRectangleCutoutCount(), out);
         if (oe != out) {
             do {
@@ -280,7 +280,7 @@ ob:
         q.s[3] = xr;
         q.s[7] = yb;
         o = out;
-        rc2 = func_02090f8c();
+        rc2 = Map_GetActiveRectangleCutouts();
         oe = Graphics_SubtractRectsFromColorQuad(&q, rc2, Map_GetRectangleCutoutCount(), out);
         if (oe != out) {
             do {

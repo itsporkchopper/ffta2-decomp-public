@@ -3,7 +3,7 @@
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 func_0210d03c(u32 a, u32 b, void *c, u32 d, u32 e);
 extern u32 SaveMenu_CalculateBlockChecksum(void *p, u32 n);
-extern void func_0210cf6c(s32 a);
+extern void SaveMenu_SetEncodingSeed(s32 a);
 extern u32 SaveMenu_NextEncodingByte(void);
 
 #pragma opt_strength_reduction off
@@ -14,7 +14,7 @@ s32 SaveMenu_ReadAndDecodeSecondaryPayload(u32 a, u32 idx, u8 *buf, u32 d)
     u32 sum;
     MI_CpuFill8(buf, 0, 0x1608);
     if (func_0210d03c(a, d, buf, 0x1608, idx * 0x1608 + 0x1d8 + 0xd000) != 0) return 1;
-    func_0210cf6c((s8)buf[6]);
+    SaveMenu_SetEncodingSeed((s8)buf[6]);
     q = buf + 8;
     i = 0;
     goto c;

@@ -46,7 +46,7 @@ typedef struct {
 extern EfxMapEntryAccess data_02127f28[8];
 extern void func_02036c8c(u32);
 extern void Mem_SetAllocMode(u32);
-extern void func_02036c9c(void);
+extern void Efx_ResetTextureResourceHeapSelection(void);
 extern void Mem_ResetAllocMode(void);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void MI_CpuCopy8(void *, void *, u32);
@@ -67,7 +67,7 @@ u32 EfxMap_CreateInstance(u8 a, void *initialData, s32 initialDataSize, u32 hand
 bd:
     entry = &data_02127f28[i];
     if (entry->id == 0) {
-        func_02036c9c();
+        Efx_ResetTextureResourceHeapSelection();
         Mem_ResetAllocMode();
         return 0;
     }
@@ -77,12 +77,12 @@ c:
     if (i < 8) goto bd;
 found:
     if (i == 8) {
-        func_02036c9c();
+        Efx_ResetTextureResourceHeapSelection();
         Mem_ResetAllocMode();
         return 0;
     }
     if (entry->state < 5) {
-        func_02036c9c();
+        Efx_ResetTextureResourceHeapSelection();
         Mem_ResetAllocMode();
         return 0;
     }
@@ -114,11 +114,11 @@ found:
     instance->f208 = 0;
     instance->f214 = 0;
     instance->f218 = 0;
-    func_02036c9c();
+    Efx_ResetTextureResourceHeapSelection();
     Mem_ResetAllocMode();
     return entry->id;
     }
-    func_02036c9c();
+    Efx_ResetTextureResourceHeapSelection();
     Mem_ResetAllocMode();
     return 0;
 }

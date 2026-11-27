@@ -7,7 +7,7 @@ extern u32 MenuGraphics_BeginUnitResourceRead(u32, u32 *, u32 *, s32);
 extern s32 MenuGraphics_FindUnitResourceSlot(u32);
 extern void MenuGraphics_ResetUnitResourceSlot(void);
 extern void MenuGraphics_RebuildStripStatusIconSelections(void);
-extern void func_020a6ce8(u32, s32);
+extern void MenuGraphics_RebuildUnitPropertyIconStates(u32, s32);
 #pragma opt_strength_reduction off
 void MenuGraphics_ReloadCachedUnitResources(void) {
     s32 i;
@@ -28,5 +28,5 @@ body:
 cond:
     if (i < 0x18) goto body;
     MenuGraphics_RebuildStripStatusIconSelections();
-    func_020a6ce8(data_02130510.fc0, 1);
+    MenuGraphics_RebuildUnitPropertyIconStates(data_02130510.fc0, 1);
 }

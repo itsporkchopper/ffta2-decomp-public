@@ -19,8 +19,8 @@ extern void Battle_HighlightTileSearchResults(void *p, s32 a, s32 b);
 extern void func_020607ec(u8 *p, s32 a);
 extern s32 Pad_GetHeld(void);
 extern void func_0205e128(u8 *p, s32 a);
-extern void func_02090640(void);
-extern void func_02090550(s32 a);
+extern void Map_ClearAllTileHighlightCodes(void);
+extern void Map_SetTileHighlightDrawingEnabled(s32 a);
 extern void Mem_Free(void *p);
 s32 ScriptBuiltin_PreviewUnitMovementRange(void *self)
 {
@@ -71,8 +71,8 @@ w2:
     }
     func_020607ec(Battle_GetContext() + 0x1b8 + 0x9c00, 0);
     func_0205e128(Battle_GetContext() + 0x1b8 + 0x9c00, 1);
-    func_02090640();
-    func_02090550(0);
+    Map_ClearAllTileHighlightCodes();
+    Map_SetTileHighlightDrawingEnabled(0);
     if (c != 0) Mem_Free(c);
     func_020a0798(st);
     *(u32 *)(Battle_GetContext() + 0xc000 + 0x930) = fl;

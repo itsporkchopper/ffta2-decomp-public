@@ -4,11 +4,11 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 
 extern const char data_0211d4a8[];
 extern void *data_02131168;
-extern s32 func_020c9488(void *, s32, s32, s32, s32);
+extern s32 Battle_FindReachableDestinationNearTile(void *, s32, s32, s32, s32);
 s32 func_020c262c(S *s)
 {
     s32 a, b, c, d;
     ScriptVm_ReadArguments(s, data_0211d4a8, &a, &b, &c, &d);
-    s->f208 = func_020c9488(data_02131168, a, b, c, d);
+    s->f208 = Battle_FindReachableDestinationNearTile(data_02131168, a, b, c, d);
     return 2;
 }

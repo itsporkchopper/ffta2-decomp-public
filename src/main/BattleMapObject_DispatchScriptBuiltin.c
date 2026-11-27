@@ -1,8 +1,8 @@
 #include "types.h"
 
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
-extern u32 func_020fad24(u32 *);
-extern void func_020fbcf8(u8 *);
+extern u32 BattleMapObject_IsTileAuxPlaybackAllowed(u32 *);
+extern void BattleMapObject_EnableAllTileAuxPlaybackOverrides(u8 *);
 extern void BattleMapObject_RefreshAuxPlayback(u8 *);
 extern u8 *Battle_GetContext(void);
 extern s32 ScriptVm_DispatchBuiltin(void *, u32);
@@ -66,14 +66,14 @@ s32 BattleMapObject_DispatchScriptBuiltin(Self *self, u32 id)
         return 2;
     case 4:
         ScriptVm_ReadArguments(self, data_0211d570, &d);
-        self->f208 = func_020fad24(d);
+        self->f208 = BattleMapObject_IsTileAuxPlaybackAllowed(d);
         return 2;
     case 5:
         ScriptVm_ReadArguments(self, data_0211d574, &e);
         self->f208 = (*e) >> 24;
         return 2;
     case 6:
-        func_020fbcf8(Battle_GetContext() + 0xc728);
+        BattleMapObject_EnableAllTileAuxPlaybackOverrides(Battle_GetContext() + 0xc728);
         return 2;
     case 7:
         BattleMapObject_RefreshAuxPlayback(Battle_GetContext() + 0xc728);

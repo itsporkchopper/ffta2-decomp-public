@@ -27,7 +27,7 @@ extern s32 func_020ca144(T *);
 extern s32 UnitList_CollectUnits(s32, s32, s32 *, s32);
 extern s32 Unit_GetProperty(s32, s32);
 extern s32 func_02062228(s32, s32);
-extern s32 func_020c2a20(s32);
+extern s32 Battle_ResolveUnitAiProgramIndex(s32);
 extern s32 FileEntry_LoadFormattedBlocking(O *, const char *, s32, void *);
 extern s32 ScriptVm_GetContextSizeForProgram(s32, s32);
 extern s32 Mem_AllocHeap6OrHeap5Tail(s32);
@@ -131,7 +131,7 @@ c1:
         if (sum == 0) sum = 2;
         t->f6 = (u32)Rand_NextU32(0) % (u32)sum;
     }
-    avg = func_020c2a20(p0);
+    avg = Battle_ResolveUnitAiProgramIndex(p0);
     t->f7e = (u8)avg;
     n = (t->f18 = FileEntry_LoadFormattedBlocking(p1, data_0211d4cc, avg, &t->fc));
     i = 0;

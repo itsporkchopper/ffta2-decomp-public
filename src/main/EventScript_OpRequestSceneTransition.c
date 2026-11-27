@@ -2,7 +2,7 @@
 typedef struct { u32 pad : 9; s32 f : 1; } B;
 typedef struct { u8 b0, b1, b2, b3, b4, b5, b6, b7; u16 h8; u16 ha; } T;
 typedef struct { u8 pad[0x42]; u8 b42; } W;
-extern T *func_020bcb88(void);
+extern T *SaveData_GetSceneLoadParameters(void);
 extern u8 SaveData_GetByteVariable(u32 a);
 extern B *func_020bca7c(void);
 extern void Map_ResetSavedAnimationStates(void);
@@ -18,7 +18,7 @@ s32 EventScript_OpRequestSceneTransition(void *self, u32 c0)
     u8 hi;
     u8 w;
     u8 lo;
-    t = func_020bcb88();
+    t = SaveData_GetSceneLoadParameters();
     id = (u16)(((u8 *)c0)[2] | (((u8 *)c0)[3] << 8));
     lo = ((u8 *)c0)[5] & 0xf;
     c = ((u8 *)c0)[4];

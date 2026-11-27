@@ -25,7 +25,7 @@ extern u32 Unit_GetNthWeapon(u32 a, s32 b);
 extern s32 func_02045f50(u8 *p, u32 a, u32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h);
 extern void func_020c60ec(u8 *s);
 extern void func_020c60fc(u8 *s);
-extern s32 func_020c09ec(u8 *h, u32 a, u32 b, u32 c);
+extern s32 Battle_IsActorTileAllowedBySearchAndObjects(u8 *h, u32 a, u32 b, u32 c);
 static inline BOOL chk(u32 p) { return (Unit_GetProperty(p, 8) & 1) != 0; }
 s32 func_020c89d4(u8 *self, u16 *a, s32 b, s32 c, u8 *s0, u8 *s1, s32 s2)
 {
@@ -127,7 +127,7 @@ cj:
     goto cj2;
 bj2:
     Array_GetSortedGridCoordinates(self, j, &px, &py);
-    if (func_020c09ec(h, px, py, (u16)lm) != 0) {
+    if (Battle_IsActorTileAllowedBySearchAndObjects(h, px, py, (u16)lm) != 0) {
         if (s1 != 0 && (*(u32 *)(self + 0x11008) & 2)) {
             s1[0] = px;
             s1[1] = py;
@@ -154,7 +154,7 @@ bj2:
             return 2;
         }
     } else {
-        if (fb.a == 0xff && func_020c09ec(h, px, py, 0xff) != 0) {
+        if (fb.a == 0xff && Battle_IsActorTileAllowedBySearchAndObjects(h, px, py, 0xff) != 0) {
             fb.a = px;
             fb.b = py;
         }

@@ -20,9 +20,9 @@ extern void BattleVisual_RequestItemEffectHandleReleases(void *);
 extern void BattleVisual_QueueAnimationAndWaitForQueues(ActionPresentationContextAccess *, ActionPresentationInputAccess *);
 extern void Battle_ClearArrowFrameAndInstances(void);
 extern s32 BattleVisual_IsActiveDisplayListEmptyOrAbsent(void);
-extern void func_0206ed84(void);
+extern void BattleVisual_ReleaseDisplayRuntime(void);
 extern void BattleVisual_PruneActorAnimationCaches(void);
-extern void func_020832e8(void);
+extern void Battle_StartActorResourceRefreshTask(void);
 extern s32 func_02083314(void);
 extern void func_02042788(void);
 extern void func_0206ed34(void *);
@@ -77,7 +77,7 @@ void BattleVisual_RunActionPresentation(ActionPresentationContextAccess *battleC
         if (BattleVisual_IsActiveDisplayListEmptyOrAbsent() != 0) break;
         battleContext->task->yield(1);
     }
-    func_0206ed84();
+    BattleVisual_ReleaseDisplayRuntime();
     if (actionContext->unit != 0 && (actionContext->f2c & 0x40)) {
         MI_CpuCopy8(&workspace.equipmentBackupStorage, actionContext->unit + 0x44, 10);
     }
@@ -92,7 +92,7 @@ b1:
 c1:
     if (*(s32 *)(Battle_GetContext() + 0x3dd0) != 0) goto b1;
     BattleVisual_PruneActorAnimationCaches();
-    func_020832e8();
+    Battle_StartActorResourceRefreshTask();
     goto c2;
 b2:
     battleContext->task->yield(1);

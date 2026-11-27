@@ -5,7 +5,7 @@ typedef struct { s32 f0; s32 f4; s32 f8; } Msg;
 typedef struct { u8 pad[0x7c]; s32 f7c; u8 pad2[0x10]; s32 f90; } O;
 extern struct { s32 f0; O *f4; } gUiWindows;
 extern void UiWindow_ResetRequestState(O *);
-extern void func_020daac8(O *, s32);
+extern void UiWindow_BuildChildRequestSequence(O *, s32);
 extern void UiSequence_ProcessCommands(O *);
 extern s32 UiObj_CallHandler(s32, Cfg *);
 extern void UiWindow_SetRequestMessageId(s32, s32);
@@ -25,7 +25,7 @@ s32 UiWindow_HandleChildRequestSequenceMessage(O *self, Msg *m)
         gUiWindows.f4 = self;
         UiWindow_ResetRequestState(self);
         self->f7c = m->f4;
-        func_020daac8(self, m->f8);
+        UiWindow_BuildChildRequestSequence(self, m->f8);
         break;
     case 8:
         UiSequence_ProcessCommands(self);

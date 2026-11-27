@@ -17,7 +17,7 @@ typedef struct {
 extern void Mem_FreeAny(void *);
 extern void EfxAux_ReleaseColorCurve(void *);
 extern void EfxAux_ReleaseVectorCurve(void *);
-extern void func_02021da0(void *);
+extern void EfxAux_ReleaseScalarTrack(void *);
 extern void EfxAux_FreePlaybackBuffers(void *);
 
 #pragma opt_strength_reduction off
@@ -46,7 +46,7 @@ c1:
 b2:
     EfxAux_ReleaseVectorCurve(o->f8 + i * 0x34);
     EfxAux_ReleaseVectorCurve(o->fc + i * 0x34);
-    func_02021da0(o->f10 + i * 16);
+    EfxAux_ReleaseScalarTrack(o->f10 + i * 16);
     EfxAux_ReleaseColorCurve(o->f14 + i * 0x44);
     i++;
 c2:

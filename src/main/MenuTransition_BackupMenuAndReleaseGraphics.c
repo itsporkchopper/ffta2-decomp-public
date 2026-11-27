@@ -2,7 +2,7 @@
 extern struct { u8 pad[0x14]; s32 f14; u8 pad2[0x38]; void *f50; } data_02130174;
 extern void *data_0213050c;
 extern void func_020a9190(void);
-extern void func_020a6b64(s32);
+extern void MenuGraphics_ResetStatusTextCache(s32);
 extern void MenuGraphics_ClearStatusTextObject(void);
 extern void SubOam_ClearRange(s32, s32);
 extern void MenuGraphics_QueueSubOam(void);
@@ -14,7 +14,7 @@ extern void ResourceHeap_Free(s32, void *);
 void MenuTransition_BackupMenuAndReleaseGraphics(void) {
     data_02130174.f14 = 10;
     func_020a9190();
-    func_020a6b64(0);
+    MenuGraphics_ResetStatusTextCache(0);
     MenuGraphics_ClearStatusTextObject();
     SubOam_ClearRange(0, -1);
     MenuGraphics_QueueSubOam();

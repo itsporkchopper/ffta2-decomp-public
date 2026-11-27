@@ -4,7 +4,7 @@ typedef struct { u8 pad[0x35]; u8 f35; } M;
 extern void func_02082154(S *, s32, void *);
 extern M *func_0207b980(void *);
 extern M *func_0207b990(void *, M *);
-extern void func_02081af8(S *, M *, s32);
+extern void BattleVisual_RunActionListUnitEffects(S *, M *, s32);
 extern void func_02082388(S *, void *, s32, s32, s32);
 void func_02082618(S *s, void *list)
 {
@@ -14,7 +14,7 @@ void func_02082618(S *s, void *list)
     goto c1;
 b1:
     if (m->f35 == 2) {
-        func_02081af8(s, m, 1);
+        BattleVisual_RunActionListUnitEffects(s, m, 1);
     }
     m = func_0207b990(list, m);
 c1:

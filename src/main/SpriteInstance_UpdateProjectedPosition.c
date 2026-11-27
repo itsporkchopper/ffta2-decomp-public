@@ -13,7 +13,7 @@ extern s16 data_02119aa4[];
 extern s16 data_02119aa6[];
 extern s16 Map_GetSurfaceHeightAtWorldPosition(s32 a, s32 b);
 extern void Map_ProjectWorldPositionVector(void *dst, void *src);
-extern s32 func_0208fb5c(void *v);
+extern s32 Map_GetWorldPositionDepthOffsetThunk(void *v);
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
@@ -59,7 +59,7 @@ void SpriteInstance_UpdateProjectedPosition(u8 *animation, L *instance)
             }
             Map_ProjectWorldPositionVector(&instance->projectedPosition, &l.v1c);
             Map_ProjectWorldPositionVector(&l.v16, &l.v10);
-            instance->projectedPosition.z = l.v16.z + func_0208fb5c(&l.v10);
+            instance->projectedPosition.z = l.v16.z + Map_GetWorldPositionDepthOffsetThunk(&l.v10);
         } else {
             l.v1c.x = instance->worldPosition.x;
             l.v1c.z = instance->worldPosition.z;
@@ -69,7 +69,7 @@ void SpriteInstance_UpdateProjectedPosition(u8 *animation, L *instance)
             }
             Map_ProjectWorldPositionVector(&instance->projectedPosition, &instance->worldPosition);
             Map_ProjectWorldPositionVector(&l.v16, &l.v1c);
-            instance->projectedPosition.z = l.v16.z + func_0208fb5c(&l.v1c);
+            instance->projectedPosition.z = l.v16.z + Map_GetWorldPositionDepthOffsetThunk(&l.v1c);
         }
     } else {
         u32 i;
@@ -78,14 +78,14 @@ void SpriteInstance_UpdateProjectedPosition(u8 *animation, L *instance)
         l.va.y = instance->worldPosition.y;
         Map_ProjectWorldPositionVector(&instance->projectedPosition, &instance->worldPosition);
         Map_ProjectWorldPositionVector(&l.v4, &l.va);
-        instance->projectedPosition.z = l.v4.z + func_0208fb5c(&instance->worldPosition);
+        instance->projectedPosition.z = l.v4.z + Map_GetWorldPositionDepthOffsetThunk(&instance->worldPosition);
         i = 0;
         goto lc;
 lb:
             l.va.x = instance->worldPosition.x + data_02119aa4[i * 2];
             l.va.z = instance->worldPosition.z + data_02119aa6[i * 2];
             Map_ProjectWorldPositionVector(&l.v4, &l.va);
-            l.v4.z = l.v4.z + func_0208fb5c(&l.va);
+            l.v4.z = l.v4.z + Map_GetWorldPositionDepthOffsetThunk(&l.va);
             instance->f26[i] = l.v4.z;
             i++;
 lc:

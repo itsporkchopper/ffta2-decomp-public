@@ -15,13 +15,13 @@ extern Ent *Battle_GetAiActionCandidateByIndex(S *s, s32 k);
 extern s32 Battle_FindNextAiActionCandidateByAbility(S *s, s32 k, u32 id);
 extern s32 func_020c5758(S *s, u8 *list, u32 idx, u32 b, u32 c, u32 d, u32 e);
 extern void func_020c5850(S *s, s8 *buf, u32 c, u32 d, u8 *list, s32 count);
-extern W *func_020c0d74(S *s);
+extern W *Battle_GetAiTargetTileIndexList(S *s);
 extern s32 _s32_div_f(s32 a, s32 b);
 extern u8 *func_020c2910(S *s, u8 x, u8 y);
 extern s32 Array_ReadSignedByteGridCell(S *s, s8 *buf, u8 x, u8 y);
 extern u32 Array_GetSortedGridCoordinates(S *s, s32 i, u8 *r, u8 *q);
 extern s32 func_020c0300(u32 a, u32 b, u32 x, u32 y);
-extern s32 func_020c09ec(u8 *q, s32 x, s32 y, u32 n);
+extern s32 Battle_IsActorTileAllowedBySearchAndObjects(u8 *q, s32 x, s32 y, u32 n);
 extern s32 Battle_ScoreAiAbilityFootprint(void *s, u8 *base, u32 n, u32 b, u32 x, u32 y, u32 z);
 extern u8 *func_020c4bec(S *s);
 extern u32 Rand_NextU32(u32 a);
@@ -101,7 +101,7 @@ s32 func_020c59e4(S *s, u32 id, s32 flag, s32 x)
     {
         s32 wd;
         u8 *e2;
-        w = func_020c0d74(s);
+        w = Battle_GetAiTargetTileIndexList(s);
         cp = &w->cnt;
         ij = 0;
         *cp = 0;
@@ -137,7 +137,7 @@ s32 func_020c59e4(S *s, u32 id, s32 flag, s32 x)
     mb:
         p = &((Pr *)base)[m];
         if (func_020c0300(s->f0, id, ((Pr *)base)[m].x, p->y) == 0) goto mnext;
-        if (func_020c09ec(q, (s8)p->x, (s8)p->y, lim) == 0) goto mnext;
+        if (Battle_IsActorTileAllowedBySearchAndObjects(q, (s8)p->x, (s8)p->y, lim) == 0) goto mnext;
         q2 = func_020c2910(s, p->x, p->y);
         e = func_020c4bec(s);
         if (e == 0) {

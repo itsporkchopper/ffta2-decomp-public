@@ -19,10 +19,10 @@ typedef struct {
 
 extern G data_02132410;
 
-extern void func_0210a934(void);
+extern void ItemMenu_UpdateEquipmentCostColorsTask(void);
 extern void Task_Create(s32 a, void *b, s32 c, s32 d);
 
 void ItemMenu_StartEquipmentCostColorUpdateTask(void)
 {
-    Task_Create(5, func_0210a934, 0x400, 0xaf);
+    Task_Create(5, ItemMenu_UpdateEquipmentCostColorsTask, 0x400, 0xaf);
 }

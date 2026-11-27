@@ -12,7 +12,7 @@ typedef struct N {
 } N;
 typedef struct { u8 pad[4]; u8 b4; u8 b5; } A;
 
-extern s32 func_020c965c(A *, s32);
+extern s32 Battle_FindAiActionCandidateIndexByKey(A *, s32);
 extern N *Battle_GetAiActionCandidateByIndex(A *, s32);
 extern s32 Battle_FindNextAiActionCandidateForUnit(A *, s32, s32);
 extern s32 func_020c8240(A *, u32, s32, s32, s32, s32, u8 *, u8 *, u8 *);
@@ -35,7 +35,7 @@ s32 func_020c96dc(A *a, s32 b, s32 c, u32 *d, s32 pe, u8 *f, s32 pg, s32 ph)
     l[2] = 0xff;
     l[0] = a->b4;
     l[1] = a->b5;
-    idx = func_020c965c(a, b);
+    idx = Battle_FindAiActionCandidateIndexByKey(a, b);
     lh = ph;
     lg = pg;
     le = pe;

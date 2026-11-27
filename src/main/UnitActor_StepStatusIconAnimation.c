@@ -10,7 +10,7 @@ typedef struct {
     u8 b18;
 } S;
 extern const s16 data_02114774[];
-extern void func_020e6570(u8 *p, u32 *bits);
+extern void UnitActor_SelectNextStatusIcon(u8 *p, u32 *bits);
 BOOL UnitActor_StepStatusIconAnimation(S *s)
 {
     u32 n;
@@ -22,7 +22,7 @@ BOOL UnitActor_StepStatusIconAnimation(S *s)
     if (n > s->b17 + s->b18) {
         s->f0c = 0;
         s->f10 = 0;
-        func_020e6570(&s->b15, s->w);
+        UnitActor_SelectNextStatusIcon(&s->b15, s->w);
         r = 0;
     } else if (n >= s->b17) {
         s->f10 = 0;

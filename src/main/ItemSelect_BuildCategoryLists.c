@@ -33,7 +33,7 @@ typedef struct {
 } P;
 
 extern const L data_0211b8b8;
-extern u32 func_0210b070(u32 a, u16 *buf, u32 max);
+extern u32 ItemSelect_CollectOwnedItemsByCategory(u32 a, u16 *buf, u32 max);
 extern void ItemMenu_SortItemIds(void *p, u32 n);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 
@@ -69,7 +69,7 @@ b1:
     }
     b = ((u8 *)&l)[i];
     dst = buf + off;
-    n = func_0210b070(b, dst, (u16)(0xcc - off));
+    n = ItemSelect_CollectOwnedItemsByCategory(b, dst, (u16)(0xcc - off));
     if (mask == 0 && n == 0) goto next;
     e = &out->e[out->h0];
     e->b0 = b;

@@ -28,7 +28,7 @@ extern void UiText_SetMessage(void *a, u32 b, s32 c);
 extern s32 Msg_MeasureMaxLineWidth(u32 a, u32 b);
 extern void UiList_ConfigureGrid(void *a, s32 b, u32 c, u32 d);
 extern void UiNumber_SetValue(void *a, u32 b, u32 c);
-extern void func_020bd290(u32 a);
+extern void SaveData_AdjustChargeAmountClamped(u32 a);
 extern u32 AbilityProgress_GetDisplayValue(u32 a);
 extern u32 UnitRoster_EvaluateEquipmentLearningProgress(u32 a, u32 b);
 extern void UiElement_SetVisibleWithChildren(void *a, u8 b);
@@ -115,7 +115,7 @@ c1:
     x = UiElement_FindById((u8 *)o + 0x24, 0x2e);
     if (!o->fd8_2) o->ba0 = func_020fc084(o->ba0, 2);
     UiNumber_SetValue(x, 0, o->ba0);
-    func_020bd290(o->ba0);
+    SaveData_AdjustChargeAmountClamped(o->ba0);
     UiText_SetMessage(UiElement_FindById((u8 *)o + 0x24, 0x42), 0x42a7, 0);
     x = UiElement_FindById((u8 *)o + 0x24, 0x31);
     if (!o->fd8_2) o->h9e = func_020fc084(o->h9e, 1);

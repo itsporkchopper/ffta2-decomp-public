@@ -7,7 +7,7 @@ extern s32 func_ov007_02141c90(void);
 extern u32 func_020d3a5c(void);
 extern s32 func_020f5e98(s32);
 extern s32 func_020f5f60(s32);
-extern s32 func_0210b070(s32, s32, s32);
+extern s32 ItemSelect_CollectOwnedItemsByCategory(s32, s32, s32);
 extern s32 func_02106a18(void);
 extern s32 func_02106a60(s32, s32);
 
@@ -68,7 +68,7 @@ body:
         }
         break;
     case 4:
-        if (nz(func_0210b070(0xff, 0, 1)) != 0) {
+        if (nz(ItemSelect_CollectOwnedItemsByCategory(0xff, 0, 1)) != 0) {
             out[0] = 1;
         }
         break;

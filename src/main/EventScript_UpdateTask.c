@@ -47,7 +47,7 @@ extern void func_0209c6ec(void);
 extern u8 *Battle_GetContext(void);
 extern F *func_020bca7c(void);
 extern void func_0206d94c(s32);
-extern void func_02094458(u32, u32);
+extern void EventScript_RemoveUnitsByMode(u32, u32);
 extern s32 UnitActor_AreAllQueuesEmpty(u8 *);
 extern s32 UnitActor_IsQueueEmptyByUnit(u8 *, u32);
 extern void UnitActor_CopyDirectionAndPlacementToBattleSlot(u32);
@@ -203,7 +203,7 @@ void EventScript_UpdateTask(A *a)
     case 30:
         if (t->f1c != 0) {
             if (t->f1c() == 0) return;
-            func_02094458(t->f8, t->fc);
+            EventScript_RemoveUnitsByMode(t->f8, t->fc);
             t->fd = 1;
         } else {
             t->fd = 1;

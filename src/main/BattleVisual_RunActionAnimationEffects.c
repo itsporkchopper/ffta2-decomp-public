@@ -38,7 +38,7 @@ typedef struct {
 typedef struct { u8 unitSlot; u8 p[3]; u8 *unitSlots; s32 unitCount; u32 effectHandle; void *fnA; UnitActionStepStateAccess *callbackContextA; void *fnB; UnitActionStepStateAccess *callbackContextB; u8 b10, b11; u8 p2[2]; u32 fl70; u32 mask; u8 pad[4]; } ActionEffectRequestAccess;
 
 extern u32 AbilityEntry_GetData(u32 a);
-extern void func_020d6c9c(u32 a);
+extern void EfxElement_SetSceneOffsetScale(u32 a);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern u32 BattleVisual_GetEffectiveAbilityId(ActionInputAccess *w);
 extern void BattleVisual_CreateActorRenderCopies(UnitActionStepStateAccess *q, ActionInputAccess *w);
@@ -186,7 +186,7 @@ void BattleVisual_RunActionAnimationEffects(ActionPresentationContextAccess *bat
 
     unitStepState.f18 = resources->effectHandle;
     soundGateRecord = (ActionSoundGateAccess *)AbilityEntry_GetData(actionContext->f20 & 0xffff);
-    func_020d6c9c(0x1000);
+    EfxElement_SetSceneOffsetScale(0x1000);
     MI_CpuFill8(&unitStepState, 0, 0x2c);
     MI_CpuFill8(&scriptState, 0, 0x228);
     MI_CpuFill8(&unitSteps, 0, 0x10);
@@ -497,7 +497,7 @@ done:
         bit_body: YIELD(1);
         bit_test: if (unitStepState.f28.b2) goto bit_body;
     }
-    func_020d6c9c(0x1000);
+    EfxElement_SetSceneOffsetScale(0x1000);
     if (unitStepState.pendingEffectHandle != 0) {
         goto object_test;
         object_body: YIELD(1);

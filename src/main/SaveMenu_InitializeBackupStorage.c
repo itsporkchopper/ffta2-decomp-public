@@ -10,7 +10,7 @@ extern s32 Language_InitializeResourceIndexFromOwnerInfo(void);
 extern void SaveMenu_SetRememberedSlotIndex(s32 v);
 extern void func_0210d020(void);
 extern s32 SaveMenu_ProbeBackupCapacity(void *h);
-extern s32 func_0210d52c(s32 a, void *b, void *c);
+extern s32 SaveMenu_ReadDirectoryBlocks(s32 a, void *b, void *c);
 extern s32 SaveMenu_HasInvalidDirectoryMarkers(void *b);
 extern void SaveMenu_InitializeEmptyDirectoryBlocks(void *b);
 extern s32 func_0210d16c(s32 o, void *h, void *buf, s32 n, s32 c);
@@ -28,7 +28,7 @@ s32 SaveMenu_InitializeBackupStorage(void)
     func_0210d020();
     r5 = SaveMenu_ProbeBackupCapacity(&s.h);
     if (r5 < 0) return 1;
-    r4 = func_0210d52c(r6, s.buf, &s.h);
+    r4 = SaveMenu_ReadDirectoryBlocks(r6, s.buf, &s.h);
     if (r4 == 0) {
         if (SaveMenu_HasInvalidDirectoryMarkers(s.buf) == 1) {
             SaveMenu_InitializeEmptyDirectoryBlocks(s.buf);

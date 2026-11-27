@@ -68,7 +68,7 @@ extern s32 GraphicsTransferQueue_ContainsTransfer(u32, void *);
 extern s32 Color_CalculateLumaFx32(s32, s32, s32);
 extern void Color_ConvertLumaChromaToBgr555(s32, s32, s32, u8 *, u8 *, u8 *);
 extern void GraphicsTransfer_QueuePaletteBuffer(void *, u32, u32, s32);
-extern void func_020e71b0(S *);
+extern void MenuGraphics_StepKeyedVisualCurves(S *);
 extern s32 Map_IsInitialized(void);
 extern void Map_GetViewPosition(s16 *, s16 *);
 extern Q *UiTexture_GetRect(void *, s32);
@@ -234,7 +234,7 @@ bl:
             b11 = t->b11;
             w38 = t->w38;
             v = UiTexture_GetPaletteAddress(t, 0);
-            func_020e71b0(a->f8);
+            MenuGraphics_StepKeyedVisualCurves(a->f8);
             if (a->f8->b8_0 == 0) {
                 if (Map_IsInitialized() != 0) Map_GetViewPosition(&L.x3e, &L.y3c);
             }

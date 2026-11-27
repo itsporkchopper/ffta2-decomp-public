@@ -7,7 +7,7 @@ extern char abs_0000000b[];
 extern void Overlay_LoadById(s32, s32);
 extern void Overlay_UnloadById(s32);
 extern void Task_Kill(T *);
-extern void func_02089438(s32);
+extern void Scene_SetMenuTaskHandle(s32);
 extern void func_ov011_0213ff40(T *);
 extern void func_ov011_02140174(T *);
 
@@ -21,7 +21,7 @@ void func_0208aac4(T *t)
     case 2:
         t->f8 = 1;
         Task_Kill(t);
-        func_02089438(0);
+        Scene_SetMenuTaskHandle(0);
         Overlay_UnloadById((s32)abs_0000000b);
         return;
     default:

@@ -96,11 +96,11 @@ extern void UiElement_SetVisibleWithChildren(void *p, s32 v);
 extern void UiText_Clear(void *p);
 extern void UiObj_SetRect(Obj *o, s32 a, s32 b, s32 c, s32 d);
 extern void UiObj_ConfigureTransitions(Obj *o, const void *t);
-extern void func_020dd6f8(Obj *o);
+extern void UiWindow_UpdateUnitFaceTextStats(Obj *o);
 extern void UiWindow_ClearFaceAndText(Obj *o);
 extern void UiWindow_ReleaseUnitFaceTexture(s32 h);
 extern s32 UiWindow_AcquireUnitFaceTexture(s32 a, s32 *out);
-extern s32 func_020dd344(s32 h);
+extern s32 UiWindow_IsUnitFaceTexturePending(s32 h);
 extern void UiText_SetMessage(void *p, u32 a, s32 z);
 extern s32 Msg_MeasureMaxLineWidth(s32 a, s32 b);
 extern void UiText_SetAlignment(void *p, u8 f);
@@ -173,7 +173,7 @@ s32 UiWindow_HandleUnitFaceTextMessage(Obj *o, s32 *msg)
         o->f84 = 2;
         break;
     case 3:
-        func_020dd6f8(o);
+        UiWindow_UpdateUnitFaceTextStats(o);
         o->f8c = 0;
         o->f84 = 3;
         break;
@@ -192,7 +192,7 @@ s32 UiWindow_HandleUnitFaceTextMessage(Obj *o, s32 *msg)
         } else {
             if (o->f98_6 != 0) {
                 if (o->fa0 != 0) {
-                    o->f98_6 = func_020dd344(o->fa0);
+                    o->f98_6 = UiWindow_IsUnitFaceTexturePending(o->fa0);
                     if (o->f98_6 == 0) {
                         b = 0;
                         q = UiElement_FindById(o->f24, ent->h30);

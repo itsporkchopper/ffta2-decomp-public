@@ -33,7 +33,7 @@ extern s32 ResourceLoad_GetFilePayloadByKey(s32 a, const char *b);
 extern Q *UiElements_BuildFromLayout(void *a, s32 b, s32 c, void *d);
 extern u8 *UiElement_FindById(void *p, s32 n);
 extern void UiList_SetItemDrawCallback(void *a, void *b);
-extern void func_020df370(void);
+extern void UiWindow_DrawUnitSummaryRow(void);
 extern void UiWindow_UpdateUnitSummary(O *o);
 extern void UiObj_SetRect(O *o, s32 a, s32 b, s32 c, s32 d);
 extern void UiObj_ConfigureTransitions(O *o, void *p);
@@ -81,7 +81,7 @@ s32 UiWindow_HandleUnitSummaryMessage(O *self, M *m)
         if (self == 0) q = 0;
         else q = UiElements_BuildFromLayout((u8 *)self + 0x24, h, 0xa, self);
         self->f88 = *(O **)(UiElement_FindById((u8 *)self + 0x24, 0x16) + 0x14);
-        UiList_SetItemDrawCallback(self->f88, func_020df370);
+        UiList_SetItemDrawCallback(self->f88, UiWindow_DrawUnitSummaryRow);
         UiWindow_UpdateUnitSummary(self);
         UiObj_SetRect(self, q->h4, q->h6, q->h8, q->ha);
         buf = data_0211b104;

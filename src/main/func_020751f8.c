@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_02090550(u32 a);
+extern void Map_SetTileHighlightDrawingEnabled(u32 a);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 func_02074a34(u32 a, u8 *b, u32 c, void *d, u32 f, u32 g, u32 h);
 extern u32 func_020454e0(u32 a);
@@ -13,11 +13,11 @@ extern u32 func_02074614(u32 a, u8 *b, u32 c, void *d, u32 *e, u32 s, u32 f, u32
 extern void MapCursor_SetModeForAbility(u32 a, u32 b, u32 c);
 extern void Battle_SetUnitSelectionEnabled(u32 a);
 extern void Task_WaitForInputOrTimeout(u32 a, u32 b, u32 c, u32 d, u32 e);
-extern u32 func_02074740(u32 a, u8 *b, u32 c, void *d, u32 *e, u32 s, u32 t);
+extern u32 Battle_RunAbilityTargetTileSelection(u32 a, u8 *b, u32 c, void *d, u32 *e, u32 s, u32 t);
 extern void UnitActor_ResetLinkedListColors(u8 *a);
-extern void func_02090640(void);
-extern void func_020479fc(u32 a, u32 b);
-extern void func_02082ac4(u8 *a);
+extern void Map_ClearAllTileHighlightCodes(void);
+extern void Battle_SetUnitWindowSelectionFromUnit(u32 a, u32 b);
+extern void Battle_RemoveFirstActionCommand(u8 *a);
 extern void func_020a0798(u32 a);
 extern void ScriptVm_PushArguments(u32 a, const char *b, u32 c);
 extern void ScriptVm_CallFunction(u32 a, u32 b, u32 c);
@@ -37,7 +37,7 @@ u32 func_020751f8(O *a, u8 *b, u32 c, u32 d, S16 *e, u32 f, u32 g, u32 h)
     B buf;
 
     a->s = *e;
-    func_02090550(0);
+    Map_SetTileHighlightDrawingEnabled(0);
     if (g != 0) {
         MI_CpuFill8(&buf, 0, 0x10);
         buf.a = 0x31f;
@@ -70,14 +70,14 @@ u32 func_020751f8(O *a, u8 *b, u32 c, u32 d, S16 *e, u32 f, u32 g, u32 h)
             Battle_SetUnitSelectionEnabled(0);
             Task_WaitForInputOrTimeout(*(u32 *)(b + 0xc000 + 0x90c), 8, 1, 0xa9, 0);
         }
-        r = func_02074740((u32)a, b, c, p, (u32 *)e, f, h);
+        r = Battle_RunAbilityTargetTileSelection((u32)a, b, c, p, (u32 *)e, f, h);
     }
     UnitActor_ResetLinkedListColors(b + 0x1b8 + 0x9c00);
-    func_02090640();
-    func_02090550(0);
-    func_020479fc(0, 1);
+    Map_ClearAllTileHighlightCodes();
+    Map_SetTileHighlightDrawingEnabled(0);
+    Battle_SetUnitWindowSelectionFromUnit(0, 1);
     if (func_020c37a8(h) != 0) {
-        func_02082ac4(b);
+        Battle_RemoveFirstActionCommand(b);
         Task_WaitForInputOrTimeout(*(u32 *)(b + 0xc000 + 0x90c), 8, 1, 0xa9, 0);
     } else {
         ((W *)(b + 0xc000))->t->f(1);

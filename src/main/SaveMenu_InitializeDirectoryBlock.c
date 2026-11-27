@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern void func_0210cf6c(s32 a);
+extern void SaveMenu_SetEncodingSeed(s32 a);
 extern u32 SaveMenu_NextEncodingByte(void);
 
 typedef struct { u32 f0; u8 f4; u8 f5; s8 f6; s8 f7; u8 pad[0x24]; } E;
@@ -32,7 +32,7 @@ c:
     *(u32 *)(p + 4) = 1;
     *(u16 *)(p + 8) = 2;
     if (a != 2) *(s8 *)(p + 0xa) = a;
-    func_0210cf6c(5);
+    SaveMenu_SetEncodingSeed(5);
     i = 0;
     goto c2;
 b2:

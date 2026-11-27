@@ -6,7 +6,7 @@ typedef struct {
 } S;
 
 extern void Task_Kill(S *);
-extern void func_02089438(s32);
+extern void Scene_SetMenuTaskHandle(s32);
 extern void PartyMenu_ProcessTask(S *);
 
 void PartyMenu_RunTask(S *s) {
@@ -17,7 +17,7 @@ void PartyMenu_RunTask(S *s) {
     case 2:
         s->st = 1;
         Task_Kill(s);
-        func_02089438(0);
+        Scene_SetMenuTaskHandle(0);
         break;
     default:
         PartyMenu_ProcessTask(s);

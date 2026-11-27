@@ -10,9 +10,9 @@ typedef struct O {
 } O;
 
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern s32 func_02060d38(O *o, s32 a, s32 b, s32 c);
+extern s32 Battle_BuildUnitOrderRecords(O *o, s32 a, s32 b, s32 c);
 extern void Battle_AdvanceUnitOrderUntilReady(O *o, s32 n, s32 f);
-extern void func_02060e5c(O *o, s32 c);
+extern void Battle_ConsumeUnitOrderReadiness(O *o, s32 c);
 extern void func_02060bfc(u32 id, s32 a, s32 b);
 extern void func_02066b2c(u32 id);
 
@@ -22,7 +22,7 @@ void Battle_BuildUnitOrder(s32 *out, s32 iters, s32 nout, s32 flag, s32 p5, s32 
     s32 n, c, i, a;
 
     MI_CpuFill8(buf, 0, 0xd8);
-    n = func_02060d38(buf, 1, p5, p6);
+    n = Battle_BuildUnitOrderRecords(buf, 1, p5, p6);
     if (n == 0) {
         MI_CpuFill8(out, 0, nout * 4);
         return;
@@ -33,7 +33,7 @@ void Battle_BuildUnitOrder(s32 *out, s32 iters, s32 nout, s32 flag, s32 p5, s32 
     goto cond1;
 body1:
     Battle_AdvanceUnitOrderUntilReady(buf, n, a);
-    func_02060e5c(buf, c);
+    Battle_ConsumeUnitOrderReadiness(buf, c);
     c = 0x32;
     a = 0;
     i++;
@@ -47,7 +47,7 @@ body2:
         goto inci;
     }
     Battle_AdvanceUnitOrderUntilReady(buf, n, a);
-    func_02060e5c(buf, c);
+    Battle_ConsumeUnitOrderReadiness(buf, c);
     a = 0;
     if (buf[0].b8 != 0) {
         buf[0].b8--;

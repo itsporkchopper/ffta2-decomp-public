@@ -131,7 +131,7 @@ extern void Sound_PlayMenuEffect(s32 a);
 extern void BattleMenu_UpdateSelectedChoiceText(S *s);
 extern u32 BattleMenu_GetSelectedChoiceHelpMessageId(S *s);
 extern u32 BattleMenu_ToggleOrUpdateHelpWindow(S *s, s32 a);
-extern s32 func_020bf380(S *s);
+extern s32 BattleMenu_ProcessRootChoiceExit(S *s);
 extern s32 BattleMenu_ProcessChoiceCancelRequest(S *s);
 extern void BattleMenu_ProcessChoiceConfirmation(S *s);
 extern void func_020919bc(s32 a);
@@ -248,7 +248,7 @@ s32 BattleMenu_HandleChoiceHostMessage(S *s, u32 *msg)
         if (s->w.x15 != 0) {
             if ((Pad_GetPressed() & 0x400) || UiTextPanel_GetTouchStateById(0x20) == 3) {
                 if ((s->f5ac & 1) != 0) {
-                    if (func_020bf380(s) != 0) goto fe34;
+                    if (BattleMenu_ProcessRootChoiceExit(s) != 0) goto fe34;
                     goto next;
                 } else {
                     Sound_PlayMenuEffect(10);

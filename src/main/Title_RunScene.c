@@ -13,7 +13,7 @@ extern void SaveData_SetFlag(s32, s32);
 extern void SaveMenu_SetMode(s32);
 extern void Scene_SetSubmode(s32);
 extern s32 SaveMenu_RunLinkedPayloadLoad(u8 *);
-extern void func_0201e544(s32);
+extern void System_SetBackupInitializationResult(s32);
 extern void Msg_ReloadBaseGroups(void);
 extern void EventScript_ReloadMessageIndex(void);
 extern void MenuGraphics_LoadLocalizedIndex(u8 *);
@@ -45,7 +45,7 @@ void Title_RunScene(u8 *o)
         break;
     case 2:
         if (SaveMenu_RunLinkedPayloadLoad(o) != 0) {
-            func_0201e544(1);
+            System_SetBackupInitializationResult(1);
             Scene_SetSubmode(0);
             r = 9;
         } else {
