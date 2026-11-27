@@ -9252,7 +9252,7 @@ src/main/Battle_SetUnusedMapGraphicsRangeBounds.c:
     complete
     .text       start:0x0206ef78 end:0x0206f000
 
-src/main/func_0206f000.c:
+src/main/Battle_SetCurrentUnit.c:
     complete
     .text       start:0x0206f000 end:0x0206f02c
 
@@ -10656,7 +10656,7 @@ src/main/func_0208a5a4.c:
     complete
     .text       start:0x0208a5a4 end:0x0208a5bc
 
-src/main/func_02089518.c:
+src/main/EventScript_GetSavedSceneResourceEntryId.c:
     complete
     .text       start:0x02089518 end:0x02089534
 
@@ -10680,7 +10680,7 @@ src/main/Array_InsertionSortRecordsWithWorkspace.c:
     complete
     .text       start:0x0208a6ec end:0x0208a780
 
-src/main/func_02089558.c:
+src/main/EventScript_GetResumeEventFileIndex.c:
     complete
     .text       start:0x02089558 end:0x02089568
 
@@ -11400,7 +11400,7 @@ src/main/EventAudio_SetPlayer.c:
     complete
     .text       start:0x0209178c end:0x0209179c
 
-src/main/func_02091a7c.c:
+src/main/EventScript_SetWirelessOverlayResult.c:
     complete
     .text       start:0x02091a7c end:0x02091a8c
 
@@ -11536,7 +11536,7 @@ src/main/Text_SetSecondaryArgument.c:
     complete
     .text       start:0x02091b20 end:0x02091b30
 
-src/main/func_020918f4.c:
+src/main/EventScript_GetResumeCommandOffset.c:
     complete
     .text       start:0x020918f4 end:0x02091904
 
@@ -11548,7 +11548,7 @@ src/main/EventScript_GetPendingSceneResourceEntryId.c:
     complete
     .text       start:0x02091b30 end:0x02091b40
 
-src/main/func_02091914.c:
+src/main/EventScript_GetResumeQueuedScriptId.c:
     complete
     .text       start:0x02091914 end:0x02091924
 
@@ -11600,7 +11600,7 @@ src/main/EventScript_IsEntryResultRosterFallbackRequested.c:
     complete
     .text       start:0x02091b70 end:0x02091b88
 
-src/main/func_020919dc.c:
+src/main/EventScript_GetSavedCursorTilePosition.c:
     complete
     .text       start:0x020919dc end:0x02091a04
 
@@ -11612,7 +11612,7 @@ src/main/EventScript_SetEntryResultRosterFallbackRequested.c:
     complete
     .text       start:0x02091b88 end:0x02091ba8
 
-src/main/func_02091a18.c:
+src/main/EventScript_GetSavedMapViewPosition.c:
     complete
     .text       start:0x02091a18 end:0x02091a4c
 
@@ -11652,7 +11652,7 @@ src/main/MapView_CancelMove.c:
     complete
     .text       start:0x0208c3e4 end:0x0208c3f0
 
-src/main/func_02091c14.c:
+src/main/EventScript_ApplySceneFlagChecks.c:
     complete
     .text       start:0x02091c14 end:0x02091c6c
 
@@ -11832,7 +11832,7 @@ src/main/func_02093c1c.c:
     complete
     .text       start:0x02093c1c end:0x02093c2c
 
-src/main/func_02093e0c.c:
+src/main/EventScript_SetSavedEventFileIndexThunk.c:
     complete
     .text       start:0x02093e0c end:0x02093e18
 
@@ -15566,7 +15566,7 @@ src/main/Map_GetSavedAnimationStateByIndex.c:
     complete
     .text       start:0x020bce48 end:0x020bce78
 
-src/main/func_020bce78.c:
+src/main/SaveData_GetUnitFromSavedBattleSlotIndex.c:
     complete
     .text       start:0x020bce78 end:0x020bcea8
 
@@ -18838,7 +18838,7 @@ src/main/MenuWidget_CollectFilteredEntryIds.c:
     complete
     .text       start:0x020f354c end:0x020f3764
 
-src/main/func_020f3764.c:
+src/main/MenuWidget_ExpandEntryMappingSelector.c:
     complete
     .text       start:0x020f3764 end:0x020f37a8
 
@@ -19030,11 +19030,11 @@ src/main/func_020f5a20.c:
     complete
     .text       start:0x020f5a20 end:0x020f5a74
 
-src/main/func_020f5a74.c:
+src/main/MenuWidget_SetEntryMappingIfAllowed.c:
     complete
     .text       start:0x020f5a74 end:0x020f5aa4
 
-src/main/func_020f5aa4.c:
+src/main/MenuWidget_ClearEntryMappingIfAllowed.c:
     complete
     .text       start:0x020f5aa4 end:0x020f5ad4
 
@@ -19458,7 +19458,7 @@ src/main/MenuWidget_StartEntryGroupDayCountdownThunk.c:
     complete
     .text       start:0x020f5514 end:0x020f5520
 
-src/main/func_020f5574.c:
+src/main/MenuWidget_ApplyEntryGroupStateSaveOperationsThunk.c:
     complete
     .text       start:0x020f5574 end:0x020f5580
 
@@ -21198,7 +21198,7 @@ src/main/func_02113a94.c:
     complete
     .text       start:0x02113a94 end:0x02113aa4
 
-src/main/func_02113aa4.c:
+src/main/EventScript_QueryFiveChoiceIndexIfAbsent.c:
     complete
     .text       start:0x02113aa4 end:0x02113ab0
 
@@ -23050,7 +23050,7 @@ src/main/GraphicsHeap_InitEntryPools.c:
     complete
     .text       start:0x020a0c84 end:0x020a0e28
 
-src/main/func_020f37a8.c:
+src/main/MenuWidget_FindFirstEntryMappedToValue.c:
     complete
     .text       start:0x020f37a8 end:0x020f3870
 
