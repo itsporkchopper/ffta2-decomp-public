@@ -1,0 +1,4 @@
+func	func_ov011_02137674	PartyMenu_CompareAbilityGroupChoices	keep	Comparator registered for the ability-group choice array compares raw record byte10 and then the group ID.
+func	func_ov011_0213af3c	PartyMenu_CompareAbilityGroupRows	keep	Comparator registered for12-byte ability-group rows compares raw record byte10 and then each row's u16 group ID.
+func	func_ov011_021408f8	PartyMenu_IsMapViewMoveDone	keep	Returns the existing map-view-move completion predicate and leaves the caller's surplus argument unconsumed.
+func	func_ov011_0214278c	PartyMenu_RunTask	keep	Registered task initializes state, delegates to PartyMenu_ProcessTask, then marks itself killed and clears the shared handle on exit.

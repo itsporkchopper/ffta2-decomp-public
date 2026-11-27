@@ -1,0 +1,33 @@
+func	func_020c9f28	List_RemoveAndUpdateHead	keep	Calls List_Remove with the stored head and writes its returned head back through the pointer, preserving physical node forwarding.
+func	func_020caa5c	Scene_RequestChangeAndYieldForever	keep	Requests the u16-narrowed scene ID and repeatedly invokes the supplied callback with1 without returning.
+func	func_020cb02c	AbilityGroup_GetData	keep	Returns a clamped12-byte SystemData table2 record used as ability-group entry bounds by AbilityGroup_FindEntryIndex and Unit_BuildAbilityRows.
+func	func_020cb190	AbilityEntry_GetData	keep	Returns a clamped12-byte table3 record whose ability ID and index are consumed by ability-group lookup and unit ability-row construction.
+func	func_020e0e70	UiTextPanel_GetIdBySelectors	keep	Finds an in-use panel by both selectors and returns its ID field, which UiTextPanel_Show compares against the requested ID.
+func	func_020e0ea0	UiTextPanel_GetMinimumGroupY	keep	Scans three eligible panels for signed Y below0xc0 and returns the minimum low byte, retaining wrap and exclusion behavior.
+func	func_020e0f6c	UiTextPanel_ReleaseGroup	keep	Decrements the shared text-panel group reference count when positive and otherwise destroys the group, paired with its create-or-increment helper.
+func	func_020e1cc0	Obj_RequestCloseIfNeeded	keep	Preserves-1 and closing/closed states4/5/6, otherwise forwards the ID to Obj_RequestCloseById with the original physical state-query argument.
+func	func_020e1da0	UiWindow_FinalizeTextRequest	keep	Finalizes the text variant by conditionally destroying child+0xf4, setting its ID to-1 and marking request state0x80.
+func	func_020e2130	UiWindow_FinalizeChoiceRequest	keep	Finalizes the choice variant by conditionally destroying child+0x100, setting its ID to-1 and marking request state0x80.
+func	func_020e24e0	UiWindow_FinalizeMessageRequest	keep	Finalizes the message variant by conditionally destroying child+0xdc, setting its ID to-1 and marking request state0x80.
+func	func_020e5274	ResourceLoad_GetPayloadByIndex	keep	Returns an indexed16-byte resource record payload only after exact null/count, state1/2/4 and type3/4/5/9 exclusions.
+func	func_020e52fc	UiWindow_ResetRequestState	keep	Clears the common request fields and command storage and sets selector bytes to0xff before text/choice/message initialization.
+func	func_020e552c	UiSequence_RequestAdvance	keep	Sets shared flag2, consumed by sequence wait opcode8 and active request callbacks to advance or begin closing.
+func	func_020e5540	UiWindow_IsRequestComplete	keep	Tests common request state0x80 with null treated as complete, matching host polling before destruction.
+func	func_020e5560	UiWindow_DestroyRequest	keep	Null-guards UiObj_Destroy for request objects released by host polling and sequence child cleanup.
+func	func_020e5c78	UiSequence_GetCurrentCommandType	keep	Reads the current8-byte command opcode, returning zero for null object, absent buffer, zero count or index equal to count.
+func	func_020e5cb8	UiSequence_AdvanceCommand	keep	Increments the byte command index, clears the started bit and reports exhaustion with the original equality checks.
+func	func_020e5d1c	UiSequence_SetCommands	keep	Stores the command array pointer and u8 command count read by the executor and UiSequence_AppendCommand.
+func	func_020e5d28	UiSequence_SetCommandBuffer	keep	Stores a nonnull command buffer and nonzero u8 capacity while preserving its existing count and current index.
+func	func_020e5d68	UiWindow_GetRequestObjectId	keep	Returns the managed child ID for request kinds0x80..0x83, or-1 for other variants.
+func	func_020e5efc	UiWindow_QueueTextMessageId	keep	Appends a u16 message ID to the bounded16-entry pending text list only before child creation, matching later Msg_GetString resolution.
+func	func_020e5fac	UiWindow_SetRequestChoiceEnabled	keep	For a live choice request, forwards the low-byte choice index to Obj_EnableChoiceById or Obj_DisableChoiceById.
+func	func_020e5ff0	UiWindow_GetRequestChoiceIndex	keep	Returns cached choice-request index+0xfa, updated from Obj_GetChoiceIndexById by UiWindow_HandleChoiceRequest, with zero fallback.
+func	func_020ea7fc	Text_GetLineListBufferSize	keep	Computes unchecked(n-1)*0x38+0x44, used to initialize and clear the variable Text_DrawLineListTask storage.
+func	func_020f97e8	DualScreen3D_GetSwapParity	keep	Returns the low bit of the counter incremented in DualScreen3D_SwapOnVBlank and used by projection setup.
+func	func_020fc424	UiObj_DestroyIfClosed	keep	Retains a nonnull object until its callback state+0x7c is6, then destroys it and returns null, matching child teardown notifications.
+func	func_0210a3d0	ItemMenu_GetItemCategory	keep	Maps item records and ID ranges into category indices directly compared with the requested category by ItemMenu_IsItemListed.
+func	func_0210cd10	ItemSelect_IsClosed	keep	Returns the selector close bit with null treated as closed, which Shop_CloseItemSelector waits for before release.
+func	func_0210cf9c	SaveMenu_ProbeBackupCapacity	keep	Obtains a backup lock ID, identifies and checks the backup type, unlocks, then returns capacity minus0x40 or-1.
+func	func_0210d550	SaveMenu_GetLatestDirectoryIndex	keep	Selects the directory with the greater unsigned sequence counter, choosing the second on equality, as used by save-load and write callers.
+func	func_0210d568	SaveMenu_CalculateBlockChecksum	keep	Sums signed bytes plus descending index bias, and directory validation compares the result against its stored checksum.
+func	func_0210d674	SaveMenu_FindSlotPayloadIndex	keep	Scans four directory entries for the requested slot with occupied/error tests, yielding the payload index consumed by SaveMenu_LoadSlot.

@@ -1,0 +1,9 @@
+func	func_ov000_01ffad20	Graphics_CompareCommandSortKeysDescending	keep	Returns b[2]-a[2] and is installed as the comparator for the graphics command context's 12-byte records.
+func	func_ov000_01ffad30	Graphics_CompareCommandSortKeysAscending	keep	Returns a[2]-b[2] and is installed as the comparator for the graphics command context's 16-byte records.
+func	func_ov000_01ffb4cc	Graphics_GetNormalizedFirstColumn	keep	Returns the u16 vector filled from normalized matrix elements 0/3/6 and read as the first basis vector.
+func	func_ov000_01ffb4d8	Graphics_GetNormalizedSecondColumn	keep	Returns the u16 vector filled from normalized matrix elements 1/4/7 and read as the second basis vector.
+func	func_ov000_01ffb4f0	GraphicsTransferQueue_FreeDeferredSourcesTask	keep	Calls GraphicsTransferQueue_FreeDeferredSources and is installed directly as a Task_Create callback.
+func	func_ov000_01ffb4fc	Graphics_GetBufferSwapPending	keep	Returns the word set after the buffer-swap register write and consumed by DualScreen3D_SwapOnVBlank.
+func	func_ov000_01ffb50c	Graphics_SetBufferSwapPending	keep	Writes the buffer-swap notification word that DualScreen3D_SwapOnVBlank tests and clears through this setter.
+func	func_ov000_01ffd03c	Graphics_GetDepthScaledViewMatrix	keep	Returns gGraphicsDepthScaledViewMatrix, initialized by LookAt and scaled by 0x1000/0x1000/0x5000.
+func	func_ov000_01ffd048	Graphics_SetToonTableEntry	keep	Writes an unchecked indexed u16 in gGraphicsToonTable, which Graphics_SubmitAndResetCommands submits to G3X_SetToonTable.

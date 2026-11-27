@@ -1,0 +1,34 @@
+func	func_0206ebdc	UnitActor_SyncBattleSlotDirectionAndPlacement	keep	Queues the battle-slot direction with zero delay and synchronizes the found actor's tile placement.
+func	func_0207244c	UnitActor_ResetLinkedListColors	keep	Traverses the supplied actor linked list and assigns white0x7fff to each node.
+func	func_02084a08	MsgGroup_PollAllPendingLoads	keep	Polls both handles across47 message groups, closes completed loads and reports whether all pending handles finished.
+func	func_020855cc	Text_GetFormattedValueWidth	keep	Formats the original variadic argument record into a local buffer and measures the resulting text line.
+func	func_020859f0	Color_CalculateLumaFx32	keep	Computes the12-fractional-bit weighted RGB luma used by the fixed-point color converter.
+func	func_02085a18	Color_ConvertLumaChromaToBgr555	keep	Converts fixed-point luma/chroma values to clamped RGB bytes and packs them intoBGR555.
+func	func_02086644	Oam_PackTransformFlags	keep	Packs raw affine/flip-related operands into combined OAM attribute bits without normalizing their widths.
+func	func_0208959c	Obj_RunMessageChoicePrompt	keep	Runs message-window open, choice/cancel, close and destruction states while yielding through the supplied callback.
+func	func_0208ac30	FileEntry_PollFourLoadRecords	keep	Polls four load records, closes finished handles, frees their buffers and returns the pending count.
+func	func_0208b0bc	Map_IntersectsViewportRectangle	keep	Tests strict overlap with a256x192 viewport using the coordinate difference as viewport origin.
+func	func_0208f268	Map_IsUnloadedOrUninitialized	keep	Tests missing initialization or map state2, which the resource-unload path sets after cleanup.
+func	func_0208fb04	Map_GetViewBounds	keep	Copies four signed view bounds consumed by MapCursor initialization and the fit-view calculation.
+func	func_0208fc00	Map_SetViewScale	keep	Stores the map-view scale used by fit-view setup and retains the one-direction threshold dirtying rule.
+func	func_02090250	Map_GetTileHeight	keep	Returns the tile height byte used by tile-surface projection, with zero fallback for unavailable cells.
+func	func_02090298	Map_GetMaskedTileFlags	keep	Returns the cell flags masked by0x200f325f and preserves unavailable-cell fallback0.
+func	func_02091868	EventScript_FreeStateBuffer	keep	Frees and clears the event-script state buffer allocated by the paired0x8000-byte initializer.
+func	func_02092114	Map_WorldToTilePositionVector	keep	Converts the signed16 world-position vector to byte tile coordinates with32/16/32 division.
+func	func_02092190	Map_TileToWorldPositionVector	keep	Converts tile bytes to signed16 world coordinates with32/16/32 scaling and horizontal center offsets.
+func	func_02093ea4	Unit_FindOrCreateAndPlaceFromConfig	keep	Resolves or creates a unit according to configuration modes and then places it in battle, retaining the existing edge behavior.
+func	func_0209420c	Unit_RemoveFromBattleWithActor	keep	Conditionally releases the associated actor under the original unit flag and then removes the unit from battle.
+func	func_020a169c	GraphicsTransfer_QueuePaletteBuffer	keep	Submits a kind1 palette transfer with optional deferred source free; palette allocation passes its source and heap address here.
+func	func_020a2c4c	UiTexture_ReleaseAll	keep	Releases every entry in the24-element UI texture cache.
+func	func_020a31b0	UiTexture_GetPixelDataSize	keep	Computes dimension/format pixel storage size used for texture allocation and palette-data offset calculation.
+func	func_020a42d0	UiTexture_DrawTexturedQuad	keep	Binds texture and palette state and emits four textured quad vertices under the supplied rectangle/render parameters.
+func	func_020a49c0	UiTexture_ReleaseIfPresent	keep	Calls UiTexture_Release only when the supplied texture is nonzero.
+func	func_020a5e30	Array_ContainsPointer	keep	Scans pointer entries for exact equality, preserving the wrapping byte loop index.
+func	func_020afbc0	UiElement_SetOpacityWeightWithChildren	keep	Stores the masked opacity weight on the element and associated child span; drawing multiplies it by context opacity.
+func	func_020afc1c	UiElement_SetDimmedWithChildren	keep	Sets the element and associated span's dimming bit, which drawing uses to halve intensity.
+func	func_020afcdc	UiElement_SetAssociatedImageWidthPercent	keep	Calls UiImage_SetWidthPercent on the associated image selected from the descriptor-relative list.
+func	func_020b0b84	UiImage_SetRelativePolygonId	keep	Stores the byte polygon ID with its0x1c bias, subsequently consumed by UiImage_DrawQuad.
+func	func_020bd358	SaveData_AdjustBoundedByteCounter	keep	Adjusts a main-save byte counter with signed16 narrowing and1..99 bounds, preserving the original excess result.
+func	func_020c0934	Unit_FootprintIntersectsTileList	keep	Tests the unit footprint against each supplied tile pair using its battle-slot tile origin.
+func	func_020c09ac	Array_ContainsBytePair	keep	Tests each two-byte pair against the full-width requested values without narrowing those values.
+func	func_020c7128	Rand_GenerateScaledSignedOffsetPair	keep	Scales signed offsets by a percentage and randomizes each nonzero resulting magnitude, preserving the original arithmetic.

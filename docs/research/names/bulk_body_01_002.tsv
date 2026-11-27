@@ -1,0 +1,34 @@
+func	func_0201e408	Thread_YieldToThread	keep	Makes the requested thread runnable, marks the current thread waiting and reschedules with interrupts protected.
+func	func_0201eb38	Rand_Init	keep	Initializes the shared seed, multiplier and addend used directly by Rand_NextU32.
+func	func_0201f1a4	Mem_GetAllocationSize	keep	Returns the expanded-heap block size with null fallback0.
+func	func_02021cc4	Efx_IsHandleFinished	keep	Tests the terminal status5 mapped by effect handlers and assigned after the DualScreen3D lifecycle; retain physical handle forwarding.
+func	func_020248b8	EfxPool_CreateInstanceWithInitialData	keep	Builds a zeroed instance request with handle and initial-data pointer/size, which EfxPool_CreateInstance copies into the instance.
+func	func_02024918	EfxPool_CreateInstanceFromHandle	keep	Builds a zeroed instance request containing only the handle, retaining the special-1 handling in EfxPool_CreateInstance.
+func	func_020250a8	EfxPool_ApplyDirectionFlags	keep	ORs direction-selected flags into the supplied word; action callers pass a unit or action direction.
+func	func_0202c0e8	EfxNodeResource_ApplyAttachmentTransform	keep	Resolves a configured attachment transform and adds its attachment position or transforms the point according to the original selector.
+func	func_02031bf8	EfxElement_InitColorModulation	keep	Initializes neutral RGBA modulation and conditionally scales/clamps alpha before the drawing path combines the factors.
+func	func_020363b0	Color_ModulateRgbaArray	keep	Modulates every four-byte RGBA entry by the fixed factor, shifting4 and capping channels at31.
+func	func_02040040	SpriteAnim_AreResourcesReady	keep	Tests the resource-ready flag set after SpriteAnim_Update resolves the required layers and consumed by animation-cache readiness.
+func	func_0204164c	List_ContainsNode	keep	Searches both forward and backward links for the exact node pointer.
+func	func_02047f38	SpriteFrame_FreeRuntimeAndClear	keep	Calls SpriteFrame_FreeRuntime for a nonzero referenced runtime and clears that reference, retaining the existing call ABI.
+func	func_02048a78	ItemData_IsWeapon	keep	Recognizes categories1..25 used by Unit_GetNthWeapon to select equipped weapons; retain the zero-formal forwarding definition.
+func	func_0204c7ac	TextObject_FindById	keep	Searches the shared text-object list for the signed ID, returning null for-1 or missing IDs.
+func	func_0204c918	TextObject_TranslateIdArray	keep	Resolves each signed ID and adds the supplied X/Y offsets to the matched text object.
+func	func_0204e430	Obj_InitBaseState	keep	Clears the common object base and installs its sentinel and control defaults before specialized constructor initialization.
+func	func_0204e480	Obj_ClearCurrent	keep	Clears the current object by its ID only under the original object-control gate.
+func	func_0204eabc	Obj_RequestClose	keep	Implements pointer-based close requests by entering closing state, optionally playing sound and unregistering hit rectangles.
+func	func_02051684	Obj_RefreshListGlyphUploads	keep	Assigns upload addresses and builds glyph transfers for both buffered list-text arrays, including the extra buffered rows.
+func	func_02057a5c	SpriteFrame_AllocTextureForResource	keep	Allocates the resource's halfword1 texture size in16-byte units and writes the resulting texture address.
+func	func_02057a78	SpriteFrame_UploadTextureAndWait	keep	Retries texture upload submission, then yields until the submitted transfer is absent.
+func	func_020593ec	UnitActor_SetDoubleAnimationStepEnabled	keep	Sets the animation flag that causes a second SpriteAnimLayer_Update step; the actor-manager API delegates here.
+func	func_02059a8c	UnitActorManager_SetTileVertexColorUpdatesEnabled	keep	Walks the manager actor list and forwards the tile-vertex-color update enable argument.
+func	func_0205cca8	UnitActor_SyncTilePlacementFromWorldPosition	keep	Writes tile coordinates from signed world X/Z divided by32, then synchronizes tile placement.
+func	func_0205d5e0	Battle_FindNextOccupiedUnitSlot	keep	Scans occupied battle unit slots strictly after the input index through slot17, preserving unchecked start behavior.
+func	func_0205d784	UnitActorManager_FindActorCoveringTile	keep	Searches manager actors by world-derived tile origin or the unit footprint and returns the first covering actor.
+func	func_0205e9f4	Unit_EquipmentArrayContainsId	keep	Tests all five equipment IDs for exact equality, retaining zero-ID matches and null fallbackfalse.
+func	func_02061300	Battle_CopyCachedUnitOrder	keep	Copies the cached unit-order sequence with the original negative-start padding and24-entry source bound.
+func	func_02061414	Battle_FindCachedUnitOrderIndex	keep	Searches the cached unit-order sequence and retains the signed-start result adjustment.
+func	func_020660f4	UnitActorManager_QueueStateAnimationTransitions	keep	Walks every manager actor and queues its state-animation transition using unchanged controls.
+func	func_0206dcc8	UnitActor_LockAlphaFactorByUnit	keep	Sets the exact flag that prevents UnitActor_SetAlphaFactorByUnit from changing the found actor's alpha factor.
+func	func_0206dcf8	UnitActor_UnlockAlphaFactorByUnit	keep	Clears the exact flag that gates alpha-factor writes on the found unit actor.
+func	func_0206e0bc	UnitActor_SetWorldPositionByUnit	keep	Finds the unit actor and forwards the three coordinates to UnitActor_SetWorldPosition when present.

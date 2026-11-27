@@ -12,8 +12,8 @@ surrounding functions have names. Run names.py stale before reusing packs.
 
 Run 4–6 read-only proposers when slots permit. The current session has
 three worker slots. Assign one pack per agent with PROPOSE_PROMPT.txt.
-Run names.py high on each complete proposal table and give those rows to
-a different verifier with VERIFY_PROMPT.txt. Measured signals point to
+Wait for the proposer to freeze each table, then run names.py high
+and give those rows to a different verifier with VERIFY_PROMPT.txt. Measured signals point to
 evidence. Confirm each name against source and original behavior.
 
 Only the integrator runs names.py lint and rename.py apply. Resolve
@@ -23,12 +23,11 @@ Run one tools/selftest.sh and check its exit before committing tools.
 Commit tools and docs separately from src. Run one tools/land.sh gate
 without pushing. Keep the verdict rows as the durable evidence.
 
-The first bulk batch covers 116 functions from five 100-candidate packs
-and ten reviewed OV008 globals. The other four OV008 data rows stay held.
-The verified tables are bulk_cheap_01_{002,003,004,006,008}.tsv and
-ov008_remaining_data_01.tsv. This brings the tree to 4807/9968 names
-and leaves the existing 11755 scoped bindings unchanged.
+The first bulk batch at fb853eb9 covered 126 verified aliases. The
+second batch covers 128 functions from three body-ranked packs and
+four carryover cheap packs. The tree has 4935/9968 global names and
+11755 scoped bindings. The verdict files use bulk_cheap_01 and
+bulk_body_01 prefixes in docs/research/names/.
 
-The remaining cheap packs and the next body-ranked packs are queued
-under bulk_cheap_01/ and bulk_body_01/. Finish the cheap pack reviews
-and check stale status before applying the next combined batch.
+The next body-ranked packs are under bulk_body_02/. Check stale status
+before reusing any pack directory.

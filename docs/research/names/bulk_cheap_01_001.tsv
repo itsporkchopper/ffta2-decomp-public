@@ -1,0 +1,13 @@
+func	func_0210da74	SaveMenu_GetWorkBuffer	keep	Returns the allocated save IO work buffer whose producer and destructor manage the shared pointer.
+func	func_021129a4	Title_SkipInitialEffects	keep	Sets the flag that suppresses the two initial Title effect sequences on subsequent entry.
+func	func_021129c8	Title_RunScene	keep	Registered scene callback loads Title overlay10, runs Title_Main and dispatches its result before requesting the next scene.
+func	func_02113300	CharaMake_RunTask	keep	Task callback advances CharaMake_StateStep between its initialization and task-kill states, preserving physical argument forwarding.
+func	func_0211372c	EventScript_QuerySavedEventState	keep	Query-table veneer forwards the first saved event-state u16 through physical r0; retain its void-C definition.
+func	func_02113af0	EventScript_QueryCurrentMidiId	keep	Query-table callback returns the byte written by EventAudio_SetCurrentMidiId and read by the MIDI unload operation.
+func	func_02113afc	EventScript_QueryRosterLearnedAbility	keep	Query callback asks whether any of the24 roster units learned the supplied ability; retain the surplus operand.
+func	func_02113c6c	Sleep_NoOpPreSleepCallback	keep	Empty callback is installed in the record passed to PM_AppendPreSleepCallback.
+func	func_02113ddc	Sleep_SetEnabled	keep	Sets the gate checked with the lid flag before entering the sleep request path.
+func	func_02113fac	SaveData_PausePlayTime	keep	Sets the pause flag that refreshes the tick timestamp while preventing saved play-time accumulation.
+func	func_02113fc0	SaveData_ResumePlayTime	keep	Clears the pause flag so the tick updater again accumulates saved play time.
+func	func_021146e4	StaffRoll_RunScene	keep	Registered scene callback loads slot15 before its shared-address StaffRoll_StateStep call, then unloads and selects the next scene.
+func	func_02114764	StaffRoll_SetReturnToTitle	keep	Stores the exit selector whose nonzero branch requests registered Title scene9 rather than SaveMenu scene8.
